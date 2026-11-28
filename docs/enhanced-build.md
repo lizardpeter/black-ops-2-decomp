@@ -229,6 +229,19 @@ pinned executable using modeled system calls and interface objects.
 These functions are tracked as faithful reconstructions in `records/functions.tsv`. The standalone
 service uses the Store client's native auth response parser and lobby connection.
 
+## DLC from the game folder
+
+**P0019.** The Store build enables a DLC pack only when the Store says the Season Pass is owned
+(XStoreQueryAssociatedProductsAsync) and installed (XPackageEnumeratePackages); its content start-up
+(Store MP 1406F5800) asks both before it sets up any pack. The enhanced build answers both from the game's folder,
+through the game's own callbacks: the Season Pass when `zone\all\seasonpass.ipak` is there, the Personalization Pack
+always (it has no files of its own; its items are in the base game).
+
+To install the Season Pass, copy its `Content\zone\` and `Content\sound\` into the game's folder (where its package
+layout puts them). Leave the top of its `Content\` (`MicrosoftGame.config`, `appxmanifest.xml`, `resources.pri`, the
+logos, `gamelaunchhelper.exe`) alone: those are the DLC package's own identity. The game's loaders look in a mounted
+DLC folder first and fall back to the game's own folders, so the merged files are found without a mount.
+
 ## Local Demonware service
 
 The enhanced build runs Demonware itself, inside `t6_enhanced.dll` (`t6_enhanced_zm.dll` for Zombies): there is no
