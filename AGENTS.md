@@ -24,6 +24,7 @@ If a generated file is wrong, fix the script that wrote it and re-run. Don't pat
 | `records/` | `functions.tsv` (status), `names.tsv` (identifications in builds without symbols), `bugs.tsv`, `patches.tsv` |
 | `tests/differential/` | Reconstructions against the original code under Unicorn, x86 or x64 (`harness.py`, `run.py`, cases in `test_*.py`) |
 | `tests/replay/` | Store reconstructions against the original natively: the mapped exe and the `src/` files built for the host, side by side (`replay.py`, `run.py`, `verify_*.py` with their `*_probe.cpp`) |
+| `tools/assets/`, `tests/assets/`, `docs/assets*` | Asset formats for the Forge importer: reference readers, their tests, and the per-kind docs (`docs/assets.md` has the rules and the inventory) |
 | `tools/` | Fetching, inventory, PDB extraction, Ghidra scripts, matching, the hybrid-link build (`build_recon.py`, `symbols.py`, `recon/`), status and graph generation |
 | `reconstructed_dlls/`, `tools/dlls/` | Authored, evidence-based source reconstructions of the original XCurl/Bink code, with hash-pinned fetch/inventory utilities; no vendor binary blobs or unverified drop-in replacements (see `docs/dll-reconstruction.md`) |
 

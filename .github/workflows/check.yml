@@ -264,6 +264,8 @@ jobs:
         run: python tests/replay/run.py --build t6mp_msstore originals
       - name: Local Demonware service against the standalone one (tests/demonware)
         run: python tests/demonware/test_local_service.py originals/t6mp_msstore.exe
+      - name: Asset readers (tests/assets)
+        run: python tests/assets/test_readers.py
       - name: Differential tests
         run: |
           for b in CoDMPServer_PC t6mp t6mp_msstore; do python tests/differential/run.py --build $b --check-records; done
