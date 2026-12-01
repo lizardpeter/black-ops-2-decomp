@@ -46,4 +46,16 @@ void R_ShutdownSkinnedVertexBuffers() {
         state.verts=nullptr;
     }
 }
+void R_InitDynamicMesh(GfxMeshData *mesh,unsigned indexCount,unsigned vertCount,unsigned vertSize) {
+    mesh->thisPtr=mesh;
+    if(Dvar_GetBool(store_imageCreateDvar)) CreateBuffer(&mesh->ib,indexCount*2u,2,2,0x10000,nullptr,false);
+    mesh->indices=nullptr;
+    auto *indices=static_cast<unsigned short *>(Store_SkinVirtualAlloc(static_cast<int>(indexCount*2u)));
+    if(!indices) Store_SkinAllocFatal();
+    mesh->indices=indices;
+    mesh->totalIndexCount=indexCount;
+    mesh->indexCount=0;
+    mesh->vertSize=vertSize;
+    R_InitDynamicVertexBufferState(&mesh->vb,static_cast<int>(vertCount*vertSize));
+}
 #endif

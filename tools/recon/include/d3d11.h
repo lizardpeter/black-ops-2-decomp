@@ -143,6 +143,54 @@ inline void ID3D11DeviceContext_Unmap(ID3D11DeviceContext *context, void *resour
 	T6_COM_CALL(context, 15, void(WINAPI *)(ID3D11DeviceContext *, void *, UINT), resource, subresource);
 }
 
+// State descriptions (D3D11_BLEND_DESC, D3D11_DEPTH_STENCIL_DESC, D3D11_RASTERIZER_DESC, D3D11_SAMPLER_DESC), with
+// their enums as plain integers.
+typedef struct D3D11_RENDER_TARGET_BLEND_DESC
+{
+	int BlendEnable;
+	unsigned SrcBlend, DestBlend, BlendOp;
+	unsigned SrcBlendAlpha, DestBlendAlpha, BlendOpAlpha;
+	unsigned char RenderTargetWriteMask;
+} D3D11_RENDER_TARGET_BLEND_DESC;
+typedef struct D3D11_BLEND_DESC
+{
+	int AlphaToCoverageEnable;
+	int IndependentBlendEnable;
+	D3D11_RENDER_TARGET_BLEND_DESC RenderTarget[8];
+} D3D11_BLEND_DESC;
+typedef struct D3D11_DEPTH_STENCILOP_DESC
+{
+	unsigned StencilFailOp, StencilDepthFailOp, StencilPassOp, StencilFunc;
+} D3D11_DEPTH_STENCILOP_DESC;
+typedef struct D3D11_DEPTH_STENCIL_DESC
+{
+	int DepthEnable;
+	unsigned DepthWriteMask;
+	unsigned DepthFunc;
+	int StencilEnable;
+	unsigned char StencilReadMask, StencilWriteMask;
+	D3D11_DEPTH_STENCILOP_DESC FrontFace, BackFace;
+} D3D11_DEPTH_STENCIL_DESC;
+typedef struct D3D11_RASTERIZER_DESC
+{
+	unsigned FillMode, CullMode;
+	int FrontCounterClockwise;
+	int DepthBias;
+	float DepthBiasClamp, SlopeScaledDepthBias;
+	int DepthClipEnable, ScissorEnable, MultisampleEnable, AntialiasedLineEnable;
+} D3D11_RASTERIZER_DESC;
+typedef struct D3D11_SAMPLER_DESC
+{
+	unsigned Filter, AddressU, AddressV, AddressW;
+	float MipLODBias;
+	unsigned MaxAnisotropy, ComparisonFunc;
+	float BorderColor[4];
+	float MinLOD, MaxLOD;
+} D3D11_SAMPLER_DESC;
+static_assert(sizeof(D3D11_BLEND_DESC) == 0x108 && sizeof(D3D11_DEPTH_STENCIL_DESC) == 0x34 &&
+              sizeof(D3D11_RASTERIZER_DESC) == 0x28 && sizeof(D3D11_SAMPLER_DESC) == 0x34, "D3D11 state descriptions");
+#define D3D11_MAP_WRITE_NO_OVERWRITE 5
+
 // ID3D11DeviceContext: OMSetRenderTargets (slot 33), OMGetRenderTargets (slot 89)
 struct ID3D11RenderTargetView;
 struct ID3D11DepthStencilView;

@@ -467,3 +467,79 @@ across the SHA-256-pinned MP/ZM/SP executables. The current tests use
 valid target indices and bounded slot counts, and do not assert actual
 GPU behavior, a full command-buffer layout or a Windows hybrid build.
 No runtime redirects or standard-ledger promotions are introduced.
+
+## Pipeline state objects, shader creation, sampler cache, pass setup, dynamic uploads and command-buffer submission
+
+| Function | MP | ZM | SP |
+| --- | --- | --- | --- |
+| R_InitDynamicMesh | 14071B200 | 140718DB0 | 1405C2CA0 |
+| RB_UploadDynamicBuffers | 140736BA0 | 140734750 | 1405D7680 |
+| Load_CreateMaterialPixelShader | 140719C70 | 140717820 | 1405C07E0 |
+| Load_CreateMaterialVertexShader | 140719D10 | 1407178C0 | 1405C0880 |
+| Store_CreateStateBits | 140719AB0 | 140717660 | 1405C0620 |
+| R_HW_CreateBlendState | 1407665C0 | 140764100 | 14060C320 |
+| R_HW_CreateDepthStencilState | 1407666D0 | 140764210 | 14060C430 |
+| R_ChangeDepthRange | 14072B110 | 140728CC0 | 1405CC1E0 |
+| R_ClearAllStreamSources | 140766400 | 140763F40 | 14060C160 |
+| R_ShutdownCmdBufState | 140717650 | 140715200 | 1405BE240 |
+| R_DrawIndexedPrimitive | 1407664D0 | 140764010 | 14060C230 |
+| R_Resolve | 14072C680 | 14072A230 | 1405CD740 |
+| Store_SetState | 14072B330 | 140728EE0 | 1405CC400 |
+| Store_SetStreamSource | 14073D540 | 14073B070 | 1405DFEB0 |
+| R_HW_ForceSamplerState | 14072AF10 | 140728AC0 | 1405CBFE0 |
+| R_UpdateVertexDecl | 140774530 | 140772070 | 140615CC0 |
+| R_SetupPass | 140774620 | 140772160 | 140615DB0 |
+| R_SetIndexDataIndexCount | 1407743E0 | 140771F20 | 140615BA0 |
+| Store_SetVertexData | 140774700 | 140772240 | 140615E90 |
+
+These nineteen functions form the core D3D11-to-Vulkan hardware boundaries
+for the renderer: dynamic mesh allocation (`R_InitDynamicMesh`), render-thread
+buffer upload (`RB_UploadDynamicBuffers`), dynamic ring-buffer index and
+32-byte-stride vertex uploads (`R_SetIndexDataIndexCount` and
+`Store_SetVertexData`), shader creation from fastfile DXBC bytecode
+(`Load_CreateMaterialPixelShader` and `Load_CreateMaterialVertexShader`),
+decoding the engine's 64-bit `stateBits[2]` into blend, depth-stencil and
+rasterizer state descriptors (`R_HW_CreateBlendState`,
+`R_HW_CreateDepthStencilState` and `Store_CreateStateBits`, which inlines
+`R_HW_CreateRasterizerState` and reads `varGfxStateBits` directly), cached
+256-entry sampler creation and binding (`R_HW_ForceSamplerState`), pass and
+pipeline binding (`Store_SetState`, `Store_SetStreamSource`,
+`R_UpdateVertexDecl` with inlined `R_SetVertexShader`, and `R_SetupPass` with
+inlined `R_SetPixelShader`), viewport depth-range updates
+(`R_ChangeDepthRange`), stream and resource unbinding
+(`R_ClearAllStreamSources` and `R_ShutdownCmdBufState`), constant-buffer
+flushing with indexed triangle submission (`R_DrawIndexedPrimitive`), and
+MSAA or single-sample render-target resolution (`R_Resolve`).
+
+All normalized instruction bodies and read-only lookup tables
+(`s_cullTable`, `s_blendTable`, `s_blendOpTable`, `s_depthTestTable`,
+`s_stencilOpTable`, `s_stencilFuncTable`, `s_constantBufferSize`,
+`s_filterTable`, `s_mipFilterTable`) match across the SHA-256-pinned MP, ZM
+and SP executables (`RB_UploadDynamicBuffers`, `R_SetIndexDataIndexCount` and
+`Store_SetVertexData` in SP call out-of-line `R_LockVertexBuffer` at
+`1405DF500`, which is inlined in MP and ZM).
+
+    python tests/verify_store_buffer.py /path/to/store/files
+    python tests/verify_store_pipeline_state.py /path/to/store/files
+    python tests/verify_store_state.py /path/to/store/files
+
+CI runs these, with every other three-exe `tests/verify_store_*.py` script, in
+`.github/workflows/store-replay.yml`.
+
+The command-buffer state is read through named fields: `GfxCmdBufState`,
+`GfxCmdBufPrimState` (`include/gfx_d3d/r_state_store.h`) and `Material`,
+`MaterialTechnique`, `MaterialPass`, `MaterialVertexDeclaration`
+(`include/gfx_d3d/r_pipeline_state_store.h`), with the server PDB's names at the
+Store's offsets (checked by `static_assert`), and the state descriptions are the
+D3D11 structures. The depth range is reversed: `depthRangeNear` is the larger
+viewport depth, so the scene draws in [0, 0.984375] and the view model and the
+"full" range in [0.984375, 1], as on the server. `Store_SetVertexData` has no
+capacity check (`records/bugs.tsv` B0030).
+
+Executed on Linux x86-64 against all three pinned Store originals:
+30,240 buffer and dynamic-mesh comparisons per build (90,720 total),
+28,560 pipeline-state, shader, sampler, pass, stream, draw and resolve
+comparisons per build (85,680 total), and 18,432 render-target and view-state
+comparisons per build (55,296 total), plus Unicorn differential verification
+against `t6mp_msstore` in `tests/differential/test_rb_backend.py` and
+`tests/differential/test_r_state.py` (70 passed, 0 failed in `gfx_d3d`).

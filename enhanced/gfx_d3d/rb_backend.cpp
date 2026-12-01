@@ -170,7 +170,8 @@ extern HANDLE store_144070048;
 extern void *s_renderThreadBackEndData;
 extern int store_142155DFC;
 void RB_RenderThreadFrame();
-void RB_UploadDynamicBuffers(void *buffers);
+struct GfxMeshData;
+void RB_UploadDynamicBuffers(GfxMeshData *mesh);  // 140736BA0, src/gfx_d3d/rb_backend.cpp
 void sub_140721570();
 void sub_140721860();
 void sub_140753660();
@@ -206,9 +207,9 @@ static void RB_RenderThreadDrawFrame()
 		memcpy(mapped.pData, GfxBackEndData_skinnedCacheVb((GfxBackEndData *)data)->verts, bytes);
 		ID3D11DeviceContext_Unmap(DX(context), GfxBackEndData_skinnedCacheVb((GfxBackEndData *)data)->buffer, 0);
 	}
-	RB_UploadDynamicBuffers(data + 0x122C10);
-	RB_UploadDynamicBuffers(*(void **)(data + 0x122C00));
-	RB_UploadDynamicBuffers(data + 0x122C50);
+	RB_UploadDynamicBuffers((GfxMeshData *)(data + 0x122C10));
+	RB_UploadDynamicBuffers(*(GfxMeshData **)(data + 0x122C00));
+	RB_UploadDynamicBuffers((GfxMeshData *)(data + 0x122C50));
 	Sys_LeaveCriticalSection(CRITSECT_DXCONTEXT);
 	RB_RenderThreadFrame();
 }

@@ -7,6 +7,7 @@
 
 #include "gfx_d3d/r_dx.h"
 #include "gfx_d3d/r_rendercmds.h"
+#include "gfx_d3d/r_buffer_store.h"
 #include "qcommon/threads.h"
 #include "ui/ui.h"
 #include "t6_static.h"
@@ -152,7 +153,6 @@ extern HANDLE store_144070048;     // yet): 140721570 and 140721860 answer them
 extern void *s_renderThreadBackEndData;  // the frame the render thread is drawing (name made up)
 extern int store_142155DFC;        // Map is retried while this is set (name made up)
 void RB_RenderThreadFrame();       // 140736950 (name made up): the back end, then RB_SwapBuffers
-void RB_UploadDynamicBuffers(void *buffers);  // 140736BA0 (name made up)
 void sub_140721570();
 void sub_140721860();
 void sub_140753660();
@@ -164,6 +164,40 @@ void R_SetWndParms(GfxWindowParms *wndParms);              // 140720AE0
 void R_StoreWindowSettings(const GfxWindowParms *wndParms);  // 14071E440
 void sub_14071E360(DXGI_SWAP_CHAIN_DESC *swapChainDesc, const GfxWindowParms *wndParms);  // r_init.cpp
 
+// 140736BA0 (Store only; ZM 140734750, SP 1405D7680)
+// Maps (WRITE_DISCARD, retried while store_142155DFC is set) and fills a dynamic mesh's 16-bit index buffer and
+// vertex buffer when their D3D11 buffers and used counts are non-zero.
+void RB_UploadDynamicBuffers(GfxMeshData *mesh)
+{
+	if (mesh->ib && mesh->indexCount)
+	{
+		unsigned int count = mesh->indexCount;
+		ID3D11DeviceContext *context = DX(context);
+		if (count >= mesh->totalIndexCount)
+			count = mesh->totalIndexCount;
+		D3D11_MAPPED_SUBRESOURCE mapped;
+		do
+			ID3D11DeviceContext_Map(context, mesh->ib, 0, D3D11_MAP_WRITE_DISCARD, 0, &mapped);
+		while (store_142155DFC);
+		memcpy(mapped.pData, mesh->indices, (int)(count + count));
+		ID3D11DeviceContext_Unmap(DX(context), mesh->ib, 0);
+	}
+	GfxVertexBufferState *vb = &mesh->vb;
+	if (vb->buffer && vb->used)
+	{
+		int bytes = vb->total;
+		if (vb->used < bytes)
+			bytes = vb->used;
+		ID3D11Buffer *buffer = vb->buffer;
+		ID3D11DeviceContext *context = DX(context);
+		D3D11_MAPPED_SUBRESOURCE mapped;
+		do
+			ID3D11DeviceContext_Map(context, buffer, 0, D3D11_MAP_WRITE_DISCARD, 0, &mapped);
+		while (store_142155DFC);
+		memcpy(mapped.pData, vb->verts, bytes);
+		ID3D11DeviceContext_Unmap(DX(context), vb->buffer, 0);
+	}
+}
 
 // Uploads the frame's dynamic data and draws it: under the device context's critical section, the skinned vertex
 // cache is copied into its buffer (Map with WRITE_DISCARD, the smaller of the used and the buffer's size), then the three
@@ -187,9 +221,9 @@ static void RB_RenderThreadDrawFrame()
 		memcpy(mapped.pData, GfxBackEndData_skinnedCacheVb((GfxBackEndData *)data)->verts, bytes);
 		ID3D11DeviceContext_Unmap(DX(context), GfxBackEndData_skinnedCacheVb((GfxBackEndData *)data)->buffer, 0);
 	}
-	RB_UploadDynamicBuffers(data + 0x122C10);
-	RB_UploadDynamicBuffers(*(void **)(data + 0x122C00));
-	RB_UploadDynamicBuffers(data + 0x122C50);
+	RB_UploadDynamicBuffers((GfxMeshData *)(data + 0x122C10));
+	RB_UploadDynamicBuffers(*(GfxMeshData **)(data + 0x122C00));
+	RB_UploadDynamicBuffers((GfxMeshData *)(data + 0x122C50));
 	Sys_LeaveCriticalSection(CRITSECT_DXCONTEXT);
 	RB_RenderThreadFrame();
 }

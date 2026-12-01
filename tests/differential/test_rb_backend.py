@@ -415,3 +415,50 @@ def rt_inputs(n=250, seed=0x6CD0):
 
 CASES.append({"name": "RB_RenderThread", "ret": "void", "builds": [STORE], "fakes": RT_FAKES, "observe": RT_SEEN,
               "imports": RT_IMPORTS, "inputs": rt_inputs()})
+
+
+# ---- RB_UploadDynamicBuffers (Store 140736BA0) ----------------------------------------------------------------------
+UP_MESH = OBJECTS + 0x20000
+UP_INDICES = OBJECTS + 0x20100
+UP_VERTS = OBJECTS + 0x20400
+UP_MAPPED = OBJECTS + 0x21000
+
+
+def up_setup(p):
+    def run(w):
+        model = ComModel(RT_SIGS)
+        model.install(w.m)
+
+        def map_(call):
+            busy = struct.unpack("<i", bytes(call.mu.mem_read(RT_ADDR["busy"], 4)))[0]
+            call.write(RT_ADDR["busy"], struct.pack("<i", max(busy - 1, 0)))
+            call.write(call.arg(4), struct.pack("<QII", UP_MAPPED, 0, 0))
+            return 0
+        model.results[("ID3D11DeviceContext", 14 * 8)] = map_
+        context = model.new("ID3D11DeviceContext")
+        w.write(RT_ADDR["dx"] + 0x10, struct.pack("<Q", context))
+        w.write(RT_ADDR["busy"], struct.pack("<i", p["busy"]))
+        ib = model.new("ID3D11Resource") if p["has_ib"] else 0
+        vb = model.new("ID3D11Resource") if p["has_vb"] else 0
+        w.write(UP_MESH, struct.pack("<QIIQQiiQQI4x", UP_MESH, p["icount"], p["itotal"], ib, UP_INDICES,
+                                     p["vused"], p["vtotal"], vb, UP_VERTS, 32))
+        w.write(UP_INDICES, bytes((i * 7 + 3) & 0xFF for i in range(512)))
+        w.write(UP_VERTS, bytes((i * 13 + 9) & 0xFF for i in range(512)))
+        w.write(UP_MAPPED, bytes(512))
+    return run
+
+
+def up_inputs():
+    out = []
+    for has_ib in (False, True):
+        for icount, itotal in ((0, 64), (16, 64), (80, 64)):
+            for has_vb in (False, True):
+                for vused, vtotal in ((0, 128), (32, 128), (192, 128)):
+                    for busy in (0, 2):
+                        p = {"has_ib": has_ib, "icount": icount, "itotal": itotal,
+                             "has_vb": has_vb, "vused": vused, "vtotal": vtotal, "busy": busy}
+                        out.append({"args": [UP_MESH], "setup": up_setup(p), "params": p})
+    return out
+
+
+CASES.append({"name": "RB_UploadDynamicBuffers", "ret": "void", "builds": [STORE], "inputs": up_inputs()})

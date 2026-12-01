@@ -1,0 +1,40 @@
+name: Store three-exe native replay
+# The tests/verify_store_*.py scripts that replay reconstructed src/ files beside the original code of all three Store
+# exes (MP, ZM, SP). check.yml covers MP through tests/differential and tests/replay; this covers ZM and SP too.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/store-replay.yml'
+      - 'src/**'
+      - 'include/**'
+      - 'tests/verify_store_*.py'
+      - 'tests/store_*probe.cpp'
+      - 'tests/store_*_shim/**'
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fetch the hash-pinned Store originals
+        run: |
+          for m in mp zm sp; do
+            python tools/fetch_originals.py t6${m}_msstore originals --only exe
+            mkdir -p store && mv originals/t6${m}_msstore.exe store/t6${m}.exe
+          done
+      - name: Replay against MP, ZM and SP
+        run: |
+          set -e
+          for t in tests/verify_store_*.py; do
+            if grep -q "'t6'+mode+'.exe'" "$t"; then
+              echo "::group::$t"
+              python "$t" store
+              echo "::endgroup::"
+            fi
+          done

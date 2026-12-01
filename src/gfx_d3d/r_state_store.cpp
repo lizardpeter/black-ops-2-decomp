@@ -4,6 +4,7 @@
 #include "gfx_d3d/r_image_release.h"
 #include "gfx_d3d/r_state_store.h"
 #include <string.h>
+// GfxCmdBufSourceState is still read at raw offsets: its Store layout is not mapped yet.
 extern "C" {extern StoreRenderTarget store_renderTargets[72];extern unsigned store_shaderImageSlotCount;}
 namespace {
 template<class T> T Read(const void *p,unsigned off) {T v;memcpy(&v,static_cast<const unsigned char *>(p)+off,sizeof(v));return v;}
@@ -29,22 +30,26 @@ void Store_Set3DView(GfxCmdBufSourceState *source){
     Write(source,0x1acc,0x3f800000u);Store_ResetWorldMatrix(source);
 }
 void R_SetRenderTarget(const StoreCmdBufContext *context,unsigned char id){
-    auto *s=context->state;auto old=Read<unsigned char>(s,0x5404);if(old==id)return;
-    auto &target=store_renderTargets[id];auto *dev=Read<ID3D11DeviceContext *>(s,0xd0);
-    if(target.image){const unsigned count=store_shaderImageSlotCount;for(unsigned i=0;i<count;++i)if(Read<GfxImage *>(s,0x50+8*i)==target.image){Write<GfxImage *>(s,0x50+8*i,nullptr);void *nullView=nullptr;auto *current=Read<ID3D11DeviceContext *>(s,0xd0);T6_COM_CALL(current,8,void(WINAPI *)(ID3D11DeviceContext *,unsigned,unsigned,void *const *),i,1,&nullView);}}
-    old=Read<unsigned char>(s,0x5404);dev=Read<ID3D11DeviceContext *>(s,0xd0);
+    GfxCmdBufState *s=context->state;unsigned char old=s->renderTargetId;if(old==id)return;
+    auto &target=store_renderTargets[id];ID3D11DeviceContext *dev=s->prim.device;
+    if(target.image){const unsigned count=store_shaderImageSlotCount;for(unsigned i=0;i<count;++i)if(s->samplerTexture[i]==target.image){s->samplerTexture[i]=nullptr;void *nullView=nullptr;T6_COM_CALL(s->prim.device,8,void(WINAPI *)(ID3D11DeviceContext *,unsigned,unsigned,void *const *),i,1,&nullView);}}
+    old=s->renderTargetId;dev=s->prim.device;
     const auto &previous=store_renderTargets[old];const bool colorChanged=previous.colorView!=target.colorView;
-    if(colorChanged){Write(s,0x53e0,0ull);Write(s,0x53e8,static_cast<unsigned>(target.width));Write(s,0x53ec,static_cast<unsigned>(target.height));Write(s,0x11e4,0xffffffffu);Write(s,0x11e8,0x3f800000ull);}
+    if(colorChanged){
+        // The whole target, at the full depth range [0, 1] (reversed: near 1, far 0).
+        s->viewport={0,0,static_cast<int>(target.width),static_cast<int>(target.height)};
+        s->depthRangeType=GFX_DEPTH_RANGE_FULL;s->depthRangeNear=1.0f;s->depthRangeFar=0.0f;
+    }
     if(colorChanged || previous.depthView!=target.depthView){
         T6_COM_CALL(dev,33,void(WINAPI *)(ID3D11DeviceContext *,unsigned,void *const *,void *),1,&target.colorView,target.depthView);
-        const float vp[]={static_cast<float>(Read<int>(s,0x53e0)),static_cast<float>(Read<int>(s,0x53e4)),static_cast<float>(Read<int>(s,0x53e8)),static_cast<float>(Read<int>(s,0x53ec)),Read<float>(s,0x11ec),Read<float>(s,0x11e8)};
+        const float vp[]={static_cast<float>(s->viewport.x),static_cast<float>(s->viewport.y),static_cast<float>(s->viewport.width),static_cast<float>(s->viewport.height),s->depthRangeFar,s->depthRangeNear};
         T6_COM_CALL(dev,44,void(WINAPI *)(ID3D11DeviceContext *,unsigned,const float *),1,vp);
     }
-    Write(s,0x5404,id);Write(context->source,0x1b10,0u);Write<unsigned char>(context->source,0x1b5c,1);
+    s->renderTargetId=id;Write(context->source,0x1b10,0u);Write<unsigned char>(context->source,0x1b5c,1);
 }
 void Store_ClearScreen(GfxCmdBufState *state,unsigned char mask,const float *color,float depth,unsigned char stencil){
-    const auto id=Read<unsigned char>(state,0x5404);auto *dev=Read<ID3D11DeviceContext *>(state,0xd0);
+    const auto id=state->renderTargetId;ID3D11DeviceContext *dev=state->prim.device;
     if(store_renderTargets[id].colorView && (mask&4))T6_COM_CALL(dev,50,void(WINAPI *)(ID3D11DeviceContext *,void *,const float *),store_renderTargets[id].colorView,color);
-    if(mask&3)T6_COM_CALL(dev,53,void(WINAPI *)(ID3D11DeviceContext *,void *,unsigned,float,unsigned char),store_renderTargets[Read<unsigned char>(state,0x5404)].depthView,mask&3,depth,stencil);
+    if(mask&3)T6_COM_CALL(dev,53,void(WINAPI *)(ID3D11DeviceContext *,void *,unsigned,float,unsigned char),store_renderTargets[state->renderTargetId].depthView,mask&3,depth,stencil);
 }
 #endif

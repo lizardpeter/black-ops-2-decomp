@@ -73,6 +73,27 @@ address position across differently linked builds. Methods: `string`, `constant`
 `records/bugs.tsv` (the enhanced build's fix queue: anything in the original worth fixing or improving, not only
 outright bugs) and fix it in `enhanced/`.
 
+## Rules for every change
+
+These apply to every agent and every patch. Work that skips them is merged only after it's fixed.
+
+1. **Named fields, not raw offsets.** Read a structure through its fields. Name them from the server PDB
+   (`analysis/CoDMPServer_PC/pdb/types.h`) and lay them out at the build's own offsets, checked by `static_assert`
+   (e.g. `GfxCmdBufState` in `include/gfx_d3d/r_state_store.h`). Pad what isn't known yet; don't invent field names.
+   Extend an existing definition instead of adding a second one; raw offsets are for structures with no mapped layout
+   yet, and say so beside them.
+2. **File what you reproduce.** Anything odd that a faithful reconstruction keeps (a missing check, a busy wait, a
+   limit, behaviour that differs from the server) gets a row in `records/bugs.tsv` in the same patch, and a comment at
+   the code pointing to it.
+3. **Say when a name is made up.** In `records/names.tsv`, a name with no symbol behind it starts its note with
+   `name made up` and names the server function it corresponds to, if any. Confidence is about the identification,
+   not the name.
+4. **CI runs every test.** A new test script is added to a workflow in the same patch (`check.yml`, or
+   `store-replay.yml` for `tests/verify_store_*.py` scripts that replay all three Store exes). A record can't cite a
+   test that CI doesn't run.
+5. **Small patches on the latest `main`.** One subsystem per patch, based on current `main`, with `STATUS.md`
+   regenerated (`python tools/status.py`).
+
 ## Building and testing
 
 `tools/build_recon.py --build <id>` compiles every `.cpp` under `src/` into one Windows DLL for the build's

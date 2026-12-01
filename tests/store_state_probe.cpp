@@ -4,7 +4,7 @@
 #include <cstdint>
 extern "C" {StoreRenderTarget store_renderTargets[72];unsigned store_shaderImageSlotCount;}
 #define MS __attribute__((ms_abi))
-struct Event {unsigned id, data[8];};struct Capture {unsigned n,bad;Event events[32];unsigned char source[0x1b70],state[0x5420];};
+struct Event {unsigned id, data[8];};struct Capture {unsigned n,bad;Event events[32];alignas(16) unsigned char source[0x1b70];alignas(16) unsigned char state[0x5420];};
 static Capture cap;static void *slots[54],**dev=slots;static unsigned char input[0x150];static float color[4];static StoreRenderTarget *table;
 static Event &ev(unsigned n,void *self){if(self!=&dev)++cap.bad;auto &e=cap.events[cap.n++];e.id=n;return e;}
 static void MS unbind(void *self,unsigned i,unsigned count,void *const *p){auto &e=ev(8,self);e.data[0]=i;e.data[1]=count;if(*p)++cap.bad;}

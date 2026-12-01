@@ -402,3 +402,31 @@ t6mp_msstore	140409EA0	matches	src/ui/ui_motd.cpp	MOTD_ParseEliteImage; tests/re
 t6mp_msstore	140409F00	matches	src/ui/ui_motd.cpp	MOTD_ParseFounderImage; tests/replay/verify_ui_motd.py
 t6mp_msstore	140409F60	matches	src/ui/ui_motd.cpp	MOTD_ParseDataEntry; tests/replay/verify_ui_motd.py
 t6mp_msstore	14040A860	matches	src/ui/ui_motd.cpp	MOTD_Parse; tests/replay/verify_ui_motd.py
+t6mp_msstore	140736BA0	matches	src/gfx_d3d/rb_backend.cpp	RB_UploadDynamicBuffers; tests/differential/test_rb_backend.py
+t6mp_msstore	14071B200	matches	src/gfx_d3d/r_buffer_store.cpp	R_InitDynamicMesh; tests/verify_store_buffer.py, tests/differential/test_r_state.py
+t6mp_msstore	140719C70	matches	src/gfx_d3d/r_pipeline_state_store.cpp	Load_CreateMaterialPixelShader; tests/verify_store_pipeline_state.py, tests/differential/test_r_state.py
+t6mp_msstore	140719D10	matches	src/gfx_d3d/r_pipeline_state_store.cpp	Load_CreateMaterialVertexShader; tests/verify_store_pipeline_state.py, tests/differential/test_r_state.py
+t6mp_msstore	140719AB0	matches	src/gfx_d3d/r_pipeline_state_store.cpp	Store_CreateStateBits; tests/verify_store_pipeline_state.py, tests/differential/test_r_state.py
+t6mp_msstore	1407665C0	matches	src/gfx_d3d/r_pipeline_state_store.cpp	R_HW_CreateBlendState; tests/verify_store_pipeline_state.py, tests/differential/test_r_state.py
+t6mp_msstore	1407666D0	matches	src/gfx_d3d/r_pipeline_state_store.cpp	R_HW_CreateDepthStencilState; tests/verify_store_pipeline_state.py, tests/differential/test_r_state.py
+t6mp_msstore	14072B110	matches	src/gfx_d3d/r_pipeline_state_store.cpp	R_ChangeDepthRange; tests/verify_store_pipeline_state.py, tests/differential/test_r_state.py
+t6mp_msstore	140766400	matches	src/gfx_d3d/r_pipeline_state_store.cpp	R_ClearAllStreamSources; tests/verify_store_pipeline_state.py, tests/differential/test_r_state.py
+t6mp_msstore	140717650	matches	src/gfx_d3d/r_pipeline_state_store.cpp	R_ShutdownCmdBufState; tests/verify_store_pipeline_state.py, tests/differential/test_r_state.py
+t6mp_msstore	1407664D0	matches	src/gfx_d3d/r_pipeline_state_store.cpp	R_DrawIndexedPrimitive; tests/verify_store_pipeline_state.py, tests/differential/test_r_state.py
+t6mp_msstore	14072C680	matches	src/gfx_d3d/r_pipeline_state_store.cpp	R_Resolve; tests/verify_store_pipeline_state.py, tests/differential/test_r_state.py
+t6mp_msstore	14072B330	matches	src/gfx_d3d/r_pipeline_state_store.cpp	Store_SetState; tests/verify_store_pipeline_state.py, tests/differential/test_r_state.py
+t6mp_msstore	14073D540	matches	src/gfx_d3d/r_pipeline_state_store.cpp	Store_SetStreamSource; tests/verify_store_pipeline_state.py, tests/differential/test_r_state.py
+t6mp_msstore	14072AF10	matches	src/gfx_d3d/r_pipeline_state_store.cpp	R_HW_ForceSamplerState; tests/verify_store_pipeline_state.py, tests/differential/test_r_state.py
+t6mp_msstore	1407743E0	matches	src/gfx_d3d/r_pipeline_state_store.cpp	R_SetIndexDataIndexCount; tests/verify_store_pipeline_state.py, tests/differential/test_r_state.py
+t6mp_msstore	140774700	matches	src/gfx_d3d/r_pipeline_state_store.cpp	Store_SetVertexData; tests/verify_store_pipeline_state.py, tests/differential/test_r_state.py
+t6mp_msstore	140774530	matches	src/gfx_d3d/r_pipeline_state_store.cpp	R_UpdateVertexDecl; tests/verify_store_pipeline_state.py, tests/differential/test_r_state.py
+t6mp_msstore	140774620	matches	src/gfx_d3d/r_pipeline_state_store.cpp	R_SetupPass; tests/verify_store_pipeline_state.py, tests/differential/test_r_state.py
+t6mp_msstore	140738A80	matches	src/gfx_d3d/r_buffer_store.cpp	Load_IndexBuffer; tests/verify_store_buffer.py, tests/differential/test_r_state.py
+t6mp_msstore	140738B30	matches	src/gfx_d3d/r_buffer_store.cpp	Load_VertexBuffer; tests/verify_store_buffer.py, tests/differential/test_r_state.py
+t6mp_msstore	140738C00	matches	src/gfx_d3d/r_buffer_store.cpp	R_InitDynamicVertexBufferState; tests/verify_store_buffer.py, tests/differential/test_r_state.py
+t6mp_msstore	140738CB0	matches	src/gfx_d3d/r_buffer_store.cpp	R_InitSkinnedVertexBuffers; tests/verify_store_buffer.py, tests/differential/test_r_state.py
+t6mp_msstore	140738D30	matches	src/gfx_d3d/r_buffer_store.cpp	R_ShutdownSkinnedVertexBuffers; tests/verify_store_buffer.py, tests/differential/test_r_state.py
+t6mp_msstore	140764F20	matches	src/gfx_d3d/r_state_store.cpp	Store_ResetWorldMatrix; tests/verify_store_state.py, tests/differential/test_r_state.py
+t6mp_msstore	140764FC0	matches	src/gfx_d3d/r_state_store.cpp	Store_Set3DView; tests/verify_store_state.py, tests/differential/test_r_state.py
+t6mp_msstore	140766F00	matches	src/gfx_d3d/r_state_store.cpp	R_SetRenderTarget; tests/verify_store_state.py, tests/differential/test_r_state.py
+t6mp_msstore	1407670F0	matches	src/gfx_d3d/r_state_store.cpp	Store_ClearScreen; tests/verify_store_state.py, tests/differential/test_r_state.py
