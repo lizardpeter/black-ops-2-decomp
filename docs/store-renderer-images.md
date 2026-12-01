@@ -536,6 +536,18 @@ viewport depth, so the scene draws in [0, 0.984375] and the view model and the
 "full" range in [0.984375, 1], as on the server. `Store_SetVertexData` has no
 capacity check (`records/bugs.tsv` B0030).
 
+The second batch adds the shader-argument path (code, material and literal
+constants, code and material samplers, per-object arguments), the view and
+matrix state (`R_BeginView`, the `R_Derive*` matrices, `R_GetCodeMatrix`,
+viewports, 2D), `R_InitCmdBufState`, `R_DrawCall`, vertex-declaration building and
+release, reflection probes, BSP streams and the static-model draws, with
+`GfxCmdBufSourceState` mapped. `tests/verify_store_state.py` replays its state
+functions on all three exes; the rest are checked on MP by the differential tests,
+and their ZM and SP copies have the same instruction sequences. Found on the way:
+technique-set release dereferences a cleared pointer when the device retries
+(B0031), material constant and texture lookups have no end-of-table check (B0032),
+and multi-row code pixel constants leave stale cache tags (B0033).
+
 Executed on Linux x86-64 against all three pinned Store originals:
 30,240 buffer and dynamic-mesh comparisons per build (90,720 total),
 28,560 pipeline-state, shader, sampler, pass, stream, draw and resolve

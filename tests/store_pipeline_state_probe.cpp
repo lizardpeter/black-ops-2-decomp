@@ -46,6 +46,8 @@ struct Capture {
     unsigned char cbMapped[4][64];
     unsigned char dynMapped[128];
     unsigned char linkBlock[0x100];
+    alignas(16) unsigned char stableOut[64];   // R_SetupPass: prim.constants[0] for its stable arguments
+    unsigned long long stableTags[16];         // R_SetupPass: vertexConstState[0]
 };
 static Capture cap;
 static int *retryPtr;
@@ -93,15 +95,13 @@ void Com_Error(errorParm_t code,const char *fmt,...){
     mockComError(code,fmt,vtype,vsName,matName);
 }
 
-static void WINAPI mockStableArgs(const StoreCmdBufContext *ctx,unsigned count,const MaterialShaderArgument *arg){
-    auto &e=ev(304);
-    e.words[0]=ctx&&ctx->state==reinterpret_cast<GfxCmdBufState *>(cap.state)?1:0;
-    e.words[1]=count;
-    e.words[2]=static_cast<unsigned>(reinterpret_cast<uintptr_t>(arg)&0xfffu);
+// The original R_SetupPass's call to R_SetPassShaderStableArguments goes to the reconstruction too, so both sides
+// run the same callee and the pass's stable arguments (three literal vertex constants) show in the capture.
+static void WINAPI stableArgsBridge(const StoreCmdBufContext *ctx,unsigned count,const MaterialShaderArgument *arg){
+    R_SetPassShaderStableArguments(ctx,count,arg);
 }
-void R_SetPassShaderStableArguments(const StoreCmdBufContext *ctx,unsigned int count,const MaterialShaderArgument *arg){
-    mockStableArgs(ctx,count,arg);
-}
+static MaterialShaderArgument passArgs[6];
+static float stableLiterals[3][4];
 
 static void stepRetry(){
     *retryPtr=--leftCount?1:0;
@@ -154,8 +154,10 @@ static HRESULT WINAPI mockCreateSampler(void *self,const unsigned *desc,void **o
     return 0;
 }
 static void WINAPI mockPSSetSRV(void *self,unsigned slot,unsigned count,void *const *views){
-    if(self!=&ctxObj||count!=1||*views!=nullptr)++cap.bad;
+    if(self!=&ctxObj||count!=1)++cap.bad;
     auto &e=ev(108);e.words[0]=slot;
+    uintptr_t v=reinterpret_cast<uintptr_t>(views);
+    e.words[1]=(v<0x100000)?static_cast<unsigned>(v):(*views?static_cast<unsigned>(reinterpret_cast<uintptr_t>(*views)&0xffffu):0u);
 }
 static void WINAPI mockPSSetShader(void *self,void *ps,void *inst,unsigned count){
     if(self!=&ctxObj||inst!=nullptr||count!=0)++cap.bad;
@@ -261,7 +263,46 @@ static unsigned WINAPI mockReleaseRes(void *self){
 static void *WINAPI mockMemset(void *dst,int c,__SIZE_TYPE__ n){return memset(dst,c,n);}
 static void *WINAPI mockMemcpy(void *dst,const void *src,__SIZE_TYPE__ n){return memcpy(dst,src,n);}
 
+// Globals and mocks for the second renderer batch
+GfxWorldDraw *g_worldDraw;
+extern "C" {
+const char *store_codeImageNames[55];
+GfxImage *store_grayImage;
+}
+struct GfxWorld;
+GfxWorld *store_world;
+
+static float codeMatRows[8]={1.0f,2.0f,3.0f,4.0f,5.0f,6.0f,7.0f,8.0f};
+static const float *WINAPI mockGetCodeMatrix(GfxCmdBufSourceState *,unsigned idx,unsigned row){
+    auto &e=ev(305);e.words[0]=idx;e.words[1]=row;
+    return codeMatRows;
+}
+const float *R_GetCodeMatrix(GfxCmdBufSourceState *s,unsigned int idx,unsigned int row){
+    return mockGetCodeMatrix(s,idx,row);
+}
+static HRESULT WINAPI mockCreateInputLayout(void *self,const D3D11_INPUT_ELEMENT_DESC *elems,unsigned count,const void *bc,__SIZE_TYPE__ sz,void **out){
+    if(self!=&devObj)++cap.bad;
+    auto &e=ev(11);e.words[0]=count;e.words[1]=bc==progData?1:0;e.words[2]=static_cast<unsigned>(sz);
+    for(unsigned i=0;i<count&&i<4;++i){
+        e.words[3+i*2]=(elems[i].SemanticIndex<<16)|(elems[i].Format<<8)|elems[i].InputSlot;
+        e.words[4+i*2]=elems[i].AlignedByteOffset;
+    }
+    *out=reinterpret_cast<void *>(0x1A7000+count);
+    stepRetry();
+    return 0;
+}
+static void WINAPI mockRSSetScissor(void *self,unsigned count,const D3D11_RECT *r){
+    if(self!=&ctxObj||count!=1)++cap.bad;
+    auto &e=ev(145);memcpy(e.words,r,16);
+}
+static unsigned WINAPI mockReleaseShader(void *self){
+    auto &e=ev(203);e.words[0]=static_cast<unsigned>(reinterpret_cast<uintptr_t>(self)&0xffffu);
+    stepRetry();
+    return 0;
+}
+
 extern "C" void *MockPipeline(unsigned i){
+    devSlots[11]=(void*)mockCreateInputLayout;
     devSlots[12]=(void*)mockCreateVS;
     devSlots[15]=(void*)mockCreatePS;
     devSlots[20]=(void*)mockCreateBlend;
@@ -282,6 +323,7 @@ extern "C" void *MockPipeline(unsigned i){
     ctxSlots[36]=(void*)mockOMSetDS;
     ctxSlots[43]=(void*)mockRSSetState;
     ctxSlots[44]=(void*)mockRSSetVP;
+    ctxSlots[45]=(void*)mockRSSetScissor;
     ctxSlots[47]=(void*)mockCopyResource;
     ctxSlots[57]=(void*)mockResolveSubresource;
     viewSlots[7]=(void*)mockViewGetRes;
@@ -299,7 +341,9 @@ extern "C" void *MockPipeline(unsigned i){
         case 6:return (void*)mockEnterCrit;
         case 7:return (void*)mockLeaveCrit;
         case 8:return (void*)mockComError;
-        default:return (void*)mockStableArgs;
+        case 9:return (void*)stableArgsBridge;
+        case 10:return (void*)mockGetCodeMatrix;
+        default:return (void*)mockReleaseShader;
     }
 }
 
@@ -417,7 +461,17 @@ extern "C" void RunPipeline(void *entry,void *globals,unsigned kind,unsigned bit
     passPtr[0x18]=1;
     passPtr[0x19]=2;
     passPtr[0x1a]=(extra&4)?3:0;
-    put(passPtr,0x20,reinterpret_cast<void *>(0x5000));
+    for(unsigned i=0;i<6;++i){passArgs[i]={};passArgs[i].type=0xff;}
+    for(unsigned i=0;i<3;++i){
+        MaterialShaderArgument &a=passArgs[3+i];   // after the pass's 1 per-prim and 2 per-object arguments
+        a.type=1;a.location.offset=static_cast<unsigned short>(16*i);a.size=16;a.buffer=0;a.u.literalConst=stableLiterals[i];
+        for(unsigned j=0;j<4;++j)stableLiterals[i][j]=static_cast<float>((i*4+j+bits0)&0xff);
+    }
+    put(passPtr,0x20,passArgs+0);
+    if(kind==14){
+        put(cap.state,0x32b0,cap.stableTags+0);
+        put(cap.state,0xd0+0x10c0,cap.stableOut+0);
+    }
     put(cap.state,0x11d0,tech+0);
     put(cap.state,0x11d8,passPtr);
 

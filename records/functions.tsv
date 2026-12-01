@@ -430,3 +430,33 @@ t6mp_msstore	140764F20	matches	src/gfx_d3d/r_state_store.cpp	Store_ResetWorldMat
 t6mp_msstore	140764FC0	matches	src/gfx_d3d/r_state_store.cpp	Store_Set3DView; tests/verify_store_state.py, tests/differential/test_r_state.py
 t6mp_msstore	140766F00	matches	src/gfx_d3d/r_state_store.cpp	R_SetRenderTarget; tests/verify_store_state.py, tests/differential/test_r_state.py
 t6mp_msstore	1407670F0	matches	src/gfx_d3d/r_state_store.cpp	Store_ClearScreen; tests/verify_store_state.py, tests/differential/test_r_state.py
+t6mp_msstore	1407645E0	matches	src/gfx_d3d/r_state_store.cpp	R_InitCmdBufSourceState; tests/verify_store_state.py, tests/differential/test_r_state.py
+t6mp_msstore	1407647D0	matches	src/gfx_d3d/r_state_store.cpp	R_SetDebugShaderFeatures; tests/verify_store_state.py, tests/differential/test_r_state.py
+t6mp_msstore	140764AC0	matches	src/gfx_d3d/r_pipeline_state_store.cpp	R_InitCmdBufState; tests/differential/test_r_state.py
+t6mp_msstore	140764D30	matches	src/gfx_d3d/r_state_store.cpp	R_Set2D; tests/verify_store_state.py, tests/differential/test_r_state.py
+t6mp_msstore	140766320	matches	src/gfx_d3d/r_pipeline_state_store.cpp	R_SetReflectionProbe; tests/differential/test_r_state.py
+t6mp_msstore	140766BC0	matches	src/gfx_d3d/r_state_store.cpp	R_TextureOverride; tests/verify_store_state.py, tests/differential/test_r_state.py
+t6mp_msstore	140766CC0	matches	src/gfx_d3d/r_state_store.cpp	R_GetViewport; tests/verify_store_state.py, tests/differential/test_r_state.py
+t6mp_msstore	140766DD0	matches	src/gfx_d3d/r_state_store.cpp	R_UpdateViewport; tests/verify_store_state.py, tests/differential/test_r_state.py
+t6mp_msstore	1407230B0	matches	src/gfx_d3d/r_state_store.cpp	R_UpdateCodeConstantFromVec4; tests/verify_store_state.py, tests/differential/test_r_state.py
+t6mp_msstore	140773B90	matches	src/gfx_d3d/r_pipeline_state_store.cpp	R_SetVertexShaderConstantFromCode; tests/differential/test_r_state.py
+t6mp_msstore	140773CF0	matches	src/gfx_d3d/r_pipeline_state_store.cpp	R_SetupPassPerObjectArgs; tests/differential/test_r_state.py
+t6mp_msstore	140773EA0	matches	src/gfx_d3d/r_pipeline_state_store.cpp	R_SetPassPixelShaderStableArguments; tests/differential/test_r_state.py
+t6mp_msstore	140774090	matches	src/gfx_d3d/r_pipeline_state_store.cpp	R_SetPassShaderStableArguments; tests/differential/test_r_state.py
+t6mp_msstore	140776890	matches	src/gfx_d3d/r_pipeline_state_store.cpp	R_SetStreamsForBspSurface; tests/differential/test_r_state.py
+t6mp_msstore	140719DA0	matches	src/gfx_d3d/r_pipeline_state_store.cpp	Material_BuildVertexDecl; tests/differential/test_r_state.py
+t6mp_msstore	140719F20	matches	src/gfx_d3d/r_pipeline_state_store.cpp	Load_BuildVertexDecl; tests/differential/test_r_state.py
+t6mp_msstore	14071A000	matches	src/gfx_d3d/r_pipeline_state_store.cpp	Material_ReleaseTechniqueSetResources; tests/differential/test_r_state.py
+t6mp_msstore	1407650C0	matches	src/gfx_d3d/r_state_store.cpp	R_BeginView; tests/differential/test_r_state.py
+t6mp_msstore	1407651B0	matches	src/gfx_d3d/r_state_store.cpp	R_DeriveWorldViewMatrix; tests/differential/test_r_state.py
+t6mp_msstore	1407653C0	matches	src/gfx_d3d/r_state_store.cpp	R_DeriveProjectionMatrix; tests/differential/test_r_state.py
+t6mp_msstore	140765580	matches	src/gfx_d3d/r_state_store.cpp	R_DeriveViewProjectionMatrix; tests/differential/test_r_state.py
+t6mp_msstore	1407657C0	matches	src/gfx_d3d/r_state_store.cpp	R_DeriveWorldViewProjectionMatrix; tests/differential/test_r_state.py
+t6mp_msstore	140765B50	matches	src/gfx_d3d/r_state_store.cpp	R_GenerateWorldOutdoorLookupMatrix; tests/differential/test_r_state.py
+t6mp_msstore	140765F10	matches	src/gfx_d3d/r_state_store.cpp	R_DeriveCodeMatrix; tests/differential/test_r_state.py
+t6mp_msstore	1407671A0	matches	src/gfx_d3d/r_state_store.cpp	R_DrawCall; tests/differential/test_r_state.py
+t6mp_msstore	1407660F0	matches	src/gfx_d3d/r_state_store.cpp	R_GetCodeMatrix; tests/differential/test_r_state.py
+t6mp_msstore	1407751B0	matches	src/gfx_d3d/r_pipeline_state_store.cpp	R_DrawTriangles; tests/differential/test_r_state.py
+t6mp_msstore	1407756A0	matches	src/gfx_d3d/r_pipeline_state_store.cpp	R_DrawStaticModelSurf; tests/differential/test_r_state.py
+t6mp_msstore	140776230	matches	src/gfx_d3d/r_pipeline_state_store.cpp	Store_SetStaticModelWorldMatrix; tests/differential/test_r_state.py
+t6mp_msstore	1407766C0	matches	src/gfx_d3d/r_pipeline_state_store.cpp	R_DrawStaticModelDrawSurfNonOptimized; tests/differential/test_r_state.py

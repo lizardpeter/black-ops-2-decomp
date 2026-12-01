@@ -275,3 +275,20 @@ inline void ID3D11DeviceContext_ResolveSubresource(ID3D11DeviceContext *context,
 	            void(WINAPI *)(ID3D11DeviceContext *, ID3D11Resource *, UINT, ID3D11Resource *, UINT, DXGI_FORMAT),
 	            dst, dstSub, src, srcSub, format);
 }
+
+// D3D11_INPUT_ELEMENT_DESC (size 0x1C on x86, 0x20 on x64) and D3D11_RECT (size 0x10).
+typedef struct D3D11_INPUT_ELEMENT_DESC
+{
+	const char *SemanticName;
+	UINT SemanticIndex;
+	UINT Format;
+	UINT InputSlot;
+	UINT AlignedByteOffset;
+	UINT InputSlotClass;
+	UINT InstanceDataStepRate;
+} D3D11_INPUT_ELEMENT_DESC;
+
+typedef struct D3D11_RECT
+{
+	int left, top, right, bottom;
+} D3D11_RECT;

@@ -61,3 +61,18 @@ extern ID3D11Buffer *constBuffer[4];
 #define DX(name) (::name)
 inline unsigned IUnknown_Release(void *obj){return T6_COM_CALL(obj,2,unsigned(WINAPI *)(void *));}
 int VirtualFree(void *,__SIZE_TYPE__,unsigned);
+typedef struct D3D11_INPUT_ELEMENT_DESC
+{
+    const char *SemanticName;
+    unsigned SemanticIndex;
+    unsigned Format;
+    unsigned InputSlot;
+    unsigned AlignedByteOffset;
+    unsigned InputSlotClass;
+    unsigned InstanceDataStepRate;
+} D3D11_INPUT_ELEMENT_DESC;
+static_assert(sizeof(D3D11_INPUT_ELEMENT_DESC) == 0x20, "D3D11_INPUT_ELEMENT_DESC");
+typedef struct D3D11_RECT
+{
+    int left, top, right, bottom;
+} D3D11_RECT;

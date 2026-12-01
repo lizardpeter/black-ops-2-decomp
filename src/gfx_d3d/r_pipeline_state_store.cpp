@@ -15,10 +15,14 @@ extern const dvar_t *sm_polygonOffsetScale;
 extern const dvar_t *r_texFilterQuality;
 extern GfxStateBits *varGfxStateBits;
 extern ID3D11SamplerState *s_samplerStates[256];
+extern GfxWorldDraw *g_worldDraw;
 extern "C" {
 extern StoreRenderTarget store_renderTargets[72];
 extern unsigned store_shaderImageSlotCount;
 extern volatile int store_totalExternalBytes;
+extern const char *store_codeImageNames[55];
+extern GfxImage *store_grayImage;
+extern GfxWorld *store_world;
 }
 
 namespace {
@@ -38,8 +42,71 @@ const unsigned s_samplerFilterTable[36]={
 const unsigned s_samplerAddressTable[2]={1,3};   // WRAP, CLAMP
 const unsigned DXGI_FORMAT_R16_UINT=57;
 const unsigned D3D11_RTV_DIMENSION_TEXTURE2DMS=6;
-const unsigned MATERIAL_SHADER_ARGUMENT_SIZE=16;  // sizeof(MaterialShaderArgument) on x64
+
+struct StreamDestInfo {
+    const char *semanticName;
+    unsigned char semanticIndex;
+    unsigned char pad[7];
+};
+const StreamDestInfo s_streamDestInfo[16]={
+    {"POSITION",0,{}},
+    {"NORMAL",0,{}},
+    {"COLOR",0,{}},
+    {"COLOR",1,{}},
+    {"DEPTH",0,{}},
+    {"TEXCOORD",0,{}},
+    {"TEXCOORD",1,{}},
+    {"TEXCOORD",2,{}},
+    {"TEXCOORD",3,{}},
+    {"TEXCOORD",4,{}},
+    {"TEXCOORD",5,{}},
+    {"TEXCOORD",6,{}},
+    {"TEXCOORD",7,{}},
+    {"TEXCOORD",8,{}},
+    {"TEXCOORD",9,{}},
+    {"TEXCOORD",10,{}}
+};
+
+// 20 vertex declaration types x 11 source slots x 3 bytes (InputSlot, AlignedByteOffset, DXGI_FORMAT).
+const unsigned char s_streamSourceInfo[20][33]={
+    {0,0,2, 0,16,28, 0,20,16, 0,28,24, 255,0,0, 255,0,0, 255,0,0, 255,0,0, 255,0,0, 255,0,0, 255,0,0},
+    {0,0,2, 0,16,28, 0,20,34, 0,24,24, 0,28,24, 255,0,0, 255,0,0, 255,0,0, 255,0,0, 255,0,0, 255,0,0},
+    {0,0,2, 0,16,28, 0,20,34, 0,24,24, 0,28,24, 2,0,28,  255,0,0, 255,0,0, 255,0,0, 255,0,0, 255,0,0},
+    {0,0,2, 0,16,28, 0,20,16, 0,28,24, 0,32,24, 0,36,16, 255,0,0, 255,0,0, 255,0,0, 255,0,0, 255,0,0},
+    {0,0,2, 0,16,28, 0,20,34, 0,24,24, 0,28,24, 0,32,35, 255,0,0, 255,0,0, 255,0,0, 255,0,0, 255,0,0},
+    {0,0,2, 0,16,28, 0,20,34, 0,24,24, 0,28,24, 0,32,35, 1,0,34,  255,0,0, 255,0,0, 255,0,0, 255,0,0},
+    {0,0,2, 0,16,28, 0,20,34, 0,24,24, 0,28,24, 0,32,35, 1,0,34,  255,0,0, 1,4,28,  255,0,0, 255,0,0},
+    {0,0,2, 0,16,28, 0,20,34, 0,24,24, 0,28,24, 0,32,35, 1,0,10,  255,0,0, 255,0,0, 255,0,0, 255,0,0},
+    {0,0,2, 0,16,28, 0,20,34, 0,24,24, 0,28,24, 0,32,35, 1,0,10,  255,0,0, 1,8,28,  255,0,0, 255,0,0},
+    {0,0,2, 0,16,28, 0,20,34, 0,24,24, 0,28,24, 0,32,35, 1,0,10,  255,0,0, 1,8,28,  1,12,28, 255,0,0},
+    {0,0,2, 0,16,28, 0,20,34, 0,24,24, 0,28,24, 0,32,35, 1,0,10,  1,8,34,  255,0,0, 255,0,0, 255,0,0},
+    {0,0,2, 0,16,28, 0,20,34, 0,24,24, 0,28,24, 0,32,35, 1,0,10,  1,8,34,  1,12,28, 255,0,0, 255,0,0},
+    {0,0,2, 0,16,28, 0,20,34, 0,24,24, 0,28,24, 0,32,35, 1,0,10,  1,8,34,  1,12,28, 1,16,28, 255,0,0},
+    {0,0,2, 0,16,28, 0,20,34, 0,24,24, 0,28,24, 0,32,35, 1,0,10,  1,8,10,  255,0,0, 255,0,0, 255,0,0},
+    {0,0,2, 0,16,28, 0,20,34, 0,24,24, 0,28,24, 0,32,35, 1,0,10,  1,8,10,  1,16,28, 255,0,0, 255,0,0},
+    {0,0,2, 0,16,28, 0,20,34, 0,24,24, 0,28,24, 0,32,35, 1,0,10,  1,8,10,  1,16,28, 1,20,28, 255,0,0},
+    {0,0,2, 255,0,0, 0,12,16, 255,0,0, 255,0,0, 255,0,0, 255,0,0, 255,0,0, 255,0,0, 255,0,0, 255,0,0},
+    {0,0,13,255,0,0, 255,0,0, 255,0,0, 255,0,0, 255,0,0, 255,0,0, 255,0,0, 255,0,0, 255,0,0, 255,0,0},
+    {0,0,6, 0,12,28, 255,0,0, 255,0,0, 255,0,0, 255,0,0, 255,0,0, 255,0,0, 255,0,0, 255,0,0, 255,0,0},
+    {0,0,6, 255,0,0, 0,12,34, 255,0,0, 255,0,0, 255,0,0, 255,0,0, 255,0,0, 255,0,0, 255,0,0, 255,0,0}
+};
+const unsigned char s_vertexDataStride0[20]={0,0,0,44,36,36,36,36,36,36,36,36,36,36,36,36,0,0,0,0};
+const unsigned char s_vertexDataStride1[20]={0,0,0,0,0,4,8,8,12,16,12,16,20,16,20,24,0,0,0,0};
+
+enum MaterialArgumentType : unsigned short {
+    MTL_ARG_MATERIAL_VERTEX_CONST = 0,
+    MTL_ARG_LITERAL_VERTEX_CONST = 1,
+    MTL_ARG_MATERIAL_PIXEL_SAMPLER = 2,
+    MTL_ARG_CODE_VERTEX_CONST = 3,
+    MTL_ARG_CODE_PIXEL_SAMPLER = 4,
+    MTL_ARG_CODE_PIXEL_CONST = 5,
+    MTL_ARG_MATERIAL_PIXEL_CONST = 6,
+    MTL_ARG_LITERAL_PIXEL_CONST = 7
+};
+
+const unsigned CONST_SRC_FIRST_CODE_MATRIX=211;
 struct RenderTargetViewDesc {unsigned Format,ViewDimension,unused[4];};
+
 // Map retried while the device reports it busy (store_142155DFC), as every Store Map and Create call is.
 HRESULT MapRetried(ID3D11Buffer *buffer,unsigned mapType,D3D11_MAPPED_SUBRESOURCE *mapped) {
     HRESULT hr;
@@ -49,6 +116,128 @@ HRESULT MapRetried(ID3D11Buffer *buffer,unsigned mapType,D3D11_MAPPED_SUBRESOURC
     } while(store_142155DFC);
     return hr;
 }
+
+// Inlined R_SetSampler: binds GfxImage* to PSSetShaderResources (slot 8) and updates sampler state via R_HW_ForceSamplerState.
+void BindSampler(GfxCmdBufState *state,unsigned textureIndex,unsigned samplerIndex,unsigned char samplerState,GfxImage *image) {
+    if(state->samplerTexture[textureIndex]!=image) {
+        state->samplerTexture[textureIndex]=image;
+        T6_COM_CALL(state->prim.device,8,void(WINAPI *)(ID3D11DeviceContext *,unsigned,unsigned,GfxImage *),
+                    textureIndex,1u,image);
+    }
+    if(state->refSamplerState[samplerIndex]!=samplerState) {
+        state->refSamplerState[samplerIndex]=samplerState;
+        const unsigned fullState=samplerState;
+        if(state->samplerState[samplerIndex]!=fullState) {
+            R_HW_ForceSamplerState(state->prim.device,samplerIndex,fullState);
+            state->samplerState[samplerIndex]=fullState;
+        }
+    }
+}
+
+void TextureFromCodeError(const GfxCmdBufState *state,unsigned codeSampler) {
+    const char *codeName=store_codeImageNames[codeSampler];
+    Com_Error(ERR_DROP,"Code texture %u '%s' isn't valid. Material='%s', tech='%s', techType=%d\n",
+              codeSampler,codeName?codeName:"noname",state->material->name,state->technique->name,
+              static_cast<int>(state->techType));
+}
+}
+
+// Original Store MP 140719DA0, ZM 140717950, SP 1405C0910: the inner loop of the server's Load_BuildVertexDecl
+// (00A28E10), split out as a helper in the Store build.
+ID3D11InputLayout *Material_BuildVertexDecl(const MaterialStreamRouting *routingData,int streamCount,const unsigned char *sourceTable,const void *program,unsigned int programSize) {
+    D3D11_INPUT_ELEMENT_DESC elemTable[256];
+    unsigned elemCount=0;
+    for(int i=0;i<streamCount;++i) {
+        const unsigned char src=routingData[i].source;
+        const unsigned char *srcInfo=sourceTable+src*3u;
+        const unsigned char streamIndex=srcInfo[0];
+        if(streamIndex==0xff) return nullptr;
+        if(streamIndex!=0xfe) {
+            const unsigned char dest=routingData[i].dest;
+            unsigned insertAt=elemCount;
+            while(insertAt>0 && elemTable[insertAt-1].InputSlot>streamIndex) {
+                elemTable[insertAt]=elemTable[insertAt-1];
+                --insertAt;
+            }
+            D3D11_INPUT_ELEMENT_DESC &elem=elemTable[insertAt];
+            elem.SemanticName=s_streamDestInfo[dest].semanticName;
+            elem.SemanticIndex=s_streamDestInfo[dest].semanticIndex;
+            elem.Format=srcInfo[2];
+            elem.InputSlot=streamIndex;
+            elem.AlignedByteOffset=srcInfo[1];
+            elem.InputSlotClass=0;
+            elem.InstanceDataStepRate=0;
+            ++elemCount;
+        }
+    }
+    ID3D11InputLayout *decl=nullptr;
+    if(DX(device)!=nullptr) {
+        do {  // ID3D11Device::CreateInputLayout (slot 11)
+            T6_COM_CALL(DX(device),11,HRESULT(WINAPI *)(ID3D11Device *,const D3D11_INPUT_ELEMENT_DESC *,unsigned,const void *,__SIZE_TYPE__,ID3D11InputLayout **),
+                        elemTable,elemCount,program,programSize,&decl);
+        } while(store_142155DFC);
+    }
+    return decl;
+}
+
+// Original Store MP 140719F20, ZM 140717AD0, SP 1405C0A90.
+void Load_BuildVertexDecl(MaterialVertexDeclaration **mtlVertDecl,MaterialPass *pass) {
+    MaterialStreamRouting data[16];
+    memcpy(data,(*mtlVertDecl)->routing.data,sizeof(data));
+    for(int vertDeclType=0;vertDeclType<20;++vertDeclType) {
+        if(Dvar_GetBool(store_imageCreateDvar)) {
+            MaterialVertexShader *vs=pass->vertexShader;
+            ID3D11InputLayout *decl=Material_BuildVertexDecl(data,(*mtlVertDecl)->streamCount,
+                                                             s_streamSourceInfo[vertDeclType],
+                                                             vs->loadDef.program,vs->loadDef.programSize);
+            (*mtlVertDecl)->routing.decl[vertDeclType]=decl;
+        } else {
+            (*mtlVertDecl)->routing.decl[vertDeclType]=nullptr;
+        }
+    }
+    (*mtlVertDecl)->isLoaded=true;
+}
+
+// Original Store MP 14071A000, ZM 140717BB0, SP 1405C0B70.
+// Each resource pointer is cleared to nullptr inside the store_142155DFC retry loop (records/bugs.tsv B0031).
+void Material_ReleaseTechniqueSetResources(MaterialTechniqueSet *techniqueSet) {
+    for(int techIndex=0;techIndex<36;++techIndex) {
+        MaterialTechnique *technique=techniqueSet->techniques[techIndex];
+        if(technique==nullptr) continue;
+        for(int passIndex=0;passIndex<static_cast<int>(technique->passCount);++passIndex) {
+            MaterialPass &pass=technique->passArray[passIndex];
+            if(pass.pixelShader->ps!=nullptr) {
+                do {
+                    IUnknown_Release(pass.pixelShader->ps);
+                    const bool retry=store_142155DFC!=0;
+                    pass.pixelShader->ps=nullptr;
+                    if(!retry) break;
+                } while(true);
+            }
+            if(pass.vertexShader->vs!=nullptr) {
+                do {
+                    IUnknown_Release(pass.vertexShader->vs);
+                    const bool retry=store_142155DFC!=0;
+                    pass.vertexShader->vs=nullptr;
+                    if(!retry) break;
+                } while(true);
+            }
+            MaterialVertexDeclaration *decl=pass.vertexDecl;
+            if(decl->isLoaded) {
+                decl->isLoaded=false;
+                for(int declIndex=0;declIndex<20;++declIndex) {
+                    if(decl->routing.decl[declIndex]!=nullptr) {
+                        do {
+                            IUnknown_Release(decl->routing.decl[declIndex]);
+                            const bool retry=store_142155DFC!=0;
+                            decl->routing.decl[declIndex]=nullptr;
+                            if(!retry) break;
+                        } while(true);
+                    }
+                }
+            }
+        }
+    }
 }
 
 // Original Store MP 140719C70, ZM 140717820, SP 1405C07E0.
@@ -209,6 +398,53 @@ void R_ClearAllStreamSources(GfxCmdBufPrimState *state) {
     FlushStreams(state,first,last);
 }
 
+// Original Store MP 140764AC0, ZM 140762600, SP 14060A820.
+void R_InitCmdBufState(GfxCmdBufState *state,const GfxBackEndData *backEndData) {
+    ID3D11DeviceContext *dev=state->prim.device;
+    // The original clears everything but prim.device (kept) and the pointers it sets below (prim.constants[2..3],
+    // vertexConstState, pixelConstState, depthRange*): the memsets follow its ranges.
+    memset(state,0,offsetof(GfxCmdBufState,prim));
+    memset(&state->prim.indexBuffer,0,offsetof(GfxCmdBufPrimState,constants[2])-offsetof(GfxCmdBufPrimState,indexBuffer));
+    memset(&state->prim.constantsDirty,0,offsetof(GfxCmdBufState,depthRangeType)-offsetof(GfxCmdBufState,prim.constantsDirty));
+    memset(state->vertexConstBuffer,0,sizeof(state->vertexConstBuffer));
+    memset(state->pixelConstBuffer,0,sizeof(state->pixelConstBuffer));
+    memset(state->alphaRef,0,offsetof(GfxCmdBufState,renderTargetId)-offsetof(GfxCmdBufState,alphaRef));
+    memset(&state->stateOverride,0,0xb);  // 11 bytes from stateOverride, as the original (backEndData is set below)
+    state->padTail=0;
+    state->prim.device=dev;
+    state->vertexConstState[0]=reinterpret_cast<unsigned long long *>(state->vertexConstBuffer);
+    state->pixelConstState[0]=reinterpret_cast<unsigned long long *>(state->pixelConstBuffer);
+    state->prim.constants[0]=state->prim.constantsBuffer;
+    state->vertexConstState[1]=reinterpret_cast<unsigned long long *>(state->vertexConstBuffer+0x1320);
+    state->pixelConstState[1]=reinterpret_cast<unsigned long long *>(state->pixelConstBuffer+0x1320);
+    state->prim.constants[1]=state->prim.constantsBuffer+0x990;
+    state->vertexConstState[2]=reinterpret_cast<unsigned long long *>(state->vertexConstBuffer+0x1b40);
+    state->pixelConstState[2]=reinterpret_cast<unsigned long long *>(state->pixelConstBuffer+0x1b40);
+    state->prim.constants[2]=state->prim.constantsBuffer+0xda0;
+    state->vertexConstState[3]=reinterpret_cast<unsigned long long *>(state->vertexConstBuffer+0x1f40);
+    state->pixelConstState[3]=reinterpret_cast<unsigned long long *>(state->pixelConstBuffer+0x1f40);
+    state->prim.constants[3]=state->prim.constantsBuffer+0xfa0;
+    state->backEndData=backEndData;
+    state->depthRangeType=GFX_DEPTH_RANGE_FULL;
+    state->depthRangeNear=1.0f;
+    state->depthRangeFar=0.0f;
+    state->renderTargetId=0;
+    const D3D11_RECT scissor={0,0,8192,8192};
+    // RSSetScissorRects (slot 45), OMSetBlendState (slot 35), OMSetDepthStencilState (slot 36), RSSetState (slot 43)
+    T6_COM_CALL(dev,45,void(WINAPI *)(ID3D11DeviceContext *,unsigned,const D3D11_RECT *),1u,&scissor);
+    T6_COM_CALL(dev,35,void(WINAPI *)(ID3D11DeviceContext *,ID3D11BlendState *,const float *,unsigned),nullptr,nullptr,0xffffffffu);
+    T6_COM_CALL(dev,36,void(WINAPI *)(ID3D11DeviceContext *,ID3D11DepthStencilState *,unsigned),nullptr,0u);
+    T6_COM_CALL(dev,43,void(WINAPI *)(ID3D11DeviceContext *,ID3D11RasterizerState *),nullptr);
+    for(unsigned i=0;i<16;++i) {
+        R_HW_ForceSamplerState(state->prim.device,i,1u);
+        state->refSamplerState[i]=1;
+        state->samplerState[i]=1u;
+    }
+    state->prim.vertexDecl=reinterpret_cast<ID3D11InputLayout *>(0xffffffffull);
+    state->pixelShader=reinterpret_cast<const MaterialPixelShader *>(0xffffffffull);
+    state->stateOverride=0;
+}
+
 // Original Store MP 140717650, ZM 140715200, SP 1405BE240.
 void R_ShutdownCmdBufState(GfxCmdBufState *state) {
     if(state->prim.indexBuffer!=nullptr) {  // R_ChangeIndices(&state->prim, nullptr): IASetIndexBuffer (slot 19)
@@ -297,6 +533,37 @@ void Store_SetStreamSource(GfxCmdBufPrimState *state,ID3D11Buffer *buffer,unsign
     FlushStreams(state,first,last);
 }
 
+// Original Store MP 140776890, ZM 1407743D0, SP 140617FF0 (R_SetDoubleStreamSource inlined).
+void R_SetStreamsForBspSurface(GfxCmdBufPrimState *state,const srfTriangles_t *tris) {
+    const int declType=state->vertDeclType;
+    const unsigned stride1=s_vertexDataStride1[declType];
+    const unsigned stride0=s_vertexDataStride0[declType];
+    const unsigned offset0=static_cast<unsigned>(tris->vertexDataOffset0);
+    if(stride1==0) {
+        Store_SetStreamSource(state,g_worldDraw->vd0.vb,offset0,stride0);
+        return;
+    }
+    const unsigned offset1=static_cast<unsigned>(tris->vertexDataOffset1);
+    ID3D11Buffer *vb0=g_worldDraw->vd0.vb;
+    ID3D11Buffer *vb1=g_worldDraw->vd1.vb;
+    int first=-1,last=-1;
+    if(state->streams.vbs[0]!=vb0 || state->streams.offsets[0]!=offset0 || state->streams.strides[0]!=stride0) {
+        state->streams.vbs[0]=vb0;
+        state->streams.offsets[0]=offset0;
+        state->streams.strides[0]=stride0;
+        first=last=0;
+    }
+    if(state->streams.vbs[1]!=vb1 || state->streams.offsets[1]!=offset1 || state->streams.strides[1]!=stride1) {
+        state->streams.vbs[1]=vb1;
+        state->streams.offsets[1]=offset1;
+        state->streams.strides[1]=stride1;
+        if(first<0) first=1;
+        last=1;
+    }
+    ClearStreams(state,2,first,last);
+    FlushStreams(state,first,last);
+}
+
 // Original Store MP 14072AF10, ZM 140728AC0, SP 1405CBFE0: creates the sampler state on first use, then
 // PSSetSamplers (slot 10).
 void R_HW_ForceSamplerState(ID3D11DeviceContext *device,unsigned int samplerIndex,unsigned int samplerState) {
@@ -318,6 +585,25 @@ void R_HW_ForceSamplerState(ID3D11DeviceContext *device,unsigned int samplerInde
         } while(store_142155DFC);
     }
     T6_COM_CALL(device,10,void(WINAPI *)(ID3D11DeviceContext *,unsigned,unsigned,ID3D11SamplerState *const *),samplerIndex,1u,slot);
+}
+
+// Original Store MP 140766320, ZM 140763E60, SP 14060C080.
+void R_SetReflectionProbe(const StoreCmdBufContext *context,unsigned int reflectionProbeIndex) {
+    GfxCmdBufState *state=context->state;
+    if((state->pass->customSamplerFlags&1u)==0) return;
+    GfxTexture *probeTex=&g_worldDraw->reflectionProbeTextures[reflectionProbeIndex];
+    if(reinterpret_cast<GfxTexture *>(state->samplerTexture[15])!=probeTex) {
+        state->samplerTexture[15]=reinterpret_cast<GfxImage *>(probeTex);
+        T6_COM_CALL(state->prim.device,8,void(WINAPI *)(ID3D11DeviceContext *,unsigned,unsigned,GfxTexture *),
+                    15u,1u,probeTex);
+        if(state->samplerState[15]!=0x72u) {
+            state->samplerState[15]=0x72u;
+            R_HW_ForceSamplerState(state->prim.device,15u,0x72u);
+        }
+        const GfxReflectionProbe &probe=g_worldDraw->reflectionProbes[reflectionProbeIndex];
+        memcpy(state->prim.constants[3]+0x80,&probe.lightingSH,sizeof(GfxLightingSH));
+        state->prim.constantsDirty[3]=true;
+    }
 }
 
 // Original Store MP 1407743E0, ZM 140771F20, SP 140615BA0: appends 16-bit indices to the frame's dynamic index buffer
@@ -370,13 +656,13 @@ void R_UpdateVertexDecl(GfxCmdBufState *state) {
     const MaterialPass *pass=state->pass;
     const MaterialVertexDeclaration *decl=pass->vertexDecl;
     const MaterialVertexShader *shader=pass->vertexShader;
-    ID3D11InputLayout *layout=decl?decl->decl[state->prim.vertDeclType]:nullptr;
+    ID3D11InputLayout *layout=decl?decl->routing.decl[state->prim.vertDeclType]:nullptr;
     if(state->prim.vertexDecl!=layout) {  // IASetInputLayout (slot 17)
         T6_COM_CALL(state->prim.device,17,void(WINAPI *)(ID3D11DeviceContext *,ID3D11InputLayout *),layout);
         state->prim.vertexDecl=layout;
         decl=pass->vertexDecl;
     }
-    if(decl->decl[state->prim.vertDeclType]==nullptr) {
+    if(decl->routing.decl[state->prim.vertDeclType]==nullptr) {
         Com_Error(ERR_FATAL,"Vertex type %i doesn't have the information used by shader %s in material %s\n",
                   state->prim.vertDeclType,shader->name,state->material->name);
     }
@@ -384,6 +670,185 @@ void R_UpdateVertexDecl(GfxCmdBufState *state) {
         T6_COM_CALL(state->prim.device,11,void(WINAPI *)(ID3D11DeviceContext *,ID3D11VertexShader *,void *,unsigned),
                     shader?shader->vs:nullptr,nullptr,0u);
         state->vertexShader=shader;
+    }
+}
+
+// Original Store MP 140773B90, ZM 1407716D0, SP 140615350.
+void R_SetVertexShaderConstantFromCode(const StoreCmdBufContext *context,const MaterialShaderArgument *routingData) {
+    GfxCmdBufSourceState *source=context->source;
+    GfxCmdBufState *state=context->state;
+    const unsigned buffer=routingData->buffer;
+    const unsigned offset=routingData->location.offset;
+    unsigned long long *slot=&state->vertexConstState[buffer][offset>>2];
+    const unsigned index=routingData->u.codeConst.index;
+    const unsigned rawBits=routingData->u.rawBits;
+    const unsigned long long highBits=static_cast<unsigned long long>(rawBits)<<32;
+    if(index>=CONST_SRC_FIRST_CODE_MATRIX) {
+        const unsigned matrixGroup=(index-CONST_SRC_FIRST_CODE_MATRIX)>>2;
+        const unsigned long long tag=highBits|source->matrixVersions[matrixGroup];
+        if(*slot==tag) return;
+        *slot=tag;
+        const unsigned rowCount=rawBits>>24;
+        for(unsigned r=1;r<rowCount;++r) slot[r]=~0ull;
+        const float *matrixRows=R_GetCodeMatrix(source,index,routingData->u.codeConst.firstRow);
+        memcpy(state->prim.constants[buffer]+offset,matrixRows,static_cast<__SIZE_TYPE__>(rowCount<<4));
+        state->prim.constantsDirty[buffer]=true;
+    } else {
+        const unsigned long long tag=highBits|source->constVersions[index];
+        if(*slot==tag) return;
+        *slot=tag;
+        memcpy(state->prim.constants[buffer]+offset,source->input.consts[index],16);
+        state->prim.constantsDirty[buffer]=true;
+    }
+}
+
+// Original Store MP 140773CF0, ZM 140771830, SP 1406154B0 (R_SetPassShaderObjectArguments inlined).
+void R_SetupPassPerObjectArgs(const StoreCmdBufContext *context) {
+    GfxCmdBufState *state=context->state;
+    const MaterialPass *pass=state->pass;
+    unsigned argCount=pass->perObjArgCount;
+    if(argCount==0) return;
+    const MaterialShaderArgument *arg=pass->args+pass->perPrimArgCount;
+    while(arg->type==MTL_ARG_CODE_VERTEX_CONST) {
+        R_SetVertexShaderConstantFromCode(context,arg);
+        ++arg;
+        if(--argCount==0) return;
+    }
+    if(arg->type!=MTL_ARG_CODE_PIXEL_SAMPLER) return;
+    GfxCmdBufSourceState *source=context->source;
+    GfxCmdBufState *samplerState=context->state;
+    do {
+        const unsigned codeSampler=arg->u.codeSampler;
+        GfxImage *image=source->input.codeImages[codeSampler];
+        const unsigned char sampState=source->input.codeImageSamplerStates[codeSampler];
+        if(image==nullptr) TextureFromCodeError(state,codeSampler);
+        BindSampler(samplerState,arg->location.textureIndex,arg->location.samplerIndex,sampState,image);
+        ++arg;
+        if(--argCount==0) return;
+    } while(arg->type==MTL_ARG_CODE_PIXEL_SAMPLER);
+}
+
+// Original Store MP 140773EA0, ZM 1407719E0, SP 140615660.
+// Like R_SetPassShaderStableArguments, the material->constantTable lookup has no bounds check in the Store build
+// (records/bugs.tsv B0032), and MTL_ARG_CODE_PIXEL_CONST only invalidates the first cache slot even when rowCount > 1
+// (records/bugs.tsv B0033).
+void R_SetPassPixelShaderStableArguments(const StoreCmdBufContext *context,unsigned int argCount,const MaterialShaderArgument *arg) {
+    const Material *material=context->state->material;
+    while(arg->type<MTL_ARG_CODE_PIXEL_CONST) {
+        ++arg;
+        if(--argCount==0) return;
+    }
+    if(arg->type==MTL_ARG_CODE_PIXEL_CONST) {
+        do {
+            const unsigned rawBits=arg->u.rawBits;
+            const unsigned index=arg->u.codeConst.index;
+            const unsigned buffer=arg->buffer;
+            const unsigned offset=arg->location.offset;
+            const unsigned long long tag=(static_cast<unsigned long long>(context->source->constVersions[index])<<32)|rawBits;
+            unsigned long long *slot=&context->state->pixelConstState[buffer][offset>>2];
+            if(*slot!=tag) {
+                *slot=tag;
+                GfxCmdBufState *state=context->state;
+                const unsigned bytes=(rawBits>>24)<<4;
+                memcpy(state->prim.constants[buffer]+offset,context->source->input.consts[index],bytes);
+                state->prim.constantsDirty[buffer]=true;
+            }
+            ++arg;
+            if(--argCount==0) return;
+        } while(arg->type==MTL_ARG_CODE_PIXEL_CONST);
+    }
+    const MaterialConstantDef *constDef=material->constantTable;
+    if(arg->type==MTL_ARG_MATERIAL_PIXEL_CONST) {
+        do {
+            while(constDef->nameHash!=arg->u.nameHash) ++constDef;
+            GfxCmdBufState *state=context->state;
+            const unsigned offset=arg->location.offset;
+            const unsigned buffer=arg->buffer;
+            state->pixelConstState[buffer][offset>>2]=~0ull;
+            memcpy(state->prim.constants[buffer]+offset,constDef->literal,arg->size);
+            state->prim.constantsDirty[buffer]=true;
+            ++arg;
+            if(--argCount==0) return;
+        } while(arg->type==MTL_ARG_MATERIAL_PIXEL_CONST);
+    }
+    if(arg->type==MTL_ARG_LITERAL_PIXEL_CONST) {
+        do {
+            GfxCmdBufState *state=context->state;
+            const unsigned offset=arg->location.offset;
+            const unsigned buffer=arg->buffer;
+            state->pixelConstState[buffer][offset>>2]=~0ull;
+            memcpy(state->prim.constants[buffer]+offset,arg->u.literalConst,arg->size);
+            state->prim.constantsDirty[buffer]=true;
+            ++arg;
+            if(--argCount==0) return;
+        } while(arg->type==MTL_ARG_LITERAL_PIXEL_CONST);
+    }
+}
+
+// Original Store MP 140774090, ZM 140771BD0, SP 140615850.
+// The server's end-of-table asserts on material->constantTable and material->textureTable are compiled out in the
+// Store build, leaving unbounded linear pointer scans if a hash is missing (records/bugs.tsv B0032).
+void R_SetPassShaderStableArguments(const StoreCmdBufContext *context,unsigned int argCount,const MaterialShaderArgument *arg) {
+    const Material *material=context->state->material;
+    const MaterialConstantDef *constDef=material->constantTable;
+    if(constDef!=nullptr && arg->type==MTL_ARG_MATERIAL_VERTEX_CONST) {
+        do {
+            while(constDef->nameHash!=arg->u.nameHash) ++constDef;
+            GfxCmdBufState *state=context->state;
+            const unsigned offset=arg->location.offset;
+            const unsigned buffer=arg->buffer;
+            state->vertexConstState[buffer][offset>>2]=~0ull;
+            memcpy(state->prim.constants[buffer]+offset,constDef->literal,arg->size);
+            state->prim.constantsDirty[buffer]=true;
+            ++arg;
+            if(--argCount==0) return;
+        } while(arg->type==MTL_ARG_MATERIAL_VERTEX_CONST);
+    }
+    if(arg->type==MTL_ARG_LITERAL_VERTEX_CONST) {
+        do {
+            GfxCmdBufState *state=context->state;
+            const unsigned offset=arg->location.offset;
+            const unsigned buffer=arg->buffer;
+            state->vertexConstState[buffer][offset>>2]=~0ull;
+            memcpy(state->prim.constants[buffer]+offset,arg->u.literalConst,arg->size);
+            state->prim.constantsDirty[buffer]=true;
+            ++arg;
+            if(--argCount==0) return;
+        } while(arg->type==MTL_ARG_LITERAL_VERTEX_CONST);
+    }
+    const MaterialTextureDef *texDef=material->textureTable;
+    if(arg->type==MTL_ARG_MATERIAL_PIXEL_SAMPLER) {
+        do {
+            const Material *curMat=context->state->material;
+            while(texDef->nameHash!=arg->u.nameHash) ++texDef;
+            GfxImage *image=texDef->image;
+            const unsigned char sampState=texDef->samplerState;
+            if(texDef->isMatureContent!=0 && GfxBackEndData_hideMatureContent(context->source->input.data)!=0) {
+                if((curMat->surfaceTypeBits&0xe0000000u)>0x20000000u) image=store_grayImage;
+            }
+            BindSampler(context->state,arg->location.textureIndex,arg->location.samplerIndex,sampState,image);
+            ++arg;
+            if(--argCount==0) return;
+        } while(arg->type==MTL_ARG_MATERIAL_PIXEL_SAMPLER);
+    }
+    if(arg->type==MTL_ARG_CODE_VERTEX_CONST) {
+        do {
+            R_SetVertexShaderConstantFromCode(context,arg);
+            ++arg;
+            if(--argCount==0) return;
+        } while(arg->type==MTL_ARG_CODE_VERTEX_CONST);
+    }
+    if(arg->type==MTL_ARG_CODE_PIXEL_SAMPLER) {
+        do {
+            const unsigned codeSampler=arg->u.codeSampler;
+            GfxCmdBufSourceState *source=context->source;
+            GfxImage *image=source->input.codeImages[codeSampler];
+            const unsigned char sampState=source->input.codeImageSamplerStates[codeSampler];
+            if(image==nullptr) TextureFromCodeError(context->state,codeSampler);
+            BindSampler(context->state,arg->location.textureIndex,arg->location.samplerIndex,sampState,image);
+            ++arg;
+            if(--argCount==0) return;
+        } while(arg->type==MTL_ARG_CODE_PIXEL_SAMPLER);
     }
 }
 
@@ -402,9 +867,113 @@ void R_SetupPass(const StoreCmdBufContext *context,unsigned int passIndex) {
         state->pixelShader=pixelShader;
     }
     if(pass->stableArgCount!=0) {
-        const auto *args=reinterpret_cast<const unsigned char *>(pass->args)+
-                         static_cast<unsigned>(pass->perPrimArgCount+pass->perObjArgCount)*MATERIAL_SHADER_ARGUMENT_SIZE;
-        R_SetPassShaderStableArguments(context,pass->stableArgCount,reinterpret_cast<const MaterialShaderArgument *>(args));
+        const MaterialShaderArgument *args=pass->args+pass->perPrimArgCount+pass->perObjArgCount;
+        R_SetPassShaderStableArguments(context,pass->stableArgCount,args);
+    }
+}
+
+// Original Store MP 1407751B0, ZM 140772CF0, SP 140616910.
+void R_DrawTriangles(const StoreCmdBufContext *context,const StoreBspSurface *surface,const StoreBspTriRange *range) {
+    GfxCmdBufState *state=context->state;
+    GfxDrawPrimArgs args{range->vertexCount,range->triCount,range->baseIndex};
+    if(state->prim.indexBuffer!=surface->ib) {  // IASetIndexBuffer (slot 19)
+        state->prim.indexBuffer=surface->ib;
+        T6_COM_CALL(state->prim.device,19,void(WINAPI *)(ID3D11DeviceContext *,ID3D11Buffer *,unsigned,unsigned),
+                    surface->ib,0x39u,0u);
+    }
+    state->prim.vertDeclType=1;
+    R_UpdateVertexDecl(state);
+    Store_SetStreamSource(&state->prim,surface->vb,0u,0x20u);
+    const MaterialPass *pass=state->pass;
+    if(pass->perPrimArgCount!=0) {
+        const MaterialShaderArgument *arg=pass->args;
+        unsigned count=pass->perPrimArgCount;
+        while(arg->type==MTL_ARG_CODE_VERTEX_CONST) {
+            R_SetVertexShaderConstantFromCode(context,arg);
+            ++arg;
+            if(--count==0) break;
+        }
+    }
+    R_DrawIndexedPrimitive(state,&state->prim,&args);
+}
+
+// Original Store MP 1407756A0, ZM 1407731E0, SP 140616E00.
+void R_DrawStaticModelSurf(const StoreStaticModelDrawSurf *drawSurf,const StoreCmdBufContext *context) {
+    GfxCmdBufState *state=context->state;
+    const StoreXSurface *xsurf=drawSurf->xsurf;
+    GfxDrawPrimArgs args{xsurf->vertexCount,xsurf->triCount,0};
+    if(state->prim.indexBuffer!=xsurf->ib) {  // IASetIndexBuffer (slot 19)
+        state->prim.indexBuffer=xsurf->ib;
+        T6_COM_CALL(state->prim.device,19,void(WINAPI *)(ID3D11DeviceContext *,ID3D11Buffer *,unsigned,unsigned),
+                    xsurf->ib,0x39u,0u);
+    }
+    float ref[3]={0.0f,0.0f,0.0f};
+    if(drawSurf->cullDist!=0.0f) {
+        ref[0]=drawSurf->lightingOrigin[0];
+        ref[1]=drawSurf->lightingOrigin[1];
+        ref[2]=drawSurf->lightingOrigin[2];
+    }
+    const GfxStaticModelDrawInst *insts=GfxWorld_smodelDrawInsts(store_world);
+    for(unsigned i=0;i<drawSurf->instCount;++i) {
+        const GfxStaticModelDrawInst &inst=insts[drawSurf->instIndices[i]];
+        const float s=inst.scale;
+        float (*dst)[4]=reinterpret_cast<float (*)[4]>(state->prim.constants[3]);
+        dst[0][0]=inst.axis[0][0]*s; dst[0][1]=inst.axis[1][0]*s; dst[0][2]=inst.axis[2][0]*s; dst[0][3]=inst.origin[0]-ref[0];
+        dst[1][0]=inst.axis[0][1]*s; dst[1][1]=inst.axis[1][1]*s; dst[1][2]=inst.axis[2][1]*s; dst[1][3]=inst.origin[1]-ref[1];
+        dst[2][0]=inst.axis[0][2]*s; dst[2][1]=inst.axis[1][2]*s; dst[2][2]=inst.axis[2][2]*s; dst[2][3]=inst.origin[2]-ref[2];
+        dst[3][0]=0.0f; dst[3][1]=0.0f; dst[3][2]=0.0f; dst[3][3]=1.0f;
+        state->prim.constantsDirty[3]=true;
+        R_DrawIndexedPrimitive(state,&state->prim,&args);
+    }
+}
+
+// Original Store MP 140776230, ZM 140773D70, SP 140617990 (inlined on server in R_DrawStaticModelDrawSurfNonOptimized).
+void Store_SetStaticModelWorldMatrix(const GfxStaticModelDrawInst *smodelDrawInst,GfxCmdBufSourceState *source) {
+    ++source->matrixVersions[0];
+    ++source->matrixVersions[3];
+    ++source->matrixVersions[5];
+    ++source->matrixVersions[7];
+    source->constVersions[211]=source->matrixVersions[0];
+    const float s=smodelDrawInst->scale;
+    float (*m)[4]=source->matrices.matrix[0].m;
+    m[0][0]=smodelDrawInst->axis[0][0]*s; m[0][1]=smodelDrawInst->axis[0][1]*s; m[0][2]=smodelDrawInst->axis[0][2]*s; m[0][3]=0.0f;
+    m[1][0]=smodelDrawInst->axis[1][0]*s; m[1][1]=smodelDrawInst->axis[1][1]*s; m[1][2]=smodelDrawInst->axis[1][2]*s; m[1][3]=0.0f;
+    m[2][0]=smodelDrawInst->axis[2][0]*s; m[2][1]=smodelDrawInst->axis[2][1]*s; m[2][2]=smodelDrawInst->axis[2][2]*s; m[2][3]=0.0f;
+    m[3][0]=smodelDrawInst->origin[0]-source->eyeOffset[0];
+    m[3][1]=smodelDrawInst->origin[1]-source->eyeOffset[1];
+    m[3][2]=smodelDrawInst->origin[2]-source->eyeOffset[2];
+    m[3][3]=1.0f;
+}
+
+// Original Store MP 1407766C0, ZM 140774200, SP 140617E20.
+void R_DrawStaticModelDrawSurfNonOptimized(const StoreStaticModelDrawSurfList *list,const StoreCmdBufContext *context) {
+    R_SetupPassPerObjectArgs(context);
+    while(list->instCount!=0) {
+        GfxCmdBufState *state=context->state;
+        const StoreXSurface *xsurf=list->xsurf;
+        GfxDrawPrimArgs args{xsurf->vertexCount,xsurf->triCount,0};
+        state->prim.vertDeclType=1;
+        R_UpdateVertexDecl(state);
+        args.baseIndex=R_SetIndexDataIndexCount(state,xsurf->indices,xsurf->triCount*3);
+        const int vertOffset=Store_SetVertexData(state,xsurf->verts,xsurf->vertexCount);
+        Store_SetStreamSource(&state->prim,GfxBackEndData_dynamicVertexBuffer(state->backEndData)->buffer,static_cast<unsigned>(vertOffset),0x20u);
+        const GfxStaticModelDrawInst *insts=GfxWorld_smodelDrawInsts(store_world);
+        for(unsigned i=0;i<list->instCount;++i) {
+            Store_SetStaticModelWorldMatrix(&insts[list->instIndices[i]],context->source);
+            const MaterialPass *pass=state->pass;
+            if(pass->perPrimArgCount!=0) {
+                const MaterialShaderArgument *arg=pass->args;
+                unsigned count=pass->perPrimArgCount;
+                while(arg->type==MTL_ARG_CODE_VERTEX_CONST) {
+                    R_SetVertexShaderConstantFromCode(context,arg);
+                    ++arg;
+                    if(--count==0) break;
+                }
+            }
+            R_DrawIndexedPrimitive(state,&state->prim,&args);
+        }
+        list=reinterpret_cast<const StoreStaticModelDrawSurfList *>(
+            reinterpret_cast<const char *>(list->instIndices)+((list->instCount+1u)>>1)*4u);
     }
 }
 #endif
