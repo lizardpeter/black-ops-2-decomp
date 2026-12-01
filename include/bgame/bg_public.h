@@ -79,6 +79,25 @@ enum PenetrateType
 	PENETRATE_TYPE_LARGE = 3,
 };
 
+enum weapInventoryType_t
+{
+	WEAPINVENTORY_PRIMARY = 0,
+	WEAPINVENTORY_OFFHAND = 1,
+	WEAPINVENTORY_ITEM = 2,
+	WEAPINVENTORY_ALTMODE = 3,
+	WEAPINVENTORY_MELEE = 4,
+	WEAPINVENTORY_DWLEFTHAND = 5,
+};
+
+enum weaponIconRatioType_t
+{
+	WEAPON_ICON_RATIO_1TO1 = 0,
+	WEAPON_ICON_RATIO_2TO1 = 1,
+	WEAPON_ICON_RATIO_4TO1 = 2,
+};
+
+struct Material;
+
 enum eAttachment
 {
 	ATTACHMENT_STACKFIRE = 0x18,  // the only value reconstructed code tests (BG_GetFireType)
@@ -97,7 +116,8 @@ struct WeaponDef
 {
 	unsigned char unknown0[T6_OFF(0x24, 0x3C)];
 	PenetrateType penetrateType;
-	unsigned char unknown28[T6_OFF(0x8, 0x8)];
+	unsigned char unknown28[T6_OFF(0x4, 0x4)];
+	weapInventoryType_t inventoryType;
 	weapFireType_t fireType;
 	unsigned char unknown34[T6_OFF(0x10, 0x14)];
 	int iJamFireTime;
@@ -105,7 +125,9 @@ struct WeaponDef
 	int iFireTime;
 	unsigned char unknown46C[T6_OFF(0x30, 0x30)];
 	int iReloadAddTime;
-	unsigned char unknown4A0[T6_OFF(0xEC, 0xF0)];
+	unsigned char unknown4A0[T6_OFF(0xC8, 0xC8)];
+	float stackFireAccuracyDecay;
+	unsigned char unknown56C[T6_OFF(0x20, 0x24)];
 	float adsMoveSpeedScale;
 	unsigned char unknown590[T6_OFF(0x54, 0x54)];
 	float fAdsIdleAmount;
@@ -114,10 +136,12 @@ struct WeaponDef
 };
 static_assert(sizeof(WeaponDef) == T6_OFF(0x990, 0xC40), "WeaponDef");
 static_assert(__builtin_offsetof(WeaponDef, penetrateType) == T6_OFF(0x24, 0x3C), "WeaponDef.penetrateType");
+static_assert(__builtin_offsetof(WeaponDef, inventoryType) == T6_OFF(0x2C, 0x44), "WeaponDef.inventoryType");
 static_assert(__builtin_offsetof(WeaponDef, fireType) == T6_OFF(0x30, 0x48), "WeaponDef.fireType");
 static_assert(__builtin_offsetof(WeaponDef, iJamFireTime) == T6_OFF(0x44, 0x60), "WeaponDef.iJamFireTime");
 static_assert(__builtin_offsetof(WeaponDef, iFireTime) == T6_OFF(0x468, 0x634), "WeaponDef.iFireTime");
 static_assert(__builtin_offsetof(WeaponDef, iReloadAddTime) == T6_OFF(0x49C, 0x668), "WeaponDef.iReloadAddTime");
+static_assert(__builtin_offsetof(WeaponDef, stackFireAccuracyDecay) == T6_OFF(0x568, 0x734), "WeaponDef.stackFireAccuracyDecay");
 static_assert(__builtin_offsetof(WeaponDef, adsMoveSpeedScale) == T6_OFF(0x58C, 0x75C), "WeaponDef.adsMoveSpeedScale");
 static_assert(__builtin_offsetof(WeaponDef, fAdsIdleAmount) == T6_OFF(0x5E4, 0x7B4), "WeaponDef.fAdsIdleAmount");
 static_assert(__builtin_offsetof(WeaponDef, fHipIdleAmount) == T6_OFF(0x5E8, 0x7B8), "WeaponDef.fHipIdleAmount");
@@ -139,7 +163,8 @@ struct WeaponAttachment
 	unsigned char unknown38[T6_OFF(0xC, 0xC)];
 	float fAdsZoomInFrac;
 	float fAdsZoomOutFrac;
-	unsigned char unknown4C[T6_OFF(0x14, 0x14)];
+	unsigned char unknown4C[T6_OFF(0x10, 0x10)];
+	float fAdsViewKickCenterSpeedScale;
 	float fAdsIdleAmountScale;
 	unsigned char unknown64[T6_OFF(0x38, 0x38)];
 	float adsMoveSpeedScale;
@@ -150,7 +175,9 @@ struct WeaponAttachment
 	float fReloadAddTimeScale;
 	float fReloadQuickTimeScale;
 	float fReloadQuickEmptyTimeScale;
-	unsigned char unknownD4[T6_OFF(0x48, 0x4C)];
+	unsigned char unknownD4[T6_OFF(0x24, 0x24)];
+	float stackFireAccuracyDecay;
+	unsigned char unknownFC[T6_OFF(0x20, 0x24)];
 };
 static_assert(sizeof(WeaponAttachment) == T6_OFF(0x11C, 0x128), "WeaponAttachment");
 static_assert(__builtin_offsetof(WeaponAttachment, attachmentType) == T6_OFF(0x8, 0x10), "WeaponAttachment.attachmentType");
@@ -162,6 +189,7 @@ static_assert(__builtin_offsetof(WeaponAttachment, bDualMag) == T6_OFF(0x2D, 0x3
 static_assert(__builtin_offsetof(WeaponAttachment, fDamageRangeScale) == T6_OFF(0x34, 0x3C), "WeaponAttachment.fDamageRangeScale");
 static_assert(__builtin_offsetof(WeaponAttachment, fAdsZoomInFrac) == T6_OFF(0x44, 0x4C), "WeaponAttachment.fAdsZoomInFrac");
 static_assert(__builtin_offsetof(WeaponAttachment, fAdsZoomOutFrac) == T6_OFF(0x48, 0x50), "WeaponAttachment.fAdsZoomOutFrac");
+static_assert(__builtin_offsetof(WeaponAttachment, fAdsViewKickCenterSpeedScale) == T6_OFF(0x5C, 0x64), "WeaponAttachment.fAdsViewKickCenterSpeedScale");
 static_assert(__builtin_offsetof(WeaponAttachment, fAdsIdleAmountScale) == T6_OFF(0x60, 0x68), "WeaponAttachment.fAdsIdleAmountScale");
 static_assert(__builtin_offsetof(WeaponAttachment, adsMoveSpeedScale) == T6_OFF(0x9C, 0xA4), "WeaponAttachment.adsMoveSpeedScale");
 static_assert(__builtin_offsetof(WeaponAttachment, fFireTimeScale) == T6_OFF(0xBC, 0xC4), "WeaponAttachment.fFireTimeScale");
@@ -170,6 +198,19 @@ static_assert(__builtin_offsetof(WeaponAttachment, fReloadEmptyTimeScale) == T6_
 static_assert(__builtin_offsetof(WeaponAttachment, fReloadAddTimeScale) == T6_OFF(0xC8, 0xD0), "WeaponAttachment.fReloadAddTimeScale");
 static_assert(__builtin_offsetof(WeaponAttachment, fReloadQuickTimeScale) == T6_OFF(0xCC, 0xD4), "WeaponAttachment.fReloadQuickTimeScale");
 static_assert(__builtin_offsetof(WeaponAttachment, fReloadQuickEmptyTimeScale) == T6_OFF(0xD0, 0xD8), "WeaponAttachment.fReloadQuickEmptyTimeScale");
+static_assert(__builtin_offsetof(WeaponAttachment, stackFireAccuracyDecay) == T6_OFF(0xF8, 0x100), "WeaponAttachment.stackFireAccuracyDecay");
+
+struct WeaponAttachmentUnique
+{
+	unsigned char unknown0[T6_OFF(0x18, 0x20)];
+	int altWeaponIndex;
+	unsigned char unknown1C[T6_OFF(0xB8, 0xF4)];
+	int iAltRaiseTime;
+	unsigned char unknownD8[T6_OFF(0xD0, 0x134)];
+};
+static_assert(sizeof(WeaponAttachmentUnique) == T6_OFF(0x1A8, 0x250), "WeaponAttachmentUnique");
+static_assert(__builtin_offsetof(WeaponAttachmentUnique, altWeaponIndex) == T6_OFF(0x18, 0x20), "WeaponAttachmentUnique.altWeaponIndex");
+static_assert(__builtin_offsetof(WeaponAttachmentUnique, iAltRaiseTime) == T6_OFF(0xD4, 0x118), "WeaponAttachmentUnique.iAltRaiseTime");
 
 struct WeaponVariantDef
 {
@@ -177,7 +218,10 @@ struct WeaponVariantDef
 	WeaponDef *weapDef;
 	unsigned char unknownC[T6_OFF(0xC, 0x18)];
 	WeaponAttachment **attachments;
-	unsigned char unknown1C[T6_OFF(0x1BC, 0x1D8)];
+	WeaponAttachmentUnique **attachmentUniques;
+	unsigned char unknown20[T6_OFF(0x1B0, 0x1C8)];
+	int altWeaponIndex;
+	unsigned char unknown1D4[T6_OFF(0x4, 0x4)];
 	bool bIgnoreAttachments;
 	unsigned char unknown1D9[T6_OFF(0x3, 0x3)];
 	int iClipSize;
@@ -185,27 +229,40 @@ struct WeaponVariantDef
 	int iReloadEmptyTime;
 	int iReloadQuickTime;
 	int iReloadQuickEmptyTime;
-	unsigned char unknown1F0[T6_OFF(0x40, 0x54)];
+	unsigned char unknown1F0[T6_OFF(0x8, 0x8)];
+	int iAltRaiseTime;
+	unsigned char unknown1FC[T6_OFF(0x20, 0x34)];
+	float fAdsViewKickCenterSpeed;
+	unsigned char unknown220[T6_OFF(0x10, 0x10)];
 	float fAdsZoomInFrac;
 	float fAdsZoomOutFrac;
 	unsigned char unknown238[T6_OFF(0xC, 0xC)];
 	bool bSilenced;
 	bool bDualMag;
-	unsigned char unknown246[T6_OFF(0x86, 0x96)];
+	unsigned char unknown246[T6_OFF(0x16, 0x1E)];
+	Material *dpadIcon;
+	weaponIconRatioType_t dpadIconRatio;
+	unsigned char unknown264[T6_OFF(0x68, 0x6C)];
 };
 static_assert(sizeof(WeaponVariantDef) == T6_OFF(0x2CC, 0x328), "WeaponVariantDef");
 static_assert(__builtin_offsetof(WeaponVariantDef, weapDef) == T6_OFF(0x8, 0x10), "WeaponVariantDef.weapDef");
 static_assert(__builtin_offsetof(WeaponVariantDef, attachments) == T6_OFF(0x18, 0x30), "WeaponVariantDef.attachments");
+static_assert(__builtin_offsetof(WeaponVariantDef, attachmentUniques) == T6_OFF(0x1C, 0x38), "WeaponVariantDef.attachmentUniques");
+static_assert(__builtin_offsetof(WeaponVariantDef, altWeaponIndex) == T6_OFF(0x1D0, 0x208), "WeaponVariantDef.altWeaponIndex");
 static_assert(__builtin_offsetof(WeaponVariantDef, bIgnoreAttachments) == T6_OFF(0x1D8, 0x210), "WeaponVariantDef.bIgnoreAttachments");
 static_assert(__builtin_offsetof(WeaponVariantDef, iClipSize) == T6_OFF(0x1DC, 0x214), "WeaponVariantDef.iClipSize");
 static_assert(__builtin_offsetof(WeaponVariantDef, iReloadTime) == T6_OFF(0x1E0, 0x218), "WeaponVariantDef.iReloadTime");
 static_assert(__builtin_offsetof(WeaponVariantDef, iReloadEmptyTime) == T6_OFF(0x1E4, 0x21C), "WeaponVariantDef.iReloadEmptyTime");
 static_assert(__builtin_offsetof(WeaponVariantDef, iReloadQuickTime) == T6_OFF(0x1E8, 0x220), "WeaponVariantDef.iReloadQuickTime");
 static_assert(__builtin_offsetof(WeaponVariantDef, iReloadQuickEmptyTime) == T6_OFF(0x1EC, 0x224), "WeaponVariantDef.iReloadQuickEmptyTime");
+static_assert(__builtin_offsetof(WeaponVariantDef, iAltRaiseTime) == T6_OFF(0x1F8, 0x230), "WeaponVariantDef.iAltRaiseTime");
+static_assert(__builtin_offsetof(WeaponVariantDef, fAdsViewKickCenterSpeed) == T6_OFF(0x21C, 0x268), "WeaponVariantDef.fAdsViewKickCenterSpeed");
 static_assert(__builtin_offsetof(WeaponVariantDef, fAdsZoomInFrac) == T6_OFF(0x230, 0x27C), "WeaponVariantDef.fAdsZoomInFrac");
 static_assert(__builtin_offsetof(WeaponVariantDef, fAdsZoomOutFrac) == T6_OFF(0x234, 0x280), "WeaponVariantDef.fAdsZoomOutFrac");
 static_assert(__builtin_offsetof(WeaponVariantDef, bSilenced) == T6_OFF(0x244, 0x290), "WeaponVariantDef.bSilenced");
 static_assert(__builtin_offsetof(WeaponVariantDef, bDualMag) == T6_OFF(0x245, 0x291), "WeaponVariantDef.bDualMag");
+static_assert(__builtin_offsetof(WeaponVariantDef, dpadIcon) == T6_OFF(0x25C, 0x2B0), "WeaponVariantDef.dpadIcon");
+static_assert(__builtin_offsetof(WeaponVariantDef, dpadIconRatio) == T6_OFF(0x260, 0x2B8), "WeaponVariantDef.dpadIconRatio");
 
 // bg_weapons_def.cpp data
 extern WeaponVariantDef *bg_weaponVariantDefs[256];  // bg_weapons_def.cpp; Store 14265D3B0
@@ -234,6 +291,13 @@ float BG_GetADSIdleAmount(Weapon weapon);
 float BG_GetDamageRangeScale(Weapon weapon);
 float BG_GetADSMoveSpeedScale(Weapon weapon);
 float BG_GetHipIdleAmount(Weapon weapon);
+void BG_GetWeaponAttachmentUniques(Weapon weapon, WeaponAttachmentUnique *(&attachmentUniqueList)[3]);
+WeaponAttachmentUnique *BG_GetAttachmentUnique(Weapon weapon, eAttachment attachment);
+Weapon BG_GetAltWeapon(Weapon weapon);
+float BG_GetStackFireAccuracyDecay(Weapon weapon);
+float BG_GetADSViewKickCenterSpeed(Weapon weapon);
+int BG_GetAltRaiseTime(Weapon weapon);
+Material *BG_GetDpadIcon(Weapon weapon, weaponIconRatioType_t &ratio);
 
 // bg_weapons.cpp
 bool BG_WeaponBlocksProne(Weapon weapon);

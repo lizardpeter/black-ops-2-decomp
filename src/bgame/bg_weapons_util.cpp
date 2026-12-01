@@ -230,3 +230,139 @@ float BG_GetHipIdleAmount(Weapon weapon)
 	}
 	return weapVariantDef->weapDef->fHipIdleAmount;
 }
+
+// CoDMPServer_PC 00977ED0 (bg_weapons_util.cpp:407): the unique for each attachment slot. A slot whose attachment has
+// no unique of its own gets the variant's first unique (attachmentUniques[0]) — except the third slot, which keeps
+// the null; slots before a used one start as attachmentUniques[0].
+void BG_GetWeaponAttachmentUniques(Weapon weapon, WeaponAttachmentUnique *(&attachmentUniqueList)[3])
+{
+	const WeaponVariantDef *weapVariantDef = BG_GetWeaponVariantDef(weapon);
+	attachmentUniqueList[0] = nullptr;
+	attachmentUniqueList[1] = nullptr;
+	if (weapon.attachment3)
+	{
+		attachmentUniqueList[2] = weapVariantDef->attachmentUniques[weapon.attachment3];
+		attachmentUniqueList[0] = weapVariantDef->attachmentUniques[0];
+		attachmentUniqueList[1] = weapVariantDef->attachmentUniques[0];
+	}
+	else
+	{
+		attachmentUniqueList[2] = nullptr;
+	}
+	if (weapon.attachment2)
+	{
+		WeaponAttachmentUnique *const *uniques = weapVariantDef->attachmentUniques;
+		attachmentUniqueList[1] = uniques[weapon.attachment2] ? uniques[weapon.attachment2] : uniques[0];
+		attachmentUniqueList[0] = weapVariantDef->attachmentUniques[0];
+	}
+	if (weapon.attachment1)
+	{
+		WeaponAttachmentUnique *const *uniques = weapVariantDef->attachmentUniques;
+		attachmentUniqueList[0] = uniques[weapon.attachment1] ? uniques[weapon.attachment1] : uniques[0];
+	}
+}
+
+// CoDMPServer_PC 00977F70 (bg_weapons_util.cpp:439)
+WeaponAttachmentUnique *BG_GetAttachmentUnique(Weapon weapon, eAttachment attachment)
+{
+	return BG_GetWeaponVariantDef(weapon)->attachmentUniques[attachment];
+}
+
+// CoDMPServer_PC 00979950 (bg_weapons_util.cpp:1812); Store 14065B6C0: the weapon the alternate mode switches to, as a
+// weapon value keeping the attachment bits. An alt-mode weapon switches back to its own altWeaponIndex; otherwise the
+// first attachment unique with an alternate weapon decides.
+Weapon BG_GetAltWeapon(Weapon weapon)
+{
+	const WeaponVariantDef *weapVariantDef = BG_GetWeaponVariantDef(weapon);
+	Weapon alt = weapon;
+	if (weapVariantDef->weapDef->inventoryType == WEAPINVENTORY_ALTMODE)
+	{
+		alt.weaponIdx = weapVariantDef->altWeaponIndex;
+		return alt;
+	}
+	WeaponAttachmentUnique *attachments[3];
+	BG_GetWeaponAttachmentUniques(weapon, attachments);
+	if (weapVariantDef->attachmentUniques[0])
+	{
+		for (int i = 0; i < 3 && attachments[i]; ++i)
+		{
+			if (attachments[i]->altWeaponIndex)
+			{
+				alt.weaponIdx = attachments[i]->altWeaponIndex;
+				return alt;
+			}
+		}
+	}
+	alt.weaponIdx = weapVariantDef->altWeaponIndex;
+	return alt;
+}
+
+// CoDMPServer_PC 00979DC0 (bg_weapons_util.cpp:2047); Store 14065BC00: the first attachment with a positive decay
+float BG_GetStackFireAccuracyDecay(Weapon weapon)
+{
+	WeaponAttachment *attachments[3];
+	BG_GetWeaponAttachments(weapon, attachments);
+	for (int i = 0; i < 3 && attachments[i]; ++i)
+	{
+		if (attachments[i]->stackFireAccuracyDecay > 0.0f)
+			return attachments[i]->stackFireAccuracyDecay;
+	}
+	return BG_GetWeaponDef(weapon)->stackFireAccuracyDecay;
+}
+
+// CoDMPServer_PC 00979F30 (bg_weapons_util.cpp:2121); Store 14065BE50
+float BG_GetADSViewKickCenterSpeed(Weapon weapon)
+{
+	const WeaponVariantDef *weapVariantDef = BG_GetWeaponVariantDef(weapon);
+	WeaponAttachment *attachments[3];
+	BG_GetWeaponAttachments(weapon, attachments);
+	float scale = 1.0f;
+	for (int attachmentIndex = 0; attachmentIndex < 3 && attachments[attachmentIndex]; ++attachmentIndex)
+	{
+		assert_at(0x855, attachments[attachmentIndex]->fAdsViewKickCenterSpeedScale > 0.0f);
+		scale = attachments[attachmentIndex]->fAdsViewKickCenterSpeedScale * scale;
+	}
+	return weapVariantDef->fAdsViewKickCenterSpeed * scale;
+}
+
+// CoDMPServer_PC 0097A220 (bg_weapons_util.cpp:2231); Store 14065C260: not for an alt-mode weapon; the first unique
+// whose time differs from the variant's first unique's wins
+int BG_GetAltRaiseTime(Weapon weapon)
+{
+	const WeaponVariantDef *weapVariantDef = BG_GetWeaponVariantDef(weapon);
+	if (weapVariantDef->weapDef->inventoryType != WEAPINVENTORY_ALTMODE)
+	{
+		WeaponAttachmentUnique *attachments[3];
+		BG_GetWeaponAttachmentUniques(weapon, attachments);
+		for (int i = 0; i < 3 && attachments[i]; ++i)
+		{
+			if (attachments[i]->iAltRaiseTime != weapVariantDef->attachmentUniques[0]->iAltRaiseTime)
+				return attachments[i]->iAltRaiseTime;
+		}
+	}
+	return weapVariantDef->iAltRaiseTime;
+}
+
+// CoDMPServer_PC 0097A800 (bg_weapons_util.cpp:2484); Store 14065C7E0: a weapon with no icon of its own shows its
+// alternate weapon's, through the first attachment unique that has one
+Material *BG_GetDpadIcon(Weapon weapon, weaponIconRatioType_t &ratio)
+{
+	const WeaponVariantDef *weapVariantDef = BG_GetWeaponVariantDef(weapon);
+	WeaponAttachmentUnique *attachments[3];
+	BG_GetWeaponAttachmentUniques(weapon, attachments);
+	if (weapVariantDef->attachmentUniques[0])
+	{
+		for (int i = 0; i < 3 && attachments[i]; ++i)
+		{
+			if (attachments[i]->altWeaponIndex && !weapVariantDef->dpadIcon)
+			{
+				Weapon alt = {};
+				alt.weaponIdx = attachments[i]->altWeaponIndex;
+				weapVariantDef = BG_GetWeaponVariantDef(alt);
+				break;
+			}
+		}
+	}
+	ratio = weapVariantDef->dpadIconRatio;
+	return weapVariantDef->dpadIcon;
+}

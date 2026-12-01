@@ -598,6 +598,7 @@ class Machine:
             "uint": eax,
             "int64": r64 - (1 << 64) if r64 >> 63 else r64,
             "uint64": r64,
+            "ptr": r64 if self.x64 else eax,  # a pointer, the build's width
             "bool": eax & 0xFF,
             "char": struct.unpack("<b", bytes([eax & 0xFF]))[0],
             "uchar": eax & 0xFF,

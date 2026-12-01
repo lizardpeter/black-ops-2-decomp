@@ -66,7 +66,9 @@ silenced (BG_IsSilenced 009787F0: the variant's own `bSilenced`, else any attach
 `bIgnoreAttachments`).
 
 **Attachment uniques.** Values tied to a weapon-and-attachment pair come from `WeaponAttachmentUnique`, overriding
-when they differ from the variant's first unique: hit-location damage multipliers (BG_GetWeaponHitLocationMultiplier
+when they differ from the variant's first unique. Each attachment slot's unique is the attachment's own, or the
+variant's first unique when it has none, except the third slot, which stays empty then
+(BG_GetWeaponAttachmentUniques 00977ED0). They decide: hit-location damage multipliers (BG_GetWeaponHitLocationMultiplier
 0097A8A0), first raise, alt raise / drop, reload ammo add and start add, the overlay materials and reticle, tracers
 (BG_TracerType 00977F90, the enemy tracer when not friendly) and sounds (BG_GetOverriddenSound 00978C70, by a bit
 mask of which sounds the unique overrides).
@@ -86,18 +88,34 @@ damages 35, 33, 33, 22, 22, 18, so pairs one unit apart make steps rather than s
 
 ## Spread
 
-`BG_GetSpreadForWeapon 0096ED80 (bg_weapons.cpp:710)` gives the hip spread cone's minimum and maximum. They
-interpolate by view height: between prone (11) and crouched (40) from the `fHipSpreadProneMin/Max` to the
-`fHipSpreadDuckedMin/Max` values, and above 40 to the `fHipSpreadStandMin` / `hipSpreadStandMax` values at the standing
-view height (`player_standingViewHeight`, 60). A stacked-fire weapon's spread is scaled by a power of its stack-fire
-accuracy decay (the exponent, from the clip size, is lost in the server's x87 decompilation). The attachments' hip spread scales multiply both; the spread perk multiplies by
-`perk_weapSpreadMultiplier` (0.65).
+Read from the Store's own code (SSE, so its constants survive; the server's x87 pseudocode loses some).
 
-Between those, the current spread (`aimSpreadScale`, 0-255) grows with each shot by `fHipSpreadFireAdd` x 255
-(PM_Weapon_AddFiringAimSpreadScale 00965AD0, not while fully aimed down the sights), with movement above
-`bg_aimSpreadMoveSpeedThreshold` (11 units/s) by `fHipSpreadMoveAdd` scaled by speed, and with turning by
-`fHipSpreadTurnAdd`; it decays at `fHipSpreadDecayRate`, times the crouched or prone decay factor, half as fast in the
-air (PM_AdjustAimSpreadScale 0096A120).
+**The cone** (BG_GetSpreadForWeapon; Store 140644E50, server 0096ED80 bg_weapons.cpp:710) gives the hip spread
+cone's minimum and maximum:
+- By view height: between prone (11) and crouched (40), `(h - 11) / 29` of the way from the
+  `fHipSpreadProneMin/Max` values to the `fHipSpreadDuckedMin/Max` values; above 40, `(h - 40) /
+  (player_standingViewHeight - 40)` of the way from crouched to `fHipSpreadStandMin` / `hipSpreadStandMax`
+  (60 standing). A spread override from script replaces both (state 2) or the maximum (state 1).
+- A stacked-fire weapon (fire type 6, clip over 1) scales both by `decay ^ (clip size - 1)`, the decay being
+  BG_GetStackFireAccuracyDecay's. With the Store's `tu12_zm_stack_fire_fix` set (default off) the exponent is
+  `WeaponDef.stackFire - 1` instead.
+- Then each attachment's `fHipSpreadMinScale` / `fHipSpreadMaxScale` multiply the minimum and the maximum, and the
+  spread perk multiplies both by `perk_weapSpreadMultiplier` (0.65).
+
+**Where in the cone** (`playerState.aimSpreadScale`, 0-255, at +0x588) moves every frame (PM_AdjustAimSpreadScale;
+Store 140649F70, server 0096A120). With `frametime` in seconds:
+- Growth per second: turning adds `(|dyaw| + |dpitch|) in degrees x 0.01 x fHipSpreadTurnAdd / frametime`;
+  moving with movement input faster than `bg_aimSpreadMoveSpeedThreshold` (11 units/s) adds
+  `horizontal speed x fHipSpreadMoveAdd / g_speed` (on a vehicle, its speed over the vehicle's own); being in the
+  air adds 2.56. Not while fully aimed down the sights (except quick-scope handling).
+- If anything grew it this frame, `aimSpreadScale += growth x frametime x 255` and it does not decay that frame.
+  Otherwise it decays by `fHipSpreadDecayRate x frametime x 255`, the rate halved in the air and multiplied by
+  `fHipSpreadDuckedDecay` or `fHipSpreadProneDecay` when crouched or prone.
+- Each shot adds `fHipSpreadFireAdd x 255` (PM_Weapon_AddFiringAimSpreadScale, server 00965AD0), not when fully
+  aimed down the sights.
+- It is clamped to 0-255.
+
+So a player moving above 11 units/s never recovers from hip spread until they slow down.
 
 ## Recoil (view kick)
 
@@ -163,7 +181,7 @@ inlined (the attachment slots from bits 8-13, 14-19 and 20-25 of the weapon valu
 | BG_GetADSZoomInFrac, ...OutFrac | 14065B060, 14065B120 | the first attachment that differs from the default |
 | BG_GetFireTime | 14065B1E0 | `iFireTime` (def +0x634) x each `fFireTimeScale` (+0xC4), truncated |
 | BG_GetReloadTime, ...EmptyTime, ...AddTime, ...QuickTime, ...QuickEmptyTime | 14065B2B0, 14065B380, 14065B450, 14065B520, 14065B5F0 | time x each scale (`fReloadTimeScale` +0xC8, ...) |
-| BG_GetAltWeapon | 14065B6C0 | through the attachment uniques |
+| BG_GetAltWeapon | 14065B6C0 | an alt-mode weapon switches back to its own alternate; otherwise the first attachment unique with an alternate weapon decides; the attachment bits are kept |
 | BG_GetFireType, BG_GetStackFireAccuracyDecay, BG_GetPenetrateType | 14065BB40, 14065BC00, 14065BCC0 | first attachment that sets it |
 | BG_GetADSViewKickCenterSpeed, BG_GetADSIdleAmount, BG_GetDamageRangeScale | 14065BE50, 14065BF10, 14065BFD0 | multiply |
 | BG_GetADSMoveSpeedScale | 14065C080 | the def's +0x75C when positive, else 1; the last attachment's +0xA4 that differs from the default's |
@@ -173,15 +191,15 @@ BG_GetWeaponDamageForRange is inlined into the Store's bullet-hit function 14025
 +0x5AC) and damages (+0x594), ranges under 0.001 skipped, linear between set ranges, scaled by 14065BFD0; the
 caller then multiplies by its own damage scale.
 
-The getters in the table except BG_GetAltWeapon, BG_GetStackFireAccuracyDecay, BG_GetADSViewKickCenterSpeed,
-BG_GetAltRaiseTime and BG_GetDpadIcon are reconstructed (`src/bgame/bg_weapons_util.cpp`, `bg_weapons_def.cpp`,
+Every getter in the table is reconstructed, with BG_GetWeaponAttachmentUniques and BG_GetAttachmentUnique (`src/bgame/bg_weapons_util.cpp`, `bg_weapons_def.cpp`,
 with the layouts in `include/bgame/bg_public.h`) and match both the server and the Store on every input of
 `tests/differential/test_bg_weapons_util.py`: a generated weapon table exercising each rule, including the server's
 asserts on non-positive scales. records/names.tsv and functions.tsv carry them.
 
 ## Next
 
-- The rest of the getters, then spread, recoil and movement on the Store (its SSE code keeps the constants the
+- The getters not yet found in the Store's block (zoom FOV, sway, ADS transition scales, recoil reduction, hip
+  spread scale, clip size; some are inlined into their callers), then spread, recoil and movement on the Store (its SSE code keeps the constants the
   server's x87 pseudocode loses).
 - Fire timing beyond `iFireTime`: burst, fire delay, rechamber, charge shot (PM_Weapon_FireWeapon and its callers).
 - Melee, lunge and penetration (BG_GetSurfacePenetrationDepth and the penetration table).

@@ -495,3 +495,15 @@ t6mp_msstore	14065BF10	matches	src/bgame/bg_weapons_util.cpp	BG_GetADSIdleAmount
 t6mp_msstore	14065BFD0	matches	src/bgame/bg_weapons_util.cpp	BG_GetDamageRangeScale (the Store inlines BG_GetWeaponVariantDef and BG_GetWeaponAttachments into it); tests/differential/test_bg_weapons_util.py
 t6mp_msstore	14065C080	matches	src/bgame/bg_weapons_util.cpp	BG_GetADSMoveSpeedScale (the Store inlines BG_GetWeaponVariantDef and BG_GetWeaponAttachments into it); tests/differential/test_bg_weapons_util.py
 t6mp_msstore	14065C530	matches	src/bgame/bg_weapons_util.cpp	BG_GetHipIdleAmount (the Store inlines BG_GetWeaponVariantDef and BG_GetWeaponAttachments into it); tests/differential/test_bg_weapons_util.py
+CoDMPServer_PC	00977ED0	matches	src/bgame/bg_weapons_util.cpp	BG_GetWeaponAttachmentUniques; tests/differential/test_bg_weapons_util.py
+CoDMPServer_PC	00977F70	matches	src/bgame/bg_weapons_util.cpp	BG_GetAttachmentUnique; tests/differential/test_bg_weapons_util.py
+CoDMPServer_PC	00979950	matches	src/bgame/bg_weapons_util.cpp	BG_GetAltWeapon; tests/differential/test_bg_weapons_util.py
+CoDMPServer_PC	00979DC0	matches	src/bgame/bg_weapons_util.cpp	BG_GetStackFireAccuracyDecay; tests/differential/test_bg_weapons_util.py
+CoDMPServer_PC	00979F30	matches	src/bgame/bg_weapons_util.cpp	BG_GetADSViewKickCenterSpeed; tests/differential/test_bg_weapons_util.py
+CoDMPServer_PC	0097A220	matches	src/bgame/bg_weapons_util.cpp	BG_GetAltRaiseTime; tests/differential/test_bg_weapons_util.py
+CoDMPServer_PC	0097A800	matches	src/bgame/bg_weapons_util.cpp	BG_GetDpadIcon; tests/differential/test_bg_weapons_util.py
+t6mp_msstore	14065B6C0	matches	src/bgame/bg_weapons_util.cpp	BG_GetAltWeapon (the Store inlines the variant and attachment-unique lookups into it); tests/differential/test_bg_weapons_util.py
+t6mp_msstore	14065BC00	matches	src/bgame/bg_weapons_util.cpp	BG_GetStackFireAccuracyDecay (the Store inlines the variant and attachment-unique lookups into it); tests/differential/test_bg_weapons_util.py
+t6mp_msstore	14065BE50	matches	src/bgame/bg_weapons_util.cpp	BG_GetADSViewKickCenterSpeed (the Store inlines the variant and attachment-unique lookups into it); tests/differential/test_bg_weapons_util.py
+t6mp_msstore	14065C260	matches	src/bgame/bg_weapons_util.cpp	BG_GetAltRaiseTime (the Store inlines the variant and attachment-unique lookups into it); tests/differential/test_bg_weapons_util.py
+t6mp_msstore	14065C7E0	matches	src/bgame/bg_weapons_util.cpp	BG_GetDpadIcon (the Store inlines the variant and attachment-unique lookups into it); tests/differential/test_bg_weapons_util.py

@@ -39,6 +39,7 @@ def _offsets(struct_name):
 
 
 VARIANT, DEF, ATT = _offsets("WeaponVariantDef"), _offsets("WeaponDef"), _offsets("WeaponAttachment")
+UNIQUE = _offsets("WeaponAttachmentUnique")
 
 FLOATS = {  # attachment field: values it takes (the first is the default attachment's)
     "fAdsZoomInFrac": [0.05, 0.05, 0.3, 0.12],
@@ -53,6 +54,8 @@ FLOATS = {  # attachment field: values it takes (the first is the default attach
     "fReloadAddTimeScale": [1.0, 0.6, 1.15],
     "fReloadQuickTimeScale": [1.0, 0.9, 0.55],
     "fReloadQuickEmptyTimeScale": [1.0, 0.8, 1.05],
+    "fAdsViewKickCenterSpeedScale": [1.0, 0.5, 1.5, 0.0],
+    "stackFireAccuracyDecay": [0.0, 0.0, 0.9, -0.2],
 }
 
 
@@ -66,6 +69,7 @@ def world(seed):
         voff, vsize = VARIANT[x64]
         doff, dsize = DEF[x64]
         aoff, asize = ATT[x64]
+        uoff, usize = UNIQUE[x64]
         base = OBJECTS + 0x10000
 
         def attachment(va, default=False):
@@ -97,6 +101,27 @@ def world(seed):
                 attachment(ava)
                 slots.append(ava)
             w.write(lva, b"".join(struct.pack(ptr, s) for s in slots))
+            # attachment uniques: slot 0 is the variant's base unique (sometimes none), the others sometimes missing
+            uva_list = vva + 0x3800
+            uniques = []
+            for k in range(5):
+                if (k == 0 and rnd.random() < 0.25) or (k and rnd.random() < 0.3):
+                    uniques.append(0)
+                    continue
+                uva = vva + 0x2800 + k * 0x100
+                w.write(uva, bytes(usize))
+                w.u32(uva + uoff["iAltRaiseTime"], rnd.choice([400, 400, 650]))
+                w.u32(uva + uoff["altWeaponIndex"], rnd.choice([0, 0, 1, 2, 3]))
+                uniques.append(uva)
+            w.write(uva_list, b"".join(struct.pack(ptr, u) for u in uniques))
+            w.ptr(vva + voff["attachmentUniques"], uva_list)
+            w.u32(vva + voff["altWeaponIndex"], rnd.choice([0, 1, 2, 3]))
+            w.u32(vva + voff["iAltRaiseTime"], rnd.choice([0, 400, 900]))
+            w.f32(vva + voff["fAdsViewKickCenterSpeed"], rnd.choice([0.0, 1200.0, 2500.0]))
+            w.ptr(vva + voff["dpadIcon"], rnd.choice([0, OBJECTS + 0x500 + v]))
+            w.u32(vva + voff["dpadIconRatio"], rnd.randrange(3))
+            w.u32(dva + doff["inventoryType"], rnd.choice([0, 0, 3, 4]))
+            w.f32(dva + doff["stackFireAccuracyDecay"], rnd.choice([0.0, 0.95]))
             w.u8(vva + voff["bIgnoreAttachments"], 1 if rnd.random() < 0.2 else 0)
             w.u8(vva + voff["bSilenced"], 1 if rnd.random() < 0.2 else 0)
             w.u8(vva + voff["bDualMag"], 1 if rnd.random() < 0.2 else 0)
@@ -132,15 +157,24 @@ GETTERS = [("BG_GetADSZoomInFrac", "float"), ("BG_GetADSZoomOutFrac", "float"), 
            ("BG_GetReloadTime", "int"), ("BG_GetReloadEmptyTime", "int"), ("BG_GetReloadAddTime", "int"),
            ("BG_GetReloadQuickTime", "int"), ("BG_GetReloadQuickEmptyTime", "int"), ("BG_GetFireType", "int"),
            ("BG_GetPenetrateType", "int"), ("BG_GetADSIdleAmount", "float"), ("BG_GetDamageRangeScale", "float"),
-           ("BG_GetADSMoveSpeedScale", "float"), ("BG_GetHipIdleAmount", "float")]
+           ("BG_GetADSMoveSpeedScale", "float"), ("BG_GetHipIdleAmount", "float"),
+           ("BG_GetAltWeapon", "uint"), ("BG_GetStackFireAccuracyDecay", "float"),
+           ("BG_GetADSViewKickCenterSpeed", "float"), ("BG_GetAltRaiseTime", "int")]
 
 CASES = [{"name": name, "ret": ret, "builds": BOTH, "inputs": INPUTS, "fakes": FAKES, "observe": SEEN}
          for name, ret in GETTERS]
 CASES += [{"name": name, "ret": "bool", "builds": BOTH, "inputs": FLAG_INPUTS, "fakes": FAKES, "observe": SEEN}
           for name in ("BG_IsSilenced", "BG_IsDualMag")]
+# the icon: the ratio comes back through the reference
+CASES += [{"name": "BG_GetDpadIcon", "ret": "ptr", "builds": BOTH, "fakes": FAKES, "observe": SEEN,
+           "inputs": [{"args": [i["args"][0], bytes(4)], "setup": i["setup"]} for i in INPUTS]}]
 # the table lookups are inlined everywhere in the Store build: server only
 CASES += [{"name": "BG_GetWeaponAttachments", "ret": "void", "builds": SERVER, "fakes": FAKES, "observe": SEEN,
-           "inputs": [{"args": [i["args"][0], bytes(12)], "setup": i["setup"]} for i in INPUTS]}]
+           "inputs": [{"args": [i["args"][0], bytes(12)], "setup": i["setup"]} for i in INPUTS]},
+          {"name": "BG_GetWeaponAttachmentUniques", "ret": "void", "builds": SERVER, "fakes": FAKES, "observe": SEEN,
+           "inputs": [{"args": [i["args"][0], bytes(12)], "setup": i["setup"]} for i in INPUTS]},
+          {"name": "BG_GetAttachmentUnique", "ret": "uint", "builds": SERVER, "fakes": FAKES, "observe": SEEN,
+           "inputs": [{"args": [i["args"][0], k], "setup": i["setup"]} for i in INPUTS[:20] for k in range(5)]}]
 CASES += [{"name": "BG_GetWeaponVariantDef", "ret": "uint", "builds": SERVER, "fakes": FAKES, "observe": SEEN,
            "inputs": INPUTS + [{"args": [weapon(7)], "setup": world(1)}]},
           {"name": "BG_GetWeaponDef", "ret": "uint", "builds": SERVER, "fakes": FAKES, "observe": SEEN,
