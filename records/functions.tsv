@@ -460,3 +460,38 @@ t6mp_msstore	1407751B0	matches	src/gfx_d3d/r_pipeline_state_store.cpp	R_DrawTria
 t6mp_msstore	1407756A0	matches	src/gfx_d3d/r_pipeline_state_store.cpp	R_DrawStaticModelSurf; tests/differential/test_r_state.py
 t6mp_msstore	140776230	matches	src/gfx_d3d/r_pipeline_state_store.cpp	Store_SetStaticModelWorldMatrix; tests/differential/test_r_state.py
 t6mp_msstore	1407766C0	matches	src/gfx_d3d/r_pipeline_state_store.cpp	R_DrawStaticModelDrawSurfNonOptimized; tests/differential/test_r_state.py
+CoDMPServer_PC	00973010	matches	src/bgame/bg_weapons_def.cpp	BG_GetWeaponVariantDef; tests/differential/test_bg_weapons_util.py
+CoDMPServer_PC	00973060	matches	src/bgame/bg_weapons_def.cpp	BG_GetWeaponDef; tests/differential/test_bg_weapons_util.py
+CoDMPServer_PC	00977E60	matches	src/bgame/bg_weapons_util.cpp	BG_GetWeaponAttachments; tests/differential/test_bg_weapons_util.py
+CoDMPServer_PC	009787F0	matches	src/bgame/bg_weapons_util.cpp	BG_IsSilenced; tests/differential/test_bg_weapons_util.py
+CoDMPServer_PC	00978860	matches	src/bgame/bg_weapons_util.cpp	BG_IsDualMag; tests/differential/test_bg_weapons_util.py
+CoDMPServer_PC	00979430	matches	src/bgame/bg_weapons_util.cpp	BG_GetADSZoomInFrac; tests/differential/test_bg_weapons_util.py
+CoDMPServer_PC	009794A0	matches	src/bgame/bg_weapons_util.cpp	BG_GetADSZoomOutFrac; tests/differential/test_bg_weapons_util.py
+CoDMPServer_PC	009796B0	matches	src/bgame/bg_weapons_util.cpp	BG_GetFireTime; tests/differential/test_bg_weapons_util.py
+CoDMPServer_PC	00979710	matches	src/bgame/bg_weapons_util.cpp	BG_GetReloadTime; tests/differential/test_bg_weapons_util.py
+CoDMPServer_PC	00979770	matches	src/bgame/bg_weapons_util.cpp	BG_GetReloadEmptyTime; tests/differential/test_bg_weapons_util.py
+CoDMPServer_PC	009797D0	matches	src/bgame/bg_weapons_util.cpp	BG_GetReloadAddTime; tests/differential/test_bg_weapons_util.py
+CoDMPServer_PC	00979830	matches	src/bgame/bg_weapons_util.cpp	BG_GetReloadQuickTime; tests/differential/test_bg_weapons_util.py
+CoDMPServer_PC	00979890	matches	src/bgame/bg_weapons_util.cpp	BG_GetReloadQuickEmptyTime; tests/differential/test_bg_weapons_util.py
+CoDMPServer_PC	00979D70	matches	src/bgame/bg_weapons_util.cpp	BG_GetFireType; tests/differential/test_bg_weapons_util.py
+CoDMPServer_PC	00979E80	matches	src/bgame/bg_weapons_util.cpp	BG_GetPenetrateType; tests/differential/test_bg_weapons_util.py
+CoDMPServer_PC	00979FD0	matches	src/bgame/bg_weapons_util.cpp	BG_GetADSIdleAmount; tests/differential/test_bg_weapons_util.py
+CoDMPServer_PC	0097A070	matches	src/bgame/bg_weapons_util.cpp	BG_GetDamageRangeScale; tests/differential/test_bg_weapons_util.py
+CoDMPServer_PC	0097A0F0	matches	src/bgame/bg_weapons_util.cpp	BG_GetADSMoveSpeedScale; tests/differential/test_bg_weapons_util.py
+CoDMPServer_PC	0097A4C0	matches	src/bgame/bg_weapons_util.cpp	BG_GetHipIdleAmount; tests/differential/test_bg_weapons_util.py
+t6mp_msstore	14065A440	matches	src/bgame/bg_weapons_util.cpp	BG_IsSilenced (the Store inlines BG_GetWeaponVariantDef and BG_GetWeaponAttachments into it); tests/differential/test_bg_weapons_util.py
+t6mp_msstore	14065A520	matches	src/bgame/bg_weapons_util.cpp	BG_IsDualMag (the Store inlines BG_GetWeaponVariantDef and BG_GetWeaponAttachments into it); tests/differential/test_bg_weapons_util.py
+t6mp_msstore	14065B060	matches	src/bgame/bg_weapons_util.cpp	BG_GetADSZoomInFrac (the Store inlines BG_GetWeaponVariantDef and BG_GetWeaponAttachments into it); tests/differential/test_bg_weapons_util.py
+t6mp_msstore	14065B120	matches	src/bgame/bg_weapons_util.cpp	BG_GetADSZoomOutFrac (the Store inlines BG_GetWeaponVariantDef and BG_GetWeaponAttachments into it); tests/differential/test_bg_weapons_util.py
+t6mp_msstore	14065B1E0	matches	src/bgame/bg_weapons_util.cpp	BG_GetFireTime (the Store inlines BG_GetWeaponVariantDef and BG_GetWeaponAttachments into it); tests/differential/test_bg_weapons_util.py
+t6mp_msstore	14065B2B0	matches	src/bgame/bg_weapons_util.cpp	BG_GetReloadTime (the Store inlines BG_GetWeaponVariantDef and BG_GetWeaponAttachments into it); tests/differential/test_bg_weapons_util.py
+t6mp_msstore	14065B380	matches	src/bgame/bg_weapons_util.cpp	BG_GetReloadEmptyTime (the Store inlines BG_GetWeaponVariantDef and BG_GetWeaponAttachments into it); tests/differential/test_bg_weapons_util.py
+t6mp_msstore	14065B450	matches	src/bgame/bg_weapons_util.cpp	BG_GetReloadAddTime (the Store inlines BG_GetWeaponVariantDef and BG_GetWeaponAttachments into it); tests/differential/test_bg_weapons_util.py
+t6mp_msstore	14065B520	matches	src/bgame/bg_weapons_util.cpp	BG_GetReloadQuickTime (the Store inlines BG_GetWeaponVariantDef and BG_GetWeaponAttachments into it); tests/differential/test_bg_weapons_util.py
+t6mp_msstore	14065B5F0	matches	src/bgame/bg_weapons_util.cpp	BG_GetReloadQuickEmptyTime (the Store inlines BG_GetWeaponVariantDef and BG_GetWeaponAttachments into it); tests/differential/test_bg_weapons_util.py
+t6mp_msstore	14065BB40	matches	src/bgame/bg_weapons_util.cpp	BG_GetFireType (the Store inlines BG_GetWeaponVariantDef and BG_GetWeaponAttachments into it); tests/differential/test_bg_weapons_util.py
+t6mp_msstore	14065BCC0	matches	src/bgame/bg_weapons_util.cpp	BG_GetPenetrateType (the Store inlines BG_GetWeaponVariantDef and BG_GetWeaponAttachments into it); tests/differential/test_bg_weapons_util.py
+t6mp_msstore	14065BF10	matches	src/bgame/bg_weapons_util.cpp	BG_GetADSIdleAmount (the Store inlines BG_GetWeaponVariantDef and BG_GetWeaponAttachments into it); tests/differential/test_bg_weapons_util.py
+t6mp_msstore	14065BFD0	matches	src/bgame/bg_weapons_util.cpp	BG_GetDamageRangeScale (the Store inlines BG_GetWeaponVariantDef and BG_GetWeaponAttachments into it); tests/differential/test_bg_weapons_util.py
+t6mp_msstore	14065C080	matches	src/bgame/bg_weapons_util.cpp	BG_GetADSMoveSpeedScale (the Store inlines BG_GetWeaponVariantDef and BG_GetWeaponAttachments into it); tests/differential/test_bg_weapons_util.py
+t6mp_msstore	14065C530	matches	src/bgame/bg_weapons_util.cpp	BG_GetHipIdleAmount (the Store inlines BG_GetWeaponVariantDef and BG_GetWeaponAttachments into it); tests/differential/test_bg_weapons_util.py

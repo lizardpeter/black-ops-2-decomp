@@ -3,7 +3,7 @@
 What the weapon fields mean and how the game combines them, from the code that uses them. The rules are read from
 the PC server's code (`analysis/CoDMPServer_PC/pseudocode/bgame/bg_weapons*.cpp.c`, `bg_pmove.cpp.c`; its PDB names
 every function and field), cited as `Function ADDRESS (file:line)`. The Store's own copies of these functions are not
-recorded in records/names.tsv yet; the ones read so far are listed in "On the Store" below, and they do the same. The data itself is
+all identified; the ones that are (below, "On the Store") do the same, checked by differential tests. The data itself is
 the Store's: `tools/assets/view.py <exe> <zone> --type weapon` prints any weapon with these field names
 (docs/assets/loader-translation.md), e.g. `common_patch_mp`'s `pdw57_mp`: clip 50, `iFireTime` 80 ms, damage
 35/33/33/22/22/18.
@@ -50,11 +50,13 @@ Clip size rounds to nearest and is at least 1; a clip of 1 is never scaled. Time
 milliseconds.
 
 **Override when not default.** An attachment replaces the value when its field differs from the default attachment's
-(`bg_weaponAttachmentDefault`); the last attachment that differs wins: ADS zoom FOVs `fAdsZoomFov1-3`
-(BG_GetADSZoomFOV 00979370), zoom in / out fractions (00979430, 009794A0), ADS recoil reduction rate and limit
-(BG_GetADSRecoilReduction 00979CE0), the ADS move speed `adsMoveSpeedScale` (0097A0F0; the def's value when
-positive, else 1), hip idle sway (0097A4C0), the standing move and rotation offsets of the gun (0097A530, 0097A610)
-and the alternate scope's ADS times (00979B30, 00979BA0).
+(`bg_weaponAttachmentDefault`). Which attachment wins depends on the getter:
+- the first one that differs: the zoom in / out fractions (BG_GetADSZoomInFrac 00979430, BG_GetADSZoomOutFrac
+  009794A0), hip idle sway (BG_GetHipIdleAmount 0097A4C0) and the alternate scope's ADS times (00979B30, 00979BA0);
+- the last one that differs: the ADS zoom FOVs `fAdsZoomFov1-3` (BG_GetADSZoomFOV 00979370), ADS recoil reduction
+  rate and limit (BG_GetADSRecoilReduction 00979CE0), the ADS move speed `adsMoveSpeedScale` (0097A0F0; starting from
+  the def's value when positive, else 1), and the gun's standing move and strafe rotation offsets (0097A530,
+  0097A610; strafe rotation replaces only the roll).
 
 **First attachment that has one.** The first attachment that sets the field decides it: fire type, only from a
 stacked-fire attachment (BG_GetFireType 00979D70; the clip size then also comes from that attachment), penetration
@@ -158,23 +160,28 @@ inlined (the attachment slots from bits 8-13, 14-19 and 20-25 of the weapon valu
 | server | Store | same rule |
 |---|---|---|
 | BG_IsSilenced, BG_IsDualMag | 14065A440, 14065A520 | variant flag, else any attachment's, unless `bIgnoreAttachments` |
-| BG_GetADSZoomInFrac, ...OutFrac | 14065B060, 14065B120 | override when not default |
+| BG_GetADSZoomInFrac, ...OutFrac | 14065B060, 14065B120 | the first attachment that differs from the default |
 | BG_GetFireTime | 14065B1E0 | `iFireTime` (def +0x634) x each `fFireTimeScale` (+0xC4), truncated |
 | BG_GetReloadTime, ...EmptyTime, ...AddTime, ...QuickTime, ...QuickEmptyTime | 14065B2B0, 14065B380, 14065B450, 14065B520, 14065B5F0 | time x each scale (`fReloadTimeScale` +0xC8, ...) |
 | BG_GetAltWeapon | 14065B6C0 | through the attachment uniques |
 | BG_GetFireType, BG_GetStackFireAccuracyDecay, BG_GetPenetrateType | 14065BB40, 14065BC00, 14065BCC0 | first attachment that sets it |
 | BG_GetADSViewKickCenterSpeed, BG_GetADSIdleAmount, BG_GetDamageRangeScale | 14065BE50, 14065BF10, 14065BFD0 | multiply |
-| BG_GetADSMoveSpeedScale | 14065C080 | the def's +0x75C when positive, else 1; an attachment's +0xA4 when it differs from the default's |
-| BG_GetAltRaiseTime, BG_GetHipIdleAmount, BG_GetDpadIcon | 14065C260, 14065C530, 14065C7E0 | uniques / override / uniques |
+| BG_GetADSMoveSpeedScale | 14065C080 | the def's +0x75C when positive, else 1; the last attachment's +0xA4 that differs from the default's |
+| BG_GetAltRaiseTime, BG_GetHipIdleAmount, BG_GetDpadIcon | 14065C260, 14065C530, 14065C7E0 | uniques / first differing / uniques |
 
 BG_GetWeaponDamageForRange is inlined into the Store's bullet-hit function 140256A60: the same six ranges (def
 +0x5AC) and damages (+0x594), ranges under 0.001 skipped, linear between set ranges, scaled by 14065BFD0; the
-caller then multiplies by its own damage scale. Not recorded in names.tsv yet: the repo's identification methods need
-a differential test for a read match.
+caller then multiplies by its own damage scale.
+
+The getters in the table except BG_GetAltWeapon, BG_GetStackFireAccuracyDecay, BG_GetADSViewKickCenterSpeed,
+BG_GetAltRaiseTime and BG_GetDpadIcon are reconstructed (`src/bgame/bg_weapons_util.cpp`, `bg_weapons_def.cpp`,
+with the layouts in `include/bgame/bg_public.h`) and match both the server and the Store on every input of
+`tests/differential/test_bg_weapons_util.py`: a generated weapon table exercising each rule, including the server's
+asserts on non-positive scales. records/names.tsv and functions.tsv carry them.
 
 ## Next
 
-- Differential tests for the Store getters above, so they can go in names.tsv; then spread, recoil and movement on
-  the Store (its SSE code keeps the constants the server's x87 pseudocode loses).
+- The rest of the getters, then spread, recoil and movement on the Store (its SSE code keeps the constants the
+  server's x87 pseudocode loses).
 - Fire timing beyond `iFireTime`: burst, fire delay, rechamber, charge shot (PM_Weapon_FireWeapon and its callers).
 - Melee, lunge and penetration (BG_GetSurfacePenetrationDepth and the penetration table).
