@@ -11,8 +11,9 @@ A type is one of:
 
 The prediction lays out the server's x86 types with 8-byte pointers. It is checked, not assumed: the header sizes
 of 46 of the 49 asset types the Store loads agree with the Store's own size table (DB_GetXAssetSizeHandler,
-1408E7A20); the three that differ are in STORE_SIZES and have no field layout here until their loaders are read.
-tests/assets/test_layouts.py checks every pointer the views follow against what the loaders actually allocated.
+1408E7A20); of the three that differ, PhysConstraints and SndBank are explained by STORE_ELEMENT_SIZES and
+STORE_OFFSETS, and EmblemSet is restructured (STORE_SIZES).
+tests/assets/test_loaders.py checks every pointer the views follow against what the loaders actually loaded.
 """
 import re
 from dataclasses import dataclass
@@ -21,25 +22,42 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 PDB = ROOT / 'analysis' / 'CoDMPServer_PC' / 'pdb'
 
-# Header sizes where the Store differs from the prediction (docs/assets.md inventory): its structs gained or lost
-# fields. Views of these types stop at the header until their layouts are taken from the Store loaders.
-STORE_SIZES = {'PhysConstraints': 0xC90, 'SndBank': 0x12E0, 'EmblemSet': 0x70}
+# Header sizes where the Store differs from the prediction (docs/assets.md inventory). EmblemSet is restructured in
+# the Store (counts and pointers, 0x70 bytes, loaded by 140209040; the server's holds fixed arrays inline): its view
+# stops at the header until its fields are named. PhysConstraints and SndBank are explained below.
+STORE_SIZES = {'EmblemSet': 0x70}
+NO_FIELDS = {'EmblemSet'}
 
-# Fields whose loaded data is not a whole number of the predicted element (tools/assets/view.py, measured by
-# tests/assets/test_loaders.py): the Store's element type differs from the server's x64 prediction, so views of these
-# arrays are wrong past the first element until the Store layout is read from its loader. (struct, field): the
-# allocation measured on mp_hijacked / code_post_gfx_mp / common_mp, and the predicted element size.
-STORE_DIFFERS = {
-    ('ClipInfo', 'brushes'): 'cbrush_t: 757,568 bytes, predicted 104 (a whole number of 112)',
-    ('clipMap_t', 'box_brush'): 'cbrush_t: 112 bytes, predicted 104',
-    ('clipMap_t', 'constraints'): 'PhysConstraint: 7,000 bytes, predicted 192 (a whole number of 200)',
-    ('clipMap_t', 'dynEntClientList'): 'DynEntityClient: 13,416 bytes, predicted 20 (a whole number of 24)',
-    ('GfxWorldDpvsStatic', 'surfaces'): 'GfxSurface: 227,136 bytes, predicted 88 (a whole number of 96)',
-    ('PathData', 'nodes'): 'pathnode_t: 97,504 bytes, predicted 168 (a whole number of 176)',
-    # unions whose loaded member depends on another field; the view reads the first member
-    ('FxElemDefVisuals', 'markArray'): 'union chosen by FxElemDef.elemType (markArray, array or instance): 23 and 24 '
-                                       'bytes loaded for elements that are not marks',
-    ('pathnode_tree_info_t', 'child'): 'union of child pointers and a node list, chosen by the tree axis: 4 bytes',
+# Structs whose Store offsets differ from the prediction, field by field, from the loader that reads them:
+# struct: (size, {field: offset}); fields not listed keep their predicted offsets.
+STORE_OFFSETS = {
+    # 1401FA360 loads it as 0x2C bytes, its strings at +0 and +8, entries (count at +0x14) at +0x18 and the data
+    # (size at +0x20) at +0x24: packed to 4, unlike the prediction (0x30, natural alignment)
+    'SndLoadedAssets': (0x2C, {'zone': 0x0, 'language': 0x8, 'loadedCount': 0x10, 'entryCount': 0x14,
+                               'entries': 0x18, 'dataSize': 0x20, 'data': 0x24}),
+    # 1401FA450 loads the 0x12E0-byte header with loadedAssets at +0x1294 (4-aligned, as SndLoadedAssets is packed)
+    # and the script id lookups (count at +0x12C0) at +0x12C8; the rest follows
+    'SndBank': (0x12E0, {'loadedAssets': 0x1294, 'scriptIdLookupCount': 0x12C0, 'scriptIdLookups': 0x12C8,
+                         'state': 0x12D0, 'streamRequestId': 0x12D4, 'pendingIo': 0x12D8, 'ioError': 0x12D9,
+                         'runtimeAssetLoad': 0x12DA}),
+    # PhysConstraint is 8 bytes longer in the Store (STORE_ELEMENT_SIZES), so the header's 16 inline constraints
+    # take 0xC90 bytes, the size the Store's table gives
+    'PhysConstraints': (0xC90, {}),
+}
+
+# Element structs the Store lays out larger than the prediction, with the same fields: the size each Store loader
+# loads per element, and why. The pointer fields the loaders follow are at the predicted offsets in each.
+STORE_ELEMENT_SIZES = {
+    'cbrush_t': (0x70, 'Load_ClipInfo 1401FF270 loads brushes as count * 0x70, aligned to 0x80; the element loader '
+                       '140200030 follows sides at +0x20 and verts at +0x60 (predicted: the same, size 0x68). '
+                       'The Store aligns it to 16'),
+    'GfxSurface': (0x60, '14020D3B0 loads surfaces as count * 0x60 and the material at +0x30 (predicted: the same, '
+                         'size 0x58). Aligned to 16'),
+    'pathnode_t': (0xB0, '1401FDCB0 loads (nodeCount + 128) * 0xB0 (predicted 0xA8). Aligned to 16'),
+    'PhysConstraint': (0xC8, '140200140 loads num_constraints * 200; the element loader 1401FC5E0 reads targetname, '
+                             'target_ent1/2, target_bone1/2 and the material at the predicted offsets (predicted '
+                             'size 0xC0): 8 more bytes at the end'),
+    'DynEntityClient': (0x18, '140200140 loads the client list as count * 0x18 (predicted 0x14)'),
 }
 
 SCALARS = {
@@ -90,6 +108,10 @@ class Layouts:
             self.sizes.setdefault(f[0], int(f[3], 16))
             self.aligns.setdefault(f[0], int(f[4]))
         self.sizes.update(STORE_SIZES)
+        self.sizes.update({k: v[0] for k, v in STORE_OFFSETS.items()})
+        for k, (_, offsets) in STORE_OFFSETS.items():
+            self.x64.setdefault(k, {}).update(offsets)
+        self.sizes.update({k: v[0] for k, v in STORE_ELEMENT_SIZES.items()})
         self._cache = {}
 
     def _parse(self, path):
@@ -157,7 +179,7 @@ class Layouts:
                 if any(f.name == fname for f in fields):
                     continue
                 fields.append(Field(fname, offs[fname], t, (int(bitpos), bits) if bits else None))
-            if name in STORE_SIZES:
+            if name in NO_FIELDS:
                 fields = []         # the Store's layout differs; see STORE_SIZES
             s = self._cache[name] = Struct(name, kind, self.sizes[name], fields)
         return s

@@ -93,21 +93,30 @@ size 50, fire time 80 ms and damage 35/33/33/22/22/18 by range, with its view mo
   falls back to the allocation that holds it, and checks nothing.
 - **Layouts are checked by it.** A loaded size that is not a whole number of predicted elements means the Store's
   element differs from the prediction. `tests/assets/test_loaders.py` reads every asset of its four zones this way
-  and fails on any such field not listed in `layout.STORE_DIFFERS`. Eight are listed: six fields whose Store elements
-  differ in size, all in maps (`cbrush_t` 112 for a predicted 104, twice, `GfxSurface` 96 for 88, `pathnode_t` 176 for 168,
-  `PhysConstraint` 200 for 192, `DynEntityClient` 24 for 20; the sizes are the measured allocations' divisors, to be
-  confirmed from the loaders), and two unions whose member depends on another field (an effect element's visuals by
-  its type, a path-tree node). Weapons, attachments, camos, models, materials, techsets, images, animations and the
-  other types check clean on all thirteen zones tried.
+  and fails on any such field not explained in `layout.py`. Every one found so far is explained, from the loader
+  that reads it:
+  - `STORE_ELEMENT_SIZES`: five element structs the Store makes larger with the same fields (`cbrush_t` 0x70 for a
+    predicted 0x68, `GfxSurface` 0x60 for 0x58, `pathnode_t` 0xB0 for 0xA8: aligned to 16; `PhysConstraint` 0xC8
+    for 0xC0 and `DynEntityClient` 0x18 for 0x14: longer at the end). Each loader's element size and the offsets it
+    follows pointers at are cited there.
+  - `STORE_OFFSETS`: `SndLoadedAssets` is packed to 4 in the Store (0x2C for 0x30), which moves the end of
+    `SndBank` (0x12E0 for 0x12E8); `PhysConstraints` grows by its 16 inline constraints (0xC90).
+  - Unions whose member another field chooses are read as the Store loaders choose them (`view.SPECIAL`): an effect
+    element's visuals by its type and count (1401FE610, 1401FE530), a path tree node by its axis (1401FDB00).
+  - `EmblemSet` is restructured in the Store (0x70 bytes of counts and pointers; the server's holds fixed arrays):
+    its view stops at the header until its fields are named.
+
+  The 46 header sizes that agree, plus these, cover every type the Store loads. Weapons, attachments, camos, models,
+  materials, techsets, images, animations, effects, sounds, collision and the whole map check clean on all thirteen
+  zones tried.
 - Asset pointers become `{"asset", "name"}` (`"missing": true` for one the zone only names); arrays over 64 KB
   (vertices, indices, lightmaps) are described as `{"at", "count", "type"}` and read with `View.elements`.
-- Unions are read as their first member; the ones whose member depends on another field are among STORE_DIFFERS.
-- Not yet laid out: PhysConstraints, SndBank and EmblemSet, whose Store header sizes differ from the prediction
-  (`layout.STORE_SIZES`).
+- Other unions are read as their first member.
 
 ## Status
 
 - Pipeline inputs, the compiler, the driver and the end-to-end check: done.
-- Named views with loader-measured counts: done, checked on four zones in CI.
-- Store layouts for the `STORE_DIFFERS` structs and the three unlaid-out headers, from their loaders: next.
+- Named views with loader-measured counts: done, checked on four zones in CI; every layout difference found is
+  explained from the Store loaders.
+- Next: EmblemSet's Store fields; a Rust port of the readers for the importer.
 - Generated Python source (MW2019's `generate.py`) and the byte-for-byte emulator check: not ported.

@@ -161,8 +161,14 @@ class View:
         return None
 
     def struct(self, name, a, depth):
+        special = SPECIAL.get(name)
+        if special is not None:
+            return special(self, a, depth)
         if name not in self.L.raw:
             return {'bytes': self.rd(a, self.L.sizeof(('struct', name))).hex()}
+        return self.plain_struct(name, a, depth)
+
+    def plain_struct(self, name, a, depth, skip=()):
         s = self.L.struct(name)
         if not s.fields:
             return {'bytes': self.rd(a, s.size).hex(), 'layout': 'unknown'}
@@ -172,6 +178,8 @@ class View:
             return self.value(f.type, a + f.offset, depth, owner=(name, f.name))
         out, done = {}, set()
         for f in s.fields:
+            if f.name in skip:
+                continue
             if f.bits:
                 word = int.from_bytes(self.rd(a + f.offset, 4), 'little')
                 out[f.name] = (word >> f.bits[0]) & ((1 << f.bits[1]) - 1)
@@ -220,6 +228,51 @@ class View:
         if n == 1:
             return self.value(t, p, depth - 1, owner=owner)
         return [self.value(t, p + i * es, depth - 1, owner=owner) for i in range(n)]
+
+
+# Structs with a union whose member another field chooses, read the way their Store loaders choose it.
+def fx_visual(v, elem_type, a, depth, owner):
+    """One FxElemVisuals by the element type, as 1401FE530 loads it: 7 a model, 9 a light, 10 a sound name, 12 an
+    effect (by name, then DB_FindXAssetHeader), 8 nothing, anything else a material."""
+    p = v.u64(a)
+    kind = {7: ('struct', 'XModel'), 9: ('struct', 'GfxLightDef'), 10: ('int', 1, True),
+            12: ('struct', 'FxEffectDef')}.get(elem_type, ('struct', 'Material'))
+    if elem_type == 8:
+        return None
+    return v.pointer(kind, p, depth, owner, a)
+
+
+def fx_elem_def(v, a, depth):
+    """FxElemDef: its visuals union by elemType and visualCount, as 1401FE610 loads it. Type 11 (marks) is an
+    array of visualCount FxElemMarkVisuals; otherwise one visual in place when visualCount < 2, else an array of
+    visualCount visuals."""
+    out = v.plain_struct('FxElemDef', a, depth, skip={'visuals'})
+    f = next(f for f in v.L.struct('FxElemDef').fields if f.name == 'visuals')
+    at, n, t = a + f.offset, out['visualCount'], out['elemType']
+    owner = ('FxElemDef', 'visuals')
+    if t == 11:
+        out['visuals'] = v.pointer(('struct', 'FxElemMarkVisuals'), v.u64(at), depth, owner, at)
+    elif n < 2:
+        out['visuals'] = fx_visual(v, t, at, depth, owner)
+    else:
+        p = v.u64(at)
+        out['visuals'] = None if not p else [fx_visual(v, t, p + 8 * i, depth, owner) for i in range(n)]
+    return out
+
+
+def pathnode_tree(v, a, depth):
+    """pathnode_tree_t: a leaf (axis < 0) holds node indexes, a split holds two children, as 1401FDB00 loads it."""
+    out = v.plain_struct('pathnode_tree_t', a, depth, skip={'u'})
+    f = next(f for f in v.L.struct('pathnode_tree_t').fields if f.name == 'u')
+    if out['axis'] < 0:
+        out['u'] = v.struct('pathnode_tree_nodes_t', a + f.offset, depth)
+    else:
+        out['u'] = [v.pointer(('struct', 'pathnode_tree_t'), v.u64(a + f.offset + 8 * i), depth - 1,
+                              ('pathnode_tree_t', 'child'), a + f.offset + 8 * i) for i in range(2)]
+    return out
+
+
+SPECIAL = {'FxElemDef': fx_elem_def, 'pathnode_tree_t': pathnode_tree}
 
 
 def main():

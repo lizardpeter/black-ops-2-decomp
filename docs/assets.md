@@ -111,8 +111,8 @@ Types with no Store loader can't occur in a Store zone.
    `tools/assets/view.py`, docs/assets/loader-translation.md). The Store exe's own loaders, decompiled and run as
    Python, load real zones end to end, and every asset reads as JSON with the server's field names and the
    loaders' own counts; `tests/assets/test_loaders.py` checks four zones covering 30 types, including a whole map.
-   Left: the Store layouts of the eight map/effect structs in `layout.STORE_DIFFERS` and the PhysConstraints,
-   SndBank and EmblemSet headers, then a Rust port for the importer.
+   The Store's layout differences are measured and explained from its loaders (`tools/assets/layout.py`). Left:
+   EmblemSet's restructured header, then a Rust port for the importer.
 2. **Weapons and movement:** what the weapon variant, attachment and camo fields mean, from the code that uses them
    (damage and range, fire timing, ADS, recoil, sway, movement scales, how attachments and camos combine), and the
    player movement constants.

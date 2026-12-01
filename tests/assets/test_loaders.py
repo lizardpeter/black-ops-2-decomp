@@ -13,7 +13,7 @@ A loader that misreads one field puts every later read out of step, so these tot
 loader the zone uses. The zones together use 30 of the 60 asset types (weapons, models, animations, materials, a whole map).
 
 Then every asset is read through the named views (tools/assets/view.py). Each pointer field the loaders loaded must
-hold a whole number of the predicted x64 element, except the fields in layout.STORE_DIFFERS; a new one fails.
+hold a whole number of its x64 element (layout.py, with the Store's differences); any other fails.
 """
 import hashlib
 import sys
@@ -27,7 +27,7 @@ sys.path.insert(0, str(ROOT / 'tools' / 'assets' / 'loaders'))
 import fastfile  # noqa: E402
 import load  # noqa: E402
 import view  # noqa: E402
-from layout import STORE_DIFFERS, Layouts  # noqa: E402
+from layout import Layouts  # noqa: E402
 from zone import ASSET_TYPES, read_asset_list  # noqa: E402
 
 R2 = 'https://r2.houseofkublai.com/'
@@ -78,8 +78,7 @@ def main():
             if st is not None:
                 v.asset(kind, h)
         for (s, f), (size, es) in sorted(v.mismatches.items()):
-            if (s, f) not in STORE_DIFFERS:
-                problems.append(f'{s}.{f}: {size} bytes loaded, not a whole number of {es}-byte elements')
+            problems.append(f'{s}.{f}: {size} bytes loaded, not a whole number of {es}-byte elements')
         kinds = len(set(got))
         print(f'{"FAIL" if problems else "ok  "} {path.name}: {len(got)} assets of {kinds} types, '
               f'{len(data):,} bytes' + ('; ' + '; '.join(problems) if problems else ''))
