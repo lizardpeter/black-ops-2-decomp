@@ -9,11 +9,11 @@ using Byte=unsigned char;
 using U32=std::uint32_t;
 extern "C" {
 extern const Byte *Turret_State; // 140E53A20
-extern const Byte *Turret_WeaponDefs[256]; // 14265D3B0
-extern const Byte *Turret_AttachmentSentinel; // 14265DBB0
+extern const Byte *Turret_WeaponDefs[256]; // 14265D3B0, bg_weaponVariantDefs (records/names.tsv)
+extern const Byte *Turret_AttachmentSentinel; // 14265DBB0, bg_weaponAttachmentDefault
 U32 Turret_SelectWeapon(int); // 14018DA10
-float Turret_TransitionA(U32); // 14065B060, original preserves live XMM1..4
-float Turret_TransitionB(U32); // 14065B120
+float Turret_TransitionA(U32); // 14065B060, BG_GetADSZoomInFrac; original preserves live XMM1..4
+float Turret_TransitionB(U32); // 14065B120, BG_GetADSZoomOutFrac
 }
 template<class T>static T Read(const void*p,unsigned o){T v;std::memcpy(&v,static_cast<const Byte*>(p)+o,sizeof(v));return v;}
 float GetTurretViewFov(int client,const Byte *ps,float) {
@@ -22,6 +22,7 @@ float GetTurretViewFov(int client,const Byte *ps,float) {
     // The second selection is independent and controls the weapon property.
     const U32 check=Turret_SelectWeapon(client);
     const Byte *checkDef=Turret_WeaponDefs[check&255u];
+    // weapDef (+0x10) ->aimDownSight (+0x808)
     if(!Read<Byte>(Read<const Byte*>(checkDef,0x10),0x808))return fov;
     const Byte *def=Turret_WeaponDefs[weapon&255u];
     const Byte *selected[3]{};
@@ -29,6 +30,8 @@ float GetTurretViewFov(int client,const Byte *ps,float) {
         const unsigned index=(weapon>>(8+6*i))&63u;
         if(index)selected[i]=Read<const Byte *const *>(def,0x30)[index];
     }
+    // BG_GetADSZoomFOV inlined: the variant's fAdsZoomFov1 (+0x270), replaced by each attachment's fAdsZoomFov1
+    // (+0x40) that differs from the default attachment's
     float zoom=Read<float>(def,0x270);
     for(const Byte *a:selected) {
         if(!a)break;
