@@ -128,7 +128,7 @@ class View:
         return None
 
     def asset(self, kind, h, depth=64):
-        self.seen = {h}
+        self.seen = {(h, ('struct', HEADER_STRUCTS[kind]))}
         return self.value(('struct', HEADER_STRUCTS[kind]), h, depth, root=True)
 
     # --- values ---
@@ -211,12 +211,17 @@ class View:
             exact = False          # an alias: the count is a guess, so it checks nothing
         else:
             exact = True
-        if p in self.seen:
+        if size == 0:
+            return []               # an empty array: its pointer is just where the stream was
+        es = self.L.sizeof(t)
+        # data reached a second time is a reference; keyed by type too, since a struct and its first field share
+        # an address
+        key = (p, t)
+        if key in self.seen:
             return {'ref': f'{p:X}'}
-        self.seen.add(p)
+        self.seen.add(key)
         if t[0] == 'void' or t == ('int', 1, False) and size > 4096:
             return {'blob': f'{p:X}', 'size': size}
-        es = self.L.sizeof(t)
         if es == 0:
             return {'blob': f'{p:X}', 'size': size, 'type': str(t)}
         n = size // es

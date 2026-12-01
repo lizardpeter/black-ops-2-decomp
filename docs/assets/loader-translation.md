@@ -112,6 +112,12 @@ size 50, fire time 80 ms and damage 35/33/33/22/22/18 by range, with its view mo
 - Asset pointers become `{"asset", "name"}` (`"missing": true` for one the zone only names); arrays over 64 KB
   (vertices, indices, lightmaps) are described as `{"at", "count", "type"}` and read with `View.elements`.
 - Other unions are read as their first member.
+- **Coverage of the pointers the loaders loaded.** Of every pointer field the loaders filled outside the temp block,
+  the views reach all but the asset list and the script string list in `common_patch_mp` (weapons, attachments,
+  camos, models, animations). In `code_post_gfx_mp` about 860 more are in menus (item unions the views do not choose
+  yet). Measured with a script, not a test yet.
+- An empty array's pointer is only where the stream was, so it is `[]` and marks nothing as seen (it used to hide
+  the next array at the same address as a `ref`).
 
 ## Status
 
