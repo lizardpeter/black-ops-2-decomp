@@ -119,34 +119,52 @@ So a player moving above 11 units/s never recovers from hip spread until they sl
 
 ## Recoil (view kick)
 
-`BG_WeaponFireRecoil 0096E370 (bg_weapons.cpp:7916)`, per shot. Aimed down the sights, pitch kick is random between
-`fAdsViewKickPitchMin` and `fAdsViewKickPitchMax`, yaw between `fAdsViewKickYawMin` and `fAdsViewKickYawMax`, with at
-least `fAdsViewKickMinMagnitude`. ADS recoil reduction builds while firing: each shot adds the reduction rate up to
-the limit (BG_GetADSRecoilReduction, above), it returns at `fAdsRecoilReturnRate` per second after firing stops, and
-the kick is scaled by 1 - reduction. When the player's kick is restricted (`weaponRestrictKickTime`), the kick is
-scaled by `adsGunKickReducedKickPercent` or `hipGunKickReducedKickPercent` / 100. From the hip the `fHipViewKick*`
-fields play the same part; a dual-wielded pair kicks by the sum of both guns' hip values. Charge-shot weapons add `bg_chargeShotViewKickIncreasePerBullet` per charge level, capped
-at `bg_chargeShotMaxViewKick`.
+BG_WeaponFireRecoil (Store 140650B40, server 0096E370 bg_weapons.cpp:7916), once per shot. Random numbers come from
+the player's `holdrand` (the C runtime's LCG, `x * 214013 + 2531011`, its bits 17-31 over 32768), so client and
+server agree.
+
+- **Aimed down the sights** (the weapon fully raised to the sights): pitch kick is uniform between
+  `fAdsViewKickPitchMin` and `fAdsViewKickPitchMax`, yaw between `fAdsViewKickYawMin` and `fAdsViewKickYawMax`.
+  ADS recoil reduction (rate `fAdsRecoilReductionRate`, limit `fAdsRecoilReductionLimit`; an attachment whose value
+  differs from the default attachment's replaces each) builds while firing: each consecutive shot adds the rate,
+  otherwise it falls by `fAdsRecoilReturnRate` per second since the last shot, kept between 0 and the limit. The
+  pitch and yaw ranges are scaled by `1 - reduction` before the roll. The minimum kick magnitude is
+  `fAdsViewKickMinMagnitude x (1 - rate)`.
+- **From the hip** the `fHipViewKick*` fields play the same part with no reduction; a dual-wielded pair (either hand
+  firing, weapon states 6 or 0x28) uses the sum of both guns' ranges.
+- If the kick's length is below the minimum magnitude, both components are scaled up to it.
+- Pitch always kicks up: the result is `-|pitch| x percent`, where `percent` is 1, or
+  `adsGunKickReducedKickPercent` / `hipGunKickReducedKickPercent` / 100 while the player's kick is restricted
+  (`weaponRestrictKickTime` > 0).
+- Charge-shot weapons (fire type 8) add `bg_chargeShotViewKickIncreasePerBullet` x pitch per charge level, capped at
+  `bg_chargeShotMaxViewKick` once the level is over 1.
+- The gun model itself kicks separately: `fAdsGunKickPitch/YawMin..Max` or `fHipGunKickPitch/YawMin..Max`, by the
+  same random generator.
 
 ## Movement
 
-The player's speed is `g_speed` (190 on the server) scaled by the movement code (PM_CmdScale_Walk 00947450,
-PM_GetMaxSpeed 009481A0, bg_pmove.cpp):
+The ground speed limit, from the Store's PM_GetMaxSpeed (14062A100; server 009481A0, bg_pmove.cpp:4441, whose
+pseudocode loses the floats), starts from `g_speed` (190, `playerState.speed`) and multiplies:
 
-- backward input is scaled by `player_backSpeedScale` (0.7) and sideways by `player_strafeSpeedScale` (0.8);
-- sprinting (standing only) scales by the sprint speed scale (`player_sprintSpeedScale` 1.5; sideways while sprinting
-  `player_sprintStrafeSpeedScale` 0.667);
-- the stance scales it (PM_CmdScaleForStance 009470F0);
-- the weapon scales it: `WeaponDef.moveSpeedScale` normally; the ADS move speed (above) when aiming down the sights,
-  when the weapon has no move speed, or when the player is in the state flag 0x40;
-- a shellshock overrides it with its own scale.
+| condition | factor |
+|---|---|
+| strafing only | `(player_strafeSpeedScale - 1) x 0.75 + 1` (0.85) |
+| backward only | `player_backSpeedScale` (0.7) |
+| forward or backward and strafing | `(player_strafeSpeedScale - 1) x 0.375 + 1` (0.925), and backward `player_backSpeedScale x 0.5 + 0.5` (0.85) |
+| walking (the caller's flag) | 0.4 |
+| sprinting | 1.5 (a constant here; the input scale uses `player_sprintSpeedScale`, also 1.5) |
+| the weapon | `WeaponDef.moveSpeedScale`; the ADS move speed (BG_GetADSMoveSpeedScale) when the weapon has none or the player is aiming (pm_flags 0x40); in Zombies, with perk 0x25 while sprinting, at least 1.1 (PM_GetMoveSpeedScale, Store 1406240F0) |
+| the stance | PM_CmdScaleForStance (Store 1406246E0): standing 1.0, crouched 0.65, prone 0.15 |
+| script | `playerState.moveSpeedScaleMultiplier` |
 
-The server's pseudocode loses the floating-point values in these functions (the x87 stack), so the formula's
-constants are taken from the Store's code when its matches are made; the control flow above is the server's.
+The stance factor blends during stance changes: going prone blends from 0.65 to 0.15 over 600 ms, and other
+changes between prone and crouched blend linearly by the view height's progress (140627EB0). The input scale
+(PM_CmdScale_Walk, Store 140625970) applies the same backward and strafe scales to the movement keys and the same
+weapon and stance factors.
 
 Defaults of the movement and weapon dvars (`player_*`, `jump_*`, `bg_*`, `perk_*`): `tools/assets/dvars.py` compares
-the server's registrations in `bg_misc.cpp`, `bg_jump.cpp` and `bg_perks.cpp` with the Store's. 229 of the float
-and bool dvars have the same default and limits in both, among them:
+the server's registrations in `bg_misc.cpp`, `bg_jump.cpp` and `bg_perks.cpp` with the Store's, floats, bools and
+integers. 254 have the same default and limits in both, among them:
 
 | dvar | default | | dvar | default |
 |---|---|---|---|---|
@@ -161,12 +179,14 @@ and bool dvars have the same default and limits in both, among them:
 | `player_sliding_friction` | 1.5 | | `perk_weapRateMultiplier` | 0.75 |
 | `player_sliding_wishspeed` | 4000 | | `perk_weapReloadMultiplier` | 0.5 |
 | `player_sliding_velocity_cap` | 500 | | `perk_sprintMultiplier` | 2.0 |
+| `player_standingViewHeight` | 60 | | `g_speed` (g_main_mp.cpp) | 190 |
 
-Differences: `bg_chargeShotFireWhenQueueReachesMax` and `bg_chargeShotUseOneAmmoForMultipleBullets` default to true on
-the server and false in the Store; `jump_slowdownEnable`, `disableLookAtEntityLogic` and the two
-`tu7_clampMeleeCharge*` dvars depend on the session mode on the server and are true in the multiplayer Store exe;
-the debug dvars and `player_view_pitch_*_ads` are not registered where the Store registers the rest. Integer dvars
-(e.g. `g_speed`, `player_standingViewHeight`) are registered inline in the Store and not compared yet.
+Differences: the charge-shot queue (`bg_chargeShotMaxBulletsInQueue` 5 on the server, 3 in the Store;
+`bg_chargeShotQueueTime` 128 ms and 500 ms; `bg_chargeShotFireWhenQueueReachesMax` and
+`bg_chargeShotUseOneAmmoForMultipleBullets` true and false). `jump_slowdownEnable`, `disableLookAtEntityLogic` and
+the two `tu7_clampMeleeCharge*` dvars depend on the session mode on the server and are true in the multiplayer Store
+exe. The Store adds `tu12_zm_stack_fire_fix` (spread, above). The debug dvars, `player_view_pitch_*_ads` and a few
+perk integers are not registered where the Store registers the rest.
 
 ## On the Store
 
