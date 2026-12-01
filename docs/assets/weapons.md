@@ -3,7 +3,7 @@
 What the weapon fields mean and how the game combines them, from the code that uses them. The rules are read from
 the PC server's code (`analysis/CoDMPServer_PC/pseudocode/bgame/bg_weapons*.cpp.c`, `bg_pmove.cpp.c`; its PDB names
 every function and field), cited as `Function ADDRESS (file:line)`. The Store's own copies of these functions are not
-identified yet (records/names.tsv), so each rule is the server's until a Store match confirms it. The data itself is
+recorded in records/names.tsv yet; the ones read so far are listed in "On the Store" below, and they do the same. The data itself is
 the Store's: `tools/assets/view.py <exe> <zone> --type weapon` prints any weapon with these field names
 (docs/assets/loader-translation.md), e.g. `common_patch_mp`'s `pdw57_mp`: clip 50, `iFireTime` 80 ms, damage
 35/33/33/22/22/18.
@@ -148,9 +148,33 @@ the server and false in the Store; `jump_slowdownEnable`, `disableLookAtEntityLo
 the debug dvars and `player_view_pitch_*_ads` are not registered where the Store registers the rest. Integer dvars
 (e.g. `g_speed`, `player_standingViewHeight`) are registered inline in the Store and not compared yet.
 
+## On the Store
+
+Read in t6mp_msstore's pseudocode, by the fields they read at the Store's x64 offsets (`tools/assets/layout.py`):
+the Store keeps the getters in the server's source order at 14065A440-14065CD90, each with BG_GetWeaponAttachments
+inlined (the attachment slots from bits 8-13, 14-19 and 20-25 of the weapon value, indexes into the variant's
+`attachments` at +0x30). `bg_weaponVariantDefs` is 14265D3B0 and `bg_weaponAttachmentDefault` 14265DBB0.
+
+| server | Store | same rule |
+|---|---|---|
+| BG_IsSilenced, BG_IsDualMag | 14065A440, 14065A520 | variant flag, else any attachment's, unless `bIgnoreAttachments` |
+| BG_GetADSZoomInFrac, ...OutFrac | 14065B060, 14065B120 | override when not default |
+| BG_GetFireTime | 14065B1E0 | `iFireTime` (def +0x634) x each `fFireTimeScale` (+0xC4), truncated |
+| BG_GetReloadTime, ...EmptyTime, ...AddTime, ...QuickTime, ...QuickEmptyTime | 14065B2B0, 14065B380, 14065B450, 14065B520, 14065B5F0 | time x each scale (`fReloadTimeScale` +0xC8, ...) |
+| BG_GetAltWeapon | 14065B6C0 | through the attachment uniques |
+| BG_GetFireType, BG_GetStackFireAccuracyDecay, BG_GetPenetrateType | 14065BB40, 14065BC00, 14065BCC0 | first attachment that sets it |
+| BG_GetADSViewKickCenterSpeed, BG_GetADSIdleAmount, BG_GetDamageRangeScale | 14065BE50, 14065BF10, 14065BFD0 | multiply |
+| BG_GetADSMoveSpeedScale | 14065C080 | the def's +0x75C when positive, else 1; an attachment's +0xA4 when it differs from the default's |
+| BG_GetAltRaiseTime, BG_GetHipIdleAmount, BG_GetDpadIcon | 14065C260, 14065C530, 14065C7E0 | uniques / override / uniques |
+
+BG_GetWeaponDamageForRange is inlined into the Store's bullet-hit function 140256A60: the same six ranges (def
++0x5AC) and damages (+0x594), ranges under 0.001 skipped, linear between set ranges, scaled by 14065BFD0; the
+caller then multiplies by its own damage scale. Not recorded in names.tsv yet: the repo's identification methods need
+a differential test for a read match.
+
 ## Next
 
-- Identify the Store's copies of these functions (the damage, spread and recoil getters are short leaves with clear
-  shapes; tools/match) so each rule is confirmed on the target and the movement constants can be read from SSE code.
+- Differential tests for the Store getters above, so they can go in names.tsv; then spread, recoil and movement on
+  the Store (its SSE code keeps the constants the server's x87 pseudocode loses).
 - Fire timing beyond `iFireTime`: burst, fire delay, rechamber, charge shot (PM_Weapon_FireWeapon and its callers).
 - Melee, lunge and penetration (BG_GetSurfacePenetrationDepth and the penetration table).
