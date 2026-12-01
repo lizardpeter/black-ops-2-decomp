@@ -133,6 +133,9 @@ def main():
                         for pattern in (0,1,17,35,70,127):
                             args=(kind,seed,mode_arg,seed&255,pattern,seed%17)
                             lib.RunState(base+off,base+0x1000,*args,o);lib.RunState(None,base+0x1000,*args,n)
-                            assert o.raw==n.raw and struct.unpack_from('<I',o.raw,4)[0]==0,(mode,args,next((i for i,(x,y) in enumerate(zip(o.raw,n.raw)) if x!=y),-1));cases+=1
+                            if not(o.raw==n.raw and struct.unpack_from('<I',o.raw,4)[0]==0):
+                                d=[i for i in range(0,len(o.raw),4) if o.raw[i:i+4]!=n.raw[i:i+4]]
+                                raise AssertionError((mode,args,[(hex(i),o.raw[i:i+4].hex(),n.raw[i:i+4].hex(),struct.unpack_from('<f',o.raw,i)[0],struct.unpack_from('<f',n.raw,i)[0]) for i in d[:12]]))
+                            cases+=1
             mem.close();print(mode,cases,'complete state comparisons passed',flush=True)
 if __name__=='__main__':main()
