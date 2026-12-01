@@ -28,7 +28,11 @@ jobs:
             python tools/fetch_originals.py t6${m}_msstore originals --only exe
             mkdir -p store && mv originals/t6${m}_msstore.exe store/t6${m}.exe
           done
-      - name: Replay against MP, ZM and SP
+      - name: Debug compiler
+        run: |
+          g++ --version; which g++; echo "CXXFLAGS=$CXXFLAGS CPATH=$CPATH"; grep -m1 "model name" /proc/cpuinfo
+          g++ -std=c++17 -O2 -DT6_STORE -Itests/store_state_shim -Iinclude -c src/gfx_d3d/r_state_store.cpp -o /tmp/rs.o
+          objdump -d --no-show-raw-insn -C /tmp/rs.o | awk '/<R_UpdateViewport/,/ret/' | head -60
         run: |
           set -e
           for t in tests/verify_store_*.py; do
