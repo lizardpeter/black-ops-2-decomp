@@ -1,0 +1,156 @@
+# Weapons and movement
+
+What the weapon fields mean and how the game combines them, from the code that uses them. The rules are read from
+the PC server's code (`analysis/CoDMPServer_PC/pseudocode/bgame/bg_weapons*.cpp.c`, `bg_pmove.cpp.c`; its PDB names
+every function and field), cited as `Function ADDRESS (file:line)`. The Store's own copies of these functions are not
+identified yet (records/names.tsv), so each rule is the server's until a Store match confirms it. The data itself is
+the Store's: `tools/assets/view.py <exe> <zone> --type weapon` prints any weapon with these field names
+(docs/assets/loader-translation.md), e.g. `common_patch_mp`'s `pdw57_mp`: clip 50, `iFireTime` 80 ms, damage
+35/33/33/22/22/18.
+
+## A weapon value
+
+Gameplay code passes a `Weapon`, a 32-bit value, not a pointer (`BG_GetWeaponAttachments 00977E60`,
+`BG_GetWeaponVariantDef 00973010`):
+
+| bits | meaning |
+|---|---|
+| 0-7 | weapon index into `bg_weaponVariantDefs` (the `weapon` assets, `WeaponVariantDef`) |
+| 8-13 | first attachment: index into the variant's `attachments` (0 = none) |
+| 14-19 | second attachment |
+| 20-25 | third attachment |
+
+A variant (`WeaponVariantDef`, one per weapon name such as `pdw57_mp`) points at the shared `WeaponDef` (`weapDef`)
+and lists its possible attachments (`attachments`, `WeaponAttachment`) and per-weapon attachment variants
+(`attachmentUniques`, `WeaponAttachmentUnique`). Gameplay values come from three places: the variant (clip size,
+reload times, ADS zoom and transitions, sway scales), the def (damage, fire time, spread, recoil, movement), and up to
+three attachments.
+
+## How attachments change a value
+
+Every getter walks the weapon's attachments in order (first, second, third) and stops at the first empty slot. There
+are four rules; which one a field uses is fixed by its getter.
+
+**Multiply.** The result is the base value times each attachment's scale (each scale must be positive):
+
+| value | base | attachment scale | getter |
+|---|---|---|---|
+| fire time | `WeaponDef.iFireTime` | `fFireTimeScale` | BG_GetFireTime 009796B0 (bg_weapons_util.cpp:1678) |
+| reload | variant `iReloadTime` | `fReloadTimeScale` | BG_GetReloadTime 00979710 (:1698) |
+| reload empty | variant `iReloadEmptyTime` | `fReloadEmptyTimeScale` | BG_GetReloadEmptyTime 00979770 (:1717) |
+| reload add / quick / quick empty / quick add | the matching `iReload*Time` | the matching `fReload*TimeScale` | BG_GetReloadAddTime 009797D0 and the three after it (:1736-1793) |
+| damage ranges | `WeaponDef.damageRange[]` | `fDamageRangeScale` | BG_GetDamageRangeScale 0097A070 (:2164) |
+| ADS in / out time | variant `iAdsTransInTime` / `iAdsTransOutTime` | `fAdsTransInTimeScale` / `fAdsTransOutTimeScale` | BG_GetADSTransTimeScales 00979C10 (:1983) |
+| hip spread min / max | the stance's spread (below) | `fHipSpreadMinScale` / `fHipSpreadMaxScale` | BG_GetHipSpreadScale 0097A3E0 (:2325) |
+| ADS view-kick centring | variant `fAdsViewKickCenterSpeed` | `fAdsViewKickCenterSpeedScale` | BG_GetADSViewKickCenterSpeed 00979F30 (:2121) |
+| ADS idle sway | `WeaponDef.fAdsIdleAmount` | `fAdsIdleAmountScale` | BG_GetADSIdleAmount 00979FD0 (:2141) |
+| clip size | variant `iClipSize` | `clipSizeScale`, and the dvar `player_clipSizeMultiplier` | BG_GetClipSize 009714C0 (bg_weapons_ammo.cpp:932) |
+
+Clip size rounds to nearest and is at least 1; a clip of 1 is never scaled. Times are truncated to whole
+milliseconds.
+
+**Override when not default.** An attachment replaces the value when its field differs from the default attachment's
+(`bg_weaponAttachmentDefault`); the last attachment that differs wins: ADS zoom FOVs `fAdsZoomFov1-3`
+(BG_GetADSZoomFOV 00979370), zoom in / out fractions (00979430, 009794A0), ADS recoil reduction rate and limit
+(BG_GetADSRecoilReduction 00979CE0), the ADS move speed `adsMoveSpeedScale` (0097A0F0; the def's value when
+positive, else 1), hip idle sway (0097A4C0), the standing move and rotation offsets of the gun (0097A530, 0097A610)
+and the alternate scope's ADS times (00979B30, 00979BA0).
+
+**First attachment that has one.** The first attachment that sets the field decides it: fire type, only from a
+stacked-fire attachment (BG_GetFireType 00979D70; the clip size then also comes from that attachment), penetration
+type (BG_GetPenetrateType 00979E80), the whole sway set when the attachment's `swayOverride` is set
+(BG_GetSwaySettings 00979510: max angle, lerp speed, pitch, yaw, horizontal and vertical scales), and flags such as
+silenced (BG_IsSilenced 009787F0: the variant's own `bSilenced`, else any attachment's; none when the variant has
+`bIgnoreAttachments`).
+
+**Attachment uniques.** Values tied to a weapon-and-attachment pair come from `WeaponAttachmentUnique`, overriding
+when they differ from the variant's first unique: hit-location damage multipliers (BG_GetWeaponHitLocationMultiplier
+0097A8A0), first raise, alt raise / drop, reload ammo add and start add, the overlay materials and reticle, tracers
+(BG_TracerType 00977F90, the enemy tracer when not friendly) and sounds (BG_GetOverriddenSound 00978C70, by a bit
+mask of which sounds the unique overrides).
+
+## Damage
+
+`BG_GetWeaponDamageForRange 0097AD30 (bg_weapons_util.cpp:450)`: six ranges `damageRange[0..5]` (scaled by the
+attachments' damage range scale) and six damages `damage[0..5]`. At or inside range 0 the damage is `damage[0]`;
+beyond range 5 it is `damage[5]`; between two set ranges it is linear in distance between their damages. Ranges
+under 0.001 are skipped, so a weapon can use fewer than six. The result is truncated to an integer. Hit locations then
+scale it (`locationDamageMultipliers[hitLocation]`, 21 locations, through the attachment uniques as above).
+
+The Store's `pdw57_mp` (`common_patch_mp`) shows how the data uses it: ranges 425, 426, 1000, 1001, 1350, 1351 with
+damages 35, 33, 33, 22, 22, 18, so pairs one unit apart make steps rather than slopes: 35 to 425 units, 33 to 1,000,
+22 to 1,350, then 18. Its multipliers are 1.0 except 1.1 for the head (`HITLOC_HEAD`, 2) and 0 for the gun and shield
+(19, 20).
+
+## Spread
+
+`BG_GetSpreadForWeapon 0096ED80 (bg_weapons.cpp:710)` gives the hip spread cone's minimum and maximum. They
+interpolate by view height: between prone (11) and crouched (40) from the `fHipSpreadProneMin/Max` to the
+`fHipSpreadDuckedMin/Max` values, and above 40 to the `fHipSpreadStandMin` / `hipSpreadStandMax` values at the standing
+view height (`player_standingViewHeight`, 60). A stacked-fire weapon's spread is scaled by a power of its stack-fire
+accuracy decay (the exponent, from the clip size, is lost in the server's x87 decompilation). The attachments' hip spread scales multiply both; the spread perk multiplies by
+`perk_weapSpreadMultiplier` (0.65).
+
+Between those, the current spread (`aimSpreadScale`, 0-255) grows with each shot by `fHipSpreadFireAdd` x 255
+(PM_Weapon_AddFiringAimSpreadScale 00965AD0, not while fully aimed down the sights), with movement above
+`bg_aimSpreadMoveSpeedThreshold` (11 units/s) by `fHipSpreadMoveAdd` scaled by speed, and with turning by
+`fHipSpreadTurnAdd`; it decays at `fHipSpreadDecayRate`, times the crouched or prone decay factor, half as fast in the
+air (PM_AdjustAimSpreadScale 0096A120).
+
+## Recoil (view kick)
+
+`BG_WeaponFireRecoil 0096E370 (bg_weapons.cpp:7916)`, per shot. Aimed down the sights, pitch kick is random between
+`fAdsViewKickPitchMin` and `fAdsViewKickPitchMax`, yaw between `fAdsViewKickYawMin` and `fAdsViewKickYawMax`, with at
+least `fAdsViewKickMinMagnitude`. ADS recoil reduction builds while firing: each shot adds the reduction rate up to
+the limit (BG_GetADSRecoilReduction, above), it returns at `fAdsRecoilReturnRate` per second after firing stops, and
+the kick is scaled by 1 - reduction. When the player's kick is restricted (`weaponRestrictKickTime`), the kick is
+scaled by `adsGunKickReducedKickPercent` or `hipGunKickReducedKickPercent` / 100. From the hip the `fHipViewKick*`
+fields play the same part; a dual-wielded pair kicks by the sum of both guns' hip values. Charge-shot weapons add `bg_chargeShotViewKickIncreasePerBullet` per charge level, capped
+at `bg_chargeShotMaxViewKick`.
+
+## Movement
+
+The player's speed is `g_speed` (190 on the server) scaled by the movement code (PM_CmdScale_Walk 00947450,
+PM_GetMaxSpeed 009481A0, bg_pmove.cpp):
+
+- backward input is scaled by `player_backSpeedScale` (0.7) and sideways by `player_strafeSpeedScale` (0.8);
+- sprinting (standing only) scales by the sprint speed scale (`player_sprintSpeedScale` 1.5; sideways while sprinting
+  `player_sprintStrafeSpeedScale` 0.667);
+- the stance scales it (PM_CmdScaleForStance 009470F0);
+- the weapon scales it: `WeaponDef.moveSpeedScale` normally; the ADS move speed (above) when aiming down the sights,
+  when the weapon has no move speed, or when the player is in the state flag 0x40;
+- a shellshock overrides it with its own scale.
+
+The server's pseudocode loses the floating-point values in these functions (the x87 stack), so the formula's
+constants are taken from the Store's code when its matches are made; the control flow above is the server's.
+
+Defaults of the movement and weapon dvars (`player_*`, `jump_*`, `bg_*`, `perk_*`): `tools/assets/dvars.py` compares
+the server's registrations in `bg_misc.cpp`, `bg_jump.cpp` and `bg_perks.cpp` with the Store's. 229 of the float
+and bool dvars have the same default and limits in both, among them:
+
+| dvar | default | | dvar | default |
+|---|---|---|---|---|
+| `player_sprintSpeedScale` | 1.5 | | `friction` | 5.5 |
+| `player_sprintTime` | 4.0 s | | `stopspeed` | 100 |
+| `player_sprintMinTime` | 1.0 s | | `jump_height` | 39 |
+| `player_sprintStrafeSpeedScale` | 0.667 | | `jump_stepSize` | 18 |
+| `player_sprintThreshhold` | 185 | | `jump_spreadAdd` | 64 |
+| `player_runThreshhold` | 110 | | `player_breath_hold_time` | 4.5 s |
+| `player_strafeSpeedScale` | 0.8 | | `player_meleeRange` | 55 |
+| `player_backSpeedScale` | 0.7 | | `perk_weapSpreadMultiplier` | 0.65 |
+| `player_sliding_friction` | 1.5 | | `perk_weapRateMultiplier` | 0.75 |
+| `player_sliding_wishspeed` | 4000 | | `perk_weapReloadMultiplier` | 0.5 |
+| `player_sliding_velocity_cap` | 500 | | `perk_sprintMultiplier` | 2.0 |
+
+Differences: `bg_chargeShotFireWhenQueueReachesMax` and `bg_chargeShotUseOneAmmoForMultipleBullets` default to true on
+the server and false in the Store; `jump_slowdownEnable`, `disableLookAtEntityLogic` and the two
+`tu7_clampMeleeCharge*` dvars depend on the session mode on the server and are true in the multiplayer Store exe;
+the debug dvars and `player_view_pitch_*_ads` are not registered where the Store registers the rest. Integer dvars
+(e.g. `g_speed`, `player_standingViewHeight`) are registered inline in the Store and not compared yet.
+
+## Next
+
+- Identify the Store's copies of these functions (the damage, spread and recoil getters are short leaves with clear
+  shapes; tools/match) so each rule is confirmed on the target and the movement constants can be read from SSE code.
+- Fire timing beyond `iFireTime`: burst, fire delay, rechamber, charge shot (PM_Weapon_FireWeapon and its callers).
+- Melee, lunge and penetration (BG_GetSurfacePenetrationDepth and the penetration table).

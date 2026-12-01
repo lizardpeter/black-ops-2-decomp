@@ -113,9 +113,11 @@ Types with no Store loader can't occur in a Store zone.
    loaders' own counts; `tests/assets/test_loaders.py` checks four zones covering 30 types, including a whole map.
    The Store's layout differences are measured and explained from its loaders (`tools/assets/layout.py`). Left:
    EmblemSet's restructured header, then a Rust port for the importer.
-2. **Weapons and movement:** what the weapon variant, attachment and camo fields mean, from the code that uses them
-   (damage and range, fire timing, ADS, recoil, sway, movement scales, how attachments and camos combine), and the
-   player movement constants.
+2. **Weapons and movement: started** (docs/assets/weapons.md): how a weapon value selects its defs and
+   attachments, the four rules attachments combine by (with every getter), damage by range and hit location,
+   spread, recoil, the movement scales, and the movement and weapon dvar defaults compared between server and Store
+   (`tools/assets/dvars.py`: 229 the same). Left: confirming the rules on the Store's own functions, fire timing
+   beyond the fire time, melee and penetration.
 3. **Animations:** how xanims are chosen, blended and played (notetracks, deltas), beyond the stored tracks.
 4. **Sound:** alias parameters and the `.sabs`/`.sabl` banks.
 5. **Effects:** what effect elements do at runtime.
