@@ -476,6 +476,7 @@ longlong FUN_1408008f0(longlong param_1)
 
 
 // 140800960  FUN_140800960  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -1002,6 +1003,7 @@ switchD_1408012e6_default:
 
 
 // 140801640  FUN_140801640  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -1140,6 +1142,7 @@ LAB_140801854:
 
 
 // 140801A10  FUN_140801a10  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -1328,6 +1331,7 @@ void FUN_140801df0(longlong *param_1)
 
 
 // 140801EB0  FUN_140801eb0  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -1583,6 +1587,7 @@ LAB_1408024cf:
 
 
 // 1408024F0  FUN_1408024f0  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 /* WARNING: Type propagation algorithm not settling */
@@ -1796,6 +1801,7 @@ LAB_1408029f2:
 
 
 // 140802A90  FUN_140802a90  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -2732,6 +2738,7 @@ void FUN_140803bc0(undefined8 *param_1,longlong param_2)
 
 
 // 140803CB0  FUN_140803cb0  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -3391,6 +3398,7 @@ void FUN_1408049e0(longlong param_1,longlong *param_2,undefined4 param_3)
 
 
 // 140804AE0  FUN_140804ae0  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -4098,6 +4106,7 @@ undefined8 * FUN_140805720(undefined8 *param_1,uint param_2)
 
 
 // 1408057C0  FUN_1408057c0  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -4216,6 +4225,7 @@ LAB_140805914:
 
 
 // 140805A50  FUN_140805a50  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -4515,6 +4525,7 @@ undefined8 FUN_140805e50(longlong param_1)
 
 
 // 140805E70  FUN_140805e70  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -4608,6 +4619,7 @@ LAB_140805f66:
 
 
 // 140806060  FUN_140806060  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -4722,6 +4734,7 @@ LAB_14080619e:
 
 
 // 140806290  FUN_140806290  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -5624,6 +5637,7 @@ bool FUN_140807470(undefined8 param_1,undefined8 param_2)
 
 
 // 140807510  FUN_140807510  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -5675,6 +5689,7 @@ undefined8 FUN_140807510(int *param_1,undefined8 param_2,undefined8 param_3,char
 
 
 // 140807600  FUN_140807600  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -5815,6 +5830,7 @@ longlong FUN_140807870(longlong param_1,ulonglong param_2)
 
 
 // 1408078D0  FUN_1408078d0  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __chkstk replaced with injection: alloca_probe */
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
@@ -5863,6 +5879,7 @@ void FUN_1408078d0(longlong param_1)
 
 
 // 1408079C0  FUN_1408079c0  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -5949,6 +5966,7 @@ undefined4 FUN_140807a80(longlong *param_1)
 
 
 // 140807B30  FUN_140807b30  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -6010,6 +6028,7 @@ void FUN_140807b30(longlong param_1)
 
 
 // 140807C50  FUN_140807c50  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -6490,6 +6509,7 @@ void FUN_140808390(longlong *param_1,uint param_2)
 
 
 // 140808470  FUN_140808470  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -6715,6 +6735,7 @@ undefined8 FUN_140808860(undefined8 param_1,undefined8 param_2)
 
 
 // 140808890  FUN_140808890  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -7361,6 +7382,7 @@ void FUN_140809670(longlong param_1,longlong *param_2)
 
 
 // 140809750  FUN_140809750  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -8049,6 +8071,7 @@ LAB_14080a48d:
 
 
 // 14080A4C0  FUN_14080a4c0  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -8846,6 +8869,7 @@ void FUN_14080b2e0(undefined8 *param_1)
 
 
 // 14080B360  FUN_14080b360  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -8968,6 +8992,7 @@ undefined8 * FUN_14080b520(undefined8 *param_1,ulonglong param_2)
 
 
 // 14080B5D0  FUN_14080b5d0  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 /* WARNING: Type propagation algorithm not settling */
@@ -9122,6 +9147,7 @@ void FUN_14080b5d0(longlong param_1)
 
 
 // 14080B810  FUN_14080b810  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -9330,6 +9356,7 @@ undefined1 FUN_14080bb20(longlong param_1)
 
 
 // 14080BB30  FUN_14080bb30  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -9597,6 +9624,7 @@ undefined8 * FUN_14080be10(undefined8 *param_1,undefined8 *param_2)
 
 
 // 14080BE60  FUN_14080be60  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -9709,6 +9737,7 @@ void FUN_14080bf50(undefined8 *param_1,undefined8 *param_2)
 
 
 // 14080BFA0  FUN_14080bfa0  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -9755,6 +9784,7 @@ longlong FUN_14080c050(longlong param_1,undefined8 param_2,undefined2 param_3)
 
 
 // 14080C080  FUN_14080c080  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -9944,6 +9974,7 @@ void FUN_14080c390(longlong param_1,undefined8 param_2,undefined2 param_3)
 
 
 // 14080C3C0  FUN_14080c3c0  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -10066,6 +10097,7 @@ longlong FUN_14080c550(longlong param_1,longlong param_2,ulonglong param_3)
 
 
 // 14080C5C0  FUN_14080c5c0  (line unknown)
+// global DAT_140d55e88 140d55e88 HighGlobal undefined * (8)
 
 longlong FUN_14080c5c0(void)
 
@@ -10084,6 +10116,7 @@ longlong FUN_14080c5c0(void)
 
 
 // 14080C600  FUN_14080c600  (line unknown)
+// global DAT_140d55e90 140d55e90 HighGlobal undefined * (8)
 
 void FUN_14080c600(void)
 
@@ -10099,6 +10132,7 @@ void FUN_14080c600(void)
 
 
 // 14080C610  FUN_14080c610  (line unknown)
+// global DAT_140d55e98 140d55e98 HighGlobal undefined * (8)
 
 longlong FUN_14080c610(void)
 
@@ -10117,6 +10151,7 @@ longlong FUN_14080c610(void)
 
 
 // 14080C650  FUN_14080c650  (line unknown)
+// global _DAT_140d55ea0 140d55ea0 HighGlobal undefined8 (8)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -10129,6 +10164,7 @@ void FUN_14080c650(undefined8 param_1)
 
 
 // 14080C660  FUN_14080c660  (line unknown)
+// global _DAT_140d55ea8 140d55ea8 HighGlobal undefined8 (8)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -10141,6 +10177,7 @@ void FUN_14080c660(undefined8 param_1)
 
 
 // 14080C670  FUN_14080c670  (line unknown)
+// global _DAT_140d55eb0 140d55eb0 HighGlobal undefined8 (8)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -10153,6 +10190,7 @@ void FUN_14080c670(undefined8 param_1)
 
 
 // 14080C680  FUN_14080c680  (line unknown)
+// global DAT_140d55e88 140d55e88 HighGlobal undefined8 (8)
 
 void FUN_14080c680(undefined8 param_1)
 
@@ -10163,6 +10201,7 @@ void FUN_14080c680(undefined8 param_1)
 
 
 // 14080C690  FUN_14080c690  (line unknown)
+// global DAT_140d55e90 140d55e90 HighGlobal undefined8 (8)
 
 void FUN_14080c690(undefined8 param_1)
 
@@ -10173,6 +10212,7 @@ void FUN_14080c690(undefined8 param_1)
 
 
 // 14080C6A0  FUN_14080c6a0  (line unknown)
+// global DAT_140d55e98 140d55e98 HighGlobal undefined8 (8)
 
 void FUN_14080c6a0(undefined8 param_1)
 
@@ -10183,6 +10223,7 @@ void FUN_14080c6a0(undefined8 param_1)
 
 
 // 14080C6B0  FUN_14080c6b0  (line unknown)
+// global DAT_140d55e88 140d55e88 HighGlobal undefined * (8)
 
 void * FUN_14080c6b0(longlong param_1,longlong param_2)
 
@@ -10219,6 +10260,8 @@ longlong * FUN_14080c710(longlong *param_1,longlong *param_2)
 
 
 // 14080C720  FUN_14080c720  (line unknown)
+// global PTR_DAT_140a4b210 140a4b210 HighGlobal undefined * (8)
+// global _DAT_140a4b1f0 140a4b1f0 HighGlobal int (4)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -10258,6 +10301,8 @@ undefined8 * FUN_14080c720(undefined8 *param_1,void *param_2)
 
 
 // 14080C7F0  FUN_14080c7f0  (line unknown)
+// global PTR_DAT_140a4b210 140a4b210 HighGlobal undefined * (8)
+// global _DAT_140a4b1f0 140a4b1f0 HighGlobal int (4)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -10291,6 +10336,8 @@ longlong * FUN_14080c7f0(longlong *param_1,void *param_2,size_t param_3)
 
 
 // 14080C8A0  FUN_14080c8a0  (line unknown)
+// global PTR_DAT_140a4b210 140a4b210 HighGlobal undefined * (8)
+// global _DAT_140a4b1f0 140a4b1f0 HighGlobal int (4)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -10630,6 +10677,7 @@ void FUN_14080cdc0(undefined8 param_1,undefined8 param_2,undefined4 param_3)
 
 
 // 14080CDD0  FUN_14080cdd0  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -10720,6 +10768,7 @@ int FUN_14080cdd0(longlong *param_1,longlong param_2,uint param_3)
 
 
 // 14080CFA0  FUN_14080cfa0  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -11087,6 +11136,7 @@ ulonglong FUN_14080d680(longlong param_1,undefined8 param_2)
 
 
 // 14080D750  FUN_14080d750  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -12134,6 +12184,7 @@ ulonglong FUN_14080ed00(longlong param_1,uint param_2,longlong param_3,uint para
 
 
 // 14080EE60  FUN_14080ee60  (line unknown)
+// global PTR_s_ABCDEFGHIJKLMNOPQRSTUVWXYZabcdef_140a4b218 140a4b218 HighGlobal undefined * (8)
 
 void FUN_14080ee60(longlong param_1,uint param_2,longlong param_3,uint param_4)
 
@@ -12210,6 +12261,7 @@ LAB_14080ef74:
 
 
 // 14080F000  FUN_14080f000  (line unknown)
+// global PTR_s_ABCDEFGHIJKLMNOPQRSTUVWXYZabcdef_140a4b218 140a4b218 HighGlobal undefined * (8)
 
 uint FUN_14080f000(char param_1)
 
@@ -12314,6 +12366,7 @@ void FUN_14080f190(uint *param_1)
 
 
 // 14080F1E0  FUN_14080f1e0  (line unknown)
+// global DAT_140d55eb8 140d55eb8 HighGlobal char (1)
 
 void FUN_14080f1e0(char param_1)
 
@@ -12659,6 +12712,8 @@ FUN_14080f540(int *param_1,undefined8 param_2,undefined4 param_3,longlong param_
 
 
 // 14080F790  FUN_14080f790  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
+// global DAT_14449ed28 14449ed28 HighGlobal longlong (8)
 
 /* WARNING: Function: __chkstk replaced with injection: alloca_probe */
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
@@ -13218,6 +13273,7 @@ undefined8 FUN_140810110(uint *param_1,uint *param_2)
 
 
 // 140810210  FUN_140810210  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -13323,6 +13379,7 @@ undefined8 FUN_140810420(undefined8 param_1,ulonglong param_2)
 
 
 // 140810480  FUN_140810480  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -13352,6 +13409,7 @@ ulonglong FUN_140810480(longlong param_1,undefined8 *param_2,PUCHAR param_3,PUCH
 
 
 // 140810530  FUN_140810530  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -13418,6 +13476,7 @@ ulonglong FUN_1408105e0(longlong param_1,PUCHAR param_2,int param_3)
 
 
 // 1408106F0  FUN_1408106f0  (line unknown)
+// global DAT_140d55ec0 140d55ec0 HighGlobal BCRYPT_ALG_HANDLE (8)
 
 undefined8 * FUN_1408106f0(undefined8 *param_1,PUCHAR param_2,ULONG param_3)
 
@@ -13512,6 +13571,7 @@ undefined8 * FUN_140810890(undefined8 *param_1,uint param_2)
 
 
 // 140810920  FUN_140810920  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -13747,6 +13807,7 @@ undefined8 * FUN_140810d30(undefined8 *param_1,ulonglong param_2)
 
 
 // 140810DA0  FUN_140810da0  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -13812,6 +13873,7 @@ void FUN_140810da0(longlong param_1,undefined8 param_2)
 
 
 // 140810E80  FUN_140810e80  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -13919,6 +13981,7 @@ undefined8 FUN_140810fb0(longlong param_1,undefined1 param_2,undefined1 param_3)
 
 
 // 140811070  FUN_140811070  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -14010,6 +14073,7 @@ int FUN_140811070(longlong param_1,undefined8 param_2,undefined8 param_3,undefin
 
 
 // 140811170  FUN_140811170  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -14275,6 +14339,7 @@ void FUN_1408114d0(undefined4 *param_1)
 
 
 // 140811530  FUN_140811530  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -14609,6 +14674,7 @@ void FUN_140811a60(longlong param_1,undefined1 param_2)
 
 
 // 140811A70  FUN_140811a70  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -14869,6 +14935,7 @@ void FUN_140811fb0(int *param_1)
 
 
 // 140811FC0  FUN_140811fc0  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -14978,6 +15045,7 @@ ulonglong FUN_1408121d0(longlong param_1,PUCHAR param_2,PUCHAR param_3,PUCHAR pa
 
 
 // 140812240  FUN_140812240  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -15039,6 +15107,9 @@ ulonglong FUN_1408122f0(longlong param_1,PUCHAR param_2,ULONG param_3)
 
 
 // 1408123C0  FUN_1408123c0  (line unknown)
+// global DAT_140d55ec8 140d55ec8 HighGlobal undefined2 * (8)
+// global _DAT_140d55ed0 140d55ed0 HighGlobal longlong (8)
+// global _DAT_140d55ed8 140d55ed8 HighGlobal int (4)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -15083,6 +15154,9 @@ void FUN_140812460(longlong param_1)
 
 
 // 1408124A0  FUN_1408124a0  (line unknown)
+// global DAT_140d55ec8 140d55ec8 HighGlobal undefined2 * (8)
+// global _DAT_140d55ed0 140d55ed0 HighGlobal longlong (8)
+// global _DAT_140d55ed8 140d55ed8 HighGlobal int (4)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -15129,6 +15203,9 @@ undefined2 * FUN_1408124a0(longlong param_1,longlong param_2,undefined8 param_3)
 
 
 // 1408125C0  FUN_1408125c0  (line unknown)
+// global DAT_140d55ec8 140d55ec8 HighGlobal undefined2 * (8)
+// global _DAT_140d55ed0 140d55ed0 HighGlobal longlong (8)
+// global _DAT_140d55ed8 140d55ed8 HighGlobal int (4)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -15159,6 +15236,9 @@ undefined2 * FUN_1408125c0(longlong param_1)
 
 
 // 140812660  FUN_140812660  (line unknown)
+// global DAT_140d55ec8 140d55ec8 HighGlobal undefined8 (8)
+// global _DAT_140d55ed0 140d55ed0 HighGlobal longlong (8)
+// global _DAT_140d55ed8 140d55ed8 HighGlobal int (4)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -15192,6 +15272,9 @@ void FUN_140812660(short *param_1)
 
 
 // 140812730  FUN_140812730  (line unknown)
+// global DAT_140d55ec8 140d55ec8 HighGlobal undefined2 * (8)
+// global _DAT_140d55ed0 140d55ed0 HighGlobal longlong (8)
+// global _DAT_140d55ed8 140d55ed8 HighGlobal int (4)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -15671,6 +15754,7 @@ LAB_140812e53:
 
 
 // 140812F00  FUN_140812f00  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -15753,6 +15837,7 @@ LAB_140813058:
 
 
 // 1408130A0  FUN_1408130a0  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -16461,6 +16546,7 @@ ulonglong FUN_140813b90(int *param_1,longlong *param_2,longlong *param_3)
 
 
 // 140813D90  FUN_140813d90  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -17929,6 +18015,7 @@ undefined8 FUN_140815900(longlong param_1)
 
 
 // 1408159B0  FUN_1408159b0  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -18136,6 +18223,7 @@ LAB_140815d58:
 
 
 // 140815DD0  FUN_140815dd0  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -22250,7 +22338,7 @@ LAB_14081ac77:
     if (*(longlong *)(param_1 + (ulonglong)(uVar8 & 0x7f) * 2 + 4) == 0) {
       uVar9 = (**(code **)(*(longlong *)*param_2 + 0x20))();
       *(ulonglong *)(param_1 + 0x108) = *(longlong *)(param_1 + 0x108) + (ulonglong)uVar9;
-      FUN_14021d7d0(param_1 + (ulonglong)(uVar8 & 0x7f) * 2 + 4,param_2);
+      FUN_14021d7d0((longlong *)(param_1 + (ulonglong)(uVar8 & 0x7f) * 2 + 4),param_2);
       cVar3 = FUN_1408100f0(local_res8,param_1);
       if (cVar3 != '\0') {
         *param_1 = local_res8[0];
@@ -22899,6 +22987,8 @@ LAB_14081bb34:
 
 
 // 14081BBC0  FUN_14081bbc0  (line unknown)
+// global DAT_140d55f24 140d55f24 HighGlobal char (1)
+// global DAT_14449ed28 14449ed28 HighGlobal longlong (8)
 
 undefined8 *
 FUN_14081bbc0(undefined8 *param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
@@ -22982,6 +23072,7 @@ undefined8 * FUN_14081bd00(undefined8 *param_1,ulonglong param_2)
 
 
 // 14081BD60  FUN_14081bd60  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -24858,6 +24949,7 @@ undefined8 FUN_14081eef0(undefined4 *param_1)
 
 
 // 14081EF50  FUN_14081ef50  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -25049,6 +25141,11 @@ int FUN_14081f210(undefined8 *param_1)
 
 
 // 14081F2E0  FUN_14081f2e0  (line unknown)
+// global DAT_1444f58b8 1444f58b8 HighGlobal undefined * (8)
+// global DAT_1444f5878 1444f5878 HighGlobal undefined * (8)
+// global DAT_1444f58d8 1444f58d8 HighGlobal undefined * (8)
+// global DAT_1444f5980 1444f5980 HighGlobal undefined * (8)
+// global DAT_1444f5860 1444f5860 HighGlobal undefined * (8)
 
 ulonglong FUN_14081f2e0(undefined8 param_1,int param_2,int param_3,undefined4 *param_4)
 
@@ -25204,6 +25301,7 @@ undefined8 FUN_14081f570(undefined8 param_1,undefined8 param_2,int param_3,int *
 
 
 // 14081F710  FUN_14081f710  (line unknown)
+// global DAT_1444f5878 1444f5878 HighGlobal undefined * (8)
 
 ulonglong FUN_14081f710(undefined8 param_1,undefined4 param_2,undefined4 *param_3)
 
@@ -25273,6 +25371,14 @@ ulonglong FUN_14081f710(undefined8 param_1,undefined4 param_2,undefined4 *param_
 
 
 // 14081F970  FUN_14081f970  (line unknown)
+// global DAT_1444f58b8 1444f58b8 HighGlobal undefined * (8)
+// global DAT_1444f5910 1444f5910 HighGlobal undefined * (8)
+// global DAT_1444f5918 1444f5918 HighGlobal undefined * (8)
+// global DAT_1444f5900 1444f5900 HighGlobal undefined * (8)
+// global DAT_1444f58f0 1444f58f0 HighGlobal undefined * (8)
+// global DAT_1444f58e0 1444f58e0 HighGlobal undefined * (8)
+// global DAT_1444f58a0 1444f58a0 HighGlobal undefined * (8)
+// global DAT_1444f5898 unique:100001bb HighGlobal undefined * (8)
 
 ulonglong FUN_14081f970(longlong param_1)
 
@@ -25360,6 +25466,12 @@ LAB_14081fb7f:
 
 
 // 14081FBB0  FUN_14081fbb0  (line unknown)
+// global DAT_1444f5850 1444f5850 HighGlobal undefined * (8)
+// global DAT_1444f58b8 1444f58b8 HighGlobal undefined * (8)
+// global DAT_1444f5980 1444f5980 HighGlobal undefined * (8)
+// global DAT_1444f58c8 1444f58c8 HighGlobal undefined * (8)
+// global DAT_1444f58d0 1444f58d0 HighGlobal undefined * (8)
+// global DAT_1444f5860 1444f5860 HighGlobal undefined * (8)
 
 int FUN_14081fbb0(int *param_1,longlong param_2,longlong param_3,uint *param_4)
 
@@ -26187,6 +26299,7 @@ void FUN_140820830(undefined8 param_1,undefined8 param_2,undefined8 param_3,long
 
 
 // 140820920  FUN_140820920  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -26571,6 +26684,15 @@ undefined8 FUN_140821020(longlong param_1,int *param_2)
 
 
 // 140821A00  FUN_140821a00  (line unknown)
+// global DAT_1444f5878 1444f5878 HighGlobal undefined * (8)
+// global DAT_1444f58f8 1444f58f8 HighGlobal undefined * (8)
+// global DAT_1444f5930 1444f5930 HighGlobal undefined * (8)
+// global DAT_1444f58a0 1444f58a0 HighGlobal undefined * (8)
+// global DAT_1444f5938 1444f5938 HighGlobal undefined * (8)
+// global DAT_1444f5948 1444f5948 HighGlobal undefined * (8)
+// global DAT_1444f5900 1444f5900 HighGlobal undefined * (8)
+// global DAT_1444f5918 1444f5918 HighGlobal undefined * (8)
+// global DAT_1444f5870 1444f5870 HighGlobal undefined * (8)
 
 ulonglong FUN_140821a00(undefined8 param_1,undefined4 param_2,int param_3,uint param_4,
                        undefined4 *param_5)
@@ -26831,6 +26953,7 @@ LAB_140821fd2:
 
 
 // 1408220C0  FUN_1408220c0  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -27328,6 +27451,7 @@ LAB_140822d82:
 
 
 // 140822F10  FUN_140822f10  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -27352,6 +27476,7 @@ void FUN_140822f10(undefined8 param_1,undefined8 *param_2)
 
 
 // 140822F60  FUN_140822f60  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -28082,6 +28207,7 @@ longlong FUN_140824c70(void)
 
 
 // 140824CC0  FUN_140824cc0  (line unknown)
+// global DAT_1444f5860 unique:10000033 HighGlobal undefined * (8)
 
 void FUN_140824cc0(longlong param_1)
 
@@ -28100,6 +28226,8 @@ void FUN_140824cc0(longlong param_1)
 
 
 // 140824D00  FUN_140824d00  (line unknown)
+// global DAT_1444f5850 unique:10000075 HighGlobal undefined * (8)
+// global DAT_1444f5860 unique:1000009a HighGlobal undefined * (8)
 
 undefined8 FUN_140824d00(undefined8 *param_1)
 
@@ -28330,6 +28458,15 @@ LAB_14082508d:
 
 
 // 140825120  FUN_140825120  (line unknown)
+// global DAT_1444f58d8 1444f58d8 HighGlobal undefined * (8)
+// global DAT_1444f5898 1444f5898 HighGlobal undefined * (8)
+// global DAT_1444f5970 1444f5970 HighGlobal undefined * (8)
+// global DAT_1444f58f0 1444f58f0 HighGlobal undefined * (8)
+// global DAT_1444f5940 1444f5940 HighGlobal undefined * (8)
+// global DAT_1444f5900 1444f5900 HighGlobal undefined * (8)
+// global DAT_1444f58e0 1444f58e0 HighGlobal undefined * (8)
+// global DAT_1444f58c8 1444f58c8 HighGlobal undefined * (8)
+// global DAT_1444f58d0 1444f58d0 HighGlobal undefined * (8)
 
 ulonglong FUN_140825120(undefined8 param_1,undefined4 param_2,longlong param_3,uint *param_4,
                        int param_5,int *param_6)
@@ -28419,6 +28556,17 @@ LAB_140825302:
 
 
 // 140825340  FUN_140825340  (line unknown)
+// global DAT_1444f58f0 1444f58f0 HighGlobal undefined * (8)
+// global DAT_1444f5898 1444f5898 HighGlobal undefined * (8)
+// global DAT_1444f5870 1444f5870 HighGlobal undefined * (8)
+// global DAT_1444f5910 1444f5910 HighGlobal undefined * (8)
+// global DAT_1444f5960 1444f5960 HighGlobal undefined * (8)
+// global DAT_1444f5900 1444f5900 HighGlobal undefined * (8)
+// global DAT_1444f58a0 1444f58a0 HighGlobal undefined * (8)
+// global DAT_1444f58e0 1444f58e0 HighGlobal undefined * (8)
+// global DAT_1444f5890 1444f5890 HighGlobal undefined * (8)
+// global DAT_1444f5888 1444f5888 HighGlobal undefined * (8)
+// global DAT_1444f5920 1444f5920 HighGlobal undefined * (8)
 
 ulonglong FUN_140825340(undefined8 *param_1,undefined8 *param_2,undefined8 *param_3,
                        undefined8 param_4,undefined8 param_5)
@@ -28753,6 +28901,18 @@ LAB_140825aff:
 
 
 // 140825B50  FUN_140825b50  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
+// global DAT_1444f5950 1444f5950 HighGlobal undefined * (8)
+// global DAT_1444f5850 1444f5850 HighGlobal undefined * (8)
+// global DAT_1444f5958 1444f5958 HighGlobal undefined * (8)
+// global DAT_1444f5968 1444f5968 HighGlobal undefined * (8)
+// global DAT_1444f5860 1444f5860 HighGlobal undefined * (8)
+// global DAT_1444f58a0 1444f58a0 HighGlobal undefined * (8)
+// global DAT_1444f5870 1444f5870 HighGlobal undefined * (8)
+// global DAT_1444f5940 1444f5940 HighGlobal undefined * (8)
+// global DAT_1444f5890 1444f5890 HighGlobal undefined * (8)
+// global DAT_1444f5888 1444f5888 HighGlobal undefined * (8)
+// global DAT_1444f5848 1444f5848 HighGlobal int (4)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -28980,6 +29140,12 @@ LAB_140826035:
 
 
 // 1408260D0  FUN_1408260d0  (line unknown)
+// global DAT_1444f5960 1444f5960 HighGlobal undefined * (8)
+// global DAT_1444f5948 1444f5948 HighGlobal undefined * (8)
+// global DAT_1444f5910 1444f5910 HighGlobal undefined * (8)
+// global DAT_1444f5918 1444f5918 HighGlobal undefined * (8)
+// global DAT_1444f5900 1444f5900 HighGlobal undefined * (8)
+// global DAT_1444f5878 1444f5878 HighGlobal undefined * (8)
 
 int FUN_1408260d0(undefined8 *param_1,undefined8 param_2,undefined8 param_3)
 
@@ -29029,6 +29195,8 @@ int FUN_1408260d0(undefined8 *param_1,undefined8 param_2,undefined8 param_3)
 
 
 // 140826250  FUN_140826250  (line unknown)
+// global DAT_1444f58d8 1444f58d8 HighGlobal undefined * (8)
+// global DAT_1444f5978 1444f5978 HighGlobal undefined * (8)
 
 ulonglong FUN_140826250(undefined8 param_1,ulonglong param_2,undefined8 param_3,int param_4)
 
@@ -29466,6 +29634,17 @@ LAB_140826b3f:
 
 
 // 140826BF0  FUN_140826bf0  (line unknown)
+// global DAT_1444f5870 1444f5870 HighGlobal undefined * (8)
+// global DAT_1444f5910 1444f5910 HighGlobal undefined * (8)
+// global DAT_1444f5960 1444f5960 HighGlobal undefined * (8)
+// global DAT_1444f5900 1444f5900 HighGlobal undefined * (8)
+// global DAT_1444f58e0 1444f58e0 HighGlobal undefined * (8)
+// global DAT_1444f5898 1444f5898 HighGlobal undefined * (8)
+// global DAT_1444f58f0 1444f58f0 HighGlobal undefined * (8)
+// global DAT_1444f58a0 1444f58a0 HighGlobal undefined * (8)
+// global DAT_1444f5890 1444f5890 HighGlobal undefined * (8)
+// global DAT_1444f5888 1444f5888 HighGlobal undefined * (8)
+// global DAT_1444f5920 1444f5920 HighGlobal undefined * (8)
 
 ulonglong FUN_140826bf0(undefined8 *param_1,undefined8 *param_2,undefined8 param_3,
                        undefined8 param_4)
@@ -29776,6 +29955,12 @@ LAB_14082727d:
 
 
 // 1408272E0  FUN_1408272e0  (line unknown)
+// global DAT_1444f58d8 1444f58d8 HighGlobal undefined * (8)
+// global DAT_1444f5850 1444f5850 HighGlobal undefined * (8)
+// global DAT_1444f58a8 1444f58a8 HighGlobal undefined * (8)
+// global DAT_1444f58b0 1444f58b0 HighGlobal undefined * (8)
+// global DAT_1444f58f0 1444f58f0 HighGlobal undefined * (8)
+// global DAT_1444f5860 1444f5860 HighGlobal undefined * (8)
 
 undefined8 FUN_1408272e0(byte *param_1,uint param_2,undefined8 param_3)
 
@@ -29842,6 +30027,9 @@ LAB_1408273ac:
 
 
 // 140827450  FUN_140827450  (line unknown)
+// global DAT_1444f58a0 1444f58a0 HighGlobal undefined * (8)
+// global DAT_1444f58a8 1444f58a8 HighGlobal undefined * (8)
+// global DAT_1444f58c8 1444f58c8 HighGlobal undefined * (8)
 
 undefined8 FUN_140827450(undefined8 param_1,int *param_2)
 
@@ -30674,6 +30862,7 @@ undefined8 FUN_140828290(undefined1 param_1)
 
 
 // 140828320  FUN_140828320  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -31061,6 +31250,14 @@ int FUN_140828950(undefined8 *param_1,undefined8 *param_2)
 
 
 // 1408289E0  FUN_1408289e0  (line unknown)
+// global DAT_1444f58a0 1444f58a0 HighGlobal undefined * (8)
+// global DAT_1444f58a8 1444f58a8 HighGlobal undefined * (8)
+// global DAT_1444f58c8 1444f58c8 HighGlobal undefined * (8)
+// global DAT_1444f58d0 1444f58d0 HighGlobal undefined * (8)
+// global DAT_1444f5850 1444f5850 HighGlobal undefined * (8)
+// global DAT_1444f58b0 1444f58b0 HighGlobal undefined * (8)
+// global DAT_1444f58e0 1444f58e0 HighGlobal undefined * (8)
+// global DAT_1444f5860 1444f5860 HighGlobal undefined * (8)
 
 ulonglong FUN_1408289e0(undefined8 param_1,undefined1 *param_2,uint *param_3)
 
@@ -31615,6 +31812,23 @@ LAB_1408292ca:
 
 
 // 140829300  FUN_140829300  (line unknown)
+// global PTR_s_0123456789_140a4b2e0 140a4b2e0 HighGlobal undefined * (8)
+// ptradd PTRADD 140a4b2e0 -1 1
+// ptradd PTRADD 140a4b2e0 -1 1
+// ptradd PTRADD 140a4b2e0 -1 1
+// ptradd PTRADD 140a4b2e0 -1 1
+// ptradd PTRADD 140a4b2e0 -1 1
+// ptradd PTRADD 140a4b2e0 -1 1
+// ptradd PTRADD 140a4b2e0 -1 1
+// ptradd PTRADD 140a4b2e0 -1 1
+// ptradd PTRADD 140a4b2e0 -1 1
+// ptradd PTRADD 140a4b2e0 -1 1
+// ptradd PTRADD 140a4b2e0 -1 1
+// ptradd PTRADD 140a4b2e0 -1 1
+// ptradd PTRADD 140a4b2e0 -1 1
+// ptradd PTRADD 140a4b2e0 -1 1
+// ptradd PTRADD 140a4b2e0 -1 1
+// ptradd PTRADD 140a4b2e0 -1 1
 
 undefined8 FUN_140829300(uint *param_1,undefined1 *param_2,uint *param_3)
 
@@ -32533,6 +32747,7 @@ void FUN_14082a2e0(longlong param_1)
 
 
 // 14082A2F0  FUN_14082a2f0  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -32595,6 +32810,7 @@ void FUN_14082a2f0(longlong param_1,int *param_2)
 
 
 // 14082A430  FUN_14082a430  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -33887,6 +34103,7 @@ int FUN_14082b780(longlong param_1,int param_2,undefined8 *param_3)
 
 
 // 14082B830  FUN_14082b830  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -34305,6 +34522,7 @@ LAB_14082bf3c:
 
 
 // 14082BF50  FUN_14082bf50  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -34485,6 +34703,7 @@ LAB_14082c291:
 
 
 // 14082C2A0  FUN_14082c2a0  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -35593,6 +35812,7 @@ int FUN_14082d370(undefined8 *param_1,int param_2,undefined8 *param_3)
 
 
 // 14082D560  FUN_14082d560  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -36441,6 +36661,7 @@ undefined4 FUN_14082e340(longlong param_1,undefined8 param_2,undefined8 param_3)
 
 
 // 14082E510  FUN_14082e510  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -36547,6 +36768,7 @@ undefined8 FUN_14082e660(undefined8 param_1,ulonglong *param_2)
 
 
 // 14082E6A0  FUN_14082e6a0  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -36627,6 +36849,7 @@ undefined8 FUN_14082e790(longlong param_1,undefined8 *param_2)
 
 
 // 14082E7D0  FUN_14082e7d0  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -37188,6 +37411,7 @@ int FUN_14082ef00(undefined8 *param_1,int param_2,undefined8 *param_3)
 
 
 // 14082F0D0  FUN_14082f0d0  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -37931,6 +38155,7 @@ int FUN_14082fb60(undefined8 *param_1,int param_2,undefined8 *param_3)
 
 
 // 14082FD20  FUN_14082fd20  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -38522,6 +38747,7 @@ undefined8 FUN_140830650(undefined8 *param_1)
 
 
 // 140830740  FUN_140830740  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -39108,6 +39334,7 @@ FUN_140830fa0(undefined8 param_1,undefined8 param_2,longlong param_3,undefined4 
 
 
 // 1408310C0  FUN_1408310c0  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -39308,6 +39535,8 @@ void FUN_140831370(void *param_1)
 
 
 // 140831380  FUN_140831380  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
+// global PTR_FUN_140a4b2f8 140a4b2f8 HighGlobal undefined * (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -39324,6 +39553,8 @@ void FUN_140831380(void)
 
 
 // 1408313C0  FUN_1408313c0  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
+// global PTR_FUN_140a4b300 140a4b300 HighGlobal undefined * (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -39748,6 +39979,7 @@ LAB_140831ad9:
 
 
 // 140831B90  FUN_140831b90  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 /* WARNING: Type propagation algorithm not settling */
@@ -39966,6 +40198,8 @@ undefined8 FUN_140831b90(undefined8 param_1,undefined8 param_2,undefined8 *param
 
 
 // 140832080  FUN_140832080  (line unknown)
+// global DAT_140d58c38 140d58c38 HighGlobal _Facet_base * (8)
+// global id_exref 1408a74b8 HighGlobal undefined * (8)
 
 _Facet_base * FUN_140832080(locale *param_1)
 
@@ -40425,6 +40659,7 @@ byte FUN_140832790(undefined8 param_1,int *param_2)
 
 
 // 1408327D0  FUN_1408327d0  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -40680,6 +40915,7 @@ void FUN_140832b60(undefined8 param_1,longlong param_2)
 
 
 // 140832B80  FUN_140832b80  (line unknown)
+// global DAT_140d58c30 140d58c30 HighGlobal undefined8 (8)
 
 basic_streambuf<char,std::char_traits<char>_> *
 FUN_140832b80(basic_streambuf<char,std::char_traits<char>_> *param_1)
@@ -40731,6 +40967,7 @@ void FUN_140832c30(void)
 
 
 // 140832C70  FUN_140832c70  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -41212,6 +41449,7 @@ char * FUN_1408334d0(void)
 
 
 // 1408334E0  FUN_1408334e0  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -41419,6 +41657,7 @@ longlong * FUN_140833840(longlong param_1,longlong *param_2,longlong *param_3)
 
 
 // 140833920  FUN_140833920  (line unknown)
+// global DAT_140d58c30 140d58c30 HighGlobal undefined8 (8)
 
 basic_streambuf<char,std::char_traits<char>_> *
 FUN_140833920(basic_streambuf<char,std::char_traits<char>_> *param_1,char *param_2,size_t param_3)
@@ -41546,6 +41785,7 @@ longlong FUN_140833b20(ulonglong *param_1)
 
 
 // 140833B60  FUN_140833b60  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 /* WARNING: Type propagation algorithm not settling */
@@ -41995,6 +42235,7 @@ longlong * FUN_140834310(longlong *param_1)
 
 
 // 1408343D0  FUN_1408343d0  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -42185,6 +42426,7 @@ undefined8 * FUN_1408346c0(undefined8 *param_1,longlong param_2)
 
 
 // 140834720  FUN_140834720  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -42290,6 +42532,7 @@ longlong * FUN_140834830(longlong *param_1,longlong *param_2)
 
 
 // 140834860  FUN_140834860  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -42780,6 +43023,9 @@ undefined4 * FUN_1408350f0(undefined4 *param_1,undefined4 param_2)
 
 
 // 140835110  FUN_140835110  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
+// global _DAT_140d58c40 140d58c40 HighGlobal undefined8 (8)
+// global uRam0000000140d58c48 140d58c48 HighGlobal undefined8 (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -43073,6 +43319,7 @@ undefined1 * FUN_1408355e0(undefined1 *param_1,undefined1 *param_2)
 
 
 // 1408356F0  FUN_1408356f0  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -43212,6 +43459,7 @@ LAB_1408358fd:
 
 
 // 1408359A0  FUN_1408359a0  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 /* WARNING: Type propagation algorithm not settling */
@@ -43480,6 +43728,7 @@ joined_r0x000140835c96:
 
 
 // 140835DD0  FUN_140835dd0  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -43586,6 +43835,9 @@ void FUN_140835f40(longlong *param_1,ulonglong param_2)
 
 
 // 140836020  FUN_140836020  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
+// global _DAT_140d58c40 140d58c40 HighGlobal undefined8 (8)
+// global uRam0000000140d58c48 140d58c48 HighGlobal undefined8 (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 /* WARNING: Removing unreachable block (ram,0x0001408362d3) */
@@ -43890,6 +44142,7 @@ undefined8 * FUN_140836450(longlong *param_1,void *param_2,undefined8 *param_3)
 
 
 // 140836590  FUN_140836590  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 /* WARNING: Type propagation algorithm not settling */
@@ -44374,6 +44627,8 @@ void FUN_140836e20(undefined8 *param_1)
 
 
 // 140836F30  FUN_140836f30  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
+// global PTR_free_140a4b2f0 140a4b2f0 HighGlobal undefined * (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -44466,6 +44721,8 @@ LAB_140837063:
 
 
 // 1408370A0  FUN_1408370a0  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
+// global PTR_free_140a4b2f0 140a4b2f0 HighGlobal undefined * (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -44567,6 +44824,7 @@ LAB_1408371e6:
 
 
 // 140837220  FUN_140837220  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -44761,6 +45019,7 @@ uint * FUN_1408374f0(uint *param_1,ulonglong *param_2,undefined4 *param_3,undefi
 
 
 // 1408375F0  FUN_1408375f0  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -45091,6 +45350,7 @@ LAB_140837d69:
 
 
 // 140837DC0  FUN_140837dc0  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -45410,6 +45670,7 @@ undefined8 * FUN_140838410(longlong param_1,undefined8 *param_2)
 
 
 // 1408384D0  FUN_1408384d0  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -45569,6 +45830,7 @@ undefined4 FUN_140838730(undefined8 param_1,longlong param_2)
 
 
 // 1408387A0  FUN_1408387a0  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -49461,6 +49723,7 @@ uint * FUN_14083bf20(uint *param_1,ulonglong *param_2,ulonglong param_3,undefine
 
 
 // 14083C070  FUN_14083c070  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -50474,6 +50737,7 @@ void FUN_14083d160(undefined8 *param_1)
 
 
 // 14083D340  FUN_14083d340  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -50522,6 +50786,7 @@ void FUN_14083d340(longlong param_1,int *param_2)
 
 
 // 14083D410  FUN_14083d410  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -50620,6 +50885,7 @@ void FUN_14083d410(longlong param_1,undefined4 *param_2)
 
 
 // 14083D550  FUN_14083d550  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -51105,6 +51371,9 @@ undefined8 * FUN_14083dd20(longlong param_1,undefined8 *param_2)
 
 
 // 14083DDB0  FUN_14083ddb0  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
+// global PTR_malloc_140a4b2e8 140a4b2e8 HighGlobal undefined * (8)
+// global PTR_free_140a4b2f0 140a4b2f0 HighGlobal undefined * (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -51503,6 +51772,9 @@ int FUN_14083ddb0(longlong param_1,longlong param_2)
 
 
 // 14083E6F0  FUN_14083e6f0  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
+// global PTR_malloc_140a4b2e8 140a4b2e8 HighGlobal undefined * (8)
+// global PTR_free_140a4b2f0 140a4b2f0 HighGlobal undefined * (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -51978,6 +52250,7 @@ LAB_14083efd3:
 
 
 // 14083F140  FUN_14083f140  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -52261,6 +52534,7 @@ void FUN_14083f2e0(int *param_1,longlong param_2)
 
 
 // 14083F630  FUN_14083f630  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -52617,6 +52891,7 @@ undefined4 FUN_14083fba0(undefined8 param_1,longlong param_2)
 
 
 // 14083FD30  FUN_14083fd30  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -52779,6 +53054,9 @@ void FUN_14083fd30(undefined8 *param_1)
 
 
 // 14083FFE0  FUN_14083ffe0  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
+// global PTR_malloc_140a4b2e8 140a4b2e8 HighGlobal undefined * (8)
+// global PTR_free_140a4b2f0 140a4b2f0 HighGlobal undefined * (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -53415,6 +53693,9 @@ LAB_14084070d:
 
 
 // 140840F90  FUN_140840f90  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
+// global PTR_malloc_140a4b2e8 140a4b2e8 HighGlobal undefined * (8)
+// global PTR_free_140a4b2f0 140a4b2f0 HighGlobal undefined * (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -54495,6 +54776,7 @@ void FUN_1408427f0(longlong param_1)
 
 
 // 140842860  FUN_140842860  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -54560,6 +54842,7 @@ FUN_140842860(undefined4 *param_1,undefined4 param_2,undefined8 *param_3,undefin
 
 
 // 140842950  FUN_140842950  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -56596,6 +56879,14 @@ void * __thiscall MRECmpImpl::_scalar_deleting_destructor_(MRECmpImpl *this,uint
 
 
 // 140844AD0  FUN_140844ad0  (line unknown)
+// global ThreadLocalStoragePointer ff00000058 HighGlobal void * (8)
+// global _tls_index 140d456e8 HighGlobal uint (4)
+// global DAT_140d58cb0 140d58cb0 HighGlobal int (4)
+// global DAT_140d58cc8 140d58cc8 HighGlobal int (4)
+// global DAT_140d58cc0 140d58cc0 HighGlobal longlong * (8)
+// global DAT_140d58cb8 140d58cb8 HighGlobal undefined8 (8)
+// ptradd PTRADD 140d58cc0 1 8
+// ptradd PTRADD 140d58cc0 1 8
 
 undefined8 * FUN_140844ad0(undefined8 *param_1,int param_2,undefined8 *param_3)
 
@@ -56736,6 +57027,13 @@ undefined8 * FUN_140844d00(longlong param_1,undefined8 *param_2)
 
 
 // 140844D40  FUN_140844d40  (line unknown)
+// global ThreadLocalStoragePointer ff00000058 HighGlobal void * (8)
+// global _tls_index 140d456e8 HighGlobal uint (4)
+// global DAT_140d58cb0 140d58cb0 HighGlobal int (4)
+// global DAT_140d58cc8 140d58cc8 HighGlobal int (4)
+// global DAT_140d58cc0 140d58cc0 HighGlobal longlong * (8)
+// global DAT_140d58cb8 140d58cb8 HighGlobal longlong (8)
+// ptradd PTRADD 140d58cc0 1 8
 
 void FUN_140844d40(char param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
@@ -56893,6 +57191,7 @@ void FUN_140844d40(char param_1,undefined8 param_2,undefined8 param_3,undefined8
 
 
 // 1408450E0  FUN_1408450e0  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -57164,6 +57463,12 @@ undefined8 FUN_1408454a0(longlong param_1,undefined8 param_2)
 
 
 // 140845500  FUN_140845500  (line unknown)
+// global ThreadLocalStoragePointer ff00000058 HighGlobal void * (8)
+// global _tls_index 140d456e8 HighGlobal uint (4)
+// global DAT_140d58cb0 140d58cb0 HighGlobal int (4)
+// global DAT_140d58cc8 140d58cc8 HighGlobal int (4)
+// global DAT_140d58cc0 140d58cc0 HighGlobal longlong (8)
+// global DAT_140d58cb8 140d58cb8 HighGlobal undefined8 (8)
 
 undefined8 * FUN_140845500(undefined8 *param_1)
 
@@ -58199,6 +58504,7 @@ uint * FUN_1408464c0(uint *param_1,ulonglong *param_2,ushort param_3,undefined8 
 
 
 // 1408465E0  FUN_1408465e0  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -58271,6 +58577,7 @@ LAB_1408466c0:
 
 
 // 140846720  FUN_140846720  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -58452,6 +58759,7 @@ undefined8 * FUN_140846720(undefined8 *param_1,longlong *param_2)
 
 
 // 140846A60  FUN_140846a60  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -58615,6 +58923,7 @@ uint * FUN_140846ca0(uint *param_1,undefined8 *param_2,undefined8 *param_3,undef
 
 
 // 140846D70  FUN_140846d70  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 /* WARNING: Removing unreachable block (ram,0x000140847280) */
@@ -58836,6 +59145,7 @@ LAB_140846f93:
 
 
 // 140847370  FUN_140847370  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -58908,6 +59218,7 @@ undefined1 * FUN_140847370(undefined1 *param_1,undefined1 param_2,longlong param
 
 
 // 1408474C0  FUN_1408474c0  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -59048,6 +59359,7 @@ LAB_140847720:
 
 
 // 140847830  FUN_140847830  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -59371,6 +59683,7 @@ undefined8 * FUN_140847dc0(undefined8 *param_1,longlong param_2)
 
 
 // 140847E70  FUN_140847e70  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -59648,6 +59961,7 @@ FUN_140847f50(undefined8 *param_1,undefined8 param_2,undefined8 param_3,undefine
 
 
 // 140848300  FUN_140848300  (line unknown)
+// global PTR_free_140a4b2f0 140a4b2f0 HighGlobal undefined * (8)
 
 void FUN_140848300(longlong param_1)
 
@@ -59871,6 +60185,8 @@ void FUN_140848680(longlong param_1)
 
 
 // 1408486F0  FUN_1408486f0  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
+// global PTR_free_140a4b2f0 140a4b2f0 HighGlobal undefined * (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -59996,6 +60312,7 @@ void FUN_1408486f0(undefined8 param_1,int *param_2)
 
 
 // 140848910  FUN_140848910  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -60112,6 +60429,9 @@ undefined8 * FUN_140848af0(longlong param_1,undefined8 *param_2)
 
 
 // 140848B70  FUN_140848b70  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
+// global PTR_malloc_140a4b2e8 140a4b2e8 HighGlobal undefined * (8)
+// global PTR_free_140a4b2f0 140a4b2f0 HighGlobal undefined * (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -60397,6 +60717,9 @@ int FUN_140848b70(longlong param_1,undefined8 param_2,longlong param_3)
 
 
 // 140849150  FUN_140849150  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
+// global PTR_malloc_140a4b2e8 140a4b2e8 HighGlobal undefined * (8)
+// global PTR_free_140a4b2f0 140a4b2f0 HighGlobal undefined * (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -60800,6 +61123,9 @@ LAB_1408499e1:
 
 
 // 140849A90  FUN_140849a90  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
+// global _DAT_140d58c40 140d58c40 HighGlobal undefined8 (8)
+// global uRam0000000140d58c48 140d58c48 HighGlobal undefined8 (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -61383,6 +61709,7 @@ longlong FUN_14084a3b0(longlong param_1,ulonglong param_2)
 
 
 // 14084A490  FUN_14084a490  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -61882,6 +62209,8 @@ FUN_14084ac80(undefined8 *param_1,undefined8 param_2,undefined8 *param_3,undefin
 
 
 // 14084AD70  FUN_14084ad70  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
+// global PTR_free_140a4b2f0 140a4b2f0 HighGlobal undefined * (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -62043,6 +62372,7 @@ undefined8 * FUN_14084afc0(longlong param_1,undefined8 *param_2)
 
 
 // 14084B040  FUN_14084b040  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -62285,6 +62615,7 @@ LAB_14084b5c1:
 
 
 // 14084B610  FUN_14084b610  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -62470,6 +62801,9 @@ LAB_14084b808:
 
 
 // 14084B9D0  FUN_14084b9d0  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
+// global PTR_malloc_140a4b2e8 140a4b2e8 HighGlobal undefined * (8)
+// global PTR_free_140a4b2f0 140a4b2f0 HighGlobal undefined * (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -63233,6 +63567,7 @@ void FUN_14084c950(longlong *param_1,uint param_2)
 
 
 // 14084CAE0  FUN_14084cae0  (line unknown)
+// global PTR_malloc_140a4b2e8 140a4b2e8 HighGlobal undefined * (8)
 
 void FUN_14084cae0(longlong *param_1,longlong param_2)
 
@@ -63264,6 +63599,7 @@ void FUN_14084cae0(longlong *param_1,longlong param_2)
 
 
 // 14084CB60  FUN_14084cb60  (line unknown)
+// global PTR_malloc_140a4b2e8 140a4b2e8 HighGlobal undefined * (8)
 
 void FUN_14084cb60(longlong *param_1,longlong param_2)
 
@@ -63966,6 +64302,7 @@ LAB_14084d93f:
 
 
 // 14084D960  FUN_14084d960  (line unknown)
+// global PTR_free_140a4b2f0 140a4b2f0 HighGlobal undefined * (8)
 
 undefined4 * FUN_14084d960(undefined4 *param_1,undefined8 *param_2)
 
@@ -64615,6 +64952,7 @@ undefined8 * FUN_14084e4e0(undefined8 *param_1,undefined8 param_2)
 
 
 // 14084E530  FUN_14084e530  (line unknown)
+// global PTR_free_140a4b2f0 140a4b2f0 HighGlobal undefined * (8)
 
 void FUN_14084e530(longlong param_1)
 
@@ -64626,6 +64964,7 @@ void FUN_14084e530(longlong param_1)
 
 
 // 14084E570  FUN_14084e570  (line unknown)
+// global PTR_free_140a4b2f0 140a4b2f0 HighGlobal undefined * (8)
 
 void FUN_14084e570(longlong param_1)
 
@@ -64637,6 +64976,7 @@ void FUN_14084e570(longlong param_1)
 
 
 // 14084E5A0  FUN_14084e5a0  (line unknown)
+// global PTR_free_140a4b2f0 140a4b2f0 HighGlobal undefined * (8)
 
 void FUN_14084e5a0(longlong *param_1)
 
@@ -65172,6 +65512,7 @@ LAB_14084eee1:
 
 
 // 14084EF00  FUN_14084ef00  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -65245,6 +65586,7 @@ LAB_14084efeb:
 
 
 // 14084F020  FUN_14084f020  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -65314,6 +65656,7 @@ LAB_14084f14d:
 
 
 // 14084F170  FUN_14084f170  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -65610,6 +65953,7 @@ void FUN_14084f690(undefined8 *param_1,undefined8 param_2)
 
 
 // 14084F6B0  FUN_14084f6b0  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -65838,6 +66182,8 @@ void * FUN_14084fa20(undefined8 param_1,void *param_2,ulonglong param_3,ulonglon
 
 
 // 14084FA90  FUN_14084fa90  (line unknown)
+// global PTR_free_140a4b2f0 140a4b2f0 HighGlobal undefined * (8)
+// global PTR_malloc_140a4b2e8 140a4b2e8 HighGlobal undefined * (8)
 
 void FUN_14084fa90(longlong param_1,ulonglong param_2)
 
@@ -65870,6 +66216,8 @@ void FUN_14084fa90(longlong param_1,ulonglong param_2)
 
 
 // 14084FB40  FUN_14084fb40  (line unknown)
+// global PTR_malloc_140a4b2e8 140a4b2e8 HighGlobal undefined * (8)
+// global PTR_free_140a4b2f0 140a4b2f0 HighGlobal undefined * (8)
 
 undefined8 * FUN_14084fb40(undefined8 *param_1,undefined8 param_2)
 
@@ -65946,6 +66294,7 @@ undefined8 * FUN_14084fb40(undefined8 *param_1,undefined8 param_2)
 
 
 // 14084FCB0  FUN_14084fcb0  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -66212,6 +66561,13 @@ undefined8 FUN_140850050(longlong *param_1,byte *param_2,uint param_3)
 
 
 // 1408501A0  FUN_1408501a0  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
+// global ThreadLocalStoragePointer ff00000058 HighGlobal void * (8)
+// global _tls_index 140d456e8 HighGlobal uint (4)
+// global DAT_140d58cd8 140d58cd8 HighGlobal int (4)
+// global PTR_PTR_140a4b3b8 140a4b3b8 HighGlobal undefined * (8)
+// global PTR_vftable_140a4b3b0 140a4b3b0 HighGlobal undefined * (8)
+// ptradd PTRADD 140a4b3b0 16 1
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -66264,6 +66620,9 @@ undefined8 * FUN_1408501a0(undefined8 *param_1,undefined4 param_2)
 
 
 // 1408502F0  FUN_1408502f0  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
+// global PTR_vftable_140a4b318 140a4b318 HighGlobal undefined * (8)
+// ptradd PTRADD 140a4b318 24 1
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -66451,6 +66810,7 @@ void FUN_1408504c0(undefined8 *param_1,undefined1 param_2)
 
 
 // 140850600  FUN_140850600  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -67534,6 +67894,7 @@ LAB_14085182d:
 
 
 // 140851D80  FUN_140851d80  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -68225,6 +68586,7 @@ longlong FUN_1408528f0(longlong param_1,ulonglong param_2)
 
 
 // 1408529F0  FUN_1408529f0  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -69006,6 +69368,8 @@ void FUN_140853590(longlong param_1)
 
 
 // 1408536C0  FUN_1408536c0  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
+// global PTR_free_140a4b2f0 140a4b2f0 HighGlobal undefined * (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -69121,6 +69485,7 @@ LAB_14085386f:
 
 
 // 1408538A0  FUN_1408538a0  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -69284,6 +69649,7 @@ undefined8 * FUN_140853ab0(longlong param_1,undefined8 *param_2)
 
 
 // 140853B70  FUN_140853b70  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 /* WARNING: Removing unreachable block (ram,0x000140853fd3) */
@@ -70155,6 +70521,7 @@ longlong * FUN_140854d90(longlong *param_1,int *param_2)
 
 
 // 140854EC0  FUN_140854ec0  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -70333,6 +70700,7 @@ void FUN_140854ec0(undefined8 param_1,longlong param_2)
 
 
 // 1408552C0  FUN_1408552c0  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -70503,6 +70871,7 @@ int * FUN_1408552c0(undefined8 *param_1,int *param_2)
 
 
 // 140855620  FUN_140855620  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -70646,6 +71015,7 @@ LAB_1408556d0:
 
 
 // 1408558D0  FUN_1408558d0  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -70936,6 +71306,7 @@ int FUN_1408558d0(undefined8 *param_1,undefined8 *param_2,undefined8 *param_3,un
 
 
 // 140855D80  FUN_140855d80  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -71438,6 +71809,7 @@ void FUN_140856640(undefined8 param_1)
 
 
 // 1408566C0  FUN_1408566c0  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -71720,6 +72092,7 @@ void FUN_140856bf0(longlong *param_1,longlong param_2)
 
 
 // 140856CA0  FUN_140856ca0  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -72103,6 +72476,7 @@ void FUN_140857200(longlong param_1)
 
 
 // 1408572B0  FUN_1408572b0  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -72212,6 +72586,7 @@ LAB_1408573fb:
 
 
 // 140857440  FUN_140857440  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -72343,6 +72718,9 @@ FUN_140857610(longlong param_1,undefined8 param_2,undefined8 param_3,undefined4 
 
 
 // 140857700  FUN_140857700  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
+// global PTR_malloc_140a4b2e8 140a4b2e8 HighGlobal undefined * (8)
+// global PTR_free_140a4b2f0 140a4b2f0 HighGlobal undefined * (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 /* WARNING: Removing unreachable block (ram,0x000140857dbd) */
@@ -73047,6 +73425,9 @@ LAB_140857b52:
 
 
 // 1408588E0  FUN_1408588e0  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
+// global PTR_malloc_140a4b2e8 140a4b2e8 HighGlobal undefined * (8)
+// global PTR_free_140a4b2f0 140a4b2f0 HighGlobal undefined * (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -73279,6 +73660,7 @@ LAB_140858cf7:
 
 
 // 140858D10  FUN_140858d10  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -73528,6 +73910,7 @@ TypeDescriptor * FUN_140859120(void)
 
 
 // 140859130  FUN_140859130  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -73943,6 +74326,7 @@ LAB_140859780:
 
 
 // 140859870  FUN_140859870  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 /* WARNING: Type propagation algorithm not settling */
@@ -74540,6 +74924,7 @@ LAB_14085a2c0:
 
 
 // 14085A380  FUN_14085a380  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 /* WARNING: Type propagation algorithm not settling */
@@ -74871,6 +75256,7 @@ LAB_14085ab20:
 
 
 // 14085AB50  FUN_14085ab50  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -75327,6 +75713,7 @@ ulonglong FUN_14085b420(int param_1)
 
 
 // 14085B4B0  FUN_14085b4b0  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -75468,6 +75855,7 @@ undefined8 * FUN_14085b4b0(char *param_1,undefined8 *param_2)
 
 
 // 14085B7F0  FUN_14085b7f0  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -75552,6 +75940,7 @@ longlong FUN_14085b7f0(longlong param_1,undefined8 param_2,char param_3)
 
 
 // 14085B940  FUN_14085b940  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -75636,6 +76025,7 @@ longlong FUN_14085b940(longlong param_1,undefined8 param_2,char param_3)
 
 
 // 14085BAA0  FUN_14085baa0  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -75789,6 +76179,7 @@ char * FUN_14085bce0(void)
 
 
 // 14085BCF0  FUN_14085bcf0  (line unknown)
+// global PTR_PTR_140a4b3d0 140a4b3d0 HighGlobal undefined * (8)
 
 /* WARNING: Switch with 1 destination removed at 0x00014085bf22 : 6 cases all go to same destination
     */
@@ -76285,6 +76676,7 @@ longlong * FUN_14085c570(longlong *param_1,longlong *param_2)
 
 
 // 14085C600  FUN_14085c600  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -76450,6 +76842,7 @@ LAB_14085c8e0:
 
 
 // 14085C930  FUN_14085c930  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -76481,6 +76874,7 @@ void FUN_14085c930(longlong param_1,undefined4 *param_2)
 
 
 // 14085C9E0  FUN_14085c9e0  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -77156,6 +77550,9 @@ void FUN_14085d770(longlong param_1)
 
 
 // 14085D780  FUN_14085d780  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
+// global PTR_malloc_140a4b2e8 140a4b2e8 HighGlobal undefined * (8)
+// global PTR_free_140a4b2f0 140a4b2f0 HighGlobal undefined * (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -77264,6 +77661,7 @@ LAB_14085d944:
 
 
 // 14085D980  FUN_14085d980  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -77346,6 +77744,7 @@ undefined4 * FUN_14085d980(longlong param_1,undefined4 *param_2)
 
 
 // 14085DAA0  FUN_14085daa0  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -77431,6 +77830,7 @@ undefined4 * FUN_14085daa0(longlong param_1,undefined4 *param_2,undefined8 *para
 
 
 // 14085DBC0  FUN_14085dbc0  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -77648,6 +78048,7 @@ void FUN_14085df10(longlong param_1)
 
 
 // 14085DF20  FUN_14085df20  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -77962,6 +78363,7 @@ undefined4 FUN_14085e430(longlong param_1)
 
 
 // 14085E460  FUN_14085e460  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -78301,6 +78703,7 @@ LAB_14085e68f:
 
 
 // 14085EAD0  FUN_14085ead0  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -78533,6 +78936,7 @@ LAB_14085edc9:
 
 
 // 14085EE10  FUN_14085ee10  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -78858,6 +79262,7 @@ void FUN_14085f380(longlong param_1)
 
 
 // 14085F390  FUN_14085f390  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -79052,6 +79457,7 @@ LAB_14085f6ad:
 
 
 // 14085F740  FUN_14085f740  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -79221,6 +79627,7 @@ undefined4 FUN_14085f930(longlong param_1,longlong *param_2)
 
 
 // 14085FA40  FUN_14085fa40  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -79394,6 +79801,7 @@ void FUN_14085fcf0(longlong param_1)
 
 
 // 14085FD00  FUN_14085fd00  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -79514,6 +79922,7 @@ LAB_14085fe8c:
 
 
 // 14085FF50  FUN_14085ff50  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -80633,6 +81042,7 @@ void FUN_140861080(longlong param_1)
 
 
 // 140861310  FUN_140861310  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -80972,6 +81382,7 @@ undefined8 * FUN_140861890(undefined8 *param_1,uint param_2)
 
 
 // 140861920  FUN_140861920  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -81337,6 +81748,7 @@ undefined8 * FUN_140861f60(undefined8 *param_1,undefined8 *param_2)
 
 
 // 1408620F0  FUN_1408620f0  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -81636,6 +82048,7 @@ LAB_14086233a:
 
 
 // 140862600  FUN_140862600  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -81791,6 +82204,7 @@ undefined8 * FUN_140862860(undefined8 *param_1)
 
 
 // 140862890  FUN_140862890  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -81925,6 +82339,11 @@ undefined8 * FUN_140862a70(undefined8 *param_1,undefined8 *param_2)
 
 
 // 140862B20  FUN_140862b20  (line unknown)
+// global DAT_140d58ce8 140d58ce8 HighGlobal undefined8 (8)
+// global DAT_140d58cf0 140d58cf0 HighGlobal undefined8 (8)
+// global DAT_140d58cf8 140d58cf8 HighGlobal undefined8 (8)
+// global DAT_140d58d08 140d58d08 HighGlobal undefined8 (8)
+// global DAT_140d58d00 140d58d00 HighGlobal longlong (8)
 
 undefined8 * FUN_140862b20(undefined8 *param_1,undefined8 param_2)
 
@@ -82028,6 +82447,7 @@ longlong FUN_140862d30(longlong param_1,ulonglong param_2)
 
 
 // 140862D70  FUN_140862d70  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -82123,6 +82543,8 @@ void FUN_140862d70(longlong param_1,longlong *param_2,undefined8 param_3,undefin
 
 
 // 140862F20  FUN_140862f20  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
+// global DAT_140d58c30 140d58c30 HighGlobal undefined8 (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -82486,6 +82908,8 @@ LAB_140863541:
 
 
 // 1408635F0  FUN_1408635f0  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
+// global DAT_140d58c30 140d58c30 HighGlobal undefined8 (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -82711,6 +83135,7 @@ void FUN_1408635f0(longlong param_1,longlong *param_2,undefined8 param_3,int par
 
 
 // 140863A40  FUN_140863a40  (line unknown)
+// global DAT_140d58c30 140d58c30 HighGlobal undefined8 (8)
 
 basic_streambuf<char,std::char_traits<char>_> *
 FUN_140863a40(basic_streambuf<char,std::char_traits<char>_> *param_1,char *param_2,int param_3,
@@ -83554,6 +83979,7 @@ longlong * FUN_1408649b0(longlong *param_1,ulonglong *param_2)
 
 
 // 140864B30  FUN_140864b30  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -83827,6 +84253,7 @@ LAB_140864ba3:
 
 
 // 140864FD0  FUN_140864fd0  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -84317,6 +84744,7 @@ FUN_1408655b0(undefined8 *param_1,ulonglong param_2,ulonglong param_3,void *para
 
 
 // 140865860  FUN_140865860  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -84620,6 +85048,7 @@ undefined8 * FUN_140865db0(undefined8 *param_1,ulonglong param_2)
 
 
 // 140865DE0  FUN_140865de0  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -84982,6 +85411,7 @@ LAB_1408662f4:
 
 
 // 140866370  FUN_140866370  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -85247,6 +85677,7 @@ LAB_14086672d:
 
 
 // 140866770  FUN_140866770  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -85656,6 +86087,7 @@ undefined8 * FUN_140866df0(undefined8 *param_1,uint param_2)
 
 
 // 140866E50  FUN_140866e50  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -86552,6 +86984,7 @@ undefined8 * FUN_140867ef0(longlong param_1,undefined8 *param_2)
 
 
 // 140867FA0  FUN_140867fa0  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 /* WARNING: Type propagation algorithm not settling */
@@ -86996,6 +87429,9 @@ LAB_140868544:
 
 
 // 1408686D0  FUN_1408686d0  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
+// global PTR_malloc_140a4b2e8 140a4b2e8 HighGlobal undefined * (8)
+// global PTR_free_140a4b2f0 140a4b2f0 HighGlobal undefined * (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -87634,6 +88070,7 @@ void FUN_1408691c0(longlong *param_1,longlong param_2,undefined8 param_3,undefin
 
 
 // 1408692D0  FUN_1408692d0  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -87884,6 +88321,7 @@ undefined8 FUN_140869780(undefined1 *param_1,undefined1 *param_2,longlong param_
 
 
 // 1408699C0  FUN_1408699c0  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __chkstk replaced with injection: alloca_probe */
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
@@ -87960,6 +88398,7 @@ undefined8 FUN_140869b50(int *param_1)
 
 
 // 140869BA0  FUN_140869ba0  (line unknown)
+// global PTR_s_ABCDEFGHIJKLMNOPQRSTUVWXYZabcdef_140a4b3e8 140a4b3e8 HighGlobal undefined * (8)
 
 undefined8 FUN_140869ba0(byte *param_1,uint param_2,undefined1 *param_3,uint *param_4)
 
@@ -88140,47 +88579,48 @@ void FUN_140869ea0(undefined8 param_1,undefined8 param_2,undefined4 param_3)
 undefined8 FUN_140869ef0(undefined4 *param_1)
 
 {
+  longlong *extraout_RAX;
   longlong *plVar1;
-  longlong *plVar2;
-  longlong lVar3;
+  longlong lVar2;
   
-  plVar2 = (longlong *)thunk_FUN_140399ae0(0x100);
-  *(longlong **)(param_1 + 4) = plVar2;
+  thunk_FUN_140399ae0(0x100);
+  *(longlong **)(param_1 + 4) = extraout_RAX;
   plVar1 = (longlong *)(param_1 + 4);
-  if (plVar2 == (longlong *)0x0) {
+  if (extraout_RAX == (longlong *)0x0) {
     return 0xfffffffe;
   }
-  if ((plVar2 <= plVar1) && (plVar1 <= (longlong *)((longlong)plVar2 + 0xfc))) {
-    lVar3 = 0;
+  if ((extraout_RAX <= plVar1) && (plVar1 <= (longlong *)((longlong)extraout_RAX + 0xfc))) {
+    lVar2 = 0;
     do {
-      *(undefined4 *)(lVar3 + *plVar1) = 0;
-      lVar3 = lVar3 + 4;
-    } while (lVar3 < 0x100);
+      *(undefined4 *)(lVar2 + *plVar1) = 0;
+      lVar2 = lVar2 + 4;
+    } while (lVar2 < 0x100);
     *param_1 = 0;
     *(undefined8 *)(param_1 + 1) = 0x40;
     return 0;
   }
-  lVar3 = 2;
+  lVar2 = 2;
+  plVar1 = extraout_RAX;
   do {
-    *plVar2 = 0;
-    plVar2[1] = 0;
-    plVar2[2] = 0;
-    plVar2[3] = 0;
-    plVar2[4] = 0;
-    plVar2[5] = 0;
-    plVar2[6] = 0;
-    plVar2[7] = 0;
-    plVar2[8] = 0;
-    plVar2[9] = 0;
-    plVar2[10] = 0;
-    plVar2[0xb] = 0;
-    plVar2[0xc] = 0;
-    plVar2[0xd] = 0;
-    plVar2[0xe] = 0;
-    plVar2[0xf] = 0;
-    lVar3 = lVar3 + -1;
-    plVar2 = plVar2 + 0x10;
-  } while (lVar3 != 0);
+    *plVar1 = 0;
+    plVar1[1] = 0;
+    plVar1[2] = 0;
+    plVar1[3] = 0;
+    plVar1[4] = 0;
+    plVar1[5] = 0;
+    plVar1[6] = 0;
+    plVar1[7] = 0;
+    plVar1[8] = 0;
+    plVar1[9] = 0;
+    plVar1[10] = 0;
+    plVar1[0xb] = 0;
+    plVar1[0xc] = 0;
+    plVar1[0xd] = 0;
+    plVar1[0xe] = 0;
+    plVar1[0xf] = 0;
+    lVar2 = lVar2 + -1;
+    plVar1 = plVar1 + 0x10;
+  } while (lVar2 != 0);
   *param_1 = 0;
   *(undefined8 *)(param_1 + 1) = 0x40;
   return 0;
@@ -88476,6 +88916,8 @@ void FUN_14086a3a0(longlong param_1,longlong param_2,longlong param_3)
 
 
 // 14086A420  FUN_14086a420  (line unknown)
+// global DAT_140a4b3f8 140a4b3f8 HighGlobal int (4)
+// global DAT_140a4b3f0 140a4b3f0 HighGlobal int (4)
 
 void FUN_14086a420(int *param_1,int *param_2,int *param_3)
 
@@ -88531,6 +88973,8 @@ LAB_14086a4b4:
 
 
 // 14086A4D0  FUN_14086a4d0  (line unknown)
+// global DAT_140a4b3fc 140a4b3fc HighGlobal int (4)
+// global DAT_140a4b3f4 140a4b3f4 HighGlobal int (4)
 
 void FUN_14086a4d0(int *param_1,longlong param_2)
 
@@ -89588,6 +90032,8 @@ ulonglong FUN_14086b770(undefined8 param_1,undefined1 *param_2)
 
 
 // 14086B820  FUN_14086b820  (line unknown)
+// global PTR_s_0123456789ABCDEFGHIJKLMNOPQRSTUV_140a4b400 140a4b400 HighGlobal undefined * (8)
+// ptradd PTRADD 140a4b400 2 1
 
 undefined8 FUN_14086b820(int *param_1,char *param_2,int param_3)
 
@@ -89656,6 +90102,8 @@ undefined8 FUN_14086b820(int *param_1,char *param_2,int param_3)
 
 
 // 14086B950  FUN_14086b950  (line unknown)
+// global PTR_s_0123456789ABCDEFGHIJKLMNOPQRSTUV_140a4b400 140a4b400 HighGlobal undefined * (8)
+// ptradd PTRADD 140a4b400 -1 1
 
 ulonglong FUN_14086b950(int *param_1,undefined2 *param_2,int param_3)
 
@@ -89799,32 +90247,33 @@ undefined8 FUN_14086bba0(longlong param_1,uint param_2)
 
 {
   int iVar1;
-  longlong lVar2;
+  void *pvVar2;
   ulonglong uVar3;
   uint uVar4;
-  int iVar5;
+  longlong lVar5;
+  int iVar6;
   
   if (*(int *)(param_1 + 4) < (int)param_2) {
     uVar4 = param_2 & 0x8000003f;
     if ((int)uVar4 < 0) {
       uVar4 = (uVar4 - 1 | 0xffffffc0) + 1;
     }
-    iVar5 = param_2 + (0x80 - uVar4);
-    lVar2 = FUN_1401f6be0(*(undefined8 *)(param_1 + 0x10),(longlong)iVar5 << 2);
-    if (lVar2 == 0) {
+    iVar6 = param_2 + (0x80 - uVar4);
+    pvVar2 = FUN_1401f6be0(*(void **)(param_1 + 0x10),(longlong)iVar6 << 2);
+    if (pvVar2 == (void *)0x0) {
       return 0xfffffffe;
     }
-    *(longlong *)(param_1 + 0x10) = lVar2;
+    *(void **)(param_1 + 0x10) = pvVar2;
     iVar1 = *(int *)(param_1 + 4);
     uVar3 = (ulonglong)iVar1;
-    *(int *)(param_1 + 4) = iVar5;
-    if (iVar1 < iVar5) {
-      lVar2 = uVar3 * 4;
+    *(int *)(param_1 + 4) = iVar6;
+    if (iVar1 < iVar6) {
+      lVar5 = uVar3 * 4;
       do {
         uVar4 = (int)uVar3 + 1;
         uVar3 = (ulonglong)uVar4;
-        *(undefined4 *)(lVar2 + *(longlong *)(param_1 + 0x10)) = 0;
-        lVar2 = lVar2 + 4;
+        *(undefined4 *)(lVar5 + *(longlong *)(param_1 + 0x10)) = 0;
+        lVar5 = lVar5 + 4;
       } while ((int)uVar4 < *(int *)(param_1 + 4));
     }
   }
@@ -90006,6 +90455,7 @@ undefined8 FUN_14086bdc0(int *param_1,uint *param_2,int *param_3)
 
 
 // 14086BEC0  FUN_14086bec0  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -90634,6 +91084,7 @@ ulonglong FUN_14086c480(int *param_1,int *param_2,undefined8 param_3)
 
 
 // 14086CC20  FUN_14086cc20  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -91226,7 +91677,7 @@ undefined4 FUN_14086d860(undefined4 *param_1,uint param_2)
     uVar5 = (uVar5 - 1 | 0xffffffc0) + 1;
   }
   param_2 = param_2 + (0x80 - uVar5);
-  _Dst = (longlong *)thunk_FUN_140399ae0((longlong)(int)param_2 * 4);
+  thunk_FUN_140399ae0(param_2 * 4);
   *(longlong **)(param_1 + 4) = _Dst;
   plVar2 = (longlong *)(param_1 + 4);
   if (_Dst == (longlong *)0x0) {
@@ -92010,6 +92461,7 @@ undefined8 FUN_14086e750(int *param_1,int *param_2)
 
 
 // 14086E820  FUN_14086e820  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __chkstk replaced with injection: alloca_probe */
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
@@ -92319,6 +92771,7 @@ bool FUN_14086ec10(uint *param_1)
 
 
 // 14086ED40  FUN_14086ed40  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __chkstk replaced with injection: alloca_probe */
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
@@ -92580,6 +93033,7 @@ LAB_14086f2c3:
 
 
 // 14086F340  FUN_14086f340  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __chkstk replaced with injection: alloca_probe */
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
@@ -93412,6 +93866,7 @@ undefined8 FUN_140870380(int *param_1,int *param_2,undefined8 param_3,int param_
 
 
 // 140870500  FUN_140870500  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -93510,6 +93965,7 @@ undefined8 FUN_140870500(int *param_1,int *param_2,int *param_3,int param_4)
 
 
 // 1408706C0  __chkstk  (line unknown)
+// global StackLimit ff00000010 HighGlobal void * (8)
 
 /* WARNING: This is an inlined function */
 /* Library Function - Single Match
@@ -93672,6 +94128,7 @@ ulonglong __std_system_error_allocate_message(DWORD param_1,longlong *param_2)
 
 
 // 1408709C8  _Facet_Register  (line unknown)
+// global DAT_140d58d18 140d58d18 HighGlobal undefined8 * (8)
 
 /* Library Function - Single Match
     void __cdecl std::_Facet_Register(class std::_Facet_base * __ptr64)
@@ -93839,6 +94296,7 @@ undefined1 FUN_140870e30(undefined8 *param_1)
 
 
 // 140870E50  FUN_140870e50  (line unknown)
+// global DAT_140d5b200 140d5b200 HighGlobal BCRYPT_ALG_HANDLE (8)
 
 void FUN_140870e50(PUCHAR param_1,ULONG param_2)
 
@@ -93919,6 +94377,7 @@ bool FUN_140870f10(undefined8 *param_1)
 
 
 // 140870F30  FUN_140870f30  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -93978,6 +94437,7 @@ undefined8 FUN_140870fb0(int param_1)
 
 
 // 140871040  FUN_140871040  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -94048,6 +94508,7 @@ ulonglong FUN_1408711d0(byte param_1)
 
 
 // 140871230  FUN_140871230  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -94092,6 +94553,7 @@ undefined8 FUN_140871230(int param_1)
 
 
 // 140871300  FUN_140871300  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -94161,6 +94623,7 @@ undefined8 FUN_140871300(int param_1,undefined4 *param_2)
 
 
 // 140871490  FUN_140871490  (line unknown)
+// global _DAT_140d5b218 140d5b218 HighGlobal longlong (8)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -94205,6 +94668,7 @@ undefined8 FUN_140871490(int param_1,undefined8 param_2,undefined8 param_3)
 
 
 // 1408715A0  FUN_1408715a0  (line unknown)
+// global _DAT_140d5b210 140d5b210 HighGlobal longlong (8)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -94550,6 +95014,7 @@ void FUN_140871be0(longlong *param_1,undefined8 param_2)
 
 
 // 140871CB0  FUN_140871cb0  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -94688,6 +95153,7 @@ LAB_140871ed7:
 
 
 // 140871F70  FUN_140871f70  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -94741,6 +95207,7 @@ void FUN_140871fd0(undefined8 *param_1)
 
 
 // 140872060  FUN_140872060  (line unknown)
+// global DAT_14449ee38 14449ee38 HighGlobal longlong (8)
 
 void FUN_140872060(void)
 
@@ -94760,6 +95227,7 @@ void FUN_140872060(void)
 
 
 // 1408720B0  FUN_1408720b0  (line unknown)
+// global DAT_14449ee38 14449ee38 HighGlobal longlong (8)
 
 longlong FUN_1408720b0(void)
 
@@ -94858,6 +95326,7 @@ bool FUN_1408721d0(longlong param_1,longlong param_2,undefined4 param_3,undefine
 
 
 // 140872220  FUN_140872220  (line unknown)
+// global DAT_140d5b220 140d5b220 HighGlobal undefined8 * (8)
 
 undefined8 * FUN_140872220(undefined8 param_1,undefined8 *param_2,int param_3)
 
@@ -94992,6 +95461,7 @@ ulonglong FUN_140872450(int *param_1)
 
 
 // 140872510  FUN_140872510  (line unknown)
+// global DAT_140d5b258 140d5b258 HighGlobal int (4)
 
 undefined8 * FUN_140872510(undefined8 *param_1,undefined4 param_2)
 
@@ -95253,6 +95723,7 @@ LAB_140872a18:
 
 
 // 140872A40  FUN_140872a40  (line unknown)
+// global DAT_140d5b220 140d5b220 HighGlobal undefined8 * (8)
 
 undefined8 * FUN_140872a40(void)
 
@@ -95449,6 +95920,7 @@ undefined8 FUN_140872ee0(undefined8 param_1,ulonglong param_2)
 
 
 // 140872F40  FUN_140872f40  (line unknown)
+// global DAT_140d5b220 140d5b220 HighGlobal undefined8 * (8)
 
 ulonglong FUN_140872f40(longlong param_1)
 
@@ -95508,6 +95980,7 @@ LAB_140873011:
 
 
 // 1408730F0  FUN_1408730f0  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __chkstk replaced with injection: alloca_probe */
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
@@ -95581,6 +96054,7 @@ LAB_140873303:
 
 
 // 140873390  FUN_140873390  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -95688,6 +96162,7 @@ void FUN_140873440(longlong param_1,int param_2)
 
 
 // 140873600  FUN_140873600  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __chkstk replaced with injection: alloca_probe */
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
@@ -96049,6 +96524,10 @@ int FUN_140873ed0(undefined8 param_1,undefined8 param_2,undefined8 param_3,undef
 
 
 // 140873F30  FUN_140873f30  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
+// global DAT_140d5b268 140d5b268 HighGlobal undefined8 (8)
+// global DAT_140d5b270 140d5b270 HighGlobal undefined1 (1)
+// global DAT_140d5b260 140d5b260 HighGlobal longlong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -96227,6 +96706,8 @@ void FUN_1408742a0(longlong param_1)
 
 
 // 1408742E0  FUN_1408742e0  (line unknown)
+// global DAT_140d5b271 140d5b271 HighGlobal undefined1 (1)
+// global DAT_140d5b268 140d5b268 HighGlobal longlong (8)
 
 void FUN_1408742e0(undefined8 *param_1)
 
@@ -96425,6 +96906,7 @@ undefined8 FUN_140874810(undefined8 param_1,ulonglong param_2)
 
 
 // 140874870  FUN_140874870  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -96569,6 +97051,7 @@ void FUN_140874b80(longlong param_1)
 
 
 // 140874BE0  FUN_140874be0  (line unknown)
+// global DAT_140d5b270 140d5b270 HighGlobal char (1)
 
 void FUN_140874be0(undefined8 param_1,longlong param_2)
 
@@ -96595,6 +97078,7 @@ void FUN_140874be0(undefined8 param_1,longlong param_2)
 
 
 // 140874C60  FUN_140874c60  (line unknown)
+// global DAT_14449ee38 14449ee38 HighGlobal longlong (8)
 
 /* WARNING: Type propagation algorithm not settling */
 
@@ -96814,6 +97298,9 @@ LAB_1408751f2:
 
 
 // 140875230  FUN_140875230  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
+// global DAT_140d5b271 140d5b271 HighGlobal char (1)
+// global DAT_140d5b220 140d5b220 HighGlobal longlong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 /* WARNING: Removing unreachable block (ram,0x000140875edf) */
@@ -97410,6 +97897,7 @@ char * FUN_140876390(uint param_1)
 
 
 // 1408765A0  FUN_1408765a0  (line unknown)
+// global DAT_140d5b270 140d5b270 HighGlobal char (1)
 
 ulonglong FUN_1408765a0(longlong param_1)
 
@@ -97683,6 +98171,9 @@ LAB_140876af2:
 
 
 // 140876BB0  FUN_140876bb0  (line unknown)
+// global DAT_140d5b271 140d5b271 HighGlobal char (1)
+// global DAT_140d5b268 140d5b268 HighGlobal undefined8 (8)
+// global _DAT_00000010 00000010 HighGlobal undefined4 (4)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -98958,6 +99449,7 @@ undefined4 FUN_140878ac0(longlong param_1)
 
 
 // 140878AD0  FUN_140878ad0  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -99216,6 +99708,7 @@ longlong FUN_140879060(longlong param_1)
 
 
 // 140879080  FUN_140879080  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -99418,6 +99911,7 @@ ulonglong FUN_140879590(longlong param_1)
 
 
 // 1408795F0  FUN_1408795f0  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -99624,6 +100118,7 @@ bool FUN_1408798f0(longlong *param_1,longlong param_2,longlong *param_3,undefine
 
 
 // 140879A70  FUN_140879a70  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -99742,6 +100237,7 @@ LAB_140879caa:
 
 
 // 140879CD0  FUN_140879cd0  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -99829,6 +100325,7 @@ void FUN_140879cd0(undefined8 *param_1)
 
 
 // 140879E10  FUN_140879e10  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -100199,6 +100696,7 @@ undefined4 * FUN_14087a560(undefined4 *param_1)
 
 
 // 14087A570  FUN_14087a570  (line unknown)
+// global DAT_140d5b298 140d5b298 HighGlobal undefined4 (4)
 
 undefined8 FUN_14087a570(int *param_1)
 
@@ -100214,6 +100712,7 @@ undefined8 FUN_14087a570(int *param_1)
 
 
 // 14087A590  FUN_14087a590  (line unknown)
+// global DAT_140d5b298 140d5b298 HighGlobal undefined4 (4)
 
 undefined4 FUN_14087a590(void)
 
@@ -100241,6 +100740,7 @@ void FUN_14087a5b0(undefined4 *param_1)
 
 
 // 14087A5C0  FUN_14087a5c0  (line unknown)
+// global DAT_140d5b298 140d5b298 HighGlobal int (4)
 
 int FUN_14087a5c0(int *param_1)
 
@@ -100286,6 +100786,7 @@ void FUN_14087a610(void)
 
 
 // 14087A630  FUN_14087a630  (line unknown)
+// global PTR_malloc_140a4b908 140a4b908 HighGlobal undefined * (8)
 
 void FUN_14087a630(undefined8 param_1)
 
@@ -100296,6 +100797,7 @@ void FUN_14087a630(undefined8 param_1)
 
 
 // 14087A650  FUN_14087a650  (line unknown)
+// global PTR_free_140a4b910 140a4b910 HighGlobal undefined * (8)
 
 void FUN_14087a650(longlong param_1)
 
@@ -100308,6 +100810,7 @@ void FUN_14087a650(longlong param_1)
 
 
 // 14087A670  FUN_14087a670  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -100385,6 +100888,11 @@ int FUN_14087a7a0(undefined8 param_1,undefined8 param_2,undefined8 param_3,undef
 
 
 // 14087A810  FUN_14087a810  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
+// global DAT_140d5b2b9 140d5b2b9 HighGlobal char (1)
+// global DAT_140a4b918 140a4b918 HighGlobal uint (4)
+// global PTR_DAT_140a4b920 140a4b920 HighGlobal undefined * (8)
+// global DAT_140a4b938 140a4b938 HighGlobal REGHANDLE (8)
 
 /* WARNING: Function: __chkstk replaced with injection: alloca_probe */
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
@@ -100454,6 +100962,12 @@ void FUN_14087a980(void)
 
 
 // 14087A9B0  FUN_14087a9b0  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
+// global DAT_140d5b2a0 140d5b2a0 HighGlobal int (4)
+// global DAT_140d5b2b0 140d5b2b0 HighGlobal undefined * (8)
+// global DAT_140d5b2b8 140d5b2b8 HighGlobal char (1)
+// global DAT_140d5b2b9 140d5b2b9 HighGlobal char (1)
+// global DAT_140d5b2a8 140d5b2a8 HighGlobal longlong (8)
 
 /* WARNING: Function: __chkstk replaced with injection: alloca_probe */
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
@@ -100523,6 +101037,8 @@ void FUN_14087a9b0(undefined8 *param_1,uint param_2,longlong param_3,undefined8 
 
 
 // 14087ABC0  FUN_14087abc0  (line unknown)
+// global DAT_140d5b2a0 140d5b2a0 HighGlobal int (4)
+// global DAT_140d5b2a8 140d5b2a8 HighGlobal ulonglong (8)
 
 ulonglong FUN_14087abc0(void)
 
@@ -100558,6 +101074,19 @@ ulonglong FUN_14087abc0(void)
 
 
 // 14087AC40  FUN_14087ac40  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
+// global DAT_140d5b2b9 unique:10000161 HighGlobal char (1)
+// global ThreadLocalStoragePointer ff00000058 HighGlobal void * (8)
+// global _tls_index 140d456e8 HighGlobal uint (4)
+// global DAT_140d5b29c 140d5b29c HighGlobal int (4)
+// global PTR_DAT_140a4b920 140a4b920 HighGlobal undefined * (8)
+// global _DAT_140a4b940 140a4b940 HighGlobal undefined8 (8)
+// global uRam0000000140a4b948 140a4b948 HighGlobal undefined8 (8)
+// global DAT_140a4b938 140a4b938 HighGlobal undefined8 (8)
+// ptradd PTRADD 140a4b920 -16 1
+// ptradd PTRADD 140a4b920 -12 1
+// ptradd PTRADD 140a4b920 -8 1
+// ptradd PTRADD 140a4b920 -4 1
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -100597,6 +101126,7 @@ void FUN_14087ac40(char param_1)
 
 
 // 14087AD40  FUN_14087ad40  (line unknown)
+// global DAT_140a4b988 140a4b988 HighGlobal undefined4 (4)
 
 undefined8 FUN_14087ad40(undefined4 *param_1)
 
@@ -100654,6 +101184,7 @@ undefined8 FUN_14087ad90(undefined8 *param_1)
 
 
 // 14087AE00  FUN_14087ae00  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -101535,6 +102066,7 @@ undefined8 FUN_14087b930(longlong param_1,longlong *param_2,longlong *param_3)
 
 
 // 14087BA30  FUN_14087ba30  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -102618,6 +103150,7 @@ undefined8 FUN_14087cc40(longlong param_1,longlong param_2,longlong param_3)
 
 
 // 14087CD40  FUN_14087cd40  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -102895,6 +103428,7 @@ undefined8 FUN_14087d1c0(longlong param_1,undefined8 *param_2,undefined8 *param_
 
 
 // 14087D200  FUN_14087d200  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -103001,6 +103535,7 @@ undefined8 FUN_14087d380(longlong param_1,longlong param_2,longlong param_3)
 
 
 // 14087D3E0  FUN_14087d3e0  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -103238,6 +103773,7 @@ void FUN_14087d880(undefined8 param_1,undefined8 param_2)
 
 
 // 14087D8B0  FUN_14087d8b0  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -104405,6 +104941,19 @@ LAB_14087ef8a:
 
 
 // 14087EFB0  FUN_14087efb0  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
+// global ThreadLocalStoragePointer ff00000058 HighGlobal void * (8)
+// global _tls_index 140d456e8 HighGlobal uint (4)
+// global DAT_140d5b310 140d5b310 HighGlobal int (4)
+// global DAT_140d5b328 140d5b328 HighGlobal int (4)
+// global DAT_140d5b32c 140d5b32c HighGlobal char (1)
+// global DAT_140d5b320 140d5b320 HighGlobal longlong * (8)
+// global DAT_140d5b318 unique:100006d4 HighGlobal longlong * (8)
+// ptradd PTRADD 140d5b320 1 8
+// ptradd PTRADD 140d5b320 1 8
+// ptradd PTRADD 140d5b320 1 8
+// ptradd PTRADD 140d5b320 1 8
+// ptradd PTRADD 140d5b320 1 8
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -105784,6 +106333,9 @@ longlong FUN_1408807d0(longlong *param_1,ulonglong *param_2)
 
 
 // 140880A10  FUN_140880a10  (line unknown)
+// global ThreadLocalStoragePointer ff00000058 HighGlobal void * (8)
+// global _tls_index 140d456e8 HighGlobal uint (4)
+// global DAT_140d5b334 140d5b334 HighGlobal int (4)
 
 undefined ** FUN_140880a10(void)
 
@@ -106222,6 +106774,7 @@ undefined8 FUN_140881310(undefined8 param_1,ulonglong param_2)
 
 
 // 140881350  FUN_140881350  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -106360,6 +106913,7 @@ LAB_14088144b:
 
 
 // 140881600  FUN_140881600  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -106895,6 +107449,7 @@ LAB_1408820ac:
 
 
 // 140882100  FUN_140882100  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -108625,6 +109180,7 @@ undefined8 FUN_140884270(undefined8 param_1,ulonglong param_2)
 
 
 // 1408842A0  FUN_1408842a0  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -108828,6 +109384,7 @@ void FUN_1408845c0(undefined8 *param_1)
 
 
 // 1408845E0  FUN_1408845e0  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -109206,6 +109763,7 @@ void FUN_140884cb0(undefined8 param_1,undefined8 param_2)
 
 
 // 140884CF0  FUN_140884cf0  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -109572,6 +110130,7 @@ void FUN_140885290(longlong param_1)
 
 
 // 140885330  FUN_140885330  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -110635,6 +111194,7 @@ LAB_140886404:
 
 
 // 1408866C0  FUN_1408866c0  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -110960,6 +111520,7 @@ undefined4 FUN_140886ac0(undefined8 param_1,longlong param_2,undefined4 param_3)
 
 
 // 140886BF0  FUN_140886bf0  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -111185,6 +111746,7 @@ DWORD * FUN_140886bf0(longlong param_1,DWORD *param_2,uint param_3)
 
 
 // 140887040  FUN_140887040  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -111355,6 +111917,7 @@ LAB_140887390:
 
 
 // 1408873C0  FUN_1408873c0  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -111464,6 +112027,18 @@ int * FUN_1408873c0(longlong param_1,int *param_2,undefined8 param_3)
 
 
 // 140887570  FUN_140887570  (line unknown)
+// global ThreadLocalStoragePointer ff00000058 HighGlobal void * (8)
+// global _tls_index 140d456e8 HighGlobal uint (4)
+// global DAT_140d5b370 140d5b370 HighGlobal int (4)
+// global pFRam0000000140d5b340 140d5b340 HighGlobal FARPROC (8)
+// global _DAT_140d5b348 140d5b348 HighGlobal FARPROC (8)
+// global pFRam0000000140d5b350 140d5b350 HighGlobal FARPROC (8)
+// global _DAT_140d5b358 140d5b358 HighGlobal undefined4 (4)
+// global uRam0000000140d5b35c 140d5b35c HighGlobal undefined4 (4)
+// global uRam0000000140d5b360 140d5b360 HighGlobal undefined4 (4)
+// global uRam0000000140d5b364 140d5b364 HighGlobal undefined4 (4)
+// global DAT_140d5b368 140d5b368 HighGlobal FARPROC (8)
+// global _DAT_140d5b338 unique:1000030b HighGlobal HMODULE (8)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -111665,6 +112240,7 @@ int * FUN_140887700(int *param_1)
 
 
 // 1408879A0  FUN_1408879a0  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -111870,6 +112446,7 @@ FUN_140887b60(undefined8 param_1,longlong param_2,undefined8 param_3,undefined4 
 
 
 // 140887C70  FUN_140887c70  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -114808,6 +115385,7 @@ undefined8 FUN_14088b580(undefined8 param_1,longlong param_2)
 
 
 // 14088B5B0  FUN_14088b5b0  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -114928,6 +115506,7 @@ undefined8 FUN_14088b800(undefined8 param_1,undefined8 *param_2)
 
 
 // 14088B830  FUN_14088b830  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -115682,6 +116261,7 @@ LAB_14088c5c0:
 
 
 // 14088C600  FUN_14088c600  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 /* WARNING: Type propagation algorithm not settling */
@@ -116071,6 +116651,7 @@ ulonglong FUN_14088c600(longlong param_1)
 
 
 // 14088D020  FUN_14088d020  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 /* WARNING: Removing unreachable block (ram,0x00014088d38b) */
@@ -116480,6 +117061,7 @@ void FUN_14088d740(longlong param_1)
 
 
 // 14088D7F0  FUN_14088d7f0  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -117929,6 +118511,7 @@ void FUN_14088f770(longlong param_1,int param_2)
 
 
 // 14088F800  FUN_14088f800  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -118272,6 +118855,7 @@ LAB_14088fd71:
 
 
 // 140890080  FUN_140890080  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -118502,6 +119086,7 @@ void FUN_140890430(longlong param_1,undefined2 param_2)
 
 
 // 140890500  FUN_140890500  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -118678,6 +119263,7 @@ LAB_14089067c:
 
 
 // 140890850  FUN_140890850  (line unknown)
+// global DAT_140a4a048 140a4a048 HighGlobal ulonglong (8)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -118930,6 +119516,7 @@ PSRWLOCK FUN_140890d20(PSRWLOCK param_1)
 
 
 // 140890D40  FUN_140890d40  (line unknown)
+// global DAT_140a4a068 140a4a068 HighGlobal int (4)
 
 undefined8 FUN_140890d40(undefined8 param_1)
 
@@ -119341,6 +119928,13 @@ void FUN_140890da3(float param_1)
 
 
 // 140890DB0  FUN_140890db0  (line unknown)
+// global DAT_140a4a068 140a4a068 HighGlobal int (4)
+// global _DAT_144557300 144557300 HighGlobal undefined1[16] (16)
+// global _DAT_144557310 144557310 HighGlobal undefined1[16] (16)
+// global _DAT_144557340 144557340 HighGlobal undefined1[16] (16)
+// global _DAT_144557350 144557350 HighGlobal undefined1[16] (16)
+// global _DAT_144557380 144557380 HighGlobal undefined1[16] (16)
+// global _DAT_1445573a0 1445573a0 HighGlobal undefined1[16] (16)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -119678,6 +120272,7 @@ void FUN_140890db0(double param_1)
 
 
 // 140890E20  FUN_140890e20  (line unknown)
+// global _DAT_144557000 144557000 HighGlobal undefined1[16] (16)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -120482,6 +121077,12 @@ undefined8 FUN_140891760(undefined8 param_1)
 
 
 // 140891EE0  FUN_140891ee0  (line unknown)
+// global _DAT_144557100 144557100 HighGlobal undefined1[16] (16)
+// global _DAT_144557110 144557110 HighGlobal undefined1[16] (16)
+// global _DAT_144557140 144557140 HighGlobal undefined1[16] (16)
+// global _DAT_144557150 144557150 HighGlobal undefined1[16] (16)
+// global _DAT_144557180 144557180 HighGlobal undefined1[16] (16)
+// global _DAT_1445571a0 1445571a0 HighGlobal undefined1[16] (16)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -120834,6 +121435,12 @@ void FUN_140891ee0(double param_1)
 
 
 // 140892560  FUN_140892560  (line unknown)
+// global _DAT_144557300 144557300 HighGlobal undefined1[16] (16)
+// global _DAT_144557310 144557310 HighGlobal undefined1[16] (16)
+// global _DAT_144557340 144557340 HighGlobal undefined1[16] (16)
+// global _DAT_144557350 144557350 HighGlobal undefined1[16] (16)
+// global _DAT_144557380 144557380 HighGlobal undefined1[16] (16)
+// global _DAT_1445573a0 1445573a0 HighGlobal undefined1[16] (16)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -122700,6 +123307,7 @@ undefined8 FUN_140896b00(undefined8 param_1,longlong param_2)
 
 
 // 140896B30  FUN_140896b30  (line unknown)
+// global DAT_140a4b320 140a4b320 HighGlobal longlong (8)
 
 undefined8 FUN_140896b30(undefined8 param_1,longlong param_2)
 
@@ -126163,6 +126771,7 @@ undefined8 FUN_14089cd00(void)
 
 
 // 14089CE00  FUN_14089ce00  (line unknown)
+// global DAT_142d66f60 142d66f60 HighGlobal longlong (8)
 
 void FUN_14089ce00(void)
 
@@ -126174,6 +126783,7 @@ void FUN_14089ce00(void)
 
 
 // 14089CE40  FUN_14089ce40  (line unknown)
+// global DAT_142d72db8 142d72db8 HighGlobal longlong (8)
 
 void FUN_14089ce40(void)
 
@@ -126185,6 +126795,7 @@ void FUN_14089ce40(void)
 
 
 // 14089CE80  FUN_14089ce80  (line unknown)
+// global DAT_142d831e8 142d831e8 HighGlobal longlong (8)
 
 void FUN_14089ce80(void)
 
@@ -126200,13 +126811,13 @@ void FUN_14089ce80(void)
 void FUN_14089ced0(void)
 
 {
-  undefined *puVar1;
+  undefined8 *puVar1;
   longlong lVar2;
   
   lVar2 = 0x32;
-  puVar1 = &DAT_142d87d00;
+  puVar1 = (undefined8 *)&DAT_142d87d00;
   do {
-    puVar1 = puVar1 + -0x180;
+    puVar1 = puVar1 + -0x30;
     thunk_FUN_1407eb310(puVar1);
     lVar2 = lVar2 + -1;
   } while (lVar2 != 0);
@@ -126245,7 +126856,7 @@ void FUN_14089cf60(void)
   puVar1 = &DAT_142d89280;
   do {
     puVar1 = puVar1 + -0x10;
-    FUN_14021e660(puVar1);
+    FUN_14021e660((longlong)puVar1);
     lVar2 = lVar2 + -1;
   } while (lVar2 != 0);
   return;
@@ -126329,6 +126940,7 @@ void FUN_14089d080(void)
 
 
 // 14089D0D0  FUN_14089d0d0  (line unknown)
+// global DAT_142eeb090 142eeb090 HighGlobal longlong (8)
 
 void FUN_14089d0d0(void)
 
@@ -126340,6 +126952,7 @@ void FUN_14089d0d0(void)
 
 
 // 14089D110  FUN_14089d110  (line unknown)
+// global DAT_142eeb0a0 142eeb0a0 HighGlobal longlong (8)
 
 void FUN_14089d110(void)
 
@@ -126443,6 +127056,7 @@ void FUN_14089d220(void)
 
 
 // 14089D280  FUN_14089d280  (line unknown)
+// global DAT_142fee088 142fee088 HighGlobal longlong (8)
 
 void FUN_14089d280(void)
 
@@ -126511,6 +127125,7 @@ void FUN_14089d380(void)
 
 
 // 14089D3C0  FUN_14089d3c0  (line unknown)
+// global DAT_142ff6b50 142ff6b50 HighGlobal longlong (8)
 
 void FUN_14089d3c0(void)
 
@@ -126612,6 +127227,7 @@ void FUN_14089d4e0(void)
 
 
 // 14089D520  FUN_14089d520  (line unknown)
+// global DAT_142ffd560 142ffd560 HighGlobal longlong (8)
 
 void FUN_14089d520(void)
 
@@ -126623,6 +127239,9 @@ void FUN_14089d520(void)
 
 
 // 14089D560  FUN_14089d560  (line unknown)
+// global DAT_142efee08 142efee08 HighGlobal longlong (8)
+// global DAT_142efee18 142efee18 HighGlobal longlong (8)
+// global DAT_142efee10 142efee10 HighGlobal undefined8 (8)
 
 void FUN_14089d560(void)
 
@@ -126670,6 +127289,8 @@ void FUN_14089d5f0(void)
 
 
 // 14089D630  FUN_14089d630  (line unknown)
+// global DAT_14300d5e8 14300d5e8 HighGlobal undefined8 * (8)
+// ptradd PTRADD 14300d5e8 1 8
 
 void FUN_14089d630(void)
 
@@ -126691,6 +127312,8 @@ void FUN_14089d630(void)
 
 
 // 14089D670  FUN_14089d670  (line unknown)
+// global DAT_14300d588 14300d588 HighGlobal undefined8 * (8)
+// ptradd PTRADD 14300d588 1 8
 
 void FUN_14089d670(void)
 
@@ -126731,6 +127354,7 @@ void FUN_14089d6b0(void)
 
 
 // 14089D6F0  FUN_14089d6f0  (line unknown)
+// global DAT_14301d900 14301d900 HighGlobal longlong (8)
 
 void FUN_14089d6f0(void)
 
@@ -126753,6 +127377,7 @@ void FUN_14089d730(void)
 
 
 // 14089D750  FUN_14089d750  (line unknown)
+// global DAT_14301dcf8 14301dcf8 HighGlobal longlong (8)
 
 void FUN_14089d750(void)
 
@@ -126764,6 +127389,7 @@ void FUN_14089d750(void)
 
 
 // 14089D790  FUN_14089d790  (line unknown)
+// global DAT_14301dd08 14301dd08 HighGlobal longlong (8)
 
 void FUN_14089d790(void)
 
@@ -126775,6 +127401,7 @@ void FUN_14089d790(void)
 
 
 // 14089D7D0  FUN_14089d7d0  (line unknown)
+// global DAT_140a686b8 140a686b8 HighGlobal undefined8 (8)
 
 void FUN_14089d7d0(void)
 
@@ -126785,6 +127412,8 @@ void FUN_14089d7d0(void)
 
 
 // 14089D7E0  FUN_14089d7e0  (line unknown)
+// global PTR_LOOP_140a6f828 140a6f828 HighGlobal undefined * (8)
+// global DAT_140a6f830 140a6f830 HighGlobal int (4)
 
 void FUN_14089d7e0(void)
 
@@ -126810,6 +127439,8 @@ void FUN_14089d7e0(void)
 
 
 // 14089D840  FUN_14089d840  (line unknown)
+// global PTR_LOOP_140a6a920 140a6a920 HighGlobal undefined * (8)
+// global _DAT_140a6a928 140a6a928 HighGlobal int (4)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -126837,6 +127468,8 @@ void FUN_14089d840(void)
 
 
 // 14089D8A0  FUN_14089d8a0  (line unknown)
+// global PTR_LOOP_140a6c310 140a6c310 HighGlobal undefined * (8)
+// global DAT_140a6c318 140a6c318 HighGlobal int (4)
 
 void FUN_14089d8a0(void)
 
@@ -126862,6 +127495,8 @@ void FUN_14089d8a0(void)
 
 
 // 14089D900  FUN_14089d900  (line unknown)
+// global PTR_LOOP_140a6a9b0 140a6a9b0 HighGlobal undefined * (8)
+// global DAT_140a6a9b8 140a6a9b8 HighGlobal int (4)
 
 void FUN_14089d900(void)
 
@@ -126896,6 +127531,7 @@ void FUN_14089d960(void)
 
 
 // 14089D980  FUN_14089d980  (line unknown)
+// global PTR_vftable_140a75230 140a75230 HighGlobal undefined * (8)
 
 void FUN_14089d980(void)
 
@@ -126906,6 +127542,7 @@ void FUN_14089d980(void)
 
 
 // 14089D990  FUN_14089d990  (line unknown)
+// global PTR_vftable_140a73240 140a73240 HighGlobal undefined * (8)
 
 void FUN_14089d990(void)
 
@@ -126934,6 +127571,7 @@ void FUN_14089d9b0(void)
 
 
 // 14089D9D0  FUN_14089d9d0  (line unknown)
+// global DAT_14301f280 14301f280 HighGlobal longlong (8)
 
 void FUN_14089d9d0(void)
 
@@ -126945,6 +127583,7 @@ void FUN_14089d9d0(void)
 
 
 // 14089DA10  FUN_14089da10  (line unknown)
+// global PTR_vftable_140d24118 140d24118 HighGlobal undefined * (8)
 
 void FUN_14089da10(void)
 
@@ -126955,6 +127594,8 @@ void FUN_14089da10(void)
 
 
 // 14089DA20  FUN_14089da20  (line unknown)
+// global DAT_140a6f548 140a6f548 HighGlobal undefined8 (8)
+// global PTR_DAT_140a6f558 140a6f558 HighGlobal undefined * (8)
 
 void FUN_14089da20(void)
 
@@ -126989,13 +127630,13 @@ void FUN_14089da80(void)
 void FUN_14089dac0(void)
 
 {
-  undefined *puVar1;
+  undefined8 *puVar1;
   longlong lVar2;
   
   lVar2 = 0xff;
-  puVar1 = &DAT_143023d58;
+  puVar1 = (undefined8 *)&DAT_143023d58;
   do {
-    puVar1 = puVar1 + -0x18;
+    puVar1 = puVar1 + -3;
     FUN_14021d110(puVar1);
     lVar2 = lVar2 + -1;
   } while (lVar2 != 0);
@@ -127008,13 +127649,13 @@ void FUN_14089dac0(void)
 void FUN_14089db00(void)
 
 {
-  undefined *puVar1;
+  undefined8 *puVar1;
   longlong lVar2;
   
   lVar2 = 0xff;
-  puVar1 = &DAT_143020d68;
+  puVar1 = (undefined8 *)&DAT_143020d68;
   do {
-    puVar1 = puVar1 + -0x18;
+    puVar1 = puVar1 + -3;
     FUN_14021d110(puVar1);
     lVar2 = lVar2 + -1;
   } while (lVar2 != 0);
@@ -127042,6 +127683,7 @@ void FUN_14089db40(void)
 
 
 // 14089DBB0  FUN_14089dbb0  (line unknown)
+// global DAT_14302b5d0 14302b5d0 HighGlobal longlong (8)
 
 void FUN_14089dbb0(void)
 
@@ -127126,6 +127768,7 @@ void FUN_14089dc80(void)
 
 
 // 14089DD10  FUN_14089dd10  (line unknown)
+// global DAT_143039a08 143039a08 HighGlobal longlong (8)
 
 void FUN_14089dd10(void)
 
@@ -127141,13 +127784,13 @@ void FUN_14089dd10(void)
 void FUN_14089dd50(void)
 
 {
-  undefined *puVar1;
+  undefined8 *puVar1;
   longlong lVar2;
   
   lVar2 = 0x400;
-  puVar1 = &DAT_14303dd20;
+  puVar1 = (undefined8 *)&DAT_14303dd20;
   do {
-    puVar1 = puVar1 + -0x10;
+    puVar1 = puVar1 + -2;
     FUN_14021d110(puVar1);
     lVar2 = lVar2 + -1;
   } while (lVar2 != 0);
@@ -127179,13 +127822,13 @@ void FUN_14089dd90(void)
 void FUN_14089ddd0(void)
 
 {
-  undefined *puVar1;
+  undefined8 *puVar1;
   longlong lVar2;
   
   lVar2 = 0x10;
-  puVar1 = &DAT_14303f420;
+  puVar1 = (undefined8 *)&DAT_14303f420;
   do {
-    puVar1 = puVar1 + -0x30;
+    puVar1 = puVar1 + -6;
     FUN_14021d110(puVar1);
     lVar2 = lVar2 + -1;
   } while (lVar2 != 0);
@@ -127213,6 +127856,7 @@ void FUN_14089de10(void)
 
 
 // 14089DE80  FUN_14089de80  (line unknown)
+// global DAT_143043c28 143043c28 HighGlobal longlong (8)
 
 void FUN_14089de80(void)
 
@@ -127287,6 +127931,7 @@ void FUN_14089dfd0(void)
 
 
 // 14089E020  FUN_14089e020  (line unknown)
+// global DAT_143051558 143051558 HighGlobal longlong (8)
 
 void FUN_14089e020(void)
 
@@ -127298,6 +127943,7 @@ void FUN_14089e020(void)
 
 
 // 14089E060  FUN_14089e060  (line unknown)
+// global DAT_1430559b0 1430559b0 HighGlobal longlong (8)
 
 void FUN_14089e060(void)
 
@@ -127385,6 +128031,7 @@ void FUN_14089e190(void)
 
 
 // 14089E1D0  FUN_14089e1d0  (line unknown)
+// global DAT_14324b3c0 14324b3c0 HighGlobal longlong (8)
 
 void FUN_14089e1d0(void)
 
@@ -127396,6 +128043,9 @@ void FUN_14089e1d0(void)
 
 
 // 14089E230  FUN_14089e230  (line unknown)
+// global DAT_140a4a808 140a4a808 HighGlobal longlong (8)
+// global _DAT_140a4a670 140a4a670 HighGlobal undefined8 (8)
+// global PTR_DAT_140a4a680 140a4a680 HighGlobal undefined * (8)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -127412,6 +128062,8 @@ void FUN_14089e230(void)
 
 
 // 14089E260  FUN_14089e260  (line unknown)
+// global DAT_140a4a848 140a4a848 HighGlobal undefined8 (8)
+// global PTR_DAT_140a4a858 140a4a858 HighGlobal undefined * (8)
 
 void FUN_14089e260(void)
 
@@ -127432,6 +128084,8 @@ void FUN_14089e280(void)
 
 
 // 14089E2E0  FUN_14089e2e0  (line unknown)
+// global DAT_140d58cc0 140d58cc0 HighGlobal longlong * (8)
+// ptradd PTRADD 140d58cc0 1 8
 
 void FUN_14089e2e0(void)
 
@@ -127466,6 +128120,8 @@ void FUN_14089e2e0(void)
 
 
 // 14089E330  FUN_14089e330  (line unknown)
+// global DAT_140a4b3a8 140a4b3a8 HighGlobal longlong (8)
+// global PTR__guard_check_icall_140a4b3a0 140a4b3a0 HighGlobal undefined * (8)
 
 void FUN_14089e330(void)
 
@@ -127505,6 +128161,8 @@ void FUN_14089e370(void)
 
 
 // 14089E374  ~_Fac_tidy_reg_t  (line unknown)
+// global DAT_140d58d18 140d58d18 HighGlobal undefined8 * (8)
+// ptradd PTRADD 140d58d18 1 8
 
 /* WARNING: Function: _guard_dispatch_icall replaced with injection: guard_dispatch_icall */
 /* Library Function - Single Match
@@ -127532,6 +128190,7 @@ void __thiscall std::_Fac_tidy_reg_t::~_Fac_tidy_reg_t(_Fac_tidy_reg_t *this)
 
 
 // 14089E3D0  FUN_14089e3d0  (line unknown)
+// global DAT_140d5b200 140d5b200 HighGlobal BCRYPT_ALG_HANDLE (8)
 
 void FUN_14089e3d0(void)
 
@@ -127550,6 +128209,7 @@ void FUN_14089e3d0(void)
 
 
 // 14089E410  FUN_14089e410  (line unknown)
+// global DAT_140d5b278 140d5b278 HighGlobal longlong (8)
 
 void FUN_14089e410(void)
 
@@ -127573,6 +128233,8 @@ void FUN_14089e410(void)
 
 
 // 14089E4C0  FUN_14089e4c0  (line unknown)
+// global DAT_140d5b320 140d5b320 HighGlobal longlong * (8)
+// ptradd PTRADD 140d5b320 1 8
 
 void FUN_14089e4c0(void)
 
@@ -127607,6 +128269,10 @@ void FUN_14089e4c0(void)
 
 
 // 14089F000  FUN_14089f000  (line unknown)
+// global uRam000000014265e61c 14265e61c HighGlobal uint (4)
+// global _DAT_14265e618 14265e618 HighGlobal uint (4)
+// global uRam000000014265e624 14265e624 HighGlobal uint (4)
+// global uRam000000014265e620 14265e620 HighGlobal uint (4)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -129779,6 +130445,10 @@ switchD_14089f14f_caseD_43:
 
 
 // 1408A1B30  FUN_1408a1b30  (line unknown)
+// global uRam000000014265e61c 14265e61c HighGlobal uint (4)
+// global _DAT_14265e618 14265e618 HighGlobal uint (4)
+// global uRam000000014265e624 14265e624 HighGlobal uint (4)
+// global uRam000000014265e620 14265e620 HighGlobal uint (4)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -131659,6 +132329,10 @@ LAB_1408a1d44:
 
 
 // 1408A41B0  FUN_1408a41b0  (line unknown)
+// global uRam000000014265e61c 14265e61c HighGlobal uint (4)
+// global _DAT_14265e618 14265e618 HighGlobal uint (4)
+// global uRam000000014265e624 14265e624 HighGlobal uint (4)
+// global uRam000000014265e620 14265e620 HighGlobal uint (4)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 

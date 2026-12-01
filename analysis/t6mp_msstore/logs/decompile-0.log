@@ -1,18 +1,18 @@
-2026-11-21 07:37:22 INFO  (LoggingInitialization) Using log config file: jar:file:/opt/ghidra/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml  
-2026-11-21 07:37:22 INFO  (LoggingInitialization) Using log file: /tmp/out/decompile-0.log  
-2026-11-21 07:37:22 DEBUG (GhidraObjectInputFilter) Including serial input filter: FileSystem/data/client.rmi.serial.filter  
-2026-11-21 07:37:22 INFO  (Preferences) Loading user preferences: /home/runner/.config/ghidra/ghidra_12.1.4_PUBLIC/preferences  
-2026-11-21 07:37:22 INFO  (ClassSearcher) Searching for classes...  
-2026-11-21 07:37:23 INFO  (ClassSearcher) Class search complete (826 ms)  
-2026-11-21 07:37:24 INFO  (DefaultSSLContextInitializer) Initializing SSL Context  
-2026-11-21 07:37:26 INFO  (SecureRandomFactory) Initializing Random Number Generator...  
-2026-11-21 07:37:26 INFO  (SecureRandomFactory) Random Number Generator initialization complete: NativePRNGNonBlocking  
-2026-11-21 07:37:26 INFO  (DefaultTrustManagerFactory) Trust manager disabled, cacerts have not been set  
-2026-11-21 07:37:26 INFO  (FileCacheMaintenanceDaemon) Starting cache cleanup: /var/tmp/runner-ghidra/fscache2  
-2026-11-21 07:37:26 INFO  (FileCacheMaintenanceDaemon) Finished cache cleanup, estimated storage used: 0  
-2026-11-21 07:37:27 INFO  (AnalyzeHeadless) Headless startup complete (6451 ms)  
-2026-11-21 07:37:27 INFO  (ClassSearcher) Class searcher loaded 59 extension points (20 false positives)  
-2026-11-21 07:37:27 INFO  (HeadlessAnalyzer) HEADLESS Script Paths:
+2026-12-01 21:18:33 INFO  (LoggingInitialization) Using log config file: jar:file:/opt/ghidra/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml  
+2026-12-01 21:18:33 INFO  (LoggingInitialization) Using log file: /tmp/out/decompile-0.log  
+2026-12-01 21:18:33 DEBUG (GhidraObjectInputFilter) Including serial input filter: FileSystem/data/client.rmi.serial.filter  
+2026-12-01 21:18:33 INFO  (Preferences) Loading user preferences: /home/runner/.config/ghidra/ghidra_12.1.4_PUBLIC/preferences  
+2026-12-01 21:18:33 INFO  (ClassSearcher) Searching for classes...  
+2026-12-01 21:18:34 INFO  (ClassSearcher) Class search complete (889 ms)  
+2026-12-01 21:18:35 INFO  (DefaultSSLContextInitializer) Initializing SSL Context  
+2026-12-01 21:18:35 INFO  (SecureRandomFactory) Initializing Random Number Generator...  
+2026-12-01 21:18:35 INFO  (SecureRandomFactory) Random Number Generator initialization complete: NativePRNGNonBlocking  
+2026-12-01 21:18:35 INFO  (DefaultTrustManagerFactory) Trust manager disabled, cacerts have not been set  
+2026-12-01 21:18:35 INFO  (FileCacheMaintenanceDaemon) Starting cache cleanup: /var/tmp/runner-ghidra/fscache2  
+2026-12-01 21:18:35 INFO  (FileCacheMaintenanceDaemon) Finished cache cleanup, estimated storage used: 0  
+2026-12-01 21:18:36 INFO  (AnalyzeHeadless) Headless startup complete (3948 ms)  
+2026-12-01 21:18:36 INFO  (ClassSearcher) Class searcher loaded 59 extension points (20 false positives)  
+2026-12-01 21:18:36 INFO  (HeadlessAnalyzer) HEADLESS Script Paths:
     /opt/ghidra/Ghidra/Features/SystemEmulation/ghidra_scripts
     /opt/ghidra/Ghidra/Features/GnuDemangler/ghidra_scripts
     /home/runner/work/black-ops-2-decomp/black-ops-2-decomp/tools/ghidra
@@ -36,20 +36,27 @@
     /opt/ghidra/Ghidra/Features/FileFormats/ghidra_scripts
     /opt/ghidra/Ghidra/Features/BSim/ghidra_scripts
     /opt/ghidra/Ghidra/Features/BytePatterns/ghidra_scripts  
-2026-11-21 07:37:27 INFO  (HeadlessAnalyzer) HEADLESS: execution starts  
-2026-11-21 07:37:27 INFO  (HeadlessAnalyzer) Opening existing project: /tmp/proj/t6  
-2026-11-21 07:37:27 DEBUG (DefaultProjectManager) No tools found; Installing default tools  
-2026-11-21 07:37:27 DEBUG (DefaultProjectManager) 	no recent project directories found  
-2026-11-21 07:37:28 INFO  (HeadlessProject) Opening project: /tmp/proj/t6  
-2026-11-21 07:37:30 INFO  (HeadlessAnalyzer) REPORT: Processing read-only project file: /t6mp_msstore.exe  
-2026-11-21 07:37:30 INFO  (HeadlessAnalyzer) REPORT: Execute script: Decompile.java '/tmp/out/decomp-0.jsonl' '0' '6' '90'   
-2026-11-21 07:37:32 INFO  (HeadlessAnalyzer) SCRIPT: /home/runner/work/black-ops-2-decomp/black-ops-2-decomp/tools/ghidra/Decompile.java  
-2026-11-21 07:38:02 INFO  (GhidraScript) Decompile.java> shard 0: 1000 ok, 0 failed, 29s  
-2026-11-21 07:38:50 WARN  (DecompileCallback) Decompiling 140422080: Unable to read bytes at ram:20ccc0001  
-2026-11-21 07:38:50 WARN  (DecompileCallback) Decompiling 140422080, pcode error at 14000000c: Unable to resolve constructor at 14000000c  
-2026-11-21 07:38:50 WARN  (DecompileCallback) Decompiling 140422080, pcode error at 140000100: Unable to resolve constructor at 140000100  
-2026-11-21 07:38:50 WARN  (DecompileCallback) Decompiling 140425700: Unable to read bytes at ram:20ccc0001  
-2026-11-21 07:39:02 WARN  (DecompileCallback) Decompiling 140437d10: Unable to read bytes at ram:20ccc0001  
-2026-11-21 07:40:09 INFO  (GhidraScript) Decompile.java> shard 0: 1998 ok, 2 failed, 157s  
-2026-11-21 07:40:22 INFO  (GhidraScript) Decompile.java> shard 0: 2998 ok, 2 failed, 169s  
-2026-11-21 07:40:23 INFO  (GhidraScript) Decompile.java> shard 0 done: 3081 ok, 2 failed  
+2026-12-01 21:18:36 INFO  (HeadlessAnalyzer) HEADLESS: execution starts  
+2026-12-01 21:18:36 INFO  (HeadlessAnalyzer) Opening existing project: /tmp/proj/t6  
+2026-12-01 21:18:36 DEBUG (DefaultProjectManager) No tools found; Installing default tools  
+2026-12-01 21:18:36 DEBUG (DefaultProjectManager) 	no recent project directories found  
+2026-12-01 21:18:36 INFO  (HeadlessProject) Opening project: /tmp/proj/t6  
+2026-12-01 21:18:38 INFO  (HeadlessAnalyzer) REPORT: Processing read-only project file: /t6mp_msstore.exe  
+2026-12-01 21:18:38 INFO  (HeadlessAnalyzer) REPORT: Execute script: CommitSignatures.java '2' '1401F5000' '140220000'   
+2026-12-01 21:18:40 INFO  (HeadlessAnalyzer) SCRIPT: /home/runner/work/black-ops-2-decomp/black-ops-2-decomp/tools/ghidra/CommitSignatures.java  
+2026-12-01 21:18:42 WARN  (DecompileCallback) Decompiling 140212150: Unable to read bytes at ram:20ccccc00  
+2026-12-01 21:18:57 INFO  (GhidraScript) CommitSignatures.java> CommitSignatures pass 1: 444 committed, 1 failed  
+2026-12-01 21:18:59 WARN  (DecompileCallback) Decompiling 140212150: Unable to read bytes at ram:20ccccc00  
+2026-12-01 21:19:12 INFO  (GhidraScript) CommitSignatures.java> CommitSignatures pass 2: 444 committed, 1 failed  
+2026-12-01 21:19:12 INFO  (HeadlessAnalyzer) REPORT: Execute script: Decompile.java '/tmp/out/decomp-0.jsonl' '0' '6' '90'   
+2026-12-01 21:19:13 INFO  (HeadlessAnalyzer) SCRIPT: /home/runner/work/black-ops-2-decomp/black-ops-2-decomp/tools/ghidra/Decompile.java  
+2026-12-01 21:19:43 INFO  (GhidraScript) Decompile.java> shard 0: 1000 ok, 0 failed, 29s  
+2026-12-01 21:20:32 WARN  (DecompileCallback) Decompiling 140422080: Unable to read bytes at ram:20ccc0001  
+2026-12-01 21:20:32 WARN  (DecompileCallback) Decompiling 140422080, pcode error at 14000000c: Unable to resolve constructor at 14000000c  
+2026-12-01 21:20:32 WARN  (DecompileCallback) Decompiling 140422080, pcode error at 140000100: Unable to resolve constructor at 140000100  
+2026-12-01 21:20:32 WARN  (DecompileCallback) Decompiling 140425700: Unable to read bytes at ram:20ccc0001  
+2026-12-01 21:20:44 WARN  (DecompileCallback) Decompiling 140437d10: Unable to read bytes at ram:20ccc0001  
+2026-12-01 21:21:52 INFO  (GhidraScript) Decompile.java> shard 0: 1998 ok, 2 failed, 158s  
+2026-12-01 21:22:05 INFO  (GhidraScript) Decompile.java> shard 0: 2998 ok, 2 failed, 172s  
+2026-12-01 21:22:07 INFO  (GhidraScript) Decompile.java> shard 0 done: 3081 ok, 2 failed  
+2026-12-01 21:22:07 INFO  (HeadlessAnalyzer) REPORT: Discarding changes to the following read-only file: /t6mp_msstore.exe  
