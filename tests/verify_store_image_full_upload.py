@@ -19,7 +19,7 @@ def main():
     folder=pathlib.Path(sys.argv[1])
     with tempfile.TemporaryDirectory() as tmp:
         so=pathlib.Path(tmp)/'probe.so'
-        subprocess.run(['g++','-std=c++17','-O2','-Wall','-Wextra','-Werror','-shared','-fPIC','-DT6_STORE','-I'+str(ROOT/'tests/store_image_upload_shim'),str(ROOT/'src/gfx_d3d/r_image_upload_native.cpp'),str(ROOT/'tests/store_image_full_upload_probe.cpp'),'-o',str(so)],check=True)
+        subprocess.run(['g++','-std=c++17','-O2','-ffp-contract=off','-Wall','-Wextra','-Werror','-shared','-fPIC','-DT6_STORE','-I'+str(ROOT/'tests/store_image_upload_shim'),str(ROOT/'src/gfx_d3d/r_image_upload_native.cpp'),str(ROOT/'tests/store_image_full_upload_probe.cpp'),'-o',str(so)],check=True)
         lib=C.CDLL(str(so));lib.UploadMock.argtypes=[C.c_uint];lib.UploadMock.restype=C.c_void_p;lib.CaptureSize.restype=C.c_uint;lib.CaptureFull.argtypes=[C.c_void_p]+[C.c_uint]*9+[C.c_void_p];lib.CaptureFull.restype=None
         for mode,(digest,a,lock,iat,ctx,copy) in SPECS.items():
             code=bytearray(read_pe(folder/('t6'+mode+'.exe'),digest,a,0x504))

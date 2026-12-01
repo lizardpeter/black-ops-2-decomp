@@ -22,7 +22,7 @@ def main():
     folder=pathlib.Path(sys.argv[1]);u=C.c_uint;p=C.c_void_p
     with tempfile.TemporaryDirectory() as tmp:
         so=pathlib.Path(tmp)/'probe.so'
-        subprocess.run(['g++','-std=c++17','-O2','-Wall','-Wextra','-Werror','-shared','-fPIC','-DT6_STORE','-I'+str(ROOT/'tests/store_render_release_shim'),'-I'+str(ROOT/'include'),str(ROOT/'src/gfx_d3d/r_image_release.cpp'),str(ROOT/'tests/store_render_release_probe.cpp'),'-o',str(so)],check=True)
+        subprocess.run(['g++','-std=c++17','-O2','-ffp-contract=off','-Wall','-Wextra','-Werror','-shared','-fPIC','-DT6_STORE','-I'+str(ROOT/'tests/store_render_release_shim'),'-I'+str(ROOT/'include'),str(ROOT/'src/gfx_d3d/r_image_release.cpp'),str(ROOT/'tests/store_render_release_probe.cpp'),'-o',str(so)],check=True)
         lib=C.CDLL(str(so));lib.ParseMock.restype=p;lib.CaptureSize.restype=u;lib.Run.argtypes=[p,p]+[u]*6+[p];lib.Run.restype=None
         ref=None
         for mode,(digest,a,b,total,loaded,dvar,parse,targets,x,y,z,state) in SPECS.items():

@@ -84,7 +84,7 @@ def main():
     folder=pathlib.Path(sys.argv[1])
     with tempfile.TemporaryDirectory() as tmp:
         so=pathlib.Path(tmp)/'probe.so'
-        subprocess.run(['g++','-std=c++17','-O2','-Wall','-Wextra','-Werror','-shared','-fPIC','-DT6_STORE','-I'+str(ROOT/'include'),str(ROOT/'src/gfx_d3d/r_image_load_obj.cpp'),str(ROOT/'tests/store_image_builtin_probe.cpp'),'-o',str(so)],check=True)
+        subprocess.run(['g++','-std=c++17','-O2','-ffp-contract=off','-Wall','-Wextra','-Werror','-shared','-fPIC','-DT6_STORE','-I'+str(ROOT/'include'),str(ROOT/'src/gfx_d3d/r_image_load_obj.cpp'),str(ROOT/'tests/store_image_builtin_probe.cpp'),'-o',str(so)],check=True)
         lib=C.CDLL(str(so)); lib.CaptureNative.argtypes=[C.c_uint,C.c_uint,C.c_void_p]; lib.CaptureNative.restype=None
         lib.CaptureOriginal.argtypes=[C.c_void_p,C.c_uint,C.c_uint,C.c_void_p]; lib.CaptureOriginal.restype=None
         ref=None

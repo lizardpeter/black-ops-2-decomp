@@ -14,7 +14,7 @@ def main():
     folder=pathlib.Path(sys.argv[1]);p=C.c_void_p;u=C.c_uint
     with tempfile.TemporaryDirectory() as tmp:
         so=pathlib.Path(tmp)/'probe.so'
-        subprocess.run(['g++','-std=c++17','-O2','-Wall','-Wextra','-Werror','-shared','-fPIC','-DT6_STORE','-I'+str(ROOT/'tests/store_buffer_shim'),'-I'+str(ROOT/'include'),str(ROOT/'src/gfx_d3d/r_buffer_store.cpp'),str(ROOT/'tests/store_buffer_probe.cpp'),'-o',str(so)],check=True)
+        subprocess.run(['g++','-std=c++17','-O2','-ffp-contract=off','-Wall','-Wextra','-Werror','-shared','-fPIC','-DT6_STORE','-I'+str(ROOT/'tests/store_buffer_shim'),'-I'+str(ROOT/'include'),str(ROOT/'src/gfx_d3d/r_buffer_store.cpp'),str(ROOT/'tests/store_buffer_probe.cpp'),'-o',str(so)],check=True)
         lib=C.CDLL(str(so));lib.MockBuffer.argtypes=[u];lib.MockBuffer.restype=p;lib.BufferCaptureSize.restype=u;lib.RunBuffer.argtypes=[p,p]+[u]*7+[p];lib.RunBuffer.restype=None
         ref=None
         for mode,(a,mesh_rva,dvar,dev,retry,parse,pool,alloc,fatal,free) in RVAS.items():

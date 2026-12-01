@@ -27,7 +27,7 @@ def main():
     folder=pathlib.Path(sys.argv[1]);p=C.c_void_p;u=C.c_uint
     with tempfile.TemporaryDirectory() as tmp:
         so=pathlib.Path(tmp)/'probe.so'
-        subprocess.run(['g++','-std=c++17','-O2','-Wall','-Wextra','-Werror','-shared','-fPIC','-DT6_STORE','-I'+str(ROOT/'tests/store_render_target_create_shim'),'-I'+str(ROOT/'include'),str(ROOT/'src/gfx_d3d/r_extra_cam_targets.cpp'),str(ROOT/'tests/store_extra_cam_probe.cpp'),'-o',str(so)],check=True)
+        subprocess.run(['g++','-std=c++17','-O2','-ffp-contract=off','-Wall','-Wextra','-Werror','-shared','-fPIC','-DT6_STORE','-I'+str(ROOT/'tests/store_render_target_create_shim'),'-I'+str(ROOT/'include'),str(ROOT/'src/gfx_d3d/r_extra_cam_targets.cpp'),str(ROOT/'tests/store_extra_cam_probe.cpp'),'-o',str(so)],check=True)
         lib=C.CDLL(str(so));lib.MockExtra.argtypes=[u];lib.MockExtra.restype=p;lib.ExtraCaptureSize.restype=u;lib.RunExtra.argtypes=[p,p]+[u]*8+[p];lib.RunExtra.restype=None
         ref=None
         for mode,(a,b,c,table,state,fmt,device,retry,setup,release) in RVAS.items():

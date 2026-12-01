@@ -23,7 +23,7 @@ def main():
     folder=pathlib.Path(sys.argv[1])
     with tempfile.TemporaryDirectory() as tmp:
         so=pathlib.Path(tmp)/'probe.so'
-        subprocess.run(['g++','-std=c++17','-O2','-Wall','-Wextra','-Werror','-shared','-fPIC','-DT6_STORE','-I'+str(ROOT/'include'),str(ROOT/'src/gfx_d3d/r_image_descriptor.cpp'),str(ROOT/'tests/store_image_descriptor_probe.cpp'),'-o',str(so)],check=True)
+        subprocess.run(['g++','-std=c++17','-O2','-ffp-contract=off','-Wall','-Wextra','-Werror','-shared','-fPIC','-DT6_STORE','-I'+str(ROOT/'include'),str(ROOT/'src/gfx_d3d/r_image_descriptor.cpp'),str(ROOT/'tests/store_image_descriptor_probe.cpp'),'-o',str(so)],check=True)
         lib=C.CDLL(str(so));u=C.c_uint;p=C.c_void_p
         lib.DescriptorDevice.restype=p;lib.CaptureDescriptor.argtypes=[p]+[u]*7+[p];lib.CaptureDescriptor.restype=None
         for name,n in [('2D',7),('3D',5),('Cube',3)]:

@@ -91,7 +91,10 @@ These apply to every agent and every patch. Work that skips them is merged only 
 4. **CI runs every test.** A new test script is added to a workflow in the same patch (`check.yml`, or
    `store-replay.yml` for `tests/verify_store_*.py` scripts that replay all three Store exes). A record can't cite a
    test that CI doesn't run.
-5. **Small patches on the latest `main`.** One subsystem per patch, based on current `main`, with `STATUS.md`
+5. **Compile host builds of `src/` with `-ffp-contract=off`.** The Store code rounds after every multiply and add;
+   a compiler allowed to fuse them (GCC on an x86-64-v3 baseline, as on current CI runners) gives results one ulp
+   off. Every native replay script passes the flag.
+6. **Small patches on the latest `main`.** One subsystem per patch, based on current `main`, with `STATUS.md`
    regenerated (`python tools/status.py`).
 
 ## Building and testing

@@ -22,7 +22,7 @@ def main():
     folder=pathlib.Path(sys.argv[1]);u=C.c_uint;p=C.c_void_p
     with tempfile.TemporaryDirectory() as tmp:
         so=pathlib.Path(tmp)/'probe.so'
-        subprocess.run(['g++','-std=c++17','-O2','-Wall','-Wextra','-Werror','-shared','-fPIC','-DT6_STORE','-I'+str(ROOT/'tests/store_image_create_shim'),'-I'+str(ROOT/'include'),str(ROOT/'src/gfx_d3d/r_image_create.cpp'),str(ROOT/'src/gfx_d3d/r_image_descriptor.cpp'),str(ROOT/'tests/store_image_create_probe.cpp'),'-o',str(so)],check=True)
+        subprocess.run(['g++','-std=c++17','-O2','-ffp-contract=off','-Wall','-Wextra','-Werror','-shared','-fPIC','-DT6_STORE','-I'+str(ROOT/'tests/store_image_create_shim'),'-I'+str(ROOT/'include'),str(ROOT/'src/gfx_d3d/r_image_create.cpp'),str(ROOT/'src/gfx_d3d/r_image_descriptor.cpp'),str(ROOT/'tests/store_image_create_probe.cpp'),'-o',str(so)],check=True)
         lib=C.CDLL(str(so));lib.Mock.argtypes=[u];lib.Mock.restype=p;lib.CaptureSize.restype=u;lib.CaptureCreate.argtypes=[p,p]+[u]*13+[p];lib.CaptureCreate.restype=None
         ref=None
         for mode,(digest,a,s,ms,device,retry,dvar,atoi) in SPECS.items():
