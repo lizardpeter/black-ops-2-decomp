@@ -62,13 +62,52 @@ ported yet; the end-to-end totals above are what holds the translation to the ex
 
 ## Found while porting
 
-The compiler's `switch` ran `default:` whenever it came first in the source, whatever the value (Ghidra writes
-Load_Stream's `default:` first). The runtime block's memset then read from the file instead, which the map zone
-caught (block 1). Fixed here; MW2019's `compiler.py` has the same code (its generated loaders, `generate.py`, lower
-switches correctly).
+- **`switch` with `default:` first.** The compiler ran `default:` whenever it came first in the source, whatever
+  the value (Ghidra writes Load_Stream's `default:` first). The runtime block's memset then read from the file
+  instead, which the map zone caught (block 1). Fixed here and in MW2019 (its docs/assets/loader-translation.md,
+  "Fixed in the toolkit"; its generated loaders were never affected). `tests/assets/compiler_switch.py` (CI) checks
+  the switch shapes in both repos.
+- **Stack locals at their own offsets.** Ghidra names a stack local by its offset from the entry stack pointer
+  (`local_28` at -0x28) and the C can depend on it: every type loader builds the XAsset it passes to
+  DB_LinkXAssetEntry as `local_28[0] = type; local_20 = header; f(local_28, 0)`. The compiler kept `local_20` in a
+  Python variable, so the link saw a null header. The loading totals could not show it (the stand-in's return value
+  only replaced the header pointer); the views did, as all-zero assets. compiler.py now keeps every Ghidra stack
+  local in memory at its offset (`frame_layout`). MW2019 has the same code; its byte-for-byte check passes, so its
+  loaders do not rely on it (noted there).
+- **The asset pool holds a copy of each header.** A header is loaded into the temp block (block 0), which the next
+  asset reuses, so DB_LinkXAssetEntry's stand-in copies it into a pool, of the size the type's size handler returns
+  (each is `mov eax, imm32; ret`, read from the image).
+
+## Named views
+
+`tools/assets/view.py <exe> <zone.ff> [--type weapon] [--name ar_standard_mp]` prints each asset as JSON with the
+server PDB's field names, at the x64 offsets predicted for them (`tools/assets/layout.py`, from
+`analysis/CoDMPServer_PC/pdb/types.h` and `pdb/layout_x64/`). For example `common_patch_mp`'s `pdw57_mp` reads clip
+size 50, fire time 80 ms and damage 35/33/33/22/22/18 by range, with its view model as
+`{"asset": "xmodel", "name": ",t6_wpn_smg_pdw57_view"}`.
+
+- **Counts come from the loaders.** While loading, every 8-byte store into zone memory is remembered by value; when
+  a Load_Stream allocates at a position, the field that was just given that position is the pointer it belongs to,
+  and the size is recorded for that field (`ZoneLoad.field_sizes`; a header's fields move with it into the pool).
+  A view divides that size by the element size. A pointer the loaders did not load (an alias into earlier data)
+  falls back to the allocation that holds it, and checks nothing.
+- **Layouts are checked by it.** A loaded size that is not a whole number of predicted elements means the Store's
+  element differs from the prediction. `tests/assets/test_loaders.py` reads every asset of its four zones this way
+  and fails on any such field not listed in `layout.STORE_DIFFERS`. Eight are listed: six fields whose Store elements
+  differ in size, all in maps (`cbrush_t` 112 for a predicted 104, twice, `GfxSurface` 96 for 88, `pathnode_t` 176 for 168,
+  `PhysConstraint` 200 for 192, `DynEntityClient` 24 for 20; the sizes are the measured allocations' divisors, to be
+  confirmed from the loaders), and two unions whose member depends on another field (an effect element's visuals by
+  its type, a path-tree node). Weapons, attachments, camos, models, materials, techsets, images, animations and the
+  other types check clean on all thirteen zones tried.
+- Asset pointers become `{"asset", "name"}` (`"missing": true` for one the zone only names); arrays over 64 KB
+  (vertices, indices, lightmaps) are described as `{"at", "count", "type"}` and read with `View.elements`.
+- Unions are read as their first member; the ones whose member depends on another field are among STORE_DIFFERS.
+- Not yet laid out: PhysConstraints, SndBank and EmblemSet, whose Store header sizes differ from the prediction
+  (`layout.STORE_SIZES`).
 
 ## Status
 
 - Pipeline inputs, the compiler, the driver and the end-to-end check: done.
-- Named per-type output for the importer: next (docs/assets.md).
+- Named views with loader-measured counts: done, checked on four zones in CI.
+- Store layouts for the `STORE_DIFFERS` structs and the three unlaid-out headers, from their loaders: next.
 - Generated Python source (MW2019's `generate.py`) and the byte-for-byte emulator check: not ported.

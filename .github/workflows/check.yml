@@ -266,6 +266,8 @@ jobs:
         run: python tests/demonware/test_local_service.py originals/t6mp_msstore.exe
       - name: Asset readers (tests/assets)
         run: python tests/assets/test_readers.py
+      - name: Loader compiler runs switch as C does (tests/assets/compiler_switch.py)
+        run: python tests/assets/compiler_switch.py
       - name: Translated zone loaders on real Store zones (tests/assets)
         run: |
           test -f originals/t6mp_msstore.exe || python tools/fetch_originals.py t6mp_msstore originals --only exe

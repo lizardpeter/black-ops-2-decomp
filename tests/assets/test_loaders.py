@@ -11,6 +11,9 @@ own loaders, decompiled and run as Python, must:
   - load as many assets as the asset list holds, of the same types in the same order.
 A loader that misreads one field puts every later read out of step, so these totals catch any mistranslation of a
 loader the zone uses. The zones together use 30 of the 60 asset types (weapons, models, animations, materials, a whole map).
+
+Then every asset is read through the named views (tools/assets/view.py). Each pointer field the loaders loaded must
+hold a whole number of the predicted x64 element, except the fields in layout.STORE_DIFFERS; a new one fails.
 """
 import hashlib
 import sys
@@ -23,6 +26,8 @@ sys.path.insert(0, str(ROOT / 'tools' / 'assets'))
 sys.path.insert(0, str(ROOT / 'tools' / 'assets' / 'loaders'))
 import fastfile  # noqa: E402
 import load  # noqa: E402
+import view  # noqa: E402
+from layout import STORE_DIFFERS, Layouts  # noqa: E402
 from zone import ASSET_TYPES, read_asset_list  # noqa: E402
 
 R2 = 'https://r2.houseofkublai.com/'
@@ -50,6 +55,7 @@ def main():
     exe, dest = sys.argv[1], Path(sys.argv[2])
     dest.mkdir(parents=True, exist_ok=True)
     backing = load.image(exe)
+    layouts = Layouts()
     failed = 0
     for key, sha in ZONES.items():
         path = fetch(key, sha, dest)
@@ -67,6 +73,13 @@ def main():
                 problems.append(f'block {i}: used {u} of {size}')
         if got != expected:
             problems.append(f'assets differ from the list ({len(got)} loaded, {len(expected)} listed)')
+        v = view.View(z, layouts)
+        for kind, name, h, st in v.assets():
+            if st is not None:
+                v.asset(kind, h)
+        for (s, f), (size, es) in sorted(v.mismatches.items()):
+            if (s, f) not in STORE_DIFFERS:
+                problems.append(f'{s}.{f}: {size} bytes loaded, not a whole number of {es}-byte elements')
         kinds = len(set(got))
         print(f'{"FAIL" if problems else "ok  "} {path.name}: {len(got)} assets of {kinds} types, '
               f'{len(data):,} bytes' + ('; ' + '; '.join(problems) if problems else ''))

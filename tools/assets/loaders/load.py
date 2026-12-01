@@ -28,6 +28,23 @@ class Untranslated(RuntimeError):
     pass
 
 
+class WatchedMem(Mem):
+    """Memory that remembers where each 8-byte value was last stored. The loaders store a pointer field's new value
+    (the stream position) just before they load what it points at, so the store tells which field an allocation
+    belongs to (ZoneLoad.field_sizes)."""
+
+    def __init__(self, backing=None):
+        super().__init__(backing)
+        self.last_store = {}
+
+    def write(self, a, b):
+        # only stores into zone data (the blocks and the pools), not into the exe's globals (the loaders' varX
+        # pointers and the stream position hold the same value) or the C stack
+        if len(b) == 8 and S.POOL <= a < S.STACK_TOP:
+            self.last_store[int.from_bytes(b, 'little')] = a
+        super().write(a, b)
+
+
 def image(path):
     """The exe mapped at its base, for Mem's backing: page address -> bytes."""
     import pefile
@@ -55,18 +72,26 @@ class ZoneLoad:
         if _SOURCE is None:
             _SOURCE = (pseudocode(), recorded_types())
         src, rec = _SOURCE
-        self.mem = Mem(backing)
+        self.mem = WatchedMem(backing)
+        # pointer field address -> bytes the loaders loaded for it (zero for an empty array); how many elements a
+        # pointer has (tools/assets/view.py). Fields inside a header are moved to its pool copy when it is linked.
+        self.field_sizes = {}
         self.data = data
         self.pos = fastfile.XFILE_SIZE          # the XFile header is read by DB_LoadXFile before the blocks exist
         xfile = fastfile.parse_xfile(data)
         self.block_sizes = xfile['blockSize']
         self.assets = []
         self.linked = []      # (type, header) as each loader added it
-        self.entries = S.POOL + 0x100000
+        self.entries = S.POOL + 0x100000   # the asset pools (stand-ins); grows without bound
         self.script_strings, self._sl_ids = [None], {}
+        self.missing_headers = []
         self.missing = []     # (type, name) of each asset a loader asked for by name that this load did not link
-        hooks = {S.FIND_HEADER: self._find, S.SL_GET_STRING: self._sl, S.LINK_ASSET: self._link, S.READ: self._read, S.READ_STRING: self._read_string, 'qsort': self._qsort,
+        hooks = {S.STRINGTABLE_COMPARE: self._stringtable_compare, S.FIND_HEADER: self._find, S.SL_GET_STRING: self._sl, S.LINK_ASSET: self._link, S.READ: self._read, S.READ_STRING: self._read_string, 'qsort': self._qsort,
                  S.THREAD_ID: lambda M, a: 1}
+        # every Load_Stream that allocates (atStreamStart set, a size): what the loaders put where, so a view can
+        # tell how many elements a pointer points at (tools/assets/view.py). block 7 never allocates.
+        self.allocations = {}         # address -> (size, block)
+        hooks[S.LOAD_STREAM] = self._load_stream
         for a, (_, v) in S.RETURNS.items():
             hooks[a] = lambda M, args, v=v: v
         for n in S.NO_OPS:
@@ -94,9 +119,21 @@ class ZoneLoad:
         self.pos += size
         return 0
 
+    def _load_stream(self, M, args):
+        start, ptr, size = args[0] & 0xFF, args[1], args[2] & 0xFFFFFFFF
+        if start and size < 0x80000000:
+            if size:
+                self.allocations[ptr] = (size, self._r(S.STREAM_POS_INDEX, '<I')[0])
+            field = self.mem.last_store.get(ptr)
+            if field is not None:
+                self.field_sizes[field] = size
+        return M.func(S.LOAD_STREAM).run(args)
+
     def _read_string(self, M, args):
         dst = self._r(args[0], '<Q')[0]
         end = self.data.index(b'\0', self.pos) + 1
+        self.allocations[dst] = (end - self.pos, self._r(S.STREAM_POS_INDEX, '<I')[0])
+        self.field_sizes[args[0]] = end - self.pos
         self.mem.write(dst, self.data[self.pos:end])
         self._w(S.STREAM_POS, '<Q', self._r(S.STREAM_POS, '<Q')[0] + end - self.pos)
         self.pos = end
@@ -126,19 +163,48 @@ class ZoneLoad:
         for lt, header in reversed(self.linked):
             if lt == t and header and self._cstr(self._r(header, '<Q')[0]) == name:
                 return header
-        h = self.entries
-        self.entries += 0x400
+        h = self.pool_alloc(0x400)
         self._w(h, '<Q', args[1])
         self.missing.append((t, name))
+        self.missing_headers.append(h)
         return h
 
     def _link(self, M, args):
         t, header = self._r(args[0], '<I4xQ')
-        e = self.entries
-        self.entries += 0x18
-        self._w(e, '<I4xQ', t, header)
-        self.linked.append((t, header))
+        size = self.header_size(t)
+        copy = self.pool_alloc(size)
+        self.mem.write(copy, self.mem.read(header, size))
+        # the header's fields move with it; the temp block it came from is reused by the next asset, so the old
+        # addresses must not keep them
+        for f in [f for f in self.field_sizes if header <= f < header + size]:
+            self.field_sizes[copy + f - header] = self.field_sizes.pop(f)
+        e = self.pool_alloc(0x18)
+        self._w(e, '<I4xQ', t, copy)
+        self.linked.append((t, copy))
         return e
+
+    def header_size(self, t):
+        # each handler is `mov eax, <size>; ret` (B8 imm32 C3); Ghidra made functions of only some of them
+        code = self.mem.read(self._r(S.SIZE_HANDLERS + 8 * t, '<Q')[0], 6)
+        if code[0] != 0xB8 or code[5] != 0xC3:
+            raise RuntimeError(f'size handler of type {t} is not mov eax, imm32; ret: {code.hex()}')
+        return int.from_bytes(code[1:5], 'little')
+
+    def pool_alloc(self, n):
+        a = self.entries
+        self.entries += (n + 15) & ~15
+        return a
+
+    def _stringtable_compare(self, M, args):
+        a, b = self._r(args[0], '<h')[0], self._r(args[1], '<h')[0]
+        table = self._r(S.STRINGTABLE_SORTING, '<Q')[0]
+        cells = self._r(table + 0x10, '<Q')[0]
+        ha, hb = self._r(cells + 16 * a + 8, '<i')[0], self._r(cells + 16 * b + 8, '<i')[0]
+        if ha != hb:
+            return -1 if ha < hb else 1
+        cols = self._r(table + 8, '<i')[0]
+        rem = lambda x: x - cols * int(x / cols)      # idiv: the remainder takes the dividend's sign
+        return (rem(a) - rem(b)) & 0xFFFFFFFF
 
     def _qsort(self, M, args):
         import functools

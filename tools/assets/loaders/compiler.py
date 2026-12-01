@@ -3,6 +3,7 @@
 `Machine` holds the memory, the hooks (Python stand-ins by address) and the compiled functions; a function is parsed
 and compiled the first time it is called.
 """
+import re
 import struct
 from pycparser import c_ast
 from c_model import (Func, ctype, sizeof, wrap, ptr, GLOBAL_RE, gaddr, I8, I32, I64, U8, U64, VOID, labels_in)
@@ -174,6 +175,33 @@ class Machine:
         return a
 
 
+STACK_NAME = re.compile(r'^(?:local|[a-z]+Stack)_(res)?([0-9a-f]+)$')
+
+
+def frame_layout(in_memory):
+    """Frame offsets (below the frame base, the stack pointer at entry) for the locals that live in memory.
+
+    Ghidra names a stack local by its offset from the stack pointer at entry: local_28 is at -0x28, uStack_440 at
+    -0x440, local_res8 at +8 (the caller's home space). The C often depends on where they are: a function passes
+    &local_28 for a struct whose second field Ghidra split into local_20, which the C then sets by name (BO2's type
+    loaders build an XAsset that way for DB_LinkXAssetEntry). So every such local lives in memory at its real
+    offset; any other local in memory goes below them.
+    """
+    mems, low = {}, 0
+    for name, t in in_memory:
+        m = STACK_NAME.match(name)
+        if m:
+            o = int(m.group(2), 16)
+            mems[name] = (-o if m.group(1) else o, t)
+            low = max(low, o)
+    off = (low + 15) & ~15
+    for name, t in in_memory:
+        if name not in mems:
+            off += (sizeof(t) + 15) & ~15
+            mems[name] = (off, t)
+    return mems, off + 0x40
+
+
 class Compiled:
     def __init__(self, M, f: Func):
         self.M, self.f = M, f
@@ -188,14 +216,15 @@ class Compiled:
                 scan(ch)
         scan(f.fd.body)
         # every local and parameter: a Python slot, or (address taken / array) a frame offset
-        self.slots, self.mems, off = {}, {}, 0
+        self.slots, self.mems = {}, {}
+        # Ghidra's stack locals live in memory at their offsets, since the C may reach one through another's address
+        def mem(name, t):
+            return name in addr_taken or t[0] == 'a' or STACK_NAME.match(name) is not None
+        in_memory = [(name, t) for name, t in f.params + list(f.locals.items()) if mem(name, t)]
         for name, t in f.params + list(f.locals.items()):
-            if name in addr_taken or t[0] == 'a':
-                off += (sizeof(t) + 15) & ~15
-                self.mems[name] = (off, t)
-            else:
+            if not mem(name, t):
                 self.slots[name] = (len(self.slots), t)
-        self.frame_size = off + 0x40
+        self.mems, self.frame_size = frame_layout(in_memory)
         self.nslots = len(self.slots)
         self.pwrap = [wrapper_for(t) for _, t in f.params]
         self.rwrap = wrapper_for(self.ret) if self.ret[0] in ('i', 'p') else (lambda v: v)
