@@ -28,7 +28,8 @@ Rules:
   inflated and every XFile size matching.
 - **Zone header and asset list**: `tools/assets/zone.py` reads the XAssetList, script strings and asset entries of all
   229 zones. **The Store zones use the x64 layout** (8-byte pointers, larger headers: the table below), so the
-  importer's generated readers, which are x86 (the Steam and server zones), cannot read them as they are.
+  importer's generated readers, which are x86 (the Steam and server zones), cannot read them as they are; the Store's
+  own loaders, translated, can (docs/assets/loader-translation.md).
 - **Rendering at runtime** ([rendering](assets/rendering.md)): what the renderer feeds the original shaders (constant
   buffers, code constants, code textures), how material state bits and sampler states become D3D11 state, the vertex
   formats, depth ranges, reflection probes and static-model instancing, from the reconstructed renderer.
@@ -106,8 +107,11 @@ Types with no Store loader can't occur in a Store zone.
 
 ## Missing, in priority order
 
-1. **x64 readers for the Store zones.** Per type, the header and everything it points to, from the Store loader above
-   (the server's x86 `Load_*` functions name the fields). Weapons, characters and maps first.
+1. **x64 readers for the Store zones: the loading itself is done** (`tools/assets/loaders/load.py`,
+   docs/assets/loader-translation.md). The Store exe's own loaders, decompiled and run as Python, load real zones end
+   to end; `tests/assets/test_loaders.py` checks four zones covering 30 types, including a whole map. What remains is
+   the output side: a layout per type that names the loaded fields (from the server's x86 `Load_*` functions and
+   `pdb/layout_x64/`), so the importer gets named structures rather than memory. Weapons, characters and maps first.
 2. **Weapons and movement:** what the weapon variant, attachment and camo fields mean, from the code that uses them
    (damage and range, fire timing, ADS, recoil, sway, movement scales, how attachments and camos combine), and the
    player movement constants.
