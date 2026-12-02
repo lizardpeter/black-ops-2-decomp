@@ -106,7 +106,9 @@ enum eAttachment
 // The weapon structures differ between the x86 builds and the Store's x64 build only by pointer size: the offsets
 // are the server PDB's (x86) and the x64 layout predicted from it (analysis/CoDMPServer_PC/pdb/layout_x64), which the
 // Store's own getters read at the same places (docs/assets/weapons.md, "On the Store"). T6_OFF picks one.
-#if defined(_WIN64)
+// By pointer size, not by target OS: the native replay tests (tests/replay) compile the Store's layouts for a 64-bit
+// Linux host.
+#if defined(_WIN64) || (defined(__SIZEOF_POINTER__) && __SIZEOF_POINTER__ == 8)
 #define T6_OFF(x86, x64) (x64)
 #else
 #define T6_OFF(x86, x64) (x86)
