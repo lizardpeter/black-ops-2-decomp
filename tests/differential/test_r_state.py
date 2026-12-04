@@ -1413,8 +1413,8 @@ def _tess_material_time_fake(mu):
     return struct.unpack("<I", bytes(mu.mem_read(TESS_MTIME_CTL, 4)))[0]
 
 
-def tess_variant(base, key_bits=0, ent2=1, entity=None, preset42=None, pass_args=None, ent1=None, key2_bits=0,
-                 material_time_changed=False):
+def tess_variant(base, key_bits=0, ent2=None, entity=None, preset42=None, pass_args=None, ent1=None, key2_bits=0,
+                 material_time_changed=False, pass_flags=0, post=None):
     """Extra state for the XModel tessellation lists on top of base(): key_bits ORed into both draw surfaces (sort
     key bits 52-55 select the lighting constant, bits 18-24 a primary light), the second surface's entity index,
     entity record 1 (flags, materialTime, value, textureOverride) at backEndData +0x4A6DA8 + 16*index, consts[42]
@@ -1424,7 +1424,8 @@ def tess_variant(base, key_bits=0, ent2=1, entity=None, preset42=None, pass_args
         base(w)
         ds = struct.unpack("<QQ", bytes(w.m.mu.mem_read(DRAWSURF_LIST_OBJ, 16)))
         w.write(DRAWSURF_LIST_OBJ, struct.pack("<QQ", ds[0] | key_bits, ds[1] | key_bits | key2_bits))
-        w.write(BACKEND_BSS_OBJ + 0x200 + 0x1A, struct.pack("<H", ent2))
+        if ent2 is not None:
+            w.write(BACKEND_BSS_OBJ + 0x200 + 0x1A, struct.pack("<H", ent2))
         if ent1 is not None:
             w.write(BACKEND_BSS_OBJ + 0x100 + 0x1A, struct.pack("<H", ent1))
         w.write(TESS_MTIME_CTL, struct.pack("<I", 1 if material_time_changed else 0))
@@ -1435,11 +1436,13 @@ def tess_variant(base, key_bits=0, ent2=1, entity=None, preset42=None, pass_args
         if pass_args is not None:
             counts, types = pass_args
             w.write(TESS_PASS_OBJ, b"\0" * 0x28)
-            w.write(TESS_PASS_OBJ + 0x18, bytes(counts))
+            w.write(TESS_PASS_OBJ + 0x18, bytes(counts) + bytes([pass_flags]))
             w.write(TESS_PASS_OBJ + 0x20, struct.pack("<Q", TESS_PASS_ARGS_OBJ))
             for i, t in enumerate(types):
                 w.write(TESS_PASS_ARGS_OBJ + 0x10 * i, struct.pack("<HHHHI4x", t, 4 * i, 1, 0, i))
             w.write(CMD_STATE_OBJ + 0x11D8, struct.pack("<Q", TESS_PASS_OBJ))
+        if post is not None:
+            post(w)
     return run
 
 
@@ -1458,6 +1461,30 @@ TESS_EXTRA_INPUTS = ([{"pass_args": shape} for shape in TESS_PASS_SHAPES]
                      + [{"material_time_changed": True, "pass_args": shape} for shape in TESS_PASS_SHAPES])
 # the same argument loops behind the other technique and camera-view paths: (base technique, camera view, shape)
 TESS_BASE_PASS = [(bt, cv, shape) for bt, cv in ((1, 1), (1, 0), (4, 0)) for shape in TESS_PASS_SHAPES[:2] + TESS_PASS_SHAPES[4:]]
+
+
+def mesh_extras(probe_entry=None, smodel_light=None, sampler_state=None, third=None, mesh1_type=None):
+    """Mark-mesh and brush-model details: probe_entry fills g_worldDraw->lightmaps (+0x20, GfxLightmapArray, 0x10
+    each) 0-3 with secondary images probe_entry + i; smodel_light sets static model 0's lighting handle (+0x48); sampler_state presets the state's
+    reflection sampler bytes (+0xD sampler, +0x44 forced state); third adds a third draw surface key."""
+    def run(w):
+        if probe_entry is not None:
+            w.write(WORLD_DRAW_PTR_VA, struct.pack("<Q", WORLD_DRAW_OBJ))
+            w.write(WORLD_DRAW_OBJ + 0x20, struct.pack("<Q", WORLD_DRAW_OBJ + 0x200))
+            for i in range(4):  # GfxLightmapArray[i]: primary, secondary
+                w.write(WORLD_DRAW_OBJ + 0x200 + 0x10 * i, struct.pack("<QQ", 0, probe_entry + i))
+        if smodel_light is not None:
+            w.write(SMODEL_INSTS_OBJ + 0x48, struct.pack("<H", smodel_light))
+        if sampler_state is not None:
+            w.write(CMD_STATE_OBJ + 0xD, bytes([sampler_state[0]]))
+            w.write(CMD_STATE_OBJ + 0x44, struct.pack("<I", sampler_state[1]))
+            w.write(CMD_STATE_OBJ + 0xB8, struct.pack("<Q", sampler_state[2]))
+        if mesh1_type is not None:  # FxMarkMeshData[1] (backEndData +0x4B59C0 + 0x18): model type and surface +0x12
+            w.write(BACKEND_BSS_OBJ + 0x4B59C0 + 0x18 + 0x12, bytes([mesh1_type]))
+        if third is not None:
+            w.write(DRAWSURF_LIST_OBJ + 0x10, struct.pack("<Q", third))
+            w.write(DRAWSURF_INFO_OBJ + 0x08, struct.pack("<I", 3))
+    return run
 
 
 CASES += [
@@ -1763,20 +1790,63 @@ CASES += [
                "R_SetupPassPerObjectArgs": lambda mu: None, "R_DrawIndexedPrimitive": lambda mu: None},
      "inputs": [{"args": [LIST_ARGS_OBJ], "setup": tess_mesh_setup(1, False)}]},
     {"name": "R_TessMarkMeshList", "ret": "uint", "builds": STORE,
-     "fakes": {"R_SetPassPixelShaderStableArguments": lambda mu: None, "R_SetObjectPlacement": lambda mu: None,
+     "observe": {"R_SetVertexShaderConstantFromCode": "xq"},
+     "fakes": {"R_SetVertexShaderConstantFromCode": lambda mu: None, "R_UpdateMaterialTime": _tess_material_time_fake,
+               "R_SetPassPixelShaderStableArguments": lambda mu: None, "R_SetObjectPlacement": lambda mu: None,
                "R_UpdateVertexDecl": lambda mu: None, "R_ChangeDepthRange": lambda mu: None,
                "R_SetStreamSource": lambda mu: None, "R_SetupPassPerObjectArgs": lambda mu: None,
                "R_DrawIndexedPrimitive": lambda mu: None, "R_HW_ForceSamplerState": lambda mu: None,
                "R_SetReflectionProbe": lambda mu: None},
      "inputs": [{"args": [LIST_ARGS_OBJ], "setup": tess_mesh_setup(bt, False, mt)}
-                for bt in (1, 4) for mt in (0x00, 0x40, 0xC0)]},
+                for bt in (1, 4) for mt in (0x00, 0x40, 0xC0)]
+               + [{"args": [LIST_ARGS_OBJ], "setup": tess_variant(tess_mesh_setup(bt, False, mt), **kw)}
+                  for bt in (1, 4) for mt in (0x40, 0xC0)
+                  for kw in [{"pass_args": shape} for shape in TESS_PASS_SHAPES]
+                            + [{"pass_args": shape, "material_time_changed": True} for shape in TESS_PASS_SHAPES]
+                            + [{"pass_args": TESS_PASS_SHAPES[0], "pass_flags": 2}, {"key2_bits": 1 << 40},
+                               {"key2_bits": 1 << 62}, {"key2_bits": 1 << 31}]]
+               + [{"args": [LIST_ARGS_OBJ], "setup": tess_variant(tess_mesh_setup(bt, False, mt), **kw)}
+                  for bt in (1, 4) for mt in (0x00, 0x40)
+                  for kw in ({"pass_args": TESS_PASS_SHAPES[0], "pass_flags": 2, "post": mesh_extras(0xB0B0)},
+                             {"pass_args": TESS_PASS_SHAPES[0], "pass_flags": 2,
+                              "post": mesh_extras(0xB0B0, sampler_state=(0x62, 0x62, 0xB0B0))},
+                             {"pass_args": TESS_PASS_SHAPES[0], "pass_flags": 2,
+                              "post": mesh_extras(0xB0B0, sampler_state=(0x10, 0x62, 0xB0B0))},
+                             {"pass_args": TESS_PASS_SHAPES[0], "pass_flags": 2, "key_bits": 0x1F << 16},
+                             {"pass_args": TESS_PASS_SHAPES[0], "post": mesh_extras(smodel_light=0)},
+                             {"pass_args": TESS_PASS_SHAPES[0], "post": mesh_extras(smodel_light=0, third=0x0100000002000001)},
+                             {"pass_args": TESS_PASS_SHAPES[0], "material_time_changed": True,
+                              "post": mesh_extras(smodel_light=0, third=0x0100000002000000)},
+                             {"pass_args": TESS_PASS_SHAPES[0], "key2_bits": 1 << 40,
+                              "post": mesh_extras(smodel_light=0, third=0x0100000002000001)},
+                             {"pass_args": TESS_PASS_SHAPES[0], "key2_bits": 1 << 20, "post": mesh_extras(smodel_light=0)},
+                             {"pass_args": TESS_PASS_SHAPES[0], "post": mesh_extras(mesh1_type=0x00 if mt else 0x40)})]},
     {"name": "R_TessBModel", "ret": "uint", "builds": STORE,
-     "fakes": {"R_SetPassPixelShaderStableArguments": lambda mu: None, "R_ChangeDepthRange": lambda mu: None,
+     "observe": {"R_SetVertexShaderConstantFromCode": "xq"},
+     "fakes": {"R_SetVertexShaderConstantFromCode": lambda mu: None, "R_UpdateMaterialTime": _tess_material_time_fake,
+               "R_SetPassPixelShaderStableArguments": lambda mu: None, "R_ChangeDepthRange": lambda mu: None,
                "R_SetupPassPerObjectArgs": lambda mu: None, "R_HW_ForceSamplerState": lambda mu: None,
                "R_SetReflectionProbe": lambda mu: None, "R_DrawIndexedPrimitive": lambda mu: None,
                "R_SetBModelPlacement": lambda mu: None, "R_UpdateVertexDecl": lambda mu: None,
                "R_SetStreamsForBspSurface": lambda mu: None},
-     "inputs": [{"args": [LIST_ARGS_OBJ], "setup": tess_bmodel_setup(bt)} for bt in (1, 4)]},
+     "inputs": [{"args": [LIST_ARGS_OBJ], "setup": tess_bmodel_setup(bt)} for bt in (1, 4)]
+               + [{"args": [LIST_ARGS_OBJ], "setup": tess_variant(tess_bmodel_setup(bt), **kw)}
+                  for bt in (1, 4)
+                  for kw in [{"pass_args": shape} for shape in TESS_PASS_SHAPES]
+                            + [{"pass_args": shape, "material_time_changed": True} for shape in TESS_PASS_SHAPES]
+                            + [{"pass_args": TESS_PASS_SHAPES[0], "pass_flags": 2, "post": mesh_extras(0xB0B0)},
+                               {"pass_args": TESS_PASS_SHAPES[0], "pass_flags": 2,
+                                "post": mesh_extras(0xB0B0, sampler_state=(0x62, 0x62, 0xB0B1))},
+                               {"pass_args": TESS_PASS_SHAPES[0], "pass_flags": 2,
+                                "post": mesh_extras(0xB0B0, sampler_state=(0x10, 0x62, 0xB0B1))},
+                               {"pass_args": TESS_PASS_SHAPES[0], "pass_flags": 2, "key_bits": 0x1E << 16},
+                               {"key2_bits": 1 << 20}, {"key2_bits": 1 << 40}, {"key2_bits": 1 << 62}, {"key2_bits": 1 << 31},
+                               {"pass_args": TESS_PASS_SHAPES[0], "key2_bits": 1 << 20},
+                               {"pass_args": TESS_PASS_SHAPES[0], "key2_bits": 1 << 40},
+                               # BModelSurface +0x10: the shader constant set, absent or with an empty mask (+0x77)
+                               {"pass_args": TESS_PASS_SHAPES[0],
+                                "post": lambda w: w.write(BACKEND_BSS_OBJ + 0x110, struct.pack("<Q", 0))},
+                               {"pass_args": TESS_PASS_SHAPES[0], "post": lambda w: w.write(SCS_SRC_OBJ + 0x77, b"\0")}]]},
 ]
 
 # ---- Store gfx_d3d: Batch 6 (shader constant set mapping, UI3D/QRCode constants, tess surface, 2D/3D render cmds, R_DrawSurfs*) ----
@@ -1794,8 +1864,9 @@ QRCODE_BACKEND_OBJ = BUF_BASE + 0xED80
 EXEC_STATE_OBJ = BUF_BASE + 0xEE80
 CMD_BUF_DATA_OBJ = BUF_BASE + 0xEEA0
 DISSOLVE_DVAR_OBJ = BUF_BASE + 0xEF60
-CB0_BUF_OBJ = BUF_BASE + 0xD000
-CB3_BUF_OBJ = BUF_BASE + 0xDA00
+# prim.constants buffers: clear of DRAWSURF_INFO_OBJ (BUF_BASE +0xD400), which the constant copies used to overwrite
+CB0_BUF_OBJ = BUF_BASE + 0x38000
+CB3_BUF_OBJ = BUF_BASE + 0x38A00
 
 
 def scriptable_const_setup(built=False, pre_mapped=False, name_str="scriptVector0"):
@@ -1921,6 +1992,53 @@ def draw_surfs_batch6_setup(base_tech=4, surf_type=0, has_tech=True, has_scs=Fal
         w.write(WORLD_PTR_VA, struct.pack("<Q", WORLD_OBJ))
         w.write(WORLD_OBJ + 0x4D8, struct.pack("<Q", BSP_SURFACES_OBJ))
         w.write(SORTED_MATERIALS_VA + 8 * 1, struct.pack("<Q", MAT_OBJ))
+    return run
+
+
+DRAW_VIEWPORT_CTL = OBJECTS + 0xD500  # test control: the viewport the R_GetViewport fake returns
+
+
+def _draw_get_viewport_fake(mu):
+    """R_GetViewport(source, &viewport): the viewport from the control block (the real one reads the source)."""
+    mu.mem_write(mu.reg_read(X.UC_X86_REG_RDX), bytes(mu.mem_read(DRAW_VIEWPORT_CTL, 16)))
+
+
+DRAW_DEPTH_HACK_CTL = OBJECTS + 0xD510  # test control: the depth hack a faked draw call leaves in the source
+
+
+def _draw_leaves_depth_hack_fake(mu):
+    """A faked per-surface draw that, like the real ones can, leaves the source's depth hack (+0x1AE8) set."""
+    hack = bytes(mu.mem_read(DRAW_DEPTH_HACK_CTL, 4))
+    if hack != bytes(4):
+        mu.mem_write(SOURCE_STATE_OBJ + 0x1AE8, hack)
+
+
+def draw_surfs_extras(base, viewport=(0, 0, 1280, 720), state_viewport=None, sampler15=None, camera_view=None,
+                      keys=None, count=None, pass_args=None, technique=True, depth_hack_after=0):
+    """Extra state for the R_DrawSurfs* cases on top of base(): the viewport R_GetViewport returns, the state's
+    current viewport (+0x53E0), the state's sampler 15 (+0x4C), the source's camera view (+0x1B0C), the draw
+    surface keys and count, a current pass (see tess_variant), and with technique the sorted material's technique
+    set (+0x60) holding TECH_OBJ for technique type 4 (what the faked R_GetTechType returns)."""
+    def run(w):
+        base(w)
+        if technique:
+            w.write(MAT_OBJ + 0x60, struct.pack("<Q", TECH_SET_OBJ))
+            w.write(TECH_SET_OBJ + 0x10 + 4 * 8, struct.pack("<Q", TECH_OBJ))
+        w.write(DRAW_VIEWPORT_CTL, struct.pack("<4i", *viewport))
+        w.write(DRAW_DEPTH_HACK_CTL, struct.pack("<I", depth_hack_after))
+        if state_viewport is not None:
+            w.write(CMD_STATE_OBJ + 0x53E0, struct.pack("<4i", *state_viewport))
+        if sampler15 is not None:
+            w.write(CMD_STATE_OBJ + 0x4C, struct.pack("<I", sampler15))
+        if camera_view is not None:
+            w.write(SOURCE_STATE_OBJ + 0x1B0C, struct.pack("<i", camera_view))
+        if keys is not None:
+            w.write(DRAWSURF_LIST_OBJ, struct.pack("<%dQ" % len(keys), *keys))
+            w.write(DRAWSURF_INFO_OBJ + 0x08, struct.pack("<I", len(keys)))
+        if count is not None:
+            w.write(DRAWSURF_INFO_OBJ + 0x08, struct.pack("<I", count))
+        if pass_args is not None:
+            tess_variant(lambda w_: None, pass_args=pass_args)(w)
     return run
 
 
@@ -2054,15 +2172,30 @@ CASES += [
      "inputs": [{"args": [CMD_CTX_OBJ, DRAWSURF_INFO_OBJ], "setup": draw_surfs_batch6_setup(4, 0, True, False, vp, dh)}
                 for vp in (False, True) for dh in (0, 0x40000000)]},
     {"name": "R_DrawSurfsStaticModel", "ret": "void", "builds": STORE,
-     "fakes": {"Store_Set3DView": lambda mu: None, "R_GetViewport": lambda mu: None,
+     "fakes": {"Store_Set3DView": lambda mu: None, "R_GetViewport": _draw_get_viewport_fake,
                "R_UpdateViewport": lambda mu: None, "R_UpdateMaterialTime": lambda mu: 0,
                "R_ChangeDepthRange": lambda mu: None, "R_HW_ForceSamplerState": lambda mu: None,
                "R_GetTechType": lambda mu: 4, "R_SetShadowableLight": lambda mu: None,
                "R_SetupPass": lambda mu: None, "R_SetPassPixelShaderStableArguments": lambda mu: None,
-               "R_SetupPassPerObjectArgs": lambda mu: None, "R_DrawStaticModelsLit": lambda mu: None,
+               "R_SetupPassPerObjectArgs": lambda mu: None, "R_DrawStaticModelsLit": _draw_leaves_depth_hack_fake,
                "R_DrawStaticModelsSkinnedDrawSurf": lambda mu: None},
      "inputs": [{"args": [CMD_CTX_OBJ, DRAWSURF_INFO_OBJ], "setup": draw_surfs_batch6_setup(4, st, ht, False, False, dh)}
-                for st in (2, 4) for ht in (True, False) for dh in (0, 0x40000000)]},
+                for st in (2, 4) for ht in (True, False) for dh in (0, 0x40000000)]
+               + [{"args": [CMD_CTX_OBJ, DRAWSURF_INFO_OBJ],
+                   "setup": draw_surfs_extras(draw_surfs_batch6_setup(4, st, ht, False, vd, 0), **kw)}
+                  for st, ht, vd, kw in (
+                      (2, True, True, {}), (2, True, True, {"state_viewport": (0, 0, 1280, 720)}),
+                      (2, True, True, {"state_viewport": (0, 0, 1280, 700)}),
+                      (2, True, True, {"state_viewport": (0, 0, 1000, 720)}),
+                      (2, True, True, {"state_viewport": (0, 5, 1280, 720)}),
+                      (2, True, False, {"sampler15": 0x72}), (2, True, False, {"camera_view": 0}),
+                      (2, True, False, {"count": 0}),
+                      (2, False, False, {"keys": (9007203583262720, 9007203583262721, 9007203583262722), "technique": False}),
+                      (2, False, False, {"keys": (9007203583262720, 9007205730746368, 9007203583262722), "technique": False}),
+                      (2, True, False, {"keys": (9007203583262720, 9007205730746368)}), (4, True, False, {"keys": (18014402838003712, 18014402838003713)}),
+                      (2, True, False, {"pass_args": ((1, 1, 2), [3, 3, 3, 3])}),
+                      (4, True, False, {"pass_args": ((1, 1, 2), [3, 3, 3, 3])}),
+                      (2, True, False, {"depth_hack_after": 0x40000000}))]},
 ]
 
 # ---- Store gfx_d3d: Batch 7 (R_HW_SetDepthStencilState, RB_DrawFullSceneTri, RB_DrawSW4Quads, RB_DrawStretchPicRotate, RB_Filter, RB_SplitScreenFilter, R_ResolveFloatZ, 2D/3D/UI draw commands) ----

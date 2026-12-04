@@ -210,6 +210,12 @@ struct GfxWorldVertexData1 {
     unsigned char *data;
     ID3D11Buffer *vb;
 };
+struct GfxLightmapArray {  // the server's type (types.h), 0x10 bytes in the Store build
+    GfxImage *primary;
+    GfxImage *secondary;
+};
+static_assert(sizeof(GfxLightmapArray)==0x10,"Store GfxLightmapArray");
+
 struct GfxWorldDraw {
     unsigned int reflectionProbeCount;
     unsigned char pad0[4];
@@ -217,7 +223,7 @@ struct GfxWorldDraw {
     GfxTexture *reflectionProbeTextures;
     int lightmapCount;
     unsigned char pad1[4];
-    void *lightmaps;
+    GfxLightmapArray *lightmaps;
     GfxTexture *lightmapPrimaryTextures;
     GfxTexture *lightmapSecondaryTextures;
     unsigned int vertexCount;
@@ -233,6 +239,7 @@ struct GfxWorldDraw {
 };
 static_assert(offsetof(GfxWorldDraw,reflectionProbes)==0x8,"Store GfxWorldDraw reflectionProbes");
 static_assert(offsetof(GfxWorldDraw,reflectionProbeTextures)==0x10,"Store GfxWorldDraw reflectionProbeTextures");
+static_assert(offsetof(GfxWorldDraw,lightmaps)==0x20 && offsetof(GfxWorldDraw,lightmapSecondaryTextures)==0x30,"Store GfxWorldDraw lightmaps");
 static_assert(offsetof(GfxWorldDraw,vd0.vb)==0x48,"Store GfxWorldDraw vd0.vb");
 static_assert(offsetof(GfxWorldDraw,vd1.vb)==0x60,"Store GfxWorldDraw vd1.vb");
 static_assert(offsetof(GfxWorldDraw,indexBuffer)==0x78,"Store GfxWorldDraw indexBuffer");
