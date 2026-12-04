@@ -72,8 +72,8 @@ def check_description_is_flip_model(ctx):
                 holder["model"] = tearing_model(ctx)
                 holder["model"].install(w.m)
             args = [bytes([0xCC]) * 0x48, ri.window(0x5150, 2560, 1440)]
-            want = ctx.m.call(ctx.original("sub_14071E360"), args, "void", setup)
-            got = ctx.m.call(ctx.enhanced("sub_14071E360"), args, "void", setup)
+            want = ctx.m.call(ctx.original("R_SetupSwapChainDesc"), args, "void", setup)
+            got = ctx.m.call(ctx.enhanced("R_SetupSwapChainDesc"), args, "void", setup)
             assert not isinstance(got[0], str), got[0]
             desc = bytearray(want[1][0])
             desc[DESC_SWAP_EFFECT:DESC_SWAP_EFFECT + 4] = struct.pack("<I", FLIP_DISCARD)

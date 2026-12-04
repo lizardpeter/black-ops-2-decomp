@@ -255,20 +255,13 @@ void R_PostBlurCallback(const void *userData,const StoreCmdBufContext *context,c
     R_DrawSurfs(&localCtx,&viewInfo->drawList[22]);
 }
 
-// 140717B70  gfx_d3d/r_draw_lit.cpp (not in the server under this name; file inferred: beside the server's R_DrawPostBlur (r_draw_lit.cpp:656))
-void R_DrawPostBlur_Target(const GfxViewInfo *viewInfo,unsigned char renderTarget)
-{
-    if(viewInfo->drawList[22].drawSurfCount==0){
-        return;
-    }
-    EnterCriticalSection(&s_criticalSectionDxDevice);
-    GfxCmdBuf cmdBuf{};
-    cmdBuf.device=DX(context);
-    R_DrawPostBlur(viewInfo,&cmdBuf,renderTarget);
-    R_InitCmdBufState(&gfxCmdBufState,backEndData);
-    StoreCmdBufContext ctx=gfxCmdBufContext;
-    R_SetRenderTarget(&ctx,renderTarget);
-    LeaveCriticalSection(&s_criticalSectionDxDevice);
+// 140767C30  gfx_d3d/r_draw_lit.cpp:656 (CoDMPServer_PC 00A938C0)
+// Store MP 140767C30, ZM 140765770, SP 14060DA50 (server R_DrawPostBlur 00A938C0).
+void R_DrawPostBlur(const GfxViewInfo *viewInfo,GfxCmdBuf *cmdBuf,unsigned char renderTargetId){
+    R_InitCmdBufSourceState(&gfxCmdBufSourceState,viewInfo->input,1);
+    R_SetDebugShaderFeatures(&gfxCmdBufSourceState);
+    Store_SetupSourceForRenderTarget(&gfxCmdBufSourceState,viewInfo,renderTargetId);
+    R_DrawCall(R_PostBlurCallback,&renderTargetId,&gfxCmdBufSourceState,viewInfo,&viewInfo->viewParms,cmdBuf);
 }
 
 // 140767D00  gfx_d3d/r_draw_lit.cpp:852 (CoDMPServer_PC 00A93940)

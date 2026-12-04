@@ -39,7 +39,7 @@ AA = [(None, 0), (6, 0), (6, 2), (6, 4), (6, 8), (6, 16), (6, 17), (6, -1), (7, 
       (8, "16"), (8, " 8x"), (8, "")]
 
 CASES = [
-    {"name": "sub_14071E360", "ret": "void", "builds": STORE,
+    {"name": "R_SetupSwapChainDesc", "ret": "void", "builds": STORE,
      "inputs": [{"args": [bytes([0xCC]) * 0x48, window(hwnd, wid, hei)], "setup": aa(t, v)}
                 for t, v in AA for hwnd, wid, hei in ((0x50A0B0C0D, 2560, 1440), (0, 0, 0), (1, -1, 7))]},
 ]

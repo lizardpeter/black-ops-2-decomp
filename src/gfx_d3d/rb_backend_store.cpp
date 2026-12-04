@@ -1007,9 +1007,9 @@ void RB_ConstantSetCmd(GfxRenderCommandExecState *execState){
     execState->cmd=reinterpret_cast<const char *>(execState->cmd)+static_cast<const GfxCmdHeader *>(execState->cmd)->byteCount;
 }
 
-// 14072B330  gfx_d3d/rb_backend.cpp (not in the server under this name; file inferred: the server's R_SetState (00A50000, rb_backend.cpp:2297))
+// 14072B330  gfx_d3d/rb_backend.cpp:2297 (CoDMPServer_PC 00A50000; the Store's copy has the last argument folded in)
 // Original Store MP 14072B330, ZM 140728EE0, SP 1405CC400: the server's R_SetState (00A50000) for a pass's state bits.
-void Store_SetState(GfxCmdBufState *state,const GfxStateBits *stateBits) {
+void R_SetState(GfxCmdBufState *state,const GfxStateBits *stateBits) {
     ID3D11DeviceContext *device=state->prim.device;
     if(state->blendState!=stateBits->blendState) {  // OMSetBlendState (slot 35)
         T6_COM_CALL(device,35,void(WINAPI *)(ID3D11DeviceContext *,ID3D11BlendState *,const float *,unsigned),stateBits->blendState,nullptr,0xffffffffu);

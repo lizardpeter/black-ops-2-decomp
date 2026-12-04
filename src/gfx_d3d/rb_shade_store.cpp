@@ -88,7 +88,7 @@ void RB_EndTessSurface(){
     GfxCmdBufState *state=ctx.state;
     const MaterialTechnique *tech=state->technique;
     GfxVertexBufferState *vb=state->backEndData->dynamicVertexBuffer;
-    const int vertexOffset=Store_SetVertexData(state,tess.verts,tess.vertexCount);
+    const int vertexOffset=R_SetVertexData(state,tess.verts,tess.vertexCount);
     for(unsigned int passIndex=0;passIndex<tech->passCount;++passIndex){
         StoreCmdBufContext localCtx=ctx;
         R_SetupPass(&localCtx,passIndex);
@@ -98,7 +98,7 @@ void RB_EndTessSurface(){
             localCtx=ctx;
             R_SetPassPixelShaderStableArguments(&localCtx,pass->stableArgCount,pass->args+pass->perPrimArgCount+pass->perObjArgCount);
         }
-        Store_SetStreamSource(&state->prim,vb->buffer,static_cast<unsigned int>(vertexOffset),0x20u);
+        R_SetStreamSource(&state->prim,vb->buffer,static_cast<unsigned int>(vertexOffset),0x20u);
         localCtx=ctx;
         R_SetupPassPerObjectArgs(&localCtx);
         localCtx=ctx;
@@ -109,10 +109,10 @@ void RB_EndTessSurface(){
     tess.vertexCount=0;
 }
 
-// 14073D540  gfx_d3d/rb_shade.cpp (not in the server under this name; file inferred: the server's R_SetStreamSource (00A646A0, rb_shade.cpp:1821))
+// 14073D540  gfx_d3d/rb_shade.cpp:1821 (CoDMPServer_PC 00A646A0; the Store's copy is stream 0's)
 // Original Store MP 14073D540, ZM 14073B070, SP 1405DFEB0: the server's R_SetStreamSource (00A646A0) for stream 0,
 // clearing streams 1 and 2.
-void Store_SetStreamSource(GfxCmdBufPrimState *state,ID3D11Buffer *buffer,unsigned int vertexOffset,unsigned int stride) {
+void R_SetStreamSource(GfxCmdBufPrimState *state,ID3D11Buffer *buffer,unsigned int vertexOffset,unsigned int stride) {
     int first=-1,last=-1;
     if(state->streams.vbs[0]!=buffer || state->streams.offsets[0]!=vertexOffset || state->streams.strides[0]!=stride) {
         state->streams.vbs[0]=buffer;

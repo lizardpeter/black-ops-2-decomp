@@ -32,7 +32,7 @@ unsigned int R_TessCodeMeshList(const GfxDrawSurfListArgs *listArgs)
         T6_COM_CALL(state->prim.device,19,void(WINAPI *)(ID3D11DeviceContext *,ID3D11Buffer *,unsigned,unsigned),
                     ib,0x39u,0u);
     }
-    Store_SetStreamSource(&state->prim,mesh->vb.buffer,0u,mesh->vertSize);
+    R_SetStreamSource(&state->prim,mesh->vb.buffer,0u,mesh->vertSize);
     GfxDrawPrimArgs args{0x6000,0,0};
     const unsigned long long targetKey=drawSurf&0xffffffffc1ff0000ULL;
     if((drawSurf&0x10000ULL)!=0){
@@ -109,7 +109,7 @@ unsigned int R_TessRopeMeshList(const GfxDrawSurfListArgs *listArgs)
         T6_COM_CALL(state->prim.device,19,void(WINAPI *)(ID3D11DeviceContext *,ID3D11Buffer *,unsigned,unsigned),
                     ib,0x39u,0u);
     }
-    Store_SetStreamSource(&state->prim,mesh->vb.buffer,0u,mesh->vertSize);
+    R_SetStreamSource(&state->prim,mesh->vb.buffer,0u,mesh->vertSize);
     GfxDrawPrimArgs args{0x6000,0,0};
     const unsigned long long targetKey=drawSurf&0xffffffffc0000000ULL;
     const FxCodeMeshData *codeMeshes=data->codeMeshes;
@@ -180,7 +180,7 @@ unsigned int R_TessGlassMeshList(const GfxDrawSurfListArgs *listArgs)
         T6_COM_CALL(state->prim.device,19,void(WINAPI *)(ID3D11DeviceContext *,ID3D11Buffer *,unsigned,unsigned),
                     ib,0x39u,0u);
     }
-    Store_SetStreamSource(&state->prim,mesh->vb.buffer,0u,mesh->vertSize);
+    R_SetStreamSource(&state->prim,mesh->vb.buffer,0u,mesh->vertSize);
     GfxDrawPrimArgs args{0x6000,0,0};
     const unsigned long long targetKey=drawSurf&0xffffffffc0000000ULL;
     const FxCodeMeshData *codeMeshes=data->codeMeshes;
@@ -254,7 +254,7 @@ unsigned int R_TessMarkMeshList(const GfxDrawSurfListArgs *listArgs)
         T6_COM_CALL(state->prim.device,19,void(WINAPI *)(ID3D11DeviceContext *,ID3D11Buffer *,unsigned,unsigned),
                     ib,0x39u,0u);
     }
-    Store_SetStreamSource(&state->prim,markMesh->vb.buffer,0u,markMesh->vertSize);
+    R_SetStreamSource(&state->prim,markMesh->vb.buffer,0u,markMesh->vertSize);
     GfxDrawPrimArgs args{0x6000,0,0};
     unsigned long long subMask=0xffffffffffff0000ULL;
     if(baseTechType!=4){
@@ -387,7 +387,7 @@ unsigned int R_TessParticleCloudList(const GfxDrawSurfListArgs *listArgs)
         T6_COM_CALL(state->prim.device,19,void(WINAPI *)(ID3D11DeviceContext *,ID3D11Buffer *,unsigned,unsigned),
                     ib,0x39u,0u);
     }
-    Store_SetStreamSource(&state->prim,store_particleCloudVertexBuffer,0u,8u);
+    R_SetStreamSource(&state->prim,store_particleCloudVertexBuffer,0u,8u);
     R_SetObjectPlacement(source,&cloud.placement);
     localCtx=listArgs->context;
     R_SetupPassPerObjectArgs(&localCtx);
@@ -416,8 +416,8 @@ void R_DrawXModelSkinnedUncached(const StoreCmdBufContext *context,const StoreXS
         args.baseIndex=R_SetIndexDataIndexCount(state,xsurf->indices,static_cast<int>(xsurf->triCount)*3)+baseIndex;
     }
     if(dynVb->used+(vertexCount<<5)<=dynVb->total){
-        const int vertOffset=Store_SetVertexData(state,skinnedVert,vertexCount);
-        Store_SetStreamSource(&state->prim,dynVb->buffer,static_cast<unsigned int>(vertOffset),0x20u);
+        const int vertOffset=R_SetVertexData(state,skinnedVert,vertexCount);
+        R_SetStreamSource(&state->prim,dynVb->buffer,static_cast<unsigned int>(vertOffset),0x20u);
         R_DrawIndexedPrimitive(state,&state->prim,&args);
     }
 }
@@ -439,7 +439,7 @@ void R_DrawXModelSkinnedModelSurf(const StoreCmdBufContext *context,const GfxMod
         state->prim.vertDeclType=1;
         R_UpdateVertexDecl(state);
         GfxVertexBufferState *skinnedVb=context->source->input.data->skinnedCacheVb;
-        Store_SetStreamSource(&state->prim,skinnedVb->buffer,static_cast<unsigned int>(modelSurf->skinnedCachedOffset),0x20u);
+        R_SetStreamSource(&state->prim,skinnedVb->buffer,static_cast<unsigned int>(modelSurf->skinnedCachedOffset),0x20u);
         R_DrawIndexedPrimitive(state,&state->prim,&args);
         return;
     }

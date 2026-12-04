@@ -230,7 +230,7 @@ CoDMPServer_PC	0080BBD0	matches	src/client/splitscreen.cpp	CL_SplitscreenEnabled
 CoDMPServer_PC	009831B0	matches	src/client/splitscreen.cpp	CL_IsFirstActiveLocalClient; tests/differential/test_splitscreen.py
 t6mp_msstore	1401954D0	matches	src/client/cl_input.cpp	CL_CreateNewCommands; tests/differential/test_cl_input.py
 t6mp_msstore	1401974A0	matches	src/client/cl_input.cpp	CL_Input (CL_SplitscreenEnabled false and CL_IsFirstActiveLocalClient inlined); tests/differential/test_cl_input.py
-t6mp_msstore	14071E360	matches	src/gfx_d3d/r_init.cpp	sub_14071E360: the swap chain description (Store only); tests/differential/test_r_init.py
+t6mp_msstore	14071E360	matches	src/gfx_d3d/r_init.cpp	R_SetupSwapChainDesc: the swap chain description (Store only); tests/differential/test_r_init.py
 CoDMPServer_PC	00A5A510	matches	src/gfx_d3d/rb_backend.cpp	RB_SwapBuffers; tests/differential/test_rb_backend.py
 t6mp_msstore	140735BC0	matches	src/gfx_d3d/rb_backend.cpp	RB_SwapBuffers (inlines Sys_Enter/LeaveCriticalSection, Sys_SetWin32QuitEvent, Dvar_HasLatchedValue, Dvar_MakeLatchedValueCurrent, R_DX11_ReleaseSamplerStates); tests/differential/test_rb_backend.py
 CoDMPServer_PC	00792320	matches	src/universal/win_common.cpp	Sys_EnterCriticalSection; tests/differential/test_win_common.py
@@ -406,7 +406,7 @@ t6mp_msstore	140736BA0	matches	src/gfx_d3d/rb_backend.cpp	RB_UploadDynamicBuffer
 t6mp_msstore	14071B200	matches	src/gfx_d3d/r_buffer_store.cpp	R_InitDynamicMesh; tests/verify_store_buffer.py, tests/differential/test_r_state.py
 t6mp_msstore	140719C70	matches	src/gfx_d3d/r_material_store.cpp	Load_CreateMaterialPixelShader; tests/verify_store_pipeline_state.py, tests/differential/test_r_state.py
 t6mp_msstore	140719D10	matches	src/gfx_d3d/r_material_store.cpp	Load_CreateMaterialVertexShader; tests/verify_store_pipeline_state.py, tests/differential/test_r_state.py
-t6mp_msstore	140719AB0	matches	src/gfx_d3d/r_material_store.cpp	Store_CreateStateBits; tests/verify_store_pipeline_state.py, tests/differential/test_r_state.py
+t6mp_msstore	140719AB0	matches	src/gfx_d3d/r_material_store.cpp	Load_CreateStateBits; tests/verify_store_pipeline_state.py, tests/differential/test_r_state.py
 t6mp_msstore	1407665C0	matches	src/gfx_d3d/r_state_store.cpp	R_HW_CreateBlendState; tests/verify_store_pipeline_state.py, tests/differential/test_r_state.py
 t6mp_msstore	1407666D0	matches	src/gfx_d3d/r_state_store.cpp	R_HW_CreateDepthStencilState; tests/verify_store_pipeline_state.py, tests/differential/test_r_state.py
 t6mp_msstore	14072B110	matches	src/gfx_d3d/r_state_store.cpp	R_ChangeDepthRange; tests/verify_store_pipeline_state.py, tests/differential/test_r_state.py
@@ -414,11 +414,11 @@ t6mp_msstore	140766400	matches	src/gfx_d3d/r_state_store.cpp	R_ClearAllStreamSou
 t6mp_msstore	140717650	matches	src/gfx_d3d/r_state_utils_store.cpp	R_ShutdownCmdBufState; tests/verify_store_pipeline_state.py, tests/differential/test_r_state.py
 t6mp_msstore	1407664D0	matches	src/gfx_d3d/r_state_store.cpp	R_DrawIndexedPrimitive; tests/verify_store_pipeline_state.py, tests/differential/test_r_state.py
 t6mp_msstore	14072C680	matches	src/gfx_d3d/rb_backend_store.cpp	R_Resolve; tests/verify_store_pipeline_state.py, tests/differential/test_r_state.py
-t6mp_msstore	14072B330	matches	src/gfx_d3d/rb_backend_store.cpp	Store_SetState; tests/verify_store_pipeline_state.py, tests/differential/test_r_state.py
-t6mp_msstore	14073D540	matches	src/gfx_d3d/rb_shade_store.cpp	Store_SetStreamSource; tests/verify_store_pipeline_state.py, tests/differential/test_r_state.py
+t6mp_msstore	14072B330	matches	src/gfx_d3d/rb_backend_store.cpp	R_SetState; tests/verify_store_pipeline_state.py, tests/differential/test_r_state.py
+t6mp_msstore	14073D540	matches	src/gfx_d3d/rb_shade_store.cpp	R_SetStreamSource; tests/verify_store_pipeline_state.py, tests/differential/test_r_state.py
 t6mp_msstore	14072AF10	matches	src/gfx_d3d/rb_backend_store.cpp	R_HW_ForceSamplerState; tests/verify_store_pipeline_state.py, tests/differential/test_r_state.py
 t6mp_msstore	1407743E0	matches	src/gfx_d3d/r_shade_store.cpp	R_SetIndexDataIndexCount; tests/verify_store_pipeline_state.py, tests/differential/test_r_state.py
-t6mp_msstore	140774700	matches	src/gfx_d3d/r_shade_store.cpp	Store_SetVertexData; tests/verify_store_pipeline_state.py, tests/differential/test_r_state.py
+t6mp_msstore	140774700	matches	src/gfx_d3d/r_shade_store.cpp	R_SetVertexData; tests/verify_store_pipeline_state.py, tests/differential/test_r_state.py
 t6mp_msstore	140774530	matches	src/gfx_d3d/r_shade_store.cpp	R_UpdateVertexDecl; tests/verify_store_pipeline_state.py, tests/differential/test_r_state.py
 t6mp_msstore	140774620	matches	src/gfx_d3d/r_shade_store.cpp	R_SetupPass; tests/verify_store_pipeline_state.py, tests/differential/test_r_state.py
 t6mp_msstore	140738A80	matches	src/gfx_d3d/r_buffer_store.cpp	Load_IndexBuffer; tests/verify_store_buffer.py, tests/differential/test_r_state.py
@@ -773,7 +773,7 @@ t6mp_msstore	1404660A0	matches	src/gfx_d3d/r_state_store.cpp	Store_StateTreeEras
 t6mp_msstore	140717720	matches	src/gfx_d3d/rb_draw3d_store.cpp	R_DrawEmissiveOpaqueCallback (server 00A262C0); verified by tests/differential/test_r_state.py
 t6mp_msstore	1407177E0	matches	src/gfx_d3d/rb_draw3d_store.cpp	R_DrawEmissiveOpaque (server 00A26450); verified by tests/differential/test_r_state.py
 t6mp_msstore	1407178B0	matches	src/gfx_d3d/rb_draw3d_store.cpp	R_DrawEmissiveFXCallback (server 00A26520); verified by tests/differential/test_r_state.py
-t6mp_msstore	140717A30	matches	src/gfx_d3d/rb_draw3d_store.cpp	R_DrawEmissiveFXInternal (server R_DrawEmissiveFX 00A26690); verified by tests/differential/test_r_state.py
+t6mp_msstore	140717A30	matches	src/gfx_d3d/rb_draw3d_store.cpp	R_DrawEmissiveFX (server R_DrawEmissiveFX 00A26690); verified by tests/differential/test_r_state.py
 t6mp_msstore	140717B30	matches	src/gfx_d3d/rb_draw3d_store.cpp	R_DrawEmissiveFX (server 00A26770); verified by tests/differential/test_r_state.py
 t6mp_msstore	140717B50	matches	src/gfx_d3d/rb_draw3d_store.cpp	R_DrawViewmodelFX (server 00A267A0); verified by tests/differential/test_r_state.py
 t6mp_msstore	14072A800	matches	src/gfx_d3d/r_material_load_obj_store.cpp	R_DrawSurfStandardPrepassSortKey (server 00A46A60); verified by tests/differential/test_r_state.py
@@ -794,7 +794,7 @@ t6mp_msstore	1407679F0	matches	src/gfx_d3d/r_draw_lit_store.cpp	R_DrawTransPostF
 t6mp_msstore	140767A00	matches	src/gfx_d3d/r_draw_lit_store.cpp	R_DrawViewModelTransCallback (server 00A936C0); verified by tests/differential/test_r_state.py
 t6mp_msstore	140767AD0	matches	src/gfx_d3d/r_draw_lit_store.cpp	R_DrawViewModelTrans (server 00A93770); verified by tests/differential/test_r_state.py
 t6mp_msstore	140767BB0	matches	src/gfx_d3d/r_draw_lit_store.cpp	R_PostBlurCallback (server 00A93820); verified by tests/differential/test_r_state.py
-t6mp_msstore	140767C30	matches	src/gfx_d3d/rb_draw3d_store.cpp	R_DrawPostBlur (server 00A938C0); verified by tests/differential/test_r_state.py
+t6mp_msstore	140767C30	matches	src/gfx_d3d/r_draw_lit_store.cpp	R_DrawPostBlur (server 00A938C0); verified by tests/differential/test_r_state.py
 t6mp_msstore	140767D00	matches	src/gfx_d3d/r_draw_lit_store.cpp	R_DrawLitCmd (server 00A93940); verified by tests/differential/test_r_state.py
 t6mp_msstore	140767FA0	matches	src/gfx_d3d/r_draw_lit_store.cpp	R_DrawLitBspCmd (server 00A93C20); verified by tests/differential/test_r_state.py
 t6mp_msstore	140768150	matches	src/gfx_d3d/r_draw_lit_store.cpp	R_DrawLitCallback<2,0,4> (server 00A92B60); verified by tests/differential/test_r_state.py
@@ -813,12 +813,12 @@ t6mp_msstore	140768740	matches	src/gfx_d3d/r_draw_lit_store.cpp	R_DrawLitStaticM
 t6mp_msstore	1407701D0	matches	src/gfx_d3d/r_material_consts_store.cpp	R_GetPixelLiteralConsts (server 00A9EBA0); verified by tests/differential/test_r_state.py
 t6mp_msstore	140770360	matches	src/gfx_d3d/r_material_consts_store.cpp	R_ComparePixelConsts (server 00A9ECC0); verified by tests/differential/test_r_state.py
 t6mp_msstore	140777600	matches	src/gfx_d3d/r_image_load_common_store.cpp	Image_GetPicmip (server 00AA89E0); verified by tests/differential/test_r_state.py
-t6mp_msstore	140717B70	matches	src/gfx_d3d/r_draw_lit_store.cpp	R_DrawPostBlur_Target (server R_DrawPostBlur 00A267D0); verified by tests/differential/test_r_state.py
+t6mp_msstore	140717B70	matches	src/gfx_d3d/rb_draw3d_store.cpp	R_DrawPostBlur (server R_DrawPostBlur 00A267D0); verified by tests/differential/test_r_state.py
 t6mp_msstore	140717C00	matches	src/gfx_d3d/rb_draw3d_store.cpp	R_DrawSuperflare (server 00A26840); verified by tests/differential/test_r_state.py
 t6mp_msstore	140717D30	matches	src/gfx_d3d/rb_draw3d_store.cpp	RB_SonarRenderToTexture (server 00A26B10); verified by tests/differential/test_r_state.py
 t6mp_msstore	140717F80	matches	src/gfx_d3d/rb_draw3d_store.cpp	RB_DrawLitCommandBuffer (server 00A26CB0); verified by tests/differential/test_r_state.py
 t6mp_msstore	140718110	matches	src/gfx_d3d/rb_draw3d_store.cpp	RB_DrawMiscCommandBuffer (server 00A26E00); verified by tests/differential/test_r_state.py
-t6mp_msstore	140718220	matches	src/cgame/cg_hudelem_store.cpp	RB_DrawWaypoints (server 00A26F00); verified by tests/differential/test_r_state.py
+t6mp_msstore	140718220	matches	src/gfx_d3d/rb_draw3d_store.cpp	RB_DrawWaypoints (server 00A26F00); verified by tests/differential/test_r_state.py
 t6mp_msstore	140738740	matches	src/gfx_d3d/r_fog_store.cpp	R_SetFogFromServer (server 00A5C260); verified by tests/differential/test_r_state.py
 t6mp_msstore	140738860	matches	src/gfx_d3d/r_fog_store.cpp	R_SwitchFog (server 00A5C460); verified by tests/differential/test_r_state.py
 t6mp_msstore	1407389A0	matches	src/gfx_d3d/r_model_lod_store.cpp	R_GetBaseLodDist (server 00A5C870); verified by tests/differential/test_r_state.py

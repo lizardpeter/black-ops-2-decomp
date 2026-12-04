@@ -216,9 +216,9 @@ void R_DrawEmissiveFXCallback(const void *userData,const StoreCmdBufContext *con
     R_DrawSurfs(&localCtx,&viewInfo->drawList[drawSurfType]);
 }
 
-// 140717A30  gfx_d3d/rb_draw3d.cpp (not in the server under this name; file inferred: the server's R_DrawEmissiveFX (00A26690, rb_draw3d.cpp:1745))
+// 140717A30  gfx_d3d/rb_draw3d.cpp:1745 (CoDMPServer_PC 00A26690)
 // Store MP 140717A30, ZM 1407155E0, SP 1405BE6F0 (server R_DrawEmissiveFX 00A26690).
-void R_DrawEmissiveFXInternal(const GfxViewInfo *viewInfo,GfxCmdBuf *cmdBuf,int drawSurfType,int,unsigned char renderTargetId){
+void R_DrawEmissiveFX(const GfxViewInfo *viewInfo,GfxCmdBuf *cmdBuf,int drawSurfType,int,unsigned char renderTargetId){
     GfxCmdBufSourceState source;
     R_InitCmdBufSourceState(&source,viewInfo->input,1);
     R_SetDebugShaderFeatures(&source);
@@ -231,25 +231,32 @@ void R_DrawEmissiveFXInternal(const GfxViewInfo *viewInfo,GfxCmdBuf *cmdBuf,int 
     R_DrawCall(R_DrawEmissiveFXCallback,&cbData,&source,viewInfo,&viewInfo->viewParms,cmdBuf);
 }
 
-// 140717B30  gfx_d3d/rb_draw3d.cpp:1745 (CoDMPServer_PC 00A26690)
+// 140717B30  gfx_d3d/rb_draw3d.cpp:1763 (CoDMPServer_PC 00A26770)
 // Store MP 140717B30, ZM 1407156E0, SP 1405BE7F0 (server R_DrawEmissiveFX 00A26770).
 void R_DrawEmissiveFX(const GfxViewInfo *viewInfo,GfxCmdBuf *cmdBuf){
-    R_DrawEmissiveFXInternal(viewInfo,cmdBuf,18,2,viewInfo->sceneComposition.mainSceneMSAA);
+    R_DrawEmissiveFX(viewInfo,cmdBuf,18,2,viewInfo->sceneComposition.mainSceneMSAA);
 }
 
 // 140717B50  gfx_d3d/rb_draw3d.cpp:1769 (CoDMPServer_PC 00A267A0)
 // Store MP 140717B50, ZM 140715700, SP 1405BE810 (server R_DrawViewmodelFX 00A267A0).
 void R_DrawViewmodelFX(const GfxViewInfo *viewInfo,GfxCmdBuf *cmdBuf){
-    R_DrawEmissiveFXInternal(viewInfo,cmdBuf,20,2,viewInfo->sceneComposition.mainSceneMSAA);
+    R_DrawEmissiveFX(viewInfo,cmdBuf,20,2,viewInfo->sceneComposition.mainSceneMSAA);
 }
 
-// 140767C30  gfx_d3d/rb_draw3d.cpp:1785 (CoDMPServer_PC 00A267D0)
-// Store MP 140767C30, ZM 140765770, SP 14060DA50 (server R_DrawPostBlur 00A938C0).
-void R_DrawPostBlur(const GfxViewInfo *viewInfo,GfxCmdBuf *cmdBuf,unsigned char renderTargetId){
-    R_InitCmdBufSourceState(&gfxCmdBufSourceState,viewInfo->input,1);
-    R_SetDebugShaderFeatures(&gfxCmdBufSourceState);
-    Store_SetupSourceForRenderTarget(&gfxCmdBufSourceState,viewInfo,renderTargetId);
-    R_DrawCall(R_PostBlurCallback,&renderTargetId,&gfxCmdBufSourceState,viewInfo,&viewInfo->viewParms,cmdBuf);
+// 140717B70  gfx_d3d/rb_draw3d.cpp:1785 (CoDMPServer_PC 00A267D0)
+void R_DrawPostBlur(const GfxViewInfo *viewInfo,unsigned char renderTarget)
+{
+    if(viewInfo->drawList[22].drawSurfCount==0){
+        return;
+    }
+    EnterCriticalSection(&s_criticalSectionDxDevice);
+    GfxCmdBuf cmdBuf{};
+    cmdBuf.device=DX(context);
+    R_DrawPostBlur(viewInfo,&cmdBuf,renderTarget);
+    R_InitCmdBufState(&gfxCmdBufState,backEndData);
+    StoreCmdBufContext ctx=gfxCmdBufContext;
+    R_SetRenderTarget(&ctx,renderTarget);
+    LeaveCriticalSection(&s_criticalSectionDxDevice);
 }
 
 // 140717C00  gfx_d3d/rb_draw3d.cpp:1820 (CoDMPServer_PC 00A26840)
@@ -265,7 +272,7 @@ void R_DrawSuperflare(const GfxViewInfo *viewInfo,unsigned char renderTarget,int
     GfxCmdBuf cmdBuf{};
     cmdBuf.device=DX(context);
     if(Dvar_GetBool(r_superFlareDraw)){
-        R_DrawEmissiveFXInternal(viewInfo,&cmdBuf,19,0,renderTarget);
+        R_DrawEmissiveFX(viewInfo,&cmdBuf,19,0,renderTarget);
     }
     R_InitCmdBufState(&gfxCmdBufState,backEndData);
     StoreCmdBufContext ctx=gfxCmdBufContext;
@@ -368,4 +375,34 @@ void RB_DrawMiscCommandBuffer(const GfxBackEndData *data,const GfxViewInfo *view
     }
     LeaveCriticalSection(&s_criticalSectionDxDevice);
 }
+// 140718220  gfx_d3d/rb_draw3d.cpp:2257 (CoDMPServer_PC 00A26F00)
+void RB_DrawWaypoints(const GfxViewInfo *viewInfo,unsigned char renderTarget)
+{
+    if(viewInfo->isExtraCamera){
+        return;
+    }
+    if(s_rbWaypointCount[viewInfo->localClientNum]<=0){
+        return;
+    }
+    if(viewInfo->drawWaypointsPostBloom){
+        RB_DrawWaypoints_Client(viewInfo->localClientNum,viewInfo);
+        return;
+    }
+    EnterCriticalSection(&s_criticalSectionDxDevice);
+    R_InitCmdBufSourceState(&gfxCmdBufSourceState,viewInfo->input,0);
+    R_InitCmdBufState(&gfxCmdBufState,backEndData);
+    gfxCmdBufSourceState.viewportBehavior=s_viewportBehaviorForRenderTarget[renderTarget];
+    gfxCmdBufSourceState.renderTargetWidth=store_renderTargets[renderTarget].width;
+    gfxCmdBufSourceState.renderTargetHeight=store_renderTargets[renderTarget].height;
+    StoreCmdBufContext ctx=gfxCmdBufContext;
+    R_SetRenderTarget(&ctx,renderTarget);
+    R_BeginView(&gfxCmdBufSourceState,&viewInfo->sceneDef,&viewInfo->viewParms);
+    gfxCmdBufSourceState.viewportIsDirty=true;
+    gfxCmdBufSourceState.viewMode=VIEW_MODE_NONE;
+    gfxCmdBufSourceState.sceneViewport=viewInfo->sceneViewport;
+    RB_DrawWaypoints_Client(viewInfo->localClientNum,viewInfo);
+    R_ShutdownCmdBufState(&gfxCmdBufState);
+    LeaveCriticalSection(&s_criticalSectionDxDevice);
+}
+
 #endif

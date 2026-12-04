@@ -109,7 +109,7 @@ void R_UseBlitModel(DXGI_SWAP_CHAIN_DESC *swapChainDesc)
 
 // src: Store 14071E360. Enhanced: DXGI_SWAP_EFFECT_FLIP_DISCARD (two buffers, as before), and tearing allowed when DXGI
 // supports it. Used for the swap chain's creation and for every resize of its buffers.
-void sub_14071E360(DXGI_SWAP_CHAIN_DESC *swapChainDesc, const GfxWindowParms *wndParms)
+void R_SetupSwapChainDesc(DXGI_SWAP_CHAIN_DESC *swapChainDesc, const GfxWindowParms *wndParms)
 {
 	DX(multiSampleType) = s_nvapiFallback ? 1 : Dvar_GetInt(r_aaSamples);
 	DX(multiSampleQuality) = 0;

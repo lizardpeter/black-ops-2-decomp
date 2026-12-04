@@ -331,13 +331,13 @@ def rt_fatal(mu):
 
 
 RT_FAKES = {"_setjmp": rt_setjmp, "RB_UploadDynamicBuffers": lambda mu: None, "RB_RenderThreadFrame": lambda mu: None,
-            "sub_140721570": lambda mu: None, "sub_140721860": lambda mu: None, "R_ShutdownRenderTargets": lambda mu: None,
-            "sub_140752AA0": lambda mu: None, "sub_1407370D0": lambda mu: None, "SCR_UpdateScreen": rt_screen_update,
-            "R_SetWndParms": rt_wnd_parms, "R_StoreWindowSettings": lambda mu: None, "sub_14039AE90": rt_fatal,
+            "R_Init": lambda mu: None, "R_UnloadWorldResources": lambda mu: None, "R_ShutdownRenderTargets": lambda mu: None,
+            "R_InitRenderTargets": lambda mu: None, "RB_InitCodeImages": lambda mu: None, "SCR_UpdateScreen": rt_screen_update,
+            "R_SetWndParms": rt_wnd_parms, "R_StoreWindowSettings": lambda mu: None, "Com_ErrorAbort": rt_fatal,
             CALLBACK: lambda mu: None}
-RT_SEEN = {"_setjmp": "q", "RB_UploadDynamicBuffers": "q", "RB_RenderThreadFrame": "", "sub_140721570": "",
-           "sub_140721860": "", "R_ShutdownRenderTargets": "", "sub_140752AA0": "", "sub_1407370D0": "", "SCR_UpdateScreen": "",
-           "R_SetWndParms": "x", "R_StoreWindowSettings": "x", "sub_14039AE90": "", CALLBACK: "b"}
+RT_SEEN = {"_setjmp": "q", "RB_UploadDynamicBuffers": "q", "RB_RenderThreadFrame": "", "R_Init": "",
+           "R_UnloadWorldResources": "", "R_ShutdownRenderTargets": "", "R_InitRenderTargets": "", "RB_InitCodeImages": "", "SCR_UpdateScreen": "",
+           "R_SetWndParms": "x", "R_StoreWindowSettings": "x", "Com_ErrorAbort": "", CALLBACK: "b"}
 RT_SIGS = {("ID3D11DeviceContext", 14 * 8): "piiip", ("ID3D11DeviceContext", 15 * 8): "pi",
            ("IDXGISwapChain", 13 * 8): "iiiii", ("ID3D11Resource", 2 * 8): ""}
 

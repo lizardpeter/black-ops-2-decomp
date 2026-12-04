@@ -455,7 +455,7 @@ extern "C" void RunPipeline(void *entry,void *globals,unsigned kind,unsigned bit
         put(cap.state,0xd0+0x10e0+i,static_cast<unsigned char>((extra>>i)&1u));
     }
 
-    // Setup for R_UpdateVertexDecl, R_SetupPass, R_SetIndexDataIndexCount, Store_SetVertexData
+    // Setup for R_UpdateVertexDecl, R_SetupPass, R_SetIndexDataIndexCount, R_SetVertexData
     unsigned char vdecl[0x80]={};
     const int vType=static_cast<int>(cfg%4);
     put(cap.state,0xe0,vType);
@@ -555,7 +555,7 @@ extern "C" void RunPipeline(void *entry,void *globals,unsigned kind,unsigned bit
         switch(kind){
             case 0:Load_CreateMaterialPixelShader(&psDef,&mtlPs);cap.shaderOut=reinterpret_cast<uintptr_t>(mtlPs.ps);break;
             case 1:Load_CreateMaterialVertexShader(&vsDef,&mtlVs);cap.shaderOut=reinterpret_cast<uintptr_t>(mtlVs.vs);break;
-            case 2:Store_CreateStateBits();break;
+            case 2:Load_CreateStateBits();break;
             case 3:cap.ret=reinterpret_cast<uintptr_t>(R_HW_CreateBlendState(bits0));break;
             case 4:cap.ret=reinterpret_cast<uintptr_t>(R_HW_CreateDepthStencilState(bits1,static_cast<unsigned char>(extra)));break;
             case 5:R_ChangeDepthRange(st,drType);break;
@@ -563,13 +563,13 @@ extern "C" void RunPipeline(void *entry,void *globals,unsigned kind,unsigned bit
             case 7:R_ShutdownCmdBufState(st);break;
             case 8:R_DrawIndexedPrimitive(st,prim,&drawArgs);break;
             case 9:R_Resolve(&ctx,reinterpret_cast<GfxImage *>(imgRecord));break;
-            case 10:Store_SetState(st,&cap.stateBits);break;
-            case 11:Store_SetStreamSource(prim,vbArg,vbOff,vbStride);break;
+            case 10:R_SetState(st,&cap.stateBits);break;
+            case 11:R_SetStreamSource(prim,vbArg,vbOff,vbStride);break;
             case 12:R_HW_ForceSamplerState(context,sampIdx,sampState);break;
             case 13:R_UpdateVertexDecl(st);break;
             case 14:R_SetupPass(&ctx,passIdx);break;
             case 15:cap.ret=static_cast<uintptr_t>(R_SetIndexDataIndexCount(st,srcIndices,12));break;
-            default:cap.ret=static_cast<uintptr_t>(Store_SetVertexData(st,srcVerts,2));break;
+            default:cap.ret=static_cast<uintptr_t>(R_SetVertexData(st,srcVerts,2));break;
         }
     }
     cap.externalBytes=entry?*reinterpret_cast<int *>(g+0x18):store_totalExternalBytes;

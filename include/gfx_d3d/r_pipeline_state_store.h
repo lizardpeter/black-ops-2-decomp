@@ -252,7 +252,7 @@ static_assert(offsetof(srfTriangles_t,vertexDataOffset0)==0xc && offsetof(srfTri
 
 void Load_CreateMaterialPixelShader(GfxPixelShaderLoadDef *loadDef,MaterialPixelShader *mtlShader);
 void Load_CreateMaterialVertexShader(GfxVertexShaderLoadDef *loadDef,MaterialVertexShader *mtlShader);
-void Store_CreateStateBits();
+void Load_CreateStateBits();
 ID3D11BlendState *R_HW_CreateBlendState(unsigned int stateBits0);
 ID3D11DepthStencilState *R_HW_CreateDepthStencilState(unsigned int stateBits1,unsigned char stencilMask);
 void R_ChangeDepthRange(GfxCmdBufState *state,GfxDepthRangeType depthRangeType);
@@ -260,11 +260,11 @@ void R_ClearAllStreamSources(GfxCmdBufPrimState *state);
 void R_ShutdownCmdBufState(GfxCmdBufState *state);
 void R_DrawIndexedPrimitive(const GfxCmdBufState *__restrict state,GfxCmdBufPrimState *primState,const GfxDrawPrimArgs *args);
 void R_Resolve(const StoreCmdBufContext *context,GfxImage *image);
-void Store_SetState(GfxCmdBufState *state,const GfxStateBits *stateBits);
-void Store_SetStreamSource(GfxCmdBufPrimState *state,ID3D11Buffer *buffer,unsigned int vertexOffset,unsigned int stride);
+void R_SetState(GfxCmdBufState *state,const GfxStateBits *stateBits);
+void R_SetStreamSource(GfxCmdBufPrimState *state,ID3D11Buffer *buffer,unsigned int vertexOffset,unsigned int stride);
 void R_HW_ForceSamplerState(ID3D11DeviceContext *device,unsigned int samplerIndex,unsigned int samplerState);
 int R_SetIndexDataIndexCount(GfxCmdBufState *state,const unsigned short *indices,int indexCount);
-int Store_SetVertexData(GfxCmdBufState *state,const void *data,int vertexCount);
+int R_SetVertexData(GfxCmdBufState *state,const void *data,int vertexCount);
 void R_UpdateVertexDecl(GfxCmdBufState *state);
 void R_SetupPass(const StoreCmdBufContext *context,unsigned int passIndex);
 void R_SetVertexShaderConstantFromCode(const StoreCmdBufContext *context,const MaterialShaderArgument *routingData);
@@ -760,7 +760,7 @@ void R_DrawLitStaticModelCallback(const void *userData,const StoreCmdBufContext 
 void R_DrawEmissiveOpaqueCallback(const void *userData,const StoreCmdBufContext *context,const GfxViewInfo *viewInfo);
 void R_DrawEmissiveOpaque(const GfxViewInfo *viewInfo,GfxCmdBuf *cmdBuf);
 void R_DrawEmissiveFXCallback(const void *userData,const StoreCmdBufContext *context,const GfxViewInfo *viewInfo);
-void R_DrawEmissiveFXInternal(const GfxViewInfo *viewInfo,GfxCmdBuf *cmdBuf,int drawSurfType,int workerCount,unsigned char renderTargetId);
+void R_DrawEmissiveFX(const GfxViewInfo *viewInfo,GfxCmdBuf *cmdBuf,int drawSurfType,int workerCount,unsigned char renderTargetId);
 void R_DrawEmissiveFX(const GfxViewInfo *viewInfo,GfxCmdBuf *cmdBuf);
 void R_DrawViewmodelFX(const GfxViewInfo *viewInfo,GfxCmdBuf *cmdBuf);
 void Image_GetPicmip(const GfxImage *image,Picmip *picmip);
@@ -1161,7 +1161,7 @@ static_assert(offsetof(DrawDepthWorkerCmd,workerData)==0x8 && offsetof(DrawDepth
 
 
 
-void R_DrawPostBlur_Target(const GfxViewInfo *viewInfo,unsigned char renderTarget);
+void R_DrawPostBlur(const GfxViewInfo *viewInfo,unsigned char renderTarget);
 void R_DrawSuperflare(const GfxViewInfo *viewInfo,unsigned char renderTarget,int superflareDrawlistModes);
 void RB_SonarRenderToTexture(const GfxBackEndData *data,const GfxViewInfo *viewInfo);
 int RB_DrawLitCommandBuffer(const GfxBackEndData *data,const GfxViewInfo *viewInfo,unsigned char cmdBufType,unsigned int cmdBufCount,void (*drawFunction)(const GfxViewInfo *,GfxCmdBuf *,int),int phase,const char *label,unsigned int drawList,int timer);

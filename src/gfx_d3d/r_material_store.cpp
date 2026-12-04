@@ -5,10 +5,10 @@
 #ifdef T6_STORE
 #include "gfx_d3d/r_store_local.h"
 
-// 140719AB0  gfx_d3d/r_material.cpp (not in the server under this name; file inferred: the server's Load_CreateStateBits (r_material.cpp:1166))
+// 140719AB0  gfx_d3d/r_material.cpp:1166 (CoDMPServer_PC 00A28B20; the Store's copy reads varGfxStateBits itself)
 // Original Store MP 140719AB0, ZM 140717660, SP 1405C0620: the server's Load_CreateStateBits with
 // R_HW_CreateRasterizerState inlined, reading varGfxStateBits itself.
-void Store_CreateStateBits() {
+void Load_CreateStateBits() {
     GfxStateBits *stateBits=varGfxStateBits;
     if(!Dvar_GetBool(store_imageCreateDvar)) {
         stateBits->rasterizerState=nullptr;

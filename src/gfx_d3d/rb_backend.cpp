@@ -155,16 +155,16 @@ extern HANDLE store_144070048;     // yet): 140721570 and 140721860 answer them
 extern void *s_renderThreadBackEndData;  // the frame the render thread is drawing (name made up)
 extern "C" int alwaysfails;  // universal/assertive.cpp: always 0; the engine's D3D calls loop do { } while (alwaysfails)
 void RB_RenderThreadFrame();       // 140736950 (name made up): the back end, then RB_SwapBuffers
-void sub_140721570();
-void sub_140721860();
+void R_Init();
+void R_UnloadWorldResources();
 void R_ShutdownRenderTargets();
-void sub_140752AA0();
-void sub_1407370D0();
-[[noreturn]] void sub_14039AE90();
+void R_InitRenderTargets();
+void RB_InitCodeImages();
+[[noreturn]] void Com_ErrorAbort();
 void SCR_UpdateScreen();
 void R_SetWndParms(GfxWindowParms *wndParms);              // 140720AE0
 void R_StoreWindowSettings(const GfxWindowParms *wndParms);  // 14071E440
-void sub_14071E360(DXGI_SWAP_CHAIN_DESC *swapChainDesc, const GfxWindowParms *wndParms);  // r_init.cpp
+void R_SetupSwapChainDesc(DXGI_SWAP_CHAIN_DESC *swapChainDesc, const GfxWindowParms *wndParms);  // r_init.cpp
 
 // 140736BA0 (Store only; ZM 140734750, SP 1405D7680)
 // Maps (WRITE_DISCARD, retried while alwaysfails is set) and fills a dynamic mesh's 16-bit index buffer and
@@ -246,7 +246,7 @@ static void RB_ResizeBuffers()
 	bool sizeChanged = !((unsigned int)wndParms.displayWidth == vidConfig.displayWidth
 	                     && (unsigned int)wndParms.displayHeight == vidConfig.displayHeight);
 	DXGI_SWAP_CHAIN_DESC swapChainDesc;
-	sub_14071E360(&swapChainDesc, &wndParms);
+	R_SetupSwapChainDesc(&swapChainDesc, &wndParms);
 	R_StoreWindowSettings(&wndParms);
 	MSG msg;
 	while (PeekMessageA(&msg, 0, 0, 0, PM_NOREMOVE))
@@ -260,8 +260,8 @@ static void RB_ResizeBuffers()
 	IDXGISwapChain_ResizeBuffers(DX(swapChain), swapChainDesc.BufferCount, swapChainDesc.BufferDesc.Width,
 	                             swapChainDesc.BufferDesc.Height, swapChainDesc.BufferDesc.Format,
 	                             DXGI_SWAP_CHAIN_FLAG_ALLOW_MODE_SWITCH);
-	sub_140752AA0();
-	sub_1407370D0();
+	R_InitRenderTargets();
+	RB_InitCodeImages();
 	if (DX(resolutionCallback))
 		DX(resolutionCallback)(sizeChanged);
 	DX(doResizeBuffers) = false;
@@ -289,7 +289,7 @@ void RB_RenderThread(unsigned int threadContext)
 				continue;
 			}
 			if (s_renderThreadBackEndData)
-				sub_14039AE90();
+				Com_ErrorAbort();
 			continue;
 		}
 		for (;;)
@@ -304,13 +304,13 @@ void RB_RenderThread(unsigned int threadContext)
 			}
 			else if (WaitForSingleObject(store_144070008, 0) == WAIT_OBJECT_0)
 			{
-				sub_140721570();
+				R_Init();
 				WaitForSingleObject(store_144070008, INFINITE);
 				ResetEvent(store_144070008);
 			}
 			else if (WaitForSingleObject(store_144070048, 0) == WAIT_OBJECT_0)
 			{
-				sub_140721860();
+				R_UnloadWorldResources();
 				ResetEvent(store_144070048);
 			}
 			else if (!DX(doResizeBuffers))

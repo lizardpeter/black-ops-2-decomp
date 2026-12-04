@@ -245,7 +245,7 @@ void R_SetupPass(const StoreCmdBufContext *context,unsigned int passIndex) {
     state->pass=pass;
     state->passIndex=passIndex;
     const Material *material=state->material;
-    Store_SetState(state,&material->stateBitsTable[passIndex+material->stateBitsEntry[state->techType]]);
+    R_SetState(state,&material->stateBitsTable[passIndex+material->stateBitsEntry[state->techType]]);
     const MaterialPixelShader *pixelShader=pass->pixelShader;
     if(state->pixelShader!=pixelShader) {  // PSSetShader (slot 9)
         T6_COM_CALL(state->prim.device,9,void(WINAPI *)(ID3D11DeviceContext *,ID3D11PixelShader *,void *,unsigned),
@@ -258,11 +258,11 @@ void R_SetupPass(const StoreCmdBufContext *context,unsigned int passIndex) {
     }
 }
 
-// 140774700  gfx_d3d/r_shade.cpp (not in the server under this name; file inferred: the server's R_SetVertexData (00AA3C40, r_shade.cpp:1391))
+// 140774700  gfx_d3d/r_shade.cpp:1391 (CoDMPServer_PC 00AA3C40; the Store's copy has the vertex size folded in)
 // Original Store MP 140774700, ZM 140772240, SP 140615E90: the server's R_SetVertexData (00AA3C40) for 32-byte
 // vertices; returns the byte offset. The server's asserts that the data fits are gone and nothing starts the buffer
 // over (records/bugs.tsv B0030).
-int Store_SetVertexData(GfxCmdBufState *state,const void *data,int vertexCount) {
+int R_SetVertexData(GfxCmdBufState *state,const void *data,int vertexCount) {
     Sys_EnterCriticalSection(CRITSECT_DXCONTEXT);
     const int bytes=vertexCount<<5;
     GfxVertexBufferState *vb=state->backEndData->dynamicVertexBuffer;

@@ -78,7 +78,7 @@ slot 34 (R_DrawCall 1407671A0). Reflection probes go to texture slot 15 with sam
 
 ## State bits to D3D11 state
 
-`GfxStateBits.loadBits[0]` (R_HW_CreateBlendState 1407665C0, Store_CreateStateBits 140719AB0):
+`GfxStateBits.loadBits[0]` (R_HW_CreateBlendState 1407665C0, Load_CreateStateBits 140719AB0):
 
 - blend enabled if bits 8–10 are non-zero; source factor bits 0–3, destination 4–7, operation 8–10; alpha source
   16–19, destination 20–23, operation 24–26; factors map through {0,1,2,3,4,5,6,7,8,9,10,0,1,1,3,2}, operations

@@ -13,7 +13,7 @@ void R_SetStreamsForBspSurface(GfxCmdBufPrimState *state,const srfTriangles_t *t
     const unsigned stride0=s_vertexDataStride0[declType];
     const unsigned offset0=static_cast<unsigned>(tris->vertexDataOffset0);
     if(stride1==0) {
-        Store_SetStreamSource(state,g_worldDraw->vd0.vb,offset0,stride0);
+        R_SetStreamSource(state,g_worldDraw->vd0.vb,offset0,stride0);
         return;
     }
     const unsigned offset1=static_cast<unsigned>(tris->vertexDataOffset1);
@@ -49,7 +49,7 @@ void R_DrawTriangles(const StoreCmdBufContext *context,const StoreBspSurface *su
     }
     state->prim.vertDeclType=1;
     R_UpdateVertexDecl(state);
-    Store_SetStreamSource(&state->prim,surface->vb,0u,0x20u);
+    R_SetStreamSource(&state->prim,surface->vb,0u,0x20u);
     const MaterialPass *pass=state->pass;
     if(pass->perPrimArgCount!=0) {
         const MaterialShaderArgument *arg=pass->args;

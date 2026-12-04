@@ -48,7 +48,7 @@ unsigned int R_DrawXModelSurfLitInternal(const unsigned long long *__restrict dr
                 }
                 state->prim.vertDeclType=(state->pass->materialType==3)?2:1;
                 R_UpdateVertexDecl(state);
-                Store_SetStreamSource(&state->prim,vb,0u,0x20u);
+                R_SetStreamSource(&state->prim,vb,0u,0x20u);
                 const MaterialPass *pass=state->pass;
                 if(pass->perPrimArgCount!=0){
                     const MaterialShaderArgument *arg=pass->args;
