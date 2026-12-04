@@ -3229,6 +3229,72 @@ def b10_shadow_prepass_setup(clear_screen=1, part_idx=0, full_prepass=False):
     return setup
 
 
+B10_SHADOW_CONST_CTL = OBJECTS + 0xD300  # test control: the consts[16] the faked R_InitCmdBufSourceState leaves
+GFX_CMD_BUF_SOURCE_STATE_SIZE = 0x1B70
+
+
+def _b10_init_source_fake(mu):
+    """R_InitCmdBufSourceState(source, input, flags): a cleared source whose consts[16] (+0x900) holds the preset."""
+    source = mu.reg_read(X.UC_X86_REG_RCX)
+    mu.mem_write(source, bytes(GFX_CMD_BUF_SOURCE_STATE_SIZE))
+    mu.mem_write(source + 0x900, bytes(mu.mem_read(B10_SHADOW_CONST_CTL, 16)))
+
+
+def _crt_text_arg(m, mu):
+    text = m.read_cstr(mu.reg_read(X.UC_X86_REG_RCX))
+    return (text.decode("latin-1") if isinstance(text, bytes) else text).strip()
+
+
+def _crt_atof(m, mu):
+    """atof: the double goes in xmm0."""
+    import re as _re
+    hit = _re.match(r"[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?", _crt_text_arg(m, mu))
+    mu.reg_write(X.UC_X86_REG_XMM0, struct.unpack("<Q", struct.pack("<d", float(hit.group(0)) if hit else 0.0))[0])
+
+
+def _crt_atoi(m, mu):
+    import re as _re
+    hit = _re.match(r"[+-]?\d+", _crt_text_arg(m, mu))
+    mu.reg_write(X.UC_X86_REG_RAX, (int(hit.group(0)) if hit else 0) & 0xFFFFFFFF)
+
+
+# the models set their own result registers (atof: xmm0)
+SHADOW_DVAR_IMPORTS = {"api-ms-win-crt-convert-l1-1-0.dll!atof": (_crt_atof, 1),
+                       "api-ms-win-crt-convert-l1-1-0.dll!atoi": (_crt_atoi, 1)}
+
+
+def shadow_offset_setup(scale=("float", 2.0), bias=("int", 4), preset=(0.0, 0.0, 0.0, 0.0), **kw):
+    """b10_shadow_prepass_setup, then sm_polygonOffsetScale (142161668) and sm_polygonOffsetBias (1427E6E90) as
+    (type, value), "string" values parsed by atof/atoi, or None for no dvar; preset is the incoming consts[16]."""
+    types = {"bool": 1, "float": 2, "int": 6, "enum": 7, "string": 8}
+    base = b10_shadow_prepass_setup(**kw)
+    def setup(w):
+        base(w)
+        for va, obj, spec in ((SCALE_DVAR_VA, DVAR_SCALE, scale), (BIAS_DVAR_VA, DVAR_BIAS, bias)):
+            if spec is None:
+                write_dvar(w, va, obj, False)
+                continue
+            kind, v = spec
+            if kind == "string":
+                w.write(obj + 0x40, str(v).encode() + b"\0")
+                write_dvar(w, va, obj, True, 8, obj + 0x40)
+            elif kind == "float":
+                write_dvar(w, va, obj, True, 2, v)
+            else:
+                write_dvar(w, va, obj, True, types[kind], int(v))
+        w.write(B10_SHADOW_CONST_CTL, struct.pack("<4f", *preset))
+    return setup
+
+
+SHADOW_OFFSET_INPUTS = ({}, {"scale": None}, {"scale": ("int", 3)}, {"scale": ("string", "1.5")},
+                        {"bias": None}, {"bias": ("enum", 2)}, {"bias": ("bool", 1)}, {"bias": ("float", 2.5)},
+                        {"bias": ("string", "7")},
+                        {"scale": ("float", 0.0), "bias": ("int", 0)},
+                        {"scale": ("float", 0.0), "bias": ("int", 0), "preset": (0.0, 1.0, 0.0, 0.0)},
+                        {"scale": ("float", 0.0), "bias": ("int", 0), "preset": (0.0, 0.0, 1.0, 0.0)},
+                        {"scale": ("float", 0.0), "bias": ("int", 0), "preset": (0.0, 0.0, 0.0, 1.0)})
+
+
 def b10_sky_setup(stereo=False, dot=0.9, frame_time=50):
     def setup(w):
         w.u8(DX_VA + 0x51, 1 if stereo else 0)
@@ -3378,9 +3444,10 @@ CASES.extend([
      "fakes": {"R_SetRenderTarget": lambda mu: None, "R_DrawSurfsDepthOnly": lambda mu: None},
      "inputs": [{"args": [B10_CB_USERDATA_OBJ, B9_CTX_OBJ, B9_VIEWINFO_OBJ], "setup": b10_shadow_prepass_setup(cs)}
                 for cs in (0, 1)]},
-    {"name": "R_DrawSpotShadowMap", "ret": "void", "builds": STORE,
-     "fakes": {"R_InitCmdBufSourceState": lambda mu: None, "R_DrawCall": lambda mu: None},
-     "inputs": [{"args": [B9_VIEWINFO_OBJ, 0, B9_CMDBUF_OBJ], "setup": b10_shadow_prepass_setup()}]},
+    {"name": "R_DrawSpotShadowMap", "ret": "void", "builds": STORE, "imports": SHADOW_DVAR_IMPORTS,
+     "fakes": {"R_InitCmdBufSourceState": _b10_init_source_fake, "R_DrawCall": lambda mu: None},
+     "inputs": [{"args": [B9_VIEWINFO_OBJ, 0, B9_CMDBUF_OBJ], "setup": shadow_offset_setup(**kw)}
+                for kw in SHADOW_OFFSET_INPUTS]},
     {"name": "SunFlareDynamic_ctor", "ret": "uint64", "builds": STORE,
      "inputs": [{"args": [B10_SUNFLARE_DYN_OBJ], "setup": b10_sky_setup()}]},
     {"name": "RB_SunBillboard", "ret": "void", "builds": STORE,
@@ -3419,10 +3486,10 @@ CASES.extend([
      "fakes": {"R_SetRenderTarget": lambda mu: None, "R_DrawSurfsDepthOnly": lambda mu: None},
      "inputs": [{"args": [B10_CB_USERDATA_OBJ, B9_CTX_OBJ, B9_VIEWINFO_OBJ], "setup": b10_shadow_prepass_setup(-1, pi)}
                 for pi in (0, 1)]},
-    {"name": "R_DrawSunShadowMap", "ret": "void", "builds": STORE,
-     "fakes": {"R_InitCmdBufSourceState": lambda mu: None, "R_DrawCall": lambda mu: None},
-     "inputs": [{"args": [B9_VIEWINFO_OBJ, pi, B9_CMDBUF_OBJ], "setup": b10_shadow_prepass_setup(-1, pi)}
-                for pi in (0, 1)]},
+    {"name": "R_DrawSunShadowMap", "ret": "void", "builds": STORE, "imports": SHADOW_DVAR_IMPORTS,
+     "fakes": {"R_InitCmdBufSourceState": _b10_init_source_fake, "R_DrawCall": lambda mu: None},
+     "inputs": [{"args": [B9_VIEWINFO_OBJ, pi, B9_CMDBUF_OBJ], "setup": shadow_offset_setup(clear_screen=-1, part_idx=pi, **kw)}
+                for pi in (0, 1) for kw in (SHADOW_OFFSET_INPUTS if pi == 0 else ({},))]},
 ])
 
 
