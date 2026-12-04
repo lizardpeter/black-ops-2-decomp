@@ -64,7 +64,7 @@ the register arguments, pushes the stack ones, calls, restores), and the tests c
 
 ## matches: differential tests
 
-`tests/differential/run.py --build <id> [--check-records] [-k text]` (text in the function's name or source file) maps the original exe and the build's
+`tests/differential/run.py --build <id> [--check-records] [--coverage] [-k text]` (text in the function's name or source file) maps the original exe and the build's
 `recon.dll` into one Unicorn machine (`harness.py`) and runs each exported function and its original on the same
 inputs. Cases live in `test_*.py` as `CASES`, keyed by scoped plain name, so one case serves every build. A case
 passes when every input gives the same:
@@ -121,6 +121,14 @@ Harness specifics:
 - **Standing fakes:** `Machine.provide(va, fn)` replaces a function in every call; a case's `fakes` apply to it alone.
 - **Instruction cap:** 20 million per call. It's a runaway guard, and `-O0` reconstructions take several times the
   original's instructions.
+
+`--coverage` measures how much of each passing function the inputs exercise. It records every instruction the
+original executes (`Machine.call(cover=...)`) and compares them with the function's branch targets: both sides of every
+conditional jump, found by following its code from the entry (`branch_targets`; a switch's jump table ends the path,
+so its cases aren't counted). It writes `build/<build>/coverage.tsv` with the targets each function's inputs miss. A
+function that matches on its inputs is only checked on the paths those inputs take, so a missed target is a path the
+comparison has never seen. Store, first measured: 262 of 421 passing functions reach every target, 3,584 of 4,649
+targets overall.
 
 `--check-records` fails when `records/functions.tsv` claims `matches` for a function of that build that didn't pass.
 CI (`.github/workflows/check.yml`) builds and tests `CoDMPServer_PC`, `t6mp` and `t6mp_msstore` on every push.

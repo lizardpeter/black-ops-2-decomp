@@ -462,14 +462,16 @@ class Machine:
             mu.reg_write(self._ip, ret)
 
     def call(self, va, args, ret="int", setup=None, fakes=None, observe=None, at=None, limit=INSTRUCTION_LIMIT,
-             convention=None):
+             convention=None, cover=None):
         """Call the function at va. ret: int, uint, int64, uint64, bool, char, uchar, short, ushort, float, double,
         void, or cstr (a returned char pointer, compared as its string).
         convention (x86): one entry per argument, "stack" or the register the function takes it in ("eax", "ecx",
         "edx", "ebx", "esi", "edi", "xmm0".."xmm3"): link-time code generation gives static-looking functions custom
         conventions. Register arguments are set after the reset; the rest are pushed as usual.
         Returns (value, [buffer contents after the call], {address: byte} written in mapped images, [observed]).
-        A crash returns ("fault: ...", [], writes, observed)."""
+        A crash returns ("fault: ...", [], writes, observed).
+        cover: (set, begin, end) to record the address of every instruction executed in [begin, end) (run.py
+        --coverage)."""
         mu = self.mu
         mu.mem_write(self.heap, b"\0" * self.heap_size)
         mu.mem_write(SCRATCH, b"\0" * SCRATCH_SIZE)
@@ -559,6 +561,10 @@ class Machine:
             from collections import deque
             trace = deque(maxlen=int(os.environ["T6_TRACE"]))
             trace_hook = mu.hook_add(UC_HOOK_CODE, lambda mu_, a, n, u: trace.append(a))
+        cover_hook = None
+        if cover is not None:
+            seen, begin, end = cover
+            cover_hook = mu.hook_add(UC_HOOK_CODE, lambda mu_, a, n, u: seen.add(a), begin=begin, end=end - 1)
         try:
             mu.emu_start(va, SENTINEL, count=limit)
             fault = self._stub_fault or (None if mu.reg_read(self._ip) == SENTINEL or self._ended else
@@ -566,6 +572,8 @@ class Machine:
                                          f"(at {mu.reg_read(self._ip):08X})")
         except UcError as e:
             fault = f"fault: {e} at {mu.reg_read(self._ip):08X}"
+        if cover_hook is not None:
+            mu.hook_del(cover_hook)
         if trace is not None:
             mu.hook_del(trace_hook)
             if fault:

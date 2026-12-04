@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Differential tests: every exported reconstructed function against the original, on the same inputs.
 
-    python3 tests/differential/run.py [--build <id>] [--enhanced] [--check-records] [-k <name>]
+    python3 tests/differential/run.py [--build <id>] [--enhanced] [--check-records] [--coverage] [-k <name>]
 
 Builds the comparison for one build (default: the reference build, CoDMPServer_PC): its original exe and
 build/<build>/recon.dll (tools/build_recon.py), mapped into one emulator (harness.py). Cases live in
@@ -24,6 +24,9 @@ calls. An input on which the original itself faults is skipped; a case with no u
 --enhanced tests build/<build>/enhanced/recon.dll instead: every function must still match the original except the
 ones enhanced/ overrides, which tests/enhanced/ checks against their patches (records/patches.tsv).
 
+--coverage records which of each function's branch targets the inputs reach in the original (both sides of every
+conditional jump, found by following its code from the entry) and writes build/<build>/coverage.tsv: a function whose
+inputs miss a branch is only checked on the paths they take.
 --check-records fails if records/functions.tsv claims `matches` (or `integrated`) for a function of this build that
 did not pass here or in the native replay tests (build/<build>/replay-results.tsv, tests/replay/run.py). Results go to build/<build>/test-results.tsv.
 """
@@ -157,6 +160,41 @@ def without_asserts(spec):
     return {k: v for k, v in spec.items() if k != "Assert_MyHandler"}
 
 
+def branch_targets(m, va, size):
+    """The function's branch targets: where each conditional jump goes, and its fall-through. Followed from the entry
+    within [va, va + size); an indirect jump (a switch's table) ends the path, so its cases aren't counted."""
+    import capstone
+    md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_64 if m.x64 else capstone.CS_MODE_32)
+    md.detail = True
+    code = bytes(m.mu.mem_read(va, size))
+    targets, todo, done = set(), [va], set()
+    while todo:
+        a = todo.pop()
+        while va <= a < va + size and a not in done:
+            done.add(a)
+            ins = next(md.disasm(code[a - va:a - va + 16], a), None)
+            if ins is None:
+                break
+            nxt = a + ins.size
+            g = set(ins.groups)
+            if capstone.CS_GRP_RET in g or ins.mnemonic in ("int3", "ud2", "hlt"):
+                break
+            if capstone.CS_GRP_JUMP in g:
+                dest = int(ins.op_str, 16) if ins.op_str.startswith("0x") else None
+                if ins.mnemonic == "jmp":
+                    if dest is not None and va <= dest < va + size:
+                        a = dest
+                        continue
+                    break
+                for t in (dest, nxt):
+                    if t is not None and va <= t < va + size:
+                        targets.add(t)
+                        todo.append(t)
+                break
+            a = nxt
+    return targets
+
+
 def first_diff(a, b):
     """The index of the first call where two call lists differ (the shorter one's length if one is a prefix)."""
     return next((i for i, (x, y) in enumerate(zip(a, b)) if x != y), min(len(a), len(b)))
@@ -168,6 +206,10 @@ def main():
     global ASSERTS
     ASSERTS = bool(symbols.build_spec(build).get("asserts"))
     enhanced = "--enhanced" in sys.argv
+    coverage = "--coverage" in sys.argv
+    sizes = {int(r["va"], 16): int(r["size"]) for r in symbols.read_tsv(ROOT / "analysis" / build / "functions.tsv")
+             if r.get("size")} if coverage else {}
+    cover_rows = []
     out = ROOT / "build" / build / ("enhanced" if enhanced else "")
     recon = Image(out / "recon.dll")
     m = Machine(Image(original_exe(build)), recon)
@@ -217,11 +259,13 @@ def main():
         for name_, (fn, nargs) in (case.get("imports") or {}).items():
             m.on_import(name_, (lambda f: lambda mu: f(m, mu))(fn), nargs)
         verdict, used = "pass", 0
+        seen = set()
+        cover = (seen, va, va + sizes[va]) if va in sizes else None
         for index, inp in enumerate(case["inputs"]):
             if isinstance(inp, dict) and inp.get("builds") and build not in inp["builds"]:
                 continue  # an input one build can't be compared on (the input's comment says why)
             args, setup = (inp["args"], inp.get("setup")) if isinstance(inp, dict) else (inp, None)
-            want = m.call(va, args, case["ret"], setup, fakes, observe, convention=conventions.get(va))
+            want = m.call(va, args, case["ret"], setup, fakes, observe, convention=conventions.get(va), cover=cover)
             if isinstance(want[0], str) and want[0].startswith("fault"):
                 continue  # the original itself crashes on this input: not a usable case
             got = m.call(target, args, case["ret"], setup, fakes, observe,
@@ -249,12 +293,23 @@ def main():
                 break
         if verdict == "pass" and not used:
             verdict = f"untestable: the original faults on all {len(case['inputs'])} inputs"
+        if cover is not None and verdict == "pass":
+            targets = branch_targets(m, va, sizes[va])
+            missed = sorted(targets - seen)
+            cover_rows.append([r["va"], name, used, len(targets) - len(missed), len(targets),
+                               " ".join(f"{a:X}" for a in missed)])
         failed += verdict != "pass" and not verdict.startswith("blocked")
         results.append([build, r["va"], r["symbol"], used, verdict.split("\n")[0]])
         tag = "ok  " if verdict == "pass" else ("UNTESTABLE" if verdict.startswith("untestable") else
                                                 "blocked   " if verdict.startswith("blocked") else "FAIL")
         print(f"{tag} {r['va']} {name}  ({used} cases)" + ("" if verdict == "pass" else f"\n     {verdict}"))
 
+    if coverage:
+        (out / "coverage.tsv").write_text("va\tname\tinputs\treached\tbranch_targets\tmissed\n" +
+                                          "".join("\t".join(map(str, x)) + "\n" for x in cover_rows))
+        full = sum(1 for x in cover_rows if x[3] == x[4])
+        print(f"coverage: {full} of {len(cover_rows)} passing functions reach every branch target "
+              f"(build/{build}/coverage.tsv)")
     (out / "test-results.tsv").write_text("build\tva\tsymbol\tcases\tresult\n" +
                                           "".join("\t".join(map(str, x)) + "\n" for x in results))
     passed = {x[1] for x in results if x[4] == "pass"}
