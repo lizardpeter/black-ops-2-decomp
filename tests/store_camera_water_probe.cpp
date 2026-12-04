@@ -23,7 +23,10 @@ void Water_GeometryTrace(const Ray*r,const Byte*end,GeometryResult*result){
     W(result,16,fbits);
 }
 int Water_BrushTrace(const float*a,const float*b,int mask,void*x,float*hit,void*y,void*z){
-    assert(mask==32&&!x&&!y&&!z&&a[0]==b[0]&&a[1]==b[1]);
+    // x (r9) is unused: 14038B680 overwrites r9 (14038B919) before reading it, and the original caller never
+    // sets it (14038BC8A), so it holds whatever the previous call left there. Only the reconstruction passes null.
+    (void)x;
+    assert(mask==32&&!y&&!z&&a[0]==b[0]&&a[1]==b[1]);
     Push(3,Bits(a[2]),Bits(b[2]),mask);hit[2]=F(hbits);return key&1;
 }
 }
