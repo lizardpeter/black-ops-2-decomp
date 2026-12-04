@@ -84,12 +84,12 @@ void R_ReleaseDxResources()
     for(int i=0;i<DX(windowCount);++i){
         do{
             IUnknown_Release(DX(windows)[i].view);
-            bool retry=store_142155DFC!=0;
+            bool retry=alwaysfails!=0;
             DX(windows)[i].view=nullptr;
             if(!retry)break;
         }while(true);
     }
-    sub_140753660();
+    R_ShutdownRenderTargets();
     if(modelLightGlob.image!=nullptr){
         Image_Release(modelLightGlob.image);
         modelLightGlob.image=nullptr;
@@ -98,7 +98,7 @@ void R_ReleaseDxResources()
         if(store_dynamicVertexBufferPool[i].buffer!=nullptr){
             do{
                 IUnknown_Release(store_dynamicVertexBufferPool[i].buffer);
-                bool retry=store_142155DFC!=0;
+                bool retry=alwaysfails!=0;
                 store_dynamicVertexBufferPool[i].buffer=nullptr;
                 if(!retry)break;
             }while(true);
@@ -107,13 +107,13 @@ void R_ReleaseDxResources()
     if(store_particleCloudVertexBuffer!=nullptr){
         do{
             IUnknown_Release(store_particleCloudVertexBuffer);
-        }while(store_142155DFC!=0);
+        }while(alwaysfails!=0);
         store_particleCloudVertexBuffer=nullptr;
     }
     if(store_particleCloudIndexBuffer!=nullptr){
         do{
             IUnknown_Release(store_particleCloudIndexBuffer);
-        }while(store_142155DFC!=0);
+        }while(alwaysfails!=0);
         store_particleCloudIndexBuffer=nullptr;
     }
     if(!g_allocateMinimalResources){
@@ -122,7 +122,7 @@ void R_ReleaseDxResources()
     if(DX(flushGpuQuery)!=nullptr){
         do{
             IUnknown_Release(DX(flushGpuQuery));
-            bool retry=store_142155DFC!=0;
+            bool retry=alwaysfails!=0;
             DX(flushGpuQuery)=nullptr;
             if(!retry)break;
         }while(true);
@@ -131,7 +131,7 @@ void R_ReleaseDxResources()
         if(DX(fencePool)[i]!=nullptr){
             do{
                 IUnknown_Release(DX(fencePool)[i]);
-                bool retry=store_142155DFC!=0;
+                bool retry=alwaysfails!=0;
                 DX(fencePool)[i]=nullptr;
                 if(!retry)break;
             }while(true);
@@ -160,7 +160,7 @@ void R_ReleaseDxResources()
             if(s_occlusionQueries[i].query[j]!=nullptr){
                 do{
                     IUnknown_Release(s_occlusionQueries[i].query[j]);
-                    bool retry=store_142155DFC!=0;
+                    bool retry=alwaysfails!=0;
                     s_occlusionQueries[i].query[j]=nullptr;
                     if(!retry)break;
                 }while(true);
@@ -172,7 +172,7 @@ void R_ReleaseDxResources()
         if(s_constantBuffers[i]!=nullptr){
             do{
                 IUnknown_Release(s_constantBuffers[i]);
-                bool retry=store_142155DFC!=0;
+                bool retry=alwaysfails!=0;
                 s_constantBuffers[i]=nullptr;
                 if(!retry)break;
             }while(true);

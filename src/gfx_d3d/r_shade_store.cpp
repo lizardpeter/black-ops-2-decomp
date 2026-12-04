@@ -201,7 +201,7 @@ int R_SetIndexDataIndexCount(GfxCmdBufState *state,const unsigned short *indices
     const int used=ib->used;
     ID3D11Buffer *buffer=ib->buffer;
     D3D11_MAPPED_SUBRESOURCE mapped={};
-    MapRetried(buffer,used!=0?D3D11_MAP_WRITE_NO_OVERWRITE:D3D11_MAP_WRITE_DISCARD,&mapped);
+    MapBuffer(buffer,used!=0?D3D11_MAP_WRITE_NO_OVERWRITE:D3D11_MAP_WRITE_DISCARD,&mapped);
     auto *dest=static_cast<unsigned char *>(mapped.pData)+static_cast<long long>(used*2);
     if(dest!=nullptr) memcpy(dest,indices,static_cast<__SIZE_TYPE__>(indexCount*2));
     T6_COM_CALL(DX(context),15,void(WINAPI *)(ID3D11DeviceContext *,void *,unsigned),buffer,0u);
@@ -269,7 +269,7 @@ int Store_SetVertexData(GfxCmdBufState *state,const void *data,int vertexCount) 
     const int used=vb->used;
     ID3D11Buffer *buffer=vb->buffer;
     D3D11_MAPPED_SUBRESOURCE mapped={};
-    MapRetried(buffer,used!=0?D3D11_MAP_WRITE_NO_OVERWRITE:D3D11_MAP_WRITE_DISCARD,&mapped);
+    MapBuffer(buffer,used!=0?D3D11_MAP_WRITE_NO_OVERWRITE:D3D11_MAP_WRITE_DISCARD,&mapped);
     auto *dest=static_cast<unsigned char *>(mapped.pData)+static_cast<long long>(used);
     if(dest!=nullptr) memcpy(dest,data,static_cast<__SIZE_TYPE__>(bytes));
     T6_COM_CALL(DX(context),15,void(WINAPI *)(ID3D11DeviceContext *,void *,unsigned),buffer,0u);

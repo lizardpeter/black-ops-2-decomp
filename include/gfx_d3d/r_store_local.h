@@ -17,7 +17,7 @@
 #include <math.h>
 #include <string.h>
 
-extern int store_142155DFC;
+extern "C" int alwaysfails;  // universal/assertive.cpp: always 0; the engine's D3D calls loop do { } while (alwaysfails)
 extern const dvar_t *store_imageCreateDvar;
 extern const dvar_t *sm_polygonOffsetBias;
 extern const dvar_t *sm_polygonOffsetScale;
@@ -155,13 +155,13 @@ enum MaterialArgumentType : unsigned short {
 const unsigned CONST_SRC_FIRST_CODE_MATRIX=211;
 struct RenderTargetViewDesc {unsigned Format,ViewDimension,unused[4];};
 
-// Map retried while the device reports it busy (store_142155DFC), as every Store Map and Create call is.
-HRESULT MapRetried(ID3D11Buffer *buffer,unsigned mapType,D3D11_MAPPED_SUBRESOURCE *mapped) {
+// Map, in the engine's D3D call loop: do { } while (alwaysfails), which runs once (alwaysfails is always 0).
+HRESULT MapBuffer(ID3D11Buffer *buffer,unsigned mapType,D3D11_MAPPED_SUBRESOURCE *mapped) {
     HRESULT hr;
     do {
         hr=T6_COM_CALL(DX(context),14,HRESULT(WINAPI *)(ID3D11DeviceContext *,void *,unsigned,unsigned,unsigned,D3D11_MAPPED_SUBRESOURCE *),
                        buffer,0u,mapType,0u,mapped);
-    } while(store_142155DFC);
+    } while(alwaysfails);
     return hr;
 }
 

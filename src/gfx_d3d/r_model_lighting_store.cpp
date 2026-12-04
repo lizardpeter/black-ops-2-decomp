@@ -96,7 +96,7 @@ void R_UploadModelLighting(const GfxModelLightingPatch *patchList,unsigned int p
     EnterCriticalSection(&s_criticalSectionDxDevice);
     do{
         T6_COM_CALL(DX(context),14,HRESULT(WINAPI *)(ID3D11DeviceContext *,void *,unsigned int,unsigned int,unsigned int,D3D11_MAPPED_SUBRESOURCE *),stagingImg,0u,2u,0u,&modelLightGlob.lockedBox);
-    }while(store_142155DFC!=0);
+    }while(alwaysfails!=0);
     if(modelLightGlob.buffer==nullptr){
         size_t bufBytes=static_cast<size_t>(modelLightGlob.lockedBox.DepthPitch)*4u;
         modelLightGlob.buffer=static_cast<unsigned char *>(::operator new[](bufBytes));

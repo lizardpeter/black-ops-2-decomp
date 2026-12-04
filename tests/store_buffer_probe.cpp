@@ -5,7 +5,7 @@
 #include <cstdlib>
 #include <csetjmp>
 extern "C" {GfxVertexBufferState store_skinnedVertexPool[2];}
-int store_142155DFC;
+extern "C" { int alwaysfails; }
 static void *ds[4],*rs[3];static void **dev=ds,**res=rs;
 ID3D11Device *device=reinterpret_cast<ID3D11Device *>(&dev);
 static dvar_t var;const dvar_t *store_imageCreateDvar;
@@ -25,7 +25,7 @@ static void WINAPI fatal(){Store_SkinAllocFatal();}
 static int WINAPI freeMemory(void *p,__SIZE_TYPE__ b,unsigned f){return VirtualFree(p,b,f);}
 extern "C" void *MockBuffer(unsigned i){ds[3]=(void*)create;rs[2]=(void*)release;switch(i){case 0:return &dev;case 1:return (void*)parse;case 2:return (void*)alloc;case 3:return (void*)fatal;default:return (void*)freeMemory;}}
 extern "C" void RunBuffer(void *entry,void *globals,unsigned kind,unsigned value,unsigned config,unsigned initial,unsigned repeats,unsigned fail,unsigned pattern,Capture *out){
-    cap={};auto *g=static_cast<unsigned char *>(globals);retry=entry?reinterpret_cast<int *>(g+8):&store_142155DFC;*retry=0;repeat=left=repeats;allocs=0;failAt=fail;pool=entry?reinterpret_cast<GfxVertexBufferState *>(g+0x100):store_skinnedVertexPool;
+    cap={};auto *g=static_cast<unsigned char *>(globals);retry=entry?reinterpret_cast<int *>(g+8):&alwaysfails;*retry=0;repeat=left=repeats;allocs=0;failAt=fail;pool=entry?reinterpret_cast<GfxVertexBufferState *>(g+0x100):store_skinnedVertexPool;
     var={};var.type=config<3?1:8;if(config<3)var.current.enabled=config==2;else var.current.string=config==3?"0":"-3";store_imageCreateDvar=config?&var:nullptr;if(entry)memcpy(g+16,&store_imageCreateDvar,8);
     for(unsigned i=0;i<2;++i)pool[i]={static_cast<int>(i+17),static_cast<int>(i+37),(pattern&(1u<<i))?reinterpret_cast<ID3D11Buffer *>(&res):nullptr,(pattern&(4u<<i))?data:nullptr};
     cap.state=pool[0];cap.out=reinterpret_cast<ID3D11Buffer *>(&res);if(initial)cap.out=nullptr;

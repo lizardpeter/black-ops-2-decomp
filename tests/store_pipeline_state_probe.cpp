@@ -11,7 +11,7 @@
 #include <cstdlib>
 #include <cstdint>
 
-int store_142155DFC;
+extern "C" { int alwaysfails; }
 const dvar_t *store_imageCreateDvar;
 const dvar_t *sm_polygonOffsetBias;
 const dvar_t *sm_polygonOffsetScale;
@@ -371,7 +371,7 @@ template<class T>static T get(const void *p,unsigned off){T v;memcpy(&v,static_c
 extern "C" void RunPipeline(void *entry,void *globals,unsigned kind,unsigned bits0,unsigned bits1,unsigned cfg,unsigned repeats,unsigned extra,Capture *out){
     cap={};
     auto *g=static_cast<unsigned char *>(globals);
-    retryPtr=entry?reinterpret_cast<int *>(g+0x20):&store_142155DFC;
+    retryPtr=entry?reinterpret_cast<int *>(g+0x20):&alwaysfails;
     *retryPtr=0;repeatCount=leftCount=repeats;
     store_totalExternalBytes=12345;
     if(entry)put(g,0x18,12345);
@@ -813,7 +813,7 @@ void Dvar_SetFloatFromSource(const dvar_t *,float,DvarSetSource) {}
 void Dvar_StringToColor(const char *,unsigned char *) {}
 void R_InitDynamicMesh(GfxMeshData *,unsigned,unsigned,unsigned) {}
 void R_InitDynamicVertexBufferState(GfxVertexBufferState *,int) {}
-void sub_140753660() {}
+void R_ShutdownRenderTargets() {}
 void Image_Release(GfxImage *) {}
 GfxImage *Image_AllocProg(int,unsigned char,unsigned char) { return nullptr; }
 int Com_sprintf(char *,int,const char *,...) { return 0; }

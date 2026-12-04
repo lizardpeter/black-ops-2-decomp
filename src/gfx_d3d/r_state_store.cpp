@@ -1103,7 +1103,7 @@ ID3D11BlendState *R_HW_CreateBlendState(unsigned int stateBits0) {
     ID3D11BlendState *state=nullptr;
     do {  // ID3D11Device::CreateBlendState (slot 20)
         T6_COM_CALL(DX(device),20,HRESULT(WINAPI *)(ID3D11Device *,const D3D11_BLEND_DESC *,ID3D11BlendState **),&desc,&state);
-    } while(store_142155DFC);
+    } while(alwaysfails);
     return state;
 }
 
@@ -1131,7 +1131,7 @@ ID3D11DepthStencilState *R_HW_CreateDepthStencilState(unsigned int stateBits1,un
     ID3D11DepthStencilState *state=nullptr;
     do {  // ID3D11Device::CreateDepthStencilState (slot 21)
         T6_COM_CALL(DX(device),21,HRESULT(WINAPI *)(ID3D11Device *,const D3D11_DEPTH_STENCIL_DESC *,ID3D11DepthStencilState **),&desc,&state);
-    } while(store_142155DFC);
+    } while(alwaysfails);
     return state;
 }
 

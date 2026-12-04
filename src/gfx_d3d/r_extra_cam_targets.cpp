@@ -5,7 +5,7 @@
 #include "gfx_d3d/r_render_target_create.h"
 #include "gfx_d3d/r_extra_cam_targets.h"
 #include <string.h>
-extern int store_142155DFC;
+extern "C" int alwaysfails;  // universal/assertive.cpp: always 0; the engine's D3D calls loop do { } while (alwaysfails)
 extern "C" {
 extern StoreRenderTarget store_renderTargets[72];
 extern StoreExtraCamSettings store_extraCamSettings;
@@ -16,9 +16,9 @@ extern "C" void Store_InitSizedTargetWithDepth(int index,int w,int h,unsigned,un
     const unsigned depthFormat=store_depthTextureFormat;
     const unsigned tex[11]={static_cast<unsigned>(w),static_cast<unsigned>(h),1,1,depthFormat,1,0,0,0x40,0,0};
     ID3D11Resource *resource;
-    do { T6_COM_CALL(DX(device),5,HRESULT(WINAPI *)(ID3D11Device *,const unsigned *,const void *,ID3D11Resource **),tex,nullptr,&resource); } while(store_142155DFC);
+    do { T6_COM_CALL(DX(device),5,HRESULT(WINAPI *)(ID3D11Device *,const unsigned *,const void *,ID3D11Resource **),tex,nullptr,&resource); } while(alwaysfails);
     const unsigned desc[6]={depthFormat,3,0,0,0,0};
-    do { T6_COM_CALL(DX(device),10,HRESULT(WINAPI *)(ID3D11Device *,ID3D11Resource *,const unsigned *,void **),resource,desc,&target->depthView); } while(store_142155DFC);
+    do { T6_COM_CALL(DX(device),10,HRESULT(WINAPI *)(ID3D11Device *,ID3D11Resource *,const unsigned *,void **),resource,desc,&target->depthView); } while(alwaysfails);
     IUnknown_Release(resource);
 }
 void R_InitExtraCamRenderTargets(unsigned w,unsigned h,unsigned mw,unsigned mh,int location) {

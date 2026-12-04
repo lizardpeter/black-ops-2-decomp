@@ -6,7 +6,7 @@
 #include "gfx_d3d/r_image_builtin.h"
 #include "gfx_d3d/r_render_target_create.h"
 #include <string.h>
-extern int store_142155DFC;
+extern "C" int alwaysfails;  // universal/assertive.cpp: always 0; the engine's D3D calls loop do { } while (alwaysfails)
 extern "C" StoreRenderTarget store_renderTargets[72];
 // MP 140752470, ZM 14074FFB0, SP 1405F8D90.
 extern "C" void Store_ImageSetupRenderTarget(int index, unsigned width, unsigned height,
@@ -33,7 +33,7 @@ extern "C" void Store_ImageSetupRenderTarget(int index, unsigned width, unsigned
         ID3D11View_GetResource(view,&resource);
         do {
             T6_COM_CALL(DX(device),9,HRESULT(WINAPI *)(ID3D11Device *,ID3D11Resource *,const unsigned *,void **),resource,desc,&target->colorView);
-        } while(store_142155DFC);
+        } while(alwaysfails);
     }
     IUnknown_Release(resource);
     target->height=static_cast<unsigned short>(height);

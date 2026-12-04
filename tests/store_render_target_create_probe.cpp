@@ -5,7 +5,7 @@
 #include "gfx_d3d/r_render_target_create.h"
 #include <cstring>
 extern "C" {StoreRenderTarget store_renderTargets[72];}
-int store_142155DFC;
+extern "C" { int alwaysfails; }
 static void *ds[11],*vs[8],*rs[3];static void **dev=ds,**view=vs,**res=rs;
 ID3D11Device *device=reinterpret_cast<ID3D11Device *>(&dev);unsigned multiSampleType;
 static unsigned char image[104];static const char *name;static int *retry;static unsigned left;
@@ -24,7 +24,7 @@ static int WINAPI color(void *self,void *r,const unsigned *desc,void **out){even
 static int WINAPI depth(void *self,void *r,const unsigned *desc,void **out){event(5);if(self!=&dev||r!=&res||out!=&active->depthView)++cap.bad;memcpy(cap.desc,desc,24);*out=&view;*retry=1;return -1;}
 extern "C" void *MockTarget(unsigned i){ds[9]=(void*)color;ds[10]=(void*)depth;vs[7]=(void*)resource;rs[2]=(void*)release;switch(i){case 0:return &dev;case 1:return (void*)alloc;case 2:return (void*)setup;default:return (void*)compare;}}
 extern "C" void CaptureTarget(void *entry,void *globals,unsigned n,unsigned w,unsigned h,unsigned fmt,unsigned colorTarget,unsigned special,unsigned samples,unsigned repeat,Capture *out){
-    static const char *names[]={"$scene","$ssao_csz","$dof_scene_fp16","$scene_extra","$scene_depth","","$SCENE","$ssao_csz_0"};name=names[n];cap={};memset(image,0xa5,sizeof(image));multiSampleType=samples;left=repeat;auto *g=static_cast<unsigned char *>(globals);retry=entry?reinterpret_cast<int *>(g+16):&store_142155DFC;*retry=0;
+    static const char *names[]={"$scene","$ssao_csz","$dof_scene_fp16","$scene_extra","$scene_depth","","$SCENE","$ssao_csz_0"};name=names[n];cap={};memset(image,0xa5,sizeof(image));multiSampleType=samples;left=repeat;auto *g=static_cast<unsigned char *>(globals);retry=entry?reinterpret_cast<int *>(g+16):&alwaysfails;*retry=0;
     StoreRenderTarget local;active=special?(entry?reinterpret_cast<StoreRenderTarget *>(g+0x2080):&store_renderTargets[4]):&local;memset(active,0x5a,sizeof(*active));
     if(entry){memcpy(g+8,&samples,4);reinterpret_cast<void(WINAPI *)(int,unsigned,unsigned,unsigned,int,StoreRenderTarget *)>(entry)(n,w,h,fmt,colorTarget,active);}else Store_ImageSetupRenderTarget(n,w,h,fmt,colorTarget,active);
     memcpy(cap.target,active,32);memcpy(cap.img,image,104);*out=cap;

@@ -77,7 +77,7 @@ void R_FreeRenderBuffers()
         if(g_codeMesh[i].vb.buffer!=nullptr){
             do{
                 IUnknown_Release(g_codeMesh[i].vb.buffer);
-                bool retry=store_142155DFC!=0;
+                bool retry=alwaysfails!=0;
                 g_codeMesh[i].vb.buffer=nullptr;
                 if(!retry)break;
             }while(true);
@@ -96,7 +96,7 @@ void R_FreeRenderBuffers()
         if(markMesh->vb.buffer!=nullptr){
             do{
                 IUnknown_Release(markMesh->vb.buffer);
-                bool retry=store_142155DFC!=0;
+                bool retry=alwaysfails!=0;
                 markMesh->vb.buffer=nullptr;
                 if(!retry)break;
             }while(true);
@@ -109,7 +109,7 @@ void R_FreeRenderBuffers()
         if(mesh->vb.buffer!=nullptr){
             do{
                 IUnknown_Release(mesh->vb.buffer);
-                bool retry=store_142155DFC!=0;
+                bool retry=alwaysfails!=0;
                 mesh->vb.buffer=nullptr;
                 if(!retry)break;
             }while(true);
@@ -124,7 +124,7 @@ void R_FreeRenderBuffers()
         if(glassMesh->vb.buffer!=nullptr){
             do{
                 IUnknown_Release(glassMesh->vb.buffer);
-                bool retry=store_142155DFC!=0;
+                bool retry=alwaysfails!=0;
                 glassMesh->vb.buffer=nullptr;
                 if(!retry)break;
             }while(true);

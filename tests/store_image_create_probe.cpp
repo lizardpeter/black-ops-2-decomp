@@ -8,7 +8,7 @@ static Capture cap;
 static void *deviceSlots[8],*resourceSlots[3];static void **dev=deviceSlots,**res=resourceSlots;
 ID3D11Device *device=reinterpret_cast<ID3D11Device *>(&dev);
 unsigned multiSampleType,multiSampleQuality;
-int store_142155DFC;
+extern "C" { int alwaysfails; }
 static dvar_t var;const dvar_t *store_imageCreateDvar;
 static int *retry;static unsigned createLeft,viewLeft,texWords;static unsigned char image[64];static const unsigned char data[8]={};static const void *expectedData;
 static void event(unsigned e){if(cap.n<16)cap.events[cap.n++]=e;else ++cap.bad;}
@@ -22,7 +22,7 @@ static int WINAPI parse(const char *s){return atoi(s);}
 extern "C" void *Mock(unsigned i){deviceSlots[5]=(void*)create;deviceSlots[6]=(void*)create;deviceSlots[7]=(void*)view;resourceSlots[2]=(void*)release;switch(i){case 0:return &dev;case 1:return (void*)parse;default:return (void*)track;}}
 extern "C" void CaptureCreate(void *entry,void *globals,unsigned kind,unsigned w,unsigned h,unsigned d,unsigned levels,unsigned flags,unsigned fmt,unsigned samples,unsigned quality,unsigned mode,unsigned cr,unsigned vr,unsigned useData,Capture *out){
  cap={};memset(image,0xa5,sizeof(image));multiSampleType=samples;multiSampleQuality=quality;createLeft=cr;viewLeft=vr;expectedData=useData?data:nullptr;texWords=(kind==4||(kind==0&&!(flags&4)&&(flags&8)))?9:11;var={};var.type=mode<3?1:8;if(mode<3)var.current.enabled=mode==2;else var.current.string=mode==3?"0":"-2";store_imageCreateDvar=mode?&var:nullptr;
- auto *g=static_cast<unsigned char *>(globals);retry=entry?reinterpret_cast<int*>(g+16):&store_142155DFC;*retry=0;
+ auto *g=static_cast<unsigned char *>(globals);retry=entry?reinterpret_cast<int*>(g+16):&alwaysfails;*retry=0;
  auto *im=reinterpret_cast<GfxImage*>(image);
  if(entry){memcpy(g,&samples,4);memcpy(g+4,&quality,4);memcpy(g+24,&store_imageCreateDvar,8);
  if(kind==0)reinterpret_cast<void(WINAPI *)(GfxImage*,int,int,int,unsigned,unsigned,void*)>(entry)(im,w,h,d,flags,fmt,const_cast<void*>(expectedData));

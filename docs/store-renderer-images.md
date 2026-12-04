@@ -288,7 +288,7 @@ promotion before its runner supports these tests.
 | Function | MP | ZM | SP |
 | --- | --- | --- | --- |
 | Image_Release | 14073B6B0 | 1407391E0 | 1405DE7A0 |
-| sub_140753660 (render-target shutdown) | 140753660 | 1407511A0 | 1405F9F80 |
+| R_ShutdownRenderTargets (name from IW3/IW4) | 140753660 | 1407511A0 | 1405F9F80 |
 
 Both complete bodies normalize identically across the three pinned
 originals after relocation. Image_Release subtracts two unsigned

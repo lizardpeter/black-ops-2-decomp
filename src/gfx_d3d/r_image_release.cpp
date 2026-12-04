@@ -35,7 +35,7 @@ void Image_Release(GfxImage *image) {
     memset(p+0x4c,0,4); p[8]=0;
 }
 // Original Store MP 140753660, ZM 1407511A0, SP 1405F9F80.
-void sub_140753660() {
+void R_ShutdownRenderTargets() {
     for(auto &t:store_renderTargets) {
         if(t.colorView) IUnknown_Release(t.colorView);
         if(t.depthView) IUnknown_Release(t.depthView);

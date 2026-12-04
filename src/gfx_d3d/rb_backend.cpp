@@ -153,11 +153,11 @@ void RB_SwapBuffers()
 extern HANDLE store_144070008;     // names made up: two more requests to the render thread (what they ask is not read
 extern HANDLE store_144070048;     // yet): 140721570 and 140721860 answer them
 extern void *s_renderThreadBackEndData;  // the frame the render thread is drawing (name made up)
-extern int store_142155DFC;        // Map is retried while this is set (name made up)
+extern "C" int alwaysfails;  // universal/assertive.cpp: always 0; the engine's D3D calls loop do { } while (alwaysfails)
 void RB_RenderThreadFrame();       // 140736950 (name made up): the back end, then RB_SwapBuffers
 void sub_140721570();
 void sub_140721860();
-void sub_140753660();
+void R_ShutdownRenderTargets();
 void sub_140752AA0();
 void sub_1407370D0();
 [[noreturn]] void sub_14039AE90();
@@ -167,7 +167,7 @@ void R_StoreWindowSettings(const GfxWindowParms *wndParms);  // 14071E440
 void sub_14071E360(DXGI_SWAP_CHAIN_DESC *swapChainDesc, const GfxWindowParms *wndParms);  // r_init.cpp
 
 // 140736BA0 (Store only; ZM 140734750, SP 1405D7680)
-// Maps (WRITE_DISCARD, retried while store_142155DFC is set) and fills a dynamic mesh's 16-bit index buffer and
+// Maps (WRITE_DISCARD, retried while alwaysfails is set) and fills a dynamic mesh's 16-bit index buffer and
 // vertex buffer when their D3D11 buffers and used counts are non-zero.
 void RB_UploadDynamicBuffers(GfxMeshData *mesh)
 {
@@ -180,7 +180,7 @@ void RB_UploadDynamicBuffers(GfxMeshData *mesh)
 		D3D11_MAPPED_SUBRESOURCE mapped;
 		do
 			ID3D11DeviceContext_Map(context, mesh->ib, 0, D3D11_MAP_WRITE_DISCARD, 0, &mapped);
-		while (store_142155DFC);
+		while (alwaysfails);
 		memcpy(mapped.pData, mesh->indices, (int)(count + count));
 		ID3D11DeviceContext_Unmap(DX(context), mesh->ib, 0);
 	}
@@ -195,7 +195,7 @@ void RB_UploadDynamicBuffers(GfxMeshData *mesh)
 		D3D11_MAPPED_SUBRESOURCE mapped;
 		do
 			ID3D11DeviceContext_Map(context, buffer, 0, D3D11_MAP_WRITE_DISCARD, 0, &mapped);
-		while (store_142155DFC);
+		while (alwaysfails);
 		memcpy(mapped.pData, vb->verts, bytes);
 		ID3D11DeviceContext_Unmap(DX(context), vb->buffer, 0);
 	}
@@ -219,7 +219,7 @@ static void RB_RenderThreadDrawFrame()
 		D3D11_MAPPED_SUBRESOURCE mapped;
 		do
 			ID3D11DeviceContext_Map(context, buffer, 0, D3D11_MAP_WRITE_DISCARD, 0, &mapped);
-		while (store_142155DFC);
+		while (alwaysfails);
 		memcpy(mapped.pData, ((GfxBackEndData *)data)->skinnedCacheVb->verts, bytes);
 		ID3D11DeviceContext_Unmap(DX(context), ((GfxBackEndData *)data)->skinnedCacheVb->buffer, 0);
 	}
@@ -234,7 +234,7 @@ static void RB_RenderThreadDrawFrame()
 // window's messages pumped, ResizeBuffers to the new size, and the resolution callback told whether the size changed.
 static void RB_ResizeBuffers()
 {
-	sub_140753660();
+	R_ShutdownRenderTargets();
 	if (DX(backBuffer))
 	{
 		IUnknown_Release(DX(backBuffer));

@@ -30,7 +30,7 @@ extern "C" {StoreRenderTarget store_renderTargets[72];unsigned store_shaderImage
 // replay tests those; this one doesn't call them), and the command-buffer state set-up in r_state_utils_store.cpp.
 #include "gfx_d3d/r_pipeline_state_store.h"
 extern "C" {
-int store_142155DFC;
+int alwaysfails;
 }
 ID3D11Buffer *constBuffer[4];
 ID3D11Device *device;

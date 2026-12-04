@@ -232,7 +232,7 @@ void RB_FreeSunFlareQueries(Corona *corona)
         if(corona->queryMax[i]!=nullptr){
             do{
                 IUnknown_Release(corona->queryMax[i]);
-                bool retry=store_142155DFC!=0;
+                bool retry=alwaysfails!=0;
                 corona->queryMax[i]=nullptr;
                 if(!retry)break;
             }while(true);
@@ -240,7 +240,7 @@ void RB_FreeSunFlareQueries(Corona *corona)
         if(corona->query[i]!=nullptr){
             do{
                 IUnknown_Release(corona->query[i]);
-                bool retry=store_142155DFC!=0;
+                bool retry=alwaysfails!=0;
                 corona->query[i]=nullptr;
                 if(!retry)break;
             }while(true);

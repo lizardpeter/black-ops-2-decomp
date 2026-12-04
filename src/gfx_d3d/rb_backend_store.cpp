@@ -24,7 +24,7 @@ void R_HW_ForceSamplerState(ID3D11DeviceContext *device,unsigned int samplerInde
         desc.MaxLOD=3.402823466e+38f;
         do {  // ID3D11Device::CreateSamplerState (slot 23)
             T6_COM_CALL(DX(device),23,HRESULT(WINAPI *)(ID3D11Device *,const D3D11_SAMPLER_DESC *,ID3D11SamplerState **),&desc,slot);
-        } while(store_142155DFC);
+        } while(alwaysfails);
     }
     T6_COM_CALL(device,10,void(WINAPI *)(ID3D11DeviceContext *,unsigned,unsigned,ID3D11SamplerState *const *),samplerIndex,1u,slot);
 }
@@ -2027,11 +2027,11 @@ void RB_PCCopyImageGenMIPCmd(GfxRenderCommandExecState *execState)
         ID3D11Resource *newTex=nullptr;
         do{
             T6_COM_CALL(DX(device),5,HRESULT(WINAPI *)(ID3D11Device *,const unsigned int *,const void *,ID3D11Resource **),texDesc,nullptr,&newTex);
-        }while(store_142155DFC!=0);
+        }while(alwaysfails!=0);
         unsigned int srvDesc[6]={texDesc[4],4u,0u,0xFFFFFFFFu,0u,0u};
         do{
             T6_COM_CALL(DX(device),7,HRESULT(WINAPI *)(ID3D11Device *,ID3D11Resource *,const unsigned int *,ID3D11ShaderResourceView **),newTex,srvDesc,&image->texture.basemap);
-        }while(store_142155DFC!=0);
+        }while(alwaysfails!=0);
         IUnknown_Release(newTex);
     }
     ID3D11Resource *dstRes=nullptr;

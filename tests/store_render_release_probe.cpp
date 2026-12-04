@@ -33,7 +33,7 @@ extern "C" void Run(void *entry,void *globals,unsigned seed,unsigned full,unsign
     if(entry){memcpy(g,store_imageTotalMemory,8);memcpy(g+8,&store_imageLoadedBytes,4);memcpy(g+16,&store_imageCreateDvar,8);memcpy(g+32,&store_renderTargetShutdownState,8);
        if(full)reinterpret_cast<void (__attribute__((ms_abi)) *)()>(entry)();else reinterpret_cast<void (__attribute__((ms_abi)) *)(void *)>(entry)(images[0]);
        memcpy(cap.total,g,8);memcpy(&cap.loaded,g+8,4);memcpy(&cap.shutdown,g+32,8);
-    }else{if(full)sub_140753660();else Image_Release(reinterpret_cast<GfxImage *>(images[0]));memcpy(cap.total,store_imageTotalMemory,8);cap.loaded=store_imageLoadedBytes;cap.shutdown=store_renderTargetShutdownState;}
+    }else{if(full)R_ShutdownRenderTargets();else Image_Release(reinterpret_cast<GfxImage *>(images[0]));memcpy(cap.total,store_imageTotalMemory,8);cap.loaded=store_imageLoadedBytes;cap.shutdown=store_renderTargetShutdownState;}
     memcpy(cap.image,images,sizeof(images));for(unsigned i=0;i<3;++i)memcpy(cap.image[72+i],extra[i],104);
     // Pointer fields vary by test mapping; compare exact records after shutdown only.
     if(full)memcpy(cap.targets,targets,sizeof(cap.targets));

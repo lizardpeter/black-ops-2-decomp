@@ -117,11 +117,11 @@ GfxImage *R_AllocateTempRenderTarget(unsigned short width,unsigned short height,
     ID3D11Resource *tex=nullptr;
     do{
         T6_COM_CALL(DX(device),5,HRESULT(WINAPI *)(ID3D11Device *,const unsigned int *,const SubresourceData *,ID3D11Resource **),texDesc,&subData,&tex);
-    }while(store_142155DFC!=0);
+    }while(alwaysfails!=0);
     unsigned int srvDesc[6]={texDesc[4],4u,0u,0xFFFFFFFFu,0u,0u};
     do{
         T6_COM_CALL(DX(device),7,HRESULT(WINAPI *)(ID3D11Device *,ID3D11Resource *,const unsigned int *,ID3D11ShaderResourceView **),tex,srvDesc,&image->texture.basemap);
-    }while(store_142155DFC!=0);
+    }while(alwaysfails!=0);
     IUnknown_Release(tex);
     return image;
 }
@@ -141,7 +141,7 @@ void R_ShareRenderTargetMip(int imageProgType,StoreRenderTarget *target,GfxImage
     unsigned int srvDesc[6]={format,4u,mipLevel,1u,0u,0u};
     do{
         T6_COM_CALL(DX(device),7,HRESULT(WINAPI *)(ID3D11Device *,ID3D11Resource *,const unsigned int *,ID3D11ShaderResourceView **),res,srvDesc,&target->image->texture.basemap);
-    }while(store_142155DFC!=0);
+    }while(alwaysfails!=0);
     IUnknown_Release(res);
 }
 
@@ -170,7 +170,7 @@ GfxImage *R_CreateDepthReadImage(int imageProgType,StoreRenderTarget *target)
     unsigned int srvDesc[6]={srvFmt,srvDim,0u,0xFFFFFFFFu,0u,0u};
     do{
         T6_COM_CALL(DX(device),7,HRESULT(WINAPI *)(ID3D11Device *,ID3D11Resource *,const unsigned int *,ID3D11ShaderResourceView **),res,srvDesc,&image->texture.basemap);
-    }while(store_142155DFC!=0);
+    }while(alwaysfails!=0);
     IUnknown_Release(res);
     image->width=target->width;
     image->height=target->height;

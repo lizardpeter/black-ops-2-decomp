@@ -60,7 +60,7 @@ bool R_GetBackBufferData(int x,int y,int width,int height,int bytesPerPixel,unsi
     if(hr<0){
         do{
             IUnknown_Release(stagingTex);
-            bool retry=store_142155DFC!=0;
+            bool retry=alwaysfails!=0;
             stagingTex=nullptr;
             if(!retry)break;
         }while(true);

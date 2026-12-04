@@ -5,8 +5,8 @@
 #ifdef T6_STORE
 #include "gfx_d3d/r_store_local.h"
 
-// 14076D0B0  gfx_d3d/r_cinematic_bink.cpp (not in the server under this name; file inferred: the server's BinkMoviePlayer::R_Cinematic_ReleaseImages (r_cinematic_bink.cpp:823))
-void BinkMoviePlayer_ReleaseImages(CinematicTextureSet *textureSet)
+// 14076D0B0  gfx_d3d/r_cinematic_bink.cpp:823 (CoDMPServer_PC 00A99560)
+void BinkMoviePlayer::R_Cinematic_ReleaseImages(CinematicTextureSet *textureSet)
 {
     Image_Release(&textureSet->drawImageY);
     Image_Release(&textureSet->drawImageCr);
@@ -29,8 +29,8 @@ void BinkMoviePlayer_ReleaseImages(CinematicTextureSet *textureSet)
     }
 }
 
-// 14076D150  gfx_d3d/r_cinematic_bink.cpp (not in the server under this name; file inferred: the server's BinkMoviePlayer::MakeBinkTexturePC (r_cinematic_bink.cpp:846))
-int BinkMoviePlayer_MakeBinkTexturePC(unsigned int width,unsigned int height,int sysMem,DXGI_FORMAT format,unsigned int bytesPerPixel,ID3D11Texture2D **texture,void **ptr,unsigned int *pitch,unsigned int *outSize)
+// 14076D150  gfx_d3d/r_cinematic_bink.cpp:846 (CoDMPServer_PC 00A995F0)
+int BinkMoviePlayer::MakeBinkTexturePC(unsigned int width,unsigned int height,int sysMem,DXGI_FORMAT format,unsigned int bytesPerPixel,ID3D11Texture2D **texture,void **ptr,unsigned int *pitch,unsigned int *outSize)
 {
     // The server's (00A995F0) creates the texture in `format` and reports width*height*bytesPerPixel. The Store's was
     // specialised to what every caller passes, DXGI_FORMAT_R8_UNORM and 1: it still takes both, and reads neither.
@@ -71,8 +71,8 @@ int BinkMoviePlayer_MakeBinkTexturePC(unsigned int width,unsigned int height,int
     return 1;
 }
 
-// 14076D2B0  gfx_d3d/r_cinematic_bink.cpp (not in the server under this name; file inferred: the server's BinkMoviePlayer::R_Cinematic_MakeBinkDrawTextures (r_cinematic_bink.cpp:888))
-void BinkMoviePlayer_MakeBinkDrawTextures()
+// 14076D2B0  gfx_d3d/r_cinematic_bink.cpp:888 (CoDMPServer_PC 00A99750)
+void BinkMoviePlayer::R_Cinematic_MakeBinkDrawTextures()
 {
     BINKFRAMEBUFFERS &bb=cinematicBinkGlob.binkTextureSet.bink_buffers;
     BINKFRAMETEXTURES &td=cinematicBinkGlob.binkTextureSet.tex_draw;
@@ -111,8 +111,8 @@ void BinkMoviePlayer_MakeBinkDrawTextures()
     createDrawPlane(bb.Frames[0].APlane.Allocate,bb.YABufferWidth,bb.YABufferHeight,&td.Atexture,&td.Asize,&ts.drawImageA);
 }
 
-// 14076D890  gfx_d3d/r_cinematic_bink.cpp (not in the server under this name; file inferred: the server's BinkMoviePlayer::R_Cinematic_Unlock_textures (r_cinematic_bink.cpp:998))
-void BinkMoviePlayer_UnlockTextures()
+// 14076D890  gfx_d3d/r_cinematic_bink.cpp:998 (CoDMPServer_PC 00A99B80)
+void BinkMoviePlayer::R_Cinematic_Unlock_textures()
 {
     EnterCriticalSection(&s_criticalSectionDxDevice);
     for(int i=0;i<cinematicBinkGlob.binkTextureSet.bink_buffers.TotalFrames;++i){
@@ -143,8 +143,8 @@ void BinkMoviePlayer_UnlockTextures()
     LeaveCriticalSection(&s_criticalSectionDxDevice);
 }
 
-// 14076DDC0  gfx_d3d/r_cinematic_bink.cpp (not in the server under this name; file inferred: the server's BinkMoviePlayer::R_Cinematic_Lock_textures (r_cinematic_bink.cpp:1371))
-void BinkMoviePlayer_LockTextures()
+// 14076DDC0  gfx_d3d/r_cinematic_bink.cpp:1371 (CoDMPServer_PC 00A9A4D0)
+void BinkMoviePlayer::R_Cinematic_Lock_textures()
 {
     EnterCriticalSection(&s_criticalSectionDxDevice);
     for(int i=0;i<cinematicBinkGlob.binkTextureSet.bink_buffers.TotalFrames;++i){

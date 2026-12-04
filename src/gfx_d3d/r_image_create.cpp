@@ -6,7 +6,7 @@
 #include "gfx_d3d/r_image_memory.h"
 #include "universal/dvar.h"
 
-extern int store_142155DFC;
+extern "C" int alwaysfails;  // universal/assertive.cpp: always 0; the engine's D3D calls loop do { } while (alwaysfails)
 extern const dvar_t *store_imageCreateDvar;
 namespace {
 void Write16(GfxImage *image, unsigned offset, unsigned value) {
@@ -24,11 +24,11 @@ void Create(GfxImage *image, const StoreImageDescriptor &desc, const void *data)
     do {
         auto *device = DX(device);
         T6_COM_CALL(device, desc.type == 4 ? 6 : 5, HRESULT(WINAPI *)(ID3D11Device *, const unsigned *, const void *, ID3D11Resource **), desc.texture, data, &resource);
-    } while (store_142155DFC);
+    } while (alwaysfails);
     do {
         auto *device = DX(device);
         T6_COM_CALL(device, 7, HRESULT(WINAPI *)(ID3D11Device *, ID3D11Resource *, const unsigned *, GfxImage *), resource, desc.view, image);
-    } while (store_142155DFC);
+    } while (alwaysfails);
     IUnknown_Release(resource);
 }
 }

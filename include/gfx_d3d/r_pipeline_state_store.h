@@ -1542,11 +1542,13 @@ void R_InitUI3DRenderTarget(int width,int height,int location,bool allocatePingP
 void R_UploadModelLighting(const GfxModelLightingPatch *patchList,unsigned int patchCount);
 void R_SetQuadMeshData(GfxMeshData *mesh,float x,float y,float w,float h);
 void R_ForceDefaultSamplers();
-void BinkMoviePlayer_ReleaseImages(CinematicTextureSet *textureSet);
-int BinkMoviePlayer_MakeBinkTexturePC(unsigned int width,unsigned int height,int sysMem,DXGI_FORMAT format,unsigned int bytesPerPixel,ID3D11Texture2D **texture,void **ptr,unsigned int *pitch,unsigned int *outSize);
-void BinkMoviePlayer_MakeBinkDrawTextures();
-void BinkMoviePlayer_UnlockTextures();
-void BinkMoviePlayer_LockTextures();
+namespace BinkMoviePlayer {
+void R_Cinematic_ReleaseImages(CinematicTextureSet *textureSet);
+int MakeBinkTexturePC(unsigned int width,unsigned int height,int sysMem,DXGI_FORMAT format,unsigned int bytesPerPixel,ID3D11Texture2D **texture,void **ptr,unsigned int *pitch,unsigned int *outSize);
+void R_Cinematic_MakeBinkDrawTextures();
+void R_Cinematic_Unlock_textures();
+void R_Cinematic_Lock_textures();
+}
 unsigned int R_GetDirectDrawAvailableVidMem(GUID *guid);
 unsigned int R_GetDirectDrawTotalVidMem(GUID *guid);
 #endif

@@ -72,8 +72,8 @@ Store's call graph:
   nothing to do it calls `Sleep(0)` and polls again, so it spins on a core between frames (B0024; P0008 waits on the three events instead, a millisecond at a time). While
   `r_glob.remoteScreenUpdateNesting` is set it runs `SCR_UpdateScreen` itself (the loading screen). A frame arrives as a pointer swapped out of 14406FAF0 (`XCHG`); under the
   critical section 1441FB970 it uploads the frame's dynamic vertex data (Map/Unmap on the device context 1427F1D90,
-  looping while 142155DFC is set) and finishes three command lists (140736BA0 at +0x122C10, +0x122C00, +0x122C50 of
-  the frame), then runs the back end and presents (140736950). 
+  in the engine's do { } while (alwaysfails) loop, which runs once) and uploads three meshes (140736BA0 with the
+  frame's markMesh, codeMeshPtr and glassMesh), then runs the back end and presents (140736950). 
 - **The hand-off** (`R_ToggleSmpFrameCmd` 14071B880, the server's 00A2F110; rebuilt in
   `src/gfx_d3d/r_rendercmds.cpp`, `tests/differential/test_threads.py`), called from the end-of-frame 14071BAC0:
   1. `Sys_WaitRenderer` (1403C2C50; the dedicated server's is `return 0`): on a client's main thread,

@@ -111,7 +111,7 @@ def work(name):
     return run
 
 
-WORK = ("RB_RenderThreadFrame", "sub_140721570", "sub_140721860", "sub_140753660")
+WORK = ("RB_RenderThreadFrame", "sub_140721570", "sub_140721860", "R_ShutdownRenderTargets")
 FAKES = dict(rb.RT_FAKES, **{n: work(n) for n in WORK})
 
 

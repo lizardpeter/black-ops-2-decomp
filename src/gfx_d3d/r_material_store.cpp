@@ -34,7 +34,7 @@ void Store_CreateStateBits() {
     ID3D11RasterizerState *rast=nullptr;
     do {  // ID3D11Device::CreateRasterizerState (slot 22)
         T6_COM_CALL(DX(device),22,HRESULT(WINAPI *)(ID3D11Device *,const D3D11_RASTERIZER_DESC *,ID3D11RasterizerState **),&desc,&rast);
-    } while(store_142155DFC);
+    } while(alwaysfails);
     stateBits->rasterizerState=rast;
     stateBits->blendState=R_HW_CreateBlendState(stateBits->loadBits[0]);
     stateBits->depthStencilState=R_HW_CreateDepthStencilState(stateBits->loadBits[1],0xff);
@@ -61,7 +61,7 @@ void Load_CreateMaterialVertexShader(GfxVertexShaderLoadDef *loadDef,MaterialVer
     }
     do {  // ID3D11Device::CreateVertexShader (slot 12)
         T6_COM_CALL(DX(device),12,HRESULT(WINAPI *)(ID3D11Device *,const void *,__SIZE_TYPE__,void *,ID3D11VertexShader **),loadDef->program,loadDef->programSize,nullptr,&mtlShader->vs);
-    } while(store_142155DFC);
+    } while(alwaysfails);
     __atomic_fetch_add(&store_totalExternalBytes,10000,__ATOMIC_SEQ_CST);
 }
 
@@ -99,7 +99,7 @@ ID3D11InputLayout *Material_BuildVertexDecl(const MaterialStreamRouting *routing
         do {  // ID3D11Device::CreateInputLayout (slot 11)
             T6_COM_CALL(DX(device),11,HRESULT(WINAPI *)(ID3D11Device *,const D3D11_INPUT_ELEMENT_DESC *,unsigned,const void *,__SIZE_TYPE__,ID3D11InputLayout **),
                         elemTable,elemCount,program,programSize,&decl);
-        } while(store_142155DFC);
+        } while(alwaysfails);
     }
     return decl;
 }
@@ -125,7 +125,7 @@ void Load_BuildVertexDecl(MaterialVertexDeclaration **mtlVertDecl,MaterialPass *
 
 // 14071A000  gfx_d3d/r_material.cpp:1773 (CoDMPServer_PC 00A29B10)
 // Original Store MP 14071A000, ZM 140717BB0, SP 1405C0B70.
-// Each resource pointer is cleared to nullptr inside the store_142155DFC retry loop (records/bugs.tsv B0031).
+// Each resource pointer is cleared to nullptr inside the alwaysfails retry loop (records/bugs.tsv B0031).
 void Material_ReleaseTechniqueSetResources(MaterialTechniqueSet *techniqueSet) {
     for(int techIndex=0;techIndex<36;++techIndex) {
         MaterialTechnique *technique=techniqueSet->techniques[techIndex];
@@ -135,7 +135,7 @@ void Material_ReleaseTechniqueSetResources(MaterialTechniqueSet *techniqueSet) {
             if(pass.pixelShader->ps!=nullptr) {
                 do {
                     IUnknown_Release(pass.pixelShader->ps);
-                    const bool retry=store_142155DFC!=0;
+                    const bool retry=alwaysfails!=0;
                     pass.pixelShader->ps=nullptr;
                     if(!retry) break;
                 } while(true);
@@ -143,7 +143,7 @@ void Material_ReleaseTechniqueSetResources(MaterialTechniqueSet *techniqueSet) {
             if(pass.vertexShader->vs!=nullptr) {
                 do {
                     IUnknown_Release(pass.vertexShader->vs);
-                    const bool retry=store_142155DFC!=0;
+                    const bool retry=alwaysfails!=0;
                     pass.vertexShader->vs=nullptr;
                     if(!retry) break;
                 } while(true);
@@ -155,7 +155,7 @@ void Material_ReleaseTechniqueSetResources(MaterialTechniqueSet *techniqueSet) {
                     if(decl->routing.decl[declIndex]!=nullptr) {
                         do {
                             IUnknown_Release(decl->routing.decl[declIndex]);
-                            const bool retry=store_142155DFC!=0;
+                            const bool retry=alwaysfails!=0;
                             decl->routing.decl[declIndex]=nullptr;
                             if(!retry) break;
                         } while(true);

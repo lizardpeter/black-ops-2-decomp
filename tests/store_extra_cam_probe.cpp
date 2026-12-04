@@ -4,7 +4,7 @@
 #include "gfx_d3d/r_extra_cam_targets.h"
 #include <cstring>
 extern "C" {StoreRenderTarget store_renderTargets[72]; StoreExtraCamSettings store_extraCamSettings; unsigned store_depthTextureFormat;}
-int store_142155DFC;
+extern "C" { int alwaysfails; }
 unsigned multiSampleType;
 static void *ds[11],*rs[3]; static void **dev=ds,**res=rs;
 ID3D11Device *device=reinterpret_cast<ID3D11Device *>(&dev);
@@ -22,7 +22,7 @@ static void WINAPI releaseImage(GfxImage *im){Image_Release(im);}
 extern "C" void *MockExtra(unsigned i){ds[5]=(void*)create;ds[10]=(void*)depth;rs[2]=(void*)release;switch(i){case 0:return &dev;case 1:return (void*)setup;default:return (void*)releaseImage;}}
 extern "C" void RunExtra(void *entry,void *globals,unsigned mode,unsigned seed,unsigned w,unsigned h,unsigned mw,unsigned mh,unsigned f,unsigned repeats,Capture *out){
     cap={}; auto *g=static_cast<unsigned char *>(globals);targets=entry?reinterpret_cast<StoreRenderTarget *>(g+0x100):store_renderTargets;auto *state=entry?reinterpret_cast<StoreExtraCamSettings *>(g+0x20):&store_extraCamSettings;
-    retry=entry?reinterpret_cast<int *>(g+8):&store_142155DFC;*retry=0;store_depthTextureFormat=f;if(entry)memcpy(g+12,&f,4);cr=1+repeats%3;vr=1+(repeats/3)%3;
+    retry=entry?reinterpret_cast<int *>(g+8):&alwaysfails;*retry=0;store_depthTextureFormat=f;if(entry)memcpy(g+12,&f,4);cr=1+repeats%3;vr=1+(repeats/3)%3;
     memset(state,0xa5,24);memset(targets,0,sizeof(store_renderTargets));
     if(mode==2){for(unsigned i=0;i<72;++i){seed=seed*1664525u+1013904223u;targets[i].image=(seed&1)?reinterpret_cast<GfxImage *>(static_cast<__UINTPTR_TYPE__>(i+1)):nullptr;targets[i].colorView=(seed&2)?&res:nullptr;targets[i].depthView=(seed&4)?&res:nullptr;targets[i].width=seed;targets[i].height=seed>>16;targets[i].tail=seed;}}
     if(entry){if(mode==0)reinterpret_cast<void(WINAPI *)(int,int,int,unsigned,unsigned,unsigned,StoreRenderTarget *)>(entry)(29,w,h,0,f,0,&targets[19]);else if(mode==1)reinterpret_cast<void(WINAPI *)(unsigned,unsigned,unsigned,unsigned,int)>(entry)(w,h,mw,mh,seed);else reinterpret_cast<void(WINAPI *)()>(entry)();}

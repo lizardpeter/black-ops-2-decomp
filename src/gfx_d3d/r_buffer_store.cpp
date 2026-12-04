@@ -4,7 +4,7 @@
 #include "gfx_d3d/r_buffer_store.h"
 #include "universal/dvar.h"
 #include <string.h>
-extern int store_142155DFC;
+extern "C" int alwaysfails;  // universal/assertive.cpp: always 0; the engine's D3D calls loop do { } while (alwaysfails)
 extern const dvar_t *store_imageCreateDvar;
 extern "C" {
 extern GfxVertexBufferState store_skinnedVertexPool[2];
@@ -15,7 +15,7 @@ namespace {
 void CreateBuffer(ID3D11Buffer **out,unsigned bytes,unsigned usage,unsigned bind,unsigned access,const void *data,bool initial) {
     const unsigned desc[6]={bytes,usage,bind,access,0,0};
     struct {const void *data;unsigned pitch,slice;} init={data,0,0};
-    do {T6_COM_CALL(DX(device),3,HRESULT(WINAPI *)(ID3D11Device *,const unsigned *,const void *,ID3D11Buffer **),desc,initial?&init:nullptr,out);} while(store_142155DFC);
+    do {T6_COM_CALL(DX(device),3,HRESULT(WINAPI *)(ID3D11Device *,const unsigned *,const void *,ID3D11Buffer **),desc,initial?&init:nullptr,out);} while(alwaysfails);
 }
 }
 void Load_IndexBuffer(ID3D11Buffer **out,void *data,int count) {
@@ -41,7 +41,7 @@ void R_InitSkinnedVertexBuffers(SkinnedVertsDef *def) {
 }
 void R_ShutdownSkinnedVertexBuffers() {
     for(auto &state:store_skinnedVertexPool) if(state.buffer) {
-        do {IUnknown_Release(state.buffer);state.buffer=nullptr;} while(store_142155DFC);
+        do {IUnknown_Release(state.buffer);state.buffer=nullptr;} while(alwaysfails);
         VirtualFree(state.verts,0,0x8000);
         state.verts=nullptr;
     }

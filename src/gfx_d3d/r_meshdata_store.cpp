@@ -14,7 +14,7 @@ void R_SetQuadMeshData(GfxMeshData *mesh,float x,float y,float w,float h)
     D3D11_MAPPED_SUBRESOURCE mapped{};
     do{
         T6_COM_CALL(DX(context),14,HRESULT(WINAPI *)(ID3D11DeviceContext *,ID3D11Buffer *,unsigned int,unsigned int,unsigned int,D3D11_MAPPED_SUBRESOURCE *),vb,0u,mapType,0u,&mapped);
-    }while(store_142155DFC!=0);
+    }while(alwaysfails!=0);
     mesh->vb.verts=static_cast<unsigned char *>(mapped.pData);
     LeaveCriticalSection(&s_criticalSectionDxDevice);
     unsigned int *idxWords=reinterpret_cast<unsigned int *>(mesh->indices);

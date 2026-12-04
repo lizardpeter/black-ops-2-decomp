@@ -170,13 +170,13 @@ void RB_SwapBuffers()
 extern HANDLE store_144070008;
 extern HANDLE store_144070048;
 extern void *s_renderThreadBackEndData;
-extern int store_142155DFC;
+extern "C" int alwaysfails;  // universal/assertive.cpp: always 0; the engine's D3D calls loop do { } while (alwaysfails)
 void RB_RenderThreadFrame();
 struct GfxMeshData;
 void RB_UploadDynamicBuffers(GfxMeshData *mesh);  // 140736BA0, src/gfx_d3d/rb_backend.cpp
 void sub_140721570();
 void sub_140721860();
-void sub_140753660();
+void R_ShutdownRenderTargets();
 void sub_140752AA0();
 void sub_1407370D0();
 [[noreturn]] void sub_14039AE90();
@@ -205,7 +205,7 @@ static void RB_RenderThreadDrawFrame()
 		D3D11_MAPPED_SUBRESOURCE mapped;
 		do
 			ID3D11DeviceContext_Map(context, buffer, 0, D3D11_MAP_WRITE_DISCARD, 0, &mapped);
-		while (store_142155DFC);
+		while (alwaysfails);
 		memcpy(mapped.pData, ((GfxBackEndData *)data)->skinnedCacheVb->verts, bytes);
 		ID3D11DeviceContext_Unmap(DX(context), ((GfxBackEndData *)data)->skinnedCacheVb->buffer, 0);
 	}
@@ -220,7 +220,7 @@ static void RB_RenderThreadDrawFrame()
 // the swap chain was created with (B0025).
 static void RB_ResizeBuffers()
 {
-	sub_140753660();
+	R_ShutdownRenderTargets();
 	if (DX(backBuffer))
 	{
 		IUnknown_Release(DX(backBuffer));
