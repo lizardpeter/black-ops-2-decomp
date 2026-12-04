@@ -4,6 +4,7 @@
 #include "gfx_d3d/r_image_release.h"
 #include "gfx_d3d/r_state_store.h"
 #include "gfx_d3d/r_pipeline_state_store.h"
+#include "gfx_d3d/r_store_local.h"
 #include "universal/dvar.h"
 #include <math.h>
 #include <string.h>
@@ -19,7 +20,6 @@ extern const dvar_t *r_scaleViewport;
 extern const dvar_t *store_r_outdoorAwayBias;
 extern const dvar_t *store_r_outdoorDownBias;
 extern GfxCmdBufInput gfxCmdBufInput;
-extern GfxDrawConsts gfxDrawConsts;
 extern GfxImage *store_shadowmapSun;
 extern GfxImage *store_shadowmapSpot;
 extern ScriptableConstant g_scriptableConstantArray[23];
@@ -104,7 +104,6 @@ const unsigned CONST_SRC_CODE_DEBUG_SPECULAR_OVERRIDE=208;
 const unsigned CONST_SRC_CODE_DEBUG_GLOSS_OVERRIDE=209;
 const unsigned CONST_SRC_CODE_DEBUG_OCCLUSION_OVERRIDE=210;
 const unsigned CONST_SRC_CODE_GAMETIME=25;
-const unsigned CONST_SRC_FIRST_CODE_MATRIX=211;
 const unsigned CONST_SRC_CODE_VIEW_MATRIX=215;
 const unsigned CONST_SRC_CODE_PROJECTION_MATRIX=219;
 const unsigned CONST_SRC_CODE_WORLD_VIEW_MATRIX=223;
@@ -1009,6 +1008,287 @@ void RB_QRCode_SetShaderConstants(GfxCmdBufSourceState *source,const GfxQRCodeBa
             source->input.consts[c][2]=0.0f;
             source->input.consts[c][3]=0.0f;
             ++source->constVersions[c];
+        }
+    }
+}
+
+// 140766320  gfx_d3d/r_state.cpp:779 (CoDMPServer_PC 00A8D770)
+// Original Store MP 140766320, ZM 140763E60, SP 14060C080.
+void R_SetReflectionProbe(const StoreCmdBufContext *context,unsigned int reflectionProbeIndex) {
+    GfxCmdBufState *state=context->state;
+    if((state->pass->customSamplerFlags&1u)==0) return;
+    GfxTexture *probeTex=&g_worldDraw->reflectionProbeTextures[reflectionProbeIndex];
+    if(reinterpret_cast<GfxTexture *>(state->samplerTexture[15])!=probeTex) {
+        state->samplerTexture[15]=reinterpret_cast<GfxImage *>(probeTex);
+        T6_COM_CALL(state->prim.device,8,void(WINAPI *)(ID3D11DeviceContext *,unsigned,unsigned,GfxTexture *),
+                    15u,1u,probeTex);
+        if(state->samplerState[15]!=0x72u) {
+            state->samplerState[15]=0x72u;
+            R_HW_ForceSamplerState(state->prim.device,15u,0x72u);
+        }
+        const GfxReflectionProbe &probe=g_worldDraw->reflectionProbes[reflectionProbeIndex];
+        memcpy(state->prim.constants[3]+0x80,&probe.lightingSH,sizeof(GfxLightingSH));
+        state->prim.constantsDirty[3]=true;
+    }
+}
+
+// 14072B110  gfx_d3d/r_state.cpp:865 (CoDMPServer_PC 00A8D8D0)
+// Original Store MP 14072B110, ZM 140728CC0, SP 1405CC1E0. Reversed depth: the scene draws in [0, 0.984375], the view
+// model and the full range both in [0.984375, 1] (as on the server).
+void R_ChangeDepthRange(GfxCmdBufState *state,GfxDepthRangeType depthRangeType) {
+    if(state->depthRangeType==depthRangeType) return;
+    state->depthRangeType=depthRangeType;
+    if(depthRangeType==GFX_DEPTH_RANGE_SCENE) {
+        state->depthRangeNear=0.984375f;
+        state->depthRangeFar=0.0f;
+    } else {
+        state->depthRangeNear=1.0f;
+        state->depthRangeFar=0.984375f;
+    }
+    const float viewport[6]={  // D3D11_VIEWPORT: TopLeftX, TopLeftY, Width, Height, MinDepth, MaxDepth
+        static_cast<float>(state->viewport.x),
+        static_cast<float>(state->viewport.y),
+        static_cast<float>(state->viewport.width),
+        static_cast<float>(state->viewport.height),
+        state->depthRangeFar,
+        state->depthRangeNear
+    };
+    // ID3D11DeviceContext::RSSetViewports (slot 44)
+    T6_COM_CALL(state->prim.device,44,void(WINAPI *)(ID3D11DeviceContext *,unsigned,const float *),1,viewport);
+}
+
+// 140766400  gfx_d3d/r_state.cpp:953 (CoDMPServer_PC 00A8F8C0)
+// Original Store MP 140766400, ZM 140763F40, SP 14060C160 (R_ClearStreamSource and R_FlushStreamSources inlined).
+void R_ClearAllStreamSources(GfxCmdBufPrimState *state) {
+    int first=-1,last=-1;
+    ClearStreams(state,0,first,last);
+    FlushStreams(state,first,last);
+}
+
+// 1407664D0  gfx_d3d/r_state.cpp:1064 (CoDMPServer_PC 00A8DB70)
+// Original Store MP 1407664D0, ZM 140764010, SP 14060C230: uploads the dirty constant buffers, then DrawIndexed.
+void R_DrawIndexedPrimitive(const GfxCmdBufState *__restrict,GfxCmdBufPrimState *primState,const GfxDrawPrimArgs *args) {
+    const int triCount=args->triCount;
+    ID3D11DeviceContext *device=primState->device;
+    for(unsigned i=0;i<4;++i) {
+        if(!primState->constantsDirty[i]) continue;
+        D3D11_MAPPED_SUBRESOURCE mapped={};
+        // Map (slot 14) with WRITE_DISCARD, Unmap (slot 15); not retried here.
+        T6_COM_CALL(primState->device,14,HRESULT(WINAPI *)(ID3D11DeviceContext *,void *,unsigned,unsigned,unsigned,D3D11_MAPPED_SUBRESOURCE *),
+                    DX(constBuffer)[i],0,D3D11_MAP_WRITE_DISCARD,0,&mapped);
+        memcpy(mapped.pData,primState->constants[i],s_constantBufferSize[i]);
+        T6_COM_CALL(primState->device,15,void(WINAPI *)(ID3D11DeviceContext *,void *,unsigned),DX(constBuffer)[i],0);
+        primState->constantsDirty[i]=false;
+    }
+    // ID3D11DeviceContext::DrawIndexed (slot 12)
+    T6_COM_CALL(device,12,void(WINAPI *)(ID3D11DeviceContext *,unsigned,unsigned,int),
+                static_cast<unsigned>(triCount*3),static_cast<unsigned>(args->baseIndex),0);
+}
+
+// 1407665C0  gfx_d3d/r_state.cpp:1420 (CoDMPServer_PC 00A8DC30)
+// Original Store MP 1407665C0, ZM 140764100, SP 14060C320.
+ID3D11BlendState *R_HW_CreateBlendState(unsigned int stateBits0) {
+    D3D11_BLEND_DESC desc;
+    memset(&desc,0,sizeof(desc));
+    D3D11_RENDER_TARGET_BLEND_DESC &rt=desc.RenderTarget[0];
+    rt.BlendEnable=(stateBits0&0x700u)?1:0;
+    rt.SrcBlend=s_blendTable[stateBits0&0xfu];
+    rt.DestBlend=s_blendTable[(stateBits0>>4)&0xfu];
+    rt.BlendOp=s_blendOpTable[(stateBits0>>8)&0x7u];
+    rt.SrcBlendAlpha=s_blendTable[(stateBits0>>16)&0xfu];
+    rt.DestBlendAlpha=s_blendTable[(stateBits0>>20)&0xfu];
+    rt.BlendOpAlpha=s_blendOpTable[(stateBits0>>24)&0x7u];
+    // Bit 27 writes RGB, bit 28 alpha.
+    rt.RenderTargetWriteMask=static_cast<unsigned char>(((stateBits0&0x08000000u)?7u:0u)|((stateBits0>>25)&8u));
+    ID3D11BlendState *state=nullptr;
+    do {  // ID3D11Device::CreateBlendState (slot 20)
+        T6_COM_CALL(DX(device),20,HRESULT(WINAPI *)(ID3D11Device *,const D3D11_BLEND_DESC *,ID3D11BlendState **),&desc,&state);
+    } while(store_142155DFC);
+    return state;
+}
+
+// 1407666D0  gfx_d3d/r_state.cpp:1442 (CoDMPServer_PC 00A8DD90)
+// Original Store MP 1407666D0, ZM 140764210, SP 14060C430.
+ID3D11DepthStencilState *R_HW_CreateDepthStencilState(unsigned int stateBits1,unsigned char stencilMask) {
+    D3D11_DEPTH_STENCIL_DESC desc;
+    memset(&desc,0,sizeof(desc));
+    desc.DepthEnable=static_cast<int>((~(stateBits1>>1))&1u);
+    desc.DepthWriteMask=stateBits1&1u;
+    desc.DepthFunc=s_depthTestTable[(stateBits1>>2)&3u];
+    if((stateBits1&0xc0u)!=0) {  // stencil front (0x40) or back (0x80) enabled
+        const bool front=(stateBits1&0x40u)!=0;
+        desc.StencilReadMask=0xff;
+        desc.StencilWriteMask=stencilMask;
+        desc.StencilEnable=front?1:0;
+        unsigned bits=front?stateBits1:(stateBits1&0x7fu);
+        if((bits&0x80u)==0) {  // not two-sided: the back face takes the front face's operations
+            bits&=0xfffffu;
+            bits|=(bits&0xffffff00u)<<12;
+        }
+        desc.FrontFace={s_stencilOpTable[(bits>>11)&7u],s_stencilOpTable[(bits>>14)&7u],s_stencilOpTable[(bits>>8)&7u],s_stencilFuncTable[(bits>>17)&7u]};
+        desc.BackFace={s_stencilOpTable[(bits>>23)&7u],s_stencilOpTable[(bits>>26)&7u],s_stencilOpTable[(bits>>20)&7u],s_stencilFuncTable[(bits>>29)&7u]};
+    }
+    ID3D11DepthStencilState *state=nullptr;
+    do {  // ID3D11Device::CreateDepthStencilState (slot 21)
+        T6_COM_CALL(DX(device),21,HRESULT(WINAPI *)(ID3D11Device *,const D3D11_DEPTH_STENCIL_DESC *,ID3D11DepthStencilState **),&desc,&state);
+    } while(store_142155DFC);
+    return state;
+}
+
+// 140766860  gfx_d3d/r_state.cpp:1600 (CoDMPServer_PC 00A91090)
+// Original Store MP 140766860, ZM 1407643A0, SP 14060C5C0 (server R_HW_SetDepthStencilState 00A91090 with R_HW_FindDepthStencilState 00A90FE0 inlined).
+void R_HW_SetDepthStencilState(GfxCmdBufState *state,unsigned int stateBits1,unsigned char stencilRef,unsigned char stencilMask){
+    ID3D11DeviceContext *device=state->prim.device;
+    const unsigned long long key=static_cast<unsigned long long>(stateBits1)|(static_cast<unsigned long long>(stencilMask)<<32);
+    auto *head=static_cast<StoreDepthStencilStateNode *>(s_depthStencilStates.head);
+    StoreDepthStencilStateNode *cand=head;
+    for(StoreDepthStencilStateNode *cur=head->parent;!cur->nil;){
+        if(cur->key>=key){
+            cand=cur;
+            cur=cur->left;
+        }else{
+            cur=cur->right;
+        }
+    }
+    ID3D11DepthStencilState *dss=nullptr;
+    if(!cand->nil && key>=cand->key && cand!=head){
+        dss=cand->value;
+    }else{
+        dss=R_HW_CreateDepthStencilState(stateBits1,stencilMask);
+        auto *insHead=static_cast<StoreDepthStencilStateNode *>(s_depthStencilStates.head);
+        StoreDepthStencilStateNode *match=insHead;
+        StoreTreeInsertPos pos={insHead->parent,0,0};
+        for(StoreDepthStencilStateNode *cur=insHead->parent;!cur->nil;){
+            pos.parent=cur;
+            if(cur->key>=key){
+                match=cur;
+                pos.addLeft=1;
+                cur=cur->left;
+            }else{
+                pos.addLeft=0;
+                cur=cur->right;
+            }
+        }
+        StoreDepthStencilStateNode *target=match;
+        if(match->nil || key<match->key){
+            if(s_depthStencilStates.size==0x555555555555555ull){
+                HttpThrowTreeSize();
+            }
+            auto *node=static_cast<StoreDepthStencilStateNode *>(::operator new(sizeof(StoreDepthStencilStateNode)));
+            node->key=key;
+            node->value=nullptr;
+            node->left=insHead;
+            node->parent=insHead;
+            node->right=insHead;
+            node->color=0;
+            node->nil=0;
+            target=static_cast<StoreDepthStencilStateNode *>(XCurlInsertNode(&s_depthStencilStates,&pos,node));
+        }
+        target->value=dss;
+    }
+    // Note: original compares state->depthStencilState with dss and calls OMSetDepthStencilState without updating state->depthStencilState (B0037).
+    if(state->depthStencilState!=dss){
+        T6_COM_CALL(device,36,void(WINAPI *)(ID3D11DeviceContext *,ID3D11DepthStencilState *,unsigned int),dss,static_cast<unsigned int>(stencilRef));
+    }
+}
+
+// 1404660A0  gfx_d3d/r_state.cpp (not in the server under this name; file inferred: the server's std::_Tree::_Erase (00A90040, r_state.cpp:1610))
+// Store MP 1404660A0, ZM 140466D90, SP 140326A60 (server std::_Tree::_Erase 00A90040).
+void Store_StateTreeErase(void *tree,void *headRef,StoreStateTreeNode *rootNode){
+    StoreStateTreeNode *node=rootNode;
+    while(!node->isNil){
+        Store_StateTreeErase(tree,headRef,node->right);
+        StoreStateTreeNode *next=node->left;
+        ::operator delete(node,sizeof(StoreStateTreeNode));
+        node=next;
+    }
+}
+
+// 1407669E0  gfx_d3d/r_state.cpp (not in the server under this name; file inferred: with the server's R_DX11_ReleaseSamplerStates (r_state.cpp:1614))
+// Store MP 1407669E0, ZM 140764520, SP 14060C740 (server R_DX11_ReleaseSamplerStates 00A8E080).
+void Store_ReleaseStateObjects(){
+    for(int i=0;i<256;++i){
+        if(s_samplerStates[i]!=nullptr){
+            T6_COM_CALL(s_samplerStates[i],2,unsigned long(WINAPI *)(void *));
+            s_samplerStates[i]=nullptr;
+        }
+    }
+    auto *blendHead=static_cast<StoreStateTreeNode *>(s_blendStates.head);
+    for(StoreStateTreeNode *curr=blendHead->left;curr!=blendHead;){
+        T6_COM_CALL(curr->value,2,unsigned long(WINAPI *)(void *));
+        StoreStateTreeNode *right=curr->right;
+        if(!right->isNil){
+            curr=right;
+            while(!curr->left->isNil){
+                curr=curr->left;
+            }
+        }else{
+            StoreStateTreeNode *parent=curr->parent;
+            while(!parent->isNil&&curr==parent->right){
+                curr=parent;
+                parent=parent->parent;
+            }
+            curr=parent;
+        }
+        blendHead=static_cast<StoreStateTreeNode *>(s_blendStates.head);
+    }
+    for(StoreStateTreeNode *node=blendHead->parent;!node->isNil;){
+        Store_StateTreeErase(&s_blendStates,&s_blendStates,node->right);
+        StoreStateTreeNode *next=node->left;
+        ::operator delete(node,sizeof(StoreStateTreeNode));
+        node=next;
+    }
+    blendHead->parent=blendHead;
+    blendHead->left=blendHead;
+    blendHead->right=blendHead;
+    s_blendStates.size=0;
+
+    auto *dsHead=static_cast<StoreStateTreeNode *>(s_depthStencilStates.head);
+    for(StoreStateTreeNode *curr=dsHead->left;curr!=dsHead;){
+        T6_COM_CALL(curr->value,2,unsigned long(WINAPI *)(void *));
+        StoreStateTreeNode *right=curr->right;
+        if(!right->isNil){
+            curr=right;
+            while(!curr->left->isNil){
+                curr=curr->left;
+            }
+        }else{
+            StoreStateTreeNode *parent=curr->parent;
+            while(!parent->isNil&&curr==parent->right){
+                curr=parent;
+                parent=parent->parent;
+            }
+            curr=parent;
+        }
+        dsHead=static_cast<StoreStateTreeNode *>(s_depthStencilStates.head);
+    }
+    for(StoreStateTreeNode *node=dsHead->parent;!node->isNil;){
+        Store_StateTreeErase(&s_depthStencilStates,&s_depthStencilStates,node->right);
+        StoreStateTreeNode *next=node->left;
+        ::operator delete(node,sizeof(StoreStateTreeNode));
+        node=next;
+    }
+    dsHead->parent=dsHead;
+    dsHead->left=dsHead;
+    dsHead->right=dsHead;
+    s_depthStencilStates.size=0;
+}
+
+// 1407619E0  gfx_d3d/r_state.cpp (not in the server under this name; file inferred: sampler state)
+void R_ForceDefaultSamplers()
+{
+    for(unsigned int i=0;i<16;++i){
+        GfxImage *white=store_whiteImage;
+        if(gfxCmdBufState.samplerTexture[i]!=white){
+            gfxCmdBufState.samplerTexture[i]=white;
+            T6_COM_CALL(gfxCmdBufState.prim.device,8,void(WINAPI *)(ID3D11DeviceContext *,unsigned int,unsigned int,GfxImage *),i,1u,white);
+        }
+        if(gfxCmdBufState.refSamplerState[i]!=1){
+            gfxCmdBufState.refSamplerState[i]=1;
+            if(gfxCmdBufState.samplerState[i]!=1u){
+                R_HW_ForceSamplerState(gfxCmdBufState.prim.device,i,1u);
+                gfxCmdBufState.samplerState[i]=1u;
+            }
         }
     }
 }

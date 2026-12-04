@@ -28,20 +28,6 @@ extern const CustomCodeConstantMapping g_customVertexCodeConstMapping[37]={};
 extern const CustomCodeConstantMapping g_customPixelCodeConstMapping[41]={};
 extern unsigned int (*const rb_tessTable[16])(const GfxDrawSurfListArgs *)={};
 extern "C" {Material *store_sortedMaterials[4352];}
-unsigned char R_GetTechType(const StoreCmdBufContext *,const GfxDrawSurfListInfo *,unsigned char,unsigned long long){return 0;}
-int R_SetMaterial(const StoreCmdBufContext *,const GfxDrawSurfListInfo *,unsigned long long){return 0;}
-void R_SetShadowableLight(GfxCmdBufSourceState *,unsigned int){}
-void RB_UI3D_SetShaderConstants(GfxCmdBufSourceState *,const GfxUI3DBackend *){}
-void RB_QRCode_SetShaderConstants(GfxCmdBufSourceState *,const GfxQRCodeBackend *){}
-void RB_SaveCurrentShaderConstantSetValues(ShaderConstantSet *,const GfxCmdBufSourceState *,const ShaderConstantSet *){}
-void R_GetViewport(const GfxCmdBufSourceState *,GfxViewport *){}
-void R_UpdateViewport(GfxCmdBufSourceState *,GfxViewport *){}
-void Store_ResetWorldMatrix(GfxCmdBufSourceState *){}
-void R_Set2D(GfxCmdBufSourceState *){}
-void Store_Set3DView(GfxCmdBufSourceState *){}
-void Store_ClearScreen(GfxCmdBufState *,unsigned char,const float *,float,unsigned char){}
-void R_BeginView(GfxCmdBufSourceState *,const GfxSceneDef *,const GfxViewParms *){}
-void R_SetRenderTarget(const StoreCmdBufContext *,unsigned char){}
 ID3D11SamplerState *s_samplerStates[256];
 extern "C" {
 StoreRenderTarget store_renderTargets[72];
@@ -307,7 +293,9 @@ static const float *WINAPI mockGetCodeMatrix(GfxCmdBufSourceState *,unsigned idx
     auto &e=ev(305);e.words[0]=idx;e.words[1]=row;
     return codeMatRows;
 }
-const float *R_GetCodeMatrix(GfxCmdBufSourceState *s,unsigned int idx,unsigned int row){
+// The reconstruction's own R_GetCodeMatrix (r_state_store.cpp) is linked in; the replay builds with
+// --wrap so r_shade's call comes here instead, the boundary the original's hooked call also stops at.
+extern "C" const float *__wrap__Z15R_GetCodeMatrixP20GfxCmdBufSourceStatejj(GfxCmdBufSourceState *s,unsigned int idx,unsigned int row){
     return mockGetCodeMatrix(s,idx,row);
 }
 static HRESULT WINAPI mockCreateInputLayout(void *self,const D3D11_INPUT_ELEMENT_DESC *elems,unsigned count,const void *bc,__SIZE_TYPE__ sz,void **out){
@@ -611,15 +599,6 @@ GfxDrawConsts gfxDrawConsts{};
 ID3D11Buffer *store_particleCloudVertexBuffer=nullptr;
 ID3D11Buffer *store_particleCloudIndexBuffer=nullptr;
 }
-int R_UpdateCodeConstantFromVec4(GfxCmdBufSourceState *,unsigned int,const float *){return 0;}
-void R_TextureOverride(const GfxBackEndData *__restrict,const StoreCmdBufContext *,unsigned int,int){}
-int R_UpdateMaterialTime(GfxCmdBufSourceState *,float,float){return 0;}
-void R_SetObjectPlacement(GfxCmdBufSourceState *,const GfxScaledPlacement *__restrict){}
-void R_SetBModelPlacement(const StoreCmdBufContext *,const void *__restrict,const GfxScaledPlacement *__restrict){}
-void R_SetParticleCloudConstants(GfxCmdBufSourceState *__restrict,const GfxParticleCloud *__restrict,bool){}
-void R_InitCmdBufSourceState(GfxCmdBufSourceState *,const GfxCmdBufInput *,int){}
-void R_SetDebugShaderFeatures(GfxCmdBufSourceState *){}
-void R_DrawCall(StoreDrawCallCallback,const void *,GfxCmdBufSourceState *,const GfxViewInfo *,const GfxViewParms *,const GfxCmdBuf *){}
 DxCmdBuf cmdBuf[4]{};
 unsigned int multiSampleType = 1;
 CRITICAL_SECTION s_criticalSectionDxDevice{};
@@ -798,6 +777,25 @@ HRESULT WINAPI DirectDrawCreateEx(GUID *,void **,const IID *,void *) { return -1
 void Store_ImageSetupRenderTarget(int,unsigned,unsigned,unsigned,int,StoreRenderTarget *) {}
 unsigned Store_ImageMipBytes(unsigned,unsigned,unsigned,unsigned) { return 0; }
 }
+// Globals and a callee r_state_store.cpp reaches (its state-object functions are tested here; these aren't)
+const dvar_t *r_debugShader;
+const dvar_t *r_colorMap;
+const dvar_t *r_alphaMap;
+const dvar_t *r_normalMap;
+const dvar_t *r_specularMap;
+const dvar_t *r_glossMap;
+const dvar_t *r_occlusionMap;
+const dvar_t *r_scaleViewport;
+const dvar_t *store_r_outdoorAwayBias;
+const dvar_t *store_r_outdoorDownBias;
+GfxImage *store_shadowmapSun;
+GfxImage *store_shadowmapSpot;
+Material *store_depthPrepassMaterial;
+ScriptableConstant g_scriptableConstantArray[23];
+extern const CodeConstantSource s_codeConsts[1]={{nullptr,0,{},nullptr,0,0}};
+bool g_scriptableConstantArrayBuilt;
+void R_SetLightProperties(GfxCmdBufSourceState *,const GfxLight *,const GfxLightDef *,LightHasShadowMap,float) {}
+
 
 void RB_ExecuteRenderCommandsLoop(const void *,int *) {}
 void RB_TessCoronaBillboard(Corona *,unsigned int,float,int) {}

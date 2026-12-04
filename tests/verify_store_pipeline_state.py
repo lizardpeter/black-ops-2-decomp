@@ -3,6 +3,8 @@
 import ctypes as C
 import mmap,pathlib,random,struct,subprocess,sys,tempfile
 from verify_store_render_release import reader,SPECS,ROOT
+# The Store renderer's files: every src/**/*_store.cpp built on the shared gfx_d3d/r_store_local.h
+STORE_RENDERER_SOURCES=sorted(str(p) for p in (ROOT/'src').rglob('*_store.cpp') if '"gfx_d3d/r_store_local.h"' in p.read_text())
 from verify_store_extra_cam import relocate
 
 SPECS_FN={
@@ -27,7 +29,7 @@ def main():
     folder=pathlib.Path(sys.argv[1]);p=C.c_void_p;u=C.c_uint
     with tempfile.TemporaryDirectory() as tmp:
         so=pathlib.Path(tmp)/'probe.so'
-        subprocess.run(['g++','-std=c++17','-O2','-ffp-contract=off','-Wall','-Wextra','-Werror','-shared','-fPIC','-DT6_STORE','-I'+str(ROOT/'tests/store_buffer_shim'),'-I'+str(ROOT/'include'),str(ROOT/'src/gfx_d3d/r_pipeline_state_store.cpp'),str(ROOT/'tests/store_pipeline_state_probe.cpp'),'-o',str(so)],check=True)
+        subprocess.run(['g++','-std=c++17','-O2','-ffp-contract=off','-Wall','-Wextra','-Werror','-shared','-fPIC','-DT6_STORE','-Wl,--wrap=_Z15R_GetCodeMatrixP20GfxCmdBufSourceStatejj','-I'+str(ROOT/'tests/store_buffer_shim'),'-I'+str(ROOT/'include'),*STORE_RENDERER_SOURCES,str(ROOT/'tests/store_pipeline_state_probe.cpp'),'-o',str(so)],check=True)
         lib=C.CDLL(str(so));lib.MockPipeline.argtypes=[u];lib.MockPipeline.restype=p;lib.PipelineCaptureSize.restype=u;lib.RunPipeline.argtypes=[p,p]+[u]*6+[p];lib.RunPipeline.restype=None
         ref15=None;ref_mp_zm=None
         for mode,spec in SPECS_FN.items():

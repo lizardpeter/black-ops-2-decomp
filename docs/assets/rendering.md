@@ -2,7 +2,7 @@
 
 How the Store renderer turns material and technique data into D3D11 state and shader inputs. Everything here comes
 from reconstructed functions that pass the native replay on all three Store exes (`tests/verify_store_*.py`) or the
-MP differential tests (`tests/differential/test_r_state.py`); the source is `src/gfx_d3d/r_pipeline_state_store.cpp`
+MP differential tests (`tests/differential/test_r_state.py`); the source is in `src/gfx_d3d/*_store.cpp`, one file per original source file, with the shared declarations in `include/gfx_d3d/r_store_local.h`
 and `src/gfx_d3d/r_state_store.cpp`, the layouts `include/gfx_d3d/r_pipeline_state_store.h` and `r_state_store.h`.
 Addresses are Store MP; the names are the server's.
 

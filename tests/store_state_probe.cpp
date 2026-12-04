@@ -1,3 +1,4 @@
+#include "gfx_d3d/r_dx.h"
 #include "gfx_d3d/r_state_store.h"
 #include "gfx_d3d/r_image_release.h"
 #include "universal/dvar.h"
@@ -24,9 +25,28 @@ Material *store_depthPrepassMaterial;
 ScriptableConstant g_scriptableConstantArray[23];
 extern const CodeConstantSource s_codeConsts[1]={{nullptr,0,{},nullptr,0,0}};
 bool g_scriptableConstantArrayBuilt;
-void R_InitCmdBufState(GfxCmdBufState *,const GfxBackEndData *){}
-void R_ShutdownCmdBufState(GfxCmdBufState *){}
 extern "C" {StoreRenderTarget store_renderTargets[72];unsigned store_shaderImageSlotCount;}
+// Link stand-ins for what r_state_store.cpp's state-object, stream and depth-range functions reach (the pipeline
+// replay tests those; this one doesn't call them), and the command-buffer state set-up in r_state_utils_store.cpp.
+#include "gfx_d3d/r_pipeline_state_store.h"
+extern "C" {
+int store_142155DFC;
+}
+ID3D11Buffer *constBuffer[4];
+ID3D11Device *device;
+extern "C" {
+GfxWorldDraw *g_worldDraw;
+GfxCmdBufState gfxCmdBufState;
+StoreStateTree s_blendStates{};
+StoreStateTree s_depthStencilStates{};
+ID3D11SamplerState *s_samplerStates[256];
+GfxImage *store_whiteImage;
+}
+extern "C" [[noreturn]] void HttpThrowTreeSize() { while (1) {} }
+extern "C" void *XCurlInsertNode(void *,const void *,void *node) { return node; }
+void R_HW_ForceSamplerState(ID3D11DeviceContext *,unsigned int,unsigned int) {}
+void R_InitCmdBufState(GfxCmdBufState *,const GfxBackEndData *) {}
+void R_ShutdownCmdBufState(GfxCmdBufState *) {}
 
 #define MS __attribute__((ms_abi))
 struct Event {unsigned id, data[8];};
