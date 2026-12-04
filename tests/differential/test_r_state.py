@@ -3518,6 +3518,52 @@ def _b11_get_monitor_info(m, mu):
     return 1
 
 
+def _crt_vsscanf(m, mu):
+    """__stdio_common_vsscanf(options, buffer, count, format, locale, arglist) for numeric conversions: %f %g %e
+    (float), %lf (double), %d %i %u (int), with whitespace and literal characters matched as the CRT does. Returns
+    the number of fields assigned, or -1 if the input ends before the first conversion."""
+    import re as _re
+    text = m.read_cstr(mu.reg_read(X.UC_X86_REG_RDX)).decode("latin-1")
+    fmt = m.read_cstr(mu.reg_read(X.UC_X86_REG_R9)).decode("latin-1")
+    sp = mu.reg_read(X.UC_X86_REG_RSP)
+    arglist = struct.unpack("<Q", bytes(mu.mem_read(sp + 0x30, 8)))[0]
+    pos, assigned, slot = 0, 0, 0
+    number = {"f": r"[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?", "d": r"[+-]?\d+", "u": r"[+-]?\d+"}
+    i = 0
+    while i < len(fmt):
+        c = fmt[i]
+        if c.isspace():
+            while pos < len(text) and text[pos].isspace():
+                pos += 1
+            i += 1
+            continue
+        if c != "%":
+            if pos >= len(text) or text[pos] != c:
+                break
+            pos += 1; i += 1
+            continue
+        i += 1
+        wide = fmt[i] == "l"
+        i += wide
+        conv = fmt[i]; i += 1
+        while pos < len(text) and text[pos].isspace():
+            pos += 1
+        if pos >= len(text):
+            return 0xFFFFFFFF if assigned == 0 else assigned
+        kind = "f" if conv in "fge" else "d" if conv in "di" else "u"
+        hit = _re.match(number[kind], text[pos:])
+        if not hit:
+            break
+        pos += hit.end()
+        dest = struct.unpack("<Q", bytes(mu.mem_read(arglist + 8 * slot, 8)))[0]; slot += 1
+        value = hit.group(0)
+        data = (struct.pack("<d" if wide else "<f", float(value)) if kind == "f"
+                else struct.pack("<I", int(value) & 0xFFFFFFFF))
+        mu.mem_write(dest, data)
+        assigned += 1
+    return assigned
+
+
 def _b11_snprintf_fake(mu):
     dest = mu.reg_read(X.UC_X86_REG_RCX)
     w_val = mu.reg_read(X.UC_X86_REG_R9) & 0xFFFFFFFF
@@ -3626,7 +3672,16 @@ def b11_scene_target_setup(extra_cam=False, color_type=4):
     return setup
 
 
-def b11_composite_scene_setup(view_count=1, sub_vp=True):
+# GfxBackEndData (Store): viewInfoCount +0x4BEA54, viewInfo (pointer) +0x4BEA58. GfxViewInfo (0xC70 bytes):
+# viewParms +0x0, displayViewport +0x160, sceneDef +0x180, input +0x7A8, cmds +0x788, rbUI3D +0x7C4,
+# rbQRCode +0x8C0, isExtraCamera +0x980, sonarRenderTargetInUse +0xAF0
+GFX_VIEW_INFO_SIZE = 0xC70
+B11_COMPOSITE_VIEWS = B10_BACKEND_LARGE_OBJ + 0x4A8D30  # spare room in the backend object for the view array
+B11_COMPOSITE_COLOR_STR = B10_BACKEND_LARGE_OBJ + 0x4A8C00
+
+
+def b11_composite_scene_setup(view_count=1, sub_vp=True, extra=(False, False), sonar=(True, False),
+                              cmds=(True, True), images=(17, 19), clear_view=True, color="dvar"):
     def setup(w):
         model = ComModel(PIPE_SIGS, dumps=PIPE_DUMPS); model.install(w.m)
         dev = model.new("ID3D11DeviceContext")
@@ -3637,40 +3692,86 @@ def b11_composite_scene_setup(view_count=1, sub_vp=True):
         w.u64(0x14091DEF8, GLOBAL_STATE_VA)
         w.u64(0x14283E658, B10_BACKEND_LARGE_OBJ)
         w.u64(0x142C3FD90, MTL0_OBJ)
-        write_dvar(w, 0x1427E7138, B11_DVAR_A, True, 4, 0xFF102030)
-        for rtid in (2, 3, 17, 19):
+        if color == "dvar":  # r_viewportBackingColor (1427E7198): a colour dvar (type 9) or a string to parse
+            write_dvar(w, 0x1427E7198, B11_DVAR_A, True, 9, 0xFF102030)
+        else:
+            w.write(B11_COMPOSITE_COLOR_STR, b"0.25 0.5 0.75 1\0")
+            write_dvar(w, 0x1427E7198, B11_DVAR_A, True, 8, B11_COMPOSITE_COLOR_STR)
+        for rtid in (2, 3, 7, 17, 19):
             rt_va = TARGETS_VA + rtid * 32
-            w.u64(rt_va + 0x00, IMG_PROGS_VA + rtid * 0x68)
-            w.u64(rt_va + 0x08, rtv)
-            w.write(rt_va + 0x18, struct.pack("<HH", 1280, 720))
-        w.u32(B10_BACKEND_LARGE_OBJ + 0x4BEA40, view_count)
-        v0 = B10_BACKEND_LARGE_OBJ + 0x4A8D30
-        w.write(v0 + 0x150, struct.pack("<4i", 10 if sub_vp else 0, 20 if sub_vp else 0, 640 if sub_vp else 1280, 360 if sub_vp else 720))
-        w.u64(v0 + 0x7A8, B9_INPUT_OBJ)
-        w.u8(v0 + 0x980, 0)
-        w.u8(v0 + 0xAF0, 1)
-        w.u64(v0 + 0x4748, B11_GENMIP_CMD_OBJ)
+            w.u64(rt_va + 0x00, IMG_PROGS_VA + rtid * 0x68 if rtid not in (17, 19) or rtid in images else 0)
+            w.u64(rt_va + 0x08, rtv if clear_view else 0)
+            w.write(rt_va + 0x18, struct.pack("<HH", 1280 + rtid, 720 + rtid))  # distinct per target
+        w.u32(B10_BACKEND_LARGE_OBJ + 0x4BEA54, view_count)
+        w.u64(B10_BACKEND_LARGE_OBJ + 0x4BEA58, B11_COMPOSITE_VIEWS)
+        for i in range(max(view_count, 1)):
+            v = B11_COMPOSITE_VIEWS + i * GFX_VIEW_INFO_SIZE
+            w.write(v, b"\x00" * GFX_VIEW_INFO_SIZE)
+            vp = sub_vp if isinstance(sub_vp, tuple) else (10, 20, 640, 360) if sub_vp else (0, 0, 1282, 722)
+            w.write(v + 0x160, struct.pack("<4i", *vp))
+            w.u64(v + 0x7A8, B9_INPUT_OBJ)
+            w.u64(v + 0x788, B11_GENMIP_CMD_OBJ if cmds[i % 2] else 0)
+            w.u8(v + 0x980, 1 if extra[i % 2] else 0)
+            w.u8(v + 0xAF0, 1 if sonar[i % 2] else 0)
     return setup
 
 
-def b11_warm_shaders_setup():
+B11_SETVARIANT_LOG = OBJECTS + 0xD200  # what the Dvar_SetVariant fake saw: dvar, source, value (bool or text)
+
+
+def _b11_set_variant_fake(mu):
+    """Dvar_SetVariant(dvar, &value, source): log the dvar, the source and the value as the dvar's type reads it, so
+    the comparison sees what was set rather than where the caller kept its temporary."""
+    dvar, value, source = (mu.reg_read(r) for r in (X.UC_X86_REG_RCX, X.UC_X86_REG_RDX, X.UC_X86_REG_R8))
+    dtype = struct.unpack("<i", bytes(mu.mem_read(dvar + 0x18, 4)))[0]
+    raw = struct.unpack("<Q", bytes(mu.mem_read(value, 8)))[0]
+    text = bytes(mu.mem_read(raw, 16)).split(b"\0")[0] if dtype != 1 and raw else b""
+    mu.mem_write(B11_SETVARIANT_LOG, struct.pack("<QIi", dvar, source & 0xFFFFFFFF, dtype)
+                 + (bytes([raw & 0xFF]) if dtype == 1 else text.ljust(16, b"\0")))
+
+
+def b11_warm_shaders_setup(per_frame=("int", 5), carried=0, start=0, count=2, passes=(1, 2), warm="bool"):
+    """r_shaderWarmingPerFrame (1427E71B0): ("int"|"bool"|"float"|"string", value) or None; store_materialWarmPerFrame
+    (14449ED04) carried in; DX lastMaterialWarmed (1427F220C) = start; store_materialCount (142838204) = count, every
+    entry of store_sortedMaterials (14282E600) pointing at MTL0. TECH0 has passes[0] passes, TECH1 passes[1].
+    r_warmShaders (1427E7228): "bool", "string", "noname" or None. Pass (0x28 each, from technique +0x10): the
+    pixel shader at +0x10, its ID3D11PixelShader at +0x8."""
     def setup(w):
         model = ComModel(PIPE_SIGS, dumps=PIPE_DUMPS); model.install(w.m)
         ctx = model.new("ID3D11DeviceContext")
-        ps = model.new("ID3D11Shader")
         w.u64(DX_VA + 0x10, ctx)
-        w.u32(DX_VA + 0x48C, 0)
-        w.u32(0x14282E420, 1)
-        w.u32(0x1427F1CB0, 0)
-        write_dvar(w, 0x1427E6FE8, B11_DVAR_A, True, 6, 5)
-        write_dvar(w, 0x1427E7228, B11_DVAR_B, True, 1, 1)
-        w.u64(PS0_OBJ + 0x08, ps)
-        w.u64(TECH0_OBJ + 0x08, 1 << 16)
-        w.u64(TECH0_OBJ + 0x10 + 0x10, PS0_OBJ)
+        w.u32(0x1427F220C, start)
+        w.u32(0x14449ED04, carried)
+        w.u32(0x142838204, count)
+        if per_frame is None:
+            write_dvar(w, 0x1427E71B0, B11_DVAR_A, False)
+        else:
+            kind, v = per_frame
+            if kind == "string":
+                w.write(B11_DVAR_A + 0x40, str(v).encode() + b"\0")
+                write_dvar(w, 0x1427E71B0, B11_DVAR_A, True, 8, B11_DVAR_A + 0x40)
+            else:
+                write_dvar(w, 0x1427E71B0, B11_DVAR_A, True, {"int": 6, "bool": 1, "float": 2}[kind], v)
+        w.write(B11_SETVARIANT_LOG, b"\0" * 0x20)
+        if warm is None:
+            write_dvar(w, 0x1427E7228, B11_DVAR_B, False)
+        else:
+            write_dvar(w, 0x1427E7228, B11_DVAR_B, True, 1 if warm != "string" else 8, 1 if warm != "string" else B11_DVAR_B + 0x40)
+            w.write(B11_DVAR_B + 0x40, b"1\0")
+            w.u64(B11_DVAR_B, 0 if warm == "noname" else B11_DVAR_B + 0x48)
+            w.write(B11_DVAR_B + 0x48, b"r_warmShaders\0")
+        for ps_obj in (PS0_OBJ, PS1_OBJ):
+            w.u64(ps_obj + 0x08, model.new("ID3D11Shader"))
+        for tech, n in ((TECH0_OBJ, passes[0]), (TECH1_OBJ, passes[1])):
+            w.write(tech, b"\0" * 0x10)
+            w.write(tech + 0x0A, struct.pack("<H", n))
+            for k in range(n):
+                w.u64(tech + 0x10 + 0x28 * k + 0x10, PS0_OBJ if k % 2 == 0 else PS1_OBJ)
         for t in range(36):
-            w.u64(TS0_OBJ + 0x10 + t * 8, TECH0_OBJ if t == 0 else 0)
+            w.u64(TS0_OBJ + 0x10 + t * 8, TECH0_OBJ if t == 0 else TECH1_OBJ if t == 7 else 0)
         w.u64(MTL0_OBJ + 0x60, TS0_OBJ)
-        w.u64(0x1427E7330, MTL0_OBJ)
+        for i in range(64):
+            w.u64(0x14282E600 + 8 * i, MTL0_OBJ)
     return setup
 
 
@@ -3868,6 +3969,36 @@ def b11_corona_query_setup(issued=True, has_queries=True):
     return setup
 
 
+def _b11_occlusion_fake(mu):
+    """RB_HW_ReadOcclusionQuery: the next of the results the case's setup queued (occluded, then max)."""
+    queue = B11_STATE.setdefault("occlusion", [])
+    return queue.pop(0) if queue else 0
+
+
+def b11_sun_flare_setup(issued=True, query=True, query_max=True, frame=0, gpus=0, hires=False, results=(25, 50)):
+    """Corona (Store, 0x78 bytes): targetVisibility +0x18, queryIssued[5] +0x21, query[5] +0x28, queryMax[5] +0x50.
+    The slot is r_glob.backEndFrameCount (1427E7350) % (gpu count (14282E52C) + 1)."""
+    def setup(w):
+        model = ComModel(PIPE_SIGS, dumps=PIPE_DUMPS); model.install(w.m)
+        dev = model.new("ID3D11Device")
+        ctx = model.new("ID3D11DeviceContext")
+        w.u64(DX_VA + 0x08, dev)
+        w.u64(DX_VA + 0x10, ctx)
+        w.u32(0x14282E52C, gpus)
+        w.u32(0x1427E7350, frame)
+        w.u32(0x1427F1B60, 1 if hires else 0)  # s_hiResShot.active
+        model.results[("ID3D11Device", 24 * 8)] = lambda call: (call.out_object(1, "ID3D11Query"), 0)[1]
+        B11_STATE["occlusion"] = list(results)
+        slot = frame % (gpus + 1)
+        w.write(B11_CORONA_OBJ, b"\x00" * 0x78)
+        w.write(B11_CORONA_OBJ + 0x18, struct.pack("<f", 0.625))
+        for i in range(5):
+            w.u8(B11_CORONA_OBJ + 0x21 + i, 1 if issued and i == slot else 0)
+            w.u64(B11_CORONA_OBJ + 0x28 + i * 8, model.new("ID3D11Query") if query and i <= gpus else 0)
+            w.u64(B11_CORONA_OBJ + 0x50 + i * 8, model.new("ID3D11Query") if query_max and i <= gpus else 0)
+    return setup
+
+
 def b11_gamma_setup(caps_hr=0):
     def setup(w):
         model = ComModel(PIPE_SIGS, dumps=PIPE_DUMPS); model.install(w.m)
@@ -3913,7 +4044,10 @@ def b11_genmip_setup(recreate=True):
     return setup
 
 
-def b11_exec_render_cmds_setup(draw_type=2, has_comp=True, need_gamma=True):
+def b11_exec_render_cmds_setup(draw_type=2, has_comp=True, need_gamma=True, views=1, draw_scene=1, cmds=True,
+                                rt17=False, arrow=False, tess_open=False,
+                                timer_started=True, ignore_hw_gamma="off", gamma_flag=False):
+    """GfxBackEndData (Store): viewInfoCount +0x4BEA54, cmds +0x4BFEC0, compositingCmds +0x4BFEC8, drawType +0x4C0054."""
     def setup(w):
         B11_STATE["time"] = 1000
         model = ComModel(PIPE_SIGS, dumps=PIPE_DUMPS); model.install(w.m)
@@ -3929,39 +4063,73 @@ def b11_exec_render_cmds_setup(draw_type=2, has_comp=True, need_gamma=True):
         w.u64(0x14091DEF8, GLOBAL_STATE_VA)
         w.u64(0x14283E658, B10_BACKEND_LARGE_OBJ)
         w.u64(0x14449ED18, B10_BACKEND_LARGE_OBJ)
-        w.u32(0x142C402F0, 1)
+        w.u32(0x142C402F0, draw_scene)  # gfxDrawMethod.drawScene
         w.u8(0x1427F1CB8 + 0x20, 2)
         w.write(0x142C63F90, struct.pack("<6I", 1280, 720, 60, 1280, 720, 1))
         w.u32(0x142C63F90 + 0x2C, 1)
-        w.u32(B10_BACKEND_LARGE_OBJ + 0x4BEA40, 1)
-        w.u32(B10_BACKEND_LARGE_OBJ + 0x4C0058, draw_type)
-        w.u64(B10_BACKEND_LARGE_OBJ + 0x4C0050, B11_GENMIP_CMD_OBJ)
-        w.u64(B10_BACKEND_LARGE_OBJ + 0x4C0070, B11_GENMIP_CMD_OBJ if has_comp else 0)
-        w.u32(TESS_VA + 0x3FFFC8, 0)
+        w.u32(B10_BACKEND_LARGE_OBJ + 0x4BEA54, views)
+        w.u32(B10_BACKEND_LARGE_OBJ + 0x4C0054, draw_type)
+        w.u64(B10_BACKEND_LARGE_OBJ + 0x4BFEC0, B11_GENMIP_CMD_OBJ if cmds else 0)
+        w.u64(B10_BACKEND_LARGE_OBJ + 0x4BFEC8, B11_GENMIP_CMD_OBJ if has_comp else 0)
+        w.u32(0x142C3E628, 3 if tess_open else 0)  # tess.indexCount
+        w.u64(TARGETS_VA + 17 * 32, IMG_PROGS_VA + 17 * 0x68 if rt17 else 0)
+        w.u64(0x142838250, IMG_PROGS_VA + 40 * 0x68 if arrow else 0)  # store_ui3dArrowImage
+        w.u64(0x142838208, IMG_PROGS_VA + 41 * 0x68)  # store_whiteImage
         w.u8(0x1427F1D66, 1 if need_gamma else 0)
-        write_dvar(w, 0x1427E7118, B11_DVAR_A, True, 1, 0)
+        if ignore_hw_gamma in ("on", "off"):  # r_ignorehwgamma: bool, or a string read through atoi
+            write_dvar(w, 0x1427E7118, B11_DVAR_A, True, 1, 1 if ignore_hw_gamma == "on" else 0)
+        else:
+            w.write(B11_DVAR_A + 0x40, (b"1" if ignore_hw_gamma == "str1" else b"0") + b"\0")
+            write_dvar(w, 0x1427E7118, B11_DVAR_A, True, 8, B11_DVAR_A + 0x40)
+        w.u32(0x14449E974, 1 if timer_started else 0)  # Sys_Milliseconds' initialized (inlined)
+        w.u8(0x14282E5FC, 1 if gamma_flag else 0)
         w.u64(0x14406FBE0, 0xE0E0)
         w.u64(0x14406FC50, 0xBE00)
     return setup
 
 
-def b11_release_streamed_setup(delay=True, kept=False, sem=2):
+S_STREAM_LOCK_VA = 0x14444EA28       # s_streamLock
+S_STREAM_LOCK_COUNT_VA = 0x14444EA2C  # s_streamLockCount
+B11_RELEASE_KEPT_CTL = IMAGE_OBJ + 0x100  # test control: what the Image_ReleaseStreamedResources fake returns
+B11_RELEASE_STR = IMAGE_OBJ + 0x110       # a string dvar value
+
+
+def _b11_release_sleep(m, mu):
+    """Sleep: the other thread lets go of the stream lock, so a contended loop ends after one wait."""
+    mu.mem_write(S_STREAM_LOCK_VA, bytes(8))
+    return 0
+
+
+B11_RELEASE_IMPORTS = _returning(dict(CRIT_IMPORTS, **{
+    "kernel32.dll!Sleep": (_b11_release_sleep, 1),
+    "api-ms-win-crt-convert-l1-1-0.dll!atoi": (_b11_atoi, 1)}))
+
+
+def b11_release_streamed_setup(delay=True, kept=False, sem=2, map_type=3, dvar="on", fallback=True, lock=(0, 0)):
+    """GfxImage (Store): texture +0x00, mapType +0x08, semantic +0x09, delayLoadPixels +0x0B, cardMemory +0x10.
+    dvar: "on"/"off" (bool), "str1"/"str0" (string, through atoi), or None (no dvar). lock: (s_streamLock,
+    s_streamLockCount) on entry; Sleep releases a held lock."""
     def setup(w):
         model = ComModel(PIPE_SIGS, dumps=PIPE_DUMPS); model.install(w.m)
         fallback_srv = model.new("ID3D11View")
-        write_dvar(w, LOAD_DVAR_VA, DVAR_LOAD, True, 1, 1)
-        w.u32(0x14444D210, 0)
-        w.u32(0x14444D214, 0)
+        if dvar is None:
+            write_dvar(w, LOAD_DVAR_VA, DVAR_LOAD, False)
+        elif dvar in ("on", "off"):
+            write_dvar(w, LOAD_DVAR_VA, DVAR_LOAD, True, 1, 1 if dvar == "on" else 0)
+        else:
+            w.write(B11_RELEASE_STR, (b"1" if dvar == "str1" else b"0") + b"\0")
+            write_dvar(w, LOAD_DVAR_VA, DVAR_LOAD, True, 8, B11_RELEASE_STR)
+        w.write(S_STREAM_LOCK_VA, struct.pack("<ii", *lock))
         w.u32(EXT_BYTES_VA, 10000)
-        w.u64(B11_DVAR_B, fallback_srv)
-        w.u64(0x142838208, B11_DVAR_B)
-        w.u64(0x142838210, B11_DVAR_B)
-        w.u64(0x142838228, B11_DVAR_B)
+        w.u64(B11_DVAR_B, fallback_srv if fallback else 0)
+        for va in (0x142838208, 0x142838210, 0x142838230):  # white, black, identity normal map
+            w.u64(va, B11_DVAR_B)
+        w.u8(B11_RELEASE_KEPT_CTL, 1 if kept else 0)
         w.write(IMAGE_OBJ, b"\x00" * 0x68)
-        w.u8(IMAGE_OBJ + 0x08, 3)
+        w.u8(IMAGE_OBJ + 0x08, map_type)
         w.u8(IMAGE_OBJ + 0x09, sem)
+        w.u8(IMAGE_OBJ + 0x0B, 1 if delay else 0)
         w.write(IMAGE_OBJ + 0x10, struct.pack("<ii", 2048, 1024))
-        w.u8(IMAGE_OBJ + 0x49, 1 if delay else 0)
     return setup
 
 
@@ -4137,17 +4305,26 @@ CASES.extend([
      "inputs": [{"args": [B9_VIEWINFO_OBJ], "setup": b11_scene_target_setup(ec, ct)}
                 for ec, ct in ((False, 4), (False, 7), (True, 4))]},
     {"name": "RB_CompositeSceneGroup", "ret": "void", "builds": STORE,
+     "imports": _returning({"api-ms-win-crt-stdio-l1-1-0.dll!__stdio_common_vsscanf": (_crt_vsscanf, 6)}),
      "fakes": {"R_SetRenderTarget": lambda mu: None, "R_Set2D": lambda mu: None, "R_Resolve": lambda mu: None,
                "RB_DrawStretchPic": lambda mu: None, "RB_EndTessSurface": lambda mu: None,
                "R_InitCmdBufSourceState": lambda mu: None, "R_InitCmdBufState": lambda mu: None,
                "R_BeginView": lambda mu: None, "RB_UI3D_SetShaderConstants": lambda mu: None,
                "RB_QRCode_SetShaderConstants": lambda mu: None, "RB_ExecuteRenderCommandsLoop": lambda mu: None,
                "R_ShutdownCmdBufState": lambda mu: None},
-     "inputs": [{"args": [], "setup": b11_composite_scene_setup(vc, sv)}
-                for vc, sv in ((0, False), (1, True), (1, False))]},
-    {"name": "Material_WarmAllShaders", "ret": "void", "builds": STORE, "imports": CRIT_IMPORTS,
-     "fakes": {"Dvar_SetBoolFromSource": lambda mu: None},
-     "inputs": [{"args": [], "setup": b11_warm_shaders_setup()}]},
+     "inputs": [{"args": [], "setup": b11_composite_scene_setup(**kw)}
+                for kw in ({"view_count": 0}, {}, {"sub_vp": False}, {"clear_view": False},
+                           {"view_count": 2}, {"view_count": 2, "extra": (True, False)},
+                           {"view_count": 2, "cmds": (False, True), "sonar": (False, True)},
+                           {"images": ()}, {"images": (17,)}, {"images": (19,)}, {"color": "string"},
+                           {"sub_vp": (0, 5, 1282, 722)}, {"sub_vp": (0, 0, 1282, 700)}, {"sub_vp": (0, 0, 1000, 722)})]},
+    {"name": "Material_WarmAllShaders", "ret": "void", "builds": STORE, "imports": dict(CRIT_IMPORTS, **B11_RELEASE_IMPORTS),
+     "fakes": {"Dvar_SetVariant": _b11_set_variant_fake},
+     "inputs": [{"args": [], "setup": b11_warm_shaders_setup(**kw)}
+                for kw in ({}, {"count": 9}, {"start": 1, "count": 9}, {"per_frame": None}, {"per_frame": ("bool", 1)},
+                           {"per_frame": ("float", 3.75)}, {"per_frame": ("string", "4")}, {"per_frame": ("int", 60)},
+                           {"carried": 48, "count": 60}, {"warm": "string"}, {"warm": "noname"}, {"warm": None},
+                           {"passes": (0, 0)}, {"passes": (3, 0)}, {"start": 2, "count": 2})]},
     {"name": "R_InitRenderBuffers", "ret": "void", "builds": STORE,
      "fakes": {"R_InitDynamicMesh": lambda mu: None, "Store_SkinVirtualAlloc": lambda mu: B11_SKIN_ALLOC_OBJ,
                "R_SetQuadMeshData": lambda mu: None, "R_InitDynamicVertexBufferState": lambda mu: None},
@@ -4208,15 +4385,20 @@ CASES.extend([
     {"name": "RB_HW_ReadOcclusionQuery", "ret": "uint", "builds": STORE, "imports": B11_SLEEP_IMPORTS,
      "inputs": [{"args": [B11_CORONA_OBJ], "setup": b11_corona_query_setup()}]},
     {"name": "RB_SampleSunFlareQueries", "ret": "void", "builds": STORE, "imports": CRIT_IMPORTS,
-     "fakes": {"RB_HW_ReadOcclusionQuery": lambda mu: 25, "RB_SetTessTechnique": lambda mu: None,
+     "fakes": {"RB_HW_ReadOcclusionQuery": _b11_occlusion_fake, "RB_SetTessTechnique": lambda mu: None,
                "RB_SetIdentity": lambda mu: None, "RB_TessCoronaBillboard": lambda mu: None,
                "RB_EndTessSurface": lambda mu: None},
-     "inputs": [{"args": [B11_CORONA_OBJ], "setup": b11_corona_query_setup(iss, hq)}
-                for iss, hq in ((False, False), (False, True), (True, True))]},
+     "inputs": [{"args": [B11_CORONA_OBJ], "setup": b11_sun_flare_setup(**kw)}
+                for kw in ({}, {"issued": False}, {"query": False}, {"query_max": False}, {"hires": True},
+                           {"gpus": 1, "frame": 3}, {"gpus": 2, "frame": 7},
+                           {"results": (50, 50)}, {"results": (80, 50)}, {"results": (0, 50)}, {"results": (25, 0)},
+                           {"results": (0xFFFFFFFF, 50)}, {"results": (25, 0xFFFFFFFF)}, {"results": (0, 0)})]},
     {"name": "RB_AllocSunFlareQueries", "ret": "void", "builds": STORE,
-     "inputs": [{"args": [B11_CORONA_OBJ], "setup": b11_corona_query_setup(False, False)}]},
+     "inputs": [{"args": [B11_CORONA_OBJ], "setup": b11_sun_flare_setup(**kw)}
+                for kw in ({"query": False, "query_max": False}, {"query": False, "query_max": False, "gpus": 2})]},
     {"name": "RB_FreeSunFlareQueries", "ret": "void", "builds": STORE,
-     "inputs": [{"args": [B11_CORONA_OBJ], "setup": b11_corona_query_setup(True, True)}]},
+     "inputs": [{"args": [B11_CORONA_OBJ], "setup": b11_sun_flare_setup(**kw)}
+                for kw in ({}, {"gpus": 2}, {"query": False}, {"query": False, "query_max": False})]},
     {"name": "RB_SetGammaRamp", "ret": "void", "builds": STORE, "imports": B11_GAMMA_IMPORTS,
      "inputs": [{"args": [], "setup": b11_gamma_setup(hr)} for hr in (-1, 0)]},
     {"name": "RB_PCCopyImageGenMIPCmd", "ret": "void", "builds": STORE,
@@ -4229,7 +4411,10 @@ CASES.extend([
                "RB_QRCode_SetShaderConstants": lambda mu: None, "RB_ExecuteRenderCommandsLoop": lambda mu: None,
                "RB_EndTessSurface": lambda mu: None, "R_ShutdownCmdBufState": lambda mu: None,
                "R_ClearAllStreamSources": lambda mu: None},
-     "inputs": [{"args": [], "setup": b11_exec_render_cmds_setup(dt)} for dt in (0, 2)]},
+     "inputs": [{"args": [], "setup": b11_exec_render_cmds_setup(**kw)}
+                for kw in ({"draw_type": 0}, {"draw_type": 2}, {"draw_type": 0x10}, {"draw_type": 2, "views": 0},
+                           {"draw_type": 2, "draw_scene": 0}, {"draw_type": 2, "cmds": False},
+                           {"draw_type": 2, "rt17": True, "arrow": True}, {"draw_type": 2, "tess_open": True})]},
     {"name": "RB_RenderThreadFrame", "ret": "void", "builds": STORE, "imports": B11_RTFRAME_IMPORTS,
      "fakes": {"RB_BeginFrame": lambda mu: None,
                "R_InitCmdBufState": lambda mu: None, "R_SetRenderTarget": lambda mu: None,
@@ -4238,11 +4423,17 @@ CASES.extend([
                "RB_CallExecuteRenderCommands": lambda mu: None, "RB_SwapBuffers": lambda mu: None,
                "RB_SetGammaRamp": lambda mu: None, "R_CheckAndApplyVidRestart": lambda mu: None},
      "inputs": [{"args": [], "setup": b11_exec_render_cmds_setup(2, hc, ng)}
-                for hc, ng in ((False, False), (True, True))]},
-    {"name": "Image_ReleaseStreamed", "ret": "void", "builds": STORE, "imports": B11_SLEEP_IMPORTS,
-     "fakes": {"Image_ReleaseStreamedResources": lambda mu: 0},
-     "inputs": [{"args": [IMAGE_OBJ], "setup": b11_release_streamed_setup(dl, False, sem)}
-                for dl, sem in ((False, 2), (True, 2), (True, 5), (True, 8))]},
+                for hc, ng in ((False, False), (True, True))]
+               + [{"args": [], "setup": b11_exec_render_cmds_setup(2, True, True, **kw)}
+                  for kw in ({"timer_started": False}, {"ignore_hw_gamma": "str0", "gamma_flag": True},
+                             {"ignore_hw_gamma": "str1", "gamma_flag": True}, {"gamma_flag": True},
+                             {"ignore_hw_gamma": "on", "gamma_flag": True})]},
+    {"name": "Image_ReleaseStreamed", "ret": "void", "builds": STORE, "imports": B11_RELEASE_IMPORTS,
+     "fakes": {"Image_ReleaseStreamedResources": lambda mu: bytes(mu.mem_read(B11_RELEASE_KEPT_CTL, 1))[0]},
+     "inputs": [{"args": [IMAGE_OBJ], "setup": b11_release_streamed_setup(**kw)}
+                for kw in ({"delay": False}, {}, {"sem": 5}, {"sem": 8}, {"kept": True}, {"map_type": 2},
+                           {"fallback": False}, {"dvar": "off"}, {"dvar": None}, {"dvar": "str1"},
+                           {"dvar": "str0"}, {"lock": (1, 0)}, {"lock": (0, 1)})]},
     {"name": "R_GetBackBufferData", "ret": "bool", "builds": STORE, "imports": CRIT_IMPORTS,
      "inputs": [{"args": [0, 0, 2, 2, 3, B11_BB_BUF_OBJ], "setup": b11_backbuffer_setup(ms)}
                 for ms in (1, 4)]},

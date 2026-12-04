@@ -57,7 +57,6 @@ extern unsigned int (*const rb_tessTable[16])(const GfxDrawSurfListArgs *);
 extern StoreStateTree s_blendStates;
 extern StoreStateTree s_depthStencilStates;
 extern "C" {
-extern unsigned char store_extraImageB[0x68];
 extern Material *store_resolveFloatZ1;
 extern Material *store_resolveFloatZ2;
 extern Material *store_resolveFloatZ4;
@@ -473,7 +472,6 @@ void operator delete(void *ptr,__SIZE_TYPE__ size) noexcept;
 extern CRITICAL_SECTION s_criticalSectionDxDevice;
 extern "C" {
 extern unsigned char store_imageProgs[];
-extern unsigned char store_extraImageC[0x68];
 extern int store_imagePicmip;
 extern int store_imagePicmipBump;
 extern int store_imagePicmipSpec;
@@ -503,10 +501,15 @@ inline void Store_ResolveSceneTargetIfNeeded(int needResolve){
     }
 }
 
+// The server's Image_GetProg (r_image.cpp): the Store inlines it as a lea into store_imageProgs (GfxImage, 0x68 each)
+inline GfxImage *Image_GetProg(int index){
+    return reinterpret_cast<GfxImage *>(store_imageProgs+static_cast<__PTRDIFF_TYPE__>(index)*sizeof(GfxImage));
+}
+
 inline void Store_SetSonarCodeImagesIfNeeded(const StoreCmdBufContext *context,const GfxViewInfo *viewInfo){
     if(viewInfo->sonarRenderTargetInUse){
-        context->source->input.codeImages[41]=reinterpret_cast<GfxImage *>(store_imageProgs+35*0x68);
-        context->source->input.codeImages[42]=reinterpret_cast<GfxImage *>(store_extraImageC);
+        context->source->input.codeImages[41]=Image_GetProg(35);
+        context->source->input.codeImages[42]=Image_GetProg(37);
     }
 }
 

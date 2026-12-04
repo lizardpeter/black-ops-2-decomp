@@ -42,7 +42,7 @@ void Image_ReleaseStreamed(GfxImage *image)
             }
         }
     }
-    __sync_fetch_and_sub(&store_totalExternalBytes,trackedBytes);
+    __sync_fetch_and_add(&store_totalExternalBytes,trackedBytes); // lock xadd at 14073BC8B: added, not subtracted
 }
 
 // 14073C040  gfx_d3d/r_image.cpp:1351 (CoDMPServer_PC 00A614A0)

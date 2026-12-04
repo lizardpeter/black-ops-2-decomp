@@ -15,11 +15,12 @@ void RB_CompositeSceneGroup()
     }
     if(count==1){
         GfxViewInfo *v0=data->viewInfo;
-        unsigned short rt3W=store_renderTargets[3].width;
-        unsigned short rt3H=store_renderTargets[3].height;
-        if(v0->displayViewport.x!=0||v0->displayViewport.width!=rt3W||v0->displayViewport.y!=0||v0->displayViewport.height!=rt3H){
-            gfxCmdBufSourceState.renderTargetWidth=rt3W;
-            gfxCmdBufSourceState.renderTargetHeight=rt3H;
+        // the frame buffer's size (target 2, 142C3F7E8): composite only when the view doesn't cover it
+        unsigned short rt2W=store_renderTargets[2].width;
+        unsigned short rt2H=store_renderTargets[2].height;
+        if(v0->displayViewport.x!=0||v0->displayViewport.width!=rt2W||v0->displayViewport.y!=0||v0->displayViewport.height!=rt2H){
+            gfxCmdBufSourceState.renderTargetWidth=rt2W;
+            gfxCmdBufSourceState.renderTargetHeight=rt2H;
             gfxCmdBufSourceState.viewportBehavior=1;
             StoreCmdBufContext ctx=gfxCmdBufContext;
             R_SetRenderTarget(&ctx,2);
@@ -31,8 +32,8 @@ void RB_CompositeSceneGroup()
             gfxCmdBufSourceState.viewportIsDirty=true;
             R_Set2D(&gfxCmdBufSourceState);
             ctx=gfxCmdBufContext;
-            R_Resolve(&ctx,store_renderTargets[3].image);
-            gfxCmdBufSourceState.input.codeImages[4]=store_renderTargets[3].image;
+            R_Resolve(&ctx,store_renderTargets[7].image);  // 142C3F870
+            gfxCmdBufSourceState.input.codeImages[8]=store_renderTargets[7].image;  // Store slot 8 (142C47DB0)
             float clearColor[4];
             Store_GetUnpackedColor(r_viewportBackingColor,clearColor);
             ID3D11DeviceContext *dev=gfxCmdBufState.prim.device;
@@ -63,9 +64,9 @@ void RB_CompositeSceneGroup()
             gfxCmdBufSourceState.viewportBehavior=0;
             StoreCmdBufContext ctx=gfxCmdBufContext;
             R_SetRenderTarget(&ctx,3);
-            if(viewInfo->sonarRenderTargetInUse){
-                gfxCmdBufSourceState.input.codeImages[41]=reinterpret_cast<GfxImage *>(store_extraImageB);
-                gfxCmdBufSourceState.input.codeImages[42]=reinterpret_cast<GfxImage *>(store_extraImageC);
+            if(viewInfo->sonarRenderTargetInUse){  // the server's RB_SetSonarCodeImages, inlined
+                gfxCmdBufSourceState.input.codeImages[41]=Image_GetProg(35);
+                gfxCmdBufSourceState.input.codeImages[42]=Image_GetProg(37);
             }
             R_BeginView(&gfxCmdBufSourceState,&viewInfo->sceneDef,&viewInfo->viewParms);
             ++gfxCmdBufSourceState.constVersions[155];
@@ -193,7 +194,7 @@ void R_DrawEmissiveFXCallback(const void *userData,const StoreCmdBufContext *con
     // B0041: R_DrawEmissiveFXCallback writes codeImages[4] and codeImages[12] to the global gfxCmdBufSourceState
     // instead of context->source, while updating code constants 86 and 107 on context->source.
     gfxCmdBufSourceState.input.codeImages[10]=store_renderTargets[6].image;
-    gfxCmdBufSourceState.input.codeImages[18]=reinterpret_cast<GfxImage *>(store_extraImageB);
+    gfxCmdBufSourceState.input.codeImages[18]=Image_GetProg(11);
     GfxCmdBufSourceState *source=context->source;
     float *c86=source->input.consts[86];
     if(c86[0]!=0.0f||c86[1]!=0.0f||c86[2]!=1.0f||c86[3]!=1.0f){

@@ -9,7 +9,7 @@ extern "C" {
 extern unsigned store_imageTotalMemory[2];
 extern unsigned store_imageLoadedBytes;
 extern StoreRenderTarget store_renderTargets[72];
-extern unsigned char store_extraImageA[0x68], store_extraImageB[0x68], store_extraImageC[0x68];
+extern unsigned char store_imageProgs[];  // GfxImage[], 0x68 each
 extern unsigned long long store_renderTargetShutdownState;
 }
 namespace {
@@ -42,9 +42,10 @@ void R_ShutdownRenderTargets() {
         if(t.image) Image_Release(t.image);
         memset(&t,0,sizeof(t));
     }
-    Image_Release(reinterpret_cast<GfxImage *>(store_extraImageA));
-    Image_Release(reinterpret_cast<GfxImage *>(store_extraImageB));
-    Image_Release(reinterpret_cast<GfxImage *>(store_extraImageC));
+    // three of the program images (the server's Image_GetProg(24), (11) and (37)), in this order
+    Image_Release(reinterpret_cast<GfxImage *>(store_imageProgs+24*0x68));
+    Image_Release(reinterpret_cast<GfxImage *>(store_imageProgs+11*0x68));
+    Image_Release(reinterpret_cast<GfxImage *>(store_imageProgs+37*0x68));
     store_renderTargetShutdownState=0;
 }
 #endif

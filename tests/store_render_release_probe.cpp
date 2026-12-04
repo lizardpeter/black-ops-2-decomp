@@ -6,7 +6,7 @@
 extern "C" {
 unsigned store_imageTotalMemory[2], store_imageLoadedBytes;
 StoreRenderTarget store_renderTargets[72];
-unsigned char store_extraImageA[0x68], store_extraImageB[0x68], store_extraImageC[0x68];
+unsigned char store_imageProgs[38*0x68];
 unsigned long long store_renderTargetShutdownState;
 }
 static dvar_t var; const dvar_t *store_imageCreateDvar;
@@ -26,7 +26,7 @@ extern "C" void Run(void *entry,void *globals,unsigned seed,unsigned full,unsign
     var={};var.type=mode>=3?8:1;if(mode>=3)var.current.string=mode==3?"0":"-5";else var.current.enabled=mode==2;store_imageCreateDvar=mode?&var:nullptr;
     store_imageTotalMemory[0]=next(seed);store_imageTotalMemory[1]=next(seed);store_imageLoadedBytes=next(seed);store_renderTargetShutdownState=0xdeadbeef12345678ull;
     auto *g=static_cast<unsigned char *>(globals);auto *targets=entry?reinterpret_cast<StoreRenderTarget *>(g+0x100):store_renderTargets;
-    unsigned char *extra[]={entry?g+0xb00:store_extraImageA,entry?g+0xc00:store_extraImageB,entry?g+0xd00:store_extraImageC};
+    unsigned char *extra[]={entry?g+0xb00:store_imageProgs+24*0x68,entry?g+0xc00:store_imageProgs+11*0x68,entry?g+0xd00:store_imageProgs+37*0x68};
     for(unsigned i=0;i<72;++i){init(images[i],seed,(next(seed)>>24)&1?&objects[i*3]:nullptr,next(seed)>>24,next(seed)>>31);targets[i]={((next(seed)>>24)&1)?reinterpret_cast<GfxImage *>(images[i]):nullptr,((next(seed)>>24)&1)?&objects[i*3+1]:nullptr,((next(seed)>>24)&1)?&objects[i*3+2]:nullptr,static_cast<unsigned short>(next(seed)),static_cast<unsigned short>(next(seed)),next(seed)};}
     for(unsigned i=0;i<3;++i)init(extra[i],seed,&objects[216+i],next(seed)>>24,next(seed)>>31);
     if(!full)init(images[0],seed,hasView?&objects[0]:nullptr,track,delay);

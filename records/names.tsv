@@ -719,27 +719,18 @@ t6mp_msstore	14073B6B0	function	Image_Release	?Image_Release@@YAXPEAUGfxImage@@@
 t6mp_msstore	14444D21C	data	store_imageTotalMemory	store_imageTotalMemory	gfx_d3d/r_image.cpp	structure	two uint32 counters at adjacent addresses; provisional name	high
 t6mp_msstore	142C64194	data	store_imageLoadedBytes	store_imageLoadedBytes	gfx_d3d/r_image.cpp	structure	loaded bytes counter decremented at release; provisional name	high
 t6mp_msstore	142C3F790	data	store_renderTargets	store_renderTargets	gfx_d3d/r_image.cpp	structure	72 records of 32 bytes; provisional name	high
-t6mp_msstore	14444DBF0	data	store_extraImageA	store_extraImageA	gfx_d3d/r_image.cpp	structure	first standalone image released; provisional name	high
-t6mp_msstore	14444D6A8	data	store_extraImageB	store_extraImageB	gfx_d3d/r_image.cpp	structure	second standalone image released; provisional name	high
-t6mp_msstore	14444E138	data	store_extraImageC	store_extraImageC	gfx_d3d/r_image.cpp	structure	third standalone image released; provisional name	high
 t6mp_msstore	14282E548	data	store_renderTargetShutdownState	store_renderTargetShutdownState	gfx_d3d/r_image.cpp	structure	eight-byte state cleared after release; provisional name	high
 t6zm_msstore	1407391E0	function	Image_Release	?Image_Release@@YAXPEAUGfxImage@@@Z	gfx_d3d/r_image.cpp	semantic+differential	complete original body replay across MP/ZM/SP; tests/verify_store_render_release.py; matches reference Image_Release	high
 t6zm_msstore	1407511A0	function	R_ShutdownRenderTargets	?R_ShutdownRenderTargets@@YAXXZ	gfx_d3d/r_rendertarget.cpp	semantic+differential	name from IW3/IW4's R_ShutdownRenderTargets (r_rendertarget.cpp), which does the same: releases every render target's views and image, then the extra images (the server has no counterpart); complete original body replay across MP/ZM/SP; tests/verify_store_render_release.py; name provisional	high
 t6zm_msstore	14444B29C	data	store_imageTotalMemory	store_imageTotalMemory	gfx_d3d/r_image.cpp	structure	two uint32 counters at adjacent addresses; provisional name	high
 t6zm_msstore	142C62214	data	store_imageLoadedBytes	store_imageLoadedBytes	gfx_d3d/r_image.cpp	structure	loaded bytes counter decremented at release; provisional name	high
 t6zm_msstore	142C3D810	data	store_renderTargets	store_renderTargets	gfx_d3d/r_image.cpp	structure	72 records of 32 bytes; provisional name	high
-t6zm_msstore	14444BC70	data	store_extraImageA	store_extraImageA	gfx_d3d/r_image.cpp	structure	first standalone image released; provisional name	high
-t6zm_msstore	14444B728	data	store_extraImageB	store_extraImageB	gfx_d3d/r_image.cpp	structure	second standalone image released; provisional name	high
-t6zm_msstore	14444C1B8	data	store_extraImageC	store_extraImageC	gfx_d3d/r_image.cpp	structure	third standalone image released; provisional name	high
 t6zm_msstore	14282C5C8	data	store_renderTargetShutdownState	store_renderTargetShutdownState	gfx_d3d/r_image.cpp	structure	eight-byte state cleared after release; provisional name	high
 t6sp_msstore	1405DE7A0	function	Image_Release	?Image_Release@@YAXPEAUGfxImage@@@Z	gfx_d3d/r_image.cpp	semantic+differential	complete original body replay across MP/ZM/SP; tests/verify_store_render_release.py; matches reference Image_Release	high
 t6sp_msstore	1405F9F80	function	R_ShutdownRenderTargets	?R_ShutdownRenderTargets@@YAXXZ	gfx_d3d/r_rendertarget.cpp	semantic+differential	name from IW3/IW4's R_ShutdownRenderTargets (r_rendertarget.cpp), which does the same: releases every render target's views and image, then the extra images (the server has no counterpart); complete original body replay across MP/ZM/SP; tests/verify_store_render_release.py; name provisional	high
 t6sp_msstore	144085B5C	data	store_imageTotalMemory	store_imageTotalMemory	gfx_d3d/r_image.cpp	structure	two uint32 counters at adjacent addresses; provisional name	high
 t6sp_msstore	1427F4214	data	store_imageLoadedBytes	store_imageLoadedBytes	gfx_d3d/r_image.cpp	structure	loaded bytes counter decremented at release; provisional name	high
 t6sp_msstore	1427CFA60	data	store_renderTargets	store_renderTargets	gfx_d3d/r_image.cpp	structure	72 records of 32 bytes; provisional name	high
-t6sp_msstore	144086530	data	store_extraImageA	store_extraImageA	gfx_d3d/r_image.cpp	structure	first standalone image released; provisional name	high
-t6sp_msstore	144085FE8	data	store_extraImageB	store_extraImageB	gfx_d3d/r_image.cpp	structure	second standalone image released; provisional name	high
-t6sp_msstore	144086A78	data	store_extraImageC	store_extraImageC	gfx_d3d/r_image.cpp	structure	third standalone image released; provisional name	high
 t6sp_msstore	1423BDCC8	data	store_renderTargetShutdownState	store_renderTargetShutdownState	gfx_d3d/r_image.cpp	structure	eight-byte state cleared after release; provisional name	high
 t6mp_msstore	14073B740	function	Image_AllocProg	?Image_AllocProg@@YAPEAUGfxImage@@HEE@Z	gfx_d3d/r_image.cpp	semantic+differential	complete body compared across all Store builds; tests/verify_store_image_prog.py	high
 t6mp_msstore	140752470	function	Store_ImageSetupRenderTarget	Store_ImageSetupRenderTarget	gfx_d3d/r_image.cpp	semantic+differential	complete merged setup and view creation body; tests/verify_store_render_target_create.py; provisional Store ABI name	high

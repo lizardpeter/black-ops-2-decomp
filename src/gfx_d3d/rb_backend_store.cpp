@@ -461,7 +461,7 @@ void R_ResolveFloatZ(const StoreCmdBufContext *context){
     source->viewMode=VIEW_MODE_NONE;
     source->viewportIsDirty=true;
     R_Set2D(source);
-    source->input.codeImages[18]=reinterpret_cast<GfxImage *>(store_extraImageB);
+    source->input.codeImages[18]=Image_GetProg(11);
     source->input.codeImageSamplerStates[18]=0x61;
     const unsigned int msType=DX(multiSampleType);
     if(msType==1){
@@ -2093,11 +2093,11 @@ void RB_CallExecuteRenderCommands()
             gfxCmdBufSourceState.input.consts[156][k]=0.0f;
         }
         data=backEndData;
-        GfxImage *ui3dImg=(store_ui3dArrowImage!=nullptr)?store_ui3dArrowImage:store_whiteImage;
+        // Store slots: 40 the arrow (142C47EB0), 33 the UI3D target when it exists (142C47E78, kept otherwise)
+        gfxCmdBufSourceState.input.codeImages[40]=(store_ui3dArrowImage!=nullptr)?store_ui3dArrowImage:store_whiteImage;
         if(store_renderTargets[17].image!=nullptr){
-            ui3dImg=store_renderTargets[17].image;
+            gfxCmdBufSourceState.input.codeImages[33]=store_renderTargets[17].image;
         }
-        gfxCmdBufSourceState.input.codeImages[33]=ui3dImg;
         RB_UI3D_SetShaderConstants(&gfxCmdBufSourceState,&data->rbUI3D);
         RB_QRCode_SetShaderConstants(&gfxCmdBufSourceState,&data->rbQRCode);
         if(data->cmds!=nullptr){

@@ -605,8 +605,6 @@ CRITICAL_SECTION s_criticalSectionDxDevice{};
 StoreStateTree s_blendStates{};
 StoreStateTree s_depthStencilStates{};
 extern "C" {
-unsigned char store_extraImageB[0x68]{};
-unsigned char store_extraImageC[0x68]{};
 unsigned char store_imageProgs[0x2000]{};
 int store_imagePicmip = 0;
 int store_imagePicmipBump = 0;
