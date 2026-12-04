@@ -18,8 +18,8 @@ void R_InitRenderBuffers()
     }
     for(int i=0;i<2;++i){
         GfxBackEndData *data=&s_backEndData[i];
-        GfxBackEndData_codeMeshPtr(data)=&g_codeMesh[i];
-        GfxMeshData *markMesh=GfxBackEndData_markMesh(data);
+        data->codeMeshPtr=&g_codeMesh[i];
+        GfxMeshData *markMesh=&data->markMesh;
         R_InitDynamicMesh(markMesh,0x2400,0x1800,0x2C);
         void *verts0=Store_SkinVirtualAlloc(0x42000);
         if(verts0==nullptr){
@@ -34,7 +34,7 @@ void R_InitRenderBuffers()
         markMesh->vb.verts=static_cast<unsigned char *>(verts1);
         for(unsigned short viewIdx=0;viewIdx<4;++viewIdx){
             for(unsigned short devIdx=0;devIdx<33;++devIdx){
-                GfxCmdBuf *cb=&GfxBackEndData_workerData(data)[viewIdx].cmdBuf[devIdx];
+                GfxCmdBuf *cb=&data->workerData[viewIdx].cmdBuf[devIdx];
                 cb->device=DX(cmdBuf)[viewIdx].context[devIdx];
                 cb->commandList=&DX(cmdBuf)[viewIdx].list[devIdx];
                 cb->viewIndex=viewIdx;
@@ -54,7 +54,7 @@ void R_InitRenderBuffers()
         R_SetQuadMeshData(&quad->meshData,0.0f,0.0f,w,h);
     }
     for(int i=0;i<2;++i){
-        GfxMeshData *glassMesh=GfxBackEndData_glassMesh(&s_backEndData[i]);
+        GfxMeshData *glassMesh=&(&s_backEndData[i])->glassMesh;
         if(glassMesh->vertSize!=0){
             R_InitDynamicVertexBufferState(&glassMesh->vb,glassMesh->vb.total);
         }
@@ -87,8 +87,8 @@ void R_FreeRenderBuffers()
     }
     for(int i=0;i<2;++i){
         GfxBackEndData *data=&s_backEndData[i];
-        GfxMeshData *markMesh=GfxBackEndData_markMesh(data);
-        GfxBackEndData_tempSkinBuf(data)=nullptr;
+        GfxMeshData *markMesh=&data->markMesh;
+        data->endFence=nullptr;
         VirtualFree(markMesh->vb.verts,0,0x8000);
         markMesh->vb.verts=nullptr;
         VirtualFree(markMesh->indices,0,0x8000);
@@ -116,7 +116,7 @@ void R_FreeRenderBuffers()
         }
     }
     for(int i=0;i<2;++i){
-        GfxMeshData *glassMesh=GfxBackEndData_glassMesh(&s_backEndData[i]);
+        GfxMeshData *glassMesh=&(&s_backEndData[i])->glassMesh;
         VirtualFree(glassMesh->vb.verts,0,0x8000);
         glassMesh->vb.verts=nullptr;
         VirtualFree(glassMesh->indices,0,0x8000);

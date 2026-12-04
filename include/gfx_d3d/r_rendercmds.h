@@ -15,21 +15,6 @@ struct GfxVertexBufferState
 struct GfxBackEndData;
 
 #ifdef T6_STORE
-// The few GfxBackEndData fields the Store code here reads, at their Store offsets (the type is the server's, laid out
-// for x64 with Store-only members; it isn't reconstructed whole yet)
-inline GfxVertexBufferState *&GfxBackEndData_skinnedCacheVb(GfxBackEndData *data)
-{
-	return *(GfxVertexBufferState **)((char *)data + 0x4BE9C0);
-}
-inline volatile int &GfxBackEndData_skinnedCacheVertsAllocated(GfxBackEndData *data)
-{
-	return *(volatile int *)((char *)data + 0x4BE9C8);
-}
-inline unsigned int &GfxBackEndData_viewInfoIndex(GfxBackEndData *data)
-{
-	return *(unsigned int *)((char *)data + 0x4BEA50);
-}
-
 extern GfxBackEndData *frontEndDataOut;
 void R_ToggleSmpFrame();
 void R_UpdateSkinCacheUsage();

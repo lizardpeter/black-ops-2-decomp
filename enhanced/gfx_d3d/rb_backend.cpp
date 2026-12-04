@@ -12,6 +12,8 @@
 // P0009: the render thread's frame and its idle waits are timed for com_frameTiming (enhanced/qcommon/frame_timing.cpp).
 // Store build only. Everything else is the original's (src/gfx_d3d/rb_backend.cpp).
 #ifdef T6_STORE
+#include <d3d11.h>
+#include "gfx_d3d/r_pipeline_state_store.h"  // GfxBackEndData
 #define T6_SOURCE "gfx_d3d/rb_backend.cpp"
 
 #include "enhanced/dxgi_flip.h"
@@ -192,7 +194,7 @@ static void RB_RenderThreadDrawFrame()
 {
 	Sys_EnterCriticalSection(CRITSECT_DXCONTEXT);
 	char *data = (char *)s_renderThreadBackEndData;
-	GfxVertexBufferState *skinnedCacheVb = GfxBackEndData_skinnedCacheVb((GfxBackEndData *)data);
+	GfxVertexBufferState *skinnedCacheVb = ((GfxBackEndData *)data)->skinnedCacheVb;
 	if (skinnedCacheVb->buffer)
 	{
 		int bytes = skinnedCacheVb->total;
@@ -204,8 +206,8 @@ static void RB_RenderThreadDrawFrame()
 		do
 			ID3D11DeviceContext_Map(context, buffer, 0, D3D11_MAP_WRITE_DISCARD, 0, &mapped);
 		while (store_142155DFC);
-		memcpy(mapped.pData, GfxBackEndData_skinnedCacheVb((GfxBackEndData *)data)->verts, bytes);
-		ID3D11DeviceContext_Unmap(DX(context), GfxBackEndData_skinnedCacheVb((GfxBackEndData *)data)->buffer, 0);
+		memcpy(mapped.pData, ((GfxBackEndData *)data)->skinnedCacheVb->verts, bytes);
+		ID3D11DeviceContext_Unmap(DX(context), ((GfxBackEndData *)data)->skinnedCacheVb->buffer, 0);
 	}
 	RB_UploadDynamicBuffers((GfxMeshData *)(data + 0x122C10));
 	RB_UploadDynamicBuffers(*(GfxMeshData **)(data + 0x122C00));

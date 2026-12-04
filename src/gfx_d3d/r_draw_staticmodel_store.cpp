@@ -26,7 +26,7 @@ void R_DrawStaticModelLitNoPrepass(StoreStaticModelDrawSurf *drawStream,const St
         ref[1]=drawStream->lightingOrigin[1];
         ref[2]=drawStream->lightingOrigin[2];
     }
-    const GfxStaticModelDrawInst *insts=GfxWorld_smodelDrawInsts(store_world);
+    const GfxStaticModelDrawInst *insts=store_world->dpvs.smodelDrawInsts;
     for(unsigned i=0;i<drawStream->instCount;++i){
         const GfxStaticModelDrawInst &inst=insts[drawStream->instIndices[i]];
         if(useProbe!=0){
@@ -76,8 +76,8 @@ void R_DrawStaticModelLitLightmapVCNoPrepass(StoreStaticModelDrawSurf *drawStrea
         ref[1]=drawStream->lightingOrigin[1];
         ref[2]=drawStream->lightingOrigin[2];
     }
-    const GfxStaticModelDrawInst *insts=GfxWorld_smodelDrawInsts(store_world);
-    const unsigned char *lodData=GfxBackEndData_lodData(context->source->input.data,drawStream->viewInfoIndex);
+    const GfxStaticModelDrawInst *insts=store_world->dpvs.smodelDrawInsts;
+    const unsigned char *lodData=context->source->input.data->lodData[drawStream->viewInfoIndex];
     for(unsigned i=0;i<drawStream->instCount;++i){
         const unsigned short smodelIdx=drawStream->instIndices[i];
         const GfxStaticModelDrawInst &inst=insts[smodelIdx];
@@ -206,7 +206,7 @@ void R_DrawStaticModelSurf(const StoreStaticModelDrawSurf *drawSurf,const StoreC
         ref[1]=drawSurf->lightingOrigin[1];
         ref[2]=drawSurf->lightingOrigin[2];
     }
-    const GfxStaticModelDrawInst *insts=GfxWorld_smodelDrawInsts(store_world);
+    const GfxStaticModelDrawInst *insts=store_world->dpvs.smodelDrawInsts;
     for(unsigned i=0;i<drawSurf->instCount;++i) {
         const GfxStaticModelDrawInst &inst=insts[drawSurf->instIndices[i]];
         const float s=inst.scale;
@@ -232,8 +232,8 @@ void R_DrawStaticModelDrawSurfNonOptimized(const StoreStaticModelDrawSurfList *l
         R_UpdateVertexDecl(state);
         args.baseIndex=R_SetIndexDataIndexCount(state,xsurf->indices,xsurf->triCount*3);
         const int vertOffset=Store_SetVertexData(state,xsurf->verts,xsurf->vertexCount);
-        Store_SetStreamSource(&state->prim,GfxBackEndData_dynamicVertexBuffer(state->backEndData)->buffer,static_cast<unsigned>(vertOffset),0x20u);
-        const GfxStaticModelDrawInst *insts=GfxWorld_smodelDrawInsts(store_world);
+        Store_SetStreamSource(&state->prim,state->backEndData->dynamicVertexBuffer->buffer,static_cast<unsigned>(vertOffset),0x20u);
+        const GfxStaticModelDrawInst *insts=store_world->dpvs.smodelDrawInsts;
         for(unsigned i=0;i<list->instCount;++i) {
             Store_SetStaticModelWorldMatrix(&insts[list->instIndices[i]],context->source);
             const MaterialPass *pass=state->pass;
@@ -264,8 +264,8 @@ void R_DrawStaticModelsSkinnedDrawSurfLighting(const StoreStaticModelDrawSurf *d
     R_UpdateVertexDecl(state);
     args.baseIndex=R_SetIndexDataIndexCount(state,xsurf->indices,xsurf->triCount*3);
     const int vertOffset=Store_SetVertexData(state,xsurf->verts,xsurf->vertexCount);
-    Store_SetStreamSource(&state->prim,GfxBackEndData_dynamicVertexBuffer(state->backEndData)->buffer,static_cast<unsigned>(vertOffset),0x20u);
-    const GfxStaticModelDrawInst *insts=GfxWorld_smodelDrawInsts(store_world);
+    Store_SetStreamSource(&state->prim,state->backEndData->dynamicVertexBuffer->buffer,static_cast<unsigned>(vertOffset),0x20u);
+    const GfxStaticModelDrawInst *insts=store_world->dpvs.smodelDrawInsts;
     GfxCmdBufSourceState *source=context->source;
     for(unsigned i=0;i<drawStream->instCount;++i){
         const GfxStaticModelDrawInst &inst=insts[drawStream->instIndices[i]];

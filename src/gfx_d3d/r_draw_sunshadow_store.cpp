@@ -41,7 +41,7 @@ void R_DrawSunShadowMap(const GfxViewInfo *viewInfo,unsigned int partitionIndex,
     GfxCmdBufSourceState source{};
     R_InitCmdBufSourceState(&source,viewInfo->input,0);
     const GfxBackEndData *data=viewInfo->input->data;
-    const GfxSunShadowPartition *partition=&GfxBackEndData_sunShadowPartitions(data)[partitionIndex];
+    const GfxSunShadowPartition *partition=&data->sunShadow.partition[partitionIndex];
     const GfxDrawSurfListInfo *drawList=&viewInfo->drawList[partitionIndex+23u];
     source.viewportBehavior=0;
     source.renderTargetWidth=store_renderTargets[15].width;

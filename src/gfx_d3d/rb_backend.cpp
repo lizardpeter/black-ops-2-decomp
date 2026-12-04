@@ -30,6 +30,8 @@ extern "C" int __cdecl NvAPI_Stereo_IsActivated(void *stereoHandle, unsigned cha
 extern "C" int __cdecl NvAPI_Stereo_SetConvergence(void *stereoHandle, float newConvergence);
 
 #ifdef T6_STORE
+#include <d3d11.h>
+#include "gfx_d3d/r_pipeline_state_store.h"  // GfxBackEndData
 // Store only (names made up): what the Store revision adds around the present (not yet read)
 void store_1404B15B0();
 void store_1407362F0();
@@ -206,7 +208,7 @@ static void RB_RenderThreadDrawFrame()
 {
 	Sys_EnterCriticalSection(CRITSECT_DXCONTEXT);
 	char *data = (char *)s_renderThreadBackEndData;
-	GfxVertexBufferState *skinnedCacheVb = GfxBackEndData_skinnedCacheVb((GfxBackEndData *)data);
+	GfxVertexBufferState *skinnedCacheVb = ((GfxBackEndData *)data)->skinnedCacheVb;
 	if (skinnedCacheVb->buffer)
 	{
 		int bytes = skinnedCacheVb->total;
@@ -218,8 +220,8 @@ static void RB_RenderThreadDrawFrame()
 		do
 			ID3D11DeviceContext_Map(context, buffer, 0, D3D11_MAP_WRITE_DISCARD, 0, &mapped);
 		while (store_142155DFC);
-		memcpy(mapped.pData, GfxBackEndData_skinnedCacheVb((GfxBackEndData *)data)->verts, bytes);
-		ID3D11DeviceContext_Unmap(DX(context), GfxBackEndData_skinnedCacheVb((GfxBackEndData *)data)->buffer, 0);
+		memcpy(mapped.pData, ((GfxBackEndData *)data)->skinnedCacheVb->verts, bytes);
+		ID3D11DeviceContext_Unmap(DX(context), ((GfxBackEndData *)data)->skinnedCacheVb->buffer, 0);
 	}
 	RB_UploadDynamicBuffers((GfxMeshData *)(data + 0x122C10));
 	RB_UploadDynamicBuffers(*(GfxMeshData **)(data + 0x122C00));

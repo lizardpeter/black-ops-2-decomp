@@ -24,7 +24,7 @@ void RB_SunBillboard(float widthInClipSpace,float heightInClipSpace,unsigned int
 {
     unsigned short baseVert=static_cast<unsigned short>(tess.vertexCount);
     const GfxViewParms *vp=gfxCmdBufSourceState.viewParms3D;
-    const sunflare_t *sun=GfxWorld_sun(store_world);
+    const sunflare_t *sun=&store_world->sun;
     float sx=sun->sunFxPosition[0];
     float sy=sun->sunFxPosition[1];
     float sz=sun->sunFxPosition[2];
@@ -92,7 +92,7 @@ void RB_DrawSunFlare(float *colorTint,SunFlareDynamic *sunFlare,int frameTime)
     if(DX(nvStereoActivated)){
         return;
     }
-    const sunflare_t *sun=GfxWorld_sun(store_world);
+    const sunflare_t *sun=&store_world->sun;
     if(sun->flareMaterial==nullptr){
         return;
     }
@@ -108,7 +108,7 @@ void RB_DrawSunFlare(float *colorTint,SunFlareDynamic *sunFlare,int frameTime)
     float intensity=Store_UpdateOverTime(sunFlare->flareIntensity,sunFlare->lastVisibility,sun->flareFadeInTime,sun->flareFadeOutTime,frameTime);
     sunFlare->flareIntensity=intensity;
     float alpha=intensity*maxAlpha*sunFlare->sunVisibilityAdjust;
-    RB_SetTessTechnique(GfxWorld_sun(store_world)->flareMaterial,2);
+    RB_SetTessTechnique(store_world->sun.flareMaterial,2);
     unsigned int b=static_cast<unsigned char>(Store_FloorToInt(alpha*colorTint[2]*255.0f+0.5f));
     unsigned int g=static_cast<unsigned char>(Store_FloorToInt(alpha*colorTint[1]*255.0f+0.5f));
     unsigned int r=static_cast<unsigned char>(Store_FloorToInt(alpha*colorTint[0]*255.0f+0.5f));
@@ -120,7 +120,7 @@ void RB_DrawSunFlare(float *colorTint,SunFlareDynamic *sunFlare,int frameTime)
 // 1407690B0  gfx_d3d/rb_sky.cpp:278 (CoDMPServer_PC 00A91DD0)
 void RB_CalcSunBlind(SunFlareDynamic *sunFlare,int frameTime,float *blind,float *glare)
 {
-    const sunflare_t *sun=GfxWorld_sun(store_world);
+    const sunflare_t *sun=&store_world->sun;
     const GfxViewParms *vp=gfxCmdBufSourceState.viewParms3D;
     float dot=sun->sunFxPosition[1]*vp->axis[0][1]+sun->sunFxPosition[0]*vp->axis[0][0]+sun->sunFxPosition[2]*vp->axis[0][2];
     float blindVal=0.0f;
@@ -132,10 +132,10 @@ void RB_CalcSunBlind(SunFlareDynamic *sunFlare,int frameTime,float *blind,float 
         float goal=lerp*(sunFlare->lastVisibility*sunFlare->sunVisibilityAdjust);
         float cur=Store_UpdateOverTime(sunFlare->currentBlind,goal,sun->blindFadeInTime,sun->blindFadeOutTime,frameTime);
         sunFlare->currentBlind=cur;
-        blindVal=cur*GfxWorld_sun(store_world)->blindMaxDarken;
+        blindVal=cur*store_world->sun.blindMaxDarken;
     }
     *blind=blindVal;
-    sun=GfxWorld_sun(store_world);
+    sun=&store_world->sun;
     float glareVal=0.0f;
     if(sun->glareMaxLighten>0.0f){
         float lerp=0.0f;
@@ -145,7 +145,7 @@ void RB_CalcSunBlind(SunFlareDynamic *sunFlare,int frameTime,float *blind,float 
         float goal=lerp*(sunFlare->lastVisibility*sunFlare->sunVisibilityAdjust);
         float cur=Store_UpdateOverTime(sunFlare->currentGlare,goal,sun->glareFadeInTime,sun->glareFadeOutTime,frameTime);
         sunFlare->currentGlare=cur;
-        glareVal=cur*GfxWorld_sun(store_world)->glareMaxLighten;
+        glareVal=cur*store_world->sun.glareMaxLighten;
     }
     *glare=glareVal;
 }

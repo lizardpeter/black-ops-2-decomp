@@ -55,7 +55,7 @@ void R_ResetModelLighting()
         modelLightGlob.lightingOrigins[i][2]=3.402823466e+38f;
     }
     if(smodelLightGlob.local.assignedCount>0){
-        GfxStaticModelDrawInst *smodelDrawInsts=GfxWorld_smodelDrawInsts(store_world);
+        GfxStaticModelDrawInst *smodelDrawInsts=store_world->dpvs.smodelDrawInsts;
         for(unsigned int i=0;i<smodelLightGlob.local.assignedCount;++i){
             const unsigned short smodelIdx=smodelLightGlob.local.smodelIndex[i];
             smodelDrawInsts[smodelIdx].lightingHandle=0;

@@ -87,7 +87,7 @@ void RB_EndTessSurface(){
     const StoreCmdBufContext ctx=gfxCmdBufContext;
     GfxCmdBufState *state=ctx.state;
     const MaterialTechnique *tech=state->technique;
-    GfxVertexBufferState *vb=GfxBackEndData_dynamicVertexBuffer(state->backEndData);
+    GfxVertexBufferState *vb=state->backEndData->dynamicVertexBuffer;
     const int vertexOffset=Store_SetVertexData(state,tess.verts,tess.vertexCount);
     for(unsigned int passIndex=0;passIndex<tech->passCount;++passIndex){
         StoreCmdBufContext localCtx=ctx;

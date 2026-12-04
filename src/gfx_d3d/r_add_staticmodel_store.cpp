@@ -31,7 +31,7 @@ GfxStaticModelId R_GetStaticModelId(int smodelIndex,int lod)
     GfxStaticModelId id{};
     id.surfType=3;
     id.objectId=static_cast<unsigned short>(smodelIndex);
-    const GfxStaticModelDrawInst *smodelDrawInsts=GfxWorld_smodelDrawInsts(store_world);
+    const GfxStaticModelDrawInst *smodelDrawInsts=store_world->dpvs.smodelDrawInsts;
     const XModel *model=smodelDrawInsts[smodelIndex].model;
     if(model->numsurfs>0){
         unsigned short surfIndex=model->lodInfo[lod].surfIndex;
@@ -68,9 +68,9 @@ void R_FixupSmodelCullOutDists()
     if(world==nullptr){
         return;
     }
-    unsigned int count=GfxWorld_smodelCount(world);
+    unsigned int count=world->dpvs.smodelCount;
     for(unsigned int i=0;i<count;++i){
-        GfxStaticModelDrawInst *inst=&GfxWorld_smodelDrawInsts(store_world)[i];
+        GfxStaticModelDrawInst *inst=&store_world->dpvs.smodelDrawInsts[i];
         float scale=inst->scale;
         if(scale<=1.0f){
             scale=1.0f;

@@ -1,6 +1,8 @@
 #pragma once
 #ifdef T6_STORE
 #include "gfx_d3d/r_state_store.h"
+#include "universal/com_workercmds.h"
+#include "gfx_d3d/r_image_release.h"  // StoreRenderTarget
 struct GfxImage;
 struct ID3D11Buffer;
 struct ID3D11DeviceContext;
@@ -11,6 +13,9 @@ struct ID3D11PixelShader;
 struct ID3D11VertexShader;
 struct ID3D11InputLayout;
 struct ID3D11ShaderResourceView;
+struct ID3D11Query;
+struct ID3D11Texture2D;
+struct GfxWindowParms;
 
 struct GfxDrawPrimArgs {
     int vertexCount;
@@ -514,12 +519,6 @@ static_assert(offsetof(BModelSurface,surf)==0x8 && offsetof(BModelSurface,shader
 // GfxWorld's static surfaces and static-model instances (server GfxWorld.dpvs.surfaces and smodelDrawInsts), at their
 // Store offsets, in the accessor style of r_rendercmds.h (GfxWorld isn't reconstructed yet).
 struct GfxWorld;
-inline const StoreBspSurfNode *GfxWorld_surfaces(const GfxWorld *world)
-{return *reinterpret_cast<const StoreBspSurfNode *const *>(reinterpret_cast<const char *>(world)+0x4d8);}
-inline GfxStaticModelDrawInst *GfxWorld_smodelDrawInsts(GfxWorld *world)
-{return *reinterpret_cast<GfxStaticModelDrawInst *const *>(reinterpret_cast<const char *>(world)+0x4e0);}
-inline const GfxStaticModelDrawInst *GfxWorld_smodelDrawInsts(const GfxWorld *world)
-{return *reinterpret_cast<const GfxStaticModelDrawInst *const *>(reinterpret_cast<const char *>(world)+0x4e0);}
 
 struct StoreStaticModelDrawSurfList {
     unsigned int instCount;
@@ -712,9 +711,6 @@ struct GfxShaderConstantBlock {
 };
 static_assert(offsetof(GfxShaderConstantBlock,dest)==0x4 && offsetof(GfxShaderConstantBlock,value)==0x48 && sizeof(GfxShaderConstantBlock)==0x148,"Store GfxShaderConstantBlock");
 
-struct jqBatchGroup {
-    unsigned long long opaque;
-};
 struct GfxWorkerData {
     int cmdBufValid[33];
     unsigned int pad;
@@ -882,6 +878,14 @@ struct GfxSunShadowPartition {
     unsigned char boundingPoly[0x7c];
 };
 static_assert(offsetof(GfxSunShadowPartition,partitionIndex)==0x150 && offsetof(GfxSunShadowPartition,viewport)==0x154 && sizeof(GfxSunShadowPartition)==0x1e0,"Store GfxSunShadowPartition");
+struct GfxSunShadow {
+    GfxMatrix lookupMatrix;
+    GfxSunShadowProjection sunProj;
+    int sunShadowCount;
+    unsigned char pad_a4[0xc];
+    GfxSunShadowPartition partition[2];
+};
+static_assert(offsetof(GfxSunShadow,sunProj)==0x40 && offsetof(GfxSunShadow,sunShadowCount)==0xa0 && offsetof(GfxSunShadow,partition)==0xb0 && sizeof(GfxSunShadow)==0x470,"Store GfxSunShadow");
 
 struct sunflare_t {
     bool hasValidData;
@@ -909,11 +913,187 @@ struct sunflare_t {
     float sunFxPosition[3];
 };
 static_assert(offsetof(sunflare_t,flareMaterial)==0x10 && offsetof(sunflare_t,flareMinSize)==0x1c && offsetof(sunflare_t,blindMinDot)==0x38 && offsetof(sunflare_t,glareMinDot)==0x4c && offsetof(sunflare_t,sunFxPosition)==0x60,"Store sunflare_t");
+// The server's GfxWorld in the Store's x64 layout (tools/assets/layout.py, which loads whole Store maps with it)
+struct GfxBrushModel;
+struct GfxCell;
+struct GfxDrawSurf;
+struct GfxExposureVolume;
+struct GfxHeroLight;
+struct GfxHeroLightTree;
+struct GfxImage;
+struct GfxLight;
+struct GfxLightCorona;
+struct GfxLightRegion;
+struct GfxLutVolume;
+struct GfxOutdoorBounds;
+struct GfxSceneDynBrush;
+struct GfxSceneDynModel;
+struct GfxShadowGeometry;
+struct GfxShadowMapVolume;
+struct GfxStaticModelDrawInst;
+struct GfxStaticModelInst;
+struct GfxSurface;
+struct GfxVolumePlane;
+struct GfxWorldFogModifierVolume;
+struct GfxWorldFogVolume;
+struct Material;
+struct MaterialMemory;
+struct Occluder;
+struct SSkinInstance;
+struct GfxWorldDpvsStatic {
+    unsigned int smodelCount;
+    unsigned int staticSurfaceCount;
+    unsigned int litSurfsBegin;
+    unsigned int litSurfsEnd;
+    unsigned int litTransSurfsBegin;
+    unsigned int litTransSurfsEnd;
+    unsigned int emissiveOpaqueSurfsBegin;
+    unsigned int emissiveOpaqueSurfsEnd;
+    unsigned int emissiveTransSurfsBegin;
+    unsigned int emissiveTransSurfsEnd;
+    unsigned int smodelVisDataCount;
+    unsigned int surfaceVisDataCount;
+    unsigned char *smodelVisData[3];
+    unsigned char *surfaceVisData[3];
+    unsigned char *smodelVisDataCameraSaved;
+    unsigned char *surfaceVisDataCameraSaved;
+    unsigned short *sortedSurfIndex;
+    GfxStaticModelInst *smodelInsts;
+    StoreBspSurfNode *surfaces;  // GfxSurface (StoreBspSurfNode is the reconstruction's name for it)
+    GfxStaticModelDrawInst *smodelDrawInsts;
+    GfxDrawSurf *surfaceMaterials;
+    unsigned char *surfaceCastsSunShadow;
+    unsigned char *surfaceCastsShadow;
+    unsigned char *smodelCastsShadow;
+    int usageCount;
+    unsigned char pad_b4[0x4];
+};
+static_assert(offsetof(GfxWorldDpvsStatic,smodelCount)==0x0 && offsetof(GfxWorldDpvsStatic,staticSurfaceCount)==0x4 && offsetof(GfxWorldDpvsStatic,litSurfsBegin)==0x8 && offsetof(GfxWorldDpvsStatic,litSurfsEnd)==0xc,"Store GfxWorldDpvsStatic");
+static_assert(offsetof(GfxWorldDpvsStatic,litTransSurfsBegin)==0x10 && offsetof(GfxWorldDpvsStatic,litTransSurfsEnd)==0x14 && offsetof(GfxWorldDpvsStatic,emissiveOpaqueSurfsBegin)==0x18 && offsetof(GfxWorldDpvsStatic,emissiveOpaqueSurfsEnd)==0x1c,"Store GfxWorldDpvsStatic");
+static_assert(offsetof(GfxWorldDpvsStatic,emissiveTransSurfsBegin)==0x20 && offsetof(GfxWorldDpvsStatic,emissiveTransSurfsEnd)==0x24 && offsetof(GfxWorldDpvsStatic,smodelVisDataCount)==0x28 && offsetof(GfxWorldDpvsStatic,surfaceVisDataCount)==0x2c,"Store GfxWorldDpvsStatic");
+static_assert(offsetof(GfxWorldDpvsStatic,smodelVisData)==0x30 && offsetof(GfxWorldDpvsStatic,surfaceVisData)==0x48 && offsetof(GfxWorldDpvsStatic,smodelVisDataCameraSaved)==0x60 && offsetof(GfxWorldDpvsStatic,surfaceVisDataCameraSaved)==0x68,"Store GfxWorldDpvsStatic");
+static_assert(offsetof(GfxWorldDpvsStatic,sortedSurfIndex)==0x70 && offsetof(GfxWorldDpvsStatic,smodelInsts)==0x78 && offsetof(GfxWorldDpvsStatic,surfaces)==0x80 && offsetof(GfxWorldDpvsStatic,smodelDrawInsts)==0x88,"Store GfxWorldDpvsStatic");
+static_assert(offsetof(GfxWorldDpvsStatic,surfaceMaterials)==0x90 && offsetof(GfxWorldDpvsStatic,surfaceCastsSunShadow)==0x98 && offsetof(GfxWorldDpvsStatic,surfaceCastsShadow)==0xa0 && offsetof(GfxWorldDpvsStatic,smodelCastsShadow)==0xa8,"Store GfxWorldDpvsStatic");
+static_assert(offsetof(GfxWorldDpvsStatic,usageCount)==0xb0,"Store GfxWorldDpvsStatic");
+static_assert(sizeof(GfxWorldDpvsStatic)==0xb8,"Store GfxWorldDpvsStatic");
+struct GfxWorld {
+    char *name;
+    char *baseName;
+    int planeCount;
+    int nodeCount;
+    int surfaceCount;
+    unsigned char pad_1c[0x4];
+    unsigned char streamInfo[0x20];  // GfxWorldStreamInfo
+    char *skyBoxModel;
+    unsigned char sunParse[0xd8];  // SunLightParseParams
+    GfxLight *sunLight;
+    unsigned int sunPrimaryLightIndex;
+    unsigned int primaryLightCount;
+    unsigned int coronaCount;
+    unsigned char pad_134[0x4];
+    GfxLightCorona *coronas;
+    unsigned int shadowMapVolumeCount;
+    unsigned char pad_144[0x4];
+    GfxShadowMapVolume *shadowMapVolumes;
+    unsigned int shadowMapVolumePlaneCount;
+    unsigned char pad_154[0x4];
+    GfxVolumePlane *shadowMapVolumePlanes;
+    unsigned int exposureVolumeCount;
+    unsigned char pad_164[0x4];
+    GfxExposureVolume *exposureVolumes;
+    unsigned int exposureVolumePlaneCount;
+    unsigned char pad_174[0x4];
+    GfxVolumePlane *exposureVolumePlanes;
+    unsigned int worldFogVolumeCount;
+    unsigned char pad_184[0x4];
+    GfxWorldFogVolume *worldFogVolumes;
+    unsigned int worldFogVolumePlaneCount;
+    unsigned char pad_194[0x4];
+    GfxVolumePlane *worldFogVolumePlanes;
+    unsigned int worldFogModifierVolumeCount;
+    unsigned char pad_1a4[0x4];
+    GfxWorldFogModifierVolume *worldFogModifierVolumes;
+    unsigned int worldFogModifierVolumePlaneCount;
+    unsigned char pad_1b4[0x4];
+    GfxVolumePlane *worldFogModifierVolumePlanes;
+    unsigned int lutVolumeCount;
+    unsigned char pad_1c4[0x4];
+    GfxLutVolume *lutVolumes;
+    unsigned int lutVolumePlaneCount;
+    unsigned char pad_1d4[0x4];
+    GfxVolumePlane *lutVolumePlanes;
+    unsigned char skyDynIntensity[0x10];  // GfxSkyDynamicIntensity
+    unsigned char dpvsPlanes[0x20];  // GfxWorldDpvsPlanes
+    int cellBitsCount;
+    unsigned char pad_214[0x4];
+    GfxCell *cells;
+    unsigned char draw[0x80];  // GfxWorldDraw
+    unsigned char lightGrid[0x78];  // GfxLightGrid
+    int modelCount;
+    unsigned char pad_31c[0x4];
+    GfxBrushModel *models;
+    unsigned char mins[0xc];  // vec3_t
+    unsigned char maxs[0xc];  // vec3_t
+    unsigned int checksum;
+    int materialMemoryCount;
+    MaterialMemory *materialMemory;
+    sunflare_t sun;
+    unsigned char outdoorLookupMatrix[0x40];  // vec4_t
+    GfxImage *outdoorImage;
+    unsigned int *cellCasterBits;
+    GfxSceneDynModel *sceneDynModel;
+    GfxSceneDynBrush *sceneDynBrush;
+    unsigned int *primaryLightEntityShadowVis;
+    unsigned int *primaryLightDynEntShadowVis[2];
+    unsigned int numSiegeSkinInsts;
+    unsigned char pad_43c[0x4];
+    SSkinInstance *siegeSkinInsts;
+    GfxShadowGeometry *shadowGeom;
+    GfxLightRegion *lightRegion;
+    GfxWorldDpvsStatic dpvs;
+    unsigned char dpvsDyn[0x58];  // GfxWorldDpvsDynamic
+    float waterDirection;
+    unsigned char pad_56c[0x4];
+    unsigned char waterBuffers[0x20];  // GfxWaterBuffer
+    Material *waterMaterial;
+    Material *coronaMaterial;
+    Material *ropeMaterial;
+    Material *lutMaterial;
+    unsigned int numOccluders;
+    unsigned char pad_5b4[0x4];
+    Occluder *occluders;
+    unsigned int numOutdoorBounds;
+    unsigned char pad_5c4[0x4];
+    GfxOutdoorBounds *outdoorBounds;
+    unsigned int heroLightCount;
+    unsigned int heroLightTreeCount;
+    GfxHeroLight *heroLights;
+    GfxHeroLightTree *heroLightTree;
+    unsigned int lightingFlags;
+    int lightingQuality;
+};
+static_assert(offsetof(GfxWorld,name)==0x0 && offsetof(GfxWorld,baseName)==0x8 && offsetof(GfxWorld,planeCount)==0x10 && offsetof(GfxWorld,nodeCount)==0x14,"Store GfxWorld");
+static_assert(offsetof(GfxWorld,surfaceCount)==0x18 && offsetof(GfxWorld,streamInfo)==0x20 && offsetof(GfxWorld,skyBoxModel)==0x40 && offsetof(GfxWorld,sunParse)==0x48,"Store GfxWorld");
+static_assert(offsetof(GfxWorld,sunLight)==0x120 && offsetof(GfxWorld,sunPrimaryLightIndex)==0x128 && offsetof(GfxWorld,primaryLightCount)==0x12c && offsetof(GfxWorld,coronaCount)==0x130,"Store GfxWorld");
+static_assert(offsetof(GfxWorld,coronas)==0x138 && offsetof(GfxWorld,shadowMapVolumeCount)==0x140 && offsetof(GfxWorld,shadowMapVolumes)==0x148 && offsetof(GfxWorld,shadowMapVolumePlaneCount)==0x150,"Store GfxWorld");
+static_assert(offsetof(GfxWorld,shadowMapVolumePlanes)==0x158 && offsetof(GfxWorld,exposureVolumeCount)==0x160 && offsetof(GfxWorld,exposureVolumes)==0x168 && offsetof(GfxWorld,exposureVolumePlaneCount)==0x170,"Store GfxWorld");
+static_assert(offsetof(GfxWorld,exposureVolumePlanes)==0x178 && offsetof(GfxWorld,worldFogVolumeCount)==0x180 && offsetof(GfxWorld,worldFogVolumes)==0x188 && offsetof(GfxWorld,worldFogVolumePlaneCount)==0x190,"Store GfxWorld");
+static_assert(offsetof(GfxWorld,worldFogVolumePlanes)==0x198 && offsetof(GfxWorld,worldFogModifierVolumeCount)==0x1a0 && offsetof(GfxWorld,worldFogModifierVolumes)==0x1a8 && offsetof(GfxWorld,worldFogModifierVolumePlaneCount)==0x1b0,"Store GfxWorld");
+static_assert(offsetof(GfxWorld,worldFogModifierVolumePlanes)==0x1b8 && offsetof(GfxWorld,lutVolumeCount)==0x1c0 && offsetof(GfxWorld,lutVolumes)==0x1c8 && offsetof(GfxWorld,lutVolumePlaneCount)==0x1d0,"Store GfxWorld");
+static_assert(offsetof(GfxWorld,lutVolumePlanes)==0x1d8 && offsetof(GfxWorld,skyDynIntensity)==0x1e0 && offsetof(GfxWorld,dpvsPlanes)==0x1f0 && offsetof(GfxWorld,cellBitsCount)==0x210,"Store GfxWorld");
+static_assert(offsetof(GfxWorld,cells)==0x218 && offsetof(GfxWorld,draw)==0x220 && offsetof(GfxWorld,lightGrid)==0x2a0 && offsetof(GfxWorld,modelCount)==0x318,"Store GfxWorld");
+static_assert(offsetof(GfxWorld,models)==0x320 && offsetof(GfxWorld,mins)==0x328 && offsetof(GfxWorld,maxs)==0x334 && offsetof(GfxWorld,checksum)==0x340,"Store GfxWorld");
+static_assert(offsetof(GfxWorld,materialMemoryCount)==0x344 && offsetof(GfxWorld,materialMemory)==0x348 && offsetof(GfxWorld,sun)==0x350 && offsetof(GfxWorld,outdoorLookupMatrix)==0x3c0,"Store GfxWorld");
+static_assert(offsetof(GfxWorld,outdoorImage)==0x400 && offsetof(GfxWorld,cellCasterBits)==0x408 && offsetof(GfxWorld,sceneDynModel)==0x410 && offsetof(GfxWorld,sceneDynBrush)==0x418,"Store GfxWorld");
+static_assert(offsetof(GfxWorld,primaryLightEntityShadowVis)==0x420 && offsetof(GfxWorld,primaryLightDynEntShadowVis)==0x428 && offsetof(GfxWorld,numSiegeSkinInsts)==0x438 && offsetof(GfxWorld,siegeSkinInsts)==0x440,"Store GfxWorld");
+static_assert(offsetof(GfxWorld,shadowGeom)==0x448 && offsetof(GfxWorld,lightRegion)==0x450 && offsetof(GfxWorld,dpvs)==0x458 && offsetof(GfxWorld,dpvsDyn)==0x510,"Store GfxWorld");
+static_assert(offsetof(GfxWorld,waterDirection)==0x568 && offsetof(GfxWorld,waterBuffers)==0x570 && offsetof(GfxWorld,waterMaterial)==0x590 && offsetof(GfxWorld,coronaMaterial)==0x598,"Store GfxWorld");
+static_assert(offsetof(GfxWorld,ropeMaterial)==0x5a0 && offsetof(GfxWorld,lutMaterial)==0x5a8 && offsetof(GfxWorld,numOccluders)==0x5b0 && offsetof(GfxWorld,occluders)==0x5b8,"Store GfxWorld");
+static_assert(offsetof(GfxWorld,numOutdoorBounds)==0x5c0 && offsetof(GfxWorld,outdoorBounds)==0x5c8 && offsetof(GfxWorld,heroLightCount)==0x5d0 && offsetof(GfxWorld,heroLightTreeCount)==0x5d4,"Store GfxWorld");
+static_assert(offsetof(GfxWorld,heroLights)==0x5d8 && offsetof(GfxWorld,heroLightTree)==0x5e0 && offsetof(GfxWorld,lightingFlags)==0x5e8 && offsetof(GfxWorld,lightingQuality)==0x5ec,"Store GfxWorld");
+static_assert(sizeof(GfxWorld)==0x5f0,"Store GfxWorld");
 
-inline const sunflare_t *GfxWorld_sun(const GfxWorld *world)
-{return reinterpret_cast<const sunflare_t *>(reinterpret_cast<const char *>(world)+0x350);}
-inline unsigned int GfxWorld_smodelCount(const GfxWorld *world)
-{return *reinterpret_cast<const unsigned int *>(reinterpret_cast<const char *>(world)+0x458);}
+
 
 struct SunFlareDynamic {
     float flareIntensity;
@@ -979,14 +1159,6 @@ struct DrawDepthWorkerCmd {
 };
 static_assert(offsetof(DrawDepthWorkerCmd,workerData)==0x8 && offsetof(DrawDepthWorkerCmd,viewInfo)==0x10 && offsetof(DrawDepthWorkerCmd,cmdBufType)==0x18 && sizeof(DrawDepthWorkerCmd)==0x20,"Store DrawDepthWorkerCmd");
 
-inline FxCodeMeshData *GfxBackEndData_codeMeshes(GfxBackEndData *data)
-{return reinterpret_cast<FxCodeMeshData *>(reinterpret_cast<char *>(data)+0x40000);}
-inline volatile int *GfxBackEndData_codeMeshCount(GfxBackEndData *data)
-{return reinterpret_cast<volatile int *>(reinterpret_cast<char *>(data)+0x4b59b4);}
-inline const GfxWorkerData *GfxBackEndData_workerData(const GfxBackEndData *data)
-{return reinterpret_cast<const GfxWorkerData *>(reinterpret_cast<const char *>(data)+0x4bea60);}
-inline const GfxSunShadowPartition *GfxBackEndData_sunShadowPartitions(const GfxBackEndData *data)
-{return reinterpret_cast<const GfxSunShadowPartition *>(reinterpret_cast<const char *>(data)+0x4d6140);}
 
 
 void R_DrawPostBlur_Target(const GfxViewInfo *viewInfo,unsigned char renderTarget);
@@ -1127,39 +1299,107 @@ struct GfxPostFxInfo {
 };
 static_assert(sizeof(GfxPostFxInfo)==0xe98,"Store GfxPostFxInfo");
 
+struct GfxCmdArray;
+// The server's GfxBackEndData (r_rendercmds.cpp) in the Store's x64 layout. The order and the member types are the
+// server's; the array sizes are the Store's (its offsets, below, fix them), and the server's debugGlobals and
+// frameStats and the temp skin buffer fields are gone. One Store-only block after glassMesh isn't identified yet.
 struct GfxBackEndData {
-    unsigned char bytes[0x4d6e00];
+    unsigned char surfsBuffer[0x40000];
+    FxCodeMeshData codeMeshes[2048];
+    unsigned int primDrawSurfsBuf[0x20000];
+    unsigned char lodData[4][0x4000];
+    GfxViewParms viewParms[9];
+    unsigned char pad_0dcbd0[0x30];
+    unsigned char primaryLightTechType[16][256];
+    float codeMeshArgs[256][4];
+    GfxParticleCloud clouds[256];
+    unsigned long long drawSurfs[0x8000];       // GfxDrawSurf, a packed 64-bit sort key
+    GfxMeshData *codeMeshPtr;
+    unsigned char pad_122c08[8];
+    GfxMeshData markMesh;
+    GfxMeshData glassMesh;
+    unsigned char unknown_122c90[0x384004];     // Store only (not in the server's type); not identified yet
+    unsigned int prim;                          // GfxBackEndPrimitiveData (by the server's order; not checked)
+    unsigned char shadowableLightHasShadowMap[255];
+    unsigned char pad_4a6d97[1];
+    unsigned int frameCount;
+    int drawSurfCount;
+    volatile int surfPos;
+    volatile int gfxEntCount;
+    GfxEntity gfxEnts[256];
+    volatile int shaderConstantSetCount;
+    ShaderConstantSet shaderConstantSets[128];
+    volatile int textureOverrideCount;
+    GfxTextureOverride textureOverrides[1024];
+    volatile int cloudCount;
+    volatile int codeMeshCount;
+    volatile int codeMeshArgsCount;
+    volatile int markMeshCount;
+    FxMarkMeshData markMeshes[1536];
+    GfxVertexBufferState *skinnedCacheVb;
+    volatile int skinnedCacheVertsAllocated;
+    unsigned char pad_4be9cc[4];
+    GfxIndexBufferState *dynamicIndexBuffer;
+    GfxVertexBufferState *dynamicVertexBuffer;
+    ID3D11Query *endFence;                      // ended after the scene (140718370)
+    ID3D11Query *endFrameFence;                 // ended with the frame (1407368FC)
+    int viewParmCount;                          // counts viewParms (stride 0x150) at 14070DDD5
+    GfxFog fogSettings;
+    unsigned char pad_4bea44[4];
+    GfxCmdArray *commands;
+    unsigned int viewInfoIndex;
+    unsigned int viewInfoCount;
+    GfxViewInfo *viewInfo;
+    GfxWorkerData workerData[4];
+    GfxUI3DBackend rbUI3D;
+    GfxQRCodeBackend rbQRCode;
+    unsigned char pad_4bfebc[4];
+    const void *cmds;
+    const void *compositingCmds;
+    GfxLight sunLight;
+    int hasApproxSunDirChanged;
+    volatile int primDrawSurfPos;
+    unsigned int streamerExecedFrame;
+    unsigned int frameLastTransferId;
+    jqBatchGroup glassGenerateVertsBatchGroup;
+    unsigned char unknown_4c0048[8];            // where the server has debugGlobals; not identified
+    unsigned int dualPlaySplitScreenOn;
+    unsigned int drawType;
+    float eyeOffset;
+    int hideMatureContent;
+    int splitscreen;
+    unsigned char pad_4c0064[0xc];
+    GfxLight shadowableLights[255];
+    unsigned int shadowableLightCount;
+    unsigned int emissiveSpotLightIndex;
+    unsigned char pad_4d5f18[8];
+    GfxLight emissiveSpotLight;
+    unsigned int emissiveSpotLightCount;
+    int emissiveSpotLightShadowableLightIndex;
+    unsigned char pad_4d6088[8];
+    GfxSunShadow sunShadow;
+    unsigned int spotShadowCount;
+    unsigned char pad_4d6504[0xc];
+    GfxSpotShadow spotShadows[4];
+    unsigned char gfxWindState[0x110];          // WindState
+    unsigned char unknown_4d6de0[0x20];         // the server's frameStats is gone; not identified
 };
+#define T6_BE_AT(field, off) static_assert(offsetof(GfxBackEndData, field) == (off), "Store GfxBackEndData " #field)
+T6_BE_AT(codeMeshes, 0x40000); T6_BE_AT(primDrawSurfsBuf, 0x4c000); T6_BE_AT(lodData, 0xcc000);
+T6_BE_AT(viewParms, 0xdc000); T6_BE_AT(primaryLightTechType, 0xdcc00); T6_BE_AT(codeMeshArgs, 0xddc00);
+T6_BE_AT(clouds, 0xdec00); T6_BE_AT(drawSurfs, 0xe2c00); T6_BE_AT(codeMeshPtr, 0x122c00); T6_BE_AT(markMesh, 0x122c10);
+T6_BE_AT(glassMesh, 0x122c50); T6_BE_AT(shadowableLightHasShadowMap, 0x4a6c98); T6_BE_AT(gfxEnts, 0x4a6da8);
+T6_BE_AT(shaderConstantSets, 0x4a7dac); T6_BE_AT(textureOverrides, 0x4ab9b0); T6_BE_AT(codeMeshCount, 0x4b59b4);
+T6_BE_AT(markMeshes, 0x4b59c0); T6_BE_AT(skinnedCacheVb, 0x4be9c0); T6_BE_AT(skinnedCacheVertsAllocated, 0x4be9c8);
+T6_BE_AT(dynamicIndexBuffer, 0x4be9d0); T6_BE_AT(dynamicVertexBuffer, 0x4be9d8); T6_BE_AT(endFence, 0x4be9e0);
+T6_BE_AT(endFrameFence, 0x4be9e8); T6_BE_AT(viewParmCount, 0x4be9f0); T6_BE_AT(viewInfoIndex, 0x4bea50);
+T6_BE_AT(viewInfoCount, 0x4bea54); T6_BE_AT(viewInfo, 0x4bea58); T6_BE_AT(workerData, 0x4bea60); T6_BE_AT(rbUI3D, 0x4bfd00);
+T6_BE_AT(rbQRCode, 0x4bfdfc); T6_BE_AT(cmds, 0x4bfec0); T6_BE_AT(compositingCmds, 0x4bfec8); T6_BE_AT(drawType, 0x4c0054);
+T6_BE_AT(hideMatureContent, 0x4c005c); T6_BE_AT(shadowableLights, 0x4c0070); T6_BE_AT(sunShadow, 0x4d6090);
+T6_BE_AT(sunShadow.partition, 0x4d6140); T6_BE_AT(spotShadows, 0x4d6510);
+#undef T6_BE_AT
 static_assert(sizeof(GfxBackEndData)==0x4d6e00,"Store GfxBackEndData");
 
-inline GfxMeshData *&GfxBackEndData_codeMeshPtr(GfxBackEndData *data)
-{return *reinterpret_cast<GfxMeshData **>(reinterpret_cast<char *>(data)+0x122c00);}
-inline GfxMeshData *GfxBackEndData_markMesh(GfxBackEndData *data)
-{return reinterpret_cast<GfxMeshData *>(reinterpret_cast<char *>(data)+0x122c10);}
-inline GfxMeshData *GfxBackEndData_glassMesh(GfxBackEndData *data)
-{return reinterpret_cast<GfxMeshData *>(reinterpret_cast<char *>(data)+0x122c50);}
-inline void *&GfxBackEndData_tempSkinBuf(GfxBackEndData *data)
-{return *reinterpret_cast<void **>(reinterpret_cast<char *>(data)+0x4be9e0);}
-inline ID3D11Query *&GfxBackEndData_endFence(GfxBackEndData *data)
-{return *reinterpret_cast<ID3D11Query **>(reinterpret_cast<char *>(data)+0x4be9e8);}
-inline unsigned int &GfxBackEndData_viewInfoCount(GfxBackEndData *data)
-{return *reinterpret_cast<unsigned int *>(reinterpret_cast<char *>(data)+0x4bea54);}
-inline const unsigned int &GfxBackEndData_viewInfoCount(const GfxBackEndData *data)
-{return *reinterpret_cast<const unsigned int *>(reinterpret_cast<const char *>(data)+0x4bea54);}
-inline GfxViewInfo *&GfxBackEndData_viewInfo(GfxBackEndData *data)
-{return *reinterpret_cast<GfxViewInfo **>(reinterpret_cast<char *>(data)+0x4bea58);}
-inline GfxWorkerData *GfxBackEndData_workerData(GfxBackEndData *data)
-{return reinterpret_cast<GfxWorkerData *>(reinterpret_cast<char *>(data)+0x4bea60);}
-inline const GfxUI3DBackend *GfxBackEndData_rbUI3D(const GfxBackEndData *data)
-{return reinterpret_cast<const GfxUI3DBackend *>(reinterpret_cast<const char *>(data)+0x4bfd00);}
-inline const GfxQRCodeBackend *GfxBackEndData_rbQRCode(const GfxBackEndData *data)
-{return reinterpret_cast<const GfxQRCodeBackend *>(reinterpret_cast<const char *>(data)+0x4bfdfc);}
-inline const void *&GfxBackEndData_cmds(GfxBackEndData *data)
-{return *reinterpret_cast<const void **>(reinterpret_cast<char *>(data)+0x4bfec0);}
-inline const void *&GfxBackEndData_compositingCmds(GfxBackEndData *data)
-{return *reinterpret_cast<const void **>(reinterpret_cast<char *>(data)+0x4bfec8);}
-inline unsigned int &GfxBackEndData_drawType(GfxBackEndData *data)
-{return *reinterpret_cast<unsigned int *>(reinterpret_cast<char *>(data)+0x4c0054);}
 
 struct TempRenderTargetSlot {
     GfxImage *image;

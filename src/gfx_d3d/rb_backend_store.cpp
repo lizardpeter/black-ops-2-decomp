@@ -1064,13 +1064,13 @@ unsigned int R_RenderDrawSurfBspListMaterial(const StoreCmdBufContext *context,c
     ID3D11Buffer *savedVb1=state->prim.streams.vbs[1];
     GfxTrianglesDrawStream stream;
     memset(&stream,0,sizeof(stream));
-    stream.primDrawSurfPos=GfxBackEndData_primDrawSurfsBuf(context->source->input.data)+(drawSurf&0xffffu)*2u;
+    stream.primDrawSurfPos=context->source->input.data->primDrawSurfsBuf+(drawSurf&0xffffu)*2u;
     stream.reflectionProbeTexture=reinterpret_cast<const GfxTexture *>(savedVb1);
     stream.lightmapSecondaryTexture=reinterpret_cast<const GfxTexture *>(savedVb0);
     stream.customSamplerFlags=pass->customSamplerFlags;
     stream.whiteTexture=reinterpret_cast<GfxTexture *>(context->source);
     stream.sourceState=reinterpret_cast<GfxCmdBufSourceState *>(state);
-    stream.surfaces=GfxWorld_surfaces(store_world);
+    stream.surfaces=store_world->dpvs.surfaces;
     R_DrawBspDrawSurfsLit(&stream,state);
     state->prim.streams.vbs[1]=savedVb1;
     state->prim.streams.vbs[0]=savedVb0;
@@ -1091,7 +1091,7 @@ unsigned int R_RenderDrawSurfListMaterial(const GfxDrawSurfListArgs *listArgs){
     if(surfType-6u<=4u){
         const unsigned int scsIndex=static_cast<unsigned int>((drawSurf>>18)&0x7fu);
         if(scsIndex!=0){
-            const ShaderConstantSet *srcScs=&GfxBackEndData_shaderConstantSets(source->input.data)[scsIndex];
+            const ShaderConstantSet *srcScs=&source->input.data->shaderConstantSets[scsIndex];
             if(srcScs!=nullptr){
                 RB_SaveCurrentShaderConstantSetValues(&savedScs,source,srcScs);
                 info=const_cast<GfxDrawSurfListInfo *>(listArgs->info);
@@ -1266,7 +1266,7 @@ void R_DrawSurfsStaticModel(const StoreCmdBufContext *context,GfxDrawSurfListInf
                 localCtx=*context;
                 R_SetPassPixelShaderStableArguments(&localCtx,pass->stableArgCount,pass->args+pass->perPrimArgCount+pass->perObjArgCount);
             }
-            const auto *primDrawSurfPos=reinterpret_cast<const StoreStaticModelDrawSurfList *>(GfxBackEndData_primDrawSurfsBuf(context->source->input.data)+(drawSurf&0xffffu)*2u);
+            const auto *primDrawSurfPos=reinterpret_cast<const StoreStaticModelDrawSurfList *>(context->source->input.data->primDrawSurfsBuf+(drawSurf&0xffffu)*2u);
             const unsigned int surfType=static_cast<unsigned int>((drawSurf>>52)&0xfu);
             if(surfType==4u){
                 localCtx=*context;
@@ -2067,12 +2067,12 @@ void RB_ProjectionSetCmd(GfxRenderCommandExecState *execState){
 void RB_CallExecuteRenderCommands()
 {
     GfxBackEndData *data=backEndData;
-    if((GfxBackEndData_drawType(data)&0x12u)!=0){
-        if(GfxBackEndData_viewInfoCount(data)!=0&&gfxDrawMethod.drawScene!=0){
+    if((data->drawType&0x12u)!=0){
+        if(data->viewInfoCount!=0&&gfxDrawMethod.drawScene!=0){
             RB_CompositeSceneGroup();
             data=backEndData;
         }
-        RB_UI3D_RenderToTexture(GfxBackEndData_cmds(data),GfxBackEndData_rbUI3D(data),&gfxCmdBufInput);
+        RB_UI3D_RenderToTexture(data->cmds,&data->rbUI3D,&gfxCmdBufInput);
         R_InitCmdBufSourceState(&gfxCmdBufSourceState,&gfxCmdBufInput,0);
         gfxCmdBufSourceState.input.data=backEndData;
         R_InitCmdBufState(&gfxCmdBufState,backEndData);
@@ -2098,10 +2098,10 @@ void RB_CallExecuteRenderCommands()
             ui3dImg=store_renderTargets[17].image;
         }
         gfxCmdBufSourceState.input.codeImages[33]=ui3dImg;
-        RB_UI3D_SetShaderConstants(&gfxCmdBufSourceState,GfxBackEndData_rbUI3D(data));
-        RB_QRCode_SetShaderConstants(&gfxCmdBufSourceState,GfxBackEndData_rbQRCode(data));
-        if(GfxBackEndData_cmds(data)!=nullptr){
-            RB_ExecuteRenderCommandsLoop(GfxBackEndData_cmds(data),nullptr);
+        RB_UI3D_SetShaderConstants(&gfxCmdBufSourceState,&data->rbUI3D);
+        RB_QRCode_SetShaderConstants(&gfxCmdBufSourceState,&data->rbQRCode);
+        if(data->cmds!=nullptr){
+            RB_ExecuteRenderCommandsLoop(data->cmds,nullptr);
         }
         if(tess.indexCount!=0){
             RB_EndTessSurface();
@@ -2115,10 +2115,10 @@ void RB_CallExecuteRenderCommands()
         data=backEndData;
     }
     unsigned int fenceIdx=DX(nextFence);
-    GfxBackEndData_endFence(data)=DX(fencePool)[fenceIdx];
+    data->endFrameFence=DX(fencePool)[fenceIdx];
     DX(nextFence)=(fenceIdx+1u)&7u;
     EnterCriticalSection(&s_criticalSectionDxDevice);
-    T6_COM_CALL(DX(context),28,void(WINAPI *)(ID3D11DeviceContext *,ID3D11Query *),GfxBackEndData_endFence(data));
+    T6_COM_CALL(DX(context),28,void(WINAPI *)(ID3D11DeviceContext *,ID3D11Query *),data->endFrameFence);
     LeaveCriticalSection(&s_criticalSectionDxDevice);
 }
 
@@ -2128,7 +2128,7 @@ void RB_RenderThreadFrame()
     int startTime=Sys_Milliseconds();
     RB_BeginFrame(s_renderThreadBackEndData);
     EnterCriticalSection(&s_criticalSectionDxDevice);
-    const void *compCmds=GfxBackEndData_compositingCmds(backEndData);
+    const void *compCmds=backEndData->compositingCmds;
     if(compCmds!=nullptr){
         EnterCriticalSection(&s_criticalSectionDxDevice);
         R_InitCmdBufState(&gfxCmdBufState,backEndData);
@@ -2144,7 +2144,7 @@ void RB_RenderThreadFrame()
     }
     LeaveCriticalSection(&s_criticalSectionDxDevice);
     RB_Draw3D();
-    unsigned int drawType=GfxBackEndData_drawType(backEndData);
+    unsigned int drawType=backEndData->drawType;
     EnterCriticalSection(&s_criticalSectionDxDevice);
     RB_CallExecuteRenderCommands();
     LeaveCriticalSection(&s_criticalSectionDxDevice);

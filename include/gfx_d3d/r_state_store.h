@@ -157,10 +157,12 @@ static_assert(offsetof(GfxLight,spotShadowIndex)==0x3c,"Store GfxLight spotShado
 static_assert(offsetof(GfxLight,def)==0x150,"Store GfxLight def");
 static_assert(sizeof(GfxLight)==0x160,"Store GfxLight");
 
-struct GfxSunShadow {
-    GfxMatrix lookupMatrix;
+struct GfxSunShadowProjection {
+    float viewMatrix[4][4];
+    float switchPartition[4];
+    float shadowmapScale[4];
 };
-static_assert(offsetof(GfxSunShadow,lookupMatrix)==0x0,"Store GfxSunShadow lookupMatrix");
+static_assert(sizeof(GfxSunShadowProjection)==0x60,"Store GfxSunShadowProjection");
 
 struct GfxSpotShadow {
     GfxViewParms shadowViewParms;
@@ -242,44 +244,6 @@ static_assert(sizeof(GfxParticleCloud)==0x40,"Store GfxParticleCloud");
 
 // GfxBackEndData accessors at their Store offsets, in the style of r_rendercmds.h (the type isn't reconstructed whole yet).
 struct GfxBackEndData;
-inline const FxCodeMeshData *GfxBackEndData_codeMeshes(const GfxBackEndData *data)
-{return reinterpret_cast<const FxCodeMeshData *>(reinterpret_cast<const char *>(data)+0x40000);}
-inline const unsigned int *GfxBackEndData_primDrawSurfsBuf(const GfxBackEndData *data)
-{return reinterpret_cast<const unsigned int *>(reinterpret_cast<const char *>(data)+0x4c000);}
-inline const float (*GfxBackEndData_codeMeshArgs(const GfxBackEndData *data))[4]
-{return reinterpret_cast<const float (*)[4]>(reinterpret_cast<const char *>(data)+0xddc00);}
-inline const GfxParticleCloud *GfxBackEndData_clouds(const GfxBackEndData *data)
-{return reinterpret_cast<const GfxParticleCloud *>(reinterpret_cast<const char *>(data)+0xdec00);}
-inline const GfxMeshData *GfxBackEndData_codeMeshPtr(const GfxBackEndData *data)
-{return *reinterpret_cast<const GfxMeshData *const *>(reinterpret_cast<const char *>(data)+0x122c00);}
-inline const GfxMeshData *GfxBackEndData_markMesh(const GfxBackEndData *data)
-{return reinterpret_cast<const GfxMeshData *>(reinterpret_cast<const char *>(data)+0x122c10);}
-inline const FxMarkMeshData *GfxBackEndData_markMeshes(const GfxBackEndData *data)
-{return reinterpret_cast<const FxMarkMeshData *>(reinterpret_cast<const char *>(data)+0x4b59c0);}
-inline GfxVertexBufferState *GfxBackEndData_skinnedCacheVb(const GfxBackEndData *data)
-{return *reinterpret_cast<GfxVertexBufferState *const *>(reinterpret_cast<const char *>(data)+0x4be9c0);}
-inline GfxIndexBufferState *GfxBackEndData_dynamicIndexBuffer(const GfxBackEndData *data)
-{return *reinterpret_cast<GfxIndexBufferState *const *>(reinterpret_cast<const char *>(data)+0x4be9d0);}
-inline GfxVertexBufferState *GfxBackEndData_dynamicVertexBuffer(const GfxBackEndData *data)
-{return *reinterpret_cast<GfxVertexBufferState *const *>(reinterpret_cast<const char *>(data)+0x4be9d8);}
-inline int GfxBackEndData_hideMatureContent(const GfxBackEndData *data)
-{return *reinterpret_cast<const int *>(reinterpret_cast<const char *>(data)+0x4c005c);}
-inline const GfxTextureOverride *GfxBackEndData_textureOverrides(const GfxBackEndData *data)
-{return reinterpret_cast<const GfxTextureOverride *>(reinterpret_cast<const char *>(data)+0x4ab9b0);}
-inline const unsigned char *GfxBackEndData_lodData(const GfxBackEndData *data,unsigned int viewInfoIndex)
-{return reinterpret_cast<const unsigned char *>(data)+0xcc000+static_cast<size_t>(viewInfoIndex)*0x4000;}
-inline unsigned char GfxBackEndData_primaryLightTechType(const GfxBackEndData *data,unsigned int surfType,unsigned int primaryLightIndex)
-{return *(reinterpret_cast<const unsigned char *>(data)+0xdcc00+(static_cast<size_t>(surfType)<<8)+primaryLightIndex);}
-inline const unsigned char *GfxBackEndData_shadowableLightHasShadowMap(const GfxBackEndData *data)
-{return reinterpret_cast<const unsigned char *>(data)+0x4a6c98;}
-inline const GfxEntity *GfxBackEndData_gfxEnts(const GfxBackEndData *data)
-{return reinterpret_cast<const GfxEntity *>(reinterpret_cast<const char *>(data)+0x4a6da8);}
-inline const GfxLight *GfxBackEndData_shadowableLights(const GfxBackEndData *data)
-{return reinterpret_cast<const GfxLight *>(reinterpret_cast<const char *>(data)+0x4c0070);}
-inline const GfxSunShadow *GfxBackEndData_sunShadow(const GfxBackEndData *data)
-{return reinterpret_cast<const GfxSunShadow *>(reinterpret_cast<const char *>(data)+0x4d6090);}
-inline const GfxSpotShadow *GfxBackEndData_spotShadows(const GfxBackEndData *data)
-{return reinterpret_cast<const GfxSpotShadow *>(reinterpret_cast<const char *>(data)+0x4d6510);}
 
 struct ShaderConstantSet {
     float value[7][4];
@@ -287,8 +251,6 @@ struct ShaderConstantSet {
     unsigned char used;
 };
 static_assert(offsetof(ShaderConstantSet,constantSource)==0x70 && offsetof(ShaderConstantSet,used)==0x77 && sizeof(ShaderConstantSet)==0x78,"Store ShaderConstantSet");
-inline const ShaderConstantSet *GfxBackEndData_shaderConstantSets(const GfxBackEndData *data)
-{return reinterpret_cast<const ShaderConstantSet *>(reinterpret_cast<const char *>(data)+0x4a7dac);}
 
 struct GfxCmdBufInput {
     float consts[211][4];

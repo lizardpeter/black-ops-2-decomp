@@ -159,7 +159,7 @@ void R_SetPassShaderStableArguments(const StoreCmdBufContext *context,unsigned i
             while(texDef->nameHash!=arg->u.nameHash) ++texDef;
             GfxImage *image=texDef->image;
             const unsigned char sampState=texDef->samplerState;
-            if(texDef->isMatureContent!=0 && GfxBackEndData_hideMatureContent(context->source->input.data)!=0) {
+            if(texDef->isMatureContent!=0 && context->source->input.data->hideMatureContent!=0) {
                 if((curMat->surfaceTypeBits&0xe0000000u)>0x20000000u) image=store_grayImage;
             }
             BindSampler(context->state,arg->location.textureIndex,arg->location.samplerIndex,sampState,image);
@@ -193,9 +193,9 @@ void R_SetPassShaderStableArguments(const StoreCmdBufContext *context,unsigned i
 // (starting over at the front when they don't fit) and binds it; returns the first index.
 int R_SetIndexDataIndexCount(GfxCmdBufState *state,const unsigned short *indices,int indexCount) {
     // The original reads the buffer pointer once before taking the lock and once after; both reads see the same object.
-    GfxIndexBufferState *ib=GfxBackEndData_dynamicIndexBuffer(state->backEndData);
+    GfxIndexBufferState *ib=state->backEndData->dynamicIndexBuffer;
     Sys_EnterCriticalSection(CRITSECT_DXCONTEXT);
-    GfxIndexBufferState *locked=GfxBackEndData_dynamicIndexBuffer(state->backEndData);
+    GfxIndexBufferState *locked=state->backEndData->dynamicIndexBuffer;
     if(locked->used+indexCount>locked->total) locked->used=0;
     const int baseIndex=locked->used;
     const int used=ib->used;
@@ -265,7 +265,7 @@ void R_SetupPass(const StoreCmdBufContext *context,unsigned int passIndex) {
 int Store_SetVertexData(GfxCmdBufState *state,const void *data,int vertexCount) {
     Sys_EnterCriticalSection(CRITSECT_DXCONTEXT);
     const int bytes=vertexCount<<5;
-    GfxVertexBufferState *vb=GfxBackEndData_dynamicVertexBuffer(state->backEndData);
+    GfxVertexBufferState *vb=state->backEndData->dynamicVertexBuffer;
     const int used=vb->used;
     ID3D11Buffer *buffer=vb->buffer;
     D3D11_MAPPED_SUBRESOURCE mapped={};

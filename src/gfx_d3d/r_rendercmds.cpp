@@ -12,6 +12,8 @@
 #include <windows.h>
 
 #ifdef T6_STORE
+#include <d3d11.h>
+#include "gfx_d3d/r_pipeline_state_store.h"  // GfxBackEndData
 extern float store_1427F1D6C[4];  // rg.skinnedVertexCacheUsed (the server's R_UpdateSkinCacheUsage); rg isn't mapped
 extern void *store_142C3E760;     // name made up: cleared with the skin cache's usage (not in the server's build)
 
@@ -21,8 +23,8 @@ void R_UpdateSkinCacheUsage()
 {
 	GfxBackEndData *data = frontEndDataOut;
 	store_142C3E760 = 0;
-	store_1427F1D6C[GfxBackEndData_viewInfoIndex(data)] =
-		(float)GfxBackEndData_skinnedCacheVertsAllocated(data) / (float)GfxBackEndData_skinnedCacheVb(data)->total;
+	store_1427F1D6C[data->viewInfoIndex] =
+		(float)data->skinnedCacheVertsAllocated / (float)data->skinnedCacheVb->total;
 }
 
 // Store 14071B880 (the server's 00A2F110, r_rendercmds.cpp:896). Hands the finished frame to the render thread: waits

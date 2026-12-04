@@ -33,7 +33,7 @@ void R_DrawSpotShadowMap(const GfxViewInfo *viewInfo,unsigned int spotShadowInde
     GfxCmdBufSourceState source{};
     R_InitCmdBufSourceState(&source,viewInfo->input,0);
     const GfxBackEndData *data=viewInfo->input->data;
-    const GfxSpotShadow *spotShadow=&GfxBackEndData_spotShadows(data)[spotShadowIndex];
+    const GfxSpotShadow *spotShadow=&data->spotShadows[spotShadowIndex];
     const GfxDrawSurfListInfo *drawList=&viewInfo->drawList[spotShadowIndex+25u];
     unsigned char rtId=spotShadow->renderTargetId;
     source.viewportBehavior=s_viewportBehaviorForRenderTarget[rtId];

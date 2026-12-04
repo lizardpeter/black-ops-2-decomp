@@ -9,12 +9,12 @@
 void RB_CompositeSceneGroup()
 {
     GfxBackEndData *data=backEndData;
-    unsigned int count=GfxBackEndData_viewInfoCount(data);
+    unsigned int count=data->viewInfoCount;
     if(count==0){
         return;
     }
     if(count==1){
-        GfxViewInfo *v0=GfxBackEndData_viewInfo(data);
+        GfxViewInfo *v0=data->viewInfo;
         unsigned short rt3W=store_renderTargets[3].width;
         unsigned short rt3H=store_renderTargets[3].height;
         if(v0->displayViewport.x!=0||v0->displayViewport.width!=rt3W||v0->displayViewport.y!=0||v0->displayViewport.height!=rt3H){
@@ -48,11 +48,11 @@ void RB_CompositeSceneGroup()
                 static_cast<float>(v0->displayViewport.height),
                 0.0f,0.0f,1.0f,1.0f,0xFFFFFFFFu);
             RB_EndTessSurface();
-            count=GfxBackEndData_viewInfoCount(data);
+            count=data->viewInfoCount;
         }
     }
     for(unsigned int i=0;i<count;++i){
-        GfxViewInfo *viewInfo=&GfxBackEndData_viewInfo(data)[i];
+        GfxViewInfo *viewInfo=&data->viewInfo[i];
         if(!viewInfo->isExtraCamera){
             viewInfo->input->data=backEndData;
             R_InitCmdBufSourceState(&gfxCmdBufSourceState,&gfxCmdBufInput,0);
@@ -92,7 +92,7 @@ void RB_CompositeSceneGroup()
         }
     }
     R_InitCmdBufState(&gfxCmdBufState,backEndData);
-    GfxViewInfo *v0=GfxBackEndData_viewInfo(backEndData);
+    GfxViewInfo *v0=backEndData->viewInfo;
     R_InitCmdBufSourceState(&gfxCmdBufSourceState,v0->input,0);
     R_InitCmdBufState(&gfxCmdBufState,backEndData);
     gfxCmdBufSourceState.renderTargetWidth=store_renderTargets[2].width;
@@ -297,7 +297,7 @@ void RB_SonarRenderToTexture(const GfxBackEndData *data,const GfxViewInfo *viewI
     T6_COM_CALL(dev,53,void(WINAPI *)(void *,void *,unsigned int,float,unsigned char),store_renderTargets[rtId].depthView,3u,0.0f,0);
     LeaveCriticalSection(&s_criticalSectionDxDevice);
     if(viewInfo->drawList[6].drawSurfCount!=0){
-        GfxWorkerData *workerData=const_cast<GfxWorkerData *>(&GfxBackEndData_workerData(data)[viewInfo->viewInfoIndex]);
+        GfxWorkerData *workerData=const_cast<GfxWorkerData *>(&data->workerData[viewInfo->viewInfoIndex]);
         if(workerData->cmdBufValid[6]!=0){
             Sys_AssistAndWaitWorkerCmdInternal(&workerData->cmdBufBatchGroup[6]);
             EnterCriticalSection(&s_criticalSectionDxDevice);
@@ -327,7 +327,7 @@ int RB_DrawLitCommandBuffer(const GfxBackEndData *data,const GfxViewInfo *viewIn
     if(viewInfo->drawList[drawList].drawSurfCount==0){
         return 0;
     }
-    GfxWorkerData *workerData=const_cast<GfxWorkerData *>(&GfxBackEndData_workerData(data)[viewInfo->viewInfoIndex]);
+    GfxWorkerData *workerData=const_cast<GfxWorkerData *>(&data->workerData[viewInfo->viewInfoIndex]);
     if(workerData->cmdBufValid[cmdBufType]!=0){
         for(unsigned int i=0;i<cmdBufCount;++i){
             va("wait %s",label);
@@ -354,7 +354,7 @@ void RB_DrawMiscCommandBuffer(const GfxBackEndData *data,const GfxViewInfo *view
     if(viewInfo->drawList[drawList].drawSurfCount==0){
         return;
     }
-    GfxWorkerData *workerData=const_cast<GfxWorkerData *>(&GfxBackEndData_workerData(data)[viewInfo->viewInfoIndex]);
+    GfxWorkerData *workerData=const_cast<GfxWorkerData *>(&data->workerData[viewInfo->viewInfoIndex]);
     if(workerData->cmdBufValid[cmdBufType]!=0){
         va("wait %s",label);
         Sys_AssistAndWaitWorkerCmdInternal(&workerData->cmdBufBatchGroup[cmdBufType]);

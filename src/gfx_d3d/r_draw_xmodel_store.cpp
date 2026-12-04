@@ -73,7 +73,7 @@ unsigned int R_DrawXModelSurfLitInternal(const unsigned long long *__restrict dr
         if(nextGfxEntIndex!=firstGfxEntIndex){
             unsigned int diff;
             if(nextGfxEntIndex!=0){
-                const GfxEntity &ent=GfxBackEndData_gfxEnts(data)[nextGfxEntIndex];
+                const GfxEntity &ent=data->gfxEnts[nextGfxEntIndex];
                 diff=(firstBurnBits^Store_FloatBits(ent.destructibleBurnAmount))
                     |(firstMaterialTimeBits^Store_FloatBits(ent.materialTime))
                     |((ent.renderFxFlags&0x40000000u)^firstDepthHackFlags);
@@ -109,7 +109,7 @@ unsigned int R_DrawXModelSurfCameraInternal(const unsigned long long *__restrict
         reinterpret_cast<const char *>(data)+static_cast<unsigned int>(drawSurf&0xffffULL)*4u);
     const unsigned short firstGfxEntIndex=modelSurf->surf.info.gfxEntIndex;
     const unsigned int firstTextureOverride=(firstGfxEntIndex!=0)
-        ?static_cast<unsigned int>(GfxBackEndData_gfxEnts(data)[firstGfxEntIndex].textureOverrideIndex)
+        ?static_cast<unsigned int>(data->gfxEnts[firstGfxEntIndex].textureOverrideIndex)
         :0xffffffffu;
     unsigned int surfIdx=0;
     for(;;){
@@ -135,7 +135,7 @@ unsigned int R_DrawXModelSurfCameraInternal(const unsigned long long *__restrict
                 // B0035: passes 0 instead of source->depthHackFlags for depthHackFlags.
                 unsigned int diff;
                 if(nextGfxEntIndex!=0){
-                    const GfxEntity &ent=GfxBackEndData_gfxEnts(data)[nextGfxEntIndex];
+                    const GfxEntity &ent=data->gfxEnts[nextGfxEntIndex];
                     diff=((firstTextureOverride^static_cast<unsigned int>(ent.textureOverrideIndex))&1u)
                         |(firstBurnBits^Store_FloatBits(ent.destructibleBurnAmount))
                         |(firstMaterialTimeBits^Store_FloatBits(ent.materialTime))

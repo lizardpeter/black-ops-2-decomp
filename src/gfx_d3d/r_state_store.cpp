@@ -417,7 +417,7 @@ void R_TextureOverride(const GfxBackEndData *__restrict data,const StoreCmdBufCo
     GfxCmdBufState *state=context->state;
     const unsigned short modelMask=static_cast<unsigned short>(1u<<(modelIndex&0x1fu));
     const Material *material=state->material;
-    const GfxTextureOverride *overrides=GfxBackEndData_textureOverrides(data);
+    const GfxTextureOverride *overrides=data->textureOverrides;
     while(textureOverride>=0){
         const GfxTextureOverride &ovr=overrides[textureOverride];
         if((ovr.mat==nullptr || ovr.mat==material) && (ovr.dobjModelMask&modelMask)!=0){
@@ -633,7 +633,7 @@ unsigned char R_GetTechType(const StoreCmdBufContext *context,const GfxDrawSurfL
         return baseTechType;
     const unsigned int surfType=static_cast<unsigned int>((drawSurf>>52)&0xfULL);
     const unsigned int primaryLightIndex=static_cast<unsigned int>((drawSurf>>44)&0xffULL);
-    unsigned char techType=GfxBackEndData_primaryLightTechType(context->source->input.data,surfType,primaryLightIndex);
+    unsigned char techType=context->source->input.data->primaryLightTechType[surfType][primaryLightIndex];
     if(info->disableAllShadowTech!=0){
         if(techType==6) techType=5;
         else if(techType==8) techType=7;
@@ -687,7 +687,7 @@ int R_SetMaterial(const StoreCmdBufContext *context,const GfxDrawSurfListInfo *i
         const unsigned int scsIndex=static_cast<unsigned int>((drawSurf>>18)&0x7fULL);
         if(scsIndex!=0){
             GfxCmdBufSourceState *source=context->source;
-            const ShaderConstantSet &scs=GfxBackEndData_shaderConstantSets(source->input.data)[scsIndex];
+            const ShaderConstantSet &scs=source->input.data->shaderConstantSets[scsIndex];
             if(scs.used!=0){
                 for(unsigned i=0;i<7;++i){
                     if((scs.used&(1u<<i))!=0)
@@ -786,20 +786,20 @@ void R_SetShadowableLight(GfxCmdBufSourceState *source,unsigned int shadowableLi
     if(shadowableLightIndex==0)
         return;
     const GfxBackEndData *data=source->input.data;
-    const GfxLight &light=GfxBackEndData_shadowableLights(data)[shadowableLightIndex];
+    const GfxLight &light=data->shadowableLights[shadowableLightIndex];
     if(light.type==1){
         if(source->shadowableLightForShadowLookupMatrix!=shadowableLightIndex){
             ++source->matrixVersions[6];
             source->shadowableLightForShadowLookupMatrix=shadowableLightIndex;
-            source->shadowLookupMatrix=GfxBackEndData_sunShadow(data)->lookupMatrix;
+            source->shadowLookupMatrix=data->sunShadow.lookupMatrix;
         }
         return;
     }
     float spotShadowFade=0.0f;
     LightHasShadowMap hasShadowMap=LIGHT_HAS_NO_SHADOWMAP;
     const GfxLightDef *def=light.def;
-    if(GfxBackEndData_shadowableLightHasShadowMap(data)[shadowableLightIndex]!=0){
-        const GfxSpotShadow &spotShadow=GfxBackEndData_spotShadows(data)[light.spotShadowIndex];
+    if(data->shadowableLightHasShadowMap[shadowableLightIndex]!=0){
+        const GfxSpotShadow &spotShadow=data->spotShadows[light.spotShadowIndex];
         if(source->shadowableLightForShadowLookupMatrix!=shadowableLightIndex){
             ++source->matrixVersions[6];
             source->shadowableLightForShadowLookupMatrix=shadowableLightIndex;

@@ -25,7 +25,7 @@ unsigned int R_TessCodeMeshList(const GfxDrawSurfListArgs *listArgs)
     }
     R_SetObjectPlacement(source,&gfxDrawConsts.identityPlacement);
     const GfxBackEndData *data=source->input.data;
-    const GfxMeshData *mesh=GfxBackEndData_codeMeshPtr(data);
+    const GfxMeshData *mesh=data->codeMeshPtr;
     ID3D11Buffer *ib=mesh->ib;
     if(state->prim.indexBuffer!=ib){
         state->prim.indexBuffer=ib;
@@ -42,8 +42,8 @@ unsigned int R_TessCodeMeshList(const GfxDrawSurfListArgs *listArgs)
         Store_SetDepthHackFlags(source,0u);
         R_ChangeDepthRange(state,(source->cameraView!=0)?GFX_DEPTH_RANGE_SCENE:GFX_DEPTH_RANGE_FULL);
     }
-    const FxCodeMeshData *codeMeshes=GfxBackEndData_codeMeshes(data);
-    const float (*codeMeshArgs)[4]=GfxBackEndData_codeMeshArgs(data);
+    const FxCodeMeshData *codeMeshes=data->codeMeshes;
+    const float (*codeMeshArgs)[4]=data->codeMeshArgs;
     unsigned int prevArgCount=0;
     const unsigned short *indices=nullptr;
     unsigned int surfIdx=0;
@@ -102,7 +102,7 @@ unsigned int R_TessRopeMeshList(const GfxDrawSurfListArgs *listArgs)
     Store_SetDepthHackFlags(source,0u);
     R_ChangeDepthRange(state,(source->cameraView!=0)?GFX_DEPTH_RANGE_SCENE:GFX_DEPTH_RANGE_FULL);
     const GfxBackEndData *data=source->input.data;
-    const GfxMeshData *mesh=GfxBackEndData_codeMeshPtr(data);
+    const GfxMeshData *mesh=data->codeMeshPtr;
     ID3D11Buffer *ib=mesh->ib;
     if(state->prim.indexBuffer!=ib){
         state->prim.indexBuffer=ib;
@@ -112,8 +112,8 @@ unsigned int R_TessRopeMeshList(const GfxDrawSurfListArgs *listArgs)
     Store_SetStreamSource(&state->prim,mesh->vb.buffer,0u,mesh->vertSize);
     GfxDrawPrimArgs args{0x6000,0,0};
     const unsigned long long targetKey=drawSurf&0xffffffffc0000000ULL;
-    const FxCodeMeshData *codeMeshes=GfxBackEndData_codeMeshes(data);
-    const float (*codeMeshArgs)[4]=GfxBackEndData_codeMeshArgs(data);
+    const FxCodeMeshData *codeMeshes=data->codeMeshes;
+    const float (*codeMeshArgs)[4]=data->codeMeshArgs;
     unsigned int prevArgCount=0;
     const unsigned short *indices=nullptr;
     unsigned int surfIdx=0;
@@ -173,7 +173,7 @@ unsigned int R_TessGlassMeshList(const GfxDrawSurfListArgs *listArgs)
     Store_SetDepthHackFlags(source,0u);
     R_ChangeDepthRange(state,(source->cameraView!=0)?GFX_DEPTH_RANGE_SCENE:GFX_DEPTH_RANGE_FULL);
     const GfxBackEndData *data=source->input.data;
-    const GfxMeshData *mesh=GfxBackEndData_codeMeshPtr(data);
+    const GfxMeshData *mesh=data->codeMeshPtr;
     ID3D11Buffer *ib=mesh->ib;
     if(state->prim.indexBuffer!=ib){
         state->prim.indexBuffer=ib;
@@ -183,7 +183,7 @@ unsigned int R_TessGlassMeshList(const GfxDrawSurfListArgs *listArgs)
     Store_SetStreamSource(&state->prim,mesh->vb.buffer,0u,mesh->vertSize);
     GfxDrawPrimArgs args{0x6000,0,0};
     const unsigned long long targetKey=drawSurf&0xffffffffc0000000ULL;
-    const FxCodeMeshData *codeMeshes=GfxBackEndData_codeMeshes(data);
+    const FxCodeMeshData *codeMeshes=data->codeMeshes;
     const unsigned short *indices=nullptr;
     unsigned short curHandle=0;
     unsigned char curProbe=0xff;
@@ -241,13 +241,13 @@ unsigned int R_TessMarkMeshList(const GfxDrawSurfListArgs *listArgs)
     R_SetObjectPlacement(source,&gfxDrawConsts.identityPlacement);
     Store_SetDepthHackFlags(source,0u);
     const GfxBackEndData *data=source->input.data;
-    const FxMarkMeshData *markMeshes=GfxBackEndData_markMeshes(data);
+    const FxMarkMeshData *markMeshes=data->markMeshes;
     const unsigned char firstType=markMeshes[static_cast<unsigned int>(drawSurf&0xffffULL)].modelTypeAndSurf&0xc0u;
     int declType=(firstType==0x40u || firstType==0xc0u)?1:3;
     state->prim.vertDeclType=declType;
     R_UpdateVertexDecl(state);
     R_ChangeDepthRange(state,(source->cameraView!=0)?GFX_DEPTH_RANGE_SCENE:GFX_DEPTH_RANGE_FULL);
-    const GfxMeshData *markMesh=GfxBackEndData_markMesh(data);
+    const GfxMeshData *markMesh=&data->markMesh;
     ID3D11Buffer *ib=markMesh->ib;
     if(state->prim.indexBuffer!=ib){
         state->prim.indexBuffer=ib;
@@ -262,7 +262,7 @@ unsigned int R_TessMarkMeshList(const GfxDrawSurfListArgs *listArgs)
         localCtx=listArgs->context;
         R_SetupPassPerObjectArgs(&localCtx);
     }
-    const GfxStaticModelDrawInst *smodelDrawInsts=GfxWorld_smodelDrawInsts(store_world);
+    const GfxStaticModelDrawInst *smodelDrawInsts=store_world->dpvs.smodelDrawInsts;
     const unsigned long long drawSurfKey=drawSurf&0xffffffffc0000000ULL;
     const unsigned short *indices=nullptr;
     unsigned int surfIdx=0;
@@ -368,7 +368,7 @@ unsigned int R_TessParticleCloudList(const GfxDrawSurfListArgs *listArgs)
     GfxCmdBufState *state=localCtx.state;
     const unsigned long long drawSurf=info->drawSurfs[listArgs->firstDrawSurfIndex];
     const GfxBackEndData *data=source->input.data;
-    const GfxParticleCloud &cloud=GfxBackEndData_clouds(data)[static_cast<unsigned int>(drawSurf&0xffffULL)];
+    const GfxParticleCloud &cloud=data->clouds[static_cast<unsigned int>(drawSurf&0xffffULL)];
     const bool shaderUsesVelDirWorld=((state->technique->flags>>8)&1u)!=0;
     R_SetParticleCloudConstants(source,&cloud,shaderUsesVelDirWorld);
     const MaterialPass *pass=state->pass;
@@ -402,7 +402,7 @@ unsigned int R_TessParticleCloudList(const GfxDrawSurfListArgs *listArgs)
 void R_DrawXModelSkinnedUncached(const StoreCmdBufContext *context,const StoreXSurface *xsurf,const void *skinnedVert,int baseIndex,int triCount,int vertexCount)
 {
     GfxCmdBufState *state=context->state;
-    GfxVertexBufferState *dynVb=GfxBackEndData_dynamicVertexBuffer(state->backEndData);
+    GfxVertexBufferState *dynVb=state->backEndData->dynamicVertexBuffer;
     GfxDrawPrimArgs args{vertexCount,triCount,0};
     ID3D11Buffer *ib=xsurf->ib;
     if(ib!=nullptr){
@@ -438,7 +438,7 @@ void R_DrawXModelSkinnedModelSurf(const StoreCmdBufContext *context,const GfxMod
         }
         state->prim.vertDeclType=1;
         R_UpdateVertexDecl(state);
-        GfxVertexBufferState *skinnedVb=GfxBackEndData_skinnedCacheVb(context->source->input.data);
+        GfxVertexBufferState *skinnedVb=context->source->input.data->skinnedCacheVb;
         Store_SetStreamSource(&state->prim,skinnedVb->buffer,static_cast<unsigned int>(modelSurf->skinnedCachedOffset),0x20u);
         R_DrawIndexedPrimitive(state,&state->prim,&args);
         return;
@@ -473,7 +473,7 @@ unsigned int R_TessXModelSkinnedDrawSurfList(const GfxDrawSurfListArgs *listArgs
     int updatedBurn=0;
     if(info->cameraView!=0){
         if(firstGfxEntIndex!=0){
-            const GfxEntity &ent=GfxBackEndData_gfxEnts(data)[firstGfxEntIndex];
+            const GfxEntity &ent=data->gfxEnts[firstGfxEntIndex];
             depthHackFlags=ent.renderFxFlags&0x40000000u;
             materialTime=ent.materialTime;
             burnAmount=ent.destructibleBurnAmount;
@@ -490,7 +490,7 @@ unsigned int R_TessXModelSkinnedDrawSurfList(const GfxDrawSurfListArgs *listArgs
         }
     } else {
         if(firstGfxEntIndex!=0)
-            materialTime=GfxBackEndData_gfxEnts(data)[firstGfxEntIndex].materialTime;
+            materialTime=data->gfxEnts[firstGfxEntIndex].materialTime;
     }
     const int updatedTime=R_UpdateMaterialTime(source,materialTime,burnAmount);
     const MaterialPass *pass=state->pass;
@@ -540,7 +540,7 @@ unsigned int R_TessXModelSkinnedDrawSurfList(const GfxDrawSurfListArgs *listArgs
                 // (TEXTURE_OVERRIDE = 1), checking only parity bit 0.
                 unsigned int diff;
                 if(nextGfxEntIndex!=0){
-                    const GfxEntity &ent=GfxBackEndData_gfxEnts(data)[nextGfxEntIndex];
+                    const GfxEntity &ent=data->gfxEnts[nextGfxEntIndex];
                     diff=((static_cast<unsigned int>(currTextureOverride)^static_cast<unsigned int>(ent.textureOverrideIndex))&1u)
                         |((ent.renderFxFlags&0x40000000u)^depthHackFlags)
                         |(firstBurnBits^Store_FloatBits(ent.destructibleBurnAmount))
@@ -577,7 +577,7 @@ unsigned int R_TessXModelRigidDrawSurfList(const GfxDrawSurfListArgs *listArgs)
         float materialTime=0.0f;
         float burnAmount=0.0f;
         if(gfxEntIndex!=0){
-            const GfxEntity &ent=GfxBackEndData_gfxEnts(data)[gfxEntIndex];
+            const GfxEntity &ent=data->gfxEnts[gfxEntIndex];
             depthHackFlags=ent.renderFxFlags&0x40000000u;
             materialTime=ent.materialTime;
             burnAmount=ent.destructibleBurnAmount;
@@ -665,7 +665,7 @@ unsigned int R_TessXModelRigidSkinnedDrawSurfList(const GfxDrawSurfListArgs *lis
             unsigned int depthHackFlags=0;
             float materialTime=0.0f;
             if(gfxEntIndex!=0){
-                const GfxEntity &ent=GfxBackEndData_gfxEnts(data)[gfxEntIndex];
+                const GfxEntity &ent=data->gfxEnts[gfxEntIndex];
                 depthHackFlags=ent.renderFxFlags&0x40000000u;
                 materialTime=ent.materialTime;
             }
@@ -739,7 +739,7 @@ unsigned int R_TessStaticModelRigidList(const GfxDrawSurfListArgs *listArgs)
     R_ChangeDepthRange(state,(source->cameraView!=0)?GFX_DEPTH_RANGE_SCENE:GFX_DEPTH_RANGE_FULL);
     const unsigned long long drawSurf=info->drawSurfs[listArgs->firstDrawSurfIndex];
     const StoreStaticModelDrawSurfList *primDrawSurfPos=reinterpret_cast<const StoreStaticModelDrawSurfList *>(
-        &GfxBackEndData_primDrawSurfsBuf(source->input.data)[static_cast<unsigned int>(drawSurf&0xffffULL)*2u]);
+        &source->input.data->primDrawSurfsBuf[static_cast<unsigned int>(drawSurf&0xffffULL)*2u]);
     localCtx=listArgs->context;
     R_SetupPassPerObjectArgs(&localCtx);
     if(baseTechType==4){
@@ -774,7 +774,7 @@ unsigned int R_TessStaticModelSkinnedDrawSurfList(const GfxDrawSurfListArgs *lis
     R_ChangeDepthRange(state,(source->cameraView!=0)?GFX_DEPTH_RANGE_SCENE:GFX_DEPTH_RANGE_FULL);
     const unsigned long long drawSurf=info->drawSurfs[listArgs->firstDrawSurfIndex];
     const StoreStaticModelDrawSurfList *primDrawSurfPos=reinterpret_cast<const StoreStaticModelDrawSurfList *>(
-        &GfxBackEndData_primDrawSurfsBuf(source->input.data)[static_cast<unsigned int>(drawSurf&0xffffULL)*2u]);
+        &source->input.data->primDrawSurfsBuf[static_cast<unsigned int>(drawSurf&0xffffULL)*2u]);
     localCtx=listArgs->context;
     if(baseTechType==4)
         R_DrawStaticModelsSkinnedDrawSurf(primDrawSurfPos,&localCtx,info);
@@ -806,7 +806,7 @@ unsigned int R_TessTrianglesList(const GfxDrawSurfListArgs *listArgs)
                     ib,0x39u,0u);
     }
     const unsigned long long drawSurf=info->drawSurfs[listArgs->firstDrawSurfIndex];
-    const unsigned int *primDrawSurfPos=&GfxBackEndData_primDrawSurfsBuf(source->input.data)[static_cast<unsigned int>(drawSurf&0xffffULL)*2u];
+    const unsigned int *primDrawSurfPos=&source->input.data->primDrawSurfsBuf[static_cast<unsigned int>(drawSurf&0xffffULL)*2u];
     localCtx=listArgs->context;
     R_SetupPassPerObjectArgs(&localCtx);
     Store_SetPassPrimVertexShaderArgs(&localCtx);
@@ -826,7 +826,7 @@ unsigned int R_TessTrianglesList(const GfxDrawSurfListArgs *listArgs)
         stream.customSamplerFlags=state->pass->customSamplerFlags;
         stream.whiteTexture=reinterpret_cast<GfxTexture *>(localCtx.source);
         stream.sourceState=reinterpret_cast<GfxCmdBufSourceState *>(localCtx.state);
-        stream.surfaces=GfxWorld_surfaces(store_world);
+        stream.surfaces=store_world->dpvs.surfaces;
         R_DrawBspDrawSurfsLit(&stream,state);
         state->samplerTexture[15]=const_cast<GfxImage *>(reinterpret_cast<const GfxImage *>(stream.reflectionProbeTexture));
         state->samplerTexture[13]=const_cast<GfxImage *>(reinterpret_cast<const GfxImage *>(stream.lightmapSecondaryTexture));
@@ -835,7 +835,7 @@ unsigned int R_TessTrianglesList(const GfxDrawSurfListArgs *listArgs)
         stream.primDrawSurfPos=primDrawSurfPos;
         stream.whiteTexture=reinterpret_cast<GfxTexture *>(localCtx.source);
         stream.sourceState=reinterpret_cast<GfxCmdBufSourceState *>(localCtx.state);
-        stream.surfaces=GfxWorld_surfaces(store_world);
+        stream.surfaces=store_world->dpvs.surfaces;
         R_DrawBspDrawSurfs(&stream,state);
     }
     return 1;

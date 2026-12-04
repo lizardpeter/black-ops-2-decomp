@@ -106,11 +106,11 @@ void R_AddCodeMeshDrawSurf(Material *material,unsigned short *indices,unsigned i
         return;
     }
     GfxBackEndData *data=frontEndDataOut;
-    int codeMeshIdx=__sync_fetch_and_add(GfxBackEndData_codeMeshCount(data),1);
+    int codeMeshIdx=__sync_fetch_and_add(&data->codeMeshCount,1);
     if(static_cast<unsigned int>(codeMeshIdx)>=0x800u){
         return;
     }
-    FxCodeMeshData *codeMesh=&GfxBackEndData_codeMeshes(data)[codeMeshIdx];
+    FxCodeMeshData *codeMesh=&data->codeMeshes[codeMeshIdx];
     codeMesh->triCount=indexCount/3u;
     codeMesh->indices=indices;
     codeMesh->argCount=static_cast<unsigned short>(argCount);
@@ -153,11 +153,11 @@ void R_AddCodeMeshDrawSurf_UseIndices(Material *material,unsigned short *indices
         return;
     }
     GfxBackEndData *data=frontEndDataOut;
-    int codeMeshIdx=__sync_fetch_and_add(GfxBackEndData_codeMeshCount(data),1);
+    int codeMeshIdx=__sync_fetch_and_add(&data->codeMeshCount,1);
     if(static_cast<unsigned int>(codeMeshIdx)>=0x800u){
         return;
     }
-    FxCodeMeshData *codeMesh=&GfxBackEndData_codeMeshes(data)[codeMeshIdx];
+    FxCodeMeshData *codeMesh=&data->codeMeshes[codeMeshIdx];
     codeMesh->indices=indices;
     codeMesh->triCount=indexCount/3u;
     codeMesh->argOffset=0;
@@ -191,12 +191,12 @@ void R_AddCodeMeshDrawSurf_UseIndices(Material *material,unsigned short *indices
 FxCodeMeshData *R_AddGlassDrawSurf(Material *material,unsigned short *indices,unsigned int indexCount,unsigned long long **retDrawSurf)
 {
     GfxBackEndData *data=frontEndDataOut;
-    int codeMeshIdx=__sync_fetch_and_add(GfxBackEndData_codeMeshCount(data),1);
+    int codeMeshIdx=__sync_fetch_and_add(&data->codeMeshCount,1);
     if(static_cast<unsigned int>(codeMeshIdx)>=0x800u){
         *retDrawSurf=nullptr;
         return nullptr;
     }
-    FxCodeMeshData *codeMesh=&GfxBackEndData_codeMeshes(data)[codeMeshIdx];
+    FxCodeMeshData *codeMesh=&data->codeMeshes[codeMeshIdx];
     codeMesh->indices=indices;
     codeMesh->triCount=indexCount/3u;
     int surfIdx=__sync_fetch_and_add(&scene.drawSurfCount[15],1);
