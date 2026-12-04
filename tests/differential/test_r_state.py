@@ -109,6 +109,29 @@ def write_dvar(w, slot_va, obj_va, enabled, dtype=1, val=0):
     w.write(slot_va, struct.pack("<Q", obj_va))
 
 
+def _crt_text_arg(m, mu):
+    text = m.read_cstr(mu.reg_read(X.UC_X86_REG_RCX))
+    return (text.decode("latin-1") if isinstance(text, bytes) else text).strip()
+
+
+def _crt_atof(m, mu):
+    """atof: the double goes in xmm0."""
+    import re as _re
+    hit = _re.match(r"[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?", _crt_text_arg(m, mu))
+    mu.reg_write(X.UC_X86_REG_XMM0, struct.unpack("<Q", struct.pack("<d", float(hit.group(0)) if hit else 0.0))[0])
+
+
+def _crt_atoi(m, mu):
+    import re as _re
+    hit = _re.match(r"[+-]?\d+", _crt_text_arg(m, mu))
+    mu.reg_write(X.UC_X86_REG_RAX, (int(hit.group(0)) if hit else 0) & 0xFFFFFFFF)
+
+
+# the models set their own result registers (atof: xmm0)
+CRT_CONVERT_IMPORTS = {"api-ms-win-crt-convert-l1-1-0.dll!atof": (_crt_atof, 1),
+                       "api-ms-win-crt-convert-l1-1-0.dll!atoi": (_crt_atoi, 1)}
+
+
 def setup_device(w, busy=0):
     model = ComModel(PIPE_SIGS, dumps=PIPE_DUMPS)
     model.install(w.m)
@@ -751,14 +774,26 @@ def init_source_setup(use_global_input, dbg_val, camera_view):
     return run
 
 
-def debug_features_setup(c_idx, a_idx, n_val, s_idx, g_idx, o_idx):
+def debug_features_setup(c_idx, a_idx, n_val, s_idx, g_idx, o_idx, kind=None):
+    """kind None keeps each dvar's own type (int, the normal map a float); otherwise every dvar is that type:
+    "absent", "bool", "int", "float", "enum" or "string" (parsed by atoi/atof)."""
     def run(w):
-        write_dvar(w, DVAR_COLOR_MAP_VA, DVAR_DBG_BASE + 0x80, True, 6, c_idx)
-        write_dvar(w, DVAR_ALPHA_MAP_VA, DVAR_DBG_BASE + 0x100, True, 6, a_idx)
-        write_dvar(w, DVAR_NORMAL_MAP_VA, DVAR_DBG_BASE + 0x180, True, 2, n_val)
-        write_dvar(w, DVAR_SPECULAR_MAP_VA, DVAR_DBG_BASE + 0x200, True, 6, s_idx)
-        write_dvar(w, DVAR_GLOSS_MAP_VA, DVAR_DBG_BASE + 0x280, True, 6, g_idx)
-        write_dvar(w, DVAR_OCCLUSION_MAP_VA, DVAR_DBG_BASE + 0x300, True, 6, o_idx)
+        specs = ((DVAR_COLOR_MAP_VA, 0x80, 6, c_idx), (DVAR_ALPHA_MAP_VA, 0x100, 6, a_idx),
+                 (DVAR_NORMAL_MAP_VA, 0x180, 2, n_val), (DVAR_SPECULAR_MAP_VA, 0x200, 6, s_idx),
+                 (DVAR_GLOSS_MAP_VA, 0x280, 6, g_idx), (DVAR_OCCLUSION_MAP_VA, 0x300, 6, o_idx))
+        for va, off, own, v in specs:
+            obj = DVAR_DBG_BASE + off
+            if kind is None:
+                write_dvar(w, va, obj, True, own, v)
+            elif kind == "absent":
+                write_dvar(w, va, obj, False)
+            elif kind == "string":
+                w.write(obj + 0x40, (repr(float(v)) if own == 2 else str(int(v))).encode() + b"\0")
+                write_dvar(w, va, obj, True, 8, obj + 0x40)
+            elif kind == "float":
+                write_dvar(w, va, obj, True, 2, float(v))
+            else:
+                write_dvar(w, va, obj, True, {"bool": 1, "enum": 7, "int": 6}[kind], 1 if kind == "bool" and v else int(v))
         for c in range(205, 211):
             w.write(SOURCE_STATE_OBJ + 0x18C0 + c * 2, struct.pack("<H", 3))
     return run
@@ -1102,9 +1137,12 @@ CASES += [
      "inputs": [{"args": [SOURCE_STATE_OBJ, CMD_INPUT_VA if g else INPUT_ARG_OBJ, cv],
                  "setup": init_source_setup(g, dbg, cv)}
                 for g in (False, True) for dbg in (0, 2, 6) for cv in (0, 1)]},
-    {"name": "R_SetDebugShaderFeatures", "ret": "void", "builds": STORE,
+    {"name": "R_SetDebugShaderFeatures", "ret": "void", "builds": STORE, "imports": CRT_CONVERT_IMPORTS,
      "inputs": [{"args": [SOURCE_STATE_OBJ], "setup": debug_features_setup(c, a, n, 1, 3, 2)}
-                for c, a, n in ((0, 0, 0.0), (2, 1, 1.0), (4, 2, 0.5))]},
+                for c, a, n in ((0, 0, 0.0), (2, 1, 1.0), (4, 2, 0.5))]
+               + [{"args": [SOURCE_STATE_OBJ], "setup": debug_features_setup(2, 1, 0.75, 1, 3, 2, kind)}
+                  for kind in ("absent", "bool", "int", "float", "enum", "string")]
+               + [{"args": [SOURCE_STATE_OBJ], "setup": debug_features_setup(0, 0, 0.0, 0, 0, 0, "bool")}]},
     {"name": "R_GetViewport", "ret": "void", "builds": STORE,
      "inputs": [{"args": [SOURCE_STATE_OBJ, VP_OUT_OBJ], "setup": viewport_setup(beh, vm, sc)}
                 for beh in (0, 1) for vm in (1, 2) for sc in (1.0, 0.5)]},
@@ -1364,6 +1402,64 @@ def tess_list_setup(base_tech=4, camera_view=1):
     return run
 
 
+TESS_PASS_OBJ = OBJECTS + 0xD400       # a MaterialPass for gfxCmdBufState.pass (state +0x11D8)
+TESS_PASS_ARGS_OBJ = OBJECTS + 0xD480  # its arguments, 0x10 each
+
+
+TESS_MTIME_CTL = OBJECTS + 0xD3F0  # test control: what the R_UpdateMaterialTime fake returns
+
+
+def _tess_material_time_fake(mu):
+    return struct.unpack("<I", bytes(mu.mem_read(TESS_MTIME_CTL, 4)))[0]
+
+
+def tess_variant(base, key_bits=0, ent2=1, entity=None, preset42=None, pass_args=None, ent1=None, key2_bits=0,
+                 material_time_changed=False):
+    """Extra state for the XModel tessellation lists on top of base(): key_bits ORed into both draw surfaces (sort
+    key bits 52-55 select the lighting constant, bits 18-24 a primary light), the second surface's entity index,
+    entity record 1 (flags, materialTime, value, textureOverride) at backEndData +0x4A6DA8 + 16*index, consts[42]
+    (source +0xEA0) preset, and pass_args = ((stable, perObject, perPrim), [argument types]) for the current pass
+    (MaterialPass: stable/perObject/perPrim counts at +0x18/+0x19/+0x1A, args at +0x20)."""
+    def run(w):
+        base(w)
+        ds = struct.unpack("<QQ", bytes(w.m.mu.mem_read(DRAWSURF_LIST_OBJ, 16)))
+        w.write(DRAWSURF_LIST_OBJ, struct.pack("<QQ", ds[0] | key_bits, ds[1] | key_bits | key2_bits))
+        w.write(BACKEND_BSS_OBJ + 0x200 + 0x1A, struct.pack("<H", ent2))
+        if ent1 is not None:
+            w.write(BACKEND_BSS_OBJ + 0x100 + 0x1A, struct.pack("<H", ent1))
+        w.write(TESS_MTIME_CTL, struct.pack("<I", 1 if material_time_changed else 0))
+        if entity is not None:
+            w.write(BACKEND_BSS_OBJ + 0x4A6DA8 + 0x10, struct.pack("<Iffi", *entity))
+        if preset42 is not None:
+            w.write(SOURCE_STATE_OBJ + 0xEA0, struct.pack("<4f", *preset42))
+        if pass_args is not None:
+            counts, types = pass_args
+            w.write(TESS_PASS_OBJ, b"\0" * 0x28)
+            w.write(TESS_PASS_OBJ + 0x18, bytes(counts))
+            w.write(TESS_PASS_OBJ + 0x20, struct.pack("<Q", TESS_PASS_ARGS_OBJ))
+            for i, t in enumerate(types):
+                w.write(TESS_PASS_ARGS_OBJ + 0x10 * i, struct.pack("<HHHHI4x", t, 4 * i, 1, 0, i))
+            w.write(CMD_STATE_OBJ + 0x11D8, struct.pack("<Q", TESS_PASS_OBJ))
+    return run
+
+
+# argument-loop shapes: every first-is-code, stop-on-other and count-runs-out case of the three loops
+TESS_PASS_SHAPES = (((2, 1, 3), [3, 3, 0, 1, 3, 3]), ((2, 0, 2), [3, 5, 0, 5]), ((0, 0, 1), [2]),
+                    ((1, 0, 0), [4]), ((1, 0, 2), [3, 1, 2]))
+TESS_EXTRA_INPUTS = ([{"pass_args": shape} for shape in TESS_PASS_SHAPES]
+                     + [{"key_bits": 7 << 52}, {"key_bits": (7 << 52) | (3 << 18)},
+                        {"key_bits": 7 << 52, "entity": (0x40000000, 0.5, 0.0, -1), "preset42": (0.0, 0.0, 0.0, 0.0)},
+                        {"key_bits": 7 << 52, "entity": (0, 0.5, 0.0, -1), "preset42": (0.0, 1.0, 0.0, 0.0)},
+                        {"key_bits": 7 << 52, "entity": (0, 0.5, 0.0, -1), "preset42": (0.0, 0.0, 1.0, 0.0)},
+                        {"key_bits": 7 << 52, "entity": (0, 0.5, 0.0, -1), "preset42": (0.0, 0.0, 0.0, 1.0)},
+                        {"ent2": 2}, {"ent2": 0}, {"entity": (0x40000000, 0.75, 0.5, -1)},
+                        {"ent1": 0}, {"ent1": 0, "ent2": 0}, {"key2_bits": 1 << 40}, {"key2_bits": 1 << 31},
+                        {"key2_bits": 1 << 62}]
+                     + [{"material_time_changed": True, "pass_args": shape} for shape in TESS_PASS_SHAPES])
+# the same argument loops behind the other technique and camera-view paths: (base technique, camera view, shape)
+TESS_BASE_PASS = [(bt, cv, shape) for bt, cv in ((1, 1), (1, 0), (4, 0)) for shape in TESS_PASS_SHAPES[:2] + TESS_PASS_SHAPES[4:]]
+
+
 CASES += [
     {"name": "UnitQuatToAxis", "ret": "void", "builds": STORE,
      "inputs": [{"args": [QUAT_OBJ, AXIS_OUT_OBJ], "setup": quat_placement_setup()}]},
@@ -1412,13 +1508,18 @@ CASES += [
                "R_DrawBspDrawSurfs": lambda mu: None},
      "inputs": [{"args": [LIST_ARGS_OBJ], "setup": tess_list_setup(bt, 1)} for bt in (1, 4)]},
     {"name": "R_TessXModelRigidDrawSurfList", "ret": "uint", "builds": STORE,
-     "fakes": {"R_TextureOverride": lambda mu: None, "R_UpdateMaterialTime": lambda mu: 0,
+     "observe": {"R_SetVertexShaderConstantFromCode": "xq"},
+     "fakes": {"R_SetVertexShaderConstantFromCode": lambda mu: None, "R_TextureOverride": lambda mu: None, "R_UpdateMaterialTime": _tess_material_time_fake,
                "R_SetPassPixelShaderStableArguments": lambda mu: None,
                "R_SetupPassPerObjectArgs": lambda mu: None, "R_HW_ForceSamplerState": lambda mu: None,
                "R_DrawXModelSurfLitInternal": lambda mu: 2, "R_DrawXModelSurfCameraInternal": lambda mu: 2,
                "R_DrawXModelSurfInternal": lambda mu: 2},
      "inputs": [{"args": [LIST_ARGS_OBJ], "setup": tess_list_setup(bt, cv)}
-                for bt in (1, 4) for cv in (0, 1)]},
+                for bt in (1, 4) for cv in (0, 1)]
+               + [{"args": [LIST_ARGS_OBJ], "setup": tess_variant(tess_list_setup(4, 1), **kw)}
+                  for kw in TESS_EXTRA_INPUTS]
+               + [{"args": [LIST_ARGS_OBJ], "setup": tess_variant(tess_list_setup(bt, cv), pass_args=shape)}
+                  for bt, cv, shape in TESS_BASE_PASS]},
 ]
 
 # ---- Store gfx_d3d: Batch 5 (Skinned XModels, Code/Rope/Glass/Mark/ParticleCloud Meshes, BModel, ResetModelLighting) ----
@@ -1614,19 +1715,29 @@ CASES += [
      "inputs": [{"args": [CMD_CTX_OBJ, BACKEND_BSS_OBJ + 0x100], "setup": skinned_modelsurf_setup(co)}
                 for co in (64, -1)]},
     {"name": "R_TessXModelSkinnedDrawSurfList", "ret": "uint", "builds": STORE,
-     "fakes": {"R_SetObjectPlacement": lambda mu: None, "R_TextureOverride": lambda mu: None,
-               "R_UpdateMaterialTime": lambda mu: 0, "R_SetPassPixelShaderStableArguments": lambda mu: None,
+     "observe": {"R_SetVertexShaderConstantFromCode": "xq"},
+     "fakes": {"R_SetVertexShaderConstantFromCode": lambda mu: None, "R_SetObjectPlacement": lambda mu: None, "R_TextureOverride": lambda mu: None,
+               "R_UpdateMaterialTime": _tess_material_time_fake, "R_SetPassPixelShaderStableArguments": lambda mu: None,
                "R_SetupPassPerObjectArgs": lambda mu: None, "R_SetReflectionProbe": lambda mu: None,
                "R_DrawXModelSkinnedModelSurf": lambda mu: None},
      "inputs": [{"args": [LIST_ARGS_OBJ], "setup": tess_skinned_setup(bt, cv, True)}
-                for bt in (1, 4) for cv in (0, 1)]},
+                for bt in (1, 4) for cv in (0, 1)]
+               + [{"args": [LIST_ARGS_OBJ], "setup": tess_variant(tess_skinned_setup(4, 1, True), **kw)}
+                  for kw in TESS_EXTRA_INPUTS]
+               + [{"args": [LIST_ARGS_OBJ], "setup": tess_variant(tess_skinned_setup(bt, cv, True), pass_args=shape)}
+                  for bt, cv, shape in TESS_BASE_PASS]},
     {"name": "R_TessXModelRigidSkinnedDrawSurfList", "ret": "uint", "builds": STORE,
-     "fakes": {"R_SetPassPixelShaderStableArguments": lambda mu: None, "R_UpdateVertexDecl": lambda mu: None,
-               "R_UpdateMaterialTime": lambda mu: 0, "R_SetReflectionProbe": lambda mu: None,
+     "observe": {"R_SetVertexShaderConstantFromCode": "xq"},
+     "fakes": {"R_SetVertexShaderConstantFromCode": lambda mu: None, "R_SetPassPixelShaderStableArguments": lambda mu: None, "R_UpdateVertexDecl": lambda mu: None,
+               "R_UpdateMaterialTime": _tess_material_time_fake, "R_SetReflectionProbe": lambda mu: None,
                "R_SetObjectPlacement": lambda mu: None,
                "R_SetupPassPerObjectArgs": lambda mu: None, "R_DrawXModelSkinnedUncached": lambda mu: None},
      "inputs": [{"args": [LIST_ARGS_OBJ], "setup": tess_skinned_setup(bt, cv, False)}
-                for bt in (1, 4) for cv in (0, 1)]},
+                for bt in (1, 4) for cv in (0, 1)]
+               + [{"args": [LIST_ARGS_OBJ], "setup": tess_variant(tess_skinned_setup(4, 1, False), **kw)}
+                  for kw in TESS_EXTRA_INPUTS]
+               + [{"args": [LIST_ARGS_OBJ], "setup": tess_variant(tess_skinned_setup(bt, cv, False), pass_args=shape)}
+                  for bt, cv, shape in TESS_BASE_PASS]},
     {"name": "R_TessCodeMeshList", "ret": "uint", "builds": STORE,
      "fakes": {"R_UpdateVertexDecl": lambda mu: None, "R_SetPassPixelShaderStableArguments": lambda mu: None,
                "R_SetObjectPlacement": lambda mu: None, "R_SetStreamSource": lambda mu: None,
@@ -3240,29 +3351,6 @@ def _b10_init_source_fake(mu):
     mu.mem_write(source + 0x900, bytes(mu.mem_read(B10_SHADOW_CONST_CTL, 16)))
 
 
-def _crt_text_arg(m, mu):
-    text = m.read_cstr(mu.reg_read(X.UC_X86_REG_RCX))
-    return (text.decode("latin-1") if isinstance(text, bytes) else text).strip()
-
-
-def _crt_atof(m, mu):
-    """atof: the double goes in xmm0."""
-    import re as _re
-    hit = _re.match(r"[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?", _crt_text_arg(m, mu))
-    mu.reg_write(X.UC_X86_REG_XMM0, struct.unpack("<Q", struct.pack("<d", float(hit.group(0)) if hit else 0.0))[0])
-
-
-def _crt_atoi(m, mu):
-    import re as _re
-    hit = _re.match(r"[+-]?\d+", _crt_text_arg(m, mu))
-    mu.reg_write(X.UC_X86_REG_RAX, (int(hit.group(0)) if hit else 0) & 0xFFFFFFFF)
-
-
-# the models set their own result registers (atof: xmm0)
-SHADOW_DVAR_IMPORTS = {"api-ms-win-crt-convert-l1-1-0.dll!atof": (_crt_atof, 1),
-                       "api-ms-win-crt-convert-l1-1-0.dll!atoi": (_crt_atoi, 1)}
-
-
 def shadow_offset_setup(scale=("float", 2.0), bias=("int", 4), preset=(0.0, 0.0, 0.0, 0.0), **kw):
     """b10_shadow_prepass_setup, then sm_polygonOffsetScale (142161668) and sm_polygonOffsetBias (1427E6E90) as
     (type, value), "string" values parsed by atof/atoi, or None for no dvar; preset is the incoming consts[16]."""
@@ -3444,7 +3532,7 @@ CASES.extend([
      "fakes": {"R_SetRenderTarget": lambda mu: None, "R_DrawSurfsDepthOnly": lambda mu: None},
      "inputs": [{"args": [B10_CB_USERDATA_OBJ, B9_CTX_OBJ, B9_VIEWINFO_OBJ], "setup": b10_shadow_prepass_setup(cs)}
                 for cs in (0, 1)]},
-    {"name": "R_DrawSpotShadowMap", "ret": "void", "builds": STORE, "imports": SHADOW_DVAR_IMPORTS,
+    {"name": "R_DrawSpotShadowMap", "ret": "void", "builds": STORE, "imports": CRT_CONVERT_IMPORTS,
      "fakes": {"R_InitCmdBufSourceState": _b10_init_source_fake, "R_DrawCall": lambda mu: None},
      "inputs": [{"args": [B9_VIEWINFO_OBJ, 0, B9_CMDBUF_OBJ], "setup": shadow_offset_setup(**kw)}
                 for kw in SHADOW_OFFSET_INPUTS]},
@@ -3486,7 +3574,7 @@ CASES.extend([
      "fakes": {"R_SetRenderTarget": lambda mu: None, "R_DrawSurfsDepthOnly": lambda mu: None},
      "inputs": [{"args": [B10_CB_USERDATA_OBJ, B9_CTX_OBJ, B9_VIEWINFO_OBJ], "setup": b10_shadow_prepass_setup(-1, pi)}
                 for pi in (0, 1)]},
-    {"name": "R_DrawSunShadowMap", "ret": "void", "builds": STORE, "imports": SHADOW_DVAR_IMPORTS,
+    {"name": "R_DrawSunShadowMap", "ret": "void", "builds": STORE, "imports": CRT_CONVERT_IMPORTS,
      "fakes": {"R_InitCmdBufSourceState": _b10_init_source_fake, "R_DrawCall": lambda mu: None},
      "inputs": [{"args": [B9_VIEWINFO_OBJ, pi, B9_CMDBUF_OBJ], "setup": shadow_offset_setup(clear_screen=-1, part_idx=pi, **kw)}
                 for pi in (0, 1) for kw in (SHADOW_OFFSET_INPUTS if pi == 0 else ({},))]},
@@ -3874,14 +3962,33 @@ def b11_render_buffers_setup(init=True):
     return setup
 
 
-def b11_store_wnd_setup(aspect_mode=0, fullscreen=1, native_valid=True):
+def b11_store_wnd_setup(aspect_mode=0, fullscreen=1, native_valid=True, mode_type="int", display=(1280, 720),
+                        native=(1920, 1080), previous=1.25, wide="bool"):
+    """r_aspectRatio (1427E6F90) as mode_type ("int", "enum", "bool", "float", "string") or None; the adapter's
+    native size: DX +0x3C valid, +0x40 width, +0x44 height (1427F1DBC); vidConfig.aspectRatioWindow (14282E5E8)
+    carried in as previous; com_wideScreen (141F037D8) "bool", "string", "noname" or None."""
     def setup(w):
-        write_dvar(w, 0x1427E7130, B11_DVAR_A, True, 6, aspect_mode)
-        write_dvar(w, 0x1427E71D8, B11_DVAR_B, True, 2, 1.0)
-        write_dvar(w, 0x1427E6EA0, B11_DVAR_C, True, 1, 1)
-        w.u8(DX_VA + 0x1CF0C, 1 if native_valid else 0)
-        w.write(DX_VA + 0x1CF10, struct.pack("<ii", 1920, 1080))
-        w.write(B11_WND_PARMS_OBJ, struct.pack("<QiB3x6i", 0x1234, 60, fullscreen, 0, 0, 1920, 1080, 1280, 720))
+        if mode_type is None:
+            write_dvar(w, 0x1427E6F90, B11_DVAR_A, False)
+        elif mode_type == "string":
+            w.write(B11_DVAR_A + 0x40, str(aspect_mode).encode() + b"\0")
+            write_dvar(w, 0x1427E6F90, B11_DVAR_A, True, 8, B11_DVAR_A + 0x40)
+        else:
+            write_dvar(w, 0x1427E6F90, B11_DVAR_A, True, {"int": 6, "enum": 7, "bool": 1, "float": 2}[mode_type],
+                       aspect_mode)
+        write_dvar(w, 0x1427E7100, B11_DVAR_B, True, 2, 1.0)
+        w.write(B11_SETVARIANT_LOG, b"\0" * 0x20)
+        if wide is None:
+            write_dvar(w, 0x141F037D8, B11_DVAR_C, False)
+        else:
+            write_dvar(w, 0x141F037D8, B11_DVAR_C, True, 8 if wide == "string" else 1, B11_DVAR_C + 0x40 if wide == "string" else 1)
+            w.write(B11_DVAR_C + 0x40, b"1\0")
+            w.u64(B11_DVAR_C, 0 if wide == "noname" else B11_DVAR_C + 0x48)
+            w.write(B11_DVAR_C + 0x48, b"com_wideScreen\0")
+        w.u8(DX_VA + 0x3C, 1 if native_valid else 0)
+        w.write(DX_VA + 0x40, struct.pack("<ii", *native))
+        w.write(0x14282E5E8, struct.pack("<f", previous))
+        w.write(B11_WND_PARMS_OBJ, struct.pack("<QiB3x6i", 0x1234, 60, fullscreen, 0, 0, 1920, 1080, *display))
     return setup
 
 
@@ -4398,10 +4505,18 @@ CASES.extend([
      "inputs": [{"args": [], "setup": b11_render_buffers_setup(True)}]},
     {"name": "R_FreeRenderBuffers", "ret": "void", "builds": STORE, "imports": B11_VFREE_IMPORTS,
      "inputs": [{"args": [], "setup": b11_render_buffers_setup(False)}]},
-    {"name": "R_StoreWindowSettings", "ret": "void", "builds": STORE,
-     "fakes": {"Dvar_SetFloatFromSource": lambda mu: None, "Dvar_SetBoolFromSource": lambda mu: None},
-     "inputs": [{"args": [B11_WND_PARMS_OBJ], "setup": b11_store_wnd_setup(am, fs)}
-                for am, fs in ((0, 1), (1, 0), (2, 1), (3, 0))]},
+    {"name": "R_StoreWindowSettings", "ret": "void", "builds": STORE, "imports": B11_RELEASE_IMPORTS,
+     "fakes": {"Dvar_SetFloatFromSource": lambda mu: None, "Dvar_SetVariant": _b11_set_variant_fake},
+     "inputs": [{"args": [B11_WND_PARMS_OBJ], "setup": b11_store_wnd_setup(**kw)}
+                for kw in ({"aspect_mode": 0, "fullscreen": 1}, {"aspect_mode": 0, "fullscreen": 0},
+                           {"aspect_mode": 0, "native_valid": False}, {"aspect_mode": 0, "native": (1920, 1200)},
+                           {"aspect_mode": 0, "native": (1024, 768)}, {"aspect_mode": 0, "fullscreen": 0, "display": (800, 600)},
+                           {"aspect_mode": 1}, {"aspect_mode": 2}, {"aspect_mode": 3}, {"aspect_mode": 4},
+                           {"aspect_mode": 2, "mode_type": "enum"}, {"aspect_mode": 1, "mode_type": "bool"},
+                           {"aspect_mode": 3, "mode_type": "float"}, {"aspect_mode": 2, "mode_type": "string"},
+                           {"mode_type": None}, {"mode_type": None, "previous": 1.3333334},
+                           {"aspect_mode": 1, "wide": "string"}, {"aspect_mode": 3, "wide": "string"},
+                           {"wide": "noname"}, {"wide": None}, {"display": (640, 480), "fullscreen": 0})]},
     {"name": "R_ReleaseDxResources", "ret": "void", "builds": STORE, "imports": CRIT_IMPORTS,
      "fakes": {"R_ShutdownRenderTargets": lambda mu: None, "Image_Release": lambda mu: None,
                "R_FreeRenderBuffers": lambda mu: None, "RB_FreeSunFlareQueries": lambda mu: None},
