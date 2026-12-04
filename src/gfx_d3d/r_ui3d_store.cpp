@@ -8,14 +8,14 @@
 // 1407236E0  gfx_d3d/r_ui3d.cpp:189 (CoDMPServer_PC 00A40790)
 void R_UI3D_Shutdown()
 {
-    if(!g_ui3dStatus.isInitialized){
+    if(!g_ui3dStatus.initialized){
         return;
     }
-    g_ui3dStatus.isInitialized=false;
-    while(g_ui3dStatus.isAllocated){
+    g_ui3dStatus.initialized=false;
+    while(g_ui3dStatus.rendering){
         Sleep(1);
     }
-    if(g_ui3dStatus.usePingPongBuffer){
+    if(g_ui3dStatus.hasPingPongBuffer){
         StoreRenderTarget &pp=store_renderTargets[18];
         if(pp.colorView!=nullptr){
             IUnknown_Release(pp.colorView);
@@ -38,10 +38,10 @@ void R_UI3D_Shutdown()
     if(rt.image!=nullptr){
         Image_Release(rt.image);
     }
-    g_ui3dStatus.usePingPongBuffer=false;
-    g_ui3dStatus.renderTargetLocation=0;
-    g_ui3dStatus.isAllocated=false;
+    g_ui3dStatus.hasPingPongBuffer=false;
+    g_ui3dStatus.blurRadius=0.0f;
     memset(&rt,0,sizeof(rt));
+    g_ui3dStatus.initialized=false;
 }
 
 // 140723D60  gfx_d3d/r_ui3d.cpp:431 (CoDMPServer_PC 00A40FB0)
@@ -60,9 +60,10 @@ void RB_UI3D_RenderToTexture(const void *cmds,const GfxUI3DBackend *rbUI3D,GfxCm
     if(validCount==0){
         return;
     }
-    bool wasAllocated=g_ui3dStatus.isAllocated;
-    g_ui3dStatus.isAllocated=true;
-    if(!wasAllocated){
+    // rendering marks the render as under way; nothing renders until the target is initialized
+    g_ui3dStatus.rendering=true;
+    if(!g_ui3dStatus.initialized){
+        g_ui3dStatus.rendering=false;
         return;
     }
     R_InitCmdBufSourceState(&gfxCmdBufSourceState,input,0);
@@ -78,9 +79,10 @@ void RB_UI3D_RenderToTexture(const void *cmds,const GfxUI3DBackend *rbUI3D,GfxCm
         float zeroColor[4]={0.0f,0.0f,0.0f,0.0f};
         T6_COM_CALL(gfxCmdBufState.prim.device,50,void(WINAPI *)(void *,void *,const float *),store_renderTargets[curRt].colorView,zeroColor);
     }
+    // the Store's code-image slots: 40 the arrow, 8 the blur source (142C47EB0, 142C47DB0)
     for(int i=0;i<validCount;++i){
         int wIdx=validWindows[i];
-        gfxCmdBufSourceState.input.codeImages[33]=(store_ui3dArrowImage!=nullptr)?store_ui3dArrowImage:store_whiteImage;
+        gfxCmdBufSourceState.input.codeImages[40]=(store_ui3dArrowImage!=nullptr)?store_ui3dArrowImage:store_whiteImage;
         gfxCmdBufState.scissorEnabled=1;
         const GfxViewport &vp=rbUI3D->viewport[wIdx];
         D3D11_RECT rect{vp.x,vp.y,vp.x+vp.width,vp.y+vp.height};
@@ -112,7 +114,7 @@ void RB_UI3D_RenderToTexture(const void *cmds,const GfxUI3DBackend *rbUI3D,GfxCm
         ctx=gfxCmdBufContext;
         R_SetRenderTarget(&ctx,11);
         R_Set2D(&gfxCmdBufSourceState);
-        gfxCmdBufSourceState.input.codeImages[4]=store_renderTargets[17].image;
+        gfxCmdBufSourceState.input.codeImages[8]=store_renderTargets[17].image;
         float *c85=gfxCmdBufSourceState.input.consts[85];
         if(c85[0]!=0.0f||c85[1]!=0.0f||c85[2]!=1.0f||c85[3]!=1.0f){
             ++gfxCmdBufSourceState.constVersions[85];
@@ -128,9 +130,9 @@ void RB_UI3D_RenderToTexture(const void *cmds,const GfxUI3DBackend *rbUI3D,GfxCm
         gfxCmdBufSourceState.viewportBehavior=0;
         ctx=gfxCmdBufContext;
         R_SetRenderTarget(&ctx,17);
-        gfxCmdBufSourceState.input.codeImages[4]=store_renderTargets[9].image;
+        gfxCmdBufSourceState.input.codeImages[8]=store_renderTargets[9].image;
         RB_FullScreenColoredFilter(store_feedbackBlendMaterial,color);
     }
-    g_ui3dStatus.isAllocated=false;
+    g_ui3dStatus.rendering=false;
 }
 #endif

@@ -2650,7 +2650,8 @@ def picmip_setup(no_picmip=0, semantic=2, picmip_val=2, bump_val=1, spec_val=3):
     return setup
 
 
-def material_consts_setup(diff_mode=0):
+def material_consts_setup(diff_mode=0, post=None):
+    """post(w): further writes on top (Material_Compare's inputs change one field each)."""
     def setup(w):
         # Strings
         w.write(STR_POOL_OBJ + 0x00, b"ps_lit_main\0")
@@ -2720,7 +2721,90 @@ def material_consts_setup(diff_mode=0):
         w.u64(MTL_PAIR_OBJ + 8, MTL1_OBJ)
         w.u64(PASS_PAIR_OBJ + 0, TECH0_OBJ + 0x10)
         w.u64(PASS_PAIR_OBJ + 8, TECH1_OBJ + 0x10)
+        if post:
+            post(w)
     return setup
+
+
+MC_PREPASS_OBJ = OBJECTS + 0xD000  # a prepass technique of its own (the base shares the lit one)
+MC_STR_OBJ = OBJECTS + 0xD100      # longer strings
+
+
+def _mc_same_consts(w):
+    """Both sides read the same constant table and arguments, so the pixel-constant comparison finds them equal
+    (with the base's separate copies it compares their addresses' targets and decides before the vertex shaders)."""
+    w.u64(MTL1_OBJ + 0x70, CDEF0_OBJ)
+    w.u64(TECH1_OBJ + 0x10 + 0x20, ARGS0_OBJ)
+
+
+def _mc(*steps):
+    def post(w):
+        for step in steps:
+            step(w)
+    return post
+
+
+def _mc_long_names(w):
+    name = b"vs_" + b"x" * 200 + b"\0"
+    w.write(MC_STR_OBJ, name)
+    w.u64(VS0_OBJ, MC_STR_OBJ)
+    w.u64(VS1_OBJ, MC_STR_OBJ)
+
+
+def _mc_prepass_flags(w):
+    w.write(MC_PREPASS_OBJ + 0x08, struct.pack("<H", 0x404))
+    w.u64(TS0_OBJ + 0x10, MC_PREPASS_OBJ)
+
+
+def _mc_emissive_only(ps_alt=False, same_consts=False, vs=None):
+    def post(w):
+        if same_consts:
+            _mc_same_consts(w)
+        if vs is not None:
+            vs(w)
+        for ts, tech in ((TS0_OBJ, TECH0_OBJ), (TS1_OBJ, TECH1_OBJ)):
+            w.u64(ts + 0x10 + 4 * 8, 0)
+            w.u64(ts + 0x10 + 3 * 8, tech)
+        if ps_alt:
+            w.u64(PS1_OBJ, STR_POOL_OBJ + 0x20)
+    return post
+
+
+# Material_Compare: on top of two materials that compare equal up to their names, each input changes one field, so
+# every stage of the comparison is reached and decides, both ways
+MATERIAL_COMPARE_POSTS = [
+    lambda w: w.u32(MTL0_OBJ + 0x08, 0x0A),                            # gameFlags bit 3
+    lambda w: w.u32(MTL1_OBJ + 0x08, 0x0A),
+    lambda w: w.u64(TS0_OBJ + 0x10 + 4 * 8, 0),                        # a lit technique on one side only
+    lambda w: w.u64(TS1_OBJ + 0x10 + 3 * 8, TECH1_OBJ),                # an emissive technique on one side only
+    lambda w: w.u8(MTL0_OBJ + 0x57, 0x0D),                             # stateFlags bit 2
+    lambda w: w.u8(MTL0_OBJ + 0x0D, 5),                                # sortKey, the other way
+    lambda w: (w.u64(TS0_OBJ + 0x30, 0), w.u64(TS1_OBJ + 0x30, 0), w.u32(MTL0_OBJ + 0x08, 0x102)),  # unlit: bit 8
+    lambda w: (w.u64(TS0_OBJ + 0x30, 0), w.u64(TS1_OBJ + 0x30, 0)),   # unlit and no emissive: names decide
+    lambda w: w.u32(MTL1_OBJ + 0x08, 0x00),                            # gameFlags bit 1
+    lambda w: w.u64(TS1_OBJ + 0x10, 0),                                # a prepass technique on one side only
+    _mc_prepass_flags,                                                 # prepass sort keys differ (flags 0x400)
+    lambda w: w.u8(MTL1_OBJ + 0x57, 0x01),                             # stateFlags bit 3
+    lambda w: (w.u8(MTL0_OBJ + 0x57, 0x01), w.u8(MTL1_OBJ + 0x57, 0x01)),  # no pixel-constant compare
+    lambda w: w.u64(PS0_OBJ, STR_POOL_OBJ + 0x20),                     # pixel shader names, the other way
+    _mc_same_consts,                                                   # equal pixel constants: on to the vertex shaders
+    _mc(_mc_same_consts, lambda w: w.u64(VS1_OBJ, STR_POOL_OBJ + 0x60)),  # vertex shader names differ
+    _mc(_mc_same_consts, lambda w: w.u64(VS0_OBJ, STR_POOL_OBJ + 0x60)),
+    _mc(_mc_same_consts, lambda w: w.u64(VS0_OBJ, 0)),                 # a vertex shader with no name
+    _mc(_mc_same_consts, lambda w: w.u64(VS1_OBJ, 0)),
+    _mc(_mc_same_consts, _mc_long_names),                              # names past the 128-byte copy
+    _mc_emissive_only(),                                               # the emissive comparison
+    _mc_emissive_only(ps_alt=True),
+    _mc_emissive_only(same_consts=True),
+    _mc_emissive_only(same_consts=True, vs=lambda w: w.u64(VS1_OBJ, STR_POOL_OBJ + 0x60)),
+    _mc_emissive_only(same_consts=True, vs=lambda w: w.u64(VS0_OBJ, 0)),
+    _mc_emissive_only(same_consts=True, vs=lambda w: w.u64(VS1_OBJ, 0)),
+    _mc_emissive_only(same_consts=True, vs=_mc_long_names),
+    _mc(_mc_same_consts, lambda w: w.u64(TS1_OBJ, STR_POOL_OBJ + 0x80)),  # technique set names
+    _mc(_mc_same_consts, lambda w: w.u64(TS0_OBJ, STR_POOL_OBJ + 0x80)),
+    _mc(_mc_same_consts, lambda w: (w.u64(MTL0_OBJ, STR_POOL_OBJ + 0xC0), w.u64(MTL1_OBJ, STR_POOL_OBJ + 0xA0))),
+    _mc(_mc_same_consts, lambda w: w.u64(MTL1_OBJ, STR_POOL_OBJ + 0xA0)),  # equal names
+]
 
 
 from unicorn.x86_const import UC_X86_REG_RCX, UC_X86_REG_RDX
@@ -2834,9 +2918,13 @@ CASES.extend([
      "inputs": [{"args": [MTL0_OBJ], "setup": material_consts_setup(dm)} for dm in (0, 5)]},
     {"name": "Material_CompareBySortKeyAndTechnique", "ret": "int", "builds": STORE,
      "inputs": [{"args": [MTL0_OBJ, MTL1_OBJ, OUT_TS_PAIR_OBJ, OUT_LIT_PAIR_OBJ, OUT_EM_PAIR_OBJ],
-                 "setup": material_consts_setup(dm)} for dm in (0, 6)]},
+                 "setup": material_consts_setup(dm)} for dm in (0, 6)] +
+               [{"args": [MTL0_OBJ, MTL1_OBJ, OUT_TS_PAIR_OBJ, OUT_LIT_PAIR_OBJ, OUT_EM_PAIR_OBJ],
+                 "setup": material_consts_setup(0, post)} for post in MATERIAL_COMPARE_POSTS[:12]]},
     {"name": "Material_Compare", "ret": "bool", "builds": STORE, "imports": STRSTR_IMPORTS,
-     "inputs": [{"args": [MTL0_OBJ, MTL1_OBJ], "setup": material_consts_setup(dm)} for dm in (0, 1, 3, 4, 6)]},
+     "inputs": [{"args": [MTL0_OBJ, MTL1_OBJ], "setup": material_consts_setup(dm)} for dm in (0, 1, 3, 4, 6)] +
+               [{"args": [MTL0_OBJ, MTL1_OBJ], "setup": material_consts_setup(0, post)}
+                for post in MATERIAL_COMPARE_POSTS]},
 ])
 
 for _cb_sym in (
@@ -3715,7 +3803,15 @@ def b11_vid_restart_setup(diff=True, hires=0, disabled=False):
     return setup
 
 
-def b11_ui3d_setup(init=True, ping_pong=True, blur=0.5):
+G_UI3D_STATUS_VA = 0x1430443F8  # g_ui3dStatus: initialized, rendering, width, height, pmemLocation, hasPingPongBuffer, blurRadius
+UI3D_ONE_WINDOW = ((2, 1, (0, 0, 256, 256)),)
+
+
+G_UI3D_CONST85_VA = 0x142C47590  # gfxCmdBufSourceState.input.consts[85]
+UI3D_SIX_WINDOWS = tuple((1 + i, 1, (16 * i, 0, 32 + i, 24 + i)) for i in range(6))
+
+
+def b11_ui3d_setup(init=True, ping_pong=True, blur=0.5, windows=UI3D_ONE_WINDOW, totals=(2, 1), const85=None):
     def setup(w):
         model = ComModel(PIPE_SIGS, dumps=PIPE_DUMPS); model.install(w.m)
         dev = model.new("ID3D11DeviceContext")
@@ -3726,19 +3822,25 @@ def b11_ui3d_setup(init=True, ping_pong=True, blur=0.5):
         w.u64(0x14283E658, B10_BACKEND_LARGE_OBJ)
         w.u64(0x142838200, IMAGE_OBJ)
         w.u64(0x142838208, IMAGE_OBJ)
-        w.write(0x142C42020, struct.pack("<BBBBi", 1 if init else 0, 1 if init else 0, 1 if ping_pong else 0, 0, 0))
+        w.write(G_UI3D_STATUS_VA, struct.pack("<BBxxiiiBxxxf", 1 if init else 0, 0, 512, 512, 0, 1 if ping_pong else 0, blur))
         for rtid in (9, 10, 11, 17, 18):
             rt_va = TARGETS_VA + rtid * 32
             w.u64(rt_va + 0x00, IMG_PROGS_VA + rtid * 0x68)
             w.u64(rt_va + 0x08, model.new("ID3D11View"))
             w.u64(rt_va + 0x10, model.new("ID3D11View"))
             w.write(rt_va + 0x18, struct.pack("<HH", 512, 512))
-        w.write(B11_UI3D_RB_OBJ + 0x00, struct.pack("<4i", 0, 0, 256, 256))
-        w.u32(B11_UI3D_RB_OBJ + 0xC0, 2)
-        w.u32(B11_UI3D_RB_OBJ + 0xC4, 1)
-        w.u32(B11_UI3D_RB_OBJ + 0xC8, 2)
-        w.u32(B11_UI3D_RB_OBJ + 0xE0, 1)
+        # GfxUI3DBackend: viewport[6] (x, y, width, height), uvSetup[6], renderCmdCount[6] at 0xC0,
+        # renderCmdThatDrawsSomethingCount[6] at 0xD8, the two totals at 0xF0 and 0xF4, blurRadius at 0xF8
+        for i, (cmds_, draws, vp) in enumerate(windows):
+            w.write(B11_UI3D_RB_OBJ + 0x10 * i, struct.pack("<4i", *vp))
+            w.write(B11_UI3D_RB_OBJ + 0x60 + 0x10 * i, struct.pack("<4f", 0.0, 0.0, 1.0, 1.0))
+            w.u32(B11_UI3D_RB_OBJ + 0xC0 + 4 * i, cmds_)
+            w.u32(B11_UI3D_RB_OBJ + 0xD8 + 4 * i, draws)
+        w.u32(B11_UI3D_RB_OBJ + 0xF0, totals[0])
+        w.u32(B11_UI3D_RB_OBJ + 0xF4, totals[1])
         w.write(B11_UI3D_RB_OBJ + 0xF8, struct.pack("<f", blur))
+        if const85 is not None:
+            w.write(G_UI3D_CONST85_VA, struct.pack("<4f", *const85))
     return setup
 
 
@@ -4095,7 +4197,14 @@ CASES.extend([
                "RB_ExecuteRenderCommandsLoop": lambda mu: None, "R_ShutdownCmdBufState": lambda mu: None,
                "RB_FullScreenColoredFilter": lambda mu: None, "RB_GaussianFilter": lambda mu: None},
      "inputs": [{"args": [B11_GENMIP_CMD_OBJ, B11_UI3D_RB_OBJ, B9_INPUT_OBJ], "setup": b11_ui3d_setup(True, True, bl)}
-                for bl in (0.0, 0.5, 2.0)]},
+                for bl in (0.0, 0.5, 2.0)]
+               + [{"args": [B11_GENMIP_CMD_OBJ, B11_UI3D_RB_OBJ, B9_INPUT_OBJ], "setup": b11_ui3d_setup(**kw)}
+                  for kw in ({"windows": UI3D_SIX_WINDOWS, "totals": (21, 6)},
+                             {"blur": 2.0, "const85": (0.0, 0.0, 1.0, 1.0)},
+                             {"blur": 2.0, "const85": (0.0, 0.0, 1.0, 0.5)},
+                             {"blur": 2.0, "const85": (0.0, 0.0, 0.5, 1.0)},
+                             {"blur": 2.0, "const85": (0.0, 0.5, 1.0, 1.0)},
+                             {"init": False})]},
     {"name": "RB_HW_ReadOcclusionQuery", "ret": "uint", "builds": STORE, "imports": B11_SLEEP_IMPORTS,
      "inputs": [{"args": [B11_CORONA_OBJ], "setup": b11_corona_query_setup()}]},
     {"name": "RB_SampleSunFlareQueries", "ret": "void", "builds": STORE, "imports": CRIT_IMPORTS,

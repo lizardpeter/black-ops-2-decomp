@@ -1228,14 +1228,17 @@ struct GfxConfiguration {
 };
 static_assert(sizeof(GfxConfiguration)==0x18,"Store GfxConfiguration");
 
+// The server's type (r_ui3d.cpp's g_ui3dStatus)
 struct Ui3dStatus {
-    bool isInitialized;
-    bool isAllocated;
-    bool usePingPongBuffer;
-    unsigned char pad;
-    int renderTargetLocation;
+    bool initialized;
+    bool rendering;
+    int width;
+    int height;
+    int pmemLocation;
+    bool hasPingPongBuffer;
+    float blurRadius;
 };
-static_assert(offsetof(Ui3dStatus,renderTargetLocation)==0x4 && sizeof(Ui3dStatus)==0x8,"Store Ui3dStatus");
+static_assert(offsetof(Ui3dStatus,width)==0x4 && offsetof(Ui3dStatus,pmemLocation)==0xc && offsetof(Ui3dStatus,hasPingPongBuffer)==0x10 && offsetof(Ui3dStatus,blurRadius)==0x14 && sizeof(Ui3dStatus)==0x18,"Store Ui3dStatus");
 
 struct GfxLightCorona {
     float origin[3];
