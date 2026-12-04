@@ -10,6 +10,8 @@ extern "C" {
 int atoi(const char *str);
 double atof(const char *str);
 __int64 _atoi64(const char *str);
+void *malloc(__SIZE_TYPE__ size);
+void free(void *ptr);
 
 #ifdef __cplusplus
 }

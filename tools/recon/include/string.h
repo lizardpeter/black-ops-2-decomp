@@ -17,6 +17,7 @@ int memcmp(const void *a, const void *b, size_t size);
 size_t strlen(const char *str);
 int strcmp(const char *a, const char *b);
 char *strchr(const char *str, int c);
+const char *strstr(const char *haystack, const char *needle);
 
 #ifdef __cplusplus
 }

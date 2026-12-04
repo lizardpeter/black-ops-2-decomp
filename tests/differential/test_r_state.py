@@ -5,6 +5,7 @@ import random
 import struct
 
 from com import ComModel
+import symbols  # noqa: E402
 
 SERVER = ["CoDMPServer_PC"]
 S_SAMPLER_STATES = 0x08503D18
@@ -28,7 +29,7 @@ CASES = [
 
 
 # ---- Store native Vulkan boundary functions (r_buffer_store.cpp, r_pipeline_state_store.cpp) ------------------------
-from harness import OBJECTS  # noqa: E402
+from harness import OBJECTS, X  # noqa: E402
 
 STORE = ["t6mp_msstore"]
 DX_VA = 0x1427F1D80
@@ -73,6 +74,7 @@ PIPE_SIGS = {
     ("ID3D11DeviceContext", 18 * 8): "iippp",
     ("ID3D11DeviceContext", 19 * 8): "pii",
     ("ID3D11DeviceContext", 44 * 8): "ip",
+    ("ID3D11DeviceContext", 45 * 8): "ip",
     ("ID3D11DeviceContext", 47 * 8): "pp",
     ("ID3D11DeviceContext", 57 * 8): "pipii",
     ("ID3D11View", 7 * 8): "p",
@@ -88,6 +90,7 @@ PIPE_DUMPS = {
     ("ID3D11Device", 21 * 8): {0: 0x34},
     ("ID3D11Device", 22 * 8): {0: 0x28},
     ("ID3D11DeviceContext", 44 * 8): {1: 24},
+    ("ID3D11DeviceContext", 45 * 8): {1: 16},
 }
 
 
@@ -98,8 +101,11 @@ def write_dvar(w, slot_va, obj_va, enabled, dtype=1, val=0):
     w.write(obj_va + 0x18, struct.pack("<i", dtype))
     if dtype == 2:
         w.write(obj_va + 0x20, struct.pack("<f", float(val)) + bytes(12))
-    else:
+    elif int(val) < 0:
         w.write(obj_va + 0x20, struct.pack("<i", int(val)) + bytes(12))
+    else:
+        # The value is a 16-byte union: colours are 4 unsigned bytes and strings are 8-byte pointers.
+        w.write(obj_va + 0x20, struct.pack("<Q", int(val)) + bytes(8))
     w.write(slot_va, struct.pack("<Q", obj_va))
 
 
@@ -640,6 +646,8 @@ def smodel_nonopt_setup(count=2):
         w.write(CMD_CTX_OBJ, struct.pack("<QQ", SOURCE_STATE_OBJ, CMD_STATE_OBJ))
     return run
 
+
+
 CASES += [
     {"name": "Load_IndexBuffer", "ret": "void", "builds": STORE,
      "inputs": [{"args": [OUT_PTR_OBJ, PROG_BYTES, 16], "setup": static_buf_setup(en, b)}
@@ -931,6 +939,164 @@ def shader_args_setup(is_matrix, cached, mature):
     return run
 
 
+SORTED_MATERIALS_VA = 0x14282E600
+DEPTH_PREPASS_MAT_VA = 0x142838350
+MODEL_LIGHT_INV_H_VA = 0x14444EA30
+
+DRAWSURF_INFO_OBJ = BUF_BASE + 0xD400
+SH_QUANT_OBJ = BUF_BASE + 0xD500
+SH_OUT_OBJ = BUF_BASE + 0xD600
+BSP_STREAM_OBJ = BUF_BASE + 0xD700
+BSP_SURFACES_OBJ = BUF_BASE + 0xD800
+BSP_PRIM_POS_OBJ = BUF_BASE + 0xDC00
+VC_STATE3_OBJ = BUF_BASE + 0xDD00
+LMAP_TEX_OBJ = BUF_BASE + 0xDE00
+PREPASS_MAT_OBJ = BUF_BASE + 0xDF00
+
+
+def mat_time_setup(cur_time=0.0):
+    def run(w):
+        w.write(SOURCE_STATE_OBJ, b"\x00" * 0x1B70)
+        w.write(SOURCE_STATE_OBJ + 0x1B18, struct.pack("<f", 2.0))
+        w.write(SOURCE_STATE_OBJ + 0x1B48, struct.pack("<f", cur_time))
+    return run
+
+
+BACKEND_TECH_OBJ = OBJECTS - 0xCC000
+BACKEND_SCS_OBJ = OBJECTS - 0x4A0000
+
+def tech_mat_setup(disable_shadow=0, base_tech=4, scs_used=0x5, state_flags=1):
+    def run(w):
+        w.write(SOURCE_STATE_OBJ, b"\x00" * 0x1B70)
+        w.write(SOURCE_STATE_OBJ + 0x1720, struct.pack("<Q", BACKEND_TECH_OBJ if base_tech == 4 else BACKEND_SCS_OBJ))
+        w.write(CMD_STATE_OBJ, b"\x00" * 0x5420)
+        w.write(CMD_STATE_OBJ + 0x11A8, struct.pack("<Q", CONST3_BUF))
+        w.write(CMD_CTX_OBJ, struct.pack("<QQ", SOURCE_STATE_OBJ, CMD_STATE_OBJ))
+        w.write(DRAWSURF_INFO_OBJ, b"\x00" * 0x38)
+        w.write(DRAWSURF_INFO_OBJ + 0x0C, struct.pack("<B", base_tech))
+        w.write(DRAWSURF_INFO_OBJ + 0x30, struct.pack("<i", disable_shadow))
+        # primaryLightTechType[surfType=7][light=3] = 8
+        w.write(BACKEND_TECH_OBJ + 0xDCC00 + (7 << 8) + 3, struct.pack("<B", 8))
+        # ShaderConstantSet[1] at BACKEND_OBJ + 0x4A7DAC + 0x78
+        scs = BACKEND_SCS_OBJ + 0x4A7DAC + 0x78
+        for i in range(7):
+            w.write(scs + i * 16, struct.pack("<4f", 1.0 + i, 2.0, 3.0, 4.0))
+            w.write(scs + 0x70 + i, struct.pack("<B", 10 + i))
+        w.write(scs + 0x77, struct.pack("<B", scs_used))
+        # Material 2 & prepass material
+        w.write(SORTED_MATERIALS_VA + 2 * 8, struct.pack("<Q", MAT_OBJ))
+        w.write(DEPTH_PREPASS_MAT_VA, struct.pack("<Q", PREPASS_MAT_OBJ))
+        for m in (MAT_OBJ, PREPASS_MAT_OBJ):
+            w.write(m, b"\x00" * 0x90)
+            w.write(m + 0x57, struct.pack("<B", state_flags))
+            w.write(m + 0x60, struct.pack("<Q", TECH_SET_OBJ))
+        w.write(TECH_SET_OBJ, b"\x00" * 0x130)
+        for t in (1, 4, 7, 8, 18, 19):
+            w.write(TECH_SET_OBJ + 0x10 + t * 8, struct.pack("<Q", TECH_OBJ))
+    return run
+
+
+def lighting_consts_setup():
+    def run(w):
+        w.write(MODEL_LIGHT_INV_H_VA, struct.pack("<f", 0.00390625))
+        for addr in (0x1409B3A5C, 0x1409B32B4, 0x1409B3304, 0x1409B330C,
+                     0x1408E2820, 0x140979900, 0x1408E28D0, 0x1408E28B0,
+                     0x1409B4970, 0x1409B4D20, 0x1409B4FD0):
+            w.write(addr, bytes(w.m.orig_pe_bytes(addr, 16))) if hasattr(w.m, "orig_pe_bytes") else None
+        w.write(SH_QUANT_OBJ, struct.pack("<12H",
+            0x8000, 0x4000, 0xC000, 0x0000,
+            0x8000, 0x8000, 0x8000, 0x8000,
+            0x2000, 0x6000, 0xA000, 0xE000))
+    return run
+
+
+def smodel_lit_setup(use_probe=1, lmap_vc=False):
+    def run(w):
+        model = ComModel(PIPE_SIGS, dumps=PIPE_DUMPS)
+        model.install(w.m)
+        dev_ctx = model.new("ID3D11DeviceContext")
+        ib = model.new("ID3D11Resource")
+        vb0 = model.new("ID3D11Resource")
+        lmap_vb = model.new("ID3D11Resource")
+        _smodel_inst_setup(w)
+        w.write(MODEL_LIGHT_INV_H_VA, struct.pack("<f", 0.00390625))
+        for i in range(2):
+            base = SMODEL_INSTS_OBJ + i * 0xD0
+            w.write(base + 0x48, struct.pack("<HH", 5 + i, 0))
+            w.write(base + 0x4C, struct.pack("<12H", *([0x8000] * 12)))
+            w.write(base + 0x65, struct.pack("<BB", 128, 1))
+            for l in range(4):
+                w.write(base + 0x70 + l * 0x18 + 8, struct.pack("<Q", lmap_vb))
+        w.write(WORLD_DRAW_PTR_VA, struct.pack("<Q", WORLD_DRAW_OBJ))
+        w.write(WORLD_DRAW_OBJ + 0x08, struct.pack("<QQ", PROBES_ARR_OBJ, PROBE_TEX_ARR_OBJ))
+        w.write(WORLD_DRAW_OBJ + 0x30, struct.pack("<Q", LMAP_TEX_OBJ))
+        w.write(PROBES_ARR_OBJ + 0x58 + 0x0C, struct.pack("<12f", *([0.5] * 12)))
+        w.write(SOURCE_STATE_OBJ, b"\x00" * 0x1B70)
+        w.write(SOURCE_STATE_OBJ + 0x1720, struct.pack("<Q", BACKEND_TECH_OBJ))
+        w.write(SOURCE_STATE_OBJ + 0x1AC0, struct.pack("<3f", 1.0, 2.0, 3.0))
+        w.write(BACKEND_TECH_OBJ + 0xCC000, struct.pack("<4B", 1, 2, 0, 0))
+        w.write(BACKEND_OBJ + 0x4BE9D8, struct.pack("<Q", DYN_VB_STATE_OBJ))
+        w.write(DYN_VB_STATE_OBJ + 0x08, struct.pack("<Q", vb0))
+        w.write(CMD_STATE_OBJ, b"\x00" * 0x5420)
+        w.write(CMD_STATE_OBJ + 0xD0, struct.pack("<Q", dev_ctx))
+        w.write(CMD_STATE_OBJ + 0x11A8, struct.pack("<Q", CONST3_BUF))
+        w.write(CMD_STATE_OBJ + 0x11C0, struct.pack("<Q", MAT_OBJ))
+        w.write(CMD_STATE_OBJ + 0x11D8, struct.pack("<Q", TECH_OBJ + 16))
+        w.write(CMD_STATE_OBJ + 0x32C8, struct.pack("<Q", VC_STATE3_OBJ))
+        w.write(CMD_STATE_OBJ + 0x5410, struct.pack("<Q", BACKEND_OBJ))
+        w.write(MAT_OBJ, struct.pack("<Q", PROG_BYTES))
+        w.write(TECH_OBJ + 16, b"\x00" * 0x28)
+        w.write(TECH_OBJ + 16 + 0x08, struct.pack("<Q", VDECL_OBJ))
+        w.write(TECH_OBJ + 16 + 0x1B, struct.pack("<BBB", use_probe, 2 if lmap_vc else 1, 3))
+        w.write(VDECL_OBJ + 0x04, struct.pack("<BB", 0, 3))
+        w.write(XSURF_OBJ, b"\x00" * 0x50)
+        w.write(XSURF_OBJ + 0x04, struct.pack("<HHH", 16, 8, 4))
+        w.write(XSURF_OBJ + 0x10, struct.pack("<Q", BUF_BASE + 0xD200))
+        w.write(XSURF_OBJ + 0x30, struct.pack("<Q", BUF_BASE + 0xD300))
+        w.write(XSURF_OBJ + 0x38, struct.pack("<Q", vb0))
+        w.write(XSURF_OBJ + 0x48, struct.pack("<Q", ib))
+        w.write(SMODEL_INDICES_OBJ, struct.pack("<HH", 0, 1))
+        w.write(SMODEL_DRAWSURF_OBJ, b"\x00" * 0x48)
+        w.write(SMODEL_DRAWSURF_OBJ + 0x10, struct.pack("<I", 2))
+        w.write(SMODEL_DRAWSURF_OBJ + 0x18, struct.pack("<Q", SMODEL_INDICES_OBJ))
+        w.write(SMODEL_DRAWSURF_OBJ + 0x28, struct.pack("<I", use_probe))
+        w.write(SMODEL_DRAWSURF_OBJ + 0x2C, struct.pack("<4f", 1.0, 2.0, 3.0, 50.0))
+        w.write(SMODEL_DRAWSURF_OBJ + 0x3C, struct.pack("<I", 0))
+        w.write(SMODEL_DRAWSURF_OBJ + 0x40, struct.pack("<Q", XSURF_OBJ))
+        w.write(SMODEL_LIST_OBJ, struct.pack("<IIQHH", 2, 0, XSURF_OBJ, 0, 1))
+        w.write(SMODEL_LIST_OBJ + 0x14, struct.pack("<I", 0))
+        w.write(VIEW_INFO_OBJ + 0x19C, struct.pack("<i", 0))
+        w.write(DRAWSURF_INFO_OBJ, b"\x00" * 0x38)
+        w.write(DRAWSURF_INFO_OBJ + 0x10, struct.pack("<Q", VIEW_INFO_OBJ))
+        w.write(DRAWSURF_INFO_OBJ + 0x18, struct.pack("<4f", 1.0, 2.0, 3.0, 50.0))
+        w.write(CMD_CTX_OBJ, struct.pack("<QQ", SOURCE_STATE_OBJ, CMD_STATE_OBJ))
+    return run
+
+
+def bsp_draw_surfs_setup(flags=3):
+    def run(w):
+        smodel_lit_setup(1, False)(w)
+        w.write(CMD_STATE_OBJ + 0x11D0, struct.pack("<Q", TECH_OBJ))
+        w.write(TECH_OBJ + 0x08, struct.pack("<I", 8))
+        w.write(MAT_OBJ + 0x60, struct.pack("<Q", TECH_SET_OBJ))
+        w.write(TECH_SET_OBJ + 0x08, struct.pack("<B", 2))
+        # two BSP surfaces at BSP_SURFACES_OBJ (0x60 bytes each)
+        for i in range(2):
+            s = BSP_SURFACES_OBJ + i * 0x60
+            w.write(s, b"\x00" * 0x60)
+            w.write(s + 0x0C, struct.pack("<i", 0))
+            w.write(s + 0x1C, struct.pack("<i", 0))
+            w.write(s + 0x28, struct.pack("<HHi", 12, 4, i * 12))
+            w.write(s + 0x38, struct.pack("<BB", 1, 1))
+        # primDrawSurfPos stream: count=2, padding=0, list=[0, 1], next count=0
+        w.write(BSP_PRIM_POS_OBJ, struct.pack("<IIHHII", 2, 0, 0, 1, 0, 0))
+        w.write(BSP_STREAM_OBJ, b"\x00" * 0x48)
+        w.write(BSP_STREAM_OBJ + 0x00, struct.pack("<Q", BSP_PRIM_POS_OBJ))
+        w.write(BSP_STREAM_OBJ + 0x28, struct.pack("<I", flags))
+        w.write(BSP_STREAM_OBJ + 0x40, struct.pack("<Q", BSP_SURFACES_OBJ))
+    return run
+
+
 CASES += [
     {"name": "R_InitCmdBufSourceState", "ret": "void", "builds": STORE,
      "inputs": [{"args": [SOURCE_STATE_OBJ, CMD_INPUT_VA if g else INPUT_ARG_OBJ, cv],
@@ -1024,4 +1190,3004 @@ CASES += [
                "R_SetIndexDataIndexCount": lambda mu: 4, "Store_SetVertexData": lambda mu: 8,
                "Store_SetStreamSource": lambda mu: None, "R_DrawIndexedPrimitive": lambda mu: None},
      "inputs": [{"args": [SMODEL_LIST_OBJ, CMD_CTX_OBJ], "setup": smodel_nonopt_setup(c)} for c in (0, 2)]},
+    {"name": "R_UpdateMaterialTime", "ret": "int", "builds": STORE, "imports": MATH_IMPORTS,
+     "inputs": [{"args": [SOURCE_STATE_OBJ, 0x3F000000, 0x3E800000], "setup": mat_time_setup(ct)}
+                for ct in (0.0, 0.5)]},
+    {"name": "R_GetTechType", "ret": "uchar", "builds": STORE,
+     "inputs": [{"args": [CMD_CTX_OBJ, DRAWSURF_INFO_OBJ, bt, 31577984687407104], "setup": tech_mat_setup(ds, bt)}
+                for bt in (1, 4) for ds in (0, 1)]},
+    {"name": "R_SetMaterial", "ret": "int", "builds": STORE,
+     "fakes": {"R_SetShadowableLight": lambda mu: None},
+     "inputs": [{"args": [CMD_CTX_OBJ, DRAWSURF_INFO_OBJ, 31577984687407104], "setup": tech_mat_setup(0, bt)}
+                for bt in (1, 4)]},
+    {"name": "R_SetStaticModelLightingConsts", "ret": "void", "builds": STORE,
+     "inputs": [{"args": [5, 128, SH_QUANT_OBJ, SH_OUT_OBJ, SH_OUT_OBJ + 16, SH_OUT_OBJ + 32, SH_OUT_OBJ + 48],
+                 "setup": lighting_consts_setup()}]},
+    {"name": "R_DrawStaticModelLitNoPrepass", "ret": "void", "builds": STORE,
+     "fakes": {"R_DrawIndexedPrimitive": lambda mu: None},
+     "inputs": [{"args": [SMODEL_DRAWSURF_OBJ, CMD_CTX_OBJ], "setup": smodel_lit_setup(up, False)}
+                for up in (0, 1)]},
+    {"name": "R_DrawStaticModelLitLightmapVCNoPrepass", "ret": "void", "builds": STORE,
+     "fakes": {"R_DrawIndexedPrimitive": lambda mu: None},
+     "inputs": [{"args": [SMODEL_DRAWSURF_OBJ, CMD_CTX_OBJ], "setup": smodel_lit_setup(up, True)}
+                for up in (0, 1)]},
+    {"name": "R_DrawStaticModelsLit", "ret": "void", "builds": STORE,
+     "fakes": {"R_UpdateVertexDecl": lambda mu: None, "Store_SetStreamSource": lambda mu: None,
+               "R_DrawStaticModelLitLightmapVCNoPrepass": lambda mu: None,
+               "R_DrawStaticModelLitNoPrepass": lambda mu: None, "R_DrawStaticModelSurf": lambda mu: None},
+     "inputs": [{"args": [SMODEL_LIST_OBJ, CMD_CTX_OBJ, DRAWSURF_INFO_OBJ], "setup": smodel_lit_setup(1, lvc)}
+                for lvc in (False, True)]},
+    {"name": "R_DrawStaticModels", "ret": "void", "builds": STORE,
+     "fakes": {"R_UpdateVertexDecl": lambda mu: None, "Store_SetStreamSource": lambda mu: None,
+               "R_DrawStaticModelSurf": lambda mu: None},
+     "inputs": [{"args": [SMODEL_LIST_OBJ, CMD_CTX_OBJ, DRAWSURF_INFO_OBJ], "setup": smodel_lit_setup(1, False)}]},
+    {"name": "R_DrawStaticModelsSkinnedDrawSurfLighting", "ret": "void", "builds": STORE,
+     "fakes": {"R_UpdateVertexDecl": lambda mu: None, "R_SetIndexDataIndexCount": lambda mu: 0,
+               "Store_SetVertexData": lambda mu: 0, "Store_SetStreamSource": lambda mu: None,
+               "R_SetReflectionProbe": lambda mu: None, "R_DrawIndexedPrimitive": lambda mu: None},
+     "inputs": [{"args": [SMODEL_DRAWSURF_OBJ, CMD_CTX_OBJ], "setup": smodel_lit_setup(1, False)}]},
+    {"name": "R_DrawStaticModelsSkinnedDrawSurf", "ret": "void", "builds": STORE,
+     "fakes": {"R_SetupPassPerObjectArgs": lambda mu: None,
+               "R_DrawStaticModelsSkinnedDrawSurfLighting": lambda mu: None},
+     "inputs": [{"args": [SMODEL_LIST_OBJ, CMD_CTX_OBJ, DRAWSURF_INFO_OBJ], "setup": smodel_lit_setup(1, False)}]},
+    {"name": "R_DrawBspDrawSurfsLit", "ret": "void", "builds": STORE,
+     "fakes": {"R_UpdateVertexDecl": lambda mu: None, "R_SetStreamsForBspSurface": lambda mu: None,
+               "R_DrawIndexedPrimitive": lambda mu: None},
+     "inputs": [{"args": [BSP_STREAM_OBJ, CMD_STATE_OBJ], "setup": bsp_draw_surfs_setup(fl)} for fl in (0, 3)]},
+    {"name": "R_DrawBspDrawSurfs", "ret": "void", "builds": STORE,
+     "fakes": {"R_UpdateVertexDecl": lambda mu: None, "R_SetStreamsForBspSurface": lambda mu: None,
+               "R_DrawIndexedPrimitive": lambda mu: None},
+     "inputs": [{"args": [BSP_STREAM_OBJ, CMD_STATE_OBJ], "setup": bsp_draw_surfs_setup(0)}]},
 ]
+# ---- Store gfx_d3d: Batch 4 (XModel rigid surfaces, model lighting, placement, shadowable light, Tess lists) ----
+QUAT_OBJ = BUF_BASE + 0xE000
+AXIS_OUT_OBJ = BUF_BASE + 0xE020
+PLACEMENT_OBJ = BUF_BASE + 0xE060
+SH_IN_OBJ = BUF_BASE + 0xE0A0
+SH_VIS_ARR_OBJ = BUF_BASE + 0xE100
+DRAWSURF_LIST_OBJ = BUF_BASE + 0xE300
+LIST_ARGS_OBJ = BUF_BASE + 0xE380
+G_KEEP_XYZ_VA = 0x143012E80
+BACKEND_BSS_OBJ = 0x143500000
+
+
+def quat_placement_setup(same_placement=False):
+    def run(w):
+        q = (0.25, -0.5, 0.75, 0.35355338)
+        w.write(QUAT_OBJ, struct.pack("<4f", *q))
+        w.write(AXIS_OUT_OBJ, b"\x00" * 36)
+        w.write(PLACEMENT_OBJ, struct.pack("<4f3ff", *q, 10.0, 20.0, 30.0, 2.5))
+        w.write(SOURCE_STATE_OBJ, b"\x00" * 0x1B70)
+        w.write(SOURCE_STATE_OBJ + 0x1AC0, struct.pack("<4f", 1.0, 2.0, 3.0, 1.0))
+        w.write(SOURCE_STATE_OBJ + 0x1AD8, struct.pack("<Q", PLACEMENT_OBJ if same_placement else 0))
+        w.write(CMD_CTX_OBJ, struct.pack("<QQ", SOURCE_STATE_OBJ, CMD_STATE_OBJ))
+    return run
+
+
+def shadowable_light_setup(light_type=1, has_shadow_map=1, same_lookup=False):
+    def run(w):
+        w.write(SOURCE_STATE_OBJ, b"\x00" * 0x1B70)
+        w.write(SOURCE_STATE_OBJ + 0x1720, struct.pack("<Q", BACKEND_BSS_OBJ))
+        w.write(SOURCE_STATE_OBJ + 0x1AD0, struct.pack("<I", 1 if same_lookup else 0))
+        # shadowableLights[1] at BACKEND_BSS_OBJ + 0x4C0070 + 0x160
+        light_va = BACKEND_BSS_OBJ + 0x4C0070 + 0x160
+        w.write(light_va, b"\x00" * 0x160)
+        w.write(light_va + 0x00, struct.pack("<B", light_type))
+        w.write(light_va + 0x3C, struct.pack("<I", 1))
+        w.write(light_va + 0x150, struct.pack("<Q", 0x9900))
+        w.write(BACKEND_BSS_OBJ + 0x4A6C98 + 1, struct.pack("<B", has_shadow_map))
+        # sunShadow.lookupMatrix at BACKEND_BSS_OBJ + 0x4D6090
+        w.write(BACKEND_BSS_OBJ + 0x4D6090, struct.pack("<16f", *[float(i + 1) for i in range(16)]))
+        # spotShadows[1] at BACKEND_BSS_OBJ + 0x4D6510 + 0x1F0
+        spot_va = BACKEND_BSS_OBJ + 0x4D6510 + 0x1F0
+        w.write(spot_va + 0x150, struct.pack("<16f", *[float(i + 10) for i in range(16)]))
+        w.write(spot_va + 0x1A0, struct.pack("<f", 0.75))
+        w.write(spot_va + 0x1C8, struct.pack("<Q", 0x8800))
+        w.write(spot_va + 0x1D0, struct.pack("<4f", 0.1, 0.2, 0.3, 0.4))
+    return run
+
+
+def encode_sh_setup():
+    def run(w):
+        w.write(SH_IN_OBJ, struct.pack("<12f",
+            -20.0, -16.0, -8.0, 0.0,
+            4.0, 8.0, 16.0, 25.0,
+            -4.5, 0.25, 12.75, -0.125))
+        w.write(SH_QUANT_OBJ, b"\x00" * 0x18)
+    return run
+
+
+def model_lighting_source_setup():
+    def run(w):
+        w.write(MODEL_LIGHT_INV_H_VA + 0x00, struct.pack("<fI", 0.00390625, 2))
+        w.write(MODEL_LIGHT_INV_H_VA + 0x48, struct.pack("<Q", SH_VIS_ARR_OBJ))
+        for i in range(6):
+            entry = SH_VIS_ARR_OBJ + i * 0x34
+            w.write(entry, struct.pack("<13f", *[float(i + j * 0.25) for j in range(13)]))
+        w.write(SOURCE_STATE_OBJ, b"\x00" * 0x1B70)
+    return run
+
+
+def xmodel_surf_setup(ent_idx0=1, ent_idx1=1, same_key=True, base_tech=4):
+    def run(w):
+        smodel_lit_setup(1, False)(w)
+        model_lighting_source_setup()(w)
+        w.write(G_KEEP_XYZ_VA, struct.pack("<4I", 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0))
+        w.write(SOURCE_STATE_OBJ + 0x1720, struct.pack("<Q", BACKEND_BSS_OBJ))
+        w.write(SOURCE_STATE_OBJ + 0x1AC0, struct.pack("<4f", 1.0, 2.0, 3.0, 1.0))
+        w.write(SOURCE_STATE_OBJ + 0x1AE8, struct.pack("<I", 0))
+        w.write(SOURCE_STATE_OBJ + 0x1B18, struct.pack("<f", 2.0))
+        w.write(SOURCE_STATE_OBJ + 0x1B48, struct.pack("<ff", 0.5, 0.25))
+        # GfxEntity[1] and GfxEntity[2] at BACKEND_BSS_OBJ + 0x4A6DA8
+        ent1 = BACKEND_BSS_OBJ + 0x4A6DA8 + 1 * 0x10
+        ent2 = BACKEND_BSS_OBJ + 0x4A6DA8 + 2 * 0x10
+        w.write(ent1, struct.pack("<Iffi", 0, 0.5, 0.25, 3))
+        w.write(ent2, struct.pack("<Iffi", 0, 0.5, 0.25, 5))
+        # Two GfxModelRigidSurface entries at BACKEND_BSS_OBJ + 0x100 (offset/4 = 0x40) and + 0x200 (offset/4 = 0x80)
+        q = (0.25, -0.5, 0.75, 0.35355338)
+        for idx, (off, eidx) in enumerate(((0x100, ent_idx0), (0x200, ent_idx1))):
+            ms = BACKEND_BSS_OBJ + off
+            w.write(ms, b"\x00" * 0x80)
+            w.write(ms + 0x00, struct.pack("<iI", -17, 0))  # 1 piece (-16 - (-17) = 1)
+            w.write(ms + 0x08, struct.pack("<Q", XSURF_OBJ))
+            w.write(ms + 0x1A, struct.pack("<HHB", eidx, 5, 0))
+            w.write(ms + 0x28, struct.pack("<4f3ffHHHH", *q, 10.0 + idx, 20.0, 30.0, 2.0, 0, 16, 8, 0))
+        ds0 = (0x0100000000000000 | (1 << 25) | 0x40)
+        ds1 = (0x0100000000000000 if same_key else 0x0200000000000000) | (1 << 25) | 0x80
+        w.write(DRAWSURF_LIST_OBJ, struct.pack("<QQ", ds0, ds1))
+        w.write(DRAWSURF_INFO_OBJ, b"\x00" * 0x38)
+        w.write(DRAWSURF_INFO_OBJ + 0x00, struct.pack("<QI", DRAWSURF_LIST_OBJ, 2))
+        w.write(DRAWSURF_INFO_OBJ + 0x0C, struct.pack("<B", base_tech))
+        w.write(DRAWSURF_INFO_OBJ + 0x10, struct.pack("<Q", VIEW_INFO_OBJ))
+        w.write(DRAWSURF_INFO_OBJ + 0x2C, struct.pack("<i", 1 if base_tech == 4 else 0))
+        w.write(LIST_ARGS_OBJ, struct.pack("<QQIIQ", SOURCE_STATE_OBJ, CMD_STATE_OBJ, 0, 0, DRAWSURF_INFO_OBJ))
+    return run
+
+
+def tess_list_setup(base_tech=4, camera_view=1):
+    def run(w):
+        bsp_draw_surfs_setup(3)(w)
+        xmodel_surf_setup(1, 1, True, base_tech)(w)
+        w.write(SOURCE_STATE_OBJ + 0x1720, struct.pack("<Q", BACKEND_BSS_OBJ))
+        w.write(SOURCE_STATE_OBJ + 0x1AE8, struct.pack("<I", 0x40000000))
+        w.write(SOURCE_STATE_OBJ + 0x1B0C, struct.pack("<i", camera_view))
+        w.write(DRAWSURF_INFO_OBJ + 0x0C, struct.pack("<B", base_tech))
+        w.write(DRAWSURF_INFO_OBJ + 0x2C, struct.pack("<i", camera_view))
+        # primDrawSurfsBuf at BACKEND_BSS_OBJ + 0x4C000; drawSurf low16 = 0x40 -> offset 0x40 * 8 = 0x200
+        prim_va = BACKEND_BSS_OBJ + 0x4C000 + 0x40 * 8
+        w.write(prim_va, struct.pack("<IIQHHII", 2, 0, XSURF_OBJ, 0, 1, 0, 0))
+        w.write(WORLD_PTR_VA, struct.pack("<Q", WORLD_OBJ))
+        w.write(WORLD_OBJ + 0x4D8, struct.pack("<QQ", BSP_SURFACES_OBJ, SMODEL_INSTS_OBJ))
+        w.write(WORLD_DRAW_OBJ + 0x78, struct.pack("<Q", 0xB002))
+        w.write(CMD_STATE_OBJ + 0x11C0, struct.pack("<Q", MAT_OBJ))
+        w.write(CMD_STATE_OBJ + 0x11D0, struct.pack("<Q", TECH_OBJ))
+    return run
+
+
+CASES += [
+    {"name": "UnitQuatToAxis", "ret": "void", "builds": STORE,
+     "inputs": [{"args": [QUAT_OBJ, AXIS_OUT_OBJ], "setup": quat_placement_setup()}]},
+    {"name": "R_SetObjectPlacement", "ret": "void", "builds": STORE,
+     "inputs": [{"args": [SOURCE_STATE_OBJ, PLACEMENT_OBJ], "setup": quat_placement_setup(sp)}
+                for sp in (False, True)]},
+    {"name": "R_SetBModelPlacement", "ret": "void", "builds": STORE,
+     "inputs": [{"args": [CMD_CTX_OBJ, 0, PLACEMENT_OBJ], "setup": quat_placement_setup()}]},
+    {"name": "R_SetShadowableLight", "ret": "void", "builds": STORE,
+     "fakes": {"R_SetLightProperties": lambda mu: None},
+     "inputs": [{"args": [SOURCE_STATE_OBJ, 1], "setup": shadowable_light_setup(lt, hsm, sl)}
+                for lt in (1, 2) for hsm in (0, 1) for sl in (False, True)]},
+    {"name": "R_EncodeLightingSH", "ret": "void", "builds": STORE,
+     "inputs": [{"args": [SH_IN_OBJ, SH_QUANT_OBJ], "setup": encode_sh_setup()}]},
+    {"name": "R_SetModelLightingForSource", "ret": "void", "builds": STORE,
+     "inputs": [{"args": [5, SOURCE_STATE_OBJ], "setup": model_lighting_source_setup()}]},
+    {"name": "R_DrawXModelSurfLitInternal", "ret": "uint", "builds": STORE,
+     "fakes": {"R_SetReflectionProbe": lambda mu: None, "R_UpdateVertexDecl": lambda mu: None,
+               "Store_SetStreamSource": lambda mu: None, "R_DrawIndexedPrimitive": lambda mu: None},
+     "inputs": [{"args": [DRAWSURF_LIST_OBJ, 2, CMD_CTX_OBJ, DRAWSURF_INFO_OBJ],
+                 "setup": xmodel_surf_setup(1, e1, sk, 4)}
+                for e1 in (1, 2, 0) for sk in (True, False)]},
+    {"name": "R_DrawXModelSurfCameraInternal", "ret": "uint", "builds": STORE,
+     "fakes": {"R_DrawTriangles": lambda mu: None},
+     "inputs": [{"args": [DRAWSURF_LIST_OBJ, 2, CMD_CTX_OBJ, DRAWSURF_INFO_OBJ],
+                 "setup": xmodel_surf_setup(1, e1, True, bt)}
+                for e1 in (1, 2, 0) for bt in (1, 2)]},
+    {"name": "R_DrawXModelSurfInternal", "ret": "uint", "builds": STORE,
+     "fakes": {"R_DrawTriangles": lambda mu: None},
+     "inputs": [{"args": [DRAWSURF_LIST_OBJ, 2, CMD_CTX_OBJ, DRAWSURF_INFO_OBJ],
+                 "setup": xmodel_surf_setup(1, 1, sk, bt)}
+                for sk in (True, False) for bt in (1, 2)]},
+    {"name": "R_TessStaticModelRigidList", "ret": "uint", "builds": STORE, "imports": MATH_IMPORTS,
+     "fakes": {"R_SetPassPixelShaderStableArguments": lambda mu: None, "R_ChangeDepthRange": lambda mu: None,
+               "R_SetupPassPerObjectArgs": lambda mu: None, "R_HW_ForceSamplerState": lambda mu: None,
+               "R_DrawStaticModelsLit": lambda mu: None, "R_DrawStaticModels": lambda mu: None},
+     "inputs": [{"args": [LIST_ARGS_OBJ], "setup": tess_list_setup(bt, 1)} for bt in (1, 4)]},
+    {"name": "R_TessStaticModelSkinnedDrawSurfList", "ret": "uint", "builds": STORE,
+     "fakes": {"R_SetPassPixelShaderStableArguments": lambda mu: None, "R_ChangeDepthRange": lambda mu: None,
+               "R_DrawStaticModelsSkinnedDrawSurf": lambda mu: None, "R_DrawStaticModelDrawSurfNonOptimized": lambda mu: None},
+     "inputs": [{"args": [LIST_ARGS_OBJ], "setup": tess_list_setup(bt, 1)} for bt in (1, 4)]},
+    {"name": "R_TessTrianglesList", "ret": "uint", "builds": STORE,
+     "fakes": {"R_SetPassPixelShaderStableArguments": lambda mu: None, "R_SetObjectPlacement": lambda mu: None,
+               "R_ChangeDepthRange": lambda mu: None, "R_SetupPassPerObjectArgs": lambda mu: None,
+               "R_HW_ForceSamplerState": lambda mu: None, "R_DrawBspDrawSurfsLit": lambda mu: None,
+               "R_DrawBspDrawSurfs": lambda mu: None},
+     "inputs": [{"args": [LIST_ARGS_OBJ], "setup": tess_list_setup(bt, 1)} for bt in (1, 4)]},
+    {"name": "R_TessXModelRigidDrawSurfList", "ret": "uint", "builds": STORE,
+     "fakes": {"R_TextureOverride": lambda mu: None, "R_UpdateMaterialTime": lambda mu: 0,
+               "R_SetPassPixelShaderStableArguments": lambda mu: None,
+               "R_SetupPassPerObjectArgs": lambda mu: None, "R_HW_ForceSamplerState": lambda mu: None,
+               "R_DrawXModelSurfLitInternal": lambda mu: 2, "R_DrawXModelSurfCameraInternal": lambda mu: 2,
+               "R_DrawXModelSurfInternal": lambda mu: 2},
+     "inputs": [{"args": [LIST_ARGS_OBJ], "setup": tess_list_setup(bt, cv)}
+                for bt in (1, 4) for cv in (0, 1)]},
+]
+
+# ---- Store gfx_d3d: Batch 5 (Skinned XModels, Code/Rope/Glass/Mark/ParticleCloud Meshes, BModel, ResetModelLighting) ----
+SCS_DEST_OBJ = BUF_BASE + 0xE400
+SCS_SRC_OBJ = BUF_BASE + 0xE480
+CLOUD_OBJ = BUF_BASE + 0xE500
+SKINNED_VB_STATE_OBJ = BUF_BASE + 0xE580
+CODE_MESH_DATA_OBJ = BUF_BASE + 0xE600
+FREE_BITS_OBJ = BUF_BASE + 0xE680
+ORIGINS_OBJ = BUF_BASE + 0xE780
+SMODEL_LIGHT_GLOB_VA = 0x14444ED00
+PARTICLE_VB_VA = 0x142C3E798
+PARTICLE_IB_VA = 0x142C3E7A0
+
+
+def scs_save_setup(used_mask=0x15):
+    def run(w):
+        w.write(SCS_DEST_OBJ, b"\xff" * 0x78)
+        w.write(SCS_SRC_OBJ, b"\x00" * 0x78)
+        w.write(SCS_SRC_OBJ + 0x70, struct.pack("<7BB", 10, 20, 30, 40, 50, 60, 70, used_mask))
+        w.write(SOURCE_STATE_OBJ, b"\x00" * 0x1B70)
+        for i, cidx in enumerate((10, 20, 30, 40, 50, 60, 70)):
+            w.write(SOURCE_STATE_OBJ + 0x800 + cidx * 16,
+                    struct.pack("<4f", float(i + 1), float(i + 2), float(i + 3), float(i + 4)))
+    return run
+
+
+def reset_model_lighting_setup(assigned_count=2):
+    def run(w):
+        w.write(MODEL_LIGHT_INV_H_VA + 0x30, struct.pack("<I", 4))
+        w.write(MODEL_LIGHT_INV_H_VA + 0x40, struct.pack("<Q", ORIGINS_OBJ))
+        for i in range(4):
+            w.write(MODEL_LIGHT_INV_H_VA + 0x58 + i * 8, struct.pack("<Q", FREE_BITS_OBJ + i * 16))
+            w.write(FREE_BITS_OBJ + i * 16, b"\x00" * 16)
+        w.write(MODEL_LIGHT_INV_H_VA + 0x90, struct.pack("<I", 16))
+        w.write(ORIGINS_OBJ, b"\x00" * 64)
+        w.write(WORLD_PTR_VA, struct.pack("<Q", WORLD_OBJ))
+        w.write(WORLD_OBJ + 0x4E0, struct.pack("<Q", SMODEL_INSTS_OBJ))
+        for idx in (0, 1):
+            w.write(SMODEL_INSTS_OBJ + idx * 0xD0 + 0x48, struct.pack("<H", 7 + idx))
+        w.write(SMODEL_LIGHT_GLOB_VA + 0x4400, struct.pack("<HH", 0, 1))
+        w.write(SMODEL_LIGHT_GLOB_VA + 0xF804, struct.pack("<I", assigned_count))
+    return run
+
+
+def particle_cloud_const_setup(uses_vel=False, diff_radius=True):
+    def run(w):
+        w.write(SOURCE_STATE_OBJ, b"\x00" * 0x1B70)
+        # viewParms.viewMatrix at +0x1730
+        w.write(SOURCE_STATE_OBJ + 0x1730, struct.pack("<16f",
+            1.0, 0.0, 0.0, 0.0,
+            0.0, 1.0, 0.0, 0.0,
+            0.0, 0.0, 1.0, 0.0,
+            0.0, 0.0, 0.0, 1.0))
+        q = (0.0, 0.0, 0.0, 1.0)
+        r0 = 12.0
+        r1 = 24.0 if diff_radius else 12.0
+        w.write(CLOUD_OBJ, struct.pack("<4f3ff3f4B2fHHBBBB",
+            *q, 1.0, 2.0, 3.0, 1.0,
+            3.0, 4.0, 0.0,
+            64, 128, 192, 255,
+            r0, r1,
+            16, 8, 1, 0, 0, 0))
+    return run
+
+
+def skinned_uncached_setup(has_ib=True, overflow=False):
+    def run(w):
+        smodel_lit_setup(1, False)(w)
+        w.write(CMD_STATE_OBJ + 0x5410, struct.pack("<Q", BACKEND_BSS_OBJ))
+        w.write(BACKEND_BSS_OBJ + 0x4BE9D8, struct.pack("<Q", SKINNED_VB_STATE_OBJ))
+        used = 0x10000 if overflow else 0x100
+        w.write(SKINNED_VB_STATE_OBJ, struct.pack("<iiQQ", used, 0x2000, 0xB100, 0))
+        w.write(XSURF_OBJ + 0x04, struct.pack("<HHH", 8, 4, 0))
+        w.write(XSURF_OBJ + 0x10, struct.pack("<Q", 0x9100))
+        w.write(XSURF_OBJ + 0x30, struct.pack("<Q", 0x9200))
+        w.write(XSURF_OBJ + 0x48, struct.pack("<Q", 0xB200 if has_ib else 0))
+    return run
+
+
+def skinned_modelsurf_setup(cached_offset=64):
+    def run(w):
+        skinned_uncached_setup(True, False)(w)
+        w.write(SOURCE_STATE_OBJ + 0x1720, struct.pack("<Q", BACKEND_BSS_OBJ))
+        w.write(BACKEND_BSS_OBJ + 0x4BE9C0, struct.pack("<Q", SKINNED_VB_STATE_OBJ))
+        ms = BACKEND_BSS_OBJ + 0x100
+        w.write(ms, b"\x00" * 0x28)
+        w.write(ms + 0x00, struct.pack("<iI", cached_offset, 0))
+        w.write(ms + 0x08, struct.pack("<Q", XSURF_OBJ))
+        w.write(ms + 0x1A, struct.pack("<HHB", 1, 5, 0))
+        w.write(ms + 0x20, struct.pack("<Q", 0x9300))
+    return run
+
+
+def tess_skinned_setup(base_tech=4, camera_view=1, cached=True):
+    def run(w):
+        tess_list_setup(base_tech, camera_view)(w)
+        w.write(BACKEND_BSS_OBJ + 0x4BE9C0, struct.pack("<Q", SKINNED_VB_STATE_OBJ))
+        w.write(BACKEND_BSS_OBJ + 0x4BE9D8, struct.pack("<Q", SKINNED_VB_STATE_OBJ))
+        w.write(SKINNED_VB_STATE_OBJ, struct.pack("<iiQQ", 0x100, 0x2000, 0xB100, 0))
+        q = (0.25, -0.5, 0.75, 0.35355338)
+        for idx, off in enumerate((0x100, 0x200)):
+            ms = BACKEND_BSS_OBJ + off
+            w.write(ms, b"\x00" * 0x80)
+            w.write(ms + 0x00, struct.pack("<iI", 64 if cached else -17, 0))
+            w.write(ms + 0x08, struct.pack("<Q", XSURF_OBJ))
+            w.write(ms + 0x1A, struct.pack("<HHB", 1, 5, 0))
+            w.write(ms + 0x20, struct.pack("<Q", 0x9300))
+            w.write(ms + 0x28, struct.pack("<4f3ffHHHH", *q, 10.0 + idx, 20.0, 30.0, 2.0, 0, 16, 8, 0))
+    return run
+
+
+def tess_mesh_setup(base_tech=4, viewmodel_flag=False, mark_type=0x40):
+    def run(w):
+        tess_list_setup(base_tech, 1)(w)
+        # codeMeshPtr at BACKEND_BSS_OBJ + 0x122C00 -> CODE_MESH_DATA_OBJ
+        w.write(BACKEND_BSS_OBJ + 0x122C00, struct.pack("<Q", CODE_MESH_DATA_OBJ))
+        w.write(CODE_MESH_DATA_OBJ, b"\x00" * 0x40)
+        w.write(CODE_MESH_DATA_OBJ + 0x10, struct.pack("<QQ", 0xB300, 0x9400))
+        w.write(CODE_MESH_DATA_OBJ + 0x28, struct.pack("<Q", 0xB400))
+        w.write(CODE_MESH_DATA_OBJ + 0x38, struct.pack("<I", 32))
+        # markMesh at BACKEND_BSS_OBJ + 0x122C10
+        mark_mesh = BACKEND_BSS_OBJ + 0x122C10
+        w.write(mark_mesh, b"\x00" * 0x40)
+        w.write(mark_mesh + 0x10, struct.pack("<QQ", 0xB500, 0x9500))
+        w.write(mark_mesh + 0x28, struct.pack("<Q", 0xB600))
+        w.write(mark_mesh + 0x38, struct.pack("<I", 44))
+        # codeMeshes[0] and [1] at BACKEND_BSS_OBJ + 0x40000
+        cm0 = BACKEND_BSS_OBJ + 0x40000
+        cm1 = BACKEND_BSS_OBJ + 0x40000 + 0x18
+        w.write(cm0, struct.pack("<IIQHHBBH", 2, 0, 0x9400, 0, 1, 0, 1, 5))
+        w.write(cm1, struct.pack("<IIQHHBBH", 4, 0, 0x940C, 0, 0, 0, 1, 5))
+        # codeMeshArgs[0] at BACKEND_BSS_OBJ + 0xDDC00 (first short = 5 for rope lightingHandle)
+        w.write(BACKEND_BSS_OBJ + 0xDDC00, struct.pack("<HHfff", 5, 0, 2.0, 3.0, 4.0))
+        # markMeshes[0] and [1] at BACKEND_BSS_OBJ + 0x4B59C0
+        mm0 = BACKEND_BSS_OBJ + 0x4B59C0
+        mm1 = BACKEND_BSS_OBJ + 0x4B59C0 + 0x18
+        model_idx = 5 if mark_type == 0xC0 else 0
+        w.write(mm0, struct.pack("<IIQHB5s", 2, 0, 0x9500, model_idx, mark_type, b"\x00" * 5))
+        w.write(mm1, struct.pack("<IIQHB5s", 4, 0, 0x950C, model_idx, mark_type, b"\x00" * 5))
+        # clouds[0] at BACKEND_BSS_OBJ + 0xDEC00
+        q = (0.0, 0.0, 0.0, 1.0)
+        w.write(BACKEND_BSS_OBJ + 0xDEC00, struct.pack("<4f3ff3f4B2fHHBBBB",
+            *q, 5.0, 6.0, 7.0, 1.0,
+            0.0, 0.0, 1.0,
+            255, 128, 64, 255,
+            10.0, 10.0,
+            12, 4, 1, 0, 0, 0))
+        w.write(PARTICLE_VB_VA, struct.pack("<Q", 0xB700))
+        w.write(PARTICLE_IB_VA, struct.pack("<Q", 0xB800))
+        vm_bit = 0x10000 if viewmodel_flag else 0
+        ds0 = 0x0100000000000000 | (1 << 25) | vm_bit | 0
+        ds1 = 0x0100000000000000 | (1 << 25) | vm_bit | 1
+        w.write(DRAWSURF_LIST_OBJ, struct.pack("<QQ", ds0, ds1))
+        w.write(DRAWSURF_INFO_OBJ + 0x00, struct.pack("<QI", DRAWSURF_LIST_OBJ, 2))
+    return run
+
+
+def tess_bmodel_setup(base_tech=4):
+    def run(w):
+        tess_list_setup(base_tech, 1)(w)
+        w.write(SCS_SRC_OBJ, b"\x00" * 0x78)
+        w.write(SCS_SRC_OBJ + 0x70, struct.pack("<7BB", 10, 0, 0, 0, 0, 0, 0, 1))
+        w.write(SCS_SRC_OBJ + 0x00, struct.pack("<4f", 1.5, 2.5, 3.5, 4.5))
+        # Two BModelSurface entries at BACKEND_BSS_OBJ + 0x100 (low16=0x40) and + 0x200 (low16=0x80)
+        w.write(BACKEND_BSS_OBJ + 0x100, struct.pack("<QQQ", PLACEMENT_OBJ, BSP_SURFACES_OBJ, SCS_SRC_OBJ))
+        w.write(BACKEND_BSS_OBJ + 0x200, struct.pack("<QQQ", PLACEMENT_OBJ, BSP_SURFACES_OBJ + 0x60, SCS_SRC_OBJ))
+        q = (0.25, -0.5, 0.75, 0.35355338)
+        w.write(PLACEMENT_OBJ, struct.pack("<4f3ff", *q, 10.0, 20.0, 30.0, 1.0))
+        ds0 = 0x0100000000000000 | (1 << 25) | (1 << 16) | 0x40
+        ds1 = 0x0100000000000000 | (1 << 25) | (1 << 16) | 0x80
+        w.write(DRAWSURF_LIST_OBJ, struct.pack("<QQ", ds0, ds1))
+    return run
+
+
+CASES += [
+    {"name": "RB_SaveCurrentShaderConstantSetValues", "ret": "void", "builds": STORE,
+     "inputs": [{"args": [SCS_DEST_OBJ, SOURCE_STATE_OBJ, SCS_SRC_OBJ], "setup": scs_save_setup(m)}
+                for m in (0, 0x15, 0x7F)]},
+    {"name": "R_ResetModelLighting", "ret": "void", "builds": STORE,
+     "inputs": [{"args": [], "setup": reset_model_lighting_setup(ac)} for ac in (0, 2)]},
+    {"name": "R_SetParticleCloudConstants", "ret": "void", "builds": STORE,
+     "inputs": [{"args": [SOURCE_STATE_OBJ, CLOUD_OBJ, uv], "setup": particle_cloud_const_setup(bool(uv), dr)}
+                for uv in (0, 1) for dr in (True, False)]},
+    {"name": "R_DrawXModelSkinnedUncached", "ret": "void", "builds": STORE,
+     "fakes": {"R_SetIndexDataIndexCount": lambda mu: 12, "Store_SetVertexData": lambda mu: 64,
+               "Store_SetStreamSource": lambda mu: None, "R_DrawIndexedPrimitive": lambda mu: None},
+     "inputs": [{"args": [CMD_CTX_OBJ, XSURF_OBJ, 0x9200, 0, 4, 8], "setup": skinned_uncached_setup(hib, ovf)}
+                for hib in (True, False) for ovf in (False, True)]},
+    {"name": "R_DrawXModelSkinnedModelSurf", "ret": "void", "builds": STORE,
+     "fakes": {"R_UpdateVertexDecl": lambda mu: None, "Store_SetStreamSource": lambda mu: None,
+               "R_DrawIndexedPrimitive": lambda mu: None, "R_DrawXModelSkinnedUncached": lambda mu: None},
+     "inputs": [{"args": [CMD_CTX_OBJ, BACKEND_BSS_OBJ + 0x100], "setup": skinned_modelsurf_setup(co)}
+                for co in (64, -1)]},
+    {"name": "R_TessXModelSkinnedDrawSurfList", "ret": "uint", "builds": STORE,
+     "fakes": {"R_SetObjectPlacement": lambda mu: None, "R_TextureOverride": lambda mu: None,
+               "R_UpdateMaterialTime": lambda mu: 0, "R_SetPassPixelShaderStableArguments": lambda mu: None,
+               "R_SetupPassPerObjectArgs": lambda mu: None, "R_SetReflectionProbe": lambda mu: None,
+               "R_DrawXModelSkinnedModelSurf": lambda mu: None},
+     "inputs": [{"args": [LIST_ARGS_OBJ], "setup": tess_skinned_setup(bt, cv, True)}
+                for bt in (1, 4) for cv in (0, 1)]},
+    {"name": "R_TessXModelRigidSkinnedDrawSurfList", "ret": "uint", "builds": STORE,
+     "fakes": {"R_SetPassPixelShaderStableArguments": lambda mu: None, "R_UpdateVertexDecl": lambda mu: None,
+               "R_UpdateMaterialTime": lambda mu: 0, "R_SetReflectionProbe": lambda mu: None,
+               "R_SetObjectPlacement": lambda mu: None,
+               "R_SetupPassPerObjectArgs": lambda mu: None, "R_DrawXModelSkinnedUncached": lambda mu: None},
+     "inputs": [{"args": [LIST_ARGS_OBJ], "setup": tess_skinned_setup(bt, cv, False)}
+                for bt in (1, 4) for cv in (0, 1)]},
+    {"name": "R_TessCodeMeshList", "ret": "uint", "builds": STORE,
+     "fakes": {"R_UpdateVertexDecl": lambda mu: None, "R_SetPassPixelShaderStableArguments": lambda mu: None,
+               "R_SetObjectPlacement": lambda mu: None, "Store_SetStreamSource": lambda mu: None,
+               "R_DrawIndexedPrimitive": lambda mu: None,
+               "R_SetupPassPerObjectArgs": lambda mu: None},
+     "inputs": [{"args": [LIST_ARGS_OBJ], "setup": tess_mesh_setup(1, vm)} for vm in (False, True)]},
+    {"name": "R_TessRopeMeshList", "ret": "uint", "builds": STORE,
+     "fakes": {"R_UpdateVertexDecl": lambda mu: None, "R_SetPassPixelShaderStableArguments": lambda mu: None,
+               "R_SetObjectPlacement": lambda mu: None, "R_ChangeDepthRange": lambda mu: None,
+               "Store_SetStreamSource": lambda mu: None, "R_DrawIndexedPrimitive": lambda mu: None,
+               "R_SetReflectionProbe": lambda mu: None, "R_SetupPassPerObjectArgs": lambda mu: None},
+     "inputs": [{"args": [LIST_ARGS_OBJ], "setup": tess_mesh_setup(bt, False)} for bt in (1, 4)]},
+    {"name": "R_TessGlassMeshList", "ret": "uint", "builds": STORE,
+     "fakes": {"R_UpdateVertexDecl": lambda mu: None, "R_SetPassPixelShaderStableArguments": lambda mu: None,
+               "R_SetObjectPlacement": lambda mu: None, "R_ChangeDepthRange": lambda mu: None,
+               "Store_SetStreamSource": lambda mu: None, "R_DrawIndexedPrimitive": lambda mu: None,
+               "R_SetReflectionProbe": lambda mu: None, "R_SetupPassPerObjectArgs": lambda mu: None},
+     "inputs": [{"args": [LIST_ARGS_OBJ], "setup": tess_mesh_setup(4, False)}]},
+    {"name": "R_TessParticleCloudList", "ret": "uint", "builds": STORE,
+     "fakes": {"R_SetParticleCloudConstants": lambda mu: None, "R_SetPassPixelShaderStableArguments": lambda mu: None,
+               "R_UpdateVertexDecl": lambda mu: None, "R_ChangeDepthRange": lambda mu: None,
+               "Store_SetStreamSource": lambda mu: None, "R_SetObjectPlacement": lambda mu: None,
+               "R_SetupPassPerObjectArgs": lambda mu: None, "R_DrawIndexedPrimitive": lambda mu: None},
+     "inputs": [{"args": [LIST_ARGS_OBJ], "setup": tess_mesh_setup(1, False)}]},
+    {"name": "R_TessMarkMeshList", "ret": "uint", "builds": STORE,
+     "fakes": {"R_SetPassPixelShaderStableArguments": lambda mu: None, "R_SetObjectPlacement": lambda mu: None,
+               "R_UpdateVertexDecl": lambda mu: None, "R_ChangeDepthRange": lambda mu: None,
+               "Store_SetStreamSource": lambda mu: None, "R_SetupPassPerObjectArgs": lambda mu: None,
+               "R_DrawIndexedPrimitive": lambda mu: None, "R_HW_ForceSamplerState": lambda mu: None,
+               "R_SetReflectionProbe": lambda mu: None},
+     "inputs": [{"args": [LIST_ARGS_OBJ], "setup": tess_mesh_setup(bt, False, mt)}
+                for bt in (1, 4) for mt in (0x00, 0x40, 0xC0)]},
+    {"name": "R_TessBModel", "ret": "uint", "builds": STORE,
+     "fakes": {"R_SetPassPixelShaderStableArguments": lambda mu: None, "R_ChangeDepthRange": lambda mu: None,
+               "R_SetupPassPerObjectArgs": lambda mu: None, "R_HW_ForceSamplerState": lambda mu: None,
+               "R_SetReflectionProbe": lambda mu: None, "R_DrawIndexedPrimitive": lambda mu: None,
+               "R_SetBModelPlacement": lambda mu: None, "R_UpdateVertexDecl": lambda mu: None,
+               "R_SetStreamsForBspSurface": lambda mu: None},
+     "inputs": [{"args": [LIST_ARGS_OBJ], "setup": tess_bmodel_setup(bt)} for bt in (1, 4)]},
+]
+
+# ---- Store gfx_d3d: Batch 6 (shader constant set mapping, UI3D/QRCode constants, tess surface, 2D/3D render cmds, R_DrawSurfs*) ----
+SCRIPTABLE_ARR_VA = 0x140A58AB0
+SCRIPTABLE_BUILT_VA = 0x1427E729D
+DISSOLVE_DVAR_VA = 0x1427E70C0
+GLOBAL_SOURCE_VA = 0x142C46840
+GLOBAL_STATE_VA = 0x142C41420
+TESS_VA = 0x14283E660
+R_GLOB_VA = 0x1427E7330
+
+CONST_NAME_OBJ = BUF_BASE + 0xEC00
+UI3D_BACKEND_OBJ = BUF_BASE + 0xEC40
+QRCODE_BACKEND_OBJ = BUF_BASE + 0xED80
+EXEC_STATE_OBJ = BUF_BASE + 0xEE80
+CMD_BUF_DATA_OBJ = BUF_BASE + 0xEEA0
+DISSOLVE_DVAR_OBJ = BUF_BASE + 0xEF60
+CB0_BUF_OBJ = BUF_BASE + 0xD000
+CB3_BUF_OBJ = BUF_BASE + 0xDA00
+
+
+def scriptable_const_setup(built=False, pre_mapped=False, name_str="scriptVector0"):
+    def run(w):
+        w.write(SCRIPTABLE_BUILT_VA, struct.pack("<B", 1 if built else 0))
+        if built:
+            # populate first 3 entries of g_scriptableConstantArray
+            w.write(SCRIPTABLE_ARR_VA + 0 * 0x18, struct.pack("<B7sQII", 106, b"\x00" * 7, CONST_NAME_OBJ + 0x20, 0x3D1F08B7, 0))
+            w.write(SCRIPTABLE_ARR_VA + 2 * 0x18, struct.pack("<B7sQII", 169, b"\x00" * 7, CONST_NAME_OBJ, 0x99F31AF9, 0))
+        w.write(CONST_NAME_OBJ, name_str.encode("ascii") + b"\x00")
+        w.write(SCS_DEST_OBJ, b"\x00" * 0x78)
+        if pre_mapped:
+            w.write(SCS_DEST_OBJ + 0x70, struct.pack("<7BB", 0, 169, 0, 0, 0, 0, 0, 2))
+    return run
+
+
+def ui3d_qrcode_const_setup(has_data=True):
+    def run(w):
+        w.write(SOURCE_STATE_OBJ, b"\x00" * 0x1B70)
+        w.write(UI3D_BACKEND_OBJ, b"\x00" * 0xFC)
+        for i in range(6):
+            w.write(UI3D_BACKEND_OBJ + 0x60 + i * 16, struct.pack("<4f", 0.1 * (i + 1), 0.2 * (i + 1), 0.5, 0.75))
+        w.write(QRCODE_BACKEND_OBJ, b"\x00" * 0xC0)
+        for i in range(12):
+            w.write(QRCODE_BACKEND_OBJ + i * 16, struct.pack("<4f", 1.0 + i, 2.0 + i, 0.25, 0.5))
+    return run
+
+
+def global_tess_cmd_setup(view_mode=0, index_count=0, vp_dirty=False, scissor_en=False, cmd_type="clear"):
+    def run(w):
+        model = setup_device(w, 0)
+        dev = model.new("ID3D11DeviceContext")
+        w.write(GLOBAL_SOURCE_VA, b"\x00" * 0x1B70)
+        w.write(GLOBAL_SOURCE_VA + 0x1B10, struct.pack("<i", view_mode))
+        w.write(GLOBAL_SOURCE_VA + 0x1B28, struct.pack("<4i", 10, 20, 640, 480))
+        w.write(GLOBAL_SOURCE_VA + 0x1B38, struct.pack("<4i", -5, 10, 200, 150))
+        w.write(GLOBAL_SOURCE_VA + 0x1B54, struct.pack("<ii", 1280, 720))
+        w.write(GLOBAL_SOURCE_VA + 0x1B5C, struct.pack("<BB", 1 if vp_dirty else 0, 1 if scissor_en else 0))
+        w.write(GLOBAL_STATE_VA, b"\x00" * 0x5420)
+        w.write(GLOBAL_STATE_VA + 0xD0, struct.pack("<Q", dev))
+        w.write(GLOBAL_STATE_VA + 0x11C0, struct.pack("<Q", MAT_OBJ))
+        w.write(GLOBAL_STATE_VA + 0x11C8, struct.pack("<B", 2))
+        w.write(GLOBAL_STATE_VA + 0x11D0, struct.pack("<Q", TECH_OBJ))
+        w.write(GLOBAL_STATE_VA + 0x11D8, struct.pack("<Q", TECH_OBJ + 0x10))
+        w.write(GLOBAL_STATE_VA + 0x11E8, struct.pack("<ff", 0.0, 1.0))
+        w.write(GLOBAL_STATE_VA + 0x53F0, struct.pack("<4i", 0, 0, 100, 100))
+        w.write(GLOBAL_STATE_VA + 0x5400, struct.pack("<iB", 1, 2))
+        w.write(GLOBAL_STATE_VA + 0x5410, struct.pack("<Q", BACKEND_BSS_OBJ))
+        w.write(BACKEND_BSS_OBJ + 0x4BE9D8, struct.pack("<Q", SKINNED_VB_STATE_OBJ))
+        w.write(SKINNED_VB_STATE_OBJ, struct.pack("<iiQQ", 0x100, 0x2000, 0xB100, 0))
+        w.write(MAT_OBJ + 0x60, struct.pack("<Q", TECH_SET_OBJ))
+        w.write(TECH_SET_OBJ + 0x10 + 2 * 8, struct.pack("<Q", TECH_OBJ))
+        w.write(TECH_OBJ + 0x0A, struct.pack("<H", 1))
+        w.write(TECH_OBJ + 0x10 + 0x18, struct.pack("<BBBB", 0, 0, 0, 0))
+        w.write(TARGETS_VA + 2 * 32 + 0x18, struct.pack("<HH", 1280, 720))
+        w.write(TARGETS_VA + 0x19 * 32 + 0x00, struct.pack("<Q", 0xA999))
+        w.write(R_GLOB_VA + 0x24, struct.pack("<B", 2))
+        w.write(TESS_VA + 0x3FFFC8, struct.pack("<iiiiB3si", index_count, 4 if index_count else 0, 0, 0, 0, b"\x00" * 3, 4))
+        w.write(DRAW_CB_STUB, b"\xc3")
+        w.write(EXEC_STATE_OBJ, struct.pack("<Q", CMD_BUF_DATA_OBJ))
+        w.write(CMD_BUF_DATA_OBJ, b"\x00" * 0x90)
+        if cmd_type == "stretchpic":
+            w.write(CMD_BUF_DATA_OBJ, struct.pack("<HBBIQ9fI", 0x38, 1, 0, 0, MAT_OBJ, 10.0, 20.0, 1.0, 100.0, 50.0, 0.0, 0.0, 1.0, 1.0, 0xFFFFFFFF))
+        elif cmd_type == "fullscreen_quad":
+            w.write(CMD_BUF_DATA_OBJ, struct.pack("<HBBIQ4fI", 0x24, 2, 0, 0, MAT_OBJ, 0.0, 0.0, 1.0, 1.0, 0xFF804020))
+        elif cmd_type == "constset":
+            w.write(CMD_BUF_DATA_OBJ, struct.pack("<HBB", 0x7C, 3, 0))
+            w.write(CMD_BUF_DATA_OBJ + 4 + 0x00, struct.pack("<4f", 1.0, 2.0, 3.0, 4.0))
+            w.write(CMD_BUF_DATA_OBJ + 4 + 0x70, struct.pack("<7BB", 12, 0, 0, 0, 0, 0, 0, 1))
+        elif cmd_type == "clear":
+            w.write(CMD_BUF_DATA_OBJ, struct.pack("<HBBBB2sf4f", 0x1C, 4, 0, 7, 1, b"\x00\x00", 1.0, 0.1, 0.2, 0.3, 1.0))
+        elif cmd_type == "custom_const":
+            w.write(CMD_BUF_DATA_OBJ, struct.pack("<HBBI4f", 0x18, 5, 0, 46, 0.5, 0.25, 0.75, 1.0))
+        elif cmd_type == "mat_color":
+            w.write(CMD_BUF_DATA_OBJ, struct.pack("<HBB4f", 0x14, 6, 0, 0.2, 0.4, 0.6, 0.8))
+        elif cmd_type == "begin_view":
+            w.write(CMD_BUF_DATA_OBJ, struct.pack("<HBBif3fQ", 0x20, 7, 0, 100, 0.1, 1.0, 2.0, 3.0, VIEW_PARMS_OBJ))
+        elif cmd_type == "viewport":
+            w.write(CMD_BUF_DATA_OBJ, struct.pack("<HBB4i", 0x14, 8, 0, 0, 0, 1920, 1080))
+        elif cmd_type == "scissor_on":
+            w.write(CMD_BUF_DATA_OBJ, struct.pack("<HBBi4i", 0x18, 9, 0, 1, 16, 32, 320, 240))
+        elif cmd_type == "scissor_off":
+            w.write(CMD_BUF_DATA_OBJ, struct.pack("<HBBi4i", 0x18, 9, 0, 0, 0, 0, 0, 0))
+        elif cmd_type == "resolve_comp":
+            w.write(CMD_BUF_DATA_OBJ, struct.pack("<HBBIQ", 0x10, 10, 0, 0, DRAW_CB_STUB))
+        elif cmd_type == "proj_2d":
+            w.write(CMD_BUF_DATA_OBJ, struct.pack("<HBBi", 0x08, 11, 0, 0))
+        elif cmd_type == "proj_3d":
+            w.write(CMD_BUF_DATA_OBJ, struct.pack("<HBBi", 0x08, 11, 0, 1))
+    return run
+
+
+def draw_surfs_batch6_setup(base_tech=4, surf_type=0, has_tech=True, has_scs=False, vp_dirty=False, depth_hack=0):
+    def run(w):
+        tess_list_setup(base_tech, 1)(w)
+        w.write(SOURCE_STATE_OBJ + 0x1AE8, struct.pack("<I", depth_hack))
+        w.write(SOURCE_STATE_OBJ + 0x1B10, struct.pack("<i", 3))  # VIEW_MODE_3D
+        w.write(SOURCE_STATE_OBJ + 0x1B54, struct.pack("<ii", 1280, 720))
+        w.write(SOURCE_STATE_OBJ + 0x1B5C, struct.pack("<B", 1 if vp_dirty else 0))
+        # prim.constants[0..3] at CMD_STATE_OBJ + 0xD0 + 0x10C0 = CMD_STATE_OBJ + 0x1190
+        w.write(CMD_STATE_OBJ + 0x1190, struct.pack("<4Q", CB0_BUF_OBJ, CB3_BUF_OBJ, CB3_BUF_OBJ, CB3_BUF_OBJ))
+        w.write(CB0_BUF_OBJ, b"\x00" * 0x990)
+        w.write(CB3_BUF_OBJ, b"\x00" * 0x200)
+        w.write(DISSOLVE_DVAR_VA, struct.pack("<Q", DISSOLVE_DVAR_OBJ))
+        w.write(DISSOLVE_DVAR_OBJ + 0x20, struct.pack("<4f", 0.25, 0.5, 0.75, 1.0))
+        if not has_tech:
+            for t in range(36):
+                w.write(TECH_SET_OBJ + 0x10 + t * 8, struct.pack("<Q", 0))
+        # ShaderConstantSet[1] at BACKEND_BSS_OBJ + 0x4A7DAC + 0x78
+        scs1 = BACKEND_BSS_OBJ + 0x4A7DAC + 0x78
+        w.write(scs1, b"\x00" * 0x78)
+        if has_scs:
+            w.write(scs1 + 0x00, struct.pack("<4f", 9.0, 8.0, 7.0, 6.0))
+            w.write(scs1 + 0x70, struct.pack("<7BB", 169, 0, 0, 0, 0, 0, 0, 1))
+        scs_bits = (1 << 18) if has_scs else 0
+        ds0 = (surf_type << 52) | (1 << 32) | (1 << 25) | scs_bits | 0
+        ds1 = (surf_type << 52) | (1 << 32) | (1 << 25) | scs_bits | 2
+        w.write(DRAWSURF_LIST_OBJ, struct.pack("<QQ", ds0, ds1))
+        w.write(DRAWSURF_INFO_OBJ + 0x00, struct.pack("<QI", DRAWSURF_LIST_OBJ, 2))
+        w.write(DRAWSURF_INFO_OBJ + 0x0C, struct.pack("<B", base_tech))
+        w.write(DRAWSURF_INFO_OBJ + 0x10, struct.pack("<Q", VIEW_INFO_OBJ))
+        w.write(VIEW_INFO_OBJ + 0x7C4, b"\x00" * 0x1BC)
+        w.write(WORLD_PTR_VA, struct.pack("<Q", WORLD_OBJ))
+        w.write(WORLD_OBJ + 0x4D8, struct.pack("<Q", BSP_SURFACES_OBJ))
+        w.write(SORTED_MATERIALS_VA + 8 * 1, struct.pack("<Q", MAT_OBJ))
+    return run
+
+
+CASES += [
+    {"name": "R_InitScriptableConstantSources", "ret": "void", "builds": STORE,
+     "inputs": [{"args": [], "setup": scriptable_const_setup(False)}]},
+    {"name": "R_MapShaderConstantSet", "ret": "bool", "builds": STORE,
+     "inputs": [{"args": [SCS_DEST_OBJ, idx, CONST_NAME_OBJ], "setup": scriptable_const_setup(b, False, nm)}
+                for idx in (0, 7) for b in (True, False) for nm in ("scriptVector0", "unknownConst")]},
+    {"name": "R_GetConstantIndex", "ret": "int", "builds": STORE,
+     "inputs": [{"args": [SCS_DEST_OBJ, CONST_NAME_OBJ], "setup": scriptable_const_setup(True, pm, nm)}
+                for pm in (True, False) for nm in ("scriptVector0", "unknownConst")]},
+    {"name": "RB_UI3D_SetShaderConstants", "ret": "void", "builds": STORE,
+     "inputs": [{"args": [SOURCE_STATE_OBJ, UI3D_BACKEND_OBJ if hd else 0], "setup": ui3d_qrcode_const_setup(hd)}
+                for hd in (True, False)]},
+    {"name": "RB_QRCode_SetShaderConstants", "ret": "void", "builds": STORE,
+     "inputs": [{"args": [SOURCE_STATE_OBJ, QRCODE_BACKEND_OBJ if hd else 0], "setup": ui3d_qrcode_const_setup(hd)}
+                for hd in (True, False)]},
+    {"name": "RB_SetIdentity", "ret": "void", "builds": STORE,
+     "fakes": {"RB_EndTessSurface": lambda mu: None},
+     "inputs": [{"args": [], "setup": global_tess_cmd_setup(vm, ic)}
+                for vm in (0, 3) for ic in (0, 6)]},
+    {"name": "RB_SetTessTechnique", "ret": "void", "builds": STORE,
+     "fakes": {"RB_EndTessSurface": lambda mu: None},
+     "inputs": [{"args": [MAT_OBJ, tt], "setup": global_tess_cmd_setup(0, ic)}
+                for tt in (2, 4) for ic in (0, 6)]},
+    {"name": "RB_EndTessSurface", "ret": "void", "builds": STORE,
+     "fakes": {"R_GetViewport": lambda mu: None, "R_UpdateViewport": lambda mu: None,
+               "R_SetIndexDataIndexCount": lambda mu: 0, "Store_SetVertexData": lambda mu: 0,
+               "R_SetupPass": lambda mu: None, "R_UpdateVertexDecl": lambda mu: None,
+               "R_SetPassPixelShaderStableArguments": lambda mu: None, "Store_SetStreamSource": lambda mu: None,
+               "R_SetupPassPerObjectArgs": lambda mu: None, "R_DrawIndexedPrimitive": lambda mu: None},
+     "inputs": [{"args": [], "setup": global_tess_cmd_setup(0, 6, vp, sc)}
+                for vp, sc in ((False, False), (True, True))]},
+    {"name": "TessQuad", "ret": "void", "builds": STORE,
+     "inputs": [{"args": [1, 4, 5, 2], "setup": global_tess_cmd_setup(0, 6)}]},
+    {"name": "RB_DrawStretchPic", "ret": "void", "builds": STORE,
+     "fakes": {"RB_SetTessTechnique": lambda mu: None, "RB_EndTessSurface": lambda mu: None},
+     "inputs": [{"args": [MAT_OBJ, 0x41200000, 0x41A00000, 0x42C80000, 0x42480000, 0, 0, 0x3F800000, 0x3F800000, 0xFFFFFFFF],
+                 "setup": global_tess_cmd_setup(2, 0)}]},
+    {"name": "RB_DrawStretchPicW", "ret": "void", "builds": STORE,
+     "fakes": {"RB_SetTessTechnique": lambda mu: None, "RB_EndTessSurface": lambda mu: None},
+     "inputs": [{"args": [MAT_OBJ, 0x41200000, 0x41A00000, 0x3F800000, 0x42C80000, 0x42480000, 0, 0, 0x3F800000, 0x3F800000, 0xFFFFFFFF],
+                 "setup": global_tess_cmd_setup(2, 0)}]},
+    {"name": "RB_DrawStretchPicFlipST", "ret": "void", "builds": STORE,
+     "fakes": {"RB_SetTessTechnique": lambda mu: None, "RB_EndTessSurface": lambda mu: None},
+     "inputs": [{"args": [MAT_OBJ, 0x41200000, 0x41A00000, 0x42C80000, 0x42480000, 0, 0, 0x3F800000, 0x3F800000, 0xFFFFFFFF],
+                 "setup": global_tess_cmd_setup(2, 0)}]},
+    {"name": "RB_DrawFullScreenColoredQuad", "ret": "void", "builds": STORE,
+     "fakes": {"RB_EndTessSurface": lambda mu: None, "R_Set2D": lambda mu: None, "RB_DrawStretchPic": lambda mu: None},
+     "inputs": [{"args": [MAT_OBJ, 0, 0, 0x3F800000, 0x3F800000, 0xFFFFFFFF],
+                 "setup": global_tess_cmd_setup(2, ic)} for ic in (0, 6)]},
+    {"name": "RB_FullScreenColoredFilter", "ret": "void", "builds": STORE,
+     "fakes": {"RB_EndTessSurface": lambda mu: None, "R_Set2D": lambda mu: None, "RB_DrawStretchPic": lambda mu: None},
+     "inputs": [{"args": [MAT_OBJ, 0xFFFFFFFF], "setup": global_tess_cmd_setup(2, ic)} for ic in (0, 6)]},
+    {"name": "RB_FullScreenFilterWithFlag", "ret": "void", "builds": STORE,
+     "fakes": {"RB_DrawFullScreenColoredQuad": lambda mu: None, "RB_FullScreenColoredFilter": lambda mu: None},
+     "inputs": [{"args": [MAT_OBJ, fl], "setup": global_tess_cmd_setup(2, 0)} for fl in (0, 4)]},
+    {"name": "RB_StretchPicCmd", "ret": "void", "builds": STORE,
+     "fakes": {"RB_DrawStretchPicW": lambda mu: None},
+     "inputs": [{"args": [EXEC_STATE_OBJ], "setup": global_tess_cmd_setup(2, 0, False, False, "stretchpic")}]},
+    {"name": "RB_StretchPicCmdFlipST", "ret": "void", "builds": STORE,
+     "fakes": {"RB_DrawStretchPicFlipST": lambda mu: None},
+     "inputs": [{"args": [EXEC_STATE_OBJ], "setup": global_tess_cmd_setup(2, 0, False, False, "stretchpic")}]},
+    {"name": "RB_DrawFullScreenColoredQuadCmd", "ret": "void", "builds": STORE,
+     "fakes": {"RB_DrawFullScreenColoredQuad": lambda mu: None},
+     "inputs": [{"args": [EXEC_STATE_OBJ], "setup": global_tess_cmd_setup(2, 0, False, False, "fullscreen_quad")}]},
+    {"name": "RB_ConstantSetCmd", "ret": "void", "builds": STORE,
+     "fakes": {"RB_EndTessSurface": lambda mu: None},
+     "inputs": [{"args": [EXEC_STATE_OBJ], "setup": global_tess_cmd_setup(2, ic, False, False, "constset")}
+                for ic in (0, 6)]},
+    {"name": "RB_ClearScreenCmd", "ret": "void", "builds": STORE,
+     "fakes": {"RB_EndTessSurface": lambda mu: None, "Store_ClearScreen": lambda mu: None},
+     "inputs": [{"args": [EXEC_STATE_OBJ], "setup": global_tess_cmd_setup(2, ic, False, False, "clear")}
+                for ic in (0, 6)]},
+    {"name": "RB_SaveScreenCmd", "ret": "void", "builds": STORE,
+     "inputs": [{"args": [EXEC_STATE_OBJ], "setup": global_tess_cmd_setup(2, 0, False, False, "clear")}]},
+    {"name": "RB_SetCustomConstantCmd", "ret": "void", "builds": STORE,
+     "fakes": {"RB_EndTessSurface": lambda mu: None},
+     "inputs": [{"args": [EXEC_STATE_OBJ], "setup": global_tess_cmd_setup(2, ic, False, False, "custom_const")}
+                for ic in (0, 6)]},
+    {"name": "RB_SetMaterialColorCmd", "ret": "void", "builds": STORE,
+     "fakes": {"RB_EndTessSurface": lambda mu: None},
+     "inputs": [{"args": [EXEC_STATE_OBJ], "setup": global_tess_cmd_setup(2, ic, False, False, "mat_color")}
+                for ic in (0, 6)]},
+    {"name": "RB_BeginViewCmd", "ret": "void", "builds": STORE,
+     "fakes": {"RB_EndTessSurface": lambda mu: None, "R_BeginView": lambda mu: None},
+     "inputs": [{"args": [EXEC_STATE_OBJ], "setup": global_tess_cmd_setup(2, ic, False, False, "begin_view")}
+                for ic in (0, 6)]},
+    {"name": "RB_SetViewportCmd", "ret": "void", "builds": STORE,
+     "fakes": {"RB_EndTessSurface": lambda mu: None},
+     "inputs": [{"args": [EXEC_STATE_OBJ], "setup": global_tess_cmd_setup(2, ic, False, False, "viewport")}
+                for ic in (0, 6)]},
+    {"name": "RB_SetScissorCmd", "ret": "void", "builds": STORE,
+     "fakes": {"RB_EndTessSurface": lambda mu: None},
+     "inputs": [{"args": [EXEC_STATE_OBJ], "setup": global_tess_cmd_setup(2, ic, False, False, ct)}
+                for ic in (0, 6) for ct in ("scissor_on", "scissor_off")]},
+    {"name": "RB_ResolveCompositeCmd", "ret": "void", "builds": STORE,
+     "fakes": {"RB_EndTessSurface": lambda mu: None, "R_SetRenderTarget": lambda mu: None},
+     "inputs": [{"args": [EXEC_STATE_OBJ], "setup": global_tess_cmd_setup(2, ic, False, False, "resolve_comp")}
+                for ic in (0, 6)]},
+    {"name": "RB_ProjectionSetCmd", "ret": "void", "builds": STORE,
+     "fakes": {"RB_EndTessSurface": lambda mu: None, "R_Set2D": lambda mu: None, "Store_Set3DView": lambda mu: None},
+     "inputs": [{"args": [EXEC_STATE_OBJ], "setup": global_tess_cmd_setup(2, ic, False, False, ct)}
+                for ic in (0, 6) for ct in ("proj_2d", "proj_3d")]},
+    {"name": "R_RenderDrawSurfBspListMaterial", "ret": "uint", "builds": STORE,
+     "fakes": {"R_GetTechType": lambda mu: 4, "R_SetShadowableLight": lambda mu: None,
+               "R_SetupPass": lambda mu: None, "R_SetPassPixelShaderStableArguments": lambda mu: None,
+               "R_SetupPassPerObjectArgs": lambda mu: None, "R_SetVertexShaderConstantFromCode": lambda mu: None,
+               "R_DrawBspDrawSurfsLit": lambda mu: None},
+     "inputs": [{"args": [CMD_CTX_OBJ, DRAWSURF_INFO_OBJ, 0], "setup": draw_surfs_batch6_setup(4, 0, ht)}
+                for ht in (True, False)]},
+    {"name": "R_RenderDrawSurfListMaterial", "ret": "uint", "builds": STORE,
+     "fakes": {"R_SetMaterial": lambda mu: 1, "R_UpdateMaterialTime": lambda mu: 0,
+               "R_SetupPass": lambda mu: None, "R_TessTrianglesList": lambda mu: 2,
+               "R_TessXModelRigidDrawSurfList": lambda mu: 2},
+     "inputs": [{"args": [LIST_ARGS_OBJ], "setup": draw_surfs_batch6_setup(bt, st, True, scs)}
+                for bt in (4, 0xFF) for st, scs in ((0, False), (6, True))]},
+    {"name": "R_DrawSurfs", "ret": "void", "builds": STORE,
+     "fakes": {"Store_Set3DView": lambda mu: None, "R_GetViewport": lambda mu: None,
+               "R_UpdateViewport": lambda mu: None, "RB_UI3D_SetShaderConstants": lambda mu: None,
+               "RB_QRCode_SetShaderConstants": lambda mu: None, "R_RenderDrawSurfListMaterial": lambda mu: 2,
+               "R_ChangeDepthRange": lambda mu: None},
+     "inputs": [{"args": [CMD_CTX_OBJ, DRAWSURF_INFO_OBJ], "setup": draw_surfs_batch6_setup(4, 0, True, False, vp, dh)}
+                for vp in (False, True) for dh in (0, 0x40000000)]},
+    {"name": "R_DrawSurfsBsp", "ret": "void", "builds": STORE,
+     "fakes": {"Store_Set3DView": lambda mu: None, "R_GetViewport": lambda mu: None,
+               "R_UpdateViewport": lambda mu: None, "R_UpdateMaterialTime": lambda mu: 0,
+               "R_SetObjectPlacement": lambda mu: None, "R_ChangeDepthRange": lambda mu: None,
+               "R_HW_ForceSamplerState": lambda mu: None, "R_RenderDrawSurfBspListMaterial": lambda mu: 2},
+     "inputs": [{"args": [CMD_CTX_OBJ, DRAWSURF_INFO_OBJ], "setup": draw_surfs_batch6_setup(4, 0, True, False, vp, dh)}
+                for vp in (False, True) for dh in (0, 0x40000000)]},
+    {"name": "R_DrawSurfsStaticModel", "ret": "void", "builds": STORE,
+     "fakes": {"Store_Set3DView": lambda mu: None, "R_GetViewport": lambda mu: None,
+               "R_UpdateViewport": lambda mu: None, "R_UpdateMaterialTime": lambda mu: 0,
+               "R_ChangeDepthRange": lambda mu: None, "R_HW_ForceSamplerState": lambda mu: None,
+               "R_GetTechType": lambda mu: 4, "R_SetShadowableLight": lambda mu: None,
+               "R_SetupPass": lambda mu: None, "R_SetPassPixelShaderStableArguments": lambda mu: None,
+               "R_SetupPassPerObjectArgs": lambda mu: None, "R_DrawStaticModelsLit": lambda mu: None,
+               "R_DrawStaticModelsSkinnedDrawSurf": lambda mu: None},
+     "inputs": [{"args": [CMD_CTX_OBJ, DRAWSURF_INFO_OBJ], "setup": draw_surfs_batch6_setup(4, st, ht, False, False, dh)}
+                for st in (2, 4) for ht in (True, False) for dh in (0, 0x40000000)]},
+]
+
+# ---- Store gfx_d3d: Batch 7 (R_HW_SetDepthStencilState, RB_DrawFullSceneTri, RB_DrawSW4Quads, RB_DrawStretchPicRotate, RB_Filter, RB_SplitScreenFilter, R_ResolveFloatZ, 2D/3D/UI draw commands) ----
+BLEND_TREE_VA = 0x14324B3D0
+DSS_TREE_VA = 0x14324B3E0
+RGP_RESOLVE_Z1_VA = 0x142838380
+RGP_COMPOSITE_VA = 0x142838640
+RGP_WHITE_MAT_VA = 0x1428382D0
+RGP_POINT_MAT_VA = 0x1428382E8
+RGP_LINE_NODEPTH_VA = 0x1428382F0
+
+BLEND_HEAD_OBJ = BUF_BASE + 0xCE00
+BLEND_NODE_OBJ = BUF_BASE + 0xCE40
+DSS_HEAD_OBJ = BUF_BASE + 0xCE80
+DSS_NODE_OBJ = BUF_BASE + 0xCEC0
+NEW_NODE_OBJ = BUF_BASE + 0xCF00
+ORIG_SB_OUT_OBJ = BUF_BASE + 0xCF40
+REPL_MAT_OBJ = BUF_BASE + 0xCF60
+REPL_TEX_TABLE_OBJ = BUF_BASE + 0xCFE0
+
+
+def setup_state_trees(w, pre_populate=False, key0=0x00000312, key1=0x000000FF600600C0):
+    w.write(BLEND_TREE_VA, struct.pack("<QQ", BLEND_HEAD_OBJ, 1 if pre_populate else 0))
+    w.write(DSS_TREE_VA, struct.pack("<QQ", DSS_HEAD_OBJ, 1 if pre_populate else 0))
+    if pre_populate:
+        w.write(BLEND_HEAD_OBJ, struct.pack("<QQQBBI6sIIQ", BLEND_NODE_OBJ, BLEND_NODE_OBJ, BLEND_NODE_OBJ, 1, 1, 0, b"\x00" * 6, 0, 0, 0)[:0x30])
+        w.write(BLEND_NODE_OBJ, struct.pack("<QQQBB6sIIQ", BLEND_HEAD_OBJ, BLEND_HEAD_OBJ, BLEND_HEAD_OBJ, 1, 0, b"\x00" * 6, key0 & 0xFFFFFFFF, 0, 0xB1E0D001))
+        w.write(DSS_HEAD_OBJ, struct.pack("<QQQBB6sQQ", DSS_NODE_OBJ, DSS_NODE_OBJ, DSS_NODE_OBJ, 1, 1, b"\x00" * 6, 0, 0))
+        w.write(DSS_NODE_OBJ, struct.pack("<QQQBB6sQQ", DSS_HEAD_OBJ, DSS_HEAD_OBJ, DSS_HEAD_OBJ, 1, 0, b"\x00" * 6, key1 & 0xFFFFFFFFFFFFFFFF, 0xD5500001))
+    else:
+        w.write(BLEND_HEAD_OBJ, struct.pack("<QQQBB6sIIQ", BLEND_HEAD_OBJ, BLEND_HEAD_OBJ, BLEND_HEAD_OBJ, 1, 1, b"\x00" * 6, 0, 0, 0))
+        w.write(DSS_HEAD_OBJ, struct.pack("<QQQBB6sQQ", DSS_HEAD_OBJ, DSS_HEAD_OBJ, DSS_HEAD_OBJ, 1, 1, b"\x00" * 6, 0, 0))
+    w.write(NEW_NODE_OBJ, b"\x00" * 0x40)
+
+
+def dss_cache_setup(hit=True, bits1=0x600600C5, stencil_ref=3, stencil_mask=0xFF):
+    def run(w):
+        global_tess_cmd_setup(0, 0)(w)
+        key1 = (bits1 & 0xFFFFFFFF) | ((stencil_mask & 0xFF) << 32)
+        setup_state_trees(w, pre_populate=hit, key1=key1)
+        w.write(CMD_STATE_OBJ, b"\x00" * 0x5420)
+        dev = struct.unpack("<Q", bytes(w.m.mu.mem_read(GLOBAL_STATE_VA + 0xD0, 8)))[0]
+        w.write(CMD_STATE_OBJ + 0xD0, struct.pack("<Q", dev))
+    return run
+
+
+def batch7_draw_setup(cmd_type="fullscenetri", overflow=False, hit_tree=True, is_ui3d=False, stencil_write=False, stencil_val=0, coalesce=False, ms_type=2):
+    def run(w):
+        global_tess_cmd_setup(0, 12 if overflow else 0)(w)
+        w.write(TARGETS_VA + 8 * 32 + 0x00, struct.pack("<Q", 0xF10A7208))
+        w.write(TARGETS_VA + 8 * 32 + 0x18, struct.pack("<HH", 640, 360))
+        w.write(0x14282E538, struct.pack("<I", ms_type))
+        w.write(SLOT_COUNT_VA, struct.pack("<I", 2))
+        for i in range(5):
+            w.write(RGP_RESOLVE_Z1_VA + i * 8, struct.pack("<Q", MAT_OBJ))
+        w.write(RGP_COMPOSITE_VA, struct.pack("<Q", MAT_OBJ))
+        w.write(RGP_WHITE_MAT_VA, struct.pack("<Q", MAT_OBJ))
+        w.write(RGP_POINT_MAT_VA, struct.pack("<Q", MAT_OBJ))
+        w.write(RGP_LINE_NODEPTH_VA, struct.pack("<Q", MAT_OBJ))
+
+        # Material stateBitsEntry[2] -> 0, stateBitsTable -> STATE_BITS_OBJ
+        w.write(MAT_OBJ + 0x30 + 2, struct.pack("<B", 0))
+        w.write(MAT_OBJ + 0x78, struct.pack("<Q", STATE_BITS_OBJ))
+        w.write(STATE_BITS_OBJ, struct.pack("<IIQQQ", 0x18000312, 0x00000005, 0, 0, 0))
+
+        # Replacement material for RB_DrawUIQuadsReplaceImageCmd
+        w.write(REPL_MAT_OBJ + 0x68, struct.pack("<Q", REPL_TEX_TABLE_OBJ))
+        w.write(REPL_TEX_TABLE_OBJ + 0x10, struct.pack("<Q", 0xBEEF1234))
+
+        # ViewParms3D at GLOBAL_SOURCE_VA + 0x1AE0 -> VIEW_PARMS_OBJ
+        w.write(GLOBAL_SOURCE_VA + 0x1AE0, struct.pack("<Q", VIEW_PARMS_OBJ))
+        for r in range(4):
+            for c in range(4):
+                val = 1.0 if r == c else (0.25 * (r + 1) if r == 3 else 0.0)
+                w.write(VIEW_PARMS_OBJ + 0x80 + (r * 4 + c) * 4, struct.pack("<f", val))
+
+        # Source state pointer in CMD_CTX_OBJ
+        dev = struct.unpack("<Q", bytes(w.m.mu.mem_read(GLOBAL_STATE_VA + 0xD0, 8)))[0]
+        w.write(SOURCE_STATE_OBJ, b"\x00" * 0x1B70)
+        w.write(CMD_STATE_OBJ, b"\x00" * 0x5420)
+        w.write(CMD_STATE_OBJ + 0xD0, struct.pack("<Q", dev))
+        w.write(CMD_CTX_OBJ, struct.pack("<QQ", SOURCE_STATE_OBJ, CMD_STATE_OBJ))
+
+        # ViewInfo for RB_Filter / RB_SplitScreenFilter
+        w.write(VIEW_INFO_OBJ, b"\x00" * 0x990)
+        w.write(VIEW_INFO_OBJ + 0x160, struct.pack("<4i", 0, 0, 640, 360))
+        w.write(VIEW_INFO_OBJ + 0x1A0, struct.pack("<i", 1 if is_ui3d else 0))
+        w.write(VIEW_INFO_OBJ + 0x7BC, struct.pack("<I", 1 if stencil_write else 0))
+
+        b0_mod = 0x18000312 & 0xE7FFFFFF
+        b1_mod = (0x00000005 & 0x3F) | (0xE92E92C0 if stencil_write else 0x600600C0)
+        mask = 0xFF if stencil_write else 0x00
+        setup_state_trees(w, pre_populate=hit_tree, key0=b0_mod, key1=b1_mod | (mask << 32))
+        w.write(ORIG_SB_OUT_OBJ, b"\x00" * 16)
+
+        if overflow:
+            w.write(TESS_VA + 0x3FFFC8, struct.pack("<iiiiB3si", 6, 0xFFFD, 0, 0, 0, b"\x00" * 3, 4))
+        else:
+            w.write(TESS_VA + 0x3FFFC8, struct.pack("<iiiiB3si", 0, 0, 0, 0, 0, b"\x00" * 3, 4))
+
+        ui3d_byte = 0x82 if is_ui3d else 0x00
+        bits_byte = 1 if stencil_write else 0
+        w.write(EXEC_STATE_OBJ, struct.pack("<Q", CMD_BUF_DATA_OBJ))
+        w.write(CMD_BUF_DATA_OBJ, b"\x00" * 0x200)
+
+        if cmd_type == "rot_xy":
+            w.write(CMD_BUF_DATA_OBJ, struct.pack("<HBBIQ9fIf", 0x3C, 12, 0, 0, MAT_OBJ, 10.0, 20.0, 1.0, 100.0, 50.0, 0.0, 0.0, 1.0, 1.0, 0xFFAABBCC, 45.0))
+        elif cmd_type == "rot_st":
+            w.write(CMD_BUF_DATA_OBJ, struct.pack("<HBBIQ9fIf", 0x3C, 13, 0, 0, MAT_OBJ, 10.0, 20.0, 100.0, 50.0, 0.5, 0.5, 0.707, 1.0, 1.0, 0xFF112233, 30.0))
+        elif cmd_type == "quad_pic":
+            w.write(CMD_BUF_DATA_OBJ, struct.pack("<HBBIQ8ffI", 0x38, 14, 0, 0, MAT_OBJ, 0.0, 0.0, 64.0, 0.0, 64.0, 32.0, 0.0, 32.0, 1.0, 0xFFFFFFFF))
+        elif cmd_type == "quad_list":
+            w.write(CMD_BUF_DATA_OBJ, struct.pack("<HBBIQii", 0x68, 15, 0, 0, MAT_OBJ, 1, 0))
+            for v in range(4):
+                w.write(CMD_BUF_DATA_OBJ + 0x18 + v * 0x14, struct.pack("<4fI", float(v * 10), float(v * 5), 0.25 * v, 0.5 * v, 0xFF00FF00 + v))
+        elif cmd_type == "emblem":
+            w.write(CMD_BUF_DATA_OBJ, struct.pack("<HBBIQQffBBBB", 0x78, 16, ui3d_byte, 0, MAT_OBJ, 0x12345678, 0.2, 0.4, stencil_val, bits_byte, 0, 0))
+            for v in range(4):
+                w.write(CMD_BUF_DATA_OBJ + 0x24 + v * 12, struct.pack("<3f", float(v * 8), float(v * 4), 0.0))
+                w.write(CMD_BUF_DATA_OBJ + 0x54 + v * 8, struct.pack("<2f", 0.5 * (v & 1), 0.5 * (v >> 1)))
+            w.write(CMD_BUF_DATA_OBJ + 0x74, struct.pack("<I", 0xFFFFFFFF))
+        elif cmd_type == "stretch_comp":
+            w.write(CMD_BUF_DATA_OBJ, struct.pack("<HBBIQ", 0x68, 17, ui3d_byte, 0, 0x87654321))
+            for v in range(4):
+                w.write(CMD_BUF_DATA_OBJ + 0x10 + v * 12, struct.pack("<3f", float(v * 16), float(v * 8), 0.0))
+                w.write(CMD_BUF_DATA_OBJ + 0x40 + v * 8, struct.pack("<2f", float(v & 1), float(v >> 1)))
+            w.write(CMD_BUF_DATA_OBJ + 0x60, struct.pack("<IBBBB", 0xFFCCBBAA, stencil_val, bits_byte, 0, 0))
+        elif cmd_type == "framed":
+            w.write(CMD_BUF_DATA_OBJ, struct.pack("<HBB7fiIQ", 0x30, 18, 0, 10.0, 20.0, 100.0, 80.0, 8.0, 8.0, 0.25, stencil_val, 0xFFFFFFFF, MAT_OBJ))
+        elif cmd_type == "points":
+            dim = 2 if is_ui3d else 3
+            w.write(CMD_BUF_DATA_OBJ, struct.pack("<HBBhBB", 0x28, 19, 0, 2, 4, dim))
+            w.write(CMD_BUF_DATA_OBJ + 0x08, struct.pack("<3fI3fI", 10.0, 20.0, 0.5, 0xFF112233, 30.0, 40.0, 0.75, 0xFF445566))
+        elif cmd_type == "lines":
+            dim = 2 if is_ui3d else 3
+            w.write(CMD_BUF_DATA_OBJ, struct.pack("<HBBhBB", 0x28, 20, 0, 1, 2, dim))
+            w.write(CMD_BUF_DATA_OBJ + 0x08, struct.pack("<3fI3fI", 10.0, 20.0, 1.0, 0xFF112233, 50.0, 80.0, 2.0, 0xFF445566))
+        elif cmd_type == "ui_quads":
+            # 1 quad in GfxCmdDrawUIQuads: 0x18 header + 48 xyz + 32 st + 4 color = 0x6C
+            def write_ui_quad_cmd(addr, next_id=21):
+                w.write(addr, struct.pack("<HBBIQhBBi", 0x6C, next_id, ui3d_byte, 0, MAT_OBJ, 1, stencil_val, bits_byte, 0))
+                for v in range(4):
+                    w.write(addr + 0x18 + v * 12, struct.pack("<3f", float(v * 10), float(v * 5), 0.0))
+                    w.write(addr + 0x48 + v * 8, struct.pack("<2f", float(v & 1), float(v >> 1)))
+                w.write(addr + 0x68, struct.pack("<I", 0xFFAABBCC))
+            write_ui_quad_cmd(CMD_BUF_DATA_OBJ, 21)
+            write_ui_quad_cmd(CMD_BUF_DATA_OBJ + 0x6C, 21 if coalesce else 99)
+            w.write(CMD_BUF_DATA_OBJ + 0xD8, struct.pack("<HBB", 4, 99, 0))
+        elif cmd_type == "ui_quads_repl":
+            # 1 quad in GfxCmdDrawUIQuadsReplaceImage: 0x20 header + 48 xyz + 32 st + 4 color = 0x74
+            def write_ui_quad_repl_cmd(addr, next_id=22):
+                w.write(addr, struct.pack("<HBBIQQhBBi", 0x74, next_id, ui3d_byte, 0, MAT_OBJ, REPL_MAT_OBJ, 1, stencil_val, bits_byte, 0))
+                for v in range(4):
+                    w.write(addr + 0x20 + v * 12, struct.pack("<3f", float(v * 12), float(v * 6), 0.0))
+                    w.write(addr + 0x50 + v * 8, struct.pack("<2f", float(v & 1), float(v >> 1)))
+                w.write(addr + 0x70, struct.pack("<I", 0xFFCCDDFF))
+            write_ui_quad_repl_cmd(CMD_BUF_DATA_OBJ, 22)
+            write_ui_quad_repl_cmd(CMD_BUF_DATA_OBJ + 0x74, 22 if coalesce else 99)
+            w.write(CMD_BUF_DATA_OBJ + 0xE8, struct.pack("<HBB", 4, 99, 0))
+        elif cmd_type == "ui_tris":
+            # 1 tri in GfxCmdDrawUITriangles: 0x18 header + 36 xyz + 24 st + 4 color = 0x58
+            w.write(CMD_BUF_DATA_OBJ, struct.pack("<HBBIQhBBi", 0x58, 23, ui3d_byte, 0, MAT_OBJ, 1, stencil_val, bits_byte, 0))
+            for v in range(3):
+                w.write(CMD_BUF_DATA_OBJ + 0x18 + v * 12, struct.pack("<3f", float(v * 10), float(v * 15), 0.0))
+                w.write(CMD_BUF_DATA_OBJ + 0x3C + v * 8, struct.pack("<2f", 0.5 * v, 0.25 * v))
+            w.write(CMD_BUF_DATA_OBJ + 0x54, struct.pack("<I", 0xFF123456))
+        elif cmd_type == "tris":
+            # 3 verts, 3 indices in GfxCmdDrawTriangles: 0x18 header + 48 xyzw + 36 normal + 12 color + 24 st + 6 indices = 0x96 -> 0x98
+            w.write(CMD_BUF_DATA_OBJ, struct.pack("<HBBIQBBhhh", 0x98, 24, 0, 0, MAT_OBJ, 2, 0, 3, 3, 0))
+            normals = [(1.0, 0.0, 0.0), (0.0, -1.0, 0.5), (-0.5, 0.25, 1.0)]
+            for v in range(3):
+                w.write(CMD_BUF_DATA_OBJ + 0x18 + v * 16, struct.pack("<4f", float(v * 4), float(v * 8), float(v * 2), 1.0))
+                w.write(CMD_BUF_DATA_OBJ + 0x48 + v * 12, struct.pack("<3f", *normals[v]))
+                w.write(CMD_BUF_DATA_OBJ + 0x6C + v * 4, struct.pack("<I", 0xFF001122 + v))
+                w.write(CMD_BUF_DATA_OBJ + 0x78 + v * 8, struct.pack("<2f", 0.5 * v, 0.25 * v))
+            w.write(CMD_BUF_DATA_OBJ + 0x90, struct.pack("<3H", 0, 1, 2))
+    return run
+
+
+CASES += [
+    {"name": "R_HW_SetDepthStencilState", "ret": "void", "builds": STORE,
+     "fakes": {"R_HW_CreateDepthStencilState": lambda mu: 0xD5500002,
+               "??2@YAPEAX_K@Z": lambda mu: NEW_NODE_OBJ,
+               "XCurlInsertNode": lambda mu: NEW_NODE_OBJ},
+     "inputs": [{"args": [CMD_STATE_OBJ, 0x600600C5, 3, 0xFF], "setup": dss_cache_setup(hit, 0x600600C5, 3, 0xFF)}
+                for hit in (True, False)]},
+    {"name": "RB_DrawFullSceneTri", "ret": "void", "builds": STORE,
+     "fakes": {"RB_SetTessTechnique": lambda mu: None, "RB_EndTessSurface": lambda mu: None},
+     "inputs": [{"args": [MAT_OBJ], "setup": batch7_draw_setup("fullscenetri", ov)} for ov in (False, True)]},
+    {"name": "RB_DrawSW4Quads", "ret": "void", "builds": STORE,
+     "fakes": {"RB_SetTessTechnique": lambda mu: None, "RB_EndTessSurface": lambda mu: None},
+     "inputs": [{"args": [MAT_OBJ, qc], "setup": batch7_draw_setup("sw4", ov)} for qc, ov in ((0, False), (2, False), (1, True))]},
+    {"name": "RB_DrawStretchPicRotate", "ret": "void", "builds": STORE,
+     "fakes": {"RB_SetTessTechnique": lambda mu: None, "RB_EndTessSurface": lambda mu: None},
+     "inputs": [{"args": [MAT_OBJ, ("f", 10.0), ("f", 20.0), ("f", 1.0), ("f", 64.0), ("f", 32.0), ("f", 0.0), ("f", 0.0), ("f", 1.0), ("f", 1.0), ("f", 0.6), ("f", 0.8), 0xFFAABBCC],
+                 "setup": batch7_draw_setup("rot", ov)} for ov in (False, True)]},
+    {"name": "RB_SplitScreenFilter", "ret": "void", "builds": STORE,
+     "fakes": {"RB_EndTessSurface": lambda mu: None, "R_Set2D": lambda mu: None, "RB_DrawStretchPic": lambda mu: None},
+     "inputs": [{"args": [MAT_OBJ, VIEW_INFO_OBJ], "setup": batch7_draw_setup("splitscreen", ov)} for ov in (False, True)]},
+    {"name": "RB_Filter", "ret": "void", "builds": STORE,
+     "fakes": {"RB_FullScreenColoredFilter": lambda mu: None, "RB_SplitScreenFilter": lambda mu: None},
+     "inputs": [{"args": [MAT_OBJ, VIEW_INFO_OBJ], "setup": batch7_draw_setup("filter", False, True, fs, sw)}
+                for fs, sw in ((True, False), (False, True), (False, False))]},
+    {"name": "R_ResolveFloatZ", "ret": "void", "builds": STORE,
+     "fakes": {"R_SetRenderTarget": lambda mu: None, "R_Set2D": lambda mu: None,
+               "RB_DrawFullSceneTri": lambda mu: mu.mem_write(TESS_VA + 0x3FFFC8, struct.pack("<ii", 3, 3)), "RB_EndTessSurface": lambda mu: None},
+     "inputs": [{"args": [CMD_CTX_OBJ], "setup": batch7_draw_setup("resolve_fz", False, True, False, False, 0, False, ms)}
+                for ms in (1, 2, 4, 8, 16)]},
+    {"name": "RB_StretchPicRotateXYCmd", "ret": "void", "builds": STORE,
+     "fakes": {"RB_SetTessTechnique": lambda mu: None, "RB_EndTessSurface": lambda mu: None},
+     "inputs": [{"args": [EXEC_STATE_OBJ], "setup": batch7_draw_setup("rot_xy", ov)} for ov in (False, True)]},
+    {"name": "RB_StretchPicRotateSTCmd", "ret": "void", "builds": STORE,
+     "fakes": {"RB_SetTessTechnique": lambda mu: None, "RB_EndTessSurface": lambda mu: None},
+     "inputs": [{"args": [EXEC_STATE_OBJ], "setup": batch7_draw_setup("rot_st", ov)} for ov in (False, True)]},
+    {"name": "RB_DrawQuadPicCmd", "ret": "void", "builds": STORE,
+     "fakes": {"RB_SetTessTechnique": lambda mu: None, "RB_EndTessSurface": lambda mu: None},
+     "inputs": [{"args": [EXEC_STATE_OBJ], "setup": batch7_draw_setup("quad_pic", ov)} for ov in (False, True)]},
+    {"name": "RB_DrawQuadList2DCmd", "ret": "void", "builds": STORE,
+     "fakes": {"RB_SetTessTechnique": lambda mu: None, "RB_EndTessSurface": lambda mu: None},
+     "inputs": [{"args": [EXEC_STATE_OBJ], "setup": batch7_draw_setup("quad_list", ov)} for ov in (False, True)]},
+    {"name": "RB_SetUIStencilState", "ret": "void", "builds": STORE,
+     "fakes": {"R_HW_CreateBlendState": lambda mu: 0xB1E0D002,
+               "R_HW_SetDepthStencilState": lambda mu: None,
+               "??2@YAPEAX_K@Z": lambda mu: NEW_NODE_OBJ,
+               "XCurlInsertNode": lambda mu: NEW_NODE_OBJ},
+     "inputs": [{"args": [sw, sv, ORIG_SB_OUT_OBJ], "setup": batch7_draw_setup("stencil", False, hit, False, sw, sv)}
+                for sw, sv, hit in ((True, 3, True), (True, 3, False), (False, 5, True), (False, 0, True))]},
+    {"name": "RB_DrawUIQuadsInternal", "ret": "void", "builds": STORE,
+     "fakes": {"RB_SetUIStencilState": lambda mu: None, "RB_EndTessSurface": lambda mu: None},
+     "inputs": [{"args": [sw, sv, ui3d, 1, CMD_BUF_DATA_OBJ + 0x24, CMD_BUF_DATA_OBJ + 0x54, CMD_BUF_DATA_OBJ + 0x74],
+                 "setup": batch7_draw_setup("emblem", ov, True, ui3d, sw, sv)}
+                for ui3d, sw, sv, ov in ((False, True, 1, False), (True, False, 0, True))]},
+    {"name": "RB_DrawEmblemLayer", "ret": "void", "builds": STORE,
+     "fakes": {"RB_SetTessTechnique": lambda mu: None, "R_SetupPass": lambda mu: None, "RB_DrawUIQuadsInternal": lambda mu: None},
+     "inputs": [{"args": [EXEC_STATE_OBJ], "setup": batch7_draw_setup("emblem", False, True, ui3d, sw, 2)}
+                for ui3d, sw in ((False, False), (True, False), (True, True))]},
+    {"name": "RB_StretchCompositeCmd", "ret": "void", "builds": STORE,
+     "fakes": {"RB_SetTessTechnique": lambda mu: None, "R_SetupPass": lambda mu: None, "RB_DrawUIQuadsInternal": lambda mu: None},
+     "inputs": [{"args": [EXEC_STATE_OBJ], "setup": batch7_draw_setup("stretch_comp", False, True, ui3d, sw, 1)}
+                for ui3d, sw in ((False, False), (True, False), (True, True))]},
+    {"name": "RB_DrawFramedCmd", "ret": "void", "builds": STORE,
+     "fakes": {"RB_SetTessTechnique": lambda mu: None, "RB_EndTessSurface": lambda mu: mu.mem_write(TESS_VA + 0x3FFFC8, struct.pack("<ii", 0, 0))},
+     "inputs": [{"args": [EXEC_STATE_OBJ], "setup": batch7_draw_setup("framed", ov, True, False, False, sides)}
+                for sides, ov in ((0xF, False), (0x0, False), (0x5, True))]},
+    {"name": "RB_DrawPoints2D", "ret": "void", "builds": STORE,
+     "fakes": {"RB_SetTessTechnique": lambda mu: None, "RB_EndTessSurface": lambda mu: None},
+     "inputs": [{"args": [CMD_BUF_DATA_OBJ], "setup": batch7_draw_setup("points", ov, True, True)} for ov in (False, True)]},
+    {"name": "RB_DrawPoints3D", "ret": "void", "builds": STORE,
+     "fakes": {"RB_SetTessTechnique": lambda mu: None, "RB_SetIdentity": lambda mu: None, "RB_EndTessSurface": lambda mu: None},
+     "inputs": [{"args": [CMD_BUF_DATA_OBJ], "setup": batch7_draw_setup("points", ov, True, False)} for ov in (False, True)]},
+    {"name": "RB_DrawPointsCmd", "ret": "void", "builds": STORE,
+     "fakes": {"RB_DrawPoints2D": lambda mu: None, "RB_DrawPoints3D": lambda mu: None},
+     "inputs": [{"args": [EXEC_STATE_OBJ], "setup": batch7_draw_setup("points", False, True, is2d)} for is2d in (True, False)]},
+    {"name": "RB_DrawLines2D", "ret": "void", "builds": STORE,
+     "fakes": {"RB_SetTessTechnique": lambda mu: None, "RB_EndTessSurface": lambda mu: None},
+     "inputs": [{"args": [1, 2, CMD_BUF_DATA_OBJ + 0x08], "setup": batch7_draw_setup("lines", ov, True, True)} for ov in (False, True)]},
+    {"name": "RB_DrawLines3D", "ret": "void", "builds": STORE,
+     "fakes": {"RB_SetTessTechnique": lambda mu: None, "RB_SetIdentity": lambda mu: None, "RB_EndTessSurface": lambda mu: None},
+     "inputs": [{"args": [1, 2, CMD_BUF_DATA_OBJ + 0x08, True], "setup": batch7_draw_setup("lines", ov, True, False)} for ov in (False, True)]},
+    {"name": "RB_DrawLinesCmd", "ret": "void", "builds": STORE,
+     "fakes": {"RB_DrawLines2D": lambda mu: None, "RB_DrawLines3D": lambda mu: None},
+     "inputs": [{"args": [EXEC_STATE_OBJ], "setup": batch7_draw_setup("lines", False, True, is2d)} for is2d in (True, False)]},
+    {"name": "RB_DrawTriangles_Internal", "ret": "void", "builds": STORE,
+     "fakes": {"RB_EndTessSurface": lambda mu: None, "Store_Set3DView": lambda mu: None, "RB_SetTessTechnique": lambda mu: None},
+     "inputs": [{"args": [MAT_OBJ, 2, 3, CMD_BUF_DATA_OBJ + 0x90, 3, CMD_BUF_DATA_OBJ + 0x18, CMD_BUF_DATA_OBJ + 0x48, CMD_BUF_DATA_OBJ + 0x6C, CMD_BUF_DATA_OBJ + 0x78],
+                 "setup": batch7_draw_setup("tris", ov)} for ov in (False, True)]},
+    {"name": "RB_DrawUIQuadsCmd", "ret": "void", "builds": STORE,
+     "fakes": {"RB_SetTessTechnique": lambda mu: None, "R_SetupPass": lambda mu: None,
+               "RB_DrawUIQuadsInternal": lambda mu: None, "RB_SetUIStencilState": lambda mu: None,
+               "RB_EndTessSurface": lambda mu: None},
+     "inputs": [{"args": [EXEC_STATE_OBJ], "setup": batch7_draw_setup("ui_quads", ov, True, ui3d, sw, 1, coal)}
+                for ui3d, sw, coal, ov in ((True, False, False, False), (True, True, False, False), (False, True, True, False), (False, False, False, True))]},
+    {"name": "RB_DrawUIQuadsReplaceImageCmd", "ret": "void", "builds": STORE,
+     "fakes": {"RB_SetTessTechnique": lambda mu: None, "R_SetupPass": lambda mu: None,
+               "RB_DrawUIQuadsInternal": lambda mu: None, "RB_SetUIStencilState": lambda mu: None,
+               "RB_EndTessSurface": lambda mu: None},
+     "inputs": [{"args": [EXEC_STATE_OBJ], "setup": batch7_draw_setup("ui_quads_repl", ov, True, ui3d, sw, 1, coal)}
+                for ui3d, sw, coal, ov in ((True, False, False, False), (True, True, False, False), (False, True, True, False), (False, False, False, True))]},
+    {"name": "RB_DrawUITrianglesCmd", "ret": "void", "builds": STORE,
+     "fakes": {"RB_SetTessTechnique": lambda mu: None, "R_SetupPass": lambda mu: None,
+               "RB_SetUIStencilState": lambda mu: None, "RB_EndTessSurface": lambda mu: None},
+     "inputs": [{"args": [EXEC_STATE_OBJ], "setup": batch7_draw_setup("ui_tris", ov, True, ui3d, sw, 1)}
+                for ui3d, sw, ov in ((True, False, False), (True, True, False), (False, True, False), (False, False, True))]},
+    {"name": "RB_DrawTrianglesCmd", "ret": "void", "builds": STORE,
+     "fakes": {"RB_DrawTriangles_Internal": lambda mu: None},
+     "inputs": [{"args": [EXEC_STATE_OBJ], "setup": batch7_draw_setup("tris", False)}]},
+]
+
+# ---- Store gfx_d3d: Batch 8 (40 Image, Builtin-Image, and Render-Target Boundary Functions) ----
+IMG_TOTAL_MEM_VA = 0x14444D21C
+IMG_LOADED_BYTES_VA = 0x142C64194
+EXTRA_IMG_A_VA = 0x14444DBF0
+EXTRA_IMG_B_VA = 0x14444D6A8
+EXTRA_IMG_C_VA = 0x14444E138
+RT_SHUTDOWN_STATE_VA = 0x14282E548
+IMG_PROG_NAMES_VA = 0x14091D800
+IMG_PROGS_VA = 0x14444D230
+IMG_HASH_TABLE_VA = 0x144449210
+EXTRACAM_SETTINGS_VA = 0x142C40090
+DEPTH_TEX_FMT_VA = 0x1427F2210
+
+IMG_SIGS = dict(PIPE_SIGS)
+IMG_SIGS.update({
+    ("ID3D11Device", 5 * 8): "ppp",
+    ("ID3D11Device", 6 * 8): "ppp",
+    ("ID3D11Device", 7 * 8): "ppp",
+    ("ID3D11Device", 9 * 8): "ppp",
+    ("ID3D11Device", 10 * 8): "ppp",
+    ("ID3D11DeviceContext", 48 * 8): "pippii",
+    ("ID3D11Resource", 10 * 8): "p",
+})
+IMG_DUMPS = dict(PIPE_DUMPS)
+IMG_DUMPS.update({
+    ("ID3D11Device", 5 * 8): {0: 44},
+    ("ID3D11Device", 6 * 8): {0: 36},
+    ("ID3D11Device", 7 * 8): {1: 24},
+    ("ID3D11Device", 9 * 8): {1: 20},
+    ("ID3D11Device", 10 * 8): {1: 20},
+})
+
+PROG_NAME_STR_OBJ = BUF_BASE + 0xB800
+VOL_MAP_BUF_OBJ = BUF_BASE + 0xB900
+PIXELS_SRC_OBJ = BUF_BASE + 0xBA00
+RT_TARGET_OBJ = BUF_BASE + 0xBB00
+
+
+def setup_img_device(w, busy=0, row_pitch=8, mip_levels=2):
+    model = ComModel(IMG_SIGS, dumps=IMG_DUMPS)
+    model.install(w.m)
+
+    def create_out(slot_idx, kind):
+        def fn(call):
+            b = struct.unpack("<i", bytes(call.mu.mem_read(RETRY_VA, 4)))[0]
+            call.write(RETRY_VA, struct.pack("<i", max(b - 1, 0)))
+            call.out_object(slot_idx, kind)
+            return 0
+        return fn
+
+    model.results[("ID3D11Device", 5 * 8)] = create_out(2, "ID3D11Resource")
+    model.results[("ID3D11Device", 6 * 8)] = create_out(2, "ID3D11Resource")
+    model.results[("ID3D11Device", 7 * 8)] = create_out(2, "ID3D11View")
+    model.results[("ID3D11Device", 9 * 8)] = create_out(2, "ID3D11View")
+    model.results[("ID3D11Device", 10 * 8)] = create_out(2, "ID3D11View")
+
+    res_obj = model.new("ID3D11Resource")
+    view_obj = model.new("ID3D11View")
+
+    def view_get_res(call):
+        call.write(call.arg(0), struct.pack("<Q", res_obj))
+        return 0
+
+    def res_get_desc(call):
+        call.write(call.arg(0), struct.pack("<11I", 4, 4, mip_levels, 1, 28, 1, 0, 0, 8, 0, 0))
+        return 0
+
+    def ctx_map(call):
+        call.write(call.arg(4), struct.pack("<QII", VOL_MAP_BUF_OBJ, row_pitch, row_pitch * 4))
+        return 0
+
+    model.results[("ID3D11View", 7 * 8)] = view_get_res
+    model.results[("ID3D11Resource", 10 * 8)] = res_get_desc
+    model.results[("ID3D11DeviceContext", 14 * 8)] = ctx_map
+
+    dev = model.new("ID3D11Device")
+    ctx = model.new("ID3D11DeviceContext")
+    w.write(DX_VA + 0x08, struct.pack("<Q", dev))
+    w.write(DX_VA + 0x10, struct.pack("<Q", ctx))
+    w.write(DX_VA + 0x3C7B8, struct.pack("<II", 1, 0))
+    w.write(RETRY_VA, struct.pack("<i", busy))
+    return model, view_obj, res_obj
+
+
+def image_release_setup(has_view=True, cat=3):
+    def run(w):
+        model, view_obj, _ = setup_img_device(w)
+        write_dvar(w, LOAD_DVAR_VA, DVAR_LOAD, True, 1, 1)
+        w.write(IMG_TOTAL_MEM_VA, struct.pack("<II", 10000, 20000))
+        w.write(IMG_LOADED_BYTES_VA, struct.pack("<I", 5000))
+        w.write(IMAGE_OBJ, b"\x00" * 0x68)
+        if has_view:
+            w.write(IMAGE_OBJ + 0x00, struct.pack("<Q", view_obj))
+        w.write(IMAGE_OBJ + 0x08, struct.pack("<BBBBBBBB", 3, 0, 5, 1, 0, 0, 0, cat))
+        w.write(IMAGE_OBJ + 0x10, struct.pack("<II", 1024, 2048))
+        w.write(IMAGE_OBJ + 0x4C, struct.pack("<I", 512))
+    return run
+
+
+def render_release_all_setup():
+    def run(w):
+        model, view_obj, _ = setup_img_device(w)
+        write_dvar(w, LOAD_DVAR_VA, DVAR_LOAD, True, 1, 1)
+        w.write(IMG_TOTAL_MEM_VA, struct.pack("<II", 50000, 50000))
+        w.write(IMG_LOADED_BYTES_VA, struct.pack("<I", 10000))
+        w.write(RT_SHUTDOWN_STATE_VA, struct.pack("<Q", 1))
+        w.write(TARGETS_VA, b"\x00" * (72 * 32))
+        w.write(TARGETS_VA + 0x00, struct.pack("<QQQ", IMAGE_OBJ, model.new("ID3D11View"), model.new("ID3D11View")))
+        w.write(IMAGE_OBJ, b"\x00" * 0x68)
+        w.write(IMAGE_OBJ + 0x00, struct.pack("<Q", view_obj))
+        w.write(EXTRA_IMG_A_VA, b"\x00" * 0x68)
+        w.write(EXTRA_IMG_A_VA + 0x0B, b"\x01")
+        w.write(EXTRA_IMG_B_VA, b"\x00" * 0x68)
+        w.write(EXTRA_IMG_B_VA + 0x0B, b"\x01")
+        w.write(EXTRA_IMG_C_VA, b"\x00" * 0x68)
+        w.write(EXTRA_IMG_C_VA + 0x0B, b"\x01")
+    return run
+
+
+def image_alloc_prog_setup(idx=4, collide=False):
+    def run(w):
+        w.write(PROG_NAME_STR_OBJ, b"$scene\x00")
+        w.write(IMG_PROG_NAMES_VA + idx * 8, struct.pack("<Q", PROG_NAME_STR_OBJ))
+        w.write(IMG_PROGS_VA + idx * 0x68, b"\x00" * 0x68)
+        w.write(IMG_HASH_TABLE_VA, b"\x00" * (2048 * 8))
+        if collide:
+            # prefill all slots with non-zero dummy or specific slot
+            for s in range(2048):
+                if s % 64 == 0:
+                    w.write(IMG_HASH_TABLE_VA + s * 8, struct.pack("<Q", IMAGE_OBJ))
+    return run
+
+
+def image_create_setup(dvar_on=True, ms_samples=1):
+    def run(w):
+        setup_img_device(w)
+        write_dvar(w, LOAD_DVAR_VA, DVAR_LOAD, True, 1, 1 if dvar_on else 0)
+        w.write(DX_VA + 0x3C7B8, struct.pack("<II", ms_samples, 0))
+        w.write(IMAGE_OBJ, b"\x00" * 0x68)
+        w.write(IMAGE_OBJ + 0x0C, struct.pack("<BB", 1, 2))
+    return run
+
+
+def image_upload_setup(is_vol=False, w_dim=2, h_dim=2, d_dim=2, row_pitch=8):
+    def run(w):
+        _, view_obj, _ = setup_img_device(w, 0, row_pitch=row_pitch, mip_levels=2)
+        w.write(IMAGE_OBJ, b"\x00" * 0x68)
+        w.write(IMAGE_OBJ + 0x00, struct.pack("<Q", view_obj))
+        w.write(IMAGE_OBJ + 0x08, struct.pack("<B", 4 if is_vol else 3))
+        w.write(IMAGE_OBJ + 0x18, struct.pack("<HHHB", w_dim, h_dim, d_dim, 2))
+        w.write(VOL_MAP_BUF_OBJ, b"\x00" * 0x100)
+        w.write(PIXELS_SRC_OBJ, bytes((i & 0xFF) for i in range(0x100)))
+    return run
+
+
+def render_target_create_setup(prog_name="$scene", ms_samples=1, is_target4=False):
+    def run(w):
+        _, view_obj, _ = setup_img_device(w)
+        write_dvar(w, LOAD_DVAR_VA, DVAR_LOAD, True, 1, 1)
+        w.write(DX_VA + 0x3C7B8, struct.pack("<II", ms_samples, 0))
+        w.write(DEPTH_TEX_FMT_VA, struct.pack("<I", 45))
+        w.write(PROG_NAME_STR_OBJ, prog_name.encode("ascii") + b"\x00")
+        for idx in range(40):
+            w.write(IMG_PROG_NAMES_VA + idx * 8, struct.pack("<Q", PROG_NAME_STR_OBJ))
+            w.write(IMG_PROGS_VA + idx * 0x68, b"\x00" * 0x68)
+            w.write(IMG_PROGS_VA + idx * 0x68 + 0x00, struct.pack("<Q", view_obj))
+            w.write(IMG_PROGS_VA + idx * 0x68 + 0x58, struct.pack("<Q", PROG_NAME_STR_OBJ))
+        w.write(IMG_HASH_TABLE_VA, b"\x00" * (2048 * 8))
+        w.write(TARGETS_VA, b"\x00" * (72 * 32))
+        w.write(RT_TARGET_OBJ, b"\x00" * 32)
+        w.write(EXTRACAM_SETTINGS_VA, b"\x00" * 24)
+    return run
+
+
+def extracam_shutdown_setup():
+    def run(w):
+        model, view_obj, _ = setup_img_device(w)
+        w.write(EXTRACAM_SETTINGS_VA, struct.pack("<6I", 1, 512, 512, 256, 256, 1))
+        w.write(TARGETS_VA, b"\x00" * (72 * 32))
+        for i in range(19, 25):
+            img_va = IMG_PROGS_VA + i * 0x68
+            w.write(img_va, b"\x00" * 0x68)
+            w.write(img_va + 0x0B, b"\x01")
+            w.write(TARGETS_VA + i * 32, struct.pack("<QQQHH4x", img_va, model.new("ID3D11View"), model.new("ID3D11View"), 256, 256))
+    return run
+
+
+CASES += [
+    {"name": "Image_Release", "ret": "void", "builds": STORE,
+     "inputs": [{"args": [IMAGE_OBJ], "setup": image_release_setup(hv, cat)}
+                for hv, cat in ((True, 3), (False, 0), (False, 4))]},
+    {"name": "sub_140753660", "ret": "void", "builds": STORE,
+     "fakes": {"Image_Release": lambda mu: None},
+     "inputs": [{"args": [], "setup": render_release_all_setup()}]},
+    {"name": "Image_AllocProg", "ret": "uint64", "builds": STORE,
+     "inputs": [{"args": [4, 5, 0], "setup": image_alloc_prog_setup(4, col)} for col in (False, True)]},
+    {"name": "Image_Create2DTexture_PC", "ret": "void", "builds": STORE,
+     "inputs": [{"args": [IMAGE_OBJ, 64, 32, 1, fl, fmt, 0], "setup": image_create_setup(True, ms)}
+                for fl, fmt, ms in ((3, 28, 1), (0x60003, 27, 4), (0x20003, 45, 1))]},
+    {"name": "Image_Create3DTexture_PC", "ret": "void", "builds": STORE,
+     "inputs": [{"args": [IMAGE_OBJ, 16, 16, 8, 1, 0, 28, 0], "setup": image_create_setup(True, 1)}]},
+    {"name": "Image_CreateCubeTexture_PC", "ret": "void", "builds": STORE,
+     "inputs": [{"args": [IMAGE_OBJ, 32, 1, 28, 0], "setup": image_create_setup(True, 1)}]},
+    {"name": "Store_ImageMipBytes", "ret": "int", "builds": STORE,
+     "inputs": [{"args": [fmt, 16, 8, 2]} for fmt in (10, 28, 55, 65, 71, 77, 999)]},
+    {"name": "Store_ImageTrackMemory", "ret": "void", "builds": STORE,
+     "inputs": [{"args": [IMAGE_OBJ, fl, 28, 16, 8, 1], "setup": image_create_setup(True, 1)}
+                for fl in (0, 1, 2, 4, 7)]},
+    {"name": "Store_ImageSetup", "ret": "void", "builds": STORE,
+     "fakes": {"Image_Create2DTexture_PC": lambda mu: None,
+               "Image_Create3DTexture_PC": lambda mu: None,
+               "Image_CreateCubeTexture_PC": lambda mu: None,
+               "Store_ImageTrackMemory": lambda mu: None},
+     "inputs": [{"args": [IMAGE_OBJ, 32, 32, 4, fl, 28, 0], "setup": image_create_setup(dv, 1)}
+                for dv in (False, True) for fl in (3, 7, 11)]},
+    {"name": "Store_ImageUploadVolume", "ret": "void", "builds": STORE, "imports": CRIT_IMPORTS,
+     "inputs": [{"args": [IMAGE_OBJ, 28, 0, PIXELS_SRC_OBJ], "setup": image_upload_setup(True, 2, 2, 2, rp)}
+                for rp in (8, 16)]},
+    {"name": "Store_ImageUploadData", "ret": "void", "builds": STORE, "imports": CRIT_IMPORTS,
+     "fakes": {"Store_ImageUploadVolume": lambda mu: None},
+     "inputs": [{"args": [IMAGE_OBJ, fmt, 0, 0, PIXELS_SRC_OBJ], "setup": image_upload_setup(iv, 2, 2, 2, 8)}
+                for iv, fmt in ((False, 28), (False, 999), (True, 28))]},
+    {"name": "Store_ImageSetupRenderTarget", "ret": "void", "builds": STORE,
+     "fakes": {"Image_AllocProg": lambda mu: IMG_PROGS_VA + 4 * 0x68,
+               "Store_ImageSetup": lambda mu: None},
+     "inputs": [{"args": [4, 1280, 720, fmt, ct, TARGETS_VA + 4 * 32 if t4 else RT_TARGET_OBJ],
+                 "setup": render_target_create_setup(pn, ms, t4)}
+                for pn, fmt, ct, ms, t4 in (("$scene", 27, 1, 4, True), ("$ssao_csz", 28, 1, 1, False), ("$depth", 45, 0, 1, False))]},
+    {"name": "Store_InitSizedTargetWithDepth", "ret": "void", "builds": STORE,
+     "fakes": {"Store_ImageSetupRenderTarget": lambda mu: None},
+     "inputs": [{"args": [0x1D, 512, 512, 0, 28, 0, RT_TARGET_OBJ], "setup": render_target_create_setup()}]},
+    {"name": "R_InitExtraCamRenderTargets", "ret": "void", "builds": STORE,
+     "fakes": {"Store_InitSizedTargetWithDepth": lambda mu: None},
+     "inputs": [{"args": [512, 512, 256, 256, 1], "setup": render_target_create_setup()}]},
+    {"name": "R_ShutdownExtraCamRenderTargets", "ret": "void", "builds": STORE,
+     "fakes": {"Image_Release": lambda mu: None},
+     "inputs": [{"args": [], "setup": extracam_shutdown_setup()}]},
+    {"name": "Image_Generate2D", "ret": "void", "builds": STORE,
+     "fakes": {"Store_ImageSetup": lambda mu: None, "Store_ImageUploadData": lambda mu: None},
+     "inputs": [{"args": [IMAGE_OBJ, 255, 128, 64, 32], "setup": image_create_setup()}]},
+]
+
+for _fn_name in (
+    "Image_LoadWhite",
+    "Image_LoadBlack",
+    "Image_LoadBlank",
+    "Image_LoadGray",
+    "Image_LoadLinearGray",
+    "Image_LoadIdentityNormalMap",
+    "Image_LoadWhiteTransparent",
+):
+    CASES.append({
+        "name": _fn_name, "ret": "void", "builds": STORE,
+        "fakes": {"Image_Generate2D": lambda mu: None},
+        "inputs": [{"args": [IMAGE_OBJ], "setup": image_create_setup()}],
+    })
+
+_LM_NAMES = {1: '?$Image_LoadLightmapIntensity@$00', 2: '?$Image_LoadLightmapIntensity@$01', 3: '?$Image_LoadLightmapIntensity@$02', 4: '?$Image_LoadLightmapIntensity@$03', 5: '?$Image_LoadLightmapIntensity@$04', 6: '?$Image_LoadLightmapIntensity@$05', 7: '?$Image_LoadLightmapIntensity@$06', 8: '?$Image_LoadLightmapIntensity@$07', 9: '?$Image_LoadLightmapIntensity@$08', 10: '?$Image_LoadLightmapIntensity@$09', 11: '?$Image_LoadLightmapIntensity@$0L', 12: '?$Image_LoadLightmapIntensity@$0M', 13: '?$Image_LoadLightmapIntensity@$0N', 14: '?$Image_LoadLightmapIntensity@$0O', 15: '?$Image_LoadLightmapIntensity@$0P', 17: '?$Image_LoadLightmapIntensity@$0BB', 18: '?$Image_LoadLightmapIntensity@$0BC', 19: '?$Image_LoadLightmapIntensity@$0BD', 21: '?$Image_LoadLightmapIntensity@$0BF', 23: '?$Image_LoadLightmapIntensity@$0BH', 25: '?$Image_LoadLightmapIntensity@$0BJ', 28: '?$Image_LoadLightmapIntensity@$0BM', 31: '?$Image_LoadLightmapIntensity@$0BP'}
+for _lm_n, _lm_sym in _LM_NAMES.items():
+    CASES.append({
+        "name": _lm_sym, "ret": "void", "builds": STORE,
+        "fakes": {"Store_ImageSetup": lambda mu: None, "Store_ImageUploadData": lambda mu: None},
+        "inputs": [{"args": [IMAGE_OBJ], "setup": image_create_setup()}],
+    })
+
+
+# --- Batch 9: r_state release, r_draw_lit, rb_draw3d emissive, Image_GetPicmip, r_material_consts, Material_Compare ---
+
+B9_CTX_OBJ = CMD_CTX_OBJ
+B9_SRC_OBJ = OBJECTS + 0x1000
+B9_STATE_OBJ = CMD_STATE_OBJ
+B9_VIEWINFO_OBJ = OBJECTS + 0x5000
+B9_CMDBUF_OBJ = OBJECTS + 0x6000
+B9_INPUT_OBJ = OBJECTS + 0x7000
+B9_BACKEND_OBJ = OBJECTS + 0x8000
+TREE_HEAD_OBJ = OBJECTS + 0xB000
+TREE_NODE1_OBJ = OBJECTS + 0xB040
+TREE_NODE2_OBJ = OBJECTS + 0xB080
+TREE_DUMMY_OBJ = OBJECTS + 0xB0C0
+DRAWLIST_ARR_OBJ = OBJECTS + 0xB100
+WORKER_DATA_OBJ = OBJECTS + 0xB800
+WORKER_CMD_OBJ = OBJECTS + 0xBC00
+PICMIP_OUT_OBJ = OBJECTS + 0xBC40
+CONST_BLOCK_OBJ = OBJECTS + 0xBC80
+MTL0_OBJ = OBJECTS + 0xBE00
+MTL1_OBJ = OBJECTS + 0xBF00
+TS0_OBJ = OBJECTS + 0xC000
+TS1_OBJ = OBJECTS + 0xC180
+TECH0_OBJ = OBJECTS + 0xC300
+TECH1_OBJ = OBJECTS + 0xC380
+PS0_OBJ = OBJECTS + 0xC400
+PS1_OBJ = OBJECTS + 0xC440
+VS0_OBJ = OBJECTS + 0xC480
+VS1_OBJ = OBJECTS + 0xC4C0
+ARGS0_OBJ = OBJECTS + 0xC500
+ARGS1_OBJ = OBJECTS + 0xC580
+CDEF0_OBJ = OBJECTS + 0xC600
+CDEF1_OBJ = OBJECTS + 0xC680
+STR_POOL_OBJ = OBJECTS + 0xC700
+MTL_PAIR_OBJ = OBJECTS + 0xC800
+PASS_PAIR_OBJ = OBJECTS + 0xC820
+OUT_TS_PAIR_OBJ = OBJECTS + 0xC840
+OUT_LIT_PAIR_OBJ = OBJECTS + 0xC860
+OUT_EM_PAIR_OBJ = OBJECTS + 0xC880
+
+
+def state_tree_erase_setup(has_nodes=True):
+    def setup(w):
+        # Head sentinel (isNil = 1)
+        w.write(TREE_HEAD_OBJ, struct.pack("<QQQBB6xQQ", TREE_HEAD_OBJ, TREE_HEAD_OBJ, TREE_HEAD_OBJ, 1, 1, 0, 0))
+        if has_nodes:
+            # Node1 with right child Node2 and left child Head
+            w.write(TREE_NODE2_OBJ, struct.pack("<QQQBB6xQQ", TREE_HEAD_OBJ, TREE_NODE1_OBJ, TREE_HEAD_OBJ, 0, 0, 20, 0))
+            w.write(TREE_NODE1_OBJ, struct.pack("<QQQBB6xQQ", TREE_HEAD_OBJ, TREE_HEAD_OBJ, TREE_NODE2_OBJ, 1, 0, 10, 0))
+        else:
+            w.write(TREE_NODE1_OBJ, struct.pack("<QQQBB6xQQ", TREE_HEAD_OBJ, TREE_HEAD_OBJ, TREE_HEAD_OBJ, 1, 1, 0, 0))
+    return setup
+
+
+PIPE_SIGS[("ID3D11DeviceContext", 114 * 8)] = "iq"
+
+def release_state_objects_setup():
+    def setup(w):
+        model = ComModel(PIPE_SIGS, dumps=PIPE_DUMPS); model.install(w.m)
+        s0 = model.new("ID3D11Resource")
+        s5 = model.new("ID3D11Resource")
+        b_obj = model.new("ID3D11Resource")
+        ds_obj = model.new("ID3D11Resource")
+        w.u64(0x142C48470 + 0 * 8, s0)
+        w.u64(0x142C48470 + 5 * 8, s5)
+        # s_blendStates (14324B3D0)
+        b_head = TREE_HEAD_OBJ
+        b_node = TREE_NODE1_OBJ
+        w.write(b_head, struct.pack("<QQQBB6xQQ", b_node, b_node, b_node, 1, 1, 0, 0))
+        w.write(b_node, struct.pack("<QQQBB6xQQ", b_head, b_head, b_head, 1, 0, 0x111, b_obj))
+        w.u64(0x14324B3D0, b_head)
+        w.u64(0x14324B3D8, 1)
+        # s_depthStencilStates (14324B3E0)
+        ds_head = TREE_NODE2_OBJ
+        ds_node = TREE_DUMMY_OBJ
+        w.write(ds_head, struct.pack("<QQQBB6xQQ", ds_node, ds_node, ds_node, 1, 1, 0, 0))
+        w.write(ds_node, struct.pack("<QQQBB6xQQ", ds_head, ds_head, ds_head, 1, 0, 0x222, ds_obj))
+        w.u64(0x14324B3E0, ds_head)
+        w.u64(0x14324B3E8, 1)
+    return setup
+
+
+def draw_lit_callback_setup(need_resolve=1, sonar_in_use=False, is_extra_cam=False, rt_id=4):
+    def setup(w):
+        w.u64(B9_CTX_OBJ, B9_SRC_OBJ)
+        w.u64(B9_CTX_OBJ + 8, B9_STATE_OBJ)
+        w.u64(0x14091DEF0, B9_SRC_OBJ)
+        w.u64(0x14091DEF8, B9_STATE_OBJ)
+        w.u64(B9_VIEWINFO_OBJ + 0x7A0, DRAWLIST_ARR_OBJ)
+        w.u64(B9_VIEWINFO_OBJ + 0x7A8, B9_INPUT_OBJ)
+        w.u8(B9_VIEWINFO_OBJ + 0x7B4, rt_id)
+        w.u8(B9_VIEWINFO_OBJ + 0x980, 1 if is_extra_cam else 0)
+        w.u8(B9_VIEWINFO_OBJ + 0xAF0, 1 if sonar_in_use else 0)
+        w.write(B9_VIEWINFO_OBJ + 0x150, struct.pack("<iiii", 0, 0, 1280, 720))
+        for i in range(29):
+            base = DRAWLIST_ARR_OBJ + i * 0x38
+            w.u64(base + 0x00, OBJECTS + 0x4000)
+            w.u32(base + 0x08, 12)
+            w.u32(base + 0x34, need_resolve)
+        for rtid in (4, 6, 7, 21, 22, 23, 24, 0x39):
+            rt_va = TARGETS_VA + rtid * 32
+            w.u64(rt_va + 0x00, IMG_PROGS_VA + rtid * 0x68)
+            w.write(rt_va + 0x18, struct.pack("<H", 1280))
+            w.write(rt_va + 0x1A, struct.pack("<H", 720))
+        # userData at TREE_DUMMY_OBJ
+        w.write(TREE_DUMMY_OBJ, struct.pack("<BB2xi", rt_id, 0, 18))
+    return setup
+
+
+def draw_lit_cmd_setup(draw_list_type=2, part_index=0, part_count=1):
+    def setup(w):
+        draw_lit_callback_setup(1, False, False, 4)(w)
+        model = ComModel(PIPE_SIGS, dumps=PIPE_DUMPS); model.install(w.m)
+        dev = model.new("ID3D11DeviceContext")
+        # GfxCmdBuf at WORKER_DATA_OBJ + 0x88 + 2 * 0x18
+        cmd_buf_va = WORKER_DATA_OBJ + 0x88 + 2 * 0x18
+        w.u64(cmd_buf_va + 0x00, dev)
+        w.u64(cmd_buf_va + 0x08, WORKER_DATA_OBJ + 0x400)
+        w.write(cmd_buf_va + 0x10, struct.pack("<H", 1))  # viewIndex = 1
+        w.write(cmd_buf_va + 0x12, struct.pack("<H", 2))  # deviceIndex = 2
+        # dx.cmdBuf[1].context[2] at 0x1427F1D80 + 0x520 + (1 * 0x53 + 2) * 8
+        idx = 1 * 0x53 + 2
+        w.u64(0x1427F1D80 + 0x520 + idx * 8, dev)
+        # DrawLitWorkerCmd
+        w.u64(WORKER_CMD_OBJ + 0x00, B9_BACKEND_OBJ)
+        w.u64(WORKER_CMD_OBJ + 0x08, WORKER_DATA_OBJ)
+        w.u64(WORKER_CMD_OBJ + 0x10, B9_VIEWINFO_OBJ)
+        w.u64(WORKER_CMD_OBJ + 0x18, DRAWLIST_ARR_OBJ)
+        w.u8(WORKER_CMD_OBJ + 0x20, part_index)
+        w.u8(WORKER_CMD_OBJ + 0x21, part_count)
+        w.u8(WORKER_CMD_OBJ + 0x22, 2)  # cmdBufType = 2
+        w.u8(WORKER_CMD_OBJ + 0x23, draw_list_type)
+    return setup
+
+
+def picmip_setup(no_picmip=0, semantic=2, picmip_val=2, bump_val=1, spec_val=3):
+    def setup(w):
+        w.u8(IMAGE_OBJ + 0x9, semantic)
+        w.u8(IMAGE_OBJ + 0xE, no_picmip)
+        w.u32(0x14444D210, picmip_val & 0xFFFFFFFF)
+        w.u32(0x14444D214, bump_val & 0xFFFFFFFF)
+        w.u32(0x14444D218, spec_val & 0xFFFFFFFF)
+    return setup
+
+
+def material_consts_setup(diff_mode=0):
+    def setup(w):
+        # Strings
+        w.write(STR_POOL_OBJ + 0x00, b"ps_lit_main\0")
+        w.write(STR_POOL_OBJ + 0x20, b"ps_lit_alt\0")
+        w.write(STR_POOL_OBJ + 0x40, b"vs_lit_main\0")
+        w.write(STR_POOL_OBJ + 0x60, b"ts_world_lit\0")
+        w.write(STR_POOL_OBJ + 0x80, b"flag_cloth\0")
+        w.write(STR_POOL_OBJ + 0xA0, b"mtl_alpha\0")
+        w.write(STR_POOL_OBJ + 0xC0, b"mtl_beta\0")
+        # Literal float vec4s
+        w.write(STR_POOL_OBJ + 0x100, struct.pack("<ffff", 1.0, 2.0, 3.0, 4.0))
+        w.write(STR_POOL_OBJ + 0x110, struct.pack("<ffff", 1.0, 2.0, 3.0, 5.0 if diff_mode == 1 else 4.0))
+        # Constant defs (0x20 each)
+        w.write(CDEF0_OBJ + 0x00, struct.pack("<I12sffff", 0x1111, b"c0\0", 0.5, 0.5, 0.5, 1.0))
+        w.write(CDEF0_OBJ + 0x20, struct.pack("<I12sffff", 0x2222, b"c1\0", 0.25, 0.5, 0.75, 1.0))
+        w.write(CDEF1_OBJ + 0x00, struct.pack("<I12sffff", 0x1111, b"c0\0", 0.5, 0.5, 0.5, 1.0))
+        w.write(CDEF1_OBJ + 0x20, struct.pack("<I12sffff", 0x2222, b"c1\0", 0.25, 0.5, 0.75, 2.0 if diff_mode == 2 else 1.0))
+        # Shader arguments (4 args: type 3, type 5, type 6, type 7)
+        w.write(ARGS0_OBJ + 0x00, struct.pack("<HHHHQ", 3, 0, 1, 0, 0))
+        w.write(ARGS0_OBJ + 0x10, struct.pack("<HHHHHBB4x", 5, 16, 1, 0, 42, 0, 1))
+        w.write(ARGS0_OBJ + 0x20, struct.pack("<HHHHQ", 6, 32, 1, 0, 0x2222))
+        w.write(ARGS0_OBJ + 0x30, struct.pack("<HHHHQ", 7, 16, 1, 0, STR_POOL_OBJ + 0x100))
+
+        w.write(ARGS1_OBJ + 0x00, struct.pack("<HHHHQ", 3, 0, 1, 0, 0))
+        w.write(ARGS1_OBJ + 0x10, struct.pack("<HHHHHBB4x", 5, 16, 1, 0, 43 if diff_mode == 3 else 42, 0, 1))
+        w.write(ARGS1_OBJ + 0x20, struct.pack("<HHHHQ", 6, 32, 1, 0, 0x2222))
+        w.write(ARGS1_OBJ + 0x30, struct.pack("<HHHHQ", 7, 16, 1, 0, STR_POOL_OBJ + 0x110))
+
+        w.u64(PS0_OBJ, STR_POOL_OBJ + 0x00)
+        w.u64(PS1_OBJ, STR_POOL_OBJ + (0x20 if diff_mode == 4 else 0x00))
+        w.u64(VS0_OBJ, STR_POOL_OBJ + 0x40)
+        w.u64(VS1_OBJ, STR_POOL_OBJ + 0x40)
+
+        # MaterialTechnique (passArray at +0x10)
+        for tech_va, ps_va, vs_va, args_va in ((TECH0_OBJ, PS0_OBJ, VS0_OBJ, ARGS0_OBJ), (TECH1_OBJ, PS1_OBJ, VS1_OBJ, ARGS1_OBJ)):
+            w.u64(tech_va + 0x00, STR_POOL_OBJ + 0x60)
+            w.write(tech_va + 0x08, struct.pack("<H", 0x04))  # flags
+            w.write(tech_va + 0x0A, struct.pack("<H", 1))     # passCount
+            # passArray[0] at +0x10
+            w.u64(tech_va + 0x10 + 0x08, vs_va)
+            w.u64(tech_va + 0x10 + 0x10, ps_va)
+            w.u8(tech_va + 0x10 + 0x18, 0)  # perPrimArgCount
+            w.u8(tech_va + 0x10 + 0x19, 1)  # perObjArgCount (skips arg[0])
+            w.u8(tech_va + 0x10 + 0x1A, 3)  # stableArgCount (args[1..3])
+            w.u64(tech_va + 0x10 + 0x20, args_va)
+
+        # MaterialTechniqueSet
+        for ts_va, tech_va in ((TS0_OBJ, TECH0_OBJ), (TS1_OBJ, TECH1_OBJ)):
+            w.u64(ts_va + 0x00, STR_POOL_OBJ + (0x80 if diff_mode == 5 else 0x60))
+            w.u64(ts_va + 0x10 + 0 * 8, tech_va)  # techniques[0] (prepass)
+            w.u64(ts_va + 0x10 + 3 * 8, 0)        # techniques[3] (emissive)
+            w.u64(ts_va + 0x10 + 4 * 8, tech_va)  # techniques[4] (lit)
+
+        # Material
+        for mtl_va, name_va, ts_va, cdef_va, sk in (
+            (MTL0_OBJ, STR_POOL_OBJ + 0xA0, TS0_OBJ, CDEF0_OBJ, 4),
+            (MTL1_OBJ, STR_POOL_OBJ + 0xC0, TS1_OBJ, CDEF1_OBJ, 5 if diff_mode == 6 else 4),
+        ):
+            w.u64(mtl_va + 0x00, name_va)
+            w.u32(mtl_va + 0x08, 0x02)     # gameFlags
+            w.u8(mtl_va + 0x0D, sk)        # sortKey
+            w.u8(mtl_va + 0x57, 0x09)      # stateFlags (bit 0 and bit 3 set)
+            w.u64(mtl_va + 0x60, ts_va)    # techniqueSet
+            w.u64(mtl_va + 0x70, cdef_va)  # constantTable
+
+        w.u64(MTL_PAIR_OBJ + 0, MTL0_OBJ)
+        w.u64(MTL_PAIR_OBJ + 8, MTL1_OBJ)
+        w.u64(PASS_PAIR_OBJ + 0, TECH0_OBJ + 0x10)
+        w.u64(PASS_PAIR_OBJ + 8, TECH1_OBJ + 0x10)
+    return setup
+
+
+from unicorn.x86_const import UC_X86_REG_RCX, UC_X86_REG_RDX
+def _strstr_import(m, mu):
+    hay_va = mu.reg_read(UC_X86_REG_RCX)
+    needle_va = mu.reg_read(UC_X86_REG_RDX)
+    hay = m.read_cstr(hay_va)
+    needle = m.read_cstr(needle_va)
+    idx = hay.find(needle)
+    return (hay_va + idx) if idx != -1 else 0
+
+
+STRSTR_IMPORTS = {"vcruntime140.dll!strstr": (_strstr_import, 2)}
+
+CASES.extend([
+    {"name": "Store_StateTreeErase", "ret": "void", "builds": STORE,
+     "fakes": {"??3@YAXPEAX_K@Z": lambda mu: None},
+     "observe": {"??3@YAXPEAX_K@Z": "qq"},
+     "inputs": [{"args": [0x14324B3D0, 0x14324B3D0, TREE_NODE1_OBJ], "setup": state_tree_erase_setup(hn)}
+                for hn in (False, True)]},
+    {"name": "Store_ReleaseStateObjects", "ret": "void", "builds": STORE,
+     "fakes": {"Store_StateTreeErase": lambda mu: None, "??3@YAXPEAX_K@Z": lambda mu: None},
+     "inputs": [{"args": [], "setup": release_state_objects_setup()}]},
+    {"name": "R_DrawSonarCallback", "ret": "void", "builds": STORE,
+     "fakes": {"R_SetRenderTarget": lambda mu: None, "R_DrawSurfs": lambda mu: None},
+     "inputs": [{"args": [0, B9_CTX_OBJ, B9_VIEWINFO_OBJ], "setup": draw_lit_callback_setup()}]},
+    {"name": "R_DrawLitQuasiOpaqueCallback", "ret": "void", "builds": STORE, "imports": CRIT_IMPORTS,
+     "fakes": {"R_SetRenderTarget": lambda mu: None, "R_Resolve": lambda mu: None, "R_DrawSurfs": lambda mu: None},
+     "inputs": [{"args": [0, B9_CTX_OBJ, B9_VIEWINFO_OBJ], "setup": draw_lit_callback_setup(nr)} for nr in (0, 1)]},
+    {"name": "R_DrawTransCallback", "ret": "void", "builds": STORE, "imports": CRIT_IMPORTS,
+     "fakes": {"R_SetRenderTarget": lambda mu: None, "R_Resolve": lambda mu: None, "R_DrawSurfs": lambda mu: None},
+     "inputs": [{"args": [TREE_DUMMY_OBJ, B9_CTX_OBJ, B9_VIEWINFO_OBJ], "setup": draw_lit_callback_setup(nr, False, False, af)}
+                for nr, af in ((0, 0), (1, 1))]},
+    {"name": "R_DrawViewModelTransCallback", "ret": "void", "builds": STORE, "imports": CRIT_IMPORTS,
+     "fakes": {"R_SetRenderTarget": lambda mu: None, "R_Resolve": lambda mu: None, "R_DrawSurfs": lambda mu: None},
+     "inputs": [{"args": [0, B9_CTX_OBJ, B9_VIEWINFO_OBJ], "setup": draw_lit_callback_setup(nr, sn)}
+                for nr, sn in ((0, False), (1, True))]},
+    {"name": "R_PostBlurCallback", "ret": "void", "builds": STORE,
+     "fakes": {"R_SetRenderTarget": lambda mu: None, "R_DrawSurfs": lambda mu: None},
+     "inputs": [{"args": [TREE_DUMMY_OBJ, B9_CTX_OBJ, B9_VIEWINFO_OBJ], "setup": draw_lit_callback_setup(0, sn)}
+                for sn in (False, True)]},
+    {"name": "R_DrawEmissiveOpaqueCallback", "ret": "void", "builds": STORE,
+     "fakes": {"R_SetRenderTarget": lambda mu: None, "R_DrawSurfs": lambda mu: None},
+     "inputs": [{"args": [0, B9_CTX_OBJ, B9_VIEWINFO_OBJ], "setup": draw_lit_callback_setup(0, sn)}
+                for sn in (False, True)]},
+    {"name": "R_DrawEmissiveFXCallback", "ret": "void", "builds": STORE,
+     "fakes": {"R_SetRenderTarget": lambda mu: None, "R_Resolve": lambda mu: None, "R_DrawSurfs": lambda mu: None},
+     "inputs": [{"args": [TREE_DUMMY_OBJ, B9_CTX_OBJ, B9_VIEWINFO_OBJ], "setup": draw_lit_callback_setup(nr, False, ec, rt)}
+                for nr, ec, rt in ((0, False, 4), (1, False, 5), (1, True, 4))]},
+    {"name": "R_DrawLit", "ret": "void", "builds": STORE,
+     "fakes": {"R_InitCmdBufSourceState": lambda mu: None, "R_SetDebugShaderFeatures": lambda mu: None, "R_DrawCall": lambda mu: None},
+     "inputs": [{"args": [B9_VIEWINFO_OBJ, B9_CMDBUF_OBJ, dt], "setup": draw_lit_callback_setup()} for dt in (2, 5, 9, 12, 13, 99)]},
+    {"name": "R_DrawLitBsp", "ret": "void", "builds": STORE,
+     "fakes": {"R_InitCmdBufSourceState": lambda mu: None, "R_SetDebugShaderFeatures": lambda mu: None, "R_DrawCall": lambda mu: None},
+     "inputs": [{"args": [B9_VIEWINFO_OBJ, B9_CMDBUF_OBJ, dt], "setup": draw_lit_callback_setup()} for dt in (0, 3, 7, 10, 99)]},
+    {"name": "R_DrawLitStaticModel", "ret": "void", "builds": STORE,
+     "fakes": {"R_InitCmdBufSourceState": lambda mu: None, "R_SetDebugShaderFeatures": lambda mu: None, "R_DrawCall": lambda mu: None},
+     "inputs": [{"args": [B9_VIEWINFO_OBJ, B9_CMDBUF_OBJ, dt], "setup": draw_lit_callback_setup()} for dt in (1, 4, 8, 11, 99)]},
+    {"name": "R_DrawSonar", "ret": "void", "builds": STORE,
+     "fakes": {"R_InitCmdBufSourceState": lambda mu: None, "R_SetDebugShaderFeatures": lambda mu: None, "R_DrawCall": lambda mu: None},
+     "inputs": [{"args": [B9_VIEWINFO_OBJ, B9_CMDBUF_OBJ], "setup": draw_lit_callback_setup()}]},
+    {"name": "R_DrawLitQuasiOpaque", "ret": "void", "builds": STORE,
+     "fakes": {"R_InitCmdBufSourceState": lambda mu: None, "R_SetDebugShaderFeatures": lambda mu: None, "R_DrawCall": lambda mu: None},
+     "inputs": [{"args": [B9_VIEWINFO_OBJ, B9_CMDBUF_OBJ], "setup": draw_lit_callback_setup()}]},
+    {"name": "R_DrawTransInternal", "ret": "void", "builds": STORE,
+     "fakes": {"R_InitCmdBufSourceState": lambda mu: None, "R_SetDebugShaderFeatures": lambda mu: None, "R_DrawCall": lambda mu: None},
+     "inputs": [{"args": [B9_VIEWINFO_OBJ, B9_CMDBUF_OBJ, af], "setup": draw_lit_callback_setup()} for af in (0, 1)]},
+    {"name": "R_DrawTrans", "ret": "void", "builds": STORE,
+     "fakes": {"R_DrawTransInternal": lambda mu: None},
+     "inputs": [{"args": [B9_VIEWINFO_OBJ, B9_CMDBUF_OBJ], "setup": draw_lit_callback_setup()}]},
+    {"name": "R_DrawTransPostFX", "ret": "void", "builds": STORE,
+     "fakes": {"R_DrawTransInternal": lambda mu: None},
+     "inputs": [{"args": [B9_VIEWINFO_OBJ, B9_CMDBUF_OBJ], "setup": draw_lit_callback_setup()}]},
+    {"name": "R_DrawViewModelTrans", "ret": "void", "builds": STORE,
+     "fakes": {"R_InitCmdBufSourceState": lambda mu: None, "R_SetDebugShaderFeatures": lambda mu: None, "R_DrawCall": lambda mu: None},
+     "inputs": [{"args": [B9_VIEWINFO_OBJ, B9_CMDBUF_OBJ], "setup": draw_lit_callback_setup()}]},
+    {"name": "R_DrawPostBlur", "ret": "void", "builds": STORE,
+     "fakes": {"R_InitCmdBufSourceState": lambda mu: None, "R_SetDebugShaderFeatures": lambda mu: None, "R_DrawCall": lambda mu: None},
+     "inputs": [{"args": [B9_VIEWINFO_OBJ, B9_CMDBUF_OBJ, 4], "setup": draw_lit_callback_setup()}]},
+    {"name": "R_DrawEmissiveOpaque", "ret": "void", "builds": STORE,
+     "fakes": {"R_InitCmdBufSourceState": lambda mu: None, "R_SetDebugShaderFeatures": lambda mu: None, "R_DrawCall": lambda mu: None},
+     "inputs": [{"args": [B9_VIEWINFO_OBJ, B9_CMDBUF_OBJ], "setup": draw_lit_callback_setup()}]},
+    {"name": "R_DrawEmissiveFXInternal", "ret": "void", "builds": STORE,
+     "fakes": {"R_InitCmdBufSourceState": lambda mu: None, "R_SetDebugShaderFeatures": lambda mu: None, "R_DrawCall": lambda mu: None},
+     "inputs": [{"args": [B9_VIEWINFO_OBJ, B9_CMDBUF_OBJ, 18, 2, 4], "setup": draw_lit_callback_setup()}]},
+    {"name": "R_DrawEmissiveFX", "ret": "void", "builds": STORE,
+     "fakes": {"R_DrawEmissiveFXInternal": lambda mu: None},
+     "inputs": [{"args": [B9_VIEWINFO_OBJ, B9_CMDBUF_OBJ], "setup": draw_lit_callback_setup()}]},
+    {"name": "R_DrawViewmodelFX", "ret": "void", "builds": STORE,
+     "fakes": {"R_DrawEmissiveFXInternal": lambda mu: None},
+     "inputs": [{"args": [B9_VIEWINFO_OBJ, B9_CMDBUF_OBJ], "setup": draw_lit_callback_setup()}]},
+    {"name": "R_DrawLitCmd", "ret": "void", "builds": STORE,
+     "fakes": {"R_DrawLit": lambda mu: None, "R_DrawSonar": lambda mu: None, "R_DrawTrans": lambda mu: None,
+               "R_DrawTransPostFX": lambda mu: None, "R_DrawLitQuasiOpaque": lambda mu: None,
+               "R_DrawEmissiveOpaque": lambda mu: None, "R_DrawEmissiveFX": lambda mu: None,
+               "R_DrawViewmodelFX": lambda mu: None, "R_DrawViewModelTrans": lambda mu: None},
+     "inputs": [{"args": [WORKER_CMD_OBJ], "setup": draw_lit_cmd_setup(dt, pi, pc)}
+                for dt, pi, pc in ((2, 0, 1), (6, 0, 2), (14, 1, 2), (16, 0, 1), (17, 0, 1), (18, 0, 1), (20, 0, 1), (21, 0, 1))]},
+    {"name": "R_DrawLitBspCmd", "ret": "void", "builds": STORE,
+     "fakes": {"R_DrawLitBsp": lambda mu: None},
+     "inputs": [{"args": [WORKER_CMD_OBJ], "setup": draw_lit_cmd_setup(dt, pi, pc)}
+                for dt, pi, pc in ((0, 0, 1), (3, 0, 2), (7, 1, 2), (10, 0, 1))]},
+    {"name": "Image_GetPicmip", "ret": "void", "builds": STORE,
+     "inputs": [{"args": [IMAGE_OBJ, PICMIP_OUT_OBJ], "setup": picmip_setup(np, sem, pv, 1, 3)}
+                for np, sem, pv in ((1, 2, 2), (0, 0, 2), (0, 2, 2), (0, 2, -1), (0, 2, 5), (0, 5, 2), (0, 8, 2), (0, 15, 2), (0, 30, 2))]},
+    {"name": "R_GetPixelLiteralConsts", "ret": "void", "builds": STORE,
+     "inputs": [{"args": [MTL0_OBJ, TECH0_OBJ + 0x10, CONST_BLOCK_OBJ], "setup": material_consts_setup()}]},
+    {"name": "R_ComparePixelConsts", "ret": "int", "builds": STORE,
+     "inputs": [{"args": [MTL_PAIR_OBJ, PASS_PAIR_OBJ], "setup": material_consts_setup(dm)} for dm in (0, 1, 2, 3)]},
+    {"name": "R_DrawSurfStandardPrepassSortKey", "ret": "uint", "builds": STORE, "imports": STRSTR_IMPORTS,
+     "inputs": [{"args": [MTL0_OBJ], "setup": material_consts_setup(dm)} for dm in (0, 5)]},
+    {"name": "Material_CompareBySortKeyAndTechnique", "ret": "int", "builds": STORE,
+     "inputs": [{"args": [MTL0_OBJ, MTL1_OBJ, OUT_TS_PAIR_OBJ, OUT_LIT_PAIR_OBJ, OUT_EM_PAIR_OBJ],
+                 "setup": material_consts_setup(dm)} for dm in (0, 6)]},
+    {"name": "Material_Compare", "ret": "bool", "builds": STORE, "imports": STRSTR_IMPORTS,
+     "inputs": [{"args": [MTL0_OBJ, MTL1_OBJ], "setup": material_consts_setup(dm)} for dm in (0, 1, 3, 4, 6)]},
+])
+
+for _cb_sym in (
+    "?$R_DrawLitCallback@$01$0A@$03",
+    "?$R_DrawLitCallback@$04$00$03",
+    "?$R_DrawLitCallback@$08$0A@$07",
+    "?$R_DrawLitCallback@$0M@$00$07",
+    "?$R_DrawLitCallback@$0N@$00$06",
+):
+    CASES.append({
+        "name": _cb_sym, "ret": "void", "builds": STORE, "imports": CRIT_IMPORTS,
+        "fakes": {"R_SetRenderTarget": lambda mu: None, "R_Resolve": lambda mu: None, "R_DrawSurfs": lambda mu: None},
+        "inputs": [{"args": [0, B9_CTX_OBJ, B9_VIEWINFO_OBJ], "setup": draw_lit_callback_setup(nr)} for nr in (0, 1)],
+    })
+
+for _cb_sym in (
+    "?$R_DrawLitBspCallback@$0A@$0A@$03",
+    "?$R_DrawLitBspCallback@$02$00$03",
+    "?$R_DrawLitBspCallback@$06$0A@$07",
+    "?$R_DrawLitBspCallback@$09$00$07",
+):
+    CASES.append({
+        "name": _cb_sym, "ret": "void", "builds": STORE, "imports": CRIT_IMPORTS,
+        "fakes": {"R_SetRenderTarget": lambda mu: None, "R_Resolve": lambda mu: None, "R_DrawSurfsBsp": lambda mu: None},
+        "inputs": [{"args": [0, B9_CTX_OBJ, B9_VIEWINFO_OBJ], "setup": draw_lit_callback_setup(nr)} for nr in (0, 1)],
+    })
+
+for _cb_sym in (
+    "?$R_DrawLitStaticModelCallback@$00$0A@$03",
+    "?$R_DrawLitStaticModelCallback@$03$00$03",
+    "?$R_DrawLitStaticModelCallback@$07$0A@$07",
+    "?$R_DrawLitStaticModelCallback@$0L@$00$07",
+):
+    CASES.append({
+        "name": _cb_sym, "ret": "void", "builds": STORE, "imports": CRIT_IMPORTS,
+        "fakes": {"R_SetRenderTarget": lambda mu: None, "R_Resolve": lambda mu: None, "R_DrawSurfsStaticModel": lambda mu: None},
+        "inputs": [{"args": [0, B9_CTX_OBJ, B9_VIEWINFO_OBJ], "setup": draw_lit_callback_setup(nr)} for nr in (0, 1)],
+    })
+
+
+# --- Batch 10: 40 gfx_d3d shadows, filters, drawsurf, staticmodel, sky, fog, and command-buffer functions ---
+PIPE_SIGS.update({
+    ("ID3D11DeviceContext", 7 * 8): "iip",
+    ("ID3D11DeviceContext", 16 * 8): "iip",
+    ("ID3D11DeviceContext", 24 * 8): "i",
+    ("ID3D11DeviceContext", 50 * 8): "pp",
+    ("ID3D11DeviceContext", 58 * 8): "pi",
+})
+PIPE_DUMPS[("ID3D11DeviceContext", 50 * 8)] = {1: 16}
+
+B10_DVAR_SF_LIST = BUF_BASE + 0xC000
+B10_DVAR_SF_DRAW = BUF_BASE + 0xC080
+B10_DVAR_SORT_SM = BUF_BASE + 0xC100
+B10_DVAR_FULL_PP = BUF_BASE + 0xC180
+B10_CMDLIST_SLOT_OBJ = BUF_BASE + 0xC200
+B10_VEC_OBJ = BUF_BASE + 0xC280
+B10_SORT_IDX_OBJ = BUF_BASE + 0xC300
+B10_SORT_DIST_OBJ = BUF_BASE + 0xC380
+B10_WORLD_OBJ = BUF_BASE + 0xC400
+B10_SMODEL_INST_OBJ = BUF_BASE + 0xCA00
+B10_XMODEL_OBJ = BUF_BASE + 0xCC00
+B10_XSURF_OBJ = BUF_BASE + 0xCE00
+B10_QRCODE_OBJ = BUF_BASE + 0xD000
+B10_IMG_SRC_OBJ = BUF_BASE + 0xD100
+B10_IMG_DST_OBJ = BUF_BASE + 0xD300
+B10_INDICES_OBJ = BUF_BASE + 0xD500
+B10_DRAWSURF_POOL_OBJ = BUF_BASE + 0xD600
+B10_RET_DS_OBJ = BUF_BASE + 0xD700
+B10_JQ_BATCH_OBJ = BUF_BASE + 0xD800
+B10_JQ_WCMD_OBJ = BUF_BASE + 0xD980
+B10_CLIP_OBJ = BUF_BASE + 0xDA00
+B10_CB_USERDATA_OBJ = BUF_BASE + 0xDC00
+B10_SUNFLARE_DYN_OBJ = BUF_BASE + 0xDC80
+B10_TINT_OBJ = BUF_BASE + 0xDD00
+B10_BLIND_OUT_OBJ = BUF_BASE + 0xDD20
+B10_GLARE_OUT_OBJ = BUF_BASE + 0xDD40
+B10_TAP_OFF_OBJ = BUF_BASE + 0xDD80
+B10_TAP_W_OBJ = BUF_BASE + 0xDE00
+B10_FILTER_PASS_OBJ = BUF_BASE + 0xDE80
+B10_FILTER_OBJ = BUF_BASE + 0xE000
+B10_BACKEND_LARGE_OBJ = 0x143300000
+
+
+def b10_cmdbuf_setup(surf_count=4, cmd_valid=1, sf_mode=1, sf_draw=True, sonar_in_use=True, sonar_blur=2.0, post_bloom=False, extra_cam=False, wp_count=2):
+    def setup(w):
+        model = ComModel(PIPE_SIGS, dumps=PIPE_DUMPS); model.install(w.m)
+        dev = model.new("ID3D11DeviceContext")
+        cmd_list = model.new("ID3D11Resource")
+        rtv = model.new("ID3D11View")
+        dsv = model.new("ID3D11View")
+        w.u64(DX_VA + 0x10, dev)
+        w.u64(0x14283E658, B10_BACKEND_LARGE_OBJ)
+        w.u64(GLOBAL_STATE_VA + 0xD0, dev)
+        w.u8(GLOBAL_STATE_VA + 0x5404, 0x39)
+        w.u64(0x14091DEF0, GLOBAL_SOURCE_VA)
+        w.u64(0x14091DEF8, GLOBAL_STATE_VA)
+
+        write_dvar(w, 0x1427E7010, B10_DVAR_SF_LIST, True, 6, sf_mode)
+        write_dvar(w, 0x1427E7248, B10_DVAR_SF_DRAW, True, 1, 1 if sf_draw else 0)
+
+        for rtid in (4, 0x39, 0x3A):
+            rt_va = TARGETS_VA + rtid * 32
+            w.u64(rt_va + 0x00, IMG_PROGS_VA + rtid * 0x68)
+            w.u64(rt_va + 0x08, rtv)
+            w.u64(rt_va + 0x10, dsv)
+            w.write(rt_va + 0x18, struct.pack("<HH", 640, 360))
+
+        w.write(B9_VIEWINFO_OBJ + 0x150, struct.pack("<iiii", 0, 0, 1280, 720))
+        w.u32(B9_VIEWINFO_OBJ + 0x198, 0)
+        w.u32(B9_VIEWINFO_OBJ + 0x19C, 0)
+        w.u64(B9_VIEWINFO_OBJ + 0x7A0, DRAWLIST_ARR_OBJ)
+        w.u64(B9_VIEWINFO_OBJ + 0x7A8, B9_INPUT_OBJ)
+        w.u8(B9_VIEWINFO_OBJ + 0x7B4, 4)
+        w.u8(B9_VIEWINFO_OBJ + 0x980, 1 if extra_cam else 0)
+        w.u8(B9_VIEWINFO_OBJ + 0xAF0, 1 if sonar_in_use else 0)
+        w.write(B9_VIEWINFO_OBJ + 0xAF4, struct.pack("<f", sonar_blur))
+        w.u8(B9_VIEWINFO_OBJ + 0xC54, 1 if post_bloom else 0)
+
+        w.u32(0x143BFB094, wp_count)
+
+        for i in range(29):
+            base = DRAWLIST_ARR_OBJ + i * 0x38
+            w.u64(base + 0x00, B10_DRAWSURF_POOL_OBJ)
+            w.u32(base + 0x08, surf_count)
+
+        wdata_va = B10_BACKEND_LARGE_OBJ + 0x4BEA60
+        for idx in (0, 1, 2, 6, 17, 19, 22):
+            w.u32(wdata_va + idx * 4, cmd_valid)
+            slot_va = B10_CMDLIST_SLOT_OBJ + idx * 8
+            w.u64(slot_va, cmd_list)
+            w.u64(wdata_va + 0x88 + idx * 0x18 + 0x00, dev)
+            w.u64(wdata_va + 0x88 + idx * 0x18 + 0x08, slot_va)
+    return setup
+
+
+def b10_fog_setup(cur_density=0.5):
+    def setup(w):
+        fog_base = 0x1427F1138
+        w.write(fog_base, bytes((i & 0xFF) for i in range(0x1E4 * 2)))
+        w.write(fog_base + 2 * 0x50 + 0x1C, struct.pack("<f", cur_density))
+    return setup
+
+
+def b10_lod_setup(valid_bits=0x5):
+    def setup(w):
+        w.write(0x1427F18E0, struct.pack("<3f", 100.0, 200.0, 300.0))
+        w.write(0x1427F18E0 + 0x3C + 0 * 12, struct.pack("<3f", 10.0, 20.0, 30.0))
+        w.write(0x1427F18E0 + 0x3C + 2 * 12, struct.pack("<3f", 50.0, 60.0, 70.0))
+        w.u32(0x1427F18E0 + 0x6C, valid_bits)
+        w.write(B10_VEC_OBJ, struct.pack("<3f", 12.0, 24.0, 36.0))
+    return setup
+
+
+def b10_smodel_sort_setup():
+    def setup(w):
+        indices = [10, 20, 30, 40, 50, 60]
+        dists = [15.0, 80.0, 25.0, 90.0, 5.0, 60.0]
+        w.write(B10_SORT_IDX_OBJ, struct.pack("<6H", *indices))
+        w.write(B10_SORT_DIST_OBJ, struct.pack("<6f", *dists))
+    return setup
+
+
+def b10_smodel_world_setup(surf_flags=0x80, scale=0.5):
+    def setup(w):
+        w.u64(0x1428383F8, B10_WORLD_OBJ)
+        w.u32(B10_WORLD_OBJ + 0x458, 2)
+        w.u64(B10_WORLD_OBJ + 0x4E0, B10_SMODEL_INST_OBJ)
+        for i in range(2):
+            inst = B10_SMODEL_INST_OBJ + i * 0xD0
+            w.write(inst + 0x34, struct.pack("<f", scale * (i + 1)))
+            w.u64(inst + 0x38, B10_XMODEL_OBJ)
+        w.u8(B10_XMODEL_OBJ + 0x0A, 2)
+        w.u64(B10_XMODEL_OBJ + 0x40, B10_XSURF_OBJ)
+        w.write(B10_XMODEL_OBJ + 0x50 + 0x04, struct.pack("<HH", 2, 0))
+        w.write(B10_XSURF_OBJ + 0 * 0x70 + 0x02, struct.pack("<H", 0))
+        w.write(B10_XSURF_OBJ + 1 * 0x70 + 0x02, struct.pack("<H", surf_flags))
+    return setup
+
+
+def b10_drawsurf_setup(sort_on=True, sf_list=1, has_tech=True, game_flags=0, sort_key=24, overflow=False):
+    def setup(w):
+        write_dvar(w, 0x1427E7068, B10_DVAR_SORT_SM, True, 1, 1 if sort_on else 0)
+        write_dvar(w, 0x1427E7010, B10_DVAR_SF_LIST, True, 6, sf_list)
+        w.u8(0x142C402F0 + 5, 3)  # emissiveTechType = 3
+        w.u64(0x1427E7320, B10_BACKEND_LARGE_OBJ)
+        w.u32(B10_BACKEND_LARGE_OBJ + 0x4B59B4, 0)
+
+        w.u8(MTL0_OBJ + 0x08, game_flags)
+        w.u8(MTL0_OBJ + 0x0D, sort_key)
+        w.u64(MTL0_OBJ + 0x10, 0x1122334455667788)
+        w.u64(MTL0_OBJ + 0x60, TS0_OBJ)
+        w.u64(TS0_OBJ + 0x10 + 3 * 8, TECH0_OBJ if has_tech else 0)
+
+        keys = [90, 10, 70, 30, 50, 20, 80, 40, 60, 15, 85, 25]
+        w.write(B10_DRAWSURF_POOL_OBJ, struct.pack(f"<{len(keys)}Q", *keys))
+
+        scene_va = 0x14266D500
+        for reg in (1, 4, 8, 10, 15, 17, 20, 22, 24, 25, 26, 27, 28):
+            w.u32(scene_va + 0xDFD10 + reg * 4, 1 if overflow else 16)
+            w.u32(scene_va + 0xDFDD8 + reg * 4, 1 if overflow else 2)
+            w.u64(scene_va + 0xDFEA0 + reg * 8, B10_DRAWSURF_POOL_OBJ)
+    return setup
+
+
+def b10_qrcode_setup():
+    def setup(w):
+        for i in range(12):
+            w.write(0x142C3EDA0 + i * 4, struct.pack("<f", float(i + 1) * 0.5))
+        w.write(B10_QRCODE_OBJ, b"\x00" * 0xC0)
+    return setup
+
+
+def b10_resample_setup():
+    def setup(w):
+        src_bytes = bytes(((i * 37 + 13) & 0xFF) for i in range(64 * 3))
+        w.write(B10_IMG_SRC_OBJ, src_bytes)
+        w.write(B10_IMG_DST_OBJ, b"\x00" * (64 * 3))
+    return setup
+
+
+def b10_depth_cb_setup(cmd_type=26, data_size=0x20):
+    def setup(w):
+        model = ComModel(PIPE_SIGS, dumps=PIPE_DUMPS); model.install(w.m)
+        dev = model.new("ID3D11DeviceContext")
+        for i in range(4):
+            w.u64(DX_VA + 0x18 + i * 8, 0xCB00 + i)
+        cmd_buf_va = WORKER_DATA_OBJ + 0x88 + cmd_type * 0x18
+        w.u64(cmd_buf_va + 0x00, dev)
+        w.u64(cmd_buf_va + 0x08, B10_CMDLIST_SLOT_OBJ)
+        w.write(cmd_buf_va + 0x10, struct.pack("<HH", 1, 2))
+        idx = 1 * 0x53 + 2
+        w.u64(DX_VA + 0x520 + idx * 8, dev)
+
+        w.u32(B10_JQ_WCMD_OBJ + 0x08, data_size)
+        w.u64(B10_JQ_BATCH_OBJ + 0x08, WORKER_CMD_OBJ)
+        w.write(B10_JQ_BATCH_OBJ + 0x34, struct.pack("<Q", B10_JQ_WCMD_OBJ))
+        for dst in (WORKER_CMD_OBJ, B10_JQ_BATCH_OBJ + 0x40):
+            w.u64(dst + 0x00, B10_BACKEND_LARGE_OBJ)
+            w.u64(dst + 0x08, WORKER_DATA_OBJ)
+            w.u64(dst + 0x10, B9_VIEWINFO_OBJ)
+            w.u8(dst + 0x18, cmd_type)
+    return setup
+
+
+def b10_cull_box_setup(culled=False):
+    def setup(w):
+        w.write(B10_VEC_OBJ + 0x00, struct.pack("<3f", -10.0, -10.0, -10.0))
+        w.write(B10_VEC_OBJ + 0x10, struct.pack("<3f", 10.0, 10.0, 10.0))
+        w.u32(B10_CLIP_OBJ + 0x140, 2)
+        w.write(B10_CLIP_OBJ + 0x00, struct.pack("<4fI", 1.0, 0.0, 0.0, 20.0, 0))
+        w.write(B10_CLIP_OBJ + 0x14, struct.pack("<4fI", 0.0, 1.0, 0.0, -25.0 if culled else 25.0, 0))
+    return setup
+
+
+def b10_shadow_prepass_setup(clear_screen=1, part_idx=0, full_prepass=False):
+    def setup(w):
+        model = ComModel(PIPE_SIGS, dumps=PIPE_DUMPS); model.install(w.m)
+        dev = model.new("ID3D11DeviceContext")
+        rtv = model.new("ID3D11View")
+        dsv = model.new("ID3D11View")
+        w.u64(B9_CTX_OBJ, B9_SRC_OBJ)
+        w.u64(B9_CTX_OBJ + 8, B9_STATE_OBJ)
+        w.u64(B9_STATE_OBJ + 0xD0, dev)
+        w.u8(B9_STATE_OBJ + 0x5404, 15)
+        w.write(DX_VA + 0x3C7C0, struct.pack("<HH", 1024, 512))
+
+        write_dvar(w, SCALE_DVAR_VA, DVAR_SCALE, True, 2, struct.unpack("<I", struct.pack("<f", 2.0))[0])
+        write_dvar(w, BIAS_DVAR_VA, DVAR_BIAS, True, 6, 4)
+        write_dvar(w, 0x1427E6F78, B10_DVAR_FULL_PP, True, 1, 1 if full_prepass else 0)
+
+        for rtid in (4, 5, 15, 16):
+            rt_va = TARGETS_VA + rtid * 32
+            w.u64(rt_va + 0x08, rtv)
+            w.u64(rt_va + 0x10, dsv)
+            w.write(rt_va + 0x18, struct.pack("<HH", 1024, 1024))
+
+        w.u64(B9_VIEWINFO_OBJ + 0x7A0, DRAWLIST_ARR_OBJ)
+        w.u64(B9_VIEWINFO_OBJ + 0x7A8, B9_INPUT_OBJ)
+        w.u8(B9_VIEWINFO_OBJ + 0x7B4, 4)
+        w.write(B9_VIEWINFO_OBJ + 0x150, struct.pack("<4i", 0, 0, 1280, 720))
+        w.u64(B9_INPUT_OBJ + 0xF20, B10_BACKEND_LARGE_OBJ)
+
+        for i in range(30):
+            base = DRAWLIST_ARR_OBJ + i * 0x38
+            w.u64(base + 0x00, B10_DRAWSURF_POOL_OBJ)
+            w.u32(base + 0x08, 3 if (i % 2 == 0) else 0)
+            w.u8(base + 0x0C, 5)
+            w.u32(base + 0x28, 2)
+
+        spot_va = B10_BACKEND_LARGE_OBJ + 0x4D6510
+        w.u8(spot_va + 0x1B0, 16)
+        w.write(spot_va + 0x1B4, struct.pack("<4i", 0, 0, 512, 512))
+        w.u32(spot_va + 0x1E0, clear_screen)
+
+        sun_va = B10_BACKEND_LARGE_OBJ + 0x4D6140 + part_idx * 0x1E0
+        w.write(sun_va + 0x68, struct.pack("<f", 0.5))
+        w.u32(sun_va + 0x150, part_idx)
+        w.write(sun_va + 0x154, struct.pack("<4i", 16, 32, 512, 512))
+
+        w.u64(B10_CB_USERDATA_OBJ + 0x00, spot_va if clear_screen >= 0 else sun_va)
+        w.u64(B10_CB_USERDATA_OBJ + 0x08, DRAWLIST_ARR_OBJ)
+    return setup
+
+
+def b10_sky_setup(stereo=False, dot=0.9, frame_time=50):
+    def setup(w):
+        w.u8(DX_VA + 0x51, 1 if stereo else 0)
+        w.u64(0x1428383F8, B10_WORLD_OBJ)
+        w.u64(GLOBAL_SOURCE_VA + 0x1AE0, VIEW_PARMS_OBJ)
+        for r in range(4):
+            for c in range(4):
+                w.write(VIEW_PARMS_OBJ + 0x80 + (r * 4 + c) * 4, struct.pack("<f", 1.0 if r == c else 0.1 * (r + c + 1)))
+        w.write(VIEW_PARMS_OBJ + 0x110, struct.pack("<3f", 0.6, 0.8, 0.0))
+
+        sun_va = B10_WORLD_OBJ + 0x350
+        w.u64(sun_va + 0x10, MTL0_OBJ)
+        w.write(sun_va + 0x1C, struct.pack("<5fii", 10.0, 0.5, 40.0, 0.95, 0.8, 200, 400))
+        w.write(sun_va + 0x38, struct.pack("<3fii", 0.4, 0.9, 0.75, 100, 200))
+        w.write(sun_va + 0x4C, struct.pack("<3fii", 0.3, 0.85, 0.6, 150, 300))
+        w.write(sun_va + 0x60, struct.pack("<3f", 0.6, 0.8, 0.0))
+
+        w.write(TESS_VA + 0x2205A8, struct.pack("<ii", 0, 0))
+        w.write(B10_TINT_OBJ, struct.pack("<3f", 0.0, 0.0, 0.0))
+        w.write(B10_SUNFLARE_DYN_OBJ, struct.pack("<4fi2fH2x", 0.2, 1.0, 0.1, 0.1, 0, 0.8, dot, 0xFFFF))
+    return setup
+
+
+def b10_filter_setup(gpu_cnt=2, pass_cnt=2):
+    def setup(w):
+        model = ComModel(PIPE_SIGS, dumps=PIPE_DUMPS); model.install(w.m)
+        dev = model.new("ID3D11DeviceContext")
+        rtv = model.new("ID3D11View")
+        w.u64(GLOBAL_STATE_VA + 0xD0, dev)
+        w.u64(0x14091DEF0, GLOBAL_SOURCE_VA)
+        w.u64(0x14091DEF8, GLOBAL_STATE_VA)
+        w.u32(DX_VA + 0x3C7AC, gpu_cnt)
+        w.u32(0x14282E5C4, 720)
+        w.write(0x14282E5EC, struct.pack("<f", 1.0))
+        w.write(TESS_VA + 0x2205A8, struct.pack("<ii", 6, 4))
+
+        for i in range(8):
+            w.u64(0x1428384C0 + i * 8, MTL0_OBJ + i * 0x10)
+        for rtid in (4, 9, 10, 13):
+            rt_va = TARGETS_VA + rtid * 32
+            w.u64(rt_va + 0x00, IMG_PROGS_VA + rtid * 0x68)
+            w.u64(rt_va + 0x08, rtv)
+            w.write(rt_va + 0x18, struct.pack("<HHB", 320, 180, 0))
+
+        w.u32(B10_FILTER_OBJ + 0x00, pass_cnt)
+        for p in range(pass_cnt):
+            p_va = B10_FILTER_OBJ + 0x08 + p * 0xA0
+            w.u64(p_va + 0x00, MTL0_OBJ)
+            w.write(p_va + 0x08, struct.pack("<ffiii", 1.0, 1.0, 320, 180, 4))
+            for k in range(8):
+                w.write(p_va + 0x1C + k * 16, struct.pack("<4f", 0.01 * k, -0.01 * k, 0.0, 0.125))
+        w.u64(B10_FILTER_OBJ + 0x1408, IMAGE_OBJ)
+        w.u8(B10_FILTER_OBJ + 0x1410, 13)
+    return setup
+
+
+CASES.extend([
+    {"name": "R_DrawPostBlur_Target", "ret": "void", "builds": STORE, "imports": CRIT_IMPORTS,
+     "fakes": {"R_DrawPostBlur": lambda mu: None, "R_InitCmdBufState": lambda mu: None, "R_SetRenderTarget": lambda mu: None},
+     "inputs": [{"args": [B9_VIEWINFO_OBJ, 4], "setup": b10_cmdbuf_setup(sc)} for sc in (0, 3)]},
+    {"name": "R_DrawSuperflare", "ret": "void", "builds": STORE, "imports": CRIT_IMPORTS,
+     "fakes": {"R_DrawEmissiveFXInternal": lambda mu: None, "R_InitCmdBufState": lambda mu: None, "R_SetRenderTarget": lambda mu: None},
+     "inputs": [{"args": [B9_VIEWINFO_OBJ, 4, 1], "setup": b10_cmdbuf_setup(sc, 1, sfm, sfd)}
+                for sc, sfm, sfd in ((0, 1, True), (3, 0, True), (3, 1, False), (3, 1, True))]},
+    {"name": "RB_SonarRenderToTexture", "ret": "void", "builds": STORE, "imports": CRIT_IMPORTS,
+     "fakes": {"R_InitCmdBufSourceState": lambda mu: None, "R_InitCmdBufState": lambda mu: None,
+               "R_SetRenderTarget": lambda mu: None, "Sys_AssistAndWaitWorkerCmdInternal": lambda mu: None,
+               "R_DrawSonar": lambda mu: None, "RB_GaussianFilter": lambda mu: None, "R_ShutdownCmdBufState": lambda mu: None},
+     "inputs": [{"args": [B10_BACKEND_LARGE_OBJ, B9_VIEWINFO_OBJ], "setup": b10_cmdbuf_setup(sc, cv, 1, True, siu, sb)}
+                for sc, cv, siu, sb in ((0, 0, False, 0.0), (2, 1, True, 2.0), (2, 0, True, 0.0))]},
+    {"name": "RB_DrawLitCommandBuffer", "ret": "int", "builds": STORE, "imports": CRIT_IMPORTS,
+     "fakes": {"?va@@YAPEADPEBDZZ": lambda mu: STR_POOL_OBJ,
+               "Sys_AssistAndWaitWorkerCmdInternal": lambda mu: None, "R_DrawLit": lambda mu: None},
+     "inputs": [{"args": [B10_BACKEND_LARGE_OBJ, B9_VIEWINFO_OBJ, 2, 1, 0x1407671F0, 2, STR_POOL_OBJ, 2, 0],
+                 "setup": b10_cmdbuf_setup(sc, cv)} for sc, cv in ((0, 0), (4, 1), (4, 0))]},
+    {"name": "RB_DrawMiscCommandBuffer", "ret": "void", "builds": STORE, "imports": CRIT_IMPORTS,
+     "fakes": {"?va@@YAPEADPEBDZZ": lambda mu: STR_POOL_OBJ,
+               "Sys_AssistAndWaitWorkerCmdInternal": lambda mu: None, "R_DrawSonar": lambda mu: None},
+     "inputs": [{"args": [B10_BACKEND_LARGE_OBJ, B9_VIEWINFO_OBJ, 6, 0x140767610, STR_POOL_OBJ, 6, 0],
+                 "setup": b10_cmdbuf_setup(sc, cv)} for sc, cv in ((0, 0), (4, 1), (4, 0))]},
+    {"name": "RB_DrawWaypoints", "ret": "void", "builds": STORE, "imports": CRIT_IMPORTS,
+     "fakes": {"R_InitCmdBufSourceState": lambda mu: None, "R_InitCmdBufState": lambda mu: None,
+               "R_SetRenderTarget": lambda mu: None, "R_BeginView": lambda mu: None,
+               "RB_DrawWaypoints_Client": lambda mu: None, "R_ShutdownCmdBufState": lambda mu: None},
+     "inputs": [{"args": [B9_VIEWINFO_OBJ, 4], "setup": b10_cmdbuf_setup(2, 0, 1, True, False, 0.0, pb, ec, wpc)}
+                for pb, ec, wpc in ((False, True, 2), (False, False, 0), (True, False, 2), (False, False, 2))]},
+    {"name": "R_SetFogFromServer", "ret": "void", "builds": STORE,
+     "inputs": [{"args": [0, ("f", 10.0), ("f", 0.2), ("f", 0.4), ("f", 0.6), ("f", 0.05), ("f", 0.1), ("f", 50.0),
+                          ("f", 1.0), ("f", 0.8), ("f", 0.7), ("f", 0.5), ("f", 0.0), ("f", 1.0), ("f", 0.0),
+                          ("f", 15.0), ("f", 45.0), ("f", 0.9)],
+                 "setup": b10_fog_setup()}]},
+    {"name": "R_SwitchFog", "ret": "void", "builds": STORE,
+     "inputs": [{"args": [0, 1, 1000, tt], "setup": b10_fog_setup(cd)}
+                for cd, tt in ((0.5, 250), (0.5, 0), (0.0, 250))]},
+    {"name": "R_GetBaseLodDist", "ret": "float", "builds": STORE,
+     "inputs": [{"args": [B10_VEC_OBJ], "setup": b10_lod_setup(vb)} for vb in (0, 1, 5)]},
+    {"name": "R_StaticModelCameraDistSort", "ret": "void", "builds": STORE,
+     "inputs": [{"args": [B10_SORT_IDX_OBJ, B10_SORT_DIST_OBJ, cnt], "setup": b10_smodel_sort_setup()} for cnt in (0, 3, 6)]},
+    {"name": "R_GetStaticModelId", "ret": "uint", "builds": STORE,
+     "inputs": [{"args": [0, 0], "setup": b10_smodel_world_setup(fl)} for fl in (0x00, 0x80)]},
+    {"name": "R_SortAllStaticModelSurfacesCamera", "ret": "void", "builds": STORE,
+     "fakes": {"R_SortDrawSurfs": lambda mu: None},
+     "inputs": [{"args": [], "setup": b10_drawsurf_setup(so)} for so in (False, True)]},
+    {"name": "R_FixupSmodelCullOutDists", "ret": "void", "builds": STORE,
+     "fakes": {"XModelGetLodOutDist": lambda mu: mu.reg_write(X.UC_X86_REG_XMM0, struct.unpack("<I", struct.pack("<f", 500.0))[0])},
+     "inputs": [{"args": [], "setup": b10_smodel_world_setup(0, sc)} for sc in (0.5, 2.0)]},
+    {"name": "Image_Register_FastFile", "ret": "uint64", "builds": STORE,
+     "fakes": {"DB_FindXAssetHeader": lambda mu: IMAGE_OBJ},
+     "inputs": [{"args": [STR_POOL_OBJ, 0], "setup": b10_drawsurf_setup()}]},
+    {"name": "Image_Register", "ret": "uint64", "builds": STORE,
+     "fakes": {"Image_Register_FastFile": lambda mu: IMAGE_OBJ},
+     "inputs": [{"args": [STR_POOL_OBJ, 0], "setup": b10_drawsurf_setup()}]},
+    {"name": "R_QRCode_SetupBackendData", "ret": "void", "builds": STORE,
+     "inputs": [{"args": [B10_QRCODE_OBJ], "setup": b10_qrcode_setup()}]},
+    {"name": "R_ResampleImageDown1D", "ret": "void", "builds": STORE,
+     "inputs": [{"args": [8, 4, 1, 3, B10_IMG_SRC_OBJ, B10_IMG_DST_OBJ], "setup": b10_resample_setup()}]},
+    {"name": "R_UpsampleImage1D", "ret": "void", "builds": STORE,
+     "inputs": [{"args": [4, 8, 1, 3, B10_IMG_SRC_OBJ, B10_IMG_DST_OBJ], "setup": b10_resample_setup()}]},
+    {"name": "R_ResampleImage", "ret": "void", "builds": STORE,
+     "inputs": [{"args": [ow, oh, nw, nh, 3, B10_IMG_SRC_OBJ], "setup": b10_resample_setup()}
+                for ow, oh, nw, nh in ((4, 4, 2, 2), (2, 2, 4, 4))]},
+    {"name": "R_AddCodeMeshDrawSurf", "ret": "void", "builds": STORE,
+     "inputs": [{"args": [MTL0_OBJ, B10_INDICES_OBJ, 12, 4, 2, STR_POOL_OBJ, 24, dh],
+                 "setup": b10_drawsurf_setup(True, 1, ht, gf, sk, ov)}
+                for dh, ht, gf, sk, ov in ((False, False, 0, 24, False), (False, True, 0, 24, False), (True, True, 0, 48, False), (False, True, 0, 24, True))]},
+    {"name": "R_AddCodeMeshDrawSurf_UseIndices", "ret": "void", "builds": STORE,
+     "inputs": [{"args": [MTL0_OBJ, B10_INDICES_OBJ, 12, 0, 0, STR_POOL_OBJ, 24, dh, sf],
+                 "setup": b10_drawsurf_setup(True, 1, True, 0, 24, ov)}
+                for dh, sf, ov in ((False, False, False), (True, False, False), (False, True, False), (False, False, True))]},
+    {"name": "R_AddGlassDrawSurf", "ret": "uint64", "builds": STORE,
+     "inputs": [{"args": [MTL0_OBJ, B10_INDICES_OBJ, 9, B10_RET_DS_OBJ],
+                 "setup": b10_drawsurf_setup(True, 1, True, 0, 24, ov)} for ov in (False, True)]},
+    {"name": "R_AddParticleCloudDrawSurf", "ret": "bool", "builds": STORE,
+     "inputs": [{"args": [3, MTL0_OBJ], "setup": b10_drawsurf_setup(True, 1, ht, 0, sk, ov)}
+                for ht, sk, ov in ((False, 24, False), (True, 24, False), (True, 48, False), (True, 24, True))]},
+    {"name": "R_SortDrawSurfs", "ret": "void", "builds": STORE,
+     "inputs": [{"args": [B10_DRAWSURF_POOL_OBJ, cnt], "setup": b10_drawsurf_setup()} for cnt in (1, 5, 12)]},
+    {"name": "r_draw_depthCallback", "ret": "int", "builds": STORE,
+     "fakes": {"R_DrawSunShadowMap": lambda mu: None, "R_DrawSpotShadowMap": lambda mu: None,
+               "R_DepthPrepass": lambda mu: None, "jqFreeBatchData": lambda mu: None},
+     "inputs": [{"args": [B10_JQ_BATCH_OBJ], "setup": b10_depth_cb_setup(ct, ds)}
+                for ct, ds in ((26, 0x20), (28, 0x20), (32, 0x100))]},
+    {"name": "R_CullBoxLeaf", "ret": "int", "builds": STORE,
+     "inputs": [{"args": [B10_VEC_OBJ, B10_VEC_OBJ + 0x10, B10_CLIP_OBJ], "setup": b10_cull_box_setup(c)}
+                for c in (False, True)]},
+    {"name": "R_DrawSpotShadowMapCallback", "ret": "void", "builds": STORE,
+     "fakes": {"R_SetRenderTarget": lambda mu: None, "R_DrawSurfsDepthOnly": lambda mu: None},
+     "inputs": [{"args": [B10_CB_USERDATA_OBJ, B9_CTX_OBJ, B9_VIEWINFO_OBJ], "setup": b10_shadow_prepass_setup(cs)}
+                for cs in (0, 1)]},
+    {"name": "R_DrawSpotShadowMap", "ret": "void", "builds": STORE,
+     "fakes": {"R_InitCmdBufSourceState": lambda mu: None, "R_DrawCall": lambda mu: None},
+     "inputs": [{"args": [B9_VIEWINFO_OBJ, 0, B9_CMDBUF_OBJ], "setup": b10_shadow_prepass_setup()}]},
+    {"name": "SunFlareDynamic_ctor", "ret": "uint64", "builds": STORE,
+     "inputs": [{"args": [B10_SUNFLARE_DYN_OBJ], "setup": b10_sky_setup()}]},
+    {"name": "RB_SunBillboard", "ret": "void", "builds": STORE,
+     "inputs": [{"args": [("f", 0.05), ("f", 0.08), 0xFFAABBCC], "setup": b10_sky_setup()}]},
+    {"name": "RB_DrawSunFlare", "ret": "void", "builds": STORE,
+     "fakes": {"RB_SetTessTechnique": lambda mu: None, "RB_SetIdentity": lambda mu: None, "RB_SunBillboard": lambda mu: None},
+     "inputs": [{"args": [B10_TINT_OBJ, B10_SUNFLARE_DYN_OBJ, ft], "setup": b10_sky_setup(st, dt, ft)}
+                for st, dt, ft in ((True, 0.9, 50), (False, 0.2, 50), (False, 0.8, 50), (False, 0.99, 0))]},
+    {"name": "RB_CalcSunBlind", "ret": "void", "builds": STORE,
+     "inputs": [{"args": [B10_SUNFLARE_DYN_OBJ, ft, B10_BLIND_OUT_OBJ, B10_GLARE_OUT_OBJ], "setup": b10_sky_setup(False, 0.9, ft)}
+                for ft in (0, 50)]},
+    {"name": "R_DepthPrepassCallback", "ret": "void", "builds": STORE,
+     "fakes": {"R_SetRenderTarget": lambda mu: None, "R_DrawSurfsDepthOnly": lambda mu: None},
+     "inputs": [{"args": [0, B9_CTX_OBJ, B9_VIEWINFO_OBJ], "setup": b10_shadow_prepass_setup(1, 0, fp)}
+                for fp in (False, True)]},
+    {"name": "R_DepthPrepass", "ret": "void", "builds": STORE,
+     "fakes": {"R_InitCmdBufSourceState": lambda mu: None, "R_DrawCall": lambda mu: None},
+     "inputs": [{"args": [B9_VIEWINFO_OBJ, B9_CMDBUF_OBJ], "setup": b10_shadow_prepass_setup()}]},
+    {"name": "RB_GaussianFilterPoints1D", "ret": "int", "builds": STORE,
+     "imports": {"api-ms-win-crt-math-l1-1-0.dll!expf": (
+         lambda m, mu: mu.reg_write(X.UC_X86_REG_XMM0, struct.unpack("<I", struct.pack("<f", 0.5))[0]), 0)},
+     "inputs": [{"args": [("f", 2.0), sr, 320, tl, B10_TAP_OFF_OBJ, B10_TAP_W_OBJ], "setup": b10_filter_setup()}
+                for sr, tl in ((320, 0), (320, 2), (640, 4))]},
+    {"name": "RB_GenerateGaussianFilter2D", "ret": "void", "builds": STORE,
+     "imports": {"api-ms-win-crt-math-l1-1-0.dll!expf": (
+         lambda m, mu: mu.reg_write(X.UC_X86_REG_XMM0, struct.unpack("<I", struct.pack("<f", 0.5))[0]), 0)},
+     "inputs": [{"args": [("f", 1.5), 640, 360, 320, 180, B10_FILTER_PASS_OBJ], "setup": b10_filter_setup()}]},
+    {"name": "RB_FilterImage", "ret": "void", "builds": STORE,
+     "fakes": {"RB_EndTessSurface": lambda mu: None, "R_SetRenderTarget": lambda mu: None,
+               "R_Set2D": lambda mu: None, "RB_DrawStretchPic": lambda mu: None},
+     "inputs": [{"args": [B10_FILTER_OBJ], "setup": b10_filter_setup(gc, 2)} for gc in (1, 2)]},
+    {"name": "RB_GaussianFilterImage", "ret": "void", "builds": STORE,
+     "fakes": {"RB_GenerateGaussianFilterChain": lambda mu: 1, "RB_FilterImage": lambda mu: None},
+     "inputs": [{"args": [("f", 2.5), 4, 13], "setup": b10_filter_setup()}]},
+    {"name": "R_DrawSunShadowMapCallback", "ret": "void", "builds": STORE,
+     "fakes": {"R_SetRenderTarget": lambda mu: None, "R_DrawSurfsDepthOnly": lambda mu: None},
+     "inputs": [{"args": [B10_CB_USERDATA_OBJ, B9_CTX_OBJ, B9_VIEWINFO_OBJ], "setup": b10_shadow_prepass_setup(-1, pi)}
+                for pi in (0, 1)]},
+    {"name": "R_DrawSunShadowMap", "ret": "void", "builds": STORE,
+     "fakes": {"R_InitCmdBufSourceState": lambda mu: None, "R_DrawCall": lambda mu: None},
+     "inputs": [{"args": [B9_VIEWINFO_OBJ, pi, B9_CMDBUF_OBJ], "setup": b10_shadow_prepass_setup(-1, pi)}
+                for pi in (0, 1)]},
+])
+
+
+# --- Batch 11: 42 gfx_d3d hardware-boundary functions (init, display/DXGI, UI3D, corona queries, render targets, Bink, DirectDraw) ---
+import math
+
+PIPE_SIGS.update({
+    ("ID3D11Device", 0 * 8): "pp",
+    ("ID3D11Device", 5 * 8): "ppp",
+    ("ID3D11Device", 7 * 8): "ppp",
+    ("ID3D11Device", 9 * 8): "ppp",
+    ("ID3D11Device", 10 * 8): "ppp",
+    ("ID3D11Device", 24 * 8): "pp",
+    ("ID3D11DeviceContext", 27 * 8): "p",
+    ("ID3D11DeviceContext", 28 * 8): "p",
+    ("ID3D11DeviceContext", 29 * 8): "ppii",
+    ("ID3D11DeviceContext", 46 * 8): "piiiipip",
+    ("ID3D11DeviceContext", 54 * 8): "p",
+    ("ID3D11View", 1 * 8): "",
+    ("ID3D11View", 2 * 8): "",
+    ("ID3D11Query", 2 * 8): "",
+    ("IDXGIFactory", 2 * 8): "",
+    ("IDXGIFactory", 6 * 8): "pp",
+    ("IDXGIAdapter", 2 * 8): "",
+    ("IDXGIAdapter", 7 * 8): "ip",
+    ("IDXGIOutput", 2 * 8): "",
+    ("IDXGIOutput", 7 * 8): "p",
+    ("IDXGIOutput", 13 * 8): "p",
+    ("IDXGIOutput", 14 * 8): "p",
+    ("IDXGISwapChain", 9 * 8): "ipp",
+    ("IDXGISwapChain", 10 * 8): "ip",
+    ("IDXGISwapChain", 15 * 8): "p",
+    ("ID3D11Resource", 7 * 8): "p",
+    ("ID3D11Resource", 10 * 8): "p",
+    ("IUnknown", 2 * 8): "",
+    ("IUnknown", 20 * 8): "pi",
+    ("IUnknown", 23 * 8): "ppp",
+})
+PIPE_DUMPS.update({
+    ("ID3D11Device", 5 * 8): {0: 44},
+    ("ID3D11Device", 24 * 8): {0: 8},
+    ("IUnknown", 23 * 8): {0: 16},
+})
+
+B11_BASE = BUF_BASE + 0x30000
+B11_DVAR_A = B11_BASE + 0x000
+B11_DVAR_B = B11_BASE + 0x080
+B11_DVAR_C = B11_BASE + 0x100
+B11_DVAR_D = B11_BASE + 0x180
+B11_WND_PARMS_OBJ = B11_BASE + 0x200
+B11_MON_OUT_OBJ = B11_BASE + 0x280
+B11_RES_STR0_OBJ = B11_BASE + 0x300
+B11_RES_STR1_OBJ = B11_BASE + 0x340
+B11_ENUM_ARR_OBJ = B11_BASE + 0x380
+B11_UI3D_RB_OBJ = B11_BASE + 0x400
+B11_CORONA_OBJ = B11_BASE + 0x500
+B11_GENMIP_CMD_OBJ = B11_BASE + 0x600
+B11_EXEC_STATE_OBJ = B11_BASE + 0x680
+B11_BB_BUF_OBJ = B11_BASE + 0x700
+B11_MAP_BUF_OBJ = B11_BASE + 0x900
+B11_SCREENSHOT_BUF_OBJ = B11_BASE + 0xB00
+B11_SKIN_ALLOC_OBJ = B11_BASE + 0xD00
+B11_TEMP_INIT_OBJ = B11_BASE + 0xE00
+B11_PATCH_LIST_OBJ = B11_BASE + 0xF00
+B11_ML_BUF_OBJ = B11_BASE + 0x1000
+B11_QUAD_INDICES_OBJ = B11_BASE + 0x1500
+B11_QUAD_VERTS_OBJ = B11_BASE + 0x1580
+B11_BINK_OUT_TEX_OBJ = B11_BASE + 0x1700
+B11_BINK_OUT_PTR_OBJ = B11_BASE + 0x1720
+B11_BINK_OUT_PITCH_OBJ = B11_BASE + 0x1740
+B11_BINK_OUT_SIZE_OBJ = B11_BASE + 0x1760
+B11_GUID_OBJ = B11_BASE + 0x1780
+
+B11_STATE = {}
+
+
+def _b11_strcmp_import(m, mu):
+    s1 = m.read_cstr(mu.reg_read(X.UC_X86_REG_RCX))
+    s2 = m.read_cstr(mu.reg_read(X.UC_X86_REG_RDX))
+    return 0 if s1 == s2 else (-1 if s1 < s2 else 1)
+
+
+def _b11_powf_import(m, mu):
+    x = struct.unpack("<f", struct.pack("<I", mu.reg_read(X.UC_X86_REG_XMM0) & 0xFFFFFFFF))[0]
+    y = struct.unpack("<f", struct.pack("<I", mu.reg_read(X.UC_X86_REG_XMM1) & 0xFFFFFFFF))[0]
+    res = math.pow(max(0.0, x), y)
+    mu.reg_write(X.UC_X86_REG_XMM0, struct.unpack("<I", struct.pack("<f", res))[0])
+
+
+def _b11_get_monitor_info(m, mu):
+    lpmi = mu.reg_read(X.UC_X86_REG_RDX)
+    m.program_write(lpmi + 4, struct.pack("<4i4iI", 10, 20, 1930, 1100, 10, 20, 1930, 1060, 1))
+    return 1
+
+
+def _b11_snprintf_fake(mu):
+    dest = mu.reg_read(X.UC_X86_REG_RCX)
+    w_val = mu.reg_read(X.UC_X86_REG_R9) & 0xFFFFFFFF
+    sp = mu.reg_read(X.UC_X86_REG_RSP)
+    h_val = struct.unpack("<I", bytes(mu.mem_read(sp + 0x28, 4)))[0]
+    s = f"{w_val}x{h_val}\x00".encode()
+    mu.mem_write(dest, s)
+    return len(s) - 1
+
+
+def _b11_ddraw_create_import(m, mu):
+    if B11_STATE.get("dd_hr", 0) < 0:
+        return B11_STATE["dd_hr"] & 0xFFFFFFFF
+    lplp_dd = mu.reg_read(X.UC_X86_REG_RDX)
+    m.program_write(lplp_dd, struct.pack("<Q", B11_STATE["dd_obj"]))
+    return 0
+
+
+def _returns(fn):
+    """An import model that returns its result: the harness ignores what a model returns (run.py wraps it as
+    f(m, mu)), so the value has to go in RAX the way the real import's would."""
+    def model(m, mu):
+        value = fn(m, mu)
+        if value is not None:
+            mu.reg_write(X.UC_X86_REG_RAX, value & 0xFFFFFFFFFFFFFFFF)
+    return model
+
+
+def _returning(imports):
+    return {name: (_returns(fn), nargs) for name, (fn, nargs) in imports.items()}
+
+
+B11_STRCMP_IMPORTS = {"api-ms-win-crt-string-l1-1-0.dll!strcmp": (_b11_strcmp_import, 2)}
+B11_GAMMA_IMPORTS = {"api-ms-win-crt-math-l1-1-0.dll!powf": (_b11_powf_import, 0)}
+B11_VFREE_IMPORTS = {"kernel32.dll!VirtualFree": (lambda m, mu: 1, 3)}
+B11_SLEEP_IMPORTS = dict(CRIT_IMPORTS, **{"kernel32.dll!Sleep": (lambda m, mu: 0, 1)})
+def _b11_time_get_time(m, mu):
+    """timeGetTime: a clock that moves 7 ms per call, from the value the case's setup puts in B11_STATE."""
+    B11_STATE["time"] = B11_STATE.get("time", 1000) + 7
+    return B11_STATE["time"]
+
+
+def _b11_atoi(m, mu):
+    text = m.read_cstr(mu.reg_read(X.UC_X86_REG_RCX))
+    text = (text.decode("latin-1") if isinstance(text, bytes) else text).lstrip()
+    digits = len(text) - len(text.lstrip("+-"))
+    digits += len(text[digits:]) - len(text[digits:].lstrip("0123456789"))
+    try:
+        return int(text[:digits]) & 0xFFFFFFFF
+    except ValueError:
+        return 0
+
+
+B11_RTFRAME_IMPORTS = dict(CRIT_IMPORTS, **{"kernel32.dll!SetEvent": (lambda m, mu: 1, 1),
+                                            "winmm.dll!timeGetTime": (_b11_time_get_time, 0),
+                                            "api-ms-win-crt-convert-l1-1-0.dll!atoi": (_b11_atoi, 1)})
+B11_MON_IMPORTS = {
+    "user32.dll!GetSystemMetrics": (lambda m, mu: 1920 if mu.reg_read(X.UC_X86_REG_RCX) == 0 else 1080, 1),
+    "user32.dll!GetMonitorInfoA": (_b11_get_monitor_info, 2),
+}
+B11_SCREENSHOT_IMPORTS = {
+    "api-ms-win-crt-heap-l1-1-0.dll!malloc": (lambda m, mu: B11_SCREENSHOT_BUF_OBJ, 1),
+    "api-ms-win-crt-heap-l1-1-0.dll!free": (lambda m, mu: 0, 1),
+}
+B11_BINK_IMPORTS = dict(CRIT_IMPORTS, **{
+    "binkw64.dll!BinkGetRects": (lambda m, mu: B11_STATE.get("bink_rects", 1), 2),
+})
+B11_DDRAW_IMPORTS = {
+    "ddraw.dll!DirectDrawCreateEx": (_b11_ddraw_create_import, 4),
+    "user32.dll!GetDesktopWindow": (lambda m, mu: 0x1111, 0),
+    "user32.dll!CreateWindowExA": (lambda m, mu: B11_STATE.get("hwnd", 0x2222), 12),
+    "user32.dll!DestroyWindow": (lambda m, mu: 1, 1),
+    "kernel32.dll!GetModuleHandleA": (lambda m, mu: 0x140000000, 1),  # NULL: the exe's own base
+}
+
+B11_STRCMP_IMPORTS = _returning(B11_STRCMP_IMPORTS)
+B11_GAMMA_IMPORTS = _returning(B11_GAMMA_IMPORTS)
+B11_VFREE_IMPORTS = _returning(B11_VFREE_IMPORTS)
+B11_SLEEP_IMPORTS = _returning(B11_SLEEP_IMPORTS)
+B11_RTFRAME_IMPORTS = _returning(B11_RTFRAME_IMPORTS)
+B11_MON_IMPORTS = _returning(B11_MON_IMPORTS)
+B11_SCREENSHOT_IMPORTS = _returning(B11_SCREENSHOT_IMPORTS)
+B11_BINK_IMPORTS = _returning(B11_BINK_IMPORTS)
+B11_DDRAW_IMPORTS = _returning(B11_DDRAW_IMPORTS)
+
+
+def b11_scene_target_setup(extra_cam=False, color_type=4):
+    def setup(w):
+        model = ComModel(PIPE_SIGS, dumps=PIPE_DUMPS); model.install(w.m)
+        dev = model.new("ID3D11DeviceContext")
+        rtv = model.new("ID3D11View")
+        dsv = model.new("ID3D11View")
+        w.u64(GLOBAL_STATE_VA + 0xD0, dev)
+        w.u8(GLOBAL_STATE_VA + 0x5404, 3)
+        w.u64(0x14091DEF0, GLOBAL_SOURCE_VA)
+        w.u64(0x14091DEF8, GLOBAL_STATE_VA)
+        w.u64(0x14283E658, B10_BACKEND_LARGE_OBJ)
+        rt_va = TARGETS_VA + 3 * 32
+        w.u64(rt_va + 0x08, rtv)
+        w.u64(rt_va + 0x10, dsv)
+        w.write(rt_va + 0x18, struct.pack("<HH", 1280, 720))
+        w.u8(B9_VIEWINFO_OBJ + 0x7AE, 3)
+        w.u8(B9_VIEWINFO_OBJ + 0x980, 1 if extra_cam else 0)
+        write_dvar(w, 0x1427E6FE0, B11_DVAR_A, True, color_type, 0xFF4080C0 if color_type == 4 else STR_POOL_OBJ)
+        write_dvar(w, 0x1427E71E8, B11_DVAR_B, True, color_type, 0xFF204060 if color_type == 4 else STR_POOL_OBJ)
+    return setup
+
+
+def b11_composite_scene_setup(view_count=1, sub_vp=True):
+    def setup(w):
+        model = ComModel(PIPE_SIGS, dumps=PIPE_DUMPS); model.install(w.m)
+        dev = model.new("ID3D11DeviceContext")
+        rtv = model.new("ID3D11View")
+        w.u64(GLOBAL_STATE_VA + 0xD0, dev)
+        w.u8(GLOBAL_STATE_VA + 0x5404, 2)
+        w.u64(0x14091DEF0, GLOBAL_SOURCE_VA)
+        w.u64(0x14091DEF8, GLOBAL_STATE_VA)
+        w.u64(0x14283E658, B10_BACKEND_LARGE_OBJ)
+        w.u64(0x142C3FD90, MTL0_OBJ)
+        write_dvar(w, 0x1427E7138, B11_DVAR_A, True, 4, 0xFF102030)
+        for rtid in (2, 3, 17, 19):
+            rt_va = TARGETS_VA + rtid * 32
+            w.u64(rt_va + 0x00, IMG_PROGS_VA + rtid * 0x68)
+            w.u64(rt_va + 0x08, rtv)
+            w.write(rt_va + 0x18, struct.pack("<HH", 1280, 720))
+        w.u32(B10_BACKEND_LARGE_OBJ + 0x4BEA40, view_count)
+        v0 = B10_BACKEND_LARGE_OBJ + 0x4A8D30
+        w.write(v0 + 0x150, struct.pack("<4i", 10 if sub_vp else 0, 20 if sub_vp else 0, 640 if sub_vp else 1280, 360 if sub_vp else 720))
+        w.u64(v0 + 0x7A8, B9_INPUT_OBJ)
+        w.u8(v0 + 0x980, 0)
+        w.u8(v0 + 0xAF0, 1)
+        w.u64(v0 + 0x4748, B11_GENMIP_CMD_OBJ)
+    return setup
+
+
+def b11_warm_shaders_setup():
+    def setup(w):
+        model = ComModel(PIPE_SIGS, dumps=PIPE_DUMPS); model.install(w.m)
+        ctx = model.new("ID3D11DeviceContext")
+        ps = model.new("ID3D11Shader")
+        w.u64(DX_VA + 0x10, ctx)
+        w.u32(DX_VA + 0x48C, 0)
+        w.u32(0x14282E420, 1)
+        w.u32(0x1427F1CB0, 0)
+        write_dvar(w, 0x1427E6FE8, B11_DVAR_A, True, 6, 5)
+        write_dvar(w, 0x1427E7228, B11_DVAR_B, True, 1, 1)
+        w.u64(PS0_OBJ + 0x08, ps)
+        w.u64(TECH0_OBJ + 0x08, 1 << 16)
+        w.u64(TECH0_OBJ + 0x10 + 0x10, PS0_OBJ)
+        for t in range(36):
+            w.u64(TS0_OBJ + 0x10 + t * 8, TECH0_OBJ if t == 0 else 0)
+        w.u64(MTL0_OBJ + 0x60, TS0_OBJ)
+        w.u64(0x1427E7330, MTL0_OBJ)
+    return setup
+
+
+def b11_render_buffers_setup(init=True):
+    def setup(w):
+        model = ComModel(PIPE_SIGS, dumps=PIPE_DUMPS); model.install(w.m)
+        w.u32(RETRY_VA, 0)
+        w.write(0x142C63F90, struct.pack("<6I", 1280, 720, 60, 1280, 720, 1))
+        if init:
+            for i in range(2):
+                gm = 0x142FC1580 + i * 0x4C0080 + 0x4C0010
+                w.u32(gm + 0x38, 32)
+                w.u32(gm + 0x24, 0x10000)
+        else:
+            for i in range(2):
+                cm = 0x142C3E670 + i * 0x40
+                w.u64(cm + 0x18, B11_SKIN_ALLOC_OBJ)
+                w.u64(cm + 0x28, model.new("ID3D11Resource"))
+                w.u64(cm + 0x30, B11_SKIN_ALLOC_OBJ)
+                bd = 0x142FC1580 + i * 0x4C0080
+                mm = bd + 0x4BE9E0
+                w.u64(mm + 0x18, B11_SKIN_ALLOC_OBJ)
+                w.u64(mm + 0x28, model.new("ID3D11Resource"))
+                w.u64(mm + 0x30, B11_SKIN_ALLOC_OBJ)
+                gm = bd + 0x4C0010
+                w.u64(gm + 0x18, B11_SKIN_ALLOC_OBJ)
+                w.u64(gm + 0x28, model.new("ID3D11Resource"))
+                w.u64(gm + 0x30, B11_SKIN_ALLOC_OBJ)
+            for i in range(4):
+                qm = 0x143248220 + i * 0x50 + 0x10
+                w.u64(qm + 0x18, B11_SKIN_ALLOC_OBJ)
+                w.u64(qm + 0x28, model.new("ID3D11Resource"))
+    return setup
+
+
+def b11_store_wnd_setup(aspect_mode=0, fullscreen=1, native_valid=True):
+    def setup(w):
+        write_dvar(w, 0x1427E7130, B11_DVAR_A, True, 6, aspect_mode)
+        write_dvar(w, 0x1427E71D8, B11_DVAR_B, True, 2, 1.0)
+        write_dvar(w, 0x1427E6EA0, B11_DVAR_C, True, 1, 1)
+        w.u8(DX_VA + 0x1CF0C, 1 if native_valid else 0)
+        w.write(DX_VA + 0x1CF10, struct.pack("<ii", 1920, 1080))
+        w.write(B11_WND_PARMS_OBJ, struct.pack("<QiB3x6i", 0x1234, 60, fullscreen, 0, 0, 1920, 1080, 1280, 720))
+    return setup
+
+
+def b11_release_dx_setup():
+    def setup(w):
+        model = ComModel(PIPE_SIGS, dumps=PIPE_DUMPS); model.install(w.m)
+        w.u32(RETRY_VA, 0)
+        w.u64(DX_VA + 0x40, model.new("ID3D11View"))
+        w.u32(DX_VA + 0x10, 1)
+        w.u64(DX_VA + 0x10, model.new("ID3D11DeviceContext"))
+        w.u32(DX_VA + 0x18, 0)
+        # windowCount at +0x18? Wait: windowCount is at DX_VA + 0x20, windows[0].view is at DX_VA + 0x48!
+        w.u32(DX_VA + 0x20, 1)
+        w.u64(DX_VA + 0x48, model.new("ID3D11View"))
+        w.u64(0x14444EA60, IMAGE_OBJ)
+        w.u64(0x142C3E768 + 0x08, model.new("ID3D11Resource"))
+        w.u64(0x142C3E798, model.new("ID3D11Resource"))
+        w.u64(0x142C3E7A0, model.new("ID3D11Resource"))
+        w.u8(0x1427E72A0, 1)  # g_allocateMinimalResources = true
+        w.u64(DX_VA + 0x3C808, model.new("ID3D11Query"))
+        w.u64(DX_VA + 0x3C768, model.new("ID3D11Query"))
+        w.write(0x14449ECE0 + 0x0C, struct.pack("<H", 0))
+        for i in range(1, 4):
+            w.write(0x14449ECE0 + i * 0x10 + 0x0C, struct.pack("<H", 0xFFFF))
+        w.u32(0x142C41F90 + 0x04, 1)
+        w.u64(0x1432494A0 + 0x08, model.new("ID3D11Query"))
+        w.u64(0x143248218, model.new("ID3D11Resource"))
+    return setup
+
+
+def b11_dxgi_display_setup(has_dev=True, has_out=True, mon_idx=1, def_enum=True):
+    def setup(w):
+        model = ComModel(PIPE_SIGS, dumps=PIPE_DUMPS); model.install(w.m)
+        dev = model.new("ID3D11Device") if has_dev else 0
+        swap = model.new("IDXGISwapChain")
+        dxgi_dev = model.new("IDXGIFactory")
+        adapter = model.new("IDXGIAdapter")
+        output = model.new("IDXGIOutput")
+
+        model.results[("ID3D11Device", 0 * 8)] = lambda call: (call.write(call.arg(1), struct.pack("<Q", dxgi_dev)), 0)[1]
+        model.results[("IDXGIFactory", 6 * 8)] = lambda call: (call.write(call.arg(1), struct.pack("<Q", adapter)), 0)[1]
+
+        def enum_outputs(call):
+            idx = call.arg(0)
+            if has_out and idx == 0:
+                call.write(call.arg(1), struct.pack("<Q", output))
+                return 0
+            call.write(call.arg(1), struct.pack("<Q", 0))
+            return 0x887A0002
+
+        model.results[("IDXGIAdapter", 7 * 8)] = enum_outputs
+        model.results[("IDXGIOutput", 7 * 8)] = lambda call: (call.write(call.arg(0) + 0x58, struct.pack("<Q", 0x7777)), 0)[1]
+        model.results[("IDXGISwapChain", 15 * 8)] = lambda call: (call.write(call.arg(0), struct.pack("<Q", output)), 0)[1]
+
+        w.u64(DX_VA + 0x08, dev)
+        w.u64(DX_VA + 0x3C7F8, swap)  # DxGlobals.swapChain (r_dx.h)
+        w.write(DX_VA + 0x1CF18, struct.pack("<ii", 1280, 720))
+
+        w.write(B11_RES_STR0_OBJ, b"1280x720\x00")
+        w.write(B11_RES_STR1_OBJ, b"1920x1080\x00")
+        w.u64(DX_VA + 0x1CF20 + 0, B11_RES_STR0_OBJ)
+        w.u64(DX_VA + 0x1CF20 + 8, B11_RES_STR1_OBJ)
+        w.u64(DX_VA + 0x1CF20 + 16, 0)
+
+        write_dvar(w, 0x1427E6FF8, B11_DVAR_A, True, 6, mon_idx)
+        write_dvar(w, 0x1427E6FF0, B11_DVAR_B, True, 6, 0)
+        write_dvar(w, 0x1427E6F98, B11_DVAR_C, True, 6, 0)
+        if def_enum:
+            w.u64(B11_ENUM_ARR_OBJ, B11_RES_STR1_OBJ)
+            write_dvar(w, 0x1427E6FC8, B11_DVAR_D, True, 6, 0)
+            w.u32(B11_DVAR_D + 0x40, 1)
+            w.u64(B11_DVAR_D + 0x48, B11_ENUM_ARR_OBJ)
+        else:
+            write_dvar(w, 0x1427E6FC8, B11_DVAR_D, True, 7, B11_RES_STR0_OBJ)
+    return setup
+
+
+def b11_vid_restart_setup(diff=True, hires=0, disabled=False):
+    def setup(w):
+        for idx, slot in enumerate((0x1427E6F98, 0x1427E7230, 0x1427E7158, 0x1427E6FF8)):
+            dv = B11_DVAR_A + idx * 0x80
+            write_dvar(w, slot, dv, True, 6, 1)
+            w.u32(dv + 0x30, 2 if (diff and idx == 0) else 1)
+        w.u32(0x14444D69C, hires)
+        w.u8(0x1427E5B4C, 1 if disabled else 0)
+        w.u8(DX_VA + 0x484, 0)
+    return setup
+
+
+def b11_ui3d_setup(init=True, ping_pong=True, blur=0.5):
+    def setup(w):
+        model = ComModel(PIPE_SIGS, dumps=PIPE_DUMPS); model.install(w.m)
+        dev = model.new("ID3D11DeviceContext")
+        w.u64(GLOBAL_STATE_VA + 0xD0, dev)
+        w.u8(GLOBAL_STATE_VA + 0x5404, 17)
+        w.u64(0x14091DEF0, GLOBAL_SOURCE_VA)
+        w.u64(0x14091DEF8, GLOBAL_STATE_VA)
+        w.u64(0x14283E658, B10_BACKEND_LARGE_OBJ)
+        w.u64(0x142838200, IMAGE_OBJ)
+        w.u64(0x142838208, IMAGE_OBJ)
+        w.write(0x142C42020, struct.pack("<BBBBi", 1 if init else 0, 1 if init else 0, 1 if ping_pong else 0, 0, 0))
+        for rtid in (9, 10, 11, 17, 18):
+            rt_va = TARGETS_VA + rtid * 32
+            w.u64(rt_va + 0x00, IMG_PROGS_VA + rtid * 0x68)
+            w.u64(rt_va + 0x08, model.new("ID3D11View"))
+            w.u64(rt_va + 0x10, model.new("ID3D11View"))
+            w.write(rt_va + 0x18, struct.pack("<HH", 512, 512))
+        w.write(B11_UI3D_RB_OBJ + 0x00, struct.pack("<4i", 0, 0, 256, 256))
+        w.u32(B11_UI3D_RB_OBJ + 0xC0, 2)
+        w.u32(B11_UI3D_RB_OBJ + 0xC4, 1)
+        w.u32(B11_UI3D_RB_OBJ + 0xC8, 2)
+        w.u32(B11_UI3D_RB_OBJ + 0xE0, 1)
+        w.write(B11_UI3D_RB_OBJ + 0xF8, struct.pack("<f", blur))
+    return setup
+
+
+def b11_corona_query_setup(issued=True, has_queries=True):
+    def setup(w):
+        model = ComModel(PIPE_SIGS, dumps=PIPE_DUMPS); model.install(w.m)
+        dev = model.new("ID3D11Device")
+        ctx = model.new("ID3D11DeviceContext")
+        w.u64(DX_VA + 0x08, dev)
+        w.u64(DX_VA + 0x10, ctx)
+        w.u32(DX_VA + 0x3C7B8, 1)
+        w.u32(0x1427F1CB8 + 0x0C, 0)
+        w.u32(0x14444D69C, 0)
+        w.u32(RETRY_VA, 0)
+        model.results[("ID3D11Device", 24 * 8)] = lambda call: (call.out_object(1, "ID3D11Query"), 0)[1]
+        model.results[("ID3D11DeviceContext", 29 * 8)] = lambda call: (call.write(call.arg(1), struct.pack("<Q", 50)), 0)[1]
+        q0 = model.new("ID3D11Query") if has_queries else 0
+        q1 = model.new("ID3D11Query") if has_queries else 0
+        B11_STATE["q0"] = q0
+        w.write(B11_CORONA_OBJ, b"\x00" * 0x90)
+        for i in range(5):
+            w.u64(B11_CORONA_OBJ + 0x20 + i * 8, q0 if i == 0 else 0)
+            w.u64(B11_CORONA_OBJ + 0x58 + i * 8, q1 if i == 0 else 0)
+        w.u8(B11_CORONA_OBJ + 0x80, 1 if issued else 0)
+    return setup
+
+
+def b11_gamma_setup(caps_hr=0):
+    def setup(w):
+        model = ComModel(PIPE_SIGS, dumps=PIPE_DUMPS); model.install(w.m)
+        swap = model.new("IDXGISwapChain")
+        out = model.new("IDXGIOutput")
+        w.u64(DX_VA + 0x3C7F8, swap)  # DxGlobals.swapChain (r_dx.h)
+        write_dvar(w, 0x1427E6EB0, B11_DVAR_A, True, 2, 0.5)
+        model.results[("IDXGISwapChain", 15 * 8)] = lambda call: (call.write(call.arg(0), struct.pack("<Q", out)), 0)[1]
+
+        def get_caps(call):
+            if caps_hr < 0:
+                return caps_hr & 0xFFFFFFFF
+            call.write(call.arg(0), struct.pack("<iffI", 1, 1.0, 0.0, 4))
+            return 0
+
+        model.results[("IDXGIOutput", 13 * 8)] = get_caps
+    return setup
+
+
+def b11_genmip_setup(recreate=True):
+    def setup(w):
+        model = ComModel(PIPE_SIGS, dumps=PIPE_DUMPS); model.install(w.m)
+        dev = model.new("ID3D11Device")
+        ctx = model.new("ID3D11DeviceContext")
+        srv = model.new("ID3D11View")
+        rtv = model.new("ID3D11View")
+        res = model.new("ID3D11Resource")
+        w.u64(DX_VA + 0x08, dev)
+        w.u64(DX_VA + 0x10, ctx)
+        w.u32(RETRY_VA, 0)
+        model.results[("ID3D11View", 7 * 8)] = lambda call: (call.write(call.arg(0), struct.pack("<Q", res)), 0)[1]
+        model.results[("ID3D11Resource", 10 * 8)] = lambda call: (
+            call.write(call.arg(0), struct.pack("<11I", 128 if recreate else 256, 256, 1, 1, 28, 1, 0, 0, 8, 0, 0)), 0
+        )[1]
+        model.results[("ID3D11Device", 5 * 8)] = lambda call: (call.out_object(2, "ID3D11Resource"), 0)[1]
+        model.results[("ID3D11Device", 7 * 8)] = lambda call: (call.out_object(2, "ID3D11View"), 0)[1]
+        w.u64(IMAGE_OBJ, srv)
+        w.u64(TARGETS_VA + 25 * 32 + 0x08, rtv)
+        cb_stub = symbols.resolve("t6mp_msstore", "jqFreeBatchData")[0]
+        # header, pad, callback, image, job
+        w.write(B11_GENMIP_CMD_OBJ, struct.pack("<HBBIQQQ", 32, 1, 0, 0, cb_stub, IMAGE_OBJ, 0x9999))
+        w.u64(B11_EXEC_STATE_OBJ, B11_GENMIP_CMD_OBJ)
+    return setup
+
+
+def b11_exec_render_cmds_setup(draw_type=2, has_comp=True, need_gamma=True):
+    def setup(w):
+        B11_STATE["time"] = 1000
+        model = ComModel(PIPE_SIGS, dumps=PIPE_DUMPS); model.install(w.m)
+        ctx = model.new("ID3D11DeviceContext")
+        fence = model.new("ID3D11Query")
+        ib = model.new("ID3D11Resource")
+        w.u64(DX_VA + 0x10, ctx)
+        w.u64(DX_VA + 0x3C768, fence)
+        w.u32(DX_VA + 0x3C7A8, 0)
+        w.u64(GLOBAL_STATE_VA + 0xD0, ctx)
+        w.u64(GLOBAL_STATE_VA + 0xD8, ib)
+        w.u64(0x14091DEF0, GLOBAL_SOURCE_VA)
+        w.u64(0x14091DEF8, GLOBAL_STATE_VA)
+        w.u64(0x14283E658, B10_BACKEND_LARGE_OBJ)
+        w.u64(0x14449ED18, B10_BACKEND_LARGE_OBJ)
+        w.u32(0x142C402F0, 1)
+        w.u8(0x1427F1CB8 + 0x20, 2)
+        w.write(0x142C63F90, struct.pack("<6I", 1280, 720, 60, 1280, 720, 1))
+        w.u32(0x142C63F90 + 0x2C, 1)
+        w.u32(B10_BACKEND_LARGE_OBJ + 0x4BEA40, 1)
+        w.u32(B10_BACKEND_LARGE_OBJ + 0x4C0058, draw_type)
+        w.u64(B10_BACKEND_LARGE_OBJ + 0x4C0050, B11_GENMIP_CMD_OBJ)
+        w.u64(B10_BACKEND_LARGE_OBJ + 0x4C0070, B11_GENMIP_CMD_OBJ if has_comp else 0)
+        w.u32(TESS_VA + 0x3FFFC8, 0)
+        w.u8(0x1427F1D66, 1 if need_gamma else 0)
+        write_dvar(w, 0x1427E7118, B11_DVAR_A, True, 1, 0)
+        w.u64(0x14406FBE0, 0xE0E0)
+        w.u64(0x14406FC50, 0xBE00)
+    return setup
+
+
+def b11_release_streamed_setup(delay=True, kept=False, sem=2):
+    def setup(w):
+        model = ComModel(PIPE_SIGS, dumps=PIPE_DUMPS); model.install(w.m)
+        fallback_srv = model.new("ID3D11View")
+        write_dvar(w, LOAD_DVAR_VA, DVAR_LOAD, True, 1, 1)
+        w.u32(0x14444D210, 0)
+        w.u32(0x14444D214, 0)
+        w.u32(EXT_BYTES_VA, 10000)
+        w.u64(B11_DVAR_B, fallback_srv)
+        w.u64(0x142838208, B11_DVAR_B)
+        w.u64(0x142838210, B11_DVAR_B)
+        w.u64(0x142838228, B11_DVAR_B)
+        w.write(IMAGE_OBJ, b"\x00" * 0x68)
+        w.u8(IMAGE_OBJ + 0x08, 3)
+        w.u8(IMAGE_OBJ + 0x09, sem)
+        w.write(IMAGE_OBJ + 0x10, struct.pack("<ii", 2048, 1024))
+        w.u8(IMAGE_OBJ + 0x49, 1 if delay else 0)
+    return setup
+
+
+def b11_backbuffer_setup(msaa=1):
+    def setup(w):
+        model = ComModel(PIPE_SIGS, dumps=PIPE_DUMPS); model.install(w.m)
+        dev = model.new("ID3D11Device")
+        ctx = model.new("ID3D11DeviceContext")
+        swap = model.new("IDXGISwapChain")
+        bb_tex = model.new("ID3D11Resource")
+        w.u64(DX_VA + 0x08, dev)
+        w.u64(DX_VA + 0x10, ctx)
+        w.u64(DX_VA + 0x3C7F8, swap)  # DxGlobals.swapChain (r_dx.h)
+        w.u32(RETRY_VA, 0)
+        w.write(0x142C63F90, struct.pack("<6I", 2, 2, 60, 2, 2, 1))
+        w.write(B11_MAP_BUF_OBJ, bytes([10, 20, 30, 255, 40, 50, 60, 255, 70, 80, 90, 255, 100, 110, 120, 255]))
+        model.results[("IDXGISwapChain", 9 * 8)] = lambda call: (call.write(call.arg(2), struct.pack("<Q", bb_tex)), 0)[1]
+        model.results[("ID3D11Resource", 10 * 8)] = lambda call: (
+            call.write(call.arg(0), struct.pack("<11I", 2, 2, 1, 1, 28, msaa, 0, 0, 8, 0, 0)), 0
+        )[1]
+        # GetType: D3D11_RESOURCE_DIMENSION_TEXTURE2D (the original doesn't read it back)
+        model.results[("ID3D11Resource", 7 * 8)] = lambda call: (call.write(call.arg(0), struct.pack("<I", 3)), 0)[1]
+        model.results[("ID3D11Device", 5 * 8)] = lambda call: (call.out_object(2, "ID3D11Resource"), 0)[1]
+        model.results[("ID3D11DeviceContext", 14 * 8)] = lambda call: (
+            call.write(call.arg(4), struct.pack("<QII", B11_MAP_BUF_OBJ, 8, 16)), 0
+        )[1]
+    return setup
+
+
+def b11_temp_rt_setup(slot0_used=False, alloc_depth=True, depth_fmt=0x28, has_stereo=True):
+    def setup(w):
+        model = ComModel(PIPE_SIGS, dumps=PIPE_DUMPS); model.install(w.m)
+        dev = model.new("ID3D11Device")
+        old_srv = model.new("ID3D11View")
+        dsv = model.new("ID3D11View")
+        res = model.new("ID3D11Resource")
+        w.u64(DX_VA + 0x08, dev)
+        w.u64(DX_VA + 0x58, 0x5555 if has_stereo else 0)
+        w.write(DX_VA + 0x3C7B8, struct.pack("<II", 4, 0))
+        w.u32(DEPTH_TEX_FMT_VA, depth_fmt)
+        w.u32(RETRY_VA, 0)
+        w.write(0x142C63F90, struct.pack("<6I", 1280, 720, 60, 1280, 720, 1))
+        model.results[("ID3D11Device", 5 * 8)] = lambda call: (call.out_object(2, "ID3D11Resource"), 0)[1]
+        model.results[("ID3D11Device", 7 * 8)] = lambda call: (call.out_object(2, "ID3D11View"), 0)[1]
+        model.results[("ID3D11Device", 9 * 8)] = lambda call: (call.out_object(2, "ID3D11View"), 0)[1]
+        model.results[("ID3D11Device", 10 * 8)] = lambda call: (call.out_object(2, "ID3D11View"), 0)[1]
+        model.results[("ID3D11View", 7 * 8)] = lambda call: (call.write(call.arg(0), struct.pack("<Q", res)), 0)[1]
+        model.results[("ID3D11View", 8 * 8)] = lambda call: (call.write(call.arg(0), struct.pack("<6I", depth_fmt, 3, 0, 0, 0, 0)), 0)[1]
+        w.u64(IMAGE_OBJ, old_srv)
+        w.write(IMAGE_OBJ + 0x1C, struct.pack("<HHH", 256, 256, 1))
+        for i in range(32):
+            w.u64(0x14444EA20 + i * 16 + 0, IMAGE_OBJ)
+            w.u32(0x14444EA20 + i * 16 + 8, 1 if (slot0_used and i == 0) else 0)
+        w.u64(RT_TARGET_OBJ + 0x00, IMAGE_OBJ)
+        w.u64(RT_TARGET_OBJ + 0x10, dsv)
+        w.write(RT_TARGET_OBJ + 0x18, struct.pack("<HH", 640, 360))
+    return setup
+
+
+def b11_model_lighting_setup(pre_alloc=True):
+    def setup(w):
+        model = ComModel(PIPE_SIGS, dumps=PIPE_DUMPS); model.install(w.m)
+        ctx = model.new("ID3D11DeviceContext")
+        srv = model.new("ID3D11View")
+        res0 = model.new("ID3D11Resource")
+        res1 = model.new("ID3D11Resource")
+        dst_res = model.new("ID3D11Resource")
+        w.u64(DX_VA + 0x10, ctx)
+        w.u32(RETRY_VA, 0)
+        w.u64(IMAGE_OBJ, srv)
+        w.u64(0x14444EA60, IMAGE_OBJ)
+        w.u64(0x14444EAD0, B11_ML_BUF_OBJ if pre_alloc else 0)
+        w.u32(0x14444EAD8, 0)
+        w.u64(0x14444EAE0, res0)
+        w.u64(0x14444EAE8, res1)
+        model.results[("ID3D11DeviceContext", 14 * 8)] = lambda call: (
+            call.write(call.arg(4), struct.pack("<QII", B11_MAP_BUF_OBJ, 64, 128)), 0
+        )[1]
+        model.results[("ID3D11View", 7 * 8)] = lambda call: (call.write(call.arg(0), struct.pack("<Q", dst_res)), 0)[1]
+        w.write(B11_PATCH_LIST_OBJ, struct.pack("<H", 1) + b"\x00" * 0x46)
+    return setup
+
+
+def b11_quad_mesh_setup(used=0):
+    def setup(w):
+        model = ComModel(PIPE_SIGS, dumps=PIPE_DUMPS); model.install(w.m)
+        ctx = model.new("ID3D11DeviceContext")
+        vb = model.new("ID3D11Resource")
+        w.u64(DX_VA + 0x10, ctx)
+        w.u32(RETRY_VA, 0)
+        model.results[("ID3D11DeviceContext", 14 * 8)] = lambda call: (
+            call.write(call.arg(4), struct.pack("<QII", B11_QUAD_VERTS_OBJ, 128, 128)), 0
+        )[1]
+        w.u64(MESH_OBJ + 0x00, MESH_OBJ)
+        w.u32(MESH_OBJ + 0x08, 0)
+        w.u32(MESH_OBJ + 0x0C, 6)
+        w.u64(MESH_OBJ + 0x18, B11_QUAD_INDICES_OBJ)
+        w.u32(MESH_OBJ + 0x20, used)
+        w.u32(MESH_OBJ + 0x24, 128)
+        w.u64(MESH_OBJ + 0x28, vb)
+        w.u64(MESH_OBJ + 0x30, 0)
+        w.u32(MESH_OBJ + 0x38, 32)
+    return setup
+
+
+def b11_force_samplers_setup(already_set=False):
+    def setup(w):
+        model = ComModel(PIPE_SIGS, dumps=PIPE_DUMPS); model.install(w.m)
+        ctx = model.new("ID3D11DeviceContext")
+        w.u64(GLOBAL_STATE_VA + 0xD0, ctx)
+        w.u64(0x142838208, IMAGE_OBJ)
+        for i in range(16):
+            w.u8(GLOBAL_STATE_VA + 0x00 + i, 1 if already_set else 0)
+            w.u32(GLOBAL_STATE_VA + 0x10 + i * 4, 1 if already_set else 0)
+            w.u64(GLOBAL_STATE_VA + 0x50 + i * 8, IMAGE_OBJ if already_set else 0)
+    return setup
+
+
+def b11_bink_setup(rects=1, has_alpha=True):
+    def setup(w):
+        B11_STATE["bink_rects"] = rects
+        model = ComModel(PIPE_SIGS, dumps=PIPE_DUMPS); model.install(w.m)
+        dev = model.new("ID3D11Device")
+        ctx = model.new("ID3D11DeviceContext")
+        w.u64(DX_VA + 0x08, dev)
+        w.u64(DX_VA + 0x10, ctx)
+        model.results[("ID3D11Device", 5 * 8)] = lambda call: (call.out_object(2, "ID3D11Resource"), 0)[1]
+        model.results[("ID3D11Device", 7 * 8)] = lambda call: (call.out_object(2, "ID3D11View"), 0)[1]
+        model.results[("ID3D11DeviceContext", 14 * 8)] = lambda call: (
+            call.write(call.arg(4), struct.pack("<QII", B11_MAP_BUF_OBJ, 640, 640 * 360)), 0
+        )[1]
+        # cinematicBinkGlob (CinematicGlob_Bink): current.bink at +0x8, binkTextureSet at +0x40 (bink_buffers, then
+        # textures[2] at +0x118 and tex_draw at +0x178, each BINKFRAMETEXTURES with its four textures at +0x10)
+        bink_glob = 0x142C64560
+        w.u64(bink_glob + 0x08, 0xB14C)
+        bb = bink_glob + 0x40
+        w.write(bb + 0x00, struct.pack("<iiII", 1, 640, 360, 320))
+        w.u32(bb + 0x10, 180)
+        w.u32(bb + 0x14, 0)
+        for p in range(4):
+            w.u32(bb + 0x18 + p * 0x18, 1 if (p < 3 or has_alpha) else 0)
+        tex0 = bink_glob + 0x118
+        td = bink_glob + 0x178
+        for base in (tex0, td):
+            for p in range(4):
+                w.u64(base + 0x10 + p * 8, model.new("ID3D11Resource") if (p < 3 or has_alpha) else 0)
+    return setup
+
+
+def b11_ddraw_setup(dd_hr=0, hwnd=0x2222):
+    def setup(w):
+        model = ComModel(PIPE_SIGS, dumps=PIPE_DUMPS); model.install(w.m)
+        dd_obj = model.new("IUnknown")
+        B11_STATE["dd_obj"] = dd_obj
+        B11_STATE["dd_hr"] = dd_hr
+        B11_STATE["hwnd"] = hwnd
+
+        def get_avail_mem(call):
+            call.write(call.arg(1), struct.pack("<I", 0x20000000))
+            call.write(call.arg(2), struct.pack("<I", 0x18000000))
+            return 0
+
+        model.results[("IUnknown", 20 * 8)] = lambda call: 0
+        model.results[("IUnknown", 23 * 8)] = get_avail_mem
+    return setup
+
+
+CASES.extend([
+    {"name": "R_SetAndClearSceneTarget", "ret": "void", "builds": STORE, "imports": CRIT_IMPORTS,
+     "fakes": {"R_InitCmdBufState": lambda mu: None, "R_SetRenderTarget": lambda mu: None,
+               "R_ShutdownCmdBufState": lambda mu: None, "Sys_Milliseconds": lambda mu: 0x200,
+               "Dvar_StringToColor": lambda mu: mu.mem_write(mu.reg_read(X.UC_X86_REG_RDX), bytes([10, 20, 30, 255]))},
+     "inputs": [{"args": [B9_VIEWINFO_OBJ], "setup": b11_scene_target_setup(ec, ct)}
+                for ec, ct in ((False, 4), (False, 7), (True, 4))]},
+    {"name": "RB_CompositeSceneGroup", "ret": "void", "builds": STORE,
+     "fakes": {"R_SetRenderTarget": lambda mu: None, "R_Set2D": lambda mu: None, "R_Resolve": lambda mu: None,
+               "RB_DrawStretchPic": lambda mu: None, "RB_EndTessSurface": lambda mu: None,
+               "R_InitCmdBufSourceState": lambda mu: None, "R_InitCmdBufState": lambda mu: None,
+               "R_BeginView": lambda mu: None, "RB_UI3D_SetShaderConstants": lambda mu: None,
+               "RB_QRCode_SetShaderConstants": lambda mu: None, "RB_ExecuteRenderCommandsLoop": lambda mu: None,
+               "R_ShutdownCmdBufState": lambda mu: None},
+     "inputs": [{"args": [], "setup": b11_composite_scene_setup(vc, sv)}
+                for vc, sv in ((0, False), (1, True), (1, False))]},
+    {"name": "Material_WarmAllShaders", "ret": "void", "builds": STORE, "imports": CRIT_IMPORTS,
+     "fakes": {"Dvar_SetBoolFromSource": lambda mu: None},
+     "inputs": [{"args": [], "setup": b11_warm_shaders_setup()}]},
+    {"name": "R_InitRenderBuffers", "ret": "void", "builds": STORE,
+     "fakes": {"R_InitDynamicMesh": lambda mu: None, "Store_SkinVirtualAlloc": lambda mu: B11_SKIN_ALLOC_OBJ,
+               "R_SetQuadMeshData": lambda mu: None, "R_InitDynamicVertexBufferState": lambda mu: None},
+     "inputs": [{"args": [], "setup": b11_render_buffers_setup(True)}]},
+    {"name": "R_FreeRenderBuffers", "ret": "void", "builds": STORE, "imports": B11_VFREE_IMPORTS,
+     "inputs": [{"args": [], "setup": b11_render_buffers_setup(False)}]},
+    {"name": "R_StoreWindowSettings", "ret": "void", "builds": STORE,
+     "fakes": {"Dvar_SetFloatFromSource": lambda mu: None, "Dvar_SetBoolFromSource": lambda mu: None},
+     "inputs": [{"args": [B11_WND_PARMS_OBJ], "setup": b11_store_wnd_setup(am, fs)}
+                for am, fs in ((0, 1), (1, 0), (2, 1), (3, 0))]},
+    {"name": "R_ReleaseDxResources", "ret": "void", "builds": STORE, "imports": CRIT_IMPORTS,
+     "fakes": {"sub_140753660": lambda mu: None, "Image_Release": lambda mu: None,
+               "R_FreeRenderBuffers": lambda mu: None, "RB_FreeSunFlareQueries": lambda mu: None},
+     "inputs": [{"args": [], "setup": b11_release_dx_setup()}]},
+    {"name": "R_GetMonitorDimensions", "ret": "void", "builds": STORE, "imports": B11_MON_IMPORTS,
+     "fakes": {"Dvar_SetIntFromSource": lambda mu: None},
+     "inputs": [{"args": [B11_MON_OUT_OBJ, B11_MON_OUT_OBJ + 4, B11_MON_OUT_OBJ + 8, B11_MON_OUT_OBJ + 12],
+                 "setup": b11_dxgi_display_setup(hd, ho)}
+                for hd, ho in ((False, False), (True, True), (True, False))]},
+    {"name": "R_SetModeDvar", "ret": "void", "builds": STORE, "imports": B11_STRCMP_IMPORTS,
+     "fakes": {"_snprintf": _b11_snprintf_fake, "Dvar_SetIntFromSource": lambda mu: None},
+     "inputs": [{"args": [w_arg, h_arg, ext], "setup": b11_dxgi_display_setup()}
+                for w_arg, h_arg, ext in ((1920, 1080, True), (1024, 768, False))]},
+    {"name": "R_SetDefaultModeDvar", "ret": "void", "builds": STORE, "imports": B11_STRCMP_IMPORTS,
+     "fakes": {"R_GetMonitorDimensions": lambda mu: (
+                   mu.mem_write(mu.reg_read(X.UC_X86_REG_R8), struct.pack("<i", 1920)),
+                   mu.mem_write(mu.reg_read(X.UC_X86_REG_R9), struct.pack("<i", 1080)), 0)[2],
+               "_snprintf": _b11_snprintf_fake, "Dvar_SetIntFromSource": lambda mu: None},
+     "inputs": [{"args": [], "setup": b11_dxgi_display_setup()}]},
+    {"name": "R_ValidateModeDvar", "ret": "void", "builds": STORE, "imports": B11_STRCMP_IMPORTS,
+     "fakes": {"Dvar_SetIntFromSource": lambda mu: None, "R_SetModeDvar": lambda mu: None},
+     "inputs": [{"args": [ext], "setup": b11_dxgi_display_setup(True, True, 1, de)}
+                for ext, de in ((True, True), (False, False))]},
+    {"name": "R_SetFullscreenOutput", "ret": "void", "builds": STORE,
+     "fakes": {"Dvar_SetIntFromSource": lambda mu: None, "RB_SetGammaRamp": lambda mu: None},
+     "inputs": [{"args": [], "setup": b11_dxgi_display_setup(True, True, mi)} for mi in (1, 0)]},
+    {"name": "R_CheckVidRestartDvars", "ret": "void", "builds": STORE,
+     "inputs": [{"args": [], "setup": b11_vid_restart_setup(df, hr, dis)}
+                for df, hr, dis in ((True, 0, False), (False, 0, False), (True, 1, False), (True, 0, True))]},
+    {"name": "R_UI3D_Shutdown", "ret": "void", "builds": STORE, "imports": B11_SLEEP_IMPORTS,
+     "fakes": {"Image_Release": lambda mu: None},
+     "inputs": [{"args": [], "setup": b11_ui3d_setup(init, pp)}
+                for init, pp in ((False, False), (True, True))]},
+    {"name": "RB_UI3D_RenderToTexture", "ret": "void", "builds": STORE,
+     "fakes": {"R_InitCmdBufSourceState": lambda mu: None, "R_InitCmdBufState": lambda mu: None,
+               "R_SetRenderTarget": lambda mu: None, "R_Set2D": lambda mu: None,
+               "RB_ExecuteRenderCommandsLoop": lambda mu: None, "R_ShutdownCmdBufState": lambda mu: None,
+               "RB_FullScreenColoredFilter": lambda mu: None, "RB_GaussianFilter": lambda mu: None},
+     "inputs": [{"args": [B11_GENMIP_CMD_OBJ, B11_UI3D_RB_OBJ, B9_INPUT_OBJ], "setup": b11_ui3d_setup(True, True, bl)}
+                for bl in (0.0, 0.5, 2.0)]},
+    {"name": "RB_HW_ReadOcclusionQuery", "ret": "uint", "builds": STORE, "imports": B11_SLEEP_IMPORTS,
+     "inputs": [{"args": [B11_CORONA_OBJ], "setup": b11_corona_query_setup()}]},
+    {"name": "RB_SampleSunFlareQueries", "ret": "void", "builds": STORE, "imports": CRIT_IMPORTS,
+     "fakes": {"RB_HW_ReadOcclusionQuery": lambda mu: 25, "RB_SetTessTechnique": lambda mu: None,
+               "RB_SetIdentity": lambda mu: None, "RB_TessCoronaBillboard": lambda mu: None,
+               "RB_EndTessSurface": lambda mu: None},
+     "inputs": [{"args": [B11_CORONA_OBJ], "setup": b11_corona_query_setup(iss, hq)}
+                for iss, hq in ((False, False), (False, True), (True, True))]},
+    {"name": "RB_AllocSunFlareQueries", "ret": "void", "builds": STORE,
+     "inputs": [{"args": [B11_CORONA_OBJ], "setup": b11_corona_query_setup(False, False)}]},
+    {"name": "RB_FreeSunFlareQueries", "ret": "void", "builds": STORE,
+     "inputs": [{"args": [B11_CORONA_OBJ], "setup": b11_corona_query_setup(True, True)}]},
+    {"name": "RB_SetGammaRamp", "ret": "void", "builds": STORE, "imports": B11_GAMMA_IMPORTS,
+     "inputs": [{"args": [], "setup": b11_gamma_setup(hr)} for hr in (-1, 0)]},
+    {"name": "RB_PCCopyImageGenMIPCmd", "ret": "void", "builds": STORE,
+     "fakes": {"jqFreeBatchData": lambda mu: None},
+     "inputs": [{"args": [B11_EXEC_STATE_OBJ], "setup": b11_genmip_setup(rec)} for rec in (False, True)]},
+    {"name": "RB_CallExecuteRenderCommands", "ret": "void", "builds": STORE, "imports": CRIT_IMPORTS,
+     "fakes": {"RB_CompositeSceneGroup": lambda mu: None, "RB_UI3D_RenderToTexture": lambda mu: None,
+               "R_InitCmdBufSourceState": lambda mu: None, "R_InitCmdBufState": lambda mu: None,
+               "R_SetRenderTarget": lambda mu: None, "RB_UI3D_SetShaderConstants": lambda mu: None,
+               "RB_QRCode_SetShaderConstants": lambda mu: None, "RB_ExecuteRenderCommandsLoop": lambda mu: None,
+               "RB_EndTessSurface": lambda mu: None, "R_ShutdownCmdBufState": lambda mu: None,
+               "R_ClearAllStreamSources": lambda mu: None},
+     "inputs": [{"args": [], "setup": b11_exec_render_cmds_setup(dt)} for dt in (0, 2)]},
+    {"name": "RB_RenderThreadFrame", "ret": "void", "builds": STORE, "imports": B11_RTFRAME_IMPORTS,
+     "fakes": {"RB_BeginFrame": lambda mu: None,
+               "R_InitCmdBufState": lambda mu: None, "R_SetRenderTarget": lambda mu: None,
+               "R_Set2D": lambda mu: None, "RB_ExecuteRenderCommandsLoop": lambda mu: None,
+               "R_ShutdownCmdBufState": lambda mu: None, "RB_Draw3D": lambda mu: None,
+               "RB_CallExecuteRenderCommands": lambda mu: None, "RB_SwapBuffers": lambda mu: None,
+               "RB_SetGammaRamp": lambda mu: None, "R_CheckAndApplyVidRestart": lambda mu: None},
+     "inputs": [{"args": [], "setup": b11_exec_render_cmds_setup(2, hc, ng)}
+                for hc, ng in ((False, False), (True, True))]},
+    {"name": "Image_ReleaseStreamed", "ret": "void", "builds": STORE, "imports": B11_SLEEP_IMPORTS,
+     "fakes": {"Image_ReleaseStreamedResources": lambda mu: 0},
+     "inputs": [{"args": [IMAGE_OBJ], "setup": b11_release_streamed_setup(dl, False, sem)}
+                for dl, sem in ((False, 2), (True, 2), (True, 5), (True, 8))]},
+    {"name": "R_GetBackBufferData", "ret": "bool", "builds": STORE, "imports": CRIT_IMPORTS,
+     "inputs": [{"args": [0, 0, 2, 2, 3, B11_BB_BUF_OBJ], "setup": b11_backbuffer_setup(ms)}
+                for ms in (1, 4)]},
+    {"name": "R_TakeResampledScreenshot", "ret": "uint64", "builds": STORE, "imports": B11_SCREENSHOT_IMPORTS,
+     "fakes": {"R_GetBackBufferData": lambda mu: 1, "R_ResampleImage": lambda mu: None},
+     "inputs": [{"args": [4, 4, 3, 18], "setup": b11_backbuffer_setup(1)}]},
+    {"name": "r_draw_lit_static_modelCallback", "ret": "int", "builds": STORE,
+     "fakes": {"Store_UI_FormatVersion": lambda mu: STR_POOL_OBJ, "R_DrawLitStaticModel": lambda mu: None},
+     "inputs": [{"args": [B10_JQ_BATCH_OBJ, WORKER_CMD_OBJ], "setup": draw_lit_cmd_setup(dt, pi, pc)}
+                for dt, pi, pc in ((1, 0, 1), (4, 0, 2), (8, 1, 2))]},
+    {"name": "R_AllocateTempRenderTarget", "ret": "uint64", "builds": STORE,
+     "inputs": [{"args": [128, 128, B11_TEMP_INIT_OBJ], "setup": b11_temp_rt_setup(s0)}
+                for s0 in (False, True)]},
+    {"name": "R_ShareRenderTargetMip", "ret": "void", "builds": STORE,
+     "fakes": {"Image_AllocProg": lambda mu: IMAGE_OBJ},
+     "inputs": [{"args": [12, RT_TARGET_OBJ, IMAGE_OBJ, 28, 1], "setup": b11_temp_rt_setup()}]},
+    {"name": "R_InitSizedRenderTargetImage", "ret": "void", "builds": STORE,
+     "fakes": {"Store_ImageSetupRenderTarget": lambda mu: None, "Store_ImageMipBytes": lambda mu: 4096},
+     "inputs": [{"args": [pt, 1, 1, 28, 0, RT_TARGET_OBJ, ad], "setup": b11_temp_rt_setup(False, ad, df)}
+                for pt, ad, df in ((9, True, 0x28), (10, False, 0x2D))]},
+    {"name": "R_CreateDepthReadImage", "ret": "uint64", "builds": STORE,
+     "fakes": {"Image_AllocProg": lambda mu: IMAGE_OBJ},
+     "inputs": [{"args": [14, RT_TARGET_OBJ], "setup": b11_temp_rt_setup(False, True, df)}
+                for df in (0x28, 0x2D, 0x14)]},
+    {"name": "R_InitUI3DRenderTarget", "ret": "void", "builds": STORE,
+     "fakes": {"NvAPI_Stereo_SetSurfaceCreationMode": lambda mu: 0, "Store_InitSizedTargetWithDepth": lambda mu: None},
+     "inputs": [{"args": [512, 512, 0, pp], "setup": b11_temp_rt_setup(False, True, 0x28, st)}
+                for pp, st in ((False, False), (True, True))]},
+    {"name": "R_UploadModelLighting", "ret": "void", "builds": STORE, "imports": CRIT_IMPORTS,
+     "fakes": {"??_U@YAPEAX_K@Z": lambda mu: B11_ML_BUF_OBJ, "R_ConvertModelLightingSample": lambda mu: None},
+     "inputs": [{"args": [B11_PATCH_LIST_OBJ, cnt], "setup": b11_model_lighting_setup(pa)}
+                for cnt, pa in ((0, True), (1, True), (1, False))]},
+    {"name": "R_SetQuadMeshData", "ret": "void", "builds": STORE, "imports": CRIT_IMPORTS,
+     "inputs": [{"args": [MESH_OBJ, ("f", 0.0), ("f", 0.0), ("f", 1280.0), ("f", 720.0)],
+                 "setup": b11_quad_mesh_setup(u)} for u in (0, 64)]},
+    {"name": "R_ForceDefaultSamplers", "ret": "void", "builds": STORE,
+     "fakes": {"R_HW_ForceSamplerState": lambda mu: None},
+     "inputs": [{"args": [], "setup": b11_force_samplers_setup(s)} for s in (False, True)]},
+    {"name": "BinkMoviePlayer_ReleaseImages", "ret": "void", "builds": STORE,
+     "fakes": {"Image_Release": lambda mu: None},
+     "inputs": [{"args": [0x142C64738], "setup": b11_bink_setup()}]},
+    {"name": "BinkMoviePlayer_MakeBinkTexturePC", "ret": "int", "builds": STORE, "imports": CRIT_IMPORTS,
+     "inputs": [{"args": [640, 360, sm, 0x3D, 1, B11_BINK_OUT_TEX_OBJ, B11_BINK_OUT_PTR_OBJ if sm else 0,
+                          B11_BINK_OUT_PITCH_OBJ if sm else 0, B11_BINK_OUT_SIZE_OBJ],
+                 "setup": b11_bink_setup()} for sm in (0, 1)]},
+    {"name": "BinkMoviePlayer_MakeBinkDrawTextures", "ret": "void", "builds": STORE,
+     "inputs": [{"args": [], "setup": b11_bink_setup(1, ha)} for ha in (False, True)]},
+    {"name": "BinkMoviePlayer_UnlockTextures", "ret": "void", "builds": STORE, "imports": B11_BINK_IMPORTS,
+     "inputs": [{"args": [], "setup": b11_bink_setup(r, True)} for r in (0, 1)]},
+    {"name": "BinkMoviePlayer_LockTextures", "ret": "void", "builds": STORE, "imports": CRIT_IMPORTS,
+     "inputs": [{"args": [], "setup": b11_bink_setup(1, True)}]},
+    {"name": "R_GetDirectDrawAvailableVidMem", "ret": "uint", "builds": STORE, "imports": B11_DDRAW_IMPORTS,
+     "inputs": [{"args": [B11_GUID_OBJ], "setup": b11_ddraw_setup(hr)} for hr in (-1, 0)]},
+    {"name": "R_GetDirectDrawTotalVidMem", "ret": "uint", "builds": STORE, "imports": B11_DDRAW_IMPORTS,
+     "inputs": [{"args": [B11_GUID_OBJ], "setup": b11_ddraw_setup(hr, hw)}
+                for hr, hw in ((-1, 0x2222), (0, 0), (0, 0x2222))]},
+])

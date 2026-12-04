@@ -182,6 +182,7 @@ WINUSERAPI USHORT WINAPI RegisterClassA(const WNDCLASSA *lpWndClass);
 WINUSERAPI HWND WINAPI CreateWindowExA(DWORD dwExStyle, const char *lpClassName, const char *lpWindowName,
                                        DWORD dwStyle, int X, int Y, int nWidth, int nHeight, HWND hWndParent,
                                        HANDLE hMenu, HINSTANCE hInstance, void *lpParam);
+WINUSERAPI BOOL WINAPI DestroyWindow(HWND hWnd);
 WINUSERAPI LRESULT WINAPI DefWindowProcA(HWND hWnd, UINT Msg, WPARAM wParam, LPARAM lParam);
 WINUSERAPI BOOL WINAPI GetMessageA(MSG *lpMsg, HWND hWnd, UINT wMsgFilterMin, UINT wMsgFilterMax);
 WINUSERAPI LRESULT WINAPI DispatchMessageA(const MSG *lpMsg);

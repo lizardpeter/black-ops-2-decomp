@@ -19,6 +19,11 @@ GfxCmdBufInput gfxCmdBufInput;
 GfxDrawConsts gfxDrawConsts;
 GfxImage *store_shadowmapSun;
 GfxImage *store_shadowmapSpot;
+Material *store_sortedMaterials[4096];
+Material *store_depthPrepassMaterial;
+ScriptableConstant g_scriptableConstantArray[23];
+extern const CodeConstantSource s_codeConsts[1]={{nullptr,0,{},nullptr,0,0}};
+bool g_scriptableConstantArrayBuilt;
 void R_InitCmdBufState(GfxCmdBufState *,const GfxBackEndData *){}
 void R_ShutdownCmdBufState(GfxCmdBufState *){}
 extern "C" {StoreRenderTarget store_renderTargets[72];unsigned store_shaderImageSlotCount;}
@@ -197,3 +202,4 @@ extern "C" void RunState(void *entry,void *globals,unsigned kind,unsigned seed,u
     *out=cap;
 }
 extern "C" unsigned StateCaptureSize(){return sizeof(Capture);}
+void R_SetLightProperties(GfxCmdBufSourceState *,const GfxLight *,const GfxLightDef *,LightHasShadowMap,float){}

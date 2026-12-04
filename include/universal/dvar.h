@@ -104,12 +104,14 @@ void Dvar_SetVariant(dvar_t *dvar, DvarValue value, DvarSetSource source);
 bool Dvar_HasLatchedValue(const dvar_t *dvar);
 void Dvar_SetBoolFromSource(const dvar_t *dvar, bool value, DvarSetSource source);
 void Dvar_SetIntFromSource(const dvar_t *dvar, int value, DvarSetSource source);
+void Dvar_SetFloatFromSource(const dvar_t *dvar, float value, DvarSetSource source);
 void Dvar_SetBool(const dvar_t *dvar, bool value);
 void Dvar_SetInt(const dvar_t *dvar, int value);
 void Dvar_MakeLatchedValueCurrent(const dvar_t *dvar);
 bool Dvar_StringToBool(const char *string);
 int Dvar_StringToInt(const char *string);
 float Dvar_StringToFloat(const char *string);
+void Dvar_StringToColor(const char *string, unsigned char *color);
 
 // Registration: an existing dvar (from the config or the command line) is re-registered with the code's type,
 // flags, default and domain; otherwise a new one is made.

@@ -1,9 +1,12 @@
+#include <cstdarg>
+#include <cstdio>
 #include "gfx_d3d/r_dx.h"
 #include "gfx_d3d/r_image_release.h"
 #include "gfx_d3d/r_pipeline_state_store.h"
 #include "qcommon/qcommon.h"
 #include "universal/dvar.h"
 #include "universal/win_common.h"
+#include "ui/ui.h"
 #include <cstring>
 #include <cstdlib>
 #include <cstdint>
@@ -14,6 +17,31 @@ const dvar_t *sm_polygonOffsetBias;
 const dvar_t *sm_polygonOffsetScale;
 const dvar_t *r_texFilterQuality;
 GfxStateBits *varGfxStateBits;
+GfxGlobals r_glob;
+const dvar_t *r_swrk_override_characterDissolveColor;
+GfxCmdBufSourceState gfxCmdBufSourceState;
+GfxCmdBufState gfxCmdBufState;
+materialCommands_t tess;
+extern const StoreCmdBufContext gfxCmdBufContext={&gfxCmdBufSourceState,&gfxCmdBufState};
+extern const GfxViewParms g_identityViewParms={};
+extern const CustomCodeConstantMapping g_customVertexCodeConstMapping[37]={};
+extern const CustomCodeConstantMapping g_customPixelCodeConstMapping[41]={};
+extern unsigned int (*const rb_tessTable[16])(const GfxDrawSurfListArgs *)={};
+extern "C" {Material *store_sortedMaterials[4352];}
+unsigned char R_GetTechType(const StoreCmdBufContext *,const GfxDrawSurfListInfo *,unsigned char,unsigned long long){return 0;}
+int R_SetMaterial(const StoreCmdBufContext *,const GfxDrawSurfListInfo *,unsigned long long){return 0;}
+void R_SetShadowableLight(GfxCmdBufSourceState *,unsigned int){}
+void RB_UI3D_SetShaderConstants(GfxCmdBufSourceState *,const GfxUI3DBackend *){}
+void RB_QRCode_SetShaderConstants(GfxCmdBufSourceState *,const GfxQRCodeBackend *){}
+void RB_SaveCurrentShaderConstantSetValues(ShaderConstantSet *,const GfxCmdBufSourceState *,const ShaderConstantSet *){}
+void R_GetViewport(const GfxCmdBufSourceState *,GfxViewport *){}
+void R_UpdateViewport(GfxCmdBufSourceState *,GfxViewport *){}
+void Store_ResetWorldMatrix(GfxCmdBufSourceState *){}
+void R_Set2D(GfxCmdBufSourceState *){}
+void Store_Set3DView(GfxCmdBufSourceState *){}
+void Store_ClearScreen(GfxCmdBufState *,unsigned char,const float *,float,unsigned char){}
+void R_BeginView(GfxCmdBufSourceState *,const GfxSceneDef *,const GfxViewParms *){}
+void R_SetRenderTarget(const StoreCmdBufContext *,unsigned char){}
 ID3D11SamplerState *s_samplerStates[256];
 extern "C" {
 StoreRenderTarget store_renderTargets[72];
@@ -271,6 +299,8 @@ GfxImage *store_grayImage;
 }
 struct GfxWorld;
 GfxWorld *store_world;
+float store_modelLightInvImageHeight;
+void R_WarnOncePerFrame(int,...){}
 
 static float codeMatRows[8]={1.0f,2.0f,3.0f,4.0f,5.0f,6.0f,7.0f,8.0f};
 static const float *WINAPI mockGetCodeMatrix(GfxCmdBufSourceState *,unsigned idx,unsigned row){
@@ -570,3 +600,231 @@ extern "C" void RunPipeline(void *entry,void *globals,unsigned kind,unsigned bit
     *out=cap;
 }
 extern "C" unsigned PipelineCaptureSize(){return sizeof(Capture);}
+
+union __m128 { float m128_f32[4]; unsigned int m128_u32[4]; };
+extern const __m128 g_keepXYZ = {{0.0f, 0.0f, 0.0f, 0.0f}};
+GfxScaledPlacement s_manualObjectPlacement{};
+GfxModelLightGlob modelLightGlob{};
+GfxSmodelLightGlob smodelLightGlob{};
+extern "C" {
+GfxDrawConsts gfxDrawConsts{};
+ID3D11Buffer *store_particleCloudVertexBuffer=nullptr;
+ID3D11Buffer *store_particleCloudIndexBuffer=nullptr;
+}
+int R_UpdateCodeConstantFromVec4(GfxCmdBufSourceState *,unsigned int,const float *){return 0;}
+void R_TextureOverride(const GfxBackEndData *__restrict,const StoreCmdBufContext *,unsigned int,int){}
+int R_UpdateMaterialTime(GfxCmdBufSourceState *,float,float){return 0;}
+void R_SetObjectPlacement(GfxCmdBufSourceState *,const GfxScaledPlacement *__restrict){}
+void R_SetBModelPlacement(const StoreCmdBufContext *,const void *__restrict,const GfxScaledPlacement *__restrict){}
+void R_SetParticleCloudConstants(GfxCmdBufSourceState *__restrict,const GfxParticleCloud *__restrict,bool){}
+void R_InitCmdBufSourceState(GfxCmdBufSourceState *,const GfxCmdBufInput *,int){}
+void R_SetDebugShaderFeatures(GfxCmdBufSourceState *){}
+void R_DrawCall(StoreDrawCallCallback,const void *,GfxCmdBufSourceState *,const GfxViewInfo *,const GfxViewParms *,const GfxCmdBuf *){}
+DxCmdBuf cmdBuf[4]{};
+unsigned int multiSampleType = 1;
+CRITICAL_SECTION s_criticalSectionDxDevice{};
+StoreStateTree s_blendStates{};
+StoreStateTree s_depthStencilStates{};
+extern "C" {
+unsigned char store_extraImageB[0x68]{};
+unsigned char store_extraImageC[0x68]{};
+unsigned char store_imageProgs[0x2000]{};
+int store_imagePicmip = 0;
+int store_imagePicmipBump = 0;
+int store_imagePicmipSpec = 0;
+Material *store_resolveFloatZ1 = nullptr;
+Material *store_resolveFloatZ2 = nullptr;
+Material *store_resolveFloatZ4 = nullptr;
+Material *store_resolveFloatZ8 = nullptr;
+Material *store_resolveFloatZ16 = nullptr;
+Material *store_compositeResult = nullptr;
+Material *store_whiteMaterial = nullptr;
+Material *store_pointMaterial = nullptr;
+Material *store_lineMaterialNoDepth = nullptr;
+void *XCurlInsertNode(void *,const void *,void *node) { return node; }
+[[noreturn]] void HttpThrowTreeSize() { while (1) {} }
+__m128 __libm_sse2_sincosf_(float) { __m128 r{}; return r; }
+}
+
+
+
+int gpuCount = 1;
+bool nvStereoActivated = false;
+unsigned short sunShadowPartition = 1024;
+unsigned short spotShadowPartition = 512;
+vidConfig_t vidConfig{};
+GfxBackEndData *backEndData = nullptr;
+const dvar_t *r_superflare_drawlist = nullptr;
+const dvar_t *r_superFlareDraw = nullptr;
+const dvar_t *r_sortDrawSurfsStaticModel = nullptr;
+const dvar_t *r_fullPrepass = nullptr;
+int s_rbWaypointCount[4]{};
+extern "C" {
+GfxClientFog store_clientFogs[4]{};
+GfxLodParms store_lodParms{};
+Material *store_symmetricFilterMaterial[8]{};
+}
+float gQRCodeScaleFactors[12]{};
+struct GfxDrawMethod {
+    int drawScene;
+    unsigned char baseTechType;
+    unsigned char emissiveTechType;
+    unsigned char litTechType[16][32];
+} gfxDrawMethod{};
+GfxScene scene{};
+extern const int partialPrepassDrawLists[5] = {0, 1, 2, 17, 16};
+extern const int prepassDrawLists[8] = {0, 1, 2, 7, 8, 9, 17, 16};
+void Sys_AssistAndWaitWorkerCmdInternal(jqBatchGroup *) {}
+void RB_GaussianFilter(float,float,unsigned char,unsigned char,unsigned char) {}
+int RB_GenerateGaussianFilterChain(float,float,int,int,int,int,int,GfxImageFilterPass *) { return 0; }
+void RB_DrawWaypoints_Client(int,const GfxViewInfo *) {}
+float XModelGetLodOutDist(const XModel *) { return 0.0f; }
+void *DB_FindXAssetHeader(int,const char *,bool,int) { return nullptr; }
+void jqFreeBatchData(void *) {}
+void R_DrawSurfsDepthOnly(const StoreCmdBufContext *,const GfxDrawSurfListInfo *) {}
+
+char *va(const char *,...){static char buf[16]={};return buf;}
+GfxBackEndData *frontEndDataOut=nullptr;
+
+unsigned int multiSampleQuality = 0;
+bool adapterNativeIsValid = false;
+int adapterNativeWidth = 1920;
+int adapterNativeHeight = 1080;
+int adapterFullscreenWidth = 1920;
+int adapterFullscreenHeight = 1080;
+void *nvStereoHandle = nullptr;
+bool vidRestart = false;
+int lastMaterialWarmed = 0;
+const char *resolutionNameTable[513]{};
+ID3D11Query *fencePool[8]{};
+unsigned int nextFence = 0;
+int targetWindowIndex = 0;
+int windowCount = 1;
+GfxWindowTarget windows[1]{};
+IDXGISwapChain *swapChain = nullptr;
+ID3D11Texture2D *backBuffer = nullptr;
+ID3D11Query *flushGpuQuery = nullptr;
+
+const dvar_t *r_clearColor = nullptr;
+const dvar_t *r_clearColor2 = nullptr;
+const dvar_t *r_viewportBackingColor = nullptr;
+const dvar_t *r_shaderWarmingPerFrame = nullptr;
+const dvar_t *r_warmShaders = nullptr;
+const dvar_t *r_aspectRatio = nullptr;
+const dvar_t *r_aspectRatioWindow = nullptr;
+const dvar_t *com_wideScreen = nullptr;
+const dvar_t *r_monitor = nullptr;
+const dvar_t *r_currentMonitor = nullptr;
+const dvar_t *r_mode = nullptr;
+const dvar_t *r_defaultMode = nullptr;
+const dvar_t *r_fullscreen = nullptr;
+const dvar_t *r_aaSamples = nullptr;
+const dvar_t *r_brightness = nullptr;
+const dvar_t *r_ignorehwgamma = nullptr;
+GfxCmdBufInput gfxCmdBufInput{};
+GfxMeshData g_codeMesh[2]{};
+GfxBackEndData s_backEndData[2]{};
+GfxMeshGlobals gfxMeshGlob{};
+GfxViewInfo s_viewInfo[2][4]{};
+GfxPostFxInfo s_postFxInfo[2][4]{};
+GfxDrawSurfListInfo s_drawLists[2][4][29]{};
+GfxCmdBufInput s_cmdBufInput[2][4]{};
+bool g_allocateMinimalResources = false;
+SunFlareDynamic sunFlareArray[4]{};
+CRITICAL_SECTION s_criticalSectionOcclusionQuery{};
+OcclusionQuery s_occlusionQueries[40]{};
+GfxConfiguration gfxCfg{};
+CoronaState coronaState[4]{};
+ID3D11Buffer *s_constantBuffers[4]{};
+Ui3dStatus g_ui3dStatus{};
+void *s_renderThreadBackEndData = nullptr;
+bool s_gammaNeedUpdate = false;
+volatile int s_streamLock = 0;
+volatile int s_streamLockCount = 0;
+const char *s_drawListNames[29]{};
+TempRenderTargetSlot s_tempRenderTargets[32]{};
+unsigned int s_modelLightingSampleOffset[64]{};
+unsigned int s_modelLightingRowPitch = 0;
+unsigned int s_modelLightingDepthDelta = 0;
+CinematicGlob_Bink cinematicBinkGlob{};
+HiResShot s_hiResShot{};
+
+extern "C" {
+Material *store_feedbackReplaceMaterial = nullptr;
+Material *store_feedbackBlendMaterial = nullptr;
+Material *store_additiveMaterial = nullptr;
+Material *store_additiveMaterialNoDepth = nullptr;
+int store_materialCount = 0;
+int store_materialWarmPerFrame = 0;
+GfxVertexBufferState store_dynamicVertexBufferPool[2]{};
+bool store_disableVidRestart = false;
+GfxImage *store_whiteImage = nullptr;
+GfxImage *store_blackImage = nullptr;
+GfxImage *store_identityNormalMapImage = nullptr;
+GfxImage *store_ui3dArrowImage = nullptr;
+int store_renderFrameTime = 0;
+int store_swapFrameTime = 0;
+HANDLE store_renderCompletedEvent = nullptr;
+HANDLE store_backendEvent = nullptr;
+unsigned int store_depthTextureFormat = 0x28;
+extern const IID IID_IDXGIDevice1 = {};
+extern const IID IID_IDXGIAdapter1 = {};
+extern const IID IID_ID3D11Texture2D = {};
+extern const IID IID_IDirectDraw7 = {};
+
+void *Store_SkinVirtualAlloc(int) { return nullptr; }
+// The Store's va and _snprintf (the reconstruction's only callers format profiler labels and the mode string)
+char *Store_UI_FormatVersion(const char *format, ...) {
+    static char buf[1024];
+    va_list args;
+    va_start(args, format);
+    vsnprintf(buf, sizeof(buf), format, args);
+    va_end(args);
+    return buf;
+}
+int _snprintf(char *dest, size_t count, const char *fmt, ...) {
+    va_list args;
+    va_start(args, fmt);
+    int n = vsnprintf(dest, count, fmt, args);
+    va_end(args);
+    return n;
+}
+[[noreturn]] void Store_SkinAllocFatal() { while (1) {} }
+[[noreturn]] void Store_ImageAllocFatal() { while (1) {} }
+void Store_InitSizedTargetWithDepth(int,int,int,unsigned,unsigned,unsigned,StoreRenderTarget *) {}
+int NvAPI_Stereo_SetSurfaceCreationMode(void *,int) { return 0; }
+int WINAPI BinkGetRects(void *,unsigned int) { return 0; }
+HRESULT WINAPI DirectDrawCreateEx(GUID *,void **,const IID *,void *) { return -1; }
+void Store_ImageSetupRenderTarget(int,unsigned,unsigned,unsigned,int,StoreRenderTarget *) {}
+unsigned Store_ImageMipBytes(unsigned,unsigned,unsigned,unsigned) { return 0; }
+}
+
+void RB_ExecuteRenderCommandsLoop(const void *,int *) {}
+void RB_TessCoronaBillboard(Corona *,unsigned int,float,int) {}
+void RB_BeginFrame(const void *) {}
+void RB_Draw3D() {}
+void RB_SwapBuffers() {}
+void R_CheckAndApplyVidRestart() {}
+bool Image_ReleaseStreamedResources(GfxImage *) { return false; }
+void R_ConvertModelLightingSample(const GfxDecodedLightGridColors *,unsigned char *) {}
+int Sys_Milliseconds() { return 0; }
+int Dvar_ValuesEqual(dvarType_t,DvarValue,DvarValue) { return 1; }
+void Dvar_SetBoolFromSource(const dvar_t *,bool,DvarSetSource) {}
+void Dvar_SetIntFromSource(const dvar_t *,int,DvarSetSource) {}
+void Dvar_SetFloatFromSource(const dvar_t *,float,DvarSetSource) {}
+void Dvar_StringToColor(const char *,unsigned char *) {}
+void R_InitDynamicMesh(GfxMeshData *,unsigned,unsigned,unsigned) {}
+void R_InitDynamicVertexBufferState(GfxVertexBufferState *,int) {}
+void sub_140753660() {}
+void Image_Release(GfxImage *) {}
+GfxImage *Image_AllocProg(int,unsigned char,unsigned char) { return nullptr; }
+int Com_sprintf(char *,int,const char *,...) { return 0; }
+int VirtualFree(void *,__SIZE_TYPE__,unsigned) { return 1; }
+int GetSystemMetrics(int) { return 0; }
+BOOL GetMonitorInfoA(HMONITOR,MONITORINFO *) { return 0; }
+HWND GetDesktopWindow() { return nullptr; }
+HWND CreateWindowExA(DWORD,const char *,const char *,DWORD,int,int,int,int,HWND,HANDLE,HINSTANCE,void *) { return nullptr; }
+BOOL DestroyWindow(HWND) { return 1; }
+BOOL SetEvent(HANDLE) { return 1; }
+DWORD WaitForSingleObject(HANDLE,DWORD) { return 0; }
+void Sleep(DWORD) {}

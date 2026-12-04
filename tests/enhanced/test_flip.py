@@ -105,7 +105,7 @@ def check_device_limits_frame_latency(ctx):
     ri.D3D[("IUnknown", 12 * 8)] = "i"
 
     def extra(i, want, got):
-        calls = list(got[3])
+        calls = [(ctx.canon.code(c[0]),) + tuple(c[1:]) for c in got[3]]  # reconstructed callees as the original's
         latency = [k for k, c in enumerate(calls) if c[:3] == ("com", "IUnknown", 12 * 8)]
         queried = any(c[:3] == ("com", "ID3D11Device", 0) for c in calls)
         assert len(latency) == queried, f"input {i}: {calls}"
@@ -216,7 +216,7 @@ def check_present(ctx):
                     got = ctx.m.call(ctx.enhanced("RB_SwapBuffers"), [], "void", setup, fk, ob)
                     assert not isinstance(got[0], str), got[0]
                     sync = 1 if p["vsync"] or p["loading"] else 0
-                    calls = list(got[3])
+                    calls = [(ctx.canon.code(c[0]),) + tuple(c[1:]) for c in got[3]]  # as the original's addresses
                     present = [c for c in calls if c[:3] == ("com", "IDXGISwapChain", 8 * 8)]
                     assert len(present) == 1, calls
                     expect = PRESENT_ALLOW_TEARING if tearing and sync == 0 and not fullscreen else 0

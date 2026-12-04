@@ -22,7 +22,15 @@ extern GfxCmdBufInput gfxCmdBufInput;
 extern GfxDrawConsts gfxDrawConsts;
 extern GfxImage *store_shadowmapSun;
 extern GfxImage *store_shadowmapSpot;
-extern "C" {extern StoreRenderTarget store_renderTargets[72];extern unsigned store_shaderImageSlotCount;}
+extern ScriptableConstant g_scriptableConstantArray[23];
+extern const CodeConstantSource s_codeConsts[];
+extern bool g_scriptableConstantArrayBuilt;
+extern "C" {
+extern StoreRenderTarget store_renderTargets[72];
+extern unsigned store_shaderImageSlotCount;
+extern Material *store_sortedMaterials[4352];
+extern Material *store_depthPrepassMaterial;
+}
 
 namespace {
 const int s_codeConstUpdateFreq[211]={
@@ -390,6 +398,20 @@ int R_UpdateCodeConstantFromVec4(GfxCmdBufSourceState *source,unsigned int const
     return 1;
 }
 
+// Original Store MP 1407232A0, ZM 140720E50, SP 1405AC800.
+void RB_SaveCurrentShaderConstantSetValues(ShaderConstantSet *destSet,const GfxCmdBufSourceState *gfxSourceState,const ShaderConstantSet *srcSet)
+{
+    destSet->used=0;
+    if(srcSet==nullptr || srcSet->used==0)
+        return;
+    memcpy(destSet->constantSource,srcSet->constantSource,7);
+    destSet->used=srcSet->used;
+    for(unsigned i=0;i<7;++i){
+        if((destSet->used&(1u<<i))!=0)
+            memcpy(destSet->value[i],gfxSourceState->input.consts[destSet->constantSource[i]],16);
+    }
+}
+
 // Original Store MP 140766BC0, ZM 140764700, SP 14060C920.
 void R_TextureOverride(const GfxBackEndData *__restrict data,const StoreCmdBufContext *context,unsigned int modelIndex,int textureOverride){
     if(textureOverride<0) return;
@@ -585,5 +607,409 @@ void R_DrawCall(StoreDrawCallCallback callback,const void *userData,GfxCmdBufSou
     const StoreCmdBufContext context{source,&state};
     callback(userData,&context,viewInfo);
     R_ShutdownCmdBufState(&state);
+}
+
+// Original Store MP 1407755D0, ZM 140773110, SP 140616D30.
+int R_UpdateMaterialTime(GfxCmdBufSourceState *source,float materialTime,float burnAmount)
+{
+    source->destructibleBurnAmount=burnAmount;
+    if(source->materialTime==materialTime)
+        return 0;
+    source->materialTime=materialTime;
+    const float t=source->sceneDef.floatTime-materialTime;
+    const float frac=t-floorf(t);
+    const float angle=frac*6.2831854820251465f;
+    source->input.consts[CONST_SRC_CODE_GAMETIME][0]=sinf(angle);
+    source->input.consts[CONST_SRC_CODE_GAMETIME][1]=cosf(angle);
+    source->input.consts[CONST_SRC_CODE_GAMETIME][2]=frac;
+    source->input.consts[CONST_SRC_CODE_GAMETIME][3]=t;
+    ++source->constVersions[CONST_SRC_CODE_GAMETIME];
+    return 1;
+}
+
+// Original Store MP 1407752B0, ZM 140772DF0, SP 140616A10.
+unsigned char R_GetTechType(const StoreCmdBufContext *context,const GfxDrawSurfListInfo *info,unsigned char baseTechType,unsigned long long drawSurf)
+{
+    if(baseTechType!=4)
+        return baseTechType;
+    const unsigned int surfType=static_cast<unsigned int>((drawSurf>>52)&0xfULL);
+    const unsigned int primaryLightIndex=static_cast<unsigned int>((drawSurf>>44)&0xffULL);
+    unsigned char techType=GfxBackEndData_primaryLightTechType(context->source->input.data,surfType,primaryLightIndex);
+    if(info->disableAllShadowTech!=0){
+        if(techType==6) techType=5;
+        else if(techType==8) techType=7;
+        else if(techType==10) techType=9;
+        else if(techType==12) techType=11;
+        else if(techType==14) techType=13;
+    }
+    if(static_cast<unsigned char>(techType-4)<=10){
+        const unsigned int dlightMask=static_cast<unsigned int>((drawSurf>>30)&3ULL);
+        if(dlightMask!=0){
+            GfxCmdBufState *state=context->state;
+            unsigned int *dlightConsts=reinterpret_cast<unsigned int *>(state->prim.constants[3]+0xb0);
+            dlightConsts[0]=(dlightMask>>1)&1u;
+            dlightConsts[1]=dlightMask&1u;
+            state->prim.constantsDirty[3]=true;
+            techType=static_cast<unsigned char>(techType+11);
+        }
+    }
+    return techType;
+}
+
+// Original Store MP 1407753A0, ZM 140772EE0, SP 140616B00.
+int R_SetMaterial(const StoreCmdBufContext *context,const GfxDrawSurfListInfo *info,unsigned long long drawSurf)
+{
+    const unsigned char baseTechType=info->baseTechType;
+    const StoreCmdBufContext localCtx=*context;
+    const unsigned char techType=R_GetTechType(&localCtx,info,baseTechType,drawSurf);
+    const unsigned int matIndex=static_cast<unsigned int>((drawSurf>>32)&0xfffULL);
+    Material *material=store_sortedMaterials[matIndex];
+    if(baseTechType>=2){
+        if(baseTechType==4){
+            const unsigned int primaryLightIndex=static_cast<unsigned int>((drawSurf>>44)&0xffULL);
+            R_SetShadowableLight(context->source,primaryLightIndex);
+        }
+        if(techType==0xff)
+            return 0;
+        material=store_sortedMaterials[matIndex];
+    } else {
+        if(((drawSurf>>56)&3ULL)==0 && (material->stateFlags&1)!=0)
+            material=store_depthPrepassMaterial;
+    }
+    GfxCmdBufState *state=context->state;
+    state->material=material;
+    const MaterialTechnique *tech=material->techniqueSet->techniques[techType];
+    state->technique=tech;
+    if(tech==nullptr)
+        return 0;
+    state->techType=techType;
+    const unsigned int surfType=static_cast<unsigned int>((drawSurf>>52)&0xfULL);
+    if(surfType-6u<=4u){
+        const unsigned int scsIndex=static_cast<unsigned int>((drawSurf>>18)&0x7fULL);
+        if(scsIndex!=0){
+            GfxCmdBufSourceState *source=context->source;
+            const ShaderConstantSet &scs=GfxBackEndData_shaderConstantSets(source->input.data)[scsIndex];
+            if(scs.used!=0){
+                for(unsigned i=0;i<7;++i){
+                    if((scs.used&(1u<<i))!=0)
+                        R_UpdateCodeConstantFromVec4(source,scs.constantSource[i],scs.value[i]);
+                }
+            }
+        }
+    }
+    return 1;
+}
+
+// Original Store MP 1404621A0, ZM 140462E90, SP 1403F19C0.
+void UnitQuatToAxis(const float *quat,float (*axis)[3])
+{
+    const float x=quat[0];
+    const float y=quat[1];
+    const float z=quat[2];
+    const float w=quat[3];
+    const float x2=x+x;
+    const float xx=x*x2;
+    const float xy=y*x2;
+    const float xw=w*x2;
+    const float xz=z*x2;
+    const float y2=y+y;
+    const float yy=y*y2;
+    const float yz=z*y2;
+    const float yw=w*y2;
+    const float z2=z+z;
+    const float zz=z*z2;
+    const float zw=w*z2;
+    axis[0][0]=1.0f-(zz+yy);
+    axis[0][1]=zw+xy;
+    axis[0][2]=xz-yw;
+    axis[1][0]=xy-zw;
+    axis[1][1]=1.0f-(zz+xx);
+    axis[1][2]=yz+xw;
+    axis[2][0]=yw+xz;
+    axis[2][1]=yz-xw;
+    axis[2][2]=1.0f-(yy+xx);
+}
+
+// Original Store MP 14072B1E0, ZM 140728D90, SP 1405CC2B0.
+void R_SetObjectPlacement(GfxCmdBufSourceState *source,const GfxScaledPlacement *__restrict placement)
+{
+    if(source->objectPlacement==placement)
+        return;
+    source->objectPlacement=placement;
+    float axis[3][3];
+    UnitQuatToAxis(placement->base.quat,axis);
+    ++source->matrixVersions[0];
+    ++source->matrixVersions[3];
+    ++source->matrixVersions[5];
+    ++source->matrixVersions[7];
+    source->constVersions[CONST_SRC_FIRST_CODE_MATRIX]=source->matrixVersions[0];
+    const float s=placement->scale;
+    const float ox=placement->base.origin[0]-source->eyeOffset[0];
+    const float oy=placement->base.origin[1]-source->eyeOffset[1];
+    const float oz=placement->base.origin[2]-source->eyeOffset[2];
+    float (*m)[4]=source->matrices.matrix[0].m;
+    m[0][0]=axis[0][0]*s; m[0][1]=axis[0][1]*s; m[0][2]=axis[0][2]*s; m[0][3]=0.0f;
+    m[1][0]=axis[1][0]*s; m[1][1]=axis[1][1]*s; m[1][2]=axis[1][2]*s; m[1][3]=0.0f;
+    m[2][0]=axis[2][0]*s; m[2][1]=axis[2][1]*s; m[2][2]=axis[2][2]*s; m[2][3]=0.0f;
+    m[3][0]=ox; m[3][1]=oy; m[3][2]=oz; m[3][3]=1.0f;
+}
+
+// Original Store MP 140773380, ZM 140770EC0, SP 140614B40.
+void R_SetBModelPlacement(const StoreCmdBufContext *context,const void *__restrict surface,const GfxScaledPlacement *__restrict remotePlacement)
+{
+    (void)surface;
+    GfxCmdBufSourceState *source=context->source;
+    float axis[3][3];
+    UnitQuatToAxis(remotePlacement->base.quat,axis);
+    const float s=remotePlacement->scale;
+    const float ox=remotePlacement->base.origin[0]-source->eyeOffset[0];
+    const float oy=remotePlacement->base.origin[1]-source->eyeOffset[1];
+    const float oz=remotePlacement->base.origin[2]-source->eyeOffset[2];
+    ++source->matrixVersions[0];
+    ++source->matrixVersions[3];
+    ++source->matrixVersions[5];
+    ++source->matrixVersions[7];
+    source->constVersions[CONST_SRC_FIRST_CODE_MATRIX]=source->matrixVersions[0];
+    float (*m)[4]=source->matrices.matrix[0].m;
+    m[0][0]=axis[0][0]*s; m[0][1]=axis[0][1]*s; m[0][2]=axis[0][2]*s; m[0][3]=0.0f;
+    m[1][0]=axis[1][0]*s; m[1][1]=axis[1][1]*s; m[1][2]=axis[1][2]*s; m[1][3]=0.0f;
+    m[2][0]=axis[2][0]*s; m[2][1]=axis[2][1]*s; m[2][2]=axis[2][2]*s; m[2][3]=0.0f;
+    m[3][0]=ox; m[3][1]=oy; m[3][2]=oz; m[3][3]=1.0f;
+    source->objectPlacement=nullptr;
+}
+
+// Original Store MP 14077DFF0, ZM 14077BB30, SP 1406238B0.
+void R_SetShadowableLight(GfxCmdBufSourceState *source,unsigned int shadowableLightIndex)
+{
+    if(source->shadowableLightIndex==shadowableLightIndex)
+        return;
+    source->shadowableLightIndex=shadowableLightIndex;
+    if(shadowableLightIndex==0)
+        return;
+    const GfxBackEndData *data=source->input.data;
+    const GfxLight &light=GfxBackEndData_shadowableLights(data)[shadowableLightIndex];
+    if(light.type==1){
+        if(source->shadowableLightForShadowLookupMatrix!=shadowableLightIndex){
+            ++source->matrixVersions[6];
+            source->shadowableLightForShadowLookupMatrix=shadowableLightIndex;
+            source->shadowLookupMatrix=GfxBackEndData_sunShadow(data)->lookupMatrix;
+        }
+        return;
+    }
+    float spotShadowFade=0.0f;
+    LightHasShadowMap hasShadowMap=LIGHT_HAS_NO_SHADOWMAP;
+    const GfxLightDef *def=light.def;
+    if(GfxBackEndData_shadowableLightHasShadowMap(data)[shadowableLightIndex]!=0){
+        const GfxSpotShadow &spotShadow=GfxBackEndData_spotShadows(data)[light.spotShadowIndex];
+        if(source->shadowableLightForShadowLookupMatrix!=shadowableLightIndex){
+            ++source->matrixVersions[6];
+            source->shadowableLightForShadowLookupMatrix=shadowableLightIndex;
+            source->shadowLookupMatrix=spotShadow.lookupMatrix;
+        }
+        hasShadowMap=LIGHT_HAS_SHADOWMAP;
+        spotShadowFade=spotShadow.fade;
+        source->input.codeImages[7]=spotShadow.image;
+        source->input.codeImageSamplerStates[7]=0x65;
+        R_UpdateCodeConstantFromVec4(source,60u,spotShadow.pixelAdjust);
+    }
+    R_SetLightProperties(source,&light,def,hasShadowMap,spotShadowFade);
+}
+
+// Original Store MP 140771630, ZM 14076F170, SP 140612DF0.
+void R_SetParticleCloudConstants(GfxCmdBufSourceState *__restrict source,const GfxParticleCloud *__restrict cloud,bool shaderUsesVelDirWorld)
+{
+    float velWorldNormalized[3]={0.0f,0.0f,0.0f};
+    float viewAxis[4];
+    if(!shaderUsesVelDirWorld){
+        const float r0=cloud->radius[0];
+        float r1=cloud->radius[1];
+        const float vx=cloud->velDirWorld[0];
+        const float vy=cloud->velDirWorld[1];
+        const float vz=cloud->velDirWorld[2];
+        const float velSq=vx*vx+vy*vy+vz*vz;
+        if(r0!=r1 && velSq>=1.0000001111620804e-06f){
+            const float nvx=-vx;
+            const float nvy=-vy;
+            const float nvz=-vz;
+            float len=sqrtf(nvy*nvy+nvx*nvx+nvz*nvz);
+            if(!(len>0.0f))
+                len=1.0f;
+            const float invLen=1.0f/len;
+            const float wx=(nvx*invLen)*r1;
+            const float wy=(nvy*invLen)*r1;
+            const float wz=(nvz*invLen)*r1;
+            const float (*vm)[4]=source->viewParms.viewMatrix.m;
+            const float viewUpX=wy*vm[1][0]+wx*vm[0][0]+wz*vm[2][0];
+            const float viewUpY=wy*vm[1][1]+wx*vm[0][1]+wz*vm[2][1];
+            if(viewUpX>=0.0010000000474974513f || viewUpY>=0.0010000000474974513f){
+                const float negViewUpX=-viewUpX;
+                const float axisLen=sqrtf(viewUpY*viewUpY+negViewUpX*negViewUpX);
+                const float scale=r0/axisLen;
+                viewAxis[0]=viewUpY*scale;
+                viewAxis[1]=negViewUpX*scale;
+                if(axisLen>=r0){
+                    viewAxis[2]=viewUpX;
+                    viewAxis[3]=viewUpY;
+                } else {
+                    viewAxis[2]=viewUpX*scale;
+                    viewAxis[3]=viewUpY*scale;
+                }
+            } else {
+                viewAxis[0]=r0;
+                viewAxis[1]=0.0f;
+                viewAxis[2]=0.0f;
+                viewAxis[3]=r1;
+            }
+        } else {
+            viewAxis[0]=r0;
+            viewAxis[1]=0.0f;
+            viewAxis[2]=0.0f;
+            viewAxis[3]=r1;
+        }
+    } else {
+        const float vx=cloud->velDirWorld[0];
+        const float vy=cloud->velDirWorld[1];
+        const float vz=cloud->velDirWorld[2];
+        float len=sqrtf(vx*vx+vy*vy+vz*vz);
+        if(!(len>0.0f))
+            len=1.0f;
+        const float invLen=1.0f/len;
+        velWorldNormalized[0]=vx*invLen;
+        velWorldNormalized[1]=vy*invLen;
+        velWorldNormalized[2]=vz*invLen;
+        viewAxis[0]=cloud->radius[0];
+        viewAxis[1]=cloud->radius[1];
+        viewAxis[2]=0.0f;
+        viewAxis[3]=0.0f;
+    }
+    source->input.consts[65][0]=velWorldNormalized[0];
+    source->input.consts[65][1]=velWorldNormalized[1];
+    source->input.consts[65][2]=velWorldNormalized[2];
+    source->input.consts[65][3]=0.0f;
+    ++source->constVersions[65];
+    source->input.consts[64][0]=viewAxis[0];
+    source->input.consts[64][1]=viewAxis[1];
+    source->input.consts[64][2]=viewAxis[2];
+    source->input.consts[64][3]=viewAxis[3];
+    ++source->constVersions[64];
+    const float inv255=0.003921568859368563f;
+    source->input.consts[24][0]=static_cast<float>(cloud->color[0])*inv255;
+    source->input.consts[24][1]=static_cast<float>(cloud->color[1])*inv255;
+    source->input.consts[24][2]=static_cast<float>(cloud->color[2])*inv255;
+    source->input.consts[24][3]=static_cast<float>(cloud->color[3])*inv255;
+    ++source->constVersions[24];
+}
+
+// Original Store MP 14072AEA0, ZM 140728A50, SP 1405E1180 (server R_BuildScritableConstantArray 00A4F1F0 specialized for g_scriptableConstantArray[0..22]).
+void R_InitScriptableConstantSources(){
+    for(unsigned i=0;i<23;++i){
+        ScriptableConstant *entry=&g_scriptableConstantArray[i];
+        for(const CodeConstantSource *src=s_codeConsts;src->name!=nullptr;++src){
+            if(src->source==entry->source){
+                entry->sourceName=src->name;
+                unsigned int hash=0;
+                for(const char *p=src->name;*p!='\0';++p){
+                    const unsigned int ch=static_cast<unsigned int>(static_cast<int>(*p)|0x20);
+                    hash=ch^(hash*0x21u);
+                }
+                entry->sourceNameHash=hash;
+                break;
+            }
+        }
+    }
+}
+
+// Original Store MP 140723140, ZM 140720CF0, SP 1405AC6A0 (server R_MapShaderConstantSet 00A40360).
+bool R_MapShaderConstantSet(ShaderConstantSet *scs,int index,const char *constantName){
+    if(static_cast<unsigned int>(index)>6u)
+        return false;
+    unsigned int hash=0;
+    for(const char *p=constantName;*p!='\0';++p){
+        const unsigned int ch=static_cast<unsigned int>(static_cast<int>(*p)|0x20);
+        hash=ch^(hash*0x21u);
+    }
+    if(!g_scriptableConstantArrayBuilt){
+        R_InitScriptableConstantSources();
+        g_scriptableConstantArrayBuilt=true;
+    }
+    for(unsigned i=0;i<23;++i){
+        if(g_scriptableConstantArray[i].sourceNameHash==hash){
+            scs->constantSource[index]=g_scriptableConstantArray[i].source;
+            scs->used=static_cast<unsigned char>(scs->used|(1u<<index));
+            return true;
+        }
+    }
+    return false;
+}
+
+// Original Store MP 1407231E0, ZM 140720D90, SP 1405AC740 (server R_GetConstantIndex 00A3F890).
+int R_GetConstantIndex(const ShaderConstantSet *scs,const char *constantName){
+    unsigned int hash=0;
+    for(const char *p=constantName;*p!='\0';++p){
+        const unsigned int ch=static_cast<unsigned int>(static_cast<int>(*p)|0x20);
+        hash=ch^(hash*0x21u);
+    }
+    if(!g_scriptableConstantArrayBuilt){
+        R_InitScriptableConstantSources();
+        g_scriptableConstantArrayBuilt=true;
+    }
+    int result=-1;
+    for(unsigned i=0;i<23;++i){
+        if(g_scriptableConstantArray[i].sourceNameHash==hash){
+            const unsigned char source=g_scriptableConstantArray[i].source;
+            for(int slot=0;slot<7 && result<0;++slot){
+                if((scs->used&(1u<<slot))!=0 && scs->constantSource[slot]==source)
+                    result=slot;
+            }
+            break;
+        }
+    }
+    return result;
+}
+
+// Original Store MP 140723CB0, ZM 140721860, SP 1405C9990 (server RB_UI3D_SetShaderConstants 00A40D30).
+void RB_UI3D_SetShaderConstants(GfxCmdBufSourceState *source,const GfxUI3DBackend *rbUI3D){
+    if(rbUI3D!=nullptr){
+        for(unsigned i=0;i<6;++i){
+            const unsigned c=0x9eu+i;
+            source->input.consts[c][0]=rbUI3D->uvSetup[i][0];
+            source->input.consts[c][1]=rbUI3D->uvSetup[i][1];
+            source->input.consts[c][2]=rbUI3D->uvSetup[i][2];
+            source->input.consts[c][3]=rbUI3D->uvSetup[i][3];
+            ++source->constVersions[c];
+        }
+    } else {
+        for(unsigned i=0;i<6;++i){
+            const unsigned c=0x9eu+i;
+            source->input.consts[c][0]=0.0f;
+            source->input.consts[c][1]=0.0f;
+            source->input.consts[c][2]=0.009999999776482582f;
+            source->input.consts[c][3]=0.009999999776482582f;
+            ++source->constVersions[c];
+        }
+    }
+}
+
+// Original Store MP 14073C410, ZM 140739F40, SP 1405DD7D0 (server RB_QRCode_SetShaderConstants 00A62F80).
+void RB_QRCode_SetShaderConstants(GfxCmdBufSourceState *source,const GfxQRCodeBackend *rbQRCode){
+    if(rbQRCode!=nullptr){
+        for(unsigned i=0;i<12;++i){
+            const unsigned c=0xbdu+i;
+            source->input.consts[c][0]=rbQRCode->scale[i][0];
+            source->input.consts[c][1]=rbQRCode->scale[i][1];
+            source->input.consts[c][2]=rbQRCode->scale[i][2];
+            source->input.consts[c][3]=rbQRCode->scale[i][3];
+            ++source->constVersions[c];
+        }
+    } else {
+        for(unsigned i=0;i<12;++i){
+            const unsigned c=0xbdu+i;
+            source->input.consts[c][0]=1.0f;
+            source->input.consts[c][1]=1.0f;
+            source->input.consts[c][2]=0.0f;
+            source->input.consts[c][3]=0.0f;
+            ++source->constVersions[c];
+        }
+    }
 }
 #endif
