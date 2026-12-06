@@ -71,6 +71,13 @@ T6_STATIC HANDLE backendEvent[2] T6_AT("", "backendEvent");     // [1]: a frame 
 T6_STATIC HANDLE rendererRunningEvent T6_AT("", "rendererRunningEvent");
 T6_STATIC HANDLE renderPausedEvent T6_AT("", "renderPausedEvent");
 T6_STATIC HANDLE renderCompletedEvent T6_AT("", "renderCompletedEvent");  // the render thread is done with the frame
+T6_STATIC HANDLE renderEvent T6_AT("", "renderEvent");  // the main thread has a screen update for the render thread
+
+// 006DFDC0  qcommon/threads.cpp:2506 (inlined in the Store build)
+void Sys_SetRenderEvent()
+{
+	SetEvent(renderEvent);
+}
 
 // Store 1403C2C50 (the dedicated server compiles it to `return 0`, folded at 0055DF60, which R_ToggleSmpFrameCmd
 // labels "wait renderer"; the name is made up). On the main thread of a client, waits until the render thread is done

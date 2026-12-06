@@ -14,6 +14,7 @@ enum ThreadContext
 void *Sys_GetValue(int valueIndex);
 void Sys_SetValue(int valueIndex, void *data);
 bool Sys_IsMainThread();
+void Sys_SetRenderEvent();
 bool Sys_IsServerThread();
 bool Sys_IsRenderThread();
 void Sys_SetWin32QuitEvent();

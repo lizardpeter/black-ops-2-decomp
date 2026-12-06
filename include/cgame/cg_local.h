@@ -115,3 +115,23 @@ inline centity_t *CG_GetEntity(LocalClientNum_t localClientNum, int entityIndex)
 		Com_Error(ERR_DROP, "You can't call this on the dedicated server, there is no local client!\n");
 	return &cg_entitiesArray[localClientNum][entityIndex];
 }
+
+// The cgame's static state (cgs_t, 0x5C60 bytes on the server): only the fields reconstructed code reads.
+struct cgs_t
+{
+	int viewX;
+	int viewY;
+	int viewWidth;
+	int viewHeight;
+	float viewAspect;
+#ifdef T6_STORE
+	unsigned char unknown14[0x1C54 - 0x14];
+	// name made up (Store only, no server field here): Com_Frame_Try_Block_Function caps com_maxfps to it when it is
+	// positive (the server's sv_clientFpsLimit, as the client has it)
+	int clientFpsLimit;
+#endif
+};
+#ifdef T6_STORE
+static_assert(__builtin_offsetof(cgs_t, clientFpsLimit) == 0x1C54, "cgs_t (Store)");
+#endif
+extern cgs_t *cgsArray;  // cg_main.cpp

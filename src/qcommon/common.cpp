@@ -52,6 +52,7 @@ float Com_ViewScaleMsec(float sec)
 #ifdef T6_STORE
 // ---- the frame (the Store build: a client's; the dedicated server's Com_Frame_Try_Block_Function, 006BF540, runs the
 // server instead and is not reconstructed yet) --------------------------------------------------------------------
+#include "cgame/cg_local.h"
 #include "client/client.h"
 #include "demo/demo.h"
 #include "universal/dvar.h"
@@ -84,8 +85,6 @@ void Phys_RunToTime(int time);
 void SCR_UpdateScreen();
 
 // The Store build's additions to the frame (names made up; what most of them do is not read yet)
-struct StoreFrameServerInfo { unsigned char unknown0[0x1C54]; int clientFpsLimit; };  // the server's sv_clientFpsLimit
-extern StoreFrameServerInfo *store_140E53B70;
 extern int store_14226A120;
 extern int store_1427F1B58;        // the frame's end waits until Sys_Milliseconds reaches this (set to the averaged msec)
 extern int store_140E5C804;        // the time since the previous frame by com_frameTime, 1 to 200
@@ -142,7 +141,7 @@ void sub_1403B6FA0(int arg, int msec, const char *name);
 int Com_FrameMaxFps()
 {
 	int maxFps = Dvar_GetInt(com_maxfps);
-	int clientFpsLimit = store_140E53B70->clientFpsLimit;
+	int clientFpsLimit = cgsArray->clientFpsLimit;
 	if (clientFpsLimit > 0 && (maxFps == 0 || maxFps > clientFpsLimit))
 		maxFps = clientFpsLimit;
 	return maxFps;

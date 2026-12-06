@@ -180,6 +180,7 @@ t6mp_msstore	140192650	matches	src/client/cl_input.cpp	CG_IsSprinting; tests/dif
 t6mp_msstore	1401926D0	matches	src/client/cl_input.cpp	CL_KeyState (the Store divides in float, SSE); tests/differential/test_cl_input.py
 t6mp_msstore	140192CD0	matches	src/client/cl_input.cpp	CL_AddCurrentStanceToCmd; tests/differential/test_cl_input.py
 t6mp_msstore	140192D50	matches	src/client/cl_input.cpp	CL_KeyMove; tests/differential/test_cl_input.py
+t6mp_msstore	1401BE780	matches	src/client_mp/cl_scrn_mp.cpp	SCR_UpdateScreen (Sys_Milliseconds, Sys_SetRenderEvent, Sys_LoadingKeepAlive, CG_InitScreenDimensions and SND_Update inlined); tests/differential/test_cl_scrn_mp.py
 t6mp_msstore	1403E9910	matches	src/universal/q_shared.cpp	I_DrawStrlen; tests/differential/test_q_shared.py
 t6mp_msstore	14046B910	matches	src/universal/dvar.cpp	Dvar_GetBool; tests/differential/test_dvar.py
 t6mp_msstore	14046B950	matches	src/universal/dvar.cpp	Dvar_GetInt; tests/differential/test_dvar.py
@@ -305,6 +306,7 @@ t6mp_msstore	1407EF940	matches	src/demonware/bd_rich_presence.cpp	BdRichPresence
 t6mp_msstore	1408022F0	matches	src/demonware/bd_http_auth.cpp	BdHandleGdkAuthTask; tests/differential/test_demonware_auth.py
 t6mp_msstore	1407898DC	matches	src/win32/win_gdk.cpp	GdkUserCheckPrivilege; tests/differential/test_demonware_auth.py
 t6mp_msstore	1407E6F10	matches	src/demonware/bd_net_start.cpp	BdInitNetStartParams; tests/differential/test_demonware_net_start.py
+t6zm_msstore	1401C01E0	matches	src/client_mp/cl_scrn_mp.cpp	SCR_UpdateScreen (Sys_Milliseconds, Sys_SetRenderEvent, Sys_LoadingKeepAlive, CG_InitScreenDimensions and SND_Update inlined); tests/differential/test_cl_scrn_mp.py
 t6zm_msstore	14046CC00	matches	src/universal/dvar.cpp	Dvar_Reregister (Dvar_ReinterpretDvar and Dvar_PerformUnregistration inlined); tests/replay/verify_dvar_reregister.py
 t6zm_msstore	14046CE90	matches	src/universal/dvar.cpp	Dvar_RegisterNew (Sys_LockWrite and CopyString inlined); tests/replay/verify_dvar_register_new.py
 t6zm_msstore	1407E4A50	matches	src/demonware/bd_net_start.cpp	BdInitNetStartParams; tests/differential/test_demonware_net_start.py
