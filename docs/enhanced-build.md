@@ -19,6 +19,10 @@ unlock list; every other dvar registers as in the original. More settings can be
 - **Raw input.** The view turns by the mouse's own counts, read on a thread of their own from Windows' raw input.
   The original turned by how far the Windows cursor moved, so Windows' pointer speed and "Enhance pointer
   precision" acceleration applied, and a fast flick could be cut short at the screen's edge (B0015).
+- **Menus keep the cursor.** A menu takes the mouse whenever the cursor or the raw counts moved. Raw reports come
+  less often than frames when the game runs faster than the mouse's polling rate, so deciding by the counts alone
+  handed most frames of a moving mouse to the game, which recentred the cursor: the menu cursor stuck to the middle
+  of the window (measured on Windows: about 400 reports a second against 1,000 frames).
 - **No acceleration, no smoothing.** `cl_mouseAccel` and `m_filter` do nothing.
 - **High DPI and polling rates.** Counts are added up in 64-bit counters, never rounded, and each report is handled
   on the input thread, not the game's, so an 8 kHz mouse costs the game nothing. Nothing is lost between frames.

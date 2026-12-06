@@ -11,6 +11,9 @@ build).
 - A 0 ms frame leaves the movement where it is (the original takes it and drops it).
 - IN_MouseMove: where the raw counts equal the cursor's movement, it is the original Store function exactly; where
   they differ, the game gets the counts (menus still get the cursor).
+- A menu takes a moving cursor even on a frame without a raw report (a game at more frames per second than the
+  mouse's polling rate): the original's behaviour exactly, no recentring. Deciding by the counts alone handed such
+  frames to the game, which recentred the cursor, and the menu cursor stuck to the middle of the window.
 - The raw counters add relative reports only, take and reset, and clamp instead of wrapping.
 - In the game: the loader's 14-byte jumps at the exe's CL_MouseMove and IN_MouseMove reach the replacements (the
   redirect table applied to the emulated exe as runtime/loader does it).
@@ -310,6 +313,25 @@ def check_in_mouse_move_turns_by_raw_counts(ctx):
     assert same > 50 and other > 10, f"too few inputs of each kind ({same}, {other})"
 
 
+def check_menus_take_the_cursor_between_raw_reports(ctx):
+    ctx.imports(IMPORTS)
+    ob = ctx.hooks(tw.STORE_SEEN)
+    fk = raw_fakes(ctx, (0, 0))  # no raw report since the last frame
+    menus = 0
+    for i, inp in enumerate(tw.store_mouse_inputs(300)):
+        want = ctx.m.call(ctx.original("IN_MouseMove"), [], "void", inp["setup"], fk, ob)
+        if isinstance(want[0], str) or any(a in want[2] for a in MOUSE_IN):
+            continue  # the game took the cursor's movement there: covered by check_in_mouse_move_turns_by_raw_counts
+        got = ctx.m.call(ctx.enhanced("IN_MouseMove"), [], "void", inp["setup"], fk, ob)
+        assert not isinstance(got[0], str), f"input {i}: {got[0]}"
+        diff = sorted(a for a in set(got[2]) | set(want[2]) if got[2].get(a) != want[2].get(a))
+        assert not diff, f"input {i}: writes differ {[hex(a) for a in diff[:6]]}"
+        assert canon(ctx, got[3], tw.STORE_SEEN) == canon(ctx, want[3], tw.STORE_SEEN), f"input {i}: calls differ"
+        # the menus' handlers: Display_MouseMove (UI_MouseEvent, inlined in the Store build) and the LUI's
+        menus += any(c[0] in ("Display_MouseMove", "Store_LUIMouseEvent") for c in canon(ctx, want[3], tw.STORE_SEEN))
+    assert menus > 20, f"only {menus} inputs reached a menu"
+
+
 def check_raw_counters(ctx):
     add, take = ctx.enhanced("IN_RawInputAdd"), ctx.enhanced("IN_TakeRawMouse")
     dll = _map(ctx)
@@ -449,7 +471,8 @@ def check_raw_registration_failure_is_fatal(ctx):
         assert seen and seen[0][0] == 0 and b"Raw mouse input" in seen[0][1], (i, seen)
 
 
-CHECKS = [check_mouse_move_is_the_original_at_equivalent_settings, check_turn_is_mw2019_units,
+CHECKS = [check_menus_take_the_cursor_between_raw_reports,
+          check_mouse_move_is_the_original_at_equivalent_settings, check_turn_is_mw2019_units,
           check_split_frames_turn_the_same, check_sens_is_registered_on_first_use, check_accel_and_filter_do_nothing,
           check_zero_ms_frame_keeps_the_movement, check_in_mouse_move_turns_by_raw_counts,
           check_raw_counters, check_window_procedure, check_loader_redirects_reach_the_replacements,

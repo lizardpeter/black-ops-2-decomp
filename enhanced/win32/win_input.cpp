@@ -2,7 +2,8 @@
 //
 // IN_MouseMove still reads the cursor for menus, which keep their absolute cursor, and still recentres it while the
 // game has the mouse, so clicks stay in the window. What the game turns by is the raw input thread's device counts
-// since the last frame, passed to CL_MouseEvent in place of the cursor's movement. Store build only.
+// since the last frame (IN_MouseEvent below: the Store's CL_MouseEvent with the two movements kept apart). Store
+// build only.
 #ifdef T6_STORE
 #define T6_SOURCE "win32/win_input.cpp"
 
@@ -10,12 +11,48 @@
 
 #include "client/client.h"
 #include "qcommon/qcommon.h"
+#include "ui/ui.h"
 #include "t6_static.h"
 #include "universal/dvar.h"
 #include "win32/win_local.h"
 
-int CL_MouseEvent(LocalClientNum_t localClientNum, int x, int y, int dx, int dy);
 extern const dvar_t *r_fullscreen;
+extern clientMouse_t mouseIn;                                              // client/cl_input.cpp
+void Store_LUIMouseEvent(LocalClientNum_t localClientNum, int x, int y);  // client/cl_input.cpp
+
+// src: the Store's CL_MouseEvent (client/cl_input.cpp, inlined in IN_MouseMove 140499A10), with the cursor's movement
+// and the raw counts kept apart. A menu takes the mouse when either moved: raw reports come less often than frames
+// (a 1000 Hz mouse against a game at 1000 fps or more), so on most frames of a moving mouse the counts are 0 while the
+// cursor has moved; deciding by the counts alone handed those frames to the game, which recentred the cursor, and the
+// menu cursor stuck to the middle of the window. The game accumulates the raw counts only, as before (P0002).
+static int IN_MouseEvent(LocalClientNum_t localClientNum, int x, int y, int cursorDx, int cursorDy, int rawDx,
+                         int rawDy)
+{
+	if (s_hiResShot.active)
+		return 1;
+	clientUIActive_t *clientUIActive = CL_GetLocalClientUIGlobals(localClientNum);
+	UI_UpdateMouseScreenPosition(localClientNum, x, y);
+	if (cursorDx || cursorDy || rawDx || rawDy)
+	{
+		bool tookIt = false;
+		if ((clientUIActive->keyCatchers & 0x48) && !UI_KeysBypassMenu(localClientNum))
+		{
+			UI_MouseEvent(localClientNum, x, y);
+			tookIt = true;
+		}
+		if (clientUIActive->keyCatchers & 0x10)
+		{
+			Store_LUIMouseEvent(localClientNum, x, y);
+			return 0;
+		}
+		if (tookIt)
+			return 0;
+	}
+	IN_ShowSystemCursor(0);
+	mouseIn.mouseDx[mouseIn.mouseIndex] += rawDx;
+	mouseIn.mouseDy[mouseIn.mouseIndex] += rawDy;
+	return 1;
+}
 
 T6_STATIC WinMouseVars_t s_wmv T6_AT("", "s_wmv");
 T6_STATIC int window_center_x T6_AT("", "window_center_x");
@@ -45,8 +82,8 @@ void IN_MouseMove()
 	s_wmv.oldPos.x = curPos.x;
 	s_wmv.oldPos.y = curPos.y;
 	ScreenToClient(g_wv.hWnd, &curPos);
-	// menus use the cursor's position (and only whether the mouse moved); the game adds the counts to mouseIn
-	g_wv.recenterMouse = CL_MouseEvent(LOCAL_CLIENT_0, curPos.x, curPos.y, rawDx, rawDy);
+	// menus use the cursor's position (and whether the mouse moved); the game adds the counts to mouseIn
+	g_wv.recenterMouse = IN_MouseEvent(LOCAL_CLIENT_0, curPos.x, curPos.y, dx, dy, rawDx, rawDy);
 	if (g_wv.recenterMouse && (dx || dy))
 	{
 		IN_RecenterMouse();
