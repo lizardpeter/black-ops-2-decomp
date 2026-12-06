@@ -11,7 +11,8 @@ HOOKS = [0x46B8B0, 0x46C1A0, 0x46BF10]  # Dvar_FindMalleableVar, Dvar_RegisterNe
 
 def main(exe):
     with replay.tempdir() as tmp:
-        lib = replay.build("dvar_register_probe.cpp", tmp, ["universal/dvar.cpp"])
+        lib = replay.build("dvar_register_probe.cpp", tmp, ["universal/dvar.cpp"],
+                          fakes=["Dvar_RegisterNew", "Dvar_FindMalleableVar", "Dvar_Reregister"])
         lib.DvarRegisterHook.restype = C.c_void_p
         lib.DvarRegisterHook.argtypes = [C.c_uint]
         lib.DvarRegisterSize.restype = C.c_uint

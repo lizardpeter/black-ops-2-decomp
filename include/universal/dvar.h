@@ -115,6 +115,28 @@ void Dvar_StringToColor(const char *string, unsigned char *color);
 
 // Registration: an existing dvar (from the config or the command line) is re-registered with the code's type,
 // flags, default and domain; otherwise a new one is made.
+#ifdef T6_STORE
+// The dvars' read/write lock (qcommon/threads_interlock.h: Sys_LockRead/Sys_LockWrite, inlined in the Store build)
+struct FastCriticalSection
+{
+	volatile long readCount;
+	volatile long writeCount;
+};
+extern FastCriticalSection g_dvarCritSect;
+
+// dvar.cpp's own state and helpers, declared for the enhanced build's overrides of the registration
+extern dvar_t s_dvarPool[];        // 0x1000 dvars
+extern dvar_t *s_sortedDvars[];
+extern dvar_t *s_dvarHashTable[];  // 0x400 chains
+extern int g_dvarCount;
+extern bool s_areDvarsSorted;
+extern dvar_t *dvar_cheats;
+const char *Dvar_ValueToString(const dvar_t *dvar, DvarValue value);
+void Dvar_AssignResetStringValue(dvar_t *dvar, DvarValue *dest, const char *string);
+void Dvar_MakeExplicitType(dvar_t *dvar, const char *dvarName, dvarType_t type, unsigned int flags,
+                           DvarValue resetValue, DvarLimits domain);
+void Dvar_SetLatchedValue(dvar_t *dvar, DvarValue value);
+#endif
 dvar_t *Dvar_FindMalleableVar(const char *dvarName);
 const dvar_t *Dvar_RegisterNew(const char *dvarName, dvarType_t type, unsigned int flags, DvarValue value,
                                DvarLimits domain, const char *description);

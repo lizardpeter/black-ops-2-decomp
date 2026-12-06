@@ -8,12 +8,19 @@
 
 #include "universal/dvar.h"
 
+#include <ctype.h>
 #include <stdlib.h>
+#include <string.h>
 
 #include "qcommon/qcommon.h"
+#include "universal/com_memory.h"
 #include "t6_assert.h"
 #include "t6_compiler.h"
 #include "t6_static.h"
+
+#ifdef T6_STORE
+#include <windows.h>
+#endif
 
 T6_STATIC const char *s_dvarTypeNames[DVAR_TYPE_COUNT] T6_AT("", "s_dvarTypeNames");
 
@@ -139,6 +146,154 @@ void Dvar_SetInt(const dvar_t *dvar, int value)
 {
 	Dvar_SetIntFromSource(dvar, value, DVAR_SOURCE_INTERNAL);
 }
+
+#ifdef T6_STORE
+// 00776AA0  universal/dvar.cpp:2643
+// Store MP 14046BF10, ZM 14046CC00. A dvar the config or the command line made before the code registers it (flag
+// 1<<14) gets the code's name, type, default and domain (Dvar_ReinterpretDvar, with the server's
+// Dvar_PerformUnregistration inlined: a value that isn't a string is first turned into one); then the code's flags are
+// added, a cheat dvar is put back to its default while cheats are off, and a latched one takes its latched value. The
+// asserts are gone.
+void Dvar_Reregister(dvar_t *dvar, const char *dvarName, dvarType_t type, unsigned int flags, DvarValue resetValue,
+                     DvarLimits domain, const char *description)
+{
+	unsigned int oldFlags = dvar->flags;
+	if (((oldFlags ^ flags) & (1 << 14)) && (oldFlags & (1 << 14)) && !(flags & (1 << 14)))
+	{
+		if (dvar->type != DVAR_TYPE_STRING)
+		{
+			const char *copy = CopyString(Dvar_ValueToString(dvar, dvar->latched));
+			dvar->current.string = copy;
+			const char *latched = dvar->latched.string;
+			if (latched && latched != copy && latched != dvar->reset.string)
+			{
+				FreeString(latched);
+				copy = dvar->current.string;
+			}
+			const char *reset = dvar->reset.string;
+			dvar->latched.string = copy;
+			if (reset && reset != copy)
+				FreeString(reset);
+			dvar->reset.string = nullptr;
+			DvarValue resetString = dvar->reset;  // B0047: converted after its pointer is cleared
+			Dvar_AssignResetStringValue(dvar, &resetString, Dvar_ValueToString(dvar, resetString));
+			dvar->reset.string = resetString.string;
+			dvar->type = DVAR_TYPE_STRING;
+		}
+		FreeString(dvar->name);
+		dvar->flags &= ~(1 << 14);
+		dvar->name = dvarName;
+		Dvar_MakeExplicitType(dvar, dvarName, type, flags, resetValue, domain);
+		oldFlags = dvar->flags;
+	}
+	if ((oldFlags & (1 << 14)) && dvar->type != type)
+	{
+		Dvar_MakeExplicitType(dvar, dvarName, type, flags, resetValue, domain);
+		oldFlags = dvar->flags;
+	}
+	dvar->flags = oldFlags | flags;
+	if (description)
+		dvar->description = description;
+	if ((dvar->flags & (1 << 7)) && dvar_cheats && !dvar_cheats->current.enabled)
+	{
+		Dvar_SetVariant(dvar, dvar->reset, DVAR_SOURCE_INTERNAL);
+		Dvar_SetLatchedValue(dvar, dvar->reset);
+	}
+	if (dvar->flags & (1 << 5))
+		Dvar_SetVariant(dvar, dvar->latched, DVAR_SOURCE_INTERNAL);
+}
+
+// 007757A0  universal/dvar.cpp:2677
+// Store MP 14046C1A0, ZM 14046CE90. The Store revision: 0x1000 dvars (the server's 0x1068), no hash collision check
+// (B0045), the name and a string value interned in the script string table (CopyString, inlined), the write lock
+// spinning on Sleep(0), and a vector value writing only its own components into current, latched and reset.
+const dvar_t *Dvar_RegisterNew(const char *dvarName, dvarType_t type, unsigned int flags, DvarValue value,
+                               DvarLimits domain, const char *description)
+{
+	for (;;)  // Sys_LockWrite(&g_dvarCritSect)
+	{
+		if (g_dvarCritSect.readCount == 0)
+		{
+			if (__sync_add_and_fetch(&g_dvarCritSect.writeCount, 1) == 1 && g_dvarCritSect.readCount == 0)
+				break;
+			__sync_sub_and_fetch(&g_dvarCritSect.writeCount, 1);
+		}
+		Sleep(0);
+	}
+	if (g_dvarCount >= 0x1000)
+	{
+		__sync_sub_and_fetch(&g_dvarCritSect.writeCount, 1);
+		Com_Error(ERR_FATAL, "Can't create dvar '%s': %i dvars already exist", dvarName, 0x1000);
+	}
+	// B0046: compiled as if Com_Error returned
+	const int index = g_dvarCount;
+	dvar_t *dvar = &s_dvarPool[index];
+	s_areDvarsSorted = false;
+	g_dvarCount = index + 1;
+	s_sortedDvars[index] = dvar;
+	dvar->type = type;
+	dvar->name = (flags & (1 << 14)) ? CopyString(dvarName) : dvarName;
+	DvarValue *const slots[] = {&dvar->current, &dvar->latched, &dvar->reset};
+	switch (type)
+	{
+	case DVAR_TYPE_FLOAT_2:
+		for (DvarValue *slot : slots)
+		{
+			slot->vector[0] = value.vector[0];
+			slot->vector[1] = value.vector[1];
+		}
+		break;
+	case DVAR_TYPE_FLOAT_3:
+	case DVAR_TYPE_LINEAR_COLOR_RGB:
+	case DVAR_TYPE_COLOR_XYZ:
+		for (DvarValue *slot : slots)
+		{
+			slot->vector[0] = value.vector[0];
+			slot->vector[1] = value.vector[1];
+			slot->vector[2] = value.vector[2];
+		}
+		break;
+	case DVAR_TYPE_FLOAT_4:
+		for (DvarValue *slot : slots)
+		{
+			slot->vector[0] = value.vector[0];
+			slot->vector[1] = value.vector[1];
+			slot->vector[2] = value.vector[2];
+			slot->vector[3] = value.vector[3];
+		}
+		break;
+	case DVAR_TYPE_STRING:
+	{
+		const char *copy = CopyString(value.string);
+		dvar->current.string = copy;
+		dvar->latched.string = copy;
+		dvar->reset.string = copy;
+		break;
+	}
+	default:
+		dvar->current = value;
+		dvar->latched = value;
+		dvar->reset = value;
+		break;
+	}
+	dvar->modified = false;
+	dvar->flags = flags;
+	dvar->domain = domain;
+	dvar->description = description;
+	int hash = 0;
+	if (dvarName)
+	{
+		hash = 0x1505;
+		for (const char *c = dvarName; *c; ++c)
+			hash = hash * 0x21 + tolower(*c);
+	}
+	dvar->hash = hash;
+	dvar->hashNext = s_dvarHashTable[hash & 0x3FF];
+	s_dvarHashTable[hash & 0x3FF] = dvar;
+	__sync_sub_and_fetch(&g_dvarCritSect.writeCount, 1);  // Sys_UnlockWrite
+	return dvar;
+}
+#endif
 
 // 00776D80  universal/dvar.cpp:2787 (inlined in the Store build)
 const dvar_t *Dvar_RegisterVariant(const char *dvarName, dvarType_t type, unsigned int flags, DvarValue value,

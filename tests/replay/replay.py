@@ -21,6 +21,8 @@ import tempfile
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 STORE_MP_SHA256 = "cf80b8058bce7e00e4c61ff3d673308c1fcd8061f18fe66710803538eab4bc01"
+STORE_ZM_SHA256 = "7152ebe1c892ea8b1ea7a73811cb82bcdc22088816f5c731a6637d5461bb7416"
+STORE_SHA256 = {"t6mp_msstore": STORE_MP_SHA256, "t6zm_msstore": STORE_ZM_SHA256}
 
 
 class Image:
@@ -90,11 +92,15 @@ def set_pointer(mem, rva, value):
     struct.pack_into("<Q", mem.view, rva, value)
 
 
-def build(probe, out_dir, sources=(), defines=("T6_STORE",)):
+def build(probe, out_dir, sources=(), defines=("T6_STORE",), fakes=()):
     """Compile tests/replay/<probe> and the src/ files it tests (paths relative to src/, each its own translation
     unit, as in the hybrid build) into one shared library. A src/ file also holds functions and globals the test
     doesn't reach; whatever nothing in the library defines is linked as a weak symbol at one zeroed block (the C
-    library's own definitions win), as the hybrid build sends it to the original."""
+    library's own definitions win), as the hybrid build sends it to the original.
+
+    fakes: functions (by name) the src/ files define but the probe stands in for, as the hybrid build would send a
+    callee to the original: they're weakened in the src/ objects, which are compiled with semantic interposition so
+    calls to them inside a file go through the symbol rather than being inlined or bound directly."""
     out_dir = pathlib.Path(out_dir)
     so = out_dir / (pathlib.Path(probe).stem + ".so")
     cxx = shutil.which("clang++") or "g++"
@@ -105,12 +111,23 @@ def build(probe, out_dir, sources=(), defines=("T6_STORE",)):
              f"-idirafter{ROOT / 'tools' / 'recon' / 'include'}"]
     if "clang" in cxx:
         flags.insert(0, "-fdeclspec")
+    nm = shutil.which("llvm-nm") or "nm"
     objects = []
     for i, src in enumerate([ROOT / "tests" / "replay" / probe, *[ROOT / "src" / f for f in sources]]):
         obj = out_dir / f"{i}_{src.stem}.o"
-        subprocess.run([cxx, *flags, "-c", str(src), "-o", str(obj)], check=True)
+        extra = ["-fsemantic-interposition"] if fakes and i else []
+        subprocess.run([cxx, *flags, *extra, "-c", str(src), "-o", str(obj)], check=True)
+        if fakes and i:
+            weaken = []
+            for line in subprocess.check_output([nm, "--defined-only", str(obj)], text=True).splitlines():
+                sym = line.split()[-1]
+                plain = subprocess.check_output(["c++filt", sym], text=True).strip()
+                if any(plain == f or plain.startswith(f + "(") for f in fakes):
+                    weaken += ["--weaken-symbol", sym]
+            if weaken:
+                objcopy = shutil.which("llvm-objcopy") or "objcopy"
+                subprocess.run([objcopy, *weaken, str(obj)], check=True)
         objects.append(obj)
-    nm = shutil.which("llvm-nm") or "nm"
     defined, undefined = set(), set()
     for obj in objects:
         for line in subprocess.check_output([nm, str(obj)], text=True).splitlines():

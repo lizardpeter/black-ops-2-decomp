@@ -24,7 +24,7 @@ G = {"com_maxfps": 0x141F03820, "com_dedicated": 0x141F04908, "com_statmon": 0x1
      "com_lastFrameTime": 0x143F81DE0, "com_lastFrameTime_base": 0x143F81E30, "sys_timeBase": 0x1421E448C,
      "initialized": 0x14449E974, "serverInfo": 0x140E53B70, "clientGameStates": None, "primary": 0x140A53D88,
      "cls": 0x142CB7C80, "demo": 0x1425A3280, "store_140E61798": 0x140E61798, "store_14413FEED": 0x14413FEED,
-     "store_14413FEE4": 0x14413FEE4, "store_14413FEE8": 0x14413FEE8, "store_143ED0528": 0x143ED0528,
+     "g_dvarCritSect.writeCount": 0x14413FEE4, "store_14413FEE8": 0x14413FEE8, "store_143ED0528": 0x143ED0528,
      "store_143E039FF": 0x143E039FF, "store_143ED03D4": 0x143ED03D4, "store_143ED0578": 0x143ED0578,
      "store_143E33FED": 0x143E33FED, "store_143C0A758": 0x143C0A758, "store_142155E08": 0x142155E08,
      "store_1444BA284": 0x1444BA284, "store_140E5CB94": 0x140E5CB94, "store_140A5AAAB": 0x140A5AAAB,
@@ -61,7 +61,7 @@ def sleep(m, mu):
     if not ms and F["busy"]:  # the queued calls' busy flag drops after a few yields
         F["busy"] -= 1
         if not F["busy"]:
-            m.program_write(G["store_14413FEE4"], struct.pack("<i", 0))
+            m.program_write(G["g_dvarCritSect.writeCount"], struct.pack("<i", 0))
     if F["sleeps"] > 400:  # a wait the script can't end: stop (both runs equally)
         m.end_call()
 
@@ -168,7 +168,7 @@ def frame_setup(p):
         w.write(G["cls"] + 0x150, struct.pack("<ifii", 7, 0.5, 1000, 7) + bytes([p["inputUpdated"]]))
         w.write(G["store_140E61798"], struct.pack("<i", p["mode"]))
         w.write(G["store_14413FEED"], bytes([p["queue"]]))
-        w.write(G["store_14413FEE4"], struct.pack("<i", 1 if p["busy"] else 0))
+        w.write(G["g_dvarCritSect.writeCount"], struct.pack("<i", 1 if p["busy"] else 0))
         w.write(0x142161684, struct.pack("<I", p["flags"]))
         w.write(G["store_14413FEE8"], struct.pack("<i", p["queueCount"]))
         for k in range(p["queueCount"]):

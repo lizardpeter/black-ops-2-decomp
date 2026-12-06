@@ -9,11 +9,22 @@ The enhanced loader changes the inlined `ui_drawBuildNumber` registration defaul
 
 ## Multiplayer enhancements
 
-**P0018, settings without the cheat flag.** `cg_fovScale` is registered without `DVAR_CHEAT` (0x80), so it can be
-set from the console or a config file without `sv_cheats` and is no longer put back to its default when cheats are
-off. The override is `_Dvar_RegisterFloat` (`enhanced/universal/dvar.cpp`), the faithful registration
-(`src/universal/dvar.cpp`, verified against both the server and the Store) with the flag cleared only for names on its
-unlock list; every other dvar registers as in the original. More settings can be added to that list.
+**Dvar registration** (`enhanced/universal/dvar.cpp`). Every dvar is registered through `Dvar_RegisterNew` (the
+first time) or `Dvar_Reregister` (again on each map load, or after a config file made it first); the typed
+`Dvar_Register*` functions and the registrations the Store inlines into their callers (r_vsync's) call one of the two.
+The enhanced overrides are the faithful functions (`src/universal/dvar.cpp`, verified natively against the Store MP
+and ZM exes by `tests/replay/verify_dvar_register_new.py` and `verify_dvar_reregister.py`) with the registration's
+flags and default adjusted first, by name (without case, as the game's lookup does) and type:
+
+- **P0018, settings without the cheat flag.** `cg_fov` and `cg_fovScale` lose `DVAR_CHEAT` (0x80) on every
+  registration, so they can be set without `sv_cheats` and aren't put back to their default while cheats are off.
+- **P0020, different defaults.** `r_vsync` defaults to off (the original's default on held the frame rate to the
+  display's refresh rate, with no in-game option to change it) and `cg_fovScale` to 1.6 (original 1; `cg_fov` keeps
+  its 65). A default is the dvar's reset value and its value until something sets it: a value the gamer profile or a
+  config file sets still wins.
+
+Every other dvar registers exactly as in the original (`tests/enhanced/test_dvar.py` compares every byte both
+functions write, and every call they make, for both builds).
 
 **P0002, mouse input** (`records/patches.tsv`):
 - **Raw input.** The view turns by the mouse's own counts, read on a thread of their own from Windows' raw input.

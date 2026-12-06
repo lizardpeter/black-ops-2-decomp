@@ -256,12 +256,14 @@ jobs:
             build/original-bink-luma-frame0.pgm
       - name: Fetch originals
         run: |
-          for b in CoDMPServer_PC t6mp t6mp_msstore; do python tools/fetch_originals.py $b originals --only exe; done
+          for b in CoDMPServer_PC t6mp t6mp_msstore t6zm_msstore; do python tools/fetch_originals.py $b originals --only exe; done
       - name: Compile reconstruction
         run: |
-          for b in CoDMPServer_PC t6mp t6mp_msstore; do python tools/build_recon.py --build $b; done
+          for b in CoDMPServer_PC t6mp t6mp_msstore t6zm_msstore; do python tools/build_recon.py --build $b; done
       - name: Native replay tests (Store reconstruction against the original, tests/replay)
-        run: python tests/replay/run.py --build t6mp_msstore originals
+        run: |
+          python tests/replay/run.py --build t6mp_msstore originals
+          python tests/replay/run.py --build t6zm_msstore originals
       - name: Local Demonware service against the standalone one (tests/demonware)
         run: python tests/demonware/test_local_service.py originals/t6mp_msstore.exe
       - name: Asset readers (tests/assets)
@@ -274,10 +276,10 @@ jobs:
           python tests/assets/test_loaders.py originals/t6mp_msstore.exe /tmp/zones
       - name: Differential tests
         run: |
-          for b in CoDMPServer_PC t6mp t6mp_msstore; do python tests/differential/run.py --build $b --check-records; done
+          for b in CoDMPServer_PC t6mp t6mp_msstore t6zm_msstore; do python tests/differential/run.py --build $b --check-records; done
       - name: Enhanced build
         run: |
-          for b in CoDMPServer_PC t6mp_msstore; do
+          for b in CoDMPServer_PC t6mp_msstore t6zm_msstore; do
             python tools/build_recon.py --build $b --enhanced
             python tests/differential/run.py --build $b --enhanced
             python tests/enhanced/run.py --build $b

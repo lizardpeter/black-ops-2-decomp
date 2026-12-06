@@ -102,8 +102,6 @@ extern int store_1444BA284;        // com_statmon: the previous frame's time
 // a queue of calls run on the main thread, at most 10 ms of them a frame
 struct StoreQueuedCall { bool pending; void (*func)(void *); void *arg; };
 extern bool store_14413FEED;
-extern volatile long store_14413FEE0;
-extern volatile int store_14413FEE4;
 extern int store_14413FEE8;
 extern StoreQueuedCall store_1441AFEF0[];
 // an online task started 30 s after 143ED03D4 (once)
@@ -227,8 +225,8 @@ bool Com_FrameAfterWait(LocalClientNum_t localClientNum, int minMsec, int index,
 	if (store_14413FEED)
 	{
 		int start = Sys_Milliseconds();
-		InterlockedIncrement(&store_14413FEE0);
-		while (store_14413FEE4)
+		InterlockedIncrement(&g_dvarCritSect.readCount);  // Sys_LockRead(&g_dvarCritSect)
+		while (g_dvarCritSect.writeCount)
 			Sleep(0);
 		for (int i = 0; i < store_14413FEE8; i++)
 		{
@@ -241,7 +239,7 @@ bool Com_FrameAfterWait(LocalClientNum_t localClientNum, int minMsec, int index,
 			if (Sys_Milliseconds() - start >= 10)
 				break;
 		}
-		InterlockedDecrement(&store_14413FEE0);
+		InterlockedDecrement(&g_dvarCritSect.readCount);  // Sys_UnlockRead
 	}
 	Cbuf_Execute(localClientNum, Com_LocalClient_GetControllerIndex(localClientNum));
 	if (store_143ED0528 && !store_143E039FF && Sys_Milliseconds() - store_143ED03D4 >= 30000)
