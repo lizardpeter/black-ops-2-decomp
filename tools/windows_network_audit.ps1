@@ -29,6 +29,13 @@ $assets += $zones | ForEach-Object { "zone/all/$_.ff" }
 $assets += $english | ForEach-Object { "zone/english/en_$_.ff" }
 # The Windows game treats a missing startup sound bank as fatal.
 $soundBanks = @('cmn_root.all.sabl', 'cmn_root.all.sabs', 'cmn_root.english.sabs')
+$soundBanks += @(
+    'spl_cinematics.all.sabs',
+    'spl_cinematics.english.sabs',
+    'spl_code_post_gfx.all.sabl',
+    'spl_code_post_gfx.all.sabs',
+    'spl_code_post_gfx.english.sabs'
+)
 if ($Mode -eq 'mp') {
     $soundBanks += @(
         'mpl_code_post_gfx.all.sabl',
@@ -326,8 +333,12 @@ if ($allowedLocal.Count -eq 0) {
 # DNS can be serviced by Windows on the caller's behalf, before a socket
 # connection attributed to the game appears in the filtering log.
 $externalDns = @($dns | Where-Object {
-    $_.processId -eq $clientPid -and $_.fields.QueryName -and
-        $_.fields.QueryName -notmatch '^localhost\.?$'
+    if ($_.processId -ne $clientPid -or -not $_.fields.QueryName -or $_.eventId -ne 3006) {
+        return $false
+    }
+    $name = ([string]$_.fields.QueryName).TrimEnd('.')
+    $knownLocal = $name -eq 'localhost' -or $name -eq $env:COMPUTERNAME
+    return -not ($knownLocal -and $_.fields.IsNetworkQuery -eq '0')
 })
 ConvertTo-Json -InputObject $externalDns -Depth 6 |
     Set-Content (Join-Path $results 'external-game-dns.json')
