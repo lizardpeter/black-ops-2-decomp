@@ -82,6 +82,7 @@ $providers = @(
     'Microsoft-Windows-LiveId', 'Microsoft-Windows-WinHttp', 'Microsoft-Windows-WinINet'
 )
 $client = $null
+$launched = $null
 $auditStarted = $false
 $services = [ordered]@{ before = @(); during = @(); after = @() }
 $runtimeServices = @{}
@@ -175,6 +176,19 @@ try {
     }
     Get-NetFirewallRule -DisplayName $rule -ErrorAction SilentlyContinue | Remove-NetFirewallRule
     Get-ChildItem $game -Filter 't6_enhanced*.log' | Copy-Item -Destination $results
+    if ($launched) {
+        $gameName = [regex]::Escape("t6$Mode.exe")
+        $crashes = @(try {
+            Get-WinEvent -FilterHashtable @{ LogName = 'Application'; Id = 1000, 1001; StartTime = $launched } |
+                Where-Object { $_.Message -match $gameName } |
+                Select-Object TimeCreated, Id, ProviderName, Message
+        } catch {
+            if ($_.FullyQualifiedErrorId -notlike 'NoMatchingEventsFound,*') { throw }
+        })
+        ConvertTo-Json -InputObject $crashes -Depth 4 |
+            Set-Content (Join-Path $results 'application-crashes.json')
+        $crashes | ForEach-Object { Write-Host $_.Message }
+    }
 }
 
 $services.during = @($runtimeServices.Values | Sort-Object Name, ProcessId, State)
