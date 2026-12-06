@@ -9,12 +9,11 @@ The enhanced loader changes the inlined `ui_drawBuildNumber` registration defaul
 
 ## Multiplayer enhancements
 
-**P0021, menu and loading screen frame rates** (`enhanced/client_mp/cl_scrn_mp.cpp`). The original updates the
-screen outside a game at most every 16 ms in the menus (62.5 fps) and every 33 ms while loading, whatever
-`com_maxfps` says (B0049): the main loop kept running at hundreds of frames a second while drawing about 62. Here
-each is a setting, timed on the performance counter like the gameplay cap: `com_menuMaxFps` (default 0: no cap of its
-own, so the menus follow `com_maxfps` like the game) and `com_loadingMaxFps` (default 30, the original's; drawing a
-loading screen faster only takes time from loading). 0 to 1000 each. In a game nothing changes.
+**P0021, menu and loading screen frame rates** (`enhanced/client_mp/cl_scrn_mp.cpp`). The original updates the screen
+outside a game at most every 16 ms in the menus (62.5 fps) and every 33 ms while loading, whatever `com_maxfps` says
+(B0049): the main loop kept running at hundreds of frames a second while drawing about 62. Here each is a setting, timed
+on the performance counter like the gameplay cap: `com_menuMaxFps` and `com_loadingMaxFps`, both 240 by default (the
+original's 62.5 and 30), 0 to 1000; 0 is no cap of its own (`com_maxfps` only). In a game nothing changes.
 
 **Dvar registration** (`enhanced/universal/dvar.cpp`). Every dvar is registered through `Dvar_RegisterNew` (the
 first time) or `Dvar_Reregister` (again on each map load, or after a config file made it first); the typed

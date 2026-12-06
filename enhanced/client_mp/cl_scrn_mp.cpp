@@ -3,9 +3,9 @@
 // The original updates the screen below CA_ACTIVE at most every 16 ms in the menus (62.5 fps) and every 33 ms while
 // loading, on the millisecond clock, whatever com_maxfps says. Here each has its own cap, timed on the performance
 // counter like the gameplay cap (P0006), so 144 is 144:
-// - com_menuMaxFps (default 0): the menus, below CA_LOADING. 0 is no cap of its own: the menus run at com_maxfps like
-//   the game.
-// - com_loadingMaxFps (default 30, the original's): connecting past CA_LOADING and loading. 0 is no cap of its own.
+// - com_menuMaxFps (default 240): the menus, below CA_LOADING;
+// - com_loadingMaxFps (default 240; the original's is 30): connecting past CA_LOADING and loading.
+// 0 is no cap of its own (com_maxfps only).
 // A frame the cap holds back draws nothing and gives the CPU away (Sleep(0)), as the original's. The caps start a
 // new cadence when one falls more than a frame behind. Everything else is the original's (src/client_mp/
 // cl_scrn_mp.cpp). Store build only.
@@ -56,9 +56,9 @@ static bool SCR_ScreenDue(bool loading)
 {
 	if (!com_menuMaxFps)
 	{
-		com_menuMaxFps = _Dvar_RegisterInt("com_menuMaxFps", 0, 0, 1000, 1,
+		com_menuMaxFps = _Dvar_RegisterInt("com_menuMaxFps", 240, 0, 1000, 1,
 		                                   "Cap the menus' frames per second (0: com_maxfps only)");
-		com_loadingMaxFps = _Dvar_RegisterInt("com_loadingMaxFps", 30, 0, 1000, 1,
+		com_loadingMaxFps = _Dvar_RegisterInt("com_loadingMaxFps", 240, 0, 1000, 1,
 		                                      "Cap the loading screen's frames per second (0: com_maxfps only)");
 	}
 	const int maxFps = Dvar_GetInt(loading ? com_loadingMaxFps : com_menuMaxFps);

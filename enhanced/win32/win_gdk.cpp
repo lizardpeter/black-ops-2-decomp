@@ -21,10 +21,22 @@ extern "C" unsigned store_primaryDemonwareState;
 long GdkUserCheckPrivilege(void *user, unsigned options, unsigned privilege, bool *hasPrivilege, unsigned *reason)
 {
 	IdentityAudit_Trace("XUserCheckPrivilege entered\n");
-	constexpr unsigned multiplayer = 0xfe;
+	// The offline player (no Xbox user) has the privileges the game asks for: multiplayer once the local lobby is
+	// connected, and user-generated content (emblems, custom games, theater) and communications always. A real
+	// user, or a check with options, is the GDK's.
+	constexpr unsigned userGeneratedContent = 0xf7, communications = 0xfc, multiplayer = 0xfe;
 	constexpr unsigned lobbyConnected = 6;
-	if (user || options || privilege != multiplayer ||
-	    store_primaryDemonwareState != lobbyConnected)
+	const bool local = !user && !options;
+	if (local && (privilege == userGeneratedContent || privilege == communications))
+	{
+		if (hasPrivilege)
+			*hasPrivilege = true;
+		if (reason)
+			*reason = 0;
+		IdentityAudit_Trace("XUserCheckPrivilege granted to the offline player\n");
+		return 0;
+	}
+	if (!local || privilege != multiplayer || store_primaryDemonwareState != lobbyConnected)
 		return GdkUserCheckPrivilegeImpl(user, options, privilege, hasPrivilege, reason);
 
 #ifdef T6_STORE_ZM

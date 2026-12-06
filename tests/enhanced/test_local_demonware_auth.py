@@ -1,9 +1,11 @@
-"""P0014: confine multiplayer permission to the connected synthetic profile."""
+"""P0014 and P0022: the offline player's privileges. Multiplayer only once the local lobby is connected (P0014);
+user-generated content (0xF7) and communications (0xFC) at any time (P0022); a real user, a check with options, and
+any other privilege go to the GDK (whose query fails here)."""
 
 import symbols
 
 BUILDS = ["t6mp_msstore", "t6zm_msstore"]
-PATCH = "P0014"
+PATCH = "P0014, P0022"
 
 
 def check_connected_local_profile_has_multiplayer_privilege(ctx):
@@ -25,8 +27,18 @@ def check_connected_local_profile_has_multiplayer_privilege(ctx):
         (4, 0, 0, 254, False),
         (6, 123, 0, 254, False),
         (6, 0, 2, 254, False),
-        (6, 0, 0, 252, False),
         (6, 0, 0, 254, True),
+        (0, 0, 0, 247, True),
+        (4, 0, 0, 247, True),
+        (6, 0, 0, 247, True),
+        (4, 0, 0, 252, True),
+        (6, 0, 0, 252, True),
+        (6, 123, 0, 247, False),
+        (6, 0, 1, 247, False),
+        (6, 123, 0, 252, False),
+        (6, 0, 0, 253, False),
+        (6, 0, 0, 255, False),
+        (6, 0, 0, 0, False),
     ):
         def setup(writer):
             writer.u32(state, connection_state)
@@ -37,7 +49,9 @@ def check_connected_local_profile_has_multiplayer_privilege(ctx):
         )
         assert result == (0 if grant else failed), (connection_state, privilege, result)
         assert buffers == ([b"\1", bytes(4)] if grant else [b"\0", b"\xff" * 4])
-        if grant and zombies:
+        if grant and privilege != 254:
+            assert not calls, calls
+        elif grant and zombies:
             assert calls == [(register, b"ui_showNewestLeaderboards", 0, 0)], calls
         elif grant:
             assert not calls

@@ -2,7 +2,7 @@
 
 SCR_UpdateScreen in the enhanced build against the original, with test_cl_scrn_mp.py's models of its calls:
 - in a game (CA_ACTIVE) and on every path after the cap, it does exactly what the original does;
-- the settings are registered as com_menuMaxFps (default 0) and com_loadingMaxFps (default 30), 0 to 1000;
+- the settings are registered as com_menuMaxFps and com_loadingMaxFps, both default 240, 0 to 1000;
 - with a cap of 0 the screen is updated on every call below CA_ACTIVE, however soon after the last (the original
   skips calls within 16 or 33 ms), and the update is the original's;
 - with a cap of N, half a second of calls every 500 us updates the screen N / 2 times (within one), the menus' cap below
@@ -96,7 +96,7 @@ def check_registration_defaults(ctx):
     ctx.imports(IMPORTS)
     T["registered"] = {}
     call(ctx, ctx.enhanced("SCR_UpdateScreen"), enhanced_setup(ctx, params(state=0), 1_000_000, {}))
-    assert T["registered"] == {"com_menuMaxFps": (0, 0, 1000, 1), "com_loadingMaxFps": (30, 0, 1000, 1)}, \
+    assert T["registered"] == {"com_menuMaxFps": (240, 0, 1000, 1), "com_loadingMaxFps": (240, 0, 1000, 1)}, \
         T["registered"]
 
 
