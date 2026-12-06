@@ -234,6 +234,12 @@ inline HANDLE IDXGISwapChain2_GetFrameLatencyWaitableObject(void *swapChain2)
 	return T6_COM_CALL(swapChain2, 33, HANDLE(WINAPI *)(void *));
 }
 
+// IDXGISwapChain::GetDesc (slot 12)
+inline HRESULT IDXGISwapChain_GetDesc(IDXGISwapChain *swapChain, DXGI_SWAP_CHAIN_DESC *desc)
+{
+	return T6_COM_CALL(swapChain, 12, HRESULT(WINAPI *)(IDXGISwapChain *, DXGI_SWAP_CHAIN_DESC *), desc);
+}
+
 // IDXGISwapChain::ResizeBuffers (slot 13)
 inline HRESULT IDXGISwapChain_ResizeBuffers(IDXGISwapChain *swapChain, UINT bufferCount, UINT width, UINT height,
                                             DXGI_FORMAT format, UINT flags)

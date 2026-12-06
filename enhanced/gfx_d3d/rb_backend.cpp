@@ -216,8 +216,8 @@ static void RB_RenderThreadDrawFrame()
 	RB_RenderThreadFrame();
 }
 
-// src: RB_ResizeBuffers (inlined in RB_RenderThread). Enhanced: ResizeBuffers with the description's flags, the ones
-// the swap chain was created with (B0025).
+// src: RB_ResizeBuffers (inlined in RB_RenderThread). Enhanced: ResizeBuffers with the flags the swap chain was
+// created with, read back from it (B0025, P0007).
 static void RB_ResizeBuffers()
 {
 	R_ShutdownRenderTargets();
@@ -233,6 +233,11 @@ static void RB_ResizeBuffers()
 	                     && (unsigned int)wndParms.displayHeight == vidConfig.displayHeight);
 	DXGI_SWAP_CHAIN_DESC swapChainDesc;
 	R_SetupSwapChainDesc(&swapChainDesc, &wndParms);
+	// the flags the swap chain was made with (ResizeBuffers can't add or remove the waitable or tearing flag), even
+	// if r_fullscreen changed since: the description would now ask for other ones (B0025, P0007)
+	DXGI_SWAP_CHAIN_DESC current;
+	if (IDXGISwapChain_GetDesc(DX(swapChain), &current) >= 0)
+		swapChainDesc.Flags = current.Flags;
 	R_StoreWindowSettings(&wndParms);
 	MSG msg;
 	while (PeekMessageA(&msg, 0, 0, 0, PM_NOREMOVE))

@@ -21,3 +21,7 @@ extern bool r_latencyWaitable;              // false once the system refused a w
 void R_AcquireFrameLatencyWaitable(bool waitableSwapChain);  // after the swap chain is created
 void R_CountPresent();                      // after each successful present on it
 void R_WaitForFrameLatency();
+
+// After a change of the swap chain's fullscreen state (enhanced R_SetFullscreenOutput): the buffer resize a flip-model
+// swap chain needs before its next present (P0005)
+void R_AfterFullscreenChange();
