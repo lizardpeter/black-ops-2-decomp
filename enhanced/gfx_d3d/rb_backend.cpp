@@ -53,12 +53,12 @@ extern ID3D11Resource *store_143063C70;
 extern ID3D11Resource *store_143063C78;
 extern HANDLE store_143063C80;
 
-// Presents the frame (P0005): tearing allowed when the swap chain allows it, without v-sync, in a window; the render
-// targets bound before a flip-model present are bound again after it.
+// Presents the frame (P0005): tearing allowed when the swap chain allows it (a flip-model one), without v-sync, in a
+// window; the render targets bound before a flip-model present are bound again after it.
 HRESULT R_Present(IDXGISwapChain *swapChain, UINT syncInterval)
 {
 	UINT flags = 0;
-	if (r_allowTearing && syncInterval == 0)
+	if (r_flipSwapChain && r_allowTearing && syncInterval == 0)
 	{
 		BOOL fullscreen = FALSE;
 		IDXGISwapChain_GetFullscreenState(swapChain, &fullscreen, 0);
@@ -67,7 +67,7 @@ HRESULT R_Present(IDXGISwapChain *swapChain, UINT syncInterval)
 	}
 	ID3D11RenderTargetView *renderTarget = 0;
 	ID3D11DepthStencilView *depthStencil = 0;
-	if (r_flipModel)
+	if (r_flipSwapChain)
 	{
 		Sys_EnterCriticalSection(CRITSECT_DXCONTEXT);
 		ID3D11DeviceContext_OMGetRenderTargets(DX(context), 1, &renderTarget, &depthStencil);
@@ -76,7 +76,7 @@ HRESULT R_Present(IDXGISwapChain *swapChain, UINT syncInterval)
 	HRESULT hr = IDXGISwapChain_Present(swapChain, syncInterval, flags);
 	if (hr >= 0)
 		R_CountPresent();  // P0007
-	if (r_flipModel)
+	if (r_flipSwapChain)
 	{
 		Sys_EnterCriticalSection(CRITSECT_DXCONTEXT);
 		ID3D11DeviceContext_OMSetRenderTargets(DX(context), 1, &renderTarget, depthStencil);

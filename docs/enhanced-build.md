@@ -90,12 +90,12 @@ unlock list; every other dvar registers as in the original. More settings can be
   that aren't presented aren't waited for, and a wait that times out (two refresh periods, 50 ms to 1 s) is
   recovered from on the next frame.
 - With v-sync off and no frame cap, the GPU's own pace now decides the frame rate instead of a queue of frames.
-- Not in exclusive fullscreen (`r_fullscreen 1`): Direct3D 11 can't make a swap chain with a frame-latency object
-  fullscreen, so DXGI refused the switch and the game kept minimizing its window (it minimizes whenever `r_fullscreen`
-  is 1 and the swap chain isn't fullscreen). There the swap chain is made without the object, and the device's latency
-  of one frame (P0005) still keeps at most one frame queued. Windowed and borderless keep the wait.
-- A flip-model swap chain must have its buffers resized after every switch into or out of fullscreen
-  (`R_SetFullscreenOutput`, at start-up and when the window is restored); the blit model never needed it.
+- Not in exclusive fullscreen (`r_fullscreen 1`), which keeps the original's swap chain: Direct3D 11 can't make a
+  swap chain with a frame-latency object fullscreen, so DXGI refused the switch and the game kept minimizing its window
+  (it minimizes whenever `r_fullscreen` is 1 and the swap chain isn't fullscreen); and a flip-model swap chain in
+  exclusive fullscreen was shown unscaled in a corner of the new display mode, where the original's blit model
+  stretches it. Changing `r_fullscreen` restarts the renderer, so each swap chain is made for one of the two. P0005's
+  latency of one frame still applies there; windowed and borderless keep the flip model and the wait.
 
 **P0006, frame rate cap:**
 - **Exact caps.** The original capped the frame rate in whole milliseconds (1000 / `com_maxfps`, rounded down): 144

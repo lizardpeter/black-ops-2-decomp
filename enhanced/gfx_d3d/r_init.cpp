@@ -10,10 +10,12 @@
 //   the game run up to three frames ahead of the display;
 // - a system that refuses the flip-model swap chain gets the original one.
 // P0007 adds the swap chain's frame-latency waitable object (IDXGISwapChain2, latency 1), which the main thread waits on
-// before its frame reads input (R_WaitForFrameLatency below; enhanced/qcommon/common.cpp). Direct3D 11 can't use that
-// object in exclusive fullscreen (DXGI refuses SetFullscreenState for such a swap chain, which left the window minimized), so a swap chain made for
-// r_fullscreen 1 is made without it; P0005's device latency of one frame still holds there. A flip-model swap
-// chain needs its buffers resized after every change of fullscreen state (R_AfterFullscreenChange below).
+// before its frame reads input (R_WaitForFrameLatency below; enhanced/qcommon/common.cpp).
+// Exclusive fullscreen (r_fullscreen 1) keeps the original's blit-model swap chain: Direct3D 11 refuses exclusive
+// fullscreen for a waitable swap chain (the window kept minimizing itself), and a flip-model swap chain there is
+// shown unscaled at its buffers' size where the blit model stretched it to the display mode. A change of r_fullscreen
+// restarts the renderer (R_CheckVidRestartDvars), so each swap chain is made for one of the two. P0005's device latency
+// of one frame applies to both.
 // Store build only. Everything else is the original's (src/gfx_d3d/r_init.cpp).
 #ifdef T6_STORE
 #define T6_SOURCE "gfx_d3d/r_init.cpp"
@@ -60,6 +62,7 @@ bool r_flipModel = false;
 bool r_flipModel = true;
 #endif
 bool r_allowTearing;
+bool r_flipSwapChain;  // the current swap chain is flip model (false: the original blit model)
 bool r_latencyWaitable = true;
 static bool s_tearingChecked;
 static bool s_nvapiFallback;
@@ -131,35 +134,15 @@ void R_SetupSwapChainDesc(DXGI_SWAP_CHAIN_DESC *swapChainDesc, const GfxWindowPa
 	swapChainDesc->OutputWindow = wndParms->hwnd;
 	swapChainDesc->Windowed = TRUE;
 	swapChainDesc->Flags = DXGI_SWAP_CHAIN_FLAG_ALLOW_MODE_SWITCH;
-	if (r_flipModel)
+	// exclusive fullscreen keeps the original's swap chain (see the top of this file)
+	if (r_flipModel && !wndParms->fullscreen)
 	{
 		swapChainDesc->SwapEffect = DXGI_SWAP_EFFECT_FLIP_DISCARD;
 		if (R_CheckTearingSupport())
 			swapChainDesc->Flags |= DXGI_SWAP_CHAIN_FLAG_ALLOW_TEARING;
-		// not for exclusive fullscreen: DXGI won't make a waitable Direct3D 11 swap chain fullscreen
-		if (r_latencyWaitable && !wndParms->fullscreen)
+		if (r_latencyWaitable)
 			swapChainDesc->Flags |= DXGI_SWAP_CHAIN_FLAG_FRAME_LATENCY_WAITABLE_OBJECT;
 	}
-}
-
-static bool s_creatingDevice;  // R_CreateDeviceInternal is running: nothing has used the swap chain's buffers yet
-
-// After R_SetFullscreenOutput changed the swap chain's fullscreen state: a flip-model swap chain must have its buffers
-// resized before it presents again. While the device is being created nothing holds the buffers, so they are resized
-// at once (keeping the count, size, format and the swap chain's own flags); later the render thread does it, as for a
-// window resize (dx.doResizeBuffers, RB_ResizeBuffers). The blit model needs neither.
-void R_AfterFullscreenChange()
-{
-	if (!r_flipModel || !DX(swapChain))
-		return;
-	if (!s_creatingDevice)
-	{
-		DX(doResizeBuffers) = true;
-		return;
-	}
-	DXGI_SWAP_CHAIN_DESC current;
-	if (IDXGISwapChain_GetDesc(DX(swapChain), &current) >= 0)
-		IDXGISwapChain_ResizeBuffers(DX(swapChain), 0, 0, 0, DXGI_FORMAT_UNKNOWN, current.Flags);
 }
 
 // ---- P0007: the frame-latency waitable object ------------------------------------------------------------------------
@@ -346,6 +329,7 @@ HRESULT R_CreateDeviceInternal(HWND hwnd, int behaviorFlags, DXGI_SWAP_CHAIN_DES
 	IUnknown_Release(factory);
 	IUnknown_Release(adapter);
 	IUnknown_Release(dxgiDevice);
+	r_flipSwapChain = swapChainDesc->SwapEffect == DXGI_SWAP_EFFECT_FLIP_DISCARD;
 	R_AcquireFrameLatencyWaitable((swapChainDesc->Flags & DXGI_SWAP_CHAIN_FLAG_FRAME_LATENCY_WAITABLE_OBJECT) != 0);
 
 	bool nativeIsValid = false;
@@ -376,11 +360,7 @@ HRESULT R_CreateDeviceInternal(HWND hwnd, int behaviorFlags, DXGI_SWAP_CHAIN_DES
 	DX(adapterNativeIsValid) = nativeIsValid;
 
 	if (wndParms->fullscreen)
-	{
-		s_creatingDevice = true;
 		R_SetFullscreenOutput();
-		s_creatingDevice = false;
-	}
 	BOOL fullscreen;
 	IDXGISwapChain_GetFullscreenState(DX(swapChain), &fullscreen, 0);
 	if (!fullscreen && wndParms->fullscreen)

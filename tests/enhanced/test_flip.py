@@ -5,16 +5,14 @@
 - Device creation makes the original's calls, plus IDXGIDevice1::SetMaximumFrameLatency(1) on the DXGI device; when
   the flip-model swap chain can't be created (D3D11 or NVAPI), it is created again with the original description
   and the flip model is off from then on.
-- RB_SwapBuffers presents with DXGI_PRESENT_ALLOW_TEARING exactly when tearing is allowed, the sync interval is 0
-  and the swap chain isn't in exclusive fullscreen; on the flip model the render targets bound before the present
+- RB_SwapBuffers presents with DXGI_PRESENT_ALLOW_TEARING exactly when the swap chain is flip model, tearing is
+  allowed, the sync interval is 0 and the swap chain isn't in exclusive fullscreen; on the flip model the render targets bound before the present
   are bound again after it (and the references released); everything else is the original's.
 - RB_RenderThread resizes the buffers with the flags the swap chain was created with (IDXGISwapChain::GetDesc), not
   the description's, which change with r_fullscreen; everything else is the original's.
-- P0007's waitable object is asked for only when the window isn't in exclusive fullscreen: Direct3D 11 won't make a
-  waitable swap chain fullscreen (the window kept minimizing itself).
-- R_SetFullscreenOutput is the original's plus the resize a flip-model swap chain needs after the switch: scheduled
-  for the render thread (dx.doResizeBuffers), or done at once (ResizeBuffers 0, 0, 0, UNKNOWN with the swap chain's
-  own flags) while the device is being created; with the blit model it is exactly the original's.
+- Exclusive fullscreen (GfxWindowParms.fullscreen) keeps the original's description exactly: Direct3D 11 won't make a
+  waitable swap chain fullscreen (the window kept minimizing itself), and a flip-model one there was shown unscaled
+  in a corner of the display mode.
 """
 import struct
 
@@ -36,6 +34,10 @@ TEARING = {}
 def flags_of(ctx):
     dll = _map(ctx)
     return dll["?r_flipModel@@3_NA"], dll["?r_allowTearing@@3_NA"], dll["s_tearingChecked"]
+
+
+def flip_swap_chain_va(ctx):
+    return _map(ctx)["?r_flipSwapChain@@3_NA"]
 
 
 def tearing_imports(ctx, model_holder):
@@ -72,7 +74,7 @@ def check_description_is_flip_model(ctx):
     tearing_imports(ctx, holder)
     for factory5, support in ((False, False), (True, False), (True, True)):
         TEARING.update(factory5=factory5, support=support)
-        for (t, v), fullscreen in [(aa, 1) for aa in ri.AA[:6]] + [(aa, 0) for aa in ri.AA[:2]]:
+        for (t, v), fullscreen in [(aa, 0) for aa in ri.AA[:6]] + [(aa, 1) for aa in ri.AA[:2]]:
             def setup(w, t=t, v=v):
                 ri.aa(t, v)(w)
                 holder["model"] = tearing_model(ctx)
@@ -84,10 +86,10 @@ def check_description_is_flip_model(ctx):
             got = ctx.m.call(ctx.enhanced("R_SetupSwapChainDesc"), args, "void", setup)
             assert not isinstance(got[0], str), got[0]
             desc = bytearray(want[1][0])
-            desc[DESC_SWAP_EFFECT:DESC_SWAP_EFFECT + 4] = struct.pack("<I", FLIP_DISCARD)
-            flags = (struct.unpack_from("<I", desc, DESC_FLAGS)[0] | (ALLOW_TEARING if support else 0)
-                     | (0 if fullscreen else WAITABLE))
-            desc[DESC_FLAGS:DESC_FLAGS + 4] = struct.pack("<I", flags)
+            if not fullscreen:  # exclusive fullscreen: the original's description
+                desc[DESC_SWAP_EFFECT:DESC_SWAP_EFFECT + 4] = struct.pack("<I", FLIP_DISCARD)
+                flags = struct.unpack_from("<I", desc, DESC_FLAGS)[0] | (ALLOW_TEARING if support else 0) | WAITABLE
+                desc[DESC_FLAGS:DESC_FLAGS + 4] = struct.pack("<I", flags)
             assert got[1][0] == bytes(desc), f"tearing {factory5}/{support}, aa {t}, fullscreen {fullscreen}: " \
                 f"{got[1][0].hex()}"
             exe = {a: b for a, b in got[2].items() if a < 0x180000000}
@@ -191,9 +193,12 @@ def _present_setup(ctx, p, flip, tearing, fullscreen):
     flip_va, tearing_va, _ = flags_of(ctx)
     base = rb.make_setup(rb.STORE, p)
 
+    flip_chain_va = flip_swap_chain_va(ctx)
+
     def run(w):
         base(w)
         w.write(flip_va, bytes([flip]))
+        w.write(flip_chain_va, bytes([flip]))  # the swap chain is what r_flipModel made
         w.write(tearing_va, bytes([tearing]))
         model = w.m._com
         model.sigs.update({("ID3D11DeviceContext", 89 * 8): "ipp", ("ID3D11DeviceContext", 33 * 8): "ipp",
@@ -229,7 +234,8 @@ def check_present(ctx):
                     calls = [(ctx.canon.code(c[0]),) + tuple(c[1:]) for c in got[3]]  # as the original's addresses
                     present = [c for c in calls if c[:3] == ("com", "IDXGISwapChain", 8 * 8)]
                     assert len(present) == 1, calls
-                    expect = PRESENT_ALLOW_TEARING if tearing and sync == 0 and not fullscreen else 0
+                    # only a flip-model swap chain (made with ALLOW_TEARING) may present with tearing
+                    expect = PRESENT_ALLOW_TEARING if flip and tearing and sync == 0 and not fullscreen else 0
                     assert present[0][4:] == (sync, expect), f"{flip}/{tearing}/{fullscreen}: {present}"
                     gets = [c for c in calls if c[:3] == ("com", "ID3D11DeviceContext", 89 * 8)]
                     sets = [c for c in calls if c[:3] == ("com", "ID3D11DeviceContext", 33 * 8)]
@@ -244,7 +250,7 @@ def check_present(ctx):
                     own = {("com", "ID3D11DeviceContext", 89 * 8), ("com", "ID3D11DeviceContext", 33 * 8),
                            ("com", "IUnknown", 2 * 8)}
                     rest = [c for c in calls if c[:3] not in own]
-                    if tearing and sync == 0:  # R_Present asks for the fullscreen state first
+                    if flip and tearing and sync == 0:  # R_Present asks for the fullscreen state first
                         first = next(i for i, c in enumerate(rest) if c[:3] == ("com", "IDXGISwapChain", 11 * 8))
                         del rest[first]
                     orig = [c if c[:3] != ("com", "IDXGISwapChain", 8 * 8) else c[:5] + (expect,) for c in want[3]]
@@ -302,58 +308,5 @@ def check_resize_uses_swap_chain_flags(ctx):
     assert ran > 10, ran
 
 
-DO_RESIZE_BUFFERS = 0x1427F1D80 + 0x486  # dx.doResizeBuffers (Store MP)
-
-
-def check_fullscreen_switch_resizes(ctx):
-    import test_r_state as rs
-    dll = _map(ctx)
-    flip_va, creating_va = dll["?r_flipModel@@3_NA"], dll["s_creatingDevice"]
-    fk = ctx.hooks({"Dvar_SetIntFromSource": lambda mu: None, "RB_SetGammaRamp": lambda mu: None})
-    seen = {"Dvar_SetIntFromSource": "qii", "RB_SetGammaRamp": ""}
-    ob = ctx.hooks(seen)
-    created = ALLOW_MODE_SWITCH | ALLOW_TEARING
-    ran = 0
-    for monitor in (1, 0):
-        for flip, creating in ((0, 0), (1, 0), (1, 1)):
-            def setup(w, monitor=monitor, flip=flip, creating=creating):
-                rs.b11_dxgi_display_setup(True, True, monitor)(w)
-                w.write(flip_va, bytes([flip]))
-                w.write(creating_va, bytes([creating]))
-                w.write(DO_RESIZE_BUFFERS, b"\0")
-                model = w.m._com
-                model.sigs[("IDXGISwapChain", 12 * 8)] = "p"
-                model.sigs[("IDXGISwapChain", 13 * 8)] = "iiiii"
-
-                def get_desc(call):
-                    call.write(call.arg(0), bytes(DESC_FLAGS) + struct.pack("<I", created) + bytes(4))
-                    return 0
-                model.results[("IDXGISwapChain", 12 * 8)] = get_desc
-            want = ctx.m.call(ctx.original("R_SetFullscreenOutput"), [], "void", setup, fk, ob)
-            got = ctx.m.call(ctx.enhanced("R_SetFullscreenOutput"), [], "void", setup, fk, ob)
-            assert not isinstance(want[0], str) and not isinstance(got[0], str), (want[0], got[0])
-            label = f"monitor {monitor}, flip {flip}, creating {creating}"
-            extra = lambda c: c[:3] in (("com", "IDXGISwapChain", 12 * 8), ("com", "IDXGISwapChain", 13 * 8))
-            calls = canon(ctx, got[3], seen)
-            resizes = [c for c in calls if c[:3] == ("com", "IDXGISwapChain", 13 * 8)]
-            assert [c for c in calls if not extra(c)] == canon(ctx, want[3], seen), f"{label}: calls differ"
-            exe = lambda r: {a: b for a, b in r[2].items() if a < 0x180000000}
-            # the write is journaled with the rest of its 8-byte word (dx +0x480): those bytes stay 0
-            word = range(DO_RESIZE_BUFFERS & ~7, (DO_RESIZE_BUFFERS & ~7) + 8)
-            scheduled = exe(got).get(DO_RESIZE_BUFFERS)
-            assert all(exe(got)[a] == b"\0" for a in word if a != DO_RESIZE_BUFFERS and a in exe(got)), label
-            others = {a: b for a, b in exe(got).items() if a not in word}
-            assert others == {a: b for a, b in exe(want).items() if a not in word}, f"{label}: writes differ"
-            if not flip:
-                assert not resizes and scheduled in (None, b"\0"), label
-            elif creating:
-                assert len(resizes) == 1 and resizes[0][3:] [-5:] == (0, 0, 0, 0, created), f"{label}: {resizes}"
-                assert scheduled in (None, b"\0"), label
-            else:
-                assert not resizes and scheduled == b"\x01", f"{label}: {scheduled}"
-            ran += 1
-    assert ran == 6
-
-
-CHECKS = [check_fullscreen_switch_resizes, check_description_is_flip_model, check_device_limits_frame_latency, check_device_falls_back_to_blit_model,
+CHECKS = [check_description_is_flip_model, check_device_limits_frame_latency, check_device_falls_back_to_blit_model,
           check_present, check_resize_uses_swap_chain_flags]
