@@ -27,6 +27,35 @@ $assets = @('binkw64.dll', 'XCurl.dll', 'MicrosoftGame.config', 'codlogo.bmp',
     'localization_en.txt', 'zone/all/base.ipak', 'zone/english/en_base.ipak')
 $assets += $zones | ForEach-Object { "zone/all/$_.ff" }
 $assets += $english | ForEach-Object { "zone/english/en_$_.ff" }
+# The Windows game treats a missing startup sound bank as fatal.
+$soundBanks = @('cmn_root.all.sabl', 'cmn_root.all.sabs', 'cmn_root.english.sabs')
+if ($Mode -eq 'mp') {
+    $soundBanks += @(
+        'mpl_code_post_gfx.all.sabl',
+        'mpl_code_post_gfx.all.sabs',
+        'mpl_code_post_gfx.english.sabs',
+        'mpl_common.all.sabl',
+        'mpl_common.all.sabs',
+        'mpl_common.english.sabs',
+        'mpl_la.all.sabl',
+        'mpl_la.all.sabs',
+        'mpl_patch.all.sabl',
+        'mpl_patch.all.sabs',
+        'mpl_vox_multi_team.english.sabs'
+    )
+} else {
+    $soundBanks += @(
+        'zmb_code_post_gfx.all.sabs',
+        'zmb_common.all.sabl',
+        'zmb_common.all.sabs',
+        'zmb_common.english.sabl',
+        'zmb_common.english.sabs',
+        'zmb_patch.all.sabl',
+        'zmb_patch.all.sabs',
+        'zmb_patch_ui.all.sabs'
+    )
+}
+$assets += $soundBanks | ForEach-Object { "sound/$_" }
 foreach ($asset in $assets) {
     $destination = Join-Path $game $asset
     New-Item -ItemType Directory -Force -Path (Split-Path $destination) | Out-Null
