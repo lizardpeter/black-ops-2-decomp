@@ -9,7 +9,6 @@ $PSNativeCommandUseErrorActionPreference = $true
 $game = Join-Path $env:RUNNER_TEMP "t6-$Mode"
 $results = Join-Path (Get-Location) 'audit-results'
 $exe = Join-Path $game "t6$Mode.exe"
-$serviceExe = (Resolve-Path 'audit-runtime/t6_demonware.exe').Path
 $base = 'https://r2.houseofkublai.com/bo2/DUMP'
 New-Item -ItemType Directory -Path $game, $results -Force | Out-Null
 python tools/fetch_originals.py "t6${Mode}_msstore" $game --only exe
@@ -74,7 +73,6 @@ function Get-LiveIdEndpointHosts($event) {
 $rule = "T6 outbound audit $Mode"
 $session = "T6ServiceAudit-$Mode"
 $trace = Join-Path $env:RUNNER_TEMP "$session.etl"
-$env:T6_IDENTITY_AUDIT_FILE = Join-Path $results 'identity-api.log'
 $dnsProvider = 'Microsoft-Windows-DNS-Client'
 $providers = @(
     'Microsoft-Windows-XboxLive-AuthManager', 'Microsoft-Windows-XboxLive',
@@ -83,7 +81,6 @@ $providers = @(
     'Microsoft-Windows-AAD', 'Microsoft-Windows-WebAuth', 'Microsoft-Windows-TokenBroker',
     'Microsoft-Windows-LiveId', 'Microsoft-Windows-WinHttp', 'Microsoft-Windows-WinINet'
 )
-$service = $null
 $client = $null
 $auditStarted = $false
 $services = [ordered]@{ before = @(); during = @(); after = @() }
@@ -91,13 +88,13 @@ $runtimeServices = @{}
 $modules = [System.Collections.Generic.HashSet[string]]::new([System.StringComparer]::OrdinalIgnoreCase)
 $observationSeconds = 150
 try {
-    # Block direct non-loopback traffic from the game and the local service on the disposable runner.
+    # Block direct non-loopback traffic from the game on the disposable runner. Both allowed and blocked attempts are audited.
     auditpol.exe /set '/subcategory:Filtering Platform Connection' /success:enable /failure:enable
     $ipv4 = @('1.0.0.0/8', '2.0.0.0/7', '4.0.0.0/6', '8.0.0.0/5', '16.0.0.0/4',
         '32.0.0.0/3', '64.0.0.0/3', '96.0.0.0/4', '112.0.0.0/5', '120.0.0.0/6',
         '124.0.0.0/7', '126.0.0.0/8', '128.0.0.0/2', '192.0.0.0/3', '224.0.0.0/4')
     $ipv6 = @('2000::/3', 'fc00::/7', 'fe80::/10', 'ff00::/8', '64:ff9b::/96', '64:ff9b:1::/48')
-    foreach ($program in @($exe, $serviceExe)) {
+    foreach ($program in @($exe)) {
         foreach ($addresses in @($ipv4, $ipv6)) {
             Write-Host "Installing outbound audit rule for $program ($($addresses[0]))"
             New-NetFirewallRule -DisplayName $rule -Direction Outbound -Action Block -Program $program -RemoteAddress $addresses | Out-Null
@@ -124,15 +121,7 @@ try {
     $services.before = @(Get-IdentityServices)
     Start-Sleep -Seconds 5
 
-    $serviceLog = Join-Path $results 'service.log'
-    $service = Start-Process -FilePath $serviceExe -PassThru -RedirectStandardError $serviceLog
-    $deadline = (Get-Date).AddSeconds(15)
-    while (-not (Select-String -LiteralPath $serviceLog -Pattern 'auth listening' -Quiet)) {
-        if ($service.HasExited -or (Get-Date) -ge $deadline) { throw 'Loopback service did not start' }
-        Start-Sleep -Milliseconds 250
-    }
-
-    # Keep the emulator and runner setup the same for an equal-length no-game control.
+    # Record background Windows service activity before the ordinary game launch.
     $baselineStarted = Get-Date
     $deadline = $baselineStarted.AddSeconds($observationSeconds)
     while ((Get-Date) -lt $deadline) {
@@ -142,10 +131,9 @@ try {
         }
         Start-Sleep -Seconds 2
     }
-    if ($service.HasExited) { throw 'Loopback service stopped during the no-game control' }
 
     $launched = Get-Date
-    $client = Start-Process -FilePath $exe -ArgumentList '--local-demonware', '--audit-identity' -WorkingDirectory $game -PassThru
+    $client = Start-Process -FilePath $exe -WorkingDirectory $game -PassThru
     $clientPid = $client.Id
     $deadline = $launched.AddSeconds($observationSeconds)
     $windowTitle = ''
@@ -163,7 +151,7 @@ try {
     }
     $client.Refresh()
     @{
-        phase = 'startup and unattended runtime'
+        phase = 'default launch and unattended runtime'
         captureStartedUtc = $begin.ToUniversalTime().ToString('o')
         baselineStartedUtc = $baselineStarted.ToUniversalTime().ToString('o')
         baselineSeconds = [int]($launched - $baselineStarted).TotalSeconds
@@ -179,7 +167,6 @@ try {
         [void]$client.CloseMainWindow()
         if (-not $client.WaitForExit(5000)) { $client.Kill(); $client.WaitForExit() }
     }
-    if ($service -and -not $service.HasExited) { $service.Kill(); $service.WaitForExit() }
     if ($auditStarted) {
         Start-Sleep -Seconds 5
         $end = Get-Date
@@ -260,13 +247,47 @@ Write-Host "Decoded $($liveIdEndpoints.Count) Live ID hostname observations."
 $authEvents | Group-Object { $_.provider } | ForEach-Object { Write-Host "$($_.Name) emitted $($_.Count) events." }
 Get-Content (Join-Path $results 'observation.json') | Write-Host
 $identityModules | ForEach-Object { Write-Host "Observed module $_" }
-if (Test-Path $env:T6_IDENTITY_AUDIT_FILE) {
-    Get-Content $env:T6_IDENTITY_AUDIT_FILE | Group-Object | ForEach-Object {
-        Write-Host "$($_.Name) ($($_.Count) events)"
-    }
-}
 
 $loaderActive = Get-ChildItem $results -Filter 't6_enhanced*.log' |
     Select-String -Pattern 'enhanced build active' -Quiet
-if (-not $loaderActive) { throw 'The game did not confirm that the fail-closed loader was active' }
-if (-not (Test-Path $env:T6_IDENTITY_AUDIT_FILE)) { throw 'The game did not reach the instrumented GDK loader' }
+if (-not $loaderActive) { throw 'The default launch did not activate the Enhanced loader' }
+
+$observation = Get-Content (Join-Path $results 'observation.json') -Raw | ConvertFrom-Json
+if ($observation.exited -or -not $observation.windowTitle) {
+    throw 'The default startup did not keep a game window open through the observation interval'
+}
+
+# Security events 5156 and 5157 report allowed and blocked connections respectively.
+# The event payload uses %%14593 for outbound, regardless of the runner display language.
+$gameOutbound = @($wfp | Where-Object {
+    $_.fields.ProcessID -eq [string]$clientPid -and $_.fields.Direction -eq '%%14593'
+})
+$external = @($gameOutbound | Where-Object {
+    $address = $null
+    if (-not [System.Net.IPAddress]::TryParse([string]$_.fields.DestAddress, [ref]$address)) {
+        return $true
+    }
+    if ($address.IsIPv4MappedToIPv6) { $address = $address.MapToIPv4() }
+    return -not [System.Net.IPAddress]::IsLoopback($address)
+})
+ConvertTo-Json -InputObject $external -Depth 6 |
+    Set-Content (Join-Path $results 'external-game-attempts.json')
+if ($external.Count -gt 0) {
+    throw "Default startup attempted $($external.Count) non-loopback connections. See external-game-attempts.json."
+}
+$allowedLocal = @($gameOutbound | Where-Object { $_.eventId -eq 5156 })
+if ($allowedLocal.Count -eq 0) {
+    throw 'No game outbound events were captured, so the audit cannot validate the local connection'
+}
+
+# DNS can be serviced by Windows on the caller's behalf, before a socket
+# connection attributed to the game appears in the filtering log.
+$externalDns = @($dns | Where-Object {
+    $_.processId -eq $clientPid -and $_.fields.QueryName -and
+        $_.fields.QueryName -notmatch '^localhost\.?$'
+})
+ConvertTo-Json -InputObject $externalDns -Depth 6 |
+    Set-Content (Join-Path $results 'external-game-dns.json')
+if ($externalDns.Count -gt 0) {
+    throw "Default startup made $($externalDns.Count) non-local DNS observations. See external-game-dns.json."
+}
