@@ -13,6 +13,19 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # The Xbox 360 language for Ghidra (tools/ghidra/xenon/make_language.py) against Xenia's decoder and semantics, on
+  # the 2013 client (tests/xenon/check_language.py)
+  xenon-language:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -q pypcode==4.1.0 pefile cryptography
+      - run: python tools/fetch_originals.py CoDMP_X360 originals --only exe
+      - run: python tests/xenon/check_language.py originals/CoDMP_X360.exe
+
   differential:
     runs-on: ubuntu-latest
     env:

@@ -145,6 +145,17 @@ jobs:
           # Ghidra 12 names the default MAXMEM_DEFAULT; PrepAnalysis.java aborts if the heap is still small
           sed -i -E 's/^#?MAXMEM(_DEFAULT)?=.*/MAXMEM\1=13G/' /opt/ghidra/support/analyzeHeadless
           grep -n 'MAXMEM' /opt/ghidra/support/analyzeHeadless; free -g
+      - name: Xenon language (a build whose ghidra_processor is the Xbox 360's)
+        if: github.event.inputs.reuse_project != 'true'
+        run: |
+          lang=$(python3 -c "import tomllib; b=[b for b in tomllib.load(open('target.toml','rb'))['build'] if b['id']=='${{ matrix.build }}'][0]; print(b.get('ghidra_processor',''))")
+          case "$lang" in
+            *Xenon*)
+              d=/opt/ghidra/Ghidra/Processors/PowerPC/data/languages
+              python3 tools/ghidra/xenon/make_language.py "$d"
+              /opt/ghidra/support/sleigh "$d/xenon_be.slaspec"
+              test -s "$d/xenon_be.sla" ;;
+          esac
       - uses: actions/download-artifact@v4
         if: github.event.inputs.reuse_project != 'true'
         continue-on-error: true  # builds without a PDB have none
@@ -228,6 +239,16 @@ jobs:
           # Ghidra 12 names the default MAXMEM_DEFAULT; PrepAnalysis.java aborts if the heap is still small
           sed -i -E 's/^#?MAXMEM(_DEFAULT)?=.*/MAXMEM\1=13G/' /opt/ghidra/support/analyzeHeadless
           grep -n 'MAXMEM' /opt/ghidra/support/analyzeHeadless; free -g
+      - name: Xenon language (a build whose ghidra_processor is the Xbox 360's)
+        run: |
+          lang=$(python3 -c "import tomllib; b=[b for b in tomllib.load(open('target.toml','rb'))['build'] if b['id']=='${{ matrix.build }}'][0]; print(b.get('ghidra_processor',''))")
+          case "$lang" in
+            *Xenon*)
+              d=/opt/ghidra/Ghidra/Processors/PowerPC/data/languages
+              python3 tools/ghidra/xenon/make_language.py "$d"
+              /opt/ghidra/support/sleigh "$d/xenon_be.slaspec"
+              test -s "$d/xenon_be.sla" ;;
+          esac
       - uses: actions/download-artifact@v4
         with: { name: "raw-${{ matrix.build }}", path: /tmp/raw }
       - name: Decompile shard

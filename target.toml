@@ -115,16 +115,16 @@ exe = { key = "bo2/exes/t6mp.exe", sha256 = "7c6aa5e703ea096a981e6fb8962d2d13a1e
 # basic compression; tools/fetch_originals.py unpacks them with tools/unpack/xex.py and pins the image) with linker MAPs
 # and no PDB. The first references with the client's code named: LUI, the gamer profile, the screen and cgame code,
 # Live and Demonware (about 37,000 functions). Analysed with names from the MAP (tools/ghidra/ApplyMapNames.java).
-# Ghidra's PE loader has no language for machine 0x1F2, hence ghidra_processor; the Xenon's VMX128 instructions don't
-# decode in any stock language.
+# Ghidra's PE loader has no language for machine 0x1F2, hence ghidra_processor: PowerPC:BE:64:Xenon-32addr, the
+# stock 64-bit PowerPC with the Xenon's AltiVec and VMX128, which tools/ghidra/xenon/make_language.py adds to Ghidra.
 [[build]]
 id = "CoDMP_X360"
 kind = "reference"
 architecture = "ppc64-32"
 image_base = 0x82000000
-analyze = false  # analysed (analysis/CoDMP_X360)
+analyze = true
 container = "xex2"
-ghidra_processor = "PowerPC:BE:64:A2ALT-32addr"
+ghidra_processor = "PowerPC:BE:64:Xenon-32addr"
 timestamp = "2013-09-06T16:35:05Z"
 exe = { key = "bo2/exes/[X360] Call of Duty Black Ops II [2013-09-07] (PE+MAP)/CoDMP.exe", sha256 = "498184cbd592b92afb59b26aceea3b8afcdb4bef50f4d68998938233efb3ccb5" }
 unpacked_sha256 = "5a9517a9010b6b2b4496070ba43dc3bc94aceac6a21abcc1a119bf4537409c45"
@@ -136,9 +136,9 @@ id = "CoDMP_rd_X360"
 kind = "reference"
 architecture = "ppc64-32"
 image_base = 0x82000000
-analyze = false  # analysed (analysis/CoDMP_rd_X360)
+analyze = true
 container = "xex2"
-ghidra_processor = "PowerPC:BE:64:A2ALT-32addr"
+ghidra_processor = "PowerPC:BE:64:Xenon-32addr"
 timestamp = "2013-09-05T20:05:54Z"
 exe = { key = "bo2/exes/[X360] Call of Duty Black Ops II [2013-09-07] (PE+MAP)/CoDMP_rd.exe", sha256 = "6503e1e82d94a217fbf60dfd6cd3af02eb95d3b25396e27ac133e312d21074e0" }
 unpacked_sha256 = "22afd065eb3b917c5fb2778c22cd730324bff169e4bb043d19196a814798172a"

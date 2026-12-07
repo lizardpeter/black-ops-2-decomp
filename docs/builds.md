@@ -32,9 +32,21 @@ verification.
   `tools/unpack/xex.py`, checking it against `unpacked_sha256`. The image is in memory layout; the unpacker points
   each section header at its address.
 - **Analysis.** `tools/pdb/extract.py` writes `map/publics.tsv`; Ghidra imports the image as
-  `PowerPC:BE:64:A2ALT-32addr` (`ghidra_processor`: the PE loader has no language for machine 0x1F2) and
-  `tools/ghidra/ApplyMapNames.java` makes and names every MAP function before analysis. The Xenon's VMX128
-  instructions don't decode in any stock Ghidra language.
+  `PowerPC:BE:64:Xenon-32addr` (`ghidra_processor`: the PE loader has no language for machine 0x1F2) and
+  `tools/ghidra/ApplyMapNames.java` makes and names every MAP function before analysis.
+- **The Xenon language** (`tools/ghidra/xenon/make_language.py`, installed into Ghidra by the workflow). No stock
+  Ghidra language decodes the Xenon's VMX128 vector instructions (128 vector registers, opcodes 4 to 6): with
+  `PowerPC:BE:64:A2ALT-32addr`, 33,699 of the client's 47,127 VMX128 instructions didn't decode and most of the rest
+  decoded as later Power ISA instructions the Xenon doesn't have. The generated language is the stock 64-bit
+  PowerPC with AltiVec, its opcodes 4 to 6 reduced to the Xenon's AltiVec set (from Xenia's opcode table; later Power
+  ISA additions and other families' extensions there have patterns that would win over VMX128's), plus the 75 VMX128
+  instructions with Xenia's encodings and operand roles. Loads and stores (the unaligned left/right forms too),
+  logic, select, splats, merges, octet shifts, word permutes, rotate-and-insert and the compares' CR6 update have real
+  p-code; the arithmetic is named operations, with AltiVec's names where AltiVec has the operation, as the stock
+  language does. `tests/xenon/check_language.py` (CI) checks it against Xenia on the 2013 client: every VMX128
+  instruction (47,127) and 300 random encodings of each of the 75 decode as Xenia decodes them, the other 2,734,976
+  words decode as the stock language does, and the real p-code, run by an interpreter on random inputs, matches
+  Xenia's semantics.
 - **Also in R2, not pinned yet:** the same drop's `default_mp.xex`, `CoDSP*`, `CoDMP_fast`, `CoDMP_PixProfile` and
   their MAPs, and a 2012-10-02 drop (`(MAP+XDB)`) whose `.xdb` files are PDBs covering only the Xbox SDK libraries,
   not the game.
