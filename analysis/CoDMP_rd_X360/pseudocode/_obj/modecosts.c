@@ -5,7 +5,30 @@
 void vp8_init_mode_costs(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_26();
+  longlong lVar1;
+  ulonglong uVar2;
+  longlong lVar3;
+  longlong lVar4;
+  
+  lVar1 = __savegprlr_26();
+  lVar3 = 0;
+  do {
+    lVar4 = 0;
+    do {
+      uVar2 = lVar3 + lVar4;
+      vp8_cost_tokens((uVar2 + (uVar2 & 0x3fffffff) * 4 & 0x1fffffff) * 8 + lVar1 + 0x17698,
+                      uVar2 + (uVar2 & 0x1fffffff) * 8 + lVar1 + 0x1dd91,0xffffffff82164c18);
+      lVar4 = lVar4 + 1;
+    } while ((int)lVar4 < 10);
+    lVar3 = lVar3 + 10;
+  } while ((int)lVar3 < 100);
+  vp8_cost_tokens(lVar1 + 0x18638,lVar1 + 0x1e59b,0xffffffff82164c18);
+  vp8_cost_tokens(lVar1 + 0x18638,lVar1 + 0x1e5ab,0xffffffff82164c54);
+  vp8_cost_tokens(lVar1 + 0x17620,lVar1 + 0x1e5a4,0xffffffff82164c2c);
+  vp8_cost_tokens(lVar1 + 0x175f8,lVar1 + 0x1e115,0xffffffff82164c34);
+  vp8_cost_tokens(lVar1 + 0x17670,lVar1 + 0x1e5a8,0xffffffff82164c3c);
+  vp8_cost_tokens(lVar1 + 0x17648,lVar1 + 0x1e119,0xffffffff82164c3c);
+  __restgprlr_26();
+  return;
 }
 

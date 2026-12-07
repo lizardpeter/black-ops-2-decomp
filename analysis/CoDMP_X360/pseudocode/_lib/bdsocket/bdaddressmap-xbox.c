@@ -50,19 +50,50 @@ uint * __4__bdReference_VbdAddrHandle____QAAABV0_ABV0__Z(uint *param_1,uint *par
 }
 
 
-// 82C38578  addrToCommonAddr  (line unknown)
+// 82C38578  ?addrToCommonAddr@bdAddressMap@@QBA_NABV?$bdReference@VbdAddrHandle@@@@AAV?$bdReference@VbdCommonAddr@@@@AAUXNKID@@@Z  (line unknown)
 
-/* public: bool __cdecl bdAddressMap::addrToCommonAddr(class bdReference<class bdAddrHandle> const
-   &,class bdReference<class bdCommonAddr> &,struct XNKID &)const  */
-
-bool __thiscall
-bdAddressMap::addrToCommonAddr
-          (bdAddressMap *this,bdReference<bdAddrHandle> *param_1,bdReference<bdCommonAddr> *param_2,
-          XNKID *param_3)
+void _addrToCommonAddr_bdAddressMap__QBA_NABV__bdReference_VbdAddrHandle____AAV__bdReference_VbdCommonAddr____AAUXNKID___Z
+               (undefined8 param_1,int *param_2,undefined8 param_3,undefined8 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27(this,param_1,param_2,param_3);
+  uint uVar1;
+  bool bVar2;
+  uint *puVar5;
+  int iVar6;
+  ulonglong uVar3;
+  undefined8 uVar4;
+  longlong lVar7;
+  char in_RESERVE;
+  undefined1 local_70 [16];
+  undefined1 auStack_60 [96];
+  
+  puVar5 = (uint *)__savegprlr_27();
+  iVar6 = XNetInAddrToXnAddr(*(undefined4 *)(*param_2 + 0x14),auStack_60,param_4);
+  if ((iVar6 == 0) && (*puVar5 != 0)) {
+    uVar3 = _allocate_bdMemory__SAPAXI_Z(0x3c);
+    if ((uVar3 & 0xffffffff) == 0) {
+      uVar4 = 0;
+    }
+    else {
+      if ((ulonglong)*puVar5 != 0) {
+        lVar7 = (ulonglong)*puVar5 + 4;
+        bVar2 = false;
+        do {
+          puVar5 = (uint *)lVar7;
+          if (in_RESERVE != '\0') {
+            uVar1 = storeWordConditionalIndexed((ulonglong)*puVar5 + 1,0,lVar7);
+            *puVar5 = uVar1;
+            bVar2 = true;
+          }
+        } while (!bVar2);
+      }
+      uVar4 = __0bdCommonAddr__QAA_V__bdReference_VbdCommonAddr____ABUXNADDR__G_Z
+                        (uVar3,local_70,auStack_60,*(undefined2 *)(*param_2 + 0x18));
+    }
+    __4__bdReference_VbdCommonAddr____QAAXPAVbdCommonAddr___Z(param_3,uVar4);
+  }
+  __restgprlr_27(iVar6 == 0);
+  return;
 }
 
 

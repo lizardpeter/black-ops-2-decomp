@@ -416,34 +416,33 @@ void _tlMemFree__YAXPAX_Z(void *param_1)
 // 8315D250  ?tlReleaseFile@@YAXPAUtlFileBuf@@@Z  (line unknown)
 // global DAT_856593ac 856593ac HighGlobal undefined * (4)
 
-void _tlReleaseFile__YAXPAUtlFileBuf___Z(undefined4 *param_1)
+void * _tlReleaseFile__YAXPAUtlFileBuf___Z(undefined4 *param_1)
 
 {
+  void *pvVar1;
   undefined4 *puStack00000014;
   
   puStack00000014 = param_1;
-  if (DAT_856593ac != (code *)0x0) {
-    (*DAT_856593ac)(param_1);
-    return;
+  if (DAT_856593ac == (code *)0x0) {
+    _tlMemFree__YAXPAX_Z(*param_1);
+    pvVar1 = memset(puStack00000014,0,0xc);
   }
-  _tlMemFree__YAXPAX_Z(*param_1);
-                    /* WARNING: Subroutine does not return */
-  memset(puStack00000014,0,0xc);
+  else {
+    pvVar1 = (void *)(*DAT_856593ac)(param_1);
+  }
+  return pvVar1;
 }
 
 
-// 8315D2C0  tlPcGetTick  (line unknown)
+// 8315D2C0  ?tlPcGetTick@@YA_KXZ  (line unknown)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* unsigned __int64 __cdecl tlPcGetTick(void) */
-
-__uint64 tlPcGetTick(void)
+LARGE_INTEGER _tlPcGetTick__YA_KXZ(void)
 
 {
   LARGE_INTEGER local_10 [2];
   
   QueryPerformanceCounter(local_10);
-  return (__uint64)local_10[0].QuadPart;
+  return (LARGE_INTEGER)local_10[0].QuadPart;
 }
 
 

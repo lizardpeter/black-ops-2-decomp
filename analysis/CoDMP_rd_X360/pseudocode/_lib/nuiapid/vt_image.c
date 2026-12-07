@@ -151,18 +151,75 @@ LAB_82f9d144:
 }
 
 
-// 82F9D300  Create  (line unknown)
+// 82F9D300  ?Create@CImg@vt@Identity@@QAAJPAEHHHIIH@Z  (line unknown)
+// global g_pIdentityData 8563648c HighGlobal IdentityRuntimeState * (4)
+// ptradd PTRADD 8563648c 587444 1
 
-/* public: long __cdecl Identity::vt::CImg::Create(unsigned char *,int,int,int,unsigned int,unsigned
-   int,int) */
-
-long __thiscall
-Identity::vt::CImg::Create
-          (CImg *this,uchar *param_1,int param_2,int param_3,int param_4,uint param_5,uint param_6,
-          int param_7)
+void _Create_CImg_vt_Identity__QAAJPAEHHHIIH_Z
+               (undefined8 param_1,ulonglong param_2,undefined4 param_3,undefined4 param_4,
+               int param_5,uint param_6,int param_7,undefined4 param_8)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_23(this,param_1,param_2,param_3,param_4,param_5,param_6,param_7);
+  int *piVar1;
+  undefined8 in_r0;
+  int iVar2;
+  undefined4 *puVar3;
+  undefined4 uVar4;
+  int iVar5;
+  undefined8 uVar6;
+  
+  iVar2 = __savegprlr_23();
+  uVar6 = 0;
+  if ((param_2 & 0xffffffff) != 0) {
+    piVar1 = *(int **)(iVar2 + 0x2c);
+    if ((piVar1 != (int *)0x0) && (1 < piVar1[3])) {
+      (**(code **)(*piVar1 + 8))();
+      *(undefined4 *)(iVar2 + 0x2c) = 0;
+    }
+    puVar3 = *(undefined4 **)(iVar2 + 0x2c);
+    if (puVar3 == (undefined4 *)0x0) {
+      puVar3 = (undefined4 *)
+               RtlAllocateHeap(*(undefined4 *)(Identity::g_pIdentityData + 0x8f6b4),0,0x14);
+      if (puVar3 == (undefined4 *)0x0) {
+        trapWord(0x1f,in_r0,0x19);
+        puVar3 = (undefined4 *)0x0;
+      }
+      else {
+        puVar3[1] = 0;
+        puVar3[2] = 0;
+        puVar3[4] = 0;
+        puVar3[3] = 1;
+        *puVar3 = &Identity::vt::CMemShare::_vftable_;
+      }
+      *(undefined4 **)(iVar2 + 0x2c) = puVar3;
+      if (puVar3 == (undefined4 *)0x0) {
+        uVar6 = 0xffffffff8007000e;
+        *(undefined4 *)(iVar2 + 4) = 0x8007000e;
+        goto LAB_82f9d3bc;
+      }
+    }
+    uVar4 = _Use_CMemShare_vt_Identity__QAAPAEPAE_Z(puVar3,param_2);
+    *(undefined4 *)(iVar2 + 0x28) = uVar4;
+    *(int *)(iVar2 + 0x1c) = param_5 * param_7;
+    *(undefined4 *)(iVar2 + 0x10) = param_3;
+    *(undefined4 *)(iVar2 + 0x14) = param_4;
+    *(int *)(iVar2 + 0x18) = param_5;
+    *(int *)(iVar2 + 0x20) = param_7;
+    *(uint *)(iVar2 + 0x24) = param_6;
+    if ((param_2 & 0x3f) == 0) {
+      iVar5 = ((uint)LZCOUNT(param_6 & 0x3f) >> 5) + 3;
+    }
+    else if ((param_2 & 0xf) == 0) {
+      iVar5 = ((uint)LZCOUNT(param_6 & 0xf) >> 5) + 1;
+    }
+    else {
+      iVar5 = 0;
+    }
+    *(int *)(iVar2 + 0x30) = iVar5;
+    *(undefined4 *)(iVar2 + 8) = param_8;
+  }
+LAB_82f9d3bc:
+  __restgprlr_23(uVar6);
+  return;
 }
 

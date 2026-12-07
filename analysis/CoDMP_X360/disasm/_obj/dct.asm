@@ -6,6 +6,17 @@
 ; 82952C00  vp8_short_fdct8x4_c  (line unknown)
   82952C00  7D8802A6             mfspr r12,LR
   82952C04  483ADE39             bl 0x82d00a3c
+  82952C08  9421FF90             stwu r1,-0x70(r1)
+  82952C0C  7C7E1B78             or r30,r3,r3
+  82952C10  7C9F2378             or r31,r4,r4
+  82952C14  7CBD2B78             or r29,r5,r5
+  82952C18  4BFCA099             bl 0x8291ccb0
+  82952C1C  7FA5EB78             or r5,r29,r29
+  82952C20  389F0020             addi r4,r31,0x20
+  82952C24  387E0008             addi r3,r30,0x8
+  82952C28  4BFCA089             bl 0x8291ccb0
+  82952C2C  38210070             addi r1,r1,0x70
+  82952C30  483ADE5C             b 0x82d00a8c
 
 ; 82952C38  vp8_short_walsh4x4_c  (line unknown)
   82952C38  FBC1FFF0             std r30,-0x10(r1)

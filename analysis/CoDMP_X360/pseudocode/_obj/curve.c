@@ -9,17 +9,13 @@ void __1cCurve__QAA_XZ(void)
 }
 
 
-// 826BBD70  GetPositionOnCubic  (line unknown)
+// 826BBD70  ?GetPositionOnCubic@@YAXAATvec3_t@@000M0@Z  (line unknown)
 
-/* void __cdecl GetPositionOnCubic(union vec3_t &,union vec3_t &,union vec3_t &,union vec3_t
-   &,float,union vec3_t &) */
-
-void GetPositionOnCubic(vec3_t *param_1,vec3_t *param_2,vec3_t *param_3,vec3_t *param_4,
-                       float param_5,vec3_t *param_6)
+void _GetPositionOnCubic__YAXAATvec3_t__000M0_Z
+               (double param_1,undefined4 *param_2,undefined4 *param_3,undefined4 *param_4,
+               undefined4 *param_5,undefined8 param_6,undefined4 *param_7)
 
 {
-  undefined4 *in_r8;
-  double dVar1;
   float local_c0;
   float local_bc;
   float local_b8;
@@ -45,65 +41,55 @@ void GetPositionOnCubic(vec3_t *param_1,vec3_t *param_2,vec3_t *param_3,vec3_t *
   undefined4 local_68;
   undefined1 auStack_60 [80];
   
-  dVar1 = (double)param_5;
-  local_b0 = *(undefined4 *)param_1;
-  local_ac = *(undefined4 *)(param_1 + 4);
-  local_a8 = *(undefined4 *)(param_1 + 8);
-  local_80 = *(undefined4 *)param_4;
-  local_7c = *(undefined4 *)(param_4 + 4);
-  local_90 = *(undefined4 *)param_2;
-  local_a0 = *(undefined4 *)param_3;
-  local_9c = *(undefined4 *)(param_3 + 4);
-  local_98 = *(undefined4 *)(param_3 + 8);
-  local_8c = *(undefined4 *)(param_2 + 4);
-  local_88 = *(undefined4 *)(param_2 + 8);
-  local_78 = *(undefined4 *)(param_4 + 8);
+  local_b0 = *param_2;
+  local_ac = param_2[1];
+  local_a8 = param_2[2];
+  local_80 = *param_5;
+  local_7c = param_5[1];
+  local_90 = *param_3;
+  local_a0 = *param_4;
+  local_9c = param_4[1];
+  local_98 = param_4[2];
+  local_8c = param_3[1];
+  local_88 = param_3[2];
+  local_78 = param_5[2];
   local_a4 = 0;
   local_94 = 0;
   local_84 = 0;
   local_74 = 0;
-  _MatrixMultiply44__YAXQBTvec4_t__0QAT1__Z(0xffffffff820d4de0,&local_b0,auStack_60,param_4,param_6)
-  ;
-  local_bc = (float)(dVar1 * dVar1);
-  local_b8 = (float)dVar1;
+  _MatrixMultiply44__YAXQBTvec4_t__0QAT1__Z(0xffffffff820d4de0,&local_b0,auStack_60);
+  local_bc = (float)(param_1 * param_1);
+  local_b8 = (float)param_1;
   local_b4 = 0x3f800000;
-  local_c0 = (float)((double)local_bc * dVar1);
+  local_c0 = (float)((double)local_bc * param_1);
   _MatrixTransformVector44__YAXABTvec4_t__QBT1_AAT1__Z(&local_c0,auStack_60,&local_70);
-  *in_r8 = local_70;
-  in_r8[1] = local_6c;
-  in_r8[2] = local_68;
+  *param_7 = local_70;
+  param_7[1] = local_6c;
+  param_7[2] = local_68;
   return;
 }
 
 
-// 826BBE80  GetPositionOnSpine  (line unknown)
+// 826BBE80  ?GetPositionOnSpine@@YAXAATvec3_t@@000M0@Z  (line unknown)
 
-/* void __cdecl GetPositionOnSpine(union vec3_t &,union vec3_t &,union vec3_t &,union vec3_t
-   &,float,union vec3_t &) */
-
-void GetPositionOnSpine(vec3_t *param_1,vec3_t *param_2,vec3_t *param_3,vec3_t *param_4,
-                       float param_5,vec3_t *param_6)
+void _GetPositionOnSpine__YAXAATvec3_t__000M0_Z
+               (double param_1,float *param_2,float *param_3,float *param_4,float *param_5,
+               undefined8 param_6,float *param_7)
 
 {
   float fVar1;
   float fVar2;
   float fVar3;
   float fVar4;
-  float *in_r8;
   
-  fVar1 = 1.0 - param_5;
-  fVar2 = param_5 * param_5 * param_5;
-  fVar3 = param_5 * param_5 * 3.0 * fVar1;
-  fVar4 = fVar1 * fVar1 * param_5 * 3.0;
-  fVar1 = fVar1 * fVar1 * fVar1;
-  *in_r8 = *(float *)param_4 * fVar2 +
-           *(float *)param_3 * fVar3 + *(float *)param_1 * fVar1 + *(float *)param_2 * fVar4;
-  in_r8[1] = *(float *)(param_1 + 4) * fVar1 +
-             *(float *)(param_2 + 4) * fVar4 +
-             *(float *)(param_4 + 4) * fVar2 + *(float *)(param_3 + 4) * fVar3;
-  in_r8[2] = *(float *)(param_1 + 8) * fVar1 +
-             *(float *)(param_2 + 8) * fVar4 +
-             *(float *)(param_4 + 8) * fVar2 + *(float *)(param_3 + 8) * fVar3;
+  fVar2 = (float)(1.0 - param_1);
+  fVar1 = (float)((double)(float)(param_1 * param_1) * param_1);
+  fVar3 = (float)((double)(float)(param_1 * param_1) * 3.0) * fVar2;
+  fVar4 = fVar2 * fVar2 * (float)(param_1 * 3.0);
+  fVar2 = fVar2 * fVar2 * fVar2;
+  *param_7 = *param_5 * fVar1 + *param_4 * fVar3 + *param_2 * fVar2 + *param_3 * fVar4;
+  param_7[1] = param_2[1] * fVar2 + param_3[1] * fVar4 + param_5[1] * fVar1 + param_4[1] * fVar3;
+  param_7[2] = param_2[2] * fVar2 + param_3[2] * fVar4 + param_5[2] * fVar1 + param_4[2] * fVar3;
   return;
 }
 
@@ -149,57 +135,229 @@ void _Reset_cCurve__QAAXXZ(int param_1)
 }
 
 
-// 826BBFB8  Reinit  (line unknown)
+// 826BBFB8  ?Reinit@cCurve@@QAAXXZ  (line unknown)
 
-/* public: void __cdecl cCurve::Reinit(void) */
-
-void __thiscall cCurve::Reinit(cCurve *this)
+void _Reinit_cCurve__QAAXXZ(int param_1)
 
 {
-  this[0x2a50] = (cCurve)0x0;
-  this[0x2a44] = (cCurve)0x1;
-  this[0x2a64] = (cCurve)0x0;
-  *(undefined4 *)(this + 0x2a4c) = 0;
-  this[0x2a65] = (cCurve)0x1;
-  *(undefined4 *)(this + 0x2a68) = 0;
-  *(undefined4 *)(this + 0x2a30) = 0x3ff;
-  *(undefined4 *)(this + 0x2a6c) = 0;
-  this[0x2a38] = (cCurve)0x0;
-  *(undefined4 *)(this + 0x2a34) = 0x3ff;
-  *(undefined4 *)(this + 0x2a70) = 0xffffffff;
-  *(undefined4 *)(this + 0x2a40) = 0;
-  *(undefined4 *)(this + 0x2a48) = 0;
+  *(undefined1 *)(param_1 + 0x2a50) = 0;
+  *(undefined1 *)(param_1 + 0x2a44) = 1;
+  *(undefined1 *)(param_1 + 0x2a64) = 0;
+  *(undefined4 *)(param_1 + 0x2a4c) = 0;
+  *(undefined1 *)(param_1 + 0x2a65) = 1;
+  *(undefined4 *)(param_1 + 0x2a68) = 0;
+  *(undefined4 *)(param_1 + 0x2a30) = 0x3ff;
+  *(undefined4 *)(param_1 + 0x2a6c) = 0;
+  *(undefined1 *)(param_1 + 0x2a38) = 0;
+  *(undefined4 *)(param_1 + 0x2a34) = 0x3ff;
+  *(undefined4 *)(param_1 + 0x2a70) = 0xffffffff;
+  *(undefined4 *)(param_1 + 0x2a40) = 0;
+  *(undefined4 *)(param_1 + 0x2a48) = 0;
   return;
 }
 
 
 // 826BC008  ?AddNode@cCurve@@QAAXAATvec3_t@@@Z  (line unknown)
 
-void _AddNode_cCurve__QAAXAATvec3_t___Z(void)
+void _AddNode_cCurve__QAAXAATvec3_t___Z(undefined8 param_1,float *param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  int iVar1;
+  float fVar2;
+  float fVar3;
+  float fVar4;
+  undefined8 in_r0;
+  int iVar5;
+  char cVar6;
+  
+  iVar5 = __savegprlr_28();
+  if (*(char *)(iVar5 + 0x2a44) != '\x01') {
+    cVar6 = Assert_MyHandler(0xffffffff820d4e44,0x8f,0,0xffffffff820d4e34,0xffffffff8225c6da);
+    if (cVar6 == '\0') {
+      trapWord(0x1f,in_r0,0x16);
+    }
+  }
+  if ((299 < *(int *)(iVar5 + 0x2a40)) &&
+     (cVar6 = Assert_MyHandler(0xffffffff820d4e44,0x90,0,0xffffffff820d4e20,0xffffffff8225c6da),
+     cVar6 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  *(float *)(*(int *)(iVar5 + 0x2a40) * 0x24 + iVar5) = *param_2;
+  *(float *)(*(int *)(iVar5 + 0x2a40) * 0x24 + iVar5 + 4) = param_2[1];
+  *(float *)(*(int *)(iVar5 + 0x2a40) * 0x24 + iVar5 + 8) = param_2[2];
+  if (*(int *)(iVar5 + 0x2a40) == 0) {
+    *(undefined4 *)(iVar5 + 0x2a4c) = 0;
+    *(int *)(iVar5 + 0x2a40) = *(int *)(iVar5 + 0x2a40) + 1;
+    __restgprlr_28();
+    return;
+  }
+  iVar1 = *(int *)(iVar5 + 0x2a40) * 0x24 + iVar5;
+  fVar2 = *(float *)(iVar1 + -0x20) - param_2[1];
+  fVar3 = *(float *)(iVar1 + -0x1c) - param_2[2];
+  fVar4 = *(float *)(iVar1 + -0x24) - *param_2;
+  *(float *)(iVar1 + -0xc) = SQRT(fVar4 * fVar4 + fVar3 * fVar3 + fVar2 * fVar2);
+  iVar1 = *(int *)(iVar5 + 0x2a40) * 0x24 + iVar5;
+  fVar2 = *(float *)(iVar1 + -0xc) + *(float *)(iVar5 + 0x2a4c);
+  *(float *)(iVar5 + 0x2a4c) = fVar2;
+  *(float *)(iVar1 + 0x1c) = fVar2;
+  *(int *)(iVar5 + 0x2a40) = *(int *)(iVar5 + 0x2a40) + 1;
+  __restgprlr_28();
+  return;
 }
 
 
 // 826BC1A0  ?AddNode@cCurve@@QAAXAATvec3_t@@M@Z  (line unknown)
 
-void _AddNode_cCurve__QAAXAATvec3_t__M_Z(void)
+void _AddNode_cCurve__QAAXAATvec3_t__M_Z(undefined8 param_1,undefined4 *param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  int iVar1;
+  float fVar2;
+  undefined8 in_r0;
+  int iVar3;
+  char cVar4;
+  double extraout_f1;
+  double dVar5;
+  
+  iVar3 = __savegprlr_28();
+  dVar5 = extraout_f1;
+  if (*(char *)(iVar3 + 0x2a44) != '\x01') {
+    cVar4 = Assert_MyHandler(0xffffffff820d4e44,0xac,0,0xffffffff820d4e34,0xffffffff8225c6da);
+    if (cVar4 == '\0') {
+      trapWord(0x1f,in_r0,0x16);
+    }
+  }
+  if ((299 < *(int *)(iVar3 + 0x2a40)) &&
+     (cVar4 = Assert_MyHandler(0xffffffff820d4e44,0xad,0,0xffffffff820d4e20,0xffffffff8225c6da),
+     cVar4 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  *(undefined4 *)(*(int *)(iVar3 + 0x2a40) * 0x24 + iVar3) = *param_2;
+  *(undefined4 *)(*(int *)(iVar3 + 0x2a40) * 0x24 + iVar3 + 4) = param_2[1];
+  *(undefined4 *)(*(int *)(iVar3 + 0x2a40) * 0x24 + iVar3 + 8) = param_2[2];
+  if (*(int *)(iVar3 + 0x2a40) == 0) {
+    *(undefined4 *)(iVar3 + 0x2a4c) = 0;
+  }
+  else {
+    *(float *)(*(int *)(iVar3 + 0x2a40) * 0x24 + iVar3 + -0xc) = (float)dVar5;
+    iVar1 = *(int *)(iVar3 + 0x2a40) * 0x24 + iVar3;
+    fVar2 = *(float *)(iVar1 + -0xc) + *(float *)(iVar3 + 0x2a4c);
+    *(float *)(iVar3 + 0x2a4c) = fVar2;
+    *(float *)(iVar1 + 0x1c) = fVar2;
+  }
+  *(undefined4 *)(iVar3 + 0x2a48) = 2;
+  *(int *)(iVar3 + 0x2a40) = *(int *)(iVar3 + 0x2a40) + 1;
+  __restgprlr_28();
+  return;
 }
 
 
 // 826BC308  ?GetPosition@cCurve@@QAAXMAATvec3_t@@@Z  (line unknown)
 
-void _GetPosition_cCurve__QAAXMAATvec3_t___Z(void)
+void _GetPosition_cCurve__QAAXMAATvec3_t___Z
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+               undefined8 param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  float fVar1;
+  int iVar2;
+  undefined4 *puVar3;
+  undefined4 *puVar4;
+  float *pfVar5;
+  int iVar6;
+  double extraout_f1;
+  double dVar7;
+  double dVar8;
+  double dVar9;
+  undefined8 local_50;
+  float local_48;
+  float local_40;
+  float local_3c;
+  float local_38;
+  
+  iVar2 = __savegprlr_29();
+  dVar7 = 0.0;
+  dVar8 = 1.0;
+  dVar9 = dVar7;
+  if ((0.0 <= extraout_f1) && (dVar9 = extraout_f1, 1.0 < extraout_f1)) {
+    dVar9 = dVar8;
+  }
+  dVar9 = (double)(float)((double)*(float *)(iVar2 + 0x2a4c) * dVar9);
+  iVar6 = 0;
+  if (*(int *)(iVar2 + 0x2a48) == 3) {
+    pfVar5 = (float *)(iVar2 + 0x1c);
+    if ((double)*(float *)(iVar2 + 0x1c) < dVar9) {
+      do {
+        if ((*(int *)(iVar2 + 0x2a40) <= iVar6) || (299 < iVar6)) break;
+        pfVar5 = pfVar5 + 9;
+        iVar6 = iVar6 + 1;
+      } while ((double)*pfVar5 < dVar9);
+    }
+  }
+  else {
+    fVar1 = *(float *)(iVar2 + 0x18);
+    pfVar5 = (float *)(iVar2 + 0x18);
+    for (; ((double)fVar1 < dVar9 && (iVar6 < 300)); iVar6 = iVar6 + 1) {
+      dVar7 = (double)(float)((double)*pfVar5 + dVar7);
+      pfVar5 = pfVar5 + 9;
+      fVar1 = (float)((double)*pfVar5 + dVar7);
+    }
+  }
+  if (*(int *)(iVar2 + 0x2a48) != 3) {
+    dVar7 = (double)(float)(dVar9 - dVar7);
+    iVar2 = iVar6 * 0x24 + iVar2;
+    if ((double)*(float *)(iVar2 + 0x18) != 0.0) {
+      dVar7 = (double)(float)(dVar7 / (double)*(float *)(iVar2 + 0x18));
+    }
+    fVar1 = *(float *)(iVar2 + 0x18);
+    local_48 = *(float *)(iVar2 + 0x14) * fVar1;
+    local_40 = *(float *)(iVar2 + 0x30) * fVar1;
+    local_3c = *(float *)(iVar2 + 0x34) * fVar1;
+    local_38 = *(float *)(iVar2 + 0x38) * fVar1;
+    local_50 = CONCAT44(*(float *)(iVar2 + 0xc) * fVar1,*(float *)(iVar2 + 0x10) * fVar1);
+    _GetPositionOnCubic__YAXAATvec3_t__000M0_Z
+              (dVar7,iVar2,&local_50,iVar2 + 0x24,&local_40,param_5,param_3);
+    __restgprlr_29();
+    return;
+  }
+  if (iVar6 < 4) {
+    iVar6 = 0;
+LAB_826bc3f0:
+    puVar3 = (undefined4 *)(iVar6 * 0x24 + iVar2);
+    dVar7 = (double)(float)puVar3[0x22];
+    if (9.999999974752427e-07 < dVar7) {
+      dVar8 = (double)(float)(dVar9 / dVar7);
+    }
+  }
+  else {
+    local_50 = (longlong)(iVar6 + -4);
+    dVar7 = floor((double)((float)local_50 * 0.33333334));
+    local_50 = (longlong)(int)dVar7;
+    iVar6 = ((int)dVar7 + 1) * 3;
+    if (iVar6 + 3 < 300) {
+      if (iVar6 < 1) goto LAB_826bc3f0;
+    }
+    else {
+      iVar6 = 0x128;
+    }
+    puVar3 = (undefined4 *)(iVar6 * 0x24 + iVar2);
+    dVar7 = (double)(float)puVar3[0x22];
+    dVar8 = (double)((float)(dVar9 - (double)(float)puVar3[7]) /
+                    (float)(dVar7 - (double)(float)puVar3[7]));
+  }
+  if (9.999999974752427e-07 < dVar7) {
+    _GetPositionOnSpine__YAXAATvec3_t__000M0_Z
+              (puVar3,puVar3 + 9,(iVar6 + 2) * 0x24 + iVar2,(iVar6 + 3) * 0x24 + iVar2,param_5,
+               param_3);
+    __restgprlr_29();
+    return;
+  }
+  puVar4 = (undefined4 *)param_3;
+  *puVar4 = *puVar3;
+  puVar4[1] = puVar3[1];
+  puVar4[2] = puVar3[2];
+  __restgprlr_29(dVar8);
+  return;
 }
 
 
@@ -270,49 +428,47 @@ void _Sort_cCurve__QAAXAATvec3_t___N_Z(void *param_1,undefined4 *param_2,CURVESO
 }
 
 
-// 826BC738  BuildBSpline  (line unknown)
+// 826BC738  ?BuildBSpline@cCurve@@AAAXXZ  (line unknown)
 
-/* private: void __cdecl cCurve::BuildBSpline(void) */
-
-void __thiscall cCurve::BuildBSpline(cCurve *this)
+void _BuildBSpline_cCurve__AAAXXZ(int param_1)
 
 {
   uint uVar1;
-  int iVar2;
+  longlong lVar2;
   longlong lVar3;
-  longlong lVar4;
-  ulonglong uVar5;
+  ulonglong uVar4;
+  int iVar5;
   undefined4 local_30;
   undefined4 local_2c;
   undefined4 local_28;
   
-  uVar1 = *(uint *)(this + 0x2a40);
+  uVar1 = *(uint *)(param_1 + 0x2a40);
   if ((int)uVar1 < 4) {
-    lVar4 = 4 - (ulonglong)uVar1;
+    lVar3 = 4 - (ulonglong)uVar1;
   }
   else {
-    lVar4 = (ulonglong)uVar1 - 1;
-    lVar3 = (longlong)(int)lVar4;
-    uVar5 = lVar3 / 3 + (lVar3 >> 0x3f);
-    uVar5 = (uVar5 & 0xffffffff) + ((uVar5 & 0xffffffff) >> 0x1f);
-    lVar4 = lVar4 - (uVar5 + (uVar5 & 0x7fffffff) * 2);
-    if (lVar4 == 0) {
+    lVar3 = (ulonglong)uVar1 - 1;
+    lVar2 = (longlong)(int)lVar3;
+    uVar4 = lVar2 / 3 + (lVar2 >> 0x3f);
+    uVar4 = (uVar4 & 0xffffffff) + ((uVar4 & 0xffffffff) >> 0x1f);
+    lVar3 = lVar3 - (uVar4 + (uVar4 & 0x7fffffff) * 2);
+    if (lVar3 == 0) {
       return;
     }
-    lVar4 = 3 - lVar4;
+    lVar3 = 3 - lVar3;
   }
-  if ((int)lVar4 != 0) {
-    iVar2 = *(int *)(this + 0x2a40);
-    local_30 = *(undefined4 *)(this + iVar2 * 0x24 + -0x24);
-    local_2c = *(undefined4 *)(this + iVar2 * 0x24 + -0x20);
-    local_28 = *(undefined4 *)(this + iVar2 * 0x24 + -0x1c);
-    if (0 < (int)lVar4) {
+  if ((int)lVar3 != 0) {
+    iVar5 = *(int *)(param_1 + 0x2a40) * 0x24 + param_1;
+    local_30 = *(undefined4 *)(iVar5 + -0x24);
+    local_2c = *(undefined4 *)(iVar5 + -0x20);
+    local_28 = *(undefined4 *)(iVar5 + -0x1c);
+    if (0 < (int)lVar3) {
       do {
-        if (*(int *)(this + 0x2a40) < 300) {
-          _AddNode_cCurve__QAAXAATvec3_t___Z(this,&local_30);
+        if (*(int *)(param_1 + 0x2a40) < 300) {
+          _AddNode_cCurve__QAAXAATvec3_t___Z(param_1,&local_30);
         }
-        lVar4 = lVar4 + -1;
-      } while (lVar4 != 0);
+        lVar3 = lVar3 + -1;
+      } while (lVar3 != 0);
     }
   }
   return;
@@ -324,16 +480,98 @@ void __thiscall cCurve::BuildBSpline(cCurve *this)
 void _Smooth_cCurve__AAAXXZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savefpr_23();
+  float fVar1;
+  float fVar2;
+  float fVar3;
+  float fVar4;
+  float fVar5;
+  float fVar6;
+  float fVar7;
+  float fVar8;
+  float *pfVar9;
+  float *pfVar10;
+  float *pfVar11;
+  float *pfVar12;
+  float *pfVar13;
+  float *pfVar14;
+  float *pfVar15;
+  float *pfVar16;
+  float *pfVar17;
+  float *pfVar18;
+  float *pfVar19;
+  float *pfVar20;
+  float fVar21;
+  float fVar22;
+  float *pfVar23;
+  int iVar24;
+  float *pfVar25;
+  
+  pfVar23 = (float *)__savefpr_23();
+  fVar7 = 1.0 / pfVar23[6];
+  iVar24 = 1;
+  fVar21 = ((pfVar23[9] - *pfVar23) * fVar7 * 3.0 - pfVar23[0xc]) * 0.5;
+  fVar22 = ((pfVar23[10] - pfVar23[1]) * fVar7 * 3.0 - pfVar23[0xd]) * 0.5;
+  fVar7 = ((pfVar23[0xb] - pfVar23[2]) * fVar7 * 3.0 - pfVar23[0xe]) * 0.5;
+  if (1 < (int)pfVar23[0xa90] + -1) {
+    pfVar25 = pfVar23 + -4;
+    do {
+      pfVar9 = pfVar25 + 0xd;
+      iVar24 = iVar24 + 1;
+      pfVar10 = pfVar25 + 4;
+      fVar1 = pfVar25[10];
+      pfVar11 = pfVar25 + 0x16;
+      fVar6 = 1.0 / fVar1;
+      pfVar12 = pfVar25 + 0xe;
+      pfVar13 = pfVar25 + 0xf;
+      pfVar14 = pfVar25 + 5;
+      pfVar15 = pfVar25 + 6;
+      fVar2 = pfVar25[0x13];
+      pfVar16 = pfVar25 + 0x17;
+      fVar8 = 1.0 / fVar2;
+      pfVar17 = pfVar25 + 0x18;
+      fVar3 = pfVar25[7];
+      fVar4 = pfVar25[8];
+      fVar5 = pfVar25[9];
+      pfVar18 = pfVar25 + 0x19;
+      pfVar19 = pfVar25 + 0x1a;
+      pfVar20 = pfVar25 + 0x1b;
+      pfVar25[7] = fVar21;
+      pfVar25[8] = fVar22;
+      pfVar25 = pfVar25 + 9;
+      *pfVar25 = fVar7;
+      fVar7 = 1.0 / (fVar2 + fVar1);
+      fVar21 = (((*pfVar11 - *pfVar9) * fVar8 * 3.0 - *pfVar18) * 0.5 * fVar1 +
+               ((*pfVar9 - *pfVar10) * fVar6 * 3.0 - fVar3) * 0.5 * fVar2) * fVar7;
+      fVar22 = (((*pfVar16 - *pfVar12) * fVar8 * 3.0 - *pfVar19) * 0.5 * fVar1 +
+               ((*pfVar12 - *pfVar14) * fVar6 * 3.0 - fVar4) * 0.5 * fVar2) * fVar7;
+      fVar7 = (((*pfVar17 - *pfVar13) * fVar8 * 3.0 - *pfVar20) * 0.5 * fVar1 +
+              ((*pfVar13 - *pfVar15) * fVar6 * 3.0 - fVar5) * 0.5 * fVar2) * fVar7;
+    } while (iVar24 < (int)pfVar23[0xa90] + -1);
+  }
+  pfVar9 = pfVar23 + (int)pfVar23[0xa90] * 9;
+  pfVar25 = pfVar23 + ((int)pfVar23[0xa90] + -1) * 9;
+  fVar1 = pfVar25[2];
+  fVar8 = 1.0 / pfVar25[-3];
+  fVar2 = pfVar25[-7];
+  fVar3 = *pfVar25;
+  fVar4 = pfVar25[-9];
+  fVar5 = pfVar25[-4];
+  fVar6 = pfVar25[-6];
+  pfVar9[-5] = ((pfVar25[1] - pfVar25[-8]) * fVar8 * 3.0 - pfVar25[-5]) * 0.5;
+  pfVar9[-4] = ((fVar1 - fVar2) * fVar8 * 3.0 - fVar5) * 0.5;
+  pfVar9[-6] = ((fVar3 - fVar4) * fVar8 * 3.0 - fVar6) * 0.5;
+  pfVar23 = pfVar23 + (int)pfVar23[0xa90] * 9;
+  pfVar23[-0xf] = fVar21;
+  pfVar23[-0xe] = fVar22;
+  pfVar23[-0xd] = fVar7;
+  __restfpr_23();
+  return;
 }
 
 
-// 826BCAA8  Constrain  (line unknown)
+// 826BCAA8  ?Constrain@cCurve@@AAAXXZ  (line unknown)
 
-/* private: void __cdecl cCurve::Constrain(void) */
-
-void __thiscall cCurve::Constrain(cCurve *this)
+void _Constrain_cCurve__AAAXXZ(int param_1)
 
 {
   float fVar1;
@@ -342,55 +580,52 @@ void __thiscall cCurve::Constrain(cCurve *this)
   float fVar4;
   float fVar5;
   float fVar6;
-  cCurve *pcVar7;
+  float *pfVar7;
   int iVar8;
-  cCurve *pcVar9;
+  float *pfVar9;
   
   iVar8 = 1;
-  if (*(int *)(this + 0x2a40) + -1 < 2) {
+  if (*(int *)(param_1 + 0x2a40) + -1 < 2) {
     return;
   }
-  pcVar9 = this + 0x14;
+  pfVar9 = (float *)(param_1 + 0x14);
   do {
     iVar8 = iVar8 + 1;
-    fVar1 = *(float *)(pcVar9 + 0x14) - *(float *)(pcVar9 + -0x10);
-    fVar2 = *(float *)(pcVar9 + 0x38) - *(float *)(pcVar9 + 0x14);
-    fVar3 = *(float *)(pcVar9 + 0x3c) - *(float *)(pcVar9 + 0x18);
-    fVar5 = *(float *)(pcVar9 + 0x10) - *(float *)(pcVar9 + -0x14);
-    fVar6 = *(float *)(pcVar9 + 0x34) - *(float *)(pcVar9 + 0x10);
-    fVar4 = *(float *)(pcVar9 + 0x18) - *(float *)(pcVar9 + -0xc);
-    fVar1 = SQRT(fVar5 * fVar5 + fVar4 * fVar4 + fVar1 * fVar1) / *(float *)(pcVar9 + 4);
-    fVar2 = SQRT(fVar6 * fVar6 + fVar3 * fVar3 + fVar2 * fVar2) / *(float *)(pcVar9 + 0x28);
+    fVar1 = pfVar9[5] - pfVar9[-4];
+    fVar2 = pfVar9[0xe] - pfVar9[5];
+    fVar3 = pfVar9[0xf] - pfVar9[6];
+    fVar5 = pfVar9[4] - pfVar9[-5];
+    fVar6 = pfVar9[0xd] - pfVar9[4];
+    fVar4 = pfVar9[6] - pfVar9[-3];
+    fVar1 = SQRT(fVar5 * fVar5 + fVar4 * fVar4 + fVar1 * fVar1) / pfVar9[1];
+    fVar2 = SQRT(fVar6 * fVar6 + fVar3 * fVar3 + fVar2 * fVar2) / pfVar9[10];
     fVar3 = fVar2 + fVar1;
     fVar1 = (fVar2 * fVar1 * 4.0) / (fVar3 * fVar3);
-    *(float *)(pcVar9 + 0x1c) = *(float *)(pcVar9 + 0x1c) * fVar1;
-    *(float *)(pcVar9 + 0x20) = *(float *)(pcVar9 + 0x20) * fVar1;
-    pcVar7 = pcVar9 + 0x24;
-    pcVar9 = pcVar9 + 0x24;
-    *(float *)pcVar9 = *(float *)pcVar7 * fVar1;
-  } while (iVar8 < *(int *)(this + 0x2a40) + -1);
+    pfVar9[7] = pfVar9[7] * fVar1;
+    pfVar9[8] = pfVar9[8] * fVar1;
+    pfVar7 = pfVar9 + 9;
+    pfVar9 = pfVar9 + 9;
+    *pfVar9 = *pfVar7 * fVar1;
+  } while (iVar8 < *(int *)(param_1 + 0x2a40) + -1);
   return;
 }
 
 
-// 826BCB88  GetPos  (line unknown)
+// 826BCB88  ?GetPos@cCurve@@QAAXMAATvec3_t@@@Z  (line unknown)
 
-/* public: void __cdecl cCurve::GetPos(float,union vec3_t &) */
-
-void __thiscall cCurve::GetPos(cCurve *this,float param_1,vec3_t *param_2)
+void _GetPos_cCurve__QAAXMAATvec3_t___Z(double param_1,undefined8 param_2)
 
 {
   undefined8 in_r0;
   char cVar1;
-  double dVar2;
   
-  dVar2 = (double)param_1;
-  if (((dVar2 < 0.0) || (1.0 < dVar2)) &&
-     (cVar1 = Assert_MyHandler(0xffffffff820d4e44,0x276,0,0xffffffff820d4e6c,0xffffffff8225c6da),
-     cVar1 == '\0')) {
-    trapWord(0x1f,in_r0,0x16);
+  if ((param_1 < 0.0) || (1.0 < param_1)) {
+    cVar1 = Assert_MyHandler(0xffffffff820d4e44,0x276,0,0xffffffff820d4e6c,0xffffffff8225c6da);
+    if (cVar1 == '\0') {
+      trapWord(0x1f,in_r0,0x16);
+    }
   }
-  _GetPosition_cCurve__QAAXMAATvec3_t___Z(dVar2,this);
+  _GetPosition_cCurve__QAAXMAATvec3_t___Z(param_1,param_2);
   return;
 }
 
@@ -400,28 +635,100 @@ void __thiscall cCurve::GetPos(cCurve *this,float param_1,vec3_t *param_2)
 void _GetLength_cCurve__QAAMXZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  float fVar1;
+  float fVar2;
+  float fVar3;
+  undefined8 in_r0;
+  int iVar4;
+  char cVar5;
+  int iVar6;
+  float *pfVar7;
+  longlong lVar8;
+  double dVar9;
+  double dVar10;
+  double dVar11;
+  double dVar12;
+  double dVar13;
+  double dVar14;
+  double dVar15;
+  double dVar16;
+  float local_90;
+  float local_8c;
+  float local_88;
+  float local_80;
+  float local_7c;
+  float local_78;
+  
   __savegprlr_28();
+  iVar4 = __savefpr_24();
+  if ((*(char *)(iVar4 + 0x2a44) != '\x01') &&
+     (cVar5 = Assert_MyHandler(0xffffffff820d4e44,0x27d,0,0xffffffff820d4e34,0xffffffff8225c6da),
+     cVar5 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if (*(int *)(iVar4 + 0x2a48) == 2) {
+    iVar6 = 0;
+    dVar12 = 0.0;
+    if (0 < *(int *)(iVar4 + 0x2a40)) {
+      pfVar7 = (float *)(iVar4 + 0x18);
+      dVar10 = 0.03125;
+      dVar16 = dVar12;
+      do {
+        dVar9 = (double)(float)((double)*pfVar7 + dVar16);
+        dVar11 = (double)(float)((double)(float)(dVar9 - dVar16) * dVar10);
+        _GetPosition_cCurve__QAAXMAATvec3_t___Z
+                  ((double)(float)(dVar16 / (double)*(float *)(iVar4 + 0x2a4c)),iVar4);
+        lVar8 = 0x20;
+        dVar13 = (double)local_88;
+        dVar14 = (double)local_8c;
+        dVar15 = (double)local_90;
+        do {
+          dVar16 = (double)(float)(dVar16 + dVar11);
+          _GetPosition_cCurve__QAAXMAATvec3_t___Z
+                    ((double)(float)(dVar16 / (double)*(float *)(iVar4 + 0x2a4c)),iVar4);
+          local_8c = local_7c;
+          lVar8 = lVar8 + -1;
+          fVar1 = (float)((double)local_7c - dVar14);
+          local_88 = local_78;
+          fVar2 = (float)((double)local_78 - dVar13);
+          local_90 = local_80;
+          fVar3 = (float)((double)local_80 - dVar15);
+          dVar12 = (double)(float)((double)SQRT(fVar3 * fVar3 + fVar2 * fVar2 + fVar1 * fVar1) +
+                                  dVar12);
+          dVar13 = (double)local_78;
+          dVar14 = (double)local_7c;
+          dVar15 = (double)local_80;
+        } while (lVar8 != 0);
+        iVar6 = iVar6 + 1;
+        pfVar7 = pfVar7 + 9;
+        dVar16 = dVar9;
+      } while (iVar6 < *(int *)(iVar4 + 0x2a40));
+    }
+    __restfpr_24(dVar12);
+    __restgprlr_28();
+    return;
+  }
+  __restfpr_24((double)*(float *)(iVar4 + 0x2a4c));
+  __restgprlr_28();
+  return;
 }
 
 
-// 826BCD98  SetDraw  (line unknown)
+// 826BCD98  ?SetDraw@cCurve@@QAAXPBTvec4_t@@@Z  (line unknown)
 
-/* public: void __cdecl cCurve::SetDraw(union vec4_t const *) */
-
-void __thiscall cCurve::SetDraw(cCurve *this,vec4_t *param_1)
+void _SetDraw_cCurve__QAAXPBTvec4_t___Z(int param_1,undefined4 *param_2)
 
 {
-  this[0x2a50] = (cCurve)0x1;
-  if (param_1 != (vec4_t *)0x0) {
-    *(undefined4 *)(this + 0x2a54) = *(undefined4 *)param_1;
-    *(undefined4 *)(this + 0x2a58) = *(undefined4 *)(param_1 + 4);
-    *(undefined4 *)(this + 0x2a5c) = *(undefined4 *)(param_1 + 8);
-    *(undefined4 *)(this + 0x2a60) = *(undefined4 *)(param_1 + 0xc);
-    this[0x2a64] = (cCurve)0x1;
+  *(undefined1 *)(param_1 + 0x2a50) = 1;
+  if (param_2 != (undefined4 *)0x0) {
+    *(undefined4 *)(param_1 + 0x2a54) = *param_2;
+    *(undefined4 *)(param_1 + 0x2a58) = param_2[1];
+    *(undefined4 *)(param_1 + 0x2a5c) = param_2[2];
+    *(undefined4 *)(param_1 + 0x2a60) = param_2[3];
+    *(undefined1 *)(param_1 + 0x2a64) = 1;
     return;
   }
-  this[0x2a64] = (cCurve)0x0;
+  *(undefined1 *)(param_1 + 0x2a64) = 0;
   return;
 }
 
@@ -436,30 +743,122 @@ void __0cCurve__QAA_XZ(undefined8 param_1)
 }
 
 
-// 826BCE08  BuildNonUniform  (line unknown)
+// 826BCE08  ?BuildNonUniform@cCurve@@AAAXXZ  (line unknown)
 
-/* private: void __cdecl cCurve::BuildNonUniform(void) */
-
-void __thiscall cCurve::BuildNonUniform(cCurve *this)
+void _BuildNonUniform_cCurve__AAAXXZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29(this);
+  float fVar1;
+  float fVar2;
+  float fVar3;
+  float fVar4;
+  float fVar5;
+  float fVar6;
+  float fVar7;
+  float *pfVar8;
+  longlong lVar9;
+  float *pfVar10;
+  int iVar11;
+  float *pfVar12;
+  double dVar13;
+  double dVar14;
+  double dVar15;
+  double dVar16;
+  double dVar17;
+  double dVar18;
+  double dVar19;
+  float local_60;
+  float local_5c;
+  float local_58;
+  float local_50;
+  float local_4c;
+  float local_48;
+  
+  __savegprlr_29();
+  pfVar8 = (float *)__savefpr_28();
+  iVar11 = 1;
+  if (1 < (int)pfVar8[0xa90] + -1) {
+    pfVar12 = pfVar8 + 0x14;
+    dVar19 = 0.0;
+    do {
+      local_60 = pfVar12[-2] - pfVar12[-0xb];
+      dVar16 = (double)local_60;
+      local_5c = pfVar12[-1] - pfVar12[-10];
+      dVar17 = (double)local_5c;
+      local_58 = *pfVar12 - pfVar12[-9];
+      dVar18 = (double)local_58;
+      if (((dVar16 != dVar19) && (dVar17 != dVar19)) && (dVar18 != dVar19)) {
+        _Vec3NormalizeFast__YAXAATvec3_t___Z(&local_60);
+        dVar18 = (double)local_58;
+        dVar17 = (double)local_5c;
+        dVar16 = (double)local_60;
+      }
+      local_50 = pfVar12[-0x14] - pfVar12[-0xb];
+      dVar14 = (double)local_50;
+      local_4c = pfVar12[-0x13] - pfVar12[-10];
+      dVar15 = (double)local_4c;
+      local_48 = pfVar12[-0x12] - pfVar12[-9];
+      dVar13 = (double)local_48;
+      if (((dVar14 != dVar19) && (dVar15 != dVar19)) && (dVar13 != dVar19)) {
+        _Vec3NormalizeFast__YAXAATvec3_t___Z(&local_50);
+        dVar13 = (double)local_48;
+        dVar15 = (double)local_4c;
+        dVar14 = (double)local_50;
+      }
+      pfVar12[-8] = (float)(dVar16 - dVar14);
+      pfVar12[-7] = (float)(dVar17 - dVar15);
+      pfVar12[-6] = (float)(dVar18 - dVar13);
+      if ((((double)(float)(dVar16 - dVar14) != dVar19) &&
+          ((double)(float)(dVar17 - dVar15) != dVar19)) &&
+         ((double)(float)(dVar18 - dVar13) != dVar19)) {
+        _Vec3NormalizeFast__YAXAATvec3_t___Z(pfVar12 + -8);
+      }
+      iVar11 = iVar11 + 1;
+      pfVar12 = pfVar12 + 9;
+    } while (iVar11 < (int)pfVar8[0xa90] + -1);
+  }
+  fVar1 = 1.0 / pfVar8[6];
+  pfVar8[3] = ((pfVar8[9] - *pfVar8) * fVar1 * 3.0 - pfVar8[0xc]) * 0.5;
+  pfVar8[4] = ((pfVar8[10] - pfVar8[1]) * fVar1 * 3.0 - pfVar8[0xd]) * 0.5;
+  pfVar8[5] = ((pfVar8[0xb] - pfVar8[2]) * fVar1 * 3.0 - pfVar8[0xe]) * 0.5;
+  pfVar12 = pfVar8 + (int)pfVar8[0xa90] * 9;
+  pfVar10 = pfVar8 + ((int)pfVar8[0xa90] + -1) * 9;
+  fVar1 = *pfVar10;
+  fVar2 = pfVar10[-9];
+  fVar3 = pfVar10[2];
+  fVar4 = pfVar10[-7];
+  fVar5 = pfVar10[-4];
+  fVar6 = pfVar10[-6];
+  fVar7 = 1.0 / pfVar10[-3];
+  pfVar12[-5] = ((pfVar10[1] - pfVar10[-8]) * fVar7 * 3.0 - pfVar10[-5]) * 0.5;
+  pfVar12[-6] = ((fVar1 - fVar2) * fVar7 * 3.0 - fVar6) * 0.5;
+  pfVar12[-4] = ((fVar3 - fVar4) * fVar7 * 3.0 - fVar5) * 0.5;
+  if (pfVar8[0xa92] != 0.0) {
+    lVar9 = 3;
+    do {
+      _Smooth_cCurve__AAAXXZ(pfVar8);
+      if (pfVar8[0xa92] == 2.8026e-45) {
+        _Constrain_cCurve__AAAXXZ();
+      }
+      lVar9 = lVar9 + -1;
+    } while (lVar9 != 0);
+  }
+  __restfpr_28();
+  __restgprlr_29();
+  return;
 }
 
 
-// 826BD0C0  Build  (line unknown)
+// 826BD0C0  ?Build@cCurve@@QAAXXZ  (line unknown)
 
-/* public: void __cdecl cCurve::Build(void) */
-
-void __thiscall cCurve::Build(cCurve *this)
+void _Build_cCurve__QAAXXZ(int param_1)
 
 {
-  if (*(int *)(this + 0x2a48) == 3) {
-    BuildBSpline(this);
+  if (*(int *)(param_1 + 0x2a48) == 3) {
+    _BuildBSpline_cCurve__AAAXXZ();
     return;
   }
-  BuildNonUniform(this);
+  _BuildNonUniform_cCurve__AAAXXZ();
   return;
 }
 

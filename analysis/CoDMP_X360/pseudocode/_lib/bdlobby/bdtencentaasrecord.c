@@ -54,11 +54,30 @@ bdTencentAASRecord::_scalar_deleting_destructor_(bdTencentAASRecord *this,uint p
 
 // 82C35040  ?deserialize@bdTencentAASRecord@@UAA_NV?$bdReference@VbdByteBuffer@@@@@Z  (line unknown)
 
-void _deserialize_bdTencentAASRecord__UAA_NV__bdReference_VbdByteBuffer_____Z(void)
+/* WARNING: Removing unreachable block (ram,0x82c35090) */
+/* WARNING: Removing unreachable block (ram,0x82c350b4) */
+/* WARNING: Removing unreachable block (ram,0x82c350cc) */
+/* WARNING: Removing unreachable block (ram,0x82c350d0) */
+/* WARNING: Removing unreachable block (ram,0x82c350d8) */
+/* WARNING: Removing unreachable block (ram,0x82c350e0) */
+/* WARNING: Removing unreachable block (ram,0x82c350e8) */
+/* WARNING: Removing unreachable block (ram,0x82c35100) */
+/* WARNING: Removing unreachable block (ram,0x82c35104) */
+/* WARNING: Removing unreachable block (ram,0x82c3510c) */
+/* WARNING: Removing unreachable block (ram,0x82c35124) */
+/* WARNING: Removing unreachable block (ram,0x82c35128) */
+
+void _deserialize_bdTencentAASRecord__UAA_NV__bdReference_VbdByteBuffer_____Z
+               (undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
+  undefined1 local_30 [48];
+  
   __savegprlr_28();
+  _readUByte8_bdByteBuffer__QAA_NAAE_Z(*(undefined4 *)param_2,local_30);
+  __1__bdReference_VbdByteBuffer____QAA_XZ(param_2);
+  __restgprlr_28(0);
+  return;
 }
 
 

@@ -2483,8 +2483,8 @@ void _PlayerCmd_isWeaponOverheating__YAXUscr_entref_t___Z(undefined8 param_1)
                       (*(undefined2 *)(*(int *)(iVar3 + -0x7c155ad8) + 0x2cc));
     if ((iVar5 < 1) || (4 < iVar5)) {
       if (iVar5 == 0) {
-        if ((*(uint *)(iVar3 + -0x7c155b5c) == 0) || ((*(uint *)(iVar3 + -0x7c155b5c) & 0xff) == 0))
-        {
+        if ((*(uint *)(&DAT_83eaa4a4 + iVar3) == 0) ||
+           ((*(uint *)(&DAT_83eaa4a4 + iVar3) & 0xff) == 0)) {
           bVar1 = true;
         }
         else {
@@ -2623,8 +2623,8 @@ void _PlayerCmd_setWeaponOverheating__YAXUscr_entref_t___Z(undefined8 param_1)
                       (*(undefined2 *)(*(int *)(iVar6 + -0x7c155ad8) + 0x2cc));
     if ((iVar5 < 1) || (4 < iVar5)) {
       if (iVar5 == 0) {
-        if ((*(uint *)(iVar6 + -0x7c155b5c) == 0) || ((*(uint *)(iVar6 + -0x7c155b5c) & 0xff) == 0))
-        {
+        if ((*(uint *)(&DAT_83eaa4a4 + iVar6) == 0) ||
+           ((*(uint *)(&DAT_83eaa4a4 + iVar6) & 0xff) == 0)) {
           bVar1 = true;
         }
         else {
@@ -9548,18 +9548,63 @@ void _iclientprintlnbold__YAXUscr_entref_t___Z(undefined8 param_1)
 
 
 // 8267B5B8  ?PlayerCmd_spawn@@YAXUscr_entref_t@@@Z  (line unknown)
+// global com_sv_running 84323a08 HighGlobal dvar_t * (4)
 
 /* WARNING: Removing unreachable block (ram,0x8267b5d8) */
 
 void _PlayerCmd_spawn__YAXUscr_entref_t___Z(undefined8 param_1)
 
 {
-  undefined8 uStack00000010;
+  undefined8 in_r0;
+  char cVar4;
+  undefined8 uVar1;
+  uint uVar2;
+  int iVar3;
+  ushort uStack00000010;
+  short sStack00000012;
+  undefined1 auStack_30 [16];
+  undefined1 auStack_20 [16];
+  gentity_t **local_10;
+  undefined4 local_c;
   
-  uStack00000010 = param_1;
+  _uStack00000010 = param_1;
   PIXBeginNamedEvent_Copy_NoVarArgs(0xffffffffffffffff,0xffffffff8206ab6c);
-                    /* WARNING: Subroutine does not return */
+  local_c = 0;
   _PROFC_BeginEntry__YAXXZ();
+  if (sStack00000012 == 0) {
+    if ((0x3ff < uStack00000010) &&
+       (cVar4 = Assert_MyHandler(0xffffffff82069868,0x14bd,0,0xffffffff8206989c,0xffffffff8200143a),
+       cVar4 == '\0')) {
+      trapWord(0x1f,in_r0,0x16);
+    }
+    local_10 = &g_entities + (uint)uStack00000010 * 199;
+    if ((&DAT_83eaa514)[(uint)uStack00000010 * 199] == 0) {
+      uVar1 = _va__YAPADPBDZZ(0xffffffff8206984c,uStack00000010);
+      _Scr_ObjectError__YAXW4scriptInstance_t__PBD_Z(0,uVar1);
+    }
+  }
+  else {
+    _Scr_ObjectError__YAXW4scriptInstance_t__PBD_Z(0,0xffffffff82021a10);
+    local_10 = (gentity_t **)0x0;
+  }
+  _Scr_GetVector__YAXW4scriptInstance_t__IAATvec3_t___Z(0,0,auStack_30);
+  _Scr_GetVector__YAXW4scriptInstance_t__IAATvec3_t___Z(0,1,auStack_20);
+  uVar2 = _Scr_GetNumParam__YAIW4scriptInstance_t___Z(0);
+  if ((2 < uVar2) && (iVar3 = _Scr_GetType__YAHW4scriptInstance_t__I_Z(0,2), iVar3 != 0)) {
+    uVar1 = _Scr_GetString__YAPBDW4scriptInstance_t__I_Z(0,2);
+    _SpawnSystem_ArchiveManualSpawn__YAXPAUgentity_t__AATvec3_t__1PBD_Z
+              (local_10,auStack_30,auStack_20,uVar1);
+  }
+  _ClientSpawn__YAXPAUgentity_t__ABTvec3_t__1_Z(local_10,auStack_30,auStack_20);
+  cVar4 = _Com_SessionMode_IsOnlineGame__YA_NXZ();
+  if ((((cVar4 != '\0') && (cVar4 = _Dvar_GetBool__YA_NPBUdvar_t___Z(com_sv_running), cVar4 != '\0')
+       ) && (*(int *)(local_10[0x55] + 0x5410) == 0)) &&
+     (cVar4 = _Com_SessionMode_IsZombiesGame__YA_NXZ(), cVar4 == '\0')) {
+    _MatchRecordSpawn__YAXPAUgclient_t___Z(local_10[0x55]);
+  }
+  _PROFC_EndEntry__YAXXZ();
+  PIXEndNamedEvent();
+  return;
 }
 
 

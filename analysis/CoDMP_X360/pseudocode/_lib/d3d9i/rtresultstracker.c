@@ -168,36 +168,63 @@ _ProcessUpdateIssue_CRTResultsTracker_D3D__AAAJPAURTBasicTextureInfo_2__Z(int pa
 }
 
 
-// 82B518F0  Initialize  (line unknown)
+// 82B518F0  ?Initialize@?$RecycleQueue@URTPerfCounterMipResultsBuffer@D3D@@$1?RTMemFreePhysicalReadWrite@2@YAXPAX@Z@D3D@@QAAJXZ  (line unknown)
+// global DAT_82eb2978 82eb2978 HighGlobal undefined * (4)
 
-/* public: long __cdecl D3D::RecycleQueue<struct D3D::RTPerfCounterMipResultsBuffer,&void __cdecl
-   D3D::RTMemFreePhysicalReadWrite(void *)>::Initialize(void) */
-
-long __thiscall
-D3D::
-RecycleQueue<D3D::RTPerfCounterMipResultsBuffer,&void___cdecl_D3D::RTMemFreePhysicalReadWrite(void*)>
-::Initialize(RecycleQueue<D3D::RTPerfCounterMipResultsBuffer,&void___cdecl_D3D::RTMemFreePhysicalReadWrite(void*)>
-             *this)
+void _Initialize___RecycleQueue_URTPerfCounterMipResultsBuffer_D3D___1_RTMemFreePhysicalReadWrite_2_YAXPAX_Z_D3D__QAAJXZ
+               (void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29(this);
+  undefined4 *puVar2;
+  longlong lVar1;
+  undefined4 local_60;
+  undefined1 auStack_5c [24];
+  undefined4 local_44;
+  code *local_38;
+  code *local_34;
+  
+  puVar2 = (undefined4 *)__savegprlr_29();
+  local_60 = 0;
+  memset(auStack_5c,0,0x30);
+  local_38 = _RT_XMCORE_MemAlloc_D3D__YAPAXPAXK_Z;
+  local_34 = _RT_XMCORE_MemFree_D3D__YAXPAX0_Z;
+  local_44 = 0x34;
+  lVar1 = (*DAT_82eb2978)(&local_60,puVar2);
+  if (lVar1 < 0) {
+    *puVar2 = 0;
+  }
+  __restgprlr_29(lVar1);
+  return;
 }
 
 
-// 82B51978  Initialize  (line unknown)
+// 82B51978  ?Initialize@?$RecycleQueue@URTPerfCounterMipResultsDescription@D3D@@$1?RTDebugMemFree@2@YAXPAX@Z@D3D@@QAAJXZ  (line unknown)
+// global DAT_82eb2978 82eb2978 HighGlobal undefined * (4)
 
-/* public: long __cdecl D3D::RecycleQueue<struct D3D::RTPerfCounterMipResultsDescription,&void
-   __cdecl D3D::RTDebugMemFree(void *)>::Initialize(void) */
-
-long __thiscall
-D3D::RecycleQueue<D3D::RTPerfCounterMipResultsDescription,&void___cdecl_D3D::RTDebugMemFree(void*)>
-::Initialize(RecycleQueue<D3D::RTPerfCounterMipResultsDescription,&void___cdecl_D3D::RTDebugMemFree(void*)>
-             *this)
+void _Initialize___RecycleQueue_URTPerfCounterMipResultsDescription_D3D___1_RTDebugMemFree_2_YAXPAX_Z_D3D__QAAJXZ
+               (void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29(this);
+  undefined4 *puVar2;
+  longlong lVar1;
+  undefined4 local_60;
+  undefined1 auStack_5c [24];
+  undefined4 local_44;
+  code *local_38;
+  code *local_34;
+  
+  puVar2 = (undefined4 *)__savegprlr_29();
+  local_60 = 0;
+  memset(auStack_5c,0,0x30);
+  local_38 = _RT_XMCORE_MemAlloc_D3D__YAPAXPAXK_Z;
+  local_34 = _RT_XMCORE_MemFree_D3D__YAXPAX0_Z;
+  local_44 = 0x34;
+  lVar1 = (*DAT_82eb2978)(&local_60,puVar2);
+  if (lVar1 < 0) {
+    *puVar2 = 0;
+  }
+  __restgprlr_29(lVar1);
+  return;
 }
 
 
@@ -234,31 +261,151 @@ _Get___RecycleQueue_URTPerfCounterMipResultsDescription_D3D___1_RTDebugMemFree_2
 
 
 // 82B51AD0  ?Convert16_16_16_16F_to_8_8_8_8_inplace@@YAXPAGK@Z  (line unknown)
+// global _PackScale 821e4ff0 HighGlobal undefined1[16] (16)
 
-/* WARNING: Control flow encountered bad instruction data */
-/* WARNING: Removing unreachable block (ram,0x82b51c00) */
-/* WARNING: Removing unreachable block (ram,0x82b51bc0) */
-/* WARNING: Removing unreachable block (ram,0x82b51bec) */
-/* WARNING: Removing unreachable block (ram,0x82b51bd4) */
-/* WARNING: Removing unreachable block (ram,0x82b51bdc) */
-/* WARNING: Removing unreachable block (ram,0x82b51c20) */
-/* WARNING: Removing unreachable block (ram,0x82b51c18) */
-/* WARNING: Removing unreachable block (ram,0x82b51c84) */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void _Convert16_16_16_16F_to_8_8_8_8_inplace__YAXPAGK_Z(undefined8 param_1,int param_2)
+void _Convert16_16_16_16F_to_8_8_8_8_inplace__YAXPAGK_Z(ulonglong param_1,ulonglong param_2)
 
 {
-  undefined1 in_vs32 [16];
-  undefined1 in_vs40 [16];
-  undefined1 in_vs43 [16];
+  float fVar1;
+  float fVar2;
+  undefined1 auVar3 [16];
+  undefined1 auVar4 [16];
+  undefined1 auVar5 [32];
+  undefined1 auVar6 [32];
+  float fVar7;
+  float fVar8;
+  float fVar9;
+  float fVar10;
+  float fVar11;
+  ulonglong uVar12;
+  ulonglong uVar13;
+  undefined1 auVar14 [16];
+  undefined1 auVar15 [16];
+  undefined1 local_40 [8];
+  undefined8 uStack_38;
+  undefined1 local_30 [8];
+  float fStack_28;
+  float fStack_24;
   
-  if (param_2 == 0) {
-    return;
+  fVar1 = 1e+38;
+  fVar2 = 0.0;
+  _local_30 = ZEXT816(0);
+  local_40._4_4_ = 0x7e967699;
+  uStack_38 = 0x7e9676997e967699;
+  local_40._0_4_ = 0x7e967699;
+  uVar12 = param_1;
+  uVar13 = param_2;
+  fVar8 = fVar2;
+  fVar7 = fVar2;
+  fVar9 = fVar1;
+  fVar10 = fVar1;
+  fVar11 = fVar1;
+  if ((param_2 & 0xffffffff) != 0) {
+    do {
+      auVar14._0_8_ = 0;
+      auVar14._8_8_ = uVar12 & 0xf;
+      auVar14 = *(undefined1 (*) [16])((uint)uVar12 & 0xfffffff0) << auVar14 * (undefined1  [16])0x8
+      ;
+      auVar15._0_8_ = 0;
+      auVar15._8_8_ = uVar12 + 8 & 0xf;
+      auVar5._0_16_ = auVar14;
+      auVar5._16_16_ = auVar14;
+      auVar14 = vectorUnpackD3D(auVar5._8_16_ |
+                                *(undefined1 (*) [16])((uint)(uVar12 + 8) & 0xfffffff0) >>
+                                ((undefined1  [16])0x10 - auVar15) * (undefined1  [16])0x8,0x14);
+      _local_30 = vectorMaximumFloatingPoint(auVar14,_local_30);
+      _local_40 = vectorMinimumFloatingPoint(auVar14,_local_40);
+      uVar13 = uVar13 - 1;
+      uVar12 = uVar12 + 8;
+    } while (uVar13 != 0);
+    fVar1 = (float)local_40._0_4_;
+    fVar7 = (float)local_30._4_4_;
+    fVar8 = (float)local_30._0_4_;
+    fVar9 = (float)local_40._4_4_;
+    fVar10 = uStack_38._0_4_;
+    fVar11 = uStack_38._4_4_;
+    if ((float)local_40._0_4_ < (float)local_40._4_4_) goto LAB_82b51bb8;
   }
-  altv300_21(in_vs32,in_vs43);
-  altv300_23(in_vs40,in_vs43);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  uStack_38._4_4_ = fVar11;
+  uStack_38._0_4_ = fVar10;
+  local_40._0_4_ = fVar1;
+  fVar1 = fVar9;
+  local_40._4_4_ = fVar9;
+LAB_82b51bb8:
+  fVar9 = uStack_38._4_4_;
+  if (uStack_38._0_4_ < uStack_38._4_4_) {
+    fVar9 = uStack_38._0_4_;
+  }
+  if (fVar9 <= fVar1) {
+    if (uStack_38._0_4_ < uStack_38._4_4_) {
+      uStack_38._4_4_ = uStack_38._0_4_;
+    }
+  }
+  else {
+    uStack_38._4_4_ = (float)local_40._0_4_;
+    if ((float)local_40._4_4_ <= (float)local_40._0_4_) {
+      uStack_38._4_4_ = (float)local_40._4_4_;
+    }
+  }
+  fVar1 = fVar7;
+  if (fVar7 < fVar8) {
+    fVar1 = fVar8;
+  }
+  if ((fStack_28 < fVar1) && (fStack_28 = fVar7, fVar7 < fVar8)) {
+    fStack_28 = fVar8;
+  }
+  if (0.0 < uStack_38._4_4_) {
+    uStack_38._4_4_ = fVar2;
+  }
+  if (fStack_28 < 1.0) {
+    fStack_28 = 1.0;
+  }
+  uStack_38._0_4_ = uStack_38._4_4_;
+  local_40._4_4_ = uStack_38._4_4_;
+  local_40._0_4_ = uStack_38._4_4_;
+  fStack_28 = 1.0 / (fStack_28 - uStack_38._4_4_);
+  fStack_24 = fStack_28;
+  local_30._4_4_ = fStack_28;
+  local_30._0_4_ = fStack_28;
+  if ((param_2 & 0xffffffff) != 0) {
+    auVar14 = ZEXT416(3);
+    auVar14 = vectorConvertFromSignedFixedPointWord
+                        (auVar14 | auVar14 << 0x20 | auVar14 << 0x40 | auVar14 << 0x60,0);
+    uVar12 = param_1;
+    do {
+      auVar3._0_8_ = 0;
+      auVar3._8_8_ = uVar12 & 0xf;
+      auVar15 = *(undefined1 (*) [16])((uint)uVar12 & 0xfffffff0) << auVar3 * (undefined1  [16])0x8;
+      uVar13 = uVar12 + 8;
+      auVar4._0_8_ = 0;
+      auVar4._8_8_ = uVar13 & 0xf;
+      auVar6._0_16_ = auVar15;
+      auVar6._16_16_ = auVar15;
+      uVar12 = uVar12 + 8;
+      auVar15 = vectorUnpackD3D(auVar6._8_16_ |
+                                *(undefined1 (*) [16])((uint)uVar13 & 0xfffffff0) >>
+                                ((undefined1  [16])0x10 - auVar4) * (undefined1  [16])0x8,0x14);
+      auVar15 = vectorSubtractFloatingPoint(auVar15,_local_40);
+      auVar15 = vectorMultiplyFloatingPoint(auVar15,_local_30);
+      auVar15 = vectorNegativeMultiplySubtractFloatingPoint
+                          ((auVar15 >> ZEXT116(0x40)) << 0x60 |
+                           (auVar15 >> ZEXT116(0x60) & (undefined1  [16])0xffffffff) << 0x40 |
+                           (auVar15 >> ZEXT116(0)) << 0x20 |
+                           auVar15 >> ZEXT116(0x20) & (undefined1  [16])0xffffffff,_PackScale,
+                           auVar14);
+      auVar15 = vectorPackD3D(auVar15,auVar15,1,3);
+      auVar15 = auVar15 >> ZEXT116(0x60);
+      *(int *)((uint)param_1 & 0xfffffffc) =
+           SUB164((auVar15 & (undefined1  [16])0xffffffff | auVar15 << 0x20 |
+                   (auVar15 & (undefined1  [16])0xffffffff) << 0x40 | auVar15 << 0x60) >>
+                  (0xc - (uint)((byte)param_1 & 0xc)) * 8,0);
+      param_1 = param_1 + 4;
+      param_2 = param_2 - 1;
+    } while (param_2 != 0);
+  }
+  return;
 }
 
 
@@ -292,46 +439,90 @@ LAB_82b51d70:
 }
 
 
-// 82B51DB8  FindOrAdd  (line unknown)
+// 82B51DB8  ?FindOrAdd@CRTUniqueNameDimensionsInfo@D3D@@QAAPAURTTextureUsageResults@2@_KK@Z  (line unknown)
 
-/* public: struct D3D::RTTextureUsageResults * __cdecl
-   D3D::CRTUniqueNameDimensionsInfo::FindOrAdd(unsigned __int64,unsigned long) */
-
-RTTextureUsageResults * __thiscall
-D3D::CRTUniqueNameDimensionsInfo::FindOrAdd
-          (CRTUniqueNameDimensionsInfo *this,__uint64 param_1,ulong param_2)
+void _FindOrAdd_CRTUniqueNameDimensionsInfo_D3D__QAAPAURTTextureUsageResults_2__KK_Z
+               (undefined8 param_1,longlong param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28(this,param_1,param_2);
+  undefined4 *puVar1;
+  int *piVar2;
+  
+  puVar1 = (undefined4 *)__savegprlr_28();
+  piVar2 = (int *)puVar1[1];
+  if (piVar2 != (int *)0x0) {
+    do {
+      if (((param_3 & 0xffffffff) < ((ulonglong)(uint)piVar2[0x10] & 0x1f)) &&
+         (*(longlong *)((int)((param_3 + 10 & 0xffffffff) << 3) + (int)piVar2) == param_2)) break;
+      piVar2 = (int *)*piVar2;
+    } while (piVar2 != (int *)0x0);
+    if (piVar2 != (int *)0x0) goto LAB_82b51e68;
+  }
+  piVar2 = (int *)_Allocate_RTTextureUsageResults_D3D__SAPAU12_K_Z(*puVar1);
+  if (piVar2 != (int *)0x0) {
+    *piVar2 = puVar1[1];
+    puVar1[1] = piVar2;
+    *(longlong *)((int)((param_3 + 10 & 0xffffffff) << 3) + (int)piVar2) = param_2;
+    piVar2[2] = piVar2[2] | 0x80000000;
+    piVar2[0x10] = piVar2[0x10] & 0xfffffe1fU |
+                   ((1 << ((uint)param_3 & 0x3f)) << 5 | piVar2[0x10]) & 0x1e0U;
+  }
+LAB_82b51e68:
+  __restgprlr_28(piVar2);
+  return;
 }
 
 
 // 82B51E78  ?FindOrAdd2@CRTUniqueNameDimensionsInfo@D3D@@QAAPAURTTextureUsageResults@2@PA_KK@Z  (line unknown)
 
-void _FindOrAdd2_CRTUniqueNameDimensionsInfo_D3D__QAAPAURTTextureUsageResults_2_PA_KK_Z(void)
+void _FindOrAdd2_CRTUniqueNameDimensionsInfo_D3D__QAAPAURTTextureUsageResults_2_PA_KK_Z
+               (undefined8 param_1,longlong *param_2,longlong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  undefined4 *puVar1;
+  int *piVar2;
+  
+  puVar1 = (undefined4 *)__savegprlr_28();
+  piVar2 = (int *)puVar1[1];
+  if (piVar2 != (int *)0x0) {
+    do {
+      if (((param_3 + 1U & 0xffffffff) < ((ulonglong)(uint)piVar2[0x10] & 0x1f)) &&
+         ((*(longlong *)((int)((param_3 + 10U & 0xffffffff) << 3) + (int)piVar2) == *param_2 ||
+          (*(longlong *)((int)((param_3 + 0xbU & 0xffffffff) << 3) + (int)piVar2) == param_2[1]))))
+      break;
+      piVar2 = (int *)*piVar2;
+    } while (piVar2 != (int *)0x0);
+    if (piVar2 != (int *)0x0) goto LAB_82b51f5c;
+  }
+  piVar2 = (int *)_Allocate_RTTextureUsageResults_D3D__SAPAU12_K_Z(*puVar1);
+  if (piVar2 != (int *)0x0) {
+    *piVar2 = puVar1[1];
+    puVar1[1] = piVar2;
+    *(longlong *)((int)((param_3 + 10U & 0xffffffff) << 3) + (int)piVar2) = *param_2;
+    *(longlong *)((int)((param_3 + 0xbU & 0xffffffff) << 3) + (int)piVar2) = param_2[1];
+    piVar2[2] = piVar2[2] | 0x80000000;
+    piVar2[0x10] = piVar2[0x10] & 0xfffffe1fU |
+                   ((3 << ((uint)param_3 & 0x3f)) << 5 | piVar2[0x10]) & 0x1e0U;
+  }
+LAB_82b51f5c:
+  __restgprlr_28(piVar2);
+  return;
 }
 
 
-// 82B51F70  Destroy  (line unknown)
-// global g_AllocDebugHeap unique:1000007c HighGlobal int (4)
+// 82B51F70  ?Destroy@CRTUniqueNameDimensionsInfo@D3D@@QAAXXZ  (line unknown)
+// global g_AllocDebugHeap unique:10000084 HighGlobal int (4)
 
-/* public: void __cdecl D3D::CRTUniqueNameDimensionsInfo::Destroy(void) */
-
-void __thiscall D3D::CRTUniqueNameDimensionsInfo::Destroy(CRTUniqueNameDimensionsInfo *this)
+void _Destroy_CRTUniqueNameDimensionsInfo_D3D__QAAXXZ(int param_1)
 
 {
   undefined4 *puVar1;
   undefined4 *puVar2;
   
-  puVar2 = *(undefined4 **)(this + 4);
+  puVar2 = *(undefined4 **)(param_1 + 4);
   while (puVar2 != (undefined4 *)0x0) {
     puVar1 = (undefined4 *)*puVar2;
-    if (g_AllocDebugHeap == 0) {
+    if (D3D::g_AllocDebugHeap == 0) {
       XMemFree(puVar2,0x24800000);
       puVar2 = puVar1;
     }
@@ -344,14 +535,10 @@ void __thiscall D3D::CRTUniqueNameDimensionsInfo::Destroy(CRTUniqueNameDimension
 }
 
 
-// 82B51FE8  GenerateHashOfThumbnail  (line unknown)
+// 82B51FE8  ?GenerateHashOfThumbnail@CRTResultsTracker@D3D@@AAA_KPAURTPendingThumbnailInfo@2@@Z  (line unknown)
 
-/* private: unsigned __int64 __cdecl D3D::CRTResultsTracker::GenerateHashOfThumbnail(struct
-   D3D::RTPendingThumbnailInfo *) */
-
-__uint64 __thiscall
-D3D::CRTResultsTracker::GenerateHashOfThumbnail
-          (CRTResultsTracker *this,RTPendingThumbnailInfo *param_1)
+longlong _GenerateHashOfThumbnail_CRTResultsTracker_D3D__AAA_KPAURTPendingThumbnailInfo_2__Z
+                   (undefined8 param_1,uint *param_2)
 
 {
   uint *puVar1;
@@ -359,13 +546,12 @@ D3D::CRTResultsTracker::GenerateHashOfThumbnail
   ulonglong uVar3;
   
   uVar3 = ((longlong)
-           (int)((uint)*(byte *)((int)&g_FormatTable + (*(uint *)param_1 & 0x3f) * 2 + 1) *
-                ((*(uint *)param_1 >> 6 & 0xffffff) + 1)) *
-           (longlong)(int)((*(uint *)(param_1 + 4) & 0x1fff) + 1) & 0xffffffffU) >> 5;
-  uVar2 = ((longlong)(int)(*(uint *)(param_1 + 4) >> 0x17 & 0x1f) * 0x1234f98a & 0xffffffffU) +
-          0x14164f51;
+           (int)((uint)*(byte *)((int)&D3D::g_FormatTable + (*param_2 & 0x3f) * 2 + 1) *
+                ((*param_2 >> 6 & 0xffffff) + 1)) * (longlong)(int)((param_2[1] & 0x1fff) + 1) &
+          0xffffffffU) >> 5;
+  uVar2 = ((longlong)(int)(param_2[1] >> 0x17 & 0x1f) * 0x1234f98a & 0xffffffffU) + 0x14164f51;
   if (uVar3 != 0) {
-    puVar1 = (uint *)(*(int *)(param_1 + 8) + -4);
+    puVar1 = (uint *)(param_2[2] - 4);
     do {
       puVar1 = puVar1 + 1;
       uVar2 = ((ulonglong)*puVar1 * 0xe343425b ^ uVar2 >> 0x25) + uVar2;
@@ -377,54 +563,311 @@ D3D::CRTResultsTracker::GenerateHashOfThumbnail
 
 
 // 82B520B0  ?ProcessThumbnailForChannelCheck@CRTResultsTracker@D3D@@AAAJPAURTPendingThumbnailInfo@2@@Z  (line unknown)
+// global g_AllocDebugHeap 84efdecc HighGlobal int (4)
 
 void _ProcessThumbnailForChannelCheck_CRTResultsTracker_D3D__AAAJPAURTPendingThumbnailInfo_2__Z
-               (void)
+               (undefined8 param_1,uint *param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  uint uVar1;
+  int iVar2;
+  uint uVar3;
+  uint *puVar4;
+  uint uVar5;
+  
+  iVar2 = __savegprlr_29();
+  uVar1 = param_2[3];
+  if ((*(int *)(iVar2 + 0x182c) == 0) && (*(int *)(uVar1 + 0x24) != 0)) {
+    if (*(int *)(iVar2 + 0x183c) == 0) {
+      uVar5 = 0xaaaaa;
+    }
+    else {
+      uVar5 = 0xfffff;
+    }
+    uVar3 = 0;
+    if (((ulonglong)(*param_2 >> 6) & 0xffffff) != 0xffffffffffffffff) {
+      puVar4 = (uint *)(param_2[2] - 4);
+      do {
+        puVar4 = puVar4 + 1;
+        uVar3 = uVar3 + 1;
+        uVar5 = *puVar4 & uVar5;
+      } while (uVar3 < (*param_2 >> 6 & 0xffffff) + 1);
+    }
+    uVar5 = uVar5 << 8;
+    uVar3 = *(uint *)(uVar1 + 0x2c) >> 8 & 3;
+    if (uVar3 == 0) {
+      uVar5 = uVar5 & 0x300000;
+    }
+    else if (uVar3 == 1) {
+      uVar5 = uVar5 & 0xf00300;
+    }
+    else if (uVar3 < 3) {
+      uVar5 = uVar5 & 0xf3f0cf00;
+    }
+    uVar3 = *(uint *)(*(int *)(uVar1 + 0x24) + 0x48);
+    uVar5 = (*(uint *)(uVar1 + 0x2c) & 0xff | uVar5 | 0xf0000000) & uVar3;
+    if (uVar5 != uVar3) {
+      *(uint *)(*(int *)(uVar1 + 0x24) + 0x48) = uVar5;
+      *(uint *)(*(int *)(uVar1 + 0x24) + 0x40) = *(uint *)(*(int *)(uVar1 + 0x24) + 0x40) | 0x80000;
+      *(uint *)(*(int *)(uVar1 + 0x24) + 8) = *(uint *)(*(int *)(uVar1 + 0x24) + 8) | 0x80000000;
+    }
+  }
+  uVar5 = param_2[2];
+  if (uVar5 != 0) {
+    if (D3D::g_AllocDebugHeap == 0) {
+      XMemFree(uVar5,0xffffffffa1800000);
+    }
+    else {
+      MmFreePhysicalMemory(3,uVar5);
+    }
+  }
+  param_2[2] = 0;
+  _Release_RTBasicTextureInfo_D3D__QAAJXZ(uVar1);
+  __restgprlr_29(0);
+  return;
 }
 
 
 // 82B52218  ?SaveThumbnailToDisk@CRTResultsTracker@D3D@@AAAJPAURTPendingThumbnailInfo@2@@Z  (line unknown)
+// global _DAT_00000059 00000059 HighGlobal int (4)
+// global DAT_82eb2908 register:0000005c HighGlobal int (4)
 
-void _SaveThumbnailToDisk_CRTResultsTracker_D3D__AAAJPAURTPendingThumbnailInfo_2__Z(void)
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void _SaveThumbnailToDisk_CRTResultsTracker_D3D__AAAJPAURTPendingThumbnailInfo_2__Z
+               (undefined8 param_1,uint *param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_25();
+  uint uVar1;
+  int iVar2;
+  int iVar3;
+  ulonglong uVar4;
+  int iVar5;
+  int iVar6;
+  int iVar7;
+  undefined4 local_60 [2];
+  uint *local_58;
+  undefined4 local_50;
+  undefined4 local_4c;
+  uint local_48;
+  
+  iVar3 = __savegprlr_25();
+  uVar1 = param_2[1];
+  iVar7 = (*param_2 >> 6 & 0xffffff) + 1;
+  iVar6 = (uVar1 >> 0xd & 0x3ff) + 1;
+  iVar2 = *(int *)(param_2[3] + 0x24);
+  iVar5 = (uVar1 & 0x1fff) + 1;
+  uVar4 = (longlong)(int)(((uVar1 >> 0x1c) + 1) * iVar6 * iVar5) * (longlong)iVar7;
+  _DCBF_D3D__YAXPBKK_Z(param_2[2],(uVar4 & 0xffffffff) >> 2);
+  if ((*param_2 & 0x3f) == 0x20) {
+    uVar4 = ((longlong)(iVar6 * iVar5) * (longlong)iVar7 & 0x3fffffffU) << 2;
+    _Convert16_16_16_16F_to_8_8_8_8_inplace__YAXPAGK_Z(param_2[2]);
+    param_2[1] = param_2[1] & 0xfffffff | 0x30000000;
+    *param_2 = *param_2 & 0xffffffc0 | 6;
+  }
+  local_60[0] = 0x70;
+  local_58 = param_2;
+  if (_DAT_00000059 != 0) {
+    (**(code **)(_DAT_00000059 + 0x18))(0x84,local_60);
+  }
+  local_48 = param_2[2];
+  local_50 = 0x71;
+  local_4c = (undefined4)((uVar4 & 0xffffffff) >> 2);
+  if (_DAT_00000059 != 0) {
+    (**(code **)(_DAT_00000059 + 0x18))(0x84,&local_50);
+  }
+  *(uint *)(iVar2 + 0x44) = *(int *)(iVar3 + 0x1820) << 4 | *(uint *)(iVar2 + 0x44) & 0xf;
+  *(int *)(iVar3 + 0x1820) = *(int *)(iVar3 + 0x1820) + 1;
+  *(uint *)(iVar2 + 8) = *(uint *)(iVar2 + 8) | 0x80000000;
+  DAT_82eb2908 = DAT_82eb2908 + 1;
+  __restgprlr_25(0);
+  return;
 }
 
 
 // 82B52398  ?ProcessThumbnailForPix@CRTResultsTracker@D3D@@AAAJPAURTPendingThumbnailInfo@2@@Z  (line unknown)
+// global g_AllocDebugHeap 84efdecc HighGlobal int (4)
 
-void _ProcessThumbnailForPix_CRTResultsTracker_D3D__AAAJPAURTPendingThumbnailInfo_2__Z(void)
+void _ProcessThumbnailForPix_CRTResultsTracker_D3D__AAAJPAURTPendingThumbnailInfo_2__Z
+               (undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  int iVar1;
+  int iVar2;
+  int iVar3;
+  uint uVar4;
+  uint uVar5;
+  int iVar6;
+  undefined8 uVar7;
+  
+  iVar6 = __savegprlr_28();
+  uVar7 = 0;
+  iVar3 = (int)param_2;
+  iVar1 = *(int *)(iVar3 + 0xc);
+  if (*(int *)(iVar6 + 0x182c) == 0) {
+    iVar2 = *(int *)(iVar1 + 0x24);
+    if (iVar2 != 0) {
+      uVar4 = *(uint *)(iVar3 + 4) >> 0x17;
+      uVar5 = uVar4 & 0x1f;
+      if (uVar5 < (*(uint *)(iVar2 + 0x44) & 0xf)) {
+        if (uVar5 == (*(uint *)(iVar1 + 0x28) >> 0xe & 0xf)) {
+          *(uint *)(iVar2 + 0x44) = uVar4 & 0xf | *(uint *)(iVar2 + 0x44) & 0xfffffff0;
+          uVar7 = _SaveThumbnailToDisk_CRTResultsTracker_D3D__AAAJPAURTPendingThumbnailInfo_2__Z
+                            (iVar6,param_2);
+        }
+      }
+    }
+  }
+  iVar6 = *(int *)(iVar3 + 8);
+  if (iVar6 != 0) {
+    if (D3D::g_AllocDebugHeap == 0) {
+      XMemFree(iVar6,0xffffffffa1800000);
+    }
+    else {
+      MmFreePhysicalMemory(3,iVar6);
+    }
+  }
+  *(undefined4 *)(iVar3 + 8) = 0;
+  _Release_RTBasicTextureInfo_D3D__QAAJXZ(iVar1);
+  __restgprlr_28(uVar7);
+  return;
 }
 
 
 // 82B52468  ?ProcessScreenshot@CRTResultsTracker@D3D@@AAAJPAURTScreenshotDescription@2@PAX@Z  (line unknown)
+// global _DAT_00000059 00000059 HighGlobal int (4)
+// global g_AllocDebugHeap 84efdecc HighGlobal int (4)
 
-void _ProcessScreenshot_CRTResultsTracker_D3D__AAAJPAURTScreenshotDescription_2_PAX_Z(void)
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void _ProcessScreenshot_CRTResultsTracker_D3D__AAAJPAURTScreenshotDescription_2_PAX_Z
+               (undefined8 param_1,int param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  int iVar1;
+  undefined4 local_50 [2];
+  int local_48;
+  undefined4 local_40 [2];
+  undefined4 local_38;
+  
+  iVar1 = __savegprlr_28();
+  if (*(int *)(iVar1 + 0x182c) == 0) {
+    local_50[0] = 0x7d;
+    local_48 = param_2;
+    if (_DAT_00000059 != 0) {
+      (**(code **)(_DAT_00000059 + 0x18))(0x84,local_50);
+    }
+    _DCBF_D3D__YAXPBKK_Z(param_3,*(undefined2 *)(param_2 + 6));
+    local_40[0] = 0x7e;
+    local_38 = (int)param_3;
+    if (_DAT_00000059 != 0) {
+      (**(code **)(_DAT_00000059 + 0x18))(0x84,local_40);
+    }
+  }
+  if ((param_3 & 0xffffffff) != 0) {
+    if (D3D::g_AllocDebugHeap == 0) {
+      XMemFree(param_3,0xffffffffb1800000);
+    }
+    else {
+      MmFreePhysicalMemory(3,param_3);
+    }
+  }
+  __restgprlr_28(0);
+  return;
 }
 
 
 // 82B52570  ?UpdateUsageResults@CRTResultsTracker@D3D@@AAAJPAURTTextureUsageResults@2@PBDPBURTRelevantTextureFields@2@AA_N@Z  (line unknown)
+// global _DAT_00000059 00000059 HighGlobal int (4)
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void _UpdateUsageResults_CRTResultsTracker_D3D__AAAJPAURTTextureUsageResults_2_PBDPBURTRelevantTextureFields_2_AA_N_Z
-               (void)
+               (undefined8 param_1,int param_2,ulonglong param_3,ulonglong param_4,
+               undefined1 *param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_25();
+  int iVar1;
+  undefined4 *puVar2;
+  char *pcVar4;
+  ulonglong uVar3;
+  uint uVar5;
+  uint *_Src;
+  undefined4 local_100 [2];
+  undefined4 local_f8;
+  undefined4 local_f0 [2];
+  uint *local_e8;
+  undefined4 local_e0;
+  undefined4 local_dc;
+  undefined1 *local_d8;
+  undefined4 local_d0;
+  uint local_cc;
+  int local_c8;
+  undefined1 auStack_c0 [56];
+  uint local_88;
+  uint local_80;
+  
+  iVar1 = __savegprlr_25();
+  uVar5 = *(uint *)(param_2 + 8);
+  _Src = (uint *)(param_2 + 8);
+  if (((uVar5 & 0x3fffffff) == 0) || ((uVar5 & 0x80000000) != 0)) {
+    uVar3 = param_3;
+    if ((param_3 & 0xffffffff) != 0) {
+      do {
+        pcVar4 = (char *)uVar3;
+        uVar3 = uVar3 + 1;
+      } while (*pcVar4 != '\0');
+      local_c8 = (int)param_3;
+      local_d0 = 0x73;
+      local_cc = ((int)uVar3 - local_c8) + 3U >> 2;
+      if (_DAT_00000059 != 0) {
+        (**(code **)(_DAT_00000059 + 0x18))(0x84,&local_d0);
+      }
+    }
+    if ((param_4 & 0xffffffff) != 0) {
+      local_100[0] = 0x74;
+      local_f8 = (undefined4)param_4;
+      if (_DAT_00000059 != 0) {
+        (**(code **)(_DAT_00000059 + 0x18))(0x84,local_100);
+      }
+    }
+    *param_5 = 1;
+    if ((*_Src & 0x3fffffff) == 0) {
+      uVar5 = *(int *)(iVar1 + 0x180c) + 1;
+      *(uint *)(iVar1 + 0x180c) = uVar5;
+      *_Src = *_Src & 0xc0000000 | uVar5 & 0x3fffffff;
+    }
+    memcpy(auStack_c0,_Src,0x78);
+    if ((local_80 & 0x80) != 0) {
+      local_80 = local_80 & 0xffffffd0;
+    }
+    if ((local_88 & 0x80000) == 0) {
+      local_80 = local_80 & 0xf00000ff;
+    }
+    local_d8 = auStack_c0;
+    local_e0 = 0x75;
+    local_dc = 0x1e;
+    if (_DAT_00000059 != 0) {
+      puVar2 = &local_e0;
+LAB_82b5276c:
+      (**(code **)(_DAT_00000059 + 0x18))(0x84,puVar2);
+    }
+  }
+  else {
+    if ((uVar5 & 0x40000000) == 0) goto LAB_82b527a0;
+    local_f0[0] = 0x76;
+    local_e8 = _Src;
+    if (_DAT_00000059 != 0) {
+      puVar2 = local_f0;
+      goto LAB_82b5276c;
+    }
+  }
+  uVar5 = *_Src;
+  memset(_Src,0,0x38);
+  *_Src = *_Src & 0xc0000000 | uVar5 & 0x3fffffff;
+LAB_82b527a0:
+  __restgprlr_25(0);
+  return;
 }
 
 
@@ -433,8 +876,43 @@ void _UpdateUsageResults_CRTResultsTracker_D3D__AAAJPAURTTextureUsageResults_2_P
 void _SaveNamedUsedTexturesToDisk_CRTResultsTracker_D3D__AAAJXZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_24();
+  undefined4 *puVar1;
+  undefined4 *puVar2;
+  undefined4 *puVar3;
+  int iVar4;
+  longlong lVar5;
+  undefined4 *puVar6;
+  undefined4 uVar7;
+  undefined4 *puVar8;
+  char local_50 [80];
+  
+  iVar4 = __savegprlr_24();
+  puVar6 = (undefined4 *)(iVar4 + 0x1400);
+  lVar5 = 0x100;
+  do {
+    for (puVar1 = (undefined4 *)*puVar6; puVar1 != (undefined4 *)0x0; puVar1 = (undefined4 *)*puVar1
+        ) {
+      uVar7 = puVar1[4];
+      for (puVar2 = (undefined4 *)puVar1[5]; puVar2 != (undefined4 *)0x0;
+          puVar2 = (undefined4 *)*puVar2) {
+        puVar8 = puVar2 + 2;
+        for (puVar3 = (undefined4 *)puVar2[5]; puVar3 != (undefined4 *)0x0;
+            puVar3 = (undefined4 *)*puVar3) {
+          local_50[0] = '\0';
+          _UpdateUsageResults_CRTResultsTracker_D3D__AAAJPAURTTextureUsageResults_2_PBDPBURTRelevantTextureFields_2_AA_N_Z
+                    (iVar4,puVar3,uVar7,puVar8,local_50);
+          if (local_50[0] != '\0') {
+            uVar7 = 0;
+            puVar8 = (undefined4 *)0x0;
+          }
+        }
+      }
+    }
+    lVar5 = lVar5 + -1;
+    puVar6 = puVar6 + 1;
+  } while (lVar5 != 0);
+  __restgprlr_24(0);
+  return;
 }
 
 
@@ -443,19 +921,111 @@ void _SaveNamedUsedTexturesToDisk_CRTResultsTracker_D3D__AAAJXZ(void)
 void _SaveUnnamedUsedTexturesToDisk_CRTResultsTracker_D3D__AAAJXZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_25();
+  undefined4 *puVar1;
+  undefined4 *puVar2;
+  int iVar3;
+  longlong lVar4;
+  undefined4 *puVar5;
+  undefined8 uVar6;
+  undefined4 *puVar7;
+  char local_50 [80];
+  
+  iVar3 = __savegprlr_25();
+  puVar5 = (undefined4 *)(iVar3 + 0x1000);
+  uVar6 = 0xffffffff8225c6da;
+  lVar4 = 0x100;
+  do {
+    for (puVar1 = (undefined4 *)*puVar5; puVar1 != (undefined4 *)0x0; puVar1 = (undefined4 *)*puVar1
+        ) {
+      puVar7 = puVar1 + 2;
+      for (puVar2 = (undefined4 *)puVar1[5]; puVar2 != (undefined4 *)0x0;
+          puVar2 = (undefined4 *)*puVar2) {
+        local_50[0] = '\0';
+        _UpdateUsageResults_CRTResultsTracker_D3D__AAAJPAURTTextureUsageResults_2_PBDPBURTRelevantTextureFields_2_AA_N_Z
+                  (iVar3,puVar2,uVar6,puVar7,local_50);
+        if (local_50[0] != '\0') {
+          puVar7 = (undefined4 *)0x0;
+          uVar6 = 0;
+        }
+      }
+    }
+    lVar4 = lVar4 + -1;
+    puVar5 = puVar5 + 1;
+  } while (lVar4 != 0);
+  __restgprlr_25(0);
+  return;
 }
 
 
 // 82B52900  ?UpdateResolveTargetResults@CRTResultsTracker@D3D@@AAAJPAURTResolveTargetInfo@2@PBDPBURTRelevantTextureFields@2@AA_N@Z  (line unknown)
+// global _DAT_00000059 00000059 HighGlobal int (4)
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void _UpdateResolveTargetResults_CRTResultsTracker_D3D__AAAJPAURTResolveTargetInfo_2_PBDPBURTRelevantTextureFields_2_AA_N_Z
-               (void)
+               (undefined8 param_1,uint *param_2,ulonglong param_3,ulonglong param_4,
+               undefined1 *param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_25();
+  int iVar1;
+  char *pcVar3;
+  ulonglong uVar2;
+  uint uVar4;
+  undefined4 local_80;
+  uint local_7c;
+  int local_78;
+  undefined4 local_70 [2];
+  undefined4 local_68;
+  undefined4 local_60;
+  undefined4 local_5c;
+  uint *local_58;
+  undefined4 local_50 [2];
+  uint *local_48;
+  
+  iVar1 = __savegprlr_25();
+  if ((*param_2 & 0x1fffffff) == 0) {
+    uVar2 = param_3;
+    if ((param_3 & 0xffffffff) != 0) {
+      do {
+        pcVar3 = (char *)uVar2;
+        uVar2 = uVar2 + 1;
+      } while (*pcVar3 != '\0');
+      local_78 = (int)param_3;
+      local_80 = 0x73;
+      local_7c = ((int)uVar2 - local_78) + 3U >> 2;
+      if (_DAT_00000059 != 0) {
+        (**(code **)(_DAT_00000059 + 0x18))(0x84,&local_80);
+      }
+    }
+    if ((param_4 & 0xffffffff) != 0) {
+      local_70[0] = 0x74;
+      local_68 = (undefined4)param_4;
+      if (_DAT_00000059 != 0) {
+        (**(code **)(_DAT_00000059 + 0x18))(0x84,local_70);
+      }
+    }
+    uVar4 = *(int *)(iVar1 + 0x180c) + 1;
+    *(uint *)(iVar1 + 0x180c) = uVar4;
+    *param_2 = uVar4 & 0x1fffffff | *param_2 & 0xe0000000;
+    local_60 = 0x7b;
+    local_5c = 5;
+    local_58 = param_2;
+    if (_DAT_00000059 != 0) {
+      (**(code **)(_DAT_00000059 + 0x18))(0x84,&local_60);
+    }
+    *param_2 = *param_2 & 0xdfffffff;
+    *param_5 = 1;
+  }
+  else if ((*param_2 & 0x20000000) != 0) {
+    local_50[0] = 0x7c;
+    local_48 = param_2;
+    if (_DAT_00000059 != 0) {
+      (**(code **)(_DAT_00000059 + 0x18))(0x84,local_50);
+    }
+    *param_2 = *param_2 & 0xdfffffff;
+  }
+  __restgprlr_25(0);
+  return;
 }
 
 
@@ -464,36 +1034,138 @@ void _UpdateResolveTargetResults_CRTResultsTracker_D3D__AAAJPAURTResolveTargetIn
 void _SaveNamedResolveTargetsToDisk_CRTResultsTracker_D3D__AAAJXZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_26();
+  undefined4 *puVar1;
+  undefined4 *puVar2;
+  int iVar3;
+  longlong lVar4;
+  undefined4 *puVar5;
+  uint uVar6;
+  char local_40 [64];
+  
+  iVar3 = __savegprlr_26();
+  puVar5 = (undefined4 *)(iVar3 + 0xc00);
+  lVar4 = 0x100;
+  do {
+    for (puVar1 = (undefined4 *)*puVar5; puVar1 != (undefined4 *)0x0; puVar1 = (undefined4 *)*puVar1
+        ) {
+      uVar6 = puVar1[4];
+      for (puVar2 = (undefined4 *)puVar1[5]; puVar2 != (undefined4 *)0x0;
+          puVar2 = (undefined4 *)*puVar2) {
+        local_40[0] = '\0';
+        _UpdateResolveTargetResults_CRTResultsTracker_D3D__AAAJPAURTResolveTargetInfo_2_PBDPBURTRelevantTextureFields_2_AA_N_Z
+                  (iVar3,puVar2 + 4,uVar6,puVar2 + 2,local_40);
+        uVar6 = -(uint)(local_40[0] == '\0') & uVar6;
+      }
+    }
+    lVar4 = lVar4 + -1;
+    puVar5 = puVar5 + 1;
+  } while (lVar4 != 0);
+  __restgprlr_26(0);
+  return;
 }
 
 
-// 82B52B70  SaveUnnamedResolveTargetsToDisk  (line unknown)
+// 82B52B70  ?SaveUnnamedResolveTargetsToDisk@CRTResultsTracker@D3D@@AAAJXZ  (line unknown)
 
-/* private: long __cdecl D3D::CRTResultsTracker::SaveUnnamedResolveTargetsToDisk(void) */
-
-long __thiscall D3D::CRTResultsTracker::SaveUnnamedResolveTargetsToDisk(CRTResultsTracker *this)
+void _SaveUnnamedResolveTargetsToDisk_CRTResultsTracker_D3D__AAAJXZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27(this);
+  undefined4 *puVar1;
+  int iVar2;
+  longlong lVar3;
+  undefined4 *puVar4;
+  ulonglong uVar5;
+  char local_40 [64];
+  
+  iVar2 = __savegprlr_27();
+  puVar4 = (undefined4 *)(iVar2 + 0x800);
+  uVar5 = 0xffffffff8225c6da;
+  lVar3 = 0x100;
+  do {
+    for (puVar1 = (undefined4 *)*puVar4; puVar1 != (undefined4 *)0x0; puVar1 = (undefined4 *)*puVar1
+        ) {
+      local_40[0] = '\0';
+      _UpdateResolveTargetResults_CRTResultsTracker_D3D__AAAJPAURTResolveTargetInfo_2_PBDPBURTRelevantTextureFields_2_AA_N_Z
+                (iVar2,puVar1 + 4,uVar5,puVar1 + 2,local_40);
+      uVar5 = -(ulonglong)(local_40[0] == '\0') & uVar5;
+    }
+    lVar3 = lVar3 + -1;
+    puVar4 = puVar4 + 1;
+  } while (lVar3 != 0);
+  __restgprlr_27(0);
+  return;
 }
 
 
-// 82B52BF8  UpdateUnusedResults  (line unknown)
+// 82B52BF8  ?UpdateUnusedResults@CRTResultsTracker@D3D@@AAAJPAURTUnusedTextureInfo@2@PBDPBURTRelevantTextureFields@2@AA_N@Z  (line unknown)
+// global _DAT_00000059 00000059 HighGlobal int (4)
 
-/* private: long __cdecl D3D::CRTResultsTracker::UpdateUnusedResults(struct D3D::RTUnusedTextureInfo
-   *,char const *,struct D3D::RTRelevantTextureFields const *,bool &) */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-long __thiscall
-D3D::CRTResultsTracker::UpdateUnusedResults
-          (CRTResultsTracker *this,RTUnusedTextureInfo *param_1,char *param_2,
-          RTRelevantTextureFields *param_3,bool *param_4)
+void _UpdateUnusedResults_CRTResultsTracker_D3D__AAAJPAURTUnusedTextureInfo_2_PBDPBURTRelevantTextureFields_2_AA_N_Z
+               (undefined8 param_1,uint *param_2,ulonglong param_3,ulonglong param_4,
+               undefined1 *param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_25(this,param_1,param_2,param_3,param_4);
+  int iVar1;
+  char *pcVar3;
+  ulonglong uVar2;
+  uint uVar4;
+  undefined4 local_80;
+  uint local_7c;
+  int local_78;
+  undefined4 local_70 [2];
+  undefined4 local_68;
+  undefined4 local_60;
+  undefined4 local_5c;
+  uint *local_58;
+  undefined4 local_50 [2];
+  uint *local_48;
+  
+  iVar1 = __savegprlr_25();
+  if ((*param_2 & 0x7fffffff) == 0) {
+    uVar2 = param_3;
+    if ((param_3 & 0xffffffff) != 0) {
+      do {
+        pcVar3 = (char *)uVar2;
+        uVar2 = uVar2 + 1;
+      } while (*pcVar3 != '\0');
+      local_78 = (int)param_3;
+      local_80 = 0x73;
+      local_7c = ((int)uVar2 - local_78) + 3U >> 2;
+      if (_DAT_00000059 != 0) {
+        (**(code **)(_DAT_00000059 + 0x18))(0x84,&local_80);
+      }
+    }
+    if ((param_4 & 0xffffffff) != 0) {
+      local_70[0] = 0x74;
+      local_68 = (undefined4)param_4;
+      if (_DAT_00000059 != 0) {
+        (**(code **)(_DAT_00000059 + 0x18))(0x84,local_70);
+      }
+    }
+    uVar4 = *(int *)(iVar1 + 0x180c) + 1;
+    *(uint *)(iVar1 + 0x180c) = uVar4;
+    *param_2 = uVar4 & 0x7fffffff | *param_2 & 0x80000000;
+    local_60 = 0x77;
+    local_5c = 5;
+    local_58 = param_2;
+    if (_DAT_00000059 != 0) {
+      (**(code **)(_DAT_00000059 + 0x18))(0x84,&local_60);
+    }
+    *param_2 = *param_2 & 0x7fffffff;
+    *param_5 = 1;
+  }
+  else if ((*param_2 & 0x80000000) != 0) {
+    local_50[0] = 0x78;
+    local_48 = param_2;
+    if (_DAT_00000059 != 0) {
+      (**(code **)(_DAT_00000059 + 0x18))(0x84,local_50);
+    }
+    *param_2 = *param_2 & 0x7fffffff;
+  }
+  __restgprlr_25(0);
+  return;
 }
 
 
@@ -502,136 +1174,539 @@ D3D::CRTResultsTracker::UpdateUnusedResults
 void _SaveNamedUnusedTexturesToDisk_CRTResultsTracker_D3D__AAAJXZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_26();
+  undefined4 *puVar1;
+  undefined4 *puVar2;
+  int iVar3;
+  longlong lVar4;
+  undefined4 *puVar5;
+  uint uVar6;
+  char local_40 [64];
+  
+  iVar3 = __savegprlr_26();
+  puVar5 = (undefined4 *)(iVar3 + 0x400);
+  lVar4 = 0x100;
+  do {
+    for (puVar1 = (undefined4 *)*puVar5; puVar1 != (undefined4 *)0x0; puVar1 = (undefined4 *)*puVar1
+        ) {
+      uVar6 = puVar1[4];
+      for (puVar2 = (undefined4 *)puVar1[5]; puVar2 != (undefined4 *)0x0;
+          puVar2 = (undefined4 *)*puVar2) {
+        local_40[0] = '\0';
+        _UpdateUnusedResults_CRTResultsTracker_D3D__AAAJPAURTUnusedTextureInfo_2_PBDPBURTRelevantTextureFields_2_AA_N_Z
+                  (iVar3,puVar2 + 4,uVar6,puVar2 + 2,local_40);
+        uVar6 = -(uint)(local_40[0] == '\0') & uVar6;
+      }
+    }
+    lVar4 = lVar4 + -1;
+    puVar5 = puVar5 + 1;
+  } while (lVar4 != 0);
+  __restgprlr_26(0);
+  return;
 }
 
 
-// 82B52E68  SaveUnnamedUnusedTexturesToDisk  (line unknown)
+// 82B52E68  ?SaveUnnamedUnusedTexturesToDisk@CRTResultsTracker@D3D@@AAAJXZ  (line unknown)
 
-/* private: long __cdecl D3D::CRTResultsTracker::SaveUnnamedUnusedTexturesToDisk(void) */
-
-long __thiscall D3D::CRTResultsTracker::SaveUnnamedUnusedTexturesToDisk(CRTResultsTracker *this)
+void _SaveUnnamedUnusedTexturesToDisk_CRTResultsTracker_D3D__AAAJXZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27(this);
+  undefined4 *puVar1;
+  undefined4 *puVar2;
+  longlong lVar3;
+  undefined4 *puVar4;
+  ulonglong uVar5;
+  char local_40 [64];
+  
+  puVar2 = (undefined4 *)__savegprlr_27();
+  uVar5 = 0xffffffff8225c6da;
+  lVar3 = 0x100;
+  puVar4 = puVar2;
+  do {
+    for (puVar1 = (undefined4 *)*puVar4; puVar1 != (undefined4 *)0x0; puVar1 = (undefined4 *)*puVar1
+        ) {
+      local_40[0] = '\0';
+      _UpdateUnusedResults_CRTResultsTracker_D3D__AAAJPAURTUnusedTextureInfo_2_PBDPBURTRelevantTextureFields_2_AA_N_Z
+                (puVar2,puVar1 + 4,uVar5,puVar1 + 2,local_40);
+      uVar5 = -(ulonglong)(local_40[0] == '\0') & uVar5;
+    }
+    lVar3 = lVar3 + -1;
+    puVar4 = puVar4 + 1;
+  } while (lVar3 != 0);
+  __restgprlr_27(0);
+  return;
 }
 
 
 // 82B52EF0  ?AutoSave@CRTResultsTracker@D3D@@AAAJH@Z  (line unknown)
+// global _DAT_00000059 00000059 HighGlobal int (4)
+// global DAT_82eb295c 82eb295c HighGlobal uint (4)
 
-void _AutoSave_CRTResultsTracker_D3D__AAAJH_Z(void)
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void _AutoSave_CRTResultsTracker_D3D__AAAJH_Z(undefined8 param_1,int param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  int iVar2;
+  longlong lVar1;
+  BOOL BVar3;
+  undefined4 *puVar4;
+  undefined4 local_70;
+  char local_6c;
+  undefined4 local_68 [2];
+  undefined4 local_60;
+  undefined4 local_58 [2];
+  undefined4 *local_50;
+  undefined4 local_40 [2];
+  LARGE_INTEGER aLStack_38 [7];
+  
+  iVar2 = __savegprlr_28();
+  lVar1 = _SaveNamedUsedTexturesToDisk_CRTResultsTracker_D3D__AAAJXZ(iVar2);
+  if ((((lVar1 < 0) ||
+       (lVar1 = _SaveUnnamedUsedTexturesToDisk_CRTResultsTracker_D3D__AAAJXZ(iVar2), lVar1 < 0)) ||
+      (lVar1 = _SaveNamedResolveTargetsToDisk_CRTResultsTracker_D3D__AAAJXZ(iVar2), lVar1 < 0)) ||
+     (lVar1 = _SaveUnnamedResolveTargetsToDisk_CRTResultsTracker_D3D__AAAJXZ(iVar2), lVar1 < 0)) {
+LAB_82b52fdc:
+    local_68[0] = 0x79;
+    local_60 = 0;
+    if (_DAT_00000059 == 0) goto LAB_82b53060;
+    puVar4 = local_68;
+  }
+  else {
+    if (param_2 != 0) {
+      __0AutoCriticalSection_D3D__QAA_PAU_RTL_CRITICAL_SECTION___Z
+                (&local_70,(ulonglong)DAT_82eb295c + 0x7c08);
+      lVar1 = _SaveNamedUnusedTexturesToDisk_CRTResultsTracker_D3D__AAAJXZ(iVar2);
+      if ((lVar1 < 0) ||
+         (lVar1 = _SaveUnnamedUnusedTexturesToDisk_CRTResultsTracker_D3D__AAAJXZ(iVar2), lVar1 < 0))
+      {
+        if (local_6c != '\0') {
+          RtlLeaveCriticalSection(local_70);
+        }
+        goto LAB_82b52fdc;
+      }
+      lVar1 = 0;
+      if (local_6c != '\0') {
+        RtlLeaveCriticalSection(local_70);
+      }
+    }
+    local_40[0] = *(undefined4 *)(iVar2 + 0x1838);
+    BVar3 = QueryPerformanceCounter(aLStack_38);
+    if (BVar3 == 0) {
+      lVar1 = -0x7fffbffb;
+      goto LAB_82b52fdc;
+    }
+    local_50 = local_40;
+    local_58[0] = 0x72;
+    if (_DAT_00000059 == 0) goto LAB_82b53060;
+    puVar4 = local_58;
+  }
+  (**(code **)(_DAT_00000059 + 0x18))(0x84,puVar4);
+LAB_82b53060:
+  __restgprlr_28(lVar1);
+  return;
 }
 
 
 // 82B53070  ?FindOrAdd@?$CTSSortedList@URTUnusedTextureInfo@D3D@@_K$1?RTDebugMemAlloc@2@YAPAXK@Z$1?RTDebugMemFree@2@YAXPAX@Z@D3D@@QAAPAURTUnusedTextureInfo@2@_K@Z  (line unknown)
+// global g_AllocDebugHeap 84efdecc HighGlobal int (4)
 
 void _FindOrAdd___CTSSortedList_URTUnusedTextureInfo_D3D___K_1_RTDebugMemAlloc_2_YAPAXK_Z_1_RTDebugMemFree_2_YAXPAX_Z_D3D__QAAPAURTUnusedTextureInfo_2__K_Z
-               (void)
+               (undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined4 uVar1;
+  undefined4 *puVar3;
+  undefined4 *puVar4;
+  undefined8 uVar2;
+  undefined4 *puVar5;
+  
+  puVar3 = (undefined4 *)__savegprlr_29();
+  puVar4 = (undefined4 *)*puVar3;
+  while (puVar5 = puVar4, puVar5 != (undefined4 *)0x0) {
+    if (param_2 <= *(ulonglong *)(puVar5 + 2)) {
+      if (param_2 == *(ulonglong *)(puVar5 + 2)) {
+        puVar5 = puVar5 + 4;
+        goto LAB_82b53130;
+      }
+      break;
+    }
+    puVar3 = puVar5;
+    puVar4 = (undefined4 *)*puVar5;
+  }
+  if (D3D::g_AllocDebugHeap == 0) {
+    puVar4 = (undefined4 *)XMemAlloc(0x28,0x64800000);
+    if (puVar4 != (undefined4 *)0x0) goto LAB_82b53114;
+    uVar2 = 0xffffffff821e1680;
+  }
+  else {
+    puVar4 = (undefined4 *)DmDebugAlloc();
+    if (puVar4 != (undefined4 *)0x0) {
+LAB_82b53114:
+      uVar1 = *puVar3;
+      puVar5 = puVar4 + 4;
+      *(ulonglong *)(puVar4 + 2) = param_2;
+      *puVar4 = uVar1;
+      *puVar3 = puVar4;
+      goto LAB_82b53130;
+    }
+    uVar2 = 0xffffffff821e1694;
+  }
+  _DefaultTextureTrackerErrorCallback_D3D__YAXPBD_Z(uVar2);
+  puVar5 = (undefined4 *)0x0;
+LAB_82b53130:
+  __restgprlr_29(puVar5);
+  return;
 }
 
 
 // 82B53138  ?Destroy@?$CTSSortedList@URTUnusedTextureInfo@D3D@@_K$1?RTDebugMemAlloc@2@YAPAXK@Z$1?RTDebugMemFree@2@YAXPAX@Z@D3D@@QAAXXZ  (line unknown)
+// global g_AllocDebugHeap unique:1000004e HighGlobal int (4)
 
 void _Destroy___CTSSortedList_URTUnusedTextureInfo_D3D___K_1_RTDebugMemAlloc_2_YAPAXK_Z_1_RTDebugMemFree_2_YAXPAX_Z_D3D__QAAXXZ
                (void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined4 *puVar1;
+  undefined4 *puVar2;
+  undefined4 *puVar3;
+  
+  puVar3 = (undefined4 *)__savegprlr_29();
+  puVar2 = (undefined4 *)*puVar3;
+  while (puVar2 != (undefined4 *)0x0) {
+    puVar1 = (undefined4 *)*puVar2;
+    if (D3D::g_AllocDebugHeap == 0) {
+      XMemFree(puVar2,0x24800000);
+      puVar2 = puVar1;
+    }
+    else {
+      DmDebugFree();
+      puVar2 = puVar1;
+    }
+  }
+  *puVar3 = 0;
+  __restgprlr_29();
+  return;
 }
 
 
-// 82B531A0  FindOrAdd  (line unknown)
+// 82B531A0  ?FindOrAdd@?$CTSSortedList@URTResolveTargetInfo@D3D@@_K$1?RTDebugMemAlloc@2@YAPAXK@Z$1?RTDebugMemFree@2@YAXPAX@Z@D3D@@QAAPAURTResolveTargetInfo@2@_K@Z  (line unknown)
+// global g_AllocDebugHeap 84efdecc HighGlobal int (4)
 
-/* public: struct D3D::RTResolveTargetInfo * __cdecl D3D::CTSSortedList<struct
-   D3D::RTResolveTargetInfo,unsigned __int64,&void * __cdecl D3D::RTDebugMemAlloc(unsigned
-   long),&void __cdecl D3D::RTDebugMemFree(void *)>::FindOrAdd(unsigned __int64) */
-
-RTResolveTargetInfo * __thiscall
-D3D::
-CTSSortedList<D3D::RTResolveTargetInfo,unsigned___int64,&void*___cdecl_D3D::RTDebugMemAlloc(unsigned_long),&void___cdecl_D3D::RTDebugMemFree(void*)>
-::FindOrAdd(CTSSortedList<D3D::RTResolveTargetInfo,unsigned___int64,&void*___cdecl_D3D::RTDebugMemAlloc(unsigned_long),&void___cdecl_D3D::RTDebugMemFree(void*)>
-            *this,__uint64 param_1)
+void _FindOrAdd___CTSSortedList_URTResolveTargetInfo_D3D___K_1_RTDebugMemAlloc_2_YAPAXK_Z_1_RTDebugMemFree_2_YAXPAX_Z_D3D__QAAPAURTResolveTargetInfo_2__K_Z
+               (undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29(this);
+  undefined4 uVar1;
+  undefined4 *puVar3;
+  undefined4 *puVar4;
+  undefined8 uVar2;
+  undefined4 *puVar5;
+  
+  puVar3 = (undefined4 *)__savegprlr_29();
+  puVar4 = (undefined4 *)*puVar3;
+  while (puVar5 = puVar4, puVar5 != (undefined4 *)0x0) {
+    if (param_2 <= *(ulonglong *)(puVar5 + 2)) {
+      if (param_2 == *(ulonglong *)(puVar5 + 2)) {
+        puVar5 = puVar5 + 4;
+        goto LAB_82b53260;
+      }
+      break;
+    }
+    puVar3 = puVar5;
+    puVar4 = (undefined4 *)*puVar5;
+  }
+  if (D3D::g_AllocDebugHeap == 0) {
+    puVar4 = (undefined4 *)XMemAlloc(0x28,0x64800000);
+    if (puVar4 != (undefined4 *)0x0) goto LAB_82b53244;
+    uVar2 = 0xffffffff821e1680;
+  }
+  else {
+    puVar4 = (undefined4 *)DmDebugAlloc();
+    if (puVar4 != (undefined4 *)0x0) {
+LAB_82b53244:
+      uVar1 = *puVar3;
+      puVar5 = puVar4 + 4;
+      *(ulonglong *)(puVar4 + 2) = param_2;
+      *puVar4 = uVar1;
+      *puVar3 = puVar4;
+      goto LAB_82b53260;
+    }
+    uVar2 = 0xffffffff821e1694;
+  }
+  _DefaultTextureTrackerErrorCallback_D3D__YAXPBD_Z(uVar2);
+  puVar5 = (undefined4 *)0x0;
+LAB_82b53260:
+  __restgprlr_29(puVar5);
+  return;
 }
 
 
 // 82B53268  ?Destroy@?$CTSSortedList@URTResolveTargetInfo@D3D@@_K$1?RTDebugMemAlloc@2@YAPAXK@Z$1?RTDebugMemFree@2@YAXPAX@Z@D3D@@QAAXXZ  (line unknown)
+// global g_AllocDebugHeap unique:1000004e HighGlobal int (4)
 
 void _Destroy___CTSSortedList_URTResolveTargetInfo_D3D___K_1_RTDebugMemAlloc_2_YAPAXK_Z_1_RTDebugMemFree_2_YAXPAX_Z_D3D__QAAXXZ
                (void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined4 *puVar1;
+  undefined4 *puVar2;
+  undefined4 *puVar3;
+  
+  puVar3 = (undefined4 *)__savegprlr_29();
+  puVar2 = (undefined4 *)*puVar3;
+  while (puVar2 != (undefined4 *)0x0) {
+    puVar1 = (undefined4 *)*puVar2;
+    if (D3D::g_AllocDebugHeap == 0) {
+      XMemFree(puVar2,0x24800000);
+      puVar2 = puVar1;
+    }
+    else {
+      DmDebugFree();
+      puVar2 = puVar1;
+    }
+  }
+  *puVar3 = 0;
+  __restgprlr_29();
+  return;
 }
 
 
 // 82B532D0  ?FindOrAdd@?$CTSSortedList@VCRTUniqueNameDimensionsInfo@D3D@@_K$1?RTDebugMemAlloc@2@YAPAXK@Z$1?RTDebugMemFree@2@YAXPAX@Z@D3D@@QAAPAVCRTUniqueNameDimensionsInfo@2@_K@Z  (line unknown)
+// global g_AllocDebugHeap 84efdecc HighGlobal int (4)
 
 void _FindOrAdd___CTSSortedList_VCRTUniqueNameDimensionsInfo_D3D___K_1_RTDebugMemAlloc_2_YAPAXK_Z_1_RTDebugMemFree_2_YAXPAX_Z_D3D__QAAPAVCRTUniqueNameDimensionsInfo_2__K_Z
-               (void)
+               (undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined4 uVar1;
+  undefined4 *puVar3;
+  undefined4 *puVar4;
+  undefined8 uVar2;
+  undefined4 *puVar5;
+  
+  puVar3 = (undefined4 *)__savegprlr_29();
+  puVar4 = (undefined4 *)*puVar3;
+  while (puVar5 = puVar4, puVar5 != (undefined4 *)0x0) {
+    if (param_2 <= *(ulonglong *)(puVar5 + 2)) {
+      if (param_2 == *(ulonglong *)(puVar5 + 2)) {
+        puVar5 = puVar5 + 4;
+        goto LAB_82b53390;
+      }
+      break;
+    }
+    puVar3 = puVar5;
+    puVar4 = (undefined4 *)*puVar5;
+  }
+  if (D3D::g_AllocDebugHeap == 0) {
+    puVar4 = (undefined4 *)XMemAlloc(0x18,0x64800000);
+    if (puVar4 != (undefined4 *)0x0) goto LAB_82b53374;
+    uVar2 = 0xffffffff821e1680;
+  }
+  else {
+    puVar4 = (undefined4 *)DmDebugAlloc();
+    if (puVar4 != (undefined4 *)0x0) {
+LAB_82b53374:
+      uVar1 = *puVar3;
+      puVar5 = puVar4 + 4;
+      *(ulonglong *)(puVar4 + 2) = param_2;
+      *puVar4 = uVar1;
+      *puVar3 = puVar4;
+      goto LAB_82b53390;
+    }
+    uVar2 = 0xffffffff821e1694;
+  }
+  _DefaultTextureTrackerErrorCallback_D3D__YAXPBD_Z(uVar2);
+  puVar5 = (undefined4 *)0x0;
+LAB_82b53390:
+  __restgprlr_29(puVar5);
+  return;
 }
 
 
 // 82B53398  ?Destroy@?$CTSSortedList@VCRTUniqueNameDimensionsInfo@D3D@@_K$1?RTDebugMemAlloc@2@YAPAXK@Z$1?RTDebugMemFree@2@YAXPAX@Z@D3D@@QAAXXZ  (line unknown)
+// global g_AllocDebugHeap 84efdecc HighGlobal int (4)
 
 void _Destroy___CTSSortedList_VCRTUniqueNameDimensionsInfo_D3D___K_1_RTDebugMemAlloc_2_YAPAXK_Z_1_RTDebugMemFree_2_YAXPAX_Z_D3D__QAAXXZ
                (void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  undefined4 *puVar1;
+  undefined4 *puVar2;
+  undefined4 *puVar3;
+  
+  puVar3 = (undefined4 *)__savegprlr_28();
+  puVar2 = (undefined4 *)*puVar3;
+  while (puVar2 != (undefined4 *)0x0) {
+    puVar1 = (undefined4 *)*puVar2;
+    _Destroy_CRTUniqueNameDimensionsInfo_D3D__QAAXXZ(puVar2 + 4);
+    if (D3D::g_AllocDebugHeap == 0) {
+      XMemFree(puVar2,0x24800000);
+      puVar2 = puVar1;
+    }
+    else {
+      DmDebugFree();
+      puVar2 = puVar1;
+    }
+  }
+  *puVar3 = 0;
+  __restgprlr_28();
+  return;
 }
 
 
 // 82B53408  ?FindOrAdd@?$CTSSortedList@U?$StringWithList@URTUnusedTextureInfo@D3D@@$1?RTDebugMemAlloc@2@YAPAXK@Z$1?RTDebugMemFree@2@YAXPAX@Z@D3D@@_K$1?RTDebugMemAlloc@2@YAPAXK@Z$1?RTDebugMemFree@2@YAXPAX@Z@D3D@@QAAPAU?$StringWithList@URTUnusedTextureInfo@D3D@@$1?RTDebugMemAlloc@2@YAPAXK@Z$1?RTDebugMemFree@2@YAXPAX@Z@2@_K@Z  (line unknown)
+// global g_AllocDebugHeap 84efdecc HighGlobal int (4)
 
 void _FindOrAdd___CTSSortedList_U__StringWithList_URTUnusedTextureInfo_D3D___1_RTDebugMemAlloc_2_YAPAXK_Z_1_RTDebugMemFree_2_YAXPAX_Z_D3D___K_1_RTDebugMemAlloc_2_YAPAXK_Z_1_RTDebugMemFree_2_YAXPAX_Z_D3D__QAAPAU__StringWithList_URTUnusedTextureInfo_D3D___1_RTDebugMemAlloc_2_YAPAXK_Z_1_RTDebugMemFree_2_YAXPAX_Z_2__K_Z
-               (void)
+               (undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined4 uVar1;
+  undefined4 *puVar3;
+  undefined4 *puVar4;
+  undefined8 uVar2;
+  undefined4 *puVar5;
+  
+  puVar3 = (undefined4 *)__savegprlr_29();
+  puVar4 = (undefined4 *)*puVar3;
+  while (puVar5 = puVar4, puVar5 != (undefined4 *)0x0) {
+    if (param_2 <= *(ulonglong *)(puVar5 + 2)) {
+      if (param_2 == *(ulonglong *)(puVar5 + 2)) {
+        puVar5 = puVar5 + 4;
+        goto LAB_82b534c8;
+      }
+      break;
+    }
+    puVar3 = puVar5;
+    puVar4 = (undefined4 *)*puVar5;
+  }
+  if (D3D::g_AllocDebugHeap == 0) {
+    puVar4 = (undefined4 *)XMemAlloc(0x18,0x64800000);
+    if (puVar4 != (undefined4 *)0x0) goto LAB_82b534ac;
+    uVar2 = 0xffffffff821e1680;
+  }
+  else {
+    puVar4 = (undefined4 *)DmDebugAlloc();
+    if (puVar4 != (undefined4 *)0x0) {
+LAB_82b534ac:
+      uVar1 = *puVar3;
+      puVar5 = puVar4 + 4;
+      *(ulonglong *)(puVar4 + 2) = param_2;
+      *puVar4 = uVar1;
+      *puVar3 = puVar4;
+      goto LAB_82b534c8;
+    }
+    uVar2 = 0xffffffff821e1694;
+  }
+  _DefaultTextureTrackerErrorCallback_D3D__YAXPBD_Z(uVar2);
+  puVar5 = (undefined4 *)0x0;
+LAB_82b534c8:
+  __restgprlr_29(puVar5);
+  return;
 }
 
 
 // 82B534D0  ?FindOrAdd@?$CTSSortedList@U?$StringWithList@URTResolveTargetInfo@D3D@@$1?RTDebugMemAlloc@2@YAPAXK@Z$1?RTDebugMemFree@2@YAXPAX@Z@D3D@@_K$1?RTDebugMemAlloc@2@YAPAXK@Z$1?RTDebugMemFree@2@YAXPAX@Z@D3D@@QAAPAU?$StringWithList@URTResolveTargetInfo@D3D@@$1?RTDebugMemAlloc@2@YAPAXK@Z$1?RTDebugMemFree@2@YAXPAX@Z@2@_K@Z  (line unknown)
+// global g_AllocDebugHeap 84efdecc HighGlobal int (4)
 
 void _FindOrAdd___CTSSortedList_U__StringWithList_URTResolveTargetInfo_D3D___1_RTDebugMemAlloc_2_YAPAXK_Z_1_RTDebugMemFree_2_YAXPAX_Z_D3D___K_1_RTDebugMemAlloc_2_YAPAXK_Z_1_RTDebugMemFree_2_YAXPAX_Z_D3D__QAAPAU__StringWithList_URTResolveTargetInfo_D3D___1_RTDebugMemAlloc_2_YAPAXK_Z_1_RTDebugMemFree_2_YAXPAX_Z_2__K_Z
-               (void)
+               (undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined4 uVar1;
+  undefined4 *puVar3;
+  undefined4 *puVar4;
+  undefined8 uVar2;
+  undefined4 *puVar5;
+  
+  puVar3 = (undefined4 *)__savegprlr_29();
+  puVar4 = (undefined4 *)*puVar3;
+  while (puVar5 = puVar4, puVar5 != (undefined4 *)0x0) {
+    if (param_2 <= *(ulonglong *)(puVar5 + 2)) {
+      if (param_2 == *(ulonglong *)(puVar5 + 2)) {
+        puVar5 = puVar5 + 4;
+        goto LAB_82b53590;
+      }
+      break;
+    }
+    puVar3 = puVar5;
+    puVar4 = (undefined4 *)*puVar5;
+  }
+  if (D3D::g_AllocDebugHeap == 0) {
+    puVar4 = (undefined4 *)XMemAlloc(0x18,0x64800000);
+    if (puVar4 != (undefined4 *)0x0) goto LAB_82b53574;
+    uVar2 = 0xffffffff821e1680;
+  }
+  else {
+    puVar4 = (undefined4 *)DmDebugAlloc();
+    if (puVar4 != (undefined4 *)0x0) {
+LAB_82b53574:
+      uVar1 = *puVar3;
+      puVar5 = puVar4 + 4;
+      *(ulonglong *)(puVar4 + 2) = param_2;
+      *puVar4 = uVar1;
+      *puVar3 = puVar4;
+      goto LAB_82b53590;
+    }
+    uVar2 = 0xffffffff821e1694;
+  }
+  _DefaultTextureTrackerErrorCallback_D3D__YAXPBD_Z(uVar2);
+  puVar5 = (undefined4 *)0x0;
+LAB_82b53590:
+  __restgprlr_29(puVar5);
+  return;
 }
 
 
 // 82B53598  ?FindOrAdd@?$CTSSortedList@U?$StringWithList@VCRTUniqueNameDimensionsInfo@D3D@@$1?RTDebugMemAlloc@2@YAPAXK@Z$1?RTDebugMemFree@2@YAXPAX@Z@D3D@@_K$1?RTDebugMemAlloc@2@YAPAXK@Z$1?RTDebugMemFree@2@YAXPAX@Z@D3D@@QAAPAU?$StringWithList@VCRTUniqueNameDimensionsInfo@D3D@@$1?RTDebugMemAlloc@2@YAPAXK@Z$1?RTDebugMemFree@2@YAXPAX@Z@2@_K@Z  (line unknown)
+// global g_AllocDebugHeap 84efdecc HighGlobal int (4)
 
 void _FindOrAdd___CTSSortedList_U__StringWithList_VCRTUniqueNameDimensionsInfo_D3D___1_RTDebugMemAlloc_2_YAPAXK_Z_1_RTDebugMemFree_2_YAXPAX_Z_D3D___K_1_RTDebugMemAlloc_2_YAPAXK_Z_1_RTDebugMemFree_2_YAXPAX_Z_D3D__QAAPAU__StringWithList_VCRTUniqueNameDimensionsInfo_D3D___1_RTDebugMemAlloc_2_YAPAXK_Z_1_RTDebugMemFree_2_YAXPAX_Z_2__K_Z
-               (void)
+               (undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined4 uVar1;
+  undefined4 *puVar3;
+  undefined4 *puVar4;
+  undefined8 uVar2;
+  undefined4 *puVar5;
+  
+  puVar3 = (undefined4 *)__savegprlr_29();
+  puVar4 = (undefined4 *)*puVar3;
+  while (puVar5 = puVar4, puVar5 != (undefined4 *)0x0) {
+    if (param_2 <= *(ulonglong *)(puVar5 + 2)) {
+      if (param_2 == *(ulonglong *)(puVar5 + 2)) {
+        puVar5 = puVar5 + 4;
+        goto LAB_82b53658;
+      }
+      break;
+    }
+    puVar3 = puVar5;
+    puVar4 = (undefined4 *)*puVar5;
+  }
+  if (D3D::g_AllocDebugHeap == 0) {
+    puVar4 = (undefined4 *)XMemAlloc(0x18,0x64800000);
+    if (puVar4 != (undefined4 *)0x0) goto LAB_82b5363c;
+    uVar2 = 0xffffffff821e1680;
+  }
+  else {
+    puVar4 = (undefined4 *)DmDebugAlloc();
+    if (puVar4 != (undefined4 *)0x0) {
+LAB_82b5363c:
+      uVar1 = *puVar3;
+      puVar5 = puVar4 + 4;
+      *(ulonglong *)(puVar4 + 2) = param_2;
+      *puVar4 = uVar1;
+      *puVar3 = puVar4;
+      goto LAB_82b53658;
+    }
+    uVar2 = 0xffffffff821e1694;
+  }
+  _DefaultTextureTrackerErrorCallback_D3D__YAXPBD_Z(uVar2);
+  puVar5 = (undefined4 *)0x0;
+LAB_82b53658:
+  __restgprlr_29(puVar5);
+  return;
 }
 
 
@@ -654,82 +1729,64 @@ void _Destroy___StringWithList_VCRTUniqueNameDimensionsInfo_D3D___1_RTDebugMemAl
 }
 
 
-// 82B536C0  Destroy  (line unknown)
+// 82B536C0  ?Destroy@?$StringWithList@URTResolveTargetInfo@D3D@@$1?RTDebugMemAlloc@2@YAPAXK@Z$1?RTDebugMemFree@2@YAXPAX@Z@D3D@@QAAXXZ  (line unknown)
 // global g_AllocDebugHeap 84efdecc HighGlobal int (4)
 
-/* public: void __cdecl D3D::StringWithList<struct D3D::RTResolveTargetInfo,&void * __cdecl
-   D3D::RTDebugMemAlloc(unsigned long),&void __cdecl D3D::RTDebugMemFree(void *)>::Destroy(void) */
-
-void __thiscall
-D3D::
-StringWithList<D3D::RTResolveTargetInfo,&void*___cdecl_D3D::RTDebugMemAlloc(unsigned_long),&void___cdecl_D3D::RTDebugMemFree(void*)>
-::Destroy(StringWithList<D3D::RTResolveTargetInfo,&void*___cdecl_D3D::RTDebugMemAlloc(unsigned_long),&void___cdecl_D3D::RTDebugMemFree(void*)>
-          *this)
+void _Destroy___StringWithList_URTResolveTargetInfo_D3D___1_RTDebugMemAlloc_2_YAPAXK_Z_1_RTDebugMemFree_2_YAXPAX_Z_D3D__QAAXXZ
+               (undefined4 *param_1)
 
 {
-  if (g_AllocDebugHeap == 0) {
-    XMemFree(*(undefined4 *)this,0x24800000);
+  if (D3D::g_AllocDebugHeap == 0) {
+    XMemFree(*param_1,0x24800000);
   }
   else {
     DmDebugFree();
   }
   _Destroy___CTSSortedList_URTResolveTargetInfo_D3D___K_1_RTDebugMemAlloc_2_YAPAXK_Z_1_RTDebugMemFree_2_YAXPAX_Z_D3D__QAAXXZ
-            ((longlong)(int)this + 4);
+            (param_1 + 1);
   return;
 }
 
 
-// 82B53720  Destroy  (line unknown)
+// 82B53720  ?Destroy@?$StringWithList@URTUnusedTextureInfo@D3D@@$1?RTDebugMemAlloc@2@YAPAXK@Z$1?RTDebugMemFree@2@YAXPAX@Z@D3D@@QAAXXZ  (line unknown)
 // global g_AllocDebugHeap 84efdecc HighGlobal int (4)
 
-/* public: void __cdecl D3D::StringWithList<struct D3D::RTUnusedTextureInfo,&void * __cdecl
-   D3D::RTDebugMemAlloc(unsigned long),&void __cdecl D3D::RTDebugMemFree(void *)>::Destroy(void) */
-
-void __thiscall
-D3D::
-StringWithList<D3D::RTUnusedTextureInfo,&void*___cdecl_D3D::RTDebugMemAlloc(unsigned_long),&void___cdecl_D3D::RTDebugMemFree(void*)>
-::Destroy(StringWithList<D3D::RTUnusedTextureInfo,&void*___cdecl_D3D::RTDebugMemAlloc(unsigned_long),&void___cdecl_D3D::RTDebugMemFree(void*)>
-          *this)
+void _Destroy___StringWithList_URTUnusedTextureInfo_D3D___1_RTDebugMemAlloc_2_YAPAXK_Z_1_RTDebugMemFree_2_YAXPAX_Z_D3D__QAAXXZ
+               (undefined4 *param_1)
 
 {
-  if (g_AllocDebugHeap == 0) {
-    XMemFree(*(undefined4 *)this,0x24800000);
+  if (D3D::g_AllocDebugHeap == 0) {
+    XMemFree(*param_1,0x24800000);
   }
   else {
     DmDebugFree();
   }
   _Destroy___CTSSortedList_URTUnusedTextureInfo_D3D___K_1_RTDebugMemAlloc_2_YAPAXK_Z_1_RTDebugMemFree_2_YAXPAX_Z_D3D__QAAXXZ
-            ((longlong)(int)this + 4);
+            (param_1 + 1);
   return;
 }
 
 
-// 82B53780  Put  (line unknown)
+// 82B53780  ?Put@?$RecycleQueue@URTPerfCounterMipResultsBuffer@D3D@@$1?RTMemFreePhysicalReadWrite@2@YAXPAX@Z@D3D@@QAAJPAURTPerfCounterMipResultsBuffer@2@@Z  (line unknown)
 // global DAT_82eb2980 82eb2980 HighGlobal undefined * (4)
 // global g_AllocDebugHeap 84efdecc HighGlobal int (4)
 
-/* public: long __cdecl D3D::RecycleQueue<struct D3D::RTPerfCounterMipResultsBuffer,&void __cdecl
-   D3D::RTMemFreePhysicalReadWrite(void *)>::Put(struct D3D::RTPerfCounterMipResultsBuffer *) */
-
-long __thiscall
-D3D::
-RecycleQueue<D3D::RTPerfCounterMipResultsBuffer,&void___cdecl_D3D::RTMemFreePhysicalReadWrite(void*)>
-::Put(RecycleQueue<D3D::RTPerfCounterMipResultsBuffer,&void___cdecl_D3D::RTMemFreePhysicalReadWrite(void*)>
-      *this,RTPerfCounterMipResultsBuffer *param_1)
+longlong _Put___RecycleQueue_URTPerfCounterMipResultsBuffer_D3D___1_RTMemFreePhysicalReadWrite_2_YAXPAX_Z_D3D__QAAJPAURTPerfCounterMipResultsBuffer_2__Z
+                   (undefined4 *param_1,ulonglong param_2)
 
 {
   longlong lVar1;
   
-  lVar1 = (*DAT_82eb2980)(*(undefined4 *)this,param_1);
-  if ((lVar1 < 0) && (param_1 != (RTPerfCounterMipResultsBuffer *)0x0)) {
-    if (g_AllocDebugHeap == 0) {
-      XMemFree(param_1,0xffffffffa1800000);
+  lVar1 = (*DAT_82eb2980)(*param_1,param_2);
+  if ((lVar1 < 0) && ((param_2 & 0xffffffff) != 0)) {
+    if (D3D::g_AllocDebugHeap == 0) {
+      XMemFree(param_2,0xffffffffa1800000);
     }
     else {
-      MmFreePhysicalMemory(3,param_1);
+      MmFreePhysicalMemory(3,param_2);
     }
   }
-  return (long)lVar1;
+  return lVar1;
 }
 
 
@@ -813,11 +1870,78 @@ _Drain___RecycleQueue_URTPerfCounterMipResultsDescription_D3D___1_RTDebugMemFree
 // 82B539C8  ?ProcessMipData@CRTResultsTracker@D3D@@AAAJPAURTPerfCounterMipResultsDescription@2@PAURTPerfCounterMipResultsBuffer@2@@Z  (line unknown)
 
 void _ProcessMipData_CRTResultsTracker_D3D__AAAJPAURTPerfCounterMipResultsDescription_2_PAURTPerfCounterMipResultsBuffer_2__Z
-               (void)
+               (undefined8 param_1,longlong param_2,longlong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  int iVar1;
+  undefined4 *puVar2;
+  int iVar3;
+  int iVar4;
+  uint *puVar5;
+  int iVar6;
+  uint uVar7;
+  longlong lVar8;
+  ulonglong uVar9;
+  int iVar10;
+  longlong lVar11;
+  
+  iVar4 = __savegprlr_27();
+  puVar5 = (uint *)param_2;
+  if (*(int *)(iVar4 + 0x182c) == 0) {
+    _DCBF_D3D__YAXPBKK_Z(param_3 + 4,*(undefined4 *)param_3);
+    iVar6 = 0;
+    uVar7 = 0;
+    lVar11 = param_2;
+    if (*puVar5 != 0) {
+      do {
+        puVar2 = (undefined4 *)(lVar11 + 0x10);
+        iVar3 = (int)lVar11;
+        if ((puVar2[1] & 0x3fc000) == 0x1c000) {
+          iVar6 = *(int *)*puVar2 - **(int **)(iVar3 + 0xc);
+        }
+        iVar1 = *(int *)(iVar3 + 8);
+        if ((iVar1 != 0) && (*(int *)(iVar1 + 0x24) != 0)) {
+          iVar10 = (*(uint *)(iVar3 + 0x14) >> 0x16 & 3) * 0xc + *(int *)(iVar1 + 0x24);
+          lVar8 = (longlong)(*(int *)*puVar2 - **(int **)(iVar3 + 0xc)) *
+                  (longlong)(int)(uint)*(byte *)(iVar3 + 0x14);
+          *(int *)(iVar10 + 0x14) = *(int *)(iVar10 + 0x14) + 1;
+          if (lVar8 != 0) {
+            uVar9 = lVar8 + (ulonglong)*(uint *)(iVar10 + 0x10);
+            *(uint *)(iVar10 + 0x10) = (uint)uVar9;
+            *(int *)(iVar10 + 0x18) = *(int *)(iVar10 + 0x18) + 1;
+            if ((uVar9 & 0x80000000) != 0) {
+              *(undefined4 *)(iVar4 + 0x1840) = 1;
+            }
+          }
+          *(int *)(*(int *)(iVar1 + 0x24) + 0xc) = *(int *)(*(int *)(iVar1 + 0x24) + 0xc) + iVar6;
+          if ((*(uint *)(*(int *)(iVar1 + 0x24) + 0xc) & 0x80000000) != 0) {
+            *(undefined4 *)(iVar4 + 0x1840) = 1;
+          }
+          *(uint *)(*(int *)(iVar1 + 0x24) + 8) = *(uint *)(*(int *)(iVar1 + 0x24) + 8) | 0x40000000
+          ;
+        }
+        uVar7 = uVar7 + 1;
+        lVar11 = lVar11 + 0x10;
+      } while (uVar7 < *puVar5);
+    }
+  }
+  uVar7 = 0;
+  if (*puVar5 != 0) {
+    lVar11 = param_2 + 8;
+    do {
+      if (*(int *)lVar11 != 0) {
+        _Release_RTBasicTextureInfo_D3D__QAAJXZ();
+      }
+      uVar7 = uVar7 + 1;
+      lVar11 = lVar11 + 0x10;
+    } while (uVar7 < *puVar5);
+  }
+  _Put___RecycleQueue_URTPerfCounterMipResultsBuffer_D3D___1_RTMemFreePhysicalReadWrite_2_YAXPAX_Z_D3D__QAAJPAURTPerfCounterMipResultsBuffer_2__Z
+            (iVar4 + 0x1848,param_3);
+  _Put___RecycleQueue_URTPerfCounterMipResultsDescription_D3D___1_RTDebugMemFree_2_YAXPAX_Z_D3D__QAAJPAURTPerfCounterMipResultsDescription_2__Z
+            (iVar4 + 0x1844,param_2);
+  __restgprlr_27(0);
+  return;
 }
 
 
@@ -879,35 +2003,98 @@ void _Destroy___CTSHashTable_VCRTUniqueNameDimensionsInfo_D3D__UHashParams_DB_2_
 
 
 // 82B53C60  ?Destroy@?$CTSSortedList@U?$StringWithList@URTUnusedTextureInfo@D3D@@$1?RTDebugMemAlloc@2@YAPAXK@Z$1?RTDebugMemFree@2@YAXPAX@Z@D3D@@_K$1?RTDebugMemAlloc@2@YAPAXK@Z$1?RTDebugMemFree@2@YAXPAX@Z@D3D@@QAAXXZ  (line unknown)
+// global g_AllocDebugHeap 84efdecc HighGlobal int (4)
 
 void _Destroy___CTSSortedList_U__StringWithList_URTUnusedTextureInfo_D3D___1_RTDebugMemAlloc_2_YAPAXK_Z_1_RTDebugMemFree_2_YAXPAX_Z_D3D___K_1_RTDebugMemAlloc_2_YAPAXK_Z_1_RTDebugMemFree_2_YAXPAX_Z_D3D__QAAXXZ
                (void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  undefined4 *puVar1;
+  undefined4 *puVar2;
+  undefined4 *puVar3;
+  
+  puVar3 = (undefined4 *)__savegprlr_28();
+  puVar2 = (undefined4 *)*puVar3;
+  while (puVar2 != (undefined4 *)0x0) {
+    puVar1 = (undefined4 *)*puVar2;
+    _Destroy___StringWithList_URTUnusedTextureInfo_D3D___1_RTDebugMemAlloc_2_YAPAXK_Z_1_RTDebugMemFree_2_YAXPAX_Z_D3D__QAAXXZ
+              (puVar2 + 4);
+    if (D3D::g_AllocDebugHeap == 0) {
+      XMemFree(puVar2,0x24800000);
+      puVar2 = puVar1;
+    }
+    else {
+      DmDebugFree();
+      puVar2 = puVar1;
+    }
+  }
+  *puVar3 = 0;
+  __restgprlr_28();
+  return;
 }
 
 
 // 82B53CD0  ?Destroy@?$CTSSortedList@U?$StringWithList@URTResolveTargetInfo@D3D@@$1?RTDebugMemAlloc@2@YAPAXK@Z$1?RTDebugMemFree@2@YAXPAX@Z@D3D@@_K$1?RTDebugMemAlloc@2@YAPAXK@Z$1?RTDebugMemFree@2@YAXPAX@Z@D3D@@QAAXXZ  (line unknown)
+// global g_AllocDebugHeap 84efdecc HighGlobal int (4)
 
 void _Destroy___CTSSortedList_U__StringWithList_URTResolveTargetInfo_D3D___1_RTDebugMemAlloc_2_YAPAXK_Z_1_RTDebugMemFree_2_YAXPAX_Z_D3D___K_1_RTDebugMemAlloc_2_YAPAXK_Z_1_RTDebugMemFree_2_YAXPAX_Z_D3D__QAAXXZ
                (void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  undefined4 *puVar1;
+  undefined4 *puVar2;
+  undefined4 *puVar3;
+  
+  puVar3 = (undefined4 *)__savegprlr_28();
+  puVar2 = (undefined4 *)*puVar3;
+  while (puVar2 != (undefined4 *)0x0) {
+    puVar1 = (undefined4 *)*puVar2;
+    _Destroy___StringWithList_URTResolveTargetInfo_D3D___1_RTDebugMemAlloc_2_YAPAXK_Z_1_RTDebugMemFree_2_YAXPAX_Z_D3D__QAAXXZ
+              (puVar2 + 4);
+    if (D3D::g_AllocDebugHeap == 0) {
+      XMemFree(puVar2,0x24800000);
+      puVar2 = puVar1;
+    }
+    else {
+      DmDebugFree();
+      puVar2 = puVar1;
+    }
+  }
+  *puVar3 = 0;
+  __restgprlr_28();
+  return;
 }
 
 
 // 82B53D40  ?Destroy@?$CTSSortedList@U?$StringWithList@VCRTUniqueNameDimensionsInfo@D3D@@$1?RTDebugMemAlloc@2@YAPAXK@Z$1?RTDebugMemFree@2@YAXPAX@Z@D3D@@_K$1?RTDebugMemAlloc@2@YAPAXK@Z$1?RTDebugMemFree@2@YAXPAX@Z@D3D@@QAAXXZ  (line unknown)
+// global g_AllocDebugHeap 84efdecc HighGlobal int (4)
 
 void _Destroy___CTSSortedList_U__StringWithList_VCRTUniqueNameDimensionsInfo_D3D___1_RTDebugMemAlloc_2_YAPAXK_Z_1_RTDebugMemFree_2_YAXPAX_Z_D3D___K_1_RTDebugMemAlloc_2_YAPAXK_Z_1_RTDebugMemFree_2_YAXPAX_Z_D3D__QAAXXZ
                (void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  undefined4 *puVar1;
+  undefined4 *puVar2;
+  undefined4 *puVar3;
+  
+  puVar3 = (undefined4 *)__savegprlr_28();
+  puVar2 = (undefined4 *)*puVar3;
+  while (puVar2 != (undefined4 *)0x0) {
+    puVar1 = (undefined4 *)*puVar2;
+    _Destroy___StringWithList_VCRTUniqueNameDimensionsInfo_D3D___1_RTDebugMemAlloc_2_YAPAXK_Z_1_RTDebugMemFree_2_YAXPAX_Z_D3D__QAAXXZ
+              (puVar2 + 4);
+    if (D3D::g_AllocDebugHeap == 0) {
+      XMemFree(puVar2,0x24800000);
+      puVar2 = puVar1;
+    }
+    else {
+      DmDebugFree();
+      puVar2 = puVar1;
+    }
+  }
+  *puVar3 = 0;
+  __restgprlr_28();
+  return;
 }
 
 
@@ -944,42 +2131,170 @@ void _Destroy___RecycleQueue_URTPerfCounterMipResultsDescription_D3D___1_RTDebug
 
 
 // 82B53E70  ?FindOrAdd@?$CStringHashOfLists@URTUnusedTextureInfo@D3D@@$1?RTDebugMemAlloc@2@YAPAXK@Z$1?RTDebugMemFree@2@YAXPAX@Z@D3D@@QAAPAURTUnusedTextureInfo@2@PBD_K@Z  (line unknown)
+// global g_AllocDebugHeap 84efdecc HighGlobal int (4)
 
 void _FindOrAdd___CStringHashOfLists_URTUnusedTextureInfo_D3D___1_RTDebugMemAlloc_2_YAPAXK_Z_1_RTDebugMemFree_2_YAXPAX_Z_D3D__QAAPAURTUnusedTextureInfo_2_PBD_K_Z
-               (void)
+               (undefined8 param_1,longlong param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  longlong lVar1;
+  ulonglong uVar2;
+  int *piVar4;
+  undefined8 uVar3;
+  char *pcVar5;
+  
+  lVar1 = __savegprlr_27();
+  uVar2 = _GetHashOfString_D3D__YA_KPBD_Z(param_2);
+  piVar4 = (int *)_FindOrAdd___CTSSortedList_U__StringWithList_URTUnusedTextureInfo_D3D___1_RTDebugMemAlloc_2_YAPAXK_Z_1_RTDebugMemFree_2_YAXPAX_Z_D3D___K_1_RTDebugMemAlloc_2_YAPAXK_Z_1_RTDebugMemFree_2_YAXPAX_Z_D3D__QAAPAU__StringWithList_URTUnusedTextureInfo_D3D___1_RTDebugMemAlloc_2_YAPAXK_Z_1_RTDebugMemFree_2_YAXPAX_Z_2__K_Z
+                            ((uVar2 & 0xff) * 4 + lVar1,uVar2);
+  if (piVar4 == (int *)0x0) {
+LAB_82b53eac:
+    uVar3 = 0;
+  }
+  else {
+    lVar1 = param_2;
+    if (*piVar4 == 0) {
+      do {
+        pcVar5 = (char *)lVar1;
+        lVar1 = lVar1 + 1;
+      } while (*pcVar5 != '\0');
+      lVar1 = ((lVar1 - param_2) - 1U & 0xffffffff) + 1;
+      if (D3D::g_AllocDebugHeap == 0) {
+        uVar2 = XMemAlloc(lVar1,0x64800000);
+        if (uVar2 == 0) {
+          uVar3 = 0xffffffff821e1680;
+          goto LAB_82b53f2c;
+        }
+      }
+      else {
+        uVar2 = DmDebugAlloc();
+        if (uVar2 == 0) {
+          uVar3 = 0xffffffff821e1694;
+LAB_82b53f2c:
+          _DefaultTextureTrackerErrorCallback_D3D__YAXPBD_Z(uVar3);
+        }
+      }
+      *piVar4 = (int)(void *)uVar2;
+      if ((uVar2 & 0xffffffff) == 0) goto LAB_82b53eac;
+      memcpy((void *)uVar2,(void *)param_2,(size_t)lVar1);
+    }
+    uVar3 = _FindOrAdd___CTSSortedList_URTUnusedTextureInfo_D3D___K_1_RTDebugMemAlloc_2_YAPAXK_Z_1_RTDebugMemFree_2_YAXPAX_Z_D3D__QAAPAURTUnusedTextureInfo_2__K_Z
+                      (piVar4 + 1,param_3);
+  }
+  __restgprlr_27(uVar3);
+  return;
 }
 
 
-// 82B53F70  FindOrAdd  (line unknown)
+// 82B53F70  ?FindOrAdd@?$CStringHashOfLists@URTResolveTargetInfo@D3D@@$1?RTDebugMemAlloc@2@YAPAXK@Z$1?RTDebugMemFree@2@YAXPAX@Z@D3D@@QAAPAURTResolveTargetInfo@2@PBD_K@Z  (line unknown)
+// global g_AllocDebugHeap 84efdecc HighGlobal int (4)
 
-/* public: struct D3D::RTResolveTargetInfo * __cdecl D3D::CStringHashOfLists<struct
-   D3D::RTResolveTargetInfo,&void * __cdecl D3D::RTDebugMemAlloc(unsigned long),&void __cdecl
-   D3D::RTDebugMemFree(void *)>::FindOrAdd(char const *,unsigned __int64) */
-
-RTResolveTargetInfo * __thiscall
-D3D::
-CStringHashOfLists<D3D::RTResolveTargetInfo,&void*___cdecl_D3D::RTDebugMemAlloc(unsigned_long),&void___cdecl_D3D::RTDebugMemFree(void*)>
-::FindOrAdd(CStringHashOfLists<D3D::RTResolveTargetInfo,&void*___cdecl_D3D::RTDebugMemAlloc(unsigned_long),&void___cdecl_D3D::RTDebugMemFree(void*)>
-            *this,char *param_1,__uint64 param_2)
+void _FindOrAdd___CStringHashOfLists_URTResolveTargetInfo_D3D___1_RTDebugMemAlloc_2_YAPAXK_Z_1_RTDebugMemFree_2_YAXPAX_Z_D3D__QAAPAURTResolveTargetInfo_2_PBD_K_Z
+               (undefined8 param_1,longlong param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27(this,param_1);
+  longlong lVar1;
+  ulonglong uVar2;
+  int *piVar4;
+  undefined8 uVar3;
+  char *pcVar5;
+  
+  lVar1 = __savegprlr_27();
+  uVar2 = _GetHashOfString_D3D__YA_KPBD_Z(param_2);
+  piVar4 = (int *)_FindOrAdd___CTSSortedList_U__StringWithList_URTResolveTargetInfo_D3D___1_RTDebugMemAlloc_2_YAPAXK_Z_1_RTDebugMemFree_2_YAXPAX_Z_D3D___K_1_RTDebugMemAlloc_2_YAPAXK_Z_1_RTDebugMemFree_2_YAXPAX_Z_D3D__QAAPAU__StringWithList_URTResolveTargetInfo_D3D___1_RTDebugMemAlloc_2_YAPAXK_Z_1_RTDebugMemFree_2_YAXPAX_Z_2__K_Z
+                            ((uVar2 & 0xff) * 4 + lVar1,uVar2);
+  if (piVar4 == (int *)0x0) {
+LAB_82b53fac:
+    uVar3 = 0;
+  }
+  else {
+    lVar1 = param_2;
+    if (*piVar4 == 0) {
+      do {
+        pcVar5 = (char *)lVar1;
+        lVar1 = lVar1 + 1;
+      } while (*pcVar5 != '\0');
+      lVar1 = ((lVar1 - param_2) - 1U & 0xffffffff) + 1;
+      if (D3D::g_AllocDebugHeap == 0) {
+        uVar2 = XMemAlloc(lVar1,0x64800000);
+        if (uVar2 == 0) {
+          uVar3 = 0xffffffff821e1680;
+          goto LAB_82b5402c;
+        }
+      }
+      else {
+        uVar2 = DmDebugAlloc();
+        if (uVar2 == 0) {
+          uVar3 = 0xffffffff821e1694;
+LAB_82b5402c:
+          _DefaultTextureTrackerErrorCallback_D3D__YAXPBD_Z(uVar3);
+        }
+      }
+      *piVar4 = (int)(void *)uVar2;
+      if ((uVar2 & 0xffffffff) == 0) goto LAB_82b53fac;
+      memcpy((void *)uVar2,(void *)param_2,(size_t)lVar1);
+    }
+    uVar3 = _FindOrAdd___CTSSortedList_URTResolveTargetInfo_D3D___K_1_RTDebugMemAlloc_2_YAPAXK_Z_1_RTDebugMemFree_2_YAXPAX_Z_D3D__QAAPAURTResolveTargetInfo_2__K_Z
+                      (piVar4 + 1,param_3);
+  }
+  __restgprlr_27(uVar3);
+  return;
 }
 
 
 // 82B54070  ?FindOrAdd@?$CStringHashOfLists@VCRTUniqueNameDimensionsInfo@D3D@@$1?RTDebugMemAlloc@2@YAPAXK@Z$1?RTDebugMemFree@2@YAXPAX@Z@D3D@@QAAPAVCRTUniqueNameDimensionsInfo@2@PBD_K@Z  (line unknown)
+// global g_AllocDebugHeap 84efdecc HighGlobal int (4)
 
 void _FindOrAdd___CStringHashOfLists_VCRTUniqueNameDimensionsInfo_D3D___1_RTDebugMemAlloc_2_YAPAXK_Z_1_RTDebugMemFree_2_YAXPAX_Z_D3D__QAAPAVCRTUniqueNameDimensionsInfo_2_PBD_K_Z
-               (void)
+               (undefined8 param_1,longlong param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  longlong lVar1;
+  ulonglong uVar2;
+  int *piVar4;
+  undefined8 uVar3;
+  char *pcVar5;
+  
+  lVar1 = __savegprlr_27();
+  uVar2 = _GetHashOfString_D3D__YA_KPBD_Z(param_2);
+  piVar4 = (int *)_FindOrAdd___CTSSortedList_U__StringWithList_VCRTUniqueNameDimensionsInfo_D3D___1_RTDebugMemAlloc_2_YAPAXK_Z_1_RTDebugMemFree_2_YAXPAX_Z_D3D___K_1_RTDebugMemAlloc_2_YAPAXK_Z_1_RTDebugMemFree_2_YAXPAX_Z_D3D__QAAPAU__StringWithList_VCRTUniqueNameDimensionsInfo_D3D___1_RTDebugMemAlloc_2_YAPAXK_Z_1_RTDebugMemFree_2_YAXPAX_Z_2__K_Z
+                            ((uVar2 & 0xff) * 4 + lVar1,uVar2);
+  if (piVar4 == (int *)0x0) {
+LAB_82b540ac:
+    uVar3 = 0;
+  }
+  else {
+    lVar1 = param_2;
+    if (*piVar4 == 0) {
+      do {
+        pcVar5 = (char *)lVar1;
+        lVar1 = lVar1 + 1;
+      } while (*pcVar5 != '\0');
+      lVar1 = ((lVar1 - param_2) - 1U & 0xffffffff) + 1;
+      if (D3D::g_AllocDebugHeap == 0) {
+        uVar2 = XMemAlloc(lVar1,0x64800000);
+        if (uVar2 == 0) {
+          uVar3 = 0xffffffff821e1680;
+          goto LAB_82b5412c;
+        }
+      }
+      else {
+        uVar2 = DmDebugAlloc();
+        if (uVar2 == 0) {
+          uVar3 = 0xffffffff821e1694;
+LAB_82b5412c:
+          _DefaultTextureTrackerErrorCallback_D3D__YAXPBD_Z(uVar3);
+        }
+      }
+      *piVar4 = (int)(void *)uVar2;
+      if ((uVar2 & 0xffffffff) == 0) goto LAB_82b540ac;
+      memcpy((void *)uVar2,(void *)param_2,(size_t)lVar1);
+    }
+    uVar3 = _FindOrAdd___CTSSortedList_VCRTUniqueNameDimensionsInfo_D3D___K_1_RTDebugMemAlloc_2_YAPAXK_Z_1_RTDebugMemFree_2_YAXPAX_Z_D3D__QAAPAVCRTUniqueNameDimensionsInfo_2__K_Z
+                      (piVar4 + 1,param_3);
+  }
+  __restgprlr_27(uVar3);
+  return;
 }
 
 
@@ -1042,56 +2357,342 @@ void _Destroy___CTSHashTable_U__StringWithList_VCRTUniqueNameDimensionsInfo_D3D_
 
 // 82B54260  ?FindOrMakeResultsObject@CRTResultsTracker@D3D@@AAAJPAURTBasicTextureInfo@2@_KK@Z  (line unknown)
 
-void _FindOrMakeResultsObject_CRTResultsTracker_D3D__AAAJPAURTBasicTextureInfo_2__KK_Z(void)
+void _FindOrMakeResultsObject_CRTResultsTracker_D3D__AAAJPAURTBasicTextureInfo_2__KK_Z
+               (undefined8 param_1,int param_2,undefined8 param_3,undefined8 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  longlong lVar1;
+  undefined4 *puVar4;
+  undefined8 uVar2;
+  longlong lVar3;
+  ulonglong uVar5;
+  
+  lVar1 = __savegprlr_28();
+  if (*(int *)(param_2 + 0x20) == 0) {
+    uVar5 = (ulonglong)*(uint *)(param_2 + 0x1c) * 0xd13f8c63 +
+            (ulonglong)*(uint *)(param_2 + 0x18) * 0x2c8b779b;
+    puVar4 = (undefined4 *)
+             _FindOrAdd___CTSSortedList_VCRTUniqueNameDimensionsInfo_D3D___K_1_RTDebugMemAlloc_2_YAPAXK_Z_1_RTDebugMemFree_2_YAXPAX_Z_D3D__QAAPAVCRTUniqueNameDimensionsInfo_2__K_Z
+                       (((~(uVar5 >> 0x18) & 0xff ^ uVar5 >> 0x20 & 0xff) + 0x400) * 4 + lVar1,
+                        *(undefined8 *)(param_2 + 0x18));
+  }
+  else {
+    puVar4 = (undefined4 *)
+             _FindOrAdd___CStringHashOfLists_VCRTUniqueNameDimensionsInfo_D3D___1_RTDebugMemAlloc_2_YAPAXK_Z_1_RTDebugMemFree_2_YAXPAX_Z_D3D__QAAPAVCRTUniqueNameDimensionsInfo_2_PBD_K_Z
+                       (lVar1 + 0x1400);
+  }
+  if (puVar4 != (undefined4 *)0x0) {
+    *puVar4 = 0xffffff;
+    lVar3 = _FindOrAdd_CRTUniqueNameDimensionsInfo_D3D__QAAPAURTTextureUsageResults_2__KK_Z
+                      (puVar4,param_3,param_4);
+    if (lVar3 != 0) {
+      _UpdateUsageCreationTime_CRTResultsTracker_D3D__AAAXPAURTTextureUsageResults_2__K_Z
+                (lVar1,lVar3,*(undefined8 *)(param_2 + 0x30));
+      *(int *)(param_2 + 0x24) = (int)lVar3;
+      uVar2 = 0;
+      goto LAB_82b54344;
+    }
+  }
+  uVar2 = 0xffffffff8007000e;
+LAB_82b54344:
+  __restgprlr_28(uVar2);
+  return;
 }
 
 
-// 82B54350  FindOrMakeResultsObject2  (line unknown)
+// 82B54350  ?FindOrMakeResultsObject2@CRTResultsTracker@D3D@@AAAJPAURTBasicTextureInfo@2@PA_KK@Z  (line unknown)
 
-/* private: long __cdecl D3D::CRTResultsTracker::FindOrMakeResultsObject2(struct
-   D3D::RTBasicTextureInfo *,unsigned __int64 *,unsigned long) */
-
-long __thiscall
-D3D::CRTResultsTracker::FindOrMakeResultsObject2
-          (CRTResultsTracker *this,RTBasicTextureInfo *param_1,__uint64 *param_2,ulong param_3)
+void _FindOrMakeResultsObject2_CRTResultsTracker_D3D__AAAJPAURTBasicTextureInfo_2_PA_KK_Z
+               (undefined8 param_1,int param_2,undefined8 param_3,undefined8 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28(this,param_1,param_2,param_3);
+  longlong lVar1;
+  undefined4 *puVar4;
+  undefined8 uVar2;
+  longlong lVar3;
+  ulonglong uVar5;
+  
+  lVar1 = __savegprlr_28();
+  if (*(int *)(param_2 + 0x20) == 0) {
+    uVar5 = (ulonglong)*(uint *)(param_2 + 0x1c) * 0xd13f8c63 +
+            (ulonglong)*(uint *)(param_2 + 0x18) * 0x2c8b779b;
+    puVar4 = (undefined4 *)
+             _FindOrAdd___CTSSortedList_VCRTUniqueNameDimensionsInfo_D3D___K_1_RTDebugMemAlloc_2_YAPAXK_Z_1_RTDebugMemFree_2_YAXPAX_Z_D3D__QAAPAVCRTUniqueNameDimensionsInfo_2__K_Z
+                       (((~(uVar5 >> 0x18) & 0xff ^ uVar5 >> 0x20 & 0xff) + 0x400) * 4 + lVar1,
+                        *(undefined8 *)(param_2 + 0x18));
+  }
+  else {
+    puVar4 = (undefined4 *)
+             _FindOrAdd___CStringHashOfLists_VCRTUniqueNameDimensionsInfo_D3D___1_RTDebugMemAlloc_2_YAPAXK_Z_1_RTDebugMemFree_2_YAXPAX_Z_D3D__QAAPAVCRTUniqueNameDimensionsInfo_2_PBD_K_Z
+                       (lVar1 + 0x1400);
+  }
+  if (puVar4 != (undefined4 *)0x0) {
+    *puVar4 = 0xffffff;
+    lVar3 = _FindOrAdd2_CRTUniqueNameDimensionsInfo_D3D__QAAPAURTTextureUsageResults_2_PA_KK_Z
+                      (puVar4,param_3,param_4);
+    if (lVar3 != 0) {
+      _UpdateUsageCreationTime_CRTResultsTracker_D3D__AAAXPAURTTextureUsageResults_2__K_Z
+                (lVar1,lVar3,*(undefined8 *)(param_2 + 0x30));
+      *(int *)(param_2 + 0x24) = (int)lVar3;
+      uVar2 = 0;
+      goto LAB_82b54434;
+    }
+  }
+  uVar2 = 0xffffffff8007000e;
+LAB_82b54434:
+  __restgprlr_28(uVar2);
+  return;
 }
 
 
 // 82B54440  ?ProcessThumbnailForHash@CRTResultsTracker@D3D@@AAAJPAURTPendingThumbnailInfo@2@@Z  (line unknown)
+// global g_AllocDebugHeap 84efdecc HighGlobal int (4)
 
-void _ProcessThumbnailForHash_CRTResultsTracker_D3D__AAAJPAURTPendingThumbnailInfo_2__Z(void)
+void _ProcessThumbnailForHash_CRTResultsTracker_D3D__AAAJPAURTPendingThumbnailInfo_2__Z
+               (undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  int iVar1;
+  uint uVar2;
+  int iVar3;
+  int iVar5;
+  longlong lVar4;
+  uint uVar6;
+  undefined8 uVar7;
+  int local_30;
+  
+  iVar5 = __savegprlr_28();
+  uVar7 = 0;
+  iVar3 = (int)param_2;
+  if (*(int *)(iVar5 + 0x182c) == 0) {
+    local_30 = *(int *)(iVar3 + 0xc);
+    lVar4 = _GenerateHashOfThumbnail_CRTResultsTracker_D3D__AAA_KPAURTPendingThumbnailInfo_2__Z
+                      (iVar5,param_2);
+    iVar1 = *(int *)(local_30 + 0x24);
+    if (iVar1 == 0) {
+      uVar7 = _FindOrMakeResultsObject_CRTResultsTracker_D3D__AAAJPAURTBasicTextureInfo_2__KK_Z
+                        (iVar5,local_30,lVar4,*(uint *)(iVar3 + 4) >> 0x17 & 0x1f);
+    }
+    else {
+      uVar6 = *(uint *)(iVar3 + 4) >> 0x17 & 0x1f;
+      uVar2 = 1 << uVar6;
+      if ((*(uint *)(iVar1 + 0x40) >> 5 & uVar2 & 0xf) == 0) {
+        uVar6 = *(uint *)(*(int *)(local_30 + 0x24) + 0x40);
+        *(uint *)(*(int *)(local_30 + 0x24) + 0x40) =
+             uVar6 & 0xfffffe1f | (uVar2 << 5 | uVar6) & 0x1e0;
+      }
+      else {
+        if (lVar4 == *(longlong *)((uVar6 + 10) * 8 + iVar1)) goto LAB_82b54538;
+        *(uint *)(*(int *)(local_30 + 0x24) + 0x48) =
+             *(uint *)(*(int *)(local_30 + 0x24) + 0x48) | 0x80000000;
+      }
+      *(longlong *)(((*(uint *)(iVar3 + 4) >> 0x17 & 0x1f) + 10) * 8 + *(int *)(local_30 + 0x24)) =
+           lVar4;
+      *(uint *)(*(int *)(local_30 + 0x24) + 8) =
+           *(uint *)(*(int *)(local_30 + 0x24) + 8) | 0x80000000;
+    }
+  }
+LAB_82b54538:
+  iVar5 = *(int *)(iVar3 + 8);
+  if (iVar5 != 0) {
+    if (D3D::g_AllocDebugHeap == 0) {
+      XMemFree(iVar5,0xffffffffa1800000);
+    }
+    else {
+      MmFreePhysicalMemory(3,iVar5);
+    }
+  }
+  *(undefined4 *)(iVar3 + 8) = 0;
+  _Release_RTBasicTextureInfo_D3D__QAAJXZ(local_30);
+  __restgprlr_28(uVar7);
+  return;
 }
 
 
 // 82B54590  ?ProcessThumbnailForHash2@CRTResultsTracker@D3D@@AAAJPAURTPendingThumbnailInfo@2@@Z  (line unknown)
+// global g_AllocDebugHeap 84efdecc HighGlobal int (4)
 
-void _ProcessThumbnailForHash2_CRTResultsTracker_D3D__AAAJPAURTPendingThumbnailInfo_2__Z(void)
+void _ProcessThumbnailForHash2_CRTResultsTracker_D3D__AAAJPAURTPendingThumbnailInfo_2__Z
+               (undefined8 param_1,longlong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  uint uVar1;
+  uint uVar2;
+  int iVar3;
+  int iVar4;
+  longlong *plVar5;
+  longlong lVar6;
+  longlong lVar7;
+  longlong lVar8;
+  longlong lVar9;
+  longlong lVar10;
+  int local_50;
+  longlong local_40;
+  undefined8 local_38;
+  
+  iVar4 = __savegprlr_27();
+  lVar9 = 0;
+  iVar3 = (int)param_2;
+  if (*(int *)(iVar4 + 0x182c) == 0) {
+    local_50 = *(int *)(iVar3 + 0xc);
+    local_40 = _GenerateHashOfThumbnail_CRTResultsTracker_D3D__AAA_KPAURTPendingThumbnailInfo_2__Z
+                         (iVar4,param_2);
+    local_38 = _GenerateHashOfThumbnail_CRTResultsTracker_D3D__AAA_KPAURTPendingThumbnailInfo_2__Z
+                         (iVar4,param_2 + 0x10);
+    if ((*(int *)(local_50 + 0x24) != 0) ||
+       (lVar9 = _FindOrMakeResultsObject2_CRTResultsTracker_D3D__AAAJPAURTBasicTextureInfo_2_PA_KK_Z
+                          (iVar4,local_50,&local_40,*(uint *)(iVar3 + 4) >> 0x17 & 0x1f), -1 < lVar9
+       )) {
+      lVar8 = 0;
+      plVar5 = &local_40;
+      lVar10 = 2;
+      do {
+        lVar6 = ((ulonglong)(*(uint *)(iVar3 + 4) >> 0x17) & 0x1f) + lVar8;
+        uVar2 = 1 << ((uint)lVar6 & 0x3f);
+        if ((*(uint *)(*(int *)(local_50 + 0x24) + 0x40) >> 5 & uVar2 & 0xf) == 0) {
+          lVar6 = *plVar5;
+          uVar1 = *(uint *)(*(int *)(local_50 + 0x24) + 0x40);
+          *(uint *)(*(int *)(local_50 + 0x24) + 0x40) =
+               uVar1 & 0xfffffe1f | (uVar2 << 5 | uVar1) & 0x1e0;
+          *(longlong *)
+           ((int)((((ulonglong)(*(uint *)(iVar3 + 4) >> 0x17) & 0x1f) + lVar8 + 10 & 0xffffffff) <<
+                 3) + *(int *)(local_50 + 0x24)) = lVar6;
+LAB_82b546c8:
+          *(uint *)(*(int *)(local_50 + 0x24) + 8) =
+               *(uint *)(*(int *)(local_50 + 0x24) + 8) | 0x80000000;
+        }
+        else {
+          lVar7 = *plVar5;
+          if (lVar7 != *(longlong *)
+                        ((int)((lVar6 + 10U & 0xffffffff) << 3) + *(int *)(local_50 + 0x24))) {
+            *(uint *)(*(int *)(local_50 + 0x24) + 0x48) =
+                 *(uint *)(*(int *)(local_50 + 0x24) + 0x48) | 0x80000000;
+            *(longlong *)
+             ((int)((((ulonglong)(*(uint *)(iVar3 + 4) >> 0x17) & 0x1f) + lVar8 + 10 & 0xffffffff)
+                   << 3) + *(int *)(local_50 + 0x24)) = lVar7;
+            goto LAB_82b546c8;
+          }
+        }
+        lVar8 = lVar8 + 1;
+        plVar5 = plVar5 + 1;
+        lVar10 = lVar10 + -1;
+      } while (lVar10 != 0);
+      *(uint *)(*(int *)(local_50 + 0x24) + 8) =
+           *(uint *)(*(int *)(local_50 + 0x24) + 8) | 0x80000000;
+    }
+  }
+  iVar4 = *(int *)(iVar3 + 8);
+  if (iVar4 != 0) {
+    if (D3D::g_AllocDebugHeap == 0) {
+      XMemFree(iVar4,0xffffffffa1800000);
+    }
+    else {
+      MmFreePhysicalMemory(3,iVar4);
+    }
+  }
+  iVar4 = *(int *)(iVar3 + 0x18);
+  *(undefined4 *)(iVar3 + 8) = 0;
+  if (iVar4 != 0) {
+    if (D3D::g_AllocDebugHeap == 0) {
+      XMemFree(iVar4,0xffffffffa1800000);
+    }
+    else {
+      MmFreePhysicalMemory(3,iVar4);
+    }
+  }
+  *(undefined4 *)(iVar3 + 0x18) = 0;
+  _Release_RTBasicTextureInfo_D3D__QAAJXZ(local_50);
+  __restgprlr_27(lVar9);
+  return;
 }
 
 
 // 82B54780  ?ProcessResolveData@CRTResultsTracker@D3D@@AAAJPAURTResolveTargetUsageBuffer@2@@Z  (line unknown)
+// global g_AllocDebugHeap 84efdecc HighGlobal int (4)
 
-void _ProcessResolveData_CRTResultsTracker_D3D__AAAJPAURTResolveTargetUsageBuffer_2__Z(void)
+void _ProcessResolveData_CRTResultsTracker_D3D__AAAJPAURTResolveTargetUsageBuffer_2__Z
+               (undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  int iVar1;
+  longlong lVar2;
+  uint *puVar3;
+  uint uVar4;
+  ulonglong uVar5;
+  uint uVar6;
+  int iVar7;
+  ulonglong uVar8;
+  
+  lVar2 = __savegprlr_27();
+  if (*(int *)((int)lVar2 + 0x182c) == 0) {
+    iVar7 = 1;
+    uVar8 = param_2;
+    do {
+      iVar1 = *(int *)(uVar8 + 8);
+      if (iVar1 == 0) break;
+      if (*(int *)(iVar1 + 0x24) == 0) {
+        if (*(int *)(iVar1 + 0x20) == 0) {
+          uVar5 = (ulonglong)*(uint *)(iVar1 + 0x1c) * 0xd13f8c63 +
+                  (ulonglong)*(uint *)(iVar1 + 0x18) * 0x2c8b779b;
+          puVar3 = (uint *)_FindOrAdd___CTSSortedList_URTResolveTargetInfo_D3D___K_1_RTDebugMemAlloc_2_YAPAXK_Z_1_RTDebugMemFree_2_YAXPAX_Z_D3D__QAAPAURTResolveTargetInfo_2__K_Z
+                                     (((~(uVar5 >> 0x18) & 0xff ^ uVar5 >> 0x20 & 0xff) + 0x200) * 4
+                                      + lVar2,*(undefined8 *)(iVar1 + 0x18));
+        }
+        else {
+          puVar3 = (uint *)_FindOrAdd___CStringHashOfLists_URTResolveTargetInfo_D3D___1_RTDebugMemAlloc_2_YAPAXK_Z_1_RTDebugMemFree_2_YAXPAX_Z_D3D__QAAPAURTResolveTargetInfo_2_PBD_K_Z
+                                     (lVar2 + 0xc00);
+        }
+        uVar6 = puVar3[1];
+        if (((uVar6 & 0xf) == 0) && ((uVar6 & 0xf0) == 0)) {
+          puVar3[1] = *(uint *)(iVar1 + 0xc) >> 0x11 & 0xf | uVar6 & 0xfffffff0;
+          puVar3[1] = *(uint *)(iVar1 + 0xc) >> 0x11 & 0xf0 | puVar3[1] & 0xffffff0f;
+        }
+        else {
+          uVar4 = *(uint *)(iVar1 + 0xc) >> 0x11 & 0xf;
+          if (uVar4 < (uVar6 & 0xf)) {
+            puVar3[1] = uVar6 & 0xfffffff0 | uVar4;
+          }
+          if ((puVar3[1] & 0xf0) < (*(uint *)(iVar1 + 0xc) >> 0x11 & 0xf0)) {
+            puVar3[1] = *(uint *)(iVar1 + 0xc) >> 0x11 & 0xf0 | puVar3[1] & 0xffffff0f;
+          }
+        }
+        uVar6 = (~*(uint *)(iVar1 + 0x2c) & 0x20) << 0x19 | *puVar3;
+        *puVar3 = uVar6;
+        uVar6 = (~*(uint *)(iVar1 + 0x2c) & 0x40) << 0x19 | uVar6;
+        *puVar3 = uVar6;
+        puVar3[2] = (uint)((ulonglong)*(undefined8 *)(iVar1 + 0x30) >> 0x20);
+        puVar3[3] = (uint)*(undefined8 *)(iVar1 + 0x30);
+        iVar1 = *(int *)((int)uVar8 + 0xc);
+        *puVar3 = uVar6 | 0x20000000;
+        puVar3[4] = iVar1 + puVar3[4];
+      }
+      else if ((*(uint *)(*(int *)(iVar1 + 0x24) + 0x48) & 0x40000000) == 0) {
+        *(uint *)(*(int *)(iVar1 + 0x24) + 0x48) =
+             *(uint *)(*(int *)(iVar1 + 0x24) + 0x48) | 0x40000000;
+        *(uint *)(*(int *)(iVar1 + 0x24) + 8) = *(uint *)(*(int *)(iVar1 + 0x24) + 8) | 0x80000000;
+      }
+      iVar7 = iVar7 + 1;
+      uVar8 = uVar8 + 8;
+    } while (iVar7 < 0x100);
+  }
+  if ((param_2 & 0xffffffff) != 0) {
+    iVar7 = 1;
+    uVar8 = param_2;
+    do {
+      uVar8 = uVar8 + 8;
+      if (*(int *)uVar8 == 0) break;
+      _Release_RTBasicTextureInfo_D3D__QAAJXZ();
+      iVar7 = iVar7 + 1;
+    } while (iVar7 < 0x100);
+    if (D3D::g_AllocDebugHeap == 0) {
+      XMemFree(param_2,0x24800000);
+    }
+    else {
+      DmDebugFree();
+    }
+  }
+  __restgprlr_27(0);
+  return;
 }
 
 
@@ -1151,44 +2752,340 @@ void _AddUnusedTexture_CRTResultsTracker_D3D__QAAXPAURTBasicTextureInfo_2__Z
 
 
 // 82B54B08  ?DrainUnusedTextureQueue@CRTResultsTracker@D3D@@QAAJXZ  (line unknown)
+// global DAT_82eb2984 82eb2984 HighGlobal undefined * (4)
+// global g_AllocDebugHeap 84efdecc HighGlobal int (4)
 
 void _DrainUnusedTextureQueue_CRTResultsTracker_D3D__QAAJXZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  int iVar1;
+  int iVar2;
+  int local_30 [12];
+  
+  iVar1 = __savegprlr_29();
+  iVar2 = (*DAT_82eb2984)(*(undefined4 *)(iVar1 + 0x1804),local_30);
+  while ((-1 < iVar2 && (local_30[0] != 0))) {
+    _AddUnusedTexture_CRTResultsTracker_D3D__QAAXPAURTBasicTextureInfo_2__Z(iVar1);
+    if (*(int *)(local_30[0] + 0x20) != 0) {
+      if (D3D::g_AllocDebugHeap == 0) {
+        XMemFree(*(undefined4 *)(local_30[0] + 0x20),0x24800000);
+      }
+      else {
+        DmDebugFree();
+      }
+      *(undefined4 *)(local_30[0] + 0x20) = 0;
+    }
+    if (D3D::g_AllocDebugHeap == 0) {
+      XMemFree(local_30[0],0x24800000);
+    }
+    else {
+      DmDebugFree();
+    }
+    iVar2 = (*DAT_82eb2984)(*(undefined4 *)(iVar1 + 0x1804),local_30);
+  }
+  __restgprlr_29(0);
+  return;
 }
 
 
 // 82B54BE0  ?Destroy@CRTResultsTracker@D3D@@AAAXXZ  (line unknown)
+// global DAT_82eb295c 82eb295c HighGlobal uint (4)
+// global DAT_82eb297c 82eb297c HighGlobal undefined * (4)
+// global DAT_82eb296c 82eb296c HighGlobal undefined4 (4)
+// global g_AllocDebugHeap 84efdecc HighGlobal int (4)
+// global DAT_82eb2930 82eb2930 HighGlobal HANDLE (4)
 
 void _Destroy_CRTResultsTracker_D3D__AAAXXZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  int iVar1;
+  BOOL BVar2;
+  undefined4 local_30;
+  char local_2c;
+  
+  iVar1 = __savegprlr_29();
+  __0AutoCriticalSection_D3D__QAA_PAU_RTL_CRITICAL_SECTION___Z
+            (&local_30,(ulonglong)DAT_82eb295c + 0x7c08);
+  _Destroy___CTSHashTable_URTUnusedTextureInfo_D3D__UHashParams_DB_2__1_RTDebugMemAlloc_2_YAPAXK_Z_1_RTDebugMemFree_2_YAXPAX_Z_D3D__QAAXXZ
+            (iVar1);
+  _Destroy___CTSHashTable_U__StringWithList_URTUnusedTextureInfo_D3D___1_RTDebugMemAlloc_2_YAPAXK_Z_1_RTDebugMemFree_2_YAXPAX_Z_D3D__UHashParams_DB_2__1_RTDebugMemAlloc_2_YAPAXK_Z_1_RTDebugMemFree_2_YAXPAX_Z_D3D__QAAXXZ
+            (iVar1 + 0x400);
+  _Destroy___CTSHashTable_VCRTUniqueNameDimensionsInfo_D3D__UHashParams_DB_2__1_RTDebugMemAlloc_2_YAPAXK_Z_1_RTDebugMemFree_2_YAXPAX_Z_D3D__QAAXXZ
+            (iVar1 + 0x1000);
+  _Destroy___CTSHashTable_U__StringWithList_VCRTUniqueNameDimensionsInfo_D3D___1_RTDebugMemAlloc_2_YAPAXK_Z_1_RTDebugMemFree_2_YAXPAX_Z_D3D__UHashParams_DB_2__1_RTDebugMemAlloc_2_YAPAXK_Z_1_RTDebugMemFree_2_YAXPAX_Z_D3D__QAAXXZ
+            (iVar1 + 0x1400);
+  _Destroy___CTSHashTable_URTResolveTargetInfo_D3D__UHashParams_DB_2__1_RTDebugMemAlloc_2_YAPAXK_Z_1_RTDebugMemFree_2_YAXPAX_Z_D3D__QAAXXZ
+            (iVar1 + 0x800);
+  _Destroy___CTSHashTable_U__StringWithList_URTResolveTargetInfo_D3D___1_RTDebugMemAlloc_2_YAPAXK_Z_1_RTDebugMemFree_2_YAXPAX_Z_D3D__UHashParams_DB_2__1_RTDebugMemAlloc_2_YAPAXK_Z_1_RTDebugMemFree_2_YAXPAX_Z_D3D__QAAXXZ
+            (iVar1 + 0xc00);
+  if (*(int *)(iVar1 + 0x1800) != 0) {
+    (*DAT_82eb297c)();
+    *(undefined4 *)(iVar1 + 0x1800) = 0;
+  }
+  if (*(int *)(iVar1 + 0x1804) != 0) {
+    (*DAT_82eb297c)();
+    *(undefined4 *)(iVar1 + 0x1804) = 0;
+  }
+  _Destroy___RecycleQueue_URTPerfCounterMipResultsBuffer_D3D___1_RTMemFreePhysicalReadWrite_2_YAXPAX_Z_D3D__QAAXXZ
+            (iVar1 + 0x1848);
+  _Destroy___RecycleQueue_URTPerfCounterMipResultsDescription_D3D___1_RTDebugMemFree_2_YAXPAX_Z_D3D__QAAXXZ
+            (iVar1 + 0x1844);
+  DAT_82eb296c = 0;
+  if (D3D::g_AllocDebugHeap == 0) {
+    XMemFree(iVar1,0x24800000);
+  }
+  else {
+    DmDebugFree();
+  }
+  BVar2 = SetEvent(DAT_82eb2930);
+  if (local_2c != '\0') {
+    BVar2 = RtlLeaveCriticalSection(local_30);
+  }
+  __restgprlr_29(BVar2);
+  return;
 }
 
 
-// 82B54CE0  FinishCapture  (line unknown)
+// 82B54CE0  ?FinishCapture@CRTResultsTracker@D3D@@AAAJXZ  (line unknown)
+// global DAT_82eb295c 82eb295c HighGlobal undefined4 (4)
+// global DAT_82eb2900 82eb2900 HighGlobal byte (1)
+// global _DAT_00000059 00000059 HighGlobal int (4)
 
-/* private: long __cdecl D3D::CRTResultsTracker::FinishCapture(void) */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-long __thiscall D3D::CRTResultsTracker::FinishCapture(CRTResultsTracker *this)
+void _FinishCapture_CRTResultsTracker_D3D__AAAJXZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29(this);
+  undefined8 uVar1;
+  int iVar2;
+  undefined8 uVar3;
+  uint local_30 [12];
+  
+  uVar1 = __savegprlr_29();
+  uVar3 = 0;
+  _OnCollectorEndingCapture_CRTTextureTracker_D3D__QAAXXZ(DAT_82eb295c);
+  _DrainUnusedTextureQueue_CRTResultsTracker_D3D__QAAJXZ(uVar1);
+  _AutoSave_CRTResultsTracker_D3D__AAAJH_Z(uVar1,1);
+  local_30[0] = (uint)DAT_82eb2900;
+  if (_DAT_00000059 == 0) {
+    iVar2 = 0;
+  }
+  else {
+    iVar2 = (**(code **)(_DAT_00000059 + 0x18))(0x85,local_30);
+  }
+  if (iVar2 == 0) {
+    _DefaultTextureTrackerErrorCallback_D3D__YAXPBD_Z(0xffffffff821e5000);
+    uVar3 = 0xffffffff80004005;
+  }
+  _OnCollectorEndedCapture_CRTTextureTracker_D3D__QAAXXZ(DAT_82eb295c);
+  __restgprlr_29(uVar3);
+  return;
 }
 
 
 // 82B54D88  ?CollectorMain@CRTResultsTracker@D3D@@QAAXXZ  (line unknown)
+// global DAT_82eb2880 82eb2880 HighGlobal uint (4)
+// global g_RTGlobal 82eb2800 HighGlobal int (4)
+// global DAT_82eb2988 82eb2988 HighGlobal undefined * (4)
+// global g_AllocDebugHeap 84efdecc HighGlobal int (4)
+// global DAT_82eb2984 82eb2984 HighGlobal undefined * (4)
+// global DAT_82eb2938 82eb2938 HighGlobal HANDLE (4)
+// global DAT_82eb2930 82eb2930 HighGlobal HANDLE (4)
 
 void _CollectorMain_CRTResultsTracker_D3D__QAAXXZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_26();
+  bool bVar1;
+  uint uVar2;
+  uint uVar3;
+  int iVar4;
+  int iVar5;
+  ulonglong uVar6;
+  undefined8 uVar7;
+  char in_RESERVE;
+  byte bVar8;
+  undefined4 *local_40 [16];
+  
+  iVar4 = __savegprlr_26();
+  do {
+    uVar2 = DAT_82eb2880;
+    uVar6 = (ulonglong)DAT_82eb2880;
+    bVar1 = (DAT_82eb2880 & 0x80000000) == 0;
+    if (!bVar1) goto LAB_82b54e40;
+    do {
+      uVar3 = DAT_82eb2880;
+      if (DAT_82eb2880 != uVar2) {
+        if (in_RESERVE != '\0') {
+          DAT_82eb2880 = storeWordConditionalIndexed((ulonglong)DAT_82eb2880,0,0xffffffff82eb2880);
+          bVar1 = true;
+        }
+        break;
+      }
+      if (in_RESERVE != '\0') {
+        DAT_82eb2880 = storeWordConditionalIndexed(uVar6 + 1,0,0xffffffff82eb2880);
+        bVar1 = true;
+      }
+    } while (!bVar1);
+    sync(1);
+  } while (uVar3 != uVar2);
+  if (g_RTGlobal == 0) {
+    sync(1);
+    do {
+      if (in_RESERVE != '\0') {
+        DAT_82eb2880 = storeWordConditionalIndexed((ulonglong)DAT_82eb2880 - 1,0,0xffffffff82eb2880)
+        ;
+        bVar1 = true;
+      }
+    } while (!bVar1);
+LAB_82b54e40:
+    bVar1 = false;
+  }
+  else {
+    bVar1 = true;
+  }
+  bVar8 = !bVar1 << 1;
+  if (bVar1) {
+    local_40[0] = (undefined4 *)0x0;
+    _WaitForGpu_CRTResultsTracker_D3D__AAAHK_Z(iVar4,0);
+LAB_82b54e64:
+    do {
+      if (*(int *)(iVar4 + 0x1828) != 0) {
+        iVar5 = (*DAT_82eb2988)(*(undefined4 *)(iVar4 + 0x1800));
+        bVar8 = (iVar5 == 0) << 1;
+        if (iVar5 != 0) break;
+      }
+      if (*(int *)(iVar4 + 0x1824) != 0) break;
+      if (local_40[0] != (undefined4 *)0x0) {
+        if (D3D::g_AllocDebugHeap == 0) {
+          XMemFree(local_40[0],0x24800000);
+        }
+        else {
+          DmDebugFree();
+        }
+      }
+      local_40[0] = (undefined4 *)0x0;
+      iVar5 = (*DAT_82eb2984)(*(undefined4 *)(iVar4 + 0x1800),local_40);
+      if (local_40[0] == (undefined4 *)0x0) goto LAB_82b550dc;
+      if (iVar5 < 0) break;
+      switch(*local_40[0]) {
+      case 0:
+        if (*(int *)(iVar4 + 0x1828) != 0) {
+          iVar5 = (*DAT_82eb2988)(*(undefined4 *)(iVar4 + 0x1800));
+          bVar8 = (iVar5 == 0) << 1;
+          if (iVar5 != 0) goto switchD_82b54f1c_default;
+        }
+        _WaitForGpu_CRTResultsTracker_D3D__AAAHK_Z(iVar4,local_40[0][1]);
+        iVar5 = _DrainUnusedTextureQueue_CRTResultsTracker_D3D__QAAJXZ(iVar4);
+        bVar8 = (iVar5 == 0) << 1;
+        if (iVar5 < 0) goto switchD_82b54f1c_default;
+        if (local_40[0][2] == 0) goto LAB_82b54e64;
+        *(int *)(iVar4 + 0x1838) = *(int *)(iVar4 + 0x1838) + 1;
+        SetEvent(DAT_82eb2938);
+        uVar2 = *(uint *)(iVar4 + 0x1834);
+        if ((ulonglong)uVar2 == 0) {
+LAB_82b54fac:
+          if (*(int *)(iVar4 + 0x1840) == 0) goto LAB_82b54e64;
+          uVar2 = *(uint *)(iVar4 + 0x1838);
+          bVar1 = uVar2 == (((int)uVar2 >> 4) + (uint)((int)uVar2 < 0 && (uVar2 & 0xf) != 0)) * 0x10
+          ;
+          bVar8 = bVar1 << 1;
+          if (!bVar1) goto LAB_82b54e64;
+        }
+        else {
+          trapWord(6,(ulonglong)uVar2,0);
+          bVar1 = (ulonglong)*(uint *)(iVar4 + 0x1838) ==
+                  (longlong)(int)(*(uint *)(iVar4 + 0x1838) / uVar2) * (longlong)(int)uVar2;
+          bVar8 = bVar1 << 1;
+          if (!bVar1) goto LAB_82b54fac;
+        }
+        iVar5 = _AutoSave_CRTResultsTracker_D3D__AAAJH_Z(iVar4,0);
+        *(undefined4 *)(iVar4 + 0x1840) = 0;
+        break;
+      case 1:
+        iVar5 = _ProcessThumbnailForHash_CRTResultsTracker_D3D__AAAJPAURTPendingThumbnailInfo_2__Z
+                          (iVar4,local_40[0] + 1);
+        break;
+      case 2:
+        iVar5 = _ProcessThumbnailForHash2_CRTResultsTracker_D3D__AAAJPAURTPendingThumbnailInfo_2__Z
+                          (iVar4,local_40[0] + 1);
+        break;
+      case 3:
+        iVar5 = _ProcessThumbnailForPix_CRTResultsTracker_D3D__AAAJPAURTPendingThumbnailInfo_2__Z
+                          (iVar4,local_40[0] + 1);
+        break;
+      case 4:
+        iVar5 = _ProcessThumbnailForChannelCheck_CRTResultsTracker_D3D__AAAJPAURTPendingThumbnailInfo_2__Z
+                          (iVar4,local_40[0] + 1);
+        break;
+      case 5:
+        iVar5 = _ProcessMipData_CRTResultsTracker_D3D__AAAJPAURTPerfCounterMipResultsDescription_2_PAURTPerfCounterMipResultsBuffer_2__Z
+                          (iVar4,local_40[0][2],local_40[0][1]);
+        break;
+      case 6:
+        iVar5 = _ProcessResolveData_CRTResultsTracker_D3D__AAAJPAURTResolveTargetUsageBuffer_2__Z
+                          (iVar4,local_40[0][1]);
+        break;
+      case 7:
+        iVar5 = _ProcessUpdateIssue_CRTResultsTracker_D3D__AAAJPAURTBasicTextureInfo_2__Z
+                          (iVar4,local_40[0][1]);
+        break;
+      case 8:
+        *(undefined4 *)(iVar4 + 0x1828) = 1;
+        *(undefined4 *)(iVar4 + 0x182c) = 1;
+        goto switchD_82b54f1c_default;
+      case 9:
+        SetEvent(DAT_82eb2930);
+        goto LAB_82b54e64;
+      case 10:
+        iVar5 = _ProcessScreenshot_CRTResultsTracker_D3D__AAAJPAURTScreenshotDescription_2_PAX_Z
+                          (iVar4,local_40[0] + 1,local_40[0][5]);
+        break;
+      case 0xb:
+        iVar5 = local_40[0][1];
+        uVar7 = *(undefined8 *)(local_40[0] + 10);
+        *(int *)(iVar5 + 0x7c) = (int)uVar7;
+        *(int *)(iVar5 + 0x78) = (int)((ulonglong)uVar7 >> 0x20);
+        *(uint *)(iVar5 + 8) = *(uint *)(iVar5 + 8) | 0x80000000;
+        goto LAB_82b54e64;
+      default:
+        goto switchD_82b54f1c_default;
+      }
+      bVar8 = (iVar5 == 0) << 1;
+    } while (-1 < iVar5);
+switchD_82b54f1c_default:
+    if (local_40[0] != (undefined4 *)0x0) {
+      if (D3D::g_AllocDebugHeap == 0) {
+        XMemFree(local_40[0],0x24800000);
+      }
+      else {
+        DmDebugFree();
+      }
+    }
+LAB_82b550dc:
+    sync(1);
+    do {
+      if (in_RESERVE != '\0') {
+        DAT_82eb2880 = storeWordConditionalIndexed((ulonglong)DAT_82eb2880 - 1,0,0xffffffff82eb2880)
+        ;
+        bVar8 = 2;
+      }
+    } while (!(bool)(bVar8 >> 1 & 1));
+    while( true ) {
+      if ((DAT_82eb2880 & 0x80000000) == 0) {
+        uVar6 = 0;
+      }
+      else {
+        uVar6 = (-((ulonglong)DAT_82eb2880 & 0x7fffffff) & ~((ulonglong)DAT_82eb2880 & 0x7fffffff) &
+                0xffffffff) >> 0x1f;
+      }
+      if (uVar6 == 0) break;
+      Sleep(10);
+    }
+    _FinishCapture_CRTResultsTracker_D3D__AAAJXZ(iVar4);
+    _Destroy_CRTResultsTracker_D3D__AAAXXZ(iVar4);
+  }
+  __restgprlr_26();
+  return;
 }
 
 
@@ -1205,25 +3102,102 @@ undefined8 _CRTResultsTracker_CollectorMain_D3D__YAKPAX_Z(undefined8 param_1)
 
 // 82B551A0  ?InitializeCollectorThread@CRTResultsTracker@D3D@@AAAJKAAPAX@Z  (line unknown)
 
-void _InitializeCollectorThread_CRTResultsTracker_D3D__AAAJKAAPAX_Z(void)
+void _InitializeCollectorThread_CRTResultsTracker_D3D__AAAJKAAPAX_Z
+               (undefined8 param_1,undefined8 param_2,undefined4 *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  LPVOID lpParameter;
+  HANDLE pvVar2;
+  undefined8 uVar1;
+  int iVar3;
+  undefined4 local_30;
+  DWORD aDStack_2c [11];
+  
+  lpParameter = (LPVOID)__savegprlr_29();
+  pvVar2 = CreateThread((LPSECURITY_ATTRIBUTES)0x0,0x10000,
+                        _CRTResultsTracker_CollectorMain_D3D__YAKPAX_Z,lpParameter,4,aDStack_2c);
+  *param_3 = pvVar2;
+  if (pvVar2 == (HANDLE)0x0) {
+    uVar1 = 0xffffffff80004005;
+  }
+  else {
+    XSetThreadProcessor(pvVar2,param_2);
+    *(int *)((int)lpParameter + 0x1808) = (int)param_2;
+    iVar3 = ObReferenceObjectByHandle(*param_3,0x1b,&local_30);
+    if (-1 < iVar3) {
+      KeSetBasePriorityThread(local_30,0x11);
+      ObDereferenceObject(local_30);
+    }
+    ResumeThread((HANDLE)*param_3);
+    uVar1 = 0;
+  }
+  __restgprlr_29(uVar1);
+  return;
 }
 
 
-// 82B55250  Initialize  (line unknown)
+// 82B55250  ?Initialize@CRTResultsTracker@D3D@@QAAJKKAAPAXH@Z  (line unknown)
+// global DAT_82eb2978 82eb2978 HighGlobal undefined * (4)
+// global DAT_82eb297c 82eb297c HighGlobal undefined * (4)
 
-/* public: long __cdecl D3D::CRTResultsTracker::Initialize(unsigned long,unsigned long,void * &,int)
-    */
-
-long __thiscall
-D3D::CRTResultsTracker::Initialize
-          (CRTResultsTracker *this,ulong param_1,ulong param_2,void **param_3,int param_4)
+void _Initialize_CRTResultsTracker_D3D__QAAJKKAAPAXH_Z
+               (undefined8 param_1,undefined4 param_2,undefined8 param_3,undefined8 param_4,
+               undefined4 param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_24(this,param_1,param_2,param_3,param_4);
+  int iVar2;
+  longlong lVar1;
+  int *piVar3;
+  undefined4 local_80;
+  undefined1 auStack_7c [24];
+  undefined4 local_64;
+  code *local_58;
+  code *local_54;
+  
+  iVar2 = __savegprlr_24();
+  *(undefined4 *)(iVar2 + 0x1834) = param_2;
+  *(undefined4 *)(iVar2 + 0x183c) = param_5;
+  local_80 = 0;
+  memset(auStack_7c,0,0x30);
+  local_58 = _RT_XMCORE_MemAlloc_D3D__YAPAXPAXK_Z;
+  local_54 = _RT_XMCORE_MemFree_D3D__YAXPAX0_Z;
+  local_64 = 0x34;
+  piVar3 = (int *)(iVar2 + 0x1800);
+  lVar1 = (*DAT_82eb2978)(&local_80,piVar3);
+  if (lVar1 < 0) {
+    *piVar3 = 0;
+  }
+  else {
+    lVar1 = (*DAT_82eb2978)(&local_80,(undefined4 *)(iVar2 + 0x1804));
+    if (lVar1 < 0) {
+      *(undefined4 *)(iVar2 + 0x1804) = 0;
+    }
+    else {
+      lVar1 = _Initialize___RecycleQueue_URTPerfCounterMipResultsBuffer_D3D___1_RTMemFreePhysicalReadWrite_2_YAXPAX_Z_D3D__QAAJXZ
+                        (iVar2 + 0x1848);
+      if (-1 < lVar1) {
+        lVar1 = _Initialize___RecycleQueue_URTPerfCounterMipResultsDescription_D3D___1_RTDebugMemFree_2_YAXPAX_Z_D3D__QAAJXZ
+                          (iVar2 + 0x1844);
+        if ((-1 < lVar1) &&
+           (lVar1 = _InitializeCollectorThread_CRTResultsTracker_D3D__AAAJKAAPAX_Z
+                              (iVar2,param_3,param_4), -1 < lVar1)) goto LAB_82b5538c;
+      }
+    }
+  }
+  if (*piVar3 != 0) {
+    (*DAT_82eb297c)();
+    *piVar3 = 0;
+  }
+  if (*(int *)(iVar2 + 0x1804) != 0) {
+    (*DAT_82eb297c)();
+    *(undefined4 *)(iVar2 + 0x1804) = 0;
+  }
+  _Destroy___RecycleQueue_URTPerfCounterMipResultsBuffer_D3D___1_RTMemFreePhysicalReadWrite_2_YAXPAX_Z_D3D__QAAXXZ
+            (iVar2 + 0x1848);
+  _Destroy___RecycleQueue_URTPerfCounterMipResultsDescription_D3D___1_RTDebugMemFree_2_YAXPAX_Z_D3D__QAAXXZ
+            (iVar2 + 0x1844);
+LAB_82b5538c:
+  __restgprlr_24(lVar1);
+  return;
 }
 

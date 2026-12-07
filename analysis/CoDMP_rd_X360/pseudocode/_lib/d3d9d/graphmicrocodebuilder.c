@@ -16,11 +16,38 @@ void __1CArena_D3D__QAA_XZ(undefined4 *param_1)
 
 // 83046FC8  ?Alloc@CArena@D3D@@QAAPAXK@Z  (line unknown)
 
-void _Alloc_CArena_D3D__QAAPAXK_Z(void)
+void _Alloc_CArena_D3D__QAAPAXK_Z(undefined8 param_1,longlong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  ulonglong uVar1;
+  undefined4 *puVar2;
+  undefined4 *puVar3;
+  int iVar4;
+  ulonglong uVar5;
+  
+  puVar2 = (undefined4 *)__savegprlr_29();
+  uVar1 = param_2 + 0xfU & 0xfffffff0;
+  if ((uint)puVar2[2] < uVar1) {
+    uVar5 = uVar1 + 0x10;
+    if ((uVar5 & 0xffffffff) < 0xfe70) {
+      uVar5 = 0xfe70;
+    }
+    puVar3 = (undefined4 *)_MemAlloc_D3D__YAPAXK_Z(uVar5);
+    if (puVar3 == (undefined4 *)0x0) {
+      iVar4 = 0;
+      goto LAB_83047060;
+    }
+    *puVar3 = *puVar2;
+    *puVar2 = puVar3;
+    puVar2[1] = puVar3 + 4;
+    puVar2[2] = (int)uVar5 + -0x10;
+  }
+  iVar4 = puVar2[1];
+  puVar2[1] = iVar4 + (int)uVar1;
+  puVar2[2] = puVar2[2] - (int)uVar1;
+LAB_83047060:
+  __restgprlr_29(iVar4);
+  return;
 }
 
 
@@ -113,27 +140,46 @@ undefined8 _NewALUNode_GraphMicrocodeBuilder_D3D__QAAPAUALUNode_2_XZ(undefined8 
 }
 
 
-// 83047228  NewFlowNode  (line unknown)
+// 83047228  ?NewFlowNode@GraphMicrocodeBuilder@D3D@@QAAPAUFlowNode@2@XZ  (line unknown)
 
-/* public: struct D3D::FlowNode * __cdecl D3D::GraphMicrocodeBuilder::NewFlowNode(void) */
-
-FlowNode * __thiscall D3D::GraphMicrocodeBuilder::NewFlowNode(GraphMicrocodeBuilder *this)
+undefined8 _NewFlowNode_GraphMicrocodeBuilder_D3D__QAAPAUFlowNode_2_XZ(undefined8 param_1)
 
 {
-  FlowNode *pFVar1;
+  undefined8 uVar1;
   
-  pFVar1 = (FlowNode *)_Alloc_CArena_D3D__QAAPAXK_Z(this,0x18);
-  return pFVar1;
+  uVar1 = _Alloc_CArena_D3D__QAAPAXK_Z(param_1,0x18);
+  return uVar1;
 }
 
 
 // 83047270  ?GetShaderSize_Imp@D3D@@YAXPAUFlowNode@1@AAK1@Z  (line unknown)
 
-void _GetShaderSize_Imp_D3D__YAXPAUFlowNode_1_AAK1_Z(void)
+void _GetShaderSize_Imp_D3D__YAXPAUFlowNode_1_AAK1_Z
+               (undefined8 param_1,int *param_2,undefined4 *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined4 *puVar1;
+  undefined4 *puVar2;
+  int iVar3;
+  ulonglong uVar4;
+  
+  puVar2 = (undefined4 *)__savegprlr_29();
+  iVar3 = 0;
+  uVar4 = 0;
+  for (; puVar2 != (undefined4 *)0x0; puVar2 = (undefined4 *)*puVar2) {
+    uVar4 = uVar4 + 1;
+    if ((1 << ((uint)puVar2[2] >> 0xc & 0xf) & 0x607eU) != 0) {
+      for (puVar1 = (undefined4 *)puVar2[4]; puVar1 != (undefined4 *)0x0;
+          puVar1 = (undefined4 *)*puVar1) {
+        iVar3 = iVar3 + 1;
+      }
+    }
+  }
+  uVar4 = (uVar4 & 1) + uVar4;
+  *param_2 = ((int)((uVar4 & 0xffffffff) >> 1) + iVar3 + 1) * 0xc;
+  *param_3 = (int)uVar4;
+  __restgprlr_29();
+  return;
 }
 
 
@@ -151,50 +197,113 @@ undefined4 _GetShaderSize_GraphMicrocodeBuilder_D3D__QAAKXZ(int param_1)
 }
 
 
-// 83047358  AddFlowAfter  (line unknown)
+// 83047358  ?AddFlowAfter@GraphMicrocodeBuilder@D3D@@QAAJPAUFlowNode@2@ABTGPUFLOW_INSTRUCTION@@PAPAU32@@Z  (line unknown)
 
-/* public: long __cdecl D3D::GraphMicrocodeBuilder::AddFlowAfter(struct D3D::FlowNode *,union
-   GPUFLOW_INSTRUCTION const &,struct D3D::FlowNode * *) */
-
-long __thiscall
-D3D::GraphMicrocodeBuilder::AddFlowAfter
-          (GraphMicrocodeBuilder *this,FlowNode *param_1,GPUFLOW_INSTRUCTION *param_2,
-          FlowNode **param_3)
+void _AddFlowAfter_GraphMicrocodeBuilder_D3D__QAAJPAUFlowNode_2_ABTGPUFLOW_INSTRUCTION__PAPAU32__Z
+               (undefined8 param_1,ulonglong param_2,undefined4 *param_3,ulonglong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27(this,param_1,param_2,param_3);
+  bool bVar1;
+  int iVar2;
+  undefined4 *puVar3;
+  undefined8 uVar4;
+  
+  iVar2 = __savegprlr_27();
+  uVar4 = 0;
+  puVar3 = (undefined4 *)_NewFlowNode_GraphMicrocodeBuilder_D3D__QAAPAUFlowNode_2_XZ(iVar2);
+  if (puVar3 == (undefined4 *)0x0) {
+    uVar4 = 0xffffffff8007000e;
+  }
+  else {
+    puVar3[1] = *param_3;
+    puVar3[2] = param_3[1];
+    if ((param_2 & 0xffffffff) == 0) {
+      *puVar3 = *(undefined4 *)(iVar2 + 0xc);
+      *(undefined4 **)(iVar2 + 0xc) = puVar3;
+      bVar1 = *(int *)(iVar2 + 0x10) == 0;
+    }
+    else {
+      *puVar3 = *(undefined4 *)param_2;
+      *(undefined4 *)param_2 = puVar3;
+      bVar1 = (param_2 & 0xffffffff) == (ulonglong)*(uint *)(iVar2 + 0x10);
+    }
+    if (bVar1) {
+      *(undefined4 **)(iVar2 + 0x10) = puVar3;
+    }
+    if ((param_4 & 0xffffffff) != 0) {
+      *(undefined4 *)param_4 = puVar3;
+    }
+  }
+  __restgprlr_27(uVar4);
+  return;
 }
 
 
 // 83047400  ?ComputeSwizzle@GraphMicrocodeBuilder@D3D@@SAKKKKK@Z  (line unknown)
 
-void _ComputeSwizzle_GraphMicrocodeBuilder_D3D__SAKKKKK_Z(void)
+void _ComputeSwizzle_GraphMicrocodeBuilder_D3D__SAKKKKK_Z
+               (undefined8 param_1,longlong param_2,longlong param_3,longlong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  ulonglong uVar1;
+  
+  uVar1 = __savegprlr_28();
+  __restgprlr_28(((param_3 - 2U & 3) << 2 | param_2 - 1U & 3) << 2 | (param_4 + 1U & 3) << 6 |
+                 uVar1 & 3);
+  return;
 }
 
 
 // 83047458  ?CreateExecAfter@GraphMicrocodeBuilder@D3D@@QAAJPAUFlowNode@2@PAPAU32@@Z  (line unknown)
 
-void _CreateExecAfter_GraphMicrocodeBuilder_D3D__QAAJPAUFlowNode_2_PAPAU32__Z(void)
+/* WARNING: Restarted to delay deadcode elimination for space: stack */
+
+void _CreateExecAfter_GraphMicrocodeBuilder_D3D__QAAJPAUFlowNode_2_PAPAU32__Z
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined8 uVar1;
+  undefined1 local_30 [48];
+  
+  uVar1 = __savegprlr_29();
+  uVar1 = _AddFlowAfter_GraphMicrocodeBuilder_D3D__QAAJPAUFlowNode_2_ABTGPUFLOW_INSTRUCTION__PAPAU32__Z
+                    (uVar1,param_2,local_30,param_3);
+  __restgprlr_29(uVar1);
+  return;
 }
 
 
 // 830474B8  ?ensure2@?$D3DFastVector@PAUFlowNode@D3D@@$1?MemAlloc@2@YAPAXK@Z$1?MemFree@2@YAXPAX@Z@D3D@@QAAXKAAJ@Z  (line unknown)
 
 void _ensure2___D3DFastVector_PAUFlowNode_D3D___1_MemAlloc_2_YAPAXK_Z_1_MemFree_2_YAXPAX_Z_D3D__QAAXKAAJ_Z
-               (void)
+               (undefined8 param_1,ulonglong param_2,undefined4 *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  undefined4 *puVar2;
+  longlong lVar1;
+  ulonglong uVar3;
+  
+  puVar2 = (undefined4 *)__savegprlr_28();
+  if ((ulonglong)(uint)puVar2[2] < (param_2 & 0xffffffff)) {
+    uVar3 = ((ulonglong)(uint)puVar2[2] & 0x7fffffff) << 1;
+    if (uVar3 < (param_2 & 0xffffffff)) {
+      uVar3 = param_2;
+    }
+    lVar1 = _MemAlloc_D3D__YAPAXK_Z((uVar3 & 0x3fffffff) << 2);
+    if (lVar1 == 0) {
+      *param_3 = 0x8007000e;
+    }
+    else {
+      puVar2[2] = (int)uVar3;
+      if ((void *)*puVar2 != (void *)0x0) {
+        memcpy((void *)lVar1,(void *)*puVar2,puVar2[1] << 2);
+        _MemFree_D3D__YAXPAX_Z(*puVar2);
+      }
+      *puVar2 = (void *)lVar1;
+    }
+  }
+  __restgprlr_28();
+  return;
 }
 
 
@@ -384,11 +493,81 @@ LAB_8304790c:
 
 // 83047928  ?SplitExecBlock@GraphMicrocodeBuilder@D3D@@QAAJPAUFlowNode@2@PAUALUNode@2@PAPAU32@@Z  (line unknown)
 
-void _SplitExecBlock_GraphMicrocodeBuilder_D3D__QAAJPAUFlowNode_2_PAUALUNode_2_PAPAU32__Z(void)
+void _SplitExecBlock_GraphMicrocodeBuilder_D3D__QAAJPAUFlowNode_2_PAUALUNode_2_PAPAU32__Z
+               (undefined8 param_1,ulonglong param_2,ulonglong param_3,ulonglong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  uint uVar1;
+  uint uVar2;
+  int iVar3;
+  uint uVar4;
+  undefined8 uVar5;
+  longlong lVar6;
+  ulonglong uVar7;
+  uint *puVar8;
+  uint *puVar9;
+  int *piVar10;
+  int local_40 [16];
+  
+  uVar5 = __savegprlr_27();
+  iVar3 = (int)param_2;
+  if (((param_2 & 0xffffffff) == 0) || ((1 << (*(uint *)(iVar3 + 8) >> 0xc & 0xf) & 0x607eU) == 0))
+  {
+    _DXGRIP_D3D__YAXPBDZZ(0xffffffff821e79e0,0xffffffff82218c48);
+  }
+  _Validate_FlowNode_D3D__QAAXXZ(param_2);
+  lVar6 = _CreateExecAfter_GraphMicrocodeBuilder_D3D__QAAJPAUFlowNode_2_PAPAU32__Z
+                    (uVar5,param_2,local_40);
+  if (lVar6 < 0) goto LAB_83047ac8;
+  puVar8 = (uint *)(iVar3 + 4);
+  puVar9 = (uint *)(local_40[0] + 4);
+  *(uint *)(local_40[0] + 8) =
+       *(uint *)(iVar3 + 8) & 0xf000 | *(uint *)(local_40[0] + 8) & 0xffff0fff;
+  uVar1 = *(uint *)(iVar3 + 8);
+  *(uint *)(iVar3 + 8) =
+       ((byte)(&DAT_82218c20)[uVar1 >> 0xc & 0xf] & 0xf) << 0xc | uVar1 & 0xffff0fff;
+  uVar2 = *(uint *)(local_40[0] + 8);
+  uVar4 = uVar2 >> 0xc & 0xf;
+  if (2 < uVar4) {
+    if (uVar4 < 5) {
+LAB_83047a08:
+      *(uint *)(local_40[0] + 8) = uVar2 & 0xfffffbff | uVar1 & 0x400;
+      *(uint *)(local_40[0] + 8) = *(uint *)(iVar3 + 8) & 0x3fc | uVar2 & 0xfffff803 | uVar1 & 0x400
+      ;
+    }
+    else if (uVar4 < 7) {
+      *(uint *)(local_40[0] + 8) = uVar2 & 0xfffffbff | uVar1 & 0x400;
+    }
+    else if ((0xc < uVar4) && (uVar4 < 0xf)) goto LAB_83047a08;
+  }
+  if ((param_3 & 0xffffffff) == 0) {
+    *(undefined4 *)(local_40[0] + 0x10) = *(undefined4 *)(iVar3 + 0x10);
+    *(undefined4 *)(iVar3 + 0x10) = 0;
+    *puVar9 = *puVar8 & 0x7000 | *puVar9 & 0xffff8fff;
+    *puVar8 = *puVar8 & 0xffff8fff;
+  }
+  else {
+    piVar10 = (int *)*(int *)param_3;
+    if (piVar10 != (int *)0x0) {
+      uVar7 = 0;
+      *(int **)(local_40[0] + 0x10) = piVar10;
+      *(int *)param_3 = 0;
+      do {
+        piVar10 = (int *)*piVar10;
+        uVar7 = uVar7 + 1;
+      } while (piVar10 != (int *)0x0);
+      *puVar8 = *puVar8 & 0xffff8fff | *puVar8 - (int)((uVar7 & 0xffffffff) << 0xc) & 0x7000;
+      *puVar9 = (uint)((uVar7 & 0xffffffff) << 0xc) & 0x7000 | *puVar9 & 0xffff8fff;
+    }
+  }
+  if ((param_4 & 0xffffffff) != 0) {
+    *(int *)param_4 = local_40[0];
+  }
+  _Validate_FlowNode_D3D__QAAXXZ(param_2);
+  _Validate_FlowNode_D3D__QAAXXZ(local_40[0]);
+LAB_83047ac8:
+  __restgprlr_27(lVar6);
+  return;
 }
 
 
@@ -470,30 +649,124 @@ LAB_83047c78:
 // 83047C88  ?resize@?$D3DFastVector@PAUFlowNode@D3D@@$1?MemAlloc@2@YAPAXK@Z$1?MemFree@2@YAXPAX@Z@D3D@@QAAXKAAJ@Z  (line unknown)
 
 void _resize___D3DFastVector_PAUFlowNode_D3D___1_MemAlloc_2_YAPAXK_Z_1_MemFree_2_YAXPAX_Z_D3D__QAAXKAAJ_Z
-               (void)
+               (undefined8 param_1,ulonglong param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  int iVar1;
+  
+  iVar1 = __savegprlr_29();
+  if ((ulonglong)*(uint *)(iVar1 + 8) < (param_2 & 0xffffffff)) {
+    _ensure2___D3DFastVector_PAUFlowNode_D3D___1_MemAlloc_2_YAPAXK_Z_1_MemFree_2_YAXPAX_Z_D3D__QAAXKAAJ_Z
+              (iVar1,param_2,param_3);
+  }
+  if (-1 < *(int *)param_3) {
+    *(int *)(iVar1 + 4) = (int)param_2;
+  }
+  __restgprlr_29();
+  return;
 }
 
 
 // 83047CE0  ?GMB_CSG_Callback@D3D@@YAJKKPATGPUSHADER_INSTRUCTION@@PAX@Z  (line unknown)
 
-void _GMB_CSG_Callback_D3D__YAJKKPATGPUSHADER_INSTRUCTION__PAX_Z(void)
+void _GMB_CSG_Callback_D3D__YAJKKPATGPUSHADER_INSTRUCTION__PAX_Z
+               (undefined8 param_1,ulonglong param_2,undefined4 *param_3,longlong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  int *piVar1;
+  ulonglong uVar2;
+  int iVar3;
+  ulonglong uVar4;
+  uint local_40 [16];
+  
+  uVar2 = __savegprlr_27();
+  uVar4 = 0;
+  local_40[0] = 0;
+  if ((uVar2 & 0x40) == 0) {
+    piVar1 = (int *)param_4;
+    if ((uVar2 & 1) == 0) {
+      iVar3 = _NewALUNode_GraphMicrocodeBuilder_D3D__QAAPAUALUNode_2_XZ(piVar1[6]);
+      if (iVar3 == 0) {
+        uVar4 = 0xffffffff8007000e;
+      }
+      else {
+        *(undefined4 *)(iVar3 + 4) = *param_3;
+        *(undefined4 *)(iVar3 + 8) = param_3[1];
+        *(undefined4 *)(iVar3 + 0xc) = param_3[2];
+        *(uint *)(iVar3 + 0x10) =
+             (uint)(((uVar2 & 0xffffffff) >> 3 & 2 | (uVar2 & 0xffffffff) >> 5 & 1) << 0x1d) |
+             (uint)((uVar2 & 0xffffffff) << 0x1e) & 0x80000000 |
+             *(uint *)(iVar3 + 0x10) & 0x1fffffff;
+        if ((int *)piVar1[2] == (int *)0x0) {
+          *(int *)(piVar1[1] + 0x10) = iVar3;
+        }
+        else {
+          *(int *)piVar1[2] = iVar3;
+        }
+        piVar1[2] = iVar3;
+      }
+    }
+    else {
+      iVar3 = _NewFlowNode_GraphMicrocodeBuilder_D3D__QAAPAUFlowNode_2_XZ();
+      if (iVar3 == 0) {
+        uVar4 = 0xffffffff8007000e;
+      }
+      else {
+        if (*piVar1 == 0) {
+          *piVar1 = iVar3;
+        }
+        else {
+          *(int *)piVar1[1] = iVar3;
+        }
+        piVar1[1] = iVar3;
+        *(undefined4 *)(iVar3 + 4) = *param_3;
+        *(undefined4 *)(iVar3 + 8) = param_3[1];
+        piVar1[2] = 0;
+        if ((ulonglong)(uint)piVar1[4] <= (param_2 & 0xffffffff)) {
+          _resize___D3DFastVector_PAUFlowNode_D3D___1_MemAlloc_2_YAPAXK_Z_1_MemFree_2_YAXPAX_Z_D3D__QAAXKAAJ_Z
+                    (param_4 + 0xc,param_2 + 1,local_40);
+          uVar4 = (ulonglong)local_40[0];
+          if ((int)local_40[0] < 0) goto LAB_83047e30;
+        }
+        *(int *)((int)((param_2 & 0xffffffff) << 2) + piVar1[3]) = iVar3;
+      }
+    }
+  }
+  else {
+    uVar4 = 0xfffffffffffff002;
+  }
+LAB_83047e30:
+  __restgprlr_27(uVar4);
+  return;
 }
 
 
 // 83047E38  ?ConvertShaderToGraph@GraphMicrocodeBuilder@D3D@@QAAJPBXK@Z  (line unknown)
 
-void _ConvertShaderToGraph_GraphMicrocodeBuilder_D3D__QAAJPBXK_Z(void)
+/* WARNING: Removing unreachable block (ram,0x83047ebc) */
+/* WARNING: Removing unreachable block (ram,0x83047ed4) */
+/* WARNING: Removing unreachable block (ram,0x83047ef0) */
+/* WARNING: Removing unreachable block (ram,0x83047f04) */
+/* WARNING: Removing unreachable block (ram,0x83047f10) */
+/* WARNING: Removing unreachable block (ram,0x83047f28) */
+/* WARNING: Removing unreachable block (ram,0x83047f34) */
+/* WARNING: Removing unreachable block (ram,0x83047f40) */
+/* WARNING: Removing unreachable block (ram,0x83047f5c) */
+
+void _ConvertShaderToGraph_GraphMicrocodeBuilder_D3D__QAAJPBXK_Z
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_25();
+  int iVar2;
+  longlong lVar1;
+  
+  iVar2 = __savegprlr_25();
+  lVar1 = XMicrocodeShaderForEachInstruction(param_2,param_3,0,0,0,0,0x27,0xffffffff83047ce0);
+  if (-1 < lVar1) {
+    *(undefined4 *)(iVar2 + 0xc) = 0;
+    *(undefined4 *)(iVar2 + 0x10) = 0;
+  }
+  __restgprlr_25(lVar1);
+  return;
 }
 

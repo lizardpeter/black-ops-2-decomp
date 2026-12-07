@@ -65,34 +65,32 @@ void _setRealAddr_bdAddrHandle__QAAXABUin_addr__G_Z
 }
 
 
-// 83202078  bdAddrHandle  (line unknown)
+// 83202078  ??0bdAddrHandle@@IAA@V?$bdReference@VbdCommonAddr@@@@ABUXNKID@@@Z  (line unknown)
 
-/* protected: __cdecl bdAddrHandle::bdAddrHandle(class bdReference<class bdCommonAddr>,struct XNKID
-   const &) */
-
-bdAddrHandle * __thiscall
-bdAddrHandle::bdAddrHandle(bdAddrHandle *this,undefined4 param_2,undefined4 param_3)
+undefined4 *
+__0bdAddrHandle__IAA_V__bdReference_VbdCommonAddr____ABUXNKID___Z
+          (undefined4 *param_1,undefined4 param_2,undefined4 param_3)
 
 {
   undefined4 uVar1;
   undefined8 uVar2;
-  bdAddrHandle *pbStack00000014;
+  undefined4 *puStack00000014;
   undefined4 uStack0000001c;
   undefined4 uStack00000024;
   undefined1 auStack_20 [4];
   undefined1 *local_1c;
   
-  pbStack00000014 = this;
+  puStack00000014 = param_1;
   uStack0000001c = param_2;
   uStack00000024 = param_3;
-  __0bdReferencable__QAA_XZ(this);
+  __0bdReferencable__QAA_XZ(param_1);
   uVar1 = uStack00000024;
-  *(undefined ***)pbStack00000014 = &_vftable_;
+  *puStack00000014 = &bdAddrHandle::_vftable_;
   local_1c = auStack_20;
   uVar2 = ____0VbdCommonAddr_____bdReference_VbdCommonAddr____QAA_AAV0__Z(local_1c,uStack0000001c);
-  bdEndpoint::bdEndpoint((bdEndpoint *)(pbStack00000014 + 8),uVar2,uVar1);
+  __0bdEndpoint__QAA_V__bdReference_VbdCommonAddr____ABUXNKID___Z(puStack00000014 + 2,uVar2,uVar1);
   __1__bdReference_VbdCommonAddr____QAA_XZ(uStack0000001c);
-  return pbStack00000014;
+  return puStack00000014;
 }
 
 
@@ -101,8 +99,47 @@ bdAddrHandle::bdAddrHandle(bdAddrHandle *this,undefined4 param_2,undefined4 para
 void _print_bdAddrHandle__QAAXXZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  uint uVar2;
+  undefined8 uVar1;
+  void *_Src;
+  byte local_90;
+  byte local_8f;
+  byte local_8e;
+  byte local_8d;
+  byte local_8c;
+  byte local_8b;
+  byte local_8a;
+  byte local_89;
+  undefined1 auStack_60 [16];
+  char acStack_50 [16];
+  char acStack_40 [16];
+  undefined1 auStack_30 [8];
+  undefined1 auStack_28 [40];
+  
+  uVar2 = __savegprlr_29();
+  _getRealAddr_bdAddrHandle__QBA_BVbdAddr__XZ(auStack_30,uVar2);
+  uVar1 = _getAddress_bdAddr__QBAABVbdInetAddr__XZ();
+  _toString_bdInetAddr__QBAIQADI_Z(uVar1,auStack_60,0xf);
+  __1bdAddr__QAA_XZ(auStack_30);
+  _getCommonAddr_bdEndpoint__QBA_AV__bdReference_VbdCommonAddr____XZ
+            (auStack_28,(ulonglong)uVar2 + 8);
+  __C__bdReference_VbdCommonAddr____QAAPAVbdCommonAddr__XZ();
+  _Src = (void *)_getXNAddr_bdCommonAddr__QBAABUXNADDR__XZ();
+  memcpy(&local_90,_Src,0x24);
+  __1__bdReference_VbdCommonAddr____QAA_XZ(auStack_28);
+  sprintf(acStack_40,"%u.%u.%u.%u",(ulonglong)local_90,(ulonglong)local_8f,(ulonglong)local_8e,
+          (ulonglong)local_8d);
+  sprintf(acStack_50,"%u.%u.%u.%u",(ulonglong)local_8c,(ulonglong)local_8b,(ulonglong)local_8a,
+          (ulonglong)local_89);
+  _getSecID_bdEndpoint__QBAABUXNKID__XZ((ulonglong)uVar2 + 8);
+  _getSecID_bdEndpoint__QBAABUXNKID__XZ((ulonglong)uVar2 + 8);
+  _getSecID_bdEndpoint__QBAABUXNKID__XZ((ulonglong)uVar2 + 8);
+  _getSecID_bdEndpoint__QBAABUXNKID__XZ((ulonglong)uVar2 + 8);
+  _bdLogMessage__YAXW4bdLogMessageType__QBD111I1ZZ
+            (0,0xffffffff822952dc,0xffffffff822952c4,0xffffffff82295290,0xffffffff8229527c,0x40,
+             0xffffffff8229524c,auStack_60);
+  __restgprlr_29();
+  return;
 }
 
 

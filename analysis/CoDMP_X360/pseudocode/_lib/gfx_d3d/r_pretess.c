@@ -12,22 +12,154 @@ void _R_InitDrawSurfListInfo__YAXPAUGfxDrawSurfListInfo___Z(undefined8 param_1)
 
 // 82CD99B8  ?R_EmitDrawSurfList@@YAXQBTGfxDrawSurf@@IPAUGfxBackEndData@@@Z  (line unknown)
 
-void _R_EmitDrawSurfList__YAXQBTGfxDrawSurf__IPAUGfxBackEndData___Z(void)
+void _R_EmitDrawSurfList__YAXQBTGfxDrawSurf__IPAUGfxBackEndData___Z
+               (undefined8 param_1,ulonglong param_2,longlong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  uint uVar1;
+  undefined8 in_r0;
+  ulonglong uVar2;
+  char cVar3;
+  uint uVar4;
+  uint *puVar5;
+  
+  uVar2 = __savegprlr_27();
+  if (((uVar2 & 0xffffffff) == 0) &&
+     (cVar3 = Assert_MyHandler(0xffffffff8223e5a4,0x15,0,0xffffffff8223e5cc,0xffffffff8225c6da),
+     cVar3 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if ((param_2 & 0xffffffff) != 0) {
+    puVar5 = (uint *)((int)param_3 + 0xdebd8);
+    uVar1 = *puVar5;
+    uVar4 = uVar1 + (int)param_2;
+    if (0x8000 < (int)uVar4) {
+      _R_WarnOncePerFrame__YAXW4GfxWarningType__ZZ(0xf);
+      __restgprlr_27();
+      return;
+    }
+    Com_Memcpy(((ulonglong)uVar1 + 0x13d40 & 0x1fffffff) * 8 + param_3,uVar2,
+               (param_2 & 0x1fffffff) << 3);
+    *puVar5 = uVar4;
+  }
+  __restgprlr_27();
+  return;
 }
 
 
-// 82CD9A70  R_MergeAndEmitDrawSurfLists  (line unknown)
+// 82CD9A70  ?R_MergeAndEmitDrawSurfLists@@YAXIIPAUGfxBackEndData@@@Z  (line unknown)
 
-/* void __cdecl R_MergeAndEmitDrawSurfLists(unsigned int,unsigned int,struct GfxBackEndData *) */
-
-void R_MergeAndEmitDrawSurfLists(uint param_1,uint param_2,GfxBackEndData *param_3)
+void _R_MergeAndEmitDrawSurfLists__YAXIIPAUGfxBackEndData___Z
+               (undefined8 param_1,ulonglong param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_20(param_1,param_2,param_3);
+  ulonglong *puVar1;
+  undefined8 in_r0;
+  int iVar2;
+  char cVar3;
+  ulonglong **ppuVar4;
+  ulonglong uVar5;
+  ulonglong *puVar6;
+  uint uVar7;
+  uint uVar8;
+  ulonglong uVar9;
+  uint uVar10;
+  longlong lVar11;
+  int iVar12;
+  uint *puVar14;
+  ulonglong uVar13;
+  ulonglong *local_200 [52];
+  uint local_130 [76];
+  
+  iVar2 = __savegprlr_20();
+  PIXBeginNamedEvent_Copy_NoVarArgs(0xffffffffffffffff,0xffffffff8223e668);
+  _PROFC_BeginEntry__YAXXZ();
+  if ((((param_2 & 0xffffffff) == 0) || (0x32 < (param_2 & 0xffffffff))) &&
+     (cVar3 = Assert_MyHandler(0xffffffff8223e5a4,0x49,0,0xffffffff8223e628,0xffffffff8223e5e8,
+                               param_2,1,0x32), cVar3 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  lVar11 = 0x8000 - (ulonglong)*(uint *)((int)param_3 + 0xdebd8);
+  if ((0 < lVar11) && (uVar8 = 0, (param_2 & 0xffffffff) != 0)) {
+    iVar12 = 0;
+    puVar14 = &DAT_85003458 + iVar2;
+    do {
+      if ((int)(uint)lVar11 < (int)*puVar14) {
+        *puVar14 = (uint)lVar11;
+        _R_WarnOncePerFrame__YAXW4GfxWarningType__ZZ(0xf);
+      }
+      if (*puVar14 != 0) {
+        uVar7 = puVar14[0x32];
+        lVar11 = lVar11 - (ulonglong)*puVar14;
+        uVar8 = uVar8 + 1;
+        *(uint *)((int)local_130 + iVar12) = *puVar14;
+        *(uint *)((int)local_200 + iVar12) = uVar7;
+        iVar12 = iVar12 + 4;
+      }
+      param_2 = param_2 - 1;
+      puVar14 = puVar14 + 1;
+    } while (param_2 != 0);
+    if (uVar8 != 0) {
+      while (uVar8 != 1) {
+        uVar5 = *local_200[0] >> 0x3a;
+        if (1 < uVar8) {
+          iVar2 = uVar8 - 1;
+          ppuVar4 = local_200;
+          do {
+            ppuVar4 = ppuVar4 + 1;
+            if ((uint)(**ppuVar4 >> 0x3a) < (uint)uVar5) {
+              uVar5 = **ppuVar4 >> 0x3a;
+            }
+            iVar2 = iVar2 + -1;
+          } while (iVar2 != 0);
+        }
+        if (uVar8 == 0) goto LAB_82cd9d20;
+        iVar2 = 0;
+        uVar7 = 0;
+        uVar10 = uVar8;
+        do {
+          puVar1 = *(ulonglong **)((int)local_200 + iVar2);
+          uVar9 = (ulonglong)*(uint *)((int)local_130 + iVar2);
+          if ((puVar1 == (ulonglong *)0x0) &&
+             (cVar3 = Assert_MyHandler(0xffffffff8223e5a4,0x2b,0,0xffffffff8223e5cc,
+                                       0xffffffff8225c6da), cVar3 == '\0')) {
+            trapWord(0x1f,in_r0,0x16);
+          }
+          if ((uVar9 == 0) &&
+             (cVar3 = Assert_MyHandler(0xffffffff8223e5a4,0x2c,0,0xffffffff8223e5d8,
+                                       0xffffffff8225c6da), cVar3 == '\0')) {
+            trapWord(0x1f,in_r0,0x16);
+          }
+          uVar13 = 0;
+          puVar6 = puVar1;
+          do {
+            if (*puVar6 >> 0x3a != uVar5) break;
+            uVar13 = uVar13 + 1;
+            puVar6 = puVar6 + 1;
+          } while ((uVar13 & 0xffffffff) < uVar9);
+          _R_EmitDrawSurfList__YAXQBTGfxDrawSurf__IPAUGfxBackEndData___Z(puVar1,uVar13,param_3);
+          uVar8 = (uVar9 - uVar13 != 0) + uVar7;
+          uVar10 = uVar10 - 1;
+          local_200[uVar7] = (ulonglong *)((int)((uVar13 & 0xffffffff) << 3) + (int)puVar1);
+          local_130[uVar7] = (uint)(uVar9 - uVar13);
+          iVar2 = iVar2 + 4;
+          uVar7 = uVar8;
+        } while (uVar10 != 0);
+        if (uVar8 == 0) {
+          _PROFC_EndEntry__YAXXZ();
+          PIXEndNamedEvent();
+          __restgprlr_20();
+          return;
+        }
+      }
+      _R_EmitDrawSurfList__YAXQBTGfxDrawSurf__IPAUGfxBackEndData___Z
+                (local_200[0],local_130[0],param_3);
+    }
+  }
+LAB_82cd9d20:
+  _PROFC_EndEntry__YAXXZ();
+  PIXEndNamedEvent();
+  __restgprlr_20();
+  return;
 }
 

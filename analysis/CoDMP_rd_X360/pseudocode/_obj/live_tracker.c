@@ -340,24 +340,22 @@ bool _LiveTracker_WriteForUserAndHost__YAHW4ControllerIndex_t__W4trackerColumn_e
 }
 
 
-// 82CB0A48  LiveTracker_Process  (line unknown)
+// 82CB0A48  ?LiveTracker_Process@@YAXW4ControllerIndex_t@@@Z  (line unknown)
 // global DAT_852e0b58 852e0b58 HighGlobal char (1)
 // global DAT_852e0b5c 852e0b5c HighGlobal int (4)
 
-/* void __cdecl LiveTracker_Process(enum ControllerIndex_t) */
+/* WARNING: Type propagation algorithm not settling */
 
-void LiveTracker_Process(ControllerIndex_t param_1)
+void _LiveTracker_Process__YAXW4ControllerIndex_t___Z(undefined4 param_1)
 
 {
   undefined8 in_r0;
   char cVar2;
   int iVar1;
-  bool bVar3;
-  ControllerIndex_t CStack00000014;
+  undefined4 uStack00000014;
   int local_f5c;
   int local_f58;
-  LeaderboardRow<10> aLStack_f50 [4];
-  int iStack_f4c;
+  int aiStack_f50 [2];
   undefined8 uStack_f48;
   undefined4 auStack_f40 [2];
   longlong alStack_f38 [11];
@@ -366,7 +364,7 @@ void LiveTracker_Process(ControllerIndex_t param_1)
   undefined4 local_50;
   char local_4c;
   short *local_48;
-  LeaderboardRow<10> *local_44;
+  int *local_44;
   int local_40;
   undefined4 *local_3c;
   int local_38;
@@ -380,16 +378,16 @@ void LiveTracker_Process(ControllerIndex_t param_1)
   uint local_18;
   
   local_40 = 0x18;
-  local_44 = aLStack_f50;
-  CStack00000014 = param_1;
+  local_44 = aiStack_f50;
+  uStack00000014 = param_1;
   while (local_40 = local_40 + -1, -1 < local_40) {
     __0bdStatsInfo__QAA_XZ(local_44);
-    *(undefined ***)local_44 = &LeaderboardRow<10>::_vftable_;
-    XMemSet(local_44 + 0x70,0,0x28);
-    *(undefined4 *)(local_44 + 0x98) = 10;
-    local_44 = local_44 + 0xa0;
+    *local_44 = (int)&LeaderboardRow<10>::_vftable_;
+    XMemSet(local_44 + 0x1c,0,0x28);
+    local_44[0x26] = 10;
+    local_44 = local_44 + 0x28;
   }
-  cVar2 = _Live_Base_IsConnected__YA_NW4ControllerIndex_t___Z(CStack00000014);
+  cVar2 = _Live_Base_IsConnected__YA_NW4ControllerIndex_t___Z(uStack00000014);
   if (cVar2 == '\0') {
     local_38 = 0x18;
     local_3c = &local_50;
@@ -400,7 +398,7 @@ void LiveTracker_Process(ControllerIndex_t param_1)
   }
   else if (((DAT_852e0b58 == '\0') ||
            (iVar1 = _Sys_Milliseconds__YAHXZ(), iVar1 < DAT_852e0b5c + 300000)) ||
-          (bVar3 = LiveLeaderboard_TrackerUploadInProgress(), bVar3)) {
+          (cVar2 = _LiveLeaderboard_TrackerUploadInProgress__YA_NXZ(), cVar2 != '\0')) {
     local_30 = 0x18;
     local_34 = &local_50;
     while (local_30 = local_30 + -1, -1 < local_30) {
@@ -416,8 +414,8 @@ void LiveTracker_Process(ControllerIndex_t param_1)
         local_48 = (short *)(&DAT_852e0258 + local_f5c * 0x18);
         local_50 = auStack_eb8[local_f58 * 0x28];
         local_2c = local_50;
-        LeaderboardRow<10>::setNumColumns(aLStack_f50 + local_f58 * 0xa0,1);
-        (&iStack_f4c)[local_f58 * 0x28] = *local_48 + 5000;
+        _setNumColumns___LeaderboardRow__09__QAAXI_Z(aiStack_f50 + local_f58 * 0x28,1);
+        aiStack_f50[local_f58 * 0x28 + 1] = *local_48 + 5000;
         (&uStack_f48)[local_f58 * 0x14] = *(undefined8 *)(local_48 + 4);
         alStack_f38[local_f58 * 0x14] = (longlong)*(int *)(local_48 + 8);
         auStack_ee0[local_f58 * 0x28] = *(undefined4 *)(local_48 + 8);
@@ -463,7 +461,7 @@ void LiveTracker_Process(ControllerIndex_t param_1)
     }
     if (0 < local_f58) {
       _LiveLeaderboard_TrackerUploadExecute__YA_NW4ControllerIndex_t__PAV__LeaderboardRow__09__H_Z
-                (CStack00000014,aLStack_f50,local_f58);
+                (uStack00000014,aiStack_f50,local_f58);
     }
     if (local_4c == '\0') {
       _Com_Printf__YAXHPBDZZ(10,0xffffffff82151e48);
@@ -557,12 +555,70 @@ void _LiveTracker_UpdateCmd__YAXXZ(void)
 
 
 // 82CB11C8  ?LiveTracker_ReportUser@@YAXXZ  (line unknown)
+// global DAT_852e0b64 852e0b64 HighGlobal int (4)
+// global reportUserInterval 852e0b60 HighGlobal dvar_t * (4)
 
 void _LiveTracker_ReportUser__YAXXZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  undefined8 in_r0;
+  int iVar4;
+  undefined8 uVar1;
+  char cVar9;
+  undefined4 uVar5;
+  char *pcVar6;
+  int iVar7;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  int iVar8;
+  
   __savegprlr_29();
+  iVar4 = _Cmd_Argc__YAHXZ();
+  if (iVar4 == 5) {
+    _Cmd_Argv__YAPBDH_Z(1);
+    uVar1 = _I_atoi64__YA_JPBD_Z();
+    uVar5 = _Cmd_Argv__YAPBDH_Z(2);
+    pcVar6 = (char *)_Cmd_Argv__YAPBDH_Z(3);
+    iVar4 = atoi(pcVar6);
+    pcVar6 = (char *)_Cmd_Argv__YAPBDH_Z(4);
+    iVar7 = atoi(pcVar6);
+    if (iVar4 < 1) {
+      cVar9 = Assert_MyHandler(0xffffffff82151cbc,0x1d5,0,0xffffffff8200143a,0xffffffff821520a8);
+      if (cVar9 == '\0') {
+        trapWord(0x1f,in_r0,0x16);
+      }
+    }
+    else if ((iVar7 == 0) || (iVar7 == 1)) {
+      uVar2 = _UI_SafeTranslateString__YAPBDPBD_Z(0xffffffff820961b4);
+      uVar3 = _Cmd_LocalClientNum__YA_AW4LocalClientNum_t__XZ();
+      _UI_OpenToastPopup__YAXW4LocalClientNum_t__PBD11H_Z
+                (uVar3,0xffffffff82051c60,0xffffffff8200143a,uVar2,0xa8c);
+      if (iVar7 == 1) {
+        iVar7 = _Sys_Milliseconds__YAHXZ();
+        if (iVar7 < DAT_852e0b64) goto LAB_82cb1388;
+        iVar7 = _Sys_Milliseconds__YAHXZ();
+        iVar8 = _Dvar_GetInt__YAHPBUdvar_t___Z(reportUserInterval);
+        DAT_852e0b64 = iVar7 + iVar8 * 60000;
+      }
+      _LiveTracker_WriteByName__YAHPBD_KH_Z(uVar5,uVar1,iVar4);
+    }
+    else {
+      cVar9 = Assert_MyHandler(0xffffffff82151cbc,0x1db,0,0xffffffff8200143a,0xffffffff82152030);
+      if (cVar9 == '\0') {
+        trapWord(0x1f,in_r0,0x16);
+      }
+    }
+  }
+  else {
+    uVar1 = _va__YAPADPBDZZ(0xffffffff82152120);
+    cVar9 = Assert_MyHandler(0xffffffff82151cbc,0x1ca,0,0xffffffff8200143a,uVar1);
+    if (cVar9 == '\0') {
+      trapWord(0x1f,in_r0,0x16);
+    }
+  }
+LAB_82cb1388:
+  __restgprlr_29();
+  return;
 }
 
 
@@ -587,24 +643,22 @@ void _LiveTracker_StressTestCmd__YAXXZ(void)
 }
 
 
-// 82CB1400  setNumColumns  (line unknown)
+// 82CB1400  ?setNumColumns@?$LeaderboardRow@$09@@QAAXI@Z  (line unknown)
 
-/* public: void __cdecl LeaderboardRow<10>::setNumColumns(unsigned int) */
-
-void __thiscall LeaderboardRow<10>::setNumColumns(LeaderboardRow<10> *this,uint param_1)
+void _setNumColumns___LeaderboardRow__09__QAAXI_Z(int param_1,undefined4 param_2)
 
 {
   undefined8 in_r0;
   undefined8 uVar1;
   char cVar2;
-  LeaderboardRow<10> *pLStack00000014;
-  uint uStack0000001c;
+  int iStack00000014;
+  undefined4 uStack0000001c;
   
-  *(uint *)(this + 0x98) = param_1;
-  if (10 < *(uint *)(this + 0x98)) {
-    pLStack00000014 = this;
-    uStack0000001c = param_1;
-    uVar1 = _va__YAPADPBDZZ(0xffffffff8215219c,10,param_1);
+  *(undefined4 *)(param_1 + 0x98) = param_2;
+  if (10 < *(uint *)(param_1 + 0x98)) {
+    iStack00000014 = param_1;
+    uStack0000001c = param_2;
+    uVar1 = _va__YAPADPBDZZ(0xffffffff8215219c,10,param_2);
     cVar2 = Assert_MyHandler(0xffffffff82152170,0x37,0,0xffffffff8200143a,uVar1);
     if (cVar2 == '\0') {
       trapWord(0x1f,in_r0,0x16);

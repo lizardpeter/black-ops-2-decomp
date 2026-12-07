@@ -3,15 +3,117 @@
 ; 82783670  ?BG_ParseTracerDefSpecificFieldType@@YAHPAEPBDHH@Z  (line unknown)
   82783670  7D8802A6             mfspr r12,LR
   82783674  4857D3C1             bl 0x82d00a34
+  82783678  9421FF80             stwu r1,-0x80(r1)
+  8278367C  7C7B1B78             or r27,r3,r3
+  82783680  7C9C2378             or r28,r4,r4
+  82783684  2F050012             cmpwi cr6,r5,0x12
+  82783688  419A0024             beq cr6,0x827836ac
+  8278368C  3D608210             lis r11,-0x7df0
+  82783690  80C30000             lwz r6,0x0(r3)
+  82783694  38600001             li r3,0x1
+  82783698  388BA900             subi r4,r11,0x5700
+  8278369C  4BE726A5             bl 0x825f5d40
+  827836A0  38600000             li r3,0x0
+  827836A4  38210080             addi r1,r1,0x80
+  827836A8  4857D3DC             b 0x82d00a84
+LAB_827836ac:
+  827836AC  2B1C0000             cmplwi cr6,r28,0x0
+  827836B0  409A0038             bne cr6,0x827836e8
+  827836B4  3D608226             lis r11,-0x7dda
+  827836B8  3D408200             lis r10,-0x7e00
+  827836BC  3D208210             lis r9,-0x7df0
+  827836C0  38EBC6DA             subi r7,r11,0x3926
+  827836C4  38CA3F20             addi r6,r10,0x3f20
+  827836C8  3869A8B0             subi r3,r9,0x5750
+  827836CC  38A00000             li r5,0x0
+  827836D0  3880004E             li r4,0x4e
+  827836D4  4BF0CDA5             bl 0x82690478
+  827836D8  5468063E             rlwinm r8,r3,0x0,0x18,0x1f
+  827836DC  2B080000             cmplwi cr6,r8,0x0
+  827836E0  409A0008             bne cr6,0x827836e8
+  827836E4  0FE00016             twi r0,0x16
+LAB_827836e8:
+  827836E8  3D6082DB             lis r11,-0x7d25
+  827836EC  3BC00000             li r30,0x0
+  827836F0  3BAB0E00             addi r29,r11,0xe00
+  827836F4  7FBFEB78             or r31,r29,r29
+LAB_827836f8:
+  827836F8  7F83E378             or r3,r28,r28
+  827836FC  809F0000             lwz r4,0x0(r31)
+  82783700  4BF5B301             bl 0x826dea00
+  82783704  2F030000             cmpwi cr6,r3,0x0
+  82783708  419A0020             beq cr6,0x82783728
+  8278370C  3BFF0004             addi r31,r31,0x4
+  82783710  397D0008             addi r11,r29,0x8
+  82783714  3BDE0001             addi r30,r30,0x1
+  82783718  7F1F5800             cmpw cr6,r31,r11
+  8278371C  4198FFDC             blt cr6,0x827836f8
+  82783720  3BE0FFFF             li r31,-0x1
+  82783724  48000010             b 0x82783734
+LAB_82783728:
+  82783728  7FDFF378             or r31,r30,r30
+  8278372C  2F1E0000             cmpwi cr6,r30,0x0
+  82783730  4098001C             bge cr6,0x8278374c
+LAB_82783734:
+  82783734  3D608210             lis r11,-0x7df0
+  82783738  80DB0000             lwz r6,0x0(r27)
+  8278373C  7F85E378             or r5,r28,r28
+  82783740  388BA8DC             subi r4,r11,0x5724
+  82783744  38600001             li r3,0x1
+  82783748  4BE725F9             bl 0x825f5d40
+LAB_8278374c:
+  8278374C  93FB0004             stw r31,0x4(r27)
+  82783750  38600001             li r3,0x1
+  82783754  38210080             addi r1,r1,0x80
+  82783758  4857D32C             b 0x82d00a84
 
 ; 82783760  ?Tracer_Register@@YAPAUTracerDef@@PBD@Z  (line unknown)
   82783760  7D8802A6             mfspr r12,LR
   82783764  4857D2D5             bl 0x82d00a38
+  82783768  9421FF80             stwu r1,-0x80(r1)
+  8278376C  7C7C1B78             or r28,r3,r3
+  82783770  2B030000             cmplwi cr6,r3,0x0
+  82783774  409A006C             bne cr6,0x827837e0
+  82783778  3D208226             lis r9,-0x7dda
+  8278377C  3D408202             lis r10,-0x7dfe
+  82783780  3D608210             lis r11,-0x7df0
+  82783784  3BE9C6DA             subi r31,r9,0x3926
+  82783788  3BCA8E28             subi r30,r10,0x71d8
+  8278378C  3BABA8B0             subi r29,r11,0x5750
+  82783790  7FE7FB78             or r7,r31,r31
+  82783794  7FC6F378             or r6,r30,r30
+  82783798  7FA3EB78             or r3,r29,r29
+  8278379C  38A00000             li r5,0x0
+  827837A0  38800152             li r4,0x152
+  827837A4  4BF0CCD5             bl 0x82690478
+  827837A8  546B063E             rlwinm r11,r3,0x0,0x18,0x1f
+  827837AC  2B0B0000             cmplwi cr6,r11,0x0
+  827837B0  409A0008             bne cr6,0x827837b8
+  827837B4  0FE00016             twi r0,0x16
+LAB_827837b8:
+  827837B8  7FE7FB78             or r7,r31,r31
+  827837BC  7FC6F378             or r6,r30,r30
+  827837C0  7FA3EB78             or r3,r29,r29
+  827837C4  38A00000             li r5,0x0
+  827837C8  38800145             li r4,0x145
+  827837CC  4BF0CCAD             bl 0x82690478
+  827837D0  546B063E             rlwinm r11,r3,0x0,0x18,0x1f
+  827837D4  2B0B0000             cmplwi cr6,r11,0x0
+  827837D8  409A0008             bne cr6,0x827837e0
+  827837DC  0FE00016             twi r0,0x16
+LAB_827837e0:
+  827837E0  38C0FFFF             li r6,-0x1
+  827837E4  38A00001             li r5,0x1
+  827837E8  7F84E378             or r4,r28,r28
+  827837EC  38600037             li r3,0x37
+  827837F0  4BCBB191             bl 0x8243e980
+  827837F4  38210080             addi r1,r1,0x80
+  827837F8  4857D290             b 0x82d00a88
 
 ; 82783800  SetConfigString2  (line unknown)
   82783800  48252A10             b 0x829d6210
 
-; 82783808  BG_TracerUpdateField  (line unknown)
+; 82783808  ?BG_TracerUpdateField@@YA_NPBD0@Z  (line unknown)
   82783808  7D8802A6             mfspr r12,LR
   8278380C  9181FFF8             stw r12,-0x8(r1)
   82783810  FBE1FFF0             std r31,-0x10(r1)

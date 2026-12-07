@@ -421,14 +421,12 @@ ulonglong _SND_AssetBankGetLengthMs__YAIPBUSndAssetBankEntry___Z(int param_1)
 }
 
 
-// 82C09F80  SND_AssetBankGetChannelCount  (line unknown)
+// 82C09F80  ?SND_AssetBankGetChannelCount@@YAIPBUSndAssetBankEntry@@@Z  (line unknown)
 
-/* unsigned int __cdecl SND_AssetBankGetChannelCount(struct SndAssetBankEntry const *) */
-
-uint SND_AssetBankGetChannelCount(SndAssetBankEntry *param_1)
+undefined1 _SND_AssetBankGetChannelCount__YAIPBUSndAssetBankEntry___Z(int param_1)
 
 {
-  return (uint)(byte)param_1[0x11];
+  return *(undefined1 *)(param_1 + 0x11);
 }
 
 
@@ -441,14 +439,12 @@ undefined1 _SND_AssetBankGetFormat__YAIPBUSndAssetBankEntry___Z(int param_1)
 }
 
 
-// 82C09FA0  SND_AssetBankGetLooping  (line unknown)
+// 82C09FA0  ?SND_AssetBankGetLooping@@YA_NPBUSndAssetBankEntry@@@Z  (line unknown)
 
-/* bool __cdecl SND_AssetBankGetLooping(struct SndAssetBankEntry const *) */
-
-bool SND_AssetBankGetLooping(SndAssetBankEntry *param_1)
+bool _SND_AssetBankGetLooping__YA_NPBUSndAssetBankEntry___Z(int param_1)
 
 {
-  return param_1[0x12] != (SndAssetBankEntry)0x0;
+  return *(char *)(param_1 + 0x12) != '\0';
 }
 
 

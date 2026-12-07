@@ -2,20 +2,85 @@
 
 // 82C38238  ?bdStrGetToken@@YAIQBD0QADIPAPBD@Z  (line unknown)
 
-void _bdStrGetToken__YAIQBD0QADIPAPBD_Z(void)
+void _bdStrGetToken__YAIQBD0QADIPAPBD_Z
+               (undefined8 param_1,char *param_2,undefined8 param_3,ulonglong param_4,
+               ulonglong param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_25();
+  ulonglong uVar1;
+  size_t sVar2;
+  size_t sVar3;
+  ulonglong uVar4;
+  longlong lVar5;
+  
+  uVar1 = __savegprlr_25();
+  lVar5 = 0;
+  if ((uVar1 & 0xffffffff) != 0) {
+    sVar2 = strspn((char *)uVar1,param_2);
+    sVar3 = strcspn((char *)((longlong)(int)sVar2 + uVar1),param_2);
+    lVar5 = (longlong)(int)sVar3;
+    uVar4 = lVar5 + 1U;
+    if ((param_4 & 0xffffffff) <= (lVar5 + 1U & 0xffffffff)) {
+      uVar4 = param_4;
+    }
+    _bdStrlcpy__YAIQADQBDI_Z(param_3,(longlong)(int)sVar2 + uVar1,uVar4);
+    if ((param_5 & 0xffffffff) != 0) {
+      *(undefined4 *)param_5 = (char *)uVar1 + sVar2 + sVar3;
+    }
+  }
+  __restgprlr_25(lVar5);
+  return;
 }
 
 
 // 82C382C0  ?bdDelimSubstr@@YA_NPBD0QBD@Z  (line unknown)
 
-void _bdDelimSubstr__YA_NPBD0QBD_Z(void)
+void _bdDelimSubstr__YA_NPBD0QBD_Z(undefined8 param_1,undefined4 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  ulonglong uVar1;
+  uint uVar2;
+  int iVar3;
+  undefined8 *puVar4;
+  bool bVar5;
+  longlong lVar6;
+  undefined4 in_stack_00000014;
+  undefined4 in_stack_0000001c;
+  undefined8 uStack_a8;
+  char local_a0 [56];
+  undefined8 uStack_68;
+  char local_60 [96];
+  
+  in_stack_00000014 = __savegprlr_29();
+  bVar5 = true;
+  in_stack_0000001c = param_2;
+  do {
+    puVar4 = &uStack_68;
+    lVar6 = 8;
+    do {
+      puVar4 = puVar4 + 1;
+      *puVar4 = 0;
+      lVar6 = lVar6 + -1;
+    } while (lVar6 != 0);
+    uVar1 = _bdStrGetToken__YAIQBD0QADIPAPBD_Z
+                      (in_stack_0000001c,param_3,local_60,0x40,&stack0x0000001c);
+    if (((uVar1 & 0xffffffff) < 0x40) && (uVar1 != 0)) {
+      puVar4 = &uStack_a8;
+      lVar6 = 8;
+      do {
+        puVar4 = puVar4 + 1;
+        *puVar4 = 0;
+        lVar6 = lVar6 + -1;
+      } while (lVar6 != 0);
+      uVar2 = _bdStrGetToken__YAIQBD0QADIPAPBD_Z
+                        (in_stack_00000014,param_3,local_a0,0x40,&stack0x00000014);
+      if (uVar2 < 0x40) {
+        iVar3 = stricmp(local_60,local_a0);
+        bVar5 = iVar3 == 0;
+      }
+    }
+  } while ((bVar5 != false) && (uVar1 != 0));
+  __restgprlr_29(bVar5);
+  return;
 }
 

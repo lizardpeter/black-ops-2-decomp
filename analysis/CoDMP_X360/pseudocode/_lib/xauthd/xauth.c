@@ -2,26 +2,39 @@
 
 // 82D1EE60  XAuthStartup  (line unknown)
 
-/* WARNING: Removing unreachable block (ram,0x82d1eefc) */
-
-undefined8 XAuthStartup(int param_1)
+longlong XAuthStartup(undefined4 *param_1)
 
 {
-  void *_Dst;
-  undefined8 uVar1;
+  longlong lVar1;
+  undefined4 local_20 [2];
+  void *local_18;
   
-  if (param_1 == 0) {
-    uVar1 = 0xffffffff80158404;
+  local_20[0] = 0;
+  local_18 = (void *)0x0;
+  if (param_1 == (undefined4 *)0x0) {
+    lVar1 = -0x7fea7bfc;
   }
   else {
-    _Dst = (void *)XMemAlloc(0x7d000,0x60a50000);
-    if (_Dst != (void *)0x0) {
-                    /* WARNING: Subroutine does not return */
-      memset(_Dst,0,0x7d000);
+    local_20[0] = *param_1;
+    local_18 = (void *)XMemAlloc(0x7d000,0x60a50000);
+    if (local_18 == (void *)0x0) {
+      return -0x7ff8fff2;
     }
-    uVar1 = 0xffffffff8007000e;
+    memset(local_18,0,0x7d000);
+    lVar1 = XampXAuthStartup(local_20);
+    if (-1 < lVar1) {
+      if ((int)lVar1 != 0x158401) {
+        return lVar1;
+      }
+      goto LAB_82d1ef14;
+    }
   }
-  return uVar1;
+  if (local_18 == (void *)0x0) {
+    return lVar1;
+  }
+LAB_82d1ef14:
+  XMemFree(local_18,0x60a50000);
+  return lVar1;
 }
 
 

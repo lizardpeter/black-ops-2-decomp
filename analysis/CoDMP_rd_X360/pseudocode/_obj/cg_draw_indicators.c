@@ -487,13 +487,10 @@ void _CG_DrawDamageDirectionIndicators__YAXW4LocalClientNum_t___Z(undefined4 par
 }
 
 
-// 8238EEF0  CG_ClearHudGrenades  (line unknown)
+// 8238EEF0  ?CG_ClearHudGrenades@@YAXXZ  (line unknown)
 // global DAT_83575138 83575138 HighGlobal undefined4 (4)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* void __cdecl CG_ClearHudGrenades(void) */
-
-void CG_ClearHudGrenades(void)
+void _CG_ClearHudGrenades__YAXXZ(void)
 
 {
   DAT_83575138 = 0;

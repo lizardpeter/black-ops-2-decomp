@@ -159,7 +159,7 @@ void Siren7DecoderProcess(undefined8 param_1,ulonglong param_2)
   undefined8 uVar8;
   int iVar9;
   int *piVar10;
-  void *_Src;
+  void *_Dst;
   size_t _Size;
   longlong lVar11;
   int local_90 [36];
@@ -196,12 +196,11 @@ void Siren7DecoderProcess(undefined8 param_1,ulonglong param_2)
            (iVar9 != 0))) {
       memcpy((void *)(iVar2 + 0x680),(void *)(*(int *)(*piVar4 + 8) + *(int *)(*piVar4 + 4)),
              *(size_t *)(*(int *)(iVar2 + 0x18) + 0x18));
-      _Src = (void *)(iVar2 + 0x400);
-      lVar11 = Siren7_DecodeFrame(iVar2 + 0x20,0,(void *)(iVar2 + 0x680),_Src);
+      _Dst = (void *)(iVar2 + 0x400);
+      lVar11 = Siren7_DecodeFrame(iVar2 + 0x20,0,(void *)(iVar2 + 0x680),_Dst);
       if (lVar11 != 0) {
         RtlDebugWarning(0xffffffff82220f38,0xffffffff82220ef0);
-                    /* WARNING: Subroutine does not return */
-        memset(_Src,0,0x280);
+        memset(_Dst,0,0x280);
       }
       piVar10 = local_90;
       lVar11 = 2;
@@ -219,7 +218,7 @@ void Siren7DecoderProcess(undefined8 param_1,ulonglong param_2)
           if ((uint)(*(int *)(*piVar1 + 0xc) - *(int *)(*piVar1 + 4)) < 0x281) {
             _Size = *(int *)(*piVar1 + 0xc) - *(int *)(*piVar1 + 4);
           }
-          memcpy((void *)(*(int *)(*piVar1 + 8) + *(int *)(*piVar1 + 4)),_Src,_Size);
+          memcpy((void *)(*(int *)(*piVar1 + 8) + *(int *)(*piVar1 + 4)),_Dst,_Size);
           iVar3 = *piVar1;
           uVar6 = _Size + *(int *)(iVar3 + 4);
           uVar7 = *(uint *)(iVar3 + 0xc);

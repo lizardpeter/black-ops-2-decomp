@@ -198,51 +198,274 @@ void _R_SetLightGridColorsFromIndex__YAXPBUGfxLightGrid__IPBTvec3_t__PAEPAUGfxLi
 
 
 // 83318758  ?R_DecodeLightGridCoeffsWeighted@@YAXPBUGfxCompressedLightGridCoeffs@@QATvec3_t@@PAUGfxDecodedLightGridColors@@M@Z  (line unknown)
+// global __security_cookie 834f0250 HighGlobal uintptr_t (4)
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Restarted to delay deadcode elimination for space: stack */
 
 void _R_DecodeLightGridCoeffsWeighted__YAXPBUGfxCompressedLightGridCoeffs__QATvec3_t__PAUGfxDecodedLightGridColors__M_Z
-               (void)
+               (double param_1,uint param_2,int param_3,uint param_4)
 
 {
-  undefined1 in_vs32 [16];
-  undefined1 in_vs41 [16];
+  undefined1 auVar1 [16];
+  undefined1 auVar2 [16];
+  undefined1 auVar3 [16];
+  undefined1 auVar4 [16];
+  uint uStack00000014;
+  int iStack0000001c;
+  uint uStack00000024;
+  float fStack0000002c;
+  undefined4 auStack_ad0 [40];
+  uint local_a30;
+  uint local_a2c;
+  undefined1 local_9e0 [16];
+  undefined4 local_7f0;
+  undefined4 uStack_7ec;
+  undefined4 uStack_7e8;
+  undefined4 uStack_7e4;
+  undefined1 local_720 [16];
+  uint local_710;
+  uintptr_t local_10;
   
-  altv300_21(in_vs32,in_vs41);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  fStack0000002c = (float)param_1;
+  local_10 = __security_cookie;
+  auVar1 = (local_9e0 << ZEXT816(0) * (undefined1  [16])0x8) >> ZEXT116(0x60);
+  local_a30 = 0;
+  uStack00000014 = param_2;
+  iStack0000001c = param_3;
+  uStack00000024 = param_4;
+  while( true ) {
+    if (8 < (int)local_a30) break;
+    _R_DequantizeLightGridCoeffs__YAXPBGAAU__vector4___Z
+              ((ulonglong)uStack00000014 + (ulonglong)local_a30 * 6,auStack_ad0 + local_a30 * 4);
+    auVar4._0_4_ = auStack_ad0[local_a30 * 4];
+    auVar4._4_4_ = auStack_ad0[local_a30 * 4 + 1];
+    auVar4._8_4_ = auStack_ad0[local_a30 * 4 + 2];
+    auVar4._12_4_ = auStack_ad0[local_a30 * 4 + 3];
+    auVar4 = vectorMultiplyFloatingPoint
+                       (auVar4,auVar1 & (undefined1  [16])0xffffffff | auVar1 << 0x20 |
+                               (auVar1 & (undefined1  [16])0xffffffff) << 0x40 | auVar1 << 0x60);
+    local_7f0 = auVar4._0_4_;
+    uStack_7ec = auVar4._4_4_;
+    uStack_7e8 = auVar4._8_4_;
+    uStack_7e4 = auVar4._12_4_;
+    auStack_ad0[local_a30 * 4] = local_7f0;
+    auStack_ad0[local_a30 * 4 + 1] = uStack_7ec;
+    auStack_ad0[local_a30 * 4 + 2] = uStack_7e8;
+    auStack_ad0[local_a30 * 4 + 3] = uStack_7e4;
+    local_710 = iStack0000001c + local_a30 * 0xc;
+    if (local_710 == 0) {
+      _XMAssert__YAXPBD0I_Z(0xffffffff82010de0,0xffffffff8200d9e0,0x1bd4);
+    }
+    if ((local_710 & 3) != 0) {
+      _XMAssert__YAXPBD0I_Z(0xffffffff8202e3ac,0xffffffff8200d9e0,0x1bd5);
+    }
+    auVar4 = local_720 >> ZEXT116(0x60);
+    auVar2 = local_720 >> ZEXT116(0x40);
+    auVar3 = local_720 >> ZEXT116(0x20);
+    *(int *)(local_710 & 0xfffffffc) =
+         SUB164((auVar4 & (undefined1  [16])0xffffffff | auVar4 << 0x20 |
+                 (auVar4 & (undefined1  [16])0xffffffff) << 0x40 | auVar4 << 0x60) >>
+                (0xc - (uint)((byte)local_710 & 0xc)) * 8,0);
+    *(int *)(local_710 + 4 & 0xfffffffc) =
+         SUB164((auVar2 & (undefined1  [16])0xffffffff | auVar2 << 0x20 |
+                 (auVar2 & (undefined1  [16])0xffffffff) << 0x40 | auVar2 << 0x60) >>
+                (0xc - (uint)((byte)(local_710 + 4) & 0xc)) * 8,0);
+    *(int *)(local_710 + 8 & 0xfffffffc) =
+         SUB164((auVar3 & (undefined1  [16])0xffffffff | auVar3 << 0x20 |
+                 (auVar3 & (undefined1  [16])0xffffffff) << 0x40 | auVar3 << 0x60) >>
+                (0xc - (uint)((byte)(local_710 + 8) & 0xc)) * 8,0);
+    local_a30 = local_a30 + 1;
+  }
+  for (local_a2c = 0; (int)local_a2c < 0x38; local_a2c = local_a2c + 1) {
+    _R_CalculateLightGridColorFromCoeffs__YAXQBU__vector4__ABTvec3_t__AATvec4_t___Z
+              (auStack_ad0,(ulonglong)local_a2c * 0xc + -0x7a503788,
+               (ulonglong)uStack00000024 + ((ulonglong)local_a2c & 0xfffffff) * 0x10);
+  }
+  __security_check_cookie(local_10);
+  return;
 }
 
 
 // 83318A30  ?R_CalculateLightGridColorFromCoeffs@@YAXQBU__vector4@@ABTvec3_t@@AATvec4_t@@@Z  (line unknown)
+// global __security_cookie 834f0250 HighGlobal uintptr_t (4)
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Restarted to delay deadcode elimination for space: stack */
 
-void _R_CalculateLightGridColorFromCoeffs__YAXQBU__vector4__ABTvec3_t__AATvec4_t___Z(void)
+void _R_CalculateLightGridColorFromCoeffs__YAXQBU__vector4__ABTvec3_t__AATvec4_t___Z
+               (uint param_1,undefined4 param_2,uint param_3)
 
 {
-  undefined1 in_vs32 [16];
-  undefined1 in_vs40 [16];
+  uintptr_t _StackCookie;
+  undefined1 auVar1 [16];
+  undefined1 auVar2 [16];
+  undefined1 auVar3 [16];
+  undefined1 auVar4 [16];
+  undefined1 auVar5 [16];
+  undefined1 auVar6 [16];
+  undefined1 auVar7 [16];
+  undefined1 auVar8 [16];
+  undefined1 auVar9 [16];
+  uint uStack00000014;
+  undefined4 uStack0000001c;
+  uint uStack00000024;
+  undefined1 local_600 [16];
+  undefined1 local_5b0 [16];
+  undefined1 local_560 [16];
+  undefined1 local_20 [16];
   
-  altv207_13(in_vs32,in_vs40);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  _StackCookie = __security_cookie;
+  auVar2 = (local_600 << ZEXT816(0) * (undefined1  [16])0x8) >> ZEXT116(0x60);
+  auVar7 = auVar2 & (undefined1  [16])0xffffffff | auVar2 << 0x20 |
+           (auVar2 & (undefined1  [16])0xffffffff) << 0x40 | auVar2 << 0x60;
+  auVar2 = (local_5b0 << ZEXT816(0) * (undefined1  [16])0x8) >> ZEXT116(0x60);
+  auVar5 = auVar2 & (undefined1  [16])0xffffffff | auVar2 << 0x20 |
+           (auVar2 & (undefined1  [16])0xffffffff) << 0x40 | auVar2 << 0x60;
+  auVar2 = (local_560 << ZEXT816(0) * (undefined1  [16])0x8) >> ZEXT116(0x60);
+  auVar3 = auVar2 & (undefined1  [16])0xffffffff | auVar2 << 0x20 |
+           (auVar2 & (undefined1  [16])0xffffffff) << 0x40 | auVar2 << 0x60;
+  auVar1 = vectorMultiplyFloatingPoint(auVar7,auVar3);
+  auVar9 = vectorMultiplyFloatingPoint(auVar3,auVar5);
+  auVar6 = vectorMultiplyFloatingPoint(auVar5,auVar7);
+  auVar4 = vectorMultiplyFloatingPoint(auVar3,auVar3);
+  auVar2._0_8_ = 0x4040000040400000;
+  auVar2._8_4_ = 0x40400000;
+  auVar2._12_4_ = 0x40400000;
+  auVar2 = vectorMultiplyFloatingPoint(auVar2,auVar4);
+  auVar4._0_8_ = 0x3f8000003f800000;
+  auVar4._8_4_ = 0x3f800000;
+  auVar4._12_4_ = 0x3f800000;
+  auVar4 = vectorSubtractFloatingPoint(auVar2,auVar4);
+  auVar8 = vectorMultiplyFloatingPoint(auVar7,auVar7);
+  auVar2 = vectorMultiplyFloatingPoint(auVar5,auVar5);
+  auVar8 = vectorSubtractFloatingPoint(auVar8,auVar2);
+  auVar2 = vectorMultiplyAddFloatingPoint
+                     (*(undefined1 (*) [16])(param_1 + 0x10 & 0xfffffff0),auVar7,
+                      *(undefined1 (*) [16])(param_1 & 0xfffffff0));
+  auVar2 = vectorMultiplyAddFloatingPoint
+                     (*(undefined1 (*) [16])(param_1 + 0x20 & 0xfffffff0),auVar5,auVar2);
+  auVar2 = vectorMultiplyAddFloatingPoint
+                     (*(undefined1 (*) [16])(param_1 + 0x30 & 0xfffffff0),auVar3,auVar2);
+  auVar2 = vectorMultiplyAddFloatingPoint
+                     (*(undefined1 (*) [16])(param_1 + 0x40 & 0xfffffff0),auVar1,auVar2);
+  auVar2 = vectorMultiplyAddFloatingPoint
+                     (*(undefined1 (*) [16])(param_1 + 0x50 & 0xfffffff0),auVar9,auVar2);
+  auVar2 = vectorMultiplyAddFloatingPoint
+                     (*(undefined1 (*) [16])(param_1 + 0x60 & 0xfffffff0),auVar6,auVar2);
+  auVar2 = vectorMultiplyAddFloatingPoint
+                     (*(undefined1 (*) [16])(param_1 + 0x70 & 0xfffffff0),auVar4,auVar2);
+  auVar2 = vectorMultiplyAddFloatingPoint
+                     (*(undefined1 (*) [16])(param_1 + 0x80 & 0xfffffff0),auVar8,auVar2);
+  vectorMaximumFloatingPoint(auVar2,ZEXT816(0) << 0x40);
+  uStack00000014 = param_1;
+  uStack0000001c = param_2;
+  uStack00000024 = param_3;
+  if (param_3 == 0) {
+    _XMAssert__YAXPBD0I_Z(0xffffffff82010de0,0xffffffff8200d9e0,0x1f17);
+  }
+  storeVectorLeftIndexed(local_20,(ulonglong)uStack00000024);
+  storeVectorRightIndexed(local_20,(ulonglong)uStack00000024 + 0x10);
+  __security_check_cookie(_StackCookie);
+  return;
 }
 
 
 // 833193A0  ?R_DequantizeLightGridCoeffs@@YAXPBGAAU__vector4@@@Z  (line unknown)
+// global __security_cookie 834f0250 HighGlobal uintptr_t (4)
+// global _g_keepXYZ 8484a1b0 HighGlobal uint (4)
+// global uRam8484a1b4 8484a1b4 HighGlobal uint (4)
+// global uRam8484a1b8 8484a1b8 HighGlobal uint (4)
+// global uRam8484a1bc 8484a1bc HighGlobal uint (4)
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void _R_DequantizeLightGridCoeffs__YAXPBGAAU__vector4___Z(void)
+void _R_DequantizeLightGridCoeffs__YAXPBGAAU__vector4___Z(uint param_1,uint param_2)
 
 {
-  undefined1 in_vs32 [16];
-  undefined1 in_vs40 [16];
+  uint *puVar1;
+  undefined1 auVar2 [16];
+  undefined1 auVar3 [16];
+  undefined1 auVar4 [16];
+  undefined1 auVar5 [16];
+  uintptr_t _StackCookie;
+  undefined1 auVar6 [16];
+  undefined1 auVar7 [16];
+  uint uStack00000014;
+  uint uStack0000001c;
+  undefined1 local_1c0 [16];
+  uint uStack_168;
+  uint uStack_164;
+  uint local_160;
+  uint uStack_15c;
+  uint uStack_158;
+  uint uStack_154;
+  uint uStack_148;
+  uint uStack_144;
+  uint local_110;
+  uint uStack_10c;
+  uint uStack_108;
+  uint uStack_104;
+  uint local_50;
+  uint uStack_4c;
+  uint uStack_48;
+  uint uStack_44;
   
-  altv207_13(in_vs32,in_vs40);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  _StackCookie = __security_cookie;
+  uStack00000014 = param_1;
+  uStack0000001c = param_2;
+  if (param_1 == 0) {
+    _XMAssert__YAXPBD0I_Z(0xffffffff8200d9d8,0xffffffff8200d9e0,0x1247);
+  }
+  auVar7._0_8_ = 0;
+  auVar7._8_8_ = (ulonglong)uStack00000014 + 8 & 0xf;
+  auVar7 = *(undefined1 (*) [16])((uint)((ulonglong)uStack00000014 + 8) & 0xfffffff0) >>
+           ((undefined1  [16])0x10 - auVar7) * (undefined1  [16])0x8;
+  uStack_168 = auVar7._8_4_;
+  uStack_164 = auVar7._12_4_;
+  auVar6._0_8_ = 0;
+  auVar6._8_8_ = (ulonglong)uStack00000014 & 0xf;
+  auVar6 = *(undefined1 (*) [16])(uStack00000014 & 0xfffffff0) << auVar6 * (undefined1  [16])0x8;
+  local_160 = auVar6._0_4_;
+  uStack_15c = auVar6._4_4_;
+  uStack_158 = auVar6._8_4_;
+  uStack_154 = auVar6._12_4_;
+  uStack_148 = auVar7._0_4_;
+  uStack_144 = auVar7._4_4_;
+  auVar4._0_4_ = local_160 | uStack_168;
+  auVar4._4_4_ = uStack_15c | uStack_164;
+  auVar4._8_4_ = uStack_158 | uStack_148;
+  auVar4._12_4_ = uStack_154 | uStack_144;
+  auVar6 = vectorMergeHighHalfWord(ZEXT816(0) << 0x40,auVar4);
+  auVar6 = vectorConvertFromUnsignedFixedPointWord(auVar6,0);
+  local_110 = auVar6._0_4_;
+  uStack_10c = auVar6._4_4_;
+  uStack_108 = auVar6._8_4_;
+  uStack_104 = auVar6._12_4_;
+  auVar5._0_4_ = local_110 & _g_keepXYZ;
+  auVar5._4_4_ = uStack_10c & uRam8484a1b4;
+  auVar5._8_4_ = uStack_108 & uRam8484a1b8;
+  auVar5._12_4_ = uStack_104 & uRam8484a1bc;
+  auVar6 = vectorMultiplyFloatingPoint(auVar5,local_1c0);
+  auVar3._0_8_ = 0xc1800000c1800000;
+  auVar3._8_4_ = 0xc1800000;
+  auVar3._12_4_ = 0xc1800000;
+  auVar2._0_8_ = 0x4200000042000000;
+  auVar2._8_4_ = 0x42000000;
+  auVar2._12_4_ = 0x42000000;
+  auVar6 = vectorMultiplyAddFloatingPoint(auVar6,auVar2,auVar3);
+  local_50 = auVar6._0_4_;
+  uStack_4c = auVar6._4_4_;
+  uStack_48 = auVar6._8_4_;
+  uStack_44 = auVar6._12_4_;
+  uStack_44 = uStack_44 & uRam8484a1bc;
+  uStack_48 = uStack_48 & uRam8484a1b8;
+  uStack_4c = uStack_4c & uRam8484a1b4;
+  puVar1 = (uint *)(uStack0000001c & 0xfffffff0);
+  *puVar1 = local_50 & _g_keepXYZ;
+  puVar1[1] = uStack_4c;
+  puVar1[2] = uStack_48;
+  puVar1[3] = uStack_44;
+  __security_check_cookie(_StackCookie);
+  return;
 }
 
 
@@ -272,46 +495,104 @@ void _R_DecodeLightGridColorsWeighted__YAXPBUGfxCompressedLightGridColors__PAUGf
 
 
 // 83319878  ?R_SetBlackLightGridColors@@YAXPAEPAMPAUGfxLightingSH@@@Z  (line unknown)
-// global __security_cookie 834f0250 HighGlobal undefined4 (4)
+// global __security_cookie 834f0250 HighGlobal uintptr_t (4)
 
 void _R_SetBlackLightGridColors__YAXPAEPAMPAUGfxLightingSH___Z
-               (undefined4 param_1,undefined4 param_2,undefined4 param_3)
+               (undefined4 param_1,undefined4 *param_2,undefined4 *param_3)
 
 {
   undefined4 uStack00000014;
-  undefined4 uStack0000001c;
-  undefined4 uStack00000024;
-  undefined1 auStack_3a0 [908];
-  undefined4 local_14;
+  undefined4 *puStack0000001c;
+  undefined4 *puStack00000024;
+  undefined4 auStack_3a0 [224];
+  int local_20;
+  undefined4 *local_1c;
+  undefined4 *local_18;
+  uintptr_t local_14;
   
   local_14 = __security_cookie;
   uStack00000014 = param_1;
-  uStack0000001c = param_2;
-  uStack00000024 = param_3;
-                    /* WARNING: Subroutine does not return */
+  puStack0000001c = param_2;
+  puStack00000024 = param_3;
   memset(auStack_3a0,0,0x380);
+  for (local_20 = 0; local_20 < 0x38; local_20 = local_20 + 1) {
+    auStack_3a0[local_20 * 4] = 0;
+    auStack_3a0[local_20 * 4 + 1] = 0;
+    auStack_3a0[local_20 * 4 + 2] = 0;
+  }
+  _R_SetLightGridColorsVec4__YAXPBUGfxDecodedLightGridColors__PAE_Z(auStack_3a0,uStack00000014);
+  if (puStack0000001c != (undefined4 *)0x0) {
+    *puStack0000001c = 0;
+  }
+  if (puStack00000024 != (undefined4 *)0x0) {
+    *puStack00000024 = 0x3f800000;
+    puStack00000024[1] = 0x3f800000;
+    puStack00000024[2] = 0x3f800000;
+    puStack00000024[3] = 0;
+    local_1c = puStack00000024 + 4;
+    *local_1c = 0;
+    puStack00000024[5] = 0;
+    puStack00000024[6] = 0;
+    puStack00000024[7] = 0x3f800000;
+    local_18 = puStack00000024 + 8;
+    *local_18 = 0;
+    puStack00000024[9] = 0;
+    puStack00000024[10] = 0;
+    puStack00000024[0xb] = 0;
+  }
+  __security_check_cookie(local_14);
+  return;
 }
 
 
 // 83319A78  ?R_SetDebugLightGridColors@@YAXPAEPAMPAUGfxLightingSH@@@Z  (line unknown)
-// global __security_cookie 834f0250 HighGlobal undefined4 (4)
+// global __security_cookie 834f0250 HighGlobal uintptr_t (4)
 
 void _R_SetDebugLightGridColors__YAXPAEPAMPAUGfxLightingSH___Z
-               (undefined4 param_1,undefined4 param_2,undefined4 param_3)
+               (undefined4 param_1,undefined4 *param_2,undefined4 *param_3)
 
 {
   undefined4 uStack00000014;
-  undefined4 uStack0000001c;
-  undefined4 uStack00000024;
-  undefined1 auStack_3a0 [908];
-  undefined4 local_14;
+  undefined4 *puStack0000001c;
+  undefined4 *puStack00000024;
+  undefined4 auStack_3a0 [224];
+  int local_20;
+  undefined4 *local_1c;
+  undefined4 *local_18;
+  uintptr_t local_14;
   
   local_14 = __security_cookie;
   uStack00000014 = param_1;
-  uStack0000001c = param_2;
-  uStack00000024 = param_3;
-                    /* WARNING: Subroutine does not return */
+  puStack0000001c = param_2;
+  puStack00000024 = param_3;
   memset(auStack_3a0,0,0x380);
+  for (local_20 = 0; local_20 < 0x38; local_20 = local_20 + 1) {
+    auStack_3a0[local_20 * 4] = 0;
+    auStack_3a0[local_20 * 4 + 1] = &DAT_41800000;
+    auStack_3a0[local_20 * 4 + 2] = &DAT_41800000;
+  }
+  _R_SetLightGridColorsVec4__YAXPBUGfxDecodedLightGridColors__PAE_Z(auStack_3a0,uStack00000014);
+  if (puStack0000001c != (undefined4 *)0x0) {
+    *puStack0000001c = 0;
+  }
+  if (puStack00000024 != (undefined4 *)0x0) {
+    *puStack00000024 = 0;
+    puStack00000024[1] = &DAT_41800000;
+    puStack00000024[2] = &DAT_41800000;
+    puStack00000024[3] = 0;
+    local_1c = puStack00000024 + 4;
+    *local_1c = 0;
+    puStack00000024[5] = 0;
+    puStack00000024[6] = 0;
+    puStack00000024[7] = 0x3f800000;
+    local_18 = puStack00000024 + 8;
+    *local_18 = 0;
+    puStack00000024[9] = 0;
+    puStack00000024[10] = 0;
+    puStack00000024[0xb] = 0;
+  }
+  __security_check_cookie(local_14);
+  return;
 }
 
 

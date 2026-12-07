@@ -9,13 +9,11 @@ undefined8 _ControlFPNoop_OAPIPELINE__YAIIH_Z(void)
 }
 
 
-// 82BB3958  GetOptimalControlFPFunction  (line unknown)
+// 82BB3958  ?GetOptimalControlFPFunction@OAPIPELINE@@YAP6AIIH@ZXZ  (line unknown)
 
-/* unsigned int (__cdecl*__cdecl OAPIPELINE::GetOptimalControlFPFunction(void))(unsigned int,int) */
-
-_func_uint_uint_int * OAPIPELINE::GetOptimalControlFPFunction(void)
+undefined8 _GetOptimalControlFPFunction_OAPIPELINE__YAP6AIIH_ZXZ(void)
 
 {
-  return _ControlFPNoop_OAPIPELINE__YAIIH_Z;
+  return 0xffffffff82bb3950;
 }
 

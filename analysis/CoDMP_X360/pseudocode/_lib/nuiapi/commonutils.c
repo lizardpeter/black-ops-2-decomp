@@ -9,40 +9,59 @@ undefined8 _DummyCommitRoutine_FaceCore__YAJPAXPAPAXPAK_Z(void)
 }
 
 
-// 82AC4B38  CreateFixSizeHeap  (line unknown)
+// 82AC4B38  ?CreateFixSizeHeap@FaceCore@@YAPAXPAXK@Z  (line unknown)
 
-/* void * __cdecl FaceCore::CreateFixSizeHeap(void *,unsigned long) */
-
-void * FaceCore::CreateFixSizeHeap(void *param_1,ulong param_2)
+void _CreateFixSizeHeap_FaceCore__YAPAXPAXK_Z(undefined8 param_1,undefined8 param_2)
 
 {
-  undefined1 auStack_4c [52];
+  undefined4 local_50;
+  undefined1 auStack_4c [24];
+  undefined4 local_34;
+  undefined4 local_30;
+  code *local_2c;
   
-                    /* WARNING: Subroutine does not return */
   memset(auStack_4c,0,0x2c);
+  local_34 = (undefined4)param_2;
+  local_50 = 0x30;
+  local_2c = _DummyCommitRoutine_FaceCore__YAJPAXPAPAXPAK_Z;
+  local_30 = local_34;
+  RtlCreateHeap(0x1000,param_1,param_2,param_2,0,&local_50);
+  return;
 }
 
 
 // 82D36BF0  ??__EvecZero@FaceCore@@YAXXZ  (line unknown)
+// global _vecZero 84ef7b30 HighGlobal undefined4 (4)
+// global uRam84ef7b34 84ef7b34 HighGlobal undefined4 (4)
+// global uRam84ef7b38 84ef7b38 HighGlobal undefined4 (4)
+// global uRam84ef7b3c 84ef7b3c HighGlobal undefined4 (4)
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void ____EvecZero_FaceCore__YAXXZ(void)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  _vecZero = 0;
+  uRam84ef7b34 = 0;
+  uRam84ef7b38 = 0;
+  uRam84ef7b3c = 0;
+  return;
 }
 
 
 // 82D36C08  ??__EvecOne@FaceCore@@YAXXZ  (line unknown)
+// global _vecOne register:000201f0 HighGlobal undefined1[16] (16)
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void ____EvecOne_FaceCore__YAXXZ(void)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  undefined1 auVar1 [16];
+  
+  auVar1 = ZEXT416(1);
+  _vecOne = vectorConvertFromSignedFixedPointWord
+                      (auVar1 | auVar1 << 0x20 | auVar1 << 0x40 | auVar1 << 0x60,0);
+  return;
 }
 

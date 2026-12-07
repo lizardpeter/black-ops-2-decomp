@@ -23,6 +23,42 @@
 ; 82AD2AE0  ?Detect@FaceDetectionSoftCascade@Identity@@UAAJPBEHHHHPAPAMPAUFaceRect@2@@Z  (line unknown)
   82AD2AE0  7D8802A6             mfspr r12,LR
   82AD2AE4  4822DF45             bl 0x82d00a28
+  82AD2AE8  9421FF60             stwu r1,-0xa0(r1)
+  82AD2AEC  3B830004             addi r28,r3,0x4
+  82AD2AF0  7C7F1B78             or r31,r3,r3
+  82AD2AF4  7F83E378             or r3,r28,r28
+  82AD2AF8  7CBE2B78             or r30,r5,r5
+  82AD2AFC  7CDD3378             or r29,r6,r6
+  82AD2B00  7CFA3B78             or r26,r7,r7
+  82AD2B04  7D194378             or r25,r8,r8
+  82AD2B08  7D3B4B78             or r27,r9,r9
+  82AD2B0C  7D585378             or r24,r10,r10
+  82AD2B10  48006549             bl 0x82ad9058
+  82AD2B14  2C030000             cmpwi r3,0x0
+  82AD2B18  41800048             blt 0x82ad2b60
+  82AD2B1C  7FA5EB78             or r5,r29,r29
+  82AD2B20  807F0018             lwz r3,0x18(r31)
+  82AD2B24  7FC4F378             or r4,r30,r30
+  82AD2B28  48007141             bl 0x82ad9c68
+  82AD2B2C  7F25CB78             or r5,r25,r25
+  82AD2B30  7F44D378             or r4,r26,r26
+  82AD2B34  7C7E1B78             or r30,r3,r3
+  82AD2B38  807F0018             lwz r3,0x18(r31)
+  82AD2B3C  480070ED             bl 0x82ad9c28
+  82AD2B40  7C661B78             or r6,r3,r3
+  82AD2B44  7F05C378             or r5,r24,r24
+  82AD2B48  807F0018             lwz r3,0x18(r31)
+  82AD2B4C  7F84E378             or r4,r28,r28
+  82AD2B50  7FC7F378             or r7,r30,r30
+  82AD2B54  48006955             bl 0x82ad94a8
+  82AD2B58  817F0010             lwz r11,0x10(r31)
+  82AD2B5C  48000008             b 0x82ad2b64
+LAB_82ad2b60:
+  82AD2B60  39600000             li r11,0x0
+LAB_82ad2b64:
+  82AD2B64  917B0000             stw r11,0x0(r27)
+  82AD2B68  382100A0             addi r1,r1,0xa0
+  82AD2B6C  4822DF0C             b 0x82d00a78
 
 ; 82AD2B70  ?ReleaseIntegralImage@FaceDetectionSoftCascade@Identity@@UAAXPAM@Z  (line unknown)
   82AD2B70  38630004             addi r3,r3,0x4
@@ -190,11 +226,15 @@ LAB_82ad2d90:
   82D3717C  3D4084F0             lis r10,-0x7b10
   82D37180  396BFA90             subi r11,r11,0x570
   82D37184  394A9140             subi r10,r10,0x6ec0
-  82D37188  13E058C7             vcmpequd v31,v0,v11
+  82D37188  13E058C7             lvx128 vr63,0,r11
+  82D3718C  13E051C7             stvx128 vr63,0,r10
+  82D37190  4E800020             blr
 
 ; 82D37198  ??__EvecNegate0@Identity@@YAXXZ  (line unknown)
   82D37198  3D60821D             lis r11,-0x7de3
   82D3719C  3D4084F0             lis r10,-0x7b10
   82D371A0  396BFAA0             subi r11,r11,0x560
   82D371A4  394A9150             subi r10,r10,0x6eb0
-  82D371A8  13E058C7             vcmpequd v31,v0,v11
+  82D371A8  13E058C7             lvx128 vr63,0,r11
+  82D371AC  13E051C7             stvx128 vr63,0,r10
+  82D371B0  4E800020             blr

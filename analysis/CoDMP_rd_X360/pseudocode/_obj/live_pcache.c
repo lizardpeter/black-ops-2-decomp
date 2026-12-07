@@ -183,20 +183,20 @@ void _PCache_UploadProfile_f__YAXXZ(void)
 }
 
 
-// 82C70358  PCache_Update  (line unknown)
+// 82C70358  ?PCache_Update@@YAXW4ControllerIndex_t@@H@Z  (line unknown)
+// global DAT_85181140 85181140 HighGlobal int (4)
 
 /* WARNING: Removing unreachable block (ram,0x82c703c0) */
-/* void __cdecl PCache_Update(enum ControllerIndex_t,int) */
 
-void PCache_Update(ControllerIndex_t param_1,int param_2)
+void _PCache_Update__YAXW4ControllerIndex_t__H_Z(undefined4 param_1,int param_2)
 
 {
   undefined8 in_r0;
   char cVar1;
-  ControllerIndex_t CStack00000014;
+  undefined4 uStack00000014;
   int iStack0000001c;
   
-  CStack00000014 = param_1;
+  uStack00000014 = param_1;
   iStack0000001c = param_2;
   cVar1 = _Sys_IsMainThread__YA_NXZ();
   if ((cVar1 == '\0') &&
@@ -205,8 +205,40 @@ void PCache_Update(ControllerIndex_t param_1,int param_2)
     trapWord(0x1f,in_r0,0x16);
   }
   PIXBeginNamedEvent_Copy_NoVarArgs(0xffffffffffffffff,0xffffffff82141d1c);
-                    /* WARNING: Subroutine does not return */
   _PROFC_BeginEntry__YAXXZ();
+  cVar1 = _LiveStorage_ValidateFFOTD__YA_NXZ();
+  if (cVar1 != '\0') {
+    if (iStack0000001c == 0) {
+      cVar1 = _Com_SessionMode_IsZombiesGame__YA_NXZ();
+      if (cVar1 == '\0') {
+        _PCache_BatchUpdateEmblems__YAXW4ControllerIndex_t__W4PCacheEmblemType__PAUPCacheEmblem__HHH_Z
+                  (uStack00000014,0,0xffffffff85164fd0,0x12,DAT_85181140,0x12);
+        _PCache_BatchUpdateEmblems__YAXW4ControllerIndex_t__W4PCacheEmblemType__PAUPCacheEmblem__HHH_Z
+                  (uStack00000014,1,0xffffffff85160b28,0xc,DAT_85181140,0xc);
+        _PCache_BatchUpdateLeagueTeamInfo__YAXW4ControllerIndex_t__PAUPCacheLeagueTeamInfo__HHH_Z
+                  (uStack00000014,0xffffffff8516b6c0,0x10,DAT_85181140,0x10);
+      }
+      _PCache_BatchUpdatePublicProfiles__YAXW4ControllerIndex_t__PAUPCachePublicProfile__HHH_Z
+                (uStack00000014,0xffffffff85170940,0x40,DAT_85181140,0x40);
+      _PCache_BatchUpdatePlayerPresence__YAXW4ControllerIndex_t__PAUPCachePresence__HHH_Z
+                (uStack00000014,0xffffffff85181148,0x40,DAT_85181140,0x40);
+    }
+    else {
+      cVar1 = _Com_SessionMode_IsZombiesGame__YA_NXZ();
+      if (cVar1 == '\0') {
+        _PCache_BatchUpdateEmblems__YAXW4ControllerIndex_t__W4PCacheEmblemType__PAUPCacheEmblem__HHH_Z
+                  (uStack00000014,0,0xffffffff85164fd0,0x12,DAT_85181140,4);
+        _PCache_BatchUpdateEmblems__YAXW4ControllerIndex_t__W4PCacheEmblemType__PAUPCacheEmblem__HHH_Z
+                  (uStack00000014,1,0xffffffff85160b28,0xc,DAT_85181140,3);
+        _PCache_BatchUpdateLeagueTeamInfo__YAXW4ControllerIndex_t__PAUPCacheLeagueTeamInfo__HHH_Z
+                  (uStack00000014,0xffffffff8516b6c0,0x10,DAT_85181140,4);
+      }
+    }
+    DAT_85181140 = DAT_85181140 + 1;
+  }
+  _PROFC_EndEntry__YAXXZ();
+  PIXEndNamedEvent();
+  return;
 }
 
 

@@ -12,46 +12,43 @@ void _NuiOnSwap_CDevice_D3D__QAAXXZ(int param_1)
 }
 
 
-// 83019F98  D3DDevice_NuiInitialize  (line unknown)
-// global _DAT_000001be 000001be HighGlobal D3DDevice * (4)
+// 83019F98  ?D3DDevice_NuiInitialize@@YAJPAPAUD3DDevice@@@Z  (line unknown)
+// global _DAT_000001be 000001be HighGlobal int (4)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
-/* long __cdecl D3DDevice_NuiInitialize(struct D3DDevice * *) */
 
-long D3DDevice_NuiInitialize(D3DDevice **param_1)
+undefined8 _D3DDevice_NuiInitialize__YAJPAPAUD3DDevice___Z(int *param_1)
 
 {
   bool bVar1;
-  D3DDevice *pDVar2;
+  int iVar2;
   undefined8 uVar3;
   
-  pDVar2 = _DAT_000001be;
-  bVar1 = _DAT_000001be == (D3DDevice *)0x0;
+  iVar2 = _DAT_000001be;
+  bVar1 = _DAT_000001be == 0;
   *param_1 = _DAT_000001be;
   if (bVar1) {
     uVar3 = 0xffffffff82209470;
   }
   else {
-    _VALIDATE_DEVICE_D3D__YAXPAVCDevice_1_H_Z(pDVar2,0);
-    if ((*(uint *)(pDVar2 + 0x6390) & 0x100) == 0) {
+    _VALIDATE_DEVICE_D3D__YAXPAVCDevice_1_H_Z(iVar2,0);
+    if ((*(uint *)(iVar2 + 0x6390) & 0x100) == 0) {
       return 0;
     }
     uVar3 = 0xffffffff82209410;
   }
   _DXGRIP_D3D__YAXPBDZZ(uVar3);
-  return -0x7fffbffb;
+  return 0xffffffff80004005;
 }
 
 
-// 8301A030  D3DDevice_NuiStart  (line unknown)
+// 8301A030  ?D3DDevice_NuiStart@@YAXPAUD3DDevice@@P6AXXZ@Z  (line unknown)
 
-/* void __cdecl D3DDevice_NuiStart(struct D3DDevice *,void (__cdecl*)(void)) */
-
-void D3DDevice_NuiStart(D3DDevice *param_1,_func_void *param_2)
+void _D3DDevice_NuiStart__YAXPAUD3DDevice__P6AXXZ_Z(int param_1,undefined4 param_2)
 
 {
   _VALIDATE_DEVICE_D3D__YAXPAVCDevice_1_H_Z(param_1,0);
-  *(_func_void **)(param_1 + 0x3a60) = param_2;
+  *(undefined4 *)(param_1 + 0x3a60) = param_2;
   sync(0);
   return;
 }

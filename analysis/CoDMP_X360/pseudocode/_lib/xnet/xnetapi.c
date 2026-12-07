@@ -63,6 +63,16 @@ void XNetCreateKey(undefined8 param_1,undefined8 param_2)
 }
 
 
+// 82B7D318  XNetRegisterKey  (line unknown)
+
+void XNetRegisterKey(undefined8 param_1,undefined8 param_2)
+
+{
+  NetDll_XNetRegisterKey(1,param_1,param_2);
+  return;
+}
+
+
 // 82B7D328  XNetUnregisterKey  (line unknown)
 
 void XNetUnregisterKey(undefined8 param_1)
@@ -79,6 +89,16 @@ void XNetXnAddrToInAddr(undefined8 param_1,undefined8 param_2,undefined8 param_3
 
 {
   NetDll_XNetXnAddrToInAddr(1,param_1,param_2,param_3);
+  return;
+}
+
+
+// 82B7D350  XNetServerToInAddr  (line unknown)
+
+void XNetServerToInAddr(undefined8 param_1,undefined8 param_2,undefined8 param_3)
+
+{
+  NetDll_XNetServerToInAddr(1,param_1,param_2,param_3);
   return;
 }
 
@@ -143,6 +163,26 @@ void XNetGetConnectStatus(undefined8 param_1)
 }
 
 
+// 82B7D3D8  XNetDnsLookup  (line unknown)
+
+void XNetDnsLookup(undefined8 param_1,undefined8 param_2,undefined8 param_3)
+
+{
+  NetDll_XNetDnsLookup(1,param_1,param_2,param_3);
+  return;
+}
+
+
+// 82B7D3F0  XNetDnsRelease  (line unknown)
+
+void XNetDnsRelease(undefined8 param_1)
+
+{
+  NetDll_XNetDnsRelease(1,param_1);
+  return;
+}
+
+
 // 82B7D400  XNetQosListen  (line unknown)
 
 void XNetQosListen(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
@@ -156,11 +196,26 @@ void XNetQosListen(undefined8 param_1,undefined8 param_2,undefined8 param_3,unde
 
 // 82B7D420  XNetQosLookup  (line unknown)
 
-void XNetQosLookup(void)
+void XNetQosLookup(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+                  undefined8 param_5,undefined8 param_6,undefined8 param_7)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  undefined8 uVar1;
+  
+  uVar1 = __savegprlr_28();
+  NetDll_XNetQosLookup(1,uVar1,param_2,param_3,param_4,param_5,param_6,param_7);
+  __restgprlr_28();
+  return;
+}
+
+
+// 82B7D480  XNetQosServiceLookup  (line unknown)
+
+void XNetQosServiceLookup(undefined8 param_1,undefined8 param_2,undefined8 param_3)
+
+{
+  NetDll_XNetQosServiceLookup(1,param_1,param_2,param_3);
+  return;
 }
 
 

@@ -86,6 +86,22 @@ undefined4 FS_FileOpenReadBinary(undefined4 param_1)
 }
 
 
+// 8283DED8  FS_FileOpenReadText  (line unknown)
+
+undefined4 FS_FileOpenReadText(undefined4 param_1)
+
+{
+  undefined4 uVar1;
+  undefined4 uStack00000014;
+  
+  uStack00000014 = param_1;
+  _ProfLoad_BeginTrackedValue__YAXW4MapProfileTrackedValue___Z(0);
+  uVar1 = _FileWrapper_OpenReadText__YAPAXPBD_Z(uStack00000014);
+  _ProfLoad_EndTrackedValue__YAXW4MapProfileTrackedValue___Z(0);
+  return uVar1;
+}
+
+
 // 8283DF18  FS_FileOpenWriteBinary  (line unknown)
 
 undefined4 FS_FileOpenWriteBinary(undefined4 param_1)
@@ -272,19 +288,17 @@ HANDLE _FileWrapper_OpenReadBinary_Core__YAPAXPBDK_Z(LPCSTR param_1,DWORD param_
 }
 
 
-// 8283E2C0  FileWrapper_OpenReadText  (line unknown)
+// 8283E2C0  ?FileWrapper_OpenReadText@@YAPAXPBD@Z  (line unknown)
 
-/* void * __cdecl FileWrapper_OpenReadText(char const *) */
-
-void * FileWrapper_OpenReadText(char *param_1)
+HANDLE _FileWrapper_OpenReadText__YAPAXPBD_Z(LPCSTR param_1)
 
 {
   undefined8 in_r0;
   char cVar1;
-  char *pcStack00000014;
+  LPCSTR pCStack00000014;
   HANDLE local_c;
   
-  pcStack00000014 = param_1;
+  pCStack00000014 = param_1;
   local_c = CreateFileA(param_1,0x80000000,0,(LPSECURITY_ATTRIBUTES)0x0,3,0,(HANDLE)0x0);
   if ((local_c == (HANDLE)0x0) &&
      (cVar1 = Assert_MyHandler(0xffffffff820a40b0,0x3f,0,0xffffffff820070c0,0xffffffff8200143a),

@@ -213,14 +213,12 @@ bool __MbdSequenceNumber__QBA_NABV0__Z(int *param_1,int *param_2)
 }
 
 
-// 833F1010  operator<=  (line unknown)
+// 833F1010  ??NbdSequenceNumber@@QBA_NABV0@@Z  (line unknown)
 
-/* public: bool __cdecl bdSequenceNumber::operator<=(class bdSequenceNumber const &)const  */
-
-bool __thiscall bdSequenceNumber::operator<=(bdSequenceNumber *this,bdSequenceNumber *param_1)
+bool __NbdSequenceNumber__QBA_NABV0__Z(int *param_1,int *param_2)
 
 {
-  return *(int *)this <= *(int *)param_1;
+  return *param_1 <= *param_2;
 }
 
 
@@ -242,13 +240,11 @@ bool __8bdSequenceNumber__QBA_NABV0__Z(int *param_1,int *param_2)
 }
 
 
-// 833F10C0  operator!=  (line unknown)
+// 833F10C0  ??9bdSequenceNumber@@QBA_NABV0@@Z  (line unknown)
 
-/* public: bool __cdecl bdSequenceNumber::operator!=(class bdSequenceNumber const &)const  */
-
-bool __thiscall bdSequenceNumber::operator!=(bdSequenceNumber *this,bdSequenceNumber *param_1)
+bool __9bdSequenceNumber__QBA_NABV0__Z(int *param_1,int *param_2)
 
 {
-  return *(int *)param_1 != *(int *)this;
+  return *param_2 != *param_1;
 }
 

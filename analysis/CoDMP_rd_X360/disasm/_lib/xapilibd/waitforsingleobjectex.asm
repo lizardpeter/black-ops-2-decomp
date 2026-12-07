@@ -3,3 +3,29 @@
 ; 8305C270  WaitForSingleObjectEx  (line unknown)
   8305C270  7D8802A6             mfspr r12,LR
   8305C274  480C5765             bl 0x831219d8
+  8305C278  9421FF80             stwu r1,-0x80(r1)
+  8305C27C  7C7F1B78             or r31,r3,r3
+  8305C280  38610050             addi r3,r1,0x50
+  8305C284  7CBC2B78             or r28,r5,r5
+  8305C288  48002A61             bl 0x8305ece8
+  8305C28C  7C7E1B78             or r30,r3,r3
+  8305C290  579D063E             rlwinm r29,r28,0x0,0x18,0x1f
+LAB_8305c294:
+  8305C294  7FC6F378             or r6,r30,r30
+  8305C298  7FA5EB78             or r5,r29,r29
+  8305C29C  38800001             li r4,0x1
+  8305C2A0  7FE3FB78             or r3,r31,r31
+  8305C2A4  48417225             bl 0x834734c8
+  8305C2A8  2C030000             cmpwi r3,0x0
+  8305C2AC  41800018             blt 0x8305c2c4
+  8305C2B0  2F1C0000             cmpwi cr6,r28,0x0
+  8305C2B4  419A0018             beq cr6,0x8305c2cc
+  8305C2B8  2F030101             cmpwi cr6,r3,0x101
+  8305C2BC  419AFFD8             beq cr6,0x8305c294
+  8305C2C0  4800000C             b 0x8305c2cc
+LAB_8305c2c4:
+  8305C2C4  48001A25             bl 0x8305dce8
+  8305C2C8  3860FFFF             li r3,-0x1
+LAB_8305c2cc:
+  8305C2CC  38210080             addi r1,r1,0x80
+  8305C2D0  480C5758             b 0x83121a28

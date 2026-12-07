@@ -11,3 +11,16 @@ ulonglong _XAccountGetUserInfoCheck(void)
   return -(ulonglong)(lVar1 == 0) & 0xffffffff80070005;
 }
 
+
+// 83071620  _XUserGetAccountInfoCheck  (line unknown)
+
+ulonglong _XUserGetAccountInfoCheck(undefined8 param_1)
+
+{
+  int local_20 [4];
+  
+  local_20[0] = 0;
+  XamUserCheckPrivilege(param_1,0xdd,local_20);
+  return -(ulonglong)(local_20[0] == 0) & 0xffffffff80070005;
+}
+

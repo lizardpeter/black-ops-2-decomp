@@ -4,7 +4,7 @@
   82BB3950  38600000             li r3,0x0
   82BB3954  4E800020             blr
 
-; 82BB3958  GetOptimalControlFPFunction  (line unknown)
+; 82BB3958  ?GetOptimalControlFPFunction@OAPIPELINE@@YAP6AIIH@ZXZ  (line unknown)
   82BB3958  3D6082BB             lis r11,-0x7d45
   82BB395C  386B3950             addi r3,r11,0x3950
   82BB3960  4E800020             blr

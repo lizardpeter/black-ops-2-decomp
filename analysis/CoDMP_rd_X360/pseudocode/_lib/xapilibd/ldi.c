@@ -29,21 +29,284 @@ _ResetDecompressionContextLzx_XCOMPRESS__YAHPAU_LZXDECOMPRESSION_CONTEXT_HEADER_
 
 // 83066CA0  ?DecompressLzx@XCOMPRESS@@YAHPAU_LZXDECOMPRESSION_CONTEXT_HEADER@1@PAXPAKPBXK@Z  (line unknown)
 
-void _DecompressLzx_XCOMPRESS__YAHPAU_LZXDECOMPRESSION_CONTEXT_HEADER_1_PAXPAKPBXK_Z(void)
+void _DecompressLzx_XCOMPRESS__YAHPAU_LZXDECOMPRESSION_CONTEXT_HEADER_1_PAXPAKPBXK_Z
+               (undefined8 param_1,longlong param_2,uint *param_3,longlong param_4,ulonglong param_5
+               )
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_23();
+  ulonglong uVar1;
+  bool bVar2;
+  uint uVar3;
+  int iVar4;
+  int iVar5;
+  ulonglong uVar6;
+  undefined8 uVar7;
+  ulonglong uVar8;
+  ulonglong uVar10;
+  ulonglong uVar11;
+  ulonglong uVar12;
+  char *pcVar13;
+  uint local_60 [24];
+  uint uVar9;
+  
+  iVar4 = __savegprlr_23();
+  uVar7 = 0;
+  uVar8 = 0;
+  uVar9 = 0;
+  uVar10 = param_5 - 5;
+  if ((param_5 & 0xffffffff) < 6) {
+    uVar10 = 0;
+  }
+  if ((*(uint *)(iVar4 + 8) & 1) == 0) {
+    _ResetDecompressionContextLzx_XCOMPRESS__YAHPAU_LZXDECOMPRESSION_CONTEXT_HEADER_1__Z(iVar4);
+  }
+  uVar3 = *param_3;
+  if ((uVar10 & 0xffffffff) != 0) {
+    do {
+      local_60[0] = 0;
+      if ((uVar10 & 0xffffffff) < 2) {
+LAB_83066de8:
+        uVar7 = 0xffffffff8221df70;
+LAB_83066df0:
+        _XMCDRIP_XCOMPRESS__YAXPADZZ(uVar7);
+        uVar7 = 4;
+        break;
+      }
+      pcVar13 = (char *)param_4;
+      if (*pcVar13 == -1) {
+        if ((uVar10 & 0xffffffff) < 5) goto LAB_83066de8;
+        uVar11 = (ulonglong)*(ushort *)(pcVar13 + 3);
+        uVar6 = (ulonglong)*(ushort *)(pcVar13 + 1);
+        param_4 = param_4 + 5;
+        uVar1 = uVar10 - 5 & 0xffffffff;
+        bVar2 = uVar1 < uVar11;
+        uVar10 = uVar10 - 5;
+        uVar12 = uVar11;
+        if (uVar11 < uVar1) goto LAB_83066d7c;
+      }
+      else {
+        uVar6 = 0x8000;
+        param_4 = param_4 + 2;
+        uVar11 = uVar10 - 2;
+        uVar12 = (ulonglong)CONCAT11(*pcVar13,pcVar13[1]);
+LAB_83066d7c:
+        bVar2 = (uVar11 & 0xffffffff) < uVar12;
+        uVar10 = uVar11;
+      }
+      if (bVar2) goto LAB_83066de8;
+      if ((ulonglong)uVar3 < (uVar6 + uVar8 & 0xffffffff)) {
+        uVar7 = 0xffffffff8221dfe8;
+        goto LAB_83066df0;
+      }
+      iVar5 = _LZX_Decode_XCOMPRESS__YAHPAUt_decoder_context_1_JPAEJ1JPAJ_Z
+                        (iVar4 + 0x14,uVar6,param_4,uVar12,param_2,uVar6,local_60);
+      if (iVar5 != 0) {
+        uVar7 = 0xffffffff8221dfa8;
+        goto LAB_83066df0;
+      }
+      uVar10 = uVar10 - uVar12;
+      param_4 = uVar12 + param_4;
+      param_2 = (ulonglong)local_60[0] + param_2;
+      uVar8 = local_60[0] + uVar8;
+    } while (uVar10 != 0);
+    uVar9 = (uint)uVar8;
+    if ((ulonglong)uVar3 < (uVar8 & 0xffffffff)) {
+      _XMCDRIP_XCOMPRESS__YAXPADZZ(0xffffffff821e79e0,0xffffffff8221df54);
+    }
+  }
+  *param_3 = uVar9;
+  __restgprlr_23(uVar7);
+  return;
 }
 
 
 // 83066E28  ?DecompressStreamLzx@XCOMPRESS@@YAHPAU_LZXDECOMPRESSION_CONTEXT_HEADER@1@PAXPAKPBX2@Z  (line unknown)
 
-void _DecompressStreamLzx_XCOMPRESS__YAHPAU_LZXDECOMPRESSION_CONTEXT_HEADER_1_PAXPAKPBX2_Z(void)
+void _DecompressStreamLzx_XCOMPRESS__YAHPAU_LZXDECOMPRESSION_CONTEXT_HEADER_1_PAXPAKPBX2_Z
+               (undefined8 param_1,longlong param_2,uint *param_3,ulonglong param_4,uint *param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_14();
+  char cVar1;
+  uint uVar2;
+  ushort *puVar3;
+  void *_Dst;
+  int iVar4;
+  int iVar5;
+  size_t sVar6;
+  ulonglong uVar7;
+  undefined8 uVar8;
+  ulonglong uVar9;
+  ulonglong uVar10;
+  ulonglong uVar11;
+  longlong lVar12;
+  ulonglong uVar13;
+  longlong lVar14;
+  char *_Src;
+  ulonglong uVar15;
+  ulonglong uVar16;
+  ushort *puVar17;
+  ulonglong uVar18;
+  ulonglong uVar19;
+  uint local_a0 [40];
+  
+  iVar4 = __savegprlr_14();
+  uVar8 = 0;
+  uVar11 = 0;
+  uVar9 = 0;
+  if ((*(uint *)(iVar4 + 8) & 1) == 0) {
+    _XMCDRIP_XCOMPRESS__YAXPADZZ(0xffffffff821e79e0,0xffffffff8221e038);
+  }
+  uVar10 = 0;
+  uVar7 = (ulonglong)*param_3;
+  if (*(char *)(iVar4 + 0x3010) == '\0') {
+    uVar10 = (ulonglong)*param_5;
+  }
+  uVar2 = *(uint *)(iVar4 + 0x3004);
+  uVar15 = (ulonglong)uVar2;
+  if (uVar15 != 0) {
+    uVar9 = uVar15;
+    if (uVar7 <= uVar15) {
+      uVar9 = uVar7;
+    }
+    iVar5 = *(int *)(iVar4 + 0x3000);
+    sVar6 = (size_t)uVar9;
+    memcpy((void *)param_2,(void *)(*(int *)(iVar4 + 0x2ffc) + iVar5),sVar6);
+    *(uint *)(iVar4 + 0x3004) = uVar2 - sVar6;
+    *(size_t *)(iVar4 + 0x3000) = iVar5 + sVar6;
+  }
+  if ((uVar10 != 0) || (1 < *(uint *)(iVar4 + 0x300c))) {
+    uVar2 = *(uint *)(iVar4 + 0x300c);
+    uVar13 = (ulonglong)uVar2;
+    uVar15 = param_4;
+    uVar18 = uVar10;
+    if (uVar13 != 0) {
+      puVar3 = *(ushort **)(iVar4 + 0x3008);
+      if (*(char *)puVar3 == -1) {
+        uVar16 = 5;
+        lVar12 = 5;
+        puVar17 = (ushort *)((int)puVar3 + 3);
+      }
+      else {
+        uVar16 = 2;
+        lVar12 = 0;
+        puVar17 = puVar3;
+      }
+      if (uVar13 < uVar16) {
+        uVar11 = uVar16 - uVar13;
+        if (uVar10 <= (uVar16 - uVar13 & 0xffffffff)) {
+          uVar11 = uVar10;
+        }
+        memcpy((char *)(uVar2 + (int)puVar3),(void *)param_4,(size_t)uVar11);
+        *(uint *)(iVar4 + 0x300c) = uVar2 + (size_t)uVar11;
+        uVar18 = uVar10 - uVar11;
+      }
+      uVar15 = ZEXT48(puVar3);
+      if ((uVar18 & 0xffffffff) != 0) {
+        uVar2 = *(uint *)(iVar4 + 0x300c);
+        uVar16 = (ulonglong)*puVar17 + lVar12 + uVar16;
+        uVar18 = uVar16 - uVar2;
+        if ((uVar10 - uVar11 & 0xffffffff) <= (uVar18 & 0xffffffff)) {
+          uVar18 = uVar10 - uVar11;
+        }
+        memcpy((char *)(uVar2 + (int)puVar3),(void *)((int)uVar11 + (int)(void *)param_4),
+               (size_t)uVar18);
+        uVar13 = uVar2 + uVar18;
+        uVar11 = uVar18 + uVar11;
+        *(int *)(iVar4 + 0x300c) = (int)uVar13;
+        uVar18 = -(ulonglong)(uVar16 <= uVar13) & uVar16;
+      }
+    }
+    if (*(int *)(iVar4 + 0x3004) == 0) {
+      uVar13 = (ulonglong)local_a0[0];
+      do {
+        if ((uVar18 & 0xffffffff) == 0) break;
+        local_a0[0] = 0;
+        _Src = (char *)uVar15;
+        cVar1 = *_Src;
+        if (cVar1 == -1) {
+          lVar14 = 5;
+          lVar12 = 5;
+          if ((uVar18 & 0xffffffff) < 5) {
+            uVar16 = 5;
+          }
+          else {
+            uVar13 = (ulonglong)*(ushort *)(_Src + 1);
+            uVar16 = (ulonglong)*(ushort *)(_Src + 3) + 10;
+          }
+        }
+        else {
+          lVar14 = 2;
+          lVar12 = 0;
+          if ((uVar18 & 0xffffffff) < 2) {
+            uVar16 = 2;
+          }
+          else {
+            uVar13 = 0x8000;
+            uVar16 = (ulonglong)CONCAT11(cVar1,_Src[1]) + 2;
+          }
+        }
+        if ((uVar18 & 0xffffffff) < uVar16) {
+          memcpy(*(void **)(iVar4 + 0x3008),_Src,(size_t)uVar18);
+          *(size_t *)(iVar4 + 0x300c) = (size_t)uVar18;
+          uVar11 = uVar18 + uVar11;
+          uVar18 = 0;
+        }
+        else {
+          if ((uVar18 & 0xffffffff) < uVar16 + 5) {
+            _Dst = *(void **)(iVar4 + 0x3008);
+            if (((uVar15 & 0xffffffff) != ZEXT48(_Dst)) && (lVar12 == 0)) {
+              memcpy(_Dst,_Src,(size_t)uVar16);
+              uVar11 = uVar16 + uVar11;
+              *(size_t *)(iVar4 + 0x300c) = (size_t)uVar16;
+              uVar15 = ZEXT48(_Dst);
+            }
+          }
+          uVar18 = uVar7 - uVar9;
+          if ((uVar18 & 0xffffffff) < uVar13) {
+            uVar19 = (ulonglong)*(uint *)(iVar4 + 0x2ffc);
+          }
+          else {
+            uVar19 = uVar9 + param_2;
+          }
+          iVar5 = _LZX_Decode_XCOMPRESS__YAHPAUt_decoder_context_1_JPAEJ1JPAJ_Z
+                            (iVar4 + 0x14,uVar13,lVar14 + uVar15,(uVar16 - lVar12) - lVar14,uVar19,
+                             uVar13,local_a0);
+          if (iVar5 != 0) {
+            _XMCDRIP_XCOMPRESS__YAXPADZZ(0xffffffff8221dfa8);
+            uVar8 = 4;
+            break;
+          }
+          if ((uVar19 & 0xffffffff) == (ulonglong)*(uint *)(iVar4 + 0x2ffc)) {
+            sVar6 = (size_t)uVar18;
+            memcpy((void *)((int)uVar9 + (int)(void *)param_2),(void *)uVar19,sVar6);
+            *(size_t *)(iVar4 + 0x3000) = sVar6;
+            *(uint *)(iVar4 + 0x3004) = local_a0[0] - sVar6;
+          }
+          else {
+            uVar18 = (ulonglong)local_a0[0];
+          }
+          uVar9 = uVar18 + uVar9;
+          if ((uVar15 & 0xffffffff) == (ulonglong)*(uint *)(iVar4 + 0x3008)) {
+            uVar15 = uVar11 + param_4;
+            *(undefined4 *)(iVar4 + 0x300c) = 0;
+          }
+          else {
+            uVar15 = uVar16 + uVar15;
+            uVar11 = uVar16 + uVar11;
+          }
+          if (cVar1 == -1) {
+            *(undefined1 *)(iVar4 + 0x3010) = 1;
+            uVar10 = uVar11;
+          }
+          uVar18 = uVar10 - uVar11;
+        }
+      } while (*(int *)(iVar4 + 0x3004) == 0);
+    }
+  }
+  *param_3 = (uint)uVar9;
+  *param_5 = (uint)uVar11;
+  __restgprlr_14(uVar8);
+  return;
 }
 
 
@@ -55,18 +318,19 @@ void * _LzxReplaceDefaultParameters_XCOMPRESS__YAXPAU_XMEMCODEC_PARAMETERS_LZX__
 {
   void *pvVar1;
   
-  if (param_2 != (void *)0x0) {
-    pvVar1 = memcpy(param_1,param_2,0xc);
-    if (*(int *)((int)param_1 + 4) == 0) {
-      *(undefined4 *)((int)param_1 + 4) = 0x20000;
-    }
-    if (*(int *)((int)param_1 + 8) == 0) {
-      *(undefined4 *)((int)param_1 + 8) = 0x80000;
-    }
-    return pvVar1;
+  if (param_2 == (void *)0x0) {
+    pvVar1 = memset(param_1,0,0xc);
   }
-                    /* WARNING: Subroutine does not return */
-  memset(param_1,0,0xc);
+  else {
+    pvVar1 = memcpy(param_1,param_2,0xc);
+  }
+  if (*(int *)((int)param_1 + 4) == 0) {
+    *(undefined4 *)((int)param_1 + 4) = 0x20000;
+  }
+  if (*(int *)((int)param_1 + 8) == 0) {
+    *(undefined4 *)((int)param_1 + 8) = 0x80000;
+  }
+  return pvVar1;
 }
 
 
@@ -93,11 +357,27 @@ void _LzxValidateDecoderParameters__YAXPBU_XMEMCODEC_PARAMETERS_LZX___Z(int *par
 
 // 830672F0  ?InitializeDecompressionContextLzx@XCOMPRESS@@YAXPBU_XMEMCODEC_PARAMETERS_LZX@@KPAXK@Z  (line unknown)
 
-void _InitializeDecompressionContextLzx_XCOMPRESS__YAXPBU_XMEMCODEC_PARAMETERS_LZX__KPAXK_Z(void)
+void _InitializeDecompressionContextLzx_XCOMPRESS__YAXPBU_XMEMCODEC_PARAMETERS_LZX__KPAXK_Z
+               (undefined8 param_1,ulonglong param_2,undefined8 param_3,undefined4 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined8 uVar1;
+  undefined4 in_stack_0000002c;
+  undefined4 local_30;
+  undefined4 local_2c;
+  
+  uVar1 = __savegprlr_29();
+  in_stack_0000002c = param_4;
+  _LzxReplaceDefaultParameters_XCOMPRESS__YAXPAU_XMEMCODEC_PARAMETERS_LZX__PBU2__Z(&local_30,uVar1);
+  _LzxValidateDecoderParameters__YAXPBU_XMEMCODEC_PARAMETERS_LZX___Z(&local_30);
+  _init_decompression_memory_context_XCOMPRESS__YAXPAXPAKHIK_Z
+            (param_3,&stack0x0000002c,local_2c,0x14,param_2);
+  *(undefined4 *)((int)param_3 + 0xc) = local_30;
+  if ((param_2 & 1) != 0) {
+    _ResetDecompressionContextLzx_XCOMPRESS__YAHPAU_LZXDECOMPRESSION_CONTEXT_HEADER_1__Z(param_3);
+  }
+  __restgprlr_29();
+  return;
 }
 
 

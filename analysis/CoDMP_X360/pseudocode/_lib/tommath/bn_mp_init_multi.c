@@ -2,10 +2,51 @@
 
 // 822B1D50  mp_init_multi  (line unknown)
 
+/* WARNING: Restarted to delay deadcode elimination for space: stack */
+
 void mp_init_multi(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  undefined4 *puVar1;
+  undefined1 *puVar2;
+  undefined4 *puVar3;
+  int iVar4;
+  int iVar5;
+  longlong lVar6;
+  
+  puVar3 = (undefined4 *)__savegprlr_27();
+  iVar5 = 0;
+  puVar2 = &stack0x00000018;
+  puVar1 = puVar3;
+  while( true ) {
+    if (puVar1 == (undefined4 *)0x0) {
+      __restgprlr_27(0);
+      return;
+    }
+    iVar4 = tom_game_malloc(0x100);
+    puVar1[3] = iVar4;
+    if (iVar4 == 0) break;
+    lVar6 = 0x40;
+    iVar4 = 0;
+    do {
+      *(undefined4 *)(puVar1[3] + iVar4) = 0;
+      iVar4 = iVar4 + 4;
+      lVar6 = lVar6 + -1;
+    } while (lVar6 != 0);
+    *puVar1 = 0;
+    puVar1[1] = 0x40;
+    iVar5 = iVar5 + 1;
+    puVar1[2] = 0;
+    puVar1 = *(undefined4 **)(puVar2 + 4);
+    puVar2 = puVar2 + 8;
+  }
+  puVar2 = &stack0x00000018;
+  for (; iVar5 != 0; iVar5 = iVar5 + -1) {
+    mp_clear(puVar3);
+    puVar3 = *(undefined4 **)(puVar2 + 4);
+    puVar2 = puVar2 + 8;
+  }
+  __restgprlr_27(0xfffffffffffffffe);
+  return;
 }
 

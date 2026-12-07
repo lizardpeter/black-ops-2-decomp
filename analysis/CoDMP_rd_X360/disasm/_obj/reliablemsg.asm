@@ -1514,7 +1514,7 @@ LAB_829a50e4:
   829A5144  7D8803A6             mtspr LR,r12
   829A5148  4E800020             blr
 
-; 829A5150  RMsg_MarkPacketReceived  (line unknown)
+; 829A5150  ?RMsg_MarkPacketReceived@@YAXPAUnetadr_t@@E@Z  (line unknown)
   829A5150  7D8802A6             mfspr r12,LR
   829A5154  9181FFF8             stw r12,-0x8(r1)
   829A5158  9421FF90             stwu r1,-0x70(r1)

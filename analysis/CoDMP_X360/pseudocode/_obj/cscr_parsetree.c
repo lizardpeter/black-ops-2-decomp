@@ -18,11 +18,9 @@ void _node_pos__YA_ATsval_u__I_Z(void)
 }
 
 
-// 827B7420  Scr_InitAllocNode  (line unknown)
+// 827B7420  ?Scr_InitAllocNode@@YAXW4scriptInstance_t@@@Z  (line unknown)
 
-/* void __cdecl Scr_InitAllocNode(enum scriptInstance_t) */
-
-void Scr_InitAllocNode(scriptInstance_t param_1)
+void _Scr_InitAllocNode__YAXW4scriptInstance_t___Z(int param_1)
 
 {
   undefined8 in_r0;
@@ -41,11 +39,9 @@ void Scr_InitAllocNode(scriptInstance_t param_1)
 }
 
 
-// 827B74C8  Scr_ShutdownAllocNode  (line unknown)
+// 827B74C8  ?Scr_ShutdownAllocNode@@YAXW4scriptInstance_t@@@Z  (line unknown)
 
-/* void __cdecl Scr_ShutdownAllocNode(enum scriptInstance_t) */
-
-void Scr_ShutdownAllocNode(scriptInstance_t param_1)
+void _Scr_ShutdownAllocNode__YAXW4scriptInstance_t___Z(int param_1)
 
 {
   if (*(int *)(&DAT_84779254 + param_1 * 4) != 0) {
@@ -58,11 +54,23 @@ void Scr_ShutdownAllocNode(scriptInstance_t param_1)
 
 // 827B7518  ?Scr_AllocNode@@YAPATsval_u@@W4scriptInstance_t@@H@Z  (line unknown)
 
-void _Scr_AllocNode__YAPATsval_u__W4scriptInstance_t__H_Z(void)
+void _Scr_AllocNode__YAPATsval_u__W4scriptInstance_t__H_Z(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined8 in_r0;
+  int iVar1;
+  char cVar2;
+  
+  iVar1 = __savegprlr_29();
+  if ((*(int *)(&DAT_84779254 + iVar1 * 4) == 0) &&
+     (cVar2 = Assert_MyHandler(0xffffffff821077a4,0x5f,0,0xffffffff821077d4,0xffffffff82002960,
+                               0xffffffff821077ec), cVar2 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  _Hunk_UserAlloc__YAPAXPAUHunkUser__HHPBD_Z
+            (*(undefined4 *)(&DAT_84779254 + iVar1 * 4),(param_2 & 0x3fffffff) << 2,4,0);
+  __restgprlr_29();
+  return;
 }
 
 
@@ -96,11 +104,20 @@ void _node1__YA_ATsval_u__W4scriptInstance_t__ET1__Z
 
 // 827B7618  ?node2@@YA?ATsval_u@@W4scriptInstance_t@@ET1@1@Z  (line unknown)
 
-void _node2__YA_ATsval_u__W4scriptInstance_t__ET1_1_Z(void)
+void _node2__YA_ATsval_u__W4scriptInstance_t__ET1_1_Z
+               (undefined8 param_1,undefined1 param_2,undefined4 param_3,undefined4 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined8 uVar1;
+  undefined1 *puVar2;
+  
+  uVar1 = __savegprlr_29();
+  puVar2 = (undefined1 *)_Scr_AllocNode__YAPATsval_u__W4scriptInstance_t__H_Z(uVar1,3);
+  *puVar2 = param_2;
+  *(undefined4 *)(puVar2 + 4) = param_3;
+  *(undefined4 *)(puVar2 + 8) = param_4;
+  __restgprlr_29();
+  return;
 }
 
 
@@ -121,71 +138,166 @@ void _node2___YA_ATsval_u__W4scriptInstance_t__T1_1_Z
 
 // 827B7698  ?node3@@YA?ATsval_u@@W4scriptInstance_t@@ET1@11@Z  (line unknown)
 
-void _node3__YA_ATsval_u__W4scriptInstance_t__ET1_11_Z(void)
+void _node3__YA_ATsval_u__W4scriptInstance_t__ET1_11_Z
+               (undefined8 param_1,undefined1 param_2,undefined4 param_3,undefined4 param_4,
+               undefined4 param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  undefined8 uVar1;
+  undefined1 *puVar2;
+  
+  uVar1 = __savegprlr_28();
+  puVar2 = (undefined1 *)_Scr_AllocNode__YAPATsval_u__W4scriptInstance_t__H_Z(uVar1,4);
+  *puVar2 = param_2;
+  *(undefined4 *)(puVar2 + 4) = param_3;
+  *(undefined4 *)(puVar2 + 8) = param_4;
+  *(undefined4 *)(puVar2 + 0xc) = param_5;
+  __restgprlr_28();
+  return;
 }
 
 
 // 827B76D8  ?node4@@YA?ATsval_u@@W4scriptInstance_t@@ET1@111@Z  (line unknown)
 
-void _node4__YA_ATsval_u__W4scriptInstance_t__ET1_111_Z(void)
+void _node4__YA_ATsval_u__W4scriptInstance_t__ET1_111_Z
+               (undefined8 param_1,undefined1 param_2,undefined4 param_3,undefined4 param_4,
+               undefined4 param_5,undefined4 param_6)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  undefined8 uVar1;
+  undefined1 *puVar2;
+  
+  uVar1 = __savegprlr_27();
+  puVar2 = (undefined1 *)_Scr_AllocNode__YAPATsval_u__W4scriptInstance_t__H_Z(uVar1,5);
+  *puVar2 = param_2;
+  *(undefined4 *)(puVar2 + 4) = param_3;
+  *(undefined4 *)(puVar2 + 8) = param_4;
+  *(undefined4 *)(puVar2 + 0xc) = param_5;
+  *(undefined4 *)(puVar2 + 0x10) = param_6;
+  __restgprlr_27();
+  return;
 }
 
 
 // 827B7720  ?node5@@YA?ATsval_u@@W4scriptInstance_t@@ET1@1111@Z  (line unknown)
 
-void _node5__YA_ATsval_u__W4scriptInstance_t__ET1_1111_Z(void)
+void _node5__YA_ATsval_u__W4scriptInstance_t__ET1_1111_Z
+               (undefined8 param_1,undefined1 param_2,undefined4 param_3,undefined4 param_4,
+               undefined4 param_5,undefined4 param_6,undefined4 param_7)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_26();
+  undefined8 uVar1;
+  undefined1 *puVar2;
+  
+  uVar1 = __savegprlr_26();
+  puVar2 = (undefined1 *)_Scr_AllocNode__YAPATsval_u__W4scriptInstance_t__H_Z(uVar1,6);
+  *puVar2 = param_2;
+  *(undefined4 *)(puVar2 + 4) = param_3;
+  *(undefined4 *)(puVar2 + 8) = param_4;
+  *(undefined4 *)(puVar2 + 0xc) = param_5;
+  *(undefined4 *)(puVar2 + 0x10) = param_6;
+  *(undefined4 *)(puVar2 + 0x14) = param_7;
+  __restgprlr_26();
+  return;
 }
 
 
 // 827B7770  ?node6@@YA?ATsval_u@@W4scriptInstance_t@@ET1@11111@Z  (line unknown)
 
-void _node6__YA_ATsval_u__W4scriptInstance_t__ET1_11111_Z(void)
+void _node6__YA_ATsval_u__W4scriptInstance_t__ET1_11111_Z
+               (undefined8 param_1,undefined1 param_2,undefined4 param_3,undefined4 param_4,
+               undefined4 param_5,undefined4 param_6,undefined4 param_7,undefined4 param_8)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_25();
+  undefined8 uVar1;
+  undefined1 *puVar2;
+  
+  uVar1 = __savegprlr_25();
+  puVar2 = (undefined1 *)_Scr_AllocNode__YAPATsval_u__W4scriptInstance_t__H_Z(uVar1,7);
+  *puVar2 = param_2;
+  *(undefined4 *)(puVar2 + 4) = param_3;
+  *(undefined4 *)(puVar2 + 8) = param_4;
+  *(undefined4 *)(puVar2 + 0xc) = param_5;
+  *(undefined4 *)(puVar2 + 0x10) = param_6;
+  *(undefined4 *)(puVar2 + 0x14) = param_7;
+  *(undefined4 *)(puVar2 + 0x18) = param_8;
+  __restgprlr_25();
+  return;
 }
 
 
 // 827B77C8  ?node7@@YA?ATsval_u@@W4scriptInstance_t@@ET1@111111@Z  (line unknown)
 
-void _node7__YA_ATsval_u__W4scriptInstance_t__ET1_111111_Z(void)
+void _node7__YA_ATsval_u__W4scriptInstance_t__ET1_111111_Z
+               (undefined8 param_1,undefined1 param_2,undefined4 param_3,undefined4 param_4,
+               undefined4 param_5,undefined4 param_6,undefined4 param_7,undefined4 param_8)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_25();
+  undefined8 uVar1;
+  undefined1 *puVar2;
+  undefined4 in_stack_00000054;
+  
+  uVar1 = __savegprlr_25();
+  puVar2 = (undefined1 *)_Scr_AllocNode__YAPATsval_u__W4scriptInstance_t__H_Z(uVar1,8);
+  *puVar2 = param_2;
+  *(undefined4 *)(puVar2 + 4) = param_3;
+  *(undefined4 *)(puVar2 + 8) = param_4;
+  *(undefined4 *)(puVar2 + 0xc) = param_5;
+  *(undefined4 *)(puVar2 + 0x10) = param_6;
+  *(undefined4 *)(puVar2 + 0x14) = param_7;
+  *(undefined4 *)(puVar2 + 0x18) = param_8;
+  *(undefined4 *)(puVar2 + 0x1c) = in_stack_00000054;
+  __restgprlr_25();
+  return;
 }
 
 
 // 827B7828  ?node8@@YA?ATsval_u@@W4scriptInstance_t@@ET1@1111111@Z  (line unknown)
 
-void _node8__YA_ATsval_u__W4scriptInstance_t__ET1_1111111_Z(void)
+void _node8__YA_ATsval_u__W4scriptInstance_t__ET1_1111111_Z
+               (undefined8 param_1,undefined1 param_2,undefined4 param_3,undefined4 param_4,
+               undefined4 param_5,undefined4 param_6,undefined4 param_7,undefined4 param_8)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_25();
+  undefined8 uVar1;
+  undefined1 *puVar2;
+  undefined4 in_stack_00000054;
+  undefined4 in_stack_0000005c;
+  
+  uVar1 = __savegprlr_25();
+  puVar2 = (undefined1 *)_Scr_AllocNode__YAPATsval_u__W4scriptInstance_t__H_Z(uVar1,9);
+  *puVar2 = param_2;
+  *(undefined4 *)(puVar2 + 4) = param_3;
+  *(undefined4 *)(puVar2 + 8) = param_4;
+  *(undefined4 *)(puVar2 + 0xc) = param_5;
+  *(undefined4 *)(puVar2 + 0x10) = param_6;
+  *(undefined4 *)(puVar2 + 0x14) = param_7;
+  *(undefined4 *)(puVar2 + 0x18) = param_8;
+  *(undefined4 *)(puVar2 + 0x1c) = in_stack_00000054;
+  *(undefined4 *)(puVar2 + 0x20) = in_stack_0000005c;
+  __restgprlr_25();
+  return;
 }
 
 
 // 827B7890  ?linked_list_end@@YA?ATsval_u@@W4scriptInstance_t@@T1@@Z  (line unknown)
 
-void _linked_list_end__YA_ATsval_u__W4scriptInstance_t__T1__Z(void)
+void _linked_list_end__YA_ATsval_u__W4scriptInstance_t__T1__Z(undefined8 param_1,undefined4 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined8 uVar1;
+  undefined4 *puVar2;
+  int *piVar3;
+  
+  uVar1 = __savegprlr_29();
+  puVar2 = (undefined4 *)_Scr_AllocNode__YAPATsval_u__W4scriptInstance_t__H_Z(uVar1,2);
+  *puVar2 = param_2;
+  puVar2[1] = 0;
+  piVar3 = (int *)_Scr_AllocNode__YAPATsval_u__W4scriptInstance_t__H_Z(uVar1,2);
+  *piVar3 = (int)puVar2;
+  piVar3[1] = (int)puVar2;
+  __restgprlr_29();
+  return;
 }
 
 
@@ -260,22 +372,67 @@ void Scr_ShutdownParseTreeMemory(scriptInstance_t param_1)
 
 
 // 827B7A68  ?Scr_AllocDebugExpr@@YA?ATsval_u@@W4scriptInstance_t@@EHPBD@Z  (line unknown)
+// global g_debugExprHead 84779250 HighGlobal debugger_sval_s * (4)
 
-void _Scr_AllocDebugExpr__YA_ATsval_u__W4scriptInstance_t__EHPBD_Z(void)
+void _Scr_AllocDebugExpr__YA_ATsval_u__W4scriptInstance_t__EHPBD_Z
+               (undefined8 param_1,debugger_sval_s param_2,longlong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_26();
+  undefined8 in_r0;
+  int iVar1;
+  char cVar3;
+  debugger_sval_s *pdVar2;
+  
+  iVar1 = __savegprlr_26();
+  if ((*(int *)(&DAT_84779244 + iVar1 * 4) == 0) &&
+     (cVar3 = Assert_MyHandler(0xffffffff821077a4,0x178,0,0xffffffff82107854,0xffffffff82002960,
+                               0xffffffff8210786c), cVar3 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  pdVar2 = (debugger_sval_s *)
+           RtlAllocateHeap(*(undefined4 *)(&DAT_84779244 + iVar1 * 4),0,param_3 + 4);
+  if ((pdVar2 == (debugger_sval_s *)0x0) &&
+     (cVar3 = Assert_MyHandler(0xffffffff821077a4,0x17a,0,0xffffffff82107834,0xffffffff82002960,
+                               0xffffffff82107844), cVar3 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  *(debugger_sval_s **)pdVar2 = g_debugExprHead;
+  g_debugExprHead = pdVar2;
+  pdVar2[4] = param_2;
+  __restgprlr_26(pdVar2 + 4);
+  return;
 }
 
 
 // 827B7B48  ?Scr_FreeDebugExpr@@YAXW4scriptInstance_t@@PAUScriptExpression_t@@@Z  (line unknown)
 
-void _Scr_FreeDebugExpr__YAXW4scriptInstance_t__PAUScriptExpression_t___Z(void)
+void _Scr_FreeDebugExpr__YAXW4scriptInstance_t__PAUScriptExpression_t___Z
+               (undefined8 param_1,int param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_23();
+  int *piVar1;
+  undefined8 in_r0;
+  int iVar2;
+  char cVar3;
+  int *piVar4;
+  
+  iVar2 = __savegprlr_23();
+  if (*(int **)(param_2 + 8) != (int *)0x0) {
+    piVar4 = *(int **)(param_2 + 8);
+    do {
+      _Scr_FreeDebugExprValue__YAXW4scriptInstance_t__Tsval_u___Z(iVar2,piVar4 + 1);
+      piVar1 = (int *)*piVar4;
+      if ((*(int *)(&DAT_84779244 + iVar2 * 4) == 0) &&
+         (cVar3 = Assert_MyHandler(0xffffffff821077a4,0x1a3,0,0xffffffff82107854,0xffffffff82002960,
+                                   0xffffffff8210786c), cVar3 == '\0')) {
+        trapWord(0x1f,in_r0,0x16);
+      }
+      RtlFreeHeap(*(undefined4 *)(&DAT_84779244 + iVar2 * 4),0,piVar4);
+      piVar4 = piVar1;
+    } while (piVar1 != (int *)0x0);
+  }
+  __restgprlr_23();
+  return;
 }
 
 
@@ -323,44 +480,96 @@ void _debugger_node2__YA_ATsval_u__W4scriptInstance_t__ET1_1_Z
 
 // 827B7CA0  ?debugger_node3@@YA?ATsval_u@@W4scriptInstance_t@@ET1@11@Z  (line unknown)
 
-void _debugger_node3__YA_ATsval_u__W4scriptInstance_t__ET1_11_Z(void)
+void _debugger_node3__YA_ATsval_u__W4scriptInstance_t__ET1_11_Z
+               (undefined8 param_1,undefined8 param_2,undefined4 param_3,undefined4 param_4,
+               undefined4 param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined8 uVar1;
+  int iVar2;
+  
+  uVar1 = __savegprlr_29();
+  iVar2 = _Scr_AllocDebugExpr__YA_ATsval_u__W4scriptInstance_t__EHPBD_Z
+                    (uVar1,param_2,0x10,0xffffffff821078b4);
+  *(undefined4 *)(iVar2 + 4) = param_3;
+  *(undefined4 *)(iVar2 + 8) = param_4;
+  *(undefined4 *)(iVar2 + 0xc) = param_5;
+  __restgprlr_29();
+  return;
 }
 
 
-// 827B7CE0  debugger_node4  (line unknown)
+// 827B7CE0  ?debugger_node4@@YA?ATsval_u@@W4scriptInstance_t@@ET1@111@Z  (line unknown)
 
-/* union sval_u __cdecl debugger_node4(enum scriptInstance_t,unsigned char,union sval_u,union
-   sval_u,union sval_u,union sval_u) */
-
-void debugger_node4(void)
+void _debugger_node4__YA_ATsval_u__W4scriptInstance_t__ET1_111_Z
+               (undefined8 param_1,undefined8 param_2,undefined4 param_3,undefined4 param_4,
+               undefined4 param_5,undefined4 param_6)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  undefined8 uVar1;
+  int iVar2;
+  
+  uVar1 = __savegprlr_28();
+  iVar2 = _Scr_AllocDebugExpr__YA_ATsval_u__W4scriptInstance_t__EHPBD_Z
+                    (uVar1,param_2,0x14,0xffffffff821078c4);
+  *(undefined4 *)(iVar2 + 4) = param_3;
+  *(undefined4 *)(iVar2 + 8) = param_4;
+  *(undefined4 *)(iVar2 + 0xc) = param_5;
+  *(undefined4 *)(iVar2 + 0x10) = param_6;
+  __restgprlr_28();
+  return;
 }
 
 
 // 827B7D28  ?debugger_prepend_node@@YA?ATsval_u@@W4scriptInstance_t@@T1@1@Z  (line unknown)
 
-void _debugger_prepend_node__YA_ATsval_u__W4scriptInstance_t__T1_1_Z(void)
+void _debugger_prepend_node__YA_ATsval_u__W4scriptInstance_t__T1_1_Z
+               (undefined8 param_1,undefined4 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  int iVar1;
+  undefined8 uVar2;
+  int iVar3;
+  
+  uVar2 = __savegprlr_29();
+  iVar1 = *(int *)param_3;
+  iVar3 = _Scr_AllocDebugExpr__YA_ATsval_u__W4scriptInstance_t__EHPBD_Z
+                    (uVar2,0,0xc,0xffffffff821078a4);
+  *(undefined4 *)(iVar3 + 4) = param_2;
+  *(int *)(iVar3 + 8) = iVar1;
+  *(int *)param_3 = iVar3 + 4;
+  __restgprlr_29(param_3);
+  return;
 }
 
 
 // 827B7D70  ?debugger_buffer@@YA?ATsval_u@@W4scriptInstance_t@@EPBEHH@Z  (line unknown)
 
-void _debugger_buffer__YA_ATsval_u__W4scriptInstance_t__EPBEHH_Z(void)
+void _debugger_buffer__YA_ATsval_u__W4scriptInstance_t__EPBEHH_Z
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,longlong param_4,
+               longlong param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  undefined8 in_r0;
+  undefined8 uVar1;
+  char cVar3;
+  longlong lVar2;
+  ulonglong uVar4;
+  
+  uVar1 = __savegprlr_27();
+  uVar4 = param_5 - 1;
+  if ((((uint)uVar4 & (uint)param_5) != 0) &&
+     (cVar3 = Assert_MyHandler(0xffffffff821077a4,0x263,0,0xffffffff821078e4,0xffffffff82002960,
+                               0xffffffff82107910), cVar3 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  lVar2 = _Scr_AllocDebugExpr__YA_ATsval_u__W4scriptInstance_t__EHPBD_Z
+                    (uVar1,param_2,param_4 + uVar4 + 8,0xffffffff821078d4);
+  uVar4 = lVar2 + uVar4 + 8 & ~uVar4;
+  XMemCpy(uVar4,param_3,param_4);
+  *(int *)((int)lVar2 + 4) = (int)uVar4;
+  __restgprlr_27(lVar2);
+  return;
 }
 
 

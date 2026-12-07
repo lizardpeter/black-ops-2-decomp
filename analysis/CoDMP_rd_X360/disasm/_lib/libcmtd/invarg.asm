@@ -77,3 +77,44 @@ LAB_83140c4c:
   83140C58  38800000             li r4,0x0
   83140C5C  38610AB4             addi r3,r1,0xab4
   83140C60  4BFE01B1             bl 0x83120e10
+  83140C64  39210AB0             addi r9,r1,0xab0
+  83140C68  91210050             stw r9,0x50(r1)
+  83140C6C  39010060             addi r8,r1,0x60
+  83140C70  91010054             stw r8,0x54(r1)
+  83140C74  38E00000             li r7,0x0
+  83140C78  90E10058             stw r7,0x58(r1)
+  83140C7C  38C00000             li r6,0x0
+  83140C80  90C10AA0             stw r6,0xaa0(r1)
+  83140C84  38A00A40             li r5,0xa40
+  83140C88  38800000             li r4,0x0
+  83140C8C  38610060             addi r3,r1,0x60
+  83140C90  4BFE0181             bl 0x83120e10
+  83140C94  80A10B2C             lwz r5,0xb2c(r1)
+  83140C98  90A10AB0             stw r5,0xab0(r1)
+  83140C9C  80810B34             lwz r4,0xb34(r1)
+  83140CA0  90810AB4             stw r4,0xab4(r1)
+  83140CA4  80610B08             lwz r3,0xb08(r1)
+  83140CA8  90610ABC             stw r3,0xabc(r1)
+  83140CAC  39600000             li r11,0x0
+  83140CB0  91610058             stw r11,0x58(r1)
+  83140CB4  38600000             li r3,0x0
+  83140CB8  4BF106E1             bl 0x83051398
+  83140CBC  38610050             addi r3,r1,0x50
+  83140CC0  4BF107A9             bl 0x83051468
+  83140CC4  90610AA0             stw r3,0xaa0(r1)
+  83140CC8  81410AA0             lwz r10,0xaa0(r1)
+  83140CCC  2B0A0000             cmplwi cr6,r10,0x0
+  83140CD0  409A0024             bne cr6,0x83140cf4
+  83140CD4  81210058             lwz r9,0x58(r1)
+  83140CD8  2F090000             cmpwi cr6,r9,0x0
+  83140CDC  409A0018             bne cr6,0x83140cf4
+  83140CE0  81010B24             lwz r8,0xb24(r1)
+  83140CE4  2F08FFFF             cmpwi cr6,r8,-0x1
+  83140CE8  419A000C             beq cr6,0x83140cf4
+  83140CEC  80610B24             lwz r3,0xb24(r1)
+  83140CF0  48013659             bl 0x83154348
+LAB_83140cf4:
+  83140CF4  38210B10             addi r1,r1,0xb10
+  83140CF8  8181FFF8             lwz r12,-0x8(r1)
+  83140CFC  7D8803A6             mtspr LR,r12
+  83140D00  4E800020             blr

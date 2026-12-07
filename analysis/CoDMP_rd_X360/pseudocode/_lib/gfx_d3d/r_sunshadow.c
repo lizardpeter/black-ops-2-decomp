@@ -1198,15 +1198,14 @@ void _R_GetSunShadowLookupMatrix__YAXPBUGfxViewParms__PBUGfxSunShadowProjection_
 }
 
 
-// 833444A0  R_SunShadowMaps  (line unknown)
+// 833444A0  ?R_SunShadowMaps@@YAX_N@Z  (line unknown)
 // global DAT_857e264c 857e264c HighGlobal int (4)
 // global DAT_85ae0194 register:0000001c HighGlobal undefined4 (4)
 // global DAT_857e2628 857e2628 HighGlobal undefined4 (4)
 
 /* WARNING: Removing unreachable block (ram,0x83344508) */
-/* void __cdecl R_SunShadowMaps(bool) */
 
-void R_SunShadowMaps(bool param_1)
+void _R_SunShadowMaps__YAX_N_Z(undefined1 param_1)
 
 {
   undefined8 in_r0;
@@ -1230,35 +1229,35 @@ void R_SunShadowMaps(bool param_1)
                                  uVar2), cVar1 == '\0')) {
       trapWord(0x1f,in_r0,0x16);
     }
-    R_AddSunShadowSurfacesFrustumOnly(uVar2,(bool)uStack00000017);
+    _R_AddSunShadowSurfacesFrustumOnly__YAXI_N_Z(uVar2,uStack00000017);
   }
   PIXEndNamedEvent();
   return;
 }
 
 
-// 83344600  R_FinishSunShadowMaps  (line unknown)
+// 83344600  ?R_FinishSunShadowMaps@@YAXI@Z  (line unknown)
 
-/* void __cdecl R_FinishSunShadowMaps(unsigned int) */
-
-void R_FinishSunShadowMaps(uint param_1)
+void _R_FinishSunShadowMaps__YAXI_Z(undefined4 param_1)
 
 {
   undefined8 in_r0;
   char cVar1;
   uint uVar2;
-  uint uStack00000014;
+  undefined4 uStack00000014;
   int local_10;
   
   uStack00000014 = param_1;
   for (local_10 = 0; local_10 < 2; local_10 = local_10 + 1) {
     uVar2 = local_10 + 1;
-    if (((uVar2 == 0) || (2 < uVar2)) &&
-       (cVar1 = Assert_MyHandler(0xffffffff822ca24c,0x348,0,0xffffffff822a3f98,0xffffffff822a3fec,
-                                 uVar2), cVar1 == '\0')) {
-      trapWord(0x1f,in_r0,0x16);
+    if ((uVar2 == 0) || (2 < uVar2)) {
+      cVar1 = Assert_MyHandler(0xffffffff822ca24c,0x348,0,0xffffffff822a3f98,0xffffffff822a3fec,
+                               uVar2);
+      if (cVar1 == '\0') {
+        trapWord(0x1f,in_r0,0x16);
+      }
     }
-    R_DpvsStartCachedShadowBatches(uVar2,uStack00000014);
+    _R_DpvsStartCachedShadowBatches__YAXII_Z(uVar2,uStack00000014);
   }
   return;
 }

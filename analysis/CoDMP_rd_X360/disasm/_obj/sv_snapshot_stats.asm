@@ -395,6 +395,106 @@ LAB_828ca024:
   828CA030  38800000             li r4,0x0
   828CA034  386100F1             addi r3,r1,0xf1
   828CA038  48856DD9             bl 0x83120e10
+  828CA03C  39000079             li r8,0x79
+  828CA040  990100F0             stb r8,0xf0(r1)
+  828CA044  38C00080             li r6,0x80
+  828CA048  38E100F0             addi r7,r1,0xf0
+  828CA04C  38A70001             addi r5,r7,0x1
+  828CA050  80810074             lwz r4,0x74(r1)
+  828CA054  80610068             lwz r3,0x68(r1)
+  828CA058  48065109             bl 0x8292f160
+  828CA05C  906100E4             stw r3,0xe4(r1)
+  828CA060  80C100E4             lwz r6,0xe4(r1)
+  828CA064  2F060000             cmpwi cr6,r6,0x0
+  828CA068  409A0050             bne cr6,0x828ca0b8
+  828CA06C  80A10074             lwz r5,0x74(r1)
+  828CA070  2F050000             cmpwi cr6,r5,0x0
+  828CA074  40990044             ble cr6,0x828ca0b8
+  828CA078  80810074             lwz r4,0x74(r1)
+  828CA07C  3C60820C             lis r3,-0x7df4
+  828CA080  38637BB8             addi r3,r3,0x7bb8
+  828CA084  480D43F5             bl 0x8299e478
+  828CA088  7C671B78             or r7,r3,r3
+  828CA08C  3D608200             lis r11,-0x7e00
+  828CA090  38CB143A             addi r6,r11,0x143a
+  828CA094  38A00000             li r5,0x0
+  828CA098  38800220             li r4,0x220
+  828CA09C  3D40820C             lis r10,-0x7df4
+  828CA0A0  386A7B60             addi r3,r10,0x7b60
+  828CA0A4  4805D6CD             bl 0x82927770
+  828CA0A8  5469063E             rlwinm r9,r3,0x0,0x18,0x1f
+  828CA0AC  2F090000             cmpwi cr6,r9,0x0
+  828CA0B0  409A0008             bne cr6,0x828ca0b8
+  828CA0B4  0FE00016             twi r0,0x16
+LAB_828ca0b8:
+  828CA0B8  8101009C             lwz r8,0x9c(r1)
+  828CA0BC  2F080000             cmpwi cr6,r8,0x0
+  828CA0C0  409A0050             bne cr6,0x828ca110
+  828CA0C4  80E10174             lwz r7,0x174(r1)
+  828CA0C8  3CC00004             lis r6,0x4
+  828CA0CC  60C5E040             ori r5,r6,0xe040
+  828CA0D0  7C87282E             lwzx r4,r7,r5
+  828CA0D4  2F040000             cmpwi cr6,r4,0x0
+  828CA0D8  409A001C             bne cr6,0x828ca0f4
+  828CA0DC  80610174             lwz r3,0x174(r1)
+  828CA0E0  3D600004             lis r11,0x4
+  828CA0E4  616AE044             ori r10,r11,0xe044
+  828CA0E8  39200000             li r9,0x0
+  828CA0EC  7D23512E             stwx r9,r3,r10
+  828CA0F0  4800001C             b 0x828ca10c
+LAB_828ca0f4:
+  828CA0F4  81010174             lwz r8,0x174(r1)
+  828CA0F8  3CE00004             lis r7,0x4
+  828CA0FC  60E6E040             ori r6,r7,0xe040
+  828CA100  38A00000             li r5,0x0
+  828CA104  7CA8312E             stwx r5,r8,r6
+  828CA108  4BFFFE00             b 0x828c9f08
+LAB_828ca10c:
+  828CA10C  48000034             b 0x828ca140
+LAB_828ca110:
+  828CA110  80810194             lwz r4,0x194(r1)
+  828CA114  3C600004             lis r3,0x4
+  828CA118  606BE180             ori r11,r3,0xe180
+  828CA11C  7D4459D6             mullw r10,r4,r11
+  828CA120  3D208471             lis r9,-0x7b8f
+  828CA124  39095280             addi r8,r9,0x5280
+  828CA128  80E806C0             lwz r7,0x6c0(r8)
+  828CA12C  7CC75214             add r6,r7,r10
+  828CA130  3CA00004             lis r5,0x4
+  828CA134  60A4E040             ori r4,r5,0xe040
+  828CA138  80610058             lwz r3,0x58(r1)
+  828CA13C  7C66212E             stwx r3,r6,r4
+LAB_828ca140:
+  828CA140  816100E4             lwz r11,0xe4(r1)
+  828CA144  2F0B0000             cmpwi cr6,r11,0x0
+  828CA148  409A0008             bne cr6,0x828ca150
+  828CA14C  48000068             b 0x828ca1b4
+LAB_828ca150:
+  828CA150  390100F0             addi r8,r1,0xf0
+  828CA154  81410194             lwz r10,0x194(r1)
+  828CA158  3D200004             lis r9,0x4
+  828CA15C  6127E180             ori r7,r9,0xe180
+  828CA160  7CCA39D6             mullw r6,r10,r7
+  828CA164  3CA08471             lis r5,-0x7b8f
+  828CA168  38855280             addi r4,r5,0x5280
+  828CA16C  806406C0             lwz r3,0x6c0(r4)
+  828CA170  7D633214             add r11,r3,r6
+  828CA174  3D400004             lis r10,0x4
+  828CA178  6149E044             ori r9,r10,0xe044
+  828CA17C  7CEB482E             lwzx r7,r11,r9
+  828CA180  38C00065             li r6,0x65
+  828CA184  3CA0820C             lis r5,-0x7df4
+  828CA188  38A57BA8             addi r5,r5,0x7ba8
+  828CA18C  38800001             li r4,0x1
+  828CA190  80610194             lwz r3,0x194(r1)
+  828CA194  3D600004             lis r11,0x4
+  828CA198  616AE180             ori r10,r11,0xe180
+  828CA19C  7D2351D6             mullw r9,r3,r10
+  828CA1A0  3C608471             lis r3,-0x7b8f
+  828CA1A4  39635280             addi r11,r3,0x5280
+  828CA1A8  814B06C0             lwz r10,0x6c0(r11)
+  828CA1AC  7C6A4A14             add r3,r10,r9
+  828CA1B0  4BFE1CB1             bl 0x828abe60
 LAB_828ca1b4:
   828CA1B4  38210180             addi r1,r1,0x180
   828CA1B8  8181FFF8             lwz r12,-0x8(r1)

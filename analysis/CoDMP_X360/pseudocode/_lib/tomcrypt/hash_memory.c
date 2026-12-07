@@ -2,10 +2,57 @@
 
 // 822AC668  hash_memory  (line unknown)
 
-void hash_memory(void)
+void hash_memory(undefined8 param_1,ulonglong param_2,undefined8 param_3,ulonglong param_4,
+                ulonglong param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_23();
+  int iVar1;
+  int iVar4;
+  FILE *pFVar5;
+  ulonglong uVar2;
+  undefined8 uVar3;
+  uint *puVar6;
+  
+  iVar4 = __savegprlr_23();
+  if ((param_2 & 0xffffffff) == 0) {
+    pFVar5 = __iob_func();
+    fprintf(pFVar5 + 2,"LTC_ARGCHK \'%s\' failure on line %d of file %s\n",0xffffffff8225ad50,0x20,
+            0xffffffff8225bc10);
+  }
+  if ((param_4 & 0xffffffff) == 0) {
+    pFVar5 = __iob_func();
+    fprintf(pFVar5 + 2,"LTC_ARGCHK \'%s\' failure on line %d of file %s\n",0xffffffff8225ad5c,0x21,
+            0xffffffff8225bc10);
+  }
+  if ((param_5 & 0xffffffff) == 0) {
+    pFVar5 = __iob_func();
+    fprintf(pFVar5 + 2,"LTC_ARGCHK \'%s\' failure on line %d of file %s\n",0xffffffff8225b774,0x22,
+            0xffffffff8225bc10);
+  }
+  if (((iVar4 < 0) || (0x1f < iVar4)) ||
+     (iVar1 = iVar4 * 0x68, (&hash_descriptor)[iVar4 * 0x1a] == 0)) {
+    __restgprlr_23(0xb);
+    return;
+  }
+  puVar6 = (uint *)param_5;
+  if (*puVar6 < *(uint *)(&DAT_853b79c8 + iVar1)) {
+    *puVar6 = *(uint *)(&DAT_853b79c8 + iVar1);
+    __restgprlr_23(6);
+    return;
+  }
+  uVar2 = tom_game_malloc(0x70);
+  if ((uVar2 & 0xffffffff) == 0) {
+    __restgprlr_23(0xd);
+    return;
+  }
+  uVar3 = (**(code **)(&DAT_853b7a14 + iVar1))(uVar2);
+  if (((int)uVar3 == 0) &&
+     (uVar3 = (**(code **)(&DAT_853b7a18 + iVar1))(uVar2,param_2,param_3), (int)uVar3 == 0)) {
+    uVar3 = (**(code **)(&DAT_853b7a1c + iVar1))(uVar2,param_4);
+    *puVar6 = *(uint *)(&DAT_853b79c8 + iVar1);
+  }
+  tom_game_free(uVar2);
+  __restgprlr_23(uVar3);
+  return;
 }
 

@@ -640,7 +640,7 @@ LAB_82e2c760:
   82E2C798  914BF164             stw r10,-0xe9c(r11)
   82E2C79C  4E800020             blr
 
-; 82E2C7A0  BG_SetupAttachmentField  (line unknown)
+; 82E2C7A0  ?BG_SetupAttachmentField@@YAXPAUWeaponVariantDef@@@Z  (line unknown)
   82E2C7A0  90610014             stw r3,0x14(r1)
   82E2C7A4  39600001             li r11,0x1
   82E2C7A8  9161FFF0             stw r11,-0x10(r1)
@@ -747,7 +747,7 @@ LAB_82e2c90c:
   82E2C914  7D8803A6             mtspr LR,r12
   82E2C918  4E800020             blr
 
-; 82E2C920  BG_WeaponUpdateField  (line unknown)
+; 82E2C920  ?BG_WeaponUpdateField@@YA_NPBD0@Z  (line unknown)
   82E2C920  7D8802A6             mfspr r12,LR
   82E2C924  9181FFF8             stw r12,-0x8(r1)
   82E2C928  E981F000             ld r12,-0x1000(r1)
@@ -2064,7 +2064,7 @@ LAB_82e2dc64:
   82E2DC6C  7D8803A6             mtspr LR,r12
   82E2DC70  4E800020             blr
 
-; 82E2DC78  BG_SetupTransitionTimes  (line unknown)
+; 82E2DC78  ?BG_SetupTransitionTimes@@YAXPAUWeaponVariantDef@@@Z  (line unknown)
   82E2DC78  90610014             stw r3,0x14(r1)
   82E2DC7C  3D608201             lis r11,-0x7dff
   82E2DC80  C00BD198             lfs f0,-0x2e68(r11)

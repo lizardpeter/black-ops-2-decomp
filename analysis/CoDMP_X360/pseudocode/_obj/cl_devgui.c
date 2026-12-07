@@ -36,13 +36,10 @@ void _CL_DevGuiFrame__YAXW4LocalClientNum_t___Z(void)
 }
 
 
-// 823C4298  CL_CreateDevGui  (line unknown)
+// 823C4298  ?CL_CreateDevGui@@YAXXZ  (line unknown)
 // global DAT_8309fa38 8309fa38 HighGlobal undefined1 (1)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* void __cdecl CL_CreateDevGui(void) */
-
-void CL_CreateDevGui(void)
+void _CL_CreateDevGui__YAXXZ(void)
 
 {
   DAT_8309fa38 = 1;

@@ -948,7 +948,7 @@ void _G_CheckHitTriggerDamage__YAXPAUgentity_t__ABTvec3_t__1HH_Z
   local_1034 = 0x3ff;
   for (local_10a0 = 0; local_10a0 < local_20; local_10a0 = local_10a0 + 1) {
     local_10a4 = &g_entities + aiStack_1020[local_10a0] * 199;
-    if ((*(short *)(&DAT_83eaa536 + aiStack_1020[local_10a0] * 0x31c) == DAT_841be946) &&
+    if (((&DAT_83eaa536)[aiStack_1020[local_10a0] * 0x18e] == DAT_841be946) &&
        (iVar1 = _SV_SightTraceCapsuleToEntity__YAHPBUsightclip_t__H_Z(auStack_1070,*local_10a4),
        iVar1 != 0)) {
       _Scr_AddConstString__YAXW4scriptInstance_t__I_Z(0,*(undefined2 *)(&modNames)[uStack00000034]);
@@ -1018,10 +1018,10 @@ void _G_GrenadeTouchTriggerDamage__YAXPAUgentity_t__AATvec3_t__1HH_Z
   local_1030 = 0x3ff;
   local_1034 = 0x3ff;
   for (local_10a0 = 0; local_10a0 < local_20; local_10a0 = local_10a0 + 1) {
-    iVar1 = aiStack_1020[local_10a0] * 0x31c;
-    local_10a4 = &g_entities + aiStack_1020[local_10a0] * 199;
-    if (((*(short *)(&DAT_83eaa536 + iVar1) == DAT_841be946) &&
-        ((*(uint *)(&DAT_83eaa548 + iVar1) & 0x4000) != 0)) &&
+    iVar1 = aiStack_1020[local_10a0];
+    local_10a4 = &g_entities + iVar1 * 199;
+    if ((((&DAT_83eaa536)[iVar1 * 0x18e] == DAT_841be946) &&
+        (((&DAT_83eaa548)[iVar1 * 199] & 0x4000) != 0)) &&
        (iVar1 = _SV_SightTraceCapsuleToEntity__YAHPBUsightclip_t__H_Z(auStack_1070,*local_10a4),
        iVar1 != 0)) {
       _Scr_AddConstString__YAXW4scriptInstance_t__I_Z(0,*(undefined2 *)(&modNames)[iStack00000034]);

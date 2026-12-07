@@ -94,8 +94,28 @@ intptr_t _get_osfhandle(int _FileHandle)
 int __lock_fhandle(int _Filehandle)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29(_Filehandle);
+  uint uVar1;
+  int iVar2;
+  undefined4 *puVar3;
+  uint uStack00000014;
+  
+  uStack00000014 = __savegprlr_29(_Filehandle);
+  puVar3 = &__pioinfo;
+  iVar2 = (&__pioinfo)[(int)uStack00000014 >> 5] + (uStack00000014 & 0x1f) * 0x48;
+  uVar1 = uStack00000014;
+  if (*(int *)(iVar2 + 8) == 0) {
+    _lock(10);
+    puVar3 = *(undefined4 **)(iVar2 + 8);
+    if (puVar3 == (undefined4 *)0x0) {
+      __crtInitCritSecAndSpinCount(iVar2 + 0xc,4000);
+      puVar3 = (undefined4 *)(*(int *)(iVar2 + 8) + 1);
+      *(undefined4 **)(iVar2 + 8) = puVar3;
+    }
+    uVar1 = FUN_82d1b6f0();
+  }
+  RtlEnterCriticalSection(puVar3[(int)uVar1 >> 5] + (uVar1 & 0x1f) * 0x48 + 0xc);
+  iVar2 = __restgprlr_29(1);
+  return iVar2;
 }
 
 
@@ -108,5 +128,79 @@ void _unlock_fhandle(int _Filehandle)
             ((ulonglong)(uint)(&__pioinfo)[_Filehandle >> 5] +
              ((ulonglong)(uint)_Filehandle & 0x1f) * 0x48 + 0xc);
   return;
+}
+
+
+// 82D1B758  _alloc_osfhnd  (line unknown)
+// global _nhandle register:0000005c HighGlobal int (4)
+
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+int _alloc_osfhnd(void)
+
+{
+  int iVar2;
+  ulonglong uVar1;
+  undefined4 *puVar3;
+  uint uVar4;
+  uint local_60;
+  
+  __savegprlr_24();
+  local_60 = 0xffffffff;
+  iVar2 = _mtinitlocknum(0xb);
+  if (iVar2 == 0) {
+    uVar1 = 0xffffffffffffffff;
+  }
+  else {
+    _lock(0xb);
+    for (uVar4 = 0; (int)uVar4 < 0x40; uVar4 = uVar4 + 1) {
+      puVar3 = (undefined4 *)(&__pioinfo)[uVar4];
+      if (puVar3 == (undefined4 *)0x0) {
+        puVar3 = calloc(0x20,0x48);
+        if (puVar3 != (undefined4 *)0x0) {
+          (&__pioinfo)[uVar4] = puVar3;
+          _nhandle = _nhandle + 0x20;
+          for (; puVar3 < (undefined4 *)((&__pioinfo)[uVar4] + 0x900); puVar3 = puVar3 + 0x12) {
+            *(undefined1 *)(puVar3 + 1) = 0;
+            *puVar3 = 0xffffffff;
+            *(undefined1 *)((int)puVar3 + 5) = 10;
+            puVar3[2] = 0;
+          }
+          local_60 = uVar4 << 5;
+          *(undefined1 *)((&__pioinfo)[(int)(local_60 | uVar4 >> 0x1b) >> 5] + 4) = 1;
+          iVar2 = __lock_fhandle(local_60);
+          if (iVar2 == 0) {
+            local_60 = 0xffffffff;
+          }
+        }
+        break;
+      }
+      for (; puVar3 < (undefined4 *)((&__pioinfo)[uVar4] + 0x900); puVar3 = puVar3 + 0x12) {
+        if ((*(byte *)(puVar3 + 1) & 1) == 0) {
+          if (puVar3[2] == 0) {
+            _lock(10);
+            if ((puVar3[2] == 0) &&
+               (iVar2 = __crtInitCritSecAndSpinCount(puVar3 + 3,4000), iVar2 != 0)) {
+              puVar3[2] = puVar3[2] + 1;
+            }
+            FUN_82d1b994();
+          }
+          RtlEnterCriticalSection(puVar3 + 3);
+          if ((*(byte *)(puVar3 + 1) & 1) == 0) {
+            *(undefined1 *)(puVar3 + 1) = 1;
+            *puVar3 = 0xffffffff;
+            local_60 = ((int)puVar3 - (&__pioinfo)[uVar4]) / 0x48 + uVar4 * 0x20;
+            break;
+          }
+          RtlLeaveCriticalSection(puVar3 + 3);
+        }
+      }
+      if (local_60 != 0xffffffff) break;
+    }
+    FUN_82d1b970();
+    uVar1 = (ulonglong)local_60;
+  }
+  iVar2 = __restgprlr_24(uVar1);
+  return iVar2;
 }
 

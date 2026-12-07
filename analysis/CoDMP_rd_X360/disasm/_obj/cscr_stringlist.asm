@@ -3947,7 +3947,7 @@ LAB_82b3c7d8:
   82B3C80C  7D8803A6             mtspr LR,r12
   82B3C810  4E800020             blr
 
-; 82B3C818  SL_TransferSystem  (line unknown)
+; 82B3C818  ?SL_TransferSystem@@YAXII@Z  (line unknown)
   82B3C818  7D8802A6             mfspr r12,LR
   82B3C81C  9181FFF8             stw r12,-0x8(r1)
   82B3C820  9421FF90             stwu r1,-0x70(r1)

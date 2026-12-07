@@ -3,18 +3,214 @@
 ; 82AAD2E8  NuipFitnessInitialize  (line unknown)
   82AAD2E8  7D8802A6             mfspr r12,LR
   82AAD2EC  48253751             bl 0x82d00a3c
+  82AAD2F0  9421FF80             stwu r1,-0x80(r1)
+  82AAD2F4  3D6084EF             lis r11,-0x7b11
+  82AAD2F8  3BEB4A20             addi r31,r11,0x4a20
+  82AAD2FC  387F0008             addi r3,r31,0x8
+  82AAD300  4828E351             bl 0x82d3b650
+  82AAD304  39600000             li r11,0x0
+  82AAD308  39400000             li r10,0x0
+  82AAD30C  997F0001             stb r11,0x1(r31)
+  82AAD310  3BDF004C             addi r30,r31,0x4c
+  82AAD314  995F0002             stb r10,0x2(r31)
+  82AAD318  3BA00000             li r29,0x0
+LAB_82aad31c:
+  82AAD31C  38600A70             li r3,0xa70
+  82AAD320  48011E21             bl 0x82abf140
+  82AAD324  28030000             cmplwi r3,0x0
+  82AAD328  4182000C             beq 0x82aad334
+  82AAD32C  48011D75             bl 0x82abf0a0
+  82AAD330  48000008             b 0x82aad338
+LAB_82aad334:
+  82AAD334  38600000             li r3,0x0
+LAB_82aad338:
+  82AAD338  907E0000             stw r3,0x0(r30)
+  82AAD33C  2B030000             cmplwi cr6,r3,0x0
+  82AAD340  419A0048             beq cr6,0x82aad388
+  82AAD344  3BBD002C             addi r29,r29,0x2c
+  82AAD348  3BDE002C             addi r30,r30,0x2c
+  82AAD34C  2B1D0160             cmplwi cr6,r29,0x160
+  82AAD350  4198FFCC             blt cr6,0x82aad31c
+  82AAD354  39600000             li r11,0x0
+  82AAD358  38610050             addi r3,r1,0x50
+  82AAD35C  91610050             stw r11,0x50(r1)
+  82AAD360  48011E91             bl 0x82abf1f0
+  82AAD364  7C641B79             or. r4,r3,r3
+  82AAD368  4180003C             blt 0x82aad3a4
+  82AAD36C  81610050             lwz r11,0x50(r1)
+  82AAD370  39400001             li r10,0x1
+  82AAD374  312BFFFF             subic r9,r11,0x1
+  82AAD378  995F0001             stb r10,0x1(r31)
+  82AAD37C  7D695910             subfe r11,r9,r11
+  82AAD380  997F0002             stb r11,0x2(r31)
+  82AAD384  4800002C             b 0x82aad3b0
+LAB_82aad388:
+  82AAD388  3FC08007             lis r30,-0x7ff9
+  82AAD38C  63DE000E             ori r30,r30,0xe
+LAB_82aad390:
+  82AAD390  387F0008             addi r3,r31,0x8
+  82AAD394  4828E2AD             bl 0x82d3b640
+  82AAD398  7FC3F378             or r3,r30,r30
+  82AAD39C  38210080             addi r1,r1,0x80
+  82AAD3A0  482536EC             b 0x82d00a8c
+LAB_82aad3a4:
+  82AAD3A4  3D608219             lis r11,-0x7de7
+  82AAD3A8  386BAF04             subi r3,r11,0x50fc
+  82AAD3AC  4828E4C5             bl 0x82d3b870
+LAB_82aad3b0:
+  82AAD3B0  39600001             li r11,0x1
+  82AAD3B4  3BC00000             li r30,0x0
+  82AAD3B8  997F0000             stb r11,0x0(r31)
+  82AAD3BC  4BFFFFD4             b 0x82aad390
 
 ; 82AAD3C0  NuipFitnessShutdown  (line unknown)
   82AAD3C0  7D8802A6             mfspr r12,LR
   82AAD3C4  48253671             bl 0x82d00a34
+  82AAD3C8  9421FF80             stwu r1,-0x80(r1)
+  82AAD3CC  3D6084EF             lis r11,-0x7b11
+  82AAD3D0  3BEB4A20             addi r31,r11,0x4a20
+  82AAD3D4  387F0008             addi r3,r31,0x8
+  82AAD3D8  4828E279             bl 0x82d3b650
+  82AAD3DC  3B600000             li r27,0x0
+  82AAD3E0  3BA00008             li r29,0x8
+  82AAD3E4  7F6BDB78             or r11,r27,r27
+  82AAD3E8  9B7F0000             stb r27,0x0(r31)
+  82AAD3EC  3BDF0020             addi r30,r31,0x20
+LAB_82aad3f0:
+  82AAD3F0  839E002C             lwz r28,0x2c(r30)
+  82AAD3F4  9B7E0004             stb r27,0x4(r30)
+  82AAD3F8  2B1C0000             cmplwi cr6,r28,0x0
+  82AAD3FC  419A0014             beq cr6,0x82aad410
+  82AAD400  7F83E378             or r3,r28,r28
+  82AAD404  48011A4D             bl 0x82abee50
+  82AAD408  7F83E378             or r3,r28,r28
+  82AAD40C  48011D45             bl 0x82abf150
+LAB_82aad410:
+  82AAD410  37BDFFFF             subic. r29,r29,0x1
+  82AAD414  977E002C             stwu r27,0x2c(r30)
+  82AAD418  4082FFD8             bne 0x82aad3f0
+  82AAD41C  387F0008             addi r3,r31,0x8
+  82AAD420  4828E221             bl 0x82d3b640
+  82AAD424  48011E5D             bl 0x82abf280
+  82AAD428  7C641B79             or. r4,r3,r3
+  82AAD42C  41800018             blt 0x82aad444
+  82AAD430  7F6BDB78             or r11,r27,r27
+  82AAD434  9B7F0001             stb r27,0x1(r31)
+  82AAD438  7F6ADB78             or r10,r27,r27
+  82AAD43C  9B7F0002             stb r27,0x2(r31)
+  82AAD440  48000010             b 0x82aad450
+LAB_82aad444:
+  82AAD444  3D608219             lis r11,-0x7de7
+  82AAD448  386BAF20             subi r3,r11,0x50e0
+  82AAD44C  4828E425             bl 0x82d3b870
+LAB_82aad450:
+  82AAD450  38210080             addi r1,r1,0x80
+  82AAD454  48253630             b 0x82d00a84
 
 ; 82AAD458  ??0NUIP_FITNESS_STATE@Fitness@Nui@@QAA@XZ  (line unknown)
   82AAD458  7D8802A6             mfspr r12,LR
   82AAD45C  482535DD             bl 0x82d00a38
+  82AAD460  DBE1FFD0             stfd f31,-0x30(r1)
+  82AAD464  9421FF80             stwu r1,-0x80(r1)
+  82AAD468  7C7D1B78             or r29,r3,r3
+  82AAD46C  3BC00000             li r30,0x0
+  82AAD470  38630008             addi r3,r3,0x8
+  82AAD474  9BDD0000             stb r30,0x0(r29)
+  82AAD478  9BDD0001             stb r30,0x1(r29)
+  82AAD47C  9BDD0002             stb r30,0x2(r29)
+  82AAD480  93DD0004             stw r30,0x4(r29)
+  82AAD484  4828E1AD             bl 0x82d3b630
+  82AAD488  3D608200             lis r11,-0x7e00
+  82AAD48C  3BFD0024             addi r31,r29,0x24
+  82AAD490  3B800007             li r28,0x7
+  82AAD494  C3EB1090             lfs f31,0x1090(r11)
+LAB_82aad498:
+  82AAD498  396000FE             li r11,0xfe
+  82AAD49C  D3FF0010             stfs f31,0x10(r31)
+  82AAD4A0  39400001             li r10,0x1
+  82AAD4A4  9BDF0000             stb r30,0x0(r31)
+  82AAD4A8  38A00010             li r5,0x10
+  82AAD4AC  9BDF0001             stb r30,0x1(r31)
+  82AAD4B0  38800000             li r4,0x0
+  82AAD4B4  93DF0004             stw r30,0x4(r31)
+  82AAD4B8  387F0014             addi r3,r31,0x14
+  82AAD4BC  93DF0008             stw r30,0x8(r31)
+  82AAD4C0  917F000C             stw r11,0xc(r31)
+  82AAD4C4  915F0024             stw r10,0x24(r31)
+  82AAD4C8  93DF0028             stw r30,0x28(r31)
+  82AAD4CC  482540B5             bl 0x82d01580
+  82AAD4D0  379CFFFF             subic. r28,r28,0x1
+  82AAD4D4  3BFF002C             addi r31,r31,0x2c
+  82AAD4D8  4080FFC0             bge 0x82aad498
+  82AAD4DC  7FA3EB78             or r3,r29,r29
+  82AAD4E0  38210080             addi r1,r1,0x80
+  82AAD4E4  CBE1FFD0             lfd f31,-0x30(r1)
+  82AAD4E8  482535A0             b 0x82d00a88
 
 ; 82AAD4F0  NuipFitnessNewSkeletalFrame  (line unknown)
   82AAD4F0  7D8802A6             mfspr r12,LR
   82AAD4F4  48253545             bl 0x82d00a38
+  82AAD4F8  9421FF80             stwu r1,-0x80(r1)
+  82AAD4FC  3D6084EF             lis r11,-0x7b11
+  82AAD500  7C7E1B78             or r30,r3,r3
+  82AAD504  3BAB4A20             addi r29,r11,0x4a20
+  82AAD508  387D0008             addi r3,r29,0x8
+  82AAD50C  4828E145             bl 0x82d3b650
+  82AAD510  897D0000             lbz r11,0x0(r29)
+  82AAD514  280B0000             cmplwi r11,0x0
+  82AAD518  40820020             bne 0x82aad538
+  82AAD51C  3FE08301             lis r31,-0x7cff
+  82AAD520  63FF0005             ori r31,r31,0x5
+LAB_82aad524:
+  82AAD524  387D0008             addi r3,r29,0x8
+  82AAD528  4828E119             bl 0x82d3b640
+  82AAD52C  7FE3FB78             or r3,r31,r31
+  82AAD530  38210080             addi r1,r1,0x80
+  82AAD534  48253554             b 0x82d00a88
+LAB_82aad538:
+  82AAD538  3B800008             li r28,0x8
+  82AAD53C  3BFD002C             addi r31,r29,0x2c
+LAB_82aad540:
+  82AAD540  897FFFF8             lbz r11,-0x8(r31)
+  82AAD544  280B0000             cmplwi r11,0x0
+  82AAD548  41820074             beq 0x82aad5bc
+  82AAD54C  817F001C             lwz r11,0x1c(r31)
+  82AAD550  2F0B0000             cmpwi cr6,r11,0x0
+  82AAD554  409A0068             bne cr6,0x82aad5bc
+  82AAD558  813F0000             lwz r9,0x0(r31)
+  82AAD55C  2B090000             cmplwi cr6,r9,0x0
+  82AAD560  419A005C             beq cr6,0x82aad5bc
+  82AAD564  817FFFFC             lwz r11,-0x4(r31)
+  82AAD568  1D6B01C0             mulli r11,r11,0x1c0
+  82AAD56C  7D6BF214             add r11,r11,r30
+  82AAD570  814B0034             lwz r10,0x34(r11)
+  82AAD574  7F0A4840             cmplw cr6,r10,r9
+  82AAD578  419A0038             beq cr6,0x82aad5b0
+  82AAD57C  39600000             li r11,0x0
+  82AAD580  395E0034             addi r10,r30,0x34
+LAB_82aad584:
+  82AAD584  810A0000             lwz r8,0x0(r10)
+  82AAD588  7F084840             cmplw cr6,r8,r9
+  82AAD58C  419A0018             beq cr6,0x82aad5a4
+  82AAD590  396B0001             addi r11,r11,0x1
+  82AAD594  394A01C0             addi r10,r10,0x1c0
+  82AAD598  2B0B0006             cmplwi cr6,r11,0x6
+  82AAD59C  4198FFE8             blt cr6,0x82aad584
+  82AAD5A0  4800001C             b 0x82aad5bc
+LAB_82aad5a4:
+  82AAD5A4  917FFFFC             stw r11,-0x4(r31)
+  82AAD5A8  1D6B01C0             mulli r11,r11,0x1c0
+  82AAD5AC  7D6BF214             add r11,r11,r30
+LAB_82aad5b0:
+  82AAD5B0  388B0030             addi r4,r11,0x30
+  82AAD5B4  807F0020             lwz r3,0x20(r31)
+  82AAD5B8  48011BA9             bl 0x82abf160
+LAB_82aad5bc:
+  82AAD5BC  379CFFFF             subic. r28,r28,0x1
+  82AAD5C0  3BFF002C             addi r31,r31,0x2c
+  82AAD5C4  4082FF7C             bne 0x82aad540
+  82AAD5C8  3BE00000             li r31,0x0
+  82AAD5CC  4BFFFF58             b 0x82aad524
 
 ; 82D36A58  ??__EFitnessState@@YAXXZ  (line unknown)
   82D36A58  7D8802A6             mfspr r12,LR

@@ -3604,8 +3604,39 @@ void _CScr_SetTeamFlagAsAway__YAXXZ(void)
 void _CScr_GetStartOrigin__YAXXZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  undefined2 uVar1;
+  undefined2 uVar2;
+  undefined8 uVar3;
+  undefined8 uVar4;
+  undefined1 auStack_c0 [36];
+  undefined1 auStack_9c [12];
+  undefined4 local_90;
+  undefined1 auStack_80 [16];
+  undefined1 auStack_70 [16];
+  undefined1 auStack_60 [16];
+  undefined1 auStack_50 [16];
+  undefined1 auStack_40 [12];
+  undefined4 local_34;
+  
   __savegprlr_29();
+  _Scr_GetVector__YAXW4scriptInstance_t__IAATvec3_t___Z(1,0,auStack_40);
+  _Scr_GetVector__YAXW4scriptInstance_t__IAATvec3_t___Z(1,1,auStack_70);
+  local_34 = _Scr_GetAnim__YA_AUscr_anim_s__W4scriptInstance_t__IPAUXAnimTree_s___Z(1,2,0);
+  uVar4 = 0;
+  local_90._0_2_ = (undefined2)((uint)local_34 >> 0x10);
+  uVar1 = local_90._0_2_;
+  local_90._2_2_ = (undefined2)local_34;
+  uVar2 = local_90._2_2_;
+  local_90 = local_34;
+  uVar3 = _Scr_GetAnims__YAPAUXAnim_s__W4scriptInstance_t__I_Z(1,uVar2);
+  _XAnimGetAbsDelta__YAXPBUXAnim_s__IAATvec4_t__AATvec3_t__M_Z
+            (uVar4,uVar3,uVar1,auStack_80,auStack_60);
+  _Vec3Copy__YAXABTvec3_t__AAT1__Z(auStack_40,auStack_9c);
+  _AnglesToAxis__YAXABTvec3_t__QAT1__Z(auStack_70,auStack_c0);
+  _MatrixTransformVector43__YAXABTvec3_t__QBT1_AAT1__Z(auStack_60,auStack_c0,auStack_50);
+  _Scr_AddVector__YAXW4scriptInstance_t__ABTvec3_t___Z(1,auStack_50);
+  __restgprlr_29();
+  return;
 }
 
 
@@ -3614,8 +3645,43 @@ void _CScr_GetStartOrigin__YAXXZ(void)
 void _CScr_GetStartAngles__YAXXZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  undefined2 uVar1;
+  undefined2 uVar2;
+  undefined8 uVar3;
+  undefined8 uVar4;
+  undefined1 auStack_110 [36];
+  undefined1 auStack_ec [12];
+  undefined4 local_e0;
+  undefined1 auStack_d0 [16];
+  undefined1 auStack_c0 [16];
+  undefined1 auStack_b0 [16];
+  undefined1 auStack_a0 [40];
+  undefined1 auStack_78 [16];
+  undefined1 auStack_68 [24];
+  undefined1 auStack_50 [36];
+  undefined4 local_2c;
+  
   __savegprlr_29();
+  _Scr_GetVector__YAXW4scriptInstance_t__IAATvec3_t___Z(1,0,auStack_68);
+  _Scr_GetVector__YAXW4scriptInstance_t__IAATvec3_t___Z(1,1,auStack_c0);
+  local_2c = _Scr_GetAnim__YA_AUscr_anim_s__W4scriptInstance_t__IPAUXAnimTree_s___Z(1,2,0);
+  uVar4 = 0;
+  local_e0._0_2_ = (undefined2)((uint)local_2c >> 0x10);
+  uVar1 = local_e0._0_2_;
+  local_e0._2_2_ = (undefined2)local_2c;
+  uVar2 = local_e0._2_2_;
+  local_e0 = local_2c;
+  uVar3 = _Scr_GetAnims__YAPAUXAnim_s__W4scriptInstance_t__I_Z(1,uVar2);
+  _XAnimGetAbsDelta__YAXPBUXAnim_s__IAATvec4_t__AATvec3_t__M_Z
+            (uVar4,uVar3,uVar1,auStack_d0,auStack_78);
+  _Vec3Copy__YAXABTvec3_t__AAT1__Z(auStack_68,auStack_ec);
+  _AnglesToAxis__YAXABTvec3_t__QAT1__Z(auStack_c0,auStack_110);
+  _QuatToAxis__YAXABTvec4_t__QATvec3_t___Z(auStack_d0,auStack_a0);
+  _MatrixMultiply__YAXQBTvec3_t__0QAT1__Z(auStack_a0,auStack_110,auStack_50);
+  _AxisToAngles__YAXQBTvec3_t__AAT1__Z(auStack_50,auStack_b0);
+  _Scr_AddVector__YAXW4scriptInstance_t__ABTvec3_t___Z(1,auStack_b0);
+  __restgprlr_29();
+  return;
 }
 
 

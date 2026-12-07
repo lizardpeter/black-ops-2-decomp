@@ -13,7 +13,7 @@
   82B0A1E4  D0030018             stfs f0,0x18(r3)
   82B0A1E8  4E800020             blr
 
-; 82B0A1F0  Init  (line unknown)
+; 82B0A1F0  ?Init@ExemplarStage@ST@@QAAKPAUD3DDevice@@PBDI@Z  (line unknown)
   82B0A1F0  7D8802A6             mfspr r12,LR
   82B0A1F4  9181FFF8             stw r12,-0x8(r1)
   82B0A1F8  9421FF90             stwu r1,-0x70(r1)
@@ -71,15 +71,15 @@ LAB_82b0a2ac:
   82B0A2B8  EBE1FFF0             ld r31,-0x10(r1)
   82B0A2BC  4E800020             blr
 
-; 82B0A2C0  GetLastFrameCentroids  (line unknown)
+; 82B0A2C0  ?GetLastFrameCentroids@ExemplarStage@ST@@QAAXIPAU_XMFLOAT4@@@Z  (line unknown)
   82B0A2C0  80630000             lwz r3,0x0(r3)
   82B0A2C4  48001D04             b 0x82b0bfc8
 
-; 82B0A2C8  BeginBodyPartExtraction  (line unknown)
+; 82B0A2C8  ?BeginBodyPartExtraction@ExemplarStage@ST@@QAAXI@Z  (line unknown)
   82B0A2C8  80630000             lwz r3,0x0(r3)
   82B0A2CC  48001CDC             b 0x82b0bfa8
 
-; 82B0A2D0  ExtractBodyPart  (line unknown)
+; 82B0A2D0  ?ExtractBodyPart@ExemplarStage@ST@@QAAXW4STEXCentroidType@STEXEMPLAR@@PAU_XMFLOAT4@@@Z  (line unknown)
   82B0A2D0  80630000             lwz r3,0x0(r3)
   82B0A2D4  48001CE4             b 0x82b0bfb8
 
@@ -94,11 +94,49 @@ LAB_82b0a2ac:
   82B0A2EC  90AB0004             stw r5,0x4(r11)
   82B0A2F0  4E800020             blr
 
-; 82B0A2F8  CreateCommandBuffer  (line unknown)
+; 82B0A2F8  ?CreateCommandBuffer@ExemplarStage@ST@@QAAXPAPAUD3DCommandBuffer@@PAUD3DTexture@@1I@Z  (line unknown)
   82B0A2F8  7D8802A6             mfspr r12,LR
   82B0A2FC  481F6739             bl 0x82d00a34
+  82B0A300  9421FF70             stwu r1,-0x90(r1)
+  82B0A304  81630000             lwz r11,0x0(r3)
+  82B0A308  7C7F1B78             or r31,r3,r3
+  82B0A30C  7C9E2378             or r30,r4,r4
+  82B0A310  7CBD2B78             or r29,r5,r5
+  82B0A314  7CDC3378             or r28,r6,r6
+  82B0A318  7CFB3B78             or r27,r7,r7
+  82B0A31C  2B0B0000             cmplwi cr6,r11,0x0
+  82B0A320  419A0068             beq cr6,0x82b0a388
+  82B0A324  3D6084F0             lis r11,-0x7b10
+  82B0A328  39400000             li r10,0x0
+  82B0A32C  91410050             stw r10,0x50(r1)
+  82B0A330  806BD7C0             lwz r3,-0x2840(r11)
+  82B0A334  2B030000             cmplwi cr6,r3,0x0
+  82B0A338  419A0030             beq cr6,0x82b0a368
+  82B0A33C  81630000             lwz r11,0x0(r3)
+  82B0A340  3D00182A             lis r8,0x182a
+  82B0A344  39210050             addi r9,r1,0x50
+  82B0A348  61080186             ori r8,r8,0x186
+  82B0A34C  38E00002             li r7,0x2
+  82B0A350  38C00004             li r6,0x4
+  82B0A354  814B005C             lwz r10,0x5c(r11)
+  82B0A358  38A00078             li r5,0x78
+  82B0A35C  388000A0             li r4,0xa0
+  82B0A360  7D4903A6             mtspr CTR,r10
+  82B0A364  4E800421             bctrl
+LAB_82b0a368:
+  82B0A368  7F68DB78             or r8,r27,r27
+  82B0A36C  81210050             lwz r9,0x50(r1)
+  82B0A370  38E00002             li r7,0x2
+  82B0A374  807F0000             lwz r3,0x0(r31)
+  82B0A378  7F86E378             or r6,r28,r28
+  82B0A37C  7FA5EB78             or r5,r29,r29
+  82B0A380  7FC4F378             or r4,r30,r30
+  82B0A384  48001C1D             bl 0x82b0bfa0
+LAB_82b0a388:
+  82B0A388  38210090             addi r1,r1,0x90
+  82B0A38C  481F66F8             b 0x82d00a84
 
-; 82B0A390  Process  (line unknown)
+; 82B0A390  ?Process@ExemplarStage@ST@@QAAXPAUSTPipelineProcessingState@@@Z  (line unknown)
   82B0A390  39200003             li r9,0x3
   82B0A394  396400DC             addi r11,r4,0xdc
   82B0A398  39430008             addi r10,r3,0x8

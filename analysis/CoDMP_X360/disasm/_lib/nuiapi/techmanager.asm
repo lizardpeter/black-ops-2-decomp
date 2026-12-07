@@ -3,8 +3,45 @@
 ; 82ABECD0  ?Destroy@CTechManager@Gesture@@QAAXXZ  (line unknown)
   82ABECD0  7D8802A6             mfspr r12,LR
   82ABECD4  48241D65             bl 0x82d00a38
+  82ABECD8  9421FF80             stwu r1,-0x80(r1)
+  82ABECDC  3D6082EB             lis r11,-0x7d15
+  82ABECE0  81430000             lwz r10,0x0(r3)
+  82ABECE4  7C7F1B78             or r31,r3,r3
+  82ABECE8  3B8B18A0             addi r28,r11,0x18a0
+  82ABECEC  7F0AE040             cmplw cr6,r10,r28
+  82ABECF0  419A0058             beq cr6,0x82abed48
+  82ABECF4  81630004             lwz r11,0x4(r3)
+  82ABECF8  3BA00003             li r29,0x3
+  82ABECFC  2B0B0003             cmplwi cr6,r11,0x3
+  82ABED00  40990034             ble cr6,0x82abed34
+  82ABED04  3BC0006C             li r30,0x6c
+LAB_82abed08:
+  82ABED08  817F0000             lwz r11,0x0(r31)
+  82ABED0C  7C7E582E             lwzx r3,r30,r11
+  82ABED10  2B030000             cmplwi cr6,r3,0x0
+  82ABED14  419A000C             beq cr6,0x82abed20
+  82ABED18  3C80209C             lis r4,0x209c
+  82ABED1C  4BC18A65             bl 0x826d7780
+LAB_82abed20:
+  82ABED20  817F0004             lwz r11,0x4(r31)
+  82ABED24  3BBD0001             addi r29,r29,0x1
+  82ABED28  3BDE0024             addi r30,r30,0x24
+  82ABED2C  7F1D5840             cmplw cr6,r29,r11
+  82ABED30  4198FFD8             blt cr6,0x82abed08
+LAB_82abed34:
+  82ABED34  807F0000             lwz r3,0x0(r31)
+  82ABED38  2B030000             cmplwi cr6,r3,0x0
+  82ABED3C  419A000C             beq cr6,0x82abed48
+  82ABED40  3C80209C             lis r4,0x209c
+  82ABED44  4BC18A3D             bl 0x826d7780
+LAB_82abed48:
+  82ABED48  39600003             li r11,0x3
+  82ABED4C  939F0000             stw r28,0x0(r31)
+  82ABED50  917F0004             stw r11,0x4(r31)
+  82ABED54  38210080             addi r1,r1,0x80
+  82ABED58  48241D30             b 0x82d00a88
 
-; 82ABED60  StaticUpdate  (line unknown)
+; 82ABED60  ?StaticUpdate@CTechManager@Gesture@@QAAXPAUTechDefine@2@QAPBU_NUI_SKELETON_DATA@@ABT_LARGE_INTEGER@@@Z  (line unknown)
   82ABED60  7D8802A6             mfspr r12,LR
   82ABED64  9181FFF8             stw r12,-0x8(r1)
   82ABED68  FBC1FFE8             std r30,-0x18(r1)
@@ -39,7 +76,7 @@ LAB_82abedc8:
   82ABEDD8  EBE1FFF0             ld r31,-0x10(r1)
   82ABEDDC  4E800020             blr
 
-; 82ABEDE0  TechManager_ResetStaticUpdatedFlags  (line unknown)
+; 82ABEDE0  ?TechManager_ResetStaticUpdatedFlags@Gesture@@YAXXZ  (line unknown)
   82ABEDE0  3D6082EB             lis r11,-0x7d15
   82ABEDE4  38C00000             li r6,0x0
   82ABEDE8  394B190C             addi r10,r11,0x190c
@@ -61,7 +98,7 @@ LAB_82abee08:
   82ABEE24  4198FFE4             blt cr6,0x82abee08
   82ABEE28  4E800020             blr
 
-; 82ABEE30  TechManager_StaticUpdate  (line unknown)
+; 82ABEE30  ?TechManager_StaticUpdate@Gesture@@YAXPAUTechDefine@1@QAPBU_NUI_SKELETON_DATA@@ABT_LARGE_INTEGER@@@Z  (line unknown)
   82ABEE30  7C6B1B78             or r11,r3,r3
   82ABEE34  3D4082EB             lis r10,-0x7d15
   82ABEE38  7CA62B78             or r6,r5,r5

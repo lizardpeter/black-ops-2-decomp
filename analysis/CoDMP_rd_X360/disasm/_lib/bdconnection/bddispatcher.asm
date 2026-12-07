@@ -215,6 +215,33 @@ LAB_833dbbb4:
 ; 833DBBC8  ??A?$bdFastArray@PAVbdDispatchInterceptor@@@@QAAAAPAVbdDispatchInterceptor@@I@Z  (line unknown)
   833DBBC8  7D8802A6             mfspr r12,LR
   833DBBCC  4BD45E0D             bl 0x831219d8
+  833DBBD0  9421FF80             stwu r1,-0x80(r1)
+  833DBBD4  90610094             stw r3,0x94(r1)
+  833DBBD8  9081009C             stw r4,0x9c(r1)
+  833DBBDC  3D608227             lis r11,-0x7dd9
+  833DBBE0  3BEB152C             addi r31,r11,0x152c
+  833DBBE4  3D40822E             lis r10,-0x7dd2
+  833DBBE8  3BCA2D50             addi r30,r10,0x2d50
+  833DBBEC  3D208227             lis r9,-0x7dd9
+  833DBBF0  3BA914C8             addi r29,r9,0x14c8
+  833DBBF4  3D008214             lis r8,-0x7dec
+  833DBBF8  3B889684             subi r28,r8,0x697c
+  833DBBFC  8081009C             lwz r4,0x9c(r1)
+  833DBC00  80610094             lwz r3,0x94(r1)
+  833DBC04  480003BD             bl 0x833dbfc0
+  833DBC08  7F84E378             or r4,r28,r28
+  833DBC0C  7FA5EB78             or r5,r29,r29
+  833DBC10  7FC6F378             or r6,r30,r30
+  833DBC14  38E00050             li r7,0x50
+  833DBC18  7FE8FB78             or r8,r31,r31
+  833DBC1C  4BE1FA55             bl 0x831fb670
+  833DBC20  80E1009C             lwz r7,0x9c(r1)
+  833DBC24  54E6103A             rlwinm r6,r7,0x2,0x0,0x1d
+  833DBC28  80A10094             lwz r5,0x94(r1)
+  833DBC2C  80850000             lwz r4,0x0(r5)
+  833DBC30  7C643214             add r3,r4,r6
+  833DBC34  38210080             addi r1,r1,0x80
+  833DBC38  4BD45DF0             b 0x83121a28
 
 ; 833DBC40  ?getSize@?$bdFastArray@PAVbdDispatchInterceptor@@@@QBAIXZ  (line unknown)
   833DBC40  90610014             stw r3,0x14(r1)

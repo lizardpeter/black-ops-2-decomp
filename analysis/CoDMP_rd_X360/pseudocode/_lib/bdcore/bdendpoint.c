@@ -13,26 +13,23 @@ undefined4 __0bdEndpoint__QAA_XZ(undefined4 param_1)
 }
 
 
-// 833F0488  bdEndpoint  (line unknown)
+// 833F0488  ??0bdEndpoint@@QAA@V?$bdReference@VbdCommonAddr@@@@ABUXNKID@@@Z  (line unknown)
 
-/* public: __cdecl bdEndpoint::bdEndpoint(class bdReference<class bdCommonAddr>,struct XNKID const
-   &) */
-
-bdEndpoint * __thiscall
-bdEndpoint::bdEndpoint(bdEndpoint *this,undefined4 param_2,undefined8 *param_3)
+int __0bdEndpoint__QAA_V__bdReference_VbdCommonAddr____ABUXNKID___Z
+              (int param_1,undefined4 param_2,undefined8 *param_3)
 
 {
-  bdEndpoint *pbStack00000014;
+  int iStack00000014;
   undefined4 uStack0000001c;
   undefined8 *puStack00000024;
   
-  pbStack00000014 = this;
+  iStack00000014 = param_1;
   uStack0000001c = param_2;
   puStack00000024 = param_3;
-  __0__bdReference_VbdCommonAddr____QAA_ABV0__Z(this,param_2);
-  *(undefined8 *)(pbStack00000014 + 4) = *puStack00000024;
+  __0__bdReference_VbdCommonAddr____QAA_ABV0__Z(param_1,param_2);
+  *(undefined8 *)(iStack00000014 + 4) = *puStack00000024;
   __1__bdReference_VbdCommonAddr____QAA_XZ(uStack0000001c);
-  return pbStack00000014;
+  return iStack00000014;
 }
 
 

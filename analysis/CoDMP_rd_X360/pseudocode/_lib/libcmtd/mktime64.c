@@ -16,11 +16,110 @@ __time64_t _mktime64(tm *_Tm)
 
 // 831268A8  _make__time64_t  (line unknown)
 
-void _make__time64_t(void)
+void _make__time64_t(undefined8 param_1,int param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined8 in_r0;
+  int *piVar2;
+  int iVar3;
+  errno_t eVar4;
+  longlong lVar1;
+  longlong lVar5;
+  long local_90 [2];
+  undefined8 local_88;
+  tm tStack_80;
+  longlong local_58;
+  long local_50 [2];
+  longlong local_48;
+  uint local_40;
+  int local_3c;
+  int *local_38;
+  int *local_34;
+  undefined4 local_30;
+  
+  piVar2 = (int *)__savegprlr_29();
+  local_90[0] = 0;
+  local_50[0] = 0;
+  local_40 = (uint)LZCOUNT(piVar2) >> 5 ^ 1;
+  if ((local_40 == 0) &&
+     (iVar3 = _CrtDbgReportW(2,0xffffffff82261d50,0x81,0,0xffffffff82261dc0), iVar3 == 1)) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if (local_40 == 0) {
+    piVar2 = _errno();
+    *piVar2 = 0x16;
+    _invalid_parameter(0xffffffff82261dc0,0xffffffff82261d2c,0xffffffff82261d50,0x81,0);
+    lVar1 = -1;
+    goto LAB_83126d5c;
+  }
+  local_48 = (longlong)piVar2[5];
+  if ((0x44 < local_48) && (local_48 < 0x44e)) {
+    if ((piVar2[4] < 0) || (0xb < piVar2[4])) {
+      local_48 = local_48 + piVar2[4] / 0xc;
+      local_3c = piVar2[4] % 0xc;
+      piVar2[4] = local_3c;
+      if (local_3c < 0) {
+        piVar2[4] = piVar2[4] + 0xc;
+        local_48 = local_48 + -1;
+      }
+      if ((local_48 < 0x45) || (0x44d < local_48)) goto LAB_83126d4c;
+    }
+    local_58 = (longlong)*(int *)(&_days + piVar2[4] * 4);
+    if ((((local_48 == local_48 / 4 << 2) && (local_48 % 100 != 0)) ||
+        ((local_48 + 0x76c) % 400 == 0)) && (1 < piVar2[4])) {
+      local_58 = local_58 + 1;
+    }
+    local_58 = ((((local_48 + -0x46) * 0x16d +
+                  ((local_48 + -1) / 4 - (local_48 + -1) / 100) + (local_48 + 299) / 400 + -0x11 +
+                  local_58 + (longlong)piVar2[3]) * 0x18 + (longlong)piVar2[2]) * 0x3c +
+               (longlong)piVar2[1]) * 0x3c;
+    local_88 = (longlong)*piVar2;
+    local_48 = local_58 + local_88;
+    if (param_2 == 0) {
+      eVar4 = _gmtime64_s(&tStack_80,&local_48);
+      if (eVar4 == 0) goto LAB_83126cf0;
+    }
+    else {
+      __tzset();
+      eVar4 = _get_dstbias(local_90);
+      _invoke_watson_if_error
+                (eVar4,L"_get_dstbias(&dstbias)",(wchar_t *)((int)L"_make__time64_t" + 1),
+                 L"e:\\bt\\278379\\core\\public\\xbox\\xdk\\df-src\\crt\\mktime64.c",0xe6,0);
+      eVar4 = _get_timezone(local_50);
+      _invoke_watson_if_error
+                (eVar4,L"_get_timezone(&timezone)",(wchar_t *)((int)L"_make__time64_t" + 1),
+                 L"e:\\bt\\278379\\core\\public\\xbox\\xdk\\df-src\\crt\\mktime64.c",0xe7,0);
+      local_48 = local_48 + local_50[0];
+      eVar4 = _localtime64_s(&tStack_80,&local_48);
+      if (eVar4 == 0) {
+        if ((0 < piVar2[8]) || ((piVar2[8] < 0 && (0 < tStack_80.tm_isdst)))) {
+          local_48 = local_48 + local_90[0];
+          eVar4 = _localtime64_s(&tStack_80,&local_48);
+          if (eVar4 != 0) goto LAB_83126d4c;
+        }
+LAB_83126cf0:
+        local_38 = piVar2 + -1;
+        local_34 = (int *)((int)&local_88 + 4);
+        local_30 = 9;
+        lVar5 = 9;
+        do {
+          local_38 = local_38 + 1;
+          local_34 = local_34 + 1;
+          *local_38 = *local_34;
+          lVar5 = lVar5 + -1;
+          lVar1 = local_48;
+        } while (lVar5 != 0);
+        goto LAB_83126d5c;
+      }
+    }
+  }
+LAB_83126d4c:
+  piVar2 = _errno();
+  *piVar2 = 0x16;
+  lVar1 = -1;
+LAB_83126d5c:
+  __restgprlr_29(lVar1);
+  return;
 }
 
 

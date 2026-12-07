@@ -601,7 +601,7 @@ LAB_8330092c:
   8330093C  7D8803A6             mtspr LR,r12
   83300940  4E800020             blr
 
-; 83300948  R_AddDebugFrustum  (line unknown)
+; 83300948  ?R_AddDebugFrustum@@YAXPBUGfxViewParms@@@Z  (line unknown)
   83300948  7D8802A6             mfspr r12,LR
   8330094C  9181FFF8             stw r12,-0x8(r1)
   83300950  9421FC10             stwu r1,-0x3f0(r1)
@@ -2464,7 +2464,7 @@ LAB_83302544:
   8330254C  7D8803A6             mtspr LR,r12
   83302550  4E800020             blr
 
-; 83302558  Vec4DivideByWUnsafe  (line unknown)
+; 83302558  ?Vec4DivideByWUnsafe@@YAXABTvec4_t@@AAT1@@Z  (line unknown)
   83302558  90610014             stw r3,0x14(r1)
   8330255C  9081001C             stw r4,0x1c(r1)
   83302560  3960000C             li r11,0xc

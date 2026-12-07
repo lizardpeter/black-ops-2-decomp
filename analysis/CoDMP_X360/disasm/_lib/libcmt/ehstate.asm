@@ -3,8 +3,62 @@
 ; 82D18670  ?__StateFromControlPc@@YAHPBU_s_FuncInfo@@K@Z  (line unknown)
   82D18670  7D8802A6             mfspr r12,LR
   82D18674  4BFE83C9             bl 0x82d00a3c
+  82D18678  9421FF90             stwu r1,-0x70(r1)
+  82D1867C  7C7E1B78             or r30,r3,r3
+  82D18680  7C9D2378             or r29,r4,r4
+  82D18684  2B030000             cmplwi cr6,r3,0x0
+  82D18688  409A0008             bne cr6,0x82d18690
+  82D1868C  4BFFEB65             bl 0x82d171f0
+LAB_82d18690:
+  82D18690  83FE0014             lwz r31,0x14(r30)
+  82D18694  2B1F0000             cmplwi cr6,r31,0x0
+  82D18698  409A0008             bne cr6,0x82d186a0
+  82D1869C  4BFFEB55             bl 0x82d171f0
+LAB_82d186a0:
+  82D186A0  817E0018             lwz r11,0x18(r30)
+  82D186A4  2B0B0000             cmplwi cr6,r11,0x0
+  82D186A8  409A0008             bne cr6,0x82d186b0
+  82D186AC  4BFFEB45             bl 0x82d171f0
+LAB_82d186b0:
+  82D186B0  39400000             li r10,0x0
+  82D186B4  2B1F0000             cmplwi cr6,r31,0x0
+  82D186B8  419A002C             beq cr6,0x82d186e4
+  82D186BC  811E0018             lwz r8,0x18(r30)
+  82D186C0  39600000             li r11,0x0
+LAB_82d186c4:
+  82D186C4  7D2B402E             lwzx r9,r11,r8
+  82D186C8  7F1D4840             cmplw cr6,r29,r9
+  82D186CC  419A0030             beq cr6,0x82d186fc
+  82D186D0  4198003C             blt cr6,0x82d1870c
+  82D186D4  394A0001             addi r10,r10,0x1
+  82D186D8  396B0008             addi r11,r11,0x8
+  82D186DC  7F0AF840             cmplw cr6,r10,r31
+  82D186E0  4198FFE4             blt cr6,0x82d186c4
+LAB_82d186e4:
+  82D186E4  815E0018             lwz r10,0x18(r30)
+  82D186E8  57EB1838             rlwinm r11,r31,0x3,0x0,0x1c
+  82D186EC  7D6B5214             add r11,r11,r10
+LAB_82d186f0:
+  82D186F0  806BFFFC             lwz r3,-0x4(r11)
+LAB_82d186f4:
+  82D186F4  38210070             addi r1,r1,0x70
+  82D186F8  4BFE8394             b 0x82d00a8c
+LAB_82d186fc:
+  82D186FC  554B1838             rlwinm r11,r10,0x3,0x0,0x1c
+  82D18700  7D6B4214             add r11,r11,r8
+  82D18704  806B0004             lwz r3,0x4(r11)
+  82D18708  4BFFFFEC             b 0x82d186f4
+LAB_82d1870c:
+  82D1870C  2B0A0000             cmplwi cr6,r10,0x0
+  82D18710  409A000C             bne cr6,0x82d1871c
+  82D18714  3860FFFF             li r3,-0x1
+  82D18718  4BFFFFDC             b 0x82d186f4
+LAB_82d1871c:
+  82D1871C  554B1838             rlwinm r11,r10,0x3,0x0,0x1c
+  82D18720  7D6B4214             add r11,r11,r8
+  82D18724  4BFFFFCC             b 0x82d186f0
 
-; 82D18728  GetCurrentState  (line unknown)
+; 82D18728  ?GetCurrentState@@YAHPAKPAU_xDISPATCHER_CONTEXT@@PBU_s_FuncInfo@@@Z  (line unknown)
   82D18728  8165000C             lwz r11,0xc(r5)
   82D1872C  2B0B0000             cmplwi cr6,r11,0x0
   82D18730  419A0028             beq cr6,0x82d18758
@@ -22,7 +76,7 @@ LAB_82d18758:
   82D1875C  7CA32B78             or r3,r5,r5
   82D18760  4BFFFF10             b 0x82d18670
 
-; 82D18768  SetState  (line unknown)
+; 82D18768  ?SetState@@YAXPAKPAU_xDISPATCHER_CONTEXT@@PBU_s_FuncInfo@@H@Z  (line unknown)
   82D18768  8165000C             lwz r11,0xc(r5)
   82D1876C  2B0B0000             cmplwi cr6,r11,0x0
   82D18770  4D9A0020             beqlr cr6

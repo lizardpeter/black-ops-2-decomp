@@ -79,6 +79,64 @@ LAB_828b095c:
 ; 828B0970  ?SV_MigrationSave@@YAXXZ  (line unknown)
   828B0970  7D8802A6             mfspr r12,LR
   828B0974  48871069             bl 0x831219dc
+  828B0978  9421FF70             stwu r1,-0x90(r1)
+  828B097C  38600000             li r3,0x0
+  828B0980  4BED6C49             bl 0x827875c8
+  828B0984  90610064             stw r3,0x64(r1)
+  828B0988  80610064             lwz r3,0x64(r1)
+  828B098C  4BED6D5D             bl 0x827876e8
+  828B0990  90610060             stw r3,0x60(r1)
+  828B0994  4BFBCCDD             bl 0x8286d670
+  828B0998  7C7F1B78             or r31,r3,r3
+  828B099C  4BFBCCE5             bl 0x8286d680
+  828B09A0  7C641B78             or r4,r3,r3
+  828B09A4  80610060             lwz r3,0x60(r1)
+  828B09A8  7FE5FB78             or r5,r31,r31
+  828B09AC  38C00000             li r6,0x0
+  828B09B0  38E00001             li r7,0x1
+  828B09B4  480DB3CD             bl 0x8298bd80
+  828B09B8  38C00001             li r6,0x1
+  828B09BC  38A00000             li r5,0x0
+  828B09C0  38800000             li r4,0x0
+  828B09C4  80610060             lwz r3,0x60(r1)
+  828B09C8  4BE19B29             bl 0x826ca4f0
+  828B09CC  3880FFFF             li r4,-0x1
+  828B09D0  80610060             lwz r3,0x60(r1)
+  828B09D4  480DB4A5             bl 0x8298be78
+  828B09D8  83E10060             lwz r31,0x60(r1)
+  828B09DC  83C10064             lwz r30,0x64(r1)
+  828B09E0  3D608474             lis r11,-0x7b8c
+  828B09E4  394B43B0             addi r10,r11,0x43b0
+  828B09E8  83AA0304             lwz r29,0x304(r10)
+  828B09EC  3D208473             lis r9,-0x7b8d
+  828B09F0  80693E18             lwz r3,0x3e18(r9)
+  828B09F4  480C275D             bl 0x82973150
+  828B09F8  7C661B78             or r6,r3,r3
+  828B09FC  3D008200             lis r8,-0x7e00
+  828B0A00  38A8143A             addi r5,r8,0x143a
+  828B0A04  3CE0820C             lis r7,-0x7df4
+  828B0A08  38872618             addi r4,r7,0x2618
+  828B0A0C  3C60820C             lis r3,-0x7df4
+  828B0A10  38632618             addi r3,r3,0x2618
+  828B0A14  38E00000             li r7,0x0
+  828B0A18  39000000             li r8,0x0
+  828B0A1C  39200000             li r9,0x0
+  828B0A20  7FAAEB78             or r10,r29,r29
+  828B0A24  93C10054             stw r30,0x54(r1)
+  828B0A28  93E1005C             stw r31,0x5c(r1)
+  828B0A2C  4BED6E5D             bl 0x82787888
+  828B0A30  81610064             lwz r11,0x64(r1)
+  828B0A34  83EB0008             lwz r31,0x8(r11)
+  828B0A38  80610060             lwz r3,0x60(r1)
+  828B0A3C  4BD47FED             bl 0x825f8a28
+  828B0A40  7C651B78             or r5,r3,r3
+  828B0A44  3D40820C             lis r10,-0x7df4
+  828B0A48  388A25E8             addi r4,r10,0x25e8
+  828B0A4C  3860001A             li r3,0x1a
+  828B0A50  7FE6FB78             or r6,r31,r31
+  828B0A54  4BFA4BFD             bl 0x82855650
+  828B0A58  38210090             addi r1,r1,0x90
+  828B0A5C  48870FD0             b 0x83121a2c
 
 ; 828B0A60  ?SV_MigrationReset@@YAXXZ  (line unknown)
   828B0A60  7D8802A6             mfspr r12,LR
@@ -2672,7 +2730,7 @@ LAB_828b2f94:
   828B2F9C  7D8803A6             mtspr LR,r12
   828B2FA0  4E800020             blr
 
-; 828B2FA8  SV_MigrationPacket  (line unknown)
+; 828B2FA8  ?SV_MigrationPacket@@YA_NPBDUnetadr_t@@PAUmsg_t@@@Z  (line unknown)
   828B2FA8  7D8802A6             mfspr r12,LR
   828B2FAC  9181FFF8             stw r12,-0x8(r1)
   828B2FB0  9421FF90             stwu r1,-0x70(r1)

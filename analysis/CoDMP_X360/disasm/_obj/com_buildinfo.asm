@@ -46,17 +46,17 @@ LAB_825e7c74:
   825E7C94  806BF938             lwz r3,-0x6c8(r11)
   825E7C98  4E800020             blr
 
-; 825E7CA0  Com_GetBuildMachine  (line unknown)
+; 825E7CA0  ?Com_GetBuildMachine@@YAPBDXZ  (line unknown)
   825E7CA0  3D6082D7             lis r11,-0x7d29
   825E7CA4  806B5F34             lwz r3,0x5f34(r11)
   825E7CA8  4E800020             blr
 
-; 825E7CB0  Com_GetBuildTime  (line unknown)
+; 825E7CB0  ?Com_GetBuildTime@@YAPBDXZ  (line unknown)
   825E7CB0  3D6082D7             lis r11,-0x7d29
   825E7CB4  806B5F38             lwz r3,0x5f38(r11)
   825E7CB8  4E800020             blr
 
-; 825E7CC0  Com_GetBuildDisplayName  (line unknown)
+; 825E7CC0  ?Com_GetBuildDisplayName@@YAPBDXZ  (line unknown)
   825E7CC0  3D60820A             lis r11,-0x7df6
   825E7CC4  386BDAAC             subi r3,r11,0x2554
   825E7CC8  4E800020             blr
@@ -66,17 +66,17 @@ LAB_825e7c74:
   825E7CD4  386BDAD0             subi r3,r11,0x2530
   825E7CD8  4E800020             blr
 
-; 825E7CE0  Com_GetBuildBaseName  (line unknown)
+; 825E7CE0  ?Com_GetBuildBaseName@@YAPBDXZ  (line unknown)
   825E7CE0  3D60820A             lis r11,-0x7df6
   825E7CE4  386BDADC             subi r3,r11,0x2524
   825E7CE8  4E800020             blr
 
-; 825E7CF0  Com_GetBuildConfig  (line unknown)
+; 825E7CF0  ?Com_GetBuildConfig@@YAPBDXZ  (line unknown)
   825E7CF0  3D60820A             lis r11,-0x7df6
   825E7CF4  386BDAE4             subi r3,r11,0x251c
   825E7CF8  4E800020             blr
 
-; 825E7D00  Com_GetBuildMode  (line unknown)
+; 825E7D00  ?Com_GetBuildMode@@YAPBDXZ  (line unknown)
   825E7D00  3D60820A             lis r11,-0x7df6
   825E7D04  386BDAEC             subi r3,r11,0x2514
   825E7D08  4E800020             blr
@@ -89,6 +89,54 @@ LAB_825e7c74:
 ; 825E7D20  ?ParseBuildInfo@@YAXXZ  (line unknown)
   825E7D20  7D8802A6             mfspr r12,LR
   825E7D24  48718D19             bl 0x82d00a3c
+  825E7D28  9421FE90             stwu r1,-0x170(r1)
+  825E7D2C  3D6083CC             lis r11,-0x7c34
+  825E7D30  3BEB4658             addi r31,r11,0x4658
+  825E7D34  897F0084             lbz r11,0x84(r31)
+  825E7D38  2B0B0000             cmplwi cr6,r11,0x0
+  825E7D3C  409A009C             bne cr6,0x825e7dd8
+  825E7D40  3D208200             lis r9,-0x7e00
+  825E7D44  39600001             li r11,0x1
+  825E7D48  39400000             li r10,0x0
+  825E7D4C  997F0084             stb r11,0x84(r31)
+  825E7D50  3D00820A             lis r8,-0x7df6
+  825E7D54  915F0080             stw r10,0x80(r31)
+  825E7D58  3CE0820A             lis r7,-0x7df6
+  825E7D5C  E96952EC             ld r11,0x52ec(r9)
+  825E7D60  3888DB08             subi r4,r8,0x24f8
+  825E7D64  3867DAF8             subi r3,r7,0x2508
+  825E7D68  F97F0000             std r11,0x0(r31)
+  825E7D6C  4871E63D             bl 0x82d063a8
+  825E7D70  7C7D1B78             or r29,r3,r3
+  825E7D74  2B030000             cmplwi cr6,r3,0x0
+  825E7D78  419A0060             beq cr6,0x825e7dd8
+  825E7D7C  7C651B78             or r5,r3,r3
+  825E7D80  38800100             li r4,0x100
+  825E7D84  38610050             addi r3,r1,0x50
+  825E7D88  4871E281             bl 0x82d06008
+  825E7D8C  3880002C             li r4,0x2c
+  825E7D90  38610050             addi r3,r1,0x50
+  825E7D94  4871C06D             bl 0x82d03e00
+  825E7D98  7C7E1B78             or r30,r3,r3
+  825E7D9C  2B030000             cmplwi cr6,r3,0x0
+  825E7DA0  419A0030             beq cr6,0x825e7dd0
+  825E7DA4  39600000             li r11,0x0
+  825E7DA8  7FE3FB78             or r3,r31,r31
+  825E7DAC  997E0000             stb r11,0x0(r30)
+  825E7DB0  38A0007F             li r5,0x7f
+  825E7DB4  38810050             addi r4,r1,0x50
+  825E7DB8  4871B061             bl 0x82d02e18
+  825E7DBC  39600000             li r11,0x0
+  825E7DC0  387E0001             addi r3,r30,0x1
+  825E7DC4  997F007F             stb r11,0x7f(r31)
+  825E7DC8  48719C41             bl 0x82d01a08
+  825E7DCC  907F0080             stw r3,0x80(r31)
+LAB_825e7dd0:
+  825E7DD0  7FA3EB78             or r3,r29,r29
+  825E7DD4  4871E12D             bl 0x82d05f00
+LAB_825e7dd8:
+  825E7DD8  38210170             addi r1,r1,0x170
+  825E7DDC  48718CB0             b 0x82d00a8c
 
 ; 825E7DE0  ?Com_GetBuildInfoName@@YAPBDXZ  (line unknown)
   825E7DE0  7D8802A6             mfspr r12,LR

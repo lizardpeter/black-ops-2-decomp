@@ -5,8 +5,53 @@
 void _LiveFacebook_Platform_GetCapabilitiesSuccess__YA_NPAUTaskRecord___Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_26();
+  uint uVar1;
+  int iVar3;
+  ulonglong uVar2;
+  undefined8 uVar4;
+  int iVar5;
+  undefined8 uVar6;
+  bool bVar7;
+  bool bVar8;
+  undefined1 auStack_40 [64];
+  
+  iVar3 = __savegprlr_26();
+  uVar2 = XGetOverlappedResult(iVar3 + 0x30,auStack_40,0);
+  if ((uVar2 & 0xffffffff) == 0x3e4) {
+    __restgprlr_26(0);
+    return;
+  }
+  iVar5 = *(int *)(iVar3 + 0xc) * 0x1024;
+  if ((uVar2 & 0xffffffff) == 0) {
+    _Com_Printf__YAXHPBDZZ(10,0xffffffff820912d4,*(uint *)(&DAT_83bbdbf0 + iVar5));
+    uVar6 = 0xffffffff820912d0;
+    uVar1 = *(uint *)(&DAT_83bbdbf0 + iVar5);
+    bVar7 = (uVar1 & 1) != 0;
+    bVar8 = (uVar1 & 2) != 0;
+    uVar4 = uVar6;
+    if (!bVar7) {
+      uVar4 = 0xffffffff820407d4;
+    }
+    _Com_Printf__YAXHPBDZZ(10,0xffffffff820912b0,uVar4);
+    if (!bVar8) {
+      uVar6 = 0xffffffff820407d4;
+    }
+    _Com_Printf__YAXHPBDZZ(10,0xffffffff82091290,uVar6);
+    if (*(code **)(&DAT_83bbdbf4 + iVar5) != (code *)0x0) {
+      (**(code **)(&DAT_83bbdbf4 + iVar5))(*(undefined4 *)(iVar3 + 0xc),bVar7,bVar8);
+      __restgprlr_26(1);
+      return;
+    }
+  }
+  else {
+    uVar4 = XGetOverlappedExtendedError(iVar3 + 0x30);
+    _Com_PrintError__YAXHPBDZZ(10,0xffffffff82091250,*(undefined4 *)(iVar3 + 0xc),uVar2,uVar4);
+    if (*(code **)(&DAT_83bbdbf8 + iVar5) != (code *)0x0) {
+      (**(code **)(&DAT_83bbdbf8 + iVar5))(*(undefined4 *)(iVar3 + 0xc));
+    }
+  }
+  __restgprlr_26(1);
+  return;
 }
 
 
@@ -15,18 +60,54 @@ void _LiveFacebook_Platform_GetCapabilitiesSuccess__YA_NPAUTaskRecord___Z(void)
 void _LiveFacebook_Platform_GetCapabilitiesFailure__YA_NPAUTaskRecord___Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  int iVar3;
+  undefined8 uVar1;
+  undefined8 uVar2;
+  undefined1 auStack_30 [48];
+  
+  iVar3 = __savegprlr_29();
+  uVar1 = XGetOverlappedResult(iVar3 + 0x30,auStack_30,0);
+  uVar2 = XGetOverlappedExtendedError(iVar3 + 0x30);
+  _Com_PrintError__YAXHPBDZZ(10,0xffffffff820912f8,*(undefined4 *)(iVar3 + 0xc),uVar1,uVar2);
+  if (*(code **)(&DAT_83bbdbf8 + *(int *)(iVar3 + 0xc) * 0x1024) != (code *)0x0) {
+    (**(code **)(&DAT_83bbdbf8 + *(int *)(iVar3 + 0xc) * 0x1024))();
+  }
+  __restgprlr_29(1);
+  return;
 }
 
 
 // 825975F8  ?LiveFacebook_Platform_GetCapabilites@@YA_NW4ControllerIndex_t@@P6AX0_N1@ZP6AX0@Z@Z  (line unknown)
 
-void _LiveFacebook_Platform_GetCapabilites__YA_NW4ControllerIndex_t__P6AX0_N1_ZP6AX0_Z_Z(void)
+void _LiveFacebook_Platform_GetCapabilites__YA_NW4ControllerIndex_t__P6AX0_N1_ZP6AX0_Z_Z
+               (undefined8 param_1,undefined4 param_2,undefined4 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  int iVar3;
+  int iVar4;
+  longlong lVar1;
+  ulonglong uVar2;
+  
+  iVar3 = __savegprlr_27();
+  iVar4 = _TaskManager2_TaskGetInProgressForController__YAPAUTaskRecord__PBUTaskDefinition__W4ControllerIndex_t___Z
+                    (0xffffffff820911f0,iVar3);
+  if (iVar4 == 0) {
+    iVar4 = iVar3 * 0x1024;
+    lVar1 = _TaskManager2_CreateTask__YAPAUTaskRecord__PBUTaskDefinition__W4ControllerIndex_t__PAU1_H_Z
+                      (0xffffffff820911f0,iVar3,0,0);
+    uVar2 = XSocialGetCapabilities(&DAT_83bbdbf0 + iVar4,lVar1 + 0x30);
+    if (((uVar2 & 0xffffffff) == 0) || ((uVar2 & 0xffffffff) == 0x3e5)) {
+      *(undefined4 *)(&DAT_83bbdbf4 + iVar4) = param_2;
+      *(undefined4 *)(&DAT_83bbdbf8 + iVar4) = param_3;
+      _TaskManager2_StartTask__YAXPAUTaskRecord___Z(lVar1);
+      __restgprlr_27(1);
+      return;
+    }
+    _TaskManager2_RevertTask__YAXPAUTaskRecord___Z(lVar1);
+    _Com_PrintError__YAXHPBDZZ(10,0xffffffff82091338,uVar2);
+  }
+  __restgprlr_27(0);
+  return;
 }
 
 
@@ -35,8 +116,56 @@ void _LiveFacebook_Platform_GetCapabilites__YA_NW4ControllerIndex_t__P6AX0_N1_ZP
 void _LiveFacebook_Platform_GetCachedAuthTokenSuccess__YA_NPAUTaskRecord___Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  code *pcVar1;
+  int iVar4;
+  ulonglong uVar2;
+  undefined8 uVar3;
+  int iVar5;
+  int iVar6;
+  ushort *puVar7;
+  longlong lVar8;
+  undefined1 auStack_440 [16];
+  undefined1 local_430 [1072];
+  
+  iVar4 = __savegprlr_28();
+  uVar2 = XGetOverlappedResult(iVar4 + 0x30,auStack_440,0);
+  if ((uVar2 & 0xffffffff) == 0x3e4) {
+    __restgprlr_28(0);
+    return;
+  }
+  iVar5 = *(int *)(iVar4 + 0xc) * 0x1024;
+  puVar7 = (ushort *)(&DAT_83bbd3e4 + iVar5);
+  if ((uVar2 & 0xffffffff) == 0) {
+    _Com_Printf__YAXHPBDZZ(10,0xffffffff820913ac,*(undefined4 *)(&DAT_83bbdbe4 + iVar5));
+    pcVar1 = *(code **)(&DAT_83bbdbe8 + iVar5);
+    if (pcVar1 != (code *)0x0) {
+      iVar6 = 0;
+      lVar8 = 0x400;
+      do {
+        if ((*puVar7 & 0xff00) == 0) {
+          local_430[iVar6] = (char)*puVar7;
+        }
+        else {
+          local_430[iVar6] = 0x3f;
+        }
+        iVar6 = iVar6 + 1;
+        puVar7 = puVar7 + 1;
+        lVar8 = lVar8 + -1;
+      } while (lVar8 != 0);
+      (*pcVar1)(*(undefined4 *)(iVar4 + 0xc),local_430,*(undefined4 *)(&DAT_83bbdbe4 + iVar5));
+      __restgprlr_28(1);
+      return;
+    }
+  }
+  else {
+    uVar3 = XGetOverlappedExtendedError(iVar4 + 0x30);
+    _Com_PrintError__YAXHPBDZZ(10,0xffffffff82091368,*(undefined4 *)(iVar4 + 0xc),uVar2,uVar3);
+    if (*(code **)(&DAT_83bbdbec + iVar5) != (code *)0x0) {
+      (**(code **)(&DAT_83bbdbec + iVar5))(*(undefined4 *)(iVar4 + 0xc));
+    }
+  }
+  __restgprlr_28(1);
+  return;
 }
 
 
@@ -45,18 +174,94 @@ void _LiveFacebook_Platform_GetCachedAuthTokenSuccess__YA_NPAUTaskRecord___Z(voi
 void _LiveFacebook_Platform_GetCachedAuthTokenFailure__YA_NPAUTaskRecord___Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  int iVar3;
+  ulonglong uVar1;
+  undefined8 uVar2;
+  int iVar4;
+  undefined1 auStack_30 [48];
+  
+  iVar3 = __savegprlr_29();
+  uVar1 = XGetOverlappedResult(iVar3 + 0x30,auStack_30,0);
+  uVar2 = XGetOverlappedExtendedError(iVar3 + 0x30);
+  _Com_PrintError__YAXHPBDZZ(10,0xffffffff82091368,*(undefined4 *)(iVar3 + 0xc),uVar1,uVar2);
+  iVar4 = *(int *)(iVar3 + 0xc) * 0x1024;
+  if ((uVar1 & 0xffffffff) < 0x7b) {
+    if ((uVar1 & 0xffffffff) == 0x7a) {
+      _Com_Printf__YAXHPBDZZ(10,0xffffffff82091488,*(undefined4 *)(&DAT_83bbdbe4 + iVar4));
+      wprintf((wchar_t *)(&DAT_83bbd3e4 + iVar4));
+      goto LAB_825978ec;
+    }
+    if ((uVar1 & 0xffffffff) == 5) {
+      uVar2 = 0xffffffff820914d0;
+    }
+    else if ((uVar1 & 0xffffffff) == 0x3a) {
+      uVar2 = 0xffffffff82091538;
+    }
+    else {
+      if ((uVar1 & 0xffffffff) != 0x57) goto LAB_825978c4;
+      uVar2 = 0xffffffff82091588;
+    }
+  }
+  else if ((uVar1 & 0xffffffff) == 0x4c7) {
+    uVar2 = 0xffffffff820913d8;
+  }
+  else if ((uVar1 & 0xffffffff) == 0x4ca) {
+    uVar2 = 0xffffffff82091420;
+  }
+  else {
+LAB_825978c4:
+    uVar2 = 0xffffffff82091464;
+  }
+  _Com_Printf__YAXHPBDZZ(10,uVar2);
+LAB_825978ec:
+  if (*(code **)(&DAT_83bbdbec + iVar4) != (code *)0x0) {
+    (**(code **)(&DAT_83bbdbec + iVar4))(*(undefined4 *)(iVar3 + 0xc));
+  }
+  __restgprlr_29(1);
+  return;
 }
 
 
 // 82597910  ?LiveFacebook_Platform_GetCachedAuthToken@@YA_NW4ControllerIndex_t@@P6AX0PBDH@ZP6AX0@Z@Z  (line unknown)
 
-void _LiveFacebook_Platform_GetCachedAuthToken__YA_NW4ControllerIndex_t__P6AX0PBDH_ZP6AX0_Z_Z(void)
+void _LiveFacebook_Platform_GetCachedAuthToken__YA_NW4ControllerIndex_t__P6AX0PBDH_ZP6AX0_Z_Z
+               (undefined8 param_1,undefined4 param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_26();
+  int iVar2;
+  int iVar3;
+  longlong lVar1;
+  int iVar4;
+  
+  iVar2 = __savegprlr_26();
+  iVar4 = iVar2 * 0x1024;
+  *(undefined4 *)(&DAT_83bbdbe4 + iVar4) = 0x800;
+  iVar3 = _TaskManager2_TaskGetInProgressForController__YAPAUTaskRecord__PBUTaskDefinition__W4ControllerIndex_t___Z
+                    (0xffffffff82091210,iVar2);
+  if (iVar3 != 0) {
+    __restgprlr_26(0);
+    return;
+  }
+  lVar1 = _TaskManager2_CreateTask__YAPAUTaskRecord__PBUTaskDefinition__W4ControllerIndex_t__PAU1_H_Z
+                    (0xffffffff82091210,iVar2,0,0);
+  iVar3 = XSocialGetUserToken(iVar2,2,0xffffffff820915f0,&DAT_83bbd3e4 + iVar4,&DAT_83bbdbe4 + iVar4
+                              ,lVar1 + 0x30);
+  if ((iVar3 == 0) || (iVar3 == 0x3e5)) {
+    *(undefined4 *)(&DAT_83bbdbe8 + iVar4) = param_2;
+    *(code **)(&DAT_83bbdbec + iVar4) = (code *)param_3;
+    _TaskManager2_StartTask__YAXPAUTaskRecord___Z(lVar1);
+  }
+  else {
+    _Com_PrintError__YAXHPBDZZ(10,0xffffffff820915c4);
+    _TaskManager2_RevertTask__YAXPAUTaskRecord___Z(lVar1);
+    if ((param_3 & 0xffffffff) != 0) {
+      (*(code *)param_3)(iVar2);
+      __restgprlr_26(1);
+      return;
+    }
+  }
+  __restgprlr_26(1);
+  return;
 }
 
 
@@ -65,8 +270,56 @@ void _LiveFacebook_Platform_GetCachedAuthToken__YA_NW4ControllerIndex_t__P6AX0PB
 void _LiveFacebook_Platform_GetNewAuthTokenSuccess__YA_NPAUTaskRecord___Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  code *pcVar1;
+  int iVar4;
+  ulonglong uVar2;
+  undefined8 uVar3;
+  int iVar5;
+  int iVar6;
+  ushort *puVar7;
+  longlong lVar8;
+  undefined1 auStack_440 [16];
+  undefined1 local_430 [1072];
+  
+  iVar4 = __savegprlr_28();
+  uVar2 = XGetOverlappedResult(iVar4 + 0x30,auStack_440,0);
+  if ((uVar2 & 0xffffffff) == 0x3e4) {
+    __restgprlr_28(0);
+    return;
+  }
+  iVar5 = *(int *)(iVar4 + 0xc) * 0x1024;
+  puVar7 = (ushort *)(&DAT_83bbcbd8 + iVar5);
+  if ((uVar2 & 0xffffffff) == 0) {
+    _Com_Printf__YAXHPBDZZ(10,0xffffffff820913ac,*(undefined4 *)(&DAT_83bbd3d8 + iVar5));
+    pcVar1 = *(code **)(&DAT_83bbd3dc + iVar5);
+    if (pcVar1 != (code *)0x0) {
+      iVar6 = 0;
+      lVar8 = 0x400;
+      do {
+        if ((*puVar7 & 0xff00) == 0) {
+          local_430[iVar6] = (char)*puVar7;
+        }
+        else {
+          local_430[iVar6] = 0x3f;
+        }
+        iVar6 = iVar6 + 1;
+        puVar7 = puVar7 + 1;
+        lVar8 = lVar8 + -1;
+      } while (lVar8 != 0);
+      (*pcVar1)(*(undefined4 *)(iVar4 + 0xc),local_430,*(undefined4 *)(&DAT_83bbd3d8 + iVar5));
+      __restgprlr_28(1);
+      return;
+    }
+  }
+  else {
+    uVar3 = XGetOverlappedExtendedError(iVar4 + 0x30);
+    _Com_PrintError__YAXHPBDZZ(10,0xffffffff82091610,*(undefined4 *)(iVar4 + 0xc),uVar2,uVar3);
+    if (*(code **)(&DAT_83bbd3e0 + iVar5) != (code *)0x0) {
+      (**(code **)(&DAT_83bbd3e0 + iVar5))(*(undefined4 *)(iVar4 + 0xc));
+    }
+  }
+  __restgprlr_28(1);
+  return;
 }
 
 
@@ -75,27 +328,97 @@ void _LiveFacebook_Platform_GetNewAuthTokenSuccess__YA_NPAUTaskRecord___Z(void)
 void _LiveFacebook_Platform_GetNewAuthTokenFailure__YA_NPAUTaskRecord___Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  int iVar3;
+  ulonglong uVar1;
+  undefined8 uVar2;
+  int iVar4;
+  undefined1 auStack_30 [48];
+  
+  iVar3 = __savegprlr_29();
+  uVar1 = XGetOverlappedResult(iVar3 + 0x30,auStack_30,0);
+  uVar2 = XGetOverlappedExtendedError(iVar3 + 0x30);
+  _Com_PrintError__YAXHPBDZZ(10,0xffffffff82091610,*(undefined4 *)(iVar3 + 0xc),uVar1,uVar2);
+  iVar4 = *(int *)(iVar3 + 0xc) * 0x1024;
+  if ((uVar1 & 0xffffffff) < 0x7b) {
+    if ((uVar1 & 0xffffffff) == 0x7a) {
+      _Com_Printf__YAXHPBDZZ(10,0xffffffff82091488,*(undefined4 *)(&DAT_83bbd3d8 + iVar4));
+      wprintf((wchar_t *)(&DAT_83bbcbd8 + iVar4));
+      goto LAB_82597c38;
+    }
+    if ((uVar1 & 0xffffffff) == 5) {
+      uVar2 = 0xffffffff820914d0;
+    }
+    else if ((uVar1 & 0xffffffff) == 0x3a) {
+      uVar2 = 0xffffffff82091538;
+    }
+    else {
+      if ((uVar1 & 0xffffffff) != 0x57) goto LAB_82597c10;
+      uVar2 = 0xffffffff82091588;
+    }
+  }
+  else if ((uVar1 & 0xffffffff) == 0x4c7) {
+    uVar2 = 0xffffffff820913d8;
+  }
+  else if ((uVar1 & 0xffffffff) == 0x4ca) {
+    uVar2 = 0xffffffff82091420;
+  }
+  else {
+LAB_82597c10:
+    uVar2 = 0xffffffff82091464;
+  }
+  _Com_Printf__YAXHPBDZZ(10,uVar2);
+LAB_82597c38:
+  if (*(code **)(&DAT_83bbd3e0 + iVar4) != (code *)0x0) {
+    (**(code **)(&DAT_83bbd3e0 + iVar4))(*(undefined4 *)(iVar3 + 0xc));
+  }
+  __restgprlr_29(1);
+  return;
 }
 
 
 // 82597C60  ?LiveFacebook_Platform_GetNewAuthToken@@YA_NW4ControllerIndex_t@@P6AX0PBDH@ZP6AX0@Z@Z  (line unknown)
 
-void _LiveFacebook_Platform_GetNewAuthToken__YA_NW4ControllerIndex_t__P6AX0PBDH_ZP6AX0_Z_Z(void)
+void _LiveFacebook_Platform_GetNewAuthToken__YA_NW4ControllerIndex_t__P6AX0PBDH_ZP6AX0_Z_Z
+               (undefined8 param_1,undefined4 param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_26();
+  int iVar2;
+  int iVar3;
+  longlong lVar1;
+  int iVar4;
+  
+  iVar2 = __savegprlr_26();
+  iVar4 = iVar2 * 0x1024;
+  *(undefined4 *)(&DAT_83bbd3d8 + iVar4) = 0x800;
+  iVar3 = _TaskManager2_TaskGetInProgressForController__YAPAUTaskRecord__PBUTaskDefinition__W4ControllerIndex_t___Z
+                    (0xffffffff82091230,iVar2);
+  if (iVar3 == 0) {
+    lVar1 = _TaskManager2_CreateTask__YAPAUTaskRecord__PBUTaskDefinition__W4ControllerIndex_t__PAU1_H_Z
+                      (0xffffffff82091230,iVar2,0,0);
+    iVar3 = XShowSocialGetUserToken
+                      (iVar2,2,0xffffffff820915f0,&DAT_83bbcbd8 + iVar4,&DAT_83bbd3d8 + iVar4,
+                       lVar1 + 0x30);
+    if ((iVar3 == 0) || (iVar3 == 0x3e5)) {
+      *(undefined4 *)(&DAT_83bbd3dc + iVar4) = param_2;
+      *(code **)(&DAT_83bbd3e0 + iVar4) = (code *)param_3;
+      _TaskManager2_StartTask__YAXPAUTaskRecord___Z(lVar1);
+      __restgprlr_26(1);
+      return;
+    }
+    _Com_PrintError__YAXHPBDZZ(10,0xffffffff820915c4);
+    _TaskManager2_RevertTask__YAXPAUTaskRecord___Z(lVar1);
+    if ((param_3 & 0xffffffff) != 0) {
+      (*(code *)param_3)(iVar2);
+    }
+  }
+  __restgprlr_26(0);
+  return;
 }
 
 
-// 82597D50  LiveFacebook_Platform_Init  (line unknown)
+// 82597D50  ?LiveFacebook_Platform_Init@@YAXXZ  (line unknown)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* void __cdecl LiveFacebook_Platform_Init(void) */
-
-void LiveFacebook_Platform_Init(void)
+void _LiveFacebook_Platform_Init__YAXXZ(void)
 
 {
   return;

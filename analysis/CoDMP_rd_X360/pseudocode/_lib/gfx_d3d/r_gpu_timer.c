@@ -212,7 +212,7 @@ void _R_GPU_BeginFrame__YAXXZ(void)
   }
   else {
     iVar1 = DAT_834f258c * 0x530;
-    *(int *)(iVar1 + -0x7a557050) = DAT_85ac46a8;
+    *(int *)(&DAT_85aa8fb0 + iVar1) = DAT_85ac46a8;
     if ((*(char *)(iVar1 + -0x7a557044) != '\0') &&
        (cVar2 = Assert_MyHandler(0xffffffff822c8774,0x29e,0,0xffffffff822c879c,0xffffffff8200143a),
        cVar2 == '\0')) {
@@ -435,6 +435,16 @@ void _R_GPU_AddPaddingCount__YAXI_Z(int param_1)
 
 
 // 8332DBA8  ?R_GPU_DrawTimers@@YAXXZ  (line unknown)
+// global DAT_85ac46b0 85ac46b0 HighGlobal int (4)
+// global DAT_85ac46ac 85ac46ac HighGlobal int (4)
+// global DAT_85abdbf8 85abdbf8 HighGlobal int (4)
+// global DAT_85abdbbc unique:0005c200 HighGlobal PerfTimerDisplayMode * (4)
+// global DAT_85abdbf0 85abdbf0 HighGlobal int (4)
+// global DAT_85abdbc0 unique:0005c200 HighGlobal PerfTimerDisplayType * (4)
+// global DAT_85aa8fa8 85aa8fa8 HighGlobal undefined4 (4)
+// global DAT_85aa8fac 85aa8fac HighGlobal undefined4 (4)
+// global DAT_85abdbcc 85abdbcc HighGlobal undefined4 (4)
+// global DAT_85abdbd0 85abdbd0 HighGlobal undefined * * (4)
 
 /* WARNING: Removing unreachable block (ram,0x8332dbd0) */
 
@@ -442,24 +452,55 @@ void _R_GPU_DrawTimers__YAXXZ(void)
 
 {
   int iVar1;
+  int iVar2;
+  undefined4 local_10;
+  undefined **local_c;
   
   iVar1 = _R_GPU_IsProfileEnabled__YAHXZ();
-  if (iVar1 == 0) {
-    return;
+  if (iVar1 != 0) {
+    PIXBeginNamedEvent_Copy_NoVarArgs(0xffffffffffffffff,0xffffffff822c88bc);
+    _PROFC_BeginEntry__YAXXZ();
+    iVar1 = DAT_85ac46b0;
+    _R_GPU_FreeInterveningTimeStamps__YAXHH_Z(DAT_85ac46ac,DAT_85ac46b0);
+    DAT_85ac46ac = iVar1;
+    iVar2 = iVar1 * 0x530;
+    _R_GPU_CalcTimers__YAXPAUGPUTimerFrame___Z(&DAT_85aa8fb0 + iVar2);
+    _R_GPU_CalcDerivedTimers__YAXPAUGPUTimerFrame___Z(&DAT_85aa8fb0 + iVar2);
+    DAT_85abdbf8 = iVar1;
+    *(undefined4 *)(&DAT_85abdc00 + iVar1 * 0x148) = *(undefined4 *)(iVar2 + -0x7a55704c);
+    *(undefined4 *)(&DAT_85abdc04 + DAT_85abdbf8 * 0x148) = *(undefined4 *)(iVar2 + -0x7a557048);
+    DAT_85abdbbc = (&s_gpuPerfMode)[DAT_85abdbf0];
+    DAT_85abdbc0 = (&s_gpuPerfType)[DAT_85abdbf0];
+    if (DAT_85abdbf0 != 0xd) {
+      if (DAT_85abdbf0 == 1) {
+        local_10 = DAT_85aa8fa8;
+      }
+      else {
+        local_10 = DAT_85aa8fac;
+      }
+      DAT_85abdbcc = local_10;
+      if (DAT_85abdbf0 == 1) {
+        local_c = &g_gpuTimerSimpleNames;
+      }
+      else {
+        local_c = &g_gpuTimerNames;
+      }
+      DAT_85abdbd0 = local_c;
+      _R_Perf_DrawTimers__YAXPAUPerfTimerFrameHistory__PAUPerfTimerStyle___Z
+                (0xffffffff85abdbf8,0xffffffff85abdbb0);
+    }
+    _PROFC_EndEntry__YAXXZ();
+    PIXEndNamedEvent();
   }
-  PIXBeginNamedEvent_Copy_NoVarArgs(0xffffffffffffffff,0xffffffff822c88bc);
-                    /* WARNING: Subroutine does not return */
-  _PROFC_BeginEntry__YAXXZ();
+  return;
 }
 
 
-// 8332DDB0  R_GPU_CalcDerivedTimers  (line unknown)
+// 8332DDB0  ?R_GPU_CalcDerivedTimers@@YAXPAUGPUTimerFrame@@@Z  (line unknown)
 // global DAT_85ac2ea4 unique:0005b800 HighGlobal undefined4 (4)
 // global DAT_85abdbf0 85abdbf0 HighGlobal int (4)
 
-/* void __cdecl R_GPU_CalcDerivedTimers(struct GPUTimerFrame *) */
-
-void R_GPU_CalcDerivedTimers(GPUTimerFrame *param_1)
+void _R_GPU_CalcDerivedTimers__YAXPAUGPUTimerFrame___Z(int param_1)
 
 {
   uint local_20;
@@ -471,13 +512,13 @@ void R_GPU_CalcDerivedTimers(GPUTimerFrame *param_1)
   local_20 = 0xffffffff;
   local_1c = 0;
   for (local_18 = 0; local_18 < 0x29; local_18 = local_18 + 1) {
-    if (param_1[local_18 * 0x20 + 0x21] != (GPUTimerFrame)0x0) {
-      local_c = *(uint *)(param_1 + local_18 * 0x20 + 0x10);
+    if (*(char *)(param_1 + local_18 * 0x20 + 0x21) != '\0') {
+      local_c = *(uint *)(param_1 + 0x10 + local_18 * 0x20);
       if (local_20 <= local_c) {
         local_c = local_20;
       }
       local_20 = local_c;
-      local_8 = *(int *)(param_1 + local_18 * 0x20 + 0x10) +
+      local_8 = *(int *)(param_1 + 0x10 + local_18 * 0x20) +
                 *(int *)(param_1 + local_18 * 0x20 + 0x14);
       if (local_8 <= local_1c) {
         local_8 = local_1c;
@@ -508,10 +549,10 @@ void R_GPU_CalcDerivedTimers(GPUTimerFrame *param_1)
     *(undefined4 *)(param_1 + 0x510) = *(undefined4 *)(param_1 + 0x470);
     *(int *)(param_1 + 0x514) = *(int *)(param_1 + 0x474) + *(int *)(param_1 + 0x4d4);
     *(int *)(param_1 + 0x514) = *(int *)(param_1 + 0x514) + *(int *)(param_1 + 0x4f4);
-    param_1[0x501] = (GPUTimerFrame)0x0;
-    param_1[0x481] = (GPUTimerFrame)0x0;
-    param_1[0x4e1] = (GPUTimerFrame)0x0;
-    param_1[0x521] = (GPUTimerFrame)0x1;
+    *(undefined1 *)(param_1 + 0x501) = 0;
+    *(undefined1 *)(param_1 + 0x481) = 0;
+    *(undefined1 *)(param_1 + 0x4e1) = 0;
+    *(undefined1 *)(param_1 + 0x521) = 1;
   }
   return;
 }
@@ -613,11 +654,9 @@ void _R_GPU_FreeTimeStamp__YAXPAUGPUTimeStamp___Z(int param_1)
 }
 
 
-// 8332E438  R_GPU_FreeInterveningTimeStamps  (line unknown)
+// 8332E438  ?R_GPU_FreeInterveningTimeStamps@@YAXHH@Z  (line unknown)
 
-/* void __cdecl R_GPU_FreeInterveningTimeStamps(int,int) */
-
-void R_GPU_FreeInterveningTimeStamps(int param_1,int param_2)
+void _R_GPU_FreeInterveningTimeStamps__YAXHH_Z(int param_1,int param_2)
 
 {
   int iVar1;

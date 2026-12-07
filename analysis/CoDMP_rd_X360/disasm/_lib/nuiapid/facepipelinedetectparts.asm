@@ -5,9 +5,35 @@
   82F915DC  91630000             stw r11,0x0(r3)
   82F915E0  4E800020             blr
 
-; 82F915E8  DetectParts  (line unknown)
+; 82F915E8  ?DetectParts@FacePipelineDetectParts@Identity@@QAAJPBEHHPAVFace@2@@Z  (line unknown)
   82F915E8  7D8802A6             mfspr r12,LR
   82F915EC  481903E9             bl 0x831219d4
+  82F915F0  9421FF80             stwu r1,-0x80(r1)
+  82F915F4  3D60821E             lis r11,-0x7de2
+  82F915F8  7C7F1B78             or r31,r3,r3
+  82F915FC  7C9E2378             or r30,r4,r4
+  82F91600  38600000             li r3,0x0
+  82F91604  388B4B70             addi r4,r11,0x4b70
+  82F91608  7CBD2B78             or r29,r5,r5
+  82F9160C  7CDC3378             or r28,r6,r6
+  82F91610  7CFB3B78             or r27,r7,r7
+  82F91614  480BC7A5             bl 0x8304ddb8
+  82F91618  807F0000             lwz r3,0x0(r31)
+  82F9161C  7F67DB78             or r7,r27,r27
+  82F91620  7F86E378             or r6,r28,r28
+  82F91624  7FA5EB78             or r5,r29,r29
+  82F91628  7FC4F378             or r4,r30,r30
+  82F9162C  81630000             lwz r11,0x0(r3)
+  82F91630  816B0004             lwz r11,0x4(r11)
+  82F91634  7D6903A6             mtspr CTR,r11
+  82F91638  4E800421             bctrl
+  82F9163C  2C030000             cmpwi r3,0x0
+  82F91640  4082000C             bne 0x82f9164c
+  82F91644  480BC90D             bl 0x8304df50
+  82F91648  38600000             li r3,0x0
+LAB_82f9164c:
+  82F9164C  38210080             addi r1,r1,0x80
+  82F91650  481903D4             b 0x83121a24
 
 ; 82F91658  ??$SafeDelete@VFacePartsDetectionBase@Identity@@@Identity@@YAXAAPAVFacePartsDetectionBase@0@@Z  (line unknown)
   82F91658  7D8802A6             mfspr r12,LR

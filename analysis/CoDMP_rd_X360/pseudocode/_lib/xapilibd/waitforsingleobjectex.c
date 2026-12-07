@@ -5,7 +5,25 @@
 DWORD WaitForSingleObjectEx(HANDLE hHandle,DWORD dwMilliseconds,BOOL bAlertable)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28(hHandle,dwMilliseconds,bAlertable);
+  undefined8 uVar1;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  DWORD DVar4;
+  ulonglong uVar5;
+  undefined1 auStack_30 [48];
+  
+  uVar5 = (ulonglong)bAlertable;
+  uVar1 = __savegprlr_28(hHandle,dwMilliseconds);
+  uVar2 = XapiFormatTimeOut(auStack_30);
+  while( true ) {
+    uVar3 = NtWaitForSingleObjectEx(uVar1,1,uVar5 & 0xff,uVar2);
+    if ((int)uVar3 < 0) break;
+    if (((int)uVar5 == 0) || ((int)uVar3 != 0x101)) goto LAB_8305c2cc;
+  }
+  RtlSetLastNTError();
+  uVar3 = 0xffffffffffffffff;
+LAB_8305c2cc:
+  DVar4 = __restgprlr_28(uVar3);
+  return DVar4;
 }
 

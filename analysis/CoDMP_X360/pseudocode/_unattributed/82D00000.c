@@ -23,6 +23,18 @@ void FUN_82d02d8c(void)
 }
 
 
+// 82D03824  FUN_82d03824  (line unknown)
+
+void FUN_82d03824(void)
+
+{
+  int in_r12;
+  
+  _unlock_file(*(FILE **)(in_r12 + -0x4c));
+  return;
+}
+
+
 // 82D043C4  FUN_82d043c4  (line unknown)
 
 void FUN_82d043c4(void)
@@ -36,12 +48,61 @@ void FUN_82d043c4(void)
 }
 
 
+// 82D04BF0  FUN_82d04bf0  (line unknown)
+
+void FUN_82d04bf0(void)
+
+{
+  int in_r12;
+  
+  _unlock_file(*(FILE **)(in_r12 + -0x28));
+  return;
+}
+
+
+// 82D053D4  FUN_82d053d4  (line unknown)
+
+void FUN_82d053d4(void)
+
+{
+  FILE *unaff_r30;
+  
+  _unlock_file(unaff_r30);
+  return;
+}
+
+
+// 82D0574C  FUN_82d0574c  (line unknown)
+
+void FUN_82d0574c(void)
+
+{
+  FILE *unaff_r30;
+  
+  _unlock_file(unaff_r30);
+  return;
+}
+
+
 // 82D059C4  FUN_82d059c4  (line unknown)
 
 void FUN_82d059c4(void)
 
 {
   _unlock(1);
+  return;
+}
+
+
+// 82D05A14  FUN_82d05a14  (line unknown)
+
+void FUN_82d05a14(void)
+
+{
+  int unaff_r28;
+  int *unaff_r29;
+  
+  _unlock_file2(unaff_r28,*(void **)(unaff_r28 * 4 + *unaff_r29));
   return;
 }
 
@@ -61,6 +122,68 @@ void FUN_82d05b3c(void)
 // 82D05FC4  FUN_82d05fc4  (line unknown)
 
 void FUN_82d05fc4(void)
+
+{
+  FILE *unaff_r30;
+  
+  _unlock_file(unaff_r30);
+  return;
+}
+
+
+// 82D06204  FUN_82d06204  (line unknown)
+
+void FUN_82d06204(void)
+
+{
+  FILE *unaff_r30;
+  
+  _unlock_file(unaff_r30);
+  return;
+}
+
+
+// 82D0636C  FUN_82d0636c  (line unknown)
+
+void FUN_82d0636c(void)
+
+{
+  FILE *unaff_r28;
+  
+  _unlock_file(unaff_r28);
+  return;
+}
+
+
+// 82D0743C  FUN_82d0743c  (line unknown)
+
+void FUN_82d0743c(void)
+
+{
+  int unaff_r24;
+  
+  if (unaff_r24 != 0) {
+    _unlock(8);
+  }
+  return;
+}
+
+
+// 82D0788C  FUN_82d0788c  (line unknown)
+
+void FUN_82d0788c(void)
+
+{
+  FILE *unaff_r30;
+  
+  _unlock_file(unaff_r30);
+  return;
+}
+
+
+// 82D07A4C  FUN_82d07a4c  (line unknown)
+
+void FUN_82d07a4c(void)
 
 {
   FILE *unaff_r30;
@@ -94,6 +217,18 @@ int FUN_82d07f68(_EXCEPTION_POINTERS *param_1)
 }
 
 
+// 82D08DE8  FUN_82d08de8  (line unknown)
+
+void FUN_82d08de8(void)
+
+{
+  FILE *unaff_r30;
+  
+  _unlock_file(unaff_r30);
+  return;
+}
+
+
 // 82D0906C  FUN_82d0906c  (line unknown)
 
 void FUN_82d0906c(void)
@@ -118,12 +253,69 @@ void FUN_82d09234(void)
 }
 
 
+// 82D09418  FUN_82d09418  (line unknown)
+
+void FUN_82d09418(void)
+
+{
+  int in_r12;
+  
+  _unlock_file(*(FILE **)(in_r12 + -0x3c));
+  return;
+}
+
+
+// 82D0A228  FUN_82d0a228  (line unknown)
+
+void FUN_82d0a228(void)
+
+{
+  _unlock(2);
+  return;
+}
+
+
 // 82D0ABA4  FUN_82d0aba4  (line unknown)
 
 void FUN_82d0aba4(void)
 
 {
   _unlock(2);
+  return;
+}
+
+
+// 82D0CF0C  FUN_82d0cf0c  (line unknown)
+
+void FUN_82d0cf0c(void)
+
+{
+  int in_r12;
+  undefined8 unaff_r27;
+  undefined8 unaff_r28;
+  undefined8 unaff_r29;
+  undefined8 unaff_r30;
+  
+  if (*(int *)(in_r12 + -0x40) == 0) {
+    ___ArrayUnwind__YAXPAXIHP6AX0_Z_Z(unaff_r29,unaff_r30,unaff_r28,unaff_r27);
+  }
+  return;
+}
+
+
+// 82D0D030  FUN_82d0d030  (line unknown)
+
+void FUN_82d0d030(void)
+
+{
+  int in_r12;
+  undefined8 unaff_r28;
+  undefined8 unaff_r29;
+  undefined8 unaff_r30;
+  
+  if (*(int *)(in_r12 + -0x3c) == 0) {
+    ___ArrayUnwind__YAXPAXIHP6AX0_Z_Z(unaff_r30,unaff_r29,unaff_r28,*(undefined4 *)(in_r12 + 0x34));
+  }
   return;
 }
 

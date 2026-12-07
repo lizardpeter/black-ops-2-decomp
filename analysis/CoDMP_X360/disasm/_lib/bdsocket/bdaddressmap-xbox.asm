@@ -56,9 +56,60 @@ LAB_82c38554:
   82C38568  EBE1FFF0             ld r31,-0x10(r1)
   82C3856C  4E800020             blr
 
-; 82C38578  addrToCommonAddr  (line unknown)
+; 82C38578  ?addrToCommonAddr@bdAddressMap@@QBA_NABV?$bdReference@VbdAddrHandle@@@@AAV?$bdReference@VbdCommonAddr@@@@AAUXNKID@@@Z  (line unknown)
   82C38578  7D8802A6             mfspr r12,LR
   82C3857C  480C84B9             bl 0x82d00a34
+  82C38580  3BE1FF40             subi r31,r1,0xc0
+  82C38584  9421FF40             stwu r1,-0xc0(r1)
+  82C38588  81640000             lwz r11,0x0(r4)
+  82C3858C  7C9D2378             or r29,r4,r4
+  82C38590  7CBB2B78             or r27,r5,r5
+  82C38594  7CC53378             or r5,r6,r6
+  82C38598  389F0060             addi r4,r31,0x60
+  82C3859C  7C7E1B78             or r30,r3,r3
+  82C385A0  806B0014             lwz r3,0x14(r11)
+  82C385A4  4BF44DC5             bl 0x82b7d368
+  82C385A8  7C6B0034             cntlzw r11,r3
+  82C385AC  557CDFFF             rlwinm. r28,r11,0x1b,0x1f,0x1f
+  82C385B0  4182007C             beq 0x82c3862c
+  82C385B4  817E0000             lwz r11,0x0(r30)
+  82C385B8  2B0B0000             cmplwi cr6,r11,0x0
+  82C385BC  419A0070             beq cr6,0x82c3862c
+  82C385C0  3860003C             li r3,0x3c
+  82C385C4  4BFD84DD             bl 0x82c10aa0
+  82C385C8  907F0054             stw r3,0x54(r31)
+  82C385CC  28030000             cmplwi r3,0x0
+  82C385D0  41820050             beq 0x82c38620
+  82C385D4  817E0000             lwz r11,0x0(r30)
+  82C385D8  2B0B0000             cmplwi cr6,r11,0x0
+  82C385DC  917F0050             stw r11,0x50(r31)
+  82C385E0  419A0024             beq cr6,0x82c38604
+  82C385E4  396B0004             addi r11,r11,0x4
+LAB_82c385e8:
+  82C385E8  7D2000A6             mfmsr r9
+  82C385EC  7DA10164             mtmsrd r13,1
+  82C385F0  7D405828             lwarx r10,0,r11
+  82C385F4  394A0001             addi r10,r10,0x1
+  82C385F8  7D40592D             stwcx. r10,0,r11
+  82C385FC  7D210164             mtmsrd r9,1
+  82C38600  4082FFE8             bne 0x82c385e8
+LAB_82c38604:
+  82C38604  817D0000             lwz r11,0x0(r29)
+  82C38608  38BF0060             addi r5,r31,0x60
+  82C3860C  389F0050             addi r4,r31,0x50
+  82C38610  A0CB0018             lhz r6,0x18(r11)
+  82C38614  4BFD8A2D             bl 0x82c11040
+  82C38618  7C641B78             or r4,r3,r3
+  82C3861C  48000008             b 0x82c38624
+LAB_82c38620:
+  82C38620  38800000             li r4,0x0
+LAB_82c38624:
+  82C38624  7F63DB78             or r3,r27,r27
+  82C38628  4BC60DC1             bl 0x828993e8
+LAB_82c3862c:
+  82C3862C  7F83E378             or r3,r28,r28
+  82C38630  383F00C0             addi r1,r31,0xc0
+  82C38634  480C8450             b 0x82d00a84
 
 ; 82C38638  __unwind$72012  (line unknown)
   82C38638  3BECFF40             subi r31,r12,0xc0

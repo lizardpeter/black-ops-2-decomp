@@ -22,9 +22,11 @@ int _input_l(FILE *_File,uchar *param_2,_locale_t _Locale,va_list _ArgList)
   byte *pbStack0000001c;
   _locale_t plStack00000024;
   va_list pcStack0000002c;
+  byte local_24e;
   int local_24c;
   int local_248;
   int local_244;
+  byte local_240;
   char local_23f;
   va_list local_23c;
   char local_238;
@@ -41,7 +43,8 @@ int _input_l(FILE *_File,uchar *param_2,_locale_t _Locale,va_list _ArgList)
   byte local_1f0;
   int local_1ec;
   wchar_t *local_1e8;
-  undefined1 local_1e4;
+  byte local_1e4;
+  byte local_1e3;
   undefined1 *local_1e0 [4];
   undefined1 auStack_1d0 [350];
   char local_72;
@@ -153,6 +156,7 @@ LAB_83140f94:
           local_6c = 0;
           local_70 = 0;
           local_1ec = 0;
+          local_24e = 0;
           bVar1 = false;
           local_23f = '\0';
           local_237 = '\0';
@@ -564,6 +568,54 @@ LAB_8314207c:
             if ('\0' < local_5b) {
               local_230 = local_230 + '\x01';
             }
+            goto LAB_8314189c;
+          case 0x18:
+            if ('\0' < local_5b) {
+              local_230 = local_230 + '\x01';
+            }
+            pbVar10 = pbStack0000001c + 1;
+            local_228 = pbVar10;
+            if (*pbVar10 == 0x5e) {
+              local_228 = pbStack0000001c + 2;
+              local_24e = 0xff;
+            }
+            pbStack0000001c = pbVar10;
+            memset(local_218,0,0x20);
+            if ((local_220 == 0x7b) && (*local_228 == 0x5d)) {
+              local_1e4 = 0x5d;
+              local_218[0xb] = 0x20;
+              local_228 = local_228 + 1;
+            }
+            while (*local_228 != 0x5d) {
+              local_1e3 = *local_228;
+              pbVar10 = local_228 + 1;
+              if (((local_1e3 == 0x2d) && (local_1e4 != 0)) && (*pbVar10 != 0x5d)) {
+                bVar3 = *pbVar10;
+                local_228 = local_228 + 2;
+                local_240 = bVar3;
+                if (bVar3 <= local_1e4) {
+                  local_240 = local_1e4;
+                  local_1e4 = bVar3;
+                }
+                for (local_1e3 = local_1e4; local_1e3 < local_240; local_1e3 = local_1e3 + 1) {
+                  local_218[(int)(uint)local_1e3 >> 3] =
+                       local_218[(int)(uint)local_1e3 >> 3] | (byte)(1 << (local_1e3 & 7));
+                }
+                local_218[(int)(uint)local_240 >> 3] =
+                     local_218[(int)(uint)local_240 >> 3] | (byte)(1 << (local_240 & 7));
+                local_1e4 = 0;
+              }
+              else {
+                local_218[(int)(uint)local_1e3 >> 3] =
+                     local_218[(int)(uint)local_1e3 >> 3] | (byte)(1 << (local_1e3 & 7));
+                local_228 = pbVar10;
+                local_1e4 = local_1e3;
+              }
+            }
+            if (*local_228 == 0) goto LAB_831427b4;
+            if (local_220 == 0x7b) {
+              pbStack0000001c = local_228;
+            }
 LAB_8314189c:
             local_21c = local_1e8;
             local_248 = local_248 + -1;
@@ -578,8 +630,8 @@ LAB_8314189c:
                   (((local_220 != 0x73 ||
                     (((8 < (int)local_58 && ((int)local_58 < 0xe)) || (local_58 == 0x20)))) &&
                    ((local_220 != 0x7b ||
-                    (((int)(char)local_218[(int)local_58 >> 3] & 1 << (local_58 & 7)) == 0))))))))
-              break;
+                    (((int)(char)(local_218[(int)local_58 >> 3] ^ local_24e) & 1 << (local_58 & 7))
+                     == 0)))))))) break;
               if (local_23f == '\0') {
                 if (local_230 == '\0') {
                   *(char *)local_1e8 = (char)local_58;
@@ -618,19 +670,6 @@ LAB_83141a80:
                 *local_1e8 = L'\0';
               }
             }
-            break;
-          case 0x18:
-            if ('\0' < local_5b) {
-              local_230 = local_230 + '\x01';
-            }
-            pbVar10 = pbStack0000001c + 1;
-            local_228 = pbVar10;
-            if (*pbVar10 == 0x5e) {
-              local_228 = pbStack0000001c + 2;
-            }
-            pbStack0000001c = pbVar10;
-                    /* WARNING: Subroutine does not return */
-            memset(local_218,0,0x20);
           }
           local_72 = local_72 + '\x01';
           pbStack0000001c = pbStack0000001c + 1;

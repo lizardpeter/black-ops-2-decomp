@@ -2,7 +2,7 @@
 
 // 825D94A8  ??0LeaderboardFileShareRow@@QAA@XZ  (line unknown)
 
-void __0LeaderboardFileShareRow__QAA_XZ(undefined4 *param_1)
+undefined4 * __0LeaderboardFileShareRow__QAA_XZ(undefined4 *param_1)
 
 {
   undefined4 *puStack00000014;
@@ -10,8 +10,8 @@ void __0LeaderboardFileShareRow__QAA_XZ(undefined4 *param_1)
   puStack00000014 = param_1;
   __0bdStatsInfo__QAA_XZ(param_1);
   *puStack00000014 = &LeaderboardFileShareRow::_vftable_;
-                    /* WARNING: Subroutine does not return */
   memset(puStack00000014 + 0x1c,0,0x10);
+  return puStack00000014;
 }
 
 

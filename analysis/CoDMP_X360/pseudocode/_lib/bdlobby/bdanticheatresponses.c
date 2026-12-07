@@ -7,76 +7,152 @@ void * _setLogMessage_bdAntiCheatResponses__QAAXQBEI_Z(int param_1,void *param_2
 {
   void *pvVar1;
   
-  if ((param_2 != (void *)0x0) && (param_3 != 0)) {
+  if ((param_2 == (void *)0x0) || (param_3 == 0)) {
+    *(undefined4 *)(param_1 + 0x60) = 0;
+    pvVar1 = memset((void *)(param_1 + 0x1e),0,0x40);
+  }
+  else {
     if (0x40 < param_3) {
       param_3 = 0x40;
     }
     pvVar1 = memcpy((void *)(param_1 + 0x1e),param_2,param_3);
     *(uint *)(param_1 + 0x60) = param_3;
-    return pvVar1;
   }
+  return pvVar1;
+}
+
+
+// 82C2D8A0  ?increaseCapacity@?$bdFastArray@_K@@QAAXI@Z  (line unknown)
+
+void _increaseCapacity___bdFastArray__K__QAAXI_Z(undefined8 param_1,ulonglong param_2)
+
+{
+  undefined4 *puVar1;
+  void *_Dst;
+  ulonglong uVar2;
+  
+  puVar1 = (undefined4 *)__savegprlr_29();
+  uVar2 = (ulonglong)(uint)puVar1[1];
+  if ((param_2 & 0xffffffff) <= uVar2) {
+    param_2 = uVar2;
+  }
+  uVar2 = uVar2 + param_2;
+  _Dst = (void *)0x0;
+  if (uVar2 != 0) {
+    _Dst = (void *)_allocate_bdMemory__SAPAXI_Z((uVar2 & 0x1fffffff) << 3);
+    if (puVar1[2] != 0) {
+      memcpy(_Dst,(void *)*puVar1,puVar1[2] << 3);
+    }
+  }
+  _deallocate_bdMemory__SAXPAX_Z(*puVar1);
+  *puVar1 = _Dst;
+  puVar1[1] = (int)uVar2;
+  __restgprlr_29();
+  return;
+}
+
+
+// 82C2D910  ?increaseCapacity@?$bdFastArray@_J@@QAAXI@Z  (line unknown)
+
+void _increaseCapacity___bdFastArray__J__QAAXI_Z(undefined8 param_1,ulonglong param_2)
+
+{
+  undefined4 *puVar1;
+  void *_Dst;
+  ulonglong uVar2;
+  
+  puVar1 = (undefined4 *)__savegprlr_29();
+  uVar2 = (ulonglong)(uint)puVar1[1];
+  if ((param_2 & 0xffffffff) <= uVar2) {
+    param_2 = uVar2;
+  }
+  uVar2 = uVar2 + param_2;
+  _Dst = (void *)0x0;
+  if (uVar2 != 0) {
+    _Dst = (void *)_allocate_bdMemory__SAPAXI_Z((uVar2 & 0x1fffffff) << 3);
+    if (puVar1[2] != 0) {
+      memcpy(_Dst,(void *)*puVar1,puVar1[2] << 3);
+    }
+  }
+  _deallocate_bdMemory__SAXPAX_Z(*puVar1);
+  *puVar1 = _Dst;
+  puVar1[1] = (int)uVar2;
+  __restgprlr_29();
+  return;
+}
+
+
+// 82C2D980  ?clear@bdAntiCheatResponses@@QAAXXZ  (line unknown)
+
+void * _clear_bdAntiCheatResponses__QAAXXZ(int param_1)
+
+{
+  void *pvVar1;
+  
+  *(undefined2 *)(param_1 + 0x1c) = 0;
+  _deallocate_bdMemory__SAXPAX_Z(*(undefined4 *)(param_1 + 0x10));
+  *(undefined4 *)(param_1 + 0x10) = 0;
+  *(undefined4 *)(param_1 + 0x18) = 0;
+  *(undefined4 *)(param_1 + 0x14) = 0;
+  _deallocate_bdMemory__SAXPAX_Z(*(undefined4 *)(param_1 + 4));
+  *(undefined4 *)(param_1 + 4) = 0;
+  *(undefined4 *)(param_1 + 0xc) = 0;
+  *(undefined4 *)(param_1 + 8) = 0;
   *(undefined4 *)(param_1 + 0x60) = 0;
-                    /* WARNING: Subroutine does not return */
-  memset((void *)(param_1 + 0x1e),0,0x40);
+  pvVar1 = memset((void *)(param_1 + 0x1e),0,0x40);
+  return pvVar1;
 }
 
 
-// 82C2D8A0  increaseCapacity  (line unknown)
+// 82C2D9F8  ?serialize@bdAntiCheatResponses@@QBA_NAAVbdByteBuffer@@@Z  (line unknown)
 
-/* public: void __cdecl bdFastArray<unsigned __int64>::increaseCapacity(unsigned int) */
-
-void __thiscall
-bdFastArray<unsigned___int64>::increaseCapacity(bdFastArray<unsigned___int64> *this,uint param_1)
+void _serialize_bdAntiCheatResponses__QBA_NAAVbdByteBuffer___Z
+               (undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29(this,param_1);
-}
-
-
-// 82C2D910  increaseCapacity  (line unknown)
-
-/* public: void __cdecl bdFastArray<__int64>::increaseCapacity(unsigned int) */
-
-void __thiscall bdFastArray<__int64>::increaseCapacity(bdFastArray<__int64> *this,uint param_1)
-
-{
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29(this,param_1);
-}
-
-
-// 82C2D980  clear  (line unknown)
-
-/* public: void __cdecl bdAntiCheatResponses::clear(void) */
-
-void __thiscall bdAntiCheatResponses::clear(bdAntiCheatResponses *this)
-
-{
-  *(undefined2 *)(this + 0x1c) = 0;
-  _deallocate_bdMemory__SAXPAX_Z(*(undefined4 *)(this + 0x10));
-  *(undefined4 *)(this + 0x10) = 0;
-  *(undefined4 *)(this + 0x18) = 0;
-  *(undefined4 *)(this + 0x14) = 0;
-  _deallocate_bdMemory__SAXPAX_Z(*(undefined4 *)(this + 4));
-  *(undefined4 *)(this + 4) = 0;
-  *(undefined4 *)(this + 0xc) = 0;
-  *(undefined4 *)(this + 8) = 0;
-  *(undefined4 *)(this + 0x60) = 0;
-                    /* WARNING: Subroutine does not return */
-  memset(this + 0x1e,0,0x40);
-}
-
-
-// 82C2D9F8  serialize  (line unknown)
-
-/* public: bool __cdecl bdAntiCheatResponses::serialize(class bdByteBuffer &)const  */
-
-bool __thiscall bdAntiCheatResponses::serialize(bdAntiCheatResponses *this,bdByteBuffer *param_1)
-
-{
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28(this,param_1);
+  bool bVar1;
+  int iVar2;
+  char cVar3;
+  char cVar4;
+  undefined8 uVar5;
+  uint uVar6;
+  int iVar7;
+  
+  iVar2 = __savegprlr_28();
+  cVar3 = _writeUInt16_bdByteBuffer__QAA_NG_Z(param_2,*(undefined2 *)(iVar2 + 0x1c));
+  uVar6 = 0;
+  if (*(short *)(iVar2 + 0x1c) != 0) {
+    iVar7 = 0;
+    do {
+      bVar1 = cVar3 == '\0';
+      cVar3 = '\0';
+      if (bVar1) break;
+      cVar3 = _writeUInt64_bdByteBuffer__QAA_N_K_Z
+                        (param_2,*(undefined8 *)(*(int *)(iVar2 + 4) + iVar7));
+      if (cVar3 == '\0') {
+LAB_82c2da74:
+        cVar3 = '\0';
+      }
+      else {
+        cVar4 = _writeInt64_bdByteBuffer__QAA_N_J_Z
+                          (param_2,*(undefined8 *)(*(int *)(iVar2 + 0x10) + iVar7));
+        cVar3 = '\x01';
+        if (cVar4 == '\0') goto LAB_82c2da74;
+      }
+      uVar6 = uVar6 + 1;
+      iVar7 = iVar7 + 8;
+    } while (uVar6 < *(ushort *)(iVar2 + 0x1c));
+  }
+  if (cVar3 != '\0') {
+    cVar3 = _writeBlob_bdByteBuffer__QAA_NQBXI_Z(param_2,iVar2 + 0x1e,*(undefined4 *)(iVar2 + 0x60))
+    ;
+    uVar5 = 1;
+    if (cVar3 != '\0') goto LAB_82c2dab8;
+  }
+  uVar5 = 0;
+LAB_82c2dab8:
+  __restgprlr_28(uVar5);
+  return;
 }
 
 
@@ -108,7 +184,7 @@ void __1__bdFastArray__J__QAA_XZ(undefined4 *param_1)
 
 // 82C2DB50  ??0bdAntiCheatResponses@@QAA@XZ  (line unknown)
 
-void __0bdAntiCheatResponses__QAA_XZ(undefined4 *param_1)
+undefined4 * __0bdAntiCheatResponses__QAA_XZ(undefined4 *param_1)
 
 {
   *param_1 = &bdAntiCheatResponses::_vftable_;
@@ -120,8 +196,8 @@ void __0bdAntiCheatResponses__QAA_XZ(undefined4 *param_1)
   param_1[6] = 0;
   *(undefined2 *)(param_1 + 7) = 0;
   param_1[0x18] = 0;
-                    /* WARNING: Subroutine does not return */
   memset((void *)((int)param_1 + 0x1e),0,0x40);
+  return param_1;
 }
 
 
@@ -142,8 +218,21 @@ void __unwind_71958(void)
 void __1bdAntiCheatResponses__UAA_XZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined4 *puVar1;
+  
+  puVar1 = (undefined4 *)__savegprlr_29();
+  *puVar1 = &bdAntiCheatResponses::_vftable_;
+  _clear_bdAntiCheatResponses__QAAXXZ();
+  _deallocate_bdMemory__SAXPAX_Z(puVar1[4]);
+  puVar1[4] = 0;
+  puVar1[6] = 0;
+  puVar1[5] = 0;
+  _deallocate_bdMemory__SAXPAX_Z(puVar1[1]);
+  puVar1[1] = 0;
+  puVar1[3] = 0;
+  puVar1[2] = 0;
+  __restgprlr_29();
+  return;
 }
 
 
@@ -173,21 +262,47 @@ void __unwind_72004(void)
 
 // 82C2DCD8  ?setGrow@?$bdFastArray@_K@@QAAXIAB_K@Z  (line unknown)
 
-void _setGrow___bdFastArray__K__QAAXIAB_K_Z(void)
+void _setGrow___bdFastArray__K__QAAXIAB_K_Z
+               (undefined8 param_1,ulonglong param_2,undefined8 *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  int *piVar1;
+  ulonglong uVar2;
+  
+  piVar1 = (int *)__savegprlr_28();
+  if ((ulonglong)(uint)piVar1[2] <= (param_2 & 0xffffffff)) {
+    uVar2 = param_2 + 1;
+    if ((ulonglong)(uint)piVar1[1] < (uVar2 & 0xffffffff)) {
+      _increaseCapacity___bdFastArray__K__QAAXI_Z(piVar1,uVar2 - (uint)piVar1[1]);
+    }
+    piVar1[2] = (int)uVar2;
+  }
+  *(undefined8 *)((int)((param_2 & 0xffffffff) << 3) + *piVar1) = *param_3;
+  __restgprlr_28();
+  return;
 }
 
 
 // 82C2DD30  ?setGrow@?$bdFastArray@_J@@QAAXIAB_J@Z  (line unknown)
 
-void _setGrow___bdFastArray__J__QAAXIAB_J_Z(void)
+void _setGrow___bdFastArray__J__QAAXIAB_J_Z
+               (undefined8 param_1,ulonglong param_2,undefined8 *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  int *piVar1;
+  ulonglong uVar2;
+  
+  piVar1 = (int *)__savegprlr_28();
+  if ((ulonglong)(uint)piVar1[2] <= (param_2 & 0xffffffff)) {
+    uVar2 = param_2 + 1;
+    if ((ulonglong)(uint)piVar1[1] < (uVar2 & 0xffffffff)) {
+      _increaseCapacity___bdFastArray__J__QAAXI_Z(piVar1,uVar2 - (uint)piVar1[1]);
+    }
+    piVar1[2] = (int)uVar2;
+  }
+  *(undefined8 *)((int)((param_2 & 0xffffffff) << 3) + *piVar1) = *param_3;
+  __restgprlr_28();
+  return;
 }
 
 
@@ -208,17 +323,46 @@ bdAntiCheatResponses::_scalar_deleting_destructor_(bdAntiCheatResponses *this,ui
 }
 
 
-// 82C2DDD8  addResponse  (line unknown)
+// 82C2DDD8  ?addResponse@bdAntiCheatResponses@@QAAXABVbdAntiCheatChallenge@@_J@Z  (line unknown)
 
-/* public: void __cdecl bdAntiCheatResponses::addResponse(class bdAntiCheatChallenge const
-   &,__int64) */
-
-void __thiscall
-bdAntiCheatResponses::addResponse
-          (bdAntiCheatResponses *this,bdAntiCheatChallenge *param_1,__int64 param_2)
+void _addResponse_bdAntiCheatResponses__QAAXABVbdAntiCheatChallenge___J_Z
+               (undefined8 param_1,longlong param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29(this,param_1);
+  bool bVar1;
+  int iVar2;
+  uint uVar3;
+  int iVar4;
+  undefined8 in_stack_00000020;
+  
+  iVar2 = __savegprlr_29();
+  uVar3 = 0;
+  if (*(uint *)(iVar2 + 0xc) != 0) {
+    iVar4 = 0;
+    do {
+      if (*(longlong *)((int)param_2 + 0x10) == *(longlong *)(iVar4 + *(int *)(iVar2 + 4))) {
+        bVar1 = true;
+        goto LAB_82c2de34;
+      }
+      uVar3 = uVar3 + 1;
+      iVar4 = iVar4 + 8;
+    } while (uVar3 < *(uint *)(iVar2 + 0xc));
+  }
+  bVar1 = false;
+  uVar3 = 0;
+LAB_82c2de34:
+  in_stack_00000020 = param_3;
+  if (bVar1) {
+    *(undefined8 *)(uVar3 * 8 + *(int *)(iVar2 + 0x10)) = param_3;
+  }
+  else {
+    _setGrow___bdFastArray__J__QAAXIAB_J_Z
+              (iVar2 + 0x10,*(undefined2 *)(iVar2 + 0x1c),&stack0x00000020);
+    _setGrow___bdFastArray__K__QAAXIAB_K_Z
+              ((int *)(iVar2 + 4),*(undefined2 *)(iVar2 + 0x1c),param_2 + 0x10);
+    *(short *)(iVar2 + 0x1c) = *(short *)(iVar2 + 0x1c) + 1;
+  }
+  __restgprlr_29();
+  return;
 }
 

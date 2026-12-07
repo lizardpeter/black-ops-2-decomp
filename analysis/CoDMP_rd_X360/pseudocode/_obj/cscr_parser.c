@@ -158,34 +158,32 @@ char * _Scr_ReadFile_FastFile__YAPADW4scriptInstance_t__PBD1PBE_N_Z
 }
 
 
-// 82B31938  Scr_GetSourceBuffer  (line unknown)
+// 82B31938  ?Scr_GetSourceBuffer@@YAIW4scriptInstance_t@@PAE@Z  (line unknown)
 
-/* unsigned int __cdecl Scr_GetSourceBuffer(enum scriptInstance_t,unsigned char *) */
-
-uint Scr_GetSourceBuffer(scriptInstance_t param_1,uchar *param_2)
+int _Scr_GetSourceBuffer__YAIW4scriptInstance_t__PAE_Z(int param_1,uint param_2)
 
 {
   undefined8 in_r0;
   char cVar1;
-  scriptInstance_t sStack00000014;
-  uchar *puStack0000001c;
-  uint local_10;
+  int iStack00000014;
+  uint uStack0000001c;
+  int local_10;
   
-  sStack00000014 = param_1;
-  puStack0000001c = param_2;
+  iStack00000014 = param_1;
+  uStack0000001c = param_2;
   if ((*(int *)(&DAT_84dcf028 + param_1 * 0x10) == 0) &&
      (cVar1 = Assert_MyHandler(0xffffffff821123d0,0x121,0,0xffffffff82112480,0xffffffff82002b2c,
                                0xffffffff821124b0), cVar1 == '\0')) {
     trapWord(0x1f,in_r0,0x16);
   }
-  local_10 = *(uint *)(&DAT_84dcf028 + sStack00000014 * 0x10);
+  local_10 = *(int *)(&DAT_84dcf028 + iStack00000014 * 0x10);
   do {
-    local_10 = local_10 - 1;
+    local_10 = local_10 + -1;
     if (local_10 == 0) {
       return 0;
     }
-  } while ((*(int *)((&gScrParserPub)[sStack00000014 * 4] + local_10 * 0x18) == 0) ||
-          (puStack0000001c < *(uchar **)((&gScrParserPub)[sStack00000014 * 4] + local_10 * 0x18)));
+  } while ((*(int *)((&gScrParserPub)[iStack00000014 * 4] + local_10 * 0x18) == 0) ||
+          (uStack0000001c < *(uint *)((&gScrParserPub)[iStack00000014 * 4] + local_10 * 0x18)));
   return local_10;
 }
 

@@ -2,9 +2,12 @@
 
 // 82AA0CD8  ?NuipUninitStreamObject@@YAXPAUNUIP_STREAM_OBJECT@@@Z  (line unknown)
 
-void _NuipUninitStreamObject__YAXPAUNUIP_STREAM_OBJECT___Z(void *param_1)
+void * _NuipUninitStreamObject__YAXPAUNUIP_STREAM_OBJECT___Z(void *param_1)
 
 {
+  void *pvVar1;
+  
+  pvVar1 = (void *)0x0;
   if (param_1 != (void *)0x0) {
     if (*(int *)((int)param_1 + 0x10) != 0) {
       ObDereferenceObject();
@@ -17,18 +20,16 @@ void _NuipUninitStreamObject__YAXPAUNUIP_STREAM_OBJECT___Z(void *param_1)
       XMemFree(*(int *)((int)param_1 + 0x1c),0x209c0000);
       *(undefined4 *)((int)param_1 + 0x1c) = 0;
     }
-                    /* WARNING: Subroutine does not return */
-    memset(param_1,0,0x7c);
+    pvVar1 = memset(param_1,0,0x7c);
+    sync(0);
   }
-  return;
+  return pvVar1;
 }
 
 
-// 82AA0D68  NuipStreamProcessingFrames  (line unknown)
+// 82AA0D68  ?NuipStreamProcessingFrames@@YAHPAUNUIP_STREAM_OBJECT@@@Z  (line unknown)
 
-/* int __cdecl NuipStreamProcessingFrames(struct NUIP_STREAM_OBJECT *) */
-
-int NuipStreamProcessingFrames(NUIP_STREAM_OBJECT *param_1)
+undefined8 _NuipStreamProcessingFrames__YAHPAUNUIP_STREAM_OBJECT___Z(int param_1)
 
 {
   int iVar1;
@@ -52,16 +53,45 @@ int NuipStreamProcessingFrames(NUIP_STREAM_OBJECT *param_1)
 }
 
 
-// 82AA0DB8  NuipResetImageStreams  (line unknown)
+// 82AA0DB8  ?NuipResetImageStreams@@YAXXZ  (line unknown)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* void __cdecl NuipResetImageStreams(void) */
-
-void NuipResetImageStreams(void)
+void _NuipResetImageStreams__YAXXZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  int iVar1;
+  int iVar2;
+  longlong lVar3;
+  int *piVar4;
+  
   __savegprlr_27();
+  RtlEnterCriticalSection(0xffffffff82eb1508);
+  lVar3 = 6;
+  piVar4 = &DAT_84ee8868;
+  do {
+    iVar1 = *piVar4;
+    if (iVar1 != 0) {
+      iVar2 = *(int *)(iVar1 + 0x20);
+      if (iVar2 != 0) {
+        *(undefined4 *)(iVar2 + 0x6c) = 0;
+        _NuipClearResourceFromCPUCache__YAXPAUD3DTexture___Z(iVar2 + 0x30);
+        iVar2 = *(int *)(iVar1 + 0x24);
+        **(int **)(iVar1 + 0x20) = iVar2;
+        *(int *)(*(int *)(iVar1 + 0x20) + 4) = iVar1 + 0x24;
+        *(undefined4 *)(iVar2 + 4) = *(undefined4 *)(iVar1 + 0x20);
+        *(undefined4 *)(iVar1 + 0x24) = *(undefined4 *)(iVar1 + 0x20);
+        *(undefined4 *)(iVar1 + 0x20) = 0;
+      }
+      KeResetEvent(iVar1);
+      if (*(int *)(iVar1 + 0x10) != 0) {
+        KeResetEvent();
+      }
+    }
+    lVar3 = lVar3 + -1;
+    piVar4 = piVar4 + 1;
+  } while (lVar3 != 0);
+  RtlLeaveCriticalSection(0xffffffff82eb1508);
+  __restgprlr_27();
+  return;
 }
 
 
@@ -70,18 +100,60 @@ void NuipResetImageStreams(void)
 void _NuipGetTitleTargetFrame__YAPAUNUIP_IMAGE_FRAME__W4NuipStreamObjectIndexValues___Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  int *piVar1;
+  int iVar2;
+  int *piVar3;
+  
+  iVar2 = __savegprlr_29();
+  piVar3 = (int *)0x0;
+  RtlEnterCriticalSection(0xffffffff82eb1508);
+  iVar2 = (&DAT_84ee8868)[iVar2];
+  if ((iVar2 != 0) && (*(int *)(iVar2 + 0x38) == 0)) {
+    piVar3 = *(int **)(iVar2 + 0x24);
+    if (piVar3 == (int *)(iVar2 + 0x24)) {
+      piVar3 = *(int **)(iVar2 + 0x20);
+      *(undefined4 *)(iVar2 + 0x20) = 0;
+    }
+    else {
+      iVar2 = *piVar3;
+      piVar1 = (int *)piVar3[1];
+      *piVar1 = iVar2;
+      *(int **)(iVar2 + 4) = piVar1;
+    }
+    piVar3[0x1b] = 2;
+  }
+  RtlLeaveCriticalSection(0xffffffff82eb1508);
+  __restgprlr_29(piVar3);
+  return;
 }
 
 
 // 82AA0F08  ?NuipReleaseTitleTargetFrame@@YAXW4NuipStreamObjectIndexValues@@PAUNUIP_IMAGE_FRAME@@@Z  (line unknown)
 
-void _NuipReleaseTitleTargetFrame__YAXW4NuipStreamObjectIndexValues__PAUNUIP_IMAGE_FRAME___Z(void)
+void _NuipReleaseTitleTargetFrame__YAXW4NuipStreamObjectIndexValues__PAUNUIP_IMAGE_FRAME___Z
+               (undefined8 param_1,longlong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  int iVar1;
+  int *piVar2;
+  int iVar3;
+  
+  iVar3 = __savegprlr_29();
+  RtlEnterCriticalSection(0xffffffff82eb1508);
+  iVar3 = (&DAT_84ee8868)[iVar3];
+  if (iVar3 != 0) {
+    piVar2 = (int *)param_2;
+    piVar2[0x1b] = 0;
+    _NuipClearResourceFromCPUCache__YAXPAUD3DTexture___Z(param_2 + 0x30);
+    iVar1 = *(int *)(iVar3 + 0x24);
+    piVar2[1] = iVar3 + 0x24;
+    *piVar2 = iVar1;
+    *(int **)(iVar1 + 4) = piVar2;
+    *(int **)(iVar3 + 0x24) = piVar2;
+  }
+  RtlLeaveCriticalSection(0xffffffff82eb1508);
+  __restgprlr_29();
+  return;
 }
 
 
@@ -90,8 +162,19 @@ void _NuipReleaseTitleTargetFrame__YAXW4NuipStreamObjectIndexValues__PAUNUIP_IMA
 void _NuipBeginTitleImageBufferCopy__YAPAUNUIP_IMAGE_FRAME__W4NuipStreamObjectIndexValues___Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  int iVar1;
+  undefined8 uVar2;
+  
+  iVar1 = __savegprlr_29();
+  uVar2 = 0;
+  RtlEnterCriticalSection(0xffffffff82eb1508);
+  if ((&DAT_84ee8868)[iVar1] != 0) {
+    uVar2 = _NuipGetTitleTargetFrame__YAPAUNUIP_IMAGE_FRAME__W4NuipStreamObjectIndexValues___Z
+                      (iVar1);
+  }
+  RtlLeaveCriticalSection(0xffffffff82eb1508);
+  __restgprlr_29(uVar2);
+  return;
 }
 
 
@@ -115,16 +198,35 @@ void _NuipImageSetFrameEvents__YAXW4NuipStreamObjectIndexValues___Z(int param_1)
 }
 
 
-// 82AA1080  NuipImageSetAllFrameEvents  (line unknown)
+// 82AA1080  ?NuipImageSetAllFrameEvents@@YAXXZ  (line unknown)
+// global DAT_84ee8884 84ee8884 HighGlobal int (4)
+// global DAT_84ee8880 84ee8880 HighGlobal int (4)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* void __cdecl NuipImageSetAllFrameEvents(void) */
-
-void NuipImageSetAllFrameEvents(void)
+void _NuipImageSetAllFrameEvents__YAXXZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  int iVar1;
+  int *piVar2;
+  
   __savegprlr_28();
+  RtlEnterCriticalSection(0xffffffff82eb1508);
+  piVar2 = &DAT_84ee8868;
+  do {
+    iVar1 = *piVar2;
+    if ((iVar1 != 0) && ((*(uint *)(iVar1 + 0x14) & 0x10000) == 0)) {
+      KeSetEvent(iVar1,1,0);
+      if (*(int *)(iVar1 + 0x10) != 0) {
+        KeSetEvent(*(int *)(iVar1 + 0x10),1,0);
+      }
+    }
+    piVar2 = piVar2 + 1;
+  } while ((int)piVar2 < -0x7b117780);
+  if ((DAT_84ee8884 == 0) && (DAT_84ee8880 != 0)) {
+    KeSetEvent(DAT_84ee8880,1,0);
+  }
+  RtlLeaveCriticalSection(0xffffffff82eb1508);
+  __restgprlr_28();
+  return;
 }
 
 
@@ -133,18 +235,57 @@ void NuipImageSetAllFrameEvents(void)
 void _NuipImageSetAllEmptyFrameEvents__YAXXZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  int iVar1;
+  int *piVar2;
+  
   __savegprlr_28();
+  RtlEnterCriticalSection(0xffffffff82eb1508);
+  piVar2 = &DAT_84ee8868;
+  do {
+    iVar1 = *piVar2;
+    if (((iVar1 != 0) && (*(int *)(iVar1 + 0x20) == 0)) &&
+       ((*(uint *)(iVar1 + 0x14) & 0x10000) == 0)) {
+      KeSetEvent(iVar1,1,0);
+      if (*(int *)(iVar1 + 0x10) != 0) {
+        KeSetEvent(*(int *)(iVar1 + 0x10),1,0);
+      }
+    }
+    piVar2 = piVar2 + 1;
+  } while ((int)piVar2 < -0x7b117780);
+  RtlLeaveCriticalSection(0xffffffff82eb1508);
+  __restgprlr_28();
+  return;
 }
 
 
 // 82AA11C8  ?NuipImageForceAllFrameEvents@@YAXXZ  (line unknown)
+// global DAT_84ee8880 84ee8880 HighGlobal int (4)
 
 void _NuipImageForceAllFrameEvents__YAXXZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  int iVar1;
+  int *piVar2;
+  
   __savegprlr_28();
+  RtlEnterCriticalSection(0xffffffff82eb1508);
+  piVar2 = &DAT_84ee8868;
+  do {
+    iVar1 = *piVar2;
+    if (iVar1 != 0) {
+      KeSetEvent(iVar1,1,0);
+      if (*(int *)(iVar1 + 0x10) != 0) {
+        KeSetEvent(*(int *)(iVar1 + 0x10),1,0);
+      }
+    }
+    piVar2 = piVar2 + 1;
+  } while ((int)piVar2 < -0x7b117780);
+  if (DAT_84ee8880 != 0) {
+    KeSetEvent(DAT_84ee8880,1,0);
+  }
+  RtlLeaveCriticalSection(0xffffffff82eb1508);
+  __restgprlr_28();
+  return;
 }
 
 
@@ -174,60 +315,456 @@ void _NuipFreeObject__YAXPAX_Z(undefined8 param_1)
 
 
 // 82AA12A8  ?NuipImageGetColorPixelCoordinatesFromDepthPixel@@YAJW4_NUI_IMAGE_RESOLUTION@@PBU_NUI_IMAGE_VIEW_AREA@@JJGPAJ2@Z  (line unknown)
+// global DAT_84ee5f80 84ee5f80 HighGlobal int (4)
+// global DAT_84ee8a40 84ee8a40 HighGlobal int (4)
+// global DAT_84ee5f7c 84ee5f7c HighGlobal int (4)
 
 void _NuipImageGetColorPixelCoordinatesFromDepthPixel__YAJW4_NUI_IMAGE_RESOLUTION__PBU_NUI_IMAGE_VIEW_AREA__JJGPAJ2_Z
-               (void)
+               (undefined8 param_1,ulonglong param_2,ulonglong param_3,ulonglong param_4,
+               uint param_5,int *param_6,int *param_7)
 
 {
-                    /* WARNING: Subroutine does not return */
+  int *piVar1;
+  int iVar2;
+  longlong lVar3;
+  undefined2 uVar4;
+  longlong lVar5;
+  undefined2 uVar6;
+  int iVar7;
+  double dVar8;
+  
   __savegprlr_22();
+  if (DAT_84ee5f80 != 0) {
+    lVar3 = (param_4 & 0x7fffffff) * 2;
+    lVar5 = (param_3 & 0x7fffffff) * -2 + 0x27f;
+    uVar4 = (undefined2)lVar3;
+    uVar6 = (undefined2)lVar5;
+    dVar8 = (double)_NuipRegistrationFunction__YAMQAMFF_Z(0xffffffff84ee89f0,uVar6,uVar4);
+    lVar5 = ((0x27f - (longlong)((int)*(short *)((param_5 >> 2 & 0x3ffe) + DAT_84ee8a40) >> 4)) -
+            lVar5) - (ulonglong)(uint)(int)dVar8;
+    iVar7 = (int)lVar5;
+    dVar8 = (double)_NuipRegistrationFunction__YAMQAMFF_Z(0xffffffff84ee8a18,uVar6,uVar4);
+    lVar3 = (ulonglong)(uint)(int)dVar8 + lVar3;
+    iVar2 = (int)lVar3;
+    if (((param_2 & 0xffffffff) != 0) && (piVar1 = (int *)param_2, *piVar1 == 1)) {
+      iVar7 = (int)((lVar5 - 0xa0U & 0xffffffff) << 1) - piVar1[1];
+      iVar2 = (int)((lVar3 - 0x78U & 0xffffffff) << 1) - piVar1[2];
+    }
+    *param_6 = iVar7;
+    *param_7 = iVar2;
+    __restgprlr_22(0);
+    return;
+  }
+  if (DAT_84ee5f7c == 0) {
+    __restgprlr_22(0xffffffff80070015);
+    return;
+  }
+  __restgprlr_22(0xffffffff8007048f);
+  return;
+}
+
+
+// 82AA13C0  NuiImageStreamGetNextFrame  (line unknown)
+// global DAT_84ee5f7c 84ee5f7c HighGlobal int (4)
+// global _NuipRuntimeState 84ee5f00 HighGlobal uint (4)
+// global DAT_84ee8e9c 84ee8e9c HighGlobal undefined4 (4)
+// global DAT_84ee8ea4 84ee8ea4 HighGlobal undefined4 (4)
+// global DAT_84ee8ea8 84ee8ea8 HighGlobal undefined4 (4)
+// global DAT_84ee8eac 84ee8eac HighGlobal undefined4 (4)
+// global DAT_84ee8ea0 unique:100004e7 HighGlobal undefined4 (4)
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void NuiImageStreamGetNextFrame(undefined8 param_1,ulonglong param_2,ulonglong param_3)
+
+{
+  bool bVar1;
+  int *piVar2;
+  ulonglong uVar3;
+  undefined4 uVar4;
+  undefined4 uVar5;
+  undefined4 uVar6;
+  undefined4 uVar7;
+  undefined4 uVar8;
+  ulonglong uVar9;
+  int iVar10;
+  longlong *plVar11;
+  int *piVar12;
+  ulonglong uVar13;
+  int local_50 [2];
+  longlong local_48 [9];
+  
+  uVar9 = __savegprlr_25();
+  if (((uVar9 & 0xffffffff) == 0) || ((param_3 & 0xffffffff) == 0)) {
+    __restgprlr_25(0xffffffff80070057);
+    return;
+  }
+  uVar13 = 0;
+  *(undefined4 *)param_3 = 0;
+  local_50[0] = 0;
+  iVar10 = ObReferenceObjectByHandle(uVar9,0xffffffff82eb137c,local_50);
+  if (iVar10 < 0) {
+    uVar13 = RtlNtStatusToDosError();
+    if (0 < (int)uVar13) {
+      __restgprlr_25(uVar13 & 0xffff | 0x80070000);
+      return;
+    }
+  }
+  else {
+    if (DAT_84ee5f7c == 0) {
+      uVar13 = 0xffffffff8007048f;
+    }
+    else {
+      if (((*(uint *)(local_50[0] + 0x14) & 0x10000) != 0x10000) &&
+         (((int)param_2 == -1 || (8000 < (param_2 & 0xffffffff))))) {
+        if ((_NuipRuntimeState & 0x8000000) == 0) {
+          param_2 = 8000;
+        }
+        else {
+          param_2 = 60000;
+        }
+      }
+      plVar11 = (longlong *)0x0;
+      if ((int)param_2 != -1) {
+        plVar11 = local_48;
+        local_48[0] = (param_2 & 0xffffffff) * -10000;
+      }
+      iVar10 = KeWaitForSingleObject(local_50[0],3,0,0,plVar11);
+      if (iVar10 == 0x102) {
+        uVar13 = 0xffffffff8000000a;
+      }
+      else {
+        RtlEnterCriticalSection(0xffffffff82eb1508);
+        if (*(int *)(local_50[0] + 0x78) == 1) {
+          RtlLeaveCriticalSection(0xffffffff82eb1508);
+          uVar13 = 0xffffffff8301000b;
+        }
+        else if (*(int *)(local_50[0] + 0x20) == 0) {
+          if (DAT_84ee5f7c == 0) {
+            uVar13 = 0xffffffff8007048f;
+            RtlLeaveCriticalSection(0xffffffff82eb1508);
+          }
+          else if ((*(uint *)(local_50[0] + 0x14) & 0x10000) == 0) {
+            uVar13 = 0xffffffff83010001;
+            RtlLeaveCriticalSection(0xffffffff82eb1508);
+          }
+          else {
+            uVar13 = 0xffffffff8007048f;
+            RtlLeaveCriticalSection(0xffffffff82eb1508);
+          }
+        }
+        else if (*(int *)(local_50[0] + 0x2c) == *(int *)(local_50[0] + 0x18) + -2) {
+          RtlLeaveCriticalSection(0xffffffff82eb1508);
+          uVar13 = 0xffffffff83010004;
+        }
+        else {
+          piVar2 = *(int **)(local_50[0] + 0x20);
+          *(undefined4 *)(local_50[0] + 0x20) = 0;
+          uVar9 = 0;
+          piVar12 = &DAT_84ee8868;
+          piVar2[0x1b] = 1;
+          do {
+            if (*piVar12 == local_50[0]) break;
+            piVar12 = piVar12 + 1;
+            uVar9 = uVar9 + 1;
+          } while ((int)piVar12 < -0x7b117780);
+          uVar3 = TBLr;
+          uVar4 = (undefined4)
+                  ((((uVar3 & 0xffffffff) - (ulonglong)(uint)piVar2[0x1c] & 0xffffffff) * 1000000) /
+                  50000000);
+          uVar5 = DAT_84ee8e9c;
+          uVar6 = DAT_84ee8ea4;
+          uVar7 = DAT_84ee8ea8;
+          uVar8 = DAT_84ee8eac;
+          if (((((uVar9 & 0xffffffff) < 5) &&
+               (bVar1 = (int)uVar9 == 0, uVar8 = uVar4, uVar9 != 1 || bVar1)) &&
+              (uVar5 = uVar4, uVar8 = DAT_84ee8eac, uVar9 != 2 || bVar1)) &&
+             ((uVar5 = DAT_84ee8e9c, uVar7 = uVar4, uVar9 != 3 || bVar1 &&
+              (uVar6 = uVar4, uVar7 = DAT_84ee8ea8, bVar1)))) {
+            DAT_84ee8ea0 = uVar4;
+            uVar6 = DAT_84ee8ea4;
+          }
+          DAT_84ee8eac = uVar8;
+          DAT_84ee8ea8 = uVar7;
+          DAT_84ee8ea4 = uVar6;
+          DAT_84ee8e9c = uVar5;
+          piVar2[0xe] = 0;
+          iVar10 = *(int *)(local_50[0] + 0x30);
+          *piVar2 = iVar10;
+          piVar2[1] = local_50[0] + 0x30;
+          *(int **)(iVar10 + 4) = piVar2;
+          *(int **)(local_50[0] + 0x30) = piVar2;
+          *(int *)(local_50[0] + 0x2c) = *(int *)(local_50[0] + 0x2c) + 1;
+          *(undefined4 *)param_3 = piVar2 + 2;
+          RtlLeaveCriticalSection(0xffffffff82eb1508);
+        }
+      }
+    }
+    RtlEnterCriticalSection(0xffffffff82eb1508);
+    if (((int)uVar13 != -0x7cfefffc) && ((int)uVar13 != -0x7ffffff6)) {
+      KeResetEvent(local_50[0]);
+      if (*(int *)(local_50[0] + 0x10) != 0) {
+        KeResetEvent(*(int *)(local_50[0] + 0x10));
+      }
+    }
+    RtlLeaveCriticalSection(0xffffffff82eb1508);
+    ObDereferenceObject(local_50[0]);
+  }
+  __restgprlr_25(uVar13);
+  return;
 }
 
 
 // 82AA16E8  NuiImageStreamReleaseFrame  (line unknown)
 
-void NuiImageStreamReleaseFrame(void)
+void NuiImageStreamReleaseFrame(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  int iVar1;
+  int *piVar2;
+  int *piVar3;
+  ulonglong uVar4;
+  int iVar5;
+  int local_30 [12];
+  
+  uVar4 = __savegprlr_29();
+  if (((uVar4 & 0xffffffff) != 0) && ((param_2 & 0xffffffff) != 0)) {
+    local_30[0] = 0;
+    iVar5 = ObReferenceObjectByHandle(uVar4,0xffffffff82eb137c,local_30);
+    if (iVar5 < 0) {
+      uVar4 = RtlNtStatusToDosError();
+      if (0 < (int)uVar4) {
+        __restgprlr_29(uVar4 & 0xffff | 0x80070000);
+        return;
+      }
+    }
+    else {
+      iVar5 = (int)param_2;
+      piVar3 = (int *)(iVar5 + -8);
+      if ((uint)(((int)piVar3 - *(int *)(local_30[0] + 0x1c)) / 0x78) <
+          *(uint *)(local_30[0] + 0x18)) {
+        RtlEnterCriticalSection(0xffffffff82eb1508);
+        if (*(int *)(iVar5 + 100) == 1) {
+          iVar1 = *piVar3;
+          piVar2 = *(int **)(iVar5 + -4);
+          *piVar2 = iVar1;
+          *(int **)(iVar1 + 4) = piVar2;
+          *(undefined4 *)(iVar5 + 100) = 0;
+          _NuipClearResourceFromCPUCache__YAXPAUD3DTexture___Z(param_2 + 0x28);
+          iVar1 = *(int *)(local_30[0] + 0x24);
+          *(undefined4 **)(iVar5 + -4) = (undefined4 *)(local_30[0] + 0x24);
+          *piVar3 = iVar1;
+          *(int **)(iVar1 + 4) = piVar3;
+          *(undefined4 *)(local_30[0] + 0x24) = piVar3;
+          *(int *)(local_30[0] + 0x2c) = *(int *)(local_30[0] + 0x2c) + -1;
+          RtlLeaveCriticalSection(0xffffffff82eb1508);
+          ObDereferenceObject(local_30[0]);
+          __restgprlr_29(0);
+          return;
+        }
+        RtlLeaveCriticalSection(0xffffffff82eb1508);
+        ObDereferenceObject(local_30[0]);
+        __restgprlr_29(0xffffffff80070057);
+        return;
+      }
+      uVar4 = 0xffffffff80070057;
+      ObDereferenceObject();
+    }
+    __restgprlr_29(uVar4);
+    return;
+  }
+  __restgprlr_29(0xffffffff80070057);
+  return;
 }
 
 
 // 82AA1838  ?NuipInitStreamObject@@YAJPAUNUIP_STREAM_OBJECT@@KKW4_NUI_IMAGE_TYPE@@W4_NUI_IMAGE_RESOLUTION@@K@Z  (line unknown)
 
 void _NuipInitStreamObject__YAJPAUNUIP_STREAM_OBJECT__KKW4_NUI_IMAGE_TYPE__W4_NUI_IMAGE_RESOLUTION__K_Z
-               (void)
+               (undefined8 param_1,ulonglong param_2,longlong param_3,undefined4 param_4,
+               undefined4 param_5,undefined4 param_6)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_21();
+  int iVar1;
+  bool bVar2;
+  int iVar3;
+  undefined1 *_Dst;
+  int iVar4;
+  void *pvVar5;
+  int *piVar6;
+  uint uVar7;
+  uint *puVar8;
+  
+  _Dst = (undefined1 *)__savegprlr_21();
+  iVar3 = (int)param_2 * 0x1c;
+  puVar8 = (uint *)(&DAT_8218a978 + iVar3);
+  memset(_Dst,0,0x7c);
+  *(int *)(_Dst + 0x18) = (int)param_3;
+  iVar4 = XMemAlloc(param_3 * 0x78,0x209c0000);
+  *(int *)(_Dst + 0x1c) = iVar4;
+  if (((param_2 & 0xffffffff) == 3) || (bVar2 = false, (param_2 & 0xffffffff) == 1)) {
+    bVar2 = true;
+  }
+  if (iVar4 != 0) {
+    pvVar5 = NuipMemAllocPhysical((int)((ulonglong)bVar2 + param_3) * *puVar8,0x8cbe0000);
+    *(void **)(_Dst + 0x3c) = pvVar5;
+    if (pvVar5 != (void *)0x0) {
+      XGSetArrayTextureHeaderEx
+                (*(undefined4 *)(&DAT_8218a97c + iVar3),*(undefined4 *)(&DAT_8218a980 + iVar3),
+                 (ulonglong)bVar2 + param_3,1,4,*(undefined4 *)(&DAT_8218a988 + iVar3),0,1);
+      XGOffsetResourceAddress(_Dst + 0x40,*(undefined4 *)(_Dst + 0x3c));
+      piVar6 = (int *)(_Dst + 0x24);
+      *(int **)(_Dst + 0x24) = piVar6;
+      *(int **)(_Dst + 0x28) = piVar6;
+      uVar7 = 0;
+      *(undefined1 **)(_Dst + 0x30) = _Dst + 0x30;
+      *(undefined1 **)(_Dst + 0x34) = _Dst + 0x30;
+      *(undefined4 *)(_Dst + 0x2c) = 0;
+      if (*(int *)(_Dst + 0x18) != 0) {
+        iVar4 = 0;
+        do {
+          *(undefined4 *)(iVar4 + *(int *)(_Dst + 0x1c) + 0x14) = param_4;
+          *(undefined4 *)(iVar4 + *(int *)(_Dst + 0x1c) + 0x18) = param_5;
+          *(uint *)(iVar4 + *(int *)(_Dst + 0x1c) + 100) = uVar7 * *puVar8 + *(int *)(_Dst + 0x3c);
+          trapWord(6,(ulonglong)*(uint *)(&DAT_8218a984 + iVar3),0);
+          *(uint *)(iVar4 + *(int *)(_Dst + 0x1c) + 0x68) =
+               (*puVar8 / *(uint *)(&DAT_8218a984 + iVar3)) * uVar7;
+          XGSetTextureHeaderEx
+                    (*(undefined4 *)(&DAT_8218a97c + iVar3),*(undefined4 *)(&DAT_8218a980 + iVar3),1
+                     ,4,*(undefined4 *)(&DAT_8218a98c + iVar3),0,1,0);
+          XGOffsetResourceAddress
+                    (iVar4 + *(int *)(_Dst + 0x1c) + 0x30,
+                     *(undefined4 *)(iVar4 + *(int *)(_Dst + 0x1c) + 100));
+          *(int *)(iVar4 + *(int *)(_Dst + 0x1c) + 0x1c) = iVar4 + *(int *)(_Dst + 0x1c) + 0x30;
+          iVar1 = *(int *)(_Dst + 0x1c);
+          *(undefined4 *)(iVar4 + iVar1 + 0x6c) = 0;
+          _NuipClearResourceFromCPUCache__YAXPAUD3DTexture___Z(iVar4 + iVar1 + 0x30);
+          iVar1 = *piVar6;
+          uVar7 = uVar7 + 1;
+          *(int *)(iVar4 + *(int *)(_Dst + 0x1c)) = iVar1;
+          *(int **)(iVar4 + *(int *)(_Dst + 0x1c) + 4) = piVar6;
+          *(int *)(iVar1 + 4) = iVar4 + *(int *)(_Dst + 0x1c);
+          *piVar6 = iVar4 + *(int *)(_Dst + 0x1c);
+          iVar4 = iVar4 + 0x78;
+        } while (uVar7 < *(uint *)(_Dst + 0x18));
+      }
+      if (bVar2) {
+        trapWord(6,(ulonglong)*(uint *)(&DAT_8218a984 + iVar3),0);
+        *(int *)(_Dst + 0x74) =
+             (int)(((longlong)*(int *)(_Dst + 0x18) * (longlong)(int)*puVar8 & 0xffffffffU) /
+                  (ulonglong)*(uint *)(&DAT_8218a984 + iVar3));
+      }
+      *(undefined4 *)(_Dst + 4) = 0;
+      *_Dst = 1;
+      *(undefined1 **)(_Dst + 8) = _Dst + 8;
+      *(undefined1 **)(_Dst + 0xc) = _Dst + 8;
+      *(undefined4 *)(_Dst + 0x14) = param_6;
+      sync(0);
+      __restgprlr_21(0);
+      return;
+    }
+  }
+  __restgprlr_21(0xffffffff8007000e);
+  return;
 }
 
 
-// 82AA1AD0  NuipStallAndDrainStreamObject  (line unknown)
+// 82AA1AD0  ?NuipStallAndDrainStreamObject@@YAXPAUNUIP_STREAM_OBJECT@@@Z  (line unknown)
+// global DAT_84ee5f78 84ee5f78 HighGlobal undefined4 (4)
+// global DAT_84ee8ef0 84ee8ef0 HighGlobal int (4)
+// global DAT_84ee8ef4 84ee8ef4 HighGlobal int (4)
 
-/* void __cdecl NuipStallAndDrainStreamObject(struct NUIP_STREAM_OBJECT *) */
-
-void NuipStallAndDrainStreamObject(NUIP_STREAM_OBJECT *param_1)
+void _NuipStallAndDrainStreamObject__YAXPAUNUIP_STREAM_OBJECT___Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27(param_1);
+  bool bVar1;
+  int iVar3;
+  int iVar4;
+  int iVar5;
+  undefined8 uVar2;
+  
+  iVar3 = __savegprlr_27();
+  *(undefined4 *)(iVar3 + 0x38) = 1;
+  iVar4 = _NuipStreamProcessingFrames__YAHPAUNUIP_STREAM_OBJECT___Z();
+  iVar5 = _NuipStopGPUWork__YAHH_Z(1);
+  if ((iVar5 != 0) || (iVar4 != 0)) {
+    RtlLeaveCriticalSection(0xffffffff82eb1508);
+    D3DDevice_BlockOnFence(DAT_84ee5f78);
+    while( true ) {
+      RtlEnterCriticalSection(0xffffffff82eb1508);
+      iVar4 = _NuipStreamProcessingFrames__YAHPAUNUIP_STREAM_OBJECT___Z(iVar3);
+      uVar2 = KfAcquireSpinLock(0xffffffff84ee8ef8);
+      if ((DAT_84ee8ef0 != 0) || (bVar1 = false, DAT_84ee8ef4 != 0)) {
+        bVar1 = true;
+      }
+      KfReleaseSpinLock(0xffffffff84ee8ef8,uVar2);
+      if ((!bVar1) && (iVar4 == 0)) break;
+      RtlLeaveCriticalSection(0xffffffff82eb1508);
+      KeSetEvent(0xffffffff84ee5f58,1,0);
+    }
+  }
+  __restgprlr_27();
+  return;
 }
 
 
 // 82AA1BA8  ?NuipCompleteTitleTargetFrame@@YAXW4NuipStreamObjectIndexValues@@PAUNUIP_IMAGE_FRAME@@@Z  (line unknown)
+// global DAT_84ee5f84 84ee5f84 HighGlobal undefined4 (4)
 
-void _NuipCompleteTitleTargetFrame__YAXW4NuipStreamObjectIndexValues__PAUNUIP_IMAGE_FRAME___Z(void)
+void _NuipCompleteTitleTargetFrame__YAXW4NuipStreamObjectIndexValues__PAUNUIP_IMAGE_FRAME___Z
+               (undefined8 param_1,longlong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  int iVar1;
+  int *piVar2;
+  int iVar3;
+  
+  iVar3 = __savegprlr_27();
+  RtlEnterCriticalSection(0xffffffff82eb1508);
+  iVar3 = (&DAT_84ee8868)[iVar3];
+  if (iVar3 != 0) {
+    iVar1 = *(int *)(iVar3 + 0x20);
+    if (iVar1 != 0) {
+      *(undefined4 *)(iVar1 + 0x6c) = 0;
+      _NuipClearResourceFromCPUCache__YAXPAUD3DTexture___Z(iVar1 + 0x30);
+      iVar1 = *(int *)(iVar3 + 0x24);
+      **(int **)(iVar3 + 0x20) = iVar1;
+      *(int *)(*(int *)(iVar3 + 0x20) + 4) = iVar3 + 0x24;
+      *(undefined4 *)(iVar1 + 4) = *(undefined4 *)(iVar3 + 0x20);
+      *(undefined4 *)(iVar3 + 0x24) = *(undefined4 *)(iVar3 + 0x20);
+      *(undefined4 *)(iVar3 + 0x20) = 0;
+    }
+    piVar2 = (int *)param_2;
+    if (*(int *)(iVar3 + 0x38) == 0) {
+      *(undefined4 *)(iVar3 + 0x78) = DAT_84ee5f84;
+      piVar2[0x1b] = 3;
+      *(int **)(iVar3 + 0x20) = piVar2;
+      KeSetEvent(iVar3,1,0);
+      if (*(int *)(iVar3 + 0x10) != 0) {
+        KeSetEvent(*(int *)(iVar3 + 0x10),1,0);
+        RtlLeaveCriticalSection(0xffffffff82eb1508);
+        __restgprlr_27();
+        return;
+      }
+    }
+    else {
+      piVar2[0x1b] = 0;
+      _NuipClearResourceFromCPUCache__YAXPAUD3DTexture___Z(param_2 + 0x30);
+      iVar1 = *(int *)(iVar3 + 0x24);
+      piVar2[1] = iVar3 + 0x24;
+      *piVar2 = iVar1;
+      *(int **)(iVar1 + 4) = piVar2;
+      *(int **)(iVar3 + 0x24) = piVar2;
+    }
+  }
+  RtlLeaveCriticalSection(0xffffffff82eb1508);
+  __restgprlr_27();
+  return;
 }
 
 
 // 82AA1CC0  NuipEndTitleImageBufferCopy  (line unknown)
+// global DAT_84ee5f84 84ee5f84 HighGlobal undefined4 (4)
 
 /* void __cdecl NuipEndTitleImageBufferCopy(enum NuipStreamObjectIndexValues,struct NUIP_IMAGE_FRAME
    *) */
@@ -235,48 +772,282 @@ void _NuipCompleteTitleTargetFrame__YAXW4NuipStreamObjectIndexValues__PAUNUIP_IM
 void NuipEndTitleImageBufferCopy(NuipStreamObjectIndexValues param_1,NUIP_IMAGE_FRAME *param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27(param_1,param_2);
+  int iVar1;
+  int *piVar2;
+  int iVar3;
+  longlong lVar4;
+  
+  lVar4 = (longlong)(int)param_2;
+  iVar3 = __savegprlr_27(param_1);
+  RtlEnterCriticalSection(0xffffffff82eb1508);
+  iVar3 = (&DAT_84ee8868)[iVar3];
+  if (iVar3 != 0) {
+    iVar1 = *(int *)(iVar3 + 0x20);
+    if (iVar1 != 0) {
+      *(undefined4 *)(iVar1 + 0x6c) = 0;
+      _NuipClearResourceFromCPUCache__YAXPAUD3DTexture___Z(iVar1 + 0x30);
+      iVar1 = *(int *)(iVar3 + 0x24);
+      **(int **)(iVar3 + 0x20) = iVar1;
+      *(int *)(*(int *)(iVar3 + 0x20) + 4) = iVar3 + 0x24;
+      *(undefined4 *)(iVar1 + 4) = *(undefined4 *)(iVar3 + 0x20);
+      *(undefined4 *)(iVar3 + 0x24) = *(undefined4 *)(iVar3 + 0x20);
+      *(undefined4 *)(iVar3 + 0x20) = 0;
+    }
+    piVar2 = (int *)lVar4;
+    if (*(int *)(iVar3 + 0x38) == 0) {
+      *(undefined4 *)(iVar3 + 0x78) = DAT_84ee5f84;
+      piVar2[0x1b] = 3;
+      *(int **)(iVar3 + 0x20) = piVar2;
+      KeSetEvent(iVar3,1,0);
+      if (*(int *)(iVar3 + 0x10) != 0) {
+        KeSetEvent(*(int *)(iVar3 + 0x10),1,0);
+        RtlLeaveCriticalSection(0xffffffff82eb1508);
+        __restgprlr_27();
+        return;
+      }
+    }
+    else {
+      piVar2[0x1b] = 0;
+      _NuipClearResourceFromCPUCache__YAXPAUD3DTexture___Z(lVar4 + 0x30);
+      iVar1 = *(int *)(iVar3 + 0x24);
+      piVar2[1] = iVar3 + 0x24;
+      *piVar2 = iVar1;
+      *(int **)(iVar1 + 4) = piVar2;
+      *(int **)(iVar3 + 0x24) = piVar2;
+    }
+  }
+  RtlLeaveCriticalSection(0xffffffff82eb1508);
+  __restgprlr_27();
+  return;
 }
 
 
 // 82AA1CC8  ?NuipCopyDepthMapForIdentity@@YAXPAU_NUIP_FRAME_INFO@@PAG@Z  (line unknown)
+// global DAT_84ee88a4 84ee88a4 HighGlobal int (4)
+// global DAT_84ee6774 84ee6774 HighGlobal int (4)
+// global _NuipRuntimeState 84ee5f00 HighGlobal uint (4)
+// global DAT_84ee88b0 84ee88b0 HighGlobal int (4)
 
-void _NuipCopyDepthMapForIdentity__YAXPAU_NUIP_FRAME_INFO__PAG_Z(void)
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void _NuipCopyDepthMapForIdentity__YAXPAU_NUIP_FRAME_INFO__PAG_Z
+               (undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined4 *puVar1;
+  
+  puVar1 = (undefined4 *)__savegprlr_29();
+  RtlEnterCriticalSection(0xffffffff82eb1508);
+  if ((DAT_84ee88a4 == 1) && ((DAT_84ee6774 != 0 || ((_NuipRuntimeState & 0x80000000) == 0)))) {
+    *(undefined8 *)(DAT_84ee88b0 + 8) = *(undefined8 *)(puVar1 + 2);
+    *(undefined4 *)(DAT_84ee88b0 + 0x10) = *puVar1;
+    *(undefined4 *)(DAT_84ee88b0 + 0x18) = 1;
+    *(undefined4 *)(DAT_84ee88b0 + 0x14) = 0;
+    *(undefined4 *)(DAT_84ee88b0 + 0x20) = 0;
+    XMemCpy128(*(undefined4 *)(DAT_84ee88b0 + 100),param_2,0x2d000);
+  }
+  sync(0);
+  RtlLeaveCriticalSection(0xffffffff82eb1508);
+  __restgprlr_29();
+  return;
 }
 
 
 // 82AA1D80  ?NuipCloseObject@@YAXPAXK@Z  (line unknown)
+// global DAT_84ee8eac 84ee8eac HighGlobal undefined4 (4)
+// global DAT_84ee8e9c 84ee8e9c HighGlobal undefined4 (4)
+// global DAT_84ee8ea8 84ee8ea8 HighGlobal undefined4 (4)
+// global DAT_84ee8ea0 84ee8ea0 HighGlobal undefined4 (4)
+// global DAT_84ee8ea4 84ee8ea4 HighGlobal undefined4 (4)
+// global DAT_84ee8f00 84ee8f00 HighGlobal undefined4 (4)
 
-void _NuipCloseObject__YAXPAXK_Z(void)
+void _NuipCloseObject__YAXPAXK_Z(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  ulonglong uVar1;
+  int iVar2;
+  uint *puVar3;
+  uint uVar4;
+  
+  uVar1 = __savegprlr_27();
+  iVar2 = KeGetCurrentProcessType();
+  if ((iVar2 == 1) && ((param_2 & 0xffffffff) == 1)) {
+    RtlEnterCriticalSection(0xffffffff82eb1508);
+    uVar4 = 0;
+    puVar3 = &DAT_84ee8868;
+    do {
+      if ((ulonglong)*puVar3 == (uVar1 & 0xffffffff)) break;
+      puVar3 = puVar3 + 1;
+      uVar4 = uVar4 + 1;
+    } while ((int)puVar3 < -0x7b117780);
+    RtlLeaveCriticalSection(0xffffffff82eb1508);
+    if (uVar4 != 6) {
+      RtlEnterCriticalSection(0xffffffff82eb1508);
+      _NuipStallAndDrainStreamObject__YAXPAUNUIP_STREAM_OBJECT___Z(uVar1);
+      if (uVar4 < 5) {
+        if (uVar4 == 1) {
+          DAT_84ee8eac = 0;
+        }
+        else if (uVar4 == 2) {
+          DAT_84ee8e9c = 0;
+        }
+        else if (uVar4 == 3) {
+          DAT_84ee8ea8 = 0;
+        }
+        else if (uVar4 == 0) {
+          DAT_84ee8ea0 = 0;
+        }
+        else {
+          DAT_84ee8ea4 = 0;
+        }
+      }
+      _NuipUninitStreamObject__YAXPAUNUIP_STREAM_OBJECT___Z(uVar1);
+      ObDereferenceObject(uVar1);
+      (&DAT_84ee8868)[uVar4] = 0;
+      RtlLeaveCriticalSection(0xffffffff82eb1508);
+      DAT_84ee8f00 = 0;
+      sync(0);
+    }
+  }
+  __restgprlr_27();
+  return;
 }
 
 
 // 82AA1E98  NuiImageGetColorPixelCoordinatesFromDepthPixel  (line unknown)
 
-void NuiImageGetColorPixelCoordinatesFromDepthPixel(void)
+void NuiImageGetColorPixelCoordinatesFromDepthPixel
+               (undefined8 param_1,ulonglong param_2,undefined8 param_3,undefined8 param_4,
+               undefined8 param_5,ulonglong param_6,ulonglong param_7)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_25();
+  int iVar2;
+  undefined8 uVar1;
+  
+  iVar2 = __savegprlr_25();
+  if (((((param_6 & 0xffffffff) != 0) && ((param_7 & 0xffffffff) != 0)) && (iVar2 == 2)) &&
+     ((((param_2 & 0xffffffff) == 0 || (*(int *)param_2 == 0)) || (*(int *)param_2 == 1)))) {
+    RtlEnterCriticalSection(0xffffffff82eb1360);
+    uVar1 = _NuipImageGetColorPixelCoordinatesFromDepthPixel__YAJW4_NUI_IMAGE_RESOLUTION__PBU_NUI_IMAGE_VIEW_AREA__JJGPAJ2_Z
+                      (2,param_2,param_3,param_4,param_5,param_6,param_7);
+    RtlLeaveCriticalSection(0xffffffff82eb1360);
+    __restgprlr_25(uVar1);
+    return;
+  }
+  __restgprlr_25(0xffffffff80070057);
+  return;
 }
 
 
 // 82AA1F48  ?NuipCreateStreamObject@@YAJKKW4_NUI_IMAGE_TYPE@@W4_NUI_IMAGE_RESOLUTION@@KPAPAUNUIP_STREAM_OBJECT@@@Z  (line unknown)
 
 void _NuipCreateStreamObject__YAJKKW4_NUI_IMAGE_TYPE__W4_NUI_IMAGE_RESOLUTION__KPAPAUNUIP_STREAM_OBJECT___Z
-               (void)
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+               undefined8 param_5,undefined4 *param_6)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_25();
+  undefined8 uVar1;
+  int iVar2;
+  undefined4 local_50 [20];
+  
+  uVar1 = __savegprlr_25();
+  local_50[0] = 0;
+  iVar2 = ObCreateObject(0xffffffff82eb137c,0,0x7c,local_50);
+  if (iVar2 < 0) {
+    __restgprlr_25(0xffffffff8007000e);
+    return;
+  }
+  uVar1 = _NuipInitStreamObject__YAJPAUNUIP_STREAM_OBJECT__KKW4_NUI_IMAGE_TYPE__W4_NUI_IMAGE_RESOLUTION__K_Z
+                    (local_50[0],uVar1,param_2,param_3,param_4,param_5);
+  if (-1 < (int)uVar1) {
+    *param_6 = local_50[0];
+    __restgprlr_25();
+    return;
+  }
+  *param_6 = 0;
+  _NuipUninitStreamObject__YAXPAUNUIP_STREAM_OBJECT___Z(local_50[0]);
+  ObDereferenceObject(local_50[0]);
+  __restgprlr_25(uVar1);
+  return;
+}
+
+
+// 82AA2000  NuiImageStreamOpen  (line unknown)
+// global _NuipRuntimeState 84ee5f00 HighGlobal uint (4)
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void NuiImageStreamOpen(undefined8 param_1,undefined8 param_2,ulonglong param_3,ulonglong param_4,
+                       ulonglong param_5,ulonglong param_6)
+
+{
+  int iVar1;
+  uint uVar3;
+  ulonglong uVar2;
+  int iVar4;
+  int iVar5;
+  int local_70 [28];
+  
+  uVar3 = __savegprlr_21();
+  if (((((param_6 & 0xffffffff) != 0) && ((param_4 & 0xffffffff) != 0)) &&
+      ((param_4 & 0xffffffff) < 0x31)) && (uVar3 < 9)) {
+    iVar5 = uVar3 * 0x10;
+    if ((*(uint *)(&DAT_8218a8ec + iVar5) & _NuipRuntimeState) == 0) {
+      __restgprlr_21(0xffffffff83010005);
+      return;
+    }
+    if (((param_3 & 0xfffeffff) == 0) && ((int)param_2 == *(int *)(&DAT_8218a8f0 + iVar5))) {
+      iVar5 = *(int *)(&DAT_8218a8e8 + iVar5);
+      RtlEnterCriticalSection(0xffffffff82eb1508);
+      if ((&DAT_84ee8868)[iVar5] == 0) {
+        local_70[0] = 0;
+        uVar2 = _NuipCreateStreamObject__YAJKKW4_NUI_IMAGE_TYPE__W4_NUI_IMAGE_RESOLUTION__KPAPAUNUIP_STREAM_OBJECT___Z
+                          (iVar5,param_4 + 2,uVar3,param_2,param_3,local_70);
+        iVar1 = local_70[0];
+        if (-1 < (int)uVar2) {
+          if ((((param_5 & 0xffffffff) != 0) &&
+              (iVar4 = ObReferenceObjectByHandle(param_5,0,local_70[0] + 0x10), iVar4 < 0)) &&
+             (uVar2 = RtlNtStatusToDosError(), 0 < (int)uVar2)) {
+            uVar2 = uVar2 & 0xffff | 0xffffffff80070000;
+          }
+          if (-1 < (int)uVar2) {
+            iVar4 = ObOpenObjectByPointer(iVar1,param_6);
+            if ((iVar4 < 0) && (uVar2 = RtlNtStatusToDosError(), 0 < (int)uVar2)) {
+              uVar2 = uVar2 & 0xffff | 0xffffffff80070000;
+            }
+            if (-1 < (int)uVar2) {
+              (&DAT_84ee8868)[iVar5] = iVar1;
+              if ((*(uint *)(iVar1 + 0x14) & 0x10000) == 0) {
+                KeSetEvent(iVar1,1,0);
+                if (*(int *)(iVar1 + 0x10) != 0) {
+                  KeSetEvent(*(int *)(iVar1 + 0x10),1,0);
+                  RtlLeaveCriticalSection(0xffffffff82eb1508);
+                  __restgprlr_21(uVar2);
+                  return;
+                }
+              }
+              goto LAB_82aa21f8;
+            }
+          }
+        }
+        if (iVar1 != 0) {
+          _NuipUninitStreamObject__YAXPAUNUIP_STREAM_OBJECT___Z(iVar1);
+          ObDereferenceObject(iVar1);
+          RtlLeaveCriticalSection(0xffffffff82eb1508);
+          __restgprlr_21(uVar2);
+          return;
+        }
+      }
+      else {
+        uVar2 = 0xffffffff83010003;
+      }
+LAB_82aa21f8:
+      RtlLeaveCriticalSection(0xffffffff82eb1508);
+      __restgprlr_21(uVar2);
+      return;
+    }
+  }
+  __restgprlr_21(0xffffffff80070057);
+  return;
 }
 

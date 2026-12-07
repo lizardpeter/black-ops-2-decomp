@@ -10,25 +10,21 @@ void _Scr_ClearScrVarDebugPub__YAXW4scriptInstance_t___Z(int param_1)
 }
 
 
-// 827AEF20  Scr_ResetScrVarDebugPub  (line unknown)
+// 827AEF20  ?Scr_ResetScrVarDebugPub@@YAXW4scriptInstance_t@@@Z  (line unknown)
 
-/* void __cdecl Scr_ResetScrVarDebugPub(enum scriptInstance_t) */
-
-void Scr_ResetScrVarDebugPub(scriptInstance_t param_1)
+void _Scr_ResetScrVarDebugPub__YAXW4scriptInstance_t___Z(ulonglong param_1)
 
 {
-  (&gScrVarDebugPub)[param_1] = &gScrVarDebugPubBuff + param_1 * 6;
+  *(int *)((int)&gScrVarDebugPub + (int)((param_1 & 0xffffffff) << 2)) =
+       (int)&gScrVarDebugPubBuff + (int)((param_1 + (param_1 & 0x7fffffff) * 2 & 0xffffffff) << 3);
   return;
 }
 
 
-// 827AEF50  Scr_ResetScrStringDebugGlob  (line unknown)
+// 827AEF50  ?Scr_ResetScrStringDebugGlob@@YAXXZ  (line unknown)
 // global gScrStringDebugGlob 84819300 HighGlobal scrStringDebugGlob_t * (4)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* void __cdecl Scr_ResetScrStringDebugGlob(void) */
-
-void Scr_ResetScrStringDebugGlob(void)
+void _Scr_ResetScrStringDebugGlob__YAXXZ(void)
 
 {
   gScrStringDebugGlob = &gScrStringDebugGlobBuff;

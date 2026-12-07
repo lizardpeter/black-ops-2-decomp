@@ -1072,7 +1072,7 @@ LAB_82acac7c:
   82ACAC84  7D8803A6             mtspr LR,r12
   82ACAC88  4E800020             blr
 
-; 82ACAC90  Tracer_FindTracer  (line unknown)
+; 82ACAC90  ?Tracer_FindTracer@@YAPAUTracerDef@@PBD@Z  (line unknown)
   82ACAC90  7D8802A6             mfspr r12,LR
   82ACAC94  9181FFF8             stw r12,-0x8(r1)
   82ACAC98  9421FF90             stwu r1,-0x70(r1)

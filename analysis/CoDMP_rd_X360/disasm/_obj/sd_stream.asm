@@ -1064,7 +1064,7 @@ LAB_82c1af84:
   82C1AFB0  7D8803A6             mtspr LR,r12
   82C1AFB4  4E800020             blr
 
-; 82C1AFB8  SD_StreamBufferPreload  (line unknown)
+; 82C1AFB8  ?SD_StreamBufferPreload@@YAXPBDIIIH@Z  (line unknown)
   82C1AFB8  90610014             stw r3,0x14(r1)
   82C1AFBC  9081001C             stw r4,0x1c(r1)
   82C1AFC0  90A10024             stw r5,0x24(r1)

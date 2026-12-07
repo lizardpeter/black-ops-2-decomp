@@ -3,11 +3,34 @@
 // 82FD5C10  ?STEXCreateSkeletalTracker@STEXEMPLAR@@YAJPAUD3DDevice@@KPBDIIIIIIPAPAUSTEXSkeletalTracker@1@@Z  (line unknown)
 
 void _STEXCreateSkeletalTracker_STEXEMPLAR__YAJPAUD3DDevice__KPBDIIIIIIPAPAUSTEXSkeletalTracker_1__Z
-               (void)
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+               undefined8 param_5,undefined8 param_6,undefined8 param_7)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_23();
+  uint uVar1;
+  undefined8 uVar2;
+  int iVar3;
+  uint *in_stack_0000005c;
+  
+  uVar2 = __savegprlr_23();
+  iVar3 = XMemAlloc(0x90,0x249c0000);
+  if (iVar3 == 0) {
+    __restgprlr_23(0xffffffff8007000e);
+    return;
+  }
+  uVar1 = iVar3 + 0x10U & 0xfffffff0;
+  *(int *)(uVar1 - 4) = iVar3;
+  _Construct_CSkeletalTracker_STEXEMPLAR__QAAXXZ(uVar1);
+  uVar2 = _Create_CSkeletalTracker_STEXEMPLAR__QAAJPAUD3DDevice__KPBDIIIIII_Z
+                    (uVar1,uVar2,param_2,param_3,param_4,param_5,param_6,param_7);
+  if ((int)uVar2 < 0) {
+    XMemFree(*(undefined4 *)(uVar1 - 4),0x249c0000);
+    __restgprlr_23(uVar2);
+    return;
+  }
+  *in_stack_0000005c = uVar1;
+  __restgprlr_23(0);
+  return;
 }
 
 
@@ -34,27 +57,33 @@ ulonglong _STEXSkeletalTracker_Release_STEXEMPLAR__YAKPAUSTEXSkeletalTracker_1__
 // 82FD5D58  ?STEXSkeletalTracker_Process@STEXEMPLAR@@YAXPAUSTEXSkeletalTracker@1@PAPAUD3DCommandBuffer@@PAUD3DTexture@@2II2@Z  (line unknown)
 
 void _STEXSkeletalTracker_Process_STEXEMPLAR__YAXPAUSTEXSkeletalTracker_1_PAPAUD3DCommandBuffer__PAUD3DTexture__2II2_Z
-               (void)
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+               undefined8 param_5,undefined8 param_6,undefined8 param_7)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_25();
+  ulonglong uVar1;
+  
+  uVar1 = __savegprlr_25();
+  if ((uVar1 & 0xffffffff) == 0) {
+    _EXEMPLAR_RIP_STEXEMPLAR__YAXPADZZ(0xffffffff821e79e0,0xffffffff821f3330);
+  }
+  _Process_CSkeletalTracker_STEXEMPLAR__QAAXPAPAUD3DCommandBuffer__PAUD3DTexture__1II1_Z
+            (uVar1,param_2,param_3,param_4,param_5,param_6,param_7);
+  __restgprlr_25();
+  return;
 }
 
 
-// 82FD5DC8  STEXSkeletalTracker_BeginBodyPartExtraction  (line unknown)
+// 82FD5DC8  ?STEXSkeletalTracker_BeginBodyPartExtraction@STEXEMPLAR@@YAXPAUSTEXSkeletalTracker@1@I@Z  (line unknown)
 
-/* void __cdecl STEXEMPLAR::STEXSkeletalTracker_BeginBodyPartExtraction(struct
-   STEXEMPLAR::STEXSkeletalTracker *,unsigned int) */
-
-void STEXEMPLAR::STEXSkeletalTracker_BeginBodyPartExtraction
-               (STEXSkeletalTracker *param_1,uint param_2)
+void _STEXSkeletalTracker_BeginBodyPartExtraction_STEXEMPLAR__YAXPAUSTEXSkeletalTracker_1_I_Z
+               (ulonglong param_1,undefined8 param_2)
 
 {
-  if (param_1 == (STEXSkeletalTracker *)0x0) {
+  if ((param_1 & 0xffffffff) == 0) {
     _EXEMPLAR_RIP_STEXEMPLAR__YAXPADZZ(0xffffffff821e79e0,0xffffffff821f3330);
   }
-  CSkeletalTracker::BeginBodyPartExtraction((CSkeletalTracker *)param_1,param_2);
+  _BeginBodyPartExtraction_CSkeletalTracker_STEXEMPLAR__QAAXI_Z(param_1,param_2);
   return;
 }
 
@@ -73,17 +102,22 @@ void _STEXSkeletalTracker_EndBodyPartExtraction_STEXEMPLAR__YAXPAUSTEXSkeletalTr
 }
 
 
-// 82FD5E78  STEXSkeletalTracker_ExtractBodyPart  (line unknown)
+// 82FD5E78  ?STEXSkeletalTracker_ExtractBodyPart@STEXEMPLAR@@YAXPAUSTEXSkeletalTracker@1@W4STEXCentroidType@1@PAU_XMFLOAT4@@@Z  (line unknown)
 
-/* void __cdecl STEXEMPLAR::STEXSkeletalTracker_ExtractBodyPart(struct
-   STEXEMPLAR::STEXSkeletalTracker *,enum STEXEMPLAR::STEXCentroidType,struct _XMFLOAT4 *) */
-
-void STEXEMPLAR::STEXSkeletalTracker_ExtractBodyPart
-               (STEXSkeletalTracker *param_1,STEXCentroidType param_2,_XMFLOAT4 *param_3)
+void _STEXSkeletalTracker_ExtractBodyPart_STEXEMPLAR__YAXPAUSTEXSkeletalTracker_1_W4STEXCentroidType_1_PAU_XMFLOAT4___Z
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29(param_1,param_2,param_3);
+  ulonglong uVar1;
+  
+  uVar1 = __savegprlr_29();
+  if ((uVar1 & 0xffffffff) == 0) {
+    _EXEMPLAR_RIP_STEXEMPLAR__YAXPADZZ(0xffffffff821e79e0,0xffffffff821f3330);
+  }
+  _ExtractBodyPart_CSkeletalTracker_STEXEMPLAR__QAAXW4STEXCentroidType_2_PAU_XMFLOAT4___Z
+            (uVar1,param_2,param_3);
+  __restgprlr_29();
+  return;
 }
 
 
@@ -102,31 +136,33 @@ void _STEXSkeletalTracker_CommitProcessingState_STEXEMPLAR__YAXPAUSTEXSkeletalTr
 }
 
 
-// 82FD5F28  STEXSkeletalTracker_GetLastFrameCentroids  (line unknown)
+// 82FD5F28  ?STEXSkeletalTracker_GetLastFrameCentroids@STEXEMPLAR@@YAXPAUSTEXSkeletalTracker@1@IPAU_XMFLOAT4@@@Z  (line unknown)
 
-/* void __cdecl STEXEMPLAR::STEXSkeletalTracker_GetLastFrameCentroids(struct
-   STEXEMPLAR::STEXSkeletalTracker *,unsigned int,struct _XMFLOAT4 *) */
-
-void STEXEMPLAR::STEXSkeletalTracker_GetLastFrameCentroids
-               (STEXSkeletalTracker *param_1,uint param_2,_XMFLOAT4 *param_3)
+void _STEXSkeletalTracker_GetLastFrameCentroids_STEXEMPLAR__YAXPAUSTEXSkeletalTracker_1_IPAU_XMFLOAT4___Z
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29(param_1,param_2,param_3);
+  ulonglong uVar1;
+  
+  uVar1 = __savegprlr_29();
+  if ((uVar1 & 0xffffffff) == 0) {
+    _EXEMPLAR_RIP_STEXEMPLAR__YAXPADZZ(0xffffffff821e79e0,0xffffffff821f3330);
+  }
+  _GetLastFrameCentroids_CSkeletalTracker_STEXEMPLAR__QAAXIPAU_XMFLOAT4___Z(uVar1,param_2,param_3);
+  __restgprlr_29();
+  return;
 }
 
 
-// 82FD5F78  STEXSkeletalTracker_Reset  (line unknown)
+// 82FD5F78  ?STEXSkeletalTracker_Reset@STEXEMPLAR@@YAXPAUSTEXSkeletalTracker@1@@Z  (line unknown)
 
-/* void __cdecl STEXEMPLAR::STEXSkeletalTracker_Reset(struct STEXEMPLAR::STEXSkeletalTracker *) */
-
-void STEXEMPLAR::STEXSkeletalTracker_Reset(STEXSkeletalTracker *param_1)
+void _STEXSkeletalTracker_Reset_STEXEMPLAR__YAXPAUSTEXSkeletalTracker_1__Z(ulonglong param_1)
 
 {
-  if (param_1 == (STEXSkeletalTracker *)0x0) {
+  if ((param_1 & 0xffffffff) == 0) {
     _EXEMPLAR_RIP_STEXEMPLAR__YAXPADZZ(0xffffffff821e79e0,0xffffffff821f3330);
   }
-  CSkeletalTracker::Reset((CSkeletalTracker *)param_1);
+  _Reset_CSkeletalTracker_STEXEMPLAR__QAAXXZ(param_1);
   return;
 }
 

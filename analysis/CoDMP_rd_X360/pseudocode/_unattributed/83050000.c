@@ -59,6 +59,21 @@ void FUN_830574d4(void)
 }
 
 
+// 83057AB8  FUN_83057ab8  (line unknown)
+
+void FUN_83057ab8(void)
+
+{
+  int in_r12;
+  int unaff_r24;
+  
+  if (*(int *)(in_r12 + -0x6c) != 0) {
+    RtlLeaveCriticalSection(*(undefined4 *)(unaff_r24 + 0x580));
+  }
+  return;
+}
+
+
 // 83058738  FUN_83058738  (line unknown)
 
 void FUN_83058738(void)

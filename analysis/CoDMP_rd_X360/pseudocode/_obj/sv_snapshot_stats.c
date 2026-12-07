@@ -98,10 +98,14 @@ void _SV_AddModifiedStats__YAXW4ClientNum_t___Z(uint param_1)
   int iVar4;
   uint uStack00000014;
   int local_128;
-  undefined1 auStack_120 [56];
-  int local_e8 [2];
+  undefined1 auStack_120 [8];
+  undefined4 local_118;
+  int local_10c;
+  int local_e8;
+  int local_e4;
   undefined1 auStack_e0 [64];
   int local_a0;
+  int local_9c;
   undefined1 local_90;
   undefined1 auStack_8f [131];
   int local_c;
@@ -117,13 +121,13 @@ void _SV_AddModifiedStats__YAXW4ClientNum_t___Z(uint param_1)
     }
   }
   local_c = DAT_84715940 + uStack00000014 * 0x4e180;
-  local_e8[1] = 0;
+  local_e4 = 0;
   if (*(int *)(local_c + 0x4e044) == 0) {
     return;
   }
   bVar1 = false;
   local_a0 = 0;
-  local_e8[0] = 0;
+  local_e8 = 0;
   XMemSet(auStack_e0,0,0x40);
   _MSG_Init__YAXPAUmsg_t__PAEH_Z(auStack_120,auStack_e0,0x40);
   if ((0xc3ff < *(int *)(local_c + 0x4e040)) &&
@@ -134,44 +138,65 @@ void _SV_AddModifiedStats__YAXW4ClientNum_t___Z(uint param_1)
   if (0xc3ff < *(int *)(local_c + 0x4e040)) {
     *(undefined4 *)(local_c + 0x4e040) = 0;
   }
-  local_128 = *(int *)(local_c + 0x4e040);
   do {
-    if (0xc3ff < local_128) {
-LAB_828ca024:
-      local_90 = 0;
-                    /* WARNING: Subroutine does not return */
-      memset(auStack_8f,0,0x80);
-    }
-    iVar4 = _Com_BitCheckAssert__YAHQBIHH_Z(local_c + 0x4c7be,local_128,0xfffffff);
-    if (iVar4 == 0) {
-      if (bVar1) {
-        iVar4 = _SV_AddModifiedStatsWithinOffset__YAHW4ClientNum_t__HAAHPAUmsg_t___Z
-                          (uStack00000014,local_a0,local_e8,auStack_120);
-        if (iVar4 == 0) {
-          local_e8[1] = 1;
-          goto LAB_828ca024;
+    for (local_128 = *(int *)(local_c + 0x4e040); local_128 < 0xc400; local_128 = local_128 + 1) {
+      iVar4 = _Com_BitCheckAssert__YAHQBIHH_Z(local_c + 0x4c7be,local_128,0xfffffff);
+      if (iVar4 == 0) {
+        if (bVar1) {
+          iVar4 = _SV_AddModifiedStatsWithinOffset__YAHW4ClientNum_t__HAAHPAUmsg_t___Z
+                            (uStack00000014,local_a0,&local_e8,auStack_120);
+          if (iVar4 == 0) {
+            local_e4 = 1;
+            break;
+          }
+          bVar1 = false;
         }
-        bVar1 = false;
+      }
+      else if (bVar1) {
+        local_e8 = local_128;
+        if (local_128 - local_a0 == 0x3c) {
+          iVar4 = _SV_AddModifiedStatsWithinOffset__YAHW4ClientNum_t__HAAHPAUmsg_t___Z
+                            (uStack00000014,local_a0,&local_e8,auStack_120);
+          if (iVar4 == 0) {
+            local_e4 = 1;
+            break;
+          }
+          bVar1 = false;
+        }
+      }
+      else {
+        local_a0 = local_128;
+        local_e8 = local_128;
+        bVar1 = true;
       }
     }
-    else if (bVar1) {
-      local_e8[0] = local_128;
-      if (local_128 - local_a0 == 0x3c) {
-        iVar4 = _SV_AddModifiedStatsWithinOffset__YAHW4ClientNum_t__HAAHPAUmsg_t___Z
-                          (uStack00000014,local_a0,local_e8,auStack_120);
-        if (iVar4 == 0) {
-          local_e8[1] = 1;
-          goto LAB_828ca024;
-        }
-        bVar1 = false;
+    local_90 = 0;
+    memset(auStack_8f,0,0x80);
+    local_90 = 0x79;
+    local_9c = _Com_EncodeYEnc__YAHPAEHPADH_Z(local_118,local_10c,auStack_8f,0x80);
+    if ((local_9c == 0) && (0 < local_10c)) {
+      uVar2 = _va__YAPADPBDZZ(0xffffffff820c7bb8,local_10c);
+      cVar5 = Assert_MyHandler(0xffffffff820c7b60,0x220,0,0xffffffff8200143a,uVar2);
+      if (cVar5 == '\0') {
+        trapWord(0x1f,in_r0,0x16);
       }
     }
-    else {
-      local_a0 = local_128;
-      local_e8[0] = local_128;
-      bVar1 = true;
+    if (local_e4 != 0) {
+      *(int *)(DAT_84715940 + uStack00000014 * 0x4e180 + 0x4e040) = local_128;
+      goto LAB_828ca140;
     }
-    local_128 = local_128 + 1;
+    if (*(int *)(local_c + 0x4e040) == 0) {
+      *(undefined4 *)(local_c + 0x4e044) = 0;
+LAB_828ca140:
+      if (local_9c == 0) {
+        return;
+      }
+      _SV_SendServerCommand__YAXPAUclient_t__W4svscmd_type__PBDZZ
+                (DAT_84715940 + uStack00000014 * 0x4e180,1,0xffffffff820c7ba8,0x65,
+                 *(undefined4 *)(DAT_84715940 + uStack00000014 * 0x4e180 + 0x4e044),&local_90);
+      return;
+    }
+    *(undefined4 *)(local_c + 0x4e040) = 0;
   } while( true );
 }
 

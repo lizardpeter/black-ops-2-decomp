@@ -218,7 +218,7 @@ LAB_833a59e4:
   833A5A04  D00ACB40             stfs f0,-0x34c0(r10)
   833A5A08  4E800020             blr
 
-; 833A5A10  R_Perf_DrawTimers  (line unknown)
+; 833A5A10  ?R_Perf_DrawTimers@@YAXPAUPerfTimerFrameHistory@@PAUPerfTimerStyle@@@Z  (line unknown)
   833A5A10  7D8802A6             mfspr r12,LR
   833A5A14  9181FFF8             stw r12,-0x8(r1)
   833A5A18  FBC1FFE8             std r30,-0x18(r1)
@@ -1319,7 +1319,7 @@ LAB_833a6a48:
   833A6A6C  EBE1FFF0             ld r31,-0x10(r1)
   833A6A70  4E800020             blr
 
-; 833A6A78  R_Perf_GetFrameAverageAndMaxMs  (line unknown)
+; 833A6A78  ?R_Perf_GetFrameAverageAndMaxMs@@YAXPAUPerfTimerFrameHistory@@PAUPerfTimerStyle@@PAM2@Z  (line unknown)
   833A6A78  7D8802A6             mfspr r12,LR
   833A6A7C  9181FFF8             stw r12,-0x8(r1)
   833A6A80  9421FF90             stwu r1,-0x70(r1)

@@ -31,16 +31,24 @@ _GetArgumentInfo_CSchemaAccess__QAAJPAUSCHEMA_ARGUMENT_INFO___Z
 }
 
 
-// 83070100  GetConformanceInfo  (line unknown)
+// 83070100  ?GetConformanceInfo@CSchemaAccess@@QAAJPAUSCHEMA_CONFORMANCE_INFO@@@Z  (line unknown)
 
-/* public: long __cdecl CSchemaAccess::GetConformanceInfo(struct SCHEMA_CONFORMANCE_INFO *) */
-
-long __thiscall
-CSchemaAccess::GetConformanceInfo(CSchemaAccess *this,SCHEMA_CONFORMANCE_INFO *param_1)
+void _GetConformanceInfo_CSchemaAccess__QAAJPAUSCHEMA_CONFORMANCE_INFO___Z
+               (undefined8 param_1,longlong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29(this,param_1);
+  undefined8 uVar1;
+  longlong lVar2;
+  undefined4 local_30 [12];
+  
+  uVar1 = __savegprlr_29();
+  local_30[0] = 2;
+  lVar2 = _GetData_CBaseEndianBuffer__QAAJPAEPAK_Z(uVar1,param_2,local_30);
+  if (-1 < lVar2) {
+    lVar2 = _GetWord_CBaseEndianBuffer__QAAJPAG_Z(uVar1,param_2 + 2);
+  }
+  __restgprlr_29(lVar2);
+  return;
 }
 
 
@@ -60,78 +68,306 @@ _GetConformingInfo_CSchemaAccess__QAAJPAUSCHEMA_CONFORMING_INFO___Z
 }
 
 
-// 830701B8  GetUnionInfo  (line unknown)
+// 830701B8  ?GetUnionInfo@CSchemaAccess@@QAAJPAUSCHEMA_UNION_INFO@@PAG@Z  (line unknown)
 
-/* public: long __cdecl CSchemaAccess::GetUnionInfo(struct SCHEMA_UNION_INFO *,unsigned short *) */
-
-long __thiscall
-CSchemaAccess::GetUnionInfo(CSchemaAccess *this,SCHEMA_UNION_INFO *param_1,ushort *param_2)
+void _GetUnionInfo_CSchemaAccess__QAAJPAUSCHEMA_UNION_INFO__PAG_Z
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28(this,param_1,param_2);
+  undefined8 uVar1;
+  longlong lVar2;
+  undefined4 local_30 [12];
+  
+  uVar1 = __savegprlr_28();
+  local_30[0] = 2;
+  lVar2 = _GetData_CBaseEndianBuffer__QAAJPAEPAK_Z(uVar1,param_2,local_30);
+  if ((-1 < lVar2) && ((*(byte *)param_2 & 0x40) != 0)) {
+    lVar2 = _GetWord_CBaseEndianBuffer__QAAJPAG_Z(uVar1,param_3);
+  }
+  __restgprlr_28(lVar2);
+  return;
 }
 
 
 // 83070220  ?SkipScope@CSchemaAccess@@QAAJK@Z  (line unknown)
 
-void _SkipScope_CSchemaAccess__QAAJK_Z(void)
+/* WARNING: Restarted to delay deadcode elimination for space: stack */
+
+void _SkipScope_CSchemaAccess__QAAJK_Z(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  undefined4 uVar1;
+  byte bVar2;
+  byte bVar3;
+  undefined8 in_r0;
+  int iVar5;
+  longlong lVar4;
+  ushort uVar6;
+  uint uVar7;
+  byte local_50;
+  byte local_4f;
+  byte local_4e;
+  undefined1 uStack_4d;
+  ushort local_4c;
+  byte local_4a [2];
+  undefined1 local_48;
+  byte bStack_47;
+  uint local_44;
+  byte *local_40;
+  undefined1 auStack_3c [60];
+  
+  iVar5 = __savegprlr_27();
+  if ((param_2 & 0xffffffff) < 0x10) {
+    lVar4 = _GetDescriptor_CSchemaAccess__QAAJPAUSCHEMA_DESCRIPTOR___Z(iVar5,&local_4f);
+    if (-1 < lVar4) {
+      bVar2 = local_4f >> 2 & 3;
+      if ((bVar2 == 0) || ((bVar2 != 1 && (2 < bVar2)))) {
+LAB_8307046c:
+        trapWord(0x1f,in_r0,0x19);
+LAB_83070470:
+        lVar4 = -0x7fffbffb;
+      }
+      else {
+        lVar4 = _GetWord_CBaseEndianBuffer__QAAJPAG_Z(iVar5,&local_4c);
+        if (((-1 < lVar4) &&
+            ((((local_4f & 0x80) == 0 ||
+              (lVar4 = _GetArgumentInfo_CSchemaAccess__QAAJPAUSCHEMA_ARGUMENT_INFO___Z
+                                 (iVar5,&uStack_4d), -1 < lVar4)) &&
+             (((local_4f & 0x40) == 0 ||
+              (lVar4 = _GetWord_CBaseEndianBuffer__QAAJPAG_Z(iVar5,&local_4c), -1 < lVar4)))))) &&
+           (((local_4f & 0x20) == 0 ||
+            ((lVar4 = _GetConformingInfo_CSchemaAccess__QAAJPAUSCHEMA_CONFORMING_INFO___Z
+                                (iVar5,local_4a), -1 < lVar4 &&
+             (((local_4a[0] & 0x80) == 0 ||
+              (lVar4 = _GetWord_CBaseEndianBuffer__QAAJPAG_Z(iVar5,&local_4c), -1 < lVar4)))))))) {
+          if ((local_4f & 0xc) == 8) {
+            lVar4 = _GetUnionInfo_CSchemaAccess__QAAJPAUSCHEMA_UNION_INFO__PAG_Z
+                              (iVar5,&local_48,&local_4c);
+            bVar2 = bStack_47;
+            if (lVar4 < 0) goto LAB_83070480;
+          }
+          else {
+            bVar2 = 0;
+          }
+          uVar6 = 0;
+          do {
+            if ((local_4f & 0xc) == 8) {
+              if (uVar6 < bVar2) {
+                lVar4 = _GetByte_CBaseEndianBuffer__QAAJPAE_Z(iVar5,&local_4e);
+                if (lVar4 < 0) break;
+                uVar7 = 0;
+                if (local_4e != 0) {
+                  do {
+                    lVar4 = _GetWord_CBaseEndianBuffer__QAAJPAG_Z(iVar5,&local_4c);
+                    if (lVar4 < 0) goto LAB_83070480;
+                    uVar7 = uVar7 + 1;
+                  } while (uVar7 < local_4e);
+                }
+                lVar4 = _GetWord_CBaseEndianBuffer__QAAJPAG_Z(iVar5,&local_4c);
+                if (lVar4 < 0) break;
+                local_44 = (uint)local_4c;
+                lVar4 = _GetDataPointer_CBaseEndianBuffer__QAAJPAPAEPAK_Z(iVar5,&local_40,&local_44)
+                ;
+                if (lVar4 < 0) break;
+                local_50 = *local_40;
+              }
+              else {
+                lVar4 = _GetDescriptor_CSchemaAccess__QAAJPAUSCHEMA_DESCRIPTOR___Z(iVar5,&local_50);
+                if (lVar4 < 0) break;
+                if ((local_50 & 0xc) != 0xc) goto LAB_83070470;
+              }
+            }
+            else {
+              uVar1 = *(undefined4 *)(iVar5 + 0xc);
+              lVar4 = _GetDescriptor_CSchemaAccess__QAAJPAUSCHEMA_DESCRIPTOR___Z(iVar5,&local_50);
+              if (lVar4 < 0) break;
+              bVar3 = local_50 >> 2 & 3;
+              if (bVar3 == 0) {
+                if (((((local_50 & 0x80) != 0) &&
+                     (lVar4 = _GetArgumentInfo_CSchemaAccess__QAAJPAUSCHEMA_ARGUMENT_INFO___Z
+                                        (iVar5,&uStack_4d), lVar4 < 0)) ||
+                    (((local_50 & 0x40) != 0 &&
+                     (lVar4 = _GetWord_CBaseEndianBuffer__QAAJPAG_Z(iVar5,&local_4c), lVar4 < 0))))
+                   || (((local_50 & 0x20) != 0 &&
+                       ((lVar4 = _GetConformingInfo_CSchemaAccess__QAAJPAUSCHEMA_CONFORMING_INFO___Z
+                                           (iVar5,local_4a), lVar4 < 0 ||
+                        (((local_4a[0] & 0x80) != 0 &&
+                         (lVar4 = _GetWord_CBaseEndianBuffer__QAAJPAG_Z(iVar5,&local_4c), lVar4 < 0)
+                         ))))))) break;
+                if ((local_50 & 0x10) != 0) {
+                  lVar4 = _GetConformanceInfo_CSchemaAccess__QAAJPAUSCHEMA_CONFORMANCE_INFO___Z
+                                    (iVar5,auStack_3c);
+                  goto LAB_830704a0;
+                }
+              }
+              else if (bVar3 < 3) {
+                _SeekTo_CBaseEndianBuffer__QAAJK_Z(iVar5,uVar1);
+                lVar4 = _SkipScope_CSchemaAccess__QAAJK_Z(iVar5,param_2 + 1);
+LAB_830704a0:
+                if (lVar4 < 0) break;
+              }
+              else if (bVar3 != 3) goto LAB_8307046c;
+            }
+            if ((local_4f & 0xc) == 8) {
+              uVar6 = uVar6 + 1;
+            }
+          } while ((local_50 & 0xc) != 0xc);
+        }
+      }
+    }
+  }
+  else {
+    RtlDebugError(0xffffffff82220284,0xffffffff822204c0,param_2);
+    lVar4 = -0x7fffbffb;
+  }
+LAB_83070480:
+  __restgprlr_27(lVar4);
+  return;
 }
 
 
 // 83070570  ?GetSchemaEntry@CSchemaData@@QAAJKPAUSCHEMA_TABLE_ENTRY@@@Z  (line unknown)
 
-void _GetSchemaEntry_CSchemaData__QAAJKPAUSCHEMA_TABLE_ENTRY___Z(void)
+void _GetSchemaEntry_CSchemaData__QAAJKPAUSCHEMA_TABLE_ENTRY___Z
+               (undefined8 param_1,ulonglong param_2,void *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  int iVar2;
+  undefined8 uVar1;
+  
+  iVar2 = __savegprlr_29();
+  if ((param_2 & 0xffffffff) < (ulonglong)*(ushort *)(iVar2 + 0x28)) {
+    memcpy(param_3,(void *)((uint)*(ushort *)(iVar2 + 0x2a) * (int)param_2 + *(int *)(iVar2 + 0x30))
+           ,0x18);
+    uVar1 = 0;
+  }
+  else {
+    uVar1 = 0xffffffff80004005;
+  }
+  __restgprlr_29(uVar1);
+  return;
 }
 
 
 // 830705D8  ?GetSchemaData@CSchemaData@@QAAJPAUSCHEMA_TABLE_ENTRY@@HPAPAEPAK@Z  (line unknown)
 
-void _GetSchemaData_CSchemaData__QAAJPAUSCHEMA_TABLE_ENTRY__HPAPAEPAK_Z(void)
+void _GetSchemaData_CSchemaData__QAAJPAUSCHEMA_TABLE_ENTRY__HPAPAEPAK_Z
+               (undefined8 param_1,ushort *param_2,int param_3,int *param_4,uint *param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  int iVar1;
+  int iVar2;
+  
+  iVar2 = __savegprlr_27();
+  if (param_3 == 0) {
+    *param_5 = (uint)param_2[1];
+    iVar1 = *(int *)(param_2 + 4);
+  }
+  else {
+    *param_5 = (uint)*param_2;
+    iVar1 = *(int *)(param_2 + 2);
+  }
+  *param_4 = iVar1 + *(int *)(iVar2 + 0x34);
+  __restgprlr_27(0);
+  return;
 }
 
 
 // 83070640  ?LookupConstantFromTable@CSchemaData@@QAAJGPAK@Z  (line unknown)
 
-void _LookupConstantFromTable_CSchemaData__QAAJGPAK_Z(void)
+void _LookupConstantFromTable_CSchemaData__QAAJGPAK_Z
+               (undefined8 param_1,ulonglong param_2,undefined4 *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  int iVar2;
+  undefined8 uVar1;
+  
+  iVar2 = __savegprlr_29();
+  if ((ulonglong)*(ushort *)(iVar2 + 0x18) < (param_2 & 0xffff)) {
+    uVar1 = 0xffffffff80004005;
+  }
+  else {
+    *param_3 = *(undefined4 *)((int)((param_2 & 0xffff) << 2) + *(int *)(iVar2 + 0x40));
+    uVar1 = 0;
+  }
+  __restgprlr_29(uVar1);
+  return;
 }
 
 
 // 830706A0  ?Bind@CSchemaInMemory@@QAAJPAEK@Z  (line unknown)
 
-void _Bind_CSchemaInMemory__QAAJPAEK_Z(void)
+void _Bind_CSchemaInMemory__QAAJPAEK_Z(undefined8 param_1,void *param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  ushort uVar1;
+  ushort uVar2;
+  undefined8 in_r0;
+  void *_Dst;
+  int iVar3;
+  int iVar4;
+  undefined8 uVar5;
+  
+  _Dst = (void *)__savegprlr_28();
+  uVar5 = 0;
+  if ((param_3 & 0xffffffff) < 0x2d) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  memcpy(_Dst,param_2,0x2c);
+  iVar4 = (int)param_2 + 0x2c;
+  if ((*(uint *)((int)_Dst + 8) & 1) == 0) {
+    uVar1 = *(ushort *)((int)_Dst + 0x26);
+    if (uVar1 != 0) {
+      *(int *)((int)_Dst + 0x3c) = iVar4;
+      iVar4 = (uint)uVar1 + iVar4;
+    }
+    uVar2 = *(ushort *)((int)_Dst + 0x28);
+    *(int *)((int)_Dst + 0x2c) = iVar4;
+    iVar3 = (uint)*(ushort *)((int)_Dst + 0x2a) * (uint)uVar2;
+    iVar4 = (uint)uVar2 * 4 + iVar4;
+    *(int *)((int)_Dst + 0x30) = iVar4;
+    iVar4 = iVar3 + iVar4;
+    iVar3 = (((*(int *)((int)_Dst + 0x14) + (uint)uVar2 * -4) - (uint)uVar1) - iVar3) + -0x2c;
+    *(int *)((int)_Dst + 0x34) = iVar4;
+    *(int *)((int)_Dst + 0x38) = iVar3;
+    iVar3 = iVar3 + iVar4;
+    if (*(short *)((int)_Dst + 0x1a) != 4) {
+      trapWord(0x1f,in_r0,0x19);
+    }
+    *(int *)((int)_Dst + 0x40) = iVar3;
+    iVar3 = (uint)*(ushort *)((int)_Dst + 0x18) * (uint)*(ushort *)((int)_Dst + 0x1a) + iVar3;
+    *(int *)((int)_Dst + 0x44) = iVar3;
+    *(uint *)((int)_Dst + 0x48) = (uint)*(ushort *)((int)_Dst + 0x20) * 2 + iVar3;
+  }
+  else {
+    uVar5 = 0xffffffff80004005;
+  }
+  __restgprlr_28(uVar5);
+  return;
 }
 
 
-// 83070798  BindToSchema  (line unknown)
+// 83070798  ?BindToSchema@CSchemaAccess@@QAAJPAVCSchemaData@@KH@Z  (line unknown)
 
-/* public: long __cdecl CSchemaAccess::BindToSchema(class CSchemaData *,unsigned long,int) */
-
-long __thiscall
-CSchemaAccess::BindToSchema(CSchemaAccess *this,CSchemaData *param_1,ulong param_2,int param_3)
+void _BindToSchema_CSchemaAccess__QAAJPAVCSchemaData__KH_Z
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28(this,param_1,param_2,param_3);
+  int iVar2;
+  longlong lVar1;
+  undefined4 local_50;
+  undefined4 local_4c [3];
+  undefined1 auStack_40 [64];
+  
+  iVar2 = __savegprlr_28();
+  *(int *)(iVar2 + 0x14) = (int)param_2;
+  lVar1 = _GetSchemaEntry_CSchemaData__QAAJKPAUSCHEMA_TABLE_ENTRY___Z(param_2,param_3,auStack_40);
+  if ((-1 < lVar1) &&
+     (lVar1 = _GetSchemaData_CSchemaData__QAAJPAUSCHEMA_TABLE_ENTRY__HPAPAEPAK_Z
+                        (param_2,auStack_40,param_4,local_4c,&local_50), -1 < lVar1)) {
+    _Bind_CBaseEndianBuffer__QAAXPAEKKH_Z(iVar2,local_4c[0],local_50,local_50,1);
+  }
+  __restgprlr_28(lVar1);
+  return;
 }
 

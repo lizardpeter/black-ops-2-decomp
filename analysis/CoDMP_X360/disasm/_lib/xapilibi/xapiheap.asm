@@ -3,6 +3,42 @@
 ; 82B68CF8  HeapCreate  (line unknown)
   82B68CF8  7D8802A6             mfspr r12,LR
   82B68CFC  48197D41             bl 0x82d00a3c
+  82B68D00  9421FF90             stwu r1,-0x70(r1)
+  82B68D04  7C7D1B78             or r29,r3,r3
+  82B68D08  7C9E2378             or r30,r4,r4
+  82B68D0C  7CBF2B78             or r31,r5,r5
+  82B68D10  7DAD6B78             or r13,r13,r13
+  82B68D14  73AB0005             andi. r11,r29,0x5
+  82B68D18  3D400001             lis r10,0x1
+  82B68D1C  61631000             ori r3,r11,0x1000
+  82B68D20  7F1F5040             cmplw cr6,r31,r10
+  82B68D24  40980018             bge cr6,0x82b68d3c
+  82B68D28  2B1F0000             cmplwi cr6,r31,0x0
+  82B68D2C  409A000C             bne cr6,0x82b68d38
+  82B68D30  60630002             ori r3,r3,0x2
+  82B68D34  48000014             b 0x82b68d48
+LAB_82b68d38:
+  82B68D38  3FE00001             lis r31,0x1
+LAB_82b68d3c:
+  82B68D3C  7F1EF840             cmplw cr6,r30,r31
+  82B68D40  40990008             ble cr6,0x82b68d48
+  82B68D44  7FDFF378             or r31,r30,r30
+LAB_82b68d48:
+  82B68D48  39000000             li r8,0x0
+  82B68D4C  38E00000             li r7,0x0
+  82B68D50  7FC6F378             or r6,r30,r30
+  82B68D54  7FE5FB78             or r5,r31,r31
+  82B68D58  38800000             li r4,0x0
+  82B68D5C  48001D35             bl 0x82b6aa90
+  82B68D60  7C7F1B79             or. r31,r3,r3
+  82B68D64  4082000C             bne 0x82b68d70
+  82B68D68  38600008             li r3,0x8
+  82B68D6C  48008C45             bl 0x82b719b0
+LAB_82b68d70:
+  82B68D70  7DCE7378             or r14,r14,r14
+  82B68D74  7FE3FB78             or r3,r31,r31
+  82B68D78  38210070             addi r1,r1,0x70
+  82B68D7C  48197D10             b 0x82d00a8c
 
 ; 82B68D80  HeapDestroy  (line unknown)
   82B68D80  7D8802A6             mfspr r12,LR

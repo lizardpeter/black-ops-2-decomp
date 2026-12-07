@@ -22,13 +22,52 @@ void _SetJointFromExemplarCentroid_ST__YAXPAU__vector4__PBU2__Z(float *param_1,f
 
 // 82FD3DC0  ?DrawCentroid@ST@@YAXPAEU__vector4@@@Z  (line unknown)
 
-/* WARNING: Control flow encountered bad instruction data */
-
-void _DrawCentroid_ST__YAXPAEU__vector4___Z(void)
+void _DrawCentroid_ST__YAXPAEU__vector4___Z(longlong param_1)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  uint uVar1;
+  longlong lVar2;
+  ulonglong uVar3;
+  ulonglong uVar4;
+  ulonglong uVar5;
+  longlong lVar6;
+  ulonglong uVar7;
+  float in_vr1_32_0;
+  float in_vr1_32_1;
+  
+  uVar4 = (ulonglong)(uint)(int)((in_vr1_32_0 + 0.5) - 1.0);
+  uVar1 = (uint)(in_vr1_32_0 + 0.5 + 1.0);
+  uVar4 = -(ulonglong)(uVar4 < 0xffffffff80000000) & uVar4;
+  uVar3 = 0x13f;
+  if ((int)uVar1 < 0x140) {
+    uVar3 = (ulonglong)uVar1;
+  }
+  uVar1 = (uint)(in_vr1_32_1 + 0.5 + 1.0);
+  uVar7 = (ulonglong)uVar1;
+  uVar5 = (ulonglong)(uint)(int)((in_vr1_32_1 + 0.5) - 1.0);
+  uVar5 = -(ulonglong)(uVar5 < 0xffffffff80000000) & uVar5;
+  if (0xef < (int)uVar1) {
+    uVar7 = 0xef;
+  }
+  if ((int)uVar7 <= (int)uVar5) {
+    return;
+  }
+  lVar6 = uVar7 - uVar5;
+  param_1 = (uVar5 + (uVar5 & 0x3fffffff) * 4 & 0x3ffffff) * 0x40 + param_1;
+  do {
+    if ((int)uVar4 < (int)uVar3) {
+      lVar2 = uVar3 - uVar4;
+      uVar5 = uVar4;
+      do {
+        *(undefined1 *)((int)param_1 + (int)uVar5) = 4;
+        uVar5 = uVar5 + 1;
+        lVar2 = lVar2 + -1;
+      } while (lVar2 != 0);
+    }
+    lVar6 = lVar6 + -1;
+    param_1 = param_1 + 0x140;
+  } while (lVar6 != 0);
+  return;
 }
 
 
@@ -50,21 +89,524 @@ bool _RejectBadBodyHeight_ST__YAHMM_Z(double param_1,double param_2)
 
 // 82FD3F48  ??$PatternMatch@$00@ST@@YAEPAUD3DTexture@@IHHHHHHPAUBadBodyRejectionData@0@@Z  (line unknown)
 
-void ___PatternMatch__00_ST__YAEPAUD3DTexture__IHHHHHHPAUBadBodyRejectionData_0__Z(void)
+void ___PatternMatch__00_ST__YAEPAUD3DTexture__IHHHHHHPAUBadBodyRejectionData_0__Z
+               (undefined8 param_1,ulonglong param_2,longlong param_3,uint param_4,longlong param_5,
+               uint param_6,ulonglong param_7,ulonglong param_8)
 
 {
-                    /* WARNING: Subroutine does not return */
+  byte bVar1;
+  byte bVar2;
+  uint uVar3;
+  int iVar4;
+  int iVar5;
+  uint uVar6;
+  ulonglong uVar7;
+  int iVar9;
+  ulonglong uVar8;
+  ulonglong uVar10;
+  ulonglong uVar11;
+  ulonglong uVar12;
+  ulonglong uVar13;
+  ulonglong uVar14;
+  longlong lVar15;
+  uint uVar18;
+  ulonglong uVar16;
+  ulonglong uVar17;
+  int iVar19;
+  ulonglong uVar20;
+  ulonglong uVar21;
+  double dVar22;
+  double dVar23;
+  double dVar24;
+  double dVar25;
+  double dVar26;
+  double dVar27;
+  double dVar28;
+  uint in_stack_00000054;
+  uint local_148;
+  uint local_144;
+  uint local_140;
+  uint local_13c;
+  undefined1 auStack_108 [4];
+  int local_104;
+  ulonglong local_100;
+  ulonglong local_f8;
+  ulonglong local_f0;
+  ulonglong local_e8;
+  ulonglong local_e0;
+  ulonglong local_d8;
+  
   __savegprlr_14();
+  uVar7 = __savefpr_25();
+  if ((uVar7 & 0xffffffff) == 0) {
+    _wassert(L"pDownsampledDepthSegTexturePrevFrame",
+             L"e:\\xenon\\main_xdkfeb12\\core\\private\\xdk\\analog\\st\\api\\badbodyrejection.cpp",
+             0x77);
+  }
+  local_148 = (uint)param_3;
+  if (((int)local_148 < 0) || (0x13f < (int)local_148)) {
+    _wassert(L"leftShoulderX >= 0 && leftShoulderX < ST_PP_WIDTH",
+             L"e:\\xenon\\main_xdkfeb12\\core\\private\\xdk\\analog\\st\\api\\badbodyrejection.cpp",
+             0x78);
+  }
+  if (((int)param_4 < 0) || (0xef < (int)param_4)) {
+    _wassert(L"leftShoulderY >= 0 && leftShoulderY < ST_PP_HEIGHT",
+             L"e:\\xenon\\main_xdkfeb12\\core\\private\\xdk\\analog\\st\\api\\badbodyrejection.cpp",
+             0x79);
+  }
+  uVar18 = (uint)param_5;
+  if (((int)uVar18 < 0) || (0x13f < (int)uVar18)) {
+    _wassert(L"rightShoulderX >= 0 && rightShoulderX < ST_PP_WIDTH",
+             L"e:\\xenon\\main_xdkfeb12\\core\\private\\xdk\\analog\\st\\api\\badbodyrejection.cpp",
+             0x7a);
+  }
+  if (((int)param_6 < 0) || (0xef < (int)param_6)) {
+    _wassert(L"rightShoulderY >= 0 && rightShoulderY < ST_PP_HEIGHT",
+             L"e:\\xenon\\main_xdkfeb12\\core\\private\\xdk\\analog\\st\\api\\badbodyrejection.cpp",
+             0x7b);
+  }
+  if (((int)param_7 < 0) || (0x13f < (int)param_7)) {
+    _wassert(L"headX >= 0 && headX < ST_PP_WIDTH",
+             L"e:\\xenon\\main_xdkfeb12\\core\\private\\xdk\\analog\\st\\api\\badbodyrejection.cpp",
+             0x7c);
+  }
+  if (((int)param_8 < 0) || (0xef < (int)param_8)) {
+    _wassert(L"headY >= 0 && headY < ST_PP_HEIGHT",
+             L"e:\\xenon\\main_xdkfeb12\\core\\private\\xdk\\analog\\st\\api\\badbodyrejection.cpp",
+             0x7d);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    _wassert(L"PlayerProposalIndex > 0",
+             L"e:\\xenon\\main_xdkfeb12\\core\\private\\xdk\\analog\\st\\api\\badbodyrejection.cpp",
+             0x7e);
+  }
+  if ((ulonglong)in_stack_00000054 == 0) {
+    RtlAssert(0xffffffff821f2f70,0xffffffff821f2f88,0x83,0);
+  }
+  local_13c = local_148;
+  if ((int)uVar18 <= (int)local_148) {
+    local_13c = uVar18;
+    if ((int)uVar18 < (int)local_148) goto LAB_82fd40e8;
+  }
+  local_148 = uVar18;
+LAB_82fd40e8:
+  local_144 = param_4;
+  if ((int)param_4 <= (int)param_6) {
+    local_144 = param_6;
+  }
+  uVar20 = param_7 - param_3;
+  uVar16 = param_5 - param_7;
+  uVar14 = (local_144 - param_8) + 1;
+  if (((0 < (longlong)uVar20) && (0 < (int)uVar16)) && (0 < (int)uVar14)) {
+    D3DTexture_LockRect(uVar7,0,auStack_108,0,0x10);
+    trapWord(6,uVar16,0);
+    uVar17 = 0;
+    trapWord(6,uVar20,0);
+    trapWord(6,uVar14,0);
+    uVar13 = 0;
+    uVar12 = 0;
+    dVar22 = (double)(10.0 / (float)(longlong)(int)uVar14);
+    dVar23 = (double)(6.0 / (float)(longlong)(int)uVar16);
+    dVar24 = (double)(6.0 / (float)(longlong)(int)uVar20);
+    iVar19 = (int)param_2;
+    if ((param_8 & 0xffffffff) <= (ulonglong)local_144) {
+      local_140 = 0;
+      dVar25 = 6.5;
+      lVar15 = (param_8 + (param_8 & 0x3fffffff) * 4 & 0x3ffffff) * 0x40 +
+               (ulonglong)in_stack_00000054;
+      dVar26 = 0.5;
+      dVar27 = 0.0010000000474974513;
+      dVar28 = 5.9604644775390625e-08;
+      uVar11 = param_7;
+      while( true ) {
+        local_f8 = (ulonglong)local_140;
+        local_100 = uVar17;
+        if (dVar27 <= (double)ABS((float)((double)local_f8 * dVar22) -
+                                  (float)((double)uVar17 * dVar28))) {
+          _wassert(L"abs(diff) < x_Epsilon",
+                   L"e:\\xenon\\main_xdkfeb12\\core\\private\\xdk\\analog\\st\\api\\badbodyrejection.cpp"
+                   ,0xbb);
+        }
+        if (9 < uVar17 >> 0x18) {
+          _wassert(L"posY < BAD_BODY_REJECTION_BITMASK_HEIGHT",
+                   L"e:\\xenon\\main_xdkfeb12\\core\\private\\xdk\\analog\\st\\api\\badbodyrejection.cpp"
+                   ,0xbf);
+        }
+        iVar9 = (int)(uVar17 >> 0x18) * 0xd;
+        uVar21 = (ulonglong)local_13c;
+        uVar10 = 0x800000;
+        uVar18 = (uint)param_8;
+        iVar5 = (int)lVar15;
+        if (uVar21 <= (uVar11 & 0xffffffff)) {
+          uVar11 = 0;
+          do {
+            local_f0 = uVar10 & 0xffffffff;
+            local_e8 = uVar11 & 0xffffffff;
+            if (dVar27 <= (double)ABS((float)((double)(float)((double)local_e8 * dVar24) + dVar26) -
+                                      (float)((double)local_f0 * dVar28))) {
+              _wassert(L"abs(diff) < x_Epsilon",
+                       L"e:\\xenon\\main_xdkfeb12\\core\\private\\xdk\\analog\\st\\api\\badbodyrejection.cpp"
+                       ,0xd1);
+            }
+            if (0xc < (uVar10 & 0xffffffff) >> 0x18) {
+              _wassert(L"posX < BAD_BODY_REJECTION_BITMASK_WIDTH",
+                       L"e:\\xenon\\main_xdkfeb12\\core\\private\\xdk\\analog\\st\\api\\badbodyrejection.cpp"
+                       ,0xd5);
+            }
+            iVar4 = (int)((uVar10 & 0xffffffff) >> 0x18) + iVar9;
+            uVar10 = uVar10 + 0x6000000 / (uVar20 & 0xffffffff);
+            bVar1 = (&DAT_821f2d50)[iVar4];
+            bVar2 = (&DAT_821f2dd8)[iVar4];
+            if (0x13f < (uVar21 & 0xffffffff)) {
+              _XGRIP__YAXPADZZ("Assertion failure: %s\n","x < Width");
+            }
+            uVar6 = (uint)uVar21;
+            uVar3 = ((uVar6 & 7) + ((uint)((param_8 & 0xffffffff) << 2) & 0x18)) * 2;
+            uVar3 = ((uVar6 >> 5) +
+                    ((int)((param_8 & 0xffffffff) >> 5) +
+                    ((uint)((param_8 & 0xffffffff) >> 3) & 0x1ffffffc)) * 2) * 0x100 +
+                    ((uVar3 & 0xfffffff0) + (uVar18 & 1) * 8) * 2 + (uVar3 & 0xf) +
+                    (uVar18 & 8) * 0x10;
+            uVar13 = bVar2 + uVar13;
+            uVar11 = uVar11 + 1;
+            uVar8 = -(ulonglong)
+                     ((-(ulonglong)
+                        (param_2 ==
+                        ((ulonglong)
+                         *(ushort *)
+                          ((((uVar3 & 0xfffffe00) + (uVar18 & 0x10) * 0x10) * 2 + (uVar3 & 0x1c0)) *
+                           4 + ((uint)(((uVar21 & 0xfffffff8) + (param_8 & 0x7ffffffb) * 2 &
+                                       0xffffffff) << 3) & 0xc0) + (uVar3 & 0x3f) + local_104) & 3))
+                      & param_2) == (longlong)(int)(uint)bVar1 * (longlong)iVar19) &
+                    (ulonglong)bVar2;
+            uVar12 = uVar8 + uVar12;
+            *(byte *)(iVar5 + uVar6) = ((int)uVar8 == 0) + 1U | *(byte *)(iVar5 + uVar6);
+            uVar21 = uVar21 + 1;
+          } while ((uVar21 & 0xffffffff) <= (param_7 & 0xffffffff));
+          uVar11 = param_7 & 0xffffffff;
+        }
+        uVar10 = 0x6800000;
+        if ((uVar11 & 0xffffffff) <= (ulonglong)local_148) {
+          uVar21 = 0;
+          do {
+            local_e0 = uVar10 & 0xffffffff;
+            local_d8 = uVar21 & 0xffffffff;
+            if (dVar27 <= (double)ABS((float)((double)(float)((double)local_d8 * dVar23) + dVar25) -
+                                      (float)((double)local_e0 * dVar28))) {
+              _wassert(L"abs(diff ) < x_Epsilon",
+                       L"e:\\xenon\\main_xdkfeb12\\core\\private\\xdk\\analog\\st\\api\\badbodyrejection.cpp"
+                       ,0xfe);
+            }
+            if (0xc < (uVar10 & 0xffffffff) >> 0x18) {
+              _wassert(L"posX < BAD_BODY_REJECTION_BITMASK_WIDTH",
+                       L"e:\\xenon\\main_xdkfeb12\\core\\private\\xdk\\analog\\st\\api\\badbodyrejection.cpp"
+                       ,0x102);
+            }
+            iVar4 = (int)((uVar10 & 0xffffffff) >> 0x18) + iVar9;
+            uVar10 = uVar10 + 0x6000000 / (uVar16 & 0xffffffff);
+            bVar1 = (&DAT_821f2d50)[iVar4];
+            bVar2 = (&DAT_821f2dd8)[iVar4];
+            if (0x13f < (uVar11 & 0xffffffff)) {
+              _XGRIP__YAXPADZZ("Assertion failure: %s\n","x < Width");
+            }
+            uVar6 = (uint)uVar11;
+            uVar3 = ((uVar6 & 7) + ((uint)((param_8 & 0xffffffff) << 2) & 0x18)) * 2;
+            uVar3 = ((uVar6 >> 5) +
+                    ((int)((param_8 & 0xffffffff) >> 5) +
+                    ((uint)((param_8 & 0xffffffff) >> 3) & 0x1ffffffc)) * 2) * 0x100 +
+                    ((uVar3 & 0xfffffff0) + (uVar18 & 1) * 8) * 2 + (uVar3 & 0xf) +
+                    (uVar18 & 8) * 0x10;
+            uVar13 = bVar2 + uVar13;
+            uVar21 = uVar21 + 1;
+            uVar8 = -(ulonglong)
+                     ((-(ulonglong)
+                        (param_2 ==
+                        ((ulonglong)
+                         *(ushort *)
+                          ((((uVar3 & 0xfffffe00) + (uVar18 & 0x10) * 0x10) * 2 + (uVar3 & 0x1c0)) *
+                           4 + ((uint)(((uVar11 & 0xfffffff8) + (param_8 & 0x7ffffffb) * 2 &
+                                       0xffffffff) << 3) & 0xc0) + (uVar3 & 0x3f) + local_104) & 3))
+                      & param_2) == (longlong)(int)(uint)bVar1 * (longlong)iVar19) &
+                    (ulonglong)bVar2;
+            uVar12 = uVar8 + uVar12;
+            *(byte *)(iVar5 + uVar6) = ((int)uVar8 == 0) + 1U | *(byte *)(iVar5 + uVar6);
+            uVar11 = uVar11 + 1;
+          } while ((uVar11 & 0xffffffff) <= (ulonglong)local_148);
+          uVar11 = param_7 & 0xffffffff;
+        }
+        param_8 = param_8 + 1;
+        lVar15 = lVar15 + 0x140;
+        local_140 = local_140 + 1;
+        if ((ulonglong)local_144 < (param_8 & 0xffffffff)) break;
+        uVar17 = (ulonglong)(uint)((int)uVar17 + (int)(0xa000000 / (uVar14 & 0xffffffff)));
+      }
+      uVar7 = uVar7 & 0xffffffff;
+    }
+    D3DTexture_UnlockRect(uVar7,0);
+    if ((uVar13 & 0xffffffff) == 0) {
+      uVar13 = 1;
+    }
+    trapWord(6,uVar13,0);
+    *(char *)(iVar19 + in_stack_00000054 + 0x12c02) =
+         (char)(((uVar12 & 0xffffff) * 0x100 - uVar12 & 0xffffffff) / (uVar13 & 0xffffffff));
+    __restfpr_25();
+    __restgprlr_14();
+    return;
+  }
+  __restfpr_25(0);
+  __restgprlr_14();
+  return;
 }
 
 
 // 82FD4720  ??$PatternMatch@$0A@@ST@@YAEPAUD3DTexture@@IHHHHHHPAUBadBodyRejectionData@0@@Z  (line unknown)
 
-void ___PatternMatch__0A__ST__YAEPAUD3DTexture__IHHHHHHPAUBadBodyRejectionData_0__Z(void)
+void ___PatternMatch__0A__ST__YAEPAUD3DTexture__IHHHHHHPAUBadBodyRejectionData_0__Z
+               (undefined8 param_1,ulonglong param_2,longlong param_3,uint param_4,longlong param_5,
+               uint param_6,ulonglong param_7,ulonglong param_8)
 
 {
-                    /* WARNING: Subroutine does not return */
+  byte bVar1;
+  byte bVar2;
+  uint uVar3;
+  int iVar4;
+  ulonglong uVar5;
+  ulonglong uVar6;
+  int iVar7;
+  ulonglong uVar8;
+  ulonglong uVar9;
+  ulonglong uVar10;
+  ulonglong uVar11;
+  ulonglong uVar12;
+  ulonglong uVar13;
+  uint uVar16;
+  ulonglong uVar14;
+  ulonglong uVar15;
+  ulonglong uVar17;
+  uint uVar18;
+  double dVar19;
+  double dVar20;
+  double dVar21;
+  double dVar22;
+  double dVar23;
+  double dVar24;
+  double dVar25;
+  uint local_148;
+  uint local_144;
+  uint local_140;
+  uint local_13c;
+  undefined1 auStack_108 [4];
+  int local_104;
+  ulonglong local_100;
+  ulonglong local_f8;
+  ulonglong local_f0;
+  ulonglong local_e8;
+  ulonglong local_e0;
+  ulonglong local_d8;
+  
   __savegprlr_14();
+  uVar6 = __savefpr_25();
+  if ((uVar6 & 0xffffffff) == 0) {
+    _wassert(L"pDownsampledDepthSegTexturePrevFrame",
+             L"e:\\xenon\\main_xdkfeb12\\core\\private\\xdk\\analog\\st\\api\\badbodyrejection.cpp",
+             0x77);
+  }
+  local_148 = (uint)param_3;
+  if (((int)local_148 < 0) || (0x13f < (int)local_148)) {
+    _wassert(L"leftShoulderX >= 0 && leftShoulderX < ST_PP_WIDTH",
+             L"e:\\xenon\\main_xdkfeb12\\core\\private\\xdk\\analog\\st\\api\\badbodyrejection.cpp",
+             0x78);
+  }
+  if (((int)param_4 < 0) || (0xef < (int)param_4)) {
+    _wassert(L"leftShoulderY >= 0 && leftShoulderY < ST_PP_HEIGHT",
+             L"e:\\xenon\\main_xdkfeb12\\core\\private\\xdk\\analog\\st\\api\\badbodyrejection.cpp",
+             0x79);
+  }
+  uVar16 = (uint)param_5;
+  if (((int)uVar16 < 0) || (0x13f < (int)uVar16)) {
+    _wassert(L"rightShoulderX >= 0 && rightShoulderX < ST_PP_WIDTH",
+             L"e:\\xenon\\main_xdkfeb12\\core\\private\\xdk\\analog\\st\\api\\badbodyrejection.cpp",
+             0x7a);
+  }
+  if (((int)param_6 < 0) || (0xef < (int)param_6)) {
+    _wassert(L"rightShoulderY >= 0 && rightShoulderY < ST_PP_HEIGHT",
+             L"e:\\xenon\\main_xdkfeb12\\core\\private\\xdk\\analog\\st\\api\\badbodyrejection.cpp",
+             0x7b);
+  }
+  if (((int)param_7 < 0) || (0x13f < (int)param_7)) {
+    _wassert(L"headX >= 0 && headX < ST_PP_WIDTH",
+             L"e:\\xenon\\main_xdkfeb12\\core\\private\\xdk\\analog\\st\\api\\badbodyrejection.cpp",
+             0x7c);
+  }
+  if (((int)param_8 < 0) || (0xef < (int)param_8)) {
+    _wassert(L"headY >= 0 && headY < ST_PP_HEIGHT",
+             L"e:\\xenon\\main_xdkfeb12\\core\\private\\xdk\\analog\\st\\api\\badbodyrejection.cpp",
+             0x7d);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    _wassert(L"PlayerProposalIndex > 0",
+             L"e:\\xenon\\main_xdkfeb12\\core\\private\\xdk\\analog\\st\\api\\badbodyrejection.cpp",
+             0x7e);
+  }
+  local_13c = local_148;
+  if (((int)local_148 < (int)uVar16) || (local_13c = uVar16, (int)local_148 <= (int)uVar16)) {
+    local_148 = uVar16;
+  }
+  local_144 = param_4;
+  if ((int)param_4 <= (int)param_6) {
+    local_144 = param_6;
+  }
+  uVar17 = param_7 - param_3;
+  uVar14 = param_5 - param_7;
+  uVar13 = (local_144 - param_8) + 1;
+  if (((0 < (longlong)uVar17) && (0 < (int)uVar14)) && (0 < (int)uVar13)) {
+    D3DTexture_LockRect(uVar6,0,auStack_108,0,0x10);
+    trapWord(6,uVar14,0);
+    uVar15 = 0;
+    trapWord(6,uVar17,0);
+    trapWord(6,uVar13,0);
+    uVar12 = 0;
+    uVar11 = 0;
+    dVar19 = (double)(10.0 / (float)(longlong)(int)uVar13);
+    dVar20 = (double)(6.0 / (float)(longlong)(int)uVar14);
+    dVar21 = (double)(6.0 / (float)(longlong)(int)uVar17);
+    if ((param_8 & 0xffffffff) <= (ulonglong)local_144) {
+      local_140 = 0;
+      dVar22 = 6.5;
+      dVar23 = 0.5;
+      dVar24 = 0.0010000000474974513;
+      dVar25 = 5.9604644775390625e-08;
+      while( true ) {
+        local_f8 = (ulonglong)local_140;
+        local_100 = uVar15;
+        if (dVar24 <= (double)ABS((float)((double)local_f8 * dVar19) -
+                                  (float)((double)uVar15 * dVar25))) {
+          _wassert(L"abs(diff) < x_Epsilon",
+                   L"e:\\xenon\\main_xdkfeb12\\core\\private\\xdk\\analog\\st\\api\\badbodyrejection.cpp"
+                   ,0xbb);
+        }
+        if (9 < uVar15 >> 0x18) {
+          _wassert(L"posY < BAD_BODY_REJECTION_BITMASK_HEIGHT",
+                   L"e:\\xenon\\main_xdkfeb12\\core\\private\\xdk\\analog\\st\\api\\badbodyrejection.cpp"
+                   ,0xbf);
+        }
+        iVar7 = (int)(uVar15 >> 0x18) * 0xd;
+        uVar8 = 0x800000;
+        uVar16 = (uint)param_8;
+        if ((ulonglong)local_13c <= (param_7 & 0xffffffff)) {
+          uVar9 = 0;
+          uVar18 = local_13c;
+          do {
+            local_f0 = uVar8 & 0xffffffff;
+            local_e8 = uVar9 & 0xffffffff;
+            if (dVar24 <= (double)ABS((float)((double)(float)((double)local_e8 * dVar21) + dVar23) -
+                                      (float)((double)local_f0 * dVar25))) {
+              _wassert(L"abs(diff) < x_Epsilon",
+                       L"e:\\xenon\\main_xdkfeb12\\core\\private\\xdk\\analog\\st\\api\\badbodyrejection.cpp"
+                       ,0xd1);
+            }
+            if (0xc < (uVar8 & 0xffffffff) >> 0x18) {
+              _wassert(L"posX < BAD_BODY_REJECTION_BITMASK_WIDTH",
+                       L"e:\\xenon\\main_xdkfeb12\\core\\private\\xdk\\analog\\st\\api\\badbodyrejection.cpp"
+                       ,0xd5);
+            }
+            iVar4 = (int)((uVar8 & 0xffffffff) >> 0x18) + iVar7;
+            uVar8 = uVar8 + 0x6000000 / (uVar17 & 0xffffffff);
+            bVar1 = (&DAT_821f2d50)[iVar4];
+            bVar2 = (&DAT_821f2dd8)[iVar4];
+            if (0x13f < uVar18) {
+              _XGRIP__YAXPADZZ("Assertion failure: %s\n","x < Width");
+            }
+            uVar3 = ((uVar18 & 7) + ((uint)((param_8 & 0xffffffff) << 2) & 0x18)) * 2;
+            uVar10 = (ulonglong)uVar18;
+            uVar3 = ((uVar18 >> 5) +
+                    ((int)((param_8 & 0xffffffff) >> 5) +
+                    ((uint)((param_8 & 0xffffffff) >> 3) & 0x1ffffffc)) * 2) * 0x100 +
+                    ((uVar3 & 0xfffffff0) + (uVar16 & 1) * 8) * 2 + (uVar3 & 0xf) +
+                    (uVar16 & 8) * 0x10;
+            uVar18 = uVar18 + 1;
+            uVar12 = bVar2 + uVar12;
+            uVar9 = uVar9 + 1;
+            uVar11 = (-(ulonglong)
+                       ((-(ulonglong)
+                          (param_2 ==
+                          ((ulonglong)
+                           *(ushort *)
+                            ((((uVar3 & 0xfffffe00) + (uVar16 & 0x10) * 0x10) * 2 + (uVar3 & 0x1c0))
+                             * 4 + ((uint)(((uVar10 & 0xfffffff8) + (param_8 & 0x7ffffffb) * 2 &
+                                           0xffffffff) << 3) & 0xc0) + (uVar3 & 0x3f) + local_104) &
+                          3)) & param_2) == (longlong)(int)(uint)bVar1 * (longlong)(int)param_2) &
+                     (ulonglong)bVar2) + uVar11;
+          } while ((ulonglong)uVar18 <= (param_7 & 0xffffffff));
+        }
+        uVar8 = 0x6800000;
+        if ((param_7 & 0xffffffff) <= (ulonglong)local_148) {
+          uVar10 = 0;
+          uVar9 = param_7;
+          do {
+            local_d8 = uVar8 & 0xffffffff;
+            local_e0 = uVar10 & 0xffffffff;
+            if (dVar24 <= (double)ABS((float)((double)(float)((double)local_e0 * dVar20) + dVar22) -
+                                      (float)((double)local_d8 * dVar25))) {
+              _wassert(L"abs(diff ) < x_Epsilon",
+                       L"e:\\xenon\\main_xdkfeb12\\core\\private\\xdk\\analog\\st\\api\\badbodyrejection.cpp"
+                       ,0xfe);
+            }
+            if (0xc < (uVar8 & 0xffffffff) >> 0x18) {
+              _wassert(L"posX < BAD_BODY_REJECTION_BITMASK_WIDTH",
+                       L"e:\\xenon\\main_xdkfeb12\\core\\private\\xdk\\analog\\st\\api\\badbodyrejection.cpp"
+                       ,0x102);
+            }
+            iVar4 = (int)((uVar8 & 0xffffffff) >> 0x18) + iVar7;
+            uVar8 = uVar8 + 0x6000000 / (uVar14 & 0xffffffff);
+            bVar1 = (&DAT_821f2d50)[iVar4];
+            bVar2 = (&DAT_821f2dd8)[iVar4];
+            if (0x13f < (uVar9 & 0xffffffff)) {
+              _XGRIP__YAXPADZZ("Assertion failure: %s\n","x < Width");
+            }
+            uVar18 = (((uint)uVar9 & 7) + ((uint)((param_8 & 0xffffffff) << 2) & 0x18)) * 2;
+            uVar5 = uVar9 & 0xfffffff8;
+            uVar18 = (((uint)uVar9 >> 5) +
+                     ((int)((param_8 & 0xffffffff) >> 5) +
+                     ((uint)((param_8 & 0xffffffff) >> 3) & 0x1ffffffc)) * 2) * 0x100 +
+                     ((uVar18 & 0xfffffff0) + (uVar16 & 1) * 8) * 2 + (uVar18 & 0xf) +
+                     (uVar16 & 8) * 0x10;
+            uVar9 = uVar9 + 1;
+            uVar12 = bVar2 + uVar12;
+            uVar10 = uVar10 + 1;
+            uVar11 = (-(ulonglong)
+                       ((-(ulonglong)
+                          (param_2 ==
+                          ((ulonglong)
+                           *(ushort *)
+                            ((((uVar18 & 0xfffffe00) + (uVar16 & 0x10) * 0x10) * 2 +
+                             (uVar18 & 0x1c0)) * 4 +
+                             ((uint)((uVar5 + (param_8 & 0x7ffffffb) * 2 & 0xffffffff) << 3) & 0xc0)
+                             + (uVar18 & 0x3f) + local_104) & 3)) & param_2) ==
+                       (longlong)(int)(uint)bVar1 * (longlong)(int)param_2) & (ulonglong)bVar2) +
+                     uVar11;
+          } while ((uVar9 & 0xffffffff) <= (ulonglong)local_148);
+        }
+        param_8 = param_8 + 1;
+        local_140 = local_140 + 1;
+        if ((ulonglong)local_144 < (param_8 & 0xffffffff)) break;
+        uVar15 = (ulonglong)(uint)((int)uVar15 + (int)(0xa000000 / (uVar13 & 0xffffffff)));
+      }
+      uVar6 = uVar6 & 0xffffffff;
+    }
+    D3DTexture_UnlockRect(uVar6,0);
+    if ((uVar12 & 0xffffffff) == 0) {
+      uVar12 = 1;
+    }
+    trapWord(6,uVar12,0);
+    __restfpr_25(((uVar11 & 0xffffff) * 0x100 - uVar11 & 0xffffffff) / (uVar12 & 0xffffffff) & 0xff)
+    ;
+    __restgprlr_14();
+    return;
+  }
+  __restfpr_25(0);
+  __restgprlr_14();
+  return;
 }
 
 
@@ -99,22 +641,548 @@ byte _RejectBadBodyShape_ST__YAHPAUD3DTexture__IIHHHHHHPAUBadBodyRejectionData_1
 
 // 82FD4EF8  ?IsLikelyGoodPlayer@ST@@YAHIKPAW4PLAYER_TRACKING_STATE@@QBQAU_XMFLOAT4@@QAIPAUProposalStats@1@PAUD3DTexture@@PAUBadBodyRejectionData@1@@Z  (line unknown)
 
+/* WARNING: Restarted to delay deadcode elimination for space: stack */
+
 void _IsLikelyGoodPlayer_ST__YAHIKPAW4PLAYER_TRACKING_STATE__QBQAU_XMFLOAT4__QAIPAUProposalStats_1_PAUD3DTexture__PAUBadBodyRejectionData_1__Z
-               (void)
+               (undefined8 param_1,ulonglong param_2,int param_3,int param_4,uint *param_5,
+               longlong param_6,undefined4 param_7,ulonglong param_8)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_14();
+  uint uVar1;
+  uint uVar2;
+  float *pfVar3;
+  int iVar4;
+  int iVar5;
+  bool bVar6;
+  bool bVar7;
+  bool bVar8;
+  bool bVar9;
+  bool bVar10;
+  bool bVar11;
+  undefined4 uVar13;
+  int iVar14;
+  undefined4 uVar15;
+  int iVar16;
+  undefined8 uVar12;
+  uint uVar17;
+  float *pfVar19;
+  ulonglong uVar18;
+  longlong lVar20;
+  longlong lVar21;
+  undefined1 uVar23;
+  ulonglong uVar22;
+  float *pfVar24;
+  float *pfVar25;
+  float *pfVar26;
+  bool bVar27;
+  longlong lVar28;
+  double dVar29;
+  double dVar30;
+  undefined1 in_vs33 [16];
+  undefined1 auVar31 [16];
+  undefined1 auVar32 [16];
+  undefined1 auVar33 [16];
+  undefined1 auVar34 [16];
+  undefined1 auVar35 [16];
+  undefined1 auVar36 [16];
+  undefined1 auVar37 [16];
+  undefined1 auVar38 [16];
+  undefined1 local_110 [16];
+  undefined1 local_100 [16];
+  undefined1 local_f0 [16];
+  undefined1 local_e0 [16];
+  
+  uVar13 = __savegprlr_14();
+  iVar16 = (int)((param_2 & 0xffffffff) << 2);
+  pfVar3 = *(float **)(iVar16 + param_4);
+  iVar14 = _IsPlayerProposedStatically_ST__YAHI_Z();
+  pfVar19 = (float *)((uint)pfVar3 & 0xfffffff0);
+  dVar29 = 0.0;
+  bVar9 = true;
+  if ((((*pfVar19 == 0.0) && (pfVar19[1] == 0.0)) && (pfVar19[2] == 0.0)) ||
+     (bVar10 = true, 4 < *param_5)) {
+    bVar10 = false;
+  }
+  pfVar24 = pfVar3 + 4;
+  pfVar19 = (float *)((uint)pfVar24 & 0xfffffff0);
+  if ((((*pfVar19 == 0.0) && (pfVar19[1] == 0.0)) && (pfVar19[2] == 0.0)) ||
+     (bVar11 = true, 4 < param_5[1])) {
+    bVar11 = false;
+  }
+  pfVar19 = (float *)((uint)(pfVar3 + 8) & 0xfffffff0);
+  if ((((*pfVar19 == 0.0) && (pfVar19[1] == 0.0)) && (pfVar19[2] == 0.0)) ||
+     (bVar27 = true, 4 < param_5[2])) {
+    bVar27 = false;
+  }
+  pfVar25 = pfVar3 + 0x54;
+  pfVar19 = (float *)((uint)pfVar25 & 0xfffffff0);
+  if ((((*pfVar19 == 0.0) && (pfVar19[1] == 0.0)) && (pfVar19[2] == 0.0)) ||
+     (local_100._0_4_ = 0, local_100._4_4_ = param_5[0x15], 7.5 <= (double)local_100._0_8_)) {
+LAB_82fd50d4:
+    bVar6 = false;
+  }
+  else {
+    pfVar19 = (float *)((uint)(pfVar3 + 0x58) & 0xfffffff0);
+    if (((*pfVar19 == 0.0) && (pfVar19[1] == 0.0)) && (pfVar19[2] == 0.0)) goto LAB_82fd50d4;
+    bVar6 = true;
+    local_100._0_4_ = 0;
+    local_100._4_4_ = param_5[0x16];
+    if (7.5 <= (double)local_100._0_8_) goto LAB_82fd50d4;
+  }
+  local_100._0_4_ = 0;
+  local_100._4_4_ = param_5[0xc];
+  if (12.0 < (double)local_100._0_8_) {
+LAB_82fd511c:
+    bVar7 = false;
+  }
+  else {
+    local_100._0_4_ = 0;
+    local_100._4_4_ = param_5[0xd];
+    if ((12.0 < (double)local_100._0_8_) || (bVar7 = true, NAN((double)local_100._0_8_)))
+    goto LAB_82fd511c;
+  }
+  pfVar19 = (float *)((uint)(pfVar3 + 0x74) & 0xfffffff0);
+  if (((*pfVar19 != 0.0) || (pfVar19[1] != 0.0)) || (bVar8 = false, pfVar19[2] != 0.0)) {
+    bVar8 = true;
+  }
+  pfVar26 = pfVar3 + 0x78;
+  pfVar19 = (float *)((uint)pfVar26 & 0xfffffff0);
+  if (((*pfVar19 == 0.0) && (pfVar19[1] == 0.0)) && (pfVar19[2] == 0.0)) {
+    bVar9 = false;
+  }
+  iVar5 = (int)param_8;
+  if ((param_8 & 0xffffffff) != 0) {
+    iVar4 = (int)param_2 + iVar5;
+    *(undefined1 *)(iVar4 + 0x12c00) = 0;
+    *(undefined1 *)(iVar4 + 0x12c03) = 0;
+    uVar15 = _IsPlayerProposedStatically_ST__YAHI_Z(uVar13);
+    lVar20 = param_6 + -4;
+    *(undefined4 *)((int)((param_2 + 0x4b05 & 0xffffffff) << 2) + iVar5) = uVar15;
+    lVar21 = (param_2 + (param_2 & 0x3fffffff) * 4 & 0x1fffffff) * 8 + param_8 + 0x12c1c;
+    lVar28 = 10;
+    do {
+      lVar20 = lVar20 + 4;
+      lVar21 = lVar21 + 4;
+      *(undefined4 *)lVar21 = *(undefined4 *)lVar20;
+      lVar28 = lVar28 + -1;
+    } while (lVar28 != 0);
+    _DrawCentroid_ST__YAXPAEU__vector4___Z(param_8);
+    _DrawCentroid_ST__YAXPAEU__vector4___Z();
+    _DrawCentroid_ST__YAXPAEU__vector4___Z();
+    _DrawCentroid_ST__YAXPAEU__vector4___Z();
+    _DrawCentroid_ST__YAXPAEU__vector4___Z();
+    _DrawCentroid_ST__YAXPAEU__vector4___Z();
+    in_vs33 = *(undefined1 (*) [16])((uint)pfVar26 & 0xfffffff0);
+    _DrawCentroid_ST__YAXPAEU__vector4___Z();
+  }
+  if ((*(int *)(iVar16 + param_3) == 2) && (iVar14 != 0)) {
+    iVar16 = _ST_IsSeated__YAHXZ();
+    pfVar19 = (float *)param_6;
+    if ((((iVar16 != 0) && (((pfVar19[4] <= 31.0 && (pfVar19[2] <= 45.0)) && (pfVar19[7] <= 30.0))))
+        && ((pfVar19[9] <= 15.0 && (1.0 <= *pfVar19)))) ||
+       ((pfVar19[4] <= 26.0 && (((pfVar19[2] <= 40.0 && (pfVar19[7] <= 40.0)) && (1.0 <= *pfVar19)))
+        ))) goto LAB_82fd5308;
+LAB_82fd5748:
+    if ((param_8 & 0xffffffff) != 0) {
+      uVar23 = 1;
+LAB_82fd5754:
+      *(undefined1 *)((int)param_2 + iVar5 + 0x12c00) = uVar23;
+    }
+  }
+  else {
+LAB_82fd5308:
+    if ((((!bVar10) && (!bVar11)) || (!bVar27)) || ((!bVar6 || (!bVar7)))) goto LAB_82fd5748;
+    _GetFloorPlane_ST__YA_AU__vector4__XZ();
+    auVar35 = ZEXT416(0);
+    auVar37 = auVar35 | auVar35 << 0x20 | auVar35 << 0x40 | auVar35 << 0x60;
+    auVar35 = vectorCompareEqualToFloatingPoint
+                        ((in_vs33 >> ZEXT116(0x60)) << 0x60 |
+                         (in_vs33 >> ZEXT116(0x40) & (undefined1  [16])0xffffffff) << 0x40 |
+                         (in_vs33 >> ZEXT116(0x20)) << 0x20 |
+                         in_vs33 >> ZEXT116(0x60) & (undefined1  [16])0xffffffff,
+                         (auVar37 >> ZEXT116(0x60)) << 0x60 |
+                         (auVar37 >> ZEXT116(0x40) & (undefined1  [16])0xffffffff) << 0x40 |
+                         (auVar37 >> ZEXT116(0x20)) << 0x20 |
+                         auVar37 >> ZEXT116(0x60) & (undefined1  [16])0xffffffff);
+    local_100 = in_vs33;
+    if ((auVar35 != ~ZEXT116(0)) && (iVar14 != 0)) {
+      local_100._12_4_ = in_vs33._12_4_;
+      local_100._0_12_ = in_vs33._0_12_;
+      local_100._12_4_ = (float)local_100._12_4_ * 0.001;
+      _SetJointFromExemplarCentroid_ST__YAXPAU__vector4__PBU2__Z(local_110,pfVar3 + 0x30);
+      _SetJointFromExemplarCentroid_ST__YAXPAU__vector4__PBU2__Z(local_f0,pfVar3 + 0x34);
+      auVar35 = vectorUnpackD3D(auVar37,4);
+      auVar35 = auVar35 >> ZEXT116(0);
+      auVar34 = auVar35 & (undefined1  [16])0xffffffff | auVar35 << 0x20 |
+                (auVar35 & (undefined1  [16])0xffffffff) << 0x40 | auVar35 << 0x60;
+      auVar35 = ZEXT116(0) * (undefined1  [16])0x20;
+      auVar31 = ZEXT116(1) * (ZEXT416(0xffffffff) << 0x60) |
+                ZEXT116(1) * (ZEXT416(0xffffffff) << 0x40) |
+                ZEXT116(1) * (ZEXT416(0xffffffff) << 0x20) | ZEXT116(0) * ZEXT416(0xffffffff);
+      auVar33 = ZEXT116(0) * (undefined1  [16])0x20;
+      auVar32 = ZEXT116(1) * (ZEXT416(0xffffffff) << 0x60) |
+                ZEXT116(1) * (ZEXT416(0xffffffff) << 0x40) |
+                ZEXT116(1) * (ZEXT416(0xffffffff) << 0x20) | ZEXT116(0) * ZEXT416(0xffffffff);
+      auVar35 = vectorDotProduct4FloatingPoint
+                          (in_vs33,auVar34 & ~auVar31 |
+                                   (local_f0 << auVar35 |
+                                   (local_f0 >>
+                                   (ZEXT116(0) * (undefined1  [16])0xffffffffffffffe0 +
+                                    (undefined1  [16])0x80 & (undefined1  [16])0x7f)) *
+                                   ZEXT116(auVar35 != (undefined1  [16])0x0)) & auVar31);
+      auVar33 = vectorDotProduct4FloatingPoint
+                          (in_vs33,auVar34 & ~auVar32 |
+                                   (local_110 << auVar33 |
+                                   (local_110 >>
+                                   (ZEXT116(0) * (undefined1  [16])0xffffffffffffffe0 +
+                                    (undefined1  [16])0x80 & (undefined1  [16])0x7f)) *
+                                   ZEXT116(auVar33 != (undefined1  [16])0x0)) & auVar32);
+      local_f0._0_4_ = auVar33._0_4_;
+      if ((0.15 <= (float)local_f0._0_4_) &&
+         (local_f0._0_4_ = auVar35._0_4_, bVar27 = 0.15 <= (float)local_f0._0_4_, local_f0 = auVar35
+         , bVar27)) goto LAB_82fd5404;
+LAB_82fd53f4:
+      if ((param_8 & 0xffffffff) == 0) goto LAB_82fd575c;
+      uVar23 = 2;
+      goto LAB_82fd5754;
+    }
+LAB_82fd5404:
+    _SetJointFromExemplarCentroid_ST__YAXPAU__vector4__PBU2__Z(local_f0,pfVar25);
+    _SetJointFromExemplarCentroid_ST__YAXPAU__vector4__PBU2__Z(local_100,pfVar3 + 0x58);
+    auVar35 = ZEXT416(1);
+    auVar38 = vectorConvertFromSignedFixedPointWord
+                        (auVar35 | auVar35 << 0x20 | auVar35 << 0x40 | auVar35 << 0x60,1);
+    auVar35 = vectorSubtractFloatingPoint(local_f0,local_100);
+    auVar34 = vectorDotProduct3FloatingPoint(auVar35,auVar35);
+    auVar35 = vectorReciprocalSquareRootEstimateFloatingPoint(auVar34);
+    auVar32 = vectorMultiplyFloatingPoint(auVar34,auVar38);
+    auVar33 = vectorCompareEqualToFloatingPoint(auVar34,auVar37);
+    auVar31 = vectorMultiplyFloatingPoint(auVar35,auVar35);
+    auVar31 = vectorNegativeMultiplySubtractFloatingPoint(auVar32,auVar31,auVar38);
+    auVar35 = vectorMultiplyAddFloatingPoint(auVar35,auVar31,auVar35);
+    auVar35 = vectorMultiplyFloatingPoint(auVar34,auVar35);
+    local_e0 = vectorConditionalSelect(auVar35,auVar34,auVar33);
+    dVar30 = dVar29;
+    if ((bVar10) && (bVar8)) {
+      _SetJointFromExemplarCentroid_ST__YAXPAU__vector4__PBU2__Z(local_100,pfVar3);
+      _SetJointFromExemplarCentroid_ST__YAXPAU__vector4__PBU2__Z(local_110,pfVar3 + 0x74);
+      auVar35._0_4_ = iVar14;
+      auVar35._4_4_ = local_110._4_4_;
+      auVar35._8_8_ = local_110._8_8_;
+      auVar35 = vectorSubtractFloatingPoint(in_vs33,auVar35);
+      auVar34 = vectorDotProduct3FloatingPoint(auVar35,auVar35);
+      auVar35 = vectorReciprocalSquareRootEstimateFloatingPoint(auVar34);
+      auVar32 = vectorMultiplyFloatingPoint(auVar34,auVar38);
+      auVar33 = vectorCompareEqualToFloatingPoint(auVar34,auVar37);
+      auVar31 = vectorMultiplyFloatingPoint(auVar35,auVar35);
+      auVar31 = vectorNegativeMultiplySubtractFloatingPoint(auVar32,auVar31,auVar38);
+      auVar35 = vectorMultiplyAddFloatingPoint(auVar35,auVar31,auVar35);
+      auVar35 = vectorMultiplyFloatingPoint(auVar34,auVar35);
+      auVar35 = vectorConditionalSelect(auVar35,auVar34,auVar33);
+      local_f0._0_4_ = auVar35._0_4_;
+      dVar30 = (double)(float)local_f0._0_4_;
+    }
+    if ((bVar11) && (bVar9)) {
+      _SetJointFromExemplarCentroid_ST__YAXPAU__vector4__PBU2__Z(local_100,pfVar24);
+      _SetJointFromExemplarCentroid_ST__YAXPAU__vector4__PBU2__Z(local_110,pfVar26);
+      auVar33._0_4_ = iVar14;
+      auVar33._4_4_ = local_110._4_4_;
+      auVar33._8_8_ = local_110._8_8_;
+      auVar36 = vectorSubtractFloatingPoint(in_vs33,auVar33);
+      auVar34 = vectorDotProduct3FloatingPoint(auVar36,auVar36);
+      auVar35 = vectorReciprocalSquareRootEstimateFloatingPoint(auVar34);
+      auVar32 = vectorMultiplyFloatingPoint(auVar34,auVar38);
+      auVar33 = vectorCompareEqualToFloatingPoint(auVar34,auVar37);
+      auVar31 = vectorMultiplyFloatingPoint(auVar35,auVar35);
+      auVar31 = vectorNegativeMultiplySubtractFloatingPoint(auVar32,auVar31,auVar38);
+      auVar35 = vectorMultiplyAddFloatingPoint(auVar35,auVar31,auVar35);
+      auVar35 = vectorMultiplyFloatingPoint(auVar34,auVar35);
+      auVar35 = vectorConditionalSelect(auVar35,auVar34,auVar33);
+      local_f0._0_4_ = auVar35._0_4_;
+      dVar29 = dVar30;
+      if ((double)(float)local_f0._0_4_ <= dVar30) {
+        auVar32 = vectorDotProduct3FloatingPoint(auVar36,auVar36);
+        auVar35 = vectorReciprocalSquareRootEstimateFloatingPoint(auVar32);
+        auVar31 = vectorMultiplyFloatingPoint(auVar32,auVar38);
+        auVar33 = vectorCompareEqualToFloatingPoint(auVar32,auVar37);
+        auVar37 = vectorMultiplyFloatingPoint(auVar35,auVar35);
+        auVar37 = vectorNegativeMultiplySubtractFloatingPoint(auVar31,auVar37,auVar38);
+        auVar35 = vectorMultiplyAddFloatingPoint(auVar35,auVar37,auVar35);
+        auVar35 = vectorMultiplyFloatingPoint(auVar32,auVar35);
+        auVar35 = vectorConditionalSelect(auVar35,auVar32,auVar33);
+        local_f0._0_4_ = auVar35._0_4_;
+        dVar29 = (double)(float)local_f0._0_4_;
+      }
+    }
+    dVar30 = (double)(float)local_e0._0_4_;
+    iVar16 = _RejectBadBodyHeight_ST__YAHMM_Z(dVar30,dVar29);
+    if (iVar16 != 0) goto LAB_82fd53f4;
+    uVar1 = (uint)pfVar3[0x58];
+    uVar2 = (uint)*pfVar25;
+    uVar17 = uVar1 + uVar2;
+    uVar22 = (longlong)((int)uVar17 >> 1) + (ulonglong)((int)uVar17 < 0 && (uVar17 & 1) != 0);
+    dVar29 = 0.4000000059604645;
+    if (((dVar30 <= 0.4000000059604645) &&
+        (dVar29 = 0.20000000298023224, 0.20000000298023224 <= dVar30)) &&
+       (dVar29 = 0.4000000059604645, dVar30 <= 0.4000000059604645)) {
+      dVar29 = dVar30;
+    }
+    uVar17 = (int)(uVar1 - uVar2) >> 0x1f;
+    iVar16 = (uVar1 - uVar2 ^ uVar17) - uVar17;
+    uVar17 = (int)((float)(0.4000000059604645 / dVar29) * (float)(longlong)iVar16 + 0.5) - iVar16;
+    lVar20 = (longlong)((int)uVar17 >> 1) + (ulonglong)((int)uVar17 < 0 && (uVar17 & 1) != 0);
+    uVar18 = (ulonglong)uVar2 - lVar20;
+    lVar20 = lVar20 + (ulonglong)uVar1;
+    if (0x13f < (int)lVar20) {
+      lVar20 = 0x13f;
+    }
+    if ((bVar10) && (bVar11)) {
+      uVar22 = (ulonglong)(uint)(int)((*pfVar24 + *pfVar3) * 0.5);
+    }
+    iVar16 = _RejectBadBodyShape_ST__YAHPAUD3DTexture__IIHHHHHHPAUBadBodyRejectionData_1__Z
+                       (param_7,param_2 + 1,uVar13,
+                        -(ulonglong)(uVar18 < 0xffffffff80000000) & uVar18,(int)pfVar3[0x55],lVar20,
+                        (int)pfVar3[0x59],uVar22);
+    if (iVar16 == 0) {
+      uVar12 = 1;
+      goto LAB_82fd5760;
+    }
+    if ((param_8 & 0xffffffff) != 0) {
+      uVar23 = 4;
+      goto LAB_82fd5754;
+    }
+  }
+LAB_82fd575c:
+  uVar12 = 0;
+LAB_82fd5760:
+  __restgprlr_14(uVar12);
+  return;
 }
 
 
 // 82FD5780  ?DoBadBodyRejection@ST@@YAXPAIPAW4PLAYER_TRACKING_STATE@@PAUD3DTexture@@QBQAU_XMFLOAT4@@QBQAIQAUProposalStats@1@QBQAVBadBodyRejectionState@1@@Z  (line unknown)
+// global g_pDebugCallback 8563f1d0 HighGlobal IDebugCallback * (4)
 
 void _DoBadBodyRejection_ST__YAXPAIPAW4PLAYER_TRACKING_STATE__PAUD3DTexture__QBQAU_XMFLOAT4__QBQAIQAUProposalStats_1_QBQAVBadBodyRejectionState_1__Z
-               (void)
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+               int param_5,longlong param_6,longlong param_7)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_14();
+  float *pfVar1;
+  int iVar2;
+  float fVar3;
+  float *pfVar4;
+  int iVar5;
+  int iVar7;
+  int iVar8;
+  int iVar9;
+  undefined8 uVar6;
+  int iVar10;
+  undefined4 *puVar11;
+  undefined4 *puVar12;
+  uint *puVar13;
+  uint uVar14;
+  int iVar15;
+  longlong lVar16;
+  int *piVar17;
+  longlong lVar18;
+  longlong lVar19;
+  
+  iVar7 = __savegprlr_14();
+  iVar8 = 0;
+  if (ST::g_pDebugCallback != (IDebugCallback *)0x0) {
+    iVar8 = (**(code **)(*(int *)ST::g_pDebugCallback + 0x38))();
+  }
+  iVar5 = (int)param_7;
+  uVar14 = 0;
+  iVar15 = iVar8 + 0x12c98;
+  lVar16 = param_6 + 0xc;
+  puVar13 = (uint *)(iVar8 + 0x12c08);
+  iVar2 = (int)param_2 - iVar5;
+  iVar7 = iVar7 - iVar5;
+  do {
+    piVar17 = (int *)param_7;
+    if (iVar8 != 0) {
+      puVar11 = (undefined4 *)(iVar15 + -0x7c);
+      lVar18 = 10;
+      puVar13[0x42] = *(uint *)(*piVar17 + 0x28);
+      iVar9 = *(int *)((int)piVar17 + iVar2);
+      puVar13[3] = 0;
+      *puVar13 = (uint)LZCOUNT(iVar9 + -2) >> 5;
+      *(undefined1 *)(uVar14 + iVar8 + 0x12c00) = 0;
+      *(undefined1 *)(uVar14 + iVar8 + 0x12c03) = 0;
+      do {
+        puVar11 = puVar11 + 1;
+        *puVar11 = 0;
+        lVar18 = lVar18 + -1;
+      } while (lVar18 != 0);
+      puVar11 = (undefined4 *)(iVar15 + -4);
+      lVar18 = 10;
+      do {
+        puVar11 = puVar11 + 1;
+        *puVar11 = 0;
+        lVar18 = lVar18 + -1;
+      } while (lVar18 != 0);
+    }
+    if (*(int *)((int)piVar17 + iVar2) == 2) {
+      *(int *)(*piVar17 + 0x28) = *(int *)(*piVar17 + 0x28) + 1;
+      iVar9 = _IsPlayerSeatedProposal_ST__YAHI_Z(*(undefined4 *)((int)piVar17 + iVar7));
+      uVar6 = _GetSeatedProposalState_ST__YAPAUSeatedProposalState_1_XZ();
+      if (iVar9 == 0) {
+        iVar10 = _IsLikelyGoodPlayer_ST__YAHIKPAW4PLAYER_TRACKING_STATE__QBQAU_XMFLOAT4__QAIPAUProposalStats_1_PAUD3DTexture__PAUBadBodyRejectionData_1__Z
+                           (*(undefined4 *)((int)piVar17 + iVar7),uVar14,param_2,param_4,
+                            *(undefined4 *)((int)piVar17 + (param_5 - iVar5)),lVar16 + -0xc,param_3,
+                            iVar8);
+        if (iVar10 == 0) goto LAB_82fd58c0;
+      }
+      else {
+        iVar10 = _HandTracker_RejectProposal_ST__YAHPAUSeatedProposalState_1__Z();
+        if (iVar10 != 0) {
+LAB_82fd58c0:
+          *(undefined4 *)((int)piVar17 + iVar2) = 0;
+          puVar11 = (undefined4 *)(*piVar17 + -4);
+          *(undefined4 *)(*piVar17 + 0x28) = 0;
+          lVar18 = 10;
+          do {
+            puVar11 = puVar11 + 1;
+            *puVar11 = 0;
+            lVar18 = lVar18 + -1;
+          } while (lVar18 != 0);
+          goto LAB_82fd5bb4;
+        }
+      }
+      pfVar1 = (float *)*piVar17;
+      pfVar4 = (float *)lVar16;
+      fVar3 = *pfVar1;
+      if (*pfVar1 <= pfVar4[-3]) {
+        fVar3 = pfVar4[-3];
+      }
+      *pfVar1 = fVar3;
+      fVar3 = pfVar4[-2];
+      if (pfVar4[-2] < pfVar1[1]) {
+        fVar3 = pfVar1[1];
+      }
+      pfVar1[1] = fVar3;
+      fVar3 = pfVar1[2];
+      if (pfVar1[2] <= pfVar4[-1]) {
+        fVar3 = pfVar4[-1];
+      }
+      pfVar1[2] = fVar3;
+      fVar3 = pfVar1[3];
+      if (pfVar1[3] <= *pfVar4) {
+        fVar3 = *pfVar4;
+      }
+      pfVar1[3] = fVar3;
+      fVar3 = pfVar1[4];
+      if (pfVar1[4] <= pfVar4[1]) {
+        fVar3 = pfVar4[1];
+      }
+      pfVar1[4] = fVar3;
+      fVar3 = pfVar1[5];
+      if (pfVar1[5] <= pfVar4[2]) {
+        fVar3 = pfVar4[2];
+      }
+      pfVar1[5] = fVar3;
+      fVar3 = pfVar1[6];
+      if (pfVar1[6] <= pfVar4[3]) {
+        fVar3 = pfVar4[3];
+      }
+      pfVar1[6] = fVar3;
+      fVar3 = pfVar1[7];
+      if (pfVar1[7] <= pfVar4[4]) {
+        fVar3 = pfVar4[4];
+      }
+      pfVar1[7] = fVar3;
+      fVar3 = pfVar1[8];
+      if (pfVar1[8] <= pfVar4[5]) {
+        fVar3 = pfVar4[5];
+      }
+      pfVar1[8] = fVar3;
+      fVar3 = pfVar1[9];
+      if (pfVar1[9] <= pfVar4[6]) {
+        fVar3 = pfVar4[6];
+      }
+      pfVar1[9] = fVar3;
+      if (iVar9 == 0) {
+        if ((uint)pfVar1[10] < 5) {
+LAB_82fd5a1c:
+          *(undefined4 *)((int)piVar17 + iVar2) = 2;
+          goto LAB_82fd5bb4;
+        }
+      }
+      else {
+        iVar9 = _HandTracker_AcceptProposal_ST__YAHPAUSeatedProposalState_1__Z(uVar6);
+        if (iVar9 == 0) goto LAB_82fd5a1c;
+      }
+      *(undefined4 *)((int)piVar17 + iVar2) = 1;
+      if (iVar8 != 0) {
+        puVar12 = (undefined4 *)(iVar15 + -4);
+        puVar11 = (undefined4 *)(*piVar17 + -4);
+        lVar18 = 10;
+        do {
+          puVar11 = puVar11 + 1;
+          puVar12 = puVar12 + 1;
+          *puVar12 = *puVar11;
+          lVar18 = lVar18 + -1;
+        } while (lVar18 != 0);
+      }
+      if (ST::g_pDebugCallback != (IDebugCallback *)0x0) {
+        (**(code **)(*(int *)ST::g_pDebugCallback + 0x9c))
+                  ((double)pfVar4[-3],ST::g_pDebugCallback,4);
+        (**(code **)(*(int *)ST::g_pDebugCallback + 0x9c))
+                  ((double)pfVar4[-1],ST::g_pDebugCallback,5);
+        (**(code **)(*(int *)ST::g_pDebugCallback + 0x9c))((double)pfVar4[1],ST::g_pDebugCallback,6)
+        ;
+        (**(code **)(*(int *)ST::g_pDebugCallback + 0x9c))((double)pfVar4[2],ST::g_pDebugCallback,7)
+        ;
+        (**(code **)(*(int *)ST::g_pDebugCallback + 0x9c))((double)pfVar4[4],ST::g_pDebugCallback,8)
+        ;
+        (**(code **)(*(int *)ST::g_pDebugCallback + 0x9c))((double)pfVar4[6],ST::g_pDebugCallback,9)
+        ;
+      }
+    }
+    else {
+      *(undefined4 *)(*piVar17 + 0x28) = 5;
+      if (iVar8 != 0) {
+        puVar12 = (undefined4 *)(iVar15 + -4);
+        puVar11 = (undefined4 *)(*piVar17 + -4);
+        lVar18 = 10;
+        do {
+          puVar11 = puVar11 + 1;
+          puVar12 = puVar12 + 1;
+          *puVar12 = *puVar11;
+          lVar18 = lVar18 + -1;
+        } while (lVar18 != 0);
+        puVar11 = (undefined4 *)(iVar15 + -0x7c);
+        lVar18 = lVar16 + (ulonglong)(-(int)param_6 - 0xc) + lVar16 + -0xc + -4;
+        lVar19 = 10;
+        do {
+          lVar18 = lVar18 + 4;
+          puVar11 = puVar11 + 1;
+          *puVar11 = *(undefined4 *)lVar18;
+          lVar19 = lVar19 + -1;
+        } while (lVar19 != 0);
+        if (*(int *)(iVar8 + 0x12d1c) != 0) {
+          _IsLikelyGoodPlayer_ST__YAHIKPAW4PLAYER_TRACKING_STATE__QBQAU_XMFLOAT4__QAIPAUProposalStats_1_PAUD3DTexture__PAUBadBodyRejectionData_1__Z
+                    (*(undefined4 *)((int)piVar17 + iVar7),uVar14,param_2,param_4,
+                     *(undefined4 *)((int)piVar17 + (param_5 - iVar5)),lVar16 + -0xc,param_3,iVar8);
+        }
+      }
+    }
+LAB_82fd5bb4:
+    uVar14 = uVar14 + 1;
+    lVar16 = lVar16 + 0x28;
+    iVar15 = iVar15 + 0x28;
+    puVar13 = puVar13 + 1;
+    param_7 = param_7 + 4;
+    if (2 < uVar14) {
+      if (ST::g_pDebugCallback != (IDebugCallback *)0x0) {
+        (**(code **)(*(int *)ST::g_pDebugCallback + 0x18))(ST::g_pDebugCallback,param_2,2);
+        (**(code **)(*(int *)ST::g_pDebugCallback + 0x34))(ST::g_pDebugCallback,param_3);
+      }
+      __restgprlr_14();
+      return;
+    }
+  } while( true );
 }
 

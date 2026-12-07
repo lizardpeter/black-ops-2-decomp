@@ -16,6 +16,12 @@
   825D94D8  81010074             lwz r8,0x74(r1)
   825D94DC  38680070             addi r3,r8,0x70
   825D94E0  48B47931             bl 0x83120e10
+  825D94E4  90610050             stw r3,0x50(r1)
+  825D94E8  80610074             lwz r3,0x74(r1)
+  825D94EC  38210060             addi r1,r1,0x60
+  825D94F0  8181FFF8             lwz r12,-0x8(r1)
+  825D94F4  7D8803A6             mtspr LR,r12
+  825D94F8  4E800020             blr
 
 ; 825D9500  ?getColumnCount@LeaderboardFileShareRow@@SAIXZ  (line unknown)
   825D9500  3D6083DC             lis r11,-0x7c24

@@ -3,3 +3,42 @@
 ; 833D7B08  _RTC_CheckStackVarsWorker  (line unknown)
   833D7B08  7D8802A6             mfspr r12,LR
   833D7B0C  4BD49EC5             bl 0x831219d0
+  833D7B10  9421FF70             stwu r1,-0x90(r1)
+  833D7B14  81640000             lwz r11,0x0(r4)
+  833D7B18  7C7C1B78             or r28,r3,r3
+  833D7B1C  7C9D2378             or r29,r4,r4
+  833D7B20  7CBA2B78             or r26,r5,r5
+  833D7B24  3B600000             li r27,0x0
+  833D7B28  2F0B0000             cmpwi cr6,r11,0x0
+  833D7B2C  40990068             ble cr6,0x833d7b94
+  833D7B30  3D60CCCC             lis r11,-0x3334
+  833D7B34  3BC00000             li r30,0x0
+  833D7B38  617FCCCC             ori r31,r11,0xcccc
+LAB_833d7b3c:
+  833D7B3C  817D0004             lwz r11,0x4(r29)
+  833D7B40  7D6BF214             add r11,r11,r30
+  833D7B44  814B0000             lwz r10,0x0(r11)
+  833D7B48  7D2AE214             add r9,r10,r28
+  833D7B4C  8109FFFC             lwz r8,-0x4(r9)
+  833D7B50  7F08F840             cmplw cr6,r8,r31
+  833D7B54  409A0018             bne cr6,0x833d7b6c
+  833D7B58  816B0004             lwz r11,0x4(r11)
+  833D7B5C  7D6B5214             add r11,r11,r10
+  833D7B60  7D4BE02E             lwzx r10,r11,r28
+  833D7B64  7F0AF840             cmplw cr6,r10,r31
+  833D7B68  419A0018             beq cr6,0x833d7b80
+LAB_833d7b6c:
+  833D7B6C  817D0004             lwz r11,0x4(r29)
+  833D7B70  7F43D378             or r3,r26,r26
+  833D7B74  7D6BF214             add r11,r11,r30
+  833D7B78  808B0008             lwz r4,0x8(r11)
+  833D7B7C  4BFFFD4D             bl 0x833d78c8
+LAB_833d7b80:
+  833D7B80  817D0000             lwz r11,0x0(r29)
+  833D7B84  3B7B0001             addi r27,r27,0x1
+  833D7B88  3BDE000C             addi r30,r30,0xc
+  833D7B8C  7F1B5800             cmpw cr6,r27,r11
+  833D7B90  4198FFAC             blt cr6,0x833d7b3c
+LAB_833d7b94:
+  833D7B94  38210090             addi r1,r1,0x90
+  833D7B98  4BD49E88             b 0x83121a20

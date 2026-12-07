@@ -9,6 +9,7 @@ errno_t memcpy_s(void *_Dst,rsize_t _DstSize,void *_Src,rsize_t _MaxCount)
   errno_t eVar1;
   int iVar2;
   int *piVar3;
+  bool bVar4;
   void *pvStack00000014;
   rsize_t rStack0000001c;
   void *pvStack00000024;
@@ -28,11 +29,39 @@ errno_t memcpy_s(void *_Dst,rsize_t _DstSize,void *_Src,rsize_t _MaxCount)
     }
     if (_Dst != (void *)0x0) {
       if ((pvStack00000024 == (void *)0x0) || (rStack0000001c < rStack0000002c)) {
-                    /* WARNING: Subroutine does not return */
         memset(pvStack00000014,0,rStack0000001c);
+        bVar4 = pvStack00000024 != (void *)0x0;
+        if ((!bVar4) &&
+           (iVar2 = _CrtDbgReportW(2,0xffffffff82266718,0x3d,0,0xffffffff82266610), iVar2 == 1)) {
+          trapWord(0x1f,in_r0,0x16);
+        }
+        if (bVar4) {
+          bVar4 = rStack0000001c < rStack0000002c;
+          if ((bVar4) &&
+             (iVar2 = _CrtDbgReportW(2,0xffffffff82266718,0x3e,0,0xffffffff822665e4), iVar2 == 1)) {
+            trapWord(0x1f,in_r0,0x16);
+          }
+          if (bVar4) {
+            piVar3 = _errno();
+            *piVar3 = 0x22;
+            _invalid_parameter(0xffffffff822665e4,0xffffffff82266704,0xffffffff82266718,0x3e,0);
+            eVar1 = 0x22;
+          }
+          else {
+            eVar1 = 0x16;
+          }
+        }
+        else {
+          piVar3 = _errno();
+          *piVar3 = 0x16;
+          _invalid_parameter(0xffffffff82266610,0xffffffff82266704,0xffffffff82266718,0x3d,0);
+          eVar1 = 0x16;
+        }
       }
-      memcpy(pvStack00000014,pvStack00000024,rStack0000002c);
-      eVar1 = 0;
+      else {
+        memcpy(pvStack00000014,pvStack00000024,rStack0000002c);
+        eVar1 = 0;
+      }
     }
     else {
       piVar3 = _errno();

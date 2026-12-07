@@ -67,3 +67,20 @@ ulonglong rrAtomicAddExchange32(undefined8 param_1,longlong param_2)
   return uVar2;
 }
 
+
+// 833D7C20  rrAtomicAddExchange64  (line unknown)
+
+longlong rrAtomicAddExchange64(undefined8 param_1,longlong param_2)
+
+{
+  longlong lVar1;
+  longlong lVar2;
+  
+  sync(0);
+  lVar2 = *(longlong *)param_1;
+  lVar1 = storeDoubleWordConditionalIndexed(param_2 + lVar2,0,param_1);
+  *(longlong *)param_1 = lVar1;
+  sync(1);
+  return lVar2;
+}
+

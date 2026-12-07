@@ -328,38 +328,113 @@ _SD_DecoderRead__YA_NPAUsd_voice___N1MPAM_JPBFPAUsd_voice_mix_temp_state___Z
 
 // 828D0EF0  ?ShortToFloat@@YAXPBFPAMH@Z  (line unknown)
 
-/* WARNING: Control flow encountered bad instruction data */
-
-void _ShortToFloat__YAXPBFPAMH_Z(undefined8 param_1,undefined8 param_2,int param_3)
+void _ShortToFloat__YAXPBFPAMH_Z(uint param_1,uint param_2,int param_3)
 
 {
-  undefined1 in_vs32 [16];
-  undefined1 in_vs43 [16];
+  undefined1 (*pauVar1) [16];
+  undefined4 *puVar2;
+  undefined1 auVar3 [16];
+  undefined4 local_80;
+  undefined4 uStack_7c;
+  undefined4 uStack_78;
+  undefined4 uStack_74;
+  undefined4 local_60;
+  undefined4 uStack_5c;
+  undefined4 uStack_58;
+  undefined4 uStack_54;
+  uint local_40;
+  uint local_3c;
+  int local_38;
   
-  if (0 < param_3 / 8) {
-    altv207_13(in_vs32,in_vs43);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+  local_40 = param_1;
+  local_3c = param_2;
+  for (local_38 = 0; local_38 < param_3 / 8; local_38 = local_38 + 1) {
+    pauVar1 = (undefined1 (*) [16])(local_40 & 0xfffffff0);
+    local_40 = local_40 + 0x10;
+    auVar3 = vectorUnpackHighSignedByte(*pauVar1);
+    auVar3 = vectorConvertFromSignedFixedPointWord(auVar3,0xf);
+    local_80 = auVar3._0_4_;
+    uStack_7c = auVar3._4_4_;
+    uStack_78 = auVar3._8_4_;
+    uStack_74 = auVar3._12_4_;
+    auVar3 = vectorUnpackLowSignedByte(*pauVar1);
+    auVar3 = vectorConvertFromSignedFixedPointWord(auVar3,0xf);
+    local_60 = auVar3._0_4_;
+    uStack_5c = auVar3._4_4_;
+    uStack_58 = auVar3._8_4_;
+    uStack_54 = auVar3._12_4_;
+    puVar2 = (undefined4 *)(local_3c & 0xfffffff0);
+    *puVar2 = local_80;
+    puVar2[1] = uStack_7c;
+    puVar2[2] = uStack_78;
+    puVar2[3] = uStack_74;
+    puVar2 = (undefined4 *)(local_3c + 0x10 & 0xfffffff0);
+    *puVar2 = local_60;
+    puVar2[1] = uStack_5c;
+    puVar2[2] = uStack_58;
+    puVar2[3] = uStack_54;
+    local_3c = local_3c + 0x20;
   }
   return;
 }
 
 
 // 828D1008  ?ShortToFloatStereo@@YAXPBFPAM1H@Z  (line unknown)
+// global _DAT_820c8300 820c8300 HighGlobal undefined1[16] (16)
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void _ShortToFloatStereo__YAXPBFPAM1H_Z(void)
+void _ShortToFloatStereo__YAXPBFPAM1H_Z(uint param_1,uint param_2,uint param_3,int param_4)
 
 {
-  int in_r6;
-  undefined1 in_vs32 [16];
-  undefined1 in_vs42 [16];
+  undefined1 (*pauVar1) [16];
+  undefined4 *puVar2;
+  undefined1 auVar3 [16];
+  undefined1 auVar4 [16];
+  undefined4 local_70;
+  undefined4 uStack_6c;
+  undefined4 uStack_68;
+  undefined4 uStack_64;
+  undefined4 local_50;
+  undefined4 uStack_4c;
+  undefined4 uStack_48;
+  undefined4 uStack_44;
+  uint local_30;
+  uint local_2c;
+  uint local_28;
+  int local_24;
   
-  if (0 < in_r6 / 4) {
-    altv207_13(in_vs32,in_vs42);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+  local_30 = param_1;
+  local_2c = param_2;
+  local_28 = param_3;
+  for (local_24 = 0; local_24 < param_4 / 4; local_24 = local_24 + 1) {
+    pauVar1 = (undefined1 (*) [16])(local_30 & 0xfffffff0);
+    local_30 = local_30 + 0x10;
+    auVar4 = vectorPermute(*pauVar1,*pauVar1,_DAT_820c8300);
+    auVar3 = vectorUnpackHighSignedByte(auVar4);
+    auVar3 = vectorConvertFromSignedFixedPointWord(auVar3,0xf);
+    local_70 = auVar3._0_4_;
+    uStack_6c = auVar3._4_4_;
+    uStack_68 = auVar3._8_4_;
+    uStack_64 = auVar3._12_4_;
+    puVar2 = (undefined4 *)(local_2c & 0xfffffff0);
+    *puVar2 = local_70;
+    puVar2[1] = uStack_6c;
+    puVar2[2] = uStack_68;
+    puVar2[3] = uStack_64;
+    local_2c = local_2c + 0x10;
+    auVar3 = vectorUnpackLowSignedByte(auVar4);
+    auVar3 = vectorConvertFromSignedFixedPointWord(auVar3,0xf);
+    local_50 = auVar3._0_4_;
+    uStack_4c = auVar3._4_4_;
+    uStack_48 = auVar3._8_4_;
+    uStack_44 = auVar3._12_4_;
+    puVar2 = (undefined4 *)(local_28 & 0xfffffff0);
+    *puVar2 = local_50;
+    puVar2[1] = uStack_4c;
+    puVar2[2] = uStack_48;
+    puVar2[3] = uStack_44;
+    local_28 = local_28 + 0x10;
   }
   return;
 }

@@ -19,56 +19,207 @@ void _bufFiltZero_xWMA__YAXPAUBufFilt_1__Z(int param_1)
 }
 
 
-// 82BD1578  bufFiltFree  (line unknown)
+// 82BD1578  ?bufFiltFree@xWMA@@YAXPAUBufFilt@1@@Z  (line unknown)
 
-/* void __cdecl xWMA::bufFiltFree(struct xWMA::BufFilt *) */
-
-void xWMA::bufFiltFree(BufFilt *param_1)
+void _bufFiltFree_xWMA__YAXPAUBufFilt_1__Z(int *param_1)
 
 {
-  BufFilt *pBVar1;
-  longlong lVar2;
+  longlong lVar1;
   
-  if (*(int *)param_1 != 0) {
+  if (*param_1 != 0) {
     _auFree_xWMA__YAXPAX_Z();
-    *(undefined4 *)param_1 = 0;
+    *param_1 = 0;
   }
-  if (*(int *)(param_1 + 0xc) != 0) {
+  if (param_1[3] != 0) {
     _auFree_xWMA__YAXPAX_Z();
-    *(undefined4 *)(param_1 + 0xc) = 0;
+    param_1[3] = 0;
   }
-  if (*(int *)(param_1 + 0x14) != 0) {
+  if (param_1[5] != 0) {
     _auFree_xWMA__YAXPAX_Z();
-    *(undefined4 *)(param_1 + 0x14) = 0;
+    param_1[5] = 0;
   }
-  pBVar1 = param_1 + -4;
-  lVar2 = 6;
+  param_1 = param_1 + -1;
+  lVar1 = 6;
   do {
-    pBVar1 = pBVar1 + 4;
-    *(undefined4 *)pBVar1 = 0;
-    lVar2 = lVar2 + -1;
-  } while (lVar2 != 0);
+    param_1 = param_1 + 1;
+    *param_1 = 0;
+    lVar1 = lVar1 + -1;
+  } while (lVar1 != 0);
   return;
 }
 
 
 // 82BD1600  ?bufFiltInit@xWMA@@YAHPAUBufFilt@1@PANJJ@Z  (line unknown)
 
-void _bufFiltInit_xWMA__YAHPAUBufFilt_1_PANJJ_Z(void)
+void _bufFiltInit_xWMA__YAHPAUBufFilt_1_PANJJ_Z
+               (undefined8 param_1,longlong param_2,longlong param_3,longlong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  uint uVar1;
+  int *piVar2;
+  void *pvVar3;
+  int iVar4;
+  longlong lVar5;
+  ulonglong uVar6;
+  int iVar7;
+  double dVar8;
+  
+  piVar2 = (int *)__savegprlr_27();
+  _bufFiltFree_xWMA__YAXPAUBufFilt_1__Z();
+  iVar7 = (int)param_3;
+  piVar2[1] = iVar7;
+  lVar5 = param_3;
+  if (iVar7 < 1) {
+    lVar5 = -param_3;
+  }
+  if ((int)lVar5 < 0x186a1) {
+    uVar1 = (int)(uint)param_4 >> 0x1f;
+    if ((int)(((uint)param_4 ^ uVar1) - uVar1) < 0x186a1) {
+      uVar6 = (param_4 - param_3) + 1;
+      piVar2[2] = (int)uVar6;
+      if (iVar7 < 1) {
+        if ((0 < (longlong)(uVar6 - param_3)) && (0 < (int)uVar6)) {
+          pvVar3 = (void *)_auMalloc_xWMA__YAPAXI_Z((uVar6 & 0x3fffffff) << 2);
+          *piVar2 = (int)pvVar3;
+          if (pvVar3 != (void *)0x0) {
+            memset(pvVar3,0,piVar2[2] << 2);
+            iVar7 = 0;
+            if (0 < piVar2[2]) {
+              param_2 = param_2 + -8;
+              do {
+                param_2 = param_2 + 8;
+                iVar4 = piVar2[2] - iVar7;
+                iVar7 = iVar7 + 1;
+                *(float *)((iVar4 + -1) * 4 + *piVar2) = (float)*(double *)param_2;
+              } while (iVar7 < piVar2[2]);
+            }
+            pvVar3 = (void *)_auMalloc_xWMA__YAPAXI_Z
+                                       (((ulonglong)(uint)piVar2[2] - 1 & 0x3fffffff) << 2);
+            piVar2[3] = (int)pvVar3;
+            if (pvVar3 != (void *)0x0) {
+              memset(pvVar3,0,(piVar2[2] + -1) * 4);
+              iVar7 = 0;
+              dVar8 = 0.0;
+              if (0 < (longlong)((ulonglong)(uint)piVar2[2] - 1)) {
+                iVar4 = 0;
+                do {
+                  iVar7 = iVar7 + 1;
+                  *(undefined4 *)(piVar2[3] + iVar4) = 0;
+                  iVar4 = iVar4 + 4;
+                } while (iVar7 < piVar2[2] + -1);
+              }
+              if (piVar2[1] < 0) {
+                pvVar3 = (void *)_auMalloc_xWMA__YAPAXI_Z((ulonglong)(uint)piVar2[1] * -4);
+                piVar2[5] = (int)pvVar3;
+                if (pvVar3 == (void *)0x0) goto LAB_82bd1698;
+                memset(pvVar3,0,piVar2[1] * -4);
+                iVar7 = 0;
+                if (0 < (longlong)-(ulonglong)(uint)piVar2[1]) {
+                  iVar4 = 0;
+                  do {
+                    iVar7 = iVar7 + 1;
+                    *(float *)(piVar2[5] + iVar4) = (float)dVar8;
+                    iVar4 = iVar4 + 4;
+                  } while (iVar7 < -piVar2[1]);
+                }
+              }
+              piVar2[4] = piVar2[2] + -1;
+              __restgprlr_27(0);
+              return;
+            }
+          }
+LAB_82bd1698:
+          __restgprlr_27(0xffffffff8007000e);
+          return;
+        }
+      }
+    }
+  }
+  __restgprlr_27(0xffffffff80070057);
+  return;
 }
 
 
 // 82BD1800  ?bufFilt@xWMA@@YAHPAUBufFilt@1@PAMJ1PAJ@Z  (line unknown)
 
-void _bufFilt_xWMA__YAHPAUBufFilt_1_PAMJ1PAJ_Z(void)
+void _bufFilt_xWMA__YAHPAUBufFilt_1_PAMJ1PAJ_Z
+               (undefined8 param_1,longlong param_2,ulonglong param_3,int param_4,ulonglong param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_25();
+  uint uVar1;
+  void *_Dst;
+  float fVar2;
+  float *pfVar3;
+  int *piVar5;
+  longlong lVar4;
+  int iVar6;
+  int iVar7;
+  longlong lVar8;
+  ulonglong uVar9;
+  int iVar11;
+  ulonglong uVar10;
+  int iVar12;
+  int iVar13;
+  
+  piVar5 = (int *)__savegprlr_25();
+  lVar4 = 0;
+  uVar9 = (param_3 - (uint)piVar5[2]) + (ulonglong)(uint)piVar5[4] + 1;
+  uVar9 = ((uVar9 & 0xffffffff) >> 0x1f) - 1 & uVar9;
+  iVar13 = (int)uVar9;
+  if (0 < iVar13) {
+    iVar12 = 0;
+    do {
+      uVar1 = piVar5[4];
+      iVar11 = 0;
+      fVar2 = 0.0;
+      if ((int)lVar4 < (int)uVar1) {
+        iVar7 = 0;
+        lVar8 = lVar4;
+        iVar6 = iVar12;
+        do {
+          lVar8 = lVar8 + 1;
+          iVar11 = iVar11 + 1;
+          fVar2 = *(float *)(iVar6 + piVar5[3]) * *(float *)(iVar7 + *piVar5) + fVar2;
+          iVar7 = iVar7 + 4;
+          iVar6 = iVar6 + 4;
+        } while ((int)lVar8 < (int)uVar1);
+      }
+      if (iVar11 < piVar5[2]) {
+        iVar6 = iVar11 << 2;
+        lVar8 = (((lVar4 - (ulonglong)uVar1 & 0xffffffff) >> 0x1f) - 1 & lVar4 - (ulonglong)uVar1 &
+                0x3fffffff) * 4 + param_2 + -4;
+        do {
+          iVar11 = iVar11 + 1;
+          pfVar3 = (float *)(iVar6 + *piVar5);
+          lVar8 = lVar8 + 4;
+          iVar6 = iVar6 + 4;
+          fVar2 = *pfVar3 * *(float *)lVar8 + fVar2;
+        } while (iVar11 < piVar5[2]);
+      }
+      lVar4 = lVar4 + 1;
+      *(float *)(iVar12 + param_4) = fVar2;
+      iVar12 = iVar12 + 4;
+    } while ((int)lVar4 < iVar13);
+  }
+  uVar10 = (ulonglong)(uint)piVar5[4];
+  _Dst = (void *)piVar5[3];
+  if (iVar13 < piVar5[4]) {
+    memmove(_Dst,(void *)((int)((uVar9 & 0xffffffff) << 2) + (int)_Dst),
+            (size_t)((uVar10 - uVar9 & 0xffffffff) << 2));
+    memcpy((void *)((int)(((uint)piVar5[4] - uVar9 & 0xffffffff) << 2) + piVar5[3]),(void *)param_2,
+           (size_t)((param_3 & 0xffffffff) << 2));
+    piVar5[4] = ((int)param_3 - iVar13) + piVar5[4];
+  }
+  else {
+    memcpy(_Dst,(void *)((int)((uVar9 - uVar10 & 0xffffffff) << 2) + (int)(void *)param_2),
+           (size_t)(((uVar10 - uVar9) + param_3 & 0xffffffff) << 2));
+    piVar5[4] = ((int)param_3 - iVar13) + piVar5[4];
+  }
+  if ((param_5 & 0xffffffff) != 0) {
+    *(int *)param_5 = iVar13;
+  }
+  __restgprlr_25(0);
+  return;
 }
 
 
@@ -86,46 +237,157 @@ void _bufScaleDelayZero_xWMA__YAXPAUBufScaleDelay_1__Z(undefined4 *param_1)
 }
 
 
-// 82BD19C8  bufScaleDelayFree  (line unknown)
+// 82BD19C8  ?bufScaleDelayFree@xWMA@@YAXPAUBufScaleDelay@1@@Z  (line unknown)
 
-/* void __cdecl xWMA::bufScaleDelayFree(struct xWMA::BufScaleDelay *) */
-
-void xWMA::bufScaleDelayFree(BufScaleDelay *param_1)
+void _bufScaleDelayFree_xWMA__YAXPAUBufScaleDelay_1__Z(undefined4 *param_1)
 
 {
-  if (*(int *)(param_1 + 8) != 0) {
+  if (param_1[2] != 0) {
     _auFree_xWMA__YAXPAX_Z();
-    *(undefined4 *)(param_1 + 8) = 0;
+    param_1[2] = 0;
   }
-  if (*(int *)(param_1 + 0xc) != 0) {
+  if (param_1[3] != 0) {
     _auFree_xWMA__YAXPAX_Z();
-    *(undefined4 *)(param_1 + 0xc) = 0;
+    param_1[3] = 0;
   }
-  *(undefined4 *)param_1 = 0;
-  *(undefined4 *)(param_1 + 4) = 0;
-  *(undefined4 *)(param_1 + 8) = 0;
-  *(undefined4 *)(param_1 + 0xc) = 0;
-  *(undefined4 *)(param_1 + 0x10) = 0;
+  *param_1 = 0;
+  param_1[1] = 0;
+  param_1[2] = 0;
+  param_1[3] = 0;
+  param_1[4] = 0;
   return;
 }
 
 
 // 82BD1A38  ?bufScaleDelayInit@xWMA@@YAHPAUBufScaleDelay@1@NJ@Z  (line unknown)
 
-void _bufScaleDelayInit_xWMA__YAHPAUBufScaleDelay_1_NJ_Z(void)
+void _bufScaleDelayInit_xWMA__YAHPAUBufScaleDelay_1_NJ_Z
+               (undefined8 param_1,undefined8 param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  float *pfVar1;
+  void *pvVar2;
+  float fVar3;
+  double extraout_f1;
+  double dVar4;
+  
+  pfVar1 = (float *)__savegprlr_29();
+  fVar3 = (float)param_3;
+  if ((-1 < (int)fVar3) && ((int)fVar3 < 0x186a1)) {
+    dVar4 = extraout_f1;
+    _bufScaleDelayFree_xWMA__YAXPAUBufScaleDelay_1__Z();
+    *pfVar1 = (float)dVar4;
+    pfVar1[1] = fVar3;
+    pvVar2 = (void *)_auMalloc_xWMA__YAPAXI_Z((param_3 & 0x3fffffff) << 2);
+    pfVar1[2] = (float)pvVar2;
+    if (pvVar2 != (void *)0x0) {
+      memset(pvVar2,0,(int)pfVar1[1] << 2);
+      pvVar2 = (void *)_auMalloc_xWMA__YAPAXI_Z((int)pfVar1[1] << 2);
+      pfVar1[3] = (float)pvVar2;
+      if (pvVar2 != (void *)0x0) {
+        memset(pvVar2,0,(int)pfVar1[1] << 2);
+        pfVar1[4] = pfVar1[1];
+        __restgprlr_29(0);
+        return;
+      }
+    }
+    __restgprlr_29(0xffffffff8007000e);
+    return;
+  }
+  __restgprlr_29(0xffffffff80070057);
+  return;
 }
 
 
 // 82BD1B10  ?bufScaleDelay@xWMA@@YAHPAUBufScaleDelay@1@PAMJPAJ@Z  (line unknown)
 
-void _bufScaleDelay_xWMA__YAHPAUBufScaleDelay_1_PAMJPAJ_Z(void)
+void _bufScaleDelay_xWMA__YAHPAUBufScaleDelay_1_PAMJPAJ_Z
+               (undefined8 param_1,longlong param_2,ulonglong param_3,ulonglong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_26();
+  float fVar1;
+  void *_Dst;
+  size_t _Size;
+  float *pfVar2;
+  longlong lVar3;
+  ulonglong uVar4;
+  int iVar5;
+  longlong lVar6;
+  ulonglong uVar7;
+  longlong lVar8;
+  float *pfVar10;
+  longlong lVar11;
+  float *pfVar12;
+  ulonglong uVar13;
+  int iVar14;
+  int iVar9;
+  
+  pfVar2 = (float *)__savegprlr_26();
+  fVar1 = pfVar2[4];
+  uVar7 = ((ulonglong)(uint)fVar1 - (ulonglong)(uint)pfVar2[1]) + param_3;
+  uVar7 = ((uVar7 & 0xffffffff) >> 0x1f) - 1 & uVar7;
+  iVar14 = (int)uVar7;
+  uVar13 = param_3;
+  if ((int)fVar1 <= iVar14) {
+    uVar13 = ((uint)fVar1 - uVar7) + param_3;
+  }
+  _Size = (size_t)((uVar13 & 0xffffffff) << 2);
+  memcpy((void *)pfVar2[3],(void *)((int)((param_3 - uVar13 & 0xffffffff) << 2) + (int)param_2),
+         _Size);
+  lVar3 = (uVar7 & 0x3fffffff) * 4;
+  iVar5 = 0;
+  lVar11 = lVar3 + param_2 + -4;
+  if (0 < (longlong)(uVar7 - (uint)pfVar2[4])) {
+    do {
+      iVar5 = iVar5 + 1;
+      *(float *)lVar11 = ((float *)lVar11)[-(int)pfVar2[1]] * *pfVar2;
+      lVar11 = lVar11 + -4;
+    } while (iVar5 < iVar14 - (int)pfVar2[4]);
+  }
+  lVar6 = 0;
+  uVar4 = uVar7 - (((uVar7 - (uint)pfVar2[4] & 0xffffffff) >> 0x1f) - 1 & uVar7 - (uint)pfVar2[4]);
+  iVar5 = (int)uVar4;
+  lVar8 = (uVar4 & 0x3fffffff) * 4 + (ulonglong)(uint)pfVar2[2] + -4;
+  iVar9 = (int)lVar8;
+  if (3 < iVar5) {
+    do {
+      pfVar10 = (float *)lVar8;
+      lVar6 = lVar6 + 4;
+      pfVar12 = (float *)lVar11;
+      *pfVar12 = *pfVar10 * *pfVar2;
+      pfVar12[-1] = pfVar10[-1] * *pfVar2;
+      pfVar12[-2] = pfVar10[-2] * *pfVar2;
+      lVar8 = lVar8 + -0x10;
+      iVar9 = (int)lVar8;
+      pfVar12[-3] = pfVar10[-3] * *pfVar2;
+      lVar11 = lVar11 + -0x10;
+    } while ((int)lVar6 < iVar5 + -3);
+  }
+  if ((int)lVar6 < iVar5) {
+    lVar6 = uVar4 - lVar6;
+    iVar5 = (int)lVar11;
+    do {
+      *(float *)lVar11 = *(float *)((iVar9 - iVar5) + (int)(float *)lVar11) * *pfVar2;
+      lVar11 = lVar11 + -4;
+      lVar6 = lVar6 + -1;
+    } while (lVar6 != 0);
+  }
+  _Dst = (void *)pfVar2[2];
+  if (iVar14 < (int)pfVar2[4]) {
+    memmove(_Dst,(void *)((int)_Dst + (int)lVar3),
+            (size_t)(((uint)pfVar2[4] - uVar7 & 0xffffffff) << 2));
+    memcpy((void *)((int)(((uint)pfVar2[4] - uVar7 & 0xffffffff) << 2) + (int)pfVar2[2]),
+           (void *)pfVar2[3],_Size);
+    pfVar2[4] = (float)(((int)(float)uVar13 - iVar14) + (int)pfVar2[4]);
+  }
+  else {
+    memcpy(_Dst,(void *)pfVar2[3],_Size);
+    pfVar2[4] = (float)uVar13;
+  }
+  if ((param_4 & 0xffffffff) != 0) {
+    *(int *)param_4 = iVar14;
+  }
+  __restgprlr_26(0);
+  return;
 }
 

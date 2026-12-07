@@ -22,30 +22,48 @@ void __0bdAntiCheatChallenges__QAA_XZ(undefined4 *param_1)
 
 
 // 82C2E388  operator_delete  (line unknown)
+// global m_deallocateFunc 84f16544 HighGlobal _func_void_void_ptr * (4)
 
 /* public: static void __cdecl bdArray<class bdAntiCheatChallenge>::operator delete(void *) */
 
 void bdArray<bdAntiCheatChallenge>::operator_delete(void *param_1)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29(param_1);
+  void *pvVar1;
+  
+  pvVar1 = (void *)__savegprlr_29(param_1);
+  if (bdMemory::m_deallocateFunc != (_func_void_void_ptr *)0x0) {
+    bdMutex::lock(&g_MemoryThreadLock);
+    (*bdMemory::m_deallocateFunc)(pvVar1);
+    bdMutex::unlock(&g_MemoryThreadLock);
+  }
+  __restgprlr_29();
+  return;
 }
 
 
-// 82C2E398  copyConstructArrayObject  (line unknown)
+// 82C2E398  ?copyConstructArrayObject@?$bdArray@VbdAntiCheatChallenge@@@@IBAXPAVbdAntiCheatChallenge@@ABV2@I@Z  (line unknown)
 
-/* protected: void __cdecl bdArray<class bdAntiCheatChallenge>::copyConstructArrayObject(class
-   bdAntiCheatChallenge *,class bdAntiCheatChallenge const &,unsigned int)const  */
-
-void __thiscall
-bdArray<bdAntiCheatChallenge>::copyConstructArrayObject
-          (bdArray<bdAntiCheatChallenge> *this,bdAntiCheatChallenge *param_1,
-          bdAntiCheatChallenge *param_2,uint param_3)
+void _copyConstructArrayObject___bdArray_VbdAntiCheatChallenge____IBAXPAVbdAntiCheatChallenge__ABV2_I_Z
+               (undefined8 param_1,longlong param_2,undefined8 param_3,uint param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27(this,param_1,param_2,param_3);
+  longlong lVar1;
+  ulonglong uVar2;
+  
+  __savegprlr_27();
+  uVar2 = 0;
+  if (param_4 != 0) {
+    do {
+      lVar1 = uVar2 * 0x28 + param_2;
+      if (lVar1 != 0) {
+        __0bdAntiCheatChallenge__QAA_ABV0__Z(lVar1,param_3);
+      }
+      uVar2 = uVar2 + 1;
+    } while ((uVar2 & 0xffffffff) < (ulonglong)param_4);
+  }
+  __restgprlr_27();
+  return;
 }
 
 
@@ -80,38 +98,34 @@ void _destruct___bdArray_VbdAntiCheatChallenge____IBAXPAVbdAntiCheatChallenge__I
 }
 
 
-// 82C2E490  getNumChallenges  (line unknown)
+// 82C2E490  ?getNumChallenges@bdAntiCheatChallenges@@QBAIXZ  (line unknown)
 
-/* public: unsigned int __cdecl bdAntiCheatChallenges::getNumChallenges(void)const  */
-
-uint __thiscall bdAntiCheatChallenges::getNumChallenges(bdAntiCheatChallenges *this)
+undefined4 _getNumChallenges_bdAntiCheatChallenges__QBAIXZ(int param_1)
 
 {
-  return *(uint *)(*(int *)(this + 8) + 8);
+  return *(undefined4 *)(*(int *)(param_1 + 8) + 8);
 }
 
 
-// 82C2E4A0  bdArray<bdAntiCheatChallenge>  (line unknown)
+// 82C2E4A0  ??0?$bdArray@VbdAntiCheatChallenge@@@@QAA@IABVbdAntiCheatChallenge@@@Z  (line unknown)
 
-/* public: __cdecl bdArray<class bdAntiCheatChallenge>::bdArray<class bdAntiCheatChallenge>(unsigned
-   int,class bdAntiCheatChallenge const &) */
-
-bdArray<bdAntiCheatChallenge> * __thiscall
-bdArray<bdAntiCheatChallenge>::bdArray<bdAntiCheatChallenge>
-          (bdArray<bdAntiCheatChallenge> *this,uint param_1,bdAntiCheatChallenge *param_2)
+undefined4 *
+__0__bdArray_VbdAntiCheatChallenge____QAA_IABVbdAntiCheatChallenge___Z
+          (undefined4 *param_1,ulonglong param_2,undefined8 param_3)
 
 {
-  bdAntiCheatChallenge *pbVar1;
+  undefined8 uVar1;
   
-  *(uint *)(this + 8) = param_1;
-  *(uint *)(this + 4) = param_1;
-  *(undefined4 *)this = 0;
-  if (param_1 != 0) {
-    pbVar1 = (bdAntiCheatChallenge *)_allocate_bdMemory__SAPAXI_Z((longlong)(int)param_1 * 0x28);
-    *(bdAntiCheatChallenge **)this = pbVar1;
-    copyConstructArrayObject(this,pbVar1,param_2,*(uint *)(this + 4));
+  param_1[2] = (int)param_2;
+  param_1[1] = (int)param_2;
+  *param_1 = 0;
+  if ((param_2 & 0xffffffff) != 0) {
+    uVar1 = _allocate_bdMemory__SAPAXI_Z(param_2 * 0x28);
+    *param_1 = (int)uVar1;
+    _copyConstructArrayObject___bdArray_VbdAntiCheatChallenge____IBAXPAVbdAntiCheatChallenge__ABV2_I_Z
+              (param_1,uVar1,param_3,param_1[1]);
   }
-  return this;
+  return param_1;
 }
 
 
@@ -132,11 +146,52 @@ void _clear___bdArray_VbdAntiCheatChallenge____QAAXXZ(undefined4 *param_1)
 
 // 82C2E568  ?deserialize@bdAntiCheatChallenges@@QAA_NV?$bdReference@VbdByteBuffer@@@@@Z  (line unknown)
 
-void _deserialize_bdAntiCheatChallenges__QAA_NV__bdReference_VbdByteBuffer_____Z(void)
+/* WARNING: Removing unreachable block (ram,0x82c2e608) */
+/* WARNING: Removing unreachable block (ram,0x82c2e610) */
+/* WARNING: Removing unreachable block (ram,0x82c2e634) */
+/* WARNING: Removing unreachable block (ram,0x82c2e638) */
+/* WARNING: Removing unreachable block (ram,0x82c2e648) */
+/* WARNING: Removing unreachable block (ram,0x82c2e64c) */
+/* WARNING: Removing unreachable block (ram,0x82c2e654) */
+
+void _deserialize_bdAntiCheatChallenges__QAA_NV__bdReference_VbdByteBuffer_____Z
+               (undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  int iVar1;
+  int iVar3;
+  char cVar5;
+  ulonglong uVar2;
+  undefined4 uVar4;
+  char cVar6;
+  undefined1 local_60 [16];
+  undefined1 auStack_50 [80];
+  
+  iVar3 = __savegprlr_28();
+  iVar1 = *(int *)(iVar3 + 8);
+  __0bdAntiCheatChallenge__QAA_XZ(auStack_50);
+  if (iVar1 == 0) {
+    cVar5 = _readUInt16_bdByteBuffer__QAA_NAAG_Z(*(undefined4 *)param_2,local_60);
+    cVar6 = '\x01';
+    if (cVar5 != '\0') goto LAB_82c2e5c4;
+  }
+  cVar6 = '\0';
+LAB_82c2e5c4:
+  if (cVar6 != '\0') {
+    uVar2 = _allocate_bdMemory__SAPAXI_Z(0xc);
+    if ((uVar2 & 0xffffffff) == 0) {
+      uVar4 = 0;
+    }
+    else {
+      uVar4 = __0__bdArray_VbdAntiCheatChallenge____QAA_IABVbdAntiCheatChallenge___Z
+                        (uVar2,0,auStack_50);
+    }
+    *(undefined4 *)(iVar3 + 8) = uVar4;
+  }
+  __1bdAntiCheatChallenge__UAA_XZ(auStack_50);
+  __1__bdReference_VbdByteBuffer____QAA_XZ(param_2);
+  __restgprlr_28(cVar6);
+  return;
 }
 
 
@@ -176,16 +231,13 @@ void __unwind_71956(void)
 }
 
 
-// 82C2E720  getChallengeByIndex  (line unknown)
+// 82C2E720  ?getChallengeByIndex@bdAntiCheatChallenges@@QBAABVbdAntiCheatChallenge@@I@Z  (line unknown)
 
-/* public: class bdAntiCheatChallenge const & __cdecl
-   bdAntiCheatChallenges::getChallengeByIndex(unsigned int)const  */
-
-bdAntiCheatChallenge * __thiscall
-bdAntiCheatChallenges::getChallengeByIndex(bdAntiCheatChallenges *this,uint param_1)
+longlong _getChallengeByIndex_bdAntiCheatChallenges__QBAABVbdAntiCheatChallenge__I_Z
+                   (int param_1,longlong param_2)
 
 {
-  return (bdAntiCheatChallenge *)(**(int **)(this + 8) + param_1 * 0x28);
+  return (ulonglong)**(uint **)(param_1 + 8) + param_2 * 0x28;
 }
 
 
@@ -194,8 +246,19 @@ bdAntiCheatChallenges::getChallengeByIndex(bdAntiCheatChallenges *this,uint para
 void __1bdAntiCheatChallenges__UAA_XZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  int iVar1;
+  undefined4 *puVar2;
+  
+  puVar2 = (undefined4 *)__savegprlr_29();
+  *puVar2 = &bdAntiCheatChallenges::_vftable_;
+  iVar1 = puVar2[2];
+  if (iVar1 != 0) {
+    _clear___bdArray_VbdAntiCheatChallenge____QAAXXZ(iVar1);
+    _deallocate_bdMemory__SAXPAX_Z(iVar1);
+  }
+  __1bdReferencable__UAA_XZ(puVar2);
+  __restgprlr_29();
+  return;
 }
 
 

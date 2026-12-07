@@ -2010,18 +2010,16 @@ void _get_rbc_contact_alloc_count_phys_sys__SAHXZ(void)
 }
 
 
-// 8316D328  phys_frame_advance  (line unknown)
+// 8316D328  ?phys_frame_advance@phys_sys@@SAXM@Z  (line unknown)
 // global g_physics_system 85659974 HighGlobal physics_system * (4)
 
-/* public: static void __cdecl phys_sys::phys_frame_advance(float) */
-
-void phys_sys::phys_frame_advance(float param_1)
+void _phys_frame_advance_phys_sys__SAXM_Z(double param_1)
 
 {
   float fStack00000014;
   
-  fStack00000014 = param_1;
-  _frame_advance_physics_system__QAAXM_Z((double)param_1,g_physics_system);
+  fStack00000014 = (float)param_1;
+  _frame_advance_physics_system__QAAXM_Z((double)fStack00000014,g_physics_system);
   return;
 }
 

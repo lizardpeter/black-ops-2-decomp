@@ -2,10 +2,125 @@
 
 // 822A5118  ctr_encrypt  (line unknown)
 
-void ctr_encrypt(void)
+void ctr_encrypt(undefined8 param_1,ulonglong param_2,ulonglong param_3,ulonglong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_26();
+  uint uVar1;
+  uint uVar2;
+  uint uVar3;
+  byte *pbVar4;
+  ulonglong uVar5;
+  FILE *pFVar7;
+  undefined8 uVar6;
+  uint *puVar8;
+  char cVar9;
+  int iVar11;
+  ulonglong uVar10;
+  
+  uVar5 = __savegprlr_26();
+  if ((uVar5 & 0xffffffff) == 0) {
+    pFVar7 = __iob_func();
+    fprintf(pFVar7 + 2,"LTC_ARGCHK \'%s\' failure on line %d of file %s\n",0xffffffff8225b304,0x21,
+            0xffffffff8225b2c4);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    pFVar7 = __iob_func();
+    fprintf(pFVar7 + 2,"LTC_ARGCHK \'%s\' failure on line %d of file %s\n",0xffffffff8225b310,0x22,
+            0xffffffff8225b2c4);
+  }
+  if ((param_4 & 0xffffffff) == 0) {
+    pFVar7 = __iob_func();
+    fprintf(pFVar7 + 2,"LTC_ARGCHK \'%s\' failure on line %d of file %s\n",0xffffffff8225b2b8,0x23,
+            0xffffffff8225b2c4);
+  }
+  puVar8 = (uint *)param_4;
+  uVar1 = *puVar8;
+  if ((((int)uVar1 < 0) || (0x1f < (int)uVar1)) ||
+     (*(int *)(&cipher_descriptor +
+              (int)(((ulonglong)uVar1 + ((ulonglong)uVar1 & 0x7fffffff) * 2 & 0xffffffff) << 5)) ==
+      0)) {
+    __restgprlr_26(10);
+    return;
+  }
+  uVar2 = puVar8[1];
+  if (((0 < (int)uVar2) && ((int)uVar2 < 0x81)) &&
+     ((uVar3 = puVar8[2], -1 < (int)uVar3 && (((int)uVar3 < 0x81 && ((uVar2 & 3) == 0)))))) {
+    if ((uVar3 == uVar2) &&
+       ((*(code **)(&DAT_853b8700 +
+                   (int)(((ulonglong)uVar1 + ((ulonglong)uVar1 & 0x7fffffff) * 2 & 0xffffffff) << 5)
+                   ) != (code *)0x0 && ((ulonglong)uVar2 <= (param_3 & 0xffffffff))))) {
+      uVar6 = (**(code **)(&DAT_853b8700 +
+                          (int)(((ulonglong)uVar1 + ((ulonglong)uVar1 & 0x7fffffff) * 2 & 0xffffffff
+                                ) << 5)))
+                        (uVar5,param_2,(param_3 & 0xffffffff) / (ulonglong)uVar2,param_4 + 0x14,
+                         puVar8[3],param_4 + 0x114);
+      if ((int)uVar6 != 0) goto LAB_822a541c;
+      param_3 = param_3 - (longlong)(int)((param_3 & 0xffffffff) / (ulonglong)puVar8[1]) *
+                          (longlong)(int)puVar8[1];
+    }
+joined_r0x822a5298:
+    do {
+      if ((param_3 & 0xffffffff) == 0) {
+        __restgprlr_26(0);
+        return;
+      }
+      pbVar4 = (byte *)uVar5;
+      if (puVar8[2] == puVar8[1]) {
+        if (puVar8[3] == 0) {
+          iVar11 = 0;
+          if (0 < (int)puVar8[4]) {
+            do {
+              cVar9 = *(char *)((int)puVar8 + iVar11 + 0x14) + '\x01';
+              *(char *)((int)puVar8 + iVar11 + 0x14) = cVar9;
+              if (cVar9 != '\0') break;
+              iVar11 = iVar11 + 1;
+            } while (iVar11 < (int)puVar8[4]);
+          }
+        }
+        else {
+          iVar11 = puVar8[1] - 1;
+          if ((int)puVar8[4] <= iVar11) {
+            do {
+              cVar9 = *(char *)((int)puVar8 + iVar11 + 0x14) + '\x01';
+              *(char *)((int)puVar8 + iVar11 + 0x14) = cVar9;
+              if (cVar9 != '\0') break;
+              iVar11 = iVar11 + -1;
+            } while ((int)puVar8[4] <= iVar11);
+          }
+        }
+        uVar6 = (**(code **)(&DAT_853b86dc + *puVar8 * 0x60))
+                          (param_4 + 0x14,param_4 + 0x94,param_4 + 0x114);
+        if ((int)uVar6 != 0) goto LAB_822a541c;
+        puVar8[2] = 0;
+LAB_822a5378:
+        if ((ulonglong)puVar8[1] <= (param_3 & 0xffffffff)) {
+          iVar11 = 0;
+          if (0 < (int)puVar8[1]) {
+            do {
+              *(uint *)((byte *)param_2 + iVar11) =
+                   *(uint *)((int)puVar8 + iVar11 + 0x94) ^ *(uint *)(pbVar4 + iVar11);
+              iVar11 = iVar11 + 4;
+            } while (iVar11 < (int)puVar8[1]);
+          }
+          uVar10 = (ulonglong)puVar8[1];
+          uVar5 = uVar10 + uVar5;
+          param_2 = uVar10 + param_2;
+          param_3 = param_3 - uVar10;
+          puVar8[2] = puVar8[1];
+          goto joined_r0x822a5298;
+        }
+      }
+      else if (puVar8[2] == 0) goto LAB_822a5378;
+      param_3 = param_3 - 1;
+      uVar5 = uVar5 + 1;
+      *(byte *)param_2 = *(byte *)((int)puVar8 + puVar8[2] + 0x94) ^ *pbVar4;
+      param_2 = param_2 + 1;
+      puVar8[2] = puVar8[2] + 1;
+    } while( true );
+  }
+  uVar6 = 0x10;
+LAB_822a541c:
+  __restgprlr_26(uVar6);
+  return;
 }
 

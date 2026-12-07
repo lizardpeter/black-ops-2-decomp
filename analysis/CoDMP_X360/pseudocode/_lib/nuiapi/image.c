@@ -10,75 +10,399 @@ longlong _GetIntegralImageSize_Image_FaceCore__YAKHH_Z(int param_1,int param_2)
 
 
 // 82ABE2A8  ?ComputeIntegralImage@Image@FaceCore@@YAJPBEHHHPAMK@Z  (line unknown)
+// global _DAT_8218b3e0 8218b3e0 HighGlobal undefined1[16] (16)
+// global _vecZero 84ef7b30 HighGlobal undefined1[16] (16)
+// global _vecUpkHHBytes 84ef7a70 HighGlobal undefined1[16] (16)
+// global _vecUpkHLBytes 84ef7a80 HighGlobal undefined1[16] (16)
+// global _vecUpkLHBytes 84ef7a90 HighGlobal undefined1[16] (16)
+// global _vecUpkLLBytes 84ef7aa0 HighGlobal undefined1[16] (16)
+// global _vecOne 84ef7b40 HighGlobal undefined1[16] (16)
 
-void _ComputeIntegralImage_Image_FaceCore__YAJPBEHHHPAMK_Z(void)
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void _ComputeIntegralImage_Image_FaceCore__YAJPBEHHHPAMK_Z
+               (undefined8 param_1,ulonglong param_2,ulonglong param_3,uint param_4,
+               ulonglong param_5,ulonglong param_6)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_20();
+  ulonglong uVar1;
+  float fVar2;
+  float fVar3;
+  ulonglong uVar4;
+  ulonglong uVar5;
+  ulonglong uVar6;
+  float fVar7;
+  ulonglong uVar8;
+  undefined8 uVar9;
+  ulonglong uVar10;
+  byte *pbVar11;
+  longlong lVar12;
+  ulonglong uVar13;
+  undefined1 auVar14 [16];
+  undefined1 auVar15 [16];
+  undefined1 auVar16 [16];
+  undefined1 auVar17 [16];
+  undefined1 auVar18 [16];
+  undefined1 auVar19 [16];
+  undefined1 auVar20 [16];
+  undefined1 auVar21 [16];
+  undefined1 auVar22 [16];
+  undefined1 auVar23 [16];
+  undefined1 auVar24 [16];
+  undefined1 auVar25 [16];
+  undefined1 auVar26 [16];
+  undefined1 auVar27 [16];
+  undefined1 auVar28 [16];
+  undefined1 auVar29 [16];
+  undefined1 auVar30 [16];
+  undefined1 auVar31 [16];
+  undefined1 auVar32 [16];
+  undefined1 auVar33 [16];
+  undefined1 auVar34 [16];
+  undefined1 auVar35 [16];
+  undefined1 auVar36 [16];
+  undefined1 auVar37 [16];
+  undefined1 auVar38 [16];
+  undefined1 auVar39 [16];
+  undefined1 auVar40 [16];
+  undefined1 auVar41 [16];
+  undefined1 auVar42 [16];
+  undefined1 auVar43 [16];
+  undefined1 auVar44 [16];
+  undefined1 auVar45 [16];
+  undefined1 auVar46 [16];
+  undefined1 auVar47 [16];
+  undefined1 auVar48 [16];
+  uint local_a8;
+  
+  uVar8 = __savegprlr_20();
+  if ((param_6 & 0xffffffff) <
+      ((longlong)((int)param_2 + 1) * (longlong)(int)(param_3 + 1) & 0x1fffffffU) << 3) {
+    uVar9 = 0xffffffff8007000e;
+  }
+  else {
+    uVar1 = (param_2 & 0xffffffff) >> 4;
+    lVar12 = (param_2 + 2 & 0x1fffffff) * 8 + param_5;
+    auVar48 = _DAT_8218b3e0;
+    XMemSet(param_5,0);
+    if (1 < (param_3 + 1 & 0xffffffff)) {
+      auVar40 = ZEXT416(0);
+      auVar40 = auVar40 | auVar40 << 0x20 | auVar40 << 0x40 | auVar40 << 0x60;
+      local_a8 = (uint)param_3;
+      uVar10 = param_2;
+      do {
+        param_5 = param_5 + 8;
+        uVar13 = uVar1;
+        auVar15 = auVar40;
+        auVar25 = auVar40;
+        if (uVar1 != 0) {
+          do {
+            auVar14._0_8_ = 0;
+            auVar14._8_8_ = uVar8 + 0x10 & 0xf;
+            auVar31._0_8_ = 0;
+            auVar31._8_8_ = uVar8 & 0xf;
+            auVar45 = *(undefined1 (*) [16])((uint)uVar8 & 0xfffffff0) <<
+                      auVar31 * (undefined1  [16])0x8 |
+                      *(undefined1 (*) [16])((uint)(uVar8 + 0x10) & 0xfffffff0) >>
+                      ((undefined1  [16])0x10 - auVar14) * (undefined1  [16])0x8;
+            auVar37 = vectorPermute(auVar45,_vecZero,_vecUpkHHBytes);
+            auVar34 = vectorPermute(auVar45,_vecZero,_vecUpkHLBytes);
+            auVar31 = vectorPermute(auVar45,_vecZero,_vecUpkLHBytes);
+            auVar45 = vectorPermute(auVar45,_vecZero,_vecUpkLLBytes);
+            auVar37 = vectorConvertFromSignedFixedPointWord(auVar37,0);
+            auVar38 = vectorConvertFromSignedFixedPointWord(auVar34,0);
+            auVar35 = vectorConvertFromSignedFixedPointWord(auVar31,0);
+            auVar46 = vectorConvertFromSignedFixedPointWord(auVar45,0);
+            auVar32 = vectorDotProduct4FloatingPoint(auVar37,_vecOne);
+            auVar29 = vectorMultiplyFloatingPoint(auVar37,auVar37);
+            auVar45 = vectorDotProduct4FloatingPoint(auVar37,auVar37);
+            auVar44 = vectorShiftLeftByOctet(auVar37,auVar48);
+            auVar27 = vectorDotProduct4FloatingPoint(auVar38,_vecOne);
+            auVar37 = vectorMultiplyFloatingPoint(auVar38,auVar38);
+            auVar24 = vectorDotProduct4FloatingPoint(auVar38,auVar38);
+            auVar34 = vectorMultiplyFloatingPoint(auVar35,auVar35);
+            auVar23 = vectorDotProduct4FloatingPoint(auVar35,_vecOne);
+            auVar39 = vectorShiftLeftByOctet(auVar38,auVar48);
+            auVar21 = vectorDotProduct4FloatingPoint(auVar35,auVar35);
+            auVar20 = vectorShiftLeftByOctet(auVar44,auVar48);
+            auVar19 = vectorDotProduct4FloatingPoint(auVar46,auVar46);
+            auVar31 = vectorMultiplyFloatingPoint(auVar46,auVar46);
+            auVar36 = vectorShiftLeftByOctet(auVar35,auVar48);
+            auVar43 = vectorDotProduct4FloatingPoint(auVar46,_vecOne);
+            auVar17 = vectorShiftLeftByOctet(auVar39,auVar48);
+            auVar16 = vectorShiftLeftByOctet(auVar20,auVar48);
+            auVar47 = vectorShiftLeftByOctet(auVar46,auVar48);
+            auVar46 = vectorShiftLeftByOctet(auVar36,auVar48);
+            auVar30 = vectorShiftLeftByOctet(auVar29,auVar48);
+            auVar38 = vectorShiftLeftByOctet(auVar17,auVar48);
+            auVar26 = vectorShiftLeftByOctet(auVar37,auVar48);
+            auVar35 = vectorShiftLeftByOctet(auVar47,auVar48);
+            auVar41 = vectorAddFloatingPoint(auVar15,auVar32);
+            auVar33 = vectorShiftLeftByOctet(auVar30,auVar48);
+            auVar42 = vectorAddFloatingPoint(auVar25,auVar45);
+            auVar28 = vectorShiftLeftByOctet(auVar34,auVar48);
+            auVar22 = vectorShiftLeftByOctet(auVar26,auVar48);
+            auVar18 = vectorShiftLeftByOctet(auVar31,auVar48);
+            auVar15 = vectorShiftLeftByOctet(auVar33,auVar48);
+            auVar32 = vectorShiftLeftByOctet(auVar28,auVar48);
+            auVar37 = vectorShiftLeftByOctet(auVar22,auVar48);
+            auVar34 = vectorShiftLeftByOctet(auVar18,auVar48);
+            auVar29 = vectorShiftLeftByOctet(auVar46,auVar48);
+            auVar45 = vectorShiftLeftByOctet(auVar32,auVar48);
+            auVar14 = vectorShiftLeftByOctet(auVar35,auVar48);
+            auVar31 = vectorShiftLeftByOctet(auVar34,auVar48);
+            auVar27 = vectorAddFloatingPoint(auVar41,auVar27);
+            auVar25 = vectorAddFloatingPoint(auVar42,auVar24);
+            auVar24 = vectorSubtractFloatingPoint(auVar42,auVar30);
+            auVar41 = vectorSubtractFloatingPoint(auVar41,auVar44);
+            auVar30 = vectorAddFloatingPoint(auVar27,auVar23);
+            auVar23 = vectorAddFloatingPoint(auVar25,auVar21);
+            auVar33 = vectorSubtractFloatingPoint(auVar24,auVar33);
+            auVar27 = vectorSubtractFloatingPoint(auVar27,auVar39);
+            auVar39 = vectorSubtractFloatingPoint(auVar41,auVar20);
+            auVar24 = vectorSubtractFloatingPoint(auVar25,auVar26);
+            auVar26 = vectorSubtractFloatingPoint(auVar30,auVar36);
+            auVar21 = vectorSubtractFloatingPoint(auVar23,auVar28);
+            auVar20 = vectorSubtractFloatingPoint(auVar33,auVar15);
+            auVar25 = vectorAddFloatingPoint(auVar23,auVar19);
+            auVar28 = vectorSubtractFloatingPoint(auVar39,auVar16);
+            auVar16 = vectorSubtractFloatingPoint(auVar24,auVar22);
+            auVar17 = vectorSubtractFloatingPoint(auVar27,auVar17);
+            auVar15 = vectorAddFloatingPoint(auVar30,auVar43);
+            auVar23 = vectorSubtractFloatingPoint(auVar26,auVar46);
+            auVar19 = vectorSubtractFloatingPoint(auVar21,auVar32);
+            auVar32 = vectorSubtractFloatingPoint(auVar25,auVar18);
+            auVar46 = vectorSubtractFloatingPoint(auVar16,auVar37);
+            auVar22 = vectorSubtractFloatingPoint(auVar17,auVar38);
+            auVar21 = vectorSubtractFloatingPoint(auVar15,auVar47);
+            auVar16._0_8_ = 0;
+            auVar16._8_8_ = param_5 + 0x10 & 0xf;
+            auVar38 = vectorSubtractFloatingPoint(auVar32,auVar34);
+            auVar34._0_8_ = 0;
+            auVar34._8_8_ = param_5 & 0xf;
+            auVar17._0_8_ = 0;
+            auVar17._8_8_ = param_5 + 0x20 & 0xf;
+            auVar37._0_8_ = 0;
+            auVar37._8_8_ = param_5 + 0x10 & 0xf;
+            auVar24 = vectorSubtractFloatingPoint(auVar19,auVar45);
+            auVar26 = vectorSubtractFloatingPoint(auVar23,auVar29);
+            auVar45._0_8_ = 0;
+            auVar45._8_8_ = param_5 + 0x20 & 0xf;
+            auVar16 = vectorAddFloatingPoint
+                                (*(undefined1 (*) [16])((uint)param_5 & 0xfffffff0) <<
+                                 auVar34 * (undefined1  [16])0x8 |
+                                 *(undefined1 (*) [16])((uint)(param_5 + 0x10) & 0xfffffff0) >>
+                                 ((undefined1  [16])0x10 - auVar16) * (undefined1  [16])0x8,
+                                 (auVar28 >> 0x60) << 0x60 | (auVar20 >> 0x60) << 0x40 |
+                                 (auVar28 >> 0x40) << 0x20 |
+                                 auVar20 >> 0x40 & (undefined1  [16])0xffffffff);
+            auVar29._0_8_ = 0;
+            auVar29._8_8_ = param_5 + 0x30 & 0xf;
+            auVar18._0_8_ = 0;
+            auVar18._8_8_ = param_5 + 0x30 & 0xf;
+            auVar17 = vectorAddFloatingPoint
+                                (*(undefined1 (*) [16])((uint)(param_5 + 0x10) & 0xfffffff0) <<
+                                 auVar37 * (undefined1  [16])0x8 |
+                                 *(undefined1 (*) [16])((uint)(param_5 + 0x20) & 0xfffffff0) >>
+                                 ((undefined1  [16])0x10 - auVar17) * (undefined1  [16])0x8,
+                                 (auVar28 >> 0x20) << 0x60 |
+                                 (auVar20 >> 0x20 & (undefined1  [16])0xffffffff) << 0x40 |
+                                 auVar28 << 0x20 | auVar20 & (undefined1  [16])0xffffffff);
+            auVar19._0_8_ = 0;
+            auVar19._8_8_ = param_5 + 0x40 & 0xf;
+            auVar20._0_8_ = 0;
+            auVar20._8_8_ = param_5 + 0x50 & 0xf;
+            auVar32._0_8_ = 0;
+            auVar32._8_8_ = param_5 + 0x40 & 0xf;
+            uVar8 = uVar8 + 0x10;
+            auVar27 = vectorSubtractFloatingPoint(auVar21,auVar35);
+            auVar34 = vectorSubtractFloatingPoint(auVar38,auVar31);
+            auVar21._0_8_ = 0;
+            auVar21._8_8_ = param_5 + 0x60 & 0xf;
+            auVar31 = vectorAddFloatingPoint
+                                (*(undefined1 (*) [16])((uint)(param_5 + 0x20) & 0xfffffff0) <<
+                                 auVar45 * (undefined1  [16])0x8 |
+                                 *(undefined1 (*) [16])((uint)(param_5 + 0x30) & 0xfffffff0) >>
+                                 ((undefined1  [16])0x10 - auVar18) * (undefined1  [16])0x8,
+                                 (auVar22 >> 0x60) << 0x60 | (auVar46 >> 0x60) << 0x40 |
+                                 (auVar22 >> 0x40) << 0x20 |
+                                 auVar46 >> 0x40 & (undefined1  [16])0xffffffff);
+            auVar35._0_8_ = 0;
+            auVar35._8_8_ = param_5 + 0x50 & 0xf;
+            auVar45 = vectorAddFloatingPoint
+                                (*(undefined1 (*) [16])((uint)(param_5 + 0x30) & 0xfffffff0) <<
+                                 auVar29 * (undefined1  [16])0x8 |
+                                 *(undefined1 (*) [16])((uint)(param_5 + 0x40) & 0xfffffff0) >>
+                                 ((undefined1  [16])0x10 - auVar19) * (undefined1  [16])0x8,
+                                 (auVar22 >> 0x20) << 0x60 |
+                                 (auVar46 >> 0x20 & (undefined1  [16])0xffffffff) << 0x40 |
+                                 auVar22 << 0x20 | auVar46 & (undefined1  [16])0xffffffff);
+            uVar5 = param_5 + 0x70;
+            auVar22._0_8_ = 0;
+            auVar22._8_8_ = uVar5 & 0xf;
+            uVar10 = param_5 + 0x60;
+            auVar38._0_8_ = 0;
+            auVar38._8_8_ = uVar10 & 0xf;
+            uVar4 = param_5 + 0x70;
+            auVar46._0_8_ = 0;
+            auVar46._8_8_ = uVar4 & 0xf;
+            uVar6 = param_5 + 0x80;
+            auVar23._0_8_ = 0;
+            auVar23._8_8_ = uVar6 & 0xf;
+            storeVectorLeftIndexed(auVar16,lVar12);
+            storeVectorRightIndexed(auVar16,lVar12 + 0x10);
+            storeVectorLeftIndexed(auVar17,lVar12 + 0x10);
+            auVar37 = vectorAddFloatingPoint
+                                (*(undefined1 (*) [16])((uint)(param_5 + 0x40) & 0xfffffff0) <<
+                                 auVar32 * (undefined1  [16])0x8 |
+                                 *(undefined1 (*) [16])((uint)(param_5 + 0x50) & 0xfffffff0) >>
+                                 ((undefined1  [16])0x10 - auVar20) * (undefined1  [16])0x8,
+                                 (auVar26 >> 0x60) << 0x60 | (auVar24 >> 0x60) << 0x40 |
+                                 (auVar26 >> 0x40) << 0x20 |
+                                 auVar24 >> 0x40 & (undefined1  [16])0xffffffff);
+            storeVectorRightIndexed(auVar17,lVar12 + 0x20);
+            auVar29 = vectorAddFloatingPoint
+                                (*(undefined1 (*) [16])((uint)(param_5 + 0x50) & 0xfffffff0) <<
+                                 auVar35 * (undefined1  [16])0x8 |
+                                 *(undefined1 (*) [16])((uint)(param_5 + 0x60) & 0xfffffff0) >>
+                                 ((undefined1  [16])0x10 - auVar21) * (undefined1  [16])0x8,
+                                 (auVar26 >> 0x20) << 0x60 |
+                                 (auVar24 >> 0x20 & (undefined1  [16])0xffffffff) << 0x40 |
+                                 auVar26 << 0x20 | auVar24 & (undefined1  [16])0xffffffff);
+            auVar32 = vectorSubtractFloatingPoint(auVar27,auVar14);
+            param_5 = param_5 + 0x80;
+            storeVectorLeftIndexed(auVar31,lVar12 + 0x20);
+            storeVectorRightIndexed(auVar31,lVar12 + 0x30);
+            storeVectorLeftIndexed(auVar45,lVar12 + 0x30);
+            storeVectorRightIndexed(auVar45,lVar12 + 0x40);
+            storeVectorLeftIndexed(auVar37,lVar12 + 0x40);
+            storeVectorRightIndexed(auVar37,lVar12 + 0x50);
+            storeVectorLeftIndexed(auVar29,lVar12 + 0x50);
+            storeVectorRightIndexed(auVar29,lVar12 + 0x60);
+            auVar31 = vectorAddFloatingPoint
+                                (*(undefined1 (*) [16])((uint)uVar10 & 0xfffffff0) <<
+                                 auVar38 * (undefined1  [16])0x8 |
+                                 *(undefined1 (*) [16])((uint)uVar5 & 0xfffffff0) >>
+                                 ((undefined1  [16])0x10 - auVar22) * (undefined1  [16])0x8,
+                                 (auVar32 >> 0x60) << 0x60 | (auVar34 >> 0x60) << 0x40 |
+                                 (auVar32 >> 0x40) << 0x20 |
+                                 auVar34 >> 0x40 & (undefined1  [16])0xffffffff);
+            auVar34 = vectorAddFloatingPoint
+                                (*(undefined1 (*) [16])((uint)uVar4 & 0xfffffff0) <<
+                                 auVar46 * (undefined1  [16])0x8 |
+                                 *(undefined1 (*) [16])((uint)uVar6 & 0xfffffff0) >>
+                                 ((undefined1  [16])0x10 - auVar23) * (undefined1  [16])0x8,
+                                 (auVar32 >> 0x20) << 0x60 |
+                                 (auVar34 >> 0x20 & (undefined1  [16])0xffffffff) << 0x40 |
+                                 auVar32 << 0x20 | auVar34 & (undefined1  [16])0xffffffff);
+            storeVectorLeftIndexed(auVar31,lVar12 + 0x60);
+            storeVectorRightIndexed(auVar31,lVar12 + 0x70);
+            storeVectorLeftIndexed(auVar34,lVar12 + 0x70);
+            storeVectorRightIndexed(auVar34,lVar12 + 0x80);
+            lVar12 = lVar12 + 0x80;
+            uVar13 = uVar13 - 1;
+          } while (uVar13 != 0);
+          param_3 = (ulonglong)local_a8;
+          uVar10 = param_2 & 0xffffffff;
+        }
+        fVar2 = auVar15._4_4_;
+        fVar3 = auVar25._0_4_;
+        for (uVar13 = param_2 & 0xf; uVar13 != 0; uVar13 = uVar13 - 1) {
+          pbVar11 = (byte *)uVar8;
+          uVar8 = uVar8 + 1;
+          fVar7 = (float)*pbVar11;
+          fVar2 = fVar7 + fVar2;
+          fVar3 = fVar7 * fVar7 + fVar3;
+          *(float *)lVar12 = *(float *)param_5 + fVar2;
+          ((float *)lVar12)[1] = ((float *)param_5)[1] + fVar3;
+          lVar12 = lVar12 + 8;
+          param_5 = param_5 + 8;
+        }
+        param_3 = param_3 - 1;
+        local_a8 = (uint)param_3;
+        lVar12 = lVar12 + 8;
+        uVar8 = (uVar8 - uVar10) + (ulonglong)param_4;
+      } while (param_3 != 0);
+    }
+    uVar9 = 0;
+  }
+  __restgprlr_20(uVar9);
+  return;
 }
 
 
 // 82D36AE0  ??__EvecUpkHHBytes@Image@FaceCore@@YAXXZ  (line unknown)
+// global _vecUpkHHBytes 84ef7a70 HighGlobal undefined1 * (4)
+// global uRam84ef7a74 84ef7a74 HighGlobal undefined4 (4)
+// global uRam84ef7a78 84ef7a78 HighGlobal undefined4 (4)
+// global uRam84ef7a7c 84ef7a7c HighGlobal undefined4 (4)
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void ____EvecUpkHHBytes_Image_FaceCore__YAXXZ(void)
 
 {
-  undefined1 in_vs32 [16];
-  undefined1 in_vs43 [16];
-  
-  altv207_13(in_vs32,in_vs43);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  _vecUpkHHBytes = &DAT_1f1f1f00;
+  uRam84ef7a74 = 0x1f1f1f01;
+  uRam84ef7a78 = 0x1f1f1f02;
+  uRam84ef7a7c = 0x1f1f1f03;
+  return;
 }
 
 
 // 82D36B00  ??__EvecUpkHLBytes@Image@FaceCore@@YAXXZ  (line unknown)
+// global _vecUpkHLBytes 84ef7a80 HighGlobal undefined4 (4)
+// global uRam84ef7a84 84ef7a84 HighGlobal undefined4 (4)
+// global uRam84ef7a88 84ef7a88 HighGlobal undefined4 (4)
+// global uRam84ef7a8c 84ef7a8c HighGlobal undefined4 (4)
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void ____EvecUpkHLBytes_Image_FaceCore__YAXXZ(void)
 
 {
-  undefined1 in_vs32 [16];
-  undefined1 in_vs43 [16];
-  
-  altv207_13(in_vs32,in_vs43);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  _vecUpkHLBytes = 0x1f1f1f04;
+  uRam84ef7a84 = 0x1f1f1f05;
+  uRam84ef7a88 = 0x1f1f1f06;
+  uRam84ef7a8c = 0x1f1f1f07;
+  return;
 }
 
 
 // 82D36B20  ??__EvecUpkLHBytes@Image@FaceCore@@YAXXZ  (line unknown)
+// global _vecUpkLHBytes 84ef7a90 HighGlobal undefined4 (4)
+// global uRam84ef7a94 84ef7a94 HighGlobal undefined4 (4)
+// global uRam84ef7a98 84ef7a98 HighGlobal undefined4 (4)
+// global uRam84ef7a9c 84ef7a9c HighGlobal undefined4 (4)
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void ____EvecUpkLHBytes_Image_FaceCore__YAXXZ(void)
 
 {
-  undefined1 in_vs32 [16];
-  undefined1 in_vs43 [16];
-  
-  altv207_13(in_vs32,in_vs43);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  _vecUpkLHBytes = 0x1f1f1f08;
+  uRam84ef7a94 = 0x1f1f1f09;
+  uRam84ef7a98 = 0x1f1f1f0a;
+  uRam84ef7a9c = 0x1f1f1f0b;
+  return;
 }
 
 
 // 82D36B40  ??__EvecUpkLLBytes@Image@FaceCore@@YAXXZ  (line unknown)
+// global _vecUpkLLBytes 84ef7aa0 HighGlobal undefined4 (4)
+// global uRam84ef7aa4 84ef7aa4 HighGlobal undefined4 (4)
+// global uRam84ef7aa8 84ef7aa8 HighGlobal undefined4 (4)
+// global uRam84ef7aac 84ef7aac HighGlobal undefined4 (4)
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void ____EvecUpkLLBytes_Image_FaceCore__YAXXZ(void)
 
 {
-  undefined1 in_vs32 [16];
-  undefined1 in_vs43 [16];
-  
-  altv207_13(in_vs32,in_vs43);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  _vecUpkLLBytes = 0x1f1f1f0c;
+  uRam84ef7aa4 = 0x1f1f1f0d;
+  uRam84ef7aa8 = 0x1f1f1f0e;
+  uRam84ef7aac = 0x1f1f1f0f;
+  return;
 }
 

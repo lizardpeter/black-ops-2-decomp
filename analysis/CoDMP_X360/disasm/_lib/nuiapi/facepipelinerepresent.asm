@@ -3,8 +3,96 @@
 ; 82ACA638  ?Represent@FacePipelineRepresent@Identity@@YAJPBEHHPAVFace@2@@Z  (line unknown)
   82ACA638  7D8802A6             mfspr r12,LR
   82ACA63C  482363FD             bl 0x82d00a38
+  82ACA640  9421FF80             stwu r1,-0x80(r1)
+  82ACA644  3BC6003C             addi r30,r6,0x3c
+  82ACA648  38E60010             addi r7,r6,0x10
+  82ACA64C  7FC8F378             or r8,r30,r30
+  82ACA650  7CDD3378             or r29,r6,r6
+  82ACA654  48009225             bl 0x82ad3878
+  82ACA658  2C030000             cmpwi r3,0x0
+  82ACA65C  408200F8             bne 0x82aca754
+  82ACA660  3D6084EF             lis r11,-0x7b11
+  82ACA664  806B4A18             lwz r3,0x4a18(r11)
+  82ACA668  2B030000             cmplwi cr6,r3,0x0
+  82ACA66C  419A0018             beq cr6,0x82aca684
+  82ACA670  81630000             lwz r11,0x0(r3)
+  82ACA674  7FC4F378             or r4,r30,r30
+  82ACA678  816B0018             lwz r11,0x18(r11)
+  82ACA67C  7D6903A6             mtspr CTR,r11
+  82ACA680  4E800421             bctrl
+LAB_82aca684:
+  82ACA684  3C800001             lis r4,0x1
+  82ACA688  38610050             addi r3,r1,0x50
+  82ACA68C  60840E00             ori r4,r4,0xe00
+  82ACA690  4BFDBC81             bl 0x82aa6310
+  82ACA694  7FC3F378             or r3,r30,r30
+  82ACA698  83E10050             lwz r31,0x50(r1)
+  82ACA69C  3CBF0001             addis r5,r31,0x1
+  82ACA6A0  7FE4FB78             or r4,r31,r31
+  82ACA6A4  38A58700             subi r5,r5,0x7900
+  82ACA6A8  48009161             bl 0x82ad3808
+  82ACA6AC  7C7C1B79             or. r28,r3,r3
+  82ACA6B0  41820034             beq 0x82aca6e4
+  82ACA6B4  2B1F0000             cmplwi cr6,r31,0x0
+  82ACA6B8  419A0024             beq cr6,0x82aca6dc
+  82ACA6BC  3D6084EF             lis r11,-0x7b11
+  82ACA6C0  3D400008             lis r10,0x8
+  82ACA6C4  7FE5FB78             or r5,r31,r31
+  82ACA6C8  614AF6B4             ori r10,r10,0xf6b4
+  82ACA6CC  38800000             li r4,0x0
+  82ACA6D0  816B4A14             lwz r11,0x4a14(r11)
+  82ACA6D4  7C6B502E             lwzx r3,r11,r10
+  82ACA6D8  480A12A1             bl 0x82b6b978
+LAB_82aca6dc:
+  82ACA6DC  7F83E378             or r3,r28,r28
+  82ACA6E0  48000074             b 0x82aca754
+LAB_82aca6e4:
+  82ACA6E4  7FE5FB78             or r5,r31,r31
+  82ACA6E8  809D0038             lwz r4,0x38(r29)
+  82ACA6EC  7FC3F378             or r3,r30,r30
+  82ACA6F0  480086C1             bl 0x82ad2db0
+  82ACA6F4  7C7E1B79             or. r30,r3,r3
+  82ACA6F8  2B1F0000             cmplwi cr6,r31,0x0
+  82ACA6FC  41820030             beq 0x82aca72c
+  82ACA700  419A0024             beq cr6,0x82aca724
+  82ACA704  3D6084EF             lis r11,-0x7b11
+  82ACA708  3D400008             lis r10,0x8
+  82ACA70C  7FE5FB78             or r5,r31,r31
+  82ACA710  614AF6B4             ori r10,r10,0xf6b4
+  82ACA714  38800000             li r4,0x0
+  82ACA718  816B4A14             lwz r11,0x4a14(r11)
+  82ACA71C  7C6B502E             lwzx r3,r11,r10
+  82ACA720  480A1259             bl 0x82b6b978
+LAB_82aca724:
+  82ACA724  7FC3F378             or r3,r30,r30
+  82ACA728  4800002C             b 0x82aca754
+LAB_82aca72c:
+  82ACA72C  419A0024             beq cr6,0x82aca750
+  82ACA730  3D6084EF             lis r11,-0x7b11
+  82ACA734  3D400008             lis r10,0x8
+  82ACA738  7FE5FB78             or r5,r31,r31
+  82ACA73C  614AF6B4             ori r10,r10,0xf6b4
+  82ACA740  38800000             li r4,0x0
+  82ACA744  816B4A14             lwz r11,0x4a14(r11)
+  82ACA748  7C6B502E             lwzx r3,r11,r10
+  82ACA74C  480A122D             bl 0x82b6b978
+LAB_82aca750:
+  82ACA750  38600000             li r3,0x0
+LAB_82aca754:
+  82ACA754  38210080             addi r1,r1,0x80
+  82ACA758  48236330             b 0x82d00a88
 
 ; 82D36CE8  ??__EvecZero@Identity@@YAXXZ  (line unknown)
   82D36CE8  3D6084F0             lis r11,-0x7b10
+  82D36CEC  1BE00774             vspltisw128 vr63,0x0
+  82D36CF0  396B8820             subi r11,r11,0x77e0
+  82D36CF4  13E059C7             stvx128 vr63,0,r11
+  82D36CF8  4E800020             blr
 
 ; 82D36D00  ??__EvecOne@Identity@@YAXXZ  (line unknown)
+  82D36D00  1BE10774             vspltisw128 vr63,0x1
+  82D36D04  3D6084F0             lis r11,-0x7b10
+  82D36D08  396B8830             subi r11,r11,0x77d0
+  82D36D0C  1BE0FAB5             vcsxwfp128 vr63,vr63,0x0
+  82D36D10  13E059C7             stvx128 vr63,0,r11
+  82D36D14  4E800020             blr

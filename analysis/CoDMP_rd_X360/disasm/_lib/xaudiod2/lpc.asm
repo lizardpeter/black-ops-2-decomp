@@ -22,7 +22,7 @@
 ; 83115110  ?prvMCLMSPredictorPred_I32_C@xWMA@@YAXPAUCAudioObject@1@PAUMCLMSPredictor@1@PAJ2J@Z  (line unknown)
   83115110  4E800020             blr
 
-; 83115118  prvFreeLMSPredictor  (line unknown)
+; 83115118  ?prvFreeLMSPredictor@xWMA@@YAXPAULMSPredictor@1@@Z  (line unknown)
   83115118  4E800020             blr
 
 ; 83115120  ?prvResetLMSPredictor@xWMA@@YAHPAUCAudioObject@1@PAULMSPredictor@1@@Z  (line unknown)

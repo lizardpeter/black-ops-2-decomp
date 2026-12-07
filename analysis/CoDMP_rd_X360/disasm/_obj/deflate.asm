@@ -1650,6 +1650,66 @@ LAB_82a4589c:
   82A45908  80C10074             lwz r6,0x74(r1)
   82A4590C  80660044             lwz r3,0x44(r6)
   82A45910  486DB501             bl 0x83120e10
+  82A45914  80A10074             lwz r5,0x74(r1)
+  82A45918  80850084             lwz r4,0x84(r5)
+  82A4591C  1C64000C             mulli r3,r4,0xc
+  82A45920  3D608210             lis r11,-0x7df0
+  82A45924  394BD1C4             subi r10,r11,0x2e3c
+  82A45928  7D2A1A14             add r9,r10,r3
+  82A4592C  A1090002             lhz r8,0x2(r9)
+  82A45930  80E10074             lwz r7,0x74(r1)
+  82A45934  91070080             stw r8,0x80(r7)
+  82A45938  80C10074             lwz r6,0x74(r1)
+  82A4593C  80A60084             lwz r5,0x84(r6)
+  82A45940  1C85000C             mulli r4,r5,0xc
+  82A45944  3C608210             lis r3,-0x7df0
+  82A45948  3963D1C4             subi r11,r3,0x2e3c
+  82A4594C  7D4B222E             lhzx r10,r11,r4
+  82A45950  81210074             lwz r9,0x74(r1)
+  82A45954  9149008C             stw r10,0x8c(r9)
+  82A45958  81010074             lwz r8,0x74(r1)
+  82A4595C  80E80084             lwz r7,0x84(r8)
+  82A45960  1CC7000C             mulli r6,r7,0xc
+  82A45964  3CA08210             lis r5,-0x7df0
+  82A45968  3885D1C4             subi r4,r5,0x2e3c
+  82A4596C  7C643214             add r3,r4,r6
+  82A45970  A1630004             lhz r11,0x4(r3)
+  82A45974  81410074             lwz r10,0x74(r1)
+  82A45978  916A0090             stw r11,0x90(r10)
+  82A4597C  81210074             lwz r9,0x74(r1)
+  82A45980  81090084             lwz r8,0x84(r9)
+  82A45984  1CE8000C             mulli r7,r8,0xc
+  82A45988  3CC08210             lis r6,-0x7df0
+  82A4598C  38A6D1C4             subi r5,r6,0x2e3c
+  82A45990  7C853A14             add r4,r5,r7
+  82A45994  A0640006             lhz r3,0x6(r4)
+  82A45998  81610074             lwz r11,0x74(r1)
+  82A4599C  906B007C             stw r3,0x7c(r11)
+  82A459A0  81410074             lwz r10,0x74(r1)
+  82A459A4  39200000             li r9,0x0
+  82A459A8  912A006C             stw r9,0x6c(r10)
+  82A459AC  81010074             lwz r8,0x74(r1)
+  82A459B0  38E00000             li r7,0x0
+  82A459B4  90E8005C             stw r7,0x5c(r8)
+  82A459B8  80C10074             lwz r6,0x74(r1)
+  82A459BC  38A00000             li r5,0x0
+  82A459C0  90A60074             stw r5,0x74(r6)
+  82A459C4  80810074             lwz r4,0x74(r1)
+  82A459C8  38600002             li r3,0x2
+  82A459CC  90640078             stw r3,0x78(r4)
+  82A459D0  81610074             lwz r11,0x74(r1)
+  82A459D4  39400002             li r10,0x2
+  82A459D8  914B0060             stw r10,0x60(r11)
+  82A459DC  81210074             lwz r9,0x74(r1)
+  82A459E0  39000000             li r8,0x0
+  82A459E4  91090068             stw r8,0x68(r9)
+  82A459E8  80E10074             lwz r7,0x74(r1)
+  82A459EC  38C00000             li r6,0x0
+  82A459F0  90C70048             stw r6,0x48(r7)
+  82A459F4  38210060             addi r1,r1,0x60
+  82A459F8  8181FFF8             lwz r12,-0x8(r1)
+  82A459FC  7D8803A6             mtspr LR,r12
+  82A45A00  4E800020             blr
 
 ; 82A45A08  ?deflate_stored@@YA?AW4block_state@@PAUinternal_state@@H@Z  (line unknown)
   82A45A08  7D8802A6             mfspr r12,LR

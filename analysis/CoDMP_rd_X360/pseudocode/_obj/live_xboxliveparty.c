@@ -128,23 +128,21 @@ void _GetActiveControllerIndex__YAXPAUactiveControllerIndexList___Z(int param_1)
 }
 
 
-// 82CB4B08  Live_XboxLiveParty_Unsubscribe  (line unknown)
+// 82CB4B08  ?Live_XboxLiveParty_Unsubscribe@@YAXPAUactiveControllerIndexList@@@Z  (line unknown)
 // global DAT_852e7ff0 852e7ff0 HighGlobal int (4)
 // global DAT_852e6fe0 852e6fe0 HighGlobal uint (4)
 
-/* void __cdecl Live_XboxLiveParty_Unsubscribe(struct activeControllerIndexList *) */
-
-void Live_XboxLiveParty_Unsubscribe(activeControllerIndexList *param_1)
+void _Live_XboxLiveParty_Unsubscribe__YAXPAUactiveControllerIndexList___Z(int param_1)
 
 {
-  bool bVar2;
+  char cVar2;
   int iVar1;
-  activeControllerIndexList *paStack00000014;
+  int iStack00000014;
   uint local_1c;
   uint local_18;
-  ControllerIndex_t local_14;
+  int local_14;
   
-  paStack00000014 = param_1;
+  iStack00000014 = param_1;
   for (local_1c = 0; (int)local_1c < DAT_852e7ff0; local_1c = local_1c + 1) {
     for (local_18 = 0;
         (local_18 < DAT_852e6fe0 &&
@@ -152,11 +150,12 @@ void Live_XboxLiveParty_Unsubscribe(activeControllerIndexList *param_1)
          *(longlong *)(&DAT_852e6fe8 + local_18 * 0x78))); local_18 = local_18 + 1) {
     }
     if (local_18 == DAT_852e6fe0) {
-      _GetActiveControllerIndex__YAXPAUactiveControllerIndexList___Z(paStack00000014);
-      for (local_14 = 0; (int)local_14 < 4; local_14 = local_14 + 1) {
-        if (((paStack00000014[local_14] != (activeControllerIndexList)0x0) &&
-            (bVar2 = LiveMetPlayer_IsSubscribed
-                               (local_14,*(__uint64 *)(&DAT_852e7ef0 + local_1c * 8)), !bVar2)) &&
+      _GetActiveControllerIndex__YAXPAUactiveControllerIndexList___Z(iStack00000014);
+      for (local_14 = 0; local_14 < 4; local_14 = local_14 + 1) {
+        if (((*(char *)(iStack00000014 + local_14) != '\0') &&
+            (cVar2 = _LiveMetPlayer_IsSubscribed__YA_NW4ControllerIndex_t___K_Z
+                               (local_14,*(undefined8 *)(&DAT_852e7ef0 + local_1c * 8)),
+            cVar2 == '\0')) &&
            (iVar1 = XPresenceUnsubscribe
                               (local_14,1,((ulonglong)local_1c & 0x1fffffff) * 8 + -0x7ad18110),
            iVar1 != 0)) {
@@ -170,38 +169,35 @@ void Live_XboxLiveParty_Unsubscribe(activeControllerIndexList *param_1)
 }
 
 
-// 82CB4CA8  Live_XboxLiveParty_Disband  (line unknown)
+// 82CB4CA8  ?Live_XboxLiveParty_Disband@@YAXXZ  (line unknown)
 // global DAT_852e9878 852e9878 HighGlobal int (4)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* void __cdecl Live_XboxLiveParty_Disband(void) */
-
-void Live_XboxLiveParty_Disband(void)
+void _Live_XboxLiveParty_Disband__YAXXZ(void)
 
 {
-  ControllerIndex_t CVar1;
-  bool bVar3;
-  int iVar2;
-  ControllerIndex_t local_1c;
+  int iVar1;
+  char cVar2;
+  int local_1c;
   int local_14;
   uint local_10;
   
-  local_1c = 0xffffffff;
+  local_1c = -1;
   for (local_14 = 0; local_14 < DAT_852e9878; local_14 = local_14 + 1) {
-    CVar1 = _Live_GetControllerFromXuid__YA_AW4ControllerIndex_t___K_Z
+    iVar1 = _Live_GetControllerFromXuid__YA_AW4ControllerIndex_t___K_Z
                       (*(undefined8 *)(&DAT_852e7ff8 + local_14 * 0x20));
-    if (CVar1 != 0xffffffff) {
-      local_1c = CVar1;
+    if (iVar1 != -1) {
+      local_1c = iVar1;
     }
   }
   for (local_10 = 0; (int)local_10 < DAT_852e9878; local_10 = local_10 + 1) {
-    bVar3 = LiveMetPlayer_IsSubscribed(local_1c,*(__uint64 *)(&DAT_852e7ff8 + local_10 * 0x20));
-    if (!bVar3) {
-      iVar2 = XPresenceUnsubscribe
+    cVar2 = _LiveMetPlayer_IsSubscribed__YA_NW4ControllerIndex_t___K_Z
+                      (local_1c,*(undefined8 *)(&DAT_852e7ff8 + local_10 * 0x20));
+    if (cVar2 == '\0') {
+      iVar1 = XPresenceUnsubscribe
                         (local_1c,1,((ulonglong)local_10 & 0x7ffffff) * 0x20 + -0x7ad18008);
-      if (iVar2 != 0) {
+      if (iVar1 != 0) {
         _Com_PrintError__YAXHPBDZZ
-                  (10,0xffffffff82153330,*(undefined8 *)(&DAT_852e7ff8 + local_10 * 0x20),iVar2);
+                  (10,0xffffffff82153330,*(undefined8 *)(&DAT_852e7ff8 + local_10 * 0x20),iVar1);
       }
     }
   }
@@ -209,11 +205,9 @@ void Live_XboxLiveParty_Disband(void)
 }
 
 
-// 82CB4DF0  Live_XboxLiveParty_UpdatePartyInfoClientNum  (line unknown)
+// 82CB4DF0  ?Live_XboxLiveParty_UpdatePartyInfoClientNum@@YAXH@Z  (line unknown)
 
-/* void __cdecl Live_XboxLiveParty_UpdatePartyInfoClientNum(int) */
-
-void Live_XboxLiveParty_UpdatePartyInfoClientNum(int param_1)
+void _Live_XboxLiveParty_UpdatePartyInfoClientNum__YAXH_Z(int param_1)
 
 {
   int iVar1;
@@ -276,14 +270,105 @@ void Live_XboxLiveParty_UpdatePartyInfoClientNum(int param_1)
 
 
 // 82CB5108  ?Live_XboxLiveParty_UpdateParty@@YAXXZ  (line unknown)
+// global DAT_852e9878 852e9878 HighGlobal uint (4)
+// global DAT_852e6fe0 852e6fe0 HighGlobal uint (4)
+// global DAT_852e7ff0 852e7ff0 HighGlobal uint (4)
+// global lui_enabled 848be558 HighGlobal dvar_t * (4)
+// global LUI_luaVM 85482168 HighGlobal lua_State * (4)
 
 void _Live_XboxLiveParty_UpdateParty__YAXXZ(void)
 
 {
-  undefined1 auStack_128 [272];
+  lua_State *plVar1;
+  char cVar4;
+  undefined8 uVar2;
+  int iVar3;
+  int local_13c;
+  char acStack_138 [8];
+  undefined8 local_130;
+  undefined1 auStack_128 [248];
+  int local_30;
+  int local_2c;
+  uint local_28;
+  uint local_24;
+  int local_20;
   
-                    /* WARNING: Subroutine does not return */
+  local_130 = 0;
   memset(auStack_128,0,0xf8);
+  local_13c = 0;
+  local_30 = -1;
+  local_2c = XPartyGetUserList(0xffffffff852e6fe0);
+  _Party_ClearLiveVoiceFlags__YAXPAUPartyData_s___Z(0xffffffff8376e5d8);
+  _Party_ClearLiveVoiceFlags__YAXPAUPartyData_s___Z(0xffffffff83762d10);
+  if (local_2c == -0x7f82fffd) {
+    _Live_XboxLiveParty_Disband__YAXXZ();
+    DAT_852e9878 = 0;
+    DAT_852e6fe0 = 0;
+    DAT_852e7ff0 = 0;
+    _Com_Printf__YAXHPBDZZ(10,0xffffffff821533a4);
+    for (local_30 = 0; local_30 < 4; local_30 = local_30 + 1) {
+      cVar4 = _Dvar_GetBool__YA_NPBUdvar_t___Z(lui_enabled);
+      if ((cVar4 != '\0') &&
+         (cVar4 = _Live_IsSignedIn__YA_NW4ControllerIndex_t___Z(local_30), plVar1 = LUI::LUI_luaVM,
+         cVar4 != '\0')) {
+        uVar2 = _LUI_CoD_GetRootNameForController_LUI__YAPBDW4ControllerIndex_t___Z(local_30);
+        cVar4 = _LUI_BeginEvent_LUI__YA_NPBD0PAUlua_State___Z(uVar2,0xffffffff82099b44,plVar1);
+        if (cVar4 != '\0') {
+          _LUI_SetTableInt_LUI__YAXPBDHPAUlua_State___Z(0xffffffff8200a150,local_30,LUI::LUI_luaVM);
+          _LUI_EndEvent_LUI__YAXPAUlua_State___Z(LUI::LUI_luaVM);
+        }
+      }
+    }
+  }
+  else {
+    _Live_XboxLiveParty_Unsubscribe__YAXPAUactiveControllerIndexList___Z(acStack_138);
+    for (local_28 = 0; local_28 < DAT_852e6fe0; local_28 = local_28 + 1) {
+      *(undefined8 *)(&DAT_852e7ef0 + local_28 * 8) =
+           *(undefined8 *)(&DAT_852e6fe8 + local_28 * 0x78);
+    }
+    DAT_852e7ff0 = DAT_852e6fe0;
+    if (DAT_852e6fe0 != 0) {
+      DAT_852e9878 = DAT_852e6fe0;
+      for (local_24 = 0; local_24 < DAT_852e6fe0; local_24 = local_24 + 1) {
+        *(undefined8 *)(&DAT_852e7ff8 + local_24 * 0x20) =
+             *(undefined8 *)(&DAT_852e6fe8 + local_24 * 0x78);
+        _I_strncpyz__YAXPADPBDH_Z
+                  (((ulonglong)local_24 & 0x7ffffff) * 0x20 + -0x7ad18000,
+                   (ulonglong)local_24 * 0x78 + -0x7ad19010,0x10);
+        local_30 = _Live_GetControllerFromXuid__YA_AW4ControllerIndex_t___K_Z
+                             (*(undefined8 *)(&DAT_852e6fe8 + local_24 * 0x78));
+        if (local_30 == -1) {
+          *(undefined8 *)(auStack_128 + local_24 * 8 + -8) =
+               *(undefined8 *)(&DAT_852e6fe8 + local_24 * 0x78);
+          local_13c = local_13c + 1;
+        }
+        *(undefined4 *)(&DAT_852e8010 + local_24 * 0x20) =
+             *(undefined4 *)(&DAT_852e700c + local_24 * 0x78);
+        _Live_XboxLiveParty_UpdatePartyInfoClientNum__YAXH_Z(local_24);
+      }
+      _GetActiveControllerIndex__YAXPAUactiveControllerIndexList___Z(acStack_138);
+      for (local_20 = 0; local_20 < 4; local_20 = local_20 + 1) {
+        if ((acStack_138[local_20] != '\0') &&
+           (iVar3 = XPresenceSubscribe(local_20,local_13c,&local_130), iVar3 != 0)) {
+          _Com_PrintError__YAXHPBDZZ(10,0xffffffff8215336c,&local_130,iVar3);
+        }
+      }
+    }
+    for (local_30 = 0; local_30 < 4; local_30 = local_30 + 1) {
+      cVar4 = _Dvar_GetBool__YA_NPBUdvar_t___Z(lui_enabled);
+      if ((cVar4 != '\0') &&
+         (cVar4 = _Live_IsSignedIn__YA_NW4ControllerIndex_t___Z(local_30), plVar1 = LUI::LUI_luaVM,
+         cVar4 != '\0')) {
+        uVar2 = _LUI_CoD_GetRootNameForController_LUI__YAPBDW4ControllerIndex_t___Z(local_30);
+        cVar4 = _LUI_BeginEvent_LUI__YA_NPBD0PAUlua_State___Z(uVar2,0xffffffff82099b44,plVar1);
+        if (cVar4 != '\0') {
+          _LUI_SetTableInt_LUI__YAXPBDHPAUlua_State___Z(0xffffffff8200a150,local_30,LUI::LUI_luaVM);
+          _LUI_EndEvent_LUI__YAXPAUlua_State___Z(LUI::LUI_luaVM);
+        }
+      }
+    }
+  }
+  return;
 }
 
 
@@ -536,8 +621,19 @@ uint _Live_XboxLiveParty_SendPartyInvites__YAPAUTaskRecord__W4ControllerIndex_t_
 void _Live_XboxLiveParty_EveryoneJoinedGame__YAXW4ControllerIndex_t___Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined4 uVar4;
+  undefined8 uVar1;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  
+  uVar4 = __savegprlr_29();
+  uVar1 = _UI_SafeTranslateString__YAPBDPBD_Z(0xffffffff8215342c);
+  uVar2 = _UI_SafeTranslateString__YAPBDPBD_Z(0xffffffff820a6774);
+  uVar3 = _Com_ControllerIndex_GetLocalClientNum__YA_AW4LocalClientNum_t__W4ControllerIndex_t___Z
+                    (uVar4);
+  _UI_OpenToastPopup__YAXW4LocalClientNum_t__PBD11H_Z(uVar3,0xffffffff82096174,uVar2,uVar1,0xa8c);
+  __restgprlr_29();
+  return;
 }
 
 

@@ -2,10 +2,31 @@
 
 // 82C37B28  ?bdHandleAssert@@YAX_NQBD11I1ZZ  (line unknown)
 
-void _bdHandleAssert__YAX_NQBD11I1ZZ(void)
+/* WARNING: Restarted to delay deadcode elimination for space: stack */
+
+void _bdHandleAssert__YAX_NQBD11I1ZZ
+               (undefined8 param_1,ulonglong param_2,undefined8 param_3,undefined8 param_4,
+               undefined8 param_5,char *param_6)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_26();
+  char cVar1;
+  char acStack_140 [320];
+  
+  cVar1 = __savegprlr_26();
+  if (cVar1 == '\0') {
+    memset(acStack_140,0,0x100);
+    _vscprintf(param_6,&stack0x00000040);
+    vsnprintf_s(acStack_140,0x100,0xffffffff,param_6,&stack0x00000040);
+    if ((param_2 & 0xffffffff) == 0) {
+      _bdLogMessage__YAXW4bdLogMessageType__QBD111I1ZZ
+                (2,0xffffffff822187b4,0,param_3,param_4,param_5,0xffffffff82218780,acStack_140);
+    }
+    else {
+      _bdLogMessage__YAXW4bdLogMessageType__QBD111I1ZZ
+                (2,0xffffffff822187b4,0,param_3,param_4,param_5,0xffffffff82218798,param_2);
+    }
+  }
+  __restgprlr_26();
+  return;
 }
 

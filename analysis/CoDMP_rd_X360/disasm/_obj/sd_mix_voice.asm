@@ -868,6 +868,10 @@ LAB_828d0ee0:
   828D0F0C  39200000             li r9,0x0
   828D0F10  9121FFC8             stw r9,-0x38(r1)
   828D0F14  48000010             b 0x828d0f24
+LAB_828d0f18:
+  828D0F18  8101FFC8             lwz r8,-0x38(r1)
+  828D0F1C  38E80001             addi r7,r8,0x1
+  828D0F20  90E1FFC8             stw r7,-0x38(r1)
 LAB_828d0f24:
   828D0F24  80C10024             lwz r6,0x24(r1)
   828D0F28  38A00008             li r5,0x8
@@ -876,8 +880,55 @@ LAB_828d0f24:
   828D0F34  7F032000             cmpw cr6,r3,r4
   828D0F38  409800CC             bge cr6,0x828d1004
   828D0F3C  8161FFC0             lwz r11,-0x40(r1)
-  828D0F40  13E058C7             vcmpequd v31,v0,v11
+  828D0F40  13E058C7             lvx128 vr63,0,r11
   828D0F44  3941FFE0             subi r10,r1,0x20
+  828D0F48  13E051C7             stvx128 vr63,0,r10
+  828D0F4C  8121FFC0             lwz r9,-0x40(r1)
+  828D0F50  39090010             addi r8,r9,0x10
+  828D0F54  9101FFC0             stw r8,-0x40(r1)
+  828D0F58  38E1FFE0             subi r7,r1,0x20
+  828D0F5C  13C038C7             lvx128 vr62,0,r7
+  828D0F60  1BA0F7A5             vupkhsb128 vr61,vr62
+  828D0F64  38C1FF90             subi r6,r1,0x70
+  828D0F68  13A031C7             stvx128 vr61,0,r6
+  828D0F6C  38A1FF90             subi r5,r1,0x70
+  828D0F70  138028C7             lvx128 vr60,0,r5
+  828D0F74  1B6FE2B5             vcsxwfp128 vr59,vr60,0xf
+  828D0F78  3881FF80             subi r4,r1,0x80
+  828D0F7C  136021C7             stvx128 vr59,0,r4
+  828D0F80  3861FF80             subi r3,r1,0x80
+  828D0F84  134018C7             lvx128 vr58,0,r3
+  828D0F88  3961FFD0             subi r11,r1,0x30
+  828D0F8C  134059C7             stvx128 vr58,0,r11
+  828D0F90  3941FFE0             subi r10,r1,0x20
+  828D0F94  132050C7             lvx128 vr57,0,r10
+  828D0F98  1B00CFE5             vupklsb128 vr56,vr57
+  828D0F9C  3921FFB0             subi r9,r1,0x50
+  828D0FA0  130049C7             stvx128 vr56,0,r9
+  828D0FA4  3901FFB0             subi r8,r1,0x50
+  828D0FA8  12E040C7             lvx128 vr55,0,r8
+  828D0FAC  1ACFBAB5             vcsxwfp128 vr54,vr55,0xf
+  828D0FB0  38E1FFA0             subi r7,r1,0x60
+  828D0FB4  12C039C7             stvx128 vr54,0,r7
+  828D0FB8  38C1FFA0             subi r6,r1,0x60
+  828D0FBC  12A030C7             lvx128 vr53,0,r6
+  828D0FC0  38A1FFF0             subi r5,r1,0x10
+  828D0FC4  12A029C7             stvx128 vr53,0,r5
+  828D0FC8  3881FFD0             subi r4,r1,0x30
+  828D0FCC  128020C7             lvx128 vr52,0,r4
+  828D0FD0  8061FFC4             lwz r3,-0x3c(r1)
+  828D0FD4  128019C7             stvx128 vr52,0,r3
+  828D0FD8  8161FFC4             lwz r11,-0x3c(r1)
+  828D0FDC  394B0010             addi r10,r11,0x10
+  828D0FE0  9141FFC4             stw r10,-0x3c(r1)
+  828D0FE4  3921FFF0             subi r9,r1,0x10
+  828D0FE8  126048C7             lvx128 vr51,0,r9
+  828D0FEC  8101FFC4             lwz r8,-0x3c(r1)
+  828D0FF0  126041C7             stvx128 vr51,0,r8
+  828D0FF4  80E1FFC4             lwz r7,-0x3c(r1)
+  828D0FF8  38C70010             addi r6,r7,0x10
+  828D0FFC  90C1FFC4             stw r6,-0x3c(r1)
+  828D1000  4BFFFF18             b 0x828d0f18
 LAB_828d1004:
   828D1004  4E800020             blr
 
@@ -895,6 +946,10 @@ LAB_828d1004:
   828D1030  39000000             li r8,0x0
   828D1034  9101FFDC             stw r8,-0x24(r1)
   828D1038  48000010             b 0x828d1048
+LAB_828d103c:
+  828D103C  80E1FFDC             lwz r7,-0x24(r1)
+  828D1040  38C70001             addi r6,r7,0x1
+  828D1044  90C1FFDC             stw r6,-0x24(r1)
 LAB_828d1048:
   828D1048  80A1002C             lwz r5,0x2c(r1)
   828D104C  38800004             li r4,0x4
@@ -903,8 +958,61 @@ LAB_828d1048:
   828D1058  7F0B1800             cmpw cr6,r11,r3
   828D105C  409800E4             bge cr6,0x828d1140
   828D1060  8141FFD0             lwz r10,-0x30(r1)
-  828D1064  13E050C7             vcmpequd v31,v0,v10
+  828D1064  13E050C7             lvx128 vr63,0,r10
   828D1068  3921FFF0             subi r9,r1,0x10
+  828D106C  13E049C7             stvx128 vr63,0,r9
+  828D1070  8101FFD0             lwz r8,-0x30(r1)
+  828D1074  38E80010             addi r7,r8,0x10
+  828D1078  90E1FFD0             stw r7,-0x30(r1)
+  828D107C  3CC0820D             lis r6,-0x7df3
+  828D1080  38A68300             subi r5,r6,0x7d00
+  828D1084  100028C3             lvx128 vr0,0,r5
+  828D1088  3881FFF0             subi r4,r1,0x10
+  828D108C  13C020C7             lvx128 vr62,0,r4
+  828D1090  3861FFF0             subi r3,r1,0x10
+  828D1094  13A018C7             lvx128 vr61,0,r3
+  828D1098  179DF025             vperm128 vr60,vr61,vr62,vr0
+  828D109C  3961FF80             subi r11,r1,0x80
+  828D10A0  138059C7             stvx128 vr60,0,r11
+  828D10A4  3941FF80             subi r10,r1,0x80
+  828D10A8  136050C7             lvx128 vr59,0,r10
+  828D10AC  3921FFE0             subi r9,r1,0x20
+  828D10B0  136049C7             stvx128 vr59,0,r9
+  828D10B4  3901FFE0             subi r8,r1,0x20
+  828D10B8  134040C7             lvx128 vr58,0,r8
+  828D10BC  1B20D7A5             vupkhsb128 vr57,vr58
+  828D10C0  38E1FFA0             subi r7,r1,0x60
+  828D10C4  132039C7             stvx128 vr57,0,r7
+  828D10C8  38C1FFA0             subi r6,r1,0x60
+  828D10CC  130030C7             lvx128 vr56,0,r6
+  828D10D0  1AEFC2B5             vcsxwfp128 vr55,vr56,0xf
+  828D10D4  38A1FF90             subi r5,r1,0x70
+  828D10D8  12E029C7             stvx128 vr55,0,r5
+  828D10DC  3881FF90             subi r4,r1,0x70
+  828D10E0  12C020C7             lvx128 vr54,0,r4
+  828D10E4  8061FFD4             lwz r3,-0x2c(r1)
+  828D10E8  12C019C7             stvx128 vr54,0,r3
+  828D10EC  8161FFD4             lwz r11,-0x2c(r1)
+  828D10F0  394B0010             addi r10,r11,0x10
+  828D10F4  9141FFD4             stw r10,-0x2c(r1)
+  828D10F8  3921FFE0             subi r9,r1,0x20
+  828D10FC  12A048C7             lvx128 vr53,0,r9
+  828D1100  1A80AFE5             vupklsb128 vr52,vr53
+  828D1104  3901FFC0             subi r8,r1,0x40
+  828D1108  128041C7             stvx128 vr52,0,r8
+  828D110C  38E1FFC0             subi r7,r1,0x40
+  828D1110  126038C7             lvx128 vr51,0,r7
+  828D1114  1A4F9AB5             vcsxwfp128 vr50,vr51,0xf
+  828D1118  38C1FFB0             subi r6,r1,0x50
+  828D111C  124031C7             stvx128 vr50,0,r6
+  828D1120  38A1FFB0             subi r5,r1,0x50
+  828D1124  122028C7             lvx128 vr49,0,r5
+  828D1128  8081FFD8             lwz r4,-0x28(r1)
+  828D112C  122021C7             stvx128 vr49,0,r4
+  828D1130  8061FFD8             lwz r3,-0x28(r1)
+  828D1134  39630010             addi r11,r3,0x10
+  828D1138  9161FFD8             stw r11,-0x28(r1)
+  828D113C  4BFFFF00             b 0x828d103c
 LAB_828d1140:
   828D1140  4E800020             blr
 

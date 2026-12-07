@@ -3472,7 +3472,7 @@ LAB_83344118:
   83344494  7D674D2E             stfsx f11,r7,r9
   83344498  4E800020             blr
 
-; 833444A0  R_SunShadowMaps  (line unknown)
+; 833444A0  ?R_SunShadowMaps@@YAX_N@Z  (line unknown)
   833444A0  7D8802A6             mfspr r12,LR
   833444A4  9181FFF8             stw r12,-0x8(r1)
   833444A8  9421FF90             stwu r1,-0x70(r1)
@@ -3569,7 +3569,7 @@ LAB_833445e8:
   833445F4  7D8803A6             mtspr LR,r12
   833445F8  4E800020             blr
 
-; 83344600  R_FinishSunShadowMaps  (line unknown)
+; 83344600  ?R_FinishSunShadowMaps@@YAXI@Z  (line unknown)
   83344600  7D8802A6             mfspr r12,LR
   83344604  9181FFF8             stw r12,-0x8(r1)
   83344608  9421FFA0             stwu r1,-0x60(r1)

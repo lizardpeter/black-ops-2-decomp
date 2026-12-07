@@ -55,7 +55,50 @@ uintptr_t _beginthreadex(void *_Security,uint _StackSize,_StartAddress *_StartAd
                         ,uint _InitFlag,uint *_ThrdAddr)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_24(_Security,_StackSize,_StartAddress,_ArgList,_InitFlag,_ThrdAddr);
+  LPSECURITY_ATTRIBUTES lpThreadAttributes;
+  int *piVar1;
+  _ptiddata _Ptd;
+  HANDLE pvVar2;
+  DWORD DVar3;
+  uintptr_t uVar4;
+  ulonglong uVar5;
+  ulonglong uVar6;
+  LPDWORD lpThreadId;
+  DWORD aDStack_50 [20];
+  
+  uVar6 = (ulonglong)(int)_ThrdAddr;
+  uVar5 = (ulonglong)(int)_StartAddress;
+  lpThreadAttributes = (LPSECURITY_ATTRIBUTES)__savegprlr_24(_Security);
+  lpThreadId = (LPDWORD)uVar6;
+  DVar3 = 0;
+  if ((uVar5 & 0xffffffff) == 0) {
+    piVar1 = _errno();
+    *piVar1 = 0x16;
+    _invalid_parameter_noinfo();
+  }
+  else {
+    __set_flsgetvalue();
+    _Ptd = calloc(1,0xc4);
+    if (_Ptd != (_ptiddata)0x0) {
+      _initptd(_Ptd,(pthreadlocinfo)0x0);
+      _Ptd->_initaddr = (void *)uVar5;
+      _Ptd->_initarg = _ArgList;
+      _Ptd->_thandle = 0xffffffff;
+      if ((uVar6 & 0xffffffff) == 0) {
+        lpThreadId = aDStack_50;
+      }
+      pvVar2 = CreateThread(lpThreadAttributes,_StackSize,_threadstartex,_Ptd,_InitFlag,lpThreadId);
+      if (pvVar2 != (HANDLE)0x0) goto LAB_82d080f8;
+      DVar3 = GetLastError();
+    }
+    free(_Ptd);
+    if (DVar3 != 0) {
+      _dosmaperr(DVar3);
+    }
+  }
+  pvVar2 = (HANDLE)0x0;
+LAB_82d080f8:
+  uVar4 = __restgprlr_24(pvVar2);
+  return uVar4;
 }
 

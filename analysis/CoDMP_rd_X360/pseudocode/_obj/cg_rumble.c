@@ -1115,20 +1115,17 @@ void _CG_StopAllRumbles__YAXW4LocalClientNum_t___Z(int param_1)
 }
 
 
-// 82413EC8  CG_SetRumbleReceiver  (line unknown)
+// 82413EC8  ?CG_SetRumbleReceiver@@YAXW4LocalClientNum_t@@HABTvec3_t@@@Z  (line unknown)
 
-/* void __cdecl CG_SetRumbleReceiver(enum LocalClientNum_t,int,union vec3_t const &) */
-
-void CG_SetRumbleReceiver(LocalClientNum_t param_1,int param_2,vec3_t *param_3)
+void _CG_SetRumbleReceiver__YAXW4LocalClientNum_t__HABTvec3_t___Z
+               (int param_1,undefined4 param_2,undefined4 *param_3)
 
 {
-  int iVar1;
-  
-  iVar1 = param_1 * 0x62d0;
-  *(int *)(iVar1 + -0x7c97da64) = param_2;
-  *(undefined4 *)(iVar1 + -0x7c97da70) = *(undefined4 *)param_3;
-  *(undefined4 *)(iVar1 + -0x7c97da6c) = *(undefined4 *)(param_3 + 4);
-  *(undefined4 *)(iVar1 + -0x7c97da68) = *(undefined4 *)(param_3 + 8);
+  param_1 = param_1 * 0x62d0;
+  *(undefined4 *)(param_1 + -0x7c97da64) = param_2;
+  *(undefined4 *)(param_1 + -0x7c97da70) = *param_3;
+  *(undefined4 *)(param_1 + -0x7c97da6c) = param_3[1];
+  *(undefined4 *)(param_1 + -0x7c97da68) = param_3[2];
   return;
 }
 

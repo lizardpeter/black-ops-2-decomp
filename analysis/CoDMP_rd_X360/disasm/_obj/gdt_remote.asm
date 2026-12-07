@@ -11,6 +11,18 @@
   8286724C  38800000             li r4,0x0
   82867250  38610061             addi r3,r1,0x61
   82867254  488B9BBD             bl 0x83120e10
+  82867258  38A00080             li r5,0x80
+  8286725C  38810060             addi r4,r1,0x60
+  82867260  80610104             lwz r3,0x104(r1)
+  82867264  48000025             bl 0x82867288
+  82867268  90610050             stw r3,0x50(r1)
+  8286726C  80810050             lwz r4,0x50(r1)
+  82867270  38610060             addi r3,r1,0x60
+  82867274  485C56AD             bl 0x82e2c920
+  82867278  382100F0             addi r1,r1,0xf0
+  8286727C  8181FFF8             lwz r12,-0x8(r1)
+  82867280  7D8803A6             mtspr LR,r12
+  82867284  4E800020             blr
 
 ; 82867288  ?GDTCmd_NextToken@@YAPBDPBDPADI@Z  (line unknown)
   82867288  7D8802A6             mfspr r12,LR
@@ -155,6 +167,18 @@ LAB_8286743c:
   8286746C  38800000             li r4,0x0
   82867470  38610051             addi r3,r1,0x51
   82867474  488B999D             bl 0x83120e10
+  82867478  38A00080             li r5,0x80
+  8286747C  38810050             addi r4,r1,0x50
+  82867480  806100F4             lwz r3,0xf4(r1)
+  82867484  4BFFFE05             bl 0x82867288
+  82867488  906100D0             stw r3,0xd0(r1)
+  8286748C  808100D0             lwz r4,0xd0(r1)
+  82867490  38610050             addi r3,r1,0x50
+  82867494  4BAE9DCD             bl 0x82351260
+  82867498  382100E0             addi r1,r1,0xe0
+  8286749C  8181FFF8             lwz r12,-0x8(r1)
+  828674A0  7D8803A6             mtspr LR,r12
+  828674A4  4E800020             blr
 
 ; 828674A8  ?GDT_RemoteAttachmentUniqueUpdate@@YA_NPBD@Z  (line unknown)
   828674A8  7D8802A6             mfspr r12,LR
@@ -167,6 +191,18 @@ LAB_8286743c:
   828674C4  38800000             li r4,0x0
   828674C8  38610051             addi r3,r1,0x51
   828674CC  488B9945             bl 0x83120e10
+  828674D0  38A00080             li r5,0x80
+  828674D4  38810050             addi r4,r1,0x50
+  828674D8  806100F4             lwz r3,0xf4(r1)
+  828674DC  4BFFFDAD             bl 0x82867288
+  828674E0  906100D0             stw r3,0xd0(r1)
+  828674E4  808100D0             lwz r4,0xd0(r1)
+  828674E8  38610050             addi r3,r1,0x50
+  828674EC  4BAE9E95             bl 0x82351380
+  828674F0  382100E0             addi r1,r1,0xe0
+  828674F4  8181FFF8             lwz r12,-0x8(r1)
+  828674F8  7D8803A6             mtspr LR,r12
+  828674FC  4E800020             blr
 
 ; 82867500  ?GDT_RemoteWeaponCamoUpdate@@YA_NPBD@Z  (line unknown)
   82867500  7D8802A6             mfspr r12,LR
@@ -179,6 +215,18 @@ LAB_8286743c:
   8286751C  38800000             li r4,0x0
   82867520  38610061             addi r3,r1,0x61
   82867524  488B98ED             bl 0x83120e10
+  82867528  38A00080             li r5,0x80
+  8286752C  38810060             addi r4,r1,0x60
+  82867530  80610104             lwz r3,0x104(r1)
+  82867534  4BFFFD55             bl 0x82867288
+  82867538  90610050             stw r3,0x50(r1)
+  8286753C  80810050             lwz r4,0x50(r1)
+  82867540  38610060             addi r3,r1,0x60
+  82867544  485C6A35             bl 0x82e2df78
+  82867548  382100F0             addi r1,r1,0xf0
+  8286754C  8181FFF8             lwz r12,-0x8(r1)
+  82867550  7D8803A6             mtspr LR,r12
+  82867554  4E800020             blr
 
 ; 82867558  ?GDT_RemoteFlametableUpdate@@YA_NPBD@Z  (line unknown)
   82867558  7D8802A6             mfspr r12,LR
@@ -191,6 +239,18 @@ LAB_8286743c:
   82867574  38800000             li r4,0x0
   82867578  38610051             addi r3,r1,0x51
   8286757C  488B9895             bl 0x83120e10
+  82867580  38A00080             li r5,0x80
+  82867584  38810050             addi r4,r1,0x50
+  82867588  806100F4             lwz r3,0xf4(r1)
+  8286758C  4BFFFCFD             bl 0x82867288
+  82867590  906100D0             stw r3,0xd0(r1)
+  82867594  808100D0             lwz r4,0xd0(r1)
+  82867598  38610050             addi r3,r1,0x50
+  8286759C  485C695D             bl 0x82e2def8
+  828675A0  382100E0             addi r1,r1,0xe0
+  828675A4  8181FFF8             lwz r12,-0x8(r1)
+  828675A8  7D8803A6             mtspr LR,r12
+  828675AC  4E800020             blr
 
 ; 828675B0  ?GDT_TracerUpdate@@YA_NPBD@Z  (line unknown)
   828675B0  7D8802A6             mfspr r12,LR
@@ -203,6 +263,18 @@ LAB_8286743c:
   828675CC  38800000             li r4,0x0
   828675D0  38610051             addi r3,r1,0x51
   828675D4  488B983D             bl 0x83120e10
+  828675D8  38A00080             li r5,0x80
+  828675DC  38810050             addi r4,r1,0x50
+  828675E0  806100F4             lwz r3,0xf4(r1)
+  828675E4  4BFFFCA5             bl 0x82867288
+  828675E8  906100D0             stw r3,0xd0(r1)
+  828675EC  808100D0             lwz r4,0xd0(r1)
+  828675F0  38610050             addi r3,r1,0x50
+  828675F4  48263895             bl 0x82acae88
+  828675F8  382100E0             addi r1,r1,0xe0
+  828675FC  8181FFF8             lwz r12,-0x8(r1)
+  82867600  7D8803A6             mtspr LR,r12
+  82867604  4E800020             blr
 
 ; 82867608  ?GDT_ZBarrierUpdate@@YA_NPBD@Z  (line unknown)
   82867608  7D8802A6             mfspr r12,LR
@@ -215,6 +287,19 @@ LAB_8286743c:
   82867624  38800000             li r4,0x0
   82867628  38610061             addi r3,r1,0x61
   8286762C  488B97E5             bl 0x83120e10
+  82867630  38A00080             li r5,0x80
+  82867634  38810060             addi r4,r1,0x60
+  82867638  80610104             lwz r3,0x104(r1)
+  8286763C  4BFFFC4D             bl 0x82867288
+  82867640  90610050             stw r3,0x50(r1)
+  82867644  80810050             lwz r4,0x50(r1)
+  82867648  38610060             addi r3,r1,0x60
+  8286764C  4802E64D             bl 0x82895c98
+  82867650  38600001             li r3,0x1
+  82867654  382100F0             addi r1,r1,0xf0
+  82867658  8181FFF8             lwz r12,-0x8(r1)
+  8286765C  7D8803A6             mtspr LR,r12
+  82867660  4E800020             blr
 
 ; 82867668  ?GDT_RemotePhysPresetUpdate@@YA_NPBD@Z  (line unknown)
   82867668  90610014             stw r3,0x14(r1)
@@ -232,6 +317,19 @@ LAB_8286743c:
   82867694  38800000             li r4,0x0
   82867698  38610051             addi r3,r1,0x51
   8286769C  488B9775             bl 0x83120e10
+  828676A0  38A00080             li r5,0x80
+  828676A4  38810050             addi r4,r1,0x50
+  828676A8  806100F4             lwz r3,0xf4(r1)
+  828676AC  4BFFFBDD             bl 0x82867288
+  828676B0  906100D0             stw r3,0xd0(r1)
+  828676B4  808100D0             lwz r4,0xd0(r1)
+  828676B8  38610050             addi r3,r1,0x50
+  828676BC  4824B405             bl 0x82ab2ac0
+  828676C0  38600001             li r3,0x1
+  828676C4  382100E0             addi r1,r1,0xe0
+  828676C8  8181FFF8             lwz r12,-0x8(r1)
+  828676CC  7D8803A6             mtspr LR,r12
+  828676D0  4E800020             blr
 
 ; 828676D8  ?GDT_RemoteVehicleUpdate@@YA_NPBD@Z  (line unknown)
   828676D8  7D8802A6             mfspr r12,LR
@@ -244,6 +342,18 @@ LAB_8286743c:
   828676F4  38800000             li r4,0x0
   828676F8  38610051             addi r3,r1,0x51
   828676FC  488B9715             bl 0x83120e10
+  82867700  38A00080             li r5,0x80
+  82867704  38810050             addi r4,r1,0x50
+  82867708  806100F4             lwz r3,0xf4(r1)
+  8286770C  4BFFFB7D             bl 0x82867288
+  82867710  906100D0             stw r3,0xd0(r1)
+  82867714  808100D0             lwz r4,0xd0(r1)
+  82867718  38610050             addi r3,r1,0x50
+  8286771C  4BEDB9AD             bl 0x827430c8
+  82867720  382100E0             addi r1,r1,0xe0
+  82867724  8181FFF8             lwz r12,-0x8(r1)
+  82867728  7D8803A6             mtspr LR,r12
+  8286772C  4E800020             blr
 
 ; 82867730  ?GDT_RemoteRumbleUpdate@@YA_NPBD@Z  (line unknown)
   82867730  90610014             stw r3,0x14(r1)

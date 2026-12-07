@@ -2,11 +2,16 @@
 
 // 83068B80  ?reset_decoder_trees@XCOMPRESS@@YAXPAUt_decoder_context@1@@Z  (line unknown)
 
-void _reset_decoder_trees_XCOMPRESS__YAXPAUt_decoder_context_1__Z(int param_1)
+void * _reset_decoder_trees_XCOMPRESS__YAXPAUt_decoder_context_1__Z(int param_1)
 
 {
-                    /* WARNING: Subroutine does not return */
+  void *pvVar1;
+  
   memset((void *)(param_1 + 0xa18),0,(*(byte *)(param_1 + 0x2eb5) + 0x20) * 8);
+  memset((void *)(param_1 + 0x2b14),0,(*(byte *)(param_1 + 0x2eb5) + 0x20) * 8);
+  memset((void *)(param_1 + 0xcb8),0,0xf9);
+  pvVar1 = memset((void *)(param_1 + 0x2db4),0,0xf9);
+  return pvVar1;
 }
 
 

@@ -14,11 +14,34 @@ undefined4 * __0FaceDetectionSoftCascade_Identity__QAA_XZ(undefined4 *param_1)
 
 // 82AD2AE0  ?Detect@FaceDetectionSoftCascade@Identity@@UAAJPBEHHHHPAPAMPAUFaceRect@2@@Z  (line unknown)
 
-void _Detect_FaceDetectionSoftCascade_Identity__UAAJPBEHHHHPAPAMPAUFaceRect_2__Z(void)
+void _Detect_FaceDetectionSoftCascade_Identity__UAAJPBEHHHHPAPAMPAUFaceRect_2__Z
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+               undefined8 param_5,undefined8 param_6,undefined4 *param_7,undefined8 param_8)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_24();
+  int iVar3;
+  int iVar4;
+  undefined8 uVar1;
+  undefined8 uVar2;
+  undefined4 uVar5;
+  
+  iVar3 = __savegprlr_24();
+  iVar4 = _Init_IN_IMAGE_Identity__QAAJPAEKK_Z(iVar3 + 4);
+  if (iVar4 < 0) {
+    uVar5 = 0;
+  }
+  else {
+    uVar1 = _GetMinLargerScale_DETECTOR_Identity__QAAKKK_Z
+                      (*(undefined4 *)(iVar3 + 0x18),param_3,param_4);
+    uVar2 = _GetMaxSmallerScale_DETECTOR_Identity__QAAKKK_Z
+                      (*(undefined4 *)(iVar3 + 0x18),param_5,param_6);
+    _DetectObject_DETECTOR_Identity__QAAJPAVIN_IMAGE_2_PAUFaceRect_2_KK_Z
+              (*(undefined4 *)(iVar3 + 0x18),iVar3 + 4,param_8,uVar2,uVar1);
+    uVar5 = *(undefined4 *)(iVar3 + 0x10);
+  }
+  *param_7 = uVar5;
+  __restgprlr_24();
+  return;
 }
 
 
@@ -133,33 +156,39 @@ Identity::FaceDetectionSoftCascade::_scalar_deleting_destructor_
 
 
 // 82D37178  ??__EvecHigh32Mask@Identity@@YAXXZ  (line unknown)
+// global _DAT_84ef9140 84ef9140 HighGlobal undefined4 (4)
+// global uRam84ef9144 84ef9144 HighGlobal undefined4 (4)
+// global uRam84ef9148 84ef9148 HighGlobal undefined4 (4)
+// global uRam84ef914c 84ef914c HighGlobal undefined4 (4)
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void ____EvecHigh32Mask_Identity__YAXXZ(void)
 
 {
-  undefined1 in_vs32 [16];
-  undefined1 in_vs43 [16];
-  
-  altv207_13(in_vs32,in_vs43);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  _DAT_84ef9140 = 0xffffffff;
+  uRam84ef9144 = 0;
+  uRam84ef9148 = 0;
+  uRam84ef914c = 0;
+  return;
 }
 
 
 // 82D37198  ??__EvecNegate0@Identity@@YAXXZ  (line unknown)
+// global _DAT_84ef9150 84ef9150 HighGlobal undefined4 (4)
+// global uRam84ef9154 84ef9154 HighGlobal undefined4 (4)
+// global uRam84ef9158 84ef9158 HighGlobal undefined4 (4)
+// global uRam84ef915c 84ef915c HighGlobal undefined4 (4)
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void ____EvecNegate0_Identity__YAXXZ(void)
 
 {
-  undefined1 in_vs32 [16];
-  undefined1 in_vs43 [16];
-  
-  altv207_13(in_vs32,in_vs43);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  _DAT_84ef9150 = 0x80000000;
+  uRam84ef9154 = 0;
+  uRam84ef9158 = 0;
+  uRam84ef915c = 0;
+  return;
 }
 

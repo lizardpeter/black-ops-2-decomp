@@ -54,28 +54,39 @@ void _R_SetPassShaderPrimArguments__YAXABUGfxCmdBufContext__IPIBUMaterialShaderA
 
 // 8339DF38  ?R_SetVertexShaderConstantFromCode@@YAXABUGfxCmdBufContext@@PBUMaterialShaderArgument@@@Z  (line unknown)
 
+/* WARNING: Restarted to delay deadcode elimination for space: stack */
+
 void _R_SetVertexShaderConstantFromCode__YAXABUGfxCmdBufContext__PBUMaterialShaderArgument___Z
                (int *param_1,int param_2)
 
 {
   ushort uVar1;
-  undefined2 uVar2;
-  undefined4 uVar3;
+  ulonglong *puVar2;
+  undefined4 *puVar3;
+  undefined4 *puVar4;
   undefined8 in_r0;
-  char cVar6;
-  uint uVar4;
-  uint uVar5;
+  char cVar5;
+  uint uVar6;
   ulonglong uVar7;
+  undefined4 uVar8;
+  undefined4 uVar9;
+  undefined4 uVar10;
   int *piStack00000014;
   int iStack0000001c;
   ulonglong *local_e8;
   uint local_d8;
+  ulonglong *local_cc;
+  uint local_74;
+  uint local_70;
+  ulonglong *local_6c;
+  uint local_14;
+  int local_10;
   
   piStack00000014 = param_1;
   iStack0000001c = param_2;
   if ((0xff < *(ushort *)(param_2 + 2)) &&
-     (cVar6 = Assert_MyHandler(0xffffffff822d8174,0x69,0,0xffffffff822d81d0,0xffffffff822d82f8,
-                               *(undefined2 *)(param_2 + 2),0x100), cVar6 == '\0')) {
+     (cVar5 = Assert_MyHandler(0xffffffff822d8174,0x69,0,0xffffffff822d81d0,0xffffffff822d82f8,
+                               *(undefined2 *)(param_2 + 2),0x100), cVar5 == '\0')) {
     trapWord(0x1f,in_r0,0x16);
   }
   local_e8 = (ulonglong *)(piStack00000014[1] + 0x15a0 + (uint)*(ushort *)(iStack0000001c + 2) * 8);
@@ -83,23 +94,43 @@ void _R_SetVertexShaderConstantFromCode__YAXABUGfxCmdBufContext__PBUMaterialShad
   uVar7 = (ulonglong)*(uint *)(iStack0000001c + 4) << 0x20;
   if (uVar1 < 0xd4) {
     if ((*(char *)(iStack0000001c + 7) != '\x01') &&
-       (cVar6 = Assert_MyHandler(0xffffffff822d8174,0x8f,0,0xffffffff822d8198,0xffffffff8200143a),
-       cVar6 == '\0')) {
+       (cVar5 = Assert_MyHandler(0xffffffff822d8174,0x8f,0,0xffffffff822d8198,0xffffffff8200143a),
+       cVar5 == '\0')) {
       trapWord(0x1f,in_r0,0x16);
     }
     uVar7 = uVar7 | (longlong)(int)(uint)*(ushort *)(*piStack00000014 + 0x19b0 + (uint)uVar1 * 2);
     if (*local_e8 != uVar7) {
       *local_e8 = uVar7;
-      uVar5 = _R_GetCodeConstant__YAPBMABUGfxCmdBufContext__I_Z(piStack00000014,uVar1);
-      uVar2 = *(undefined2 *)(iStack0000001c + 2);
-      uVar3 = *(undefined4 *)(piStack00000014[1] + 0xf0);
-      if (((uVar5 & 0xf) != 0) &&
-         (cVar6 = Assert_MyHandler(0xffffffff822bfa18,0xdc,0,0xffffffff822bfa40,0xffffffff8200143a),
-         cVar6 == '\0')) {
+      local_14 = _R_GetCodeConstant__YAPBMABUGfxCmdBufContext__I_Z(piStack00000014,uVar1);
+      local_10 = 1;
+      uVar6 = (uint)*(ushort *)(iStack0000001c + 2);
+      puVar2 = *(ulonglong **)(piStack00000014[1] + 0xf0);
+      if (((local_14 & 0xf) != 0) &&
+         (cVar5 = Assert_MyHandler(0xffffffff822bfa18,0xdc,0,0xffffffff822bfa40,0xffffffff8200143a),
+         cVar5 == '\0')) {
         trapWord(0x1f,in_r0,0x16);
       }
-                    /* WARNING: Subroutine does not return */
-      D3DDevice_BeginShaderConstantF1_ParameterCheck(uVar3,0,uVar2,1);
+      D3DDevice_BeginShaderConstantF1_ParameterCheck(puVar2,0,uVar6,1);
+      *puVar2 = *puVar2 | (ulonglong)
+                          (-0x8000000000000000 >>
+                          ((ulonglong)uVar6 / 4 - (ulonglong)(uVar6 / 4) & 0x7f)) >>
+                          ((ulonglong)(uVar6 / 4) & 0x7f);
+      local_6c = puVar2 + uVar6 * 2 + 0xf0;
+      do {
+        puVar3 = (undefined4 *)(local_14 & 0xfffffff0);
+        uVar8 = puVar3[1];
+        uVar9 = puVar3[2];
+        uVar10 = puVar3[3];
+        puVar4 = (undefined4 *)((uint)local_6c & 0xfffffff0);
+        *puVar4 = *puVar3;
+        puVar4[1] = uVar8;
+        puVar4[2] = uVar9;
+        puVar4[3] = uVar10;
+        local_6c = local_6c + 2;
+        local_14 = local_14 + 0x10;
+        local_10 = local_10 + -1;
+      } while (local_10 != 0);
+      D3DDevice_EndShaderConstantF1_ParameterCheck(puVar2);
     }
   }
   else {
@@ -108,28 +139,47 @@ void _R_SetVertexShaderConstantFromCode__YAXABUGfxCmdBufContext__PBUMaterialShad
                                 (*piStack00000014 + 0x1b98 + ((int)(uVar1 - 0xd4) >> 2) * 2);
     if (*local_e8 != uVar7) {
       *local_e8 = uVar7;
-      uVar5 = (uint)*(byte *)(iStack0000001c + 7);
-      local_d8 = uVar5;
-      if ((uVar5 == 0) &&
-         (cVar6 = Assert_MyHandler(0xffffffff822d8174,0x7c,0,0xffffffff822d81c4,0xffffffff8200143a),
-         cVar6 == '\0')) {
+      local_70 = (uint)*(byte *)(iStack0000001c + 7);
+      local_d8 = local_70;
+      if ((local_70 == 0) &&
+         (cVar5 = Assert_MyHandler(0xffffffff822d8174,0x7c,0,0xffffffff822d81c4,0xffffffff8200143a),
+         cVar5 == '\0')) {
         trapWord(0x1f,in_r0,0x16);
       }
       while (local_d8 = local_d8 - 1, local_d8 != 0) {
         local_e8 = local_e8 + 1;
         *local_e8 = 0xffffffffffffffff;
       }
-      uVar4 = _R_GetCodeMatrix__YAPBTvec4_t__PAUGfxCmdBufSourceState__II_Z
-                        (*piStack00000014,uVar1,*(undefined1 *)(iStack0000001c + 6));
-      uVar2 = *(undefined2 *)(iStack0000001c + 2);
-      uVar3 = *(undefined4 *)(piStack00000014[1] + 0xf0);
-      if (((uVar4 & 0xf) != 0) &&
-         (cVar6 = Assert_MyHandler(0xffffffff822bfa18,0xdc,0,0xffffffff822bfa40,0xffffffff8200143a),
-         cVar6 == '\0')) {
+      local_74 = _R_GetCodeMatrix__YAPBTvec4_t__PAUGfxCmdBufSourceState__II_Z
+                           (*piStack00000014,uVar1,*(undefined1 *)(iStack0000001c + 6));
+      uVar6 = (uint)*(ushort *)(iStack0000001c + 2);
+      puVar2 = *(ulonglong **)(piStack00000014[1] + 0xf0);
+      if (((local_74 & 0xf) != 0) &&
+         (cVar5 = Assert_MyHandler(0xffffffff822bfa18,0xdc,0,0xffffffff822bfa40,0xffffffff8200143a),
+         cVar5 == '\0')) {
         trapWord(0x1f,in_r0,0x16);
       }
-                    /* WARNING: Subroutine does not return */
-      D3DDevice_BeginShaderConstantF1_ParameterCheck(uVar3,0,uVar2,uVar5);
+      D3DDevice_BeginShaderConstantF1_ParameterCheck(puVar2,0,uVar6,local_70);
+      *puVar2 = *puVar2 | (ulonglong)
+                          (-0x8000000000000000 >>
+                          ((ulonglong)((uVar6 + local_70) - 1) / 4 - (ulonglong)(uVar6 / 4) & 0x7f))
+                          >> ((ulonglong)(uVar6 / 4) & 0x7f);
+      local_cc = puVar2 + uVar6 * 2 + 0xf0;
+      do {
+        puVar3 = (undefined4 *)(local_74 & 0xfffffff0);
+        uVar8 = puVar3[1];
+        uVar9 = puVar3[2];
+        uVar10 = puVar3[3];
+        puVar4 = (undefined4 *)((uint)local_cc & 0xfffffff0);
+        *puVar4 = *puVar3;
+        puVar4[1] = uVar8;
+        puVar4[2] = uVar9;
+        puVar4[3] = uVar10;
+        local_cc = local_cc + 2;
+        local_74 = local_74 + 0x10;
+        local_70 = local_70 - 1;
+      } while (local_70 != 0);
+      D3DDevice_EndShaderConstantF1_ParameterCheck(puVar2);
     }
   }
   return;
@@ -463,11 +513,9 @@ void _R_SetupPassCriticalPixelShaderArgs__YAXUGfxCmdBufContext___Z(undefined8 pa
 }
 
 
-// 8339EEC8  R_SetupPassVertexShaderArgs  (line unknown)
+// 8339EEC8  ?R_SetupPassVertexShaderArgs@@YAXUGfxCmdBufContext@@@Z  (line unknown)
 
-/* void __cdecl R_SetupPassVertexShaderArgs(struct GfxCmdBufContext) */
-
-void R_SetupPassVertexShaderArgs(undefined8 param_1)
+void _R_SetupPassVertexShaderArgs__YAXUGfxCmdBufContext___Z(undefined8 param_1)
 
 {
   int iVar1;
@@ -477,48 +525,44 @@ void R_SetupPassVertexShaderArgs(undefined8 param_1)
   iVar1 = *(int *)(uStack00000010._4_4_ + 0x1588);
   if (*(char *)(iVar1 + 0x96) != '\0') {
     uStack00000010 = param_1;
-    R_SetPassVertexShaderStableArguments
-              ((GfxCmdBufContext *)&stack0x00000010,(uint)*(byte *)(iVar1 + 0x96),
-               (MaterialShaderArgument *)
-               (*(int *)(iVar1 + 0xac) + (uint)*(byte *)(iVar1 + 0x94) * 8 +
-               (uint)*(byte *)(iVar1 + 0x95) * 8));
+    _R_SetPassVertexShaderStableArguments__YAXABUGfxCmdBufContext__IPIBUMaterialShaderArgument___Z
+              (&stack0x00000010,*(undefined1 *)(iVar1 + 0x96),
+               (ulonglong)*(uint *)(iVar1 + 0xac) + (ulonglong)*(byte *)(iVar1 + 0x94) * 8 +
+               (ulonglong)*(byte *)(iVar1 + 0x95) * 8);
   }
   return;
 }
 
 
-// 8339EF40  R_SetPassVertexShaderStableArguments  (line unknown)
+// 8339EF40  ?R_SetPassVertexShaderStableArguments@@YAXABUGfxCmdBufContext@@IPIBUMaterialShaderArgument@@@Z  (line unknown)
 
-/* void __cdecl R_SetPassVertexShaderStableArguments(struct GfxCmdBufContext const &,unsigned
-   int,struct MaterialShaderArgument const * __restrict) */
-
-void R_SetPassVertexShaderStableArguments
-               (GfxCmdBufContext *param_1,uint param_2,MaterialShaderArgument *param_3)
+void _R_SetPassVertexShaderStableArguments__YAXABUGfxCmdBufContext__IPIBUMaterialShaderArgument___Z
+               (undefined4 param_1,int param_2,ushort *param_3)
 
 {
-  GfxCmdBufContext *pGStack00000014;
-  uint uStack0000001c;
-  MaterialShaderArgument *pMStack00000024;
+  undefined4 uStack00000014;
+  int iStack0000001c;
+  ushort *puStack00000024;
   
-  uStack0000001c = param_2;
-  pMStack00000024 = param_3;
+  iStack0000001c = param_2;
+  puStack00000024 = param_3;
   do {
-    pGStack00000014 = param_1;
-    if (2 < *(ushort *)pMStack00000024) {
+    uStack00000014 = param_1;
+    if (2 < *puStack00000024) {
       do {
-        if (*(ushort *)pMStack00000024 != 3) {
+        if (*puStack00000024 != 3) {
           return;
         }
         _R_SetVertexShaderConstantFromCode__YAXABUGfxCmdBufContext__PBUMaterialShaderArgument___Z
-                  (pGStack00000014,pMStack00000024);
-        pMStack00000024 = pMStack00000024 + 8;
-        uStack0000001c = uStack0000001c - 1;
-      } while (uStack0000001c != 0);
+                  (uStack00000014,puStack00000024);
+        puStack00000024 = puStack00000024 + 4;
+        iStack0000001c = iStack0000001c + -1;
+      } while (iStack0000001c != 0);
       return;
     }
-    pMStack00000024 = pMStack00000024 + 8;
-    uStack0000001c = uStack0000001c - 1;
-  } while (uStack0000001c != 0);
+    puStack00000024 = puStack00000024 + 4;
+    iStack0000001c = iStack0000001c + -1;
+  } while (iStack0000001c != 0);
   return;
 }
 
@@ -674,35 +718,71 @@ void _R_SetPassShaderStableArguments__YAXABUGfxCmdBufContext__IPIBUMaterialShade
 
 
 // 8339F4C0  ?R_SetVertexShaderConstantFromLiteral@@YAXPAUGfxCmdBufState@@IPBM@Z  (line unknown)
+// global __security_cookie 834f0250 HighGlobal uintptr_t (4)
+
+/* WARNING: Restarted to delay deadcode elimination for space: stack */
 
 void _R_SetVertexShaderConstantFromLiteral__YAXPAUGfxCmdBufState__IPBM_Z
                (int param_1,uint param_2,uint param_3)
 
 {
-  undefined4 uVar1;
+  ulonglong *puVar1;
+  undefined4 *puVar2;
+  undefined4 *puVar3;
+  uintptr_t _StackCookie;
   undefined8 in_r0;
-  char cVar2;
+  char cVar4;
+  undefined4 uVar5;
+  undefined4 uVar6;
+  undefined4 uVar7;
   int iStack00000014;
   uint uStack0000001c;
   uint uStack00000024;
+  ulonglong *local_70;
+  uint local_18;
+  int local_14;
   
+  _StackCookie = __security_cookie;
   iStack00000014 = param_1;
   uStack0000001c = param_2;
   uStack00000024 = param_3;
   if ((0xff < param_2) &&
-     (cVar2 = Assert_MyHandler(0xffffffff822d8174,0x23,0,0xffffffff822d8890,0xffffffff822d8970,
-                               param_2,0x100), cVar2 == '\0')) {
+     (cVar4 = Assert_MyHandler(0xffffffff822d8174,0x23,0,0xffffffff822d8890,0xffffffff822d8970,
+                               param_2,0x100), cVar4 == '\0')) {
     trapWord(0x1f,in_r0,0x16);
   }
   *(undefined8 *)(iStack00000014 + 0x15a0 + uStack0000001c * 8) = 0xffffffffffffffff;
-  uVar1 = *(undefined4 *)(iStack00000014 + 0xf0);
+  local_14 = 1;
+  local_18 = uStack00000024;
+  puVar1 = *(ulonglong **)(iStack00000014 + 0xf0);
   if (((uStack00000024 & 0xf) != 0) &&
-     (cVar2 = Assert_MyHandler(0xffffffff822bfa18,0xdc,0,0xffffffff822bfa40,0xffffffff8200143a),
-     cVar2 == '\0')) {
+     (cVar4 = Assert_MyHandler(0xffffffff822bfa18,0xdc,0,0xffffffff822bfa40,0xffffffff8200143a),
+     cVar4 == '\0')) {
     trapWord(0x1f,in_r0,0x16);
   }
-                    /* WARNING: Subroutine does not return */
-  D3DDevice_BeginShaderConstantF1_ParameterCheck(uVar1,0,uStack0000001c,1);
+  D3DDevice_BeginShaderConstantF1_ParameterCheck(puVar1,0,uStack0000001c,1);
+  *puVar1 = *puVar1 | (ulonglong)
+                      (-0x8000000000000000 >>
+                      ((ulonglong)uStack0000001c / 4 - (ulonglong)(uStack0000001c / 4) & 0x7f)) >>
+                      ((ulonglong)(uStack0000001c / 4) & 0x7f);
+  local_70 = puVar1 + uStack0000001c * 2 + 0xf0;
+  do {
+    puVar2 = (undefined4 *)(local_18 & 0xfffffff0);
+    uVar5 = puVar2[1];
+    uVar6 = puVar2[2];
+    uVar7 = puVar2[3];
+    puVar3 = (undefined4 *)((uint)local_70 & 0xfffffff0);
+    *puVar3 = *puVar2;
+    puVar3[1] = uVar5;
+    puVar3[2] = uVar6;
+    puVar3[3] = uVar7;
+    local_70 = local_70 + 2;
+    local_18 = local_18 + 0x10;
+    local_14 = local_14 + -1;
+  } while (local_14 != 0);
+  D3DDevice_EndShaderConstantF1_ParameterCheck(puVar1);
+  __security_check_cookie(_StackCookie);
+  return;
 }
 
 
@@ -737,8 +817,78 @@ void _R_SetPixelShader__YAXPAUGfxCmdBufState__PBUMaterialPixelShader___Z(int par
 void _R_UpdateVertexDecl__YAXPAUGfxCmdBufState___Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  uint *puVar1;
+  undefined4 uVar2;
+  undefined4 uVar3;
+  undefined4 uVar4;
+  undefined4 uVar5;
+  undefined8 in_r0;
+  int iVar7;
+  char cVar8;
+  undefined8 uVar6;
+  undefined4 *local_50;
+  uint local_48;
+  
+  iVar7 = __savegprlr_28();
+  puVar1 = *(uint **)(iVar7 + 0x1588);
+  if ((*puVar1 == 0) &&
+     (cVar8 = Assert_MyHandler(0xffffffff822d8174,0x4b1,0,0xffffffff822d8ab4,0xffffffff8200143a),
+     cVar8 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  local_50 = (undefined4 *)puVar1[*(int *)(iVar7 + 0xf8) + 1];
+  if (local_50 == (undefined4 *)0x0) {
+    local_50 = (undefined4 *)puVar1[0x23];
+    if (local_50 == (undefined4 *)0x0) {
+      for (local_48 = 0; local_48 < 0x22; local_48 = local_48 + 1) {
+        if (puVar1[local_48 + 1] != 0) {
+          uVar2 = **(undefined4 **)(iVar7 + 0x157c);
+          uVar3 = *(undefined4 *)puVar1[local_48 + 1];
+          uVar4 = **(undefined4 **)(iVar7 + 0x1584);
+          uVar5 = **(undefined4 **)(*(int *)(iVar7 + 0x157c) + 0x54);
+          uVar6 = _VertexDecl_GetName__YAPBDH_Z(*(undefined4 *)(iVar7 + 0xf8));
+          _Com_Error__YAXW4errorParm_t__PBDZZ(0,0xffffffff822d8a70,uVar6,uVar5,uVar4,uVar3,uVar2);
+        }
+      }
+      cVar8 = Assert_MyHandler(0xffffffff822d8174,0x4c8,0,0xffffffff8200143a,0xffffffff820145cc);
+      if (cVar8 == '\0') {
+        trapWord(0x1f,in_r0,0x16);
+      }
+    }
+    if ((local_50 == (undefined4 *)0x0) &&
+       (cVar8 = Assert_MyHandler(0xffffffff822d8174,0x4cc,0,0xffffffff822d8a60,0xffffffff8200143a),
+       cVar8 == '\0')) {
+      trapWord(0x1f,in_r0,0x16);
+    }
+    if ((local_50 == (undefined4 *)0x0) &&
+       (cVar8 = Assert_MyHandler(0xffffffff822d8174,0x4d0,0,0xffffffff822d8a60,0xffffffff8200143a),
+       cVar8 == '\0')) {
+      trapWord(0x1f,in_r0,0x16);
+    }
+    _R_SetVertexDecl__YAXPAUGfxCmdBufPrimState__PBUMaterialVertexDeclaration___Z
+              (iVar7 + 0xf0,*puVar1);
+  }
+  else {
+    _R_SetVertexDecl__YAXPAUGfxCmdBufPrimState__PBUMaterialVertexDeclaration___Z(iVar7 + 0xf0,0);
+  }
+  if ((puVar1[0x24] == 0) &&
+     (cVar8 = Assert_MyHandler(0xffffffff822d8174,0x4de,0,0xffffffff822d8a4c,0xffffffff8200143a),
+     cVar8 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if (((ulonglong)*puVar1 == 0xfffffffffffffffc) &&
+     (cVar8 = Assert_MyHandler(0xffffffff822d8174,0x4e1,0,0xffffffff822d8a28,0xffffffff8200143a),
+     cVar8 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if (*(int *)(*puVar1 + 4 + *(int *)(iVar7 + 0xf8) * 4) == 0) {
+    _Com_Error__YAXW4errorParm_t__PBDZZ
+              (0,"Vertex type %i doesn\'t have the information used by shader %s in material %s\n",
+               *(undefined4 *)(iVar7 + 0xf8),*local_50,**(undefined4 **)(iVar7 + 0x157c));
+  }
+  _R_SetVertexShader__YAXPAUGfxCmdBufState__PBUMaterialVertexShader___Z(iVar7,local_50);
+  __restgprlr_28();
+  return;
 }
 
 

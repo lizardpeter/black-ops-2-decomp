@@ -3,3 +3,43 @@
 ; 82B68268  CreateEventA  (line unknown)
   82B68268  7D8802A6             mfspr r12,LR
   82B6826C  481987D1             bl 0x82d00a3c
+  82B68270  9421FF70             stwu r1,-0x90(r1)
+  82B68274  7C9E2378             or r30,r4,r4
+  82B68278  7CBD2B78             or r29,r5,r5
+  82B6827C  7CDF3378             or r31,r6,r6
+  82B68280  7DAD6B78             or r13,r13,r13
+  82B68284  2B1F0000             cmplwi cr6,r31,0x0
+  82B68288  419A001C             beq cr6,0x82b682a4
+  82B6828C  7FE5FB78             or r5,r31,r31
+  82B68290  38810058             addi r4,r1,0x58
+  82B68294  38610060             addi r3,r1,0x60
+  82B68298  4800A041             bl 0x82b722d8
+  82B6829C  7C641B78             or r4,r3,r3
+  82B682A0  48000008             b 0x82b682a8
+LAB_82b682a4:
+  82B682A4  38800000             li r4,0x0
+LAB_82b682a8:
+  82B682A8  7FCB0034             cntlzw r11,r30
+  82B682AC  57A6063E             rlwinm r6,r29,0x0,0x18,0x1f
+  82B682B0  5565DFFE             rlwinm r5,r11,0x1b,0x1f,0x1f
+  82B682B4  38610050             addi r3,r1,0x50
+  82B682B8  481D3569             bl 0x82d3b820
+  82B682BC  2C030000             cmpwi r3,0x0
+  82B682C0  41800028             blt 0x82b682e8
+  82B682C4  3D604000             lis r11,0x4000
+  82B682C8  7F035800             cmpw cr6,r3,r11
+  82B682CC  386000B7             li r3,0xb7
+  82B682D0  419A0008             beq cr6,0x82b682d8
+  82B682D4  38600000             li r3,0x0
+LAB_82b682d8:
+  82B682D8  48009579             bl 0x82b71850
+  82B682DC  7DCE7378             or r14,r14,r14
+  82B682E0  80610050             lwz r3,0x50(r1)
+  82B682E4  48000010             b 0x82b682f4
+LAB_82b682e8:
+  82B682E8  480095B1             bl 0x82b71898
+  82B682EC  7DCE7378             or r14,r14,r14
+  82B682F0  38600000             li r3,0x0
+LAB_82b682f4:
+  82B682F4  38210090             addi r1,r1,0x90
+  82B682F8  48198794             b 0x82d00a8c

@@ -301,51 +301,89 @@ void _RB_SetTessTechnique__YAXPBUMaterial__EW4TessPrimType___Z
 // 83305370  ?RB_BeginSurface@@YAXPBUMaterial@@EW4TessPrimType@@@Z  (line unknown)
 // global DAT_85aa5710 85aa5710 HighGlobal int (4)
 // global DAT_85aa5714 85aa5714 HighGlobal int (4)
+// global DAT_85aeb870 85aeb870 HighGlobal ulonglong * (4)
 // global DAT_85aecd00 85aecd00 HighGlobal undefined1 (1)
 // global DAT_85aeccfc 85aeccfc HighGlobal int (4)
 // global DAT_85aa5724 85aa5724 HighGlobal undefined4 (4)
 // global DAT_85aa571c 85aa571c HighGlobal undefined4 (4)
 // global DAT_85aa5718 85aa5718 HighGlobal undefined4 (4)
-// global DAT_85aeb870 85aeb870 HighGlobal undefined4 (4)
+// global DAT_85aeb878 85aeb878 HighGlobal undefined4 (4)
+// global DAT_85aecd04 register:0000001c HighGlobal int (4)
 
 /* WARNING: Removing unreachable block (ram,0x8330552c) */
 /* WARNING: Removing unreachable block (ram,0x8330555c) */
+/* WARNING: Restarted to delay deadcode elimination for space: stack */
 
 void _RB_BeginSurface__YAXPBUMaterial__EW4TessPrimType___Z
                (int param_1,undefined1 param_2,undefined4 param_3)
 
 {
+  undefined4 *puVar1;
+  ulonglong *puVar2;
   undefined8 in_r0;
-  char cVar1;
+  char cVar3;
+  undefined4 uVar4;
+  undefined4 uVar5;
+  undefined4 uVar6;
   int iStack00000014;
   undefined1 uStack0000001f;
   undefined4 uStack00000024;
+  ulonglong *local_70;
+  __vector4 *local_18;
+  int local_14;
   
   iStack00000014 = param_1;
   uStack0000001f = param_2;
   uStack00000024 = param_3;
   if ((DAT_85aa5710 != 0) &&
-     (cVar1 = Assert_MyHandler(0xffffffff822c5248,0x189,0,0xffffffff822c53a4,0xffffffff822c07a0,
-                               DAT_85aa5710), cVar1 == '\0')) {
+     (cVar3 = Assert_MyHandler(0xffffffff822c5248,0x189,0,0xffffffff822c53a4,0xffffffff822c07a0,
+                               DAT_85aa5710), cVar3 == '\0')) {
     trapWord(0x1f,in_r0,0x16);
   }
   if ((DAT_85aa5714 != 0) &&
-     (cVar1 = Assert_MyHandler(0xffffffff822c5248,0x18a,0,0xffffffff822c5370,0xffffffff822c538c,
-                               DAT_85aa5714), cVar1 == '\0')) {
+     (cVar3 = Assert_MyHandler(0xffffffff822c5248,0x18a,0,0xffffffff822c5370,0xffffffff822c538c,
+                               DAT_85aa5714), cVar3 == '\0')) {
     trapWord(0x1f,in_r0,0x16);
   }
   if ((iStack00000014 == 0) &&
-     (cVar1 = Assert_MyHandler(0xffffffff822c5248,0x18b,0,0xffffffff8201b324,0xffffffff8200143a),
-     cVar1 == '\0')) {
+     (cVar3 = Assert_MyHandler(0xffffffff822c5248,0x18b,0,0xffffffff8201b324,0xffffffff8200143a),
+     cVar3 == '\0')) {
     trapWord(0x1f,in_r0,0x16);
   }
+  puVar2 = DAT_85aeb870;
+  local_14 = 1;
+  local_18 = &g_0001;
   DAT_85aecd00 = uStack0000001f;
   DAT_85aeccfc = iStack00000014;
   DAT_85aa5724 = uStack00000024;
   DAT_85aa571c = 0;
   DAT_85aa5718 = 0;
-                    /* WARNING: Subroutine does not return */
   D3DDevice_BeginShaderConstantF1_ParameterCheck(DAT_85aeb870,0,0x14,1);
+  *puVar2 = *puVar2 | 0x400000000000000;
+  local_70 = puVar2 + 0x118;
+  do {
+    uVar4 = *(undefined4 *)(local_18 + 4);
+    uVar5 = *(undefined4 *)(local_18 + 8);
+    uVar6 = *(undefined4 *)(local_18 + 0xc);
+    puVar1 = (undefined4 *)((uint)local_70 & 0xfffffff0);
+    *puVar1 = *(undefined4 *)local_18;
+    puVar1[1] = uVar4;
+    puVar1[2] = uVar5;
+    puVar1[3] = uVar6;
+    local_70 = local_70 + 2;
+    local_18 = local_18 + 0x10;
+    local_14 = local_14 + -1;
+  } while (local_14 != 0);
+  D3DDevice_EndShaderConstantF1_ParameterCheck(puVar2);
+  DAT_85aeb878 = 0;
+  DAT_85aecd04 = _Material_GetTechnique__YAPBUMaterialTechnique__PBUMaterial__E_Z
+                           (DAT_85aeccfc,DAT_85aecd00);
+  if ((DAT_85aecd04 == 0) &&
+     (cVar3 = Assert_MyHandler(0xffffffff822c5248,0x1a5,0,0xffffffff822c5354,0xffffffff8200143a),
+     cVar3 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  return;
 }
 
 

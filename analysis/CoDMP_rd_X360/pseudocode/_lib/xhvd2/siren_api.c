@@ -23,28 +23,93 @@ undefined8 Siren7_InitDecoderContext(longlong param_1)
 
 
 // 8307E560  Siren7_EncodeFrame  (line unknown)
+// global uRam00000000 00000000 HighGlobal undefined4 (4)
 
-void Siren7_EncodeFrame(void)
+/* WARNING: Removing unreachable block (ram,0x8307e5bc) */
+
+void Siren7_EncodeFrame(undefined8 param_1,ulonglong param_2,ulonglong param_3,undefined8 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  longlong lVar1;
+  undefined8 uVar2;
+  undefined1 (*pauVar3) [16];
+  undefined8 uVar4;
+  longlong lVar5;
+  undefined1 auVar6 [16];
+  undefined1 auVar7 [16];
+  undefined1 auVar8 [16];
+  undefined1 auVar9 [16];
+  undefined1 auStack_1e20 [32];
+  undefined1 local_1e00 [1248];
+  undefined1 auStack_1920 [1280];
+  undefined1 auStack_1420 [2560];
+  undefined1 auStack_a20 [2592];
+  
+  lVar1 = __savegprlr_29();
+  if ((param_2 & 0xffffffff) == 0) {
+    uVar4 = 16000;
+  }
+  else if ((param_2 & 0xffffffff) == 1) {
+    uVar4 = 24000;
+  }
+  else {
+    if (2 < (param_2 & 0xffffffff)) {
+      uVar2 = 3;
+      goto LAB_8307e664;
+    }
+    uVar4 = 32000;
+  }
+  if ((param_3 & 0xf) != 0) {
+    uRam00000000 = 3;
+  }
+  pauVar3 = (undefined1 (*) [16])local_1e00;
+  lVar5 = 0x14;
+  do {
+    auVar9 = *(undefined1 (*) [16])((uint)param_3 & 0xfffffff0);
+    auVar8 = *(undefined1 (*) [16])((uint)param_3 + 0x10 & 0xfffffff0);
+    auVar7 = vectorUnpackHighSignedByte(auVar9);
+    param_3 = param_3 + 0x20;
+    auVar6 = vectorUnpackHighSignedByte(auVar8);
+    auVar9 = vectorUnpackLowSignedByte(auVar9);
+    auVar8 = vectorUnpackLowSignedByte(auVar8);
+    auVar7 = vectorConvertFromSignedFixedPointWord(auVar7,0);
+    auVar6 = vectorConvertFromSignedFixedPointWord(auVar6,0);
+    auVar9 = vectorConvertFromSignedFixedPointWord(auVar9,0);
+    auVar8 = vectorConvertFromSignedFixedPointWord(auVar8,0);
+    pauVar3[-2] = auVar7;
+    *pauVar3 = auVar6;
+    pauVar3[-1] = auVar9;
+    pauVar3[1] = auVar8;
+    pauVar3 = pauVar3 + 4;
+    lVar5 = lVar5 + -1;
+  } while (lVar5 != 0);
+  uVar2 = si_samples_to_rmlt_coefs(auStack_a20,auStack_1420,auStack_1e20,lVar1,0x140,auStack_1920);
+  if ((int)uVar2 == 0) {
+    uVar2 = si_encoder(lVar1 + 0x280,1,uVar4,auStack_1920,param_4);
+  }
+LAB_8307e664:
+  __restgprlr_29(uVar2);
+  return;
 }
 
 
 // 8307E670  Siren7_DecodeFrame  (line unknown)
 // global uRam00000000 00000000 HighGlobal undefined4 (4)
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Removing unreachable block (ram,0x8307e710) */
 
-undefined8 Siren7_DecodeFrame(longlong param_1,uint param_2,undefined8 param_3,ulonglong param_4)
+undefined8 Siren7_DecodeFrame(longlong param_1,uint param_2,undefined8 param_3,uint param_4)
 
 {
   undefined8 uVar1;
-  undefined1 in_vs32 [16];
-  undefined1 in_vs43 [16];
-  undefined1 auStack_1e20 [1280];
+  undefined1 (*pauVar2) [16];
+  longlong lVar3;
+  undefined1 auVar4 [16];
+  undefined1 auVar5 [16];
+  undefined1 auVar6 [16];
+  undefined1 auVar7 [16];
+  undefined1 auStack_1e20 [48];
+  undefined1 local_1df0 [1232];
   undefined1 auStack_1920 [1280];
   undefined1 auStack_1420 [2560];
   undefined1 auStack_a20 [2568];
@@ -62,15 +127,28 @@ undefined8 Siren7_DecodeFrame(longlong param_1,uint param_2,undefined8 param_3,u
     uVar1 = 32000;
   }
   uVar1 = si_decoder(param_1 + 0x280,1,uVar1,param_3,auStack_1920);
-  if ((int)uVar1 != 0) {
-    return uVar1;
+  if ((int)uVar1 == 0) {
+    uVar1 = si_rmlt_coefs_to_samples
+                      (auStack_a20,auStack_1420,auStack_1920,param_1,0x140,auStack_1e20);
+    if ((param_4 & 0xf) != 0) {
+      uRam00000000 = 3;
+    }
+    pauVar2 = (undefined1 (*) [16])local_1df0;
+    lVar3 = 0x14;
+    do {
+      auVar7 = vectorConvertToSignedFixedPointWordSaturate(*pauVar2,0);
+      auVar6 = vectorConvertToSignedFixedPointWordSaturate(pauVar2[-2],0);
+      auVar5 = vectorConvertToSignedFixedPointWordSaturate(pauVar2[-3],0);
+      auVar4 = vectorConvertToSignedFixedPointWordSaturate(pauVar2[-1],0);
+      pauVar2 = pauVar2 + 4;
+      auVar5 = vectorPackSignedWordSignedSaturate(auVar5,auVar6);
+      auVar4 = vectorPackSignedWordSignedSaturate(auVar4,auVar7);
+      *(undefined1 (*) [16])(param_4 & 0xfffffff0) = auVar5;
+      *(undefined1 (*) [16])(param_4 + 0x10 & 0xfffffff0) = auVar4;
+      param_4 = param_4 + 0x20;
+      lVar3 = lVar3 + -1;
+    } while (lVar3 != 0);
   }
-  si_rmlt_coefs_to_samples(auStack_a20,auStack_1420,auStack_1920,param_1,0x140,auStack_1e20);
-  if ((param_4 & 0xf) != 0) {
-    uRam00000000 = 3;
-  }
-  altv207_13(in_vs32,in_vs43);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  return uVar1;
 }
 

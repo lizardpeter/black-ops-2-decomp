@@ -81,17 +81,55 @@ void _Actor_Pain_Finish__YIXPAUactor_t__W4ai_state_t___Z(int param_1,undefined4 
 
 
 // 82BC5EC8  ?Actor_Pain_Think@@YI?AW4actor_think_result_t@@PAUactor_t@@@Z  (line unknown)
+// global DAT_84021f98 84021f98 HighGlobal int (4)
 
 /* WARNING: Removing unreachable block (ram,0x82bc5ee8) */
 
-void _Actor_Pain_Think__YI_AW4actor_think_result_t__PAUactor_t___Z(undefined4 param_1)
+undefined4 _Actor_Pain_Think__YI_AW4actor_think_result_t__PAUactor_t___Z(int param_1)
 
 {
-  undefined4 uStack00000014;
+  undefined4 uVar1;
+  undefined8 in_r0;
+  char cVar3;
+  int iVar2;
+  int iStack00000014;
   
-  uStack00000014 = param_1;
+  iStack00000014 = param_1;
   PIXBeginNamedEvent_Copy_NoVarArgs(0xffffffffffffffff,0xffffffff821256b4);
-                    /* WARNING: Subroutine does not return */
   _PROFC_BeginEntry__YAXXZ();
+  if ((iStack00000014 == 0) &&
+     (cVar3 = Assert_MyHandler(0xffffffff82125690,0x53,0,0xffffffff8202968c,0xffffffff8200143a),
+     cVar3 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if ((*(int *)(iStack00000014 + 4) == 0) &&
+     (cVar3 = Assert_MyHandler(0xffffffff82125690,0x54,0,0xffffffff8211edd8,0xffffffff8200143a),
+     cVar3 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  *(char **)(iStack00000014 + 0x26b0) = "pain";
+  if ((*(int *)(iStack00000014 + 0x1d4) < DAT_84021f98) &&
+     (iVar2 = _Actor_IsAnimScriptAlive__YI_BHPAUactor_t___Z(iStack00000014), iVar2 == 0)) {
+    _Actor_PopState__YIXPAUactor_t___Z(iStack00000014);
+    _PROFC_EndEntry__YAXXZ();
+    PIXEndNamedEvent();
+    uVar1 = 1;
+  }
+  else {
+    iVar2 = _isDefined_EntHandle__QBAHXZ((ulonglong)*(uint *)(iStack00000014 + 8) + 0x34);
+    if ((iVar2 != 0) && (499 < DAT_84021f98 - *(int *)(iStack00000014 + 0x1d4))) {
+      _Actor_BroadcastTeamEvent__YIXPAUsentient_t__W4ai_event_t___Z
+                (*(undefined4 *)(iStack00000014 + 8),5);
+      _setEnt_EntHandle__QAAXPAUgentity_t___Z((ulonglong)*(uint *)(iStack00000014 + 8) + 0x34,0);
+    }
+    _Actor_PreThink__YIXPAUactor_t___Z(iStack00000014);
+    _Actor_SetOrientMode__YIXPAUactor_t__W4ai_orient_mode_t___Z(iStack00000014,1);
+    _Actor_AnimPain__YIXPAUactor_t___Z(iStack00000014);
+    _Actor_PostThink__YIXPAUactor_t___Z(iStack00000014);
+    _PROFC_EndEntry__YAXXZ();
+    PIXEndNamedEvent();
+    uVar1 = 0;
+  }
+  return uVar1;
 }
 

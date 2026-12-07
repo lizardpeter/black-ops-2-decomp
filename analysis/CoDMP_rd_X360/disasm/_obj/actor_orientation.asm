@@ -287,7 +287,7 @@ LAB_82bc32b8:
   82BC338C  7D8803A6             mtspr LR,r12
   82BC3390  4E800020             blr
 
-; 82BC3398  Actor_UpdateLookAngles  (line unknown)
+; 82BC3398  ?Actor_UpdateLookAngles@@YIXPAUactor_t@@@Z  (line unknown)
   82BC3398  7D8802A6             mfspr r12,LR
   82BC339C  9181FFF8             stw r12,-0x8(r1)
   82BC33A0  9421FF80             stwu r1,-0x80(r1)

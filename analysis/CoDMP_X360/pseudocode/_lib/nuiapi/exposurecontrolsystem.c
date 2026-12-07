@@ -42,11 +42,9 @@ void __2ExposureControlSystem_TrueColor__SAPAXI_Z(undefined8 param_1)
 }
 
 
-// 82AC71F8  operator_delete  (line unknown)
+// 82AC71F8  ??3ExposureControlSystem@TrueColor@@SAXPAX@Z  (line unknown)
 
-/* public: static void __cdecl TrueColor::ExposureControlSystem::operator delete(void *) */
-
-void TrueColor::ExposureControlSystem::operator_delete(void *param_1)
+void __3ExposureControlSystem_TrueColor__SAXPAX_Z(undefined8 param_1)
 
 {
   XMemFree(param_1,0x209c0000);
@@ -149,29 +147,52 @@ undefined8 _Reset_ExposureControlSystem_TrueColor__QAAJXZ(int param_1)
 
 
 // 82AC7420  ?TurnOn@ExposureControlSystem@TrueColor@@QAAJPA_NN@Z  (line unknown)
+// global NORM_CONTROL_TIME 82eb1954 HighGlobal float (4)
 
 void _TurnOn_ExposureControlSystem_TrueColor__QAAJPA_NN_Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  int iVar2;
+  undefined8 uVar1;
+  int iVar3;
+  int iVar4;
+  
+  iVar2 = __savegprlr_29();
+  if (*(char *)(iVar2 + 0x6c) == '\0') {
+    uVar1 = 0xffffffff8000ffff;
+  }
+  else {
+    iVar4 = iVar2 + 0x40;
+    _Initialize_ControlMethod_TrueColor__QAAJMMM_Z
+              (0x4059000000000000,(double)*(float *)(iVar2 + 0x54),
+               (double)TrueColor::ExposureControlSystem::NORM_CONTROL_TIME,iVar4);
+    iVar3 = _UpdateControllerState_ControlMethod_TrueColor__QAAJM_Z(0x4059000000000000,iVar4);
+    if (iVar3 < 0) {
+      uVar1 = _UpdateControllerState_ControlMethod_TrueColor__QAAJM_Z(0x4059000000000000,iVar4);
+    }
+    else {
+      *(undefined4 *)(iVar2 + 0x60) = 0x42c80000;
+      uVar1 = 0;
+      *(undefined4 *)(iVar2 + 0x10) = 0x42c80000;
+      *(undefined1 *)(iVar2 + 0x6d) = 1;
+    }
+  }
+  __restgprlr_29(uVar1);
+  return;
 }
 
 
-// 82AC74B0  StartControlCycle  (line unknown)
+// 82AC74B0  ?StartControlCycle@ExposureControlSystem@TrueColor@@QAAJXZ  (line unknown)
 // global NORM_CONTROL_TIME 82eb1954 HighGlobal float (4)
 
-/* public: long __cdecl TrueColor::ExposureControlSystem::StartControlCycle(void) */
-
-long __thiscall TrueColor::ExposureControlSystem::StartControlCycle(ExposureControlSystem *this)
+undefined8 _StartControlCycle_ExposureControlSystem_TrueColor__QAAJXZ(int param_1)
 
 {
-  int iVar1;
-  long lVar2;
-  ControlMethod *this_00;
+  int iVar2;
+  undefined8 uVar1;
   float local_60;
   float local_5c;
-  float afStack_58 [2];
+  undefined1 auStack_58 [8];
   undefined4 local_50;
   undefined4 local_4c;
   undefined4 local_48;
@@ -182,7 +203,7 @@ long __thiscall TrueColor::ExposureControlSystem::StartControlCycle(ExposureCont
   undefined4 local_2c;
   undefined4 local_28;
   
-  if ((this[0x6c] != (ExposureControlSystem)0x0) && (this[0x6d] != (ExposureControlSystem)0x0)) {
+  if ((*(char *)(param_1 + 0x6c) != '\0') && (*(char *)(param_1 + 0x6d) != '\0')) {
     local_48 = 1;
     local_44 = 1;
     local_50 = 0x42c80000;
@@ -192,39 +213,82 @@ long __thiscall TrueColor::ExposureControlSystem::StartControlCycle(ExposureCont
     local_2c = 0x42700000;
     local_30 = 0;
     local_28 = 0x42a80000;
-    iVar1 = _GetLux_IlluminationEstimation_TrueColor__QAAJPAUIllumData_2__Z
-                      (*(undefined4 *)(this + 0xc),&local_50);
-    if (iVar1 < 0) {
-      lVar2 = _GetLux_IlluminationEstimation_TrueColor__QAAJPAUIllumData_2__Z
-                        (*(undefined4 *)(this + 0xc),&local_50);
-      return lVar2;
+    iVar2 = _GetLux_IlluminationEstimation_TrueColor__QAAJPAUIllumData_2__Z
+                      (*(undefined4 *)(param_1 + 0xc),&local_50);
+    if (iVar2 < 0) {
+      uVar1 = _GetLux_IlluminationEstimation_TrueColor__QAAJPAUIllumData_2__Z
+                        (*(undefined4 *)(param_1 + 0xc),&local_50);
+      return uVar1;
     }
-    this_00 = (ControlMethod *)(this + 0x40);
-    lVar2 = ControlMethod::GetControlParameters(this_00,&local_5c,&local_60,afStack_58);
-    if (lVar2 < 0) {
-      lVar2 = ControlMethod::GetControlParameters(this_00,&local_5c,&local_60,afStack_58);
-      return lVar2;
+    param_1 = param_1 + 0x40;
+    iVar2 = _GetControlParameters_ControlMethod_TrueColor__QAAJAAM00_Z
+                      (param_1,&local_5c,&local_60,auStack_58);
+    if (iVar2 < 0) {
+      uVar1 = _GetControlParameters_ControlMethod_TrueColor__QAAJAAM00_Z
+                        (param_1,&local_5c,&local_60,auStack_58);
+      return uVar1;
     }
-    if (0.0 < local_60) {
-      lVar2 = ControlMethod::SetControlParameters(this_00,local_5c,local_60,NORM_CONTROL_TIME);
-      if (lVar2 < 0) {
-        lVar2 = ControlMethod::SetControlParameters(this_00,local_5c,local_60,NORM_CONTROL_TIME);
-        return lVar2;
+    if (0.0 < (double)local_60) {
+      iVar2 = _SetControlParameters_ControlMethod_TrueColor__QAAJMMM_Z
+                        ((double)local_5c,(double)local_60,
+                         (double)TrueColor::ExposureControlSystem::NORM_CONTROL_TIME,param_1);
+      if (iVar2 < 0) {
+        uVar1 = _SetControlParameters_ControlMethod_TrueColor__QAAJMMM_Z
+                          ((double)local_5c,(double)local_60,
+                           (double)TrueColor::ExposureControlSystem::NORM_CONTROL_TIME,param_1);
+        return uVar1;
       }
       return 0;
     }
   }
-  return -0x7fff0001;
+  return 0xffffffff8000ffff;
 }
 
 
 // 82AC75F8  ?SetRecipe@ExposureControlSystem@TrueColor@@IAAJPAVExposureRecipe@2@PAW4RecipeAction@2@@Z  (line unknown)
 
-void _SetRecipe_ExposureControlSystem_TrueColor__IAAJPAVExposureRecipe_2_PAW4RecipeAction_2__Z(void)
+void _SetRecipe_ExposureControlSystem_TrueColor__IAAJPAVExposureRecipe_2_PAW4RecipeAction_2__Z
+               (undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
+  undefined4 *puVar2;
+  longlong lVar1;
+  double dVar3;
+  double dVar4;
+  undefined8 uVar5;
+  double dVar6;
+  double dVar7;
+  double dVar8;
+  undefined1 auStack_60 [96];
+  
   __savegprlr_29();
+  puVar2 = (undefined4 *)__savefpr_27();
+  __0ExposureRecipe_TrueColor__QAA_XZ(auStack_60);
+  dVar3 = (double)_GetGlobalGain_ExposureRecipe_TrueColor__QAAMXZ(param_2);
+  dVar4 = (double)_GetIntegrationTime_ExposureRecipe_TrueColor__QAAMXZ(param_2);
+  uVar5 = _GetFramesPerSec_ExposureRecipe_TrueColor__QAAMXZ(param_2);
+  _SetOwner_ExposureRecipe_TrueColor__QAAXW4_NUIP_CAMERA_OWNER___Z(auStack_60,*puVar2);
+  _GetMinIntegrationTime_RecipeTable_TrueColor__QBAMXZ(puVar2[2]);
+  _SetMinIntegrationTime_ExposureRecipe_TrueColor__QAAXM_Z(auStack_60);
+  lVar1 = _SetExposureRecipeToCamera_ExposureRecipe_TrueColor__QAAJMMMPAW4RecipeAction_2__Z
+                    (dVar3,dVar4,uVar5,auStack_60);
+  if (-1 < lVar1) {
+    dVar6 = (double)_GetGlobalGain_ExposureRecipe_TrueColor__QAAMXZ(auStack_60);
+    dVar7 = (double)_GetIntegrationTime_ExposureRecipe_TrueColor__QAAMXZ(auStack_60);
+    uVar5 = _GetFramesPerSec_ExposureRecipe_TrueColor__QAAMXZ(auStack_60);
+    if ((dVar6 == 0.0) || (dVar7 <= 0.0)) {
+      lVar1 = -0x7fff0001;
+    }
+    else {
+      dVar8 = (double)_GetLux_ExposureRecipe_TrueColor__QAAMXZ(param_2);
+      _SetRecipe_ExposureSettingsHistoryEntry_TrueColor__QAAXMMMM_Z
+                ((double)((float)(dVar8 * (double)(float)(dVar4 * dVar3)) / (float)(dVar7 * dVar6)),
+                 dVar6,uVar5,dVar7,puVar2[1]);
+    }
+  }
+  __restfpr_27(lVar1);
+  __restgprlr_29();
+  return;
 }
 
 
@@ -267,38 +331,263 @@ _Initialize_ExposureControlSystem_TrueColor__QAAJW4_NUIP_CAMERA_OWNER__PAVIllumi
 
 // 82AC77C0  ?SetRecipeTable@ExposureControlSystem@TrueColor@@QAAJPAVRecipeTable@2@@Z  (line unknown)
 
-void _SetRecipeTable_ExposureControlSystem_TrueColor__QAAJPAVRecipeTable_2__Z(void)
+void _SetRecipeTable_ExposureControlSystem_TrueColor__QAAJPAVRecipeTable_2__Z
+               (undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  uint uVar1;
+  int iVar2;
+  undefined4 uVar3;
+  int iVar4;
+  longlong lVar5;
+  uint *puVar6;
+  undefined8 uVar7;
+  char in_RESERVE;
+  byte in_cr0;
+  
+  iVar4 = (int)param_2;
+  uVar3 = (undefined4)((ulonglong)param_2 >> 0x20);
+  iVar2 = __savegprlr_29();
+  uVar7 = 0;
+  if (iVar4 == 0) {
+    uVar7 = 0xffffffff80070057;
+  }
+  else {
+    if ((*(int *)(iVar2 + 8) != 0) && (*(int *)(iVar2 + 8) != 0)) {
+      _Release_RefCount_Nui__QAAIXZ();
+      *(undefined4 *)(iVar2 + 8) = 0;
+    }
+    *(int *)(iVar2 + 8) = iVar4;
+    lVar5 = CONCAT44(uVar3,iVar4) + 4;
+    do {
+      puVar6 = (uint *)lVar5;
+      if (in_RESERVE != '\0') {
+        uVar1 = storeWordConditionalIndexed((ulonglong)*puVar6 + 1,0,lVar5);
+        *puVar6 = uVar1;
+        in_cr0 = 2;
+      }
+    } while (!(bool)(in_cr0 >> 1 & 1));
+  }
+  __restgprlr_29(uVar7);
+  return;
 }
 
 
-// 82AC7840  EvaluateLuminance  (line unknown)
+// 82AC7840  ?EvaluateLuminance@ExposureControlSystem@TrueColor@@QAAJMMPAW4NUIP_TRUECOLOR_EXPOSURE_VALUE@2@@Z  (line unknown)
 
-/* public: long __cdecl TrueColor::ExposureControlSystem::EvaluateLuminance(float,float,enum
-   TrueColor::NUIP_TRUECOLOR_EXPOSURE_VALUE *) */
-
-long __thiscall
-TrueColor::ExposureControlSystem::EvaluateLuminance
-          (ExposureControlSystem *this,float param_1,float param_2,
-          NUIP_TRUECOLOR_EXPOSURE_VALUE *param_3)
+void _EvaluateLuminance_ExposureControlSystem_TrueColor__QAAJMMPAW4NUIP_TRUECOLOR_EXPOSURE_VALUE_2__Z
+               (undefined8 param_1,double param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28((double)param_1,(double)param_2,this,param_3);
+  float fVar1;
+  int iVar2;
+  float fVar3;
+  float fVar4;
+  int iVar6;
+  undefined8 uVar5;
+  int iVar7;
+  undefined4 *in_r6;
+  undefined4 uVar8;
+  double extraout_f1;
+  double dVar9;
+  float local_70;
+  float local_6c;
+  int local_68;
+  undefined4 local_64;
+  undefined4 local_60;
+  undefined8 local_58;
+  int local_50;
+  float local_4c;
+  float local_48;
+  
+  iVar6 = __savegprlr_28();
+  if ((*(char *)(iVar6 + 0x6c) == '\0') || (*(char *)(iVar6 + 0x6d) == '\0')) {
+    uVar5 = 0xffffffff8000ffff;
+    goto LAB_82ac7a44;
+  }
+  local_68 = 1;
+  local_64 = 1;
+  local_70 = 100.0;
+  local_60 = 4;
+  local_6c = 100.0;
+  local_58 = 1;
+  local_4c = 60.0;
+  local_50 = 0;
+  local_48 = 84.0;
+  dVar9 = extraout_f1;
+  iVar7 = _GetLux_IlluminationEstimation_TrueColor__QAAJPAUIllumData_2__Z
+                    (*(undefined4 *)(iVar6 + 0xc),&local_70);
+  if (iVar7 < 0) {
+    uVar5 = _GetLux_IlluminationEstimation_TrueColor__QAAJPAUIllumData_2__Z
+                      (*(undefined4 *)(iVar6 + 0xc),&local_70);
+    goto LAB_82ac7a44;
+  }
+  iVar7 = *(int *)(iVar6 + 0x68);
+  iVar2 = *(int *)(*(int *)(iVar6 + 8) + 0x10);
+  *(int *)(iVar6 + 0x68) = iVar2;
+  if ((iVar7 == iVar2) && (local_50 != 2)) {
+    if (local_68 == 0) {
+      if (local_48 * *(float *)(iVar6 + 0x70) <= ABS(local_4c - local_48)) {
+        if (local_4c - local_48 <= 0.0) {
+          uVar8 = 3;
+          goto LAB_82ac7a34;
+        }
+        *in_r6 = 1;
+        goto LAB_82ac7a38;
+      }
+      *(float *)(iVar6 + 0x70) = (float)param_2;
+      memcpy((void *)(iVar6 + 0x10),&local_70,0x30);
+LAB_82ac7a08:
+      *(undefined1 *)(iVar6 + 0x78) = 1;
+      *in_r6 = 0;
+    }
+    else {
+      fVar1 = *(float *)(iVar6 + 0x10);
+      fVar4 = fVar1;
+      if (fVar1 < local_70) {
+        fVar4 = local_70;
+      }
+      fVar3 = *(float *)(iVar6 + 0x60);
+      if (local_70 <= *(float *)(iVar6 + 0x60)) {
+        fVar3 = local_70;
+      }
+      if (ABS(local_6c - local_70) < *(float *)(iVar6 + 0x74) * fVar3) {
+        fVar3 = local_70;
+        if (fVar1 <= local_70) {
+          fVar3 = fVar1;
+        }
+        if (fVar4 < fVar3 * 2.0) {
+          memcpy((void *)(iVar6 + 0x10),&local_70,0x30);
+          *(float *)(iVar6 + 0x74) = 0.19;
+          goto LAB_82ac7a08;
+        }
+      }
+      *(undefined1 *)(iVar6 + 0x78) = 0;
+      *(float *)(iVar6 + 0x74) = 0.04;
+      *in_r6 = 5;
+    }
+  }
+  else {
+    uVar8 = 5;
+LAB_82ac7a34:
+    *in_r6 = uVar8;
+LAB_82ac7a38:
+    *(float *)(iVar6 + 0x70) = (float)dVar9;
+    *(undefined1 *)(iVar6 + 0x78) = 0;
+  }
+  uVar5 = 0;
+LAB_82ac7a44:
+  __restgprlr_28(uVar5);
+  return;
 }
 
 
-// 82AC7A58  ApplyControl  (line unknown)
+// 82AC7A58  ?ApplyControl@ExposureControlSystem@TrueColor@@QAAJXZ  (line unknown)
 
-/* public: long __cdecl TrueColor::ExposureControlSystem::ApplyControl(void) */
-
-long __thiscall TrueColor::ExposureControlSystem::ApplyControl(ExposureControlSystem *this)
+void _ApplyControl_ExposureControlSystem_TrueColor__QAAJXZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29(this);
+  float fVar1;
+  int iVar3;
+  int iVar4;
+  undefined8 uVar2;
+  DWORD DVar5;
+  double dVar6;
+  double dVar7;
+  double dVar8;
+  double dVar9;
+  float local_80;
+  undefined4 local_7c;
+  ulonglong local_78;
+  undefined1 auStack_70 [16];
+  float local_60 [6];
+  undefined8 local_48;
+  int local_40;
+  undefined4 local_3c;
+  undefined4 local_38;
+  
+  iVar3 = __savegprlr_29();
+  local_60[2] = 1.4013e-45;
+  local_60[3] = 1.4013e-45;
+  local_60[0] = 100.0;
+  local_60[4] = 5.60519e-45;
+  local_60[1] = 100.0;
+  local_48 = 1;
+  local_3c = 0x42700000;
+  local_40 = 0;
+  local_38 = 0x42a80000;
+  iVar4 = _GetLux_IlluminationEstimation_TrueColor__QAAJPAUIllumData_2__Z
+                    (*(undefined4 *)(iVar3 + 0xc),local_60);
+  if (iVar4 < 0) {
+    uVar2 = _GetLux_IlluminationEstimation_TrueColor__QAAJPAUIllumData_2__Z
+                      (*(undefined4 *)(iVar3 + 0xc),local_60);
+    goto LAB_82ac7c7c;
+  }
+  dVar9 = (double)local_60[0];
+  DVar5 = GetTickCount();
+  if (*(int *)(iVar3 + 0x5c) == 0) {
+    fVar1 = *(float *)(iVar3 + 0x58);
+  }
+  else {
+    local_78 = (ulonglong)(DVar5 - *(int *)(iVar3 + 0x5c));
+    fVar1 = (float)local_78 * 0.001;
+  }
+  dVar8 = (double)fVar1;
+  dVar6 = (double)*(float *)(iVar3 + 0x10);
+  *(DWORD *)(iVar3 + 0x5c) = DVar5;
+  if (dVar6 < dVar9) {
+    dVar6 = dVar9;
+  }
+  _Apply_ThreeTapMedianFilter_TrueColor__QAAXMAAM_Z(dVar9,iVar3 + 0x7c);
+  if (local_40 == 2) {
+    local_80 = (float)dVar9;
+  }
+  else {
+    dVar7 = (double)*(float *)(iVar3 + 0x10);
+    if (dVar9 < dVar7) {
+      dVar7 = dVar9;
+    }
+    if (dVar6 < (double)(float)(dVar7 * 2.0)) {
+      dVar9 = (double)local_78._0_4_;
+    }
+    iVar4 = _GetControllerOutput_ControlMethod_TrueColor__QAAJMMAAM_Z(dVar9,dVar8,iVar3 + 0x40);
+    if (iVar4 < 0) {
+      uVar2 = _GetControllerOutput_ControlMethod_TrueColor__QAAJMMAAM_Z(dVar9,dVar8,iVar3 + 0x40);
+      goto LAB_82ac7c7c;
+    }
+    if (local_80 <= 0.0) {
+      uVar2 = 0xffffffff8000ffff;
+      goto LAB_82ac7c7c;
+    }
+  }
+  iVar4 = _GetRecipe_RecipeTable_TrueColor__QAAJMPAPAVExposureRecipe_2__Z
+                    (*(undefined4 *)(iVar3 + 8));
+  if (iVar4 < 0) {
+    uVar2 = _GetRecipe_RecipeTable_TrueColor__QAAJMPAPAVExposureRecipe_2__Z
+                      ((double)local_80,*(undefined4 *)(iVar3 + 8));
+  }
+  else {
+    iVar4 = _SetRecipe_ExposureControlSystem_TrueColor__IAAJPAVExposureRecipe_2_PAW4RecipeAction_2__Z
+                      (iVar3,local_7c,auStack_70);
+    if (iVar4 < 0) {
+      uVar2 = _SetRecipe_ExposureControlSystem_TrueColor__IAAJPAVExposureRecipe_2_PAW4RecipeAction_2__Z
+                        (iVar3,local_7c,auStack_70);
+    }
+    else {
+      dVar9 = (double)_GetLux_ExposureRecipe_TrueColor__QAAMXZ(local_7c);
+      iVar4 = _UpdateControllerState_ControlMethod_TrueColor__QAAJM_Z(iVar3 + 0x40);
+      if (iVar4 < 0) {
+        uVar2 = _UpdateControllerState_ControlMethod_TrueColor__QAAJM_Z(dVar9,iVar3 + 0x40);
+      }
+      else {
+        *(float *)(iVar3 + 0x60) = (float)dVar9;
+        memcpy((float *)(iVar3 + 0x10),local_60,0x30);
+        uVar2 = 0;
+      }
+    }
+  }
+LAB_82ac7c7c:
+  __restgprlr_29(uVar2);
+  return;
 }
 

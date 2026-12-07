@@ -77,37 +77,296 @@ flameSmoke_t * _Flame_Class_Smoke_Alloc__YAPAUflameSmoke_t__XZ(void)
 }
 
 
-// 827943F8  Flame_Class_Smoke_Age  (line unknown)
+// 827943F8  ?Flame_Class_Smoke_Age@@YAX_NHW4LocalClientNum_t@@@Z  (line unknown)
+// global flameSmokeUsed 8456c084 HighGlobal flameSmoke_t * (4)
+// global flame_freeze_id 8456d030 HighGlobal ulong (4)
+// global g_SmokeCount register:0000005c HighGlobal int (4)
 
-/* void __cdecl Flame_Class_Smoke_Age(bool,int,enum LocalClientNum_t) */
-
-void Flame_Class_Smoke_Age(bool param_1,int param_2,LocalClientNum_t param_3)
+void _Flame_Class_Smoke_Age__YAX_NHW4LocalClientNum_t___Z
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_22(param_1,param_2,param_3);
+  flameSmoke_t *pfVar1;
+  ulonglong uVar2;
+  char cVar3;
+  flameSmoke_t *pfVar4;
+  double dVar5;
+  
+  uVar2 = __savegprlr_22();
+  if ((uVar2 & 0xff) == 0) {
+    if (flameSmokeUsed != (flameSmoke_t *)0x0) {
+      dVar5 = 0.0;
+      pfVar4 = flameSmokeUsed;
+      do {
+        pfVar1 = *(flameSmoke_t **)(pfVar4 + 0x4c);
+        if (*(int *)(pfVar4 + 0x3c) < *(int *)(pfVar4 + 0x44)) {
+          cVar3 = _CL_SplitscreenEnabled__YA_NXZ();
+          if ((cVar3 == '\0') && (*(int *)(*(int *)(pfVar4 + 0x58) + 0x88) == 0)) {
+            if ((*(uint *)(pfVar4 + 0x5c) & 0xfffffff) < flame_freeze_id) {
+              *(float *)(pfVar4 + 0x18) = (float)dVar5;
+              *(float *)(pfVar4 + 0x1c) = (float)dVar5;
+            }
+            _Flame_Phys_Update_Item_Smoke__YAXPAUflameGeneric_s__HAAV__phys_static_array_PAUflameGeneric_s___0DOI____Z
+                      (pfVar4,param_2,0xffffffff82db5730);
+            if (*(int *)(pfVar4 + 0x44) < *(int *)(pfVar4 + 0x3c)) {
+              *(int *)(pfVar4 + 0x3c) = *(int *)(pfVar4 + 0x44);
+            }
+          }
+        }
+        else {
+          _Flame_List_Move_Global__YAXPAUflameGeneric_s__PAPAU1_1_Z
+                    (pfVar4,0xffffffff8456c084,0xffffffff8456c080);
+          _Flame_Item_Init__YAXPAUflameGeneric_s__H_Z(pfVar4,0x74);
+          g_SmokeCount = g_SmokeCount + -1;
+        }
+        pfVar4 = pfVar1;
+      } while (pfVar1 != (flameSmoke_t *)0x0);
+    }
+    _Flame_Phys_Update_Items__YAX_NW4LocalClientNum_t___Z(uVar2,param_3);
+  }
+  __restgprlr_22();
+  return;
 }
 
 
 // 82794518  ?Flame_Class_Smoke_Spawn@@YAPAUflameSmoke_t@@PAUflameChunk_s@@H@Z  (line unknown)
 
-void _Flame_Class_Smoke_Spawn__YAPAUflameSmoke_t__PAUflameChunk_s__H_Z(void)
+void _Flame_Class_Smoke_Spawn__YAPAUflameSmoke_t__PAUflameChunk_s__H_Z
+               (undefined8 param_1,float param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  float fVar1;
+  float fVar2;
+  int iVar3;
+  float fVar4;
+  float fVar5;
+  float *pfVar6;
+  float *pfVar7;
+  double dVar8;
+  
+  pfVar6 = (float *)__savegprlr_28();
+  if (((pfVar6 != (float *)0x0) && (pfVar6[0x16] != 0.0)) &&
+     (pfVar7 = (float *)_Flame_Class_Smoke_Alloc__YAPAUflameSmoke_t__XZ(), pfVar7 != (float *)0x0))
+  {
+    iVar3 = *(int *)((int)pfVar6[0x16] + 100);
+    dVar8 = (double)_Flame_Random__YAM_N_Z(0);
+    fVar4 = pfVar7[0x17];
+    fVar1 = *(float *)(iVar3 + 0x164);
+    fVar2 = *(float *)(iVar3 + 0x160);
+    pfVar7[0x17] = (float)((uint)fVar4 & 0x1fffffff | 0x60000000);
+    pfVar7[0x16] = pfVar6[0x16];
+    fVar5 = pfVar6[0x17];
+    pfVar7[0x10] = param_2;
+    pfVar7[0x17] = (float)((uint)fVar4 & 0x10000000 | 0x60000000 | (uint)fVar5 & 0xfffffff);
+    pfVar7[0xf] = param_2;
+    pfVar7[0x11] = (float)((int)((float)(dVar8 * (double)fVar1 + (double)fVar2) * 1000.0) +
+                          (int)param_2);
+    fVar1 = *(float *)(iVar3 + 0x188) + pfVar6[0xd];
+    pfVar7[0xd] = fVar1;
+    pfVar7[0xe] = ((*(float *)(iVar3 + 0x184) + pfVar6[0xd]) - fVar1) / *(float *)(iVar3 + 0x160);
+    *pfVar7 = *pfVar6;
+    pfVar7[1] = pfVar6[1];
+    pfVar7[2] = pfVar6[2];
+    dVar8 = (double)_Flame_CRandom__YAM_N_Z(0);
+    *pfVar7 = (float)(dVar8 * (double)*(float *)(iVar3 + 0x1a4) + (double)*pfVar7);
+    dVar8 = (double)_Flame_CRandom__YAM_N_Z(0);
+    pfVar7[1] = (float)(dVar8 * (double)*(float *)(iVar3 + 0x1a4) + (double)pfVar7[1]);
+    pfVar7[2] = *(float *)(iVar3 + 0x18c) * pfVar6[0xd] + *(float *)(iVar3 + 400) + pfVar7[2];
+    fVar1 = *(float *)(iVar3 + 0x168);
+    pfVar7[6] = pfVar6[6] * fVar1;
+    pfVar7[7] = pfVar6[7] * fVar1;
+    dVar8 = (double)(pfVar6[8] * fVar1);
+    pfVar7[8] = pfVar6[8] * fVar1;
+    fVar1 = (float)((double)*(float *)(iVar3 + 0x16c) + dVar8);
+    pfVar7[8] = fVar1;
+    dVar8 = (double)_Flame_CalcInvStartSpeed__YAMMM_Z
+                              ((double)pfVar6[9],(double)*(float *)(iVar3 + 0x168),(double)fVar1,
+                               dVar8);
+    pfVar7[9] = (float)dVar8;
+    pfVar7[10] = *(float *)(iVar3 + 0x170);
+    dVar8 = (double)_Flame_CRandom__YAM_N_Z(0);
+    pfVar7[0xb] = (float)(dVar8 * (double)*(float *)(iVar3 + 0x178));
+    dVar8 = (double)_Flame_CRandom__YAM_N_Z(0);
+    pfVar7[0xc] = (float)(dVar8 * (double)*(float *)(iVar3 + 0x17c));
+    pfVar7[0x19] = *(float *)(iVar3 + 0x194);
+    pfVar7[0x1a] = *(float *)(iVar3 + 0x198);
+    pfVar7[0x1b] = *(float *)(iVar3 + 0x19c);
+    pfVar7[0x1c] = *(float *)(iVar3 + 0x1a0);
+    pfVar7[0x18] = *(float *)(iVar3 + 0x1b8);
+    __restgprlr_28(pfVar7);
+    return;
+  }
+  __restgprlr_28(0);
+  return;
 }
 
 
-// 82794708  Flame_Class_Smoke_Render_All  (line unknown)
+// 82794708  ?Flame_Class_Smoke_Render_All@@YAXW4LocalClientNum_t@@@Z  (line unknown)
+// global flameSmokeUsed 8456c084 HighGlobal flameSmoke_t * (4)
+// global flame_debug_render 8456d014 HighGlobal dvar_t * (4)
 
-/* void __cdecl Flame_Class_Smoke_Render_All(enum LocalClientNum_t) */
+/* WARNING: Removing unreachable block (ram,0x82794744) */
 
-void Flame_Class_Smoke_Render_All(LocalClientNum_t param_1)
+void _Flame_Class_Smoke_Render_All__YAXW4LocalClientNum_t___Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_21(param_1);
+  float fVar1;
+  float fVar2;
+  float fVar3;
+  flameSmoke_t *pfVar4;
+  undefined8 in_r0;
+  undefined8 uVar5;
+  ulonglong uVar6;
+  char cVar8;
+  int iVar7;
+  longlong lVar9;
+  longlong lVar10;
+  float *pfVar11;
+  flameSmoke_t *pfVar12;
+  double dVar13;
+  double dVar14;
+  double dVar15;
+  double dVar16;
+  double dVar17;
+  double dVar18;
+  double dVar19;
+  float local_160;
+  float local_15c;
+  float local_158;
+  float local_150;
+  float local_14c;
+  float local_148;
+  float local_140;
+  float local_13c;
+  float local_138;
+  float local_130;
+  float local_12c;
+  float local_128;
+  float fStack_124;
+  float local_120;
+  float local_11c;
+  float local_118;
+  float local_114;
+  float local_110;
+  float local_10c;
+  float local_108;
+  float local_104;
+  longlong local_100;
+  longlong local_f8;
+  longlong local_f0;
+  longlong local_e8;
+  longlong local_e0;
+  longlong local_d8;
+  longlong local_d0;
+  undefined1 auStack_c8 [8];
+  float local_c0;
+  undefined8 local_b8;
+  longlong local_b0;
+  longlong local_a8;
+  undefined1 auStack_a0 [160];
+  
+  __savegprlr_21();
+  uVar5 = __savefpr_27();
+  pfVar4 = flameSmokeUsed;
+  if (flameSmokeUsed != (flameSmoke_t *)0x0) {
+    do {
+      pfVar12 = pfVar4;
+      pfVar4 = *(flameSmoke_t **)(pfVar12 + 0x4c);
+    } while (*(flameSmoke_t **)(pfVar12 + 0x4c) != (flameSmoke_t *)0x0);
+    dVar15 = 255.0;
+    dVar16 = -0.5;
+    dVar17 = 0.5;
+    dVar19 = 1.0;
+    dVar18 = -1.0;
+    do {
+      uVar6 = _CG_GetLocalClientGlobals__YAPAUcg_t__W4LocalClientNum_t___Z(uVar5);
+      if (((uVar6 & 0xffffffff) == 0) &&
+         (cVar8 = Assert_MyHandler(0xffffffff820fc520,0x127,0,0xffffffff820fc390,0xffffffff82002960,
+                                   0xffffffff820fc3a0), cVar8 == '\0')) {
+        trapWord(0x1f,in_r0,0x16);
+      }
+      iVar7 = _Dvar_GetInt__YAHPBUdvar_t___Z(flame_debug_render);
+      if (iVar7 < 1) {
+        fVar1 = *(float *)(pfVar12 + 0x3c);
+        fVar2 = *(float *)(pfVar12 + 0x40);
+        local_d0 = (longlong)(int)fVar1;
+        fVar3 = *(float *)(pfVar12 + 0x44);
+        local_e0 = (longlong)(int)fVar2;
+        local_f8 = (longlong)((int)fVar3 - (int)fVar2);
+        lVar10 = (ulonglong)(uint)fVar3 - (ulonglong)(uint)fVar2;
+        if ((float)local_f8 * *(float *)(pfVar12 + 100) + (float)local_e0 <= (float)local_d0) {
+          local_f0 = (longlong)(int)fVar2;
+          dVar14 = (double)*(float *)(pfVar12 + 0x68);
+          local_b0 = (longlong)(int)lVar10;
+          lVar9 = local_b0;
+          dVar13 = dVar19;
+          if ((float)((double)local_b0 * dVar14 + (double)local_f0) < (float)local_d0) {
+            lVar10 = (ulonglong)(uint)fVar3 - (ulonglong)(uint)*(float *)(pfVar12 + 0x40);
+            lVar9 = (longlong)((int)fVar1 - (int)*(float *)(pfVar12 + 0x40));
+            local_100 = (longlong)(int)lVar10;
+            dVar13 = (double)(float)(dVar19 - (double)((float)((double)(float)((double)lVar9 /
+                                                                              (double)local_100) -
+                                                              dVar14) / (float)(dVar19 - dVar14)));
+            local_a8 = lVar9;
+          }
+        }
+        else {
+          local_e8 = (longlong)(int)lVar10;
+          local_d8 = (longlong)((int)fVar1 - (int)fVar2);
+          lVar9 = local_d8;
+          dVar13 = (double)((float)((double)local_d8 / (double)local_e8) / *(float *)(pfVar12 + 100)
+                           );
+        }
+        local_b8 = (longlong)((double)*(float *)(pfVar12 + 0x70) * dVar15);
+        _Flame_Render_Sprite__YAXPAUcg_t__PAUMaterial__PAUflameGeneric_s__MME_Z
+                  ((double)(float)((double)*(float *)(pfVar12 + 0x6c) * dVar13),dVar18,uVar6,
+                   *(float *)(pfVar12 + 0x60),pfVar12,lVar9,lVar10,(undefined1)local_b8);
+      }
+      else {
+        local_120 = (float)dVar18;
+        local_11c = (float)dVar18;
+        local_118 = (float)dVar19;
+        local_114 = (float)dVar18;
+        local_110 = (float)dVar19;
+        local_10c = (float)dVar19;
+        local_108 = (float)dVar18;
+        local_104 = (float)dVar19;
+        _AxisToAngles__YAXQBTvec3_t__AAT1__Z(uVar6 + 0x4d8c8,auStack_c8);
+        local_c0 = *(float *)(pfVar12 + 0x2c);
+        _AngleVectors__YAXABTvec3_t__PAT1_11_Z(auStack_c8,auStack_a0,&local_160,&local_150);
+        fVar1 = (float)((double)*(float *)(pfVar12 + 0x34) * dVar17);
+        lVar10 = 4;
+        pfVar11 = &fStack_124;
+        local_15c = local_15c * fVar1;
+        local_158 = local_158 * fVar1;
+        local_160 = local_160 * fVar1;
+        fVar1 = (float)((double)*(float *)(pfVar12 + 0x34) * dVar16);
+        local_150 = local_150 * fVar1;
+        local_14c = local_14c * fVar1;
+        local_148 = local_148 * fVar1;
+        local_140 = (*(float *)pfVar12 - local_160) + local_150;
+        local_13c = (*(float *)(pfVar12 + 4) - local_15c) + local_14c;
+        local_138 = (*(float *)(pfVar12 + 8) - local_158) + local_148;
+        do {
+          fVar1 = pfVar11[1];
+          pfVar11 = pfVar11 + 2;
+          fVar2 = *pfVar11;
+          local_130 = local_150 * fVar2 + fVar1 * local_160 + *(float *)pfVar12;
+          local_12c = local_14c * fVar2 + local_15c * fVar1 + *(float *)(pfVar12 + 4);
+          local_128 = local_148 * fVar2 + fVar1 * local_158 + *(float *)(pfVar12 + 8);
+          CG_DebugLine((vec3_t *)&local_140,(vec3_t *)&local_130,&colorMdGrey,1,1);
+          lVar10 = lVar10 + -1;
+          local_140 = local_130;
+          local_13c = local_12c;
+          local_138 = local_128;
+        } while (lVar10 != 0);
+      }
+      pfVar12 = *(flameSmoke_t **)(pfVar12 + 0x48);
+    } while (pfVar12 != (flameSmoke_t *)0x0);
+  }
+  __restfpr_27();
+  __restgprlr_21();
+  return;
 }
 
 

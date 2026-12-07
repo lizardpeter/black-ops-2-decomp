@@ -29,7 +29,7 @@
   829BF6D4  EBE1FFF0             ld r31,-0x10(r1)
   829BF6D8  4E800020             blr
 
-; 829BF6E0  VehAnim_Init  (line unknown)
+; 829BF6E0  ?VehAnim_Init@@YAXXZ  (line unknown)
   829BF6E0  7D8802A6             mfspr r12,LR
   829BF6E4  9181FFF8             stw r12,-0x8(r1)
   829BF6E8  FBE1FFF0             std r31,-0x10(r1)
@@ -53,6 +53,100 @@
 ; 829BF730  ?VehAnim_UpdatePosRot@@YAXW4LocalClientNum_t@@PBUentityState_s@@PAUclientInfo_t@@HAATvec3_t@@3@Z  (line unknown)
   829BF730  7D8802A6             mfspr r12,LR
   829BF734  483412FD             bl 0x82d00a30
+  829BF738  9421FED0             stwu r1,-0x130(r1)
+  829BF73C  3D6084D4             lis r11,-0x7b2c
+  829BF740  7C9E2378             or r30,r4,r4
+  829BF744  7CBD2B78             or r29,r5,r5
+  829BF748  7CFF3B78             or r31,r7,r7
+  829BF74C  7D1A4378             or r26,r8,r8
+  829BF750  806BAE70             lwz r3,-0x5190(r11)
+  829BF754  4BD043AD             bl 0x826c3b00
+  829BF758  546A063E             rlwinm r10,r3,0x0,0x18,0x1f
+  829BF75C  2B0A0000             cmplwi cr6,r10,0x0
+  829BF760  419A0140             beq cr6,0x829bf8a0
+  829BF764  817E0090             lwz r11,0x90(r30)
+  829BF768  837D05C0             lwz r27,0x5c0(r29)
+  829BF76C  557E05A8             rlwinm r30,r11,0x0,0x16,0x14
+  829BF770  4BFD6709             bl 0x82995e78
+  829BF774  83AD0000             lwz r29,0x0(r13)
+  829BF778  3B803A70             li r28,0x3a70
+  829BF77C  7D5CE82E             lwzx r10,r28,r29
+  829BF780  2B0A0000             cmplwi cr6,r10,0x0
+  829BF784  409A0038             bne cr6,0x829bf7bc
+  829BF788  3D608226             lis r11,-0x7dda
+  829BF78C  3D408200             lis r10,-0x7e00
+  829BF790  3D208217             lis r9,-0x7de9
+  829BF794  38EBC6DA             subi r7,r11,0x3926
+  829BF798  38CA3B40             addi r6,r10,0x3b40
+  829BF79C  3869F480             subi r3,r9,0xb80
+  829BF7A0  38A00000             li r5,0x0
+  829BF7A4  38800088             li r4,0x88
+  829BF7A8  4BCD0CD1             bl 0x82690478
+  829BF7AC  5468063E             rlwinm r8,r3,0x0,0x18,0x1f
+  829BF7B0  2B080000             cmplwi cr6,r8,0x0
+  829BF7B4  409A0008             bne cr6,0x829bf7bc
+  829BF7B8  0FE00016             twi r0,0x16
+LAB_829bf7bc:
+  829BF7BC  7D7CE82E             lwzx r11,r28,r29
+  829BF7C0  3D400009             lis r10,0x9
+  829BF7C4  7FC4F378             or r4,r30,r30
+  829BF7C8  61492F68             ori r9,r10,0x2f68
+  829BF7CC  7F63DB78             or r3,r27,r27
+  829BF7D0  810B0000             lwz r8,0x0(r11)
+  829BF7D4  7FA8482E             lwzx r29,r8,r9
+  829BF7D8  4BD59A91             bl 0x82719268
+  829BF7DC  38C10050             addi r6,r1,0x50
+  829BF7E0  38A10090             addi r5,r1,0x90
+  829BF7E4  7FC4F378             or r4,r30,r30
+  829BF7E8  7FA3EB78             or r3,r29,r29
+  829BF7EC  4BD5F655             bl 0x8271ee40
+  829BF7F0  38810060             addi r4,r1,0x60
+  829BF7F4  7F43D378             or r3,r26,r26
+  829BF7F8  4BCF2AA1             bl 0x826b2298
+  829BF7FC  C0010054             lfs f0,0x54(r1)
+  829BF800  C161006C             lfs f11,0x6c(r1)
+  829BF804  38610090             addi r3,r1,0x90
+  829BF808  C1410070             lfs f10,0x70(r1)
+  829BF80C  ED2B0032             fmuls f9,f11,f0
+  829BF810  C1010074             lfs f8,0x74(r1)
+  829BF814  ECEA0032             fmuls f7,f10,f0
+  829BF818  ECC80032             fmuls f6,f8,f0
+  829BF81C  C1A10058             lfs f13,0x58(r1)
+  829BF820  C0A10078             lfs f5,0x78(r1)
+  829BF824  C081007C             lfs f4,0x7c(r1)
+  829BF828  C0610080             lfs f3,0x80(r1)
+  829BF82C  C1810050             lfs f12,0x50(r1)
+  829BF830  C0410060             lfs f2,0x60(r1)
+  829BF834  C0210064             lfs f1,0x64(r1)
+  829BF838  ED254B7A             fmadds f9,f5,f13,f9
+  829BF83C  ECE43B7A             fmadds f7,f4,f13,f7
+  829BF840  ECC3337A             fmadds f6,f3,f13,f6
+  829BF844  C0010068             lfs f0,0x68(r1)
+  829BF848  C17F0000             lfs f11,0x0(r31)
+  829BF84C  ECA24B3A             fmadds f5,f2,f12,f9
+  829BF850  C15F0004             lfs f10,0x4(r31)
+  829BF854  EC813B3A             fmadds f4,f1,f12,f7
+  829BF858  C11F0008             lfs f8,0x8(r31)
+  829BF85C  EC60333A             fmadds f3,f0,f12,f6
+  829BF860  EC45582A             fadds f2,f5,f11
+  829BF864  D05F0000             stfs f2,0x0(r31)
+  829BF868  EC24502A             fadds f1,f4,f10
+  829BF86C  D03F0004             stfs f1,0x4(r31)
+  829BF870  EC03402A             fadds f0,f3,f8
+  829BF874  D01F0008             stfs f0,0x8(r31)
+  829BF878  4BCEF2E9             bl 0x826aeb60
+  829BF87C  388100A0             addi r4,r1,0xa0
+  829BF880  4BCF03E9             bl 0x826afc68
+  829BF884  38A100D0             addi r5,r1,0xd0
+  829BF888  38810060             addi r4,r1,0x60
+  829BF88C  386100A0             addi r3,r1,0xa0
+  829BF890  4BCEDCD9             bl 0x826ad568
+  829BF894  7F44D378             or r4,r26,r26
+  829BF898  386100D0             addi r3,r1,0xd0
+  829BF89C  4BCF0455             bl 0x826afcf0
+LAB_829bf8a0:
+  829BF8A0  38210130             addi r1,r1,0x130
+  829BF8A4  483411DC             b 0x82d00a80
 
 ; 82D35EB8  ??__ETRACKINST_svVehAnimClients@@YAXXZ  (line unknown)
   82D35EB8  3D608217             lis r11,-0x7de9

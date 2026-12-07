@@ -34,12 +34,50 @@ void _R_InitCmdBuf__YAXPAUGfxCmdBuf___Z(int *param_1)
 
 
 // 82CE6868  ?R_ShutdownCmdBuf@@YAXPAUGfxCmdBuf@@@Z  (line unknown)
+// global alwaysfails 841de410 HighGlobal int (4)
+// global g_disableRendering register:0000005c HighGlobal int (4)
 
 void _R_ShutdownCmdBuf__YAXPAUGfxCmdBuf___Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_25();
+  undefined8 in_r0;
+  int iVar1;
+  char cVar4;
+  int iVar2;
+  char *pcVar3;
+  int iVar5;
+  
+  iVar1 = __savegprlr_25();
+  iVar5 = (uint)*(ushort *)(iVar1 + 4) * 0x44 + (uint)*(ushort *)(iVar1 + 6);
+  if (*(int *)(&DAT_8509719c + iVar5 * 4) == 0) goto LAB_82ce6994;
+  iVar5 = (&DAT_85097224)[iVar5];
+  if ((iVar5 == 0) &&
+     (cVar4 = Assert_MyHandler(0xffffffff82242374,0x31,0,0xffffffff82235ea4,0xffffffff8225c6da),
+     cVar4 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  _R_CmdBufUncheckedAllocation_Begin__YAXXZ();
+  D3DDevice_AcquireThreadOwnership(iVar5);
+  do {
+    iVar2 = D3DDevice_EndCommandBuffer(iVar5);
+    if (iVar2 < 0) goto LAB_82ce6928;
+  } while (alwaysfails != 0);
+  goto LAB_82ce695c;
+LAB_82ce6928:
+  do {
+    g_disableRendering = g_disableRendering + 1;
+    pcVar3 = R_ErrorDescription(iVar2);
+    _Com_Error__YAXW4errorParm_t__PBDZZ(0,0xffffffff82242398,0x4b,pcVar3);
+  } while (alwaysfails != 0);
+LAB_82ce695c:
+  D3DDevice_ReleaseThreadOwnership(iVar5);
+  _R_CmdBufUncheckedAllocation_End__YAXXZ();
+  *(undefined4 *)
+   (&DAT_8509719c + ((uint)*(ushort *)(iVar1 + 4) * 0x44 + (uint)*(ushort *)(iVar1 + 6)) * 4) = 0;
+  _R_CmdBufCheckMemory__YAHHH_Z(0,0);
+LAB_82ce6994:
+  __restgprlr_25();
+  return;
 }
 
 

@@ -436,10 +436,64 @@ LAB_831d9aec:
 ; 831D9B28  ??A?$bdFastArray@_K@@QBAAB_KI@Z  (line unknown)
   831D9B28  7D8802A6             mfspr r12,LR
   831D9B2C  4BF47EAD             bl 0x831219d8
+  831D9B30  9421FF80             stwu r1,-0x80(r1)
+  831D9B34  90610094             stw r3,0x94(r1)
+  831D9B38  9081009C             stw r4,0x9c(r1)
+  831D9B3C  3D608227             lis r11,-0x7dd9
+  831D9B40  3BEB152C             addi r31,r11,0x152c
+  831D9B44  3D408228             lis r10,-0x7dd8
+  831D9B48  3BCA6C64             addi r30,r10,0x6c64
+  831D9B4C  3D208227             lis r9,-0x7dd9
+  831D9B50  3BA914C8             addi r29,r9,0x14c8
+  831D9B54  3D008214             lis r8,-0x7dec
+  831D9B58  3B889684             subi r28,r8,0x697c
+  831D9B5C  8081009C             lwz r4,0x9c(r1)
+  831D9B60  80610094             lwz r3,0x94(r1)
+  831D9B64  480004B5             bl 0x831da018
+  831D9B68  7F84E378             or r4,r28,r28
+  831D9B6C  7FA5EB78             or r5,r29,r29
+  831D9B70  7FC6F378             or r6,r30,r30
+  831D9B74  38E00058             li r7,0x58
+  831D9B78  7FE8FB78             or r8,r31,r31
+  831D9B7C  48021AF5             bl 0x831fb670
+  831D9B80  80E1009C             lwz r7,0x9c(r1)
+  831D9B84  54E61838             rlwinm r6,r7,0x3,0x0,0x1c
+  831D9B88  80A10094             lwz r5,0x94(r1)
+  831D9B8C  80850000             lwz r4,0x0(r5)
+  831D9B90  7C643214             add r3,r4,r6
+  831D9B94  38210080             addi r1,r1,0x80
+  831D9B98  4BF47E90             b 0x83121a28
 
 ; 831D9BA0  ??A?$bdFastArray@_K@@QAAAA_KI@Z  (line unknown)
   831D9BA0  7D8802A6             mfspr r12,LR
   831D9BA4  4BF47E35             bl 0x831219d8
+  831D9BA8  9421FF80             stwu r1,-0x80(r1)
+  831D9BAC  90610094             stw r3,0x94(r1)
+  831D9BB0  9081009C             stw r4,0x9c(r1)
+  831D9BB4  3D608227             lis r11,-0x7dd9
+  831D9BB8  3BEB152C             addi r31,r11,0x152c
+  831D9BBC  3D408228             lis r10,-0x7dd8
+  831D9BC0  3BCA6C64             addi r30,r10,0x6c64
+  831D9BC4  3D208227             lis r9,-0x7dd9
+  831D9BC8  3BA914C8             addi r29,r9,0x14c8
+  831D9BCC  3D008214             lis r8,-0x7dec
+  831D9BD0  3B889684             subi r28,r8,0x697c
+  831D9BD4  8081009C             lwz r4,0x9c(r1)
+  831D9BD8  80610094             lwz r3,0x94(r1)
+  831D9BDC  4800043D             bl 0x831da018
+  831D9BE0  7F84E378             or r4,r28,r28
+  831D9BE4  7FA5EB78             or r5,r29,r29
+  831D9BE8  7FC6F378             or r6,r30,r30
+  831D9BEC  38E00050             li r7,0x50
+  831D9BF0  7FE8FB78             or r8,r31,r31
+  831D9BF4  48021A7D             bl 0x831fb670
+  831D9BF8  80E1009C             lwz r7,0x9c(r1)
+  831D9BFC  54E61838             rlwinm r6,r7,0x3,0x0,0x1c
+  831D9C00  80A10094             lwz r5,0x94(r1)
+  831D9C04  80850000             lwz r4,0x0(r5)
+  831D9C08  7C643214             add r3,r4,r6
+  831D9C0C  38210080             addi r1,r1,0x80
+  831D9C10  4BF47E18             b 0x83121a28
 
 ; 831D9C18  ?clear@?$bdFastArray@_K@@QAAXXZ  (line unknown)
   831D9C18  7D8802A6             mfspr r12,LR
@@ -582,10 +636,64 @@ LAB_831d9dc4:
 ; 831D9E00  ??A?$bdFastArray@_J@@QBAAB_JI@Z  (line unknown)
   831D9E00  7D8802A6             mfspr r12,LR
   831D9E04  4BF47BD5             bl 0x831219d8
+  831D9E08  9421FF80             stwu r1,-0x80(r1)
+  831D9E0C  90610094             stw r3,0x94(r1)
+  831D9E10  9081009C             stw r4,0x9c(r1)
+  831D9E14  3D608227             lis r11,-0x7dd9
+  831D9E18  3BEB152C             addi r31,r11,0x152c
+  831D9E1C  3D408228             lis r10,-0x7dd8
+  831D9E20  3BCA6C90             addi r30,r10,0x6c90
+  831D9E24  3D208227             lis r9,-0x7dd9
+  831D9E28  3BA914C8             addi r29,r9,0x14c8
+  831D9E2C  3D008214             lis r8,-0x7dec
+  831D9E30  3B889684             subi r28,r8,0x697c
+  831D9E34  8081009C             lwz r4,0x9c(r1)
+  831D9E38  80610094             lwz r3,0x94(r1)
+  831D9E3C  480002B5             bl 0x831da0f0
+  831D9E40  7F84E378             or r4,r28,r28
+  831D9E44  7FA5EB78             or r5,r29,r29
+  831D9E48  7FC6F378             or r6,r30,r30
+  831D9E4C  38E00058             li r7,0x58
+  831D9E50  7FE8FB78             or r8,r31,r31
+  831D9E54  4802181D             bl 0x831fb670
+  831D9E58  80E1009C             lwz r7,0x9c(r1)
+  831D9E5C  54E61838             rlwinm r6,r7,0x3,0x0,0x1c
+  831D9E60  80A10094             lwz r5,0x94(r1)
+  831D9E64  80850000             lwz r4,0x0(r5)
+  831D9E68  7C643214             add r3,r4,r6
+  831D9E6C  38210080             addi r1,r1,0x80
+  831D9E70  4BF47BB8             b 0x83121a28
 
 ; 831D9E78  ??A?$bdFastArray@_J@@QAAAA_JI@Z  (line unknown)
   831D9E78  7D8802A6             mfspr r12,LR
   831D9E7C  4BF47B5D             bl 0x831219d8
+  831D9E80  9421FF80             stwu r1,-0x80(r1)
+  831D9E84  90610094             stw r3,0x94(r1)
+  831D9E88  9081009C             stw r4,0x9c(r1)
+  831D9E8C  3D608227             lis r11,-0x7dd9
+  831D9E90  3BEB152C             addi r31,r11,0x152c
+  831D9E94  3D408228             lis r10,-0x7dd8
+  831D9E98  3BCA6C90             addi r30,r10,0x6c90
+  831D9E9C  3D208227             lis r9,-0x7dd9
+  831D9EA0  3BA914C8             addi r29,r9,0x14c8
+  831D9EA4  3D008214             lis r8,-0x7dec
+  831D9EA8  3B889684             subi r28,r8,0x697c
+  831D9EAC  8081009C             lwz r4,0x9c(r1)
+  831D9EB0  80610094             lwz r3,0x94(r1)
+  831D9EB4  4800023D             bl 0x831da0f0
+  831D9EB8  7F84E378             or r4,r28,r28
+  831D9EBC  7FA5EB78             or r5,r29,r29
+  831D9EC0  7FC6F378             or r6,r30,r30
+  831D9EC4  38E00050             li r7,0x50
+  831D9EC8  7FE8FB78             or r8,r31,r31
+  831D9ECC  480217A5             bl 0x831fb670
+  831D9ED0  80E1009C             lwz r7,0x9c(r1)
+  831D9ED4  54E61838             rlwinm r6,r7,0x3,0x0,0x1c
+  831D9ED8  80A10094             lwz r5,0x94(r1)
+  831D9EDC  80850000             lwz r4,0x0(r5)
+  831D9EE0  7C643214             add r3,r4,r6
+  831D9EE4  38210080             addi r1,r1,0x80
+  831D9EE8  4BF47B40             b 0x83121a28
 
 ; 831D9EF0  ?clear@?$bdFastArray@_J@@QAAXXZ  (line unknown)
   831D9EF0  7D8802A6             mfspr r12,LR

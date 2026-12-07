@@ -5,8 +5,347 @@
 void _MSG_CRCNetFields__YAIXZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  char cVar1;
+  char *pcVar2;
+  undefined8 uVar3;
+  char *pcVar4;
+  int iVar5;
+  undefined **ppuVar6;
+  
   __savegprlr_28();
+  iVar5 = 0;
+  ppuVar6 = &entityStateFields;
+  do {
+    pcVar2 = *ppuVar6;
+    pcVar4 = pcVar2;
+    do {
+      cVar1 = *pcVar4;
+      pcVar4 = pcVar4 + 1;
+    } while (cVar1 != '\0');
+    uVar3 = _Com_BlockChecksumKey32__YAIPBXII_Z(pcVar2,pcVar4 + (-1 - (int)pcVar2));
+    uVar3 = _Com_BlockChecksumKey32__YAIPBXII_Z(ppuVar6 + 3,4,uVar3);
+    _Com_BlockChecksumKey32__YAIPBXII_Z(ppuVar6 + 4,1,uVar3);
+    iVar5 = iVar5 + 1;
+    ppuVar6 = ppuVar6 + 7;
+  } while (iVar5 < 0x47);
+  iVar5 = 0;
+  ppuVar6 = &eventEntityStateFields;
+  do {
+    pcVar2 = *ppuVar6;
+    pcVar4 = pcVar2;
+    do {
+      cVar1 = *pcVar4;
+      pcVar4 = pcVar4 + 1;
+    } while (cVar1 != '\0');
+    uVar3 = _Com_BlockChecksumKey32__YAIPBXII_Z(pcVar2,pcVar4 + (-1 - (int)pcVar2));
+    uVar3 = _Com_BlockChecksumKey32__YAIPBXII_Z(ppuVar6 + 3,4,uVar3);
+    _Com_BlockChecksumKey32__YAIPBXII_Z(ppuVar6 + 4,1,uVar3);
+    iVar5 = iVar5 + 1;
+    ppuVar6 = ppuVar6 + 7;
+  } while (iVar5 < 0x46);
+  iVar5 = 0;
+  ppuVar6 = &playerEntityStateFields;
+  do {
+    pcVar2 = *ppuVar6;
+    pcVar4 = pcVar2;
+    do {
+      cVar1 = *pcVar4;
+      pcVar4 = pcVar4 + 1;
+    } while (cVar1 != '\0');
+    uVar3 = _Com_BlockChecksumKey32__YAIPBXII_Z(pcVar2,pcVar4 + (-1 - (int)pcVar2));
+    uVar3 = _Com_BlockChecksumKey32__YAIPBXII_Z(ppuVar6 + 3,4,uVar3);
+    _Com_BlockChecksumKey32__YAIPBXII_Z(ppuVar6 + 4,1,uVar3);
+    iVar5 = iVar5 + 1;
+    ppuVar6 = ppuVar6 + 7;
+  } while (iVar5 < 0x4e);
+  iVar5 = 0;
+  ppuVar6 = &corpseEntityStateFields;
+  do {
+    pcVar2 = *ppuVar6;
+    pcVar4 = pcVar2;
+    do {
+      cVar1 = *pcVar4;
+      pcVar4 = pcVar4 + 1;
+    } while (cVar1 != '\0');
+    uVar3 = _Com_BlockChecksumKey32__YAIPBXII_Z(pcVar2,pcVar4 + (-1 - (int)pcVar2));
+    uVar3 = _Com_BlockChecksumKey32__YAIPBXII_Z(ppuVar6 + 3,4,uVar3);
+    _Com_BlockChecksumKey32__YAIPBXII_Z(ppuVar6 + 4,1,uVar3);
+    iVar5 = iVar5 + 1;
+    ppuVar6 = ppuVar6 + 7;
+  } while (iVar5 < 0x46);
+  iVar5 = 0;
+  ppuVar6 = &vehicleEntityStateFields;
+  do {
+    pcVar2 = *ppuVar6;
+    pcVar4 = pcVar2;
+    do {
+      cVar1 = *pcVar4;
+      pcVar4 = pcVar4 + 1;
+    } while (cVar1 != '\0');
+    uVar3 = _Com_BlockChecksumKey32__YAIPBXII_Z(pcVar2,pcVar4 + (-1 - (int)pcVar2));
+    uVar3 = _Com_BlockChecksumKey32__YAIPBXII_Z(ppuVar6 + 3,4,uVar3);
+    _Com_BlockChecksumKey32__YAIPBXII_Z(ppuVar6 + 4,1,uVar3);
+    iVar5 = iVar5 + 1;
+    ppuVar6 = ppuVar6 + 7;
+  } while (iVar5 < 0x4e);
+  iVar5 = 0;
+  ppuVar6 = &planeStateFields;
+  do {
+    pcVar2 = *ppuVar6;
+    pcVar4 = pcVar2;
+    do {
+      cVar1 = *pcVar4;
+      pcVar4 = pcVar4 + 1;
+    } while (cVar1 != '\0');
+    uVar3 = _Com_BlockChecksumKey32__YAIPBXII_Z(pcVar2,pcVar4 + (-1 - (int)pcVar2));
+    uVar3 = _Com_BlockChecksumKey32__YAIPBXII_Z(ppuVar6 + 3,4,uVar3);
+    _Com_BlockChecksumKey32__YAIPBXII_Z(ppuVar6 + 4,1,uVar3);
+    iVar5 = iVar5 + 1;
+    ppuVar6 = ppuVar6 + 7;
+  } while (iVar5 < 0x44);
+  iVar5 = 0;
+  ppuVar6 = &itemEntityStateFields;
+  do {
+    pcVar2 = *ppuVar6;
+    pcVar4 = pcVar2;
+    do {
+      cVar1 = *pcVar4;
+      pcVar4 = pcVar4 + 1;
+    } while (cVar1 != '\0');
+    uVar3 = _Com_BlockChecksumKey32__YAIPBXII_Z(pcVar2,pcVar4 + (-1 - (int)pcVar2));
+    uVar3 = _Com_BlockChecksumKey32__YAIPBXII_Z(ppuVar6 + 3,4,uVar3);
+    _Com_BlockChecksumKey32__YAIPBXII_Z(ppuVar6 + 4,1,uVar3);
+    iVar5 = iVar5 + 1;
+    ppuVar6 = ppuVar6 + 7;
+  } while (iVar5 < 0x46);
+  iVar5 = 0;
+  ppuVar6 = &soundBlendEntityStateFields;
+  do {
+    pcVar2 = *ppuVar6;
+    pcVar4 = pcVar2;
+    do {
+      cVar1 = *pcVar4;
+      pcVar4 = pcVar4 + 1;
+    } while (cVar1 != '\0');
+    uVar3 = _Com_BlockChecksumKey32__YAIPBXII_Z(pcVar2,pcVar4 + (-1 - (int)pcVar2));
+    uVar3 = _Com_BlockChecksumKey32__YAIPBXII_Z(ppuVar6 + 3,4,uVar3);
+    _Com_BlockChecksumKey32__YAIPBXII_Z(ppuVar6 + 4,1,uVar3);
+    iVar5 = iVar5 + 1;
+    ppuVar6 = ppuVar6 + 7;
+  } while (iVar5 < 0x45);
+  iVar5 = 0;
+  ppuVar6 = &loopFxEntityStateFields;
+  do {
+    pcVar2 = *ppuVar6;
+    pcVar4 = pcVar2;
+    do {
+      cVar1 = *pcVar4;
+      pcVar4 = pcVar4 + 1;
+    } while (cVar1 != '\0');
+    uVar3 = _Com_BlockChecksumKey32__YAIPBXII_Z(pcVar2,pcVar4 + (-1 - (int)pcVar2));
+    uVar3 = _Com_BlockChecksumKey32__YAIPBXII_Z(ppuVar6 + 3,4,uVar3);
+    _Com_BlockChecksumKey32__YAIPBXII_Z(ppuVar6 + 4,1,uVar3);
+    iVar5 = iVar5 + 1;
+    ppuVar6 = ppuVar6 + 7;
+  } while (iVar5 < 0x46);
+  iVar5 = 0;
+  ppuVar6 = &missileEntityStateFields;
+  do {
+    pcVar2 = *ppuVar6;
+    pcVar4 = pcVar2;
+    do {
+      cVar1 = *pcVar4;
+      pcVar4 = pcVar4 + 1;
+    } while (cVar1 != '\0');
+    uVar3 = _Com_BlockChecksumKey32__YAIPBXII_Z(pcVar2,pcVar4 + (-1 - (int)pcVar2));
+    uVar3 = _Com_BlockChecksumKey32__YAIPBXII_Z(ppuVar6 + 3,4,uVar3);
+    _Com_BlockChecksumKey32__YAIPBXII_Z(ppuVar6 + 4,1,uVar3);
+    iVar5 = iVar5 + 1;
+    ppuVar6 = ppuVar6 + 7;
+  } while (iVar5 < 0x47);
+  iVar5 = 0;
+  ppuVar6 = &scriptMoverStateFields;
+  do {
+    pcVar2 = *ppuVar6;
+    pcVar4 = pcVar2;
+    do {
+      cVar1 = *pcVar4;
+      pcVar4 = pcVar4 + 1;
+    } while (cVar1 != '\0');
+    uVar3 = _Com_BlockChecksumKey32__YAIPBXII_Z(pcVar2,pcVar4 + (-1 - (int)pcVar2));
+    uVar3 = _Com_BlockChecksumKey32__YAIPBXII_Z(ppuVar6 + 3,4,uVar3);
+    _Com_BlockChecksumKey32__YAIPBXII_Z(ppuVar6 + 4,1,uVar3);
+    iVar5 = iVar5 + 1;
+    ppuVar6 = ppuVar6 + 7;
+  } while (iVar5 < 0x4d);
+  iVar5 = 0;
+  ppuVar6 = &fxStateFields;
+  do {
+    pcVar2 = *ppuVar6;
+    pcVar4 = pcVar2;
+    do {
+      cVar1 = *pcVar4;
+      pcVar4 = pcVar4 + 1;
+    } while (cVar1 != '\0');
+    uVar3 = _Com_BlockChecksumKey32__YAIPBXII_Z(pcVar2,pcVar4 + (-1 - (int)pcVar2));
+    uVar3 = _Com_BlockChecksumKey32__YAIPBXII_Z(ppuVar6 + 3,4,uVar3);
+    _Com_BlockChecksumKey32__YAIPBXII_Z(ppuVar6 + 4,1,uVar3);
+    iVar5 = iVar5 + 1;
+    ppuVar6 = ppuVar6 + 7;
+  } while (iVar5 < 0x46);
+  iVar5 = 0;
+  ppuVar6 = &archivedEntityFields;
+  do {
+    pcVar2 = *ppuVar6;
+    pcVar4 = pcVar2;
+    do {
+      cVar1 = *pcVar4;
+      pcVar4 = pcVar4 + 1;
+    } while (cVar1 != '\0');
+    uVar3 = _Com_BlockChecksumKey32__YAIPBXII_Z(pcVar2,pcVar4 + (-1 - (int)pcVar2));
+    uVar3 = _Com_BlockChecksumKey32__YAIPBXII_Z(ppuVar6 + 3,4,uVar3);
+    _Com_BlockChecksumKey32__YAIPBXII_Z(ppuVar6 + 4,1,uVar3);
+    iVar5 = iVar5 + 1;
+    ppuVar6 = ppuVar6 + 7;
+  } while (iVar5 < 7);
+  iVar5 = 0;
+  ppuVar6 = &matchStateFields;
+  do {
+    pcVar2 = *ppuVar6;
+    pcVar4 = pcVar2;
+    do {
+      cVar1 = *pcVar4;
+      pcVar4 = pcVar4 + 1;
+    } while (cVar1 != '\0');
+    uVar3 = _Com_BlockChecksumKey32__YAIPBXII_Z(pcVar2,pcVar4 + (-1 - (int)pcVar2));
+    uVar3 = _Com_BlockChecksumKey32__YAIPBXII_Z(ppuVar6 + 3,4,uVar3);
+    _Com_BlockChecksumKey32__YAIPBXII_Z(ppuVar6 + 4,1,uVar3);
+    iVar5 = iVar5 + 1;
+    ppuVar6 = ppuVar6 + 7;
+  } while (iVar5 < 0x1d);
+  iVar5 = 0;
+  ppuVar6 = &clientStateFields;
+  do {
+    pcVar2 = *ppuVar6;
+    pcVar4 = pcVar2;
+    do {
+      cVar1 = *pcVar4;
+      pcVar4 = pcVar4 + 1;
+    } while (cVar1 != '\0');
+    uVar3 = _Com_BlockChecksumKey32__YAIPBXII_Z(pcVar2,pcVar4 + (-1 - (int)pcVar2));
+    uVar3 = _Com_BlockChecksumKey32__YAIPBXII_Z(ppuVar6 + 3,4,uVar3);
+    _Com_BlockChecksumKey32__YAIPBXII_Z(ppuVar6 + 4,1,uVar3);
+    iVar5 = iVar5 + 1;
+    ppuVar6 = ppuVar6 + 7;
+  } while (iVar5 < 0x43);
+  iVar5 = 0;
+  ppuVar6 = &playerStateFields;
+  do {
+    pcVar2 = *ppuVar6;
+    pcVar4 = pcVar2;
+    do {
+      cVar1 = *pcVar4;
+      pcVar4 = pcVar4 + 1;
+    } while (cVar1 != '\0');
+    uVar3 = _Com_BlockChecksumKey32__YAIPBXII_Z(pcVar2,pcVar4 + (-1 - (int)pcVar2));
+    uVar3 = _Com_BlockChecksumKey32__YAIPBXII_Z(ppuVar6 + 3,4,uVar3);
+    _Com_BlockChecksumKey32__YAIPBXII_Z(ppuVar6 + 4,1,uVar3);
+    iVar5 = iVar5 + 1;
+    ppuVar6 = ppuVar6 + 7;
+  } while (iVar5 < 0xdd);
+  iVar5 = 0;
+  ppuVar6 = &objectiveFields;
+  do {
+    pcVar2 = *ppuVar6;
+    pcVar4 = pcVar2;
+    do {
+      cVar1 = *pcVar4;
+      pcVar4 = pcVar4 + 1;
+    } while (cVar1 != '\0');
+    uVar3 = _Com_BlockChecksumKey32__YAIPBXII_Z(pcVar2,pcVar4 + (-1 - (int)pcVar2));
+    uVar3 = _Com_BlockChecksumKey32__YAIPBXII_Z(ppuVar6 + 3,4,uVar3);
+    _Com_BlockChecksumKey32__YAIPBXII_Z(ppuVar6 + 4,1,uVar3);
+    iVar5 = iVar5 + 1;
+    ppuVar6 = ppuVar6 + 7;
+  } while (iVar5 < 0xd);
+  iVar5 = 0;
+  ppuVar6 = &hudElemFields;
+  do {
+    pcVar2 = *ppuVar6;
+    pcVar4 = pcVar2;
+    do {
+      cVar1 = *pcVar4;
+      pcVar4 = pcVar4 + 1;
+    } while (cVar1 != '\0');
+    uVar3 = _Com_BlockChecksumKey32__YAIPBXII_Z(pcVar2,pcVar4 + (-1 - (int)pcVar2));
+    uVar3 = _Com_BlockChecksumKey32__YAIPBXII_Z(ppuVar6 + 3,4,uVar3);
+    _Com_BlockChecksumKey32__YAIPBXII_Z(ppuVar6 + 4,1,uVar3);
+    iVar5 = iVar5 + 1;
+    ppuVar6 = ppuVar6 + 7;
+  } while (iVar5 < 0x2e);
+  iVar5 = 0;
+  ppuVar6 = &actorEntityStateFields;
+  do {
+    pcVar2 = *ppuVar6;
+    pcVar4 = pcVar2;
+    do {
+      cVar1 = *pcVar4;
+      pcVar4 = pcVar4 + 1;
+    } while (cVar1 != '\0');
+    uVar3 = _Com_BlockChecksumKey32__YAIPBXII_Z(pcVar2,pcVar4 + (-1 - (int)pcVar2));
+    uVar3 = _Com_BlockChecksumKey32__YAIPBXII_Z(ppuVar6 + 3,4,uVar3);
+    _Com_BlockChecksumKey32__YAIPBXII_Z(ppuVar6 + 4,1,uVar3);
+    iVar5 = iVar5 + 1;
+    ppuVar6 = ppuVar6 + 7;
+  } while (iVar5 < 0x49);
+  iVar5 = 0;
+  ppuVar6 = &actorStateFields;
+  do {
+    pcVar2 = *ppuVar6;
+    pcVar4 = pcVar2;
+    do {
+      cVar1 = *pcVar4;
+      pcVar4 = pcVar4 + 1;
+    } while (cVar1 != '\0');
+    uVar3 = _Com_BlockChecksumKey32__YAIPBXII_Z(pcVar2,pcVar4 + (-1 - (int)pcVar2));
+    uVar3 = _Com_BlockChecksumKey32__YAIPBXII_Z(ppuVar6 + 3,4,uVar3);
+    _Com_BlockChecksumKey32__YAIPBXII_Z(ppuVar6 + 4,1,uVar3);
+    iVar5 = iVar5 + 1;
+    ppuVar6 = ppuVar6 + 7;
+  } while (iVar5 < 0x18);
+  iVar5 = 0;
+  ppuVar6 = &helicopterEntityStateFields;
+  do {
+    pcVar2 = *ppuVar6;
+    pcVar4 = pcVar2;
+    do {
+      cVar1 = *pcVar4;
+      pcVar4 = pcVar4 + 1;
+    } while (cVar1 != '\0');
+    uVar3 = _Com_BlockChecksumKey32__YAIPBXII_Z(pcVar2,pcVar4 + (-1 - (int)pcVar2));
+    uVar3 = _Com_BlockChecksumKey32__YAIPBXII_Z(ppuVar6 + 3,4,uVar3);
+    _Com_BlockChecksumKey32__YAIPBXII_Z(ppuVar6 + 4,1,uVar3);
+    iVar5 = iVar5 + 1;
+    ppuVar6 = ppuVar6 + 7;
+  } while (iVar5 < 0x4a);
+  iVar5 = 0;
+  ppuVar6 = &turretEntityStateFields;
+  do {
+    pcVar2 = *ppuVar6;
+    pcVar4 = pcVar2;
+    do {
+      cVar1 = *pcVar4;
+      pcVar4 = pcVar4 + 1;
+    } while (cVar1 != '\0');
+    uVar3 = _Com_BlockChecksumKey32__YAIPBXII_Z(pcVar2,pcVar4 + (-1 - (int)pcVar2));
+    uVar3 = _Com_BlockChecksumKey32__YAIPBXII_Z(ppuVar6 + 3,4,uVar3);
+    uVar3 = _Com_BlockChecksumKey32__YAIPBXII_Z(ppuVar6 + 4,1,uVar3);
+    iVar5 = iVar5 + 1;
+    ppuVar6 = ppuVar6 + 7;
+  } while (iVar5 < 0x47);
+  _Party_CRCPartyFields__YAHH_Z(uVar3);
+  __restgprlr_28();
+  return;
 }
 
 

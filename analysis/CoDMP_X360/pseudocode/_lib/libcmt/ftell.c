@@ -5,8 +5,112 @@
 long _ftell_nolock(FILE *_File)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_24(_File);
+  uint uVar1;
+  int iVar2;
+  bool bVar3;
+  FILE *_File_00;
+  int *piVar5;
+  longlong lVar4;
+  uint _FileHandle;
+  long lVar6;
+  long lVar7;
+  ulonglong uVar8;
+  ulonglong uVar9;
+  longlong lVar10;
+  ulonglong uVar11;
+  longlong lVar12;
+  int iVar13;
+  
+  _File_00 = (FILE *)__savegprlr_24(_File);
+  if (_File_00 == (FILE *)0x0) {
+    piVar5 = _errno();
+    *piVar5 = 0x16;
+    _invalid_parameter_noinfo();
+  }
+  else {
+    _FileHandle = _fileno(_File_00);
+    if (_File_00->_cnt < 0) {
+      _File_00->_cnt = 0;
+    }
+    lVar7 = _lseek(_FileHandle,0,1);
+    lVar12 = (longlong)lVar7;
+    if (-1 < lVar12) {
+      uVar1 = _File_00->_flag;
+      if ((uVar1 & 0x108) == 0) {
+        lVar4 = lVar12 - (ulonglong)(uint)_File_00->_cnt;
+        goto LAB_82d07ca0;
+      }
+      uVar8 = ZEXT48(_File_00->_ptr);
+      uVar11 = ZEXT48(_File_00->_base);
+      lVar4 = uVar8 - uVar11;
+      iVar2 = (int)_FileHandle >> 5;
+      if ((uVar1 & 3) == 0) {
+        if ((uVar1 & 0x80) == 0) {
+          piVar5 = _errno();
+          lVar4 = -1;
+          *piVar5 = 0x16;
+          goto LAB_82d07ca0;
+        }
+      }
+      else if (((*(byte *)((&__pioinfo)[iVar2] + (_FileHandle & 0x1f) * 0x48 + 4) & 0x80) != 0) &&
+              (uVar11 < uVar8)) {
+        uVar9 = uVar11;
+        do {
+          if (*(char *)uVar9 == '\n') {
+            lVar4 = lVar4 + 1;
+          }
+          uVar9 = uVar9 + 1;
+        } while ((uVar9 & 0xffffffff) < ZEXT48(_File_00->_ptr));
+      }
+      if (lVar7 == 0) goto LAB_82d07ca0;
+      if ((uVar1 & 1) != 0) {
+        if (_File_00->_cnt == 0) {
+          lVar4 = 0;
+        }
+        else {
+          uVar8 = (uVar8 - uVar11) + (ulonglong)(uint)_File_00->_cnt;
+          iVar13 = (_FileHandle & 0x1f) * 0x48;
+          if ((*(byte *)((&__pioinfo)[iVar2] + iVar13 + 4) & 0x80) != 0) {
+            lVar6 = _lseek(_FileHandle,0,2);
+            if (lVar6 == lVar7) {
+              uVar11 = ZEXT48(_File_00->_base);
+              if (uVar11 < (uVar11 + uVar8 & 0xffffffff)) {
+                lVar10 = (uVar11 + uVar8) - uVar11;
+                do {
+                  if (*(char *)uVar11 == '\n') {
+                    uVar8 = uVar8 + 1;
+                  }
+                  uVar11 = uVar11 + 1;
+                  lVar10 = lVar10 + -1;
+                } while (lVar10 != 0);
+              }
+              bVar3 = (_File_00->_flag & 0x2000U) == 0;
+            }
+            else {
+              lVar7 = _lseek(_FileHandle,lVar7,0);
+              if (lVar7 < 0) goto LAB_82d07ab0;
+              if (((0x200 < (uVar8 & 0xffffffff)) || ((_File_00->_flag & 8U) == 0)) ||
+                 (uVar8 = 0x200, (_File_00->_flag & 0x400U) != 0)) {
+                uVar8 = (ulonglong)(uint)_File_00->_bufsiz;
+              }
+              bVar3 = (*(byte *)((&__pioinfo)[iVar2] + iVar13 + 4) & 4) == 0;
+            }
+            if (!bVar3) {
+              uVar8 = uVar8 + 1;
+            }
+          }
+          lVar12 = lVar12 - uVar8;
+        }
+      }
+      lVar4 = lVar4 + lVar12;
+      goto LAB_82d07ca0;
+    }
+  }
+LAB_82d07ab0:
+  lVar4 = -1;
+LAB_82d07ca0:
+  lVar7 = __restgprlr_24(lVar4);
+  return lVar7;
 }
 
 

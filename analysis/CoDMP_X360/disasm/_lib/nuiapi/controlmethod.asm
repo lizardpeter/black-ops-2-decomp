@@ -18,7 +18,7 @@
   82AD1AD0  91630000             stw r11,0x0(r3)
   82AD1AD4  4E800020             blr
 
-; 82AD1AD8  SetControlParameters  (line unknown)
+; 82AD1AD8  ?SetControlParameters@ControlMethod@TrueColor@@QAAJMMM@Z  (line unknown)
   82AD1AD8  3D408200             lis r10,-0x7e00
   82AD1ADC  7C6B1B78             or r11,r3,r3
   82AD1AE0  C00A1090             lfs f0,0x1090(r10)
@@ -39,7 +39,7 @@ LAB_82ad1af8:
   82AD1B14  D06B000C             stfs f3,0xc(r11)
   82AD1B18  4E800020             blr
 
-; 82AD1B20  GetControlParameters  (line unknown)
+; 82AD1B20  ?GetControlParameters@ControlMethod@TrueColor@@QAAJAAM00@Z  (line unknown)
   82AD1B20  7C6B1B78             or r11,r3,r3
   82AD1B24  C0030004             lfs f0,0x4(r3)
   82AD1B28  D0040000             stfs f0,0x0(r4)
@@ -105,7 +105,7 @@ LAB_82ad1bec:
   82AD1BFC  EBE1FFF0             ld r31,-0x10(r1)
   82AD1C00  4E800020             blr
 
-; 82AD1C08  Initialize  (line unknown)
+; 82AD1C08  ?Initialize@ControlMethod@TrueColor@@QAAJMMM@Z  (line unknown)
   82AD1C08  3D408200             lis r10,-0x7e00
   82AD1C0C  7C6B1B78             or r11,r3,r3
   82AD1C10  C00A1090             lfs f0,0x1090(r10)

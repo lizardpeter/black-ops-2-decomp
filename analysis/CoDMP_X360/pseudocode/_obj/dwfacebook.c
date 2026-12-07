@@ -39,24 +39,75 @@ void __1__bdReference_VbdRemoteTask____QAA_XZ(uint *param_1)
 // 8244F3F0  ?dwFacebookRegisterToken@@YAPAUTaskRecord@@W4ControllerIndex_t@@QAUdwFacebookRegisterTokenTask@@@Z  (line unknown)
 
 void _dwFacebookRegisterToken__YAPAUTaskRecord__W4ControllerIndex_t__QAUdwFacebookRegisterTokenTask___Z
-               (void)
+               (undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined4 uVar1;
+  undefined8 in_r0;
+  undefined8 uVar2;
+  char cVar6;
+  ulonglong uVar3;
+  undefined8 uVar4;
+  undefined4 *puVar5;
+  undefined1 auStack_30 [48];
+  
+  uVar2 = __savegprlr_29();
+  if (((param_2 & 0xffffffff) == 0) &&
+     (cVar6 = Assert_MyHandler(0xffffffff8204dfa8,0x27,0,0xffffffff8204dfcc,0xffffffff8225c6da),
+     cVar6 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  uVar3 = _dwGetFacebookService__YAPAVbdFacebook__W4ControllerIndex_t___Z(uVar2);
+  uVar4 = 0;
+  if (((uVar3 & 0xffffffff) != 0) && ((param_2 & 0xffffffff) != 0)) {
+    puVar5 = (undefined4 *)param_2;
+    puVar5 = (undefined4 *)
+             _registerToken_bdFacebook__QAA_AV__bdReference_VbdRemoteTask____QBDIQBEIQAVbdFacebookAccount___Z
+                       (auStack_30,uVar3,*puVar5,puVar5[1],puVar5[2],puVar5[3],puVar5[4]);
+    uVar1 = *puVar5;
+    __1__bdReference_VbdRemoteTask____QAA_XZ(auStack_30);
+    uVar4 = _TaskManager2_SetupRemoteTask__YAPAUTaskRecord__PBUTaskDefinition__W4ControllerIndex_t__PAVbdRemoteTask__PAX_Z
+                      (0xffffffff8204df68,uVar2,uVar1,param_2);
+  }
+  __restgprlr_29(uVar4);
+  return;
 }
 
 
-// 8244F4B0  dwFacebookGetAccount  (line unknown)
+// 8244F4B0  ?dwFacebookGetAccount@@YAPAUTaskRecord@@W4ControllerIndex_t@@QAUdwFacebookGetAccountTask@@@Z  (line unknown)
 
-/* struct TaskRecord * __cdecl dwFacebookGetAccount(enum ControllerIndex_t,struct
-   dwFacebookGetAccountTask * const) */
-
-TaskRecord * dwFacebookGetAccount(ControllerIndex_t param_1,dwFacebookGetAccountTask *param_2)
+void _dwFacebookGetAccount__YAPAUTaskRecord__W4ControllerIndex_t__QAUdwFacebookGetAccountTask___Z
+               (undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29(param_1,param_2);
+  undefined4 uVar1;
+  undefined8 in_r0;
+  undefined8 uVar2;
+  char cVar6;
+  ulonglong uVar3;
+  undefined8 uVar4;
+  undefined4 *puVar5;
+  undefined1 auStack_30 [48];
+  
+  uVar2 = __savegprlr_29();
+  if (((param_2 & 0xffffffff) == 0) &&
+     (cVar6 = Assert_MyHandler(0xffffffff8204dfa8,0x36,0,0xffffffff8204dfcc,0xffffffff8225c6da),
+     cVar6 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  uVar3 = _dwGetFacebookService__YAPAVbdFacebook__W4ControllerIndex_t___Z(uVar2);
+  uVar4 = 0;
+  if (((uVar3 & 0xffffffff) != 0) && ((param_2 & 0xffffffff) != 0)) {
+    puVar5 = (undefined4 *)
+             _getRegisteredAccounts_bdFacebook__QAA_AV__bdReference_VbdRemoteTask____IQAVbdFacebookAccount___Z
+                       (auStack_30,uVar3,1,*(undefined4 *)param_2);
+    uVar1 = *puVar5;
+    __1__bdReference_VbdRemoteTask____QAA_XZ(auStack_30);
+    uVar4 = _TaskManager2_SetupRemoteTask__YAPAUTaskRecord__PBUTaskDefinition__W4ControllerIndex_t__PAVbdRemoteTask__PAX_Z
+                      (0xffffffff8204de88,uVar2,uVar1,param_2);
+  }
+  __restgprlr_29(uVar4);
+  return;
 }
 
 
@@ -86,15 +137,43 @@ _dwFacebookUnregisterAccount__YAPAUTaskRecord__W4ControllerIndex_t___Z(undefined
 }
 
 
-// 8244F5D8  dwFacebookGetFriends  (line unknown)
+// 8244F5D8  ?dwFacebookGetFriends@@YAPAUTaskRecord@@W4ControllerIndex_t@@QAUdwFacebookFriendsTask@@@Z  (line unknown)
 
-/* struct TaskRecord * __cdecl dwFacebookGetFriends(enum ControllerIndex_t,struct
-   dwFacebookFriendsTask * const) */
-
-TaskRecord * dwFacebookGetFriends(ControllerIndex_t param_1,dwFacebookFriendsTask *param_2)
+void _dwFacebookGetFriends__YAPAUTaskRecord__W4ControllerIndex_t__QAUdwFacebookFriendsTask___Z
+               (undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29(param_1,param_2);
+  undefined4 uVar1;
+  undefined1 *puVar2;
+  undefined8 in_r0;
+  undefined8 uVar3;
+  char cVar7;
+  ulonglong uVar4;
+  undefined8 uVar5;
+  undefined4 *puVar6;
+  undefined1 auStack_30 [48];
+  
+  uVar3 = __savegprlr_29();
+  if (((param_2 & 0xffffffff) == 0) &&
+     (cVar7 = Assert_MyHandler(0xffffffff8204dfa8,0xb7,0,0xffffffff8204dfcc,0xffffffff8225c6da),
+     cVar7 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  uVar4 = _dwGetFacebookService__YAPAVbdFacebook__W4ControllerIndex_t___Z(uVar3);
+  uVar5 = 0;
+  if (((uVar4 & 0xffffffff) != 0) && ((param_2 & 0xffffffff) != 0)) {
+    puVar2 = (undefined1 *)param_2;
+    puVar6 = (undefined4 *)
+             _getFriends_bdFacebook__QAA_AV__bdReference_VbdRemoteTask_____NIIQAVbdFacebookFriend__W4bdFacebookFriendSort___Z
+                       (auStack_30,uVar4,*puVar2,*(undefined4 *)(puVar2 + 4),
+                        *(undefined4 *)(puVar2 + 8),*(undefined4 *)(puVar2 + 0xc),
+                        *(undefined4 *)(puVar2 + 0x10));
+    uVar1 = *puVar6;
+    __1__bdReference_VbdRemoteTask____QAA_XZ(auStack_30);
+    uVar5 = _TaskManager2_SetupRemoteTask__YAPAUTaskRecord__PBUTaskDefinition__W4ControllerIndex_t__PAVbdRemoteTask__PAX_Z
+                      (0xffffffff8204df48,uVar3,uVar1,param_2);
+  }
+  __restgprlr_29(uVar5);
+  return;
 }
 

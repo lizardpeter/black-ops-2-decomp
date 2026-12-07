@@ -596,35 +596,33 @@ void _ClipToInt32Safe_OAPIPELINE__YAXPIAXPIBMI_Z(int param_1,int param_2,uint pa
 }
 
 
-// 82BB38C8  GetOptimalClipFunction  (line unknown)
+// 82BB38C8  ?GetOptimalClipFunction@OAPIPELINE@@YAP6AXPIAXPIBMI@ZW4EAudioFormat@1@@Z  (line unknown)
 
-/* void (__cdecl*__cdecl OAPIPELINE::GetOptimalClipFunction(enum OAPIPELINE::EAudioFormat))(void *
-   __restrict,float const * __restrict,unsigned int) */
-
-_func_void_void_ptr_float_ptr_uint * OAPIPELINE::GetOptimalClipFunction(EAudioFormat param_1)
+undefined8
+_GetOptimalClipFunction_OAPIPELINE__YAP6AXPIAXPIBMI_ZW4EAudioFormat_1__Z(longlong param_1)
 
 {
-  if (param_1 == 0) {
-    return _ClipToInt8Safe_OAPIPELINE__YAXPIAXPIBMI_Z;
+  if ((int)param_1 == 0) {
+    return 0xffffffff82bb2ec8;
   }
   if (param_1 == 1) {
-    return _ClipToInt16Safe_OAPIPELINE__YAXPIAXPIBMI_Z;
+    return 0xffffffff82bb2d50;
   }
   if (param_1 == 2) {
-    return _ClipToInt20In24Safe_OAPIPELINE__YAXPIAXPIBMI_Z;
+    return 0xffffffff82bb3060;
   }
   if (param_1 != 3) {
     if (param_1 == 4) {
-      return _ClipToInt24In24Safe_OAPIPELINE__YAXPIAXPIBMI_Z;
+      return 0xffffffff82bb3260;
     }
     if (param_1 != 5) {
       if (param_1 != 6) {
-        return _ClipToFl32Safe_OAPIPELINE__YAXPIAXPIBMI_Z;
+        return 0xffffffff82bb2c30;
       }
-      return _ClipToInt32Safe_OAPIPELINE__YAXPIAXPIBMI_Z;
+      return 0xffffffff82bb3758;
     }
-    return _ClipToInt24In32Safe_OAPIPELINE__YAXPIAXPIBMI_Z;
+    return 0xffffffff82bb35d0;
   }
-  return _ClipToInt20In32Safe_OAPIPELINE__YAXPIAXPIBMI_Z;
+  return 0xffffffff82bb3448;
 }
 

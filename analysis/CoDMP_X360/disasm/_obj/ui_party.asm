@@ -5,12 +5,12 @@
   8266E51C  386B4DC8             addi r3,r11,0x4dc8
   8266E520  4BD7BC58             b 0x823ea178
 
-; 8266E528  GetPartyMemberCountEvenIfInactive  (line unknown)
+; 8266E528  ?GetPartyMemberCountEvenIfInactive@@YAHXZ  (line unknown)
   8266E528  3D608313             lis r11,-0x7ced
   8266E52C  386B4DC8             addi r3,r11,0x4dc8
   8266E530  4BD7BAD8             b 0x823ea008
 
-; 8266E538  GetPartyMemberRankXP  (line unknown)
+; 8266E538  ?GetPartyMemberRankXP@@YAHW4ControllerIndex_t@@W4ClientNum_t@@@Z  (line unknown)
   8266E538  7C6B1B78             or r11,r3,r3
   8266E53C  3D408313             lis r10,-0x7ced
   8266E540  7C852378             or r5,r4,r4
@@ -18,7 +18,7 @@
   8266E548  7D645B78             or r4,r11,r11
   8266E54C  4BDA6C3C             b 0x82415188
 
-; 8266E550  GetPartyMemberPrestige  (line unknown)
+; 8266E550  ?GetPartyMemberPrestige@@YAHW4ControllerIndex_t@@W4ClientNum_t@@@Z  (line unknown)
   8266E550  7C6B1B78             or r11,r3,r3
   8266E554  3D408313             lis r10,-0x7ced
   8266E558  7C852378             or r5,r4,r4

@@ -5,18 +5,122 @@
 void vp8_de_alloc_frame_buffers(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  int iVar1;
+  int iVar2;
+  longlong lVar3;
+  
+  iVar1 = __savegprlr_29();
+  iVar2 = iVar1 + 0x35bc;
+  lVar3 = 4;
+  do {
+    vp8_yv12_de_alloc_frame_buffer(iVar2);
+    lVar3 = lVar3 + -1;
+    iVar2 = iVar2 + 0x3c;
+  } while (lVar3 != 0);
+  vp8_yv12_de_alloc_frame_buffer(iVar1 + 0x36cc);
+  WebM_free(*(undefined4 *)(iVar1 + 0x44c4));
+  WebM_free(*(undefined4 *)(iVar1 + 0x375c));
+  WebM_free(*(undefined4 *)(iVar1 + 0x3764));
+  *(undefined4 *)(iVar1 + 0x44c4) = 0;
+  *(undefined4 *)(iVar1 + 0x375c) = 0;
+  *(undefined4 *)(iVar1 + 0x3764) = 0;
+  __restgprlr_29();
+  return;
+}
+
+
+// 82D70FE0  vp8_alloc_frame_buffers  (line unknown)
+
+void vp8_alloc_frame_buffers(undefined8 param_1,ulonglong param_2,ulonglong param_3)
+
+{
+  int iVar1;
+  int iVar2;
+  int iVar3;
+  undefined4 *puVar4;
+  int iVar5;
+  
+  iVar1 = __savegprlr_24();
+  vp8_de_alloc_frame_buffers();
+  if ((int)(param_2 & 0xf) != 0) {
+    param_2 = (param_2 - (param_2 & 0xf)) + 0x10;
+  }
+  if ((int)(param_3 & 0xf) != 0) {
+    param_3 = (param_3 - (param_3 & 0xf)) + 0x10;
+  }
+  iVar5 = iVar1 + 0x35bc;
+  iVar3 = 0;
+  puVar4 = (undefined4 *)(iVar1 + 0x36ac);
+  do {
+    *puVar4 = 0;
+    *(undefined4 *)(iVar5 + 0x38) = 0;
+    iVar2 = vp8_yv12_alloc_frame_buffer(iVar5,param_2,param_3,0x20);
+    if (iVar2 < 0) goto LAB_82d7114c;
+    iVar3 = iVar3 + 1;
+    puVar4 = puVar4 + 1;
+    iVar5 = iVar5 + 0x3c;
+  } while (iVar3 < 4);
+  *(undefined4 *)(iVar1 + 0x36bc) = 0;
+  *(undefined4 *)(iVar1 + 0x36c0) = 1;
+  *(undefined4 *)(iVar1 + 0x36c4) = 2;
+  *(undefined4 *)(iVar1 + 0x36c8) = 3;
+  *(undefined4 *)(iVar1 + 0x36ac) = 1;
+  *(undefined4 *)(iVar1 + 14000) = 1;
+  *(undefined4 *)(iVar1 + 0x36b4) = 1;
+  *(undefined4 *)(iVar1 + 0x36b8) = 1;
+  iVar3 = vp8_yv12_alloc_frame_buffer(iVar1 + 0x36cc,param_2,param_3,0x20);
+  if (-1 < iVar3) {
+    iVar3 = (int)param_3 >> 4;
+    iVar5 = (int)param_2 >> 4;
+    *(int *)(iVar1 + 0x371c) = iVar3;
+    *(int *)(iVar1 + 0x3720) = iVar5;
+    *(int *)(iVar1 + 0x3724) = iVar5 + 1;
+    *(int *)(iVar1 + 0x3718) = iVar5 * iVar3;
+    iVar3 = WebM_calloc((longlong)(iVar3 + 1) * (longlong)(iVar5 + 1),0x54);
+    *(int *)(iVar1 + 0x375c) = iVar3;
+    if (iVar3 != 0) {
+      *(undefined4 *)(iVar1 + 0x3764) = 0;
+      *(undefined4 *)(iVar1 + 0x3768) = 0;
+      *(int *)(iVar1 + 0x3760) = (*(int *)(iVar1 + 0x3724) + 1) * 0x54 + iVar3;
+      iVar3 = WebM_calloc((ulonglong)*(uint *)(iVar1 + 0x3720) +
+                          ((ulonglong)*(uint *)(iVar1 + 0x3720) & 0x1fffffff) * 8,1);
+      *(int *)(iVar1 + 0x44c4) = iVar3;
+      if (iVar3 != 0) {
+        update_mode_info_border
+                  (*(undefined4 *)(iVar1 + 0x3760),*(undefined4 *)(iVar1 + 0x371c),
+                   *(undefined4 *)(iVar1 + 0x3720));
+        __restgprlr_24(0);
+        return;
+      }
+    }
+  }
+LAB_82d7114c:
+  vp8_de_alloc_frame_buffers(iVar1);
+  __restgprlr_24(1);
+  return;
 }
 
 
 // 82D71160  update_mode_info_border  (line unknown)
 
-void update_mode_info_border(void)
+void update_mode_info_border(undefined8 param_1,longlong param_2,longlong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  longlong lVar1;
+  void *pvVar2;
+  
+  lVar1 = __savegprlr_29();
+  pvVar2 = memset((void *)((int)lVar1 + ((int)param_3 + 2) * -0x54),0,(int)(param_3 * 0x54) + 0x54);
+  if (0 < (int)param_2) {
+    lVar1 = lVar1 + -0x54;
+    do {
+      pvVar2 = memset((void *)lVar1,0,0x54);
+      param_2 = param_2 + -1;
+      lVar1 = lVar1 + param_3 * 0x54;
+    } while (param_2 != 0);
+  }
+  __restgprlr_29(pvVar2);
+  return;
 }
 
 
@@ -53,6 +157,33 @@ void vp8_setup_version(int param_1)
   *(undefined4 *)(param_1 + 0x3770) = 0;
   *(undefined4 *)(param_1 + 0x3730) = 1;
   *(undefined4 *)(param_1 + 0x3734) = 0;
+  return;
+}
+
+
+// 82D71250  vp8_create_common  (line unknown)
+
+void vp8_create_common(int param_1)
+
+{
+  vp8_machine_specific_config();
+  vp8_default_coef_probs(param_1);
+  vp8_init_mbmode_probs(param_1);
+  vp8_default_bmode_probs(param_1 + 0x4cdb);
+  *(undefined4 *)(param_1 + 0x372c) = 0;
+  *(undefined4 *)(param_1 + 0x3728) = 1;
+  *(undefined4 *)(param_1 + 0x3770) = 0;
+  *(undefined4 *)(param_1 + 0x3730) = 0;
+  *(undefined4 *)(param_1 + 0x3734) = 0;
+  *(undefined4 *)(param_1 + 0x5170) = 0;
+  *(undefined4 *)(param_1 + 0x35b0) = 0;
+  *(undefined4 *)(param_1 + 0x35b4) = 0;
+  *(undefined4 *)(param_1 + 0x44b4) = 0;
+  *(undefined4 *)(param_1 + 0x44b8) = 0;
+  *(undefined4 *)(param_1 + 0x44bc) = 0;
+  *(undefined4 *)(param_1 + 0x44c0) = 0;
+  *(undefined4 *)(param_1 + 0x44a8) = 0;
+  *(undefined4 *)(param_1 + 0x44ac) = 0;
   return;
 }
 

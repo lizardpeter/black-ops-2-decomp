@@ -196,7 +196,7 @@ void _player_die__YAXPAUgentity_t__00HHTWeapon__PBTvec3_t__W4hitLocation_t__H_Z
   undefined4 uStack0000004c;
   int local_448;
   undefined1 auStack_430 [1024];
-  char *local_30;
+  undefined *local_30;
   int local_2c;
   int local_28;
   undefined4 *local_24;
@@ -224,10 +224,11 @@ void _player_die__YAXPAUgentity_t__00HHTWeapon__PBTvec3_t__W4hitLocation_t__H_Z
     *local_24 = 0;
     *(undefined4 *)(iVar3 + 0x38) = 0;
   }
-  local_30 = "none";
+  local_30 = &s_none;
   iVar3 = _BG_GetWeaponDef__YAPBUWeaponDef__TWeapon___Z(uStack0000003c);
   if (iVar3 != 0) {
-    local_30 = (char *)_BG_GetWeaponName__YAPADTWeapon__PADI_Z(uStack0000003c,auStack_430,0x400);
+    local_30 = (undefined *)
+               _BG_GetWeaponName__YAPADTWeapon__PADI_Z(uStack0000003c,auStack_430,0x400);
   }
   cVar5 = _Com_SessionMode_IsOnlineGame__YA_NXZ();
   if ((((cVar5 != '\0') && (cVar5 = _Dvar_GetBool__YA_NPBUdvar_t___Z(com_sv_running), cVar5 != '\0')
@@ -539,7 +540,7 @@ undefined4 _G_GetWeaponForEntity__YA_ATWeapon__PBUgentity_t___Z(int param_1)
        cVar3 == '\0')) {
       trapWord(0x1f,in_r0,0x16);
     }
-    uVar2 = *(undefined4 *)(*(short *)(iVar1 + 0x474) * 0x31c + -0x7c155b5c);
+    uVar2 = *(undefined4 *)(&DAT_83eaa4a4 + *(short *)(iVar1 + 0x474) * 0x31c);
   }
   return uVar2;
 }
@@ -2003,7 +2004,7 @@ _G_RadiusDamage__YAHABTvec3_t__PAUgentity_t__1MMMMPAT1_1HTWeapon___Z
       iVar1 = aiStack_10a0[local_58];
       iVar5 = iVar1 * 0x31c;
       ppgVar6 = &g_entities + iVar1 * 199;
-      if (((ppgVar6 != in_stack_00000054) && (*(char *)(iVar5 + -0x7c155ad1) != '\0')) &&
+      if (((ppgVar6 != in_stack_00000054) && ((&DAT_83eaa52f)[iVar5] != '\0')) &&
          (((&DAT_83eaa514)[iVar1 * 199] == 0 || (DAT_84022a40 == 0)))) {
         if (((&DAT_83eaa514)[iVar1 * 199] == 0) ||
            (iVar3 = _MissileInflictorLinkedToTarget__YAHPAUgentity_t__0_Z(uStack0000001c,ppgVar6),
@@ -2048,7 +2049,7 @@ _G_RadiusDamage__YAHABTvec3_t__PAUgentity_t__1MMMMPAT1_1HTWeapon___Z
               fStack_60 = fStack_60 + 24.0;
               local_40 = (int)(local_5c * local_a0);
               local_28 = (longlong)local_40;
-              if (*(int *)(iVar5 + -0x7c155adc) != 0) {
+              if ((&DAT_83eaa524)[iVar1 * 199] != 0) {
                 dVar7 = (double)_DestructibleRadiusDamage__YAMPAUgentity_t__PBTvec3_t__MMMH0TWeapon___Z
                                           ((double)fStack0000002c,(double)fStack00000034,
                                            (double)fStack0000003c,ppgVar6,iStack00000014);
@@ -2132,12 +2133,75 @@ int _G_GetHitLocationIndexFromString__YA_AW4hitLocation_t__G_Z(short param_1)
 
 // 82690A68  ?MurderLine@@YAXPAUgentity_t@@TWeapon@@Tvec3_t@@2@Z  (line unknown)
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Restarted to delay deadcode elimination for space: stack */
 
-void _MurderLine__YAXPAUgentity_t__TWeapon__Tvec3_t__2_Z(void)
+void _MurderLine__YAXPAUgentity_t__TWeapon__Tvec3_t__2_Z
+               (uint *param_1,undefined4 param_2,undefined8 param_3,undefined8 param_4,
+               undefined8 param_5,undefined8 param_6)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  gentity_t **ppgVar1;
+  uint *puStack00000014;
+  undefined4 uStack0000001c;
+  undefined8 uStack00000020;
+  undefined8 uStack00000028;
+  undefined8 uStack00000030;
+  undefined8 uStack00000038;
+  undefined4 local_a0;
+  undefined4 uStack_9c;
+  undefined4 uStack_98;
+  undefined4 uStack_94;
+  float local_90;
+  uint local_8c;
+  int local_84;
+  undefined1 auStack_60 [16];
+  undefined1 auStack_50 [12];
+  ushort local_44;
+  undefined1 auStack_40 [16];
+  undefined1 auStack_30 [12];
+  uint local_24;
+  gentity_t **local_10;
+  
+  local_a0 = 0;
+  uStack_9c = 0;
+  uStack_98 = 0;
+  uStack_94 = 0;
+  puStack00000014 = param_1;
+  uStack0000001c = param_2;
+  uStack00000020 = param_3;
+  uStack00000028 = param_4;
+  uStack00000030 = param_5;
+  uStack00000038 = param_6;
+  _Vec3Copy__YAXABTvec3_t__AAT1__Z(&stack0x00000020,auStack_60);
+  _Vec3Copy__YAXABTvec3_t__AAT1__Z(&stack0x00000030,auStack_50);
+  local_24 = *puStack00000014;
+  while( true ) {
+    _G_LocationalTraceAllowChildren__YAXPAUtrace_t__ABTvec3_t__1HHPAE_Z
+              (&local_a0,auStack_60,auStack_50,local_24,0x280e833,0xffffffff834b0f3c);
+    if ((local_84 == 0) && ((local_8c & 4) == 0)) {
+      return;
+    }
+    local_44 = _Trace_GetEntityHitId__YAGPBUtrace_t___Z(&local_a0);
+    if (local_44 == 0x3fe) {
+      local_10 = (gentity_t **)0x0;
+    }
+    else {
+      local_10 = &g_entities + (uint)local_44 * 199;
+    }
+    ppgVar1 = local_10;
+    _Trace_CalcEndpos__YAXABTvec3_t__0MAAT1__Z((double)local_90,auStack_60,auStack_50);
+    if (ppgVar1 == (gentity_t **)0x0) break;
+    if ((uint)local_44 == *puStack00000014) {
+      return;
+    }
+    _Vec3Sub__YAXABTvec3_t__0AAT1__Z(auStack_30,auStack_60,auStack_40);
+    _Vec3Copy__YAXABTvec3_t__AAT1__Z(auStack_30,auStack_60);
+    local_24 = (uint)local_44;
+    if (*(char *)((int)ppgVar1 + 0x16f) != '\0') {
+      _G_Damage__YAXPAUgentity_t__00PBTvec3_t__1HHHTWeapon__W4hitLocation_t__IIHG_Z
+                (ppgVar1,puStack00000014,puStack00000014,auStack_40,auStack_30,999999,0,0x10);
+    }
+  }
+  return;
 }
 

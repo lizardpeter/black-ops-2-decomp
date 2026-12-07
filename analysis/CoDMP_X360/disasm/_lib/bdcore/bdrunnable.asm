@@ -19,7 +19,7 @@
   82D2D71C  99630004             stb r11,0x4(r3)
   82D2D720  4E800020             blr
 
-; 82D2D728  start  (line unknown)
+; 82D2D728  ?start@bdRunnable@@QAAXXZ  (line unknown)
   82D2D728  39600000             li r11,0x0
   82D2D72C  99630004             stb r11,0x4(r3)
   82D2D730  4E800020             blr

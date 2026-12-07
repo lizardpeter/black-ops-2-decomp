@@ -2,24 +2,66 @@
 
 // 82C10CE0  ?getInfo@bdCommonAddrInfo@@SAIABVbdCommonAddr@@PADI@Z  (line unknown)
 
-void _getInfo_bdCommonAddrInfo__SAIABVbdCommonAddr__PADI_Z(void)
+void _getInfo_bdCommonAddrInfo__SAIABVbdCommonAddr__PADI_Z
+               (undefined8 param_1,longlong param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_26();
+  undefined8 uVar1;
+  int iVar3;
+  longlong lVar2;
+  undefined2 uVar4;
+  longlong lVar5;
+  undefined1 auStack_50 [80];
+  
+  uVar1 = __savegprlr_26();
+  lVar5 = param_2 + param_3;
+  iVar3 = _getXNAddr_bdCommonAddr__QBAABUXNADDR__XZ();
+  iVar3 = XNetInAddrToString(*(undefined4 *)(iVar3 + 4),auStack_50,0x16);
+  if (iVar3 == 0) {
+    lVar2 = _bdSnprintf__YAHPADIPBDZZ(param_2,lVar5 - param_2,0xffffffff822111b0,auStack_50);
+    if ((int)lVar2 < 1) {
+      param_2 = lVar5 + -1;
+      if ((param_3 & 0xffffffff) != 0) {
+        *(undefined1 *)param_2 = 0;
+      }
+    }
+    else {
+      param_2 = lVar2 + param_2;
+    }
+  }
+  uVar4 = _getPort_bdCommonAddr__QBAGXZ(uVar1);
+  uVar1 = _getTitleId_bdCommonAddr__QBAIXZ(uVar1);
+  lVar2 = _bdSnprintf__YAHPADIPBDZZ(param_2,lVar5 - param_2,0xffffffff82211194,uVar4,uVar1);
+  if ((int)lVar2 < 1) {
+    lVar2 = lVar5 + -1;
+    if ((param_3 & 0xffffffff) != 0) {
+      *(undefined1 *)lVar2 = 0;
+    }
+  }
+  else {
+    lVar2 = lVar2 + param_2;
+  }
+  __restgprlr_26((lVar2 - lVar5) + param_3);
+  return;
 }
 
 
-// 82C10DC8  getInfo  (line unknown)
+// 82C10DC8  ?getInfo@bdCommonAddrInfo@@SAIV?$bdReference@VbdCommonAddr@@@@PADI@Z  (line unknown)
 
-/* public: static unsigned int __cdecl bdCommonAddrInfo::getInfo(class bdReference<class
-   bdCommonAddr>,char *,unsigned int) */
-
-uint bdCommonAddrInfo::getInfo(void)
+void _getInfo_bdCommonAddrInfo__SAIV__bdReference_VbdCommonAddr____PADI_Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  int *piVar1;
+  undefined8 uVar2;
+  
+  piVar1 = (int *)__savegprlr_29();
+  uVar2 = 0;
+  if (*piVar1 != 0) {
+    uVar2 = _getInfo_bdCommonAddrInfo__SAIABVbdCommonAddr__PADI_Z();
+  }
+  __1__bdReference_VbdCommonAddr____QAA_XZ(piVar1);
+  __restgprlr_29(uVar2);
+  return;
 }
 
 

@@ -2,26 +2,24 @@
 
 // 82C36150  ??0bdUCDPublicKeyInfo@@QAA@XZ  (line unknown)
 
-void __0bdUCDPublicKeyInfo__QAA_XZ(undefined4 *param_1)
+undefined4 * __0bdUCDPublicKeyInfo__QAA_XZ(undefined4 *param_1)
 
 {
   __0bdTaskResult__QAA_XZ();
   param_1[1] = 0;
   *param_1 = &bdUCDPublicKeyInfo::_vftable_;
-                    /* WARNING: Subroutine does not return */
   memset(param_1 + 2,0,0x8c);
+  return param_1;
 }
 
 
-// 82C361A8  ~bdUCDPublicKeyInfo  (line unknown)
+// 82C361A8  ??1bdUCDPublicKeyInfo@@UAA@XZ  (line unknown)
 
-/* public: virtual __cdecl bdUCDPublicKeyInfo::~bdUCDPublicKeyInfo(void) */
-
-void __thiscall bdUCDPublicKeyInfo::~bdUCDPublicKeyInfo(bdUCDPublicKeyInfo *this)
+void __1bdUCDPublicKeyInfo__UAA_XZ(bdTaskResult *param_1)
 
 {
-  *(undefined ***)this = &_vftable_;
-  bdTaskResult::~bdTaskResult((bdTaskResult *)this);
+  *(undefined ***)param_1 = &bdUCDPublicKeyInfo::_vftable_;
+  bdTaskResult::~bdTaskResult(param_1);
   return;
 }
 
@@ -54,11 +52,27 @@ bdUCDPublicKeyInfo::_scalar_deleting_destructor_(bdUCDPublicKeyInfo *this,uint p
 
 // 82C36220  ?deserialize@bdUCDPublicKeyInfo@@UAA_NV?$bdReference@VbdByteBuffer@@@@@Z  (line unknown)
 
-void _deserialize_bdUCDPublicKeyInfo__UAA_NV__bdReference_VbdByteBuffer_____Z(void)
+void _deserialize_bdUCDPublicKeyInfo__UAA_NV__bdReference_VbdByteBuffer_____Z
+               (undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  int iVar2;
+  ulonglong uVar1;
+  undefined1 local_40 [64];
+  
+  iVar2 = __savegprlr_27();
+  uVar1 = _readBlob_bdByteBuffer__QAA_NQAEAAI_Z(*(undefined4 *)param_2,iVar2 + 8,local_40);
+  if ((uVar1 & 0xff) != 0) {
+    if (*(int *)(iVar2 + 4) == 0) {
+      uVar1 = 0;
+    }
+    else {
+      uVar1 = _setPublicKey_bdUCD__QAA_NPBEK_Z(*(int *)(iVar2 + 4),iVar2 + 8,0x8c);
+    }
+  }
+  __1__bdReference_VbdByteBuffer____QAA_XZ(param_2);
+  __restgprlr_27(uVar1);
+  return;
 }
 
 

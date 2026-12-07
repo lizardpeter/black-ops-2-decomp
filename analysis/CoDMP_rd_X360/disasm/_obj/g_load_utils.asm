@@ -482,7 +482,7 @@ LAB_826a42b0:
   826A42C4  7D8803A6             mtspr LR,r12
   826A42C8  4E800020             blr
 
-; 826A42D0  vtos  (line unknown)
+; 826A42D0  ?vtos@@YAPADABTvec3_t@@@Z  (line unknown)
   826A42D0  7D8802A6             mfspr r12,LR
   826A42D4  9181FFF8             stw r12,-0x8(r1)
   826A42D8  9421FF80             stwu r1,-0x80(r1)

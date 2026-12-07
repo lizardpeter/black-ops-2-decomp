@@ -3,3 +3,81 @@
 ; 82B673F8  SetFilePointerEx  (line unknown)
   82B673F8  7D8802A6             mfspr r12,LR
   82B673FC  48199639             bl 0x82d00a34
+  82B67400  9421FF30             stwu r1,-0xd0(r1)
+  82B67404  7C7E1B78             or r30,r3,r3
+  82B67408  7C9C2378             or r28,r4,r4
+  82B6740C  7CBB2B78             or r27,r5,r5
+  82B67410  7CDF3378             or r31,r6,r6
+  82B67414  7DAD6B78             or r13,r13,r13
+  82B67418  3FA082EB             lis r29,-0x7d15
+  82B6741C  2B1F0001             cmplwi cr6,r31,0x1
+  82B67420  4198007C             blt cr6,0x82b6749c
+  82B67424  419A0044             beq cr6,0x82b67468
+  82B67428  2B1F0003             cmplwi cr6,r31,0x3
+  82B6742C  4098003C             bge cr6,0x82b67468
+  82B67430  817D46E0             lwz r11,0x46e0(r29)
+  82B67434  38E00022             li r7,0x22
+  82B67438  38C00038             li r6,0x38
+  82B6743C  38A10060             addi r5,r1,0x60
+  82B67440  38810058             addi r4,r1,0x58
+  82B67444  7FC3F378             or r3,r30,r30
+  82B67448  816B0020             lwz r11,0x20(r11)
+  82B6744C  7D6903A6             mtspr CTR,r11
+  82B67450  4E800421             bctrl
+  82B67454  2C030000             cmpwi r3,0x0
+  82B67458  418000A8             blt 0x82b67500
+  82B6745C  E9610088             ld r11,0x88(r1)
+LAB_82b67460:
+  82B67460  7D6BE214             add r11,r11,r28
+  82B67464  4800003C             b 0x82b674a0
+LAB_82b67468:
+  82B67468  817D46E0             lwz r11,0x46e0(r29)
+  82B6746C  38E0000E             li r7,0xe
+  82B67470  38C00008             li r6,0x8
+  82B67474  38A10050             addi r5,r1,0x50
+  82B67478  38810058             addi r4,r1,0x58
+  82B6747C  7FC3F378             or r3,r30,r30
+  82B67480  816B0020             lwz r11,0x20(r11)
+  82B67484  7D6903A6             mtspr CTR,r11
+  82B67488  4E800421             bctrl
+  82B6748C  2C030000             cmpwi r3,0x0
+  82B67490  41800070             blt 0x82b67500
+  82B67494  E9610050             ld r11,0x50(r1)
+  82B67498  4BFFFFC8             b 0x82b67460
+LAB_82b6749c:
+  82B6749C  7F8BE378             or r11,r28,r28
+LAB_82b674a0:
+  82B674A0  F9610050             std r11,0x50(r1)
+  82B674A4  2F2B0000             cmpdi cr6,r11,0x0
+  82B674A8  40980010             bge cr6,0x82b674b8
+  82B674AC  38600083             li r3,0x83
+  82B674B0  4800A3A1             bl 0x82b71850
+  82B674B4  48000050             b 0x82b67504
+LAB_82b674b8:
+  82B674B8  817D46E0             lwz r11,0x46e0(r29)
+  82B674BC  38E0000E             li r7,0xe
+  82B674C0  38C00008             li r6,0x8
+  82B674C4  38A10050             addi r5,r1,0x50
+  82B674C8  38810058             addi r4,r1,0x58
+  82B674CC  7FC3F378             or r3,r30,r30
+  82B674D0  816B0024             lwz r11,0x24(r11)
+  82B674D4  7D6903A6             mtspr CTR,r11
+  82B674D8  4E800421             bctrl
+  82B674DC  2C030000             cmpwi r3,0x0
+  82B674E0  41800020             blt 0x82b67500
+  82B674E4  2B1B0000             cmplwi cr6,r27,0x0
+  82B674E8  419A000C             beq cr6,0x82b674f4
+  82B674EC  E9610050             ld r11,0x50(r1)
+  82B674F0  F97B0000             std r11,0x0(r27)
+LAB_82b674f4:
+  82B674F4  7DCE7378             or r14,r14,r14
+  82B674F8  38600001             li r3,0x1
+  82B674FC  48000010             b 0x82b6750c
+LAB_82b67500:
+  82B67500  4800A399             bl 0x82b71898
+LAB_82b67504:
+  82B67504  7DCE7378             or r14,r14,r14
+  82B67508  38600000             li r3,0x0
+LAB_82b6750c:
+  82B6750C  382100D0             addi r1,r1,0xd0
+  82B67510  48199574             b 0x82d00a84

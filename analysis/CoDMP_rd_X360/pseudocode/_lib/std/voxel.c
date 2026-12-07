@@ -11,53 +11,223 @@ void __1Voxel_ST__QAA_XZ(void)
 
 // 82FD3908  ?ClosestForegroundVoxel@ST@@YAPAVVoxel@1@PBU__vector4@@PAV21@IMII@Z  (line unknown)
 
-void _ClosestForegroundVoxel_ST__YAPAVVoxel_1_PBU__vector4__PAV21_IMII_Z(void)
+void _ClosestForegroundVoxel_ST__YAPAVVoxel_1_PBU__vector4__PAV21_IMII_Z
+               (undefined8 param_1,longlong param_2,ulonglong param_3,undefined8 param_4,
+               ulonglong param_5,ulonglong param_6)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  undefined8 in_r0;
+  uint uVar2;
+  int iVar3;
+  longlong lVar1;
+  double dVar4;
+  double extraout_f1;
+  double dVar5;
+  undefined1 auVar6 [16];
+  undefined4 local_50;
+  
+  uVar2 = __savegprlr_27();
+  dVar5 = extraout_f1;
+  if (((param_3 & 0xffffffff) == 0) &&
+     (iVar3 = _CrtDbgReportW(2,0xffffffff821f2c50,0x2e,0,0xffffffff821f2ce8), iVar3 == 1)) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  lVar1 = 0;
+  dVar4 = 3.4028234663852886e+38;
+  do {
+    dataCacheBlockTouch(param_2);
+    if ((*(ushort *)((uint)param_2 + 0xe) & param_6) == (param_5 & 0xffffffff)) {
+      auVar6 = vectorSubtractFloatingPoint
+                         (*(undefined1 (*) [16])(uVar2 & 0xfffffff0),
+                          *(undefined1 (*) [16])((uint)param_2 & 0xfffffff0));
+      auVar6 = vectorDotProduct3FloatingPoint(auVar6,auVar6);
+      local_50 = auVar6._0_4_;
+      if ((double)local_50 < dVar4) {
+        lVar1 = param_2;
+        dVar4 = (double)local_50;
+      }
+    }
+    param_3 = param_3 - 1;
+    param_2 = param_2 + 0x10;
+  } while (param_3 != 0);
+  if (dVar5 < dVar4) {
+    lVar1 = 0;
+  }
+  __restgprlr_27(lVar1);
+  return;
 }
 
 
 // 82FD39D8  ?ClosestForegroundVoxelNotInIsland@ST@@YAPAVVoxel@1@PBU__vector4@@PAV21@IMIII@Z  (line unknown)
 
-void _ClosestForegroundVoxelNotInIsland_ST__YAPAVVoxel_1_PBU__vector4__PAV21_IMIII_Z(void)
+void _ClosestForegroundVoxelNotInIsland_ST__YAPAVVoxel_1_PBU__vector4__PAV21_IMIII_Z
+               (undefined8 param_1,longlong param_2,ulonglong param_3,undefined8 param_4,
+               ulonglong param_5,ulonglong param_6,ulonglong param_7)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_26();
+  uint uVar1;
+  undefined8 in_r0;
+  uint uVar3;
+  int iVar4;
+  longlong lVar2;
+  double dVar5;
+  double extraout_f1;
+  double dVar6;
+  undefined1 auVar7 [16];
+  undefined4 local_50;
+  
+  uVar3 = __savegprlr_26();
+  dVar6 = extraout_f1;
+  if (((param_3 & 0xffffffff) == 0) &&
+     (iVar4 = _CrtDbgReportW(2,0xffffffff821f2c50,0x57,0,0xffffffff821f2ce8), iVar4 == 1)) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  lVar2 = 0;
+  dVar5 = 3.4028234663852886e+38;
+  do {
+    uVar1 = (uint)param_2;
+    if (((*(ushort *)(uVar1 + 0xe) & param_6) == (param_5 & 0xffffffff)) &&
+       ((ulonglong)*(ushort *)(uVar1 + 0xc) != (param_7 & 0xffffffff))) {
+      auVar7 = vectorSubtractFloatingPoint
+                         (*(undefined1 (*) [16])(uVar3 & 0xfffffff0),
+                          *(undefined1 (*) [16])(uVar1 & 0xfffffff0));
+      auVar7 = vectorDotProduct3FloatingPoint(auVar7,auVar7);
+      local_50 = auVar7._0_4_;
+      if ((double)local_50 < dVar5) {
+        lVar2 = param_2;
+        dVar5 = (double)local_50;
+      }
+    }
+    param_3 = param_3 - 1;
+    param_2 = param_2 + 0x10;
+  } while (param_3 != 0);
+  if (dVar6 < dVar5) {
+    lVar2 = 0;
+  }
+  __restgprlr_26(lVar2);
+  return;
 }
 
 
 // 82FD3AB0  ?ClosestForegroundVoxelInAnIsland@ST@@YAPAVVoxel@1@PBU__vector4@@PAV21@IMI@Z  (line unknown)
 
-void _ClosestForegroundVoxelInAnIsland_ST__YAPAVVoxel_1_PBU__vector4__PAV21_IMI_Z(void)
+void _ClosestForegroundVoxelInAnIsland_ST__YAPAVVoxel_1_PBU__vector4__PAV21_IMI_Z
+               (undefined8 param_1,longlong param_2,ulonglong param_3,undefined8 param_4,
+               ulonglong param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  undefined8 in_r0;
+  uint uVar2;
+  int iVar3;
+  longlong lVar1;
+  double dVar4;
+  double extraout_f1;
+  double dVar5;
+  undefined1 auVar6 [16];
+  undefined4 local_40;
+  
+  uVar2 = __savegprlr_28();
+  dVar5 = extraout_f1;
+  if (((param_3 & 0xffffffff) == 0) &&
+     (iVar3 = _CrtDbgReportW(2,0xffffffff821f2c50,0x7e,0,0xffffffff821f2ce8), iVar3 == 1)) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  lVar1 = 0;
+  dVar4 = 3.4028234663852886e+38;
+  do {
+    if ((ulonglong)*(ushort *)((uint)param_2 + 0xc) == (param_5 & 0xffffffff)) {
+      auVar6 = vectorSubtractFloatingPoint
+                         (*(undefined1 (*) [16])(uVar2 & 0xfffffff0),
+                          *(undefined1 (*) [16])((uint)param_2 & 0xfffffff0));
+      auVar6 = vectorDotProduct3FloatingPoint(auVar6,auVar6);
+      local_40 = auVar6._0_4_;
+      if ((double)local_40 < dVar4) {
+        lVar1 = param_2;
+        dVar4 = (double)local_40;
+      }
+    }
+    param_3 = param_3 - 1;
+    param_2 = param_2 + 0x10;
+  } while (param_3 != 0);
+  if (dVar5 < dVar4) {
+    lVar1 = 0;
+  }
+  __restgprlr_28(lVar1);
+  return;
 }
 
 
 // 82FD3B70  ?ClosestForegroundVoxelInAnIslandWithFlags@ST@@YAPAVVoxel@1@PBU__vector4@@PAV21@IMIII@Z  (line unknown)
 
-void _ClosestForegroundVoxelInAnIslandWithFlags_ST__YAPAVVoxel_1_PBU__vector4__PAV21_IMIII_Z(void)
+void _ClosestForegroundVoxelInAnIslandWithFlags_ST__YAPAVVoxel_1_PBU__vector4__PAV21_IMIII_Z
+               (undefined8 param_1,longlong param_2,ulonglong param_3,undefined8 param_4,
+               ulonglong param_5,ulonglong param_6,ulonglong param_7)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_26();
+  uint uVar1;
+  undefined8 in_r0;
+  uint uVar3;
+  int iVar4;
+  longlong lVar2;
+  double dVar5;
+  double extraout_f1;
+  double dVar6;
+  undefined1 auVar7 [16];
+  undefined4 local_50;
+  
+  uVar3 = __savegprlr_26();
+  dVar6 = extraout_f1;
+  if (((param_3 & 0xffffffff) == 0) &&
+     (iVar4 = _CrtDbgReportW(2,0xffffffff821f2c50,0xa5,0,0xffffffff821f2ce8), iVar4 == 1)) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  lVar2 = 0;
+  dVar5 = 3.4028234663852886e+38;
+  do {
+    uVar1 = (uint)param_2;
+    if (((*(ushort *)(uVar1 + 0xe) & param_6) == (param_5 & 0xffffffff)) &&
+       ((ulonglong)*(ushort *)(uVar1 + 0xc) == (param_7 & 0xffffffff))) {
+      auVar7 = vectorSubtractFloatingPoint
+                         (*(undefined1 (*) [16])(uVar3 & 0xfffffff0),
+                          *(undefined1 (*) [16])(uVar1 & 0xfffffff0));
+      auVar7 = vectorDotProduct3FloatingPoint(auVar7,auVar7);
+      local_50 = auVar7._0_4_;
+      if ((double)local_50 < dVar5) {
+        lVar2 = param_2;
+        dVar5 = (double)local_50;
+      }
+    }
+    param_3 = param_3 - 1;
+    param_2 = param_2 + 0x10;
+  } while (param_3 != 0);
+  if (dVar6 < dVar5) {
+    lVar2 = 0;
+  }
+  __restgprlr_26(lVar2);
+  return;
 }
 
 
 // 82FD3C48  ?ClearData@Voxel@ST@@QAAXXZ  (line unknown)
 
-/* WARNING: Control flow encountered bad instruction data */
-
-void _ClearData_Voxel_ST__QAAXXZ(void)
+void _ClearData_Voxel_ST__QAAXXZ(uint param_1)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  undefined4 *puVar1;
+  undefined8 in_r0;
+  int iVar2;
+  
+  puVar1 = (undefined4 *)(param_1 & 0xfffffff0);
+  *puVar1 = 0;
+  puVar1[1] = 0;
+  puVar1[2] = 0;
+  puVar1[3] = 0;
+  if ((*(short *)(param_1 + 0xc) != 0) &&
+     (iVar2 = _CrtDbgReportW(2,0xffffffff821f2c50,0x1f,0,0xffffffff821f2d00), iVar2 == 1)) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  *(undefined2 *)(param_1 + 0xe) = 8;
+  return;
 }
 
 

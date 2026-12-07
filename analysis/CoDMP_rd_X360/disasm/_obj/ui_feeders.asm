@@ -327,7 +327,7 @@ LAB_828ddef4:
   828DDEFC  7D8803A6             mtspr LR,r12
   828DDF00  4E800020             blr
 
-; 828DDF08  UI_FeederItemText  (line unknown)
+; 828DDF08  ?UI_FeederItemText@@YAPBDW4LocalClientNum_t@@W4UIContextIndex_t@@PAUitemDef_s@@MHHPAPAUMaterial@@PAM@Z  (line unknown)
   828DDF08  7D8802A6             mfspr r12,LR
   828DDF0C  9181FFF8             stw r12,-0x8(r1)
   828DDF10  9421FF80             stwu r1,-0x80(r1)
@@ -480,7 +480,7 @@ LAB_828de11c:
   828DE124  7D8803A6             mtspr LR,r12
   828DE128  4E800020             blr
 
-; 828DE130  UI_FeederItemText_Servers  (line unknown)
+; 828DE130  ?UI_FeederItemText_Servers@@YAPBDW4LocalClientNum_t@@W4UIContextIndex_t@@HHPAPAUMaterial@@@Z  (line unknown)
   828DE130  7D8802A6             mfspr r12,LR
   828DE134  9181FFF8             stw r12,-0x8(r1)
   828DE138  FBE1FFF0             std r31,-0x10(r1)

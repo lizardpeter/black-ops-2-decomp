@@ -252,8 +252,122 @@ void _cancelProbes_bdQoSProbe__QAAXXZ(uint param_1)
 void _pump_bdQoSProbe__QAAXXZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  int iVar1;
+  uint uVar3;
+  int *piVar4;
+  uint uVar5;
+  char cVar7;
+  undefined8 uVar2;
+  int iVar6;
+  int local_90;
+  int local_8c;
+  int local_88;
+  uint *local_84;
+  uint local_80;
+  undefined1 auStack_70 [12];
+  float local_64;
+  uint local_60;
+  uint local_5c;
+  undefined1 local_58;
+  uint local_54;
+  uint local_50;
+  undefined1 auStack_4c [4];
+  undefined1 *local_48;
+  int local_44;
+  int local_40;
+  longlong local_38;
+  undefined4 local_30;
+  
+  uVar3 = __savegprlr_28();
+  local_90 = _getHeadPosition___bdLinkedList_PAUbdQoSProbeEntryWrapper_bdQoSProbe____QBAPAXXZ
+                       ((ulonglong)uVar3 + 4);
+  do {
+    while( true ) {
+      if (local_90 == 0) {
+        __restgprlr_28();
+        return;
+      }
+      piVar4 = (int *)_getAt___bdLinkedList_PAUbdQoSProbeEntryWrapper_bdQoSProbe____QAAAAPAUbdQoSProbeEntryWrapper_bdQoSProbe__QAX_Z
+                                ((ulonglong)uVar3 + 4,local_90);
+      local_88 = *piVar4;
+      local_84 = *(uint **)(local_88 + 0xc);
+      local_8c = *local_84 - local_84[1];
+      if (local_8c != *(int *)(local_88 + 0x14)) break;
+      _forward___bdLinkedList_PAUbdQoSProbeEntryWrapper_bdQoSProbe____QAAAAPAUbdQoSProbeEntryWrapper_bdQoSProbe__AAPAX_Z
+                ((ulonglong)uVar3 + 4,&local_90);
+    }
+    uVar5 = _getSize___bdArray_V__bdReference_VbdCommonAddr______QBAIXZ(local_88);
+    _bdHandleAssert__YAX_NQBD11I1ZZ
+              (uVar5 == *local_84,0xffffffff82293c58,0xffffffff82293c20,0xffffffff82293c0c,0x9f,
+               0xffffffff82293bd8);
+    for (local_80 = 0; local_80 < *local_84; local_80 = local_80 + 1) {
+      if (((local_84[local_80 * 6 + 2] & 0x1000000) == 0) ||
+         ((local_84[local_80 * 6 + 2] & 0x2000000) == 0)) {
+LAB_831fe7c8:
+        if (((local_84[local_80 * 6 + 2] & 0x1000000) != 0) &&
+           ((local_84[local_80 * 6 + 2] & 0x2000000) == 0)) {
+          __A__bdArray_V__bdReference_VbdCommonAddr______QAAAAV__bdReference_VbdCommonAddr____I_Z
+                    (local_88,local_80);
+          cVar7 = _notNull___bdReference_VbdCommonAddr____QBA_NXZ();
+          if (cVar7 != '\0') {
+            local_48 = auStack_4c;
+            uVar2 = __A__bdArray_V__bdReference_VbdCommonAddr______QAAAAV__bdReference_VbdCommonAddr____I_Z
+                              (local_88,local_80);
+            uVar2 = ____0VbdCommonAddr_____bdReference_VbdCommonAddr____QAA_AAV0__Z(local_48,uVar2);
+            (**(code **)(**(int **)(local_88 + 0x10) + 8))(*(undefined4 *)(local_88 + 0x10),uVar2);
+            uVar2 = __A__bdArray_V__bdReference_VbdCommonAddr______QAAAAV__bdReference_VbdCommonAddr____I_Z
+                              (local_88,local_80);
+            __4__bdReference_VbdCommonAddr____QAAXPAVbdCommonAddr___Z(uVar2,0);
+            *(int *)(local_88 + 0x14) = *(int *)(local_88 + 0x14) + 1;
+          }
+        }
+      }
+      else {
+        __A__bdArray_V__bdReference_VbdCommonAddr______QAAAAV__bdReference_VbdCommonAddr____I_Z
+                  (local_88,local_80);
+        cVar7 = _notNull___bdReference_VbdCommonAddr____QBA_NXZ();
+        if (cVar7 == '\0') goto LAB_831fe7c8;
+        __0bdQoSProbeInfo__QAA_XZ(auStack_70);
+        uVar2 = __A__bdArray_V__bdReference_VbdCommonAddr______QAAAAV__bdReference_VbdCommonAddr____I_Z
+                          (local_88,local_80);
+        __4__bdReference_VbdCommonAddr____QAAABV0_ABV0__Z(auStack_70,uVar2);
+        local_58 = (local_84[local_80 * 6 + 2] & 0x4000000) != 0;
+        local_54 = local_84[local_80 * 6 + 7];
+        local_50 = local_84[local_80 * 6 + 6];
+        local_38 = (longlong)(int)(uint)*(ushort *)((int)local_84 + local_80 * 0x18 + 0x16);
+        local_64 = (float)local_38 / 1000.0;
+        local_5c = (uint)*(ushort *)((int)local_84 + local_80 * 0x18 + 0xe);
+        local_60 = local_84[local_80 * 6 + 4];
+        (**(code **)(**(int **)(local_88 + 0x10) + 4))(*(undefined4 *)(local_88 + 0x10),auStack_70);
+        uVar2 = __A__bdArray_V__bdReference_VbdCommonAddr______QAAAAV__bdReference_VbdCommonAddr____I_Z
+                          (local_88,local_80);
+        __4__bdReference_VbdCommonAddr____QAAXPAVbdCommonAddr___Z(uVar2,0);
+        *(int *)(local_88 + 0x14) = *(int *)(local_88 + 0x14) + 1;
+        __1bdQoSProbeInfo__QAA_XZ(auStack_70);
+      }
+    }
+    _bdHandleAssert__YAX_NQBD11I1ZZ
+              (local_8c == *(int *)(local_88 + 0x14),0xffffffff82293cec,0xffffffff82293cb4,
+               0xffffffff82293ca0,199,0xffffffff82293c84);
+    iVar1 = local_88;
+    iVar6 = _getSize___bdArray_V__bdReference_VbdCommonAddr______QBAIXZ(local_88);
+    if (*(int *)(iVar1 + 0x14) == iVar6) {
+      local_40 = local_88;
+      local_44 = local_88;
+      if (local_88 == 0) {
+        local_30 = 0;
+      }
+      else {
+        local_30 = ___GbdQoSProbeEntryWrapper_bdQoSProbe__QAAPAXI_Z(local_88,1);
+      }
+      _removeAt___bdLinkedList_PAUbdQoSProbeEntryWrapper_bdQoSProbe____QAAXAAPAX_Z
+                ((ulonglong)uVar3 + 4,&local_90);
+    }
+    else {
+      _forward___bdLinkedList_PAUbdQoSProbeEntryWrapper_bdQoSProbe____QAAAAPAUbdQoSProbeEntryWrapper_bdQoSProbe__AAPAX_Z
+                ((ulonglong)uVar3 + 4,&local_90);
+    }
+  } while( true );
 }
 
 
@@ -750,11 +864,20 @@ void __1__bdArray_V__bdReference_VbdCommonAddr______QAA_XZ(undefined4 param_1)
 
 // 831FF5A8  ??A?$bdArray@V?$bdReference@VbdCommonAddr@@@@@@QAAAAV?$bdReference@VbdCommonAddr@@@@I@Z  (line unknown)
 
-void __A__bdArray_V__bdReference_VbdCommonAddr______QAAAAV__bdReference_VbdCommonAddr____I_Z(void)
+void __A__bdArray_V__bdReference_VbdCommonAddr______QAAAAV__bdReference_VbdCommonAddr____I_Z
+               (undefined8 param_1,uint param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  uint *puVar2;
+  undefined8 uVar1;
+  
+  puVar2 = (uint *)__savegprlr_28();
+  uVar1 = _rangeCheck___bdArray_V__bdReference_VbdCommonAddr______QBA_NI_Z(puVar2,param_2);
+  _bdHandleAssert__YAX_NQBD11I1ZZ
+            (uVar1,0xffffffff82139684,0xffffffff82139694,0xffffffff82294838,0x68,0xffffffff82139704)
+  ;
+  __restgprlr_28((ulonglong)*puVar2 + ((ulonglong)param_2 & 0x3fffffff) * 4);
+  return;
 }
 
 
@@ -869,17 +992,14 @@ int _forward___bdLinkedList_PAUbdQoSProbeEntryWrapper_bdQoSProbe____QAAAAPAUbdQo
 }
 
 
-// 831FF7C8  getAt  (line unknown)
+// 831FF7C8  ?getAt@?$bdLinkedList@PAUbdQoSProbeEntryWrapper@bdQoSProbe@@@@QAAAAPAUbdQoSProbeEntryWrapper@bdQoSProbe@@QAX@Z  (line unknown)
 
-/* public: struct bdQoSProbe::bdQoSProbeEntryWrapper * & __cdecl bdLinkedList<struct
-   bdQoSProbe::bdQoSProbeEntryWrapper *>::getAt(void * const) */
-
-bdQoSProbeEntryWrapper ** __thiscall
-bdLinkedList<bdQoSProbe::bdQoSProbeEntryWrapper*>::getAt
-          (bdLinkedList<bdQoSProbe::bdQoSProbeEntryWrapper*> *this,void *param_1)
+undefined4
+_getAt___bdLinkedList_PAUbdQoSProbeEntryWrapper_bdQoSProbe____QAAAAPAUbdQoSProbeEntryWrapper_bdQoSProbe__QAX_Z
+          (undefined8 param_1,undefined4 param_2)
 
 {
-  return param_1;
+  return param_2;
 }
 
 
@@ -1029,11 +1149,19 @@ void __1__bdArray_VbdQoSRemoteAddr____QAA_XZ(undefined4 param_1)
 
 // 831FFAC8  ??A?$bdArray@VbdQoSRemoteAddr@@@@QBAABVbdQoSRemoteAddr@@I@Z  (line unknown)
 
-void __A__bdArray_VbdQoSRemoteAddr____QBAABVbdQoSRemoteAddr__I_Z(void)
+void __A__bdArray_VbdQoSRemoteAddr____QBAABVbdQoSRemoteAddr__I_Z(undefined8 param_1,uint param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  uint *puVar2;
+  undefined8 uVar1;
+  
+  puVar2 = (uint *)__savegprlr_28();
+  uVar1 = _rangeCheck___bdArray_VbdQoSRemoteAddr____QBA_NI_Z(puVar2,param_2);
+  _bdHandleAssert__YAX_NQBD11I1ZZ
+            (uVar1,0xffffffff82139684,0xffffffff82139694,0xffffffff82294878,0x70,0xffffffff82139704)
+  ;
+  __restgprlr_28((ulonglong)*puVar2 + (ulonglong)param_2 * 0x1c);
+  return;
 }
 
 
@@ -1421,14 +1549,12 @@ void _clear___bdArray_VbdQoSRemoteAddr____QAAXXZ(undefined4 *param_1)
 }
 
 
-// 83200330  rangeCheck  (line unknown)
+// 83200330  ?rangeCheck@?$bdArray@VbdQoSRemoteAddr@@@@QBA_NI@Z  (line unknown)
 
-/* public: bool __cdecl bdArray<class bdQoSRemoteAddr>::rangeCheck(unsigned int)const  */
-
-bool __thiscall bdArray<bdQoSRemoteAddr>::rangeCheck(bdArray<bdQoSRemoteAddr> *this,uint param_1)
+byte _rangeCheck___bdArray_VbdQoSRemoteAddr____QBA_NI_Z(int param_1,uint param_2)
 
 {
-  return (bool)(-(param_1 < *(uint *)(this + 8)) & 1);
+  return -(param_2 < *(uint *)(param_1 + 8)) & 1;
 }
 
 

@@ -15,10 +15,10 @@ void png_create_struct(undefined4 param_1)
 
 // 827E72D0  png_create_struct_2  (line unknown)
 
-undefined4 png_create_struct_2(int param_1,code *param_2,undefined4 param_3)
+void * png_create_struct_2(int param_1,code *param_2,undefined4 param_3)
 
 {
-  void *pvVar1;
+  void *_Dst;
   int iStack00000014;
   code *pcStack0000001c;
   undefined4 uStack00000024;
@@ -32,7 +32,7 @@ undefined4 png_create_struct_2(int param_1,code *param_2,undefined4 param_3)
   }
   else {
     if (param_1 != 1) {
-      return 0;
+      return (void *)0x0;
     }
     local_7dc = 0x7c0;
   }
@@ -40,22 +40,20 @@ undefined4 png_create_struct_2(int param_1,code *param_2,undefined4 param_3)
   pcStack0000001c = param_2;
   uStack00000024 = param_3;
   if (param_2 == (code *)0x0) {
-    pvVar1 = malloc(local_7dc);
-    if (pvVar1 != (void *)0x0) {
-                    /* WARNING: Subroutine does not return */
-      memset(pvVar1,0,local_7dc);
+    _Dst = malloc(local_7dc);
+    if (_Dst != (void *)0x0) {
+      memset(_Dst,0,local_7dc);
     }
   }
   else {
     local_10 = auStack_7d0;
     uStack_78 = param_3;
-    pvVar1 = (void *)(*param_2)(local_10,local_7dc);
-    if (pvVar1 != (void *)0x0) {
-                    /* WARNING: Subroutine does not return */
-      memset(pvVar1,0,local_7dc);
+    _Dst = (void *)(*param_2)(local_10,local_7dc);
+    if (_Dst != (void *)0x0) {
+      memset(_Dst,0,local_7dc);
     }
   }
-  return 0;
+  return _Dst;
 }
 
 
@@ -103,7 +101,7 @@ void png_destroy_struct_2(void *param_1,code *param_2,undefined4 param_3)
 
 // 827E7460  png_calloc  (line unknown)
 
-undefined4 png_calloc(undefined4 param_1,size_t param_2)
+void * png_calloc(undefined4 param_1,size_t param_2)
 
 {
   void *_Dst;
@@ -114,10 +112,9 @@ undefined4 png_calloc(undefined4 param_1,size_t param_2)
   sStack0000001c = param_2;
   _Dst = (void *)png_malloc(param_1,param_2);
   if (_Dst != (void *)0x0) {
-                    /* WARNING: Subroutine does not return */
     memset(_Dst,0,sStack0000001c);
   }
-  return 0;
+  return _Dst;
 }
 
 

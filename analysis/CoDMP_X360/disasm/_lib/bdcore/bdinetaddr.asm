@@ -44,7 +44,7 @@
   82C12B0C  91630000             stw r11,0x0(r3)
   82C12B10  4E800020             blr
 
-; 82C12B18  isValid  (line unknown)
+; 82C12B18  ?isValid@bdInetAddr@@QBA_NXZ  (line unknown)
   82C12B18  7D8802A6             mfspr r12,LR
   82C12B1C  9181FFF8             stw r12,-0x8(r1)
   82C12B20  FBE1FFF0             std r31,-0x10(r1)

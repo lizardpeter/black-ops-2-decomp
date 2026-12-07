@@ -2,11 +2,62 @@
 
 // 82D090B0  vfscanf  (line unknown)
 
-void vfscanf(void)
+void vfscanf(undefined8 param_1,longlong param_2,longlong param_3,undefined8 param_4,
+            undefined8 param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_25();
+  code *pcVar2;
+  int *piVar3;
+  ulonglong uVar1;
+  uint uVar4;
+  FILE *_File;
+  undefined *puVar5;
+  undefined *puVar6;
+  int iVar7;
+  uint local_50;
+  
+  pcVar2 = (code *)__savegprlr_25();
+  _File = (FILE *)param_2;
+  iVar7 = 0;
+  local_50 = 0;
+  if ((param_2 == 0) || (param_3 == param_3 + -1 + (ulonglong)(param_3 == 0))) {
+    piVar3 = _errno();
+    *piVar3 = 0x16;
+    _invalid_parameter_noinfo();
+    uVar1 = 0xffffffffffffffff;
+    goto LAB_82d0920c;
+  }
+  _lock_file(_File);
+  if ((_File->_flag & 0x40U) == 0) {
+    uVar4 = _fileno(_File);
+    if ((uVar4 == 0xffffffff) || (uVar4 == 0xfffffffe)) {
+      puVar5 = &__badioinfo;
+    }
+    else {
+      puVar5 = (undefined *)((&__pioinfo)[(int)uVar4 >> 5] + (uVar4 & 0x1f) * 0x48);
+    }
+    puVar6 = &__badioinfo;
+    if ((puVar5[0x28] & 0xfe) == 0) {
+      if ((uVar4 != 0xffffffff) && (uVar4 != 0xfffffffe)) {
+        puVar6 = (undefined *)((&__pioinfo)[(int)uVar4 >> 5] + (uVar4 & 0x1f) * 0x48);
+      }
+      if ((puVar6[0x28] & 1) == 0) goto LAB_82d091d8;
+    }
+    piVar3 = _errno();
+    *piVar3 = 0x16;
+    _invalid_parameter_noinfo();
+    iVar7 = -1;
+    local_50 = 0xffffffff;
+  }
+LAB_82d091d8:
+  if (iVar7 == 0) {
+    local_50 = (*pcVar2)(param_2,param_3,param_4,param_5);
+  }
+  FUN_82d09234();
+  uVar1 = (ulonglong)local_50;
+LAB_82d0920c:
+  __restgprlr_25(uVar1);
+  return;
 }
 
 

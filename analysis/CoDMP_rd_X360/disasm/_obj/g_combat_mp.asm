@@ -4883,3 +4883,116 @@ LAB_82690a60:
   82690A80  F8C10158             std r6,0x158(r1)
   82690A84  F8E10160             std r7,0x160(r1)
   82690A88  F9010168             std r8,0x168(r1)
+  82690A8C  1BE00774             vspltisw128 vr63,0x0
+  82690A90  39610110             addi r11,r1,0x110
+  82690A94  13E059C7             stvx128 vr63,0,r11
+  82690A98  39410110             addi r10,r1,0x110
+  82690A9C  13C050C7             lvx128 vr62,0,r10
+  82690AA0  39210090             addi r9,r1,0x90
+  82690AA4  13C049C7             stvx128 vr62,0,r9
+  82690AA8  388100D0             addi r4,r1,0xd0
+  82690AAC  38610150             addi r3,r1,0x150
+  82690AB0  4BCB8DF1             bl 0x823498a0
+  82690AB4  388100E0             addi r4,r1,0xe0
+  82690AB8  38610160             addi r3,r1,0x160
+  82690ABC  4BCB8DE5             bl 0x823498a0
+  82690AC0  81010144             lwz r8,0x144(r1)
+  82690AC4  80E80000             lwz r7,0x0(r8)
+  82690AC8  90E1010C             stw r7,0x10c(r1)
+LAB_82690acc:
+  82690ACC  3CC0834B             lis r6,-0x7cb5
+  82690AD0  39060F3C             addi r8,r6,0xf3c
+  82690AD4  3CA00280             lis r5,0x280
+  82690AD8  60A7E833             ori r7,r5,0xe833
+  82690ADC  80C1010C             lwz r6,0x10c(r1)
+  82690AE0  38A100E0             addi r5,r1,0xe0
+  82690AE4  388100D0             addi r4,r1,0xd0
+  82690AE8  38610090             addi r3,r1,0x90
+  82690AEC  4823DD25             bl 0x828ce810
+  82690AF0  808100AC             lwz r4,0xac(r1)
+  82690AF4  2F040000             cmpwi cr6,r4,0x0
+  82690AF8  409A0018             bne cr6,0x82690b10
+  82690AFC  806100A4             lwz r3,0xa4(r1)
+  82690B00  546B077A             rlwinm r11,r3,0x0,0x1d,0x1d
+  82690B04  2F0B0000             cmpwi cr6,r11,0x0
+  82690B08  409A0008             bne cr6,0x82690b10
+  82690B0C  48000114             b 0x82690c20
+LAB_82690b10:
+  82690B10  38610090             addi r3,r1,0x90
+  82690B14  48188E8D             bl 0x828199a0
+  82690B18  B06100EC             sth r3,0xec(r1)
+  82690B1C  A14100EC             lhz r10,0xec(r1)
+  82690B20  2F0A03FE             cmpwi cr6,r10,0x3fe
+  82690B24  419A0020             beq cr6,0x82690b44
+  82690B28  A12100EC             lhz r9,0xec(r1)
+  82690B2C  1D09031C             mulli r8,r9,0x31c
+  82690B30  3CE083EB             lis r7,-0x7c15
+  82690B34  38C7A3C0             subi r6,r7,0x5c40
+  82690B38  7CA64214             add r5,r6,r8
+  82690B3C  90A10120             stw r5,0x120(r1)
+  82690B40  4800000C             b 0x82690b4c
+LAB_82690b44:
+  82690B44  38800000             li r4,0x0
+  82690B48  90810120             stw r4,0x120(r1)
+LAB_82690b4c:
+  82690B4C  80610120             lwz r3,0x120(r1)
+  82690B50  90610080             stw r3,0x80(r1)
+  82690B54  38C10100             addi r6,r1,0x100
+  82690B58  C02100A0             lfs f1,0xa0(r1)
+  82690B5C  388100E0             addi r4,r1,0xe0
+  82690B60  386100D0             addi r3,r1,0xd0
+  82690B64  4BCBBD15             bl 0x8234c878
+  82690B68  81610080             lwz r11,0x80(r1)
+  82690B6C  2B0B0000             cmplwi cr6,r11,0x0
+  82690B70  419A00A8             beq cr6,0x82690c18
+  82690B74  A14100EC             lhz r10,0xec(r1)
+  82690B78  81210144             lwz r9,0x144(r1)
+  82690B7C  81090000             lwz r8,0x0(r9)
+  82690B80  7F0A4000             cmpw cr6,r10,r8
+  82690B84  419A0094             beq cr6,0x82690c18
+  82690B88  38A100F0             addi r5,r1,0xf0
+  82690B8C  388100D0             addi r4,r1,0xd0
+  82690B90  38610100             addi r3,r1,0x100
+  82690B94  4BCB9085             bl 0x82349c18
+  82690B98  388100D0             addi r4,r1,0xd0
+  82690B9C  38610100             addi r3,r1,0x100
+  82690BA0  4BCB8D01             bl 0x823498a0
+  82690BA4  A0E100EC             lhz r7,0xec(r1)
+  82690BA8  90E1010C             stw r7,0x10c(r1)
+  82690BAC  80C10080             lwz r6,0x80(r1)
+  82690BB0  88A6016F             lbz r5,0x16f(r6)
+  82690BB4  2F050000             cmpwi cr6,r5,0x0
+  82690BB8  419A005C             beq cr6,0x82690c14
+  82690BBC  A08100B6             lhz r4,0xb6(r1)
+  82690BC0  B081007E             sth r4,0x7e(r1)
+  82690BC4  38600000             li r3,0x0
+  82690BC8  90610074             stw r3,0x74(r1)
+  82690BCC  A16100B4             lhz r11,0xb4(r1)
+  82690BD0  9161006C             stw r11,0x6c(r1)
+  82690BD4  A14100B2             lhz r10,0xb2(r1)
+  82690BD8  91410064             stw r10,0x64(r1)
+  82690BDC  A12100B8             lhz r9,0xb8(r1)
+  82690BE0  9121005C             stw r9,0x5c(r1)
+  82690BE4  8101014C             lwz r8,0x14c(r1)
+  82690BE8  91010054             stw r8,0x54(r1)
+  82690BEC  39400010             li r10,0x10
+  82690BF0  39200000             li r9,0x0
+  82690BF4  3CE0000F             lis r7,0xf
+  82690BF8  60E8423F             ori r8,r7,0x423f
+  82690BFC  38E10100             addi r7,r1,0x100
+  82690C00  38C100F0             addi r6,r1,0xf0
+  82690C04  80A10144             lwz r5,0x144(r1)
+  82690C08  80810144             lwz r4,0x144(r1)
+  82690C0C  80610080             lwz r3,0x80(r1)
+  82690C10  4BFFD741             bl 0x8268e350
+LAB_82690c14:
+  82690C14  48000008             b 0x82690c1c
+LAB_82690c18:
+  82690C18  48000008             b 0x82690c20
+LAB_82690c1c:
+  82690C1C  4BFFFEB0             b 0x82690acc
+LAB_82690c20:
+  82690C20  38210130             addi r1,r1,0x130
+  82690C24  8181FFF8             lwz r12,-0x8(r1)
+  82690C28  7D8803A6             mtspr LR,r12
+  82690C2C  4E800020             blr

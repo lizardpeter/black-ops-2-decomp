@@ -21,23 +21,250 @@ longlong vp8_get_mb_ss_c(int param_1)
 }
 
 
-// 827044A8  vp8_mse16x16_c  (line unknown)
+// 827042C8  vp8_variance4x4_c  (line unknown)
 
-void vp8_mse16x16_c(void)
+void vp8_variance4x4_c(undefined8 param_1,int param_2,byte *param_3,int param_4,undefined4 *param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_17();
+  byte *pbVar1;
+  byte *pbVar2;
+  byte *pbVar3;
+  byte *pbVar4;
+  int iVar5;
+  byte *pbVar6;
+  int iVar7;
+  int iVar8;
+  int iVar9;
+  int iVar10;
+  int iVar11;
+  int iVar12;
+  int iVar13;
+  int iVar14;
+  int iVar15;
+  int iVar16;
+  int iVar17;
+  int iVar18;
+  int iVar19;
+  int iVar20;
+  int iVar21;
+  int iVar22;
+  longlong lVar23;
+  
+  pbVar6 = (byte *)__savegprlr_14();
+  iVar7 = (uint)pbVar6[2] - (uint)param_3[2];
+  pbVar1 = param_3 + param_4 * 2;
+  iVar14 = (uint)*pbVar6 - (uint)*param_3;
+  pbVar2 = pbVar6 + param_2 * 2;
+  iVar9 = (uint)pbVar6[1] - (uint)param_3[1];
+  pbVar3 = pbVar1 + param_4;
+  pbVar4 = pbVar2 + param_2;
+  iVar8 = (uint)pbVar6[3] - (uint)param_3[3];
+  iVar15 = (uint)pbVar6[param_2] - (uint)param_3[param_4];
+  iVar10 = (uint)pbVar6[param_2 + 1] - (uint)param_3[param_4 + 1];
+  iVar16 = (uint)pbVar6[param_2 + 2] - (uint)param_3[param_4 + 2];
+  iVar11 = (uint)pbVar6[param_2 + 3] - (uint)param_3[param_4 + 3];
+  iVar17 = (uint)*pbVar2 - (uint)*pbVar1;
+  iVar12 = (uint)pbVar2[1] - (uint)pbVar1[1];
+  iVar18 = (uint)pbVar2[2] - (uint)pbVar1[2];
+  iVar13 = (uint)pbVar2[3] - (uint)pbVar1[3];
+  iVar19 = (uint)*pbVar4 - (uint)*pbVar3;
+  iVar20 = (uint)pbVar4[1] - (uint)pbVar3[1];
+  iVar21 = (uint)pbVar4[2] - (uint)pbVar3[2];
+  iVar5 = (uint)pbVar4[3] - (uint)pbVar3[3];
+  iVar22 = iVar5 + iVar21 + iVar20 + iVar19 + iVar13 + iVar18 + iVar12 + iVar17 + iVar11 + iVar16 + 
+                                                  iVar10 + iVar15 + iVar8 + iVar7 + iVar9 + iVar14;
+  lVar23 = (longlong)iVar5 * (longlong)iVar5 +
+           (longlong)iVar21 * (longlong)iVar21 +
+           (longlong)iVar20 * (longlong)iVar20 +
+           (longlong)iVar19 * (longlong)iVar19 +
+           (longlong)iVar13 * (longlong)iVar13 +
+           (longlong)iVar18 * (longlong)iVar18 +
+           (longlong)iVar12 * (longlong)iVar12 +
+           (longlong)iVar17 * (longlong)iVar17 +
+           (longlong)iVar11 * (longlong)iVar11 +
+           (longlong)iVar16 * (longlong)iVar16 +
+           (longlong)iVar10 * (longlong)iVar10 +
+           (longlong)iVar15 * (longlong)iVar15 +
+           (longlong)iVar8 * (longlong)iVar8 +
+           (ulonglong)(uint)(iVar7 * iVar7) +
+           (ulonglong)(uint)(iVar9 * iVar9) + (ulonglong)(uint)(iVar14 * iVar14);
+  *param_5 = (int)lVar23;
+  __restgprlr_14(lVar23 - (iVar22 * iVar22 >> 4));
+  return;
+}
+
+
+// 827044A8  vp8_mse16x16_c  (line unknown)
+
+void vp8_mse16x16_c(undefined8 param_1,longlong param_2,longlong param_3,longlong param_4,
+                   int *param_5)
+
+{
+  int iVar1;
+  int iVar2;
+  longlong lVar3;
+  int iVar4;
+  int iVar5;
+  int iVar6;
+  int iVar7;
+  int iVar8;
+  longlong lVar9;
+  int iVar10;
+  int iVar11;
+  int iVar12;
+  int iVar13;
+  longlong lVar14;
+  
+  lVar3 = __savegprlr_17();
+  iVar4 = 0;
+  lVar3 = lVar3 + 2;
+  lVar9 = 0x10;
+  do {
+    iVar1 = (int)param_3;
+    iVar2 = (int)lVar3;
+    iVar7 = 0;
+    iVar13 = 0;
+    lVar14 = 4;
+    iVar5 = 0;
+    iVar6 = 0;
+    do {
+      iVar11 = (uint)*(byte *)(iVar2 + -1 + iVar7) - (uint)*(byte *)(iVar1 + 1 + iVar7);
+      iVar12 = (uint)*(byte *)(iVar2 + -2 + iVar7) - (uint)*(byte *)(iVar7 + iVar1);
+      iVar8 = (uint)*(byte *)(iVar2 + iVar7) - (uint)*(byte *)(iVar1 + 2 + iVar7);
+      iVar10 = (uint)*(byte *)(iVar2 + 1 + iVar7) - (uint)*(byte *)(iVar1 + 3 + iVar7);
+      iVar7 = iVar7 + 4;
+      iVar4 = iVar12 * iVar12 + iVar4;
+      iVar6 = iVar11 * iVar11 + iVar6;
+      iVar5 = iVar8 * iVar8 + iVar5;
+      iVar13 = iVar10 * iVar10 + iVar13;
+      lVar14 = lVar14 + -1;
+    } while (lVar14 != 0);
+    lVar9 = lVar9 + -1;
+    lVar3 = lVar3 + param_2;
+    iVar4 = iVar13 + iVar5 + iVar6 + iVar4;
+    param_3 = param_3 + param_4;
+  } while (lVar9 != 0);
+  *param_5 = iVar4;
+  __restgprlr_17();
+  return;
 }
 
 
 // 82704578  vp8_sub_pixel_variance4x4_c  (line unknown)
 
-void vp8_sub_pixel_variance4x4_c(void)
+void vp8_sub_pixel_variance4x4_c
+               (undefined8 param_1,longlong param_2,ulonglong param_3,ulonglong param_4,
+               undefined8 param_5,undefined8 param_6,undefined8 param_7)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_14();
+  byte bVar1;
+  byte bVar2;
+  byte bVar3;
+  byte bVar4;
+  short sVar5;
+  short sVar6;
+  byte *pbVar7;
+  longlong lVar8;
+  undefined2 *puVar9;
+  int iVar10;
+  int iVar11;
+  int iVar12;
+  int iVar13;
+  longlong lVar14;
+  undefined2 uStack_212;
+  ushort local_210;
+  ushort local_20e;
+  ushort local_20c;
+  ushort local_20a;
+  ushort local_208;
+  ushort local_206;
+  ushort local_204;
+  ushort local_202;
+  ushort local_200;
+  ushort local_1fe;
+  ushort local_1fc;
+  ushort local_1fa;
+  ushort local_1f8;
+  ushort local_1f6;
+  ushort local_1f4;
+  ushort local_1f2;
+  ushort local_1f0;
+  ushort local_1ee;
+  ushort local_1ec;
+  ushort local_1ea;
+  int local_1e8;
+  uint local_1e4;
+  undefined1 local_1e0;
+  undefined1 local_1df;
+  undefined1 local_1de;
+  undefined1 local_1dd;
+  undefined1 local_1dc;
+  undefined1 local_1db;
+  undefined1 local_1da;
+  undefined1 local_1d9;
+  undefined1 local_1d8;
+  undefined1 local_1d7;
+  undefined1 local_1d6;
+  undefined1 local_1d5;
+  undefined1 local_1d4;
+  undefined1 local_1d3;
+  undefined1 local_1d2;
+  undefined1 local_1d1;
+  
+  lVar8 = __savegprlr_14();
+  iVar10 = (int)((param_3 & 0xffffffff) << 2);
+  iVar11 = (int)((param_4 & 0xffffffff) << 2);
+  sVar5 = *(short *)(&DAT_820e89d2 + iVar10);
+  sVar6 = *(short *)(&vp8_bilinear_filters + iVar10);
+  puVar9 = &uStack_212;
+  lVar14 = 5;
+  do {
+    pbVar7 = (byte *)lVar8;
+    bVar1 = pbVar7[1];
+    bVar2 = pbVar7[2];
+    bVar3 = pbVar7[3];
+    bVar4 = pbVar7[4];
+    puVar9[1] = (short)((int)((uint)*pbVar7 * (int)sVar6 + (int)sVar5 * (uint)bVar1 + 0x40) >> 7);
+    puVar9[2] = (short)((int)((uint)bVar2 * (int)sVar5 + (int)sVar6 * (uint)bVar1 + 0x40) >> 7);
+    puVar9[3] = (short)((int)((uint)bVar2 * (int)sVar6 + (uint)bVar3 * (int)sVar5 + 0x40) >> 7);
+    lVar8 = param_2 + lVar8;
+    puVar9 = puVar9 + 4;
+    *puVar9 = (short)((int)((uint)bVar4 * (int)sVar5 + (uint)bVar3 * (int)sVar6 + 0x40) >> 7);
+    lVar14 = lVar14 + -1;
+  } while (lVar14 != 0);
+  sVar5 = *(short *)(&vp8_bilinear_filters + iVar11);
+  sVar6 = *(short *)(&DAT_820e89d2 + iVar11);
+  iVar10 = (int)sVar5;
+  iVar12 = (int)sVar6;
+  iVar11 = (int)sVar5;
+  iVar13 = (int)sVar6;
+  local_1e4 = (uint)local_1f2;
+  local_1e8 = iVar13 * (uint)local_1f6 + iVar11 * (uint)local_1fe + 0x40;
+  local_1df = (undefined1)
+              ((int)((uint)local_20e * (int)sVar5 + iVar12 * (uint)local_206 + 0x40) >> 7);
+  local_1e0 = (undefined1)
+              ((int)((uint)local_210 * (int)sVar5 + (int)sVar6 * (uint)local_208 + 0x40) >> 7);
+  local_1de = (undefined1)
+              ((int)((uint)local_20c * iVar10 + (int)sVar6 * (uint)local_204 + 0x40) >> 7);
+  local_1dd = (undefined1)((int)((uint)local_20a * iVar10 + iVar12 * (uint)local_202 + 0x40) >> 7);
+  local_1dc = (undefined1)((int)(iVar12 * (uint)local_200 + iVar10 * (uint)local_208 + 0x40) >> 7);
+  local_1db = (undefined1)((int)(iVar12 * (uint)local_1fe + iVar10 * (uint)local_206 + 0x40) >> 7);
+  local_1da = (undefined1)((int)(iVar13 * (uint)local_1fc + iVar11 * (uint)local_204 + 0x40) >> 7);
+  local_1d9 = (undefined1)((int)(iVar13 * (uint)local_1fa + iVar11 * (uint)local_202 + 0x40) >> 7);
+  local_1d8 = (undefined1)((int)(iVar13 * (uint)local_1f8 + iVar11 * (uint)local_200 + 0x40) >> 7);
+  local_1d7 = (undefined1)(local_1e8 >> 7);
+  local_1d6 = (undefined1)((int)(iVar13 * (uint)local_1f4 + iVar11 * (uint)local_1fc + 0x40) >> 7);
+  local_1d5 = (undefined1)((int)(iVar13 * local_1e4 + iVar11 * (uint)local_1fa + 0x40) >> 7);
+  local_1d4 = (undefined1)((int)((uint)local_1f0 * iVar13 + iVar11 * (uint)local_1f8 + 0x40) >> 7);
+  local_1d3 = (undefined1)
+              ((int)((uint)local_1ee * iVar13 + (int)sVar5 * (uint)local_1f6 + 0x40) >> 7);
+  local_1d2 = (undefined1)
+              ((int)((uint)local_1ec * (int)sVar6 + iVar11 * (uint)local_1f4 + 0x40) >> 7);
+  local_1d1 = (undefined1)((int)((uint)local_1ea * (int)sVar6 + (int)sVar5 * local_1e4 + 0x40) >> 7)
+  ;
+  vp8_variance4x4_c(&local_1e0,4,param_5,param_6,param_7);
+  __restgprlr_14();
+  return;
 }
 
 
@@ -198,11 +425,101 @@ void vp8_variance_halfpixvar16x16_hv_c
 
 // 82704BA0  vp8_sub_pixel_variance16x8_c  (line unknown)
 
-void vp8_sub_pixel_variance16x8_c(void)
+void vp8_sub_pixel_variance16x8_c
+               (undefined8 param_1,longlong param_2,ulonglong param_3,ulonglong param_4,
+               undefined8 param_5,undefined8 param_6,undefined8 param_7)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_19();
+  byte bVar1;
+  byte bVar2;
+  byte bVar3;
+  byte bVar4;
+  short sVar5;
+  short sVar6;
+  ushort uVar7;
+  ushort uVar8;
+  ushort uVar9;
+  ushort uVar10;
+  ushort uVar11;
+  ushort uVar12;
+  byte *pbVar13;
+  ushort *puVar14;
+  ushort *puVar15;
+  int iVar16;
+  longlong lVar17;
+  undefined1 *puVar18;
+  undefined2 *puVar19;
+  int iVar20;
+  ushort *puVar21;
+  longlong lVar22;
+  longlong lVar23;
+  undefined2 local_2cc [13];
+  ushort auStack_2b2 [129];
+  undefined1 local_1b0 [2];
+  undefined1 local_1ae [430];
+  
+  lVar17 = __savegprlr_19();
+  iVar20 = (int)((param_3 & 0xffffffff) << 2);
+  iVar16 = (int)((param_4 & 0xffffffff) << 2);
+  puVar19 = local_2cc;
+  sVar5 = *(short *)(&vp8_bilinear_filters + iVar20);
+  lVar22 = 9;
+  sVar6 = *(short *)(&DAT_820e89d2 + iVar20);
+  do {
+    lVar23 = 4;
+    do {
+      pbVar13 = (byte *)lVar17;
+      bVar1 = pbVar13[1];
+      bVar2 = pbVar13[2];
+      bVar3 = pbVar13[3];
+      bVar4 = pbVar13[4];
+      puVar19[-2] = (short)((int)((uint)*pbVar13 * (int)sVar5 + (int)sVar6 * (uint)bVar1 + 0x40) >>
+                           7);
+      puVar19[-1] = (short)((int)((uint)bVar2 * (int)sVar6 + (int)sVar5 * (uint)bVar1 + 0x40) >> 7);
+      *puVar19 = (short)((int)((uint)bVar2 * (int)sVar5 + (uint)bVar3 * (int)sVar6 + 0x40) >> 7);
+      lVar17 = lVar17 + 4;
+      puVar19[1] = (short)((int)((uint)bVar4 * (int)sVar6 + (uint)bVar3 * (int)sVar5 + 0x40) >> 7);
+      puVar19 = puVar19 + 4;
+      lVar23 = lVar23 + -1;
+    } while (lVar23 != 0);
+    lVar22 = lVar22 + -1;
+    lVar17 = param_2 + -0x10 + lVar17;
+  } while (lVar22 != 0);
+  sVar5 = *(short *)(&DAT_820e89d2 + iVar16);
+  puVar21 = auStack_2b2;
+  sVar6 = *(short *)(&vp8_bilinear_filters + iVar16);
+  puVar18 = local_1ae;
+  lVar17 = 8;
+  do {
+    lVar22 = 4;
+    iVar20 = 0;
+    do {
+      uVar7 = puVar21[-0xf];
+      uVar8 = puVar21[-0xd];
+      uVar9 = puVar21[3];
+      uVar10 = puVar21[1];
+      puVar14 = puVar21 + -0xe;
+      puVar15 = puVar21 + 2;
+      uVar11 = puVar21[-0xc];
+      puVar21 = puVar21 + 4;
+      uVar12 = *puVar21;
+      puVar18[iVar20 + -1] =
+           (char)((int)((uint)*puVar14 * (int)sVar6 + (uint)*puVar15 * (int)sVar5 + 0x40) >> 7);
+      puVar18[iVar20] =
+           (char)((int)((uint)uVar8 * (int)sVar6 + (uint)uVar9 * (int)sVar5 + 0x40) >> 7);
+      puVar18[iVar20 + 1] =
+           (char)((int)((uint)uVar11 * (int)sVar6 + (uint)uVar12 * (int)sVar5 + 0x40) >> 7);
+      puVar18[iVar20 + -2] =
+           (char)((int)((uint)uVar7 * (int)sVar6 + (uint)uVar10 * (int)sVar5 + 0x40) >> 7);
+      lVar22 = lVar22 + -1;
+      iVar20 = iVar20 + 4;
+    } while (lVar22 != 0);
+    lVar17 = lVar17 + -1;
+    puVar18 = puVar18 + 0x10;
+  } while (lVar17 != 0);
+  vp8_variance16x8_xenon(local_1b0,0x10,param_5,param_6,param_7);
+  __restgprlr_19();
+  return;
 }
 
 

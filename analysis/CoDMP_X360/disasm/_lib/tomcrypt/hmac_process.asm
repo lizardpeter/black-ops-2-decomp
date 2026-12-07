@@ -3,3 +3,59 @@
 ; 822A8CF0  hmac_process  (line unknown)
   822A8CF0  7D8802A6             mfspr r12,LR
   822A8CF4  48A57D41             bl 0x82d00a34
+  822A8CF8  9421FF80             stwu r1,-0x80(r1)
+  822A8CFC  3D608226             lis r11,-0x7dda
+  822A8D00  3D408226             lis r10,-0x7dda
+  822A8D04  7C7F1B78             or r31,r3,r3
+  822A8D08  7C9C2378             or r28,r4,r4
+  822A8D0C  7CBB2B78             or r27,r5,r5
+  822A8D10  2B030000             cmplwi cr6,r3,0x0
+  822A8D14  3BCBB894             subi r30,r11,0x476c
+  822A8D18  3BAAB7D0             subi r29,r10,0x4830
+  822A8D1C  409A0024             bne cr6,0x822a8d40
+  822A8D20  48A5AB59             bl 0x82d03878
+  822A8D24  3D608226             lis r11,-0x7dda
+  822A8D28  7FC4F378             or r4,r30,r30
+  822A8D2C  38ABB7C0             subi r5,r11,0x4840
+  822A8D30  7FA7EB78             or r7,r29,r29
+  822A8D34  38630040             addi r3,r3,0x40
+  822A8D38  38C0001E             li r6,0x1e
+  822A8D3C  48A5BD25             bl 0x82d04a60
+LAB_822a8d40:
+  822A8D40  2B1C0000             cmplwi cr6,r28,0x0
+  822A8D44  409A0024             bne cr6,0x822a8d68
+  822A8D48  48A5AB31             bl 0x82d03878
+  822A8D4C  3D608226             lis r11,-0x7dda
+  822A8D50  7FC4F378             or r4,r30,r30
+  822A8D54  38ABAD50             subi r5,r11,0x52b0
+  822A8D58  7FA7EB78             or r7,r29,r29
+  822A8D5C  38630040             addi r3,r3,0x40
+  822A8D60  38C0001F             li r6,0x1f
+  822A8D64  48A5BCFD             bl 0x82d04a60
+LAB_822a8d68:
+  822A8D68  817F0070             lwz r11,0x70(r31)
+  822A8D6C  2F0B0000             cmpwi cr6,r11,0x0
+  822A8D70  41980024             blt cr6,0x822a8d94
+  822A8D74  2F0B0020             cmpwi cr6,r11,0x20
+  822A8D78  4098001C             bge cr6,0x822a8d94
+  822A8D7C  3D40853B             lis r10,-0x7ac5
+  822A8D80  1D2B0068             mulli r9,r11,0x68
+  822A8D84  394A79C0             addi r10,r10,0x79c0
+  822A8D88  7D09502E             lwzx r8,r9,r10
+  822A8D8C  2B080000             cmplwi cr6,r8,0x0
+  822A8D90  409A0010             bne cr6,0x822a8da0
+LAB_822a8d94:
+  822A8D94  3860000B             li r3,0xb
+  822A8D98  38210080             addi r1,r1,0x80
+  822A8D9C  48A57CE8             b 0x82d00a84
+LAB_822a8da0:
+  822A8DA0  1D6B0068             mulli r11,r11,0x68
+  822A8DA4  394A0058             addi r10,r10,0x58
+  822A8DA8  7F65DB78             or r5,r27,r27
+  822A8DAC  7F84E378             or r4,r28,r28
+  822A8DB0  7FE3FB78             or r3,r31,r31
+  822A8DB4  7D2B502E             lwzx r9,r11,r10
+  822A8DB8  7D2903A6             mtspr CTR,r9
+  822A8DBC  4E800421             bctrl
+  822A8DC0  38210080             addi r1,r1,0x80
+  822A8DC4  48A57CC0             b 0x82d00a84

@@ -16,8 +16,14 @@
   82C36180  917F0000             stw r11,0x0(r31)
   82C36184  38800000             li r4,0x0
   82C36188  480CB3F9             bl 0x82d01580
+  82C3618C  7FE3FB78             or r3,r31,r31
+  82C36190  38210060             addi r1,r1,0x60
+  82C36194  8181FFF8             lwz r12,-0x8(r1)
+  82C36198  7D8803A6             mtspr LR,r12
+  82C3619C  EBE1FFF0             ld r31,-0x10(r1)
+  82C361A0  4E800020             blr
 
-; 82C361A8  ~bdUCDPublicKeyInfo  (line unknown)
+; 82C361A8  ??1bdUCDPublicKeyInfo@@UAA@XZ  (line unknown)
   82C361A8  3D608222             lis r11,-0x7dde
   82C361AC  396B8218             subi r11,r11,0x7de8
   82C361B0  91630000             stw r11,0x0(r3)
@@ -55,6 +61,37 @@ LAB_82c361fc:
 ; 82C36220  ?deserialize@bdUCDPublicKeyInfo@@UAA_NV?$bdReference@VbdByteBuffer@@@@@Z  (line unknown)
   82C36220  7D8802A6             mfspr r12,LR
   82C36224  480CA811             bl 0x82d00a34
+  82C36228  3BE1FF70             subi r31,r1,0x90
+  82C3622C  9421FF70             stwu r1,-0x90(r1)
+  82C36230  7C7D1B78             or r29,r3,r3
+  82C36234  909F00AC             stw r4,0xac(r31)
+  82C36238  7C9B2378             or r27,r4,r4
+  82C3623C  3960008C             li r11,0x8c
+  82C36240  3B9D0008             addi r28,r29,0x8
+  82C36244  80640000             lwz r3,0x0(r4)
+  82C36248  917F0050             stw r11,0x50(r31)
+  82C3624C  38BF0050             addi r5,r31,0x50
+  82C36250  7F84E378             or r4,r28,r28
+  82C36254  4BFDC10D             bl 0x82c12360
+  82C36258  7C7E1B78             or r30,r3,r3
+  82C3625C  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  82C36260  41820028             beq 0x82c36288
+  82C36264  807D0004             lwz r3,0x4(r29)
+  82C36268  2B030000             cmplwi cr6,r3,0x0
+  82C3626C  419A0018             beq cr6,0x82c36284
+  82C36270  7F84E378             or r4,r28,r28
+  82C36274  80BF0050             lwz r5,0x50(r31)
+  82C36278  4BFEF509             bl 0x82c25780
+  82C3627C  7C7E1B78             or r30,r3,r3
+  82C36280  48000008             b 0x82c36288
+LAB_82c36284:
+  82C36284  3BC00000             li r30,0x0
+LAB_82c36288:
+  82C36288  7F63DB78             or r3,r27,r27
+  82C3628C  4B8203BD             bl 0x82456648
+  82C36290  7FC3F378             or r3,r30,r30
+  82C36294  383F0090             addi r1,r31,0x90
+  82C36298  480CA7EC             b 0x82d00a84
 
 ; 82C3629C  __unwind$73672  (line unknown)
   82C3629C  3BECFF70             subi r31,r12,0x90

@@ -2,11 +2,54 @@
 
 // 82BE1BC0  ?LFAlloc@@YAPAXPAULFMEM@@JPCJ@Z  (line unknown)
 
-void _LFAlloc__YAPAXPAULFMEM__JPCJ_Z(void)
+void _LFAlloc__YAPAXPAULFMEM__JPCJ_Z(undefined8 param_1,longlong param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  uint uVar1;
+  int iVar4;
+  ulonglong uVar2;
+  HANDLE pvVar5;
+  longlong lVar3;
+  uint *puVar6;
+  char in_RESERVE;
+  byte in_cr0;
+  
+  iVar4 = __savegprlr_28();
+  if ((int)param_2 < 1) {
+    __restgprlr_28(0);
+    return;
+  }
+  puVar6 = (uint *)param_3;
+  if (iVar4 == 0) {
+    pvVar5 = GetProcessHeap();
+    uVar2 = RtlAllocateHeap(pvVar5,0,param_2);
+    if ((((uVar2 & 0xffffffff) != 0) && ((param_3 & 0xffffffff) != 0)) &&
+       (lVar3 = RtlSizeHeap(pvVar5,0,uVar2), 0 < (int)lVar3)) {
+      do {
+        if (in_RESERVE != '\0') {
+          uVar1 = storeWordConditionalIndexed(lVar3 + (ulonglong)*puVar6,0,param_3);
+          *puVar6 = uVar1;
+          in_cr0 = 2;
+        }
+      } while (!(bool)(in_cr0 >> 1 & 1));
+    }
+  }
+  else {
+    uVar2 = (**(code **)(iVar4 + 8))(*(undefined4 *)(iVar4 + 4),param_2);
+    if ((param_3 & 0xffffffff) != 0) {
+      do {
+        if (in_RESERVE != '\0') {
+          uVar1 = storeWordConditionalIndexed(param_2 + (ulonglong)*puVar6,0,param_3);
+          *puVar6 = uVar1;
+          in_cr0 = 2;
+        }
+      } while (!(bool)(in_cr0 >> 1 & 1));
+      __restgprlr_28(uVar2);
+      return;
+    }
+  }
+  __restgprlr_28(uVar2);
+  return;
 }
 
 
@@ -80,103 +123,1105 @@ longlong _LFAllocAligned__YAPAXPAULFMEM__PAPAXJPCJ_Z
 }
 
 
-// 82BE1E00  LFAllocBlock  (line unknown)
+// 82BE1E00  ?LFAllocBlock@@YAPAXPAULFMEM@@PCTLF_DATA@@JPCJ@Z  (line unknown)
 
-/* void * __cdecl LFAllocBlock(struct LFMEM *,union LF_DATA volatile *,long,long volatile *) */
-
-void * LFAllocBlock(LFMEM *param_1,LF_DATA *param_2,long param_3,long *param_4)
+int _LFAllocBlock__YAPAXPAULFMEM__PCTLF_DATA__JPCJ_Z
+              (undefined8 param_1,undefined8 param_2,int param_3)
 
 {
-  undefined8 uVar1;
-  void *pvVar2;
-  int iVar3;
-  undefined4 *puVar4;
-  longlong lVar5;
+  int iVar1;
+  longlong *plVar2;
+  undefined4 *puVar3;
+  longlong lVar4;
   undefined4 local_20 [2];
   
-  if ((((0 < param_3) && (iVar3 = param_3 + 8, iVar3 != 0)) && (param_3 <= iVar3)) &&
-     (pvVar2 = (void *)_LFAllocAligned__YAPAXPAULFMEM__PAPAXJPCJ_Z(param_1,local_20,iVar3,param_4),
-     pvVar2 != (void *)0x0)) {
-    puVar4 = (undefined4 *)((int)pvVar2 + param_3);
-    puVar4[1] = local_20[0];
-    while( true ) {
-      lVar5 = *(longlong *)param_2;
-      local_20[0] = (undefined4)((ulonglong)lVar5 >> 0x20);
-      *puVar4 = local_20[0];
-      sync(1);
-      if (*(longlong *)param_2 == lVar5) break;
-      uVar1 = storeDoubleWordConditionalIndexed(*(longlong *)param_2,0,(longlong)(int)param_2);
-      *(undefined8 *)param_2 = uVar1;
-    }
-    uVar1 = storeDoubleWordConditionalIndexed
-                      ((lVar5 + 1U & 0x7fffffff) + (ZEXT48(puVar4) << 0x20),0,(longlong)(int)param_2
-                      );
-    *(undefined8 *)param_2 = uVar1;
-    return pvVar2;
+  if ((((param_3 < 1) || (param_3 == -8)) || (param_3 + 8 < param_3)) ||
+     (iVar1 = _LFAllocAligned__YAPAXPAULFMEM__PAPAXJPCJ_Z(param_1,local_20), iVar1 == 0)) {
+    iVar1 = 0;
   }
-  return (void *)0x0;
+  else {
+    puVar3 = (undefined4 *)(iVar1 + param_3);
+    puVar3[1] = local_20[0];
+    while( true ) {
+      plVar2 = (longlong *)param_2;
+      lVar4 = *plVar2;
+      local_20[0] = (undefined4)((ulonglong)lVar4 >> 0x20);
+      *puVar3 = local_20[0];
+      sync(1);
+      if (*plVar2 == lVar4) break;
+      lVar4 = storeDoubleWordConditionalIndexed(*plVar2,0,param_2);
+      *plVar2 = lVar4;
+    }
+    lVar4 = storeDoubleWordConditionalIndexed
+                      ((lVar4 + 1U & 0x7fffffff) + (ZEXT48(puVar3) << 0x20),0,param_2);
+    *plVar2 = lVar4;
+  }
+  return iVar1;
 }
 
 
 // 82BE1ED0  ?LFFreeBlocks@@YAXPAULFMEM@@PCTLF_DATA@@PCJ@Z  (line unknown)
 
-void _LFFreeBlocks__YAXPAULFMEM__PCTLF_DATA__PCJ_Z(void)
+void _LFFreeBlocks__YAXPAULFMEM__PCTLF_DATA__PCJ_Z
+               (undefined8 param_1,undefined8 param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  uint uVar1;
+  longlong lVar2;
+  uint uVar3;
+  int iVar4;
+  HANDLE pvVar5;
+  longlong *plVar6;
+  longlong lVar7;
+  longlong lVar8;
+  longlong lVar9;
+  undefined8 in_MSR;
+  char cVar10;
+  byte bVar11;
+  uint *local_30;
+  
+  iVar4 = __savegprlr_28();
+  while( true ) {
+    plVar6 = (longlong *)param_2;
+    lVar9 = *plVar6;
+    local_30 = (uint *)((ulonglong)lVar9 >> 0x20);
+    if (local_30 == (uint *)0x0) break;
+    sync(1);
+    lVar7 = ((ulonglong)*local_30 << 0x20) + (lVar9 + 1U & 0x7fffffff);
+    cVar10 = '\x01';
+    lVar8 = *plVar6;
+    if (lVar8 == lVar9) {
+      lVar2 = storeDoubleWordConditionalIndexed(lVar7,0,param_2);
+      *plVar6 = lVar2;
+    }
+    else {
+      lVar2 = storeDoubleWordConditionalIndexed(lVar8,0,param_2);
+      *plVar6 = lVar2;
+    }
+    bVar11 = 2;
+    if (lVar8 == lVar9) {
+      uVar1 = local_30[1];
+      if (iVar4 == 0) {
+        pvVar5 = GetProcessHeap();
+        if (((param_3 & 0xffffffff) != 0) && (lVar9 = RtlSizeHeap(pvVar5,0,uVar1), 0 < (int)lVar9))
+        {
+          do {
+            if (cVar10 != '\0') {
+              uVar3 = storeWordConditionalIndexed((ulonglong)*(uint *)param_3 - lVar9,0,param_3);
+              *(uint *)param_3 = uVar3;
+              bVar11 = 2;
+            }
+          } while (!(bool)(bVar11 >> 1 & 1));
+        }
+        pvVar5 = GetProcessHeap();
+        RtlFreeHeap(pvVar5,0,uVar1);
+      }
+      else {
+        (**(code **)(iVar4 + 0xc))(*(undefined4 *)(iVar4 + 4),uVar1,lVar7,in_MSR);
+      }
+    }
+  }
+  __restgprlr_28();
+  return;
 }
 
 
-// 82BE1FD0  LFQueueAllocNodes  (line unknown)
+// 82BE1FD0  ?LFQueueAllocNodes@@YAPAUQUEUE_NODE@@PAUQUEUE@@@Z  (line unknown)
 
-/* struct QUEUE_NODE * __cdecl LFQueueAllocNodes(struct QUEUE *) */
-
-QUEUE_NODE * LFQueueAllocNodes(QUEUE *param_1)
+void _LFQueueAllocNodes__YAPAUQUEUE_NODE__PAUQUEUE___Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28(param_1);
+  uint uVar1;
+  uint uVar2;
+  uint uVar3;
+  longlong *plVar4;
+  longlong lVar5;
+  ulonglong uVar6;
+  ulonglong uVar7;
+  int iVar8;
+  longlong lVar9;
+  longlong lVar10;
+  ulonglong uVar11;
+  longlong lVar12;
+  uint *puVar13;
+  char in_RESERVE;
+  byte in_cr0;
+  undefined4 local_30;
+  
+  lVar5 = __savegprlr_28();
+  plVar4 = (longlong *)lVar5;
+  uVar11 = (ulonglong)*(uint *)(plVar4 + 6);
+  lVar12 = lVar5 + 0x34;
+  do {
+    puVar13 = (uint *)lVar12;
+    uVar2 = *puVar13;
+    if ((int)uVar2 < 0) break;
+    if (uVar2 == 0) {
+      __restgprlr_28(0);
+      return;
+    }
+    if ((int)uVar2 < (int)uVar11) {
+      uVar11 = (ulonglong)uVar2;
+    }
+    sync(1);
+    do {
+      uVar1 = *puVar13;
+      if (uVar1 != uVar2) {
+        if (in_RESERVE != '\0') {
+          uVar3 = storeWordConditionalIndexed((ulonglong)uVar1,0,lVar12);
+          *puVar13 = uVar3;
+          in_cr0 = 2;
+        }
+        break;
+      }
+      if (in_RESERVE != '\0') {
+        uVar3 = storeWordConditionalIndexed(uVar2 - uVar11,0,lVar12);
+        *puVar13 = uVar3;
+        in_cr0 = 2;
+      }
+    } while (!(bool)(in_cr0 >> 1 & 1));
+  } while (uVar1 != uVar2);
+  lVar12 = (uVar11 & 0xfffffff) * 0x10;
+  uVar6 = _LFAllocBlock__YAPAXPAULFMEM__PCTLF_DATA__JPCJ_Z
+                    (*(undefined4 *)(plVar4 + 9),lVar5 + 0x28,lVar12,lVar5 + 0x3c);
+  if ((uVar6 & 0xffffffff) == 0) {
+    *puVar13 = (uint)uVar6;
+    __restgprlr_28();
+    return;
+  }
+  do {
+    puVar13 = (uint *)(lVar5 + 0x38);
+    if (in_RESERVE != '\0') {
+      uVar2 = storeWordConditionalIndexed(uVar11 + *puVar13,0,lVar5 + 0x38);
+      *puVar13 = uVar2;
+      in_cr0 = 2;
+    }
+  } while (!(bool)(in_cr0 >> 1 & 1));
+  uVar7 = uVar11 - 1;
+  lVar12 = lVar12 + uVar6;
+  iVar8 = (int)uVar7;
+  uVar6 = uVar7;
+  lVar9 = lVar12;
+  if (iVar8 != 0) {
+    do {
+      lVar12 = lVar9 + -0x10;
+      while( true ) {
+        lVar10 = *plVar4;
+        local_30 = (undefined4)((ulonglong)lVar10 >> 0x20);
+        *(undefined4 *)((int)lVar9 + -8) = local_30;
+        sync(1);
+        in_RESERVE = '\x01';
+        if (*plVar4 == lVar10) break;
+        lVar10 = storeDoubleWordConditionalIndexed(*plVar4,0,lVar5);
+        *plVar4 = lVar10;
+      }
+      lVar9 = storeDoubleWordConditionalIndexed
+                        ((lVar10 + 1U & 0x7fffffff) + (lVar12 << 0x20),0,lVar5);
+      *plVar4 = lVar9;
+      uVar6 = uVar6 - 1;
+      in_cr0 = (uVar6 == 0) << 1;
+      lVar9 = lVar12;
+    } while (uVar6 != 0);
+  }
+  if (*(int *)((int)plVar4 + 0x1c) != 0) {
+    do {
+      puVar13 = (uint *)(lVar5 + 0x18);
+      uVar2 = *puVar13;
+      if (in_RESERVE != '\0') {
+        uVar1 = storeWordConditionalIndexed(uVar11 + uVar2,0,lVar5 + 0x18);
+        *puVar13 = uVar1;
+        in_cr0 = 2;
+      }
+    } while (!(bool)(in_cr0 >> 1 & 1));
+    if (((int)uVar2 < -1) && (0 < iVar8)) {
+      uVar11 = ~(ulonglong)uVar2;
+      if (iVar8 < (int)uVar11) {
+        uVar11 = uVar7;
+      }
+      LFReleaseSemaphore(*(undefined4 *)((int)plVar4 + 0x1c),uVar11);
+    }
+  }
+  __restgprlr_28(lVar12 + -0x10);
+  return;
 }
 
 
 // 82BE2180  LFQueueCreateEx  (line unknown)
 
-void LFQueueCreateEx(void)
+void LFQueueCreateEx(undefined8 param_1,int param_2,int param_3,int param_4,undefined4 param_5,
+                    ulonglong param_6,ulonglong param_7,ulonglong param_8)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_23();
+  uint uVar1;
+  uint uVar2;
+  uint uVar3;
+  longlong *plVar4;
+  undefined4 uVar5;
+  int iVar8;
+  ulonglong uVar6;
+  HANDLE pvVar9;
+  ulonglong uVar7;
+  ulonglong uVar10;
+  longlong lVar11;
+  longlong lVar12;
+  ulonglong uVar13;
+  uint *puVar14;
+  undefined4 *puVar15;
+  char in_RESERVE;
+  byte in_cr0;
+  longlong lVar16;
+  undefined4 local_70 [2];
+  longlong local_68;
+  undefined4 local_60;
+  undefined4 local_5c;
+  undefined4 local_58;
+  undefined4 local_54;
+  
+  iVar8 = __savegprlr_23();
+  if ((param_6 & 0xffffffff) == 0) {
+    param_6 = 1;
+  }
+  local_58 = (undefined4)param_7;
+  local_54 = (undefined4)param_8;
+  local_5c = param_5;
+  if ((((param_7 & 0xffffffff) == 0) || ((param_8 & 0xffffffff) == 0)) ||
+     ((param_6 - 1 & param_6 & 0xffffffff) != 0)) {
+    __restgprlr_23(0);
+    return;
+  }
+  local_70[0] = 0;
+  uVar6 = _LFAllocAligned__YAPAXPAULFMEM__PAPAXJPCJ_Z(&local_60,&local_68,0x60,local_70);
+  if ((uVar6 & 0xffffffff) == 0) goto LAB_82be232c;
+  lVar11 = uVar6 - 8;
+  lVar16 = 10;
+  do {
+    lVar11 = lVar11 + 8;
+    *(undefined8 *)lVar11 = 0;
+    lVar16 = lVar16 + -1;
+  } while (lVar16 != 0);
+  uVar5 = local_68._0_4_;
+  plVar4 = (longlong *)uVar6;
+  *(undefined4 *)((int)plVar4 + 0x44) = local_68._0_4_;
+  *(undefined4 *)((int)plVar4 + 0x3c) = local_70[0];
+  *(longlong **)(plVar4 + 9) = plVar4 + 10;
+  *(undefined4 *)(plVar4 + 10) = local_60;
+  *(undefined4 *)((int)plVar4 + 0x54) = local_5c;
+  *(undefined4 *)(plVar4 + 0xb) = local_58;
+  *(undefined4 *)((int)plVar4 + 0x5c) = local_54;
+  if (iVar8 < 0x10) {
+    iVar8 = 0x10;
+  }
+  else if (0x1000000 < iVar8) {
+    iVar8 = 0x1000000;
+  }
+  if (param_2 < 0x7ffffff) {
+    if (0 < param_2) goto LAB_82be22a4;
+    param_2 = -1;
+    param_4 = 0;
+  }
+  else {
+    param_2 = 0x7fffffe;
+LAB_82be22a4:
+    if (param_2 < iVar8) {
+      iVar8 = param_2;
+    }
+  }
+  lVar11 = uVar6 + 0x34;
+  *(int *)(plVar4 + 6) = iVar8;
+  *(int *)((int)plVar4 + 0x34) = param_2;
+  if (param_3 == 0) {
+LAB_82be2338:
+    if (param_4 != 0) {
+      iVar8 = LFCreateSemaphore(*(undefined4 *)((int)plVar4 + 0x1c));
+      *(int *)((int)plVar4 + 0x1c) = iVar8;
+      if (iVar8 == 0) {
+        if (*(HANDLE *)((int)plVar4 + 0x24) != (HANDLE)0x0) {
+          LFCloseSemaphore(*(HANDLE *)((int)plVar4 + 0x24));
+        }
+        iVar8 = *(int *)(plVar4 + 9);
+        if (iVar8 != 0) {
+          (**(code **)(iVar8 + 0xc))(*(undefined4 *)(iVar8 + 4),uVar5);
+          __restgprlr_23(0);
+          return;
+        }
+        goto LAB_82be2318;
+      }
+    }
+    uVar13 = (ulonglong)*(uint *)(plVar4 + 6);
+    do {
+      puVar14 = (uint *)lVar11;
+      uVar2 = *puVar14;
+      if ((int)uVar2 < 0) break;
+      if (uVar2 == 0) goto LAB_82be2518;
+      if ((int)uVar2 < (int)uVar13) {
+        uVar13 = (ulonglong)uVar2;
+      }
+      sync(1);
+      do {
+        uVar1 = *puVar14;
+        if (uVar1 != uVar2) {
+          if (in_RESERVE != '\0') {
+            uVar3 = storeWordConditionalIndexed((ulonglong)uVar1,0,lVar11);
+            *puVar14 = uVar3;
+            in_cr0 = 2;
+          }
+          break;
+        }
+        if (in_RESERVE != '\0') {
+          uVar3 = storeWordConditionalIndexed(uVar2 - uVar13,0,lVar11);
+          *puVar14 = uVar3;
+          in_cr0 = 2;
+        }
+      } while (!(bool)(in_cr0 >> 1 & 1));
+    } while (uVar1 != uVar2);
+    lVar11 = (uVar13 & 0xfffffff) * 0x10;
+    uVar7 = _LFAllocBlock__YAPAXPAULFMEM__PCTLF_DATA__JPCJ_Z
+                      (*(undefined4 *)(plVar4 + 9),uVar6 + 0x28,lVar11,uVar6 + 0x3c);
+    if ((uVar7 & 0xffffffff) == 0) {
+      *puVar14 = 0;
+    }
+    else {
+      do {
+        puVar14 = (uint *)(uVar6 + 0x38);
+        if (in_RESERVE != '\0') {
+          uVar2 = storeWordConditionalIndexed(uVar13 + *puVar14,0,uVar6 + 0x38);
+          *puVar14 = uVar2;
+          in_cr0 = 2;
+        }
+      } while (!(bool)(in_cr0 >> 1 & 1));
+      uVar10 = uVar13 - 1;
+      lVar11 = lVar11 + uVar7;
+      iVar8 = (int)uVar10;
+      uVar7 = uVar10;
+      lVar16 = lVar11;
+      if (iVar8 != 0) {
+        do {
+          lVar11 = lVar16 + -0x10;
+          while( true ) {
+            lVar12 = *plVar4;
+            local_68._0_4_ = (undefined4)((ulonglong)lVar12 >> 0x20);
+            *(undefined4 *)((int)lVar16 + -8) = local_68._0_4_;
+            sync(1);
+            in_RESERVE = '\x01';
+            if (*plVar4 == lVar12) break;
+            lVar12 = storeDoubleWordConditionalIndexed(*plVar4,0,uVar6);
+            *plVar4 = lVar12;
+          }
+          lVar16 = storeDoubleWordConditionalIndexed
+                             ((lVar12 + 1U & 0x7fffffff) + (lVar11 << 0x20),0,uVar6);
+          *plVar4 = lVar16;
+          uVar7 = uVar7 - 1;
+          in_cr0 = (uVar7 == 0) << 1;
+          lVar16 = lVar11;
+          local_68 = lVar12;
+        } while (uVar7 != 0);
+      }
+      if (*(int *)((int)plVar4 + 0x1c) != 0) {
+        do {
+          puVar14 = (uint *)(uVar6 + 0x18);
+          uVar2 = *puVar14;
+          if (in_RESERVE != '\0') {
+            uVar1 = storeWordConditionalIndexed(uVar13 + uVar2,0,uVar6 + 0x18);
+            *puVar14 = uVar1;
+            in_cr0 = 2;
+          }
+        } while (!(bool)(in_cr0 >> 1 & 1));
+        if (((int)uVar2 < -1) && (0 < iVar8)) {
+          uVar13 = ~(ulonglong)uVar2;
+          if (iVar8 < (int)uVar13) {
+            uVar13 = uVar10;
+          }
+          LFReleaseSemaphore(*(undefined4 *)((int)plVar4 + 0x1c),uVar13);
+        }
+      }
+      if ((lVar11 - 0x10U & 0xffffffff) != 0) {
+        if (*(int *)((int)plVar4 + 0x1c) != 0) {
+          *(int *)(plVar4 + 3) = *(int *)(plVar4 + 3) + -1;
+        }
+        puVar15 = (undefined4 *)(lVar11 - 0x10U);
+        *puVar15 = 0;
+        *(undefined4 *)((int)lVar11 + -0xc) = 0;
+        *(undefined4 **)(plVar4 + 2) = puVar15;
+        *(undefined4 *)((int)plVar4 + 0x14) = 0;
+        *(undefined4 **)(plVar4 + 1) = puVar15;
+        *(undefined4 *)((int)plVar4 + 0xc) = 0;
+        *(undefined4 *)(plVar4 + 8) = 0x4c665175;
+        sync(1);
+        __restgprlr_23(uVar6);
+        return;
+      }
+    }
+LAB_82be2518:
+    if (*(HANDLE *)((int)plVar4 + 0x24) != (HANDLE)0x0) {
+      LFCloseSemaphore(*(HANDLE *)((int)plVar4 + 0x24));
+    }
+    if (*(HANDLE *)((int)plVar4 + 0x1c) != (HANDLE)0x0) {
+      LFCloseSemaphore(*(HANDLE *)((int)plVar4 + 0x1c));
+    }
+    iVar8 = *(int *)(plVar4 + 9);
+    if (iVar8 != 0) {
+      (**(code **)(iVar8 + 0xc))(*(undefined4 *)(iVar8 + 4),uVar5);
+      __restgprlr_23(0);
+      return;
+    }
+  }
+  else {
+    iVar8 = LFCreateSemaphore(*(undefined4 *)((int)plVar4 + 0x24));
+    *(int *)((int)plVar4 + 0x24) = iVar8;
+    if (iVar8 != 0) goto LAB_82be2338;
+    iVar8 = *(int *)(plVar4 + 9);
+    if (iVar8 != 0) {
+      (**(code **)(iVar8 + 0xc))(*(undefined4 *)(iVar8 + 4),uVar5);
+      __restgprlr_23(0);
+      return;
+    }
+  }
+LAB_82be2318:
+  GetProcessHeap();
+  pvVar9 = GetProcessHeap();
+  RtlFreeHeap(pvVar9,0,uVar5);
+LAB_82be232c:
+  __restgprlr_23(0);
+  return;
 }
 
 
 // 82BE25B0  ?LFQueueCreateEx2@@YAPAU<unnamed-type-PLFQUEUE>@@JJHHHPAXKP6APAX0K@ZP6AX00@ZK@Z  (line unknown)
 
-void _LFQueueCreateEx2__YAPAU<unnamed_type_PLFQUEUE>__JJHHHPAXKP6APAX0K_ZP6AX00_ZK_Z(void)
+void _LFQueueCreateEx2__YAPAU<unnamed_type_PLFQUEUE>__JJHHHPAXKP6APAX0K_ZP6AX00_ZK_Z
+               (undefined8 param_1,int param_2,int param_3,int param_4,undefined4 param_5,
+               ulonglong param_6,ulonglong param_7,ulonglong param_8)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_22();
+  uint uVar1;
+  uint uVar2;
+  uint uVar3;
+  longlong *plVar4;
+  undefined4 uVar5;
+  int iVar8;
+  ulonglong uVar6;
+  HANDLE pvVar9;
+  ulonglong uVar7;
+  ulonglong uVar10;
+  longlong lVar11;
+  longlong lVar12;
+  ulonglong uVar13;
+  uint *puVar14;
+  undefined4 *puVar15;
+  char in_RESERVE;
+  byte in_cr0;
+  longlong lVar16;
+  uint in_stack_00000054;
+  undefined4 local_80 [2];
+  longlong local_78;
+  undefined4 local_70;
+  undefined4 local_6c;
+  undefined4 local_68;
+  undefined4 local_64;
+  
+  iVar8 = __savegprlr_22();
+  if ((param_6 & 0xffffffff) == 0) {
+    param_6 = 1;
+  }
+  local_68 = (undefined4)param_7;
+  local_64 = (undefined4)param_8;
+  local_6c = param_5;
+  if ((((param_7 & 0xffffffff) == 0) || ((param_8 & 0xffffffff) == 0)) ||
+     ((param_6 - 1 & param_6 & 0xffffffff) != 0)) {
+    __restgprlr_22(0);
+    return;
+  }
+  local_80[0] = 0;
+  uVar6 = _LFAllocAligned__YAPAXPAULFMEM__PAPAXJPCJ_Z
+                    (&local_70,&local_78,(ulonglong)in_stack_00000054 + 0x60,local_80);
+  if ((uVar6 & 0xffffffff) == 0) goto LAB_82be2774;
+  lVar11 = uVar6 - 8;
+  lVar16 = 10;
+  do {
+    lVar11 = lVar11 + 8;
+    *(undefined8 *)lVar11 = 0;
+    lVar16 = lVar16 + -1;
+  } while (lVar16 != 0);
+  uVar5 = local_78._0_4_;
+  plVar4 = (longlong *)uVar6;
+  *(undefined4 *)((int)plVar4 + 0x44) = local_78._0_4_;
+  *(undefined4 *)((int)plVar4 + 0x3c) = local_80[0];
+  *(longlong **)(plVar4 + 9) = plVar4 + 10;
+  *(undefined4 *)(plVar4 + 10) = local_70;
+  *(undefined4 *)((int)plVar4 + 0x54) = local_6c;
+  *(undefined4 *)(plVar4 + 0xb) = local_68;
+  *(undefined4 *)((int)plVar4 + 0x5c) = local_64;
+  if ((ulonglong)in_stack_00000054 != 0) {
+    *(longlong **)((int)plVar4 + 0x4c) = plVar4 + 0xc;
+  }
+  if (iVar8 < 0x10) {
+    iVar8 = 0x10;
+  }
+  else if (0x1000000 < iVar8) {
+    iVar8 = 0x1000000;
+  }
+  if (param_2 < 0x7ffffff) {
+    if (0 < param_2) goto LAB_82be26ec;
+    param_2 = -1;
+    param_4 = 0;
+  }
+  else {
+    param_2 = 0x7fffffe;
+LAB_82be26ec:
+    if (param_2 < iVar8) {
+      iVar8 = param_2;
+    }
+  }
+  lVar11 = uVar6 + 0x34;
+  *(int *)(plVar4 + 6) = iVar8;
+  *(int *)((int)plVar4 + 0x34) = param_2;
+  if (param_3 == 0) {
+LAB_82be2780:
+    if (param_4 != 0) {
+      iVar8 = LFCreateSemaphore(*(undefined4 *)((int)plVar4 + 0x1c));
+      *(int *)((int)plVar4 + 0x1c) = iVar8;
+      if (iVar8 == 0) {
+        if (*(HANDLE *)((int)plVar4 + 0x24) != (HANDLE)0x0) {
+          LFCloseSemaphore(*(HANDLE *)((int)plVar4 + 0x24));
+        }
+        iVar8 = *(int *)(plVar4 + 9);
+        if (iVar8 != 0) {
+          (**(code **)(iVar8 + 0xc))(*(undefined4 *)(iVar8 + 4),uVar5);
+          __restgprlr_22(0);
+          return;
+        }
+        goto LAB_82be2760;
+      }
+    }
+    uVar13 = (ulonglong)*(uint *)(plVar4 + 6);
+    do {
+      puVar14 = (uint *)lVar11;
+      uVar2 = *puVar14;
+      if ((int)uVar2 < 0) break;
+      if (uVar2 == 0) goto LAB_82be2960;
+      if ((int)uVar2 < (int)uVar13) {
+        uVar13 = (ulonglong)uVar2;
+      }
+      sync(1);
+      do {
+        uVar1 = *puVar14;
+        if (uVar1 != uVar2) {
+          if (in_RESERVE != '\0') {
+            uVar3 = storeWordConditionalIndexed((ulonglong)uVar1,0,lVar11);
+            *puVar14 = uVar3;
+            in_cr0 = 2;
+          }
+          break;
+        }
+        if (in_RESERVE != '\0') {
+          uVar3 = storeWordConditionalIndexed(uVar2 - uVar13,0,lVar11);
+          *puVar14 = uVar3;
+          in_cr0 = 2;
+        }
+      } while (!(bool)(in_cr0 >> 1 & 1));
+    } while (uVar1 != uVar2);
+    lVar11 = (uVar13 & 0xfffffff) * 0x10;
+    uVar7 = _LFAllocBlock__YAPAXPAULFMEM__PCTLF_DATA__JPCJ_Z
+                      (*(undefined4 *)(plVar4 + 9),uVar6 + 0x28,lVar11,uVar6 + 0x3c);
+    if ((uVar7 & 0xffffffff) == 0) {
+      *puVar14 = 0;
+    }
+    else {
+      do {
+        puVar14 = (uint *)(uVar6 + 0x38);
+        if (in_RESERVE != '\0') {
+          uVar2 = storeWordConditionalIndexed(uVar13 + *puVar14,0,uVar6 + 0x38);
+          *puVar14 = uVar2;
+          in_cr0 = 2;
+        }
+      } while (!(bool)(in_cr0 >> 1 & 1));
+      uVar10 = uVar13 - 1;
+      lVar11 = lVar11 + uVar7;
+      iVar8 = (int)uVar10;
+      uVar7 = uVar10;
+      lVar16 = lVar11;
+      if (iVar8 != 0) {
+        do {
+          lVar11 = lVar16 + -0x10;
+          while( true ) {
+            lVar12 = *plVar4;
+            local_78._0_4_ = (undefined4)((ulonglong)lVar12 >> 0x20);
+            *(undefined4 *)((int)lVar16 + -8) = local_78._0_4_;
+            sync(1);
+            in_RESERVE = '\x01';
+            if (*plVar4 == lVar12) break;
+            lVar12 = storeDoubleWordConditionalIndexed(*plVar4,0,uVar6);
+            *plVar4 = lVar12;
+          }
+          lVar16 = storeDoubleWordConditionalIndexed
+                             ((lVar12 + 1U & 0x7fffffff) + (lVar11 << 0x20),0,uVar6);
+          *plVar4 = lVar16;
+          uVar7 = uVar7 - 1;
+          in_cr0 = (uVar7 == 0) << 1;
+          lVar16 = lVar11;
+          local_78 = lVar12;
+        } while (uVar7 != 0);
+      }
+      if (*(int *)((int)plVar4 + 0x1c) != 0) {
+        do {
+          puVar14 = (uint *)(uVar6 + 0x18);
+          uVar2 = *puVar14;
+          if (in_RESERVE != '\0') {
+            uVar1 = storeWordConditionalIndexed(uVar13 + uVar2,0,uVar6 + 0x18);
+            *puVar14 = uVar1;
+            in_cr0 = 2;
+          }
+        } while (!(bool)(in_cr0 >> 1 & 1));
+        if (((int)uVar2 < -1) && (0 < iVar8)) {
+          uVar13 = ~(ulonglong)uVar2;
+          if (iVar8 < (int)uVar13) {
+            uVar13 = uVar10;
+          }
+          LFReleaseSemaphore(*(undefined4 *)((int)plVar4 + 0x1c),uVar13);
+        }
+      }
+      if ((lVar11 - 0x10U & 0xffffffff) != 0) {
+        if (*(int *)((int)plVar4 + 0x1c) != 0) {
+          *(int *)(plVar4 + 3) = *(int *)(plVar4 + 3) + -1;
+        }
+        puVar15 = (undefined4 *)(lVar11 - 0x10U);
+        *puVar15 = 0;
+        *(undefined4 *)((int)lVar11 + -0xc) = 0;
+        *(undefined4 **)(plVar4 + 2) = puVar15;
+        *(undefined4 *)((int)plVar4 + 0x14) = 0;
+        *(undefined4 **)(plVar4 + 1) = puVar15;
+        *(undefined4 *)((int)plVar4 + 0xc) = 0;
+        *(undefined4 *)(plVar4 + 8) = 0x4c665175;
+        sync(1);
+        __restgprlr_22(uVar6);
+        return;
+      }
+    }
+LAB_82be2960:
+    if (*(HANDLE *)((int)plVar4 + 0x24) != (HANDLE)0x0) {
+      LFCloseSemaphore(*(HANDLE *)((int)plVar4 + 0x24));
+    }
+    if (*(HANDLE *)((int)plVar4 + 0x1c) != (HANDLE)0x0) {
+      LFCloseSemaphore(*(HANDLE *)((int)plVar4 + 0x1c));
+    }
+    iVar8 = *(int *)(plVar4 + 9);
+    if (iVar8 != 0) {
+      (**(code **)(iVar8 + 0xc))(*(undefined4 *)(iVar8 + 4),uVar5);
+      __restgprlr_22(0);
+      return;
+    }
+  }
+  else {
+    iVar8 = LFCreateSemaphore(*(undefined4 *)((int)plVar4 + 0x24));
+    *(int *)((int)plVar4 + 0x24) = iVar8;
+    if (iVar8 != 0) goto LAB_82be2780;
+    iVar8 = *(int *)(plVar4 + 9);
+    if (iVar8 != 0) {
+      (**(code **)(iVar8 + 0xc))(*(undefined4 *)(iVar8 + 4),uVar5);
+      __restgprlr_22(0);
+      return;
+    }
+  }
+LAB_82be2760:
+  GetProcessHeap();
+  pvVar9 = GetProcessHeap();
+  RtlFreeHeap(pvVar9,0,uVar5);
+LAB_82be2774:
+  __restgprlr_22(0);
+  return;
 }
 
 
 // 82BE29F8  LFQueuePut  (line unknown)
 
-void LFQueuePut(void)
+void LFQueuePut(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  uint uVar1;
+  longlong lVar2;
+  uint uVar3;
+  longlong *plVar4;
+  longlong *plVar5;
+  longlong lVar6;
+  longlong *plVar7;
+  ulonglong uVar8;
+  longlong *plVar9;
+  longlong lVar10;
+  longlong lVar11;
+  longlong lVar12;
+  uint *puVar13;
+  undefined8 in_MSR;
+  char in_RESERVE;
+  byte in_cr0;
+  longlong *local_30;
+  
+  lVar6 = __savegprlr_29();
+  plVar4 = (longlong *)lVar6;
+  if (*(int *)((int)plVar4 + 0x1c) == 0) {
+    while( true ) {
+      lVar11 = *plVar4;
+      local_30 = (longlong *)((ulonglong)lVar11 >> 0x20);
+      if (local_30 == (longlong *)0x0) break;
+      sync(1);
+      if (*plVar4 == lVar11) {
+        lVar11 = storeDoubleWordConditionalIndexed
+                           (((ulonglong)*(uint *)((int)local_30 + 8) << 0x20) +
+                            (lVar11 + 1U & 0x7fffffff),0,lVar6);
+        *plVar4 = lVar11;
+        plVar7 = local_30;
+        goto LAB_82be2a80;
+      }
+      lVar11 = storeDoubleWordConditionalIndexed(*plVar4,0,lVar6);
+      *plVar4 = lVar11;
+    }
+    if ((*(int *)((int)plVar4 + 0x34) == 0) ||
+       (plVar7 = (longlong *)_LFQueueAllocNodes__YAPAUQUEUE_NODE__PAUQUEUE___Z(lVar6),
+       plVar7 == (longlong *)0x0)) {
+      __restgprlr_29(0);
+      return;
+    }
+  }
+  else {
+    lVar11 = lVar6 + 0x18;
+    do {
+      puVar13 = (uint *)lVar11;
+      uVar1 = *puVar13;
+      if (in_RESERVE != '\0') {
+        uVar3 = storeWordConditionalIndexed((ulonglong)uVar1 - 1,0,lVar11);
+        *puVar13 = uVar3;
+        in_cr0 = 2;
+      }
+    } while (!(bool)(in_cr0 >> 1 & 1));
+    if ((int)((ulonglong)uVar1 - 1) < 0) {
+LAB_82be2bc0:
+      if ((*(int *)((int)plVar4 + 0x34) == 0) ||
+         (plVar7 = (longlong *)_LFQueueAllocNodes__YAPAUQUEUE_NODE__PAUQUEUE___Z(lVar6),
+         plVar7 == (longlong *)0x0)) {
+        do {
+          if (in_RESERVE != '\0') {
+            uVar1 = storeWordConditionalIndexed((ulonglong)*puVar13 + 1,0,lVar11);
+            *puVar13 = uVar1;
+            in_cr0 = 2;
+          }
+        } while (!(bool)(in_cr0 >> 1 & 1));
+        __restgprlr_29(0);
+        return;
+      }
+    }
+    else {
+      do {
+        lVar12 = *plVar4;
+        local_30 = (longlong *)((ulonglong)lVar12 >> 0x20);
+        if (local_30 == (longlong *)0x0) goto LAB_82be2bc0;
+        sync(1);
+        in_RESERVE = '\x01';
+        lVar10 = *plVar4;
+        if (lVar10 == lVar12) {
+          lVar2 = storeDoubleWordConditionalIndexed
+                            (((ulonglong)*(uint *)((int)local_30 + 8) << 0x20) +
+                             (lVar12 + 1U & 0x7fffffff),0,lVar6);
+          *plVar4 = lVar2;
+        }
+        else {
+          lVar2 = storeDoubleWordConditionalIndexed(lVar10,0,lVar6);
+          *plVar4 = lVar2;
+        }
+        in_cr0 = 2;
+        plVar7 = local_30;
+      } while (lVar10 != lVar12);
+    }
+  }
+LAB_82be2a80:
+  *(undefined8 *)((int)plVar7 + 8) = param_2;
+  lVar6 = lVar6 + 8;
+  *(undefined4 *)plVar7 = 0;
+  *(uint *)((int)plVar7 + 4) = (*(uint *)((int)plVar7 + 4) & 0x7fffffff) + 1;
+  while( true ) {
+    while( true ) {
+      do {
+        plVar9 = (longlong *)lVar6;
+        lVar11 = *plVar9;
+        local_30 = (longlong *)((ulonglong)lVar11 >> 0x20);
+        plVar5 = local_30;
+        uVar8 = ZEXT48(local_30);
+        lVar12 = *local_30;
+      } while (lVar11 != *plVar9);
+      local_30 = (longlong *)((ulonglong)lVar12 >> 0x20);
+      sync(1);
+      if (local_30 == (longlong *)0x0) break;
+      if (*plVar9 == lVar11) {
+        lVar11 = storeDoubleWordConditionalIndexed
+                           ((ZEXT48(local_30) << 0x20) + (lVar11 + 1U & 0x7fffffff),0,lVar6);
+        *plVar9 = lVar11;
+      }
+      else {
+        lVar11 = storeDoubleWordConditionalIndexed(*plVar9,0,lVar6);
+        *plVar9 = lVar11;
+      }
+    }
+    if (*plVar5 == lVar12) break;
+    lVar11 = storeDoubleWordConditionalIndexed(*plVar5,0,uVar8);
+    *plVar5 = lVar11;
+  }
+  lVar12 = storeDoubleWordConditionalIndexed
+                     ((lVar12 + 1U & 0x7fffffff) + (ZEXT48(plVar7) << 0x20),0,uVar8);
+  *plVar5 = lVar12;
+  sync(1);
+  lVar12 = (lVar11 + 1U & 0x7fffffff) + (ZEXT48(plVar7) << 0x20);
+  if (*plVar9 == lVar11) {
+    lVar6 = storeDoubleWordConditionalIndexed(lVar12,0,lVar6);
+    *plVar9 = lVar6;
+  }
+  else {
+    lVar6 = storeDoubleWordConditionalIndexed(*plVar9,0,lVar6);
+    *plVar9 = lVar6;
+  }
+  if ((*(int *)((int)plVar4 + 0x24) != 0) && (0 < *(int *)(plVar4 + 4))) {
+    LFReleaseSemaphore(*(int *)((int)plVar4 + 0x24),1,lVar12,in_MSR);
+  }
+  __restgprlr_29(1);
+  return;
 }
 
 
 // 82BE2CC0  LFQueuePutWaitEx  (line unknown)
 
-void LFQueuePutWaitEx(void)
+void LFQueuePutWaitEx(undefined8 param_1,undefined8 param_2,undefined8 param_3,ulonglong param_4,
+                     int param_5,ulonglong param_6,undefined8 param_7)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_23();
+  uint uVar1;
+  longlong lVar2;
+  uint uVar3;
+  longlong *plVar4;
+  longlong *plVar5;
+  longlong lVar6;
+  longlong *plVar7;
+  int iVar8;
+  ulonglong uVar9;
+  longlong *plVar11;
+  longlong lVar10;
+  longlong lVar12;
+  longlong lVar13;
+  ulonglong uVar14;
+  uint *puVar15;
+  undefined8 in_MSR;
+  char in_RESERVE;
+  byte in_cr0;
+  longlong *local_60;
+  
+  lVar6 = __savegprlr_23();
+  plVar4 = (longlong *)lVar6;
+  if (*(int *)((int)plVar4 + 0x1c) == 0) {
+    while( true ) {
+      lVar12 = *plVar4;
+      local_60 = (longlong *)((ulonglong)lVar12 >> 0x20);
+      if (local_60 == (longlong *)0x0) break;
+      sync(1);
+      if (*plVar4 == lVar12) {
+        lVar12 = storeDoubleWordConditionalIndexed
+                           (((ulonglong)*(uint *)((int)local_60 + 8) << 0x20) +
+                            (lVar12 + 1U & 0x7fffffff),0,lVar6);
+        *plVar4 = lVar12;
+        plVar7 = local_60;
+        goto LAB_82be2d5c;
+      }
+      lVar12 = storeDoubleWordConditionalIndexed(*plVar4,0,lVar6);
+      *plVar4 = lVar12;
+    }
+    if ((*(int *)((int)plVar4 + 0x34) == 0) ||
+       (plVar7 = (longlong *)_LFQueueAllocNodes__YAPAUQUEUE_NODE__PAUQUEUE___Z(lVar6),
+       plVar7 == (longlong *)0x0)) {
+      __restgprlr_23(0x102);
+      return;
+    }
+  }
+  else {
+    uVar9 = 0;
+    local_60 = (longlong *)0x0;
+    lVar12 = lVar6 + 0x18;
+    do {
+      puVar15 = (uint *)lVar12;
+      uVar1 = *puVar15;
+      if (in_RESERVE != '\0') {
+        uVar3 = storeWordConditionalIndexed((ulonglong)uVar1 - 1,0,lVar12);
+        *puVar15 = uVar3;
+        in_cr0 = 2;
+      }
+    } while (!(bool)(in_cr0 >> 1 & 1));
+    if ((int)((ulonglong)uVar1 - 1) < 0) {
+LAB_82be2ea4:
+      if ((*(int *)((int)plVar4 + 0x34) == 0) ||
+         (local_60 = (longlong *)_LFQueueAllocNodes__YAPAUQUEUE_NODE__PAUQUEUE___Z(lVar6),
+         plVar7 = local_60, local_60 == (longlong *)0x0)) {
+        if (param_5 != 0) {
+          lVar13 = 1000;
+          uVar14 = uVar9;
+          do {
+            do {
+              uVar9 = uVar9 - 1;
+            } while (-1 < (longlong)uVar9);
+            uVar9 = uVar14;
+            if ((int)uVar14 < 0x200) {
+              uVar9 = (uVar14 & 0x7fffffff) * 2 + 1;
+            }
+            while( true ) {
+              lVar10 = *plVar4;
+              local_60 = (longlong *)((ulonglong)lVar10 >> 0x20);
+              if (local_60 == (longlong *)0x0) break;
+              sync(1);
+              in_RESERVE = '\x01';
+              if (*plVar4 == lVar10) {
+                lVar12 = storeDoubleWordConditionalIndexed
+                                   (((ulonglong)*(uint *)((int)local_60 + 8) << 0x20) +
+                                    (lVar10 + 1U & 0x7fffffff),0,lVar6);
+                *plVar4 = lVar12;
+                plVar7 = local_60;
+                goto LAB_82be2d5c;
+              }
+              lVar10 = storeDoubleWordConditionalIndexed(*plVar4,0,lVar6);
+              *plVar4 = lVar10;
+            }
+            lVar13 = lVar13 + -1;
+            in_cr0 = (lVar13 == 0) << 1;
+            uVar14 = uVar9;
+          } while (lVar13 != 0);
+        }
+        plVar7 = local_60;
+        if (local_60 == (longlong *)0x0) {
+          do {
+            uVar14 = uVar9;
+            if (param_5 != 0) {
+              do {
+                uVar14 = uVar14 - 1;
+                in_cr0 = (uVar14 == 0) << 1;
+              } while (-1 < (longlong)uVar14);
+              if ((int)uVar9 < 0x200) {
+                uVar9 = (uVar9 & 0x7fffffff) * 2 + 1;
+              }
+            }
+            if ((param_4 & 0xffffffff) == 0) {
+              if ((param_6 & 0xffffffff) == 0) {
+                iVar8 = 0x102;
+              }
+              else {
+                iVar8 = LFWaitForSingleObjectEx(*(undefined4 *)((int)plVar4 + 0x1c),param_6,param_7)
+                ;
+              }
+            }
+            else {
+              iVar8 = (*(code *)param_4)(param_3,*(undefined4 *)((int)plVar4 + 0x1c),param_6,param_7
+                                        );
+            }
+            if (iVar8 != 0) {
+              do {
+                if (in_RESERVE != '\0') {
+                  uVar1 = storeWordConditionalIndexed((ulonglong)*puVar15 + 1,0,lVar12);
+                  *puVar15 = uVar1;
+                  in_cr0 = 2;
+                }
+              } while (!(bool)(in_cr0 >> 1 & 1));
+              __restgprlr_23();
+              return;
+            }
+            while( true ) {
+              lVar13 = *plVar4;
+              local_60 = (longlong *)((ulonglong)lVar13 >> 0x20);
+              if (local_60 == (longlong *)0x0) break;
+              sync(1);
+              in_RESERVE = '\x01';
+              lVar10 = *plVar4;
+              if (lVar10 == lVar13) {
+                lVar2 = storeDoubleWordConditionalIndexed
+                                  (((ulonglong)*(uint *)((int)local_60 + 8) << 0x20) +
+                                   (lVar13 + 1U & 0x7fffffff),0,lVar6);
+                *plVar4 = lVar2;
+              }
+              else {
+                lVar2 = storeDoubleWordConditionalIndexed(lVar10,0,lVar6);
+                *plVar4 = lVar2;
+              }
+              in_cr0 = 2;
+              plVar7 = local_60;
+              if (lVar10 == lVar13) goto LAB_82be2d5c;
+            }
+          } while( true );
+        }
+      }
+    }
+    else {
+      do {
+        lVar13 = *plVar4;
+        local_60 = (longlong *)((ulonglong)lVar13 >> 0x20);
+        if (local_60 == (longlong *)0x0) goto LAB_82be2ea4;
+        sync(1);
+        in_RESERVE = '\x01';
+        lVar10 = *plVar4;
+        if (lVar10 == lVar13) {
+          lVar2 = storeDoubleWordConditionalIndexed
+                            (((ulonglong)*(uint *)((int)local_60 + 8) << 0x20) +
+                             (lVar13 + 1U & 0x7fffffff),0,lVar6);
+          *plVar4 = lVar2;
+        }
+        else {
+          lVar2 = storeDoubleWordConditionalIndexed(lVar10,0,lVar6);
+          *plVar4 = lVar2;
+        }
+        in_cr0 = 2;
+        plVar7 = local_60;
+      } while (lVar10 != lVar13);
+    }
+  }
+LAB_82be2d5c:
+  *(undefined8 *)((int)plVar7 + 8) = param_2;
+  lVar6 = lVar6 + 8;
+  *(undefined4 *)plVar7 = 0;
+  *(uint *)((int)plVar7 + 4) = (*(uint *)((int)plVar7 + 4) & 0x7fffffff) + 1;
+  while( true ) {
+    while( true ) {
+      do {
+        plVar11 = (longlong *)lVar6;
+        lVar12 = *plVar11;
+        local_60 = (longlong *)((ulonglong)lVar12 >> 0x20);
+        plVar5 = local_60;
+        uVar9 = ZEXT48(local_60);
+        lVar13 = *local_60;
+      } while (lVar12 != *plVar11);
+      local_60 = (longlong *)((ulonglong)lVar13 >> 0x20);
+      sync(1);
+      if (local_60 == (longlong *)0x0) break;
+      if (*plVar11 == lVar12) {
+        lVar12 = storeDoubleWordConditionalIndexed
+                           ((ZEXT48(local_60) << 0x20) + (lVar12 + 1U & 0x7fffffff),0,lVar6);
+        *plVar11 = lVar12;
+      }
+      else {
+        lVar12 = storeDoubleWordConditionalIndexed(*plVar11,0,lVar6);
+        *plVar11 = lVar12;
+      }
+    }
+    if (*plVar5 == lVar13) break;
+    lVar12 = storeDoubleWordConditionalIndexed(*plVar5,0,uVar9);
+    *plVar5 = lVar12;
+  }
+  lVar13 = storeDoubleWordConditionalIndexed
+                     ((lVar13 + 1U & 0x7fffffff) + (ZEXT48(plVar7) << 0x20),0,uVar9);
+  *plVar5 = lVar13;
+  sync(1);
+  lVar13 = (lVar12 + 1U & 0x7fffffff) + (ZEXT48(plVar7) << 0x20);
+  if (*plVar11 == lVar12) {
+    lVar6 = storeDoubleWordConditionalIndexed(lVar13,0,lVar6);
+    *plVar11 = lVar6;
+  }
+  else {
+    lVar6 = storeDoubleWordConditionalIndexed(*plVar11,0,lVar6);
+    *plVar11 = lVar6;
+  }
+  if ((*(int *)((int)plVar4 + 0x24) != 0) && (0 < *(int *)(plVar4 + 4))) {
+    LFReleaseSemaphore(*(int *)((int)plVar4 + 0x24),1,lVar13,in_MSR);
+  }
+  __restgprlr_23(0);
+  return;
 }
 
 
@@ -265,11 +1310,104 @@ undefined8 _QueueGet__YAKPAUQUEUE__PAULFMSG___Z(longlong param_1,undefined8 *par
 
 // 82BE32F0  LFQueueGetWaitEx  (line unknown)
 
-void LFQueueGetWaitEx(void)
+void LFQueueGetWaitEx(undefined8 param_1,undefined8 param_2,undefined8 param_3,ulonglong param_4,
+                     int param_5,ulonglong param_6,undefined8 param_7)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_23();
+  uint uVar1;
+  int iVar2;
+  longlong lVar3;
+  int iVar4;
+  ulonglong uVar5;
+  longlong lVar6;
+  uint *puVar7;
+  ulonglong uVar8;
+  char in_RESERVE;
+  byte in_cr0;
+  
+  lVar3 = __savegprlr_23();
+  iVar2 = (int)lVar3;
+  uVar8 = 0;
+  if (*(int *)(iVar2 + 0x24) == 0) {
+    _QueueGet__YAKPAUQUEUE__PAULFMSG___Z();
+    __restgprlr_23();
+    return;
+  }
+  iVar4 = _QueueGet__YAKPAUQUEUE__PAULFMSG___Z();
+  if (iVar4 == 0x102) {
+    if (param_5 != 0) {
+      lVar6 = 1000;
+      uVar5 = uVar8;
+      do {
+        do {
+          uVar5 = uVar5 - 1;
+        } while (-1 < (longlong)uVar5);
+        if ((int)uVar8 < 0x200) {
+          uVar8 = (uVar8 & 0x7fffffff) * 2 + 1;
+        }
+        iVar4 = _QueueGet__YAKPAUQUEUE__PAULFMSG___Z(lVar3,param_2);
+        if (iVar4 != 0x102) goto LAB_82be3470;
+        lVar6 = lVar6 + -1;
+        in_cr0 = (lVar6 == 0) << 1;
+        uVar5 = uVar8;
+      } while (lVar6 != 0);
+    }
+    lVar6 = lVar3 + 0x20;
+    do {
+      puVar7 = (uint *)lVar6;
+      if (in_RESERVE != '\0') {
+        uVar1 = storeWordConditionalIndexed((ulonglong)*puVar7 + 1,0,lVar6);
+        *puVar7 = uVar1;
+        in_cr0 = 2;
+      }
+    } while (!(bool)(in_cr0 >> 1 & 1));
+    iVar4 = _QueueGet__YAKPAUQUEUE__PAULFMSG___Z(lVar3,param_2);
+    while (iVar4 == 0x102) {
+      uVar5 = uVar8;
+      if (param_5 != 0) {
+        do {
+          uVar5 = uVar5 - 1;
+          in_cr0 = (uVar5 == 0) << 1;
+        } while (-1 < (longlong)uVar5);
+        if ((int)uVar8 < 0x200) {
+          uVar8 = (uVar8 & 0x7fffffff) * 2 + 1;
+        }
+      }
+      if ((param_4 & 0xffffffff) == 0) {
+        if ((param_6 & 0xffffffff) == 0) {
+          iVar4 = 0x102;
+        }
+        else {
+          iVar4 = LFWaitForSingleObjectEx(*(undefined4 *)(iVar2 + 0x24),param_6,param_7);
+        }
+      }
+      else {
+        iVar4 = (*(code *)param_4)(param_3,*(undefined4 *)(iVar2 + 0x24),param_6,param_7);
+      }
+      if (iVar4 != 0) {
+        do {
+          if (in_RESERVE != '\0') {
+            uVar1 = storeWordConditionalIndexed((ulonglong)*puVar7 - 1,0,lVar6);
+            *puVar7 = uVar1;
+            in_cr0 = 2;
+          }
+        } while (!(bool)(in_cr0 >> 1 & 1));
+        __restgprlr_23();
+        return;
+      }
+      iVar4 = _QueueGet__YAKPAUQUEUE__PAULFMSG___Z(lVar3,param_2);
+    }
+    do {
+      if (in_RESERVE != '\0') {
+        uVar1 = storeWordConditionalIndexed((ulonglong)*puVar7 - 1,0,lVar6);
+        *puVar7 = uVar1;
+        in_cr0 = 2;
+      }
+    } while (!(bool)(in_cr0 >> 1 & 1));
+  }
+LAB_82be3470:
+  __restgprlr_23();
+  return;
 }
 
 
@@ -338,11 +1476,70 @@ ulonglong XLFQueueAdd(int param_1,uint param_2)
 
 // 82BE35C8  XLFQueueCreate  (line unknown)
 
-void XLFQueueCreate(void)
+void XLFQueueCreate(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  uint *_Src;
+  int iVar1;
+  uint uVar2;
+  uint uVar3;
+  uint uVar4;
+  uint uVar5;
+  uint uVar6;
+  ulonglong uVar7;
+  ulonglong uVar8;
+  
+  _Src = (uint *)__savegprlr_29();
+  if ((param_2 & 0xffffffff) == 0) {
+LAB_82be35e4:
+    __restgprlr_29(0xffffffff80070057);
+    return;
+  }
+  uVar6 = 0;
+  *(int *)param_2 = 0;
+  if (_Src == (uint *)0x0) {
+    uVar8 = 0xffffffff82be34b0;
+    uVar7 = 0xffffffff82be34a0;
+    uVar6 = 0;
+    uVar5 = 0;
+    uVar4 = 0;
+    uVar3 = 0;
+    uVar2 = 0;
+LAB_82be3710:
+    iVar1 = LFQueueCreateEx(uVar2,uVar3,uVar4,uVar5,uVar6,0x10,uVar7,uVar8);
+  }
+  else {
+    if (_Src[7] != 0x34) goto LAB_82be35e4;
+    uVar8 = 0xffffffff82be34b0;
+    uVar7 = 0xffffffff82be34a0;
+    if ((ulonglong)_Src[10] != 0) {
+      uVar8 = (ulonglong)_Src[0xb];
+      if (uVar8 == 0) goto LAB_82be35e4;
+      uVar6 = _Src[0xc];
+      uVar7 = (ulonglong)_Src[10];
+    }
+    uVar4 = *_Src;
+    if (((((uVar4 & 0x1f0) == 0) && (_Src[5] == 0)) && (_Src[3] == 0)) &&
+       (((_Src[6] == 0 && (_Src[4] == 0)) && ((_Src[1] == 0 && (_Src[2] == 0)))))) {
+      uVar3 = _Src[9];
+      uVar5 = uVar4 >> 2 & 1;
+      uVar2 = _Src[8];
+      uVar4 = uVar4 >> 3 & 1;
+      goto LAB_82be3710;
+    }
+    iVar1 = _LFQueueCreateEx2__YAPAU<unnamed_type_PLFQUEUE>__JJHHHPAXKP6APAX0K_ZP6AX00_ZK_Z
+                      (_Src[8],_Src[9],uVar4 >> 3 & 1,uVar4 >> 2 & 1,uVar6,0x10);
+    if (iVar1 == 0) goto LAB_82be3724;
+    memcpy(*(void **)(iVar1 + 0x4c),_Src,0x1c);
+  }
+  if (iVar1 != 0) {
+    *(int *)param_2 = iVar1;
+    __restgprlr_29(0);
+    return;
+  }
+LAB_82be3724:
+  __restgprlr_29(0xffffffff80070008);
+  return;
 }
 
 

@@ -6,19 +6,40 @@ void _SetDefaultConfig_BodyHeightDescriptor_Identity__YAXPAUNUIP_IDENTITY_BODY_H
                (void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_26();
+  longlong lVar1;
+  int iVar2;
+  undefined4 local_c0 [4];
+  char acStack_b0 [176];
+  
+  lVar1 = __savegprlr_26();
+  local_c0[0] = 0x78;
+  memset(acStack_b0,0,0x78);
+  XNuiIdentityUpdateData(2,0x101,0xffffffff8218b1b0,0xc,acStack_b0,local_c0);
+  iVar2 = sscanf_s(acStack_b0,"%f,%f,%f,%f,%f",lVar1,lVar1 + 4,lVar1 + 8,lVar1 + 0xc,lVar1 + 0x10);
+  if (iVar2 != 5) {
+    sscanf_s("0.08,3.0,0.95,0.05,0.04","%f,%f,%f,%f,%f",lVar1,lVar1 + 4,lVar1 + 8,lVar1 + 0xc,
+             lVar1 + 0x10);
+  }
+  XNuiIdentityUpdateData(2,0x101,0xffffffff8218b178,0xe,acStack_b0,local_c0);
+  iVar2 = sscanf_s(acStack_b0,"%d,%d,%d",lVar1 + 0x14,lVar1 + 0x18,lVar1 + 0x1c);
+  if (iVar2 != 3) {
+    iVar2 = sscanf_s("0,0,0","%d,%d,%d",lVar1 + 0x14,lVar1 + 0x18,lVar1 + 0x1c);
+  }
+  __restgprlr_26(iVar2);
+  return;
 }
 
 
 // 82AB2E10  ?SetNullConfig@BodyHeightDescriptor@Identity@@YAXPAUNUIP_IDENTITY_BODY_HEIGHT_CONFIG@2@@Z  (line unknown)
 
-void _SetNullConfig_BodyHeightDescriptor_Identity__YAXPAUNUIP_IDENTITY_BODY_HEIGHT_CONFIG_2__Z
-               (void *param_1)
+void * _SetNullConfig_BodyHeightDescriptor_Identity__YAXPAUNUIP_IDENTITY_BODY_HEIGHT_CONFIG_2__Z
+                 (void *param_1)
 
 {
-                    /* WARNING: Subroutine does not return */
-  memset(param_1,0,0x20);
+  void *pvVar1;
+  
+  pvVar1 = memset(param_1,0,0x20);
+  return pvVar1;
 }
 
 
@@ -122,49 +143,172 @@ bool _Add___SampleRingBuffer__0JG__00_Identity__QAA_NPBM_Z(uint *param_1,undefin
 
 // 82AB2FC8  ?NoralimzedFloorPlane@TrackedBodyHeightDescriptor@Identity@@QBA?AU__vector4@@XZ  (line unknown)
 
-/* WARNING: Control flow encountered bad instruction data */
-
-void _NoralimzedFloorPlane_TrackedBodyHeightDescriptor_Identity__QBA_AU__vector4__XZ(void)
+void _NoralimzedFloorPlane_TrackedBodyHeightDescriptor_Identity__QBA_AU__vector4__XZ
+               (uint param_1,uint param_2)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  undefined4 *puVar1;
+  undefined1 auVar2 [16];
+  undefined1 auVar3 [16];
+  undefined1 auVar4 [16];
+  undefined1 auVar5 [16];
+  undefined1 auVar6 [16];
+  undefined1 auVar7 [16];
+  undefined1 auVar8 [16];
+  undefined1 local_10 [16];
+  
+  auVar2 = ZEXT416(0);
+  local_10 = auVar2 | auVar2 << 0x20 | auVar2 << 0x40 | auVar2 << 0x60;
+  if (*(uint *)(param_2 + 0x10) != 0) {
+    auVar8 = *(undefined1 (*) [16])(param_2 & 0xfffffff0);
+    auVar2 = ZEXT416(1);
+    auVar7 = vectorDotProduct3FloatingPoint(auVar8,auVar8);
+    auVar4 = vectorConvertFromSignedFixedPointWord
+                       (auVar2 | auVar2 << 0x20 | auVar2 << 0x40 | auVar2 << 0x60,1);
+    auVar2 = vectorReciprocalSquareRootEstimateFloatingPoint(auVar7);
+    auVar6 = vectorMultiplyFloatingPoint(auVar7,auVar4);
+    auVar3 = vectorCompareEqualToFloatingPoint(auVar7,local_10);
+    auVar5 = vectorMultiplyFloatingPoint(auVar2,auVar2);
+    auVar4 = vectorNegativeMultiplySubtractFloatingPoint(auVar6,auVar5,auVar4);
+    auVar2 = vectorMultiplyAddFloatingPoint(auVar2,auVar4,auVar2);
+    auVar2 = vectorMultiplyFloatingPoint(auVar8,auVar2);
+    auVar2 = vectorConditionalSelect(auVar2,auVar7,auVar3);
+    local_10._0_12_ = auVar2._0_12_;
+    local_10._12_4_ = *(float *)(param_2 + 0xc) / (float)*(uint *)(param_2 + 0x10);
+  }
+  puVar1 = (undefined4 *)(param_1 & 0xfffffff0);
+  *puVar1 = local_10._0_4_;
+  puVar1[1] = local_10._4_4_;
+  puVar1[2] = local_10._8_4_;
+  puVar1[3] = local_10._12_4_;
+  return;
 }
 
 
 // 82AB3050  ?IsFloorCompareable@BodyHeightDescriptor@Identity@@YA_NU__vector4@@0@Z  (line unknown)
+// global g_pIdentityData 84ef4a14 HighGlobal IdentityRuntimeState * (4)
+// ptradd PTRADD 84ef4a14 586260 1
+// ptradd PTRADD 84ef4a14 586264 1
 
-/* WARNING: Control flow encountered bad instruction data */
-
-void _IsFloorCompareable_BodyHeightDescriptor_Identity__YA_NU__vector4__0_Z(void)
+undefined8 _IsFloorCompareable_BodyHeightDescriptor_Identity__YA_NU__vector4__0_Z(void)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  undefined1 in_vs33 [16];
+  undefined1 in_vs34 [16];
+  undefined1 auVar1 [16];
+  float fStack0000001c;
+  float fStack0000002c;
+  float local_10;
+  
+  auVar1 = vectorDotProduct3FloatingPoint(in_vs33,in_vs34);
+  local_10 = auVar1._0_4_;
+  if (local_10 < *(float *)(Identity::g_pIdentityData + 0x8f214)) {
+    return 0;
+  }
+  fStack0000001c = in_vs33._12_4_;
+  fStack0000002c = in_vs34._12_4_;
+  if (*(float *)(Identity::g_pIdentityData + 0x8f218) < ABS(fStack0000001c - fStack0000002c)) {
+    return 0;
+  }
+  return 1;
 }
 
 
 // 82AB30C0  ?get_yz_from_y_axis@Identity@@YAXU__vector4@@0AAM1@Z  (line unknown)
 
-/* WARNING: Control flow encountered bad instruction data */
-
-void _get_yz_from_y_axis_Identity__YAXU__vector4__0AAM1_Z(void)
+void _get_yz_from_y_axis_Identity__YAXU__vector4__0AAM1_Z(undefined4 *param_1,float *param_2)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  float fVar1;
+  undefined1 auVar2 [16];
+  undefined1 in_vs33 [16];
+  undefined1 in_vs34 [16];
+  undefined1 auVar3 [16];
+  undefined1 auVar4 [16];
+  undefined1 auVar5 [16];
+  undefined1 auVar6 [16];
+  undefined1 auVar7 [16];
+  float fStack00000010;
+  float fStack00000014;
+  float fStack00000018;
+  float fStack00000020;
+  float fStack00000024;
+  float fStack00000028;
+  undefined4 local_10;
+  
+  auVar6 = vectorDotProduct3FloatingPoint(in_vs33,in_vs33);
+  auVar2 = ZEXT416(1);
+  auVar4 = ZEXT416(0);
+  auVar3 = vectorConvertFromSignedFixedPointWord
+                     (auVar2 | auVar2 << 0x20 | auVar2 << 0x40 | auVar2 << 0x60,1);
+  auVar2 = vectorReciprocalSquareRootEstimateFloatingPoint(auVar6);
+  auVar5 = vectorMultiplyFloatingPoint(auVar6,auVar3);
+  auVar7 = vectorCompareEqualToFloatingPoint
+                     (auVar6,auVar4 | auVar4 << 0x20 | auVar4 << 0x40 | auVar4 << 0x60);
+  auVar4 = vectorMultiplyFloatingPoint(auVar2,auVar2);
+  auVar4 = vectorNegativeMultiplySubtractFloatingPoint(auVar5,auVar4,auVar3);
+  auVar2 = vectorMultiplyAddFloatingPoint(auVar2,auVar4,auVar2);
+  auVar2 = vectorMultiplyFloatingPoint(in_vs33,auVar2);
+  auVar2 = auVar2 & ~auVar7 | auVar6 & auVar7;
+  auVar4 = vectorDotProduct3FloatingPoint(auVar2,in_vs34);
+  fStack00000018 = auVar2._8_4_;
+  fStack00000010 = auVar2._0_4_;
+  fStack00000010 = -fStack00000010;
+  local_10 = auVar4._0_4_;
+  *param_1 = local_10;
+  fVar1 = SQRT(fStack00000010 * fStack00000010 + fStack00000018 * fStack00000018);
+  fStack00000028 = in_vs34._8_4_;
+  if (1e-06 <= fVar1) {
+    fStack00000014 = auVar2._4_4_;
+    fStack00000020 = in_vs34._0_4_;
+    fStack00000024 = in_vs34._4_4_;
+    fVar1 = 1.0 / fVar1;
+    fStack00000010 = fVar1 * fStack00000010;
+    fVar1 = fVar1 * fStack00000018;
+    fStack00000028 =
+         ((1.0 - fStack00000014) * fStack00000010 * fStack00000010 + fStack00000014) *
+         fStack00000028 +
+         ((1.0 - fStack00000014) * fStack00000020 * fStack00000010 * fVar1 -
+         SQRT(-(fStack00000014 * fStack00000014 - 1.0)) * fStack00000024 * fVar1);
+  }
+  *param_2 = fStack00000028;
+  return;
 }
 
 
 // 82AB31A0  ?ComputeMedianValue@Identity@@YAMPBUBodyHeightTrackedBucket@1@@Z  (line unknown)
 
-void _ComputeMedianValue_Identity__YAMPBUBodyHeightTrackedBucket_1__Z(void)
+double _ComputeMedianValue_Identity__YAMPBUBodyHeightTrackedBucket_1__Z(uint *param_1)
 
 {
+  uint _NumOfElements;
+  uint uVar1;
+  uint uVar2;
+  int iVar3;
+  uint *puVar4;
+  ulonglong uVar5;
+  uint uStack_274;
+  float local_270;
   undefined1 auStack_26c [596];
   
-                    /* WARNING: Subroutine does not return */
+  local_270 = 0.0;
   memset(auStack_26c,0,0x254);
+  _NumOfElements = *param_1;
+  uVar5 = (ulonglong)_NumOfElements;
+  iVar3 = 0;
+  if (uVar5 != 0) {
+    puVar4 = &uStack_274;
+    uVar1 = param_1[0x97];
+    do {
+      uVar2 = uVar1 + iVar3;
+      iVar3 = iVar3 + 1;
+      puVar4 = puVar4 + 1;
+      *puVar4 = param_1[uVar2 % 0x96 + 1];
+      uVar5 = uVar5 - 1;
+    } while (uVar5 != 0);
+  }
+  qsort_s(&local_270,_NumOfElements,4,_SampleCompare_Identity__YAHPAXPBX1_Z,(void *)0x0);
+  return (double)*(float *)(auStack_26c + (_NumOfElements & 0x7ffffffe) * 2 + -4);
 }
 
 
@@ -226,130 +370,388 @@ void _ComputeEnrolledBucket_Identity__YAXPBUBodyHeightTrackedBucket_1_PAUBodyHei
 void __thiscall Identity::TrackedBodyHeightDescriptor::Init(TrackedBodyHeightDescriptor *this)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29(this);
+  undefined4 *puVar1;
+  uint uVar2;
+  longlong lVar3;
+  int iVar4;
+  
+  uVar2 = __savegprlr_29(this);
+  iVar4 = uVar2 + 0x1c;
+  *(undefined4 *)(uVar2 + 0x10) = 0;
+  lVar3 = 8;
+  *(undefined4 *)(uVar2 + 0x14) = 0;
+  puVar1 = (undefined4 *)(uVar2 & 0xfffffff0);
+  *puVar1 = 0;
+  puVar1[1] = 0;
+  puVar1[2] = 0;
+  puVar1[3] = 0;
+  do {
+    *(undefined4 *)(iVar4 + 600) = 0;
+    *(undefined4 *)(iVar4 + -4) = 0;
+    XMemSet(iVar4,0,600);
+    lVar3 = lVar3 + -1;
+    iVar4 = iVar4 + 0x260;
+  } while (lVar3 != 0);
+  __restgprlr_29();
+  return;
 }
 
 
 // 82AB3398  ?Improve@TrackedBodyHeightDescriptor@Identity@@QAAXPBU__vector4@@U3@@Z  (line unknown)
+// global g_pIdentityData 84ef4a14 HighGlobal IdentityRuntimeState * (4)
+// ptradd PTRADD 84ef4a14 586268 1
+
+/* WARNING: Type propagation algorithm not settling */
 
 void _Improve_TrackedBodyHeightDescriptor_Identity__QAAXPBU__vector4__U3__Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  TrackedBodyHeightDescriptor *this;
+  int iVar1;
+  TrackedBodyHeightDescriptor *pTVar2;
+  double dVar3;
+  undefined1 in_vs33 [16];
+  undefined1 auVar4 [16];
+  float local_40 [16];
+  
+  this = (TrackedBodyHeightDescriptor *)__savegprlr_29();
+  local_40[0] = 0.0;
+  local_40[1] = 0.0;
+  _get_yz_from_y_axis_Identity__YAXU__vector4__0AAM1_Z(local_40 + 1,local_40);
+  iVar1 = _DepthToBuckets_Identity__YAKM_Z((double)local_40[0]);
+  pTVar2 = this + iVar1 * 0x260 + 0x18;
+  _Add___SampleRingBuffer__0JG__00_Identity__QAA_NPBM_Z(pTVar2,local_40 + 1);
+  auVar4 = vectorAddFloatingPoint(*(undefined1 (*) [16])((uint)this & 0xfffffff0),in_vs33);
+  *(int *)(this + 0x14) = iVar1;
+  *(int *)(this + 0x10) = *(int *)(this + 0x10) + 1;
+  *(undefined1 (*) [16])((uint)this & 0xfffffff0) = auVar4;
+  if (1 < *(uint *)pTVar2) {
+    _ComputeMedianValue_Identity__YAMPBUBodyHeightTrackedBucket_1__Z(pTVar2);
+    dVar3 = (double)_ComputeStdDeviation_Identity__YAMPBUBodyHeightTrackedBucket_1_M_Z(pTVar2);
+    if ((double)*(float *)(Identity::g_pIdentityData + 0x8f21c) < dVar3) {
+      Identity::TrackedBodyHeightDescriptor::Init(this);
+    }
+  }
+  __restgprlr_29();
+  return;
 }
 
 
-// 82AB3470  ComputeEnrolledDescriptor  (line unknown)
+// 82AB3470  ?ComputeEnrolledDescriptor@TrackedBodyHeightDescriptor@Identity@@QBAXPAUEnrolledBodyHeightDescriptor@2@@Z  (line unknown)
 
-/* public: void __cdecl Identity::TrackedBodyHeightDescriptor::ComputeEnrolledDescriptor(struct
-   Identity::EnrolledBodyHeightDescriptor *)const  */
-
-void __thiscall
-Identity::TrackedBodyHeightDescriptor::ComputeEnrolledDescriptor
-          (TrackedBodyHeightDescriptor *this,EnrolledBodyHeightDescriptor *param_1)
+void _ComputeEnrolledDescriptor_TrackedBodyHeightDescriptor_Identity__QBAXPAUEnrolledBodyHeightDescriptor_2__Z
+               (undefined8 param_1,longlong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29(this,param_1);
+  undefined4 *puVar1;
+  undefined4 *puVar2;
+  longlong lVar3;
+  uint uVar4;
+  longlong lVar5;
+  undefined4 uVar6;
+  undefined4 uVar7;
+  undefined4 uVar8;
+  undefined1 auStack_30 [48];
+  
+  lVar3 = __savegprlr_29();
+  uVar4 = _NoralimzedFloorPlane_TrackedBodyHeightDescriptor_Identity__QBA_AU__vector4__XZ
+                    (auStack_30,lVar3);
+  puVar1 = (undefined4 *)(uVar4 & 0xfffffff0);
+  uVar6 = puVar1[1];
+  uVar7 = puVar1[2];
+  uVar8 = puVar1[3];
+  lVar3 = lVar3 + 0x18;
+  puVar2 = (undefined4 *)((uint)param_2 & 0xfffffff0);
+  *puVar2 = *puVar1;
+  puVar2[1] = uVar6;
+  puVar2[2] = uVar7;
+  puVar2[3] = uVar8;
+  param_2 = param_2 + 0x10;
+  lVar5 = 8;
+  do {
+    _ComputeEnrolledBucket_Identity__YAXPBUBodyHeightTrackedBucket_1_PAUBodyHeightEnrolledBucket_1__Z
+              (lVar3,param_2);
+    lVar5 = lVar5 + -1;
+    param_2 = param_2 + 0xc;
+    lVar3 = lVar3 + 0x260;
+  } while (lVar5 != 0);
+  __restgprlr_29();
+  return;
 }
 
 
 // 82AB34C8  ?AugmentEnrolledDescriptor@TrackedBodyHeightDescriptor@Identity@@QBAXPAUEnrolledBodyHeightDescriptor@2@@Z  (line unknown)
 
+/* WARNING: Restarted to delay deadcode elimination for space: stack */
+
 void _AugmentEnrolledDescriptor_TrackedBodyHeightDescriptor_Identity__QBAXPAUEnrolledBodyHeightDescriptor_2__Z
-               (void)
+               (undefined8 param_1,longlong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  float *pfVar1;
+  undefined4 *puVar2;
+  undefined4 *puVar3;
+  bool bVar4;
+  longlong lVar5;
+  uint uVar6;
+  char cVar7;
+  longlong lVar8;
+  undefined4 uVar9;
+  undefined4 uVar10;
+  undefined4 uVar11;
+  undefined1 local_30 [48];
+  
+  lVar5 = __savegprlr_29();
+  pfVar1 = (float *)((uint)param_2 & 0xfffffff0);
+  if ((*pfVar1 == 0.0) && (pfVar1[1] == 0.0)) {
+    bVar4 = true;
+    if (pfVar1[2] == 0.0) goto LAB_82ab351c;
+  }
+  bVar4 = false;
+LAB_82ab351c:
+  if (bVar4) {
+    uVar6 = _NoralimzedFloorPlane_TrackedBodyHeightDescriptor_Identity__QBA_AU__vector4__XZ
+                      (local_30,lVar5);
+    puVar2 = (undefined4 *)(uVar6 & 0xfffffff0);
+    uVar9 = puVar2[1];
+    uVar10 = puVar2[2];
+    uVar11 = puVar2[3];
+    puVar3 = (undefined4 *)((uint)param_2 & 0xfffffff0);
+    *puVar3 = *puVar2;
+    puVar3[1] = uVar9;
+    puVar3[2] = uVar10;
+    puVar3[3] = uVar11;
+  }
+  _NoralimzedFloorPlane_TrackedBodyHeightDescriptor_Identity__QBA_AU__vector4__XZ(local_30,lVar5);
+  cVar7 = _IsFloorCompareable_BodyHeightDescriptor_Identity__YA_NU__vector4__0_Z();
+  if (cVar7 != '\0') {
+    lVar5 = lVar5 + 0x18;
+    param_2 = param_2 + 0x10;
+    lVar8 = 8;
+    do {
+      if (*(char *)param_2 == '\0') {
+        _ComputeEnrolledBucket_Identity__YAXPBUBodyHeightTrackedBucket_1_PAUBodyHeightEnrolledBucket_1__Z
+                  (lVar5,param_2);
+      }
+      lVar8 = lVar8 + -1;
+      param_2 = param_2 + 0xc;
+      lVar5 = lVar5 + 0x260;
+    } while (lVar8 != 0);
+  }
+  __restgprlr_29();
+  return;
 }
 
 
-// 82AB3598  Compare  (line unknown)
+// 82AB3598  ?Compare@TrackedBodyHeightDescriptor@Identity@@QBAXPBUEnrolledBodyHeightDescriptor@2@PAW4IdentityDescriptorMatchResult@2@PAM@Z  (line unknown)
+// global g_pIdentityData 84ef4a14 HighGlobal IdentityRuntimeState * (4)
+// global g_pDebugCallback 84ef4a18 HighGlobal IDebugCallback * (4)
+// ptradd PTRADD 84ef4a14 586252 1
 
-/* public: void __cdecl Identity::TrackedBodyHeightDescriptor::Compare(struct
-   Identity::EnrolledBodyHeightDescriptor const *,enum Identity::IdentityDescriptorMatchResult
-   *,float *)const  */
-
-void __thiscall
-Identity::TrackedBodyHeightDescriptor::Compare
-          (TrackedBodyHeightDescriptor *this,EnrolledBodyHeightDescriptor *param_1,
-          IdentityDescriptorMatchResult *param_2,float *param_3)
+void _Compare_TrackedBodyHeightDescriptor_Identity__QBAXPBUEnrolledBodyHeightDescriptor_2_PAW4IdentityDescriptorMatchResult_2_PAM_Z
+               (undefined8 param_1,int param_2,undefined4 *param_3,float *param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27(this,param_1,param_2,param_3);
+  float fVar1;
+  float fVar2;
+  IdentityRuntimeState *pIVar3;
+  int iVar4;
+  char cVar5;
+  IdentityRuntimeState *pIVar6;
+  undefined4 uVar7;
+  int *piVar8;
+  double dVar9;
+  undefined1 auStack_40 [64];
+  
+  iVar4 = __savegprlr_27();
+  *param_3 = 4;
+  *param_4 = -1.0;
+  param_2 = *(int *)(iVar4 + 0x14) * 0xc + param_2;
+  piVar8 = (int *)(*(int *)(iVar4 + 0x14) * 0x260 + iVar4 + 0x18);
+  if ((*(char *)(param_2 + 0x10) != '\0') && (*piVar8 != 0)) {
+    _NoralimzedFloorPlane_TrackedBodyHeightDescriptor_Identity__QBA_AU__vector4__XZ
+              (auStack_40,iVar4);
+    cVar5 = _IsFloorCompareable_BodyHeightDescriptor_Identity__YA_NU__vector4__0_Z();
+    if (cVar5 != '\0') {
+      dVar9 = (double)_ComputeMedianValue_Identity__YAMPBUBodyHeightTrackedBucket_1__Z(piVar8);
+      pIVar3 = Identity::g_pIdentityData;
+      pIVar6 = Identity::g_pIdentityData + 0x8f20c;
+      fVar1 = ABS((float)(dVar9 - (double)*(float *)(param_2 + 0x14)));
+      *param_4 = fVar1;
+      fVar2 = *(float *)(pIVar3 + 0x8f210) * *(float *)(param_2 + 0x18);
+      if (fVar2 < *(float *)pIVar6) {
+        fVar2 = *(float *)pIVar6;
+      }
+      uVar7 = 1;
+      if (fVar2 < fVar1) {
+        uVar7 = 2;
+      }
+      *param_3 = uVar7;
+    }
+  }
+  if (Identity::g_pDebugCallback != (IDebugCallback *)0x0) {
+    (**(code **)(*(int *)Identity::g_pDebugCallback + 0xc))
+              ((double)*param_4,Identity::g_pDebugCallback,*param_3);
+  }
+  __restgprlr_27();
+  return;
 }
 
 
 // 82AB36A0  ?WriteDataToXssBuffer@TrackedBodyHeightDescriptor@Identity@@QBAJPAEK@Z  (line unknown)
 
-/* WARNING: Control flow encountered bad instruction data */
-
 undefined8
 _WriteDataToXssBuffer_TrackedBodyHeightDescriptor_Identity__QBAJPAEK_Z
-          (int param_1,int param_2,uint param_3)
+          (uint param_1,int param_2,uint param_3)
 
 {
-  uint uVar1;
-  int *piVar2;
-  longlong lVar3;
-  undefined1 in_vs32 [16];
-  undefined1 in_vs35 [16];
+  undefined4 *puVar1;
+  uint uVar2;
+  uint uVar3;
+  uint *puVar4;
+  uint *puVar5;
+  int *piVar6;
+  uint uVar7;
+  uint *puVar8;
+  longlong lVar9;
+  undefined4 uVar10;
+  undefined4 uVar11;
+  undefined4 uVar12;
+  undefined4 uVar13;
   
   if (*(int *)(param_1 + 0x10) != 0) {
-    uVar1 = 0;
-    piVar2 = (int *)(param_1 + 0x18);
-    lVar3 = 8;
+    uVar2 = 0;
+    piVar6 = (int *)(param_1 + 0x18);
+    lVar9 = 8;
     do {
-      if (*piVar2 != 0) {
-        uVar1 = uVar1 + 0x270;
+      if (*piVar6 != 0) {
+        uVar2 = uVar2 + 0x270;
       }
-      piVar2 = piVar2 + 0x98;
-      lVar3 = lVar3 + -1;
-    } while (lVar3 != 0);
-    if (param_3 < uVar1) {
+      piVar6 = piVar6 + 0x98;
+      lVar9 = lVar9 + -1;
+    } while (lVar9 != 0);
+    if (param_3 < uVar2) {
       return 0xffffffff80070057;
     }
   }
-  uVar1 = 0;
-  piVar2 = (int *)(param_1 + 0x18);
+  uVar2 = 0;
+  puVar8 = (uint *)(param_2 + 0x14);
+  puVar5 = (uint *)(param_1 + 0x18);
   do {
-    if (*piVar2 != 0) {
-      altv207_13(in_vs32,in_vs35);
-      *(uint *)(param_2 + 0x10) = uVar1;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-      halt_baddata();
+    if (*puVar5 != 0) {
+      puVar1 = (undefined4 *)(param_1 & 0xfffffff0);
+      uVar10 = *puVar1;
+      uVar11 = puVar1[1];
+      uVar12 = puVar1[2];
+      uVar13 = puVar1[3];
+      puVar8[-1] = uVar2;
+      uVar7 = 0;
+      puVar1 = (undefined4 *)((uint)(puVar8 + -5) & 0xfffffff0);
+      *puVar1 = uVar10;
+      puVar1[1] = uVar11;
+      puVar1[2] = uVar12;
+      puVar1[3] = uVar13;
+      uVar3 = *puVar5;
+      *puVar8 = uVar3;
+      puVar4 = puVar8;
+      if (uVar3 != 0) {
+        do {
+          uVar3 = puVar5[0x97] + uVar7;
+          uVar7 = uVar7 + 1;
+          puVar4[1] = puVar5[uVar3 % 0x96 + 1];
+          puVar4 = puVar4 + 1;
+        } while (uVar7 < *puVar8);
+      }
+      puVar8 = puVar8 + 0x9c;
     }
-    uVar1 = uVar1 + 1;
-    piVar2 = piVar2 + 0x98;
-  } while (uVar1 < 8);
+    uVar2 = uVar2 + 1;
+    puVar5 = puVar5 + 0x98;
+  } while (uVar2 < 8);
   return 0;
 }
 
 
 // 82AB3780  ?ReadDataFromXssBuffer@TrackedBodyHeightDescriptor@Identity@@QAAJPBEK@Z  (line unknown)
 
-void _ReadDataFromXssBuffer_TrackedBodyHeightDescriptor_Identity__QAAJPBEK_Z(void)
+void _ReadDataFromXssBuffer_TrackedBodyHeightDescriptor_Identity__QAAJPBEK_Z
+               (undefined8 param_1,longlong param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_25();
+  undefined4 *puVar1;
+  uint uVar2;
+  undefined4 *puVar3;
+  uint uVar5;
+  undefined8 uVar4;
+  int iVar6;
+  longlong lVar7;
+  longlong lVar8;
+  uint uVar9;
+  undefined4 uVar10;
+  undefined4 uVar11;
+  undefined4 uVar12;
+  
+  uVar5 = __savegprlr_25();
+  if (param_3 == ((param_3 & 0xffffffff) / 0x270) * 0x270) {
+    if ((param_3 & 0xffffffff) != 0) {
+      lVar7 = (param_3 - 1 & 0xffffffff) / 0x270 + 1;
+      do {
+        uVar2 = (uint)param_2;
+        puVar1 = (undefined4 *)(uVar2 & 0xfffffff0);
+        uVar10 = puVar1[1];
+        uVar11 = puVar1[2];
+        uVar12 = puVar1[3];
+        puVar3 = (undefined4 *)(uVar5 & 0xfffffff0);
+        *puVar3 = *puVar1;
+        puVar3[1] = uVar10;
+        puVar3[2] = uVar11;
+        puVar3[3] = uVar12;
+        iVar6 = *(int *)(uVar2 + 0x10) * 0x260 + uVar5;
+        *(undefined4 *)(iVar6 + 0x274) = 0;
+        *(undefined4 *)(iVar6 + 0x18) = 0;
+        XMemSet(iVar6 + 0x1c,0,600);
+        uVar9 = 0;
+        if (*(int *)(uVar2 + 0x14) != 0) {
+          lVar8 = param_2 + 0x18;
+          do {
+            _Add___SampleRingBuffer__0JG__00_Identity__QAA_NPBM_Z(iVar6 + 0x18,lVar8);
+            uVar9 = uVar9 + 1;
+            lVar8 = lVar8 + 4;
+          } while (uVar9 < *(uint *)(uVar2 + 0x14));
+        }
+        lVar7 = lVar7 + -1;
+      } while (lVar7 != 0);
+    }
+    uVar4 = 0;
+  }
+  else {
+    uVar4 = 0xffffffff80070057;
+  }
+  __restgprlr_25(uVar4);
+  return;
 }
 
 
-// 82AB3848  TrackedBodyHeightDescriptor  (line unknown)
+// 82AB3848  ??0TrackedBodyHeightDescriptor@Identity@@QAA@XZ  (line unknown)
 
-/* public: __cdecl Identity::TrackedBodyHeightDescriptor::TrackedBodyHeightDescriptor(void) */
-
-void __thiscall
-Identity::TrackedBodyHeightDescriptor::TrackedBodyHeightDescriptor
-          (TrackedBodyHeightDescriptor *this)
+void __0TrackedBodyHeightDescriptor_Identity__QAA_XZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28(this);
+  TrackedBodyHeightDescriptor *this;
+  longlong lVar1;
+  TrackedBodyHeightDescriptor *pTVar2;
+  
+  this = (TrackedBodyHeightDescriptor *)__savegprlr_28();
+  pTVar2 = this + 0x18;
+  lVar1 = 7;
+  do {
+    *(undefined4 *)(pTVar2 + 0x25c) = 0;
+    *(undefined4 *)pTVar2 = 0;
+    XMemSet(pTVar2 + 4,0,600);
+    lVar1 = lVar1 + -1;
+    pTVar2 = pTVar2 + 0x260;
+  } while (-1 < lVar1);
+  Identity::TrackedBodyHeightDescriptor::Init(this);
+  __restgprlr_28(this);
+  return;
 }
 

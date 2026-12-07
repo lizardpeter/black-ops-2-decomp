@@ -3,6 +3,46 @@
 ; 82972E38  cost  (line unknown)
   82972E38  7D8802A6             mfspr r12,LR
   82972E3C  4838DBF1             bl 0x82d00a2c
+  82972E40  9421FF70             stwu r1,-0x90(r1)
+  82972E44  7CCA0E70             srawi r10,r6,0x1
+  82972E48  7C7D1B78             or r29,r3,r3
+  82972E4C  7C9E2378             or r30,r4,r4
+  82972E50  7CBB2B78             or r27,r5,r5
+  82972E54  7CDF3378             or r31,r6,r6
+  82972E58  7F2A28AE             lbzx r25,r10,r5
+  82972E5C  3D408215             lis r10,-0x7deb
+  82972E60  7CFC3B78             or r28,r7,r7
+  82972E64  54CB07FE             rlwinm r11,r6,0x0,0x1f,0x1f
+  82972E68  3B4A7B00             addi r26,r10,0x7b00
+LAB_82972e6c:
+  82972E6C  2F0B0000             cmpwi cr6,r11,0x0
+  82972E70  7D5EF8AE             lbzx r10,r30,r31
+  82972E74  217900FF             subfic r11,r25,0xff
+  82972E78  409A0008             bne cr6,0x82972e80
+  82972E7C  7F2BCB78             or r11,r25,r25
+LAB_82972e80:
+  82972E80  556B103A             rlwinm r11,r11,0x2,0x0,0x1d
+  82972E84  7D460774             extsb r6,r10
+  82972E88  2F060000             cmpwi cr6,r6,0x0
+  82972E8C  7D6BD02E             lwzx r11,r11,r26
+  82972E90  7CEBE214             add r7,r11,r28
+  82972E94  41990014             bgt cr6,0x82972ea8
+  82972E98  54CB103A             rlwinm r11,r6,0x2,0x0,0x1d
+  82972E9C  7D4BE850             subf r10,r11,r29
+  82972EA0  90EA0000             stw r7,0x0(r10)
+  82972EA4  48000014             b 0x82972eb8
+LAB_82972ea8:
+  82972EA8  7F65DB78             or r5,r27,r27
+  82972EAC  7FC4F378             or r4,r30,r30
+  82972EB0  7FA3EB78             or r3,r29,r29
+  82972EB4  4BFFFF85             bl 0x82972e38
+LAB_82972eb8:
+  82972EB8  3BFF0001             addi r31,r31,0x1
+  82972EBC  57EB07FE             rlwinm r11,r31,0x0,0x1f,0x1f
+  82972EC0  2F0B0000             cmpwi cr6,r11,0x0
+  82972EC4  409AFFA8             bne cr6,0x82972e6c
+  82972EC8  38210090             addi r1,r1,0x90
+  82972ECC  4838DBB0             b 0x82d00a7c
 
 ; 82972ED0  vp8_cost_tokens  (line unknown)
   82972ED0  7CAB2B78             or r11,r5,r5

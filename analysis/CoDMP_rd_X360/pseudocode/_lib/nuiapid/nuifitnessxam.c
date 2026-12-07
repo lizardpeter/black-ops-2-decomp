@@ -23,12 +23,10 @@ int _FitnessInitialize_Xam_Fitness_Nui__SAJPAH_Z(undefined8 param_1)
 }
 
 
-// 82F82660  FitnessUnInitialize  (line unknown)
+// 82F82660  ?FitnessUnInitialize@Xam@Fitness@Nui@@SAJXZ  (line unknown)
 // global DAT_856394d4 856394d4 HighGlobal FARPROC (4)
 
-/* public: static long __cdecl Nui::Fitness::Xam::FitnessUnInitialize(void) */
-
-long Nui::Fitness::Xam::FitnessUnInitialize(void)
+int _FitnessUnInitialize_Xam_Fitness_Nui__SAJXZ(void)
 
 {
   HMODULE hModule;

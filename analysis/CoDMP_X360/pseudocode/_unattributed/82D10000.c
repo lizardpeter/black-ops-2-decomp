@@ -10,6 +10,18 @@ void FUN_82d13318(void)
 }
 
 
+// 82D13600  FUN_82d13600  (line unknown)
+
+void FUN_82d13600(void)
+
+{
+  int unaff_r30;
+  
+  RtlLeaveCriticalSection(*(undefined4 *)(unaff_r30 + 0x50));
+  return;
+}
+
+
 // 82D14504  FUN_82d14504  (line unknown)
 
 void FUN_82d14504(void)
@@ -40,6 +52,68 @@ void FUN_82d14b84(void)
 }
 
 
+// 82D15A28  FUN_82d15a28  (line unknown)
+
+void FUN_82d15a28(void)
+
+{
+  int unaff_r28;
+  
+  if (unaff_r28 != 0) {
+    _unlock(0);
+  }
+  return;
+}
+
+
+// 82D16418  FUN_82d16418  (line unknown)
+
+void FUN_82d16418(void)
+
+{
+  int unaff_r30;
+  
+  _unlock_fhandle(unaff_r30);
+  return;
+}
+
+
+// 82D167DC  FUN_82d167dc  (line unknown)
+
+void FUN_82d167dc(void)
+
+{
+  int unaff_r30;
+  
+  _unlock_fhandle(unaff_r30);
+  return;
+}
+
+
+// 82D16958  FUN_82d16958  (line unknown)
+
+void FUN_82d16958(void)
+
+{
+  int unaff_r27;
+  
+  _unlock_fhandle(unaff_r27);
+  return;
+}
+
+
+// 82D16C10  FUN_82d16c10  (line unknown)
+
+void FUN_82d16c10(void)
+
+{
+  int unaff_r30;
+  
+  _unlock_fhandle(unaff_r30);
+  return;
+}
+
+
 // 82D17084  FUN_82d17084  (line unknown)
 
 void FUN_82d17084(void)
@@ -50,12 +124,37 @@ void FUN_82d17084(void)
 }
 
 
+// 82D1745C  FUN_82d1745c  (line unknown)
+
+void FUN_82d1745c(void)
+
+{
+  int unaff_r30;
+  
+  _unlock_fhandle(unaff_r30);
+  return;
+}
+
+
 // 82D17AD4  FUN_82d17ad4  (line unknown)
 
 void FUN_82d17ad4(void)
 
 {
   _unlock(1);
+  return;
+}
+
+
+// 82D17B24  FUN_82d17b24  (line unknown)
+
+void FUN_82d17b24(void)
+
+{
+  int unaff_r28;
+  int *unaff_r30;
+  
+  _unlock_file2(unaff_r28,*(void **)(unaff_r28 * 4 + *unaff_r30));
   return;
 }
 
@@ -102,6 +201,18 @@ void FUN_82d18a84(void)
 
 {
   __FrameUnwindFilter();
+  return;
+}
+
+
+// 82D19E08  FUN_82d19e08  (line unknown)
+
+void FUN_82d19e08(void)
+
+{
+  int unaff_r30;
+  
+  _unlock_fhandle(unaff_r30);
   return;
 }
 

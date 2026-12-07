@@ -2,11 +2,46 @@
 
 // 82783670  ?BG_ParseTracerDefSpecificFieldType@@YAHPAEPBDHH@Z  (line unknown)
 
-void _BG_ParseTracerDefSpecificFieldType__YAHPAEPBDHH_Z(void)
+void _BG_ParseTracerDefSpecificFieldType__YAHPAEPBDHH_Z
+               (undefined8 param_1,ulonglong param_2,int param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  undefined8 in_r0;
+  undefined4 *puVar1;
+  char cVar3;
+  int iVar2;
+  int iVar4;
+  undefined **ppuVar5;
+  
+  puVar1 = (undefined4 *)__savegprlr_27();
+  if (param_3 != 0x12) {
+    _Com_Error__YAXW4errorParm_t__PBDZZ(1,0xffffffff820fa900);
+    __restgprlr_27(0);
+    return;
+  }
+  if (((param_2 & 0xffffffff) == 0) &&
+     (cVar3 = Assert_MyHandler(0xffffffff820fa8b0,0x4e,0,0xffffffff82003f20,0xffffffff8225c6da),
+     cVar3 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  iVar4 = 0;
+  ppuVar5 = &PTR_s_Laser_82db0e00;
+  do {
+    iVar2 = _I_stricmp__YAHPBD0_Z(param_2,*ppuVar5);
+    if (iVar2 == 0) {
+      if (iVar4 < 0) goto LAB_82783734;
+      goto LAB_8278374c;
+    }
+    ppuVar5 = ppuVar5 + 1;
+    iVar4 = iVar4 + 1;
+  } while ((int)ppuVar5 < -0x7d24f1f8);
+  iVar4 = -1;
+LAB_82783734:
+  _Com_Error__YAXW4errorParm_t__PBDZZ(1,0xffffffff820fa8dc,param_2,*puVar1);
+LAB_8278374c:
+  puVar1[1] = iVar4;
+  __restgprlr_27(1);
+  return;
 }
 
 
@@ -15,8 +50,24 @@ void _BG_ParseTracerDefSpecificFieldType__YAHPAEPBDHH_Z(void)
 void _Tracer_Register__YAPAUTracerDef__PBD_Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  undefined8 in_r0;
+  ulonglong uVar1;
+  char cVar2;
+  
+  uVar1 = __savegprlr_28();
+  if ((uVar1 & 0xffffffff) == 0) {
+    cVar2 = Assert_MyHandler(0xffffffff820fa8b0,0x152,0,0xffffffff82018e28,0xffffffff8225c6da);
+    if (cVar2 == '\0') {
+      trapWord(0x1f,in_r0,0x16);
+    }
+    cVar2 = Assert_MyHandler(0xffffffff820fa8b0,0x145,0,0xffffffff82018e28,0xffffffff8225c6da);
+    if (cVar2 == '\0') {
+      trapWord(0x1f,in_r0,0x16);
+    }
+  }
+  _DB_FindXAssetHeader__YA_ATXAssetHeader__W4XAssetType__PBD_NH_Z(0x37,uVar1,1,0xffffffffffffffff);
+  __restgprlr_28();
+  return;
 }
 
 
@@ -54,22 +105,20 @@ void SetConfigString2(uchar *param_1,char *param_2)
 }
 
 
-// 82783808  BG_TracerUpdateField  (line unknown)
+// 82783808  ?BG_TracerUpdateField@@YA_NPBD0@Z  (line unknown)
 
-/* bool __cdecl BG_TracerUpdateField(char const *,char const *) */
-
-bool BG_TracerUpdateField(char *param_1,char *param_2)
+bool _BG_TracerUpdateField__YA_NPBD0_Z(undefined8 param_1,undefined8 param_2)
 
 {
-  TracerDef *pTVar2;
-  longlong lVar1;
+  ulonglong uVar1;
+  longlong lVar2;
   
-  pTVar2 = Tracer_FindTracer(param_1);
-  if (pTVar2 != (TracerDef *)0x0) {
-    lVar1 = _ParseConfigStringToStruct__YAHPAEPBUcspField_t__HPBDHP6AH02HH_ZP6AX02_Z_Z
-                      (pTVar2,0xffffffff82db0e08,0x23,param_2,0x13,0xffffffff82783670,
+  uVar1 = _Tracer_FindTracer__YAPAUTracerDef__PBD_Z();
+  if ((uVar1 & 0xffffffff) != 0) {
+    lVar2 = _ParseConfigStringToStruct__YAHPAEPBUcspField_t__HPBDHP6AH02HH_ZP6AX02_Z_Z
+                      (uVar1,0xffffffff82db0e08,0x23,param_2,0x13,0xffffffff82783670,
                        0xffffffff82783800);
-    return (bool)('\x01' - (lVar1 == 0));
+    return lVar2 != 0;
   }
   return false;
 }

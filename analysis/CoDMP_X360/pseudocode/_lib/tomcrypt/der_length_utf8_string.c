@@ -2,10 +2,71 @@
 
 // 822AD8F0  der_length_utf8_string  (line unknown)
 
-void der_length_utf8_string(void)
+void der_length_utf8_string(undefined8 param_1,ulonglong param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  ushort uVar1;
+  ushort *puVar2;
+  FILE *pFVar3;
+  int *piVar4;
+  ulonglong uVar5;
+  uint uVar6;
+  int iVar7;
+  
+  puVar2 = (ushort *)__savegprlr_27();
+  if (puVar2 == (ushort *)0x0) {
+    pFVar3 = __iob_func();
+    fprintf(pFVar3 + 2,"LTC_ARGCHK \'%s\' failure on line %d of file %s\n",0xffffffff8225ad50,0x30,
+            0xffffffff8225c068);
+  }
+  if ((param_3 & 0xffffffff) == 0) {
+    pFVar3 = __iob_func();
+    fprintf(pFVar3 + 2,"LTC_ARGCHK \'%s\' failure on line %d of file %s\n",0xffffffff8225b774,0x31,
+            0xffffffff8225c068);
+  }
+  uVar6 = 0;
+  uVar5 = 0;
+  piVar4 = (int *)param_3;
+  if ((param_2 & 0xffffffff) != 0) {
+    do {
+      uVar1 = *puVar2;
+      if (0x10ffff < uVar1) goto LAB_822ada58;
+      if (uVar1 < 0x80) {
+        iVar7 = 1;
+      }
+      else if (uVar1 < 0x800) {
+        iVar7 = 2;
+      }
+      else {
+        iVar7 = 3;
+      }
+      uVar5 = uVar5 + 1;
+      uVar6 = iVar7 + uVar6;
+      puVar2 = puVar2 + 1;
+    } while ((uVar5 & 0xffffffff) < (param_2 & 0xffffffff));
+    if (0x7f < uVar6) {
+      if (uVar6 < 0x100) {
+        *piVar4 = uVar6 + 3;
+        __restgprlr_27(0);
+        return;
+      }
+      if (uVar6 < 0x10000) {
+        *piVar4 = uVar6 + 4;
+        __restgprlr_27(0);
+        return;
+      }
+      if (uVar6 < 0x1000000) {
+        *piVar4 = uVar6 + 5;
+        __restgprlr_27(0);
+        return;
+      }
+LAB_822ada58:
+      __restgprlr_27(0x10);
+      return;
+    }
+  }
+  *piVar4 = uVar6 + 2;
+  __restgprlr_27(0);
+  return;
 }
 

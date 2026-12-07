@@ -20,28 +20,219 @@ void __0PackFileReader_Gesture__QAA_XZ(undefined4 *param_1)
 void _Destroy_PackFileReader_Gesture__IAAXXZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  int iVar1;
+  int *piVar2;
+  uint uVar3;
+  int iVar4;
+  
+  piVar2 = (int *)__savegprlr_28();
+  if (*piVar2 != 0) {
+    XMemFree(*piVar2,0x209c0000);
+    *piVar2 = 0;
+  }
+  piVar2[1] = 0;
+  if (piVar2[3] != 0) {
+    uVar3 = 0;
+    if (piVar2[2] != 0) {
+      iVar4 = 0;
+      do {
+        iVar1 = *(int *)(piVar2[3] + iVar4);
+        if ((iVar1 != 0) && (iVar1 != 0)) {
+          XMemFree(iVar1,0x209c0000);
+        }
+        uVar3 = uVar3 + 1;
+        iVar4 = iVar4 + 4;
+      } while (uVar3 < (uint)piVar2[2]);
+    }
+    if (piVar2[3] != 0) {
+      XMemFree(piVar2[3],0x209c0000);
+    }
+    piVar2[3] = 0;
+  }
+  if (piVar2[4] != 0) {
+    XMemFree(piVar2[4],0x209c0000);
+    piVar2[4] = 0;
+  }
+  if (piVar2[5] != 0) {
+    XMemFree(piVar2[5],0x209c0000);
+    piVar2[5] = 0;
+  }
+  __restgprlr_28();
+  return;
 }
 
 
 // 82F94200  ?Initialize@PackFileReader@Gesture@@QAAJPAVStreamReader@2@K@Z  (line unknown)
 
-void _Initialize_PackFileReader_Gesture__QAAJPAVStreamReader_2_K_Z(void)
+void _Initialize_PackFileReader_Gesture__QAAJPAVStreamReader_2_K_Z
+               (undefined8 param_1,ulonglong param_2,longlong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_23();
+  uint uVar1;
+  int *piVar4;
+  undefined8 uVar2;
+  int iVar5;
+  longlong lVar3;
+  int iVar6;
+  undefined4 uVar7;
+  int iVar8;
+  undefined4 *puVar9;
+  int *piVar10;
+  uint uVar11;
+  uint *puVar12;
+  longlong lVar13;
+  uint local_70 [2];
+  undefined8 local_68;
+  undefined8 local_60;
+  
+  piVar4 = (int *)__savegprlr_23();
+  _Destroy_PackFileReader_Gesture__IAAXXZ();
+  if ((param_2 & 0xffffffff) != 0) {
+    puVar9 = (undefined4 *)param_2;
+    puVar12 = (uint *)(piVar4 + 2);
+    iVar5 = (**(code **)*puVar9)(param_2,puVar12,4,1);
+    if (iVar5 == 1) {
+      uVar11 = (uint)*(byte *)((int)piVar4 + 0xb) << 0x18 |
+               (uint)*(byte *)((int)piVar4 + 10) << 0x10 | (uint)*(byte *)((int)piVar4 + 9) << 8 |
+               (uint)*(byte *)puVar12;
+      lVar13 = 4;
+      *puVar12 = uVar11;
+      lVar3 = ((ulonglong)uVar11 & 0x3fffffff) << 2;
+      if (0x3fffffff < (ulonglong)uVar11) {
+        lVar3 = -1;
+      }
+      iVar5 = XMemAlloc(lVar3,0x209c0000);
+      piVar4[3] = iVar5;
+      lVar3 = ((ulonglong)*puVar12 & 0x3fffffff) << 2;
+      if (0x3fffffff < *puVar12) {
+        lVar3 = -1;
+      }
+      iVar5 = XMemAlloc(lVar3,0x209c0000);
+      piVar4[4] = iVar5;
+      lVar3 = ((ulonglong)*puVar12 & 0x3fffffff) << 2;
+      if (0x3fffffff < *puVar12) {
+        lVar3 = -1;
+      }
+      iVar5 = XMemAlloc(lVar3,0x209c0000);
+      piVar4[5] = iVar5;
+      if ((((void *)piVar4[3] != (void *)0x0) && (piVar4[4] != 0)) && (iVar5 != 0)) {
+        memset((void *)piVar4[3],0,*puVar12 << 2);
+        uVar11 = 0;
+        if (*puVar12 != 0) {
+          iVar5 = 0;
+          do {
+            iVar6 = (**(code **)*puVar9)(param_2,&local_68,8,1);
+            if (iVar6 != 1) goto LAB_82f94224;
+            local_68 = ((local_68 & 0xff) << 0x18 |
+                       (local_68 & 0xff00) << 8 |
+                       (ulonglong)(local_68._4_4_ >> 8) & 0xff00 |
+                       (ulonglong)(local_68._4_4_ >> 0x18)) << 0x20 |
+                       ((ulonglong)local_68._0_4_ & 0xff) << 0x18 |
+                       ((ulonglong)local_68._0_4_ & 0xff00) << 8 |
+                       (ulonglong)(local_68._0_4_ >> 8) & 0xff00 |
+                       (ulonglong)(local_68._0_4_ >> 0x18);
+            iVar6 = (**(code **)*puVar9)(param_2,&local_60,8,1);
+            if (iVar6 != 1) goto LAB_82f94224;
+            local_60 = ((local_60 & 0xff) << 0x18 |
+                       (local_60 & 0xff00) << 8 |
+                       (ulonglong)(local_60._4_4_ >> 8) & 0xff00 |
+                       (ulonglong)(local_60._4_4_ >> 0x18)) << 0x20 |
+                       ((ulonglong)local_60._0_4_ & 0xff) << 0x18 |
+                       ((ulonglong)local_60._0_4_ & 0xff00) << 8 |
+                       (ulonglong)(local_60._0_4_ >> 8) & 0xff00 |
+                       (ulonglong)(local_60._0_4_ >> 0x18);
+            iVar6 = (**(code **)*puVar9)(param_2,local_70,4,1);
+            if (iVar6 != 1) goto LAB_82f94224;
+            local_70[0] = local_70[0] << 0x18 |
+                          (local_70[0] & 0xff00) << 8 |
+                          local_70[0] >> 8 & 0xff00 | local_70[0] >> 0x18;
+            uVar7 = XMemAlloc(local_70[0] + 1,0x209c0000);
+            uVar1 = local_70[0];
+            *(undefined4 *)(iVar5 + piVar4[3]) = uVar7;
+            if (*(int *)(iVar5 + piVar4[3]) == 0) goto LAB_82f94568;
+            iVar6 = *(int *)(iVar5 + piVar4[3]);
+            iVar8 = (**(code **)*puVar9)(param_2,iVar6,local_70[0],1);
+            if (iVar8 != 1) goto LAB_82f94224;
+            *(undefined1 *)(iVar6 + uVar1) = 0;
+            lVar13 = (ulonglong)local_70[0] + lVar13 + 0x14;
+            *(int *)(iVar5 + piVar4[4]) = (int)local_68;
+            *(int *)(iVar5 + piVar4[5]) = (int)local_60;
+            if ((uVar11 != 0) &&
+               (*(int *)(iVar5 + piVar4[5] + -4) + ((int *)(iVar5 + piVar4[4]))[-1] !=
+                *(int *)(iVar5 + piVar4[4]))) goto LAB_82f94224;
+            uVar11 = uVar11 + 1;
+            iVar5 = iVar5 + 4;
+          } while (uVar11 < *puVar12);
+        }
+        piVar4[1] = (int)(param_3 - lVar13);
+        lVar3 = XMemAlloc(param_3 - lVar13,0x209c0000);
+        *piVar4 = (int)lVar3;
+        if (lVar3 != 0) {
+          iVar5 = (**(code **)*puVar9)(param_2,lVar3,piVar4[1],1);
+          if (iVar5 == 1) {
+            uVar11 = 0;
+            if (*puVar12 != 0) {
+              iVar5 = 0;
+              do {
+                uVar11 = uVar11 + 1;
+                piVar10 = (int *)(iVar5 + piVar4[4]);
+                iVar5 = iVar5 + 4;
+                *piVar10 = *piVar4 + *piVar10;
+              } while (uVar11 < *puVar12);
+            }
+            uVar2 = 1;
+            goto LAB_82f94570;
+          }
+          goto LAB_82f94224;
+        }
+      }
+LAB_82f94568:
+      uVar2 = 0xffffffff8007000e;
+      goto LAB_82f94570;
+    }
+  }
+LAB_82f94224:
+  uVar2 = 0xffffffff80004005;
+LAB_82f94570:
+  __restgprlr_23(uVar2);
+  return;
 }
 
 
 // 82F94578  ?GetFile@PackFileReader@Gesture@@QBAPBXPBDPAK@Z  (line unknown)
 
-void _GetFile_PackFileReader_Gesture__QBAPBXPBDPAK_Z(void)
+void _GetFile_PackFileReader_Gesture__QBAPBXPBDPAK_Z
+               (undefined8 param_1,char *param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  int iVar1;
+  int iVar2;
+  undefined4 uVar3;
+  int iVar4;
+  uint uVar5;
+  
+  iVar1 = __savegprlr_27();
+  uVar5 = 0;
+  if (*(int *)(iVar1 + 8) != 0) {
+    iVar4 = 0;
+    do {
+      iVar2 = stricmp(param_2,*(char **)(*(int *)(iVar1 + 0xc) + iVar4));
+      if (iVar2 == 0) break;
+      uVar5 = uVar5 + 1;
+      iVar4 = iVar4 + 4;
+    } while (uVar5 < *(uint *)(iVar1 + 8));
+  }
+  if (uVar5 < *(uint *)(iVar1 + 8)) {
+    if ((param_3 & 0xffffffff) != 0) {
+      *(undefined4 *)param_3 = *(undefined4 *)(uVar5 * 4 + *(int *)(iVar1 + 0x14));
+    }
+    uVar3 = *(undefined4 *)(uVar5 * 4 + *(int *)(iVar1 + 0x10));
+  }
+  else {
+    uVar3 = 0;
+  }
+  __restgprlr_27(uVar3);
+  return;
 }
 
 
@@ -52,7 +243,44 @@ void _GetFile_PackFileReader_Gesture__QBAPBXPBDPAK_Z(void)
 void __thiscall Gesture::PackFileReader::~PackFileReader(PackFileReader *this)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28(this);
+  int iVar1;
+  int *piVar2;
+  uint uVar3;
+  int iVar4;
+  
+  piVar2 = (int *)__savegprlr_28(this);
+  if (*piVar2 != 0) {
+    XMemFree(*piVar2,0x209c0000);
+    *piVar2 = 0;
+  }
+  piVar2[1] = 0;
+  if (piVar2[3] != 0) {
+    uVar3 = 0;
+    if (piVar2[2] != 0) {
+      iVar4 = 0;
+      do {
+        iVar1 = *(int *)(piVar2[3] + iVar4);
+        if ((iVar1 != 0) && (iVar1 != 0)) {
+          XMemFree(iVar1,0x209c0000);
+        }
+        uVar3 = uVar3 + 1;
+        iVar4 = iVar4 + 4;
+      } while (uVar3 < (uint)piVar2[2]);
+    }
+    if (piVar2[3] != 0) {
+      XMemFree(piVar2[3],0x209c0000);
+    }
+    piVar2[3] = 0;
+  }
+  if (piVar2[4] != 0) {
+    XMemFree(piVar2[4],0x209c0000);
+    piVar2[4] = 0;
+  }
+  if (piVar2[5] != 0) {
+    XMemFree(piVar2[5],0x209c0000);
+    piVar2[5] = 0;
+  }
+  __restgprlr_28();
+  return;
 }
 

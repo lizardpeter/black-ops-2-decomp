@@ -12,10 +12,109 @@ void _init_decoder_translation_XCOMPRESS__YAXPAUt_decoder_context_1__Z(int param
 
 // 83068E18  ?decoder_translate_e8@XCOMPRESS@@YAXPAUt_decoder_context@1@PAEJ@Z  (line unknown)
 
-void _decoder_translate_e8_XCOMPRESS__YAXPAUt_decoder_context_1_PAEJ_Z(void)
+void _decoder_translate_e8_XCOMPRESS__YAXPAUt_decoder_context_1_PAEJ_Z
+               (undefined8 param_1,ulonglong param_2,longlong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_23();
+  bool bVar1;
+  char cVar2;
+  int iVar3;
+  undefined1 auVar4 [16];
+  void *pvVar5;
+  void *_Src;
+  ulonglong uVar6;
+  ulonglong uVar7;
+  undefined1 *puVar8;
+  int iVar10;
+  longlong lVar9;
+  byte bVar11;
+  undefined1 auStack_70 [16];
+  undefined4 local_60;
+  undefined4 uStack_5c;
+  undefined4 uStack_58;
+  undefined4 uStack_54;
+  
+  pvVar5 = (void *)__savegprlr_23();
+  iVar10 = (int)param_3;
+  if (6 < iVar10) {
+    iVar10 = (int)param_2 + iVar10;
+    _Src = (void *)(iVar10 + -6);
+    memcpy(auStack_70,_Src,6);
+    memset(_Src,0xe8,6);
+    param_3 = (ulonglong)*(uint *)((int)pvVar5 + 0x2ec0) + param_3;
+    do {
+      lVar9 = 0;
+      uVar7 = param_2 + 0xf & 0xfffffff0;
+      local_60 = 0xe8e8e8e8;
+      uStack_5c = 0xe8e8e8e8;
+      uStack_58 = 0xe8e8e8e8;
+      uStack_54 = 0xe8e8e8e8;
+      for (; ((param_2 & 0xffffffff) < uVar7 && (*(char *)param_2 != -0x18)); param_2 = param_2 + 1)
+      {
+        lVar9 = lVar9 + 1;
+      }
+      if ((param_2 & 0xffffffff) == uVar7) {
+        bVar1 = (param_2 & 0xffffffff) == 0;
+        bVar11 = bVar1 << 1;
+        if (!bVar1) goto LAB_83068f08;
+        do {
+          _XMAssert__YAXPBD0I_Z(0xffffffff8200d9d8,0xffffffff8219ff30,0x1116);
+LAB_83068f08:
+          do {
+            if ((param_2 & 0xf) != 0) {
+              _XMAssert__YAXPBD0I_Z(0xffffffff82218db4,0xffffffff8219ff30,0x1117);
+            }
+            auVar4._0_4_ = local_60;
+            auVar4._4_4_ = uStack_5c;
+            auVar4._8_4_ = uStack_58;
+            auVar4._12_4_ = uStack_54;
+            vectorCompareEqualToUnsignedByte
+                      (*(undefined1 (*) [16])((uint)param_2 & 0xfffffff0),auVar4);
+            if (!(bool)(bVar11 >> 1 & 1)) goto LAB_83068f34;
+            param_2 = param_2 + 0x10;
+            lVar9 = lVar9 + 0x10;
+          } while (param_2 != 0);
+        } while( true );
+      }
+LAB_83068f34:
+      cVar2 = *(char *)param_2;
+      while (cVar2 != -0x18) {
+        param_2 = param_2 + 1;
+        lVar9 = lVar9 + 1;
+        cVar2 = *(char *)param_2;
+      }
+      iVar3 = (int)param_2;
+      puVar8 = (undefined1 *)(iVar3 + 1);
+      uVar7 = (ulonglong)*(uint *)((int)pvVar5 + 0x2ec0) + lVar9;
+      *(int *)((int)pvVar5 + 0x2ec0) = (int)uVar7;
+      if ((param_3 - 10U & 0xffffffff) <= (uVar7 & 0xffffffff)) goto LAB_83068fe4;
+      uVar6 = (ulonglong)
+              CONCAT31(CONCAT21(CONCAT11(*(undefined1 *)(iVar3 + 4),*(undefined1 *)(iVar3 + 3)),
+                                *(undefined1 *)(iVar3 + 2)),*puVar8);
+      if (uVar6 < *(uint *)((int)pvVar5 + 0x2ebc)) {
+        lVar9 = uVar6 - uVar7;
+        *puVar8 = (char)lVar9;
+LAB_83068fbc:
+        *(char *)(iVar3 + 2) = (char)((ulonglong)lVar9 >> 8);
+        *(char *)(iVar3 + 3) = (char)((ulonglong)lVar9 >> 0x10);
+        *(char *)(iVar3 + 4) = (char)((ulonglong)lVar9 >> 0x18);
+      }
+      else if ((-uVar6 & 0xffffffff) <= (uVar7 & 0xffffffff)) {
+        lVar9 = *(uint *)((int)pvVar5 + 0x2ebc) + uVar6;
+        *puVar8 = (char)lVar9;
+        goto LAB_83068fbc;
+      }
+      param_2 = param_2 + 5;
+      *(int *)((int)pvVar5 + 0x2ec0) = (int)uVar7 + 5;
+    } while( true );
+  }
+  *(int *)((int)pvVar5 + 0x2ec0) = *(int *)((int)pvVar5 + 0x2ec0) + iVar10;
+LAB_83068ffc:
+  __restgprlr_23(pvVar5);
+  return;
+LAB_83068fe4:
+  *(int *)((int)pvVar5 + 0x2ec0) = (int)param_3;
+  pvVar5 = memcpy((void *)(iVar10 + -6),auStack_70,6);
+  goto LAB_83068ffc;
 }
 

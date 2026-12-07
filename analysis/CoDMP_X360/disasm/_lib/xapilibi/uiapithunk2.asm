@@ -25,6 +25,32 @@
   82B6CAE4  EBE1FFF0             ld r31,-0x10(r1)
   82B6CAE8  4E800020             blr
 
+; 82B6CAF0  XShowMarketplaceDownloadItemsUI  (line unknown)
+  82B6CAF0  7D8802A6             mfspr r12,LR
+  82B6CAF4  48193F3D             bl 0x82d00a30
+  82B6CAF8  9421FF70             stwu r1,-0x90(r1)
+  82B6CAFC  7C7F1B78             or r31,r3,r3
+  82B6CB00  7C9E2378             or r30,r4,r4
+  82B6CB04  7CBD2B78             or r29,r5,r5
+  82B6CB08  7CDC3378             or r28,r6,r6
+  82B6CB0C  7CFB3B78             or r27,r7,r7
+  82B6CB10  7D1A4378             or r26,r8,r8
+  82B6CB14  7DAD6B78             or r13,r13,r13
+  82B6CB18  39400000             li r10,0x0
+  82B6CB1C  7F49D378             or r9,r26,r26
+  82B6CB20  7F68DB78             or r8,r27,r27
+  82B6CB24  38E00000             li r7,0x0
+  82B6CB28  7F86E378             or r6,r28,r28
+  82B6CB2C  7FA5EB78             or r5,r29,r29
+  82B6CB30  7FC4F378             or r4,r30,r30
+  82B6CB34  7FE3FB78             or r3,r31,r31
+  82B6CB38  481CF1E9             bl 0x82d3bd20
+  82B6CB3C  7C7F1B78             or r31,r3,r3
+  82B6CB40  7DCE7378             or r14,r14,r14
+  82B6CB44  7FE3FB78             or r3,r31,r31
+  82B6CB48  38210090             addi r1,r1,0x90
+  82B6CB4C  48193F34             b 0x82d00a80
+
 ; 82B6CB50  XShowRequiredGameVoiceChannelUI  (line unknown)
   82B6CB50  7D8802A6             mfspr r12,LR
   82B6CB54  9181FFF8             stw r12,-0x8(r1)

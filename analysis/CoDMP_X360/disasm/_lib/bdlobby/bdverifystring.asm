@@ -48,6 +48,33 @@ LAB_82c14168:
 ; 82C14190  ?deserialize@bdVerifyString@@UAA_NV?$bdReference@VbdByteBuffer@@@@@Z  (line unknown)
   82C14190  7D8802A6             mfspr r12,LR
   82C14194  480EC8A1             bl 0x82d00a34
+  82C14198  3BE1FF70             subi r31,r1,0x90
+  82C1419C  9421FF70             stwu r1,-0x90(r1)
+  82C141A0  7C7E1B78             or r30,r3,r3
+  82C141A4  909F00AC             stw r4,0xac(r31)
+  82C141A8  7C9D2378             or r29,r4,r4
+  82C141AC  3B600000             li r27,0x0
+  82C141B0  80640000             lwz r3,0x0(r4)
+  82C141B4  389F0050             addi r4,r31,0x50
+  82C141B8  937F0050             stw r27,0x50(r31)
+  82C141BC  4BFFE005             bl 0x82c121c0
+  82C141C0  7C7C1B78             or r28,r3,r3
+  82C141C4  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  82C141C8  4182001C             beq 0x82c141e4
+  82C141CC  817F0050             lwz r11,0x50(r31)
+  82C141D0  2B0B0000             cmplwi cr6,r11,0x0
+  82C141D4  409A0010             bne cr6,0x82c141e4
+  82C141D8  39600001             li r11,0x1
+  82C141DC  997E0004             stb r11,0x4(r30)
+  82C141E0  48000008             b 0x82c141e8
+LAB_82c141e4:
+  82C141E4  9B7E0004             stb r27,0x4(r30)
+LAB_82c141e8:
+  82C141E8  7FA3EB78             or r3,r29,r29
+  82C141EC  4B84245D             bl 0x82456648
+  82C141F0  7F83E378             or r3,r28,r28
+  82C141F4  383F0090             addi r1,r31,0x90
+  82C141F8  480EC88C             b 0x82d00a84
 
 ; 82C141FC  __unwind$71098  (line unknown)
   82C141FC  3BECFF70             subi r31,r12,0x90

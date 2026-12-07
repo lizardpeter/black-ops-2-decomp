@@ -3,8 +3,79 @@
 ; 82F708F0  NuipBuildXamNuiFrameData  (line unknown)
   82F708F0  7D8802A6             mfspr r12,LR
   82F708F4  481B10E1             bl 0x831219d4
+  82F708F8  9421FF80             stwu r1,-0x80(r1)
+  82F708FC  3D60821A             lis r11,-0x7de6
+  82F70900  7C7E1B78             or r30,r3,r3
+  82F70904  7C9D2378             or r29,r4,r4
+  82F70908  7CBC2B78             or r28,r5,r5
+  82F7090C  7CDF3378             or r31,r6,r6
+  82F70910  2B030000             cmplwi cr6,r3,0x0
+  82F70914  3B6BF248             subi r27,r11,0xdb8
+  82F70918  409A0018             bne cr6,0x82f70930
+  82F7091C  3D60821A             lis r11,-0x7de6
+  82F70920  7F63DB78             or r3,r27,r27
+  82F70924  388BF230             subi r4,r11,0xdd0
+  82F70928  38A00000             li r5,0x0
+  82F7092C  48502B4D             bl 0x83473478
+LAB_82f70930:
+  82F70930  2B1C0000             cmplwi cr6,r28,0x0
+  82F70934  409A0018             bne cr6,0x82f7094c
+  82F70938  3D60821A             lis r11,-0x7de6
+  82F7093C  7F63DB78             or r3,r27,r27
+  82F70940  388BF210             subi r4,r11,0xdf0
+  82F70944  38A00000             li r5,0x0
+  82F70948  48502B31             bl 0x83473478
+LAB_82f7094c:
+  82F7094C  38A00AE0             li r5,0xae0
+  82F70950  38800000             li r4,0x0
+  82F70954  7FE3FB78             or r3,r31,r31
+  82F70958  480DC9D9             bl 0x8304d330
+  82F7095C  39600005             li r11,0x5
+  82F70960  3940527F             li r10,0x527f
+  82F70964  F97F0000             std r11,0x0(r31)
+  82F70968  2B1D0000             cmplwi cr6,r29,0x0
+  82F7096C  F95F0008             std r10,0x8(r31)
+  82F70970  E93E0000             ld r9,0x0(r30)
+  82F70974  F93F0AB0             std r9,0xab0(r31)
+  82F70978  419A0014             beq cr6,0x82f7098c
+  82F7097C  817D0004             lwz r11,0x4(r29)
+  82F70980  917F0ABC             stw r11,0xabc(r31)
+  82F70984  815D0000             lwz r10,0x0(r29)
+  82F70988  915F0AC0             stw r10,0xac0(r31)
+LAB_82f7098c:
+  82F7098C  813C0004             lwz r9,0x4(r28)
+  82F70990  39400010             li r10,0x10
+  82F70994  39600020             li r11,0x20
+  82F70998  913F0AC4             stw r9,0xac4(r31)
+  82F7099C  811C0000             lwz r8,0x0(r28)
+  82F709A0  911F0AC8             stw r8,0xac8(r31)
+  82F709A4  13FE50C7             lvx128 vr63,r30,r10
+  82F709A8  13FF51C7             stvx128 vr63,r31,r10
+  82F709AC  13DE58C7             lvx128 vr62,r30,r11
+  82F709B0  13DF59C7             stvx128 vr62,r31,r11
+  82F709B4  80FE000C             lwz r7,0xc(r30)
+  82F709B8  90FF0AB8             stw r7,0xab8(r31)
+  82F709BC  48502D9D             bl 0x83473758
+  82F709C0  3CC00036             lis r6,0x36
+  82F709C4  5465022E             rlwinm r5,r3,0x0,0x8,0x17
+  82F709C8  60C4B000             ori r4,r6,0xb000
+  82F709CC  7F052040             cmplw cr6,r5,r4
+  82F709D0  4199001C             bgt cr6,0x82f709ec
+  82F709D4  817F0AB8             lwz r11,0xab8(r31)
+  82F709D8  556A0738             rlwinm r10,r11,0x0,0x1c,0x1c
+  82F709DC  2B0A0000             cmplwi cr6,r10,0x0
+  82F709E0  419A000C             beq cr6,0x82f709ec
+  82F709E4  616B0004             ori r11,r11,0x4
+  82F709E8  917F0AB8             stw r11,0xab8(r31)
+LAB_82f709ec:
+  82F709EC  38A00A80             li r5,0xa80
+  82F709F0  389E0030             addi r4,r30,0x30
+  82F709F4  387F0030             addi r3,r31,0x30
+  82F709F8  480DDF11             bl 0x8304e908
+  82F709FC  38210080             addi r1,r1,0x80
+  82F70A00  481B1024             b 0x83121a24
 
-; 82F70A08  NuipSendInitializationDataToXam  (line unknown)
+; 82F70A08  ?NuipSendInitializationDataToXam@@YAXK@Z  (line unknown)
   82F70A08  7D8802A6             mfspr r12,LR
   82F70A0C  9181FFF8             stw r12,-0x8(r1)
   82F70A10  9421FF90             stwu r1,-0x70(r1)

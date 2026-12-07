@@ -28,33 +28,229 @@ void _CM_CalcTraceExtents__YAXPAUTraceExtents___Z(float *param_1)
 
 
 // 825E1818  ?intersect_extents_aabb@@YAHPBUTraceExtents@@ABTvec3_t@@1M@Z  (line unknown)
+// global _g_keepXYZ 8421b7a0 HighGlobal undefined1[16] (16)
+// global _g_NANW 8421b5f0 HighGlobal undefined1[16] (16)
+// global _g_swizzleYZXW 8421b6d0 HighGlobal undefined1[16] (16)
+// global _g_oneHalf 820d45d0 HighGlobal undefined1[16] (16)
+// global _DAT_8209ceb0 8209ceb0 HighGlobal undefined1[16] (16)
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void _intersect_extents_aabb__YAHPBUTraceExtents__ABTvec3_t__1M_Z(void)
+undefined8
+_intersect_extents_aabb__YAHPBUTraceExtents__ABTvec3_t__1M_Z
+          (double param_1,uint param_2,ulonglong param_3,ulonglong param_4)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  undefined1 auVar1 [16];
+  undefined1 auVar2 [16];
+  undefined1 auVar3 [16];
+  undefined1 auVar4 [16];
+  undefined1 auVar5 [16];
+  undefined1 auVar6 [16];
+  undefined1 auVar7 [16];
+  undefined1 auVar8 [16];
+  undefined1 in_stack_00000020 [12];
+  
+  auVar2 = *(undefined1 (*) [16])(param_2 & 0xfffffff0);
+  auVar4._0_8_ = 0;
+  auVar4._8_8_ = param_3 & 0xf;
+  auVar5._0_8_ = 0;
+  auVar5._8_8_ = param_4 & 0xf;
+  auVar1 = vectorSubtractFloatingPoint(*(undefined1 (*) [16])(param_2 + 0x10 & 0xfffffff0),auVar2);
+  auVar3._0_12_ = in_stack_00000020;
+  auVar3._12_4_ = (float)param_1;
+  auVar8 = (auVar3 << 0x60) >> ZEXT116(0x60);
+  auVar6._0_8_ = 0;
+  auVar6._8_8_ = param_3 + 0x10 & 0xf;
+  auVar3 = vectorMultiplyAddFloatingPoint
+                     (auVar1,auVar8 & (undefined1  [16])0xffffffff | auVar8 << 0x20 |
+                             (auVar8 & (undefined1  [16])0xffffffff) << 0x40 | auVar8 << 0x60,auVar2
+                     );
+  auVar8._0_8_ = 0;
+  auVar8._8_8_ = param_4 + 0x10 & 0xf;
+  auVar7 = (*(undefined1 (*) [16])((uint)param_3 & 0xfffffff0) << auVar4 * (undefined1  [16])0x8 |
+           *(undefined1 (*) [16])((uint)(param_3 + 0x10) & 0xfffffff0) >>
+           ((undefined1  [16])0x10 - auVar6) * (undefined1  [16])0x8) & _g_keepXYZ;
+  auVar6 = (*(undefined1 (*) [16])((uint)param_4 & 0xfffffff0) << auVar5 * (undefined1  [16])0x8 |
+           *(undefined1 (*) [16])((uint)(param_4 + 0x10) & 0xfffffff0) >>
+           ((undefined1  [16])0x10 - auVar8) * (undefined1  [16])0x8) & _g_keepXYZ;
+  auVar5 = vectorMaximumFloatingPoint(auVar3,auVar2);
+  auVar4 = vectorMinimumFloatingPoint(auVar3,auVar2);
+  auVar5 = vectorSubtractFloatingPoint(auVar7,auVar5);
+  auVar4 = vectorSubtractFloatingPoint(auVar4,auVar6);
+  auVar4 = vectorMaximumFloatingPoint(auVar4,auVar5);
+  auVar4 = vectorCompareGreaterThanOrEqualToFloatingPoint(auVar4,_g_NANW);
+  if (auVar4 == ZEXT116(0)) {
+    auVar5 = vectorAddFloatingPoint(auVar6,auVar7);
+    auVar4 = vectorSubtractFloatingPoint(auVar6,auVar7);
+    auVar3 = vectorPermute(auVar1,auVar1,_g_swizzleYZXW);
+    auVar5 = vectorMultiplyFloatingPoint(auVar5,_g_oneHalf);
+    auVar8 = auVar1 & ~_DAT_8209ceb0;
+    auVar6 = vectorMultiplyFloatingPoint(auVar4,_g_oneHalf);
+    auVar4 = vectorPermute(auVar8,auVar8,_g_swizzleYZXW);
+    auVar2 = vectorSubtractFloatingPoint(auVar2,auVar5);
+    auVar5 = vectorPermute(auVar6,auVar6,_g_swizzleYZXW);
+    auVar5 = vectorMultiplyFloatingPoint(auVar5,auVar8);
+    auVar8 = vectorPermute(auVar2,auVar2,_g_swizzleYZXW);
+    auVar3 = vectorMultiplyFloatingPoint(auVar2,auVar3);
+    auVar8 = vectorMultiplyFloatingPoint(auVar8,auVar1);
+    auVar4 = vectorMultiplyAddFloatingPoint(auVar6,auVar4,auVar5);
+    auVar5 = vectorSubtractFloatingPoint(auVar3,auVar8);
+    auVar4 = vectorSubtractFloatingPoint(auVar4,auVar5 & ~_DAT_8209ceb0);
+    auVar4 = vectorCompareGreaterThanFloatingPoint(_g_NANW,auVar4);
+    if (auVar4 == ZEXT116(0)) {
+      return 1;
+    }
+  }
+  return 0;
 }
 
 
 // 825E1920  ?intersect_extents_aabb@@YAHPBUTraceExtents@@ABTvec3_t@@1AAM2@Z  (line unknown)
 
-void _intersect_extents_aabb__YAHPBUTraceExtents__ABTvec3_t__1AAM2_Z(void)
+void _intersect_extents_aabb__YAHPBUTraceExtents__ABTvec3_t__1AAM2_Z
+               (undefined8 param_1,longlong param_2,longlong param_3,float *param_4,float *param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
+  float fVar1;
+  float fVar2;
+  undefined8 in_r0;
+  int iVar3;
+  char cVar4;
+  int iVar5;
+  float *pfVar6;
+  int iVar7;
+  uint *puVar9;
+  longlong lVar8;
+  double dVar10;
+  double dVar11;
+  double dVar12;
+  double dVar13;
+  double dVar14;
+  double dVar15;
+  
   __savegprlr_21();
+  iVar3 = __savefpr_28();
+  dVar14 = 0.0;
+  dVar12 = 1.0;
+  dVar13 = -1.0;
+  iVar7 = 0;
+  do {
+    lVar8 = param_3;
+    dVar15 = dVar12;
+    if (iVar7 == 0) {
+      lVar8 = param_2;
+      dVar15 = dVar13;
+    }
+    puVar9 = (uint *)lVar8;
+    if (((((*puVar9 & 0x7f800000) == 0x7f800000) || ((puVar9[1] & 0x7f800000) == 0x7f800000)) ||
+        ((puVar9[2] & 0x7f800000) == 0x7f800000)) &&
+       (cVar4 = Assert_MyHandler(0xffffffff8209cec0,0x65,0,0xffffffff8209ca60,0xffffffff8225c6da),
+       cVar4 == '\0')) {
+      trapWord(0x1f,in_r0,0x16);
+    }
+    iVar5 = 0;
+    pfVar6 = (float *)(iVar3 + 0x20);
+    do {
+      dVar10 = (double)(float)((double)(pfVar6[-8] - *(float *)lVar8) * dVar15);
+      dVar11 = (double)(float)((double)(pfVar6[-4] - *(float *)lVar8) * dVar15);
+      if (dVar10 <= dVar14) {
+        if (dVar14 < dVar11) {
+          fVar1 = (float)((double)(float)((double)*pfVar6 * dVar10) * dVar15);
+          if (fVar1 <= *param_4) goto LAB_825e1ad0;
+          fVar2 = *param_5;
+          if (fVar1 - *param_5 < 0.0) {
+            fVar2 = fVar1;
+          }
+          *param_5 = fVar2;
+        }
+      }
+      else {
+        if ((dVar14 < dVar11) ||
+           (fVar1 = (float)((double)(float)((double)*pfVar6 * dVar10) * dVar15), *param_5 <= fVar1))
+        {
+LAB_825e1ad0:
+          __restfpr_28(0);
+          __restgprlr_21();
+          return;
+        }
+        fVar2 = *param_4;
+        if (*param_4 - fVar1 < 0.0) {
+          fVar2 = fVar1;
+        }
+        *param_4 = fVar2;
+      }
+      iVar5 = iVar5 + 1;
+      lVar8 = lVar8 + 4;
+      pfVar6 = pfVar6 + 1;
+    } while (iVar5 < 3);
+    iVar7 = iVar7 + 1;
+    if (1 < iVar7) {
+      __restfpr_28(1);
+      __restgprlr_21();
+      return;
+    }
+  } while( true );
 }
 
 
 // 825E1AE8  ?intersect_extents_sphere@@YAHPBUTraceExtents@@ABTvec3_t@@MM@Z  (line unknown)
 
-void _intersect_extents_sphere__YAHPBUTraceExtents__ABTvec3_t__MM_Z(void)
+void _intersect_extents_sphere__YAHPBUTraceExtents__ABTvec3_t__MM_Z
+               (undefined8 param_1,double param_2,undefined8 param_3,float *param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savefpr_22();
+  float fVar1;
+  float fVar2;
+  float fVar3;
+  undefined8 in_r0;
+  float *pfVar4;
+  char cVar5;
+  double extraout_f1;
+  double dVar6;
+  double dVar7;
+  double dVar8;
+  double dVar9;
+  double dVar10;
+  double dVar11;
+  double dVar12;
+  double dVar13;
+  double dVar14;
+  
+  pfVar4 = (float *)__savefpr_22();
+  dVar14 = (double)(pfVar4[5] - pfVar4[1]);
+  dVar13 = (double)(pfVar4[6] - pfVar4[2]);
+  dVar12 = (double)(pfVar4[4] - *pfVar4);
+  dVar10 = (double)(*param_4 - *pfVar4);
+  dVar9 = (double)(param_4[1] - pfVar4[1]);
+  dVar11 = 0.0;
+  dVar8 = (double)(param_4[2] - pfVar4[2]);
+  dVar6 = (double)(float)(dVar12 * dVar12 +
+                         (double)(float)(dVar13 * dVar13 + (double)(float)(dVar14 * dVar14)));
+  dVar7 = 1.0;
+  if (-dVar6 < 0.0) {
+    dVar7 = dVar6;
+  }
+  dVar6 = extraout_f1;
+  if ((dVar7 == 0.0) &&
+     (cVar5 = Assert_MyHandler(0xffffffff8209cec0,0x90,0,0xffffffff8209cee8,0xffffffff8225c6da),
+     cVar5 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  dVar7 = (double)(float)((double)(float)(dVar12 * dVar10 +
+                                         (double)(float)(dVar13 * dVar8 +
+                                                        (double)(float)(dVar14 * dVar9))) / dVar7);
+  if ((float)(dVar7 - param_2) < 0.0) {
+    param_2 = dVar7;
+  }
+  if (-dVar7 < 0.0) {
+    dVar11 = param_2;
+  }
+  dVar11 = -dVar11;
+  fVar1 = (float)(dVar14 * dVar11 + dVar9);
+  fVar2 = (float)(dVar13 * dVar11 + dVar8);
+  fVar3 = (float)(dVar12 * dVar11 + dVar10);
+  __restfpr_22(fVar3 * fVar3 + fVar2 * fVar2 + fVar1 * fVar1 < (float)(dVar6 * dVar6));
+  return;
 }
 

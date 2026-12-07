@@ -13,17 +13,46 @@ void _Actor_Generic_Finish__YIXPAUactor_t__W4ai_state_t___Z(void)
 
 /* WARNING: Removing unreachable block (ram,0x82ba7b34) */
 
-void _Actor_Generic_Suspend__YIXPAUactor_t__W4ai_state_t___Z(undefined4 param_1,undefined4 param_2)
+void _Actor_Generic_Suspend__YIXPAUactor_t__W4ai_state_t___Z(int param_1,undefined4 param_2)
 
 {
-  undefined4 uStack00000014;
+  undefined8 in_r0;
+  char cVar1;
+  int iStack00000014;
   undefined4 uStack0000001c;
   
-  uStack00000014 = param_1;
+  iStack00000014 = param_1;
   uStack0000001c = param_2;
   PIXBeginNamedEvent_Copy_NoVarArgs(0xffffffffffffffff,0xffffffff82123d58);
-                    /* WARNING: Subroutine does not return */
   _PROFC_BeginEntry__YAXXZ();
+  if ((5 < *(uint *)(iStack00000014 + 0x40)) &&
+     (cVar1 = Assert_MyHandler(0xffffffff82123d30,0x1e,0,0xffffffff8211f878,0xffffffff8211f940,
+                               *(undefined4 *)(iStack00000014 + 0x40),6), cVar1 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if (((*(int *)(iStack00000014 + 0x10 + *(int *)(iStack00000014 + 0x40) * 4) < 1) ||
+      (0xb < *(int *)(iStack00000014 + 0x10 + *(int *)(iStack00000014 + 0x40) * 4))) &&
+     (cVar1 = Assert_MyHandler(0xffffffff82123d30,0x1f,0,0xffffffff82123cb8,0xffffffff8211f844,
+                               *(undefined4 *)
+                                (iStack00000014 + 0x10 + *(int *)(iStack00000014 + 0x40) * 4)),
+     cVar1 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if ((*(int *)((&AIFuncTable)[*(int *)(iStack00000014 + 0xc)] +
+               *(int *)(iStack00000014 + 0x10 + *(int *)(iStack00000014 + 0x40) * 4) * 0x20 + 4) ==
+       0) && (cVar1 = Assert_MyHandler(0xffffffff82123d30,0x20,0,0xffffffff82123c60,
+                                       0xffffffff8211f844,
+                                       *(undefined4 *)
+                                        (iStack00000014 + 0x10 + *(int *)(iStack00000014 + 0x40) * 4
+                                        )), cVar1 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  (**(code **)((&AIFuncTable)[*(int *)(iStack00000014 + 0xc)] +
+              *(int *)(iStack00000014 + 0x10 + *(int *)(iStack00000014 + 0x40) * 4) * 0x20 + 4))
+            (iStack00000014,uStack0000001c);
+  _PROFC_EndEntry__YAXXZ();
+  PIXEndNamedEvent();
+  return;
 }
 
 

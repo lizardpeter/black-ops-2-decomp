@@ -62,7 +62,7 @@ LAB_82c38818:
   82C38894  7D8803A6             mtspr LR,r12
   82C38898  4E800020             blr
 
-; 82C388A0  Snd_PanMono  (line unknown)
+; 82C388A0  ?Snd_PanMono@@YAMM@Z  (line unknown)
   82C388A0  7D8802A6             mfspr r12,LR
   82C388A4  9181FFF8             stw r12,-0x8(r1)
   82C388A8  9421FF80             stwu r1,-0x80(r1)
@@ -173,7 +173,7 @@ LAB_82c38a30:
   82C38A38  7D8803A6             mtspr LR,r12
   82C38A3C  4E800020             blr
 
-; 82C38A40  Snd_NormalizeAngle  (line unknown)
+; 82C38A40  ?Snd_NormalizeAngle@@YAMM@Z  (line unknown)
   82C38A40  D0210014             stfs f1,0x14(r1)
 LAB_82c38a44:
   82C38A44  C0010014             lfs f0,0x14(r1)
@@ -203,7 +203,7 @@ LAB_82c38a9c:
   82C38A9C  C0210014             lfs f1,0x14(r1)
   82C38AA0  4E800020             blr
 
-; 82C38AA8  Snd_PanStereo  (line unknown)
+; 82C38AA8  ?Snd_PanStereo@@YAXMMPAM0@Z  (line unknown)
   82C38AA8  7D8802A6             mfspr r12,LR
   82C38AAC  9181FFF8             stw r12,-0x8(r1)
   82C38AB0  9421FF90             stwu r1,-0x70(r1)
@@ -359,7 +359,7 @@ LAB_82c38b78:
   82C38CFC  7D8803A6             mtspr LR,r12
   82C38D00  4E800020             blr
 
-; 82C38D08  Snd_Pan  (line unknown)
+; 82C38D08  ?Snd_Pan@@YAXIPBMMPAM@Z  (line unknown)
   82C38D08  7D8802A6             mfspr r12,LR
   82C38D0C  9181FFF8             stw r12,-0x8(r1)
   82C38D10  9421FF80             stwu r1,-0x80(r1)
@@ -656,7 +656,7 @@ LAB_82c3914c:
   82C39154  7D8803A6             mtspr LR,r12
   82C39158  4E800020             blr
 
-; 82C39160  Snd_AngleInInterval  (line unknown)
+; 82C39160  ?Snd_AngleInInterval@@YA_NMMM@Z  (line unknown)
   82C39160  7D8802A6             mfspr r12,LR
   82C39164  9181FFF8             stw r12,-0x8(r1)
   82C39168  9421FFA0             stwu r1,-0x60(r1)
@@ -718,7 +718,7 @@ LAB_82c3922c:
   82C39234  7D8803A6             mtspr LR,r12
   82C39238  4E800020             blr
 
-; 82C39240  Snd_Pan3d  (line unknown)
+; 82C39240  ?Snd_Pan3d@@YAXPBUSndSpeakerConfig@@ABTvec3_t@@11MMMPAUSndSpeakerMap@@@Z  (line unknown)
   82C39240  7D8802A6             mfspr r12,LR
   82C39244  9181FFF8             stw r12,-0x8(r1)
   82C39248  9421FEC0             stwu r1,-0x140(r1)
@@ -2011,7 +2011,7 @@ LAB_82c3a56c:
   82C3A574  7D8803A6             mtspr LR,r12
   82C3A578  4E800020             blr
 
-; 82C3A580  SND_GetNearestPointOnStrip  (line unknown)
+; 82C3A580  ?SND_GetNearestPointOnStrip@@YAXABTvec3_t@@PBT1@IAAT1@@Z  (line unknown)
   82C3A580  7D8802A6             mfspr r12,LR
   82C3A584  9181FFF8             stw r12,-0x8(r1)
   82C3A588  9421FF70             stwu r1,-0x90(r1)
@@ -3839,7 +3839,7 @@ LAB_82c3beb4:
   82C3C084  7D8803A6             mtspr LR,r12
   82C3C088  4E800020             blr
 
-; 82C3C090  SndSpeakerPairVolume  (line unknown)
+; 82C3C090  ?SndSpeakerPairVolume@@YA_NPBUSndSpeakerPair@@Tvec3_t@@QAM@Z  (line unknown)
   82C3C090  90610014             stw r3,0x14(r1)
   82C3C094  F8810020             std r4,0x20(r1)
   82C3C098  F8A10028             std r5,0x28(r1)
@@ -3909,7 +3909,7 @@ LAB_82c3c140:
 LAB_82c3c190:
   82C3C190  4E800020             blr
 
-; 82C3C198  Snd_SpeakerPan  (line unknown)
+; 82C3C198  ?Snd_SpeakerPan@@YAXIPBUSndSpeakerPair@@Tvec3_t@@PAM@Z  (line unknown)
   82C3C198  7D8802A6             mfspr r12,LR
   82C3C19C  9181FFF8             stw r12,-0x8(r1)
   82C3C1A0  9421FF90             stwu r1,-0x70(r1)
@@ -4002,7 +4002,7 @@ LAB_82c3c2d4:
   82C3C2DC  7D8803A6             mtspr LR,r12
   82C3C2E0  4E800020             blr
 
-; 82C3C2E8  Snd_Pan3dFast  (line unknown)
+; 82C3C2E8  ?Snd_Pan3dFast@@YAXABTvec3_t@@00MMMPAUSndSpeakerMap@@@Z  (line unknown)
   82C3C2E8  7D8802A6             mfspr r12,LR
   82C3C2EC  9181FFF8             stw r12,-0x8(r1)
   82C3C2F0  9421FF30             stwu r1,-0xd0(r1)
@@ -5219,7 +5219,7 @@ LAB_82c3d51c:
   82C3D524  7D8803A6             mtspr LR,r12
   82C3D528  4E800020             blr
 
-; 82C3D530  Snd_DistanceCurveEval  (line unknown)
+; 82C3D530  ?Snd_DistanceCurveEval@@YAMPBUSndCurve@@0MMM@Z  (line unknown)
   82C3D530  7D8802A6             mfspr r12,LR
   82C3D534  9181FFF8             stw r12,-0x8(r1)
   82C3D538  9421FFA0             stwu r1,-0x60(r1)
@@ -5251,7 +5251,7 @@ LAB_82c3d594:
   82C3D59C  7D8803A6             mtspr LR,r12
   82C3D5A0  4E800020             blr
 
-; 82C3D5A8  SND_FixupStereoPan  (line unknown)
+; 82C3D5A8  ?SND_FixupStereoPan@@YAXPAUSndSpeakerMap@@@Z  (line unknown)
   82C3D5A8  7D8802A6             mfspr r12,LR
   82C3D5AC  9181FFF8             stw r12,-0x8(r1)
   82C3D5B0  9421FFA0             stwu r1,-0x60(r1)

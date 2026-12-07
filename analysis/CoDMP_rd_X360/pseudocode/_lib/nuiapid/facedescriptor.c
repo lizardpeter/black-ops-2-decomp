@@ -31,11 +31,79 @@ longlong _GetXssDataSize_TrackedFaceDescriptor_Identity__QBAKXZ(int param_1)
 // 82F76560  ?SetDefaultConfig@FaceDescriptor@Identity@@YAXPAUNUIP_IDENTITY_FACE_DESCRIPTOR_CONFIG@2@PBD11111@Z  (line unknown)
 
 void _SetDefaultConfig_FaceDescriptor_Identity__YAXPAUNUIP_IDENTITY_FACE_DESCRIPTOR_CONFIG_2_PBD11111_Z
-               (void)
+               (undefined8 param_1,longlong param_2,char *param_3,longlong param_4,char *param_5,
+               longlong param_6,char *param_7)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_19();
+  undefined8 in_r0;
+  longlong lVar1;
+  int iVar2;
+  char *pcVar4;
+  longlong lVar3;
+  undefined4 local_100 [4];
+  char acStack_f0 [240];
+  
+  lVar1 = __savegprlr_19();
+  local_100[0] = 0x78;
+  memset(acStack_f0,0,0x78);
+  lVar3 = param_2;
+  do {
+    pcVar4 = (char *)lVar3;
+    lVar3 = lVar3 + 1;
+  } while (*pcVar4 != '\0');
+  XNuiIdentityUpdateData
+            (2,0x101,param_2,((lVar3 - param_2) - 1U & 0xffffffff) + 1,acStack_f0,local_100);
+  iVar2 = sscanf_s(acStack_f0,"%f,%f,%f,%f,%f,%f",lVar1 + 0x18,lVar1 + 0x1c,lVar1 + 0x20,
+                   lVar1 + 0x24,lVar1 + 0x28,lVar1 + 0x2c);
+  lVar3 = param_4;
+  if ((iVar2 != 6) &&
+     (iVar2 = sscanf_s(param_3,"%f,%f,%f,%f,%f,%f",lVar1 + 0x18,lVar1 + 0x1c,lVar1 + 0x20,
+                       lVar1 + 0x24,lVar1 + 0x28,lVar1 + 0x2c), iVar2 != 6)) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  do {
+    pcVar4 = (char *)lVar3;
+    lVar3 = lVar3 + 1;
+  } while (*pcVar4 != '\0');
+  XNuiIdentityUpdateData
+            (2,0x101,param_4,((lVar3 - param_4) - 1U & 0xffffffff) + 1,acStack_f0,local_100);
+  iVar2 = sscanf_s(acStack_f0,"%f,%f,%f,%f,%f,%f",lVar1,lVar1 + 4,lVar1 + 8,lVar1 + 0xc,lVar1 + 0x10
+                   ,lVar1 + 0x14);
+  lVar3 = param_6;
+  if ((iVar2 != 6) &&
+     (iVar2 = sscanf_s(param_5,"%f,%f,%f,%f,%f,%f",lVar1,lVar1 + 4,lVar1 + 8,lVar1 + 0xc,
+                       lVar1 + 0x10,lVar1 + 0x14), iVar2 != 6)) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  do {
+    pcVar4 = (char *)lVar3;
+    lVar3 = lVar3 + 1;
+  } while (*pcVar4 != '\0');
+  XNuiIdentityUpdateData
+            (2,0x101,param_6,((lVar3 - param_6) - 1U & 0xffffffff) + 1,acStack_f0,local_100);
+  iVar2 = sscanf_s(acStack_f0,"%d,%d,%d,%d,%f",lVar1 + 0x34,lVar1 + 0x38,lVar1 + 0x3c,lVar1 + 0x40,
+                   lVar1 + 0x30);
+  if ((iVar2 != 5) &&
+     (iVar2 = sscanf_s(param_7,"%d,%d,%d,%d,%f",lVar1 + 0x34,lVar1 + 0x38,lVar1 + 0x3c,lVar1 + 0x40,
+                       lVar1 + 0x30), iVar2 != 5)) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  XNuiIdentityUpdateData(2,0x101,0xffffffff8219f7c0,0xe,acStack_f0,local_100);
+  iVar2 = sscanf_s(acStack_f0,"%f,%d,%d,%d",lVar1 + 0x44,lVar1 + 0x48,lVar1 + 0x4c,lVar1 + 0x50);
+  if ((iVar2 != 4) &&
+     (iVar2 = sscanf_s("0.0397,3,0,8","%f,%d,%d,%d",lVar1 + 0x44,lVar1 + 0x48,lVar1 + 0x4c,
+                       lVar1 + 0x50), iVar2 != 4)) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  XNuiIdentityUpdateData(2,0x101,0xffffffff8219f790,0x11,acStack_f0,local_100);
+  iVar2 = sscanf_s(acStack_f0,"%f,%f,%f,%f",lVar1 + 0x54,lVar1 + 0x58,lVar1 + 0x5c,lVar1 + 0x60);
+  if ((iVar2 != 4) &&
+     (iVar2 = sscanf_s("0.1,0.16,0.20,0.20","%f,%f,%f,%f",lVar1 + 0x54,lVar1 + 0x58,lVar1 + 0x5c,
+                       lVar1 + 0x60), iVar2 != 4)) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  __restgprlr_19();
+  return;
 }
 
 
@@ -75,19 +143,16 @@ longlong _GetConfig_FaceDescriptor_Identity__YAPBUNUIP_IDENTITY_FACE_DESCRIPTOR_
 }
 
 
-// 82F76950  GetThresholds  (line unknown)
+// 82F76950  ?GetThresholds@FaceDescriptor@Identity@@YAXKPAM0000@Z  (line unknown)
 // global g_pIdentityData 8563648c HighGlobal IdentityRuntimeState * (4)
 // ptradd PTRADD 8563648c 586168 1
 // ptradd PTRADD 8563648c 586140 1
 // ptradd PTRADD 8563648c 586116 1
 // ptradd PTRADD 8563648c -1 1
 
-/* void __cdecl Identity::FaceDescriptor::GetThresholds(unsigned long,float *,float *,float *,float
-   *,float *) */
-
-void Identity::FaceDescriptor::GetThresholds
-               (ulong param_1,float *param_2,float *param_3,float *param_4,float *param_5,
-               float *param_6)
+void _GetThresholds_FaceDescriptor_Identity__YAXKPAM0000_Z
+               (uint param_1,undefined4 *param_2,undefined4 *param_3,undefined4 *param_4,
+               undefined4 *param_5,undefined4 *param_6)
 
 {
   IdentityRuntimeState *pIVar1;
@@ -96,36 +161,34 @@ void Identity::FaceDescriptor::GetThresholds
   int iVar4;
   int iVar5;
   
-  if (*(uint *)(g_pIdentityData + 0x8f1b8) < param_1) {
+  if (*(uint *)(Identity::g_pIdentityData + 0x8f1b8) < param_1) {
     iVar2 = 0x8f1a0;
     iVar5 = 0x8f1a4;
     iVar4 = 0x8f1ac;
-    *param_2 = *(float *)(g_pIdentityData + 0x8f19c);
+    *param_2 = *(undefined4 *)(Identity::g_pIdentityData + 0x8f19c);
     iVar3 = 0x8f1b0;
   }
   else {
     iVar2 = 0x8f188;
     iVar5 = 0x8f18c;
     iVar4 = 0x8f194;
-    *param_2 = *(float *)(g_pIdentityData + 0x8f184);
+    *param_2 = *(undefined4 *)(Identity::g_pIdentityData + 0x8f184);
     iVar3 = 0x8f198;
   }
-  pIVar1 = g_pIdentityData;
-  *param_3 = *(float *)(g_pIdentityData + iVar2);
-  *param_4 = *(float *)(pIVar1 + iVar5);
-  *param_5 = *(float *)(pIVar1 + iVar4);
-  *param_6 = *(float *)(pIVar1 + iVar3);
+  pIVar1 = Identity::g_pIdentityData;
+  *param_3 = *(undefined4 *)(Identity::g_pIdentityData + iVar2);
+  *param_4 = *(undefined4 *)(pIVar1 + iVar5);
+  *param_5 = *(undefined4 *)(pIVar1 + iVar4);
+  *param_6 = *(undefined4 *)(pIVar1 + iVar3);
   return;
 }
 
 
-// 82F76A00  GetBiometricThresholds  (line unknown)
+// 82F76A00  ?GetBiometricThresholds@FaceDescriptor@Identity@@YAXKPAM@Z  (line unknown)
 // global g_pIdentityData 8563648c HighGlobal IdentityRuntimeState * (4)
 // ptradd PTRADD 8563648c -1 1
 
-/* void __cdecl Identity::FaceDescriptor::GetBiometricThresholds(unsigned long,float *) */
-
-void Identity::FaceDescriptor::GetBiometricThresholds(ulong param_1,float *param_2)
+void _GetBiometricThresholds_FaceDescriptor_Identity__YAXKPAM_Z(uint param_1,undefined4 *param_2)
 
 {
   int iVar1;
@@ -136,54 +199,63 @@ void Identity::FaceDescriptor::GetBiometricThresholds(ulong param_1,float *param
   else {
     iVar1 = 0x8f1a8;
   }
-  *param_2 = *(float *)(g_pIdentityData + iVar1);
+  *param_2 = *(undefined4 *)(Identity::g_pIdentityData + iVar1);
   return;
 }
 
 
-// 82F76A30  Add  (line unknown)
+// 82F76A30  ?Add@?$SampleCQueue@$0BPE@UBiometricFaceFeature@Identity@@@Identity@@QAA_NABUBiometricFaceFeature@2@@Z  (line unknown)
 
-/* public: bool __cdecl Identity::SampleCQueue<500,struct
-   Identity::BiometricFaceFeature>::Add(struct Identity::BiometricFaceFeature const &) */
-
-bool __thiscall
-Identity::SampleCQueue<500,Identity::BiometricFaceFeature>::Add
-          (SampleCQueue<500,Identity::BiometricFaceFeature> *this,BiometricFaceFeature *param_1)
+bool _Add___SampleCQueue__0BPE_UBiometricFaceFeature_Identity___Identity__QAA_NABUBiometricFaceFeature_2__Z
+               (int param_1,void *param_2)
 
 {
   uint uVar1;
-  SampleCQueue<500,Identity::BiometricFaceFeature> *pSVar2;
+  uint *puVar2;
   
-  uVar1 = *(uint *)(this + 0xf4a10);
+  uVar1 = *(uint *)(param_1 + 0xf4a10);
   if (499 < uVar1) {
-    pSVar2 = this + 0xf4a14;
-    memcpy(this + *(int *)pSVar2 * 0x7d4,param_1,0x7d4);
-    *(uint *)pSVar2 = (*(int *)pSVar2 + 1U) % 500;
+    puVar2 = (uint *)(param_1 + 0xf4a14);
+    memcpy((void *)(*puVar2 * 0x7d4 + param_1),param_2,0x7d4);
+    *puVar2 = (*puVar2 + 1) % 500;
   }
   else {
-    *(uint *)(this + 0xf4a10) = uVar1 + 1;
-    memcpy(this + (((*(int *)(this + 0xf4a14) + uVar1 + 1) - 1) % 500) * 0x7d4,param_1,0x7d4);
+    *(uint *)(param_1 + 0xf4a10) = uVar1 + 1;
+    memcpy((void *)((((*(int *)(param_1 + 0xf4a14) + uVar1 + 1) - 1) % 500) * 0x7d4 + param_1),
+           param_2,0x7d4);
   }
   return 499 >= uVar1;
 }
 
 
-// 82F76AE8  CopyFrom<Identity::SampleCQueue<500,Identity::BiometricFaceFeature>_>  (line unknown)
+// 82F76AE8  ??$CopyFrom@U?$SampleCQueue@$0BPE@UBiometricFaceFeature@Identity@@@Identity@@@?$SampleCData@$0BPE@UBiometricFaceFeature@Identity@@@Identity@@QAAXABU?$SampleCQueue@$0BPE@UBiometricFaceFeature@Identity@@@1@IPAH@Z  (line unknown)
 
-/* public: void __cdecl Identity::SampleCData<500,struct
-   Identity::BiometricFaceFeature>::CopyFrom<struct Identity::SampleCQueue<500,struct
-   Identity::BiometricFaceFeature> >(struct Identity::SampleCQueue<500,struct
-   Identity::BiometricFaceFeature> const &,unsigned int,int *) */
-
-void __thiscall
-Identity::SampleCData<500,Identity::BiometricFaceFeature>::
-CopyFrom<Identity::SampleCQueue<500,Identity::BiometricFaceFeature>_>
-          (SampleCData<500,Identity::BiometricFaceFeature> *this,
-          SampleCQueue<500,Identity::BiometricFaceFeature> *param_1,uint param_2,int *param_3)
+void ___CopyFrom_U__SampleCQueue__0BPE_UBiometricFaceFeature_Identity___Identity_____SampleCData__0BPE_UBiometricFaceFeature_Identity___Identity__QAAXABU__SampleCQueue__0BPE_UBiometricFaceFeature_Identity___1_IPAH_Z
+               (undefined8 param_1,int param_2,ulonglong param_3,longlong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28(this,param_1,param_2,param_3);
+  undefined8 in_r0;
+  void *pvVar1;
+  void *_Dst;
+  
+  pvVar1 = (void *)__savegprlr_28();
+  if (500 < (param_3 & 0xffffffff)) {
+    trapWord(0x1f,in_r0,0x19);
+    trapWord(0x1f,in_r0,0x19);
+  }
+  *(int *)((int)pvVar1 + 0xf4a10) = (int)param_3;
+  if ((param_3 & 0xffffffff) != 0) {
+    param_4 = param_4 + -4;
+    _Dst = pvVar1;
+    do {
+      param_4 = param_4 + 4;
+      pvVar1 = memcpy(_Dst,(void *)(*(int *)param_4 * 0x7d4 + param_2),0x7d4);
+      param_3 = param_3 - 1;
+      _Dst = (void *)((int)_Dst + 0x7d4);
+    } while (param_3 != 0);
+  }
+  __restgprlr_28(pvVar1);
+  return;
 }
 
 
@@ -212,104 +284,436 @@ bool _Add___SampleCQueue__0CLM_UBiometricFaceFeature_Identity___Identity__QAA_NA
 
 
 // 82F76C10  ?IdentityEstimateFaceRange@Identity@@YAJPBU_NUI_SKELETON_DATA@@PBU_XGTEXTURE_DESC@@PBU_NUI_IMAGE_VIEW_AREA@@PAU_D3DRECT@@PAU_D3DPOINT@@PAK@Z  (line unknown)
-
-/* WARNING: Control flow encountered bad instruction data */
+// global g_pIdentityData 8563648c HighGlobal IdentityRuntimeState * (4)
+// ptradd PTRADD 8563648c 586208 1
+// ptradd PTRADD 8563648c 586204 1
 
 void _IdentityEstimateFaceRange_Identity__YAJPBU_NUI_SKELETON_DATA__PBU_XGTEXTURE_DESC__PBU_NUI_IMAGE_VIEW_AREA__PAU_D3DRECT__PAU_D3DPOINT__PAK_Z
-               (void)
+               (undefined8 param_1,ulonglong param_2,ulonglong param_3,ulonglong param_4,
+               ulonglong param_5,ulonglong param_6)
 
 {
-  __savegprlr_22();
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  undefined1 auVar1 [16];
+  undefined1 auVar2 [16];
+  IdentityRuntimeState *pIVar3;
+  undefined8 in_r0;
+  int iVar5;
+  undefined8 uVar4;
+  int *piVar6;
+  int *piVar7;
+  uint *puVar8;
+  int *piVar9;
+  int *piVar10;
+  int *piVar11;
+  undefined1 auVar12 [16];
+  undefined8 local_a0;
+  undefined2 local_98 [4];
+  undefined4 local_90;
+  float fStack_8c;
+  undefined2 uStack_88;
+  undefined2 uStack_86;
+  undefined4 uStack_84;
+  undefined1 local_80 [12];
+  
+  iVar5 = __savegprlr_22();
+  pIVar3 = Identity::g_pIdentityData;
+  if (((((iVar5 == 0) || ((param_2 & 0xffffffff) == 0)) || ((param_3 & 0xffffffff) == 0)) ||
+      (((param_4 & 0xffffffff) == 0 || ((param_5 & 0xffffffff) == 0)))) ||
+     ((param_6 & 0xffffffff) == 0)) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  uStack_88 = 0;
+  uStack_86 = 0;
+  auVar12 = *(undefined1 (*) [16])(iVar5 + 0x50U & 0xfffffff0);
+  local_90 = *(undefined4 *)(Identity::g_pIdentityData + 0x8f1dc);
+  fStack_8c = -*(float *)(Identity::g_pIdentityData + 0x8f1e0);
+  uStack_84 = 0;
+  auVar2._8_4_ = local_90;
+  auVar2._12_4_ = fStack_8c;
+  auVar2._0_8_ = 0;
+  vectorSubtractFloatingPoint(auVar12,auVar2 << 0x40);
+  _NuiTransformSkeletonToDepthImage__YAXU__vector4__PAJ1PAG_Z(&local_a0,(int)&local_a0 + 4,local_98)
+  ;
+  auVar1._0_4_ = 0;
+  auVar1._4_12_ = local_80;
+  vectorSubtractFloatingPoint(auVar12,auVar1 << 0x20);
+  _NuiTransformSkeletonToDepthImage__YAXU__vector4__PAJ1PAG_Z(&local_90,&fStack_8c,&uStack_88);
+  _GetColorPixelCoordinatesFromDepthPixel_Identity__YAJW4_NUI_IMAGE_RESOLUTION__PBU_NUI_IMAGE_VIEW_AREA__JJGPAJ2_Z
+            (2,param_3,local_a0._0_4_,local_a0._4_4_,local_98[0],param_4,param_4 + 4);
+  _GetColorPixelCoordinatesFromDepthPixel_Identity__YAJW4_NUI_IMAGE_RESOLUTION__PBU_NUI_IMAGE_VIEW_AREA__JJGPAJ2_Z
+            (2,param_3,local_90,fStack_8c,uStack_88,param_4 + 8,param_4 + 0xc);
+  piVar6 = (int *)param_4;
+  if (*piVar6 < piVar6[2]) {
+    piVar10 = (int *)(param_4 + 4);
+    piVar11 = (int *)(param_4 + 0xc);
+    if (*piVar10 < *piVar11) {
+      piVar7 = (int *)param_5;
+      *piVar7 = (int)((float)(longlong)(piVar6[2] - *piVar6) /
+                     ((*(float *)(pIVar3 + 0x8f1dc) / *(float *)(pIVar3 + 0x8f1d8)) * 2.0));
+      iVar5 = (int)((float)(longlong)(*piVar11 - *piVar10) /
+                   ((*(float *)(pIVar3 + 0x8f1e0) + *(float *)(pIVar3 + 0x8f1e4)) /
+                   *(float *)(pIVar3 + 0x8f1d8)));
+      local_a0 = (longlong)iVar5;
+      piVar7[1] = iVar5;
+      if ((0 < *piVar7) && (0 < iVar5)) {
+        puVar8 = (uint *)param_6;
+        if (*piVar6 < 0) {
+          *puVar8 = *puVar8 | 0x80;
+          *piVar6 = 0;
+        }
+        if (*piVar10 < 0) {
+          *piVar10 = 0;
+        }
+        piVar9 = (int *)(param_4 + 8);
+        iVar5 = (int)param_2;
+        if (*(int *)(iVar5 + 4) < *piVar9) {
+          *puVar8 = *puVar8 | 0x100;
+          *piVar9 = *(int *)(iVar5 + 4);
+        }
+        if (*(int *)(iVar5 + 8) <= *piVar11) {
+          *piVar11 = *(int *)(iVar5 + 8);
+        }
+        if (*piVar7 <= *piVar9 - *piVar6) {
+          iVar5 = *piVar11 - *piVar10;
+          if ((piVar7[1] <= iVar5) && ((iVar5 + 1) * ((*piVar9 - *piVar6) + 1) < 0x14001)) {
+            if (*piVar11 < piVar7[1] << 1) {
+              *puVar8 = *puVar8 | 0x200;
+            }
+            uVar4 = 0;
+            goto LAB_82f76ee4;
+          }
+        }
+      }
+    }
+  }
+  uVar4 = 0xffffffff80004005;
+LAB_82f76ee4:
+  __restgprlr_22(uVar4);
+  return;
 }
 
 
 // 82F76EF8  ?MatchFaceFeatures@Identity@@YAXPBUFaceFeature@1@K0KPAMPAK@Z  (line unknown)
 
-void _MatchFaceFeatures_Identity__YAXPBUFaceFeature_1_K0KPAMPAK_Z(void)
+void _MatchFaceFeatures_Identity__YAXPBUFaceFeature_1_K0KPAMPAK_Z
+               (undefined8 param_1,ulonglong param_2,longlong param_3,undefined8 param_4,
+               float *param_5,uint *param_6)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  float fVar1;
+  float *pfVar2;
+  undefined8 in_r0;
+  longlong lVar3;
+  undefined4 uVar4;
+  int iVar5;
+  longlong lVar6;
+  uint uVar7;
+  longlong lVar8;
+  longlong lVar9;
+  longlong lVar10;
+  longlong lVar11;
+  
+  iVar5 = (int)param_4;
+  uVar4 = (undefined4)((ulonglong)param_4 >> 0x20);
+  lVar3 = __savegprlr_29();
+  if (((param_2 & 0xffffffff) == 0) || (iVar5 == 0)) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  *param_5 = 3.4028235e+38;
+  if ((param_2 & 0xffffffff) != 0) {
+    lVar3 = lVar3 + 2000;
+    do {
+      if (iVar5 != 0) {
+        lVar8 = param_3 + 2000;
+        lVar10 = (-2000 - param_3) + lVar3;
+        lVar9 = CONCAT44(uVar4,iVar5);
+        do {
+          lVar6 = lVar8 + -2000;
+          lVar11 = 500;
+          fVar1 = 0.0;
+          do {
+            pfVar2 = (float *)lVar6;
+            lVar6 = lVar6 + 4;
+            fVar1 = ABS(*(float *)((int)lVar10 + (int)pfVar2) - *pfVar2) + fVar1;
+            lVar11 = lVar11 + -1;
+          } while (lVar11 != 0);
+          if (fVar1 * 0.002 < *param_5) {
+            *param_5 = fVar1 * 0.002;
+            uVar7 = *(uint *)lVar3;
+            if (*(uint *)lVar8 <= *(uint *)lVar3) {
+              uVar7 = *(uint *)lVar8;
+            }
+            *param_6 = uVar7;
+          }
+          lVar9 = lVar9 + -1;
+          lVar10 = lVar10 + -0x7d4;
+          lVar8 = lVar8 + 0x7d4;
+        } while (lVar9 != 0);
+      }
+      param_2 = param_2 - 1;
+      lVar3 = lVar3 + 0x7d4;
+    } while (param_2 != 0);
+  }
+  __restgprlr_29();
+  return;
 }
 
 
 // 82F76FD0  ?Compare@TrackedFaceDescriptor@Identity@@QBAXPBUEnrolledFaceDescriptor@2@PAW4IdentityDescriptorMatchResult@2@PAMPA_N@Z  (line unknown)
+// global g_pDebugCallback 85636490 HighGlobal IDebugCallback * (4)
 
 void _Compare_TrackedFaceDescriptor_Identity__QBAXPBUEnrolledFaceDescriptor_2_PAW4IdentityDescriptorMatchResult_2_PAMPA_N_Z
-               (void)
+               (undefined8 param_1,longlong param_2,undefined4 *param_3,undefined8 param_4,
+               undefined1 *param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  float fVar1;
+  int iVar2;
+  float *pfVar3;
+  undefined4 uVar4;
+  undefined4 local_50;
+  float local_4c;
+  float local_48;
+  float local_44;
+  float local_40;
+  float local_3c [15];
+  
+  iVar2 = __savegprlr_27();
+  *param_3 = 4;
+  pfVar3 = (float *)param_4;
+  *pfVar3 = -1.0;
+  *param_5 = 0;
+  local_50 = 0;
+  if (*(int *)(iVar2 + 0x9c90) != 0) {
+    _MatchFaceFeatures_Identity__YAXPBUFaceFeature_1_K0KPAMPAK_Z
+              ((((*(int *)(iVar2 + 0x9c94) + *(int *)(iVar2 + 0x9c90)) - 1U) % 0x14) * 0x7d4 + iVar2
+               ,1,param_2 + 4,*(undefined4 *)((char *)param_2 + 0x9c94),param_4,&local_50);
+    _GetThresholds_FaceDescriptor_Identity__YAXKPAM0000_Z
+              (local_50,&local_44,&local_40,local_3c,&local_48,&local_4c);
+    if (0.0 <= *pfVar3) {
+      if (*(char *)param_2 != '\0') {
+        *pfVar3 = *pfVar3 + local_4c;
+      }
+      uVar4 = 1;
+      if (*pfVar3 < local_48) {
+        *param_5 = 1;
+      }
+      fVar1 = *pfVar3;
+      if (local_44 <= fVar1) {
+        if (0.0 <= fVar1) {
+          if (local_40 < fVar1) {
+            if (local_3c[0] <= fVar1) {
+              uVar4 = 2;
+            }
+          }
+          else {
+            uVar4 = 0;
+          }
+        }
+        else {
+          uVar4 = 4;
+        }
+      }
+      else {
+        uVar4 = 3;
+      }
+      *param_3 = uVar4;
+    }
+  }
+  if (Identity::g_pDebugCallback != (IDebugCallback *)0x0) {
+    (**(code **)(*(int *)Identity::g_pDebugCallback + 0x14))
+              ((double)*pfVar3,Identity::g_pDebugCallback,*param_3);
+  }
+  __restgprlr_27();
+  return;
 }
 
 
-// 82F77158  BiometricCompare  (line unknown)
+// 82F77158  ?BiometricCompare@TrackedFaceDescriptor@Identity@@QBAMPBUBiometricFaceFeature@2@PAK@Z  (line unknown)
 
-/* public: float __cdecl Identity::TrackedFaceDescriptor::BiometricCompare(struct
-   Identity::BiometricFaceFeature const *,unsigned long *)const  */
-
-float __thiscall
-Identity::TrackedFaceDescriptor::BiometricCompare
-          (TrackedFaceDescriptor *this,BiometricFaceFeature *param_1,ulong *param_2)
+double _BiometricCompare_TrackedFaceDescriptor_Identity__QBAMPBUBiometricFaceFeature_2_PAK_Z
+                 (int param_1,undefined8 param_2,undefined8 param_3)
 
 {
   undefined8 in_r0;
   float local_10 [4];
   
-  if (*(int *)(this + 0x9c90) == 0) {
+  if (*(int *)(param_1 + 0x9c90) == 0) {
     trapWord(0x1f,in_r0,0x19);
   }
   _MatchFaceFeatures_Identity__YAXPBUFaceFeature_1_K0KPAMPAK_Z
-            (param_1,1,this,*(int *)(this + 0x9c90),local_10,param_2);
-  return local_10[0];
+            (param_2,1,param_1,*(int *)(param_1 + 0x9c90),local_10,param_3);
+  return (double)local_10[0];
 }
 
 
 // 82F771B0  ?UploadFacialVec@TrackedFaceDescriptor@Identity@@QBAJPAEK@Z  (line unknown)
 
-void _UploadFacialVec_TrackedFaceDescriptor_Identity__QBAJPAEK_Z(void)
+void _UploadFacialVec_TrackedFaceDescriptor_Identity__QBAJPAEK_Z
+               (undefined8 param_1,ulonglong param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_26();
+  undefined8 in_r0;
+  int iVar2;
+  undefined8 uVar1;
+  uint *puVar3;
+  uint *puVar4;
+  longlong lVar5;
+  uint uVar6;
+  undefined1 *local_40;
+  uint local_3c;
+  
+  iVar2 = __savegprlr_26();
+  if ((param_2 & 0xffffffff) == 0) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  puVar3 = (uint *)(iVar2 + 0x9c98);
+  if ((*puVar3 != 0) && ((param_3 & 0xffffffff) < (ulonglong)(*puVar3 * 0x7d4 + 8))) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  if (((param_2 & 0xffffffff) == 0) ||
+     ((uVar6 = *puVar3, uVar6 != 0 && ((param_3 & 0xffffffff) < (ulonglong)(uVar6 * 0x7d4 + 8))))) {
+    uVar1 = 0xffffffff8007000e;
+  }
+  else {
+    local_40 = &DAT_00010001;
+    local_3c = uVar6;
+    XMemCpy(param_2,&local_40,8);
+    lVar5 = param_2 + 8;
+    puVar4 = (uint *)(iVar2 + 0x9c90);
+    if (*puVar4 < *puVar3) {
+      trapWord(0x1f,in_r0,0x19);
+    }
+    uVar6 = *puVar4 - *puVar3;
+    if (uVar6 < *puVar4) {
+      do {
+        XMemCpy(lVar5,((*(int *)(iVar2 + 0x9c94) + uVar6) % 0x14) * 0x7d4 + iVar2,0x7d4);
+        uVar6 = uVar6 + 1;
+        lVar5 = lVar5 + 0x7d4;
+      } while (uVar6 < *puVar4);
+    }
+    uVar1 = 0;
+    *puVar3 = 0;
+  }
+  __restgprlr_26(uVar1);
+  return;
 }
 
 
 // 82F772D8  ?WriteDataToXssBuffer@TrackedFaceDescriptor@Identity@@QBAJPAEK@Z  (line unknown)
 
-void _WriteDataToXssBuffer_TrackedFaceDescriptor_Identity__QBAJPAEK_Z(void)
+void _WriteDataToXssBuffer_TrackedFaceDescriptor_Identity__QBAJPAEK_Z
+               (undefined8 param_1,longlong param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_26();
+  uint uVar1;
+  undefined8 in_r0;
+  int iVar3;
+  undefined8 uVar2;
+  int iVar4;
+  uint uVar5;
+  
+  iVar3 = __savegprlr_26();
+  uVar1 = *(uint *)(iVar3 + 0x9c90);
+  if ((param_3 & 0xffffffff) < (ulonglong)(uVar1 * 0x7d4)) {
+    uVar2 = 0xffffffff80070057;
+  }
+  else {
+    uVar5 = 0;
+    if (uVar1 != 0) {
+      do {
+        iVar4 = ((*(int *)(iVar3 + 0x9c94) + uVar5) % 0x14) * 0x7d4 + iVar3;
+        if ((param_3 & 0xffffffff) < 0x7d4) {
+          trapWord(0x1f,in_r0,0x19);
+        }
+        *(undefined4 *)((int)param_2 + 2000) = *(undefined4 *)(iVar4 + 2000);
+        XMemCpy(param_2,iVar4,2000);
+        uVar5 = uVar5 + 1;
+        param_2 = param_2 + 0x7d4;
+        param_3 = param_3 - 0x7d4;
+      } while (uVar5 < *(uint *)(iVar3 + 0x9c90));
+    }
+    uVar2 = 0;
+  }
+  __restgprlr_26(uVar2);
+  return;
 }
 
 
-// 82F77390  ReadDataFromXssBuffer  (line unknown)
+// 82F77390  ?ReadDataFromXssBuffer@TrackedFaceDescriptor@Identity@@QAAJPBEK@Z  (line unknown)
 
-/* public: long __cdecl Identity::TrackedFaceDescriptor::ReadDataFromXssBuffer(unsigned char const
-   *,unsigned long) */
-
-long __thiscall
-Identity::TrackedFaceDescriptor::ReadDataFromXssBuffer
-          (TrackedFaceDescriptor *this,uchar *param_1,ulong param_2)
+void _ReadDataFromXssBuffer_TrackedFaceDescriptor_Identity__QAAJPBEK_Z
+               (undefined8 param_1,longlong param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29(this,param_1,param_2);
+  ulonglong uVar1;
+  undefined8 in_r0;
+  int iVar3;
+  undefined8 uVar2;
+  undefined1 auStack_800 [2000];
+  undefined4 local_30;
+  
+  iVar3 = __savegprlr_29();
+  if (param_3 == ((param_3 & 0xffffffff) / 0x7d4) * 0x7d4) {
+    *(undefined4 *)(iVar3 + 0x9c90) = 0;
+    *(undefined4 *)(iVar3 + 0x9c94) = 0;
+    XMemSet(iVar3,0);
+    uVar1 = param_3 & 0xffffffff;
+    while (uVar1 != 0) {
+      if ((param_3 & 0xffffffff) < 0x7d4) {
+        trapWord(0x1f,in_r0,0x19);
+      }
+      local_30 = *(undefined4 *)((int)param_2 + 2000);
+      XMemCpy(auStack_800,param_2,2000);
+      _Add___SampleCQueue__0BE_UFaceFeature_Identity___Identity__QAA_NABUFaceFeature_2__Z
+                (iVar3,auStack_800);
+      param_2 = param_2 + 0x7d4;
+      param_3 = param_3 - 0x7d4;
+      uVar1 = param_3;
+    }
+    uVar2 = 0;
+  }
+  else {
+    uVar2 = 0xffffffff80070057;
+  }
+  __restgprlr_29(uVar2);
+  return;
 }
 
 
 // 82F77448  ?Init@BiometricTrackedFaceDescriptor@Identity@@QAAJ_K@Z  (line unknown)
 
-void _Init_BiometricTrackedFaceDescriptor_Identity__QAAJ_K_Z(void)
+void _Init_BiometricTrackedFaceDescriptor_Identity__QAAJ_K_Z(undefined8 param_1,longlong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  int iVar2;
+  int iVar3;
+  undefined8 uVar1;
+  
+  iVar2 = __savegprlr_28();
+  if (*(longlong *)(iVar2 + 0x24b1d0) != param_2) {
+    *(undefined4 *)(iVar2 + 0xf4a10) = 0;
+    *(undefined4 *)(iVar2 + 0xf4a14) = 0;
+    XMemSet(iVar2,0);
+    *(undefined4 *)(iVar2 + 0x24b1c8) = 0;
+    *(undefined4 *)(iVar2 + 0x24b1cc) = 0;
+    XMemSet(iVar2 + 0xf4a18,0);
+    *(longlong *)(iVar2 + 0x24b1d0) = param_2;
+    *(undefined4 *)(iVar2 + 0x24b1e0) = 0;
+  }
+  if (*(int *)(iVar2 + 0x24b1d8) == 0) {
+    *(undefined4 *)(iVar2 + 0x24b1dc) = 0x1e00dc;
+    iVar3 = XMemAlloc(0x1e00dc,0x209d0000);
+    *(int *)(iVar2 + 0x24b1d8) = iVar3;
+    if (iVar3 == 0) {
+      uVar1 = 0xffffffff8007000e;
+      goto LAB_82f77524;
+    }
+  }
+  uVar1 = 0;
+LAB_82f77524:
+  __restgprlr_28(uVar1);
+  return;
 }
 
 
@@ -343,36 +747,30 @@ double _BiometricCompare_Identity__YAMPBUBiometricFaceFeature_1_PBUEnrolledFaceD
 }
 
 
-// 82F775C0  SelectSamples  (line unknown)
+// 82F775C0  ?SelectSamples@?$SampleCQueue@$0BPE@UBiometricFaceFeature@Identity@@@Identity@@QAAXKPAH@Z  (line unknown)
 
-/* public: void __cdecl Identity::SampleCQueue<500,struct
-   Identity::BiometricFaceFeature>::SelectSamples(unsigned long,int *) */
-
-void __thiscall
-Identity::SampleCQueue<500,Identity::BiometricFaceFeature>::SelectSamples
-          (SampleCQueue<500,Identity::BiometricFaceFeature> *this,ulong param_1,int *param_2)
+void _SelectSamples___SampleCQueue__0BPE_UBiometricFaceFeature_Identity___Identity__QAAXKPAH_Z
+               (int param_1,ulonglong param_2,int *param_3)
 
 {
   bool bVar1;
   undefined8 in_r0;
   ulonglong uVar2;
-  int *piVar3;
   
-  if (*(uint *)(this + 0xf4a10) < param_1) {
+  if ((ulonglong)*(uint *)(param_1 + 0xf4a10) < (param_2 & 0xffffffff)) {
     trapWord(0x1f,in_r0,0x19);
   }
-  if (1 < param_1) {
+  if (1 < (param_2 & 0xffffffff)) {
     uVar2 = 0;
-    piVar3 = param_2;
-    if ((longlong)(int)param_1 - 1U != 0) {
+    if (param_2 - 1 != 0) {
       do {
-        if ((piVar3[1] <= *piVar3) || ((int)*(uint *)(this + 0xf4a10) <= *piVar3)) {
+        if ((param_3[1] <= *param_3) || ((int)*(uint *)(param_1 + 0xf4a10) <= *param_3)) {
           bVar1 = false;
           goto LAB_82f77638;
         }
         uVar2 = uVar2 + 1;
-        piVar3 = piVar3 + 1;
-      } while ((uVar2 & 0xffffffff) < ((longlong)(int)param_1 - 1U & 0xffffffff));
+        param_3 = param_3 + 1;
+      } while ((uVar2 & 0xffffffff) < (param_2 - 1 & 0xffffffff));
     }
   }
   bVar1 = true;
@@ -380,22 +778,17 @@ LAB_82f77638:
   if (!bVar1) {
     trapWord(0x1f,in_r0,0x19);
   }
-  SampleCData<500,Identity::BiometricFaceFeature>::
-  CopyFrom<Identity::SampleCQueue<500,Identity::BiometricFaceFeature>_>
-            ((SampleCData<500,Identity::BiometricFaceFeature> *)this,this,param_1,param_2);
-  *(undefined4 *)(this + 0xf4a14) = 0;
+  ___CopyFrom_U__SampleCQueue__0BPE_UBiometricFaceFeature_Identity___Identity_____SampleCData__0BPE_UBiometricFaceFeature_Identity___Identity__QAAXABU__SampleCQueue__0BPE_UBiometricFaceFeature_Identity___1_IPAH_Z
+            (param_1,param_1,param_2);
+  *(undefined4 *)(param_1 + 0xf4a14) = 0;
   return;
 }
 
 
-// 82F77680  operator()  (line unknown)
+// 82F77680  ??R?$SampleCDataDistFun@$0BPE@UBiometricFaceFeature@Identity@@@Identity@@QBAMHH@Z  (line unknown)
 
-/* public: float __cdecl Identity::SampleCDataDistFun<500,struct
-   Identity::BiometricFaceFeature>::operator()(int,int)const  */
-
-float __thiscall
-Identity::SampleCDataDistFun<500,Identity::BiometricFaceFeature>::operator()
-          (SampleCDataDistFun<500,Identity::BiometricFaceFeature> *this,int param_1,int param_2)
+double __R__SampleCDataDistFun__0BPE_UBiometricFaceFeature_Identity___Identity__QBAMHH_Z
+                 (int *param_1,uint param_2,uint param_3)
 
 {
   float fVar1;
@@ -406,12 +799,12 @@ Identity::SampleCDataDistFun<500,Identity::BiometricFaceFeature>::operator()
   float *pfVar5;
   longlong lVar6;
   
-  if ((499 < (uint)param_1) || (499 < (uint)param_2)) {
+  if ((499 < param_2) || (499 < param_3)) {
     trapWord(0x1f,in_r0,0x19);
   }
   fVar1 = 0.0;
-  pfVar5 = (float *)(param_2 * 0x7d4 + *(int *)this);
-  iVar4 = (param_1 * 0x7d4 + *(int *)this) - (int)pfVar5;
+  pfVar5 = (float *)(param_3 * 0x7d4 + *param_1);
+  iVar4 = (param_2 * 0x7d4 + *param_1) - (int)pfVar5;
   lVar6 = 500;
   do {
     pfVar3 = (float *)(iVar4 + (int)pfVar5);
@@ -420,7 +813,7 @@ Identity::SampleCDataDistFun<500,Identity::BiometricFaceFeature>::operator()
     fVar1 = ABS(*pfVar3 - fVar2) + fVar1;
     lVar6 = lVar6 + -1;
   } while (lVar6 != 0);
-  return fVar1 * 0.002;
+  return (double)(fVar1 * 0.002);
 }
 
 
@@ -457,31 +850,137 @@ double __R__SampleCDataDistFun__0CLM_UBiometricFaceFeature_Identity___Identity__
 
 
 // 82F77750  ?ComputeEnrolledDescriptor@TrackedFaceDescriptor@Identity@@QBAXPAUEnrolledFaceDescriptor@2@@Z  (line unknown)
+// global g_pIdentityData 8563648c HighGlobal IdentityRuntimeState * (4)
+// ptradd PTRADD 8563648c 587444 1
 
 void _ComputeEnrolledDescriptor_TrackedFaceDescriptor_Identity__QBAXPAUEnrolledFaceDescriptor_2__Z
-               (void)
+               (undefined8 param_1,longlong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  uint uVar1;
+  undefined8 in_r0;
+  int iVar2;
+  int iVar3;
+  ulonglong uVar4;
+  int *piVar5;
+  longlong lVar6;
+  uint *puVar7;
+  ulonglong uVar8;
+  int local_b0 [4];
+  undefined1 auStack_a0 [28];
+  int iStack_84;
+  undefined1 local_80 [128];
+  
+  iVar2 = __savegprlr_27();
+  puVar7 = (uint *)(iVar2 + 0x9c90);
+  uVar1 = *puVar7;
+  uVar4 = (ulonglong)uVar1;
+  if (uVar4 < 0x15) {
+    iVar3 = 0;
+    if (0 < (int)uVar1) {
+      piVar5 = &iStack_84;
+      uVar8 = uVar4;
+      do {
+        piVar5 = piVar5 + 1;
+        *piVar5 = iVar3;
+        iVar3 = iVar3 + 1;
+        uVar8 = uVar8 - 1;
+      } while (uVar8 != 0);
+    }
+  }
+  else {
+    lVar6 = (longlong)(int)(uVar1 * 4 + 9) * (longlong)(int)uVar1;
+    __0ScratchBuffer_Identity__QAA_I_Z(local_b0,lVar6);
+    iVar3 = local_b0[0];
+    if (local_b0[0] == 0) {
+      trapWord(0x1f,in_r0,0x19);
+      DbgPrint(0xffffffff8219f8c0);
+      goto LAB_82f77848;
+    }
+    __0MostSpreadSampleSelector_Identity__QAA_KPAXK_Z(auStack_a0,*puVar7,local_b0[0],lVar6);
+    local_b0[0] = iVar2;
+    ___Select_U__SampleCDataDistFun__0BE_UFaceFeature_Identity___Identity___MostSpreadSampleSelector_Identity__QAAXHHABU__SampleCDataDistFun__0BE_UFaceFeature_Identity___1_PAH_Z
+              (auStack_a0,*puVar7,0x14,local_b0,local_80);
+    uVar4 = 0x14;
+    RtlFreeHeap(*(undefined4 *)(Identity::g_pIdentityData + 0x8f6b4),0,iVar3);
+  }
+  ___CopyFrom_U__SampleCQueue__0BE_UFaceFeature_Identity___Identity_____SampleCData__0BE_UFaceFeature_Identity___Identity__QAAXABU__SampleCQueue__0BE_UFaceFeature_Identity___1_IPAH_Z
+            (param_2 + 4,iVar2,uVar4,local_80);
+  *(undefined1 *)param_2 = 0;
+LAB_82f77848:
+  __restgprlr_27();
+  return;
 }
 
 
 // 82F77850  ??$Filter@U?$SampleCDataDistFun@$0BPE@UBiometricFaceFeature@Identity@@@Identity@@@OutlierFilter@Identity@@QAAHHMHABU?$SampleCDataDistFun@$0BPE@UBiometricFaceFeature@Identity@@@1@PAH@Z  (line unknown)
 
 void ___Filter_U__SampleCDataDistFun__0BPE_UBiometricFaceFeature_Identity___Identity___OutlierFilter_Identity__QAAHHMHABU__SampleCDataDistFun__0BPE_UBiometricFaceFeature_Identity___1_PAH_Z
-               (undefined8 param_1,ulonglong param_2)
+               (undefined8 param_1,ulonglong param_2,undefined8 param_3,int param_4,
+               undefined8 param_5,longlong param_6)
 
 {
   undefined8 in_r0;
-  undefined4 *puVar1;
+  int *piVar2;
+  longlong lVar1;
+  int iVar3;
+  longlong lVar4;
+  longlong lVar5;
+  int iVar6;
+  int iVar7;
+  int iVar8;
+  double extraout_f1;
+  double dVar9;
+  double dVar10;
   
-  puVar1 = (undefined4 *)__savegprlr_21();
-  if ((int)puVar1[1] < (int)param_2) {
+  piVar2 = (int *)__savegprlr_21();
+  iVar3 = (int)param_2;
+  if (piVar2[1] < iVar3) {
     trapWord(0x1f,in_r0,0x19);
   }
-                    /* WARNING: Subroutine does not return */
-  memset((void *)*puVar1,0,(size_t)((param_2 & 0xffffffff) << 2));
+  dVar10 = extraout_f1;
+  memset((void *)*piVar2,0,(size_t)((param_2 & 0xffffffff) << 2));
+  if (0 < (longlong)(param_2 - 1)) {
+    iVar7 = 0;
+    lVar1 = 0;
+    do {
+      lVar4 = lVar1 + 1;
+      lVar5 = lVar4;
+      iVar8 = iVar7;
+      iVar6 = (int)lVar4;
+      while (iVar6 < iVar3) {
+        iVar8 = iVar8 + 4;
+        dVar9 = (double)__R__SampleCDataDistFun__0BPE_UBiometricFaceFeature_Identity___Identity__QBAMHH_Z
+                                  (param_5,lVar1,lVar5);
+        if (dVar9 < dVar10) {
+          *(int *)(iVar7 + *piVar2) = *(int *)(iVar7 + *piVar2) + 1;
+          *(int *)(iVar8 + *piVar2) = *(int *)(iVar8 + *piVar2) + 1;
+        }
+        lVar5 = lVar5 + 1;
+        iVar6 = (int)lVar5;
+      }
+      iVar7 = iVar7 + 4;
+      lVar1 = lVar4;
+    } while ((int)lVar4 < (int)(param_2 - 1));
+  }
+  lVar1 = 0;
+  iVar7 = 0;
+  if (0 < iVar3) {
+    iVar3 = 0;
+    param_6 = param_6 + -4;
+    do {
+      if (param_4 < *(int *)(iVar3 + *piVar2)) {
+        param_6 = param_6 + 4;
+        *(int *)param_6 = iVar7;
+        lVar1 = lVar1 + 1;
+      }
+      iVar7 = iVar7 + 1;
+      iVar3 = iVar3 + 4;
+      param_2 = param_2 - 1;
+    } while (param_2 != 0);
+  }
+  __restgprlr_21(lVar1);
+  return;
 }
 
 
@@ -670,186 +1169,184 @@ LAB_82f77b68:
 }
 
 
-// 82F77C38  Select<Identity::SampleCDataDistFun<500,Identity::BiometricFaceFeature>_>  (line unknown)
+// 82F77C38  ??$Select@U?$SampleCDataDistFun@$0BPE@UBiometricFaceFeature@Identity@@@Identity@@@MostSpreadSampleSelector@Identity@@QAAXHHABU?$SampleCDataDistFun@$0BPE@UBiometricFaceFeature@Identity@@@1@PAH@Z  (line unknown)
 
-/* public: void __cdecl Identity::MostSpreadSampleSelector::Select<struct
-   Identity::SampleCDataDistFun<500,struct Identity::BiometricFaceFeature> >(int,int,struct
-   Identity::SampleCDataDistFun<500,struct Identity::BiometricFaceFeature> const &,int *) */
-
-void __thiscall
-Identity::MostSpreadSampleSelector::
-Select<Identity::SampleCDataDistFun<500,Identity::BiometricFaceFeature>_>
-          (MostSpreadSampleSelector *this,int param_1,int param_2,
-          SampleCDataDistFun<500,Identity::BiometricFaceFeature> *param_3,int *param_4)
+void ___Select_U__SampleCDataDistFun__0BPE_UBiometricFaceFeature_Identity___Identity___MostSpreadSampleSelector_Identity__QAAXHHABU__SampleCDataDistFun__0BPE_UBiometricFaceFeature_Identity___1_PAH_Z
+               (undefined8 param_1,ulonglong param_2,longlong param_3,undefined8 param_4,
+               longlong param_5)
 
 {
   float fVar1;
   float fVar2;
   float fVar3;
-  undefined8 in_r0;
   int iVar4;
-  int iVar5;
-  int iVar6;
-  longlong lVar7;
+  float fVar5;
+  undefined8 in_r0;
+  int iVar7;
+  ulonglong uVar6;
   int iVar8;
-  int iVar9;
-  int iVar10;
+  ulonglong uVar9;
+  ulonglong uVar10;
   int iVar11;
-  int iVar13;
-  longlong lVar12;
+  int iVar12;
+  ulonglong uVar13;
   longlong lVar14;
-  int iVar15;
+  ulonglong uVar15;
   int iVar16;
   longlong lVar17;
-  ulonglong uVar18;
-  ulonglong uVar19;
-  float fVar20;
+  longlong lVar18;
+  int iVar19;
+  ulonglong uVar20;
+  double dVar21;
   
-  lVar12 = (longlong)(int)param_4;
-  lVar7 = (longlong)param_2;
-  uVar19 = (ulonglong)param_1;
-  iVar4 = __savegprlr_22(this);
-  iVar6 = (int)uVar19;
-  if (*(int *)(iVar4 + 0x10) < iVar6) {
+  iVar7 = __savegprlr_22();
+  iVar8 = (int)param_2;
+  if (*(int *)(iVar7 + 0x10) < iVar8) {
     trapWord(0x1f,in_r0,0x19);
   }
-  if (iVar6 <= (int)lVar7) {
+  if (iVar8 <= (int)param_3) {
     trapWord(0x1f,in_r0,0x19);
   }
-  if (0 < iVar6) {
-    iVar16 = 0;
-    uVar18 = uVar19;
+  if (0 < iVar8) {
+    iVar12 = 0;
+    uVar20 = param_2;
     do {
-      *(undefined4 *)(*(int *)(*(int *)(iVar4 + 4) + iVar16) + iVar16) = 0;
-      iVar16 = iVar16 + 4;
-      uVar18 = uVar18 - 1;
-    } while (uVar18 != 0);
+      *(undefined4 *)(*(int *)(*(int *)(iVar7 + 4) + iVar12) + iVar12) = 0;
+      iVar12 = iVar12 + 4;
+      uVar20 = uVar20 - 1;
+    } while (uVar20 != 0);
   }
-  if (0 < iVar6) {
-    iVar5 = 0;
-    iVar16 = 0;
+  if (0 < iVar8) {
+    iVar12 = 0;
+    lVar14 = 0;
     do {
-      iVar15 = iVar16 + 1;
-      iVar8 = iVar5;
-      for (iVar10 = iVar15; iVar10 < iVar6; iVar10 = iVar10 + 1) {
-        iVar8 = iVar8 + 4;
-        fVar20 = SampleCDataDistFun<500,Identity::BiometricFaceFeature>::operator()
-                           (param_3,iVar16,iVar10);
-        *(float *)(*(int *)(*(int *)(iVar4 + 4) + iVar8) + iVar5) = fVar20;
-        *(float *)(*(int *)(*(int *)(iVar4 + 4) + iVar5) + iVar8) = fVar20;
+      lVar17 = lVar14 + 1;
+      lVar18 = lVar17;
+      iVar11 = iVar12;
+      iVar19 = (int)lVar17;
+      while (iVar19 < iVar8) {
+        iVar11 = iVar11 + 4;
+        dVar21 = (double)__R__SampleCDataDistFun__0BPE_UBiometricFaceFeature_Identity___Identity__QBAMHH_Z
+                                   (param_4,lVar14,lVar18);
+        lVar18 = lVar18 + 1;
+        *(float *)(*(int *)(*(int *)(iVar7 + 4) + iVar11) + iVar12) = (float)dVar21;
+        *(float *)(*(int *)(*(int *)(iVar7 + 4) + iVar12) + iVar11) = (float)dVar21;
+        iVar19 = (int)lVar18;
       }
-      iVar5 = iVar5 + 4;
-      iVar16 = iVar15;
-    } while (iVar15 < iVar6);
+      iVar12 = iVar12 + 4;
+      lVar14 = lVar17;
+    } while ((int)lVar17 < iVar8);
   }
-  iVar16 = 0;
-  if (0 < iVar6) {
-    iVar5 = 0;
-    uVar18 = uVar19;
+  iVar12 = 0;
+  if (0 < iVar8) {
+    iVar11 = 0;
+    uVar20 = param_2;
     do {
-      *(int *)(*(int *)(iVar4 + 8) + iVar5) = iVar16;
-      iVar5 = iVar5 + 4;
-      *(undefined1 *)(iVar16 + *(int *)(iVar4 + 0xc)) = 0;
-      iVar16 = iVar16 + 1;
-      uVar18 = uVar18 - 1;
-    } while (uVar18 != 0);
+      *(int *)(*(int *)(iVar7 + 8) + iVar11) = iVar12;
+      iVar11 = iVar11 + 4;
+      *(undefined1 *)(iVar12 + *(int *)(iVar7 + 0xc)) = 0;
+      iVar12 = iVar12 + 1;
+      uVar20 = uVar20 - 1;
+    } while (uVar20 != 0);
   }
-  lVar14 = uVar19 - lVar7;
+  lVar14 = param_2 - param_3;
   if (0 < lVar14) {
-    lVar17 = (uVar19 & 0x3fffffff) << 2;
-    fVar20 = 1e+06;
-    uVar18 = uVar19;
+    lVar18 = (param_2 & 0x3fffffff) << 2;
+    fVar1 = 1e+06;
+    uVar20 = param_2;
     do {
-      iVar16 = 0;
-      iVar5 = 0;
-      iVar10 = (int)uVar18;
-      if (0 < iVar10) {
-        iVar15 = 0;
-        fVar3 = fVar20;
-        iVar8 = 0;
+      uVar15 = 0;
+      uVar6 = 0;
+      iVar12 = (int)uVar20;
+      if (0 < iVar12) {
+        iVar11 = 0;
+        uVar9 = 0;
+        fVar5 = fVar1;
         do {
-          iVar9 = iVar8 + 1;
-          if (iVar9 < iVar10) {
-            iVar13 = iVar9;
-            iVar11 = iVar15;
+          uVar10 = uVar9 + 1;
+          if ((int)uVar10 < iVar12) {
+            uVar13 = uVar10;
+            iVar19 = iVar11;
             do {
-              iVar11 = iVar11 + 4;
-              fVar1 = *(float *)(*(int *)(*(int *)(iVar4 + 4) + iVar15) + iVar11);
-              if (fVar1 < fVar3) {
-                fVar3 = fVar1;
-                iVar5 = iVar13;
-                iVar16 = iVar8;
+              iVar19 = iVar19 + 4;
+              fVar2 = *(float *)(*(int *)(*(int *)(iVar7 + 4) + iVar11) + iVar19);
+              if (fVar2 < fVar5) {
+                uVar6 = uVar13;
+                uVar15 = uVar9;
+                fVar5 = fVar2;
               }
-              iVar13 = iVar13 + 1;
-            } while (iVar13 < iVar10);
+              uVar13 = uVar13 + 1;
+            } while ((int)uVar13 < iVar12);
           }
-          iVar15 = iVar15 + 4;
-          iVar8 = iVar9;
-        } while (iVar9 < iVar10);
+          iVar11 = iVar11 + 4;
+          uVar9 = uVar10;
+        } while ((int)uVar10 < iVar12);
       }
-      iVar8 = 0;
-      if (iVar10 < 1) {
+      iVar11 = 0;
+      if (iVar12 < 1) {
 LAB_82f77e40:
-        iVar16 = iVar5;
+        uVar15 = uVar6;
       }
       else {
-        iVar15 = 0;
-        fVar3 = fVar20;
-        fVar1 = fVar20;
+        iVar19 = 0;
+        fVar5 = fVar1;
+        fVar2 = fVar1;
         do {
-          if ((iVar8 != iVar16) && (iVar8 != iVar5)) {
-            fVar2 = *(float *)(*(int *)(iVar16 * 4 + *(int *)(iVar4 + 4)) + iVar15);
-            if (fVar2 < fVar1) {
-              fVar1 = fVar2;
+          if ((iVar11 != (int)uVar15) && (iVar11 != (int)uVar6)) {
+            fVar3 = *(float *)(*(int *)((int)((uVar15 & 0xffffffff) << 2) + *(int *)(iVar7 + 4)) +
+                              iVar19);
+            if (fVar3 < fVar2) {
+              fVar2 = fVar3;
             }
-            fVar2 = *(float *)(*(int *)(iVar5 * 4 + *(int *)(iVar4 + 4)) + iVar15);
-            if (fVar2 < fVar3) {
-              fVar3 = fVar2;
+            fVar3 = *(float *)(*(int *)((int)((uVar6 & 0xffffffff) << 2) + *(int *)(iVar7 + 4)) +
+                              iVar19);
+            if (fVar3 < fVar5) {
+              fVar5 = fVar3;
             }
           }
-          iVar8 = iVar8 + 1;
-          iVar15 = iVar15 + 4;
-        } while (iVar8 < iVar10);
-        if (fVar3 <= fVar1) goto LAB_82f77e40;
+          iVar11 = iVar11 + 1;
+          iVar19 = iVar19 + 4;
+        } while (iVar11 < iVar12);
+        if (fVar5 <= fVar2) goto LAB_82f77e40;
       }
-      iVar16 = iVar16 * 4;
-      uVar18 = uVar18 - 1;
-      iVar10 = 0;
-      *(undefined1 *)(*(int *)(*(int *)(iVar4 + 8) + iVar16) + *(int *)(iVar4 + 0xc)) = 1;
-      iVar5 = (int)lVar17;
-      *(undefined4 *)(*(int *)(iVar4 + 8) + iVar16) =
-           *(undefined4 *)(iVar5 + *(int *)(iVar4 + 8) + -4);
-      if (0 < (longlong)uVar18) {
-        iVar8 = 0;
+      uVar20 = uVar20 - 1;
+      iVar19 = 0;
+      iVar12 = (int)((uVar15 & 0x3fffffff) << 2);
+      *(undefined1 *)(*(int *)(*(int *)(iVar7 + 8) + iVar12) + *(int *)(iVar7 + 0xc)) = 1;
+      iVar11 = (int)lVar18;
+      *(undefined4 *)(*(int *)(iVar7 + 8) + iVar12) =
+           *(undefined4 *)(iVar11 + *(int *)(iVar7 + 8) + -4);
+      if (0 < (longlong)uVar20) {
+        iVar16 = 0;
         do {
-          iVar10 = iVar10 + 1;
-          *(undefined4 *)(*(int *)(*(int *)(iVar4 + 4) + iVar16) + iVar8) =
-               *(undefined4 *)(*(int *)(iVar5 + *(int *)(iVar4 + 4) + -4) + iVar8);
-          iVar15 = *(int *)(*(int *)(iVar4 + 4) + iVar8);
-          iVar8 = iVar8 + 4;
-          *(undefined4 *)(iVar15 + iVar16) = *(undefined4 *)(iVar5 + iVar15 + -4);
-        } while (iVar10 < (int)uVar18);
+          iVar19 = iVar19 + 1;
+          *(undefined4 *)(*(int *)(*(int *)(iVar7 + 4) + iVar12) + iVar16) =
+               *(undefined4 *)(*(int *)(iVar11 + *(int *)(iVar7 + 4) + -4) + iVar16);
+          iVar4 = *(int *)(*(int *)(iVar7 + 4) + iVar16);
+          iVar16 = iVar16 + 4;
+          *(undefined4 *)(iVar4 + iVar12) = *(undefined4 *)(iVar11 + iVar4 + -4);
+        } while (iVar19 < (int)uVar20);
       }
-      lVar17 = lVar17 + -4;
+      lVar18 = lVar18 + -4;
       lVar14 = lVar14 + -1;
     } while (lVar14 != 0);
   }
-  iVar16 = 0;
-  iVar5 = 0;
-  if (0 < iVar6) {
-    lVar12 = lVar12 + -4;
-    iVar16 = 0;
+  iVar12 = 0;
+  iVar11 = 0;
+  if (0 < iVar8) {
+    param_5 = param_5 + -4;
+    iVar12 = 0;
     do {
-      if (*(char *)(iVar5 + *(int *)(iVar4 + 0xc)) == '\0') {
-        lVar12 = lVar12 + 4;
-        *(int *)lVar12 = iVar5;
-        iVar16 = iVar16 + 1;
+      if (*(char *)(iVar11 + *(int *)(iVar7 + 0xc)) == '\0') {
+        param_5 = param_5 + 4;
+        *(int *)param_5 = iVar11;
+        iVar12 = iVar12 + 1;
       }
-      iVar5 = iVar5 + 1;
-      uVar19 = uVar19 - 1;
-    } while (uVar19 != 0);
+      iVar11 = iVar11 + 1;
+      param_2 = param_2 - 1;
+    } while (param_2 != 0);
   }
-  if (iVar16 != (int)lVar7) {
+  if (iVar12 != (int)param_3) {
     trapWord(0x1f,in_r0,0x19);
   }
   __restgprlr_22();
@@ -858,12 +1355,80 @@ LAB_82f77e40:
 
 
 // 82F77F10  ?FilterOutliersInFaceQueue@BiometricTrackedFaceDescriptor@Identity@@AAAJMKH@Z  (line unknown)
+// global g_pIdentityData 8563648c HighGlobal IdentityRuntimeState * (4)
+// ptradd PTRADD 8563648c 587444 1
+// ptradd PTRADD 8563648c 587444 1
+// ptradd PTRADD 8563648c 587444 1
+// ptradd PTRADD 8563648c 587444 1
 
 void _FilterOutliersInFaceQueue_BiometricTrackedFaceDescriptor_Identity__AAAJMKH_Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_25();
+  uint uVar1;
+  int iVar2;
+  undefined8 in_r0;
+  int iVar5;
+  ulonglong uVar3;
+  undefined8 uVar4;
+  ulonglong in_r6;
+  int *piVar6;
+  int iVar7;
+  uint *puVar8;
+  ulonglong uVar9;
+  undefined8 extraout_f1;
+  int local_60;
+  uint local_5c;
+  int local_58 [22];
+  
+  iVar5 = __savegprlr_25();
+  puVar8 = (uint *)(iVar5 + 0xf4a10);
+  uVar1 = *puVar8;
+  uVar4 = extraout_f1;
+  __0ScratchBuffer_Identity__QAA_I_Z(&local_60,uVar1 << 2);
+  __0ScratchBuffer_Identity__QAA_I_Z(local_58,*puVar8 << 2);
+  iVar2 = local_58[0];
+  if ((local_60 == 0) || (local_58[0] == 0)) {
+    trapWord(0x1f,in_r0,0x19);
+    DbgPrint(0xffffffff8219f920,0xffffffff8219f960);
+    if (iVar2 != 0) {
+      RtlFreeHeap(*(undefined4 *)(Identity::g_pIdentityData + 0x8f6b4),0,iVar2);
+    }
+    if (local_60 != 0) {
+      RtlFreeHeap(*(undefined4 *)(Identity::g_pIdentityData + 0x8f6b4),0,local_60);
+    }
+    uVar4 = 0xffffffff8007000e;
+  }
+  else {
+    local_5c = *puVar8;
+    if (uVar1 << 2 < local_5c << 2) {
+      trapWord(0x1f,in_r0,0x19);
+    }
+    local_58[0] = iVar5;
+    uVar3 = ___Filter_U__SampleCDataDistFun__0BPE_UBiometricFaceFeature_Identity___Identity___OutlierFilter_Identity__QAAHHMHABU__SampleCDataDistFun__0BPE_UBiometricFaceFeature_Identity___1_PAH_Z
+                      (uVar4,&local_60,*puVar8);
+    if ((int)uVar3 < (int)in_r6) {
+      DbgPrint(0xffffffff8219f9a8,uVar3);
+      iVar7 = 0;
+      uVar3 = in_r6;
+      if (0 < (int)in_r6) {
+        piVar6 = (int *)(iVar2 + -4);
+        uVar9 = in_r6;
+        do {
+          piVar6 = piVar6 + 1;
+          *piVar6 = (int)((ulonglong)*puVar8 / (in_r6 & 0xffffffff)) * iVar7;
+          iVar7 = iVar7 + 1;
+          uVar9 = uVar9 - 1;
+        } while (uVar9 != 0);
+      }
+    }
+    _SelectSamples___SampleCQueue__0BPE_UBiometricFaceFeature_Identity___Identity__QAAXKPAH_Z
+              (iVar5,uVar3,iVar2);
+    RtlFreeHeap(*(undefined4 *)(Identity::g_pIdentityData + 0x8f6b4),0,iVar2);
+    RtlFreeHeap(*(undefined4 *)(Identity::g_pIdentityData + 0x8f6b4),0,local_60);
+    uVar4 = 0;
+  }
+  __restgprlr_25(uVar4);
+  return;
 }
 
 
@@ -921,20 +1486,63 @@ void _GetSelectedIndices_BiometricTrackedFaceDescriptor_Identity__QAAJPAKPAH_Z
 // 82F781D0  ?SelectSpreadSamples@?$SampleCQueue@$0BPE@UBiometricFaceFeature@Identity@@@Identity@@QAAXKPAHPAVMostSpreadSampleSelector@2@@Z  (line unknown)
 
 void _SelectSpreadSamples___SampleCQueue__0BPE_UBiometricFaceFeature_Identity___Identity__QAAXKPAHPAVMostSpreadSampleSelector_2__Z
-               (void)
+               (undefined8 param_1,ulonglong param_2,undefined8 param_3,ulonglong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined8 in_r0;
+  int iVar1;
+  int local_30 [12];
+  
+  iVar1 = __savegprlr_29();
+  if (500 < (param_2 & 0xffffffff)) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  if ((param_4 & 0xffffffff) == 0) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  local_30[0] = iVar1;
+  ___Select_U__SampleCDataDistFun__0BPE_UBiometricFaceFeature_Identity___Identity___MostSpreadSampleSelector_Identity__QAAXHHABU__SampleCDataDistFun__0BPE_UBiometricFaceFeature_Identity___1_PAH_Z
+            (param_4,*(undefined4 *)(iVar1 + 0xf4a10),param_2,local_30,param_3);
+  _SelectSamples___SampleCQueue__0BPE_UBiometricFaceFeature_Identity___Identity__QAAXKPAH_Z
+            (iVar1,param_2,param_3);
+  __restgprlr_29();
+  return;
 }
 
 
 // 82F78240  ?AddSample@BiometricTrackedFaceDescriptor@Identity@@QAAXABUFaceFeature@2@@Z  (line unknown)
+// global g_pIdentityData 8563648c HighGlobal IdentityRuntimeState * (4)
+// ptradd PTRADD 8563648c 586184 1
 
 void _AddSample_BiometricTrackedFaceDescriptor_Identity__QAAXABUFaceFeature_2__Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  int iVar1;
+  uint *puVar2;
+  undefined1 auStack_b90 [800];
+  undefined1 *local_870;
+  undefined1 auStack_820 [32];
+  undefined1 auStack_800 [2048];
+  
+  iVar1 = __savegprlr_29();
+  local_870 = (undefined1 *)register0x0000000c;
+  XMemCpy(auStack_800);
+  _Add___SampleCQueue__0BPE_UBiometricFaceFeature_Identity___Identity__QAA_NABUBiometricFaceFeature_2__Z
+            (iVar1,auStack_800);
+  puVar2 = (uint *)(iVar1 + 0xf4a10);
+  *(int *)(iVar1 + 0x24b1e0) = *(int *)(iVar1 + 0x24b1e0) + 1;
+  if ((*puVar2 == 500) &&
+     (_FilterOutliersInFaceQueue_BiometricTrackedFaceDescriptor_Identity__AAAJMKH_Z
+                ((double)*(float *)(Identity::g_pIdentityData + 0x8f1c8),iVar1), *puVar2 < 200)) {
+    DbgPrint(0xffffffff8219f9ec);
+  }
+  if (*puVar2 == 500) {
+    __0MostSpreadSampleSelector_Identity__QAA_KPAXK_Z
+              (auStack_820,500,*(undefined4 *)(iVar1 + 0x24b1d8),*(undefined4 *)(iVar1 + 0x24b1dc));
+    _SelectSpreadSamples___SampleCQueue__0BPE_UBiometricFaceFeature_Identity___Identity__QAAXKPAHPAVMostSpreadSampleSelector_2__Z
+              (iVar1,200,auStack_b90,auStack_820);
+  }
+  __restgprlr_29();
+  return;
 }
 

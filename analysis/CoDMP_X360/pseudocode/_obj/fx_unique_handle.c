@@ -2,11 +2,46 @@
 
 // 82486A10  ?UniqueHandleToEffect@@YAPAUFxEffect@@PBUFxSystem@@I@Z  (line unknown)
 
-void _UniqueHandleToEffect__YAPAUFxEffect__PBUFxSystem__I_Z(void)
+void _UniqueHandleToEffect__YAPAUFxEffect__PBUFxSystem__I_Z(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_26();
+  undefined8 in_r0;
+  int iVar1;
+  char cVar2;
+  uint uVar3;
+  int iVar4;
+  
+  iVar1 = __savegprlr_26();
+  if (iVar1 == 0) {
+    cVar2 = Assert_MyHandler(0xffffffff8205bec0,0x33,0,0xffffffff82055540,0xffffffff8225c6da);
+    if (cVar2 == '\0') {
+      trapWord(0x1f,in_r0,0x16);
+    }
+  }
+  if (((param_2 & 0xffffffff) != 0) && (iVar4 = *(int *)(iVar1 + 0x358), iVar4 != 0)) {
+    uVar3 = (uint)param_2 & 0xffff;
+    if (0x400 < uVar3) {
+      cVar2 = Assert_MyHandler(0xffffffff8205bec0,0x3f,0,0xffffffff8205be10,0xffffffff8225c6da);
+      if (cVar2 == '\0') {
+        trapWord(0x1f,in_r0,0x16);
+      }
+    }
+    iVar4 = uVar3 * 0x10 + iVar4;
+    if ((((ulonglong)*(uint *)(iVar4 + -0xc) == (param_2 & 0xffffffff)) &&
+        (*(short *)(iVar4 + -8) != -1)) &&
+       (iVar1 = _FX_EffectFromHandle_ConstSystem__YAPAUFxEffect__PBUFxSystem__G_Z(iVar1),
+       (ulonglong)*(uint *)(iVar1 + 0xd4) == (param_2 & 0xffffffff))) {
+      if ((*(int *)(iVar4 + -0x10) != -1) &&
+         (cVar2 = Assert_MyHandler(0xffffffff8205bec0,0x4e,0,0xffffffff8205bdd4,0xffffffff8225c6da),
+         cVar2 == '\0')) {
+        trapWord(0x1f,in_r0,0x16);
+      }
+      __restgprlr_26(iVar1);
+      return;
+    }
+  }
+  __restgprlr_26(0);
+  return;
 }
 
 
@@ -15,86 +50,239 @@ void _UniqueHandleToEffect__YAPAUFxEffect__PBUFxSystem__I_Z(void)
 void _UniqueHandleAlloc__YAIPBUFxSystem___Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  uint uVar1;
+  undefined4 *puVar2;
+  undefined8 in_r0;
+  int iVar3;
+  char cVar4;
+  longlong lVar5;
+  uint *puVar6;
+  char in_RESERVE;
+  byte in_cr0;
+  
+  iVar3 = __savegprlr_27();
+  uVar1 = *(uint *)(iVar3 + 0x358);
+  if ((ulonglong)uVar1 == 0) {
+    cVar4 = Assert_MyHandler(0xffffffff8205bec0,0x59,0,0xffffffff8205bf4c,0xffffffff8225c6da);
+    if (cVar4 == '\0') {
+      trapWord(0x1f,in_r0,0x16);
+    }
+  }
+  _Sys_EnterCriticalSection__YAXW4CriticalSection___Z(9);
+  if (*(int *)(uVar1 + 0x4000) == -1) {
+    _Sys_LeaveCriticalSection__YAXW4CriticalSection___Z(9);
+    _R_WarnOncePerFrame__YAXW4GfxWarningType__ZZ(0x38,0x400);
+    __restgprlr_27(0);
+    return;
+  }
+  puVar2 = (undefined4 *)(*(int *)(uVar1 + 0x4000) * 0x10 + uVar1);
+  if ((*(short *)(puVar2 + 2) != -1) &&
+     (cVar4 = Assert_MyHandler(0xffffffff8205bec0,0x6a,0,0xffffffff8205bf2c,0xffffffff8225c6da),
+     cVar4 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  *(undefined4 *)(uVar1 + 0x4000) = *puVar2;
+  *(undefined2 *)(puVar2 + 2) = 0xffff;
+  *puVar2 = 0xffffffff;
+  *(short *)(puVar2 + 1) = *(short *)(puVar2 + 1) + 1;
+  if ((uint)*(ushort *)((int)puVar2 + 6) != ((int)((int)puVar2 - uVar1) >> 4) + 1U) {
+    cVar4 = Assert_MyHandler(0xffffffff8205bec0,0x77,0,0xffffffff8205bef0,0xffffffff8225c6da);
+    if (cVar4 == '\0') {
+      trapWord(0x1f,in_r0,0x16);
+    }
+  }
+  _Sys_LeaveCriticalSection__YAXW4CriticalSection___Z(9);
+  lVar5 = (ulonglong)uVar1 + 0x4004;
+  do {
+    puVar6 = (uint *)lVar5;
+    if (in_RESERVE != '\0') {
+      uVar1 = storeWordConditionalIndexed((ulonglong)*puVar6 + 1,0,lVar5);
+      *puVar6 = uVar1;
+      in_cr0 = 2;
+    }
+  } while (!(bool)(in_cr0 >> 1 & 1));
+  __restgprlr_27(puVar2[1]);
+  return;
 }
 
 
 // 82486CA8  ?UniqueHandleAssignEffect@@YAXIPBUFxSystem@@PAUFxEffect@@1@Z  (line unknown)
 
-void _UniqueHandleAssignEffect__YAXIPBUFxSystem__PAUFxEffect__1_Z(void)
+void _UniqueHandleAssignEffect__YAXIPBUFxSystem__PAUFxEffect__1_Z
+               (undefined8 param_1,undefined8 param_2,int param_3,undefined8 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_22();
+  int iVar1;
+  undefined8 in_r0;
+  uint uVar2;
+  char cVar4;
+  undefined2 uVar3;
+  int iVar5;
+  int *piVar6;
+  
+  uVar2 = __savegprlr_22();
+  iVar1 = *(int *)((int)param_2 + 0x358);
+  if (iVar1 == 0) {
+    cVar4 = Assert_MyHandler(0xffffffff8205bec0,0x8a,0,0xffffffff8205bf4c,0xffffffff8225c6da);
+    if (cVar4 == '\0') {
+      trapWord(0x1f,in_r0,0x16);
+    }
+  }
+  if ((0x400 < (uVar2 & 0xffff)) &&
+     (cVar4 = Assert_MyHandler(0xffffffff8205bec0,0x90,0,0xffffffff8205be10,0xffffffff8225c6da),
+     cVar4 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  iVar5 = (uVar2 & 0xffff) * 0x10 + iVar1;
+  piVar6 = (int *)(iVar5 + -0x10);
+  if (*(uint *)(iVar5 + -0xc) != uVar2) {
+    cVar4 = Assert_MyHandler(0xffffffff8205bec0,0x95,0,0xffffffff8205bfbc,0xffffffff8205bfdc,piVar6)
+    ;
+    if (cVar4 == '\0') {
+      trapWord(0x1f,in_r0,0x16);
+    }
+  }
+  if (*(short *)(iVar5 + -8) != -1) {
+    cVar4 = Assert_MyHandler(0xffffffff8205bec0,0x96,0,0xffffffff8205bf9c,0xffffffff8205bfdc,piVar6)
+    ;
+    if (cVar4 == '\0') {
+      trapWord(0x1f,in_r0,0x16);
+    }
+  }
+  if (*piVar6 != -1) {
+    cVar4 = Assert_MyHandler(0xffffffff8205bec0,0x97,0,0xffffffff8205bf60,0xffffffff8205bfdc,piVar6)
+    ;
+    if (cVar4 == '\0') {
+      trapWord(0x1f,in_r0,0x16);
+    }
+  }
+  uVar3 = _FX_EffectToHandle__YAGPBUFxSystem__PAUFxEffect___Z(param_2,param_4);
+  *(undefined2 *)(iVar5 + -8) = uVar3;
+  if ((uVar2 & 0xffff) != ((int)piVar6 - iVar1 >> 4) + 1U) {
+    cVar4 = Assert_MyHandler(0xffffffff8205bec0,0x9c,0,0xffffffff8205bef0,0xffffffff8225c6da);
+    if (cVar4 == '\0') {
+      trapWord(0x1f,in_r0,0x16);
+    }
+  }
+  *(uint *)(param_3 + 0xd4) = uVar2;
+  __restgprlr_22();
+  return;
 }
 
 
 // 82486E70  ?UniqueHandleReleaseHandle@@YAXPBUFxSystem@@I@Z  (line unknown)
 
-void _UniqueHandleReleaseHandle__YAXPBUFxSystem__I_Z(void)
+void _UniqueHandleReleaseHandle__YAXPBUFxSystem__I_Z(undefined8 param_1,ushort param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  uint uVar1;
+  int iVar2;
+  undefined8 in_r0;
+  int iVar3;
+  char cVar4;
+  longlong lVar5;
+  uint *puVar6;
+  char in_RESERVE;
+  byte in_cr0;
+  
+  iVar3 = __savegprlr_27();
+  uVar1 = *(uint *)(iVar3 + 0x358);
+  if ((ulonglong)uVar1 == 0) {
+    cVar4 = Assert_MyHandler(0xffffffff8205bec0,0xe5,0,0xffffffff8205bf4c,0xffffffff8225c6da);
+    if (cVar4 == '\0') {
+      trapWord(0x1f,in_r0,0x16);
+    }
+  }
+  if (0x400 < param_2) {
+    cVar4 = Assert_MyHandler(0xffffffff8205bec0,0xed,0,0xffffffff8205be10,0xffffffff8225c6da);
+    if (cVar4 == '\0') {
+      trapWord(0x1f,in_r0,0x16);
+    }
+  }
+  iVar3 = (uint)param_2 * 0x10 + uVar1;
+  if ((*(int *)(iVar3 + -0x10) != -1) &&
+     (cVar4 = Assert_MyHandler(0xffffffff8205bec0,0xf5,0,0xffffffff8205bdd4,0xffffffff8225c6da),
+     cVar4 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  *(undefined2 *)(iVar3 + -8) = 0xffff;
+  iVar2 = (int)((iVar3 + -0x10) - uVar1) >> 4;
+  *(short *)(iVar3 + -0xc) = *(short *)(iVar3 + -0xc) + 1;
+  if ((uint)*(ushort *)(iVar3 + -10) != iVar2 + 1U) {
+    cVar4 = Assert_MyHandler(0xffffffff8205bec0,0xfd,0,0xffffffff8205bef0,0xffffffff8225c6da);
+    if (cVar4 == '\0') {
+      trapWord(0x1f,in_r0,0x16);
+    }
+  }
+  _Sys_EnterCriticalSection__YAXW4CriticalSection___Z(9);
+  *(undefined4 *)(iVar3 + -0x10) = *(undefined4 *)(uVar1 + 0x4000);
+  *(int *)(uVar1 + 0x4000) = iVar2;
+  _Sys_LeaveCriticalSection__YAXW4CriticalSection___Z(9);
+  lVar5 = (ulonglong)uVar1 + 0x4004;
+  do {
+    puVar6 = (uint *)lVar5;
+    if (in_RESERVE != '\0') {
+      uVar1 = storeWordConditionalIndexed((ulonglong)*puVar6 - 1,0,lVar5);
+      *puVar6 = uVar1;
+      in_cr0 = 2;
+    }
+  } while (!(bool)(in_cr0 >> 1 & 1));
+  __restgprlr_27();
+  return;
 }
 
 
-// 82486FE0  UniqueHandleRelease  (line unknown)
+// 82486FE0  ?UniqueHandleRelease@@YAXPBUFxSystem@@PAUFxEffect@@@Z  (line unknown)
 
-/* void __cdecl UniqueHandleRelease(struct FxSystem const *,struct FxEffect *) */
-
-void UniqueHandleRelease(FxSystem *param_1,FxEffect *param_2)
+void _UniqueHandleRelease__YAXPBUFxSystem__PAUFxEffect___Z(undefined8 param_1,int param_2)
 
 {
   if (*(int *)(param_2 + 0xd4) == 0) {
     return;
   }
   *(undefined4 *)(param_2 + 0xd4) = 0;
-  _UniqueHandleReleaseHandle__YAXPBUFxSystem__I_Z(param_1);
+  _UniqueHandleReleaseHandle__YAXPBUFxSystem__I_Z();
   return;
 }
 
 
-// 82487000  UniqueHandleInit  (line unknown)
+// 82487000  ?UniqueHandleInit@@YAXPAUFxUniqueHandleDb@@@Z  (line unknown)
 
-/* void __cdecl UniqueHandleInit(struct FxUniqueHandleDb *) */
-
-void UniqueHandleInit(FxUniqueHandleDb *param_1)
+void _UniqueHandleInit__YAXPAUFxUniqueHandleDb___Z(int param_1)
 
 {
   short sVar1;
   longlong lVar2;
   longlong lVar3;
   longlong lVar4;
-  FxUniqueHandleDb *pFVar5;
+  short *psVar5;
   
   *(undefined4 *)(param_1 + 0x4004) = 0;
   lVar3 = -1;
   *(undefined4 *)(param_1 + 0x4000) = 0;
-  pFVar5 = param_1 + 0x4006;
+  psVar5 = (short *)(param_1 + 0x4006);
   lVar4 = 0x3fe;
   do {
-    *(int *)(pFVar5 + -0x16) = (int)lVar3;
+    *(int *)(psVar5 + -0xb) = (int)lVar3;
     sVar1 = (short)lVar4;
-    *(short *)(pFVar5 + -0xe) = -1;
-    *(short *)(pFVar5 + -0x12) = *(short *)(pFVar5 + -0x12) + 1;
-    *(short *)(pFVar5 + -0x10) = sVar1 + 2;
-    *(int *)(pFVar5 + -0x26) = (int)(lVar4 + 1);
-    *(short *)(pFVar5 + -0x1e) = -1;
-    *(short *)(pFVar5 + -0x22) = *(short *)(pFVar5 + -0x22) + 1;
+    psVar5[-7] = -1;
+    psVar5[-9] = psVar5[-9] + 1;
+    psVar5[-8] = sVar1 + 2;
+    *(int *)(psVar5 + -0x13) = (int)(lVar4 + 1);
+    psVar5[-0xf] = -1;
+    psVar5[-0x11] = psVar5[-0x11] + 1;
     lVar3 = lVar4 + -2;
-    *(short *)(pFVar5 + -0x20) = (short)(lVar4 + 1);
-    *(int *)(pFVar5 + -0x36) = (int)lVar4;
-    *(short *)(pFVar5 + -0x2e) = -1;
+    psVar5[-0x10] = (short)(lVar4 + 1);
+    *(int *)(psVar5 + -0x1b) = (int)lVar4;
+    psVar5[-0x17] = -1;
     lVar2 = lVar4 + -3;
-    *(short *)(pFVar5 + -0x32) = *(short *)(pFVar5 + -0x32) + 1;
-    *(short *)(pFVar5 + -0x30) = sVar1;
-    *(int *)(pFVar5 + -0x46) = (int)lVar4 + -1;
-    *(short *)(pFVar5 + -0x3e) = -1;
-    *(short *)(pFVar5 + -0x42) = *(short *)(pFVar5 + -0x42) + 1;
-    pFVar5 = pFVar5 + -0x40;
-    *(short *)pFVar5 = sVar1 + -1;
+    psVar5[-0x19] = psVar5[-0x19] + 1;
+    psVar5[-0x18] = sVar1;
+    *(int *)(psVar5 + -0x23) = (int)lVar4 + -1;
+    psVar5[-0x1f] = -1;
+    psVar5[-0x21] = psVar5[-0x21] + 1;
+    psVar5 = psVar5 + -0x20;
+    *psVar5 = sVar1 + -1;
     lVar4 = lVar4 + -4;
   } while (-1 < lVar2);
   return;

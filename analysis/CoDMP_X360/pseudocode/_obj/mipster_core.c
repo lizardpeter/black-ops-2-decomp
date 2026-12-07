@@ -18,11 +18,66 @@ void _SetPCRel__YAXPAUMipsterState__I_Z(int param_1,int param_2)
 
 // 825BBAF8  ?StateCompare@@YAXPBUMipsterState@@PBUMipsterStateSave@@@Z  (line unknown)
 
-void _StateCompare__YAXPBUMipsterState__PBUMipsterStateSave___Z(void)
+void _StateCompare__YAXPBUMipsterState__PBUMipsterStateSave___Z(undefined8 param_1,longlong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_24();
+  bool bVar1;
+  bool bVar2;
+  int iVar3;
+  int iVar4;
+  int *piVar5;
+  longlong lVar6;
+  int *piVar7;
+  undefined **ppuVar8;
+  undefined **ppuVar9;
+  float *pfVar10;
+  
+  iVar3 = __savegprlr_24();
+  piVar5 = (int *)param_2;
+  bVar1 = *piVar5 != *(int *)(iVar3 + 0x140);
+  iVar4 = iVar3;
+  if (bVar1) {
+    iVar4 = printf(" HI: %x -> %x");
+  }
+  bVar2 = piVar5[1] != *(int *)(iVar3 + 0x144);
+  if (bVar2) {
+    iVar4 = printf(" LO: %x -> %x");
+  }
+  bVar2 = bVar2 || bVar1;
+  lVar6 = param_2 + 8;
+  ppuVar8 = &PTR_s__f0_82d76898;
+  piVar7 = (int *)(iVar3 + 0x148);
+  ppuVar9 = &PTR_s__zero_82d76818;
+  do {
+    if (*(int *)lVar6 != *piVar7) {
+      bVar2 = true;
+      iVar4 = printf(" %s: %x -> %x",ZEXT48(*ppuVar9));
+    }
+    ppuVar9 = ppuVar9 + 1;
+    piVar7 = piVar7 + 1;
+    lVar6 = lVar6 + 4;
+  } while ((int)ppuVar9 < -0x7d289768);
+  param_2 = param_2 + 0x88;
+  pfVar10 = (float *)(iVar3 + 0x1c8);
+  do {
+    if ((ulonglong)*(uint *)param_2 != (ulonglong)(uint)*pfVar10) {
+      bVar2 = true;
+      iVar4 = printf(" %s: %x -> %x (%f)",ZEXT48(*ppuVar8),(ulonglong)*(uint *)param_2,
+                     (ulonglong)(uint)*pfVar10,(double)*pfVar10);
+    }
+    ppuVar8 = ppuVar8 + 1;
+    pfVar10 = pfVar10 + 1;
+    param_2 = param_2 + 4;
+  } while ((int)ppuVar8 < -0x7d2896e8);
+  if (piVar5[0x42] != *(int *)(iVar3 + 0x248)) {
+    iVar4 = printf(" FCOND: %02x -> %02x");
+    bVar2 = true;
+  }
+  if (bVar2) {
+    iVar4 = printf("\n");
+  }
+  __restgprlr_24(iVar4);
+  return;
 }
 
 
@@ -57,11 +112,157 @@ longlong _Mipster_LookupAddress__YAPBDPBUMipsterState__IPAH_Z(int param_1,uint p
 
 // 825BBCC0  ?ReadElf@@YA_NPAUMipsterState@@PBXH@Z  (line unknown)
 
-void _ReadElf__YA_NPAUMipsterState__PBXH_Z(void)
+void _ReadElf__YA_NPAUMipsterState__PBXH_Z(undefined8 param_1,longlong param_2,longlong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_22();
+  int iVar1;
+  int iVar2;
+  int iVar3;
+  int iVar4;
+  uint *puVar5;
+  byte *pbVar6;
+  longlong lVar7;
+  uint uVar8;
+  byte *pbVar9;
+  uint uVar10;
+  longlong lVar11;
+  int *piVar13;
+  ulonglong uVar12;
+  int iVar14;
+  uint uVar15;
+  
+  puVar5 = (uint *)__savegprlr_22();
+  pbVar6 = &s__ELF;
+  iVar4 = (int)param_2;
+  lVar11 = param_2;
+  pbVar9 = pbVar6;
+  do {
+    lVar7 = (ulonglong)*(byte *)lVar11 - (ulonglong)*pbVar9;
+    if (lVar7 != 0) break;
+    lVar11 = lVar11 + 1;
+    pbVar9 = pbVar9 + 1;
+  } while ((int)lVar11 != iVar4 + 4);
+  if (((int)lVar7 != 0) && (iVar14 = 0, 0 < (int)param_3)) {
+    do {
+      *(byte *)(iVar14 + iVar4) = *(byte *)(iVar14 + iVar4) ^ 0x71;
+      iVar14 = iVar14 + 1;
+      param_3 = param_3 + -1;
+    } while (param_3 != 0);
+  }
+  lVar11 = param_2;
+  do {
+    lVar7 = (ulonglong)*(byte *)lVar11 - (ulonglong)*pbVar6;
+    if (lVar7 != 0) break;
+    lVar11 = lVar11 + 1;
+    pbVar6 = pbVar6 + 1;
+  } while ((int)lVar11 != iVar4 + 4);
+  if ((int)lVar7 != 0) {
+    _Com_PrintWarning__YAXHPBDZZ(0x2c,0xffffffff82098b78);
+    __restgprlr_22(0);
+    return;
+  }
+  if (*(char *)(iVar4 + 4) != '\x01') {
+    _Com_PrintWarning__YAXHPBDZZ(0x2c,0xffffffff82098b60);
+    __restgprlr_22(0);
+    return;
+  }
+  if (*(char *)(iVar4 + 5) != '\x02') {
+    _Com_PrintWarning__YAXHPBDZZ(0x2c,0xffffffff82098b48);
+    __restgprlr_22(0);
+    return;
+  }
+  _Com_Printf__YAXHPBDZZ(0x2c,0xffffffff82098b34,*(undefined4 *)(iVar4 + 0x18));
+  _Com_Printf__YAXHPBDZZ(0x2c,0xffffffff82098b20,*(undefined2 *)(iVar4 + 0x2c));
+  _Com_Printf__YAXHPBDZZ(0x2c,0xffffffff82098b0c,*(undefined2 *)(iVar4 + 0x30));
+  iVar14 = 0;
+  if (*(short *)(iVar4 + 0x2c) != 0) {
+    do {
+      piVar13 = (int *)((uint)*(ushort *)(iVar4 + 0x2a) * iVar14 + *(int *)(iVar4 + 0x1c) + iVar4);
+      if (*piVar13 == 1) {
+        iVar1 = piVar13[5];
+        iVar2 = piVar13[4];
+        uVar15 = piVar13[1];
+        iVar3 = piVar13[2];
+        uVar8 = piVar13[6];
+        _Com_Printf__YAXHPBDZZ(0x2c,0xffffffff82098ad8,iVar1,iVar2,(ulonglong)uVar15,iVar3);
+        uVar12 = (ulonglong)puVar5[2] + 7 & 0xfffffff8;
+        uVar10 = (int)uVar12 + iVar1;
+        if ((int)uVar10 < (int)puVar5[1]) {
+          puVar5[2] = uVar10;
+          lVar11 = *puVar5 + uVar12;
+        }
+        else {
+          lVar11 = 0;
+        }
+        XMemSet(lVar11,0,iVar1);
+        XMemCpy(lVar11,(ulonglong)uVar15 + param_2,iVar2);
+        uVar12 = 0;
+        if ((uVar8 & 1) != 0) {
+          uVar12 = 4;
+        }
+        if ((uVar8 & 4) != 0) {
+          uVar12 = uVar12 | 1;
+        }
+        if ((uVar8 & 2) != 0) {
+          uVar12 = uVar12 | 2;
+        }
+        _Mipster_AddMemoryRegion__YAPAUMemoryRegion__PAUMipsterState__IPAXIH_Z
+                  (puVar5,iVar3,lVar11,iVar1,uVar12 | 0x10);
+      }
+      iVar14 = iVar14 + 1;
+    } while (iVar14 < (int)(uint)*(ushort *)(iVar4 + 0x2c));
+  }
+  uVar15 = 0;
+  if (*(short *)(iVar4 + 0x30) != 0) {
+    do {
+      iVar14 = *(ushort *)(iVar4 + 0x2e) * uVar15 + iVar4 + *(int *)(iVar4 + 0x20);
+      if ((*(int *)(iVar14 + 4) == 3) && (uVar15 != *(ushort *)(iVar4 + 0x32))) {
+        uVar12 = (ulonglong)puVar5[2] + 3 & 0xfffffffc;
+        uVar8 = (int)uVar12 + *(int *)(iVar14 + 0x14);
+        if ((int)uVar8 < (int)puVar5[1]) {
+          puVar5[2] = uVar8;
+          lVar11 = *puVar5 + uVar12;
+          puVar5[0x46] = (uint)lVar11;
+        }
+        else {
+          lVar11 = 0;
+          puVar5[0x46] = 0;
+        }
+LAB_825bbfe8:
+        XMemCpy(lVar11,(ulonglong)*(uint *)(iVar14 + 0x10) + param_2,*(undefined4 *)(iVar14 + 0x14))
+        ;
+      }
+      else if (*(int *)(iVar14 + 4) == 2) {
+        uVar12 = (ulonglong)puVar5[2] + 3 & 0xfffffffc;
+        puVar5[0x48] = *(uint *)(iVar14 + 0x14) / *(uint *)(iVar14 + 0x24);
+        uVar8 = (int)uVar12 + *(int *)(iVar14 + 0x14);
+        if ((int)uVar8 < (int)puVar5[1]) {
+          puVar5[2] = uVar8;
+          lVar11 = *puVar5 + uVar12;
+        }
+        else {
+          lVar11 = 0;
+        }
+        puVar5[0x47] = (uint)lVar11;
+        goto LAB_825bbfe8;
+      }
+      uVar15 = uVar15 + 1;
+    } while ((int)uVar15 < (int)(uint)*(ushort *)(iVar4 + 0x30));
+  }
+  iVar14 = 0;
+  if (0 < (int)puVar5[0x48]) {
+    do {
+      iVar14 = iVar14 + 1;
+    } while (iVar14 < (int)puVar5[0x48]);
+  }
+  uVar15 = *(uint *)(iVar4 + 0x18);
+  puVar5[0x4e] = uVar15;
+  _Mipster_ReadWord__YA_NPAUMipsterState__IPAI_Z(puVar5,uVar15,puVar5 + 0x4c);
+  uVar15 = puVar5[0x4e];
+  puVar5[0x4e] = puVar5[0x4e] + 4;
+  puVar5[0x4d] = uVar15;
+  __restgprlr_22(1);
+  return;
 }
 
 
@@ -89,11 +290,135 @@ int _Mipster_Create__YAPAUMipsterState__PAXH_Z(int param_1,int param_2)
 
 // 825BC100  ?Mipster_Reset@@YA?AW4MipsterResult@@PAUMipsterState@@PBXHHPAPBD@Z  (line unknown)
 
-void _Mipster_Reset__YA_AW4MipsterResult__PAUMipsterState__PBXHHPAPBD_Z(void)
+void _Mipster_Reset__YA_AW4MipsterResult__PAUMipsterState__PBXHHPAPBD_Z
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,ulonglong param_4,
+               longlong param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_24();
+  ulonglong uVar1;
+  undefined8 in_r0;
+  uint *puVar2;
+  uint *puVar3;
+  char cVar5;
+  uint uVar4;
+  ulonglong uVar6;
+  longlong lVar7;
+  uint uVar9;
+  longlong lVar8;
+  char *pcVar10;
+  longlong lVar11;
+  ulonglong uVar12;
+  int iVar13;
+  ulonglong uVar14;
+  longlong lVar15;
+  int local_50 [20];
+  
+  puVar2 = (uint *)__savegprlr_24();
+  puVar3 = (uint *)_Mipster_Create__YAPAUMipsterState__PAXH_Z(*puVar2,puVar2[1]);
+  if ((puVar2 != puVar3) &&
+     (cVar5 = Assert_MyHandler(0xffffffff82098b98,0x563,0,0xffffffff82098c0c,0xffffffff8225c6da),
+     cVar5 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  puVar3[0x49] = 2;
+  cVar5 = _ReadElf__YA_NPAUMipsterState__PBXH_Z(puVar3,param_2,param_3);
+  if (cVar5 == '\0') {
+    __restgprlr_24(3);
+    return;
+  }
+  uVar4 = puVar3[1];
+  uVar6 = (ulonglong)puVar3[2] + 0xf & 0xfffffff0;
+  uVar9 = (int)uVar6 + 0x4000;
+  if ((int)uVar9 < (int)uVar4) {
+    puVar3[2] = uVar9;
+    uVar6 = *puVar3 + uVar6;
+  }
+  else {
+    uVar6 = 0;
+  }
+  uVar14 = (ulonglong)puVar3[2] + 0xf & 0xfffffff0;
+  uVar9 = (int)uVar14 + 0x4000;
+  if ((int)uVar9 < (int)uVar4) {
+    puVar3[2] = uVar9;
+    uVar14 = *puVar3 + uVar14;
+  }
+  else {
+    uVar14 = 0;
+  }
+  uVar1 = (ulonglong)puVar3[2] + 0xf & 0xfffffff0;
+  lVar11 = uVar4 - uVar1;
+  if (lVar11 < 1) {
+    uVar12 = 0;
+  }
+  else {
+    uVar12 = *puVar3 + uVar1;
+    puVar3[2] = (int)uVar1 + (int)lVar11;
+  }
+  if ((((uVar6 & 0xffffffff) != 0) && ((uVar14 & 0xffffffff) != 0)) && ((uVar12 & 0xffffffff) != 0))
+  {
+    _Mipster_AddMemoryRegion__YAPAUMemoryRegion__PAUMipsterState__IPAXIH_Z
+              (puVar3,0x130000,uVar6,0x4000,0x13);
+    _Mipster_AddMemoryRegion__YAPAUMemoryRegion__PAUMipsterState__IPAXIH_Z
+              (puVar3,0x140000,uVar14,0x4000,0x13);
+    XMemSet(uVar12,0,lVar11);
+    uVar4 = _Mipster_AddMemoryRegion__YAPAUMemoryRegion__PAUMipsterState__IPAXIH_Z
+                      (puVar3,0x180000,uVar12,lVar11,0x13);
+    puVar3[0x44] = uVar4;
+    lVar8 = 0;
+    puVar3[0x45] = 0;
+    iVar13 = (int)param_4;
+    if (0 < iVar13) {
+      lVar7 = param_5 + -4;
+      uVar6 = param_4;
+      do {
+        lVar7 = lVar7 + 4;
+        uVar14 = (ulonglong)*(uint *)lVar7;
+        do {
+          pcVar10 = (char *)uVar14;
+          uVar14 = uVar14 + 1;
+        } while (*pcVar10 != '\0');
+        lVar8 = ((uVar14 - *(uint *)lVar7) - 1 & 0xffffffff) + lVar8 + 1;
+        uVar6 = uVar6 - 1;
+      } while (uVar6 != 0);
+    }
+    lVar15 = lVar11 - (lVar8 + 3U & 0xfffffffc);
+    lVar8 = lVar15 + (param_4 & 0x3fffffff) * -4;
+    lVar7 = lVar8 + -0x14 + uVar12;
+    puVar3[0x6f] = (int)lVar8 + 0x17ffe8;
+    local_50[0] = iVar13;
+    XMemCpy(lVar7 + -4,local_50,4);
+    if (0 < iVar13) {
+      param_5 = param_5 + -4;
+      do {
+        pcVar10 = (char *)(*(int *)((int)param_5 + 4) + -1);
+        lVar8 = lVar15 + uVar12 + -1;
+        do {
+          pcVar10 = pcVar10 + 1;
+          cVar5 = *pcVar10;
+          lVar8 = lVar8 + 1;
+          *(char *)lVar8 = cVar5;
+        } while (cVar5 != '\0');
+        local_50[0] = (int)lVar15 + 0x180000;
+        XMemCpy(lVar7,local_50,4);
+        param_5 = param_5 + 4;
+        lVar7 = lVar7 + 4;
+        uVar6 = (ulonglong)*(uint *)param_5;
+        do {
+          pcVar10 = (char *)uVar6;
+          uVar6 = uVar6 + 1;
+        } while (*pcVar10 != '\0');
+        param_4 = param_4 - 1;
+        lVar15 = ((uVar6 - *(uint *)param_5) - 1 & 0xffffffff) + lVar15 + 1;
+      } while (param_4 != 0);
+    }
+    _Mipster_AddMemoryRegion__YAPAUMemoryRegion__PAUMipsterState__IPAXIH_Z
+              (puVar3,0,0,0xffffffffffffffff,0x19);
+    _Com_Printf__YAXHPBDZZ(0x2c,0xffffffff82098bec,lVar11);
+    __restgprlr_24(0);
+    return;
+  }
+  __restgprlr_24(4);
+  return;
 }
 
 
@@ -134,11 +459,23 @@ _Mipster_LoadModule__YA_AW4MipsterResult__PAUMipsterState__PAUMipsterModule___Z
 
 // 825BC4A0  ?Mipster_SetSyscallHandler@@YAXPAUMipsterState@@IP6AI0IIII@Z@Z  (line unknown)
 
-void _Mipster_SetSyscallHandler__YAXPAUMipsterState__IP6AI0IIII_Z_Z(void)
+void _Mipster_SetSyscallHandler__YAXPAUMipsterState__IP6AI0IIII_Z_Z
+               (undefined8 param_1,ulonglong param_2,undefined4 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined8 in_r0;
+  int iVar1;
+  char cVar2;
+  
+  iVar1 = __savegprlr_29();
+  if ((0x3f < (param_2 & 0xffffffff)) &&
+     (cVar2 = Assert_MyHandler(0xffffffff82098b98,0x5b5,0,0xffffffff82098c20,0xffffffff8225c6da),
+     cVar2 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  *(undefined4 *)((int)((param_2 + 0x93 & 0xffffffff) << 2) + iVar1) = param_3;
+  __restgprlr_29();
+  return;
 }
 
 
@@ -152,98 +489,2333 @@ void _Mipster_SetWait__YAXPAUMipsterState___Z(int param_1)
 }
 
 
-// 825BC518  Mipster_IsComplete  (line unknown)
+// 825BC518  ?Mipster_IsComplete@@YA_NPAUMipsterState@@PAH@Z  (line unknown)
 
-/* bool __cdecl Mipster_IsComplete(struct MipsterState *,int *) */
-
-bool Mipster_IsComplete(MipsterState *param_1,int *param_2)
+undefined8 _Mipster_IsComplete__YA_NPAUMipsterState__PAH_Z(int param_1,undefined4 *param_2)
 
 {
-  if (param_1[0x12a] != (MipsterState)0x0) {
-    *param_2 = *(int *)(param_1 + 300);
-    return true;
+  if (*(char *)(param_1 + 0x12a) != '\0') {
+    *param_2 = *(undefined4 *)(param_1 + 300);
+    return 1;
   }
-  return false;
+  return 0;
 }
 
 
 // 825BC540  ?ExecuteSpecial2@@YAXPAUMipsterState@@I@Z  (line unknown)
 
-void _ExecuteSpecial2__YAXPAUMipsterState__I_Z(void)
+void _ExecuteSpecial2__YAXPAUMipsterState__I_Z(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  int iVar1;
+  int iVar4;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  ulonglong uVar5;
+  ulonglong uVar6;
+  ulonglong uVar7;
+  uint local_40 [16];
+  
+  iVar4 = __savegprlr_27();
+  uVar7 = (param_2 & 0xffffffff) >> 0x15 & 0x1f;
+  uVar6 = (param_2 & 0xffffffff) >> 0x10 & 0x1f;
+  uVar5 = (param_2 & 0xffffffff) >> 0xb & 0x1f;
+  if ((param_2 & 0x3f) == 0) {
+    if ((*(uint *)(iVar4 + 0x124) & 1) != 0) {
+      uVar2 = _Mipster_LookupAddress__YAPBDPBUMipsterState__IPAH_Z
+                        (iVar4,*(undefined4 *)(iVar4 + 0x134),local_40);
+      uVar3 = _va__YAPADPBDZZ(0xffffffff82098c2c,
+                              *(undefined4 *)((int)&PTR_s__zero_82d76818 + (int)(uVar7 << 2)),
+                              *(undefined4 *)((int)&PTR_s__zero_82d76818 + (int)(uVar6 << 2)));
+      printf("%08x: %08x %-30s %s+0x%x\n",(ulonglong)*(uint *)(iVar4 + 0x134),
+             (ulonglong)*(uint *)(iVar4 + 0x130),uVar3,uVar2,(ulonglong)local_40[0]);
+    }
+    *(longlong *)(iVar4 + 0x140) =
+         (longlong)*(int *)(((int)uVar6 + 0x52) * 4 + iVar4) *
+         (longlong)*(int *)(((int)uVar7 + 0x52) * 4 + iVar4) + *(longlong *)(iVar4 + 0x140);
+  }
+  else {
+    if ((param_2 & 0x3f) == 2) {
+      if ((*(uint *)(iVar4 + 0x124) & 1) != 0) {
+        uVar2 = _Mipster_LookupAddress__YAPBDPBUMipsterState__IPAH_Z
+                          (iVar4,*(undefined4 *)(iVar4 + 0x134),local_40);
+        uVar3 = _va__YAPADPBDZZ(0xffffffff82098c54,
+                                *(undefined4 *)((int)&PTR_s__zero_82d76818 + (int)(uVar5 << 2)),
+                                *(undefined4 *)((int)&PTR_s__zero_82d76818 + (int)(uVar7 << 2)),
+                                *(undefined4 *)((int)&PTR_s__zero_82d76818 + (int)(uVar6 << 2)));
+        printf("%08x: %08x %-30s %s+0x%x\n",(ulonglong)*(uint *)(iVar4 + 0x134),
+               (ulonglong)*(uint *)(iVar4 + 0x130),uVar3,uVar2,(ulonglong)local_40[0]);
+      }
+      if (uVar5 != 0) {
+        *(int *)(((int)uVar5 + 0x52) * 4 + iVar4) =
+             *(int *)(((int)uVar6 + 0x52) * 4 + iVar4) * *(int *)(((int)uVar7 + 0x52) * 4 + iVar4);
+      }
+      _Mipster_ReadWord__YA_NPAUMipsterState__IPAI_Z
+                (iVar4,*(undefined4 *)(iVar4 + 0x138),iVar4 + 0x130);
+      iVar1 = *(int *)(iVar4 + 0x138);
+      *(int *)(iVar4 + 0x138) = iVar1 + 4;
+      *(int *)(iVar4 + 0x134) = iVar1;
+      __restgprlr_27();
+      return;
+    }
+    uVar2 = _va__YAPADPBDZZ(0xffffffff82098c80);
+    printf("%08x: %08x %s *** STUB ***\n",(ulonglong)*(uint *)(iVar4 + 0x134),
+           (ulonglong)*(uint *)(iVar4 + 0x130),uVar2);
+  }
+  _Mipster_ReadWord__YA_NPAUMipsterState__IPAI_Z(iVar4,*(undefined4 *)(iVar4 + 0x138),iVar4 + 0x130)
+  ;
+  iVar1 = *(int *)(iVar4 + 0x138);
+  *(int *)(iVar4 + 0x138) = iVar1 + 4;
+  *(int *)(iVar4 + 0x134) = iVar1;
+  __restgprlr_27();
+  return;
 }
 
 
 // 825BC748  ?ExecuteI@@YAXPAUMipsterState@@I@Z  (line unknown)
 
-void _ExecuteI__YAXPAUMipsterState__I_Z(void)
+void _ExecuteI__YAXPAUMipsterState__I_Z(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  uint uVar1;
+  int iVar2;
+  ulonglong uVar3;
+  int iVar4;
+  int iVar5;
+  ulonglong uVar6;
+  short sVar7;
+  int iVar8;
+  longlong lVar9;
+  undefined8 uVar10;
+  undefined8 uVar11;
+  undefined4 uVar12;
+  ulonglong uVar13;
+  longlong lVar14;
+  ulonglong uVar15;
+  byte local_40 [2];
+  ushort local_3e;
+  uint local_3c [15];
+  
+  lVar9 = __savegprlr_27();
+  uVar3 = (param_2 & 0xffffffff) >> 0x1a;
+  uVar13 = (param_2 & 0xffffffff) >> 0x15 & 0x1f;
+  uVar15 = (param_2 & 0xffffffff) >> 0x10 & 0x1f;
+  sVar7 = (short)param_2;
+  uVar6 = param_2 & 0xffff;
+  iVar5 = (int)lVar9;
+  uVar1 = (uint)uVar6;
+  iVar2 = (int)uVar15;
+  iVar8 = (int)uVar13;
+  switch((int)uVar3 + -1) {
+  case 0:
+    iVar4 = (int)(uVar6 << 0x10) >> 0xe;
+    switch(iVar2) {
+    case 0:
+      if ((*(uint *)(iVar5 + 0x124) & 1) != 0) {
+        uVar11 = _Mipster_LookupAddress__YAPBDPBUMipsterState__IPAH_Z
+                           (lVar9,*(undefined4 *)(iVar5 + 0x134),local_3c);
+        uVar10 = _va__YAPADPBDZZ(0xffffffff82098ce4,
+                                 *(undefined4 *)((int)&PTR_s__zero_82d76818 + (int)(uVar13 << 2)),
+                                 iVar4);
+        printf("%08x: %08x %-30s %s+0x%x\n",(ulonglong)*(uint *)(iVar5 + 0x134),
+               (ulonglong)*(uint *)(iVar5 + 0x130),uVar10,uVar11,(ulonglong)local_3c[0]);
+      }
+      if (*(int *)((iVar8 + 0x52) * 4 + iVar5) < 0) {
+        _SetPCRel__YAXPAUMipsterState__I_Z(lVar9,iVar4);
+        __restgprlr_27();
+        return;
+      }
+      break;
+    case 1:
+      if ((*(uint *)(iVar5 + 0x124) & 1) != 0) {
+        uVar11 = _Mipster_LookupAddress__YAPBDPBUMipsterState__IPAH_Z
+                           (lVar9,*(undefined4 *)(iVar5 + 0x134),local_3c);
+        uVar10 = _va__YAPADPBDZZ(0xffffffff82098d00,
+                                 *(undefined4 *)((int)&PTR_s__zero_82d76818 + (int)(uVar13 << 2)),
+                                 iVar4);
+        printf("%08x: %08x %-30s %s+0x%x\n",(ulonglong)*(uint *)(iVar5 + 0x134),
+               (ulonglong)*(uint *)(iVar5 + 0x130),uVar10,uVar11,(ulonglong)local_3c[0]);
+      }
+      if (-1 < *(int *)((iVar8 + 0x52) * 4 + iVar5)) {
+        _SetPCRel__YAXPAUMipsterState__I_Z(lVar9,iVar4);
+        __restgprlr_27();
+        return;
+      }
+      break;
+    case 2:
+      if ((*(uint *)(iVar5 + 0x124) & 1) != 0) {
+        uVar11 = _Mipster_LookupAddress__YAPBDPBUMipsterState__IPAH_Z
+                           (lVar9,*(undefined4 *)(iVar5 + 0x134),local_3c);
+        uVar10 = _va__YAPADPBDZZ(0xffffffff82098cd4,
+                                 *(undefined4 *)((int)&PTR_s__zero_82d76818 + (int)(uVar13 << 2)),
+                                 iVar4);
+        printf("%08x: %08x %-30s %s+0x%x\n",(ulonglong)*(uint *)(iVar5 + 0x134),
+               (ulonglong)*(uint *)(iVar5 + 0x130),uVar10,uVar11,(ulonglong)local_3c[0]);
+      }
+      if (*(int *)((iVar8 + 0x52) * 4 + iVar5) < 0) {
+        _SetPCRel__YAXPAUMipsterState__I_Z(lVar9,iVar4);
+        __restgprlr_27();
+        return;
+      }
+      goto LAB_825bc9e8;
+    case 3:
+      if ((*(uint *)(iVar5 + 0x124) & 1) != 0) {
+        uVar11 = _Mipster_LookupAddress__YAPBDPBUMipsterState__IPAH_Z
+                           (lVar9,*(undefined4 *)(iVar5 + 0x134),local_3c);
+        uVar10 = _va__YAPADPBDZZ(0xffffffff82098cf0,
+                                 *(undefined4 *)((int)&PTR_s__zero_82d76818 + (int)(uVar13 << 2)),
+                                 iVar4);
+        printf("%08x: %08x %-30s %s+0x%x\n",(ulonglong)*(uint *)(iVar5 + 0x134),
+               (ulonglong)*(uint *)(iVar5 + 0x130),uVar10,uVar11,(ulonglong)local_3c[0]);
+      }
+      if (-1 < *(int *)((iVar8 + 0x52) * 4 + iVar5)) {
+        _SetPCRel__YAXPAUMipsterState__I_Z(lVar9,iVar4);
+        __restgprlr_27();
+        return;
+      }
+      goto LAB_825bc9e8;
+    default:
+      uVar11 = 0xffffffff82098ca4;
+      goto LAB_825be59c;
+    case 0x10:
+      if ((*(uint *)(iVar5 + 0x124) & 1) != 0) {
+        uVar11 = _Mipster_LookupAddress__YAPBDPBUMipsterState__IPAH_Z
+                           (lVar9,*(undefined4 *)(iVar5 + 0x134),local_3c);
+        uVar10 = _va__YAPADPBDZZ(0xffffffff82098cb4,
+                                 *(undefined4 *)((int)&PTR_s__zero_82d76818 + (int)(uVar13 << 2)),
+                                 iVar4);
+        printf("%08x: %08x %-30s %s+0x%x\n",(ulonglong)*(uint *)(iVar5 + 0x134),
+               (ulonglong)*(uint *)(iVar5 + 0x130),uVar10,uVar11,(ulonglong)local_3c[0]);
+      }
+      if (*(int *)((iVar8 + 0x52) * 4 + iVar5) < 0) {
+        *(int *)(iVar5 + 0x1c4) = *(int *)(iVar5 + 0x138) + 4;
+        _SetPCRel__YAXPAUMipsterState__I_Z(lVar9,iVar4);
+        __restgprlr_27();
+        return;
+      }
+      break;
+    case 0x11:
+      if ((*(uint *)(iVar5 + 0x124) & 1) != 0) {
+        uVar11 = _Mipster_LookupAddress__YAPBDPBUMipsterState__IPAH_Z
+                           (lVar9,*(undefined4 *)(iVar5 + 0x134),local_3c);
+        uVar10 = _va__YAPADPBDZZ(0xffffffff82098cc4,
+                                 *(undefined4 *)((int)&PTR_s__zero_82d76818 + (int)(uVar13 << 2)),
+                                 iVar4);
+        printf("%08x: %08x %-30s %s+0x%x\n",(ulonglong)*(uint *)(iVar5 + 0x134),
+               (ulonglong)*(uint *)(iVar5 + 0x130),uVar10,uVar11,(ulonglong)local_3c[0]);
+      }
+      if (-1 < *(int *)((iVar8 + 0x52) * 4 + iVar5)) {
+        *(int *)(iVar5 + 0x1c4) = *(int *)(iVar5 + 0x138) + 4;
+        _SetPCRel__YAXPAUMipsterState__I_Z(lVar9,iVar4);
+        __restgprlr_27();
+        return;
+      }
+    }
+    break;
+  default:
+    uVar11 = 0xffffffff82098c94;
+    uVar15 = uVar3;
+LAB_825be59c:
+    uVar11 = _va__YAPADPBDZZ(uVar11,uVar15);
+    printf("%08x: %08x %s *** STUB ***\n",(ulonglong)*(uint *)(iVar5 + 0x134),
+           (ulonglong)*(uint *)(iVar5 + 0x130),uVar11);
+    _Mipster_ReadWord__YA_NPAUMipsterState__IPAI_Z
+              (lVar9,*(undefined4 *)(iVar5 + 0x138),lVar9 + 0x130);
+    iVar2 = *(int *)(iVar5 + 0x138);
+    *(int *)(iVar5 + 0x138) = iVar2 + 4;
+    *(int *)(iVar5 + 0x134) = iVar2;
+    __restgprlr_27();
+    return;
+  case 3:
+    if ((*(uint *)(iVar5 + 0x124) & 1) != 0) {
+      uVar11 = _Mipster_LookupAddress__YAPBDPBUMipsterState__IPAH_Z
+                         (lVar9,*(undefined4 *)(iVar5 + 0x134),local_3c);
+      uVar10 = _va__YAPADPBDZZ(0xffffffff82098efc,
+                               *(undefined4 *)((int)&PTR_s__zero_82d76818 + (int)(uVar15 << 2)),
+                               *(undefined4 *)((int)&PTR_s__zero_82d76818 + (int)(uVar13 << 2)),
+                               (int)(uVar6 << 0x10) >> 0xe);
+      printf("%08x: %08x %-30s %s+0x%x\n",(ulonglong)*(uint *)(iVar5 + 0x134),
+             (ulonglong)*(uint *)(iVar5 + 0x130),uVar10,uVar11,(ulonglong)local_3c[0]);
+    }
+    if (*(int *)((iVar8 + 0x52) * 4 + iVar5) == *(int *)((iVar2 + 0x52) * 4 + iVar5)) {
+LAB_825bcacc:
+      _SetPCRel__YAXPAUMipsterState__I_Z(lVar9,(int)(uVar6 << 0x10) >> 0xe);
+      __restgprlr_27();
+      return;
+    }
+    break;
+  case 4:
+    if ((*(uint *)(iVar5 + 0x124) & 1) != 0) {
+      uVar11 = _Mipster_LookupAddress__YAPBDPBUMipsterState__IPAH_Z
+                         (lVar9,*(undefined4 *)(iVar5 + 0x134),local_3c);
+      uVar10 = _va__YAPADPBDZZ(0xffffffff82098edc,
+                               *(undefined4 *)((int)&PTR_s__zero_82d76818 + (int)(uVar15 << 2)),
+                               *(undefined4 *)((int)&PTR_s__zero_82d76818 + (int)(uVar13 << 2)),
+                               (int)(uVar6 << 0x10) >> 0xe);
+      printf("%08x: %08x %-30s %s+0x%x\n",(ulonglong)*(uint *)(iVar5 + 0x134),
+             (ulonglong)*(uint *)(iVar5 + 0x130),uVar10,uVar11,(ulonglong)local_3c[0]);
+    }
+    if (*(int *)((iVar8 + 0x52) * 4 + iVar5) != *(int *)((iVar2 + 0x52) * 4 + iVar5))
+    goto LAB_825bcacc;
+    break;
+  case 5:
+    iVar2 = (int)((param_2 & 0xffff) << 0x10) >> 0xe;
+    if ((*(uint *)(iVar5 + 0x124) & 1) != 0) {
+      uVar11 = _Mipster_LookupAddress__YAPBDPBUMipsterState__IPAH_Z
+                         (lVar9,*(undefined4 *)(iVar5 + 0x134),local_3c);
+      uVar10 = _va__YAPADPBDZZ(0xffffffff82098d0c,
+                               *(undefined4 *)((int)&PTR_s__zero_82d76818 + (int)(uVar13 << 2)),
+                               iVar2);
+      printf("%08x: %08x %-30s %s+0x%x\n",(ulonglong)*(uint *)(iVar5 + 0x134),
+             (ulonglong)*(uint *)(iVar5 + 0x130),uVar10,uVar11,(ulonglong)local_3c[0]);
+    }
+    if (*(int *)((iVar8 + 0x52) * 4 + iVar5) < 1) {
+      _SetPCRel__YAXPAUMipsterState__I_Z(lVar9,iVar2);
+      __restgprlr_27();
+      return;
+    }
+    break;
+  case 6:
+    if ((*(uint *)(iVar5 + 0x124) & 1) != 0) {
+      uVar11 = _Mipster_LookupAddress__YAPBDPBUMipsterState__IPAH_Z
+                         (lVar9,*(undefined4 *)(iVar5 + 0x134),local_3c);
+      uVar10 = _va__YAPADPBDZZ(0xffffffff82098ec0,
+                               *(undefined4 *)((int)&PTR_s__zero_82d76818 + (int)(uVar13 << 2)),
+                               (int)((param_2 & 0xffff) << 0x10) >> 0xe);
+      printf("%08x: %08x %-30s %s+0x%x\n",(ulonglong)*(uint *)(iVar5 + 0x134),
+             (ulonglong)*(uint *)(iVar5 + 0x130),uVar10,uVar11,(ulonglong)local_3c[0]);
+    }
+    if (0 < *(int *)((iVar8 + 0x52) * 4 + iVar5)) {
+      _SetPCRel__YAXPAUMipsterState__I_Z(lVar9,(int)(uVar6 << 0x10) >> 0xe);
+      __restgprlr_27();
+      return;
+    }
+    break;
+  case 7:
+  case 8:
+    if ((*(uint *)(iVar5 + 0x124) & 1) != 0) {
+      uVar11 = _Mipster_LookupAddress__YAPBDPBUMipsterState__IPAH_Z
+                         (lVar9,*(undefined4 *)(iVar5 + 0x134),local_3c);
+      uVar10 = _va__YAPADPBDZZ(0xffffffff82098e9c,
+                               *(undefined4 *)((int)&PTR_s__zero_82d76818 + (int)(uVar15 << 2)),
+                               *(undefined4 *)((int)&PTR_s__zero_82d76818 + (int)(uVar13 << 2)),
+                               sVar7);
+      printf("%08x: %08x %-30s %s+0x%x\n",(ulonglong)*(uint *)(iVar5 + 0x134),
+             (ulonglong)*(uint *)(iVar5 + 0x130),uVar10,uVar11,(ulonglong)local_3c[0]);
+    }
+    if (uVar15 != 0) {
+      *(int *)((iVar2 + 0x52) * 4 + iVar5) = *(int *)((iVar8 + 0x52) * 4 + iVar5) + (int)sVar7;
+    }
+    _Mipster_ReadWord__YA_NPAUMipsterState__IPAI_Z
+              (lVar9,*(undefined4 *)(iVar5 + 0x138),lVar9 + 0x130);
+    iVar2 = *(int *)(iVar5 + 0x138);
+    *(int *)(iVar5 + 0x138) = iVar2 + 4;
+    *(int *)(iVar5 + 0x134) = iVar2;
+    __restgprlr_27();
+    return;
+  case 9:
+    if ((*(uint *)(iVar5 + 0x124) & 1) != 0) {
+      uVar11 = _Mipster_LookupAddress__YAPBDPBUMipsterState__IPAH_Z
+                         (lVar9,*(undefined4 *)(iVar5 + 0x134),local_3c);
+      uVar10 = _va__YAPADPBDZZ(0xffffffff82098e4c,
+                               *(undefined4 *)((int)&PTR_s__zero_82d76818 + (int)(uVar15 << 2)),
+                               *(undefined4 *)((int)&PTR_s__zero_82d76818 + (int)(uVar13 << 2)),
+                               sVar7);
+      printf("%08x: %08x %-30s %s+0x%x\n",(ulonglong)*(uint *)(iVar5 + 0x134),
+             (ulonglong)*(uint *)(iVar5 + 0x130),uVar10,uVar11,(ulonglong)local_3c[0]);
+    }
+    if (*(int *)((iVar8 + 0x52) * 4 + iVar5) < (int)sVar7) {
+      if (uVar15 == 0) goto LAB_825bd144;
+      uVar12 = 1;
+    }
+    else {
+      if (uVar15 == 0) goto LAB_825bd144;
+      uVar12 = 0;
+    }
+    *(undefined4 *)((iVar2 + 0x52) * 4 + iVar5) = uVar12;
+LAB_825bd144:
+    _Mipster_ReadWord__YA_NPAUMipsterState__IPAI_Z
+              (lVar9,*(undefined4 *)(iVar5 + 0x138),lVar9 + 0x130);
+    iVar2 = *(int *)(iVar5 + 0x138);
+    *(int *)(iVar5 + 0x138) = iVar2 + 4;
+    *(int *)(iVar5 + 0x134) = iVar2;
+    __restgprlr_27();
+    return;
+  case 10:
+    if ((*(uint *)(iVar5 + 0x124) & 1) != 0) {
+      uVar11 = _Mipster_LookupAddress__YAPBDPBUMipsterState__IPAH_Z
+                         (lVar9,*(undefined4 *)(iVar5 + 0x134),local_3c);
+      uVar10 = _va__YAPADPBDZZ(0xffffffff82098e38,
+                               *(undefined4 *)((int)&PTR_s__zero_82d76818 + (int)(uVar15 << 2)),
+                               *(undefined4 *)((int)&PTR_s__zero_82d76818 + (int)(uVar13 << 2)),
+                               sVar7);
+      printf("%08x: %08x %-30s %s+0x%x\n",(ulonglong)*(uint *)(iVar5 + 0x134),
+             (ulonglong)*(uint *)(iVar5 + 0x130),uVar10,uVar11,(ulonglong)local_3c[0]);
+    }
+    if (*(uint *)((iVar8 + 0x52) * 4 + iVar5) < (uint)(int)sVar7) {
+      if (uVar15 == 0) goto LAB_825bd224;
+      uVar12 = 1;
+    }
+    else {
+      if (uVar15 == 0) goto LAB_825bd224;
+      uVar12 = 0;
+    }
+    *(undefined4 *)((iVar2 + 0x52) * 4 + iVar5) = uVar12;
+LAB_825bd224:
+    _Mipster_ReadWord__YA_NPAUMipsterState__IPAI_Z
+              (lVar9,*(undefined4 *)(iVar5 + 0x138),lVar9 + 0x130);
+    iVar2 = *(int *)(iVar5 + 0x138);
+    *(int *)(iVar5 + 0x138) = iVar2 + 4;
+    *(int *)(iVar5 + 0x134) = iVar2;
+    __restgprlr_27();
+    return;
+  case 0xb:
+    if ((*(uint *)(iVar5 + 0x124) & 1) != 0) {
+      uVar11 = _Mipster_LookupAddress__YAPBDPBUMipsterState__IPAH_Z
+                         (lVar9,*(undefined4 *)(iVar5 + 0x134),local_3c);
+      uVar10 = _va__YAPADPBDZZ(0xffffffff82098e8c,
+                               *(undefined4 *)((int)&PTR_s__zero_82d76818 + (int)(uVar15 << 2)),
+                               *(undefined4 *)((int)&PTR_s__zero_82d76818 + (int)(uVar13 << 2)),
+                               uVar6);
+      printf("%08x: %08x %-30s %s+0x%x\n",(ulonglong)*(uint *)(iVar5 + 0x134),
+             (ulonglong)*(uint *)(iVar5 + 0x130),uVar10,uVar11,(ulonglong)local_3c[0]);
+    }
+    if (uVar15 != 0) {
+      *(uint *)((iVar2 + 0x52) * 4 + iVar5) = *(uint *)((iVar8 + 0x52) * 4 + iVar5) & uVar1;
+    }
+    _Mipster_ReadWord__YA_NPAUMipsterState__IPAI_Z
+              (lVar9,*(undefined4 *)(iVar5 + 0x138),lVar9 + 0x130);
+    iVar2 = *(int *)(iVar5 + 0x138);
+    *(int *)(iVar5 + 0x138) = iVar2 + 4;
+    *(int *)(iVar5 + 0x134) = iVar2;
+    __restgprlr_27();
+    return;
+  case 0xc:
+    if ((*(uint *)(iVar5 + 0x124) & 1) != 0) {
+      uVar11 = _Mipster_LookupAddress__YAPBDPBUMipsterState__IPAH_Z
+                         (lVar9,*(undefined4 *)(iVar5 + 0x134),local_3c);
+      uVar10 = _va__YAPADPBDZZ(0xffffffff82098e7c,
+                               *(undefined4 *)((int)&PTR_s__zero_82d76818 + (int)(uVar15 << 2)),
+                               *(undefined4 *)((int)&PTR_s__zero_82d76818 + (int)(uVar13 << 2)),
+                               uVar6);
+      printf("%08x: %08x %-30s %s+0x%x\n",(ulonglong)*(uint *)(iVar5 + 0x134),
+             (ulonglong)*(uint *)(iVar5 + 0x130),uVar10,uVar11,(ulonglong)local_3c[0]);
+    }
+    if (uVar15 != 0) {
+      *(uint *)((iVar2 + 0x52) * 4 + iVar5) = *(uint *)((iVar8 + 0x52) * 4 + iVar5) | uVar1;
+    }
+    _Mipster_ReadWord__YA_NPAUMipsterState__IPAI_Z
+              (lVar9,*(undefined4 *)(iVar5 + 0x138),lVar9 + 0x130);
+    iVar2 = *(int *)(iVar5 + 0x138);
+    *(int *)(iVar5 + 0x138) = iVar2 + 4;
+    *(int *)(iVar5 + 0x134) = iVar2;
+    __restgprlr_27();
+    return;
+  case 0xd:
+    if ((*(uint *)(iVar5 + 0x124) & 1) != 0) {
+      uVar11 = _Mipster_LookupAddress__YAPBDPBUMipsterState__IPAH_Z
+                         (lVar9,*(undefined4 *)(iVar5 + 0x134),local_3c);
+      uVar10 = _va__YAPADPBDZZ(0xffffffff82098e6c,
+                               *(undefined4 *)((int)&PTR_s__zero_82d76818 + (int)(uVar15 << 2)),
+                               *(undefined4 *)((int)&PTR_s__zero_82d76818 + (int)(uVar13 << 2)),
+                               uVar6);
+      printf("%08x: %08x %-30s %s+0x%x\n",(ulonglong)*(uint *)(iVar5 + 0x134),
+             (ulonglong)*(uint *)(iVar5 + 0x130),uVar10,uVar11,(ulonglong)local_3c[0]);
+    }
+    if (uVar15 != 0) {
+      *(uint *)((iVar2 + 0x52) * 4 + iVar5) = *(uint *)((iVar8 + 0x52) * 4 + iVar5) ^ uVar1;
+    }
+    _Mipster_ReadWord__YA_NPAUMipsterState__IPAI_Z
+              (lVar9,*(undefined4 *)(iVar5 + 0x138),lVar9 + 0x130);
+    iVar2 = *(int *)(iVar5 + 0x138);
+    *(int *)(iVar5 + 0x138) = iVar2 + 4;
+    *(int *)(iVar5 + 0x134) = iVar2;
+    __restgprlr_27();
+    return;
+  case 0xe:
+    if ((*(uint *)(iVar5 + 0x124) & 1) != 0) {
+      uVar11 = _Mipster_LookupAddress__YAPBDPBUMipsterState__IPAH_Z
+                         (lVar9,*(undefined4 *)(iVar5 + 0x134),local_3c);
+      uVar10 = _va__YAPADPBDZZ(0xffffffff82098e5c,
+                               *(undefined4 *)((int)&PTR_s__zero_82d76818 + (int)(uVar15 << 2)),
+                               uVar6);
+      printf("%08x: %08x %-30s %s+0x%x\n",(ulonglong)*(uint *)(iVar5 + 0x134),
+             (ulonglong)*(uint *)(iVar5 + 0x130),uVar10,uVar11,(ulonglong)local_3c[0]);
+    }
+    if (uVar15 != 0) {
+      *(int *)((iVar2 + 0x52) * 4 + iVar5) = (int)(uVar6 << 0x10);
+    }
+    _Mipster_ReadWord__YA_NPAUMipsterState__IPAI_Z
+              (lVar9,*(undefined4 *)(iVar5 + 0x138),lVar9 + 0x130);
+    iVar2 = *(int *)(iVar5 + 0x138);
+    *(int *)(iVar5 + 0x138) = iVar2 + 4;
+    *(int *)(iVar5 + 0x134) = iVar2;
+    __restgprlr_27();
+    return;
+  case 0x13:
+    if ((*(uint *)(iVar5 + 0x124) & 1) != 0) {
+      uVar11 = _Mipster_LookupAddress__YAPBDPBUMipsterState__IPAH_Z
+                         (lVar9,*(undefined4 *)(iVar5 + 0x134),local_3c);
+      uVar10 = _va__YAPADPBDZZ(0xffffffff82098eec,
+                               *(undefined4 *)((int)&PTR_s__zero_82d76818 + (int)(uVar15 << 2)),
+                               *(undefined4 *)((int)&PTR_s__zero_82d76818 + (int)(uVar13 << 2)),
+                               (int)(uVar6 << 0x10) >> 0xe);
+      printf("%08x: %08x %-30s %s+0x%x\n",(ulonglong)*(uint *)(iVar5 + 0x134),
+             (ulonglong)*(uint *)(iVar5 + 0x130),uVar10,uVar11,(ulonglong)local_3c[0]);
+    }
+    if (*(int *)((iVar8 + 0x52) * 4 + iVar5) == *(int *)((iVar2 + 0x52) * 4 + iVar5))
+    goto LAB_825bcacc;
+    goto LAB_825bc9e8;
+  case 0x14:
+    if ((*(uint *)(iVar5 + 0x124) & 1) != 0) {
+      uVar11 = _Mipster_LookupAddress__YAPBDPBUMipsterState__IPAH_Z
+                         (lVar9,*(undefined4 *)(iVar5 + 0x134),local_3c);
+      uVar10 = _va__YAPADPBDZZ(0xffffffff82098ecc,
+                               *(undefined4 *)((int)&PTR_s__zero_82d76818 + (int)(uVar15 << 2)),
+                               *(undefined4 *)((int)&PTR_s__zero_82d76818 + (int)(uVar13 << 2)),
+                               (int)(uVar6 << 0x10) >> 0xe);
+      printf("%08x: %08x %-30s %s+0x%x\n",(ulonglong)*(uint *)(iVar5 + 0x134),
+             (ulonglong)*(uint *)(iVar5 + 0x130),uVar10,uVar11,(ulonglong)local_3c[0]);
+    }
+    if (*(int *)((iVar8 + 0x52) * 4 + iVar5) != *(int *)((iVar2 + 0x52) * 4 + iVar5)) {
+      _SetPCRel__YAXPAUMipsterState__I_Z(lVar9,(int)(uVar6 << 0x10) >> 0xe);
+      __restgprlr_27();
+      return;
+    }
+    goto LAB_825bc9e8;
+  case 0x16:
+    if ((*(uint *)(iVar5 + 0x124) & 1) != 0) {
+      uVar11 = _Mipster_LookupAddress__YAPBDPBUMipsterState__IPAH_Z
+                         (lVar9,*(undefined4 *)(iVar5 + 0x134),local_3c);
+      uVar10 = _va__YAPADPBDZZ(0xffffffff82098eb0,
+                               *(undefined4 *)((int)&PTR_s__zero_82d76818 + (int)(uVar13 << 2)),
+                               (int)((param_2 & 0xffff) << 0x10) >> 0xe);
+      printf("%08x: %08x %-30s %s+0x%x\n",(ulonglong)*(uint *)(iVar5 + 0x134),
+             (ulonglong)*(uint *)(iVar5 + 0x130),uVar10,uVar11,(ulonglong)local_3c[0]);
+    }
+    if (0 < *(int *)((iVar8 + 0x52) * 4 + iVar5)) {
+      _SetPCRel__YAXPAUMipsterState__I_Z(lVar9,(int)(uVar6 << 0x10) >> 0xe);
+      __restgprlr_27();
+      return;
+    }
+LAB_825bc9e8:
+    _Mipster_ReadWord__YA_NPAUMipsterState__IPAI_Z
+              (lVar9,*(undefined4 *)(iVar5 + 0x138),lVar9 + 0x130);
+    uVar1 = *(uint *)(iVar5 + 0x138);
+    lVar14 = (ulonglong)uVar1 + 4;
+    *(int *)(iVar5 + 0x138) = (int)lVar14;
+    *(uint *)(iVar5 + 0x134) = uVar1;
+    _Mipster_ReadWord__YA_NPAUMipsterState__IPAI_Z(lVar9,lVar14,lVar9 + 0x130);
+    iVar2 = *(int *)(iVar5 + 0x138);
+    *(int *)(iVar5 + 0x138) = iVar2 + 4;
+    *(int *)(iVar5 + 0x134) = iVar2;
+    __restgprlr_27();
+    return;
+  case 0x1f:
+    if ((*(uint *)(iVar5 + 0x124) & 1) != 0) {
+      uVar11 = _Mipster_LookupAddress__YAPBDPBUMipsterState__IPAH_Z
+                         (lVar9,*(undefined4 *)(iVar5 + 0x134),local_3c);
+      uVar10 = _va__YAPADPBDZZ(0xffffffff82098e08,
+                               *(undefined4 *)((int)&PTR_s__zero_82d76818 + (int)(uVar15 << 2)),
+                               sVar7,*(undefined4 *)
+                                      ((int)&PTR_s__zero_82d76818 + (int)(uVar13 << 2)));
+      printf("%08x: %08x %-30s %s+0x%x\n",(ulonglong)*(uint *)(iVar5 + 0x134),
+             (ulonglong)*(uint *)(iVar5 + 0x130),uVar10,uVar11,(ulonglong)local_3c[0]);
+    }
+    _Mipster_ReadByte__YA_NPAUMipsterState__IPAE_Z
+              (lVar9,(ulonglong)*(uint *)((iVar8 + 0x52) * 4 + iVar5) + (longlong)sVar7,local_40);
+    if (uVar15 != 0) {
+      *(int *)((iVar2 + 0x52) * 4 + iVar5) = (int)(char)local_40[0];
+    }
+    _Mipster_ReadWord__YA_NPAUMipsterState__IPAI_Z
+              (lVar9,*(undefined4 *)(iVar5 + 0x138),lVar9 + 0x130);
+    iVar2 = *(int *)(iVar5 + 0x138);
+    *(int *)(iVar5 + 0x138) = iVar2 + 4;
+    *(int *)(iVar5 + 0x134) = iVar2;
+    __restgprlr_27();
+    return;
+  case 0x20:
+    if ((*(uint *)(iVar5 + 0x124) & 1) != 0) {
+      uVar11 = _Mipster_LookupAddress__YAPBDPBUMipsterState__IPAH_Z
+                         (lVar9,*(undefined4 *)(iVar5 + 0x134),local_3c);
+      uVar10 = _va__YAPADPBDZZ(0xffffffff82098dc8,
+                               *(undefined4 *)((int)&PTR_s__zero_82d76818 + (int)(uVar15 << 2)),
+                               sVar7,*(undefined4 *)
+                                      ((int)&PTR_s__zero_82d76818 + (int)(uVar13 << 2)));
+      printf("%08x: %08x %-30s %s+0x%x\n",(ulonglong)*(uint *)(iVar5 + 0x134),
+             (ulonglong)*(uint *)(iVar5 + 0x130),uVar10,uVar11,(ulonglong)local_3c[0]);
+    }
+    _Mipster_ReadHalf__YA_NPAUMipsterState__IPAG_Z
+              (lVar9,(ulonglong)*(uint *)((iVar8 + 0x52) * 4 + iVar5) + (longlong)sVar7,&local_3e);
+    if (uVar15 != 0) {
+      *(int *)((iVar2 + 0x52) * 4 + iVar5) = (int)(short)local_3e;
+    }
+    _Mipster_ReadWord__YA_NPAUMipsterState__IPAI_Z
+              (lVar9,*(undefined4 *)(iVar5 + 0x138),lVar9 + 0x130);
+    iVar2 = *(int *)(iVar5 + 0x138);
+    *(int *)(iVar5 + 0x138) = iVar2 + 4;
+    *(int *)(iVar5 + 0x134) = iVar2;
+    __restgprlr_27();
+    return;
+  case 0x21:
+    if ((*(uint *)(iVar5 + 0x124) & 1) != 0) {
+      uVar11 = _Mipster_LookupAddress__YAPBDPBUMipsterState__IPAH_Z
+                         (lVar9,*(undefined4 *)(iVar5 + 0x134),local_3c);
+      uVar10 = _va__YAPADPBDZZ(0xffffffff82098d68,
+                               *(undefined4 *)((int)&PTR_s__zero_82d76818 + (int)(uVar15 << 2)),
+                               sVar7,*(undefined4 *)
+                                      ((int)&PTR_s__zero_82d76818 + (int)(uVar13 << 2)));
+      printf("%08x: %08x %-30s %s+0x%x\n",(ulonglong)*(uint *)(iVar5 + 0x134),
+             (ulonglong)*(uint *)(iVar5 + 0x130),uVar10,uVar11,(ulonglong)local_3c[0]);
+    }
+    _Mipster_ReadWordLeft__YA_NPAUMipsterState__IPAI_Z
+              (lVar9,(ulonglong)*(uint *)((iVar8 + 0x52) * 4 + iVar5) + (longlong)sVar7,
+               (uVar15 + 0x52) * 4 + lVar9);
+    _Mipster_ReadWord__YA_NPAUMipsterState__IPAI_Z
+              (lVar9,*(undefined4 *)(iVar5 + 0x138),lVar9 + 0x130);
+    iVar2 = *(int *)(iVar5 + 0x138);
+    *(int *)(iVar5 + 0x138) = iVar2 + 4;
+    *(int *)(iVar5 + 0x134) = iVar2;
+    __restgprlr_27();
+    return;
+  case 0x22:
+    if ((*(uint *)(iVar5 + 0x124) & 1) != 0) {
+      uVar11 = _Mipster_LookupAddress__YAPBDPBUMipsterState__IPAH_Z
+                         (lVar9,*(undefined4 *)(iVar5 + 0x134),local_3c);
+      uVar10 = _va__YAPADPBDZZ(0xffffffff82098e28,
+                               *(undefined4 *)((int)&PTR_s__zero_82d76818 + (int)(uVar15 << 2)),
+                               sVar7,*(undefined4 *)
+                                      ((int)&PTR_s__zero_82d76818 + (int)(uVar13 << 2)));
+      printf("%08x: %08x %-30s %s+0x%x\n",(ulonglong)*(uint *)(iVar5 + 0x134),
+             (ulonglong)*(uint *)(iVar5 + 0x130),uVar10,uVar11,(ulonglong)local_3c[0]);
+    }
+    if (uVar15 != 0) {
+      _Mipster_ReadWord__YA_NPAUMipsterState__IPAI_Z
+                (lVar9,*(int *)((iVar8 + 0x52) * 4 + iVar5) + (int)sVar7 & 0xfffffffc,
+                 (uVar15 + 0x52) * 4 + lVar9);
+    }
+    _Mipster_ReadWord__YA_NPAUMipsterState__IPAI_Z
+              (lVar9,*(undefined4 *)(iVar5 + 0x138),lVar9 + 0x130);
+    iVar2 = *(int *)(iVar5 + 0x138);
+    *(int *)(iVar5 + 0x138) = iVar2 + 4;
+    *(int *)(iVar5 + 0x134) = iVar2;
+    __restgprlr_27();
+    return;
+  case 0x23:
+    if ((*(uint *)(iVar5 + 0x124) & 1) != 0) {
+      uVar11 = _Mipster_LookupAddress__YAPBDPBUMipsterState__IPAH_Z
+                         (lVar9,*(undefined4 *)(iVar5 + 0x134),local_3c);
+      uVar10 = _va__YAPADPBDZZ(0xffffffff82098e18,
+                               *(undefined4 *)((int)&PTR_s__zero_82d76818 + (int)(uVar15 << 2)),
+                               sVar7,*(undefined4 *)
+                                      ((int)&PTR_s__zero_82d76818 + (int)(uVar13 << 2)));
+      printf("%08x: %08x %-30s %s+0x%x\n",(ulonglong)*(uint *)(iVar5 + 0x134),
+             (ulonglong)*(uint *)(iVar5 + 0x130),uVar10,uVar11,(ulonglong)local_3c[0]);
+    }
+    _Mipster_ReadByte__YA_NPAUMipsterState__IPAE_Z
+              (lVar9,(ulonglong)*(uint *)((iVar8 + 0x52) * 4 + iVar5) + (longlong)sVar7,local_40);
+    if (uVar15 != 0) {
+      *(uint *)((iVar2 + 0x52) * 4 + iVar5) = (uint)local_40[0];
+    }
+    _Mipster_ReadWord__YA_NPAUMipsterState__IPAI_Z
+              (lVar9,*(undefined4 *)(iVar5 + 0x138),lVar9 + 0x130);
+    iVar2 = *(int *)(iVar5 + 0x138);
+    *(int *)(iVar5 + 0x138) = iVar2 + 4;
+    *(int *)(iVar5 + 0x134) = iVar2;
+    __restgprlr_27();
+    return;
+  case 0x24:
+    if ((*(uint *)(iVar5 + 0x124) & 1) != 0) {
+      uVar11 = _Mipster_LookupAddress__YAPBDPBUMipsterState__IPAH_Z
+                         (lVar9,*(undefined4 *)(iVar5 + 0x134),local_3c);
+      uVar10 = _va__YAPADPBDZZ(0xffffffff82098dd8,
+                               *(undefined4 *)((int)&PTR_s__zero_82d76818 + (int)(uVar15 << 2)),
+                               sVar7,*(undefined4 *)
+                                      ((int)&PTR_s__zero_82d76818 + (int)(uVar13 << 2)));
+      printf("%08x: %08x %-30s %s+0x%x\n",(ulonglong)*(uint *)(iVar5 + 0x134),
+             (ulonglong)*(uint *)(iVar5 + 0x130),uVar10,uVar11,(ulonglong)local_3c[0]);
+    }
+    _Mipster_ReadHalf__YA_NPAUMipsterState__IPAG_Z
+              (lVar9,(ulonglong)*(uint *)((iVar8 + 0x52) * 4 + iVar5) + (longlong)sVar7,&local_3e);
+    if (uVar15 != 0) {
+      *(uint *)((iVar2 + 0x52) * 4 + iVar5) = (uint)local_3e;
+    }
+    _Mipster_ReadWord__YA_NPAUMipsterState__IPAI_Z
+              (lVar9,*(undefined4 *)(iVar5 + 0x138),lVar9 + 0x130);
+    iVar2 = *(int *)(iVar5 + 0x138);
+    *(int *)(iVar5 + 0x138) = iVar2 + 4;
+    *(int *)(iVar5 + 0x134) = iVar2;
+    __restgprlr_27();
+    return;
+  case 0x25:
+    if ((*(uint *)(iVar5 + 0x124) & 1) != 0) {
+      uVar11 = _Mipster_LookupAddress__YAPBDPBUMipsterState__IPAH_Z
+                         (lVar9,*(undefined4 *)(iVar5 + 0x134),local_3c);
+      uVar10 = _va__YAPADPBDZZ(0xffffffff82098d58,
+                               *(undefined4 *)((int)&PTR_s__zero_82d76818 + (int)(uVar15 << 2)),
+                               sVar7,*(undefined4 *)
+                                      ((int)&PTR_s__zero_82d76818 + (int)(uVar13 << 2)));
+      printf("%08x: %08x %-30s %s+0x%x\n",(ulonglong)*(uint *)(iVar5 + 0x134),
+             (ulonglong)*(uint *)(iVar5 + 0x130),uVar10,uVar11,(ulonglong)local_3c[0]);
+    }
+    _Mipster_ReadWordRight__YA_NPAUMipsterState__IPAI_Z
+              (lVar9,(ulonglong)*(uint *)((iVar8 + 0x52) * 4 + iVar5) + (longlong)sVar7,
+               (uVar15 + 0x52) * 4 + lVar9);
+    _Mipster_ReadWord__YA_NPAUMipsterState__IPAI_Z
+              (lVar9,*(undefined4 *)(iVar5 + 0x138),lVar9 + 0x130);
+    iVar2 = *(int *)(iVar5 + 0x138);
+    *(int *)(iVar5 + 0x138) = iVar2 + 4;
+    *(int *)(iVar5 + 0x134) = iVar2;
+    __restgprlr_27();
+    return;
+  case 0x27:
+    if ((*(uint *)(iVar5 + 0x124) & 1) != 0) {
+      uVar11 = _Mipster_LookupAddress__YAPBDPBUMipsterState__IPAH_Z
+                         (lVar9,*(undefined4 *)(iVar5 + 0x134),local_3c);
+      uVar10 = _va__YAPADPBDZZ(0xffffffff82098df8,
+                               *(undefined4 *)((int)&PTR_s__zero_82d76818 + (int)(uVar15 << 2)),
+                               sVar7,*(undefined4 *)
+                                      ((int)&PTR_s__zero_82d76818 + (int)(uVar13 << 2)));
+      printf("%08x: %08x %-30s %s+0x%x\n",(ulonglong)*(uint *)(iVar5 + 0x134),
+             (ulonglong)*(uint *)(iVar5 + 0x130),uVar10,uVar11,(ulonglong)local_3c[0]);
+    }
+    local_40[0] = (byte)*(undefined4 *)((iVar2 + 0x52) * 4 + iVar5);
+    _Mipster_WriteByte__YA_NPAUMipsterState__IPBE_Z
+              (lVar9,(ulonglong)*(uint *)((iVar8 + 0x52) * 4 + iVar5) + (longlong)sVar7,local_40);
+    _Mipster_ReadWord__YA_NPAUMipsterState__IPAI_Z
+              (lVar9,*(undefined4 *)(iVar5 + 0x138),lVar9 + 0x130);
+    iVar2 = *(int *)(iVar5 + 0x138);
+    *(int *)(iVar5 + 0x138) = iVar2 + 4;
+    *(int *)(iVar5 + 0x134) = iVar2;
+    __restgprlr_27();
+    return;
+  case 0x28:
+    if ((*(uint *)(iVar5 + 0x124) & 1) != 0) {
+      uVar11 = _Mipster_LookupAddress__YAPBDPBUMipsterState__IPAH_Z
+                         (lVar9,*(undefined4 *)(iVar5 + 0x134),local_3c);
+      uVar10 = _va__YAPADPBDZZ(0xffffffff82098de8,
+                               *(undefined4 *)((int)&PTR_s__zero_82d76818 + (int)(uVar15 << 2)),
+                               sVar7,*(undefined4 *)
+                                      ((int)&PTR_s__zero_82d76818 + (int)(uVar13 << 2)));
+      printf("%08x: %08x %-30s %s+0x%x\n",(ulonglong)*(uint *)(iVar5 + 0x134),
+             (ulonglong)*(uint *)(iVar5 + 0x130),uVar10,uVar11,(ulonglong)local_3c[0]);
+    }
+    local_3e = (ushort)*(undefined4 *)((iVar2 + 0x52) * 4 + iVar5);
+    _Mipster_WriteHalf__YA_NPAUMipsterState__IPBG_Z
+              (lVar9,(ulonglong)*(uint *)((iVar8 + 0x52) * 4 + iVar5) + (longlong)sVar7,&local_3e);
+    _Mipster_ReadWord__YA_NPAUMipsterState__IPAI_Z
+              (lVar9,*(undefined4 *)(iVar5 + 0x138),lVar9 + 0x130);
+    iVar2 = *(int *)(iVar5 + 0x138);
+    *(int *)(iVar5 + 0x138) = iVar2 + 4;
+    *(int *)(iVar5 + 0x134) = iVar2;
+    __restgprlr_27();
+    return;
+  case 0x29:
+    if ((*(uint *)(iVar5 + 0x124) & 1) != 0) {
+      uVar11 = _Mipster_LookupAddress__YAPBDPBUMipsterState__IPAH_Z
+                         (lVar9,*(undefined4 *)(iVar5 + 0x134),local_3c);
+      uVar10 = _va__YAPADPBDZZ(0xffffffff82098d88,
+                               *(undefined4 *)((int)&PTR_s__zero_82d76818 + (int)(uVar15 << 2)),
+                               sVar7,*(undefined4 *)
+                                      ((int)&PTR_s__zero_82d76818 + (int)(uVar13 << 2)));
+      printf("%08x: %08x %-30s %s+0x%x\n",(ulonglong)*(uint *)(iVar5 + 0x134),
+             (ulonglong)*(uint *)(iVar5 + 0x130),uVar10,uVar11,(ulonglong)local_3c[0]);
+    }
+    _Mipster_WriteWordLeft__YA_NPAUMipsterState__IPBI_Z
+              (lVar9,(ulonglong)*(uint *)((iVar8 + 0x52) * 4 + iVar5) + (longlong)sVar7,
+               (uVar15 + 0x52) * 4 + lVar9);
+    _Mipster_ReadWord__YA_NPAUMipsterState__IPAI_Z
+              (lVar9,*(undefined4 *)(iVar5 + 0x138),lVar9 + 0x130);
+    iVar2 = *(int *)(iVar5 + 0x138);
+    *(int *)(iVar5 + 0x138) = iVar2 + 4;
+    *(int *)(iVar5 + 0x134) = iVar2;
+    __restgprlr_27();
+    return;
+  case 0x2a:
+    if ((*(uint *)(iVar5 + 0x124) & 1) != 0) {
+      uVar11 = _Mipster_LookupAddress__YAPBDPBUMipsterState__IPAH_Z
+                         (lVar9,*(undefined4 *)(iVar5 + 0x134),local_3c);
+      uVar10 = _va__YAPADPBDZZ(0xffffffff82098db8,
+                               *(undefined4 *)((int)&PTR_s__zero_82d76818 + (int)(uVar15 << 2)),
+                               sVar7,*(undefined4 *)
+                                      ((int)&PTR_s__zero_82d76818 + (int)(uVar13 << 2)));
+      printf("%08x: %08x %-30s %s+0x%x\n",(ulonglong)*(uint *)(iVar5 + 0x134),
+             (ulonglong)*(uint *)(iVar5 + 0x130),uVar10,uVar11,(ulonglong)local_3c[0]);
+    }
+    _Mipster_WriteWord__YA_NPAUMipsterState__IPBI_Z
+              (lVar9,*(int *)((iVar8 + 0x52) * 4 + iVar5) + (int)sVar7 & 0xfffffffc,
+               (uVar15 + 0x52) * 4 + lVar9);
+    _Mipster_ReadWord__YA_NPAUMipsterState__IPAI_Z
+              (lVar9,*(undefined4 *)(iVar5 + 0x138),lVar9 + 0x130);
+    iVar2 = *(int *)(iVar5 + 0x138);
+    *(int *)(iVar5 + 0x138) = iVar2 + 4;
+    *(int *)(iVar5 + 0x134) = iVar2;
+    __restgprlr_27();
+    return;
+  case 0x2d:
+    if ((*(uint *)(iVar5 + 0x124) & 1) != 0) {
+      uVar11 = _Mipster_LookupAddress__YAPBDPBUMipsterState__IPAH_Z
+                         (lVar9,*(undefined4 *)(iVar5 + 0x134),local_3c);
+      uVar10 = _va__YAPADPBDZZ(0xffffffff82098d78,
+                               *(undefined4 *)((int)&PTR_s__zero_82d76818 + (int)(uVar15 << 2)),
+                               sVar7,*(undefined4 *)
+                                      ((int)&PTR_s__zero_82d76818 + (int)(uVar13 << 2)));
+      printf("%08x: %08x %-30s %s+0x%x\n",(ulonglong)*(uint *)(iVar5 + 0x134),
+             (ulonglong)*(uint *)(iVar5 + 0x130),uVar10,uVar11,(ulonglong)local_3c[0]);
+    }
+    _Mipster_WriteWordRight__YA_NPAUMipsterState__IPBI_Z
+              (lVar9,(ulonglong)*(uint *)((iVar8 + 0x52) * 4 + iVar5) + (longlong)sVar7,
+               (uVar15 + 0x52) * 4 + lVar9);
+    _Mipster_ReadWord__YA_NPAUMipsterState__IPAI_Z
+              (lVar9,*(undefined4 *)(iVar5 + 0x138),lVar9 + 0x130);
+    iVar2 = *(int *)(iVar5 + 0x138);
+    *(int *)(iVar5 + 0x138) = iVar2 + 4;
+    *(int *)(iVar5 + 0x134) = iVar2;
+    __restgprlr_27();
+    return;
+  case 0x2f:
+    if ((*(uint *)(iVar5 + 0x124) & 1) != 0) {
+      uVar11 = _Mipster_LookupAddress__YAPBDPBUMipsterState__IPAH_Z
+                         (lVar9,*(undefined4 *)(iVar5 + 0x134),local_3c);
+      uVar10 = _va__YAPADPBDZZ(0xffffffff82098da8,
+                               *(undefined4 *)((int)&PTR_s__zero_82d76818 + (int)(uVar15 << 2)),
+                               sVar7,*(undefined4 *)
+                                      ((int)&PTR_s__zero_82d76818 + (int)(uVar13 << 2)));
+      printf("%08x: %08x %-30s %s+0x%x\n",(ulonglong)*(uint *)(iVar5 + 0x134),
+             (ulonglong)*(uint *)(iVar5 + 0x130),uVar10,uVar11,(ulonglong)local_3c[0]);
+    }
+    if (uVar15 != 0) {
+      _Mipster_ReadWord__YA_NPAUMipsterState__IPAI_Z
+                (lVar9,*(int *)((iVar8 + 0x52) * 4 + iVar5) + (int)sVar7 & 0xfffffffc,
+                 (uVar15 + 0x52) * 4 + lVar9);
+    }
+    _Mipster_ReadWord__YA_NPAUMipsterState__IPAI_Z
+              (lVar9,*(undefined4 *)(iVar5 + 0x138),lVar9 + 0x130);
+    iVar2 = *(int *)(iVar5 + 0x138);
+    *(int *)(iVar5 + 0x138) = iVar2 + 4;
+    *(int *)(iVar5 + 0x134) = iVar2;
+    __restgprlr_27();
+    return;
+  case 0x30:
+    if ((*(uint *)(iVar5 + 0x124) & 1) != 0) {
+      uVar11 = _Mipster_LookupAddress__YAPBDPBUMipsterState__IPAH_Z
+                         (lVar9,*(undefined4 *)(iVar5 + 0x134),local_3c);
+      uVar10 = _va__YAPADPBDZZ(0xffffffff82098d38,
+                               *(undefined4 *)((int)&PTR_s__f0_82d76898 + (int)(uVar15 << 2)),sVar7,
+                               *(undefined4 *)((int)&PTR_s__zero_82d76818 + (int)(uVar13 << 2)));
+      printf("%08x: %08x %-30s %s+0x%x\n",(ulonglong)*(uint *)(iVar5 + 0x134),
+             (ulonglong)*(uint *)(iVar5 + 0x130),uVar10,uVar11,(ulonglong)local_3c[0]);
+    }
+    _Mipster_ReadWord__YA_NPAUMipsterState__IPAI_Z
+              (lVar9,*(int *)((iVar8 + 0x52) * 4 + iVar5) + (int)sVar7 & 0xfffffffc,
+               (uVar15 + 0x72) * 4 + lVar9);
+    _Mipster_ReadWord__YA_NPAUMipsterState__IPAI_Z
+              (lVar9,*(undefined4 *)(iVar5 + 0x138),lVar9 + 0x130);
+    iVar2 = *(int *)(iVar5 + 0x138);
+    *(int *)(iVar5 + 0x138) = iVar2 + 4;
+    *(int *)(iVar5 + 0x134) = iVar2;
+    __restgprlr_27();
+    return;
+  case 0x34:
+    if ((*(uint *)(iVar5 + 0x124) & 1) != 0) {
+      uVar11 = _Mipster_LookupAddress__YAPBDPBUMipsterState__IPAH_Z
+                         (lVar9,*(undefined4 *)(iVar5 + 0x134),local_3c);
+      uVar10 = _va__YAPADPBDZZ(0xffffffff82098d28,
+                               *(undefined4 *)((int)&PTR_s__f0_82d76898 + (int)(uVar15 << 2)),sVar7,
+                               *(undefined4 *)((int)&PTR_s__zero_82d76818 + (int)(uVar13 << 2)));
+      printf("%08x: %08x %-30s %s+0x%x\n",(ulonglong)*(uint *)(iVar5 + 0x134),
+             (ulonglong)*(uint *)(iVar5 + 0x130),uVar10,uVar11,(ulonglong)local_3c[0]);
+    }
+    _Mipster_ReadDouble__YA_NPAUMipsterState__IPA_K_Z
+              (lVar9,*(int *)((iVar8 + 0x52) * 4 + iVar5) + (int)sVar7 & 0xfffffffc,
+               (uVar15 + 0x72) * 4 + lVar9);
+    _Mipster_ReadWord__YA_NPAUMipsterState__IPAI_Z
+              (lVar9,*(undefined4 *)(iVar5 + 0x138),lVar9 + 0x130);
+    iVar2 = *(int *)(iVar5 + 0x138);
+    *(int *)(iVar5 + 0x138) = iVar2 + 4;
+    *(int *)(iVar5 + 0x134) = iVar2;
+    __restgprlr_27();
+    return;
+  case 0x37:
+    if ((*(uint *)(iVar5 + 0x124) & 1) != 0) {
+      uVar11 = _Mipster_LookupAddress__YAPBDPBUMipsterState__IPAH_Z
+                         (lVar9,*(undefined4 *)(iVar5 + 0x134),local_3c);
+      uVar10 = _va__YAPADPBDZZ(0xffffffff82098d98,
+                               *(undefined4 *)((int)&PTR_s__zero_82d76818 + (int)(uVar15 << 2)),
+                               sVar7,*(undefined4 *)
+                                      ((int)&PTR_s__zero_82d76818 + (int)(uVar13 << 2)));
+      printf("%08x: %08x %-30s %s+0x%x\n",(ulonglong)*(uint *)(iVar5 + 0x134),
+             (ulonglong)*(uint *)(iVar5 + 0x130),uVar10,uVar11,(ulonglong)local_3c[0]);
+    }
+    lVar14 = (uVar15 + 0x52) * 4 + lVar9;
+    _Mipster_WriteWord__YA_NPAUMipsterState__IPBI_Z
+              (lVar9,*(int *)((iVar8 + 0x52) * 4 + iVar5) + (int)sVar7 & 0xfffffffc,lVar14);
+    if (uVar15 != 0) {
+      *(undefined4 *)lVar14 = 1;
+    }
+    _Mipster_ReadWord__YA_NPAUMipsterState__IPAI_Z
+              (lVar9,*(undefined4 *)(iVar5 + 0x138),lVar9 + 0x130);
+    iVar2 = *(int *)(iVar5 + 0x138);
+    *(int *)(iVar5 + 0x138) = iVar2 + 4;
+    *(int *)(iVar5 + 0x134) = iVar2;
+    __restgprlr_27();
+    return;
+  case 0x38:
+    if ((*(uint *)(iVar5 + 0x124) & 1) != 0) {
+      uVar11 = _Mipster_LookupAddress__YAPBDPBUMipsterState__IPAH_Z
+                         (lVar9,*(undefined4 *)(iVar5 + 0x134),local_3c);
+      uVar10 = _va__YAPADPBDZZ(0xffffffff82098d48,
+                               *(undefined4 *)((int)&PTR_s__f0_82d76898 + (int)(uVar15 << 2)),sVar7,
+                               *(undefined4 *)((int)&PTR_s__zero_82d76818 + (int)(uVar13 << 2)));
+      printf("%08x: %08x %-30s %s+0x%x\n",(ulonglong)*(uint *)(iVar5 + 0x134),
+             (ulonglong)*(uint *)(iVar5 + 0x130),uVar10,uVar11,(ulonglong)local_3c[0]);
+    }
+    _Mipster_WriteWord__YA_NPAUMipsterState__IPBI_Z
+              (lVar9,*(int *)((iVar8 + 0x52) * 4 + iVar5) + (int)sVar7 & 0xfffffffc,
+               (uVar15 + 0x72) * 4 + lVar9);
+    _Mipster_ReadWord__YA_NPAUMipsterState__IPAI_Z
+              (lVar9,*(undefined4 *)(iVar5 + 0x138),lVar9 + 0x130);
+    iVar2 = *(int *)(iVar5 + 0x138);
+    *(int *)(iVar5 + 0x138) = iVar2 + 4;
+    *(int *)(iVar5 + 0x134) = iVar2;
+    __restgprlr_27();
+    return;
+  case 0x3c:
+    if ((*(uint *)(iVar5 + 0x124) & 1) != 0) {
+      uVar11 = _Mipster_LookupAddress__YAPBDPBUMipsterState__IPAH_Z
+                         (lVar9,*(undefined4 *)(iVar5 + 0x134),local_3c);
+      uVar10 = _va__YAPADPBDZZ(0xffffffff82098d18,
+                               *(undefined4 *)((int)&PTR_s__f0_82d76898 + (int)(uVar15 << 2)),sVar7,
+                               *(undefined4 *)((int)&PTR_s__zero_82d76818 + (int)(uVar13 << 2)));
+      printf("%08x: %08x %-30s %s+0x%x\n",(ulonglong)*(uint *)(iVar5 + 0x134),
+             (ulonglong)*(uint *)(iVar5 + 0x130),uVar10,uVar11,(ulonglong)local_3c[0]);
+    }
+    _Mipster_WriteDouble__YA_NPAUMipsterState__IPB_K_Z
+              (lVar9,*(int *)((iVar8 + 0x52) * 4 + iVar5) + (int)sVar7 & 0xfffffffc,
+               (uVar15 + 0x72) * 4 + lVar9);
+    _Mipster_ReadWord__YA_NPAUMipsterState__IPAI_Z
+              (lVar9,*(undefined4 *)(iVar5 + 0x138),lVar9 + 0x130);
+    iVar2 = *(int *)(iVar5 + 0x138);
+    *(int *)(iVar5 + 0x138) = iVar2 + 4;
+    *(int *)(iVar5 + 0x134) = iVar2;
+    __restgprlr_27();
+    return;
+  }
+  _Mipster_ReadWord__YA_NPAUMipsterState__IPAI_Z(lVar9,*(undefined4 *)(iVar5 + 0x138),lVar9 + 0x130)
+  ;
+  iVar2 = *(int *)(iVar5 + 0x138);
+  *(int *)(iVar5 + 0x138) = iVar2 + 4;
+  *(int *)(iVar5 + 0x134) = iVar2;
+  __restgprlr_27();
+  return;
 }
 
 
 // 825BE5E8  ?ExecuteR@@YAXPAUMipsterState@@I@Z  (line unknown)
 
-void _ExecuteR__YAXPAUMipsterState__I_Z(void)
+void _ExecuteR__YAXPAUMipsterState__I_Z(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  int iVar1;
+  uint uVar2;
+  uint uVar3;
+  undefined4 uVar4;
+  int iVar5;
+  int iVar6;
+  int iVar9;
+  undefined4 uVar10;
+  undefined8 uVar7;
+  undefined8 uVar8;
+  ulonglong uVar11;
+  int iVar12;
+  ulonglong uVar13;
+  ulonglong uVar14;
+  ulonglong uVar15;
+  uint local_40 [16];
+  
+  iVar9 = __savegprlr_27();
+  uVar13 = (param_2 & 0xffffffff) >> 0x15 & 0x1f;
+  uVar14 = (param_2 & 0xffffffff) >> 0x10 & 0x1f;
+  uVar15 = (param_2 & 0xffffffff) >> 0xb & 0x1f;
+  uVar11 = (param_2 & 0xffffffff) >> 6 & 0x1f;
+  iVar12 = (int)uVar11;
+  iVar1 = (int)uVar14;
+  iVar6 = (int)uVar13;
+  iVar5 = (int)uVar15;
+  switch((uint)param_2 & 0x3f) {
+  case 0:
+    if ((*(uint *)(iVar9 + 0x124) & 1) != 0) {
+      uVar8 = _Mipster_LookupAddress__YAPBDPBUMipsterState__IPAH_Z
+                        (iVar9,*(undefined4 *)(iVar9 + 0x134),local_40);
+      uVar7 = _va__YAPADPBDZZ(0xffffffff82098fe4,
+                              *(undefined4 *)((int)&PTR_s__zero_82d76818 + (int)(uVar15 << 2)),
+                              *(undefined4 *)((int)&PTR_s__zero_82d76818 + (int)(uVar14 << 2)),
+                              uVar11);
+      printf("%08x: %08x %-30s %s+0x%x\n",(ulonglong)*(uint *)(iVar9 + 0x134),
+             (ulonglong)*(uint *)(iVar9 + 0x130),uVar7,uVar8,(ulonglong)local_40[0]);
+    }
+    if (uVar15 != 0) {
+      *(int *)((iVar5 + 0x52) * 4 + iVar9) = *(int *)((iVar1 + 0x52) * 4 + iVar9) << iVar12;
+    }
+    _Mipster_ReadWord__YA_NPAUMipsterState__IPAI_Z
+              (iVar9,*(undefined4 *)(iVar9 + 0x138),iVar9 + 0x130);
+    iVar1 = *(int *)(iVar9 + 0x138);
+    *(int *)(iVar9 + 0x138) = iVar1 + 4;
+    *(int *)(iVar9 + 0x134) = iVar1;
+    __restgprlr_27();
+    return;
+  default:
+    uVar8 = _va__YAPADPBDZZ(0xffffffff82098f0c);
+    printf("%08x: %08x %s *** STUB ***\n",(ulonglong)*(uint *)(iVar9 + 0x134),
+           (ulonglong)*(uint *)(iVar9 + 0x130),uVar8);
+    _Mipster_ReadWord__YA_NPAUMipsterState__IPAI_Z
+              (iVar9,*(undefined4 *)(iVar9 + 0x138),iVar9 + 0x130);
+    iVar1 = *(int *)(iVar9 + 0x138);
+    *(int *)(iVar9 + 0x138) = iVar1 + 4;
+    *(int *)(iVar9 + 0x134) = iVar1;
+    __restgprlr_27();
+    return;
+  case 2:
+    if ((*(uint *)(iVar9 + 0x124) & 1) != 0) {
+      uVar8 = _Mipster_LookupAddress__YAPBDPBUMipsterState__IPAH_Z
+                        (iVar9,*(undefined4 *)(iVar9 + 0x134),local_40);
+      uVar7 = _va__YAPADPBDZZ(0xffffffff82098fd4,
+                              *(undefined4 *)((int)&PTR_s__zero_82d76818 + (int)(uVar15 << 2)),
+                              *(undefined4 *)((int)&PTR_s__zero_82d76818 + (int)(uVar14 << 2)),
+                              uVar11);
+      printf("%08x: %08x %-30s %s+0x%x\n",(ulonglong)*(uint *)(iVar9 + 0x134),
+             (ulonglong)*(uint *)(iVar9 + 0x130),uVar7,uVar8,(ulonglong)local_40[0]);
+    }
+    if (uVar15 != 0) {
+      *(uint *)((iVar5 + 0x52) * 4 + iVar9) = *(uint *)((iVar1 + 0x52) * 4 + iVar9) >> iVar12;
+    }
+    _Mipster_ReadWord__YA_NPAUMipsterState__IPAI_Z
+              (iVar9,*(undefined4 *)(iVar9 + 0x138),iVar9 + 0x130);
+    iVar1 = *(int *)(iVar9 + 0x138);
+    *(int *)(iVar9 + 0x138) = iVar1 + 4;
+    *(int *)(iVar9 + 0x134) = iVar1;
+    __restgprlr_27();
+    return;
+  case 3:
+    if ((*(uint *)(iVar9 + 0x124) & 1) != 0) {
+      uVar8 = _Mipster_LookupAddress__YAPBDPBUMipsterState__IPAH_Z
+                        (iVar9,*(undefined4 *)(iVar9 + 0x134),local_40);
+      uVar7 = _va__YAPADPBDZZ(0xffffffff82098fb4,
+                              *(undefined4 *)((int)&PTR_s__zero_82d76818 + (int)(uVar15 << 2)),
+                              *(undefined4 *)((int)&PTR_s__zero_82d76818 + (int)(uVar14 << 2)),
+                              uVar11);
+      printf("%08x: %08x %-30s %s+0x%x\n",(ulonglong)*(uint *)(iVar9 + 0x134),
+             (ulonglong)*(uint *)(iVar9 + 0x130),uVar7,uVar8,(ulonglong)local_40[0]);
+    }
+    if (uVar15 != 0) {
+      *(int *)((iVar5 + 0x52) * 4 + iVar9) = *(int *)((iVar1 + 0x52) * 4 + iVar9) >> iVar12;
+    }
+    _Mipster_ReadWord__YA_NPAUMipsterState__IPAI_Z
+              (iVar9,*(undefined4 *)(iVar9 + 0x138),iVar9 + 0x130);
+    iVar1 = *(int *)(iVar9 + 0x138);
+    *(int *)(iVar9 + 0x138) = iVar1 + 4;
+    *(int *)(iVar9 + 0x134) = iVar1;
+    __restgprlr_27();
+    return;
+  case 4:
+    if ((*(uint *)(iVar9 + 0x124) & 1) != 0) {
+      uVar8 = _Mipster_LookupAddress__YAPBDPBUMipsterState__IPAH_Z
+                        (iVar9,*(undefined4 *)(iVar9 + 0x134),local_40);
+      uVar7 = _va__YAPADPBDZZ(0xffffffff82098fa4,
+                              *(undefined4 *)((int)&PTR_s__zero_82d76818 + (int)(uVar15 << 2)),
+                              *(undefined4 *)((int)&PTR_s__zero_82d76818 + (int)(uVar14 << 2)),
+                              *(undefined4 *)((int)&PTR_s__zero_82d76818 + (int)(uVar13 << 2)));
+      printf("%08x: %08x %-30s %s+0x%x\n",(ulonglong)*(uint *)(iVar9 + 0x134),
+             (ulonglong)*(uint *)(iVar9 + 0x130),uVar7,uVar8,(ulonglong)local_40[0]);
+    }
+    if (uVar15 != 0) {
+      *(int *)((iVar5 + 0x52) * 4 + iVar9) =
+           *(int *)((iVar1 + 0x52) * 4 + iVar9) << (*(uint *)((iVar6 + 0x52) * 4 + iVar9) & 0x1f);
+    }
+    _Mipster_ReadWord__YA_NPAUMipsterState__IPAI_Z
+              (iVar9,*(undefined4 *)(iVar9 + 0x138),iVar9 + 0x130);
+    iVar1 = *(int *)(iVar9 + 0x138);
+    *(int *)(iVar9 + 0x138) = iVar1 + 4;
+    *(int *)(iVar9 + 0x134) = iVar1;
+    __restgprlr_27();
+    return;
+  case 6:
+    if ((*(uint *)(iVar9 + 0x124) & 1) != 0) {
+      uVar8 = _Mipster_LookupAddress__YAPBDPBUMipsterState__IPAH_Z
+                        (iVar9,*(undefined4 *)(iVar9 + 0x134),local_40);
+      uVar7 = _va__YAPADPBDZZ(0xffffffff82098fc4,
+                              *(undefined4 *)((int)&PTR_s__zero_82d76818 + (int)(uVar15 << 2)),
+                              *(undefined4 *)((int)&PTR_s__zero_82d76818 + (int)(uVar14 << 2)),
+                              *(undefined4 *)((int)&PTR_s__zero_82d76818 + (int)(uVar13 << 2)));
+      printf("%08x: %08x %-30s %s+0x%x\n",(ulonglong)*(uint *)(iVar9 + 0x134),
+             (ulonglong)*(uint *)(iVar9 + 0x130),uVar7,uVar8,(ulonglong)local_40[0]);
+    }
+    if (uVar15 != 0) {
+      *(uint *)((iVar5 + 0x52) * 4 + iVar9) =
+           *(uint *)((iVar1 + 0x52) * 4 + iVar9) >> (*(uint *)((iVar6 + 0x52) * 4 + iVar9) & 0x1f);
+    }
+    _Mipster_ReadWord__YA_NPAUMipsterState__IPAI_Z
+              (iVar9,*(undefined4 *)(iVar9 + 0x138),iVar9 + 0x130);
+    iVar1 = *(int *)(iVar9 + 0x138);
+    *(int *)(iVar9 + 0x138) = iVar1 + 4;
+    *(int *)(iVar9 + 0x134) = iVar1;
+    __restgprlr_27();
+    return;
+  case 7:
+    if ((*(uint *)(iVar9 + 0x124) & 1) != 0) {
+      uVar8 = _Mipster_LookupAddress__YAPBDPBUMipsterState__IPAH_Z
+                        (iVar9,*(undefined4 *)(iVar9 + 0x134),local_40);
+      uVar7 = _va__YAPADPBDZZ(0xffffffff82098fb4,
+                              *(undefined4 *)((int)&PTR_s__zero_82d76818 + (int)(uVar15 << 2)),
+                              *(undefined4 *)((int)&PTR_s__zero_82d76818 + (int)(uVar14 << 2)),
+                              *(undefined4 *)((int)&PTR_s__zero_82d76818 + (int)(uVar13 << 2)));
+      printf("%08x: %08x %-30s %s+0x%x\n",(ulonglong)*(uint *)(iVar9 + 0x134),
+             (ulonglong)*(uint *)(iVar9 + 0x130),uVar7,uVar8,(ulonglong)local_40[0]);
+    }
+    if (uVar15 != 0) {
+      *(int *)((iVar5 + 0x52) * 4 + iVar9) =
+           *(int *)((iVar1 + 0x52) * 4 + iVar9) >> (*(uint *)((iVar6 + 0x52) * 4 + iVar9) & 0x1f);
+    }
+    _Mipster_ReadWord__YA_NPAUMipsterState__IPAI_Z
+              (iVar9,*(undefined4 *)(iVar9 + 0x138),iVar9 + 0x130);
+    iVar1 = *(int *)(iVar9 + 0x138);
+    *(int *)(iVar9 + 0x138) = iVar1 + 4;
+    *(int *)(iVar9 + 0x134) = iVar1;
+    __restgprlr_27();
+    return;
+  case 8:
+    if ((*(uint *)(iVar9 + 0x124) & 1) != 0) {
+      uVar8 = _Mipster_LookupAddress__YAPBDPBUMipsterState__IPAH_Z
+                        (iVar9,*(undefined4 *)(iVar9 + 0x134),local_40);
+      uVar7 = _va__YAPADPBDZZ(0xffffffff82098f8c,
+                              *(undefined4 *)((int)&PTR_s__zero_82d76818 + (int)(uVar13 << 2)));
+      printf("%08x: %08x %-30s %s+0x%x\n",(ulonglong)*(uint *)(iVar9 + 0x134),
+             (ulonglong)*(uint *)(iVar9 + 0x130),uVar7,uVar8,(ulonglong)local_40[0]);
+    }
+    uVar4 = *(undefined4 *)((iVar6 + 0x52) * 4 + iVar9);
+    _Mipster_ReadWord__YA_NPAUMipsterState__IPAI_Z
+              (iVar9,*(undefined4 *)(iVar9 + 0x138),iVar9 + 0x130);
+    uVar10 = *(undefined4 *)(iVar9 + 0x138);
+    *(undefined4 *)(iVar9 + 0x138) = uVar4;
+    *(undefined4 *)(iVar9 + 0x134) = uVar10;
+    __restgprlr_27();
+    return;
+  case 9:
+    if ((*(uint *)(iVar9 + 0x124) & 1) != 0) {
+      uVar8 = _Mipster_LookupAddress__YAPBDPBUMipsterState__IPAH_Z
+                        (iVar9,*(undefined4 *)(iVar9 + 0x134),local_40);
+      uVar7 = _va__YAPADPBDZZ(0xffffffff82098f80,
+                              *(undefined4 *)((int)&PTR_s__zero_82d76818 + (int)(uVar15 << 2)),
+                              *(undefined4 *)((int)&PTR_s__zero_82d76818 + (int)(uVar13 << 2)));
+      printf("%08x: %08x %-30s %s+0x%x\n",(ulonglong)*(uint *)(iVar9 + 0x134),
+             (ulonglong)*(uint *)(iVar9 + 0x130),uVar7,uVar8,(ulonglong)local_40[0]);
+    }
+    if (uVar15 != 0) {
+      *(int *)((iVar5 + 0x52) * 4 + iVar9) = *(int *)(iVar9 + 0x138) + 4;
+    }
+    uVar4 = *(undefined4 *)((iVar6 + 0x52) * 4 + iVar9);
+    _Mipster_ReadWord__YA_NPAUMipsterState__IPAI_Z
+              (iVar9,*(undefined4 *)(iVar9 + 0x138),iVar9 + 0x130);
+    uVar10 = *(undefined4 *)(iVar9 + 0x138);
+    *(undefined4 *)(iVar9 + 0x138) = uVar4;
+    *(undefined4 *)(iVar9 + 0x134) = uVar10;
+    __restgprlr_27();
+    return;
+  case 10:
+    if ((*(uint *)(iVar9 + 0x124) & 1) != 0) {
+      uVar8 = _Mipster_LookupAddress__YAPBDPBUMipsterState__IPAH_Z
+                        (iVar9,*(undefined4 *)(iVar9 + 0x134),local_40);
+      uVar7 = _va__YAPADPBDZZ(0xffffffff82098f44,
+                              *(undefined4 *)((int)&PTR_s__zero_82d76818 + (int)(uVar15 << 2)),
+                              *(undefined4 *)((int)&PTR_s__zero_82d76818 + (int)(uVar13 << 2)),
+                              *(undefined4 *)((int)&PTR_s__zero_82d76818 + (int)(uVar14 << 2)));
+      printf("%08x: %08x %-30s %s+0x%x\n",(ulonglong)*(uint *)(iVar9 + 0x134),
+             (ulonglong)*(uint *)(iVar9 + 0x130),uVar7,uVar8,(ulonglong)local_40[0]);
+    }
+    if ((*(int *)((iVar1 + 0x52) * 4 + iVar9) == 0) && (uVar15 != 0)) {
+      *(undefined4 *)((iVar5 + 0x52) * 4 + iVar9) = *(undefined4 *)((iVar6 + 0x52) * 4 + iVar9);
+    }
+    _Mipster_ReadWord__YA_NPAUMipsterState__IPAI_Z
+              (iVar9,*(undefined4 *)(iVar9 + 0x138),iVar9 + 0x130);
+    iVar1 = *(int *)(iVar9 + 0x138);
+    *(int *)(iVar9 + 0x138) = iVar1 + 4;
+    *(int *)(iVar9 + 0x134) = iVar1;
+    __restgprlr_27();
+    return;
+  case 0xb:
+    if ((*(uint *)(iVar9 + 0x124) & 1) != 0) {
+      uVar8 = _Mipster_LookupAddress__YAPBDPBUMipsterState__IPAH_Z
+                        (iVar9,*(undefined4 *)(iVar9 + 0x134),local_40);
+      uVar7 = _va__YAPADPBDZZ(0xffffffff82098f34,
+                              *(undefined4 *)((int)&PTR_s__zero_82d76818 + (int)(uVar15 << 2)),
+                              *(undefined4 *)((int)&PTR_s__zero_82d76818 + (int)(uVar13 << 2)),
+                              *(undefined4 *)((int)&PTR_s__zero_82d76818 + (int)(uVar14 << 2)));
+      printf("%08x: %08x %-30s %s+0x%x\n",(ulonglong)*(uint *)(iVar9 + 0x134),
+             (ulonglong)*(uint *)(iVar9 + 0x130),uVar7,uVar8,(ulonglong)local_40[0]);
+    }
+    if ((*(int *)((iVar1 + 0x52) * 4 + iVar9) != 0) && (uVar15 != 0)) {
+      *(undefined4 *)((iVar5 + 0x52) * 4 + iVar9) = *(undefined4 *)((iVar6 + 0x52) * 4 + iVar9);
+    }
+    _Mipster_ReadWord__YA_NPAUMipsterState__IPAI_Z
+              (iVar9,*(undefined4 *)(iVar9 + 0x138),iVar9 + 0x130);
+    iVar1 = *(int *)(iVar9 + 0x138);
+    *(int *)(iVar9 + 0x138) = iVar1 + 4;
+    *(int *)(iVar9 + 0x134) = iVar1;
+    __restgprlr_27();
+    return;
+  case 0xc:
+    if ((*(uint *)(iVar9 + 0x124) & 1) != 0) {
+      uVar8 = _Mipster_LookupAddress__YAPBDPBUMipsterState__IPAH_Z
+                        (iVar9,*(undefined4 *)(iVar9 + 0x134),local_40);
+      uVar7 = _va__YAPADPBDZZ(0xffffffff82098f54,*(undefined4 *)(iVar9 + 0x150));
+      printf("%08x: %08x %-30s %s+0x%x\n",(ulonglong)*(uint *)(iVar9 + 0x134),
+             (ulonglong)*(uint *)(iVar9 + 0x130),uVar7,uVar8,(ulonglong)local_40[0]);
+    }
+    uVar10 = _Mipster_Syscall__YAIPAUMipsterState__IIIII_Z
+                       (iVar9,*(undefined4 *)(iVar9 + 0x150),*(undefined4 *)(iVar9 + 0x158),
+                        *(undefined4 *)(iVar9 + 0x15c),*(undefined4 *)(iVar9 + 0x160),
+                        *(undefined4 *)(iVar9 + 0x164));
+    *(undefined4 *)(iVar9 + 0x150) = uVar10;
+    _Mipster_ReadWord__YA_NPAUMipsterState__IPAI_Z
+              (iVar9,*(undefined4 *)(iVar9 + 0x138),iVar9 + 0x130);
+    iVar1 = *(int *)(iVar9 + 0x138);
+    *(int *)(iVar9 + 0x138) = iVar1 + 4;
+    *(int *)(iVar9 + 0x134) = iVar1;
+    __restgprlr_27();
+    return;
+  case 0x10:
+    if ((*(uint *)(iVar9 + 0x124) & 1) != 0) {
+      uVar8 = _Mipster_LookupAddress__YAPBDPBUMipsterState__IPAH_Z
+                        (iVar9,*(undefined4 *)(iVar9 + 0x134),local_40);
+      uVar7 = _va__YAPADPBDZZ(0xffffffff82099018,
+                              *(undefined4 *)((int)&PTR_s__zero_82d76818 + (int)(uVar15 << 2)));
+      printf("%08x: %08x %-30s %s+0x%x\n",(ulonglong)*(uint *)(iVar9 + 0x134),
+             (ulonglong)*(uint *)(iVar9 + 0x130),uVar7,uVar8,(ulonglong)local_40[0]);
+    }
+    if (uVar15 != 0) {
+      *(undefined4 *)((iVar5 + 0x52) * 4 + iVar9) = *(undefined4 *)(iVar9 + 0x140);
+    }
+    _Mipster_ReadWord__YA_NPAUMipsterState__IPAI_Z
+              (iVar9,*(undefined4 *)(iVar9 + 0x138),iVar9 + 0x130);
+    iVar1 = *(int *)(iVar9 + 0x138);
+    *(int *)(iVar9 + 0x138) = iVar1 + 4;
+    *(int *)(iVar9 + 0x134) = iVar1;
+    __restgprlr_27();
+    return;
+  case 0x12:
+    if ((*(uint *)(iVar9 + 0x124) & 1) != 0) {
+      uVar8 = _Mipster_LookupAddress__YAPBDPBUMipsterState__IPAH_Z
+                        (iVar9,*(undefined4 *)(iVar9 + 0x134),local_40);
+      uVar7 = _va__YAPADPBDZZ(0xffffffff82099010,
+                              *(undefined4 *)((int)&PTR_s__zero_82d76818 + (int)(uVar15 << 2)));
+      printf("%08x: %08x %-30s %s+0x%x\n",(ulonglong)*(uint *)(iVar9 + 0x134),
+             (ulonglong)*(uint *)(iVar9 + 0x130),uVar7,uVar8,(ulonglong)local_40[0]);
+    }
+    if (uVar15 != 0) {
+      *(undefined4 *)((iVar5 + 0x52) * 4 + iVar9) = *(undefined4 *)(iVar9 + 0x144);
+    }
+    _Mipster_ReadWord__YA_NPAUMipsterState__IPAI_Z
+              (iVar9,*(undefined4 *)(iVar9 + 0x138),iVar9 + 0x130);
+    iVar1 = *(int *)(iVar9 + 0x138);
+    *(int *)(iVar9 + 0x138) = iVar1 + 4;
+    *(int *)(iVar9 + 0x134) = iVar1;
+    __restgprlr_27();
+    return;
+  case 0x18:
+    if ((*(uint *)(iVar9 + 0x124) & 1) != 0) {
+      uVar8 = _Mipster_LookupAddress__YAPBDPBUMipsterState__IPAH_Z
+                        (iVar9,*(undefined4 *)(iVar9 + 0x134),local_40);
+      uVar7 = _va__YAPADPBDZZ(0xffffffff82099004,
+                              *(undefined4 *)((int)&PTR_s__zero_82d76818 + (int)(uVar13 << 2)),
+                              *(undefined4 *)((int)&PTR_s__zero_82d76818 + (int)(uVar14 << 2)));
+      printf("%08x: %08x %-30s %s+0x%x\n",(ulonglong)*(uint *)(iVar9 + 0x134),
+             (ulonglong)*(uint *)(iVar9 + 0x130),uVar7,uVar8,(ulonglong)local_40[0]);
+    }
+    *(longlong *)(iVar9 + 0x140) =
+         (longlong)*(int *)((iVar1 + 0x52) * 4 + iVar9) *
+         (longlong)*(int *)((iVar6 + 0x52) * 4 + iVar9);
+    _Mipster_ReadWord__YA_NPAUMipsterState__IPAI_Z
+              (iVar9,*(undefined4 *)(iVar9 + 0x138),iVar9 + 0x130);
+    iVar1 = *(int *)(iVar9 + 0x138);
+    *(int *)(iVar9 + 0x138) = iVar1 + 4;
+    *(int *)(iVar9 + 0x134) = iVar1;
+    __restgprlr_27();
+    return;
+  case 0x19:
+    if ((*(uint *)(iVar9 + 0x124) & 1) != 0) {
+      uVar8 = _Mipster_LookupAddress__YAPBDPBUMipsterState__IPAH_Z
+                        (iVar9,*(undefined4 *)(iVar9 + 0x134),local_40);
+      uVar7 = _va__YAPADPBDZZ(0xffffffff82098ff4,
+                              *(undefined4 *)((int)&PTR_s__zero_82d76818 + (int)(uVar13 << 2)),
+                              *(undefined4 *)((int)&PTR_s__zero_82d76818 + (int)(uVar14 << 2)));
+      printf("%08x: %08x %-30s %s+0x%x\n",(ulonglong)*(uint *)(iVar9 + 0x134),
+             (ulonglong)*(uint *)(iVar9 + 0x130),uVar7,uVar8,(ulonglong)local_40[0]);
+    }
+    *(ulonglong *)(iVar9 + 0x140) =
+         (ulonglong)*(uint *)((iVar1 + 0x52) * 4 + iVar9) *
+         (ulonglong)*(uint *)((iVar6 + 0x52) * 4 + iVar9);
+    _Mipster_ReadWord__YA_NPAUMipsterState__IPAI_Z
+              (iVar9,*(undefined4 *)(iVar9 + 0x138),iVar9 + 0x130);
+    iVar1 = *(int *)(iVar9 + 0x138);
+    *(int *)(iVar9 + 0x138) = iVar1 + 4;
+    *(int *)(iVar9 + 0x134) = iVar1;
+    __restgprlr_27();
+    return;
+  case 0x1a:
+    if ((*(uint *)(iVar9 + 0x124) & 1) != 0) {
+      uVar8 = _Mipster_LookupAddress__YAPBDPBUMipsterState__IPAH_Z
+                        (iVar9,*(undefined4 *)(iVar9 + 0x134),local_40);
+      uVar7 = _va__YAPADPBDZZ(0xffffffff8209902c,
+                              *(undefined4 *)((int)&PTR_s__zero_82d76818 + (int)(uVar13 << 2)),
+                              *(undefined4 *)((int)&PTR_s__zero_82d76818 + (int)(uVar14 << 2)));
+      printf("%08x: %08x %-30s %s+0x%x\n",(ulonglong)*(uint *)(iVar9 + 0x134),
+             (ulonglong)*(uint *)(iVar9 + 0x130),uVar7,uVar8,(ulonglong)local_40[0]);
+    }
+    iVar5 = (iVar1 + 0x52) * 4;
+    iVar1 = (iVar6 + 0x52) * 4;
+    *(int *)(iVar9 + 0x144) = *(int *)(iVar1 + iVar9) / *(int *)(iVar5 + iVar9);
+    iVar1 = *(int *)(iVar1 + iVar9);
+    iVar6 = *(int *)(iVar5 + iVar9);
+    *(int *)(iVar9 + 0x140) = iVar1 - (iVar1 / iVar6) * iVar6;
+    _Mipster_ReadWord__YA_NPAUMipsterState__IPAI_Z
+              (iVar9,*(undefined4 *)(iVar9 + 0x138),iVar9 + 0x130);
+    iVar1 = *(int *)(iVar9 + 0x138);
+    *(int *)(iVar9 + 0x138) = iVar1 + 4;
+    *(int *)(iVar9 + 0x134) = iVar1;
+    __restgprlr_27();
+    return;
+  case 0x1b:
+    if ((*(uint *)(iVar9 + 0x124) & 1) != 0) {
+      uVar8 = _Mipster_LookupAddress__YAPBDPBUMipsterState__IPAH_Z
+                        (iVar9,*(undefined4 *)(iVar9 + 0x134),local_40);
+      uVar7 = _va__YAPADPBDZZ(0xffffffff82099020,
+                              *(undefined4 *)((int)&PTR_s__zero_82d76818 + (int)(uVar13 << 2)),
+                              *(undefined4 *)((int)&PTR_s__zero_82d76818 + (int)(uVar14 << 2)));
+      printf("%08x: %08x %-30s %s+0x%x\n",(ulonglong)*(uint *)(iVar9 + 0x134),
+             (ulonglong)*(uint *)(iVar9 + 0x130),uVar7,uVar8,(ulonglong)local_40[0]);
+    }
+    iVar1 = (iVar1 + 0x52) * 4;
+    iVar6 = (iVar6 + 0x52) * 4;
+    *(uint *)(iVar9 + 0x144) = *(uint *)(iVar6 + iVar9) / *(uint *)(iVar1 + iVar9);
+    uVar2 = *(uint *)(iVar6 + iVar9);
+    uVar3 = *(uint *)(iVar1 + iVar9);
+    *(uint *)(iVar9 + 0x140) = uVar2 - (uVar2 / uVar3) * uVar3;
+    _Mipster_ReadWord__YA_NPAUMipsterState__IPAI_Z
+              (iVar9,*(undefined4 *)(iVar9 + 0x138),iVar9 + 0x130);
+    iVar1 = *(int *)(iVar9 + 0x138);
+    *(int *)(iVar9 + 0x138) = iVar1 + 4;
+    *(int *)(iVar9 + 0x134) = iVar1;
+    __restgprlr_27();
+    return;
+  case 0x20:
+  case 0x21:
+    if ((*(uint *)(iVar9 + 0x124) & 1) != 0) {
+      uVar8 = _Mipster_LookupAddress__YAPBDPBUMipsterState__IPAH_Z
+                        (iVar9,*(undefined4 *)(iVar9 + 0x134),local_40);
+      uVar7 = _va__YAPADPBDZZ(0xffffffff82099078,
+                              *(undefined4 *)((int)&PTR_s__zero_82d76818 + (int)(uVar15 << 2)),
+                              *(undefined4 *)((int)&PTR_s__zero_82d76818 + (int)(uVar13 << 2)),
+                              *(undefined4 *)((int)&PTR_s__zero_82d76818 + (int)(uVar14 << 2)));
+      printf("%08x: %08x %-30s %s+0x%x\n",(ulonglong)*(uint *)(iVar9 + 0x134),
+             (ulonglong)*(uint *)(iVar9 + 0x130),uVar7,uVar8,(ulonglong)local_40[0]);
+    }
+    if (uVar15 != 0) {
+      *(int *)((iVar5 + 0x52) * 4 + iVar9) =
+           *(int *)((iVar1 + 0x52) * 4 + iVar9) + *(int *)((iVar6 + 0x52) * 4 + iVar9);
+    }
+    _Mipster_ReadWord__YA_NPAUMipsterState__IPAI_Z
+              (iVar9,*(undefined4 *)(iVar9 + 0x138),iVar9 + 0x130);
+    iVar1 = *(int *)(iVar9 + 0x138);
+    *(int *)(iVar9 + 0x138) = iVar1 + 4;
+    *(int *)(iVar9 + 0x134) = iVar1;
+    __restgprlr_27();
+    return;
+  case 0x22:
+  case 0x23:
+    if ((*(uint *)(iVar9 + 0x124) & 1) != 0) {
+      uVar8 = _Mipster_LookupAddress__YAPBDPBUMipsterState__IPAH_Z
+                        (iVar9,*(undefined4 *)(iVar9 + 0x134),local_40);
+      uVar7 = _va__YAPADPBDZZ(0xffffffff82098f94,
+                              *(undefined4 *)((int)&PTR_s__zero_82d76818 + (int)(uVar15 << 2)),
+                              *(undefined4 *)((int)&PTR_s__zero_82d76818 + (int)(uVar13 << 2)),
+                              *(undefined4 *)((int)&PTR_s__zero_82d76818 + (int)(uVar14 << 2)));
+      printf("%08x: %08x %-30s %s+0x%x\n",(ulonglong)*(uint *)(iVar9 + 0x134),
+             (ulonglong)*(uint *)(iVar9 + 0x130),uVar7,uVar8,(ulonglong)local_40[0]);
+    }
+    if (uVar15 != 0) {
+      *(int *)((iVar5 + 0x52) * 4 + iVar9) =
+           *(int *)((iVar6 + 0x52) * 4 + iVar9) - *(int *)((iVar1 + 0x52) * 4 + iVar9);
+    }
+    _Mipster_ReadWord__YA_NPAUMipsterState__IPAI_Z
+              (iVar9,*(undefined4 *)(iVar9 + 0x138),iVar9 + 0x130);
+    iVar1 = *(int *)(iVar9 + 0x138);
+    *(int *)(iVar9 + 0x138) = iVar1 + 4;
+    *(int *)(iVar9 + 0x134) = iVar1;
+    __restgprlr_27();
+    return;
+  case 0x24:
+    if ((*(uint *)(iVar9 + 0x124) & 1) != 0) {
+      uVar8 = _Mipster_LookupAddress__YAPBDPBUMipsterState__IPAH_Z
+                        (iVar9,*(undefined4 *)(iVar9 + 0x134),local_40);
+      uVar7 = _va__YAPADPBDZZ(0xffffffff82099068,
+                              *(undefined4 *)((int)&PTR_s__zero_82d76818 + (int)(uVar15 << 2)),
+                              *(undefined4 *)((int)&PTR_s__zero_82d76818 + (int)(uVar13 << 2)),
+                              *(undefined4 *)((int)&PTR_s__zero_82d76818 + (int)(uVar14 << 2)));
+      printf("%08x: %08x %-30s %s+0x%x\n",(ulonglong)*(uint *)(iVar9 + 0x134),
+             (ulonglong)*(uint *)(iVar9 + 0x130),uVar7,uVar8,(ulonglong)local_40[0]);
+    }
+    if (uVar15 != 0) {
+      *(uint *)((iVar5 + 0x52) * 4 + iVar9) =
+           *(uint *)((iVar1 + 0x52) * 4 + iVar9) & *(uint *)((iVar6 + 0x52) * 4 + iVar9);
+    }
+    _Mipster_ReadWord__YA_NPAUMipsterState__IPAI_Z
+              (iVar9,*(undefined4 *)(iVar9 + 0x138),iVar9 + 0x130);
+    iVar1 = *(int *)(iVar9 + 0x138);
+    *(int *)(iVar9 + 0x138) = iVar1 + 4;
+    *(int *)(iVar9 + 0x134) = iVar1;
+    __restgprlr_27();
+    return;
+  case 0x25:
+    if ((*(uint *)(iVar9 + 0x124) & 1) != 0) {
+      uVar8 = _Mipster_LookupAddress__YAPBDPBUMipsterState__IPAH_Z
+                        (iVar9,*(undefined4 *)(iVar9 + 0x134),local_40);
+      uVar7 = _va__YAPADPBDZZ(0xffffffff82099058,
+                              *(undefined4 *)((int)&PTR_s__zero_82d76818 + (int)(uVar15 << 2)),
+                              *(undefined4 *)((int)&PTR_s__zero_82d76818 + (int)(uVar13 << 2)),
+                              *(undefined4 *)((int)&PTR_s__zero_82d76818 + (int)(uVar14 << 2)));
+      printf("%08x: %08x %-30s %s+0x%x\n",(ulonglong)*(uint *)(iVar9 + 0x134),
+             (ulonglong)*(uint *)(iVar9 + 0x130),uVar7,uVar8,(ulonglong)local_40[0]);
+    }
+    if (uVar15 != 0) {
+      *(uint *)((iVar5 + 0x52) * 4 + iVar9) =
+           *(uint *)((iVar1 + 0x52) * 4 + iVar9) | *(uint *)((iVar6 + 0x52) * 4 + iVar9);
+    }
+    _Mipster_ReadWord__YA_NPAUMipsterState__IPAI_Z
+              (iVar9,*(undefined4 *)(iVar9 + 0x138),iVar9 + 0x130);
+    iVar1 = *(int *)(iVar9 + 0x138);
+    *(int *)(iVar9 + 0x138) = iVar1 + 4;
+    *(int *)(iVar9 + 0x134) = iVar1;
+    __restgprlr_27();
+    return;
+  case 0x26:
+    if ((*(uint *)(iVar9 + 0x124) & 1) != 0) {
+      uVar8 = _Mipster_LookupAddress__YAPBDPBUMipsterState__IPAH_Z
+                        (iVar9,*(undefined4 *)(iVar9 + 0x134),local_40);
+      uVar7 = _va__YAPADPBDZZ(0xffffffff82099048,
+                              *(undefined4 *)((int)&PTR_s__zero_82d76818 + (int)(uVar15 << 2)),
+                              *(undefined4 *)((int)&PTR_s__zero_82d76818 + (int)(uVar13 << 2)),
+                              *(undefined4 *)((int)&PTR_s__zero_82d76818 + (int)(uVar14 << 2)));
+      printf("%08x: %08x %-30s %s+0x%x\n",(ulonglong)*(uint *)(iVar9 + 0x134),
+             (ulonglong)*(uint *)(iVar9 + 0x130),uVar7,uVar8,(ulonglong)local_40[0]);
+    }
+    if (uVar15 != 0) {
+      *(uint *)((iVar5 + 0x52) * 4 + iVar9) =
+           *(uint *)((iVar1 + 0x52) * 4 + iVar9) ^ *(uint *)((iVar6 + 0x52) * 4 + iVar9);
+    }
+    _Mipster_ReadWord__YA_NPAUMipsterState__IPAI_Z
+              (iVar9,*(undefined4 *)(iVar9 + 0x138),iVar9 + 0x130);
+    iVar1 = *(int *)(iVar9 + 0x138);
+    *(int *)(iVar9 + 0x138) = iVar1 + 4;
+    *(int *)(iVar9 + 0x134) = iVar1;
+    __restgprlr_27();
+    return;
+  case 0x27:
+    if ((*(uint *)(iVar9 + 0x124) & 1) != 0) {
+      uVar8 = _Mipster_LookupAddress__YAPBDPBUMipsterState__IPAH_Z
+                        (iVar9,*(undefined4 *)(iVar9 + 0x134),local_40);
+      uVar7 = _va__YAPADPBDZZ(0xffffffff82099038,
+                              *(undefined4 *)((int)&PTR_s__zero_82d76818 + (int)(uVar15 << 2)),
+                              *(undefined4 *)((int)&PTR_s__zero_82d76818 + (int)(uVar13 << 2)),
+                              *(undefined4 *)((int)&PTR_s__zero_82d76818 + (int)(uVar14 << 2)));
+      printf("%08x: %08x %-30s %s+0x%x\n",(ulonglong)*(uint *)(iVar9 + 0x134),
+             (ulonglong)*(uint *)(iVar9 + 0x130),uVar7,uVar8,(ulonglong)local_40[0]);
+    }
+    if (uVar15 != 0) {
+      *(uint *)((iVar5 + 0x52) * 4 + iVar9) =
+           ~(*(uint *)((iVar1 + 0x52) * 4 + iVar9) | *(uint *)((iVar6 + 0x52) * 4 + iVar9));
+    }
+    _Mipster_ReadWord__YA_NPAUMipsterState__IPAI_Z
+              (iVar9,*(undefined4 *)(iVar9 + 0x138),iVar9 + 0x130);
+    iVar1 = *(int *)(iVar9 + 0x138);
+    *(int *)(iVar9 + 0x138) = iVar1 + 4;
+    *(int *)(iVar9 + 0x134) = iVar1;
+    __restgprlr_27();
+    return;
+  case 0x2a:
+    break;
+  case 0x2b:
+    if ((*(uint *)(iVar9 + 0x124) & 1) != 0) {
+      uVar8 = _Mipster_LookupAddress__YAPBDPBUMipsterState__IPAH_Z
+                        (iVar9,*(undefined4 *)(iVar9 + 0x134),local_40);
+      uVar7 = _va__YAPADPBDZZ(0xffffffff82098f60,
+                              *(undefined4 *)((int)&PTR_s__zero_82d76818 + (int)(uVar15 << 2)),
+                              *(undefined4 *)((int)&PTR_s__zero_82d76818 + (int)(uVar13 << 2)),
+                              *(undefined4 *)((int)&PTR_s__zero_82d76818 + (int)(uVar14 << 2)));
+      printf("%08x: %08x %-30s %s+0x%x\n",(ulonglong)*(uint *)(iVar9 + 0x134),
+             (ulonglong)*(uint *)(iVar9 + 0x130),uVar7,uVar8,(ulonglong)local_40[0]);
+    }
+    if (*(uint *)((iVar6 + 0x52) * 4 + iVar9) < *(uint *)((iVar1 + 0x52) * 4 + iVar9)) {
+      if (uVar15 == 0) goto LAB_825bf7bc;
+      uVar10 = 1;
+    }
+    else {
+      if (uVar15 == 0) goto LAB_825bf7bc;
+      uVar10 = 0;
+    }
+    *(undefined4 *)((iVar5 + 0x52) * 4 + iVar9) = uVar10;
+LAB_825bf7bc:
+    _Mipster_ReadWord__YA_NPAUMipsterState__IPAI_Z
+              (iVar9,*(undefined4 *)(iVar9 + 0x138),iVar9 + 0x130);
+    iVar1 = *(int *)(iVar9 + 0x138);
+    *(int *)(iVar9 + 0x138) = iVar1 + 4;
+    *(int *)(iVar9 + 0x134) = iVar1;
+    __restgprlr_27();
+    return;
+  case 0x34:
+    if ((*(uint *)(iVar9 + 0x124) & 1) != 0) {
+      uVar8 = _Mipster_LookupAddress__YAPBDPBUMipsterState__IPAH_Z
+                        (iVar9,*(undefined4 *)(iVar9 + 0x134),local_40);
+      uVar7 = _va__YAPADPBDZZ(0xffffffff82098f28,
+                              *(undefined4 *)((int)&PTR_s__zero_82d76818 + (int)(uVar13 << 2)),
+                              *(undefined4 *)((int)&PTR_s__zero_82d76818 + (int)(uVar14 << 2)));
+      printf("%08x: %08x %-30s %s+0x%x\n",(ulonglong)*(uint *)(iVar9 + 0x134),
+             (ulonglong)*(uint *)(iVar9 + 0x130),uVar7,uVar8,(ulonglong)local_40[0]);
+    }
+    if (*(int *)((iVar1 + 0x52) * 4 + iVar9) == *(int *)((iVar6 + 0x52) * 4 + iVar9)) {
+      *(undefined1 *)(iVar9 + 0x128) = 1;
+      _Com_Printf__YAXHPBDZZ(0x2c,0xffffffff82098f20);
+    }
+    _Mipster_ReadWord__YA_NPAUMipsterState__IPAI_Z
+              (iVar9,*(undefined4 *)(iVar9 + 0x138),iVar9 + 0x130);
+    iVar1 = *(int *)(iVar9 + 0x138);
+    *(int *)(iVar9 + 0x138) = iVar1 + 4;
+    *(int *)(iVar9 + 0x134) = iVar1;
+    __restgprlr_27();
+    return;
+  }
+  if ((*(uint *)(iVar9 + 0x124) & 1) != 0) {
+    uVar8 = _Mipster_LookupAddress__YAPBDPBUMipsterState__IPAH_Z
+                      (iVar9,*(undefined4 *)(iVar9 + 0x134),local_40);
+    uVar7 = _va__YAPADPBDZZ(0xffffffff82098f70,
+                            *(undefined4 *)((int)&PTR_s__zero_82d76818 + (int)(uVar15 << 2)),
+                            *(undefined4 *)((int)&PTR_s__zero_82d76818 + (int)(uVar13 << 2)),
+                            *(undefined4 *)((int)&PTR_s__zero_82d76818 + (int)(uVar14 << 2)));
+    printf("%08x: %08x %-30s %s+0x%x\n",(ulonglong)*(uint *)(iVar9 + 0x134),
+           (ulonglong)*(uint *)(iVar9 + 0x130),uVar7,uVar8,(ulonglong)local_40[0]);
+  }
+  if (*(int *)((iVar6 + 0x52) * 4 + iVar9) < *(int *)((iVar1 + 0x52) * 4 + iVar9)) {
+    if (uVar15 == 0) goto LAB_825bf6d8;
+    uVar10 = 1;
+  }
+  else {
+    if (uVar15 == 0) goto LAB_825bf6d8;
+    uVar10 = 0;
+  }
+  *(undefined4 *)((iVar5 + 0x52) * 4 + iVar9) = uVar10;
+LAB_825bf6d8:
+  _Mipster_ReadWord__YA_NPAUMipsterState__IPAI_Z(iVar9,*(undefined4 *)(iVar9 + 0x138),iVar9 + 0x130)
+  ;
+  iVar1 = *(int *)(iVar9 + 0x138);
+  *(int *)(iVar9 + 0x138) = iVar1 + 4;
+  *(int *)(iVar9 + 0x134) = iVar1;
+  __restgprlr_27();
+  return;
 }
 
 
 // 825BFB40  ?ExecuteJ@@YAXPAUMipsterState@@I@Z  (line unknown)
 
-void _ExecuteJ__YAXPAUMipsterState__I_Z(void)
+void _ExecuteJ__YAXPAUMipsterState__I_Z(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined4 uVar1;
+  int iVar2;
+  ulonglong uVar3;
+  ulonglong uVar4;
+  int iVar7;
+  undefined8 uVar5;
+  undefined8 uVar6;
+  uint local_30 [12];
+  
+  iVar7 = __savegprlr_29();
+  uVar3 = (param_2 & 0xffffffff) >> 0x1a;
+  uVar4 = (param_2 & 0x3ffffff) << 2 | (ulonglong)*(uint *)(iVar7 + 0x138) & 0xf0000000;
+  if (uVar3 == 3) {
+    if ((*(uint *)(iVar7 + 0x124) & 1) != 0) {
+      uVar5 = _Mipster_LookupAddress__YAPBDPBUMipsterState__IPAH_Z
+                        (iVar7,*(undefined4 *)(iVar7 + 0x134),local_30);
+      uVar6 = _va__YAPADPBDZZ(0xffffffff820990a0,uVar4);
+      printf("%08x: %08x %-30s %s+0x%x\n",(ulonglong)*(uint *)(iVar7 + 0x134),
+             (ulonglong)*(uint *)(iVar7 + 0x130),uVar6,uVar5,(ulonglong)local_30[0]);
+    }
+    *(int *)(iVar7 + 0x1c4) = *(int *)(iVar7 + 0x138) + 4;
+    _Mipster_ReadWord__YA_NPAUMipsterState__IPAI_Z(iVar7,*(int *)(iVar7 + 0x138),iVar7 + 0x130);
+    uVar1 = *(undefined4 *)(iVar7 + 0x138);
+    *(int *)(iVar7 + 0x138) = (int)uVar4;
+    *(undefined4 *)(iVar7 + 0x134) = uVar1;
+    __restgprlr_29();
+    return;
+  }
+  if (uVar3 == 2) {
+    if ((*(uint *)(iVar7 + 0x124) & 1) != 0) {
+      uVar5 = _Mipster_LookupAddress__YAPBDPBUMipsterState__IPAH_Z
+                        (iVar7,*(undefined4 *)(iVar7 + 0x134),local_30);
+      uVar6 = _va__YAPADPBDZZ(0xffffffff82099098,uVar4);
+      printf("%08x: %08x %-30s %s+0x%x\n",(ulonglong)*(uint *)(iVar7 + 0x134),
+             (ulonglong)*(uint *)(iVar7 + 0x130),uVar6,uVar5,(ulonglong)local_30[0]);
+    }
+    _Mipster_ReadWord__YA_NPAUMipsterState__IPAI_Z
+              (iVar7,*(undefined4 *)(iVar7 + 0x138),iVar7 + 0x130);
+    uVar1 = *(undefined4 *)(iVar7 + 0x138);
+    *(int *)(iVar7 + 0x138) = (int)uVar4;
+    *(undefined4 *)(iVar7 + 0x134) = uVar1;
+    __restgprlr_29();
+    return;
+  }
+  uVar5 = _va__YAPADPBDZZ(0xffffffff82099088);
+  printf("%08x: %08x %s *** STUB ***\n",(ulonglong)*(uint *)(iVar7 + 0x134),
+         (ulonglong)*(uint *)(iVar7 + 0x130),uVar5);
+  _Mipster_ReadWord__YA_NPAUMipsterState__IPAI_Z(iVar7,*(undefined4 *)(iVar7 + 0x138),iVar7 + 0x130)
+  ;
+  iVar2 = *(int *)(iVar7 + 0x138);
+  *(int *)(iVar7 + 0x138) = iVar2 + 4;
+  *(int *)(iVar7 + 0x134) = iVar2;
+  __restgprlr_29();
+  return;
 }
 
 
 // 825BFCB8  ?ExecuteCOP1S@@YAXPAUMipsterState@@IIII@Z  (line unknown)
 
-void _ExecuteCOP1S__YAXPAUMipsterState__IIII_Z(void)
+void _ExecuteCOP1S__YAXPAUMipsterState__IIII_Z
+               (undefined8 param_1,ulonglong param_2,ulonglong param_3,ulonglong param_4,
+               ulonglong param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_25();
+  ulonglong uVar1;
+  uint uVar2;
+  int iVar5;
+  undefined8 uVar3;
+  undefined8 uVar4;
+  int iVar6;
+  ulonglong uVar7;
+  uint uVar8;
+  ulonglong uVar9;
+  ulonglong uVar10;
+  double dVar11;
+  double _X;
+  uint local_60 [24];
+  
+  iVar5 = __savegprlr_25();
+  if ((param_2 & 0x30) == 0x30) {
+    uVar1 = (param_5 & 0xffffffff) >> 2;
+    if ((*(uint *)(iVar5 + 0x124) & 1) != 0) {
+      uVar3 = _Mipster_LookupAddress__YAPBDPBUMipsterState__IPAH_Z
+                        (iVar5,*(undefined4 *)(iVar5 + 0x134),local_60);
+      uVar4 = _va__YAPADPBDZZ(0xffffffff82099150,
+                              *(undefined4 *)((int)&PTR_s_f_82d76918 + (int)((param_2 & 0xf) << 2)),
+                              uVar1,*(undefined4 *)
+                                     ((int)&PTR_s__f0_82d76898 + (int)((param_4 & 0xffffffff) << 2))
+                              ,*(undefined4 *)
+                                ((int)&PTR_s__f0_82d76898 + (int)((param_3 & 0xffffffff) << 2)));
+      printf("%08x: %08x %-30s %s+0x%x\n",(ulonglong)*(uint *)(iVar5 + 0x134),
+             (ulonglong)*(uint *)(iVar5 + 0x130),uVar4,uVar3,(ulonglong)local_60[0]);
+    }
+    _X = (double)*(float *)((int)((param_3 + 0x72 & 0xffffffff) << 2) + iVar5);
+    dVar11 = (double)*(float *)((int)((param_4 + 0x72 & 0xffffffff) << 2) + iVar5);
+    iVar6 = _isnan(_X);
+    if ((iVar6 == 0) && (iVar6 = _isnan(dVar11), iVar6 == 0)) {
+      uVar7 = 4;
+      if (_X <= dVar11) {
+        uVar7 = 0;
+      }
+      uVar9 = 2;
+      if (dVar11 != _X) {
+        uVar9 = 0;
+      }
+      uVar10 = 0;
+    }
+    else {
+      uVar7 = 0;
+      uVar9 = 0;
+      uVar10 = 1;
+    }
+    uVar2 = 1 << ((uint)uVar1 & 0x3f);
+    uVar8 = uVar2 | *(uint *)(iVar5 + 0x248);
+    if ((param_2 & 0xf & (uVar10 | uVar9 | uVar7)) == 0) {
+      uVar8 = *(uint *)(iVar5 + 0x248) & ~uVar2;
+    }
+    *(uint *)(iVar5 + 0x248) = uVar8;
+    _Mipster_ReadWord__YA_NPAUMipsterState__IPAI_Z
+              (iVar5,*(undefined4 *)(iVar5 + 0x138),iVar5 + 0x130);
+    iVar6 = *(int *)(iVar5 + 0x138);
+    *(int *)(iVar5 + 0x138) = iVar6 + 4;
+    *(int *)(iVar5 + 0x134) = iVar6;
+    __restgprlr_25();
+    return;
+  }
+  if ((param_2 & 0xffffffff) < 0xe) {
+    if ((param_2 & 0xffffffff) == 0xd) {
+      if ((*(uint *)(iVar5 + 0x124) & 1) != 0) {
+        uVar3 = _Mipster_LookupAddress__YAPBDPBUMipsterState__IPAH_Z
+                          (iVar5,*(undefined4 *)(iVar5 + 0x134),local_60);
+        uVar4 = _va__YAPADPBDZZ(0xffffffff820990dc,
+                                *(undefined4 *)
+                                 ((int)&PTR_s__f0_82d76898 + (int)((param_5 & 0xffffffff) << 2)),
+                                *(undefined4 *)
+                                 ((int)&PTR_s__f0_82d76898 + (int)((param_4 & 0xffffffff) << 2)));
+        printf("%08x: %08x %-30s %s+0x%x\n",(ulonglong)*(uint *)(iVar5 + 0x134),
+               (ulonglong)*(uint *)(iVar5 + 0x130),uVar4,uVar3,(ulonglong)local_60[0]);
+      }
+      dVar11 = (double)*(float *)((int)((param_4 + 0x72 & 0xffffffff) << 2) + iVar5);
+      if (0.0 <= dVar11) {
+        dVar11 = floor(dVar11);
+      }
+      else {
+        dVar11 = ceil(dVar11);
+      }
+      *(int *)((int)((param_5 + 0x72 & 0xffffffff) << 2) + iVar5) = (int)dVar11;
+      _Mipster_ReadWord__YA_NPAUMipsterState__IPAI_Z
+                (iVar5,*(undefined4 *)(iVar5 + 0x138),iVar5 + 0x130);
+      *(int *)(iVar5 + 0x134) = *(int *)(iVar5 + 0x138);
+      *(int *)(iVar5 + 0x138) = *(int *)(iVar5 + 0x138) + 4;
+      __restgprlr_25();
+      return;
+    }
+    if ((param_2 & 0xffffffff) < 7) {
+      if ((int)param_2 == 0) {
+        if ((*(uint *)(iVar5 + 0x124) & 1) != 0) {
+          uVar3 = _Mipster_LookupAddress__YAPBDPBUMipsterState__IPAH_Z
+                            (iVar5,*(undefined4 *)(iVar5 + 0x134),local_60);
+          uVar4 = _va__YAPADPBDZZ(0xffffffff8209912c,
+                                  *(undefined4 *)
+                                   ((int)&PTR_s__f0_82d76898 + (int)((param_5 & 0xffffffff) << 2)),
+                                  *(undefined4 *)
+                                   ((int)&PTR_s__f0_82d76898 + (int)((param_4 & 0xffffffff) << 2)),
+                                  *(undefined4 *)
+                                   ((int)&PTR_s__f0_82d76898 + (int)((param_3 & 0xffffffff) << 2)));
+          printf("%08x: %08x %-30s %s+0x%x\n",(ulonglong)*(uint *)(iVar5 + 0x134),
+                 (ulonglong)*(uint *)(iVar5 + 0x130),uVar4,uVar3,(ulonglong)local_60[0]);
+        }
+        *(float *)((int)((param_5 + 0x72 & 0xffffffff) << 2) + iVar5) =
+             *(float *)((int)((param_3 + 0x72 & 0xffffffff) << 2) + iVar5) +
+             *(float *)((int)((param_4 + 0x72 & 0xffffffff) << 2) + iVar5);
+        _Mipster_ReadWord__YA_NPAUMipsterState__IPAI_Z
+                  (iVar5,*(undefined4 *)(iVar5 + 0x138),iVar5 + 0x130);
+        *(int *)(iVar5 + 0x134) = *(int *)(iVar5 + 0x138);
+        *(int *)(iVar5 + 0x138) = *(int *)(iVar5 + 0x138) + 4;
+        __restgprlr_25();
+        return;
+      }
+      if (param_2 == 1) {
+        if ((*(uint *)(iVar5 + 0x124) & 1) != 0) {
+          uVar3 = _Mipster_LookupAddress__YAPBDPBUMipsterState__IPAH_Z
+                            (iVar5,*(undefined4 *)(iVar5 + 0x134),local_60);
+          uVar4 = _va__YAPADPBDZZ(0xffffffff82099118,
+                                  *(undefined4 *)
+                                   ((int)&PTR_s__f0_82d76898 + (int)((param_5 & 0xffffffff) << 2)),
+                                  *(undefined4 *)
+                                   ((int)&PTR_s__f0_82d76898 + (int)((param_4 & 0xffffffff) << 2)),
+                                  *(undefined4 *)
+                                   ((int)&PTR_s__f0_82d76898 + (int)((param_3 & 0xffffffff) << 2)));
+          printf("%08x: %08x %-30s %s+0x%x\n",(ulonglong)*(uint *)(iVar5 + 0x134),
+                 (ulonglong)*(uint *)(iVar5 + 0x130),uVar4,uVar3,(ulonglong)local_60[0]);
+        }
+        *(float *)((int)((param_5 + 0x72 & 0xffffffff) << 2) + iVar5) =
+             *(float *)((int)((param_4 + 0x72 & 0xffffffff) << 2) + iVar5) -
+             *(float *)((int)((param_3 + 0x72 & 0xffffffff) << 2) + iVar5);
+        _Mipster_ReadWord__YA_NPAUMipsterState__IPAI_Z
+                  (iVar5,*(undefined4 *)(iVar5 + 0x138),iVar5 + 0x130);
+        *(int *)(iVar5 + 0x134) = *(int *)(iVar5 + 0x138);
+        *(int *)(iVar5 + 0x138) = *(int *)(iVar5 + 0x138) + 4;
+        __restgprlr_25();
+        return;
+      }
+      if (param_2 == 2) {
+        if ((*(uint *)(iVar5 + 0x124) & 1) != 0) {
+          uVar3 = _Mipster_LookupAddress__YAPBDPBUMipsterState__IPAH_Z
+                            (iVar5,*(undefined4 *)(iVar5 + 0x134),local_60);
+          uVar4 = _va__YAPADPBDZZ(0xffffffff82099104,
+                                  *(undefined4 *)
+                                   ((int)&PTR_s__f0_82d76898 + (int)((param_5 & 0xffffffff) << 2)),
+                                  *(undefined4 *)
+                                   ((int)&PTR_s__f0_82d76898 + (int)((param_4 & 0xffffffff) << 2)),
+                                  *(undefined4 *)
+                                   ((int)&PTR_s__f0_82d76898 + (int)((param_3 & 0xffffffff) << 2)));
+          printf("%08x: %08x %-30s %s+0x%x\n",(ulonglong)*(uint *)(iVar5 + 0x134),
+                 (ulonglong)*(uint *)(iVar5 + 0x130),uVar4,uVar3,(ulonglong)local_60[0]);
+        }
+        *(float *)((int)((param_5 + 0x72 & 0xffffffff) << 2) + iVar5) =
+             *(float *)((int)((param_3 + 0x72 & 0xffffffff) << 2) + iVar5) *
+             *(float *)((int)((param_4 + 0x72 & 0xffffffff) << 2) + iVar5);
+        _Mipster_ReadWord__YA_NPAUMipsterState__IPAI_Z
+                  (iVar5,*(undefined4 *)(iVar5 + 0x138),iVar5 + 0x130);
+        *(int *)(iVar5 + 0x134) = *(int *)(iVar5 + 0x138);
+        *(int *)(iVar5 + 0x138) = *(int *)(iVar5 + 0x138) + 4;
+        __restgprlr_25();
+        return;
+      }
+      if (param_2 == 3) {
+        if ((*(uint *)(iVar5 + 0x124) & 1) != 0) {
+          uVar3 = _Mipster_LookupAddress__YAPBDPBUMipsterState__IPAH_Z
+                            (iVar5,*(undefined4 *)(iVar5 + 0x134),local_60);
+          uVar4 = _va__YAPADPBDZZ(0xffffffff820990f0,
+                                  *(undefined4 *)
+                                   ((int)&PTR_s__f0_82d76898 + (int)((param_5 & 0xffffffff) << 2)),
+                                  *(undefined4 *)
+                                   ((int)&PTR_s__f0_82d76898 + (int)((param_4 & 0xffffffff) << 2)),
+                                  *(undefined4 *)
+                                   ((int)&PTR_s__f0_82d76898 + (int)((param_3 & 0xffffffff) << 2)));
+          printf("%08x: %08x %-30s %s+0x%x\n",(ulonglong)*(uint *)(iVar5 + 0x134),
+                 (ulonglong)*(uint *)(iVar5 + 0x130),uVar4,uVar3,(ulonglong)local_60[0]);
+        }
+        *(float *)((int)((param_5 + 0x72 & 0xffffffff) << 2) + iVar5) =
+             *(float *)((int)((param_4 + 0x72 & 0xffffffff) << 2) + iVar5) /
+             *(float *)((int)((param_3 + 0x72 & 0xffffffff) << 2) + iVar5);
+        _Mipster_ReadWord__YA_NPAUMipsterState__IPAI_Z
+                  (iVar5,*(undefined4 *)(iVar5 + 0x138),iVar5 + 0x130);
+        iVar6 = *(int *)(iVar5 + 0x138);
+        *(int *)(iVar5 + 0x138) = iVar6 + 4;
+        *(int *)(iVar5 + 0x134) = iVar6;
+        __restgprlr_25();
+        return;
+      }
+      if ((param_2 != 4) && (param_2 != 5)) {
+        if ((*(uint *)(iVar5 + 0x124) & 1) != 0) {
+          uVar3 = _Mipster_LookupAddress__YAPBDPBUMipsterState__IPAH_Z
+                            (iVar5,*(undefined4 *)(iVar5 + 0x134),local_60);
+          uVar4 = _va__YAPADPBDZZ(0xffffffff82099140,
+                                  *(undefined4 *)
+                                   ((int)&PTR_s__f0_82d76898 + (int)((param_5 & 0xffffffff) << 2)),
+                                  *(undefined4 *)
+                                   ((int)&PTR_s__f0_82d76898 + (int)((param_4 & 0xffffffff) << 2)));
+          printf("%08x: %08x %-30s %s+0x%x\n",(ulonglong)*(uint *)(iVar5 + 0x134),
+                 (ulonglong)*(uint *)(iVar5 + 0x130),uVar4,uVar3,(ulonglong)local_60[0]);
+        }
+        *(undefined4 *)((int)((param_5 + 0x72 & 0xffffffff) << 2) + iVar5) =
+             *(undefined4 *)((int)((param_4 + 0x72 & 0xffffffff) << 2) + iVar5);
+        _Mipster_ReadWord__YA_NPAUMipsterState__IPAI_Z
+                  (iVar5,*(undefined4 *)(iVar5 + 0x138),iVar5 + 0x130);
+        *(int *)(iVar5 + 0x134) = *(int *)(iVar5 + 0x138);
+        *(int *)(iVar5 + 0x138) = *(int *)(iVar5 + 0x138) + 4;
+        __restgprlr_25();
+        return;
+      }
+    }
+LAB_825c0374:
+    uVar3 = _va__YAPADPBDZZ(0xffffffff820990c8);
+    printf("%08x: %08x %s *** STUB ***\n",(ulonglong)*(uint *)(iVar5 + 0x134),
+           (ulonglong)*(uint *)(iVar5 + 0x130),uVar3);
+    _Mipster_ReadWord__YA_NPAUMipsterState__IPAI_Z
+              (iVar5,*(undefined4 *)(iVar5 + 0x138),iVar5 + 0x130);
+    iVar6 = *(int *)(iVar5 + 0x138);
+    *(int *)(iVar5 + 0x138) = iVar6 + 4;
+    *(int *)(iVar5 + 0x134) = iVar6;
+    __restgprlr_25();
+    return;
+  }
+  if ((param_2 & 0xffffffff) == 0x21) {
+    if ((*(uint *)(iVar5 + 0x124) & 1) != 0) {
+      uVar3 = _Mipster_LookupAddress__YAPBDPBUMipsterState__IPAH_Z
+                        (iVar5,*(undefined4 *)(iVar5 + 0x134),local_60);
+      uVar4 = _va__YAPADPBDZZ(0xffffffff820990a8,
+                              *(undefined4 *)
+                               ((int)&PTR_s__f0_82d76898 + (int)((param_5 & 0xffffffff) << 2)),
+                              *(undefined4 *)
+                               ((int)&PTR_s__f0_82d76898 + (int)((param_4 & 0xffffffff) << 2)));
+      printf("%08x: %08x %-30s %s+0x%x\n",(ulonglong)*(uint *)(iVar5 + 0x134),
+             (ulonglong)*(uint *)(iVar5 + 0x130),uVar4,uVar3,(ulonglong)local_60[0]);
+    }
+    *(double *)((int)((param_5 + 0x72 & 0xffffffff) << 2) + iVar5) =
+         (double)*(float *)((int)((param_4 + 0x72 & 0xffffffff) << 2) + iVar5);
+  }
+  else {
+    if ((param_2 & 0xffffffff) != 0x24) goto LAB_825c0374;
+    if ((*(uint *)(iVar5 + 0x124) & 1) != 0) {
+      uVar3 = _Mipster_LookupAddress__YAPBDPBUMipsterState__IPAH_Z
+                        (iVar5,*(undefined4 *)(iVar5 + 0x134),local_60);
+      uVar4 = _va__YAPADPBDZZ(0xffffffff820990b8,
+                              *(undefined4 *)
+                               ((int)&PTR_s__f0_82d76898 + (int)((param_5 & 0xffffffff) << 2)),
+                              *(undefined4 *)
+                               ((int)&PTR_s__f0_82d76898 + (int)((param_4 & 0xffffffff) << 2)));
+      printf("%08x: %08x %-30s %s+0x%x\n",(ulonglong)*(uint *)(iVar5 + 0x134),
+             (ulonglong)*(uint *)(iVar5 + 0x130),uVar4,uVar3,(ulonglong)local_60[0]);
+    }
+    *(int *)((int)((param_5 + 0x72 & 0xffffffff) << 2) + iVar5) =
+         (int)*(float *)((int)((param_4 + 0x72 & 0xffffffff) << 2) + iVar5);
+  }
+  _Mipster_ReadWord__YA_NPAUMipsterState__IPAI_Z(iVar5,*(undefined4 *)(iVar5 + 0x138),iVar5 + 0x130)
+  ;
+  iVar6 = *(int *)(iVar5 + 0x138);
+  *(int *)(iVar5 + 0x138) = iVar6 + 4;
+  *(int *)(iVar5 + 0x134) = iVar6;
+  __restgprlr_25();
+  return;
 }
 
 
 // 825C0520  ?ExecuteCOP1D@@YAXPAUMipsterState@@IIII@Z  (line unknown)
 
-void _ExecuteCOP1D__YAXPAUMipsterState__IIII_Z(void)
+void _ExecuteCOP1D__YAXPAUMipsterState__IIII_Z
+               (undefined8 param_1,ulonglong param_2,ulonglong param_3,ulonglong param_4,
+               ulonglong param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_25();
+  ulonglong uVar1;
+  uint uVar2;
+  int iVar5;
+  undefined8 uVar3;
+  undefined8 uVar4;
+  int iVar6;
+  ulonglong uVar7;
+  uint uVar8;
+  ulonglong uVar9;
+  ulonglong uVar10;
+  double dVar11;
+  double _X;
+  uint local_60 [24];
+  
+  iVar5 = __savegprlr_25();
+  if ((param_2 & 0x30) == 0x30) {
+    uVar1 = (param_5 & 0xffffffff) >> 2;
+    if ((*(uint *)(iVar5 + 0x124) & 1) != 0) {
+      uVar3 = _Mipster_LookupAddress__YAPBDPBUMipsterState__IPAH_Z
+                        (iVar5,*(undefined4 *)(iVar5 + 0x134),local_60);
+      uVar4 = _va__YAPADPBDZZ(0xffffffff8209920c,
+                              *(undefined4 *)((int)&PTR_s_f_82d76918 + (int)((param_2 & 0xf) << 2)),
+                              uVar1,*(undefined4 *)
+                                     ((int)&PTR_s__f0_82d76898 + (int)((param_4 & 0xffffffff) << 2))
+                              ,*(undefined4 *)
+                                ((int)&PTR_s__f0_82d76898 + (int)((param_3 & 0xffffffff) << 2)));
+      printf("%08x: %08x %-30s %s+0x%x\n",(ulonglong)*(uint *)(iVar5 + 0x134),
+             (ulonglong)*(uint *)(iVar5 + 0x130),uVar4,uVar3,(ulonglong)local_60[0]);
+    }
+    _X = *(double *)((int)((param_3 + 0x72 & 0xffffffff) << 2) + iVar5);
+    dVar11 = *(double *)((int)((param_4 + 0x72 & 0xffffffff) << 2) + iVar5);
+    iVar6 = _isnan(_X);
+    if ((iVar6 == 0) && (iVar6 = _isnan(dVar11), iVar6 == 0)) {
+      uVar7 = 4;
+      if (_X <= dVar11) {
+        uVar7 = 0;
+      }
+      uVar9 = 2;
+      if (dVar11 != _X) {
+        uVar9 = 0;
+      }
+      uVar10 = 0;
+    }
+    else {
+      uVar7 = 0;
+      uVar9 = 0;
+      uVar10 = 1;
+    }
+    uVar2 = 1 << ((uint)uVar1 & 0x3f);
+    uVar8 = uVar2 | *(uint *)(iVar5 + 0x248);
+    if ((param_2 & 0xf & (uVar10 | uVar9 | uVar7)) == 0) {
+      uVar8 = *(uint *)(iVar5 + 0x248) & ~uVar2;
+    }
+    *(uint *)(iVar5 + 0x248) = uVar8;
+    _Mipster_ReadWord__YA_NPAUMipsterState__IPAI_Z
+              (iVar5,*(undefined4 *)(iVar5 + 0x138),iVar5 + 0x130);
+    iVar6 = *(int *)(iVar5 + 0x138);
+    *(int *)(iVar5 + 0x138) = iVar6 + 4;
+    *(int *)(iVar5 + 0x134) = iVar6;
+    __restgprlr_25();
+    return;
+  }
+  if ((param_2 & 0xffffffff) < 0xe) {
+    if ((param_2 & 0xffffffff) == 0xd) {
+      if ((*(uint *)(iVar5 + 0x124) & 1) != 0) {
+        uVar3 = _Mipster_LookupAddress__YAPBDPBUMipsterState__IPAH_Z
+                          (iVar5,*(undefined4 *)(iVar5 + 0x134),local_60);
+        uVar4 = _va__YAPADPBDZZ(0xffffffff82099198,
+                                *(undefined4 *)
+                                 ((int)&PTR_s__f0_82d76898 + (int)((param_5 & 0xffffffff) << 2)),
+                                *(undefined4 *)
+                                 ((int)&PTR_s__f0_82d76898 + (int)((param_4 & 0xffffffff) << 2)));
+        printf("%08x: %08x %-30s %s+0x%x\n",(ulonglong)*(uint *)(iVar5 + 0x134),
+               (ulonglong)*(uint *)(iVar5 + 0x130),uVar4,uVar3,(ulonglong)local_60[0]);
+      }
+      dVar11 = *(double *)((int)((param_4 + 0x72 & 0xffffffff) << 2) + iVar5);
+      if (0.0 <= dVar11) {
+        dVar11 = floor(dVar11);
+      }
+      else {
+        dVar11 = ceil(dVar11);
+      }
+      *(int *)((int)((param_5 + 0x72 & 0xffffffff) << 2) + iVar5) = (int)dVar11;
+      _Mipster_ReadWord__YA_NPAUMipsterState__IPAI_Z
+                (iVar5,*(undefined4 *)(iVar5 + 0x138),iVar5 + 0x130);
+      *(int *)(iVar5 + 0x134) = *(int *)(iVar5 + 0x138);
+      *(int *)(iVar5 + 0x138) = *(int *)(iVar5 + 0x138) + 4;
+      __restgprlr_25();
+      return;
+    }
+    if ((param_2 & 0xffffffff) < 7) {
+      if ((int)param_2 == 0) {
+        if ((*(uint *)(iVar5 + 0x124) & 1) != 0) {
+          uVar3 = _Mipster_LookupAddress__YAPBDPBUMipsterState__IPAH_Z
+                            (iVar5,*(undefined4 *)(iVar5 + 0x134),local_60);
+          uVar4 = _va__YAPADPBDZZ(0xffffffff820991e8,
+                                  *(undefined4 *)
+                                   ((int)&PTR_s__f0_82d76898 + (int)((param_5 & 0xffffffff) << 2)),
+                                  *(undefined4 *)
+                                   ((int)&PTR_s__f0_82d76898 + (int)((param_4 & 0xffffffff) << 2)),
+                                  *(undefined4 *)
+                                   ((int)&PTR_s__f0_82d76898 + (int)((param_3 & 0xffffffff) << 2)));
+          printf("%08x: %08x %-30s %s+0x%x\n",(ulonglong)*(uint *)(iVar5 + 0x134),
+                 (ulonglong)*(uint *)(iVar5 + 0x130),uVar4,uVar3,(ulonglong)local_60[0]);
+        }
+        *(double *)((int)((param_5 + 0x72 & 0xffffffff) << 2) + iVar5) =
+             *(double *)((int)((param_3 + 0x72 & 0xffffffff) << 2) + iVar5) +
+             *(double *)((int)((param_4 + 0x72 & 0xffffffff) << 2) + iVar5);
+        _Mipster_ReadWord__YA_NPAUMipsterState__IPAI_Z
+                  (iVar5,*(undefined4 *)(iVar5 + 0x138),iVar5 + 0x130);
+        iVar6 = *(int *)(iVar5 + 0x138);
+        *(int *)(iVar5 + 0x138) = iVar6 + 4;
+        *(int *)(iVar5 + 0x134) = iVar6;
+        __restgprlr_25();
+        return;
+      }
+      if (param_2 == 1) {
+        if ((*(uint *)(iVar5 + 0x124) & 1) != 0) {
+          uVar3 = _Mipster_LookupAddress__YAPBDPBUMipsterState__IPAH_Z
+                            (iVar5,*(undefined4 *)(iVar5 + 0x134),local_60);
+          uVar4 = _va__YAPADPBDZZ(0xffffffff820991d4,
+                                  *(undefined4 *)
+                                   ((int)&PTR_s__f0_82d76898 + (int)((param_5 & 0xffffffff) << 2)),
+                                  *(undefined4 *)
+                                   ((int)&PTR_s__f0_82d76898 + (int)((param_4 & 0xffffffff) << 2)),
+                                  *(undefined4 *)
+                                   ((int)&PTR_s__f0_82d76898 + (int)((param_3 & 0xffffffff) << 2)));
+          printf("%08x: %08x %-30s %s+0x%x\n",(ulonglong)*(uint *)(iVar5 + 0x134),
+                 (ulonglong)*(uint *)(iVar5 + 0x130),uVar4,uVar3,(ulonglong)local_60[0]);
+        }
+        *(double *)((int)((param_5 + 0x72 & 0xffffffff) << 2) + iVar5) =
+             *(double *)((int)((param_4 + 0x72 & 0xffffffff) << 2) + iVar5) -
+             *(double *)((int)((param_3 + 0x72 & 0xffffffff) << 2) + iVar5);
+        _Mipster_ReadWord__YA_NPAUMipsterState__IPAI_Z
+                  (iVar5,*(undefined4 *)(iVar5 + 0x138),iVar5 + 0x130);
+        *(int *)(iVar5 + 0x134) = *(int *)(iVar5 + 0x138);
+        *(int *)(iVar5 + 0x138) = *(int *)(iVar5 + 0x138) + 4;
+        __restgprlr_25();
+        return;
+      }
+      if (param_2 == 2) {
+        if ((*(uint *)(iVar5 + 0x124) & 1) != 0) {
+          uVar3 = _Mipster_LookupAddress__YAPBDPBUMipsterState__IPAH_Z
+                            (iVar5,*(undefined4 *)(iVar5 + 0x134),local_60);
+          uVar4 = _va__YAPADPBDZZ(0xffffffff820991c0,
+                                  *(undefined4 *)
+                                   ((int)&PTR_s__f0_82d76898 + (int)((param_5 & 0xffffffff) << 2)),
+                                  *(undefined4 *)
+                                   ((int)&PTR_s__f0_82d76898 + (int)((param_4 & 0xffffffff) << 2)),
+                                  *(undefined4 *)
+                                   ((int)&PTR_s__f0_82d76898 + (int)((param_3 & 0xffffffff) << 2)));
+          printf("%08x: %08x %-30s %s+0x%x\n",(ulonglong)*(uint *)(iVar5 + 0x134),
+                 (ulonglong)*(uint *)(iVar5 + 0x130),uVar4,uVar3,(ulonglong)local_60[0]);
+        }
+        *(double *)((int)((param_5 + 0x72 & 0xffffffff) << 2) + iVar5) =
+             *(double *)((int)((param_3 + 0x72 & 0xffffffff) << 2) + iVar5) *
+             *(double *)((int)((param_4 + 0x72 & 0xffffffff) << 2) + iVar5);
+        _Mipster_ReadWord__YA_NPAUMipsterState__IPAI_Z
+                  (iVar5,*(undefined4 *)(iVar5 + 0x138),iVar5 + 0x130);
+        *(int *)(iVar5 + 0x134) = *(int *)(iVar5 + 0x138);
+        *(int *)(iVar5 + 0x138) = *(int *)(iVar5 + 0x138) + 4;
+        __restgprlr_25();
+        return;
+      }
+      if (param_2 == 3) {
+        if ((*(uint *)(iVar5 + 0x124) & 1) != 0) {
+          uVar3 = _Mipster_LookupAddress__YAPBDPBUMipsterState__IPAH_Z
+                            (iVar5,*(undefined4 *)(iVar5 + 0x134),local_60);
+          uVar4 = _va__YAPADPBDZZ(0xffffffff820991ac,
+                                  *(undefined4 *)
+                                   ((int)&PTR_s__f0_82d76898 + (int)((param_5 & 0xffffffff) << 2)),
+                                  *(undefined4 *)
+                                   ((int)&PTR_s__f0_82d76898 + (int)((param_4 & 0xffffffff) << 2)),
+                                  *(undefined4 *)
+                                   ((int)&PTR_s__f0_82d76898 + (int)((param_3 & 0xffffffff) << 2)));
+          printf("%08x: %08x %-30s %s+0x%x\n",(ulonglong)*(uint *)(iVar5 + 0x134),
+                 (ulonglong)*(uint *)(iVar5 + 0x130),uVar4,uVar3,(ulonglong)local_60[0]);
+        }
+        *(double *)((int)((param_5 + 0x72 & 0xffffffff) << 2) + iVar5) =
+             *(double *)((int)((param_4 + 0x72 & 0xffffffff) << 2) + iVar5) /
+             *(double *)((int)((param_3 + 0x72 & 0xffffffff) << 2) + iVar5);
+        _Mipster_ReadWord__YA_NPAUMipsterState__IPAI_Z
+                  (iVar5,*(undefined4 *)(iVar5 + 0x138),iVar5 + 0x130);
+        iVar6 = *(int *)(iVar5 + 0x138);
+        *(int *)(iVar5 + 0x138) = iVar6 + 4;
+        *(int *)(iVar5 + 0x134) = iVar6;
+        __restgprlr_25();
+        return;
+      }
+      if ((param_2 != 4) && (param_2 != 5)) {
+        if ((*(uint *)(iVar5 + 0x124) & 1) != 0) {
+          uVar3 = _Mipster_LookupAddress__YAPBDPBUMipsterState__IPAH_Z
+                            (iVar5,*(undefined4 *)(iVar5 + 0x134),local_60);
+          uVar4 = _va__YAPADPBDZZ(0xffffffff820991fc,
+                                  *(undefined4 *)
+                                   ((int)&PTR_s__f0_82d76898 + (int)((param_5 & 0xffffffff) << 2)),
+                                  *(undefined4 *)
+                                   ((int)&PTR_s__f0_82d76898 + (int)((param_4 & 0xffffffff) << 2)));
+          printf("%08x: %08x %-30s %s+0x%x\n",(ulonglong)*(uint *)(iVar5 + 0x134),
+                 (ulonglong)*(uint *)(iVar5 + 0x130),uVar4,uVar3,(ulonglong)local_60[0]);
+        }
+        *(undefined4 *)((int)((param_5 + 0x72 & 0xffffffff) << 2) + iVar5) =
+             *(undefined4 *)((int)((param_4 + 0x72 & 0xffffffff) << 2) + iVar5);
+        *(undefined4 *)((int)((param_5 + 0x73 & 0xffffffff) << 2) + iVar5) =
+             *(undefined4 *)((int)((param_4 + 0x73 & 0xffffffff) << 2) + iVar5);
+        _Mipster_ReadWord__YA_NPAUMipsterState__IPAI_Z
+                  (iVar5,*(undefined4 *)(iVar5 + 0x138),iVar5 + 0x130);
+        iVar6 = *(int *)(iVar5 + 0x138);
+        *(int *)(iVar5 + 0x138) = iVar6 + 4;
+        *(int *)(iVar5 + 0x134) = iVar6;
+        __restgprlr_25();
+        return;
+      }
+    }
+LAB_825c0bf0:
+    uVar3 = _va__YAPADPBDZZ(0xffffffff82099184);
+    printf("%08x: %08x %s *** STUB ***\n",(ulonglong)*(uint *)(iVar5 + 0x134),
+           (ulonglong)*(uint *)(iVar5 + 0x130),uVar3);
+    _Mipster_ReadWord__YA_NPAUMipsterState__IPAI_Z
+              (iVar5,*(undefined4 *)(iVar5 + 0x138),iVar5 + 0x130);
+    iVar6 = *(int *)(iVar5 + 0x138);
+    *(int *)(iVar5 + 0x138) = iVar6 + 4;
+    *(int *)(iVar5 + 0x134) = iVar6;
+    __restgprlr_25();
+    return;
+  }
+  if ((param_2 & 0xffffffff) == 0x20) {
+    if ((*(uint *)(iVar5 + 0x124) & 1) != 0) {
+      uVar3 = _Mipster_LookupAddress__YAPBDPBUMipsterState__IPAH_Z
+                        (iVar5,*(undefined4 *)(iVar5 + 0x134),local_60);
+      uVar4 = _va__YAPADPBDZZ(0xffffffff82099164,
+                              *(undefined4 *)
+                               ((int)&PTR_s__f0_82d76898 + (int)((param_5 & 0xffffffff) << 2)),
+                              *(undefined4 *)
+                               ((int)&PTR_s__f0_82d76898 + (int)((param_4 & 0xffffffff) << 2)));
+      printf("%08x: %08x %-30s %s+0x%x\n",(ulonglong)*(uint *)(iVar5 + 0x134),
+             (ulonglong)*(uint *)(iVar5 + 0x130),uVar4,uVar3,(ulonglong)local_60[0]);
+    }
+    *(float *)((int)((param_5 + 0x72 & 0xffffffff) << 2) + iVar5) =
+         (float)*(double *)((int)((param_4 + 0x72 & 0xffffffff) << 2) + iVar5);
+  }
+  else {
+    if ((param_2 & 0xffffffff) != 0x24) goto LAB_825c0bf0;
+    if ((*(uint *)(iVar5 + 0x124) & 1) != 0) {
+      uVar3 = _Mipster_LookupAddress__YAPBDPBUMipsterState__IPAH_Z
+                        (iVar5,*(undefined4 *)(iVar5 + 0x134),local_60);
+      uVar4 = _va__YAPADPBDZZ(0xffffffff82099174,
+                              *(undefined4 *)
+                               ((int)&PTR_s__f0_82d76898 + (int)((param_5 & 0xffffffff) << 2)),
+                              *(undefined4 *)
+                               ((int)&PTR_s__f0_82d76898 + (int)((param_4 & 0xffffffff) << 2)));
+      printf("%08x: %08x %-30s %s+0x%x\n",(ulonglong)*(uint *)(iVar5 + 0x134),
+             (ulonglong)*(uint *)(iVar5 + 0x130),uVar4,uVar3,(ulonglong)local_60[0]);
+    }
+    *(int *)((int)((param_5 + 0x72 & 0xffffffff) << 2) + iVar5) =
+         (int)*(double *)((int)((param_4 + 0x72 & 0xffffffff) << 2) + iVar5);
+  }
+  _Mipster_ReadWord__YA_NPAUMipsterState__IPAI_Z(iVar5,*(undefined4 *)(iVar5 + 0x138),iVar5 + 0x130)
+  ;
+  iVar6 = *(int *)(iVar5 + 0x138);
+  *(int *)(iVar5 + 0x138) = iVar6 + 4;
+  *(int *)(iVar5 + 0x134) = iVar6;
+  __restgprlr_25();
+  return;
 }
 
 
 // 825C0DA0  ?ExecuteCOP1W@@YAXPAUMipsterState@@IIII@Z  (line unknown)
 
-void _ExecuteCOP1W__YAXPAUMipsterState__IIII_Z(void)
+void _ExecuteCOP1W__YAXPAUMipsterState__IIII_Z
+               (undefined8 param_1,ulonglong param_2,ulonglong param_3,ulonglong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  int iVar1;
+  int iVar4;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  longlong local_30 [6];
+  
+  iVar4 = __savegprlr_28();
+  if ((param_2 & 0xffffffff) == 0x20) {
+    if ((*(uint *)(iVar4 + 0x124) & 1) != 0) {
+      uVar2 = _Mipster_LookupAddress__YAPBDPBUMipsterState__IPAH_Z
+                        (iVar4,*(undefined4 *)(iVar4 + 0x134),local_30);
+      uVar3 = _va__YAPADPBDZZ(0xffffffff82099220,
+                              *(undefined4 *)
+                               ((int)&PTR_s__f0_82d76898 + (int)((param_4 & 0xffffffff) << 2)),
+                              *(undefined4 *)
+                               ((int)&PTR_s__f0_82d76898 + (int)((param_3 & 0xffffffff) << 2)));
+      printf("%08x: %08x %-30s %s+0x%x\n",(ulonglong)*(uint *)(iVar4 + 0x134),
+             (ulonglong)*(uint *)(iVar4 + 0x130),uVar3,uVar2,(ulonglong)local_30[0]._0_4_);
+    }
+    local_30[0] = (longlong)*(int *)((int)((param_3 + 0x72 & 0xffffffff) << 2) + iVar4);
+    *(float *)((int)((param_4 + 0x72 & 0xffffffff) << 2) + iVar4) = (float)local_30[0];
+  }
+  else {
+    if ((param_2 & 0xffffffff) != 0x21) {
+      uVar2 = _va__YAPADPBDZZ(0xffffffff82099240);
+      printf("%08x: %08x %s *** STUB ***\n",(ulonglong)*(uint *)(iVar4 + 0x134),
+             (ulonglong)*(uint *)(iVar4 + 0x130),uVar2);
+      _Mipster_ReadWord__YA_NPAUMipsterState__IPAI_Z
+                (iVar4,*(undefined4 *)(iVar4 + 0x138),iVar4 + 0x130);
+      iVar1 = *(int *)(iVar4 + 0x138);
+      *(int *)(iVar4 + 0x138) = iVar1 + 4;
+      *(int *)(iVar4 + 0x134) = iVar1;
+      __restgprlr_28();
+      return;
+    }
+    if ((*(uint *)(iVar4 + 0x124) & 1) != 0) {
+      uVar2 = _Mipster_LookupAddress__YAPBDPBUMipsterState__IPAH_Z
+                        (iVar4,*(undefined4 *)(iVar4 + 0x134),local_30);
+      uVar3 = _va__YAPADPBDZZ(0xffffffff82099230,
+                              *(undefined4 *)
+                               ((int)&PTR_s__f0_82d76898 + (int)((param_4 & 0xffffffff) << 2)),
+                              *(undefined4 *)
+                               ((int)&PTR_s__f0_82d76898 + (int)((param_3 & 0xffffffff) << 2)));
+      printf("%08x: %08x %-30s %s+0x%x\n",(ulonglong)*(uint *)(iVar4 + 0x134),
+             (ulonglong)*(uint *)(iVar4 + 0x130),uVar3,uVar2,(ulonglong)local_30[0]._0_4_);
+    }
+    local_30[0] = (longlong)*(int *)((int)((param_3 + 0x72 & 0xffffffff) << 2) + iVar4);
+    *(double *)((int)((param_4 + 0x72 & 0xffffffff) << 2) + iVar4) = (double)local_30[0];
+  }
+  _Mipster_ReadWord__YA_NPAUMipsterState__IPAI_Z(iVar4,*(undefined4 *)(iVar4 + 0x138),iVar4 + 0x130)
+  ;
+  iVar1 = *(int *)(iVar4 + 0x138);
+  *(int *)(iVar4 + 0x138) = iVar1 + 4;
+  *(int *)(iVar4 + 0x134) = iVar1;
+  __restgprlr_28();
+  return;
 }
 
 
 // 825C0F70  ?ExecuteCOP1@@YAXPAUMipsterState@@I@Z  (line unknown)
 
-void _ExecuteCOP1__YAXPAUMipsterState__I_Z(void)
+void _ExecuteCOP1__YAXPAUMipsterState__I_Z(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_26();
+  uint uVar1;
+  int iVar2;
+  int iVar5;
+  undefined8 uVar3;
+  undefined8 uVar4;
+  longlong lVar6;
+  ulonglong uVar7;
+  ulonglong uVar8;
+  uint local_40 [16];
+  
+  iVar5 = __savegprlr_26();
+  switch((uint)((param_2 & 0xffffffff) >> 0x15) & 0x1f) {
+  case 0:
+    uVar8 = (param_2 & 0xffffffff) >> 0x10 & 0x1f;
+    uVar7 = (param_2 & 0xffffffff) >> 0xb & 0x1f;
+    if ((*(uint *)(iVar5 + 0x124) & 1) != 0) {
+      uVar4 = _Mipster_LookupAddress__YAPBDPBUMipsterState__IPAH_Z
+                        (iVar5,*(undefined4 *)(iVar5 + 0x134),local_40);
+      uVar3 = _va__YAPADPBDZZ(0xffffffff82099274,
+                              *(undefined4 *)((int)&PTR_s__zero_82d76818 + (int)(uVar8 << 2)),
+                              *(undefined4 *)((int)&PTR_s__f0_82d76898 + (int)(uVar7 << 2)));
+      printf("%08x: %08x %-30s %s+0x%x\n",(ulonglong)*(uint *)(iVar5 + 0x134),
+             (ulonglong)*(uint *)(iVar5 + 0x130),uVar3,uVar4,(ulonglong)local_40[0]);
+    }
+    if (uVar8 != 0) {
+      *(undefined4 *)(((int)uVar8 + 0x52) * 4 + iVar5) =
+           *(undefined4 *)(((int)uVar7 + 0x72) * 4 + iVar5);
+    }
+    _Mipster_ReadWord__YA_NPAUMipsterState__IPAI_Z
+              (iVar5,*(undefined4 *)(iVar5 + 0x138),iVar5 + 0x130);
+    iVar2 = *(int *)(iVar5 + 0x138);
+    *(int *)(iVar5 + 0x138) = iVar2 + 4;
+    *(int *)(iVar5 + 0x134) = iVar2;
+    __restgprlr_26();
+    return;
+  default:
+    uVar4 = _va__YAPADPBDZZ(0xffffffff82099254);
+    printf("%08x: %08x %s *** STUB ***\n",(ulonglong)*(uint *)(iVar5 + 0x134),
+           (ulonglong)*(uint *)(iVar5 + 0x130),uVar4);
+    _Mipster_ReadWord__YA_NPAUMipsterState__IPAI_Z
+              (iVar5,*(undefined4 *)(iVar5 + 0x138),iVar5 + 0x130);
+    iVar2 = *(int *)(iVar5 + 0x138);
+    *(int *)(iVar5 + 0x138) = iVar2 + 4;
+    *(int *)(iVar5 + 0x134) = iVar2;
+    break;
+  case 4:
+    uVar8 = (param_2 & 0xffffffff) >> 0x10 & 0x1f;
+    uVar7 = (param_2 & 0xffffffff) >> 0xb & 0x1f;
+    if ((*(uint *)(iVar5 + 0x124) & 1) != 0) {
+      uVar4 = _Mipster_LookupAddress__YAPBDPBUMipsterState__IPAH_Z
+                        (iVar5,*(undefined4 *)(iVar5 + 0x134),local_40);
+      uVar3 = _va__YAPADPBDZZ(0xffffffff82099280,
+                              *(undefined4 *)((int)&PTR_s__zero_82d76818 + (int)(uVar8 << 2)),
+                              *(undefined4 *)((int)&PTR_s__f0_82d76898 + (int)(uVar7 << 2)));
+      printf("%08x: %08x %-30s %s+0x%x\n",(ulonglong)*(uint *)(iVar5 + 0x134),
+             (ulonglong)*(uint *)(iVar5 + 0x130),uVar3,uVar4,(ulonglong)local_40[0]);
+    }
+    *(undefined4 *)(((int)uVar7 + 0x72) * 4 + iVar5) =
+         *(undefined4 *)(((int)uVar8 + 0x52) * 4 + iVar5);
+    _Mipster_ReadWord__YA_NPAUMipsterState__IPAI_Z
+              (iVar5,*(undefined4 *)(iVar5 + 0x138),iVar5 + 0x130);
+    *(int *)(iVar5 + 0x134) = *(int *)(iVar5 + 0x138);
+    *(int *)(iVar5 + 0x138) = *(int *)(iVar5 + 0x138) + 4;
+    __restgprlr_26();
+    return;
+  case 8:
+    uVar8 = (param_2 & 0xffffffff) >> 0x12 & 7;
+    uVar7 = (param_2 & 0xffffffff) >> 0x10 & 1;
+    if ((*(uint *)(iVar5 + 0x124) & 1) != 0) {
+      uVar4 = _Mipster_LookupAddress__YAPBDPBUMipsterState__IPAH_Z
+                        (iVar5,*(undefined4 *)(iVar5 + 0x134),local_40);
+      uVar3 = _va__YAPADPBDZZ(0xffffffff82099264,(-(uVar7 != 0) & 0xeU) + 0x66,uVar8,
+                              (int)((param_2 & 0xffff) << 0x10) >> 0xe);
+      printf("%08x: %08x %-30s %s+0x%x\n",(ulonglong)*(uint *)(iVar5 + 0x134),
+             (ulonglong)*(uint *)(iVar5 + 0x130),uVar3,uVar4,(ulonglong)local_40[0]);
+    }
+    if (((ulonglong)(*(uint *)(iVar5 + 0x248) >> (int)uVar8) & 1) == uVar7) {
+      _SetPCRel__YAXPAUMipsterState__I_Z(iVar5,(int)((param_2 & 0xffff) << 0x10) >> 0xe);
+      __restgprlr_26();
+      return;
+    }
+    _Mipster_ReadWord__YA_NPAUMipsterState__IPAI_Z
+              (iVar5,*(undefined4 *)(iVar5 + 0x138),iVar5 + 0x130);
+    uVar1 = *(uint *)(iVar5 + 0x138);
+    lVar6 = (ulonglong)uVar1 + 4;
+    *(int *)(iVar5 + 0x138) = (int)lVar6;
+    *(uint *)(iVar5 + 0x134) = uVar1;
+    if (((param_2 & 0xffffffff) >> 0x11 & 1) != 0) {
+      _Mipster_ReadWord__YA_NPAUMipsterState__IPAI_Z(iVar5,lVar6,iVar5 + 0x130);
+      iVar2 = *(int *)(iVar5 + 0x138);
+      *(int *)(iVar5 + 0x138) = iVar2 + 4;
+      *(int *)(iVar5 + 0x134) = iVar2;
+      __restgprlr_26();
+      return;
+    }
+    break;
+  case 0x10:
+    _ExecuteCOP1S__YAXPAUMipsterState__IIII_Z
+              (iVar5,param_2 & 0x3f,(param_2 & 0xffffffff) >> 0x10 & 0x1f,
+               (param_2 & 0xffffffff) >> 0xb & 0x1f,(param_2 & 0xffffffff) >> 6 & 0x1f);
+    __restgprlr_26();
+    return;
+  case 0x11:
+    _ExecuteCOP1D__YAXPAUMipsterState__IIII_Z
+              (iVar5,param_2 & 0x3f,(param_2 & 0xffffffff) >> 0x10 & 0x1f,
+               (param_2 & 0xffffffff) >> 0xb & 0x1f,(param_2 & 0xffffffff) >> 6 & 0x1f);
+    __restgprlr_26();
+    return;
+  case 0x14:
+    _ExecuteCOP1W__YAXPAUMipsterState__IIII_Z
+              (iVar5,param_2 & 0x3f,(param_2 & 0xffffffff) >> 0xb & 0x1f,
+               (param_2 & 0xffffffff) >> 6 & 0x1f);
+    __restgprlr_26();
+    return;
+  }
+  __restgprlr_26();
+  return;
 }
 
 
@@ -285,14 +2857,66 @@ void _ExecuteCOP0__YAXPAUMipsterState__I_Z(int param_1,ulonglong param_2)
 }
 
 
-// 825C1418  Mipster_Run  (line unknown)
+// 825C1418  ?Mipster_Run@@YA?AW4MipsterResult@@PAUMipsterState@@HH@Z  (line unknown)
 
-/* enum MipsterResult __cdecl Mipster_Run(struct MipsterState *,int,int) */
-
-MipsterResult Mipster_Run(MipsterState *param_1,int param_2,int param_3)
+void _Mipster_Run__YA_AW4MipsterResult__PAUMipsterState__HH_Z
+               (undefined8 param_1,longlong param_2,undefined4 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28(param_1,param_2,param_3);
+  uint uVar1;
+  uint uVar2;
+  int iVar3;
+  int iVar4;
+  undefined4 local_140;
+  undefined4 local_13c;
+  undefined1 auStack_138 [128];
+  undefined1 auStack_b8 [128];
+  undefined4 local_38;
+  
+  iVar3 = __savegprlr_28();
+  *(undefined4 *)(iVar3 + 0x124) = param_3;
+  *(undefined1 *)(iVar3 + 0x129) = 0;
+  iVar4 = (int)param_2;
+  while (0 < iVar4) {
+    if (*(char *)(iVar3 + 0x128) != '\0') {
+      __restgprlr_28(5);
+      return;
+    }
+    uVar1 = *(uint *)(iVar3 + 0x130);
+    uVar2 = uVar1 >> 0x1a;
+    if ((*(uint *)(iVar3 + 0x124) & 2) != 0) {
+      local_140 = *(undefined4 *)(iVar3 + 0x140);
+      local_13c = *(undefined4 *)(iVar3 + 0x144);
+      local_38 = *(undefined4 *)(iVar3 + 0x248);
+      XMemCpy(auStack_138,iVar3 + 0x148,0x80);
+      XMemCpy(auStack_b8,iVar3 + 0x1c8,0x80);
+    }
+    if (uVar2 == 0) {
+      _ExecuteR__YAXPAUMipsterState__I_Z();
+    }
+    else if ((uVar2 & 0x3e) == 2) {
+      _ExecuteJ__YAXPAUMipsterState__I_Z();
+    }
+    else if (uVar2 == 0x11) {
+      _ExecuteCOP1__YAXPAUMipsterState__I_Z();
+    }
+    else if (uVar2 == 0x10) {
+      _ExecuteCOP0__YAXPAUMipsterState__I_Z();
+    }
+    else if (uVar2 == 0x1c) {
+      _ExecuteSpecial2__YAXPAUMipsterState__I_Z();
+    }
+    else {
+      _ExecuteI__YAXPAUMipsterState__I_Z(iVar3,uVar1);
+    }
+    if ((*(uint *)(iVar3 + 0x124) & 2) != 0) {
+      _StateCompare__YAXPBUMipsterState__PBUMipsterStateSave___Z(iVar3,&local_140);
+    }
+    param_2 = param_2 + -1;
+    if ((*(char *)(iVar3 + 0x129) != '\0') || (*(char *)(iVar3 + 0x12a) != '\0')) break;
+    iVar4 = (int)param_2;
+  }
+  __restgprlr_28(0);
+  return;
 }
 

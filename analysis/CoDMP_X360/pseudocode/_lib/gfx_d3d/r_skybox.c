@@ -62,13 +62,10 @@ void _R_AddSkyboxModel__YAXABTvec3_t___Z(undefined4 *param_1)
 }
 
 
-// 82CCF2B0  R_MapGetSkyboxModel  (line unknown)
+// 82CCF2B0  ?R_MapGetSkyboxModel@@YAPAUXModel@@XZ  (line unknown)
 // global g_skyboxModel 85399988 HighGlobal XModel * (4)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* struct XModel * __cdecl R_MapGetSkyboxModel(void) */
-
-XModel * R_MapGetSkyboxModel(void)
+XModel * _R_MapGetSkyboxModel__YAPAUXModel__XZ(void)
 
 {
   return g_skyboxModel;

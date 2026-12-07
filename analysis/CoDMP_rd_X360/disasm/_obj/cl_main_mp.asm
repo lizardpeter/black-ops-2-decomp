@@ -1298,7 +1298,7 @@ LAB_824e58b0:
   824E58D4  7D8803A6             mtspr LR,r12
   824E58D8  4E800020             blr
 
-; 824E58E0  CL_UpdateRealTime  (line unknown)
+; 824E58E0  ?CL_UpdateRealTime@@YAXH@Z  (line unknown)
   824E58E0  90610014             stw r3,0x14(r1)
   824E58E4  3D60836D             lis r11,-0x7c93
   824E58E8  394B6768             addi r10,r11,0x6768

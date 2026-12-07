@@ -3,3 +3,44 @@
 ; 82D183C8  __security_init_cookie  (line unknown)
   82D183C8  7D8802A6             mfspr r12,LR
   82D183CC  4BFE8671             bl 0x82d00a3c
+  82D183D0  9421FF80             stwu r1,-0x80(r1)
+  82D183D4  3FC082EC             lis r30,-0x7d14
+  82D183D8  3D60BB40             lis r11,-0x44c0
+  82D183DC  39400000             li r10,0x0
+  82D183E0  617FE64E             ori r31,r11,0xe64e
+  82D183E4  F9410050             std r10,0x50(r1)
+  82D183E8  817E6E50             lwz r11,0x6e50(r30)
+  82D183EC  7F0BF840             cmplw cr6,r11,r31
+  82D183F0  419A0014             beq cr6,0x82d18404
+  82D183F4  3D4082EC             lis r10,-0x7d14
+  82D183F8  7D6B58F8             nor r11,r11,r11
+  82D183FC  916A6E54             stw r11,0x6e54(r10)
+  82D18400  48000060             b 0x82d18460
+LAB_82d18404:
+  82D18404  38610050             addi r3,r1,0x50
+  82D18408  48004BA9             bl 0x82d1cfb0
+  82D1840C  81610054             lwz r11,0x54(r1)
+  82D18410  81410050             lwz r10,0x50(r1)
+  82D18414  7D5D5A78             xor r29,r10,r11
+  82D18418  4BE4D9B9             bl 0x82b65dd0
+  82D1841C  7C7DEA78             xor r29,r3,r29
+  82D18420  4BE54BA1             bl 0x82b6cfc0
+  82D18424  7C7DEA78             xor r29,r3,r29
+  82D18428  38610058             addi r3,r1,0x58
+  82D1842C  4BE4D95D             bl 0x82b65d88
+  82D18430  8161005C             lwz r11,0x5c(r1)
+  82D18434  81410058             lwz r10,0x58(r1)
+  82D18438  7D4B5A78             xor r11,r10,r11
+  82D1843C  7D6BEA78             xor r11,r11,r29
+  82D18440  7F0BF840             cmplw cr6,r11,r31
+  82D18444  409A000C             bne cr6,0x82d18450
+  82D18448  3D60BB40             lis r11,-0x44c0
+  82D1844C  616BE64F             ori r11,r11,0xe64f
+LAB_82d18450:
+  82D18450  3D2082EC             lis r9,-0x7d14
+  82D18454  917E6E50             stw r11,0x6e50(r30)
+  82D18458  7D6A58F8             nor r10,r11,r11
+  82D1845C  91496E54             stw r10,0x6e54(r9)
+LAB_82d18460:
+  82D18460  38210080             addi r1,r1,0x80
+  82D18464  4BFE8628             b 0x82d00a8c

@@ -33,33 +33,86 @@ longlong _GetFreeCurve_cCurveManager__SAHXZ(void)
 
 // 826BD1A8  ?AddNodeToCurve@cCurveManager@@SAXHAATvec3_t@@@Z  (line unknown)
 
-void _AddNodeToCurve_cCurveManager__SAXHAATvec3_t___Z(void)
+void _AddNodeToCurve_cCurveManager__SAXHAATvec3_t___Z(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  undefined8 in_r0;
+  int iVar1;
+  char cVar2;
+  
+  iVar1 = __savegprlr_27();
+  if (((iVar1 < 0) || (3 < iVar1)) &&
+     (cVar2 = Assert_MyHandler(0xffffffff820d4ea0,0x3f,0,0xffffffff820d4f14,0xffffffff8225c6da),
+     cVar2 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if ((&DAT_8421e2ec)[iVar1 * 0x2a78] == '\0') {
+    cVar2 = Assert_MyHandler(0xffffffff820d4ea0,0x40,0,0xffffffff820d4ef8,0xffffffff8225c6da);
+    if (cVar2 == '\0') {
+      trapWord(0x1f,in_r0,0x16);
+    }
+  }
+  _AddNode_cCurve__QAAXAATvec3_t___Z(&cCurveManager::mCurves + iVar1 * 0xa9e,param_2);
+  __restgprlr_27();
+  return;
 }
 
 
-// 826BD268  AddNodeToCurve  (line unknown)
+// 826BD268  ?AddNodeToCurve@cCurveManager@@SAXHAATvec3_t@@M@Z  (line unknown)
 
-/* public: static void __cdecl cCurveManager::AddNodeToCurve(int,union vec3_t &,float) */
-
-void cCurveManager::AddNodeToCurve(int param_1,vec3_t *param_2,float param_3)
+void _AddNodeToCurve_cCurveManager__SAXHAATvec3_t__M_Z(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27((double)param_3,param_1,param_2);
+  undefined8 in_r0;
+  int iVar1;
+  char cVar2;
+  undefined8 extraout_f1;
+  undefined8 uVar3;
+  
+  iVar1 = __savegprlr_27();
+  uVar3 = extraout_f1;
+  if (((iVar1 < 0) || (3 < iVar1)) &&
+     (cVar2 = Assert_MyHandler(0xffffffff820d4ea0,0x47,0,0xffffffff820d4f14,0xffffffff8225c6da),
+     cVar2 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if ((&DAT_8421e2ec)[iVar1 * 0x2a78] == '\0') {
+    cVar2 = Assert_MyHandler(0xffffffff820d4ea0,0x48,0,0xffffffff820d4ef8,0xffffffff8225c6da);
+    if (cVar2 == '\0') {
+      trapWord(0x1f,in_r0,0x16);
+    }
+  }
+  _AddNode_cCurve__QAAXAATvec3_t__M_Z(uVar3,&cCurveManager::mCurves + iVar1 * 0xa9e,param_2);
+  __restgprlr_27();
+  return;
 }
 
 
 // 826BD338  ?SortCurve@cCurveManager@@SAXHAATvec3_t@@_N@Z  (line unknown)
 
-void _SortCurve_cCurveManager__SAXHAATvec3_t___N_Z(void)
+void _SortCurve_cCurveManager__SAXHAATvec3_t___N_Z
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_26();
+  undefined8 in_r0;
+  int iVar1;
+  char cVar2;
+  
+  iVar1 = __savegprlr_26();
+  if (((iVar1 < 0) || (3 < iVar1)) &&
+     (cVar2 = Assert_MyHandler(0xffffffff820d4ea0,0x4f,0,0xffffffff820d4f14,0xffffffff8225c6da),
+     cVar2 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if ((&DAT_8421e2ec)[iVar1 * 0x2a78] == '\0') {
+    cVar2 = Assert_MyHandler(0xffffffff820d4ea0,0x50,0,0xffffffff820d4ef8,0xffffffff8225c6da);
+    if (cVar2 == '\0') {
+      trapWord(0x1f,in_r0,0x16);
+    }
+  }
+  _Sort_cCurve__QAAXAATvec3_t___N_Z(&cCurveManager::mCurves + iVar1 * 0xa9e,param_2,param_3);
+  __restgprlr_26();
+  return;
 }
 
 
@@ -68,8 +121,25 @@ void _SortCurve_cCurveManager__SAXHAATvec3_t___N_Z(void)
 void _BuildCurve_cCurveManager__SAXH_Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  undefined8 in_r0;
+  int iVar1;
+  char cVar2;
+  
+  iVar1 = __savegprlr_28();
+  if (((iVar1 < 0) || (3 < iVar1)) &&
+     (cVar2 = Assert_MyHandler(0xffffffff820d4ea0,0x57,0,0xffffffff820d4f14,0xffffffff8225c6da),
+     cVar2 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if ((&DAT_8421e2ec)[iVar1 * 0x2a78] == '\0') {
+    cVar2 = Assert_MyHandler(0xffffffff820d4ea0,0x58,0,0xffffffff820d4ef8,0xffffffff8225c6da);
+    if (cVar2 == '\0') {
+      trapWord(0x1f,in_r0,0x16);
+    }
+  }
+  _Build_cCurve__QAAXXZ(&cCurveManager::mCurves + iVar1 * 0xa9e);
+  __restgprlr_28();
+  return;
 }
 
 
@@ -78,8 +148,25 @@ void _BuildCurve_cCurveManager__SAXH_Z(void)
 void _FreeCurve_cCurveManager__SAXH_Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  undefined8 in_r0;
+  int iVar1;
+  char cVar2;
+  
+  iVar1 = __savegprlr_28();
+  if (((iVar1 < 0) || (3 < iVar1)) &&
+     (cVar2 = Assert_MyHandler(0xffffffff820d4ea0,0x5f,0,0xffffffff820d4f14,0xffffffff8225c6da),
+     cVar2 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if ((&DAT_8421e2ec)[iVar1 * 0x2a78] == '\0') {
+    cVar2 = Assert_MyHandler(0xffffffff820d4ea0,0x60,0,0xffffffff820d4ef8,0xffffffff8225c6da);
+    if (cVar2 == '\0') {
+      trapWord(0x1f,in_r0,0x16);
+    }
+  }
+  _Reset_cCurve__QAAXXZ(&cCurveManager::mCurves + iVar1 * 0xa9e);
+  __restgprlr_28();
+  return;
 }
 
 
@@ -88,40 +175,121 @@ void _FreeCurve_cCurveManager__SAXH_Z(void)
 void _SetCurveBSpline_cCurveManager__SAXH_Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  undefined8 in_r0;
+  int iVar1;
+  char cVar2;
+  
+  iVar1 = __savegprlr_28();
+  if (((iVar1 < 0) || (3 < iVar1)) &&
+     (cVar2 = Assert_MyHandler(0xffffffff820d4ea0,0x7f,0,0xffffffff820d4f14,0xffffffff8225c6da),
+     cVar2 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  iVar1 = iVar1 * 0x2a78;
+  if (((&DAT_8421e2ec)[iVar1] == '\0') &&
+     (cVar2 = Assert_MyHandler(0xffffffff820d4ea0,0x80,0,0xffffffff820d4ef8,0xffffffff8225c6da),
+     cVar2 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if (*(int *)(&DAT_8421e2f0 + iVar1) != 3) {
+    *(undefined4 *)(&DAT_8421e2f0 + iVar1) = 3;
+  }
+  __restgprlr_28();
+  return;
 }
 
 
 // 826BD638  ?SetCurveDraw@cCurveManager@@SAXHPBTvec4_t@@@Z  (line unknown)
 
-void _SetCurveDraw_cCurveManager__SAXHPBTvec4_t___Z(void)
+void _SetCurveDraw_cCurveManager__SAXHPBTvec4_t___Z(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  undefined8 in_r0;
+  int iVar1;
+  char cVar2;
+  
+  iVar1 = __savegprlr_27();
+  if (((iVar1 < 0) || (3 < iVar1)) &&
+     (cVar2 = Assert_MyHandler(0xffffffff820d4ea0,0x87,0,0xffffffff820d4f14,0xffffffff8225c6da),
+     cVar2 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if ((&DAT_8421e2ec)[iVar1 * 0x2a78] == '\0') {
+    cVar2 = Assert_MyHandler(0xffffffff820d4ea0,0x88,0,0xffffffff820d4ef8,0xffffffff8225c6da);
+    if (cVar2 == '\0') {
+      trapWord(0x1f,in_r0,0x16);
+    }
+  }
+  _SetDraw_cCurve__QAAXPBTvec4_t___Z(&cCurveManager::mCurves + iVar1 * 0xa9e,param_2);
+  __restgprlr_27();
+  return;
 }
 
 
 // 826BD6F8  ?GetPos@cCurveManager@@SAXHMAATvec3_t@@@Z  (line unknown)
 
-void _GetPos_cCurveManager__SAXHMAATvec3_t___Z(void)
+void _GetPos_cCurveManager__SAXHMAATvec3_t___Z(undefined8 param_1,undefined8 param_2,uint *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  undefined8 in_r0;
+  int iVar1;
+  char cVar2;
+  undefined8 extraout_f1;
+  undefined8 uVar3;
+  
+  iVar1 = __savegprlr_27();
+  uVar3 = extraout_f1;
+  if (((iVar1 < 0) || (3 < iVar1)) &&
+     (cVar2 = Assert_MyHandler(0xffffffff820d4ea0,0xef,0,0xffffffff820d4f14,0xffffffff8225c6da),
+     cVar2 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if ((&DAT_8421e2ec)[iVar1 * 0x2a78] == '\0') {
+    cVar2 = Assert_MyHandler(0xffffffff820d4ea0,0xf0,0,0xffffffff820d4ef8,0xffffffff8225c6da);
+    if (cVar2 == '\0') {
+      trapWord(0x1f,in_r0,0x16);
+    }
+  }
+  _GetPos_cCurve__QAAXMAATvec3_t___Z(uVar3,&cCurveManager::mCurves + iVar1 * 0xa9e);
+  if ((*param_3 & 0x7f800000) != 0x7f800000) {
+    if ((param_3[1] & 0x7f800000) != 0x7f800000) {
+      if ((param_3[2] & 0x7f800000) != 0x7f800000) goto LAB_826bd830;
+    }
+  }
+  cVar2 = Assert_MyHandler(0xffffffff820d4ea0,0xf3,0,0xffffffff820d4f30,0xffffffff8225c6da);
+  if (cVar2 == '\0') {
+    trapWord(0x1f,in_r0,0x16);
+  }
+LAB_826bd830:
+  __restgprlr_27();
+  return;
 }
 
 
-// 826BD840  GetCurveLength  (line unknown)
+// 826BD840  ?GetCurveLength@cCurveManager@@SAMH@Z  (line unknown)
 
-/* public: static float __cdecl cCurveManager::GetCurveLength(int) */
-
-float cCurveManager::GetCurveLength(int param_1)
+void _GetCurveLength_cCurveManager__SAMH_Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28(param_1);
+  undefined8 in_r0;
+  int iVar1;
+  char cVar2;
+  
+  iVar1 = __savegprlr_28();
+  if (((iVar1 < 0) || (3 < iVar1)) &&
+     (cVar2 = Assert_MyHandler(0xffffffff820d4ea0,0xf9,0,0xffffffff820d4f14,0xffffffff8225c6da),
+     cVar2 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if ((&DAT_8421e2ec)[iVar1 * 0x2a78] == '\0') {
+    cVar2 = Assert_MyHandler(0xffffffff820d4ea0,0xfa,0,0xffffffff820d4ef8,0xffffffff8225c6da);
+    if (cVar2 == '\0') {
+      trapWord(0x1f,in_r0,0x16);
+    }
+  }
+  _GetLength_cCurve__QAAMXZ(&cCurveManager::mCurves + iVar1 * 0xa9e);
+  __restgprlr_28();
+  return;
 }
 
 

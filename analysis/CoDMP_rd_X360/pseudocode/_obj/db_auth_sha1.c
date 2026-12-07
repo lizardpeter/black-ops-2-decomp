@@ -655,32 +655,47 @@ void * SHA1_Update(uint param_1,void *param_2,uint param_3)
 
 // 8254AE78  SHA1_Final  (line unknown)
 
-void SHA1_Final(int param_1,int param_2)
+void SHA1_Final(undefined4 *param_1,int param_2)
 
 {
-  int iStack00000014;
+  undefined4 *puStack00000014;
   int iStack0000001c;
   uint local_30;
-  undefined1 auStack_28 [40];
+  undefined8 uStack_28;
+  undefined4 *local_20;
+  undefined4 *local_1c;
+  undefined8 *local_18;
   
   for (local_30 = 0; local_30 < 8; local_30 = local_30 + 1) {
-    auStack_28[local_30] =
-         (char)(*(uint *)(param_1 + 0x14 + (-(uint)(local_30 < 4) & 1) * 4) >>
-               ((3 - (local_30 & 3)) * 8 & 0x38));
+    *(char *)((int)&uStack_28 + local_30) =
+         (char)((uint)param_1[(-(uint)(local_30 < 4) & 1) + 5] >> ((3 - (local_30 & 3)) * 8 & 0x38))
+    ;
   }
-  iStack00000014 = param_1;
+  puStack00000014 = param_1;
   iStack0000001c = param_2;
   SHA1_Update(param_1,0xffffffff820498d4,1);
-  while ((*(uint *)(iStack00000014 + 0x14) & 0x1f8) != 0x1c0) {
-    SHA1_Update(iStack00000014,0xffffffff82007644,1);
+  while ((puStack00000014[5] & 0x1f8) != 0x1c0) {
+    SHA1_Update(puStack00000014,0xffffffff82007644,1);
   }
-  SHA1_Update(iStack00000014,auStack_28,8);
+  SHA1_Update(puStack00000014,&uStack_28,8);
   for (local_30 = 0; local_30 < 0x14; local_30 = local_30 + 1) {
     *(char *)(iStack0000001c + local_30) =
-         (char)(*(uint *)(iStack00000014 + (local_30 & 0xfffffffc)) >>
+         (char)(*(uint *)((int)puStack00000014 + (local_30 & 0xfffffffc)) >>
                ((3 - (local_30 & 3)) * 8 & 0x38));
   }
-                    /* WARNING: Subroutine does not return */
-  memset((void *)(iStack00000014 + 0x1c),0,0x40);
+  memset(puStack00000014 + 7,0,0x40);
+  local_20 = puStack00000014;
+  *puStack00000014 = 0;
+  puStack00000014[1] = 0;
+  puStack00000014[2] = 0;
+  puStack00000014[3] = 0;
+  puStack00000014[4] = 0;
+  local_1c = puStack00000014 + 5;
+  *local_1c = 0;
+  puStack00000014[6] = 0;
+  local_18 = &uStack_28;
+  uStack_28 = 0;
+  _SHA1_Transform__YAXQAIQBE_Z(puStack00000014,puStack00000014 + 7);
+  return;
 }
 

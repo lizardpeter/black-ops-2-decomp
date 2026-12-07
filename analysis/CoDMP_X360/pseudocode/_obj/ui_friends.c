@@ -21,11 +21,9 @@ void _UI_FriendsRegisterDvars__YAXXZ(void)
 }
 
 
-// 8265E540  UI_FriendsUpdate  (line unknown)
+// 8265E540  ?UI_FriendsUpdate@@YAXW4ControllerIndex_t@@@Z  (line unknown)
 
-/* void __cdecl UI_FriendsUpdate(enum ControllerIndex_t) */
-
-void UI_FriendsUpdate(ControllerIndex_t param_1)
+void _UI_FriendsUpdate__YAXW4ControllerIndex_t___Z(void)
 
 {
   return;

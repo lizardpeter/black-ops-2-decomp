@@ -16,6 +16,38 @@
 ; 83051620  XShowMarketplaceUI  (line unknown)
   83051620  7D8802A6             mfspr r12,LR
   83051624  480D03B1             bl 0x831219d4
+  83051628  9421FF80             stwu r1,-0x80(r1)
+  8305162C  3D608222             lis r11,-0x7dde
+  83051630  7C7E1B78             or r30,r3,r3
+  83051634  7C9F2378             or r31,r4,r4
+  83051638  7CBD2B78             or r29,r5,r5
+  8305163C  7CDC3378             or r28,r6,r6
+  83051640  2B040006             cmplwi cr6,r4,0x6
+  83051644  3B6BB070             subi r27,r11,0x4f90
+  83051648  41980018             blt cr6,0x83051660
+  8305164C  3D608222             lis r11,-0x7dde
+  83051650  7F63DB78             or r3,r27,r27
+  83051654  388BB03C             subi r4,r11,0x4fc4
+  83051658  38A00000             li r5,0x0
+  8305165C  48421E1D             bl 0x83473478
+LAB_83051660:
+  83051660  2B1E0004             cmplwi cr6,r30,0x4
+  83051664  41980018             blt cr6,0x8305167c
+  83051668  3D608222             lis r11,-0x7dde
+  8305166C  7F63DB78             or r3,r27,r27
+  83051670  388BB01C             subi r4,r11,0x4fe4
+  83051674  38A00000             li r5,0x0
+  83051678  48421E01             bl 0x83473478
+LAB_8305167c:
+  8305167C  39000000             li r8,0x0
+  83051680  7F87E378             or r7,r28,r28
+  83051684  38C0FFFF             li r6,-0x1
+  83051688  7FA5EB78             or r5,r29,r29
+  8305168C  7FE4FB78             or r4,r31,r31
+  83051690  7FC3F378             or r3,r30,r30
+  83051694  484222B5             bl 0x83473948
+  83051698  38210080             addi r1,r1,0x80
+  8305169C  480D0388             b 0x83121a24
 
 ; 830516A0  XShowDeviceSelectorUI  (line unknown)
   830516A0  484222B8             b 0x83473958

@@ -15,22 +15,19 @@ uint Win32FromHRESULT(uint param_1)
 }
 
 
-// 82FE4F38  XMPSetPlaybackController  (line unknown)
+// 82FE4F38  ?XMPSetPlaybackController@@YAKW4XMP_CLIENT@@W4XMP_SETPLAYBACKCONTROLLERREQUEST@@H@Z  (line unknown)
 
-/* unsigned long __cdecl XMPSetPlaybackController(enum XMP_CLIENT,enum
-   XMP_SETPLAYBACKCONTROLLERREQUEST,int) */
-
-ulong XMPSetPlaybackController
-                (XMP_CLIENT param_1,XMP_SETPLAYBACKCONTROLLERREQUEST param_2,int param_3)
+uint _XMPSetPlaybackController__YAKW4XMP_CLIENT__W4XMP_SETPLAYBACKCONTROLLERREQUEST__H_Z
+               (int param_1,undefined4 param_2,undefined4 param_3)
 
 {
   uint uVar1;
   uint uVar2;
   undefined1 *puVar3;
   undefined1 local_20 [8];
-  XMP_CLIENT local_18;
-  XMP_SETPLAYBACKCONTROLLERREQUEST local_14;
-  int local_10;
+  int local_18;
+  undefined4 local_14;
+  undefined4 local_10;
   
   if (param_1 == 0) {
     puVar3 = local_20;

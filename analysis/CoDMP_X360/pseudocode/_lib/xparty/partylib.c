@@ -42,6 +42,24 @@ undefined8 XPartyGetUserList(undefined8 param_1)
 }
 
 
+// 82B644A8  XPartySendGameInvites  (line unknown)
+// global DAT_84f034b8 84f034b8 HighGlobal undefined * (4)
+
+undefined8 XPartySendGameInvites(undefined8 param_1,undefined8 param_2)
+
+{
+  undefined8 uVar1;
+  
+  if (DAT_84f034b8 != (code *)0x0) {
+                    /* WARNING: Could not recover jumptable at 0x82b644d4. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+    uVar1 = (*DAT_84f034b8)(1,param_1,0,param_2);
+    return uVar1;
+  }
+  return 0x78;
+}
+
+
 // 82B644E0  XShowPartyUI  (line unknown)
 // global DAT_84f034c4 84f034c4 HighGlobal undefined * (4)
 

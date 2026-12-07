@@ -19,25 +19,45 @@ void __1BigVector_Gesture__QAA_XZ(int param_1)
 
 // 82F92088  ?ReadVector@Gesture@@YAHPBVPackFileReader@1@PBDPAMPAK@Z  (line unknown)
 
+/* WARNING: Removing unreachable block (ram,0x82f920c8) */
+/* WARNING: Removing unreachable block (ram,0x82f920dc) */
+/* WARNING: Removing unreachable block (ram,0x82f920e4) */
+/* WARNING: Removing unreachable block (ram,0x82f920f8) */
+/* WARNING: Removing unreachable block (ram,0x82f92100) */
+/* WARNING: Removing unreachable block (ram,0x82f9211c) */
+/* WARNING: Removing unreachable block (ram,0x82f92124) */
+/* WARNING: Removing unreachable block (ram,0x82f92128) */
+
 void _ReadVector_Gesture__YAHPBVPackFileReader_1_PBDPAMPAK_Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
   __savegprlr_29();
+  _GetFile_PackFileReader_Gesture__QBAPBXPBDPAK_Z();
+  __restgprlr_29(0);
+  return;
 }
 
 
-// 82F92138  ReadMatrix  (line unknown)
+// 82F92138  ?ReadMatrix@Gesture@@YAHPBVPackFileReader@1@PBDPAMPAK3@Z  (line unknown)
 
-/* int __cdecl Gesture::ReadMatrix(class Gesture::PackFileReader const *,char const *,float
-   *,unsigned long *,unsigned long *) */
+/* WARNING: Removing unreachable block (ram,0x82f9217c) */
+/* WARNING: Removing unreachable block (ram,0x82f9219c) */
+/* WARNING: Removing unreachable block (ram,0x82f921a4) */
+/* WARNING: Removing unreachable block (ram,0x82f921c0) */
+/* WARNING: Removing unreachable block (ram,0x82f921c4) */
+/* WARNING: Removing unreachable block (ram,0x82f921e8) */
+/* WARNING: Removing unreachable block (ram,0x82f921f0) */
+/* WARNING: Removing unreachable block (ram,0x82f921f4) */
+/* WARNING: Removing unreachable block (ram,0x82f921fc) */
+/* WARNING: Removing unreachable block (ram,0x82f92200) */
 
-int Gesture::ReadMatrix(PackFileReader *param_1,char *param_2,float *param_3,ulong *param_4,
-                       ulong *param_5)
+void _ReadMatrix_Gesture__YAHPBVPackFileReader_1_PBDPAMPAK3_Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_26(param_1,param_2,param_3,param_4,param_5);
+  __savegprlr_26();
+  _GetFile_PackFileReader_Gesture__QBAPBXPBDPAK_Z();
+  __restgprlr_26(0);
+  return;
 }
 
 
@@ -83,11 +103,44 @@ void _Destroy_ContextMapping_Gesture__IAAXXZ(int param_1)
 
 // 82F922E8  ?Setup@ContextMapping@Gesture@@IAAJKPBKPBM@Z  (line unknown)
 
-void _Setup_ContextMapping_Gesture__IAAJKPBKPBM_Z(void)
+void _Setup_ContextMapping_Gesture__IAAJKPBKPBM_Z
+               (undefined8 param_1,ulonglong param_2,void *param_3,void *param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_25();
+  int iVar3;
+  longlong lVar1;
+  void *pvVar4;
+  undefined8 uVar2;
+  size_t _Size;
+  
+  iVar3 = __savegprlr_25();
+  _Destroy_ContextMapping_Gesture__IAAXXZ();
+  *(int *)(iVar3 + 0xac) = (int)param_2;
+  lVar1 = (param_2 & 0x3fffffff) << 2;
+  if (0x3fffffff < (param_2 & 0xffffffff)) {
+    lVar1 = -1;
+  }
+  pvVar4 = (void *)XMemAlloc(lVar1,0x209c0000);
+  *(void **)(iVar3 + 0x54) = pvVar4;
+  if (pvVar4 != (void *)0x0) {
+    lVar1 = (param_2 & 0x3fffffff) << 2;
+    _Size = (size_t)lVar1;
+    memcpy(pvVar4,param_3,_Size);
+    if (0x3fffffff < (param_2 & 0xffffffff)) {
+      lVar1 = -1;
+    }
+    pvVar4 = (void *)XMemAlloc(lVar1,0x209c0000);
+    *(void **)(iVar3 + 0x50) = pvVar4;
+    if (pvVar4 != (void *)0x0) {
+      memcpy(pvVar4,param_4,_Size);
+      uVar2 = 0;
+      goto LAB_82f9238c;
+    }
+  }
+  uVar2 = 0xffffffff8007000e;
+LAB_82f9238c:
+  __restgprlr_25(uVar2);
+  return;
 }
 
 
@@ -117,72 +170,668 @@ void _ResetHistory_ContextMapping_Gesture__QAAXK_Z(int param_1,uint param_2)
 
 // 82F92440  ?Init@BigVector@Gesture@@QAAHKPBM@Z  (line unknown)
 
-void _Init_BigVector_Gesture__QAAHKPBM_Z(void)
+void _Init_BigVector_Gesture__QAAHKPBM_Z(undefined8 param_1,ulonglong param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  ulonglong uVar1;
+  uint *puVar4;
+  longlong lVar2;
+  ulonglong uVar3;
+  
+  puVar4 = (uint *)__savegprlr_28();
+  puVar4[1] = (uint)param_2;
+  uVar1 = (param_2 + 3 & 0xffffffff) >> 2;
+  if ((uVar1 != *puVar4) || (puVar4[2] == 0)) {
+    if (puVar4[2] != 0) {
+      XMemFree(puVar4[2],0x209c0000);
+    }
+    lVar2 = (uVar1 & 0xfffffff) << 4;
+    if (0xfffffff < uVar1) {
+      lVar2 = -1;
+    }
+    uVar3 = XMemAlloc(lVar2,0x209c0000);
+    puVar4[2] = (uint)uVar3;
+    if ((uVar3 & 0xffffffff) == 0) goto LAB_82f9251c;
+    puVar4[3] = 1;
+  }
+  *puVar4 = (uint)uVar1;
+  if (puVar4[3] == 0) {
+    _wassert(L"Inited",
+             L"e:\\xenon\\main_xdkfeb12\\core\\private\\xdk\\xtl\\nuiapi\\gesture\\pcaprogress\\runtime\\contextmapping.h"
+             ,0x62);
+  }
+  memset((void *)puVar4[2],0,*puVar4 << 4);
+  if ((param_3 & 0xffffffff) != 0) {
+    memcpy((void *)puVar4[2],(void *)param_3,(size_t)((param_2 & 0xffffffff) << 2));
+  }
+  uVar3 = 1;
+LAB_82f9251c:
+  __restgprlr_28(uVar3);
+  return;
 }
 
 
-// 82F92528  Assign  (line unknown)
+// 82F92528  ?Assign@BigVector@Gesture@@QAAXKPBM@Z  (line unknown)
 
-/* public: void __cdecl Gesture::BigVector::Assign(unsigned long,float const *) */
-
-void __thiscall Gesture::BigVector::Assign(BigVector *this,ulong param_1,float *param_2)
+void _Assign_BigVector_Gesture__QAAXKPBM_Z(undefined8 param_1,ulonglong param_2,void *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27(this,param_1,param_2);
+  int *piVar1;
+  void *pvVar2;
+  
+  piVar1 = (int *)__savegprlr_27();
+  if (piVar1[3] == 0) {
+    _wassert(L"Inited",
+             L"e:\\xenon\\main_xdkfeb12\\core\\private\\xdk\\xtl\\nuiapi\\gesture\\pcaprogress\\runtime\\contextmapping.h"
+             ,0x51);
+  }
+  if (piVar1[3] == 0) {
+    _wassert(L"Inited",
+             L"e:\\xenon\\main_xdkfeb12\\core\\private\\xdk\\xtl\\nuiapi\\gesture\\pcaprogress\\runtime\\contextmapping.h"
+             ,0x62);
+  }
+  memset((void *)piVar1[2],0,*piVar1 << 4);
+  pvVar2 = memcpy((void *)piVar1[2],param_3,(size_t)((param_2 & 0xffffffff) << 2));
+  __restgprlr_27(pvVar2);
+  return;
 }
 
 
 // 82F925B8  ??_EBigVector@Gesture@@QAAPAXI@Z  (line unknown)
 
-void ___EBigVector_Gesture__QAAPAXI_Z(void)
+void ___EBigVector_Gesture__QAAPAXI_Z(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  int iVar1;
+  ulonglong uVar2;
+  int iVar3;
+  
+  iVar1 = __savegprlr_28();
+  if ((param_2 & 2) == 0) {
+    __1BigVector_Gesture__QAA_XZ(iVar1);
+    iVar3 = iVar1;
+    if (((param_2 & 1) != 0) && (iVar1 != 0)) {
+      XMemFree(iVar1,0x209c0000);
+    }
+  }
+  else {
+    uVar2 = (ulonglong)*(uint *)(iVar1 + -4);
+    iVar3 = iVar1 + -4;
+    iVar1 = *(uint *)(iVar1 + -4) * 0x10 + iVar1;
+    while (uVar2 = uVar2 - 1, -1 < (longlong)uVar2) {
+      iVar1 = iVar1 + -0x10;
+      __1BigVector_Gesture__QAA_XZ(iVar1);
+    }
+    if (((param_2 & 1) != 0) && (iVar3 != 0)) {
+      XMemFree(iVar3,0x209c0000);
+    }
+  }
+  __restgprlr_28(iVar3);
+  return;
 }
 
 
 // 82F92658  ?Projection@CFeaturePCA@Gesture@@QAAXPBMH@Z  (line unknown)
 
-void _Projection_CFeaturePCA_Gesture__QAAXPBMH_Z(void)
+void _Projection_CFeaturePCA_Gesture__QAAXPBMH_Z(undefined8 param_1,undefined8 param_2,int param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_24();
+  undefined4 uVar1;
+  int iVar2;
+  uint uVar3;
+  uint uVar4;
+  int *piVar5;
+  uint uVar6;
+  uint uVar7;
+  ulonglong uVar8;
+  ulonglong uVar9;
+  ulonglong uVar10;
+  int iVar11;
+  undefined4 *puVar12;
+  uint *puVar13;
+  uint *puVar14;
+  undefined1 auVar15 [16];
+  
+  piVar5 = (int *)__savegprlr_24();
+  if (param_3 == 0) {
+    if (piVar5[5] != piVar5[6]) {
+      _wassert(L"m_NumFeature == m_NumAxis",
+               L"e:\\xenon\\main_xdkfeb12\\core\\private\\xdk\\xtl\\nuiapi\\gesture\\pcaprogress\\runtime\\contextmapping.cpp"
+               ,0xfa);
+    }
+    puVar13 = (uint *)(piVar5 + 0x11);
+    _Assign_BigVector_Gesture__QAAXKPBM_Z(puVar13,piVar5[6],param_2);
+    if (piVar5[0x11] != *piVar5) {
+      _wassert(L"NumVector == bv.NumVector",
+               L"e:\\xenon\\main_xdkfeb12\\core\\private\\xdk\\xtl\\nuiapi\\gesture\\pcaprogress\\runtime\\contextmapping.h"
+               ,0x7d);
+    }
+    uVar7 = 0;
+    uVar8 = (ulonglong)(uint)piVar5[2];
+    uVar9 = (ulonglong)(uint)piVar5[0x13];
+    if (*puVar13 != 0) {
+      do {
+        dataCacheBlockTouch(uVar8 + 0x100);
+        dataCacheBlockTouch(uVar9 + 0x100);
+        uVar7 = uVar7 + 1;
+        auVar15 = vectorSubtractFloatingPoint
+                            (*(undefined1 (*) [16])((uint)uVar9 & 0xfffffff0),
+                             *(undefined1 (*) [16])((uint)uVar8 & 0xfffffff0));
+        uVar8 = uVar8 + 0x10;
+        *(undefined1 (*) [16])((uint)uVar9 & 0xfffffff0) = auVar15;
+        uVar9 = uVar9 + 0x10;
+      } while (uVar7 < *puVar13);
+    }
+  }
+  else {
+    puVar13 = (uint *)(piVar5 + 0x11);
+    if (piVar5[0x14] == 0) {
+      _wassert(L"Inited",
+               L"e:\\xenon\\main_xdkfeb12\\core\\private\\xdk\\xtl\\nuiapi\\gesture\\pcaprogress\\runtime\\contextmapping.h"
+               ,0x62);
+    }
+    memset((void *)piVar5[0x13],0,*puVar13 << 4);
+    puVar14 = (uint *)(piVar5 + 9);
+    _Assign_BigVector_Gesture__QAAXKPBM_Z(puVar14,piVar5[5],param_2);
+    if (piVar5[9] != *piVar5) {
+      _wassert(L"NumVector == bv.NumVector",
+               L"e:\\xenon\\main_xdkfeb12\\core\\private\\xdk\\xtl\\nuiapi\\gesture\\pcaprogress\\runtime\\contextmapping.h"
+               ,0x7d);
+    }
+    uVar7 = 0;
+    uVar8 = (ulonglong)(uint)piVar5[2];
+    uVar9 = (ulonglong)(uint)piVar5[0xb];
+    if (*puVar14 != 0) {
+      do {
+        dataCacheBlockTouch(uVar8 + 0x100);
+        dataCacheBlockTouch(uVar9 + 0x100);
+        uVar7 = uVar7 + 1;
+        auVar15 = vectorSubtractFloatingPoint
+                            (*(undefined1 (*) [16])((uint)uVar9 & 0xfffffff0),
+                             *(undefined1 (*) [16])((uint)uVar8 & 0xfffffff0));
+        uVar8 = uVar8 + 0x10;
+        *(undefined1 (*) [16])((uint)uVar9 & 0xfffffff0) = auVar15;
+        uVar9 = uVar9 + 0x10;
+      } while (uVar7 < *puVar14);
+    }
+    uVar7 = 0;
+    puVar12 = (undefined4 *)piVar5[0xb];
+    if (piVar5[5] != 0) {
+      iVar11 = 0;
+      do {
+        iVar2 = piVar5[4];
+        uVar1 = *puVar12;
+        if (*puVar13 != *(uint *)(iVar11 + iVar2)) {
+          _wassert(L"NumVector == bv1.NumVector",
+                   L"e:\\xenon\\main_xdkfeb12\\core\\private\\xdk\\xtl\\nuiapi\\gesture\\pcaprogress\\runtime\\contextmapping.h"
+                   ,0xa3);
+        }
+        uVar6 = 0;
+        uVar9 = (ulonglong)(uint)piVar5[0x13];
+        uVar10 = (ulonglong)*(uint *)(iVar11 + iVar2 + 8);
+        uVar8 = uVar9;
+        if (*puVar13 != 0) {
+          do {
+            dataCacheBlockTouch(uVar10 + 0x100);
+            dataCacheBlockTouch(uVar8 + 0x100);
+            dataCacheBlockTouch(uVar9 + 0x100);
+            uVar3 = (uint)uVar8;
+            uVar6 = uVar6 + 1;
+            uVar4 = (uint)uVar10;
+            uVar10 = uVar10 + 0x10;
+            uVar8 = uVar8 + 0x10;
+            auVar15._0_4_ = uVar1;
+            auVar15._4_4_ = uVar1;
+            auVar15._8_4_ = uVar1;
+            auVar15._12_4_ = uVar1;
+            auVar15 = vectorMultiplyAddFloatingPoint
+                                (*(undefined1 (*) [16])(uVar4 & 0xfffffff0),auVar15,
+                                 *(undefined1 (*) [16])(uVar3 & 0xfffffff0));
+            *(undefined1 (*) [16])((uint)uVar9 & 0xfffffff0) = auVar15;
+            uVar9 = uVar9 + 0x10;
+          } while (uVar6 < *puVar13);
+        }
+        uVar7 = uVar7 + 1;
+        puVar12 = puVar12 + 1;
+        iVar11 = iVar11 + 0x10;
+      } while (uVar7 < (uint)piVar5[5]);
+    }
+  }
+  __restgprlr_24();
+  return;
 }
 
 
-// 82F928D0  Search  (line unknown)
+// 82F928D0  ?Search@CFeaturePCA@Gesture@@QAAMPBMKPBKMM0PBUPoseGenOptions@2@PAKPAM@Z  (line unknown)
+// global DAT_8563aac8 8563aac8 HighGlobal undefined4 (4)
+// global DAT_8563aac0 8563aac0 HighGlobal undefined4 (4)
+// global DAT_8563aad8 8563aad8 HighGlobal undefined4 (4)
+// global DAT_8563aac4 8563aac4 HighGlobal int (4)
+// global DAT_8563aacc 8563aacc HighGlobal undefined4 (4)
+// global DAT_8563aad0 8563aad0 HighGlobal uint (4)
+// global DAT_8563aad4 8563aad4 HighGlobal undefined4 (4)
+// global DAT_8563aadc 8563aadc HighGlobal undefined4 (4)
+// global DAT_8563aae0 8563aae0 HighGlobal uint (4)
 
-/* public: float __cdecl Gesture::CFeaturePCA::Search(float const *,unsigned long,unsigned long
-   const *,float,float,float const *,struct Gesture::PoseGenOptions const *,unsigned long *,float *)
-    */
-
-float __thiscall
-Gesture::CFeaturePCA::Search
-          (CFeaturePCA *this,float *param_1,ulong param_2,ulong *param_3,float param_4,float param_5
-          ,float *param_6,PoseGenOptions *param_7,ulong *param_8,float *param_9)
+void _Search_CFeaturePCA_Gesture__QAAMPBMKPBKMM0PBUPoseGenOptions_2_PAKPAM_Z
+               (undefined8 param_1,double param_2,undefined8 param_3,undefined8 param_4,uint param_5
+               ,longlong param_6,undefined8 param_7,undefined8 param_8,ulonglong param_9,
+               int param_10)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_14((double)param_4,(double)param_5,this,param_1,param_2,param_3,param_6,param_7,
-                 param_8,param_9);
+  int iVar1;
+  uint uVar2;
+  ulonglong uVar3;
+  ulonglong uVar4;
+  int iVar5;
+  uint uVar7;
+  ulonglong uVar6;
+  uint uVar8;
+  int *piVar9;
+  uint uVar10;
+  uint uVar11;
+  ulonglong uVar12;
+  uint *puVar13;
+  uint uVar14;
+  double dVar15;
+  double extraout_f1;
+  double dVar16;
+  double dVar17;
+  double dVar18;
+  double dVar19;
+  double dVar20;
+  undefined1 auVar21 [16];
+  undefined1 auVar22 [16];
+  undefined1 auVar23 [16];
+  undefined1 auVar24 [16];
+  undefined1 auVar25 [16];
+  undefined1 auVar26 [16];
+  undefined1 auVar27 [16];
+  float *pfStack00000044;
+  int *in_stack_00000054;
+  float *in_stack_0000005c;
+  float local_100;
+  
+  __savegprlr_14();
+  iVar1 = __savefpr_25();
+  uVar7 = *(uint *)(param_10 + 0x14);
+  pfStack00000044 = (float *)param_9;
+  if (99 < uVar7) {
+    uVar7 = 100;
+  }
+  dVar16 = extraout_f1;
+  _Projection_CFeaturePCA_Gesture__QAAXPBMH_Z(iVar1);
+  uVar10 = 0;
+  if (*(int *)(param_10 + 0x14) != 0) {
+    piVar9 = in_stack_00000054;
+    do {
+      *(undefined4 *)(((int)in_stack_0000005c - (int)in_stack_00000054) + (int)piVar9) = 0x7f7fffff;
+      uVar10 = uVar10 + 1;
+      *piVar9 = -1;
+      piVar9 = piVar9 + 1;
+    } while (uVar10 < *(uint *)(param_10 + 0x14));
+  }
+  dVar17 = 0.0;
+  DAT_8563aac8 = 0x7f7fffff;
+  DAT_8563aac0 = 100;
+  DAT_8563aad8 = 0x7f7fffff;
+  DAT_8563aac4 = 0x65;
+  DAT_8563aacc = 0xffffffff;
+  uVar10 = 0;
+  DAT_8563aad0 = 100;
+  uVar11 = 0;
+  DAT_8563aad4 = 0x65;
+  DAT_8563aadc = 0xffffffff;
+  uVar12 = (ulonglong)*(uint *)(iVar1 + 0x1c);
+  if (*(int *)(iVar1 + 0x20) != 0) {
+    dVar20 = 0.10000000149011612;
+    dVar18 = 1.100000023841858;
+    dVar19 = 0.125;
+    do {
+      dataCacheBlockTouch(param_6 + 0x80);
+      uVar14 = (param_5 ^ *(uint *)param_6) & DAT_8563aae0;
+      uVar6 = (ulonglong)uVar14 - ((ulonglong)(uVar14 >> 1) & 0x55555555);
+      uVar6 = ((uVar6 & 0xffffffff) >> 2 & 0x33333333) + (uVar6 & 0x33333333);
+      uVar6 = (uVar6 >> 4) + uVar6 & 0xf0f0f0f;
+      uVar6 = (uVar6 >> 8) + uVar6;
+      uVar6 = ((uVar6 & 0xff00ff) >> 0x10) + (uVar6 & 0xff00ff) & 0xffff;
+      dVar15 = -(double)(float)((double)uVar6 * dVar19 - dVar18);
+      if (dVar15 <= dVar20) {
+        dVar15 = dVar20;
+      }
+      if ((double)*(float *)(param_10 + 0x10) <= dVar17) {
+LAB_82f92b14:
+        auVar27._0_4_ = uVar7;
+        auVar27._4_4_ = (float)dVar15;
+        auVar27._8_8_ = uVar6;
+        uVar6 = ((ulonglong)DAT_8563aad0 & 0xfffffff) * 0x10 - 0x7a9c5b78;
+        auVar26._0_8_ = 0;
+        auVar26._8_8_ = uVar6 & 0xf;
+        auVar27 = (auVar27 << 0x20) >> ZEXT116(0x60);
+        auVar27 = auVar27 & (undefined1  [16])0xffffffff | auVar27 << 0x20 |
+                  (auVar27 & (undefined1  [16])0xffffffff) << 0x40 | auVar27 << 0x60;
+        auVar26 = (*(undefined1 (*) [16])((uint)uVar6 & 0xfffffff0) <<
+                  auVar26 * (undefined1  [16])0x8) >> ZEXT116(0x60);
+        auVar26 = auVar26 & (undefined1  [16])0xffffffff | auVar26 << 0x20 |
+                  (auVar26 & (undefined1  [16])0xffffffff) << 0x40 | auVar26 << 0x60;
+        dataCacheBlockTouch(uVar12 + 0x80);
+        puVar13 = (uint *)(iVar1 + 0x34);
+        if (*(int *)(iVar1 + 0x34) != *(int *)(iVar1 + 0x44)) {
+          _wassert(L"NumVector == bv1.NumVector",
+                   L"e:\\xenon\\main_xdkfeb12\\core\\private\\xdk\\xtl\\nuiapi\\gesture\\pcaprogress\\runtime\\contextmapping.h"
+                   ,0x9e);
+        }
+        if (*puVar13 != *(uint *)uVar12) {
+          _wassert(L"NumVector == bv2.NumVector",
+                   L"e:\\xenon\\main_xdkfeb12\\core\\private\\xdk\\xtl\\nuiapi\\gesture\\pcaprogress\\runtime\\contextmapping.h"
+                   ,0x9e);
+        }
+        uVar8 = 0;
+        uVar4 = (ulonglong)*(uint *)(iVar1 + 0x4c);
+        uVar3 = (ulonglong)((uint *)uVar12)[2];
+        uVar6 = (ulonglong)*(uint *)(iVar1 + 0x3c);
+        uVar14 = 0;
+        if (*puVar13 != 0) {
+          do {
+            dataCacheBlockTouch(uVar4 + 0x100);
+            dataCacheBlockTouch(uVar3 + 0x100);
+            dataCacheBlockTouch(uVar6 + 0x100);
+            uVar8 = uVar8 + 1;
+            auVar23 = vectorSubtractFloatingPoint
+                                (*(undefined1 (*) [16])((uint)uVar4 & 0xfffffff0),
+                                 *(undefined1 (*) [16])((uint)uVar3 & 0xfffffff0));
+            uVar4 = uVar4 + 0x10;
+            uVar3 = uVar3 + 0x10;
+            *(undefined1 (*) [16])((uint)uVar6 & 0xfffffff0) = auVar23;
+            uVar14 = *puVar13;
+            uVar6 = uVar6 + 0x10;
+          } while (uVar8 < uVar14);
+        }
+        uVar3 = (ulonglong)*(uint *)(iVar1 + 0x3c);
+        uVar2 = 0;
+        uVar8 = 0;
+        uVar6 = uVar3;
+        if (uVar14 != 0) {
+          do {
+            dataCacheBlockTouch(uVar3 + 0x100);
+            dataCacheBlockTouch(uVar6 + 0x100);
+            uVar2 = uVar2 + 1;
+            auVar23 = vectorMultiplyFloatingPoint
+                                (*(undefined1 (*) [16])((uint)uVar6 & 0xfffffff0),
+                                 *(undefined1 (*) [16])((uint)uVar3 & 0xfffffff0));
+            uVar3 = uVar3 + 0x10;
+            *(undefined1 (*) [16])((uint)uVar6 & 0xfffffff0) = auVar23;
+            uVar8 = *puVar13;
+            uVar6 = uVar6 + 0x10;
+          } while (uVar2 < uVar8);
+        }
+        uVar14 = DAT_8563aad0;
+        auVar23 = ZEXT416(0);
+        auVar24 = auVar23 | auVar23 << 0x20 | auVar23 << 0x40 | auVar23 << 0x60;
+        uVar6 = (ulonglong)*(uint *)(iVar1 + 0x3c);
+        uVar2 = 0;
+        auVar23 = auVar24;
+        if (uVar8 != 0) {
+          do {
+            dataCacheBlockTouch(uVar6 + 0x100);
+            uVar2 = uVar2 + 1;
+            auVar23 = vectorAddFloatingPoint
+                                (*(undefined1 (*) [16])((uint)uVar6 & 0xfffffff0),auVar23);
+            uVar6 = uVar6 + 0x10;
+          } while (uVar2 < uVar8);
+        }
+        auVar21 = vectorReciprocalEstimateFloatingPoint(auVar27);
+        auVar22 = vectorUnpackD3D(auVar24,4);
+        auVar25 = vectorUnpackD3D(auVar24,0);
+        auVar22 = auVar22 >> ZEXT116(0);
+        auVar24 = auVar22 & (undefined1  [16])0xffffffff | auVar22 << 0x20 |
+                  (auVar22 & (undefined1  [16])0xffffffff) << 0x40 | auVar22 << 0x60;
+        auVar22 = vectorDotProduct4FloatingPoint(auVar23,auVar25);
+        auVar23 = vectorNegativeMultiplySubtractFloatingPoint(auVar27,auVar21,auVar24);
+        auVar23 = vectorMultiplyAddFloatingPoint(auVar21,auVar23,auVar21);
+        auVar27 = vectorNegativeMultiplySubtractFloatingPoint(auVar27,auVar23,auVar24);
+        auVar24 = vectorCompareEqualToFloatingPoint(auVar23,auVar23);
+        auVar27 = vectorMultiplyAddFloatingPoint(auVar23,auVar27,auVar23);
+        auVar27 = vectorConditionalSelect(auVar21,auVar27,auVar24);
+        auVar27 = vectorMultiplyFloatingPoint(auVar22,auVar27);
+        auVar26 = vectorCompareGreaterThanOrEqualToFloatingPoint(auVar27,auVar26);
+        local_100 = auVar27._0_4_;
+        dVar15 = (double)local_100;
+        if (auVar26 != ~ZEXT116(0)) {
+          uVar8 = 100;
+          do {
+            uVar2 = (&DAT_8563a484)[uVar8 * 4];
+            if (dVar15 < (double)(float)(&DAT_8563a488)[uVar2 * 4]) {
+              if (uVar10 < uVar7) {
+                uVar14 = uVar10;
+                uVar10 = uVar10 + 1;
+              }
+              else {
+                if (DAT_8563aad0 == uVar8) {
+                  _wassert(L"slot != k",
+                           L"e:\\xenon\\main_xdkfeb12\\core\\private\\xdk\\xtl\\nuiapi\\gesture\\pcaprogress\\runtime\\contextmapping.cpp"
+                           ,0x15e);
+                }
+                if (uVar14 == (&DAT_8563a484)[uVar8 * 4]) {
+                  (&DAT_8563a488)[uVar14 * 4] = (float)dVar15;
+                  (&DAT_8563a48c)[uVar14 * 4] = uVar11;
+                  break;
+                }
+                (&DAT_8563a484)[(&DAT_8563a480)[uVar14 * 4] * 4] = 0x65;
+                DAT_8563aad0 = (&DAT_8563a480)[uVar14 * 4];
+              }
+              if (uVar14 == (&DAT_8563a484)[uVar8 * 4]) {
+                _wassert(L"slot != sLinkList[k].Next",
+                         L"e:\\xenon\\main_xdkfeb12\\core\\private\\xdk\\xtl\\nuiapi\\gesture\\pcaprogress\\runtime\\contextmapping.cpp"
+                         ,0x173);
+              }
+              (&DAT_8563a480)[(&DAT_8563a484)[uVar8 * 4] * 4] = uVar14;
+              (&DAT_8563a484)[uVar14 * 4] = (&DAT_8563a484)[uVar8 * 4];
+              (&DAT_8563a480)[uVar14 * 4] = uVar8;
+              (&DAT_8563a484)[uVar8 * 4] = uVar14;
+              (&DAT_8563a488)[uVar14 * 4] = (float)dVar15;
+              (&DAT_8563a48c)[uVar14 * 4] = uVar11;
+              break;
+            }
+            uVar8 = uVar2;
+          } while (uVar2 != 0x65);
+        }
+      }
+      else {
+        dataCacheBlockTouch(param_9 + 0x80);
+        pfStack00000044 = (float *)param_9 + 1;
+        if (ABS((double)(float)((double)*(float *)param_9 - dVar16)) <= param_2) goto LAB_82f92b14;
+      }
+      uVar11 = uVar11 + 1;
+      uVar12 = uVar12 + 0x10;
+      param_6 = param_6 + 4;
+      if (*(uint *)(iVar1 + 0x20) <= uVar11) break;
+      param_9 = ZEXT48(pfStack00000044);
+    } while( true );
+  }
+  if (DAT_8563aac4 != 0x65) {
+    iVar5 = DAT_8563aac4;
+    piVar9 = in_stack_00000054;
+    do {
+      *(undefined4 *)((int)piVar9 + ((int)in_stack_0000005c - (int)in_stack_00000054)) =
+           (&DAT_8563a488)[iVar5 * 4];
+      *piVar9 = (&DAT_8563a48c)[iVar5 * 4];
+      piVar9 = piVar9 + 1;
+      iVar5 = (&DAT_8563a484)[iVar5 * 4];
+    } while (iVar5 != 0x65);
+  }
+  if (*in_stack_00000054 != -1) {
+    dVar16 = exp((double)(((*in_stack_0000005c * -0.5) / (float)*(uint *)(iVar1 + 0x18)) * 1111.1111
+                         ));
+    dVar17 = (double)(float)dVar16;
+  }
+  __restfpr_25(dVar17);
+  __restgprlr_14();
+  return;
 }
 
 
 // 82F92E80  ?Search@ContextMapping@Gesture@@QAAMKPBMPBUPoseGenOptions@2@PAKPAM33@Z  (line unknown)
 
-void _Search_ContextMapping_Gesture__QAAMKPBMPBUPoseGenOptions_2_PAKPAM33_Z(void)
+void _Search_ContextMapping_Gesture__QAAMKPBMPBUPoseGenOptions_2_PAKPAM33_Z
+               (undefined8 param_1,ulonglong param_2,undefined8 param_3,int param_4,longlong param_5
+               ,longlong param_6,int param_7,longlong param_8)
 
 {
+  float fVar1;
+  int iVar2;
+  int iVar3;
+  int iVar4;
+  int iVar5;
+  undefined4 *puVar6;
+  float *pfVar7;
+  float fVar8;
+  int iVar9;
+  uint uVar10;
+  uint uVar11;
+  uint uVar12;
+  ulonglong uVar13;
+  longlong lVar14;
+  ulonglong uVar15;
+  double dVar16;
+  undefined8 uVar17;
+  double dVar18;
+  double dVar19;
+  double dVar20;
+  double dVar21;
+  double dVar22;
+  double dVar23;
+  
   __savegprlr_21();
-                    /* WARNING: Subroutine does not return */
-  __savefpr_26();
+  iVar9 = __savefpr_26();
+  if (1 < (param_2 & 0xffffffff)) {
+    _wassert(L"iPlayer < NUI_SKELETON_MAX_TRACKED_COUNT",
+             L"e:\\xenon\\main_xdkfeb12\\core\\private\\xdk\\xtl\\nuiapi\\gesture\\pcaprogress\\runtime\\contextmapping.cpp"
+             ,0x221);
+  }
+  iVar4 = (int)((param_2 + 0x10 & 0x3fffffff) << 2);
+  iVar5 = (int)((param_2 + 0x12 & 0x3fffffff) << 2);
+  uVar17 = _Search_CFeaturePCA_Gesture__QAAMPBMKPBKMM0PBUPoseGenOptions_2_PAKPAM_Z
+                     ((double)*(float *)(iVar5 + iVar9),(double)*(float *)(iVar4 + iVar9),
+                      iVar9 + 0x58,param_3,
+                      *(undefined4 *)((int)((param_2 + 0xe & 0xffffffff) << 2) + iVar9),
+                      *(undefined4 *)(iVar9 + 0x54));
+  uVar15 = (ulonglong)*(uint *)(param_4 + 0x14);
+  dVar19 = 3.4028234663852886e+38;
+  dVar21 = 0.0;
+  dVar20 = 1.0;
+  puVar6 = (undefined4 *)param_6;
+  if (uVar15 < 2) {
+    *puVar6 = 0x3f800000;
+  }
+  else {
+    uVar13 = 0;
+    if (uVar15 != 0) {
+      dVar22 = -4.0;
+      lVar14 = param_6;
+      dVar23 = dVar21;
+      do {
+        dVar18 = pow((double)*(float *)((param_7 - (int)puVar6) + (int)(float *)lVar14),dVar22);
+        dVar16 = (double)(float)dVar18;
+        *(float *)lVar14 = (float)dVar18;
+        dVar23 = (double)(float)(dVar16 + dVar23);
+        if (dVar19 < dVar16) {
+          param_6 = param_6 + -4;
+          do {
+            dVar23 = dVar21;
+            if (dVar19 < (double)*(float *)((int)param_6 + 4)) {
+              dVar23 = dVar20;
+            }
+            param_6 = param_6 + 4;
+            *(float *)param_6 = (float)dVar23;
+            uVar15 = uVar15 - 1;
+          } while (uVar15 != 0);
+          goto LAB_82f92fe8;
+        }
+        uVar13 = uVar13 + 1;
+        lVar14 = lVar14 + 4;
+      } while ((uVar13 & 0xffffffff) < uVar15);
+      if (uVar15 != 0) {
+        param_6 = param_6 + -4;
+        do {
+          iVar2 = (int)param_6;
+          param_6 = param_6 + 4;
+          *(float *)param_6 = *(float *)(iVar2 + 4) * (float)(dVar20 / dVar23);
+          uVar15 = uVar15 - 1;
+        } while (uVar15 != 0);
+      }
+    }
+  }
+LAB_82f92fe8:
+  uVar11 = 0;
+  uVar12 = 0;
+  if (*(int *)(param_4 + 0x14) != 0) {
+    iVar2 = (int)param_8;
+    do {
+      pfVar7 = (float *)param_8;
+      iVar3 = *(int *)(((int)param_5 - iVar2) + (int)pfVar7);
+      if (iVar3 == -1) {
+        *pfVar7 = (float)dVar19;
+      }
+      else {
+        *pfVar7 = *(float *)(iVar3 * 4 + *(int *)(iVar9 + 0x50));
+      }
+      uVar12 = *(uint *)(param_4 + 0x14);
+      uVar11 = uVar11 + 1;
+      param_8 = param_8 + 4;
+    } while (uVar11 < uVar12);
+  }
+  uVar11 = 0;
+  uVar10 = 0;
+  dVar23 = dVar21;
+  if (uVar12 != 0) {
+    lVar14 = param_5;
+    do {
+      iVar2 = *(int *)lVar14;
+      if (iVar2 != -1) {
+        dVar22 = (double)*(float *)(iVar2 * 4 + *(int *)(iVar9 + 0x50));
+        uVar11 = uVar11 + 1;
+        if (*(int *)(param_4 + 0x18) == 0) {
+          dVar23 = (double)(float)(dVar22 + dVar23);
+        }
+        else {
+          dVar23 = (double)(float)((double)*(float *)(((int)puVar6 - (int)param_5) +
+                                                     (int)(int *)lVar14) * dVar22 + dVar23);
+        }
+      }
+      uVar10 = uVar10 + 1;
+      lVar14 = lVar14 + 4;
+    } while (uVar10 < uVar12);
+  }
+  if ((double)uVar11 <= (double)(*(float *)(param_4 + 0x10) * (float)uVar12)) {
+    *(float *)(iVar5 + iVar9) = (float)dVar21;
+    *(float *)(iVar4 + iVar9) = (float)dVar19;
+  }
+  else {
+    dVar19 = (double)(float)(dVar20 / (double)uVar11);
+    uVar11 = 0;
+    fVar1 = (float)(dVar19 * dVar23);
+    if (uVar12 != 0) {
+      do {
+        if (*(int *)param_5 != -1) {
+          dVar20 = (double)(*(float *)(*(int *)param_5 * 4 + *(int *)(iVar9 + 0x50)) - fVar1);
+          dVar21 = (double)(float)(dVar20 * dVar20 + dVar21);
+        }
+        uVar11 = uVar11 + 1;
+        param_5 = param_5 + 4;
+      } while (uVar11 < uVar12);
+    }
+    *(float *)(iVar5 + iVar9) = fVar1;
+    fVar1 = (float)(dVar19 * dVar21);
+    fVar8 = 0.1;
+    if (0.1 <= SQRT(fVar1) * *(float *)(param_4 + 0xc)) {
+      fVar8 = SQRT(fVar1) * *(float *)(param_4 + 0xc);
+    }
+    *(float *)(iVar4 + iVar9) = fVar8;
+  }
+  __restfpr_26(uVar17);
+  __restgprlr_21();
+  return;
 }
 
 
@@ -325,14 +974,11 @@ LAB_82f93404:
 }
 
 
-// 82F93410  LoadPCA  (line unknown)
+// 82F93410  ?LoadPCA@CFeaturePCA@Gesture@@QAAJPBVPackFileReader@2@PBD@Z  (line unknown)
 // global __security_cookie 834f0250 HighGlobal uintptr_t (4)
 
-/* public: long __cdecl Gesture::CFeaturePCA::LoadPCA(class Gesture::PackFileReader const *,char
-   const *) */
-
-long __thiscall
-Gesture::CFeaturePCA::LoadPCA(CFeaturePCA *this,PackFileReader *param_1,char *param_2)
+void _LoadPCA_CFeaturePCA_Gesture__QAAJPBVPackFileReader_2_PBD_Z
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
   int iVar4;
@@ -340,58 +986,55 @@ Gesture::CFeaturePCA::LoadPCA(CFeaturePCA *this,PackFileReader *param_1,char *pa
   longlong lVar1;
   longlong lVar2;
   longlong lVar3;
-  long lVar7;
+  ulonglong uVar6;
+  uint uVar7;
   longlong lVar8;
-  ulonglong uVar9;
-  uint uVar10;
-  longlong lVar11;
   uint local_170;
-  ulong local_16c [3];
+  int local_16c [3];
   char acStack_160 [260];
   uintptr_t local_5c;
-  PackFileReader *pPVar6;
   
-  lVar8 = (longlong)(int)param_2;
-  lVar11 = (longlong)(int)param_1;
-  iVar4 = __savegprlr_22(this,lVar11,lVar8);
+  iVar4 = __savegprlr_22();
   local_5c = __security_cookie;
-  sprintf_s(acStack_160,0x104,"%sUD.bin",lVar8);
-  pPVar6 = (PackFileReader *)lVar11;
-  iVar5 = ReadMatrix(pPVar6,acStack_160,(float *)0x0,local_16c,&local_170);
-  uVar10 = local_170;
+  sprintf_s(acStack_160,0x104,"%sUD.bin",param_3);
+  iVar5 = _ReadMatrix_Gesture__YAHPBVPackFileReader_1_PBDPAMPAK3_Z
+                    (param_2,acStack_160,0,local_16c,&local_170);
+  uVar7 = local_170;
   if (iVar5 == 0) {
-    lVar11 = -0x7fffbffb;
+    lVar8 = -0x7fffbffb;
   }
   else {
-    lVar1 = ((longlong)(int)local_16c[0] * (longlong)(int)local_170 & 0x3fffffffU) << 2;
-    if (0x3fffffff < ((longlong)(int)local_16c[0] * (longlong)(int)local_170 & 0xffffffffU)) {
+    lVar1 = ((longlong)local_16c[0] * (longlong)(int)local_170 & 0x3fffffffU) << 2;
+    if (0x3fffffff < ((longlong)local_16c[0] * (longlong)(int)local_170 & 0xffffffffU)) {
       lVar1 = -1;
     }
     lVar1 = XMemAlloc(lVar1,0x209c0000);
     if (lVar1 == 0) {
-      lVar11 = -0x7ff8fff2;
+      lVar8 = -0x7ff8fff2;
     }
     else {
-      ReadMatrix(pPVar6,acStack_160,(float *)lVar1,(ulong *)0x0,(ulong *)0x0);
-      sprintf_s(acStack_160,0x104,"%sV.bin",lVar8);
-      iVar5 = ReadMatrix(pPVar6,acStack_160,(float *)0x0,&local_170,(ulong *)0x0);
+      _ReadMatrix_Gesture__YAHPBVPackFileReader_1_PBDPAMPAK3_Z(param_2,acStack_160,lVar1,0,0);
+      sprintf_s(acStack_160,0x104,"%sV.bin",param_3);
+      iVar5 = _ReadMatrix_Gesture__YAHPBVPackFileReader_1_PBDPAMPAK3_Z
+                        (param_2,acStack_160,0,&local_170,0);
       if (iVar5 == 0) {
-        lVar11 = -0x7fffbffb;
+        lVar8 = -0x7fffbffb;
       }
       else {
-        uVar9 = (longlong)(int)local_170 * (longlong)(int)uVar10;
-        lVar2 = (uVar9 & 0x3fffffff) << 2;
-        if (0x3fffffff < (uVar9 & 0xffffffff)) {
+        uVar6 = (longlong)(int)local_170 * (longlong)(int)uVar7;
+        lVar2 = (uVar6 & 0x3fffffff) << 2;
+        if (0x3fffffff < (uVar6 & 0xffffffff)) {
           lVar2 = -1;
         }
         lVar2 = XMemAlloc(lVar2,0x209c0000);
         if (lVar2 == 0) {
-          lVar11 = -0x7ff8fff2;
+          lVar8 = -0x7ff8fff2;
         }
         else {
-          iVar5 = ReadMatrix(pPVar6,acStack_160,(float *)lVar2,(ulong *)0x0,(ulong *)0x0);
+          iVar5 = _ReadMatrix_Gesture__YAHPBVPackFileReader_1_PBDPAMPAK3_Z
+                            (param_2,acStack_160,lVar2,0,0);
           if (iVar5 == 0) {
-            lVar11 = -0x7fffbffb;
+            lVar8 = -0x7fffbffb;
           }
           else {
             lVar3 = ((ulonglong)local_170 & 0x3fffffff) << 2;
@@ -400,24 +1043,24 @@ Gesture::CFeaturePCA::LoadPCA(CFeaturePCA *this,PackFileReader *param_1,char *pa
             }
             lVar3 = XMemAlloc(lVar3,0x209c0000);
             if (lVar3 == 0) {
-              lVar11 = -0x7ff8fff2;
+              lVar8 = -0x7ff8fff2;
             }
             else {
-              sprintf_s(acStack_160,0x104,"%sC.bin",lVar8);
+              sprintf_s(acStack_160,0x104,"%sC.bin",param_3);
               iVar5 = _ReadVector_Gesture__YAHPBVPackFileReader_1_PBDPAMPAK_Z
-                                (lVar11,acStack_160,lVar3,0);
+                                (param_2,acStack_160,lVar3,0);
               if (iVar5 == 0) {
-                lVar11 = -0x7fffbffb;
+                lVar8 = -0x7fffbffb;
               }
               else {
-                lVar11 = _Setup_CFeaturePCA_Gesture__IAAJKKKPBM00_Z
-                                   (iVar4,uVar10,local_170,local_16c[0],lVar2,lVar3,lVar1);
-                if (-1 < lVar11) {
-                  uVar10 = 0;
+                lVar8 = _Setup_CFeaturePCA_Gesture__IAAJKKKPBM00_Z
+                                  (iVar4,uVar7,local_170,local_16c[0],lVar2,lVar3,lVar1);
+                if (-1 < lVar8) {
+                  uVar7 = 0;
                   if (*(uint *)(iVar4 + 4) != 0) {
                     do {
-                      uVar10 = uVar10 + 1;
-                    } while (uVar10 < *(uint *)(iVar4 + 4));
+                      uVar7 = uVar7 + 1;
+                    } while (uVar7 < *(uint *)(iVar4 + 4));
                   }
                 }
               }
@@ -431,18 +1074,133 @@ Gesture::CFeaturePCA::LoadPCA(CFeaturePCA *this,PackFileReader *param_1,char *pa
     }
   }
   __security_check_cookie(local_5c);
-  lVar7 = __restgprlr_22(lVar11);
-  return lVar7;
+  __restgprlr_22(lVar8);
+  return;
 }
 
 
 // 82F93660  ?LoadPCAs@ContextMapping@Gesture@@QAAJPBVPackFileReader@2@PBUPoseGenOptions@2@@Z  (line unknown)
+// global __security_cookie 834f0250 HighGlobal uintptr_t (4)
 
-void _LoadPCAs_ContextMapping_Gesture__QAAJPBVPackFileReader_2_PBUPoseGenOptions_2__Z(void)
+void _LoadPCAs_ContextMapping_Gesture__QAAJPBVPackFileReader_2_PBUPoseGenOptions_2__Z
+               (undefined8 param_1,undefined8 param_2,int param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_24();
+  bool bVar1;
+  longlong lVar2;
+  longlong lVar3;
+  byte *pbVar4;
+  int iVar5;
+  int iVar6;
+  undefined8 uVar7;
+  float *pfVar8;
+  uint *puVar9;
+  uint uVar10;
+  ulonglong uVar11;
+  uint uVar12;
+  ulonglong uVar13;
+  uint local_160 [4];
+  char acStack_150 [260];
+  uintptr_t local_4c;
+  
+  lVar2 = __savegprlr_24();
+  uVar13 = 0;
+  local_4c = __security_cookie;
+  if (*(int *)(param_3 + 4) == 0) {
+    uVar7 = 0xffffffff821e5298;
+  }
+  else {
+    uVar7 = 0xffffffff820344a8;
+  }
+  lVar3 = _LoadPCA_CFeaturePCA_Gesture__QAAJPBVPackFileReader_2_PBD_Z(lVar2 + 0x58,param_2,uVar7);
+  if (lVar3 < 0) goto LAB_82f938e0;
+  bVar1 = false;
+  sprintf_s(acStack_150,0x104,"TS.bin");
+  local_160[0] = 0;
+  pbVar4 = (byte *)_GetFile_PackFileReader_Gesture__QBAPBXPBDPAK_Z(param_2,acStack_150,local_160);
+  if (((pbVar4 == (byte *)0x0) || (local_160[0] < 4)) ||
+     (uVar11 = (ulonglong)pbVar4[3] << 0x18 | (ulonglong)pbVar4[2] << 0x10 |
+               (ulonglong)pbVar4[1] << 8 | (ulonglong)*pbVar4,
+     (ulonglong)local_160[0] != (uVar11 + 1 & 0x3fffffff) << 2)) {
+    iVar5 = _ReadMatrix_Gesture__YAHPBVPackFileReader_1_PBDPAMPAK3_Z
+                      (param_2,acStack_150,0,local_160,0);
+    if (iVar5 == 0) {
+      lVar3 = -0x7fffbffb;
+      goto LAB_82f938e0;
+    }
+    uVar11 = (ulonglong)local_160[0];
+    bVar1 = true;
+  }
+  lVar3 = (uVar11 & 0x3fffffff) << 2;
+  if (0x3fffffff < uVar11) {
+    lVar3 = -1;
+  }
+  iVar5 = XMemAlloc(lVar3,0x209c0000);
+  if (iVar5 == 0) {
+    lVar3 = -0x7ff8fff2;
+    goto LAB_82f938e0;
+  }
+  if (bVar1) {
+    lVar3 = (uVar11 * 0x14 & 0x3fffffff) << 2;
+    if (0x3fffffff < (uVar11 * 0x14 & 0xffffffff)) {
+      lVar3 = -1;
+    }
+    iVar6 = XMemAlloc(lVar3,0x209c0000);
+    if (iVar6 != 0) {
+      _ReadMatrix_Gesture__YAHPBVPackFileReader_1_PBDPAMPAK3_Z(param_2,acStack_150,iVar6,0,0);
+      if (uVar11 != 0) {
+        puVar9 = (uint *)(iVar5 + -4);
+        pfVar8 = (float *)(iVar6 + -4);
+        uVar13 = uVar11;
+        do {
+          uVar12 = 0;
+          uVar10 = 0;
+          lVar3 = 0x14;
+          do {
+            pfVar8 = pfVar8 + 1;
+            if (0.0 < *pfVar8) {
+              uVar12 = 1 << (uVar10 & 0x3f) | uVar12;
+            }
+            uVar10 = uVar10 + 1;
+            lVar3 = lVar3 + -1;
+          } while (lVar3 != 0);
+          uVar13 = uVar13 - 1;
+          puVar9 = puVar9 + 1;
+          *puVar9 = uVar12;
+        } while (uVar13 != 0);
+      }
+      XMemFree(iVar6,0x209c0000);
+      goto LAB_82f93840;
+    }
+LAB_82f93860:
+    lVar3 = -0x7ff8fff2;
+  }
+  else {
+    _ReadVector_Gesture__YAHPBVPackFileReader_1_PBDPAMPAK_Z(param_2,acStack_150,iVar5,0);
+LAB_82f93840:
+    lVar3 = (uVar11 & 0x3fffffff) << 2;
+    if (0x3fffffff < uVar11) {
+      lVar3 = -1;
+    }
+    uVar13 = XMemAlloc(lVar3,0x209c0000);
+    if (uVar13 == 0) goto LAB_82f93860;
+    sprintf_s(acStack_150,0x104,"TL.bin");
+    iVar6 = _ReadVector_Gesture__YAHPBVPackFileReader_1_PBDPAMPAK_Z(param_2,acStack_150,uVar13,0);
+    if (iVar6 == 0) {
+      lVar3 = -0x7fffbffb;
+    }
+    else {
+      lVar3 = _Setup_ContextMapping_Gesture__IAAJKPBKPBM_Z(lVar2,uVar11,iVar5,uVar13);
+    }
+  }
+  XMemFree(iVar5,0x209c0000);
+  if ((uVar13 & 0xffffffff) != 0) {
+    XMemFree(uVar13,0x209c0000);
+  }
+LAB_82f938e0:
+  __security_check_cookie(local_4c);
+  __restgprlr_24(lVar3);
+  return;
 }
 
 
@@ -462,7 +1220,7 @@ void __1CFeaturePCA_Gesture__QAA_XZ(longlong param_1)
 
 // 82F93948  ??0ContextMapping@Gesture@@QAA@XZ  (line unknown)
 
-void __0ContextMapping_Gesture__QAA_XZ(undefined4 *param_1)
+undefined4 * __0ContextMapping_Gesture__QAA_XZ(undefined4 *param_1)
 
 {
   param_1[2] = 0;
@@ -484,8 +1242,10 @@ void __0ContextMapping_Gesture__QAA_XZ(undefined4 *param_1)
   param_1[0x29] = 0;
   param_1[0x27] = 0;
   param_1[0x2a] = 0;
-                    /* WARNING: Subroutine does not return */
   memset(param_1 + 4,0,0x20);
+  param_1[0xc] = 0;
+  param_1[0xd] = 0;
+  return param_1;
 }
 
 

@@ -2,10 +2,50 @@
 
 // 8305B4B8  XMarketplaceGetDownloadStatus  (line unknown)
 
-void XMarketplaceGetDownloadStatus(void)
+void XMarketplaceGetDownloadStatus(undefined8 param_1,longlong param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  undefined8 uVar1;
+  int iVar2;
+  int *piVar3;
+  int local_290;
+  int local_28c;
+  int local_288 [2];
+  undefined4 local_280;
+  undefined1 auStack_27c [44];
+  longlong local_250;
+  
+  uVar1 = __savegprlr_28();
+  local_280 = 0;
+  memset(auStack_27c,0,0x24c);
+  local_288[0] = 0;
+  local_290 = 0;
+  local_28c = 0;
+  if (param_2 == 0) {
+    RtlRip(0xffffffff8221cd1c,0xffffffff8221cd0c,0);
+  }
+  if ((param_3 & 0xffffffff) == 0) {
+    RtlRip(0xffffffff8221cd1c,0xffffffff8221ccf8,0);
+  }
+  local_250 = param_2;
+  iVar2 = XamBackgroundDownloadItemGetStatus(uVar1,&local_280,0,1,local_288,&local_290,&local_28c);
+  piVar3 = (int *)param_3;
+  if ((local_288[0] == 0) && (local_290 == 0)) {
+    if (local_28c != 0) {
+      *piVar3 = iVar2;
+      goto LAB_8305b5b0;
+    }
+    iVar2 = 0x490;
+  }
+  else {
+    iVar2 = XamBackgroundDownloadItemGetHistoryStatus(uVar1,&local_280,1);
+    *piVar3 = iVar2;
+    if (iVar2 == 0x70) goto LAB_8305b5b0;
+    iVar2 = 0x3e5;
+  }
+  *piVar3 = iVar2;
+LAB_8305b5b0:
+  __restgprlr_28(0);
+  return;
 }
 

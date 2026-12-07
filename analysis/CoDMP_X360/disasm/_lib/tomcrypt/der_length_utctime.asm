@@ -3,3 +3,46 @@
 ; 822AF000  der_length_utctime  (line unknown)
   822AF000  7D8802A6             mfspr r12,LR
   822AF004  48A51A35             bl 0x82d00a38
+  822AF008  9421FF80             stwu r1,-0x80(r1)
+  822AF00C  3D608226             lis r11,-0x7dda
+  822AF010  3D408226             lis r10,-0x7dda
+  822AF014  7C7C1B78             or r28,r3,r3
+  822AF018  7C9D2378             or r29,r4,r4
+  822AF01C  2B040000             cmplwi cr6,r4,0x0
+  822AF020  3BEBB894             subi r31,r11,0x476c
+  822AF024  3BCAC448             subi r30,r10,0x3bb8
+  822AF028  409A0024             bne cr6,0x822af04c
+  822AF02C  48A5484D             bl 0x82d03878
+  822AF030  3D608226             lis r11,-0x7dda
+  822AF034  7FE4FB78             or r4,r31,r31
+  822AF038  38ABB774             subi r5,r11,0x488c
+  822AF03C  7FC7F378             or r7,r30,r30
+  822AF040  38630040             addi r3,r3,0x40
+  822AF044  38C0001C             li r6,0x1c
+  822AF048  48A55A19             bl 0x82d04a60
+LAB_822af04c:
+  822AF04C  2B1C0000             cmplwi cr6,r28,0x0
+  822AF050  409A0024             bne cr6,0x822af074
+  822AF054  48A54825             bl 0x82d03878
+  822AF058  3D608226             lis r11,-0x7dda
+  822AF05C  7FE4FB78             or r4,r31,r31
+  822AF060  38ABC498             subi r5,r11,0x3b68
+  822AF064  7FC7F378             or r7,r30,r30
+  822AF068  38630040             addi r3,r3,0x40
+  822AF06C  38C0001D             li r6,0x1d
+  822AF070  48A559F1             bl 0x82d04a60
+LAB_822af074:
+  822AF074  817C001C             lwz r11,0x1c(r28)
+  822AF078  2B0B0000             cmplwi cr6,r11,0x0
+  822AF07C  409A0014             bne cr6,0x822af090
+  822AF080  817C0020             lwz r11,0x20(r28)
+  822AF084  2B0B0000             cmplwi cr6,r11,0x0
+  822AF088  3960000F             li r11,0xf
+  822AF08C  419A0008             beq cr6,0x822af094
+LAB_822af090:
+  822AF090  39600013             li r11,0x13
+LAB_822af094:
+  822AF094  917D0000             stw r11,0x0(r29)
+  822AF098  38600000             li r3,0x0
+  822AF09C  38210080             addi r1,r1,0x80
+  822AF0A0  48A519E8             b 0x82d00a88

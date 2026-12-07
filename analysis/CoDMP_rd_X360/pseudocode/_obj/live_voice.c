@@ -257,20 +257,18 @@ bool _Voice_UnregisterRemotePlayer__YA_NPAUSessionData__W4ClientNum_t___Z
 }
 
 
-// 82CB3FA0  Live_GetConnectedPlayerList  (line unknown)
+// 82CB3FA0  ?Live_GetConnectedPlayerList@@YAHPBUSessionData@@PA_K@Z  (line unknown)
 
-/* int __cdecl Live_GetConnectedPlayerList(struct SessionData const *,unsigned __int64 *) */
-
-int Live_GetConnectedPlayerList(SessionData *param_1,__uint64 *param_2)
+int _Live_GetConnectedPlayerList__YAHPBUSessionData__PA_K_Z(int param_1,int param_2)
 
 {
-  int local_10;
-  int local_c;
+  undefined4 local_10;
+  undefined4 local_c;
   
   local_10 = 0;
   for (local_c = 0; local_c < 0x12; local_c = local_c + 1) {
-    if (param_1[local_c * 0x48 + 0x71] != (SessionData)0x0) {
-      param_2[local_10] = *(__uint64 *)(param_1 + local_c * 0x48 + 0x78);
+    if (*(char *)(param_1 + local_c * 0x48 + 0x71) != '\0') {
+      *(undefined8 *)(param_2 + local_10 * 8) = *(undefined8 *)(param_1 + local_c * 0x48 + 0x78);
       local_10 = local_10 + 1;
     }
   }

@@ -1542,11 +1542,52 @@ int __0phys_collision_pair__QAA_XZ(int param_1)
 
 // 83176468  ?setup_gjk_input_from_pcp@@YAXPAVphys_gjk_input@@PAVphys_collision_pair@@@Z  (line unknown)
 
-void _setup_gjk_input_from_pcp__YAXPAVphys_gjk_input__PAVphys_collision_pair___Z(void)
+void _setup_gjk_input_from_pcp__YAXPAVphys_gjk_input__PAVphys_collision_pair___Z
+               (undefined8 param_1,int param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  uint uVar1;
+  uint uVar2;
+  undefined8 in_r0;
+  undefined4 uVar7;
+  char cVar10;
+  int *piVar8;
+  int *piVar9;
+  undefined8 uVar3;
+  undefined8 uVar4;
+  undefined8 uVar5;
+  undefined8 uVar6;
+  double dVar11;
+  double dVar12;
+  double dVar13;
+  
+  uVar7 = __savegprlr_28();
+  if (((*(float *)(param_2 + 0xc) < 0.0) || (1.0 < *(float *)(param_2 + 0xc))) &&
+     (cVar10 = __tlAssert__YA_NPBDH00_Z
+                         (0xffffffff8226d068,0xb,0xffffffff8226d0a4,0xffffffff8200143a),
+     cVar10 != '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  uVar1 = *(uint *)(param_2 + 4);
+  uVar2 = *(uint *)(param_2 + 8);
+  _set_continuous_collision_params_phys_gjk_input__QAAXABVphys_vec3__0MM_Z
+            ((double)*(float *)(param_2 + 0xc),0x3ff0000000000000,uVar7,(ulonglong)uVar1 + 0x20,
+             (ulonglong)uVar2 + 0x20);
+  dVar11 = (double)_get_std_contact_min_sep_dist_rigid_body_constraint_contact__SA_BMXZ();
+  piVar8 = (int *)_get_gjk_cg_broad_phase_info__QBAPBVphys_gjk_geom__XZ(uVar2);
+  piVar9 = (int *)_get_gjk_cg_broad_phase_info__QBAPBVphys_gjk_geom__XZ(uVar1);
+  dVar12 = (double)(**(code **)(*piVar8 + 0x14))(piVar8);
+  dVar13 = (double)(float)(dVar12 + (double)(float)(dVar11 * 0.5));
+  dVar12 = (double)(**(code **)(*piVar9 + 0x14))(piVar9);
+  dVar11 = (double)(float)(dVar12 + (double)(float)(dVar11 * 0.5));
+  uVar3 = _get_cg_to_world_xform_broad_phase_info__QBAPBVphys_mat44__XZ(uVar2);
+  uVar4 = _get_cg_to_world_xform_broad_phase_info__QBAPBVphys_mat44__XZ(uVar1);
+  uVar5 = _get_gjk_cg_broad_phase_info__QBAPBVphys_gjk_geom__XZ(uVar2);
+  uVar6 = _get_gjk_cg_broad_phase_info__QBAPBVphys_gjk_geom__XZ(uVar1);
+  _set_phys_gjk_input__QAAXPBVphys_gjk_geom__0PBVphys_mat44__1MMPAVphys_gjk_cache_info___Z
+            (dVar11,dVar13,uVar7,uVar6,uVar5,uVar4,uVar3);
+  __restgprlr_28();
+  return;
 }
 
 
@@ -1559,55 +1600,46 @@ undefined8 _get_std_contact_min_sep_dist_rigid_body_constraint_contact__SA_BMXZ(
 }
 
 
-// 83176608  set_continuous_collision_params  (line unknown)
+// 83176608  ?set_continuous_collision_params@phys_gjk_input@@QAAXABVphys_vec3@@0MM@Z  (line unknown)
 
-/* public: void __cdecl phys_gjk_input::set_continuous_collision_params(class phys_vec3 const
-   &,class phys_vec3 const &,float,float) */
-
-void __thiscall
-phys_gjk_input::set_continuous_collision_params
-          (phys_gjk_input *this,phys_vec3 *param_1,phys_vec3 *param_2,float param_3,float param_4)
+void _set_continuous_collision_params_phys_gjk_input__QAAXABVphys_vec3__0MM_Z
+               (double param_1,double param_2,int param_3,undefined4 param_4,undefined4 param_5)
 
 {
-  phys_gjk_input *ppStack00000014;
-  phys_vec3 *ppStack0000001c;
-  phys_vec3 *ppStack00000024;
+  int iStack00000014;
+  undefined4 uStack0000001c;
+  undefined4 uStack00000024;
   float fStack0000002c;
   float fStack00000034;
   
-  ppStack00000014 = this;
-  ppStack0000001c = param_1;
-  ppStack00000024 = param_2;
-  fStack0000002c = param_3;
-  fStack00000034 = param_4;
-  __4phys_vec3__QAAAAV0_ABV0__Z(this,param_1);
-  __4phys_vec3__QAAAAV0_ABV0__Z(ppStack00000014 + 0x10,ppStack00000024);
-  *(float *)(ppStack00000014 + 0x20) = fStack0000002c;
-  *(float *)(ppStack00000014 + 0x24) = fStack00000034;
+  fStack0000002c = (float)param_1;
+  fStack00000034 = (float)param_2;
+  iStack00000014 = param_3;
+  uStack0000001c = param_4;
+  uStack00000024 = param_5;
+  __4phys_vec3__QAAAAV0_ABV0__Z(param_3,param_4);
+  __4phys_vec3__QAAAAV0_ABV0__Z(iStack00000014 + 0x10,uStack00000024);
+  *(float *)(iStack00000014 + 0x20) = fStack0000002c;
+  *(float *)(iStack00000014 + 0x24) = fStack00000034;
   return;
 }
 
 
-// 83176670  set  (line unknown)
+// 83176670  ?set@phys_gjk_input@@QAAXPBVphys_gjk_geom@@0PBVphys_mat44@@1MMPAVphys_gjk_cache_info@@@Z  (line unknown)
 
-/* public: void __cdecl phys_gjk_input::set(class phys_gjk_geom const *,class phys_gjk_geom const
-   *,class phys_mat44 const *,class phys_mat44 const *,float,float,class phys_gjk_cache_info *) */
-
-void __thiscall
-phys_gjk_input::set(phys_gjk_input *this,phys_gjk_geom *param_1,phys_gjk_geom *param_2,
-                   phys_mat44 *param_3,phys_mat44 *param_4,float param_5,float param_6,
-                   phys_gjk_cache_info *param_7)
+void _set_phys_gjk_input__QAAXPBVphys_gjk_geom__0PBVphys_mat44__1MMPAVphys_gjk_cache_info___Z
+               (double param_1,double param_2,int param_3,undefined4 param_4,undefined4 param_5,
+               undefined4 param_6,undefined4 param_7,undefined8 param_8,undefined8 param_9,
+               undefined4 param_10)
 
 {
-  undefined4 in_r10;
-  
-  *(phys_gjk_geom **)(this + 0x28) = param_1;
-  *(phys_gjk_geom **)(this + 0x2c) = param_2;
-  *(phys_mat44 **)(this + 0x30) = param_3;
-  *(phys_mat44 **)(this + 0x34) = param_4;
-  *(float *)(this + 0x3c) = param_5;
-  *(float *)(this + 0x40) = param_6;
-  *(undefined4 *)(this + 0x38) = in_r10;
+  *(undefined4 *)(param_3 + 0x28) = param_4;
+  *(undefined4 *)(param_3 + 0x2c) = param_5;
+  *(undefined4 *)(param_3 + 0x30) = param_6;
+  *(undefined4 *)(param_3 + 0x34) = param_7;
+  *(float *)(param_3 + 0x3c) = (float)param_1;
+  *(float *)(param_3 + 0x40) = (float)param_2;
+  *(undefined4 *)(param_3 + 0x38) = param_10;
   return;
 }
 
@@ -2749,23 +2781,136 @@ void _set_bpb_cluster_next_broad_phase_base__QAAXPAV1__Z(int param_1,undefined4 
 
 
 // 83177E80  ?collision_prolog@broad_phase_group@@QAAXXZ  (line unknown)
+// global G_BPM 85659b38 HighGlobal broad_phase_memory * (4)
 
 void _collision_prolog_broad_phase_group__QAAXXZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined8 in_r0;
+  int iVar3;
+  char cVar6;
+  undefined4 uVar4;
+  undefined8 uVar1;
+  undefined8 uVar2;
+  uint uVar5;
+  undefined1 auStack_130 [16];
+  undefined1 auStack_120 [16];
+  undefined1 auStack_110 [16];
+  undefined1 auStack_100 [16];
+  undefined1 auStack_f0 [16];
+  undefined1 auStack_e0 [16];
+  undefined1 auStack_d0 [16];
+  undefined1 auStack_c0 [16];
+  undefined1 auStack_b0 [16];
+  undefined8 uStack_a0;
+  undefined8 uStack_98;
+  undefined8 uStack_90;
+  undefined8 uStack_88;
+  undefined1 auStack_80 [16];
+  undefined1 auStack_70 [16];
+  undefined1 auStack_60 [16];
+  int local_50;
+  undefined4 local_4c;
+  int local_48;
+  int local_44;
+  int local_40;
+  undefined4 local_3c;
+  undefined4 local_38;
+  undefined8 *local_34;
+  undefined8 *local_30;
+  undefined8 *local_2c;
+  undefined8 *local_28;
+  
+  iVar3 = __savegprlr_29();
+  if ((*(int *)(iVar3 + 0x50) == 0) &&
+     (cVar6 = __tlAssert__YA_NPBDH00_Z
+                        (0xffffffff82100998,0xb8,0xffffffff8226d344,0xffffffff8200143a),
+     cVar6 != '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  _collision_prolog_broad_phase_info__QAAXXZ(*(undefined4 *)(iVar3 + 0x50));
+  local_30 = (undefined8 *)
+             _get_trace_aabb_min_whace_broad_phase_base__QAAABVphys_vec3__XZ
+                       (*(undefined4 *)(iVar3 + 0x50));
+  local_34 = &uStack_a0;
+  uStack_a0 = *local_30;
+  uStack_98 = local_30[1];
+  local_28 = (undefined8 *)
+             _get_trace_aabb_max_whace_broad_phase_base__QAAABVphys_vec3__XZ
+                       (*(undefined4 *)(iVar3 + 0x50));
+  local_2c = &uStack_90;
+  uStack_90 = *local_28;
+  uStack_88 = local_28[1];
+  _get_trace_end_aabb_min_whace_broad_phase_base__QAA_BVphys_vec3__XZ
+            (auStack_70,*(undefined4 *)(iVar3 + 0x50));
+  _get_trace_end_aabb_max_whace_broad_phase_base__QAA_BVphys_vec3__XZ
+            (auStack_c0,*(undefined4 *)(iVar3 + 0x50));
+  uVar4 = _get_env_collision_flags_broad_phase_base__QBA_BIXZ(*(undefined4 *)(iVar3 + 0x50));
+  *(undefined4 *)(iVar3 + 0x44) = uVar4;
+  for (local_50 = _get_next_bpi_broad_phase_info__QAAPAV1_XZ(*(undefined4 *)(iVar3 + 0x50));
+      local_50 != 0; local_50 = _get_next_bpi_broad_phase_info__QAAPAV1_XZ(local_50)) {
+    _collision_prolog_broad_phase_info__QAAXXZ(local_50);
+    uVar1 = _get_trace_aabb_max_whace_broad_phase_base__QAAABVphys_vec3__XZ(local_50);
+    uVar2 = _get_trace_aabb_min_whace_broad_phase_base__QAAABVphys_vec3__XZ(local_50);
+    _phys_aabb_add_aabb__YAXABVphys_vec3__0PAV1_1_Z(uVar2,uVar1,&uStack_a0,&uStack_90);
+    uVar1 = _get_trace_end_aabb_max_whace_broad_phase_base__QAA_BVphys_vec3__XZ
+                      (auStack_130,local_50);
+    uVar2 = _get_trace_end_aabb_min_whace_broad_phase_base__QAA_BVphys_vec3__XZ
+                      (auStack_120,local_50);
+    _phys_aabb_add_aabb__YAXABVphys_vec3__0PAV1_1_Z(uVar2,uVar1,auStack_70,auStack_c0);
+    uVar5 = _get_env_collision_flags_broad_phase_base__QBA_BIXZ(local_50);
+    *(uint *)(iVar3 + 0x44) = *(uint *)(iVar3 + 0x44) | uVar5;
+  }
+  if (*(int *)(iVar3 + 0x58) != 0) {
+    local_48 = _get_wheel_count_rb_vehicle_model__QAA_BHXZ(*(undefined4 *)(iVar3 + 0x58));
+    local_3c = 4;
+    local_38 = 0x10;
+    uVar1 = ___tl_max_IH__YAIABIABH_Z(&local_38,&local_3c);
+    uVar4 = _mt_allocate_phys_transient_allocator__QAAPAXHHHPBD_Z
+                      (ZEXT48(G_BPM) + 0xcb4,local_48 << 6,uVar1,0,0xffffffff82100c14);
+    *(undefined4 *)(iVar3 + 0x5c) = uVar4;
+    _get_wheel_rb_vehicle_model__QAAPAVrigid_body_constraint_wheel__H_Z
+              (*(undefined4 *)(iVar3 + 0x58),0);
+    _get_chassis_rigid_body_constraint_wheel__QAAPAVrigid_body__XZ();
+    local_4c = _get_mat_rigid_body__QBAABVphys_mat44__XZ();
+    for (local_44 = 0; uVar4 = local_4c, local_44 < local_48; local_44 = local_44 + 1) {
+      local_40 = *(int *)(iVar3 + 0x5c) + local_44 * 0x40;
+      uVar1 = _get_wheel_rb_vehicle_model__QAAPAVrigid_body_constraint_wheel__H_Z
+                        (*(undefined4 *)(iVar3 + 0x58),local_44);
+      _collision_prolog_phys_wheel_collide_info__QAAXPAVrigid_body_constraint_wheel__ABVphys_mat44___Z
+                (local_40,uVar1,uVar4);
+      uVar1 = _get_trace_aabb_max_whace_phys_wheel_collide_info__QAAABVphys_vec3__XZ(local_40);
+      uVar2 = _get_trace_aabb_min_whace_phys_wheel_collide_info__QAAABVphys_vec3__XZ(local_40);
+      _phys_aabb_add_aabb__YAXABVphys_vec3__0PAV1_1_Z(uVar2,uVar1,&uStack_a0,&uStack_90);
+      uVar1 = _get_trace_end_aabb_max_whace_phys_wheel_collide_info__QAA_BVphys_vec3__XZ
+                        (auStack_110,local_40);
+      uVar2 = _get_trace_end_aabb_min_whace_phys_wheel_collide_info__QAA_BVphys_vec3__XZ
+                        (auStack_100,local_40);
+      _phys_aabb_add_aabb__YAXABVphys_vec3__0PAV1_1_Z(uVar2,uVar1,auStack_70,auStack_c0);
+    }
+  }
+  __0phys_vec3__QAA_XZ(auStack_80);
+  __0phys_vec3__QAA_XZ(auStack_b0);
+  __0phys_vec3__QAA_XZ(auStack_60);
+  _comp_trace_volume__YAXABVphys_vec3__000PAV1_11_Z
+            (&uStack_a0,&uStack_90,auStack_70,auStack_c0,auStack_80,auStack_b0,auStack_60);
+  uVar1 = __G_YA_AVphys_vec3__ABV0_0_Z(auStack_f0,auStack_80,auStack_60);
+  __4phys_vec3__QAAAAV0_ABV0__Z(iVar3,uVar1);
+  uVar1 = __H_YA_AVphys_vec3__ABV0_0_Z(auStack_e0,auStack_b0,auStack_60);
+  __4phys_vec3__QAAAAV0_ABV0__Z(iVar3 + 0x10,uVar1);
+  uVar1 = __G_YA_AVphys_vec3__ABV0_0_Z(auStack_d0,auStack_b0,auStack_80);
+  __4phys_vec3__QAAAAV0_ABV0__Z(iVar3 + 0x20,uVar1);
+  __restgprlr_29();
+  return;
 }
 
 
-// 83178228  get_chassis  (line unknown)
+// 83178228  ?get_chassis@rigid_body_constraint_wheel@@QAAPAVrigid_body@@XZ  (line unknown)
 
-/* public: class rigid_body * __cdecl rigid_body_constraint_wheel::get_chassis(void) */
-
-rigid_body * __thiscall rigid_body_constraint_wheel::get_chassis(rigid_body_constraint_wheel *this)
+undefined4 _get_chassis_rigid_body_constraint_wheel__QAAPAVrigid_body__XZ(undefined4 *param_1)
 
 {
-  return *(rigid_body **)this;
+  return *param_1;
 }
 
 
@@ -2893,90 +3038,78 @@ _get_trace_end_aabb_max_whace_broad_phase_base__QAA_BVphys_vec3__XZ(undefined4 p
 }
 
 
-// 831784B8  get_trace_aabb_min_whace  (line unknown)
+// 831784B8  ?get_trace_aabb_min_whace@phys_wheel_collide_info@@QAAABVphys_vec3@@XZ  (line unknown)
 
-/* public: class phys_vec3 const & __cdecl phys_wheel_collide_info::get_trace_aabb_min_whace(void)
-    */
-
-phys_vec3 * __thiscall
-phys_wheel_collide_info::get_trace_aabb_min_whace(phys_wheel_collide_info *this)
+undefined4
+_get_trace_aabb_min_whace_phys_wheel_collide_info__QAAABVphys_vec3__XZ(undefined4 param_1)
 
 {
-  return (phys_vec3 *)this;
+  return param_1;
 }
 
 
-// 831784C8  get_trace_aabb_max_whace  (line unknown)
+// 831784C8  ?get_trace_aabb_max_whace@phys_wheel_collide_info@@QAAABVphys_vec3@@XZ  (line unknown)
 
-/* public: class phys_vec3 const & __cdecl phys_wheel_collide_info::get_trace_aabb_max_whace(void)
-    */
-
-phys_vec3 * __thiscall
-phys_wheel_collide_info::get_trace_aabb_max_whace(phys_wheel_collide_info *this)
+undefined4
+_get_trace_aabb_max_whace_phys_wheel_collide_info__QAAABVphys_vec3__XZ(undefined4 param_1)
 
 {
-  return (phys_vec3 *)this;
+  return param_1;
 }
 
 
-// 831784D8  get_trace_end_aabb_min_whace  (line unknown)
+// 831784D8  ?get_trace_end_aabb_min_whace@phys_wheel_collide_info@@QAA?BVphys_vec3@@XZ  (line unknown)
 
-/* public: class phys_vec3 const __cdecl phys_wheel_collide_info::get_trace_end_aabb_min_whace(void)
-    */
-
-phys_wheel_collide_info * __thiscall
-phys_wheel_collide_info::get_trace_end_aabb_min_whace(phys_wheel_collide_info *this)
+undefined4
+_get_trace_end_aabb_min_whace_phys_wheel_collide_info__QAA_BVphys_vec3__XZ
+          (undefined4 param_1,uint param_2)
 
 {
-  uint in_r4;
-  phys_wheel_collide_info *ppStack00000014;
+  undefined4 uStack00000014;
+  uint uStack0000001c;
   
-  ppStack00000014 = this;
-  __H_YA_AVphys_vec3__ABV0_0_Z(this,in_r4,(ulonglong)in_r4 + 0x10);
-  return ppStack00000014;
+  uStack00000014 = param_1;
+  uStack0000001c = param_2;
+  __H_YA_AVphys_vec3__ABV0_0_Z(param_1,param_2,(ulonglong)param_2 + 0x10);
+  return uStack00000014;
 }
 
 
-// 83178518  get_trace_end_aabb_max_whace  (line unknown)
+// 83178518  ?get_trace_end_aabb_max_whace@phys_wheel_collide_info@@QAA?BVphys_vec3@@XZ  (line unknown)
 
-/* public: class phys_vec3 const __cdecl phys_wheel_collide_info::get_trace_end_aabb_max_whace(void)
-    */
-
-phys_wheel_collide_info * __thiscall
-phys_wheel_collide_info::get_trace_end_aabb_max_whace(phys_wheel_collide_info *this)
+undefined4
+_get_trace_end_aabb_max_whace_phys_wheel_collide_info__QAA_BVphys_vec3__XZ
+          (undefined4 param_1,uint param_2)
 
 {
-  uint in_r4;
-  phys_wheel_collide_info *ppStack00000014;
+  undefined4 uStack00000014;
+  uint uStack0000001c;
   
-  ppStack00000014 = this;
-  __H_YA_AVphys_vec3__ABV0_0_Z(this,in_r4,(ulonglong)in_r4 + 0x10);
-  return ppStack00000014;
+  uStack00000014 = param_1;
+  uStack0000001c = param_2;
+  __H_YA_AVphys_vec3__ABV0_0_Z(param_1,param_2,(ulonglong)param_2 + 0x10);
+  return uStack00000014;
 }
 
 
-// 83178558  collision_prolog  (line unknown)
+// 83178558  ?collision_prolog@phys_wheel_collide_info@@QAAXPAVrigid_body_constraint_wheel@@ABVphys_mat44@@@Z  (line unknown)
 
-/* public: void __cdecl phys_wheel_collide_info::collision_prolog(class rigid_body_constraint_wheel
-   *,class phys_mat44 const &) */
-
-void __thiscall
-phys_wheel_collide_info::collision_prolog
-          (phys_wheel_collide_info *this,rigid_body_constraint_wheel *param_1,phys_mat44 *param_2)
+void _collision_prolog_phys_wheel_collide_info__QAAXPAVrigid_body_constraint_wheel__ABVphys_mat44___Z
+               (int param_1,undefined4 param_2,undefined4 param_3)
 
 {
-  phys_wheel_collide_info *ppStack00000014;
-  rigid_body_constraint_wheel *prStack0000001c;
-  phys_mat44 *ppStack00000024;
+  int iStack00000014;
+  undefined4 uStack0000001c;
+  undefined4 uStack00000024;
   
-  ppStack00000014 = this;
-  prStack0000001c = param_1;
-  ppStack00000024 = param_2;
-  rigid_body_constraint_wheel::get_wheel_collide_segment
-            (param_1,param_2,(phys_vec3 *)this,(phys_vec3 *)(this + 0x10));
-  __Zphys_vec3__QAAAAV0_ABV0__Z(ppStack00000014 + 0x10,ppStack00000014);
-  *(undefined4 *)(ppStack00000014 + 0x30) = 0x3f800000;
-  *(undefined4 *)(ppStack00000014 + 0x34) = 0;
+  iStack00000014 = param_1;
+  uStack0000001c = param_2;
+  uStack00000024 = param_3;
+  _get_wheel_collide_segment_rigid_body_constraint_wheel__QBAXABVphys_mat44__QAVphys_vec3__1_Z
+            (param_2,param_3,param_1,param_1 + 0x10);
+  __Zphys_vec3__QAAAAV0_ABV0__Z(iStack00000014 + 0x10,iStack00000014);
+  *(undefined4 *)(iStack00000014 + 0x30) = 0x3f800000;
+  *(undefined4 *)(iStack00000014 + 0x34) = 0;
   return;
 }
 
@@ -5694,11 +5827,28 @@ longlong ____AW4<unnamed_tag>_axis_aligned_sweep_and_prune___phys_vec3__QAAAAMW4
 // 8317BE48  ??$phys_are_potentially_colliding_whace@Vbroad_phase_info@@V1@@@YA_NPAVbroad_phase_info@@0PAM@Z  (line unknown)
 
 void ___phys_are_potentially_colliding_whace_Vbroad_phase_info__V1___YA_NPAVbroad_phase_info__0PAM_Z
-               (void)
+               (undefined8 param_1,undefined4 param_2,undefined4 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  undefined4 uVar5;
+  undefined8 uVar1;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  undefined8 uVar4;
+  undefined1 auStack_40 [64];
+  
+  uVar5 = __savegprlr_27();
+  uVar1 = _get_trace_translation_broad_phase_base__QAAABVphys_vec3__XZ(param_2);
+  uVar2 = _get_trace_translation_broad_phase_base__QAAABVphys_vec3__XZ(uVar5);
+  __G_YA_AVphys_vec3__ABV0_0_Z(auStack_40,uVar2,uVar1);
+  uVar1 = _get_trace_aabb_max_whace_broad_phase_base__QAAABVphys_vec3__XZ(param_2);
+  uVar2 = _get_trace_aabb_min_whace_broad_phase_base__QAAABVphys_vec3__XZ(param_2);
+  uVar3 = _get_trace_aabb_max_whace_broad_phase_base__QAAABVphys_vec3__XZ(uVar5);
+  uVar4 = _get_trace_aabb_min_whace_broad_phase_base__QAAABVphys_vec3__XZ(uVar5);
+  _phys_are_potentially_colliding__YA_B_NABVphys_vec3__0000PAM_Z
+            (uVar4,uVar3,auStack_40,uVar2,uVar1,param_3);
+  __restgprlr_27();
+  return;
 }
 
 
@@ -5722,11 +5872,28 @@ double ___tl_min_MM__YAMABM0_Z(float *param_1,float *param_2)
 // 8317BF20  ??$phys_are_potentially_colliding_whace@Vbroad_phase_info@@Vbroad_phase_group@@@@YA_NPAVbroad_phase_info@@PAVbroad_phase_group@@PAM@Z  (line unknown)
 
 void ___phys_are_potentially_colliding_whace_Vbroad_phase_info__Vbroad_phase_group____YA_NPAVbroad_phase_info__PAVbroad_phase_group__PAM_Z
-               (void)
+               (undefined8 param_1,undefined4 param_2,undefined4 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  undefined4 uVar5;
+  undefined8 uVar1;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  undefined8 uVar4;
+  undefined1 auStack_40 [64];
+  
+  uVar5 = __savegprlr_27();
+  uVar1 = _get_trace_translation_broad_phase_base__QAAABVphys_vec3__XZ(param_2);
+  uVar2 = _get_trace_translation_broad_phase_base__QAAABVphys_vec3__XZ(uVar5);
+  __G_YA_AVphys_vec3__ABV0_0_Z(auStack_40,uVar2,uVar1);
+  uVar1 = _get_trace_aabb_max_whace_broad_phase_base__QAAABVphys_vec3__XZ(param_2);
+  uVar2 = _get_trace_aabb_min_whace_broad_phase_base__QAAABVphys_vec3__XZ(param_2);
+  uVar3 = _get_trace_aabb_max_whace_broad_phase_base__QAAABVphys_vec3__XZ(uVar5);
+  uVar4 = _get_trace_aabb_min_whace_broad_phase_base__QAAABVphys_vec3__XZ(uVar5);
+  _phys_are_potentially_colliding__YA_B_NABVphys_vec3__0000PAM_Z
+            (uVar4,uVar3,auStack_40,uVar2,uVar1,param_3);
+  __restgprlr_27();
+  return;
 }
 
 
@@ -5793,33 +5960,65 @@ ___ENV_ARE_POTENTIALLY_COLLIDING_Vbroad_phase_group__Vbroad_phase_info____YA_B_N
 // 8317C080  ??$phys_are_potentially_colliding_whace@Vphys_wheel_collide_info@@Vbroad_phase_info@@@@YA_NPAVphys_wheel_collide_info@@PAVbroad_phase_info@@PAM@Z  (line unknown)
 
 void ___phys_are_potentially_colliding_whace_Vphys_wheel_collide_info__Vbroad_phase_info____YA_NPAVphys_wheel_collide_info__PAVbroad_phase_info__PAM_Z
-               (void)
+               (undefined8 param_1,undefined4 param_2,undefined4 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  undefined4 uVar5;
+  undefined8 uVar1;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  undefined8 uVar4;
+  undefined1 auStack_40 [64];
+  
+  uVar5 = __savegprlr_27();
+  uVar1 = _get_trace_translation_broad_phase_base__QAAABVphys_vec3__XZ(param_2);
+  uVar2 = _get_trace_translation_phys_wheel_collide_info__QAAABVphys_vec3__XZ(uVar5);
+  __G_YA_AVphys_vec3__ABV0_0_Z(auStack_40,uVar2,uVar1);
+  uVar1 = _get_trace_aabb_max_whace_broad_phase_base__QAAABVphys_vec3__XZ(param_2);
+  uVar2 = _get_trace_aabb_min_whace_broad_phase_base__QAAABVphys_vec3__XZ(param_2);
+  uVar3 = _get_trace_aabb_max_whace_phys_wheel_collide_info__QAAABVphys_vec3__XZ(uVar5);
+  uVar4 = _get_trace_aabb_min_whace_phys_wheel_collide_info__QAAABVphys_vec3__XZ(uVar5);
+  _phys_are_potentially_colliding__YA_B_NABVphys_vec3__0000PAM_Z
+            (uVar4,uVar3,auStack_40,uVar2,uVar1,param_3);
+  __restgprlr_27();
+  return;
 }
 
 
-// 8317C110  get_trace_translation  (line unknown)
+// 8317C110  ?get_trace_translation@phys_wheel_collide_info@@QAAABVphys_vec3@@XZ  (line unknown)
 
-/* public: class phys_vec3 const & __cdecl phys_wheel_collide_info::get_trace_translation(void) */
-
-phys_vec3 * __thiscall phys_wheel_collide_info::get_trace_translation(phys_wheel_collide_info *this)
+longlong _get_trace_translation_phys_wheel_collide_info__QAAABVphys_vec3__XZ(uint param_1)
 
 {
-  return (phys_vec3 *)(this + 0x10);
+  return (ulonglong)param_1 + 0x10;
 }
 
 
 // 8317C120  ??$phys_are_potentially_colliding_whace@Vbroad_phase_group@@Vbroad_phase_info@@@@YA_NPAVbroad_phase_group@@PAVbroad_phase_info@@PAM@Z  (line unknown)
 
 void ___phys_are_potentially_colliding_whace_Vbroad_phase_group__Vbroad_phase_info____YA_NPAVbroad_phase_group__PAVbroad_phase_info__PAM_Z
-               (void)
+               (undefined8 param_1,undefined4 param_2,undefined4 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  undefined4 uVar5;
+  undefined8 uVar1;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  undefined8 uVar4;
+  undefined1 auStack_40 [64];
+  
+  uVar5 = __savegprlr_27();
+  uVar1 = _get_trace_translation_broad_phase_base__QAAABVphys_vec3__XZ(param_2);
+  uVar2 = _get_trace_translation_broad_phase_base__QAAABVphys_vec3__XZ(uVar5);
+  __G_YA_AVphys_vec3__ABV0_0_Z(auStack_40,uVar2,uVar1);
+  uVar1 = _get_trace_aabb_max_whace_broad_phase_base__QAAABVphys_vec3__XZ(param_2);
+  uVar2 = _get_trace_aabb_min_whace_broad_phase_base__QAAABVphys_vec3__XZ(param_2);
+  uVar3 = _get_trace_aabb_max_whace_broad_phase_base__QAAABVphys_vec3__XZ(uVar5);
+  uVar4 = _get_trace_aabb_min_whace_broad_phase_base__QAAABVphys_vec3__XZ(uVar5);
+  _phys_are_potentially_colliding__YA_B_NABVphys_vec3__0000PAM_Z
+            (uVar4,uVar3,auStack_40,uVar2,uVar1,param_3);
+  __restgprlr_27();
+  return;
 }
 
 

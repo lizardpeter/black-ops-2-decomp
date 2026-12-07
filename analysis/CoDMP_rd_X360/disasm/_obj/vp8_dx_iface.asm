@@ -7,6 +7,36 @@
 ; 829D9268  vp8_init  (line unknown)
   829D9268  7D8802A6             mfspr r12,LR
   829D926C  48748771             bl 0x831219dc
+  829D9270  9421FF70             stwu r1,-0x90(r1)
+  829D9274  81630018             lwz r11,0x18(r3)
+  829D9278  7C7E1B78             or r30,r3,r3
+  829D927C  38600000             li r3,0x0
+  829D9280  2B0B0000             cmplwi cr6,r11,0x0
+  829D9284  409A0054             bne cr6,0x829d92d8
+  829D9288  39600100             li r11,0x100
+  829D928C  39400178             li r10,0x178
+  829D9290  39200008             li r9,0x8
+  829D9294  91610050             stw r11,0x50(r1)
+  829D9298  3BA00001             li r29,0x1
+  829D929C  91410054             stw r10,0x54(r1)
+  829D92A0  91210058             stw r9,0x58(r1)
+  829D92A4  38610050             addi r3,r1,0x50
+  829D92A8  93A1005C             stw r29,0x5c(r1)
+  829D92AC  48000035             bl 0x829d92e0
+  829D92B0  7C7F1B78             or r31,r3,r3
+  829D92B4  2F030000             cmpwi cr6,r3,0x0
+  829D92B8  409A001C             bne cr6,0x829d92d4
+  829D92BC  38810050             addi r4,r1,0x50
+  829D92C0  7FC3F378             or r3,r30,r30
+  829D92C4  480000C5             bl 0x829d9388
+  829D92C8  817E0018             lwz r11,0x18(r30)
+  829D92CC  814B0008             lwz r10,0x8(r11)
+  829D92D0  93AA0100             stw r29,0x100(r10)
+LAB_829d92d4:
+  829D92D4  7FE3FB78             or r3,r31,r31
+LAB_829d92d8:
+  829D92D8  38210090             addi r1,r1,0x90
+  829D92DC  48748750             b 0x83121a2c
 
 ; 829D92E0  vp8_mmap_alloc  (line unknown)
   829D92E0  7D8802A6             mfspr r12,LR
@@ -382,6 +412,45 @@ LAB_829d9814:
 ; 829D9820  vp8_validate_mmaps  (line unknown)
   829D9820  7D8802A6             mfspr r12,LR
   829D9824  487481A9             bl 0x831219cc
+  829D9828  9421FF60             stwu r1,-0xa0(r1)
+  829D982C  3D60820F             lis r11,-0x7df1
+  829D9830  7C7D1B78             or r29,r3,r3
+  829D9834  3B8B2E5C             addi r28,r11,0x2e5c
+  829D9838  7CBB2B78             or r27,r5,r5
+  829D983C  3B400000             li r26,0x0
+  829D9840  3BE40004             addi r31,r4,0x4
+  829D9844  3BDC0010             addi r30,r28,0x10
+LAB_829d9848:
+  829D9848  817F000C             lwz r11,0xc(r31)
+  829D984C  2B0B0000             cmplwi cr6,r11,0x0
+  829D9850  419A005C             beq cr6,0x829d98ac
+  829D9854  817E0000             lwz r11,0x0(r30)
+  829D9858  2B0B0000             cmplwi cr6,r11,0x0
+  829D985C  419A0030             beq cr6,0x829d988c
+  829D9860  815D0004             lwz r10,0x4(r29)
+  829D9864  7F64DB78             or r4,r27,r27
+  829D9868  813D0008             lwz r9,0x8(r29)
+  829D986C  38610050             addi r3,r1,0x50
+  829D9870  833F0000             lwz r25,0x0(r31)
+  829D9874  7D6903A6             mtspr CTR,r11
+  829D9878  91410054             stw r10,0x54(r1)
+  829D987C  91210058             stw r9,0x58(r1)
+  829D9880  4E800421             bctrl
+  829D9884  7F191840             cmplw cr6,r25,r3
+  829D9888  41980024             blt cr6,0x829d98ac
+LAB_829d988c:
+  829D988C  3BDE0014             addi r30,r30,0x14
+  829D9890  397C0024             addi r11,r28,0x24
+  829D9894  3BFF001C             addi r31,r31,0x1c
+  829D9898  7F1E5800             cmpw cr6,r30,r11
+  829D989C  4198FFAC             blt cr6,0x829d9848
+  829D98A0  7F43D378             or r3,r26,r26
+  829D98A4  382100A0             addi r1,r1,0xa0
+  829D98A8  48748174             b 0x83121a1c
+LAB_829d98ac:
+  829D98AC  38600002             li r3,0x2
+  829D98B0  382100A0             addi r1,r1,0xa0
+  829D98B4  48748168             b 0x83121a1c
 
 ; 829D98B8  vp8_finalize_mmaps  (line unknown)
   829D98B8  4E800020             blr
@@ -461,6 +530,58 @@ LAB_829d98e4:
 ; 829D99D0  vp8_xma_get_mmap  (line unknown)
   829D99D0  7D8802A6             mfspr r12,LR
   829D99D4  48748001             bl 0x831219d4
+  829D99D8  9421FF80             stwu r1,-0x80(r1)
+  829D99DC  3D60820F             lis r11,-0x7df1
+  829D99E0  83E50000             lwz r31,0x0(r5)
+  829D99E4  7C7D1B78             or r29,r3,r3
+  829D99E8  7C9E2378             or r30,r4,r4
+  829D99EC  7CBC2B78             or r28,r5,r5
+  829D99F0  3B6B2E5C             addi r27,r11,0x2e5c
+LAB_829d99f4:
+  829D99F4  2B1F0000             cmplwi cr6,r31,0x0
+  829D99F8  409A000C             bne cr6,0x829d9a04
+  829D99FC  7F7FDB78             or r31,r27,r27
+  829D9A00  48000014             b 0x829d9a14
+LAB_829d9a04:
+  829D9A04  817F0000             lwz r11,0x0(r31)
+  829D9A08  2B0B0101             cmplwi cr6,r11,0x101
+  829D9A0C  419A0008             beq cr6,0x829d9a14
+  829D9A10  3BFF0014             addi r31,r31,0x14
+LAB_829d9a14:
+  829D9A14  93FC0000             stw r31,0x0(r28)
+  829D9A18  817F0000             lwz r11,0x0(r31)
+  829D9A1C  2B0B0101             cmplwi cr6,r11,0x101
+  829D9A20  419A004C             beq cr6,0x829d9a6c
+  829D9A24  917E0000             stw r11,0x0(r30)
+  829D9A28  817F0004             lwz r11,0x4(r31)
+  829D9A2C  917E0004             stw r11,0x4(r30)
+  829D9A30  815F0008             lwz r10,0x8(r31)
+  829D9A34  915E0008             stw r10,0x8(r30)
+  829D9A38  813F000C             lwz r9,0xc(r31)
+  829D9A3C  913E000C             stw r9,0xc(r30)
+  829D9A40  811F0004             lwz r8,0x4(r31)
+  829D9A44  2B080000             cmplwi cr6,r8,0x0
+  829D9A48  409A001C             bne cr6,0x829d9a64
+  829D9A4C  817F0010             lwz r11,0x10(r31)
+  829D9A50  809D0010             lwz r4,0x10(r29)
+  829D9A54  807D0014             lwz r3,0x14(r29)
+  829D9A58  7D6903A6             mtspr CTR,r11
+  829D9A5C  4E800421             bctrl
+  829D9A60  907E0004             stw r3,0x4(r30)
+LAB_829d9a64:
+  829D9A64  38600000             li r3,0x0
+  829D9A68  48000008             b 0x829d9a70
+LAB_829d9a6c:
+  829D9A6C  38600009             li r3,0x9
+LAB_829d9a70:
+  829D9A70  817E0004             lwz r11,0x4(r30)
+  829D9A74  2B0B0000             cmplwi cr6,r11,0x0
+  829D9A78  409A000C             bne cr6,0x829d9a84
+  829D9A7C  2F030009             cmpwi cr6,r3,0x9
+  829D9A80  409AFF74             bne cr6,0x829d99f4
+LAB_829d9a84:
+  829D9A84  38210080             addi r1,r1,0x80
+  829D9A88  48747F9C             b 0x83121a24
 
 ; 829D9A90  vp8_xma_set_mmap  (line unknown)
   829D9A90  7D8802A6             mfspr r12,LR

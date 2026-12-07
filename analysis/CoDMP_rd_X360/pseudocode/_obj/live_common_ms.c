@@ -403,8 +403,30 @@ longlong _Live_ControllerIndex_GetXuidString__YAPBDW4ControllerIndex_t___Z(uint 
 void _Session_EveryoneLeaveSessionFailure__YA_NPAUTaskRecord___Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined1 *puVar1;
+  undefined4 uVar2;
+  undefined4 uVar3;
+  int iVar5;
+  int iVar6;
+  undefined8 uVar4;
+  
+  iVar5 = __savegprlr_29();
+  iVar6 = XGetOverlappedExtendedError(iVar5 + 0x30);
+  puVar1 = *(undefined1 **)(iVar5 + 0x54);
+  *puVar1 = 0;
+  if (iVar6 == -0x7feaadfa) {
+    _Com_Printf__YAXHPBDZZ(10,0xffffffff8213a79c);
+    _Session_RefreshGameXSessionDetails__YAXXZ();
+  }
+  else if (iVar6 != 0) {
+    uVar2 = *(undefined4 *)(*(int *)(puVar1 + 4) + 0x10);
+    uVar3 = **(undefined4 **)(puVar1 + 4);
+    uVar4 = _UI_SafeTranslateString__YAPBDPBD_Z(0xffffffff8213a77c);
+    _va__YAPADPBDZZ(0xffffffff8213a768,uVar4,uVar3,uVar2,iVar6);
+    _Live_DelayedComError__YAXPBD_Z();
+  }
+  __restgprlr_29(1);
+  return;
 }
 
 

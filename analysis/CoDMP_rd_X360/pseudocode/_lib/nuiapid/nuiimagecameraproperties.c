@@ -2,11 +2,44 @@
 
 // 82F58990  ?NuipImageCameraSetDefaultImageStreamState@@YAXKHPAU_NUICAM_IMAGE_STREAM_STATE@@@Z  (line unknown)
 
-void _NuipImageCameraSetDefaultImageStreamState__YAXKHPAU_NUICAM_IMAGE_STREAM_STATE___Z(void)
+void _NuipImageCameraSetDefaultImageStreamState__YAXKHPAU_NUICAM_IMAGE_STREAM_STATE___Z
+               (undefined8 param_1,int param_2,undefined4 *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  ulonglong uVar1;
+  undefined4 uVar2;
+  undefined1 auStack_50 [20];
+  float local_3c;
+  
+  uVar1 = __savegprlr_29();
+  memset(param_3,0,0x5c);
+  uVar2 = 0x80000000;
+  if (param_2 == 0) {
+    uVar2 = 0x40000000;
+  }
+  *param_3 = uVar2;
+  if ((uVar1 & 0x40) == 0) {
+    param_3[1] = 1;
+    param_3[7] = 0;
+  }
+  else {
+    param_3[1] = 2;
+    param_3[7] = 2;
+  }
+  param_3[2] = 0;
+  param_3[5] = 0;
+  param_3[6] = 1;
+  param_3[0xc] = 0x10000;
+  param_3[9] = 0x1999;
+  param_3[8] = 0x1999;
+  param_3[0xb] = 0xcccc;
+  param_3[10] = 0xcccc;
+  param_3[0xd] = 0x10000;
+  param_3[0xe] = 0x10000;
+  XGetVideoMode(auStack_50);
+  param_3[0x11] = (int)(local_3c * 65536.0);
+  __restgprlr_29();
+  return;
 }
 
 
@@ -118,78 +151,155 @@ _NuipCameraSynchronizePropertyChangesBegin__YAJW4_NUI_CAMERA_TYPE__W4_NUIP_CAMER
 }
 
 
-// 82F58D88  NuipCameraUpdateSyncPeriod  (line unknown)
+// 82F58D88  ?NuipCameraUpdateSyncPeriod@@YAXPAU_NUICAM_IMAGE_STREAM_STATE@@@Z  (line unknown)
 
-/* void __cdecl NuipCameraUpdateSyncPeriod(struct _NUICAM_IMAGE_STREAM_STATE *) */
-
-void NuipCameraUpdateSyncPeriod(_NUICAM_IMAGE_STREAM_STATE *param_1)
+void _NuipCameraUpdateSyncPeriod__YAXPAU_NUICAM_IMAGE_STREAM_STATE___Z(uint *param_1)
 
 {
-  int iVar1;
-  bool bVar2;
-  ulonglong uVar3;
-  uint uVar4;
+  bool bVar1;
+  ulonglong uVar2;
+  uint uVar3;
   
-  bVar2 = false;
-  uVar4 = 0;
-  if (*(int *)(param_1 + 0x18) == 1) {
-    iVar1 = *(int *)(param_1 + 0x1c);
-    if (iVar1 == 0) {
+  bVar1 = false;
+  uVar3 = 0;
+  if (param_1[6] == 1) {
+    uVar3 = param_1[7];
+    if (uVar3 == 0) {
 LAB_82f58df8:
-      uVar4 = 1;
+      uVar3 = 1;
       goto LAB_82f58e30;
     }
-    if (iVar1 == 2) {
+    if (uVar3 == 2) {
 LAB_82f58e0c:
-      uVar4 = 2;
+      uVar3 = 2;
       goto LAB_82f58e30;
     }
-    if (iVar1 == 3) {
+    if (uVar3 == 3) {
 LAB_82f58e24:
-      uVar4 = 3;
+      uVar3 = 3;
       goto LAB_82f58e30;
     }
   }
   else {
-    if ((*(uint *)param_1 & 1) == 0) {
-      bVar2 = true;
+    if ((*param_1 & 1) == 0) {
+      bVar1 = true;
       goto LAB_82f58e30;
     }
-    iVar1 = *(int *)(param_1 + 0x3c);
-    trapDoubleWordImmediate(6,(longlong)*(int *)(param_1 + 0x44),0);
-    uVar3 = 0x7d000000000 / (longlong)*(int *)(param_1 + 0x44);
-    if (iVar1 < (int)uVar3) goto LAB_82f58df8;
-    if (iVar1 < (int)((uVar3 & 0xffffffff) << 1)) goto LAB_82f58e0c;
-    if (iVar1 < (int)uVar3 + (int)((uVar3 & 0xffffffff) << 1)) goto LAB_82f58e24;
+    uVar3 = param_1[0xf];
+    trapDoubleWordImmediate(6,(longlong)(int)param_1[0x11],0);
+    uVar2 = 0x7d000000000 / (longlong)(int)param_1[0x11];
+    if ((int)uVar3 < (int)uVar2) goto LAB_82f58df8;
+    if ((int)uVar3 < (int)((uVar2 & 0xffffffff) << 1)) goto LAB_82f58e0c;
+    if ((int)uVar3 < (int)uVar2 + (int)((uVar2 & 0xffffffff) << 1)) goto LAB_82f58e24;
   }
-  uVar4 = 1000;
+  uVar3 = 1000;
 LAB_82f58e30:
-  if (bVar2) {
+  if (bVar1) {
     return;
   }
-  NuipResetCameraColorPeriod
-            ((-(uint)(uVar4 <= *(uint *)(param_1 + 4)) & *(uint *)(param_1 + 4)) * 0x196e6a);
+  _NuipResetCameraColorPeriod__YAXK_Z
+            ((longlong)(int)(-(uint)(uVar3 <= param_1[1]) & param_1[1]) * 0x196e6a);
   return;
 }
 
 
 // 82F58E60  ?NuipSetImageStreamStateCompletion@@YAXPAU_NUICAM_CONTROL_REQUEST@@J@Z  (line unknown)
+// global DAT_85628104 85628104 HighGlobal int (4)
+// global DAT_85628108 85628108 HighGlobal undefined4 (4)
+// global DAT_85627f5c 85627f5c HighGlobal undefined4 (4)
+// global DAT_85627f48 unique:0005b800 HighGlobal undefined4 (4)
+// global DAT_85627f50 85627f50 HighGlobal undefined4 (4)
+// global DAT_85627f54 85627f54 HighGlobal undefined4 (4)
+// global DAT_85627f6c 85627f6c HighGlobal undefined4 (4)
+// global DAT_85627f78 85627f78 HighGlobal undefined4 (4)
+// global DAT_85627f70 85627f70 HighGlobal undefined4 (4)
+// global DAT_85627f7c 85627f7c HighGlobal undefined4 (4)
+// global DAT_85627f74 85627f74 HighGlobal undefined4 (4)
+// global DAT_85627f80 85627f80 HighGlobal undefined4 (4)
 
-void _NuipSetImageStreamStateCompletion__YAXPAU_NUICAM_CONTROL_REQUEST__J_Z(void)
+void _NuipSetImageStreamStateCompletion__YAXPAU_NUICAM_CONTROL_REQUEST__J_Z
+               (undefined8 param_1,int param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  undefined8 in_r0;
+  int iVar2;
+  undefined8 uVar1;
+  
+  iVar2 = __savegprlr_28();
+  uVar1 = KfAcquireSpinLock(0xffffffff856279a0);
+  if (DAT_85628104 != 1) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  DAT_85628104 = 0;
+  DAT_85628108 = 0;
+  if (param_2 < 0) {
+    DAT_85627f5c = 1;
+  }
+  else {
+    DAT_85627f48 = *(undefined4 *)(iVar2 + 0x18);
+    DAT_85627f50 = DAT_85627f54;
+    DAT_85627f6c = DAT_85627f78;
+    DAT_85627f70 = DAT_85627f7c;
+    DAT_85627f74 = DAT_85627f80;
+    _NuipCameraUpdateSyncPeriod__YAXPAU_NUICAM_IMAGE_STREAM_STATE___Z(iVar2 + 0x1c);
+  }
+  KfReleaseSpinLock(0xffffffff856279a0,uVar1);
+  if (((param_2 != -0x3ffffe7c) && (param_2 != -0x3fffff5d)) && (param_2 != -0x3fffff63)) {
+    _NuipImageCameraBeginStateUpdate__YAXXZ();
+  }
+  __restgprlr_28();
+  return;
 }
 
 
 // 82F58F38  ?NuipImageCameraBeginStateUpdate@@YAXXZ  (line unknown)
+// global DAT_85628104 85628104 HighGlobal int (4)
+// global DAT_85627f5c 85627f5c HighGlobal int (4)
+// global DAT_85627f54 85627f54 HighGlobal int (4)
+// global DAT_85627f58 85627f58 HighGlobal int (4)
+// global DAT_85627f78 unique:0005b800 HighGlobal undefined4 (4)
+// global DAT_85627f7c unique:0005b800 HighGlobal undefined4 (4)
+// global DAT_85627f80 unique:0005b800 HighGlobal undefined4 (4)
+// global DAT_8562810c 8562810c HighGlobal undefined4 (4)
+// global DAT_85628120 85628120 HighGlobal undefined * (4)
+// global DAT_85627f48 85627f48 HighGlobal undefined4 (4)
+// global DAT_85628134 register:0000005c HighGlobal int (4)
 
 void _NuipImageCameraBeginStateUpdate__YAXXZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  bool bVar1;
+  undefined8 uVar2;
+  int iVar3;
+  
   __savegprlr_29();
+  bVar1 = false;
+  uVar2 = KfAcquireSpinLock(0xffffffff856279a0);
+  if ((DAT_85628104 == 0) && (DAT_85627f5c != 0)) {
+    DAT_85627f54 = DAT_85627f58;
+    DAT_85627f78 = (&DAT_85627f90)[DAT_85627f58 * 0x30];
+    DAT_85627f7c = (&DAT_85627f94)[DAT_85627f58 * 0x30];
+    DAT_85627f80 = (&DAT_85627f98)[DAT_85627f58 * 0x30];
+    DAT_8562810c = 0x23;
+    DAT_85628120 = _NuipSetImageStreamStateCompletion__YAXPAU_NUICAM_CONTROL_REQUEST__J_Z;
+    memcpy(&DAT_85628128,&DAT_85627f88 + DAT_85627f58 * 0xc0,0x5c);
+    DAT_85627f48 = 0xffffffff;
+    DAT_85628104 = 1;
+    bVar1 = true;
+    DAT_85627f5c = 0;
+    DAT_85628134 = -DAT_85628134;
+  }
+  KfReleaseSpinLock(0xffffffff856279a0,uVar2);
+  if ((bVar1) &&
+     (iVar3 = _NuipSendControlRequestAsynchronous__YAJPAU_NUICAM_CONTROL_REQUEST___Z
+                        (0xffffffff8562810c), iVar3 < 0)) {
+    uVar2 = KfAcquireSpinLock(0xffffffff856279a0);
+    DAT_85627f5c = 1;
+    DAT_85628104 = 0;
+    KfReleaseSpinLock(0xffffffff856279a0,uVar2);
+  }
+  __restgprlr_29();
+  return;
 }
 
 
@@ -303,52 +413,392 @@ double _NuiCamFixedPointLog2ToFloat__YAMJ_Z(int param_1)
 
 
 // 82F59260  NuipCameraGetProperty  (line unknown)
+// global NuipInitialized 8562790c HighGlobal int (4)
 
-void NuipCameraGetProperty(void)
+void NuipCameraGetProperty(undefined8 param_1,ulonglong param_2,ulonglong param_3,ulonglong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  bool bVar1;
+  uint uVar2;
+  int iVar3;
+  undefined4 *puVar4;
+  undefined8 uVar5;
+  undefined4 local_30;
+  undefined4 local_2c [11];
+  
+  iVar3 = __savegprlr_29();
+  uVar5 = 0;
+  if (1 < (int)param_2) {
+    DbgPrint(0xffffffff8219c9b0);
+    __restgprlr_29(0xffffffff80070057);
+    return;
+  }
+  if (NuipInitialized == 0) {
+    __restgprlr_29(0xffffffff8000ffff);
+    return;
+  }
+  if ((param_4 & 0xffffffff) == 0) {
+    DbgPrint(0xffffffff8219c978);
+    __restgprlr_29(0xffffffff80070057);
+    return;
+  }
+  puVar4 = (undefined4 *)param_4;
+  *puVar4 = 0;
+  if (iVar3 == 0) {
+    if ((param_3 & 0xffffffff) < 7) {
+      bVar1 = (int)param_3 != 0;
+      if (param_3 == 1 && bVar1) {
+        iVar3 = *(int *)(&DAT_85627fe8 +
+                        (int)((param_2 + (param_2 & 0x7fffffff) * 2 & 0xffffffff) << 6));
+        if (iVar3 == 1) goto LAB_82f5956c;
+        if (iVar3 == 2) {
+LAB_82f593ac:
+          *puVar4 = 1;
+          __restgprlr_29(0);
+          return;
+        }
+        if (iVar3 != 3) {
+          __restgprlr_29(0xffffffff8000ffff);
+          return;
+        }
+LAB_82f59338:
+        *puVar4 = 2;
+        __restgprlr_29(0);
+        return;
+      }
+      if (param_3 == 2 && bVar1) {
+        uVar2 = *(uint *)(&DAT_85628000 +
+                         (int)((param_2 + (param_2 & 0x7fffffff) * 2 & 0xffffffff) << 6));
+        if (3 < uVar2) {
+LAB_82f59360:
+          __restgprlr_29(0xffffffff8000ffff);
+          return;
+        }
+        if (uVar2 == 0) goto LAB_82f5956c;
+        if (uVar2 == 1) {
+LAB_82f59454:
+          *puVar4 = 3;
+          __restgprlr_29(0);
+          return;
+        }
+        if (uVar2 == 2) goto LAB_82f593ac;
+        goto LAB_82f59338;
+      }
+      if (param_3 == 3 && bVar1) {
+        _NuipFetchFlickerRate__YAJPAJ_Z(param_4);
+        __restgprlr_29();
+        return;
+      }
+      if (param_3 == 4 && bVar1) {
+        uVar2 = *(uint *)(&DAT_8562802c +
+                         (int)((param_2 + (param_2 & 0x7fffffff) * 2 & 0xffffffff) << 6));
+        if (7 < uVar2) goto LAB_82f595b0;
+        if (uVar2 != 0) {
+          if (uVar2 == 1) goto LAB_82f593ac;
+          if (uVar2 != 2) {
+            if (uVar2 != 3) {
+              if (uVar2 == 4) {
+                *puVar4 = 4;
+                __restgprlr_29(0);
+                return;
+              }
+              if (uVar2 != 5) {
+                if (uVar2 != 6) {
+                  *puVar4 = 100;
+                  __restgprlr_29(0);
+                  return;
+                }
+                *puVar4 = 0x65;
+                __restgprlr_29(0);
+                return;
+              }
+              *puVar4 = 5;
+              __restgprlr_29(0);
+              return;
+            }
+            goto LAB_82f59454;
+          }
+          goto LAB_82f59338;
+        }
+LAB_82f5956c:
+        *puVar4 = 0;
+        __restgprlr_29(0);
+        return;
+      }
+      if (param_3 != 5 || !bVar1) {
+        if (bVar1) {
+          _NuipTrueColorGetStatus_TrueColor__YAJW4_NUIP_CAMERA_OWNER__PAW4_NUI_CAMERA_PROPERTY_AE_FACEBASED_STATUS_VALUES___Z
+                    (param_2,local_2c);
+          if (*(int *)((int)&DAT_85628040 +
+                      (int)((param_2 + (param_2 & 0x7fffffff) * 2 & 0xffffffff) << 6)) == 1) {
+            *puVar4 = local_2c[0];
+            __restgprlr_29(0);
+            return;
+          }
+          DbgPrint(0xffffffff8219c938);
+        }
+        else {
+          iVar3 = (int)((param_2 + (param_2 & 0x7fffffff) * 2 & 0xffffffff) << 6);
+          if (*(int *)((int)&DAT_85628040 + iVar3) == 1) goto LAB_82f59338;
+          if (*(int *)(&DAT_85627ffc + iVar3) != 0) {
+            if (*(int *)(&DAT_85627ffc + iVar3) == 1) goto LAB_82f593ac;
+            goto LAB_82f59360;
+          }
+        }
+        goto LAB_82f5956c;
+      }
+      _NuipTrueColorGetPlayer_TrueColor__YAXW4_NUIP_CAMERA_OWNER__PAK_Z(param_2,&local_30);
+      *puVar4 = local_30;
+      if (*(int *)((int)&DAT_85628040 +
+                  (int)((param_2 + (param_2 & 0x7fffffff) * 2 & 0xffffffff) << 6)) != 1) {
+        DbgPrint(0xffffffff8219c938);
+        __restgprlr_29(0);
+        return;
+      }
+      goto LAB_82f595b0;
+    }
+    uVar5 = 0xffffffff8219c8d0;
+  }
+  else if (iVar3 == 1) {
+    uVar5 = 0xffffffff8219c868;
+  }
+  else {
+    uVar5 = 0xffffffff8219c818;
+  }
+  DbgPrint(uVar5);
+  uVar5 = 0xffffffff80070057;
+LAB_82f595b0:
+  __restgprlr_29(uVar5);
+  return;
 }
 
 
 // 82F595C0  NuipCameraGetPropertyF  (line unknown)
+// global NuipInitialized 8562790c HighGlobal int (4)
+// global DAT_85627994 85627994 HighGlobal int (4)
 
-void NuipCameraGetPropertyF(void)
+void NuipCameraGetPropertyF
+               (undefined8 param_1,ulonglong param_2,undefined4 param_3,ulonglong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  int iVar2;
+  undefined8 uVar1;
+  float *pfVar3;
+  double dVar4;
+  
+  iVar2 = __savegprlr_29();
+  if (1 < (int)param_2) {
+    DbgPrint(0xffffffff8219cb40);
+    __restgprlr_29(0xffffffff80070057);
+    return;
+  }
+  if (NuipInitialized == 0) {
+    __restgprlr_29(0xffffffff8000ffff);
+    return;
+  }
+  if ((param_4 & 0xffffffff) == 0) {
+    DbgPrint(0xffffffff8219cb04);
+    __restgprlr_29(0xffffffff80070057);
+    return;
+  }
+  pfVar3 = (float *)param_4;
+  *pfVar3 = 0.0;
+  if ((DAT_85627994 != 0) && ((int)param_2 == 0)) {
+    __restgprlr_29(0xffffffff8301000b);
+    return;
+  }
+  if (iVar2 != 0) {
+    if (iVar2 != 1) {
+      DbgPrint(0xffffffff8219cab8);
+      __restgprlr_29(0xffffffff80070057);
+      return;
+    }
+    DbgPrint(0xffffffff8219ca48);
+    __restgprlr_29(0xffffffff80070057);
+    return;
+  }
+  switch(param_3) {
+  case 0:
+    iVar2 = (int)((param_2 + (param_2 & 0x7fffffff) * 2 & 0xffffffff) << 6);
+    if (((*(uint *)(&DAT_85627fe4 + iVar2) & 1) != 0) ||
+       (uVar1 = _NuipFetchLazyImageStreamStateDynamicProperties__YAJW4_NUIP_CAMERA_OWNER___Z(),
+       -1 < (int)uVar1)) {
+      *pfVar3 = (float)(longlong)*(int *)(&DAT_85628020 + iVar2) * 1.5258789e-05;
+      __restgprlr_29(0);
+      return;
+    }
+    break;
+  default:
+    DbgPrint(0xffffffff8219c9f8);
+    uVar1 = 0xffffffff80070057;
+    break;
+  case 5:
+    *pfVar3 = (float)(longlong)
+                     *(int *)(&DAT_85627ff8 +
+                             (int)((param_2 + (param_2 & 0x7fffffff) * 2 & 0xffffffff) << 6)) *
+              1.5258789e-05;
+    __restgprlr_29(0);
+    return;
+  case 6:
+    iVar2 = (int)((param_2 + (param_2 & 0x7fffffff) * 2 & 0xffffffff) << 6);
+    if (((*(uint *)(&DAT_85627fe4 + iVar2) & 2) != 0) ||
+       (uVar1 = _NuipFetchLazyImageStreamStateDynamicProperties__YAJW4_NUIP_CAMERA_OWNER___Z(),
+       -1 < (int)uVar1)) {
+      dVar4 = (double)_NuiCamFixedPointLog2ToFloat__YAMJ_Z(*(undefined4 *)(&DAT_85628014 + iVar2));
+      *pfVar3 = (float)dVar4;
+      __restgprlr_29(0);
+      return;
+    }
+    break;
+  case 7:
+    iVar2 = (int)((param_2 + (param_2 & 0x7fffffff) * 2 & 0xffffffff) << 6);
+    if (((*(uint *)(&DAT_85627fe4 + iVar2) & 4) != 0) ||
+       (uVar1 = _NuipFetchLazyImageStreamStateDynamicProperties__YAJW4_NUIP_CAMERA_OWNER___Z(),
+       -1 < (int)uVar1)) {
+      dVar4 = (double)_NuiCamFixedPointLog2ToFloat__YAMJ_Z(*(undefined4 *)(&DAT_85628018 + iVar2));
+      *pfVar3 = (float)dVar4;
+      __restgprlr_29(0);
+      return;
+    }
+    break;
+  case 8:
+    iVar2 = (int)((param_2 + (param_2 & 0x7fffffff) * 2 & 0xffffffff) << 6);
+    if (((*(uint *)(&DAT_85627fe4 + iVar2) & 8) != 0) ||
+       (uVar1 = _NuipFetchLazyImageStreamStateDynamicProperties__YAJW4_NUIP_CAMERA_OWNER___Z(),
+       -1 < (int)uVar1)) {
+      dVar4 = (double)_NuiCamFixedPointLog2ToFloat__YAMJ_Z(*(undefined4 *)(&DAT_8562801c + iVar2));
+      *pfVar3 = (float)dVar4;
+      __restgprlr_29(0);
+      return;
+    }
+    break;
+  case 9:
+    _NuipTrueColorGetMaxGain_TrueColor__YAXW4_NUIP_CAMERA_OWNER__PAM_Z(param_2,param_4);
+    __restgprlr_29(0);
+    return;
+  }
+  __restgprlr_29(uVar1);
+  return;
 }
 
 
 // 82F598B8  ?NuipCameraSynchronizePropertyChangesEnd@@YAJW4_NUI_CAMERA_TYPE@@W4_NUIP_CAMERA_OWNER@@@Z  (line unknown)
+// global NuipInitialized 8562790c HighGlobal int (4)
+// global DAT_85627f58 85627f58 HighGlobal int (4)
+// global DAT_85627f5c 85627f5c HighGlobal undefined4 (4)
 
-void _NuipCameraSynchronizePropertyChangesEnd__YAJW4_NUI_CAMERA_TYPE__W4_NUIP_CAMERA_OWNER___Z(void)
+void _NuipCameraSynchronizePropertyChangesEnd__YAJW4_NUI_CAMERA_TYPE__W4_NUIP_CAMERA_OWNER___Z
+               (undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  uint uVar1;
+  bool bVar2;
+  undefined8 in_r0;
+  int iVar4;
+  undefined8 uVar3;
+  
+  iVar4 = __savegprlr_28();
+  if (NuipInitialized == 0) {
+    __restgprlr_28(0xffffffff8000ffff);
+    return;
+  }
+  if (1 < (int)param_2) {
+    DbgPrint(0xffffffff8219cbe8);
+    __restgprlr_28(0xffffffff80070057);
+    return;
+  }
+  if (iVar4 != 0) {
+    DbgPrint(0xffffffff8219cb88);
+    __restgprlr_28(0xffffffff80070057);
+    return;
+  }
+  bVar2 = false;
+  uVar3 = KfAcquireSpinLock(0xffffffff856279a0);
+  iVar4 = (int)((param_2 + (param_2 & 0x7fffffff) * 2 & 0x3ffffff) << 6);
+  if (*(int *)(&DAT_85627f84 + iVar4) < 1) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  uVar1 = *(uint *)(&DAT_85627f84 + iVar4);
+  *(int *)(&DAT_85627f84 + iVar4) = (int)((ulonglong)uVar1 - 1);
+  if (((ulonglong)uVar1 - 1 == 0) &&
+     (memcpy(&DAT_85627f88 + iVar4,&DAT_85627fe4 + iVar4,0x5c), DAT_85627f58 == (int)param_2)) {
+    bVar2 = true;
+    DAT_85627f5c = 1;
+  }
+  KfReleaseSpinLock(0xffffffff856279a0,uVar3);
+  if (bVar2) {
+    _NuipImageCameraBeginStateUpdate__YAXXZ();
+  }
+  __restgprlr_28(0);
+  return;
 }
 
 
 // 82F599D0  ?NuipCameraCommitOwnerState@@YAXW4_NUIP_CAMERA_OWNER@@@Z  (line unknown)
+// global DAT_85627f58 85627f58 HighGlobal int (4)
+// global DAT_85627f5c 85627f5c HighGlobal undefined4 (4)
 
 void _NuipCameraCommitOwnerState__YAXW4_NUIP_CAMERA_OWNER___Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  bool bVar1;
+  int iVar3;
+  undefined8 uVar2;
+  int iVar4;
+  
+  iVar3 = __savegprlr_28();
+  bVar1 = false;
+  uVar2 = KfAcquireSpinLock(0xffffffff856279a0);
+  iVar4 = iVar3 * 0xc0;
+  if ((*(int *)(&DAT_85627f84 + iVar4) == 0) &&
+     (memcpy(&DAT_85627f88 + iVar4,&DAT_85627fe4 + iVar4,0x5c), DAT_85627f58 == iVar3)) {
+    bVar1 = true;
+    DAT_85627f5c = 1;
+  }
+  KfReleaseSpinLock(0xffffffff856279a0,uVar2);
+  if (bVar1) {
+    _NuipImageCameraBeginStateUpdate__YAXXZ();
+  }
+  __restgprlr_28();
+  return;
 }
 
 
 // 82F59A68  ?NuipCameraSetOwner@@YAJW4_NUI_CAMERA_TYPE@@W4_NUIP_CAMERA_OWNER@@@Z  (line unknown)
+// global DAT_85627f58 85627f58 HighGlobal int (4)
+// global DAT_85627f5c 85627f5c HighGlobal undefined4 (4)
 
-void _NuipCameraSetOwner__YAJW4_NUI_CAMERA_TYPE__W4_NUIP_CAMERA_OWNER___Z(void)
+void _NuipCameraSetOwner__YAJW4_NUI_CAMERA_TYPE__W4_NUIP_CAMERA_OWNER___Z
+               (undefined8 param_1,int param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  bool bVar1;
+  int iVar3;
+  undefined8 uVar2;
+  
+  iVar3 = __savegprlr_29();
+  if (iVar3 == 1) {
+    DbgPrint(0xffffffff8219cc80);
+    __restgprlr_29(0xffffffff80070057);
+    return;
+  }
+  if (1 < param_2) {
+    DbgPrint(0xffffffff8219cc40);
+    __restgprlr_29(0xffffffff80070057);
+    return;
+  }
+  uVar2 = KfAcquireSpinLock(0xffffffff856279a0);
+  bVar1 = DAT_85627f58 != param_2;
+  if (bVar1) {
+    DAT_85627f5c = 1;
+    DAT_85627f58 = param_2;
+  }
+  KfReleaseSpinLock(0xffffffff856279a0,uVar2);
+  if (bVar1) {
+    _NuipImageCameraBeginStateUpdate__YAXXZ();
+  }
+  __restgprlr_29(0);
+  return;
 }
 
 
@@ -407,13 +857,277 @@ LAB_82f59bf8:
 
 
 // 82F59C70  ?NuipCameraSetProperty@@YAJW4_NUI_CAMERA_TYPE@@W4_NUIP_CAMERA_OWNER@@W4_NUI_CAMERA_PROPERTY@@J@Z  (line unknown)
+// global NuipInitialized 8562790c HighGlobal int (4)
+// global _NuipRuntimeState 85627910 HighGlobal uint (4)
+// global DAT_85627918 85627918 HighGlobal int (4)
+// global DAT_85628184 85628184 HighGlobal int (4)
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void _NuipCameraSetProperty__YAJW4_NUI_CAMERA_TYPE__W4_NUIP_CAMERA_OWNER__W4_NUI_CAMERA_PROPERTY__J_Z
-               (void)
+               (undefined8 param_1,ulonglong param_2,undefined8 param_3,ulonglong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  bool bVar1;
+  longlong lVar2;
+  int iVar3;
+  int iVar5;
+  undefined8 uVar4;
+  undefined4 uVar6;
+  uint uVar7;
+  undefined4 local_40 [16];
+  
+  uVar7 = (uint)param_3;
+  uVar6 = (undefined4)((ulonglong)param_3 >> 0x20);
+  iVar5 = __savegprlr_27();
+  if (1 < (int)param_2) {
+    DbgPrint(0xffffffff8219d290);
+    __restgprlr_27(0xffffffff80070057);
+    return;
+  }
+  if (NuipInitialized == 0) {
+    __restgprlr_27(0xffffffff8000ffff);
+    return;
+  }
+  if (iVar5 != 0) {
+    if (iVar5 == 1) {
+      DbgPrint(0xffffffff8219cf20);
+      __restgprlr_27(0xffffffff80070057);
+      return;
+    }
+    DbgPrint(0xffffffff8219ced0);
+    uVar4 = 0xffffffff80070057;
+    goto LAB_82f5a358;
+  }
+  if (uVar7 < 6) {
+    lVar2 = CONCAT44(uVar6,uVar7);
+    bVar1 = uVar7 != 0;
+    iVar5 = (int)param_4;
+    if (lVar2 == 1 && bVar1) {
+      if ((param_4 & 0xffffffff) == 0) {
+        if ((_NuipRuntimeState & 0x40) != 0) {
+          DbgPrint(0xffffffff8219d058);
+          __restgprlr_27(0xffffffff80070057);
+          return;
+        }
+        *(undefined4 *)
+         (&DAT_85627fe8 + (int)((param_2 + (param_2 & 0x7fffffff) * 2 & 0xffffffff) << 6)) = 1;
+        _NuipCameraCommitOwnerState__YAXW4_NUIP_CAMERA_OWNER___Z(param_2);
+        __restgprlr_27(0);
+        return;
+      }
+      if ((param_4 & 0xffffffff) != 1) {
+        if (2 < (param_4 & 0xffffffff)) {
+          DbgPrint(0xffffffff8219d0f0);
+          __restgprlr_27(0xffffffff80070057);
+          return;
+        }
+        *(undefined4 *)
+         (&DAT_85627fe8 + (int)((param_2 + (param_2 & 0x7fffffff) * 2 & 0xffffffff) << 6)) = 3;
+        _NuipCameraCommitOwnerState__YAXW4_NUIP_CAMERA_OWNER___Z(param_2);
+        __restgprlr_27(0);
+        return;
+      }
+      *(undefined4 *)
+       (&DAT_85627fe8 + (int)((param_2 + (param_2 & 0x7fffffff) * 2 & 0xffffffff) << 6)) = 2;
+      _NuipCameraCommitOwnerState__YAXW4_NUIP_CAMERA_OWNER___Z(param_2);
+      __restgprlr_27(0);
+      return;
+    }
+    if (lVar2 == 2 && bVar1) {
+      iVar3 = (int)((param_2 + (param_2 & 0x7fffffff) * 2 & 0x3ffffff) << 6);
+      if (*(int *)((int)&DAT_85628040 + iVar3) == 1) {
+        _NuipTrueColorSetMinFrameRate_TrueColor__YAXW4_NUIP_CAMERA_OWNER__J_Z(param_2,param_4);
+      }
+      if (3 < (param_4 & 0xffffffff)) {
+        DbgPrint(0xffffffff8219d158);
+        __restgprlr_27(0xffffffff80070057);
+        return;
+      }
+      bVar1 = iVar5 != 0;
+      if (param_4 == 1 && bVar1) {
+        *(undefined4 *)(&DAT_85628000 + iVar3) = 2;
+        _NuipCameraCommitOwnerState__YAXW4_NUIP_CAMERA_OWNER___Z(param_2);
+        __restgprlr_27(0);
+        return;
+      }
+      if (param_4 != 2 || !bVar1) {
+        if (!bVar1) {
+          *(undefined4 *)(&DAT_85628000 + iVar3) = 0;
+          _NuipCameraCommitOwnerState__YAXW4_NUIP_CAMERA_OWNER___Z(param_2);
+          __restgprlr_27(0);
+          return;
+        }
+        *(undefined4 *)(&DAT_85628000 + iVar3) = 1;
+        _NuipCameraCommitOwnerState__YAXW4_NUIP_CAMERA_OWNER___Z(param_2);
+        __restgprlr_27(0);
+        return;
+      }
+      *(undefined4 *)(&DAT_85628000 + iVar3) = 3;
+      _NuipCameraCommitOwnerState__YAXW4_NUIP_CAMERA_OWNER___Z(param_2);
+      __restgprlr_27(0);
+      return;
+    }
+    if (lVar2 != 3 || !bVar1) {
+      if (lVar2 == 4 && bVar1) {
+        if (iVar5 < 0x65) {
+          if (iVar5 == 100) {
+            *(undefined4 *)
+             (&DAT_8562802c + (int)((param_2 + (param_2 & 0x7fffffff) * 2 & 0xffffffff) << 6)) = 7;
+            _NuipCameraCommitOwnerState__YAXW4_NUIP_CAMERA_OWNER___Z(param_2);
+            __restgprlr_27(0);
+            return;
+          }
+          if ((param_4 & 0xffffffff) < 6) {
+            bVar1 = iVar5 != 0;
+            if (param_4 == 1 && bVar1) {
+              *(undefined4 *)
+               (&DAT_8562802c + (int)((param_2 + (param_2 & 0x7fffffff) * 2 & 0xffffffff) << 6)) = 1
+              ;
+              _NuipCameraCommitOwnerState__YAXW4_NUIP_CAMERA_OWNER___Z(param_2);
+              __restgprlr_27(0);
+              return;
+            }
+            if (param_4 == 2 && bVar1) {
+              *(undefined4 *)
+               (&DAT_8562802c + (int)((param_2 + (param_2 & 0x7fffffff) * 2 & 0xffffffff) << 6)) = 2
+              ;
+              _NuipCameraCommitOwnerState__YAXW4_NUIP_CAMERA_OWNER___Z(param_2);
+              __restgprlr_27(0);
+              return;
+            }
+            if (param_4 == 3 && bVar1) {
+              *(undefined4 *)
+               (&DAT_8562802c + (int)((param_2 + (param_2 & 0x7fffffff) * 2 & 0xffffffff) << 6)) = 3
+              ;
+              _NuipCameraCommitOwnerState__YAXW4_NUIP_CAMERA_OWNER___Z(param_2);
+              __restgprlr_27(0);
+              return;
+            }
+            if (param_4 != 4 || !bVar1) {
+              if (!bVar1) {
+                *(undefined4 *)
+                 (&DAT_8562802c + (int)((param_2 + (param_2 & 0x7fffffff) * 2 & 0xffffffff) << 6)) =
+                     0;
+                _NuipCameraCommitOwnerState__YAXW4_NUIP_CAMERA_OWNER___Z(param_2);
+                __restgprlr_27(0);
+                return;
+              }
+              *(undefined4 *)
+               (&DAT_8562802c + (int)((param_2 + (param_2 & 0x7fffffff) * 2 & 0xffffffff) << 6)) = 5
+              ;
+              _NuipCameraCommitOwnerState__YAXW4_NUIP_CAMERA_OWNER___Z(param_2);
+              __restgprlr_27(0);
+              return;
+            }
+            *(undefined4 *)
+             (&DAT_8562802c + (int)((param_2 + (param_2 & 0x7fffffff) * 2 & 0xffffffff) << 6)) = 4;
+            _NuipCameraCommitOwnerState__YAXW4_NUIP_CAMERA_OWNER___Z(param_2);
+            __restgprlr_27(0);
+            return;
+          }
+        }
+        else if (iVar5 == 0x65) {
+          *(undefined4 *)
+           (&DAT_8562802c + (int)((param_2 + (param_2 & 0x7fffffff) * 2 & 0xffffffff) << 6)) = 6;
+          _NuipCameraCommitOwnerState__YAXW4_NUIP_CAMERA_OWNER___Z(param_2);
+          __restgprlr_27(0);
+          return;
+        }
+        DbgPrint(0xffffffff8219cff0);
+        __restgprlr_27(0xffffffff80070057);
+        return;
+      }
+      if (bVar1) {
+        _NuipTrueColorSetPlayer_TrueColor__YAXW4_NUIP_CAMERA_OWNER__K_Z(param_2,param_4);
+      }
+      else {
+        if ((param_4 & 0xffffffff) != 0) {
+          if ((param_4 & 0xffffffff) == 1) {
+            iVar5 = (int)((param_2 + (param_2 & 0x7fffffff) * 2 & 0x3ffffff) << 6);
+            if (*(int *)((int)&DAT_85628040 + iVar5) == 1) {
+              _NuipTrueColorUninitialize_TrueColor__YAXW4_NUIP_CAMERA_OWNER___Z(param_2);
+            }
+            *(undefined4 *)((int)&DAT_85628040 + iVar5) = 0;
+            *(undefined4 *)(&DAT_85627ffc + iVar5) = 1;
+            _NuipCameraCommitOwnerState__YAXW4_NUIP_CAMERA_OWNER___Z(param_2);
+            __restgprlr_27(0);
+            return;
+          }
+          if (2 < (param_4 & 0xffffffff)) {
+            DbgPrint(0xffffffff8219d228);
+            __restgprlr_27(0xffffffff80070057);
+            return;
+          }
+          if (DAT_85627918 == 0) {
+            __restgprlr_27(0xffffffff83010005);
+            return;
+          }
+          if (DAT_85628184 == 0) {
+            DbgPrint(0xffffffff8219d1c8);
+          }
+          iVar5 = (int)((param_2 + (param_2 & 0x7fffffff) * 2 & 0x3ffffff) << 6);
+          if (*(int *)(&DAT_85627fa0 + iVar5) == 1) {
+            if (*(int *)((int)&DAT_85628040 + iVar5) == 1) {
+              local_40[0] = 0;
+              _NuipFetchFlickerRate__YAJPAJ_Z(local_40);
+              _NuipTrueColorSetFlickerRate_TrueColor__YAXW4_NUIP_CAMERA_OWNER__J_Z
+                        (param_2,local_40[0]);
+              *(undefined4 *)(&DAT_85627ffc + iVar5) = 0;
+              _NuipCameraCommitOwnerState__YAXW4_NUIP_CAMERA_OWNER___Z(param_2);
+              __restgprlr_27(0);
+              return;
+            }
+            uVar4 = _NuipTrueColorInitialize_TrueColor__YAJW4_NUIP_CAMERA_OWNER__W4NUIP_TRUECOLOR_FACE_DETECTION_METHOD_1__Z
+                              (param_2,1);
+            if (-1 < (int)uVar4) {
+              sync(0);
+              *(undefined4 *)((int)&DAT_85628040 + iVar5) = 1;
+              _NuipCameraCommitOwnerState__YAXW4_NUIP_CAMERA_OWNER___Z(param_2);
+              __restgprlr_27(0);
+              return;
+            }
+          }
+          else {
+            if (*(int *)((int)&DAT_85628040 + iVar5) == 1) goto LAB_82f5a2f0;
+            uVar4 = _NuipTrueColorInitialize_TrueColor__YAJW4_NUIP_CAMERA_OWNER__W4NUIP_TRUECOLOR_FACE_DETECTION_METHOD_1__Z
+                              (param_2,1);
+            if (-1 < (int)uVar4) {
+              *(undefined4 *)(&DAT_85627ffc + iVar5) = 1;
+              sync(0);
+              *(undefined4 *)((int)&DAT_85628040 + iVar5) = 1;
+              _NuipCameraCommitOwnerState__YAXW4_NUIP_CAMERA_OWNER___Z(param_2);
+              __restgprlr_27(0);
+              return;
+            }
+          }
+LAB_82f5a358:
+          __restgprlr_27(uVar4);
+          return;
+        }
+        iVar5 = (int)((param_2 + (param_2 & 0x7fffffff) * 2 & 0x3ffffff) << 6);
+        if (*(int *)((int)&DAT_85628040 + iVar5) == 1) {
+          _NuipTrueColorUninitialize_TrueColor__YAXW4_NUIP_CAMERA_OWNER___Z(param_2);
+        }
+        *(undefined4 *)((int)&DAT_85628040 + iVar5) = 0;
+        *(undefined4 *)(&DAT_85627ffc + iVar5) = 0;
+        if (*(int *)(&DAT_85627fa0 + iVar5) == 1) {
+          *(uint *)(&DAT_85627f88 + iVar5) = *(uint *)(&DAT_85627f88 + iVar5) & 0xfffffff0;
+          *(uint *)(&DAT_85627fe4 + iVar5) = *(uint *)(&DAT_85627fe4 + iVar5) & 0xfffffff0;
+          _NuipCameraCommitOwnerState__YAXW4_NUIP_CAMERA_OWNER___Z(param_2);
+          __restgprlr_27(0);
+          return;
+        }
+      }
+LAB_82f5a2f0:
+      _NuipCameraCommitOwnerState__YAXW4_NUIP_CAMERA_OWNER___Z(param_2);
+      __restgprlr_27(0);
+      return;
+    }
+  }
+  DbgPrint(0xffffffff8219cf88);
+  __restgprlr_27(0xffffffff80070057);
+  return;
 }
 
 
@@ -447,23 +1161,145 @@ undefined8 _NuipCameraSetExposureTime__YAJW4_NUIP_CAMERA_OWNER__M_Z(double param
 
 
 // 82F5A440  ?NuipCameraSetGains@@YAJW4_NUIP_CAMERA_OWNER@@MMM@Z  (line unknown)
+// global NuipInitialized 8562790c HighGlobal int (4)
 
-void _NuipCameraSetGains__YAJW4_NUIP_CAMERA_OWNER__MMM_Z(void)
+void _NuipCameraSetGains__YAJW4_NUIP_CAMERA_OWNER__MMM_Z
+               (undefined8 param_1,double param_2,double param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  int iVar2;
+  undefined8 uVar1;
+  int iVar3;
+  double _Y;
+  double dVar4;
+  double dVar5;
+  double _X;
+  
+  iVar2 = __savegprlr_28();
+  if (iVar2 < 2) {
+    if (NuipInitialized == 0) {
+      __restgprlr_28(0xffffffff8000ffff);
+      return;
+    }
+    if ((((-6.0 <= _Y) && (_Y <= 6.0)) && (-6.0 <= param_2)) &&
+       (((param_2 <= 6.0 && (-6.0 <= param_3)) && (param_3 <= 6.0)))) {
+      _X = 2.0;
+      iVar3 = iVar2 * 0xc0;
+      dVar4 = pow(2.0,_Y);
+      dVar5 = 65536.0;
+      *(uint *)(&DAT_85627fe4 + iVar3) = *(uint *)(&DAT_85627fe4 + iVar3) | 2;
+      *(int *)(&DAT_85628014 + iVar3) = (int)((float)dVar4 * 65536.0);
+      dVar4 = pow(_X,param_2);
+      *(uint *)(&DAT_85627fe4 + iVar3) = *(uint *)(&DAT_85627fe4 + iVar3) | 4;
+      *(int *)(&DAT_85628018 + iVar3) = (int)((double)(float)dVar4 * dVar5);
+      dVar4 = pow(_X,param_3);
+      *(uint *)(&DAT_85627fe4 + iVar3) = *(uint *)(&DAT_85627fe4 + iVar3) | 8;
+      *(int *)(&DAT_8562801c + iVar3) = (int)((double)(float)dVar4 * dVar5);
+      _NuipCameraCommitOwnerState__YAXW4_NUIP_CAMERA_OWNER___Z(iVar2);
+      __restgprlr_28(0);
+      return;
+    }
+    uVar1 = 0xffffffff8219d3c0;
+  }
+  else {
+    uVar1 = 0xffffffff8219d400;
+  }
+  DbgPrint(uVar1);
+  __restgprlr_28(0xffffffff80070057);
+  return;
 }
 
 
 // 82F5A5D8  ?NuipCameraSetPropertyF@@YAJW4_NUI_CAMERA_TYPE@@W4_NUIP_CAMERA_OWNER@@W4_NUI_CAMERA_PROPERTYF@@M@Z  (line unknown)
+// global NuipInitialized 8562790c HighGlobal int (4)
 
 void _NuipCameraSetPropertyF__YAJW4_NUI_CAMERA_TYPE__W4_NUIP_CAMERA_OWNER__W4_NUI_CAMERA_PROPERTYF__M_Z
-               (void)
+               (undefined8 param_1,ulonglong param_2,longlong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  int iVar1;
+  double _Y;
+  double dVar2;
+  
+  iVar1 = __savegprlr_28();
+  if (1 < (int)param_2) {
+    DbgPrint(0xffffffff8219d678);
+    __restgprlr_28(0xffffffff80070057);
+    return;
+  }
+  if (NuipInitialized == 0) {
+    __restgprlr_28(0xffffffff8000ffff);
+    return;
+  }
+  if (iVar1 != 0) {
+    if (iVar1 != 1) {
+      DbgPrint(0xffffffff8219d628);
+      __restgprlr_28(0xffffffff80070057);
+      return;
+    }
+    DbgPrint(0xffffffff8219d5b8);
+    __restgprlr_28(0xffffffff80070057);
+    return;
+  }
+  switch((int)param_3) {
+  case 0:
+    iVar1 = (int)((param_2 + (param_2 & 0x7fffffff) * 2 & 0x3ffffff) << 6);
+    if ((*(int *)(&DAT_85627ffc + iVar1) != 1) && (*(int *)((int)&DAT_85628040 + iVar1) != 1)) {
+      if ((_Y <= 2000.0) && (0.0 <= _Y)) {
+        *(uint *)(&DAT_85627fe4 + iVar1) = *(uint *)(&DAT_85627fe4 + iVar1) | 1;
+        *(int *)(&DAT_85628020 + iVar1) = (int)(_Y * 65536.0);
+        _NuipCameraCommitOwnerState__YAXW4_NUIP_CAMERA_OWNER___Z(param_2);
+        __restgprlr_28(0);
+        return;
+      }
+      DbgPrint(0xffffffff8219d518);
+      __restgprlr_28(0xffffffff80070057);
+      return;
+    }
+    break;
+  default:
+    DbgPrint(0xffffffff8219d440);
+    __restgprlr_28(0xffffffff80070057);
+    return;
+  case 5:
+    if ((-1.75 <= _Y) && (_Y <= 1.75)) {
+      *(int *)(&DAT_85627ff8 + (int)((param_2 + (param_2 & 0x7fffffff) * 2 & 0xffffffff) << 6)) =
+           (int)(_Y * 65536.0);
+      _NuipCameraCommitOwnerState__YAXW4_NUIP_CAMERA_OWNER___Z(param_2);
+      __restgprlr_28(0);
+      return;
+    }
+LAB_82f5a7e4:
+    DbgPrint(0xffffffff8219d490);
+    __restgprlr_28(0xffffffff80070057);
+    return;
+  case 6:
+  case 7:
+  case 8:
+    iVar1 = (int)((param_2 + (param_2 & 0x7fffffff) * 2 & 0x3ffffff) << 6);
+    if ((*(int *)(&DAT_85627ffc + iVar1) != 1) && (*(int *)((int)&DAT_85628040 + iVar1) != 1)) {
+      if ((-6.0 <= _Y) && (_Y <= 6.0)) {
+        dVar2 = pow(2.0,_Y);
+        *(int *)(&DAT_85627ffc +
+                (int)(((param_2 + (param_2 & 0x7fffffff) * 2 & 0xfffffff) * 0x10 + param_3 &
+                      0xffffffff) << 2)) = (int)((float)dVar2 * 65536.0);
+        *(uint *)(&DAT_85627fe4 + iVar1) =
+             2 << ((int)param_3 - 6U & 0x3f) | *(uint *)(&DAT_85627fe4 + iVar1);
+        _NuipCameraCommitOwnerState__YAXW4_NUIP_CAMERA_OWNER___Z(param_2);
+        __restgprlr_28(0);
+        return;
+      }
+      goto LAB_82f5a7e4;
+    }
+    break;
+  case 9:
+    _NuipTrueColorSetMaxGain_TrueColor__YAJW4_NUIP_CAMERA_OWNER__M_Z(param_2);
+    __restgprlr_28();
+    return;
+  }
+  DbgPrint(0xffffffff8219d4d8);
+  __restgprlr_28(0xffffffff80070057);
+  return;
 }
 
 

@@ -307,26 +307,24 @@ void _SeedVariantWind__YAXPAUVariantWind__HHABTvec3_t__M_Z
 }
 
 
-// 82E3CF68  BG_SeedVarintWinds  (line unknown)
+// 82E3CF68  ?BG_SeedVarintWinds@@YAXHH@Z  (line unknown)
 // global g_GlobalWindVector 8547ff4c HighGlobal dvar_t * (4)
 // global g_GlobalWindLeafScale 8547ff5c HighGlobal dvar_t * (4)
 
-/* void __cdecl BG_SeedVarintWinds(int,int) */
-
-void BG_SeedVarintWinds(int param_1,int param_2)
+void _BG_SeedVarintWinds__YAXHH_Z(uint param_1,undefined4 param_2)
 
 {
   int iVar1;
   double dVar2;
-  int iStack00000014;
-  int iStack0000001c;
+  uint uStack00000014;
+  undefined4 uStack0000001c;
   uint local_30;
   undefined1 auStack_28 [12];
   int local_1c;
   longlong local_18;
   
-  iStack00000014 = param_1;
-  iStack0000001c = param_2;
+  uStack00000014 = param_1;
+  uStack0000001c = param_2;
   srand(param_1);
   for (local_30 = 0; (int)local_30 < 0x11; local_30 = local_30 + 1) {
     iVar1 = rand();
@@ -337,7 +335,7 @@ void BG_SeedVarintWinds(int param_1,int param_2)
   dVar2 = (double)_Dvar_GetFloat__YAMPBUdvar_t___Z(g_GlobalWindLeafScale);
   for (local_30 = 0; (int)local_30 < 0x10; local_30 = local_30 + 1) {
     _SeedVariantWind__YAXPAUVariantWind__HHABTvec3_t__M_Z
-              ((double)(float)dVar2,(ulonglong)local_30 * 0x38 + -0x7ab80b80,local_30,iStack0000001c
+              ((double)(float)dVar2,(ulonglong)local_30 * 0x38 + -0x7ab80b80,local_30,uStack0000001c
                ,auStack_28);
   }
   for (local_1c = 0; local_1c < 4; local_1c = local_1c + 1) {
@@ -350,26 +348,25 @@ void BG_SeedVarintWinds(int param_1,int param_2)
 }
 
 
-// 82E3D118  BG_UpdateVariantWind  (line unknown)
+// 82E3D118  ?BG_UpdateVariantWind@@YAXPAUVariantWind@@HABTvec3_t@@H@Z  (line unknown)
 // global g_GlobalWindGrassGustInterval 8547ff70 HighGlobal dvar_t * (4)
 // global g_GlobalWindGrassScale 8547ff60 HighGlobal dvar_t * (4)
 // global g_GlobalWindGrassTension 8547ff64 HighGlobal dvar_t * (4)
 
-/* void __cdecl BG_UpdateVariantWind(struct VariantWind *,int,union vec3_t const &,int) */
-
-void BG_UpdateVariantWind(VariantWind *param_1,int param_2,vec3_t *param_3,int param_4)
+void _BG_UpdateVariantWind__YAXPAUVariantWind__HABTvec3_t__H_Z
+               (int param_1,int param_2,undefined4 param_3,int param_4)
 
 {
   uint uVar1;
   float fVar2;
-  VariantWind *pVVar3;
+  int iVar3;
   uint uVar4;
   double dVar5;
   double dVar6;
   double dVar7;
-  VariantWind *pVStack00000014;
+  int iStack00000014;
   int iStack0000001c;
-  vec3_t *pvStack00000024;
+  undefined4 uStack00000024;
   int iStack0000002c;
   float *local_48;
   float *local_44;
@@ -380,9 +377,9 @@ void BG_UpdateVariantWind(VariantWind *param_1,int param_2,vec3_t *param_3,int p
   longlong local_30;
   longlong local_28;
   
-  pVStack00000014 = param_1;
+  iStack00000014 = param_1;
   iStack0000001c = param_2;
-  pvStack00000024 = param_3;
+  uStack00000024 = param_3;
   iStack0000002c = param_4;
   if (*(int *)(param_1 + 0x2c) <= param_4) {
     *(int *)(param_1 + 0x2c) = param_4 + 30000;
@@ -390,10 +387,10 @@ void BG_UpdateVariantWind(VariantWind *param_1,int param_2,vec3_t *param_3,int p
     local_44 = (&g_WindVariants)[(param_2 + 1) % 0x11];
     local_40 = (&g_WindVariants)[(param_2 + 2) % 0x11];
     _Vec3Mul__YAXABTvec3_t__0AAT1__Z(param_3,&local_48,param_1);
-    _Vec3Add__YAXABTvec3_t__0AAT1__Z(pvStack00000024,pVStack00000014,pVStack00000014);
+    _Vec3Add__YAXABTvec3_t__0AAT1__Z(uStack00000024,iStack00000014,iStack00000014);
   }
-  if (*(int *)(pVStack00000014 + 0x30) + *(int *)(pVStack00000014 + 0x34) <= iStack0000002c) {
-    *(int *)(pVStack00000014 + 0x30) = iStack0000002c;
+  if (*(int *)(iStack00000014 + 0x30) + *(int *)(iStack00000014 + 0x34) <= iStack0000002c) {
+    *(int *)(iStack00000014 + 0x30) = iStack0000002c;
     dVar5 = (double)_Dvar_GetFloat__YAMPBUdvar_t___Z(g_GlobalWindGrassGustInterval);
     local_3c = (float)dVar5;
     fVar2 = local_3c / 2.0;
@@ -404,39 +401,233 @@ void BG_UpdateVariantWind(VariantWind *param_1,int param_2,vec3_t *param_3,int p
     trapWord(6,(ulonglong)uVar1,0);
     trapWord(5,(ulonglong)uVar1 &
                ~((((ulonglong)uVar4 & 0x7fffffff) << 1 | (ulonglong)(uVar4 >> 0x1f)) - 1),0xffff);
-    *(uint *)(pVStack00000014 + 0x34) = (int)fVar2 + (uVar4 - ((int)uVar4 / (int)uVar1) * uVar1);
-    dVar5 = (double)_Vec3LengthSq__YAMABTvec3_t___Z(pVStack00000014);
+    *(uint *)(iStack00000014 + 0x34) = (int)fVar2 + (uVar4 - ((int)uVar4 / (int)uVar1) * uVar1);
+    dVar5 = (double)_Vec3LengthSq__YAMABTvec3_t___Z(iStack00000014);
     dVar7 = -(double)(float)dVar5;
     dVar6 = (double)_random__YAMXZ();
     local_38 = (float)dVar5 + (float)(dVar6 * dVar7) + 1.0;
     dVar5 = log((double)local_38);
     local_34 = (float)dVar5;
     dVar5 = (double)_Dvar_GetFloat__YAMPBUdvar_t___Z(g_GlobalWindGrassScale);
-    *(float *)(pVStack00000014 + 0x24) = (float)((double)local_34 / dVar5);
+    *(float *)(iStack00000014 + 0x24) = (float)((double)local_34 / dVar5);
   }
-  pVVar3 = pVStack00000014;
-  *(float *)(pVStack00000014 + 0x28) =
-       *(float *)(pVStack00000014 + 0x28) + *(float *)(pVStack00000014 + 0x24);
+  iVar3 = iStack00000014;
+  *(float *)(iStack00000014 + 0x28) =
+       *(float *)(iStack00000014 + 0x28) + *(float *)(iStack00000014 + 0x24);
   dVar5 = (double)_Dvar_GetFloat__YAMPBUdvar_t___Z(g_GlobalWindGrassTension);
-  *(float *)(pVStack00000014 + 0x24) =
-       *(float *)(pVVar3 + 0x24) + (float)(-dVar5 * (double)*(float *)(pVStack00000014 + 0x28));
+  *(float *)(iStack00000014 + 0x24) =
+       *(float *)(iVar3 + 0x24) + (float)(-dVar5 * (double)*(float *)(iStack00000014 + 0x28));
   return;
 }
 
 
 // 82E3D368  ?CG_UpdateWind@@YAXH@Z  (line unknown)
+// global DAT_8547ffc8 8547ffc8 HighGlobal uint (4)
+// global DAT_8547ffc4 unique:0005b800 HighGlobal int (4)
+// global g_EnableGlobalWind 8547ff44 HighGlobal dvar_t * (4)
+// global cg_paused 83672718 HighGlobal dvar_t * (4)
+// global g_GlobalWindVector 8547ff4c HighGlobal dvar_t * (4)
+// global g_EnableGrassWind 8547ff48 HighGlobal dvar_t * (4)
+// global g_GlobalWindGustSpeedMultiplier 8547ff78 HighGlobal dvar_t * (4)
+// global g_GlobalWindGustDistance 8547ff84 HighGlobal dvar_t * (4)
+// global g_GlobalTreeFrequency 8547ff90 HighGlobal dvar_t * (4)
+// global g_GlobalTreeBend 8547ff88 HighGlobal dvar_t * (4)
+// global g_GlobalTreeRandom 8547ff8c HighGlobal dvar_t * (4)
+// global g_GlobalHiWindAltitude 8547ff58 HighGlobal dvar_t * (4)
+// global g_GlobalLowWindAltitude 8547ff50 HighGlobal dvar_t * (4)
+// global g_GlobalLowWindStrengthPercentage 8547ff54 HighGlobal dvar_t * (4)
 
 /* WARNING: Removing unreachable block (ram,0x82e3d38c) */
+/* WARNING: Restarted to delay deadcode elimination for space: stack */
 
-void _CG_UpdateWind__YAXH_Z(undefined4 param_1)
+void _CG_UpdateWind__YAXH_Z(int param_1)
 
 {
-  undefined4 uStack00000014;
+  float fVar1;
+  char cVar4;
+  int iVar2;
+  undefined4 uVar3;
+  double dVar5;
+  double dVar6;
+  int iStack00000014;
+  uint local_fc;
+  float local_f0;
+  float fStack_ec;
+  undefined1 auStack_e0 [12];
+  float local_d4;
+  float local_d0;
+  float local_cc;
+  int local_c4;
+  float afStack_c0 [3];
+  uint local_b4;
+  int local_b0;
+  float local_a8;
+  float fStack_a4;
+  float local_a0;
+  float local_9c;
+  undefined1 local_98 [4];
+  float fStack_94;
+  float local_90;
+  float local_88;
+  float local_84;
+  float local_80;
+  float local_7c;
+  float local_78;
+  float *local_74;
+  float local_70;
+  float local_60;
+  GrassWind **local_5c;
+  GrassWind **local_58;
+  GrassWind **local_54;
+  GrassWind **local_50;
+  float local_4c;
+  float local_48;
+  undefined4 local_44;
+  longlong local_40;
+  float *local_38;
+  float *local_34;
+  longlong local_30;
+  longlong local_28;
+  longlong local_20;
   
-  uStack00000014 = param_1;
+  iStack00000014 = param_1;
   PIXBeginNamedEvent_Copy_NoVarArgs(0xffffffffffffffff,0xffffffff82188e44);
-                    /* WARNING: Subroutine does not return */
+  local_44 = 0;
   _PROFC_BeginEntry__YAXXZ();
+  if ((DAT_8547ffc8 & 1) == 0) {
+    DAT_8547ffc8 = DAT_8547ffc8 | 1;
+    DAT_8547ffc4 = iStack00000014;
+  }
+  cVar4 = _Dvar_GetBool__YA_NPBUdvar_t___Z(g_EnableGlobalWind);
+  if (cVar4 == '\0') {
+    _PROFC_EndEntry__YAXXZ();
+    PIXEndNamedEvent();
+  }
+  else {
+    iVar2 = _Dvar_GetInt__YAHPBUdvar_t___Z(cg_paused);
+    if (iVar2 == 0) {
+      _Dvar_GetVec3__YAXPBUdvar_t__AATvec3_t___Z(g_GlobalWindVector,&local_f0);
+      iVar2 = _Vec3Compare__YAHABTvec3_t__0_Z(&local_f0,0xffffffff8547ffa8);
+      if (iVar2 == 0) {
+        _Vec3Copy__YAXABTvec3_t__AAT1__Z(&local_f0,0xffffffff8547ffa8);
+        _BG_SeedVarintWinds__YAXHH_Z(0x7fff,iStack00000014);
+      }
+      for (local_fc = 0; (int)local_fc < 0x10; local_fc = local_fc + 1) {
+        _BG_UpdateVariantWind__YAXPAUVariantWind__HABTvec3_t__H_Z
+                  ((ulonglong)local_fc * 0x38 + -0x7ab80b80,local_fc,&local_f0,iStack00000014);
+        for (local_c4 = 0; local_c4 < 3; local_c4 = local_c4 + 1) {
+          local_40 = (longlong)iStack00000014;
+          local_80 = *(float *)(local_fc * 0x38 + -0x7ab80b74 + local_c4 * 4) *
+                     ((float)local_40 / 1000.0);
+          dVar5 = fmod((double)local_80,6.2831854820251465);
+          local_7c = (float)dVar5;
+          dVar5 = sin((double)local_7c);
+          local_78 = (float)dVar5;
+          afStack_c0[local_c4] = *(float *)(local_fc * 0x38 + -0x7ab80b68 + local_c4 * 4) * local_78
+          ;
+        }
+        _R_SetVariantWindRustleAngle__YAXIABTvec3_t___Z(local_fc,afStack_c0);
+        _R_SetVariantWindSpringAngle__YAXIM_Z
+                  ((double)*(float *)(&DAT_8547f4a8 + local_fc * 0x38),local_fc);
+      }
+      cVar4 = _Dvar_GetBool__YA_NPBUdvar_t___Z(g_EnableGrassWind);
+      if (cVar4 != '\0') {
+        for (local_b4 = 0; (int)local_b4 < 4; local_b4 = local_b4 + 1) {
+          cVar4 = _CL_LocalClient_IsActive__YA_NW4LocalClientNum_t___Z(local_b4);
+          if ((cVar4 != '\0') &&
+             (local_b0 = _CG_GetLocalClientGlobals__YAPAUcg_t__W4LocalClientNum_t___Z(local_b4),
+             local_b0 != 0)) {
+            for (local_fc = 0; (int)local_fc < 0x10; local_fc = local_fc + 1) {
+              if (*(int *)(local_b4 * 0x1c0 + local_fc * 0x1c + -0x7ab807e8) +
+                  *(int *)(local_b4 * 0x1c0 + local_fc * 0x1c + -0x7ab807ec) < iStack00000014) {
+                *(float *)(local_b4 * 0x1c0 + local_fc * 0x1c + -0x7ab807f8) =
+                     local_f0 + local_f0 * (float)(&g_WindVariants)[(int)local_fc % 0x11];
+                *(float *)(local_b4 * 0x1c0 + local_fc * 0x1c + -0x7ab807f4) =
+                     fStack_ec + fStack_ec * (float)(&g_WindVariants)[(int)(local_fc + 1) % 0x11];
+                dVar5 = (double)_Dvar_GetFloat__YAMPBUdvar_t___Z(g_GlobalWindGustSpeedMultiplier);
+                local_a0 = (float)dVar5;
+                local_38 = (float *)(local_b4 * 0x1c0 + local_fc * 0x1c + -0x7ab807f8);
+                *local_38 = *local_38 * local_a0;
+                local_34 = (float *)(local_b4 * 0x1c0 + local_fc * 0x1c + -0x7ab807f4);
+                *local_34 = *local_34 * local_a0;
+                dVar5 = (double)_flrand__YAMMM_Z(0x3fb99999a0000000,0x3ff0000000000000);
+                *(float *)(local_b4 * 0x1c0 + local_fc * 0x1c + -0x7ab807f0) = (float)dVar5;
+                *(int *)(local_b4 * 0x1c0 + local_fc * 0x1c + -0x7ab807e8) = iStack00000014;
+                uVar3 = _irand__YAHHH_Z(5000,&DAT_00002710);
+                *(undefined4 *)(local_b4 * 0x1c0 + local_fc * 0x1c + -0x7ab807ec) = uVar3;
+                iVar2 = local_b4 * 0x1c0 + local_fc * 0x1c;
+                local_74 = (float *)(iVar2 + -0x7ab807f8);
+                fVar1 = *local_74;
+                fStack_94 = *(float *)(iVar2 + -0x7ab807f4);
+                _Vec2Negate__YAXABTvec2_t__AAT1__Z(local_98,local_98);
+                local_30 = (longlong)*(int *)(local_b4 * 0x1c0 + local_fc * 0x1c + -0x7ab807ec);
+                local_70 = ((float)local_30 / 2.0) / 1000.0;
+                fVar1 = local_70 * fVar1;
+                fStack_94 = local_70 * fStack_94;
+                (&g_GrassWind)[local_b4 * 0x70 + local_fc * 7] =
+                     (GrassWind *)(*(float *)(local_b0 + 0x4d8b8) + fVar1);
+                *(float *)(&DAT_8547f804 + local_b4 * 0x1c0 + local_fc * 0x1c) =
+                     *(float *)(local_b0 + 0x4d8bc) + fStack_94;
+                _Vec2Normalize__YAMAATvec2_t___Z(local_98);
+                fStack_a4 = fVar1;
+                dVar5 = (double)_Dvar_GetFloat__YAMPBUdvar_t___Z(g_GlobalWindGustDistance);
+                local_9c = (float)dVar5;
+                dVar5 = (double)_flrand__YAMMM_Z(-(double)local_9c,(double)local_9c);
+                local_60 = (float)dVar5;
+                local_a8 = local_60 * local_a8;
+                fStack_a4 = local_60 * fStack_a4;
+                local_58 = &g_GrassWind + local_b4 * 0x70 + local_fc * 7;
+                local_5c = &g_GrassWind + local_b4 * 0x70 + local_fc * 7;
+                *local_58 = (GrassWind *)((float)*local_5c + local_a8);
+                local_58[1] = (GrassWind *)((float)local_5c[1] + fStack_a4);
+              }
+              else {
+                local_28 = (longlong)(iStack00000014 - DAT_8547ffc4);
+                local_90 = (float)local_28 / 1000.0;
+                local_84 = local_90;
+                _Vec2Mul__YAXABTvec2_t__0AAT1__Z
+                          (&local_88,
+                           (ulonglong)local_b4 * 0x1c0 + (ulonglong)local_fc * 0x1c + -0x7ab807f8,
+                           &local_88);
+                local_50 = &g_GrassWind + local_b4 * 0x70 + local_fc * 7;
+                local_54 = &g_GrassWind + local_b4 * 0x70 + local_fc * 7;
+                *local_50 = (GrassWind *)((float)*local_54 + local_88);
+                local_50[1] = (GrassWind *)((float)local_54[1] + local_84);
+              }
+            }
+          }
+        }
+      }
+      _DisplayWindDebug__YAXH_Z(iStack00000014);
+      local_20 = (longlong)iStack00000014;
+      dVar6 = (double)local_20;
+      dVar5 = (double)_Dvar_GetFloat__YAMPBUdvar_t___Z(g_GlobalTreeFrequency);
+      local_4c = (float)(dVar5 * dVar6) / 1000.0;
+      dVar5 = sin((double)local_4c);
+      local_48 = (float)dVar5;
+      dVar5 = (double)_Dvar_GetFloat__YAMPBUdvar_t___Z(g_GlobalTreeBend);
+      dVar6 = (double)_Dvar_GetFloat__YAMPBUdvar_t___Z(g_GlobalTreeRandom);
+      _R_SetWindDirection__YAXAATvec3_t__M_Z
+                ((double)(float)(dVar5 + (double)(float)(dVar6 * (double)local_48)),&local_f0);
+      _Vec3Copy__YAXABTvec3_t__AAT1__Z(&local_f0,auStack_e0);
+      dVar5 = (double)_Dvar_GetFloat__YAMPBUdvar_t___Z(g_GlobalHiWindAltitude);
+      local_d0 = (float)dVar5;
+      dVar5 = (double)_Dvar_GetFloat__YAMPBUdvar_t___Z(g_GlobalLowWindAltitude);
+      local_d4 = (float)dVar5;
+      dVar5 = (double)_Dvar_GetFloat__YAMPBUdvar_t___Z(g_GlobalLowWindStrengthPercentage);
+      local_cc = (float)dVar5;
+      _FX_SetGlobalWind__YAXABUFX_WindInfo___Z(auStack_e0);
+      DAT_8547ffc4 = iStack00000014;
+      _PROFC_EndEntry__YAXXZ();
+      PIXEndNamedEvent();
+    }
+    else {
+      DAT_8547ffc4 = iStack00000014;
+      _PROFC_EndEntry__YAXXZ();
+      PIXEndNamedEvent();
+    }
+  }
+  return;
 }
 
 

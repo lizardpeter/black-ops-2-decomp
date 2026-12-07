@@ -12,9 +12,118 @@ LAB_82bd903c:
   82BD9040  409AFFF4             bne cr6,0x82bd9034
   82BD9044  4E800020             blr
 
+; 82BD9048  PacketProcessorRetireContext  (line unknown)
+  82BD9048  81640000             lwz r11,0x0(r4)
+  82BD904C  7C681B78             or r8,r3,r3
+  82BD9050  39400000             li r10,0x0
+  82BD9054  812B0000             lwz r9,0x0(r11)
+  82BD9058  2F090103             cmpwi cr6,r9,0x103
+  82BD905C  409A0008             bne cr6,0x82bd9064
+  82BD9060  914B0000             stw r10,0x0(r11)
+LAB_82bd9064:
+  82BD9064  91440000             stw r10,0x0(r4)
+  82BD9068  39680008             addi r11,r8,0x8
+  82BD906C  81280008             lwz r9,0x8(r8)
+  82BD9070  7F044840             cmplw cr6,r4,r9
+  82BD9074  409A002C             bne cr6,0x82bd90a0
+  82BD9078  812B0000             lwz r9,0x0(r11)
+  82BD907C  2B090000             cmplwi cr6,r9,0x0
+  82BD9080  419A0020             beq cr6,0x82bd90a0
+  82BD9084  80EB0004             lwz r7,0x4(r11)
+  82BD9088  7F093840             cmplw cr6,r9,r7
+  82BD908C  409A0008             bne cr6,0x82bd9094
+  82BD9090  914B0004             stw r10,0x4(r11)
+LAB_82bd9094:
+  82BD9094  80E90004             lwz r7,0x4(r9)
+  82BD9098  90EB0000             stw r7,0x0(r11)
+  82BD909C  91490004             stw r10,0x4(r9)
+LAB_82bd90a0:
+  82BD90A0  91440004             stw r10,0x4(r4)
+  82BD90A4  81480004             lwz r10,0x4(r8)
+  82BD90A8  2B0A0000             cmplwi cr6,r10,0x0
+  82BD90AC  419A000C             beq cr6,0x82bd90b8
+  82BD90B0  908A0004             stw r4,0x4(r10)
+  82BD90B4  48000008             b 0x82bd90bc
+LAB_82bd90b8:
+  82BD90B8  90880000             stw r4,0x0(r8)
+LAB_82bd90bc:
+  82BD90BC  806B0000             lwz r3,0x0(r11)
+  82BD90C0  90880004             stw r4,0x4(r8)
+  82BD90C4  4E800020             blr
+
 ; 82BD90C8  PacketProcessorSubmit  (line unknown)
   82BD90C8  7D8802A6             mfspr r12,LR
   82BD90CC  4812796D             bl 0x82d00a38
+  82BD90D0  9421FF80             stwu r1,-0x80(r1)
+  82BD90D4  83E30000             lwz r31,0x0(r3)
+  82BD90D8  7C7E1B78             or r30,r3,r3
+  82BD90DC  7C9D2378             or r29,r4,r4
+  82BD90E0  3B800000             li r28,0x0
+  82BD90E4  2B1F0000             cmplwi cr6,r31,0x0
+  82BD90E8  419A005C             beq cr6,0x82bd9144
+  82BD90EC  81630004             lwz r11,0x4(r3)
+  82BD90F0  7F1F5840             cmplw cr6,r31,r11
+  82BD90F4  409A0008             bne cr6,0x82bd90fc
+  82BD90F8  93830004             stw r28,0x4(r3)
+LAB_82bd90fc:
+  82BD90FC  817F0004             lwz r11,0x4(r31)
+  82BD9100  38A00008             li r5,0x8
+  82BD9104  38800000             li r4,0x0
+  82BD9108  7FE3FB78             or r3,r31,r31
+  82BD910C  917E0000             stw r11,0x0(r30)
+  82BD9110  939F0004             stw r28,0x4(r31)
+  82BD9114  4BF8C395             bl 0x82b654a8
+  82BD9118  39400103             li r10,0x103
+  82BD911C  939D0004             stw r28,0x4(r29)
+  82BD9120  397E0008             addi r11,r30,0x8
+  82BD9124  915D0000             stw r10,0x0(r29)
+  82BD9128  93BF0000             stw r29,0x0(r31)
+  82BD912C  939F0004             stw r28,0x4(r31)
+  82BD9130  815E000C             lwz r10,0xc(r30)
+  82BD9134  2B0A0000             cmplwi cr6,r10,0x0
+  82BD9138  419A0018             beq cr6,0x82bd9150
+  82BD913C  93EA0004             stw r31,0x4(r10)
+  82BD9140  48000014             b 0x82bd9154
+LAB_82bd9144:
+  82BD9144  3F808007             lis r28,-0x7ff9
+  82BD9148  639C007A             ori r28,r28,0x7a
+  82BD914C  4800000C             b 0x82bd9158
+LAB_82bd9150:
+  82BD9150  93EB0000             stw r31,0x0(r11)
+LAB_82bd9154:
+  82BD9154  93EB0004             stw r31,0x4(r11)
+LAB_82bd9158:
+  82BD9158  7F83E378             or r3,r28,r28
+  82BD915C  38210080             addi r1,r1,0x80
+  82BD9160  48127928             b 0x82d00a88
+
+; 82BD9168  PacketProcessorDestroy  (line unknown)
+  82BD9168  7D8802A6             mfspr r12,LR
+  82BD916C  9181FFF8             stw r12,-0x8(r1)
+  82BD9170  FBE1FFF0             std r31,-0x10(r1)
+  82BD9174  9421FFA0             stwu r1,-0x60(r1)
+  82BD9178  7C7F1B78             or r31,r3,r3
+  82BD917C  2B030000             cmplwi cr6,r3,0x0
+  82BD9180  419A0034             beq cr6,0x82bd91b4
+  82BD9184  80630010             lwz r3,0x10(r3)
+  82BD9188  2B030000             cmplwi cr6,r3,0x0
+  82BD918C  419A0018             beq cr6,0x82bd91a4
+  82BD9190  3C80618A             lis r4,0x618a
+  82BD9194  60840003             ori r4,r4,0x3
+  82BD9198  4BAFE5E9             bl 0x826d7780
+  82BD919C  39600000             li r11,0x0
+  82BD91A0  917F0010             stw r11,0x10(r31)
+LAB_82bd91a4:
+  82BD91A4  3C80618A             lis r4,0x618a
+  82BD91A8  7FE3FB78             or r3,r31,r31
+  82BD91AC  60848005             ori r4,r4,0x8005
+  82BD91B0  4BAFE5D1             bl 0x826d7780
+LAB_82bd91b4:
+  82BD91B4  38210060             addi r1,r1,0x60
+  82BD91B8  8181FFF8             lwz r12,-0x8(r1)
+  82BD91BC  7D8803A6             mtspr LR,r12
+  82BD91C0  EBE1FFF0             ld r31,-0x10(r1)
+  82BD91C4  4E800020             blr
 
 ; 82BD91C8  PacketBufferDestroy  (line unknown)
   82BD91C8  7D8802A6             mfspr r12,LR
@@ -57,7 +166,118 @@ LAB_82bd9234:
 ; 82BD9250  PacketProcessorCreate  (line unknown)
   82BD9250  7D8802A6             mfspr r12,LR
   82BD9254  481277E1             bl 0x82d00a34
+  82BD9258  9421FF80             stwu r1,-0x80(r1)
+  82BD925C  7C9B2378             or r27,r4,r4
+  82BD9260  3C80618A             lis r4,0x618a
+  82BD9264  7C7E1B78             or r30,r3,r3
+  82BD9268  38600014             li r3,0x14
+  82BD926C  60848005             ori r4,r4,0x8005
+  82BD9270  3B800000             li r28,0x0
+  82BD9274  4BAFD7DD             bl 0x826d6a50
+  82BD9278  7C7F1B79             or. r31,r3,r3
+  82BD927C  40820028             bne 0x82bd92a4
+LAB_82bd9280:
+  82BD9280  3F808007             lis r28,-0x7ff9
+  82BD9284  7FE3FB78             or r3,r31,r31
+  82BD9288  639C000E             ori r28,r28,0xe
+  82BD928C  4BFFFEDD             bl 0x82bd9168
+  82BD9290  3BE00000             li r31,0x0
+LAB_82bd9294:
+  82BD9294  93FB0000             stw r31,0x0(r27)
+  82BD9298  7F83E378             or r3,r28,r28
+  82BD929C  38210080             addi r1,r1,0x80
+  82BD92A0  481277E4             b 0x82d00a84
+LAB_82bd92a4:
+  82BD92A4  57DD1838             rlwinm r29,r30,0x3,0x0,0x1c
+  82BD92A8  3C80618A             lis r4,0x618a
+  82BD92AC  7FA3EB78             or r3,r29,r29
+  82BD92B0  60840003             ori r4,r4,0x3
+  82BD92B4  4BAFD79D             bl 0x826d6a50
+  82BD92B8  28030000             cmplwi r3,0x0
+  82BD92BC  907F0010             stw r3,0x10(r31)
+  82BD92C0  4182FFC0             beq 0x82bd9280
+  82BD92C4  2B1E0000             cmplwi cr6,r30,0x0
+  82BD92C8  419AFFCC             beq cr6,0x82bd9294
+  82BD92CC  7FC903A6             mtspr CTR,r30
+  82BD92D0  7FAAEB78             or r10,r29,r29
+LAB_82bd92d4:
+  82BD92D4  817F0010             lwz r11,0x10(r31)
+  82BD92D8  394AFFF8             subi r10,r10,0x8
+  82BD92DC  39200000             li r9,0x0
+  82BD92E0  7D6B5214             add r11,r11,r10
+  82BD92E4  912B0004             stw r9,0x4(r11)
+  82BD92E8  813F0004             lwz r9,0x4(r31)
+  82BD92EC  2B090000             cmplwi cr6,r9,0x0
+  82BD92F0  419A000C             beq cr6,0x82bd92fc
+  82BD92F4  91690004             stw r11,0x4(r9)
+  82BD92F8  48000008             b 0x82bd9300
+LAB_82bd92fc:
+  82BD92FC  917F0000             stw r11,0x0(r31)
+LAB_82bd9300:
+  82BD9300  917F0004             stw r11,0x4(r31)
+  82BD9304  4200FFD0             bdnz 0x82bd92d4
+  82BD9308  4BFFFF8C             b 0x82bd9294
 
 ; 82BD9310  PacketBufferCreate  (line unknown)
   82BD9310  7D8802A6             mfspr r12,LR
   82BD9314  48127715             bl 0x82d00a28
+  82BD9318  9421FF60             stwu r1,-0xa0(r1)
+  82BD931C  7C9C2378             or r28,r4,r4
+  82BD9320  3C80618A             lis r4,0x618a
+  82BD9324  7C7D1B78             or r29,r3,r3
+  82BD9328  3860000C             li r3,0xc
+  82BD932C  60848006             ori r4,r4,0x8006
+  82BD9330  7CBE2B78             or r30,r5,r5
+  82BD9334  7CDB3378             or r27,r6,r6
+  82BD9338  7CF83B78             or r24,r7,r7
+  82BD933C  3B200000             li r25,0x0
+  82BD9340  4BAFD711             bl 0x826d6a50
+  82BD9344  7C7F1B79             or. r31,r3,r3
+  82BD9348  41820090             beq 0x82bd93d8
+  82BD934C  939F0008             stw r28,0x8(r31)
+  82BD9350  7F5DF1D6             mullw r26,r29,r30
+  82BD9354  3C80608A             lis r4,0x608a
+  82BD9358  7F43D378             or r3,r26,r26
+  82BD935C  60842002             ori r4,r4,0x2002
+  82BD9360  4BAFD6F1             bl 0x826d6a50
+  82BD9364  907F0000             stw r3,0x0(r31)
+  82BD9368  3C80618A             lis r4,0x618a
+  82BD936C  7C7CF1D6             mullw r3,r28,r30
+  82BD9370  60840009             ori r4,r4,0x9
+  82BD9374  4BAFD6DD             bl 0x826d6a50
+  82BD9378  817F0000             lwz r11,0x0(r31)
+  82BD937C  907F0004             stw r3,0x4(r31)
+  82BD9380  2B0B0000             cmplwi cr6,r11,0x0
+  82BD9384  419A0054             beq cr6,0x82bd93d8
+  82BD9388  2B030000             cmplwi cr6,r3,0x0
+  82BD938C  419A004C             beq cr6,0x82bd93d8
+  82BD9390  2B1E0000             cmplwi cr6,r30,0x0
+  82BD9394  419A0058             beq cr6,0x82bd93ec
+  82BD9398  7D1BE850             subf r8,r27,r29
+  82BD939C  7FC903A6             mtspr CTR,r30
+  82BD93A0  7F4BD378             or r11,r26,r26
+LAB_82bd93a4:
+  82BD93A4  815F0008             lwz r10,0x8(r31)
+  82BD93A8  3BDEFFFF             subi r30,r30,0x1
+  82BD93AC  813F0004             lwz r9,0x4(r31)
+  82BD93B0  7D7D5850             subf r11,r29,r11
+  82BD93B4  7D4AF1D6             mullw r10,r10,r30
+  82BD93B8  7D4A4A14             add r10,r10,r9
+  82BD93BC  910A000C             stw r8,0xc(r10)
+  82BD93C0  813F0000             lwz r9,0x0(r31)
+  82BD93C4  7D295A14             add r9,r9,r11
+  82BD93C8  7D29DA14             add r9,r9,r27
+  82BD93CC  912A0008             stw r9,0x8(r10)
+  82BD93D0  4200FFD4             bdnz 0x82bd93a4
+  82BD93D4  48000018             b 0x82bd93ec
+LAB_82bd93d8:
+  82BD93D8  3F208007             lis r25,-0x7ff9
+  82BD93DC  7FE3FB78             or r3,r31,r31
+  82BD93E0  6339000E             ori r25,r25,0xe
+  82BD93E4  4BFFFDE5             bl 0x82bd91c8
+  82BD93E8  3BE00000             li r31,0x0
+LAB_82bd93ec:
+  82BD93EC  93F80000             stw r31,0x0(r24)
+  82BD93F0  7F23CB78             or r3,r25,r25
+  82BD93F4  382100A0             addi r1,r1,0xa0
+  82BD93F8  48127680             b 0x82d00a78

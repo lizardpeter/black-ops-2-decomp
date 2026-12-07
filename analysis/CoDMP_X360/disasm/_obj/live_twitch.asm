@@ -3,6 +3,76 @@
 ; 825AD2E0  ?LiveTwitch_IsAccountRegisteredTask@@YAPAUTaskRecord@@W4ControllerIndex_t@@@Z  (line unknown)
   825AD2E0  7D8802A6             mfspr r12,LR
   825AD2E4  48753755             bl 0x82d00a38
+  825AD2E8  9421FF80             stwu r1,-0x80(r1)
+  825AD2EC  7C7F1B78             or r31,r3,r3
+  825AD2F0  2B030004             cmplwi cr6,r3,0x4
+  825AD2F4  41980040             blt cr6,0x825ad334
+  825AD2F8  3D208209             lis r9,-0x7df7
+  825AD2FC  3D608205             lis r11,-0x7dfb
+  825AD300  3D408203             lis r10,-0x7dfd
+  825AD304  386961F8             addi r3,r9,0x61f8
+  825AD308  38EBF858             subi r7,r11,0x7a8
+  825AD30C  38CA2D90             addi r6,r10,0x2d90
+  825AD310  39200004             li r9,0x4
+  825AD314  7FE8FB78             or r8,r31,r31
+  825AD318  38A00000             li r5,0x0
+  825AD31C  3880005A             li r4,0x5a
+  825AD320  480E3159             bl 0x82690478
+  825AD324  5468063E             rlwinm r8,r3,0x0,0x18,0x1f
+  825AD328  2B080000             cmplwi cr6,r8,0x0
+  825AD32C  409A0008             bne cr6,0x825ad334
+  825AD330  0FE00016             twi r0,0x16
+LAB_825ad334:
+  825AD334  3D6083C5             lis r11,-0x7c3b
+  825AD338  806B5E80             lwz r3,0x5e80(r11)
+  825AD33C  481167C5             bl 0x826c3b00
+  825AD340  546A063E             rlwinm r10,r3,0x0,0x18,0x1f
+  825AD344  2B0A0000             cmplwi cr6,r10,0x0
+  825AD348  409A0010             bne cr6,0x825ad358
+LAB_825ad34c:
+  825AD34C  38600000             li r3,0x0
+  825AD350  38210080             addi r1,r1,0x80
+  825AD354  48753734             b 0x82d00a88
+LAB_825ad358:
+  825AD358  3D608209             lis r11,-0x7df7
+  825AD35C  7FE4FB78             or r4,r31,r31
+  825AD360  3B8B6178             addi r28,r11,0x6178
+  825AD364  7F83E378             or r3,r28,r28
+  825AD368  4810C749             bl 0x826b9ab0
+  825AD36C  546B063E             rlwinm r11,r3,0x0,0x18,0x1f
+  825AD370  2B0B0000             cmplwi cr6,r11,0x0
+  825AD374  409AFFD8             bne cr6,0x825ad34c
+  825AD378  3D4083C5             lis r10,-0x7c3b
+  825AD37C  3D6083C5             lis r11,-0x7c3b
+  825AD380  392A5E88             addi r9,r10,0x5e88
+  825AD384  396B7308             addi r11,r11,0x7308
+  825AD388  1D5F050C             mulli r10,r31,0x50c
+  825AD38C  1D1F0520             mulli r8,r31,0x520
+  825AD390  7FE3FB78             or r3,r31,r31
+  825AD394  7FAA5A14             add r29,r10,r11
+  825AD398  7FC84A14             add r30,r8,r9
+  825AD39C  482C3D3D             bl 0x828710d8
+  825AD3A0  39200000             li r9,0x0
+  825AD3A4  F87E0000             std r3,0x0(r30)
+  825AD3A8  7FA4EB78             or r4,r29,r29
+  825AD3AC  993E0008             stb r9,0x8(r30)
+  825AD3B0  7FE3FB78             or r3,r31,r31
+  825AD3B4  4BEA726D             bl 0x82454620
+  825AD3B8  7C651B78             or r5,r3,r3
+  825AD3BC  7F83E378             or r3,r28,r28
+  825AD3C0  7FA6EB78             or r6,r29,r29
+  825AD3C4  7FE4FB78             or r4,r31,r31
+  825AD3C8  4810D041             bl 0x826ba408
+  825AD3CC  2B030000             cmplwi cr6,r3,0x0
+  825AD3D0  419A0018             beq cr6,0x825ad3e8
+  825AD3D4  817E0518             lwz r11,0x518(r30)
+  825AD3D8  39400001             li r10,0x1
+  825AD3DC  392B0001             addi r9,r11,0x1
+  825AD3E0  915E0514             stw r10,0x514(r30)
+  825AD3E4  913E0518             stw r9,0x518(r30)
+LAB_825ad3e8:
+  825AD3E8  38210080             addi r1,r1,0x80
+  825AD3EC  4875369C             b 0x82d00a88
 
 ; 825AD3F0  ?LiveTwitch_IsRegisteredSuccess@@YA_NPAUTaskRecord@@@Z  (line unknown)
   825AD3F0  7D8802A6             mfspr r12,LR
@@ -176,6 +246,64 @@ LAB_825ad634:
 ; 825AD650  ?LiveTwitch_GetAccountTask@@YAPAUTaskRecord@@W4ControllerIndex_t@@@Z  (line unknown)
   825AD650  7D8802A6             mfspr r12,LR
   825AD654  487533E5             bl 0x82d00a38
+  825AD658  9421FF80             stwu r1,-0x80(r1)
+  825AD65C  7C7F1B78             or r31,r3,r3
+  825AD660  2B030004             cmplwi cr6,r3,0x4
+  825AD664  41980040             blt cr6,0x825ad6a4
+  825AD668  3D208209             lis r9,-0x7df7
+  825AD66C  3D608205             lis r11,-0x7dfb
+  825AD670  3D408203             lis r10,-0x7dfd
+  825AD674  386961F8             addi r3,r9,0x61f8
+  825AD678  38EBF858             subi r7,r11,0x7a8
+  825AD67C  38CA2D90             addi r6,r10,0x2d90
+  825AD680  39200004             li r9,0x4
+  825AD684  7FE8FB78             or r8,r31,r31
+  825AD688  38A00000             li r5,0x0
+  825AD68C  388000B2             li r4,0xb2
+  825AD690  480E2DE9             bl 0x82690478
+  825AD694  5468063E             rlwinm r8,r3,0x0,0x18,0x1f
+  825AD698  2B080000             cmplwi cr6,r8,0x0
+  825AD69C  409A0008             bne cr6,0x825ad6a4
+  825AD6A0  0FE00016             twi r0,0x16
+LAB_825ad6a4:
+  825AD6A4  3D608209             lis r11,-0x7df7
+  825AD6A8  7FE4FB78             or r4,r31,r31
+  825AD6AC  3B8B6198             addi r28,r11,0x6198
+  825AD6B0  7F83E378             or r3,r28,r28
+  825AD6B4  4810C3FD             bl 0x826b9ab0
+  825AD6B8  546B063E             rlwinm r11,r3,0x0,0x18,0x1f
+  825AD6BC  2B0B0000             cmplwi cr6,r11,0x0
+  825AD6C0  419A0010             beq cr6,0x825ad6d0
+  825AD6C4  38600000             li r3,0x0
+  825AD6C8  38210080             addi r1,r1,0x80
+  825AD6CC  487533BC             b 0x82d00a88
+LAB_825ad6d0:
+  825AD6D0  3D4083C5             lis r10,-0x7c3b
+  825AD6D4  3D6083C5             lis r11,-0x7c3b
+  825AD6D8  392A5E88             addi r9,r10,0x5e88
+  825AD6DC  1D1F0520             mulli r8,r31,0x520
+  825AD6E0  396B7308             addi r11,r11,0x7308
+  825AD6E4  1D5F050C             mulli r10,r31,0x50c
+  825AD6E8  396B0008             addi r11,r11,0x8
+  825AD6EC  7FA84A14             add r29,r8,r9
+  825AD6F0  7FCA5A14             add r30,r10,r11
+  825AD6F4  393D000C             addi r9,r29,0xc
+  825AD6F8  7FC4F378             or r4,r30,r30
+  825AD6FC  7D2A592E             stwx r9,r10,r11
+  825AD700  7FE3FB78             or r3,r31,r31
+  825AD704  4BEA6FCD             bl 0x824546d0
+  825AD708  7C651B78             or r5,r3,r3
+  825AD70C  7F83E378             or r3,r28,r28
+  825AD710  7FC6F378             or r6,r30,r30
+  825AD714  7FE4FB78             or r4,r31,r31
+  825AD718  4810CCF1             bl 0x826ba408
+  825AD71C  2B030000             cmplwi cr6,r3,0x0
+  825AD720  419A000C             beq cr6,0x825ad72c
+  825AD724  39600003             li r11,0x3
+  825AD728  917D0514             stw r11,0x514(r29)
+LAB_825ad72c:
+  825AD72C  38210080             addi r1,r1,0x80
+  825AD730  48753358             b 0x82d00a88
 
 ; 825AD738  ?LiveTwitch_GetAccountSuccess@@YA_NPAUTaskRecord@@@Z  (line unknown)
   825AD738  7D8802A6             mfspr r12,LR
@@ -365,14 +493,175 @@ LAB_825ad990:
 ; 825AD9E8  ?LiveTwitch_RegisterAccount@@YAPAUTaskRecord@@W4ControllerIndex_t@@PBD1@Z  (line unknown)
   825AD9E8  7D8802A6             mfspr r12,LR
   825AD9EC  4875304D             bl 0x82d00a38
+  825AD9F0  9421FF80             stwu r1,-0x80(r1)
+  825AD9F4  3D6083C5             lis r11,-0x7c3b
+  825AD9F8  7C7E1B78             or r30,r3,r3
+  825AD9FC  7C9F2378             or r31,r4,r4
+  825ADA00  7CBC2B78             or r28,r5,r5
+  825ADA04  806B5E80             lwz r3,0x5e80(r11)
+  825ADA08  481160F9             bl 0x826c3b00
+  825ADA0C  546A063E             rlwinm r10,r3,0x0,0x18,0x1f
+  825ADA10  2B0A0000             cmplwi cr6,r10,0x0
+  825ADA14  409A0010             bne cr6,0x825ada24
+LAB_825ada18:
+  825ADA18  38600000             li r3,0x0
+  825ADA1C  38210080             addi r1,r1,0x80
+  825ADA20  48753068             b 0x82d00a88
+LAB_825ada24:
+  825ADA24  3D608209             lis r11,-0x7df7
+  825ADA28  7FC4F378             or r4,r30,r30
+  825ADA2C  3BAB61B8             addi r29,r11,0x61b8
+  825ADA30  7FA3EB78             or r3,r29,r29
+  825ADA34  4810C07D             bl 0x826b9ab0
+  825ADA38  546B063E             rlwinm r11,r3,0x0,0x18,0x1f
+  825ADA3C  2B0B0000             cmplwi cr6,r11,0x0
+  825ADA40  409AFFD8             bne cr6,0x825ada18
+  825ADA44  3D4083C5             lis r10,-0x7c3b
+  825ADA48  1D7E050C             mulli r11,r30,0x50c
+  825ADA4C  394A7308             addi r10,r10,0x7308
+  825ADA50  7FE4FB78             or r4,r31,r31
+  825ADA54  394A000C             addi r10,r10,0xc
+  825ADA58  38A00100             li r5,0x100
+  825ADA5C  7FEB5214             add r31,r11,r10
+  825ADA60  7FE3FB78             or r3,r31,r31
+  825ADA64  48130B15             bl 0x826de578
+  825ADA68  387F0100             addi r3,r31,0x100
+  825ADA6C  38A00400             li r5,0x400
+  825ADA70  7F84E378             or r4,r28,r28
+  825ADA74  48130B05             bl 0x826de578
+  825ADA78  7FE4FB78             or r4,r31,r31
+  825ADA7C  7FC3F378             or r3,r30,r30
+  825ADA80  4BEA6D01             bl 0x82454780
+  825ADA84  7C651B78             or r5,r3,r3
+  825ADA88  7FA3EB78             or r3,r29,r29
+  825ADA8C  7FE6FB78             or r6,r31,r31
+  825ADA90  7FC4F378             or r4,r30,r30
+  825ADA94  4810C975             bl 0x826ba408
+  825ADA98  38210080             addi r1,r1,0x80
+  825ADA9C  48752FEC             b 0x82d00a88
 
 ; 825ADAA0  ?LiveTwitch_RegisterAccountSuccess@@YA_NPAUTaskRecord@@@Z  (line unknown)
   825ADAA0  7D8802A6             mfspr r12,LR
   825ADAA4  48752F95             bl 0x82d00a38
+  825ADAA8  9421FF80             stwu r1,-0x80(r1)
+  825ADAAC  7C7E1B78             or r30,r3,r3
+  825ADAB0  2B030000             cmplwi cr6,r3,0x0
+  825ADAB4  409A0044             bne cr6,0x825adaf8
+  825ADAB8  3D608226             lis r11,-0x7dda
+  825ADABC  3D408205             lis r10,-0x7dfb
+  825ADAC0  3D208209             lis r9,-0x7df7
+  825ADAC4  38EBC6DA             subi r7,r11,0x3926
+  825ADAC8  38CAF8D4             subi r6,r10,0x72c
+  825ADACC  386961F8             addi r3,r9,0x61f8
+  825ADAD0  38A00000             li r5,0x0
+  825ADAD4  38800118             li r4,0x118
+  825ADAD8  480E29A1             bl 0x82690478
+  825ADADC  5468063E             rlwinm r8,r3,0x0,0x18,0x1f
+  825ADAE0  2B080000             cmplwi cr6,r8,0x0
+  825ADAE4  409A0008             bne cr6,0x825adaec
+  825ADAE8  0FE00016             twi r0,0x16
+LAB_825adaec:
+  825ADAEC  38600000             li r3,0x0
+  825ADAF0  38210080             addi r1,r1,0x80
+  825ADAF4  48752F94             b 0x82d00a88
+LAB_825adaf8:
+  825ADAF8  839E0054             lwz r28,0x54(r30)
+  825ADAFC  2B1C0000             cmplwi cr6,r28,0x0
+  825ADB00  409A0044             bne cr6,0x825adb44
+  825ADB04  3D608226             lis r11,-0x7dda
+  825ADB08  3D408205             lis r10,-0x7dfb
+  825ADB0C  3D208209             lis r9,-0x7df7
+  825ADB10  38EBC6DA             subi r7,r11,0x3926
+  825ADB14  38CAFBD8             subi r6,r10,0x428
+  825ADB18  386961F8             addi r3,r9,0x61f8
+  825ADB1C  38A00000             li r5,0x0
+  825ADB20  3880011E             li r4,0x11e
+  825ADB24  480E2955             bl 0x82690478
+  825ADB28  5468063E             rlwinm r8,r3,0x0,0x18,0x1f
+  825ADB2C  2B080000             cmplwi cr6,r8,0x0
+  825ADB30  409AFFBC             bne cr6,0x825adaec
+  825ADB34  0FE00016             twi r0,0x16
+  825ADB38  38600000             li r3,0x0
+  825ADB3C  38210080             addi r1,r1,0x80
+  825ADB40  48752F48             b 0x82d00a88
+LAB_825adb44:
+  825ADB44  815E000C             lwz r10,0xc(r30)
+  825ADB48  3D2083C5             lis r9,-0x7c3b
+  825ADB4C  38A00101             li r5,0x101
+  825ADB50  39695E88             addi r11,r9,0x5e88
+  825ADB54  1D4A0520             mulli r10,r10,0x520
+  825ADB58  7FEA5A14             add r31,r10,r11
+  825ADB5C  7F84E378             or r4,r28,r28
+  825ADB60  387F0411             addi r3,r31,0x411
+  825ADB64  48130A15             bl 0x826de578
+  825ADB68  38A00401             li r5,0x401
+  825ADB6C  389C0100             addi r4,r28,0x100
+  825ADB70  387F0010             addi r3,r31,0x10
+  825ADB74  48130A05             bl 0x826de578
+  825ADB78  39000001             li r8,0x1
+  825ADB7C  38E00006             li r7,0x6
+  825ADB80  991F0008             stb r8,0x8(r31)
+  825ADB84  3FA084D4             lis r29,-0x7b2c
+  825ADB88  90FF0514             stw r7,0x514(r31)
+  825ADB8C  807E000C             lwz r3,0xc(r30)
+  825ADB90  83FD0800             lwz r31,0x800(r29)
+  825ADB94  4849B17D             bl 0x82a48d10
+  825ADB98  3CC08209             lis r6,-0x7df7
+  825ADB9C  388663FC             addi r4,r6,0x63fc
+  825ADBA0  7FE5FB78             or r5,r31,r31
+  825ADBA4  484986CD             bl 0x82a46270
+  825ADBA8  5465063E             rlwinm r5,r3,0x0,0x18,0x1f
+  825ADBAC  2B050000             cmplwi cr6,r5,0x0
+  825ADBB0  419A0020             beq cr6,0x825adbd0
+  825ADBB4  3D608201             lis r11,-0x7dff
+  825ADBB8  80BD0800             lwz r5,0x800(r29)
+  825ADBBC  809E000C             lwz r4,0xc(r30)
+  825ADBC0  386B9BFC             subi r3,r11,0x6404
+  825ADBC4  4848FA3D             bl 0x82a3d600
+  825ADBC8  807D0800             lwz r3,0x800(r29)
+  825ADBCC  4848D615             bl 0x82a3b1e0
+LAB_825adbd0:
+  825ADBD0  3D608209             lis r11,-0x7df7
+  825ADBD4  80BE000C             lwz r5,0xc(r30)
+  825ADBD8  7F86E378             or r6,r28,r28
+  825ADBDC  388B63B0             addi r4,r11,0x63b0
+  825ADBE0  3860002D             li r3,0x2d
+  825ADBE4  48047D05             bl 0x825f58e8
+  825ADBE8  38600001             li r3,0x1
+  825ADBEC  38210080             addi r1,r1,0x80
+  825ADBF0  48752E98             b 0x82d00a88
 
 ; 825ADBF8  ?LiveTwitch_Unregister_SetResult@@YAXW4ControllerIndex_t@@_N@Z  (line unknown)
   825ADBF8  7D8802A6             mfspr r12,LR
   825ADBFC  48752E3D             bl 0x82d00a38
+  825ADC00  9421FF80             stwu r1,-0x80(r1)
+  825ADC04  3FE084D4             lis r31,-0x7b2c
+  825ADC08  7C7E1B78             or r30,r3,r3
+  825ADC0C  7C9D2378             or r29,r4,r4
+  825ADC10  839F0800             lwz r28,0x800(r31)
+  825ADC14  4849B0FD             bl 0x82a48d10
+  825ADC18  3D608209             lis r11,-0x7df7
+  825ADC1C  7F85E378             or r5,r28,r28
+  825ADC20  388B64C4             addi r4,r11,0x64c4
+  825ADC24  4849864D             bl 0x82a46270
+  825ADC28  546A063E             rlwinm r10,r3,0x0,0x18,0x1f
+  825ADC2C  2B0A0000             cmplwi cr6,r10,0x0
+  825ADC30  419A0034             beq cr6,0x825adc64
+  825ADC34  3D608201             lis r11,-0x7dff
+  825ADC38  80BF0800             lwz r5,0x800(r31)
+  825ADC3C  7FC4F378             or r4,r30,r30
+  825ADC40  386B9BFC             subi r3,r11,0x6404
+  825ADC44  4848F9BD             bl 0x82a3d600
+  825ADC48  3D408203             lis r10,-0x7dfd
+  825ADC4C  7FA4EB78             or r4,r29,r29
+  825ADC50  80BF0800             lwz r5,0x800(r31)
+  825ADC54  386A4990             addi r3,r10,0x4990
+  825ADC58  4848F971             bl 0x82a3d5c8
+  825ADC5C  807F0800             lwz r3,0x800(r31)
+  825ADC60  4848D581             bl 0x82a3b1e0
+LAB_825adc64:
+  825ADC64  38210080             addi r1,r1,0x80
+  825ADC68  48752E20             b 0x82d00a88
 
 ; 825ADC70  ?LiveTwitch_UnregisterAccountSuccess@@YA_NPAUTaskRecord@@@Z  (line unknown)
   825ADC70  7D8802A6             mfspr r12,LR
@@ -504,7 +793,7 @@ LAB_825ade2c:
   825ADE3C  EBE1FFF0             ld r31,-0x10(r1)
   825ADE40  4E800020             blr
 
-; 825ADE48  LiveTwitch_Update  (line unknown)
+; 825ADE48  ?LiveTwitch_Update@@YAXW4ControllerIndex_t@@@Z  (line unknown)
   825ADE48  7D8802A6             mfspr r12,LR
   825ADE4C  9181FFF8             stw r12,-0x8(r1)
   825ADE50  FBC1FFE8             std r30,-0x18(r1)
@@ -784,8 +1073,112 @@ LAB_825ae220:
 ; 825AE238  ?LiveTwitch_RegisterAccountFailure@@YA_NPAUTaskRecord@@@Z  (line unknown)
   825AE238  7D8802A6             mfspr r12,LR
   825AE23C  487527F5             bl 0x82d00a30
+  825AE240  9421FF70             stwu r1,-0x90(r1)
+  825AE244  7C7B1B78             or r27,r3,r3
+  825AE248  2B030000             cmplwi cr6,r3,0x0
+  825AE24C  409A0044             bne cr6,0x825ae290
+  825AE250  3D608226             lis r11,-0x7dda
+  825AE254  3D408205             lis r10,-0x7dfb
+  825AE258  3D208209             lis r9,-0x7df7
+  825AE25C  38EBC6DA             subi r7,r11,0x3926
+  825AE260  38CAF8D4             subi r6,r10,0x72c
+  825AE264  386961F8             addi r3,r9,0x61f8
+  825AE268  38A00000             li r5,0x0
+  825AE26C  38800155             li r4,0x155
+  825AE270  480E2209             bl 0x82690478
+  825AE274  5468063E             rlwinm r8,r3,0x0,0x18,0x1f
+  825AE278  2B080000             cmplwi cr6,r8,0x0
+  825AE27C  409A0008             bne cr6,0x825ae284
+  825AE280  0FE00016             twi r0,0x16
+LAB_825ae284:
+  825AE284  38600000             li r3,0x0
+  825AE288  38210090             addi r1,r1,0x90
+  825AE28C  487527F4             b 0x82d00a80
+LAB_825ae290:
+  825AE290  835B0054             lwz r26,0x54(r27)
+  825AE294  2B1A0000             cmplwi cr6,r26,0x0
+  825AE298  409A0044             bne cr6,0x825ae2dc
+  825AE29C  3D608226             lis r11,-0x7dda
+  825AE2A0  3D408205             lis r10,-0x7dfb
+  825AE2A4  3D208209             lis r9,-0x7df7
+  825AE2A8  38EBC6DA             subi r7,r11,0x3926
+  825AE2AC  38CAFBD8             subi r6,r10,0x428
+  825AE2B0  386961F8             addi r3,r9,0x61f8
+  825AE2B4  38A00000             li r5,0x0
+  825AE2B8  3880015B             li r4,0x15b
+  825AE2BC  480E21BD             bl 0x82690478
+  825AE2C0  5468063E             rlwinm r8,r3,0x0,0x18,0x1f
+  825AE2C4  2B080000             cmplwi cr6,r8,0x0
+  825AE2C8  409AFFBC             bne cr6,0x825ae284
+  825AE2CC  0FE00016             twi r0,0x16
+  825AE2D0  38600000             li r3,0x0
+  825AE2D4  38210090             addi r1,r1,0x90
+  825AE2D8  487527A8             b 0x82d00a80
+LAB_825ae2dc:
+  825AE2DC  817B0050             lwz r11,0x50(r27)
+  825AE2E0  806B002C             lwz r3,0x2c(r11)
+  825AE2E4  4866B325             bl 0x82c19608
+  825AE2E8  83DB000C             lwz r30,0xc(r27)
+  825AE2EC  2F030C1D             cmpwi cr6,r3,0xc1d
+  825AE2F0  419A0034             beq cr6,0x825ae324
+  825AE2F4  2F030C1E             cmpwi cr6,r3,0xc1e
+  825AE2F8  419A0010             beq cr6,0x825ae308
+  825AE2FC  3D608209             lis r11,-0x7df7
+  825AE300  386B6498             addi r3,r11,0x6498
+  825AE304  48000038             b 0x825ae33c
+LAB_825ae308:
+  825AE308  3D608209             lis r11,-0x7df7
+  825AE30C  3860001C             li r3,0x1c
+  825AE310  388B6474             addi r4,r11,0x6474
+  825AE314  4804C40D             bl 0x825fa720
+  825AE318  3D408209             lis r10,-0x7df7
+  825AE31C  386A6444             addi r3,r10,0x6444
+  825AE320  4800001C             b 0x825ae33c
+LAB_825ae324:
+  825AE324  3D608209             lis r11,-0x7df7
+  825AE328  3860001C             li r3,0x1c
+  825AE32C  388B6424             addi r4,r11,0x6424
+  825AE330  4804C3F1             bl 0x825fa720
+  825AE334  3D408209             lis r10,-0x7df7
+  825AE338  386A6498             addi r3,r10,0x6498
+LAB_825ae33c:
+  825AE33C  480B4C05             bl 0x82662f40
+  825AE340  3FE084D4             lis r31,-0x7b2c
+  825AE344  7C7C1B78             or r28,r3,r3
+  825AE348  7FC3F378             or r3,r30,r30
+  825AE34C  83BF0800             lwz r29,0x800(r31)
+  825AE350  4849A9C1             bl 0x82a48d10
+  825AE354  3D608209             lis r11,-0x7df7
+  825AE358  7FA5EB78             or r5,r29,r29
+  825AE35C  388B66E0             addi r4,r11,0x66e0
+  825AE360  48497F11             bl 0x82a46270
+  825AE364  546A063E             rlwinm r10,r3,0x0,0x18,0x1f
+  825AE368  2B0A0000             cmplwi cr6,r10,0x0
+  825AE36C  419A0034             beq cr6,0x825ae3a0
+  825AE370  3D608201             lis r11,-0x7dff
+  825AE374  80BF0800             lwz r5,0x800(r31)
+  825AE378  7FC4F378             or r4,r30,r30
+  825AE37C  386B9BFC             subi r3,r11,0x6404
+  825AE380  4848F281             bl 0x82a3d600
+  825AE384  3D408209             lis r10,-0x7df7
+  825AE388  7F84E378             or r4,r28,r28
+  825AE38C  80BF0800             lwz r5,0x800(r31)
+  825AE390  386A6414             addi r3,r10,0x6414
+  825AE394  4848F2FD             bl 0x82a3d690
+  825AE398  807F0800             lwz r3,0x800(r31)
+  825AE39C  4848CE45             bl 0x82a3b1e0
+LAB_825ae3a0:
+  825AE3A0  3D608209             lis r11,-0x7df7
+  825AE3A4  80BB000C             lwz r5,0xc(r27)
+  825AE3A8  7F46D378             or r6,r26,r26
+  825AE3AC  388B6698             addi r4,r11,0x6698
+  825AE3B0  3860002D             li r3,0x2d
+  825AE3B4  4804C36D             bl 0x825fa720
+  825AE3B8  38600001             li r3,0x1
+  825AE3BC  38210090             addi r1,r1,0x90
+  825AE3C0  487526C0             b 0x82d00a80
 
-; 825AE3C8  LiveTwitch_Init  (line unknown)
+; 825AE3C8  ?LiveTwitch_Init@@YAXXZ  (line unknown)
   825AE3C8  7D8802A6             mfspr r12,LR
   825AE3CC  9181FFF8             stw r12,-0x8(r1)
   825AE3D0  FBE1FFF0             std r31,-0x10(r1)

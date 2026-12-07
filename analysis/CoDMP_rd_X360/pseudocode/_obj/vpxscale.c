@@ -32,10 +32,12 @@ int * vp8_scale_frame(int *param_1,int *param_2,undefined4 param_3,undefined1 pa
   uStack00000044 = param_7;
   iStack0000004c = param_8;
   Scale2D(param_1[6],param_1[2],*param_1,param_1[1],param_2[6],param_2[2],uVar1,uVar2);
-  if (((int)uVar1 < *piStack0000001c) && (0 < (int)uVar2)) {
-                    /* WARNING: Subroutine does not return */
-    memset((void *)(piStack0000001c[6] + uVar1 + -1),
-           (uint)*(byte *)(piStack0000001c[6] + (uVar1 - 2)),(*piStack0000001c - uVar1) + 1);
+  if ((int)uVar1 < *piStack0000001c) {
+    for (local_1c = (int *)0x0; (int)local_1c < (int)uVar2; local_1c = (int *)((int)local_1c + 1)) {
+      memset((void *)(piStack0000001c[6] + (int)local_1c * piStack0000001c[2] + uVar1 + -1),
+             (uint)*(byte *)(piStack0000001c[6] + (int)local_1c * piStack0000001c[2] + uVar1 + -2),
+             (*piStack0000001c - uVar1) + 1);
+    }
   }
   if ((int)uVar2 < piStack0000001c[1]) {
     for (local_1c = (int *)(uVar2 - 1); (int)local_1c < piStack0000001c[1];
@@ -46,11 +48,14 @@ int * vp8_scale_frame(int *param_1,int *param_2,undefined4 param_3,undefined1 pa
   }
   Scale2D(piStack00000014[7],piStack00000014[5],piStack00000014[3],piStack00000014[4],
           piStack0000001c[7],piStack0000001c[5],(int)uVar1 / 2,(int)uVar2 / 2);
-  if (((int)uVar1 / 2 < piStack0000001c[3]) && (0 < piStack0000001c[4])) {
-                    /* WARNING: Subroutine does not return */
-    memset((void *)(piStack0000001c[7] + (int)uVar1 / 2 + -1),
-           (uint)*(byte *)(piStack0000001c[7] + (int)uVar1 / 2 + -2),
-           (piStack0000001c[3] - (int)uVar1 / 2) + 1);
+  if ((int)uVar1 / 2 < piStack0000001c[3]) {
+    for (local_1c = (int *)0x0; (int)local_1c < piStack0000001c[4];
+        local_1c = (int *)((int)local_1c + 1)) {
+      memset((void *)(piStack0000001c[7] + (int)local_1c * piStack0000001c[5] + (int)uVar1 / 2 + -1)
+             ,(uint)*(byte *)(piStack0000001c[7] +
+                             (int)local_1c * piStack0000001c[5] + (int)uVar1 / 2 + -2),
+             (piStack0000001c[3] - (int)uVar1 / 2) + 1);
+    }
   }
   if ((int)uVar2 / 2 < piStack0000001c[4]) {
     for (local_1c = (int *)((int)uVar2 / 2 + -1); (int)local_1c < piStack0000001c[1] / 2;
@@ -64,11 +69,11 @@ int * vp8_scale_frame(int *param_1,int *param_2,undefined4 param_3,undefined1 pa
                           piStack00000014[4],piStack0000001c[8],piStack0000001c[5],(int)uVar1 / 2,
                           (int)uVar2 / 2);
   if ((int)uVar1 / 2 < piStack0000001c[3]) {
-    piVar3 = piStack0000001c;
-    if (0 < piStack0000001c[4]) {
-                    /* WARNING: Subroutine does not return */
-      memset((void *)(piStack0000001c[8] + (int)uVar1 / 2 + -1),
-             (uint)*(byte *)(piStack0000001c[8] + (int)uVar1 / 2 + -2),
+    for (local_1c = (int *)0x0; piVar3 = piStack0000001c, (int)local_1c < piStack0000001c[4];
+        local_1c = (int *)((int)local_1c + 1)) {
+      memset((void *)(piStack0000001c[8] + (int)local_1c * piStack0000001c[5] + (int)uVar1 / 2 + -1)
+             ,(uint)*(byte *)(piStack0000001c[8] +
+                             (int)local_1c * piStack0000001c[5] + (int)uVar1 / 2 + -2),
              (piStack0000001c[3] - (int)uVar1 / 2) + 1);
     }
   }
@@ -457,6 +462,7 @@ int any_ratio_frame_scale(int *param_1,uint param_2,uint param_3)
   uint uStack0000001c;
   uint uStack00000024;
   size_t local_30;
+  int local_28;
   int local_c;
   
   uVar11 = param_1[2];
@@ -509,29 +515,27 @@ int any_ratio_frame_scale(int *param_1,uint param_2,uint param_3)
   iVar9 = any_ratio_2d_scale(param_1,*(undefined4 *)(iVar7 + 0x18),*(undefined4 *)(iVar7 + 8),iVar1,
                              iVar2,(ulonglong)*(uint *)(iVar8 + 0x18) + (ulonglong)param_2,
                              *(undefined4 *)(iVar8 + 8),iVar5);
-  if (local_c < 1) {
-    if (local_c <= iVar6) {
-      if (iVar9 != 0) {
-        iVar1 = iVar1 + 1 >> 1;
-        iVar2 = iVar2 + 1 >> 1;
-        iVar5 = iVar5 + 1 >> 1;
-        any_ratio_2d_scale(piStack00000014,*(undefined4 *)(iVar7 + 0x1c),*(int *)(iVar7 + 8) / 2,
-                           iVar1,iVar2,
-                           (ulonglong)*(uint *)(iVar8 + 0x1c) + (ulonglong)uStack00000024,
-                           *(undefined4 *)(iVar8 + 0x14),iVar5);
-        any_ratio_2d_scale(piStack00000014,*(undefined4 *)(iVar7 + 0x20),*(int *)(iVar7 + 8) / 2,
-                           iVar1,iVar2,
-                           (ulonglong)*(uint *)(iVar8 + 0x20) + (ulonglong)uStack00000024,
-                           *(undefined4 *)(iVar8 + 0x14),iVar5);
-      }
-      return iVar9;
-    }
-                    /* WARNING: Subroutine does not return */
-    memset((void *)(*(int *)(iVar8 + 0x18) + uStack0000001c + iVar6 * *(int *)(iVar8 + 8)),0,
-           local_30);
+  for (local_28 = 0; local_28 < local_c; local_28 = local_28 + 1) {
+    memset((void *)(*(int *)(iVar8 + 0x18) + uStack0000001c + local_28 * *(int *)(iVar8 + 8) + iVar5
+                   ),0,local_30 - iVar5);
   }
-                    /* WARNING: Subroutine does not return */
-  memset((void *)(*(int *)(iVar8 + 0x18) + uStack0000001c + iVar5),0,local_30 - iVar5);
+  while (local_28 = iVar6, local_28 < local_c) {
+    memset((void *)(*(int *)(iVar8 + 0x18) + uStack0000001c + local_28 * *(int *)(iVar8 + 8)),0,
+           local_30);
+    iVar6 = local_28 + 1;
+  }
+  if (iVar9 != 0) {
+    iVar1 = iVar1 + 1 >> 1;
+    iVar2 = iVar2 + 1 >> 1;
+    iVar5 = iVar5 + 1 >> 1;
+    any_ratio_2d_scale(piStack00000014,*(undefined4 *)(iVar7 + 0x1c),*(int *)(iVar7 + 8) / 2,iVar1,
+                       iVar2,(ulonglong)*(uint *)(iVar8 + 0x1c) + (ulonglong)uStack00000024,
+                       *(undefined4 *)(iVar8 + 0x14),iVar5);
+    any_ratio_2d_scale(piStack00000014,*(undefined4 *)(iVar7 + 0x20),*(int *)(iVar7 + 8) / 2,iVar1,
+                       iVar2,(ulonglong)*(uint *)(iVar8 + 0x20) + (ulonglong)uStack00000024,
+                       *(undefined4 *)(iVar8 + 0x14),iVar5);
+  }
+  return iVar9;
 }
 
 

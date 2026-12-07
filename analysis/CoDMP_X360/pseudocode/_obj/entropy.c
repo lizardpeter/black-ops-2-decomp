@@ -12,7 +12,7 @@ void vp8_init_scan_order_mask(void)
   
   uVar2 = 1;
   lVar4 = 0x10;
-  piVar1 = (int *)&UNK_8215612c;
+  piVar1 = (int *)&DAT_8215612c;
   do {
     piVar1 = piVar1 + 1;
     uVar3 = (undefined2)uVar2;
@@ -142,8 +142,32 @@ void init_bit_trees(void)
 void vp8_default_coef_probs(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_25();
+  longlong lVar1;
+  ulonglong uVar2;
+  longlong lVar3;
+  longlong lVar4;
+  longlong lVar5;
+  undefined1 auStack_a0 [160];
+  
+  lVar1 = __savegprlr_25();
+  lVar4 = 0;
+  do {
+    lVar3 = 8;
+    do {
+      lVar5 = 0;
+      do {
+        uVar2 = lVar4 + lVar5;
+        vp8_tree_probs_from_distribution
+                  (0xc,0xffffffff853b99a0,0xffffffff82156198,uVar2 * 0xb + lVar1 + 0x4cee,auStack_a0
+                   ,(uVar2 + (uVar2 & 0x7fffffff) * 2 & 0xfffffff) * 0x10 + -0x7df18830,0x100,1);
+        lVar5 = lVar5 + 1;
+      } while ((int)lVar5 < 3);
+      lVar3 = lVar3 + -1;
+      lVar4 = lVar4 + 3;
+    } while (lVar3 != 0);
+  } while ((int)lVar4 < 0x60);
+  __restgprlr_25();
+  return;
 }
 
 

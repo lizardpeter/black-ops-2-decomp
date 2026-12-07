@@ -5,8 +5,46 @@
 errno_t clearerr_s(FILE *_File)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29(_File);
+  bool bVar1;
+  undefined8 in_r0;
+  int iVar3;
+  int *piVar4;
+  undefined8 uVar2;
+  uint uVar5;
+  errno_t eVar6;
+  FILE *pFStack00000014;
+  undefined *local_2c;
+  
+  pFStack00000014 = (FILE *)__savegprlr_29(_File);
+  bVar1 = pFStack00000014 != (FILE *)0x0;
+  if ((!bVar1) &&
+     (iVar3 = _CrtDbgReportW(2,0xffffffff82263bf0,0x25,0,0xffffffff82261f6c), iVar3 == 1)) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if (bVar1) {
+    _lock_file(pFStack00000014);
+    pFStack00000014->_flag = pFStack00000014->_flag & 0xffffffcf;
+    iVar3 = _fileno(pFStack00000014);
+    if ((iVar3 == -1) || (iVar3 = _fileno(pFStack00000014), iVar3 == -2)) {
+      local_2c = &__badioinfo;
+    }
+    else {
+      iVar3 = _fileno(pFStack00000014);
+      uVar5 = _fileno(pFStack00000014);
+      local_2c = (undefined *)((&__pioinfo)[iVar3 >> 5] + (uVar5 & 0x1f) * 0x48);
+    }
+    local_2c[4] = local_2c[4] & 0xfd;
+    FUN_8312fd4c();
+    uVar2 = 0;
+  }
+  else {
+    piVar4 = _errno();
+    *piVar4 = 0x16;
+    _invalid_parameter(0xffffffff82261f6c,0xffffffff82263bd8,0xffffffff82263bf0,0x25,0);
+    uVar2 = 0x16;
+  }
+  eVar6 = __restgprlr_29(uVar2);
+  return eVar6;
 }
 
 

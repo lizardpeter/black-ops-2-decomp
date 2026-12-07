@@ -2,11 +2,54 @@
 
 // 82C0D600  ?set_buffer@phys_memory_heap@@QAAXQAXHH@Z  (line unknown)
 
-void _set_buffer_phys_memory_heap__QAAXQAXHH_Z(void)
+void _set_buffer_phys_memory_heap__QAAXQAXHH_Z
+               (undefined8 param_1,ulonglong param_2,int param_3,ulonglong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_26();
+  int iVar1;
+  undefined8 in_r0;
+  int *piVar2;
+  char cVar3;
+  
+  piVar2 = (int *)__savegprlr_26();
+  if (*piVar2 != 0) {
+    cVar3 = __tlAssert__YA_NPBDH00_Z(0xffffffff820f4ebc,0x21,0xffffffff82210cd0,0xffffffff8225c6da);
+    if (cVar3 != '\0') {
+      trapWord(0x1f,in_r0,0x16);
+    }
+  }
+  if (piVar2[1] != 0) {
+    cVar3 = __tlAssert__YA_NPBDH00_Z(0xffffffff820f4ebc,0x22,0xffffffff82210cb8,0xffffffff8225c6da);
+    if (cVar3 != '\0') {
+      trapWord(0x1f,in_r0,0x16);
+    }
+  }
+  if (piVar2[2] != 0) {
+    cVar3 = __tlAssert__YA_NPBDH00_Z(0xffffffff820f4ebc,0x23,0xffffffff82210ca0,0xffffffff8225c6da);
+    if (cVar3 != '\0') {
+      trapWord(0x1f,in_r0,0x16);
+    }
+  }
+  if ((param_3 < 1) &&
+     (cVar3 = __tlAssert__YA_NPBDH00_Z
+                        (0xffffffff820f4ebc,0x24,0xffffffff8220f540,0xffffffff8225c6da),
+     cVar3 != '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if (param_2 !=
+      (longlong)(int)((param_2 & 0xffffffff) / (param_4 & 0xffffffff)) * (longlong)(int)param_4) {
+    cVar3 = __tlAssert__YA_NPBDH00_Z(0xffffffff820f4ebc,0x25,0xffffffff82210c7c,0xffffffff8225c6da);
+    if (cVar3 != '\0') {
+      trapWord(0x1f,in_r0,0x16);
+    }
+  }
+  iVar1 = (int)param_2;
+  *piVar2 = iVar1;
+  piVar2[2] = iVar1;
+  piVar2[1] = iVar1 + param_3;
+  piVar2[3] = iVar1;
+  __restgprlr_26();
+  return;
 }
 
 
@@ -41,11 +84,48 @@ int __0phys_contact_manifold_process__QAA_XZ(int param_1)
 // 82C0D7E8  ?phys_collide_do_gjk_collide_and_contact_manifold@@YAXPAVphys_collision_pair@@PAVphys_gjk_info@@PAVphys_contact_manifold_process@@@Z  (line unknown)
 
 void _phys_collide_do_gjk_collide_and_contact_manifold__YAXPAVphys_collision_pair__PAVphys_gjk_info__PAVphys_contact_manifold_process___Z
-               (void)
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined8 in_r0;
+  int iVar1;
+  char cVar3;
+  int iVar2;
+  undefined1 auStack_70 [68];
+  undefined4 local_2c;
+  undefined1 local_28;
+  undefined1 local_27;
+  
+  iVar1 = __savegprlr_29();
+  if (((*(float *)(iVar1 + 0xc) < 0.0) || (1.0 < *(float *)(iVar1 + 0xc))) &&
+     (cVar3 = __tlAssert__YA_NPBDH00_Z
+                        (0xffffffff8220ea7c,0x1d,0xffffffff8220eab8,0xffffffff8225c6da),
+     cVar3 != '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  _setup_gjk_input_from_pcp__YAXPAVphys_gjk_input__PAVphys_collision_pair___Z(auStack_70,iVar1);
+  local_28 = 0;
+  local_27 = 1;
+  local_2c = 0x3f828f5c;
+  cVar3 = _phys_collide_do_gjk_collide_phys_gjk_info__QAA_B_NPBVphys_gjk_input___Z
+                    (param_2,auStack_70);
+  if (cVar3 != '\0') {
+    _process_phys_contact_manifold_process__QAAXPAVphys_collision_pair__PAVphys_gjk_info___Z
+              (param_3,iVar1,param_2);
+  }
+  iVar2 = _get_flag_phys_gjk_info__QAAHH_Z(param_2,0x40);
+  if (iVar2 != 0) {
+    if ((*(uint *)(*(int *)(iVar1 + 4) + 0x30) & 4) == 0) {
+      iVar2 = *(int *)(*(int *)(iVar1 + 4) + 0x50);
+      *(uint *)(iVar2 + 0xfc) = *(uint *)(iVar2 + 0xfc) | 0x200;
+    }
+    if ((*(uint *)(*(int *)(iVar1 + 8) + 0x30) & 4) == 0) {
+      iVar1 = *(int *)(*(int *)(iVar1 + 8) + 0x50);
+      *(uint *)(iVar1 + 0xfc) = *(uint *)(iVar1 + 0xfc) | 0x200;
+    }
+  }
+  __restgprlr_29();
+  return;
 }
 
 
@@ -54,19 +134,96 @@ void _phys_collide_do_gjk_collide_and_contact_manifold__YAXPAVphys_collision_pai
 void _process_cpi__YAXPAVcontact_point_info___Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_19();
+  undefined4 uVar1;
+  undefined4 uVar2;
+  int iVar3;
+  undefined8 in_r0;
+  int iVar4;
+  char cVar6;
+  int iVar5;
+  
+  iVar4 = __savegprlr_19();
+  while (iVar3 = iVar4, iVar3 != 0) {
+    iVar4 = *(int *)(iVar3 + 0x30);
+    if ((*(int *)(iVar3 + 0x3c) == 0) &&
+       (cVar6 = __tlAssert__YA_NPBDH00_Z
+                          (0xffffffff82210d64,0x4e,0xffffffff82210d58,0xffffffff8225c6da),
+       cVar6 != '\0')) {
+      trapWord(0x1f,in_r0,0x16);
+    }
+    iVar5 = *(int *)(iVar3 + 0x40);
+    uVar1 = *(undefined4 *)(*(int *)(*(int *)(iVar3 + 0x3c) + 4) + 0x50);
+    uVar2 = *(undefined4 *)(*(int *)(*(int *)(iVar3 + 0x3c) + 8) + 0x50);
+    if (iVar5 == 0) {
+      iVar5 = _create_rbc_contact_phys_sys__SAPAVrigid_body_constraint_contact__QAVrigid_body__0H_Z
+                        (uVar1,uVar2,*(uint *)(iVar3 + 0x1c) & 8);
+    }
+    if (iVar5 != 0) {
+      *(uint *)(iVar5 + 0x14) = *(uint *)(iVar3 + 0x1c) & 7;
+      if ((*(int *)(iVar3 + 0x24) == 0) &&
+         (cVar6 = __tlAssert__YA_NPBDH00_Z
+                            (0xffffffff820f61e8,0x16d,0xffffffff82210d40,0xffffffff8225c6da),
+         cVar6 != '\0')) {
+        trapWord(0x1f,in_r0,0x16);
+      }
+      if ((*(int *)(iVar3 + 0x28) == 0) &&
+         (cVar6 = __tlAssert__YA_NPBDH00_Z
+                            (0xffffffff820f61e8,0x16e,0xffffffff82210d28,0xffffffff8225c6da),
+         cVar6 != '\0')) {
+        trapWord(0x1f,in_r0,0x16);
+      }
+      if ((*(int *)(iVar3 + 0x2c) == 0) &&
+         (cVar6 = __tlAssert__YA_NPBDH00_Z
+                            (0xffffffff820f61e8,0x16f,0xffffffff82210d04,0xffffffff8225c6da),
+         cVar6 != '\0')) {
+        trapWord(0x1f,in_r0,0x16);
+      }
+      if ((*(int *)(iVar3 + 0x20) < 1) &&
+         (cVar6 = __tlAssert__YA_NPBDH00_Z
+                            (0xffffffff820f61e8,0x170,0xffffffff82210ce8,0xffffffff8225c6da),
+         cVar6 != '\0')) {
+        trapWord(0x1f,in_r0,0x16);
+      }
+      _verify_constraint_rigid_body_constraint_contact__AAAXQAVrigid_body__0_Z(iVar5,uVar1,uVar2);
+      *(undefined4 *)(iVar3 + 0x30) = *(undefined4 *)(iVar5 + 0xc);
+      *(int *)(iVar5 + 0xc) = iVar3;
+    }
+  }
+  __restgprlr_19();
+  return;
 }
 
 
 // 82C0DAD8  ?process_list_do_gjk_collide_and_contact_manifold@@YAXPAV?$phys_link_list@Vphys_collision_pair@@@@@Z  (line unknown)
+// global g_list_pcp_iterator unique:0005b800 HighGlobal phys_collision_pair * (4)
+// global g_list_output_cpi 84f163f4 HighGlobal contact_point_info * (4)
+// global g_physics_system 84f15e74 HighGlobal physics_system * (4)
+// ptradd PTRADD 84f15e74 384 1
 
 void _process_list_do_gjk_collide_and_contact_manifold__YAXPAV__phys_link_list_Vphys_collision_pair_____Z
                (void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  undefined4 *puVar2;
+  undefined8 uVar1;
+  undefined4 *puVar3;
+  
+  puVar2 = (undefined4 *)__savegprlr_28();
+  if (0 < (int)puVar2[2]) {
+    g_list_pcp_iterator = (phys_collision_pair *)*puVar2;
+    g_list_output_cpi = (contact_point_info *)0x0;
+    uVar1 = _get_cpi_allocator_contact_point_info__SAPAVphys_transient_allocator__XZ();
+    puVar3 = (undefined4 *)
+             _allocate_phys_transient_allocator__QAAPAXHHHPBD_Z(uVar1,0xc,4,0,0xffffffff820f7038);
+    puVar3[2] = &g_list_pcp_iterator;
+    puVar3[1] = *(undefined4 *)(g_physics_system + 0x180);
+    *puVar3 = &g_list_output_cpi;
+    _phys_task_manager_process__YAXPAUjqModule__PAXH_Z(0xffffffff82ec17d8,puVar3,puVar2[2]);
+    _phys_task_manager_flush__YAXXZ();
+    _process_cpi__YAXPAVcontact_point_info___Z(g_list_output_cpi);
+  }
+  __restgprlr_28();
+  return;
 }
 
 

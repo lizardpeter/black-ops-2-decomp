@@ -38,20 +38,18 @@ void _jqInitQueue__YAXPAUjqQueue___Z(int param_1)
 }
 
 
-// 8315D640  jqAttachQueueToWorkers  (line unknown)
+// 8315D640  ?jqAttachQueueToWorkers@@YAXPAUjqQueue@@I@Z  (line unknown)
 // global jqProcessorsMask 834f0fb4 HighGlobal uint (4)
 // global jqWorkers 8565967c HighGlobal jqWorker * (4)
 
-/* void __cdecl jqAttachQueueToWorkers(struct jqQueue *,unsigned int) */
-
-void jqAttachQueueToWorkers(jqQueue *param_1,uint param_2)
+void _jqAttachQueueToWorkers__YAXPAUjqQueue__I_Z(int param_1,uint param_2)
 
 {
   int iVar1;
   jqWorker *pjVar2;
   undefined8 in_r0;
   char cVar3;
-  jqQueue *pjStack00000014;
+  int iStack00000014;
   uint uStack0000001c;
   int local_20;
   uint local_1c;
@@ -60,7 +58,7 @@ void jqAttachQueueToWorkers(jqQueue *param_1,uint param_2)
   local_20 = -1;
   local_18 = jqProcessorsMask;
   local_1c = 1;
-  pjStack00000014 = param_1;
+  iStack00000014 = param_1;
   uStack0000001c = param_2;
   while (pjVar2 = jqWorkers, local_18 != 0) {
     for (; (local_18 & local_1c) == 0; local_1c = local_1c << 1) {
@@ -77,11 +75,11 @@ void jqAttachQueueToWorkers(jqQueue *param_1,uint param_2)
           trapWord(0x1f,in_r0,0x16);
         }
         cVar3 = _tlAtomicCompareAndSwap__YA_NPCIII_Z
-                          (pjVar2 + iVar1 * 4 + local_20 * 0x80 + 0x58,pjStack00000014,0);
+                          (pjVar2 + iVar1 * 4 + local_20 * 0x80 + 0x58,iStack00000014,0);
       } while (cVar3 == '\0');
       _tlAtomicIncrement__YAHPCH_Z(pjVar2 + local_20 * 0x80 + 0x1c);
-      *(uint *)(pjStack00000014 + 0x34) =
-           *(uint *)(pjStack00000014 + 0x34) | *(uint *)(pjVar2 + local_20 * 0x80 + 0x14);
+      *(uint *)(iStack00000014 + 0x34) =
+           *(uint *)(iStack00000014 + 0x34) | *(uint *)(pjVar2 + local_20 * 0x80 + 0x14);
     }
   }
   return;
@@ -201,22 +199,20 @@ jqWorker * _jqGetWorkerQueue__YAPAUjqQueue__H_Z(int param_1)
 }
 
 
-// 8315D928  jqInitWorker  (line unknown)
+// 8315D928  ?jqInitWorker@@YAXPAUjqWorker@@@Z  (line unknown)
 
-/* void __cdecl jqInitWorker(struct jqWorker *) */
-
-void jqInitWorker(jqWorker *param_1)
+void _jqInitWorker__YAXPAUjqWorker___Z(int param_1)
 
 {
-  jqWorker *pjStack00000014;
-  uint local_10;
+  int iStack00000014;
+  undefined4 local_10;
   
-  *(jqWorker **)(param_1 + 0x10) = param_1;
-  pjStack00000014 = param_1;
+  *(int *)(param_1 + 0x10) = param_1;
+  iStack00000014 = param_1;
   _jqInitQueue__YAXPAUjqQueue___Z(param_1 + 0x20);
-  *(undefined4 *)(pjStack00000014 + 0x1c) = 0;
+  *(undefined4 *)(iStack00000014 + 0x1c) = 0;
   for (local_10 = 0; local_10 < 8; local_10 = local_10 + 1) {
-    *(undefined4 *)(pjStack00000014 + local_10 * 4 + 0x58) = 0;
+    *(undefined4 *)(iStack00000014 + 0x58 + local_10 * 4) = 0;
   }
   return;
 }
@@ -235,6 +231,10 @@ void _jqShutdownWorker__YAXPAUjqWorker___Z(void)
 // global jqProcessorsMask register:0000002c HighGlobal uint (4)
 // global jqNWorkers register:0000001c HighGlobal int (4)
 // global jqWorkers register:0000001c HighGlobal jqWorker * (4)
+// global jqTempWorkers register:0000001c HighGlobal jqWorker * (4)
+// ptradd PTRADD 8565967c -1 1
+// ptradd PTRADD 8565967c -1 1
+// ptradd PTRADD 8565967c -1 1
 
 void _jqStart__YAXXZ(void)
 
@@ -243,6 +243,10 @@ void _jqStart__YAXXZ(void)
   longlong lVar1;
   longlong lVar2;
   char cVar3;
+  int local_20;
+  uint local_1c;
+  uint local_18;
+  uint local_14;
   
   lVar1 = _jqGetCurrentThreadID__YA_KXZ();
   lVar2 = _jqGetMainThreadID__YA_KXZ();
@@ -256,8 +260,38 @@ void _jqStart__YAXXZ(void)
   jqProcessorsMask = jqProcessorsMask | 1;
   jqNWorkers = _tlCountOnes__YAHI_Z(jqProcessorsMask);
   jqWorkers = (jqWorker *)_tlMemAlloc__YAPAXIII_Z(jqNWorkers << 7,8,0);
-                    /* WARNING: Subroutine does not return */
   memset(jqWorkers,0,jqNWorkers << 7);
+  local_20 = 0;
+  local_18 = jqProcessorsMask;
+  local_1c = 1;
+  while (local_18 != 0) {
+    for (; (local_18 & local_1c) == 0; local_1c = local_1c << 1) {
+    }
+    local_18 = local_18 ^ local_1c;
+    _jqInitWorker__YAXPAUjqWorker___Z(jqWorkers + local_20 * 0x80);
+    *(uint *)(jqWorkers + local_20 * 0x80 + 0x14) = local_1c;
+    *(int *)(jqWorkers + local_20 * 0x80 + 0x18) = local_20;
+    local_20 = local_20 + 1;
+  }
+  if (local_20 != jqNWorkers) {
+    cVar3 = __tlAssert__YA_NPBDH00_Z(0xffffffff8226bc90,0xdf,0xffffffff8226bd5c,0xffffffff8226bd70);
+    if (cVar3 != '\0') {
+      trapWord(0x1f,in_r0,0x16);
+    }
+  }
+  jqTempWorkers = (jqWorker *)_tlMemAlloc__YAPAXIII_Z(0x800,8,0);
+  memset(jqTempWorkers,0,0x800);
+  for (local_14 = 0; (int)local_14 < 0x10; local_14 = local_14 + 1) {
+    _jqInitWorker__YAXPAUjqWorker___Z
+              (ZEXT48(jqTempWorkers) + ((ulonglong)local_14 & 0x1ffffff) * 0x80);
+  }
+  _jqInitQueue__YAXPAUjqQueue___Z(0xffffffff856596b8);
+  _jqAttachQueueToWorkers__YAXPAUjqQueue__I_Z(0xffffffff856596b8,0x3f);
+  _jqInitQueue__YAXPAUjqQueue___Z(0xffffffff85659938);
+  _jqAttachQueueToWorkers__YAXPAUjqQueue__I_Z(0xffffffff85659938,0x3f);
+  _Init___jqAtomicQueue_PAUjqConditionalQueue___0CA___QAAXPAU1__Z(0xffffffff85659910,0);
+  __jqStart__YAXXZ();
+  return;
 }
 
 
@@ -437,8 +471,9 @@ void _jqAddBatch__YAXABUjqModule__PAX1PAUjqBatchGroup__PAUjqQueue__1H_Z
   if ((pvStack0000003c != (void *)0x0) && (sStack00000044 != 0)) {
     memcpy(auStack_f4,pvStack0000003c,sStack00000044);
   }
-                    /* WARNING: Subroutine does not return */
   memset(auStack_f4 + sStack00000044,0xcd,0xdc - sStack00000044);
+  _jqAddBatch__YAXABUjqBatch__PAUjqQueue___Z(auStack_110,uStack00000034);
+  return;
 }
 
 
@@ -1954,13 +1989,17 @@ void _Init_jqAtomicHeap__QAAXPAXII_Z
   int iVar1;
   undefined4 uVar2;
   int *piVar4;
+  int iVar5;
   int iStack00000014;
   undefined4 uStack0000001c;
   undefined4 uStack00000024;
   undefined4 uStack0000002c;
+  int local_30;
+  int local_2c;
   int local_28;
   uint local_24;
   uint local_20;
+  int local_18;
   
   *(int *)param_1 = param_1;
   *(undefined4 *)(param_1 + 0x18) = param_2;
@@ -2002,8 +2041,22 @@ void _Init_jqAtomicHeap__QAAXPAXII_Z
   }
   uVar2 = _tlMemAlloc__YAPAXIII_Z(local_28 << 1,0x80,0);
   *(undefined4 *)(iStack00000014 + 0x10c) = uVar2;
-                    /* WARNING: Subroutine does not return */
   memset(*(void **)(iStack00000014 + 0x10c),0,local_28 << 1);
+  local_30 = *(int *)(iStack00000014 + 0x10c);
+  local_2c = *(int *)(iStack00000014 + 0x10c) + local_28;
+  local_18 = 0;
+  while( true ) {
+    if (*(int *)(iStack00000014 + 0x2c) <= local_18) break;
+    iVar5 = iStack00000014 + 0x30 + local_18 * 0x14;
+    iVar1 = ___tl_align_H__YAHHI_Z(*(undefined4 *)(iVar5 + 4),0x400);
+    *(int *)(iVar5 + 0xc) = local_30;
+    *(int *)(iVar5 + 0x10) = local_2c;
+    local_30 = local_30 + iVar1 / 8;
+    local_2c = local_2c + iVar1 / 8;
+    local_18 = local_18 + 1;
+  }
+  **(undefined8 **)(iStack00000014 + (*(int *)(iStack00000014 + 0x2c) + -1) * 0x14 + 0x3c) = 1;
+  return;
 }
 
 
@@ -2487,11 +2540,40 @@ void _FindAllocatedBlock_jqAtomicHeap__QAAXIAAPAULevelInfo_1_AAH_Z
 
 // 83160F30  ?MergeBlocks@jqAtomicHeap@@QAAXAAPAULevelInfo@1@AAH@Z  (line unknown)
 
-void _MergeBlocks_jqAtomicHeap__QAAXAAPAULevelInfo_1_AAH_Z(void)
+void _MergeBlocks_jqAtomicHeap__QAAXAAPAULevelInfo_1_AAH_Z
+               (undefined8 param_1,uint *param_2,uint *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  uint uVar1;
+  int iVar5;
+  ulonglong uVar2;
+  ulonglong uVar3;
+  ulonglong uVar4;
+  char cVar6;
+  uint uVar7;
+  
+  iVar5 = __savegprlr_29();
+  while (*param_2 < iVar5 + *(int *)(iVar5 + 0x2c) * 0x14 + 0x1cU) {
+    uVar7 = *param_3 ^ 1;
+    do {
+      uVar1 = *param_2;
+      uVar2 = _BlockCell_jqAtomicHeap__QAAHH_Z(iVar5,uVar7);
+      uVar2 = _jqGet__YA_KPA_K_Z((ulonglong)*(uint *)(uVar1 + 0xc) + (uVar2 & 0x1fffffff) * 8);
+      uVar3 = _BlockBit_jqAtomicHeap__QAA_KH_Z(iVar5,uVar7);
+      if ((uVar2 & uVar3) == 0) goto LAB_83161054;
+      uVar3 = _BlockBit_jqAtomicHeap__QAA_KH_Z(iVar5,uVar7);
+      uVar1 = *param_2;
+      uVar4 = _BlockCell_jqAtomicHeap__QAAHH_Z(iVar5,uVar7);
+      cVar6 = _tlAtomicCompareAndSwap__YA_NPC_K_K1_Z
+                        ((ulonglong)*(uint *)(uVar1 + 0xc) + (uVar4 & 0x1fffffff) * 8,uVar2 & ~uVar3
+                         ,uVar2);
+    } while (cVar6 == '\0');
+    *param_2 = *param_2 + 0x14;
+    *param_3 = (int)*param_3 >> 1;
+  }
+LAB_83161054:
+  __restgprlr_29();
+  return;
 }
 
 
@@ -2824,36 +2906,31 @@ void _AllocateNodeBlock___jqAtomicQueue_UjqBatch___0CA___QAAXH_Z(undefined4 *par
 }
 
 
-// 83161660  Init  (line unknown)
+// 83161660  ?Init@?$jqAtomicQueue@PAUjqConditionalQueue@@$0CA@@@QAAXPAU1@@Z  (line unknown)
 
-/* public: void __cdecl jqAtomicQueue<struct jqConditionalQueue *,32>::Init(struct
-   jqAtomicQueue<struct jqConditionalQueue *,32> *) */
-
-void __thiscall
-jqAtomicQueue<jqConditionalQueue*,32>::Init
-          (jqAtomicQueue<jqConditionalQueue*,32> *this,
-          jqAtomicQueue<struct_jqConditionalQueue*,32> *param_1)
+void _Init___jqAtomicQueue_PAUjqConditionalQueue___0CA___QAAXPAU1__Z
+               (undefined4 *param_1,undefined4 *param_2)
 
 {
   undefined4 *puVar1;
-  jqAtomicQueue<jqConditionalQueue*,32> *pjStack00000014;
-  jqAtomicQueue<struct_jqConditionalQueue*,32> *pjStack0000001c;
+  undefined4 *puStack00000014;
+  undefined4 *puStack0000001c;
   
-  *(jqAtomicQueue<jqConditionalQueue*,32> **)(this + 0x20) = this;
-  *(undefined8 *)(this + 8) = 0;
-  if (param_1 == (jqAtomicQueue<struct_jqConditionalQueue*,32> *)0x0) {
-    *(jqAtomicQueue<jqConditionalQueue*,32> **)this = this + 8;
+  param_1[8] = param_1;
+  *(undefined8 *)(param_1 + 2) = 0;
+  if (param_2 == (undefined4 *)0x0) {
+    *param_1 = param_1 + 2;
   }
   else {
-    *(undefined4 *)this = *(undefined4 *)param_1;
+    *param_1 = *param_2;
   }
-  pjStack00000014 = this;
-  pjStack0000001c = param_1;
+  puStack00000014 = param_1;
+  puStack0000001c = param_2;
   puVar1 = (undefined4 *)
-           _AllocateNode___jqAtomicQueue_PAUjqConditionalQueue___0CA___QAAPAUNodeType_1_XZ(this);
+           _AllocateNode___jqAtomicQueue_PAUjqConditionalQueue___0CA___QAAPAUNodeType_1_XZ(param_1);
   *puVar1 = 0;
-  *(undefined4 **)(pjStack00000014 + 0x18) = puVar1;
-  *(undefined4 **)(pjStack00000014 + 0x10) = puVar1;
+  puStack00000014[6] = puVar1;
+  puStack00000014[4] = puVar1;
   return;
 }
 

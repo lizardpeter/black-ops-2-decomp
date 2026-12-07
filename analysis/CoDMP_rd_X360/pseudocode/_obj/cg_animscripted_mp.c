@@ -436,19 +436,17 @@ void _CG_GenerateLinkInfo__YAXW4LocalClientNum_t__PAUcentity_t__HH_Z
 }
 
 
-// 82360520  CG_UpdateEntityLink  (line unknown)
+// 82360520  ?CG_UpdateEntityLink@@YAXW4LocalClientNum_t@@PAUcentity_t@@@Z  (line unknown)
 
-/* void __cdecl CG_UpdateEntityLink(enum LocalClientNum_t,struct centity_t *) */
-
-void CG_UpdateEntityLink(LocalClientNum_t param_1,centity_t *param_2)
+void _CG_UpdateEntityLink__YAXW4LocalClientNum_t__PAUcentity_t___Z(undefined4 param_1,int param_2)
 
 {
   undefined8 in_r0;
   char cVar2;
   undefined4 uVar1;
   short sVar3;
-  LocalClientNum_t LStack00000014;
-  centity_t *pcStack0000001c;
+  undefined4 uStack00000014;
+  int iStack0000001c;
   int local_20;
   
   if (*(int *)(param_2 + 0x1d0) < 0x400) {
@@ -459,23 +457,23 @@ void CG_UpdateEntityLink(LocalClientNum_t param_1,centity_t *param_2)
     }
     else {
       sVar3 = *(short *)(param_2 + 0x28a) + -1;
-      LStack00000014 = param_1;
-      pcStack0000001c = param_2;
-      if ((0x3f < (byte)param_2[0x289]) &&
+      uStack00000014 = param_1;
+      iStack0000001c = param_2;
+      if ((0x3f < *(byte *)(param_2 + 0x289)) &&
          (cVar2 = Assert_MyHandler(0xffffffff8200728c,0xfd,0,0xffffffff820074e0,0xffffffff8200143a),
          cVar2 == '\0')) {
         trapWord(0x1f,in_r0,0x16);
       }
       local_20 = 0;
-      if (pcStack0000001c[0x289] != (centity_t)0x0) {
-        uVar1 = _CL_GetConfigString__YAPBDH_Z((ulonglong)(byte)pcStack0000001c[0x289] + 0xa41);
+      if (*(char *)(iStack0000001c + 0x289) != '\0') {
+        uVar1 = _CL_GetConfigString__YAPBDH_Z((ulonglong)*(byte *)(iStack0000001c + 0x289) + 0xa41);
         local_20 = _SL_FindString__YAIPBD_Z(uVar1);
       }
-      if (((*(int *)(pcStack0000001c + 0x2ec) == 0) ||
-          (*(int *)(*(int *)(pcStack0000001c + 0x2ec) + 0x30) != (int)sVar3)) ||
-         (*(int *)(*(int *)(pcStack0000001c + 0x2ec) + 0x34) != local_20)) {
+      if (((*(int *)(iStack0000001c + 0x2ec) == 0) ||
+          (*(int *)(*(int *)(iStack0000001c + 0x2ec) + 0x30) != (int)sVar3)) ||
+         (*(int *)(*(int *)(iStack0000001c + 0x2ec) + 0x34) != local_20)) {
         _CG_GenerateLinkInfo__YAXW4LocalClientNum_t__PAUcentity_t__HH_Z
-                  (LStack00000014,pcStack0000001c,sVar3,local_20);
+                  (uStack00000014,iStack0000001c,sVar3,local_20);
       }
     }
   }

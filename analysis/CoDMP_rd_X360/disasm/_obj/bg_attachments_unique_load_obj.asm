@@ -35,7 +35,7 @@
   82351374  7C68502E             lwzx r3,r8,r10
   82351378  4E800020             blr
 
-; 82351380  BG_AttachmentUniqueUpdateField  (line unknown)
+; 82351380  ?BG_AttachmentUniqueUpdateField@@YA_NPBD0@Z  (line unknown)
   82351380  7D8802A6             mfspr r12,LR
   82351384  9181FFF8             stw r12,-0x8(r1)
   82351388  9421FBF0             stwu r1,-0x410(r1)

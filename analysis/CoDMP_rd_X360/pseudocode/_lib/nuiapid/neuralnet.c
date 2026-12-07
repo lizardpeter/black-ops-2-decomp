@@ -76,14 +76,10 @@ ulonglong _GetOutputCount_CNeuralNet_Identity__QAAIXZ(int *param_1)
 }
 
 
-// 82FA3D28  RestoreRunNetSafe  (line unknown)
+// 82FA3D28  ?RestoreRunNetSafe@CNeuralNet@Identity@@QAAPAEPBEKPAEG@Z  (line unknown)
 
-/* public: unsigned char * __cdecl Identity::CNeuralNet::RestoreRunNetSafe(unsigned char const
-   *,unsigned long,unsigned char *,unsigned short) */
-
-uchar * __thiscall
-Identity::CNeuralNet::RestoreRunNetSafe
-          (CNeuralNet *this,uchar *param_1,ulong param_2,uchar *param_3,ushort param_4)
+int _RestoreRunNetSafe_CNeuralNet_Identity__QAAPAEPBEKPAEG_Z
+              (int param_1,ushort *param_2,uint param_3,ushort *param_4,undefined2 param_5)
 
 {
   ushort uVar1;
@@ -96,238 +92,239 @@ Identity::CNeuralNet::RestoreRunNetSafe
   ushort *puVar7;
   ushort *puVar8;
   
-  puVar3 = (ushort *)(param_1 + (param_2 & 0xfffffffe));
-  if ((param_1 != (uchar *)0x0) && (param_3 != (uchar *)0x0)) {
-    *(ushort *)(this + 0x10) = param_4;
-    if (param_3 <= param_1) {
+  puVar3 = (ushort *)((param_3 & 0xfffffffe) + (int)param_2);
+  if ((param_2 != (ushort *)0x0) && (param_4 != (ushort *)0x0)) {
+    *(undefined2 *)(param_1 + 0x10) = param_5;
+    if (param_4 <= param_2) {
       trapWord(0x1f,in_r0,0x19);
     }
-    uVar2 = (int)param_3 - (int)param_1 & 1;
+    uVar2 = (int)param_4 - (int)param_2 & 1;
     if (uVar2 != 0) {
-      param_3 = param_3 + (2 - uVar2);
+      param_4 = (ushort *)((int)param_4 + (2 - uVar2));
     }
-    puVar7 = (ushort *)(param_3 + 2);
+    puVar7 = param_4 + 1;
     if (puVar7 <= puVar3) {
-      *(undefined2 *)(this + 0x14) = *(undefined2 *)param_3;
-      if (9 < *(ushort *)(this + 0x10)) {
-        if (puVar7 <= param_1) {
+      *(ushort *)(param_1 + 0x14) = *param_4;
+      if (9 < *(ushort *)(param_1 + 0x10)) {
+        if (puVar7 <= param_2) {
           trapWord(0x1f,in_r0,0x19);
         }
-        uVar2 = (int)puVar7 - (int)param_1 & 3;
+        uVar2 = (int)puVar7 - (int)param_2 & 3;
         if (uVar2 != 0) {
           puVar7 = (ushort *)((int)puVar7 + (4 - uVar2));
         }
         puVar8 = puVar7 + 2;
         if (puVar3 < puVar8) {
-          return (uchar *)0x0;
+          return 0;
         }
-        *(undefined4 *)(this + 0x18) = *(undefined4 *)puVar7;
-        if (puVar8 <= param_1) {
+        *(undefined4 *)(param_1 + 0x18) = *(undefined4 *)puVar7;
+        if (puVar8 <= param_2) {
           trapWord(0x1f,in_r0,0x19);
         }
-        uVar2 = (int)puVar8 - (int)param_1 & 3;
+        uVar2 = (int)puVar8 - (int)param_2 & 3;
         if (uVar2 != 0) {
           puVar8 = (ushort *)((int)puVar8 + (4 - uVar2));
         }
         if (puVar3 < puVar8 + 2) {
-          return (uchar *)0x0;
+          return 0;
         }
-        *(ushort **)(this + 0x1c) = puVar8;
-        puVar8 = puVar8 + (uint)*(ushort *)(this + 0x14) * 2;
-        if (puVar8 <= param_1) {
+        *(ushort **)(param_1 + 0x1c) = puVar8;
+        puVar8 = puVar8 + (uint)*(ushort *)(param_1 + 0x14) * 2;
+        if (puVar8 <= param_2) {
           trapWord(0x1f,in_r0,0x19);
         }
-        uVar2 = (int)puVar8 - (int)param_1 & 3;
+        uVar2 = (int)puVar8 - (int)param_2 & 3;
         if (uVar2 != 0) {
           puVar8 = (ushort *)((int)puVar8 + (4 - uVar2));
         }
         if (puVar3 < puVar8 + 2) {
-          return (uchar *)0x0;
+          return 0;
         }
-        *(ushort **)(this + 0x20) = puVar8;
-        puVar7 = puVar8 + (uint)*(ushort *)(this + 0x14) * 2;
+        *(ushort **)(param_1 + 0x20) = puVar8;
+        puVar7 = puVar8 + (uint)*(ushort *)(param_1 + 0x14) * 2;
       }
-      if (puVar7 <= param_1) {
+      if (puVar7 <= param_2) {
         trapWord(0x1f,in_r0,0x19);
       }
-      uVar2 = (int)puVar7 - (int)param_1 & 3;
+      uVar2 = (int)puVar7 - (int)param_2 & 3;
       if (uVar2 != 0) {
         puVar7 = (ushort *)((int)puVar7 + (4 - uVar2));
       }
-      if (*(ushort *)(this + 0x10) < 0xc) {
-        if (puVar7 <= param_1) {
+      if (*(ushort *)(param_1 + 0x10) < 0xc) {
+        if (puVar7 <= param_2) {
           trapWord(0x1f,in_r0,0x19);
         }
-        uVar2 = (int)puVar7 - (int)param_1 & 3;
+        uVar2 = (int)puVar7 - (int)param_2 & 3;
         if (uVar2 != 0) {
           puVar7 = (ushort *)((int)puVar7 + (4 - uVar2));
         }
         puVar8 = puVar7 + 1;
-        *(uint *)(this + 0x24) = (uint)*puVar7;
+        *(uint *)(param_1 + 0x24) = (uint)*puVar7;
       }
       else {
         puVar8 = puVar7 + 2;
         if (puVar3 < puVar8) {
-          return (uchar *)0x0;
+          return 0;
         }
-        *(undefined4 *)(this + 0x24) = *(undefined4 *)puVar7;
+        *(undefined4 *)(param_1 + 0x24) = *(undefined4 *)puVar7;
       }
-      if (puVar8 <= param_1) {
+      if (puVar8 <= param_2) {
         trapWord(0x1f,in_r0,0x19);
       }
-      uVar2 = (int)puVar8 - (int)param_1 & 1;
+      uVar2 = (int)puVar8 - (int)param_2 & 1;
       if (uVar2 != 0) {
         puVar8 = (ushort *)((int)puVar8 + (2 - uVar2));
       }
       puVar7 = puVar8 + 1;
       if (puVar7 <= puVar3) {
-        *(ushort *)(this + 0x28) = *puVar8;
-        if (puVar7 <= param_1) {
+        *(ushort *)(param_1 + 0x28) = *puVar8;
+        if (puVar7 <= param_2) {
           trapWord(0x1f,in_r0,0x19);
         }
-        uVar2 = (int)puVar7 - (int)param_1 & 1;
+        uVar2 = (int)puVar7 - (int)param_2 & 1;
         if (uVar2 != 0) {
           puVar7 = (ushort *)((int)puVar7 + (2 - uVar2));
         }
-        puVar8 = puVar7 + *(ushort *)(this + 0x14);
+        puVar8 = puVar7 + *(ushort *)(param_1 + 0x14);
         if (puVar8 <= puVar3) {
-          *(ushort **)(this + 0x2c) = puVar7;
-          if (puVar8 <= param_1) {
+          *(ushort **)(param_1 + 0x2c) = puVar7;
+          if (puVar8 <= param_2) {
             trapWord(0x1f,in_r0,0x19);
           }
-          uVar2 = (int)puVar8 - (int)param_1 & 1;
+          uVar2 = (int)puVar8 - (int)param_2 & 1;
           if (uVar2 != 0) {
             puVar8 = (ushort *)((int)puVar8 + (2 - uVar2));
           }
-          puVar7 = puVar8 + *(ushort *)(this + 0x14);
+          puVar7 = puVar8 + *(ushort *)(param_1 + 0x14);
           if (puVar7 <= puVar3) {
-            *(ushort **)(this + 0x30) = puVar8;
-            if (puVar7 <= param_1) {
+            *(ushort **)(param_1 + 0x30) = puVar8;
+            if (puVar7 <= param_2) {
               trapWord(0x1f,in_r0,0x19);
             }
-            uVar2 = (int)puVar7 - (int)param_1 & 1;
+            uVar2 = (int)puVar7 - (int)param_2 & 1;
             if (uVar2 != 0) {
               puVar7 = (ushort *)((int)puVar7 + (2 - uVar2));
             }
-            puVar8 = puVar7 + *(ushort *)(this + 0x14);
+            puVar8 = puVar7 + *(ushort *)(param_1 + 0x14);
             if (puVar8 <= puVar3) {
-              *(ushort **)(this + 0x34) = puVar7;
-              if (10 < *(ushort *)(this + 0x10)) {
-                if (puVar8 <= param_1) {
+              *(ushort **)(param_1 + 0x34) = puVar7;
+              if (10 < *(ushort *)(param_1 + 0x10)) {
+                if (puVar8 <= param_2) {
                   trapWord(0x1f,in_r0,0x19);
                 }
-                uVar2 = (int)puVar8 - (int)param_1 & 1;
+                uVar2 = (int)puVar8 - (int)param_2 & 1;
                 if (uVar2 != 0) {
                   puVar8 = (ushort *)((int)puVar8 + (2 - uVar2));
                 }
                 puVar7 = puVar8 + 1;
                 if (puVar3 < puVar7) {
-                  return (uchar *)0x0;
+                  return 0;
                 }
                 uVar1 = *puVar8;
-                *(ushort *)(this + 0x38) = uVar1;
+                *(ushort *)(param_1 + 0x38) = uVar1;
                 if (uVar1 != 8) {
-                  return (uchar *)0x0;
+                  return 0;
                 }
-                if (puVar7 <= param_1) {
+                if (puVar7 <= param_2) {
                   trapWord(0x1f,in_r0,0x19);
                 }
-                uVar2 = (int)puVar7 - (int)param_1 & 1;
+                uVar2 = (int)puVar7 - (int)param_2 & 1;
                 if (uVar2 != 0) {
                   puVar7 = (ushort *)((int)puVar7 + (2 - uVar2));
                 }
                 puVar5 = puVar7 + 1;
                 if (puVar3 < puVar5) {
-                  return (uchar *)0x0;
+                  return 0;
                 }
                 uVar1 = *puVar7;
-                *(ushort *)(this + 0x3a) = uVar1;
+                *(ushort *)(param_1 + 0x3a) = uVar1;
                 if (uVar1 != 4) {
-                  return (uchar *)0x0;
+                  return 0;
                 }
-                if (puVar5 <= param_1) {
+                if (puVar5 <= param_2) {
                   trapWord(0x1f,in_r0,0x19);
                 }
-                uVar2 = (int)puVar5 - (int)param_1 & 1;
+                uVar2 = (int)puVar5 - (int)param_2 & 1;
                 if (uVar2 != 0) {
                   puVar5 = (ushort *)((int)puVar5 + (2 - uVar2));
                 }
                 puVar8 = puVar5 + 1;
                 if (puVar3 < puVar8) {
-                  return (uchar *)0x0;
+                  return 0;
                 }
                 uVar1 = *puVar5;
-                *(ushort *)(this + 0x3c) = uVar1;
+                *(ushort *)(param_1 + 0x3c) = uVar1;
                 if (uVar1 != 2) {
-                  return (uchar *)0x0;
+                  return 0;
                 }
-                if (puVar8 <= param_1) {
+                if (puVar8 <= param_2) {
                   trapWord(0x1f,in_r0,0x19);
                 }
-                uVar2 = (int)puVar8 - (int)param_1 & 3;
+                uVar2 = (int)puVar8 - (int)param_2 & 3;
                 if (uVar2 != 0) {
                   puVar8 = (ushort *)((int)puVar8 + (4 - uVar2));
                 }
-                if (puVar3 < puVar8 + (uint)**(ushort **)(this + 0x2c) * 2) {
-                  return (uchar *)0x0;
+                if (puVar3 < puVar8 + (uint)**(ushort **)(param_1 + 0x2c) * 2) {
+                  return 0;
                 }
-                *(ushort **)(this + 0x40) = puVar8;
+                *(ushort **)(param_1 + 0x40) = puVar8;
                 iVar4 = 0;
-                uVar1 = **(ushort **)(this + 0x2c);
+                uVar1 = **(ushort **)(param_1 + 0x2c);
                 if (uVar1 != 0) {
                   iVar6 = 0;
                   do {
                     if (*(int *)(iVar6 + (int)puVar8) < 1) {
-                      return (uchar *)0x0;
+                      return 0;
                     }
                     iVar4 = iVar4 + 1;
                     iVar6 = iVar6 + 4;
-                  } while (iVar4 < (int)(uint)**(ushort **)(this + 0x2c));
+                  } while (iVar4 < (int)(uint)**(ushort **)(param_1 + 0x2c));
                 }
                 puVar8 = puVar8 + (uint)uVar1 * 2;
-                if (puVar8 <= param_1) {
+                if (puVar8 <= param_2) {
                   trapWord(0x1f,in_r0,0x19);
                 }
-                uVar2 = (int)puVar8 - (int)param_1 & 7;
+                uVar2 = (int)puVar8 - (int)param_2 & 7;
                 if (uVar2 != 0) {
                   puVar8 = (ushort *)((int)puVar8 + (8 - uVar2));
                 }
-                if (puVar3 < puVar8 + (uint)**(ushort **)(this + 0x2c) * 4) {
-                  return (uchar *)0x0;
+                if (puVar3 < puVar8 + (uint)**(ushort **)(param_1 + 0x2c) * 4) {
+                  return 0;
                 }
-                *(ushort **)(this + 0x44) = puVar8;
-                puVar8 = puVar8 + (uint)**(ushort **)(this + 0x2c) * 4;
+                *(ushort **)(param_1 + 0x44) = puVar8;
+                puVar8 = puVar8 + (uint)**(ushort **)(param_1 + 0x2c) * 4;
               }
-              if (puVar8 <= param_1) {
+              if (puVar8 <= param_2) {
                 trapWord(0x1f,in_r0,0x19);
               }
-              uVar2 = (int)puVar8 - (int)param_1 & 3;
+              uVar2 = (int)puVar8 - (int)param_2 & 3;
               if (uVar2 != 0) {
                 puVar8 = (ushort *)((int)puVar8 + (4 - uVar2));
               }
-              if (puVar8 + (uint)**(ushort **)(this + 0x2c) * 2 <= puVar3) {
-                *(ushort **)(this + 0x48) = puVar8;
-                puVar8 = puVar8 + (uint)**(ushort **)(this + 0x2c) * 2;
-                if (puVar8 <= param_1) {
+              if (puVar8 + (uint)**(ushort **)(param_1 + 0x2c) * 2 <= puVar3) {
+                *(ushort **)(param_1 + 0x48) = puVar8;
+                puVar8 = puVar8 + (uint)**(ushort **)(param_1 + 0x2c) * 2;
+                if (puVar8 <= param_2) {
                   trapWord(0x1f,in_r0,0x19);
                 }
-                uVar2 = (int)puVar8 - (int)param_1 & 3;
+                uVar2 = (int)puVar8 - (int)param_2 & 3;
                 if (uVar2 != 0) {
                   puVar8 = (ushort *)((int)puVar8 + (4 - uVar2));
                 }
                 puVar7 = puVar8 + 2;
                 if (puVar7 <= puVar3) {
-                  *(undefined4 *)(this + 0x4c) = *(undefined4 *)puVar8;
-                  if (puVar7 <= param_1) {
+                  *(undefined4 *)(param_1 + 0x4c) = *(undefined4 *)puVar8;
+                  if (puVar7 <= param_2) {
                     trapWord(0x1f,in_r0,0x19);
                   }
-                  uVar2 = (int)puVar7 - (int)param_1 & 1;
+                  uVar2 = (int)puVar7 - (int)param_2 & 1;
                   if (uVar2 != 0) {
                     puVar7 = (ushort *)((int)puVar7 + (2 - uVar2));
                   }
-                  if ((ushort *)((*(uint *)(this + 0x4c) & 0xfffffffe) + (int)puVar7) <= puVar3) {
-                    *(ushort **)(this + 0x50) = puVar7;
-                    return (uchar *)(*(uint *)(this + 0x4c) + (int)puVar7);
+                  if ((ushort *)((*(uint *)(param_1 + 0x4c) & 0xfffffffe) + (int)puVar7) <= puVar3)
+                  {
+                    *(ushort **)(param_1 + 0x50) = puVar7;
+                    return *(uint *)(param_1 + 0x4c) + (int)puVar7;
                   }
                 }
               }
@@ -337,17 +334,150 @@ Identity::CNeuralNet::RestoreRunNetSafe
       }
     }
   }
-  return (uchar *)0x0;
+  return 0;
 }
 
 
 // 82FA41E8  ?RestoreLocalConnectNetSafe@CNeuralNet@Identity@@QAAHPBEK_W@Z  (line unknown)
 
-void _RestoreLocalConnectNetSafe_CNeuralNet_Identity__QAAHPBEK_W_Z(void)
+void _RestoreLocalConnectNetSafe_CNeuralNet_Identity__QAAHPBEK_W_Z
+               (undefined8 param_1,ushort *param_2,ulonglong param_3,ulonglong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_26();
+  int iVar1;
+  uint uVar2;
+  undefined8 in_r0;
+  int iVar3;
+  int iVar4;
+  bool bVar5;
+  ulonglong uVar6;
+  int *piVar7;
+  short sVar8;
+  ulonglong uVar9;
+  ushort uVar13;
+  ulonglong uVar10;
+  int iVar11;
+  int iVar12;
+  int iVar14;
+  
+  iVar3 = __savegprlr_26();
+  uVar9 = ZEXT48(param_2);
+  if ((1 < (param_3 & 0xffffffff)) && ((param_3 & 0xffffffff) != 0)) {
+    uVar13 = *param_2;
+    param_3 = ZEXT48(param_2) + param_3;
+    *(ushort *)(iVar3 + 0x10) = uVar13;
+    if (9 < uVar13) {
+      uVar9 = ZEXT48(param_2) + 2;
+      if ((uVar9 & 0xffffffff) <= ZEXT48(param_2)) {
+        trapWord(0x1f,in_r0,0x19);
+      }
+      uVar10 = uVar9 - ZEXT48(param_2) & 1;
+      if (uVar10 != 0) {
+        uVar9 = (uVar9 - uVar10) + 2;
+      }
+      if ((param_3 & 0xffffffff) < (uVar9 + 2 & 0xffffffff)) goto LAB_82fa4468;
+      uVar13 = *(ushort *)uVar9;
+    }
+    *(ushort *)(iVar3 + 0x12) = uVar13;
+    if (uVar13 == 2) {
+      uVar9 = uVar9 + 2;
+      if ((uVar9 & 0xffffffff) <= ZEXT48(param_2)) {
+        trapWord(0x1f,in_r0,0x19);
+      }
+      uVar10 = uVar9 - ZEXT48(param_2) & 1;
+      if (uVar10 != 0) {
+        uVar9 = (uVar9 - uVar10) + 2;
+      }
+      if ((((uVar9 + 2 & 0xffffffff) <= (param_3 & 0xffffffff)) &&
+          ((param_4 & 0xffff) == (ulonglong)*(ushort *)uVar9)) &&
+         (uVar9 = _RestoreRunNetSafe_CNeuralNet_Identity__QAAPAEPBEKPAEG_Z(iVar3),
+         (uVar9 & 0xffffffff) != 0)) {
+        if ((uVar9 & 0xffffffff) <= ZEXT48(param_2)) {
+          trapWord(0x1f,in_r0,0x19);
+        }
+        uVar10 = uVar9 - ZEXT48(param_2) & 3;
+        if (uVar10 != 0) {
+          uVar9 = (uVar9 - uVar10) + 4;
+        }
+        uVar10 = uVar9 + 4;
+        if ((uVar10 & 0xffffffff) <= (param_3 & 0xffffffff)) {
+          *(undefined4 *)(iVar3 + 0x94) = *(undefined4 *)uVar9;
+          if ((uVar10 & 0xffffffff) <= ZEXT48(param_2)) {
+            trapWord(0x1f,in_r0,0x19);
+          }
+          uVar9 = uVar10 - ZEXT48(param_2) & 1;
+          if (uVar9 != 0) {
+            uVar10 = (uVar10 - uVar9) + 2;
+          }
+          uVar9 = (ulonglong)*(uint *)(iVar3 + 0x94);
+          if (((uVar9 != 0) && (uVar9 < 0x1fffffff)) &&
+             ((uVar9 * 6 + uVar10 & 0xffffffff) <= (param_3 & 0xffffffff))) {
+            iVar12 = *(int *)(iVar3 + 0x50);
+            iVar14 = 1;
+            *(int *)(iVar3 + 0x98) = (int)uVar10;
+            if (1 < *(ushort *)(iVar3 + 0x14)) {
+              iVar4 = *(int *)(iVar3 + 0x2c);
+              iVar11 = 2;
+              piVar7 = (int *)(iVar3 + 0x78);
+              uVar9 = uVar10;
+              do {
+                uVar13 = *(ushort *)(iVar11 + iVar4);
+                uVar2 = iVar12 + 3U & 0xfffffffc;
+                piVar7[-8] = uVar2;
+                iVar12 = (uint)uVar13 * 4 + uVar2;
+                *piVar7 = iVar12;
+                iVar4 = *(int *)(iVar3 + 0x2c);
+                if (*(short *)(iVar11 + iVar4 + -2) != 0) {
+                  uVar6 = (ulonglong)*(ushort *)(iVar11 + iVar4 + -2);
+                  sVar8 = *(short *)uVar9;
+                  do {
+                    do {
+                      iVar1 = (int)uVar9;
+                      uVar9 = uVar9 + 6;
+                      iVar12 = (((uint)*(ushort *)(iVar1 + 4) - (uint)*(ushort *)(iVar1 + 2)) + 1) *
+                               2 + iVar12;
+                    } while (sVar8 == *(short *)uVar9);
+                    uVar6 = uVar6 - 1;
+                    sVar8 = *(short *)uVar9;
+                  } while (uVar6 != 0);
+                }
+                iVar14 = iVar14 + 1;
+                piVar7 = piVar7 + 1;
+                iVar11 = iVar11 + 2;
+              } while (iVar14 < (int)(uint)*(ushort *)(iVar3 + 0x14));
+            }
+            if (*(ushort *)(iVar3 + 0x10) < 10) {
+              iVar12 = (int)uVar10 - (int)param_2;
+              iVar3 = iVar12;
+            }
+            else {
+              uVar10 = (ulonglong)*(uint *)(iVar3 + 0x94) * 6 + uVar10;
+              if ((uVar10 & 0xffffffff) <= ZEXT48(param_2)) {
+                trapWord(0x1f,in_r0,0x19);
+              }
+              uVar9 = uVar10 - ZEXT48(param_2) & 3;
+              if (uVar9 != 0) {
+                uVar10 = (uVar10 - uVar9) + 4;
+              }
+              if ((param_3 & 0xffffffff) < (uVar10 + 4 & 0xffffffff)) goto LAB_82fa4468;
+              iVar3 = *(int *)uVar10;
+              iVar12 = (int)(uVar10 + 4) - (int)param_2;
+              if (iVar3 != iVar12) {
+                trapWord(0x1f,in_r0,0x19);
+              }
+            }
+            bVar5 = iVar12 == iVar3;
+            goto LAB_82fa446c;
+          }
+        }
+      }
+    }
+  }
+LAB_82fa4468:
+  bVar5 = false;
+LAB_82fa446c:
+  __restgprlr_26(bVar5);
+  return;
 }
 
 
@@ -394,16 +524,306 @@ longlong _GetNetMemoryRequirements_CNeuralNet_Identity__QAAHXZ(int param_1)
 void _ScaleInputs_CNeuralNet_Identity__QAAXXZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_23();
+  int iVar1;
+  uint *puVar2;
+  undefined1 auVar3 [16];
+  undefined1 (*pauVar4) [16];
+  undefined1 (*pauVar5) [16];
+  uint uVar6;
+  undefined1 auVar7 [16];
+  undefined1 auVar8 [16];
+  int iVar10;
+  longlong lVar9;
+  int *piVar11;
+  uint *puVar12;
+  longlong lVar13;
+  ulonglong uVar14;
+  longlong *plVar15;
+  undefined4 *puVar16;
+  int *piVar17;
+  int iVar18;
+  uint uVar21;
+  longlong lVar19;
+  longlong lVar20;
+  ulonglong uVar22;
+  longlong lVar23;
+  longlong lVar24;
+  longlong lVar25;
+  ulonglong uVar26;
+  float *pfVar28;
+  ulonglong uVar27;
+  int iVar29;
+  ulonglong uVar30;
+  undefined1 auVar31 [16];
+  undefined1 auVar32 [16];
+  
+  iVar10 = __savegprlr_23();
+  uVar22 = (ulonglong)*(uint *)(iVar10 + 8);
+  piVar11 = *(int **)(iVar10 + 0x40);
+  puVar12 = *(uint **)(iVar10 + 0x48);
+  uVar14 = (ulonglong)*(uint *)(iVar10 + 0x44);
+  uVar30 = ((uVar22 + 0xf & 0xfffffff0) - uVar22 & 0xffffffff) >> 2;
+  uVar6 = (uint)uVar30;
+  uVar21 = **(ushort **)(iVar10 + 0x2c) - uVar6;
+  lVar9 = -0xffff;
+  uVar26 = (longlong)((int)uVar21 >> 2) + (ulonglong)((int)uVar21 < 0 && (uVar21 & 3) != 0);
+  lVar19 = 0;
+  lVar25 = ((ulonglong)**(ushort **)(iVar10 + 0x2c) + (uVar26 & 0x3fffffff) * -4) - uVar30;
+  uVar27 = uVar22;
+  if (3 < uVar6) {
+    do {
+      pfVar28 = (float *)uVar27;
+      iVar10 = (int)*pfVar28;
+      plVar15 = (longlong *)uVar14;
+      if (iVar10 == -0x80000000) {
+        lVar13 = -(ulonglong)*puVar12;
+      }
+      else if (iVar10 == 0x7fffffff) {
+        lVar13 = 0xffff - (ulonglong)*puVar12;
+      }
+      else {
+        lVar20 = ((longlong)iVar10 * 0xffff - *plVar15) / (longlong)*piVar11;
+        lVar13 = lVar9;
+        if ((-0xffff < lVar20) && (lVar13 = lVar20, 0xfffe < lVar20)) {
+          lVar13 = 0xffff;
+        }
+      }
+      puVar16 = (undefined4 *)uVar22;
+      *puVar16 = (int)lVar13;
+      iVar10 = (int)pfVar28[1];
+      if (iVar10 == -0x80000000) {
+        lVar13 = -(ulonglong)puVar12[1];
+      }
+      else if (iVar10 == 0x7fffffff) {
+        lVar13 = 0xffff - (ulonglong)puVar12[1];
+      }
+      else {
+        lVar20 = ((longlong)iVar10 * 0xffff - plVar15[1]) / (longlong)piVar11[1];
+        lVar13 = lVar9;
+        if ((-0xffff < lVar20) && (lVar13 = lVar20, 0xfffe < lVar20)) {
+          lVar13 = 0xffff;
+        }
+      }
+      puVar16[1] = (int)lVar13;
+      iVar10 = (int)pfVar28[2];
+      if (iVar10 == -0x80000000) {
+        lVar13 = -(ulonglong)puVar12[2];
+      }
+      else if (iVar10 == 0x7fffffff) {
+        lVar13 = 0xffff - (ulonglong)puVar12[2];
+      }
+      else {
+        lVar20 = ((longlong)iVar10 * 0xffff - plVar15[2]) / (longlong)piVar11[2];
+        lVar13 = lVar9;
+        if ((-0xffff < lVar20) && (lVar13 = lVar20, 0xfffe < lVar20)) {
+          lVar13 = 0xffff;
+        }
+      }
+      puVar16[2] = (int)lVar13;
+      iVar10 = (int)pfVar28[3];
+      if (iVar10 == -0x80000000) {
+        lVar13 = -(ulonglong)puVar12[3];
+      }
+      else if (iVar10 == 0x7fffffff) {
+        lVar13 = 0xffff - (ulonglong)puVar12[3];
+      }
+      else {
+        lVar20 = ((longlong)iVar10 * 0xffff - plVar15[3]) / (longlong)piVar11[3];
+        lVar13 = lVar9;
+        if ((-0xffff < lVar20) && (lVar13 = lVar20, 0xfffe < lVar20)) {
+          lVar13 = 0xffff;
+        }
+      }
+      lVar19 = lVar19 + 4;
+      puVar16[3] = (int)lVar13;
+      uVar27 = uVar27 + 0x10;
+      uVar22 = uVar22 + 0x10;
+      piVar11 = piVar11 + 4;
+      puVar12 = puVar12 + 4;
+      uVar14 = uVar14 + 0x20;
+    } while ((int)lVar19 < (int)(uVar6 - 3));
+  }
+  if ((int)lVar19 < (int)uVar6) {
+    lVar19 = uVar30 - lVar19;
+    do {
+      iVar10 = (int)*(float *)uVar27;
+      piVar17 = (int *)uVar22;
+      if (iVar10 == -0x80000000) {
+        *piVar17 = -*puVar12;
+      }
+      else if (iVar10 == 0x7fffffff) {
+        *piVar17 = 0xffff - *puVar12;
+      }
+      else {
+        lVar20 = ((longlong)iVar10 * 0xffff - *(longlong *)uVar14) / (longlong)*piVar11;
+        lVar13 = lVar9;
+        if ((-0xffff < lVar20) && (lVar13 = lVar20, 0xfffe < lVar20)) {
+          lVar13 = 0xffff;
+        }
+        *piVar17 = (int)lVar13;
+      }
+      uVar27 = uVar27 + 4;
+      uVar22 = uVar22 + 4;
+      piVar11 = piVar11 + 1;
+      puVar12 = puVar12 + 1;
+      uVar14 = uVar14 + 8;
+      lVar19 = lVar19 + -1;
+    } while (lVar19 != 0);
+  }
+  if (0 < (int)uVar26) {
+    auVar3 = ZEXT416(0);
+    auVar7._0_8_ = 0x3f7fff003f7fff00;
+    auVar7._8_4_ = 0x3f7fff00;
+    auVar7._12_4_ = 0x3f7fff00;
+    auVar8._0_8_ = 0xbf7fff00bf7fff00;
+    auVar8._8_4_ = 0xbf7fff00;
+    auVar8._12_4_ = 0xbf7fff00;
+    uVar30 = uVar26;
+    do {
+      puVar2 = puVar12 + 4;
+      pauVar4 = (undefined1 (*) [16])((uint)puVar12 & 0xfffffff0);
+      uVar6 = (uint)puVar12 & 0xf;
+      puVar12 = puVar12 + 4;
+      pauVar5 = (undefined1 (*) [16])((uint)piVar11 & 0xfffffff0);
+      uVar21 = (uint)piVar11 & 0xf;
+      piVar17 = piVar11 + 4;
+      piVar11 = piVar11 + 4;
+      auVar32 = vectorConvertFromSignedFixedPointWord
+                          (*pauVar4 << uVar6 * 8 |
+                           *(undefined1 (*) [16])((uint)puVar2 & 0xfffffff0) >>
+                           (0x10 - ((uint)puVar2 & 0xf)) * 8,0x10);
+      auVar31 = vectorConvertFromSignedFixedPointWord
+                          (*pauVar5 << uVar21 * 8 |
+                           *(undefined1 (*) [16])((uint)piVar17 & 0xfffffff0) >>
+                           (0x10 - ((uint)piVar17 & 0xf)) * 8,0);
+      auVar32 = vectorSubtractFloatingPoint
+                          (auVar3 | auVar3 << 0x20 | auVar3 << 0x40 | auVar3 << 0x60,auVar32);
+      auVar31 = vectorReciprocalEstimateFloatingPoint(auVar31);
+      auVar31 = vectorMultiplyAddFloatingPoint
+                          (auVar31,*(undefined1 (*) [16])((uint)uVar27 & 0xfffffff0),auVar32);
+      auVar31 = vectorMaximumFloatingPoint(auVar31,auVar8);
+      auVar31 = vectorMinimumFloatingPoint(auVar31,auVar7);
+      auVar31 = vectorConvertToSignedFixedPointWordSaturate(auVar31,0x10);
+      *(undefined1 (*) [16])((uint)uVar27 & 0xfffffff0) = auVar31;
+      uVar27 = uVar27 + 0x10;
+      uVar30 = uVar30 - 1;
+    } while (uVar30 != 0);
+  }
+  iVar29 = (int)uVar27;
+  lVar19 = (uVar26 & 0x7ffffff) * 0x20 + uVar14;
+  lVar13 = (uVar26 & 0xfffffff) * 0x10 + uVar22;
+  lVar20 = 0;
+  iVar10 = (int)lVar25;
+  if (3 < iVar10) {
+    do {
+      pfVar28 = (float *)uVar27;
+      iVar29 = (int)*pfVar28;
+      piVar17 = (int *)lVar13;
+      plVar15 = (longlong *)lVar19;
+      if (iVar29 == -0x80000000) {
+        *piVar17 = -*puVar12;
+      }
+      else if (iVar29 == 0x7fffffff) {
+        *piVar17 = 0xffff - *puVar12;
+      }
+      else {
+        lVar23 = ((longlong)iVar29 * 0xffff - *plVar15) / (longlong)*piVar11;
+        lVar24 = lVar9;
+        if ((-0xffff < lVar23) && (lVar24 = lVar23, 0xfffe < lVar23)) {
+          lVar24 = 0xffff;
+        }
+        *piVar17 = (int)lVar24;
+      }
+      iVar29 = (int)pfVar28[1];
+      if (iVar29 == -0x80000000) {
+        piVar17[1] = -puVar12[1];
+      }
+      else if (iVar29 == 0x7fffffff) {
+        piVar17[1] = 0xffff - puVar12[1];
+      }
+      else {
+        lVar23 = ((longlong)iVar29 * 0xffff - plVar15[1]) / (longlong)piVar11[1];
+        lVar24 = lVar9;
+        if ((-0xffff < lVar23) && (lVar24 = lVar23, 0xfffe < lVar23)) {
+          lVar24 = 0xffff;
+        }
+        piVar17[1] = (int)lVar24;
+      }
+      iVar29 = (int)pfVar28[2];
+      if (iVar29 == -0x80000000) {
+        piVar17[2] = -puVar12[2];
+      }
+      else if (iVar29 == 0x7fffffff) {
+        piVar17[2] = 0xffff - puVar12[2];
+      }
+      else {
+        lVar23 = ((longlong)iVar29 * 0xffff - plVar15[2]) / (longlong)piVar11[2];
+        lVar24 = lVar9;
+        if ((-0xffff < lVar23) && (lVar24 = lVar23, 0xfffe < lVar23)) {
+          lVar24 = 0xffff;
+        }
+        piVar17[2] = (int)lVar24;
+      }
+      iVar29 = (int)pfVar28[3];
+      if (iVar29 == -0x80000000) {
+        piVar17[3] = -puVar12[3];
+      }
+      else if (iVar29 == 0x7fffffff) {
+        piVar17[3] = 0xffff - puVar12[3];
+      }
+      else {
+        lVar23 = ((longlong)iVar29 * 0xffff - plVar15[3]) / (longlong)piVar11[3];
+        lVar24 = lVar9;
+        if ((-0xffff < lVar23) && (lVar24 = lVar23, 0xfffe < lVar23)) {
+          lVar24 = 0xffff;
+        }
+        piVar17[3] = (int)lVar24;
+      }
+      lVar20 = lVar20 + 4;
+      uVar27 = uVar27 + 0x10;
+      iVar29 = (int)uVar27;
+      lVar13 = lVar13 + 0x10;
+      piVar11 = piVar11 + 4;
+      puVar12 = puVar12 + 4;
+      lVar19 = lVar19 + 0x20;
+    } while ((int)lVar20 < iVar10 + -3);
+  }
+  if ((int)lVar20 < iVar10) {
+    lVar25 = lVar25 - lVar20;
+    iVar18 = (int)piVar11 - (int)puVar12;
+    iVar10 = (int)lVar13;
+    do {
+      piVar11 = (int *)lVar13;
+      iVar1 = (int)*(float *)((iVar29 - iVar10) + (int)piVar11);
+      if (iVar1 == -0x80000000) {
+        *piVar11 = -*puVar12;
+      }
+      else if (iVar1 == 0x7fffffff) {
+        *piVar11 = 0xffff - *puVar12;
+      }
+      else {
+        lVar24 = ((longlong)iVar1 * 0xffff - *(longlong *)lVar19) /
+                 (longlong)*(int *)((int)puVar12 + iVar18);
+        lVar20 = lVar9;
+        if ((-0xffff < lVar24) && (lVar20 = lVar24, 0xfffe < lVar24)) {
+          lVar20 = 0xffff;
+        }
+        *piVar11 = (int)lVar20;
+      }
+      lVar13 = lVar13 + 4;
+      puVar12 = puVar12 + 1;
+      lVar19 = lVar19 + 8;
+      lVar25 = lVar25 + -1;
+    } while (lVar25 != 0);
+  }
+  __restgprlr_23();
+  return;
 }
 
 
-// 82FA4BA0  Exp  (line unknown)
+// 82FA4BA0  ?Exp@CNeuralNet@Identity@@QAAHH@Z  (line unknown)
 
-/* public: int __cdecl Identity::CNeuralNet::Exp(int) */
-
-int __thiscall Identity::CNeuralNet::Exp(CNeuralNet *this,int param_1)
+ulonglong _Exp_CNeuralNet_Identity__QAAHH_Z(undefined8 param_1,int param_2)
 
 {
   int iVar1;
@@ -412,12 +832,12 @@ int __thiscall Identity::CNeuralNet::Exp(CNeuralNet *this,int param_1)
   undefined8 in_r0;
   ulonglong uVar4;
   
-  if (0 < param_1) {
+  if (0 < param_2) {
     trapWord(0x1f,in_r0,0x19);
   }
-  if (param_1 < 0) {
-    if (-param_1 < 0x90000) {
-      iVar1 = (param_1 * -0x100) / 9;
+  if (param_2 < 0) {
+    if (-param_2 < 0x90000) {
+      iVar1 = (param_2 * -0x100) / 9;
       iVar2 = (iVar1 >> 0x10) * 4;
       uVar3 = iVar1 >> 8 & 0xff;
       uVar4 = 0x10000 - (longlong)
@@ -427,7 +847,7 @@ int __thiscall Identity::CNeuralNet::Exp(CNeuralNet *this,int param_1)
     else {
       uVar4 = 0;
     }
-    return (int)(((uVar4 & 0xffff) << 0x10) / (0x10000 - uVar4 & 0xffffffff));
+    return ((uVar4 & 0xffff) << 0x10) / (0x10000 - uVar4 & 0xffffffff);
   }
   return 0x10000;
 }
@@ -435,54 +855,142 @@ int __thiscall Identity::CNeuralNet::Exp(CNeuralNet *this,int param_1)
 
 // 82FA4C30  ?Abs@CNeuralNet@Identity@@QAAPAHPAHHG@Z  (line unknown)
 
-/* WARNING: Control flow encountered bad instruction data */
-
-void _Abs_CNeuralNet_Identity__QAAPAHPAHHG_Z(void)
+void _Abs_CNeuralNet_Identity__QAAPAHPAHHG_Z
+               (undefined8 param_1,ulonglong param_2,uint param_3,uint param_4)
 
 {
-  undefined1 in_vs32 [16];
-  undefined1 in_vs36 [16];
+  ulonglong uVar1;
+  longlong lVar2;
+  uint uVar3;
+  ulonglong uVar4;
+  longlong lVar5;
+  undefined1 auVar6 [16];
+  undefined1 auVar7 [16];
+  undefined1 auVar8 [16];
+  undefined1 auVar9 [16];
   
-  altv300_21(in_vs32,in_vs36);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  auVar6._0_8_ = 0;
+  auVar6._8_8_ = param_2 & 0xf;
+  auVar7 = vectorConvertFromSignedFixedPointWord
+                     (*(undefined1 (*) [16])((uint)param_2 & 0xfffffff0) <<
+                      auVar6 * (undefined1  [16])0x8,0);
+  auVar6 = ZEXT416(0);
+  auVar6 = auVar6 | auVar6 << 0x20 | auVar6 << 0x40 | auVar6 << 0x60;
+  auVar9._0_8_ = CONCAT44(param_4,param_4) & 0xffff0000ffff;
+  auVar9._8_4_ = param_4 & 0xffff;
+  auVar9._12_4_ = param_4 & 0xffff;
+  auVar9 = vectorConvertFromSignedFixedPointWord(auVar9,0);
+  auVar8 = vectorReciprocalEstimateFloatingPoint(auVar9);
+  uVar1 = ((param_2 + 0xf & 0xfffffff0) - param_2 & 0xffffffff) >> 2;
+  uVar3 = param_3 - (int)uVar1;
+  uVar4 = ((ulonglong)param_3 & 0x3fffffff) * 4 + param_2;
+  lVar5 = (longlong)((int)uVar3 >> 2) + (ulonglong)((int)uVar3 < 0 && (uVar3 & 3) != 0);
+  lVar2 = uVar1 * 4 + param_2;
+  auVar9 = vectorMultiplyAddFloatingPoint(auVar8,auVar7,auVar6);
+  auVar7 = vectorSubtractFloatingPoint(auVar6,auVar9);
+  auVar9 = vectorMaximumFloatingPoint(auVar9,auVar7);
+  auVar9 = vectorConvertToSignedFixedPointWordSaturate(auVar9,0);
+  storeVectorLeftIndexed(auVar9,param_2);
+  if (0 < (int)lVar5) {
+    do {
+      auVar9 = vectorConvertFromSignedFixedPointWord
+                         (*(undefined1 (*) [16])((uint)lVar2 & 0xfffffff0),0);
+      auVar9 = vectorMultiplyAddFloatingPoint(auVar8,auVar9,auVar6);
+      auVar7 = vectorSubtractFloatingPoint(auVar6,auVar9);
+      auVar9 = vectorMaximumFloatingPoint(auVar9,auVar7);
+      auVar9 = vectorConvertToSignedFixedPointWordSaturate(auVar9,0);
+      *(undefined1 (*) [16])((uint)lVar2 & 0xfffffff0) = auVar9;
+      lVar2 = lVar2 + 0x10;
+      lVar5 = lVar5 + -1;
+    } while (lVar5 != 0);
+  }
+  auVar7._0_8_ = 0;
+  auVar7._8_8_ = uVar4 & 0xf;
+  auVar9 = vectorConvertFromSignedFixedPointWord
+                     (*(undefined1 (*) [16])((uint)uVar4 & 0xfffffff0) >>
+                      ((undefined1  [16])0x10 - auVar7) * (undefined1  [16])0x8,0);
+  auVar9 = vectorMultiplyAddFloatingPoint(auVar8,auVar9,auVar6);
+  auVar6 = vectorSubtractFloatingPoint(auVar6,auVar9);
+  auVar6 = vectorMaximumFloatingPoint(auVar9,auVar6);
+  auVar6 = vectorConvertToSignedFixedPointWordSaturate(auVar6,0);
+  storeVectorRightIndexed(auVar6,uVar4);
+  return;
 }
 
 
 // 82FA4CF0  ?Linear@CNeuralNet@Identity@@QAAPAHPAHHG@Z  (line unknown)
 
-/* WARNING: Control flow encountered bad instruction data */
-
-void _Linear_CNeuralNet_Identity__QAAPAHPAHHG_Z(void)
+void _Linear_CNeuralNet_Identity__QAAPAHPAHHG_Z
+               (undefined8 param_1,ulonglong param_2,uint param_3,uint param_4)
 
 {
-  undefined1 in_vs32 [16];
-  undefined1 in_vs36 [16];
+  ulonglong uVar1;
+  longlong lVar2;
+  uint uVar3;
+  ulonglong uVar4;
+  longlong lVar5;
+  undefined1 auVar6 [16];
+  undefined1 auVar7 [16];
+  undefined1 auVar8 [16];
+  undefined1 auVar9 [16];
   
-  altv300_21(in_vs32,in_vs36);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  auVar6._0_8_ = 0;
+  auVar6._8_8_ = param_2 & 0xf;
+  auVar7 = vectorConvertFromSignedFixedPointWord
+                     (*(undefined1 (*) [16])((uint)param_2 & 0xfffffff0) <<
+                      auVar6 * (undefined1  [16])0x8,0);
+  auVar6 = ZEXT416(0);
+  auVar6 = auVar6 | auVar6 << 0x20 | auVar6 << 0x40 | auVar6 << 0x60;
+  auVar9._0_8_ = CONCAT44(param_4,param_4) & 0xffff0000ffff;
+  auVar9._8_4_ = param_4 & 0xffff;
+  auVar9._12_4_ = param_4 & 0xffff;
+  auVar9 = vectorConvertFromSignedFixedPointWord(auVar9,0);
+  auVar8 = vectorReciprocalEstimateFloatingPoint(auVar9);
+  uVar1 = ((param_2 + 0xf & 0xfffffff0) - param_2 & 0xffffffff) >> 2;
+  uVar3 = param_3 - (int)uVar1;
+  uVar4 = ((ulonglong)param_3 & 0x3fffffff) * 4 + param_2;
+  lVar5 = (longlong)((int)uVar3 >> 2) + (ulonglong)((int)uVar3 < 0 && (uVar3 & 3) != 0);
+  lVar2 = uVar1 * 4 + param_2;
+  auVar9 = vectorMultiplyAddFloatingPoint(auVar8,auVar7,auVar6);
+  auVar9 = vectorConvertToSignedFixedPointWordSaturate(auVar9,0);
+  storeVectorLeftIndexed(auVar9,param_2);
+  if (0 < (int)lVar5) {
+    do {
+      auVar9 = vectorConvertFromSignedFixedPointWord
+                         (*(undefined1 (*) [16])((uint)lVar2 & 0xfffffff0),0);
+      auVar9 = vectorMultiplyAddFloatingPoint(auVar8,auVar9,auVar6);
+      auVar9 = vectorConvertToSignedFixedPointWordSaturate(auVar9,0);
+      *(undefined1 (*) [16])((uint)lVar2 & 0xfffffff0) = auVar9;
+      lVar2 = lVar2 + 0x10;
+      lVar5 = lVar5 + -1;
+    } while (lVar5 != 0);
+  }
+  auVar7._0_8_ = 0;
+  auVar7._8_8_ = uVar4 & 0xf;
+  auVar9 = vectorConvertFromSignedFixedPointWord
+                     (*(undefined1 (*) [16])((uint)uVar4 & 0xfffffff0) >>
+                      ((undefined1  [16])0x10 - auVar7) * (undefined1  [16])0x8,0);
+  auVar6 = vectorMultiplyAddFloatingPoint(auVar8,auVar9,auVar6);
+  auVar6 = vectorConvertToSignedFixedPointWordSaturate(auVar6,0);
+  storeVectorRightIndexed(auVar6,uVar4);
+  return;
 }
 
 
-// 82FA4D98  Sigmoid  (line unknown)
+// 82FA4D98  ?Sigmoid@CNeuralNet@Identity@@QAAPAHPAHHG@Z  (line unknown)
 
-/* public: int * __cdecl Identity::CNeuralNet::Sigmoid(int *,int,unsigned short) */
-
-int * __thiscall
-Identity::CNeuralNet::Sigmoid(CNeuralNet *this,int *param_1,int param_2,ushort param_3)
+void _Sigmoid_CNeuralNet_Identity__QAAPAHPAHHG_Z
+               (undefined8 param_1,uint *param_2,longlong param_3,uint param_4)
 
 {
   bool bVar1;
   int iVar2;
   int iVar3;
   uint uVar4;
-  longlong lVar5;
   
-  lVar5 = (longlong)param_2;
-  if (0 < param_2) {
+  if (0 < (int)param_3) {
     do {
-      iVar3 = *param_1 / (int)(uint)param_3;
+      iVar3 = (int)*param_2 / (int)(param_4 & 0xffff);
       bVar1 = -1 < iVar3;
       if (!bVar1) {
         iVar3 = -iVar3;
@@ -500,23 +1008,21 @@ Identity::CNeuralNet::Sigmoid(CNeuralNet *this,int *param_1,int param_2,ushort p
       else {
         uVar4 = -(uint)bVar1 & 0x10000;
       }
-      *param_1 = uVar4;
-      param_1 = param_1 + 1;
-      lVar5 = lVar5 + -1;
-    } while (lVar5 != 0);
+      *param_2 = uVar4;
+      param_2 = param_2 + 1;
+      param_3 = param_3 + -1;
+    } while (param_3 != 0);
   }
-  return param_1;
+  return;
 }
 
 
-// 82FA4E58  GetInputBuffer  (line unknown)
+// 82FA4E58  ?GetInputBuffer@CNeuralNet@Identity@@QAAPAHXZ  (line unknown)
 
-/* public: int * __cdecl Identity::CNeuralNet::GetInputBuffer(void) */
-
-int * __thiscall Identity::CNeuralNet::GetInputBuffer(CNeuralNet *this)
+undefined4 _GetInputBuffer_CNeuralNet_Identity__QAAPAHXZ(int param_1)
 
 {
-  return *(int **)(this + 8);
+  return *(undefined4 *)(param_1 + 8);
 }
 
 
@@ -570,11 +1076,86 @@ undefined4 * __0CNeuralNet_Identity__QAA_XZ(undefined4 *param_1)
 
 // 82FA4F60  ?SoftMax@CNeuralNet@Identity@@QAAPAHPAHHGPAI@Z  (line unknown)
 
-void _SoftMax_CNeuralNet_Identity__QAAPAHPAHHGPAI_Z(void)
+void _SoftMax_CNeuralNet_Identity__QAAPAHPAHHGPAI_Z
+               (undefined8 param_1,longlong param_2,longlong param_3,ulonglong param_4,uint *param_5
+               )
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_26();
+  int iVar1;
+  undefined8 uVar2;
+  int iVar3;
+  int *piVar4;
+  uint uVar5;
+  uint uVar6;
+  longlong lVar7;
+  longlong lVar8;
+  longlong lVar9;
+  int iVar10;
+  
+  uVar2 = __savegprlr_26();
+  uVar5 = (uint)param_4;
+  iVar3 = (int)param_3;
+  piVar4 = (int *)param_2;
+  if (iVar3 == 1) {
+    *param_5 = (uint)(0.0 < (float)(longlong)*piVar4);
+    _Sigmoid_CNeuralNet_Identity__QAAPAHPAHHG_Z(uVar2,param_2,1);
+    iVar3 = (*piVar4 * 10000) / 0xffff;
+    piVar4[1] = iVar3;
+    *piVar4 = (int)&DAT_00002710 - iVar3;
+  }
+  else {
+    if ((param_4 & 0xffff) == 0) {
+      uVar5 = 1;
+    }
+    iVar10 = 0;
+    iVar1 = *piVar4 / (int)(uVar5 & 0xffff);
+    lVar8 = (longlong)iVar1;
+    *piVar4 = iVar1;
+    if (param_5 != (uint *)0x0) {
+      *param_5 = 0;
+    }
+    uVar6 = 1;
+    if (1 < iVar3) {
+      lVar9 = param_3 + -1;
+      lVar7 = param_2;
+      do {
+        lVar7 = lVar7 + 4;
+        iVar1 = *(int *)lVar7 / (int)(uVar5 & 0xffff);
+        *(int *)lVar7 = iVar1;
+        if (((int)lVar8 < iVar1) && (lVar8 = (longlong)iVar1, param_5 != (uint *)0x0)) {
+          *param_5 = uVar6;
+        }
+        uVar6 = uVar6 + 1;
+        lVar9 = lVar9 + -1;
+      } while (lVar9 != 0);
+    }
+    if (0 < iVar3) {
+      lVar7 = param_2 + -4;
+      lVar9 = param_3;
+      do {
+        iVar3 = _Exp_CNeuralNet_Identity__QAAHH_Z
+                          (uVar2,(ulonglong)*(uint *)((int)lVar7 + 4) - lVar8);
+        lVar9 = lVar9 + -1;
+        lVar7 = lVar7 + 4;
+        *(int *)lVar7 = iVar3;
+        iVar10 = iVar3 + iVar10;
+      } while (lVar9 != 0);
+      if (0 < iVar10) {
+        lVar8 = param_2 + -4;
+        do {
+          iVar3 = (int)lVar8;
+          lVar8 = lVar8 + 4;
+          *(int *)lVar8 = (*(int *)(iVar3 + 4) * 10000) / iVar10;
+          param_3 = param_3 + -1;
+        } while (param_3 != 0);
+        goto LAB_82fa50b8;
+      }
+    }
+    param_2 = 0;
+  }
+LAB_82fa50b8:
+  __restgprlr_26(param_2);
+  return;
 }
 
 
@@ -650,115 +1231,251 @@ void __1CNeuralNet_Identity__QAA_XZ(undefined4 *param_1)
 
 // 82FA5220  ?TxferLayer@CNeuralNet@Identity@@QAAPAHW4tagTXF_TYPE@2@PAHHGPAI@Z  (line unknown)
 
-void _TxferLayer_CNeuralNet_Identity__QAAPAHW4tagTXF_TYPE_2_PAHHGPAI_Z(void)
+void _TxferLayer_CNeuralNet_Identity__QAAPAHW4tagTXF_TYPE_2_PAHHGPAI_Z
+               (undefined8 param_1,undefined4 param_2,longlong param_3,ulonglong param_4,
+               undefined8 param_5,undefined8 param_6)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  undefined8 uVar1;
+  ulonglong uVar2;
+  
+  uVar1 = __savegprlr_27();
+  switch(param_2) {
+  case 0:
+    _Linear_CNeuralNet_Identity__QAAPAHPAHHG_Z(uVar1,param_3,param_4,param_5);
+    __restgprlr_27();
+    return;
+  default:
+    _Sigmoid_CNeuralNet_Identity__QAAPAHPAHHG_Z(uVar1,param_3,param_4,param_5);
+    __restgprlr_27();
+    return;
+  case 4:
+    _SoftMax_CNeuralNet_Identity__QAAPAHPAHHGPAI_Z(uVar1,param_3,param_4,param_5,param_6);
+    __restgprlr_27();
+    return;
+  case 10:
+    _Abs_CNeuralNet_Identity__QAAPAHPAHHG_Z(uVar1,param_3,param_4,param_5);
+    __restgprlr_27();
+    return;
+  case 0xb:
+    uVar2 = (longlong)((int)param_4 >> 1) + (ulonglong)((int)param_4 < 0 && (param_4 & 1) != 0);
+    _SoftMax_CNeuralNet_Identity__QAAPAHPAHHGPAI_Z(uVar1,param_3,uVar2,param_5,param_6);
+    _SoftMax_CNeuralNet_Identity__QAAPAHPAHHGPAI_Z
+              (uVar1,(uVar2 & 0x3fffffff) * 4 + param_3,uVar2,param_5,param_6);
+    __restgprlr_27();
+    return;
+  }
 }
 
 
 // 82FA5338  ?Run@CNeuralNet@Identity@@QAAPAHPAI@Z  (line unknown)
 
-/* WARNING: Control flow encountered bad instruction data */
-
 void _Run_CNeuralNet_Identity__QAAPAHPAI_Z(undefined8 param_1,undefined8 param_2)
 
 {
-  ushort uVar1;
+  bool bVar1;
   ushort uVar2;
-  ushort *puVar3;
-  int iVar4;
-  int *piVar5;
-  ulonglong uVar6;
-  int *piVar7;
+  short sVar3;
+  ushort *puVar4;
+  int iVar5;
+  int iVar6;
+  uint uVar7;
+  int iVar9;
   ulonglong uVar8;
-  short *psVar10;
-  ulonglong uVar9;
-  uint uVar11;
-  uint uVar12;
-  undefined4 *puVar13;
-  int iVar14;
+  ulonglong uVar10;
+  ulonglong uVar11;
+  short *psVar12;
+  ulonglong uVar13;
+  ulonglong uVar14;
   int *piVar15;
-  int iVar16;
-  ushort *puVar17;
-  int iVar18;
-  longlong lVar19;
-  undefined1 in_vs32 [16];
-  undefined1 in_vs43 [16];
+  ulonglong uVar16;
+  ulonglong uVar17;
+  ulonglong uVar18;
+  ulonglong uVar19;
+  undefined4 *puVar20;
+  int iVar21;
+  ulonglong uVar22;
+  int iVar23;
+  ushort *puVar24;
+  int iVar25;
+  longlong lVar26;
+  ulonglong uVar27;
+  undefined1 auVar28 [16];
+  undefined1 auVar29 [16];
+  undefined1 auVar30 [16];
+  undefined1 auVar31 [16];
+  undefined1 auVar32 [16];
   
-  iVar4 = __savegprlr_16();
-  piVar7 = *(int **)(iVar4 + 8);
-  if (piVar7 == (int *)0x0) {
+  iVar9 = __savegprlr_16();
+  uVar17 = (ulonglong)*(uint *)(iVar9 + 8);
+  if (uVar17 == 0) {
     __restgprlr_16(0);
     return;
   }
-  puVar3 = *(ushort **)(iVar4 + 0x2c);
-  uVar8 = (ulonglong)*(uint *)(iVar4 + 0x98);
-  uVar1 = *(ushort *)(iVar4 + 0x14);
-  uVar2 = *puVar3;
+  puVar4 = *(ushort **)(iVar9 + 0x2c);
+  uVar19 = (ulonglong)*(uint *)(iVar9 + 0x98);
+  uVar2 = *(ushort *)(iVar9 + 0x14);
+  uVar13 = (ulonglong)*puVar4;
+  uVar16 = uVar13 * 4 + uVar17;
   _ScaleInputs_CNeuralNet_Identity__QAAXXZ();
-  if (1 < uVar1) {
-    puVar13 = (undefined4 *)(iVar4 + 0x54);
-    lVar19 = (ulonglong)uVar1 - 1;
-    puVar17 = puVar3;
-    piVar15 = piVar7 + uVar2;
+  if (1 < uVar2) {
+    puVar20 = (undefined4 *)(iVar9 + 0x54);
+    lVar26 = (ulonglong)uVar2 - 1;
+    uVar22 = uVar16;
+    puVar24 = puVar4;
     do {
-      puVar13 = puVar13 + 1;
-      XMemCpy(piVar15,*puVar13,(ulonglong)puVar17[1] << 2);
-      puVar17 = puVar17 + 1;
-      lVar19 = lVar19 + -1;
-      piVar15 = piVar15 + *puVar17;
-    } while (lVar19 != 0);
+      puVar20 = puVar20 + 1;
+      XMemCpy(uVar22,*puVar20,(ulonglong)puVar24[1] << 2);
+      puVar24 = puVar24 + 1;
+      lVar26 = lVar26 + -1;
+      uVar22 = (ulonglong)*puVar24 * 4 + uVar22;
+    } while (lVar26 != 0);
   }
-  iVar14 = 1;
-  if (1 < uVar1) {
-    iVar16 = 4;
-    iVar18 = 2;
-    uVar11 = (uint)uVar2;
-    piVar5 = piVar7 + uVar2;
-    piVar15 = piVar7;
+  iVar21 = 1;
+  uVar22 = uVar17;
+  if (1 < uVar2) {
+    iVar23 = 4;
+    iVar25 = 2;
+    uVar18 = uVar17;
     do {
-      piVar7 = piVar5;
-      uVar12 = (uint)*(ushort *)(iVar18 + (int)puVar3);
-      uVar6 = (ulonglong)*(uint *)(iVar16 + iVar4 + 0x74);
-      piVar5 = piVar15 + uVar11;
-      for (; piVar15 < piVar5; piVar15 = piVar15 + 1) {
-        psVar10 = (short *)uVar8;
-        dataCacheBlockTouch(uVar8 + 0x80);
-        dataCacheBlockTouch(uVar6 + 0x80);
-        if (*piVar15 != 0) {
-          altv207_13(in_vs32,in_vs43);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-          halt_baddata();
-        }
+      uVar22 = uVar16;
+      lVar26 = uVar13 * 4;
+      uVar13 = (ulonglong)*(ushort *)(iVar25 + (int)puVar4);
+      uVar16 = (ulonglong)*(uint *)(iVar23 + iVar9 + 0x74);
+      uVar8 = lVar26 + uVar18;
+      if ((uVar18 & 0xffffffff) < (uVar8 & 0xffffffff)) {
         do {
-          uVar9 = uVar8;
-          uVar8 = uVar9 + 6;
-          uVar6 = (((ulonglong)*(ushort *)((int)uVar9 + 4) - (ulonglong)*(ushort *)((int)uVar9 + 2))
-                   + 1 & 0x7fffffff) * 2 + uVar6;
-        } while (*psVar10 == *(short *)uVar8);
-        dataCacheBlockFlush(uVar9 - 0x7a);
-        dataCacheBlockFlush(uVar6 - 0x80);
+          sVar3 = *(short *)uVar19;
+          iVar5 = *(int *)uVar18;
+          dataCacheBlockTouch(uVar19 + 0x80);
+          dataCacheBlockTouch(uVar16 + 0x80);
+          if (iVar5 == 0) {
+            do {
+              iVar5 = (int)uVar19;
+              uVar19 = uVar19 + 6;
+              uVar16 = (((ulonglong)*(ushort *)(iVar5 + 4) - (ulonglong)*(ushort *)(iVar5 + 2)) + 1
+                       & 0x7fffffff) * 2 + uVar16;
+            } while (sVar3 == *(short *)uVar19);
+          }
+          else {
+            auVar28._0_4_ = iVar5;
+            auVar28._4_4_ = iVar5;
+            auVar28._8_4_ = iVar5;
+            auVar28._12_4_ = iVar5;
+            auVar28 = vectorConvertFromSignedFixedPointWord(auVar28,0x10);
+            do {
+              uVar14 = (ulonglong)*(ushort *)((int)uVar19 + 2);
+              uVar10 = (ulonglong)*(ushort *)((int)uVar19 + 4);
+              if (uVar14 <= uVar10) {
+                uVar11 = (uVar10 - uVar14) + 1;
+                uVar14 = uVar14 * 4 + uVar17;
+                uVar10 = uVar10 * 4 + uVar17;
+                if ((uVar11 & 0xffffffff) < 0xb) {
+                  if ((uVar16 & 3) != 0) {
+                    psVar12 = (short *)uVar16;
+                    uVar16 = uVar16 + 2;
+                    *(int *)uVar14 = *psVar12 * iVar5 + *(int *)uVar14;
+                    uVar14 = uVar14 + 4;
+                  }
+                  piVar15 = (int *)uVar14;
+                  bVar1 = (uVar14 & 0xffffffff) == (uVar10 & 0xffffffff);
+                  if ((uVar14 & 0xffffffff) < (uVar10 & 0xffffffff)) {
+                    do {
+                      iVar6 = *(int *)uVar16;
+                      uVar16 = uVar16 + 4;
+                      piVar15 = (int *)uVar14;
+                      *piVar15 = (iVar6 >> 0x10) * iVar5 + *piVar15;
+                      piVar15[1] = (short)iVar6 * iVar5 + piVar15[1];
+                      uVar14 = uVar14 + 8;
+                      piVar15 = (int *)uVar14;
+                    } while ((uVar14 & 0xffffffff) < (uVar10 & 0xffffffff));
+                    bVar1 = (uVar14 & 0xffffffff) == (uVar10 & 0xffffffff);
+                  }
+                  if (bVar1) {
+                    psVar12 = (short *)uVar16;
+                    uVar16 = uVar16 + 2;
+                    *piVar15 = *psVar12 * iVar5 + *piVar15;
+                  }
+                }
+                else {
+                  dataCacheBlockTouch(uVar14 + 0x80);
+                  uVar10 = ((uVar14 + 0xf & 0xfffffff0) - uVar14 & 0xffffffff) >> 2;
+                  uVar11 = uVar11 - uVar10;
+                  uVar27 = (uVar11 & 0xffffffff) >> 3;
+                  uVar11 = uVar11 & 7;
+                  for (; uVar10 != 0; uVar10 = uVar10 - 1) {
+                    psVar12 = (short *)uVar16;
+                    uVar16 = uVar16 + 2;
+                    *(int *)uVar14 = *psVar12 * iVar5 + *(int *)uVar14;
+                    uVar14 = uVar14 + 4;
+                  }
+                  for (; uVar27 != 0; uVar27 = uVar27 - 1) {
+                    uVar10 = uVar16 + 0x10;
+                    auVar29._0_8_ = 0;
+                    auVar29._8_8_ = uVar10 & 0xf;
+                    uVar7 = (uint)uVar16;
+                    auVar31._0_8_ = 0;
+                    auVar31._8_8_ = uVar16 & 0xf;
+                    uVar16 = uVar16 + 0x10;
+                    auVar32 = *(undefined1 (*) [16])(uVar7 & 0xfffffff0) <<
+                              auVar31 * (undefined1  [16])0x8 |
+                              *(undefined1 (*) [16])((uint)uVar10 & 0xfffffff0) >>
+                              ((undefined1  [16])0x10 - auVar29) * (undefined1  [16])0x8;
+                    uVar7 = (uint)uVar14;
+                    auVar29 = vectorConvertFromSignedFixedPointWord
+                                        (*(undefined1 (*) [16])(uVar7 & 0xfffffff0),0x10);
+                    auVar30 = vectorConvertFromSignedFixedPointWord
+                                        (*(undefined1 (*) [16])(uVar7 + 0x10 & 0xfffffff0),0x10);
+                    auVar31 = vectorUnpackHighSignedByte(auVar32);
+                    auVar32 = vectorUnpackLowSignedByte(auVar32);
+                    auVar31 = vectorConvertFromSignedFixedPointWord(auVar31,0);
+                    auVar32 = vectorConvertFromSignedFixedPointWord(auVar32,0);
+                    auVar31 = vectorMultiplyAddFloatingPoint(auVar31,auVar28,auVar29);
+                    auVar29 = vectorMultiplyAddFloatingPoint(auVar32,auVar28,auVar30);
+                    auVar32 = vectorConvertToSignedFixedPointWordSaturate(auVar31,0x10);
+                    auVar31 = vectorConvertToSignedFixedPointWordSaturate(auVar29,0x10);
+                    *(undefined1 (*) [16])(uVar7 & 0xfffffff0) = auVar32;
+                    *(undefined1 (*) [16])(uVar7 + 0x10 & 0xfffffff0) = auVar31;
+                    uVar14 = uVar14 + 0x20;
+                  }
+                  if (uVar11 != 0) {
+                    lVar26 = uVar14 - 4;
+                    do {
+                      psVar12 = (short *)uVar16;
+                      uVar16 = uVar16 + 2;
+                      iVar6 = (int)lVar26;
+                      lVar26 = lVar26 + 4;
+                      *(int *)lVar26 = *psVar12 * iVar5 + *(int *)(iVar6 + 4);
+                      uVar11 = uVar11 - 1;
+                    } while (uVar11 != 0);
+                  }
+                }
+              }
+              uVar19 = uVar19 + 6;
+            } while (sVar3 == *(short *)uVar19);
+          }
+          dataCacheBlockFlush(uVar19 - 0x80);
+          dataCacheBlockFlush(uVar16 - 0x80);
+          uVar18 = uVar18 + 4;
+        } while ((uVar18 & 0xffffffff) < (uVar8 & 0xffffffff));
       }
-      if (iVar14 != uVar1 - 1) {
+      if (iVar21 != uVar2 - 1) {
         _TxferLayer_CNeuralNet_Identity__QAAPAHW4tagTXF_TYPE_2_PAHHGPAI_Z
-                  (iVar4,*(undefined4 *)(*(int *)(iVar4 + 0x1c) + iVar16),piVar7,uVar12,
-                   *(undefined2 *)(*(int *)(iVar4 + 0x34) + iVar18),0);
+                  (iVar9,*(undefined4 *)(*(int *)(iVar9 + 0x1c) + iVar23),uVar22,uVar13,
+                   *(undefined2 *)(*(int *)(iVar9 + 0x34) + iVar25),0);
       }
-      iVar14 = iVar14 + 1;
-      iVar18 = iVar18 + 2;
-      iVar16 = iVar16 + 4;
-      uVar11 = uVar12;
-      piVar5 = piVar7 + uVar12;
-      piVar15 = piVar7;
-    } while (iVar14 < (int)(uint)uVar1);
+      iVar21 = iVar21 + 1;
+      iVar25 = iVar25 + 2;
+      iVar23 = iVar23 + 4;
+      uVar16 = uVar13 * 4 + uVar22;
+      uVar18 = uVar22;
+    } while (iVar21 < (int)(uint)uVar2);
   }
   _TxferLayer_CNeuralNet_Identity__QAAPAHW4tagTXF_TYPE_2_PAHHGPAI_Z
-            (iVar4,*(undefined4 *)((uint)uVar1 * 4 + *(int *)(iVar4 + 0x1c) + -4),piVar7,
-             *(undefined2 *)((uint)uVar1 * 2 + *(int *)(iVar4 + 0x2c) + -2),
-             *(undefined2 *)(*(int *)(iVar4 + 0x34) + (uint)uVar1 * 2 + -2),param_2);
-  __restgprlr_16(piVar7);
+            (iVar9,*(undefined4 *)((uint)uVar2 * 4 + *(int *)(iVar9 + 0x1c) + -4),uVar22,
+             *(undefined2 *)((uint)uVar2 * 2 + *(int *)(iVar9 + 0x2c) + -2),
+             *(undefined2 *)(*(int *)(iVar9 + 0x34) + (uint)uVar2 * 2 + -2),param_2);
+  __restgprlr_16(uVar22);
   return;
 }
 
@@ -782,10 +1499,56 @@ void _Run_CNeuralNet_Identity__QAAPAHPBHPAI_Z(int param_1,void *param_2,undefine
 
 // 82FA5740  ?Classify@CNeuralNet@Identity@@UAAJPBHKPAKPAMK@Z  (line unknown)
 
-void _Classify_CNeuralNet_Identity__UAAJPBHKPAKPAMK_Z(void)
+void _Classify_CNeuralNet_Identity__UAAJPBHKPAKPAMK_Z
+               (undefined8 param_1,undefined8 param_2,ulonglong param_3,undefined4 *param_4,
+               ulonglong param_5,ulonglong param_6)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  int iVar1;
+  int iVar5;
+  undefined8 uVar2;
+  int iVar6;
+  ulonglong uVar3;
+  ulonglong uVar4;
+  ulonglong uVar7;
+  double dVar8;
+  longlong local_40 [8];
+  
+  iVar5 = __savegprlr_27();
+  if (param_4 != (undefined4 *)0x0) {
+    uVar7 = 0;
+    if ((*(int *)(iVar5 + 8) != 0) && (*(short *)(iVar5 + 0x14) != 0)) {
+      uVar7 = (ulonglong)**(ushort **)(iVar5 + 0x2c);
+    }
+    if ((param_3 & 0xffffffff) == uVar7) {
+      iVar6 = _Run_CNeuralNet_Identity__QAAPAHPBHPAI_Z(iVar5,param_2,local_40);
+      *param_4 = local_40[0]._0_4_;
+      if ((iVar6 != 0) && ((param_5 & 0xffffffff) != 0)) {
+        uVar7 = 0;
+        iVar1 = (int)param_5;
+        dVar8 = 9.999999747378752e-05;
+        while( true ) {
+          uVar3 = _GetOutputCount_CNeuralNet_Identity__QAAIXZ(iVar5);
+          uVar4 = param_6;
+          if ((uVar3 & 0xffffffff) <= (param_6 & 0xffffffff)) {
+            uVar4 = _GetOutputCount_CNeuralNet_Identity__QAAIXZ(iVar5);
+          }
+          if ((uVar4 & 0xffffffff) <= (uVar7 & 0xffffffff)) break;
+          if ((uVar7 & 0xffffffff) < (param_6 & 0xffffffff)) {
+            local_40[0] = (longlong)*(int *)((iVar6 - iVar1) + (int)(float *)param_5);
+            *(float *)param_5 = (float)((double)local_40[0] * dVar8);
+          }
+          uVar7 = uVar7 + 1;
+          param_5 = param_5 + 4;
+        }
+      }
+      uVar2 = 0;
+      goto LAB_82fa5830;
+    }
+  }
+  uVar2 = 0xffffffff80070057;
+LAB_82fa5830:
+  __restgprlr_27(uVar2);
+  return;
 }
 

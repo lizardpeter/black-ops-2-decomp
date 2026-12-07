@@ -44,21 +44,33 @@ void FFT_Init(int param_1,int param_2)
 
 // 82987548  FFT  (line unknown)
 
-/* WARNING: Control flow encountered bad instruction data */
-
-void FFT(uint param_1,uint param_2,uint param_3,int param_4,undefined4 param_5)
+void FFT(uint param_1,uint param_2,uint param_3,int param_4,int param_5)
 
 {
-  uint uVar1;
+  undefined4 uVar1;
+  undefined4 uVar2;
+  undefined4 uVar3;
+  undefined4 uVar4;
+  undefined4 uVar5;
+  undefined4 uVar6;
+  undefined4 uVar7;
+  undefined4 uVar8;
+  uint uVar9;
+  undefined1 (*pauVar10) [16];
+  undefined1 (*pauVar11) [16];
+  undefined4 *puVar12;
+  undefined1 auVar13 [16];
   undefined8 in_r0;
-  char cVar2;
-  undefined1 in_vs32 [16];
-  undefined1 in_vs42 [16];
+  char cVar14;
+  int iVar15;
+  undefined1 auVar16 [16];
+  undefined1 auVar17 [16];
+  undefined1 auVar18 [16];
   uint uStack00000014;
   uint uStack0000001c;
   uint uStack00000024;
   int iStack0000002c;
-  undefined4 uStack00000034;
+  int iStack00000034;
   uint local_c20;
   float afStack_bf0 [256];
   uint local_7f0;
@@ -67,7 +79,8 @@ void FFT(uint param_1,uint param_2,uint param_3,int param_4,undefined4 param_5)
   int local_770;
   uint local_76c;
   int local_768;
-  float afStack_760 [260];
+  float afStack_760 [256];
+  uint local_360;
   float local_350;
   float local_34c;
   float local_348;
@@ -76,30 +89,46 @@ void FFT(uint param_1,uint param_2,uint param_3,int param_4,undefined4 param_5)
   float local_33c;
   float local_338;
   float local_334;
+  undefined4 local_140;
+  undefined4 uStack_13c;
+  undefined4 uStack_138;
+  undefined4 uStack_134;
+  undefined4 local_100;
+  undefined4 uStack_fc;
+  undefined4 uStack_f8;
+  undefined4 uStack_f4;
+  undefined4 local_c0;
+  undefined4 uStack_bc;
+  undefined4 uStack_b8;
+  undefined4 uStack_b4;
+  undefined4 local_80;
+  undefined4 uStack_7c;
+  undefined4 uStack_78;
+  undefined4 uStack_74;
   
   uStack00000014 = param_1;
   uStack0000001c = param_2;
   uStack00000024 = param_3;
   iStack0000002c = param_4;
-  uStack00000034 = param_5;
+  iStack00000034 = param_5;
   if (((param_1 & 0xf) != 0) &&
-     (cVar2 = Assert_MyHandler(0xffffffff820ea454,0x128,0,0xffffffff820ea4b8,0xffffffff8200143a),
-     cVar2 == '\0')) {
+     (cVar14 = Assert_MyHandler(0xffffffff820ea454,0x128,0,0xffffffff820ea4b8,0xffffffff8200143a),
+     cVar14 == '\0')) {
     trapWord(0x1f,in_r0,0x16);
   }
   if (((uStack0000001c & 0xf) != 0) &&
-     (cVar2 = Assert_MyHandler(0xffffffff820ea454,0x129,0,0xffffffff820ea49c,0xffffffff8200143a),
-     cVar2 == '\0')) {
+     (cVar14 = Assert_MyHandler(0xffffffff820ea454,0x129,0,0xffffffff820ea49c,0xffffffff8200143a),
+     cVar14 == '\0')) {
     trapWord(0x1f,in_r0,0x16);
   }
-  uVar1 = 1 << (uStack00000024 & 0x3f);
-  if (((uVar1 & 3) != 0) &&
-     (cVar2 = Assert_MyHandler(0xffffffff820ea454,0x12d,0,0xffffffff820ea488,0xffffffff820d20e0,
-                               uVar1), cVar2 == '\0')) {
+  uVar9 = 1 << (uStack00000024 & 0x3f);
+  if (((uVar9 & 3) != 0) &&
+     (cVar14 = Assert_MyHandler(0xffffffff820ea454,0x12d,0,0xffffffff820ea488,0xffffffff820d20e0,
+                                uVar9), cVar14 == '\0')) {
     trapWord(0x1f,in_r0,0x16);
   }
   local_7f0 = 8 - uStack00000024;
-  for (local_c20 = 0; local_c20 < uVar1; local_c20 = local_c20 + 4) {
+  for (local_c20 = 0; local_c20 < uVar9; local_c20 = local_c20 + 4) {
     local_768 = *(int *)(iStack0000002c + local_c20 * 4) >> (local_7f0 & 0x3f);
     local_770 = *(int *)(iStack0000002c + (local_c20 + 1) * 4) >> (local_7f0 & 0x3f);
     local_798 = *(int *)(iStack0000002c + (local_c20 + 2) * 4) >> (local_7f0 & 0x3f);
@@ -113,7 +142,7 @@ void FFT(uint param_1,uint param_2,uint param_3,int param_4,undefined4 param_5)
     afStack_760[local_798] = *(float *)(uStack0000001c + (local_c20 + 2) * 4);
     afStack_760[local_79c] = *(float *)(uStack0000001c + (local_c20 + 3) * 4);
   }
-  for (local_c20 = 0; local_c20 < uVar1; local_c20 = local_c20 + 4) {
+  for (local_c20 = 0; local_c20 < uVar9; local_c20 = local_c20 + 4) {
     local_340 = afStack_bf0[local_c20] + afStack_bf0[local_c20 + 1];
     local_33c = afStack_bf0[local_c20] - afStack_bf0[local_c20 + 1];
     local_338 = afStack_bf0[local_c20 + 2] + afStack_bf0[local_c20 + 3];
@@ -132,15 +161,90 @@ void FFT(uint param_1,uint param_2,uint param_3,int param_4,undefined4 param_5)
     *(float *)(uStack0000001c + (local_c20 + 3) * 4) = local_34c - local_334;
   }
   local_76c = 4;
-  while( true ) {
-    if (uVar1 <= local_76c) {
-      return;
+  local_7f0 = 5;
+  while (local_76c < uVar9) {
+    for (local_360 = 0; local_360 < local_76c; local_360 = local_360 + 4) {
+      uVar5 = *(undefined4 *)(iStack00000034 + (local_360 << (local_7f0 & 0x3f)) * 8);
+      uVar6 = *(undefined4 *)(iStack00000034 + (local_360 + 1 << (local_7f0 & 0x3f)) * 8);
+      uVar7 = *(undefined4 *)(iStack00000034 + (local_360 + 2 << (local_7f0 & 0x3f)) * 8);
+      uVar8 = *(undefined4 *)(iStack00000034 + (local_360 + 3 << (local_7f0 & 0x3f)) * 8);
+      uVar1 = *(undefined4 *)(iStack00000034 + (local_360 << (local_7f0 & 0x3f)) * 8 + 4);
+      uVar2 = *(undefined4 *)(iStack00000034 + (local_360 + 1 << (local_7f0 & 0x3f)) * 8 + 4);
+      uVar3 = *(undefined4 *)(iStack00000034 + (local_360 + 2 << (local_7f0 & 0x3f)) * 8 + 4);
+      uVar4 = *(undefined4 *)(iStack00000034 + (local_360 + 3 << (local_7f0 & 0x3f)) * 8 + 4);
+      for (local_c20 = local_360; local_c20 < uVar9; local_c20 = local_c20 + local_76c * 2) {
+        iVar15 = local_c20 + local_76c;
+        pauVar10 = (undefined1 (*) [16])(uStack00000014 + iVar15 * 4 & 0xfffffff0);
+        pauVar11 = (undefined1 (*) [16])(uStack0000001c + iVar15 * 4 & 0xfffffff0);
+        auVar16._0_4_ = uVar5;
+        auVar16._4_4_ = uVar6;
+        auVar16._8_4_ = uVar7;
+        auVar16._12_4_ = uVar8;
+        auVar17 = vectorMultiplyFloatingPoint(auVar16,*pauVar10);
+        auVar18._0_4_ = uVar1;
+        auVar18._4_4_ = uVar2;
+        auVar18._8_4_ = uVar3;
+        auVar18._12_4_ = uVar4;
+        auVar16 = vectorMultiplyFloatingPoint(auVar18,*pauVar11);
+        auVar16 = vectorSubtractFloatingPoint(auVar17,auVar16);
+        auVar17._0_4_ = uVar5;
+        auVar17._4_4_ = uVar6;
+        auVar17._8_4_ = uVar7;
+        auVar17._12_4_ = uVar8;
+        auVar17 = vectorMultiplyFloatingPoint(auVar17,*pauVar11);
+        auVar13._0_4_ = uVar1;
+        auVar13._4_4_ = uVar2;
+        auVar13._8_4_ = uVar3;
+        auVar13._12_4_ = uVar4;
+        auVar18 = vectorMultiplyFloatingPoint(auVar13,*pauVar10);
+        auVar17 = vectorAddFloatingPoint(auVar17,auVar18);
+        pauVar10 = (undefined1 (*) [16])(uStack00000014 + local_c20 * 4 & 0xfffffff0);
+        pauVar11 = (undefined1 (*) [16])(uStack0000001c + local_c20 * 4 & 0xfffffff0);
+        auVar18 = vectorSubtractFloatingPoint(*pauVar10,auVar16);
+        local_140 = auVar18._0_4_;
+        uStack_13c = auVar18._4_4_;
+        uStack_138 = auVar18._8_4_;
+        uStack_134 = auVar18._12_4_;
+        auVar18 = vectorSubtractFloatingPoint(*pauVar11,auVar17);
+        local_100 = auVar18._0_4_;
+        uStack_fc = auVar18._4_4_;
+        uStack_f8 = auVar18._8_4_;
+        uStack_f4 = auVar18._12_4_;
+        auVar16 = vectorAddFloatingPoint(*pauVar10,auVar16);
+        local_c0 = auVar16._0_4_;
+        uStack_bc = auVar16._4_4_;
+        uStack_b8 = auVar16._8_4_;
+        uStack_b4 = auVar16._12_4_;
+        auVar16 = vectorAddFloatingPoint(*pauVar11,auVar17);
+        local_80 = auVar16._0_4_;
+        uStack_7c = auVar16._4_4_;
+        uStack_78 = auVar16._8_4_;
+        uStack_74 = auVar16._12_4_;
+        puVar12 = (undefined4 *)(uStack00000014 + iVar15 * 4 & 0xfffffff0);
+        *puVar12 = local_140;
+        puVar12[1] = uStack_13c;
+        puVar12[2] = uStack_138;
+        puVar12[3] = uStack_134;
+        puVar12 = (undefined4 *)(uStack0000001c + iVar15 * 4 & 0xfffffff0);
+        *puVar12 = local_100;
+        puVar12[1] = uStack_fc;
+        puVar12[2] = uStack_f8;
+        puVar12[3] = uStack_f4;
+        puVar12 = (undefined4 *)(uStack00000014 + local_c20 * 4 & 0xfffffff0);
+        *puVar12 = local_c0;
+        puVar12[1] = uStack_bc;
+        puVar12[2] = uStack_b8;
+        puVar12[3] = uStack_b4;
+        puVar12 = (undefined4 *)(uStack0000001c + local_c20 * 4 & 0xfffffff0);
+        *puVar12 = local_80;
+        puVar12[1] = uStack_7c;
+        puVar12[2] = uStack_78;
+        puVar12[3] = uStack_74;
+      }
     }
-    if (local_76c != 0) break;
-    local_76c = 0;
+    local_7f0 = local_7f0 - 1;
+    local_76c = local_76c * 2;
   }
-  altv207_13(in_vs32,in_vs42);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  return;
 }
 

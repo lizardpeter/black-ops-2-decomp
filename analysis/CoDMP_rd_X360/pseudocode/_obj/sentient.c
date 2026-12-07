@@ -330,56 +330,52 @@ void _Sentient_GetVelocity__YIXPBUsentient_t__AATvec3_t___Z(int *param_1,undefin
 }
 
 
-// 82BF5888  Sentient_GetCentroid  (line unknown)
+// 82BF5888  ?Sentient_GetCentroid@@YIXPBUsentient_t@@AATvec3_t@@@Z  (line unknown)
 
-/* void __fastcall Sentient_GetCentroid(struct sentient_t const *,union vec3_t &) */
-
-void Sentient_GetCentroid(sentient_t *param_1,vec3_t *param_2)
+void _Sentient_GetCentroid__YIXPBUsentient_t__AATvec3_t___Z(int *param_1,undefined4 *param_2)
 
 {
   int iVar1;
   undefined8 in_r0;
   char cVar2;
-  sentient_t *psStack00000014;
-  vec3_t *pvStack0000001c;
+  int *piStack00000014;
+  undefined4 *puStack0000001c;
   
-  psStack00000014 = param_1;
-  pvStack0000001c = param_2;
-  if ((param_1 == (sentient_t *)0x0) &&
+  piStack00000014 = param_1;
+  puStack0000001c = param_2;
+  if ((param_1 == (int *)0x0) &&
      (cVar2 = Assert_MyHandler(0xffffffff8212bdb8,0x122,0,0xffffffff8202968c,0xffffffff8200143a),
      cVar2 == '\0')) {
     trapWord(0x1f,in_r0,0x16);
   }
-  if ((*(int *)psStack00000014 == 0) &&
+  if ((*piStack00000014 == 0) &&
      (cVar2 = Assert_MyHandler(0xffffffff8212bdb8,0x123,0,0xffffffff8211edd8,0xffffffff8200143a),
      cVar2 == '\0')) {
     trapWord(0x1f,in_r0,0x16);
   }
-  if ((((*(int *)(*(int *)psStack00000014 + 0x158) == 0) &&
-       (*(int *)(*(int *)psStack00000014 + 0x154) == 0)) &&
-      (*(int *)(*(int *)psStack00000014 + 0x168) == 0)) &&
+  if ((((*(int *)(*piStack00000014 + 0x158) == 0) && (*(int *)(*piStack00000014 + 0x154) == 0)) &&
+      (*(int *)(*piStack00000014 + 0x168) == 0)) &&
      (cVar2 = Assert_MyHandler(0xffffffff8212bdb8,0x124,0,0xffffffff8212bee8,0xffffffff8200143a),
      cVar2 == '\0')) {
     trapWord(0x1f,in_r0,0x16);
   }
-  iVar1 = *(int *)psStack00000014;
-  *(undefined4 *)pvStack0000001c = *(undefined4 *)(iVar1 + 0x134);
-  *(undefined4 *)(pvStack0000001c + 4) = *(undefined4 *)(iVar1 + 0x138);
-  *(undefined4 *)(pvStack0000001c + 8) = *(undefined4 *)(iVar1 + 0x13c);
-  if (*(int *)(*(int *)psStack00000014 + 0x158) == 0) {
-    if (*(int *)(*(int *)psStack00000014 + 0x168) == 0) {
-      *(float *)(pvStack0000001c + 8) = *(float *)(pvStack0000001c + 8) + 35.0;
+  iVar1 = *piStack00000014;
+  *puStack0000001c = *(undefined4 *)(iVar1 + 0x134);
+  puStack0000001c[1] = *(undefined4 *)(iVar1 + 0x138);
+  puStack0000001c[2] = *(undefined4 *)(iVar1 + 0x13c);
+  if (*(int *)(*piStack00000014 + 0x158) == 0) {
+    if (*(int *)(*piStack00000014 + 0x168) == 0) {
+      puStack0000001c[2] = (float)puStack0000001c[2] + 35.0;
     }
     else {
-      *(float *)(pvStack0000001c + 8) =
-           *(float *)(pvStack0000001c + 8) +
-           *(float *)(*(int *)psStack00000014 + 0x108) +
-           (*(float *)(*(int *)psStack00000014 + 0x114) -
-           *(float *)(*(int *)psStack00000014 + 0x108)) / 2.0;
+      puStack0000001c[2] =
+           (float)puStack0000001c[2] +
+           *(float *)(*piStack00000014 + 0x108) +
+           (*(float *)(*piStack00000014 + 0x114) - *(float *)(*piStack00000014 + 0x108)) / 2.0;
     }
   }
   else {
-    *(float *)(pvStack0000001c + 8) = *(float *)(pvStack0000001c + 8) + 24.0;
+    puStack0000001c[2] = (float)puStack0000001c[2] + 24.0;
   }
   return;
 }
@@ -389,18 +385,55 @@ void Sentient_GetCentroid(sentient_t *param_1,vec3_t *param_2)
 
 /* WARNING: Removing unreachable block (ram,0x82bf5b8c) */
 
-void _Sentient_GetEyePosition__YIXPBUsentient_t__AATvec3_t___Z
-               (undefined4 param_1,undefined4 param_2)
+void _Sentient_GetEyePosition__YIXPBUsentient_t__AATvec3_t___Z(int *param_1,undefined4 param_2)
 
 {
-  undefined4 uStack00000014;
+  undefined8 in_r0;
+  char cVar1;
+  int *piStack00000014;
   undefined4 uStack0000001c;
   
-  uStack00000014 = param_1;
+  piStack00000014 = param_1;
   uStack0000001c = param_2;
   PIXBeginNamedEvent_Copy_NoVarArgs(0xffffffffffffffff,0xffffffff8212bf50);
-                    /* WARNING: Subroutine does not return */
   _PROFC_BeginEntry__YAXXZ();
+  if ((piStack00000014 == (int *)0x0) &&
+     (cVar1 = Assert_MyHandler(0xffffffff8212bdb8,0x142,0,0xffffffff8202968c,0xffffffff8200143a),
+     cVar1 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if ((*piStack00000014 == 0) &&
+     (cVar1 = Assert_MyHandler(0xffffffff8212bdb8,0x143,0,0xffffffff8211edd8,0xffffffff8200143a),
+     cVar1 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if ((((*(int *)(*piStack00000014 + 0x158) == 0) && (*(int *)(*piStack00000014 + 0x154) == 0)) &&
+      (*(int *)(*piStack00000014 + 0x168) == 0)) &&
+     (cVar1 = Assert_MyHandler(0xffffffff8212bdb8,0x144,0,0xffffffff8212bee8,0xffffffff8200143a),
+     cVar1 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if (*(int *)(*piStack00000014 + 0x158) == 0) {
+    if (*(int *)(*piStack00000014 + 0x168) == 0) {
+      _G_GetPlayerViewOrigin__YAXPBUplayerState_s__AATvec3_t___Z
+                (*(undefined4 *)(*piStack00000014 + 0x154),uStack0000001c);
+    }
+    else if (*(int *)(*(int *)(*piStack00000014 + 0x168) + 0x674) < 0) {
+      _Sentient_GetCentroid__YIXPBUsentient_t__AATvec3_t___Z(piStack00000014,uStack0000001c);
+    }
+    else {
+      _G_DObjGetWorldBoneIndexPos__YAXPBUgentity_t__HAATvec3_t___Z
+                (*piStack00000014,*(undefined4 *)(*(int *)(*piStack00000014 + 0x168) + 0x674),
+                 uStack0000001c);
+    }
+  }
+  else {
+    _Actor_GetEyePosition__YIXPAUactor_t__AATvec3_t___Z
+              (*(undefined4 *)(*piStack00000014 + 0x158),uStack0000001c);
+  }
+  _PROFC_EndEntry__YAXXZ();
+  PIXEndNamedEvent();
+  return;
 }
 
 
@@ -1312,13 +1345,10 @@ void _Sentient_ReadGlob__YAXPAUMemoryFile___Z(int param_1)
 }
 
 
-// 82BF7D10  G_InitSentients  (line unknown)
+// 82BF7D10  ?G_InitSentients@@YAXXZ  (line unknown)
 // global DAT_84021828 84021828 HighGlobal int (4)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* void __cdecl G_InitSentients(void) */
-
-void G_InitSentients(void)
+void _G_InitSentients__YAXXZ(void)
 
 {
   undefined4 local_10;
@@ -1327,44 +1357,42 @@ void G_InitSentients(void)
   for (local_10 = 0; local_10 < 0x48; local_10 = local_10 + 1) {
     *(undefined1 *)(DAT_84021828 + local_10 * 0x8c + 0x80) = 0;
   }
-  Actor_InitThreatBiasGroups();
+  _Actor_InitThreatBiasGroups__YAXXZ();
   return;
 }
 
 
-// 82BF7D98  Sentient_NearestNodeDirty  (line unknown)
+// 82BF7D98  ?Sentient_NearestNodeDirty@@YI_NPAUsentient_t@@_N@Z  (line unknown)
 // global DAT_84021f98 84021f98 HighGlobal uint (4)
 
-/* bool __fastcall Sentient_NearestNodeDirty(struct sentient_t *,bool) */
-
-bool Sentient_NearestNodeDirty(sentient_t *param_1,bool param_2)
+undefined4 _Sentient_NearestNodeDirty__YI_NPAUsentient_t___N_Z(undefined4 *param_1,char param_2)
 
 {
-  bool bVar1;
-  longlong lVar2;
+  longlong lVar1;
+  undefined4 local_10;
   
-  if (param_2) {
-    param_1[0x17] = (sentient_t)0x1;
+  if (param_2 != '\0') {
+    *(undefined1 *)((int)param_1 + 0x17) = 1;
   }
-  lVar2 = (ulonglong)DAT_84021f98 + (ulonglong)**(uint **)param_1 * 0x32;
-  if (lVar2 == (longlong)((int)lVar2 / 1000) * 1000) {
-    if (param_1[0x17] == (sentient_t)0x0) {
-      if ((*(int *)(param_1 + 0x6c) == 0) || (*(short *)(*(int *)(param_1 + 0x6c) + 0x68) == 0)) {
-        bVar1 = true;
+  lVar1 = (ulonglong)DAT_84021f98 + (ulonglong)*(uint *)*param_1 * 0x32;
+  if (lVar1 == (longlong)((int)lVar1 / 1000) * 1000) {
+    if (*(char *)((int)param_1 + 0x17) == '\0') {
+      if ((param_1[0x1b] == 0) || (*(short *)(param_1[0x1b] + 0x68) == 0)) {
+        local_10 = 1;
       }
       else {
-        bVar1 = false;
+        local_10 = 0;
       }
     }
     else {
-      param_1[0x17] = (sentient_t)0x0;
-      bVar1 = true;
+      *(undefined1 *)((int)param_1 + 0x17) = 0;
+      local_10 = 1;
     }
   }
   else {
-    bVar1 = false;
+    local_10 = 0;
   }
-  return bVar1;
+  return local_10;
 }
 
 

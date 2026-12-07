@@ -5,8 +5,39 @@
 int _vsprintf_l(char *_DstBuf,char *_Format,_locale_t param_3,va_list _ArgList)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27(_DstBuf,_Format,param_3,_ArgList);
+  char *pcVar1;
+  int *piVar2;
+  int iVar3;
+  ulonglong uVar4;
+  FILE local_50 [2];
+  
+  uVar4 = (ulonglong)(int)_Format;
+  pcVar1 = (char *)__savegprlr_27(_DstBuf);
+  local_50[0]._ptr = (char *)0x0;
+  memset(&local_50[0]._cnt,0,0x1c);
+  if (((uVar4 & 0xffffffff) == 0) || (pcVar1 == (char *)0x0)) {
+    piVar2 = _errno();
+    *piVar2 = 0x16;
+    _invalid_parameter_noinfo();
+    iVar3 = -1;
+  }
+  else {
+    local_50[0]._flag = 0x42;
+    local_50[0]._cnt = 0x7fffffff;
+    local_50[0]._ptr = pcVar1;
+    local_50[0]._base = pcVar1;
+    iVar3 = _output_l(local_50,(char *)uVar4,param_3,_ArgList);
+    uVar4 = (ulonglong)(uint)local_50[0]._cnt;
+    local_50[0]._cnt = (int)(uVar4 - 1);
+    if ((longlong)(uVar4 - 1) < 0) {
+      _flsbuf(0,local_50);
+    }
+    else {
+      *local_50[0]._ptr = '\0';
+    }
+  }
+  iVar3 = __restgprlr_27(iVar3);
+  return iVar3;
 }
 
 
@@ -24,11 +55,35 @@ int vsprintf(char *_Dest,char *_Format,va_list _Args)
 
 // 82D07E68  _vscprintf_helper  (line unknown)
 
-void _vscprintf_helper(void)
+void _vscprintf_helper(undefined8 param_1,ulonglong param_2,undefined8 param_3,undefined8 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  code *pcVar2;
+  int *piVar3;
+  undefined8 uVar1;
+  undefined4 local_50;
+  undefined4 local_4c;
+  undefined4 local_48;
+  undefined4 local_44;
+  
+  pcVar2 = (code *)__savegprlr_27();
+  local_50 = 0;
+  memset(&local_4c,0,0x1c);
+  if ((param_2 & 0xffffffff) == 0) {
+    piVar3 = _errno();
+    *piVar3 = 0x16;
+    _invalid_parameter_noinfo();
+    uVar1 = 0xffffffffffffffff;
+  }
+  else {
+    local_48 = 0;
+    local_50 = 0;
+    local_44 = 0x42;
+    local_4c = 0x7fffffff;
+    uVar1 = (*pcVar2)(&local_50,param_2,param_3,param_4);
+  }
+  __restgprlr_27(uVar1);
+  return;
 }
 
 

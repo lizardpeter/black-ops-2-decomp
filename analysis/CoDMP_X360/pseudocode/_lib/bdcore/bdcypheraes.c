@@ -13,31 +13,66 @@ void __1bdCypherAES__UAA_XZ(undefined4 *param_1)
 
 // 82D2DEB0  ?init@bdCypherAES@@QAA_NPBEI@Z  (line unknown)
 
-void _init_bdCypherAES__QAA_NPBEI_Z(void)
+void _init_bdCypherAES__QAA_NPBEI_Z(undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  longlong lVar1;
+  undefined8 uVar2;
+  int iVar3;
+  undefined8 local_30;
+  undefined8 local_28;
+  
+  lVar1 = __savegprlr_29();
+  local_30 = 0;
+  local_28 = 0;
+  uVar2 = find_cipher_id(6);
+  iVar3 = cbc_start(uVar2,&local_30,param_2,param_3,0,lVar1 + 4);
+  __restgprlr_29(iVar3 == 0);
+  return;
 }
 
 
 // 82D2DF10  ?encrypt@bdCypherAES@@UAA_NPBE0PAEI@Z  (line unknown)
 
-void _encrypt_bdCypherAES__UAA_NPBE0PAEI_Z(void)
+void _encrypt_bdCypherAES__UAA_NPBE0PAEI_Z
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+               undefined8 param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  longlong lVar1;
+  int iVar2;
+  undefined8 uVar3;
+  
+  lVar1 = __savegprlr_27();
+  uVar3 = 0;
+  iVar2 = cbc_setiv(param_2,0x10,lVar1 + 4);
+  if ((iVar2 == 0) && (iVar2 = cbc_encrypt(param_3,param_4,param_5,lVar1 + 4), iVar2 == 0)) {
+    uVar3 = 1;
+  }
+  __restgprlr_27(uVar3);
+  return;
 }
 
 
 // 82D2DF78  ?decrypt@bdCypherAES@@UAA_NPBE0PAEI@Z  (line unknown)
 
-void _decrypt_bdCypherAES__UAA_NPBE0PAEI_Z(void)
+void _decrypt_bdCypherAES__UAA_NPBE0PAEI_Z
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+               undefined8 param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  longlong lVar1;
+  int iVar2;
+  undefined8 uVar3;
+  
+  lVar1 = __savegprlr_27();
+  uVar3 = 0;
+  iVar2 = cbc_setiv(param_2,0x10,lVar1 + 4);
+  if ((iVar2 == 0) && (iVar2 = cbc_decrypt(param_3,param_4,param_5,lVar1 + 4), iVar2 == 0)) {
+    uVar3 = 1;
+  }
+  __restgprlr_27(uVar3);
+  return;
 }
 
 

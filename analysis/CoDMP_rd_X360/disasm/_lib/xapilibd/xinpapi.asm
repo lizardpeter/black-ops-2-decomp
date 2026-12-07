@@ -3,10 +3,68 @@
 ; 83058BF0  XInputGetCapabilities  (line unknown)
   83058BF0  7D8802A6             mfspr r12,LR
   83058BF4  480C8DE5             bl 0x831219d8
+  83058BF8  9421FF80             stwu r1,-0x80(r1)
+  83058BFC  3D608222             lis r11,-0x7dde
+  83058C00  7C7E1B78             or r30,r3,r3
+  83058C04  7C9F2378             or r31,r4,r4
+  83058C08  7CBC2B78             or r28,r5,r5
+  83058C0C  2B030004             cmplwi cr6,r3,0x4
+  83058C10  3BABC548             subi r29,r11,0x3ab8
+  83058C14  41980018             blt cr6,0x83058c2c
+  83058C18  3D608222             lis r11,-0x7dde
+  83058C1C  7FA3EB78             or r3,r29,r29
+  83058C20  388BC510             subi r4,r11,0x3af0
+  83058C24  38A00000             li r5,0x0
+  83058C28  4841A851             bl 0x83473478
+LAB_83058c2c:
+  83058C2C  2B1F0002             cmplwi cr6,r31,0x2
+  83058C30  419A0030             beq cr6,0x83058c60
+  83058C34  2B1F0001             cmplwi cr6,r31,0x1
+  83058C38  419A0028             beq cr6,0x83058c60
+  83058C3C  2B1F0008             cmplwi cr6,r31,0x8
+  83058C40  419A0020             beq cr6,0x83058c60
+  83058C44  2B1F0000             cmplwi cr6,r31,0x0
+  83058C48  419A0018             beq cr6,0x83058c60
+  83058C4C  3D608222             lis r11,-0x7dde
+  83058C50  7FA3EB78             or r3,r29,r29
+  83058C54  388BC490             subi r4,r11,0x3b70
+  83058C58  38A00000             li r5,0x0
+  83058C5C  4841A81D             bl 0x83473478
+LAB_83058c60:
+  83058C60  7F85E378             or r5,r28,r28
+  83058C64  7FE4FB78             or r4,r31,r31
+  83058C68  7FC3F378             or r3,r30,r30
+  83058C6C  4841ADAD             bl 0x83473a18
+  83058C70  38210080             addi r1,r1,0x80
+  83058C74  480C8DB4             b 0x83121a28
 
 ; 83058C78  XInputGetState  (line unknown)
   83058C78  7D8802A6             mfspr r12,LR
   83058C7C  480C8D61             bl 0x831219dc
+  83058C80  9421FF90             stwu r1,-0x70(r1)
+  83058C84  7C7F1B78             or r31,r3,r3
+  83058C88  7C9E2378             or r30,r4,r4
+  83058C8C  2B030004             cmplwi cr6,r3,0x4
+  83058C90  41980034             blt cr6,0x83058cc4
+  83058C94  3D608222             lis r11,-0x7dde
+  83058C98  3D408222             lis r10,-0x7dde
+  83058C9C  3BABC510             subi r29,r11,0x3af0
+  83058CA0  386AC574             subi r3,r10,0x3a8c
+  83058CA4  7FA4EB78             or r4,r29,r29
+  83058CA8  38A00000             li r5,0x0
+  83058CAC  4841A7CD             bl 0x83473478
+  83058CB0  3D608222             lis r11,-0x7dde
+  83058CB4  7FA4EB78             or r4,r29,r29
+  83058CB8  386BC560             subi r3,r11,0x3aa0
+  83058CBC  38A00000             li r5,0x0
+  83058CC0  4841A7B9             bl 0x83473478
+LAB_83058cc4:
+  83058CC4  7FC5F378             or r5,r30,r30
+  83058CC8  38800001             li r4,0x1
+  83058CCC  7FE3FB78             or r3,r31,r31
+  83058CD0  4841AD59             bl 0x83473a28
+  83058CD4  38210070             addi r1,r1,0x70
+  83058CD8  480C8D54             b 0x83121a2c
 
 ; 83058CE0  XInputSetState  (line unknown)
   83058CE0  7D8802A6             mfspr r12,LR
@@ -74,6 +132,36 @@ LAB_83058d98:
 ; 83058DD0  XInputGetKeystrokeEx  (line unknown)
   83058DD0  7D8802A6             mfspr r12,LR
   83058DD4  480C8C09             bl 0x831219dc
+  83058DD8  9421FF90             stwu r1,-0x70(r1)
+  83058DDC  81630000             lwz r11,0x0(r3)
+  83058DE0  7C7F1B78             or r31,r3,r3
+  83058DE4  7C9E2378             or r30,r4,r4
+  83058DE8  7CBD2B78             or r29,r5,r5
+  83058DEC  2B0B0004             cmplwi cr6,r11,0x4
+  83058DF0  41980024             blt cr6,0x83058e14
+  83058DF4  2B0B00FF             cmplwi cr6,r11,0xff
+  83058DF8  419A0028             beq cr6,0x83058e20
+  83058DFC  3D608222             lis r11,-0x7dde
+  83058E00  3D408222             lis r10,-0x7dde
+  83058E04  388BC5B8             subi r4,r11,0x3a48
+  83058E08  386AC59C             subi r3,r10,0x3a64
+  83058E0C  38A00000             li r5,0x0
+  83058E10  4841A669             bl 0x83473478
+LAB_83058e14:
+  83058E14  817F0000             lwz r11,0x0(r31)
+  83058E18  2B0B00FF             cmplwi cr6,r11,0xff
+  83058E1C  409A0010             bne cr6,0x83058e2c
+LAB_83058e20:
+  83058E20  39600000             li r11,0x0
+  83058E24  67DE4000             oris r30,r30,0x4000
+  83058E28  917F0000             stw r11,0x0(r31)
+LAB_83058e2c:
+  83058E2C  7FA5EB78             or r5,r29,r29
+  83058E30  7FC4F378             or r4,r30,r30
+  83058E34  7FE3FB78             or r3,r31,r31
+  83058E38  4841AC11             bl 0x83473a48
+  83058E3C  38210070             addi r1,r1,0x70
+  83058E40  480C8BEC             b 0x83121a2c
 
 ; 83058E48  XInputGetKeystroke  (line unknown)
   83058E48  7D8802A6             mfspr r12,LR

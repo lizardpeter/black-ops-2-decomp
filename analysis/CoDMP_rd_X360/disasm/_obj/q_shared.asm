@@ -1001,7 +1001,7 @@ LAB_8299c770:
   8299C774  54E3063E             rlwinm r3,r7,0x0,0x18,0x1f
   8299C778  4E800020             blr
 
-; 8299C780  I_islower  (line unknown)
+; 8299C780  ?I_islower@@YA_NH@Z  (line unknown)
   8299C780  90610014             stw r3,0x14(r1)
   8299C784  81610014             lwz r11,0x14(r1)
   8299C788  2F0B0061             cmpwi cr6,r11,0x61
@@ -2254,7 +2254,7 @@ LAB_8299d928:
   8299D934  7D8803A6             mtspr LR,r12
   8299D938  4E800020             blr
 
-; 8299D940  I_strupr  (line unknown)
+; 8299D940  ?I_strupr@@YAPADPAD@Z  (line unknown)
   8299D940  7D8802A6             mfspr r12,LR
   8299D944  9181FFF8             stw r12,-0x8(r1)
   8299D948  9421FFA0             stwu r1,-0x60(r1)

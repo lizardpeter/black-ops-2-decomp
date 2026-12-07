@@ -265,79 +265,116 @@ void _EmitThreadList__YAXW4scriptInstance_t__Tsval_u___Z(int param_1,int *param_
 
 // 82B0D208  ?SpecifyThread@@YAXW4scriptInstance_t@@Tsval_u@@@Z  (line unknown)
 
-void _SpecifyThread__YAXW4scriptInstance_t__Tsval_u___Z(void)
+void _SpecifyThread__YAXW4scriptInstance_t__Tsval_u___Z(undefined8 param_1,char *param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  char cVar1;
+  undefined4 uVar2;
+  undefined4 uVar3;
+  int iVar4;
+  undefined2 uVar5;
+  
+  iVar4 = __savegprlr_29();
+  cVar1 = *param_2;
+  if (cVar1 == 'I') {
+    if (((&DAT_84bc4c15)[iVar4 * 600] == '\0') || ((&DAT_84e6f605)[iVar4 * 0x74] != '\0')) {
+      cVar1 = (&DAT_84bc4c15)[iVar4 * 600];
+      uVar2 = *(undefined4 *)(param_2 + 0x10);
+      uVar3 = *(undefined4 *)(param_2 + 4);
+      uVar5 = _GetVariable__YAGW4scriptInstance_t__II_Z
+                        (iVar4,*(undefined4 *)(&DAT_84bc4c00 + iVar4 * 600),
+                         *(undefined4 *)(param_2 + 4));
+      _SpecifyThreadPosition__YAIW4scriptInstance_t__IIIH_Z
+                (iVar4,uVar5,uVar3,uVar2,
+                 ((-(ulonglong)(cVar1 != '\0') & 7) << 0x20 | -(ulonglong)(cVar1 != '\0') & 5) + 8);
+    }
+  }
+  else if (cVar1 == 'J') {
+    if ((&DAT_84bc4c15)[iVar4 * 600] == '\0') {
+      (&DAT_84bc4c15)[iVar4 * 600] = 1;
+      *(undefined4 *)(&DAT_84bc4c18 + iVar4 * 600) = *(undefined4 *)(param_2 + 4);
+    }
+    else {
+      CompileError(iVar4,*(undefined4 *)(param_2 + 4),0xffffffff8210b778);
+    }
+  }
+  else if (cVar1 == 'K') {
+    if ((&DAT_84bc4c15)[iVar4 * 600] == '\0') {
+      CompileError(iVar4,*(undefined4 *)(param_2 + 4),0xffffffff8210b760);
+    }
+    else {
+      (&DAT_84bc4c15)[iVar4 * 600] = 0;
+    }
+  }
+  __restgprlr_29();
+  return;
 }
 
 
-// 82B0D3F0  SpecifyThreadPosition  (line unknown)
+// 82B0D3F0  ?SpecifyThreadPosition@@YAIW4scriptInstance_t@@IIIH@Z  (line unknown)
 
-/* unsigned int __cdecl SpecifyThreadPosition(enum scriptInstance_t,unsigned int,unsigned
-   int,unsigned int,int) */
-
-uint SpecifyThreadPosition
-               (scriptInstance_t param_1,uint param_2,uint param_3,uint param_4,int param_5)
+undefined4
+_SpecifyThreadPosition__YAIW4scriptInstance_t__IIIH_Z
+          (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
+          undefined4 param_5)
 
 {
-  scriptInstance_t sStack00000014;
-  uint uStack0000001c;
-  uint uStack00000024;
-  uint uStack0000002c;
-  int iStack00000034;
+  undefined4 uStack00000014;
+  undefined4 uStack0000001c;
+  undefined4 uStack00000024;
+  undefined4 uStack0000002c;
+  undefined4 uStack00000034;
   
-  sStack00000014 = param_1;
+  uStack00000014 = param_1;
   uStack0000001c = param_2;
   uStack00000024 = param_3;
   uStack0000002c = param_4;
-  iStack00000034 = param_5;
-  CheckThreadPosition(param_1,param_2,param_3,param_4);
+  uStack00000034 = param_5;
+  _CheckThreadPosition__YAXW4scriptInstance_t__III_Z(param_1,param_2,param_3,param_4);
   _SetNewVariableValue__YAXW4scriptInstance_t__IHTVariableUnion___Z
-            (sStack00000014,uStack0000001c,iStack00000034,0);
+            (uStack00000014,uStack0000001c,uStack00000034,0);
   return uStack0000001c;
 }
 
 
-// 82B0D458  CheckThreadPosition  (line unknown)
+// 82B0D458  ?CheckThreadPosition@@YAXW4scriptInstance_t@@III@Z  (line unknown)
 
-/* void __cdecl CheckThreadPosition(enum scriptInstance_t,unsigned int,unsigned int,unsigned int) */
-
-void CheckThreadPosition(scriptInstance_t param_1,uint param_2,uint param_3,uint param_4)
+void _CheckThreadPosition__YAXW4scriptInstance_t__III_Z
+               (int param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
   undefined4 uVar1;
   undefined8 in_r0;
-  char cVar4;
-  undefined8 uVar2;
-  uint uVar3;
-  scriptInstance_t sStack00000014;
-  uint uStack0000001c;
-  uint uStack00000024;
-  uint uStack0000002c;
+  char cVar5;
+  ulonglong uVar2;
+  int iVar4;
+  undefined8 uVar3;
+  int iStack00000014;
+  undefined4 uStack0000001c;
+  undefined4 uStack00000024;
+  undefined4 uStack0000002c;
   
-  sStack00000014 = param_1;
+  iStack00000014 = param_1;
   uStack0000001c = param_2;
   uStack00000024 = param_3;
   uStack0000002c = param_4;
   if (((&DAT_84e6f606)[param_1 * 0x74] != '\0') &&
-     (cVar4 = Assert_MyHandler(0xffffffff8210b530,0x82c,0,0xffffffff8210b7d4,0xffffffff82002b2c,
-                               0xffffffff8210b7f4), cVar4 == '\0')) {
+     (cVar5 = Assert_MyHandler(0xffffffff8210b530,0x82c,0,0xffffffff8210b7d4,0xffffffff82002b2c,
+                               0xffffffff8210b7f4), cVar5 == '\0')) {
     trapWord(0x1f,in_r0,0x16);
   }
   uVar2 = _Scr_EvalVariable__YA_AUVariableValue__W4scriptInstance_t__I_Z
-                    (sStack00000014,uStack0000001c);
-  if ((int)((ulonglong)uVar2 >> 0x20) != 0) {
-    if ((uchar *)uVar2 == (uchar *)0x0) {
-      uVar2 = _SL_ConvertToString__YAPBDI_Z(uStack00000024);
-      CompileError(sStack00000014,uStack0000002c,0xffffffff8210b78c,uVar2);
+                    (iStack00000014,uStack0000001c);
+  if ((int)(uVar2 >> 0x20) != 0) {
+    if ((int)uVar2 == 0) {
+      uVar3 = _SL_ConvertToString__YAPBDI_Z(uStack00000024);
+      CompileError(iStack00000014,uStack0000002c,0xffffffff8210b78c,uVar3);
     }
     else {
-      uVar3 = Scr_GetSourceBuffer(sStack00000014,(uchar *)uVar2);
-      uVar1 = *(undefined4 *)((&gScrParserPub)[sStack00000014 * 4] + uVar3 * 0x18 + 4);
-      uVar2 = _SL_ConvertToString__YAPBDI_Z(uStack00000024);
-      CompileError(sStack00000014,uStack0000002c,0xffffffff8210b7ac,uVar2,uVar1);
+      iVar4 = _Scr_GetSourceBuffer__YAIW4scriptInstance_t__PAE_Z(iStack00000014,uVar2 & 0xffffffff);
+      uVar1 = *(undefined4 *)((&gScrParserPub)[iStack00000014 * 4] + iVar4 * 0x18 + 4);
+      uVar3 = _SL_ConvertToString__YAPBDI_Z(uStack00000024);
+      CompileError(iStack00000014,uStack0000002c,0xffffffff8210b7ac,uVar3,uVar1);
     }
   }
   return;

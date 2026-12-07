@@ -5,8 +5,32 @@
 void _Com_SurfaceTypeFromName__YAHPBD_Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  ulonglong uVar1;
+  int iVar2;
+  int iVar3;
+  undefined **ppuVar4;
+  
+  uVar1 = __savegprlr_28();
+  if ((uVar1 & 0xffffffff) != 0) {
+    iVar2 = _I_stricmp__YAHPBD0_Z(uVar1,0xffffffff82005b3c);
+    if (iVar2 == 0) {
+      __restgprlr_28();
+      return;
+    }
+    iVar2 = 0;
+    ppuVar4 = &infoParms;
+    do {
+      iVar3 = _I_stricmp__YAHPBD0_Z(uVar1,*ppuVar4);
+      if (iVar3 == 0) {
+        __restgprlr_28((int)(&DAT_82d8bf00)[iVar2 * 5] >> 0x14 & 0x3f);
+        return;
+      }
+      ppuVar4 = ppuVar4 + 5;
+      iVar2 = iVar2 + 1;
+    } while ((int)ppuVar4 < -0x7d273e9c);
+  }
+  __restgprlr_28(0xffffffffffffffff);
+  return;
 }
 
 
@@ -34,11 +58,9 @@ ulonglong _Com_SurfaceTypeToName__YAPBDH_Z(uint param_1)
 }
 
 
-// 826E23B0  Com_SurfaceBurns  (line unknown)
+// 826E23B0  ?Com_SurfaceBurns@@YA_NH@Z  (line unknown)
 
-/* bool __cdecl Com_SurfaceBurns(int) */
-
-bool Com_SurfaceBurns(int param_1)
+undefined8 _Com_SurfaceBurns__YA_NH_Z(undefined4 param_1)
 
 {
   switch(param_1) {
@@ -53,94 +75,86 @@ bool Com_SurfaceBurns(int param_1)
   case 0x17:
   case 0x18:
   case 0x19:
-    return true;
+    return 1;
   default:
-    return false;
+    return 0;
   }
 }
 
 
-// 826E2448  Com_SurfaceFloats  (line unknown)
+// 826E2448  ?Com_SurfaceFloats@@YA_NH@Z  (line unknown)
 
-/* bool __cdecl Com_SurfaceFloats(int) */
-
-bool Com_SurfaceFloats(int param_1)
+undefined8 _Com_SurfaceFloats__YA_NH_Z(int param_1)
 
 {
   if ((param_1 != 0x15) && ((param_1 < 0x18 || (0x1b < param_1)))) {
-    return false;
+    return 0;
   }
-  return true;
+  return 1;
 }
 
 
-// 826E2470  Com_SurfaceDensity  (line unknown)
+// 826E2470  ?Com_SurfaceDensity@@YAMH@Z  (line unknown)
 
-/* float __cdecl Com_SurfaceDensity(int) */
-
-float Com_SurfaceDensity(int param_1)
+undefined8 _Com_SurfaceDensity__YAMH_Z(undefined4 param_1)
 
 {
   switch(param_1) {
   case 0x10:
-    return 0.3;
+    return 0x3fd3333340000000;
   default:
-    return 1.0;
+    return 0x3ff0000000000000;
   case 0x15:
-    return 0.5;
+    return 0x3fe0000000000000;
   case 0x18:
-    return 0.25;
+    return 0x3fd0000000000000;
   case 0x19:
-    return 0.6;
+    return 0x3fe3333340000000;
   case 0x1a:
-    return 0.2;
+    return 0x3fc99999a0000000;
   case 0x1b:
-    return 0.15;
+    return 0x3fc3333340000000;
   }
 }
 
 
-// 826E2518  Com_SurfaceFrictionScale  (line unknown)
+// 826E2518  ?Com_SurfaceFrictionScale@@YAMH@Z  (line unknown)
 
-/* float __cdecl Com_SurfaceFrictionScale(int) */
-
-float Com_SurfaceFrictionScale(int param_1)
+undefined8 _Com_SurfaceFrictionScale__YAMH_Z(undefined4 param_1)
 
 {
   switch(param_1) {
   case 6:
   case 10:
   case 0xb:
-    return (float)0x3f666666;
+    return 0x3fecccccc0000000;
   default:
-    return 1.0;
+    return 0x3ff0000000000000;
   case 0xc:
-    return 0.75;
+    return 0x3fe8000000000000;
   case 0xe:
   case 0x13:
-    return 0.8;
+    return 0x3fe99999a0000000;
   }
 }
 
 
-// 826E25A8  Com_SurfaceBounceScale  (line unknown)
+// 826E25A8  ?Com_SurfaceBounceScale@@YAMH@Z  (line unknown)
 
-/* float __cdecl Com_SurfaceBounceScale(int) */
-
-float Com_SurfaceBounceScale(int param_1)
+undefined8 _Com_SurfaceBounceScale__YAMH_Z(undefined4 param_1)
 
 {
   switch(param_1) {
   case 6:
   case 10:
   case 0xb:
-    return 0.3;
+    return 0x3fd3333340000000;
   default:
-    return 1.0;
+    return 0x3ff0000000000000;
   case 0xe:
-    return 0.1;
+    return 0x3fb99999a0000000;
   case 0x13:
-    return 0.2;
+    return 0x3fc99999a0000000;
   }
 }
 

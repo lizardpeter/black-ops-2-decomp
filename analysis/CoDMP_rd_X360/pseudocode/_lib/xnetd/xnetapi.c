@@ -146,41 +146,132 @@ longlong XNetUnregisterKey(ulonglong param_1)
 
 // 8306B6F0  XNetXnAddrToInAddr  (line unknown)
 
-void XNetXnAddrToInAddr(void)
+void XNetXnAddrToInAddr(undefined8 param_1,ulonglong param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  ulonglong uVar1;
+  longlong lVar2;
+  CHAR aCStack_120 [288];
+  
+  uVar1 = __savegprlr_29();
+  if ((((uVar1 & 0xffffffff) == 0) || ((param_2 & 0xffffffff) == 0)) ||
+     ((param_3 & 0xffffffff) == 0)) {
+    OutputDebugStringA(
+                      "[XNET] XNetXnAddrToInAddr: Invalid parameters, expecting (pxna != 0 && pxnkid != 0 && pina != 0)\n"
+                      );
+    RtlRip(0,0,0xffffffff8221e778);
+  }
+  lVar2 = NetDll_XNetXnAddrToInAddr(1,uVar1,param_2,param_3);
+  if (((lVar2 != 0) && ((int)lVar2 != 0x2afa)) && ((int)lVar2 != 0x3e5)) {
+    wsprintfA(aCStack_120,"[XNET] Warning: XNetXnAddrToInAddr failed: %d\n",lVar2);
+    OutputDebugStringA(aCStack_120);
+  }
+  __restgprlr_29(lVar2);
+  return;
 }
 
 
 // 8306B798  XNetServerToInAddr  (line unknown)
 
-void XNetServerToInAddr(void)
+void XNetServerToInAddr(undefined8 param_1,undefined8 param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  ulonglong uVar1;
+  longlong lVar2;
+  CHAR aCStack_120 [288];
+  
+  uVar1 = __savegprlr_29();
+  if (((uVar1 & 0xffffffff) == 0) || ((param_3 & 0xffffffff) == 0)) {
+    OutputDebugStringA(
+                      "[XNET] XNetServerToInAddr: Invalid parameters, expecting (ina.S_un.S_addr != 0 && pina != 0)\n"
+                      );
+    RtlRip(0,0,0xffffffff8221e83c);
+  }
+  lVar2 = NetDll_XNetServerToInAddr(1,uVar1,param_2,param_3);
+  if (((lVar2 != 0) && ((int)lVar2 != 0x2afa)) && ((int)lVar2 != 0x3e5)) {
+    wsprintfA(aCStack_120,"[XNET] Warning: XNetServerToInAddr failed: %d\n",lVar2);
+    OutputDebugStringA(aCStack_120);
+  }
+  __restgprlr_29(lVar2);
+  return;
+}
+
+
+// 8306B838  XNetTsAddrToInAddr  (line unknown)
+
+void XNetTsAddrToInAddr(undefined8 param_1,undefined8 param_2,undefined8 param_3,ulonglong param_4)
+
+{
+  ulonglong uVar1;
+  longlong lVar2;
+  CHAR aCStack_130 [304];
+  
+  uVar1 = __savegprlr_28();
+  if (((uVar1 & 0xffffffff) == 0) || ((param_4 & 0xffffffff) == 0)) {
+    OutputDebugStringA(
+                      "[XNET] XNetTsAddrToInAddr: Invalid parameters, expecting (ptsa !=0 && pina != 0)\n"
+                      );
+    RtlRip(0,0,0xffffffff8221e900);
+  }
+  lVar2 = NetDll_XNetTsAddrToInAddr(1,uVar1,param_2,param_3,param_4);
+  if (((lVar2 != 0) && ((int)lVar2 != 0x2afa)) && ((int)lVar2 != 0x3e5)) {
+    wsprintfA(aCStack_130,"[XNET] Warning: XNetTsAddrToInAddr failed: %d\n",lVar2);
+    OutputDebugStringA(aCStack_130);
+  }
+  __restgprlr_28(lVar2);
+  return;
 }
 
 
 // 8306B8E0  XNetInAddrToXnAddr  (line unknown)
 
-void XNetInAddrToXnAddr(void)
+void XNetInAddrToXnAddr(undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  ulonglong uVar1;
+  longlong lVar2;
+  CHAR aCStack_120 [288];
+  
+  uVar1 = __savegprlr_29();
+  if ((uVar1 & 0xffffffff) == 0) {
+    OutputDebugStringA(
+                      "[XNET] XNetInAddrToXnAddr: Invalid parameters, expecting (ina.S_un.S_addr != 0)\n"
+                      );
+    RtlRip(0,0,0xffffffff8221e9b4);
+  }
+  lVar2 = NetDll_XNetInAddrToXnAddr(1,uVar1,param_2,param_3);
+  if (((lVar2 != 0) && ((int)lVar2 != 0x2afa)) && ((int)lVar2 != 0x3e5)) {
+    wsprintfA(aCStack_120,"[XNET] Warning: XNetInAddrToXnAddr failed: %d\n",lVar2);
+    OutputDebugStringA(aCStack_120);
+  }
+  __restgprlr_29(lVar2);
+  return;
 }
 
 
 // 8306B978  XNetInAddrToString  (line unknown)
 
-void XNetInAddrToString(void)
+void XNetInAddrToString(undefined8 param_1,ulonglong param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined8 uVar1;
+  longlong lVar2;
+  CHAR aCStack_120 [288];
+  
+  uVar1 = __savegprlr_29();
+  if (((param_2 & 0xffffffff) == 0) || ((int)param_3 < 1)) {
+    OutputDebugStringA(
+                      "[XNET] XNetInAddrToString: Invalid parameters, expecting (pchBuf != 0 && cchBuf > 0)\n"
+                      );
+    RtlRip(0,0,0xffffffff8221ea6c);
+  }
+  lVar2 = NetDll_XNetInAddrToString(1,uVar1,param_2,param_3);
+  if (((lVar2 != 0) && ((int)lVar2 != 0x2afa)) && ((int)lVar2 != 0x3e5)) {
+    wsprintfA(aCStack_120,"[XNET] Warning: XNetInAddrToString failed: %d\n",lVar2);
+    OutputDebugStringA(aCStack_120);
+  }
+  __restgprlr_29(lVar2);
+  return;
 }
 
 
@@ -270,11 +361,27 @@ void XNetGetConnectStatus(ulonglong param_1)
 
 // 8306BC58  XNetDnsLookup  (line unknown)
 
-void XNetDnsLookup(void)
+void XNetDnsLookup(undefined8 param_1,undefined8 param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  ulonglong uVar1;
+  longlong lVar2;
+  CHAR aCStack_120 [288];
+  
+  uVar1 = __savegprlr_29();
+  if (((uVar1 & 0xffffffff) == 0) || ((param_3 & 0xffffffff) == 0)) {
+    OutputDebugStringA(
+                      "[XNET] XNetDnsLookup: Invalid parameters, expecting (pszHost != 0 && ppxndns != 0)\n"
+                      );
+    RtlRip(0,0,0xffffffff8221edd0);
+  }
+  lVar2 = NetDll_XNetDnsLookup(1,uVar1,param_2,param_3);
+  if (((lVar2 != 0) && ((int)lVar2 != 0x2afa)) && ((int)lVar2 != 0x3e5)) {
+    wsprintfA(aCStack_120,"[XNET] Warning: XNetDnsLookup failed: %d\n",lVar2);
+    OutputDebugStringA(aCStack_120);
+  }
+  __restgprlr_29(lVar2);
+  return;
 }
 
 
@@ -301,11 +408,29 @@ longlong XNetDnsRelease(ulonglong param_1)
 
 // 8306BD90  XNetQosListen  (line unknown)
 
-void XNetQosListen(void)
+void XNetQosListen(undefined8 param_1,longlong param_2,longlong param_3,undefined8 param_4,
+                  ulonglong param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  ulonglong uVar1;
+  longlong lVar2;
+  CHAR aCStack_130 [304];
+  
+  uVar1 = __savegprlr_27();
+  if ((((uVar1 & 0xffffffff) == 0) || ((param_2 != 0) != (param_3 != 0))) ||
+     ((param_5 & 0xffffffe0) != 0)) {
+    OutputDebugStringA(
+                      "[XNET] XNetQosListen: Invalid parameters, expecting ( pxnkid != 0 && (!!pb == !!cb) && (dwFlags & ~(0x00000001|0x00000002|0x00000004|0x00000008|0x00000010)) == 0 )\n"
+                      );
+    RtlRip(0,0,0xffffffff8221ef18);
+  }
+  lVar2 = NetDll_XNetQosListen(1,uVar1,param_2,param_3,param_4,param_5);
+  if (((lVar2 != 0) && ((int)lVar2 != 0x2afa)) && ((int)lVar2 != 0x3e5)) {
+    wsprintfA(aCStack_130,"[XNET] Warning: XNetQosListen failed: %d\n",lVar2);
+    OutputDebugStringA(aCStack_130);
+  }
+  __restgprlr_27(lVar2);
+  return;
 }
 
 
@@ -343,11 +468,27 @@ void XNetQosLookup(undefined8 param_1,longlong param_2,longlong param_3,longlong
 
 // 8306BFA0  XNetQosServiceLookup  (line unknown)
 
-void XNetQosServiceLookup(void)
+void XNetQosServiceLookup(undefined8 param_1,undefined8 param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  ulonglong uVar1;
+  longlong lVar2;
+  CHAR aCStack_120 [288];
+  
+  uVar1 = __savegprlr_29();
+  if (((uVar1 & 0xffffffff) != 0) || ((param_3 & 0xffffffff) == 0)) {
+    OutputDebugStringA(
+                      "[XNET] XNetQosServiceLookup: Invalid parameters, expecting (dwFlags == 0 && ppxnqos != 0)\n"
+                      );
+    RtlRip(0,0,0xffffffff8221f148);
+  }
+  lVar2 = NetDll_XNetQosServiceLookup(1,uVar1,param_2,param_3);
+  if (((lVar2 != 0) && ((int)lVar2 != 0x2afa)) && ((int)lVar2 != 0x3e5)) {
+    wsprintfA(aCStack_120,"[XNET] Warning: XNetQosServiceLookup failed: %d\n",lVar2);
+    OutputDebugStringA(aCStack_120);
+  }
+  __restgprlr_29(lVar2);
+  return;
 }
 
 

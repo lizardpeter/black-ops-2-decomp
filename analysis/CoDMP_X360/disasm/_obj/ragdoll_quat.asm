@@ -3,6 +3,77 @@
 ; 8277B870  ?Ragdoll_QuatMul@@YAXABTvec4_t@@0AAT1@@Z  (line unknown)
   8277B870  7D8802A6             mfspr r12,LR
   8277B874  485851C9             bl 0x82d00a3c
+  8277B878  9421FF90             stwu r1,-0x70(r1)
+  8277B87C  7C7F1B78             or r31,r3,r3
+  8277B880  7C9E2378             or r30,r4,r4
+  8277B884  7CBD2B78             or r29,r5,r5
+  8277B888  7F032840             cmplw cr6,r3,r5
+  8277B88C  419A000C             beq cr6,0x8277b898
+  8277B890  7F042840             cmplw cr6,r4,r5
+  8277B894  409A0038             bne cr6,0x8277b8cc
+LAB_8277b898:
+  8277B898  3D608226             lis r11,-0x7dda
+  8277B89C  3D408210             lis r10,-0x7df0
+  8277B8A0  3D208210             lis r9,-0x7df0
+  8277B8A4  38EBC6DA             subi r7,r11,0x3926
+  8277B8A8  38CAA020             subi r6,r10,0x5fe0
+  8277B8AC  38699FF8             subi r3,r9,0x6008
+  8277B8B0  38A00000             li r5,0x0
+  8277B8B4  38800015             li r4,0x15
+  8277B8B8  4BF14BC1             bl 0x82690478
+  8277B8BC  5468063E             rlwinm r8,r3,0x0,0x18,0x1f
+  8277B8C0  2B080000             cmplwi cr6,r8,0x0
+  8277B8C4  409A0008             bne cr6,0x8277b8cc
+  8277B8C8  0FE00016             twi r0,0x16
+LAB_8277b8cc:
+  8277B8CC  C01E000C             lfs f0,0xc(r30)
+  8277B8D0  C1BF0000             lfs f13,0x0(r31)
+  8277B8D4  ED8D0032             fmuls f12,f13,f0
+  8277B8D8  C17E0008             lfs f11,0x8(r30)
+  8277B8DC  C15F0004             lfs f10,0x4(r31)
+  8277B8E0  C13F000C             lfs f9,0xc(r31)
+  8277B8E4  C11E0000             lfs f8,0x0(r30)
+  8277B8E8  C0FE0004             lfs f7,0x4(r30)
+  8277B8EC  C0DF0008             lfs f6,0x8(r31)
+  8277B8F0  ECAB62BA             fmadds f5,f11,f10,f12
+  8277B8F4  EC882A7A             fmadds f4,f8,f9,f5
+  8277B8F8  EC6721BC             fnmsubs f3,f7,f6,f4
+  8277B8FC  D07D0000             stfs f3,0x0(r29)
+  8277B900  C05F0008             lfs f2,0x8(r31)
+  8277B904  C03E0000             lfs f1,0x0(r30)
+  8277B908  C1BE0004             lfs f13,0x4(r30)
+  8277B90C  C19E0008             lfs f12,0x8(r30)
+  8277B910  C17F0000             lfs f11,0x0(r31)
+  8277B914  C15F0004             lfs f10,0x4(r31)
+  8277B918  ED0A0032             fmuls f8,f10,f0
+  8277B91C  ECE2407A             fmadds f7,f2,f1,f8
+  8277B920  ECCD3A7A             fmadds f6,f13,f9,f7
+  8277B924  ECAC32FC             fnmsubs f5,f12,f11,f6
+  8277B928  D0BD0004             stfs f5,0x4(r29)
+  8277B92C  C09E0008             lfs f4,0x8(r30)
+  8277B930  C07E0004             lfs f3,0x4(r30)
+  8277B934  C05F0000             lfs f2,0x0(r31)
+  8277B938  C03F0004             lfs f1,0x4(r31)
+  8277B93C  C1BE0000             lfs f13,0x0(r30)
+  8277B940  C19F0008             lfs f12,0x8(r31)
+  8277B944  ED6C0032             fmuls f11,f12,f0
+  8277B948  ED445A7A             fmadds f10,f4,f9,f11
+  8277B94C  ED0350BA             fmadds f8,f3,f2,f10
+  8277B950  ECE1437C             fnmsubs f7,f1,f13,f8
+  8277B954  D0FD0008             stfs f7,0x8(r29)
+  8277B958  C0DF0004             lfs f6,0x4(r31)
+  8277B95C  C0BE0004             lfs f5,0x4(r30)
+  8277B960  C09E0008             lfs f4,0x8(r30)
+  8277B964  C07F0008             lfs f3,0x8(r31)
+  8277B968  C05F0000             lfs f2,0x0(r31)
+  8277B96C  C03E0000             lfs f1,0x0(r30)
+  8277B970  EDA20072             fmuls f13,f2,f1
+  8277B974  ED806A78             fmsubs f12,f0,f9,f13
+  8277B978  ED66617C             fnmsubs f11,f6,f5,f12
+  8277B97C  ED4458FC             fnmsubs f10,f4,f3,f11
+  8277B980  D15D000C             stfs f10,0xc(r29)
+  8277B984  38210070             addi r1,r1,0x70
+  8277B988  48585104             b 0x82d00a8c
 
 ; 8277B990  ?Ragdoll_QuatInverse@@YAXABTvec4_t@@AAT1@@Z  (line unknown)
   8277B990  7D8802A6             mfspr r12,LR
@@ -121,7 +192,7 @@ LAB_8277ba6c:
   8277BB48  EBE1FFF0             ld r31,-0x10(r1)
   8277BB4C  4E800020             blr
 
-; 8277BB50  Ragdoll_Mat33ToQuat  (line unknown)
+; 8277BB50  ?Ragdoll_Mat33ToQuat@@YAXQBTvec3_t@@AATvec4_t@@@Z  (line unknown)
   8277BB50  C1A30010             lfs f13,0x10(r3)
   8277BB54  3D608200             lis r11,-0x7e00
   8277BB58  C1830000             lfs f12,0x0(r3)

@@ -791,6 +791,57 @@ LAB_8277f070:
   8277F0B8  80A6005C             lwz r5,0x5c(r6)
   8277F0BC  2B050000             cmplwi cr6,r5,0x0
   8277F0C0  419A00CC             beq cr6,0x8277f18c
+  8277F0C4  1BE00774             vspltisw128 vr63,0x0
+  8277F0C8  388101B0             addi r4,r1,0x1b0
+  8277F0CC  13E021C7             stvx128 vr63,0,r4
+  8277F0D0  386101B0             addi r3,r1,0x1b0
+  8277F0D4  13C018C7             lvx128 vr62,0,r3
+  8277F0D8  39610130             addi r11,r1,0x130
+  8277F0DC  13C059C7             stvx128 vr62,0,r11
+  8277F0E0  38610170             addi r3,r1,0x170
+  8277F0E4  4809A735             bl 0x82819818
+  8277F0E8  39410170             addi r10,r1,0x170
+  8277F0EC  3D200281             lis r9,0x281
+  8277F0F0  61298011             ori r9,r9,0x8011
+  8277F0F4  810101E4             lwz r8,0x1e4(r1)
+  8277F0F8  81080000             lwz r8,0x0(r8)
+  8277F0FC  80E101E4             lwz r7,0x1e4(r1)
+  8277F100  38E70134             addi r7,r7,0x134
+  8277F104  3CC08218             lis r6,-0x7de8
+  8277F108  38C6A240             subi r6,r6,0x5dc0
+  8277F10C  3CA08218             lis r5,-0x7de8
+  8277F110  38A5A234             subi r5,r5,0x5dcc
+  8277F114  808101E4             lwz r4,0x1e4(r1)
+  8277F118  38840134             addi r4,r4,0x134
+  8277F11C  38610130             addi r3,r1,0x130
+  8277F120  4814F599             bl 0x828ce6b8
+  8277F124  8861015B             lbz r3,0x15b(r1)
+  8277F128  2F030000             cmpwi cr6,r3,0x0
+  8277F12C  409A0010             bne cr6,0x8277f13c
+  8277F130  8961015A             lbz r11,0x15a(r1)
+  8277F134  2F0B0000             cmpwi cr6,r11,0x0
+  8277F138  419A0054             beq cr6,0x8277f18c
+LAB_8277f13c:
+  8277F13C  39400008             li r10,0x8
+  8277F140  812101E4             lwz r9,0x1e4(r1)
+  8277F144  39090134             addi r8,r9,0x134
+  8277F148  7C68542E             lfsx f3,r8,r10
+  8277F14C  D8610030             stfd f3,0x30(r1)
+  8277F150  E8E10030             ld r7,0x30(r1)
+  8277F154  38C00004             li r6,0x4
+  8277F158  80A101E4             lwz r5,0x1e4(r1)
+  8277F15C  38850134             addi r4,r5,0x134
+  8277F160  7C44342E             lfsx f2,r4,r6
+  8277F164  D8410028             stfd f2,0x28(r1)
+  8277F168  E8C10028             ld r6,0x28(r1)
+  8277F16C  806101E4             lwz r3,0x1e4(r1)
+  8277F170  C0230134             lfs f1,0x134(r3)
+  8277F174  D8210020             stfd f1,0x20(r1)
+  8277F178  E8A10020             ld r5,0x20(r1)
+  8277F17C  3D608209             lis r11,-0x7df7
+  8277F180  388B05D0             addi r4,r11,0x5d0
+  8277F184  38600001             li r3,0x1
+  8277F188  480D6949             bl 0x82855ad0
 LAB_8277f18c:
   8277F18C  382101D0             addi r1,r1,0x1d0
   8277F190  8181FFF8             lwz r12,-0x8(r1)
@@ -911,7 +962,7 @@ LAB_8277f334:
   8277F33C  7D8803A6             mtspr LR,r12
   8277F340  4E800020             blr
 
-; 8277F348  G_EntIsLinked  (line unknown)
+; 8277F348  ?G_EntIsLinked@@YAHPAUgentity_t@@@Z  (line unknown)
   8277F348  90610014             stw r3,0x14(r1)
   8277F34C  81610014             lwz r11,0x14(r1)
   8277F350  814B02A4             lwz r10,0x2a4(r11)

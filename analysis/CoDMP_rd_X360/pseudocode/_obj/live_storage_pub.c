@@ -192,21 +192,19 @@ _LiveStorage_GetOnlineWADTimestamp__YAPAUTaskRecord__W4ControllerIndex_t___Z(und
 }
 
 
-// 82CAE348  LiveStorage_CheckWADTimestampRequired  (line unknown)
+// 82CAE348  ?LiveStorage_CheckWADTimestampRequired@@YAXW4ControllerIndex_t@@@Z  (line unknown)
 // global DAT_852dfd48 852dfd48 HighGlobal int (4)
 // global WADTimestampUpdateInterval 851bd800 HighGlobal dvar_t * (4)
 
-/* void __cdecl LiveStorage_CheckWADTimestampRequired(enum ControllerIndex_t) */
-
-void LiveStorage_CheckWADTimestampRequired(ControllerIndex_t param_1)
+void _LiveStorage_CheckWADTimestampRequired__YAXW4ControllerIndex_t___Z(undefined4 param_1)
 
 {
   char cVar3;
   int iVar1;
   int iVar2;
-  ControllerIndex_t CStack00000014;
+  undefined4 uStack00000014;
   
-  CStack00000014 = param_1;
+  uStack00000014 = param_1;
   cVar3 = _Live_IsUserSignedInToDemonware__YA_NW4ControllerIndex_t___Z(param_1);
   if (cVar3 != '\0') {
     iVar1 = _Sys_Milliseconds__YAHXZ();
@@ -214,7 +212,7 @@ void LiveStorage_CheckWADTimestampRequired(ControllerIndex_t param_1)
     iVar2 = _Dvar_GetInt__YAHPBUdvar_t___Z(WADTimestampUpdateInterval);
     if (iVar2 < iVar1) {
       DAT_852dfd48 = _Sys_Milliseconds__YAHXZ();
-      _LiveStorage_GetOnlineWADTimestamp__YAPAUTaskRecord__W4ControllerIndex_t___Z(CStack00000014);
+      _LiveStorage_GetOnlineWADTimestamp__YAPAUTaskRecord__W4ControllerIndex_t___Z(uStack00000014);
     }
   }
   return;

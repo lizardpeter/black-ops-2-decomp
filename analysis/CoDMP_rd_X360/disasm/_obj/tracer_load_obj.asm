@@ -63,7 +63,7 @@ LAB_82acae58:
   82ACAE7C  7D8803A6             mtspr LR,r12
   82ACAE80  4E800020             blr
 
-; 82ACAE88  BG_TracerUpdateField  (line unknown)
+; 82ACAE88  ?BG_TracerUpdateField@@YA_NPBD0@Z  (line unknown)
   82ACAE88  7D8802A6             mfspr r12,LR
   82ACAE8C  9181FFF8             stw r12,-0x8(r1)
   82ACAE90  9421FFA0             stwu r1,-0x60(r1)

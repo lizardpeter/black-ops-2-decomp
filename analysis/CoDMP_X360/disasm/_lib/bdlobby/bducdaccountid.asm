@@ -57,6 +57,19 @@ LAB_82c2f474:
 ; 82C2F498  ?deserialize@bdUCDAccountID@@UAA_NV?$bdReference@VbdByteBuffer@@@@@Z  (line unknown)
   82C2F498  7D8802A6             mfspr r12,LR
   82C2F49C  480D15A1             bl 0x82d00a3c
+  82C2F4A0  3BE1FF90             subi r31,r1,0x70
+  82C2F4A4  9421FF90             stwu r1,-0x70(r1)
+  82C2F4A8  7C9E2378             or r30,r4,r4
+  82C2F4AC  909F008C             stw r4,0x8c(r31)
+  82C2F4B0  38830008             addi r4,r3,0x8
+  82C2F4B4  807E0000             lwz r3,0x0(r30)
+  82C2F4B8  4BFE2DD9             bl 0x82c12290
+  82C2F4BC  7C7D1B78             or r29,r3,r3
+  82C2F4C0  7FC3F378             or r3,r30,r30
+  82C2F4C4  4B827185             bl 0x82456648
+  82C2F4C8  7FA3EB78             or r3,r29,r29
+  82C2F4CC  383F0070             addi r1,r31,0x70
+  82C2F4D0  480D15BC             b 0x82d00a8c
 
 ; 82C2F4D4  __unwind$71095  (line unknown)
   82C2F4D4  3BECFF90             subi r31,r12,0x70

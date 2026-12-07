@@ -12,7 +12,7 @@ double _NuipDetroitCalculatePitch__YAMPAU_XNUITILT_ACCELEROMETER___Z(int param_1
 }
 
 
-// 82F6E580  NuipTiltReinitialize  (line unknown)
+// 82F6E580  ?NuipTiltReinitialize@@YAXXZ  (line unknown)
 // global DAT_8563664c 8563664c HighGlobal undefined4 (4)
 // global DAT_85636648 85636648 HighGlobal undefined4 (4)
 // global DAT_85636664 85636664 HighGlobal undefined4 (4)
@@ -20,10 +20,7 @@ double _NuipDetroitCalculatePitch__YAMPAU_XNUITILT_ACCELEROMETER___Z(int param_1
 // global DAT_856367c8 856367c8 HighGlobal undefined4 (4)
 // global DAT_856367cc 856367cc HighGlobal undefined4 (4)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* void __cdecl NuipTiltReinitialize(void) */
-
-void NuipTiltReinitialize(void)
+void _NuipTiltReinitialize__YAXXZ(void)
 
 {
   DAT_8563664c = 0;
@@ -39,7 +36,7 @@ void NuipTiltReinitialize(void)
 // 82F6E5C0  ?NuipDetroitNotifyXamCaller@@YAXK@Z  (line unknown)
 // global DAT_856367c0 856367c0 HighGlobal uint (4)
 // global DAT_856366a0 unique:10000149 HighGlobal float (4)
-// global DAT_856367ac 856367ac HighGlobal float (4)
+// global DAT_856367a8 856367ac HighGlobal float (4)
 // global DAT_85636690 unique:10000166 HighGlobal uint (4)
 // global DAT_8563668c unique:10000155 HighGlobal float (4)
 // global DAT_85636680 unique:1000015e HighGlobal uint (4)
@@ -88,13 +85,13 @@ LAB_82f6e624:
   else if (DAT_856367c0 == 1) {
     uVar2 = 0xffffffff85636690;
     uVar1 = 0x2b00c;
-    DAT_856366a0 = DAT_856367ac * 0.001;
+    DAT_856366a0 = DAT_856367a8._4_4_ * 0.001;
     DAT_85636690 = param_1;
     goto LAB_82f6e6c4;
   }
   uVar2 = 0xffffffff85636680;
   uVar1 = 0x2b006;
-  DAT_8563668c = DAT_856367ac * 0.001;
+  DAT_8563668c = DAT_856367a8._4_4_ * 0.001;
   DAT_85636680 = param_1;
 LAB_82f6e6c4:
   XamNuiCameraTiltReportStatus(uVar1,uVar2);
@@ -102,26 +99,65 @@ LAB_82f6e6c4:
 }
 
 
-// 82F6E6E0  NuipDetroitCompletePlayerSearch  (line unknown)
+// 82F6E6E0  ?NuipDetroitCompletePlayerSearch@@YAXK@Z  (line unknown)
+// global DAT_85636810 85636810 HighGlobal undefined4 * (4)
+// global DAT_8563667c register:0000005c HighGlobal int (4)
+// global DAT_856367bc 856367bc HighGlobal int (4)
+// global DAT_856367b8 856367b8 HighGlobal int (4)
+// global DAT_856367f0 856367f0 HighGlobal uint (4)
+// global DAT_856367c8 register:0000001c HighGlobal DWORD (4)
+// global DAT_85636640 85636640 HighGlobal undefined4 (4)
+// global DAT_8563663c 8563663c HighGlobal undefined4 (4)
+// global DAT_85636670 85636670 HighGlobal undefined4 (4)
 
-/* void __cdecl NuipDetroitCompletePlayerSearch(unsigned long) */
-
-void NuipDetroitCompletePlayerSearch(ulong param_1)
+void _NuipDetroitCompletePlayerSearch__YAXK_Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28(param_1);
+  HANDLE hEvent;
+  code *pcVar1;
+  undefined4 *puVar2;
+  ulonglong uVar3;
+  undefined8 uVar4;
+  double dVar5;
+  
+  uVar3 = __savegprlr_28();
+  uVar4 = KfAcquireSpinLock(0xffffffff85636644);
+  puVar2 = DAT_85636810;
+  DAT_85636810 = (undefined4 *)0x0;
+  KfReleaseSpinLock(0xffffffff85636644,uVar4);
+  DAT_8563667c = DAT_8563667c + 1;
+  dVar5 = atan2((double)(longlong)DAT_856367bc,(double)(longlong)DAT_856367b8);
+  _ST_PlayerSearch__YAKPAGPAU__vector4__1MMIPAUSTIsland___Z
+            ((double)(float)dVar5,0,0,0xffffffff856367a0,0xffffffff856367a0);
+  if ((DAT_856367f0 & 0x20) == 0) {
+    DAT_856367c8 = GetTickCount();
+    DAT_85636640 = DAT_8563663c;
+  }
+  if (puVar2 != (undefined4 *)0x0) {
+    if ((uVar3 & 0xffffffff) != 0x4c7) {
+      DAT_85636670 = 0;
+    }
+    hEvent = (HANDLE)puVar2[3];
+    pcVar1 = (code *)puVar2[4];
+    *puVar2 = (int)uVar3;
+    if ((hEvent != (HANDLE)0x0) && (hEvent != (HANDLE)0xffffffff)) {
+      SetEvent(hEvent);
+    }
+    if (pcVar1 != (code *)0x0) {
+      (*pcVar1)(uVar3,0,puVar2);
+    }
+    _NuipDetroitNotifyXamCaller__YAXK_Z(uVar3);
+  }
+  __restgprlr_28();
+  return;
 }
 
 
-// 82F6E800  NuipTiltShutdown  (line unknown)
+// 82F6E800  ?NuipTiltShutdown@@YAXXZ  (line unknown)
 // global DAT_85636670 85636670 HighGlobal undefined4 (4)
 // global DAT_8563679c 8563679c HighGlobal undefined4 (4)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* void __cdecl NuipTiltShutdown(void) */
-
-void NuipTiltShutdown(void)
+void _NuipTiltShutdown__YAXXZ(void)
 
 {
   undefined8 uVar1;
@@ -130,22 +166,19 @@ void NuipTiltShutdown(void)
   DAT_85636670 = 7;
   DAT_8563679c = 0;
   KfReleaseSpinLock(0xffffffff85636644,uVar1);
-  NuipDetroitCompletePlayerSearch(0x4c7);
+  _NuipDetroitCompletePlayerSearch__YAXK_Z(0x4c7);
   return;
 }
 
 
-// 82F6E858  NuipTiltCancelAnyRequest  (line unknown)
+// 82F6E858  ?NuipTiltCancelAnyRequest@@YAXXZ  (line unknown)
 // global DAT_85636670 85636670 HighGlobal undefined4 (4)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* void __cdecl NuipTiltCancelAnyRequest(void) */
-
-void NuipTiltCancelAnyRequest(void)
+void _NuipTiltCancelAnyRequest__YAXXZ(void)
 
 {
   DAT_85636670 = 0;
-  NuipDetroitCompletePlayerSearch(0x4c7);
+  _NuipDetroitCompletePlayerSearch__YAXK_Z(0x4c7);
   return;
 }
 
@@ -227,7 +260,7 @@ double atan2f(double param_1,double param_2)
 
 // 82F6EA38  ?NuipDetroitCalculateFarSpace@@YAXXZ  (line unknown)
 // global DAT_856367dc 856367dc HighGlobal int (4)
-// global DAT_856367ac 856367ac HighGlobal float (4)
+// global DAT_856367a8 856367ac HighGlobal float (4)
 // global DAT_8563663c 8563663c HighGlobal float (4)
 // global DAT_85636684 register:0000005c HighGlobal int (4)
 // global DAT_856367c0 856367c0 HighGlobal int (4)
@@ -241,7 +274,7 @@ void _NuipDetroitCalculateFarSpace__YAXXZ(void)
   double dVar2;
   
   iVar1 = DAT_856367dc;
-  if (DAT_856367ac == 0.0) {
+  if (DAT_856367a8._4_4_ == 0.0) {
     dVar2 = atan2((double)DAT_8563663c,2200.0);
     dVar2 = floor((double)(float)dVar2 * 57.29577951308232 + 0.5);
     DAT_85636684 = (int)dVar2 + iVar1;
@@ -249,13 +282,13 @@ void _NuipDetroitCalculateFarSpace__YAXXZ(void)
   else {
     if (DAT_856367c0 == 3) {
       dVar2 = tan((double)(((float)(longlong)DAT_856367dc + 22.3654) * 0.017453292));
-      DAT_85636688 = (float)dVar2 * 2200.0 + DAT_856367ac;
+      DAT_85636688 = (float)dVar2 * 2200.0 + DAT_856367a8._4_4_;
       return;
     }
     if (DAT_856367d8 < 500.0) {
       DAT_856367d8 = 1800.0;
     }
-    dVar2 = atan((double)(((DAT_8563663c + DAT_856367d8) - DAT_856367ac) * 0.00045454546));
+    dVar2 = atan((double)(((DAT_8563663c + DAT_856367d8) - DAT_856367a8._4_4_) * 0.00045454546));
     dVar2 = floor((double)((float)dVar2 * 57.295776 - 22.3654) + 0.5);
     DAT_85636684 = (int)dVar2;
   }
@@ -284,7 +317,7 @@ void _NuipDetroitGetXConfigSettings__YAXXZ(void)
   longlong lVar3;
   undefined2 local_20 [8];
   
-  puVar2 = (undefined4 *)0x856367d0;
+  puVar2 = &DAT_856367d0;
   lVar3 = 7;
   do {
     puVar2 = puVar2 + 1;
@@ -304,16 +337,13 @@ void _NuipDetroitGetXConfigSettings__YAXXZ(void)
 
 // 82F6EC50  ?NuipCameraNormalizeGravity@@YA?AU__vector4@@PAU_XNUITILT_ACCELEROMETER@@@Z  (line unknown)
 
-/* WARNING: Control flow encountered bad instruction data */
-
 void _NuipCameraNormalizeGravity__YA_AU__vector4__PAU_XNUITILT_ACCELEROMETER___Z(int *param_1)
 
 {
   if (SQRT((double)(longlong)*param_1 * (double)(longlong)*param_1 +
            (double)(longlong)param_1[2] * (double)(longlong)param_1[2] +
            (double)(longlong)param_1[1] * (double)(longlong)param_1[1]) != 0.0) {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+    return;
   }
   return;
 }
@@ -321,20 +351,20 @@ void _NuipCameraNormalizeGravity__YA_AU__vector4__PAU_XNUITILT_ACCELEROMETER___Z
 
 // 82F6ED00  ?NuipDetroitIsValidFloor@@YAHPAU__vector4@@@Z  (line unknown)
 
-/* WARNING: Control flow encountered bad instruction data */
-
-undefined8 _NuipDetroitIsValidFloor__YAHPAU__vector4___Z(int param_1)
+undefined8 _NuipDetroitIsValidFloor__YAHPAU__vector4___Z(uint param_1)
 
 {
-  undefined1 in_vs32 [16];
-  undefined1 in_vs36 [16];
+  undefined1 in_vs33 [16];
+  undefined1 auVar1 [16];
+  float local_20;
   
   if (*(float *)(param_1 + 0xc) != 0.0) {
-    _NuipCameraNormalizeGravity__YA_AU__vector4__PAU_XNUITILT_ACCELEROMETER___Z
-              (0xffffffff85636790,param_1);
-    altv207_13(in_vs32,in_vs36);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+    _NuipCameraNormalizeGravity__YA_AU__vector4__PAU_XNUITILT_ACCELEROMETER___Z(0xffffffff85636790);
+    auVar1 = vectorDotProduct3FloatingPoint(*(undefined1 (*) [16])(param_1 & 0xfffffff0),in_vs33);
+    local_20 = auVar1._0_4_;
+    if (0.9848077 <= local_20) {
+      return 1;
+    }
   }
   return 0;
 }
@@ -345,7 +375,7 @@ undefined8 _NuipDetroitIsValidFloor__YAHPAU__vector4___Z(int param_1)
 // global DAT_85636648 85636648 HighGlobal undefined4 (4)
 // global DAT_85636674 85636674 HighGlobal undefined4 (4)
 // global DAT_8563679c 8563679c HighGlobal uint (4)
-// global DAT_856367ac 856367ac HighGlobal float (4)
+// global DAT_856367a8 856367ac HighGlobal float (4)
 // global DAT_8563665c 8563665c HighGlobal int (4)
 // global DAT_856367c4 register:0000001c HighGlobal DWORD (4)
 // global DAT_85636650 85636650 HighGlobal undefined4 (4)
@@ -356,7 +386,7 @@ void _NuipDetroitBeginFloorSearch__YAXXZ(void)
   DAT_85636670 = 1;
   DAT_85636648 = 0;
   DAT_85636674 = 0x3c;
-  if (((DAT_8563679c & 0x10) != 0) || ((DAT_856367ac == 0.0 && (DAT_8563665c == 0)))) {
+  if (((DAT_8563679c & 0x10) != 0) || ((DAT_856367a8._4_4_ == 0.0 && (DAT_8563665c == 0)))) {
     DAT_856367c4 = GetTickCount();
     XamNuiCameraElevationSetAngle(0xffffffffffffffe7);
     DAT_85636650 = 1;
@@ -366,37 +396,388 @@ void _NuipDetroitBeginFloorSearch__YAXXZ(void)
 
 
 // 82F6EE00  ?NuipDetroitRememberFloor@@YAXPAU__vector4@@@Z  (line unknown)
+// global DAT_85636840 85636840 HighGlobal uint (4)
+// global _DAT_85636830 register:000201d0 HighGlobal undefined1[16] (16)
+// global DAT_8563679c 8563679c HighGlobal uint (4)
+// global DAT_85636670 85636670 HighGlobal int (4)
+// global DAT_85636650 85636650 HighGlobal undefined4 (4)
+// global DAT_85636820 85636820 HighGlobal uint (4)
+// global DAT_85636830_4 85636834 HighGlobal undefined4 (4)
+// global _DAT_85636830 85636830 HighGlobal undefined4 (4)
+// global DAT_85636684 85636684 HighGlobal undefined4 (4)
+// global DAT_8563665c 8563665c HighGlobal undefined4 (4)
+// global DAT_85636664 85636664 HighGlobal undefined4 (4)
+// global DAT_856367c0 856367c0 HighGlobal uint (4)
+// global DAT_85636690 85636690 HighGlobal undefined4 (4)
+// global DAT_856366a0 unique:10000377 HighGlobal float (4)
+// global DAT_856367a8 856367ac HighGlobal float (4)
+// global DAT_85636680 85636680 HighGlobal undefined4 (4)
+// global DAT_8563668c unique:10000383 HighGlobal float (4)
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void _NuipDetroitRememberFloor__YAXPAU__vector4___Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined4 *puVar1;
+  undefined8 *puVar2;
+  int iVar3;
+  undefined1 auVar4 [16];
+  
+  puVar2 = (undefined8 *)__savegprlr_29();
+  if ((DAT_85636840 & 1) == 0) {
+    auVar4 = ZEXT416(0);
+    _DAT_85636830 = auVar4 | auVar4 << 0x20 | auVar4 << 0x40 | auVar4 << 0x60;
+    DAT_85636840 = DAT_85636840 | 1;
+  }
+  if ((DAT_8563679c & 3) == 0) {
+    auVar4 = _DAT_85636830;
+    iVar3 = _NuipDetroitIsValidFloor__YAHPAU__vector4___Z(puVar2);
+    if (iVar3 != 0) {
+      if (DAT_85636670 == 1) {
+        XamNuiCameraRememberFloor(*puVar2,puVar2[1],DAT_85636650);
+        DAT_85636650 = 0;
+        __restgprlr_29();
+        return;
+      }
+      auVar4 = vectorCompareEqualToFloatingPoint
+                         (*(undefined1 (*) [16])((uint)puVar2 & 0xfffffff0),auVar4);
+      if (auVar4 != ~ZEXT116(0)) {
+        DAT_85636820 = 0;
+        _DAT_85636830 = *(undefined1 (*) [16])((uint)puVar2 & 0xfffffff0);
+        __restgprlr_29();
+        return;
+      }
+      if (DAT_85636820 < 0x3c) {
+        DAT_85636820 = DAT_85636820 + 1;
+        puVar1 = (undefined4 *)((uint)puVar2 & 0xfffffff0);
+        DAT_85636830_4._0_4_ = puVar1[1];
+        _DAT_85636830 = *puVar1;
+        DAT_85636830_4._4_4_ = puVar1[2];
+        DAT_85636830_4._8_4_ = puVar1[3];
+        __restgprlr_29();
+        return;
+      }
+      XamNuiCameraRememberFloor(*puVar2,puVar2[1],DAT_85636650);
+      DAT_85636650 = 0;
+      puVar1 = (undefined4 *)((uint)puVar2 & 0xfffffff0);
+      DAT_85636830_4._0_4_ = puVar1[1];
+      _DAT_85636830 = *puVar1;
+      DAT_85636830_4._4_4_ = puVar1[2];
+      DAT_85636830_4._8_4_ = puVar1[3];
+      __restgprlr_29();
+      return;
+    }
+    DAT_85636820 = 0;
+    _DAT_85636830 = ZEXT416(0) << 0x20;
+  }
+  else if ((DAT_8563679c & 2) != 0) {
+    DAT_85636684 = 0;
+    DAT_8563665c = 0;
+    DAT_85636664 = 1;
+    if (DAT_856367c0 < 4) {
+      if ((DAT_856367c0 != 0) && (DAT_856367c0 == 1)) {
+        DAT_85636690 = 3;
+        DAT_856366a0 = DAT_856367a8._4_4_ * 0.001;
+        XamNuiCameraTiltReportStatus(0x2b00c,0xffffffff85636690);
+        __restgprlr_29();
+        return;
+      }
+      DAT_85636680 = 3;
+      DAT_8563668c = DAT_856367a8._4_4_ * 0.001;
+      XamNuiCameraTiltReportStatus(0x2b006,0xffffffff85636680);
+      __restgprlr_29();
+      return;
+    }
+  }
+  __restgprlr_29();
+  return;
 }
 
 
-// 82F6EFD8  NuipCameraAdjustTilt  (line unknown)
+// 82F6EFD8  ?NuipCameraAdjustTilt@@YAKIMMMPAU_NUI_TILT_OBJECTS@@PAU_XOVERLAPPED@@@Z  (line unknown)
+// global DAT_856367b0 856367b0 HighGlobal uint (4)
+// global DAT_85636810 unique:1000054e HighGlobal undefined4 * (4)
+// global DAT_85636638 unique:00042e00 HighGlobal float (4)
+// global DAT_8563663c unique:00042e00 HighGlobal float (4)
+// global DAT_85636634 unique:0008d200 HighGlobal float (4)
+// global DAT_85636660 85636660 HighGlobal undefined4 (4)
+// global DAT_85636670 register:0000005c HighGlobal undefined4 (4)
+// global DAT_8563679c 8563679c HighGlobal uint (4)
+// global DAT_856367d4 856367d4 HighGlobal uint (4)
+// global DAT_856367f0 unique:10000542 HighGlobal uint (4)
+// global DAT_85636640 85636640 HighGlobal float (4)
+// global DAT_85636684 85636684 HighGlobal int (4)
+// global DAT_856367c8 unique:10000532 HighGlobal DWORD (4)
+// global DAT_8563665c 8563665c HighGlobal int (4)
+// global DAT_856367a8 856367ac HighGlobal float (4)
+// global DAT_856367c4 register:0000001c HighGlobal DWORD (4)
+// global DAT_8563667c 8563667c HighGlobal undefined4 (4)
+// global DAT_85636678 85636678 HighGlobal undefined4 (4)
+// global _NuipDetroitRuntimeState 85636620 HighGlobal undefined4 (4)
+// global uRam85636624 85636624 HighGlobal undefined4 (4)
+// global uRam85636628 85636628 HighGlobal undefined4 (4)
+// global uRam8563662c 8563662c HighGlobal undefined4 (4)
+// ptradd PTRADD 85636810 2 4
 
-/* unsigned long __cdecl NuipCameraAdjustTilt(unsigned int,float,float,float,struct
-   _NUI_TILT_OBJECTS *,struct _XOVERLAPPED *) */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-ulong NuipCameraAdjustTilt
-                (uint param_1,float param_2,float param_3,float param_4,_NUI_TILT_OBJECTS *param_5,
-                _XOVERLAPPED *param_6)
+void _NuipCameraAdjustTilt__YAKIMMMPAU_NUI_TILT_OBJECTS__PAU_XOVERLAPPED___Z
+               (undefined8 param_1,double param_2,double param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_26((double)param_2,(double)param_3,(double)param_4,param_1,param_5,param_6);
+  HANDLE hEvent;
+  uint uVar1;
+  undefined4 uVar2;
+  undefined8 in_r0;
+  uint uVar5;
+  DWORD DVar6;
+  undefined8 uVar3;
+  ulonglong uVar4;
+  BOOL BVar7;
+  undefined4 in_r7;
+  ulonglong in_r8;
+  undefined4 *puVar8;
+  undefined4 *puVar9;
+  longlong lVar10;
+  double extraout_f1;
+  double dVar11;
+  double dVar12;
+  double dVar13;
+  int local_90;
+  undefined1 auStack_8c [4];
+  longlong local_88;
+  undefined4 local_80 [3];
+  HANDLE local_74;
+  
+  __savegprlr_26();
+  uVar5 = __savefpr_28();
+  puVar8 = (undefined4 *)in_r8;
+  dVar13 = 1000.0;
+  dVar11 = (double)(float)(param_2 * 1000.0);
+  dVar12 = extraout_f1;
+  DVar6 = GetTickCount();
+  puVar9 = local_80;
+  local_80[0] = 0;
+  lVar10 = 6;
+  do {
+    puVar9 = puVar9 + 1;
+    *puVar9 = 0;
+    lVar10 = lVar10 + -1;
+  } while (lVar10 != 0);
+  if ((DAT_856367b0 & 1) != 0) {
+    __restfpr_28(5);
+    __restgprlr_26();
+    return;
+  }
+  NuiCameraElevationGetAngle(&local_90,auStack_8c);
+  uVar3 = KfAcquireSpinLock(0xffffffff85636644);
+  if ((in_r8 & 0xffffffff) == 0) {
+    local_74 = CreateEventA((LPSECURITY_ATTRIBUTES)0x0,1,0,(LPCSTR)0x0);
+    uVar4 = (ulonglong)(int)local_74;
+    DAT_85636810 = local_80;
+  }
+  else {
+    if (DAT_85636810 != (undefined4 *)0x0) {
+      trapWord(0x1f,in_r0,0x19);
+    }
+    hEvent = (HANDLE)puVar8[3];
+    uVar4 = ZEXT48(hEvent);
+    DAT_85636810 = puVar8;
+    if ((uVar4 != 0) && (hEvent != (HANDLE)0xffffffff)) {
+      BVar7 = ResetEvent(hEvent);
+      uVar4 = (ulonglong)BVar7;
+    }
+  }
+  DAT_85636638 = (float)(param_3 * dVar13);
+  DAT_85636810[2] = in_r7;
+  DAT_8563663c = (float)(dVar12 * dVar13);
+  DAT_85636634 = (float)dVar11;
+  DAT_85636660 = 1;
+  *DAT_85636810 = 0x3e5;
+  if ((uVar5 & 0x20) != 0) {
+    DAT_85636670 = 5;
+    goto LAB_82f6f1fc;
+  }
+  if (((DAT_8563679c & 0x10) == 0) || ((DAT_856367d4 & 2) != 0)) {
+    if ((uVar5 & 8) != 0) {
+      DAT_856367f0 = uVar5;
+      _NuipDetroitCalculateFarSpace__YAXXZ(uVar4);
+      if ((DAT_8563663c != DAT_85636640) ||
+         (uVar1 = DAT_85636684 - local_90 >> 0x1f,
+         local_88 = (longlong)(int)((DAT_85636684 - local_90 ^ uVar1) - uVar1),
+         2.0 < (double)local_88)) {
+        _NuipCameraElevationSetAngle__YAJJ_Z();
+      }
+      DAT_85636670 = 5;
+      goto LAB_82f6f1fc;
+    }
+    DAT_856367c8 = DVar6;
+    if ((DAT_8563665c == 0) && (DAT_856367a8._4_4_ == 0.0)) {
+      if ((DAT_856367d4 & 2) == 0) goto LAB_82f6f144;
+      _NuipCameraElevationSetAngle__YAJJ_Z(DAT_85636684);
+    }
+    DAT_85636670 = 3;
+  }
+  else {
+    DAT_856367c8 = DVar6;
+    DAT_856367c4 = GetTickCount();
+LAB_82f6f144:
+    _NuipDetroitBeginFloorSearch__YAXXZ();
+  }
+LAB_82f6f1fc:
+  DAT_8563667c = 0;
+  DAT_85636678 = 5;
+  _NuipDetroitRuntimeState = 0;
+  uRam85636624 = 0;
+  uRam85636628 = 0;
+  uRam8563662c = 0;
+  DAT_856367f0 = uVar5;
+  KfReleaseSpinLock(0xffffffff85636644,uVar3);
+  if ((in_r8 & 0xffffffff) != 0) {
+    __restfpr_28(0x3e5);
+    __restgprlr_26();
+    return;
+  }
+  do {
+    DVar6 = WaitForSingleObjectEx(local_74,0xffffffff,1);
+    uVar2 = local_80[0];
+  } while (DVar6 == 0xc0);
+  if ((local_74 != (HANDLE)0x0) && (local_74 != (HANDLE)0xffffffff)) {
+    CloseHandle(local_74);
+  }
+  __restfpr_28(uVar2);
+  __restgprlr_26();
+  return;
 }
 
 
 // 82F6F290  ?NuipDetroitXamCallback@@YAJKPBX@Z  (line unknown)
+// global DAT_85636670 85636670 HighGlobal int (4)
+// global DAT_856367f0 856367f0 HighGlobal undefined4 (4)
+// global DAT_85636810 85636810 HighGlobal undefined4 * (4)
+// global DAT_856367d8 unique:00054600 HighGlobal uint (4)
+// global DAT_85636688 unique:00054600 HighGlobal uint (4)
+// global DAT_856367c0 856367c0 HighGlobal uint (4)
+// global DAT_85636690 85636690 HighGlobal undefined4 (4)
+// global DAT_856366a0 unique:10000371 HighGlobal float (4)
+// global DAT_856367a8 unique:10000471 HighGlobal float (4)
+// global DAT_85636680 85636680 HighGlobal undefined4 (4)
+// global DAT_8563668c unique:1000037d HighGlobal float (4)
+// global DAT_856367dc unique:0005b800 HighGlobal uint (4)
+// global DAT_85636684 unique:0005b800 HighGlobal uint (4)
 
-void _NuipDetroitXamCallback__YAJKPBX_Z(void)
+void _NuipDetroitXamCallback__YAJKPBX_Z(undefined8 param_1,uint *param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined8 in_r0;
+  longlong lVar1;
+  undefined4 *puVar2;
+  undefined8 uVar3;
+  
+  lVar1 = __savegprlr_29();
+  uVar3 = 0;
+  if ((lVar1 - 0x2b005U & 0xffffffff) < 7) {
+    if ((int)(lVar1 - 0x2b005U) == 0) {
+      puVar2 = &DAT_856367f0;
+      lVar1 = 7;
+      do {
+        puVar2 = puVar2 + 1;
+        *puVar2 = 0;
+        lVar1 = lVar1 + -1;
+      } while (lVar1 != 0);
+      if (DAT_85636670 == 0) {
+        DAT_856367f0 = 8;
+        DAT_85636810 = &DAT_856367f4;
+        DAT_856367d8 = *param_2;
+        DAT_85636688 = *param_2;
+        DAT_856367c0 = 2;
+        _NuipDetroitBeginFloorSearch__YAXXZ();
+        __restgprlr_29(0);
+        return;
+      }
+joined_r0x82f6f410:
+      if ((DAT_856367c0 < 4) && (DAT_856367c0 != 0)) {
+        if (DAT_856367c0 == 1) {
+          DAT_85636690 = 6;
+          DAT_856366a0 = DAT_856367a8._4_4_ * 0.001;
+          XamNuiCameraTiltReportStatus(0x2b00c,0xffffffff85636690);
+          __restgprlr_29(0xffffffff80004005);
+          return;
+        }
+        DAT_85636680 = 6;
+        DAT_8563668c = DAT_856367a8._4_4_ * 0.001;
+        XamNuiCameraTiltReportStatus(0x2b006,0xffffffff85636680);
+      }
+      __restgprlr_29(0xffffffff80004005);
+      return;
+    }
+    if (((lVar1 != 0x2b006) && (lVar1 != 0x2b007)) && (lVar1 != 0x2b008)) {
+      if (lVar1 == 0x2b009) {
+        DAT_85636670 = 6;
+        __restgprlr_29(0);
+        return;
+      }
+      if (lVar1 == 0x2b00a) {
+        puVar2 = &DAT_856367f0;
+        lVar1 = 7;
+        do {
+          puVar2 = puVar2 + 1;
+          *puVar2 = 0;
+          lVar1 = lVar1 + -1;
+        } while (lVar1 != 0);
+        if (DAT_85636670 == 0) {
+          DAT_856367f0 = 8;
+          DAT_85636810 = &DAT_856367f4;
+          DAT_856367dc = *param_2;
+          DAT_85636684 = *param_2;
+          DAT_856367c0 = 3;
+          _NuipDetroitBeginFloorSearch__YAXXZ();
+          __restgprlr_29(0);
+          return;
+        }
+        goto joined_r0x82f6f410;
+      }
+      puVar2 = &DAT_856367f0;
+      lVar1 = 7;
+      do {
+        puVar2 = puVar2 + 1;
+        *puVar2 = 0;
+        lVar1 = lVar1 + -1;
+      } while (lVar1 != 0);
+      if (DAT_85636670 != 0) {
+        if ((DAT_856367c0 < 4) && (DAT_856367c0 != 0)) {
+          if (DAT_856367c0 == 1) {
+            DAT_85636690 = 6;
+            DAT_856366a0 = DAT_856367a8._4_4_ * 0.001;
+            XamNuiCameraTiltReportStatus(0x2b00c,0xffffffff85636690);
+            __restgprlr_29(0xffffffff80004005);
+            return;
+          }
+          DAT_85636680 = 6;
+          DAT_8563668c = DAT_856367a8._4_4_ * 0.001;
+          XamNuiCameraTiltReportStatus(0x2b006,0xffffffff85636680);
+        }
+        __restgprlr_29(0xffffffff80004005);
+        return;
+      }
+      _NuipDetroitGetXConfigSettings__YAXXZ();
+      DAT_856367c0 = 1;
+      _NuipCameraAdjustTilt__YAKIMMMPAU_NUI_TILT_OBJECTS__PAU_XOVERLAPPED___Z
+                ((double)(*(float *)(&DAT_834dea48 + (*param_2 & 3) * 4) * 0.001),
+                 (double)(float)param_2[1],(double)(float)param_2[2]);
+      if (DAT_85636810 != &DAT_856367f4) {
+        trapWord(0x1f,in_r0,0x19);
+        __restgprlr_29(0);
+        return;
+      }
+      goto LAB_82f6f5b8;
+    }
+  }
+  uVar3 = 0xffffffff8000ffff;
+LAB_82f6f5b8:
+  __restgprlr_29(uVar3);
+  return;
 }
 
 
@@ -405,12 +786,14 @@ void _NuipDetroitXamCallback__YAJKPBX_Z(void)
 // global DAT_85636770 85636770 HighGlobal undefined4 (4)
 // global NuipCameraTiltGetStatus 834dea44 HighGlobal undefined * (4)
 
-/* WARNING: Control flow encountered bad instruction data */
-
 undefined8 NuiCameraGetNormalToGravity(undefined4 *param_1)
 
 {
   undefined8 uVar1;
+  undefined4 in_vr1_32_0;
+  undefined4 in_vr1_32_1;
+  undefined4 in_vr1_32_2;
+  undefined4 in_vr1_32_3;
   
   *param_1 = 0;
   param_1[1] = 0x3f800000;
@@ -427,77 +810,948 @@ undefined8 NuiCameraGetNormalToGravity(undefined4 *param_1)
   }
   _NuipCameraNormalizeGravity__YA_AU__vector4__PAU_XNUITILT_ACCELEROMETER___Z
             (0xffffffff85636790,uVar1);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  param_1 = (undefined4 *)((uint)param_1 & 0xfffffff0);
+  *param_1 = in_vr1_32_0;
+  param_1[1] = in_vr1_32_1;
+  param_1[2] = in_vr1_32_2;
+  param_1[3] = in_vr1_32_3;
+  return uVar1;
 }
 
 
 // 82F6F678  ?NuipDetroitInitialize@@YAXXZ  (line unknown)
+// global DAT_85636644 85636644 HighGlobal undefined4 (4)
+// global NuipCameraTiltGetStatus unique:00091e00 HighGlobal undefined * (4)
 
 void _NuipDetroitInitialize__YAXXZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  int iVar1;
+  char in_RESERVE;
+  byte in_cr0;
+  undefined4 local_20 [4];
+  
   memset(&NuipDetroitRuntimeState,0,0x200);
+  DAT_85636644 = 0;
+  XamNuiCameraTiltSetCallback(0xffffffff82f6f290);
+  local_20[0] = 0;
+  iVar1 = XamXStudioRequest(1,local_20);
+  if (-1 < iVar1) {
+    do {
+      if (in_RESERVE != '\0') {
+        NuipCameraTiltGetStatus =
+             (undefined *)storeWordConditionalIndexed(0xffffffff82f6e9c0,0,0xffffffff834dea44);
+        in_cr0 = 2;
+      }
+    } while (!(bool)(in_cr0 >> 1 & 1));
+  }
+  return;
 }
 
 
 // 82F6F710  ?XMMatrixRotationX@@YA?AU_XMMATRIX@@M@Z  (line unknown)
 
-/* WARNING: Control flow encountered bad instruction data */
-
-void _XMMatrixRotationX__YA_AU_XMMATRIX__M_Z(void)
+undefined8 _XMMatrixRotationX__YA_AU_XMMATRIX__M_Z(undefined8 param_1)
 
 {
-  undefined1 auStack_30 [4];
-  undefined1 auStack_2c [28];
+  uint uVar1;
+  undefined1 auVar2 [16];
+  undefined1 local_30 [4];
+  undefined1 local_2c [12];
+  undefined1 local_20 [16];
   
-  _XMScalarSinCos__YAXPAM0M_Z(auStack_30,auStack_2c);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  _XMScalarSinCos__YAXPAM0M_Z(local_30,local_2c);
+  auVar2 = ZEXT416(0);
+  auVar2 = vectorUnpackD3D(auVar2 | auVar2 << 0x20 | auVar2 << 0x40 | auVar2 << 0x60,4);
+  uVar1 = (uint)param_1;
+  *(undefined1 (*) [16])(uVar1 & 0xfffffff0) =
+       (auVar2 >> ZEXT116(0)) << 0x60 |
+       (auVar2 >> ZEXT116(0x20) & (undefined1  [16])0xffffffff) << 0x40 |
+       (auVar2 >> ZEXT116(0x20)) << 0x20 | auVar2 >> ZEXT116(0x20) & (undefined1  [16])0xffffffff;
+  *(undefined1 (*) [16])(uVar1 + 0x30 & 0xfffffff0) =
+       (auVar2 >> ZEXT116(0x20)) << 0x60 |
+       (auVar2 >> ZEXT116(0x20) & (undefined1  [16])0xffffffff) << 0x40 |
+       (auVar2 >> ZEXT116(0x20)) << 0x20 | auVar2 >> ZEXT116(0) & (undefined1  [16])0xffffffff;
+  *(undefined1 (*) [16])(uVar1 + 0x10 & 0xfffffff0) =
+       (local_20 >> ZEXT116(0)) << 0x60 |
+       (local_20 >> ZEXT116(0x20) & (undefined1  [16])0xffffffff) << 0x40 |
+       (local_20 >> ZEXT116(0x60)) << 0x20 | local_20 >> ZEXT116(0) & (undefined1  [16])0xffffffff;
+  *(undefined1 (*) [16])(uVar1 + 0x20 & 0xfffffff0) =
+       (local_20 >> ZEXT116(0)) << 0x60 |
+       (local_20 >> ZEXT116(0x40) & (undefined1  [16])0xffffffff) << 0x40 |
+       (local_20 >> ZEXT116(0x20)) << 0x20 | local_20 >> ZEXT116(0) & (undefined1  [16])0xffffffff;
+  return param_1;
 }
 
 
 // 82F6F7A8  ?NuipCameraGetExtrapolatedFloor@@YA?AU__vector4@@XZ  (line unknown)
+// global DAT_856367a8 856367a8 HighGlobal undefined4 (4)
+// global DAT_856367a0 856367a0 HighGlobal undefined8 (8)
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Restarted to delay deadcode elimination for space: stack */
 
 void _NuipCameraGetExtrapolatedFloor__YA_AU__vector4__XZ(void)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  double dVar1;
+  undefined1 auVar2 [16];
+  undefined1 auVar3 [16];
+  undefined1 auVar4 [16];
+  undefined1 local_a0 [16];
+  float fStack_84;
+  undefined1 local_80 [16];
+  undefined1 local_70 [16];
+  undefined1 local_60 [16];
+  
+  auVar2 = ZEXT416(0);
+  auVar2 = auVar2 | auVar2 << 0x20 | auVar2 << 0x40 | auVar2 << 0x60;
+  local_a0._8_4_ = DAT_856367a8._0_4_;
+  local_a0._12_4_ = DAT_856367a8._4_4_;
+  local_a0._0_8_ = DAT_856367a0;
+  auVar4 = vectorCompareEqualToFloatingPoint
+                     ((local_a0 >> ZEXT116(0x60)) << 0x60 |
+                      (local_a0 >> ZEXT116(0x40) & (undefined1  [16])0xffffffff) << 0x40 |
+                      (local_a0 >> ZEXT116(0x20)) << 0x20 |
+                      local_a0 >> ZEXT116(0x60) & (undefined1  [16])0xffffffff,
+                      (auVar2 >> ZEXT116(0x60)) << 0x60 |
+                      (auVar2 >> ZEXT116(0x40) & (undefined1  [16])0xffffffff) << 0x40 |
+                      (auVar2 >> ZEXT116(0x20)) << 0x20 |
+                      auVar2 >> ZEXT116(0x60) & (undefined1  [16])0xffffffff);
+  if (auVar4 != ~ZEXT116(0)) {
+    _NuipCameraNormalizeGravity__YA_AU__vector4__PAU_XNUITILT_ACCELEROMETER___Z(0xffffffff85636790);
+    auVar4 = auVar2;
+    _NuipCameraNormalizeGravity__YA_AU__vector4__PAU_XNUITILT_ACCELEROMETER___Z(0xffffffff856367b4);
+    auVar3 = vectorDotProduct3FloatingPoint(auVar4,auVar2);
+    fStack_84 = auVar3._12_4_;
+    dVar1 = acos((double)fStack_84);
+    auVar3 = vectorMultiplyFloatingPoint
+                       ((auVar4 >> ZEXT116(0x40)) << 0x60 |
+                        (auVar4 >> ZEXT116(0x20) & (undefined1  [16])0xffffffff) << 0x40 |
+                        (auVar4 >> ZEXT116(0x60)) << 0x20 |
+                        auVar4 >> ZEXT116(0) & (undefined1  [16])0xffffffff,
+                        (auVar2 >> ZEXT116(0x20)) << 0x60 |
+                        (auVar2 >> ZEXT116(0x60) & (undefined1  [16])0xffffffff) << 0x40 |
+                        (auVar2 >> ZEXT116(0x40)) << 0x20 |
+                        auVar2 >> ZEXT116(0) & (undefined1  [16])0xffffffff);
+    vectorNegativeMultiplySubtractFloatingPoint
+              ((auVar4 >> ZEXT116(0x20)) << 0x60 |
+               (auVar4 >> ZEXT116(0x60) & (undefined1  [16])0xffffffff) << 0x40 |
+               (auVar4 >> ZEXT116(0x40)) << 0x20 |
+               auVar4 >> ZEXT116(0) & (undefined1  [16])0xffffffff,
+               (auVar2 >> ZEXT116(0x40)) << 0x60 |
+               (auVar2 >> ZEXT116(0x20) & (undefined1  [16])0xffffffff) << 0x40 |
+               (auVar2 >> ZEXT116(0x60)) << 0x20 |
+               auVar2 >> ZEXT116(0) & (undefined1  [16])0xffffffff,auVar3);
+    _XMMatrixRotationAxis__YA_AU_XMMATRIX__U__vector4__M_Z(-(double)(float)dVar1,local_80);
+    auVar2 = local_a0 >> ZEXT116(0x20);
+    auVar4 = local_a0 >> ZEXT116(0x40);
+    local_a0 = local_a0 >> ZEXT116(0x60);
+    auVar2 = vectorMultiplyFloatingPoint
+                       (auVar2 & (undefined1  [16])0xffffffff | auVar2 << 0x20 |
+                        (auVar2 & (undefined1  [16])0xffffffff) << 0x40 | auVar2 << 0x60,local_60);
+    auVar2 = vectorMultiplyAddFloatingPoint
+                       (auVar4 & (undefined1  [16])0xffffffff | auVar4 << 0x20 |
+                        (auVar4 & (undefined1  [16])0xffffffff) << 0x40 | auVar4 << 0x60,local_70,
+                        auVar2);
+    vectorMultiplyAddFloatingPoint
+              (local_a0 & (undefined1  [16])0xffffffff | local_a0 << 0x20 |
+               (local_a0 & (undefined1  [16])0xffffffff) << 0x40 | local_a0 << 0x60,local_80,auVar2)
+    ;
+  }
+  return;
 }
 
 
-// 82F6F8D8  NuipTiltFindPreferredIsland  (line unknown)
+// 82F6F8D8  ?NuipTiltFindPreferredIsland@@YAXPAUSTIsland@@@Z  (line unknown)
+// global DAT_85636810 85636810 HighGlobal int (4)
 
-/* void __cdecl NuipTiltFindPreferredIsland(struct STIsland *) */
-
-void NuipTiltFindPreferredIsland(STIsland *param_1)
+void _NuipTiltFindPreferredIsland__YAXPAUSTIsland___Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28(param_1);
+  float fVar1;
+  float fVar2;
+  undefined1 auVar3 [16];
+  float fVar4;
+  int iVar5;
+  uint uVar6;
+  float *pfVar7;
+  int iVar8;
+  uint uVar9;
+  int iVar10;
+  undefined8 *puVar11;
+  undefined8 *puVar12;
+  uint *puVar13;
+  float *pfVar14;
+  longlong lVar15;
+  longlong lVar16;
+  undefined1 auVar17 [16];
+  undefined1 auVar18 [16];
+  undefined1 auVar19 [16];
+  float local_40;
+  float fStack_3c;
+  float fStack_38;
+  float fStack_34;
+  
+  iVar5 = __savegprlr_28();
+  auVar18 = ZEXT416(0);
+  auVar18 = auVar18 | auVar18 << 0x20 | auVar18 << 0x40 | auVar18 << 0x60;
+  fVar4 = 3.4028235e+38;
+  if (DAT_85636810 != 0) {
+    iVar8 = *(int *)(DAT_85636810 + 8);
+    if (iVar8 != 0) {
+      uVar6 = *(uint *)(iVar8 + 4);
+      uVar9 = 0;
+      if (3 < (int)uVar6) {
+        puVar13 = (uint *)(iVar8 + 0x20);
+        do {
+          if (((*puVar13 & 0xc0000000) != 0) && ((*puVar13 & 0x40000000) != 0)) {
+            pfVar7 = (float *)((uint)(puVar13 + -4) & 0xfffffff0);
+            fStack_3c = pfVar7[1];
+            fStack_34 = pfVar7[3];
+            fStack_38 = pfVar7[2] * 1000.0;
+            local_40 = *pfVar7 * 1000.0;
+          }
+          if (((puVar13[8] & 0xc0000000) != 0) && ((puVar13[8] & 0x40000000) != 0)) {
+            pfVar7 = (float *)((uint)(puVar13 + 4) & 0xfffffff0);
+            fStack_3c = pfVar7[1];
+            fStack_34 = pfVar7[3];
+            local_40 = *pfVar7 * 1000.0;
+            fStack_38 = pfVar7[2] * 1000.0;
+          }
+          if (((puVar13[0x10] & 0xc0000000) != 0) && ((puVar13[0x10] & 0x40000000) != 0)) {
+            pfVar7 = (float *)((uint)(puVar13 + 0xc) & 0xfffffff0);
+            fStack_3c = pfVar7[1];
+            fStack_34 = pfVar7[3];
+            local_40 = *pfVar7 * 1000.0;
+            fStack_38 = pfVar7[2] * 1000.0;
+          }
+          if (((puVar13[0x18] & 0xc0000000) != 0) && ((puVar13[0x18] & 0x40000000) != 0)) {
+            pfVar7 = (float *)((uint)(puVar13 + 0x14) & 0xfffffff0);
+            fStack_3c = pfVar7[1];
+            fStack_34 = pfVar7[3];
+            local_40 = *pfVar7 * 1000.0;
+            fStack_38 = pfVar7[2] * 1000.0;
+          }
+          uVar9 = uVar9 + 4;
+          puVar13 = puVar13 + 0x20;
+        } while (uVar9 < uVar6 - 3);
+      }
+      if (uVar9 < uVar6) {
+        iVar10 = uVar6 - uVar9;
+        puVar13 = (uint *)((uVar9 + 1) * 0x20 + iVar8);
+        do {
+          if (((*puVar13 & 0xc0000000) != 0) && ((*puVar13 & 0x40000000) != 0)) {
+            pfVar7 = (float *)((uint)(puVar13 + -4) & 0xfffffff0);
+            fStack_3c = pfVar7[1];
+            fStack_34 = pfVar7[3];
+            local_40 = *pfVar7 * 1000.0;
+            fStack_38 = pfVar7[2] * 1000.0;
+          }
+          puVar13 = puVar13 + 8;
+          iVar10 = iVar10 + -1;
+        } while (iVar10 != 0);
+      }
+      auVar19 = (auVar18 >> ZEXT116(0x60)) << 0x60 |
+                (auVar18 >> ZEXT116(0x40) & (undefined1  [16])0xffffffff) << 0x40 |
+                (auVar18 >> ZEXT116(0x20)) << 0x20 |
+                auVar18 >> ZEXT116(0x60) & (undefined1  [16])0xffffffff;
+      uVar6 = 0;
+      auVar3._0_4_ = local_40;
+      auVar3._4_4_ = fStack_3c;
+      auVar3._8_4_ = fStack_38;
+      auVar3._12_4_ = fStack_34;
+      pfVar7 = (float *)(iVar5 + 0x20);
+      do {
+        auVar17 = *(undefined1 (*) [16])((uint)pfVar7 & 0xfffffff0);
+        auVar17 = vectorCompareEqualToFloatingPoint
+                            ((auVar17 >> ZEXT116(0x60)) << 0x60 |
+                             (auVar17 >> ZEXT116(0x40) & (undefined1  [16])0xffffffff) << 0x40 |
+                             (auVar17 >> ZEXT116(0x20)) << 0x20 |
+                             auVar17 >> ZEXT116(0x60) & (undefined1  [16])0xffffffff,auVar19);
+        if (auVar17 != ~ZEXT116(0)) {
+          uVar9 = 0;
+          if (*(uint *)(iVar8 + 4) != 0) {
+            pfVar14 = (float *)(iVar8 + 0x10);
+            do {
+              if ((((uint)pfVar14[4] & 0x80000000) != 0) &&
+                 (fVar2 = *pfVar14 * 1000.0 - *pfVar7, fVar1 = pfVar14[2] * 1000.0 - pfVar7[2],
+                 fVar1 * fVar1 + fVar2 * fVar2 < 62500.0)) {
+                *(undefined1 (*) [16])((uint)pfVar7 & 0xfffffff0) = auVar18;
+                *(undefined1 (*) [16])((uint)(pfVar7 + 4) & 0xfffffff0) = auVar18;
+                goto LAB_82f6fba4;
+              }
+              uVar9 = uVar9 + 1;
+              pfVar14 = pfVar14 + 8;
+            } while (uVar9 < *(uint *)(iVar8 + 4));
+          }
+          auVar17 = vectorCompareEqualToFloatingPoint
+                              ((auVar3 >> ZEXT116(0x60)) << 0x60 |
+                               (auVar3 >> ZEXT116(0x40) & (undefined1  [16])0xffffffff) << 0x40 |
+                               (auVar3 >> ZEXT116(0x20)) << 0x20 |
+                               auVar3 >> ZEXT116(0x60) & (undefined1  [16])0xffffffff,auVar19);
+          if (((auVar17 != ~ZEXT116(0)) &&
+              (fVar1 = (fStack_38 - pfVar7[2]) * (fStack_38 - pfVar7[2]) +
+                       (local_40 - *pfVar7) * (local_40 - *pfVar7), fVar1 < fVar4)) &&
+             (fVar4 = fVar1, uVar6 != 0)) {
+            pfVar14 = pfVar7 + -10;
+            puVar11 = (undefined8 *)(iVar5 + -8);
+            lVar15 = 10;
+            do {
+              pfVar14 = pfVar14 + 2;
+              puVar11 = puVar11 + 1;
+              *puVar11 = *(undefined8 *)pfVar14;
+              lVar15 = lVar15 + -1;
+            } while (lVar15 != 0);
+          }
+        }
+LAB_82f6fba4:
+        uVar6 = uVar6 + 1;
+        pfVar7 = pfVar7 + 0x14;
+      } while (uVar6 < 0x14);
+      auVar18 = *(undefined1 (*) [16])((uint)(iVar5 + 0x20) & 0xfffffff0);
+      auVar18 = vectorCompareEqualToFloatingPoint
+                          ((auVar18 >> ZEXT116(0x60)) << 0x60 |
+                           (auVar18 >> ZEXT116(0x40) & (undefined1  [16])0xffffffff) << 0x40 |
+                           (auVar18 >> ZEXT116(0x20)) << 0x20 |
+                           auVar18 >> ZEXT116(0x60) & (undefined1  [16])0xffffffff,auVar19);
+      if (auVar18 == ~ZEXT116(0)) {
+        iVar8 = 0x50;
+        lVar15 = 0x13;
+        do {
+          iVar10 = iVar8 + iVar5;
+          auVar18 = *(undefined1 (*) [16])(iVar10 + 0x30U & 0xfffffff0);
+          auVar18 = vectorCompareEqualToFloatingPoint
+                              ((auVar18 >> ZEXT116(0x60)) << 0x60 |
+                               (auVar18 >> ZEXT116(0x40) & (undefined1  [16])0xffffffff) << 0x40 |
+                               (auVar18 >> ZEXT116(0x20)) << 0x20 |
+                               auVar18 >> ZEXT116(0x60) & (undefined1  [16])0xffffffff,auVar19);
+          if (auVar18 != ~ZEXT116(0)) {
+            auVar18 = *(undefined1 (*) [16])(iVar5 + 0x30U & 0xfffffff0);
+            auVar18 = vectorCompareEqualToFloatingPoint
+                                ((auVar18 >> ZEXT116(0x60)) << 0x60 |
+                                 (auVar18 >> ZEXT116(0x40) & (undefined1  [16])0xffffffff) << 0x40 |
+                                 (auVar18 >> ZEXT116(0x20)) << 0x20 |
+                                 auVar18 >> ZEXT116(0x60) & (undefined1  [16])0xffffffff,auVar19);
+            if ((auVar18 == ~ZEXT116(0)) || (*(float *)(iVar10 + 0x28) < *(float *)(iVar5 + 0x28)))
+            {
+              puVar11 = (undefined8 *)(iVar10 + -8);
+              puVar12 = (undefined8 *)(iVar5 + -8);
+              lVar16 = 10;
+              do {
+                puVar11 = puVar11 + 1;
+                puVar12 = puVar12 + 1;
+                *puVar12 = *puVar11;
+                lVar16 = lVar16 + -1;
+              } while (lVar16 != 0);
+            }
+          }
+          lVar15 = lVar15 + -1;
+          iVar8 = iVar8 + 0x50;
+        } while (lVar15 != 0);
+      }
+    }
+  }
+  __restgprlr_28();
+  return;
 }
 
 
 // 82F6FC40  ?NuipTiltGetIslands@@YAXPAUSTIsland@@@Z  (line unknown)
+// global DAT_85636810 85636810 HighGlobal int (4)
+// global DAT_85636660 85636660 HighGlobal int (4)
+// global DAT_856367a8 856367ac HighGlobal float (4)
 
 void _NuipTiltGetIslands__YAXPAUSTIsland___Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_26();
+  float *_Dst;
+  float fVar1;
+  float *pfVar2;
+  undefined4 *puVar3;
+  undefined8 in_r0;
+  void *pvVar4;
+  void *pvVar5;
+  uint uVar6;
+  float *pfVar7;
+  uint uVar8;
+  void *pvVar9;
+  uint uVar10;
+  longlong lVar11;
+  undefined1 auVar12 [16];
+  undefined1 auVar13 [16];
+  undefined1 auVar14 [16];
+  undefined1 auVar15 [16];
+  undefined1 auVar16 [16];
+  undefined1 local_60 [8];
+  ulonglong uStack_58;
+  undefined1 local_50 [16];
+  
+  pvVar4 = (void *)__savegprlr_26();
+  if (DAT_85636810 != 0) {
+    _Dst = *(float **)(DAT_85636810 + 8);
+    if ((_Dst != (float *)0x0) && (DAT_85636660 != 0)) {
+      _NuipTiltFindPreferredIsland__YAXPAUSTIsland___Z();
+      pvVar5 = memset(_Dst,0,0xd0);
+      pfVar2 = (float *)((int)pvVar4 + 0x20);
+      auVar14 = ZEXT416(0);
+      auVar13 = auVar14 | auVar14 << 0x20 | auVar14 << 0x40 | auVar14 << 0x60;
+      *_Dst = DAT_856367a8._4_4_ * 0.001;
+      auVar14 = *(undefined1 (*) [16])((uint)pfVar2 & 0xfffffff0);
+      auVar12 = (auVar13 >> ZEXT116(0x60)) << 0x60 |
+                (auVar13 >> ZEXT116(0x40) & (undefined1  [16])0xffffffff) << 0x40 |
+                (auVar13 >> ZEXT116(0x20)) << 0x20 |
+                auVar13 >> ZEXT116(0x60) & (undefined1  [16])0xffffffff;
+      auVar14 = vectorCompareEqualToFloatingPoint
+                          ((auVar14 >> ZEXT116(0x60)) << 0x60 |
+                           (auVar14 >> ZEXT116(0x40) & (undefined1  [16])0xffffffff) << 0x40 |
+                           (auVar14 >> ZEXT116(0x20)) << 0x20 |
+                           auVar14 >> ZEXT116(0x60) & (undefined1  [16])0xffffffff,auVar12);
+      if (auVar14 != ~ZEXT116(0)) {
+        pfVar7 = _Dst + 6;
+        _Dst[4] = *pfVar2;
+        _Dst[6] = *(float *)((int)pvVar4 + 0x28);
+        if (*(int *)((int)pvVar4 + 0x48) != 0) {
+          _Dst[8] = (float)((uint)_Dst[8] | 1);
+        }
+        pvVar5 = (void *)((int)pvVar4 + 0x70);
+        _Dst[1] = 1.4013e-45;
+        lVar11 = 0x13;
+        pvVar9 = pvVar5;
+        do {
+          auVar15 = *(undefined1 (*) [16])((uint)pvVar9 & 0xfffffff0);
+          local_60._0_4_ = auVar15._0_4_;
+          uStack_58 = auVar15._8_8_;
+          local_60._4_4_ = 0;
+          auVar14 = vectorCompareEqualToFloatingPoint
+                              ((_local_60 >> ZEXT116(0x60)) << 0x60 |
+                               (_local_60 >> ZEXT116(0x40) & (undefined1  [16])0xffffffff) << 0x40 |
+                               (_local_60 >> ZEXT116(0x20)) << 0x20 |
+                               _local_60 >> ZEXT116(0x60) & (undefined1  [16])0xffffffff,auVar12);
+          if (auVar14 == ~ZEXT116(0)) {
+LAB_82f6fd78:
+            *(undefined1 (*) [16])((uint)pvVar9 & 0xfffffff0) = auVar13;
+          }
+          else {
+            auVar14 = *(undefined1 (*) [16])((uint)pfVar2 & 0xfffffff0);
+            auVar14 = vectorCompareEqualToFloatingPoint
+                                ((auVar14 >> ZEXT116(0x60)) << 0x60 |
+                                 (auVar14 >> ZEXT116(0x40) & (undefined1  [16])0xffffffff) << 0x40 |
+                                 (auVar14 >> ZEXT116(0x20)) << 0x20 |
+                                 auVar14 >> ZEXT116(0x60) & (undefined1  [16])0xffffffff,
+                                 (auVar15 >> ZEXT116(0x60)) << 0x60 |
+                                 (auVar15 >> ZEXT116(0x40) & (undefined1  [16])0xffffffff) << 0x40 |
+                                 (auVar15 >> ZEXT116(0x20)) << 0x20 |
+                                 auVar15 >> ZEXT116(0x60) & (undefined1  [16])0xffffffff);
+            if ((auVar14 == ~ZEXT116(0)) ||
+               (uStack_58._0_4_ = auVar15._8_4_,
+               (uStack_58._0_4_ - *pfVar7) * (uStack_58._0_4_ - *pfVar7) +
+               ((float)local_60._0_4_ - _Dst[4]) * ((float)local_60._0_4_ - _Dst[4]) < 62500.0))
+            goto LAB_82f6fd78;
+          }
+          pvVar9 = (void *)((int)pvVar9 + 0x50);
+          lVar11 = lVar11 + -1;
+        } while (lVar11 != 0);
+        uVar6 = 1;
+        do {
+          uVar8 = 0;
+          uVar10 = 1;
+          local_50._0_8_ = auVar13._0_8_;
+          local_50._8_8_ = 0x7f7fffff00000000;
+          lVar11 = 0x13;
+          fVar1 = 3.4028235e+38;
+          pvVar9 = pvVar5;
+          do {
+            auVar16 = *(undefined1 (*) [16])((uint)pvVar9 & 0xfffffff0);
+            local_60._0_4_ = auVar16._0_4_;
+            uStack_58 = auVar16._8_8_;
+            local_60._4_4_ = 0;
+            auVar14 = _local_60;
+            auVar15 = vectorCompareEqualToFloatingPoint
+                                ((_local_60 >> ZEXT116(0x60)) << 0x60 |
+                                 (_local_60 >> ZEXT116(0x40) & (undefined1  [16])0xffffffff) << 0x40
+                                 | (_local_60 >> ZEXT116(0x20)) << 0x20 |
+                                 _local_60 >> ZEXT116(0x60) & (undefined1  [16])0xffffffff,auVar12);
+            if (auVar15 == ~ZEXT116(0)) {
+LAB_82f6fe4c:
+              *(undefined1 (*) [16])((uint)pvVar9 & 0xfffffff0) = auVar13;
+            }
+            else {
+              auVar15 = *(undefined1 (*) [16])((uint)pfVar2 & 0xfffffff0);
+              auVar15 = vectorCompareEqualToFloatingPoint
+                                  ((auVar15 >> ZEXT116(0x60)) << 0x60 |
+                                   (auVar15 >> ZEXT116(0x40) & (undefined1  [16])0xffffffff) << 0x40
+                                   | (auVar15 >> ZEXT116(0x20)) << 0x20 |
+                                   auVar15 >> ZEXT116(0x60) & (undefined1  [16])0xffffffff,
+                                   (auVar16 >> ZEXT116(0x60)) << 0x60 |
+                                   (auVar16 >> ZEXT116(0x40) & (undefined1  [16])0xffffffff) << 0x40
+                                   | (auVar16 >> ZEXT116(0x20)) << 0x20 |
+                                   auVar16 >> ZEXT116(0x60) & (undefined1  [16])0xffffffff);
+              if (auVar15 == ~ZEXT116(0)) goto LAB_82f6fe4c;
+              uStack_58._0_4_ = auVar16._8_4_;
+              if ((1 < uVar10) &&
+                 ((uStack_58._0_4_ - *pfVar7) * (uStack_58._0_4_ - *pfVar7) +
+                  ((float)local_60._0_4_ - pfVar7[-2]) * ((float)local_60._0_4_ - pfVar7[-2]) <
+                  62500.0)) goto LAB_82f6fe4c;
+              if ((uVar8 == 0) || (uStack_58._0_4_ < fVar1)) {
+                local_50 = auVar14;
+                fVar1 = uStack_58._0_4_;
+                uVar8 = uVar10;
+              }
+            }
+            uVar10 = uVar10 + 1;
+            pvVar9 = (void *)((int)pvVar9 + 0x50);
+            lVar11 = lVar11 + -1;
+          } while (lVar11 != 0);
+          if (fVar1 == 3.4028235e+38) break;
+          fVar1 = _Dst[1];
+          _Dst[1] = (float)((int)fVar1 + 1);
+          if (6 < (uint)((int)fVar1 + 1)) {
+            trapWord(0x1f,in_r0,0x19);
+          }
+          puVar3 = (undefined4 *)((uint)(pfVar7 + 6) & 0xfffffff0);
+          *puVar3 = local_50._0_4_;
+          puVar3[1] = local_50._4_4_;
+          puVar3[2] = local_50._8_4_;
+          puVar3[3] = local_50._12_4_;
+          if (*(int *)((int)pvVar4 + uVar8 * 0x50 + 0x48) != 0) {
+            pfVar7[10] = (float)((uint)pfVar7[10] | 1);
+          }
+          uVar6 = uVar6 + 1;
+          *(undefined1 (*) [16])((int)pvVar4 + uVar8 * 0x50 + 0x20 & 0xfffffff0) = auVar13;
+          pfVar7 = pfVar7 + 8;
+        } while (uVar6 < 6);
+      }
+      pvVar4 = pvVar5;
+      _Dst[4] = _Dst[4] * 0.001;
+      _Dst[6] = _Dst[6] * 0.001;
+      _Dst[0xc] = _Dst[0xc] * 0.001;
+      _Dst[0xe] = _Dst[0xe] * 0.001;
+      _Dst[0x14] = _Dst[0x14] * 0.001;
+      _Dst[0x16] = _Dst[0x16] * 0.001;
+      _Dst[0x1c] = _Dst[0x1c] * 0.001;
+      _Dst[0x1e] = _Dst[0x1e] * 0.001;
+      _Dst[0x24] = _Dst[0x24] * 0.001;
+      _Dst[0x26] = _Dst[0x26] * 0.001;
+      _Dst[0x2c] = _Dst[0x2c] * 0.001;
+      _Dst[0x2e] = _Dst[0x2e] * 0.001;
+      DAT_85636660 = 0;
+    }
+  }
+  __restgprlr_26(pvVar4);
+  return;
 }
 
 
 // 82F6FF68  ?NuipTiltHandlePlayerSearch@@YAXPAUNUIP_FRAME_PROCESSING_STATE@@@Z  (line unknown)
+// global DAT_85636774 85636774 HighGlobal undefined4 (4)
+// global DAT_85636770 85636770 HighGlobal undefined4 (4)
+// global NuipCameraTiltGetStatus 834dea44 HighGlobal undefined * (4)
+// global DAT_85636798 85636798 HighGlobal int (4)
+// global DAT_85636794 85636794 HighGlobal int (4)
+// global DAT_8563679c 8563679c HighGlobal uint (4)
+// global DAT_85636670 85636670 HighGlobal uint (4)
+// global DAT_8563664c 8563664c HighGlobal int (4)
+// global _NuipRuntimeState 85627910 HighGlobal uint (4)
+// global DAT_856367f0 856367f0 HighGlobal uint (4)
+// global DAT_85636810 85636810 HighGlobal undefined4 * (4)
+// global DAT_8563667c 8563667c HighGlobal int (4)
+// global DAT_856367a8 856367ac HighGlobal float (4)
+// global DAT_85636674 85636674 HighGlobal int (4)
+// global DAT_85636678 85636678 HighGlobal uint (4)
+// global DAT_856367cc register:00000044 HighGlobal int (4)
+// global DAT_8563665c 8563665c HighGlobal undefined4 (4)
+// global DAT_856367c0 856367c0 HighGlobal int (4)
+// global DAT_85636684 85636684 HighGlobal int (4)
+// global DAT_856367dc 856367dc HighGlobal int (4)
+// global DAT_856367d0 856367d0 HighGlobal undefined4 (4)
+// global DAT_8563663c 8563663c HighGlobal float (4)
+// global DAT_85636640 85636640 HighGlobal float (4)
+// global DAT_85636648 85636648 HighGlobal int (4)
+// global DAT_85636630 unique:10000f87 HighGlobal float (4)
+// global DAT_85636634 85636634 HighGlobal float (4)
+// global DAT_85636638 85636638 HighGlobal float (4)
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* WARNING: Restarted to delay deadcode elimination for space: stack */
 
 void _NuipTiltHandlePlayerSearch__YAXPAUNUIP_FRAME_PROCESSING_STATE___Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_25();
+  uint uVar1;
+  undefined1 auVar2 [16];
+  undefined1 auVar3 [16];
+  uint uVar4;
+  float fVar5;
+  ulonglong uVar6;
+  longlong lVar7;
+  undefined8 uVar8;
+  uint uVar9;
+  uint *puVar10;
+  uint uVar11;
+  double dVar12;
+  double dVar13;
+  double dVar14;
+  double _Y;
+  double dVar15;
+  undefined1 auVar16 [16];
+  undefined1 auVar17 [16];
+  undefined1 auVar18 [16];
+  undefined1 auVar19 [16];
+  undefined1 auVar20 [16];
+  float fStack_76c;
+  float fStack_768;
+  undefined1 local_760 [4];
+  undefined8 uStack_75c;
+  undefined1 local_750 [4];
+  float fStack_74c;
+  float fStack_748;
+  undefined1 local_740 [16];
+  undefined1 local_730 [16];
+  undefined1 local_720 [16];
+  undefined1 local_710 [16];
+  undefined1 auStack_700 [64];
+  float local_6c0 [4];
+  float local_6b0;
+  float local_698;
+  undefined1 local_690 [16];
+  int local_678;
+  
+  uVar6 = __savegprlr_25();
+  DAT_85636774 = 0x58745373;
+  DAT_85636770 = 0x50;
+  lVar7 = (*(code *)NuipCameraTiltGetStatus)(0xffffffff85636770);
+  uVar11 = -(uint)(lVar7 != 0x10000000) & (uint)lVar7;
+  dVar12 = atan2((double)(longlong)DAT_85636798,(double)(longlong)DAT_85636794);
+  dVar12 = floor((double)((float)dVar12 * 57.295776) + 0.5);
+  uVar1 = (uint)dVar12;
+  uVar4 = DAT_8563679c & 3;
+  uVar9 = (uVar4 - 1) + (uint)((DAT_8563679c & 3) == 0);
+  if (((DAT_85636670 != 0) && (DAT_85636670 != 5)) &&
+     (((int)uVar11 < 0 || ((DAT_8563679c & 8) != 0)))) {
+    _NuipDetroitCompletePlayerSearch__YAXK_Z(0x1f);
+    goto LAB_82f708c8;
+  }
+  if ((uVar4 == uVar9) && (DAT_8563664c == 0)) {
+    uVar8 = KfAcquireSpinLock(0xffffffff85636644);
+    if ((_NuipRuntimeState & 0x4000000) == 0) {
+      if (DAT_85636670 == 0) {
+        puVar10 = &DAT_856367f0;
+        DAT_8563664c = 1;
+        lVar7 = 7;
+        do {
+          puVar10 = puVar10 + 1;
+          *puVar10 = 0;
+          lVar7 = lVar7 + -1;
+        } while (lVar7 != 0);
+        DAT_856367f0 = 8;
+        DAT_85636810 = &DAT_856367f4;
+        _NuipDetroitBeginFloorSearch__YAXXZ();
+        KfReleaseSpinLock(0xffffffff85636644,uVar8);
+        _NuipDetroitGetXConfigSettings__YAXXZ();
+        goto LAB_82f700bc;
+      }
+    }
+    else {
+      DAT_8563664c = 1;
+    }
+    KfReleaseSpinLock(0xffffffff85636644,uVar8);
+  }
+LAB_82f700bc:
+  lVar7 = uVar6 + 0x3c20;
+  _NuipDetroitRememberFloor__YAXPAU__vector4___Z(lVar7);
+  if (6 < DAT_85636670) {
+    DAT_8563679c = 0;
+    goto LAB_82f708c8;
+  }
+  if (DAT_85636670 == 0) goto LAB_82f708c8;
+  if (DAT_85636670 == 1) {
+    if (-1 < (int)uVar11) {
+      if (uVar4 != uVar9) {
+LAB_82f703b0:
+        DAT_8563667c = 0;
+        goto LAB_82f708c8;
+      }
+      if ((DAT_8563679c & 4) != 0) {
+LAB_82f70180:
+        _NuipDetroitCompletePlayerSearch__YAXK_Z(0x19);
+        goto LAB_82f708c8;
+      }
+      if (DAT_856367a8._4_4_ == 0.0) {
+        if (DAT_85636674 == 0) {
+          if (((ulonglong)DAT_85636678 != 0) && ((int)uVar1 < 0)) {
+            uVar6 = (ulonglong)DAT_85636678 - 1;
+            DAT_85636678 = (uint)uVar6;
+            _NuipCameraElevationSetAngle__YAJJ_Z
+                      ((uVar6 + (uVar6 & 0x3fffffff) * 4 & 0x7fffffff) * -2 + 0x17);
+            DAT_85636674 = 0x3c;
+            goto LAB_82f708c8;
+          }
+          DAT_856367cc = DAT_856367cc + 1;
+          DAT_8563665c = 1;
+          DAT_85636678 = 5;
+          if ((DAT_856367c0 == 2) || (DAT_856367c0 == 3)) {
+            _NuipDetroitGetXConfigSettings__YAXXZ();
+            DAT_85636684 = DAT_856367dc;
+            _NuipCameraElevationSetAngle__YAJJ_Z();
+            DAT_85636670 = 5;
+            DAT_856367d0 = 1;
+            goto LAB_82f708c8;
+          }
+          _NuipDetroitCalculateFarSpace__YAXXZ();
+          if ((DAT_8563663c != DAT_85636640) ||
+             (uVar9 = (int)(DAT_85636684 - uVar1) >> 0x1f,
+             2.0 < (double)(longlong)(int)((DAT_85636684 - uVar1 ^ uVar9) - uVar9))) {
+            _NuipCameraElevationSetAngle__YAJJ_Z();
+          }
+          if ((DAT_856367f0 & 8) == 0) {
+            DAT_85636670 = 3;
+            goto LAB_82f708c8;
+          }
+LAB_82f7032c:
+          DAT_85636670 = 5;
+          DAT_856367d0 = 0;
+          goto LAB_82f708c8;
+        }
+      }
+      else {
+        if (DAT_85636648 == 0) {
+          DAT_85636648 = 1;
+          DAT_85636674 = 0xe;
+          goto LAB_82f708c8;
+        }
+        if (DAT_85636674 == 0) {
+          _NuipDetroitCalculateFarSpace__YAXXZ();
+          if ((DAT_8563663c != DAT_85636640) ||
+             (uVar9 = (int)(DAT_85636684 - uVar1) >> 0x1f,
+             2.0 < (double)(longlong)(int)((DAT_85636684 - uVar1 ^ uVar9) - uVar9))) {
+            _NuipCameraElevationSetAngle__YAJJ_Z();
+          }
+          if ((DAT_856367f0 & 8) == 0) {
+            DAT_856367cc = DAT_856367cc + 1;
+            DAT_85636670 = 3;
+            DAT_85636678 = 5;
+            goto LAB_82f708c8;
+          }
+          goto LAB_82f7032c;
+        }
+      }
+LAB_82f701d0:
+      DAT_85636674 = DAT_85636674 + -1;
+      goto LAB_82f708c8;
+    }
+  }
+  else {
+    if (DAT_85636670 == 2) {
+      if ((uVar6 & 0xffffffff) != 0) {
+        NuiCameraGetNormalToGravity(local_760);
+        DAT_8563667c = DAT_8563667c + 1;
+        dVar14 = (double)uStack_75c._0_4_;
+        dVar13 = (double)uStack_75c._4_4_;
+        dVar12 = atan2(dVar13,dVar14);
+        dVar12 = (double)(float)dVar12;
+        uVar8 = _NuipDetroitCalculatePitch__YAMPAU_XNUITILT_ACCELEROMETER___Z(0xffffffff856367b4);
+        _ST_PlayerSearch__YAKPAGPAU__vector4__1MMIPAUSTIsland___Z
+                  (uVar8,dVar12,uVar6,0xffffffff856367a0,lVar7);
+        _NuipTiltFindPreferredIsland__YAXPAUSTIsland___Z(local_6c0);
+        auVar20 = ZEXT416(0);
+        auVar20 = auVar20 | auVar20 << 0x20 | auVar20 << 0x40 | auVar20 << 0x60;
+        auVar20 = vectorCompareEqualToFloatingPoint
+                            ((local_690 >> ZEXT116(0x60)) << 0x60 |
+                             (local_690 >> ZEXT116(0x40) & (undefined1  [16])0xffffffff) << 0x40 |
+                             (local_690 >> ZEXT116(0x20)) << 0x20 |
+                             local_690 >> ZEXT116(0x60) & (undefined1  [16])0xffffffff,
+                             (auVar20 >> ZEXT116(0x60)) << 0x60 |
+                             (auVar20 >> ZEXT116(0x40) & (undefined1  [16])0xffffffff) << 0x40 |
+                             (auVar20 >> ZEXT116(0x20)) << 0x20 |
+                             auVar20 >> ZEXT116(0x60) & (undefined1  [16])0xffffffff);
+        if (auVar20 == ~ZEXT116(0)) {
+          _NuipTiltGetIslands__YAXPAUSTIsland___Z(local_6c0);
+          DAT_85636670 = 5;
+          DAT_856367d0 = 0;
+          DAT_856367cc = DAT_856367cc + 1;
+          _NuipDetroitCalculateFarSpace__YAXXZ();
+          if ((DAT_8563663c != DAT_85636640) ||
+             (uVar9 = (int)(DAT_85636684 - uVar1) >> 0x1f,
+             2.0 < (double)(longlong)(int)((DAT_85636684 - uVar1 ^ uVar9) - uVar9))) {
+            _NuipCameraElevationSetAngle__YAJJ_Z();
+          }
+        }
+        else {
+          DAT_85636630 = (local_6b0 + local_6c0[0]) * 0.5;
+          if ((-1 < (int)uVar11) && (uVar4 == uVar9)) {
+            if ((local_698 <= DAT_85636634) || ((DAT_856367f0 & 0x10) != 0)) {
+              if (local_678 == 0) {
+                uStack_75c = local_690._4_8_;
+                dVar12 = atan2(dVar13,dVar14);
+                dVar12 = (double)(float)dVar12;
+                _XMMatrixRotationX__YA_AU_XMMATRIX__M_Z(dVar12,local_740);
+                if (DAT_85636638 == 0.0) {
+                  auVar20 = local_690 >> ZEXT116(0x20);
+                  auVar2 = local_690 >> ZEXT116(0x40);
+                  auVar3 = local_690 >> ZEXT116(0x60);
+                  auVar20 = vectorMultiplyAddFloatingPoint
+                                      (local_720,
+                                       auVar20 & (undefined1  [16])0xffffffff | auVar20 << 0x20 |
+                                       (auVar20 & (undefined1  [16])0xffffffff) << 0x40 |
+                                       auVar20 << 0x60,local_710);
+                  auVar20 = vectorMultiplyAddFloatingPoint
+                                      (auVar2 & (undefined1  [16])0xffffffff | auVar2 << 0x20 |
+                                       (auVar2 & (undefined1  [16])0xffffffff) << 0x40 |
+                                       auVar2 << 0x60,local_730,auVar20);
+                  auVar20 = vectorMultiplyAddFloatingPoint
+                                      (auVar3 & (undefined1  [16])0xffffffff | auVar3 << 0x20 |
+                                       (auVar3 & (undefined1  [16])0xffffffff) << 0x40 |
+                                       auVar3 << 0x60,local_740,auVar20);
+                  uStack_75c = auVar20._4_8_;
+                }
+                else {
+                  uVar9 = _XMMatrixRotationX__YA_AU_XMMATRIX__M_Z(dVar12,auStack_700);
+                  auVar19 = *(undefined1 (*) [16])(uVar9 + 0x20 & 0xfffffff0);
+                  auVar20 = local_690 >> ZEXT116(0x20);
+                  auVar18 = *(undefined1 (*) [16])(uVar9 + 0x30 & 0xfffffff0);
+                  auVar2 = local_690 >> ZEXT116(0x40);
+                  auVar17 = *(undefined1 (*) [16])(uVar9 + 0x10 & 0xfffffff0);
+                  auVar3 = local_690 >> ZEXT116(0x60);
+                  auVar20 = vectorMultiplyAddFloatingPoint
+                                      (auVar19,auVar20 & (undefined1  [16])0xffffffff |
+                                               auVar20 << 0x20 |
+                                               (auVar20 & (undefined1  [16])0xffffffff) << 0x40 |
+                                               auVar20 << 0x60,auVar18);
+                  auVar20 = vectorMultiplyAddFloatingPoint
+                                      (auVar2 & (undefined1  [16])0xffffffff | auVar2 << 0x20 |
+                                       (auVar2 & (undefined1  [16])0xffffffff) << 0x40 |
+                                       auVar2 << 0x60,auVar17,auVar20);
+                  auVar16 = vectorMultiplyAddFloatingPoint
+                                      (auVar3 & (undefined1  [16])0xffffffff | auVar3 << 0x20 |
+                                       (auVar3 & (undefined1  [16])0xffffffff) << 0x40 |
+                                       auVar3 << 0x60,*(undefined1 (*) [16])(uVar9 & 0xfffffff0),
+                                       auVar20);
+                  auVar20 = local_690 >> ZEXT116(0x20);
+                  auVar2 = local_690 >> ZEXT116(0x40);
+                  auVar3 = local_690 >> ZEXT116(0x60);
+                  auVar20 = vectorMultiplyAddFloatingPoint
+                                      (auVar19,auVar20 & (undefined1  [16])0xffffffff |
+                                               auVar20 << 0x20 |
+                                               (auVar20 & (undefined1  [16])0xffffffff) << 0x40 |
+                                               auVar20 << 0x60,auVar18);
+                  auVar20 = vectorMultiplyAddFloatingPoint
+                                      (auVar2 & (undefined1  [16])0xffffffff | auVar2 << 0x20 |
+                                       (auVar2 & (undefined1  [16])0xffffffff) << 0x40 |
+                                       auVar2 << 0x60,auVar17,auVar20);
+                  auVar20 = vectorMultiplyAddFloatingPoint
+                                      (auVar3 & (undefined1  [16])0xffffffff | auVar3 << 0x20 |
+                                       (auVar3 & (undefined1  [16])0xffffffff) << 0x40 |
+                                       auVar3 << 0x60,*(undefined1 (*) [16])(uVar9 & 0xfffffff0),
+                                       auVar20);
+                  fStack_76c = auVar20._4_4_;
+                  fStack_768 = auVar20._8_4_;
+                  atan2((double)fStack_76c,(double)fStack_768);
+                  fStack_748 = auVar16._8_4_;
+                  fStack_74c = auVar16._4_4_;
+                  atan2((double)fStack_74c,(double)fStack_748);
+                }
+                dVar13 = (double)uStack_75c._4_4_;
+                _Y = (double)DAT_8563663c;
+                dVar12 = atan2((double)uStack_75c._0_4_,dVar13);
+                dVar15 = 57.29577951308232;
+                dVar14 = (double)((float)dVar12 * 57.29578);
+                dVar12 = atan2(_Y,dVar13);
+                dVar12 = (22.799999237060547 - dVar14) -
+                         (double)(float)((double)(float)dVar12 * dVar15);
+                if ((DAT_8563663c != DAT_85636640) || (2.0 < ABS((float)dVar12))) {
+                  lVar7 = (ulonglong)uVar1 - (ulonglong)(uint)(int)dVar12;
+                  if ((int)lVar7 < 0x1b) {
+                    if ((int)lVar7 < -0x1a) {
+                      lVar7 = -0x1b;
+                    }
+                  }
+                  else {
+                    lVar7 = 0x1b;
+                  }
+                  DAT_856367cc = DAT_856367cc + 1;
+                  _NuipCameraElevationSetAngle__YAJJ_Z(lVar7);
+                }
+              }
+              else if (((int)uVar1 < 0x1b) && (DAT_85636678 != 0)) {
+                fVar5 = (float)(longlong)(int)uVar1 + 34.199997;
+                if (27.0 <= (float)(longlong)(int)uVar1 + 34.199997) {
+                  fVar5 = 27.0;
+                }
+                _NuipCameraElevationSetAngle__YAJJ_Z((int)fVar5);
+                DAT_85636678 = DAT_85636678 - 1;
+                DAT_85636670 = 3;
+                goto LAB_82f708c8;
+              }
+              DAT_85636670 = 5;
+              DAT_856367d0 = 0;
+              _NuipTiltGetIslands__YAXPAUSTIsland___Z(local_6c0);
+            }
+            else {
+              _NuipDetroitCalculateFarSpace__YAXXZ();
+              if ((DAT_8563663c != DAT_85636640) ||
+                 (uVar9 = (int)(DAT_85636684 - uVar1) >> 0x1f,
+                 2.0 < (double)(longlong)(int)((DAT_85636684 - uVar1 ^ uVar9) - uVar9))) {
+                _NuipCameraElevationSetAngle__YAJJ_Z();
+              }
+              DAT_85636670 = 5;
+              DAT_856367d0 = 0;
+              _NuipTiltGetIslands__YAXPAUSTIsland___Z(local_6c0);
+            }
+          }
+        }
+      }
+      goto LAB_82f708c8;
+    }
+    if (DAT_85636670 == 3) {
+      if (-1 < (int)uVar11) {
+        if (uVar4 == uVar9) {
+          if ((DAT_8563679c & 4) == 0) {
+            DAT_85636670 = 4;
+            DAT_85636674 = 0xf;
+            goto LAB_82f708c8;
+          }
+          goto LAB_82f70180;
+        }
+        goto LAB_82f703b0;
+      }
+    }
+    else {
+      if (DAT_85636670 == 4) {
+        if (DAT_85636674 == 0) {
+          DAT_85636670 = 2;
+          goto LAB_82f708c8;
+        }
+        goto LAB_82f701d0;
+      }
+      if (DAT_85636670 != 5) {
+        DAT_85636670 = 0;
+        _NuipDetroitCompletePlayerSearch__YAXK_Z(0x3e3);
+        goto LAB_82f708c8;
+      }
+      if (-1 < (int)uVar11) {
+        if (uVar4 != uVar9) goto LAB_82f708c8;
+        if ((DAT_8563679c & 4) != 0) {
+          if ((DAT_856367f0 & 0x20) == 0) goto LAB_82f70180;
+          XamNuiCameraElevationStopMovement();
+        }
+        if ((uVar6 & 0xffffffff) != 0) {
+          NuiCameraGetNormalToGravity(local_750);
+          DAT_8563667c = DAT_8563667c + 1;
+          dVar12 = atan2((double)fStack_748,(double)fStack_74c);
+          dVar12 = (double)(float)dVar12;
+          uVar8 = _NuipDetroitCalculatePitch__YAMPAU_XNUITILT_ACCELEROMETER___Z(0xffffffff856367b4);
+          _ST_PlayerSearch__YAKPAGPAU__vector4__1MMIPAUSTIsland___Z
+                    (uVar8,dVar12,uVar6,0xffffffff856367a0,lVar7);
+          _NuipTiltGetIslands__YAXPAUSTIsland___Z(local_6c0);
+          _NuipDetroitCompletePlayerSearch__YAXK_Z(DAT_856367d0);
+        }
+        goto LAB_82f708c8;
+      }
+    }
+  }
+  _NuipDetroitCompletePlayerSearch__YAXK_Z(0x15);
+LAB_82f708c8:
+  __restgprlr_25();
+  return;
 }
 

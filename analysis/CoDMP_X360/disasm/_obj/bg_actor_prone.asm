@@ -34,7 +34,7 @@ LAB_82978f8c:
   82978F8C  38600001             li r3,0x1
   82978F90  4E800020             blr
 
-; 82978F98  BG_GetActorProneFraction  (line unknown)
+; 82978F98  ?BG_GetActorProneFraction@@YAMPAUactor_prone_info_s@@H@Z  (line unknown)
   82978F98  89630002             lbz r11,0x2(r3)
   82978F9C  2B0B0000             cmplwi cr6,r11,0x0
   82978FA0  419A002C             beq cr6,0x82978fcc

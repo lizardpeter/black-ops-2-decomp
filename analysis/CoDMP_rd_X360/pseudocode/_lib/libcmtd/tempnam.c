@@ -17,11 +17,114 @@ char * _tempnam(char *_DirName,char *_FilePrefix)
 
 
 // 83130E00  _tempnam_dbg  (line unknown)
+// global _old_pfxlen 856588b8 HighGlobal uint (4)
+// global _tempoff 834f0bbc HighGlobal ulong (4)
 
-void _tempnam_dbg(void)
+void _tempnam_dbg(undefined8 param_1,char *param_2,undefined4 param_3,undefined4 param_4,
+                 undefined4 param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  ulong uVar1;
+  int iVar2;
+  errno_t eVar3;
+  size_t sVar4;
+  uchar *puVar5;
+  int *piVar6;
+  rsize_t _SizeInBytes;
+  uchar *puVar7;
+  char *pcStack00000014;
+  char *local_48;
+  uint local_3c;
+  
+  pcStack00000014 = (char *)__savegprlr_28();
+  local_3c = 0;
+  iVar2 = _mtinitlocknum(2);
+  if (iVar2 == 0) {
+    local_48 = (char *)0x0;
+  }
+  else {
+    if (((uchar *)pcStack00000014 == (uchar *)0x0) ||
+       (eVar3 = _access_s(pcStack00000014,0), eVar3 != 0)) {
+      eVar3 = _access_s("D:\\",0);
+      if (eVar3 == 0) {
+        pcStack00000014 = "D:\\";
+      }
+      else {
+        pcStack00000014 = ".";
+      }
+    }
+    if (param_2 != (char *)0x0) {
+      local_3c = strlen(param_2);
+    }
+    sVar4 = strlen(pcStack00000014);
+    _SizeInBytes = sVar4 + local_3c + 0xc;
+    local_48 = (char *)_calloc_dbg(_SizeInBytes,1,param_3,param_4,param_5);
+    if (local_48 != (char *)0x0) {
+      *local_48 = '\0';
+      eVar3 = strcat_s(local_48,_SizeInBytes,pcStack00000014);
+      _invoke_watson_if_error
+                (eVar3,L"strcat_s( s, bufsz, dir )",L"开琀攀洀瀀渀愀洀开搀戀最",
+                 L"e:\\bt\\278379\\core\\public\\xbox\\xdk\\df-src\\crt\\tempnam.c",0x88,0);
+      sVar4 = strlen(pcStack00000014);
+      puVar7 = (uchar *)(pcStack00000014 + (sVar4 - 1));
+      if (*puVar7 == '\\') {
+        puVar5 = _mbsrchr((uchar *)pcStack00000014,0x5c);
+        if (puVar7 != puVar5) {
+          eVar3 = strcat_s(local_48,_SizeInBytes,"\\");
+          _invoke_watson_if_error
+                    (eVar3,L"strcat_s( s, bufsz, \"\\\\\" )",L"开琀攀洀瀀渀愀洀开搀戀最"
+                     ,L"e:\\bt\\278379\\core\\public\\xbox\\xdk\\df-src\\crt\\tempnam.c",0x8f,0);
+        }
+      }
+      else if (*puVar7 != '/') {
+        eVar3 = strcat_s(local_48,_SizeInBytes,"\\");
+        _invoke_watson_if_error
+                  (eVar3,L"strcat_s( s, bufsz, \"\\\\\" )",L"开琀攀洀瀀渀愀洀开搀戀最",
+                   L"e:\\bt\\278379\\core\\public\\xbox\\xdk\\df-src\\crt\\tempnam.c",0x92,0);
+      }
+      if (param_2 != (char *)0x0) {
+        eVar3 = strcat_s(local_48,_SizeInBytes,param_2);
+        _invoke_watson_if_error
+                  (eVar3,L"strcat_s( s, bufsz, pfx )",L"开琀攀洀瀀渀愀洀开搀戀最",
+                   L"e:\\bt\\278379\\core\\public\\xbox\\xdk\\df-src\\crt\\tempnam.c",0x9c,0);
+      }
+      sVar4 = strlen(local_48);
+      _lock(2);
+      if (_old_pfxlen < local_3c) {
+        _tempoff = 1;
+      }
+      uVar1 = _tempoff;
+      _old_pfxlen = local_3c;
+      piVar6 = _errno();
+      iVar2 = *piVar6;
+      do {
+        _tempoff = _tempoff + 1;
+        if (0x7fffffff < _tempoff - uVar1) {
+          piVar6 = _errno();
+          *piVar6 = iVar2;
+          free(local_48);
+          local_48 = (char *)0x0;
+          goto LAB_831311dc;
+        }
+        eVar3 = _ultoa_s(_tempoff,local_48 + sVar4,
+                         _SizeInBytes - ((int)(local_48 + sVar4) - (int)local_48),10);
+        _invoke_watson_if_error
+                  (eVar3,L"_ultoa_s( (unsigned long)_tempoff, ptr, bufsz - (ptr - s), 10 )",
+                   L"开琀攀洀瀀渀愀洀开搀戀最",
+                   L"e:\\bt\\278379\\core\\public\\xbox\\xdk\\df-src\\crt\\tempnam.c",0xbf,0);
+        piVar6 = _errno();
+        *piVar6 = 0;
+        eVar3 = _access_s(local_48,0);
+      } while ((eVar3 == 0) || (piVar6 = _errno(), *piVar6 == 0xd));
+      piVar6 = _errno();
+      *piVar6 = iVar2;
+LAB_831311dc:
+      FUN_8313120c();
+    }
+    _free_dbg(0,2);
+    _free_dbg(0,2);
+  }
+  __restgprlr_28(local_48);
+  return;
 }
 

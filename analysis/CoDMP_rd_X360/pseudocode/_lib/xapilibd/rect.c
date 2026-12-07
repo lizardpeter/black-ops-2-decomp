@@ -19,11 +19,32 @@ BOOL IsRectEmpty(RECT *lprc)
 
 // 8305C650  EqualRect  (line unknown)
 
-void EqualRect(void)
+BOOL EqualRect(RECT *lprc1,RECT *lprc2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  byte *pbVar1;
+  BOOL BVar2;
+  longlong lVar3;
+  byte *pbVar4;
+  ulonglong uVar5;
+  
+  uVar5 = (ulonglong)(int)lprc2;
+  pbVar1 = (byte *)__savegprlr_29(lprc1);
+  if (pbVar1 == (byte *)0x0) {
+    RtlRip(0,0xffffffff8221d990,0xffffffff8221d954);
+  }
+  if ((uVar5 & 0xffffffff) == 0) {
+    RtlRip(0,0xffffffff8221d980,0xffffffff8221d954);
+  }
+  pbVar4 = pbVar1 + 0x10;
+  do {
+    lVar3 = (ulonglong)*pbVar1 - (ulonglong)*(byte *)uVar5;
+    if (lVar3 != 0) break;
+    pbVar1 = pbVar1 + 1;
+    uVar5 = uVar5 + 1;
+  } while (pbVar1 != pbVar4);
+  BVar2 = __restgprlr_29((int)lVar3 == 0);
+  return BVar2;
 }
 
 
@@ -32,8 +53,26 @@ void EqualRect(void)
 BOOL CopyRect(LPRECT lprcDst,RECT *lprcSrc)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29(lprcDst,lprcSrc);
+  undefined4 *puVar1;
+  BOOL BVar2;
+  ulonglong uVar3;
+  undefined4 *puVar4;
+  
+  uVar3 = (ulonglong)(int)lprcSrc;
+  puVar1 = (undefined4 *)__savegprlr_29(lprcDst);
+  if (puVar1 == (undefined4 *)0x0) {
+    RtlRip(0,0xffffffff8221d9b4,0xffffffff8221d954);
+  }
+  if ((uVar3 & 0xffffffff) == 0) {
+    RtlRip(0,0xffffffff8221d9a0,0xffffffff8221d954);
+  }
+  puVar4 = (undefined4 *)uVar3;
+  *puVar1 = *puVar4;
+  puVar1[1] = puVar4[1];
+  puVar1[2] = puVar4[2];
+  puVar1[3] = puVar4[3];
+  BVar2 = __restgprlr_29(1);
+  return BVar2;
 }
 
 
@@ -58,7 +97,60 @@ BOOL SetRectEmpty(LPRECT lprc)
 BOOL IntersectRect(LPRECT lprcDst,RECT *lprcSrc1,RECT *lprcSrc2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28(lprcDst,lprcSrc1,lprcSrc2);
+  LPRECT lprc;
+  undefined8 uVar1;
+  BOOL BVar2;
+  ulonglong uVar3;
+  int *piVar4;
+  ulonglong uVar5;
+  int *piVar6;
+  int iVar7;
+  int iVar8;
+  
+  uVar5 = (ulonglong)(int)lprcSrc2;
+  uVar3 = (ulonglong)(int)lprcSrc1;
+  lprc = (LPRECT)__savegprlr_28(lprcDst);
+  if (lprc == (LPRECT)0x0) {
+    RtlRip(0,0xffffffff8221d9b4,0xffffffff8221d954);
+  }
+  if ((uVar3 & 0xffffffff) == 0) {
+    RtlRip(0,0xffffffff8221d9dc,0xffffffff8221d954);
+  }
+  if ((uVar5 & 0xffffffff) == 0) {
+    RtlRip(0,0xffffffff8221d9c8,0xffffffff8221d954);
+  }
+  piVar4 = (int *)uVar3;
+  piVar6 = (int *)uVar5;
+  iVar7 = *piVar4;
+  if (*piVar4 <= *piVar6) {
+    iVar7 = *piVar6;
+  }
+  lprc->left = iVar7;
+  iVar8 = piVar4[2];
+  if (piVar6[2] <= piVar4[2]) {
+    iVar8 = piVar6[2];
+  }
+  lprc->right = iVar8;
+  if (iVar7 < iVar8) {
+    iVar7 = piVar4[1];
+    if (piVar4[1] <= piVar6[1]) {
+      iVar7 = piVar6[1];
+    }
+    lprc->top = iVar7;
+    iVar8 = piVar6[3];
+    if (piVar4[3] < piVar6[3]) {
+      iVar8 = piVar4[3];
+    }
+    lprc->bottom = iVar8;
+    if (iVar7 < iVar8) {
+      uVar1 = 1;
+      goto LAB_8305c8c0;
+    }
+  }
+  SetRectEmpty(lprc);
+  uVar1 = 0;
+LAB_8305c8c0:
+  BVar2 = __restgprlr_28(uVar1);
+  return BVar2;
 }
 

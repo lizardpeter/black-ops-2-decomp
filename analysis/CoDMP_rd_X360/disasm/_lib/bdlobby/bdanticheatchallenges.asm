@@ -341,6 +341,33 @@ LAB_831da81c:
 ; 831DA858  ??A?$bdArray@VbdAntiCheatChallenge@@@@QAAAAVbdAntiCheatChallenge@@I@Z  (line unknown)
   831DA858  7D8802A6             mfspr r12,LR
   831DA85C  4BF4717D             bl 0x831219d8
+  831DA860  9421FF80             stwu r1,-0x80(r1)
+  831DA864  90610094             stw r3,0x94(r1)
+  831DA868  9081009C             stw r4,0x9c(r1)
+  831DA86C  3D608214             lis r11,-0x7dec
+  831DA870  3BEB9704             subi r31,r11,0x68fc
+  831DA874  3D408228             lis r10,-0x7dd8
+  831DA878  3BCA6CB8             addi r30,r10,0x6cb8
+  831DA87C  3D208214             lis r9,-0x7dec
+  831DA880  3BA99694             subi r29,r9,0x696c
+  831DA884  3D008214             lis r8,-0x7dec
+  831DA888  3B889684             subi r28,r8,0x697c
+  831DA88C  8081009C             lwz r4,0x9c(r1)
+  831DA890  80610094             lwz r3,0x94(r1)
+  831DA894  480000B5             bl 0x831da948
+  831DA898  7F84E378             or r4,r28,r28
+  831DA89C  7FA5EB78             or r5,r29,r29
+  831DA8A0  7FC6F378             or r6,r30,r30
+  831DA8A4  38E00068             li r7,0x68
+  831DA8A8  7FE8FB78             or r8,r31,r31
+  831DA8AC  48020DC5             bl 0x831fb670
+  831DA8B0  80E1009C             lwz r7,0x9c(r1)
+  831DA8B4  1CC70028             mulli r6,r7,0x28
+  831DA8B8  80A10094             lwz r5,0x94(r1)
+  831DA8BC  80850000             lwz r4,0x0(r5)
+  831DA8C0  7C643214             add r3,r4,r6
+  831DA8C4  38210080             addi r1,r1,0x80
+  831DA8C8  4BF47160             b 0x83121a28
 
 ; 831DA8D0  ?getSize@?$bdArray@VbdAntiCheatChallenge@@@@QBAIXZ  (line unknown)
   831DA8D0  90610014             stw r3,0x14(r1)
@@ -376,7 +403,7 @@ LAB_831da81c:
   831DA940  7D8803A6             mtspr LR,r12
   831DA944  4E800020             blr
 
-; 831DA948  rangeCheck  (line unknown)
+; 831DA948  ?rangeCheck@?$bdArray@VbdAntiCheatChallenge@@@@QBA_NI@Z  (line unknown)
   831DA948  90610014             stw r3,0x14(r1)
   831DA94C  9081001C             stw r4,0x1c(r1)
   831DA950  81610014             lwz r11,0x14(r1)

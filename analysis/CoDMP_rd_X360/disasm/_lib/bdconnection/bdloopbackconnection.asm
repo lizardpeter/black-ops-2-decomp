@@ -358,6 +358,33 @@ LAB_833dc800:
 ; 833DC818  ??A?$bdFastArray@PAVbdConnectionListener@@@@QAAAAPAVbdConnectionListener@@I@Z  (line unknown)
   833DC818  7D8802A6             mfspr r12,LR
   833DC81C  4BD451BD             bl 0x831219d8
+  833DC820  9421FF80             stwu r1,-0x80(r1)
+  833DC824  90610094             stw r3,0x94(r1)
+  833DC828  9081009C             stw r4,0x9c(r1)
+  833DC82C  3D608227             lis r11,-0x7dd9
+  833DC830  3BEB152C             addi r31,r11,0x152c
+  833DC834  3D40822E             lis r10,-0x7dd2
+  833DC838  3BCA2DAC             addi r30,r10,0x2dac
+  833DC83C  3D208227             lis r9,-0x7dd9
+  833DC840  3BA914C8             addi r29,r9,0x14c8
+  833DC844  3D008214             lis r8,-0x7dec
+  833DC848  3B889684             subi r28,r8,0x697c
+  833DC84C  8081009C             lwz r4,0x9c(r1)
+  833DC850  80610094             lwz r3,0x94(r1)
+  833DC854  480001FD             bl 0x833dca50
+  833DC858  7F84E378             or r4,r28,r28
+  833DC85C  7FA5EB78             or r5,r29,r29
+  833DC860  7FC6F378             or r6,r30,r30
+  833DC864  38E00050             li r7,0x50
+  833DC868  7FE8FB78             or r8,r31,r31
+  833DC86C  4BE1EE05             bl 0x831fb670
+  833DC870  80E1009C             lwz r7,0x9c(r1)
+  833DC874  54E6103A             rlwinm r6,r7,0x2,0x0,0x1d
+  833DC878  80A10094             lwz r5,0x94(r1)
+  833DC87C  80850000             lwz r4,0x0(r5)
+  833DC880  7C643214             add r3,r4,r6
+  833DC884  38210080             addi r1,r1,0x80
+  833DC888  4BD451A0             b 0x83121a28
 
 ; 833DC890  ?getSize@?$bdFastArray@PAVbdConnectionListener@@@@QBAIXZ  (line unknown)
   833DC890  90610014             stw r3,0x14(r1)
@@ -408,10 +435,60 @@ LAB_833dc800:
 ; 833DC928  ?dequeue@?$bdQueue@V?$bdReference@VbdMessage@@@@@@QAAXXZ  (line unknown)
   833DC928  7D8802A6             mfspr r12,LR
   833DC92C  4BD450AD             bl 0x831219d8
+  833DC930  9421FF80             stwu r1,-0x80(r1)
+  833DC934  90610094             stw r3,0x94(r1)
+  833DC938  3D608229             lis r11,-0x7dd7
+  833DC93C  3BEB9528             subi r31,r11,0x6ad8
+  833DC940  3D40822E             lis r10,-0x7dd2
+  833DC944  3BCA2DE4             addi r30,r10,0x2de4
+  833DC948  3D208229             lis r9,-0x7dd7
+  833DC94C  3BA994C0             subi r29,r9,0x6b40
+  833DC950  3D008229             lis r8,-0x7dd7
+  833DC954  3B8894B0             subi r28,r8,0x6b50
+  833DC958  80610094             lwz r3,0x94(r1)
+  833DC95C  480002C5             bl 0x833dcc20
+  833DC960  20E30000             subfic r7,r3,0x0
+  833DC964  7CC73910             subfe r6,r7,r7
+  833DC968  54C307FE             rlwinm r3,r6,0x0,0x1f,0x1f
+  833DC96C  7F84E378             or r4,r28,r28
+  833DC970  7FA5EB78             or r5,r29,r29
+  833DC974  7FC6F378             or r6,r30,r30
+  833DC978  38E00014             li r7,0x14
+  833DC97C  7FE8FB78             or r8,r31,r31
+  833DC980  4BE1ECF1             bl 0x831fb670
+  833DC984  80610094             lwz r3,0x94(r1)
+  833DC988  48000261             bl 0x833dcbe8
+  833DC98C  38210080             addi r1,r1,0x80
+  833DC990  4BD45098             b 0x83121a28
 
 ; 833DC998  ?peek@?$bdQueue@V?$bdReference@VbdMessage@@@@@@QAAAAV?$bdReference@VbdMessage@@@@XZ  (line unknown)
   833DC998  7D8802A6             mfspr r12,LR
   833DC99C  4BD4503D             bl 0x831219d8
+  833DC9A0  9421FF80             stwu r1,-0x80(r1)
+  833DC9A4  90610094             stw r3,0x94(r1)
+  833DC9A8  3D608229             lis r11,-0x7dd7
+  833DC9AC  3BEB9588             subi r31,r11,0x6a78
+  833DC9B0  3D40822E             lis r10,-0x7dd2
+  833DC9B4  3BCA2E1C             addi r30,r10,0x2e1c
+  833DC9B8  3D208229             lis r9,-0x7dd7
+  833DC9BC  3BA994C0             subi r29,r9,0x6b40
+  833DC9C0  3D008229             lis r8,-0x7dd7
+  833DC9C4  3B8894B0             subi r28,r8,0x6b50
+  833DC9C8  80610094             lwz r3,0x94(r1)
+  833DC9CC  48000255             bl 0x833dcc20
+  833DC9D0  20E30000             subfic r7,r3,0x0
+  833DC9D4  7CC73910             subfe r6,r7,r7
+  833DC9D8  54C307FE             rlwinm r3,r6,0x0,0x1f,0x1f
+  833DC9DC  7F84E378             or r4,r28,r28
+  833DC9E0  7FA5EB78             or r5,r29,r29
+  833DC9E4  7FC6F378             or r6,r30,r30
+  833DC9E8  38E0001B             li r7,0x1b
+  833DC9EC  7FE8FB78             or r8,r31,r31
+  833DC9F0  4BE1EC81             bl 0x831fb670
+  833DC9F4  80610094             lwz r3,0x94(r1)
+  833DC9F8  48000149             bl 0x833dcb40
+  833DC9FC  38210080             addi r1,r1,0x80
+  833DCA00  4BD45028             b 0x83121a28
 
 ; 833DCA08  ?isEmpty@?$bdQueue@V?$bdReference@VbdMessage@@@@@@QBA_NXZ  (line unknown)
   833DCA08  7D8802A6             mfspr r12,LR
@@ -505,7 +582,7 @@ LAB_833dcb14:
   833DCB34  7D8803A6             mtspr LR,r12
   833DCB38  4E800020             blr
 
-; 833DCB40  getHead  (line unknown)
+; 833DCB40  ?getHead@?$bdLinkedList@V?$bdReference@VbdMessage@@@@@@QAAAAV?$bdReference@VbdMessage@@@@XZ  (line unknown)
   833DCB40  7D8802A6             mfspr r12,LR
   833DCB44  9181FFF8             stw r12,-0x8(r1)
   833DCB48  9421FFA0             stwu r1,-0x60(r1)

@@ -3,14 +3,143 @@
 ; 82454620  ?dwTwitchIsRegistered@@YAPAUTaskRecord@@W4ControllerIndex_t@@QAUdwTwitchIsRegisteredTask@@@Z  (line unknown)
   82454620  7D8802A6             mfspr r12,LR
   82454624  488AC419             bl 0x82d00a3c
+  82454628  9421FF80             stwu r1,-0x80(r1)
+  8245462C  7C7E1B78             or r30,r3,r3
+  82454630  7C9F2378             or r31,r4,r4
+  82454634  2B040000             cmplwi cr6,r4,0x0
+  82454638  409A0038             bne cr6,0x82454670
+  8245463C  3D608226             lis r11,-0x7dda
+  82454640  3D408205             lis r10,-0x7dfb
+  82454644  3D208205             lis r9,-0x7dfb
+  82454648  38EBC6DA             subi r7,r11,0x3926
+  8245464C  38CAFBD8             subi r6,r10,0x428
+  82454650  3869FBB8             subi r3,r9,0x448
+  82454654  38A00000             li r5,0x0
+  82454658  38800012             li r4,0x12
+  8245465C  4823BE1D             bl 0x82690478
+  82454660  5468063E             rlwinm r8,r3,0x0,0x18,0x1f
+  82454664  2B080000             cmplwi cr6,r8,0x0
+  82454668  409A0008             bne cr6,0x82454670
+  8245466C  0FE00016             twi r0,0x16
+LAB_82454670:
+  82454670  7FC3F378             or r3,r30,r30
+  82454674  48000EF5             bl 0x82455568
+  82454678  7C641B78             or r4,r3,r3
+  8245467C  38600000             li r3,0x0
+  82454680  2B040000             cmplwi cr6,r4,0x0
+  82454684  419A0040             beq cr6,0x824546c4
+  82454688  2B1F0000             cmplwi cr6,r31,0x0
+  8245468C  419A0038             beq cr6,0x824546c4
+  82454690  7FE5FB78             or r5,r31,r31
+  82454694  38610050             addi r3,r1,0x50
+  82454698  487D03E9             bl 0x82c24a80
+  8245469C  7C6B1B78             or r11,r3,r3
+  824546A0  38610050             addi r3,r1,0x50
+  824546A4  83AB0000             lwz r29,0x0(r11)
+  824546A8  4BFFACC1             bl 0x8244f368
+  824546AC  3D408205             lis r10,-0x7dfb
+  824546B0  7FE6FB78             or r6,r31,r31
+  824546B4  386AFB38             subi r3,r10,0x4c8
+  824546B8  7FA5EB78             or r5,r29,r29
+  824546BC  7FC4F378             or r4,r30,r30
+  824546C0  48265D99             bl 0x826ba458
+LAB_824546c4:
+  824546C4  38210080             addi r1,r1,0x80
+  824546C8  488AC3C4             b 0x82d00a8c
 
 ; 824546D0  ?dwTwitchGetAccount@@YAPAUTaskRecord@@W4ControllerIndex_t@@QAUdwTwitchGetAccountTask@@@Z  (line unknown)
   824546D0  7D8802A6             mfspr r12,LR
   824546D4  488AC369             bl 0x82d00a3c
+  824546D8  9421FF80             stwu r1,-0x80(r1)
+  824546DC  7C7E1B78             or r30,r3,r3
+  824546E0  7C9F2378             or r31,r4,r4
+  824546E4  2B040000             cmplwi cr6,r4,0x0
+  824546E8  409A0038             bne cr6,0x82454720
+  824546EC  3D608226             lis r11,-0x7dda
+  824546F0  3D408205             lis r10,-0x7dfb
+  824546F4  3D208205             lis r9,-0x7dfb
+  824546F8  38EBC6DA             subi r7,r11,0x3926
+  824546FC  38CAFBD8             subi r6,r10,0x428
+  82454700  3869FBB8             subi r3,r9,0x448
+  82454704  38A00000             li r5,0x0
+  82454708  38800021             li r4,0x21
+  8245470C  4823BD6D             bl 0x82690478
+  82454710  5468063E             rlwinm r8,r3,0x0,0x18,0x1f
+  82454714  2B080000             cmplwi cr6,r8,0x0
+  82454718  409A0008             bne cr6,0x82454720
+  8245471C  0FE00016             twi r0,0x16
+LAB_82454720:
+  82454720  7FC3F378             or r3,r30,r30
+  82454724  48000E45             bl 0x82455568
+  82454728  7C641B78             or r4,r3,r3
+  8245472C  38600000             li r3,0x0
+  82454730  2B040000             cmplwi cr6,r4,0x0
+  82454734  419A0040             beq cr6,0x82454774
+  82454738  2B1F0000             cmplwi cr6,r31,0x0
+  8245473C  419A0038             beq cr6,0x82454774
+  82454740  38610050             addi r3,r1,0x50
+  82454744  80BF0000             lwz r5,0x0(r31)
+  82454748  487D04A9             bl 0x82c24bf0
+  8245474C  7C6B1B78             or r11,r3,r3
+  82454750  38610050             addi r3,r1,0x50
+  82454754  83AB0000             lwz r29,0x0(r11)
+  82454758  4BFFAC11             bl 0x8244f368
+  8245475C  3D408205             lis r10,-0x7dfb
+  82454760  7FE6FB78             or r6,r31,r31
+  82454764  386AFB58             subi r3,r10,0x4a8
+  82454768  7FA5EB78             or r5,r29,r29
+  8245476C  7FC4F378             or r4,r30,r30
+  82454770  48265CE9             bl 0x826ba458
+LAB_82454774:
+  82454774  38210080             addi r1,r1,0x80
+  82454778  488AC314             b 0x82d00a8c
 
-; 82454780  dwTwitchRegisterAccount  (line unknown)
+; 82454780  ?dwTwitchRegisterAccount@@YAPAUTaskRecord@@W4ControllerIndex_t@@QAUdwTwitchRegisterTask@@@Z  (line unknown)
   82454780  7D8802A6             mfspr r12,LR
   82454784  488AC2B9             bl 0x82d00a3c
+  82454788  9421FF80             stwu r1,-0x80(r1)
+  8245478C  7C7E1B78             or r30,r3,r3
+  82454790  7C9F2378             or r31,r4,r4
+  82454794  2B040000             cmplwi cr6,r4,0x0
+  82454798  409A0038             bne cr6,0x824547d0
+  8245479C  3D608226             lis r11,-0x7dda
+  824547A0  3D408205             lis r10,-0x7dfb
+  824547A4  3D208205             lis r9,-0x7dfb
+  824547A8  38EBC6DA             subi r7,r11,0x3926
+  824547AC  38CAFBD8             subi r6,r10,0x428
+  824547B0  3869FBB8             subi r3,r9,0x448
+  824547B4  38A00000             li r5,0x0
+  824547B8  38800030             li r4,0x30
+  824547BC  4823BCBD             bl 0x82690478
+  824547C0  5468063E             rlwinm r8,r3,0x0,0x18,0x1f
+  824547C4  2B080000             cmplwi cr6,r8,0x0
+  824547C8  409A0008             bne cr6,0x824547d0
+  824547CC  0FE00016             twi r0,0x16
+LAB_824547d0:
+  824547D0  7FC3F378             or r3,r30,r30
+  824547D4  48000D95             bl 0x82455568
+  824547D8  7C641B78             or r4,r3,r3
+  824547DC  38600000             li r3,0x0
+  824547E0  2B040000             cmplwi cr6,r4,0x0
+  824547E4  419A0040             beq cr6,0x82454824
+  824547E8  2B1F0000             cmplwi cr6,r31,0x0
+  824547EC  419A0038             beq cr6,0x82454824
+  824547F0  38BF0100             addi r5,r31,0x100
+  824547F4  38610050             addi r3,r1,0x50
+  824547F8  487CFF99             bl 0x82c24790
+  824547FC  7C6B1B78             or r11,r3,r3
+  82454800  38610050             addi r3,r1,0x50
+  82454804  83AB0000             lwz r29,0x0(r11)
+  82454808  4BFFAB61             bl 0x8244f368
+  8245480C  3D408205             lis r10,-0x7dfb
+  82454810  7FE6FB78             or r6,r31,r31
+  82454814  386AFB78             subi r3,r10,0x488
+  82454818  7FA5EB78             or r5,r29,r29
+  8245481C  7FC4F378             or r4,r30,r30
+  82454820  48265C39             bl 0x826ba458
+LAB_82454824:
+  82454824  38210080             addi r1,r1,0x80
+  82454828  488AC264             b 0x82d00a8c
 
 ; 82454830  ?dwTwitchUnregisterAccount@@YAPAUTaskRecord@@W4ControllerIndex_t@@@Z  (line unknown)
   82454830  7D8802A6             mfspr r12,LR

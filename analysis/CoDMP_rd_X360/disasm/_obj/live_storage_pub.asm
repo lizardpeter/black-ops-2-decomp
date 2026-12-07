@@ -258,7 +258,7 @@ LAB_82cae330:
   82CAE33C  EBE1FFF0             ld r31,-0x10(r1)
   82CAE340  4E800020             blr
 
-; 82CAE348  LiveStorage_CheckWADTimestampRequired  (line unknown)
+; 82CAE348  ?LiveStorage_CheckWADTimestampRequired@@YAXW4ControllerIndex_t@@@Z  (line unknown)
   82CAE348  7D8802A6             mfspr r12,LR
   82CAE34C  9181FFF8             stw r12,-0x8(r1)
   82CAE350  FBE1FFF0             std r31,-0x10(r1)

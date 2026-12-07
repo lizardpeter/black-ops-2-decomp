@@ -809,51 +809,50 @@ undefined8 _XDoll_Activate__YA_NABUPhysConstraints__H_Z(int param_1,int param_2)
 }
 
 
-// 82ABA8A8  XDoll_UpdateHealth  (line unknown)
+// 82ABA8A8  ?XDoll_UpdateHealth@@YAXHH@Z  (line unknown)
 
-/* void __cdecl XDoll_UpdateHealth(int,int) */
-
-void XDoll_UpdateHealth(int param_1,int param_2)
+void _XDoll_UpdateHealth__YAXHH_Z(undefined4 param_1,int param_2)
 
 {
   int iVar1;
   undefined8 in_r0;
-  XDollBody *pXVar2;
+  int iVar2;
   char cVar3;
-  PhysConstraint *pPVar4;
-  XDoll_ConstraintInfo *pXVar5;
-  int iStack00000014;
+  int iVar4;
+  int iVar5;
+  undefined4 uStack00000014;
   int iStack0000001c;
   uint local_18;
   
-  iStack00000014 = param_1;
+  uStack00000014 = param_1;
   iStack0000001c = param_2;
-  pXVar2 = (XDollBody *)_XDoll_HandleBody__YAPAUXDollBody__H_Z(param_1);
-  if (*(int *)(pXVar2 + 0x14) != 0) {
-    iVar1 = *(int *)(pXVar2 + 0x14);
+  iVar2 = _XDoll_HandleBody__YAPAUXDollBody__H_Z(param_1);
+  if (*(int *)(iVar2 + 0x14) != 0) {
+    iVar1 = *(int *)(iVar2 + 0x14);
     if ((3 < *(uint *)(iVar1 + 4)) &&
        (cVar3 = Assert_MyHandler(0xffffffff82103b14,0x2e3,0,0xffffffff82103b5c,0xffffffff8200143a),
        cVar3 == '\0')) {
       trapWord(0x1f,in_r0,0x16);
     }
     for (local_18 = 0; local_18 < *(uint *)(iVar1 + 4); local_18 = local_18 + 1) {
-      pPVar4 = (PhysConstraint *)(iVar1 + 8 + local_18 * 0xa8);
-      cVar3 = _XDoll_IsXDollConstraint__YA_NW4ConstraintType___Z(*(undefined4 *)(pPVar4 + 4));
+      iVar4 = iVar1 + 8 + local_18 * 0xa8;
+      cVar3 = _XDoll_IsXDollConstraint__YA_NW4ConstraintType___Z(*(undefined4 *)(iVar4 + 4));
       if (cVar3 != '\0') {
-        pXVar5 = (XDoll_ConstraintInfo *)(pXVar2 + local_18 * 0xc + 0xdc);
-        if (*(int *)(pXVar5 + 8) == 0) {
-          if (((*(int *)(pPVar4 + 0x60) < iStack0000001c) &&
-              (iStack0000001c <= *(int *)(pPVar4 + 100))) &&
-             ((*(int *)(pXVar5 + 4) < *(int *)(pPVar4 + 0x5c) * 1000 ||
-              (*(int *)(pPVar4 + 0x5c) == 0)))) {
-            XDoll_CreateConstraint(pXVar2,pPVar4,pXVar5);
-            _XDoll_SetCollides__YAXAAUXDollBody___N_Z(pXVar2,0);
+        iVar5 = iVar2 + 0xdc + local_18 * 0xc;
+        if (*(int *)(iVar5 + 8) == 0) {
+          if (((*(int *)(iVar4 + 0x60) < iStack0000001c) &&
+              (iStack0000001c <= *(int *)(iVar4 + 100))) &&
+             ((*(int *)(iVar5 + 4) < *(int *)(iVar4 + 0x5c) * 1000 || (*(int *)(iVar4 + 0x5c) == 0))
+             )) {
+            _XDoll_CreateConstraint__YAXAAUXDollBody__ABUPhysConstraint__AAUXDoll_ConstraintInfo___Z
+                      (iVar2,iVar4,iVar5);
+            _XDoll_SetCollides__YAXAAUXDollBody___N_Z(iVar2,0);
           }
         }
-        else if ((iStack0000001c < *(int *)(pPVar4 + 0x60)) ||
-                (*(int *)(pPVar4 + 100) <= iStack0000001c)) {
-          _XDoll_DestroyConstraint__YAXAAUXDoll_ConstraintInfo___Z(pXVar5);
-          _XDoll_SetCollides__YAXAAUXDollBody___N_Z(pXVar2,1);
+        else if ((iStack0000001c < *(int *)(iVar4 + 0x60)) ||
+                (*(int *)(iVar4 + 100) <= iStack0000001c)) {
+          _XDoll_DestroyConstraint__YAXAAUXDoll_ConstraintInfo___Z(iVar5);
+          _XDoll_SetCollides__YAXAAUXDollBody___N_Z(iVar2,1);
         }
       }
     }
@@ -862,44 +861,39 @@ void XDoll_UpdateHealth(int param_1,int param_2)
 }
 
 
-// 82ABAA88  XDoll_CreateConstraint  (line unknown)
+// 82ABAA88  ?XDoll_CreateConstraint@@YAXAAUXDollBody@@ABUPhysConstraint@@AAUXDoll_ConstraintInfo@@@Z  (line unknown)
 
-/* void __cdecl XDoll_CreateConstraint(struct XDollBody &,struct PhysConstraint const &,struct
-   XDoll_ConstraintInfo &) */
-
-void XDoll_CreateConstraint
-               (XDollBody *param_1,PhysConstraint *param_2,XDoll_ConstraintInfo *param_3)
+void _XDoll_CreateConstraint__YAXAAUXDollBody__ABUPhysConstraint__AAUXDoll_ConstraintInfo___Z
+               (int param_1,int param_2,undefined4 *param_3)
 
 {
   undefined8 in_r0;
-  rigid_body *prVar2;
-  rigid_body *prVar3;
-  char cVar7;
-  rigid_body_constraint_point *prVar4;
-  rigid_body_constraint_angular_actuator *prVar5;
+  int iVar2;
+  int iVar3;
+  char cVar5;
+  undefined4 uVar4;
   undefined8 uVar1;
-  rigid_body_constraint_hinge *prVar6;
-  ulonglong uVar8;
-  XDollBody *pXStack00000014;
-  PhysConstraint *pPStack0000001c;
-  XDoll_ConstraintInfo *pXStack00000024;
-  rigid_body *local_2dc;
+  ulonglong uVar6;
+  int iStack00000014;
+  int iStack0000001c;
+  undefined4 *puStack00000024;
+  int local_2dc;
   undefined1 auStack_2d0 [16];
-  phys_vec3 apStack_2c0 [16];
+  undefined1 auStack_2c0 [16];
   int local_2b0;
   undefined4 local_2a0;
   undefined4 local_29c;
   undefined4 local_298;
-  phys_vec3 apStack_290 [16];
+  undefined1 auStack_290 [16];
   undefined1 auStack_280 [16];
   float local_270;
-  phys_vec3 apStack_260 [16];
+  undefined1 auStack_260 [16];
   float local_250;
   undefined4 local_240;
   undefined4 local_23c;
   undefined4 local_238;
   uint local_230;
-  phys_vec3 apStack_220 [16];
+  undefined1 auStack_220 [16];
   float local_210;
   undefined1 auStack_200 [92];
   uint local_1a4;
@@ -907,55 +901,54 @@ void XDoll_CreateConstraint
   uint local_144;
   int local_20;
   
-  pXStack00000014 = param_1;
-  pPStack0000001c = param_2;
-  pXStack00000024 = param_3;
-  prVar2 = (rigid_body *)
-           _XDoll_GetRigidBody__YAPAVrigid_body__AAUXDollBody__PBD_Z
-                     (param_1,*(undefined4 *)(param_2 + 0x14));
-  local_2dc = (rigid_body *)
-              _XDoll_GetRigidBody__YAPAVrigid_body__AAUXDollBody__PBD_Z
-                        (pXStack00000014,*(undefined4 *)(pPStack0000001c + 0x24));
-  if ((prVar2 != (rigid_body *)0x0) && (local_2dc != (rigid_body *)0x0)) {
-    prVar3 = (rigid_body *)_get_environment_rigid_body_phys_sys__SAPAVenvironment_rigid_body__XZ();
-    if ((local_2dc == prVar3) && (*(int *)(pXStack00000014 + 0x10c) != 0)) {
-      local_2dc = (rigid_body *)**(undefined4 **)(pXStack00000014 + 0x10c);
+  iStack00000014 = param_1;
+  iStack0000001c = param_2;
+  puStack00000024 = param_3;
+  iVar2 = _XDoll_GetRigidBody__YAPAVrigid_body__AAUXDollBody__PBD_Z
+                    (param_1,*(undefined4 *)(param_2 + 0x14));
+  local_2dc = _XDoll_GetRigidBody__YAPAVrigid_body__AAUXDollBody__PBD_Z
+                        (iStack00000014,*(undefined4 *)(iStack0000001c + 0x24));
+  if ((iVar2 != 0) && (local_2dc != 0)) {
+    iVar3 = _get_environment_rigid_body_phys_sys__SAPAVenvironment_rigid_body__XZ();
+    if ((local_2dc == iVar3) && (*(int *)(iStack00000014 + 0x10c) != 0)) {
+      local_2dc = **(int **)(iStack00000014 + 0x10c);
     }
-    if ((prVar2 == (rigid_body *)0x0) &&
-       (cVar7 = Assert_MyHandler(0xffffffff82103b14,0x1e8,0,0xffffffff82103c48,0xffffffff8200143a),
-       cVar7 == '\0')) {
+    if ((iVar2 == 0) &&
+       (cVar5 = Assert_MyHandler(0xffffffff82103b14,0x1e8,0,0xffffffff82103c48,0xffffffff8200143a),
+       cVar5 == '\0')) {
       trapWord(0x1f,in_r0,0x16);
     }
-    if ((local_2dc == (rigid_body *)0x0) &&
-       (cVar7 = Assert_MyHandler(0xffffffff82103b14,0x1e9,0,0xffffffff82103c40,0xffffffff8200143a),
-       cVar7 == '\0')) {
+    if ((local_2dc == 0) &&
+       (cVar5 = Assert_MyHandler(0xffffffff82103b14,0x1e9,0,0xffffffff82103c40,0xffffffff8200143a),
+       cVar5 == '\0')) {
       trapWord(0x1f,in_r0,0x16);
     }
-    *(undefined4 *)pXStack00000024 = *(undefined4 *)(pPStack0000001c + 4);
-    *(undefined4 *)(pXStack00000024 + 4) = 0;
-    local_20 = *(int *)(pPStack0000001c + 4);
+    *puStack00000024 = *(undefined4 *)(iStack0000001c + 4);
+    puStack00000024[1] = 0;
+    local_20 = *(int *)(iStack0000001c + 4);
     if (local_20 == 1) {
-      _Phys_Vec3ToNitrousVec__YAXABTvec3_t__AAVphys_vec3___Z(pPStack0000001c + 0x28,auStack_2d0);
-      local_2b0 = *(int *)(prVar2 + 0x124);
+      _Phys_Vec3ToNitrousVec__YAXABTvec3_t__AAVphys_vec3___Z(iStack0000001c + 0x28,auStack_2d0);
+      local_2b0 = *(int *)(iVar2 + 0x124);
       local_1a4 = local_2b0 + 0x20;
-      uVar8 = (ulonglong)local_1a4;
+      uVar6 = (ulonglong)local_1a4;
       uVar1 = _phys_multiply__YA_BVphys_vec3__ABVphys_mat44__ABV1__Z
                         (auStack_200,local_1a4,auStack_2d0);
-      __H_YA_AVphys_vec3__ABV0_0_Z(apStack_2c0,uVar1,uVar8 + 0x30);
-      prVar4 = XDoll_CreatePointConstraint(prVar2,local_2dc,apStack_2c0);
-      *(rigid_body_constraint_point **)(pXStack00000024 + 8) = prVar4;
+      __H_YA_AVphys_vec3__ABV0_0_Z(auStack_2c0,uVar1,uVar6 + 0x30);
+      uVar4 = _XDoll_CreatePointConstraint__YAPAVrigid_body_constraint_point__PAVrigid_body__0ABVphys_vec3___Z
+                        (iVar2,local_2dc,auStack_2c0);
+      puStack00000024[2] = uVar4;
     }
     else if (local_20 == 3) {
-      _Phys_Vec3ToNitrousVec__YAXABTvec3_t__AAVphys_vec3___Z(pPStack0000001c + 0x28,auStack_280);
-      local_230 = *(uint *)(prVar2 + 0x124);
-      local_270 = *(float *)(pPStack0000001c + 0x6c);
-      local_250 = *(float *)(pPStack0000001c + 0x84) * 0.017453292;
-      local_210 = *(float *)(pPStack0000001c + 0x88) * 0.017453292;
+      _Phys_Vec3ToNitrousVec__YAXABTvec3_t__AAVphys_vec3___Z(iStack0000001c + 0x28,auStack_280);
+      local_230 = *(uint *)(iVar2 + 0x124);
+      local_270 = *(float *)(iStack0000001c + 0x6c);
+      local_250 = *(float *)(iStack0000001c + 0x84) * 0.017453292;
+      local_210 = *(float *)(iStack0000001c + 0x88) * 0.017453292;
       local_144 = local_230 + 0x20;
-      uVar8 = (ulonglong)local_144;
+      uVar6 = (ulonglong)local_144;
       uVar1 = _phys_multiply__YA_BVphys_vec3__ABVphys_mat44__ABV1__Z
                         (auStack_1a0,local_144,auStack_280);
-      __H_YA_AVphys_vec3__ABV0_0_Z(apStack_260,uVar1,uVar8 + 0x30);
+      __H_YA_AVphys_vec3__ABV0_0_Z(auStack_260,uVar1,uVar6 + 0x30);
       local_2a0 = 0;
       local_29c = 0;
       local_298 = 0x3f800000;
@@ -963,158 +956,144 @@ void XDoll_CreateConstraint
       local_23c = 0x3f800000;
       local_238 = 0;
       _phys_multiply__YA_BVphys_vec3__ABVphys_mat44__ABV1__Z
-                (apStack_220,(ulonglong)local_230 + 0x20,&local_2a0);
+                (auStack_220,(ulonglong)local_230 + 0x20,&local_2a0);
       _phys_multiply__YA_BVphys_vec3__ABVphys_mat44__ABV1__Z
-                (apStack_290,(ulonglong)local_230 + 0x20,&local_240);
-      prVar6 = XDoll_CreateHingeConstraint
-                         (prVar2,local_2dc,apStack_260,apStack_220,apStack_290,local_270,local_250,
-                          local_210);
-      *(rigid_body_constraint_hinge **)(pXStack00000024 + 8) = prVar6;
+                (auStack_290,(ulonglong)local_230 + 0x20,&local_240);
+      uVar4 = _XDoll_CreateHingeConstraint__YAPAVrigid_body_constraint_hinge__PAVrigid_body__0ABVphys_vec3__11MMM_Z
+                        ((double)local_270,(double)local_250,(double)local_210,iVar2,local_2dc,
+                         auStack_260,auStack_220,auStack_290);
+      puStack00000024[2] = uVar4;
     }
     else if (local_20 == 5) {
-      prVar5 = XDoll_CreateActuatorConstraint(prVar2,local_2dc,*(float *)(pPStack0000001c + 0x70));
-      *(rigid_body_constraint_angular_actuator **)(pXStack00000024 + 8) = prVar5;
+      uVar4 = _XDoll_CreateActuatorConstraint__YAPAVrigid_body_constraint_angular_actuator__PAVrigid_body__0M_Z
+                        ((double)*(float *)(iStack0000001c + 0x70),iVar2,local_2dc);
+      puStack00000024[2] = uVar4;
     }
   }
   return;
 }
 
 
-// 82ABADD0  XDoll_CreateHingeConstraint  (line unknown)
+// 82ABADD0  ?XDoll_CreateHingeConstraint@@YAPAVrigid_body_constraint_hinge@@PAVrigid_body@@0ABVphys_vec3@@11MMM@Z  (line unknown)
 
-/* class rigid_body_constraint_hinge * __cdecl XDoll_CreateHingeConstraint(class rigid_body *,class
-   rigid_body *,class phys_vec3 const &,class phys_vec3 const &,class phys_vec3 const
-   &,float,float,float) */
-
-rigid_body_constraint_hinge *
-XDoll_CreateHingeConstraint
-          (rigid_body *param_1,rigid_body *param_2,phys_vec3 *param_3,phys_vec3 *param_4,
-          phys_vec3 *param_5,float param_6,float param_7,float param_8)
+int _XDoll_CreateHingeConstraint__YAPAVrigid_body_constraint_hinge__PAVrigid_body__0ABVphys_vec3__11MMM_Z
+              (double param_1,double param_2,double param_3,uint param_4,uint param_5,
+              undefined4 param_6,undefined4 param_7,undefined4 param_8)
 
 {
-  rigid_body *prStack00000014;
-  rigid_body *prStack0000001c;
-  phys_vec3 *ppStack00000024;
-  phys_vec3 *ppStack0000002c;
-  phys_vec3 *ppStack00000034;
+  uint uStack00000014;
+  uint uStack0000001c;
+  undefined4 uStack00000024;
+  undefined4 uStack0000002c;
+  undefined4 uStack00000034;
   float fStack0000003c;
   float fStack00000044;
   float fStack0000004c;
   undefined1 auStack_1e0 [16];
   undefined1 auStack_1d0 [16];
   undefined1 auStack_1c0 [16];
-  rigid_body_constraint_hinge *local_1b0;
+  int local_1b0;
   undefined1 auStack_1a0 [16];
   undefined1 auStack_190 [16];
   undefined1 auStack_180 [384];
   
-  prStack00000014 = param_1;
-  prStack0000001c = param_2;
-  ppStack00000024 = param_3;
-  ppStack0000002c = param_4;
-  ppStack00000034 = param_5;
-  fStack0000003c = param_6;
-  fStack00000044 = param_7;
-  fStack0000004c = param_8;
-  local_1b0 = (rigid_body_constraint_hinge *)
-              _create_rbc_hinge_phys_sys__SAPAVrigid_body_constraint_hinge__QAVrigid_body__0H_Z
-                        (param_1,param_2,0);
-  if (local_1b0 == (rigid_body_constraint_hinge *)0x0) {
+  fStack0000003c = (float)param_1;
+  fStack00000044 = (float)param_2;
+  fStack0000004c = (float)param_3;
+  uStack00000014 = param_4;
+  uStack0000001c = param_5;
+  uStack00000024 = param_6;
+  uStack0000002c = param_7;
+  uStack00000034 = param_8;
+  local_1b0 = _create_rbc_hinge_phys_sys__SAPAVrigid_body_constraint_hinge__QAVrigid_body__0H_Z
+                        (param_4,param_5,0);
+  if (local_1b0 == 0) {
     _Com_PrintWarning__YAXHPBDZZ(0x13,0xffffffff82103c50);
-    local_1b0 = (rigid_body_constraint_hinge *)0x0;
+    local_1b0 = 0;
   }
   else {
     _phys_full_multiply__YA_BVphys_vec3__ABVphys_mat44__ABV1__Z
-              (auStack_180,ZEXT48(prStack00000014) + 0x30,ppStack00000024);
+              (auStack_180,(ulonglong)uStack00000014 + 0x30,uStack00000024);
     _phys_full_inv_multiply__YA_AVphys_vec3__ABVphys_mat44__ABV1__Z
-              (auStack_1c0,ZEXT48(prStack0000001c) + 0x30,auStack_180);
+              (auStack_1c0,(ulonglong)uStack0000001c + 0x30,auStack_180);
     _phys_multiply__YA_BVphys_vec3__ABVphys_mat44__ABV1__Z
-              (auStack_1d0,ZEXT48(prStack00000014) + 0x30,ppStack0000002c);
+              (auStack_1d0,(ulonglong)uStack00000014 + 0x30,uStack0000002c);
     _phys_inv_multiply__YA_BVphys_vec3__ABVphys_mat44__ABV1__Z
-              (auStack_1a0,ZEXT48(prStack0000001c) + 0x30,auStack_1d0);
+              (auStack_1a0,(ulonglong)uStack0000001c + 0x30,auStack_1d0);
     _phys_multiply__YA_BVphys_vec3__ABVphys_mat44__ABV1__Z
-              (auStack_1e0,ZEXT48(prStack00000014) + 0x30,ppStack00000034);
+              (auStack_1e0,(ulonglong)uStack00000014 + 0x30,uStack00000034);
     _phys_inv_multiply__YA_BVphys_vec3__ABVphys_mat44__ABV1__Z
-              (auStack_190,ZEXT48(prStack0000001c) + 0x30,auStack_1e0);
+              (auStack_190,(ulonglong)uStack0000001c + 0x30,auStack_1e0);
     _set_rigid_body_constraint_hinge__QAAXABVphys_vec3__00000MMM_Z
               ((double)fStack00000044,(double)fStack0000004c,(double)fStack0000003c,local_1b0,
-               ppStack00000024,auStack_1c0,ppStack0000002c,auStack_1a0,ppStack00000034,auStack_190);
+               uStack00000024,auStack_1c0,uStack0000002c,auStack_1a0,uStack00000034,auStack_190);
   }
   return local_1b0;
 }
 
 
-// 82ABAEF0  XDoll_CreatePointConstraint  (line unknown)
+// 82ABAEF0  ?XDoll_CreatePointConstraint@@YAPAVrigid_body_constraint_point@@PAVrigid_body@@0ABVphys_vec3@@@Z  (line unknown)
 
-/* class rigid_body_constraint_point * __cdecl XDoll_CreatePointConstraint(class rigid_body *,class
-   rigid_body *,class phys_vec3 const &) */
-
-rigid_body_constraint_point *
-XDoll_CreatePointConstraint(rigid_body *param_1,rigid_body *param_2,phys_vec3 *param_3)
+int _XDoll_CreatePointConstraint__YAPAVrigid_body_constraint_point__PAVrigid_body__0ABVphys_vec3___Z
+              (uint param_1,uint param_2,undefined4 param_3)
 
 {
-  rigid_body *prStack00000014;
-  rigid_body *prStack0000001c;
-  phys_vec3 *ppStack00000024;
+  uint uStack00000014;
+  uint uStack0000001c;
+  undefined4 uStack00000024;
   undefined1 auStack_100 [16];
-  rigid_body_constraint_point *local_f0;
+  int local_f0;
   undefined1 auStack_e0 [224];
   
-  prStack00000014 = param_1;
-  prStack0000001c = param_2;
-  ppStack00000024 = param_3;
-  local_f0 = (rigid_body_constraint_point *)
-             _create_rbc_point_phys_sys__SAPAVrigid_body_constraint_point__QAVrigid_body__0H_Z
+  uStack00000014 = param_1;
+  uStack0000001c = param_2;
+  uStack00000024 = param_3;
+  local_f0 = _create_rbc_point_phys_sys__SAPAVrigid_body_constraint_point__QAVrigid_body__0H_Z
                        (param_1,param_2,0);
-  if (local_f0 == (rigid_body_constraint_point *)0x0) {
+  if (local_f0 == 0) {
     _Com_PrintWarning__YAXHPBDZZ(0x13,0xffffffff82103c74);
-    local_f0 = (rigid_body_constraint_point *)0x0;
+    local_f0 = 0;
   }
   else {
     _phys_full_multiply__YA_BVphys_vec3__ABVphys_mat44__ABV1__Z
-              (auStack_e0,ZEXT48(prStack00000014) + 0x30,ppStack00000024);
+              (auStack_e0,(ulonglong)uStack00000014 + 0x30,uStack00000024);
     _phys_full_inv_multiply__YA_AVphys_vec3__ABVphys_mat44__ABV1__Z
-              (auStack_100,ZEXT48(prStack0000001c) + 0x30,auStack_e0);
-    _set_rigid_body_constraint_point__QAAXABVphys_vec3__0_Z(local_f0,ppStack00000024,auStack_100);
+              (auStack_100,(ulonglong)uStack0000001c + 0x30,auStack_e0);
+    _set_rigid_body_constraint_point__QAAXABVphys_vec3__0_Z(local_f0,uStack00000024,auStack_100);
   }
   return local_f0;
 }
 
 
-// 82ABAF90  XDoll_CreateActuatorConstraint  (line unknown)
+// 82ABAF90  ?XDoll_CreateActuatorConstraint@@YAPAVrigid_body_constraint_angular_actuator@@PAVrigid_body@@0M@Z  (line unknown)
 
-/* class rigid_body_constraint_angular_actuator * __cdecl XDoll_CreateActuatorConstraint(class
-   rigid_body *,class rigid_body *,float) */
-
-rigid_body_constraint_angular_actuator *
-XDoll_CreateActuatorConstraint(rigid_body *param_1,rigid_body *param_2,float param_3)
+int _XDoll_CreateActuatorConstraint__YAPAVrigid_body_constraint_angular_actuator__PAVrigid_body__0M_Z
+              (double param_1,int param_2,int param_3)
 
 {
-  phys_mat44 *ppVar1;
-  rigid_body *prStack00000014;
-  rigid_body *prStack0000001c;
+  int iStack00000014;
+  int iStack0000001c;
   float fStack00000024;
   undefined1 auStack_110 [64];
-  rigid_body_constraint_angular_actuator *local_d0;
-  rigid_body *local_cc;
+  int local_d0;
+  int local_cc;
   float local_14;
   
-  prStack00000014 = param_1;
-  prStack0000001c = param_2;
-  fStack00000024 = param_3;
-  local_d0 = (rigid_body_constraint_angular_actuator *)
-             _create_rbc_angular_actuator_phys_sys__SAPAVrigid_body_constraint_angular_actuator__QAVrigid_body__0H_Z
-                       (param_1,param_2,0);
-  if (local_d0 == (rigid_body_constraint_angular_actuator *)0x0) {
+  fStack00000024 = (float)param_1;
+  iStack00000014 = param_2;
+  iStack0000001c = param_3;
+  local_d0 = _create_rbc_angular_actuator_phys_sys__SAPAVrigid_body_constraint_angular_actuator__QAVrigid_body__0H_Z
+                       (param_2,param_3,0);
+  if (local_d0 == 0) {
     _Com_PrintWarning__YAXHPBDZZ(0x13,0xffffffff82103c98);
-    local_d0 = (rigid_body_constraint_angular_actuator *)0x0;
+    local_d0 = 0;
   }
   else {
-    ppVar1 = (phys_mat44 *)(prStack00000014 + 0x30);
-    local_cc = (rigid_body *)ppVar1;
-    _phys_inv_multiply_mat__YAXAAVphys_mat44__ABV1_1_Z(auStack_110,ppVar1,prStack0000001c + 0x30);
-    local_14 = *(float *)(prStack00000014 + 0xf0);
-    rigid_body_constraint_angular_actuator::set(local_d0,fStack00000024 / local_14,ppVar1);
+    local_cc = iStack00000014 + 0x30;
+    _phys_inv_multiply_mat__YAXAAVphys_mat44__ABV1_1_Z(auStack_110,local_cc,iStack0000001c + 0x30);
+    local_14 = *(float *)(iStack00000014 + 0xf0);
+    _set_rigid_body_constraint_angular_actuator__QAAXMABVphys_mat44___Z
+              ((double)(fStack00000024 / local_14),local_d0);
   }
   return local_d0;
 }

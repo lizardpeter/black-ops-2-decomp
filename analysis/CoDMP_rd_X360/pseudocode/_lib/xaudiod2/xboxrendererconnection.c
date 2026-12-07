@@ -2,21 +2,73 @@
 
 // 830E6730  ?GetFormat@CXboxRendererConnection@LEAPCORE@@UAAJPAUtWAVEFORMATEX@@PAI@Z  (line unknown)
 
-void _GetFormat_CXboxRendererConnection_LEAPCORE__UAAJPAUtWAVEFORMATEX__PAI_Z(void)
+void _GetFormat_CXboxRendererConnection_LEAPCORE__UAAJPAUtWAVEFORMATEX__PAI_Z
+               (undefined8 param_1,ulonglong param_2,ulonglong param_3)
 
 {
+  undefined4 uVar1;
+  int iVar2;
+  undefined4 local_60 [4];
+  undefined1 auStack_50 [80];
+  
+  iVar2 = __savegprlr_27();
+  (**(code **)(**(int **)(iVar2 + 0xc) + 8))
+            (*(int **)(iVar2 + 0xc),0xffffffff8223faa8,0x125,0xffffffff8223fb08);
+  local_60[0] = 0;
+  __0LEAPScopeTrace__QAA_IPBDI0PBXPBJ_Z
+            (auStack_50,0x10,0xffffffff8223faa8,0x127,0xffffffff8223fa84,iVar2,local_60);
+  if ((param_2 & 0xffffffff) == 0) {
                     /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+    _LEAPTrace__YAXIPBDI00ZZ
+              (0xffffffffc0000000,0xffffffff8223faa8,0x129,0xffffffff8223fb08,0xffffffff82002b2c,
+               0xffffffff822326f8);
+  }
+  if ((param_3 & 0xffffffff) == 0) {
+                    /* WARNING: Subroutine does not return */
+    _LEAPTrace__YAXIPBDI00ZZ
+              (0xffffffffc0000000,0xffffffff8223faa8,0x12a,0xffffffff8223fb08,0xffffffff82002b2c,
+               0xffffffff8223fa74);
+  }
+  _WaveFormatCopy_XAudio2WaveHelp__YAXPBUtWAVEFORMATEX__PAU2_PAI_Z
+            (*(undefined4 *)(iVar2 + 0xd8),param_2,param_3);
+  (**(code **)(**(int **)(iVar2 + 0xc) + 0x14))
+            (*(int **)(iVar2 + 0xc),0xffffffff8223faa8,0x12e,0xffffffff8223fb08);
+  uVar1 = local_60[0];
+  __1LEAPScopeTrace__QAA_XZ(auStack_50);
+  __restgprlr_27(uVar1);
+  return;
 }
 
 
 // 830E6850  ?GetBuffer@CXboxRendererConnection@LEAPCORE@@UAAPAEI@Z  (line unknown)
 
-void _GetBuffer_CXboxRendererConnection_LEAPCORE__UAAPAEI_Z(void)
+void _GetBuffer_CXboxRendererConnection_LEAPCORE__UAAPAEI_Z(undefined8 param_1,ulonglong param_2)
 
 {
+  undefined4 uVar1;
+  int iVar2;
+  undefined1 auStack_40 [64];
+  
+  iVar2 = __savegprlr_28();
+  __0LEAPScopeTrace__QAA_IPBDI0PBXPBJ_Z
+            (auStack_40,0x20,0xffffffff8223faa8,399,0xffffffff8223fb7c,iVar2 + -4,0);
+  if ((param_2 & 0xffffffff) != 0x100) {
                     /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+    _LEAPTrace__YAXIPBDI00ZZ
+              (0xffffffffc0000000,0xffffffff8223faa8,0x191,0xffffffff8223fb7c,0xffffffff82002b2c,
+               0xffffffff8223fb4c);
+  }
+  if (*(int *)(iVar2 + 0xfc) != 0) {
+                    /* WARNING: Subroutine does not return */
+    _LEAPTrace__YAXIPBDI00ZZ
+              (0xffffffffc0000000,0xffffffff8223faa8,0x192,0xffffffff8223fb7c,0xffffffff82002b2c,
+               0xffffffff8223fb38);
+  }
+  uVar1 = *(undefined4 *)(iVar2 + 0xd8);
+  *(undefined4 *)(iVar2 + 0xfc) = 1;
+  __1LEAPScopeTrace__QAA_XZ(auStack_40);
+  __restgprlr_28(uVar1);
+  return;
 }
 
 
@@ -138,11 +190,54 @@ void * ___ECRendererConnection_LEAPCORE__W3AAPAXI_Z(int param_1,uint param_2)
 // 830E6B10  ?ReleaseBuffer@CXboxRendererConnection@LEAPCORE@@UAAJIW4EBufferStatus@2@W4ERendererStatus@2@@Z  (line unknown)
 
 void _ReleaseBuffer_CXboxRendererConnection_LEAPCORE__UAAJIW4EBufferStatus_2_W4ERendererStatus_2__Z
-               (void)
+               (undefined8 param_1,ulonglong param_2,int param_3,int param_4)
 
 {
+  undefined4 uVar1;
+  int iVar3;
+  undefined8 uVar2;
+  undefined4 local_70 [4];
+  undefined1 auStack_60 [96];
+  
+  iVar3 = __savegprlr_25();
+  local_70[0] = 0;
+  __0LEAPScopeTrace__QAA_IPBDI0PBXPBJ_Z
+            (auStack_60,0x20,0xffffffff8223faa8,0x1ad,0xffffffff8223fd7c,iVar3 + -4,local_70);
+  if (param_4 != 0) {
                     /* WARNING: Subroutine does not return */
-  __savegprlr_25();
+    _LEAPTrace__YAXIPBDI00ZZ
+              (0xffffffffc0000000,0xffffffff8223faa8,0x1ae,0xffffffff8223fd7c,0xffffffff82002b2c,
+               0xffffffff8223fd58);
+  }
+  if (*(int *)(iVar3 + 0xfc) == 0) {
+                    /* WARNING: Subroutine does not return */
+    _LEAPTrace__YAXIPBDI00ZZ
+              (0xffffffffc0000000,0xffffffff8223faa8,0x1b0,0xffffffff8223fd7c,0xffffffff82002b2c,
+               0xffffffff8223fd44);
+  }
+  if ((param_2 & 0xffffffff) != 0x100) {
+                    /* WARNING: Subroutine does not return */
+    _LEAPTrace__YAXIPBDI00ZZ
+              (0xffffffffc0000000,0xffffffff8223faa8,0x1b1,0xffffffff8223fd7c,0xffffffff82002b2c,
+               0xffffffff8223fd18);
+  }
+  if (param_3 == 1) {
+    _WaveFillSilence_XAudio2WaveHelp__YAXPAXIPBUtWAVEFORMATEX___Z
+              (*(undefined4 *)(iVar3 + 0xd8),*(undefined4 *)(iVar3 + 0xdc),
+               *(undefined4 *)(iVar3 + 0xd4));
+  }
+  *(undefined4 *)(iVar3 + 0xfc) = 0;
+  uVar2 = _ObtainXboxEvent__YAPAUXboxKernelEvent__PAX_Z(*(undefined4 *)(iVar3 + 0xec));
+  iVar3 = KeSetEvent(uVar2,1,0);
+  uVar1 = local_70[0];
+  if (iVar3 < 0) {
+                    /* WARNING: Subroutine does not return */
+    _LEAPTrace__YAXIPBDI00ZZ
+              (0xffffffff80000000,0xffffffff8223faa8,0x1ba,0xffffffff8223fd7c,0xffffffff8223fce8);
+  }
+  __1LEAPScopeTrace__QAA_XZ(auStack_60);
+  __restgprlr_25(uVar1);
+  return;
 }
 
 
@@ -151,20 +246,149 @@ void _ReleaseBuffer_CXboxRendererConnection_LEAPCORE__UAAJIW4EBufferStatus_2_W4E
 void _DriverCallback_CXboxRendererConnection_LEAPCORE__AAAXXZ(void)
 
 {
+  int iVar1;
+  longlong lVar2;
+  undefined8 uVar3;
+  int iVar5;
+  undefined4 uVar6;
+  undefined8 uVar4;
+  longlong lVar7;
+  undefined4 *puVar8;
+  undefined4 *puVar9;
+  undefined4 *puVar10;
+  longlong *plVar11;
+  uint uVar12;
+  longlong lVar13;
+  undefined4 local_730 [4];
+  undefined4 local_720 [64];
+  undefined1 auStack_620 [1568];
+  
+  lVar2 = __savegprlr_29();
+  iVar1 = (int)lVar2;
+  if ((*(int *)(iVar1 + 0xec) == 0) || (*(int *)(iVar1 + 0xec) == -1)) {
                     /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+    _LEAPTrace__YAXIPBDI00ZZ
+              (0xffffffffc0000000,0xffffffff8223faa8,0x1ca,0xffffffff8223fecc,0xffffffff82002b2c,
+               0xffffffff8223fdb0);
+  }
+  if ((*(int *)(iVar1 + 0xf0) == 0) || (*(int *)(iVar1 + 0xf0) == -1)) {
+                    /* WARNING: Subroutine does not return */
+    _LEAPTrace__YAXIPBDI00ZZ
+              (0xffffffffc0000000,0xffffffff8223faa8,0x1cb,0xffffffff8223fecc,0xffffffff82002b2c,
+               0xffffffff8223fdd4);
+  }
+  if ((*(int *)(iVar1 + 0xf4) == 0) || (*(int *)(iVar1 + 0xf4) == -1)) {
+                    /* WARNING: Subroutine does not return */
+    _LEAPTrace__YAXIPBDI00ZZ
+              (0xffffffffc0000000,0xffffffff8223faa8,0x1cc,0xffffffff8223fecc,0xffffffff82002b2c,
+               0xffffffff8223fdf8);
+  }
+  if ((*(int *)(iVar1 + 0xe4) != 0) && (*(int *)(iVar1 + 0xe4) != -1)) {
+    if (0 < *(longlong *)(iVar1 + 0xf8)) {
+      uVar3 = _ObtainXboxEvent__YAPAUXboxKernelEvent__PAX_Z();
+      iVar5 = KeSetEvent(uVar3,1,0);
+      if (iVar5 < 0) {
+                    /* WARNING: Subroutine does not return */
+        _LEAPTrace__YAXIPBDI00ZZ
+                  (0xffffffff80000000,0xffffffff8223faa8,0x1d2,0xffffffff8223fecc,0xffffffff8223ff00
+                  );
+      }
+    }
+    local_730[0] = *(undefined4 *)(iVar1 + 0xf4);
+    uVar12 = 0;
+    local_730[1] = *(undefined4 *)(iVar1 + 0xf0);
+    do {
+      uVar6 = _ObtainXboxEvent__YAPAUXboxKernelEvent__PAX_Z
+                        (*(undefined4 *)((int)local_730 + uVar12));
+      *(undefined4 *)((int)local_720 + uVar12) = uVar6;
+      uVar12 = uVar12 + 4;
+    } while (uVar12 < 8);
+    iVar5 = KeWaitForMultipleObjects(2,local_720,1,3,1,0,0,auStack_620);
+    if (iVar5 != 0) {
+      if (iVar5 != 1) {
+                    /* WARNING: Subroutine does not return */
+        _LEAPTrace__YAXIPBDI00ZZ
+                  (0xffffffffc0000000,0xffffffff8223faa8,0x1db,0xffffffff8223fecc,0xffffffff82002b2c
+                   ,0xffffffff8223fe90);
+      }
+      lVar7 = 0x100;
+      puVar10 = &DAT_8564dbf0;
+      iVar5 = 0;
+      do {
+        puVar8 = puVar10 + -0x100;
+        puVar9 = (undefined4 *)(iVar5 + *(int *)(iVar1 + 0xdc) + -4);
+        lVar13 = 6;
+        do {
+          puVar9 = puVar9 + 1;
+          puVar8 = puVar8 + 0x100;
+          *puVar8 = *puVar9;
+          lVar13 = lVar13 + -1;
+        } while (lVar13 != 0);
+        lVar7 = lVar7 + -1;
+        iVar5 = iVar5 + 0x18;
+        puVar10 = puVar10 + 1;
+      } while (lVar7 != 0);
+      _CaptureXBMAudioFrame_CXboxRendererConnection_LEAPCORE__AAAXPBM_Z(lVar2,0xffffffff8564dbf0);
+      lVar7 = XAudioSubmitRenderDriverFrame(*(undefined4 *)(iVar1 + 0xe4),0xffffffff8564dbf0);
+      if (lVar7 < 0) {
+        uVar3 = _LEAPErrorDescription__YAPBDJ_Z(lVar7);
+        uVar4 = _LEAPErrorName__YAPBDJ_Z(lVar7);
+                    /* WARNING: Subroutine does not return */
+        _LEAPTrace__YAXIPBDI00ZZ
+                  (0xffffffff80000000,0xffffffff8223faa8,0x1f5,0xffffffff8223fecc,0xffffffff8223fe40
+                   ,uVar4,uVar3);
+      }
+      plVar11 = (longlong *)(lVar2 + 0xf8);
+      lVar2 = storeDoubleWordConditionalIndexed(*plVar11 + 1,0,lVar2 + 0xf8);
+      *plVar11 = lVar2;
+    }
+    __restgprlr_29();
+    return;
+  }
+                    /* WARNING: Subroutine does not return */
+  _LEAPTrace__YAXIPBDI00ZZ
+            (0xffffffffc0000000,0xffffffff8223faa8,0x1cd,0xffffffff8223fecc,0xffffffff82002b2c,
+             0xffffffff8223fe24);
 }
 
 
-// 830E6F40  ReleaseAudioDriver  (line unknown)
+// 830E6F40  ?ReleaseAudioDriver@CXboxRendererConnection@LEAPCORE@@AAAXXZ  (line unknown)
 
-/* private: void __cdecl LEAPCORE::CXboxRendererConnection::ReleaseAudioDriver(void) */
-
-void __thiscall LEAPCORE::CXboxRendererConnection::ReleaseAudioDriver(CXboxRendererConnection *this)
+void _ReleaseAudioDriver_CXboxRendererConnection_LEAPCORE__AAAXXZ(void)
 
 {
+  int iVar2;
+  undefined8 uVar1;
+  int iVar3;
+  int *piVar4;
+  undefined1 auStack_50 [80];
+  
+  iVar2 = __savegprlr_27();
+  __0LEAPScopeTrace__QAA_IPBDI0PBXPBJ_Z
+            (auStack_50,0x20,0xffffffff8223faa8,0x22d,0xffffffff8223ff60,iVar2,0);
+  piVar4 = (int *)(iVar2 + 0x14);
+  (**(code **)(*(int *)(iVar2 + 0x14) + 8))(piVar4,0xffffffff8223faa8,0x233,0xffffffff8223ff60);
+  if ((*(int *)(iVar2 + 0xf4) != 0) && (*(int *)(iVar2 + 0xf4) != -1)) {
+    uVar1 = _ObtainXboxEvent__YAPAUXboxKernelEvent__PAX_Z();
+    iVar3 = KeSetEvent(uVar1,1,0);
+    if (iVar3 < 0) {
                     /* WARNING: Subroutine does not return */
-  __savegprlr_27(this);
+      _LEAPTrace__YAXIPBDI00ZZ
+                (0xffffffff80000000,0xffffffff8223faa8,0x238,0xffffffff8223ff60,0xffffffff8223ff2c);
+    }
+  }
+  if ((*(int *)(iVar2 + 0xe4) != 0) && (*(int *)(iVar2 + 0xe4) != -1)) {
+    XAudioUnregisterRenderDriverClient();
+    *(undefined4 *)(iVar2 + 0xe4) = 0;
+  }
+  if ((*(int *)(iVar2 + 0xf4) != 0) && (*(int *)(iVar2 + 0xf4) != -1)) {
+    iVar2 = _ObtainXboxEvent__YAPAUXboxKernelEvent__PAX_Z();
+    *(undefined4 *)(iVar2 + 4) = 0;
+  }
+  (**(code **)(*piVar4 + 0x14))(piVar4,0xffffffff8223faa8,0x248,0xffffffff8223ff60);
+  __1LEAPScopeTrace__QAA_XZ(auStack_50);
+  __restgprlr_27();
+  return;
 }
 
 
@@ -310,105 +534,310 @@ void _IdealQueuedFrames_CXboxRendererConnection_LEAPCORE__UBAIXZ(int *param_1)
 
 
 // 830E7220  ?StartStreaming@CXboxRendererConnection@LEAPCORE@@UAAJXZ  (line unknown)
+// global g_DebugTicksPerMs 8564c5b8 HighGlobal __uint64 (8)
 
 void _StartStreaming_CXboxRendererConnection_LEAPCORE__UAAJXZ(void)
 
 {
+  int iVar4;
+  longlong lVar1;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  double dVar5;
+  double dVar6;
+  int local_80;
+  uint local_7c;
+  code *local_78;
+  int local_74;
+  LARGE_INTEGER local_70;
+  LARGE_INTEGER local_68;
+  undefined1 auStack_60 [96];
+  
+  iVar4 = __savegprlr_25();
+  local_80 = 0;
+  __0LEAPScopeTrace__QAA_IPBDI0PBXPBJ_Z
+            (auStack_60,0x20,0xffffffff8223faa8,0x142,0xffffffff822400ac,iVar4 + -4,&local_80);
+  if (*(int *)(iVar4 + 0xfc) != 0) {
                     /* WARNING: Subroutine does not return */
-  __savegprlr_25();
+    _LEAPTrace__YAXIPBDI00ZZ
+              (0xffffffffc0000000,0xffffffff8223faa8,0x144,0xffffffff822400ac,0xffffffff82002b2c,
+               0xffffffff8223fb38);
+  }
+  if (*(int *)(iVar4 + 0xe0) != 0) {
+                    /* WARNING: Subroutine does not return */
+    _LEAPTrace__YAXIPBDI00ZZ
+              (0xffffffffc0000000,0xffffffff8223faa8,0x145,0xffffffff822400ac,0xffffffff82002b2c,
+               0xffffffff82240098);
+  }
+  local_7c = 0;
+  lVar1 = XAudioGetSpeakerConfig(&local_7c);
+  if (lVar1 < 0) {
+    uVar2 = _LEAPErrorDescription__YAPBDJ_Z(lVar1);
+    uVar3 = _LEAPErrorName__YAPBDJ_Z(lVar1);
+                    /* WARNING: Subroutine does not return */
+    _LEAPTrace__YAXIPBDI00ZZ
+              (0xffffffff80000000,0xffffffff8223faa8,0x149,0xffffffff822400ac,0xffffffff82240064,
+               uVar3,uVar2);
+  }
+  *(undefined8 *)(iVar4 + 0xf4) = 0;
+  *(uint *)(iVar4 + 0xe4) = ((-(uint)((local_7c & 0x80000000) != 0) & 0xfffffffe) + 4) * 0x100;
+  QueryPerformanceCounter(&local_70);
+  local_78 = 
+  _StaticDriverCallback_CXboxRendererConnection_LEAPCORE__CAXPBUXAUDIODRVRENDERFXCALLBACK___Z;
+  local_74 = iVar4 + -4;
+  local_80 = XAudioRegisterRenderDriverClient(&local_78,iVar4 + 0xe0);
+  if (local_80 < 0) {
+    uVar2 = _LEAPErrorDescription__YAPBDJ_Z();
+    uVar3 = _LEAPErrorName__YAPBDJ_Z(local_80);
+                    /* WARNING: Subroutine does not return */
+    _LEAPTrace__YAXIPBDI00ZZ
+              (1,0xffffffff8223faa8,0x15a,0xffffffff822400ac,0xffffffff82240030,uVar3,uVar2);
+  }
+  QueryPerformanceCounter(&local_68);
+  dVar5 = (double)__u64tod((longlong)local_68 - (longlong)local_70);
+  dVar6 = (double)(float)dVar5;
+  dVar5 = (double)__u64tod(g_DebugTicksPerMs);
+  iVar4 = local_80;
+  if (1.0 < (double)(float)(dVar6 / (double)(float)dVar5)) {
+                    /* WARNING: Subroutine does not return */
+    _LEAPTrace__YAXIPBDI00ZZ
+              (0x40,0xffffffff8223faa8,0x15f,0xffffffff822400ac,0xffffffff82240008,
+               (double)(float)(dVar6 / (double)(float)dVar5));
+  }
+  __1LEAPScopeTrace__QAA_XZ(auStack_60);
+  __restgprlr_25(iVar4);
+  return;
 }
 
 
 // 830E7438  ?StopStreaming@CXboxRendererConnection@LEAPCORE@@UAAJW4EStopReason@2@@Z  (line unknown)
 
-void _StopStreaming_CXboxRendererConnection_LEAPCORE__UAAJW4EStopReason_2__Z(void)
+void _StopStreaming_CXboxRendererConnection_LEAPCORE__UAAJW4EStopReason_2__Z
+               (undefined8 param_1,int param_2)
 
 {
+  undefined4 uVar1;
+  int iVar2;
+  undefined4 local_60 [4];
+  undefined1 auStack_50 [80];
+  
+  iVar2 = __savegprlr_27();
+  local_60[0] = 0;
+  __0LEAPScopeTrace__QAA_IPBDI0PBXPBJ_Z
+            (auStack_50,0x20,0xffffffff8223faa8,0x176,0xffffffff82240100,iVar2 + -4,local_60);
+  if (*(int *)(iVar2 + 0xfc) != 0) {
                     /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+    _LEAPTrace__YAXIPBDI00ZZ
+              (0xffffffffc0000000,0xffffffff8223faa8,0x178,0xffffffff82240100,0xffffffff82002b2c,
+               0xffffffff8223fb38);
+  }
+  if (param_2 != 0) {
+                    /* WARNING: Subroutine does not return */
+    _LEAPTrace__YAXIPBDI00ZZ
+              (0xffffffffc0000000,0xffffffff8223faa8,0x179,0xffffffff82240100,0xffffffff82002b2c,
+               0xffffffff822400e0);
+  }
+  _ReleaseAudioDriver_CXboxRendererConnection_LEAPCORE__AAAXXZ(iVar2 + -4);
+  uVar1 = local_60[0];
+  __1LEAPScopeTrace__QAA_XZ(auStack_50);
+  __restgprlr_27(uVar1);
+  return;
 }
 
 
 // 830E7510  ?TerminationCallback@CXboxRendererConnection@LEAPCORE@@CAXPAU_EX_TITLE_TERMINATE_REGISTRATION@@@Z  (line unknown)
+// global g_nXboxRendererCount 8564dbe4 HighGlobal uint (4)
 
 void _TerminationCallback_CXboxRendererConnection_LEAPCORE__CAXPAU_EX_TITLE_TERMINATE_REGISTRATION___Z
                (void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  uint uVar1;
+  longlong lVar2;
+  CXboxRendererConnection ***pppCVar3;
+  undefined1 auStack_50 [80];
+  
   __savegprlr_26();
+  __0LEAPScopeTrace__QAA_IPBDI0PBXPBJ_Z
+            (auStack_50,0x20,0xffffffff8223faa8,0x207,0xffffffff82240150,0,0);
+  RtlEnterCriticalSection(0xffffffff834ef848);
+  ExRegisterTitleTerminateNotification(0xffffffff834ef838,0);
+  lVar2 = 8;
+  pppCVar3 = &LEAPCORE::CXboxRendererConnection::g_aXboxRenderers;
+  uVar1 = LEAPCORE::CXboxRendererConnection::g_nXboxRendererCount;
+  do {
+    if (*pppCVar3 != (CXboxRendererConnection **)0x0) {
+      _ReleaseAudioDriver_CXboxRendererConnection_LEAPCORE__AAAXXZ();
+      uVar1 = LEAPCORE::CXboxRendererConnection::g_nXboxRendererCount - 1;
+      *pppCVar3 = (CXboxRendererConnection **)0x0;
+      LEAPCORE::CXboxRendererConnection::g_nXboxRendererCount = uVar1;
+    }
+    lVar2 = lVar2 + -1;
+    pppCVar3 = pppCVar3 + 1;
+  } while (lVar2 != 0);
+  if (uVar1 != 0) {
+                    /* WARNING: Subroutine does not return */
+    _LEAPTrace__YAXIPBDI00ZZ
+              (0xffffffffc0000000,0xffffffff8223faa8,0x21b,0xffffffff82240150,0xffffffff82002b2c,
+               0xffffffff82240134);
+  }
+  RtlLeaveCriticalSection(0xffffffff834ef848);
+  __1LEAPScopeTrace__QAA_XZ(auStack_50);
+  __restgprlr_26();
+  return;
 }
 
 
 // 830E75F8  ??3@YAXPAX@Z  (line unknown)
+// global DAT_8564c540 register:0000004c HighGlobal int (4)
+// global DAT_8564c58c register:0000005c HighGlobal int (4)
+// global g_DebugTicksPerMs 8564c5b8 HighGlobal __uint64 (8)
 
 void __3_YAXPAX_Z(void)
 
 {
-  int *piVar1;
-  int *piVar2;
-  int iVar3;
-  int iVar4;
+  uint uVar1;
   void *_Dst;
+  void *_Dst_00;
+  int iVar2;
+  int iVar3;
+  ulonglong uVar4;
+  longlong lVar5;
+  int iVar8;
+  ulonglong uVar6;
+  undefined8 uVar7;
+  longlong lVar9;
+  longlong lVar10;
+  undefined4 uVar11;
+  ulonglong uVar12;
+  ulonglong uVar13;
+  ulonglong uVar14;
+  longlong lVar15;
+  undefined8 uVar16;
+  double dVar17;
+  double dVar18;
+  LARGE_INTEGER local_180;
+  LARGE_INTEGER local_178;
+  undefined1 auStack_170 [368];
   
-  iVar3 = __savegprlr_21();
-  if (iVar3 == 0) {
+  uVar4 = __savegprlr_21();
+  if ((uVar4 & 0xffffffff) == 0) {
                     /* WARNING: Subroutine does not return */
     _LEAPTrace__YAXIPBDI00ZZ
               (0xffffffffc0000000,0xffffffff82227d70,0x37a,0xffffffff822231cc,0xffffffff82002b2c,
                0xffffffff822231dc);
   }
-  _Dst = (void *)(iVar3 - *(int *)(iVar3 + -4));
-  iVar4 = _FindBlockSize_CMemoryHelper__AAAIPAX_Z(0xffffffff8564c530,_Dst);
-  if (iVar4 == 0) {
+  uVar1 = *(uint *)((int)uVar4 + -8);
+  lVar15 = uVar4 - *(uint *)((int)uVar4 + -4);
+  lVar5 = _FindBlockSize_CMemoryHelper__AAAIPAX_Z(0xffffffff8564c530,lVar15);
+  if (lVar5 == 0) {
                     /* WARNING: Subroutine does not return */
     _LEAPTrace__YAXIPBDI00ZZ
               (0xffffffffc0000000,0xffffffff82227d70,0x385,0xffffffff822231cc,0xffffffff82002b2c,
                0xffffffff822231c0);
   }
-  piVar1 = (int *)(iVar3 + 3U & 0xfffffffc);
-  piVar2 = (int *)(iVar4 + (int)_Dst & 0xfffffffc);
-  if ((piVar1 < piVar2) && ((*piVar1 == -0x21522ff3 || (piVar2[-1] == -0x21522ff3)))) {
+  uVar13 = uVar4 + 3 & 0xfffffffc;
+  uVar14 = lVar5 + lVar15 & 0xfffffffc;
+  _Dst = (void *)uVar14;
+  if ((uVar13 < uVar14) &&
+     ((*(int *)uVar13 == -0x21522ff3 || (*(int *)((int)_Dst + -4) == -0x21522ff3)))) {
                     /* WARNING: Subroutine does not return */
-    _LEAPTrace__YAXIPBDI00ZZ(1,0xffffffff82227d70,0x390,0xffffffff822231cc,0xffffffff822231a4,iVar3)
+    _LEAPTrace__YAXIPBDI00ZZ(1,0xffffffff82227d70,0x390,0xffffffff822231cc,0xffffffff822231a4,uVar4)
     ;
   }
+  _Dst_00 = (void *)lVar15;
+  memset(_Dst_00,0x11,(int)(int *)uVar13 - (int)_Dst_00);
+  iVar2 = (int)lVar5;
+  memset(_Dst,0x11,(iVar2 - (int)_Dst) + (int)_Dst_00);
+  if (uVar13 < uVar14) {
+    lVar9 = uVar13 - 4;
+    for (lVar10 = (((uVar14 - uVar13) - 1 & 0xffffffff) >> 2) + 1; lVar10 != 0; lVar10 = lVar10 + -1
+        ) {
+      lVar9 = lVar9 + 4;
+      *(undefined4 *)lVar9 = 0xdeadd00d;
+    }
+  }
+  uVar12 = 0;
+  uVar11 = 0;
+  iVar8 = _ThreadRecord_CMemoryHelper__ABAPAUAllocationRecord_1_XZ(0xffffffff8564c530);
+  uVar13 = 0;
+  uVar14 = 0;
+  if (iVar8 != 0) {
+    uVar12 = (ulonglong)*(uint *)(iVar8 + 0xc);
+    uVar11 = *(undefined4 *)(iVar8 + 0x10);
+    uVar13 = (ulonglong)*(uint *)(iVar8 + 0x14);
+    uVar14 = (ulonglong)*(uint *)(iVar8 + 8);
+    if ((ulonglong)*(uint *)(iVar8 + 8) == 0) {
+      uVar12 = 0xffffffff8200566c;
+      uVar13 = uVar12;
+      uVar14 = uVar12;
+    }
+  }
+  QueryPerformanceCounter(&local_178);
+  RtlEnterCriticalSection(0xffffffff8564c598);
+  _Free_CMemoryPool__QAAXPAX_Z(0xffffffff8564c530,lVar15);
+  RtlLeaveCriticalSection(0xffffffff8564c598);
+  iVar3 = (uVar1 & 0x1fff) * 4;
+  DAT_8564c540 = DAT_8564c540 - iVar2;
+  *(int *)(&DAT_8564c544 + iVar3) = *(int *)(&DAT_8564c544 + iVar3) - iVar2;
+  DAT_8564c58c = DAT_8564c58c + -1;
+  if ((iVar8 != 0) && (uVar6 = _LEAPTracesEnabled__YAIXZ(), (uVar6 & 0x140) != 0)) {
+    uVar16 = 0x100;
+    QueryPerformanceCounter(&local_180);
+    dVar17 = (double)__u64tod((longlong)local_180 - (longlong)local_178);
+    dVar18 = (double)(float)dVar17;
+    dVar17 = (double)__u64tod(g_DebugTicksPerMs);
+    dVar17 = (double)(float)(dVar18 / (double)(float)dVar17);
+    lVar5 = _StringCbPrintfA__YAJPADIPBDZZ
+                      (auStack_170,0x100,0xffffffff82223144,uVar14,lVar5 + -8,uVar4,uVar1 & 0x1fff);
+    if (lVar5 < 0) {
+      uVar16 = _LEAPErrorDescription__YAPBDJ_Z(lVar5);
+      uVar7 = _LEAPErrorName__YAPBDJ_Z(lVar5);
                     /* WARNING: Subroutine does not return */
-  memset(_Dst,0x11,(int)piVar1 - (int)_Dst);
+      _LEAPTrace__YAXIPBDI00ZZ
+                (0xffffffff80000000,0xffffffff82227d70,0x3c9,0xffffffff822231cc,0xffffffff82223088,
+                 uVar7,uVar16);
+    }
+    if (2.0 < dVar17) {
+      _StringCbCatA__YAJPADIPBD_Z(auStack_170,0x100,0xffffffff82222d2c);
+      uVar16 = 0x140;
+    }
+                    /* WARNING: Subroutine does not return */
+    _LEAPTrace__YAXIPBDI00ZZ(dVar17,uVar16,uVar12,uVar11,uVar13,auStack_170,dVar17);
+  }
+  __restgprlr_21();
+  return;
 }
 
 
-// 830E7930  CreateXboxEvent  (line unknown)
+// 830E7930  ?CreateXboxEvent@@YAPAXPAXHHPBD@Z  (line unknown)
 
-/* void * __cdecl CreateXboxEvent(void *,int,int,char const *) */
-
-void * CreateXboxEvent(void *param_1,int param_2,int param_3,char *param_4)
+int _CreateXboxEvent__YAPAXPAXHHPBD_Z(int param_1,uint param_2)
 
 {
   int iVar1;
-  void *pvVar2;
   
-  iVar1 = KeGetCurrentProcessType(param_1,param_2,param_3,param_4);
+  iVar1 = KeGetCurrentProcessType();
   if (iVar1 != 1) {
                     /* WARNING: Subroutine does not return */
     _LEAPTrace__YAXIPBDI00ZZ
               (0xffffffffc0000000,0xffffffff822329a0,0xa8,0xffffffff8223da04,0xffffffff82002b2c,
                0xffffffff8223d5a4);
   }
-  pvVar2 = (void *)_New_CMemoryHelper__AAAPAXIIIIPBDI00_Z
-                             (0xffffffff8564c530,0x14,0x20970006,0,0x14,0xffffffff822329a0,0xaa,
-                              0xffffffff8223da04);
-  if (pvVar2 == (void *)0x0) {
-    pvVar2 = (void *)0x0;
+  iVar1 = _New_CMemoryHelper__AAAPAXIIIIPBDI00_Z
+                    (0xffffffff8564c530,0x14,0x20970006,0,0x14,0xffffffff822329a0,0xaa,
+                     0xffffffff8223da04);
+  if (iVar1 == 0) {
+    iVar1 = 0;
   }
   else {
-    *(undefined4 *)((int)pvVar2 + 0x10) = 1;
-    *(bool *)pvVar2 = param_1 == (void *)0x0;
-    *(uint *)((int)pvVar2 + 4) = param_2 & 0xff;
-    *(int *)((int)pvVar2 + 8) = (int)pvVar2 + 8;
-    *(int *)((int)pvVar2 + 0xc) = (int)pvVar2 + 8;
+    *(undefined4 *)(iVar1 + 0x10) = 1;
+    *(bool *)iVar1 = param_1 == 0;
+    *(uint *)(iVar1 + 4) = param_2 & 0xff;
+    *(int *)(iVar1 + 8) = iVar1 + 8;
+    *(int *)(iVar1 + 0xc) = iVar1 + 8;
   }
-  return pvVar2;
+  return iVar1;
 }
 
 
@@ -449,27 +878,125 @@ LEAPCORE::CRendererConnection::_scalar_deleting_destructor_(CRendererConnection 
 
 
 // 830E7AD0  ?Initialize@CXboxRendererConnection@LEAPCORE@@UAAJPB_WIPBUtWAVEFORMATEX@@IPAX@Z  (line unknown)
+// global XBM__CaptureCompletionSignalXAudio 85b02204 HighGlobal ulong (4)
+// global g_nXboxRendererCount 8564dbe4 HighGlobal uint (4)
 
-void _Initialize_CXboxRendererConnection_LEAPCORE__UAAJPB_WIPBUtWAVEFORMATEX__IPAX_Z(void)
+void _Initialize_CXboxRendererConnection_LEAPCORE__UAAJPB_WIPBUtWAVEFORMATEX__IPAX_Z
+               (undefined8 param_1,undefined8 param_2,ulonglong param_3)
 
 {
+  CXboxRendererConnection **ppCVar3;
+  ulonglong uVar1;
+  CXboxRendererConnection *pCVar4;
+  undefined8 uVar2;
+  CXboxRendererConnection ***pppCVar5;
+  uint uVar6;
+  uint local_60 [4];
+  undefined1 auStack_50 [80];
+  
+  ppCVar3 = (CXboxRendererConnection **)__savegprlr_26();
+  local_60[0] = 0;
+  __0LEAPScopeTrace__QAA_IPBDI0PBXPBJ_Z
+            (auStack_50,0x20,0xffffffff8223faa8,0xb4,0xffffffff822401f0,ppCVar3,local_60);
+  if ((param_3 & 0xffffffff) != 0) {
                     /* WARNING: Subroutine does not return */
-  __savegprlr_26();
+    _LEAPTrace__YAXIPBDI00ZZ
+              (0xffffffffc0000000,0xffffffff8223faa8,0xb6,0xffffffff822401f0,0xffffffff82002b2c,
+               0xffffffff82233b2c);
+  }
+  XBM__CaptureCompletionSignalXAudio = 0;
+  uVar1 = (**(code **)(ppCVar3[5] + 4))(ppCVar3 + 5,0xffffffff822401dc,0xffffffff822401f0);
+  local_60[0] = (uint)uVar1;
+  if (-1 < (longlong)uVar1) {
+    pCVar4 = (CXboxRendererConnection *)
+             _AllocateWaveFormatInitialize_XAudio2WaveHelp__YAPAUtWAVEFORMATEX__IGGKGGKG_Z
+                       (0,3,6,48000,0x20,0x20,0x3f,0x80);
+    ppCVar3[0x36] = pCVar4;
+    if (pCVar4 != (CXboxRendererConnection *)0x0) {
+      local_60[0] = 0;
+      uVar2 = ___CheckedMultiply_I_XAudio2WaveHelp__YAIII_Z(0x100,*(undefined2 *)(pCVar4 + 0xc));
+      ppCVar3[0x38] = (CXboxRendererConnection *)uVar2;
+      pCVar4 = (CXboxRendererConnection *)
+               _New_CMemoryHelper__AAAPAXIIIIPBDI00_Z
+                         (0xffffffff8564c530,uVar2,0x20970006,0,1,0xffffffff8223faa8,0xcc,
+                          0xffffffff822401f0);
+      ppCVar3[0x37] = pCVar4;
+      if (pCVar4 != (CXboxRendererConnection *)0x0) {
+        local_60[0] = 0;
+        pCVar4 = (CXboxRendererConnection *)_CreateXboxEvent__YAPAXPAXHHPBD_Z(0,0);
+        ppCVar3[0x3b] = pCVar4;
+        if ((pCVar4 != (CXboxRendererConnection *)0x0) &&
+           (pCVar4 != (CXboxRendererConnection *)0xffffffff)) {
+          local_60[0] = 0;
+          pCVar4 = (CXboxRendererConnection *)_CreateXboxEvent__YAPAXPAXHHPBD_Z(0,0);
+          ppCVar3[0x3c] = pCVar4;
+          if ((pCVar4 != (CXboxRendererConnection *)0x0) &&
+             (pCVar4 != (CXboxRendererConnection *)0xffffffff)) {
+            local_60[0] = 0;
+            pCVar4 = (CXboxRendererConnection *)_CreateXboxEvent__YAPAXPAXHHPBD_Z(1,0);
+            ppCVar3[0x3d] = pCVar4;
+            if ((pCVar4 != (CXboxRendererConnection *)0x0) &&
+               (pCVar4 != (CXboxRendererConnection *)0xffffffff)) {
+              local_60[0] = 0;
+              KeEnterCriticalRegion();
+              RtlEnterCriticalSection(0xffffffff834ef848);
+              if (7 < LEAPCORE::CXboxRendererConnection::g_nXboxRendererCount) {
+                    /* WARNING: Subroutine does not return */
+                _LEAPTrace__YAXIPBDI00ZZ
+                          (0xffffffffc0000000,0xffffffff8223faa8,0xf0,0xffffffff822401f0,
+                           0xffffffff82002b2c,0xffffffff822401a8);
+              }
+              if (LEAPCORE::CXboxRendererConnection::g_nXboxRendererCount == 0) {
+                ExRegisterTitleTerminateNotification(0xffffffff834ef838,1);
+              }
+              LEAPCORE::CXboxRendererConnection::g_nXboxRendererCount =
+                   LEAPCORE::CXboxRendererConnection::g_nXboxRendererCount + 1;
+              pppCVar5 = &LEAPCORE::CXboxRendererConnection::g_aXboxRenderers;
+              uVar6 = 0;
+              do {
+                if (*pppCVar5 == (CXboxRendererConnection **)0x0) {
+                  (&LEAPCORE::CXboxRendererConnection::g_aXboxRenderers)[uVar6] = ppCVar3;
+                  break;
+                }
+                uVar6 = uVar6 + 1;
+                pppCVar5 = pppCVar5 + 1;
+              } while (uVar6 < 8);
+              if (7 < uVar6) {
+                    /* WARNING: Subroutine does not return */
+                _LEAPTrace__YAXIPBDI00ZZ
+                          (0xffffffffc0000000,0xffffffff8223faa8,0x106,0xffffffff822401f0,
+                           0xffffffff82002b2c,0xffffffff82240188);
+              }
+              ppCVar3[0x43] = (CXboxRendererConnection *)0x1;
+              RtlLeaveCriticalSection(0xffffffff834ef848);
+              KeLeaveCriticalRegion();
+              uVar1 = (ulonglong)local_60[0];
+              goto LAB_830e7d84;
+            }
+          }
+        }
+      }
+    }
+    uVar1 = 0xffffffff8007000e;
+    local_60[0] = 0x8007000e;
+  }
+LAB_830e7d84:
+  __1LEAPScopeTrace__QAA_XZ(auStack_50);
+  __restgprlr_26(uVar1);
+  return;
 }
 
 
-// 830E7DA0  TB_SAFE_CLOSE_HANDLE  (line unknown)
+// 830E7DA0  ?TB_SAFE_CLOSE_HANDLE@@YAXAAPAX@Z  (line unknown)
 
-/* void __cdecl TB_SAFE_CLOSE_HANDLE(void * &) */
-
-void TB_SAFE_CLOSE_HANDLE(void **param_1)
+void _TB_SAFE_CLOSE_HANDLE__YAXAAPAX_Z(int *param_1)
 
 {
-  void *pvVar1;
+  int iVar1;
   int iVar2;
   
-  pvVar1 = *param_1;
-  if ((pvVar1 != (void *)0x0) && (pvVar1 != (void *)0xffffffff)) {
+  iVar1 = *param_1;
+  if ((iVar1 != 0) && (iVar1 != -1)) {
     iVar2 = KeGetCurrentProcessType();
     if (iVar2 != 1) {
                     /* WARNING: Subroutine does not return */
@@ -477,21 +1004,111 @@ void TB_SAFE_CLOSE_HANDLE(void **param_1)
                 (0xffffffffc0000000,0xffffffff822329a0,0x15c,0xffffffff8223da80,0xffffffff82002b2c,
                  0xffffffff8223d5a4);
     }
-    _ObtainXboxEvent__YAPAUXboxKernelEvent__PAX_Z(pvVar1);
+    _ObtainXboxEvent__YAPAUXboxKernelEvent__PAX_Z(iVar1);
     _CloseHandle_XboxKernelEvent__QAAXXZ();
-    *param_1 = (void *)0x0;
+    *param_1 = 0;
   }
   return;
 }
 
 
 // 830E7E38  ??1CXboxRendererConnection@LEAPCORE@@UAA@XZ  (line unknown)
+// global XBM__CaptureCompletionSignalXAudio 85b02204 HighGlobal ulong (4)
+// global XBM__AudioSampleBuffer 834e1e90 HighGlobal long (4)
+// global g_nXboxRendererCount 8564dbe4 HighGlobal uint (4)
 
 void __1CXboxRendererConnection_LEAPCORE__UAA_XZ(void)
 
 {
+  CXboxRendererConnection **ppCVar1;
+  CXboxRendererConnection ***pppCVar2;
+  uint uVar4;
+  longlong lVar3;
+  char in_RESERVE;
+  byte in_cr0;
+  undefined1 auStack_50 [80];
+  
+  ppCVar1 = (CXboxRendererConnection **)__savegprlr_26();
+  *ppCVar1 = (CXboxRendererConnection *)
+             &LEAPCORE::CXboxRendererConnection::_vftable__for__ILeapRendererConnection__;
+  ppCVar1[1] = (CXboxRendererConnection *)
+               &LEAPCORE::CXboxRendererConnection::_vftable__for__LEAPCORE__CAudioOutput__;
+  __0LEAPScopeTrace__QAA_IPBDI0PBXPBJ_Z
+            (auStack_50,0x20,0xffffffff8223faa8,0x5b,0xffffffff82240258,ppCVar1,0);
+  if (ppCVar1[0x39] != (CXboxRendererConnection *)0x0) {
                     /* WARNING: Subroutine does not return */
-  __savegprlr_26();
+    _LEAPTrace__YAXIPBDI00ZZ
+              (0xffffffffc0000000,0xffffffff8223faa8,0x5d,0xffffffff82240258,0xffffffff82002b2c,
+               0xffffffff82240098);
+  }
+  XBM__CaptureCompletionSignalXAudio = 0x1800;
+  do {
+    if (XBM__AudioSampleBuffer != 0) {
+      if (in_RESERVE != '\0') {
+        XBM__AudioSampleBuffer =
+             storeWordConditionalIndexed
+                       ((ulonglong)(uint)XBM__AudioSampleBuffer,0,0xffffffff834e1e90);
+      }
+      break;
+    }
+    if (in_RESERVE != '\0') {
+      XBM__AudioSampleBuffer = storeWordConditionalIndexed(0x1800,0,0xffffffff834e1e90);
+      in_cr0 = 2;
+    }
+  } while (!(bool)(in_cr0 >> 1 & 1));
+  if (ppCVar1[0x43] != (CXboxRendererConnection *)0x0) {
+    KeEnterCriticalRegion();
+    RtlEnterCriticalSection(0xffffffff834ef848);
+    uVar4 = 0;
+    pppCVar2 = &LEAPCORE::CXboxRendererConnection::g_aXboxRenderers;
+    do {
+      if (*pppCVar2 == ppCVar1) {
+        (&LEAPCORE::CXboxRendererConnection::g_aXboxRenderers)[uVar4] =
+             (CXboxRendererConnection **)0x0;
+        ppCVar1[0x43] = (CXboxRendererConnection *)0x0;
+        if ((ulonglong)LEAPCORE::CXboxRendererConnection::g_nXboxRendererCount == 0) {
+                    /* WARNING: Subroutine does not return */
+          _LEAPTrace__YAXIPBDI00ZZ
+                    (0xffffffffc0000000,0xffffffff8223faa8,0x7b,0xffffffff82240258,
+                     0xffffffff82002b2c,0xffffffff82240240);
+        }
+        lVar3 = (ulonglong)LEAPCORE::CXboxRendererConnection::g_nXboxRendererCount - 1;
+        LEAPCORE::CXboxRendererConnection::g_nXboxRendererCount = (uint)lVar3;
+        if (lVar3 == 0) {
+          ExRegisterTitleTerminateNotification(0xffffffff834ef838,0);
+        }
+        break;
+      }
+      uVar4 = uVar4 + 1;
+      pppCVar2 = pppCVar2 + 1;
+    } while (uVar4 < 8);
+    RtlLeaveCriticalSection(0xffffffff834ef848);
+    KeLeaveCriticalRegion();
+  }
+  _TB_SAFE_CLOSE_HANDLE__YAXAAPAX_Z(ppCVar1 + 0x3b);
+  _TB_SAFE_CLOSE_HANDLE__YAXAAPAX_Z(ppCVar1 + 0x3c);
+  _TB_SAFE_CLOSE_HANDLE__YAXAAPAX_Z(ppCVar1 + 0x3d);
+  if (ppCVar1[0x37] != (CXboxRendererConnection *)0x0) {
+    ___Delete_E_CMemoryHelper__QAAXW4MemType_0_QAEPBD2I2_Z
+              (0xffffffff8564c530,1,ppCVar1[0x37],0xffffffff82240230,0xffffffff8223faa8,0x95,
+               0xffffffff82240258);
+    ppCVar1[0x37] = (CXboxRendererConnection *)0x0;
+  }
+  if (ppCVar1[0x36] != (CXboxRendererConnection *)0x0) {
+    ___Delete_UtWAVEFORMATEX___CMemoryHelper__QAAXW4MemType_0_QAUtWAVEFORMATEX__PBD2I2_Z
+              (0xffffffff8564c530,1,ppCVar1[0x36],0xffffffff82240220,0xffffffff8223faa8,0x96,
+               0xffffffff82240258);
+    ppCVar1[0x36] = (CXboxRendererConnection *)0x0;
+  }
+  __1LEAPScopeTrace__QAA_XZ(auStack_50);
+  __1CCriticalSectionLock__UAA_XZ(ppCVar1 + 5);
+  *ppCVar1 = (CXboxRendererConnection *)
+             &LEAPCORE::CRendererConnection::_vftable__for__ILeapRendererConnection__;
+  ppCVar1[1] = (CXboxRendererConnection *)
+               &LEAPCORE::CRendererConnection::_vftable__for__LEAPCORE__CAudioOutput__;
+  __1CAudioOutput_LEAPCORE__UAA_XZ(ppCVar1 + 1);
+  __restgprlr_26();
+  return;
 }
 
 

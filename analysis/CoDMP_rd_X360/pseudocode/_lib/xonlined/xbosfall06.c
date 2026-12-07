@@ -76,51 +76,102 @@ uint __XGetGameRating__YAGXZ(void)
 
 // 8306FA20  XMarketplaceCreateOfferEnumeratorEx  (line unknown)
 
-void XMarketplaceCreateOfferEnumeratorEx(void)
+void XMarketplaceCreateOfferEnumeratorEx
+               (undefined8 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
+               ulonglong param_5,ulonglong param_6,ulonglong param_7,ulonglong param_8)
 
 {
   ulonglong uVar1;
-  longlong lVar2;
-  ulonglong in_r7;
-  ulonglong in_r8;
-  ulonglong in_r9;
-  ulonglong in_r10;
-  int in_stack_00000054;
+  uint uVar2;
+  int iVar3;
+  HANDLE pvVar4;
+  int iVar5;
+  ulonglong uVar6;
+  longlong lVar7;
+  undefined8 *_Dst;
+  int iVar8;
+  uint uVar9;
+  undefined4 uVar10;
+  undefined4 *in_stack_00000054;
   HANDLE local_80;
   int local_7c;
-  undefined1 auStack_78 [120];
+  undefined8 local_78 [15];
   
-  uVar1 = __savegprlr_20();
-  if (3 < (uVar1 & 0xffffffff)) {
+  uVar6 = __savegprlr_20();
+  if (3 < (uVar6 & 0xffffffff)) {
     RtlRip(0xffffffff8222033c,0xffffffff8221c510,0);
   }
-  if (((in_r7 & 0xffffffff) == 0) || (100 < (in_r7 & 0xffffffff))) {
+  if (((param_5 & 0xffffffff) == 0) || (100 < (param_5 & 0xffffffff))) {
     RtlRip(0xffffffff8222033c,0xffffffff82220300,0);
   }
-  if (in_stack_00000054 == 0) {
+  if (in_stack_00000054 == (undefined4 *)0x0) {
     RtlRip(0xffffffff8222033c,0xffffffff822202c4,0);
   }
-  if (((in_r8 & 0xffff) != 0) && ((in_r9 & 0xffffffff) == 0)) {
+  uVar1 = param_6 & 0xffff;
+  if ((uVar1 != 0) && ((param_7 & 0xffffffff) == 0)) {
     RtlRip(0xffffffff8222033c,0xffffffff822202d4,0);
   }
-  if ((((((uVar1 & 0xffffffff) < 4) && ((in_r7 & 0xffffffff) != 0)) && ((in_r7 & 0xffffffff) < 0x65)
-       ) && (in_stack_00000054 != 0)) && (((in_r8 & 0xffff) == 0 || ((in_r9 & 0xffffffff) != 0)))) {
+  if ((((((uVar6 & 0xffffffff) < 4) && ((param_5 & 0xffffffff) != 0)) &&
+       ((param_5 & 0xffffffff) < 0x65)) && (in_stack_00000054 != (undefined4 *)0x0)) &&
+     ((uVar1 == 0 || ((param_7 & 0xffffffff) != 0)))) {
     local_7c = 0;
     local_80 = (HANDLE)0x0;
-    lVar2 = XamUserGetXUID(uVar1,2,auStack_78);
-    if (lVar2 < 0) {
+    lVar7 = XamUserGetXUID(uVar6,2,local_78);
+    if (lVar7 < 0) {
       RtlDebugWarning(0xffffffff82220284,0xffffffff8222028c);
-      lVar2 = Win32FromHRESULT(lVar2);
+      lVar7 = Win32FromHRESULT(lVar7);
     }
     else {
-      lVar2 = XamCreateEnumeratorHandle(uVar1,0xfc,0x58040,0x58041,0x48,in_r7,0,&local_80);
-      if ((lVar2 == 0) &&
-         (lVar2 = XamGetPrivateEnumStructureFromHandle(local_80,&local_7c), lVar2 == 0)) {
-        if ((in_r10 & 0xffffffff) != 0) {
-          *(int *)in_r10 = (int)in_r7 * 0x9dc;
+      lVar7 = XamCreateEnumeratorHandle(uVar6,0xfc,0x58040,0x58041,0x48,param_5,0,&local_80);
+      if ((lVar7 == 0) &&
+         (lVar7 = XamGetPrivateEnumStructureFromHandle(local_80,&local_7c), iVar5 = local_7c,
+         lVar7 == 0)) {
+        if ((param_8 & 0xffffffff) != 0) {
+          *(int *)param_8 = (int)param_5 * 0x9dc;
         }
-                    /* WARNING: Subroutine does not return */
-        memset((void *)(local_7c + 0x18),0,0x48);
+        _Dst = (undefined8 *)(local_7c + 0x18);
+        memset(_Dst,0,0x48);
+        iVar8 = ((int)uVar1 + 0x13b) * (int)param_5 * 8;
+        *(int *)(iVar5 + 0x4c) = iVar8;
+        uVar2 = (uint)param_6 & 0xffff;
+        iVar8 = XamAlloc(0x18000000,iVar8,(int *)(iVar5 + 0x50));
+        if (iVar8 < 0) {
+          lVar7 = 8;
+        }
+        else {
+          *_Dst = local_78[0];
+          uVar9 = XamUserGetOnlineCountryFromXUID(local_78[0]);
+          *(uint *)(iVar5 + 0x20) = uVar9 & 0xff;
+          uVar10 = XGetLanguage();
+          *(undefined4 *)(iVar5 + 0x24) = uVar10;
+          uVar9 = __XGetGameRating__YAGXZ();
+          *(undefined4 *)(iVar5 + 0x2c) = param_3;
+          *(uint *)(iVar5 + 0x28) = uVar9 & 0xffff;
+          *(undefined4 *)(iVar5 + 0x30) = 4;
+          uVar9 = XamUserGetMembershipTypeFromXUID(local_78[0]);
+          pvVar4 = local_80;
+          *(undefined4 *)(iVar5 + 0x38) = param_2;
+          *(uint *)(iVar5 + 0x34) = uVar9 & 0xff;
+          *(undefined4 *)(iVar5 + 0x3c) = param_4;
+          *(undefined4 *)(iVar5 + 0x40) = 8;
+          *(undefined4 *)(iVar5 + 0x44) = 0;
+          iVar8 = *(int *)(iVar5 + 0x4c) + uVar2 * -8 + *(int *)(iVar5 + 0x50);
+          *(undefined4 *)(iVar5 + 0x48) = 1;
+          *(short *)(iVar5 + 0x58) = (short)param_6;
+          if (uVar1 != 0) {
+            uVar6 = 0;
+            do {
+              iVar3 = (int)(uVar6 << 3);
+              uVar6 = uVar6 + 1 & 0xffff;
+              *(undefined8 *)(iVar3 + iVar8) = *(undefined8 *)(iVar3 + (int)param_7);
+            } while (uVar6 < uVar1);
+          }
+          lVar7 = 0;
+          *(int *)(iVar5 + 0x5c) = iVar8;
+          *(uint *)(iVar5 + 0x4c) = *(int *)(iVar5 + 0x4c) + uVar2 * -8;
+          local_80 = (HANDLE)0x0;
+          *in_stack_00000054 = pvVar4;
+        }
       }
     }
     if (local_80 != (HANDLE)0x0) {
@@ -131,29 +182,55 @@ void XMarketplaceCreateOfferEnumeratorEx(void)
     }
   }
   else {
-    lVar2 = 0x57;
+    lVar7 = 0x57;
   }
-  __restgprlr_20(lVar2);
+  __restgprlr_20(lVar7);
   return;
 }
 
 
 // 8306FCF8  XMarketplaceCreateOfferEnumerator  (line unknown)
 
-void XMarketplaceCreateOfferEnumerator(void)
+void XMarketplaceCreateOfferEnumerator
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+               undefined8 param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_26();
+  undefined8 uVar1;
+  undefined8 uVar2;
+  
+  uVar1 = __savegprlr_26();
+  uVar2 = XNetLogonGetTitleID(9);
+  uVar1 = XMarketplaceCreateOfferEnumeratorEx(uVar1,uVar2,param_2,param_3,param_4,0,0,param_5);
+  __restgprlr_26(uVar1);
+  return;
 }
 
 
 // 8306FD68  XMarketplaceCreateOfferEnumeratorByOffering  (line unknown)
 
-void XMarketplaceCreateOfferEnumeratorByOffering(void)
+void XMarketplaceCreateOfferEnumeratorByOffering
+               (undefined8 param_1,undefined8 param_2,ulonglong param_3,ulonglong param_4,
+               undefined8 param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_25();
+  undefined8 uVar1;
+  undefined8 uVar2;
+  
+  uVar1 = __savegprlr_25();
+  if (((param_4 & 0xffff) == 0) || ((param_3 & 0xffffffff) == 0)) {
+    RtlRip(0xffffffff82220360,0xffffffff8222038c,0);
+  }
+  if (((param_4 & 0xffff) == 0) || ((param_3 & 0xffffffff) == 0)) {
+    uVar1 = 0x57;
+  }
+  else {
+    uVar2 = XNetLogonGetTitleID(9);
+    uVar1 = XMarketplaceCreateOfferEnumeratorEx
+                      (uVar1,uVar2,0xffffffffffffffff,0xffffffffffffffff,param_2,param_4,param_3,
+                       param_5);
+  }
+  __restgprlr_25(uVar1);
+  return;
 }
 

@@ -3,3 +3,57 @@
 ; 82C37B28  ?bdHandleAssert@@YAX_NQBD11I1ZZ  (line unknown)
   82C37B28  7D8802A6             mfspr r12,LR
   82C37B2C  480C8F05             bl 0x82d00a30
+  82C37B30  F9210040             std r9,0x40(r1)
+  82C37B34  F9410048             std r10,0x48(r1)
+  82C37B38  9421FE50             stwu r1,-0x1b0(r1)
+  82C37B3C  7C9F2378             or r31,r4,r4
+  82C37B40  910101EC             stw r8,0x1ec(r1)
+  82C37B44  7CBD2B78             or r29,r5,r5
+  82C37B48  7CDC3378             or r28,r6,r6
+  82C37B4C  7CFB3B78             or r27,r7,r7
+  82C37B50  7D1E4378             or r30,r8,r8
+  82C37B54  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  82C37B58  408200A0             bne 0x82c37bf8
+  82C37B5C  38A00100             li r5,0x100
+  82C37B60  38800000             li r4,0x0
+  82C37B64  38610070             addi r3,r1,0x70
+  82C37B68  480C9A19             bl 0x82d01580
+  82C37B6C  39610060             addi r11,r1,0x60
+  82C37B70  394101F0             addi r10,r1,0x1f0
+  82C37B74  7FC3F378             or r3,r30,r30
+  82C37B78  7FDAF378             or r26,r30,r30
+  82C37B7C  914B0000             stw r10,0x0(r11)
+  82C37B80  83C10060             lwz r30,0x60(r1)
+  82C37B84  7FC4F378             or r4,r30,r30
+  82C37B88  480D0371             bl 0x82d07ef8
+  82C37B8C  7FC7F378             or r7,r30,r30
+  82C37B90  7F46D378             or r6,r26,r26
+  82C37B94  38A0FFFF             li r5,-0x1
+  82C37B98  38800100             li r4,0x100
+  82C37B9C  38610070             addi r3,r1,0x70
+  82C37BA0  480D2059             bl 0x82d09bf8
+  82C37BA4  3D408222             lis r10,-0x7dde
+  82C37BA8  2B1F0000             cmplwi cr6,r31,0x0
+  82C37BAC  7F87E378             or r7,r28,r28
+  82C37BB0  7FA6EB78             or r6,r29,r29
+  82C37BB4  38A00000             li r5,0x0
+  82C37BB8  38600002             li r3,0x2
+  82C37BBC  388A87B4             subi r4,r10,0x784c
+  82C37BC0  419A0024             beq cr6,0x82c37be4
+  82C37BC4  39010070             addi r8,r1,0x70
+  82C37BC8  3D608222             lis r11,-0x7dde
+  82C37BCC  91010054             stw r8,0x54(r1)
+  82C37BD0  7FEAFB78             or r10,r31,r31
+  82C37BD4  392B8798             subi r9,r11,0x7868
+  82C37BD8  7F68DB78             or r8,r27,r27
+  82C37BDC  480002CD             bl 0x82c37ea8
+  82C37BE0  48000018             b 0x82c37bf8
+LAB_82c37be4:
+  82C37BE4  3D608222             lis r11,-0x7dde
+  82C37BE8  39410070             addi r10,r1,0x70
+  82C37BEC  392B8780             subi r9,r11,0x7880
+  82C37BF0  7F68DB78             or r8,r27,r27
+  82C37BF4  480002B5             bl 0x82c37ea8
+LAB_82c37bf8:
+  82C37BF8  382101B0             addi r1,r1,0x1b0
+  82C37BFC  480C8E84             b 0x82d00a80

@@ -171,7 +171,7 @@
   823782AC  7C672A14             add r3,r7,r5
   823782B0  4E800020             blr
 
-; 823782B8  CG_CompassGetTurretForLocalClient  (line unknown)
+; 823782B8  ?CG_CompassGetTurretForLocalClient@@YAPAUCompassTurrets@@W4LocalClientNum_t@@@Z  (line unknown)
   823782B8  90610014             stw r3,0x14(r1)
   823782BC  81610014             lwz r11,0x14(r1)
   823782C0  1D4B0480             mulli r10,r11,0x480
@@ -189,7 +189,7 @@
   823782EC  7C685214             add r3,r8,r10
   823782F0  4E800020             blr
 
-; 823782F8  CG_CompassGetZombiesForLocalClient  (line unknown)
+; 823782F8  ?CG_CompassGetZombiesForLocalClient@@YAPAUCompassZombie@@W4LocalClientNum_t@@@Z  (line unknown)
   823782F8  90610014             stw r3,0x14(r1)
   823782FC  81610014             lwz r11,0x14(r1)
   82378300  556A502A             rlwinm r10,r11,0xa,0x0,0x15
@@ -198,7 +198,7 @@
   8237830C  7C685214             add r3,r8,r10
   82378310  4E800020             blr
 
-; 82378318  CG_CompassGetGuidedMissilesForLocalClient  (line unknown)
+; 82378318  ?CG_CompassGetGuidedMissilesForLocalClient@@YAPAUCompassGuidedMissile@@W4LocalClientNum_t@@@Z  (line unknown)
   82378318  90610014             stw r3,0x14(r1)
   8237831C  81610014             lwz r11,0x14(r1)
   82378320  1D4B0240             mulli r10,r11,0x240
@@ -207,7 +207,7 @@
   8237832C  7C685214             add r3,r8,r10
   82378330  4E800020             blr
 
-; 82378338  CG_CompassGetArtilleryForLocalClient  (line unknown)
+; 82378338  ?CG_CompassGetArtilleryForLocalClient@@YAPAUCompassArtillery@@W4LocalClientNum_t@@@Z  (line unknown)
   82378338  90610014             stw r3,0x14(r1)
   8237833C  81610014             lwz r11,0x14(r1)
   82378340  1D4B0078             mulli r10,r11,0x78
@@ -5061,7 +5061,7 @@ LAB_8237c9dc:
   8237C9E4  7D8803A6             mtspr LR,r12
   8237C9E8  4E800020             blr
 
-; 8237C9F0  CG_CompassAddFakeFirePingInfo  (line unknown)
+; 8237C9F0  ?CG_CompassAddFakeFirePingInfo@@YAXW4LocalClientNum_t@@HHABTvec3_t@@1H@Z  (line unknown)
   8237C9F0  7D8802A6             mfspr r12,LR
   8237C9F4  9181FFF8             stw r12,-0x8(r1)
   8237C9F8  9421FF70             stwu r1,-0x90(r1)
@@ -5266,7 +5266,7 @@ LAB_8237cce4:
   8237CCEC  7D8803A6             mtspr LR,r12
   8237CCF0  4E800020             blr
 
-; 8237CCF8  CG_FindFakeFireActor  (line unknown)
+; 8237CCF8  ?CG_FindFakeFireActor@@YAPAUCompassFakeFire@@W4LocalClientNum_t@@HH@Z  (line unknown)
   8237CCF8  90610014             stw r3,0x14(r1)
   8237CCFC  9081001C             stw r4,0x1c(r1)
   8237CD00  90A10024             stw r5,0x24(r1)
@@ -6980,7 +6980,7 @@ LAB_8237e5ec:
   8237E674  7D8803A6             mtspr LR,r12
   8237E678  4E800020             blr
 
-; 8237E680  GetCompassPingMaterialForClient  (line unknown)
+; 8237E680  ?GetCompassPingMaterialForClient@@YAPAUMaterial@@W4LocalClientNum_t@@PBUclientInfo_t@@@Z  (line unknown)
   8237E680  7D8802A6             mfspr r12,LR
   8237E684  9181FFF8             stw r12,-0x8(r1)
   8237E688  9421FFA0             stwu r1,-0x60(r1)
@@ -7056,7 +7056,7 @@ LAB_8237e780:
   8237E788  7D8803A6             mtspr LR,r12
   8237E78C  4E800020             blr
 
-; 8237E790  CG_GetTurretCompassMaterial  (line unknown)
+; 8237E790  ?CG_GetTurretCompassMaterial@@YAPAUMaterial@@PAUcentity_t@@_N1@Z  (line unknown)
   8237E790  90610014             stw r3,0x14(r1)
   8237E794  9881001F             stb r4,0x1f(r1)
   8237E798  98A10027             stb r5,0x27(r1)

@@ -432,6 +432,26 @@ LAB_8296afe0:
   8296AFF0  90610060             stw r3,0x60(r1)
 LAB_8296aff4:
   8296AFF4  48026ACD             bl 0x82991ac0
+  8296AFF8  80C100AC             lwz r6,0xac(r1)
+  8296AFFC  80A100A4             lwz r5,0xa4(r1)
+  8296B000  8081009C             lwz r4,0x9c(r1)
+  8296B004  80610094             lwz r3,0x94(r1)
+  8296B008  4BFFFC11             bl 0x8296ac18
+  8296B00C  816100A4             lwz r11,0xa4(r1)
+  8296B010  394B0040             addi r10,r11,0x40
+LAB_8296b014:
+  8296B014  7D0000A6             mfmsr r8
+  8296B018  7DA10164             mtmsrd r13,1
+  8296B01C  7D205028             lwarx r9,0,r10
+  8296B020  3929FFFF             subi r9,r9,0x1
+  8296B024  7D20512D             stwcx. r9,0,r10
+  8296B028  7D010164             mtmsrd r8,1
+  8296B02C  4082FFE8             bne 0x8296b014
+  8296B030  7D274B78             or r7,r9,r9
+  8296B034  90E10064             stw r7,0x64(r1)
+  8296B038  48026B49             bl 0x82991b80
+  8296B03C  486E2F15             bl 0x8304df50
+  8296B040  48000044             b 0x8296b084
 LAB_8296b044:
   8296B044  80C100A4             lwz r6,0xa4(r1)
   8296B048  38A60040             addi r5,r6,0x40
@@ -451,6 +471,7 @@ LAB_8296b070:
   8296B078  8081009C             lwz r4,0x9c(r1)
   8296B07C  80610094             lwz r3,0x94(r1)
   8296B080  4BFFFB99             bl 0x8296ac18
+LAB_8296b084:
   8296B084  38210080             addi r1,r1,0x80
   8296B088  8181FFF8             lwz r12,-0x8(r1)
   8296B08C  7D8803A6             mtspr LR,r12
@@ -536,6 +557,27 @@ LAB_8296b1a4:
   8296B1B4  90610060             stw r3,0x60(r1)
 LAB_8296b1b8:
   8296B1B8  48026909             bl 0x82991ac0
+  8296B1BC  80E100B4             lwz r7,0xb4(r1)
+  8296B1C0  80C100AC             lwz r6,0xac(r1)
+  8296B1C4  80A100A4             lwz r5,0xa4(r1)
+  8296B1C8  8081009C             lwz r4,0x9c(r1)
+  8296B1CC  80610094             lwz r3,0x94(r1)
+  8296B1D0  4BFFFBA1             bl 0x8296ad70
+  8296B1D4  816100AC             lwz r11,0xac(r1)
+  8296B1D8  394B0040             addi r10,r11,0x40
+LAB_8296b1dc:
+  8296B1DC  7D0000A6             mfmsr r8
+  8296B1E0  7DA10164             mtmsrd r13,1
+  8296B1E4  7D205028             lwarx r9,0,r10
+  8296B1E8  3929FFFF             subi r9,r9,0x1
+  8296B1EC  7D20512D             stwcx. r9,0,r10
+  8296B1F0  7D010164             mtmsrd r8,1
+  8296B1F4  4082FFE8             bne 0x8296b1dc
+  8296B1F8  7D274B78             or r7,r9,r9
+  8296B1FC  90E10064             stw r7,0x64(r1)
+  8296B200  48026981             bl 0x82991b80
+  8296B204  486E2D4D             bl 0x8304df50
+  8296B208  48000048             b 0x8296b250
 LAB_8296b20c:
   8296B20C  80C100AC             lwz r6,0xac(r1)
   8296B210  38A60040             addi r5,r6,0x40
@@ -556,6 +598,7 @@ LAB_8296b238:
   8296B244  8081009C             lwz r4,0x9c(r1)
   8296B248  80610094             lwz r3,0x94(r1)
   8296B24C  4BFFFB25             bl 0x8296ad70
+LAB_8296b250:
   8296B250  38210080             addi r1,r1,0x80
   8296B254  8181FFF8             lwz r12,-0x8(r1)
   8296B258  7D8803A6             mtspr LR,r12

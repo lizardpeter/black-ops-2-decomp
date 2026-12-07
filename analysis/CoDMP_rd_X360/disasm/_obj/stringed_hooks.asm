@@ -2017,7 +2017,7 @@ LAB_828d3758:
   828D37C4  7D8803A6             mtspr LR,r12
   828D37C8  4E800020             blr
 
-; 828D37D0  SEH_ReadCharFromStringAndUsedCount  (line unknown)
+; 828D37D0  ?SEH_ReadCharFromStringAndUsedCount@@YAIPAPBDPAH@Z  (line unknown)
   828D37D0  7D8802A6             mfspr r12,LR
   828D37D4  9181FFF8             stw r12,-0x8(r1)
   828D37D8  9421FFA0             stwu r1,-0x60(r1)

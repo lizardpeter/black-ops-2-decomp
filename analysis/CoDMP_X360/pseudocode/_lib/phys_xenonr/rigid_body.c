@@ -2,11 +2,43 @@
 
 // 82BFBF98  ?set_inertia@rigid_body@@QAAXABVphys_vec3@@@Z  (line unknown)
 
-void _set_inertia_rigid_body__QAAXABVphys_vec3___Z(void)
+/* WARNING: Removing unreachable block (ram,0x82bfbfdc) */
+/* WARNING: Removing unreachable block (ram,0x82bfc004) */
+
+void _set_inertia_rigid_body__QAAXABVphys_vec3___Z(undefined8 param_1,float *param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  float fVar1;
+  float fVar2;
+  undefined8 in_r0;
+  int iVar3;
+  char cVar4;
+  double dVar5;
+  
+  iVar3 = __savegprlr_28();
+  dVar5 = 9.999999974752427e-07;
+  if ((*param_2 <= 1e-06) &&
+     (cVar4 = __tlAssert__YA_NPBDH00_Z(0xffffffff8220f67c,8,0xffffffff8220f5f4,0xffffffff8225c6da),
+     cVar4 != '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if (((double)param_2[1] <= dVar5) &&
+     (cVar4 = __tlAssert__YA_NPBDH00_Z(0xffffffff8220f67c,9,0xffffffff8220f5d8,0xffffffff8225c6da),
+     cVar4 != '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if (((double)param_2[2] <= dVar5) &&
+     (cVar4 = __tlAssert__YA_NPBDH00_Z(0xffffffff8220f67c,10,0xffffffff8220f5bc,0xffffffff8225c6da),
+     cVar4 != '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  fVar1 = param_2[1];
+  fVar2 = param_2[2];
+  *(float *)(iVar3 + 0x70) = 1.0 / *param_2;
+  *(float *)(iVar3 + 0x74) = 1.0 / fVar1;
+  *(float *)(iVar3 + 0x78) = 1.0 / fVar2;
+  __restgprlr_28();
+  return;
 }
 
 
@@ -58,22 +90,174 @@ void _setPosition_user_rigid_body__QAAXQBVphys_mat44___Z(int param_1,undefined4 
 
 
 // 82BFC228  ?set@rigid_body@@QAAXMABVphys_vec3@@ABVphys_mat44@@00H@Z  (line unknown)
+// global DAT_84f160f0 84f160f0 HighGlobal float (4)
+// global DAT_84f160f4 84f160f4 HighGlobal float (4)
+// global DAT_84f160f8 84f160f8 HighGlobal float (4)
+// global g_physics_system 84f15e74 HighGlobal physics_system * (4)
+// ptradd PTRADD 84f15e74 4 1
 
-void _set_rigid_body__QAAXMABVphys_vec3__ABVphys_mat44__00H_Z(void)
+/* WARNING: Removing unreachable block (ram,0x82bfc30c) */
+/* WARNING: Removing unreachable block (ram,0x82bfc330) */
+/* WARNING: Removing unreachable block (ram,0x82bfc268) */
+/* WARNING: Removing unreachable block (ram,0x82bfc290) */
+/* WARNING: Removing unreachable block (ram,0x82bfc2c0) */
+/* WARNING: Removing unreachable block (ram,0x82bfc2e4) */
+/* WARNING: Removing unreachable block (ram,0x82bfc358) */
+/* WARNING: Removing unreachable block (ram,0x82bfc37c) */
+
+void _set_rigid_body__QAAXMABVphys_vec3__ABVphys_mat44__00H_Z
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,float *param_4,
+               float *param_5,float *param_6,float param_7)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_24();
+  float fVar1;
+  float fVar2;
+  float fVar3;
+  float *pfVar4;
+  undefined8 extraout_f1;
+  double dVar5;
+  double dVar6;
+  
+  pfVar4 = (float *)__savegprlr_24();
+  _set_mass_rigid_body__QAAXM_Z(extraout_f1,pfVar4);
+  _set_inertia_rigid_body__QAAXABVphys_vec3___Z(pfVar4,param_3);
+  pfVar4[0xc] = *param_4;
+  pfVar4[0xd] = param_4[1];
+  pfVar4[0xe] = param_4[2];
+  pfVar4[0x10] = param_4[4];
+  pfVar4[0x11] = param_4[5];
+  pfVar4[0x12] = param_4[6];
+  pfVar4[0x14] = param_4[8];
+  pfVar4[0x15] = param_4[9];
+  pfVar4[0x16] = param_4[10];
+  fVar1 = param_4[0xc];
+  pfVar4[0x18] = fVar1;
+  fVar2 = param_4[0xd];
+  pfVar4[0x19] = fVar2;
+  fVar3 = param_4[0xe];
+  dVar6 = 100000.0;
+  pfVar4[0x1a] = fVar3;
+  if (((100000.0 < ABS(fVar1)) || (100000.0 < ABS(fVar2))) || (100000.0 < ABS(fVar3))) {
+    _phys_exec_debug_callback__YAXPAX_Z(pfVar4);
+  }
+  *pfVar4 = pfVar4[0x18];
+  pfVar4[1] = pfVar4[0x19];
+  pfVar4[2] = pfVar4[0x1a];
+  if (((dVar6 < ABS((double)pfVar4[0x18])) || (dVar6 < ABS((double)pfVar4[0x19]))) ||
+     (dVar6 < ABS((double)pfVar4[0x1a]))) {
+    _phys_exec_debug_callback__YAXPAX_Z(pfVar4);
+  }
+  pfVar4[4] = DAT_84f160f0;
+  pfVar4[5] = DAT_84f160f4;
+  pfVar4[6] = DAT_84f160f8;
+  dVar5 = 0.0;
+  pfVar4[8] = 0.0;
+  pfVar4[0x24] = *param_5;
+  pfVar4[0x25] = param_5[1];
+  pfVar4[0x26] = param_5[2];
+  pfVar4[0x28] = *param_6;
+  pfVar4[0x29] = param_6[1];
+  pfVar4[0x2a] = param_6[2];
+  if (((dVar6 < ABS((double)pfVar4[0x24])) || (dVar6 < ABS((double)pfVar4[0x25]))) ||
+     (dVar6 < ABS((double)pfVar4[0x26]))) {
+    _phys_exec_debug_callback__YAXPAX_Z(pfVar4);
+  }
+  if (((dVar6 < ABS((double)pfVar4[0x28])) || (dVar6 < ABS((double)pfVar4[0x29]))) ||
+     (dVar6 < ABS((double)pfVar4[0x2a]))) {
+    _phys_exec_debug_callback__YAXPAX_Z(pfVar4);
+  }
+  pfVar4[0x44] = param_7;
+  pfVar4[0x34] = DAT_84f160f0;
+  pfVar4[0x35] = DAT_84f160f4;
+  pfVar4[0x36] = DAT_84f160f8;
+  pfVar4[0x38] = DAT_84f160f0;
+  pfVar4[0x39] = DAT_84f160f4;
+  pfVar4[0x3a] = DAT_84f160f8;
+  pfVar4[0x2c] = pfVar4[0x24];
+  pfVar4[0x2d] = pfVar4[0x25];
+  pfVar4[0x2e] = pfVar4[0x26];
+  pfVar4[0x30] = pfVar4[0x28];
+  pfVar4[0x31] = pfVar4[0x29];
+  pfVar4[0x32] = pfVar4[0x2a];
+  if (((dVar6 < ABS((double)pfVar4[0x2c])) || (dVar6 < ABS((double)pfVar4[0x2d]))) ||
+     (dVar6 < ABS((double)pfVar4[0x2e]))) {
+    _phys_exec_debug_callback__YAXPAX_Z(pfVar4);
+  }
+  if (((dVar6 < ABS((double)pfVar4[0x30])) || (dVar6 < ABS((double)pfVar4[0x31]))) ||
+     (dVar6 < ABS((double)pfVar4[0x32]))) {
+    _phys_exec_debug_callback__YAXPAX_Z(pfVar4);
+  }
+  pfVar4[0x20] = (float)dVar5;
+  pfVar4[0x22] = (float)dVar5;
+  pfVar4[0x21] = -9.8;
+  pfVar4[0x3f] = 0.0;
+  pfVar4[0x49] = 0.0;
+  pfVar4[0x3d] = 1000.0;
+  pfVar4[0x40] = 0.0;
+  pfVar4[0x46] = 1000.0;
+  pfVar4[0x48] = (float)dVar5;
+  pfVar4[0x3e] = 0.033898305;
+  pfVar4[0x45] = (float)dVar5;
+  pfVar4[0x47] = (float)dVar5;
+  if ((*(uint *)g_physics_system & 1) != 0) {
+    _collision_prolog_rbint__SAXQAVrigid_body__M_Z((double)*(float *)(g_physics_system + 4),pfVar4);
+  }
+  _PHYS_ASSERT_ORTHONORMAL__YAXABVphys_mat44___Z(pfVar4 + 0xc);
+  __restgprlr_24();
+  return;
 }
 
 
 // 82BFC750  ?add_force@rigid_body@@QAAXABVphys_vec3@@0M@Z  (line unknown)
 
-void _add_force_rigid_body__QAAXABVphys_vec3__0M_Z(void)
+/* WARNING: Removing unreachable block (ram,0x82bfc7f4) */
+/* WARNING: Removing unreachable block (ram,0x82bfc818) */
+/* WARNING: Removing unreachable block (ram,0x82bfc7a8) */
+/* WARNING: Removing unreachable block (ram,0x82bfc7cc) */
+/* WARNING: Removing unreachable block (ram,0x82bfc824) */
+/* WARNING: Removing unreachable block (ram,0x82bfc84c) */
+
+void _add_force_rigid_body__QAAXABVphys_vec3__0M_Z(undefined8 param_1,float *param_2,float *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  float fVar1;
+  float fVar2;
+  float fVar3;
+  float fVar4;
+  float fVar5;
+  float fVar6;
+  int iVar7;
+  double extraout_f1;
+  double dVar8;
+  
+  iVar7 = __savegprlr_27();
+  *(float *)(iVar7 + 0xd0) = *(float *)(iVar7 + 0xd0) + *param_2;
+  *(float *)(iVar7 + 0xd4) = *(float *)(iVar7 + 0xd4) + param_2[1];
+  *(float *)(iVar7 + 0xd8) = *(float *)(iVar7 + 0xd8) + param_2[2];
+  fVar1 = param_2[2];
+  fVar2 = param_2[1];
+  fVar3 = *param_2;
+  fVar6 = *param_3 - *(float *)(iVar7 + 0x60);
+  fVar5 = param_3[2] - *(float *)(iVar7 + 0x68);
+  fVar4 = param_3[1] - *(float *)(iVar7 + 100);
+  dVar8 = 100000.0;
+  *(float *)(iVar7 + 0xe4) =
+       *(float *)(iVar7 + 0xe4) + (float)((double)(fVar3 * fVar5 - fVar1 * fVar6) * extraout_f1);
+  *(float *)(iVar7 + 0xe0) =
+       *(float *)(iVar7 + 0xe0) + (float)((double)(fVar1 * fVar4 - fVar2 * fVar5) * extraout_f1);
+  *(float *)(iVar7 + 0xe8) =
+       *(float *)(iVar7 + 0xe8) + (float)((double)(fVar2 * fVar6 - fVar3 * fVar4) * extraout_f1);
+  if (((100000.0 < ABS(*(float *)(iVar7 + 0xd0))) || (100000.0 < ABS(*(float *)(iVar7 + 0xd4)))) ||
+     (100000.0 < ABS(*(float *)(iVar7 + 0xd8)))) {
+    _phys_exec_debug_callback__YAXPAX_Z(iVar7);
+  }
+  if (((dVar8 < ABS((double)*(float *)(iVar7 + 0xe0))) ||
+      (dVar8 < ABS((double)*(float *)(iVar7 + 0xe4)))) ||
+     (dVar8 < ABS((double)*(float *)(iVar7 + 0xe8)))) {
+    _phys_exec_debug_callback__YAXPAX_Z(iVar7);
+  }
+  __restgprlr_27();
+  return;
 }
 
 
@@ -156,31 +340,98 @@ void _set_user_rigid_body__QAAXQBVphys_mat44___Z(float *param_1,float *param_2)
 
 
 // 82BFCC38  ?set@environment_rigid_body@@QAAXXZ  (line unknown)
+// global DAT_84f160f0 84f160f0 HighGlobal float (4)
+// global DAT_84f160f4 84f160f4 HighGlobal float (4)
+// global DAT_84f160f8 84f160f8 HighGlobal float (4)
+// global DAT_84f16100 84f16100 HighGlobal float (4)
+// global DAT_84f16104 84f16104 HighGlobal float (4)
+// global DAT_84f16108 84f16108 HighGlobal float (4)
+// global DAT_84f16110 84f16110 HighGlobal float (4)
+// global DAT_84f16114 84f16114 HighGlobal float (4)
+// global DAT_84f16118 84f16118 HighGlobal float (4)
+// global DAT_84f16120 84f16120 HighGlobal float (4)
+// global DAT_84f16124 84f16124 HighGlobal float (4)
+// global DAT_84f16128 84f16128 HighGlobal float (4)
+// global DAT_84f16130 84f16130 HighGlobal float (4)
+// global DAT_84f16134 84f16134 HighGlobal float (4)
+// global DAT_84f16138 84f16138 HighGlobal float (4)
 
 void _set_environment_rigid_body__QAAXXZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  float *pfVar1;
+  double dVar2;
+  
+  pfVar1 = (float *)__savegprlr_29();
+  pfVar1[0x3f] = 0.0;
+  dVar2 = 0.0;
+  pfVar1[0x3c] = 0.0;
+  pfVar1[0x1c] = DAT_84f160f0;
+  pfVar1[0x1d] = DAT_84f160f4;
+  pfVar1[0x1e] = DAT_84f160f8;
+  pfVar1[0xc] = DAT_84f16100;
+  pfVar1[0xd] = DAT_84f16104;
+  pfVar1[0xe] = DAT_84f16108;
+  pfVar1[0x10] = DAT_84f16110;
+  pfVar1[0x11] = DAT_84f16114;
+  pfVar1[0x12] = DAT_84f16118;
+  pfVar1[0x14] = DAT_84f16120;
+  pfVar1[0x15] = DAT_84f16124;
+  pfVar1[0x16] = DAT_84f16128;
+  pfVar1[0x18] = DAT_84f16130;
+  pfVar1[0x19] = DAT_84f16134;
+  pfVar1[0x1a] = DAT_84f16138;
+  *pfVar1 = pfVar1[0x18];
+  pfVar1[1] = pfVar1[0x19];
+  pfVar1[2] = pfVar1[0x1a];
+  if (((100000.0 < ABS(pfVar1[0x18])) || (100000.0 < ABS(pfVar1[1]))) ||
+     (100000.0 < ABS(pfVar1[0x1a]))) {
+    _phys_exec_debug_callback__YAXPAX_Z(pfVar1);
+  }
+  pfVar1[4] = DAT_84f160f0;
+  pfVar1[5] = DAT_84f160f4;
+  pfVar1[6] = DAT_84f160f8;
+  pfVar1[8] = (float)dVar2;
+  pfVar1[0x24] = DAT_84f160f0;
+  pfVar1[0x25] = DAT_84f160f4;
+  pfVar1[0x26] = DAT_84f160f8;
+  pfVar1[0x28] = DAT_84f160f0;
+  pfVar1[0x29] = DAT_84f160f4;
+  pfVar1[0x2a] = DAT_84f160f8;
+  pfVar1[0x2c] = DAT_84f160f0;
+  pfVar1[0x2d] = DAT_84f160f4;
+  pfVar1[0x2e] = DAT_84f160f8;
+  pfVar1[0x30] = DAT_84f160f0;
+  pfVar1[0x31] = DAT_84f160f4;
+  pfVar1[0x32] = DAT_84f160f8;
+  pfVar1[0x20] = DAT_84f160f0;
+  pfVar1[0x21] = DAT_84f160f4;
+  pfVar1[0x22] = DAT_84f160f8;
+  pfVar1[0x41] = 0.0;
+  pfVar1[0x49] = 0.0;
+  pfVar1[0x3e] = 0.033898305;
+  pfVar1[0x3f] = (float)((uint)pfVar1[0x3f] | 0x10);
+  __restgprlr_29();
+  return;
 }
 
 
 // 82D38B80  ??__EPHYS_IDENTITY_MATRIX@@YAXXZ  (line unknown)
-// global DAT_84f16100 84f16100 HighGlobal undefined8 (8)
+// global _DAT_84f16100 84f16100 HighGlobal undefined8 (8)
 // global DAT_82ec1530 82ec1530 HighGlobal undefined8 (8)
-// global DAT_84f16110 84f16110 HighGlobal undefined8 (8)
+// global _DAT_84f16110 84f16110 HighGlobal undefined8 (8)
 // global DAT_82ec1540 82ec1540 HighGlobal undefined8 (8)
-// global DAT_84f16108 84f16108 HighGlobal undefined8 (8)
+// global _DAT_84f16108 84f16108 HighGlobal undefined8 (8)
 // global DAT_82ec1538 82ec1538 HighGlobal undefined8 (8)
-// global DAT_84f16118 84f16118 HighGlobal undefined8 (8)
+// global _DAT_84f16118 84f16118 HighGlobal undefined8 (8)
 // global DAT_82ec1548 82ec1548 HighGlobal undefined8 (8)
-// global DAT_84f16120 84f16120 HighGlobal undefined8 (8)
+// global _DAT_84f16120 84f16120 HighGlobal undefined8 (8)
 // global DAT_82ec1550 82ec1550 HighGlobal undefined8 (8)
-// global DAT_84f16128 84f16128 HighGlobal undefined8 (8)
+// global _DAT_84f16128 84f16128 HighGlobal undefined8 (8)
 // global DAT_82ec1558 82ec1558 HighGlobal undefined8 (8)
-// global DAT_84f16130 84f16130 HighGlobal undefined8 (8)
+// global _DAT_84f16130 84f16130 HighGlobal undefined8 (8)
 // global _DAT_84f160f0 84f160f0 HighGlobal undefined8 (8)
-// global DAT_84f16138 84f16138 HighGlobal undefined8 (8)
+// global _DAT_84f16138 84f16138 HighGlobal undefined8 (8)
 // global _DAT_84f160f8 84f160f8 HighGlobal undefined8 (8)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -188,14 +439,14 @@ void _set_environment_rigid_body__QAAXXZ(void)
 void ____EPHYS_IDENTITY_MATRIX__YAXXZ(void)
 
 {
-  DAT_84f16100 = DAT_82ec1530;
-  DAT_84f16110 = DAT_82ec1540;
-  DAT_84f16108 = DAT_82ec1538;
-  DAT_84f16118 = DAT_82ec1548;
-  DAT_84f16120 = DAT_82ec1550;
-  DAT_84f16128 = DAT_82ec1558;
-  DAT_84f16130 = _DAT_84f160f0;
-  DAT_84f16138 = _DAT_84f160f8;
+  _DAT_84f16100 = DAT_82ec1530;
+  _DAT_84f16110 = DAT_82ec1540;
+  _DAT_84f16108 = DAT_82ec1538;
+  _DAT_84f16118 = DAT_82ec1548;
+  _DAT_84f16120 = DAT_82ec1550;
+  _DAT_84f16128 = DAT_82ec1558;
+  _DAT_84f16130 = _DAT_84f160f0;
+  _DAT_84f16138 = _DAT_84f160f8;
   return;
 }
 

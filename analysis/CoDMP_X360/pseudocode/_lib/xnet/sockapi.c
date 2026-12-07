@@ -2,11 +2,37 @@
 
 // 82B7D4D0  ?NetDll_WSAStartup_Override@@YAHW4_XNCALLER_TYPE@@GPAUWSAData@@@Z  (line unknown)
 
-void _NetDll_WSAStartup_Override__YAHW4_XNCALLER_TYPE__GPAUWSAData___Z(void)
+void _NetDll_WSAStartup_Override__YAHW4_XNCALLER_TYPE__GPAUWSAData___Z
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined8 uVar1;
+  uint uVar3;
+  int iVar4;
+  ulonglong uVar2;
+  uint local_30;
+  undefined4 local_2c [11];
+  
+  uVar1 = __savegprlr_29();
+  local_30 = 0;
+  uVar3 = XamGetSystemVersion();
+  if ((uVar3 < 0x200a3200) || (iVar4 = XexGetModuleHandle(0xffffffff8218af94,local_2c), iVar4 < 0))
+  {
+    uVar2 = (ulonglong)local_30;
+  }
+  else {
+    uVar2 = XexGetProcedureAddress(local_2c[0],0x24,&local_30);
+    uVar2 = ((uVar2 & 0xffffffff) >> 0x1f) - 1 & (ulonglong)local_30;
+    local_30 = (uint)uVar2;
+  }
+  if (uVar2 == 0) {
+    NetDll_WSAStartup(uVar1,param_2,param_3);
+  }
+  else {
+    (*(code *)uVar2)();
+  }
+  __restgprlr_29();
+  return;
 }
 
 
@@ -227,11 +253,35 @@ int WSAGetLastError(void)
 }
 
 
+// 82B7D700  WSACreateEvent  (line unknown)
+
+/* WARNING: Control flow encountered bad instruction data */
+
+void WSACreateEvent(void)
+
+{
+                    /* WARNING: Bad instruction - Truncating control flow here */
+  halt_baddata();
+}
+
+
 // 82B7D708  WSACloseEvent  (line unknown)
 
 /* WARNING: Control flow encountered bad instruction data */
 
 void WSACloseEvent(void)
+
+{
+                    /* WARNING: Bad instruction - Truncating control flow here */
+  halt_baddata();
+}
+
+
+// 82B7D710  WSAResetEvent  (line unknown)
+
+/* WARNING: Control flow encountered bad instruction data */
+
+void WSAResetEvent(void)
 
 {
                     /* WARNING: Bad instruction - Truncating control flow here */

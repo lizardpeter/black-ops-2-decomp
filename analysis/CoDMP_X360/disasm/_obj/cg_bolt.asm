@@ -42,10 +42,90 @@ LAB_822cfd00:
 ; 822CFD60  ?CG_InitBolt@@YAXW4LocalClientNum_t@@@Z  (line unknown)
   822CFD60  7D8802A6             mfspr r12,LR
   822CFD64  48A30CCD             bl 0x82d00a30
+  822CFD68  9421FF70             stwu r1,-0x90(r1)
+  822CFD6C  546B103A             rlwinm r11,r3,0x2,0x0,0x1d
+  822CFD70  7C7E1B78             or r30,r3,r3
+  822CFD74  7D635A14             add r11,r3,r11
+  822CFD78  3BA00000             li r29,0x0
+  822CFD7C  557A083C             rlwinm r26,r11,0x1,0x0,0x1e
+  822CFD80  3D6082ED             lis r11,-0x7d13
+  822CFD84  3B600006             li r27,0x6
+  822CFD88  3B8003FF             li r28,0x3ff
+  822CFD8C  3BEB0550             addi r31,r11,0x550
+LAB_822cfd90:
+  822CFD90  7FC3F378             or r3,r30,r30
+  822CFD94  480ADA7D             bl 0x8237d810
+  822CFD98  7D7AEA14             add r11,r26,r29
+  822CFD9C  2B030000             cmplwi cr6,r3,0x0
+  822CFDA0  556B103A             rlwinm r11,r11,0x2,0x0,0x1d
+  822CFDA4  7C6BF92E             stwx r3,r11,r31
+  822CFDA8  419A0030             beq cr6,0x822cfdd8
+  822CFDAC  B36302A8             sth r27,0x2a8(r3)
+  822CFDB0  7D4BF82E             lwzx r10,r11,r31
+  822CFDB4  B38A0236             sth r28,0x236(r10)
+  822CFDB8  7D4BF82E             lwzx r10,r11,r31
+  822CFDBC  812A0154             lwz r9,0x154(r10)
+  822CFDC0  61280020             ori r8,r9,0x20
+  822CFDC4  910A0154             stw r8,0x154(r10)
+  822CFDC8  7D6BF82E             lwzx r11,r11,r31
+  822CFDCC  80EB01D4             lwz r7,0x1d4(r11)
+  822CFDD0  60E60020             ori r6,r7,0x20
+  822CFDD4  90CB01D4             stw r6,0x1d4(r11)
+LAB_822cfdd8:
+  822CFDD8  3BBD0001             addi r29,r29,0x1
+  822CFDDC  2F1D000A             cmpwi cr6,r29,0xa
+  822CFDE0  4198FFB0             blt cr6,0x822cfd90
+  822CFDE4  3D6082ED             lis r11,-0x7d13
+  822CFDE8  57CA103A             rlwinm r10,r30,0x2,0x0,0x1d
+  822CFDEC  392B0540             addi r9,r11,0x540
+  822CFDF0  39000000             li r8,0x0
+  822CFDF4  7D0A492E             stwx r8,r10,r9
+  822CFDF8  38210090             addi r1,r1,0x90
+  822CFDFC  48A30C84             b 0x82d00a80
 
 ; 822CFE00  ?CG_UpdateBolt@@YAXW4LocalClientNum_t@@@Z  (line unknown)
   822CFE00  7D8802A6             mfspr r12,LR
   822CFE04  48A30C29             bl 0x82d00a2c
+  822CFE08  9421FF70             stwu r1,-0x90(r1)
+  822CFE0C  546B103A             rlwinm r11,r3,0x2,0x0,0x1d
+  822CFE10  7C7C1B78             or r28,r3,r3
+  822CFE14  7D635A14             add r11,r3,r11
+  822CFE18  3BC00000             li r30,0x0
+  822CFE1C  557B083C             rlwinm r27,r11,0x1,0x0,0x1e
+  822CFE20  3D6082ED             lis r11,-0x7d13
+  822CFE24  3B2003FF             li r25,0x3ff
+  822CFE28  3B40FFFF             li r26,-0x1
+  822CFE2C  3BAB0550             addi r29,r11,0x550
+LAB_822cfe30:
+  822CFE30  7D7BF214             add r11,r27,r30
+  822CFE34  556A103A             rlwinm r10,r11,0x2,0x0,0x1d
+  822CFE38  7FEAE82E             lwzx r31,r10,r29
+  822CFE3C  2B1F0000             cmplwi cr6,r31,0x0
+  822CFE40  419A004C             beq cr6,0x822cfe8c
+  822CFE44  A17F0236             lhz r11,0x236(r31)
+  822CFE48  2B0B03FE             cmplwi cr6,r11,0x3fe
+  822CFE4C  419A0040             beq cr6,0x822cfe8c
+  822CFE50  817F02EC             lwz r11,0x2ec(r31)
+  822CFE54  2B0B0000             cmplwi cr6,r11,0x0
+  822CFE58  419A0034             beq cr6,0x822cfe8c
+  822CFE5C  7F83E378             or r3,r28,r28
+  822CFE60  808B0030             lwz r4,0x30(r11)
+  822CFE64  4BFEA895             bl 0x822ba6f8
+  822CFE68  8163036C             lwz r11,0x36c(r3)
+  822CFE6C  556A0042             rlwinm r10,r11,0x0,0x1,0x1
+  822CFE70  2B0A0000             cmplwi cr6,r10,0x0
+  822CFE74  409A0018             bne cr6,0x822cfe8c
+  822CFE78  817F01D4             lwz r11,0x1d4(r31)
+  822CFE7C  B33F0236             sth r25,0x236(r31)
+  822CFE80  616A0020             ori r10,r11,0x20
+  822CFE84  935F0238             stw r26,0x238(r31)
+  822CFE88  915F01D4             stw r10,0x1d4(r31)
+LAB_822cfe8c:
+  822CFE8C  3BDE0001             addi r30,r30,0x1
+  822CFE90  2F1E000A             cmpwi cr6,r30,0xa
+  822CFE94  4198FF9C             blt cr6,0x822cfe30
+  822CFE98  38210090             addi r1,r1,0x90
+  822CFE9C  48A30BE0             b 0x82d00a7c
 
 ; 822CFEA0  ??$AssignToSmallerType@F@@YAXAAFH@Z  (line unknown)
   822CFEA0  7D8802A6             mfspr r12,LR

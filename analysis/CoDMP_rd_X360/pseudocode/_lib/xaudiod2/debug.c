@@ -2,21 +2,161 @@
 
 // 83095C70  ?SetContext@CDebug@XAUDIO@@SAXKHPBDI00@Z  (line unknown)
 
-void _SetContext_CDebug_XAUDIO__SAXKHPBDI00_Z(void)
+void _SetContext_CDebug_XAUDIO__SAXKHPBDI00_Z
+               (undefined8 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
+               undefined4 param_5,undefined4 param_6)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_26();
+  int iVar1;
+  DPFCONTEXT *pDVar2;
+  int in_r13;
+  
+  pDVar2 = (DPFCONTEXT *)__savegprlr_26();
+  iVar1 = (uint)*(byte *)(in_r13 + 0x18) * 0x18;
+  (&XAUDIO::CDebug::m_aContext)[(uint)*(byte *)(in_r13 + 0x18) * 6] = pDVar2;
+  *(undefined4 *)(&DAT_8564c724 + iVar1) = param_2;
+  *(undefined4 *)(&DAT_8564c728 + iVar1) = param_3;
+  *(undefined4 *)(&DAT_8564c72c + iVar1) = param_4;
+  *(undefined4 *)(&DAT_8564c730 + iVar1) = param_5;
+  *(undefined4 *)(&DAT_8564c734 + iVar1) = param_6;
+  __restgprlr_26();
+  return;
 }
 
 
 // 83095CD8  ?PrintStaticV@CDebug@XAUDIO@@SAXABUDPFCONTEXT@@PBDPAD@Z  (line unknown)
+// global m_dwFlags 834ed128 HighGlobal ulong (4)
+// global m_nDPFLevel 834ed120 HighGlobal int (4)
+// global m_pfnCallback 8564c718 HighGlobal _func_int_ulong_char_ptr * (4)
+// global m_nBreakLevel 834ed124 HighGlobal int (4)
 
-void _PrintStaticV_CDebug_XAUDIO__SAXABUDPFCONTEXT__PBDPAD_Z(void)
+void _PrintStaticV_CDebug_XAUDIO__SAXABUDPFCONTEXT__PBDPAD_Z
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  undefined1 uVar1;
+  char cVar2;
+  uint *puVar4;
+  int iVar5;
+  DWORD DVar6;
+  ulonglong uVar3;
+  ulonglong uVar7;
+  ulonglong uVar8;
+  char *pcVar9;
+  char *pcVar10;
+  int in_r13;
+  uint uVar11;
+  char local_830;
+  char acStack_82f [1023];
+  char acStack_430 [1072];
+  
+  puVar4 = (uint *)__savegprlr_28();
+  uVar11 = XAUDIO::CDebug::m_dwFlags;
+  if (*puVar4 != 0) {
+    uVar11 = *puVar4;
+  }
+  if (((int)puVar4[1] <= XAUDIO::CDebug::m_nDPFLevel) &&
+     ((RtlVsprintf(&stack0x00000000 + -0x830,param_2,param_3),
+      XAUDIO::CDebug::m_pfnCallback == (_func_int_ulong_char_ptr *)0x0 ||
+      (iVar5 = (*XAUDIO::CDebug::m_pfnCallback)(puVar4[1],&stack0x00000000 + -0x830), iVar5 != 0))))
+  {
+    pcVar9 = &stack0x00000000 + -0x430;
+    if (((uVar11 & 2) != 0) &&
+       ((pcVar10 = (char *)puVar4[2], pcVar10 != (char *)0x0 && (*pcVar10 != '\0')))) {
+      iVar5 = RtlSprintf(&stack0x00000000 + -0x430,0xffffffff82228660,pcVar10,puVar4[3]);
+      pcVar9 = &stack0x00000000 + iVar5 + -0x430;
+    }
+    if ((((uVar11 & 1) != 0) && ((char *)puVar4[5] != (char *)0x0)) && (*(char *)puVar4[5] != '\0'))
+    {
+      iVar5 = RtlSprintf(pcVar9,0xffffffff82228658);
+      pcVar9 = pcVar9 + iVar5;
+    }
+    if ((((uVar11 & 8) != 0) && ((char *)puVar4[4] != (char *)0x0)) && (*(char *)puVar4[4] != '\0'))
+    {
+      iVar5 = RtlSprintf(pcVar9,0xffffffff82228650);
+      pcVar9 = pcVar9 + iVar5;
+    }
+    if ((uVar11 & 4) != 0) {
+      uVar1 = *(undefined1 *)(in_r13 + 0x10c);
+      DVar6 = GetCurrentThreadId();
+      iVar5 = RtlSprintf(pcVar9,0xffffffff82228630,DVar6,uVar1);
+      pcVar9 = pcVar9 + iVar5;
+    }
+    if ((uVar11 & 0x10) != 0) {
+      if ((uVar11 & 0x20) == 0) {
+        DVar6 = GetTickCount();
+        iVar5 = RtlSprintf(pcVar9,0xffffffff82228604,DVar6);
+      }
+      else {
+        DVar6 = GetTickCount();
+        uVar7 = (longlong)(int)DVar6 + (longlong)(int)((ulonglong)DVar6 / 3600000) * -3600000;
+        uVar3 = (uVar7 & 0xffffffff) / 60000;
+        uVar7 = uVar7 + (longlong)(int)uVar3 * -60000;
+        uVar8 = (uVar7 & 0xffffffff) / 1000;
+        iVar5 = RtlSprintf(pcVar9,0xffffffff82228614,(ulonglong)DVar6 / 3600000,uVar3,uVar8,
+                           uVar7 + uVar8 * -1000);
+      }
+      pcVar9 = pcVar9 + iVar5;
+    }
+    uVar11 = puVar4[1];
+    pcVar10 = pcVar9;
+    if (uVar11 < 4) {
+      if (uVar11 == 1) {
+        *pcVar9 = 'E';
+        do {
+          pcVar10 = pcVar10 + 1;
+          cVar2 = "Error: "[(int)pcVar10 - (int)pcVar9];
+          *pcVar10 = cVar2;
+        } while (cVar2 != '\0');
+      }
+      else if (uVar11 == 2) {
+        *pcVar9 = 'R';
+        do {
+          pcVar10 = pcVar10 + 1;
+          cVar2 = "Resource failure: "[(int)pcVar10 - (int)pcVar9];
+          *pcVar10 = cVar2;
+        } while (cVar2 != '\0');
+      }
+      else if (uVar11 == 0) {
+        *pcVar9 = 'F';
+        do {
+          pcVar10 = pcVar10 + 1;
+          cVar2 = "Fatal error: "[(int)pcVar10 - (int)pcVar9];
+          *pcVar10 = cVar2;
+        } while (cVar2 != '\0');
+      }
+      else {
+        *pcVar9 = 'W';
+        do {
+          pcVar10 = pcVar10 + 1;
+          cVar2 = "Warning: "[(int)pcVar10 - (int)pcVar9];
+          *pcVar10 = cVar2;
+        } while (cVar2 != '\0');
+      }
+    }
+    *pcVar10 = local_830;
+    if (local_830 != '\0') {
+      iVar5 = -0x830 - (int)pcVar10;
+      do {
+        pcVar10 = pcVar10 + 1;
+        cVar2 = (pcVar10 + iVar5)[(int)&stack0x00000000];
+        *pcVar10 = cVar2;
+      } while (cVar2 != '\0');
+    }
+    pcVar9 = "\n";
+    *pcVar10 = '\n';
+    do {
+      pcVar9 = pcVar9 + 1;
+      cVar2 = *pcVar9;
+      (pcVar10 + 0x7dfdeb20)[(int)pcVar9] = cVar2;
+    } while (cVar2 != '\0');
+    DbgPrint(&stack0x00000000 + -0x430);
+    if ((-1 < (int)puVar4[1]) && ((int)puVar4[1] <= XAUDIO::CDebug::m_nBreakLevel)) {
+      DebugBreak();
+    }
+  }
+  __restgprlr_28();
+  return;
 }
 
 
@@ -53,10 +193,110 @@ void _Print_CDebug_XAUDIO__SAXPBDZZ
 
 // 830960C8  ?Assert@CDebug@XAUDIO@@SAXPBD0I@Z  (line unknown)
 
-void _Assert_CDebug_XAUDIO__SAXPBD0I_Z(void)
+void _Assert_CDebug_XAUDIO__SAXPBD0I_Z(undefined8 param_1,char *param_2,int param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_25();
+  char cVar1;
+  int iVar2;
+  char *pcVar3;
+  char *pcVar4;
+  char *pcVar5;
+  char *pcVar6;
+  char *pcVar7;
+  char local_440 [1088];
+  
+  pcVar3 = (char *)__savegprlr_25();
+  pcVar5 = local_440;
+  local_440[0] = '*';
+  do {
+    pcVar5 = pcVar5 + 1;
+    cVar1 = pcVar5[(int)
+                   "******************************************************************************"
+                   - (int)local_440];
+    *pcVar5 = cVar1;
+  } while (cVar1 != '\0');
+  pcVar4 = "\n";
+  *pcVar5 = '\n';
+  iVar2 = (int)"\n" - (int)pcVar5;
+  do {
+    pcVar5 = pcVar5 + 1;
+    cVar1 = pcVar5[iVar2];
+    *pcVar5 = cVar1;
+  } while (cVar1 != '\0');
+  *pcVar5 = 'A';
+  iVar2 = (int)"Assertion failed in " - (int)pcVar5;
+  do {
+    pcVar5 = pcVar5 + 1;
+    cVar1 = pcVar5[iVar2];
+    *pcVar5 = cVar1;
+  } while (cVar1 != '\0');
+  cVar1 = *param_2;
+  *pcVar5 = cVar1;
+  if (cVar1 != '\0') {
+    iVar2 = (int)param_2 - (int)pcVar5;
+    do {
+      pcVar5 = pcVar5 + 1;
+      cVar1 = pcVar5[iVar2];
+      *pcVar5 = cVar1;
+    } while (cVar1 != '\0');
+  }
+  *pcVar5 = ',';
+  iVar2 = (int)", line " - (int)pcVar5;
+  do {
+    pcVar5 = pcVar5 + 1;
+    cVar1 = pcVar5[iVar2];
+    *pcVar5 = cVar1;
+  } while (cVar1 != '\0');
+  _itoa(param_3,pcVar5,10);
+  pcVar6 = pcVar5;
+  do {
+    cVar1 = *pcVar6;
+    pcVar6 = pcVar6 + 1;
+  } while (cVar1 != '\0');
+  pcVar7 = pcVar5 + (int)(pcVar6 + (-1 - (int)pcVar5));
+  pcVar5[(int)(pcVar6 + (-1 - (int)pcVar5))] = ':';
+  iVar2 = (int)":\n" - (int)pcVar7;
+  do {
+    pcVar7 = pcVar7 + 1;
+    cVar1 = pcVar7[iVar2];
+    *pcVar7 = cVar1;
+  } while (cVar1 != '\0');
+  cVar1 = *pcVar3;
+  *pcVar7 = cVar1;
+  if (cVar1 != '\0') {
+    iVar2 = (int)pcVar3 - (int)pcVar7;
+    do {
+      pcVar7 = pcVar7 + 1;
+      cVar1 = pcVar7[iVar2];
+      *pcVar7 = cVar1;
+    } while (cVar1 != '\0');
+  }
+  iVar2 = (int)"\n" - (int)pcVar7;
+  *pcVar7 = '\n';
+  do {
+    pcVar7 = pcVar7 + 1;
+    cVar1 = pcVar7[iVar2];
+    *pcVar7 = cVar1;
+  } while (cVar1 != '\0');
+  *pcVar7 = '*';
+  pcVar3 = pcVar7;
+  do {
+    pcVar5 = pcVar3;
+    pcVar3 = pcVar5 + 1;
+    cVar1 = pcVar3[(int)
+                   "******************************************************************************"
+                   - (int)pcVar7];
+    *pcVar3 = cVar1;
+  } while (cVar1 != '\0');
+  *pcVar3 = '\n';
+  do {
+    pcVar4 = pcVar4 + 1;
+    cVar1 = *pcVar4;
+    (pcVar5 + 0x7dfdeb21)[(int)pcVar4] = cVar1;
+  } while (cVar1 != '\0');
+  DbgPrint(local_440);
+  DebugBreak();
+  __restgprlr_25();
+  return;
 }
 

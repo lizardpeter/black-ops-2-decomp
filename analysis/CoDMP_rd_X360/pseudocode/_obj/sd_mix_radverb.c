@@ -98,16 +98,61 @@ _sd_mix_radverbCallback_Implementation__YAHPAUjqBatch__PAX_Z(undefined4 param_1,
 }
 
 
-// 828D0080  SD_MixReverb  (line unknown)
+// 828D0080  ?SD_MixReverb@@YAXXZ  (line unknown)
+// global DAT_8504a104 8504a104 HighGlobal uint (4)
+// global DAT_834c7454 834c7454 HighGlobal jqQueue * (4)
+// global DAT_85043080 85043080 HighGlobal int (4)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* void __cdecl SD_MixReverb(void) */
-
-void SD_MixReverb(void)
+void _SD_MixReverb__YAXXZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  undefined8 in_r0;
+  char cVar1;
+  uint local_40;
+  uint local_3c;
+  undefined *local_38;
+  undefined *local_34;
+  undefined *local_30;
+  
   __savegprlr_29();
+  local_40 = _SD_GetBusBuffer__YAPAMPAMI_Z(0xffffffff8504a980,0);
+  local_30 = &DAT_85062c10;
+  local_38 = &DAT_84fc2e00;
+  local_34 = &DAT_84fc3080;
+  local_3c = DAT_8504a104;
+  if (((local_40 & 0x7f) != 0) &&
+     (cVar1 = Assert_MyHandler(0xffffffff820c82c8,0xab,0,0xffffffff820c82a4,0xffffffff8200143a),
+     cVar1 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if (((local_3c & 0x7f) != 0) &&
+     (cVar1 = Assert_MyHandler(0xffffffff820c82c8,0xac,0,0xffffffff820c8280,0xffffffff8200143a),
+     cVar1 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if ((((uint)local_38 & 0x7f) != 0) &&
+     (cVar1 = Assert_MyHandler(0xffffffff820c82c8,0xad,0,0xffffffff820c825c,0xffffffff8200143a),
+     cVar1 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if ((((uint)local_34 & 0x7f) != 0) &&
+     (cVar1 = Assert_MyHandler(0xffffffff820c82c8,0xae,0,0xffffffff820c8234,0xffffffff8200143a),
+     cVar1 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  DAT_834c7454 = &jqHighPriorityQueue;
+  _Sys_AddWorkerCmdInternal__YAXPAUjqWorkerCmd__PAXPAUWorkerCmdConditional___Z
+            (0xffffffff834c7440,&local_40,0);
+  _PROFC_BeginEntry__YAXH_Z(0x13);
+  _Sys_WaitForSingleObject__YAXPAPAX_Z(0xffffffff85062c10);
+  _PROFC_EndEntry__YAXXZ();
+  if ((DAT_85043080 != 0x12345678) &&
+     (cVar1 = Assert_MyHandler(0xffffffff820c82c8,0xc0,0,0xffffffff820c81f8,0xffffffff8200143a),
+     cVar1 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  __restgprlr_29();
+  return;
 }
 
 

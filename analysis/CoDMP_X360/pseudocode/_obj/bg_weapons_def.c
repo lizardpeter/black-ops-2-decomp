@@ -64,92 +64,321 @@ void _BG_ShutdownWeaponDefFiles__YAXXZ(void)
 
 
 // 829D33A0  ?BG_SetupAttachmentAlts@@YAXTWeapon@@P6AXI@Z@Z  (line unknown)
+// global bg_lastParsedWeaponIndex 84d3eb90 HighGlobal uint (4)
 
-void _BG_SetupAttachmentAlts__YAXTWeapon__P6AXI_Z_Z(void)
+void _BG_SetupAttachmentAlts__YAXTWeapon__P6AXI_Z_Z(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_22();
+  WeaponVariantDef **ppWVar1;
+  undefined4 *puVar2;
+  WeaponVariantDef **ppWVar3;
+  WeaponVariantDef *pWVar4;
+  bool bVar5;
+  undefined8 in_r0;
+  uint uVar7;
+  char cVar10;
+  uint uVar8;
+  undefined8 uVar6;
+  undefined4 uVar9;
+  int iVar11;
+  undefined1 auStack_460 [1120];
+  
+  uVar7 = __savegprlr_22();
+  pWVar4 = (WeaponVariantDef *)(uVar7 & 0xff);
+  if ((bg_lastParsedWeaponIndex < pWVar4) &&
+     (cVar10 = Assert_MyHandler(0xffffffff82173fac,0xa0,0,0xffffffff82173fd8,0xffffffff82173f60,
+                                pWVar4,0), cVar10 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  iVar11 = 0;
+  ppWVar1 = (&bg_weaponVariantDefs)[(int)pWVar4];
+  do {
+    puVar2 = *(undefined4 **)(ppWVar1[7] + iVar11);
+    if (puVar2 != (undefined4 *)0x0) {
+      puVar2[6] = 0;
+      if (*(char *)puVar2[5] != '\0') {
+        uVar8 = _BG_GetWeaponForName__YA_ATWeapon__PBDP6AXI_Z_Z((char *)puVar2[5],param_2);
+        if ((uVar8 == 0) || (bVar5 = false, (uVar8 & 0xff) == 0)) {
+          bVar5 = true;
+        }
+        if (bVar5) {
+          uVar6 = _BG_GetWeaponName__YAPADTWeapon__PADI_Z(uVar7,auStack_460,0x400);
+          _Com_Error__YAXW4errorParm_t__PBDZZ(1,0xffffffff82174028,puVar2[5],*puVar2,uVar6);
+        }
+        ppWVar3 = (&bg_weaponVariantDefs)[uVar8 & 0xff];
+        ppWVar3[1] = (WeaponVariantDef *)-(int)pWVar4;
+        ppWVar3[6] = ppWVar1[6];
+        ppWVar3[7] = ppWVar1[7];
+        ppWVar3[0x74] = pWVar4;
+        puVar2[6] = uVar8 & 0xff;
+        if (((puVar2[1] == 0xb) && (ppWVar3[2] != (WeaponVariantDef *)0x0)) &&
+           (*(int *)(ppWVar3[2] + 0x40) != 0)) {
+          uVar9 = _BG_UnlockablesGetItemIndexFromName__YAHPBD_Z();
+          *(undefined4 *)(ppWVar3[2] + 0x3c) = uVar9;
+        }
+      }
+    }
+    iVar11 = iVar11 + 4;
+  } while (iVar11 < 0x17c);
+  __restgprlr_22();
+  return;
 }
 
 
 // 829D3518  ?BG_SetupAttachmentDualWield@@YAXTWeapon@@P6AXI@Z@Z  (line unknown)
+// global bg_lastParsedWeaponIndex 84d3eb90 HighGlobal uint (4)
 
-void _BG_SetupAttachmentDualWield__YAXTWeapon__P6AXI_Z_Z(void)
+void _BG_SetupAttachmentDualWield__YAXTWeapon__P6AXI_Z_Z(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_22();
+  WeaponVariantDef **ppWVar1;
+  undefined4 *puVar2;
+  WeaponVariantDef **ppWVar3;
+  uint uVar4;
+  bool bVar5;
+  undefined8 in_r0;
+  uint uVar7;
+  char cVar9;
+  uint uVar8;
+  undefined8 uVar6;
+  int iVar10;
+  undefined1 auStack_460 [1120];
+  
+  uVar7 = __savegprlr_22();
+  uVar4 = uVar7 & 0xff;
+  if ((bg_lastParsedWeaponIndex < uVar4) &&
+     (cVar9 = Assert_MyHandler(0xffffffff82173fac,0xd0,0,0xffffffff82173fd8,0xffffffff82173f60,uVar4
+                               ,0), cVar9 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  iVar10 = 0;
+  ppWVar1 = (&bg_weaponVariantDefs)[uVar7 & 0xff];
+  do {
+    puVar2 = *(undefined4 **)(ppWVar1[7] + iVar10);
+    if (puVar2 != (undefined4 *)0x0) {
+      puVar2[8] = 0;
+      if (*(char *)puVar2[7] != '\0') {
+        uVar8 = _BG_GetWeaponForName__YA_ATWeapon__PBDP6AXI_Z_Z((char *)puVar2[7],param_2);
+        if ((uVar8 == 0) || (bVar5 = false, (uVar8 & 0xff) == 0)) {
+          bVar5 = true;
+        }
+        if (bVar5) {
+          uVar6 = _BG_GetWeaponName__YAPADTWeapon__PADI_Z(uVar7,auStack_460,0x400);
+          _Com_Error__YAXW4errorParm_t__PBDZZ(1,0xffffffff82174070,puVar2[7],*puVar2,uVar6);
+        }
+        ppWVar3 = (&bg_weaponVariantDefs)[uVar8 & 0xff];
+        ppWVar3[1] = (WeaponVariantDef *)-uVar4;
+        ppWVar3[6] = ppWVar1[6];
+        ppWVar3[7] = ppWVar1[7];
+        *(uint *)(ppWVar3[2] + 0x67c) = uVar4;
+        puVar2[8] = uVar8 & 0xff;
+      }
+    }
+    iVar10 = iVar10 + 4;
+  } while (iVar10 < 0x17c);
+  __restgprlr_22();
+  return;
 }
 
 
 // 829D3660  ?BG_SetupWeaponAlts@@YAXTWeapon@@P6AXI@Z@Z  (line unknown)
+// global bg_lastParsedWeaponIndex 84d3eb90 HighGlobal uint (4)
 
-void _BG_SetupWeaponAlts__YAXTWeapon__P6AXI_Z_Z(void)
+void _BG_SetupWeaponAlts__YAXTWeapon__P6AXI_Z_Z(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  WeaponVariantDef **ppWVar1;
+  bool bVar2;
+  undefined8 in_r0;
+  uint uVar4;
+  char cVar6;
+  uint uVar5;
+  undefined8 uVar3;
+  undefined1 auStack_420 [1056];
+  
+  uVar4 = __savegprlr_29();
+  if ((bg_lastParsedWeaponIndex < (uVar4 & 0xff)) &&
+     (cVar6 = Assert_MyHandler(0xffffffff82173fac,0xfa,0,0xffffffff82173fd8,0xffffffff82173f60,
+                               uVar4 & 0xff,0), cVar6 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  ppWVar1 = (&bg_weaponVariantDefs)[uVar4 & 0xff];
+  ppWVar1[0x74] = (WeaponVariantDef *)0x0;
+  if (*(int *)(ppWVar1[2] + 0x2c) != 3) {
+    _BG_SetupAttachmentAlts__YAXTWeapon__P6AXI_Z_Z(uVar4,param_2);
+  }
+  if (*ppWVar1[4] != (WeaponVariantDef)0x0) {
+    uVar5 = _BG_GetWeaponForName__YA_ATWeapon__PBDP6AXI_Z_Z(ppWVar1[4],param_2);
+    if ((uVar5 == 0) || (bVar2 = false, (uVar5 & 0xff) == 0)) {
+      bVar2 = true;
+    }
+    if (bVar2) {
+      uVar3 = _BG_GetWeaponName__YAPADTWeapon__PADI_Z(uVar4,auStack_420,0x400);
+      _Com_Error__YAXW4errorParm_t__PBDZZ(1,0xffffffff821740b4,ppWVar1[4],uVar3);
+    }
+    ppWVar1[0x74] = (WeaponVariantDef *)(uVar5 & 0xff);
+  }
+  __restgprlr_29();
+  return;
 }
 
 
-// 829D3778  BG_SetupDualWieldAlts  (line unknown)
+// 829D3778  ?BG_SetupDualWieldAlts@@YAXTWeapon@@P6AXI@Z@Z  (line unknown)
 
-/* void __cdecl BG_SetupDualWieldAlts(union Weapon,void (__cdecl*)(unsigned int)) */
-
-void BG_SetupDualWieldAlts(void)
+void _BG_SetupDualWieldAlts__YAXTWeapon__P6AXI_Z_Z(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  int iVar1;
+  bool bVar2;
+  ulonglong uVar3;
+  char cVar6;
+  uint uVar5;
+  undefined8 uVar4;
+  undefined1 auStack_420 [1056];
+  
+  uVar3 = __savegprlr_29();
+  iVar1 = *(int *)(*(int *)((int)&bg_weaponVariantDefs + ((uint)((uVar3 & 0xffffffff) << 2) & 0x3fc)
+                           ) + 8);
+  _BG_SetupAttachmentDualWield__YAXTWeapon__P6AXI_Z_Z();
+  cVar6 = _BG_IsDualWield__YA_NTWeapon___Z(uVar3);
+  if (cVar6 != '\0') {
+    *(undefined4 *)(iVar1 + 0x67c) = 0;
+    if (**(char **)(iVar1 + 0x678) != '\0') {
+      uVar5 = _BG_GetWeaponForName__YA_ATWeapon__PBDP6AXI_Z_Z(*(char **)(iVar1 + 0x678),param_2);
+      if ((uVar5 == 0) || (bVar2 = false, (uVar5 & 0xff) == 0)) {
+        bVar2 = true;
+      }
+      if (bVar2) {
+        uVar4 = _BG_GetWeaponName__YAPADTWeapon__PADI_Z(uVar3,auStack_420,0x400);
+        _Com_Error__YAXW4errorParm_t__PBDZZ
+                  (1,0xffffffff821740e4,*(undefined4 *)(iVar1 + 0x678),uVar4);
+      }
+      *(uint *)(iVar1 + 0x67c) = uVar5 & 0xff;
+    }
+  }
+  __restgprlr_29();
+  return;
 }
 
 
-// 829D3840  BG_SetupWeaponMountedVersions  (line unknown)
+// 829D3840  ?BG_SetupWeaponMountedVersions@@YAXTWeapon@@P6AXI@Z@Z  (line unknown)
 
-/* void __cdecl BG_SetupWeaponMountedVersions(union Weapon,void (__cdecl*)(unsigned int)) */
-
-void BG_SetupWeaponMountedVersions(void)
+void _BG_SetupWeaponMountedVersions__YAXTWeapon__P6AXI_Z_Z(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_26();
+  int iVar1;
+  undefined4 uVar2;
+  bool bVar3;
+  ulonglong uVar4;
+  uint uVar6;
+  undefined8 uVar5;
+  undefined1 auStack_440 [1088];
+  
+  uVar4 = __savegprlr_26();
+  iVar1 = *(int *)(*(int *)((int)&bg_weaponVariantDefs + ((uint)((uVar4 & 0xffffffff) << 2) & 0x3fc)
+                           ) + 8);
+  *(undefined4 *)(iVar1 + 0x1c4) = 0;
+  *(undefined4 *)(iVar1 + 0x1c8) = 0;
+  *(undefined4 *)(iVar1 + 0x1cc) = 0;
+  if (**(char **)(iVar1 + 0x1b8) != '\0') {
+    uVar6 = _BG_GetWeaponForName__YA_ATWeapon__PBDP6AXI_Z_Z();
+    if ((uVar6 == 0) || (bVar3 = false, (uVar6 & 0xff) == 0)) {
+      bVar3 = true;
+    }
+    if (bVar3) {
+      uVar2 = *(undefined4 *)(iVar1 + 0x1b8);
+      uVar5 = _BG_GetWeaponName__YAPADTWeapon__PADI_Z(uVar4,auStack_440,0x400);
+      _Com_Error__YAXW4errorParm_t__PBDZZ
+                (1,0xffffffff821741f8,*(undefined4 *)(iVar1 + 0x1b8),uVar5,uVar2);
+    }
+    *(uint *)(iVar1 + 0x1c4) = uVar6 & 0xff;
+  }
+  if (**(char **)(iVar1 + 0x1bc) != '\0') {
+    uVar6 = _BG_GetWeaponForName__YA_ATWeapon__PBDP6AXI_Z_Z(*(char **)(iVar1 + 0x1bc),param_2);
+    if ((uVar6 == 0) || (bVar3 = false, (uVar6 & 0xff) == 0)) {
+      bVar3 = true;
+    }
+    if (bVar3) {
+      uVar2 = *(undefined4 *)(iVar1 + 0x1bc);
+      uVar5 = _BG_GetWeaponName__YAPADTWeapon__PADI_Z(uVar4,auStack_440,0x400);
+      _Com_Error__YAXW4errorParm_t__PBDZZ
+                (1,0xffffffff82174188,*(undefined4 *)(iVar1 + 0x1bc),uVar5,uVar2);
+    }
+    *(uint *)(iVar1 + 0x1c8) = uVar6 & 0xff;
+  }
+  if (**(char **)(iVar1 + 0x1c0) != '\0') {
+    uVar6 = _BG_GetWeaponForName__YA_ATWeapon__PBDP6AXI_Z_Z(*(char **)(iVar1 + 0x1c0),param_2);
+    if ((uVar6 == 0) || (bVar3 = false, (uVar6 & 0xff) == 0)) {
+      bVar3 = true;
+    }
+    if (bVar3) {
+      uVar2 = *(undefined4 *)(iVar1 + 0x1c0);
+      uVar5 = _BG_GetWeaponName__YAPADTWeapon__PADI_Z(uVar4,auStack_440,0x400);
+      _Com_Error__YAXW4errorParm_t__PBDZZ
+                (1,0xffffffff82174120,*(undefined4 *)(iVar1 + 0x1c0),uVar5,uVar2);
+    }
+    *(uint *)(iVar1 + 0x1cc) = uVar6 & 0xff;
+  }
+  __restgprlr_26();
+  return;
 }
 
 
 // 829D39F0  ?BG_InitDefaultWeaponDef@@YAXXZ  (line unknown)
+// global bg_lastParsedWeaponIndex 84d3eb90 HighGlobal uint (4)
+// global bg_weaponVariantDefs register:0000001c HighGlobal WeaponVariantDef * * (4)
+// global DAT_84d3e38c 84d3e38c HighGlobal undefined4 (4)
+// global DAT_84d3e388 register:0000001c HighGlobal undefined4 (4)
+// global DAT_84d3eb98 84d3eb98 HighGlobal undefined1 (1)
+// global bg_weaponAttachmentDefault register:0000001c HighGlobal WeaponAttachment * (4)
 
 void _BG_InitDefaultWeaponDef__YAXXZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  undefined8 in_r0;
+  char cVar1;
+  
   __savegprlr_28();
+  if (bg_lastParsedWeaponIndex != 0) {
+    cVar1 = Assert_MyHandler(0xffffffff82173fac,0x15d,0,0xffffffff82174284,0xffffffff8225c6da);
+    if (cVar1 == '\0') {
+      trapWord(0x1f,in_r0,0x16);
+    }
+  }
+  bg_weaponVariantDefs =
+       (WeaponVariantDef **)_BG_LoadDefaultWeaponVariantDef__YAPAUWeaponVariantDef__XZ();
+  DAT_84d3e38c = 0;
+  DAT_84d3e388 = _Com_HashString__YAHPBDH_Z(*bg_weaponVariantDefs,0);
+  DAT_84d3eb98 = 0;
+  bg_weaponAttachmentDefault =
+       (WeaponAttachment *)_BG_LoadDefaultWeaponAttachment__YAPAUWeaponAttachment__XZ();
+  if ((bg_weaponAttachmentDefault == (WeaponAttachment *)0x0) &&
+     (cVar1 = Assert_MyHandler(0xffffffff82173fac,0x164,0,0xffffffff82174264,0xffffffff8225c6da),
+     cVar1 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  __restgprlr_28();
+  return;
 }
 
 
-// 829D3AC8  BG_ClearWeaponDef  (line unknown)
+// 829D3AC8  ?BG_ClearWeaponDef@@YAXXZ  (line unknown)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* void __cdecl BG_ClearWeaponDef(void) */
-
-void BG_ClearWeaponDef(void)
+void _BG_ClearWeaponDef__YAXXZ(void)
 
 {
   _BG_InitDefaultWeaponDef__YAXXZ();
   _BG_ClearWeaponDefAmmo__YAXXZ();
   _BG_LoadPlayerAnimTypes__YAXXZ();
-  BG_InitWeaponStrings();
+  _BG_InitWeaponStrings__YAXXZ();
   return;
 }
 
 
-// 829D3AF8  BG_WeaponMyChanges  (line unknown)
+// 829D3AF8  ?BG_WeaponMyChanges@@YAXXZ  (line unknown)
 // global bg_lastParsedWeaponIndex 84d3eb90 HighGlobal uint (4)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* void __cdecl BG_WeaponMyChanges(void) */
-
-void BG_WeaponMyChanges(void)
+void _BG_WeaponMyChanges__YAXXZ(void)
 
 {
   ulonglong uVar1;
@@ -162,8 +391,8 @@ void BG_WeaponMyChanges(void)
   if (1 < uVar2) {
     do {
       _BG_SetupWeaponAlts__YAXTWeapon__P6AXI_Z_Z(uVar3,0);
-      BG_SetupDualWieldAlts(uVar3,0);
-      BG_SetupWeaponMountedVersions(uVar3,0);
+      _BG_SetupDualWieldAlts__YAXTWeapon__P6AXI_Z_Z(uVar3,0);
+      _BG_SetupWeaponMountedVersions__YAXTWeapon__P6AXI_Z_Z(uVar3,0);
       uVar1 = uVar3 + 1;
       uVar3 = uVar3 & 0xffffff00 | uVar1 & 0xffffffff000000ff;
     } while ((uVar1 & 0xff) < (ulonglong)uVar2);
@@ -172,15 +401,28 @@ void BG_WeaponMyChanges(void)
 }
 
 
-// 829D3B88  BG_SetUpAmmoForWeapon  (line unknown)
+// 829D3B88  ?BG_SetUpAmmoForWeapon@@YAXTWeapon@@@Z  (line unknown)
 
-/* void __cdecl BG_SetUpAmmoForWeapon(union Weapon) */
-
-void BG_SetUpAmmoForWeapon(void)
+void _BG_SetUpAmmoForWeapon__YAXTWeapon___Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  uint uVar1;
+  uint uVar2;
+  
+  uVar2 = __savegprlr_29();
+  uVar1 = uVar2 & 0xff;
+  _BG_SetupWeaponDefAmmoIndexes__YAXTWeapon__PAUWeaponDef__PAUWeaponVariantDef___Z
+            (uVar2,(&bg_weaponVariantDefs)[uVar1][2],(&bg_weaponVariantDefs)[uVar1]);
+  _BG_SetupWeaponAttachmentsAmmoIndexes__YAXTWeapon__PAUWeaponDef__PAUWeaponVariantDef___Z
+            (uVar2,(&bg_weaponVariantDefs)[uVar1][2],(&bg_weaponVariantDefs)[uVar1]);
+  _BG_SetupWeaponDefSharedAmmoIndexes__YAXTWeapon__PAUWeaponDef___Z
+            (uVar2,(&bg_weaponVariantDefs)[uVar1][2]);
+  _BG_SetupWeaponDefClipIndexes__YAXTWeapon__PAUWeaponDef__PAUWeaponVariantDef___Z
+            (uVar2,(&bg_weaponVariantDefs)[uVar1][2],(&bg_weaponVariantDefs)[uVar1]);
+  _BG_SetupWeaponAttachmentsClipIndexes__YAXTWeapon__PAUWeaponDef__PAUWeaponVariantDef___Z
+            (uVar2,(&bg_weaponVariantDefs)[uVar1][2],(&bg_weaponVariantDefs)[uVar1]);
+  __restgprlr_29();
+  return;
 }
 
 
@@ -202,22 +444,63 @@ longlong _BG_WeaponVariantNameHashCompare__YAHPBX0_Z(uint *param_1,uint *param_2
 
 
 // 829D3C38  BG_FindWeaponForName  (line unknown)
+// global DAT_84d3eb98 84d3eb98 HighGlobal char (1)
+// global bg_lastParsedWeaponIndex 84d3eb90 HighGlobal uint (4)
+// global DAT_84d3e388 84d3e388 HighGlobal int (4)
 
 /* union Weapon __cdecl BG_FindWeaponForName(char const *) */
 
 void BG_FindWeaponForName(char *param_1)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_22(param_1);
+  int iVar1;
+  undefined8 in_r0;
+  ulonglong uVar2;
+  undefined4 uVar3;
+  char cVar5;
+  void *pvVar4;
+  uint uVar6;
+  int *piVar7;
+  undefined4 local_60 [24];
+  
+  uVar2 = __savegprlr_22(param_1);
+  if ((uVar2 & 0xffffffff) != 0) {
+    uVar3 = _Com_HashString__YAHPBDH_Z(uVar2,0);
+    piVar7 = &DAT_84d3e388;
+    if (DAT_84d3eb98 == '\0') {
+      qsort(&DAT_84d3e388,bg_lastParsedWeaponIndex + 1,8,_BG_WeaponVariantNameHashCompare__YAHPBX0_Z
+           );
+      iVar1 = DAT_84d3e388;
+      uVar6 = 1;
+      DAT_84d3eb98 = '\x01';
+      if (bg_lastParsedWeaponIndex != 0) {
+        do {
+          piVar7 = piVar7 + 2;
+          if ((iVar1 == *piVar7) &&
+             (cVar5 = Assert_MyHandler(0xffffffff82173fac,0x1fc,0,0xffffffff821742a8,
+                                       0xffffffff8225c6da), cVar5 == '\0')) {
+            trapWord(0x1f,in_r0,0x16);
+          }
+          uVar6 = uVar6 + 1;
+        } while (uVar6 <= bg_lastParsedWeaponIndex);
+      }
+    }
+    local_60[0] = uVar3;
+    pvVar4 = bsearch(local_60,&DAT_84d3e388,bg_lastParsedWeaponIndex + 1,8,
+                     _BG_WeaponVariantNameHashCompare__YAHPBX0_Z);
+    if (pvVar4 != (void *)0x0) {
+      __restgprlr_22(*(undefined1 *)((int)pvVar4 + 7));
+      return;
+    }
+  }
+  __restgprlr_22(0);
+  return;
 }
 
 
-// 829D3D58  BG_SortWeaponAttachments  (line unknown)
+// 829D3D58  ?BG_SortWeaponAttachments@@YA?ATWeapon@@T1@@Z  (line unknown)
 
-/* union Weapon __cdecl BG_SortWeaponAttachments(union Weapon) */
-
-ulonglong BG_SortWeaponAttachments(ulonglong param_1)
+ulonglong _BG_SortWeaponAttachments__YA_ATWeapon__T1__Z(ulonglong param_1)
 
 {
   ulonglong uVar1;
@@ -252,23 +535,90 @@ ulonglong BG_SortWeaponAttachments(ulonglong param_1)
 
 // 829D3DF8  ?BG_GetWeaponForFullName@@YA?ATWeapon@@PBDP6A?AT1@0@Z@Z  (line unknown)
 
-void _BG_GetWeaponForFullName__YA_ATWeapon__PBDP6A_AT1_0_Z_Z(void)
+void _BG_GetWeaponForFullName__YA_ATWeapon__PBDP6A_AT1_0_Z_Z(undefined8 param_1,code *param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  bool bVar1;
+  ulonglong uVar2;
+  int iVar3;
+  undefined2 *puVar4;
+  int *piVar5;
+  longlong lVar6;
+  undefined2 uStack_322;
+  ushort local_320;
+  ushort local_31e;
+  ushort local_31c;
+  undefined1 auStack_310 [128];
+  uint local_290;
+  uint local_28c;
+  int local_1f8 [126];
+  
+  uVar2 = __savegprlr_29();
+  if ((uVar2 & 0xffffffff) == 0) {
+    __restgprlr_29();
+    return;
+  }
+  XMemSet(&local_320,0,6);
+  _BG_WeaponNameToIdentifiedComponentList__YAXPBDPAUWeaponComponentList___Z(uVar2,&local_290);
+  _BG_WeaponComponentListToBaseName__YAXPBUWeaponComponentList__PADH_Z(&local_290,auStack_310,0x80);
+  if (3 < local_28c) {
+    _Com_PrintWarning__YAXHPBDZZ(0x1a,0xffffffff821742ec,3,uVar2);
+  }
+  uVar2 = (*param_2)(auStack_310);
+  if (((uVar2 & 0xffffffff) == 0) || (bVar1 = false, (uVar2 & 0xff) == 0)) {
+    bVar1 = true;
+  }
+  if ((!bVar1) && (local_28c != 0)) {
+    iVar3 = _BG_GetWeaponVariantDef__YAPBUWeaponVariantDef__TWeapon___Z(uVar2);
+    if (1 < (int)local_290) {
+      lVar6 = (ulonglong)local_290 - 1;
+      puVar4 = &uStack_322;
+      piVar5 = local_1f8;
+      do {
+        if ((piVar5[-1] == 1) && (*(int *)(*piVar5 * 4 + *(int *)(iVar3 + 0x18)) != 0)) {
+          puVar4 = puVar4 + 1;
+          *puVar4 = (short)*piVar5;
+        }
+        piVar5 = piVar5 + 0x13;
+        lVar6 = lVar6 + -1;
+      } while (lVar6 != 0);
+    }
+    uVar2 = _BG_SortWeaponAttachments__YA_ATWeapon__T1__Z
+                      (((((ulonglong)local_31c & 0x3f) << 6 | (ulonglong)local_31e & 0x3f) << 6 |
+                       (ulonglong)local_320 & 0xffffffff0000003f) << 8 |
+                       uVar2 << 0x20 | uVar2 & 0xfc0000ff);
+  }
+  __restgprlr_29(uVar2);
+  return;
 }
 
 
-// 829D3F40  WeaponHasGunPerk  (line unknown)
+// 829D3F40  ?WeaponHasGunPerk@@YA_NHW4eAttachment@@@Z  (line unknown)
 
-/* bool __cdecl WeaponHasGunPerk(int,enum eAttachment) */
-
-bool WeaponHasGunPerk(int param_1,eAttachment param_2)
+void _WeaponHasGunPerk__YA_NHW4eAttachment___Z(undefined8 param_1,int param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28(param_1,param_2);
+  undefined8 uVar1;
+  int iVar2;
+  int iVar3;
+  longlong lVar4;
+  
+  uVar1 = __savegprlr_28();
+  iVar2 = _BG_UnlockablesGetNumItemAttachmentsAtPoint__YAHHW4eAttachmentPoint___Z(uVar1,5);
+  lVar4 = 0;
+  if (0 < iVar2) {
+    do {
+      iVar3 = _BG_UnlockablesGetItemAttachmentAtPointByIndex__YA_AW4eAttachment__HW4eAttachmentPoint__H_Z
+                        (uVar1,5,lVar4);
+      if (iVar3 == param_2) {
+        __restgprlr_28(1);
+        return;
+      }
+      lVar4 = lVar4 + 1;
+    } while ((int)lVar4 < iVar2);
+  }
+  __restgprlr_28(0);
+  return;
 }
 
 
@@ -303,41 +653,150 @@ longlong _GunPerkCount__YAHXZ(void)
 void _GunPerkFromIndex__YA_AW4eAttachment__H_Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  int iVar1;
+  int iVar2;
+  undefined4 *puVar3;
+  int iVar4;
+  longlong lVar5;
+  
+  iVar1 = __savegprlr_29();
+  iVar4 = 0;
+  lVar5 = 0;
+  iVar2 = _BG_GetWeaponAttachmentCount__YAHXZ();
+  if (0 < iVar2) {
+    do {
+      puVar3 = (undefined4 *)_BG_GetAttachmentTableEntry__YAPBUAttachmentTableEntry__H_Z(lVar5);
+      if ((*(char *)(puVar3 + 0xc) != '\0') && (puVar3[1] == 5)) {
+        if (iVar4 == iVar1) {
+          __restgprlr_29(*puVar3);
+          return;
+        }
+        iVar4 = iVar4 + 1;
+      }
+      lVar5 = lVar5 + 1;
+      iVar2 = _BG_GetWeaponAttachmentCount__YAHXZ();
+    } while ((int)lVar5 < iVar2);
+  }
+  __restgprlr_29(0x1e);
+  return;
 }
 
 
 // 829D4098  ?BG_SetupWeaponVariantDef@@YAHPAUWeaponVariantDef@@P6AXI@Z@Z  (line unknown)
+// global bg_lastParsedWeaponIndex 84d3eb90 HighGlobal uint (4)
+// global bg_lastParsedWeaponIndex 84d3eb93 HighGlobal undefined1 (1)
+// global DAT_84d3eb98 84d3eb98 HighGlobal undefined1 (1)
 
-void _BG_SetupWeaponVariantDef__YAHPAUWeaponVariantDef__P6AXI_Z_Z(void)
+void _BG_SetupWeaponVariantDef__YAHPAUWeaponVariantDef__P6AXI_Z_Z
+               (undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  uint uVar1;
+  uint uVar2;
+  uint uVar3;
+  undefined1 uVar4;
+  undefined8 in_r0;
+  WeaponVariantDef **ppWVar5;
+  char cVar7;
+  undefined4 uVar6;
+  ulonglong uVar8;
+  
+  ppWVar5 = (WeaponVariantDef **)__savegprlr_27();
+  uVar8 = (ulonglong)bg_lastParsedWeaponIndex + 1;
+  bg_lastParsedWeaponIndex = (uint)uVar8;
+  if ((0xff < (uVar8 & 0xffffffff)) &&
+     (cVar7 = Assert_MyHandler(0xffffffff82173fac,0x186,0,0xffffffff82174320,0xffffffff821743f0,
+                               uVar8,0x100), cVar7 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  uVar3 = bg_lastParsedWeaponIndex;
+  uVar4 = (undefined1)bg_lastParsedWeaponIndex;
+  uVar1 = bg_lastParsedWeaponIndex & 0xff;
+  uVar2 = bg_lastParsedWeaponIndex & 0xff;
+  (&bg_weaponVariantDefs)[bg_lastParsedWeaponIndex & 0xff] = ppWVar5;
+  (&DAT_84d3e38c)[uVar1 * 2] = uVar3 & 0xff;
+  uVar6 = _Com_HashString__YAHPBDH_Z(*(&bg_weaponVariantDefs)[uVar2],0);
+  (&DAT_84d3e388)[uVar1 * 2] = uVar6;
+  DAT_84d3eb98 = 0;
+  _BG_SetupWeaponAlts__YAXTWeapon__P6AXI_Z_Z(uVar4,param_2);
+  _BG_SetupDualWieldAlts__YAXTWeapon__P6AXI_Z_Z(uVar4,param_2);
+  _BG_SetUpAmmoForWeapon__YAXTWeapon___Z(uVar4);
+  _BG_SetupWeaponMountedVersions__YAXTWeapon__P6AXI_Z_Z(uVar4,param_2);
+  if ((param_2 & 0xffffffff) != 0) {
+    (*(code *)param_2)(uVar4);
+  }
+  __restgprlr_27(uVar4);
+  return;
 }
 
 
-// 829D41A0  BG_FillInAllWeaponItems  (line unknown)
+// 829D41A0  ?BG_FillInAllWeaponItems@@YAXXZ  (line unknown)
+// global bg_lastParsedWeaponIndex 84d3eb90 HighGlobal uint (4)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* void __cdecl BG_FillInAllWeaponItems(void) */
-
-void BG_FillInAllWeaponItems(void)
+void _BG_FillInAllWeaponItems__YAXXZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  byte bVar1;
+  uint uVar2;
+  uint uVar3;
+  
   __savegprlr_28();
+  _BG_ResetWeaponUsedMasks__YAXXZ();
+  bVar1 = 1;
+  uVar3 = bg_lastParsedWeaponIndex + 1;
+  if (1 < uVar3) {
+    uVar2 = 1;
+    do {
+      _BG_SetupWeaponDefAmmoIndexes__YAXTWeapon__PAUWeaponDef__PAUWeaponVariantDef___Z
+                (bVar1,(&bg_weaponVariantDefs)[uVar2][2],(&bg_weaponVariantDefs)[uVar2]);
+      _BG_SetupWeaponAttachmentsAmmoIndexes__YAXTWeapon__PAUWeaponDef__PAUWeaponVariantDef___Z
+                (bVar1,(&bg_weaponVariantDefs)[uVar2][2],(&bg_weaponVariantDefs)[uVar2]);
+      _BG_SetupWeaponDefSharedAmmoIndexes__YAXTWeapon__PAUWeaponDef___Z
+                (bVar1,(&bg_weaponVariantDefs)[uVar2][2]);
+      _BG_SetupWeaponDefClipIndexes__YAXTWeapon__PAUWeaponDef__PAUWeaponVariantDef___Z
+                (bVar1,(&bg_weaponVariantDefs)[uVar2][2],(&bg_weaponVariantDefs)[uVar2]);
+      _BG_SetupWeaponAttachmentsClipIndexes__YAXTWeapon__PAUWeaponDef__PAUWeaponVariantDef___Z
+                (bVar1,(&bg_weaponVariantDefs)[uVar2][2],(&bg_weaponVariantDefs)[uVar2]);
+      bVar1 = bVar1 + 1;
+      uVar2 = (uint)bVar1;
+    } while (uVar2 < uVar3);
+  }
+  __restgprlr_28();
+  return;
 }
 
 
 // 829D4258  ?BG_GetWeaponForName@@YA?ATWeapon@@PBDP6AXI@Z@Z  (line unknown)
 
-void _BG_GetWeaponForName__YA_ATWeapon__PBDP6AXI_Z_Z(void)
+void _BG_GetWeaponForName__YA_ATWeapon__PBDP6AXI_Z_Z(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  char *pcVar2;
+  int iVar3;
+  ulonglong uVar1;
+  char cVar4;
+  ulonglong uVar5;
+  
+  pcVar2 = (char *)__savegprlr_28();
+  uVar5 = 0;
+  if ((((pcVar2 != (char *)0x0) && (*pcVar2 != '\0')) &&
+      (iVar3 = _I_stricmp__YAHPBD0_Z(pcVar2,0xffffffff82005d90), iVar3 != 0)) &&
+     (uVar5 = BG_FindWeaponForName(pcVar2), (uVar5 & 0xff) == 0)) {
+    uVar1 = _BG_LoadWeaponVariantDef__YAPAUWeaponVariantDef__PBD_Z(pcVar2);
+    if ((uVar1 & 0xffffffff) == 0) {
+      _Com_DPrintf__YAXHPBDZZ(0x1b,0xffffffff82174450,pcVar2);
+    }
+    else {
+      cVar4 = _DB_IsXAssetDefault__YA_NW4XAssetType__PBD_Z(0x1a,pcVar2);
+      if (cVar4 == '\0') {
+        uVar1 = _BG_SetupWeaponVariantDef__YAHPAUWeaponVariantDef__P6AXI_Z_Z(uVar1,param_2);
+        __restgprlr_28(uVar5 & 0xffffff00 | uVar1 & 0xffffffff000000ff);
+        return;
+      }
+    }
+  }
+  __restgprlr_28(uVar5);
+  return;
 }
 
 
@@ -353,72 +812,340 @@ void _BG_GetWeaponForName__YA_ATWeapon__PBD_Z(undefined8 param_1)
 
 // 829D4320  ?BG_SetupAltWeaponIndex@@YAXTWeapon@@PAUWeaponVariantDef@@P6AXI@Z@Z  (line unknown)
 
-void _BG_SetupAltWeaponIndex__YAXTWeapon__PAUWeaponVariantDef__P6AXI_Z_Z(void)
+void _BG_SetupAltWeaponIndex__YAXTWeapon__PAUWeaponVariantDef__P6AXI_Z_Z
+               (undefined8 param_1,ulonglong param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_24();
+  char *pcVar1;
+  WeaponVariantDef **ppWVar2;
+  bool bVar3;
+  undefined8 in_r0;
+  uint uVar4;
+  uint uVar5;
+  char cVar6;
+  int iVar7;
+  
+  uVar4 = __savegprlr_24();
+  iVar7 = 0;
+  if ((param_2 & 0xffffffff) != 0) {
+    while( true ) {
+      pcVar1 = *(char **)((int)param_2 + 0x10);
+      if (*pcVar1 == '\0') break;
+      uVar5 = _BG_GetWeaponForName__YA_ATWeapon__PBDP6AXI_Z_Z(pcVar1,param_3);
+      if ((uVar5 == 0) || (bVar3 = false, (uVar5 & 0xff) == 0)) {
+        bVar3 = true;
+      }
+      if (bVar3) {
+        _Com_PrintWarning__YAXHPBDZZ(0x1b,0xffffffff8217446c,*(undefined4 *)((int)param_2 + 0x10));
+        break;
+      }
+      ppWVar2 = (&bg_weaponVariantDefs)[uVar5 & 0xff];
+      param_2 = ZEXT48(ppWVar2);
+      if (((param_2 != 0) && (ppWVar2[2] != (WeaponVariantDef *)0x0)) &&
+         ((ppWVar2[1] = (WeaponVariantDef *)-(uVar4 & 0xff), *(int *)(ppWVar2[2] + 0x2c) == 3 ||
+          (uVar5 == uVar4)))) {
+        cVar6 = _BG_IsAltWeaponAdsOnly__YA_NTWeapon___Z();
+        if (cVar6 == '\0') {
+          ppWVar2[0x74] = (WeaponVariantDef *)0x0;
+          __restgprlr_24();
+          return;
+        }
+        break;
+      }
+      iVar7 = iVar7 + 1;
+      if ((10 < iVar7) &&
+         (cVar6 = Assert_MyHandler(0xffffffff82173fac,0x2ca,0,0xffffffff8225c6da,0xffffffff8217449c)
+         , cVar6 == '\0')) {
+        trapWord(0x1f,in_r0,0x16);
+      }
+      if (param_2 == 0) {
+        __restgprlr_24();
+        return;
+      }
+    }
+  }
+  __restgprlr_24();
+  return;
 }
 
 
-// 829D4460  BG_WeaponVariantPrecache  (line unknown)
+// 829D4460  ?BG_WeaponVariantPrecache@@YAXTWeapon@@P6AXI@ZPBD2@Z  (line unknown)
 
-/* void __cdecl BG_WeaponVariantPrecache(union Weapon,void (__cdecl*)(unsigned int),char const
-   *,char const *) */
-
-void BG_WeaponVariantPrecache(void)
+void _BG_WeaponVariantPrecache__YAXTWeapon__P6AXI_ZPBD2_Z
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  WeaponVariantDef *pWVar1;
+  WeaponVariantDef **ppWVar2;
+  bool bVar3;
+  undefined8 uVar4;
+  undefined8 uVar5;
+  char cVar7;
+  uint uVar6;
+  WeaponVariantDef *pWVar8;
+  
+  uVar4 = __savegprlr_27();
+  uVar5 = _va__YAPADPBDZZ(0xffffffff82010564,param_3,param_4);
+  cVar7 = _DB_DoesXAssetExist__YA_NW4XAssetType__PBD_Z(0x1a,uVar5);
+  if (cVar7 != '\0') {
+    uVar6 = _BG_GetWeaponForName__YA_ATWeapon__PBDP6AXI_Z_Z(uVar5,param_2);
+    if ((uVar6 == 0) || (bVar3 = false, (uVar6 & 0xff) == 0)) {
+      bVar3 = true;
+    }
+    if (!bVar3) {
+      ppWVar2 = (&bg_weaponVariantDefs)[uVar6 & 0xff];
+      if ((ppWVar2 != (WeaponVariantDef **)0x0) &&
+         (pWVar1 = ppWVar2[2], pWVar1 != (WeaponVariantDef *)0x0)) {
+        pWVar8 = (WeaponVariantDef *)-((uint)uVar4 & 0xff);
+        ppWVar2[1] = pWVar8;
+        _BG_SetupAltWeaponIndex__YAXTWeapon__PAUWeaponVariantDef__P6AXI_Z_Z(uVar4,ppWVar2,param_2);
+        if (**(char **)(pWVar1 + 0x678) != '\0') {
+          uVar6 = _BG_GetWeaponForName__YA_ATWeapon__PBDP6AXI_Z_Z
+                            (*(char **)(pWVar1 + 0x678),param_2);
+          if ((uVar6 == 0) || (bVar3 = false, (uVar6 & 0xff) == 0)) {
+            bVar3 = true;
+          }
+          if (bVar3) {
+            _Com_PrintWarning__YAXHPBDZZ(0x1b,0xffffffff8217450c,*(undefined4 *)(pWVar1 + 0x678));
+            __restgprlr_27();
+            return;
+          }
+          if ((&bg_weaponVariantDefs)[uVar6 & 0xff] != (WeaponVariantDef **)0x0) {
+            (&bg_weaponVariantDefs)[uVar6 & 0xff][1] = pWVar8;
+            __restgprlr_27();
+            return;
+          }
+        }
+      }
+      goto LAB_829d45ac;
+    }
+  }
+  _Com_PrintWarning__YAXHPBDZZ(0x1b,0xffffffff821744d8,param_3,param_4);
+LAB_829d45ac:
+  __restgprlr_27();
+  return;
 }
 
 
-// 829D45B8  PrecacheGunPerk_r  (line unknown)
+// 829D45B8  ?PrecacheGunPerk_r@@YAXHHTWeapon@@P6AXI@ZPBD2AAH_K@Z  (line unknown)
 
-/* void __cdecl PrecacheGunPerk_r(int,int,union Weapon,void (__cdecl*)(unsigned int),char const
-   *,char const *,int &,unsigned __int64) */
-
-void PrecacheGunPerk_r(void)
+void _PrecacheGunPerk_r__YAXHHTWeapon__P6AXI_ZPBD2AAH_K_Z
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+               undefined8 param_5,undefined8 param_6,undefined8 param_7,ulonglong param_8)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_17();
+  undefined8 in_r0;
+  longlong lVar1;
+  int iVar3;
+  undefined8 uVar2;
+  char cVar4;
+  int *piVar5;
+  int iVar6;
+  undefined1 auStack_c0 [192];
+  
+  lVar1 = __savegprlr_17();
+  piVar5 = (int *)param_7;
+  if (*piVar5 < 2) {
+    iVar3 = _GunPerkCount__YAHXZ();
+    lVar1 = lVar1 + 1;
+    iVar6 = (int)lVar1;
+    while (iVar6 < iVar3) {
+      uVar2 = _GunPerkFromIndex__YA_AW4eAttachment__H_Z(lVar1);
+      if (((int)uVar2 == 0x1e) &&
+         (cVar4 = Assert_MyHandler(0xffffffff82173fac,0x34e,0,0xffffffff82174544,0xffffffff8225c6da)
+         , cVar4 == '\0')) {
+        trapWord(0x1f,in_r0,0x16);
+      }
+      cVar4 = _WeaponHasGunPerk__YA_NHW4eAttachment___Z(param_2,uVar2);
+      if ((cVar4 != '\0') && ((1L << ((longlong)(int)uVar2 & 0x7fU) & param_8) == 0)) {
+        *piVar5 = *piVar5 + 1;
+        uVar2 = _BG_GetAttachmentName__YAPBDW4eAttachment___Z(uVar2);
+        _Com_sprintf__YAHPADHPBDZZ(auStack_c0,0x40,0xffffffff820177dc,param_5,uVar2);
+        _PrecacheGunPerk_r__YAXHHTWeapon__P6AXI_ZPBD2AAH_K_Z
+                  (lVar1,param_2,param_3,param_4,auStack_c0,param_6,param_7,param_8);
+        *piVar5 = *piVar5 + -1;
+      }
+      lVar1 = lVar1 + 1;
+      iVar6 = (int)lVar1;
+    }
+    _BG_WeaponVariantPrecache__YAXTWeapon__P6AXI_ZPBD2_Z(param_3,param_4,param_5,param_6);
+  }
+  __restgprlr_17();
+  return;
 }
 
 
-// 829D4718  WeaponVariantPrecacheGunPerk  (line unknown)
+// 829D4718  ?WeaponVariantPrecacheGunPerk@@YAXHTWeapon@@P6AXI@ZPBD2AAH_K@Z  (line unknown)
 
-/* void __cdecl WeaponVariantPrecacheGunPerk(int,union Weapon,void (__cdecl*)(unsigned int),char
-   const *,char const *,int &,unsigned __int64) */
-
-void WeaponVariantPrecacheGunPerk(void)
+void _WeaponVariantPrecacheGunPerk__YAXHTWeapon__P6AXI_ZPBD2AAH_K_Z
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+               undefined8 param_5,undefined8 param_6,ulonglong param_7)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_17();
+  undefined8 in_r0;
+  undefined8 uVar1;
+  int iVar5;
+  undefined8 uVar2;
+  char cVar6;
+  undefined8 uVar3;
+  ulonglong uVar4;
+  longlong lVar7;
+  undefined1 auStack_c0 [192];
+  
+  uVar1 = __savegprlr_17();
+  iVar5 = _BG_UnlockablesGetNumItemAttachmentsAtPoint__YAHHW4eAttachmentPoint___Z(uVar1,5);
+  if (0 < iVar5) {
+    iVar5 = _GunPerkCount__YAHXZ();
+    if (0 < iVar5) {
+      lVar7 = 0;
+      do {
+        uVar2 = _GunPerkFromIndex__YA_AW4eAttachment__H_Z(lVar7);
+        if (((int)uVar2 == 0x1e) &&
+           (cVar6 = Assert_MyHandler(0xffffffff82173fac,0x378,0,0xffffffff82174544,
+                                     0xffffffff8225c6da), cVar6 == '\0')) {
+          trapWord(0x1f,in_r0,0x16);
+        }
+        cVar6 = _WeaponHasGunPerk__YA_NHW4eAttachment___Z(uVar1,uVar2);
+        if (cVar6 != '\0') {
+          if ((1L << ((longlong)(int)uVar2 & 0x7fU) & param_7) == 0) {
+            uVar3 = _BG_GetAttachmentName__YAPBDW4eAttachment___Z(uVar2);
+            _Com_sprintf__YAHPADHPBDZZ(auStack_c0,0x40,0xffffffff820177dc,param_4,uVar3);
+            uVar4 = _BG_GetAttachmentCompatibleAttachmentsBitMask__YA_KW4eAttachment___Z(uVar2);
+            _PrecacheGunPerk_r__YAXHHTWeapon__P6AXI_ZPBD2AAH_K_Z
+                      (lVar7,uVar1,param_2,param_3,auStack_c0,param_5,param_6,param_7 | ~uVar4);
+          }
+        }
+        lVar7 = lVar7 + 1;
+      } while ((int)lVar7 < iVar5);
+    }
+  }
+  __restgprlr_17();
+  return;
 }
 
 
 // 829D4850  ?BG_WeaponVariantPrecache_r@@YA_NHTWeapon@@P6AXI@ZPBD2W4eAttachmentPoint@@H_NAAH_K@Z  (line unknown)
 
-void _BG_WeaponVariantPrecache_r__YA_NHTWeapon__P6AXI_ZPBD2W4eAttachmentPoint__H_NAAH_K_Z(void)
+void _BG_WeaponVariantPrecache_r__YA_NHTWeapon__P6AXI_ZPBD2W4eAttachmentPoint__H_NAAH_K_Z
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+               undefined8 param_5,longlong param_6,longlong param_7,ulonglong param_8)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_21();
+  undefined8 uVar1;
+  int iVar4;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  char cVar5;
+  ulonglong uVar6;
+  int *in_stack_00000054;
+  ulonglong in_stack_00000058;
+  undefined1 auStack_a0 [160];
+  
+  uVar1 = __savegprlr_21();
+  iVar4 = (int)param_6;
+  if (iVar4 == 5) {
+    _WeaponVariantPrecacheGunPerk__YAXHTWeapon__P6AXI_ZPBD2AAH_K_Z();
+  }
+  if ((param_8 & 0xff) == 0) {
+    param_8 = 1;
+    _BG_WeaponVariantPrecache__YAXTWeapon__P6AXI_ZPBD2_Z(param_2,param_3,param_4,param_5);
+  }
+  if (((*in_stack_00000054 < 2) && (iVar4 != 6)) && (iVar4 != 5)) {
+    uVar6 = 1;
+    if ((int)param_7 == 0) {
+      uVar6 = _BG_WeaponVariantPrecache_r__YA_NHTWeapon__P6AXI_ZPBD2W4eAttachmentPoint__H_NAAH_K_Z
+                        (uVar1,param_2,param_3,param_4,param_5,param_6 + 1,0,param_8);
+    }
+    iVar4 = _BG_UnlockablesGetNumItemAttachmentsAtPoint__YAHHW4eAttachmentPoint___Z(uVar1,param_6);
+    if ((int)param_7 != iVar4) {
+      _BG_WeaponVariantPrecache_r__YA_NHTWeapon__P6AXI_ZPBD2W4eAttachmentPoint__H_NAAH_K_Z
+                (uVar1,param_2,param_3,param_4,param_5,param_6,param_7 + 1,param_8);
+      uVar2 = _BG_UnlockablesGetItemAttachmentAtPointByIndex__YA_AW4eAttachment__HW4eAttachmentPoint__H_Z
+                        (uVar1,param_6,param_7);
+      iVar4 = (int)uVar2;
+      if ((iVar4 != 0) && (iVar4 != 4)) {
+        if ((1L << ((longlong)iVar4 & 0x7fU) & in_stack_00000058) == 0) {
+          uVar3 = _BG_GetAttachmentName__YAPBDW4eAttachment___Z();
+          _Com_sprintf__YAHPADHPBDZZ(auStack_a0,0x40,0xffffffff820177dc,param_4,uVar3);
+          *in_stack_00000054 = *in_stack_00000054 + 1;
+          _BG_GetAttachmentCompatibleAttachmentsBitMask__YA_KW4eAttachment___Z(uVar2);
+          cVar5 = _BG_WeaponVariantPrecache_r__YA_NHTWeapon__P6AXI_ZPBD2W4eAttachmentPoint__H_NAAH_K_Z
+                            (uVar1,param_2,param_3,auStack_a0,param_5,param_6 + 1,0,0);
+          if ((cVar5 == '\0') || (uVar1 = 1, (uVar6 & 0xff) == 0)) {
+            uVar1 = 0;
+          }
+          *in_stack_00000054 = *in_stack_00000054 + -1;
+          __restgprlr_21(uVar1);
+          return;
+        }
+      }
+    }
+    __restgprlr_21(uVar6);
+    return;
+  }
+  __restgprlr_21(1);
+  return;
 }
 
 
-// 829D4A48  BG_LoadWeaponTableBaseAndVariants  (line unknown)
+// 829D4A48  ?BG_LoadWeaponTableBaseAndVariants@@YA_NHPBDP6AXI@Z@Z  (line unknown)
+// global bg_lastParsedWeaponIndex 84d3eb90 HighGlobal uint (4)
 
-/* bool __cdecl BG_LoadWeaponTableBaseAndVariants(int,char const *,void (__cdecl*)(unsigned int)) */
-
-bool BG_LoadWeaponTableBaseAndVariants(int param_1,char *param_2,_func_void_uint *param_3)
+void _BG_LoadWeaponTableBaseAndVariants__YA_NHPBDP6AXI_Z_Z
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_22(param_1,param_2,param_3);
+  int iVar1;
+  uint uVar2;
+  undefined8 in_r0;
+  undefined8 uVar3;
+  char *pcVar6;
+  undefined8 uVar4;
+  ulonglong uVar5;
+  bool bVar7;
+  char cVar8;
+  ulonglong uVar9;
+  
+  uVar3 = __savegprlr_22();
+  pcVar6 = (char *)_BG_UnlockablesGetItemRef__YAPBDH_Z();
+  uVar2 = bg_lastParsedWeaponIndex;
+  if (*pcVar6 != '\0') {
+    uVar4 = _va__YAPADPBDZZ(0xffffffff82010564,pcVar6,param_2);
+    uVar5 = _BG_GetWeaponForName__YA_ATWeapon__PBDP6AXI_Z_Z(uVar4,param_3);
+    if (((uVar5 & 0xffffffff) == 0) || (bVar7 = false, (uVar5 & 0xff) == 0)) {
+      bVar7 = true;
+    }
+    if (!bVar7) {
+      uVar9 = 1;
+      iVar1 = *(int *)((int)&bg_weaponVariantDefs + ((uint)((uVar5 & 0xffffffff) << 2) & 0x3fc));
+      *(int *)(*(int *)(iVar1 + 8) + 0x3c) = (int)uVar3;
+      cVar8 = _BG_WeaponUsesAttachments__YA_NPBUWeaponVariantDef___Z(iVar1);
+      if (cVar8 == '\0') {
+        uVar9 = _BG_WeaponVariantPrecache_r__YA_NHTWeapon__P6AXI_ZPBD2W4eAttachmentPoint__H_NAAH_K_Z
+                          (uVar3,uVar5,param_3,pcVar6,param_2,1,0,0);
+        if ((uVar9 & 0xff) == 0) {
+          _Com_PrintWarning__YAXHPBDZZ(0x1b,0xffffffff821745a0,pcVar6,param_2);
+        }
+      }
+      if ((*(int *)(iVar1 + 8) == 0) &&
+         (cVar8 = Assert_MyHandler(0xffffffff82173fac,0x3e6,0,0xffffffff82174568,0xffffffff8225c6da)
+         , cVar8 == '\0')) {
+        trapWord(0x1f,in_r0,0x16);
+      }
+      *(uint *)(iVar1 + 4) = (bg_lastParsedWeaponIndex - uVar2) + -1;
+      __restgprlr_22(uVar9);
+      return;
+    }
+    bVar7 = Com_SessionMode_IsZombiesGame();
+    if (bVar7) {
+      _Com_PrintWarning__YAXHPBDZZ(0x1b,0xffffffff82174618);
+      __restgprlr_22(0);
+      return;
+    }
+    _Com_Error__YAXW4errorParm_t__PBDZZ(1,0xffffffff821745d8,pcVar6,param_2);
+  }
+  __restgprlr_22(0);
+  return;
 }
 
 
@@ -427,17 +1154,91 @@ bool BG_LoadWeaponTableBaseAndVariants(int param_1,char *param_2,_func_void_uint
 void _BG_GetWeaponTableItemIndex__YAHTWeapon___Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  WeaponVariantDef **ppWVar1;
+  undefined8 in_r0;
+  uint uVar2;
+  char cVar4;
+  int iVar3;
+  uint uVar5;
+  
+  uVar2 = __savegprlr_28();
+  uVar5 = uVar2 & 0xff;
+  if ((0xff < uVar5) &&
+     (cVar4 = Assert_MyHandler(0xffffffff82173fac,0x3f0,0,0xffffffff82174658,0xffffffff8225c6da),
+     cVar4 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  iVar3 = _BG_GetWeaponVariantDef__YAPBUWeaponVariantDef__TWeapon___Z(uVar2);
+  if (*(int *)(iVar3 + 4) < 0) {
+    uVar5 = -*(int *)(iVar3 + 4) & 0xff;
+  }
+  ppWVar1 = (&bg_weaponVariantDefs)[uVar5];
+  if (((ppWVar1 == (WeaponVariantDef **)0x0) || (ppWVar1[2] == (WeaponVariantDef *)0x0)) &&
+     (cVar4 = Assert_MyHandler(0xffffffff82173fac,0x3f3,0,0xffffffff82174568,0xffffffff8225c6da),
+     cVar4 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if ((ppWVar1 != (WeaponVariantDef **)0x0) && (ppWVar1[2] != (WeaponVariantDef *)0x0)) {
+    __restgprlr_28(*(undefined4 *)(ppWVar1[2] + 0x3c));
+    return;
+  }
+  __restgprlr_28(0xffffffffffffffff);
+  return;
 }
 
 
 // 829D4CF8  ?BG_LoadWeaponTable@@YA_NPBDP6AXI@Z@Z  (line unknown)
+// global bg_firstWeaponTableIndex 84d3eb88 HighGlobal uint (4)
+// global bg_lastParsedWeaponIndex 84d3eb90 HighGlobal uint (4)
+// global bg_lastWeaponTableIndex 84d3eb8c HighGlobal uint (4)
 
-void _BG_LoadWeaponTable__YA_NPBDP6AXI_Z_Z(void)
+void _BG_LoadWeaponTable__YA_NPBDP6AXI_Z_Z(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_24();
+  undefined8 in_r0;
+  undefined8 uVar1;
+  char cVar5;
+  int iVar3;
+  int iVar4;
+  undefined8 uVar2;
+  longlong lVar6;
+  longlong lVar7;
+  
+  uVar1 = __savegprlr_24();
+  if (bg_firstWeaponTableIndex == 0) {
+    if ((bg_lastParsedWeaponIndex != 1) &&
+       (cVar5 = Assert_MyHandler(0xffffffff82173fac,0x40d,0,0xffffffff821746ac,0xffffffff8225c6da),
+       cVar5 == '\0')) {
+      trapWord(0x1f,in_r0,0x16);
+    }
+    bg_firstWeaponTableIndex = bg_lastParsedWeaponIndex + 1;
+    iVar3 = _BG_UnlockablesGetDefaultWeaponItem__YAHXZ();
+    lVar6 = 0;
+    do {
+      iVar4 = (int)lVar6;
+      if ((((((iVar4 == 5) || (iVar4 == 0)) || (iVar4 == 1)) ||
+           (((iVar4 == 2 || (iVar4 == 6)) || ((iVar4 == 7 || ((iVar4 == 4 || (iVar4 == 8)))))))) ||
+          (iVar4 == 9)) || (((iVar4 == 10 || (iVar4 == 0xf)) || (iVar4 == 3)))) {
+        iVar4 = _BG_UnlockablesBuildItemListForGroupForWeaponTable__YAHW4itemGroup_t___Z(lVar6);
+        lVar7 = 0;
+        if (0 < iVar4) {
+          do {
+            uVar2 = _BG_UnlockablesGetItemIndexInSlot__YAHH_Z(lVar7);
+            if (((int)uVar2 != iVar3) && ((int)uVar2 != -2)) {
+              _BG_LoadWeaponTableBaseAndVariants__YA_NHPBDP6AXI_Z_Z(uVar2,uVar1,param_2);
+            }
+            lVar7 = lVar7 + 1;
+          } while ((int)lVar7 < iVar4);
+        }
+      }
+      lVar6 = lVar6 + 1;
+    } while ((int)lVar6 < 0x14);
+    bg_lastWeaponTableIndex = bg_lastParsedWeaponIndex;
+    _Com_DPrintf__YAXHPBDZZ
+              (0x1b,0xffffffff82174678,
+               (ulonglong)bg_lastParsedWeaponIndex - (ulonglong)bg_firstWeaponTableIndex);
+  }
+  __restgprlr_24(1);
+  return;
 }
 

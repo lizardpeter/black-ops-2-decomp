@@ -40,12 +40,12 @@ undefined8 _G_GetActorProneInfoFromEntNum__YAPAUactor_prone_info_s__H_Z(int para
       trapWord(0x1f,in_r0,0x16);
     }
   }
-  if (*(int *)(&DAT_83eaa518 + iStack00000014 * 0x31c) == 0) {
+  if ((&DAT_83eaa518)[iStack00000014 * 199] == 0) {
     uVar1 = 0;
   }
   else {
     uVar1 = _G_GetActorProneInfo__YAPAUactor_prone_info_s__PAUactor_t___Z
-                      (*(undefined4 *)(&DAT_83eaa518 + iStack00000014 * 0x31c));
+                      ((&DAT_83eaa518)[iStack00000014 * 199]);
   }
   return uVar1;
 }

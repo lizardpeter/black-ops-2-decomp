@@ -2,11 +2,88 @@
 
 // 8272B600  ?XModelGetStaticBounds@@YAHPBUXModel@@QBTvec3_t@@AAT2@2@Z  (line unknown)
 
-void _XModelGetStaticBounds__YAHPBUXModel__QBTvec3_t__AAT2_2_Z(void)
+void _XModelGetStaticBounds__YAHPBUXModel__QBTvec3_t__AAT2_2_Z
+               (undefined8 param_1,undefined8 param_2,undefined4 *param_3,undefined4 *param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_24();
+  float fVar1;
+  undefined8 in_r0;
+  int iVar2;
+  char cVar3;
+  float *pfVar4;
+  int iVar5;
+  int iVar6;
+  uint uVar7;
+  undefined4 *puVar8;
+  longlong lVar9;
+  undefined4 local_70;
+  undefined4 local_6c;
+  undefined4 local_68;
+  float local_60 [24];
+  
+  iVar2 = __savegprlr_24();
+  if (*(int *)(iVar2 + 0x9c) == 0) {
+    if ((*(int *)(iVar2 + 0xa0) != 0) &&
+       (cVar3 = Assert_MyHandler(0xffffffff820ef070,0x640,0,0xffffffff820ef09c,0xffffffff8225c6da),
+       cVar3 == '\0')) {
+      trapWord(0x1f,in_r0,0x16);
+    }
+    __restgprlr_24(0);
+    return;
+  }
+  iVar5 = 0;
+  *param_3 = 0x7f7fffff;
+  param_3[1] = 0x7f7fffff;
+  param_3[2] = 0x7f7fffff;
+  *param_4 = 0xff7fffff;
+  param_4[1] = 0xff7fffff;
+  param_4[2] = 0xff7fffff;
+  if (0 < *(int *)(iVar2 + 0x9c)) {
+    iVar6 = 0;
+    do {
+      uVar7 = 0;
+      puVar8 = (undefined4 *)(iVar6 + *(int *)(iVar2 + 0x98));
+      do {
+        if ((uVar7 & 1) == 0) {
+          local_70 = puVar8[3];
+        }
+        else {
+          local_70 = *puVar8;
+        }
+        if ((uVar7 & 2) == 0) {
+          local_6c = puVar8[4];
+        }
+        else {
+          local_6c = puVar8[1];
+        }
+        if ((uVar7 & 4) == 0) {
+          local_68 = puVar8[5];
+        }
+        else {
+          local_68 = puVar8[2];
+        }
+        _MatrixTransformVector__YAXABTvec3_t__QBT1_AAT1__Z(&local_70,param_2,local_60);
+        pfVar4 = local_60;
+        lVar9 = 3;
+        do {
+          fVar1 = *pfVar4;
+          if (fVar1 < *(float *)(((int)param_3 - (int)local_60) + (int)pfVar4)) {
+            *(float *)(((int)param_3 - (int)local_60) + (int)pfVar4) = fVar1;
+          }
+          if (*(float *)(((int)param_4 - (int)local_60) + (int)pfVar4) < fVar1) {
+            *(float *)(((int)param_4 - (int)local_60) + (int)pfVar4) = fVar1;
+          }
+          pfVar4 = pfVar4 + 1;
+          lVar9 = lVar9 + -1;
+        } while (lVar9 != 0);
+        uVar7 = uVar7 + 1;
+      } while ((int)uVar7 < 8);
+      iVar5 = iVar5 + 1;
+      iVar6 = iVar6 + 0x24;
+    } while (iVar5 < *(int *)(iVar2 + 0x9c));
+  }
+  __restgprlr_24(1);
+  return;
 }
 
 

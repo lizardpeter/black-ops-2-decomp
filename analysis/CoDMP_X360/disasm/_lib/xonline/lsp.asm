@@ -3,3 +3,99 @@
 ; 82B7FF60  XTitleServerCreateEnumerator  (line unknown)
   82B7FF60  7D8802A6             mfspr r12,LR
   82B7FF64  48180AC9             bl 0x82d00a2c
+  82B7FF68  9421FF60             stwu r1,-0xa0(r1)
+  82B7FF6C  3B800000             li r28,0x0
+  82B7FF70  7C7D1B78             or r29,r3,r3
+  82B7FF74  7C9B2378             or r27,r4,r4
+  82B7FF78  93810054             stw r28,0x54(r1)
+  82B7FF7C  7CBA2B78             or r26,r5,r5
+  82B7FF80  93810050             stw r28,0x50(r1)
+  82B7FF84  7CD93378             or r25,r6,r6
+  82B7FF88  2B030000             cmplwi cr6,r3,0x0
+  82B7FF8C  419A0034             beq cr6,0x82b7ffc0
+  82B7FF90  7C6B1B78             or r11,r3,r3
+LAB_82b7ff94:
+  82B7FF94  894B0000             lbz r10,0x0(r11)
+  82B7FF98  396B0001             addi r11,r11,0x1
+  82B7FF9C  2B0A0000             cmplwi cr6,r10,0x0
+  82B7FFA0  409AFFF4             bne cr6,0x82b7ff94
+  82B7FFA4  7D7D5850             subf r11,r29,r11
+  82B7FFA8  396BFFFF             subi r11,r11,0x1
+  82B7FFAC  557E003E             rlwinm r30,r11,0x0,0x0,0x1f
+  82B7FFB0  2B1E00C7             cmplwi cr6,r30,0xc7
+  82B7FFB4  40990010             ble cr6,0x82b7ffc4
+LAB_82b7ffb8:
+  82B7FFB8  3BE00057             li r31,0x57
+  82B7FFBC  480000F8             b 0x82b800b4
+LAB_82b7ffc0:
+  82B7FFC0  7F9EE378             or r30,r28,r28
+LAB_82b7ffc4:
+  82B7FFC4  2B1B0000             cmplwi cr6,r27,0x0
+  82B7FFC8  419AFFF0             beq cr6,0x82b7ffb8
+  82B7FFCC  2B1B03E8             cmplwi cr6,r27,0x3e8
+  82B7FFD0  4199FFE8             bgt cr6,0x82b7ffb8
+  82B7FFD4  2B190000             cmplwi cr6,r25,0x0
+  82B7FFD8  419AFFE0             beq cr6,0x82b7ffb8
+  82B7FFDC  3CC00005             lis r6,0x5
+  82B7FFE0  3CA00005             lis r5,0x5
+  82B7FFE4  39410050             addi r10,r1,0x50
+  82B7FFE8  39200000             li r9,0x0
+  82B7FFEC  7F68DB78             or r8,r27,r27
+  82B7FFF0  38E000D4             li r7,0xd4
+  82B7FFF4  60C6803A             ori r6,r6,0x803a
+  82B7FFF8  60A58039             ori r5,r5,0x8039
+  82B7FFFC  388000FC             li r4,0xfc
+  82B80000  3860FFFF             li r3,-0x1
+  82B80004  481BBBAD             bl 0x82d3bbb0
+  82B80008  7C7F1B79             or. r31,r3,r3
+  82B8000C  40820088             bne 0x82b80094
+  82B80010  38810054             addi r4,r1,0x54
+  82B80014  80610050             lwz r3,0x50(r1)
+  82B80018  481BBBA9             bl 0x82d3bbc0
+  82B8001C  7C7F1B79             or. r31,r3,r3
+  82B80020  40820074             bne 0x82b80094
+  82B80024  2B1A0000             cmplwi cr6,r26,0x0
+  82B80028  419A000C             beq cr6,0x82b80034
+  82B8002C  1D7B00D0             mulli r11,r27,0xd0
+  82B80030  917A0000             stw r11,0x0(r26)
+LAB_82b80034:
+  82B80034  81610054             lwz r11,0x54(r1)
+  82B80038  2B1E0000             cmplwi cr6,r30,0x0
+  82B8003C  3BEB0018             addi r31,r11,0x18
+  82B80040  419A0014             beq cr6,0x82b80054
+  82B80044  7FC5F378             or r5,r30,r30
+  82B80048  7FA4EB78             or r4,r29,r29
+  82B8004C  7FE3FB78             or r3,r31,r31
+  82B80050  48180D81             bl 0x82d00dd0
+LAB_82b80054:
+  82B80054  1D7B00D7             mulli r11,r27,0xd7
+  82B80058  7F9EF9AE             stbx r28,r30,r31
+  82B8005C  939F00C8             stw r28,0xc8(r31)
+  82B80060  388B0008             addi r4,r11,0x8
+  82B80064  38BF00D0             addi r5,r31,0xd0
+  82B80068  909F00CC             stw r4,0xcc(r31)
+  82B8006C  3C601800             lis r3,0x1800
+  82B80070  481BBD81             bl 0x82d3bdf0
+  82B80074  2C030000             cmpwi r3,0x0
+  82B80078  4080000C             bge 0x82b80084
+  82B8007C  3BE00008             li r31,0x8
+  82B80080  48000014             b 0x82b80094
+LAB_82b80084:
+  82B80084  81610050             lwz r11,0x50(r1)
+  82B80088  7F9FE378             or r31,r28,r28
+  82B8008C  93810050             stw r28,0x50(r1)
+  82B80090  91790000             stw r11,0x0(r25)
+LAB_82b80094:
+  82B80094  80610050             lwz r3,0x50(r1)
+  82B80098  2B030000             cmplwi cr6,r3,0x0
+  82B8009C  419A0008             beq cr6,0x82b800a4
+  82B800A0  4BFE6421             bl 0x82b664c0
+LAB_82b800a4:
+  82B800A4  80610054             lwz r3,0x54(r1)
+  82B800A8  2B030000             cmplwi cr6,r3,0x0
+  82B800AC  419A0008             beq cr6,0x82b800b4
+  82B800B0  481BB6C1             bl 0x82d3b770
+LAB_82b800b4:
+  82B800B4  7FE3FB78             or r3,r31,r31
+  82B800B8  382100A0             addi r1,r1,0xa0
+  82B800BC  481809C0             b 0x82d00a7c

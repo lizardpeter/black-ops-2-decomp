@@ -33,18 +33,26 @@ void _Actor_Zombie_Scripted_Finish__YIXPAUactor_t__W4ai_state_t___Z
 
 
 // 82BDE510  ?Actor_Zombie_Scripted_Think@@YI?AW4actor_think_result_t@@PAUactor_t@@@Z  (line unknown)
+// global DAT_8402182c 8402182c HighGlobal int (4)
 
 /* WARNING: Removing unreachable block (ram,0x82bde530) */
 
-void _Actor_Zombie_Scripted_Think__YI_AW4actor_think_result_t__PAUactor_t___Z(undefined4 param_1)
+undefined4 _Actor_Zombie_Scripted_Think__YI_AW4actor_think_result_t__PAUactor_t___Z(int param_1)
 
 {
-  undefined4 uStack00000014;
+  undefined4 uVar1;
+  int iStack00000014;
   
-  uStack00000014 = param_1;
+  iStack00000014 = param_1;
   PIXBeginNamedEvent_Copy_NoVarArgs(0xffffffffffffffff,0xffffffff82128830);
-                    /* WARNING: Subroutine does not return */
   _PROFC_BeginEntry__YAXXZ();
+  _BG_Actor_UpdateAnimationState__YAXW4LocalClientNum_t__PBUentityState_s__PAUactorInfo_t___Z
+            (0xffffffffffffffff,*(undefined4 *)(iStack00000014 + 4),
+             (longlong)((iStack00000014 - DAT_8402182c) / 0x2720) * 0x4f4 + -0x7bff0b48);
+  uVar1 = _Actor_ScriptedAnim_Think__YI_AW4actor_think_result_t__PAUactor_t___Z(iStack00000014);
+  _PROFC_EndEntry__YAXXZ();
+  PIXEndNamedEvent();
+  return uVar1;
 }
 
 
@@ -65,17 +73,25 @@ void _Actor_Zombie_Custom_Start__YI_NPAUactor_t__W4ai_state_t___Z
 
 
 // 82BDE608  ?Actor_Zombie_Custom_Think@@YI?AW4actor_think_result_t@@PAUactor_t@@@Z  (line unknown)
+// global DAT_8402182c 8402182c HighGlobal int (4)
 
 /* WARNING: Removing unreachable block (ram,0x82bde628) */
 
-void _Actor_Zombie_Custom_Think__YI_AW4actor_think_result_t__PAUactor_t___Z(undefined4 param_1)
+undefined4 _Actor_Zombie_Custom_Think__YI_AW4actor_think_result_t__PAUactor_t___Z(int param_1)
 
 {
-  undefined4 uStack00000014;
+  undefined4 uVar1;
+  int iStack00000014;
   
-  uStack00000014 = param_1;
+  iStack00000014 = param_1;
   PIXBeginNamedEvent_Copy_NoVarArgs(0xffffffffffffffff,0xffffffff82128840);
-                    /* WARNING: Subroutine does not return */
   _PROFC_BeginEntry__YAXXZ();
+  _BG_Actor_UpdateAnimationState__YAXW4LocalClientNum_t__PBUentityState_s__PAUactorInfo_t___Z
+            (0xffffffffffffffff,*(undefined4 *)(iStack00000014 + 4),
+             (longlong)((iStack00000014 - DAT_8402182c) / 0x2720) * 0x4f4 + -0x7bff0b48);
+  uVar1 = _Actor_CustomAnim_Think__YI_AW4actor_think_result_t__PAUactor_t___Z(iStack00000014);
+  _PROFC_EndEntry__YAXXZ();
+  PIXEndNamedEvent();
+  return uVar1;
 }
 

@@ -56,35 +56,83 @@ __savevmx_31:
   8312EB0C  7FEB61CE             stvx v31,r11,r12
   8312EB10  4E800020             blr
 
+; 8312EC6C  __savevmx_107  (line unknown)
+  8312EC6C  3960FEB0             li r11,-0x150
+  8312EC70  116B61CF             stvx128 vr107,r11,r12
+__savevmx_108:
+  8312EC74  3960FEC0             li r11,-0x140
+  8312EC78  118B61CF             stvx128 vr108,r11,r12
+__savevmx_109:
+  8312EC7C  3960FED0             li r11,-0x130
+  8312EC80  11AB61CF             stvx128 vr109,r11,r12
+
 ; 8312EC84  __savevmx_110  (line unknown)
   8312EC84  3960FEE0             li r11,-0x120
+  8312EC88  11CB61CF             stvx128 vr110,r11,r12
 
 ; 8312EC8C  __savevmx_111  (line unknown)
   8312EC8C  3960FEF0             li r11,-0x110
+  8312EC90  11EB61CF             stvx128 vr111,r11,r12
 
 ; 8312EC94  __savevmx_112  (line unknown)
   8312EC94  3960FF00             li r11,-0x100
+  8312EC98  120B61CF             stvx128 vr112,r11,r12
+__savevmx_113:
+  8312EC9C  3960FF10             li r11,-0xf0
+  8312ECA0  122B61CF             stvx128 vr113,r11,r12
+
+; 8312ECA4  __savevmx_114  (line unknown)
+  8312ECA4  3960FF20             li r11,-0xe0
+  8312ECA8  124B61CF             stvx128 vr114,r11,r12
+
+; 8312ECAC  __savevmx_115  (line unknown)
+  8312ECAC  3960FF30             li r11,-0xd0
+  8312ECB0  126B61CF             stvx128 vr115,r11,r12
 
 ; 8312ECB4  __savevmx_116  (line unknown)
   8312ECB4  3960FF40             li r11,-0xc0
+  8312ECB8  128B61CF             stvx128 vr116,r11,r12
+__savevmx_117:
+  8312ECBC  3960FF50             li r11,-0xb0
+  8312ECC0  12AB61CF             stvx128 vr117,r11,r12
 
 ; 8312ECC4  __savevmx_118  (line unknown)
   8312ECC4  3960FF60             li r11,-0xa0
+  8312ECC8  12CB61CF             stvx128 vr118,r11,r12
+
+; 8312ECCC  __savevmx_119  (line unknown)
+  8312ECCC  3960FF70             li r11,-0x90
+  8312ECD0  12EB61CF             stvx128 vr119,r11,r12
 
 ; 8312ECD4  __savevmx_120  (line unknown)
   8312ECD4  3960FF80             li r11,-0x80
+  8312ECD8  130B61CF             stvx128 vr120,r11,r12
 
 ; 8312ECDC  __savevmx_121  (line unknown)
   8312ECDC  3960FF90             li r11,-0x70
+  8312ECE0  132B61CF             stvx128 vr121,r11,r12
 
 ; 8312ECE4  __savevmx_122  (line unknown)
   8312ECE4  3960FFA0             li r11,-0x60
+  8312ECE8  134B61CF             stvx128 vr122,r11,r12
 
 ; 8312ECEC  __savevmx_123  (line unknown)
   8312ECEC  3960FFB0             li r11,-0x50
+  8312ECF0  136B61CF             stvx128 vr123,r11,r12
 
 ; 8312ECF4  __savevmx_124  (line unknown)
   8312ECF4  3960FFC0             li r11,-0x40
+  8312ECF8  138B61CF             stvx128 vr124,r11,r12
+__savevmx_125:
+  8312ECFC  3960FFD0             li r11,-0x30
+  8312ED00  13AB61CF             stvx128 vr125,r11,r12
+__savevmx_126:
+  8312ED04  3960FFE0             li r11,-0x20
+  8312ED08  13CB61CF             stvx128 vr126,r11,r12
+__savevmx_127:
+  8312ED0C  3960FFF0             li r11,-0x10
+  8312ED10  13EB61CF             stvx128 vr127,r11,r12
+  8312ED14  4E800020             blr
 
 ; 8312ED18  __restvmx  (line unknown)
   8312ED18  3960FEE0             li r11,-0x120
@@ -144,39 +192,78 @@ __restvmx_31:
 
 ; 8312EF04  __restvmx_107  (line unknown)
   8312EF04  3960FEB0             li r11,-0x150
+  8312EF08  116B60CF             lvx128 vr107,r11,r12
+__restvmx_108:
+  8312EF0C  3960FEC0             li r11,-0x140
+  8312EF10  118B60CF             lvx128 vr108,r11,r12
+__restvmx_109:
+  8312EF14  3960FED0             li r11,-0x130
+  8312EF18  11AB60CF             lvx128 vr109,r11,r12
 
 ; 8312EF1C  __restvmx_110  (line unknown)
   8312EF1C  3960FEE0             li r11,-0x120
+  8312EF20  11CB60CF             lvx128 vr110,r11,r12
 
 ; 8312EF24  __restvmx_111  (line unknown)
   8312EF24  3960FEF0             li r11,-0x110
+  8312EF28  11EB60CF             lvx128 vr111,r11,r12
 
 ; 8312EF2C  __restvmx_112  (line unknown)
   8312EF2C  3960FF00             li r11,-0x100
+  8312EF30  120B60CF             lvx128 vr112,r11,r12
+__restvmx_113:
+  8312EF34  3960FF10             li r11,-0xf0
+  8312EF38  122B60CF             lvx128 vr113,r11,r12
 
 ; 8312EF3C  __restvmx_114  (line unknown)
   8312EF3C  3960FF20             li r11,-0xe0
+  8312EF40  124B60CF             lvx128 vr114,r11,r12
 
 ; 8312EF44  __restvmx_115  (line unknown)
   8312EF44  3960FF30             li r11,-0xd0
+  8312EF48  126B60CF             lvx128 vr115,r11,r12
 
 ; 8312EF4C  __restvmx_116  (line unknown)
   8312EF4C  3960FF40             li r11,-0xc0
+  8312EF50  128B60CF             lvx128 vr116,r11,r12
+__restvmx_117:
+  8312EF54  3960FF50             li r11,-0xb0
+  8312EF58  12AB60CF             lvx128 vr117,r11,r12
 
 ; 8312EF5C  __restvmx_118  (line unknown)
   8312EF5C  3960FF60             li r11,-0xa0
+  8312EF60  12CB60CF             lvx128 vr118,r11,r12
+
+; 8312EF64  __restvmx_119  (line unknown)
+  8312EF64  3960FF70             li r11,-0x90
+  8312EF68  12EB60CF             lvx128 vr119,r11,r12
 
 ; 8312EF6C  __restvmx_120  (line unknown)
   8312EF6C  3960FF80             li r11,-0x80
+  8312EF70  130B60CF             lvx128 vr120,r11,r12
 
 ; 8312EF74  __restvmx_121  (line unknown)
   8312EF74  3960FF90             li r11,-0x70
+  8312EF78  132B60CF             lvx128 vr121,r11,r12
 
 ; 8312EF7C  __restvmx_122  (line unknown)
   8312EF7C  3960FFA0             li r11,-0x60
+  8312EF80  134B60CF             lvx128 vr122,r11,r12
 
 ; 8312EF84  __restvmx_123  (line unknown)
   8312EF84  3960FFB0             li r11,-0x50
+  8312EF88  136B60CF             lvx128 vr123,r11,r12
 
 ; 8312EF8C  __restvmx_124  (line unknown)
   8312EF8C  3960FFC0             li r11,-0x40
+  8312EF90  138B60CF             lvx128 vr124,r11,r12
+__restvmx_125:
+  8312EF94  3960FFD0             li r11,-0x30
+  8312EF98  13AB60CF             lvx128 vr125,r11,r12
+__restvmx_126:
+  8312EF9C  3960FFE0             li r11,-0x20
+  8312EFA0  13CB60CF             lvx128 vr126,r11,r12
+__restvmx_127:
+  8312EFA4  3960FFF0             li r11,-0x10
+  8312EFA8  13EB60CF             lvx128 vr127,r11,r12
+  8312EFAC  4E800020             blr

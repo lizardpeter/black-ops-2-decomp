@@ -3,10 +3,84 @@
 ; 82C10CE0  ?getInfo@bdCommonAddrInfo@@SAIABVbdCommonAddr@@PADI@Z  (line unknown)
   82C10CE0  7D8802A6             mfspr r12,LR
   82C10CE4  480EFD4D             bl 0x82d00a30
+  82C10CE8  9421FF60             stwu r1,-0xa0(r1)
+  82C10CEC  7C7C1B78             or r28,r3,r3
+  82C10CF0  7C9F2378             or r31,r4,r4
+  82C10CF4  7CBB2B78             or r27,r5,r5
+  82C10CF8  7FC42A14             add r30,r4,r5
+  82C10CFC  3BA00016             li r29,0x16
+  82C10D00  3B410050             addi r26,r1,0x50
+  82C10D04  480001B5             bl 0x82c10eb8
+  82C10D08  7F44D378             or r4,r26,r26
+  82C10D0C  80630004             lwz r3,0x4(r3)
+  82C10D10  7FA5EB78             or r5,r29,r29
+  82C10D14  4BF6C66D             bl 0x82b7d380
+  82C10D18  3BA00000             li r29,0x0
+  82C10D1C  2C030000             cmpwi r3,0x0
+  82C10D20  4082003C             bne 0x82c10d5c
+  82C10D24  3D608221             lis r11,-0x7ddf
+  82C10D28  38C10050             addi r6,r1,0x50
+  82C10D2C  38AB11B0             addi r5,r11,0x11b0
+  82C10D30  7C9FF050             subf r4,r31,r30
+  82C10D34  7FE3FB78             or r3,r31,r31
+  82C10D38  4BFFFE69             bl 0x82c10ba0
+  82C10D3C  2C030000             cmpwi r3,0x0
+  82C10D40  4081000C             ble 0x82c10d4c
+  82C10D44  7FE3FA14             add r31,r3,r31
+  82C10D48  48000014             b 0x82c10d5c
+LAB_82c10d4c:
+  82C10D4C  3BFEFFFF             subi r31,r30,0x1
+  82C10D50  2B1B0000             cmplwi cr6,r27,0x0
+  82C10D54  419A0008             beq cr6,0x82c10d5c
+  82C10D58  9BBF0000             stb r29,0x0(r31)
+LAB_82c10d5c:
+  82C10D5C  7F83E378             or r3,r28,r28
+  82C10D60  48000179             bl 0x82c10ed8
+  82C10D64  547A043E             rlwinm r26,r3,0x0,0x10,0x1f
+  82C10D68  7F83E378             or r3,r28,r28
+  82C10D6C  48000165             bl 0x82c10ed0
+  82C10D70  3D608221             lis r11,-0x7ddf
+  82C10D74  7C671B78             or r7,r3,r3
+  82C10D78  38AB1194             addi r5,r11,0x1194
+  82C10D7C  7F46D378             or r6,r26,r26
+  82C10D80  7C9FF050             subf r4,r31,r30
+  82C10D84  7FE3FB78             or r3,r31,r31
+  82C10D88  4BFFFE19             bl 0x82c10ba0
+  82C10D8C  2C030000             cmpwi r3,0x0
+  82C10D90  4081000C             ble 0x82c10d9c
+  82C10D94  7D63FA14             add r11,r3,r31
+  82C10D98  48000014             b 0x82c10dac
+LAB_82c10d9c:
+  82C10D9C  397EFFFF             subi r11,r30,0x1
+  82C10DA0  2B1B0000             cmplwi cr6,r27,0x0
+  82C10DA4  419A0008             beq cr6,0x82c10dac
+  82C10DA8  9BAB0000             stb r29,0x0(r11)
+LAB_82c10dac:
+  82C10DAC  7D7E5850             subf r11,r30,r11
+  82C10DB0  7C6BDA14             add r3,r11,r27
+  82C10DB4  382100A0             addi r1,r1,0xa0
+  82C10DB8  480EFCC8             b 0x82d00a80
 
-; 82C10DC8  getInfo  (line unknown)
+; 82C10DC8  ?getInfo@bdCommonAddrInfo@@SAIV?$bdReference@VbdCommonAddr@@@@PADI@Z  (line unknown)
   82C10DC8  7D8802A6             mfspr r12,LR
   82C10DCC  480EFC71             bl 0x82d00a3c
+  82C10DD0  3BE1FF80             subi r31,r1,0x80
+  82C10DD4  9421FF80             stwu r1,-0x80(r1)
+  82C10DD8  7C7D1B78             or r29,r3,r3
+  82C10DDC  907F0094             stw r3,0x94(r31)
+  82C10DE0  80630000             lwz r3,0x0(r3)
+  82C10DE4  3BC00000             li r30,0x0
+  82C10DE8  2B030000             cmplwi cr6,r3,0x0
+  82C10DEC  419A0010             beq cr6,0x82c10dfc
+  82C10DF0  907F0050             stw r3,0x50(r31)
+  82C10DF4  4BFFFEED             bl 0x82c10ce0
+  82C10DF8  7C7E1B78             or r30,r3,r3
+LAB_82c10dfc:
+  82C10DFC  7FA3EB78             or r3,r29,r29
+  82C10E00  4B83EE69             bl 0x8244fc68
+  82C10E04  7FC3F378             or r3,r30,r30
+  82C10E08  383F0080             addi r1,r31,0x80
+  82C10E0C  480EFC80             b 0x82d00a8c
 
 ; 82C10E10  __unwind$67102  (line unknown)
   82C10E10  3BECFF80             subi r31,r12,0x80

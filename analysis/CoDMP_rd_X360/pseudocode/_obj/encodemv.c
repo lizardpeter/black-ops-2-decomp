@@ -2,31 +2,157 @@
 
 // 82D7E178  vp8_encode_motion_vector  (line unknown)
 
-void vp8_encode_motion_vector(void)
+void vp8_encode_motion_vector(undefined8 param_1,short *param_2,longlong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined8 uVar1;
+  
+  uVar1 = __savegprlr_29();
+  encode_mvcomponent(uVar1,*param_2 >> 1);
+  encode_mvcomponent(uVar1,param_2[1] >> 1,param_3 + 0x13);
+  __restgprlr_29();
+  return;
 }
 
 
 // 82D7E1C0  encode_mvcomponent  (line unknown)
 
-void encode_mvcomponent(void)
+void encode_mvcomponent(undefined8 param_1,ulonglong param_2,undefined1 *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_24();
+  uint uVar1;
+  undefined8 uVar2;
+  ulonglong uVar3;
+  char cVar4;
+  int iVar5;
+  uint uVar6;
+  
+  uVar2 = __savegprlr_24();
+  uVar3 = (ulonglong)((int)param_2 >> 0x1f);
+  uVar3 = (param_2 ^ uVar3) - uVar3;
+  iVar5 = (int)uVar3;
+  if (iVar5 < 8) {
+    vp8_encode_bool(uVar2,0,*param_3);
+    uVar6 = 3;
+    cVar4 = '\0';
+    do {
+      uVar6 = uVar6 - 1;
+      uVar1 = iVar5 >> (uVar6 & 0x3f) & 1;
+      vp8_encode_bool(uVar2,uVar1,param_3[((int)cVar4 >> 1) + 2]);
+      cVar4 = (&vp8_small_mvtree)[(int)cVar4 + uVar1];
+    } while (uVar6 != 0);
+    if (iVar5 == 0) goto LAB_82d7e2d0;
+  }
+  else {
+    uVar6 = 0;
+    vp8_encode_bool(uVar2,1,*param_3);
+    do {
+      vp8_encode_bool(uVar2,iVar5 >> (uVar6 & 0x3f) & 1,param_3[uVar6 + 9]);
+      uVar6 = uVar6 + 1;
+    } while ((int)uVar6 < 3);
+    uVar6 = 9;
+    do {
+      vp8_encode_bool(uVar2,iVar5 >> (uVar6 & 0x3f) & 1,param_3[uVar6 + 9]);
+      uVar6 = uVar6 - 1;
+    } while (3 < (int)uVar6);
+    if ((uVar3 & 0xfff0) != 0) {
+      vp8_encode_bool(uVar2,iVar5 >> 3 & 1,param_3[0xc]);
+    }
+  }
+  vp8_encode_bool(uVar2,(param_2 & 0xffffffff) >> 0x1f,param_3[1]);
+LAB_82d7e2d0:
+  __restgprlr_24();
+  return;
+}
+
+
+// 82D7E2D8  vp8_encode_bool  (line unknown)
+
+void vp8_encode_bool(uint *param_1,int param_2,int param_3)
+
+{
+  byte bVar1;
+  uint uVar2;
+  int iVar3;
+  uint uVar4;
+  uint uVar5;
+  int iVar6;
+  ulonglong uVar7;
+  
+  uVar4 = *param_1;
+  iVar6 = ((uint)((ulonglong)((longlong)(int)(param_1[1] - 1) * (longlong)param_3) >> 8) & 0xffffff)
+          + 1;
+  if (param_2 != 0) {
+    uVar4 = iVar6 + uVar4;
+    iVar6 = param_1[1] - iVar6;
+  }
+  bVar1 = (&vp8_norm)[iVar6];
+  uVar5 = (uint)bVar1 + param_1[3];
+  uVar2 = bVar1 - uVar5;
+  if ((uVar4 << (uVar2 - 1 & 0x3f) & 0x80000000) != 0) {
+    uVar7 = (ulonglong)param_1[4];
+    while( true ) {
+      uVar7 = uVar7 - 1;
+      iVar3 = (int)uVar7;
+      if (((longlong)uVar7 < 0) || (*(char *)(iVar3 + param_1[5]) != -1)) break;
+      *(char *)(iVar3 + param_1[5]) = '\0';
+    }
+    *(char *)(param_1[5] + iVar3) = *(char *)(param_1[5] + iVar3) + '\x01';
+  }
+  *(char *)(param_1[5] + param_1[4]) = (char)(uVar4 >> (0x18 - uVar2 & 0x3f));
+  param_1[4] = param_1[4] + 1;
+  param_1[3] = uVar5 - 8;
+  *param_1 = (uVar4 << (uVar2 & 0x3f) & 0xffffff) << (uVar5 & 0x3f);
+  param_1[1] = iVar6 << (bVar1 & 0x3f);
+  return;
 }
 
 
 // 82D7E3B8  vp8_build_component_cost_table  (line unknown)
 
-void vp8_build_component_cost_table(void)
+void vp8_build_component_cost_table(undefined8 param_1,longlong param_2,int *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_26();
+  int iVar1;
+  int *piVar2;
+  undefined4 uVar3;
+  int iVar4;
+  int *piVar5;
+  longlong lVar6;
+  int iVar7;
+  
+  piVar2 = (int *)__savegprlr_26();
+  lVar6 = 1;
+  iVar1 = (int)param_2;
+  if (*param_3 != 0) {
+    uVar3 = cost_mvcomponent(0);
+    iVar7 = 4;
+    *(undefined4 *)*piVar2 = uVar3;
+    do {
+      iVar4 = cost_mvcomponent(lVar6,param_2);
+      lVar6 = lVar6 + 1;
+      *(int *)(*piVar2 + iVar7) = (&vp8_prob_cost)[*(byte *)(iVar1 + 1)] + iVar4;
+      piVar5 = (int *)(*piVar2 - iVar7);
+      iVar7 = iVar7 + 4;
+      *piVar5 = (&DAT_821667ac)[-(uint)*(byte *)(iVar1 + 1)] + iVar4;
+    } while (iVar7 < 0xffd);
+  }
+  lVar6 = 1;
+  if (param_3[1] != 0) {
+    uVar3 = cost_mvcomponent(0,param_2 + 0x13);
+    iVar7 = 4;
+    *(undefined4 *)piVar2[1] = uVar3;
+    do {
+      iVar4 = cost_mvcomponent(lVar6,param_2 + 0x13);
+      lVar6 = lVar6 + 1;
+      *(int *)(piVar2[1] + iVar7) = (&vp8_prob_cost)[*(byte *)(iVar1 + 0x14)] + iVar4;
+      piVar5 = (int *)(piVar2[1] - iVar7);
+      iVar7 = iVar7 + 4;
+      *piVar5 = (&DAT_821667ac)[-(uint)*(byte *)(iVar1 + 0x14)] + iVar4;
+    } while (iVar7 < 0xffd);
+  }
+  __restgprlr_26();
+  return;
 }
 
 
@@ -44,19 +170,19 @@ ulonglong cost_mvcomponent(ulonglong param_1,byte *param_2)
   iVar3 = (int)param_1;
   if (iVar3 < 8) {
     lVar1 = vp8_treed_cost(0xffffffff82164c5c,param_2 + 2,param_1,3);
-    uVar2 = lVar1 + (ulonglong)*(uint *)(&vp8_prob_cost + (uint)*param_2 * 4);
+    uVar2 = lVar1 + (ulonglong)(uint)(&vp8_prob_cost)[*param_2];
   }
   else {
     uVar5 = 0;
     lVar1 = 3;
-    uVar2 = (ulonglong)*(uint *)(&UNK_821667ac + (uint)*param_2 * -4);
+    uVar2 = (ulonglong)(uint)(&DAT_821667ac)[-(uint)*param_2];
     do {
       uVar4 = (uint)param_2[uVar5 + 9];
       if ((iVar3 >> (uVar5 & 0x3f) & 1U) != 0) {
         uVar4 = 0xff - uVar4;
       }
       uVar5 = uVar5 + 1;
-      uVar2 = *(uint *)(&vp8_prob_cost + uVar4 * 4) + uVar2;
+      uVar2 = (uint)(&vp8_prob_cost)[uVar4] + uVar2;
       lVar1 = lVar1 + -1;
     } while (lVar1 != 0);
     uVar5 = 9;
@@ -67,7 +193,7 @@ ulonglong cost_mvcomponent(ulonglong param_1,byte *param_2)
         uVar4 = 0xff - uVar4;
       }
       uVar5 = uVar5 - 1;
-      uVar2 = *(uint *)(&vp8_prob_cost + uVar4 * 4) + uVar2;
+      uVar2 = (uint)(&vp8_prob_cost)[uVar4] + uVar2;
       lVar1 = lVar1 + -1;
     } while (lVar1 != 0);
     if ((param_1 & 0xfff0) != 0) {
@@ -75,7 +201,7 @@ ulonglong cost_mvcomponent(ulonglong param_1,byte *param_2)
       if ((param_1 & 8) != 0) {
         uVar5 = 0xff - uVar5;
       }
-      uVar2 = *(uint *)(&vp8_prob_cost + uVar5 * 4) + uVar2;
+      uVar2 = (uint)(&vp8_prob_cost)[uVar5] + uVar2;
     }
   }
   return uVar2;
@@ -102,7 +228,7 @@ longlong vp8_treed_cost(int param_1,int param_2,int param_3,uint param_4)
       uVar3 = 0xff - uVar3;
     }
     cVar4 = *(char *)((int)cVar4 + uVar1 + param_1);
-    lVar2 = (ulonglong)*(uint *)(&vp8_prob_cost + uVar3 * 4) + lVar2;
+    lVar2 = (ulonglong)(uint)(&vp8_prob_cost)[uVar3] + lVar2;
   } while (param_4 != 0);
   return lVar2;
 }
@@ -113,8 +239,24 @@ longlong vp8_treed_cost(int param_1,int param_2,int param_3,uint param_4)
 void vp8_write_mvprobs(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  longlong lVar1;
+  int local_40;
+  int local_3c [15];
+  
+  lVar1 = __savegprlr_27();
+  local_40 = 0;
+  local_3c[0] = 0;
+  write_component_probs
+            (lVar1 + 0x1ea50,lVar1 + 0x1e9ce,0xffffffff82164c94,0xffffffff82164c6c,lVar1 + 0x22fc0,0
+             ,&local_40);
+  write_component_probs
+            (lVar1 + 0x1ea50,lVar1 + 0x1e9e1,0xffffffff82164ca7,0xffffffff82164c7f,lVar1 + 0x24fbc,1
+             ,local_3c);
+  if ((local_40 != 0) || (local_3c[0] != 0)) {
+    vp8_build_component_cost_table(lVar1 + 0x165e8,lVar1 + 0x1e9ce,&local_40);
+  }
+  __restgprlr_27();
+  return;
 }
 
 
@@ -280,10 +422,33 @@ void calc_prob(undefined1 *param_1,uint *param_2)
 
 // 82D7EA10  update  (line unknown)
 
-void update(void)
+void update(undefined8 param_1,int *param_2,byte *param_3,byte param_4,ulonglong param_5,
+           undefined4 *param_6)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_26();
+  uint uVar1;
+  undefined8 uVar2;
+  
+  uVar2 = __savegprlr_26();
+  uVar1 = (uint)((param_5 & 0xffffffff) << 2) & 0x3fc;
+  if ((int)(((*(int *)((int)&DAT_821667ac - uVar1) - *(int *)((int)&vp8_prob_cost + uVar1)) + 0x80U
+            >> 8) + 6) <
+      (int)(((uint)((ulonglong)
+                    ((longlong)(int)(&DAT_821667ac)[-(uint)*param_3] * (longlong)param_2[1] +
+                    (longlong)(int)(&vp8_prob_cost)[*param_3] * (longlong)*param_2) >> 8) & 0xffffff
+            ) - ((uint)((ulonglong)
+                        ((longlong)(int)(&DAT_821667ac)[-(uint)param_4] * (longlong)param_2[1] +
+                        (longlong)(int)(&vp8_prob_cost)[param_4] * (longlong)*param_2) >> 8) &
+                0xffffff))) {
+    *param_3 = param_4;
+    vp8_encode_bool(uVar2,1,param_5 & 0xff);
+    vp8_encode_value(uVar2,param_4 >> 1,7);
+    *param_6 = 1;
+    __restgprlr_26();
+    return;
+  }
+  vp8_encode_bool(uVar2,0,param_5 & 0xff);
+  __restgprlr_26();
+  return;
 }
 

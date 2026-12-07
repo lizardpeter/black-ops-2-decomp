@@ -277,6 +277,23 @@ LAB_825eadc4:
 ; 825EADE8  FS_FileRead  (line unknown)
   825EADE8  7D8802A6             mfspr r12,LR
   825EADEC  48715C51             bl 0x82d00a3c
+  825EADF0  9421FF80             stwu r1,-0x80(r1)
+  825EADF4  7C7F1B78             or r31,r3,r3
+  825EADF8  38600002             li r3,0x2
+  825EADFC  7C9E2378             or r30,r4,r4
+  825EAE00  7CBD2B78             or r29,r5,r5
+  825EAE04  48002955             bl 0x825ed758
+  825EAE08  38E00000             li r7,0x0
+  825EAE0C  38C10050             addi r6,r1,0x50
+  825EAE10  7FC5F378             or r5,r30,r30
+  825EAE14  7FE4FB78             or r4,r31,r31
+  825EAE18  7FA3EB78             or r3,r29,r29
+  825EAE1C  4857C6FD             bl 0x82b67518
+  825EAE20  38600002             li r3,0x2
+  825EAE24  48002ACD             bl 0x825ed8f0
+  825EAE28  80610050             lwz r3,0x50(r1)
+  825EAE2C  38210080             addi r1,r1,0x80
+  825EAE30  48715C5C             b 0x82d00a8c
 
 ; 825EAE38  FS_FileWrite  (line unknown)
   825EAE38  7D8802A6             mfspr r12,LR
@@ -402,6 +419,22 @@ LAB_825eadc4:
 ; 825EAFF0  FS_FileSeek  (line unknown)
   825EAFF0  7D8802A6             mfspr r12,LR
   825EAFF4  48715A49             bl 0x82d00a3c
+  825EAFF8  9421FF90             stwu r1,-0x70(r1)
+  825EAFFC  7C7F1B78             or r31,r3,r3
+  825EB000  38600001             li r3,0x1
+  825EB004  7C9E2378             or r30,r4,r4
+  825EB008  7CBD2B78             or r29,r5,r5
+  825EB00C  4800274D             bl 0x825ed758
+  825EB010  7FA5EB78             or r5,r29,r29
+  825EB014  7FC4F378             or r4,r30,r30
+  825EB018  7FE3FB78             or r3,r31,r31
+  825EB01C  4BFFFD1D             bl 0x825ead38
+  825EB020  7C7F1B78             or r31,r3,r3
+  825EB024  38600001             li r3,0x1
+  825EB028  480028C9             bl 0x825ed8f0
+  825EB02C  7FE3FB78             or r3,r31,r31
+  825EB030  38210070             addi r1,r1,0x70
+  825EB034  48715A58             b 0x82d00a8c
 
 ; 825EB038  FS_FileGetFileSize  (line unknown)
   825EB038  38800000             li r4,0x0

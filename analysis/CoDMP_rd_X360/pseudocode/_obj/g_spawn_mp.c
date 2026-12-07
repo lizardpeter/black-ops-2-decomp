@@ -1175,12 +1175,12 @@ undefined8 _Scr_SetEntityField__YAHHH_Z(uint param_1,uint param_2)
     trapWord(0x1f,in_r0,0x16);
   }
   if ((uStack0000001c & 0xe000) == 0x4000) {
-    if (*(int *)(&DAT_83eaa518 + iVar4) == 0) {
+    if ((&DAT_83eaa518)[uVar1 * 199] == 0) {
       uVar2 = 0;
     }
     else {
       _Scr_SetActorField__YAXPAUactor_t__H_Z
-                (*(undefined4 *)(&DAT_83eaa518 + iVar4),
+                ((&DAT_83eaa518)[uVar1 * 199],
                  CONCAT44(uStack0000001c,uStack0000001c) & 0xffffffffffff1fff);
       uVar2 = 1;
     }
@@ -1267,9 +1267,9 @@ void _Scr_GetEntityField__YAXHH_Z(uint param_1,uint param_2)
     trapWord(0x1f,in_r0,0x16);
   }
   if ((uStack0000001c & 0xe000) == 0x4000) {
-    if (*(int *)(&DAT_83eaa518 + iVar3) != 0) {
+    if ((&DAT_83eaa518)[uVar1 * 199] != 0) {
       _Scr_GetActorField__YAXPAUactor_t__H_Z
-                (*(undefined4 *)(&DAT_83eaa518 + iVar3),
+                ((&DAT_83eaa518)[uVar1 * 199],
                  CONCAT44(uStack0000001c,uStack0000001c) & 0xffffffffffff1fff);
     }
   }
@@ -2097,13 +2097,10 @@ void _G_SpawnEntitiesFromString__YAXXZ(void)
 }
 
 
-// 82718488  G_LoadStructs  (line unknown)
+// 82718488  ?G_LoadStructs@@YAXXZ  (line unknown)
 // global DAT_840e41dc 840e41dc HighGlobal int (4)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* void __cdecl G_LoadStructs(void) */
-
-void G_LoadStructs(void)
+void _G_LoadStructs__YAXXZ(void)
 
 {
   undefined8 in_r0;

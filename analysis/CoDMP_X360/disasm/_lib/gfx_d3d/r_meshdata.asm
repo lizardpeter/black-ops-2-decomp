@@ -3,14 +3,234 @@
 ; 82CD6FE8  ?R_ResetVertexToObjectOffsetScale@@YAXPAUGfxCmdBufState@@@Z  (line unknown)
   82CD6FE8  7D8802A6             mfspr r12,LR
   82CD6FEC  48029A45             bl 0x82d00a30
+  82CD6FF0  9421FF70             stwu r1,-0x90(r1)
+  82CD6FF4  816300FC             lwz r11,0xfc(r3)
+  82CD6FF8  7C7A1B78             or r26,r3,r3
+  82CD6FFC  2B0B0000             cmplwi cr6,r11,0x0
+  82CD7000  419A00C0             beq cr6,0x82cd70c0
+  82CD7004  3D608007             lis r11,-0x7ff9
+  82CD7008  3F80841E             lis r28,-0x7be2
+  82CD700C  617F000E             ori r31,r11,0xe
+LAB_82cd7010:
+  82CD7010  38C00004             li r6,0x4
+  82CD7014  807A00F0             lwz r3,0xf0(r26)
+  82CD7018  38A00014             li r5,0x14
+  82CD701C  38800000             li r4,0x0
+  82CD7020  4BE5FF01             bl 0x82b36f20
+  82CD7024  3163FFFF             subic r11,r3,0x1
+  82CD7028  7C7B1B78             or r27,r3,r3
+  82CD702C  7D2A5110             subfe r9,r10,r10
+  82CD7030  7D3EF838             and r30,r9,r31
+  82CD7034  2F1E0000             cmpwi cr6,r30,0x0
+  82CD7038  41980014             blt cr6,0x82cd704c
+  82CD703C  817CE410             lwz r11,-0x1bf0(r28)
+  82CD7040  2F0B0000             cmpwi cr6,r11,0x0
+  82CD7044  409AFFCC             bne cr6,0x82cd7010
+  82CD7048  48000044             b 0x82cd708c
+LAB_82cd704c:
+  82CD704C  3D608224             lis r11,-0x7ddc
+  82CD7050  3FE08509             lis r31,-0x7af7
+  82CD7054  3BABDF88             subi r29,r11,0x2078
+LAB_82cd7058:
+  82CD7058  817F7180             lwz r11,0x7180(r31)
+  82CD705C  7FC3F378             or r3,r30,r30
+  82CD7060  396B0001             addi r11,r11,0x1
+  82CD7064  917F7180             stw r11,0x7180(r31)
+  82CD7068  4BF81FC9             bl 0x82c59030
+  82CD706C  7C661B78             or r6,r3,r3
+  82CD7070  7FA4EB78             or r4,r29,r29
+  82CD7074  38A00591             li r5,0x591
+  82CD7078  38600000             li r3,0x0
+  82CD707C  4B91ECC5             bl 0x825f5d40
+  82CD7080  817CE410             lwz r11,-0x1bf0(r28)
+  82CD7084  2F0B0000             cmpwi cr6,r11,0x0
+  82CD7088  409AFFD0             bne cr6,0x82cd7058
+LAB_82cd708c:
+  82CD708C  3D60820D             lis r11,-0x7df3
+  82CD7090  1BC00774             vspltisw128 vr62,0x0
+  82CD7094  39400010             li r10,0x10
+  82CD7098  392B4660             addi r9,r11,0x4660
+  82CD709C  39000020             li r8,0x20
+  82CD70A0  38E00030             li r7,0x30
+  82CD70A4  38C00000             li r6,0x0
+  82CD70A8  13E048C7             lvx128 vr63,0,r9
+  82CD70AC  90DA00FC             stw r6,0xfc(r26)
+  82CD70B0  13E0D9C7             stvx128 vr63,0,r27
+  82CD70B4  13DB51C7             stvx128 vr62,r27,r10
+  82CD70B8  13DB41C7             stvx128 vr62,r27,r8
+  82CD70BC  13DB39C7             stvx128 vr62,r27,r7
+LAB_82cd70c0:
+  82CD70C0  38210090             addi r1,r1,0x90
+  82CD70C4  480299BC             b 0x82d00a80
 
 ; 82CD70C8  ?R_ReserveMeshIndices@@YA_NPAUGfxMeshData@@HPAPAUr_double_index_t@@_N@Z  (line unknown)
   82CD70C8  7D8802A6             mfspr r12,LR
   82CD70CC  48029969             bl 0x82d00a34
+  82CD70D0  9421FF80             stwu r1,-0x80(r1)
+  82CD70D4  3D608224             lis r11,-0x7ddc
+  82CD70D8  3D408210             lis r10,-0x7df0
+  82CD70DC  7C7F1B78             or r31,r3,r3
+  82CD70E0  7C9E2378             or r30,r4,r4
+  82CD70E4  7CBB2B78             or r27,r5,r5
+  82CD70E8  2F040000             cmpwi cr6,r4,0x0
+  82CD70EC  3B8BE0AC             subi r28,r11,0x1f54
+  82CD70F0  3BAA8790             subi r29,r10,0x7870
+  82CD70F4  40980034             bge cr6,0x82cd7128
+  82CD70F8  3D608224             lis r11,-0x7ddc
+  82CD70FC  7C882378             or r8,r4,r4
+  82CD7100  7FA7EB78             or r7,r29,r29
+  82CD7104  38CBE098             subi r6,r11,0x1f68
+  82CD7108  7F83E378             or r3,r28,r28
+  82CD710C  38A00000             li r5,0x0
+  82CD7110  38800037             li r4,0x37
+  82CD7114  4B9B9365             bl 0x82690478
+  82CD7118  546A063E             rlwinm r10,r3,0x0,0x18,0x1f
+  82CD711C  2B0A0000             cmplwi cr6,r10,0x0
+  82CD7120  409A0008             bne cr6,0x82cd7128
+  82CD7124  0FE00016             twi r0,0x16
+LAB_82cd7128:
+  82CD7128  57CB07FE             rlwinm r11,r30,0x0,0x1f,0x1f
+  82CD712C  2F0B0000             cmpwi cr6,r11,0x0
+  82CD7130  419A0034             beq cr6,0x82cd7164
+  82CD7134  3D608224             lis r11,-0x7ddc
+  82CD7138  7FA7EB78             or r7,r29,r29
+  82CD713C  38CBE080             subi r6,r11,0x1f80
+  82CD7140  7F83E378             or r3,r28,r28
+  82CD7144  7FC8F378             or r8,r30,r30
+  82CD7148  38A00000             li r5,0x0
+  82CD714C  38800038             li r4,0x38
+  82CD7150  4B9B9329             bl 0x82690478
+  82CD7154  546A063E             rlwinm r10,r3,0x0,0x18,0x1f
+  82CD7158  2B0A0000             cmplwi cr6,r10,0x0
+  82CD715C  409A0008             bne cr6,0x82cd7164
+  82CD7160  0FE00016             twi r0,0x16
+LAB_82cd7164:
+  82CD7164  3D608226             lis r11,-0x7dda
+  82CD7168  2B1B0000             cmplwi cr6,r27,0x0
+  82CD716C  3BABC6DA             subi r29,r11,0x3926
+  82CD7170  409A0030             bne cr6,0x82cd71a0
+  82CD7174  3D608224             lis r11,-0x7ddc
+  82CD7178  7FA7EB78             or r7,r29,r29
+  82CD717C  38CBE070             subi r6,r11,0x1f90
+  82CD7180  7F83E378             or r3,r28,r28
+  82CD7184  38A00000             li r5,0x0
+  82CD7188  38800039             li r4,0x39
+  82CD718C  4B9B92ED             bl 0x82690478
+  82CD7190  546A063E             rlwinm r10,r3,0x0,0x18,0x1f
+  82CD7194  2B0A0000             cmplwi cr6,r10,0x0
+  82CD7198  409A0008             bne cr6,0x82cd71a0
+  82CD719C  0FE00016             twi r0,0x16
+LAB_82cd71a0:
+  82CD71A0  817F0008             lwz r11,0x8(r31)
+  82CD71A4  815F0004             lwz r10,0x4(r31)
+  82CD71A8  7F0A5840             cmplw cr6,r10,r11
+  82CD71AC  40990030             ble cr6,0x82cd71dc
+  82CD71B0  3D608224             lis r11,-0x7ddc
+  82CD71B4  7FA7EB78             or r7,r29,r29
+  82CD71B8  38CBE044             subi r6,r11,0x1fbc
+  82CD71BC  7F83E378             or r3,r28,r28
+  82CD71C0  38A00000             li r5,0x0
+  82CD71C4  3880003A             li r4,0x3a
+  82CD71C8  4B9B92B1             bl 0x82690478
+  82CD71CC  546A063E             rlwinm r10,r3,0x0,0x18,0x1f
+  82CD71D0  2B0A0000             cmplwi cr6,r10,0x0
+  82CD71D4  409A0008             bne cr6,0x82cd71dc
+  82CD71D8  0FE00016             twi r0,0x16
+LAB_82cd71dc:
+  82CD71DC  817F0004             lwz r11,0x4(r31)
+  82CD71E0  813F0008             lwz r9,0x8(r31)
+  82CD71E4  7D4BF214             add r10,r11,r30
+  82CD71E8  7F0A4840             cmplw cr6,r10,r9
+  82CD71EC  40990010             ble cr6,0x82cd71fc
+  82CD71F0  38600000             li r3,0x0
+  82CD71F4  38210080             addi r1,r1,0x80
+  82CD71F8  4802988C             b 0x82d00a84
+LAB_82cd71fc:
+  82CD71FC  813F002C             lwz r9,0x2c(r31)
+  82CD7200  556B083C             rlwinm r11,r11,0x1,0x0,0x1e
+  82CD7204  915F0004             stw r10,0x4(r31)
+  82CD7208  7D095A14             add r8,r9,r11
+  82CD720C  550B07BE             rlwinm r11,r8,0x0,0x1e,0x1f
+  82CD7210  911B0000             stw r8,0x0(r27)
+  82CD7214  2B0B0000             cmplwi cr6,r11,0x0
+  82CD7218  419A0034             beq cr6,0x82cd724c
+  82CD721C  3D608224             lis r11,-0x7ddc
+  82CD7220  3D408224             lis r10,-0x7ddc
+  82CD7224  38EBE028             subi r7,r11,0x1fd8
+  82CD7228  38CAE008             subi r6,r10,0x1ff8
+  82CD722C  7F83E378             or r3,r28,r28
+  82CD7230  38A00000             li r5,0x0
+  82CD7234  3880004A             li r4,0x4a
+  82CD7238  4B9B9241             bl 0x82690478
+  82CD723C  5469063E             rlwinm r9,r3,0x0,0x18,0x1f
+  82CD7240  2B090000             cmplwi cr6,r9,0x0
+  82CD7244  409A0008             bne cr6,0x82cd724c
+  82CD7248  0FE00016             twi r0,0x16
+LAB_82cd724c:
+  82CD724C  38600001             li r3,0x1
+  82CD7250  38210080             addi r1,r1,0x80
+  82CD7254  48029830             b 0x82d00a84
 
 ; 82CD7258  ?R_ReserveMeshVerts@@YA_NPAUGfxMeshData@@HPAG@Z  (line unknown)
   82CD7258  7D8802A6             mfspr r12,LR
   82CD725C  480297DD             bl 0x82d00a38
+  82CD7260  9421FF80             stwu r1,-0x80(r1)
+  82CD7264  3D608224             lis r11,-0x7ddc
+  82CD7268  7C7F1B78             or r31,r3,r3
+  82CD726C  7C9E2378             or r30,r4,r4
+  82CD7270  7CBC2B78             or r28,r5,r5
+  82CD7274  2F040000             cmpwi cr6,r4,0x0
+  82CD7278  3BABE0AC             subi r29,r11,0x1f54
+  82CD727C  40980038             bge cr6,0x82cd72b4
+  82CD7280  3D608224             lis r11,-0x7ddc
+  82CD7284  3D408224             lis r10,-0x7ddc
+  82CD7288  7C882378             or r8,r4,r4
+  82CD728C  38EBE0F8             subi r7,r11,0x1f08
+  82CD7290  38CAE0E4             subi r6,r10,0x1f1c
+  82CD7294  7FA3EB78             or r3,r29,r29
+  82CD7298  38A00000             li r5,0x0
+  82CD729C  38800056             li r4,0x56
+  82CD72A0  4B9B91D9             bl 0x82690478
+  82CD72A4  5469063E             rlwinm r9,r3,0x0,0x18,0x1f
+  82CD72A8  2B090000             cmplwi cr6,r9,0x0
+  82CD72AC  409A0008             bne cr6,0x82cd72b4
+  82CD72B0  0FE00016             twi r0,0x16
+LAB_82cd72b4:
+  82CD72B4  2B1C0000             cmplwi cr6,r28,0x0
+  82CD72B8  409A0034             bne cr6,0x82cd72ec
+  82CD72BC  3D608226             lis r11,-0x7dda
+  82CD72C0  3D408224             lis r10,-0x7ddc
+  82CD72C4  38EBC6DA             subi r7,r11,0x3926
+  82CD72C8  38CAE0D4             subi r6,r10,0x1f2c
+  82CD72CC  7FA3EB78             or r3,r29,r29
+  82CD72D0  38A00000             li r5,0x0
+  82CD72D4  38800057             li r4,0x57
+  82CD72D8  4B9B91A1             bl 0x82690478
+  82CD72DC  5469063E             rlwinm r9,r3,0x0,0x18,0x1f
+  82CD72E0  2B090000             cmplwi cr6,r9,0x0
+  82CD72E4  409A0008             bne cr6,0x82cd72ec
+  82CD72E8  0FE00016             twi r0,0x16
+LAB_82cd72ec:
+  82CD72EC  817F005C             lwz r11,0x5c(r31)
+  82CD72F0  813F0030             lwz r9,0x30(r31)
+  82CD72F4  815F0030             lwz r10,0x30(r31)
+  82CD72F8  7D6BF1D6             mullw r11,r11,r30
+  82CD72FC  811F0034             lwz r8,0x34(r31)
+  82CD7300  7CEA5A14             add r7,r10,r11
+  82CD7304  90FF0030             stw r7,0x30(r31)
+  82CD7308  80DF0030             lwz r6,0x30(r31)
+  82CD730C  7F064000             cmpw cr6,r6,r8
+  82CD7310  40990010             ble cr6,0x82cd7320
+  82CD7314  38600000             li r3,0x0
+  82CD7318  38210080             addi r1,r1,0x80
+  82CD731C  4802976C             b 0x82d00a88
+LAB_82cd7320:
+  82CD7320  817F005C             lwz r11,0x5c(r31)
+  82CD7324  38600001             li r3,0x1
+  82CD7328  7D495B96             divwu r10,r9,r11
+  82CD732C  B15C0000             sth r10,0x0(r28)
+  82CD7330  38210080             addi r1,r1,0x80
+  82CD7334  48029754             b 0x82d00a88
 
 ; 82CD7338  ?R_GetMeshVerts@@YAPAEPAUGfxMeshData@@G@Z  (line unknown)
   82CD7338  8143005C             lwz r10,0x5c(r3)
@@ -20,7 +240,7 @@
   82CD7348  7C6A5A14             add r3,r10,r11
   82CD734C  4E800020             blr
 
-; 82CD7350  R_ResetMesh  (line unknown)
+; 82CD7350  ?R_ResetMesh@@YAXPAUGfxMeshData@@@Z  (line unknown)
   82CD7350  39600000             li r11,0x0
   82CD7354  91630030             stw r11,0x30(r3)
   82CD7358  91630004             stw r11,0x4(r3)
@@ -29,6 +249,143 @@
 ; 82CD7360  ?R_SetQuadMeshData@@YAXPAUGfxMeshData@@MMMMMMMMK@Z  (line unknown)
   82CD7360  7D8802A6             mfspr r12,LR
   82CD7364  480296D9             bl 0x82d00a3c
+  82CD7368  3981FFE0             subi r12,r1,0x20
+  82CD736C  4802992D             bl 0x82d00c98
+  82CD7370  9421FF40             stwu r1,-0xc0(r1)
+  82CD7374  3D608224             lis r11,-0x7ddc
+  82CD7378  FFE00890             fmr f31,f1
+  82CD737C  7C7F1B78             or r31,r3,r3
+  82CD7380  FFC01090             fmr f30,f2
+  82CD7384  FF201890             fmr f25,f3
+  82CD7388  2B030000             cmplwi cr6,r3,0x0
+  82CD738C  FF002090             fmr f24,f4
+  82CD7390  3BCBE0AC             subi r30,r11,0x1f54
+  82CD7394  FFA02890             fmr f29,f5
+  82CD7398  FF803090             fmr f28,f6
+  82CD739C  FF603890             fmr f27,f7
+  82CD73A0  FF404090             fmr f26,f8
+  82CD73A4  409A0034             bne cr6,0x82cd73d8
+  82CD73A8  3D608226             lis r11,-0x7dda
+  82CD73AC  3D408224             lis r10,-0x7ddc
+  82CD73B0  38EBC6DA             subi r7,r11,0x3926
+  82CD73B4  38CAE210             subi r6,r10,0x1df0
+  82CD73B8  7FC3F378             or r3,r30,r30
+  82CD73BC  38A00000             li r5,0x0
+  82CD73C0  38800089             li r4,0x89
+  82CD73C4  4B9B90B5             bl 0x82690478
+  82CD73C8  5469063E             rlwinm r9,r3,0x0,0x18,0x1f
+  82CD73CC  2B090000             cmplwi cr6,r9,0x0
+  82CD73D0  409A0008             bne cr6,0x82cd73d8
+  82CD73D4  0FE00016             twi r0,0x16
+LAB_82cd73d8:
+  82CD73D8  811F005C             lwz r8,0x5c(r31)
+  82CD73DC  2B080020             cmplwi cr6,r8,0x20
+  82CD73E0  419A0038             beq cr6,0x82cd7418
+  82CD73E4  3D608224             lis r11,-0x7ddc
+  82CD73E8  3D408224             lis r10,-0x7ddc
+  82CD73EC  38EBE1E0             subi r7,r11,0x1e20
+  82CD73F0  38CAE1B4             subi r6,r10,0x1e4c
+  82CD73F4  7FC3F378             or r3,r30,r30
+  82CD73F8  39200020             li r9,0x20
+  82CD73FC  38A00000             li r5,0x0
+  82CD7400  3880008A             li r4,0x8a
+  82CD7404  4B9B9075             bl 0x82690478
+  82CD7408  5469063E             rlwinm r9,r3,0x0,0x18,0x1f
+  82CD740C  2B090000             cmplwi cr6,r9,0x0
+  82CD7410  409A0008             bne cr6,0x82cd7418
+  82CD7414  0FE00016             twi r0,0x16
+LAB_82cd7418:
+  82CD7418  811F0034             lwz r8,0x34(r31)
+  82CD741C  2B080080             cmplwi cr6,r8,0x80
+  82CD7420  419A0038             beq cr6,0x82cd7458
+  82CD7424  3D608224             lis r11,-0x7ddc
+  82CD7428  3D408224             lis r10,-0x7ddc
+  82CD742C  38EBE180             subi r7,r11,0x1e80
+  82CD7430  38CAE150             subi r6,r10,0x1eb0
+  82CD7434  7FC3F378             or r3,r30,r30
+  82CD7438  39200080             li r9,0x80
+  82CD743C  38A00000             li r5,0x0
+  82CD7440  3880008B             li r4,0x8b
+  82CD7444  4B9B9035             bl 0x82690478
+  82CD7448  5469063E             rlwinm r9,r3,0x0,0x18,0x1f
+  82CD744C  2B090000             cmplwi cr6,r9,0x0
+  82CD7450  409A0008             bne cr6,0x82cd7458
+  82CD7454  0FE00016             twi r0,0x16
+LAB_82cd7458:
+  82CD7458  811F0008             lwz r8,0x8(r31)
+  82CD745C  2B080006             cmplwi cr6,r8,0x6
+  82CD7460  419A0038             beq cr6,0x82cd7498
+  82CD7464  3D608224             lis r11,-0x7ddc
+  82CD7468  3D408224             lis r10,-0x7ddc
+  82CD746C  38EBE12C             subi r7,r11,0x1ed4
+  82CD7470  38CAE10C             subi r6,r10,0x1ef4
+  82CD7474  7FC3F378             or r3,r30,r30
+  82CD7478  39200006             li r9,0x6
+  82CD747C  38A00000             li r5,0x0
+  82CD7480  3880008C             li r4,0x8c
+  82CD7484  4B9B8FF5             bl 0x82690478
+  82CD7488  5469063E             rlwinm r9,r3,0x0,0x18,0x1f
+  82CD748C  2B090000             cmplwi cr6,r9,0x0
+  82CD7490  409A0008             bne cr6,0x82cd7498
+  82CD7494  0FE00016             twi r0,0x16
+LAB_82cd7498:
+  82CD7498  39400000             li r10,0x0
+  82CD749C  813F002C             lwz r9,0x2c(r31)
+  82CD74A0  39000003             li r8,0x3
+  82CD74A4  83A1011C             lwz r29,0x11c(r1)
+  82CD74A8  39600002             li r11,0x2
+  82CD74AC  B1410052             sth r10,0x52(r1)
+  82CD74B0  B1010050             sth r8,0x50(r1)
+  82CD74B4  38E00001             li r7,0x1
+  82CD74B8  80C10050             lwz r6,0x50(r1)
+  82CD74BC  7FA8EB78             or r8,r29,r29
+  82CD74C0  B1610050             sth r11,0x50(r1)
+  82CD74C4  FC80E090             fmr f4,f28
+  82CD74C8  B1610052             sth r11,0x52(r1)
+  82CD74CC  FC60E890             fmr f3,f29
+  82CD74D0  80A10050             lwz r5,0x50(r1)
+  82CD74D4  FC40F090             fmr f2,f30
+  82CD74D8  B1410050             sth r10,0x50(r1)
+  82CD74DC  FC20F890             fmr f1,f31
+  82CD74E0  B0E10052             sth r7,0x52(r1)
+  82CD74E4  80810050             lwz r4,0x50(r1)
+  82CD74E8  90C90000             stw r6,0x0(r9)
+  82CD74EC  90A90004             stw r5,0x4(r9)
+  82CD74F0  90890008             stw r4,0x8(r9)
+  82CD74F4  83DF0058             lwz r30,0x58(r31)
+  82CD74F8  7FC3F378             or r3,r30,r30
+  82CD74FC  4BFC1B05             bl 0x82c99000
+  82CD7500  EF3FC82A             fadds f25,f31,f25
+  82CD7504  7FA8EB78             or r8,r29,r29
+  82CD7508  FC80E090             fmr f4,f28
+  82CD750C  387E0020             addi r3,r30,0x20
+  82CD7510  FC60D890             fmr f3,f27
+  82CD7514  FC40F090             fmr f2,f30
+  82CD7518  FC20C890             fmr f1,f25
+  82CD751C  4BFC1AE5             bl 0x82c99000
+  82CD7520  EFDEC02A             fadds f30,f30,f24
+  82CD7524  7FA8EB78             or r8,r29,r29
+  82CD7528  387E0040             addi r3,r30,0x40
+  82CD752C  FC80D090             fmr f4,f26
+  82CD7530  FC60D890             fmr f3,f27
+  82CD7534  FC20C890             fmr f1,f25
+  82CD7538  FC40F090             fmr f2,f30
+  82CD753C  4BFC1AC5             bl 0x82c99000
+  82CD7540  7FA8EB78             or r8,r29,r29
+  82CD7544  FC80D090             fmr f4,f26
+  82CD7548  387E0060             addi r3,r30,0x60
+  82CD754C  FC60E890             fmr f3,f29
+  82CD7550  FC40F090             fmr f2,f30
+  82CD7554  FC20F890             fmr f1,f31
+  82CD7558  4BFC1AA9             bl 0x82c99000
+  82CD755C  38600006             li r3,0x6
+  82CD7560  39600080             li r11,0x80
+  82CD7564  907F0004             stw r3,0x4(r31)
+  82CD7568  917F0030             stw r11,0x30(r31)
+  82CD756C  382100C0             addi r1,r1,0xc0
+  82CD7570  3981FFE0             subi r12,r1,0x20
+  82CD7574  48029771             bl 0x82d00ce4
+  82CD7578  48029514             b 0x82d00a8c
 
 ; 82CD7580  ?R_SetQuadMesh@@YAXPAUGfxQuadMeshData@@MMMMMMMMK@Z  (line unknown)
   82CD7580  7D8802A6             mfspr r12,LR
@@ -36,3 +393,52 @@
   82CD7588  FBE1FFF0             std r31,-0x10(r1)
   82CD758C  3981FFF0             subi r12,r1,0x10
   82CD7590  48029709             bl 0x82d00c98
+  82CD7594  9421FF50             stwu r1,-0xb0(r1)
+  82CD7598  7C7F1B78             or r31,r3,r3
+  82CD759C  FFE00890             fmr f31,f1
+  82CD75A0  FFC01090             fmr f30,f2
+  82CD75A4  2B030000             cmplwi cr6,r3,0x0
+  82CD75A8  FFA01890             fmr f29,f3
+  82CD75AC  FF802090             fmr f28,f4
+  82CD75B0  FF602890             fmr f27,f5
+  82CD75B4  FF403090             fmr f26,f6
+  82CD75B8  FF203890             fmr f25,f7
+  82CD75BC  FF004090             fmr f24,f8
+  82CD75C0  409A0038             bne cr6,0x82cd75f8
+  82CD75C4  3D608226             lis r11,-0x7dda
+  82CD75C8  3D408224             lis r10,-0x7ddc
+  82CD75CC  3D208224             lis r9,-0x7ddc
+  82CD75D0  38EBC6DA             subi r7,r11,0x3926
+  82CD75D4  38CAE218             subi r6,r10,0x1de8
+  82CD75D8  3869E0AC             subi r3,r9,0x1f54
+  82CD75DC  38A00000             li r5,0x0
+  82CD75E0  388000B1             li r4,0xb1
+  82CD75E4  4B9B8E95             bl 0x82690478
+  82CD75E8  5468063E             rlwinm r8,r3,0x0,0x18,0x1f
+  82CD75EC  2B080000             cmplwi cr6,r8,0x0
+  82CD75F0  409A0008             bne cr6,0x82cd75f8
+  82CD75F4  0FE00016             twi r0,0x16
+LAB_82cd75f8:
+  82CD75F8  8161010C             lwz r11,0x10c(r1)
+  82CD75FC  387F0010             addi r3,r31,0x10
+  82CD7600  D3FF0000             stfs f31,0x0(r31)
+  82CD7604  FD00C090             fmr f8,f24
+  82CD7608  D3DF0004             stfs f30,0x4(r31)
+  82CD760C  FCE0C890             fmr f7,f25
+  82CD7610  D3BF0008             stfs f29,0x8(r31)
+  82CD7614  FCC0D090             fmr f6,f26
+  82CD7618  D39F000C             stfs f28,0xc(r31)
+  82CD761C  FCA0D890             fmr f5,f27
+  82CD7620  9161005C             stw r11,0x5c(r1)
+  82CD7624  FC80E090             fmr f4,f28
+  82CD7628  FC60E890             fmr f3,f29
+  82CD762C  FC40F090             fmr f2,f30
+  82CD7630  FC20F890             fmr f1,f31
+  82CD7634  4BFFFD2D             bl 0x82cd7360
+  82CD7638  382100B0             addi r1,r1,0xb0
+  82CD763C  3981FFF0             subi r12,r1,0x10
+  82CD7640  480296A5             bl 0x82d00ce4
+  82CD7644  8181FFF8             lwz r12,-0x8(r1)
+  82CD7648  7D8803A6             mtspr LR,r12
+  82CD764C  EBE1FFF0             ld r31,-0x10(r1)
+  82CD7650  4E800020             blr

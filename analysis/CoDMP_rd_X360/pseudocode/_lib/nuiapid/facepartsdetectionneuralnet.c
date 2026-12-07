@@ -171,12 +171,34 @@ void ___SafeDeleteArray_M_Identity__YAXAAPAM_Z(int *param_1)
 
 
 // 82F973E0  ??$SafeAllocateArray@M@Identity@@YAJAAPAMH@Z  (line unknown)
+// global g_pIdentityData 8563648c HighGlobal IdentityRuntimeState * (4)
+// ptradd PTRADD 8563648c 587444 1
+// ptradd PTRADD 8563648c 587444 1
 
-void ___SafeAllocateArray_M_Identity__YAJAAPAMH_Z(void)
+void ___SafeAllocateArray_M_Identity__YAJAAPAMH_Z(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  undefined8 in_r0;
+  int *piVar2;
+  ulonglong uVar1;
+  longlong lVar3;
+  
+  piVar2 = (int *)__savegprlr_28();
+  if (*piVar2 != 0) {
+    RtlFreeHeap(*(undefined4 *)(Identity::g_pIdentityData + 0x8f6b4),0);
+    *piVar2 = 0;
+  }
+  lVar3 = (param_2 & 0x3fffffff) << 2;
+  if (0x3fffffff < (param_2 & 0xffffffff)) {
+    lVar3 = -1;
+  }
+  uVar1 = RtlAllocateHeap(*(undefined4 *)(Identity::g_pIdentityData + 0x8f6b4),0,lVar3);
+  if ((uVar1 & 0xffffffff) == 0) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  *piVar2 = (int)uVar1;
+  __restgprlr_28(-(ulonglong)(uVar1 == 0) & 0xffffffff8007000e);
+  return;
 }
 
 
@@ -195,22 +217,219 @@ void __1FacePartsDetectionNeuralNet_Identity__UAA_XZ(undefined4 *param_1)
 
 
 // 82F974D0  ?Init@FacePartsDetectionNeuralNet@Identity@@QAAJPBD@Z  (line unknown)
+// global g_pIdentityData 8563648c HighGlobal IdentityRuntimeState * (4)
+// ptradd PTRADD 8563648c 587444 1
 
-void _Init_FacePartsDetectionNeuralNet_Identity__QAAJPBD_Z(void)
+void _Init_FacePartsDetectionNeuralNet_Identity__QAAJPBD_Z(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  uint uVar1;
+  undefined8 in_r0;
+  int iVar4;
+  int iVar5;
+  ulonglong uVar2;
+  longlong lVar3;
+  undefined4 *puVar6;
+  uint local_40 [2];
+  longlong local_38;
+  
+  iVar4 = __savegprlr_28();
+  puVar6 = (undefined4 *)(iVar4 + 4);
+  ___SafeDelete_VClassifier_Identity___Identity__YAXAAPAVClassifier_0__Z(puVar6);
+  iVar5 = RtlAllocateHeap(*(undefined4 *)(Identity::g_pIdentityData + 0x8f6b4),0,0x20);
+  if (iVar5 == 0) {
+    trapWord(0x1f,in_r0,0x19);
+    uVar2 = 0;
+  }
+  else {
+    uVar2 = __0Classifier_Identity__QAA_XZ();
+  }
+  *puVar6 = (int)uVar2;
+  if ((uVar2 & 0xffffffff) == 0) {
+    lVar3 = -0x7ff8fff2;
+  }
+  else {
+    lVar3 = _SetAlgorithm_Classifier_Identity__QAAJPBDK_Z(uVar2,param_2,1);
+    if (lVar3 < 0) {
+      ___SafeDelete_VClassifier_Identity___Identity__YAXAAPAVClassifier_0__Z(puVar6);
+      *(undefined4 *)(iVar4 + 8) = 0;
+      *(undefined4 *)(iVar4 + 0xc) = 0;
+      *(undefined1 *)(iVar4 + 0x10) = 0;
+    }
+    else {
+      iVar5 = _GetNumInputs_Classifier_Identity__QAAJPAK_Z(*puVar6,local_40);
+      if (-1 < iVar5) {
+        uVar1 = (uint)SQRT((float)local_40[0]);
+        local_38 = (longlong)(int)uVar1;
+        *(uint *)(iVar4 + 8) = uVar1;
+        if ((0 < (int)uVar1) &&
+           (*(uint *)(iVar4 + 0xc) = local_40[0] / uVar1, uVar1 == local_40[0] / uVar1)) {
+          _Deallocate_CImg_vt_Identity__QAAXXZ(iVar4 + 0x14);
+          _Create_CImg_vt_Identity__QAAJHHHIHW4AlignMode_23__Z
+                    (iVar4 + 0x14,*(undefined4 *)(iVar4 + 8),*(undefined4 *)(iVar4 + 0xc),1,4,2,0);
+          *(undefined1 *)(iVar4 + 0x10) = 1;
+          ___SafeAllocateArray_M_Identity__YAJAAPAMH_Z
+                    (iVar4 + 0x48,(longlong)*(int *)(iVar4 + 8) * (longlong)*(int *)(iVar4 + 0xc));
+        }
+      }
+    }
+  }
+  __restgprlr_28(lVar3);
+  return;
 }
 
 
 // 82F97618  ?Detect@FacePartsDetectionNeuralNet@Identity@@UAAJPBEHHPAVFace@2@@Z  (line unknown)
 
-void _Detect_FacePartsDetectionNeuralNet_Identity__UAAJPBEHHPAVFace_2__Z(void)
+void _Detect_FacePartsDetectionNeuralNet_Identity__UAAJPBEHHPAVFace_2__Z
+               (undefined8 param_1,longlong param_2,undefined8 param_3,undefined8 param_4,
+               uint *param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_25();
+  float fVar1;
+  int iVar3;
+  longlong lVar2;
+  int iVar4;
+  int iVar5;
+  float *pfVar6;
+  float *pfVar7;
+  int iVar9;
+  int iVar10;
+  longlong lVar8;
+  ulonglong uVar11;
+  int iVar12;
+  longlong lVar13;
+  longlong lVar14;
+  uint uVar15;
+  ulonglong uVar16;
+  ulonglong local_d0;
+  undefined1 auStack_c8 [8];
+  longlong local_c0;
+  float fStack_b4;
+  undefined1 local_b0 [48];
+  undefined **local_80;
+  undefined4 local_7c;
+  undefined4 local_78;
+  undefined4 local_74;
+  undefined4 local_70;
+  undefined4 local_6c;
+  undefined4 local_68;
+  undefined4 local_64;
+  undefined4 local_60;
+  undefined4 local_5c;
+  undefined4 local_58;
+  undefined4 local_54;
+  undefined4 local_50;
+  
+  iVar3 = __savegprlr_25();
+  if (*(char *)(iVar3 + 0x10) == '\0') {
+    lVar2 = -0x7fff0001;
+  }
+  else {
+    local_7c = 0;
+    local_74 = 1;
+    local_80 = &Identity::vt::CTypedImg<unsigned_char>::_vftable_;
+    local_70 = 0;
+    local_6c = 0;
+    local_68 = 1;
+    local_64 = 1;
+    local_5c = 0;
+    local_58 = 0;
+    local_54 = 0;
+    local_50 = 4;
+    local_60 = 1;
+    local_78 = 1;
+    _Deallocate_CImg_vt_Identity__QAAXXZ(&local_80);
+    lVar14 = (ulonglong)param_5[2] - (ulonglong)*param_5;
+    lVar13 = (ulonglong)param_5[3] - (ulonglong)param_5[1];
+    _Create_CImg_vt_Identity__QAAJPAEHHHIIH_Z
+              (&local_80,
+               (longlong)(int)param_5[1] * (longlong)(int)param_3 + (ulonglong)*param_5 + param_2,
+               lVar14,lVar13,1,param_3,1,1);
+    ___VtResizeImage_EM_vt_Identity__YAJABV__CTypedImg_E_01_AAV__CTypedImg_M_01_PBVCRect_01__Z
+              (&local_80,iVar3 + 0x14,0);
+    uVar15 = *(uint *)(iVar3 + 0x28);
+    uVar11 = (ulonglong)uVar15;
+    fVar1 = 0.0;
+    if (0 < (int)uVar15) {
+      iVar4 = *(int *)(iVar3 + 0x3c);
+      do {
+        iVar9 = 0;
+        if (0 < *(int *)(iVar3 + 0x24)) {
+          pfVar6 = (float *)(iVar4 + -4);
+          do {
+            iVar9 = iVar9 + 1;
+            pfVar6 = pfVar6 + 1;
+            fVar1 = *pfVar6 + fVar1;
+          } while (iVar9 < *(int *)(iVar3 + 0x24));
+        }
+        iVar4 = *(int *)(iVar3 + 0x38) + iVar4;
+        uVar11 = uVar11 - 1;
+      } while (uVar11 != 0);
+    }
+    iVar4 = *(int *)(iVar3 + 0xc);
+    iVar9 = *(int *)(iVar3 + 8);
+    iVar5 = 0;
+    if (0 < (int)uVar15) {
+      pfVar6 = (float *)(*(int *)(iVar3 + 0x48) + -4);
+      iVar10 = *(int *)(iVar3 + 0x24);
+      do {
+        iVar12 = 0;
+        if (0 < iVar10) {
+          pfVar7 = (float *)(iVar5 * *(int *)(iVar3 + 0x38) + *(int *)(iVar3 + 0x3c) + -4);
+          do {
+            pfVar7 = pfVar7 + 1;
+            iVar12 = iVar12 + 1;
+            pfVar6 = pfVar6 + 1;
+            *pfVar6 = *pfVar7 * (211676.0 / fVar1);
+            iVar10 = *(int *)(iVar3 + 0x24);
+          } while (iVar12 < iVar10);
+        }
+        iVar5 = iVar5 + 1;
+      } while (iVar5 < *(int *)(iVar3 + 0x28));
+    }
+    lVar2 = _Classify_Classifier_Identity__QAAJPAMIPAK0K_Z
+                      (*(undefined4 *)(iVar3 + 4),*(undefined4 *)(iVar3 + 0x48),
+                       (longlong)iVar4 * (longlong)iVar9,auStack_c8,local_b0,10);
+    if ((-1 < lVar2) &&
+       (lVar2 = _GetNumClasses_Classifier_Identity__QAAJPAK_Z(*(undefined4 *)(iVar3 + 4),&local_d0),
+       lVar2 == 0)) {
+      uVar11 = local_d0 >> 0x20;
+      if (9 < uVar11) {
+        uVar11 = 10;
+      }
+      if (uVar11 != 0) {
+        pfVar6 = &fStack_b4;
+        uVar16 = uVar11;
+        do {
+          pfVar7 = pfVar6 + 1;
+          pfVar6 = pfVar6 + 1;
+          *pfVar6 = *pfVar7 * 0.15259022;
+          uVar16 = uVar16 - 1;
+        } while (uVar16 != 0);
+        if (uVar11 != 0) {
+          lVar8 = ((uVar11 - 1 & 0xffffffff) >> 1) + 1;
+          pfVar6 = &fStack_b4;
+          uVar15 = 0;
+          do {
+            local_d0 = (ulonglong)(int)*param_5;
+            pfVar7 = pfVar6 + 1;
+            pfVar6 = pfVar6 + 2;
+            fVar1 = *pfVar6;
+            param_5[((uVar15 >> 1) + 2) * 2] =
+                 (uint)(*pfVar7 * (float)(longlong)(int)lVar14 + (float)(longlong)local_d0);
+            local_c0 = (longlong)(int)param_5[1];
+            param_5[uVar15 + 5] = (uint)(fVar1 * (float)(longlong)(int)lVar13 + (float)local_c0);
+            lVar8 = lVar8 + -1;
+            uVar15 = uVar15 + 2;
+          } while (lVar8 != 0);
+        }
+      }
+    }
+    __1CImg_vt_Identity__UAA_XZ(&local_80);
+  }
+  __restgprlr_25(lVar2);
+  return;
 }
 
 

@@ -29,8 +29,37 @@ undefined8 _isBadWordFromList__YA_NPBD_Z(undefined8 param_1)
 void _clearGoodWords__YAXPAD_Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_26();
+  char cVar1;
+  undefined8 uVar2;
+  int iVar3;
+  char *pcVar4;
+  int iVar5;
+  char *pcVar6;
+  longlong lVar7;
+  StringTable *local_40 [16];
+  
+  uVar2 = __savegprlr_26();
+  StringTable_GetAsset("goodwords.csv",local_40);
+  iVar3 = _StringTable_RowCount__YAHPBUStringTable___Z(local_40[0]);
+  lVar7 = 0;
+  if (0 < iVar3) {
+    do {
+      pcVar4 = (char *)_StringTable_GetColumnValueForRow__YAPBDPBUStringTable__HH_Z
+                                 (local_40[0],lVar7,0);
+      pcVar6 = pcVar4;
+      do {
+        cVar1 = *pcVar6;
+        pcVar6 = pcVar6 + 1;
+      } while (cVar1 != '\0');
+      for (iVar5 = _I_stristr__YAPBDPBD0_Z(uVar2,pcVar4); iVar5 != 0;
+          iVar5 = _I_stristr__YAPBDPBD0_Z(pcVar6 + (-1 - (int)pcVar4) + iVar5,pcVar4)) {
+        XMemSet(iVar5,0x2e,pcVar6 + (-1 - (int)pcVar4));
+      }
+      lVar7 = lVar7 + 1;
+    } while ((int)lVar7 < iVar3);
+  }
+  __restgprlr_26();
+  return;
 }
 
 

@@ -478,11 +478,61 @@ char _getMessageToDispatch_bdLobbyConnection__QAA_NAAEAAV__bdReference_VbdBitBuf
 
 // 831E2A30  ?getMessageToDispatch@bdLobbyConnection@@QAA_NAAEAAV?$bdReference@VbdByteBuffer@@@@@Z  (line unknown)
 
-void _getMessageToDispatch_bdLobbyConnection__QAA_NAAEAAV__bdReference_VbdByteBuffer_____Z(void)
+void _getMessageToDispatch_bdLobbyConnection__QAA_NAAEAAV__bdReference_VbdByteBuffer_____Z
+               (undefined8 param_1,undefined1 *param_2,undefined4 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  int iVar1;
+  int iVar2;
+  char cVar4;
+  int iVar3;
+  char local_40;
+  undefined1 local_38 [4];
+  undefined4 local_34;
+  undefined4 local_30;
+  int local_2c;
+  
+  iVar2 = __savegprlr_28();
+  if (*(int *)(iVar2 + 0x40) == 4) {
+    local_40 = '\0';
+  }
+  else {
+    _pump_bdLobbyConnection__QAA_NXZ(iVar2);
+    local_40 = '\0';
+    if (((*(int *)(iVar2 + 0x40) == 2) &&
+        (cVar4 = _recvMessageData_bdLobbyConnection__IAA_NXZ(iVar2), cVar4 != '\0')) &&
+       (cVar4 = _receivedFullMessage_bdLobbyConnection__IAA_NXZ(iVar2), cVar4 != '\0')) {
+      local_40 = '\x01';
+      __C__bdReference_VbdTaskByteBuffer____QAAPAVbdTaskByteBuffer__XZ(iVar2 + 0x28);
+      local_34 = _getHeaderStart_bdTaskByteBuffer__QBAPAEXZ();
+      iVar1 = *(int *)(iVar2 + 0x24);
+      local_38[0] = 0;
+      local_30 = 0;
+      if (*(char *)(iVar2 + 0x20) == '\x01') {
+        _bdHandleAssert__YAX_NQBD11I1ZZ
+                  (0,0xffffffff822888b0,0xffffffff8228887c,0xffffffff82288854,0x17c,
+                   0xffffffff8228883c);
+      }
+      else {
+        local_2c = *(int *)(iVar2 + 0x24) + -2;
+        __C__bdReference_VbdTaskByteBuffer____QAAPAVbdTaskByteBuffer__XZ(iVar2 + 0x28);
+        iVar3 = _getSize_bdByteBuffer__QBAIXZ();
+        _bdHandleAssert__YAX_NQBD11I1ZZ
+                  (local_2c == iVar3,0xffffffff8228892c,0xffffffff822888f8,0xffffffff822888d0,0x182,
+                   0xffffffff822888b8);
+        local_40 = ___removeBasicType_E_bdBytePacker__SA_NPBXIIAAIAAE_Z
+                             (local_34,iVar1 + -1,0,&local_30,local_38);
+        if (local_40 != '\0') {
+          *param_2 = local_38[0];
+          ____4VbdTaskByteBuffer_____bdReference_VbdByteBuffer____QAAABV0_ABV__bdReference_VbdTaskByteBuffer_____Z
+                    (param_3,iVar2 + 0x28);
+        }
+      }
+      *(undefined4 *)(iVar2 + 0x14) = 0;
+    }
+  }
+  __restgprlr_28(local_40);
+  return;
 }
 
 
@@ -491,8 +541,109 @@ void _getMessageToDispatch_bdLobbyConnection__QAA_NAAEAAV__bdReference_VbdByteBu
 void _recvMessageData_bdLobbyConnection__IAA_NXZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  uint uVar1;
+  int iVar6;
+  ulonglong uVar2;
+  longlong lVar3;
+  undefined8 uVar4;
+  undefined8 uVar5;
+  int iVar7;
+  char cVar8;
+  int local_40;
+  int local_3c;
+  
+  iVar6 = __savegprlr_28();
+  if (*(int *)(iVar6 + 0x40) != 2) {
+    uVar2 = 0;
+    goto LAB_831e2f68;
+  }
+  local_40 = *(int *)(iVar6 + 0x14);
+  uVar1 = *(uint *)(iVar6 + 0x14);
+  if (3 < uVar1) {
+    uVar2 = 1;
+    goto LAB_831e2f68;
+  }
+  if (uVar1 == 0) {
+    *(undefined4 *)(iVar6 + 0x1c) = 0;
+    *(undefined1 *)(iVar6 + 0x20) = 0;
+    *(undefined4 *)(iVar6 + 0x24) = 0;
+    __4__bdReference_VbdTaskByteBuffer____QAAXPAVbdTaskByteBuffer___Z(iVar6 + 0x28,0);
+    __4__bdReference_VbdPendingBufferTransfer____QAAXPAVbdPendingBufferTransfer___Z(iVar6 + 0x2c,0);
+    *(undefined4 *)(iVar6 + 0x14) = 1;
+    local_40 = 0;
+LAB_831e2cb0:
+    local_3c = _recvMessageSize_bdLobbyConnection__IAAHXZ(iVar6);
+  }
+  else {
+    if (uVar1 == 1) goto LAB_831e2cb0;
+    if (uVar1 == 2) {
+      local_3c = _recvEncryptType_bdLobbyConnection__IAAHXZ(iVar6);
+    }
+    else {
+      __C__bdReference_VbdPendingBufferTransfer____QAAPAVbdPendingBufferTransfer__XZ(iVar6 + 0x2c);
+      lVar3 = _getAvail_bdPendingBufferTransfer__QBAIXZ();
+      _bdHandleAssert__YAX_NQBD11I1ZZ
+                (-(lVar3 != 0) & 1,0xffffffff822889c8,0xffffffff82288994,0xffffffff82288970,0x1b2,
+                 0xffffffff82288954);
+      __C__bdReference_VbdPendingBufferTransfer____QAAPAVbdPendingBufferTransfer__XZ(iVar6 + 0x2c);
+      uVar4 = _getAvail_bdPendingBufferTransfer__QBAIXZ();
+      __C__bdReference_VbdPendingBufferTransfer____QAAPAVbdPendingBufferTransfer__XZ(iVar6 + 0x2c);
+      uVar5 = _getData_bdPendingBufferTransfer__QBAPAEXZ();
+      local_3c = _recv_bdStreamSocket__QBAHPAXI_Z(iVar6 + 0x3c,uVar5,uVar4);
+      if (0 < local_3c) {
+        uVar4 = __C__bdReference_VbdPendingBufferTransfer____QAAPAVbdPendingBufferTransfer__XZ
+                          (iVar6 + 0x2c);
+        iVar7 = _updateTransfer_bdPendingBufferTransfer__QAAII_Z(uVar4,local_3c);
+        if (iVar7 == 0) {
+          *(undefined4 *)(iVar6 + 0x14) = 4;
+        }
+      }
+    }
+  }
+  if (0 < local_3c) {
+    _reset_bdStopwatch__QAAXXZ(iVar6 + 0x60);
+    _start_bdStopwatch__QAAXXZ(iVar6 + 0x60);
+  }
+  if (*(int *)(iVar6 + 0x14) == local_40) {
+    if ((local_3c < 1) &&
+       (cVar8 = _receivedFullMessage_bdLobbyConnection__IAA_NXZ(iVar6), cVar8 == '\0')) {
+      switch(local_3c) {
+      case 0:
+        *(undefined4 *)(iVar6 + 0x40) = 3;
+        _callListenersDisconnect_bdLobbyConnection__IAAXXZ(iVar6);
+        *(undefined4 *)(iVar6 + 0x40) = 4;
+        break;
+      case -0xb:
+      case -9:
+      case -2:
+        break;
+      default:
+        _bdLogMessage__YAXW4bdLogMessageType__QBD111I1ZZ
+                  (1,0xffffffff82288bcc,0xffffffff82288bb0,0xffffffff82288b7c,0xffffffff82288b58,
+                   0x1ec,0xffffffff82288b40,local_3c);
+        break;
+      case -8:
+        break;
+      case -6:
+        _bdLogMessage__YAXW4bdLogMessageType__QBD111I1ZZ
+                  (1,0xffffffff82288b38,0xffffffff82288b1c,0xffffffff82288ae8,0xffffffff82288ac4,
+                   0x1df,0xffffffff82288a98);
+        break;
+      case -5:
+        _bdLogMessage__YAXW4bdLogMessageType__QBD111I1ZZ
+                  (0,0xffffffff82288a90,0xffffffff82288a74,0xffffffff82288a40,0xffffffff82288a1c,
+                   0x1da,0xffffffff822889e8);
+        _close_bdLobbyConnection__QAAXXZ(iVar6);
+      }
+    }
+    uVar2 = (ulonglong)(*(int *)(iVar6 + 0x40) == 2);
+  }
+  else {
+    uVar2 = _recvMessageData_bdLobbyConnection__IAA_NXZ(iVar6);
+  }
+LAB_831e2f68:
+  __restgprlr_28(uVar2);
+  return;
 }
 
 
@@ -545,36 +696,30 @@ int _recvMessageSize_bdLobbyConnection__IAAHXZ(int param_1)
 }
 
 
-// 831E3110  recvEncryptType  (line unknown)
+// 831E3110  ?recvEncryptType@bdLobbyConnection@@IAAHXZ  (line unknown)
 
-/* protected: int __cdecl bdLobbyConnection::recvEncryptType(void) */
-
-int __thiscall bdLobbyConnection::recvEncryptType(bdLobbyConnection *this)
+int _recvEncryptType_bdLobbyConnection__IAAHXZ(int param_1)
 
 {
   uint uVar1;
   int iVar3;
-  bdTaskByteBuffer *pbVar4;
-  bdPendingBufferTransfer *pbVar5;
-  int iVar6;
+  int iVar4;
   undefined8 uVar2;
-  bdLobbyConnection *pbStack00000014;
+  int iStack00000014;
   int local_3c;
   undefined1 auStack_2c [4];
   undefined1 *local_28;
   undefined1 local_24;
   undefined4 local_20;
-  bdPendingBufferTransfer *local_1c;
+  undefined4 local_1c;
   
-  pbStack00000014 = this;
-  iVar3 = _recv_bdStreamSocket__QBAHPAXI_Z(this + 0x3c,this + 0x20,1);
+  iStack00000014 = param_1;
+  iVar3 = _recv_bdStreamSocket__QBAHPAXI_Z(param_1 + 0x3c,param_1 + 0x20,1);
   if (0 < iVar3) {
-    pbVar4 = bdReference<bdTaskByteBuffer>::operator_class_bdTaskByteBuffer_
-                       ((bdReference<bdTaskByteBuffer> *)(pbStack00000014 + 0x28));
-    if ((pbVar4 == (bdTaskByteBuffer *)0x0) &&
-       (pbVar5 = bdReference<bdPendingBufferTransfer>::operator_class_bdPendingBufferTransfer_
-                           ((bdReference<bdPendingBufferTransfer> *)(pbStack00000014 + 0x2c)),
-       pbVar5 == (bdPendingBufferTransfer *)0x0)) {
+    iVar4 = __B__bdReference_VbdTaskByteBuffer____QAAPAVbdTaskByteBuffer__XZ(iStack00000014 + 0x28);
+    if ((iVar4 == 0) &&
+       (iVar4 = __B__bdReference_VbdPendingBufferTransfer____QAAPAVbdPendingBufferTransfer__XZ
+                          (iStack00000014 + 0x2c), iVar4 == 0)) {
       local_24 = 1;
     }
     else {
@@ -584,45 +729,43 @@ int __thiscall bdLobbyConnection::recvEncryptType(bdLobbyConnection *this)
               (local_24,0xffffffff82288dac,0xffffffff82288d78,0xffffffff82288d54,0x21d,
                0xffffffff82288d38);
     _bdHandleAssert__YAX_NQBD11I1ZZ
-              (pbStack00000014[0x20] == (bdLobbyConnection)0x0,0xffffffff82288e54,0xffffffff82288e20
-               ,0xffffffff82288dfc,0x21f,0xffffffff82288de4);
+              (*(char *)(iStack00000014 + 0x20) == '\0',0xffffffff82288e54,0xffffffff82288e20,
+               0xffffffff82288dfc,0x21f,0xffffffff82288de4);
     local_3c = 1;
-    if (pbStack00000014[0x20] == (bdLobbyConnection)0x1) {
+    if (*(char *)(iStack00000014 + 0x20) == '\x01') {
       local_3c = 9;
     }
     _bdHandleAssert__YAX_NQBD11I1ZZ
-              (local_3c + 1U <= *(uint *)(pbStack00000014 + 0x24),0xffffffff82288eec,
+              (local_3c + 1U <= *(uint *)(iStack00000014 + 0x24),0xffffffff82288eec,
                0xffffffff82288eb8,0xffffffff82288e94,0x231,0xffffffff82288e7c);
-    iVar6 = __2bdTaskByteBuffer__SAPAXI_Z(0x2c);
-    if (iVar6 == 0) {
+    iVar4 = __2bdTaskByteBuffer__SAPAXI_Z(0x2c);
+    if (iVar4 == 0) {
       local_20 = 0;
     }
     else {
       local_20 = __0bdTaskByteBuffer__QAA_I_N_Z
-                           (iVar6,(ulonglong)*(uint *)(pbStack00000014 + 0x24) -
+                           (iVar4,(ulonglong)*(uint *)(iStack00000014 + 0x24) -
                                   (ulonglong)(local_3c + 1U),1);
     }
     __4__bdReference_VbdTaskByteBuffer____QAAXPAVbdTaskByteBuffer___Z
-              (pbStack00000014 + 0x28,local_20);
-    uVar2 = __C__bdReference_VbdTaskByteBuffer____QAAPAVbdTaskByteBuffer__XZ(pbStack00000014 + 0x28)
-    ;
+              (iStack00000014 + 0x28,local_20);
+    uVar2 = __C__bdReference_VbdTaskByteBuffer____QAAPAVbdTaskByteBuffer__XZ(iStack00000014 + 0x28);
     _setHeaderSize_bdTaskByteBuffer__QAAXI_Z(uVar2,local_3c);
-    iVar6 = __2bdPendingBufferTransfer__SAPAXI_Z(0x14);
-    if (iVar6 == 0) {
-      local_1c = (bdPendingBufferTransfer *)0x0;
+    iVar4 = __2bdPendingBufferTransfer__SAPAXI_Z(0x14);
+    if (iVar4 == 0) {
+      local_1c = 0;
     }
     else {
       local_28 = auStack_2c;
-      uVar1 = *(uint *)(pbStack00000014 + 0x24);
+      uVar1 = *(uint *)(iStack00000014 + 0x24);
       uVar2 = ____0VbdTaskByteBuffer_____bdReference_VbdTaskByteBuffer____QAA_AAV0__Z
-                        (local_28,pbStack00000014 + 0x28);
-      local_1c = (bdPendingBufferTransfer *)
-                 __0bdPendingBufferTransfer__QAA_V__bdReference_VbdTaskByteBuffer____I_Z
-                           (iVar6,uVar2,(ulonglong)uVar1 - 1);
+                        (local_28,iStack00000014 + 0x28);
+      local_1c = __0bdPendingBufferTransfer__QAA_V__bdReference_VbdTaskByteBuffer____I_Z
+                           (iVar4,uVar2,(ulonglong)uVar1 - 1);
     }
-    bdReference<bdPendingBufferTransfer>::operator=
-              ((bdReference<bdPendingBufferTransfer> *)(pbStack00000014 + 0x2c),local_1c);
-    *(undefined4 *)(pbStack00000014 + 0x14) = 3;
+    __4__bdReference_VbdPendingBufferTransfer____QAAXPAVbdPendingBufferTransfer___Z
+              (iStack00000014 + 0x2c,local_1c);
+    *(undefined4 *)(iStack00000014 + 0x14) = 3;
   }
   return iVar3;
 }
@@ -905,53 +1048,51 @@ bool _pump_bdLobbyConnection__QAA_NXZ(int param_1)
 }
 
 
-// 831E3B48  getHandleInfo  (line unknown)
+// 831E3B48  ?getHandleInfo@bdLobbyConnection@@QAAXAAHAA_N1AAM@Z  (line unknown)
 
-/* public: void __cdecl bdLobbyConnection::getHandleInfo(int &,bool &,bool &,float &) */
-
-void __thiscall
-bdLobbyConnection::getHandleInfo
-          (bdLobbyConnection *this,int *param_1,bool *param_2,bool *param_3,float *param_4)
+void _getHandleInfo_bdLobbyConnection__QAAXAAHAA_N1AAM_Z
+               (int param_1,undefined4 *param_2,undefined1 *param_3,undefined1 *param_4,
+               float *param_5)
 
 {
   float fVar1;
   float fVar2;
-  int iVar3;
+  undefined4 uVar3;
   char cVar4;
   double dVar5;
-  bdLobbyConnection *pbStack00000014;
-  int *piStack0000001c;
-  bool *pbStack00000024;
-  bool *pbStack0000002c;
+  int iStack00000014;
+  undefined4 *puStack0000001c;
+  undefined1 *puStack00000024;
+  undefined1 *puStack0000002c;
   float *pfStack00000034;
   float local_28;
   
-  pbStack00000014 = this;
-  piStack0000001c = param_1;
-  pbStack00000024 = param_2;
-  pbStack0000002c = param_3;
-  pfStack00000034 = param_4;
-  if ((*(int *)(this + 0x40) == 1) || (*(int *)(this + 0x40) == 2)) {
-    iVar3 = bdStreamSocket::getHandle((bdStreamSocket *)(this + 0x3c));
-    *piStack0000001c = iVar3;
-    if (*(int *)(pbStack00000014 + 0x40) == 2) {
-      *pbStack00000024 = true;
+  iStack00000014 = param_1;
+  puStack0000001c = param_2;
+  puStack00000024 = param_3;
+  puStack0000002c = param_4;
+  pfStack00000034 = param_5;
+  if ((*(int *)(param_1 + 0x40) == 1) || (*(int *)(param_1 + 0x40) == 2)) {
+    uVar3 = _getHandle_bdStreamSocket__QAAHXZ(param_1 + 0x3c);
+    *puStack0000001c = uVar3;
+    if (*(int *)(iStack00000014 + 0x40) == 2) {
+      *puStack00000024 = 1;
     }
-    if ((*(int *)(pbStack00000014 + 0x40) == 1) ||
-       (cVar4 = _isEmpty___bdQueue_VbdPendingBufferTransfer____QBA_NXZ(pbStack00000014 + 0x30),
+    if ((*(int *)(iStack00000014 + 0x40) == 1) ||
+       (cVar4 = _isEmpty___bdQueue_VbdPendingBufferTransfer____QBA_NXZ(iStack00000014 + 0x30),
        cVar4 == '\0')) {
-      *pbStack0000002c = true;
+      *puStack0000002c = 1;
     }
   }
   else {
-    *param_1 = -1;
-    *param_2 = false;
-    *param_3 = false;
+    *param_2 = 0xffffffff;
+    *param_3 = 0;
+    *param_4 = 0;
   }
-  if (*(int *)(pbStack00000014 + 0x40) == 2) {
-    dVar5 = (double)_getElapsedTimeInSeconds_bdStopwatch__QBAMXZ(pbStack00000014 + 0x58);
+  if (*(int *)(iStack00000014 + 0x40) == 2) {
+    dVar5 = (double)_getElapsedTimeInSeconds_bdStopwatch__QBAMXZ(iStack00000014 + 0x58);
     fVar1 = (float)(40.0 - dVar5);
-    dVar5 = (double)_getElapsedTimeInSeconds_bdStopwatch__QBAMXZ(pbStack00000014 + 0x58);
+    dVar5 = (double)_getElapsedTimeInSeconds_bdStopwatch__QBAMXZ(iStack00000014 + 0x58);
     fVar2 = (float)(120.0 - dVar5);
     local_28 = fVar2;
     if (fVar1 < fVar2) {
@@ -974,14 +1115,12 @@ bdLobbyConnection::getHandleInfo
 }
 
 
-// 831E3D08  receivedFullMessage  (line unknown)
+// 831E3D08  ?receivedFullMessage@bdLobbyConnection@@IAA_NXZ  (line unknown)
 
-/* protected: bool __cdecl bdLobbyConnection::receivedFullMessage(void) */
-
-bool __thiscall bdLobbyConnection::receivedFullMessage(bdLobbyConnection *this)
+bool _receivedFullMessage_bdLobbyConnection__IAA_NXZ(int param_1)
 
 {
-  return *(int *)(this + 0x14) == 4;
+  return *(int *)(param_1 + 0x14) == 4;
 }
 
 
@@ -1284,15 +1423,12 @@ void __4__bdReference_VbdTaskByteBuffer____QAAXPAVbdTaskByteBuffer___Z(int *para
 }
 
 
-// 831E4260  operator_class_bdTaskByteBuffer*  (line unknown)
+// 831E4260  ??B?$bdReference@VbdTaskByteBuffer@@@@QAAPAVbdTaskByteBuffer@@XZ  (line unknown)
 
-/* public: __cdecl bdReference<class bdTaskByteBuffer>::operator class bdTaskByteBuffer *(void) */
-
-bdTaskByteBuffer * __thiscall
-bdReference<bdTaskByteBuffer>::operator_class_bdTaskByteBuffer_(bdReference<bdTaskByteBuffer> *this)
+undefined4 __B__bdReference_VbdTaskByteBuffer____QAAPAVbdTaskByteBuffer__XZ(undefined4 *param_1)
 
 {
-  return *(bdTaskByteBuffer **)this;
+  return *param_1;
 }
 
 
@@ -1328,60 +1464,48 @@ void __1__bdReference_VbdPendingBufferTransfer____QAA_XZ(int *param_1)
 }
 
 
-// 831E4328  operator=  (line unknown)
+// 831E4328  ??4?$bdReference@VbdPendingBufferTransfer@@@@QAAXPAVbdPendingBufferTransfer@@@Z  (line unknown)
 
-/* public: void __cdecl bdReference<class bdPendingBufferTransfer>::operator=(class
-   bdPendingBufferTransfer *) */
-
-void __thiscall
-bdReference<bdPendingBufferTransfer>::operator=
-          (bdReference<bdPendingBufferTransfer> *this,bdPendingBufferTransfer *param_1)
+void __4__bdReference_VbdPendingBufferTransfer____QAAXPAVbdPendingBufferTransfer___Z
+               (int *param_1,int param_2)
 
 {
   undefined4 *puVar1;
   int iVar2;
-  bdReference<bdPendingBufferTransfer> *pbStack00000014;
-  bdPendingBufferTransfer *pbStack0000001c;
+  int *piStack00000014;
+  int iStack0000001c;
   
-  pbStack00000014 = this;
-  pbStack0000001c = param_1;
-  if (((*(int *)this != 0) &&
-      (iVar2 = _releaseRef_bdReferencable__QAAHXZ(*(undefined4 *)this), iVar2 == 0)) &&
-     (puVar1 = *(undefined4 **)pbStack00000014, puVar1 != (undefined4 *)0x0)) {
+  piStack00000014 = param_1;
+  iStack0000001c = param_2;
+  if (((*param_1 != 0) && (iVar2 = _releaseRef_bdReferencable__QAAHXZ(*param_1), iVar2 == 0)) &&
+     (puVar1 = (undefined4 *)*piStack00000014, puVar1 != (undefined4 *)0x0)) {
     (**(code **)*puVar1)(puVar1,1);
   }
-  *(bdPendingBufferTransfer **)pbStack00000014 = pbStack0000001c;
-  if (*(int *)pbStack00000014 != 0) {
-    _addRef_bdReferencable__QAAHXZ(*(int *)pbStack00000014);
+  *piStack00000014 = iStack0000001c;
+  if (*piStack00000014 != 0) {
+    _addRef_bdReferencable__QAAHXZ(*piStack00000014);
   }
   return;
 }
 
 
-// 831E43E8  operator_class_bdPendingBufferTransfer*  (line unknown)
+// 831E43E8  ??B?$bdReference@VbdPendingBufferTransfer@@@@QAAPAVbdPendingBufferTransfer@@XZ  (line unknown)
 
-/* public: __cdecl bdReference<class bdPendingBufferTransfer>::operator class
-   bdPendingBufferTransfer *(void) */
-
-bdPendingBufferTransfer * __thiscall
-bdReference<bdPendingBufferTransfer>::operator_class_bdPendingBufferTransfer_
-          (bdReference<bdPendingBufferTransfer> *this)
+undefined4
+__B__bdReference_VbdPendingBufferTransfer____QAAPAVbdPendingBufferTransfer__XZ(undefined4 *param_1)
 
 {
-  return *(bdPendingBufferTransfer **)this;
+  return *param_1;
 }
 
 
-// 831E43F8  operator->  (line unknown)
+// 831E43F8  ??C?$bdReference@VbdPendingBufferTransfer@@@@QAAPAVbdPendingBufferTransfer@@XZ  (line unknown)
 
-/* public: class bdPendingBufferTransfer * __cdecl bdReference<class
-   bdPendingBufferTransfer>::operator->(void) */
-
-bdPendingBufferTransfer * __thiscall
-bdReference<bdPendingBufferTransfer>::operator->(bdReference<bdPendingBufferTransfer> *this)
+undefined4
+__C__bdReference_VbdPendingBufferTransfer____QAAPAVbdPendingBufferTransfer__XZ(undefined4 *param_1)
 
 {
-  return *(bdPendingBufferTransfer **)this;
+  return *param_1;
 }
 
 
@@ -1432,8 +1556,17 @@ void _enqueue___bdQueue_VbdPendingBufferTransfer____QAAXABVbdPendingBufferTransf
 void _dequeue___bdQueue_VbdPendingBufferTransfer____QAAXXZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  undefined4 uVar2;
+  longlong lVar1;
+  
+  uVar2 = __savegprlr_28();
+  lVar1 = _getSize___bdQueue_VbdPendingBufferTransfer____QBAIXZ(uVar2);
+  _bdHandleAssert__YAX_NQBD11I1ZZ
+            (-(lVar1 != 0) & 1,0xffffffff822894b0,0xffffffff822894c0,0xffffffff822894f8,0x14,
+             0xffffffff82289528);
+  _removeHead___bdLinkedList_VbdPendingBufferTransfer____QAAXXZ(uVar2);
+  __restgprlr_28();
+  return;
 }
 
 
@@ -1442,8 +1575,17 @@ void _dequeue___bdQueue_VbdPendingBufferTransfer____QAAXXZ(void)
 void _peek___bdQueue_VbdPendingBufferTransfer____QAAAAVbdPendingBufferTransfer__XZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  undefined4 uVar2;
+  longlong lVar1;
+  
+  uVar2 = __savegprlr_28();
+  lVar1 = _getSize___bdQueue_VbdPendingBufferTransfer____QBAIXZ(uVar2);
+  _bdHandleAssert__YAX_NQBD11I1ZZ
+            (-(lVar1 != 0) & 1,0xffffffff822894b0,0xffffffff822894c0,0xffffffff82289558,0x1b,
+             0xffffffff82289588);
+  _getHead___bdLinkedList_VbdPendingBufferTransfer____QAAAAVbdPendingBufferTransfer__XZ(uVar2);
+  __restgprlr_28();
+  return;
 }
 
 
@@ -1533,38 +1675,31 @@ void __4__bdReference_VbdBitBuffer____QAAXPAVbdBitBuffer___Z(int *param_1,int pa
 }
 
 
-// 831E4710  operator=<bdTaskByteBuffer>  (line unknown)
+// 831E4710  ??$?4VbdTaskByteBuffer@@@?$bdReference@VbdByteBuffer@@@@QAAABV0@ABV?$bdReference@VbdTaskByteBuffer@@@@@Z  (line unknown)
 
-/* public: class bdReference<class bdByteBuffer> const & __cdecl bdReference<class
-   bdByteBuffer>::operator=<class bdTaskByteBuffer>(class bdReference<class bdTaskByteBuffer> const
-   &) */
-
-bdReference<class_bdByteBuffer> * __thiscall
-bdReference<bdByteBuffer>::operator=<bdTaskByteBuffer>
-          (bdReference<bdByteBuffer> *this,bdReference<bdTaskByteBuffer> *param_1)
+int * ____4VbdTaskByteBuffer_____bdReference_VbdByteBuffer____QAAABV0_ABV__bdReference_VbdTaskByteBuffer_____Z
+                (int *param_1,int *param_2)
 
 {
   undefined4 *puVar1;
   int iVar2;
-  bdTaskByteBuffer *pbVar3;
-  bdReference<bdByteBuffer> *pbStack00000014;
-  bdReference<bdTaskByteBuffer> *pbStack0000001c;
+  int *piStack00000014;
+  int *piStack0000001c;
   
-  pbStack00000014 = this;
-  if (this != (bdReference<bdByteBuffer> *)param_1) {
-    pbStack0000001c = param_1;
-    if (((*(int *)this != 0) &&
-        (iVar2 = _releaseRef_bdReferencable__QAAHXZ(*(undefined4 *)this), iVar2 == 0)) &&
-       (puVar1 = *(undefined4 **)pbStack00000014, puVar1 != (undefined4 *)0x0)) {
+  piStack00000014 = param_1;
+  if (param_1 != param_2) {
+    piStack0000001c = param_2;
+    if (((*param_1 != 0) && (iVar2 = _releaseRef_bdReferencable__QAAHXZ(*param_1), iVar2 == 0)) &&
+       (puVar1 = (undefined4 *)*piStack00000014, puVar1 != (undefined4 *)0x0)) {
       (**(code **)*puVar1)(puVar1,1);
     }
-    pbVar3 = bdReference<bdTaskByteBuffer>::operator->(pbStack0000001c);
-    *(bdTaskByteBuffer **)pbStack00000014 = pbVar3;
-    if (*(int *)pbStack00000014 != 0) {
-      _addRef_bdReferencable__QAAHXZ(*(int *)pbStack00000014);
+    iVar2 = __C__bdReference_VbdTaskByteBuffer____QBAPAVbdTaskByteBuffer__XZ(piStack0000001c);
+    *piStack00000014 = iVar2;
+    if (*piStack00000014 != 0) {
+      _addRef_bdReferencable__QAAHXZ(*piStack00000014);
     }
   }
-  return (bdReference<class_bdByteBuffer> *)pbStack00000014;
+  return piStack00000014;
 }
 
 
@@ -1586,16 +1721,12 @@ int * __0__bdReference_VbdLobbyConnection____QAA_PAVbdLobbyConnection___Z(int *p
 }
 
 
-// 831E4840  operator->  (line unknown)
+// 831E4840  ??C?$bdReference@VbdTaskByteBuffer@@@@QBAPAVbdTaskByteBuffer@@XZ  (line unknown)
 
-/* public: class bdTaskByteBuffer * __cdecl bdReference<class
-   bdTaskByteBuffer>::operator->(void)const  */
-
-bdTaskByteBuffer * __thiscall
-bdReference<bdTaskByteBuffer>::operator->(bdReference<bdTaskByteBuffer> *this)
+undefined4 __C__bdReference_VbdTaskByteBuffer____QBAPAVbdTaskByteBuffer__XZ(undefined4 *param_1)
 
 {
-  return *(bdTaskByteBuffer **)this;
+  return *param_1;
 }
 
 
@@ -1630,22 +1761,19 @@ void _clear___bdLinkedList_VbdPendingBufferTransfer____QAAXXZ(int *param_1)
 }
 
 
-// 831E4918  getHead  (line unknown)
+// 831E4918  ?getHead@?$bdLinkedList@VbdPendingBufferTransfer@@@@QAAAAVbdPendingBufferTransfer@@XZ  (line unknown)
 
-/* public: class bdPendingBufferTransfer & __cdecl bdLinkedList<class
-   bdPendingBufferTransfer>::getHead(void) */
-
-bdPendingBufferTransfer * __thiscall
-bdLinkedList<bdPendingBufferTransfer>::getHead(bdLinkedList<bdPendingBufferTransfer> *this)
+int _getHead___bdLinkedList_VbdPendingBufferTransfer____QAAAAVbdPendingBufferTransfer__XZ
+              (int *param_1)
 
 {
-  bdLinkedList<bdPendingBufferTransfer> *pbStack00000014;
+  int *piStack00000014;
   
-  pbStack00000014 = this;
+  piStack00000014 = param_1;
   _bdHandleAssert__YAX_NQBD11I1ZZ
-            (*(int *)this != 0,0xffffffff82284b98,0xffffffff82284bac,0xffffffff822895b4,0x37,
+            (*param_1 != 0,0xffffffff82284b98,0xffffffff82284bac,0xffffffff822895b4,0x37,
              0xffffffff82284c28);
-  return *(bdPendingBufferTransfer **)pbStack00000014;
+  return *piStack00000014;
 }
 
 

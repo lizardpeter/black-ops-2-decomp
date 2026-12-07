@@ -3,3 +3,31 @@
 ; 8306FE18  XUserMuteListQuery  (line unknown)
   8306FE18  7D8802A6             mfspr r12,LR
   8306FE1C  480B1BC1             bl 0x831219dc
+  8306FE20  9421FF70             stwu r1,-0x90(r1)
+  8306FE24  7C7F1B78             or r31,r3,r3
+  8306FE28  7C9E2378             or r30,r4,r4
+  8306FE2C  7CBD2B78             or r29,r5,r5
+  8306FE30  7DAD6B78             or r13,r13,r13
+  8306FE34  2B1F0004             cmplwi cr6,r31,0x4
+  8306FE38  4198001C             blt cr6,0x8306fe54
+  8306FE3C  3D608222             lis r11,-0x7dde
+  8306FE40  3D408222             lis r10,-0x7dde
+  8306FE44  388B03CC             addi r4,r11,0x3cc
+  8306FE48  386A03B8             addi r3,r10,0x3b8
+  8306FE4C  38A00000             li r5,0x0
+  8306FE50  48403629             bl 0x83473478
+LAB_8306fe54:
+  8306FE54  39600000             li r11,0x0
+  8306FE58  93E10050             stw r31,0x50(r1)
+  8306FE5C  FBC10058             std r30,0x58(r1)
+  8306FE60  3C800005             lis r4,0x5
+  8306FE64  91610060             stw r11,0x60(r1)
+  8306FE68  7FA6EB78             or r6,r29,r29
+  8306FE6C  38A10050             addi r5,r1,0x50
+  8306FE70  6084800E             ori r4,r4,0x800e
+  8306FE74  386000FC             li r3,0xfc
+  8306FE78  484039E1             bl 0x83473858
+  8306FE7C  7DCE7378             or r14,r14,r14
+  8306FE80  80610060             lwz r3,0x60(r1)
+  8306FE84  38210090             addi r1,r1,0x90
+  8306FE88  480B1BA4             b 0x83121a2c

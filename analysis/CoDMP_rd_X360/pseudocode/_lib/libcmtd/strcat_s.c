@@ -12,6 +12,7 @@ errno_t strcat_s(char *_Dst,rsize_t _SizeInBytes,char *_Src)
   int iVar3;
   int *piVar4;
   errno_t eVar5;
+  uint uVar6;
   char *pcStack00000014;
   rsize_t rStack0000001c;
   char *pcStack00000024;
@@ -46,91 +47,88 @@ errno_t strcat_s(char *_Dst,rsize_t _SizeInBytes,char *_Src)
         else {
           local_24 = rStack0000001c - 1;
         }
-                    /* WARNING: Subroutine does not return */
         memset(pcStack00000014 + 1,0xfe,local_24);
       }
-      iVar3 = _CrtDbgReportW(2,0xffffffff82266320,0x13,0,0xffffffff82263950);
+      uVar6 = (uint)LZCOUNT(pcStack00000024) >> 5 ^ 1;
+      if ((uVar6 == 0) &&
+         (iVar3 = _CrtDbgReportW(2,0xffffffff82266320,0x13,0,0xffffffff82263950), iVar3 == 1)) {
+        trapWord(0x1f,in_r0,0x16);
+      }
+      if (uVar6 == 0) {
+        piVar4 = _errno();
+        *piVar4 = 0x16;
+        _invalid_parameter(0xffffffff82263950,0xffffffff8226630c,0xffffffff82266320,0x13,0);
+        return 0x16;
+      }
+    }
+    local_3c = rStack0000001c;
+    for (local_40 = pcStack00000014; (local_3c != 0 && (*local_40 != '\0')); local_40 = local_40 + 1
+        ) {
+      local_3c = local_3c - 1;
+    }
+    if (local_3c == 0) {
+      *pcStack00000014 = '\0';
+      if (((rStack0000001c != 0xffffffff) && (rStack0000001c != 0x7fffffff)) && (1 < rStack0000001c)
+         ) {
+        if (__crtDebugFillThreshold < rStack0000001c - 1) {
+          local_20 = __crtDebugFillThreshold;
+        }
+        else {
+          local_20 = rStack0000001c - 1;
+        }
+        memset(pcStack00000014 + 1,0xfe,local_20);
+      }
+      iVar3 = _CrtDbgReportW(2,0xffffffff82266320,0x20,0,0xffffffff82266280);
       if (iVar3 == 1) {
         trapWord(0x1f,in_r0,0x16);
       }
       piVar4 = _errno();
       *piVar4 = 0x16;
-      _invalid_parameter(0xffffffff82263950,0xffffffff8226630c,0xffffffff82266320,0x13,0);
+      _invalid_parameter(0xffffffff82266280,0xffffffff8226630c,0xffffffff82266320,0x20,0);
       eVar5 = 0x16;
     }
     else {
-      local_3c = rStack0000001c;
-      for (local_40 = pcStack00000014; (local_3c != 0 && (*local_40 != '\0'));
-          local_40 = local_40 + 1) {
+      do {
+        *local_40 = *pcStack00000024;
+        cVar1 = *local_40;
+        local_40 = local_40 + 1;
+        pcStack00000024 = pcStack00000024 + 1;
+        if (cVar1 == '\0') break;
         local_3c = local_3c - 1;
-      }
+      } while (local_3c != 0);
       if (local_3c == 0) {
         *pcStack00000014 = '\0';
         if (((rStack0000001c != 0xffffffff) && (rStack0000001c != 0x7fffffff)) &&
            (1 < rStack0000001c)) {
           if (__crtDebugFillThreshold < rStack0000001c - 1) {
-            local_20 = __crtDebugFillThreshold;
+            local_18 = __crtDebugFillThreshold;
           }
           else {
-            local_20 = rStack0000001c - 1;
+            local_18 = rStack0000001c - 1;
           }
-                    /* WARNING: Subroutine does not return */
-          memset(pcStack00000014 + 1,0xfe,local_20);
+          memset(pcStack00000014 + 1,0xfe,local_18);
         }
-        iVar3 = _CrtDbgReportW(2,0xffffffff82266320,0x20,0,0xffffffff82266280);
+        iVar3 = _CrtDbgReportW(2,0xffffffff82266320,0x2a,0,0xffffffff822638ec);
         if (iVar3 == 1) {
           trapWord(0x1f,in_r0,0x16);
         }
         piVar4 = _errno();
-        *piVar4 = 0x16;
-        _invalid_parameter(0xffffffff82266280,0xffffffff8226630c,0xffffffff82266320,0x20,0);
-        eVar5 = 0x16;
+        *piVar4 = 0x22;
+        _invalid_parameter(0xffffffff822638ec,0xffffffff8226630c,0xffffffff82266320,0x2a,0);
+        eVar5 = 0x22;
       }
       else {
-        do {
-          *local_40 = *pcStack00000024;
-          cVar1 = *local_40;
-          local_40 = local_40 + 1;
-          pcStack00000024 = pcStack00000024 + 1;
-          if (cVar1 == '\0') break;
-          local_3c = local_3c - 1;
-        } while (local_3c != 0);
-        if (local_3c == 0) {
-          *pcStack00000014 = '\0';
-          if (((rStack0000001c != 0xffffffff) && (rStack0000001c != 0x7fffffff)) &&
-             (1 < rStack0000001c)) {
-            if (__crtDebugFillThreshold < rStack0000001c - 1) {
-              local_18 = __crtDebugFillThreshold;
-            }
-            else {
-              local_18 = rStack0000001c - 1;
-            }
-                    /* WARNING: Subroutine does not return */
-            memset(pcStack00000014 + 1,0xfe,local_18);
+        if (((rStack0000001c != 0xffffffff) && (rStack0000001c != 0x7fffffff)) &&
+           ((rStack0000001c - local_3c) + 1 < rStack0000001c)) {
+          if (__crtDebugFillThreshold < local_3c - 1) {
+            local_10 = __crtDebugFillThreshold;
           }
-          iVar3 = _CrtDbgReportW(2,0xffffffff82266320,0x2a,0,0xffffffff822638ec);
-          if (iVar3 == 1) {
-            trapWord(0x1f,in_r0,0x16);
+          else {
+            local_10 = local_3c - 1;
           }
-          piVar4 = _errno();
-          *piVar4 = 0x22;
-          _invalid_parameter(0xffffffff822638ec,0xffffffff8226630c,0xffffffff82266320,0x2a,0);
-          eVar5 = 0x22;
+          memset(pcStack00000014 + (rStack0000001c - local_3c) + 1,0xfe,local_10);
         }
-        else {
-          if (((rStack0000001c != 0xffffffff) && (rStack0000001c != 0x7fffffff)) &&
-             ((rStack0000001c - local_3c) + 1 < rStack0000001c)) {
-            if (__crtDebugFillThreshold < local_3c - 1) {
-              local_10 = __crtDebugFillThreshold;
-            }
-            else {
-              local_10 = local_3c - 1;
-            }
-                    /* WARNING: Subroutine does not return */
-            memset(pcStack00000014 + (rStack0000001c - local_3c) + 1,0xfe,local_10);
-          }
-          eVar5 = 0;
-        }
+        eVar5 = 0;
       }
     }
   }

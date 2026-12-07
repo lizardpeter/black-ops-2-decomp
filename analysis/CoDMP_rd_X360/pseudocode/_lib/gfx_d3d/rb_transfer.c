@@ -98,15 +98,53 @@ undefined1 _RB_IsTransferPending__YA_NI_Z(int param_1)
 
 
 // 8335A4E8  ?RB_TransferProcess@@YAXXZ  (line unknown)
+// global DAT_85af779c register:0000001c HighGlobal undefined4 (4)
+// global DAT_85af7788 85af7788 HighGlobal int (4)
+// global DAT_85af778c 85af778c HighGlobal int (4)
+// global DAT_85af77a0 unique:10000294 HighGlobal undefined4 (4)
+// global DAT_85af7784 register:0000001c HighGlobal undefined4 (4)
+// global DAT_857dd410 857dd410 HighGlobal undefined4 (4)
+// global DAT_85af7794 85af7794 HighGlobal undefined1 (1)
+// global DAT_85af7798 unique:0005b800 HighGlobal undefined4 (4)
 
 /* WARNING: Removing unreachable block (ram,0x8335a504) */
 
 void _RB_TransferProcess__YAXXZ(void)
 
 {
+  bool bVar1;
+  int iVar2;
+  
   PIXBeginNamedEvent_Copy_NoVarArgs(0xffffffffffffffff,0xffffffff822cfea4);
-                    /* WARNING: Subroutine does not return */
   _PROFC_BeginEntry__YAXXZ();
+  _Sys_EnterCriticalSection__YAXW4CriticalSection___Z(0x30);
+  DAT_85af779c = _Sys_Milliseconds__YAHXZ();
+  if (DAT_85af7788 == DAT_85af778c) {
+    DAT_85af77a0 = DAT_85af779c;
+    _Sys_LeaveCriticalSection__YAXW4CriticalSection___Z(0x30);
+    _PROFC_EndEntry__YAXXZ();
+    PIXEndNamedEvent();
+  }
+  else {
+    do {
+      iVar2 = DAT_85af778c * 0x14;
+      DAT_85af778c = (DAT_85af778c + 1) % 0x200;
+      bVar1 = DAT_85af7788 == DAT_85af778c;
+      _RB_TransferData__YAXPAX0HI_N_Z
+                (*(undefined4 *)(iVar2 + -0x7a50b078),*(undefined4 *)(iVar2 + -0x7a50b07c),
+                 *(undefined4 *)(iVar2 + -0x7a50b074),*(undefined4 *)(iVar2 + -0x7a50b070),bVar1);
+    } while (!bVar1);
+    if ((undefined4 *)(iVar2 + -0x7a50b080) != (undefined4 *)0x0) {
+      DAT_85af7784 = D3DDevice_InsertFence(DAT_857dd410);
+      DAT_85af7794 = 1;
+      DAT_85af7798 = *(undefined4 *)(iVar2 + -0x7a50b080);
+    }
+    DAT_85af77a0 = _Sys_Milliseconds__YAHXZ();
+    _Sys_LeaveCriticalSection__YAXW4CriticalSection___Z(0x30);
+    _PROFC_EndEntry__YAXXZ();
+    PIXEndNamedEvent();
+  }
+  return;
 }
 
 

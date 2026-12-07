@@ -28,11 +28,28 @@ void __1bdHashTiger192__UAA_XZ(undefined4 *param_1)
 
 // 82D2D3F8  ?hash@bdHashTiger192@@UAA_NPBEIPAEAAI@Z  (line unknown)
 
-void _hash_bdHashTiger192__UAA_NPBEIPAEAAI_Z(void)
+void _hash_bdHashTiger192__UAA_NPBEIPAEAAI_Z
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+               undefined4 *param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
+  undefined8 uVar1;
+  int iVar2;
+  undefined4 local_30 [12];
+  
   __savegprlr_28();
+  local_30[0] = *param_5;
+  uVar1 = find_hash(0xffffffff8225c6dc);
+  iVar2 = hash_memory(uVar1,param_2,param_3,param_4,local_30);
+  if ((iVar2 == 6) || (iVar2 != 0)) {
+    uVar1 = 0;
+  }
+  else {
+    uVar1 = 1;
+    *param_5 = local_30[0];
+  }
+  __restgprlr_28(uVar1);
+  return;
 }
 
 

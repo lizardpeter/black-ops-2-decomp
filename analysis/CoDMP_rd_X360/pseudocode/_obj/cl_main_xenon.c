@@ -529,12 +529,56 @@ void _CL_Live_AddFriendRequest__YAXXZ(void)
 
 
 // 824E6FA8  ?CL_Live_PrivacySessionUpdate@@YAXXZ  (line unknown)
+// global DAT_8376c2e8 register:0000001c HighGlobal undefined4 (4)
 
 void _CL_Live_PrivacySessionUpdate__YAXXZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  char cVar7;
+  undefined8 uVar1;
+  int iVar4;
+  int iVar5;
+  uint uVar6;
+  longlong lVar2;
+  undefined8 uVar3;
+  SessionData *local_60;
+  PartyData_s *local_54;
+  
   __savegprlr_28();
+  cVar7 = _Com_SessionMode_IsPublicOnlineGame__YA_NXZ();
+  if (cVar7 == '\0') {
+    local_54 = &g_lobbyData;
+    local_60 = &g_serverSession;
+    uVar1 = _Cmd_LocalControllerIndex__YA_AW4ControllerIndex_t__XZ();
+    DAT_8376c2e8 = _GamerProfile_GetInt__YAHW4profile_setting__W4ControllerIndex_t___Z(0x22,uVar1);
+  }
+  else {
+    local_54 = &g_partyData;
+    local_60 = &g_partyPresenceSession;
+  }
+  iVar4 = _PartyHost_CountInvitedPlayers__YAHPAUPartyData_s___Z(local_54);
+  iVar5 = _Com_GetPrivateClients__YAHXZ();
+  if (iVar5 < iVar4) {
+    _Com_SetPrivateClients__YA_NH_Z(iVar4);
+  }
+  uVar1 = _Cmd_LocalControllerIndex__YA_AW4ControllerIndex_t__XZ();
+  uVar1 = _GamerProfile_GetInt__YAHW4profile_setting__W4ControllerIndex_t___Z(0x22,uVar1);
+  iVar4 = _Live_SetPartyPrivacyFlags__YAHHH_Z(*(undefined4 *)(local_60 + 0x68),uVar1);
+  if (*(int *)(local_60 + 0x68) != iVar4) {
+    uVar6 = _Party_GetMaxPlayers__YAHPAUPartyData_s___Z(local_54);
+    uVar1 = _Com_GetPrivateClients__YAHXZ();
+    lVar2 = _Com_GetPrivateClients__YAHXZ();
+    _PartyHost_DropPlayersToMatchSlots__YAXPAUPartyData_s__HH_Z
+              (local_54,(ulonglong)uVar6 - lVar2,uVar1);
+    uVar1 = _Com_GetPrivateClients__YAHXZ();
+    lVar2 = _Com_GetPrivateClients__YAHXZ();
+    uVar3 = _Cmd_LocalControllerIndex__YA_AW4ControllerIndex_t__XZ();
+    _Session_SyncParams__YAXW4ControllerIndex_t__PAUSessionData__HHH_Z
+              (uVar3,local_60,(ulonglong)uVar6 - lVar2,uVar1,iVar4);
+    _PartyHost_UpdatePrivacy__YAXPAUPartyData_s___Z(local_54);
+  }
+  __restgprlr_28();
+  return;
 }
 
 

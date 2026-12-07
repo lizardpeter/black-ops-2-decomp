@@ -71,7 +71,7 @@ LAB_82f6423c:
   82F64254  EBE1FFF0             ld r31,-0x10(r1)
   82F64258  4E800020             blr
 
-; 82F64260  NuipHeadPositionForceFrameEvents  (line unknown)
+; 82F64260  ?NuipHeadPositionForceFrameEvents@@YAXXZ  (line unknown)
   82F64260  7D8802A6             mfspr r12,LR
   82F64264  9181FFF8             stw r12,-0x8(r1)
   82F64268  FBC1FFE8             std r30,-0x18(r1)
@@ -109,6 +109,46 @@ LAB_82f642c0:
 ; 82F642E0  ?NuipSetHeadPositionFrameEvents@@YAXHPBUNUIP_HEAD_POSITION_FRAME_DATA@@@Z  (line unknown)
   82F642E0  7D8802A6             mfspr r12,LR
   82F642E4  481BD6F5             bl 0x831219d8
+  82F642E8  9421FF80             stwu r1,-0x80(r1)
+  82F642EC  3D60834E             lis r11,-0x7cb2
+  82F642F0  7C7E1B78             or r30,r3,r3
+  82F642F4  3B8BE9F0             subi r28,r11,0x1610
+  82F642F8  7C9D2378             or r29,r4,r4
+  82F642FC  7F83E378             or r3,r28,r28
+  82F64300  4850EFC9             bl 0x834732c8
+  82F64304  3D608562             lis r11,-0x7a9e
+  82F64308  3BEB7910             addi r31,r11,0x7910
+  82F6430C  817F2BF4             lwz r11,0x2bf4(r31)
+  82F64310  2F0B0001             cmpwi cr6,r11,0x1
+  82F64314  409A0058             bne cr6,0x82f6436c
+  82F64318  2F1E0000             cmpwi cr6,r30,0x0
+  82F6431C  419A0018             beq cr6,0x82f64334
+  82F64320  38A00320             li r5,0x320
+  82F64324  7FA4EB78             or r4,r29,r29
+  82F64328  387F2C10             addi r3,r31,0x2c10
+  82F6432C  480EA5DD             bl 0x8304e908
+  82F64330  48000014             b 0x82f64344
+LAB_82f64334:
+  82F64334  817F2BF8             lwz r11,0x2bf8(r31)
+  82F64338  556B07FE             rlwinm r11,r11,0x0,0x1f,0x1f
+  82F6433C  2B0B0000             cmplwi cr6,r11,0x0
+  82F64340  409A002C             bne cr6,0x82f6436c
+LAB_82f64344:
+  82F64344  38A00000             li r5,0x0
+  82F64348  38800001             li r4,0x1
+  82F6434C  387F2C00             addi r3,r31,0x2c00
+  82F64350  4850EFF9             bl 0x83473348
+  82F64354  807F2BFC             lwz r3,0x2bfc(r31)
+  82F64358  2B030000             cmplwi cr6,r3,0x0
+  82F6435C  419A0010             beq cr6,0x82f6436c
+  82F64360  38A00000             li r5,0x0
+  82F64364  38800001             li r4,0x1
+  82F64368  4850EFE1             bl 0x83473348
+LAB_82f6436c:
+  82F6436C  7F83E378             or r3,r28,r28
+  82F64370  4850EF49             bl 0x834732b8
+  82F64374  38210080             addi r1,r1,0x80
+  82F64378  481BD6B0             b 0x83121a28
 
-; 82F64380  NuipHeadPositionOnHeadOrientationReady  (line unknown)
+; 82F64380  ?NuipHeadPositionOnHeadOrientationReady@@YAXPBU_NUI_HEAD_ORIENTATION_FRAME@@@Z  (line unknown)
   82F64380  4E800020             blr

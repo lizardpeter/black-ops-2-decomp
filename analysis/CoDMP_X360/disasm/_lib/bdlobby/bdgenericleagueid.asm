@@ -57,6 +57,19 @@ LAB_82c29f5c:
 ; 82C29F80  ?deserialize@bdGenericLeagueID@@UAA_NV?$bdReference@VbdByteBuffer@@@@@Z  (line unknown)
   82C29F80  7D8802A6             mfspr r12,LR
   82C29F84  480D6AB9             bl 0x82d00a3c
+  82C29F88  3BE1FF90             subi r31,r1,0x70
+  82C29F8C  9421FF90             stwu r1,-0x70(r1)
+  82C29F90  7C9E2378             or r30,r4,r4
+  82C29F94  909F008C             stw r4,0x8c(r31)
+  82C29F98  38830008             addi r4,r3,0x8
+  82C29F9C  807E0000             lwz r3,0x0(r30)
+  82C29FA0  4BFE82F1             bl 0x82c12290
+  82C29FA4  7C7D1B78             or r29,r3,r3
+  82C29FA8  7FC3F378             or r3,r30,r30
+  82C29FAC  4B82C69D             bl 0x82456648
+  82C29FB0  7FA3EB78             or r3,r29,r29
+  82C29FB4  383F0070             addi r1,r31,0x70
+  82C29FB8  480D6AD4             b 0x82d00a8c
 
 ; 82C29FBC  __unwind$71098  (line unknown)
   82C29FBC  3BECFF90             subi r31,r12,0x70

@@ -2,11 +2,77 @@
 
 // 822C8C20  ?CG_TargetsChanged@@YAXW4LocalClientNum_t@@H@Z  (line unknown)
 
-void _CG_TargetsChanged__YAXW4LocalClientNum_t__H_Z(void)
+void _CG_TargetsChanged__YAXW4LocalClientNum_t__H_Z(undefined8 param_1,longlong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
+  int iVar1;
+  undefined8 in_r0;
+  longlong lVar2;
+  char *pcVar3;
+  char cVar6;
+  char *pcVar4;
+  int iVar5;
+  ulonglong uVar7;
+  int *piVar8;
+  
   __savegprlr_29();
+  lVar2 = _CG_GetLocalClientGlobals__YAPAUcg_t__W4LocalClientNum_t___Z();
+  pcVar3 = (char *)_CL_GetConfigString__YAPBDH_Z(param_2);
+  uVar7 = param_2 - 0x168;
+  if ((0x1f < (uVar7 & 0xffffffff)) &&
+     (cVar6 = Assert_MyHandler(0xffffffff820063d4,0x25c,0,0xffffffff8200636c,0xffffffff82006398,
+                               uVar7,0x20), cVar6 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  lVar2 = uVar7 * 0x1c + lVar2;
+  iVar1 = (int)lVar2;
+  piVar8 = (int *)(iVar1 + 0x19f804);
+  if (*pcVar3 == '\0') {
+    *piVar8 = 0x3ff;
+    __restgprlr_29();
+    return;
+  }
+  pcVar4 = (char *)_Info_ValueForKey__YAPBDPBD0_Z(pcVar3,0xffffffff82006368);
+  if (*pcVar4 == '\0') {
+    *piVar8 = 0x3ff;
+  }
+  else {
+    iVar5 = atoi(pcVar4);
+    *piVar8 = iVar5;
+  }
+  pcVar4 = (char *)_Info_ValueForKey__YAPBDPBD0_Z(pcVar3,0xffffffff82006360);
+  *(undefined4 *)(iVar1 + 0x19f808) = 0;
+  *(undefined4 *)(iVar1 + 0x19f80c) = 0;
+  *(undefined4 *)(iVar1 + 0x19f810) = 0;
+  if (*pcVar4 != '\0') {
+    sscanf(pcVar4,"%f %f %f",lVar2 + 0x19f808,lVar2 + 0x19f80c,lVar2 + 0x19f810);
+  }
+  pcVar4 = (char *)_Info_ValueForKey__YAPBDPBD0_Z(pcVar3,0xffffffff82006350);
+  if (*pcVar4 == '\0') {
+    iVar5 = -1;
+  }
+  else {
+    iVar5 = atoi(pcVar4);
+  }
+  *(int *)(iVar1 + 0x19f814) = iVar5;
+  pcVar4 = (char *)_Info_ValueForKey__YAPBDPBD0_Z(pcVar3,0xffffffff82006348);
+  if (*pcVar4 == '\0') {
+    iVar5 = -1;
+  }
+  else {
+    iVar5 = atoi(pcVar4);
+  }
+  *(int *)(iVar1 + 0x19f818) = iVar5;
+  pcVar3 = (char *)_Info_ValueForKey__YAPBDPBD0_Z(pcVar3,0xffffffff82006340);
+  if (*pcVar3 != '\0') {
+    iVar5 = atoi(pcVar3);
+    *(int *)(iVar1 + 0x19f81c) = iVar5;
+    __restgprlr_29();
+    return;
+  }
+  *(undefined4 *)(iVar1 + 0x19f81c) = 0;
+  __restgprlr_29();
+  return;
 }
 
 

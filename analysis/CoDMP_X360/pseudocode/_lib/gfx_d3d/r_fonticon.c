@@ -12,12 +12,68 @@ void _R_LoadFontIcon__YAXXZ(void)
 
 
 // 82C8F978  ?R_GetFontIconEntryByHash@@YAPAUFontIconEntry@@HH@Z  (line unknown)
+// global DAT_8509c550 8509c550 HighGlobal int (4)
 
-void _R_GetFontIconEntryByHash__YAPAUFontIconEntry__HH_Z(void)
+void _R_GetFontIconEntryByHash__YAPAUFontIconEntry__HH_Z(undefined8 param_1,int param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  int iVar1;
+  int iVar2;
+  longlong lVar3;
+  longlong lVar4;
+  longlong lVar5;
+  longlong lVar6;
+  uint uVar8;
+  ulonglong uVar7;
+  int iVar9;
+  int *piVar10;
+  
+  iVar2 = __savegprlr_28();
+  iVar9 = 0;
+  if (0 < DAT_8509c550) {
+    piVar10 = &DAT_8509c540;
+    do {
+      lVar3 = 0;
+      lVar4 = (ulonglong)*(uint *)(*piVar10 + 4) - 1;
+      if (-1 < lVar4) {
+        do {
+          uVar8 = (int)lVar3 + (int)lVar4;
+          uVar7 = (longlong)((int)uVar8 >> 1) + (ulonglong)((int)uVar8 < 0 && (uVar8 & 1) != 0);
+          lVar6 = (uVar7 + (uVar7 & 0x7fffffff) * 2 & 0x1fffffff) * 8;
+          lVar5 = (ulonglong)*(uint *)(*piVar10 + 0xc) + lVar6;
+          iVar1 = (int)lVar5;
+          if (((uVar7 == 0) || (*(int *)(iVar1 + -0x14) < iVar2)) && (*(int *)(iVar1 + 4) == iVar2))
+          {
+            lVar3 = lVar6 + (ulonglong)*(uint *)((&DAT_8509c540)[iVar9] + 0xc);
+            iVar2 = *(int *)((int)lVar3 + 4);
+            while( true ) {
+              if (iVar2 != *(int *)(iVar1 + 4)) {
+                __restgprlr_28(lVar5);
+                return;
+              }
+              if (param_2 <= *(int *)((int)lVar3 + 0xc)) break;
+              lVar4 = lVar6 + (ulonglong)*(uint *)((&DAT_8509c540)[iVar9] + 0xc);
+              lVar6 = lVar6 + 0x18;
+              lVar3 = lVar4 + 0x18;
+              iVar2 = *(int *)((int)lVar4 + 0x1c);
+            }
+            __restgprlr_28(lVar3);
+            return;
+          }
+          if (*(int *)(iVar1 + 4) < iVar2) {
+            lVar3 = uVar7 + 1;
+          }
+          else {
+            lVar4 = uVar7 - 1;
+          }
+        } while ((int)lVar3 <= (int)lVar4);
+      }
+      iVar9 = iVar9 + 1;
+      piVar10 = piVar10 + 1;
+    } while (iVar9 < DAT_8509c550);
+  }
+  __restgprlr_28(0);
+  return;
 }
 
 
@@ -73,10 +129,37 @@ longlong _R_GetFontAliasEntry__YAPAUFontIconAlias__PAD_Z(undefined8 param_1)
 
 // 82C8FB40  ?R_GetFontIconEntryInfo@@YAXW4LocalClientNum_t@@PADHPAPAUMaterial@@PAM3@Z  (line unknown)
 
-void _R_GetFontIconEntryInfo__YAXW4LocalClientNum_t__PADHPAPAUMaterial__PAM3_Z(void)
+void _R_GetFontIconEntryInfo__YAXW4LocalClientNum_t__PADHPAPAUMaterial__PAM3_Z
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined4 *param_4,
+               undefined4 *param_5,undefined4 *param_6)
 
 {
-                    /* WARNING: Subroutine does not return */
+  int iVar2;
+  ulonglong uVar1;
+  undefined4 uVar3;
+  
   __savegprlr_27();
+  iVar2 = _R_GetFontAliasEntry__YAPAUFontIconAlias__PAD_Z(param_2);
+  if (iVar2 == 0) {
+    uVar1 = _Com_HashString__YAHPBDH_Z(param_2,0);
+  }
+  else {
+    uVar1 = (ulonglong)*(uint *)(iVar2 + 4);
+  }
+  iVar2 = _R_GetFontIconEntryByHash__YAPAUFontIconEntry__HH_Z(uVar1,param_3);
+  if (iVar2 != 0) {
+    *param_4 = *(undefined4 *)(iVar2 + 8);
+    *param_5 = *(undefined4 *)(iVar2 + 0x10);
+    *param_6 = *(undefined4 *)(iVar2 + 0x14);
+    __restgprlr_27();
+    return;
+  }
+  uVar3 = _Material_RegisterHandle__YAPAUMaterial__PBDH_NH_Z
+                    (0xffffffff82048f4c,0,1,0xffffffffffffffff);
+  *param_4 = uVar3;
+  *param_5 = 0x3f800000;
+  *param_6 = 0x3f800000;
+  __restgprlr_27();
+  return;
 }
 

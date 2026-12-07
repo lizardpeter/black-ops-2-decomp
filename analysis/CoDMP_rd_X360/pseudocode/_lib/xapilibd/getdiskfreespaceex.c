@@ -7,8 +7,66 @@ BOOL GetDiskFreeSpaceExA(LPCSTR lpDirectoryName,PULARGE_INTEGER lpFreeBytesAvail
                         PULARGE_INTEGER lpTotalNumberOfFreeBytes)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28(lpDirectoryName,lpFreeBytesAvailableToCaller,lpTotalNumberOfBytes,
-                 lpTotalNumberOfFreeBytes);
+  ulonglong uVar1;
+  int iVar3;
+  undefined8 uVar2;
+  BOOL BVar4;
+  ulonglong uVar5;
+  ulonglong uVar6;
+  ulonglong uVar7;
+  undefined4 local_70 [2];
+  undefined1 auStack_68 [8];
+  undefined1 auStack_60 [8];
+  undefined4 local_58;
+  undefined1 *local_54;
+  undefined4 local_50;
+  longlong local_40;
+  longlong local_38;
+  int local_30;
+  int local_2c;
+  
+  uVar7 = (ulonglong)(int)lpTotalNumberOfFreeBytes;
+  uVar6 = (ulonglong)(int)lpTotalNumberOfBytes;
+  uVar5 = (ulonglong)(int)lpFreeBytesAvailableToCaller;
+  uVar1 = __savegprlr_28(lpDirectoryName);
+  if ((uVar1 & 0xffffffff) == 0) {
+    RtlRip(0xffffffff8221d9f0,0xffffffff8221da08,0);
+  }
+  RtlInitAnsiString(auStack_68,uVar1);
+  local_54 = auStack_68;
+  local_58 = 0xfffffffd;
+  local_50 = 0x40;
+  iVar3 = NtOpenFile(local_70,0x100001,&local_58,auStack_60,3,0x800021);
+  if (iVar3 < 0) {
+    RtlSetLastNTError();
+    iVar3 = GetLastError();
+    if (iVar3 == 2) {
+      SetLastError(3);
+    }
+  }
+  else {
+    uVar2 = NtQueryVolumeInformationFile(local_70[0],auStack_60,&local_40,0x18,3);
+    NtClose(local_70[0]);
+    if (-1 < (int)uVar2) {
+      uVar1 = (longlong)local_30 * (longlong)local_2c & 0xffffffff;
+      local_38 = local_38 * uVar1;
+      if ((uVar5 & 0xffffffff) != 0) {
+        *(longlong *)uVar5 = local_38;
+      }
+      if ((uVar6 & 0xffffffff) != 0) {
+        *(longlong *)uVar6 = local_40 * uVar1;
+      }
+      if ((uVar7 & 0xffffffff) != 0) {
+        *(longlong *)uVar7 = local_38;
+      }
+      uVar2 = 1;
+      goto LAB_8305caac;
+    }
+    RtlSetLastNTError(uVar2);
+  }
+  uVar2 = 0;
+LAB_8305caac:
+  BVar4 = __restgprlr_28(uVar2);
+  return BVar4;
 }
 

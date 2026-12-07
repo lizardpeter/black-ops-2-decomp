@@ -11,3 +11,15 @@ void XTraceStartRecording(void)
   halt_baddata();
 }
 
+
+// 82D1D2D0  XTraceStopRecording  (line unknown)
+
+/* WARNING: Control flow encountered bad instruction data */
+
+void XTraceStopRecording(void)
+
+{
+                    /* WARNING: Bad instruction - Truncating control flow here */
+  halt_baddata();
+}
+

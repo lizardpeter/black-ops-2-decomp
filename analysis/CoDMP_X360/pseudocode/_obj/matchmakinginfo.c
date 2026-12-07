@@ -87,27 +87,25 @@ undefined8 _setSecurityID_MatchMakingInfo__QAA_NABUXNKID___Z(int param_1,int par
 }
 
 
-// 82456A48  getSecurityID  (line unknown)
+// 82456A48  ?getSecurityID@MatchMakingInfo@@QAA_NAAUXNKID@@@Z  (line unknown)
 
-/* public: bool __cdecl MatchMakingInfo::getSecurityID(struct XNKID &) */
-
-bool __thiscall MatchMakingInfo::getSecurityID(MatchMakingInfo *this,XNKID *param_1)
+undefined8 _getSecurityID_MatchMakingInfo__QAA_NAAUXNKID___Z(int param_1,int param_2)
 
 {
-  MatchMakingInfo *pMVar1;
-  MatchMakingInfo *pMVar2;
+  undefined1 *puVar1;
+  undefined1 *puVar2;
   longlong lVar3;
   
-  pMVar2 = this + 0x11f;
-  pMVar1 = (MatchMakingInfo *)(param_1 + -1);
+  puVar2 = (undefined1 *)(param_1 + 0x11f);
+  puVar1 = (undefined1 *)(param_2 + -1);
   lVar3 = 8;
   do {
-    pMVar2 = pMVar2 + 1;
-    pMVar1 = pMVar1 + 1;
-    *pMVar1 = *pMVar2;
+    puVar2 = puVar2 + 1;
+    puVar1 = puVar1 + 1;
+    *puVar1 = *puVar2;
     lVar3 = lVar3 + -1;
   } while (lVar3 != 0);
-  return true;
+  return 1;
 }
 
 
@@ -121,15 +119,13 @@ undefined8 _setSecurityKey_MatchMakingInfo__QAA_NABUXNKEY___Z(int param_1,void *
 }
 
 
-// 82456AA0  getSecurityKey  (line unknown)
+// 82456AA0  ?getSecurityKey@MatchMakingInfo@@QAA_NAAUXNKEY@@@Z  (line unknown)
 
-/* public: bool __cdecl MatchMakingInfo::getSecurityKey(struct XNKEY &) */
-
-bool __thiscall MatchMakingInfo::getSecurityKey(MatchMakingInfo *this,XNKEY *param_1)
+undefined8 _getSecurityKey_MatchMakingInfo__QAA_NAAUXNKEY___Z(int param_1,void *param_2)
 
 {
-  memcpy(param_1,this + 0x128,0x10);
-  return true;
+  memcpy(param_2,(void *)(param_1 + 0x128),0x10);
+  return 1;
 }
 
 
@@ -142,29 +138,26 @@ undefined8 _sizeOf_MatchMakingInfo__UAAIXZ(void)
 }
 
 
-// 82456AE0  doUpdate  (line unknown)
+// 82456AE0  ?doUpdate@MatchMakingInfo@@QAA_NHII@Z  (line unknown)
 // global DAT_83797c98 register:0000005c HighGlobal uint (4)
 
-/* public: bool __cdecl MatchMakingInfo::doUpdate(int,unsigned int,unsigned int) */
-
-bool __thiscall
-MatchMakingInfo::doUpdate(MatchMakingInfo *this,int param_1,uint param_2,uint param_3)
+bool _doUpdate_MatchMakingInfo__QAA_NHII_Z(int param_1,int param_2,uint param_3,uint param_4)
 
 {
   bool bVar1;
   
-  if (*(int *)(this + 0x174) == 0) {
+  if (*(int *)(param_1 + 0x174) == 0) {
     return false;
   }
-  DAT_83797c98 = DAT_83797c98 + param_1;
-  bVar1 = param_3 <= DAT_83797c98;
+  DAT_83797c98 = DAT_83797c98 + param_2;
+  bVar1 = param_4 <= DAT_83797c98;
   if (bVar1) {
     DAT_83797c98 = 0;
   }
-  if (DAT_83797c98 < param_2) {
+  if (DAT_83797c98 < param_3) {
     return bVar1;
   }
-  if (*(int *)(this + 0x170) == 0) {
+  if (*(int *)(param_1 + 0x170) == 0) {
     return bVar1;
   }
   DAT_83797c98 = 0;

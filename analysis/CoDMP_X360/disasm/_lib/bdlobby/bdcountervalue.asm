@@ -70,6 +70,34 @@ LAB_82c2edd0:
 ; 82C2EDF8  ?deserialize@bdCounterValue@@UAA_NV?$bdReference@VbdByteBuffer@@@@@Z  (line unknown)
   82C2EDF8  7D8802A6             mfspr r12,LR
   82C2EDFC  480D1C41             bl 0x82d00a3c
+  82C2EE00  3BE1FF90             subi r31,r1,0x70
+  82C2EE04  9421FF90             stwu r1,-0x70(r1)
+  82C2EE08  7C7E1B78             or r30,r3,r3
+  82C2EE0C  909F008C             stw r4,0x8c(r31)
+  82C2EE10  7C9D2378             or r29,r4,r4
+  82C2EE14  38830004             addi r4,r3,0x4
+  82C2EE18  807D0000             lwz r3,0x0(r29)
+  82C2EE1C  4BFE33A5             bl 0x82c121c0
+  82C2EE20  546B063E             rlwinm r11,r3,0x0,0x18,0x1f
+  82C2EE24  314BFFFF             subic r10,r11,0x1
+  82C2EE28  7D6A5910             subfe r11,r10,r11
+  82C2EE2C  556B063F             rlwinm. r11,r11,0x0,0x18,0x1f
+  82C2EE30  4182001C             beq 0x82c2ee4c
+  82C2EE34  389E0008             addi r4,r30,0x8
+  82C2EE38  807D0000             lwz r3,0x0(r29)
+  82C2EE3C  4BFE33ED             bl 0x82c12228
+  82C2EE40  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  82C2EE44  39600001             li r11,0x1
+  82C2EE48  40820008             bne 0x82c2ee50
+LAB_82c2ee4c:
+  82C2EE4C  39600000             li r11,0x0
+LAB_82c2ee50:
+  82C2EE50  557E063E             rlwinm r30,r11,0x0,0x18,0x1f
+  82C2EE54  7FA3EB78             or r3,r29,r29
+  82C2EE58  4B8277F1             bl 0x82456648
+  82C2EE5C  7FC3F378             or r3,r30,r30
+  82C2EE60  383F0070             addi r1,r31,0x70
+  82C2EE64  480D1C28             b 0x82d00a8c
 
 ; 82C2EE68  __unwind$71115  (line unknown)
   82C2EE68  3BECFF90             subi r31,r12,0x70

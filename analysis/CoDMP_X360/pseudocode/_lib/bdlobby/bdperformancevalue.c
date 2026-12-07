@@ -63,11 +63,30 @@ bdPerformanceValue::_scalar_deleting_destructor_(bdPerformanceValue *this,uint p
 
 // 82C1B8B0  ?deserialize@bdPerformanceValue@@UAA_NV?$bdReference@VbdByteBuffer@@@@@Z  (line unknown)
 
-void _deserialize_bdPerformanceValue__UAA_NV__bdReference_VbdByteBuffer_____Z(void)
+void _deserialize_bdPerformanceValue__UAA_NV__bdReference_VbdByteBuffer_____Z
+               (undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  int iVar1;
+  char cVar2;
+  undefined8 uVar3;
+  undefined1 local_40 [8];
+  undefined1 local_38 [56];
+  
+  iVar1 = __savegprlr_28();
+  cVar2 = _readUInt64_bdByteBuffer__QAA_NAA_K_Z(*(undefined4 *)param_2,local_40);
+  *(undefined8 *)(iVar1 + 8) = 0;
+  if (cVar2 != '\0') {
+    cVar2 = _readInt64_bdByteBuffer__QAA_NAA_J_Z(*(undefined4 *)param_2,local_38);
+    uVar3 = 1;
+    if (cVar2 != '\0') goto LAB_82c1b910;
+  }
+  uVar3 = 0;
+LAB_82c1b910:
+  *(undefined8 *)(iVar1 + 0x10) = 0;
+  __1__bdReference_VbdByteBuffer____QAA_XZ(param_2);
+  __restgprlr_28(uVar3);
+  return;
 }
 
 

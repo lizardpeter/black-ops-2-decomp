@@ -944,8 +944,38 @@ void png_read_push_finish_row(int param_1)
      (*(char *)(param_1 + 0x630) != '\0')) {
     *(undefined4 *)(param_1 + 0x5f4) = 0;
     iStack00000014 = param_1;
-                    /* WARNING: Subroutine does not return */
     memset(*(void **)(param_1 + 0x5fc),0,*(int *)(param_1 + 0x5ec) + 1);
+    do {
+      *(char *)(iStack00000014 + 0x631) = *(char *)(iStack00000014 + 0x631) + '\x01';
+      if ((((*(char *)(iStack00000014 + 0x631) == '\x01') && (*(uint *)(iStack00000014 + 0x5dc) < 5)
+           ) || ((*(char *)(iStack00000014 + 0x631) == '\x03' &&
+                 (*(uint *)(iStack00000014 + 0x5dc) < 3)))) ||
+         ((*(char *)(iStack00000014 + 0x631) == '\x05' && (*(uint *)(iStack00000014 + 0x5dc) < 2))))
+      {
+        *(char *)(iStack00000014 + 0x631) = *(char *)(iStack00000014 + 0x631) + '\x01';
+      }
+      if (7 < *(byte *)(iStack00000014 + 0x631)) {
+        *(char *)(iStack00000014 + 0x631) = *(char *)(iStack00000014 + 0x631) + -1;
+      }
+      if (6 < *(byte *)(iStack00000014 + 0x631)) {
+        return;
+      }
+      trapWord(6,(ulonglong)(byte)(&DAT_8209e64c)[*(byte *)(iStack00000014 + 0x631)],0);
+      *(int *)(iStack00000014 + 0x5f0) =
+           (int)((((ulonglong)*(uint *)(iStack00000014 + 0x5dc) +
+                   (ulonglong)(byte)(&DAT_8209e64c)[*(byte *)(iStack00000014 + 0x631)] + -1) -
+                  (ulonglong)(byte)(&DAT_8209e644)[*(byte *)(iStack00000014 + 0x631)] & 0xffffffff)
+                / (ulonglong)(byte)(&DAT_8209e64c)[*(byte *)(iStack00000014 + 0x631)]);
+      if ((*(uint *)(iStack00000014 + 0x574) & 2) != 0) {
+        return;
+      }
+      trapWord(6,(ulonglong)(byte)(&DAT_8209e65c)[*(byte *)(iStack00000014 + 0x631)],0);
+      *(int *)(iStack00000014 + 0x5e4) =
+           (int)((((ulonglong)*(uint *)(iStack00000014 + 0x5e0) +
+                   (ulonglong)(byte)(&DAT_8209e65c)[*(byte *)(iStack00000014 + 0x631)] + -1) -
+                  (ulonglong)(byte)(&DAT_8209e654)[*(byte *)(iStack00000014 + 0x631)] & 0xffffffff)
+                / (ulonglong)(byte)(&DAT_8209e65c)[*(byte *)(iStack00000014 + 0x631)]);
+    } while ((*(int *)(iStack00000014 + 0x5f0) == 0) || (*(int *)(iStack00000014 + 0x5e4) == 0));
   }
   return;
 }

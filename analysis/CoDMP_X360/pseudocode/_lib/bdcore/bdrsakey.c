@@ -26,55 +26,100 @@ void __1bdRSAKey__QAA_XZ(int *param_1)
 
 // 82D2CEA8  ?importKey@bdRSAKey@@QAA_NPBEK@Z  (line unknown)
 
-void _importKey_bdRSAKey__QAA_NPBEK_Z(void)
+void _importKey_bdRSAKey__QAA_NPBEK_Z(undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  int *piVar2;
+  int iVar3;
+  undefined8 uVar1;
+  bool bVar4;
+  
+  piVar2 = (int *)__savegprlr_28();
+  memcpy(&ltc_mp,&ltm_desc,0xc4);
+  if (*piVar2 == 0) {
+    iVar3 = rsa_import(param_2,param_3,piVar2 + 1);
+    bVar4 = iVar3 == 0;
+    if (!bVar4) {
+      uVar1 = error_to_string();
+      printf("rsa_import %s",uVar1);
+    }
+    *piVar2 = 1;
+  }
+  else {
+    bVar4 = false;
+  }
+  __restgprlr_28(bVar4);
+  return;
 }
 
 
-// 82D2CF38  getStatePRNG  (line unknown)
+// 82D2CF38  ?getStatePRNG@bdRSAKey@@AAA_NAATPrng_state@@@Z  (line unknown)
 
-/* private: bool __cdecl bdRSAKey::getStatePRNG(union Prng_state &) */
-
-bool __thiscall bdRSAKey::getStatePRNG(bdRSAKey *this,Prng_state *param_1)
+byte _getStatePRNG_bdRSAKey__AAA_NAATPrng_state___Z(undefined8 param_1,undefined8 param_2)
 
 {
   undefined8 uVar1;
   longlong lVar2;
-  bool bVar3;
-  bool bVar4;
+  byte bVar3;
+  byte bVar4;
   undefined1 auStack_a0 [136];
   
-  uVar1 = _getInstance___bdSingleton_VbdTrulyRandomImpl____SAPAVbdTrulyRandomImpl__XZ(this);
+  uVar1 = _getInstance___bdSingleton_VbdTrulyRandomImpl____SAPAVbdTrulyRandomImpl__XZ();
   _getRandomUByte8_bdTrulyRandomImpl__QBAXQAEI_Z(uVar1,auStack_a0,0x80);
   lVar2 = register_prng(0xffffffff82254ae0);
-  bVar3 = false;
-  if (lVar2 != -1) {
-    lVar2 = yarrow_start(param_1);
-    bVar3 = lVar2 == 0;
+  bVar3 = -(lVar2 != -1) & 1;
+  bVar4 = 0;
+  if (bVar3 != 0) {
+    lVar2 = yarrow_start(param_2);
+    bVar4 = -(lVar2 == 0) & bVar3;
   }
-  bVar4 = false;
-  if (bVar3) {
-    lVar2 = yarrow_add_entropy(auStack_a0,0x80,param_1);
-    bVar4 = lVar2 == 0;
+  bVar3 = 0;
+  if (bVar4 != 0) {
+    lVar2 = yarrow_add_entropy(auStack_a0,0x80,param_2);
+    bVar3 = -(lVar2 == 0) & bVar4;
   }
-  bVar3 = false;
-  if (bVar4) {
-    lVar2 = yarrow_ready(param_1);
-    bVar3 = lVar2 == 0;
+  bVar4 = 0;
+  if (bVar3 != 0) {
+    lVar2 = yarrow_ready(param_2);
+    bVar4 = -(lVar2 == 0) & bVar3;
   }
-  return bVar3;
+  return bVar4;
 }
 
 
 // 82D2CFF8  ?encrypt@bdRSAKey@@QAA_NPBEABKPAEAAK@Z  (line unknown)
 
-void _encrypt_bdRSAKey__QAA_NPBEABKPAEAAK_Z(void)
+void _encrypt_bdRSAKey__QAA_NPBEABKPAEAAK_Z
+               (undefined8 param_1,undefined8 param_2,undefined4 *param_3,undefined8 param_4,
+               undefined8 param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_25();
+  int *piVar3;
+  int iVar4;
+  undefined8 uVar1;
+  undefined8 uVar2;
+  undefined1 auStack_1230 [4656];
+  
+  piVar3 = (int *)__savegprlr_25();
+  if (*piVar3 == 1) {
+    iVar4 = register_hash(0xffffffff82256670);
+    if (iVar4 == -1) {
+      printf("Error registering sha1");
+      uVar1 = 1;
+      goto LAB_82d2d0dc;
+    }
+    find_hash(0xffffffff8225b524);
+    uVar1 = _getStatePRNG_bdRSAKey__AAA_NAATPrng_state___Z(piVar3,auStack_1230);
+    uVar2 = find_prng(0xffffffff8225c4ec);
+    iVar4 = rsa_encrypt_key_ex(param_2,*param_3,param_4,param_5,0xffffffff82252880,10,auStack_1230,
+                               uVar2);
+    if (iVar4 == 0) goto LAB_82d2d0dc;
+    uVar1 = error_to_string();
+    printf("rsa_encrypt_key %s",uVar1);
+  }
+  uVar1 = 0;
+LAB_82d2d0dc:
+  __restgprlr_25(uVar1);
+  return;
 }
 

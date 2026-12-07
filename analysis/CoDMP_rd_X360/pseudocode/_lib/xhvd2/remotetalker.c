@@ -2,44 +2,281 @@
 
 // 830780E8  RemoteTalkerSetOutputVoice  (line unknown)
 
-void RemoteTalkerSetOutputVoice(void)
+void RemoteTalkerSetOutputVoice(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  int iVar1;
+  uint *puVar2;
+  undefined4 *puVar3;
+  uint uVar4;
+  longlong lVar5;
+  undefined4 local_40 [2];
+  undefined4 local_38;
+  undefined4 *local_34;
+  undefined4 local_30 [12];
+  
+  iVar1 = __savegprlr_29();
+  uVar4 = 0;
+  lVar5 = 1;
+  local_34 = local_40;
+  local_40[0] = 0;
+  local_38 = 1;
+  if ((param_2 & 0xffffffff) != (ulonglong)*(uint *)(iVar1 + 0x4c)) {
+    *(undefined4 *)(iVar1 + 0x4c) = 0;
+    puVar3 = local_30;
+    puVar2 = (uint *)(iVar1 + 0x24);
+    lVar5 = 4;
+    do {
+      if (*puVar2 < 0x10000) {
+        if (((uint)*(byte *)(iVar1 + 0x40) & 1 << (uVar4 & 0x3f)) != 0) goto LAB_83078174;
+        *puVar3 = 0x3f800000;
+      }
+      else {
+LAB_83078174:
+        *puVar3 = 0;
+      }
+      uVar4 = uVar4 + 1;
+      puVar2 = puVar2 + 1;
+      puVar3 = puVar3 + 1;
+      lVar5 = lVar5 + -1;
+    } while (lVar5 != 0);
+    *(int *)(iVar1 + 0x4c) = (int)param_2;
+    if ((param_2 & 0xffffffff) == 0) {
+      param_2 = (ulonglong)*(uint *)(iVar1 + 0x50);
+    }
+    else {
+      local_30[0] = 0x3f800000;
+    }
+    lVar5 = (**(code **)(**(int **)(iVar1 + 0x48) + 4))(*(int **)(iVar1 + 0x48),&local_38);
+    if (-1 < lVar5) {
+      lVar5 = (**(code **)(**(int **)(iVar1 + 0x48) + 0x40))
+                        (*(int **)(iVar1 + 0x48),param_2,1,4,local_30,0);
+    }
+  }
+  __restgprlr_29(lVar5);
+  return;
 }
 
 
 // 83078200  RemoteTalkerSetEffectParam  (line unknown)
 
-void RemoteTalkerSetEffectParam(void)
+void RemoteTalkerSetEffectParam
+               (undefined8 param_1,int param_2,undefined8 param_3,undefined8 param_4,
+               undefined8 param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  undefined4 uVar1;
+  int *piVar2;
+  int iVar4;
+  undefined8 uVar3;
+  
+  iVar4 = __savegprlr_27();
+  if (param_2 == 0) {
+    uVar1 = *(undefined4 *)(iVar4 + 0x48);
+    piVar2 = *(int **)(iVar4 + 0x48);
+  }
+  else {
+    uVar1 = *(undefined4 *)(iVar4 + 0x50);
+    piVar2 = *(int **)(iVar4 + 0x50);
+  }
+  uVar3 = (**(code **)(*piVar2 + 0x18))(uVar1,param_3,param_4,param_5,0);
+  __restgprlr_27(uVar3);
+  return;
 }
 
 
 // 83078280  RTpFindProcMode  (line unknown)
 
-void RTpFindProcMode(void)
+void RTpFindProcMode(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  int iVar2;
+  ulonglong uVar1;
+  undefined4 uVar3;
+  undefined4 *puVar4;
+  uint uVar5;
+  
+  iVar2 = __savegprlr_28();
+  uVar5 = 0;
+  if (*(int *)(iVar2 + 0x14) != 0) {
+    puVar4 = (undefined4 *)(iVar2 + 0xc);
+    do {
+      uVar1 = (**(code **)(*(int *)*puVar4 + 0x18))();
+      if ((param_2 & 0xffffffff) == (uVar1 & 0xffffffff)) {
+        uVar3 = *(undefined4 *)((uVar5 + 3) * 4 + iVar2);
+        goto LAB_830782e4;
+      }
+      uVar5 = uVar5 + 1;
+      puVar4 = puVar4 + 1;
+    } while (uVar5 < *(uint *)(iVar2 + 0x14));
+  }
+  uVar3 = 0;
+LAB_830782e4:
+  __restgprlr_28(uVar3);
+  return;
 }
 
 
 // 83078300  RTpInitXAudio2  (line unknown)
 
-void RTpInitXAudio2(void)
+void RTpInitXAudio2(undefined8 param_1,ulonglong param_2,ulonglong param_3,ulonglong param_4)
 
 {
-  undefined1 auStack_ac [172];
+  int iVar1;
+  int *piVar2;
+  int *piVar3;
+  undefined8 in_r0;
+  int iVar5;
+  longlong lVar4;
+  uint *puVar6;
+  float *pfVar7;
+  undefined4 *puVar8;
+  uint uVar9;
+  uint *puVar10;
+  undefined4 *puVar11;
+  double dVar12;
+  double dVar13;
+  undefined4 uStack_c4;
+  undefined4 local_c0;
+  undefined4 *local_bc;
+  undefined4 local_b8 [2];
+  float local_b0;
+  undefined1 local_ac [172];
   
-  __savegprlr_22();
-                    /* WARNING: Subroutine does not return */
-  memset(auStack_ac,0,0x3c);
+  iVar5 = __savegprlr_22();
+  local_bc = local_b8;
+  local_b8[0] = 0;
+  dVar12 = 0.0;
+  local_b0 = 0.0;
+  local_c0 = 1;
+  memset(local_ac,0,0x3c);
+  if (*(int *)(iVar5 + 8) == 0) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  iVar1 = *(int *)(iVar5 + 8);
+  if (iVar1 == 0) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  if (*(int *)(iVar1 + 0x40) == 0) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  if (*(int *)(iVar1 + 0x40) == 0) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  if (((param_2 & 0xffffffff) != 0) && (*(int *)param_2 == 0)) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  if (((param_3 & 0xffffffff) != 0) && (*(int *)param_3 == 0)) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  iVar1 = *(int *)(iVar5 + 8);
+  *(undefined4 *)(iVar5 + 0x4c) = 0;
+  if (iVar1 == 0) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  if (*(int *)(iVar1 + 0x3c) == 0) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  piVar2 = *(int **)(iVar1 + 0x3c);
+  if (piVar2 == (int *)0x0) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  iVar1 = *(int *)(iVar5 + 8);
+  if (iVar1 == 0) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  if (*(int *)(iVar1 + 0x40) == 0) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  iVar1 = *(int *)(iVar1 + 0x40);
+  if (iVar1 == 0) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  piVar3 = *(int **)(iVar5 + 0x50);
+  puVar10 = (uint *)(iVar5 + 0x50);
+  if (piVar3 == (int *)0x0) {
+    lVar4 = (**(code **)(*piVar2 + 0x24))(piVar2,puVar10,4,0x3efd,0,1,&local_c0,0);
+  }
+  else {
+    lVar4 = (**(code **)(*piVar3 + 4))(piVar3,&local_c0);
+  }
+  if (-1 < (int)lVar4) {
+    lVar4 = (**(code **)(*(int *)*puVar10 + 8))((int *)*puVar10,param_3);
+    if (-1 < lVar4) {
+      puVar8 = &uStack_c4;
+      lVar4 = 4;
+      dVar13 = 1.0;
+      do {
+        puVar8 = puVar8 + 5;
+        *puVar8 = 0x3f800000;
+        lVar4 = lVar4 + -1;
+      } while (lVar4 != 0);
+      lVar4 = (**(code **)(*(int *)*puVar10 + 0x40))((int *)*puVar10,iVar1,4,4,&local_b0,0);
+      if (-1 < lVar4) {
+        uVar9 = 0;
+        pfVar7 = &local_b0;
+        puVar6 = (uint *)(iVar5 + 0x24);
+        lVar4 = 4;
+        do {
+          if ((*puVar6 < 0x10000) && (((uint)*(byte *)(iVar5 + 0x40) & 1 << (uVar9 & 0x3f)) == 0)) {
+            *pfVar7 = (float)dVar13;
+          }
+          else {
+            *pfVar7 = (float)dVar12;
+          }
+          uVar9 = uVar9 + 1;
+          puVar6 = puVar6 + 1;
+          pfVar7 = pfVar7 + 1;
+          lVar4 = lVar4 + -1;
+        } while (lVar4 != 0);
+        *(int *)(iVar5 + 0x4c) = (int)param_4;
+        if ((param_4 & 0xffffffff) == 0) {
+          param_4 = (ulonglong)*puVar10;
+        }
+        else {
+          local_b0 = (float)dVar13;
+        }
+        piVar3 = *(int **)(iVar5 + 0x48);
+        puVar8 = (undefined4 *)(iVar5 + 0x48);
+        if (piVar3 == (int *)0x0) {
+          lVar4 = (**(code **)(*piVar2 + 0x24))(piVar2,puVar8,1,0x3efd,0,0,&local_c0,0);
+        }
+        else {
+          lVar4 = (**(code **)(*piVar3 + 4))(piVar3,&local_c0);
+        }
+        if (-1 < (int)lVar4) {
+          lVar4 = (**(code **)(*(int *)*puVar8 + 8))((int *)*puVar8,param_2);
+          if (-1 < lVar4) {
+            lVar4 = (**(code **)(*(int *)*puVar8 + 0x40))((int *)*puVar8,param_4,1,4,&local_b0,0);
+            if (-1 < lVar4) {
+              uVar9 = 0;
+              if (*(int *)(iVar5 + 0x14) != 0) {
+                puVar11 = (undefined4 *)(iVar5 + 0xc);
+                do {
+                  lVar4 = (**(code **)(*(int *)*puVar11 + 0x20))((int *)*puVar11,*puVar8);
+                  if ((lVar4 < 0) && ((int)lVar4 != -0x7fffbfff)) break;
+                  uVar9 = uVar9 + 1;
+                  puVar11 = puVar11 + 1;
+                } while (uVar9 < *(uint *)(iVar5 + 0x14));
+              }
+              if (-1 < (int)lVar4) goto LAB_830786c8;
+            }
+          }
+        }
+      }
+    }
+  }
+  if (*(int **)(iVar5 + 0x48) != (int *)0x0) {
+    (**(code **)(**(int **)(iVar5 + 0x48) + 0x48))();
+    *(undefined4 *)(iVar5 + 0x48) = 0;
+  }
+  if ((int *)*puVar10 != (int *)0x0) {
+    (**(code **)(*(int *)*puVar10 + 0x48))();
+    *puVar10 = 0;
+  }
+LAB_830786c8:
+  __restgprlr_22(lVar4);
+  return;
 }
 
 
@@ -174,37 +411,509 @@ LAB_83078824:
 void RemoteTalkerDestroy(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  int iVar1;
+  uint uVar2;
+  undefined4 *puVar3;
+  undefined4 local_40 [2];
+  undefined4 local_38;
+  undefined4 *local_34;
+  
+  iVar1 = __savegprlr_28();
+  local_34 = local_40;
+  local_40[0] = 0;
+  local_38 = 1;
+  if (iVar1 != 0) {
+    uVar2 = 0;
+    if (*(int *)(iVar1 + 0x20) != 0) {
+      puVar3 = (undefined4 *)(iVar1 + 0x14);
+      do {
+        CodecDestroy(puVar3[1]);
+        uVar2 = uVar2 + 1;
+        puVar3 = puVar3 + 1;
+        *puVar3 = 0;
+      } while (uVar2 < *(uint *)(iVar1 + 0x20));
+    }
+    uVar2 = 0;
+    if (*(int *)(iVar1 + 0x14) != 0) {
+      puVar3 = (undefined4 *)(iVar1 + 8);
+      do {
+        (**(code **)(*(int *)puVar3[1] + 4))();
+        uVar2 = uVar2 + 1;
+        puVar3 = puVar3 + 1;
+        *puVar3 = 0;
+      } while (uVar2 < *(uint *)(iVar1 + 0x14));
+    }
+    if (*(int *)(iVar1 + 0x4c) != 0) {
+      if (*(int **)(iVar1 + 0x48) != (int *)0x0) {
+        (**(code **)(**(int **)(iVar1 + 0x48) + 0x30))(0);
+        (**(code **)(**(int **)(iVar1 + 0x48) + 8))(*(int **)(iVar1 + 0x48),0);
+        (**(code **)(**(int **)(iVar1 + 0x48) + 4))(*(int **)(iVar1 + 0x48),&local_38);
+      }
+      *(undefined4 *)(iVar1 + 0x4c) = 0;
+    }
+    if (*(int **)(iVar1 + 0x48) != (int *)0x0) {
+      (**(code **)(**(int **)(iVar1 + 0x48) + 0x48))();
+      *(undefined4 *)(iVar1 + 0x48) = 0;
+    }
+    if (*(int **)(iVar1 + 0x50) != (int *)0x0) {
+      (**(code **)(**(int **)(iVar1 + 0x50) + 0x48))();
+      *(undefined4 *)(iVar1 + 0x50) = 0;
+    }
+    XMemFree(iVar1,0x618a8010);
+  }
+  __restgprlr_28();
+  return;
+}
+
+
+// 83078B48  RemoteTalkerProcess  (line unknown)
+
+void RemoteTalkerProcess(void)
+
+{
+  undefined8 *puVar1;
+  uint uVar2;
+  undefined8 *puVar3;
+  undefined4 *puVar4;
+  undefined4 local_30;
+  undefined4 local_2c [11];
+  
+  puVar1 = (undefined8 *)__savegprlr_29();
+  uVar2 = 0;
+  if (*(int *)(puVar1 + 4) != 0) {
+    puVar4 = (undefined4 *)((int)puVar1 + 0x14);
+    do {
+      XHVEngineGetRemoteCodecWork
+                (*(undefined4 *)(puVar1 + 1),*puVar1,*(undefined4 *)(puVar4[1] + 0x18),local_2c,
+                 &local_30);
+      puVar4 = puVar4 + 1;
+      CodecProcess(*puVar4,local_2c[0],local_30);
+      uVar2 = uVar2 + 1;
+    } while (uVar2 < *(uint *)(puVar1 + 4));
+  }
+  uVar2 = 0;
+  if (*(int *)((int)puVar1 + 0x14) != 0) {
+    puVar3 = puVar1 + 1;
+    do {
+      puVar3 = (undefined8 *)((int)puVar3 + 4);
+      (**(code **)(**(int **)puVar3 + 0x10))();
+      uVar2 = uVar2 + 1;
+    } while (uVar2 < *(uint *)((int)puVar1 + 0x14));
+  }
+  __restgprlr_29(0);
+  return;
+}
+
+
+// 83078BF8  RemoteTalkerStartModes  (line unknown)
+
+void RemoteTalkerStartModes(undefined8 param_1,longlong param_2,ulonglong param_3)
+
+{
+  undefined8 in_r0;
+  ulonglong uVar1;
+  int *piVar2;
+  longlong lVar3;
+  uint uVar4;
+  longlong lVar5;
+  
+  uVar1 = __savegprlr_26();
+  lVar3 = -0x7ff8ffa9;
+  if ((uVar1 & 0xffffffff) == 0) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  uVar4 = 0;
+  lVar5 = param_2;
+  if ((param_3 & 0xffffffff) != 0) {
+    do {
+      piVar2 = (int *)RTpFindProcMode(uVar1,*(undefined4 *)lVar5);
+      if (piVar2 == (int *)0x0) {
+        RtlDebugError(0xffffffff8222066c,0xffffffff82220e00,
+                      *(undefined4 *)(uVar4 * 4 + (int)param_2));
+        break;
+      }
+      lVar3 = (**(code **)(*piVar2 + 8))();
+      if (lVar3 < 0) break;
+      uVar4 = uVar4 + 1;
+      lVar5 = lVar5 + 4;
+    } while ((ulonglong)uVar4 < (param_3 & 0xffffffff));
+  }
+  __restgprlr_26(lVar3);
+  return;
 }
 
 
 // 83078CA8  RemoteTalkerStopModes  (line unknown)
 
-void RemoteTalkerStopModes(void)
+void RemoteTalkerStopModes(undefined8 param_1,longlong param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_26();
+  undefined8 in_r0;
+  ulonglong uVar1;
+  int *piVar2;
+  longlong lVar3;
+  uint uVar4;
+  longlong lVar5;
+  
+  uVar1 = __savegprlr_26();
+  lVar3 = -0x7ff8ffa9;
+  if ((uVar1 & 0xffffffff) == 0) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  uVar4 = 0;
+  lVar5 = param_2;
+  if ((param_3 & 0xffffffff) != 0) {
+    do {
+      piVar2 = (int *)RTpFindProcMode(uVar1,*(undefined4 *)lVar5);
+      if (piVar2 == (int *)0x0) {
+        RtlDebugError(0xffffffff8222066c,0xffffffff82220e78,
+                      *(undefined4 *)(uVar4 * 4 + (int)param_2));
+        break;
+      }
+      lVar3 = (**(code **)(*piVar2 + 0xc))();
+      if (lVar3 < 0) break;
+      uVar4 = uVar4 + 1;
+      lVar5 = lVar5 + 4;
+    } while ((ulonglong)uVar4 < (param_3 & 0xffffffff));
+  }
+  __restgprlr_26(lVar3);
+  return;
+}
+
+
+// 83078D58  RemoteTalkerRegister  (line unknown)
+
+void RemoteTalkerRegister
+               (undefined8 param_1,undefined8 param_2,ulonglong param_3,ulonglong param_4,
+               undefined8 param_5,undefined1 param_6)
+
+{
+  undefined8 *puVar2;
+  longlong lVar1;
+  
+  puVar2 = (undefined8 *)__savegprlr_26();
+  XMemSet((int)puVar2 + 0x24,0,0x10);
+  *puVar2 = param_2;
+  *(undefined1 *)(puVar2 + 8) = param_6;
+  if (((param_3 & 0xffffffff) == 0) && ((param_4 & 0xffffffff) == 0)) {
+    lVar1 = RemoteTalkerSetOutputVoice(puVar2,param_5);
+    if ((int)lVar1 == 1) {
+      lVar1 = RemoteTalkerSetOutputVolumes(puVar2);
+    }
+  }
+  else {
+    lVar1 = RTpInitXAudio2(puVar2,param_3,param_4,param_5);
+    if (lVar1 < 0) goto LAB_83078e24;
+  }
+  if (-1 < (int)lVar1) {
+    lVar1 = (**(code **)(**(int **)(puVar2 + 9) + 0x30))(0x3ff0000000000000);
+  }
+  *(undefined4 *)(*(int *)(puVar2 + 1) + 0x11c) = 1;
+LAB_83078e24:
+  __restgprlr_26(lVar1);
+  return;
+}
+
+
+// 83078E38  RemoteTalkerUnregister  (line unknown)
+
+void RemoteTalkerUnregister(void)
+
+{
+  int iVar1;
+  longlong lVar2;
+  undefined4 *puVar3;
+  uint uVar4;
+  undefined4 local_50 [2];
+  undefined4 local_48;
+  undefined4 *local_44;
+  
+  iVar1 = __savegprlr_26();
+  local_44 = local_50;
+  local_50[0] = 0;
+  local_48 = 1;
+  lVar2 = 0;
+  XMemSet(iVar1,0,8);
+  uVar4 = 0;
+  if (*(int *)(iVar1 + 0x14) != 0) {
+    puVar3 = (undefined4 *)(iVar1 + 8);
+    do {
+      puVar3 = puVar3 + 1;
+      (**(code **)(*(int *)*puVar3 + 0xc))();
+      uVar4 = uVar4 + 1;
+    } while (uVar4 < *(uint *)(iVar1 + 0x14));
+  }
+  if (*(int *)(iVar1 + 0x4c) != 0) {
+    if (*(int **)(iVar1 + 0x48) != (int *)0x0) {
+      lVar2 = (**(code **)(**(int **)(iVar1 + 0x48) + 0x30))(0);
+      if ((-1 < lVar2) &&
+         (lVar2 = (**(code **)(**(int **)(iVar1 + 0x48) + 8))(*(int **)(iVar1 + 0x48),0), -1 < lVar2
+         )) {
+        lVar2 = (**(code **)(**(int **)(iVar1 + 0x48) + 4))(*(int **)(iVar1 + 0x48),&local_48);
+      }
+    }
+    *(undefined4 *)(iVar1 + 0x4c) = 0;
+  }
+  *(undefined4 *)(*(int *)(iVar1 + 8) + 0x11c) = 1;
+  __restgprlr_26(lVar2);
+  return;
+}
+
+
+// 83078F58  RemoteTalkerSubmitChatData  (line unknown)
+
+void RemoteTalkerSubmitChatData(undefined8 param_1,undefined8 param_2,undefined8 param_3)
+
+{
+  uint uVar1;
+  int iVar3;
+  longlong lVar2;
+  undefined8 uVar4;
+  
+  iVar3 = __savegprlr_27();
+  uVar4 = 0xffffffff80004005;
+  lVar2 = RTpFindProcMode(iVar3,VoiceChatCreateWrapper);
+  if (lVar2 != 0) {
+    uVar1 = *(ushort *)param_2 & 1;
+    if (*(uint *)(iVar3 + 0x44) != uVar1) {
+      *(uint *)(iVar3 + 0x44) = uVar1;
+      RemoteTalkerSetOutputVolumes(iVar3);
+    }
+    uVar4 = VoiceChatSubmitPackets(lVar2,param_2,param_3);
+  }
+  __restgprlr_27(uVar4);
+  return;
 }
 
 
 // 83078FD8  RemoteTalkerSetPlaybackPriority  (line unknown)
 
-void RemoteTalkerSetPlaybackPriority(void)
+void RemoteTalkerSetPlaybackPriority(undefined8 param_1,longlong param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  int iVar1;
+  int iVar3;
+  undefined8 uVar2;
+  
+  iVar3 = __savegprlr_29();
+  iVar1 = (int)((param_2 + 9U & 0xffffffff) << 2);
+  if ((param_3 & 0xffffffff) != (ulonglong)*(uint *)(iVar1 + iVar3)) {
+    *(int *)(iVar1 + iVar3) = (int)param_3;
+    *(undefined4 *)(*(int *)(iVar3 + 8) + 0x11c) = 1;
+  }
+  uVar2 = RemoteTalkerSetOutputVolumes(iVar3);
+  __restgprlr_29(uVar2);
+  return;
+}
+
+
+// 83079038  RemoteTalkerIsTalking  (line unknown)
+
+void RemoteTalkerIsTalking(void)
+
+{
+  int iVar1;
+  int iVar2;
+  DWORD DVar3;
+  undefined4 *puVar4;
+  uint uVar5;
+  
+  iVar1 = __savegprlr_28();
+  uVar5 = 0;
+  *(undefined4 *)(iVar1 + 0x34) = 0;
+  if (*(int *)(iVar1 + 0x14) != 0) {
+    puVar4 = (undefined4 *)(iVar1 + 0xc);
+    do {
+      iVar2 = (**(code **)(*(int *)*puVar4 + 0x24))();
+      if (iVar2 == 1) {
+        *(undefined4 *)(iVar1 + 0x34) = 1;
+      }
+      uVar5 = uVar5 + 1;
+      puVar4 = puVar4 + 1;
+    } while (uVar5 < *(uint *)(iVar1 + 0x14));
+  }
+  if (*(int *)(iVar1 + 0x34) == 0) {
+    if (0 < *(int *)(iVar1 + 0x38)) {
+      if (*(int *)(iVar1 + 0x3c) != 0) {
+        DVar3 = GetTickCount();
+        *(DWORD *)(iVar1 + 0x38) = (*(int *)(iVar1 + 0x3c) - DVar3) + *(int *)(iVar1 + 0x38);
+      }
+      *(undefined4 *)(iVar1 + 0x34) = 1;
+    }
+  }
+  else {
+    *(undefined4 *)(iVar1 + 0x38) = 200;
+  }
+  DVar3 = GetTickCount();
+  *(DWORD *)(iVar1 + 0x3c) = DVar3;
+  __restgprlr_28(*(undefined4 *)(iVar1 + 0x34));
+  return;
 }
 
 
 // 83079100  RemoteTalkerCodecWork  (line unknown)
 
-void RemoteTalkerCodecWork(void)
+void RemoteTalkerCodecWork(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  int iVar1;
+  int iVar2;
+  int iVar3;
+  undefined4 uVar4;
+  uint uVar5;
+  int *piVar6;
+  uint uVar7;
+  int *piVar8;
+  
+  iVar3 = __savegprlr_27();
+  XMemSet(param_2,0,0xc);
+  uVar7 = 0;
+  if (*(int *)(iVar3 + 0x20) != 0) {
+    piVar8 = (int *)(iVar3 + 0x18);
+    do {
+      iVar1 = *piVar8;
+      uVar5 = 0;
+      piVar6 = (int *)(iVar1 + 0x10);
+      iVar2 = *(int *)(*(int *)(iVar1 + 0x18) + 0xc);
+      do {
+        if ((piVar6[-2] != 0) && (*piVar6 == 1)) {
+          uVar4 = PacketQueueLength((ulonglong)*(uint *)(iVar1 + 4) + 8);
+          goto LAB_8307917c;
+        }
+        uVar5 = uVar5 + 1;
+        piVar6 = piVar6 + 1;
+      } while (uVar5 < 2);
+      uVar4 = 0;
+LAB_8307917c:
+      uVar7 = uVar7 + 1;
+      piVar8 = piVar8 + 1;
+      *(undefined4 *)(iVar2 * 4 + (int)param_2) = uVar4;
+    } while (uVar7 < *(uint *)(iVar3 + 0x20));
+  }
+  __restgprlr_27();
+  return;
+}
+
+
+// 830791B8  RemoteTalkerCreate  (line unknown)
+
+void RemoteTalkerCreate(undefined8 param_1,longlong param_2,ulonglong param_3,undefined8 param_4,
+                       undefined8 param_5,int *param_6)
+
+{
+  undefined4 uVar1;
+  int *piVar2;
+  undefined8 in_r0;
+  undefined8 uVar3;
+  int iVar4;
+  ulonglong uVar5;
+  int *piVar6;
+  int iVar7;
+  uint uVar8;
+  longlong lVar9;
+  undefined4 *puVar10;
+  ulonglong uVar11;
+  int iVar13;
+  undefined4 *puVar15;
+  uint uVar16;
+  longlong lVar14;
+  int local_b0;
+  undefined4 local_ac;
+  undefined1 local_a8 [8];
+  int local_a0 [4];
+  undefined4 local_90 [36];
+  undefined4 uVar12;
+  
+  uVar3 = __savegprlr_19();
+  lVar9 = 0;
+  iVar4 = XMemAlloc(0x58,0x618a8010);
+  if (iVar4 == 0) {
+    lVar9 = -0x7ff8fff2;
+  }
+  else {
+    *(int *)(iVar4 + 8) = (int)uVar3;
+    *(undefined4 *)(iVar4 + 0x44) = 0;
+    XMemSet(local_90,0,0x18);
+    XMemSet(local_a0,0,0xc);
+    uVar11 = 0;
+    uVar12 = 0;
+    if ((param_3 & 0xffffffff) != 0) {
+      puVar15 = (undefined4 *)(iVar4 + 0xc);
+      do {
+        uVar12 = (undefined4)uVar11;
+        if (1 < (uVar11 & 0xffffffff)) break;
+        lVar9 = (*(code *)*(undefined4 *)param_2)(uVar3,iVar4,1,puVar15);
+        if (lVar9 < 0) break;
+        (**(code **)(*(int *)*puVar15 + 0x14))((int *)*puVar15,&local_b0);
+        uVar8 = *(uint *)(local_b0 + 0xc);
+        if (uVar8 == 3) {
+          trapWord(0x1f,in_r0,0x19);
+        }
+        uVar5 = ((ulonglong)uVar8 & 0x7fffffff) * 2 + uVar11;
+        uVar11 = uVar11 + 1;
+        uVar12 = (undefined4)uVar11;
+        param_2 = param_2 + 4;
+        local_a0[uVar8] = local_b0;
+        uVar1 = *puVar15;
+        puVar15 = puVar15 + 1;
+        *(undefined4 *)((int)local_90 + (int)((uVar5 & 0xffffffff) << 2)) = uVar1;
+      } while ((uVar11 & 0xffffffff) < (param_3 & 0xffffffff));
+    }
+    puVar15 = (undefined4 *)(iVar4 + 0x14);
+    *(undefined4 *)(iVar4 + 0x14) = uVar12;
+    if (-1 < (int)lVar9) {
+      iVar7 = 0;
+      uVar8 = 0;
+      piVar6 = local_a0;
+      do {
+        iVar13 = 0;
+        XMemSet(local_a8,0,8);
+        uVar16 = 0;
+        puVar10 = &local_ac;
+        do {
+          piVar2 = (int *)local_90[uVar8 + uVar16];
+          if (piVar2 != (int *)0x0) {
+            (**(code **)(*piVar2 + 0x14))(piVar2,&local_b0);
+            iVar13 = iVar13 + 1;
+            puVar10 = puVar10 + 1;
+            *puVar10 = local_ac;
+          }
+          uVar16 = uVar16 + 1;
+        } while (uVar16 < 2);
+        if (iVar13 != 0) {
+          if (*piVar6 == 0) {
+            trapWord(0x1f,in_r0,0x19);
+          }
+          lVar9 = CodecCreate(uVar3,*piVar6,10,local_a8,puVar15 + 1);
+          if (lVar9 < 0) break;
+          iVar7 = iVar7 + 1;
+          puVar15 = puVar15 + 1;
+          lVar14 = 0;
+          uVar16 = 0;
+          do {
+            puVar10 = (undefined4 *)local_90[uVar8 + uVar16];
+            if (puVar10 != (undefined4 *)0x0) {
+              lVar9 = (**(code **)*puVar10)(puVar10,uVar3,*puVar15,lVar14);
+              if (lVar9 < 0) goto LAB_830793fc;
+              lVar14 = lVar14 + 1;
+            }
+            uVar16 = uVar16 + 1;
+          } while (uVar16 < 2);
+        }
+        uVar8 = uVar8 + 2;
+        piVar6 = piVar6 + 1;
+      } while (uVar8 < 6);
+LAB_830793fc:
+      *(int *)(iVar4 + 0x20) = iVar7;
+      if ((-1 < (int)lVar9) && (lVar9 = RTpInitXAudio2(iVar4,param_4,param_5,0), -1 < lVar9))
+      goto LAB_83079430;
+    }
+  }
+  RemoteTalkerDestroy(iVar4);
+  iVar4 = 0;
+LAB_83079430:
+  *param_6 = iVar4;
+  __restgprlr_19(lVar9);
+  return;
 }
 

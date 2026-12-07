@@ -2,40 +2,606 @@
 
 // 82B65668  XMemSet128  (line unknown)
 
-void XMemSet128(void)
+void XMemSet128(undefined8 param_1,ulonglong param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  ulonglong uVar1;
+  uint uVar2;
+  undefined8 in_r0;
+  longlong lVar3;
+  int iVar6;
+  ulonglong uVar4;
+  longlong lVar5;
+  ulonglong uVar7;
+  ulonglong uVar8;
+  undefined1 auVar9 [16];
+  undefined1 auVar10 [16];
+  undefined1 auVar11 [16];
+  
+  lVar3 = __savegprlr_28();
+  uVar7 = (param_3 & 0xffffffff) >> 7;
+  iVar6 = (int)(param_2 & 0xff);
+  if (iVar6 == 0) {
+    lVar5 = lVar3;
+    if (uVar7 != 0) {
+      do {
+        dataCacheBlockClearToZero(lVar5);
+        uVar7 = uVar7 - 1;
+        lVar5 = lVar5 + 0x80;
+      } while (uVar7 != 0);
+      __restgprlr_28(lVar3);
+      return;
+    }
+  }
+  else {
+    uVar8 = (ulonglong)(uVar7 != 0);
+    auVar9 = vectorSplatImmediateSignedByte(4);
+    auVar11 = loadVectorForShiftLeft(in_r0,param_2 & 0xff);
+    uVar4 = 0;
+    auVar10 = loadVectorForShiftLeft(in_r0,(longlong)(iVar6 >> 4));
+    auVar9 = vectorShiftLeftIntegerByte(auVar10,auVar9);
+    auVar9 = (auVar11 | auVar9) >> 0x78;
+    auVar9 = auVar9 & (undefined1  [16])0xff | auVar9 << 8 | auVar9 << 0x10 | auVar9 << 0x18 |
+             auVar9 << 0x20 | auVar9 << 0x28 | auVar9 << 0x30 | auVar9 << 0x38 | auVar9 << 0x40 |
+             auVar9 << 0x48 | auVar9 << 0x50 | auVar9 << 0x58 | auVar9 << 0x60 | auVar9 << 0x68 |
+             auVar9 << 0x70 | auVar9 << 0x78;
+    if (uVar8 != 0) {
+      uVar1 = 0;
+      do {
+        dataCacheBlockClearToZero((uVar1 & 0xffffff80) + lVar3);
+        uVar4 = uVar4 + 1;
+        uVar1 = (uVar4 & 0xffffffff) << 7;
+        uVar8 = uVar8 - 1;
+      } while (uVar8 != 0);
+    }
+    uVar8 = 0;
+    if (uVar7 != 0) {
+      lVar5 = lVar3 + 0x20;
+      uVar4 = uVar7;
+      do {
+        uVar8 = uVar8 + 1;
+        if ((uVar8 & 0xffffffff) < uVar7) {
+          dataCacheBlockClearToZero(lVar5 + 0x60);
+        }
+        uVar2 = (uint)lVar5;
+        *(undefined1 (*) [16])(uVar2 & 0xfffffff0) = auVar9;
+        *(undefined1 (*) [16])(uVar2 - 0x20 & 0xfffffff0) = auVar9;
+        *(undefined1 (*) [16])(uVar2 - 0x10 & 0xfffffff0) = auVar9;
+        *(undefined1 (*) [16])(uVar2 + 0x10 & 0xfffffff0) = auVar9;
+        *(undefined1 (*) [16])(uVar2 + 0x20 & 0xfffffff0) = auVar9;
+        *(undefined1 (*) [16])(uVar2 + 0x30 & 0xfffffff0) = auVar9;
+        *(undefined1 (*) [16])(uVar2 + 0x40 & 0xfffffff0) = auVar9;
+        *(undefined1 (*) [16])(uVar2 + 0x50 & 0xfffffff0) = auVar9;
+        lVar5 = lVar5 + 0x80;
+        uVar4 = uVar4 - 1;
+      } while (uVar4 != 0);
+    }
+  }
+  __restgprlr_28(lVar3);
+  return;
 }
 
 
 // 82B65790  XMemCpy128  (line unknown)
 
-void XMemCpy128(void)
+void XMemCpy128(undefined8 param_1,longlong param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_26();
+  undefined4 *puVar1;
+  uint uVar2;
+  undefined4 *puVar3;
+  longlong lVar4;
+  ulonglong uVar5;
+  ulonglong uVar6;
+  longlong lVar7;
+  longlong lVar8;
+  undefined4 uVar9;
+  undefined4 uVar10;
+  undefined4 uVar11;
+  undefined4 uVar12;
+  undefined4 uVar13;
+  undefined4 uVar14;
+  undefined4 uVar15;
+  undefined4 uVar16;
+  undefined4 uVar17;
+  undefined4 uVar18;
+  undefined4 uVar19;
+  undefined4 uVar20;
+  undefined4 uVar21;
+  undefined4 uVar22;
+  undefined4 uVar23;
+  undefined4 uVar24;
+  undefined4 uVar25;
+  undefined4 uVar26;
+  undefined4 uVar27;
+  undefined4 uVar28;
+  undefined4 uVar29;
+  undefined4 uVar30;
+  undefined4 uVar31;
+  undefined4 uVar32;
+  undefined4 uVar33;
+  undefined4 uVar34;
+  undefined4 uVar35;
+  undefined4 uVar36;
+  undefined4 uVar37;
+  undefined4 uVar38;
+  undefined4 uVar39;
+  
+  lVar4 = __savegprlr_26();
+  uVar6 = param_3;
+  if (0x3ff < (param_3 & 0xffffffff)) {
+    uVar6 = 0x400;
+  }
+  uVar5 = param_3;
+  if (0x7f < (param_3 & 0xffffffff)) {
+    uVar5 = 0x80;
+  }
+  lVar8 = 0;
+  if ((uVar6 & 0xffffffff) != 0) {
+    lVar7 = ((uVar6 - 1 & 0xffffffff) >> 7) + 1;
+    do {
+      dataCacheBlockTouch(lVar8 + param_2);
+      lVar8 = lVar8 + 0x80;
+      lVar7 = lVar7 + -1;
+    } while (lVar7 != 0);
+  }
+  lVar8 = 0;
+  if ((uVar5 & 0xffffffff) != 0) {
+    lVar7 = ((uVar5 - 1 & 0xffffffff) >> 7) + 1;
+    do {
+      dataCacheBlockClearToZero(lVar8 + lVar4);
+      lVar8 = lVar8 + 0x80;
+      lVar7 = lVar7 + -1;
+    } while (lVar7 != 0);
+  }
+  if (0x7f < (param_3 & 0xffffffff)) {
+    uVar6 = (param_3 & 0xffffffff) >> 7;
+    lVar7 = param_2 + 0x20;
+    lVar8 = lVar4 + 0x30;
+    do {
+      if (0x400 < (param_3 & 0xffffffff)) {
+        dataCacheBlockTouch(lVar7 + 0x3e0);
+      }
+      if (0x100 < (param_3 & 0xffffffff)) {
+        dataCacheBlockClearToZero(lVar8 + 0x50);
+      }
+      uVar2 = (uint)lVar7;
+      puVar1 = (undefined4 *)(uVar2 & 0xfffffff0);
+      uVar37 = puVar1[1];
+      uVar38 = puVar1[2];
+      uVar39 = puVar1[3];
+      param_3 = param_3 - 0x80;
+      puVar3 = (undefined4 *)(uVar2 - 0x20 & 0xfffffff0);
+      uVar33 = *puVar3;
+      uVar34 = puVar3[1];
+      uVar35 = puVar3[2];
+      uVar36 = puVar3[3];
+      puVar3 = (undefined4 *)(uVar2 - 0x10 & 0xfffffff0);
+      uVar29 = *puVar3;
+      uVar30 = puVar3[1];
+      uVar31 = puVar3[2];
+      uVar32 = puVar3[3];
+      puVar3 = (undefined4 *)(uVar2 + 0x10 & 0xfffffff0);
+      uVar25 = *puVar3;
+      uVar26 = puVar3[1];
+      uVar27 = puVar3[2];
+      uVar28 = puVar3[3];
+      puVar3 = (undefined4 *)(uVar2 + 0x20 & 0xfffffff0);
+      uVar21 = *puVar3;
+      uVar22 = puVar3[1];
+      uVar23 = puVar3[2];
+      uVar24 = puVar3[3];
+      puVar3 = (undefined4 *)(uVar2 + 0x30 & 0xfffffff0);
+      uVar17 = *puVar3;
+      uVar18 = puVar3[1];
+      uVar19 = puVar3[2];
+      uVar20 = puVar3[3];
+      puVar3 = (undefined4 *)(uVar2 + 0x40 & 0xfffffff0);
+      uVar13 = *puVar3;
+      uVar14 = puVar3[1];
+      uVar15 = puVar3[2];
+      uVar16 = puVar3[3];
+      puVar3 = (undefined4 *)(uVar2 + 0x50 & 0xfffffff0);
+      uVar9 = *puVar3;
+      uVar10 = puVar3[1];
+      uVar11 = puVar3[2];
+      uVar12 = puVar3[3];
+      puVar3 = (undefined4 *)(((int)lVar4 - (int)param_2) + uVar2 & 0xfffffff0);
+      *puVar3 = *puVar1;
+      puVar3[1] = uVar37;
+      puVar3[2] = uVar38;
+      puVar3[3] = uVar39;
+      lVar7 = lVar7 + 0x80;
+      uVar2 = (uint)lVar8;
+      puVar1 = (undefined4 *)(uVar2 - 0x30 & 0xfffffff0);
+      *puVar1 = uVar33;
+      puVar1[1] = uVar34;
+      puVar1[2] = uVar35;
+      puVar1[3] = uVar36;
+      puVar1 = (undefined4 *)(uVar2 - 0x20 & 0xfffffff0);
+      *puVar1 = uVar29;
+      puVar1[1] = uVar30;
+      puVar1[2] = uVar31;
+      puVar1[3] = uVar32;
+      puVar1 = (undefined4 *)(uVar2 & 0xfffffff0);
+      *puVar1 = uVar25;
+      puVar1[1] = uVar26;
+      puVar1[2] = uVar27;
+      puVar1[3] = uVar28;
+      puVar1 = (undefined4 *)(uVar2 + 0x10 & 0xfffffff0);
+      *puVar1 = uVar21;
+      puVar1[1] = uVar22;
+      puVar1[2] = uVar23;
+      puVar1[3] = uVar24;
+      puVar1 = (undefined4 *)(uVar2 + 0x20 & 0xfffffff0);
+      *puVar1 = uVar17;
+      puVar1[1] = uVar18;
+      puVar1[2] = uVar19;
+      puVar1[3] = uVar20;
+      puVar1 = (undefined4 *)(uVar2 + 0x30 & 0xfffffff0);
+      *puVar1 = uVar13;
+      puVar1[1] = uVar14;
+      puVar1[2] = uVar15;
+      puVar1[3] = uVar16;
+      puVar1 = (undefined4 *)(uVar2 + 0x40 & 0xfffffff0);
+      *puVar1 = uVar9;
+      puVar1[1] = uVar10;
+      puVar1[2] = uVar11;
+      puVar1[3] = uVar12;
+      lVar8 = lVar8 + 0x80;
+      uVar6 = uVar6 - 1;
+    } while (uVar6 != 0);
+  }
+  __restgprlr_26(lVar4);
+  return;
 }
 
 
 // 82B658E0  XMemCpyStreaming_WriteCombined  (line unknown)
 
-void XMemCpyStreaming_WriteCombined(void)
+void XMemCpyStreaming_WriteCombined(undefined8 param_1,ulonglong param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  int iVar1;
+  ulonglong uVar2;
+  longlong lVar3;
+  void *pvVar4;
+  longlong lVar5;
+  
+  lVar3 = __savegprlr_27();
+  uVar2 = -lVar3 & 0x7f;
+  if ((param_3 & 0xffffffff) < 0x100) {
+    pvVar4 = memcpy((void *)lVar3,(void *)param_2,(size_t)param_3);
+    __restgprlr_27(pvVar4);
+    return;
+  }
+  lVar5 = lVar3;
+  if (uVar2 != 0) {
+    memcpy((void *)lVar3,(void *)param_2,(size_t)uVar2);
+    lVar5 = uVar2 + lVar3;
+    param_2 = uVar2 + param_2;
+    param_3 = param_3 - uVar2;
+  }
+  if ((param_2 & 0xf) == 0) {
+    XMemCpyStreaming128_Writecombined_Helper(lVar5,param_2,param_3 & 0xffffff80);
+  }
+  else {
+    XMemCpyStreaming_Unaligned_Writecombined_Helper();
+  }
+  iVar1 = (int)(param_3 & 0xffffff80);
+  if ((param_3 & 0x7f) != 0) {
+    memcpy((void *)(iVar1 + (int)lVar5),(void *)(iVar1 + (int)param_2),(size_t)(param_3 & 0x7f));
+  }
+  __restgprlr_27(lVar3);
+  return;
+}
+
+
+// 82B659B0  XMemCpyStreaming_Cached  (line unknown)
+
+void XMemCpyStreaming_Cached(undefined8 param_1,ulonglong param_2,ulonglong param_3)
+
+{
+  int iVar1;
+  ulonglong uVar2;
+  longlong lVar3;
+  void *pvVar4;
+  longlong lVar5;
+  
+  lVar3 = __savegprlr_27();
+  uVar2 = -lVar3 & 0x7f;
+  if ((param_3 & 0xffffffff) < 0x100) {
+    pvVar4 = memcpy((void *)lVar3,(void *)param_2,(size_t)param_3);
+    __restgprlr_27(pvVar4);
+    return;
+  }
+  lVar5 = lVar3;
+  if (uVar2 != 0) {
+    memcpy((void *)lVar3,(void *)param_2,(size_t)uVar2);
+    lVar5 = uVar2 + lVar3;
+    param_2 = uVar2 + param_2;
+    param_3 = param_3 - uVar2;
+  }
+  if ((param_2 & 0xf) == 0) {
+    XMemCpyStreaming128_Cached_Helper(lVar5,param_2,param_3 & 0xffffff80);
+  }
+  else {
+    XMemCpyStreaming_Unaligned_Cached_Helper();
+  }
+  iVar1 = (int)(param_3 & 0xffffff80);
+  if ((param_3 & 0x7f) != 0) {
+    memcpy((void *)(iVar1 + (int)lVar5),(void *)(iVar1 + (int)param_2),(size_t)(param_3 & 0x7f));
+  }
+  __restgprlr_27(lVar3);
+  return;
 }
 
 
 // 82B65A80  XMemCpy  (line unknown)
+// global DAT_82eb4600 82eb4600 HighGlobal uint (4)
 
-void XMemCpy(void)
+void XMemCpy(undefined8 param_1,ulonglong param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_26();
+  int iVar1;
+  uint uVar2;
+  undefined4 *puVar3;
+  undefined4 *puVar4;
+  undefined8 in_r0;
+  longlong lVar5;
+  undefined8 *puVar6;
+  ulonglong uVar7;
+  ulonglong uVar8;
+  longlong lVar9;
+  ulonglong uVar10;
+  ulonglong uVar11;
+  ulonglong uVar12;
+  longlong lVar13;
+  undefined1 auVar14 [16];
+  undefined4 uVar15;
+  undefined4 uVar16;
+  undefined4 uVar17;
+  undefined4 uVar18;
+  undefined4 uVar19;
+  undefined4 uVar20;
+  undefined4 uVar21;
+  undefined4 uVar22;
+  undefined4 uVar23;
+  undefined4 uVar24;
+  undefined4 uVar25;
+  undefined4 uVar26;
+  undefined4 uVar27;
+  undefined4 uVar28;
+  undefined4 uVar29;
+  undefined4 uVar30;
+  undefined4 uVar31;
+  undefined4 uVar32;
+  undefined4 uVar33;
+  undefined4 uVar34;
+  undefined4 uVar35;
+  undefined4 uVar36;
+  undefined4 uVar37;
+  undefined4 uVar38;
+  undefined4 uVar39;
+  undefined4 uVar40;
+  undefined4 uVar41;
+  undefined4 uVar42;
+  undefined4 uVar43;
+  undefined4 uVar44;
+  undefined4 uVar45;
+  undefined1 auVar46 [16];
+  
+  lVar5 = __savegprlr_26();
+  puVar6 = (undefined8 *)param_2;
+  if ((param_3 & 0xffffffff) < 0x10) {
+    lVar13 = lVar5;
+    if ((7 < (param_3 & 0xffffffff)) && ((param_2 & 7) == 0)) {
+      lVar13 = lVar5 + 8;
+      param_2 = param_2 + 8;
+      param_3 = param_3 - 8;
+      *(undefined8 *)lVar5 = *puVar6;
+    }
+    if (((param_2 & 3) == 0) && (3 < (param_3 & 0xffffffff))) {
+      uVar12 = (param_3 & 0xffffffff) >> 2;
+      _blkmov(lVar13,param_2,param_3 & 0xfffffffc);
+      lVar13 = (param_3 & 0xfffffffc) + lVar13;
+      param_2 = (param_3 & 0xfffffffc) + param_2;
+      do {
+        uVar12 = uVar12 - 1;
+        param_3 = param_3 - 4;
+      } while (uVar12 != 0);
+    }
+    if ((param_3 & 0xffffffff) != 0) {
+      iVar1 = (int)lVar13;
+      uVar12 = (ulonglong)DAT_82eb4600;
+      do {
+        param_3 = param_3 - uVar12;
+        *(undefined1 *)lVar13 = ((undefined1 *)lVar13)[(int)param_2 - iVar1];
+        lVar13 = lVar13 + 1;
+      } while (param_3 != 0);
+      __restgprlr_26(lVar5);
+      return;
+    }
+  }
+  else {
+    uVar12 = -lVar5 & 0xf;
+    uVar7 = (ulonglong)(uint)((int)-lVar5 >> 4) & 7;
+    uVar8 = param_3;
+    if (0x3ff < (param_3 & 0xffffffff)) {
+      uVar8 = 0x400;
+    }
+    lVar13 = 0;
+    if ((uVar8 & 0xffffffff) != 0) {
+      lVar9 = ((uVar8 - 1 & 0xffffffff) >> 7) + 1;
+      do {
+        dataCacheBlockTouch(lVar13 + param_2);
+        lVar13 = lVar13 + 0x80;
+        lVar9 = lVar9 + -1;
+      } while (lVar9 != 0);
+    }
+    uVar8 = param_2;
+    lVar13 = lVar5;
+    if (uVar12 != 0) {
+      uVar8 = uVar12 + param_2;
+      param_3 = param_3 - uVar12;
+      auVar14 = loadVectorForShiftLeft(in_r0,param_2);
+      lVar13 = uVar12 + lVar5;
+      auVar14 = vectorPermute(*(undefined1 (*) [16])((uint)puVar6 & 0xfffffff0),
+                              *(undefined1 (*) [16])((int)puVar6 + 0xfU & 0xfffffff0),auVar14);
+      storeVectorLeftIndexed(auVar14,lVar5);
+    }
+    uVar12 = (param_3 & 0xffffffff) >> 4;
+    if (uVar12 < uVar7) {
+      uVar7 = uVar12;
+    }
+    uVar12 = param_3 + uVar7 * -0x10 & 0xffffff80;
+    uVar10 = uVar12;
+    if (0x7f < uVar12) {
+      uVar10 = 0x80;
+    }
+    uVar11 = 0;
+    if (uVar10 != 0) {
+      do {
+        dataCacheBlockClearToZero(uVar11 + lVar13 + 0x7f);
+        uVar11 = uVar11 + 0x80;
+      } while ((uVar11 & 0xffffffff) < uVar10);
+    }
+    auVar14 = loadVectorForShiftLeft(in_r0,uVar8);
+    for (uVar10 = uVar7; uVar10 != 0; uVar10 = uVar10 - 1) {
+      uVar2 = (uint)uVar8;
+      uVar8 = uVar8 + 0x10;
+      auVar46 = vectorPermute(*(undefined1 (*) [16])(uVar2 & 0xfffffff0),
+                              *(undefined1 (*) [16])(uVar2 + 0xf & 0xfffffff0),auVar14);
+      *(undefined1 (*) [16])((uint)lVar13 & 0xfffffff0) = auVar46;
+      lVar13 = lVar13 + 0x10;
+    }
+    param_3 = param_3 + uVar7 * -0x10;
+    if ((uVar8 & 0xf) == 0) {
+      if (0x7f < (param_3 & 0xffffffff)) {
+        uVar12 = (param_3 & 0xffffffff) >> 7;
+        do {
+          if (0x400 < (param_3 & 0xffffffff)) {
+            dataCacheBlockTouch(uVar8 + 0x400);
+          }
+          if (0x100 < (param_3 & 0xffffffff)) {
+            dataCacheBlockClearToZero(lVar13 + 0x80);
+          }
+          uVar2 = (uint)uVar8;
+          puVar3 = (undefined4 *)(uVar2 & 0xfffffff0);
+          uVar43 = puVar3[1];
+          uVar44 = puVar3[2];
+          uVar45 = puVar3[3];
+          param_3 = param_3 - 0x80;
+          puVar4 = (undefined4 *)(uVar2 + 0x10 & 0xfffffff0);
+          uVar39 = *puVar4;
+          uVar40 = puVar4[1];
+          uVar41 = puVar4[2];
+          uVar42 = puVar4[3];
+          puVar4 = (undefined4 *)(uVar2 + 0x20 & 0xfffffff0);
+          uVar35 = *puVar4;
+          uVar36 = puVar4[1];
+          uVar37 = puVar4[2];
+          uVar38 = puVar4[3];
+          puVar4 = (undefined4 *)(uVar2 + 0x30 & 0xfffffff0);
+          uVar31 = *puVar4;
+          uVar32 = puVar4[1];
+          uVar33 = puVar4[2];
+          uVar34 = puVar4[3];
+          puVar4 = (undefined4 *)(uVar2 + 0x40 & 0xfffffff0);
+          uVar27 = *puVar4;
+          uVar28 = puVar4[1];
+          uVar29 = puVar4[2];
+          uVar30 = puVar4[3];
+          puVar4 = (undefined4 *)(uVar2 + 0x50 & 0xfffffff0);
+          uVar23 = *puVar4;
+          uVar24 = puVar4[1];
+          uVar25 = puVar4[2];
+          uVar26 = puVar4[3];
+          puVar4 = (undefined4 *)(uVar2 + 0x60 & 0xfffffff0);
+          uVar19 = *puVar4;
+          uVar20 = puVar4[1];
+          uVar21 = puVar4[2];
+          uVar22 = puVar4[3];
+          puVar4 = (undefined4 *)(uVar2 + 0x70 & 0xfffffff0);
+          uVar15 = *puVar4;
+          uVar16 = puVar4[1];
+          uVar17 = puVar4[2];
+          uVar18 = puVar4[3];
+          uVar8 = uVar8 + 0x80;
+          uVar2 = (uint)lVar13;
+          puVar4 = (undefined4 *)(uVar2 & 0xfffffff0);
+          *puVar4 = *puVar3;
+          puVar4[1] = uVar43;
+          puVar4[2] = uVar44;
+          puVar4[3] = uVar45;
+          puVar3 = (undefined4 *)(uVar2 + 0x10 & 0xfffffff0);
+          *puVar3 = uVar39;
+          puVar3[1] = uVar40;
+          puVar3[2] = uVar41;
+          puVar3[3] = uVar42;
+          puVar3 = (undefined4 *)(uVar2 + 0x20 & 0xfffffff0);
+          *puVar3 = uVar35;
+          puVar3[1] = uVar36;
+          puVar3[2] = uVar37;
+          puVar3[3] = uVar38;
+          puVar3 = (undefined4 *)(uVar2 + 0x30 & 0xfffffff0);
+          *puVar3 = uVar31;
+          puVar3[1] = uVar32;
+          puVar3[2] = uVar33;
+          puVar3[3] = uVar34;
+          puVar3 = (undefined4 *)(uVar2 + 0x40 & 0xfffffff0);
+          *puVar3 = uVar27;
+          puVar3[1] = uVar28;
+          puVar3[2] = uVar29;
+          puVar3[3] = uVar30;
+          puVar3 = (undefined4 *)(uVar2 + 0x50 & 0xfffffff0);
+          *puVar3 = uVar23;
+          puVar3[1] = uVar24;
+          puVar3[2] = uVar25;
+          puVar3[3] = uVar26;
+          puVar3 = (undefined4 *)(uVar2 + 0x60 & 0xfffffff0);
+          *puVar3 = uVar19;
+          puVar3[1] = uVar20;
+          puVar3[2] = uVar21;
+          puVar3[3] = uVar22;
+          puVar3 = (undefined4 *)(uVar2 + 0x70 & 0xfffffff0);
+          *puVar3 = uVar15;
+          puVar3[1] = uVar16;
+          puVar3[2] = uVar17;
+          puVar3[3] = uVar18;
+          lVar13 = lVar13 + 0x80;
+          uVar12 = uVar12 - 1;
+        } while (uVar12 != 0);
+      }
+    }
+    else {
+      CopyMisalignedCachelines(lVar13,uVar8,uVar12);
+      lVar13 = uVar12 + lVar13;
+      uVar8 = uVar12 + uVar8;
+      param_3 = param_3 - uVar12;
+    }
+    if (0xf < (param_3 & 0xffffffff)) {
+      uVar12 = (param_3 & 0xffffffff) >> 4;
+      do {
+        uVar2 = (uint)uVar8;
+        param_3 = param_3 - 0x10;
+        uVar8 = uVar8 + 0x10;
+        auVar46 = vectorPermute(*(undefined1 (*) [16])(uVar2 & 0xfffffff0),
+                                *(undefined1 (*) [16])(uVar2 + 0xf & 0xfffffff0),auVar14);
+        *(undefined1 (*) [16])((uint)lVar13 & 0xfffffff0) = auVar46;
+        lVar13 = lVar13 + 0x10;
+        uVar12 = uVar12 - 1;
+      } while (uVar12 != 0);
+    }
+    if ((param_3 & 0xffffffff) != 0) {
+      auVar14 = loadVectorForShiftLeft(uVar8,param_3);
+      auVar14 = vectorPermute(*(undefined1 (*) [16])((uint)uVar8 & 0xfffffff0),
+                              *(undefined1 (*) [16])(((uint)uVar8 + (int)param_3) - 1 & 0xfffffff0),
+                              auVar14);
+      storeVectorRightIndexed(auVar14,lVar13 + param_3);
+    }
+  }
+  __restgprlr_26(lVar5);
+  return;
 }
 

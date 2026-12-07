@@ -17,6 +17,26 @@
   8305BC7C  7D8803A6             mtspr LR,r12
   8305BC80  4E800020             blr
 
+; 8305BC88  XNuiIdentityCompleteEnroll  (line unknown)
+  8305BC88  7D8802A6             mfspr r12,LR
+  8305BC8C  9181FFF8             stw r12,-0x8(r1)
+  8305BC90  9421FF90             stwu r1,-0x70(r1)
+  8305BC94  90810054             stw r4,0x54(r1)
+  8305BC98  3C800002             lis r4,0x2
+  8305BC9C  90610050             stw r3,0x50(r1)
+  8305BCA0  386000FE             li r3,0xfe
+  8305BCA4  90A10058             stw r5,0x58(r1)
+  8305BCA8  38A10050             addi r5,r1,0x50
+  8305BCAC  90C1005C             stw r6,0x5c(r1)
+  8305BCB0  38C00018             li r6,0x18
+  8305BCB4  F8E10060             std r7,0x60(r1)
+  8305BCB8  6084C003             ori r4,r4,0xc003
+  8305BCBC  48417CDD             bl 0x83473998
+  8305BCC0  38210070             addi r1,r1,0x70
+  8305BCC4  8181FFF8             lwz r12,-0x8(r1)
+  8305BCC8  7D8803A6             mtspr LR,r12
+  8305BCCC  4E800020             blr
+
 ; 8305BCD0  XNuiIdentityCompleteIdentify  (line unknown)
   8305BCD0  7D8802A6             mfspr r12,LR
   8305BCD4  9181FFF8             stw r12,-0x8(r1)
@@ -91,3 +111,22 @@
   8305BDD0  8181FFF8             lwz r12,-0x8(r1)
   8305BDD4  7D8803A6             mtspr LR,r12
   8305BDD8  4E800020             blr
+
+; 8305BDE0  XNuiIdentityMatchOnTruthTable  (line unknown)
+  8305BDE0  7D8802A6             mfspr r12,LR
+  8305BDE4  9181FFF8             stw r12,-0x8(r1)
+  8305BDE8  9421FF90             stwu r1,-0x70(r1)
+  8305BDEC  90810064             stw r4,0x64(r1)
+  8305BDF0  3C800002             lis r4,0x2
+  8305BDF4  90610050             stw r3,0x50(r1)
+  8305BDF8  386000FE             li r3,0xfe
+  8305BDFC  F8A10058             std r5,0x58(r1)
+  8305BE00  38A10050             addi r5,r1,0x50
+  8305BE04  90C10060             stw r6,0x60(r1)
+  8305BE08  38C00000             li r6,0x0
+  8305BE0C  6084C00D             ori r4,r4,0xc00d
+  8305BE10  48417A49             bl 0x83473858
+  8305BE14  38210070             addi r1,r1,0x70
+  8305BE18  8181FFF8             lwz r12,-0x8(r1)
+  8305BE1C  7D8803A6             mtspr LR,r12
+  8305BE20  4E800020             blr

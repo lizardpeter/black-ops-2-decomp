@@ -732,6 +732,66 @@ LAB_828d8798:
 ; 828D88E8  ?UI_DrawCustomEmblemInternal@@YAXW4UIContextIndex_t@@PBUrectDef_s@@ABTvec4_t@@PAUCompositeEmblemLayer@@H_N@Z  (line unknown)
   828D88E8  7D8802A6             mfspr r12,LR
   828D88EC  488490E5             bl 0x831219d0
+  828D88F0  9421FF60             stwu r1,-0xa0(r1)
+  828D88F4  906100B4             stw r3,0xb4(r1)
+  828D88F8  908100BC             stw r4,0xbc(r1)
+  828D88FC  90A100C4             stw r5,0xc4(r1)
+  828D8900  90C100CC             stw r6,0xcc(r1)
+  828D8904  90E100D4             stw r7,0xd4(r1)
+  828D8908  990100DF             stb r8,0xdf(r1)
+  828D890C  816100BC             lwz r11,0xbc(r1)
+  828D8910  C00B0000             lfs f0,0x0(r11)
+  828D8914  D001005C             stfs f0,0x5c(r1)
+  828D8918  814100BC             lwz r10,0xbc(r1)
+  828D891C  C1AA0004             lfs f13,0x4(r10)
+  828D8920  D1A10058             stfs f13,0x58(r1)
+  828D8924  812100BC             lwz r9,0xbc(r1)
+  828D8928  C1890008             lfs f12,0x8(r9)
+  828D892C  D1810050             stfs f12,0x50(r1)
+  828D8930  810100BC             lwz r8,0xbc(r1)
+  828D8934  C168000C             lfs f11,0xc(r8)
+  828D8938  D1610054             stfs f11,0x54(r1)
+  828D893C  80E100BC             lwz r7,0xbc(r1)
+  828D8940  83E70014             lwz r31,0x14(r7)
+  828D8944  80C100BC             lwz r6,0xbc(r1)
+  828D8948  83C60010             lwz r30,0x10(r6)
+  828D894C  3BA10054             addi r29,r1,0x54
+  828D8950  3B810050             addi r28,r1,0x50
+  828D8954  3B610058             addi r27,r1,0x58
+  828D8958  3B41005C             addi r26,r1,0x5c
+  828D895C  806100B4             lwz r3,0xb4(r1)
+  828D8960  4BC66C89             bl 0x8253f5e8
+  828D8964  7F44D378             or r4,r26,r26
+  828D8968  7F65DB78             or r5,r27,r27
+  828D896C  7F86E378             or r6,r28,r28
+  828D8970  7FA7EB78             or r7,r29,r29
+  828D8974  7FC8F378             or r8,r30,r30
+  828D8978  7FE9FB78             or r9,r31,r31
+  828D897C  4BC68D6D             bl 0x825416e8
+  828D8980  39400000             li r10,0x0
+  828D8984  812100D4             lwz r9,0xd4(r1)
+  828D8988  810100CC             lwz r8,0xcc(r1)
+  828D898C  80E100C4             lwz r7,0xc4(r1)
+  828D8990  C0810054             lfs f4,0x54(r1)
+  828D8994  C0610050             lfs f3,0x50(r1)
+  828D8998  C0410058             lfs f2,0x58(r1)
+  828D899C  C021005C             lfs f1,0x5c(r1)
+  828D89A0  4BBE68A1             bl 0x824bf240
+  828D89A4  5465063E             rlwinm r5,r3,0x0,0x18,0x1f
+  828D89A8  2F050000             cmpwi cr6,r5,0x0
+  828D89AC  409A0028             bne cr6,0x828d89d4
+  828D89B0  888100DF             lbz r4,0xdf(r1)
+  828D89B4  2F040000             cmpwi cr6,r4,0x0
+  828D89B8  419A001C             beq cr6,0x828d89d4
+  828D89BC  80E100C4             lwz r7,0xc4(r1)
+  828D89C0  C0810054             lfs f4,0x54(r1)
+  828D89C4  C0610050             lfs f3,0x50(r1)
+  828D89C8  C0410058             lfs f2,0x58(r1)
+  828D89CC  C021005C             lfs f1,0x5c(r1)
+  828D89D0  4BC01631             bl 0x824da000
+LAB_828d89d4:
+  828D89D4  382100A0             addi r1,r1,0xa0
+  828D89D8  48849048             b 0x83121a20
 
 ; 828D89E0  ?UI_DrawEmblemSelector@@YAXW4LocalClientNum_t@@W4UIContextIndex_t@@PAUitemDef_s@@PBUrectDef_s@@ABTvec4_t@@@Z  (line unknown)
   828D89E0  7D8802A6             mfspr r12,LR
@@ -4634,6 +4694,27 @@ LAB_828dc218:
 ; 828DC228  ?UI_EmblemSetProfile_f@@YAXXZ  (line unknown)
   828DC228  7D8802A6             mfspr r12,LR
   828DC22C  488457B1             bl 0x831219dc
+  828DC230  9421FF80             stwu r1,-0x80(r1)
+  828DC234  38800001             li r4,0x1
+  828DC238  3D60820D             lis r11,-0x7df3
+  828DC23C  386B990C             subi r3,r11,0x66f4
+  828DC240  4836D3E1             bl 0x82c49620
+  828DC244  48393CDD             bl 0x82c6ff20
+  828DC248  3D40834C             lis r10,-0x7cb4
+  828DC24C  A3EA7878             lhz r31,0x7878(r10)
+  828DC250  3D20847A             lis r9,-0x7b86
+  828DC254  EBC94040             ld r30,0x4040(r9)
+  828DC258  3D00847A             lis r8,-0x7b86
+  828DC25C  3BA83930             addi r29,r8,0x3930
+  828DC260  4BBDBA69             bl 0x824b7cc8
+  828DC264  7FA4EB78             or r4,r29,r29
+  828DC268  38A00020             li r5,0x20
+  828DC26C  7FC6F378             or r6,r30,r30
+  828DC270  7FE7FB78             or r7,r31,r31
+  828DC274  48399B9D             bl 0x82c75e10
+  828DC278  48393CD1             bl 0x82c6ff48
+  828DC27C  38210080             addi r1,r1,0x80
+  828DC280  488457AC             b 0x83121a2c
 
 ; 828DC288  ?UI_EmblemSetAndUploadProfile_f@@YAXXZ  (line unknown)
   828DC288  7D8802A6             mfspr r12,LR

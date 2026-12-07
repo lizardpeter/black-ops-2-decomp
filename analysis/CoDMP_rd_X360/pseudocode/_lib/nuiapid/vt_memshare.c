@@ -74,25 +74,69 @@ void __1CMemShare_vt_Identity__UAA_XZ(undefined4 *param_1)
 
 
 // 82FA3A40  ?Alloc@CMemShare@vt@Identity@@QAAPAEIW4AlignMode@23@_N@Z  (line unknown)
+// global g_pIdentityData 8563648c HighGlobal IdentityRuntimeState * (4)
+// ptradd PTRADD 8563648c 587444 1
+// ptradd PTRADD 8563648c 587444 1
 
-void _Alloc_CMemShare_vt_Identity__QAAPAEIW4AlignMode_23__N_Z(void)
+void _Alloc_CMemShare_vt_Identity__QAAPAEIW4AlignMode_23__N_Z
+               (undefined8 param_1,ulonglong param_2,int param_3,ulonglong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_24();
+  undefined8 in_r0;
+  int iVar2;
+  longlong lVar1;
+  undefined4 uVar3;
+  uint uVar4;
+  ulonglong uVar5;
+  
+  iVar2 = __savegprlr_24();
+  if ((param_3 == 3) || (param_3 == 4)) {
+    uVar5 = (param_2 + 0x3f & 0xffffffc0) + 0x40;
+  }
+  else if ((param_3 == 1) || (uVar5 = param_2, param_3 == 2)) {
+    uVar5 = (param_2 + 0xf & 0xfffffff0) + 0x10;
+  }
+  if ((*(int *)(iVar2 + 8) == 0) || ((ulonglong)*(uint *)(iVar2 + 0x10) != (uVar5 & 0xffffffff))) {
+    lVar1 = RtlAllocateHeap(*(undefined4 *)(Identity::g_pIdentityData + 0x8f6b4),0,uVar5);
+    if (lVar1 == 0) {
+      trapWord(0x1f,in_r0,0x19);
+      uVar3 = 0;
+      goto LAB_82fa3b74;
+    }
+    if (*(int *)(iVar2 + 8) != 0) {
+      RtlFreeHeap(*(undefined4 *)(Identity::g_pIdentityData + 0x8f6b4),0);
+    }
+    *(int *)(iVar2 + 0x10) = (int)uVar5;
+    *(int *)(iVar2 + 8) = (int)lVar1;
+  }
+  if ((param_3 == 3) || (param_3 == 4)) {
+    uVar4 = *(int *)(iVar2 + 8) + 0x3fU & 0xffffffc0;
+  }
+  else if ((param_3 == 1) || (param_3 == 2)) {
+    uVar4 = *(int *)(iVar2 + 8) + 0xfU & 0xfffffff0;
+  }
+  else {
+    uVar4 = *(uint *)(iVar2 + 8);
+  }
+  *(uint *)(iVar2 + 4) = uVar4;
+  if ((param_4 & 0xff) != 0) {
+    memset(*(void **)(iVar2 + 4),0,(size_t)param_2);
+  }
+  uVar3 = *(undefined4 *)(iVar2 + 4);
+LAB_82fa3b74:
+  __restgprlr_24(uVar3);
+  return;
 }
 
 
-// 82FA3B80  Use  (line unknown)
+// 82FA3B80  ?Use@CMemShare@vt@Identity@@QAAPAEPAE@Z  (line unknown)
 
-/* public: unsigned char * __cdecl Identity::vt::CMemShare::Use(unsigned char *) */
-
-uchar * __thiscall Identity::vt::CMemShare::Use(CMemShare *this,uchar *param_1)
+undefined8 _Use_CMemShare_vt_Identity__QAAPAEPAE_Z(int param_1,undefined8 param_2)
 
 {
-  SafeDeleteArray<unsigned_char>((uchar **)(this + 8));
-  *(uchar **)(this + 4) = param_1;
-  *(undefined4 *)(this + 0x10) = 0;
-  return param_1;
+  ___SafeDeleteArray_E_Identity__YAXAAPAE_Z(param_1 + 8);
+  *(int *)(param_1 + 4) = (int)param_2;
+  *(undefined4 *)(param_1 + 0x10) = 0;
+  return param_2;
 }
 

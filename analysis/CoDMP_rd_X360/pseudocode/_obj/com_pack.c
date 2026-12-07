@@ -29,17 +29,70 @@ uint _FloatPack10S__YAIM_Z(double param_1)
 
 // 82960F10  ?Vec3UnpackUnitVec@@YAXTPackedUnitVec@@AATvec3_t@@@Z  (line unknown)
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Restarted to delay deadcode elimination for space: stack */
 
-void _Vec3UnpackUnitVec__YAXTPackedUnitVec__AATvec3_t___Z(void)
+void _Vec3UnpackUnitVec__YAXTPackedUnitVec__AATvec3_t___Z(undefined4 param_1,uint param_2)
 
 {
-  undefined1 in_vs32 [16];
-  undefined1 in_vs42 [16];
+  undefined1 auVar1 [16];
+  undefined1 auVar2 [16];
+  undefined1 auVar3 [16];
+  undefined1 auVar4 [16];
+  undefined1 auVar5 [16];
+  undefined4 uStack00000014;
+  uint uStack0000001c;
+  undefined1 local_150 [16];
+  undefined4 local_130;
+  undefined4 uStack_12c;
+  undefined4 uStack_128;
+  undefined4 uStack_124;
   
-  altv300_21(in_vs32,in_vs42);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  auVar1 = (local_150 << ZEXT816(0) * (undefined1  [16])0x8) >> ZEXT116(0x60);
+  auVar5 = vectorUnpackD3D(auVar1 & (undefined1  [16])0xffffffff | auVar1 << 0x20 |
+                           (auVar1 & (undefined1  [16])0xffffffff) << 0x40 | auVar1 << 0x60,8);
+  auVar1._4_8_ = 0xc6c06030c6c06030;
+  auVar1._12_4_ = 0xc6c06030;
+  auVar1._0_4_ = 0;
+  auVar4._4_8_ = 0x4600402046004020;
+  auVar4._12_4_ = 0x46004020;
+  auVar4._0_4_ = 0;
+  vectorMultiplyAddFloatingPoint(auVar5,auVar4 << 0x20,auVar1 << 0x20);
+  uStack00000014 = param_1;
+  uStack0000001c = param_2;
+  if (param_2 == 0) {
+    _XMAssert__YAXPBD0I_Z(0xffffffff82010de0,0xffffffff8200d9e0,0x1bd4);
+  }
+  if ((uStack0000001c & 3) != 0) {
+    _XMAssert__YAXPBD0I_Z(0xffffffff8202e3ac,0xffffffff8200d9e0,0x1bd5);
+  }
+  auVar5._0_4_ = local_130;
+  auVar5._4_4_ = uStack_12c;
+  auVar5._8_4_ = uStack_128;
+  auVar5._12_4_ = uStack_124;
+  auVar5 = auVar5 >> ZEXT116(0x60);
+  auVar2._0_4_ = local_130;
+  auVar2._4_4_ = uStack_12c;
+  auVar2._8_4_ = uStack_128;
+  auVar2._12_4_ = uStack_124;
+  auVar2 = auVar2 >> ZEXT116(0x40);
+  auVar3._0_4_ = local_130;
+  auVar3._4_4_ = uStack_12c;
+  auVar3._8_4_ = uStack_128;
+  auVar3._12_4_ = uStack_124;
+  auVar3 = auVar3 >> ZEXT116(0x20);
+  *(int *)(uStack0000001c & 0xfffffffc) =
+       SUB164((auVar5 & (undefined1  [16])0xffffffff | auVar5 << 0x20 |
+               (auVar5 & (undefined1  [16])0xffffffff) << 0x40 | auVar5 << 0x60) >>
+              (0xc - (uint)((byte)uStack0000001c & 0xc)) * 8,0);
+  *(int *)(uStack0000001c + 4 & 0xfffffffc) =
+       SUB164((auVar2 & (undefined1  [16])0xffffffff | auVar2 << 0x20 |
+               (auVar2 & (undefined1  [16])0xffffffff) << 0x40 | auVar2 << 0x60) >>
+              (0xc - (uint)((byte)(uStack0000001c + 4) & 0xc)) * 8,0);
+  *(int *)(uStack0000001c + 8 & 0xfffffffc) =
+       SUB164((auVar3 & (undefined1  [16])0xffffffff | auVar3 << 0x20 |
+               (auVar3 & (undefined1  [16])0xffffffff) << 0x40 | auVar3 << 0x60) >>
+              (0xc - (uint)((byte)(uStack0000001c + 8) & 0xc)) * 8,0);
+  return;
 }
 
 
@@ -280,18 +333,43 @@ uint _FloatPack14S__YAIM_Z(double param_1)
 
 
 // 82961A98  ?Vec2PackTexCoords@@YA?ATPackedTexCoords@@ABTvec2_t@@@Z  (line unknown)
+// global _g_swizzleXAZC 8484a210 HighGlobal undefined4 (4)
+// global uRam8484a214 8484a214 HighGlobal undefined4 (4)
+// global uRam8484a218 8484a218 HighGlobal undefined4 (4)
+// global uRam8484a21c 8484a21c HighGlobal undefined4 (4)
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Removing unreachable block (ram,0x82961c44) */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* WARNING: Restarted to delay deadcode elimination for space: stack */
 
-void _Vec2PackTexCoords__YA_ATPackedTexCoords__ABTvec2_t___Z(void)
+uint _Vec2PackTexCoords__YA_ATPackedTexCoords__ABTvec2_t___Z(undefined4 param_1)
 
 {
-  undefined1 in_vs32 [16];
-  undefined1 in_vs41 [16];
+  undefined1 auVar1 [16];
+  undefined1 auVar2 [16];
+  undefined1 auVar3 [16];
+  undefined4 uStack00000014;
+  undefined1 local_f0 [16];
+  undefined1 local_a0 [16];
+  undefined4 local_70;
   
-  altv300_21(in_vs32,in_vs41);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  auVar3 = (local_f0 << ZEXT816(0) * (undefined1  [16])0x8) >> ZEXT116(0x60);
+  auVar1 = (local_a0 << ZEXT816(0) * (undefined1  [16])0x8) >> ZEXT116(0x60);
+  auVar2._0_4_ = _g_swizzleXAZC;
+  auVar2._4_4_ = uRam8484a214;
+  auVar2._8_4_ = uRam8484a218;
+  auVar2._12_4_ = uRam8484a21c;
+  auVar3 = vectorPermute(auVar1 & (undefined1  [16])0xffffffff | auVar1 << 0x20 |
+                         (auVar1 & (undefined1  [16])0xffffffff) << 0x40 | auVar1 << 0x60,
+                         auVar3 & (undefined1  [16])0xffffffff | auVar3 << 0x20 |
+                         (auVar3 & (undefined1  [16])0xffffffff) << 0x40 | auVar3 << 0x60,auVar2);
+  auVar3 = vectorPackD3D(auVar3,auVar3,0xd,3);
+  if (&stack0x00000000 == (undefined1 *)0x140) {
+    uStack00000014 = param_1;
+    _XMAssert__YAXPBD0I_Z(0xffffffff82010de0,0xffffffff8200d9e0,0x1972);
+  }
+  local_70 = SUB164(auVar3 >> ZEXT116(0x60),8) | SUB164(auVar3 >> ZEXT116(0x60),0);
+  return local_70;
 }
 
 
@@ -332,17 +410,51 @@ LAB_82961d38:
 
 // 82961E00  ?Vec2UnpackTexCoords@@YAXTPackedTexCoords@@AATvec2_t@@@Z  (line unknown)
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Restarted to delay deadcode elimination for space: stack */
 
-void _Vec2UnpackTexCoords__YAXTPackedTexCoords__AATvec2_t___Z(void)
+void _Vec2UnpackTexCoords__YAXTPackedTexCoords__AATvec2_t___Z(undefined4 param_1,uint param_2)
 
 {
-  undefined1 in_vs32 [16];
-  undefined1 in_vs42 [16];
+  undefined1 auVar1 [16];
+  undefined1 auVar2 [16];
+  undefined4 uStack00000014;
+  uint uStack0000001c;
+  undefined4 local_120;
+  undefined4 uStack_11c;
+  undefined4 uStack_118;
+  undefined4 uStack_114;
+  undefined1 local_c0 [16];
   
-  altv300_21(in_vs32,in_vs42);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  auVar1 = (local_c0 << ZEXT816(0) * (undefined1  [16])0x8) >> ZEXT116(0x60);
+  vectorUnpackD3D(auVar1 & (undefined1  [16])0xffffffff | auVar1 << 0x20 |
+                  (auVar1 & (undefined1  [16])0xffffffff) << 0x40 | auVar1 << 0x60,0xc);
+  uStack00000014 = param_1;
+  uStack0000001c = param_2;
+  if (param_2 == 0) {
+    _XMAssert__YAXPBD0I_Z(0xffffffff82010de0,0xffffffff8200d9e0,0x1a06);
+  }
+  if ((uStack0000001c & 3) != 0) {
+    _XMAssert__YAXPBD0I_Z(0xffffffff8202e3ac,0xffffffff8200d9e0,0x1a07);
+  }
+  auVar1._0_4_ = local_120;
+  auVar1._4_4_ = uStack_11c;
+  auVar1._8_4_ = uStack_118;
+  auVar1._12_4_ = uStack_114;
+  auVar1 = auVar1 >> ZEXT116(0x60);
+  auVar2._0_4_ = local_120;
+  auVar2._4_4_ = uStack_11c;
+  auVar2._8_4_ = uStack_118;
+  auVar2._12_4_ = uStack_114;
+  auVar2 = auVar2 >> ZEXT116(0x40);
+  *(int *)(uStack0000001c & 0xfffffffc) =
+       SUB164((auVar1 & (undefined1  [16])0xffffffff | auVar1 << 0x20 |
+               (auVar1 & (undefined1  [16])0xffffffff) << 0x40 | auVar1 << 0x60) >>
+              (0xc - (uint)((byte)uStack0000001c & 0xc)) * 8,0);
+  *(int *)(uStack0000001c + 4 & 0xfffffffc) =
+       SUB164((auVar2 & (undefined1  [16])0xffffffff | auVar2 << 0x20 |
+               (auVar2 & (undefined1  [16])0xffffffff) << 0x40 | auVar2 << 0x60) >>
+              (0xc - (uint)((byte)(uStack0000001c + 4) & 0xc)) * 8,0);
+  return;
 }
 
 

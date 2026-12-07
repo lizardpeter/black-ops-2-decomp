@@ -64,8 +64,97 @@ LAB_82fa39f4:
 ; 82FA3A40  ?Alloc@CMemShare@vt@Identity@@QAAPAEIW4AlignMode@23@_N@Z  (line unknown)
   82FA3A40  7D8802A6             mfspr r12,LR
   82FA3A44  4817DF85             bl 0x831219c8
+  82FA3A48  9421FF60             stwu r1,-0xa0(r1)
+  82FA3A4C  7C7B1B78             or r27,r3,r3
+  82FA3A50  7C992378             or r25,r4,r4
+  82FA3A54  7CBA2B78             or r26,r5,r5
+  82FA3A58  7CD83378             or r24,r6,r6
+  82FA3A5C  2F050003             cmpwi cr6,r5,0x3
+  82FA3A60  419A0034             beq cr6,0x82fa3a94
+  82FA3A64  2F050004             cmpwi cr6,r5,0x4
+  82FA3A68  419A002C             beq cr6,0x82fa3a94
+  82FA3A6C  2F050001             cmpwi cr6,r5,0x1
+  82FA3A70  419A0014             beq cr6,0x82fa3a84
+  82FA3A74  2F050002             cmpwi cr6,r5,0x2
+  82FA3A78  419A000C             beq cr6,0x82fa3a84
+  82FA3A7C  7C9D2378             or r29,r4,r4
+  82FA3A80  48000020             b 0x82fa3aa0
+LAB_82fa3a84:
+  82FA3A84  3979000F             addi r11,r25,0xf
+  82FA3A88  556B0036             rlwinm r11,r11,0x0,0x0,0x1b
+  82FA3A8C  3BAB0010             addi r29,r11,0x10
+  82FA3A90  48000010             b 0x82fa3aa0
+LAB_82fa3a94:
+  82FA3A94  3979003F             addi r11,r25,0x3f
+  82FA3A98  556B0032             rlwinm r11,r11,0x0,0x0,0x19
+  82FA3A9C  3BAB0040             addi r29,r11,0x40
+LAB_82fa3aa0:
+  82FA3AA0  817B0008             lwz r11,0x8(r27)
+  82FA3AA4  2B0B0000             cmplwi cr6,r11,0x0
+  82FA3AA8  419A0010             beq cr6,0x82fa3ab8
+  82FA3AAC  817B0010             lwz r11,0x10(r27)
+  82FA3AB0  7F0BE840             cmplw cr6,r11,r29
+  82FA3AB4  419A005C             beq cr6,0x82fa3b10
+LAB_82fa3ab8:
+  82FA3AB8  3FC08563             lis r30,-0x7a9d
+  82FA3ABC  3D600008             lis r11,0x8
+  82FA3AC0  7FA5EB78             or r5,r29,r29
+  82FA3AC4  617FF6B4             ori r31,r11,0xf6b4
+  82FA3AC8  38800000             li r4,0x0
+  82FA3ACC  817E648C             lwz r11,0x648c(r30)
+  82FA3AD0  7C6BF82E             lwzx r3,r11,r31
+  82FA3AD4  480B2BCD             bl 0x830566a0
+  82FA3AD8  7C7C1B79             or. r28,r3,r3
+  82FA3ADC  40820010             bne 0x82fa3aec
+  82FA3AE0  0FE00019             twi r0,0x19
+  82FA3AE4  38600000             li r3,0x0
+  82FA3AE8  4800008C             b 0x82fa3b74
+LAB_82fa3aec:
+  82FA3AEC  80BB0008             lwz r5,0x8(r27)
+  82FA3AF0  2B050000             cmplwi cr6,r5,0x0
+  82FA3AF4  419A0014             beq cr6,0x82fa3b08
+  82FA3AF8  817E648C             lwz r11,0x648c(r30)
+  82FA3AFC  38800000             li r4,0x0
+  82FA3B00  7C6BF82E             lwzx r3,r11,r31
+  82FA3B04  480B3A25             bl 0x83057528
+LAB_82fa3b08:
+  82FA3B08  93BB0010             stw r29,0x10(r27)
+  82FA3B0C  939B0008             stw r28,0x8(r27)
+LAB_82fa3b10:
+  82FA3B10  2F1A0003             cmpwi cr6,r26,0x3
+  82FA3B14  419A0034             beq cr6,0x82fa3b48
+  82FA3B18  2F1A0004             cmpwi cr6,r26,0x4
+  82FA3B1C  419A002C             beq cr6,0x82fa3b48
+  82FA3B20  2F1A0001             cmpwi cr6,r26,0x1
+  82FA3B24  419A0014             beq cr6,0x82fa3b38
+  82FA3B28  2F1A0002             cmpwi cr6,r26,0x2
+  82FA3B2C  419A000C             beq cr6,0x82fa3b38
+  82FA3B30  817B0008             lwz r11,0x8(r27)
+  82FA3B34  48000020             b 0x82fa3b54
+LAB_82fa3b38:
+  82FA3B38  817B0008             lwz r11,0x8(r27)
+  82FA3B3C  396B000F             addi r11,r11,0xf
+  82FA3B40  556B0036             rlwinm r11,r11,0x0,0x0,0x1b
+  82FA3B44  48000010             b 0x82fa3b54
+LAB_82fa3b48:
+  82FA3B48  817B0008             lwz r11,0x8(r27)
+  82FA3B4C  396B003F             addi r11,r11,0x3f
+  82FA3B50  556B0032             rlwinm r11,r11,0x0,0x0,0x19
+LAB_82fa3b54:
+  82FA3B54  917B0004             stw r11,0x4(r27)
+  82FA3B58  570B063F             rlwinm. r11,r24,0x0,0x18,0x1f
+  82FA3B5C  41820014             beq 0x82fa3b70
+  82FA3B60  7F25CB78             or r5,r25,r25
+  82FA3B64  807B0004             lwz r3,0x4(r27)
+  82FA3B68  38800000             li r4,0x0
+  82FA3B6C  4817D2A5             bl 0x83120e10
+LAB_82fa3b70:
+  82FA3B70  807B0004             lwz r3,0x4(r27)
+LAB_82fa3b74:
+  82FA3B74  382100A0             addi r1,r1,0xa0
+  82FA3B78  4817DEA0             b 0x83121a18
 
-; 82FA3B80  Use  (line unknown)
+; 82FA3B80  ?Use@CMemShare@vt@Identity@@QAAPAEPAE@Z  (line unknown)
   82FA3B80  7D8802A6             mfspr r12,LR
   82FA3B84  9181FFF8             stw r12,-0x8(r1)
   82FA3B88  FBC1FFE8             std r30,-0x18(r1)

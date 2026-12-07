@@ -2,59 +2,80 @@
 
 // 82B96E20  ?GetVolume@CX2Voice@XAUDIO2@@UAAXPAM@Z  (line unknown)
 
-void _GetVolume_CX2Voice_XAUDIO2__UAAXPAM_Z(void)
+void _GetVolume_CX2Voice_XAUDIO2__UAAXPAM_Z(undefined8 param_1,undefined4 *param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  int iVar1;
+  
+  iVar1 = __savegprlr_29();
+  (**(code **)(*(int *)(iVar1 + 4) + 8))(iVar1 + 4);
+  *param_2 = *(undefined4 *)(iVar1 + 0x70);
+  (**(code **)(*(int *)(iVar1 + 4) + 0x14))(iVar1 + 4);
+  __restgprlr_29();
+  return;
 }
 
 
 // 82B96E70  ??3@YAXPAX@Z  (line unknown)
+// global DAT_84f03878 register:0000004c HighGlobal int (4)
 
 void __3_YAXPAX_Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  uint uVar1;
+  int *piVar2;
+  int iVar3;
+  int iVar4;
+  
+  iVar3 = __savegprlr_27();
+  uVar1 = *(uint *)(iVar3 + -8);
+  iVar3 = iVar3 - *(int *)(iVar3 + -4);
+  iVar4 = *(int *)(*(int *)(iVar3 + -8) + 4) + -8;
+  RtlEnterCriticalSection(0xffffffff84f038bc);
+  piVar2 = *(int **)(iVar3 + -8);
+  trapWord(6,(ulonglong)(uint)piVar2[1],0);
+  piVar2[2] = 1 << ((uint)((iVar3 + -8) - *piVar2) / (uint)piVar2[1] & 0x3f) ^ piVar2[2];
+  RtlLeaveCriticalSection(0xffffffff84f038bc);
+  iVar3 = (uVar1 & 0x1fff) * 4;
+  DAT_84f03878 = DAT_84f03878 - iVar4;
+  *(int *)(&DAT_84f0387c + iVar3) = *(int *)(&DAT_84f0387c + iVar3) - iVar4;
+  __restgprlr_27();
+  return;
 }
 
 
-// 82B96F08  ConvertToXAudio2Error  (line unknown)
+// 82B96F08  ?ConvertToXAudio2Error@XAUDIO2@@YAXAAJ@Z  (line unknown)
 
-/* void __cdecl XAUDIO2::ConvertToXAudio2Error(long &) */
-
-void XAUDIO2::ConvertToXAudio2Error(long *param_1)
+void _ConvertToXAudio2Error_XAUDIO2__YAXAAJ_Z(uint *param_1)
 
 {
-  uint uVar1;
-  ulonglong uVar2;
-  long lVar3;
+  ulonglong uVar1;
+  uint uVar2;
   
-  uVar1 = *param_1;
-  if (uVar1 == 0) {
+  uVar2 = *param_1;
+  if (uVar2 == 0) {
     return;
   }
-  if (uVar1 == 0x8007000e) {
+  if (uVar2 == 0x8007000e) {
     return;
   }
-  if (uVar1 == 0x80004001) {
+  if (uVar2 == 0x80004001) {
     return;
   }
-  if (((int)uVar1 >> 0x10 & 0x1fffU) == 0x896) {
+  if (((int)uVar2 >> 0x10 & 0x1fffU) == 0x896) {
     return;
   }
-  uVar2 = (ulonglong)uVar1 + 0x7787ff88;
-  if (((uVar2 == 0) || ((uVar2 & 0xffffffff) == 0x1e)) || ((uVar2 & 0xffffffff) == 0xfff89)) {
-    lVar3 = -0x7769fffc;
+  uVar1 = (ulonglong)uVar2 + 0x7787ff88;
+  if (((uVar1 == 0) || ((uVar1 & 0xffffffff) == 0x1e)) || ((uVar1 & 0xffffffff) == 0xfff89)) {
+    uVar2 = 0x88960004;
   }
   else {
-    if ((uVar2 & 0xffffffff) != 0x1eff89) {
+    if ((uVar1 & 0xffffffff) != 0x1eff89) {
       return;
     }
-    lVar3 = -0x7769fffd;
+    uVar2 = 0x88960003;
   }
-  *param_1 = lVar3;
+  *param_1 = uVar2;
   return;
 }
 
@@ -73,35 +94,32 @@ void _SetFilterParameters_CMixMatrix_XAUDIO2__QAAJPBUXAUDIO2_FILTER_PARAMETERS__
 }
 
 
-// 82B97010  GetFilterParameters  (line unknown)
+// 82B97010  ?GetFilterParameters@CMixMatrix@XAUDIO2@@QAAXPAUXAUDIO2_FILTER_PARAMETERS@@@Z  (line unknown)
 
-/* public: void __cdecl XAUDIO2::CMixMatrix::GetFilterParameters(struct XAUDIO2_FILTER_PARAMETERS *)
-    */
-
-void __thiscall
-XAUDIO2::CMixMatrix::GetFilterParameters(CMixMatrix *this,XAUDIO2_FILTER_PARAMETERS *param_1)
+void * _GetFilterParameters_CMixMatrix_XAUDIO2__QAAXPAUXAUDIO2_FILTER_PARAMETERS___Z
+                 (undefined4 *param_1,void *param_2)
 
 {
-  (**(code **)(**(int **)this + 0xc))
-            (*(int **)this,0,*(undefined4 *)(this + 0x18),
-             ((longlong)*(int *)(this + 8) * (longlong)*(int *)(this + 4) + 3U & 0x3fffffff) << 2);
-  memcpy(param_1,*(void **)(this + 0x18),0xc);
-  return;
+  void *pvVar1;
+  
+  (**(code **)(*(int *)*param_1 + 0xc))
+            ((int *)*param_1,0,param_1[6],
+             ((longlong)(int)param_1[2] * (longlong)(int)param_1[1] + 3U & 0x3fffffff) << 2);
+  pvVar1 = memcpy(param_2,(void *)param_1[6],0xc);
+  return pvVar1;
 }
 
 
-// 82B97088  IsSourceVoice  (line unknown)
+// 82B97088  ?IsSourceVoice@CX2Voice@XAUDIO2@@IBAHXZ  (line unknown)
 
-/* protected: int __cdecl XAUDIO2::CX2Voice::IsSourceVoice(void)const  */
-
-int __thiscall XAUDIO2::CX2Voice::IsSourceVoice(CX2Voice *this)
+undefined8 _IsSourceVoice_CX2Voice_XAUDIO2__IBAHXZ(int *param_1)
 
 {
   int iVar1;
   
-  iVar1 = (**(code **)(*(int *)this + 0x54))();
-  if (((iVar1 != 0) && (iVar1 = (**(code **)(*(int *)this + 0x54))(this), iVar1 != 1)) &&
-     (iVar1 = (**(code **)(*(int *)this + 0x54))(this), iVar1 != 2)) {
+  iVar1 = (**(code **)(*param_1 + 0x54))();
+  if (((iVar1 != 0) && (iVar1 = (**(code **)(*param_1 + 0x54))(param_1), iVar1 != 1)) &&
+     (iVar1 = (**(code **)(*param_1 + 0x54))(param_1), iVar1 != 2)) {
     return 0;
   }
   return 1;
@@ -110,11 +128,45 @@ int __thiscall XAUDIO2::CX2Voice::IsSourceVoice(CX2Voice *this)
 
 // 82B97108  ?StartBaseVoice@CX2Voice@XAUDIO2@@IAAJI@Z  (line unknown)
 
-void _StartBaseVoice_CX2Voice_XAUDIO2__IAAJI_Z(void)
+void _StartBaseVoice_CX2Voice_XAUDIO2__IAAJI_Z(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined4 *puVar1;
+  int iVar2;
+  int iVar3;
+  int iVar4;
+  int *piVar5;
+  
+  iVar2 = __savegprlr_29();
+  piVar5 = *(int **)(iVar2 + 0x44);
+  iVar3 = 0;
+  iVar4 = 0;
+  if (piVar5 != (int *)0x0) {
+    do {
+      if (iVar4 < 0) goto LAB_82b971c0;
+      if (piVar5 == (int *)0x0) {
+        iVar4 = 0;
+      }
+      else {
+        iVar4 = *piVar5;
+        piVar5 = (int *)piVar5[1];
+      }
+      iVar3 = (*(code *)**(undefined4 **)**(undefined4 **)(iVar4 + 8))
+                        ((undefined4 *)**(undefined4 **)(iVar4 + 8),param_2);
+      iVar4 = iVar3;
+    } while (piVar5 != (int *)0x0);
+    if (iVar3 < 0) goto LAB_82b971c0;
+  }
+  puVar1 = *(undefined4 **)(iVar2 + 0xa8);
+  if (puVar1 != (undefined4 *)0x0) {
+    iVar3 = (**(code **)*puVar1)(puVar1,param_2);
+  }
+  if ((-1 < iVar3) && (*(int *)(iVar2 + 0x58) != 0)) {
+    _Start_CX2EffectChain_XAUDIO2__QAAJI_Z(*(int *)(iVar2 + 0x58),param_2);
+  }
+LAB_82b971c0:
+  __restgprlr_29();
+  return;
 }
 
 
@@ -134,140 +186,203 @@ void _GetVoiceDetails_CX2Voice_XAUDIO2__UAAXPAUXAUDIO2_VOICE_DETAILS___Z
 }
 
 
-// 82B97250  FindSendToVoice  (line unknown)
+// 82B97250  ?FindSendToVoice@CX2Voice@XAUDIO2@@AAAPAUCVoiceSend@12@PAUIXAudio2Voice@@@Z  (line unknown)
 
-/* private: struct XAUDIO2::CX2Voice::CVoiceSend * __cdecl XAUDIO2::CX2Voice::FindSendToVoice(struct
-   IXAudio2Voice *) */
-
-CVoiceSend * __thiscall XAUDIO2::CX2Voice::FindSendToVoice(CX2Voice *this,IXAudio2Voice *param_1)
+int _FindSendToVoice_CX2Voice_XAUDIO2__AAAPAUCVoiceSend_12_PAUIXAudio2Voice___Z
+              (int param_1,int param_2)
 
 {
-  undefined4 *puVar1;
-  CVoiceSend *pCVar2;
+  int iVar1;
+  int *piVar2;
+  int iVar3;
   
-  if (param_1 != (IXAudio2Voice *)0x0) {
-    puVar1 = *(undefined4 **)(this + 0x44);
-    if (puVar1 == (undefined4 *)0x0) {
-      return (CVoiceSend *)0x0;
+  iVar1 = 0;
+  if (param_2 != 0) {
+    piVar2 = *(int **)(param_1 + 0x44);
+    if (piVar2 == (int *)0x0) {
+      return iVar1;
     }
     while( true ) {
-      if (puVar1 == (undefined4 *)0x0) {
-        pCVar2 = (CVoiceSend *)0x0;
+      if (piVar2 == (int *)0x0) {
+        iVar3 = 0;
       }
       else {
-        pCVar2 = (CVoiceSend *)*puVar1;
-        puVar1 = (undefined4 *)puVar1[1];
+        iVar3 = *piVar2;
+        piVar2 = (int *)piVar2[1];
       }
-      if (*(IXAudio2Voice **)(pCVar2 + 4) == param_1 + 4) break;
-      if (puVar1 == (undefined4 *)0x0) {
-        return (CVoiceSend *)0x0;
+      if (*(int *)(iVar3 + 4) == param_2 + 4) break;
+      if (piVar2 == (int *)0x0) {
+        return iVar1;
       }
     }
-    return pCVar2;
+    return iVar3;
   }
-  if (*(int *)(this + 0x4c) == 1) {
-    if (*(undefined4 **)(this + 0x44) == (undefined4 *)0x0) {
-      return (CVoiceSend *)0x0;
+  if (*(int *)(param_1 + 0x4c) == 1) {
+    if (*(int **)(param_1 + 0x44) == (int *)0x0) {
+      return 0;
     }
-    return (CVoiceSend *)**(undefined4 **)(this + 0x44);
+    return **(int **)(param_1 + 0x44);
   }
-  return (CVoiceSend *)0x0;
+  return iVar1;
 }
 
 
 // 82B972D8  ?SetFilterParameters@CX2Voice@XAUDIO2@@UAAJPBUXAUDIO2_FILTER_PARAMETERS@@I@Z  (line unknown)
 
-void _SetFilterParameters_CX2Voice_XAUDIO2__UAAJPBUXAUDIO2_FILTER_PARAMETERS__I_Z(void)
+void _SetFilterParameters_CX2Voice_XAUDIO2__UAAJPBUXAUDIO2_FILTER_PARAMETERS__I_Z
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  int iVar2;
+  undefined8 uVar1;
+  
+  iVar2 = __savegprlr_28();
+  (**(code **)(*(int *)(iVar2 + 4) + 8))(iVar2 + 4);
+  uVar1 = (**(code **)(**(int **)(iVar2 + 0xac) + 8))(*(int **)(iVar2 + 0xac),0,param_3,param_2,0xc)
+  ;
+  (**(code **)(*(int *)(iVar2 + 4) + 0x14))(iVar2 + 4);
+  __restgprlr_28(uVar1);
+  return;
 }
 
 
 // 82B97350  ?GetFilterParameters@CX2Voice@XAUDIO2@@UAAXPAUXAUDIO2_FILTER_PARAMETERS@@@Z  (line unknown)
 
-void _GetFilterParameters_CX2Voice_XAUDIO2__UAAXPAUXAUDIO2_FILTER_PARAMETERS___Z(void)
+void _GetFilterParameters_CX2Voice_XAUDIO2__UAAXPAUXAUDIO2_FILTER_PARAMETERS___Z
+               (undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  int iVar1;
+  
+  iVar1 = __savegprlr_29();
+  (**(code **)(*(int *)(iVar1 + 4) + 8))(iVar1 + 4);
+  (**(code **)(**(int **)(iVar1 + 0xac) + 0xc))(*(int **)(iVar1 + 0xac),0,param_2,0xc);
+  (**(code **)(*(int *)(iVar1 + 4) + 0x14))(iVar1 + 4);
+  __restgprlr_29();
+  return;
 }
 
 
 // 82B973B8  ?SetOutputFilterParameters@CX2Voice@XAUDIO2@@UAAJPAUIXAudio2Voice@@PBUXAUDIO2_FILTER_PARAMETERS@@I@Z  (line unknown)
 
 void _SetOutputFilterParameters_CX2Voice_XAUDIO2__UAAJPAUIXAudio2Voice__PBUXAUDIO2_FILTER_PARAMETERS__I_Z
-               (void)
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  int iVar2;
+  int iVar3;
+  undefined8 uVar1;
+  
+  iVar2 = __savegprlr_27();
+  (**(code **)(*(int *)(iVar2 + 4) + 8))(iVar2 + 4);
+  iVar3 = _FindSendToVoice_CX2Voice_XAUDIO2__AAAPAUCVoiceSend_12_PAUIXAudio2Voice___Z(iVar2,param_2)
+  ;
+  uVar1 = _SetFilterParameters_CMixMatrix_XAUDIO2__QAAJPBUXAUDIO2_FILTER_PARAMETERS__I_Z
+                    (*(undefined4 *)(iVar3 + 8),param_3,param_4);
+  (**(code **)(*(int *)(iVar2 + 4) + 0x14))(iVar2 + 4);
+  __restgprlr_27(uVar1);
+  return;
 }
 
 
 // 82B97430  ?GetOutputFilterParameters@CX2Voice@XAUDIO2@@UAAXPAUIXAudio2Voice@@PAUXAUDIO2_FILTER_PARAMETERS@@@Z  (line unknown)
 
 void _GetOutputFilterParameters_CX2Voice_XAUDIO2__UAAXPAUIXAudio2Voice__PAUXAUDIO2_FILTER_PARAMETERS___Z
-               (void)
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  int iVar1;
+  int iVar2;
+  
+  iVar1 = __savegprlr_28();
+  (**(code **)(*(int *)(iVar1 + 4) + 8))(iVar1 + 4);
+  iVar2 = _FindSendToVoice_CX2Voice_XAUDIO2__AAAPAUCVoiceSend_12_PAUIXAudio2Voice___Z(iVar1,param_2)
+  ;
+  _GetFilterParameters_CMixMatrix_XAUDIO2__QAAXPAUXAUDIO2_FILTER_PARAMETERS___Z
+            (*(undefined4 *)(iVar2 + 8),param_3);
+  (**(code **)(*(int *)(iVar1 + 4) + 0x14))(iVar1 + 4);
+  __restgprlr_28();
+  return;
 }
 
 
 // 82B97498  ?SetChannelVolumes@CX2Voice@XAUDIO2@@UAAJIPBMI@Z  (line unknown)
 
-void _SetChannelVolumes_CX2Voice_XAUDIO2__UAAJIPBMI_Z(void)
+void _SetChannelVolumes_CX2Voice_XAUDIO2__UAAJIPBMI_Z
+               (undefined8 param_1,ulonglong param_2,undefined8 param_3,undefined8 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  int *piVar2;
+  longlong lVar1;
+  int *piVar3;
+  
+  piVar2 = (int *)__savegprlr_27();
+  piVar3 = piVar2 + 1;
+  (**(code **)(piVar2[1] + 8))(piVar3);
+  lVar1 = (**(code **)(*piVar2 + 100))(piVar2,param_2,param_3,param_4);
+  if (-1 < lVar1) {
+    memcpy((void *)piVar2[0x1d],(void *)param_3,(size_t)((param_2 & 0xffffffff) << 2));
+  }
+  (**(code **)(*piVar3 + 0x14))(piVar3);
+  __restgprlr_27(lVar1);
+  return;
 }
 
 
 // 82B97528  ?GetChannelVolumes@CX2Voice@XAUDIO2@@UAAXIPAM@Z  (line unknown)
 
-void _GetChannelVolumes_CX2Voice_XAUDIO2__UAAXIPAM_Z(void)
+void _GetChannelVolumes_CX2Voice_XAUDIO2__UAAXIPAM_Z
+               (undefined8 param_1,ulonglong param_2,void *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  int iVar1;
+  
+  iVar1 = __savegprlr_28();
+  (**(code **)(*(int *)(iVar1 + 4) + 8))(iVar1 + 4);
+  memcpy(param_3,*(void **)(iVar1 + 0x74),(size_t)((param_2 & 0xffffffff) << 2));
+  (**(code **)(*(int *)(iVar1 + 4) + 0x14))(iVar1 + 4);
+  __restgprlr_28();
+  return;
 }
 
 
 // 82B97588  ?GetOutputMatrix@CX2Voice@XAUDIO2@@UAAXPAUIXAudio2Voice@@IIPAM@Z  (line unknown)
 
-void _GetOutputMatrix_CX2Voice_XAUDIO2__UAAXPAUIXAudio2Voice__IIPAM_Z(void)
+void _GetOutputMatrix_CX2Voice_XAUDIO2__UAAXPAUIXAudio2Voice__IIPAM_Z
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+               void *param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  int iVar1;
+  int iVar2;
+  
+  iVar1 = __savegprlr_28();
+  (**(code **)(*(int *)(iVar1 + 4) + 8))(iVar1 + 4);
+  iVar2 = _FindSendToVoice_CX2Voice_XAUDIO2__AAAPAUCVoiceSend_12_PAUIXAudio2Voice___Z(iVar1,param_2)
+  ;
+  iVar2 = *(int *)(iVar2 + 8);
+  memcpy(param_5,*(void **)(iVar2 + 0x14),*(int *)(iVar2 + 8) * *(int *)(iVar2 + 4) * 4);
+  (**(code **)(*(int *)(iVar1 + 4) + 0x14))(iVar1 + 4);
+  __restgprlr_28();
+  return;
 }
 
 
-// 82B97608  CreateLeapFilter  (line unknown)
+// 82B97608  ?CreateLeapFilter@CX2Voice@XAUDIO2@@IBAJPAUIUnknown@@PAUILeapFilter@@HHIPAPAU4@@Z  (line unknown)
 
-/* protected: long __cdecl XAUDIO2::CX2Voice::CreateLeapFilter(struct IUnknown *,struct ILeapFilter
-   *,int,int,unsigned int,struct ILeapFilter * *)const  */
-
-long __thiscall
-XAUDIO2::CX2Voice::CreateLeapFilter
-          (CX2Voice *this,IUnknown *param_1,ILeapFilter *param_2,int param_3,int param_4,
-          uint param_5,ILeapFilter **param_6)
+undefined4
+_CreateLeapFilter_CX2Voice_XAUDIO2__IBAJPAUIUnknown__PAUILeapFilter__HHIPAPAU4__Z
+          (int param_1,undefined8 param_2,undefined8 param_3,undefined4 param_4,undefined4 param_5)
 
 {
-  int iStack0000002c;
-  int iStack00000034;
-  long local_10 [4];
+  undefined4 uStack0000002c;
+  undefined4 uStack00000034;
+  undefined4 local_10 [4];
   
-  iStack0000002c = param_3;
-  iStack00000034 = param_4;
-  local_10[0] = (**(code **)(**(int **)(*(int *)(this + 0x54) + 0xb4) + 0x28))
-                          (*(int **)(*(int *)(this + 0x54) + 0xb4),param_1,param_2,1,
-                           &stack0x0000002c,1,&stack0x00000034,param_5);
-  ConvertToXAudio2Error(local_10);
+  uStack0000002c = param_4;
+  uStack00000034 = param_5;
+  local_10[0] = (**(code **)(**(int **)(*(int *)(param_1 + 0x54) + 0xb4) + 0x28))();
+  _ConvertToXAudio2Error_XAUDIO2__YAXAAJ_Z(local_10);
   return local_10[0];
 }
 
@@ -275,119 +390,140 @@ XAUDIO2::CX2Voice::CreateLeapFilter
 // 82B97678  ?CreateFilterMixer@CX2Voice@XAUDIO2@@IBAJW4EMixOverwriteFlag@12@W4EMixTargetAlignment@12@IPAUILeapFilter@@HHPAPAU5@@Z  (line unknown)
 
 void _CreateFilterMixer_CX2Voice_XAUDIO2__IBAJW4EMixOverwriteFlag_12_W4EMixTargetAlignment_12_IPAUILeapFilter__HHPAPAU5__Z
-               (void)
+               (undefined8 param_1,undefined4 param_2,undefined4 param_3,ulonglong param_4,
+               undefined8 param_5,undefined4 param_6,undefined4 param_7)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_25();
+  int *piVar1;
+  int iVar3;
+  ulonglong uVar2;
+  undefined4 in_stack_0000003c;
+  undefined4 in_stack_00000044;
+  int *local_60;
+  int *local_5c;
+  uint local_58 [2];
+  uint local_50;
+  uint local_4c;
+  uint local_48;
+  
+  iVar3 = __savegprlr_25();
+  local_60 = (int *)0x0;
+  in_stack_0000003c = param_6;
+  in_stack_00000044 = param_7;
+  uVar2 = CreateAudioFilterMatrixMix(&local_60);
+  if (-1 < (int)uVar2) {
+    local_5c = (int *)0x0;
+    local_50 = (uint)LZCOUNT(param_2) >> 5;
+    local_4c = (uint)LZCOUNT(param_3) >> 5;
+    local_48 = (uint)((param_4 & 0xffffffff) >> 7) & 1;
+    (**(code **)*local_60)(local_60,0xffffffff821ec290,&local_5c);
+    (**(code **)(*local_5c + 0x18))(local_5c,&local_50,0xc);
+    (**(code **)(*local_5c + 8))();
+    piVar1 = *(int **)(*(int *)(iVar3 + 0x54) + 0xb4);
+    local_58[0] = (**(code **)(*piVar1 + 0x28))
+                            (piVar1,local_60,param_5,1,&stack0x0000003c,1,&stack0x00000044,0);
+    _ConvertToXAudio2Error_XAUDIO2__YAXAAJ_Z(local_58);
+    (**(code **)(*local_60 + 8))();
+    uVar2 = (ulonglong)local_58[0];
+  }
+  __restgprlr_25(uVar2);
+  return;
 }
 
 
-// 82B977A0  RemoveHead  (line unknown)
+// 82B977A0  ?RemoveHead@?$CPointerList@UCVoiceSend@CX2Voice@XAUDIO2@@$00$0PPPPPPPP@$0A@@@QAAPAUCVoiceSend@CX2Voice@XAUDIO2@@XZ  (line unknown)
 
-/* public: struct XAUDIO2::CX2Voice::CVoiceSend * __cdecl CPointerList<struct
-   XAUDIO2::CX2Voice::CVoiceSend,1,4294967295,0>::RemoveHead(void) */
-
-CVoiceSend * __thiscall
-CPointerList<XAUDIO2::CX2Voice::CVoiceSend,1,4294967295,0>::RemoveHead
-          (CPointerList<XAUDIO2::CX2Voice::CVoiceSend,1,4294967295,0> *this)
+undefined4
+_RemoveHead___CPointerList_UCVoiceSend_CX2Voice_XAUDIO2___00_0PPPPPPPP__0A___QAAPAUCVoiceSend_CX2Voice_XAUDIO2__XZ
+          (int *param_1)
 
 {
   undefined4 *puVar1;
   int iVar2;
-  CVoiceSend *pCVar3;
+  undefined4 uVar3;
   
-  puVar1 = *(undefined4 **)(this + 0x18);
+  puVar1 = (undefined4 *)param_1[6];
   if (puVar1 != (undefined4 *)0x0) {
     iVar2 = puVar1[1];
-    pCVar3 = (CVoiceSend *)*puVar1;
-    *(int *)(this + 0x18) = iVar2;
+    uVar3 = *puVar1;
+    param_1[6] = iVar2;
     if (iVar2 == 0) {
-      *(undefined4 *)(this + 0x1c) = 0;
+      param_1[7] = 0;
     }
     else {
       *(undefined4 *)(iVar2 + 8) = 0;
     }
-    puVar1[1] = *(undefined4 *)this;
-    *(undefined4 **)this = puVar1;
-    *(int *)(this + 0x20) = *(int *)(this + 0x20) + -1;
-    return pCVar3;
+    puVar1[1] = *param_1;
+    *param_1 = (int)puVar1;
+    param_1[8] = param_1[8] + -1;
+    return uVar3;
   }
-  return (CVoiceSend *)0x0;
+  return 0;
 }
 
 
-// 82B97800  RemoveTail  (line unknown)
+// 82B97800  ?RemoveTail@?$CPointerList@UCVoiceSend@CX2Voice@XAUDIO2@@$00$0PPPPPPPP@$0A@@@QAAPAUCVoiceSend@CX2Voice@XAUDIO2@@XZ  (line unknown)
 
-/* public: struct XAUDIO2::CX2Voice::CVoiceSend * __cdecl CPointerList<struct
-   XAUDIO2::CX2Voice::CVoiceSend,1,4294967295,0>::RemoveTail(void) */
-
-CVoiceSend * __thiscall
-CPointerList<XAUDIO2::CX2Voice::CVoiceSend,1,4294967295,0>::RemoveTail
-          (CPointerList<XAUDIO2::CX2Voice::CVoiceSend,1,4294967295,0> *this)
+undefined4
+_RemoveTail___CPointerList_UCVoiceSend_CX2Voice_XAUDIO2___00_0PPPPPPPP__0A___QAAPAUCVoiceSend_CX2Voice_XAUDIO2__XZ
+          (int *param_1)
 
 {
   undefined4 *puVar1;
   int iVar2;
-  CVoiceSend *pCVar3;
+  undefined4 uVar3;
   
-  puVar1 = *(undefined4 **)(this + 0x1c);
+  puVar1 = (undefined4 *)param_1[7];
   if (puVar1 != (undefined4 *)0x0) {
     iVar2 = puVar1[2];
-    pCVar3 = (CVoiceSend *)*puVar1;
-    *(int *)(this + 0x1c) = iVar2;
+    uVar3 = *puVar1;
+    param_1[7] = iVar2;
     if (iVar2 == 0) {
-      *(undefined4 *)(this + 0x18) = 0;
+      param_1[6] = 0;
     }
     else {
       *(undefined4 *)(iVar2 + 4) = 0;
     }
-    puVar1[1] = *(undefined4 *)this;
-    *(undefined4 **)this = puVar1;
-    *(int *)(this + 0x20) = *(int *)(this + 0x20) + -1;
-    return pCVar3;
+    puVar1[1] = *param_1;
+    *param_1 = (int)puVar1;
+    param_1[8] = param_1[8] + -1;
+    return uVar3;
   }
-  return (CVoiceSend *)0x0;
+  return 0;
 }
 
 
-// 82B97860  AcquireNode  (line unknown)
+// 82B97860  ?AcquireNode@?$CPointerList@UCVoiceSend@CX2Voice@XAUDIO2@@$00$0PPPPPPPP@$0A@@@AAAPAUNode@1@XZ  (line unknown)
 
-/* private: struct CPointerList<struct XAUDIO2::CX2Voice::CVoiceSend,1,4294967295,0>::Node * __cdecl
-   CPointerList<struct XAUDIO2::CX2Voice::CVoiceSend,1,4294967295,0>::AcquireNode(void) */
-
-Node * __thiscall
-CPointerList<XAUDIO2::CX2Voice::CVoiceSend,1,4294967295,0>::AcquireNode
-          (CPointerList<XAUDIO2::CX2Voice::CVoiceSend,1,4294967295,0> *this)
+int _AcquireNode___CPointerList_UCVoiceSend_CX2Voice_XAUDIO2___00_0PPPPPPPP__0A___AAAPAUNode_1_XZ
+              (int *param_1)
 
 {
   bool bVar1;
   int iVar2;
-  undefined4 *puVar3;
-  Node *pNVar4;
+  int *piVar3;
   
   bVar1 = false;
-  if ((*(uint *)(this + 0x24) < *(uint *)(this + 0x20)) &&
-     (iVar2 = KeGetCurrentProcessType(), iVar2 != 2)) {
+  if (((uint)param_1[9] < (uint)param_1[8]) && (iVar2 = KeGetCurrentProcessType(), iVar2 != 2)) {
     bVar1 = true;
   }
-  if (((*(int *)this == 0) || (bVar1)) &&
-     (puVar3 = (undefined4 *)_New_CMemoryHelper__AAAPAXIII_Z(0xffffffff84f03868,0x10,0x20970000,0),
-     puVar3 != (undefined4 *)0x0)) {
-    puVar3[2] = *(undefined4 *)this;
-    *(undefined4 **)this = puVar3 + 1;
-    *puVar3 = *(undefined4 *)(this + 4);
-    *(undefined4 **)(this + 4) = puVar3;
-    *(int *)(this + 0x24) = *(int *)(this + 0x24) + 1;
+  if (((*param_1 == 0) || (bVar1)) &&
+     (piVar3 = (int *)_New_CMemoryHelper__AAAPAXIII_Z(0xffffffff84f03868,0x10,0x20970000,0),
+     piVar3 != (int *)0x0)) {
+    piVar3[2] = *param_1;
+    *param_1 = (int)(piVar3 + 1);
+    *piVar3 = param_1[1];
+    param_1[1] = (int)piVar3;
+    param_1[9] = param_1[9] + 1;
   }
-  pNVar4 = *(Node **)this;
-  if (pNVar4 == (Node *)0x0) {
-    pNVar4 = (Node *)0x0;
+  iVar2 = *param_1;
+  if (iVar2 == 0) {
+    iVar2 = 0;
   }
   else {
-    *(undefined4 *)this = *(undefined4 *)(pNVar4 + 4);
+    *param_1 = *(int *)(iVar2 + 4);
   }
-  return pNVar4;
+  return iVar2;
 }
 
 
@@ -431,75 +567,65 @@ _SetMixLevels_CMixMatrix_XAUDIO2__QAAJIIPBMI_Z
 }
 
 
-// 82B979E0  RemoveAt  (line unknown)
+// 82B979E0  ?RemoveAt@?$CPointerList@VCX2Voice@XAUDIO2@@$00$0PPPPPPPP@$0A@@@QAAPAVCX2Voice@XAUDIO2@@PAX@Z  (line unknown)
 
-/* public: class XAUDIO2::CX2Voice * __cdecl CPointerList<class
-   XAUDIO2::CX2Voice,1,4294967295,0>::RemoveAt(void *) */
-
-CX2Voice * __thiscall
-CPointerList<XAUDIO2::CX2Voice,1,4294967295,0>::RemoveAt
-          (CPointerList<XAUDIO2::CX2Voice,1,4294967295,0> *this,void *param_1)
+undefined4
+_RemoveAt___CPointerList_VCX2Voice_XAUDIO2___00_0PPPPPPPP__0A___QAAPAVCX2Voice_XAUDIO2__PAX_Z
+          (undefined4 *param_1,undefined4 *param_2)
 
 {
-  CX2Voice *pCVar1;
+  undefined4 uVar1;
   
-  pCVar1 = *(CX2Voice **)param_1;
-  if (param_1 == *(void **)(this + 0x18)) {
-    *(undefined4 *)(this + 0x18) = *(undefined4 *)((int)param_1 + 4);
+  uVar1 = *param_2;
+  if (param_2 == (undefined4 *)param_1[6]) {
+    param_1[6] = param_2[1];
   }
   else {
-    *(undefined4 *)(*(int *)((int)param_1 + 8) + 4) = *(undefined4 *)((int)param_1 + 4);
+    *(undefined4 *)(param_2[2] + 4) = param_2[1];
   }
-  if (param_1 == *(void **)(this + 0x1c)) {
-    *(undefined4 *)(this + 0x1c) = *(undefined4 *)((int)param_1 + 8);
+  if (param_2 == (undefined4 *)param_1[7]) {
+    param_1[7] = param_2[2];
   }
   else {
-    *(undefined4 *)(*(int *)((int)param_1 + 4) + 8) = *(undefined4 *)((int)param_1 + 8);
+    *(undefined4 *)(param_2[1] + 8) = param_2[2];
   }
-  *(undefined4 *)((int)param_1 + 4) = *(undefined4 *)this;
-  *(void **)this = param_1;
-  *(int *)(this + 0x20) = *(int *)(this + 0x20) + -1;
-  return pCVar1;
+  param_2[1] = *param_1;
+  *param_1 = param_2;
+  param_1[8] = param_1[8] + -1;
+  return uVar1;
 }
 
 
-// 82B97A50  AcquireNode  (line unknown)
+// 82B97A50  ?AcquireNode@?$CPointerList@VCX2Voice@XAUDIO2@@$00$0PPPPPPPP@$0A@@@AAAPAUNode@1@XZ  (line unknown)
 
-/* private: struct CPointerList<class XAUDIO2::CX2Voice,1,4294967295,0>::Node * __cdecl
-   CPointerList<class XAUDIO2::CX2Voice,1,4294967295,0>::AcquireNode(void) */
-
-Node * __thiscall
-CPointerList<XAUDIO2::CX2Voice,1,4294967295,0>::AcquireNode
-          (CPointerList<XAUDIO2::CX2Voice,1,4294967295,0> *this)
+int _AcquireNode___CPointerList_VCX2Voice_XAUDIO2___00_0PPPPPPPP__0A___AAAPAUNode_1_XZ(int *param_1)
 
 {
   bool bVar1;
   int iVar2;
-  undefined4 *puVar3;
-  Node *pNVar4;
+  int *piVar3;
   
   bVar1 = false;
-  if ((*(uint *)(this + 0x24) < *(uint *)(this + 0x20)) &&
-     (iVar2 = KeGetCurrentProcessType(), iVar2 != 2)) {
+  if (((uint)param_1[9] < (uint)param_1[8]) && (iVar2 = KeGetCurrentProcessType(), iVar2 != 2)) {
     bVar1 = true;
   }
-  if (((*(int *)this == 0) || (bVar1)) &&
-     (puVar3 = (undefined4 *)_New_CMemoryHelper__AAAPAXIII_Z(0xffffffff84f03868,0x10,0x20970000,0),
-     puVar3 != (undefined4 *)0x0)) {
-    puVar3[2] = *(undefined4 *)this;
-    *(undefined4 **)this = puVar3 + 1;
-    *puVar3 = *(undefined4 *)(this + 4);
-    *(undefined4 **)(this + 4) = puVar3;
-    *(int *)(this + 0x24) = *(int *)(this + 0x24) + 1;
+  if (((*param_1 == 0) || (bVar1)) &&
+     (piVar3 = (int *)_New_CMemoryHelper__AAAPAXIII_Z(0xffffffff84f03868,0x10,0x20970000,0),
+     piVar3 != (int *)0x0)) {
+    piVar3[2] = *param_1;
+    *param_1 = (int)(piVar3 + 1);
+    *piVar3 = param_1[1];
+    param_1[1] = (int)piVar3;
+    param_1[9] = param_1[9] + 1;
   }
-  pNVar4 = *(Node **)this;
-  if (pNVar4 == (Node *)0x0) {
-    pNVar4 = (Node *)0x0;
+  iVar2 = *param_1;
+  if (iVar2 == 0) {
+    iVar2 = 0;
   }
   else {
-    *(undefined4 *)this = *(undefined4 *)(pNVar4 + 4);
+    *param_1 = *(int *)(iVar2 + 4);
   }
-  return pNVar4;
+  return iVar2;
 }
 
 
@@ -540,91 +666,277 @@ void _DestroyVoice_CX2Voice_XAUDIO2__UAAXXZ(int *param_1)
 
 // 82B97CA8  ?EnableEffect@CX2Voice@XAUDIO2@@UAAJII@Z  (line unknown)
 
-void _EnableEffect_CX2Voice_XAUDIO2__UAAJII_Z(void)
+void _EnableEffect_CX2Voice_XAUDIO2__UAAJII_Z
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  int iVar2;
+  undefined8 uVar1;
+  
+  iVar2 = __savegprlr_29();
+  (**(code **)(*(int *)(*(int *)(iVar2 + 0x54) + 0x2c) + 8))(*(int *)(iVar2 + 0x54) + 0x2c);
+  uVar1 = _EnableEffect_CX2EffectChain_XAUDIO2__QAAJII_Z
+                    (*(undefined4 *)(iVar2 + 0x58),param_2,param_3);
+  (**(code **)(*(int *)(*(int *)(iVar2 + 0x54) + 0x2c) + 0x14))(*(int *)(iVar2 + 0x54) + 0x2c);
+  __restgprlr_29(uVar1);
+  return;
 }
 
 
 // 82B97D10  ?DisableEffect@CX2Voice@XAUDIO2@@UAAJII@Z  (line unknown)
 
-void _DisableEffect_CX2Voice_XAUDIO2__UAAJII_Z(void)
+void _DisableEffect_CX2Voice_XAUDIO2__UAAJII_Z
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  int iVar2;
+  undefined8 uVar1;
+  
+  iVar2 = __savegprlr_29();
+  (**(code **)(*(int *)(*(int *)(iVar2 + 0x54) + 0x2c) + 8))(*(int *)(iVar2 + 0x54) + 0x2c);
+  uVar1 = _DisableEffect_CX2EffectChain_XAUDIO2__QAAJII_Z
+                    (*(undefined4 *)(iVar2 + 0x58),param_2,param_3);
+  (**(code **)(*(int *)(*(int *)(iVar2 + 0x54) + 0x2c) + 0x14))(*(int *)(iVar2 + 0x54) + 0x2c);
+  __restgprlr_29(uVar1);
+  return;
 }
 
 
 // 82B97D78  ?GetEffectState@CX2Voice@XAUDIO2@@UAAXIPAH@Z  (line unknown)
 
-void _GetEffectState_CX2Voice_XAUDIO2__UAAXIPAH_Z(void)
+void _GetEffectState_CX2Voice_XAUDIO2__UAAXIPAH_Z
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  int iVar1;
+  
+  iVar1 = __savegprlr_29();
+  (**(code **)(*(int *)(*(int *)(iVar1 + 0x54) + 0x2c) + 8))(*(int *)(iVar1 + 0x54) + 0x2c);
+  _GetEffectState_CX2EffectChain_XAUDIO2__QAAXIPAH_Z(*(undefined4 *)(iVar1 + 0x58),param_2,param_3);
+  (**(code **)(*(int *)(*(int *)(iVar1 + 0x54) + 0x2c) + 0x14))(*(int *)(iVar1 + 0x54) + 0x2c);
+  __restgprlr_29();
+  return;
 }
 
 
 // 82B97DD8  ?SetEffectParameters@CX2Voice@XAUDIO2@@UAAJIPBXII@Z  (line unknown)
 
-void _SetEffectParameters_CX2Voice_XAUDIO2__UAAJIPBXII_Z(void)
+void _SetEffectParameters_CX2Voice_XAUDIO2__UAAJIPBXII_Z
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+               undefined8 param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_26();
+  int iVar1;
+  undefined4 local_40 [16];
+  
+  iVar1 = __savegprlr_26();
+  (**(code **)(*(int *)(iVar1 + 4) + 8))(iVar1 + 4);
+  local_40[0] = _SetEffectParameters_CX2EffectChain_XAUDIO2__QAAJIPBXII_Z
+                          (*(undefined4 *)(iVar1 + 0x58),param_2,param_3,param_4,param_5);
+  _ConvertToXAudio2Error_XAUDIO2__YAXAAJ_Z(local_40);
+  (**(code **)(*(int *)(iVar1 + 4) + 0x14))(iVar1 + 4);
+  __restgprlr_26(local_40[0]);
+  return;
 }
 
 
 // 82B97E58  ?GetEffectParameters@CX2Voice@XAUDIO2@@UAAJIPAXI@Z  (line unknown)
 
-void _GetEffectParameters_CX2Voice_XAUDIO2__UAAJIPAXI_Z(void)
+void _GetEffectParameters_CX2Voice_XAUDIO2__UAAJIPAXI_Z
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  int iVar1;
+  undefined4 local_40 [16];
+  
+  iVar1 = __savegprlr_27();
+  (**(code **)(*(int *)(iVar1 + 4) + 8))(iVar1 + 4);
+  local_40[0] = _GetEffectParameters_CX2EffectChain_XAUDIO2__QAAJIPAXI_Z
+                          (*(undefined4 *)(iVar1 + 0x58),param_2,param_3,param_4);
+  _ConvertToXAudio2Error_XAUDIO2__YAXAAJ_Z(local_40);
+  (**(code **)(*(int *)(iVar1 + 4) + 0x14))(iVar1 + 4);
+  __restgprlr_27(local_40[0]);
+  return;
 }
 
 
 // 82B97ED0  ?InternalSetChannelVolumes@CX2Voice@XAUDIO2@@MAAJIPBMI@Z  (line unknown)
 
-void _InternalSetChannelVolumes_CX2Voice_XAUDIO2__MAAJIPBMI_Z(void)
+void _InternalSetChannelVolumes_CX2Voice_XAUDIO2__MAAJIPBMI_Z
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,ulonglong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_25();
+  int iVar1;
+  int iVar2;
+  undefined8 uVar3;
+  ulonglong uVar4;
+  int *piVar5;
+  
+  iVar1 = __savegprlr_25();
+  uVar3 = 0;
+  uVar4 = param_4;
+  if ((param_4 & 0xffffffff) == 0) {
+    uVar4 = 0x1337f001;
+  }
+  piVar5 = *(int **)(iVar1 + 0x44);
+  while (piVar5 != (int *)0x0) {
+    if (piVar5 == (int *)0x0) {
+      iVar2 = 0;
+    }
+    else {
+      iVar2 = *piVar5;
+      piVar5 = (int *)piVar5[1];
+    }
+    _SetSourceChannelLevels_CMixMatrix_XAUDIO2__QAAJIPBMI_Z
+              (*(undefined4 *)(iVar2 + 8),param_2,param_3,uVar4);
+  }
+  if ((param_4 & 0xffffffff) == 0) {
+    piVar5 = *(int **)(*(int *)(iVar1 + 0x54) + 0xb4);
+    uVar3 = (**(code **)(*piVar5 + 0x48))(piVar5,uVar4);
+  }
+  __restgprlr_25(uVar3);
+  return;
 }
 
 
 // 82B97F80  ?SetOutputMatrix@CX2Voice@XAUDIO2@@UAAJPAUIXAudio2Voice@@IIPBMI@Z  (line unknown)
 
-void _SetOutputMatrix_CX2Voice_XAUDIO2__UAAJPAUIXAudio2Voice__IIPBMI_Z(void)
+void _SetOutputMatrix_CX2Voice_XAUDIO2__UAAJPAUIXAudio2Voice__IIPBMI_Z
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+               undefined8 param_5,undefined8 param_6)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_25();
+  int iVar1;
+  int iVar2;
+  
+  iVar1 = __savegprlr_25();
+  (**(code **)(*(int *)(iVar1 + 4) + 8))(iVar1 + 4);
+  iVar2 = _FindSendToVoice_CX2Voice_XAUDIO2__AAAPAUCVoiceSend_12_PAUIXAudio2Voice___Z(iVar1,param_2)
+  ;
+  _SetMixLevels_CMixMatrix_XAUDIO2__QAAJIIPBMI_Z
+            (*(undefined4 *)(iVar2 + 8),param_3,param_4,param_5,param_6);
+  (**(code **)(*(int *)(iVar1 + 4) + 0x14))(iVar1 + 4);
+  __restgprlr_25(0);
+  return;
 }
 
 
 // 82B98000  ?SetOutputRate@CX2Voice@XAUDIO2@@MAAJI@Z  (line unknown)
 
-void _SetOutputRate_CX2Voice_XAUDIO2__MAAJI_Z(void)
+void _SetOutputRate_CX2Voice_XAUDIO2__MAAJI_Z(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_26();
+  int *piVar1;
+  undefined4 uVar2;
+  int iVar3;
+  undefined4 uVar4;
+  int *piVar5;
+  int iVar6;
+  ulonglong uVar7;
+  int *piVar8;
+  longlong lVar9;
+  int *local_50;
+  int *local_4c;
+  undefined4 local_48;
+  undefined4 local_44;
+  
+  piVar5 = (int *)__savegprlr_26();
+  lVar9 = 0;
+  if ((param_2 & 0xffffffff) == (ulonglong)(uint)piVar5[0x1a]) {
+    piVar1 = (int *)piVar5[0x2a];
+    if (piVar1 != (int *)0x0) {
+      (**(code **)(*piVar1 + 4))(piVar1,0,0x1337f001);
+      _AddToDestroyList_CX2Engine_XAUDIO2__QAAXPAUILeapFilter___Z(piVar5[0x15],piVar5[0x2a]);
+      piVar5[0x2a] = 0;
+      piVar5[0x29] = 0;
+    }
+  }
+  else {
+    if ((piVar5[0x29] == 0) || ((ulonglong)(uint)piVar5[0x1b] != (param_2 & 0xffffffff))) {
+      if (piVar5[0x16] == 0) {
+        uVar7 = (**(code **)(*piVar5 + 0x74))(piVar5);
+      }
+      else {
+        uVar7 = (ulonglong)*(uint *)(piVar5[0x16] + 4);
+      }
+      if ((int *)piVar5[0x16] == (int *)0x0) {
+        iVar6 = piVar5[0x19];
+      }
+      else {
+        iVar6 = *(int *)piVar5[0x16];
+      }
+      iVar6 = _GetBuffer_CLeapBufferPool_XAUDIO2__QAAPAVCLeapBuffer_2_W4EBufferType_2_III_Z
+                        ((ulonglong)(uint)piVar5[0x15] + 0x25c,0,iVar6,uVar7,param_2);
+      piVar5[0x29] = iVar6;
+      if (iVar6 != 0) goto LAB_82b980f0;
+      lVar9 = -0x7ff8fff2;
+    }
+    else {
+LAB_82b980f0:
+      piVar1 = (int *)piVar5[0x2a];
+      piVar8 = piVar5 + 0x2a;
+      if (piVar1 != (int *)0x0) {
+        (**(code **)(*piVar1 + 4))(piVar1,0,0x1337f001);
+        _AddToDestroyList_CX2Engine_XAUDIO2__QAAXPAUILeapFilter___Z(piVar5[0x15],*piVar8);
+        *piVar8 = 0;
+      }
+      local_50 = (int *)0x0;
+      lVar9 = CreateAudioSRC(&local_50);
+      if (-1 < lVar9) {
+        local_4c = (int *)0x0;
+        local_48 = 0x3f800000;
+        local_44 = 0x3f800000;
+        (**(code **)*local_50)(local_50,0xffffffff821ec290,&local_4c);
+        (**(code **)(*local_4c + 0x18))(local_4c,&local_48,8);
+        (**(code **)(*local_4c + 8))();
+        iVar6 = piVar5[0x16];
+        uVar2 = *(undefined4 *)(piVar5[0x29] + 4);
+        if (iVar6 == 0) {
+          iVar3 = piVar5[0x28];
+        }
+        else {
+          iVar3 = *(int *)(iVar6 + 8);
+        }
+        uVar4 = *(undefined4 *)(iVar3 + 4);
+        if (iVar6 == 0) {
+          uVar7 = (ulonglong)(uint)piVar5[0x2b];
+          if (uVar7 == 0) {
+            uVar7 = (**(code **)(*piVar5 + 0x70))(piVar5);
+          }
+        }
+        else {
+          uVar7 = (ulonglong)*(uint *)(iVar6 + 0xc);
+        }
+        lVar9 = _CreateLeapFilter_CX2Voice_XAUDIO2__IBAJPAUIUnknown__PAUILeapFilter__HHIPAPAU4__Z
+                          (piVar5,local_50,uVar7,uVar4,uVar2,0,piVar8);
+        (**(code **)(*local_50 + 8))(local_50);
+        if (-1 < (int)lVar9) {
+          if (piVar5[10] != 1) {
+            lVar9 = (*(code *)**(undefined4 **)*piVar8)((undefined4 *)*piVar8,0x1337f001);
+          }
+          if (-1 < (int)lVar9) goto LAB_82b98294;
+        }
+      }
+    }
+    if (piVar5[0x2a] != 0) {
+      _AddToDestroyList_CX2Engine_XAUDIO2__QAAXPAUILeapFilter___Z(piVar5[0x15]);
+      piVar5[0x2a] = 0;
+    }
+    piVar5[0x29] = 0;
+    if ((int)lVar9 < 0) goto LAB_82b98298;
+  }
+LAB_82b98294:
+  piVar5[0x1b] = (int)param_2;
+LAB_82b98298:
+  __restgprlr_26(lVar9);
+  return;
 }
 
 
-// 82B982A8  NotifyNewTargetVolume  (line unknown)
+// 82B982A8  ?NotifyNewTargetVolume@CX2Voice@XAUDIO2@@ABAXPAV12@I@Z  (line unknown)
 
-/* private: void __cdecl XAUDIO2::CX2Voice::NotifyNewTargetVolume(class XAUDIO2::CX2Voice *,unsigned
-   int)const  */
-
-void __thiscall
-XAUDIO2::CX2Voice::NotifyNewTargetVolume(CX2Voice *this,CX2Voice *param_1,uint param_2)
+void _NotifyNewTargetVolume_CX2Voice_XAUDIO2__ABAXPAV12_I_Z
+               (int param_1,int param_2,undefined8 param_3)
 
 {
   float fVar1;
@@ -632,7 +944,7 @@ XAUDIO2::CX2Voice::NotifyNewTargetVolume(CX2Voice *this,CX2Voice *param_1,uint p
   int iVar3;
   int *piVar4;
   
-  piVar4 = *(int **)(this + 0x44);
+  piVar4 = *(int **)(param_1 + 0x44);
   do {
     if (piVar4 == (int *)0x0) {
       return;
@@ -644,104 +956,127 @@ XAUDIO2::CX2Voice::NotifyNewTargetVolume(CX2Voice *this,CX2Voice *param_1,uint p
       iVar3 = *piVar4;
       piVar4 = (int *)piVar4[1];
     }
-  } while (*(CX2Voice **)(iVar3 + 4) != param_1);
+  } while (*(int *)(iVar3 + 4) != param_2);
   iVar2 = *(int *)(iVar3 + 8);
-  fVar1 = *(float *)(*(CX2Voice **)(iVar3 + 4) + 0x70);
+  fVar1 = *(float *)(*(int *)(iVar3 + 4) + 0x70);
   if (*(float *)(iVar2 + 0x10) == fVar1) {
     return;
   }
   *(float *)(iVar2 + 0x10) = fVar1;
-  _ApplyNewLevels_CMixMatrix_XAUDIO2__QAAJI_Z(iVar2,param_2);
+  _ApplyNewLevels_CMixMatrix_XAUDIO2__QAAJI_Z(iVar2,param_3);
   return;
 }
 
 
 // 82B98308  ?Initialize@CVoiceSend@CX2Voice@XAUDIO2@@QAAJIPAV23@PAUILeapFilter@@I@Z  (line unknown)
 
-void _Initialize_CVoiceSend_CX2Voice_XAUDIO2__QAAJIPAV23_PAUILeapFilter__I_Z(void)
+void _Initialize_CVoiceSend_CX2Voice_XAUDIO2__QAAJIPAV23_PAUILeapFilter__I_Z
+               (undefined8 param_1,undefined4 param_2,int param_3,undefined8 param_4,
+               undefined8 param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  undefined4 *puVar2;
+  ulonglong uVar1;
+  int iVar3;
+  longlong lVar4;
+  
+  puVar2 = (undefined4 *)__savegprlr_28();
+  puVar2[1] = param_3;
+  *puVar2 = param_2;
+  uVar1 = _New_CMemoryHelper__AAAPAXIII_Z(0xffffffff84f03868,0x1c,0x20970005,0);
+  if ((uVar1 & 0xffffffff) == 0) {
+    iVar3 = 0;
+  }
+  else {
+    iVar3 = __0CMixMatrix_XAUDIO2__QAA_PAUILeapFilter__II_Z
+                      (uVar1,param_4,param_5,*(undefined4 *)(param_3 + 100));
+  }
+  puVar2[2] = iVar3;
+  if (iVar3 == 0) {
+    lVar4 = -0x7ff8fff2;
+  }
+  else {
+    lVar4 = _Initialize_CMixMatrix_XAUDIO2__QAAJMPAM_Z((double)*(float *)(param_3 + 0x70));
+    if ((lVar4 < 0) && (iVar3 = puVar2[2], iVar3 != 0)) {
+      __1CMixMatrix_XAUDIO2__QAA_XZ(iVar3);
+      __3_YAXPAX_Z(iVar3);
+      puVar2[2] = 0;
+    }
+  }
+  __restgprlr_28(lVar4);
+  return;
 }
 
 
-// 82B983C8  AddTail  (line unknown)
+// 82B983C8  ?AddTail@?$CPointerList@UCVoiceSend@CX2Voice@XAUDIO2@@$00$0PPPPPPPP@$0A@@@QAAPAXPAUCVoiceSend@CX2Voice@XAUDIO2@@@Z  (line unknown)
 
-/* public: void * __cdecl CPointerList<struct
-   XAUDIO2::CX2Voice::CVoiceSend,1,4294967295,0>::AddTail(struct XAUDIO2::CX2Voice::CVoiceSend *) */
-
-void * __thiscall
-CPointerList<XAUDIO2::CX2Voice::CVoiceSend,1,4294967295,0>::AddTail
-          (CPointerList<XAUDIO2::CX2Voice::CVoiceSend,1,4294967295,0> *this,CVoiceSend *param_1)
+void _AddTail___CPointerList_UCVoiceSend_CX2Voice_XAUDIO2___00_0PPPPPPPP__0A___QAAPAXPAUCVoiceSend_CX2Voice_XAUDIO2___Z
+               (int param_1,undefined4 param_2)
 
 {
-  Node *pNVar1;
+  undefined4 *puVar1;
   
-  pNVar1 = AcquireNode(this);
-  if (pNVar1 != (Node *)0x0) {
-    *(CVoiceSend **)pNVar1 = param_1;
-    *(undefined4 *)(pNVar1 + 4) = 0;
-    *(undefined4 *)(pNVar1 + 8) = *(undefined4 *)(this + 0x1c);
-    if (*(int *)(this + 0x1c) == 0) {
-      *(Node **)(this + 0x18) = pNVar1;
+  puVar1 = (undefined4 *)
+           _AcquireNode___CPointerList_UCVoiceSend_CX2Voice_XAUDIO2___00_0PPPPPPPP__0A___AAAPAUNode_1_XZ
+                     ();
+  if (puVar1 != (undefined4 *)0x0) {
+    *puVar1 = param_2;
+    puVar1[1] = 0;
+    puVar1[2] = *(undefined4 *)(param_1 + 0x1c);
+    if (*(int *)(param_1 + 0x1c) == 0) {
+      *(undefined4 **)(param_1 + 0x18) = puVar1;
     }
     else {
-      *(Node **)(*(int *)(this + 0x1c) + 4) = pNVar1;
+      *(undefined4 **)(*(int *)(param_1 + 0x1c) + 4) = puVar1;
     }
-    *(Node **)(this + 0x1c) = pNVar1;
-    *(int *)(this + 0x20) = *(int *)(this + 0x20) + 1;
-  }
-  return pNVar1;
-}
-
-
-// 82B98448  ~CVoiceSend  (line unknown)
-
-/* public: __cdecl XAUDIO2::CX2Voice::CVoiceSend::~CVoiceSend(void) */
-
-void __thiscall XAUDIO2::CX2Voice::CVoiceSend::~CVoiceSend(CVoiceSend *this)
-
-{
-  int iVar1;
-  
-  iVar1 = *(int *)(this + 8);
-  if (iVar1 != 0) {
-    __1CMixMatrix_XAUDIO2__QAA_XZ(iVar1);
-    ::__3_YAXPAX_Z(iVar1);
-    *(undefined4 *)(this + 8) = 0;
+    *(undefined4 **)(param_1 + 0x1c) = puVar1;
+    *(int *)(param_1 + 0x20) = *(int *)(param_1 + 0x20) + 1;
   }
   return;
 }
 
 
-// 82B984A0  AddTail  (line unknown)
+// 82B98448  ??1CVoiceSend@CX2Voice@XAUDIO2@@QAA@XZ  (line unknown)
 
-/* public: void * __cdecl CPointerList<class XAUDIO2::CX2Voice,1,4294967295,0>::AddTail(class
-   XAUDIO2::CX2Voice *) */
-
-void * __thiscall
-CPointerList<XAUDIO2::CX2Voice,1,4294967295,0>::AddTail
-          (CPointerList<XAUDIO2::CX2Voice,1,4294967295,0> *this,CX2Voice *param_1)
+void __1CVoiceSend_CX2Voice_XAUDIO2__QAA_XZ(int param_1)
 
 {
-  Node *pNVar1;
+  int iVar1;
   
-  pNVar1 = AcquireNode(this);
-  if (pNVar1 != (Node *)0x0) {
-    *(CX2Voice **)pNVar1 = param_1;
-    *(undefined4 *)(pNVar1 + 4) = 0;
-    *(undefined4 *)(pNVar1 + 8) = *(undefined4 *)(this + 0x1c);
-    if (*(int *)(this + 0x1c) == 0) {
-      *(Node **)(this + 0x18) = pNVar1;
+  iVar1 = *(int *)(param_1 + 8);
+  if (iVar1 != 0) {
+    __1CMixMatrix_XAUDIO2__QAA_XZ(iVar1);
+    __3_YAXPAX_Z(iVar1);
+    *(undefined4 *)(param_1 + 8) = 0;
+  }
+  return;
+}
+
+
+// 82B984A0  ?AddTail@?$CPointerList@VCX2Voice@XAUDIO2@@$00$0PPPPPPPP@$0A@@@QAAPAXPAVCX2Voice@XAUDIO2@@@Z  (line unknown)
+
+void _AddTail___CPointerList_VCX2Voice_XAUDIO2___00_0PPPPPPPP__0A___QAAPAXPAVCX2Voice_XAUDIO2___Z
+               (int param_1,undefined4 param_2)
+
+{
+  undefined4 *puVar1;
+  
+  puVar1 = (undefined4 *)
+           _AcquireNode___CPointerList_VCX2Voice_XAUDIO2___00_0PPPPPPPP__0A___AAAPAUNode_1_XZ();
+  if (puVar1 != (undefined4 *)0x0) {
+    *puVar1 = param_2;
+    puVar1[1] = 0;
+    puVar1[2] = *(undefined4 *)(param_1 + 0x1c);
+    if (*(int *)(param_1 + 0x1c) == 0) {
+      *(undefined4 **)(param_1 + 0x18) = puVar1;
     }
     else {
-      *(Node **)(*(int *)(this + 0x1c) + 4) = pNVar1;
+      *(undefined4 **)(*(int *)(param_1 + 0x1c) + 4) = puVar1;
     }
-    *(Node **)(this + 0x1c) = pNVar1;
-    *(int *)(this + 0x20) = *(int *)(this + 0x20) + 1;
+    *(undefined4 **)(param_1 + 0x1c) = puVar1;
+    *(int *)(param_1 + 0x20) = *(int *)(param_1 + 0x20) + 1;
   }
-  return pNVar1;
+  return;
 }
 
 
@@ -796,33 +1131,242 @@ void __0CX2Voice_XAUDIO2__QAA_PAVCX2Engine_1_II_Z
 
 // 82B985F8  ?SetEffectChain@CX2Voice@XAUDIO2@@UAAJPBUXAUDIO2_EFFECT_CHAIN@@@Z  (line unknown)
 
-void _SetEffectChain_CX2Voice_XAUDIO2__UAAJPBUXAUDIO2_EFFECT_CHAIN___Z(void)
+void _SetEffectChain_CX2Voice_XAUDIO2__UAAJPBUXAUDIO2_EFFECT_CHAIN___Z
+               (undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_24();
+  bool bVar1;
+  int *piVar2;
+  undefined4 uVar3;
+  undefined4 uVar4;
+  int *piVar5;
+  int *piVar6;
+  ulonglong uVar7;
+  int iVar8;
+  int *piVar9;
+  undefined4 *puVar10;
+  undefined4 *puVar11;
+  longlong lVar12;
+  undefined4 local_50 [20];
+  
+  piVar5 = (int *)__savegprlr_24();
+  (**(code **)(*(int *)(piVar5[0x15] + 0x2c) + 8))(piVar5[0x15] + 0x2c);
+  piVar9 = piVar5 + 1;
+  lVar12 = 0;
+  (**(code **)(piVar5[1] + 8))(piVar9);
+  piVar2 = (int *)piVar5[0x16];
+  piVar6 = (int *)0x0;
+  if ((param_2 & 0xffffffff) == 0) {
+    if (piVar2 == (int *)0x0) {
+      iVar8 = piVar5[0x19];
+    }
+    else {
+      iVar8 = *piVar2;
+    }
+    bVar1 = iVar8 == piVar5[0x19];
+  }
+  else {
+    uVar7 = _New_CMemoryHelper__AAAPAXIII_Z(0xffffffff84f03868,0x3c,0x20970004,0);
+    if ((uVar7 & 0xffffffff) == 0) {
+      piVar6 = (int *)0x0;
+    }
+    else {
+      piVar6 = (int *)__0CX2EffectChain_XAUDIO2__QAA_PAVCX2Voice_1__Z(uVar7,piVar5);
+    }
+    if (piVar6 == (int *)0x0) {
+      lVar12 = -0x7ff8fff2;
+      goto LAB_82b988fc;
+    }
+    lVar12 = _Initialize_CX2EffectChain_XAUDIO2__QAAJPBUXAUDIO2_EFFECT_CHAIN___Z(piVar6,param_2);
+    if (lVar12 < 0) {
+      __1CX2EffectChain_XAUDIO2__QAA_XZ(piVar6);
+      __3_YAXPAX_Z(piVar6);
+      goto LAB_82b988fc;
+    }
+    if ((int *)piVar5[0x16] == (int *)0x0) {
+      iVar8 = piVar5[0x19];
+    }
+    else {
+      iVar8 = *(int *)piVar5[0x16];
+    }
+    bVar1 = *piVar6 == iVar8;
+  }
+  if (!bVar1) {
+    (**(code **)(*piVar9 + 0x14))(piVar9);
+  }
+  if (piVar5[0x16] != 0) {
+    _Stop_CX2EffectChain_XAUDIO2__QAAJI_Z(piVar5[0x16],0x1337f001);
+  }
+  piVar5[0x16] = (int)piVar6;
+  if (piVar5[0x2a] != 0) {
+    lVar12 = (**(code **)(*piVar5 + 0x68))(piVar5,piVar5[0x1b]);
+  }
+  puVar10 = (undefined4 *)piVar5[0x11];
+  while (puVar10 != (undefined4 *)0x0) {
+    if ((int)lVar12 < 0) goto LAB_82b988fc;
+    if (puVar10 == (undefined4 *)0x0) {
+      puVar11 = (undefined4 *)0x0;
+    }
+    else {
+      puVar11 = (undefined4 *)*puVar10;
+      puVar10 = (undefined4 *)puVar10[1];
+    }
+    iVar8 = piVar5[0x29];
+    uVar3 = *(undefined4 *)(*(int *)(puVar11[1] + 0xa0) + 4);
+    if (iVar8 == 0) {
+      if (piVar5[0x16] == 0) {
+        iVar8 = piVar5[0x28];
+      }
+      else {
+        iVar8 = *(int *)(piVar5[0x16] + 8);
+      }
+    }
+    uVar7 = (ulonglong)(uint)piVar5[0x2a];
+    uVar4 = *(undefined4 *)(iVar8 + 4);
+    if (uVar7 == 0) {
+      if (piVar5[0x16] == 0) {
+        uVar7 = (ulonglong)(uint)piVar5[0x2b];
+        if (uVar7 == 0) {
+          uVar7 = (**(code **)(*piVar5 + 0x70))(piVar5);
+        }
+      }
+      else {
+        uVar7 = (ulonglong)*(uint *)(piVar5[0x16] + 0xc);
+      }
+    }
+    lVar12 = _CreateFilterMixer_CX2Voice_XAUDIO2__IBAJW4EMixOverwriteFlag_12_W4EMixTargetAlignment_12_IPAUILeapFilter__HHPAPAU5__Z
+                       (piVar5,1,0,*puVar11,uVar7,uVar4,uVar3,local_50);
+    if (-1 < lVar12) {
+      (**(code **)(**(int **)puVar11[2] + 4))(*(int **)puVar11[2],0,0x1337f001);
+      _AddToDestroyList_CX2Engine_XAUDIO2__QAAXPAUILeapFilter___Z
+                (piVar5[0x15],*(undefined4 *)puVar11[2]);
+      *(undefined4 *)puVar11[2] = local_50[0];
+      lVar12 = _ApplyNewLevels_CMixMatrix_XAUDIO2__QAAJI_Z(puVar11[2],0x1337f001);
+      if ((-1 < lVar12) && (piVar5[10] != 1)) {
+        lVar12 = (**(code **)**(undefined4 **)puVar11[2])(*(undefined4 **)puVar11[2],0x1337f001);
+      }
+    }
+  }
+  if ((-1 < (int)lVar12) && (lVar12 = (**(code **)(*piVar5 + 0x6c))(piVar5), -1 < lVar12)) {
+    lVar12 = (**(code **)(**(int **)(piVar5[0x15] + 0xb4) + 0x48))
+                       (*(int **)(piVar5[0x15] + 0xb4),0x1337f001);
+  }
+LAB_82b988fc:
+  (**(code **)(*piVar9 + 0x14))(piVar9);
+  (**(code **)(*(int *)(piVar5[0x15] + 0x2c) + 0x14))(piVar5[0x15] + 0x2c);
+  if (piVar2 != (int *)0x0) {
+    __1CX2EffectChain_XAUDIO2__QAA_XZ(piVar2);
+    __3_YAXPAX_Z(piVar2);
+  }
+  _DestroyPendingFilters_CX2Engine_XAUDIO2__QAAXXZ(piVar5[0x15]);
+  __restgprlr_24(lVar12);
+  return;
 }
 
 
 // 82B98958  ?SetVolume@CX2Voice@XAUDIO2@@UAAJMI@Z  (line unknown)
 
-void _SetVolume_CX2Voice_XAUDIO2__UAAJMI_Z(void)
+void _SetVolume_CX2Voice_XAUDIO2__UAAJMI_Z(undefined8 param_1,undefined8 param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_26();
+  int *piVar1;
+  int iVar2;
+  undefined4 uVar3;
+  undefined8 uVar4;
+  int *piVar5;
+  ulonglong uVar6;
+  undefined4 *puVar7;
+  double extraout_f1;
+  double dVar8;
+  
+  iVar2 = __savegprlr_26();
+  piVar5 = (int *)(iVar2 + 4);
+  dVar8 = extraout_f1;
+  (**(code **)(*(int *)(iVar2 + 4) + 8))(piVar5);
+  uVar4 = 0;
+  if (dVar8 != (double)*(float *)(iVar2 + 0x70)) {
+    *(float *)(iVar2 + 0x70) = (float)dVar8;
+    uVar6 = param_3;
+    if ((param_3 & 0xffffffff) == 0) {
+      uVar6 = 0x1337f001;
+    }
+    puVar7 = *(undefined4 **)(iVar2 + 0x90);
+    while (puVar7 != (undefined4 *)0x0) {
+      if (puVar7 == (undefined4 *)0x0) {
+        uVar3 = 0;
+      }
+      else {
+        uVar3 = *puVar7;
+        puVar7 = (undefined4 *)puVar7[1];
+      }
+      _NotifyNewTargetVolume_CX2Voice_XAUDIO2__ABAXPAV12_I_Z(uVar3,iVar2,uVar6);
+    }
+    if ((param_3 & 0xffffffff) == 0) {
+      piVar1 = *(int **)(*(int *)(iVar2 + 0x54) + 0xb4);
+      uVar4 = (**(code **)(*piVar1 + 0x48))(piVar1,uVar6);
+    }
+  }
+  (**(code **)(*piVar5 + 0x14))(piVar5);
+  __restgprlr_26(uVar4);
+  return;
 }
 
 
-// 82B98A40  CreateInputBuffer  (line unknown)
+// 82B98A40  ?CreateInputBuffer@CX2Voice@XAUDIO2@@IAAJXZ  (line unknown)
 
-/* protected: long __cdecl XAUDIO2::CX2Voice::CreateInputBuffer(void) */
-
-long __thiscall XAUDIO2::CX2Voice::CreateInputBuffer(CX2Voice *this)
+void _CreateInputBuffer_CX2Voice_XAUDIO2__IAAJXZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27(this);
+  int iVar1;
+  uint uVar2;
+  bool bVar3;
+  bool bVar4;
+  int *piVar7;
+  int iVar8;
+  undefined8 uVar5;
+  longlong lVar6;
+  uint *puVar9;
+  char in_RESERVE;
+  
+  piVar7 = (int *)__savegprlr_27();
+  iVar8 = _IsSourceVoice_CX2Voice_XAUDIO2__IBAHXZ();
+  bVar3 = iVar8 == 0;
+  if (!bVar3) {
+    puVar9 = (uint *)piVar7[0x28];
+    if (ZEXT48(puVar9) != 0) {
+      if (in_RESERVE != '\0') {
+        uVar2 = storeWordConditionalIndexed((ulonglong)*puVar9 - 1,0,ZEXT48(puVar9));
+        *puVar9 = uVar2;
+      }
+      piVar7[0x28] = 0;
+    }
+  }
+  iVar8 = piVar7[0x1a];
+  iVar1 = piVar7[0x19];
+  uVar2 = piVar7[0x15];
+  uVar5 = (**(code **)(*piVar7 + 0x74))(piVar7);
+  lVar6 = _GetBuffer_CLeapBufferPool_XAUDIO2__QAAPAVCLeapBuffer_2_W4EBufferType_2_III_Z
+                    ((ulonglong)uVar2 + 0x25c,bVar3,iVar1,uVar5,iVar8);
+  puVar9 = (uint *)lVar6;
+  piVar7[0x28] = (int)puVar9;
+  if (lVar6 == 0) {
+    uVar5 = 0xffffffff8007000e;
+  }
+  else {
+    uVar5 = 0;
+    bVar4 = false;
+    while (!bVar3) {
+      bVar3 = bVar4;
+      if (in_RESERVE != '\0') {
+        uVar2 = storeWordConditionalIndexed((ulonglong)*puVar9 + 1,0,lVar6);
+        *puVar9 = uVar2;
+        bVar4 = true;
+        bVar3 = bVar4;
+      }
+    }
+  }
+  __restgprlr_27(uVar5);
+  return;
 }
 
 
@@ -852,8 +1396,29 @@ void * __thiscall XAUDIO2::CX2Voice::_scalar_deleting_destructor_(CX2Voice *this
 void _RemoveSendList_CX2Voice_XAUDIO2__AAAXXZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  int *piVar1;
+  int iVar2;
+  int iVar3;
+  
+  iVar2 = __savegprlr_29();
+  while( true ) {
+    iVar3 = _RemoveHead___CPointerList_UCVoiceSend_CX2Voice_XAUDIO2___00_0PPPPPPPP__0A___QAAPAUCVoiceSend_CX2Voice_XAUDIO2__XZ
+                      (iVar2 + 0x2c);
+    if (iVar3 == 0) break;
+    for (piVar1 = *(int **)(*(int *)(iVar3 + 4) + 0x90);
+        (piVar1 != (int *)0x0 && (*piVar1 != iVar2)); piVar1 = (int *)piVar1[1]) {
+    }
+    _RemoveAt___CPointerList_VCX2Voice_XAUDIO2___00_0PPPPPPPP__0A___QAAPAVCX2Voice_XAUDIO2__PAX_Z
+              (*(int *)(iVar3 + 4) + 0x78,piVar1);
+    (**(code **)(*(int *)**(undefined4 **)(iVar3 + 8) + 4))
+              ((int *)**(undefined4 **)(iVar3 + 8),0,0x1337f001);
+    _AddToDestroyList_CX2Engine_XAUDIO2__QAAXPAUILeapFilter___Z
+              (*(undefined4 *)(iVar2 + 0x54),**(undefined4 **)(iVar3 + 8));
+    __1CVoiceSend_CX2Voice_XAUDIO2__QAA_XZ(iVar3);
+    __3_YAXPAX_Z(iVar3);
+  }
+  __restgprlr_29();
+  return;
 }
 
 
@@ -862,39 +1427,367 @@ void _RemoveSendList_CX2Voice_XAUDIO2__AAAXXZ(void)
 void _Destroy_CX2Voice_XAUDIO2__UAAXXZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  int iVar1;
+  int *piVar2;
+  uint *puVar3;
+  uint uVar4;
+  int iVar5;
+  char in_RESERVE;
+  byte in_cr0;
+  
+  iVar5 = __savegprlr_29();
+  _RemoveSendList_CX2Voice_XAUDIO2__AAAXXZ();
+  iVar1 = *(int *)(iVar5 + 0x58);
+  if (iVar1 != 0) {
+    __1CX2EffectChain_XAUDIO2__QAA_XZ(iVar1);
+    __3_YAXPAX_Z(iVar1);
+    *(undefined4 *)(iVar5 + 0x58) = 0;
+  }
+  piVar2 = *(int **)(iVar5 + 0xa8);
+  if (piVar2 != (int *)0x0) {
+    (**(code **)(*piVar2 + 4))(piVar2,0,0x1337f001);
+    _AddToDestroyList_CX2Engine_XAUDIO2__QAAXPAUILeapFilter___Z
+              (*(undefined4 *)(iVar5 + 0x54),*(undefined4 *)(iVar5 + 0xa8));
+    *(undefined4 *)(iVar5 + 0xa8) = 0;
+  }
+  piVar2 = *(int **)(iVar5 + 0xac);
+  if (piVar2 != (int *)0x0) {
+    (**(code **)(*piVar2 + 4))(piVar2,0,0x1337f001);
+    _AddToDestroyList_CX2Engine_XAUDIO2__QAAXPAUILeapFilter___Z
+              (*(undefined4 *)(iVar5 + 0x54),*(undefined4 *)(iVar5 + 0xac));
+    *(undefined4 *)(iVar5 + 0xac) = 0;
+  }
+  puVar3 = *(uint **)(iVar5 + 0xa0);
+  if (ZEXT48(puVar3) != 0) {
+    do {
+      if (in_RESERVE != '\0') {
+        uVar4 = storeWordConditionalIndexed((ulonglong)*puVar3 - 1,0,ZEXT48(puVar3));
+        *puVar3 = uVar4;
+        in_cr0 = 2;
+      }
+    } while (!(bool)(in_cr0 >> 1 & 1));
+    *(undefined4 *)(iVar5 + 0xa0) = 0;
+  }
+  if (*(int *)(iVar5 + 0x74) != 0) {
+    __3_YAXPAX_Z();
+    *(undefined4 *)(iVar5 + 0x74) = 0;
+  }
+  piVar2 = *(int **)(*(int *)(iVar5 + 0x54) + 0xb4);
+  (**(code **)(*piVar2 + 0x48))(piVar2,0x1337f001);
+  __restgprlr_29();
+  return;
 }
 
 
-// 82B98D30  CreateSendList  (line unknown)
+// 82B98D30  ?CreateSendList@CX2Voice@XAUDIO2@@AAAJPBUXAUDIO2_VOICE_SENDS@@@Z  (line unknown)
 
-/* private: long __cdecl XAUDIO2::CX2Voice::CreateSendList(struct XAUDIO2_VOICE_SENDS const *) */
-
-long __thiscall XAUDIO2::CX2Voice::CreateSendList(CX2Voice *this,XAUDIO2_VOICE_SENDS *param_1)
+void _CreateSendList_CX2Voice_XAUDIO2__AAAJPBUXAUDIO2_VOICE_SENDS___Z
+               (undefined8 param_1,uint *param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_21(this,param_1);
+  int iVar1;
+  undefined4 uVar2;
+  undefined4 uVar3;
+  int *piVar5;
+  int iVar6;
+  undefined4 *puVar7;
+  longlong lVar4;
+  undefined4 *puVar8;
+  uint uVar9;
+  int iVar10;
+  int *piVar11;
+  ulonglong uVar12;
+  int *local_70 [28];
+  
+  piVar5 = (int *)__savegprlr_21();
+  uVar12 = 0;
+  uVar9 = 0;
+  if (*param_2 == 0) {
+LAB_82b98fc8:
+    if ((int *)piVar5[0x16] == (int *)0x0) {
+      iVar10 = piVar5[0x19];
+    }
+    else {
+      iVar10 = *(int *)piVar5[0x16];
+    }
+    uVar12 = (**(code **)(*piVar5 + 100))(piVar5,iVar10,piVar5[0x1d],0x1337f001);
+    if (-1 < (longlong)uVar12) goto LAB_82b9900c;
+  }
+  else {
+    iVar10 = 0;
+    do {
+      if ((int)uVar12 < 0) goto LAB_82b99004;
+      iVar1 = *(int *)(iVar10 + param_2[1] + 4);
+      piVar11 = (int *)(iVar1 + 4);
+      iVar6 = (**(code **)(*piVar5 + 0x54))(piVar5);
+      if (iVar6 == 3) {
+        (**(code **)(*piVar11 + 0x54))(piVar11);
+      }
+      local_70[0] = (int *)0x0;
+      iVar6 = piVar5[0x29];
+      uVar2 = *(undefined4 *)(*(int *)(iVar1 + 0xa4) + 4);
+      if (iVar6 == 0) {
+        if (piVar5[0x16] == 0) {
+          iVar6 = piVar5[0x28];
+        }
+        else {
+          iVar6 = *(int *)(piVar5[0x16] + 8);
+        }
+      }
+      uVar12 = (ulonglong)(uint)piVar5[0x2a];
+      uVar3 = *(undefined4 *)(iVar6 + 4);
+      if (uVar12 == 0) {
+        if (piVar5[0x16] == 0) {
+          uVar12 = (ulonglong)(uint)piVar5[0x2b];
+          if (uVar12 == 0) {
+            uVar12 = (**(code **)(*piVar5 + 0x70))(piVar5);
+          }
+        }
+        else {
+          uVar12 = (ulonglong)*(uint *)(piVar5[0x16] + 0xc);
+        }
+      }
+      uVar12 = _CreateFilterMixer_CX2Voice_XAUDIO2__IBAJW4EMixOverwriteFlag_12_W4EMixTargetAlignment_12_IPAUILeapFilter__HHPAPAU5__Z
+                         (piVar5,1,0,*(undefined4 *)(iVar10 + param_2[1]),uVar12,uVar3,uVar2,
+                          local_70);
+      if (-1 < (longlong)uVar12) {
+        puVar7 = (undefined4 *)_New_CMemoryHelper__AAAPAXIII_Z(0xffffffff84f03868,0xc,0x20970002,0);
+        if (puVar7 == (undefined4 *)0x0) {
+          puVar7 = (undefined4 *)0x0;
+        }
+        else {
+          *puVar7 = 0;
+          puVar7[1] = 0;
+          puVar7[2] = 0;
+        }
+        if (puVar7 == (undefined4 *)0x0) {
+LAB_82b98ef0:
+          uVar12 = 0xffffffff8007000e;
+        }
+        else {
+          if ((int *)piVar5[0x16] == (int *)0x0) {
+            iVar6 = piVar5[0x19];
+          }
+          else {
+            iVar6 = *(int *)piVar5[0x16];
+          }
+          uVar12 = _Initialize_CVoiceSend_CX2Voice_XAUDIO2__QAAJIPAV23_PAUILeapFilter__I_Z
+                             (puVar7,*(undefined4 *)(iVar10 + param_2[1]),piVar11,local_70[0],iVar6)
+          ;
+          if (-1 < (longlong)uVar12) {
+            iVar6 = _AddTail___CPointerList_UCVoiceSend_CX2Voice_XAUDIO2___00_0PPPPPPPP__0A___QAAPAXPAUCVoiceSend_CX2Voice_XAUDIO2___Z
+                              (piVar5 + 0xb,puVar7);
+            if (iVar6 == 0) goto LAB_82b98ef0;
+            if (piVar5[10] != 1) {
+              uVar12 = (**(code **)**(undefined4 **)puVar7[2])(*(undefined4 **)puVar7[2],0x1337f001)
+              ;
+              if ((longlong)uVar12 < 0) goto LAB_82b98f44;
+            }
+            lVar4 = _AddTail___CPointerList_VCX2Voice_XAUDIO2___00_0PPPPPPPP__0A___QAAPAXPAVCX2Voice_XAUDIO2___Z
+                              (iVar1 + 0x7c,piVar5);
+            uVar12 = -(ulonglong)(lVar4 == 0) & 0xffffffff8007000e;
+            if (-1 < (longlong)uVar12) goto LAB_82b98fac;
+          }
+        }
+LAB_82b98f44:
+        if ((undefined4 *)piVar5[0x12] == (undefined4 *)0x0) {
+          puVar8 = (undefined4 *)0x0;
+        }
+        else {
+          puVar8 = *(undefined4 **)piVar5[0x12];
+        }
+        if (puVar8 == puVar7) {
+          _RemoveTail___CPointerList_UCVoiceSend_CX2Voice_XAUDIO2___00_0PPPPPPPP__0A___QAAPAUCVoiceSend_CX2Voice_XAUDIO2__XZ
+                    (piVar5 + 0xb);
+        }
+        if (puVar7 != (undefined4 *)0x0) {
+          __1CVoiceSend_CX2Voice_XAUDIO2__QAA_XZ(puVar7);
+          __3_YAXPAX_Z(puVar7);
+        }
+        (**(code **)(*local_70[0] + 4))(local_70[0],0,0x1337f001);
+        _AddToDestroyList_CX2Engine_XAUDIO2__QAAXPAUILeapFilter___Z(piVar5[0x15],local_70[0]);
+      }
+LAB_82b98fac:
+      uVar9 = uVar9 + 1;
+      iVar10 = iVar10 + 8;
+    } while (uVar9 < *param_2);
+    if (-1 < (int)uVar12) goto LAB_82b98fc8;
+  }
+LAB_82b99004:
+  _RemoveSendList_CX2Voice_XAUDIO2__AAAXXZ(piVar5);
+LAB_82b9900c:
+  __restgprlr_21(uVar12);
+  return;
 }
 
 
 // 82B99018  ?Initialize@CX2Voice@XAUDIO2@@QAAJIPBUXAUDIO2_VOICE_SENDS@@PBUXAUDIO2_EFFECT_CHAIN@@@Z  (line unknown)
 
-void _Initialize_CX2Voice_XAUDIO2__QAAJIPBUXAUDIO2_VOICE_SENDS__PBUXAUDIO2_EFFECT_CHAIN___Z(void)
+void _Initialize_CX2Voice_XAUDIO2__QAAJIPBUXAUDIO2_VOICE_SENDS__PBUXAUDIO2_EFFECT_CHAIN___Z
+               (undefined8 param_1,ulonglong param_2,ulonglong param_3,ulonglong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_26();
+  undefined4 uVar1;
+  int *piVar5;
+  longlong lVar2;
+  undefined8 uVar3;
+  ulonglong uVar4;
+  int iVar6;
+  uint uVar7;
+  uint uVar8;
+  int *local_40 [16];
+  
+  piVar5 = (int *)__savegprlr_26();
+  piVar5[0x17] = (int)param_2;
+  piVar5[0x18] = (int)param_2;
+  lVar2 = (**(code **)(piVar5[1] + 4))(piVar5 + 1);
+  if (lVar2 < 0) goto LAB_82b99268;
+  lVar2 = _CreateInputBuffer_CX2Voice_XAUDIO2__IAAJXZ(piVar5);
+  if (lVar2 < 0) goto LAB_82b99268;
+  if ((param_2 & 8) != 0) {
+    local_40[0] = (int *)0x0;
+    lVar2 = CreateAudioFilter(local_40);
+    if (lVar2 < 0) goto LAB_82b99268;
+    uVar1 = *(undefined4 *)(piVar5[0x28] + 4);
+    uVar3 = (**(code **)(*piVar5 + 0x70))(piVar5);
+    lVar2 = _CreateLeapFilter_CX2Voice_XAUDIO2__IBAJPAUIUnknown__PAUILeapFilter__HHIPAPAU4__Z
+                      (piVar5,local_40[0],uVar3,uVar1,uVar1,0x20,piVar5 + 0x2b);
+    (**(code **)(*local_40[0] + 8))(local_40[0]);
+  }
+  if ((int)lVar2 < 0) goto LAB_82b99268;
+  if ((param_4 & 0xffffffff) == 0) {
+LAB_82b99148:
+    if ((int)lVar2 < 0) goto LAB_82b99268;
+    if ((uint *)piVar5[0x16] == (uint *)0x0) {
+      uVar7 = piVar5[0x19];
+    }
+    else {
+      uVar7 = *(uint *)piVar5[0x16];
+    }
+    lVar2 = ((ulonglong)uVar7 & 0x3fffffff) << 2;
+    if (0x3fffffff < uVar7) {
+      lVar2 = -1;
+    }
+    iVar6 = _New_CMemoryHelper__AAAPAXIII_Z(0xffffffff84f03868,lVar2,0x20970002,0);
+    piVar5[0x1d] = iVar6;
+    if (iVar6 != 0) {
+      uVar7 = 0;
+      iVar6 = 0;
+      while( true ) {
+        if ((uint *)piVar5[0x16] == (uint *)0x0) {
+          uVar8 = piVar5[0x19];
+        }
+        else {
+          uVar8 = *(uint *)piVar5[0x16];
+        }
+        if (uVar8 <= uVar7) break;
+        uVar7 = uVar7 + 1;
+        *(undefined4 *)(iVar6 + piVar5[0x1d]) = 0x3f800000;
+        iVar6 = iVar6 + 4;
+      }
+      if ((param_3 & 0xffffffff) != 0) {
+        if (*(int *)param_3 == 0) {
+          iVar6 = piVar5[0x1a];
+        }
+        else {
+          iVar6 = *(int *)(*(int *)(((int *)param_3)[1] + 4) + 0x6c);
+        }
+        lVar2 = (**(code **)(*piVar5 + 0x68))(piVar5,iVar6);
+        if (lVar2 < 0) goto LAB_82b99268;
+      }
+      lVar2 = (**(code **)(*piVar5 + 0x60))(piVar5);
+      if ((-1 < lVar2) && ((param_3 & 0xffffffff) != 0)) {
+        lVar2 = _CreateSendList_CX2Voice_XAUDIO2__AAAJPBUXAUDIO2_VOICE_SENDS___Z(piVar5,param_3);
+      }
+      goto LAB_82b99268;
+    }
+  }
+  else {
+    uVar4 = _New_CMemoryHelper__AAAPAXIII_Z(0xffffffff84f03868,0x3c,0x20970004,0);
+    if ((uVar4 & 0xffffffff) == 0) {
+      uVar4 = 0;
+    }
+    else {
+      uVar4 = __0CX2EffectChain_XAUDIO2__QAA_PAVCX2Voice_1__Z(uVar4,piVar5);
+    }
+    piVar5[0x16] = (int)uVar4;
+    if ((uVar4 & 0xffffffff) != 0) {
+      lVar2 = _Initialize_CX2EffectChain_XAUDIO2__QAAJPBUXAUDIO2_EFFECT_CHAIN___Z(uVar4,param_4);
+      goto LAB_82b99148;
+    }
+  }
+  lVar2 = -0x7ff8fff2;
+LAB_82b99268:
+  __restgprlr_26(lVar2);
+  return;
 }
 
 
 // 82B99278  ?SetOutputVoices@CX2Voice@XAUDIO2@@UAAJPBUXAUDIO2_VOICE_SENDS@@@Z  (line unknown)
 
-void _SetOutputVoices_CX2Voice_XAUDIO2__UAAJPBUXAUDIO2_VOICE_SENDS___Z(void)
+void _SetOutputVoices_CX2Voice_XAUDIO2__UAAJPBUXAUDIO2_VOICE_SENDS___Z
+               (undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  int *piVar1;
+  int *piVar3;
+  int iVar4;
+  longlong lVar2;
+  int *piVar5;
+  
+  piVar3 = (int *)__savegprlr_27();
+  (**(code **)(*(int *)(piVar3[0x15] + 0x2c) + 8))(piVar3[0x15] + 0x2c);
+  if ((param_2 & 0xffffffff) == 0) {
+    param_2 = (ulonglong)(uint)piVar3[0x15] + 0x254;
+  }
+  piVar5 = piVar3 + 1;
+  (**(code **)(piVar3[1] + 8))(piVar5);
+  if (piVar3[10] != 1) {
+    *(uint *)(piVar3[0x15] + 0x24) = *(int *)(piVar3[0x15] + 0x24) + ((piVar3[0x2a] == 0) - 1);
+    *(int *)(piVar3[0x15] + 0x28) = *(int *)(piVar3[0x15] + 0x28) - piVar3[0x13];
+  }
+  while( true ) {
+    iVar4 = _RemoveHead___CPointerList_UCVoiceSend_CX2Voice_XAUDIO2___00_0PPPPPPPP__0A___QAAPAUCVoiceSend_CX2Voice_XAUDIO2__XZ
+                      (piVar3 + 0xb);
+    if (iVar4 == 0) break;
+    for (piVar1 = *(int **)(*(int *)(iVar4 + 4) + 0x90);
+        (piVar1 != (int *)0x0 && ((int *)*piVar1 != piVar3)); piVar1 = (int *)piVar1[1]) {
+    }
+    _RemoveAt___CPointerList_VCX2Voice_XAUDIO2___00_0PPPPPPPP__0A___QAAPAVCX2Voice_XAUDIO2__PAX_Z
+              (*(int *)(iVar4 + 4) + 0x78,piVar1);
+    (**(code **)(*(int *)**(undefined4 **)(iVar4 + 8) + 4))
+              ((int *)**(undefined4 **)(iVar4 + 8),0,0x1337f001);
+    _AddToDestroyList_CX2Engine_XAUDIO2__QAAXPAUILeapFilter___Z
+              (piVar3[0x15],**(undefined4 **)(iVar4 + 8));
+    __1CVoiceSend_CX2Voice_XAUDIO2__QAA_XZ(iVar4);
+    __3_YAXPAX_Z(iVar4);
+  }
+  if (*(int *)param_2 == 0) {
+    iVar4 = piVar3[0x1a];
+  }
+  else {
+    iVar4 = *(int *)(*(int *)(((int *)param_2)[1] + 4) + 0x6c);
+  }
+  if (iVar4 != piVar3[0x1b]) {
+    lVar2 = (**(code **)(*piVar3 + 0x68))(piVar3);
+    if (lVar2 < 0) goto LAB_82b99470;
+  }
+  lVar2 = _CreateSendList_CX2Voice_XAUDIO2__AAAJPBUXAUDIO2_VOICE_SENDS___Z(piVar3,param_2);
+  if (-1 < lVar2) {
+    lVar2 = (**(code **)(*piVar3 + 0x6c))(piVar3);
+    if (((-1 < lVar2) &&
+        (lVar2 = (**(code **)(**(int **)(piVar3[0x15] + 0xb4) + 0x48))
+                           (*(int **)(piVar3[0x15] + 0xb4),0x1337f001), -1 < lVar2)) &&
+       (piVar3[10] != 1)) {
+      *(uint *)(piVar3[0x15] + 0x24) = (uint)(piVar3[0x2a] != 0) + *(int *)(piVar3[0x15] + 0x24);
+      *(int *)(piVar3[0x15] + 0x28) = piVar3[0x13] + *(int *)(piVar3[0x15] + 0x28);
+    }
+  }
+LAB_82b99470:
+  (**(code **)(*piVar5 + 0x14))(piVar5);
+  (**(code **)(*(int *)(piVar3[0x15] + 0x2c) + 0x14))(piVar3[0x15] + 0x2c);
+  _DestroyPendingFilters_CX2Engine_XAUDIO2__QAAXXZ(piVar3[0x15]);
+  __restgprlr_27(lVar2);
+  return;
 }
 

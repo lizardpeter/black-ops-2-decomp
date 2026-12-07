@@ -183,18 +183,16 @@ void _Actor_ChangeAngles__YIXPAUactor_t__MM_Z(double param_1,double param_2,int 
 }
 
 
-// 82BC3398  Actor_UpdateLookAngles  (line unknown)
+// 82BC3398  ?Actor_UpdateLookAngles@@YIXPAUactor_t@@@Z  (line unknown)
 
-/* void __fastcall Actor_UpdateLookAngles(struct actor_t *) */
-
-void Actor_UpdateLookAngles(actor_t *param_1)
+void _Actor_UpdateLookAngles__YIXPAUactor_t___Z(int param_1)
 
 {
   float fVar1;
   double dVar2;
-  actor_t *paStack00000014;
-  actor_t *local_30;
-  float local_24;
+  int iStack00000014;
+  undefined4 local_30;
+  undefined4 local_24;
   
   if (*(int *)(param_1 + 0x1c4) == 0) {
     local_30 = param_1 + 0x1b4;
@@ -202,7 +200,7 @@ void Actor_UpdateLookAngles(actor_t *param_1)
   else {
     local_30 = param_1 + 0x1c4;
   }
-  paStack00000014 = param_1;
+  iStack00000014 = param_1;
   dVar2 = (double)_AngleNormalize180__YAMM_Z
                             ((double)(*(float *)(local_30 + 4) - *(float *)(param_1 + 0x168)));
   local_24 = (float)dVar2;
@@ -214,10 +212,10 @@ void Actor_UpdateLookAngles(actor_t *param_1)
   else {
     local_24 = 40.0;
   }
-  fVar1 = *(float *)(paStack00000014 + 0x168) + local_24;
+  fVar1 = *(float *)(iStack00000014 + 0x168) + local_24;
   dVar2 = (double)_AngleNormalize180__YAMM_Z
-                            ((double)(*(float *)(local_30 + 8) - *(float *)(paStack00000014 + 0x16c)
-                                     ));
+                            ((double)(*(float *)(local_30 + 8) - *(float *)(iStack00000014 + 0x16c))
+                            );
   local_24 = (float)dVar2;
   if (local_24 <= 40.0) {
     if (local_24 < -40.0) {
@@ -228,8 +226,7 @@ void Actor_UpdateLookAngles(actor_t *param_1)
     local_24 = 40.0;
   }
   _Actor_SetLookAngles__YIXPAUactor_t__MM_Z
-            ((double)fVar1,(double)(*(float *)(paStack00000014 + 0x16c) + local_24),paStack00000014)
-  ;
+            ((double)fVar1,(double)(*(float *)(iStack00000014 + 0x16c) + local_24),iStack00000014);
   return;
 }
 

@@ -42,7 +42,7 @@ LAB_82c38140:
   82C38158  80630008             lwz r3,0x8(r3)
   82C3815C  4E800020             blr
 
-; 82C38160  find  (line unknown)
+; 82C38160  ?find@bdLinkable@@SA_NQBV1@0@Z  (line unknown)
   82C38160  7C6B1B78             or r11,r3,r3
   82C38164  39400000             li r10,0x0
 LAB_82c38168:

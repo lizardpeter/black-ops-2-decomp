@@ -20,7 +20,7 @@ LAB_83019f7c:
   83019F8C  EBE1FFF0             ld r31,-0x10(r1)
   83019F90  4E800020             blr
 
-; 83019F98  D3DDevice_NuiInitialize  (line unknown)
+; 83019F98  ?D3DDevice_NuiInitialize@@YAJPAPAUD3DDevice@@@Z  (line unknown)
   83019F98  7D8802A6             mfspr r12,LR
   83019F9C  9181FFF8             stw r12,-0x8(r1)
   83019FA0  FBC1FFE8             std r30,-0x18(r1)
@@ -63,7 +63,7 @@ LAB_8301a014:
   8301A024  EBE1FFF0             ld r31,-0x10(r1)
   8301A028  4E800020             blr
 
-; 8301A030  D3DDevice_NuiStart  (line unknown)
+; 8301A030  ?D3DDevice_NuiStart@@YAXPAUD3DDevice@@P6AXXZ@Z  (line unknown)
   8301A030  7D8802A6             mfspr r12,LR
   8301A034  9181FFF8             stw r12,-0x8(r1)
   8301A038  FBC1FFE8             std r30,-0x18(r1)

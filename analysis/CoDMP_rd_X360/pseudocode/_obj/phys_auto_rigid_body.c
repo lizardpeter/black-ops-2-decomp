@@ -151,12 +151,10 @@ void _add_auto_rigid_body__SAXPBUcentity_t__PAVgjk_physics_collision_visitor__H_
 }
 
 
-// 82A707F8  update  (line unknown)
+// 82A707F8  ?update@auto_rigid_body@@SAXXZ  (line unknown)
 // global g_auto_rigid_body_list 84b62ef4 HighGlobal auto_rigid_body * (4)
 
-/* public: static void __cdecl auto_rigid_body::update(void) */
-
-void auto_rigid_body::update(void)
+void _update_auto_rigid_body__SAXXZ(void)
 
 {
   auto_rigid_body *paVar1;

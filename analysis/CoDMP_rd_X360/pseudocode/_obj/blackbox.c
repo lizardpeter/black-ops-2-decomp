@@ -339,11 +339,9 @@ void _BB_Throttle_f__YAXXZ(void)
 }
 
 
-// 82928660  BB_Update  (line unknown)
+// 82928660  ?BB_Update@@YAXW4ControllerIndex_t@@@Z  (line unknown)
 
-/* void __cdecl BB_Update(enum ControllerIndex_t) */
-
-void BB_Update(ControllerIndex_t param_1)
+void _BB_Update__YAXW4ControllerIndex_t___Z(void)
 
 {
   return;

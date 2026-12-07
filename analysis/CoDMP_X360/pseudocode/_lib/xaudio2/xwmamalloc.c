@@ -38,34 +38,31 @@ void _auFree_xWMA__YAXPAX_Z(undefined8 param_1)
 }
 
 
-// 82BB56D8  mallocAligned  (line unknown)
+// 82BB56D8  ?mallocAligned@xWMA@@YAPAXIJ@Z  (line unknown)
 
-/* void * __cdecl xWMA::mallocAligned(unsigned int,long) */
-
-void * xWMA::mallocAligned(uint param_1,long param_2)
+uint _mallocAligned_xWMA__YAPAXIJ_Z(uint param_1,uint param_2)
 
 {
-  uint uVar1;
-  int iVar2;
-  void *pvVar3;
-  uint uVar4;
+  int iVar1;
+  uint uVar2;
+  uint uVar3;
   
-  if (((-1 < param_2) && (param_1 <= 0xffffffffU - param_2)) &&
-     (iVar2 = XMemAlloc(param_1 + param_2,0x248c8000), iVar2 != 0)) {
-    if (3 < param_2) {
-      uVar4 = 0;
-      uVar1 = param_2;
-      while (1 < uVar1) {
-        uVar4 = uVar4 + 1;
-        uVar1 = (uint)param_2 >> (uVar4 & 0x3f);
+  if (((-1 < (int)param_2) && (param_1 <= 0xffffffff - param_2)) &&
+     (iVar1 = XMemAlloc(param_1 + param_2,0x248c8000), iVar1 != 0)) {
+    if (3 < (int)param_2) {
+      uVar3 = 0;
+      uVar2 = param_2;
+      while (1 < uVar2) {
+        uVar3 = uVar3 + 1;
+        uVar2 = param_2 >> (uVar3 & 0x3f);
       }
-      pvVar3 = (void *)(iVar2 + param_2 & -1 << (uVar4 & 0x3f));
-      *(char *)((int)pvVar3 + -1) = (char)pvVar3 - (char)iVar2;
-      return pvVar3;
+      uVar2 = iVar1 + param_2 & -1 << (uVar3 & 0x3f);
+      *(char *)(uVar2 - 1) = (char)uVar2 - (char)iVar1;
+      return uVar2;
     }
-    XMemFree(iVar2,0x248c8000);
+    XMemFree(iVar1,0x248c8000);
   }
-  return (void *)0x0;
+  return 0;
 }
 
 

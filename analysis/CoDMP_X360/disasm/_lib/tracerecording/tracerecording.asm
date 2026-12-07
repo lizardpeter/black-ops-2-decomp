@@ -2,3 +2,6 @@
 
 ; 82D1D2C8  XTraceStartRecording  (line unknown)
   82D1D2C8  4801FB78             b 0x82d3ce40
+
+; 82D1D2D0  XTraceStopRecording  (line unknown)
+  82D1D2D0  4801FB80             b 0x82d3ce50

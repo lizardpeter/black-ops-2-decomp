@@ -238,17 +238,14 @@ void _CM_LoadAddonMapEnts_FastFile__YAXPBD_Z(undefined4 param_1)
 }
 
 
-// 8280EFB0  Rope_InitRopes  (line unknown)
+// 8280EFB0  ?Rope_InitRopes@@YAXXZ  (line unknown)
 // global g_mapRopeCount 84baf290 HighGlobal int (4)
 // global DAT_842911b8 842911b8 HighGlobal int (4)
 // global DAT_842911bc 842911bc HighGlobal int (4)
 // global g_totalRopeCount 84baf294 HighGlobal int (4)
 // global g_entsWithRopesCount 84baafb0 HighGlobal int (4)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* void __cdecl Rope_InitRopes(void) */
-
-void Rope_InitRopes(void)
+void _Rope_InitRopes__YAXXZ(void)
 
 {
   undefined4 local_10;

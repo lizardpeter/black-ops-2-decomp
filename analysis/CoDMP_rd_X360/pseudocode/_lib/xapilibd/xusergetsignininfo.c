@@ -2,10 +2,37 @@
 
 // 830590E0  XUserGetSigninInfo  (line unknown)
 
-void XUserGetSigninInfo(void)
+void XUserGetSigninInfo(undefined8 param_1,ulonglong param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  ulonglong uVar1;
+  uint uVar2;
+  uint uVar3;
+  
+  uVar1 = __savegprlr_28();
+  if (3 < (uVar1 & 0xffffffff)) {
+    RtlRip(0xffffffff8221c7f4,0xffffffff8221b01c,0);
+  }
+  if ((param_2 & 0xfffffff8) != 0) {
+    RtlRip(0xffffffff8221c7f4,0xffffffff8221c760,0);
+  }
+  if ((param_2 & 3) == 3) {
+    RtlRip(0xffffffff8221c7f4,0xffffffff8221c6a8,0);
+  }
+  if ((param_3 & 0xffffffff) == 0) {
+    RtlRip(0xffffffff8221c7f4,0xffffffff8221c68c,0);
+  }
+  uVar2 = XamUserGetSigninInfo(uVar1,param_2,param_3);
+  if ((int)uVar2 < 0) {
+    uVar3 = uVar2 & 0xffff;
+    if ((uVar2 & 0x1fff0000) != 0x70000) {
+      uVar3 = 0x65b;
+    }
+  }
+  else {
+    uVar3 = 0;
+  }
+  __restgprlr_28(uVar3);
+  return;
 }
 

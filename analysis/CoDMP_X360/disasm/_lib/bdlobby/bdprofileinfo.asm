@@ -60,6 +60,19 @@ LAB_82c29aac:
 ; 82C29AD0  ?deserialize@bdProfileInfo@@UAA_NV?$bdReference@VbdByteBuffer@@@@@Z  (line unknown)
   82C29AD0  7D8802A6             mfspr r12,LR
   82C29AD4  480D6F69             bl 0x82d00a3c
+  82C29AD8  3BE1FF90             subi r31,r1,0x70
+  82C29ADC  9421FF90             stwu r1,-0x70(r1)
+  82C29AE0  7C9E2378             or r30,r4,r4
+  82C29AE4  909F008C             stw r4,0x8c(r31)
+  82C29AE8  38830008             addi r4,r3,0x8
+  82C29AEC  807E0000             lwz r3,0x0(r30)
+  82C29AF0  4BFE87A1             bl 0x82c12290
+  82C29AF4  7C7D1B78             or r29,r3,r3
+  82C29AF8  7FC3F378             or r3,r30,r30
+  82C29AFC  4B82CB4D             bl 0x82456648
+  82C29B00  7FA3EB78             or r3,r29,r29
+  82C29B04  383F0070             addi r1,r31,0x70
+  82C29B08  480D6F84             b 0x82d00a8c
 
 ; 82C29B0C  __unwind$71437  (line unknown)
   82C29B0C  3BECFF90             subi r31,r12,0x70

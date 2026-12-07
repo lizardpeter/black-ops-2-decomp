@@ -3,3 +3,29 @@
 ; 822AF118  mp_sqrmod  (line unknown)
   822AF118  7D8802A6             mfspr r12,LR
   822AF11C  48A51921             bl 0x82d00a3c
+  822AF120  9421FF80             stwu r1,-0x80(r1)
+  822AF124  7C7F1B78             or r31,r3,r3
+  822AF128  38610050             addi r3,r1,0x50
+  822AF12C  7C9E2378             or r30,r4,r4
+  822AF130  7CBD2B78             or r29,r5,r5
+  822AF134  4800097D             bl 0x822afab0
+  822AF138  2F030000             cmpwi cr6,r3,0x0
+  822AF13C  409A003C             bne cr6,0x822af178
+  822AF140  38810050             addi r4,r1,0x50
+  822AF144  7FE3FB78             or r3,r31,r31
+  822AF148  480008E1             bl 0x822afa28
+  822AF14C  7C7F1B78             or r31,r3,r3
+  822AF150  2F030000             cmpwi cr6,r3,0x0
+  822AF154  38610050             addi r3,r1,0x50
+  822AF158  409A0018             bne cr6,0x822af170
+  822AF15C  7FA5EB78             or r5,r29,r29
+  822AF160  7FC4F378             or r4,r30,r30
+  822AF164  4800285D             bl 0x822b19c0
+  822AF168  7C7F1B78             or r31,r3,r3
+  822AF16C  38610050             addi r3,r1,0x50
+LAB_822af170:
+  822AF170  48002049             bl 0x822b11b8
+  822AF174  7FE3FB78             or r3,r31,r31
+LAB_822af178:
+  822AF178  38210080             addi r1,r1,0x80
+  822AF17C  48A51910             b 0x82d00a8c

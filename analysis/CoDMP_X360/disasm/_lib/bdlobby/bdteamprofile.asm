@@ -58,6 +58,19 @@ LAB_82c2997c:
 ; 82C299A0  ?deserialize@bdTeamProfile@@UAA_NV?$bdReference@VbdByteBuffer@@@@@Z  (line unknown)
   82C299A0  7D8802A6             mfspr r12,LR
   82C299A4  480D7099             bl 0x82d00a3c
+  82C299A8  3BE1FF90             subi r31,r1,0x70
+  82C299AC  9421FF90             stwu r1,-0x70(r1)
+  82C299B0  7C9E2378             or r30,r4,r4
+  82C299B4  909F008C             stw r4,0x8c(r31)
+  82C299B8  38830008             addi r4,r3,0x8
+  82C299BC  807E0000             lwz r3,0x0(r30)
+  82C299C0  4BFE88D1             bl 0x82c12290
+  82C299C4  7C7D1B78             or r29,r3,r3
+  82C299C8  7FC3F378             or r3,r30,r30
+  82C299CC  4B82CC7D             bl 0x82456648
+  82C299D0  7FA3EB78             or r3,r29,r29
+  82C299D4  383F0070             addi r1,r31,0x70
+  82C299D8  480D70B4             b 0x82d00a8c
 
 ; 82C299DC  __unwind$71427  (line unknown)
   82C299DC  3BECFF90             subi r31,r12,0x70

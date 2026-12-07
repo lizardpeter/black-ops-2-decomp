@@ -232,15 +232,24 @@ void _RB_StreamMoveImages__YAXXZ(void)
 
 
 // 83345368  ?RB_StreamWaitMove@@YAXXZ  (line unknown)
+// global DAT_85ae81b4 85ae81b4 HighGlobal int (4)
 
 /* WARNING: Removing unreachable block (ram,0x83345384) */
 
 void _RB_StreamWaitMove__YAXXZ(void)
 
 {
+  int iVar1;
+  
   PIXBeginNamedEvent_Copy_NoVarArgs(0xffffffffffffffff,0xffffffff822ca544);
-                    /* WARNING: Subroutine does not return */
   _PROFC_BeginEntry__YAXXZ();
+  while ((DAT_85ae81b4 != 0 &&
+         (iVar1 = _R_HW_IsFencePending__YAHPBK_Z(0xffffffff85ae81b0), iVar1 != 0))) {
+    _Sys_Sleep__YAXH_Z(1);
+  }
+  _PROFC_EndEntry__YAXXZ();
+  PIXEndNamedEvent();
+  return;
 }
 
 

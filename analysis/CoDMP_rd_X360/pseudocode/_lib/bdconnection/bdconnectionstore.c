@@ -1363,8 +1363,17 @@ void _enqueue___bdQueue_V__bdReference_VbdConnection______QAAXABV__bdReference_V
 void _dequeue___bdQueue_V__bdReference_VbdConnection______QAAXXZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  undefined4 uVar2;
+  longlong lVar1;
+  
+  uVar2 = __savegprlr_28();
+  lVar1 = _getSize___bdQueue_V__bdReference_VbdConnection______QBAIXZ(uVar2);
+  _bdHandleAssert__YAX_NQBD11I1ZZ
+            (-(lVar1 != 0) & 1,0xffffffff822894b0,0xffffffff822894c0,0xffffffff822e2ad0,0x14,
+             0xffffffff82289528);
+  _removeHead___bdLinkedList_V__bdReference_VbdConnection______QAAXXZ(uVar2);
+  __restgprlr_28();
+  return;
 }
 
 
@@ -1373,8 +1382,18 @@ void _dequeue___bdQueue_V__bdReference_VbdConnection______QAAXXZ(void)
 void _peek___bdQueue_V__bdReference_VbdConnection______QAAAAV__bdReference_VbdConnection____XZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  undefined4 uVar2;
+  longlong lVar1;
+  
+  uVar2 = __savegprlr_28();
+  lVar1 = _getSize___bdQueue_V__bdReference_VbdConnection______QBAIXZ(uVar2);
+  _bdHandleAssert__YAX_NQBD11I1ZZ
+            (-(lVar1 != 0) & 1,0xffffffff822894b0,0xffffffff822894c0,0xffffffff822e2b0c,0x1b,
+             0xffffffff82289588);
+  _getHead___bdLinkedList_V__bdReference_VbdConnection______QAAAAV__bdReference_VbdConnection____XZ
+            (uVar2);
+  __restgprlr_28();
+  return;
 }
 
 
@@ -1578,11 +1597,20 @@ void __1__bdArray_V__bdReference_VbdConnection______QAA_XZ(undefined4 param_1)
 
 // 833DA5D0  ??A?$bdArray@V?$bdReference@VbdConnection@@@@@@QAAAAV?$bdReference@VbdConnection@@@@I@Z  (line unknown)
 
-void __A__bdArray_V__bdReference_VbdConnection______QAAAAV__bdReference_VbdConnection____I_Z(void)
+void __A__bdArray_V__bdReference_VbdConnection______QAAAAV__bdReference_VbdConnection____I_Z
+               (undefined8 param_1,uint param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  uint *puVar2;
+  undefined8 uVar1;
+  
+  puVar2 = (uint *)__savegprlr_28();
+  uVar1 = _rangeCheck___bdArray_V__bdReference_VbdConnection______QBA_NI_Z(puVar2,param_2);
+  _bdHandleAssert__YAX_NQBD11I1ZZ
+            (uVar1,0xffffffff82139684,0xffffffff82139694,0xffffffff822e2b44,0x68,0xffffffff82139704)
+  ;
+  __restgprlr_28((ulonglong)*puVar2 + ((ulonglong)param_2 & 0x3fffffff) * 4);
+  return;
 }
 
 
@@ -1987,22 +2015,19 @@ void _clear___bdLinkedList_V__bdReference_VbdConnection______QAAXXZ(int *param_1
 }
 
 
-// 833DAF18  getHead  (line unknown)
+// 833DAF18  ?getHead@?$bdLinkedList@V?$bdReference@VbdConnection@@@@@@QAAAAV?$bdReference@VbdConnection@@@@XZ  (line unknown)
 
-/* public: class bdReference<class bdConnection> & __cdecl bdLinkedList<class bdReference<class
-   bdConnection> >::getHead(void) */
-
-bdReference<bdConnection> * __thiscall
-bdLinkedList<bdReference<bdConnection>_>::getHead(bdLinkedList<bdReference<bdConnection>_> *this)
+int _getHead___bdLinkedList_V__bdReference_VbdConnection______QAAAAV__bdReference_VbdConnection____XZ
+              (int *param_1)
 
 {
-  bdLinkedList<bdReference<bdConnection>_> *pbStack00000014;
+  int *piStack00000014;
   
-  pbStack00000014 = this;
+  piStack00000014 = param_1;
   _bdHandleAssert__YAX_NQBD11I1ZZ
-            (*(int *)this != 0,0xffffffff82284b98,0xffffffff82284bac,0xffffffff822e2b84,0x37,
+            (*param_1 != 0,0xffffffff82284b98,0xffffffff82284bac,0xffffffff822e2b84,0x37,
              0xffffffff82284c28);
-  return *(bdReference<bdConnection> **)pbStack00000014;
+  return *piStack00000014;
 }
 
 
@@ -2108,17 +2133,12 @@ void _clear___bdArray_V__bdReference_VbdConnection______QAAXXZ(undefined4 *param
 }
 
 
-// 833DB168  rangeCheck  (line unknown)
+// 833DB168  ?rangeCheck@?$bdArray@V?$bdReference@VbdConnection@@@@@@QBA_NI@Z  (line unknown)
 
-/* public: bool __cdecl bdArray<class bdReference<class bdConnection> >::rangeCheck(unsigned
-   int)const  */
-
-bool __thiscall
-bdArray<bdReference<bdConnection>_>::rangeCheck
-          (bdArray<bdReference<bdConnection>_> *this,uint param_1)
+byte _rangeCheck___bdArray_V__bdReference_VbdConnection______QBA_NI_Z(int param_1,uint param_2)
 
 {
-  return (bool)(-(param_1 < *(uint *)(this + 8)) & 1);
+  return -(param_2 < *(uint *)(param_1 + 8)) & 1;
 }
 
 

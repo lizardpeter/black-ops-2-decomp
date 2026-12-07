@@ -352,14 +352,12 @@ void _BG_ClearSurfaceTypeSounds__YAXXZ(void)
 }
 
 
-// 82E2C7A0  BG_SetupAttachmentField  (line unknown)
+// 82E2C7A0  ?BG_SetupAttachmentField@@YAXPAUWeaponVariantDef@@@Z  (line unknown)
 
-/* void __cdecl BG_SetupAttachmentField(struct WeaponVariantDef *) */
-
-void BG_SetupAttachmentField(WeaponVariantDef *param_1)
+void _BG_SetupAttachmentField__YAXPAUWeaponVariantDef___Z(int param_1)
 
 {
-  uint local_10;
+  undefined4 local_10;
   
   for (local_10 = 1; (int)local_10 < 0x3f; local_10 = local_10 + 1) {
     if (*(int *)(*(int *)(param_1 + 0x18) + local_10 * 4) != 0) {
@@ -410,18 +408,16 @@ void _SetConfigString__YAXPAPADPBD_Z(undefined4 *param_1,char *param_2)
 }
 
 
-// 82E2C920  BG_WeaponUpdateField  (line unknown)
+// 82E2C920  ?BG_WeaponUpdateField@@YA_NPBD0@Z  (line unknown)
 
-/* bool __cdecl BG_WeaponUpdateField(char const *,char const *) */
-
-bool BG_WeaponUpdateField(char *param_1,char *param_2)
+undefined8 _BG_WeaponUpdateField__YA_NPBD0_Z(undefined4 param_1,undefined4 param_2)
 
 {
-  WeaponVariantDef *_Src;
-  int iVar1;
-  bool bVar2;
-  char *pcStack00000014;
-  char *pcStack0000001c;
+  void *_Src;
+  int iVar2;
+  undefined8 uVar1;
+  undefined4 uStack00000014;
+  undefined4 uStack0000001c;
   undefined1 auStack_1370 [716];
   undefined1 auStack_10a4 [3832];
   undefined1 auStack_1ac [128];
@@ -430,41 +426,40 @@ bool BG_WeaponUpdateField(char *param_1,char *param_2)
   uint local_18;
   uint local_14;
   
-  pcStack00000014 = param_1;
-  pcStack0000001c = param_2;
+  uStack00000014 = param_1;
+  uStack0000001c = param_2;
   local_18 = _BG_FindWeaponForName__YA_ATWeapon__PBD_Z(param_1);
   if ((local_18 & 0xff) == 0) {
-    bVar2 = false;
+    uVar1 = 0;
   }
   else {
     local_14 = local_18;
-    _Src = (WeaponVariantDef *)_BG_GetWeaponVariantDef__YAPBUWeaponVariantDef__TWeapon___Z(local_18)
-    ;
+    _Src = (void *)_BG_GetWeaponVariantDef__YAPBUWeaponVariantDef__TWeapon___Z(local_18);
     memcpy(auStack_1370,_Src,0x2cc);
-    memcpy(auStack_10a4,*(void **)(_Src + 8),0x990);
-    XMemCpy(auStack_1ac,*(undefined4 *)(*(int *)(_Src + 8) + 0x758),0x80);
-    XMemCpy(auStack_12c,*(undefined4 *)(*(int *)(_Src + 8) + 0x75c),0x80);
-    XMemCpy(auStack_ac,*(undefined4 *)(*(int *)(_Src + 8) + 0x8fc),0x54);
-    iVar1 = _ParseConfigStringToStruct__YAHPAEPBUcspField_t__HPBDHP6AH02HH_ZP6AX02_Z_Z
-                      (auStack_1370,0xffffffff834db0f0,0x404,pcStack0000001c,0x30,0xffffffff82e2cab8
-                       ,0xffffffff82e2dec8);
-    if (iVar1 == 0) {
-      bVar2 = false;
+    memcpy(auStack_10a4,*(void **)((int)_Src + 8),0x990);
+    XMemCpy(auStack_1ac,*(undefined4 *)(*(int *)((int)_Src + 8) + 0x758),0x80);
+    XMemCpy(auStack_12c,*(undefined4 *)(*(int *)((int)_Src + 8) + 0x75c),0x80);
+    XMemCpy(auStack_ac,*(undefined4 *)(*(int *)((int)_Src + 8) + 0x8fc),0x54);
+    iVar2 = _ParseConfigStringToStruct__YAHPAEPBUcspField_t__HPBDHP6AH02HH_ZP6AX02_Z_Z
+                      (auStack_1370,0xffffffff834db0f0,0x404,uStack0000001c,0x30,0xffffffff82e2cab8,
+                       0xffffffff82e2dec8);
+    if (iVar2 == 0) {
+      uVar1 = 0;
     }
     else {
       memcpy(_Src,auStack_1370,0x2cc);
-      memcpy(*(void **)(_Src + 8),auStack_10a4,0x990);
-      XMemCpy(*(undefined4 *)(*(int *)(_Src + 8) + 0x758),auStack_1ac,0x80);
-      XMemCpy(*(undefined4 *)(*(int *)(_Src + 8) + 0x75c),auStack_12c,0x80);
-      XMemCpy(*(undefined4 *)(*(int *)(_Src + 8) + 0x8fc),auStack_ac,0x54);
-      BG_SetupTransitionTimes(_Src);
+      memcpy(*(void **)((int)_Src + 8),auStack_10a4,0x990);
+      XMemCpy(*(undefined4 *)(*(int *)((int)_Src + 8) + 0x758),auStack_1ac,0x80);
+      XMemCpy(*(undefined4 *)(*(int *)((int)_Src + 8) + 0x75c),auStack_12c,0x80);
+      XMemCpy(*(undefined4 *)(*(int *)((int)_Src + 8) + 0x8fc),auStack_ac,0x54);
+      _BG_SetupTransitionTimes__YAXPAUWeaponVariantDef___Z(_Src);
       _BG_CheckWeaponDamageRanges__YAXPAUWeaponVariantDef___Z(_Src);
-      BG_SetupAttachmentField(_Src);
+      _BG_SetupAttachmentField__YAXPAUWeaponVariantDef___Z(_Src);
       _CG_WeaponMyChanges__YAXXZ();
-      bVar2 = true;
+      uVar1 = 1;
     }
   }
-  return bVar2;
+  return uVar1;
 }
 
 
@@ -952,11 +947,9 @@ int _BG_RegisterSurfaceTypeSounds__YAPAPADPBD_Z(SurfaceTypeSoundList *param_1)
 }
 
 
-// 82E2DC78  BG_SetupTransitionTimes  (line unknown)
+// 82E2DC78  ?BG_SetupTransitionTimes@@YAXPAUWeaponVariantDef@@@Z  (line unknown)
 
-/* void __cdecl BG_SetupTransitionTimes(struct WeaponVariantDef *) */
-
-void BG_SetupTransitionTimes(WeaponVariantDef *param_1)
+void _BG_SetupTransitionTimes__YAXPAUWeaponVariantDef___Z(int param_1)
 
 {
   if (*(int *)(param_1 + 0x1f0) < 1) {

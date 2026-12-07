@@ -631,60 +631,230 @@ undefined8 _FX_CompareOccQueryDebugEntries__YAHPBX0_Z(int param_1,int param_2)
 
 // 82620A08  ?FX_DrawMarkProfile@@YAXW4LocalClientNum_t@@P6AXPBDAATvec2_t@@@Z2@Z  (line unknown)
 
-void _FX_DrawMarkProfile__YAXW4LocalClientNum_t__P6AXPBDAATvec2_t___Z2_Z(void)
+void _FX_DrawMarkProfile__YAXW4LocalClientNum_t__P6AXPBDAATvec2_t___Z2_Z
+               (undefined8 param_1,code *param_2,undefined4 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  short sVar1;
+  byte bVar2;
+  undefined8 in_r0;
+  undefined4 uVar4;
+  int iVar5;
+  int iVar6;
+  undefined8 uVar3;
+  char cVar7;
+  short *local_80;
+  uint local_7c;
+  short local_78;
+  int local_74;
+  int local_70;
+  uint local_6c;
+  int local_68;
+  uint local_64;
+  int local_60;
+  undefined4 *local_5c;
+  undefined4 *local_58;
+  int local_54;
+  int local_50;
+  uint local_4c;
+  int local_40;
+  
+  uVar4 = __savegprlr_28();
+  iVar5 = _FX_GetMarksSystem__YAPAUFxMarksSystem__W4LocalClientNum_t___Z(uVar4);
+  local_78 = *(short *)(iVar5 + 0x26604);
+  local_64 = 0;
+  while (local_78 != -1) {
+    local_64 = local_64 + 1;
+    iVar6 = _FX_MarkFromHandle__YAPAUFxMark__PAUFxMarksSystem__G_Z(iVar5,local_78);
+    local_78 = *(short *)(iVar6 + 2);
+  }
+  local_7c = 0;
+  for (local_58 = *(undefined4 **)(iVar5 + 0x26610); local_58 != (undefined4 *)0x0;
+      local_58 = (undefined4 *)*local_58) {
+    local_7c = local_7c + 1;
+  }
+  local_6c = 0;
+  for (local_5c = *(undefined4 **)(iVar5 + 0x26614); local_5c != (undefined4 *)0x0;
+      local_5c = (undefined4 *)*local_5c) {
+    local_6c = local_6c + 1;
+  }
+  local_4c = 0;
+  local_40 = 0;
+  local_70 = 0;
+  local_60 = 0;
+  local_74 = 0;
+  local_54 = 0;
+  local_68 = 0;
+  for (local_80 = (short *)(iVar5 + 0x1000); local_80 != (short *)(iVar5 + 0x6000);
+      local_80 = (short *)((int)local_80 + 0x50)) {
+    if (*(int *)((int)local_80 + 4) == -1) {
+      local_4c = local_4c + 1;
+    }
+    else {
+      local_54 = local_54 +
+                 (uint)*(ushort *)((int)local_80 + 0x4a) +
+                 (*(ushort *)((int)local_80 + 0x4a) / 2) * -2;
+      local_68 = local_68 +
+                 (uint)*(byte *)((int)local_80 + 0x4c) + (*(byte *)((int)local_80 + 0x4c) / 2) * -2;
+      bVar2 = *(byte *)((int)local_80 + 0x47) & 0xc0;
+      if (bVar2 < 0x81) {
+        if (bVar2 == 0x80) {
+          local_60 = local_60 + 1;
+        }
+        else if ((*(byte *)((int)local_80 + 0x47) & 0xc0) == 0) {
+          local_40 = local_40 + 1;
+        }
+        else if (bVar2 == 0x40) {
+          local_74 = local_74 + 1;
+        }
+      }
+      else if (bVar2 == 0xc0) {
+        local_70 = local_70 + 1;
+      }
+    }
+  }
+  if (local_64 != local_4c) {
+    uVar3 = _va__YAPADPBDZZ(0xffffffff8205b758,local_64,local_4c);
+    cVar7 = Assert_MyHandler(0xffffffff8205d050,0x24f,0,0xffffffff8205d238,0xffffffff82002b2c,uVar3)
+    ;
+    if (cVar7 == '\0') {
+      trapWord(0x1f,in_r0,0x16);
+    }
+  }
+  uVar3 = _va__YAPADPBDZZ(0xffffffff8205d208,0x100 - (ulonglong)local_64,0x100,
+                          *(undefined4 *)(iVar5 + 0x2661c),*(undefined4 *)(iVar5 + 0x26620));
+  (*param_2)(uVar3,param_3);
+  uVar3 = _va__YAPADPBDZZ(0xffffffff8205d1dc,0x400 - (ulonglong)local_7c,0x400,local_68);
+  (*param_2)(uVar3,param_3);
+  uVar3 = _va__YAPADPBDZZ(0xffffffff8205d1b0,0x600 - (ulonglong)local_6c,0x600,local_54);
+  (*param_2)(uVar3,param_3);
+  (*param_2)(0xffffffff8200f1f8,param_3);
+  uVar3 = _va__YAPADPBDZZ(0xffffffff8205d198,local_40);
+  (*param_2)(uVar3,param_3);
+  uVar3 = _va__YAPADPBDZZ(0xffffffff8205d180,local_74);
+  (*param_2)(uVar3,param_3);
+  uVar3 = _va__YAPADPBDZZ(0xffffffff8205d16c,local_60);
+  (*param_2)(uVar3,param_3);
+  uVar3 = _va__YAPADPBDZZ(0xffffffff8205d15c,local_70);
+  (*param_2)(uVar3,param_3);
+  _FX_DrawMarkProfile_MarkPrint__YAXPAUFxMarksSystem__GPBDHP6AX1AATvec2_t___Z2_Z
+            (iVar5,*(undefined2 *)(iVar5 + 0x26606),0xffffffff82005664,0,param_2,param_3);
+  for (local_50 = 0; local_50 != 0x700; local_50 = local_50 + 1) {
+    _FX_DrawMarkProfile_MarkPrint__YAXPAUFxMarksSystem__GPBDHP6AX1AATvec2_t___Z2_Z
+              (iVar5,*(undefined2 *)(iVar5 + 0x25800 + local_50 * 2),0xffffffff82006858,local_50,
+               param_2,param_3);
+  }
+  for (local_80 = (short *)(iVar5 + 0x1000); local_80 != (short *)(iVar5 + 0x6000);
+      local_80 = local_80 + 0x28) {
+    if (((*(int *)(local_80 + 2) != -1) && (*local_80 == -1)) &&
+       ((*(byte *)((int)local_80 + 0x47) & 0xc0) == 0x40)) {
+      sVar1 = local_80[0x24];
+      uVar3 = _FX_MarkToHandle__YAGPAUFxMarksSystem__PAUFxMark___Z(iVar5,local_80);
+      _FX_DrawMarkProfile_MarkPrint__YAXPAUFxMarksSystem__GPBDHP6AX1AATvec2_t___Z2_Z
+                (iVar5,uVar3,0xffffffff8205d158,sVar1,param_2,param_3);
+    }
+  }
+  __restgprlr_28();
+  return;
 }
 
 
-// 82620F80  FX_DrawMarkProfile_MarkPrint  (line unknown)
+// 82620F80  ?FX_DrawMarkProfile_MarkPrint@@YAXPAUFxMarksSystem@@GPBDHP6AX1AATvec2_t@@@Z2@Z  (line unknown)
 
-/* void __cdecl FX_DrawMarkProfile_MarkPrint(struct FxMarksSystem *,unsigned short,char const
-   *,int,void (__cdecl*)(char const *,union vec2_t &),union vec2_t &) */
-
-void FX_DrawMarkProfile_MarkPrint
-               (FxMarksSystem *param_1,ushort param_2,char *param_3,int param_4,
-               _func_void_char_ptr_vec2_t_ptr *param_5,vec2_t *param_6)
+void _FX_DrawMarkProfile_MarkPrint__YAXPAUFxMarksSystem__GPBDHP6AX1AATvec2_t___Z2_Z
+               (undefined8 param_1,short param_2,undefined4 param_3,undefined4 param_4,code *param_5
+               ,undefined4 param_6)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28(param_1,param_2,param_3,param_4,param_5,param_6);
+  byte bVar1;
+  undefined8 in_r0;
+  undefined4 uVar3;
+  short *psVar4;
+  char cVar5;
+  undefined8 uVar2;
+  short local_50;
+  short local_4e;
+  byte local_4c;
+  int local_48;
+  int local_44;
+  int local_40;
+  
+  local_50 = param_2;
+  uVar3 = __savegprlr_28();
+  local_40 = 0;
+  local_44 = 0;
+  local_48 = 0;
+  local_4c = 0;
+  local_4e = -1;
+  while (local_50 != -1) {
+    psVar4 = (short *)_FX_MarkFromHandle__YAPAUFxMark__PAUFxMarksSystem__G_Z(uVar3,local_50);
+    if ((*(int *)(psVar4 + 2) == -1) &&
+       (cVar5 = Assert_MyHandler(0xffffffff8205d050,0x1ec,0,0xffffffff8205c10c,0xffffffff8200143a),
+       cVar5 == '\0')) {
+      trapWord(0x1f,in_r0,0x16);
+    }
+    if ((*psVar4 != local_4e) &&
+       (cVar5 = Assert_MyHandler(0xffffffff8205d050,0x1ed,0,0xffffffff8205d28c,0xffffffff8200143a),
+       cVar5 == '\0')) {
+      trapWord(0x1f,in_r0,0x16);
+    }
+    local_44 = local_44 + (uint)*(byte *)(psVar4 + 0x26);
+    local_48 = local_48 + (uint)(ushort)psVar4[0x25];
+    bVar1 = *(byte *)((int)psVar4 + 0x47) & 0xc0;
+    if (local_40 == 0) {
+      local_4c = bVar1;
+    }
+    if (local_4c != bVar1) {
+      uVar2 = _va__YAPADPBDZZ(0xffffffff8205b758,local_4c,bVar1);
+      cVar5 = Assert_MyHandler(0xffffffff8205d050,499,0,0xffffffff8205d274,0xffffffff82002b2c,uVar2)
+      ;
+      if (cVar5 == '\0') {
+        trapWord(0x1f,in_r0,0x16);
+      }
+    }
+    local_40 = local_40 + 1;
+    local_4e = local_50;
+    local_50 = psVar4[1];
+  }
+  if (local_40 != 0) {
+    uVar2 = _typeAsString__YAPBDE_Z(local_4c);
+    uVar2 = _va__YAPADPBDZZ(0xffffffff8205d254,param_3,param_4,uVar2,local_40,local_48,local_44);
+    (*param_5)(uVar2,param_6);
+  }
+  __restgprlr_28();
+  return;
 }
 
 
-// 826211B0  typeAsString  (line unknown)
+// 826211B0  ?typeAsString@@YAPBDE@Z  (line unknown)
 
-/* char const * __cdecl typeAsString(unsigned char) */
-
-char * typeAsString(uchar param_1)
+undefined8 _typeAsString__YAPBDE_Z(byte param_1)
 
 {
   undefined8 in_r0;
   char cVar1;
-  uchar uStack00000017;
+  byte bStack00000017;
   
   if (param_1 < 0x81) {
     if (param_1 == 0x80) {
-      return "ebrush";
+      return 0xffffffff8205d2c4;
     }
-    if (param_1 == '\0') {
-      return "wbrush";
+    if (param_1 == 0) {
+      return 0xffffffff8205d2d4;
     }
-    if (param_1 == '@') {
-      return "wmodel";
+    if (param_1 == 0x40) {
+      return 0xffffffff8205d2bc;
     }
   }
   else if (param_1 == 0xc0) {
-    return "emodel";
+    return 0xffffffff8205d2cc;
   }
-  uStack00000017 = param_1;
+  bStack00000017 = param_1;
   cVar1 = Assert_MyHandler(0xffffffff8205d050,0x1a5,0,0xffffffff8200143a,0xffffffff8205d2b0);
   if (cVar1 == '\0') {
     trapWord(0x1f,in_r0,0x16);
   }
-  return "unknown";
+  return 0xffffffff8200566c;
 }
 
 

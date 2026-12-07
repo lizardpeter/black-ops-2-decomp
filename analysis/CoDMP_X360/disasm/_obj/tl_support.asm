@@ -97,7 +97,7 @@ LAB_82625894:
   8262589C  7D8803A6             mtspr LR,r12
   826258A0  4E800020             blr
 
-; 826258A8  Sys_SetupTLCallbacks  (line unknown)
+; 826258A8  ?Sys_SetupTLCallbacks@@YAXH@Z  (line unknown)
   826258A8  7D8802A6             mfspr r12,LR
   826258AC  9181FFF8             stw r12,-0x8(r1)
   826258B0  FBE1FFF0             std r31,-0x10(r1)

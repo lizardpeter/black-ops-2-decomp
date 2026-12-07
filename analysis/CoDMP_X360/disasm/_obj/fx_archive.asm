@@ -3,10 +3,116 @@
 ; 82468D38  ?MemFile_WriteCString@@YAXPAUMemoryFile@@PBD@Z  (line unknown)
   82468D38  7D8802A6             mfspr r12,LR
   82468D3C  48897D01             bl 0x82d00a3c
+  82468D40  9421FF90             stwu r1,-0x70(r1)
+  82468D44  7C7E1B78             or r30,r3,r3
+  82468D48  7C9D2378             or r29,r4,r4
+  82468D4C  2B040000             cmplwi cr6,r4,0x0
+  82468D50  409A0038             bne cr6,0x82468d88
+  82468D54  3D608226             lis r11,-0x7dda
+  82468D58  3D408201             lis r10,-0x7dff
+  82468D5C  3D208205             lis r9,-0x7dfb
+  82468D60  38EBC6DA             subi r7,r11,0x3926
+  82468D64  38CAFFB4             subi r6,r10,0x4c
+  82468D68  38695470             addi r3,r9,0x5470
+  82468D6C  38A00000             li r5,0x0
+  82468D70  38800096             li r4,0x96
+  82468D74  48227705             bl 0x82690478
+  82468D78  5468063E             rlwinm r8,r3,0x0,0x18,0x1f
+  82468D7C  2B080000             cmplwi cr6,r8,0x0
+  82468D80  409A0008             bne cr6,0x82468d88
+  82468D84  0FE00016             twi r0,0x16
+LAB_82468d88:
+  82468D88  7FABEB78             or r11,r29,r29
+LAB_82468d8c:
+  82468D8C  894B0000             lbz r10,0x0(r11)
+  82468D90  396B0001             addi r11,r11,0x1
+  82468D94  2B0A0000             cmplwi cr6,r10,0x0
+  82468D98  409AFFF4             bne cr6,0x82468d8c
+  82468D9C  7D7D5850             subf r11,r29,r11
+  82468DA0  394BFFFF             subi r10,r11,0x1
+  82468DA4  817E0010             lwz r11,0x10(r30)
+  82468DA8  554A003E             rlwinm r10,r10,0x0,0x0,0x1f
+  82468DAC  3BEA0001             addi r31,r10,0x1
+  82468DB0  7D2BFA14             add r9,r11,r31
+  82468DB4  2F097FF8             cmpwi cr6,r9,0x7ff8
+  82468DB8  4198001C             blt cr6,0x82468dd4
+  82468DBC  7FA5EB78             or r5,r29,r29
+  82468DC0  7FE4FB78             or r4,r31,r31
+  82468DC4  7FC3F378             or r3,r30,r30
+  82468DC8  4826BF09             bl 0x826d4cd0
+  82468DCC  38210070             addi r1,r1,0x70
+  82468DD0  48897CBC             b 0x82d00a8c
+LAB_82468dd4:
+  82468DD4  7D6BF214             add r11,r11,r30
+  82468DD8  7FE5FB78             or r5,r31,r31
+  82468DDC  7FA4EB78             or r4,r29,r29
+  82468DE0  386B0030             addi r3,r11,0x30
+  82468DE4  486FCC9D             bl 0x82b65a80
+  82468DE8  817E0010             lwz r11,0x10(r30)
+  82468DEC  7D7F5A14             add r11,r31,r11
+  82468DF0  917E0010             stw r11,0x10(r30)
+  82468DF4  38210070             addi r1,r1,0x70
+  82468DF8  48897C94             b 0x82d00a8c
 
 ; 82468E00  ?FX_EffectFromHandle@@YAPAUFxEffect@@PAUFxSystem@@G@Z  (line unknown)
   82468E00  7D8802A6             mfspr r12,LR
   82468E04  48897C39             bl 0x82d00a3c
+  82468E08  9421FF90             stwu r1,-0x70(r1)
+  82468E0C  3D608205             lis r11,-0x7dfb
+  82468E10  7C7E1B78             or r30,r3,r3
+  82468E14  7C9F2378             or r31,r4,r4
+  82468E18  2B030000             cmplwi cr6,r3,0x0
+  82468E1C  3BAB554C             addi r29,r11,0x554c
+  82468E20  409A0034             bne cr6,0x82468e54
+  82468E24  3D608226             lis r11,-0x7dda
+  82468E28  3D408205             lis r10,-0x7dfb
+  82468E2C  38EBC6DA             subi r7,r11,0x3926
+  82468E30  38CA5540             addi r6,r10,0x5540
+  82468E34  7FA3EB78             or r3,r29,r29
+  82468E38  38A00000             li r5,0x0
+  82468E3C  388001C6             li r4,0x1c6
+  82468E40  48227639             bl 0x82690478
+  82468E44  5469063E             rlwinm r9,r3,0x0,0x18,0x1f
+  82468E48  2B090000             cmplwi cr6,r9,0x0
+  82468E4C  409A0008             bne cr6,0x82468e54
+  82468E50  0FE00016             twi r0,0x16
+LAB_82468e54:
+  82468E54  57FF043E             rlwinm r31,r31,0x0,0x10,0x1f
+  82468E58  2B1F4400             cmplwi cr6,r31,0x4400
+  82468E5C  40980024             bge cr6,0x82468e80
+  82468E60  3D60F0F0             lis r11,-0xf10
+  82468E64  616AF0F1             ori r10,r11,0xf0f1
+  82468E68  7D3F5016             mulhwu r9,r31,r10
+  82468E6C  552BE13E             rlwinm r11,r9,0x1c,0x4,0x1f
+  82468E70  556A2036             rlwinm r10,r11,0x4,0x0,0x1b
+  82468E74  7D0A5A14             add r8,r10,r11
+  82468E78  7CE8F851             subf. r7,r8,r31
+  82468E7C  4182004C             beq 0x82468ec8
+LAB_82468e80:
+  82468E80  3D608205             lis r11,-0x7dfb
+  82468E84  809E02A0             lwz r4,0x2a0(r30)
+  82468E88  7FE5FB78             or r5,r31,r31
+  82468E8C  386B5538             addi r3,r11,0x5538
+  82468E90  48276359             bl 0x826df1e8
+  82468E94  3D408200             lis r10,-0x7e00
+  82468E98  3D208205             lis r9,-0x7dfb
+  82468E9C  7C681B78             or r8,r3,r3
+  82468EA0  38EA2960             addi r7,r10,0x2960
+  82468EA4  38C954A8             addi r6,r9,0x54a8
+  82468EA8  38A00000             li r5,0x0
+  82468EAC  388001C7             li r4,0x1c7
+  82468EB0  7FA3EB78             or r3,r29,r29
+  82468EB4  482275C5             bl 0x82690478
+  82468EB8  5468063E             rlwinm r8,r3,0x0,0x18,0x1f
+  82468EBC  2B080000             cmplwi cr6,r8,0x0
+  82468EC0  409A0008             bne cr6,0x82468ec8
+  82468EC4  0FE00016             twi r0,0x16
+LAB_82468ec8:
+  82468EC8  817E02A0             lwz r11,0x2a0(r30)
+  82468ECC  57EA2036             rlwinm r10,r31,0x4,0x0,0x1b
+  82468ED0  7C6A5A14             add r3,r10,r11
+  82468ED4  38210070             addi r1,r1,0x70
+  82468ED8  48897BB4             b 0x82d00a8c
 
 ; 82468EE0  ?FX_GetElemVisuals@@YA?ATFxElemVisuals@@PBUFxElemDef@@H@Z  (line unknown)
   82468EE0  7D8802A6             mfspr r12,LR

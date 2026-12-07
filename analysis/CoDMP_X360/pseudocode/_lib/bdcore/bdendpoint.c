@@ -2,10 +2,30 @@
 
 // 82D2DA60  ??8bdEndpoint@@QBA_NABV0@@Z  (line unknown)
 
-void __8bdEndpoint__QBA_NABV0__Z(void)
+void __8bdEndpoint__QBA_NABV0__Z(undefined8 param_1,int *param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  int *piVar1;
+  int iVar2;
+  int iVar3;
+  undefined8 uVar4;
+  
+  piVar1 = (int *)__savegprlr_28();
+  iVar3 = *piVar1;
+  uVar4 = 0;
+  if (iVar3 == 0) {
+    if (*param_2 == 0) {
+      uVar4 = 1;
+    }
+  }
+  else if (*param_2 != 0) {
+    iVar2 = _getHash_bdCommonAddr__QBAIXZ();
+    iVar3 = _getHash_bdCommonAddr__QBAIXZ(iVar3);
+    if ((iVar3 != iVar2) || (uVar4 = 1, *(longlong *)(piVar1 + 1) != *(longlong *)(param_2 + 1))) {
+      uVar4 = 0;
+    }
+  }
+  __restgprlr_28(uVar4);
+  return;
 }
 

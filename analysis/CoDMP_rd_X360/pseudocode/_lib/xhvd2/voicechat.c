@@ -53,8 +53,98 @@ void VCpSubmitCodecPacket(int param_1,int *param_2)
 void VCpProcessLocal(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  char cVar1;
+  ushort uVar2;
+  int *piVar3;
+  int *piVar4;
+  int iVar5;
+  ushort uVar6;
+  undefined8 in_r0;
+  int iVar7;
+  int iVar8;
+  int *piVar9;
+  int *piVar10;
+  
+  iVar7 = __savegprlr_27();
+  piVar9 = (int *)(iVar7 + 0x34);
+  iVar8 = PacketQueueLength(piVar9);
+  if (iVar8 == *(int *)(iVar7 + 0x14)) {
+    if ((undefined4 *)*piVar9 == (undefined4 *)0x0) {
+      trapWord(0x1f,in_r0,0x19);
+    }
+    if ((**(int **)*piVar9 == 0x103) && (*(char *)(iVar7 + 0x40) == '\0')) {
+      RtlDebugWarning(0xffffffff8222066c,0xffffffff822206d8,**(undefined4 **)(iVar7 + 4));
+      *(undefined1 *)(iVar7 + 0x40) = 1;
+    }
+  }
+  while (((int *)*piVar9 != (int *)0x0 && (piVar3 = *(int **)*piVar9, *piVar3 != 0x103))) {
+    if (piVar3[1] != piVar3[3]) {
+      trapWord(0x1f,in_r0,0x19);
+    }
+    iVar8 = *piVar9;
+    if (iVar8 != 0) {
+      if (iVar8 == *(int *)(iVar7 + 0x38)) {
+        *(undefined4 *)(iVar7 + 0x38) = 0;
+      }
+      *piVar9 = *(int *)(iVar8 + 4);
+      *(undefined4 *)(iVar8 + 4) = 0;
+    }
+    VCpSubmitCodecPacket(iVar7);
+  }
+  piVar10 = (int *)(iVar7 + 0x2c);
+  piVar3 = *(int **)(iVar7 + 0x2c);
+  while ((piVar3 != (int *)0x0 && (piVar4 = (int *)*piVar3, *piVar4 != 0x103))) {
+    iVar8 = *piVar10;
+    iVar5 = piVar4[2];
+    if (iVar8 != 0) {
+      if (iVar8 == *(int *)(iVar7 + 0x30)) {
+        *(undefined4 *)(iVar7 + 0x30) = 0;
+      }
+      *piVar10 = *(int *)(iVar8 + 4);
+      *(undefined4 *)(iVar8 + 4) = 0;
+    }
+    if (*piVar4 == 0) {
+      cVar1 = *(char *)(*(int *)(*(int *)(iVar7 + 4) + 8) + 0x8c);
+      if (*(char *)(iVar7 + 0x3c) != cVar1) {
+        *(char *)(iVar7 + 0x3c) = cVar1;
+      }
+      if (0x7ff < *(ushort *)(iVar7 + 0x3e)) {
+        *(undefined2 *)(iVar7 + 0x3e) = 0;
+      }
+      uVar2 = *(ushort *)(iVar5 + -2);
+      uVar6 = (ushort)*(byte *)(iVar7 + 0x3c) << 0xc;
+      *(ushort *)(iVar5 + -2) = uVar6 | uVar2 & 0xfff;
+      *(ushort *)(iVar5 + -2) = (*(ushort *)(iVar7 + 0x3e) & 0x7ff) << 1 | uVar6 | uVar2 & 1;
+      *(short *)(iVar7 + 0x3e) = *(short *)(iVar7 + 0x3e) + 1;
+      *(ushort *)(iVar5 + -2) =
+           (ushort)((*(uint *)(*(int *)(iVar7 + 4) + 0xd4) & 0xf0000) == 0x10000) |
+           *(ushort *)(iVar5 + -2) & 0xfffe;
+      if (*(int *)(iVar7 + 0x24) != 0) {
+        trapWord(0x1f,in_r0,0x19);
+      }
+      if (*piVar3 == 0) {
+        trapWord(0x1f,in_r0,0x19);
+      }
+      *(undefined4 *)*piVar3 = 0x103;
+      *(undefined4 *)(*piVar3 + 4) = 0;
+      piVar3[1] = 0;
+      if (*(int *)(iVar7 + 0x38) == 0) {
+        *piVar9 = (int)piVar3;
+      }
+      else {
+        *(int **)(*(int *)(iVar7 + 0x38) + 4) = piVar3;
+      }
+      *(int **)(iVar7 + 0x38) = piVar3;
+      *(uint *)(*(int *)(iVar7 + 0x20) + 0xf0) =
+           1 << (**(uint **)(iVar7 + 4) & 0x3f) | *(uint *)(*(int *)(iVar7 + 0x20) + 0xf0);
+    }
+    else {
+      VCpSubmitCodecPacket(iVar7);
+    }
+    piVar3 = (int *)*piVar10;
+  }
+  __restgprlr_27(0);
+  return;
 }
 
 
@@ -63,11 +153,133 @@ void VCpProcessLocal(void)
 void VCpProcessRemote(void)
 
 {
-  undefined1 auStack_9c [156];
+  int iVar1;
+  int iVar2;
+  int iVar3;
+  int iVar4;
+  uint uVar5;
+  uint uVar6;
+  longlong lVar7;
+  int *piVar8;
+  int *piVar9;
+  undefined4 *puVar10;
+  int *piVar11;
+  undefined8 uVar12;
+  undefined8 uVar13;
+  undefined4 local_a0;
+  int local_9c;
+  int local_98;
+  undefined4 *local_80;
   
-  __savegprlr_20();
-                    /* WARNING: Subroutine does not return */
-  memset(auStack_9c,0,0x20);
+  iVar4 = __savegprlr_20();
+  local_a0 = 0;
+  lVar7 = 0;
+  uVar6 = 0;
+  memset(&local_9c,0,0x20);
+  iVar1 = *(int *)(iVar4 + 0x44);
+  iVar2 = *(int *)(iVar4 + 0x48);
+  JitterBufProcess(*(undefined4 *)(iVar4 + 0x4c));
+  puVar10 = *(undefined4 **)(iVar4 + 0x34);
+  piVar9 = (int *)(iVar4 + 0x34);
+  while( true ) {
+    if ((puVar10 == (undefined4 *)0x0) || (*(int *)*puVar10 == 0x103)) break;
+    iVar3 = *piVar9;
+    if (iVar3 != 0) {
+      if (iVar3 == *(int *)(iVar4 + 0x38)) {
+        *(undefined4 *)(iVar4 + 0x38) = 0;
+      }
+      *piVar9 = *(int *)(iVar3 + 4);
+      *(undefined4 *)(iVar3 + 4) = 0;
+    }
+    VCpSubmitCodecPacket(iVar4);
+    puVar10 = (undefined4 *)*piVar9;
+  }
+  puVar10 = *(undefined4 **)(iVar4 + 0x2c);
+  piVar8 = (int *)(iVar4 + 0x2c);
+  piVar11 = (int *)0x0;
+  if (puVar10 != (undefined4 *)0x0) {
+    piVar11 = (int *)*puVar10;
+  }
+  uVar5 = PacketQueueLength(piVar9);
+  if ((((piVar11 == (int *)0x0) || (*piVar11 == 0x103)) && (uVar5 < 2)) &&
+     (*(int *)(iVar4 + 0x44) == 0)) {
+    *(undefined4 *)(iVar4 + 0x44) = 1;
+    (**(code **)(**(int **)(iVar4 + 0x3c) + 0x5c))();
+    lVar7 = (**(code **)(**(int **)(iVar4 + 0x3c) + 0x50))(*(int **)(iVar4 + 0x3c),0,0);
+    if (-1 < lVar7) {
+      *(undefined4 *)(iVar4 + 0x40) = 0;
+    }
+  }
+  uVar13 = 0x3ff0000000000000;
+  if (*(int *)(iVar4 + 0x44) == 0) {
+    if (uVar5 < 3) {
+      *(undefined4 *)(iVar4 + 0x48) = 0;
+      uVar12 = 0x3fefae1480000000;
+    }
+    else if (uVar5 < 9) {
+      *(undefined4 *)(iVar4 + 0x48) = 1;
+      uVar12 = uVar13;
+    }
+    else {
+      *(undefined4 *)(iVar4 + 0x48) = 2;
+      uVar12 = 0x3ff028f5c0000000;
+    }
+    if (iVar2 != *(int *)(iVar4 + 0x48)) {
+      (**(code **)(**(int **)(iVar4 + 0x3c) + 0x68))(uVar12);
+    }
+  }
+  if (puVar10 != (undefined4 *)0x0) {
+    while( true ) {
+      if (((*piVar11 == 0x103) || (*(uint *)(iVar4 + 0x14) <= uVar6)) ||
+         (uVar5 = PacketQueueLength(piVar9), *(uint *)(iVar4 + 0x14) <= uVar5)) goto LAB_830731fc;
+      *piVar11 = 0x103;
+      local_a0 = 0;
+      local_98 = piVar11[2];
+      local_9c = piVar11[3];
+      local_80 = puVar10;
+      lVar7 = (**(code **)(**(int **)(iVar4 + 0x3c) + 0x54))(*(int **)(iVar4 + 0x3c),&local_a0,0);
+      if (lVar7 < 0) break;
+      iVar2 = *piVar8;
+      if (iVar2 != 0) {
+        if (iVar2 == *(int *)(iVar4 + 0x30)) {
+          *(undefined4 *)(iVar4 + 0x30) = 0;
+        }
+        *piVar8 = *(int *)(iVar2 + 4);
+        *(undefined4 *)(iVar2 + 4) = 0;
+      }
+      puVar10[1] = 0;
+      if (*(int *)(iVar4 + 0x38) == 0) {
+        *piVar9 = (int)puVar10;
+      }
+      else {
+        *(undefined4 **)(*(int *)(iVar4 + 0x38) + 4) = puVar10;
+      }
+      *(undefined4 **)(iVar4 + 0x38) = puVar10;
+      uVar6 = uVar6 + 1;
+      puVar10 = (undefined4 *)*piVar8;
+      if (puVar10 == (undefined4 *)0x0) goto LAB_830731fc;
+      piVar11 = (int *)*puVar10;
+    }
+    lVar7 = 0;
+    *piVar11 = 0;
+  }
+LAB_830731fc:
+  if (((*(int *)(iVar4 + 0x44) == 1) && (iVar1 == 1)) &&
+     (uVar6 = PacketQueueLength(piVar9), 2 < uVar6)) {
+    if (*(int *)(iVar4 + 0x40) == 0) {
+      lVar7 = (**(code **)(**(int **)(iVar4 + 0x3c) + 0x68))(uVar13);
+      if (-1 < lVar7) {
+        *(undefined4 *)(iVar4 + 0x48) = 1;
+        lVar7 = (**(code **)(**(int **)(iVar4 + 0x3c) + 0x4c))(*(int **)(iVar4 + 0x3c),0,0);
+        if (-1 < lVar7) {
+          *(undefined4 *)(iVar4 + 0x40) = 1;
+        }
+      }
+    }
+    *(undefined4 *)(iVar4 + 0x44) = 0;
+  }
+  __restgprlr_20(lVar7);
+  return;
 }
 
 
@@ -97,48 +309,341 @@ undefined8 VoiceChatProcess(int param_1)
 void VoiceChatStop(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  int *piVar1;
+  undefined8 in_r0;
+  int iVar3;
+  longlong lVar2;
+  
+  iVar3 = __savegprlr_29();
+  if ((iVar3 != 0) && (*(int *)(iVar3 + 0x1c) != 2)) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  lVar2 = ProcModeStop(iVar3);
+  if (-1 < lVar2) {
+    if (*(int *)(iVar3 + 0x24) == 0) {
+      for (piVar1 = *(int **)(iVar3 + 0x34); piVar1 != (int *)0x0; piVar1 = (int *)piVar1[1]) {
+        *(undefined4 *)*piVar1 = 0;
+        *(undefined4 *)(*piVar1 + 4) = *(undefined4 *)(*piVar1 + 0xc);
+      }
+    }
+    if (*(int *)(iVar3 + 0x24) == 1) {
+      piVar1 = *(int **)(iVar3 + 0x3c);
+      if (((piVar1 != (int *)0x0) &&
+          (*(undefined4 *)(iVar3 + 0x44) = 1, *(int *)(iVar3 + 0x40) != 0)) &&
+         (lVar2 = (**(code **)(*piVar1 + 0x50))(piVar1,0,0), -1 < lVar2)) {
+        *(undefined4 *)(iVar3 + 0x40) = 0;
+      }
+    }
+  }
+  __restgprlr_29(lVar2);
+  return;
 }
 
 
 // 830733E0  VoiceChatInitialize  (line unknown)
 
-void VoiceChatInitialize(void)
+void VoiceChatInitialize(undefined8 param_1,undefined8 param_2,int param_3,undefined4 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  int iVar1;
+  undefined8 in_r0;
+  int iVar3;
+  longlong lVar2;
+  ulonglong uVar4;
+  uint uVar5;
+  int iVar6;
+  
+  iVar3 = __savegprlr_27();
+  if ((iVar3 != 0) && (*(int *)(iVar3 + 0x1c) != 2)) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  *(undefined4 *)(iVar3 + 0xc) = param_4;
+  *(int *)(iVar3 + 8) = param_3;
+  uVar4 = -(ulonglong)(*(int *)(iVar3 + 0x24) != 1) & 2;
+  lVar2 = PacketBufferCreate(*(uint *)(*(int *)(param_3 + 0x18) + 0x1c) + uVar4,0x18,
+                             *(undefined4 *)(iVar3 + 0x14),uVar4,(int *)(iVar3 + 0x10));
+  if (-1 < lVar2) {
+    uVar5 = 0;
+    if (*(int *)(iVar3 + 0x14) != 0) {
+      iVar6 = 0;
+      do {
+        iVar1 = *(int *)(iVar3 + 0x10);
+        *(uint *)(*(int *)(iVar3 + 0x28) + iVar6) =
+             *(int *)(iVar1 + 8) * uVar5 + *(int *)(iVar1 + 4);
+        VCpSubmitCodecPacket(iVar3,*(int *)(iVar3 + 0x28) + iVar6);
+        uVar5 = uVar5 + 1;
+        iVar6 = iVar6 + 8;
+      } while (uVar5 < *(uint *)(iVar3 + 0x14));
+    }
+    if (*(int *)(iVar3 + 0x24) == 1) {
+      lVar2 = JitterBufCreate(*(undefined4 *)(iVar3 + 8),iVar3 + 0x4c);
+    }
+  }
+  __restgprlr_27(lVar2);
+  return;
+}
+
+
+// 830734E0  VoiceChatDestroy  (line unknown)
+
+void VoiceChatDestroy(int param_1)
+
+{
+  undefined8 in_r0;
+  
+  if (param_1 != 0) {
+    if (*(int *)(param_1 + 0x1c) != 2) {
+      trapWord(0x1f,in_r0,0x19);
+    }
+    if (*(int *)(param_1 + 0x24) == 1) {
+      if (*(int **)(param_1 + 0x3c) != (int *)0x0) {
+        (**(code **)(**(int **)(param_1 + 0x3c) + 0x48))();
+        *(undefined4 *)(param_1 + 0x3c) = 0;
+      }
+      JitterBufDestroy(*(undefined4 *)(param_1 + 0x4c));
+    }
+    if (*(int *)(param_1 + 0x28) != 0) {
+      XMemFree(*(int *)(param_1 + 0x28),0x618a0003);
+      *(undefined4 *)(param_1 + 0x28) = 0;
+    }
+    PacketBufferDestroy(*(undefined4 *)(param_1 + 0x10));
+    XMemFree(param_1,0x618a8011);
+  }
+  return;
 }
 
 
 // 830735A0  VoiceChatGetNotificationData  (line unknown)
 
-void VoiceChatGetNotificationData(void)
+void VoiceChatGetNotificationData
+               (undefined8 param_1,ulonglong param_2,ulonglong param_3,ulonglong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_23();
+  int *piVar1;
+  int iVar2;
+  int iVar3;
+  int iVar4;
+  undefined8 in_r0;
+  int iVar5;
+  uint *puVar6;
+  int *piVar7;
+  uint uVar8;
+  uint uVar9;
+  undefined8 uVar10;
+  int *piVar11;
+  uint uVar12;
+  size_t _Size;
+  
+  iVar5 = __savegprlr_23();
+  uVar12 = 0;
+  uVar10 = 0xffffffff8000000a;
+  if ((iVar5 != 0) && (*(int *)(iVar5 + 0x1c) != 2)) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  if ((param_3 & 0xffffffff) == 0) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  puVar6 = (uint *)param_3;
+  if (*puVar6 < 0x2a) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  piVar7 = (int *)param_4;
+  if ((param_4 & 0xffffffff) != 0) {
+    *piVar7 = 0;
+  }
+  piVar11 = *(int **)(iVar5 + 0x34);
+LAB_830736f8:
+  do {
+    if (piVar11 == (int *)0x0) {
+      *(uint *)(*(int *)(iVar5 + 0x20) + 0xf0) =
+           *(uint *)(*(int *)(iVar5 + 0x20) + 0xf0) & ~(1 << (**(uint **)(iVar5 + 4) & 0x3f));
+LAB_83073720:
+      *puVar6 = uVar12;
+      if ((*(int *)(iVar5 + 0x18) != 1) && (uVar12 != 0)) {
+        trapWord(0x1f,in_r0,0x19);
+      }
+      __restgprlr_23(uVar10);
+      return;
+    }
+    if (*piVar11 == 0) {
+      trapWord(0x1f,in_r0,0x19);
+    }
+    piVar1 = (int *)*piVar11;
+    iVar2 = piVar1[1];
+    if (*piVar1 != 0) {
+      iVar3 = piVar1[3];
+      _Size = (iVar3 - iVar2) + 2;
+      if (*puVar6 - uVar12 < _Size) {
+        if (uVar12 == 0) {
+          uVar10 = 0xffffffff8007000e;
+          uVar12 = _Size;
+        }
+        goto LAB_83073720;
+      }
+      memcpy((void *)(uVar12 + (int)param_2),(void *)(piVar1[2] + iVar2 + -2),_Size);
+      uVar12 = _Size + uVar12;
+      uVar10 = 0;
+      if ((param_4 & 0xffffffff) != 0) {
+        *piVar7 = *piVar7 + 1;
+      }
+      iVar4 = *piVar11;
+      uVar8 = *(int *)(iVar4 + 4) + (iVar3 - iVar2);
+      uVar9 = *(uint *)(iVar4 + 0xc);
+      if (uVar8 < *(uint *)(iVar4 + 0xc)) {
+        uVar9 = uVar8;
+      }
+      *(uint *)(iVar4 + 4) = uVar9;
+      if (uVar9 == ((undefined4 *)*piVar11)[3]) {
+        *(undefined4 *)*piVar11 = 0;
+        piVar11 = (int *)piVar11[1];
+        *(undefined1 *)(iVar5 + 0x40) = 0;
+      }
+      else {
+        trapWord(0x1f,in_r0,0x19);
+      }
+      goto LAB_830736f8;
+    }
+    if (iVar2 != piVar1[3]) {
+      trapWord(0x1f,in_r0,0x19);
+    }
+    piVar11 = (int *)piVar11[1];
+  } while( true );
 }
 
 
 // 83073768  VoiceChatSetOutputVoice  (line unknown)
 
-void VoiceChatSetOutputVoice(void)
+void VoiceChatSetOutputVoice(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  int *piVar1;
+  int iVar2;
+  int iVar3;
+  undefined4 uVar4;
+  code *pcVar5;
+  undefined8 in_r0;
+  int iVar6;
+  void *pvVar7;
+  undefined8 uVar8;
+  undefined4 local_60;
+  undefined4 local_5c;
+  undefined4 local_58;
+  undefined4 *local_54;
+  undefined2 local_50;
+  undefined2 local_4e;
+  undefined4 local_4c;
+  undefined4 local_48;
+  undefined2 local_44;
+  undefined2 local_42;
+  
+  iVar6 = __savegprlr_27();
+  uVar8 = 0xffffffff80004001;
+  local_60 = 0;
+  local_54 = &local_60;
+  local_58 = 1;
+  if ((iVar6 != 0) && (*(int *)(iVar6 + 0x1c) != 2)) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  local_5c = (undefined4)param_2;
+  if (*(int *)(iVar6 + 0x24) != 0) {
+    piVar1 = *(int **)(iVar6 + 0x3c);
+    if (piVar1 == (int *)0x0) {
+      pvVar7 = memset(&local_4e,0,0x10);
+      iVar2 = *(int *)(iVar6 + 0x20);
+      local_4c = 16000;
+      local_50 = 1;
+      local_4e = 1;
+      local_42 = 0x10;
+      local_44 = 2;
+      local_48 = 32000;
+      if (iVar2 == 0) {
+        trapWord(0x1f,in_r0,0x19);
+      }
+      if (*(int *)(iVar2 + 0x3c) == 0) {
+        trapWord(0x1f,in_r0,0x19);
+      }
+      iVar3 = *(int *)(iVar6 + 0x20);
+      uVar4 = *(undefined4 *)(iVar2 + 0x3c);
+      if (iVar3 == 0) {
+        trapWord(0x1f,in_r0,0x19);
+      }
+      if (*(int *)(iVar3 + 0x3c) == 0) {
+        trapWord(0x1f,in_r0,0x19);
+      }
+      iVar2 = **(int **)(iVar3 + 0x3c);
+      uVar8 = GetXAudio2VoiceCallbackPtr(pvVar7);
+      pcVar5 = *(code **)(iVar2 + 0x20);
+      uVar8 = (*pcVar5)(0x3ff19999a0000000,uVar4,iVar6 + 0x3c,&local_50,0,pcVar5,uVar8,&local_58,0);
+    }
+    else if ((param_2 & 0xffffffff) == 0) {
+      RtlRip(0,0,0xffffffff82220730);
+    }
+    else {
+      uVar8 = (**(code **)(*piVar1 + 4))(piVar1,&local_58);
+    }
+    *(undefined4 *)(iVar6 + 0x44) = 1;
+  }
+  __restgprlr_27(uVar8);
+  return;
 }
 
 
 // 830738E8  VoiceChatSubmitPackets  (line unknown)
 
-void VoiceChatSubmitPackets(void)
+void VoiceChatSubmitPackets(undefined8 param_1,ulonglong param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_25();
+  uint uVar1;
+  undefined8 in_r0;
+  int iVar2;
+  uint *puVar3;
+  longlong lVar4;
+  ulonglong uVar5;
+  ulonglong uVar6;
+  ulonglong uVar7;
+  
+  iVar2 = __savegprlr_25();
+  uVar6 = 0;
+  lVar4 = 0;
+  if ((iVar2 != 0) && (*(int *)(iVar2 + 0x1c) != 2)) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  if (*(int *)(iVar2 + 0x24) == 0) {
+    lVar4 = -0x7fffbfff;
+  }
+  else {
+    uVar7 = (ulonglong)*(uint *)(*(int *)(*(int *)(iVar2 + 8) + 0x18) + 0x18) + 2;
+    if ((param_2 & 0xffffffff) == 0) {
+      trapWord(0x1f,in_r0,0x19);
+    }
+    if ((param_3 & 0xffffffff) == 0) {
+      trapWord(0x1f,in_r0,0x19);
+    }
+    puVar3 = (uint *)param_3;
+    trapWord(6,uVar7,0);
+    if ((ulonglong)*puVar3 !=
+        (longlong)(int)((ulonglong)*puVar3 / (uVar7 & 0xffffffff)) * (longlong)(int)uVar7) {
+      trapWord(0x1f,in_r0,0x19);
+    }
+    uVar1 = *puVar3;
+    trapWord(6,uVar7,0);
+    *puVar3 = 0;
+    uVar5 = (ulonglong)uVar1 / (uVar7 & 0xffffffff);
+    if ((int)uVar5 != 0) {
+      do {
+        lVar4 = JitterBufSubmitPacket(*(undefined4 *)(iVar2 + 0x4c),param_2,uVar7);
+        if ((lVar4 < 0) || ((int)lVar4 == 1)) break;
+        uVar6 = uVar6 + 1;
+        param_2 = param_2 + uVar7;
+        *puVar3 = *puVar3 + (int)uVar7;
+      } while ((uVar6 & 0xffffffff) < uVar5);
+    }
+  }
+  __restgprlr_25(lVar4);
+  return;
 }
 
 
@@ -164,13 +669,76 @@ longlong VoiceChatStart(int param_1)
 }
 
 
-// 83073B88  VoiceChatCreateWrapper  (line unknown)
+// 83073A78  VoiceChatCreate  (line unknown)
+// global PTR_VoiceChatSetOutputVoice_834e9a18 834e9a18 HighGlobal undefined * (4)
 
-void VoiceChatCreateWrapper(void)
+void VoiceChatCreate(undefined8 param_1,ulonglong param_2,int param_3,ulonglong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  undefined8 in_r0;
+  int iVar1;
+  undefined4 *puVar2;
+  undefined8 uVar3;
+  
+  iVar1 = __savegprlr_25();
+  uVar3 = 0;
+  if ((param_2 & 0xffffffff) == 0) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  if ((param_4 & 0xffffffff) == 0) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  if (iVar1 == 0) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  puVar2 = (undefined4 *)XMemAlloc(0x50,0x618a8011);
+  if (puVar2 != (undefined4 *)0x0) {
+    puVar2[8] = iVar1;
+    puVar2[9] = param_3;
+    puVar2[0xf] = 0;
+    puVar2[7] = 2;
+    *puVar2 = &VoiceChatVtbl;
+    puVar2[5] = 10;
+    puVar2[0x10] = 0;
+    puVar2[1] = (int)param_2;
+    if (param_3 == 1) {
+      if (*(int *)((int)param_2 + 0x48) != 0) {
+        (*(code *)PTR_VoiceChatSetOutputVoice_834e9a18)(puVar2);
+      }
+    }
+    else {
+      *(undefined1 *)(puVar2 + 0xf) = 0xff;
+    }
+    iVar1 = XMemAlloc(puVar2[5] << 3,0x618a0003);
+    puVar2[10] = iVar1;
+    if (iVar1 != 0) goto LAB_83073b70;
+  }
+  uVar3 = 0xffffffff8007000e;
+  VoiceChatDestroy(puVar2);
+  puVar2 = (undefined4 *)0x0;
+LAB_83073b70:
+  *(undefined4 *)param_4 = puVar2;
+  __restgprlr_25(uVar3);
+  return;
+}
+
+
+// 83073B88  VoiceChatCreateWrapper  (line unknown)
+
+void VoiceChatCreateWrapper
+               (undefined8 param_1,undefined8 param_2,ulonglong param_3,undefined8 param_4)
+
+{
+  undefined8 uVar1;
+  
+  uVar1 = __savegprlr_28();
+  param_3 = param_3 & 0xff;
+  if (param_3 == 0) {
+    param_3 = 0;
+  }
+  uVar1 = VoiceChatCreate(uVar1,param_2,param_3,param_4);
+  __restgprlr_28(uVar1);
+  return;
 }
 
 

@@ -3,3 +3,52 @@
 ; 822A6E78  ctr_decrypt  (line unknown)
   822A6E78  7D8802A6             mfspr r12,LR
   822A6E7C  48A59BB5             bl 0x82d00a30
+  822A6E80  9421FF70             stwu r1,-0x90(r1)
+  822A6E84  3D608226             lis r11,-0x7dda
+  822A6E88  3D408226             lis r10,-0x7dda
+  822A6E8C  7C7C1B78             or r28,r3,r3
+  822A6E90  7C9F2378             or r31,r4,r4
+  822A6E94  7CBA2B78             or r26,r5,r5
+  822A6E98  7CDB3378             or r27,r6,r6
+  822A6E9C  2B040000             cmplwi cr6,r4,0x0
+  822A6EA0  3BCBB894             subi r30,r11,0x476c
+  822A6EA4  3BAAB4E4             subi r29,r10,0x4b1c
+  822A6EA8  409A0024             bne cr6,0x822a6ecc
+  822A6EAC  48A5C9CD             bl 0x82d03878
+  822A6EB0  3D608226             lis r11,-0x7dda
+  822A6EB4  7FC4F378             or r4,r30,r30
+  822A6EB8  38ABB304             subi r5,r11,0x4cfc
+  822A6EBC  7FA7EB78             or r7,r29,r29
+  822A6EC0  38630040             addi r3,r3,0x40
+  822A6EC4  38C0001E             li r6,0x1e
+  822A6EC8  48A5DB99             bl 0x82d04a60
+LAB_822a6ecc:
+  822A6ECC  2B1C0000             cmplwi cr6,r28,0x0
+  822A6ED0  409A0024             bne cr6,0x822a6ef4
+  822A6ED4  48A5C9A5             bl 0x82d03878
+  822A6ED8  3D608226             lis r11,-0x7dda
+  822A6EDC  7FC4F378             or r4,r30,r30
+  822A6EE0  38ABB310             subi r5,r11,0x4cf0
+  822A6EE4  7FA7EB78             or r7,r29,r29
+  822A6EE8  38630040             addi r3,r3,0x40
+  822A6EEC  38C0001F             li r6,0x1f
+  822A6EF0  48A5DB71             bl 0x82d04a60
+LAB_822a6ef4:
+  822A6EF4  2B1B0000             cmplwi cr6,r27,0x0
+  822A6EF8  409A0024             bne cr6,0x822a6f1c
+  822A6EFC  48A5C97D             bl 0x82d03878
+  822A6F00  3D608226             lis r11,-0x7dda
+  822A6F04  7FC4F378             or r4,r30,r30
+  822A6F08  38ABB2B8             subi r5,r11,0x4d48
+  822A6F0C  7FA7EB78             or r7,r29,r29
+  822A6F10  38630040             addi r3,r3,0x40
+  822A6F14  38C00020             li r6,0x20
+  822A6F18  48A5DB49             bl 0x82d04a60
+LAB_822a6f1c:
+  822A6F1C  7F66DB78             or r6,r27,r27
+  822A6F20  7F45D378             or r5,r26,r26
+  822A6F24  7FE4FB78             or r4,r31,r31
+  822A6F28  7F83E378             or r3,r28,r28
+  822A6F2C  4BFFE1ED             bl 0x822a5118
+  822A6F30  38210090             addi r1,r1,0x90
+  822A6F34  48A59B4C             b 0x82d00a80

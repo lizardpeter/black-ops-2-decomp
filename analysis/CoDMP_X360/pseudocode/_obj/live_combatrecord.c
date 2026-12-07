@@ -19,107 +19,384 @@ longlong _ItemSortFunc__YAHPBX0_Z(uint *param_1,uint *param_2)
 
 
 // 82870550  ?LiveCombatRecord_SortScorestreaksStats@@YAXW4ControllerIndex_t@@_N1@Z  (line unknown)
+// global DAT_849263a8 849263a8 HighGlobal size_t (4)
 
-void _LiveCombatRecord_SortScorestreaksStats__YAXW4ControllerIndex_t___N1_Z(void)
+void _LiveCombatRecord_SortScorestreaksStats__YAXW4ControllerIndex_t___N1_Z
+               (undefined8 param_1,ulonglong param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_25();
+  size_t sVar1;
+  undefined8 uVar2;
+  char cVar6;
+  int iVar3;
+  int iVar4;
+  undefined4 uVar5;
+  undefined8 uVar7;
+  longlong lVar8;
+  undefined1 auStack_60 [96];
+  
+  uVar2 = __savegprlr_25();
+  uVar7 = 0xffffffff82035ce0;
+  DAT_849263a8 = 0;
+  if ((param_3 & 0xff) != 0) {
+    uVar7 = 0xffffffff82035d28;
+  }
+  lVar8 = 0;
+  do {
+    cVar6 = _BG_UnlockablesIsItemValidNotNull__YA_NH_Z(lVar8);
+    if (cVar6 != '\0') {
+      iVar3 = _BG_UnlockablesGetItemLoadoutSlot__YA_AW4loadoutSlot_t__H_Z(lVar8);
+      iVar4 = _BG_UnlockablesGetItemAllocationCost__YAHH_Z(lVar8);
+      if (((-1 < iVar4) && (((iVar3 == 0x28 || (iVar3 == 0x29)) || (iVar3 == 0x2a)))) &&
+         (iVar3 = _LiveStats_MoveToWeaponStatPath__YAHPAUddlState_t__HPBD1_Z
+                            (auStack_60,lVar8,uVar7,0xffffffff820530c4), sVar1 = DAT_849263a8,
+         iVar3 != 0)) {
+        iVar3 = DAT_849263a8 * 5;
+        DAT_849263a8 = DAT_849263a8 + 1;
+        (&DAT_849263b0)[iVar3] = (int)lVar8;
+        uVar5 = _LiveStats_GetUIntStat__YAIW4ControllerIndex_t__PAUddlState_t__W4statsLocation___Z
+                          (uVar2,auStack_60,-((param_2 & 0xff) != 0) & 4);
+        (&DAT_849263b4)[sVar1 * 5] = uVar5;
+      }
+    }
+    lVar8 = lVar8 + 1;
+  } while ((int)lVar8 < 0x100);
+  qsort(&DAT_849263b0,DAT_849263a8,0x14,_ItemSortFunc__YAHPBX0_Z);
+  __restgprlr_25();
+  return;
 }
 
 
 // 82870678  ?MedalSortFunc@@YAHPBX0@Z  (line unknown)
 
-void _MedalSortFunc__YAHPBX0_Z(void)
+void _MedalSortFunc__YAHPBX0_Z(undefined8 param_1,undefined4 *param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined4 *puVar1;
+  char *pcVar2;
+  int iVar3;
+  int iVar4;
+  undefined4 local_30 [12];
+  
+  puVar1 = (undefined4 *)__savegprlr_29();
+  _StringTable_GetCoreAsset__YAXW4CoreStringTable__PAPBUStringTable___Z(10,local_30);
+  pcVar2 = (char *)_StringTable_GetColumnValueForRow__YAPBDPBUStringTable__HH_Z
+                             (local_30[0],*puVar1,10);
+  iVar3 = atoi(pcVar2);
+  pcVar2 = (char *)_StringTable_GetColumnValueForRow__YAPBDPBUStringTable__HH_Z
+                             (local_30[0],*param_2,10);
+  iVar4 = atoi(pcVar2);
+  if (iVar3 == iVar4) {
+    __restgprlr_29((ulonglong)(uint)puVar1[1] - (ulonglong)(uint)param_2[1]);
+    return;
+  }
+  __restgprlr_29((longlong)iVar3 - (longlong)iVar4);
+  return;
 }
 
 
-// 828706F0  LiveCombatRecord_SortMedalStats  (line unknown)
+// 828706F0  ?LiveCombatRecord_SortMedalStats@@YAXW4ControllerIndex_t@@_NW4combatRecordMedalCategories_t@@PBD@Z  (line unknown)
+// global DAT_849263a8 849263a8 HighGlobal size_t (4)
 
-/* void __cdecl LiveCombatRecord_SortMedalStats(enum ControllerIndex_t,bool,enum
-   combatRecordMedalCategories_t,char const *) */
-
-void LiveCombatRecord_SortMedalStats
-               (ControllerIndex_t param_1,bool param_2,combatRecordMedalCategories_t param_3,
-               char *param_4)
+void _LiveCombatRecord_SortMedalStats__YAXW4ControllerIndex_t___NW4combatRecordMedalCategories_t__PBD_Z
+               (undefined8 param_1,ulonglong param_2,ulonglong param_3,ulonglong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_21(param_1,param_2,param_3,param_4);
+  char cVar1;
+  int iVar2;
+  size_t sVar3;
+  undefined8 uVar4;
+  int iVar5;
+  char *pcVar6;
+  char *pcVar7;
+  int iVar8;
+  size_t _NumOfElements;
+  char *pcVar10;
+  ulonglong uVar9;
+  longlong lVar11;
+  undefined4 local_90 [4];
+  undefined1 auStack_80 [128];
+  
+  uVar4 = __savegprlr_21();
+  DAT_849263a8 = 0;
+  _StringTable_GetCoreAsset__YAXW4CoreStringTable__PAPBUStringTable___Z(10,local_90);
+  iVar5 = _StringTable_RowCount__YAHPBUStringTable___Z(local_90[0]);
+  lVar11 = 1;
+  _NumOfElements = DAT_849263a8;
+  if (1 < iVar5) {
+    do {
+      pcVar6 = (char *)_StringTable_GetColumnValueForRow__YAPBDPBUStringTable__HH_Z
+                                 (local_90[0],lVar11,2);
+      pcVar7 = (char *)_StringTable_GetColumnValueForRow__YAPBDPBUStringTable__HH_Z
+                                 (local_90[0],lVar11,9);
+      pcVar10 = pcVar6;
+      do {
+        cVar1 = *pcVar10;
+        pcVar10 = pcVar10 + 1;
+      } while (cVar1 != '\0');
+      _NumOfElements = DAT_849263a8;
+      if ((int)pcVar10 - (int)pcVar6 != 1) {
+        uVar9 = param_4;
+        if ((param_4 & 0xffffffff) != 0) {
+          do {
+            pcVar10 = (char *)uVar9;
+            uVar9 = uVar9 + 1;
+          } while (*pcVar10 != '\0');
+          iVar8 = _I_strnicmp__YAHPBD0H_Z(pcVar6,param_4,(uVar9 - param_4) - 1 & 0xffffffff);
+          _NumOfElements = DAT_849263a8;
+          if (iVar8 != 0) goto LAB_82870894;
+        }
+        pcVar10 = pcVar7;
+        if ((int)param_3 != 0) {
+          do {
+            cVar1 = *pcVar10;
+            pcVar10 = pcVar10 + 1;
+          } while (cVar1 != '\0');
+          if (((int)pcVar10 - (int)pcVar7 != 1) &&
+             (iVar8 = _I_stricmp__YAHPBD0_Z
+                                (pcVar7,*(undefined4 *)
+                                         ((int)&PTR_s_NONE_82ea51f8 +
+                                         (int)((param_3 & 0xffffffff) << 2))),
+             _NumOfElements = DAT_849263a8, iVar8 != 0)) goto LAB_82870894;
+        }
+        iVar8 = _LiveStats_MoveToPlayerStatPath__YAHPAUddlState_t__PBD1_Z
+                          (auStack_80,pcVar6,0xffffffff820530c4);
+        _NumOfElements = DAT_849263a8;
+        if ((iVar8 != 0) &&
+           (iVar8 = _LiveStats_GetUIntStat__YAIW4ControllerIndex_t__PAUddlState_t__W4statsLocation___Z
+                              (uVar4,auStack_80,-((param_2 & 0xff) != 0) & 4), sVar3 = DAT_849263a8,
+           _NumOfElements = DAT_849263a8, iVar8 != 0)) {
+          _NumOfElements = DAT_849263a8 + 1;
+          iVar2 = DAT_849263a8 * 5;
+          DAT_849263a8 = _NumOfElements;
+          (&DAT_849263b0)[iVar2] = (int)lVar11;
+          (&DAT_849263b4)[sVar3 * 5] = iVar8;
+        }
+      }
+LAB_82870894:
+      lVar11 = lVar11 + 1;
+    } while ((int)lVar11 < iVar5);
+  }
+  if (((param_4 & 0xffffffff) == 0) && ((int)param_3 == 0)) {
+    qsort(&DAT_849263b0,_NumOfElements,0x14,_ItemSortFunc__YAHPBX0_Z);
+    __restgprlr_21();
+    return;
+  }
+  qsort(&DAT_849263b0,_NumOfElements,0x14,_MedalSortFunc__YAHPBX0_Z);
+  __restgprlr_21();
+  return;
 }
 
 
 // 828708F0  ?LiveCombatRecord_SortEquipmentStats@@YAXW4ControllerIndex_t@@_N@Z  (line unknown)
+// global DAT_849263a8 849263a8 HighGlobal size_t (4)
 
-void _LiveCombatRecord_SortEquipmentStats__YAXW4ControllerIndex_t___N_Z(void)
+void _LiveCombatRecord_SortEquipmentStats__YAXW4ControllerIndex_t___N_Z
+               (undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_25();
+  size_t sVar1;
+  undefined8 uVar2;
+  char cVar6;
+  int iVar3;
+  int iVar4;
+  undefined4 uVar5;
+  longlong lVar7;
+  undefined1 auStack_60 [96];
+  
+  uVar2 = __savegprlr_25();
+  DAT_849263a8 = 0;
+  lVar7 = 0;
+  do {
+    cVar6 = _BG_UnlockablesIsItemValidNotNull__YA_NH_Z(lVar7);
+    if (cVar6 != '\0') {
+      iVar3 = _BG_UnlockablesGetItemLoadoutSlot__YA_AW4loadoutSlot_t__H_Z(lVar7);
+      iVar4 = _BG_UnlockablesGetItemAllocationCost__YAHH_Z(lVar7);
+      if ((-1 < iVar4) &&
+         (((iVar3 == 0x1b || (iVar3 == 0x20)) &&
+          (iVar3 = _LiveStats_MoveToWeaponStatPath__YAHPAUddlState_t__HPBD1_Z
+                             (auStack_60,lVar7,0xffffffff82035ce0,0xffffffff820530c4),
+          sVar1 = DAT_849263a8, iVar3 != 0)))) {
+        iVar3 = DAT_849263a8 * 5;
+        DAT_849263a8 = DAT_849263a8 + 1;
+        (&DAT_849263b0)[iVar3] = (int)lVar7;
+        uVar5 = _LiveStats_GetUIntStat__YAIW4ControllerIndex_t__PAUddlState_t__W4statsLocation___Z
+                          (uVar2,auStack_60,-((param_2 & 0xff) != 0) & 4);
+        (&DAT_849263b4)[sVar1 * 5] = uVar5;
+      }
+    }
+    lVar7 = lVar7 + 1;
+  } while ((int)lVar7 < 0x100);
+  qsort(&DAT_849263b0,DAT_849263a8,0x14,_ItemSortFunc__YAHPBX0_Z);
+  __restgprlr_25();
+  return;
 }
 
 
 // 828709F8  ?LiveCombatRecord_SortWeaponStats@@YAXW4ControllerIndex_t@@_N@Z  (line unknown)
+// global DAT_849263a8 849263a8 HighGlobal size_t (4)
 
-void _LiveCombatRecord_SortWeaponStats__YAXW4ControllerIndex_t___N_Z(void)
+void _LiveCombatRecord_SortWeaponStats__YAXW4ControllerIndex_t___N_Z
+               (undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_25();
+  size_t sVar1;
+  undefined8 uVar2;
+  char cVar6;
+  int iVar3;
+  int iVar4;
+  undefined4 uVar5;
+  longlong lVar7;
+  undefined1 auStack_60 [96];
+  
+  uVar2 = __savegprlr_25();
+  DAT_849263a8 = 0;
+  lVar7 = 0;
+  do {
+    cVar6 = _BG_UnlockablesIsItemValidNotNull__YA_NH_Z(lVar7);
+    if ((cVar6 != '\0') && (cVar6 = _BG_UnlockablesDLCWeaponDisabled__YA_NH_Z(lVar7), cVar6 == '\0')
+       ) {
+      iVar3 = _BG_UnlockablesGetItemLoadoutSlot__YA_AW4loadoutSlot_t__H_Z(lVar7);
+      iVar4 = _BG_UnlockablesGetItemAllocationCost__YAHH_Z(lVar7);
+      if ((-1 < iVar4) &&
+         (((iVar3 == 0 || (iVar3 == 10)) &&
+          (iVar3 = _LiveStats_MoveToWeaponStatPath__YAHPAUddlState_t__HPBD1_Z
+                             (auStack_60,lVar7,0xffffffff82035d28,0xffffffff820530c4),
+          sVar1 = DAT_849263a8, iVar3 != 0)))) {
+        iVar3 = DAT_849263a8 * 5;
+        DAT_849263a8 = DAT_849263a8 + 1;
+        (&DAT_849263b0)[iVar3] = (int)lVar7;
+        uVar5 = _LiveStats_GetUIntStat__YAIW4ControllerIndex_t__PAUddlState_t__W4statsLocation___Z
+                          (uVar2,auStack_60,-((param_2 & 0xff) != 0) & 4);
+        (&DAT_849263b4)[sVar1 * 5] = uVar5;
+      }
+    }
+    lVar7 = lVar7 + 1;
+  } while ((int)lVar7 < 0x100);
+  qsort(&DAT_849263b0,DAT_849263a8,0x14,_ItemSortFunc__YAHPBX0_Z);
+  __restgprlr_25();
+  return;
 }
 
 
-// 82870B18  LiveCombatRecord_SortGameTypeStats  (line unknown)
+// 82870B18  ?LiveCombatRecord_SortGameTypeStats@@YAXW4ControllerIndex_t@@_N@Z  (line unknown)
+// global DAT_849263a8 849263a8 HighGlobal size_t (4)
 
-/* void __cdecl LiveCombatRecord_SortGameTypeStats(enum ControllerIndex_t,bool) */
-
-void LiveCombatRecord_SortGameTypeStats(ControllerIndex_t param_1,bool param_2)
+void _LiveCombatRecord_SortGameTypeStats__YAXW4ControllerIndex_t___N_Z
+               (undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_24(param_1,param_2);
+  size_t sVar1;
+  undefined8 uVar2;
+  ulonglong uVar3;
+  int iVar4;
+  undefined4 uVar5;
+  byte bVar6;
+  uint uVar7;
+  undefined1 auStack_60 [96];
+  
+  uVar2 = __savegprlr_24();
+  DAT_849263a8 = 0;
+  uVar7 = 0;
+  bVar6 = -((param_2 & 0xff) != 0) & 4;
+  do {
+    uVar3 = _LiveStats_GetGameTypeName__YAPBDH_Z(uVar7);
+    if (((uVar3 & 0xffffffff) != 0) &&
+       (iVar4 = _LiveStats_GetTotalMatchesPlayedByGameType__YAHW4ControllerIndex_t__PBDW4statsLocation___Z
+                          (uVar2,uVar3,bVar6), sVar1 = DAT_849263a8, iVar4 != 0)) {
+      iVar4 = DAT_849263a8 * 5;
+      DAT_849263a8 = DAT_849263a8 + 1;
+      (&DAT_849263b0)[iVar4] = uVar7;
+      (&DAT_849263b4)[sVar1 * 5] = 0;
+      iVar4 = _LiveStats_MoveToGameTypeStatPath__YAHPAUddlState_t__PBD1H_N_Z
+                        (auStack_60,0xffffffff82035c38,0xffffffff820530c4,uVar7,0);
+      if (iVar4 != 0) {
+        uVar5 = _LiveStats_GetUIntStat__YAIW4ControllerIndex_t__PAUddlState_t__W4statsLocation___Z
+                          (uVar2,auStack_60,bVar6);
+        (&DAT_849263b4)[sVar1 * 5] = uVar5;
+      }
+    }
+    uVar7 = uVar7 + 1 & 0xff;
+  } while (uVar7 < 0x40);
+  qsort(&DAT_849263b0,DAT_849263a8,0x14,_ItemSortFunc__YAHPBX0_Z);
+  __restgprlr_24();
+  return;
 }
 
 
 // 82870C18  ?LiveCombatRecord_CheckCompletedChallenges@@YAXW4ControllerIndex_t@@PAUsortedItemsData_t@@PAH_N@Z  (line unknown)
 
 void _LiveCombatRecord_CheckCompletedChallenges__YAXW4ControllerIndex_t__PAUsortedItemsData_t__PAH_N_Z
-               (void)
+               (undefined8 param_1,longlong param_2,longlong param_3,undefined8 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_23();
+  uint uVar1;
+  undefined8 uVar2;
+  int iVar4;
+  undefined8 uVar3;
+  char cVar5;
+  longlong lVar6;
+  longlong lVar7;
+  ulonglong uVar8;
+  undefined1 auStack_60 [96];
+  
+  uVar2 = __savegprlr_23();
+  lVar7 = param_2 + 8;
+  lVar6 = 3;
+  do {
+    *(undefined4 *)lVar7 = 0xffffffff;
+    uVar1 = *(uint *)param_3;
+    if (uVar1 != 0xffffffff) {
+      uVar8 = 0xffffffffffffffff;
+      iVar4 = _CL_GetChallengeRowByIndex__YAPAUchallengeTableRow_t__G_Z(uVar1 & 0xffff);
+      if (iVar4 != 0) {
+        if (*(char *)(iVar4 + 0x15) != '\0') {
+          uVar8 = (ulonglong)*(uint *)param_2;
+        }
+        uVar3 = _BG_EmblemsGetImageIdByChallengeIndex__YAHHHPA_N_Z(uVar1,uVar8,auStack_60);
+        cVar5 = _BG_UnlockablesEmblemBackingLockedByChallenge__YA_NW4ControllerIndex_t__H_N_Z
+                          (uVar2,uVar3,param_4);
+        if (cVar5 == '\0') {
+          *(undefined4 *)lVar7 = (int)uVar3;
+        }
+      }
+    }
+    lVar6 = lVar6 + -1;
+    param_3 = param_3 + 4;
+    lVar7 = lVar7 + 4;
+  } while (lVar6 != 0);
+  __restgprlr_23();
+  return;
 }
 
 
-// 82870CC0  LiveCombatRecord_SortItems  (line unknown)
+// 82870CC0  ?LiveCombatRecord_SortItems@@YAXW4ControllerIndex_t@@H_NH@Z  (line unknown)
 
-/* void __cdecl LiveCombatRecord_SortItems(enum ControllerIndex_t,int,bool,int) */
-
-void LiveCombatRecord_SortItems(ControllerIndex_t param_1,int param_2,bool param_3,int param_4)
+void _LiveCombatRecord_SortItems__YAXW4ControllerIndex_t__H_NH_Z
+               (undefined8 param_1,ulonglong param_2,undefined8 param_3,undefined8 param_4)
 
 {
-  if (4 < (uint)param_2) {
+  bool bVar1;
+  
+  if (4 < (param_2 & 0xffffffff)) {
     return;
   }
-  if (param_2 == 1) {
-    _LiveCombatRecord_SortWeaponStats__YAXW4ControllerIndex_t___N_Z();
+  bVar1 = (int)param_2 != 0;
+  if (param_2 == 1 && bVar1) {
+    _LiveCombatRecord_SortWeaponStats__YAXW4ControllerIndex_t___N_Z(param_1,param_3,param_4);
     return;
   }
-  if (param_2 == 2) {
+  if (param_2 == 2 && bVar1) {
     _LiveCombatRecord_SortEquipmentStats__YAXW4ControllerIndex_t___N_Z();
     return;
   }
-  if (param_2 != 3) {
-    if (param_2 == 0) {
-      LiveCombatRecord_SortGameTypeStats(param_1,param_3);
+  if (param_2 != 3 || !bVar1) {
+    if (!bVar1) {
+      _LiveCombatRecord_SortGameTypeStats__YAXW4ControllerIndex_t___N_Z();
       return;
     }
-    LiveCombatRecord_SortMedalStats(param_1,param_3,param_4,(char *)0x0);
+    _LiveCombatRecord_SortMedalStats__YAXW4ControllerIndex_t___NW4combatRecordMedalCategories_t__PBD_Z
+              ();
     return;
   }
   _LiveCombatRecord_SortScorestreaksStats__YAXW4ControllerIndex_t___N1_Z(param_1,param_3,0);
@@ -128,35 +405,122 @@ void LiveCombatRecord_SortItems(ControllerIndex_t param_1,int param_2,bool param
 
 
 // 82870D10  ?LiveCombatRecord_PushSortedItemInfoToLUI@@YAXPAUlua_State@@H@Z  (line unknown)
+// global DAT_849263a8 849263a8 HighGlobal int (4)
+// global LUI_luaVM 84d40800 HighGlobal lua_State * (4)
 
-void _LiveCombatRecord_PushSortedItemInfoToLUI__YAXPAUlua_State__H_Z(void)
+void _LiveCombatRecord_PushSortedItemInfoToLUI__YAXPAUlua_State__H_Z
+               (undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  int iVar1;
+  lua_State *plVar2;
+  
+  plVar2 = (lua_State *)__savegprlr_29();
+  lua_createtable(plVar2,0,0);
+  if ((-1 < (int)param_2) && ((int)param_2 <= DAT_849263a8)) {
+    iVar1 = (int)((param_2 + (param_2 & 0x3fffffff) * 4 & 0xffffffff) << 2);
+    _LUI_SetTableInt_LUI__YAXPBDHPAUlua_State___Z
+              (0xffffffff8212d52c,*(undefined4 *)((int)&DAT_849263b0 + iVar1),LUI::LUI_luaVM);
+    _LUI_SetTableInt_LUI__YAXPBDHPAUlua_State___Z
+              (0xffffffff8212d520,*(undefined4 *)((int)&DAT_849263b4 + iVar1),LUI::LUI_luaVM);
+  }
+  _LUI_SetTableInt_LUI__YAXPBDHPAUlua_State___Z(0xffffffff82094104,DAT_849263a8,LUI::LUI_luaVM);
+  __restgprlr_29();
+  return;
 }
 
 
-// 82870DA8  LiveCombatRecord_PushChallengeBackingsToLUI  (line unknown)
+// 82870DA8  ?LiveCombatRecord_PushChallengeBackingsToLUI@@YAXPAUlua_State@@W4ControllerIndex_t@@HPAH_N@Z  (line unknown)
+// global DAT_849263a8 849263a8 HighGlobal int (4)
+// global LUI_luaVM 84d40800 HighGlobal lua_State * (4)
 
-/* void __cdecl LiveCombatRecord_PushChallengeBackingsToLUI(struct lua_State *,enum
-   ControllerIndex_t,int,int *,bool) */
-
-void LiveCombatRecord_PushChallengeBackingsToLUI
-               (lua_State *param_1,ControllerIndex_t param_2,int param_3,int *param_4,bool param_5)
+void _LiveCombatRecord_PushChallengeBackingsToLUI__YAXPAUlua_State__W4ControllerIndex_t__HPAH_N_Z
+               (undefined8 param_1,undefined8 param_2,ulonglong param_3,undefined8 param_4,
+               undefined8 param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28(param_1,param_2,param_3,param_4,param_5);
+  lua_State *plVar1;
+  longlong lVar2;
+  longlong lVar3;
+  
+  plVar1 = (lua_State *)__savegprlr_28();
+  lua_createtable(plVar1,0,0);
+  if ((-1 < (int)param_3) && ((int)param_3 <= DAT_849263a8)) {
+    lVar2 = (param_3 + (param_3 & 0x3fffffff) * 4 & 0x3fffffff) * 4;
+    _LiveCombatRecord_CheckCompletedChallenges__YAXW4ControllerIndex_t__PAUsortedItemsData_t__PAH_N_Z
+              (param_2,lVar2 + -0x7b6d9c50,param_4,param_5);
+    lVar3 = 0;
+    lVar2 = lVar2 + -0x7b6d9c4c;
+    do {
+      lVar3 = lVar3 + 1;
+      lVar2 = lVar2 + 4;
+      _LUI_SetTableInt_LUI__YAXHHPAUlua_State___Z(lVar3,*(undefined4 *)lVar2,LUI::LUI_luaVM);
+    } while ((int)lVar3 < 3);
+  }
+  __restgprlr_28();
+  return;
 }
 
 
 // 82870E48  ?LiveCombatRecord_PushSummaryInfoToLUI@@YAXPAUlua_State@@W4ControllerIndex_t@@_N@Z  (line unknown)
+// global LUI_luaVM 84d40800 HighGlobal lua_State * (4)
+// global DAT_849263b0 849263b0 HighGlobal undefined4 (4)
+// global DAT_849263b4 849263b4 HighGlobal undefined4 (4)
 
-void _LiveCombatRecord_PushSummaryInfoToLUI__YAXPAUlua_State__W4ControllerIndex_t___N_Z(void)
+void _LiveCombatRecord_PushSummaryInfoToLUI__YAXPAUlua_State__W4ControllerIndex_t___N_Z
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_24();
+  lua_State *plVar2;
+  undefined8 uVar1;
+  longlong lVar3;
+  undefined4 *puVar4;
+  undefined4 local_50 [20];
+  
+  plVar2 = (lua_State *)__savegprlr_24();
+  _StringTable_GetCoreAsset__YAXW4CoreStringTable__PAPBUStringTable___Z(10,local_50);
+  lua_createtable(plVar2,0,0);
+  _LiveCombatRecord_SortWeaponStats__YAXW4ControllerIndex_t___N_Z(param_2,param_3);
+  _LUI_BeginTable_LUI__YAXPBDPAUlua_State___Z(0xffffffff8212d5b8,LUI::LUI_luaVM);
+  puVar4 = &DAT_849263b0;
+  lVar3 = 0;
+  do {
+    lVar3 = lVar3 + 1;
+    _LUI_BeginTable_LUI__YAXHPAUlua_State___Z(lVar3,LUI::LUI_luaVM);
+    _LUI_SetTableInt_LUI__YAXPBDHPAUlua_State___Z(0xffffffff8212d52c,*puVar4,LUI::LUI_luaVM);
+    _LUI_SetTableInt_LUI__YAXPBDHPAUlua_State___Z(0xffffffff8212d520,puVar4[1],LUI::LUI_luaVM);
+    _LUI_EndTable_LUI__YAXPAUlua_State___Z(LUI::LUI_luaVM);
+    puVar4 = puVar4 + 5;
+  } while ((int)puVar4 < -0x7b6d9c14);
+  _LUI_EndTable_LUI__YAXPAUlua_State___Z(LUI::LUI_luaVM);
+  _LiveCombatRecord_SortScorestreaksStats__YAXW4ControllerIndex_t___N1_Z(param_2,param_3,1);
+  _LUI_BeginTable_LUI__YAXPBDPAUlua_State___Z(0xffffffff8212d5a8,LUI::LUI_luaVM);
+  _LUI_SetTableInt_LUI__YAXPBDHPAUlua_State___Z(0xffffffff8212d52c,DAT_849263b0,LUI::LUI_luaVM);
+  _LUI_SetTableInt_LUI__YAXPBDHPAUlua_State___Z(0xffffffff8212d520,DAT_849263b4,LUI::LUI_luaVM);
+  _LUI_EndTable_LUI__YAXPAUlua_State___Z(LUI::LUI_luaVM);
+  _LiveCombatRecord_SortMedalStats__YAXW4ControllerIndex_t___NW4combatRecordMedalCategories_t__PBD_Z
+            (param_2,param_3,0,0xffffffff8212d594);
+  _LUI_BeginTable_LUI__YAXPBDPAUlua_State___Z(0xffffffff8212d580,LUI::LUI_luaVM);
+  _LUI_SetTableInt_LUI__YAXPBDHPAUlua_State___Z(0xffffffff8212d574,DAT_849263b4,LUI::LUI_luaVM);
+  plVar2 = LUI::LUI_luaVM;
+  uVar1 = _StringTable_GetColumnValueForRow__YAPBDPBUStringTable__HH_Z(local_50[0],DAT_849263b0,2);
+  _LUI_SetTableString_LUI__YAXPBD0PAUlua_State___Z(0xffffffff8212d568,uVar1,plVar2);
+  plVar2 = LUI::LUI_luaVM;
+  uVar1 = _StringTable_GetColumnValueForRow__YAPBDPBUStringTable__HH_Z(local_50[0],DAT_849263b0,3);
+  _LUI_SetTableString_LUI__YAXPBD0PAUlua_State___Z(0xffffffff8212d55c,uVar1,plVar2);
+  _LUI_EndTable_LUI__YAXPAUlua_State___Z(LUI::LUI_luaVM);
+  _LiveCombatRecord_SortMedalStats__YAXW4ControllerIndex_t___NW4combatRecordMedalCategories_t__PBD_Z
+            (param_2,param_3,0,0xffffffff8212d54c);
+  _LUI_BeginTable_LUI__YAXPBDPAUlua_State___Z(0xffffffff8212d538,LUI::LUI_luaVM);
+  _LUI_SetTableInt_LUI__YAXPBDHPAUlua_State___Z(0xffffffff8212d574,DAT_849263b4,LUI::LUI_luaVM);
+  plVar2 = LUI::LUI_luaVM;
+  uVar1 = _StringTable_GetColumnValueForRow__YAPBDPBUStringTable__HH_Z(local_50[0],DAT_849263b0,2);
+  _LUI_SetTableString_LUI__YAXPBD0PAUlua_State___Z(0xffffffff8212d568,uVar1,plVar2);
+  plVar2 = LUI::LUI_luaVM;
+  uVar1 = _StringTable_GetColumnValueForRow__YAPBDPBUStringTable__HH_Z(local_50[0],DAT_849263b0,3);
+  _LUI_SetTableString_LUI__YAXPBD0PAUlua_State___Z(0xffffffff8212d55c,uVar1,plVar2);
+  _LUI_EndTable_LUI__YAXPAUlua_State___Z(LUI::LUI_luaVM);
+  __restgprlr_24();
+  return;
 }
 

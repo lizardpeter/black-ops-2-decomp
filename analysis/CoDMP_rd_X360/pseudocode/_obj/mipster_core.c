@@ -442,31 +442,30 @@ void _Mipster_SetWait__YAXPAUMipsterState___Z(int param_1)
 }
 
 
-// 827D89D8  Mipster_Run  (line unknown)
+// 827D89D8  ?Mipster_Run@@YA?AW4MipsterResult@@PAUMipsterState@@HH@Z  (line unknown)
 
-/* enum MipsterResult __cdecl Mipster_Run(struct MipsterState *,int,int) */
-
-MipsterResult Mipster_Run(MipsterState *param_1,int param_2,int param_3)
+undefined8
+_Mipster_Run__YA_AW4MipsterResult__PAUMipsterState__HH_Z(int param_1,int param_2,undefined4 param_3)
 
 {
-  MipsterState *pMStack00000014;
+  int iStack00000014;
   int iStack0000001c;
-  int iStack00000024;
+  undefined4 uStack00000024;
   
-  *(int *)(param_1 + 0x124) = param_3;
-  param_1[0x129] = (MipsterState)0x0;
-  pMStack00000014 = param_1;
+  *(undefined4 *)(param_1 + 0x124) = param_3;
+  *(undefined1 *)(param_1 + 0x129) = 0;
+  iStack00000014 = param_1;
   iStack0000001c = param_2;
-  iStack00000024 = param_3;
+  uStack00000024 = param_3;
   while( true ) {
     if (iStack0000001c < 1) {
       return 0;
     }
-    if (pMStack00000014[0x128] != (MipsterState)0x0) break;
-    _Execute__YAXPAUMipsterState___Z(pMStack00000014);
+    if (*(char *)(iStack00000014 + 0x128) != '\0') break;
+    _Execute__YAXPAUMipsterState___Z(iStack00000014);
     iStack0000001c = iStack0000001c + -1;
-    if ((pMStack00000014[0x129] != (MipsterState)0x0) ||
-       (pMStack00000014[0x12a] != (MipsterState)0x0)) {
+    if ((*(char *)(iStack00000014 + 0x129) != '\0') || (*(char *)(iStack00000014 + 0x12a) != '\0'))
+    {
       return 0;
     }
   }
@@ -2764,19 +2763,17 @@ uint * _StateCompare__YAXPBUMipsterState__PBUMipsterStateSave___Z(uint *param_1,
 }
 
 
-// 827DF0B0  Mipster_IsComplete  (line unknown)
+// 827DF0B0  ?Mipster_IsComplete@@YA_NPAUMipsterState@@PAH@Z  (line unknown)
 
-/* bool __cdecl Mipster_IsComplete(struct MipsterState *,int *) */
-
-bool Mipster_IsComplete(MipsterState *param_1,int *param_2)
+bool _Mipster_IsComplete__YA_NPAUMipsterState__PAH_Z(int param_1,undefined4 *param_2)
 
 {
-  MipsterState MVar1;
+  bool bVar1;
   
-  MVar1 = param_1[0x12a];
-  if (MVar1 != (MipsterState)0x0) {
-    *param_2 = *(int *)(param_1 + 300);
+  bVar1 = *(char *)(param_1 + 0x12a) != '\0';
+  if (bVar1) {
+    *param_2 = *(undefined4 *)(param_1 + 300);
   }
-  return MVar1 != (MipsterState)0x0;
+  return bVar1;
 }
 

@@ -20,19 +20,37 @@ uint _ExemplarMemAlloc_STEXEMPLAR__YAPAXKI_Z(int param_1,int param_2)
 }
 
 
-// 82B0BE78  STEXCreateSkeletalTracker  (line unknown)
+// 82B0BE78  ?STEXCreateSkeletalTracker@STEXEMPLAR@@YAJPAUD3DDevice@@KPBDIIIIIIPAPAUSTEXSkeletalTracker@1@@Z  (line unknown)
 
-/* long __cdecl STEXEMPLAR::STEXCreateSkeletalTracker(struct D3DDevice *,unsigned long,char const
-   *,unsigned int,unsigned int,unsigned int,unsigned int,unsigned int,unsigned int,struct
-   STEXEMPLAR::STEXSkeletalTracker * *) */
-
-long STEXEMPLAR::STEXCreateSkeletalTracker
-               (D3DDevice *param_1,ulong param_2,char *param_3,uint param_4,uint param_5,
-               uint param_6,uint param_7,uint param_8,uint param_9,STEXSkeletalTracker **param_10)
+void _STEXCreateSkeletalTracker_STEXEMPLAR__YAJPAUD3DDevice__KPBDIIIIIIPAPAUSTEXSkeletalTracker_1__Z
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+               undefined8 param_5,undefined8 param_6,undefined8 param_7)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_23(param_1,param_2,param_3,param_4,param_5,param_6,param_7,param_8);
+  uint uVar1;
+  undefined8 uVar2;
+  int iVar3;
+  uint *in_stack_0000005c;
+  
+  uVar2 = __savegprlr_23();
+  iVar3 = XMemAlloc(0x90,0x249c0000);
+  if (iVar3 == 0) {
+    __restgprlr_23(0xffffffff8007000e);
+    return;
+  }
+  uVar1 = iVar3 + 0x10U & 0xfffffff0;
+  *(int *)(uVar1 - 4) = iVar3;
+  _Construct_CSkeletalTracker_STEXEMPLAR__QAAXXZ(uVar1);
+  uVar2 = _Create_CSkeletalTracker_STEXEMPLAR__QAAJPAUD3DDevice__KPBDIIIIII_Z
+                    (uVar1,uVar2,param_2,param_3,param_4,param_5,param_6,param_7);
+  if ((int)uVar2 < 0) {
+    XMemFree(*(undefined4 *)(uVar1 - 4),0x249c0000);
+    __restgprlr_23(uVar2);
+    return;
+  }
+  *in_stack_0000005c = uVar1;
+  __restgprlr_23(0);
+  return;
 }
 
 
@@ -54,6 +72,7 @@ ulonglong _STEXSkeletalTracker_Release_STEXEMPLAR__YAKPAUSTEXSkeletalTracker_1__
 
 
 // 82B0BFA0  STEXSkeletalTracker_Process  (line unknown)
+// global __security_cookie 82ec6e50 HighGlobal uintptr_t (4)
 
 /* void __cdecl STEXEMPLAR::STEXSkeletalTracker_Process(struct STEXEMPLAR::STEXSkeletalTracker
    *,struct D3DCommandBuffer * *,struct D3DTexture *,struct D3DTexture *,unsigned int,unsigned
@@ -64,8 +83,55 @@ void STEXEMPLAR::STEXSkeletalTracker_Process
                D3DTexture *param_4,uint param_5,uint param_6,D3DTexture *param_7)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_23(param_1,param_2,param_3,param_4,param_5,param_6,param_7);
+  uintptr_t _StackCookie;
+  undefined4 *puVar3;
+  ulonglong uVar1;
+  ulonglong uVar2;
+  longlong lVar4;
+  longlong lVar5;
+  longlong lVar6;
+  longlong lVar7;
+  longlong lVar8;
+  longlong lVar9;
+  
+  lVar9 = (longlong)(int)param_7;
+  lVar8 = (longlong)(int)param_6;
+  lVar7 = (longlong)(int)param_5;
+  lVar6 = (longlong)(int)param_4;
+  lVar5 = (longlong)(int)param_3;
+  lVar4 = (longlong)(int)param_2;
+  puVar3 = (undefined4 *)__savegprlr_23(param_1,lVar4,lVar5,lVar6,lVar7,lVar8,lVar9);
+  _StackCookie = __security_cookie;
+  uVar1 = D3DDevice_GetRenderTarget(*puVar3,0);
+  uVar2 = D3DDevice_GetDepthStencilSurface(*puVar3);
+  D3DDevice_SetRenderState_AlphaBlendEnable(*puVar3,0);
+  _Process_CExemplar_STEXEMPLAR__QAAXPAU_D3DRECT__IIPAUD3DTexture__11PAPAUD3DCommandBuffer___Z
+            (puVar3[1],0,lVar7,lVar8,lVar5,lVar6,lVar9,lVar4);
+  D3DDevice_SetRenderTarget_External(*puVar3,0,uVar1);
+  if ((uVar1 & 0xffffffff) != 0) {
+    D3DResource_Release(uVar1);
+  }
+  D3DDevice_SetDepthStencilSurface(*puVar3,uVar2);
+  if ((uVar2 & 0xffffffff) != 0) {
+    D3DResource_Release(uVar2);
+  }
+  D3DDevice_SetRenderState_ZEnable(*puVar3,0);
+  D3DDevice_SetRenderState_ZWriteEnable(*puVar3,1);
+  D3DDevice_SetRenderState_StencilEnable(*puVar3,0);
+  D3DDevice_SetRenderState_ColorWriteEnable(*puVar3,0xf);
+  D3DDevice_SetRenderState_AlphaBlendEnable(*puVar3,0);
+  D3DDevice_SetRenderState_AlphaTestEnable(*puVar3,0);
+  D3DDevice_SetRenderState_StencilEnable(*puVar3,0);
+  D3DDevice_SetRenderState_StencilFunc(*puVar3,5);
+  D3DDevice_SetRenderState_StencilRef(*puVar3,0);
+  D3DDevice_SetRenderState_HiStencilEnable(*puVar3,0);
+  D3DDevice_SetRenderState_HiStencilWriteEnable(*puVar3,0);
+  D3DDevice_SetRenderState_HiStencilRef(*puVar3,0);
+  D3DDevice_SetRenderState_HiStencilFunc(*puVar3,0);
+  D3DDevice_SetRenderState_ViewportEnable(*puVar3,1);
+  __security_check_cookie(_StackCookie);
+  __restgprlr_23();
+  return;
 }
 
 
@@ -105,7 +171,8 @@ void STEXEMPLAR::STEXSkeletalTracker_ExtractBodyPart
                (STEXSkeletalTracker *param_1,STEXCentroidType param_2,_XMFLOAT4 *param_3)
 
 {
-  CExemplar::ExtractBodyPartMaxFpnfkac(*(CExemplar **)(param_1 + 4),param_2,param_3);
+  _ExtractBodyPartMaxFpnfkac_CExemplar_STEXEMPLAR__QAAXW4STEXCentroidType_2_PAU_XMFLOAT4___Z
+            (*(undefined4 *)(param_1 + 4),param_2,param_3);
   return;
 }
 

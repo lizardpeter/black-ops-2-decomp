@@ -24,19 +24,143 @@ byte _MoveNext___MovingWindow_UVelocitySample_Fitness_Nui___09_Nui__QAA_NXZ(char
 
 
 // 82AC6868  ?AddPosition@JointVelocity@Fitness@Nui@@QAAXU__vector4@@M@Z  (line unknown)
+// global _XAxis 84ef7b90 HighGlobal undefined1[16] (16)
+// global _YAxis 84ef7ba0 HighGlobal undefined1[16] (16)
+// global _ZAxis 84ef7bb0 HighGlobal undefined1[16] (16)
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void _AddPosition_JointVelocity_Fitness_Nui__QAAXU__vector4__M_Z(double param_1,char *param_2)
 
 {
+  float fVar1;
+  float fVar2;
+  float fVar3;
+  float fVar4;
+  uint uVar5;
+  undefined1 auVar6 [16];
+  undefined1 in_vs33 [16];
+  undefined1 auVar7 [16];
+  undefined1 auVar8 [16];
+  undefined1 auVar9 [16];
+  undefined1 auVar10 [16];
+  undefined1 auVar11 [16];
+  undefined1 auVar12 [16];
+  undefined1 auVar13 [16];
+  undefined1 auVar14 [16];
+  undefined1 auVar15 [16];
+  undefined1 auVar16 [16];
+  undefined1 auVar17 [16];
+  undefined1 auVar18 [16];
+  undefined1 auVar19 [16];
+  undefined1 auVar20 [16];
+  undefined1 auVar21 [16];
+  undefined1 auVar22 [16];
+  undefined1 auVar23 [16];
+  undefined8 local_10;
+  undefined8 uStack_8;
+  
   if ((0.0010000000474974513 < param_1) && (*param_2 == '\0')) {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+    auVar6 = ZEXT416(1);
+    auVar7 = ZEXT416(0);
+    auVar23 = auVar7 | auVar7 << 0x20 | auVar7 << 0x40 | auVar7 << 0x60;
+    auVar6 = vectorConvertFromSignedFixedPointWord
+                       (auVar6 | auVar6 << 0x20 | auVar6 << 0x40 | auVar6 << 0x60,1);
+    auVar22 = vectorDotProduct3FloatingPoint(_XAxis,_XAxis);
+    auVar21 = vectorDotProduct3FloatingPoint(_YAxis,_YAxis);
+    auVar20 = vectorSubtractFloatingPoint
+                        (in_vs33,*(undefined1 (*) [16])((uint)(param_2 + 0x10) & 0xfffffff0));
+    auVar19 = vectorDotProduct3FloatingPoint(_ZAxis,_ZAxis);
+    auVar15 = vectorReciprocalSquareRootEstimateFloatingPoint(auVar22);
+    auVar14 = vectorReciprocalSquareRootEstimateFloatingPoint(auVar21);
+    auVar12 = vectorMultiplyFloatingPoint(auVar22,auVar6);
+    auVar10 = vectorMultiplyFloatingPoint(auVar21,auVar6);
+    auVar13 = vectorReciprocalSquareRootEstimateFloatingPoint(auVar19);
+    auVar8 = vectorMultiplyFloatingPoint(auVar19,auVar6);
+    auVar17 = vectorCompareEqualToFloatingPoint(auVar22,auVar23);
+    auVar16 = vectorCompareEqualToFloatingPoint(auVar21,auVar23);
+    auVar18 = vectorCompareEqualToFloatingPoint(auVar19,auVar23);
+    auVar11 = vectorMultiplyFloatingPoint(auVar15,auVar15);
+    auVar9 = vectorMultiplyFloatingPoint(auVar14,auVar14);
+    auVar7 = vectorMultiplyFloatingPoint(auVar13,auVar13);
+    auVar11 = vectorNegativeMultiplySubtractFloatingPoint(auVar12,auVar11,auVar6);
+    auVar9 = vectorNegativeMultiplySubtractFloatingPoint(auVar10,auVar9,auVar6);
+    auVar7 = vectorNegativeMultiplySubtractFloatingPoint(auVar8,auVar7,auVar6);
+    auVar10 = vectorMultiplyAddFloatingPoint(auVar15,auVar11,auVar15);
+    auVar8 = vectorMultiplyAddFloatingPoint(auVar14,auVar9,auVar14);
+    auVar7 = vectorMultiplyAddFloatingPoint(auVar13,auVar7,auVar13);
+    auVar9 = vectorMultiplyFloatingPoint(_XAxis,auVar10);
+    auVar8 = vectorMultiplyFloatingPoint(_YAxis,auVar8);
+    auVar10 = vectorMultiplyFloatingPoint(_ZAxis,auVar7);
+    auVar7 = vectorConditionalSelect(auVar9,auVar22,auVar17);
+    auVar8 = vectorConditionalSelect(auVar8,auVar21,auVar16);
+    auVar12 = vectorDotProduct3FloatingPoint(auVar20,auVar7);
+    auVar9 = vectorConditionalSelect(auVar10,auVar19,auVar18);
+    auVar11 = vectorDotProduct3FloatingPoint(auVar20,auVar8);
+    auVar10 = vectorDotProduct3FloatingPoint(auVar20,auVar9);
+    auVar12 = vectorMultiplyFloatingPoint(auVar12,auVar7);
+    auVar8 = vectorMultiplyFloatingPoint(auVar11,auVar8);
+    auVar7 = vectorMultiplyFloatingPoint(auVar10,auVar9);
+    auVar16 = vectorDotProduct3FloatingPoint(auVar12,auVar12);
+    auVar17 = vectorDotProduct3FloatingPoint(auVar8,auVar8);
+    auVar15 = vectorDotProduct3FloatingPoint(auVar7,auVar7);
+    auVar14 = vectorReciprocalSquareRootEstimateFloatingPoint(auVar16);
+    auVar7 = vectorMultiplyFloatingPoint(auVar16,auVar6);
+    auVar9 = vectorCompareEqualToFloatingPoint(auVar16,auVar23);
+    auVar13 = vectorReciprocalSquareRootEstimateFloatingPoint(auVar17);
+    auVar11 = vectorMultiplyFloatingPoint(auVar17,auVar6);
+    auVar8 = vectorCompareEqualToFloatingPoint(auVar17,auVar23);
+    auVar10 = vectorMultiplyFloatingPoint(auVar14,auVar14);
+    auVar12 = vectorMultiplyFloatingPoint(auVar13,auVar13);
+    auVar7 = vectorNegativeMultiplySubtractFloatingPoint(auVar7,auVar10,auVar6);
+    auVar10 = vectorNegativeMultiplySubtractFloatingPoint(auVar11,auVar12,auVar6);
+    auVar11 = vectorMultiplyAddFloatingPoint(auVar14,auVar7,auVar14);
+    auVar7 = vectorMultiplyAddFloatingPoint(auVar13,auVar10,auVar13);
+    auVar10 = vectorMultiplyFloatingPoint(auVar16,auVar11);
+    auVar7 = vectorMultiplyFloatingPoint(auVar17,auVar7);
+    auVar7 = vectorConditionalSelect(auVar7,auVar17,auVar8);
+    auVar8 = vectorMultiplyFloatingPoint(auVar15,auVar6);
+    auVar10 = vectorConditionalSelect(auVar10,auVar16,auVar9);
+    auVar11 = vectorReciprocalSquareRootEstimateFloatingPoint(auVar15);
+    auVar9 = vectorMultiplyFloatingPoint(auVar11,auVar11);
+    local_10._0_4_ = auVar7._0_4_;
+    fVar3 = local_10._0_4_;
+    auVar7 = vectorCompareEqualToFloatingPoint(auVar15,auVar23);
+    local_10._0_4_ = auVar10._0_4_;
+    fVar2 = local_10._0_4_ - 0.05;
+    fVar1 = 0.0;
+    auVar6 = vectorNegativeMultiplySubtractFloatingPoint(auVar8,auVar9,auVar6);
+    auVar6 = vectorMultiplyAddFloatingPoint(auVar11,auVar6,auVar11);
+    auVar6 = vectorMultiplyFloatingPoint(auVar15,auVar6);
+    auVar6 = vectorConditionalSelect(auVar6,auVar15,auVar7);
+    local_10._0_4_ = auVar6._0_4_;
+    if (fVar2 < 0.0) {
+      fVar2 = fVar1;
+    }
+    fVar4 = fVar3 - 0.05;
+    if (fVar3 - 0.05 < 0.0) {
+      fVar4 = fVar1;
+    }
+    fVar3 = local_10._0_4_ - 0.05;
+    if (local_10._0_4_ - 0.05 < 0.0) {
+      fVar3 = fVar1;
+    }
+    uStack_8 = auVar6._8_8_;
+    local_10._4_4_ = fVar4 * 60000.0 * (float)(1.0 / param_1);
+    local_10._0_4_ = (fVar3 + fVar2) * 60000.0 * (float)(1.0 / param_1);
+    *(undefined8 *)(param_2 + 0x20 + (*(int *)(param_2 + 0x24) + 2) * 8) = local_10;
+    uVar5 = *(int *)(param_2 + 0x24) + 1;
+    *(uint *)(param_2 + 0x24) = uVar5;
+    if (uVar5 == 10) {
+      param_2[0x20] = '\x01';
+    }
+    *(uint *)(param_2 + 0x24) = uVar5 % 10;
+    *(undefined1 (*) [16])((uint)(param_2 + 0x10) & 0xfffffff0) = in_vs33;
+    return;
   }
   *param_2 = '\0';
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  *(undefined1 (*) [16])((uint)(param_2 + 0x10) & 0xfffffff0) = in_vs33;
+  return;
 }
 
 
@@ -106,11 +230,9 @@ double _GetVerticalVelocity_JointVelocity_Fitness_Nui__QBAMXZ(int param_1)
 }
 
 
-// 82AC6C88  ~JointVelocities  (line unknown)
+// 82AC6C88  ??1JointVelocities@Fitness@Nui@@QAA@XZ  (line unknown)
 
-/* public: __cdecl Nui::Fitness::JointVelocities::~JointVelocities(void) */
-
-void __thiscall Nui::Fitness::JointVelocities::~JointVelocities(JointVelocities *this)
+void __1JointVelocities_Fitness_Nui__QAA_XZ(void)
 
 {
   return;
@@ -119,7 +241,7 @@ void __thiscall Nui::Fitness::JointVelocities::~JointVelocities(JointVelocities 
 
 // 82AC6C90  ??0?$MovingWindow@UVelocitySample@Fitness@Nui@@$09@Nui@@QAA@XZ  (line unknown)
 
-void __0__MovingWindow_UVelocitySample_Fitness_Nui___09_Nui__QAA_XZ(undefined1 *param_1)
+undefined1 * __0__MovingWindow_UVelocitySample_Fitness_Nui___09_Nui__QAA_XZ(undefined1 *param_1)
 
 {
   undefined4 *puVar1;
@@ -137,18 +259,26 @@ void __0__MovingWindow_UVelocitySample_Fitness_Nui___09_Nui__QAA_XZ(undefined1 *
     *puVar1 = 0;
     lVar2 = lVar2 + -1;
   } while (lVar2 != 0);
-                    /* WARNING: Subroutine does not return */
   memset(param_1 + 0x10,0,0x50);
+  return param_1;
 }
 
 
 // 82AC6D00  ??0JointVelocity@Fitness@Nui@@QAA@XZ  (line unknown)
 
-void __0JointVelocity_Fitness_Nui__QAA_XZ(longlong param_1)
+undefined1 * __0JointVelocity_Fitness_Nui__QAA_XZ(undefined1 *param_1)
 
 {
-                    /* WARNING: Subroutine does not return */
+  undefined4 *puVar1;
+  
   __0__MovingWindow_UVelocitySample_Fitness_Nui___09_Nui__QAA_XZ(param_1 + 0x20);
+  *param_1 = 1;
+  puVar1 = (undefined4 *)((uint)(param_1 + 0x10) & 0xfffffff0);
+  *puVar1 = 0;
+  puVar1[1] = 0;
+  puVar1[2] = 0;
+  puVar1[3] = 0;
+  return param_1;
 }
 
 
@@ -157,81 +287,98 @@ void __0JointVelocity_Fitness_Nui__QAA_XZ(longlong param_1)
 void __0JointVelocities_Fitness_Nui__QAA_XZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  longlong lVar1;
+  longlong lVar2;
+  longlong lVar3;
+  
+  lVar1 = __savegprlr_29();
+  lVar3 = 0x13;
+  lVar2 = lVar1;
+  do {
+    __0JointVelocity_Fitness_Nui__QAA_XZ(lVar2);
+    lVar3 = lVar3 + -1;
+    lVar2 = lVar2 + 0x80;
+  } while (-1 < lVar3);
+  __restgprlr_29(lVar1);
+  return;
 }
 
 
 // 82AC6D88  ?Update@JointVelocities@Fitness@Nui@@QAAXABU_NUI_SKELETON_DATA@@M@Z  (line unknown)
 
-/* WARNING: Control flow encountered bad instruction data */
-
-longlong _Update_JointVelocities_Fitness_Nui__QAAXABU_NUI_SKELETON_DATA__M_Z
-                   (longlong param_1,int param_2)
+void _Update_JointVelocities_Fitness_Nui__QAAXABU_NUI_SKELETON_DATA__M_Z
+               (longlong param_1,longlong param_2)
 
 {
-  int *piVar1;
-  longlong lVar2;
+  longlong lVar1;
   
-  piVar1 = (int *)(param_2 + 0x160);
-  lVar2 = 0x14;
+  param_2 = param_2 + 0x160;
+  lVar1 = 0x14;
   do {
-    if (*piVar1 != 0) {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-      halt_baddata();
+    if (*(int *)param_2 != 0) {
+      param_1 = _AddPosition_JointVelocity_Fitness_Nui__QAAXU__vector4__M_Z(param_1);
     }
-    lVar2 = lVar2 + -1;
-    piVar1 = piVar1 + 1;
+    lVar1 = lVar1 + -1;
+    param_2 = param_2 + 4;
     param_1 = param_1 + 0x80;
-  } while (lVar2 != 0);
-  return param_1;
+  } while (lVar1 != 0);
+  return;
 }
 
 
 // 82D36C20  ??__E?XAxis@DirectionVectors@Fitness@Nui@@2U__vector4@@B@@YAXXZ  (line unknown)
+// global _XAxis 84ef7b90 HighGlobal undefined4 (4)
+// global uRam84ef7b94 84ef7b94 HighGlobal undefined4 (4)
+// global uRam84ef7b98 84ef7b98 HighGlobal undefined4 (4)
+// global uRam84ef7b9c 84ef7b9c HighGlobal undefined4 (4)
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void ____E_XAxis_DirectionVectors_Fitness_Nui__2U__vector4__B__YAXXZ(void)
 
 {
-  undefined1 in_vs32 [16];
-  undefined1 in_vs43 [16];
-  
-  altv207_13(in_vs32,in_vs43);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  _XAxis = 0x3f800000;
+  uRam84ef7b94 = 0;
+  uRam84ef7b98 = 0;
+  uRam84ef7b9c = 0;
+  return;
 }
 
 
 // 82D36C40  ??__E?YAxis@DirectionVectors@Fitness@Nui@@2U__vector4@@B@@YAXXZ  (line unknown)
+// global _YAxis 84ef7ba0 HighGlobal undefined4 (4)
+// global uRam84ef7ba4 84ef7ba4 HighGlobal undefined4 (4)
+// global uRam84ef7ba8 84ef7ba8 HighGlobal undefined4 (4)
+// global uRam84ef7bac 84ef7bac HighGlobal undefined4 (4)
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void ____E_YAxis_DirectionVectors_Fitness_Nui__2U__vector4__B__YAXXZ(void)
 
 {
-  undefined1 in_vs32 [16];
-  undefined1 in_vs43 [16];
-  
-  altv207_13(in_vs32,in_vs43);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  _YAxis = 0;
+  uRam84ef7ba4 = 0x3f800000;
+  uRam84ef7ba8 = 0;
+  uRam84ef7bac = 0;
+  return;
 }
 
 
 // 82D36C60  ??__E?ZAxis@DirectionVectors@Fitness@Nui@@2U__vector4@@B@@YAXXZ  (line unknown)
+// global _ZAxis 84ef7bb0 HighGlobal undefined4 (4)
+// global uRam84ef7bb4 84ef7bb4 HighGlobal undefined4 (4)
+// global uRam84ef7bb8 84ef7bb8 HighGlobal undefined4 (4)
+// global uRam84ef7bbc 84ef7bbc HighGlobal undefined4 (4)
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void ____E_ZAxis_DirectionVectors_Fitness_Nui__2U__vector4__B__YAXXZ(void)
 
 {
-  undefined1 in_vs32 [16];
-  undefined1 in_vs43 [16];
-  
-  altv207_13(in_vs32,in_vs43);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  _ZAxis = 0;
+  uRam84ef7bb4 = 0;
+  uRam84ef7bb8 = 0x3f800000;
+  uRam84ef7bbc = 0;
+  return;
 }
 

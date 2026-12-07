@@ -15,12 +15,102 @@ ulong XMemGetDecompressionContextSize(uint param_1,_XMEMCODEC_PARAMETERS_LZX *pa
 }
 
 
-// 82B66D90  XMemCreateDecompressionContext  (line unknown)
+// 82B66CE8  XMemResetDecompressionContext  (line unknown)
 
-void XMemCreateDecompressionContext(void)
+undefined8 XMemResetDecompressionContext(int param_1)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  undefined8 uVar1;
+  
+  if (*(int *)(param_1 + 4) != 1) {
+    return 0xffffffff80004005;
+  }
+  uVar1 = _XMemResetDecompressionContextLzx_XCOMPRESS__YAJPAX_Z(param_1);
+  return uVar1;
+}
+
+
+// 82B66D10  XMemDecompress  (line unknown)
+
+undefined8 XMemDecompress(int param_1)
+
+{
+  undefined8 uVar1;
+  
+  if (*(int *)(param_1 + 4) != 1) {
+    return 0xffffffff80004005;
+  }
+  uVar1 = _XMemDecompressLzx_XCOMPRESS__YAJPAX0PAKPBXK_Z(param_1);
+  return uVar1;
+}
+
+
+// 82B66D38  XMemDecompressStream  (line unknown)
+
+undefined8 XMemDecompressStream(int param_1)
+
+{
+  undefined8 uVar1;
+  
+  if (*(int *)(param_1 + 4) != 1) {
+    return 0xffffffff80004005;
+  }
+  uVar1 = _XMemDecompressStreamLzx_XCOMPRESS__YAJPAX0PAKPBX1_Z(param_1);
+  return uVar1;
+}
+
+
+// 82B66D60  XMemInitializeDecompressionContext  (line unknown)
+
+undefined8
+XMemInitializeDecompressionContext
+          (uint param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,undefined8 param_5)
+
+{
+  undefined8 uVar1;
+  
+  if (1 < param_1) {
+    return 0;
+  }
+  uVar1 = _XMemInitializeDecompressionContextLzx_XCOMPRESS__YAPAXPBU_XMEMCODEC_PARAMETERS_LZX__KPAXK_Z
+                    (param_2,param_3,param_4,param_5);
+  return uVar1;
+}
+
+
+// 82B66D90  XMemCreateDecompressionContext  (line unknown)
+
+void XMemCreateDecompressionContext
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,int *param_4)
+
+{
+  uint uVar3;
+  ulong uVar4;
+  longlong lVar1;
+  undefined8 uVar2;
+  int iVar5;
+  
+  uVar3 = __savegprlr_27();
+  uVar4 = 0;
+  if (uVar3 < 2) {
+    uVar4 = XCOMPRESS::XMemGetDecompressionContextSizeLzx
+                      ((_XMEMCODEC_PARAMETERS_LZX *)param_2,(ulong)param_3);
+  }
+  lVar1 = XMemAlloc(uVar4,0x24830000);
+  if (lVar1 == 0) {
+    uVar2 = 0xffffffff8007000e;
+  }
+  else {
+    iVar5 = 0;
+    if (uVar3 < 2) {
+      iVar5 = _XMemInitializeDecompressionContextLzx_XCOMPRESS__YAPAXPBU_XMEMCODEC_PARAMETERS_LZX__KPAXK_Z
+                        (param_2,param_3,lVar1,uVar4);
+    }
+    uVar2 = 0;
+    *(uint *)(iVar5 + 8) = *(uint *)(iVar5 + 8) | 0x40000000;
+    *param_4 = iVar5;
+  }
+  __restgprlr_27(uVar2);
+  return;
 }
 

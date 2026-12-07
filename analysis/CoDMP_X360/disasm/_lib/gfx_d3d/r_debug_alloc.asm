@@ -3,6 +3,94 @@
 ; 82CAEB60  ?R_DebugAlloc@@YAXPAPAXHPBD@Z  (line unknown)
   82CAEB60  7D8802A6             mfspr r12,LR
   82CAEB64  48051ED1             bl 0x82d00a34
+  82CAEB68  9421FF80             stwu r1,-0x80(r1)
+  82CAEB6C  3D608223             lis r11,-0x7ddd
+  82CAEB70  3D408226             lis r10,-0x7dda
+  82CAEB74  7C7D1B78             or r29,r3,r3
+  82CAEB78  7C9C2378             or r28,r4,r4
+  82CAEB7C  7CBB2B78             or r27,r5,r5
+  82CAEB80  2B030000             cmplwi cr6,r3,0x0
+  82CAEB84  3BEB54B4             addi r31,r11,0x54b4
+  82CAEB88  3BCAC6DA             subi r30,r10,0x3926
+  82CAEB8C  409A0030             bne cr6,0x82caebbc
+  82CAEB90  3D608223             lis r11,-0x7ddd
+  82CAEB94  7FC7F378             or r7,r30,r30
+  82CAEB98  38CB54A8             addi r6,r11,0x54a8
+  82CAEB9C  7FE3FB78             or r3,r31,r31
+  82CAEBA0  38A00000             li r5,0x0
+  82CAEBA4  3880001B             li r4,0x1b
+  82CAEBA8  4B9E18D1             bl 0x82690478
+  82CAEBAC  546A063E             rlwinm r10,r3,0x0,0x18,0x1f
+  82CAEBB0  2B0A0000             cmplwi cr6,r10,0x0
+  82CAEBB4  409A0008             bne cr6,0x82caebbc
+  82CAEBB8  0FE00016             twi r0,0x16
+LAB_82caebbc:
+  82CAEBBC  817D0000             lwz r11,0x0(r29)
+  82CAEBC0  2B0B0000             cmplwi cr6,r11,0x0
+  82CAEBC4  419A0030             beq cr6,0x82caebf4
+  82CAEBC8  3D608223             lis r11,-0x7ddd
+  82CAEBCC  7FC7F378             or r7,r30,r30
+  82CAEBD0  38CB549C             addi r6,r11,0x549c
+  82CAEBD4  7FE3FB78             or r3,r31,r31
+  82CAEBD8  38A00000             li r5,0x0
+  82CAEBDC  3880001C             li r4,0x1c
+  82CAEBE0  4B9E1899             bl 0x82690478
+  82CAEBE4  546A063E             rlwinm r10,r3,0x0,0x18,0x1f
+  82CAEBE8  2B0A0000             cmplwi cr6,r10,0x0
+  82CAEBEC  409A0008             bne cr6,0x82caebf4
+  82CAEBF0  0FE00016             twi r0,0x16
+LAB_82caebf4:
+  82CAEBF4  2F1C0000             cmpwi cr6,r28,0x0
+  82CAEBF8  41990030             bgt cr6,0x82caec28
+  82CAEBFC  3D60820F             lis r11,-0x7df1
+  82CAEC00  7FC7F378             or r7,r30,r30
+  82CAEC04  38CB073C             addi r6,r11,0x73c
+  82CAEC08  7FE3FB78             or r3,r31,r31
+  82CAEC0C  38A00000             li r5,0x0
+  82CAEC10  3880001D             li r4,0x1d
+  82CAEC14  4B9E1865             bl 0x82690478
+  82CAEC18  546A063E             rlwinm r10,r3,0x0,0x18,0x1f
+  82CAEC1C  2B0A0000             cmplwi cr6,r10,0x0
+  82CAEC20  409A0008             bne cr6,0x82caec28
+  82CAEC24  0FE00016             twi r0,0x16
+LAB_82caec28:
+  82CAEC28  578B07BE             rlwinm r11,r28,0x0,0x1e,0x1f
+  82CAEC2C  2F0B0000             cmpwi cr6,r11,0x0
+  82CAEC30  419A0030             beq cr6,0x82caec60
+  82CAEC34  3D608223             lis r11,-0x7ddd
+  82CAEC38  7FC7F378             or r7,r30,r30
+  82CAEC3C  38CB5488             addi r6,r11,0x5488
+  82CAEC40  7FE3FB78             or r3,r31,r31
+  82CAEC44  38A00000             li r5,0x0
+  82CAEC48  3880001E             li r4,0x1e
+  82CAEC4C  4B9E182D             bl 0x82690478
+  82CAEC50  546A063E             rlwinm r10,r3,0x0,0x18,0x1f
+  82CAEC54  2B0A0000             cmplwi cr6,r10,0x0
+  82CAEC58  409A0008             bne cr6,0x82caec60
+  82CAEC5C  0FE00016             twi r0,0x16
+LAB_82caec60:
+  82CAEC60  3D608444             lis r11,-0x7bbc
+  82CAEC64  7F83E378             or r3,r28,r28
+  82CAEC68  816B1974             lwz r11,0x1974(r11)
+  82CAEC6C  2F0B0000             cmpwi cr6,r11,0x0
+  82CAEC70  419A0014             beq cr6,0x82caec84
+  82CAEC74  4BF34D55             bl 0x82be39c8
+  82CAEC78  907D0000             stw r3,0x0(r29)
+  82CAEC7C  38210080             addi r1,r1,0x80
+  82CAEC80  48051E04             b 0x82d00a84
+LAB_82caec84:
+  82CAEC84  38A00000             li r5,0x0
+  82CAEC88  7F64DB78             or r4,r27,r27
+  82CAEC8C  4BA058A5             bl 0x826b4530
+  82CAEC90  907D0000             stw r3,0x0(r29)
+  82CAEC94  2B030000             cmplwi cr6,r3,0x0
+  82CAEC98  409A0010             bne cr6,0x82caeca8
+  82CAEC9C  7F64DB78             or r4,r27,r27
+  82CAECA0  38600022             li r3,0x22
+  82CAECA4  480030DD             bl 0x82cb1d80
+LAB_82caeca8:
+  82CAECA8  38210080             addi r1,r1,0x80
+  82CAECAC  48051DD8             b 0x82d00a84
 
 ; 82CAECB0  ?R_DebugFree@@YAXPAPAX@Z  (line unknown)
   82CAECB0  7D8802A6             mfspr r12,LR

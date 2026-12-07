@@ -1033,14 +1033,12 @@ bool _R_ReserveCodeMeshVerts__YA_NHPAG_Z(undefined4 param_1,undefined4 param_2)
 }
 
 
-// 83308900  R_ReserveCodeMeshArgs  (line unknown)
+// 83308900  ?R_ReserveCodeMeshArgs@@YA_NHPAI@Z  (line unknown)
 // global frontEndDataOut 85866200 HighGlobal GfxBackEndData * (4)
 // ptradd PTRADD 85866200 964596 1
 // ptradd PTRADD 85866200 964596 1
 
-/* bool __cdecl R_ReserveCodeMeshArgs(int,unsigned int *) */
-
-bool R_ReserveCodeMeshArgs(int param_1,uint *param_2)
+undefined8 _R_ReserveCodeMeshArgs__YA_NHPAI_Z(int param_1,uint *param_2)
 
 {
   uint uVar1;
@@ -1070,7 +1068,7 @@ bool R_ReserveCodeMeshArgs(int param_1,uint *param_2)
     uVar2 = *(uint *)(frontEndDataOut + 0xeb7f4);
     if (0xff < uVar2 + iStack00000014) {
       _R_WarnOncePerFrame__YAXW4GfxWarningType__ZZ(0x1f);
-      return false;
+      return 0;
     }
     pGVar5 = frontEndDataOut + 0xeb7f4;
     do {
@@ -1091,7 +1089,7 @@ bool R_ReserveCodeMeshArgs(int param_1,uint *param_2)
     } while (!(bool)(in_cr0 >> 1 & 1));
     if (uVar1 == uVar2) {
       *puStack0000001c = uVar2;
-      return true;
+      return 1;
     }
   } while( true );
 }
@@ -1154,16 +1152,13 @@ bool _R_ReserveMarkMeshVerts__YA_NHPAG_Z(undefined4 param_1,undefined4 param_2)
 }
 
 
-// 83308BC0  R_GetCodeMeshArgs  (line unknown)
+// 83308BC0  ?R_GetCodeMeshArgs@@YAPATvec4_t@@I@Z  (line unknown)
 // global frontEndDataOut 85866200 HighGlobal GfxBackEndData * (4)
-// ptradd PTRADD 85866200 -1 1
 
-/* union vec4_t * __cdecl R_GetCodeMeshArgs(unsigned int) */
-
-vec4_t * R_GetCodeMeshArgs(uint param_1)
+longlong _R_GetCodeMeshArgs__YAPATvec4_t__I_Z(uint param_1)
 
 {
-  return (vec4_t *)(frontEndDataOut + param_1 * 0x10 + 0x99a00);
+  return ZEXT48(frontEndDataOut) + 0x99a00 + ((ulonglong)param_1 & 0xfffffff) * 0x10;
 }
 
 

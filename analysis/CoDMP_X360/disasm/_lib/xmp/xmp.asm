@@ -3,10 +3,115 @@
 ; 82B19728  XMPOverrideBackgroundMusic  (line unknown)
   82B19728  7D8802A6             mfspr r12,LR
   82B1972C  481E730D             bl 0x82d00a38
+  82B19730  9421FF80             stwu r1,-0x80(r1)
+  82B19734  4822236D             bl 0x82d3baa0
+  82B19738  3D600008             lis r11,0x8
+  82B1973C  546A022E             rlwinm r10,r3,0x0,0x8,0x17
+  82B19740  616BA100             ori r11,r11,0xa100
+  82B19744  7F0A5840             cmplw cr6,r10,r11
+  82B19748  40980098             bge cr6,0x82b197e0
+  82B1974C  3D6082EB             lis r11,-0x7d15
+  82B19750  3B8B27A0             addi r28,r11,0x27a0
+  82B19754  387C0004             addi r3,r28,0x4
+  82B19758  48221EF9             bl 0x82d3b650
+  82B1975C  3FC084F0             lis r30,-0x7b10
+  82B19760  817EDEB8             lwz r11,-0x2148(r30)
+  82B19764  2F0B0001             cmpwi cr6,r11,0x1
+  82B19768  409A000C             bne cr6,0x82b19774
+  82B1976C  3BA0065B             li r29,0x65b
+  82B19770  48000064             b 0x82b197d4
+LAB_82b19774:
+  82B19774  38A10054             addi r5,r1,0x54
+  82B19778  38810050             addi r4,r1,0x50
+  82B1977C  38600002             li r3,0x2
+  82B19780  4BFFFED9             bl 0x82b19658
+  82B19784  7C7D1B79             or. r29,r3,r3
+  82B19788  3FE084F0             lis r31,-0x7b10
+  82B1978C  40820038             bne 0x82b197c4
+  82B19790  81610050             lwz r11,0x50(r1)
+  82B19794  38A00001             li r5,0x1
+  82B19798  38800000             li r4,0x0
+  82B1979C  396B0000             addi r11,r11,0x0
+  82B197A0  38600002             li r3,0x2
+  82B197A4  7D6B0034             cntlzw r11,r11
+  82B197A8  556BDFFE             rlwinm r11,r11,0x1b,0x1f,0x1f
+  82B197AC  917FDEBC             stw r11,-0x2144(r31)
+  82B197B0  4BFFFE01             bl 0x82b195b0
+  82B197B4  7C7D1B79             or. r29,r3,r3
+  82B197B8  4082000C             bne 0x82b197c4
+  82B197BC  39600001             li r11,0x1
+  82B197C0  48000010             b 0x82b197d0
+LAB_82b197c4:
+  82B197C4  39400000             li r10,0x0
+  82B197C8  39600000             li r11,0x0
+  82B197CC  915FDEBC             stw r10,-0x2144(r31)
+LAB_82b197d0:
+  82B197D0  917EDEB8             stw r11,-0x2148(r30)
+LAB_82b197d4:
+  82B197D4  387C0004             addi r3,r28,0x4
+  82B197D8  48221E69             bl 0x82d3b640
+  82B197DC  48000018             b 0x82b197f4
+LAB_82b197e0:
+  82B197E0  38A00001             li r5,0x1
+  82B197E4  38800000             li r4,0x0
+  82B197E8  38600002             li r3,0x2
+  82B197EC  4BFFFDC5             bl 0x82b195b0
+  82B197F0  7C7D1B78             or r29,r3,r3
+LAB_82b197f4:
+  82B197F4  7FA3EB78             or r3,r29,r29
+  82B197F8  38210080             addi r1,r1,0x80
+  82B197FC  481E728C             b 0x82d00a88
 
 ; 82B19800  XMPRestoreBackgroundMusic  (line unknown)
   82B19800  7D8802A6             mfspr r12,LR
   82B19804  481E7235             bl 0x82d00a38
+  82B19808  9421FF80             stwu r1,-0x80(r1)
+  82B1980C  48222295             bl 0x82d3baa0
+  82B19810  3D600008             lis r11,0x8
+  82B19814  546A022E             rlwinm r10,r3,0x0,0x8,0x17
+  82B19818  616BA100             ori r11,r11,0xa100
+  82B1981C  7F0A5840             cmplw cr6,r10,r11
+  82B19820  40980070             bge cr6,0x82b19890
+  82B19824  3D6082EB             lis r11,-0x7d15
+  82B19828  3B8B27A0             addi r28,r11,0x27a0
+  82B1982C  387C0004             addi r3,r28,0x4
+  82B19830  48221E21             bl 0x82d3b650
+  82B19834  3FE084F0             lis r31,-0x7b10
+  82B19838  817FDEB8             lwz r11,-0x2148(r31)
+  82B1983C  2F0B0000             cmpwi cr6,r11,0x0
+  82B19840  409A000C             bne cr6,0x82b1984c
+  82B19844  3BA0065B             li r29,0x65b
+  82B19848  4800003C             b 0x82b19884
+LAB_82b1984c:
+  82B1984C  3FC084F0             lis r30,-0x7b10
+  82B19850  38A00000             li r5,0x0
+  82B19854  38600002             li r3,0x2
+  82B19858  38800000             li r4,0x0
+  82B1985C  817EDEBC             lwz r11,-0x2144(r30)
+  82B19860  2F0B0001             cmpwi cr6,r11,0x1
+  82B19864  419A0008             beq cr6,0x82b1986c
+  82B19868  38800004             li r4,0x4
+LAB_82b1986c:
+  82B1986C  4BFFFD45             bl 0x82b195b0
+  82B19870  39600000             li r11,0x0
+  82B19874  39400000             li r10,0x0
+  82B19878  7C7D1B78             or r29,r3,r3
+  82B1987C  917EDEBC             stw r11,-0x2144(r30)
+  82B19880  915FDEB8             stw r10,-0x2148(r31)
+LAB_82b19884:
+  82B19884  387C0004             addi r3,r28,0x4
+  82B19888  48221DB9             bl 0x82d3b640
+  82B1988C  48000018             b 0x82b198a4
+LAB_82b19890:
+  82B19890  38A00000             li r5,0x0
+  82B19894  38800004             li r4,0x4
+  82B19898  38600002             li r3,0x2
+  82B1989C  4BFFFD15             bl 0x82b195b0
+  82B198A0  7C7D1B78             or r29,r3,r3
+LAB_82b198a4:
+  82B198A4  7FA3EB78             or r3,r29,r29
+  82B198A8  38210080             addi r1,r1,0x80
+  82B198AC  481E71DC             b 0x82d00a88
 
 ; 82B198B0  `scalar_deleting_destructor'  (line unknown)
   82B198B0  7D8802A6             mfspr r12,LR

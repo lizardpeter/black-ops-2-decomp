@@ -51,28 +51,171 @@ Identity::vt::CMemShare::_scalar_deleting_destructor_(CMemShare *this,uint param
 }
 
 
-// 82AD9E08  Create  (line unknown)
+// 82AD9E08  ?Create@CImg@vt@Identity@@QAAJHHHIHW4AlignMode@23@@Z  (line unknown)
+// global g_pIdentityData 84ef4a14 HighGlobal IdentityRuntimeState * (4)
+// ptradd PTRADD 84ef4a14 587444 1
 
-/* public: long __cdecl Identity::vt::CImg::Create(int,int,int,unsigned int,int,enum
-   Identity::vt::AlignMode) */
-
-long __thiscall
-Identity::vt::CImg::Create
-          (CImg *this,int param_1,int param_2,int param_3,uint param_4,int param_5,AlignMode param_6
-          )
+void _Create_CImg_vt_Identity__QAAJHHHIHW4AlignMode_23__Z
+               (undefined8 param_1,int param_2,int param_3,int param_4,int param_5,
+               undefined4 param_6,undefined8 param_7)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_20(this,param_1,param_2,param_3,param_4,param_5,param_6);
+  int *piVar1;
+  ulonglong uVar2;
+  int iVar3;
+  undefined4 *puVar4;
+  uint uVar5;
+  uint uVar6;
+  int iVar7;
+  undefined8 uVar8;
+  ulonglong uVar9;
+  
+  iVar3 = __savegprlr_20();
+  uVar8 = 0;
+  if (((param_2 < 1) || (param_3 < 1)) || (param_4 < 1)) {
+    uVar8 = 0xffffffff80070057;
+  }
+  else {
+    iVar7 = 3;
+    if ((int)param_7 == 2) {
+      iVar7 = 0xf;
+    }
+    else if ((int)param_7 == 4) {
+      iVar7 = 0x3f;
+    }
+    uVar9 = (ulonglong)(uint)(param_4 * param_5) * (longlong)param_2 + (longlong)iVar7 &
+            ~(longlong)iVar7;
+    uVar2 = (longlong)param_3 * uVar9;
+    if (uVar2 < 0x100000000) {
+      piVar1 = *(int **)(iVar3 + 0x2c);
+      if ((piVar1 != (int *)0x0) && (1 < piVar1[3])) {
+        (**(code **)(*piVar1 + 8))();
+        *(undefined4 *)(iVar3 + 0x2c) = 0;
+      }
+      puVar4 = *(undefined4 **)(iVar3 + 0x2c);
+      if (puVar4 == (undefined4 *)0x0) {
+        puVar4 = (undefined4 *)
+                 RtlAllocateHeap(*(undefined4 *)(Identity::g_pIdentityData + 0x8f6b4),0,0x14);
+        if (puVar4 == (undefined4 *)0x0) {
+          puVar4 = (undefined4 *)0x0;
+        }
+        else {
+          puVar4[1] = 0;
+          puVar4[2] = 0;
+          puVar4[4] = 0;
+          puVar4[3] = 1;
+          *puVar4 = &Identity::vt::CMemShare::_vftable_;
+        }
+        *(undefined4 **)(iVar3 + 0x2c) = puVar4;
+        if (puVar4 == (undefined4 *)0x0) goto LAB_82ad9ebc;
+      }
+      uVar5 = _Alloc_CMemShare_vt_Identity__QAAPAEIW4AlignMode_23__N_Z
+                        (puVar4,uVar2 & 0xffffffff,param_7,0);
+      if (uVar5 != 0) {
+        *(uint *)(iVar3 + 0x28) = uVar5;
+        *(int *)(iVar3 + 0x10) = param_2;
+        *(int *)(iVar3 + 0x14) = param_3;
+        *(int *)(iVar3 + 0x18) = param_4;
+        *(int *)(iVar3 + 0x20) = param_5;
+        *(int *)(iVar3 + 0x1c) = param_4 * param_5;
+        uVar6 = (uint)uVar9;
+        *(uint *)(iVar3 + 0x24) = uVar6;
+        if ((uVar5 & 0x3f) == 0) {
+          iVar7 = ((uint)LZCOUNT(uVar6 & 0x3f) >> 5) + 3;
+        }
+        else if ((uVar5 & 0xf) == 0) {
+          iVar7 = ((uint)LZCOUNT(uVar6 & 0xf) >> 5) + 1;
+        }
+        else {
+          iVar7 = 0;
+        }
+        *(int *)(iVar3 + 0x30) = iVar7;
+        *(undefined4 *)(iVar3 + 8) = param_6;
+        goto LAB_82ad9e5c;
+      }
+      puVar4 = *(undefined4 **)(iVar3 + 0x2c);
+      if (puVar4 != (undefined4 *)0x0) {
+        (**(code **)*puVar4)(puVar4,1);
+      }
+      *(undefined4 *)(iVar3 + 0x2c) = 0;
+    }
+LAB_82ad9ebc:
+    uVar8 = 0xffffffff8007000e;
+  }
+  *(int *)(iVar3 + 4) = (int)uVar8;
+LAB_82ad9e5c:
+  __restgprlr_20(uVar8);
+  return;
 }
 
 
 // 82ADA010  ?Create@CImg@vt@Identity@@QAAJPAEHHHIIH@Z  (line unknown)
+// global g_pIdentityData 84ef4a14 HighGlobal IdentityRuntimeState * (4)
+// ptradd PTRADD 84ef4a14 587444 1
 
-void _Create_CImg_vt_Identity__QAAJPAEHHHIIH_Z(void)
+void _Create_CImg_vt_Identity__QAAJPAEHHHIIH_Z
+               (undefined8 param_1,ulonglong param_2,undefined4 param_3,undefined4 param_4,
+               int param_5,uint param_6,int param_7,undefined4 param_8)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_23();
+  int *piVar1;
+  int iVar2;
+  undefined4 *puVar3;
+  undefined4 uVar4;
+  int iVar5;
+  undefined8 uVar6;
+  
+  iVar2 = __savegprlr_23();
+  uVar6 = 0;
+  if ((param_2 & 0xffffffff) != 0) {
+    piVar1 = *(int **)(iVar2 + 0x2c);
+    if ((piVar1 != (int *)0x0) && (1 < piVar1[3])) {
+      (**(code **)(*piVar1 + 8))();
+      *(undefined4 *)(iVar2 + 0x2c) = 0;
+    }
+    puVar3 = *(undefined4 **)(iVar2 + 0x2c);
+    if (puVar3 == (undefined4 *)0x0) {
+      puVar3 = (undefined4 *)
+               RtlAllocateHeap(*(undefined4 *)(Identity::g_pIdentityData + 0x8f6b4),0,0x14);
+      if (puVar3 == (undefined4 *)0x0) {
+        puVar3 = (undefined4 *)0x0;
+      }
+      else {
+        puVar3[1] = 0;
+        puVar3[2] = 0;
+        puVar3[4] = 0;
+        puVar3[3] = 1;
+        *puVar3 = &Identity::vt::CMemShare::_vftable_;
+      }
+      *(undefined4 **)(iVar2 + 0x2c) = puVar3;
+      if (puVar3 == (undefined4 *)0x0) {
+        uVar6 = 0xffffffff8007000e;
+        *(undefined4 *)(iVar2 + 4) = 0x8007000e;
+        goto LAB_82ada0ec;
+      }
+    }
+    uVar4 = _Use_CMemShare_vt_Identity__QAAPAEPAE_Z(puVar3,param_2);
+    *(undefined4 *)(iVar2 + 0x28) = uVar4;
+    *(int *)(iVar2 + 0x1c) = param_5 * param_7;
+    *(undefined4 *)(iVar2 + 0x10) = param_3;
+    *(undefined4 *)(iVar2 + 0x14) = param_4;
+    *(int *)(iVar2 + 0x18) = param_5;
+    *(int *)(iVar2 + 0x20) = param_7;
+    *(uint *)(iVar2 + 0x24) = param_6;
+    if ((param_2 & 0x3f) == 0) {
+      iVar5 = ((uint)LZCOUNT(param_6 & 0x3f) >> 5) + 3;
+    }
+    else if ((param_2 & 0xf) == 0) {
+      iVar5 = ((uint)LZCOUNT(param_6 & 0xf) >> 5) + 1;
+    }
+    else {
+      iVar5 = 0;
+    }
+    *(int *)(iVar2 + 0x30) = iVar5;
+    *(undefined4 *)(iVar2 + 8) = param_8;
+  }
+LAB_82ada0ec:
+  __restgprlr_23(uVar6);
+  return;
 }
 

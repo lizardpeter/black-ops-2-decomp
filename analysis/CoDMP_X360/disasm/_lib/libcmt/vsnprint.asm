@@ -3,6 +3,68 @@
 ; 82D01300  _vsnprintf_l  (line unknown)
   82D01300  7D8802A6             mfspr r12,LR
   82D01304  4BFFF72D             bl 0x82d00a30
+  82D01308  9421FF50             stwu r1,-0xb0(r1)
+  82D0130C  7C7F1B78             or r31,r3,r3
+  82D01310  7C9D2378             or r29,r4,r4
+  82D01314  7CBE2B78             or r30,r5,r5
+  82D01318  3B400000             li r26,0x0
+  82D0131C  38A0001C             li r5,0x1c
+  82D01320  38800000             li r4,0x0
+  82D01324  93410050             stw r26,0x50(r1)
+  82D01328  38610054             addi r3,r1,0x54
+  82D0132C  7CDC3378             or r28,r6,r6
+  82D01330  7CFB3B78             or r27,r7,r7
+  82D01334  4800024D             bl 0x82d01580
+  82D01338  2B1E0000             cmplwi cr6,r30,0x0
+  82D0133C  409A001C             bne cr6,0x82d01358
+LAB_82d01340:
+  82D01340  48009339             bl 0x82d0a678
+  82D01344  39600016             li r11,0x16
+  82D01348  91630000             stw r11,0x0(r3)
+  82D0134C  4800DB55             bl 0x82d0eea0
+  82D01350  3860FFFF             li r3,-0x1
+  82D01354  48000088             b 0x82d013dc
+LAB_82d01358:
+  82D01358  2B1D0000             cmplwi cr6,r29,0x0
+  82D0135C  419A000C             beq cr6,0x82d01368
+  82D01360  2B1F0000             cmplwi cr6,r31,0x0
+  82D01364  419AFFDC             beq cr6,0x82d01340
+LAB_82d01368:
+  82D01368  3D607FFF             lis r11,0x7fff
+  82D0136C  616BFFFF             ori r11,r11,0xffff
+  82D01370  7F1D5840             cmplw cr6,r29,r11
+  82D01374  91610054             stw r11,0x54(r1)
+  82D01378  41990008             bgt cr6,0x82d01380
+  82D0137C  93A10054             stw r29,0x54(r1)
+LAB_82d01380:
+  82D01380  39600042             li r11,0x42
+  82D01384  93E10058             stw r31,0x58(r1)
+  82D01388  93E10050             stw r31,0x50(r1)
+  82D0138C  7F66DB78             or r6,r27,r27
+  82D01390  9161005C             stw r11,0x5c(r1)
+  82D01394  7F85E378             or r5,r28,r28
+  82D01398  7FC4F378             or r4,r30,r30
+  82D0139C  38610050             addi r3,r1,0x50
+  82D013A0  4800CFC1             bl 0x82d0e360
+  82D013A4  7C7E1B78             or r30,r3,r3
+  82D013A8  2B1F0000             cmplwi cr6,r31,0x0
+  82D013AC  419A002C             beq cr6,0x82d013d8
+  82D013B0  81610054             lwz r11,0x54(r1)
+  82D013B4  356BFFFF             subic. r11,r11,0x1
+  82D013B8  91610054             stw r11,0x54(r1)
+  82D013BC  41800010             blt 0x82d013cc
+  82D013C0  81610050             lwz r11,0x50(r1)
+  82D013C4  9B4B0000             stb r26,0x0(r11)
+  82D013C8  48000010             b 0x82d013d8
+LAB_82d013cc:
+  82D013CC  38810050             addi r4,r1,0x50
+  82D013D0  38600000             li r3,0x0
+  82D013D4  4800CC4D             bl 0x82d0e020
+LAB_82d013d8:
+  82D013D8  7FC3F378             or r3,r30,r30
+LAB_82d013dc:
+  82D013DC  382100B0             addi r1,r1,0xb0
+  82D013E0  4BFFF6A0             b 0x82d00a80
 
 ; 82D013E8  vsnprintf  (line unknown)
   82D013E8  7CC73378             or r7,r6,r6

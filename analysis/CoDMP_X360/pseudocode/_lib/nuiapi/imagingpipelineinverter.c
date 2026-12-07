@@ -10,11 +10,9 @@ void __2ImagingPipelineInverter_TrueColor__SAPAXI_Z(undefined8 param_1)
 }
 
 
-// 82AC9E78  operator_delete  (line unknown)
+// 82AC9E78  ??3ImagingPipelineInverter@TrueColor@@SAXPAX@Z  (line unknown)
 
-/* public: static void __cdecl TrueColor::ImagingPipelineInverter::operator delete(void *) */
-
-void TrueColor::ImagingPipelineInverter::operator_delete(void *param_1)
+void __3ImagingPipelineInverter_TrueColor__SAXPAX_Z(undefined8 param_1)
 
 {
   XMemFree(param_1,0x209c0000);
@@ -22,12 +20,9 @@ void TrueColor::ImagingPipelineInverter::operator_delete(void *param_1)
 }
 
 
-// 82AC9E88  ~ImagingPipelineInverter  (line unknown)
+// 82AC9E88  ??1ImagingPipelineInverter@TrueColor@@QAA@XZ  (line unknown)
 
-/* public: __cdecl TrueColor::ImagingPipelineInverter::~ImagingPipelineInverter(void) */
-
-void __thiscall
-TrueColor::ImagingPipelineInverter::~ImagingPipelineInverter(ImagingPipelineInverter *this)
+void __1ImagingPipelineInverter_TrueColor__QAA_XZ(void)
 
 {
   return;
@@ -120,37 +115,235 @@ undefined8 __0ImagingPipelineInverter_TrueColor__QAA_XZ(undefined8 param_1)
 // 82AC9F88  ?ComputeYPreGammaForIdentity@ImagingPipelineInverter@TrueColor@@QAAJPBEIIIPBU_D3DRECT@@PAE@Z  (line unknown)
 
 void _ComputeYPreGammaForIdentity_ImagingPipelineInverter_TrueColor__QAAJPBEIIIPBU_D3DRECT__PAE_Z
-               (void)
+               (undefined8 param_1,ulonglong param_2,undefined8 param_3,undefined8 param_4,
+               longlong param_5,uint *param_6,ulonglong param_7)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_23();
+  uint uVar1;
+  uint uVar2;
+  uint uVar3;
+  int iVar4;
+  int iVar5;
+  int iVar6;
+  int iVar7;
+  int iVar9;
+  ulonglong uVar8;
+  longlong lVar10;
+  ulonglong uVar11;
+  ulonglong uVar12;
+  longlong lVar13;
+  
+  iVar9 = __savegprlr_23();
+  if (((param_2 & 0xffffffff) != 0) && ((param_7 & 0xffffffff) != 0)) {
+    if (*(int *)(iVar9 + 4) == 0) {
+      __restgprlr_23(0xffffffff8000ffff);
+      return;
+    }
+    uVar1 = param_6[1];
+    uVar2 = *param_6;
+    uVar3 = param_6[3];
+    lVar13 = (ulonglong)uVar3 - (ulonglong)uVar1;
+    uVar12 = (ulonglong)param_6[2] - (ulonglong)uVar2;
+    memset((void *)param_7,0,(int)lVar13 * (int)uVar12);
+    param_2 = (longlong)(int)uVar1 * (longlong)(int)param_5 + ((ulonglong)uVar2 & 0x3fffffff) * 4 +
+              param_2;
+    if ((ulonglong)uVar1 < (ulonglong)uVar3) {
+      uVar12 = ((uVar12 & 0x3fffffff) * 4 + param_2) - 4;
+      do {
+        dataCacheBlockTouch(param_2 + 0x80);
+        uVar11 = param_2;
+        if ((param_2 & 7) != 0) {
+          uVar1 = *(uint *)param_2;
+          uVar11 = param_2 + 4;
+          iVar4 = *(int *)(iVar9 + 0x14);
+          *(undefined1 *)param_7 =
+               (char)((uint)(*(int *)(((uVar1 >> 8 & 0xff) + 0x200) * 4 + iVar4) +
+                             *(int *)(((uVar1 >> 0x10 & 0xff) + 0x100) * 4 + iVar4) +
+                            *(int *)((uVar1 >> 0x16 & 0x3fc) + iVar4)) >> 8);
+          param_7 = param_7 + 1;
+        }
+        if ((uVar11 & 0xffffffff) < (uVar12 & 0xffffffff)) {
+          lVar10 = (((uVar12 - uVar11) - 1 & 0xffffffff) >> 3) + 1;
+          do {
+            uVar8 = *(ulonglong *)uVar11;
+            uVar11 = uVar11 + 8;
+            iVar4 = *(int *)(iVar9 + 0x14);
+            iVar5 = *(int *)((((uint)(uVar8 >> 8) & 0xff) + 0x200) * 4 + iVar4);
+            iVar6 = *(int *)((((uint)(uVar8 >> 0x10) & 0xff) + 0x100) * 4 + iVar4);
+            iVar7 = *(int *)(((uint)((uVar8 >> 0x18 & 0xffffffff) << 2) & 0x3fc) + iVar4);
+            *(undefined1 *)param_7 =
+                 (char)((uint)(*(int *)((((uint)(uVar8 >> 0x28) & 0xff) + 0x200) * 4 + iVar4) +
+                               *(int *)((((ushort)(uVar8 >> 0x30) & 0xff) + 0x100) * 4 + iVar4) +
+                              *(int *)((int)((uVar8 >> 0x38) << 2) + iVar4)) >> 8);
+            ((undefined1 *)param_7)[1] = (char)((uint)(iVar5 + iVar6 + iVar7) >> 8);
+            param_7 = param_7 + 2;
+            lVar10 = lVar10 + -1;
+          } while (lVar10 != 0);
+        }
+        if ((uVar11 & 0xffffffff) < (uVar12 + 4 & 0xffffffff)) {
+          uVar1 = *(uint *)uVar11;
+          iVar4 = *(int *)(iVar9 + 0x14);
+          *(undefined1 *)param_7 =
+               (char)((uint)(*(int *)(((uVar1 >> 8 & 0xff) + 0x200) * 4 + iVar4) +
+                             *(int *)(((uVar1 >> 0x10 & 0xff) + 0x100) * 4 + iVar4) +
+                            *(int *)((uVar1 >> 0x16 & 0x3fc) + iVar4)) >> 8);
+          param_7 = param_7 + 1;
+        }
+        lVar13 = lVar13 + -1;
+        param_2 = param_2 + param_5;
+        uVar12 = uVar12 + param_5;
+      } while (lVar13 != 0);
+    }
+    *(undefined4 *)(iVar9 + 0xc) = 1;
+    __restgprlr_23(0);
+    return;
+  }
+  __restgprlr_23(0xffffffff80070057);
+  return;
 }
 
 
-// 82ACA1C0  ComputeYPreGamma  (line unknown)
+// 82ACA1C0  ?ComputeYPreGamma@ImagingPipelineInverter@TrueColor@@QAAJPBEIIIABUtagRECT@@PAE@Z  (line unknown)
 
-/* public: long __cdecl TrueColor::ImagingPipelineInverter::ComputeYPreGamma(unsigned char const
-   *,unsigned int,unsigned int,unsigned int,struct tagRECT const &,unsigned char *) */
-
-long __thiscall
-TrueColor::ImagingPipelineInverter::ComputeYPreGamma
-          (ImagingPipelineInverter *this,uchar *param_1,uint param_2,uint param_3,uint param_4,
-          tagRECT *param_5,uchar *param_6)
+void _ComputeYPreGamma_ImagingPipelineInverter_TrueColor__QAAJPBEIIIABUtagRECT__PAE_Z
+               (undefined8 param_1,ulonglong param_2,undefined8 param_3,undefined8 param_4,
+               longlong param_5,uint *param_6,ulonglong param_7)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_23(this,param_1,param_2,param_3,param_4,param_5,param_6);
+  uint uVar1;
+  uint uVar2;
+  uint uVar3;
+  int iVar4;
+  int iVar5;
+  int iVar6;
+  int iVar7;
+  int iVar9;
+  ulonglong uVar8;
+  longlong lVar10;
+  ulonglong uVar11;
+  ulonglong uVar12;
+  longlong lVar13;
+  
+  iVar9 = __savegprlr_23();
+  if (((param_2 & 0xffffffff) != 0) && ((param_7 & 0xffffffff) != 0)) {
+    if (*(int *)(iVar9 + 4) == 0) {
+      __restgprlr_23(0xffffffff8000ffff);
+      return;
+    }
+    uVar1 = param_6[1];
+    uVar2 = *param_6;
+    uVar3 = param_6[3];
+    lVar13 = (ulonglong)uVar3 - (ulonglong)uVar1;
+    uVar12 = (ulonglong)param_6[2] - (ulonglong)uVar2;
+    memset((void *)param_7,0,(int)lVar13 * (int)uVar12);
+    param_2 = (longlong)(int)uVar1 * (longlong)(int)param_5 + ((ulonglong)uVar2 & 0x3fffffff) * 4 +
+              param_2;
+    if ((ulonglong)uVar1 < (ulonglong)uVar3) {
+      uVar12 = ((uVar12 & 0x3fffffff) * 4 + param_2) - 4;
+      do {
+        dataCacheBlockTouch(param_2 + 0x80);
+        uVar11 = param_2;
+        if ((param_2 & 7) != 0) {
+          uVar1 = *(uint *)param_2;
+          uVar11 = param_2 + 4;
+          iVar4 = *(int *)(iVar9 + 0x14);
+          *(undefined1 *)param_7 =
+               (char)((uint)(*(int *)(((uVar1 >> 8 & 0xff) + 0x100) * 4 + iVar4) +
+                             *(int *)((uVar1 >> 0xe & 0x3fc) + iVar4) +
+                            *(int *)(((uVar1 & 0xff) + 0x200) * 4 + iVar4)) >> 8);
+          param_7 = param_7 + 1;
+        }
+        if ((uVar11 & 0xffffffff) < (uVar12 & 0xffffffff)) {
+          lVar10 = (((uVar12 - uVar11) - 1 & 0xffffffff) >> 3) + 1;
+          do {
+            uVar8 = *(ulonglong *)uVar11;
+            uVar11 = uVar11 + 8;
+            iVar4 = *(int *)(iVar9 + 0x14);
+            uVar1 = (uint)(uVar8 >> 0x20);
+            iVar5 = *(int *)((((uint)(uVar8 >> 8) & 0xff) + 0x100) * 4 + iVar4);
+            iVar6 = *(int *)((((uint)uVar8 & 0xff) + 0x200) * 4 + iVar4);
+            iVar7 = *(int *)(((uint)((uVar8 >> 0x10 & 0xffffffff) << 2) & 0x3fc) + iVar4);
+            *(undefined1 *)param_7 =
+                 (char)((uint)(*(int *)(((uVar1 & 0xff) + 0x200) * 4 + iVar4) +
+                               *(int *)(((uVar1 >> 8 & 0xff) + 0x100) * 4 + iVar4) +
+                              *(int *)(((uint)((uVar8 >> 0x30) << 2) & 0x3fc) + iVar4)) >> 8);
+            ((undefined1 *)param_7)[1] = (char)((uint)(iVar5 + iVar6 + iVar7) >> 8);
+            param_7 = param_7 + 2;
+            lVar10 = lVar10 + -1;
+          } while (lVar10 != 0);
+        }
+        if ((uVar11 & 0xffffffff) < (uVar12 + 4 & 0xffffffff)) {
+          uVar1 = *(uint *)uVar11;
+          iVar4 = *(int *)(iVar9 + 0x14);
+          *(undefined1 *)param_7 =
+               (char)((uint)(*(int *)(((uVar1 >> 8 & 0xff) + 0x100) * 4 + iVar4) +
+                             *(int *)((uVar1 >> 0xe & 0x3fc) + iVar4) +
+                            *(int *)(((uVar1 & 0xff) + 0x200) * 4 + iVar4)) >> 8);
+          param_7 = param_7 + 1;
+        }
+        lVar13 = lVar13 + -1;
+        param_2 = param_2 + param_5;
+        uVar12 = uVar12 + param_5;
+      } while (lVar13 != 0);
+    }
+    *(undefined4 *)(iVar9 + 0xc) = 1;
+    __restgprlr_23(0);
+    return;
+  }
+  __restgprlr_23(0xffffffff80070057);
+  return;
 }
 
 
 // 82ACA3F0  ?ComputeYPreGamma@ImagingPipelineInverter@TrueColor@@QAAJPBEIIIIPAE@Z  (line unknown)
 
-void _ComputeYPreGamma_ImagingPipelineInverter_TrueColor__QAAJPBEIIIIPAE_Z(void)
+void _ComputeYPreGamma_ImagingPipelineInverter_TrueColor__QAAJPBEIIIIPAE_Z
+               (undefined8 param_1,ulonglong param_2,ulonglong param_3,uint param_4,int param_5,
+               uint param_6,ulonglong param_7)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_25();
+  uint uVar1;
+  int iVar2;
+  int iVar3;
+  ulonglong uVar4;
+  longlong lVar5;
+  ulonglong uVar6;
+  uint uVar7;
+  
+  iVar3 = __savegprlr_25();
+  if (((param_2 & 0xffffffff) != 0) && ((param_7 & 0xffffffff) != 0)) {
+    if (*(int *)(iVar3 + 4) == 0) {
+      __restgprlr_25(0xffffffff8000ffff);
+      return;
+    }
+    uVar7 = 0;
+    if (param_4 != 0) {
+      lVar5 = param_7 - 1;
+      do {
+        param_2 = (longlong)param_5 * (longlong)(int)param_6 + param_2;
+        uVar7 = uVar7 + param_6;
+        uVar4 = (param_3 & 0x3fffffff) * 4 + param_2;
+        if ((param_2 & 0xffffffff) < (uVar4 & 0xffffffff)) {
+          uVar6 = param_2;
+          do {
+            uVar1 = *(uint *)uVar6;
+            uVar6 = ((ulonglong)param_6 & 0x3fffffff) * 4 + uVar6;
+            iVar2 = *(int *)(iVar3 + 0x14);
+            lVar5 = lVar5 + 1;
+            *(undefined1 *)lVar5 =
+                 (char)((uint)(*(int *)(((uVar1 >> 8 & 0xff) + 0x100) * 4 + iVar2) +
+                               *(int *)((uVar1 >> 0xe & 0x3fc) + iVar2) +
+                              *(int *)(((uVar1 & 0xff) + 0x200) * 4 + iVar2)) >> 8);
+          } while ((uVar6 & 0xffffffff) < (uVar4 & 0xffffffff));
+        }
+      } while (uVar7 < param_4);
+    }
+    *(undefined4 *)(iVar3 + 0xc) = 1;
+    __restgprlr_25(0);
+    return;
+  }
+  __restgprlr_25(0xffffffff80070057);
+  return;
 }
 
 

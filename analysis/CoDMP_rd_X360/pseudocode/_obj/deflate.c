@@ -293,10 +293,10 @@ ulonglong deflateParams(int param_1,int param_2,int param_3)
       }
       if (*(int *)(iVar1 + 0x84) != iStack0000001c) {
         *(int *)(iVar1 + 0x84) = iStack0000001c;
-        *(uint *)(iVar1 + 0x80) = (uint)*(ushort *)(&UNK_820fd1c6 + iStack0000001c * 0xc);
+        *(uint *)(iVar1 + 0x80) = (uint)*(ushort *)(&DAT_820fd1c6 + iStack0000001c * 0xc);
         *(uint *)(iVar1 + 0x8c) = (uint)*(ushort *)(&DAT_820fd1c4 + iStack0000001c * 0xc);
-        *(uint *)(iVar1 + 0x90) = (uint)*(ushort *)(&UNK_820fd1c8 + iStack0000001c * 0xc);
-        *(uint *)(iVar1 + 0x7c) = (uint)*(ushort *)(&UNK_820fd1ca + iStack0000001c * 0xc);
+        *(uint *)(iVar1 + 0x90) = (uint)*(ushort *)(&DAT_820fd1c8 + iStack0000001c * 0xc);
+        *(uint *)(iVar1 + 0x7c) = (uint)*(ushort *)(&DAT_820fd1ca + iStack0000001c * 0xc);
       }
       *(int *)(iVar1 + 0x88) = iStack00000024;
       uVar2 = (ulonglong)local_1c;
@@ -454,7 +454,6 @@ ulonglong deflate(int *param_1,int param_2)
               __tr_stored_block__YAXPAUinternal_state__PADKH_Z(puVar1,0,0,0);
               if (iStack0000001c == 3) {
                 *(undefined2 *)(puVar1[0x11] + (puVar1[0x13] + -1) * 2) = 0;
-                    /* WARNING: Subroutine does not return */
                 memset((void *)puVar1[0x11],0,(puVar1[0x13] + -1) * 2);
               }
             }
@@ -666,8 +665,23 @@ void _lm_init__YAXPAUinternal_state___Z(int param_1)
   *(int *)(param_1 + 0x3c) = *(int *)(param_1 + 0x2c) << 1;
   *(undefined2 *)(*(int *)(param_1 + 0x44) + (*(int *)(param_1 + 0x4c) + -1) * 2) = 0;
   iStack00000014 = param_1;
-                    /* WARNING: Subroutine does not return */
   memset(*(void **)(param_1 + 0x44),0,(*(int *)(param_1 + 0x4c) + -1) * 2);
+  *(uint *)(iStack00000014 + 0x80) =
+       (uint)*(ushort *)(&DAT_820fd1c6 + *(int *)(iStack00000014 + 0x84) * 0xc);
+  *(uint *)(iStack00000014 + 0x8c) =
+       (uint)*(ushort *)(&DAT_820fd1c4 + *(int *)(iStack00000014 + 0x84) * 0xc);
+  *(uint *)(iStack00000014 + 0x90) =
+       (uint)*(ushort *)(&DAT_820fd1c8 + *(int *)(iStack00000014 + 0x84) * 0xc);
+  *(uint *)(iStack00000014 + 0x7c) =
+       (uint)*(ushort *)(&DAT_820fd1ca + *(int *)(iStack00000014 + 0x84) * 0xc);
+  *(undefined4 *)(iStack00000014 + 0x6c) = 0;
+  *(undefined4 *)(iStack00000014 + 0x5c) = 0;
+  *(undefined4 *)(iStack00000014 + 0x74) = 0;
+  *(undefined4 *)(iStack00000014 + 0x78) = 2;
+  *(undefined4 *)(iStack00000014 + 0x60) = 2;
+  *(undefined4 *)(iStack00000014 + 0x68) = 0;
+  *(undefined4 *)(iStack00000014 + 0x48) = 0;
+  return;
 }
 
 

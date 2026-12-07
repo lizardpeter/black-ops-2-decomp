@@ -46,12 +46,30 @@ void _AsyncStop_CBaseSkin_LEAPCORE__AAAXPAUCommand_2__Z(int param_1,int param_2)
 
 
 // 82BA5C08  ??3@YAXPAX@Z  (line unknown)
+// global DAT_84f03878 register:0000004c HighGlobal int (4)
 
 void __3_YAXPAX_Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  uint uVar1;
+  int *piVar2;
+  int iVar3;
+  int iVar4;
+  
+  iVar3 = __savegprlr_27();
+  uVar1 = *(uint *)(iVar3 + -8);
+  iVar3 = iVar3 - *(int *)(iVar3 + -4);
+  iVar4 = *(int *)(*(int *)(iVar3 + -8) + 4) + -8;
+  RtlEnterCriticalSection(0xffffffff84f038bc);
+  piVar2 = *(int **)(iVar3 + -8);
+  trapWord(6,(ulonglong)(uint)piVar2[1],0);
+  piVar2[2] = 1 << ((uint)((iVar3 + -8) - *piVar2) / (uint)piVar2[1] & 0x3f) ^ piVar2[2];
+  RtlLeaveCriticalSection(0xffffffff84f038bc);
+  iVar3 = (uVar1 & 0x1fff) * 4;
+  DAT_84f03878 = DAT_84f03878 - iVar4;
+  *(int *)(&DAT_84f0387c + iVar3) = *(int *)(&DAT_84f0387c + iVar3) - iVar4;
+  __restgprlr_27();
+  return;
 }
 
 
@@ -113,37 +131,32 @@ undefined8 _ExecuteCommand_CBaseSkin_LEAPCORE__UAAJPAUCommand_2__Z(int param_1,i
 }
 
 
-// 82BA5D70  OnSystemNotification  (line unknown)
+// 82BA5D70  ?OnSystemNotification@CBaseSkin@LEAPCORE@@QAAJW4SystemNotification@2@PAVCGraphManager@2@@Z  (line unknown)
 
-/* public: long __cdecl LEAPCORE::CBaseSkin::OnSystemNotification(enum
-   LEAPCORE::SystemNotification,class LEAPCORE::CGraphManager *) */
-
-long __thiscall
-LEAPCORE::CBaseSkin::OnSystemNotification
-          (CBaseSkin *this,SystemNotification param_1,CGraphManager *param_2)
+void _OnSystemNotification_CBaseSkin_LEAPCORE__QAAJW4SystemNotification_2_PAVCGraphManager_2__Z
+               (int *param_1,int param_2,int param_3)
 
 {
   int iVar1;
-  long lVar2;
   
-  iVar1 = *(int *)this;
-  *(CGraphManager **)(this + 0x14) = param_2;
-  if (param_1 == 0) {
+  iVar1 = *param_1;
+  param_1[5] = param_3;
+  if (param_2 == 0) {
                     /* WARNING: Could not recover jumptable at 0x82ba5da4. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-    lVar2 = (**(code **)(iVar1 + 0x30))();
-    return lVar2;
+    (**(code **)(iVar1 + 0x30))();
+    return;
   }
-  if (param_1 != 1) {
+  if (param_2 != 1) {
                     /* WARNING: Could not recover jumptable at 0x82ba5d8c. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-    lVar2 = (**(code **)(iVar1 + 0x38))();
-    return lVar2;
+    (**(code **)(iVar1 + 0x38))();
+    return;
   }
                     /* WARNING: Could not recover jumptable at 0x82ba5d98. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-  lVar2 = (**(code **)(iVar1 + 0x34))();
-  return lVar2;
+  (**(code **)(iVar1 + 0x34))();
+  return;
 }
 
 
@@ -168,61 +181,238 @@ void __1CBaseSkin_LEAPCORE__UAA_XZ(undefined4 *param_1)
 
 // 82BA5E18  ?Start@CBaseSkin@LEAPCORE@@UAAJI@Z  (line unknown)
 
-void _Start_CBaseSkin_LEAPCORE__UAAJI_Z(void)
+void _Start_CBaseSkin_LEAPCORE__UAAJI_Z(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  uint uVar1;
+  uint *puVar2;
+  longlong lVar3;
+  
+  uVar1 = __savegprlr_28();
+  lVar3 = 0;
+  if ((*(int *)(uVar1 + 0x14) == 0) && ((param_2 & 0xffffffff) == 0)) {
+    (**(code **)(**(int **)(uVar1 + 4) + 0x14))();
+  }
+  else {
+    puVar2 = (uint *)_New_CMemoryHelper__AAAPAXIII_Z(0xffffffff84f03868,0x10,0x20970006,0);
+    if (puVar2 == (uint *)0x0) {
+      lVar3 = -0x7ff8fff2;
+    }
+    else {
+      puVar2[1] = (uint)param_2;
+      puVar2[3] = uVar1;
+      puVar2[2] = 0;
+      *puVar2 = (uint)(param_2 != 0);
+      lVar3 = _RegisterCommand_CCommandManager_LEAPCORE__QAAJPAUCommand_2__Z
+                        (*(undefined4 *)(uVar1 + 0x10),puVar2);
+      if (lVar3 < 0) {
+        __3_YAXPAX_Z(puVar2);
+      }
+    }
+  }
+  __restgprlr_28(lVar3);
+  return;
 }
 
 
 // 82BA5ED0  ?Stop@CBaseSkin@LEAPCORE@@UAAJII@Z  (line unknown)
 
-void _Stop_CBaseSkin_LEAPCORE__UAAJII_Z(void)
+void _Stop_CBaseSkin_LEAPCORE__UAAJII_Z(undefined8 param_1,uint param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  uint uVar1;
+  uint *puVar2;
+  longlong lVar3;
+  
+  uVar1 = __savegprlr_27();
+  lVar3 = 0;
+  if ((*(int *)(uVar1 + 0x14) == 0) && ((param_3 & 0xffffffff) == 0)) {
+    (**(code **)(**(int **)(uVar1 + 4) + 0x18))();
+  }
+  else {
+    puVar2 = (uint *)_New_CMemoryHelper__AAAPAXIII_Z(0xffffffff84f03868,0x14,0x20970006,0);
+    if (puVar2 == (uint *)0x0) {
+      lVar3 = -0x7ff8fff2;
+    }
+    else {
+      puVar2[1] = (uint)param_3;
+      puVar2[3] = uVar1;
+      puVar2[2] = 1;
+      *puVar2 = (uint)(param_3 != 0);
+      puVar2[4] = param_2;
+      lVar3 = _RegisterCommand_CCommandManager_LEAPCORE__QAAJPAUCommand_2__Z
+                        (*(undefined4 *)(uVar1 + 0x10),puVar2);
+      if (lVar3 < 0) {
+        __3_YAXPAX_Z(puVar2);
+      }
+    }
+  }
+  __restgprlr_27(lVar3);
+  return;
 }
 
 
 // 82BA5F90  ?SetEffectParameters@CBaseSkin@LEAPCORE@@UAAJIIPBXI@Z  (line unknown)
 
-void _SetEffectParameters_CBaseSkin_LEAPCORE__UAAJIIPBXI_Z(void)
+void _SetEffectParameters_CBaseSkin_LEAPCORE__UAAJIIPBXI_Z
+               (undefined8 param_1,undefined8 param_2,longlong param_3,undefined8 param_4,
+               longlong param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_25();
+  uint uVar1;
+  int iVar2;
+  uint *puVar3;
+  longlong lVar4;
+  
+  uVar1 = __savegprlr_25();
+  lVar4 = 0;
+  iVar2 = _CanExecuteNow_CBaseSkin_LEAPCORE__IBAHI_Z(uVar1,param_3);
+  if (iVar2 == 0) {
+    puVar3 = (uint *)_New_CMemoryHelper__AAAPAXIII_Z(0xffffffff84f03868,param_5 + 0x18,0x20970006,0)
+    ;
+    if (puVar3 == (uint *)0x0) {
+      lVar4 = -0x7ff8fff2;
+    }
+    else {
+      puVar3[1] = (uint)param_3;
+      puVar3[3] = uVar1;
+      puVar3[2] = 2;
+      *puVar3 = (uint)(param_3 != 0);
+      puVar3[4] = (uint)param_2;
+      puVar3[5] = (size_t)param_5;
+      memcpy(puVar3 + 6,(void *)param_4,(size_t)param_5);
+      lVar4 = _RegisterCommand_CCommandManager_LEAPCORE__QAAJPAUCommand_2__Z
+                        (*(undefined4 *)(uVar1 + 0x10),puVar3);
+      if (lVar4 < 0) {
+        __3_YAXPAX_Z(puVar3);
+      }
+    }
+  }
+  else {
+    (**(code **)(**(int **)(uVar1 + 4) + 0x1c))(*(int **)(uVar1 + 4),param_2,param_4,param_5);
+  }
+  __restgprlr_25(lVar4);
+  return;
 }
 
 
 // 82BA6078  ?EnableEffect@CBaseSkin@LEAPCORE@@UAAJII@Z  (line unknown)
 
-void _EnableEffect_CBaseSkin_LEAPCORE__UAAJII_Z(void)
+void _EnableEffect_CBaseSkin_LEAPCORE__UAAJII_Z
+               (undefined8 param_1,undefined8 param_2,longlong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  uint uVar1;
+  int iVar2;
+  uint *puVar3;
+  longlong lVar4;
+  
+  uVar1 = __savegprlr_27();
+  lVar4 = 0;
+  iVar2 = _CanExecuteNow_CBaseSkin_LEAPCORE__IBAHI_Z(uVar1,param_3);
+  if (iVar2 == 0) {
+    puVar3 = (uint *)_New_CMemoryHelper__AAAPAXIII_Z(0xffffffff84f03868,0x14,0x20970006,0);
+    if (puVar3 == (uint *)0x0) {
+      lVar4 = -0x7ff8fff2;
+    }
+    else {
+      puVar3[1] = (uint)param_3;
+      puVar3[3] = uVar1;
+      puVar3[2] = 3;
+      *puVar3 = (uint)(param_3 != 0);
+      puVar3[4] = (uint)param_2;
+      lVar4 = _RegisterCommand_CCommandManager_LEAPCORE__QAAJPAUCommand_2__Z
+                        (*(undefined4 *)(uVar1 + 0x10),puVar3);
+      if (lVar4 < 0) {
+        __3_YAXPAX_Z(puVar3);
+      }
+    }
+  }
+  else {
+    (**(code **)(**(int **)(uVar1 + 4) + 0x24))(*(int **)(uVar1 + 4),param_2);
+  }
+  __restgprlr_27(lVar4);
+  return;
 }
 
 
 // 82BA6138  ?DisableEffect@CBaseSkin@LEAPCORE@@UAAJII@Z  (line unknown)
 
-void _DisableEffect_CBaseSkin_LEAPCORE__UAAJII_Z(void)
+void _DisableEffect_CBaseSkin_LEAPCORE__UAAJII_Z
+               (undefined8 param_1,undefined8 param_2,longlong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  uint uVar1;
+  int iVar2;
+  uint *puVar3;
+  longlong lVar4;
+  
+  uVar1 = __savegprlr_27();
+  lVar4 = 0;
+  iVar2 = _CanExecuteNow_CBaseSkin_LEAPCORE__IBAHI_Z(uVar1,param_3);
+  if (iVar2 == 0) {
+    puVar3 = (uint *)_New_CMemoryHelper__AAAPAXIII_Z(0xffffffff84f03868,0x14,0x20970006,0);
+    if (puVar3 == (uint *)0x0) {
+      lVar4 = -0x7ff8fff2;
+    }
+    else {
+      puVar3[1] = (uint)param_3;
+      puVar3[3] = uVar1;
+      puVar3[2] = 4;
+      *puVar3 = (uint)(param_3 != 0);
+      puVar3[4] = (uint)param_2;
+      lVar4 = _RegisterCommand_CCommandManager_LEAPCORE__QAAJPAUCommand_2__Z
+                        (*(undefined4 *)(uVar1 + 0x10),puVar3);
+      if (lVar4 < 0) {
+        __3_YAXPAX_Z(puVar3);
+      }
+    }
+  }
+  else {
+    (**(code **)(**(int **)(uVar1 + 4) + 0x28))(*(int **)(uVar1 + 4),param_2);
+  }
+  __restgprlr_27(lVar4);
+  return;
 }
 
 
 // 82BA61F8  ?SetChainLength@CBaseSkin@LEAPCORE@@UAAJII@Z  (line unknown)
 
-void _SetChainLength_CBaseSkin_LEAPCORE__UAAJII_Z(void)
+void _SetChainLength_CBaseSkin_LEAPCORE__UAAJII_Z
+               (undefined8 param_1,undefined8 param_2,longlong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  uint uVar1;
+  int iVar2;
+  uint *puVar3;
+  longlong lVar4;
+  
+  uVar1 = __savegprlr_27();
+  lVar4 = 0;
+  iVar2 = _CanExecuteNow_CBaseSkin_LEAPCORE__IBAHI_Z(uVar1,param_3);
+  if (iVar2 == 0) {
+    puVar3 = (uint *)_New_CMemoryHelper__AAAPAXIII_Z(0xffffffff84f03868,0x14,0x20970006,0);
+    if (puVar3 == (uint *)0x0) {
+      lVar4 = -0x7ff8fff2;
+    }
+    else {
+      puVar3[1] = (uint)param_3;
+      puVar3[3] = uVar1;
+      puVar3[2] = 5;
+      *puVar3 = (uint)(param_3 != 0);
+      puVar3[4] = (uint)param_2;
+      lVar4 = _RegisterCommand_CCommandManager_LEAPCORE__QAAJPAUCommand_2__Z
+                        (*(undefined4 *)(uVar1 + 0x10),puVar3);
+      if (lVar4 < 0) {
+        __3_YAXPAX_Z(puVar3);
+      }
+    }
+  }
+  else {
+    _SetChainLength_CBaseSWFilter_LEAPCORE__QAAXI_Z(*(undefined4 *)(uVar1 + 4),param_2);
+  }
+  __restgprlr_27(lVar4);
+  return;
 }
 
 

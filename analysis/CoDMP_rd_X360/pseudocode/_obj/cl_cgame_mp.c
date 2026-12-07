@@ -91,27 +91,26 @@ bool _CL_GetUserCmd__YAHW4LocalClientNum_t__HPAUusercmd_s___Z
 }
 
 
-// 824B7FB8  CL_AdjustUserCmdAngles  (line unknown)
+// 824B7FB8  ?CL_AdjustUserCmdAngles@@YAXW4LocalClientNum_t@@HAATvec3_t@@@Z  (line unknown)
 
-/* void __cdecl CL_AdjustUserCmdAngles(enum LocalClientNum_t,int,union vec3_t &) */
-
-void CL_AdjustUserCmdAngles(LocalClientNum_t param_1,int param_2,vec3_t *param_3)
+void _CL_AdjustUserCmdAngles__YAXW4LocalClientNum_t__HAATvec3_t___Z
+               (undefined4 param_1,uint param_2,int param_3)
 
 {
   uint uVar1;
   int iVar2;
-  LocalClientNum_t LStack00000014;
+  undefined4 uStack00000014;
   uint uStack0000001c;
-  vec3_t *pvStack00000024;
+  int iStack00000024;
   int local_30;
   float afStack_28 [3];
   int local_1c;
   longlong local_18;
   longlong local_10;
   
-  LStack00000014 = param_1;
+  uStack00000014 = param_1;
   uStack0000001c = param_2;
-  pvStack00000024 = param_3;
+  iStack00000024 = param_3;
   local_1c = _CL_GetLocalClientGlobals__YAPAUclientActive_t__W4LocalClientNum_t___Z(param_1);
   if (*(int *)(local_1c + 0x44aa8) < (int)uStack0000001c) {
     _Com_Error__YAXW4errorParm_t__PBDZZ
@@ -122,8 +121,8 @@ void CL_AdjustUserCmdAngles(LocalClientNum_t param_1,int param_2,vec3_t *param_3
     for (local_30 = 0; local_30 < 3; local_30 = local_30 + 1) {
       local_18 = (longlong)*(int *)(iVar2 + 0xc + local_30 * 4);
       afStack_28[local_30] = (float)local_18 * 0.005493164;
-      uVar1 = (uint)((afStack_28[local_30] + *(float *)(pvStack00000024 + local_30 * 4)) * 182.04445
-                    );
+      uVar1 = (uint)((afStack_28[local_30] + *(float *)(iStack00000024 + local_30 * 4)) * 182.04445)
+      ;
       local_10 = (longlong)(int)uVar1;
       *(uint *)(iVar2 + 0xc + local_30 * 4) = uVar1 & 0xffff;
     }
@@ -575,12 +574,10 @@ void _CL_DumpReliableCommands__YAXW4LocalClientNum_t___Z(undefined4 param_1)
 }
 
 
-// 824B9008  CL_CGameNeedsServerCommand  (line unknown)
+// 824B9008  ?CL_CGameNeedsServerCommand@@YAHW4LocalClientNum_t@@H@Z  (line unknown)
 // global cl_showServerCommands 8485524c HighGlobal dvar_t * (4)
 
-/* int __cdecl CL_CGameNeedsServerCommand(enum LocalClientNum_t,int) */
-
-int CL_CGameNeedsServerCommand(LocalClientNum_t param_1,int param_2)
+undefined8 _CL_CGameNeedsServerCommand__YAHW4LocalClientNum_t__H_Z(undefined4 param_1,uint param_2)
 
 {
   byte bVar1;
@@ -591,7 +588,7 @@ int CL_CGameNeedsServerCommand(LocalClientNum_t param_1,int param_2)
   undefined8 uVar3;
   undefined8 uVar4;
   uint uVar7;
-  LocalClientNum_t LStack00000014;
+  undefined4 uStack00000014;
   uint uStack0000001c;
   undefined1 *local_a8;
   char *local_60;
@@ -603,7 +600,7 @@ int CL_CGameNeedsServerCommand(LocalClientNum_t param_1,int param_2)
   char *local_24;
   char *local_20;
   
-  LStack00000014 = param_1;
+  uStack00000014 = param_1;
   uStack0000001c = param_2;
   iVar5 = _CL_GetLocalClientConnection__YAPAUclientConnection_t__W4LocalClientNum_t___Z(param_1);
   if ((int)uStack0000001c <= *(int *)(iVar5 + 0x4344) + -0x80) {
@@ -617,7 +614,7 @@ int CL_CGameNeedsServerCommand(LocalClientNum_t param_1,int param_2)
     }
     _Com_Printf__YAXHPBDZZ(0x19,0xffffffff8202f60c);
     _Com_Printf__YAXHPBDZZ(0x19,0xffffffff8202f5f0,uStack0000001c & 0x7f);
-    _CL_DumpReliableCommands__YAXW4LocalClientNum_t___Z(LStack00000014);
+    _CL_DumpReliableCommands__YAXW4LocalClientNum_t___Z(uStack00000014);
     _Com_Error__YAXW4errorParm_t__PBDZZ(1,0xffffffff8202f5b4);
   }
   if ((*(int *)(iVar5 + 0x4344) < (int)uStack0000001c) &&
@@ -637,9 +634,9 @@ int CL_CGameNeedsServerCommand(LocalClientNum_t param_1,int param_2)
     bVar1 = *pbVar6;
     if (0x35 < bVar1) {
       if ((bVar1 == 0x4a) || (bVar1 == 0x55)) {
-        _Con_ClearNotify__YAXW4LocalClientNum_t___Z(LStack00000014);
+        _Con_ClearNotify__YAXW4LocalClientNum_t___Z(uStack00000014);
         uVar7 = _CL_GetLocalClientGlobals__YAPAUclientActive_t__W4LocalClientNum_t___Z
-                          (LStack00000014);
+                          (uStack00000014);
         XMemSet((ulonglong)uVar7 + 0x42ca8,0,0x1e00);
       }
       else if (bVar1 == 0x65) {
@@ -656,7 +653,7 @@ switchD_824b91b4_caseD_28:
       cVar8 = _Demo_IsPlaying__YA_NXZ();
       if ((cVar8 == '\0') && (cVar8 = _Demo_IsShutdownInProgress__YA_NXZ(), cVar8 == '\0')) {
         _Com_LocalClient_GetControllerIndex__YA_AW4ControllerIndex_t__W4LocalClientNum_t___Z
-                  (LStack00000014);
+                  (uStack00000014);
         _LiveStats_GameHistory_FinishMatch__YAXW4ControllerIndex_t___Z();
       }
       if (iVar5 < 2) {
@@ -746,7 +743,7 @@ switchD_824b91b4_caseD_28:
     case 0x32:
       _Cmd_EndTokenizedString__YAXXZ();
       _Cmd_TokenizeStringWithLimit__YAXPBDH_Z(local_a8,3);
-      _CL_ConfigstringModified__YAXW4LocalClientNum_t___Z(LStack00000014);
+      _CL_ConfigstringModified__YAXW4LocalClientNum_t___Z(uStack00000014);
       return 1;
     }
   } while( true );
@@ -754,24 +751,118 @@ switchD_824b91b4_caseD_28:
 
 
 // 824B95F8  ?CL_ConfigstringModified@@YAXW4LocalClientNum_t@@@Z  (line unknown)
+// global DAT_836d7a08 836d7a08 HighGlobal int (4)
+// global DAT_8372dc24 8372dc24 HighGlobal int (4)
+// global com_frameNumber 843a54f0 HighGlobal int (4)
 
 /* WARNING: Removing unreachable block (ram,0x824b9634) */
+/* WARNING: Type propagation algorithm not settling */
 
 void _CL_ConfigstringModified__YAXW4LocalClientNum_t___Z(undefined4 param_1)
 
 {
+  byte bVar1;
+  undefined8 in_r0;
+  char *_Str;
+  int iVar2;
+  byte *pbVar3;
+  char cVar4;
   undefined4 uStack00000014;
-  undefined1 auStack_60 [20];
-  undefined4 local_4c;
+  int local_6c;
+  undefined1 auStack_60 [8];
+  byte *local_58;
+  byte *local_50;
+  void *local_4c;
+  int local_48;
   undefined4 local_34;
+  byte *local_30;
+  byte *local_2c;
+  uint local_28;
+  int local_24;
+  int local_20;
+  byte *local_1c;
+  byte *local_18;
+  byte *local_14;
   
   uStack00000014 = param_1;
   __0LargeLocal__QAA_H_Z(auStack_60,0x157d0);
-  local_4c = _GetBuf_LargeLocal__QAAPAXXZ(auStack_60);
+  local_4c = (void *)_GetBuf_LargeLocal__QAAPAXXZ(auStack_60);
   PIXBeginNamedEvent_Copy_NoVarArgs(0xffffffffffffffff,0xffffffff8202f688);
   local_34 = 0;
-                    /* WARNING: Subroutine does not return */
   _PROFC_BeginEntry__YAXXZ();
+  _Str = (char *)_Cmd_Argv__YAPBDH_Z(1);
+  iVar2 = atoi(_Str);
+  if ((iVar2 < 0) || (0xaf5 < iVar2)) {
+    _Com_Error__YAXW4errorParm_t__PBDZZ(1,0xffffffff8202f664);
+  }
+  pbVar3 = (byte *)_Cmd_Argv__YAPBDH_Z(2);
+  local_48 = _CL_GetLocalClientGlobals__YAPAUclientActive_t__W4LocalClientNum_t___Z(uStack00000014);
+  local_30 = (byte *)_CL_GetConfigString__YAPBDH_Z(iVar2);
+  local_2c = pbVar3;
+  do {
+    local_28 = (uint)*local_30;
+    local_24 = local_28 - *local_2c;
+    if (local_28 == 0) break;
+    local_30 = local_30 + 1;
+    local_2c = local_2c + 1;
+  } while (local_24 == 0);
+  local_20 = local_24;
+  if (local_24 == 0) {
+    if ((*(int *)(local_48 + 0x2abc) != DAT_836d7a08) && (iVar2 == 3)) {
+      _CL_ServerIdChanged__YAXW4LocalClientNum_t___Z(uStack00000014);
+    }
+    _PROFC_EndEntry__YAXXZ();
+    PIXEndNamedEvent();
+    __1LargeLocal__QAA_XZ(auStack_60);
+  }
+  else {
+    memcpy(local_4c,&DAT_83718474,0x157d0);
+    XMemSet(0xffffffff83718474,0,0x2bd8);
+    XMemSet(0xffffffff8371dc24,0,0x10000);
+    XMemSet(0xffffffff8371b04c,0,0x2bd8);
+    DAT_8372dc24 = 1;
+    for (local_6c = 0; local_6c < 0xaf6; local_6c = local_6c + 1) {
+      local_50 = pbVar3;
+      if (local_6c != iVar2) {
+        local_50 = (byte *)((int)local_4c + *(int *)((int)local_4c + local_6c * 4) + 0x57b0);
+      }
+      if (*local_50 != 0) {
+        local_1c = local_50;
+        local_18 = local_50;
+        do {
+          bVar1 = *local_1c;
+          local_1c = local_1c + 1;
+        } while (bVar1 != 0);
+        local_58 = local_1c + (-1 - (int)local_50);
+        local_14 = local_58;
+        if (0x10000 < (int)(local_1c + (DAT_8372dc24 - (int)local_50))) {
+          _Com_Error__YAXW4errorParm_t__PBDZZ(1,0xffffffff8202f644);
+        }
+        *(int *)(&DAT_83718474 + local_6c * 4) = DAT_8372dc24;
+        XMemCpy(&DAT_8371dc24 + DAT_8372dc24,local_50,local_58 + 1);
+        DAT_8372dc24 = DAT_8372dc24 + (int)(local_58 + 1);
+        if (local_6c == iVar2) {
+          *(int *)(&DAT_8371b04c + local_6c * 4) = com_frameNumber;
+        }
+        else {
+          *(undefined4 *)(&DAT_8371b04c + local_6c * 4) =
+               *(undefined4 *)((int)local_4c + local_6c * 4 + 0x2bd8);
+        }
+      }
+    }
+    if ((iVar2 == 1) &&
+       (cVar4 = Assert_MyHandler(0xffffffff8202f2e8,0x24f,0,0xffffffff8202f634,0xffffffff8200143a),
+       cVar4 == '\0')) {
+      trapWord(0x1f,in_r0,0x16);
+    }
+    if (iVar2 == 3) {
+      _CL_ServerIdChanged__YAXW4LocalClientNum_t___Z(uStack00000014);
+    }
+    _PROFC_EndEntry__YAXXZ();
+    PIXEndNamedEvent();
+    __1LargeLocal__QAA_XZ(auStack_60);
+  }
+  return;
 }
 
 
@@ -1909,22 +2000,21 @@ void _CL_SetViewAngles__YAXW4LocalClientNum_t__ABTvec3_t___Z(undefined4 param_1,
 }
 
 
-// 824BB180  CL_AdjustViewAngles  (line unknown)
+// 824BB180  ?CL_AdjustViewAngles@@YAXW4LocalClientNum_t@@ABTvec3_t@@@Z  (line unknown)
 
-/* void __cdecl CL_AdjustViewAngles(enum LocalClientNum_t,union vec3_t const &) */
-
-void CL_AdjustViewAngles(LocalClientNum_t param_1,vec3_t *param_2)
+void _CL_AdjustViewAngles__YAXW4LocalClientNum_t__ABTvec3_t___Z
+               (undefined4 param_1,undefined4 param_2)
 
 {
   uint uVar1;
-  LocalClientNum_t LStack00000014;
-  vec3_t *pvStack0000001c;
+  undefined4 uStack00000014;
+  undefined4 uStack0000001c;
   
-  LStack00000014 = param_1;
-  pvStack0000001c = param_2;
+  uStack00000014 = param_1;
+  uStack0000001c = param_2;
   uVar1 = _CL_GetLocalClientGlobals__YAPAUclientActive_t__W4LocalClientNum_t___Z(param_1);
   _Vec3Add__YAXABTvec3_t__0AAT1__Z
-            ((ulonglong)uVar1 + 0x2c8c,pvStack0000001c,(ulonglong)uVar1 + 0x2c8c);
+            ((ulonglong)uVar1 + 0x2c8c,uStack0000001c,(ulonglong)uVar1 + 0x2c8c);
   return;
 }
 
@@ -2012,28 +2102,62 @@ undefined4 _LoadWorld__YAHPBD_Z(undefined4 param_1)
 
 
 // 824BB3D0  ?CL_SetupScreenPlacements@@YAXXZ  (line unknown)
+// global DAT_836d769c 836d769c HighGlobal undefined4 (4)
+// global DAT_836d7698 836d7698 HighGlobal undefined4 (4)
+// global DAT_836d76b4 836d76b4 HighGlobal float (4)
+// global DAT_836d7a0c 836d7a0c HighGlobal undefined4 (4)
 
 void _CL_SetupScreenPlacements__YAXXZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  undefined4 uVar1;
+  undefined4 uVar2;
+  int iVar4;
+  undefined8 uVar3;
+  char cVar5;
+  double dVar6;
+  int local_3c;
+  int local_38;
+  
   __savegprlr_29();
+  iVar4 = _CL_LocalClient_GetActiveCount__YAHXZ();
+  if (iVar4 == 0) {
+    for (local_38 = 0; local_38 < 4; local_38 = local_38 + 1) {
+      _CL_LocalClient_IsSplitscreen__YA_NW4LocalClientNum_t___Z(local_38);
+      uVar2 = DAT_836d769c;
+      uVar1 = DAT_836d7698;
+      dVar6 = (double)DAT_836d76b4;
+      uVar3 = _ScrPlace_GetViewWritable__YAPAUScreenPlacement__W4LocalClientNum_t___Z(local_38);
+      _ScrPlace_SetupViewport__YAXPAUScreenPlacement__HHHHM_N_Z(dVar6,uVar3,0,0,uVar1,uVar2);
+    }
+  }
+  else {
+    local_3c = 0;
+    for (local_38 = 0; local_38 < 4; local_38 = local_38 + 1) {
+      cVar5 = _CL_LocalClient_IsActive__YA_NW4LocalClientNum_t___Z(local_38);
+      if (cVar5 != '\0') {
+        _CG_SetView__YAXW4LocalClientNum_t__HHPBUClientViewParams___Z(local_38,local_3c,iVar4,0);
+        local_3c = local_3c + 1;
+      }
+    }
+    DAT_836d7a0c = 0;
+  }
+  __restgprlr_29();
+  return;
 }
 
 
-// 824BB500  CL_StartLoading  (line unknown)
+// 824BB500  ?CL_StartLoading@@YAXPBD0@Z  (line unknown)
 
-/* void __cdecl CL_StartLoading(char const *,char const *) */
-
-void CL_StartLoading(char *param_1,char *param_2)
+void _CL_StartLoading__YAXPBD0_Z(undefined4 param_1,undefined4 param_2)
 
 {
   char cVar1;
-  char *pcStack00000014;
-  char *pcStack0000001c;
+  undefined4 uStack00000014;
+  undefined4 uStack0000001c;
   
-  pcStack00000014 = param_1;
-  pcStack0000001c = param_2;
+  uStack00000014 = param_1;
+  uStack0000001c = param_2;
   cVar1 = _CL_AnyLocalClientsRunning__YA_NXZ();
   if (cVar1 != '\0') {
     _CL_InitRenderer__YAXXZ();
@@ -2235,11 +2359,9 @@ void _CL_RestartCGame__YAXW4LocalClientNum_t___Z(undefined4 param_1)
 }
 
 
-// 824BBAD0  SV_ClientFrameRateFix  (line unknown)
+// 824BBAD0  ?SV_ClientFrameRateFix@@YAHH@Z  (line unknown)
 
-/* int __cdecl SV_ClientFrameRateFix(int) */
-
-int SV_ClientFrameRateFix(int param_1)
+undefined4 _SV_ClientFrameRateFix__YAHH_Z(undefined4 param_1)
 
 {
   return param_1;

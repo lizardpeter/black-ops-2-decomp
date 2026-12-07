@@ -230,7 +230,6 @@ int _vsnwprintf_s_l(wchar_t *_DstBuf,size_t _DstSize,size_t _MaxCount,wchar_t *_
             else {
               local_28 = sStack0000001c - (sStack00000024 + 1);
             }
-                    /* WARNING: Subroutine does not return */
             memset(pwStack00000014 + sStack00000024 + 1,0xfe,local_28 << 1);
           }
           piVar3 = _errno();
@@ -266,7 +265,6 @@ int _vsnwprintf_s_l(wchar_t *_DstBuf,size_t _DstSize,size_t _MaxCount,wchar_t *_
           else {
             local_24 = sStack0000001c - 1;
           }
-                    /* WARNING: Subroutine does not return */
           memset(pwStack00000014 + 1,0xfe,local_24 << 1);
         }
         if (local_40 == -2) {
@@ -292,7 +290,6 @@ int _vsnwprintf_s_l(wchar_t *_DstBuf,size_t _DstSize,size_t _MaxCount,wchar_t *_
           else {
             local_1c = sStack0000001c - (local_40 + 1);
           }
-                    /* WARNING: Subroutine does not return */
           memset(pwStack00000014 + local_40 + 1,0xfe,local_1c << 1);
         }
         local_18 = local_40;

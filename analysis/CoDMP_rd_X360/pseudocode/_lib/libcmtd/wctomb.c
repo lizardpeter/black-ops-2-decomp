@@ -58,7 +58,6 @@ errno_t _wctomb_s_l(int *_SizeConverted,char *_MbCh,size_t _SizeInBytes,wchar_t 
       }
       else {
         if ((pcStack0000001c != (char *)0x0) && (sStack00000024 != 0)) {
-                    /* WARNING: Subroutine does not return */
           memset(pcStack0000001c,0,sStack00000024);
         }
         piVar3 = _errno();

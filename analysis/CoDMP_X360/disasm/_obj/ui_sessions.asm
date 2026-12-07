@@ -195,7 +195,7 @@ LAB_8265c524:
   8265C534  EBE1FFF0             ld r31,-0x10(r1)
   8265C538  4E800020             blr
 
-; 8265C540  UI_Sessions_SetLobbyMerge  (line unknown)
+; 8265C540  ?UI_Sessions_SetLobbyMerge@@YAX_N@Z  (line unknown)
   8265C540  3D608417             lis r11,-0x7be9
   8265C544  986B6B25             stb r3,0x6b25(r11)
   8265C548  4E800020             blr

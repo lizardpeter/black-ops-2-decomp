@@ -20,12 +20,9 @@ void _SD_DecoderInit__YAXXZ(void)
 }
 
 
-// 82C167E8  SD_DecoderShutdown  (line unknown)
+// 82C167E8  ?SD_DecoderShutdown@@YAXXZ  (line unknown)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* void __cdecl SD_DecoderShutdown(void) */
-
-void SD_DecoderShutdown(void)
+void _SD_DecoderShutdown__YAXXZ(void)
 
 {
   undefined4 *puVar1;
@@ -41,34 +38,28 @@ void SD_DecoderShutdown(void)
 }
 
 
-// 82C16848  SD_DecoderPreFrame  (line unknown)
+// 82C16848  ?SD_DecoderPreFrame@@YAXXZ  (line unknown)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* void __cdecl SD_DecoderPreFrame(void) */
-
-void SD_DecoderPreFrame(void)
+void _SD_DecoderPreFrame__YAXXZ(void)
 
 {
-  __uint64 local_10 [2];
+  undefined8 local_10 [2];
   
-  SD_ProfileStart("decoder pre",local_10);
-  SD_ProfileStop(local_10[0],(float *)&DAT_85059b54);
+  _SD_ProfileStart__YAXPBDPA_K_Z(0xffffffff82131eb0,local_10);
+  _SD_ProfileStop__YAX_KPAM_Z(local_10[0],0xffffffff85059b54);
   return;
 }
 
 
-// 82C16890  SD_DecoderPostFrame  (line unknown)
+// 82C16890  ?SD_DecoderPostFrame@@YAXXZ  (line unknown)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* void __cdecl SD_DecoderPostFrame(void) */
-
-void SD_DecoderPostFrame(void)
+void _SD_DecoderPostFrame__YAXXZ(void)
 
 {
-  __uint64 local_10 [2];
+  undefined8 local_10 [2];
   
-  SD_ProfileStart("decoder post",local_10);
-  SD_ProfileStop(local_10[0],(float *)&DAT_85059b50);
+  _SD_ProfileStart__YAXPBDPA_K_Z(0xffffffff82131ebc,local_10);
+  _SD_ProfileStop__YAX_KPAM_Z(local_10[0],0xffffffff85059b50);
   return;
 }
 
@@ -102,11 +93,77 @@ _SD_DecoderAllocate__YAPAUsd_decoder__PAUsd_source__PBUSndAssetBankEntry___Z
 
 // 82C16960  ?SD_DecoderAllocate@@YAPAUsd_decoder@@PAUsd_source@@PBUSndAssetBankEntry@@PAU1@I@Z  (line unknown)
 
-void _SD_DecoderAllocate__YAPAUsd_decoder__PAUsd_source__PBUSndAssetBankEntry__PAU1_I_Z(void)
+void _SD_DecoderAllocate__YAPAUsd_decoder__PAUsd_source__PBUSndAssetBankEntry__PAU1_I_Z
+               (undefined8 param_1,undefined8 param_2,longlong param_3,ulonglong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_25();
+  uint uVar1;
+  uint uVar2;
+  undefined4 *puVar3;
+  undefined4 uVar4;
+  ulonglong uVar5;
+  longlong lVar6;
+  uint uVar8;
+  char in_RESERVE;
+  byte in_cr0;
+  uint *puVar7;
+  
+  uVar4 = __savegprlr_25();
+  PIXBeginNamedEvent_Copy_NoVarArgs(0xffff00,0xffffffff82131ef0);
+  uVar8 = 0;
+  do {
+    uVar5 = 0;
+    lVar6 = param_3;
+    if ((param_4 & 0xffffffff) != 0) {
+      do {
+        puVar7 = (uint *)lVar6;
+        if (*puVar7 == 0) {
+          do {
+            uVar1 = *puVar7;
+            if (uVar1 != 0) {
+              if (in_RESERVE != '\0') {
+                uVar2 = storeWordConditionalIndexed((ulonglong)uVar1,0,lVar6);
+                *puVar7 = uVar2;
+                in_cr0 = 2;
+              }
+              break;
+            }
+            if (in_RESERVE != '\0') {
+              uVar2 = storeWordConditionalIndexed(1,0,lVar6);
+              *puVar7 = uVar2;
+              in_cr0 = 2;
+            }
+          } while (!(bool)(in_cr0 >> 1 & 1));
+          if (uVar1 == 0) {
+            param_3 = (uVar5 + (uVar5 & 0x1fffffff) * 8 & 0x3fffffff) * 4 + param_3;
+            puVar3 = (undefined4 *)param_3;
+            puVar3[2] = uVar4;
+            puVar3[5] = 0;
+            puVar3[3] = 0;
+            puVar3[4] = 0;
+            puVar3[6] = 0;
+            puVar3[8] = (uint)*(byte *)((int)param_2 + 0x13);
+            _SD_DecoderCreate__YAXPAUsd_decoder__PBUSndAssetBankEntry___Z(param_3,param_2);
+            sync(1);
+            *puVar3 = 2;
+            PIXEndNamedEvent();
+            __restgprlr_25(param_3);
+            return;
+          }
+        }
+        uVar5 = uVar5 + 1;
+        lVar6 = lVar6 + 0x24;
+      } while ((uVar5 & 0xffffffff) < (param_4 & 0xffffffff));
+    }
+    _SD_OutputForceWakeup__YAXXZ();
+    _Sys_Sleep__YAXH_Z(1);
+    uVar8 = uVar8 + 1;
+    if (3 < uVar8) {
+      PIXEndNamedEvent();
+      __restgprlr_25(0);
+      return;
+    }
+  } while( true );
 }
 
 
@@ -136,11 +193,9 @@ void _SD_DecoderFree__YAXPAUsd_decoder___Z(undefined4 *param_1)
 }
 
 
-// 82C16B58  SD_DecoderLock  (line unknown)
+// 82C16B58  ?SD_DecoderLock@@YAXPAUsd_decoder@@@Z  (line unknown)
 
-/* void __cdecl SD_DecoderLock(struct sd_decoder *) */
-
-void SD_DecoderLock(sd_decoder *param_1)
+void _SD_DecoderLock__YAXPAUsd_decoder___Z(int param_1)
 
 {
   undefined8 in_r0;
@@ -178,21 +233,43 @@ void _SD_DecoderUnlock__YAXPAUsd_decoder___Z(int param_1)
 
 // 82C16CB0  ?SD_DecoderQueryAvailableData@@YAIPAUsd_decoder@@I@Z  (line unknown)
 
-void _SD_DecoderQueryAvailableData__YAIPAUsd_decoder__I_Z(void)
+void _SD_DecoderQueryAvailableData__YAIPAUsd_decoder__I_Z(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined8 in_r0;
+  int iVar1;
+  char cVar2;
+  
+  iVar1 = __savegprlr_29();
+  if ((*(int *)(&DAT_84f78ba0 + *(int *)(iVar1 + 0x20) * 0x2c) == 0) &&
+     (cVar2 = Assert_MyHandler(0xffffffff82131f04,0x10a,0,0xffffffff82131fdc,0xffffffff8200143a),
+     cVar2 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  (**(code **)(&DAT_84f78ba0 + *(int *)(iVar1 + 0x20) * 0x2c))(iVar1,param_2);
+  __restgprlr_29();
+  return;
 }
 
 
 // 82C16D40  ?SD_DecoderBufferComplete@@YA_NPAUsd_decoder@@PAX@Z  (line unknown)
 
-void _SD_DecoderBufferComplete__YA_NPAUsd_decoder__PAX_Z(void)
+void _SD_DecoderBufferComplete__YA_NPAUsd_decoder__PAX_Z(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined8 in_r0;
+  int iVar1;
+  char cVar2;
+  
+  iVar1 = __savegprlr_29();
+  if ((*(int *)(&DAT_84f78ba4 + *(int *)(iVar1 + 0x20) * 0x2c) == 0) &&
+     (cVar2 = Assert_MyHandler(0xffffffff82131f04,0x110,0,0xffffffff8213201c,0xffffffff8200143a),
+     cVar2 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  (**(code **)(&DAT_84f78ba4 + *(int *)(iVar1 + 0x20) * 0x2c))(iVar1,param_2);
+  __restgprlr_29();
+  return;
 }
 
 
@@ -216,41 +293,161 @@ void _SD_DecoderBufferReady__YA_NPAUsd_decoder___Z(int param_1)
 
 // 82C16E70  ?SD_DecoderBufferSubmit@@YAXPAUsd_decoder@@PBDI_N@Z  (line unknown)
 
-void _SD_DecoderBufferSubmit__YAXPAUsd_decoder__PBDI_N_Z(void)
+void _SD_DecoderBufferSubmit__YAXPAUsd_decoder__PBDI_N_Z
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  undefined8 in_r0;
+  int iVar1;
+  char cVar2;
+  
+  iVar1 = __savegprlr_27();
+  if ((*(int *)(&DAT_84f78bac + *(int *)(iVar1 + 0x20) * 0x2c) == 0) &&
+     (cVar2 = Assert_MyHandler(0xffffffff82131f04,0x11c,0,0xffffffff82132090,0xffffffff8200143a),
+     cVar2 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  (**(code **)(&DAT_84f78bac + *(int *)(iVar1 + 0x20) * 0x2c))(iVar1,param_2,param_3,param_4);
+  __restgprlr_27();
+  return;
 }
 
 
 // 82C16F10  ?SD_DecoderConsume@@YAXPAUsd_decoder@@IIPAF@Z  (line unknown)
 
-void _SD_DecoderConsume__YAXPAUsd_decoder__IIPAF_Z(void)
+void _SD_DecoderConsume__YAXPAUsd_decoder__IIPAF_Z
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  undefined8 in_r0;
+  int iVar1;
+  char cVar2;
+  
+  iVar1 = __savegprlr_27();
+  if ((*(int *)(&DAT_84f78bb0 + *(int *)(iVar1 + 0x20) * 0x2c) == 0) &&
+     (cVar2 = Assert_MyHandler(0xffffffff82131f04,0x122,0,0xffffffff821320c8,0xffffffff8200143a),
+     cVar2 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  (**(code **)(&DAT_84f78bb0 + *(int *)(iVar1 + 0x20) * 0x2c))(iVar1,param_2,param_3,param_4);
+  __restgprlr_27();
+  return;
 }
 
 
 // 82C16FB0  ?SD_DecoderCreate@@YAXPAUsd_decoder@@PBUSndAssetBankEntry@@@Z  (line unknown)
 
-void _SD_DecoderCreate__YAXPAUsd_decoder__PBUSndAssetBankEntry___Z(void)
+void _SD_DecoderCreate__YAXPAUsd_decoder__PBUSndAssetBankEntry___Z
+               (undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined8 in_r0;
+  int iVar1;
+  char cVar2;
+  
+  iVar1 = __savegprlr_29();
+  if ((*(int *)(&DAT_84f78bb8 + *(int *)(iVar1 + 0x20) * 0x2c) == 0) &&
+     (cVar2 = Assert_MyHandler(0xffffffff82131f04,0x128,0,0xffffffff821320fc,0xffffffff8200143a),
+     cVar2 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  (**(code **)(&DAT_84f78bb8 + *(int *)(iVar1 + 0x20) * 0x2c))(iVar1,param_2);
+  __restgprlr_29();
+  return;
 }
 
 
 // 82C17040  ?SD_DecoderOutputPump@@YA_NPAUsd_decoder@@PAUsd_source@@PAUsd_decoder_output@@@Z  (line unknown)
 
-void _SD_DecoderOutputPump__YA_NPAUsd_decoder__PAUsd_source__PAUsd_decoder_output___Z(void)
+void _SD_DecoderOutputPump__YA_NPAUsd_decoder__PAUsd_source__PAUsd_decoder_output___Z
+               (undefined8 param_1,undefined8 param_2,uint *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_23();
+  undefined8 in_r0;
+  int iVar3;
+  ulonglong uVar1;
+  char cVar5;
+  int iVar4;
+  ulonglong uVar2;
+  undefined8 uVar6;
+  ulonglong uVar7;
+  ulonglong uVar8;
+  undefined1 auStack_60 [96];
+  
+  iVar3 = __savegprlr_23();
+  uVar6 = 0;
+  uVar1 = _SD_SourceGetChannelCount__YAIPAUsd_source___Z(param_2);
+  if ((((uVar1 & 0xffffffff) != 1) && ((uVar1 & 0xffffffff) != 2)) &&
+     (cVar5 = Assert_MyHandler(0xffffffff82131f04,0x135,0,0xffffffff82132188,0xffffffff821321b4,
+                               uVar1), cVar5 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  __0PIXProfile__QAA_PBD_Z(auStack_60,0xffffffff82132170);
+  if ((0x3ff < param_3[1]) &&
+     (cVar5 = Assert_MyHandler(0xffffffff82131f04,0x13a,0,0xffffffff82132150,0xffffffff8200143a),
+     cVar5 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if ((0x400 < param_3[2]) &&
+     (cVar5 = Assert_MyHandler(0xffffffff82131f04,0x13b,0,0xffffffff82132130,0xffffffff8200143a),
+     cVar5 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if (param_3[2] < 0x200) {
+    if (iVar3 != 0) {
+      _SD_DecoderLock__YAXPAUsd_decoder___Z(iVar3);
+      trapWord(6,uVar1,0);
+      uVar7 = 0x400 / (uVar1 & 0xffffffff);
+      uVar8 = uVar7 - param_3[2];
+      if ((((*(int *)(iVar3 + 0xc) == 0) ||
+           (cVar5 = _SD_DecoderBufferComplete__YA_NPAUsd_decoder__PAX_Z(iVar3), cVar5 == '\0')) ||
+          (*(int *)(iVar3 + 0x14) == 0)) ||
+         ((iVar4 = _SD_DecoderQueryAvailableData__YAIPAUsd_decoder__I_Z(iVar3,0), iVar4 != 0 ||
+          (*(int *)((int)param_2 + 0x24) != 0)))) {
+        uVar2 = _SD_DecoderQueryAvailableData__YAIPAUsd_decoder__I_Z(iVar3,uVar8);
+        if ((uVar2 & 0xffffffff) < (uVar8 & 0xffffffff)) {
+          uVar8 = uVar2;
+        }
+        uVar2 = uVar8 & 0xffffffff;
+        while (uVar2 != 0) {
+          uVar2 = uVar7 - param_3[1];
+          if ((uVar8 & 0xffffffff) < (uVar2 & 0xffffffff)) {
+            uVar2 = uVar8;
+          }
+          _SD_DecoderConsume__YAXPAUsd_decoder__IIPAF_Z
+                    (iVar3,uVar1,uVar2,
+                     ((longlong)(int)param_3[1] * (longlong)(int)uVar1 & 0x7fffffffU) * 2 +
+                     (ulonglong)*param_3);
+          uVar8 = uVar8 - uVar2;
+          trapWord(6,uVar7,0);
+          param_3[2] = param_3[2] + (int)uVar2;
+          param_3[1] = (int)(uVar2 + param_3[1]) -
+                       (int)((uVar2 + param_3[1] & 0xffffffff) / uVar7) * (int)uVar7;
+          uVar2 = uVar8;
+        }
+      }
+      else {
+        uVar6 = 1;
+      }
+      if ((uVar7 < param_3[2]) &&
+         (cVar5 = Assert_MyHandler(0xffffffff82131f04,0x172,0,0xffffffff820c8444,0xffffffff8200143a)
+         , cVar5 == '\0')) {
+        trapWord(0x1f,in_r0,0x16);
+      }
+      if ((uVar7 <= param_3[1]) &&
+         (cVar5 = Assert_MyHandler(0xffffffff82131f04,0x173,0,0xffffffff820c8468,0xffffffff8200143a)
+         , cVar5 == '\0')) {
+        trapWord(0x1f,in_r0,0x16);
+      }
+      _SD_DecoderUnlock__YAXPAUsd_decoder___Z(iVar3);
+    }
+    __1PIXProfile__QAA_XZ(auStack_60);
+    __restgprlr_23(uVar6);
+    return;
+  }
+  __1PIXProfile__QAA_XZ(auStack_60);
+  __restgprlr_23(0);
+  return;
 }
 
 
@@ -355,7 +552,7 @@ void _SD_DecoderDump__YAXPAUsd_decoder___Z(undefined4 *param_1)
 
 /* WARNING: Removing unreachable block (ram,0x82c17764) */
 
-void __0PIXProfile__QAA_PBD_Z(undefined4 param_1,undefined4 param_2)
+undefined4 __0PIXProfile__QAA_PBD_Z(undefined4 param_1,undefined4 param_2)
 
 {
   undefined4 uStack00000014;
@@ -364,7 +561,7 @@ void __0PIXProfile__QAA_PBD_Z(undefined4 param_1,undefined4 param_2)
   uStack00000014 = param_1;
   uStack0000001c = param_2;
   PIXBeginNamedEvent_Copy_NoVarArgs(0xffffffffffffffff,param_2);
-                    /* WARNING: Subroutine does not return */
   _PROFC_BeginEntry__YAXXZ();
+  return uStack00000014;
 }
 

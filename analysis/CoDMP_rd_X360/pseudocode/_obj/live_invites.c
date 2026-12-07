@@ -601,18 +601,119 @@ undefined8 _LiveInvites_SendInviteFailure__YA_NPAUTaskRecord___Z(int param_1)
 void _LiveInvites_InviteError__YAXW4ControllerIndex_t___Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined4 uVar4;
+  undefined8 uVar1;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  
+  uVar4 = __savegprlr_29();
+  uVar1 = _UI_SafeTranslateString__YAPBDPBD_Z(0xffffffff820961a0);
+  uVar2 = _UI_SafeTranslateString__YAPBDPBD_Z(0xffffffff82096190);
+  uVar3 = _Com_ControllerIndex_GetLocalClientNum__YA_AW4LocalClientNum_t__W4ControllerIndex_t___Z
+                    (uVar4);
+  _UI_OpenToastPopup__YAXW4LocalClientNum_t__PBD11H_Z(uVar3,0xffffffff82096174,uVar2,uVar1,0xa8c);
+  __restgprlr_29();
+  return;
 }
 
 
 // 827A6AC0  ?LiveInvites_SendInvite@@YA_NW4ControllerIndex_t@@_K@Z  (line unknown)
+// global _g_partyData 83762d10 HighGlobal int (4)
+// global _g_lobbyData 8376e5d8 HighGlobal int (4)
+// global DAT_841ef348 841ef348 HighGlobal int (4)
 
-void _LiveInvites_SendInvite__YA_NW4ControllerIndex_t___K_Z(void)
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void _LiveInvites_SendInvite__YA_NW4ControllerIndex_t___K_Z(undefined8 param_1,longlong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined4 uVar3;
+  int iVar4;
+  undefined8 uVar1;
+  undefined4 uVar5;
+  uint uVar6;
+  undefined8 uVar2;
+  longlong in_stack_00000018;
+  int local_2c;
+  
+  uVar3 = __savegprlr_29();
+  in_stack_00000018 = param_2;
+  iVar4 = _Session_FindRegisteredUser__YA_AW4ClientNum_t__PBUSessionData___K_Z(_g_partyData,param_2)
+  ;
+  if ((iVar4 == -1) &&
+     (iVar4 = _Session_FindRegisteredUser__YA_AW4ClientNum_t__PBUSessionData___K_Z
+                        (_g_lobbyData,in_stack_00000018), iVar4 == -1)) {
+    if ((*(int *)(_g_lobbyData + 0x10) == 0) ||
+       (iVar4 = _Session_AvailableSlots__YAHPBUSessionData___Z(_g_lobbyData), iVar4 != 0)) {
+      if ((*(int *)(_g_partyData + 0x10) == 0) ||
+         (iVar4 = _Session_AvailableSlots__YAHPBUSessionData___Z(_g_partyData), iVar4 != 0)) {
+        for (local_2c = 0; local_2c < 0x14; local_2c = local_2c + 1) {
+          if ((&DAT_841ef208)[local_2c * 2] == in_stack_00000018) {
+            iVar4 = _Sys_Milliseconds__YAHXZ();
+            if ((0 < iVar4 - (&DAT_841ef210)[local_2c * 4]) &&
+               (iVar4 - (&DAT_841ef210)[local_2c * 4] < 15000)) {
+              uVar1 = 0;
+              goto LAB_827a6dc0;
+            }
+            uVar5 = _Sys_Milliseconds__YAHXZ();
+            (&DAT_841ef210)[local_2c * 4] = uVar5;
+            break;
+          }
+        }
+        _LiveStats_ActiveFriends_Set__YA_NW4ControllerIndex_t___K_Z(uVar3,in_stack_00000018);
+        if (local_2c == 0x14) {
+          if (0x13 < DAT_841ef348) {
+            DAT_841ef348 = 0;
+          }
+          (&DAT_841ef208)[DAT_841ef348 * 2] = in_stack_00000018;
+          uVar5 = _Sys_Milliseconds__YAHXZ();
+          (&DAT_841ef210)[DAT_841ef348 * 4] = uVar5;
+          DAT_841ef348 = DAT_841ef348 + 1;
+        }
+        iVar4 = _TaskManager2_TaskGetInProgressForController__YAPAUTaskRecord__PBUTaskDefinition__W4ControllerIndex_t___Z
+                          (0xffffffff82095f60,uVar3);
+        if (iVar4 == 0) {
+          uVar6 = _TaskManager2_CreateTask__YAPAUTaskRecord__PBUTaskDefinition__W4ControllerIndex_t__PAU1_H_Z
+                            (0xffffffff82095f60,uVar3,0,0);
+          iVar4 = XInviteSend(uVar3,1,&stack0x00000018,0,(ulonglong)uVar6 + 0x30);
+          if ((iVar4 == 0) || (iVar4 == 0x3e5)) {
+            uVar1 = _UI_SafeTranslateString__YAPBDPBD_Z(0xffffffff820961b4);
+            uVar2 = _Com_ControllerIndex_GetLocalClientNum__YA_AW4LocalClientNum_t__W4ControllerIndex_t___Z
+                              (uVar3);
+            _UI_OpenToastPopup__YAXW4LocalClientNum_t__PBD11H_Z
+                      (uVar2,0xffffffff82051c60,0xffffffff8200143a,uVar1,0xa8c);
+            _TaskManager2_StartTask__YAXPAUTaskRecord___Z(uVar6);
+            uVar1 = 1;
+          }
+          else {
+            _TaskManager2_RevertTask__YAXPAUTaskRecord___Z(uVar6);
+            _Com_PrintError__YAXHPBDZZ(10,0xffffffff820961c4,iVar4);
+            _LiveInvites_InviteError__YAXW4ControllerIndex_t___Z(uVar3);
+            uVar1 = 0;
+          }
+        }
+        else {
+          _LiveInvites_InviteError__YAXW4ControllerIndex_t___Z(uVar3);
+          uVar1 = 0;
+        }
+      }
+      else {
+        _LiveInvites_InviteError__YAXW4ControllerIndex_t___Z(uVar3);
+        uVar1 = 0;
+      }
+    }
+    else {
+      _LiveInvites_InviteError__YAXW4ControllerIndex_t___Z(uVar3);
+      uVar1 = 0;
+    }
+  }
+  else {
+    _LiveInvites_InviteError__YAXW4ControllerIndex_t___Z(uVar3);
+    uVar1 = 0;
+  }
+LAB_827a6dc0:
+  __restgprlr_29(uVar1);
+  return;
 }
 
 
@@ -672,15 +773,12 @@ void _LiveInvites_Init__YAXXZ(void)
 }
 
 
-// 827A6EE8  LiveInvites_Update  (line unknown)
+// 827A6EE8  ?LiveInvites_Update@@YAXXZ  (line unknown)
 // global DAT_834b6474 834b6474 HighGlobal undefined4 (4)
 // global DAT_841ef385 841ef385 HighGlobal char (1)
 // global DAT_841ef388 841ef388 HighGlobal undefined8 (8)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* void __cdecl LiveInvites_Update(void) */
-
-void LiveInvites_Update(void)
+void _LiveInvites_Update__YAXXZ(void)
 
 {
   undefined4 uVar1;

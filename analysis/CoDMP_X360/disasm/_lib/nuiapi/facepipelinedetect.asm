@@ -88,11 +88,15 @@ LAB_82aca624:
   82D36CAC  3D4084F0             lis r10,-0x7b10
   82D36CB0  396BF090             subi r11,r11,0xf70
   82D36CB4  394A8800             subi r10,r10,0x7800
-  82D36CB8  13E058C7             vcmpequd v31,v0,v11
+  82D36CB8  13E058C7             lvx128 vr63,0,r11
+  82D36CBC  13E051C7             stvx128 vr63,0,r10
+  82D36CC0  4E800020             blr
 
 ; 82D36CC8  ??__EvecNegate0@Identity@@YAXXZ  (line unknown)
   82D36CC8  3D60821D             lis r11,-0x7de3
   82D36CCC  3D4084F0             lis r10,-0x7b10
   82D36CD0  396BF0A0             subi r11,r11,0xf60
   82D36CD4  394A8810             subi r10,r10,0x77f0
-  82D36CD8  13E058C7             vcmpequd v31,v0,v11
+  82D36CD8  13E058C7             lvx128 vr63,0,r11
+  82D36CDC  13E051C7             stvx128 vr63,0,r10
+  82D36CE0  4E800020             blr

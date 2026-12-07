@@ -757,15 +757,20 @@ void png_destroy_read_struct(int *param_1,int *param_2,int *param_3)
 
 // 827EB7F0  png_read_destroy  (line unknown)
 
-void png_read_destroy(void *param_1,int param_2,int param_3)
+void * png_read_destroy(void *param_1,int param_2,int param_3)
 
 {
+  undefined4 uVar1;
+  undefined4 uVar2;
+  undefined4 uVar3;
+  void *pvVar4;
   void *pvStack00000014;
   int iStack0000001c;
   int iStack00000024;
   undefined1 auStack_560 [1344];
   undefined4 local_20;
   undefined1 *local_1c;
+  void *local_18;
   
   pvStack00000014 = param_1;
   iStack0000001c = param_2;
@@ -799,9 +804,18 @@ void png_read_destroy(void *param_1,int param_2,int param_3)
   png_free(pvStack00000014,*(undefined4 *)((int)pvStack00000014 + 0x6c4));
   local_1c = auStack_560;
   memcpy(local_1c,pvStack00000014,0x540);
+  uVar1 = *(undefined4 *)((int)pvStack00000014 + 0x544);
   local_20 = *(undefined4 *)((int)pvStack00000014 + 0x548);
-                    /* WARNING: Subroutine does not return */
+  uVar2 = *(undefined4 *)((int)pvStack00000014 + 0x54c);
+  uVar3 = *(undefined4 *)((int)pvStack00000014 + 0x760);
   memset(pvStack00000014,0,0x7c0);
+  *(undefined4 *)((int)pvStack00000014 + 0x544) = uVar1;
+  *(undefined4 *)((int)pvStack00000014 + 0x548) = local_20;
+  *(undefined4 *)((int)pvStack00000014 + 0x54c) = uVar2;
+  *(undefined4 *)((int)pvStack00000014 + 0x760) = uVar3;
+  local_18 = pvStack00000014;
+  pvVar4 = memcpy(pvStack00000014,auStack_560,0x540);
+  return pvVar4;
 }
 
 

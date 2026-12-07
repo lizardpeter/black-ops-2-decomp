@@ -282,11 +282,9 @@ void _SetCurveSmooth_cCurveManager__SAXH_Z(int param_1)
 }
 
 
-// 8296F7F0  SetCurveBSpline  (line unknown)
+// 8296F7F0  ?SetCurveBSpline@cCurveManager@@SAXH@Z  (line unknown)
 
-/* public: static void __cdecl cCurveManager::SetCurveBSpline(int) */
-
-void cCurveManager::SetCurveBSpline(int param_1)
+void _SetCurveBSpline_cCurveManager__SAXH_Z(int param_1)
 
 {
   undefined8 in_r0;

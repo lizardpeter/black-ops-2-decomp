@@ -2,10 +2,55 @@
 
 // 82975918  ?BG_Dog_UpdateAnimationState@@YAXW4LocalClientNum_t@@PBUentityState_s@@PAUactorInfo_t@@@Z  (line unknown)
 
-void _BG_Dog_UpdateAnimationState__YAXW4LocalClientNum_t__PBUentityState_s__PAUactorInfo_t___Z(void)
+void _BG_Dog_UpdateAnimationState__YAXW4LocalClientNum_t__PBUentityState_s__PAUactorInfo_t___Z
+               (undefined8 param_1,undefined8 param_2,longlong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  short sVar1;
+  code *pcVar2;
+  undefined8 in_r0;
+  undefined8 uVar3;
+  char cVar5;
+  int iVar4;
+  int *in_r13;
+  ulonglong uVar6;
+  int *piVar7;
+  
+  uVar3 = __savegprlr_28();
+  sVar1 = *(short *)((undefined4 *)param_2 + 0x24);
+  iVar4 = (int)param_3;
+  uVar6 = (ulonglong)sVar1;
+  cVar5 = _BG_Actor_ApplyNewAnimState__YA_NPAUXAnimTree_s__PAUactorLerpFrame_t__H_Z
+                    (*(undefined4 *)(iVar4 + 0x4f0),param_3 + 0x3a8,uVar6);
+  piVar7 = (int *)(param_3 + 0x3a8);
+  if (cVar5 == '\0') {
+    if ((*piVar7 != 0) &&
+       (iVar4 = (**(code **)(*(int *)(*in_r13 + 0x3a70) + 0x78))(*(undefined4 *)param_2,uVar3),
+       iVar4 != 0)) {
+      if (*(code **)(&DAT_8215c7d4 + (int)((uVar6 & 0xfffffeff) << 4)) != (code *)0x0) {
+        (**(code **)(&DAT_8215c7d4 + (int)((uVar6 & 0xfffffeff) << 4)))(uVar3,param_2);
+      }
+    }
+  }
+  else {
+    _BG_CheckThread__YAXXZ();
+    if ((*(int *)(*in_r13 + 0x3a70) == 0) &&
+       (cVar5 = Assert_MyHandler(0xffffffff8215c080,0x1a,0,0xffffffff82003b40,0xffffffff8225c6da),
+       cVar5 == '\0')) {
+      trapWord(0x1f,in_r0,0x16);
+    }
+    pcVar2 = *(code **)((int)&AIDogAnimationFuncTable + (int)((uVar6 & 0xfffffeff) << 4));
+    if (pcVar2 != (code *)0x0) {
+      (*pcVar2)(uVar3,param_2,
+                CONCAT44(*(undefined4 *)(iVar4 + 0x3ac),*(undefined4 *)(iVar4 + 0x3ac)) &
+                0xfffffffffffffeff);
+      *(int *)(iVar4 + 0x3ac) = (int)sVar1;
+      *piVar7 = 1;
+      __restgprlr_28();
+      return;
+    }
+  }
+  __restgprlr_28();
+  return;
 }
 

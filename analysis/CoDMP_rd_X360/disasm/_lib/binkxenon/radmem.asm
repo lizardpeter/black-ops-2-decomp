@@ -10,6 +10,88 @@
 ; 833D7C68  radmalloci  (line unknown)
   833D7C68  7D8802A6             mfspr r12,LR
   833D7C6C  4BD49D65             bl 0x831219d0
+  833D7C70  9421FF70             stwu r1,-0x90(r1)
+  833D7C74  7C7C1B78             or r28,r3,r3
+  833D7C78  7C9B2378             or r27,r4,r4
+  833D7C7C  7CBA2B78             or r26,r5,r5
+  833D7C80  2B030000             cmplwi cr6,r3,0x0
+  833D7C84  419A0110             beq cr6,0x833d7d94
+  833D7C88  2F03FFFF             cmpwi cr6,r3,-0x1
+  833D7C8C  419A0108             beq cr6,0x833d7d94
+  833D7C90  3D6085B0             lis r11,-0x7a50
+  833D7C94  3BCBD368             subi r30,r11,0x2c98
+  833D7C98  816BD368             lwz r11,-0x2c98(r11)
+  833D7C9C  2B0B0000             cmplwi cr6,r11,0x0
+  833D7CA0  419A002C             beq cr6,0x833d7ccc
+  833D7CA4  817E0000             lwz r11,0x0(r30)
+  833D7CA8  38630040             addi r3,r3,0x40
+  833D7CAC  7D6903A6             mtspr CTR,r11
+  833D7CB0  4E800421             bctrl
+  833D7CB4  2B030000             cmplwi cr6,r3,0x0
+  833D7CB8  419A0014             beq cr6,0x833d7ccc
+  833D7CBC  2F03FFFF             cmpwi cr6,r3,-0x1
+  833D7CC0  419A00D4             beq cr6,0x833d7d94
+  833D7CC4  39400003             li r10,0x3
+  833D7CC8  48000040             b 0x833d7d08
+LAB_833d7ccc:
+  833D7CCC  807EFFFC             lwz r3,-0x4(r30)
+  833D7CD0  2B030000             cmplwi cr6,r3,0x0
+  833D7CD4  409A001C             bne cr6,0x833d7cf0
+  833D7CD8  38A00000             li r5,0x0
+  833D7CDC  38800100             li r4,0x100
+  833D7CE0  4BC79C09             bl 0x830518e8
+  833D7CE4  907EFFFC             stw r3,-0x4(r30)
+  833D7CE8  2B030000             cmplwi cr6,r3,0x0
+  833D7CEC  419A00A8             beq cr6,0x833d7d94
+LAB_833d7cf0:
+  833D7CF0  38BC0040             addi r5,r28,0x40
+  833D7CF4  38800000             li r4,0x0
+  833D7CF8  4BC7E9A9             bl 0x830566a0
+  833D7CFC  2B030000             cmplwi cr6,r3,0x0
+  833D7D00  419A0094             beq cr6,0x833d7d94
+  833D7D04  39400000             li r10,0x0
+LAB_833d7d08:
+  833D7D08  546B06FE             rlwinm r11,r3,0x0,0x1b,0x1f
+  833D7D0C  5549063E             rlwinm r9,r10,0x0,0x18,0x1f
+  833D7D10  210B0040             subfic r8,r11,0x40
+  833D7D14  2B090003             cmplwi cr6,r9,0x3
+  833D7D18  550B063E             rlwinm r11,r8,0x0,0x18,0x1f
+  833D7D1C  7FEB1A14             add r31,r11,r3
+  833D7D20  997FFFFF             stb r11,-0x1(r31)
+  833D7D24  995FFFFE             stb r10,-0x2(r31)
+  833D7D28  409A000C             bne cr6,0x833d7d34
+  833D7D2C  817E0004             lwz r11,0x4(r30)
+  833D7D30  917FFFF4             stw r11,-0xc(r31)
+LAB_833d7d34:
+  833D7D34  3FA085B0             lis r29,-0x7a50
+  833D7D38  807DD358             lwz r3,-0x2ca8(r29)
+  833D7D3C  2B030000             cmplwi cr6,r3,0x0
+  833D7D40  419A0048             beq cr6,0x833d7d88
+  833D7D44  816300A8             lwz r11,0xa8(r3)
+  833D7D48  38800000             li r4,0x0
+  833D7D4C  7D6903A6             mtspr CTR,r11
+  833D7D50  4E800421             bctrl
+  833D7D54  817DD358             lwz r11,-0x2ca8(r29)
+  833D7D58  391EFFF8             subi r8,r30,0x8
+  833D7D5C  3D20822E             lis r9,-0x7dd2
+  833D7D60  7C6A1B78             or r10,r3,r3
+  833D7D64  39291324             addi r9,r9,0x1324
+  833D7D68  7F47D378             or r7,r26,r26
+  833D7D6C  83CB0070             lwz r30,0x70(r11)
+  833D7D70  7F66DB78             or r6,r27,r27
+  833D7D74  7B850020             rldicl r5,r28,0x0,0x20
+  833D7D78  7FE4FB78             or r4,r31,r31
+  833D7D7C  7D635B78             or r3,r11,r11
+  833D7D80  7FC903A6             mtspr CTR,r30
+  833D7D84  4E800421             bctrl
+LAB_833d7d88:
+  833D7D88  7FE3FB78             or r3,r31,r31
+  833D7D8C  38210090             addi r1,r1,0x90
+  833D7D90  4BD49C90             b 0x83121a20
+LAB_833d7d94:
+  833D7D94  38600000             li r3,0x0
+  833D7D98  38210090             addi r1,r1,0x90
+  833D7D9C  4BD49C84             b 0x83121a20
 
 ; 833D7DA0  radfree  (line unknown)
   833D7DA0  7D8802A6             mfspr r12,LR

@@ -16,11 +16,18 @@ undefined8 _Start_CFilterSkin_LEAPCORE__UAAJI_Z(int param_1,undefined8 param_2)
 
 // 82BA4680  ?Stop@CFilterSkin@LEAPCORE@@UAAJII@Z  (line unknown)
 
-void _Stop_CFilterSkin_LEAPCORE__UAAJII_Z(void)
+void _Stop_CFilterSkin_LEAPCORE__UAAJII_Z(undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  int iVar2;
+  undefined8 uVar1;
+  
+  iVar2 = __savegprlr_29();
+  (**(code **)(**(int **)(iVar2 + 0xc) + 8))();
+  uVar1 = _Stop_CBaseSkin_LEAPCORE__UAAJII_Z(iVar2 + 4,param_2,param_3);
+  (**(code **)(**(int **)(iVar2 + 0xc) + 0x14))(*(int **)(iVar2 + 0xc));
+  __restgprlr_29(uVar1);
+  return;
 }
 
 
@@ -76,11 +83,19 @@ _DisableEffect_CFilterSkin_LEAPCORE__UAAJII_Z(int param_1,undefined8 param_2,und
 
 // 82BA47F8  ?SetChainLength@CFilterSkin@LEAPCORE@@UAAJII@Z  (line unknown)
 
-void _SetChainLength_CFilterSkin_LEAPCORE__UAAJII_Z(void)
+void _SetChainLength_CFilterSkin_LEAPCORE__UAAJII_Z
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  int iVar2;
+  undefined8 uVar1;
+  
+  iVar2 = __savegprlr_29();
+  (**(code **)(**(int **)(iVar2 + 0xc) + 8))();
+  uVar1 = _SetChainLength_CBaseSkin_LEAPCORE__UAAJII_Z(iVar2 + 4,param_2,param_3);
+  (**(code **)(**(int **)(iVar2 + 0xc) + 0x14))(*(int **)(iVar2 + 0xc));
+  __restgprlr_29(uVar1);
+  return;
 }
 
 
@@ -192,12 +207,30 @@ void _GetEffectParameters_CFilterSkin_LEAPCORE__W3AAJIPAXI_Z(longlong param_1)
 
 
 // 82BA4910  ??3@YAXPAX@Z  (line unknown)
+// global DAT_84f03878 register:0000004c HighGlobal int (4)
 
 void __3_YAXPAX_Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  uint uVar1;
+  int *piVar2;
+  int iVar3;
+  int iVar4;
+  
+  iVar3 = __savegprlr_27();
+  uVar1 = *(uint *)(iVar3 + -8);
+  iVar3 = iVar3 - *(int *)(iVar3 + -4);
+  iVar4 = *(int *)(*(int *)(iVar3 + -8) + 4) + -8;
+  RtlEnterCriticalSection(0xffffffff84f038bc);
+  piVar2 = *(int **)(iVar3 + -8);
+  trapWord(6,(ulonglong)(uint)piVar2[1],0);
+  piVar2[2] = 1 << ((uint)((iVar3 + -8) - *piVar2) / (uint)piVar2[1] & 0x3f) ^ piVar2[2];
+  RtlLeaveCriticalSection(0xffffffff84f038bc);
+  iVar3 = (uVar1 & 0x1fff) * 4;
+  DAT_84f03878 = DAT_84f03878 - iVar4;
+  *(int *)(&DAT_84f0387c + iVar3) = *(int *)(&DAT_84f0387c + iVar3) - iVar4;
+  __restgprlr_27();
+  return;
 }
 
 
@@ -286,28 +319,74 @@ LEAPCORE::CFilterSkin::_scalar_deleting_destructor_(CFilterSkin *this,uint param
 // 82BA4A98  ??$CreateSkin@VCFilterSkin@LEAPCORE@@VCSWFilter@2@@CBaseSkin@LEAPCORE@@SAJPAUIObjectStore@1@PAUILeapLock@@PAV01@PAVCSWFilter@1@PAVCCommandManager@1@IPAPAVCFilterSkin@1@@Z  (line unknown)
 
 void ___CreateSkin_VCFilterSkin_LEAPCORE__VCSWFilter_2__CBaseSkin_LEAPCORE__SAJPAUIObjectStore_1_PAUILeapLock__PAV01_PAVCSWFilter_1_PAVCCommandManager_1_IPAPAVCFilterSkin_1__Z
-               (void)
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+               undefined8 param_5,undefined8 param_6,int *param_7)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_25();
+  undefined4 *puVar2;
+  ulonglong uVar1;
+  int iVar3;
+  int *piVar4;
+  longlong lVar5;
+  
+  puVar2 = (undefined4 *)__savegprlr_25();
+  uVar1 = _New_CMemoryHelper__AAAPAXIII_Z(0xffffffff84f03868,0x20,0x20970006,0);
+  if ((uVar1 & 0xffffffff) == 0) {
+    iVar3 = 0;
+  }
+  else {
+    iVar3 = __0CFilterSkin_LEAPCORE__QAA_PAUIObjectStore_1_PAVCCommandManager_1_PAUILeapLock__PAVCSWFilter_1__Z
+                      (uVar1,puVar2,param_5,param_2,param_4);
+  }
+  if (iVar3 == 0) {
+    lVar5 = -0x7ff8fff2;
+  }
+  else {
+    piVar4 = (int *)(iVar3 + 4);
+    lVar5 = (**(code **)*puVar2)(puVar2,param_3,piVar4,param_6);
+    if (lVar5 < 0) {
+      (**(code **)(*piVar4 + 4))(piVar4,0);
+      __3_YAXPAX_Z();
+    }
+    else {
+      *param_7 = iVar3;
+    }
+  }
+  __restgprlr_25(lVar5);
+  return;
 }
 
 
-// 82BA4B78  Create  (line unknown)
+// 82BA4B78  ?Create@CFilterSkin@LEAPCORE@@SAJPAUIObjectStore@2@PAUIUnknown@@PAVCBaseSkin@2@PAPAV12@IPAHI4IPAVCBufferManager@2@PAVCCommandManager@2@PAUILeapLock@@I@Z  (line unknown)
 
-/* public: static long __cdecl LEAPCORE::CFilterSkin::Create(struct LEAPCORE::IObjectStore *,struct
-   IUnknown *,class LEAPCORE::CBaseSkin *,class LEAPCORE::CFilterSkin * *,unsigned int,int
-   *,unsigned int,int *,unsigned int,class LEAPCORE::CBufferManager *,class
-   LEAPCORE::CCommandManager *,struct ILeapLock *,unsigned int) */
-
-long LEAPCORE::CFilterSkin::Create
-               (IObjectStore *param_1,IUnknown *param_2,CBaseSkin *param_3,CFilterSkin **param_4,
-               uint param_5,int *param_6,uint param_7,int *param_8,uint param_9,
-               CBufferManager *param_10,CCommandManager *param_11,ILeapLock *param_12,uint param_13)
+void _Create_CFilterSkin_LEAPCORE__SAJPAUIObjectStore_2_PAUIUnknown__PAVCBaseSkin_2_PAPAV12_IPAHI4IPAVCBufferManager_2_PAVCCommandManager_2_PAUILeapLock__I_Z
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined4 *param_4,
+               undefined8 param_5,undefined8 param_6,undefined8 param_7,undefined8 param_8)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29(param_1,param_2,param_3,param_4,param_5,param_6,param_7,param_8);
+  undefined8 uVar1;
+  int iVar2;
+  undefined4 in_stack_00000054;
+  undefined4 in_stack_0000005c;
+  undefined4 in_stack_00000064;
+  undefined4 in_stack_0000006c;
+  undefined4 in_stack_00000074;
+  undefined4 local_30;
+  undefined4 local_2c [11];
+  
+  uVar1 = __savegprlr_29();
+  local_30 = 0;
+  local_2c[0] = 0;
+  iVar2 = _CreateFilter_CSWFilter_LEAPCORE__SAJPAUIUnknown__IPAHI1IPAVCBufferManager_2_PAPAV12__Z
+                    (param_2,param_5,param_6,param_7,param_8,in_stack_00000054,in_stack_0000005c,
+                     &local_30);
+  if ((-1 < iVar2) &&
+     (iVar2 = ___CreateSkin_VCFilterSkin_LEAPCORE__VCSWFilter_2__CBaseSkin_LEAPCORE__SAJPAUIObjectStore_1_PAUILeapLock__PAV01_PAVCSWFilter_1_PAVCCommandManager_1_IPAPAVCFilterSkin_1__Z
+                        (uVar1,in_stack_0000006c,param_3,local_30,in_stack_00000064,
+                         in_stack_00000074,local_2c), -1 < iVar2)) {
+    *param_4 = local_2c[0];
+  }
+  __restgprlr_29();
+  return;
 }
 

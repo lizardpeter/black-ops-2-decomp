@@ -11,16 +11,23 @@ void __1bdUnreliableReceiveWindow__UAA_XZ(undefined4 *param_1)
 }
 
 
-// 82D28CC8  getNextToRead  (line unknown)
+// 82D28CC8  ?getNextToRead@bdUnreliableReceiveWindow@@QAA?AV?$bdReference@VbdDataChunk@@@@XZ  (line unknown)
 
-/* public: class bdReference<class bdDataChunk> __cdecl
-   bdUnreliableReceiveWindow::getNextToRead(void) */
-
-void __thiscall bdUnreliableReceiveWindow::getNextToRead(bdUnreliableReceiveWindow *this)
+void _getNextToRead_bdUnreliableReceiveWindow__QAA_AV__bdReference_VbdDataChunk____XZ
+               (undefined8 param_1,longlong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28(this);
+  undefined4 *puVar1;
+  undefined1 local_2c [44];
+  
+  puVar1 = (undefined4 *)__savegprlr_28();
+  *puVar1 = 0;
+  if (*(int *)((int)param_2 + 0x10) != 0) {
+    __4__bdReference_VbdDataChunk____QAAABV0_ABV0__Z(puVar1,*(undefined4 *)((int)param_2 + 8));
+    _removeAt___bdLinkedList_V__bdReference_VbdDataChunk______QAAXAAPAX_Z(param_2 + 8,local_2c);
+  }
+  __restgprlr_28(puVar1);
+  return;
 }
 
 
@@ -92,15 +99,31 @@ bdUnreliableReceiveWindow::_scalar_deleting_destructor_
 }
 
 
-// 82D28EA8  add  (line unknown)
+// 82D28EA8  ?add@bdUnreliableReceiveWindow@@QAA_NV?$bdReference@VbdDataChunk@@@@@Z  (line unknown)
 
-/* public: bool __cdecl bdUnreliableReceiveWindow::add(class bdReference<class bdDataChunk>) */
-
-bool __thiscall bdUnreliableReceiveWindow::add(void)
+void _add_bdUnreliableReceiveWindow__QAA_NV__bdReference_VbdDataChunk_____Z
+               (undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  int iVar1;
+  undefined2 uVar2;
+  char cVar3;
+  undefined4 *puVar4;
+  undefined4 local_30 [12];
+  
+  iVar1 = __savegprlr_28();
+  puVar4 = (undefined4 *)(iVar1 + 4);
+  uVar2 = _getSequenceNumber_bdDataChunk__QBAGXZ(*(undefined4 *)param_2);
+  __0bdSequenceNumber__QAA_ABV0_II_Z(local_30,puVar4,uVar2,0x10);
+  cVar3 = __ObdSequenceNumber__QBA_NABV0__Z(local_30,puVar4);
+  if (cVar3 != '\0') {
+    _insertAfter___bdLinkedList_V__bdReference_VbdDataChunk______QAAXQAXABV__bdReference_VbdDataChunk_____Z
+              (iVar1 + 8,*(undefined4 *)(iVar1 + 0xc),param_2);
+    *puVar4 = local_30[0];
+  }
+  __1__bdReference_VbdDataChunk____QAA_XZ(param_2);
+  __restgprlr_28(1);
+  return;
 }
 
 

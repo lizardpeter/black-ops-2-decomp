@@ -24,3 +24,40 @@ LAB_82d0a564:
   82D0A578  7D8803A6             mtspr LR,r12
   82D0A57C  EBE1FFF0             ld r31,-0x10(r1)
   82D0A580  4E800020             blr
+
+; 82D0A588  strerror_s  (line unknown)
+  82D0A588  7D8802A6             mfspr r12,LR
+  82D0A58C  4BFF64B1             bl 0x82d00a3c
+  82D0A590  9421FF90             stwu r1,-0x70(r1)
+  82D0A594  7C7E1B78             or r30,r3,r3
+  82D0A598  7C9F2378             or r31,r4,r4
+  82D0A59C  2B030000             cmplwi cr6,r3,0x0
+  82D0A5A0  409A0020             bne cr6,0x82d0a5c0
+LAB_82d0a5a4:
+  82D0A5A4  480000D5             bl 0x82d0a678
+  82D0A5A8  39600016             li r11,0x16
+  82D0A5AC  91630000             stw r11,0x0(r3)
+  82D0A5B0  480048F1             bl 0x82d0eea0
+  82D0A5B4  38600016             li r3,0x16
+LAB_82d0a5b8:
+  82D0A5B8  38210070             addi r1,r1,0x70
+  82D0A5BC  4BFF64D0             b 0x82d00a8c
+LAB_82d0a5c0:
+  82D0A5C0  2B1F0000             cmplwi cr6,r31,0x0
+  82D0A5C4  419AFFE0             beq cr6,0x82d0a5a4
+  82D0A5C8  7CA32B78             or r3,r5,r5
+  82D0A5CC  3BBFFFFF             subi r29,r31,0x1
+  82D0A5D0  4BFFFF61             bl 0x82d0a530
+  82D0A5D4  7C651B78             or r5,r3,r3
+  82D0A5D8  7FE4FB78             or r4,r31,r31
+  82D0A5DC  7FC3F378             or r3,r30,r30
+  82D0A5E0  7FA6EB78             or r6,r29,r29
+  82D0A5E4  4BFFF1B5             bl 0x82d09798
+  82D0A5E8  2C030000             cmpwi r3,0x0
+  82D0A5EC  38600000             li r3,0x0
+  82D0A5F0  4182FFC8             beq 0x82d0a5b8
+  82D0A5F4  38E00000             li r7,0x0
+  82D0A5F8  38C00000             li r6,0x0
+  82D0A5FC  38A00000             li r5,0x0
+  82D0A600  38800000             li r4,0x0
+  82D0A604  48004975             bl 0x82d0ef78

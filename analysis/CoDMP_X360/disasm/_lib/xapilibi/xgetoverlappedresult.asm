@@ -3,3 +3,46 @@
 ; 82B67278  XGetOverlappedResult  (line unknown)
   82B67278  7D8802A6             mfspr r12,LR
   82B6727C  481997C1             bl 0x82d00a3c
+  82B67280  9421FF90             stwu r1,-0x70(r1)
+  82B67284  7C7E1B78             or r30,r3,r3
+  82B67288  7C9D2378             or r29,r4,r4
+  82B6728C  7CBF2B78             or r31,r5,r5
+  82B67290  7DAD6B78             or r13,r13,r13
+  82B67294  817E0000             lwz r11,0x0(r30)
+  82B67298  2B0B03E5             cmplwi cr6,r11,0x3e5
+  82B6729C  409A0058             bne cr6,0x82b672f4
+  82B672A0  2F1F0000             cmpwi cr6,r31,0x0
+  82B672A4  419A001C             beq cr6,0x82b672c0
+  82B672A8  807E000C             lwz r3,0xc(r30)
+  82B672AC  2B030000             cmplwi cr6,r3,0x0
+  82B672B0  419A0010             beq cr6,0x82b672c0
+  82B672B4  3880FFFF             li r4,-0x1
+  82B672B8  48001049             bl 0x82b68300
+  82B672BC  48000008             b 0x82b672c4
+LAB_82b672c0:
+  82B672C0  38600102             li r3,0x102
+LAB_82b672c4:
+  82B672C4  2B030102             cmplwi cr6,r3,0x102
+  82B672C8  409A0010             bne cr6,0x82b672d8
+  82B672CC  7DCE7378             or r14,r14,r14
+  82B672D0  386003E4             li r3,0x3e4
+  82B672D4  48000038             b 0x82b6730c
+LAB_82b672d8:
+  82B672D8  2B030000             cmplwi cr6,r3,0x0
+  82B672DC  419A0018             beq cr6,0x82b672f4
+  82B672E0  480007B1             bl 0x82b67a90
+  82B672E4  7C7F1B78             or r31,r3,r3
+  82B672E8  7DCE7378             or r14,r14,r14
+  82B672EC  7FE3FB78             or r3,r31,r31
+  82B672F0  4800001C             b 0x82b6730c
+LAB_82b672f4:
+  82B672F4  2B1D0000             cmplwi cr6,r29,0x0
+  82B672F8  419A000C             beq cr6,0x82b67304
+  82B672FC  817E0004             lwz r11,0x4(r30)
+  82B67300  917D0000             stw r11,0x0(r29)
+LAB_82b67304:
+  82B67304  7DCE7378             or r14,r14,r14
+  82B67308  807E0000             lwz r3,0x0(r30)
+LAB_82b6730c:
+  82B6730C  38210070             addi r1,r1,0x70
+  82B67310  4819977C             b 0x82d00a8c

@@ -3,6 +3,48 @@
 ; 82C13B08  ?recordMemory@bdMallocMemory@@CAPAXPAUbdMemoryChainElement@1@I_N@Z  (line unknown)
   82C13B08  7D8802A6             mfspr r12,LR
   82C13B0C  480ECF2D             bl 0x82d00a38
+  82C13B10  9421FF80             stwu r1,-0x80(r1)
+  82C13B14  7C7F1B78             or r31,r3,r3
+  82C13B18  7C9D2378             or r29,r4,r4
+  82C13B1C  7CBC2B78             or r28,r5,r5
+  82C13B20  2B030000             cmplwi cr6,r3,0x0
+  82C13B24  419A007C             beq cr6,0x82c13ba0
+  82C13B28  3D6084F1             lis r11,-0x7b0f
+  82C13B2C  3BCB6578             addi r30,r11,0x6578
+  82C13B30  7FC3F378             or r3,r30,r30
+  82C13B34  4BFFF345             bl 0x82c12e78
+  82C13B38  3D6084F1             lis r11,-0x7b0f
+  82C13B3C  3940BDBD             li r10,-0x4243
+  82C13B40  93BF0004             stw r29,0x4(r31)
+  82C13B44  9B9F0008             stb r28,0x8(r31)
+  82C13B48  39200000             li r9,0x0
+  82C13B4C  B15F0000             sth r10,0x0(r31)
+  82C13B50  814B656C             lwz r10,0x656c(r11)
+  82C13B54  913F000C             stw r9,0xc(r31)
+  82C13B58  915F0010             stw r10,0x10(r31)
+  82C13B5C  814B656C             lwz r10,0x656c(r11)
+  82C13B60  2B0A0000             cmplwi cr6,r10,0x0
+  82C13B64  419A0008             beq cr6,0x82c13b6c
+  82C13B68  93EA000C             stw r31,0xc(r10)
+LAB_82c13b6c:
+  82C13B6C  3D2084F1             lis r9,-0x7b0f
+  82C13B70  93EB656C             stw r31,0x656c(r11)
+  82C13B74  3D0084F1             lis r8,-0x7b0f
+  82C13B78  7FC3F378             or r3,r30,r30
+  82C13B7C  81696570             lwz r11,0x6570(r9)
+  82C13B80  81486574             lwz r10,0x6574(r8)
+  82C13B84  7D6BEA14             add r11,r11,r29
+  82C13B88  394A0001             addi r10,r10,0x1
+  82C13B8C  91696570             stw r11,0x6570(r9)
+  82C13B90  91486574             stw r10,0x6574(r8)
+  82C13B94  4BFFF2ED             bl 0x82c12e80
+  82C13B98  387F0014             addi r3,r31,0x14
+  82C13B9C  48000008             b 0x82c13ba4
+LAB_82c13ba0:
+  82C13BA0  38600000             li r3,0x0
+LAB_82c13ba4:
+  82C13BA4  38210080             addi r1,r1,0x80
+  82C13BA8  480ECEE0             b 0x82d00a88
 
 ; 82C13BB0  ?eraseMemory@bdMallocMemory@@CAXPAUbdMemoryChainElement@1@@Z  (line unknown)
   82C13BB0  7D8802A6             mfspr r12,LR
@@ -99,6 +141,31 @@ LAB_82c13ce4:
 ; 82C13CF8  ?reallocate@bdMallocMemory@@SAPAXPAXI@Z  (line unknown)
   82C13CF8  7D8802A6             mfspr r12,LR
   82C13CFC  480ECD41             bl 0x82d00a3c
+  82C13D00  9421FF90             stwu r1,-0x70(r1)
+  82C13D04  7C9E2378             or r30,r4,r4
+  82C13D08  2B030000             cmplwi cr6,r3,0x0
+  82C13D0C  419A0040             beq cr6,0x82c13d4c
+  82C13D10  3BE3FFEC             subi r31,r3,0x14
+  82C13D14  8163FFF0             lwz r11,-0x10(r3)
+  82C13D18  7FE3FB78             or r3,r31,r31
+  82C13D1C  3BAB0014             addi r29,r11,0x14
+  82C13D20  4BFFFE91             bl 0x82c13bb0
+  82C13D24  7FE3FB78             or r3,r31,r31
+  82C13D28  38E00014             li r7,0x14
+  82C13D2C  38C00008             li r6,0x8
+  82C13D30  38BE0014             addi r5,r30,0x14
+  82C13D34  7FA4EB78             or r4,r29,r29
+  82C13D38  480002E9             bl 0x82c14020
+  82C13D3C  38A00000             li r5,0x0
+  82C13D40  7FC4F378             or r4,r30,r30
+  82C13D44  4BFFFDC5             bl 0x82c13b08
+  82C13D48  4800000C             b 0x82c13d54
+LAB_82c13d4c:
+  82C13D4C  7FC3F378             or r3,r30,r30
+  82C13D50  4BFFFF21             bl 0x82c13c70
+LAB_82c13d54:
+  82C13D54  38210070             addi r1,r1,0x70
+  82C13D58  480ECD34             b 0x82d00a8c
 
 ; 82C13D60  ?alignedAllocate@bdMallocMemory@@SAPAXII@Z  (line unknown)
   82C13D60  7D8802A6             mfspr r12,LR
@@ -140,6 +207,34 @@ LAB_82c13dcc:
 ; 82C13DE0  ?alignedReallocate@bdMallocMemory@@SAPAXPAXII@Z  (line unknown)
   82C13DE0  7D8802A6             mfspr r12,LR
   82C13DE4  480ECC55             bl 0x82d00a38
+  82C13DE8  9421FF80             stwu r1,-0x80(r1)
+  82C13DEC  7C9F2378             or r31,r4,r4
+  82C13DF0  7CBC2B78             or r28,r5,r5
+  82C13DF4  2B030000             cmplwi cr6,r3,0x0
+  82C13DF8  419A0034             beq cr6,0x82c13e2c
+  82C13DFC  3BC3FFEC             subi r30,r3,0x14
+  82C13E00  8163FFF0             lwz r11,-0x10(r3)
+  82C13E04  7FC3F378             or r3,r30,r30
+  82C13E08  3BAB0014             addi r29,r11,0x14
+  82C13E0C  4BFFFDA5             bl 0x82c13bb0
+  82C13E10  7FC3F378             or r3,r30,r30
+  82C13E14  38E00014             li r7,0x14
+  82C13E18  7F86E378             or r6,r28,r28
+  82C13E1C  38BF0014             addi r5,r31,0x14
+  82C13E20  7FA4EB78             or r4,r29,r29
+  82C13E24  480001FD             bl 0x82c14020
+  82C13E28  48000014             b 0x82c13e3c
+LAB_82c13e2c:
+  82C13E2C  38A00014             li r5,0x14
+  82C13E30  7F84E378             or r4,r28,r28
+  82C13E34  387F0014             addi r3,r31,0x14
+  82C13E38  48000189             bl 0x82c13fc0
+LAB_82c13e3c:
+  82C13E3C  38A00001             li r5,0x1
+  82C13E40  7FE4FB78             or r4,r31,r31
+  82C13E44  4BFFFCC5             bl 0x82c13b08
+  82C13E48  38210080             addi r1,r1,0x80
+  82C13E4C  480ECC3C             b 0x82d00a88
 
 ; 82C13E50  ?leakCheck@bdMallocMemory@@SAXXZ  (line unknown)
   82C13E50  7D8802A6             mfspr r12,LR

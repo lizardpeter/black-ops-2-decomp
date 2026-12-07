@@ -58,8 +58,31 @@ uint _Cmd_Argc__YAHXZ(void)
 void _Cmd_Argv__YAPBDH_Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined8 in_r0;
+  int iVar1;
+  uint *puVar2;
+  char cVar3;
+  
+  iVar1 = __savegprlr_29();
+  puVar2 = (uint *)_Cmd_Args__YAPAUCmdArgs__XZ();
+  if ((7 < *puVar2) &&
+     (cVar3 = Assert_MyHandler(0xffffffff82009ac0,0xe1,0,0xffffffff82009afc,0xffffffff82009b30,
+                               *puVar2,8), cVar3 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if ((iVar1 < 0) &&
+     (cVar3 = Assert_MyHandler(0xffffffff82009ac0,0xe2,0,0xffffffff82009b74,0xffffffff82009b88,iVar1
+                              ), cVar3 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if (iVar1 < *(int *)((int)(((ulonglong)*puVar2 + 0x21 & 0xffffffff) << 2) + (int)puVar2)) {
+    __restgprlr_29(*(undefined4 *)
+                    (*(int *)((int)(((ulonglong)*puVar2 + 0x29 & 0xffffffff) << 2) + (int)puVar2) +
+                    iVar1 * 4));
+    return;
+  }
+  __restgprlr_29(0xffffffff8225c6da);
+  return;
 }
 
 
@@ -109,12 +132,44 @@ void _CG_Viewpos_f__YAXXZ(void)
 
 
 // 822E1300  ?CG_CloseScoreboard@@YAXW4LocalClientNum_t@@@Z  (line unknown)
+// global LUI_luaVM 84d40800 HighGlobal lua_State * (4)
 
 void _CG_CloseScoreboard__YAXW4LocalClientNum_t___Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  lua_State *plVar1;
+  undefined8 uVar2;
+  int iVar5;
+  undefined8 uVar3;
+  undefined8 uVar4;
+  char cVar6;
+  
+  uVar2 = __savegprlr_28();
+  iVar5 = _CG_IsScoreboardDisplayed__YAHW4LocalClientNum_t___Z();
+  if (iVar5 != 0) {
+    iVar5 = _CG_GetLocalClientGlobals__YAPAUcg_t__W4LocalClientNum_t___Z(uVar2);
+    *(undefined4 *)(iVar5 + 0x6959c) = 0xffffffff;
+    *(undefined4 *)(iVar5 + 0x69598) = *(undefined4 *)(iVar5 + 0x4808c);
+    *(undefined4 *)(iVar5 + 0x695a8) = 0;
+  }
+  uVar3 = _Com_LocalClient_GetControllerIndex__YA_AW4ControllerIndex_t__W4LocalClientNum_t___Z
+                    (uVar2);
+  plVar1 = LUI::LUI_luaVM;
+  uVar4 = _LUI_CoD_GetRootNameForController_LUI__YAPBDW4ControllerIndex_t___Z();
+  cVar6 = _LUI_BeginEvent_LUI__YA_NPBD0PAUlua_State___Z(uVar4,0xffffffff82009c14,plVar1);
+  plVar1 = LUI::LUI_luaVM;
+  if (cVar6 != '\0') {
+    uVar4 = _CG_ScriptMainMenu__YAPBDW4LocalClientNum_t___Z(uVar2);
+    _LUI_SetTableString_LUI__YAXPBD0PAUlua_State___Z(0xffffffff82009c08,uVar4,plVar1);
+    _LUI_SetTableInt_LUI__YAXPBDHPAUlua_State___Z(0xffffffff82009bfc,uVar3,LUI::LUI_luaVM);
+    _LUI_EndEvent_LUI__YAXPAUlua_State___Z(LUI::LUI_luaVM);
+  }
+  iVar5 = _UI_GetActiveMenu__YA_AW4uiMenuCommand_t__W4LocalClientNum_t___Z(uVar2);
+  if (iVar5 == 8) {
+    _UI_SetActiveMenu__YAHW4LocalClientNum_t__H_Z(uVar2,0);
+  }
+  __restgprlr_28();
+  return;
 }
 
 
@@ -223,8 +278,46 @@ void _CG_ToggleScores__YAXW4LocalClientNum_t___Z(undefined8 param_1)
 void _CG_ShellShock_f__YAXXZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  undefined8 uVar1;
+  int iVar2;
+  char *_String;
+  bool bVar3;
+  double dVar4;
+  
   __savegprlr_29();
+  uVar1 = _Cmd_LocalClientNum__YA_AW4LocalClientNum_t__XZ();
+  iVar2 = _CG_GetLocalClientGlobals__YAPAUcg_t__W4LocalClientNum_t___Z();
+  if (iVar2 == 0) {
+    bVar3 = false;
+  }
+  else {
+    bVar3 = *(int *)(iVar2 + 0x28) != 0;
+  }
+  if (bVar3) {
+    iVar2 = _Cmd_Argc__YAHXZ();
+    if (iVar2 != 2) {
+      if (iVar2 != 3) {
+        _Com_Printf__YAXHPBDZZ(0,0xffffffff82009c2c);
+        __restgprlr_29();
+        return;
+      }
+      _Cmd_Argv__YAPBDH_Z(2);
+      iVar2 = _BG_LoadShellShockDvars__YAHPBD_Z();
+      if (iVar2 == 0) goto LAB_822e1728;
+    }
+    _String = (char *)_Cmd_Argv__YAPBDH_Z(1);
+    dVar4 = atof(_String);
+    dVar4 = floor((double)((float)dVar4 * 1000.0 + 0.5));
+    iVar2 = _CG_GetLocalClientGlobals__YAPAUcg_t__W4LocalClientNum_t___Z(uVar1);
+    _CG_GetLocalClientStaticGlobals__YAPAUcgs_t__W4LocalClientNum_t___Z(uVar1);
+    _BG_GetShellshockParms__YAPAUshellshock_parms_t__H_Z(0);
+    _BG_SetShellShockParmsFromDvars__YAXPAUshellshock_parms_t___Z();
+    *(int *)(iVar2 + 0x698e4) = (int)dVar4;
+    *(undefined4 *)(iVar2 + 0x698e0) = *(undefined4 *)(iVar2 + 0x4808c);
+  }
+LAB_822e1728:
+  __restgprlr_29();
+  return;
 }
 
 
@@ -702,12 +795,9 @@ void _CG_ToggleScores_f__YAXXZ(void)
 }
 
 
-// 822E1B70  CG_InitConsoleCommandsProject  (line unknown)
+// 822E1B70  ?CG_InitConsoleCommandsProject@@YAXXZ  (line unknown)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* void __cdecl CG_InitConsoleCommandsProject(void) */
-
-void CG_InitConsoleCommandsProject(void)
+void _CG_InitConsoleCommandsProject__YAXXZ(void)
 
 {
   _Cmd_AddCommandInternal__YAXPBDP6AXXZPAUcmd_function_s___Z

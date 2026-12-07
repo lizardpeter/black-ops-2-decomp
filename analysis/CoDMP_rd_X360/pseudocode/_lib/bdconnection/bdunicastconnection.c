@@ -2589,8 +2589,17 @@ void _enqueue___bdQueue_VbdControlChunkStore_bdUnicastConnection____QAAXABVbdCon
 void _dequeue___bdQueue_VbdControlChunkStore_bdUnicastConnection____QAAXXZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  undefined4 uVar2;
+  longlong lVar1;
+  
+  uVar2 = __savegprlr_28();
+  lVar1 = _getSize___bdQueue_VbdControlChunkStore_bdUnicastConnection____QBAIXZ(uVar2);
+  _bdHandleAssert__YAX_NQBD11I1ZZ
+            (-(lVar1 != 0) & 1,0xffffffff822894b0,0xffffffff822894c0,0xffffffff822e4e90,0x14,
+             0xffffffff82289528);
+  _removeHead___bdLinkedList_VbdControlChunkStore_bdUnicastConnection____QAAXXZ(uVar2);
+  __restgprlr_28();
+  return;
 }
 
 
@@ -2600,8 +2609,18 @@ void _peek___bdQueue_VbdControlChunkStore_bdUnicastConnection____QAAAAVbdControl
                (void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  undefined4 uVar2;
+  longlong lVar1;
+  
+  uVar2 = __savegprlr_28();
+  lVar1 = _getSize___bdQueue_VbdControlChunkStore_bdUnicastConnection____QBAIXZ(uVar2);
+  _bdHandleAssert__YAX_NQBD11I1ZZ
+            (-(lVar1 != 0) & 1,0xffffffff822894b0,0xffffffff822894c0,0xffffffff822e4ed4,0x1b,
+             0xffffffff82289588);
+  _getHead___bdLinkedList_VbdControlChunkStore_bdUnicastConnection____QAAAAVbdControlChunkStore_bdUnicastConnection__XZ
+            (uVar2);
+  __restgprlr_28();
+  return;
 }
 
 
@@ -3439,23 +3458,19 @@ void _clear___bdLinkedList_VbdControlChunkStore_bdUnicastConnection____QAAXXZ(in
 }
 
 
-// 833E2B08  getHead  (line unknown)
+// 833E2B08  ?getHead@?$bdLinkedList@VbdControlChunkStore@bdUnicastConnection@@@@QAAAAVbdControlChunkStore@bdUnicastConnection@@XZ  (line unknown)
 
-/* public: class bdUnicastConnection::bdControlChunkStore & __cdecl bdLinkedList<class
-   bdUnicastConnection::bdControlChunkStore>::getHead(void) */
-
-bdControlChunkStore * __thiscall
-bdLinkedList<bdUnicastConnection::bdControlChunkStore>::getHead
-          (bdLinkedList<bdUnicastConnection::bdControlChunkStore> *this)
+int _getHead___bdLinkedList_VbdControlChunkStore_bdUnicastConnection____QAAAAVbdControlChunkStore_bdUnicastConnection__XZ
+              (int *param_1)
 
 {
-  bdLinkedList<bdUnicastConnection::bdControlChunkStore> *pbStack00000014;
+  int *piStack00000014;
   
-  pbStack00000014 = this;
+  piStack00000014 = param_1;
   _bdHandleAssert__YAX_NQBD11I1ZZ
-            (*(int *)this != 0,0xffffffff82284b98,0xffffffff82284bac,0xffffffff822e4f18,0x37,
+            (*param_1 != 0,0xffffffff82284b98,0xffffffff82284bac,0xffffffff822e4f18,0x37,
              0xffffffff82284c28);
-  return *(bdControlChunkStore **)pbStack00000014;
+  return *piStack00000014;
 }
 
 

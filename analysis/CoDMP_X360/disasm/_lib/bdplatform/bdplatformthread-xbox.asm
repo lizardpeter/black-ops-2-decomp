@@ -42,7 +42,7 @@ LAB_82d2e784:
   82D2E794  EBE1FFF0             ld r31,-0x10(r1)
   82D2E798  4E800020             blr
 
-; 82D2E7A0  startThread  (line unknown)
+; 82D2E7A0  ?startThread@bdPlatformThread@@SA_NAAPAXPAXI@Z  (line unknown)
   82D2E7A0  7D8802A6             mfspr r12,LR
   82D2E7A4  9181FFF8             stw r12,-0x8(r1)
   82D2E7A8  FBC1FFE8             std r30,-0x18(r1)

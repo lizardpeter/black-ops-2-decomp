@@ -332,18 +332,16 @@ void _R_AddDebugBox__YAXPAUDebugGlobals__ABTvec3_t__1ABTvec4_t___Z
 }
 
 
-// 83300948  R_AddDebugFrustum  (line unknown)
+// 83300948  ?R_AddDebugFrustum@@YAXPBUGfxViewParms@@@Z  (line unknown)
 // global __security_cookie 834f0250 HighGlobal uintptr_t (4)
 // global frontEndDataOut 85866200 HighGlobal GfxBackEndData * (4)
 
-/* void __cdecl R_AddDebugFrustum(struct GfxViewParms const *) */
-
-void R_AddDebugFrustum(GfxViewParms *param_1)
+void _R_AddDebugFrustum__YAXPBUGfxViewParms___Z(uint param_1)
 
 {
   undefined8 in_r0;
   char cVar1;
-  GfxViewParms *pGStack00000014;
+  uint uStack00000014;
   undefined1 local_3a0 [4];
   undefined4 uStack_39c;
   undefined4 uStack_398;
@@ -364,17 +362,17 @@ void R_AddDebugFrustum(GfxViewParms *param_1)
   uint uStack_35c;
   uint uStack_358;
   uint uStack_354;
-  vec4_t avStack_350 [16];
-  vec4_t avStack_340 [16];
-  vec4_t avStack_330 [16];
+  undefined1 auStack_350 [16];
+  undefined1 auStack_340 [16];
+  undefined1 auStack_330 [16];
   undefined1 local_320 [4];
   undefined4 uStack_31c;
   undefined4 uStack_318;
   undefined4 uStack_314;
   undefined1 auStack_310 [64];
-  vec4_t avStack_2d0 [16];
-  vec4_t avStack_2c0 [16];
-  vec4_t avStack_2b0 [16];
+  undefined1 auStack_2d0 [16];
+  undefined1 auStack_2c0 [16];
+  undefined1 auStack_2b0 [16];
   uint local_2a0;
   uint uStack_29c;
   uint uStack_298;
@@ -388,13 +386,13 @@ void R_AddDebugFrustum(GfxViewParms *param_1)
   uint uStack_23c;
   uint uStack_238;
   uint uStack_234;
-  vec4_t avStack_230 [16];
+  undefined1 auStack_230 [16];
   uint local_220;
   uint uStack_21c;
   uint uStack_218;
   uint uStack_214;
-  vec4_t avStack_210 [16];
-  vec4_t avStack_200 [16];
+  undefined1 auStack_210 [16];
+  undefined1 auStack_200 [16];
   undefined1 local_1f0 [4];
   undefined4 uStack_1ec;
   undefined4 uStack_1e8;
@@ -415,16 +413,16 @@ void R_AddDebugFrustum(GfxViewParms *param_1)
   undefined4 uStack_1ac;
   undefined4 uStack_1a8;
   undefined4 uStack_1a4;
-  vec4_t avStack_1a0 [16];
+  undefined1 auStack_1a0 [16];
   undefined1 local_190 [4];
   undefined4 uStack_18c;
   undefined4 uStack_188;
   undefined4 uStack_184;
-  vec4_t avStack_180 [16];
-  vec4_t avStack_170 [16];
-  vec4_t avStack_160 [16];
-  vec4_t avStack_150 [16];
-  vec4_t avStack_140 [16];
+  undefined1 auStack_180 [16];
+  undefined1 auStack_170 [16];
+  undefined1 auStack_160 [16];
+  undefined1 auStack_150 [16];
+  undefined1 auStack_140 [16];
   undefined1 local_130 [4];
   undefined4 uStack_12c;
   undefined4 uStack_128;
@@ -434,7 +432,7 @@ void R_AddDebugFrustum(GfxViewParms *param_1)
   uint uStack_dc;
   uint uStack_d8;
   uint uStack_d4;
-  vec4_t avStack_d0 [48];
+  undefined1 auStack_d0 [48];
   uint local_a0;
   uint local_9c;
   uint local_98;
@@ -474,9 +472,9 @@ void R_AddDebugFrustum(GfxViewParms *param_1)
   uintptr_t local_10;
   
   local_10 = __security_cookie;
-  pGStack00000014 = param_1;
+  uStack00000014 = param_1;
   XMemCpy(auStack_310,param_1,0x40);
-  _MatrixInverse44__YAXQBTvec4_t__QAT1__Z(ZEXT48(pGStack00000014) + 0x40,auStack_120);
+  _MatrixInverse44__YAXQBTvec4_t__QAT1__Z((ulonglong)uStack00000014 + 0x40,auStack_120);
   _MatrixInverse44__YAXQBTvec4_t__QAT1__Z(auStack_310,auStack_290);
   uStack_12c = 0x3f800000;
   uStack_128 = 0x358637bd;
@@ -502,33 +500,33 @@ void R_AddDebugFrustum(GfxViewParms *param_1)
   uStack_1ec = 0xbf800000;
   uStack_1e8 = 0x3f800000;
   uStack_1e4 = 0x3f800000;
-  _MatrixTransformVector44__YAXABTvec4_t__QBT1_AAT1__Z(local_130,auStack_120,avStack_2b0);
-  _MatrixTransformVector44__YAXABTvec4_t__QBT1_AAT1__Z(local_320,auStack_120,avStack_1a0);
-  _MatrixTransformVector44__YAXABTvec4_t__QBT1_AAT1__Z(local_1e0,auStack_120,avStack_140);
-  _MatrixTransformVector44__YAXABTvec4_t__QBT1_AAT1__Z(local_380,auStack_120,avStack_2d0);
-  _MatrixTransformVector44__YAXABTvec4_t__QBT1_AAT1__Z(local_390,auStack_120,avStack_330);
-  _MatrixTransformVector44__YAXABTvec4_t__QBT1_AAT1__Z(local_190,auStack_120,avStack_d0);
-  _MatrixTransformVector44__YAXABTvec4_t__QBT1_AAT1__Z(local_3a0,auStack_120,avStack_200);
-  _MatrixTransformVector44__YAXABTvec4_t__QBT1_AAT1__Z(local_1f0,auStack_120,avStack_150);
-  Vec4DivideByWUnsafe(avStack_2b0,avStack_160);
-  Vec4DivideByWUnsafe(avStack_1a0,avStack_340);
-  Vec4DivideByWUnsafe(avStack_140,avStack_180);
-  Vec4DivideByWUnsafe(avStack_2d0,avStack_210);
-  Vec4DivideByWUnsafe(avStack_330,avStack_170);
-  Vec4DivideByWUnsafe(avStack_d0,avStack_350);
-  Vec4DivideByWUnsafe(avStack_200,avStack_2c0);
-  Vec4DivideByWUnsafe(avStack_150,avStack_230);
+  _MatrixTransformVector44__YAXABTvec4_t__QBT1_AAT1__Z(local_130,auStack_120,auStack_2b0);
+  _MatrixTransformVector44__YAXABTvec4_t__QBT1_AAT1__Z(local_320,auStack_120,auStack_1a0);
+  _MatrixTransformVector44__YAXABTvec4_t__QBT1_AAT1__Z(local_1e0,auStack_120,auStack_140);
+  _MatrixTransformVector44__YAXABTvec4_t__QBT1_AAT1__Z(local_380,auStack_120,auStack_2d0);
+  _MatrixTransformVector44__YAXABTvec4_t__QBT1_AAT1__Z(local_390,auStack_120,auStack_330);
+  _MatrixTransformVector44__YAXABTvec4_t__QBT1_AAT1__Z(local_190,auStack_120,auStack_d0);
+  _MatrixTransformVector44__YAXABTvec4_t__QBT1_AAT1__Z(local_3a0,auStack_120,auStack_200);
+  _MatrixTransformVector44__YAXABTvec4_t__QBT1_AAT1__Z(local_1f0,auStack_120,auStack_150);
+  _Vec4DivideByWUnsafe__YAXABTvec4_t__AAT1__Z(auStack_2b0,auStack_160);
+  _Vec4DivideByWUnsafe__YAXABTvec4_t__AAT1__Z(auStack_1a0,auStack_340);
+  _Vec4DivideByWUnsafe__YAXABTvec4_t__AAT1__Z(auStack_140,auStack_180);
+  _Vec4DivideByWUnsafe__YAXABTvec4_t__AAT1__Z(auStack_2d0,auStack_210);
+  _Vec4DivideByWUnsafe__YAXABTvec4_t__AAT1__Z(auStack_330,auStack_170);
+  _Vec4DivideByWUnsafe__YAXABTvec4_t__AAT1__Z(auStack_d0,auStack_350);
+  _Vec4DivideByWUnsafe__YAXABTvec4_t__AAT1__Z(auStack_200,auStack_2c0);
+  _Vec4DivideByWUnsafe__YAXABTvec4_t__AAT1__Z(auStack_150,auStack_230);
   uStack_1ac = 0;
   uStack_1a8 = 0;
   uStack_1a4 = 0x3f800000;
-  _MatrixTransformVector44__YAXABTvec4_t__QBT1_AAT1__Z(avStack_160,auStack_290,&local_2a0);
-  _MatrixTransformVector44__YAXABTvec4_t__QBT1_AAT1__Z(avStack_340,auStack_290,&local_1c0);
-  _MatrixTransformVector44__YAXABTvec4_t__QBT1_AAT1__Z(avStack_180,auStack_290,&local_240);
-  _MatrixTransformVector44__YAXABTvec4_t__QBT1_AAT1__Z(avStack_210,auStack_290,&local_370);
-  _MatrixTransformVector44__YAXABTvec4_t__QBT1_AAT1__Z(avStack_170,auStack_290,&local_360);
-  _MatrixTransformVector44__YAXABTvec4_t__QBT1_AAT1__Z(avStack_350,auStack_290,&local_1d0);
-  _MatrixTransformVector44__YAXABTvec4_t__QBT1_AAT1__Z(avStack_2c0,auStack_290,&local_250);
-  _MatrixTransformVector44__YAXABTvec4_t__QBT1_AAT1__Z(avStack_230,auStack_290,&local_220);
+  _MatrixTransformVector44__YAXABTvec4_t__QBT1_AAT1__Z(auStack_160,auStack_290,&local_2a0);
+  _MatrixTransformVector44__YAXABTvec4_t__QBT1_AAT1__Z(auStack_340,auStack_290,&local_1c0);
+  _MatrixTransformVector44__YAXABTvec4_t__QBT1_AAT1__Z(auStack_180,auStack_290,&local_240);
+  _MatrixTransformVector44__YAXABTvec4_t__QBT1_AAT1__Z(auStack_210,auStack_290,&local_370);
+  _MatrixTransformVector44__YAXABTvec4_t__QBT1_AAT1__Z(auStack_170,auStack_290,&local_360);
+  _MatrixTransformVector44__YAXABTvec4_t__QBT1_AAT1__Z(auStack_350,auStack_290,&local_1d0);
+  _MatrixTransformVector44__YAXABTvec4_t__QBT1_AAT1__Z(auStack_2c0,auStack_290,&local_250);
+  _MatrixTransformVector44__YAXABTvec4_t__QBT1_AAT1__Z(auStack_230,auStack_290,&local_220);
   _MatrixTransformVector44__YAXABTvec4_t__QBT1_AAT1__Z(local_1b0,auStack_290,&local_e0);
   local_a0 = local_2a0;
   if ((uint)LZCOUNT(0x7f800000 - (local_2a0 & 0x7f800000)) >> 5 == 0) {
@@ -1118,20 +1116,18 @@ void _R_AddPlume__YAXABTvec3_t__H0H_Z
 }
 
 
-// 83302558  Vec4DivideByWUnsafe  (line unknown)
+// 83302558  ?Vec4DivideByWUnsafe@@YAXABTvec4_t@@AAT1@@Z  (line unknown)
 
-/* void __cdecl Vec4DivideByWUnsafe(union vec4_t const &,union vec4_t &) */
-
-void Vec4DivideByWUnsafe(vec4_t *param_1,vec4_t *param_2)
+void _Vec4DivideByWUnsafe__YAXABTvec4_t__AAT1__Z(float *param_1,float *param_2)
 
 {
   float fVar1;
   
-  fVar1 = 1.0 / *(float *)(param_1 + 0xc);
-  *(float *)param_2 = *(float *)param_1 * fVar1;
-  *(float *)(param_2 + 4) = *(float *)(param_1 + 4) * fVar1;
-  *(float *)(param_2 + 8) = *(float *)(param_1 + 8) * fVar1;
-  *(undefined4 *)(param_2 + 0xc) = 0x3f800000;
+  fVar1 = 1.0 / param_1[3];
+  *param_2 = *param_1 * fVar1;
+  param_2[1] = param_1[1] * fVar1;
+  param_2[2] = param_1[2] * fVar1;
+  param_2[3] = 1.0;
   return;
 }
 

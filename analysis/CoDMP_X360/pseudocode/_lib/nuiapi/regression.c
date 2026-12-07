@@ -2,11 +2,35 @@
 
 // 82AD5148  ?REGRESSION_CreateFeatureVector@Gesture@@YAHIPAPAUtagClassificationFeatureVector@1@@Z  (line unknown)
 
-void _REGRESSION_CreateFeatureVector_Gesture__YAHIPAPAUtagClassificationFeatureVector_1__Z(void)
+void _REGRESSION_CreateFeatureVector_Gesture__YAHIPAPAUtagClassificationFeatureVector_1__Z
+               (undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  int iVar2;
+  int *_Dst;
+  undefined8 uVar1;
+  size_t _Size;
+  
+  iVar2 = __savegprlr_28();
+  if (((param_2 & 0xffffffff) == 0) || (iVar2 == 0)) {
+    uVar1 = 2;
+  }
+  else {
+    _Size = (iVar2 + 2) * 4;
+    _Dst = (int *)XMemAlloc(_Size,0x209c0000);
+    if (_Dst == (int *)0x0) {
+      uVar1 = 3;
+    }
+    else {
+      memset(_Dst,0,_Size);
+      *_Dst = iVar2;
+      uVar1 = 0;
+      _Dst[1] = (int)(_Dst + 2);
+      *(undefined4 *)param_2 = _Dst;
+    }
+  }
+  __restgprlr_28(uVar1);
+  return;
 }
 
 

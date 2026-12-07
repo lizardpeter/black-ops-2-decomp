@@ -300,21 +300,61 @@ longlong WebM_OSGetUS(void)
 
 
 // 829C5BF0  ?WebM_GetStatusMsg@@YAXPADH@Z  (line unknown)
+// global sv_mapname 84715248 HighGlobal dvar_t * (4)
+// global g_gametype 840216f8 HighGlobal dvar_t * (4)
 
 void _WebM_GetStatusMsg__YAXPADH_Z(undefined4 param_1,undefined4 param_2)
 
 {
+  char cVar1;
+  undefined8 uVar2;
+  undefined8 uVar3;
   undefined4 uStack00000014;
   undefined4 uStack0000001c;
-  char acStack_d0 [172];
+  undefined4 local_e0 [4];
+  char acStack_d0 [128];
+  char cStack_50;
+  undefined1 auStack_4f [39];
+  undefined4 *local_28;
   char *local_24;
+  char *local_20;
+  char *local_1c;
+  char *local_18;
+  char *local_14;
   
   local_24 = acStack_d0;
   builtin_strncpy(acStack_d0,"unknown-name",0xd);
   uStack00000014 = param_1;
   uStack0000001c = param_2;
-                    /* WARNING: Subroutine does not return */
   memset(acStack_d0 + 0xd,0,0x73);
+  local_e0[0] = 0x80;
+  DmGetXboxName(acStack_d0,local_e0);
+  local_1c = (char *)_Dvar_GetString__YAPBDPBUdvar_t___Z(sv_mapname);
+  local_20 = local_1c;
+  do {
+    cVar1 = *local_20;
+    local_20 = local_20 + 1;
+  } while (cVar1 != '\0');
+  local_18 = local_20 + (-1 - (int)local_1c);
+  if (local_18 == (char *)0x0) {
+    _Com_sprintf__YAHPADHPBDZZ(uStack00000014,uStack0000001c,0xffffffff82002b2c,acStack_d0);
+  }
+  else {
+    local_14 = &cStack_50;
+    cStack_50 = '\0';
+    memset(auStack_4f,0,0x25);
+    local_28 = (undefined4 *)_CG_GetLocalClientGlobals__YAPAUcg_t__W4LocalClientNum_t___Z(0);
+    if (local_28 != (undefined4 *)0x0) {
+      _CL_GetClientName__YAHW4LocalClientNum_t__HPADH_N_Z(0,*local_28,&cStack_50,0x26,1);
+    }
+    uVar2 = _Dvar_GetString__YAPBDPBUdvar_t___Z(g_gametype);
+    uVar2 = _UI_GetGameTypeDisplayName__YAPBDPBD0_Z(uVar2,0);
+    _Dvar_GetString__YAPBDPBUdvar_t___Z(sv_mapname);
+    uVar3 = _UI_GetMapDisplayName__YAPBDPBD_Z();
+    _Com_sprintf__YAHPADHPBDZZ
+              (uStack00000014,uStack0000001c,0xffffffff820f0028,acStack_d0,&cStack_50,uVar3,uVar2);
+  }
+  return;
 }
 
 

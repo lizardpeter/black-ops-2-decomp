@@ -1964,22 +1964,19 @@ void _BG_GetADSDofStartEnd__YAXTWeapon__PAM1_Z
 }
 
 
-// 82E32040  BG_FireSound  (line unknown)
+// 82E32040  ?BG_FireSound@@YAITWeapon@@@Z  (line unknown)
 
-/* unsigned int __cdecl BG_FireSound(union Weapon) */
-
-uint BG_FireSound(undefined4 param_1)
+void _BG_FireSound__YAITWeapon___Z(undefined4 param_1)
 
 {
   int iVar1;
-  uint uVar2;
   undefined4 uStack00000014;
   
   uStack00000014 = param_1;
   iVar1 = _BG_GetWeaponVariantDef__YAPBUWeaponVariantDef__TWeapon___Z(param_1);
-  uVar2 = _BG_GetOverriddenSound__YAITWeapon__PBUWeaponVariantDef__W4eAttachmentOverrideSounds__PBD_Z
-                    (uStack00000014,iVar1,0,*(undefined4 *)(*(int *)(iVar1 + 8) + 0xb0));
-  return uVar2;
+  _BG_GetOverriddenSound__YAITWeapon__PBUWeaponVariantDef__W4eAttachmentOverrideSounds__PBD_Z
+            (uStack00000014,iVar1,0,*(undefined4 *)(*(int *)(iVar1 + 8) + 0xb0));
+  return;
 }
 
 

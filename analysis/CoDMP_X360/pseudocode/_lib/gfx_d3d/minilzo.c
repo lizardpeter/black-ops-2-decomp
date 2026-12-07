@@ -34,10 +34,3855 @@ void __lzopro_lzo_init_v2(void)
 
 // 82CBF8C8  ?lzopro_lzo1x_1_11_compress_core@@YAKPBEKPAEPAKPAX@Z  (line unknown)
 
-void _lzopro_lzo1x_1_11_compress_core__YAKPBEKPAEPAKPAX_Z(void)
+void _lzopro_lzo1x_1_11_compress_core__YAKPBEKPAEPAKPAX_Z
+               (undefined8 param_1,longlong param_2,longlong param_3,int *param_4,int param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_22();
+  ushort uVar1;
+  short *psVar2;
+  ulonglong uVar3;
+  ulonglong uVar4;
+  char cVar5;
+  byte bVar6;
+  ulonglong uVar7;
+  int iVar9;
+  longlong lVar8;
+  byte *pbVar10;
+  ulonglong uVar11;
+  ulonglong uVar12;
+  ulonglong uVar13;
+  ulonglong uVar14;
+  char *pcVar15;
+  ulonglong uVar16;
+  undefined4 *puVar17;
+  longlong lVar18;
+  short *psVar19;
+  
+  uVar3 = __savegprlr_22();
+  uVar16 = uVar3 + param_2;
+  uVar12 = uVar3 + 3;
+  lVar8 = param_3;
+  uVar14 = uVar3;
+  do {
+    iVar9 = (int)lVar8;
+    if (0x11 < (uVar12 - uVar14 & 0xffffffff)) {
+      if (0x1e < (uVar12 - uVar14 & 0xffffffff)) {
+        uVar12 = uVar12 + 1;
+      }
+      uVar12 = uVar12 + 1;
+    }
+    uVar13 = uVar12 + 1;
+    if ((uVar16 - 0xd & 0xffffffff) <= (uVar13 & 0xffffffff)) {
+LAB_82cbfc7c:
+      *param_4 = iVar9 - (int)param_3;
+      __restgprlr_22(uVar16 - uVar14);
+      return;
+    }
+    uVar11 = uVar13 & 0xffff;
+    uVar4 = (((ulonglong)*(byte *)((int)uVar12 + 2) ^ (ulonglong)*(byte *)((int)uVar12 + 3) << 5) <<
+             3 ^ (ulonglong)*(byte *)uVar13) * 0x21 >> 5 & 0xfff;
+    iVar9 = (int)(uVar4 << 1);
+    uVar1 = *(ushort *)(iVar9 + param_5);
+    *(short *)(iVar9 + param_5) = (short)uVar13;
+    uVar7 = uVar11 - uVar1;
+    uVar12 = uVar13;
+    while (((uVar7 = uVar7 & 0xffff, uVar7 != 0 && (uVar7 < 0xc000)) &&
+           (uVar7 <= (uVar12 - uVar3 & 0xffffffff)))) {
+      lVar18 = uVar12 - uVar7;
+      psVar2 = (short *)uVar12;
+      if ((0x800 < uVar7) && (*(char *)((int)lVar18 + 3) != *(char *)((int)psVar2 + 3))) {
+        iVar9 = (int)((uVar4 ^ 0xfff) << 1);
+        uVar1 = *(ushort *)(iVar9 + param_5);
+        *(short *)(iVar9 + param_5) = (short)uVar11;
+        uVar7 = uVar11 - uVar1 & 0xffff;
+        if (((uVar7 == 0) || ((0xbfff < uVar7 || ((uVar12 - uVar3 & 0xffffffff) < uVar7)))) ||
+           ((lVar18 = uVar12 - uVar7, 0x800 < uVar7 &&
+            (*(char *)((int)lVar18 + 3) != *(char *)((int)psVar2 + 3))))) break;
+      }
+      psVar19 = (short *)lVar18;
+      if ((*psVar19 != *psVar2) || (*(char *)(psVar19 + 1) != *(char *)(psVar2 + 1))) break;
+      uVar11 = uVar12 - uVar14;
+      uVar13 = uVar14;
+      if (uVar11 != 0) {
+        uVar13 = uVar12;
+        if ((uVar11 & 0xffffffff) < 4) {
+          puVar17 = (undefined4 *)lVar8;
+          *(byte *)((int)puVar17 + -2) = *(byte *)((int)puVar17 + -2) | (byte)uVar11;
+          *puVar17 = *(undefined4 *)uVar14;
+          lVar8 = uVar11 + lVar8;
+        }
+        else {
+          if ((uVar11 & 0xffffffff) < 0x13) {
+            cVar5 = (byte)uVar11 - 3;
+          }
+          else {
+            uVar11 = uVar11 + 0xed;
+            do {
+              uVar11 = uVar11 - 0xff;
+              *(undefined1 *)lVar8 = 0;
+              lVar8 = lVar8 + 1;
+            } while (0xff < (uVar11 & 0xffffffff));
+            cVar5 = (char)uVar11;
+          }
+          *(char *)lVar8 = cVar5;
+          lVar8 = lVar8 + 1;
+          do {
+            puVar17 = (undefined4 *)uVar14;
+            uVar14 = uVar14 + 4;
+            *(undefined4 *)lVar8 = *puVar17;
+            lVar8 = lVar8 + 4;
+          } while ((uVar14 & 0xffffffff) < (uVar12 & 0xffffffff));
+          lVar8 = (uVar12 - uVar14) + lVar8;
+        }
+      }
+      uVar14 = uVar12 + 4;
+      pbVar10 = (byte *)lVar8;
+      if (((((*(char *)((int)psVar19 + 3) == *(char *)((int)psVar2 + 3)) &&
+            (pcVar15 = (char *)uVar14, uVar14 = uVar12 + 5, *(char *)(psVar19 + 2) == *pcVar15)) &&
+           (pcVar15 = (char *)uVar14, uVar14 = uVar12 + 6, *(char *)((int)psVar19 + 5) == *pcVar15))
+          && ((pcVar15 = (char *)uVar14, uVar14 = uVar12 + 7, *(char *)(psVar19 + 3) == *pcVar15 &&
+              (pcVar15 = (char *)uVar14, uVar14 = uVar12 + 8,
+              *(char *)((int)psVar19 + 7) == *pcVar15)))) &&
+         (pcVar15 = (char *)uVar14, uVar14 = uVar12 + 9, *(char *)(psVar19 + 4) == *pcVar15)) {
+        lVar18 = lVar18 + 9;
+        if ((uVar14 & 0xffffffff) < (uVar16 & 0xffffffff)) {
+          do {
+            if (*(char *)lVar18 != *(char *)uVar14) break;
+            uVar14 = uVar14 + 1;
+            lVar18 = lVar18 + 1;
+          } while ((uVar14 & 0xffffffff) < (uVar16 & 0xffffffff));
+        }
+        uVar13 = uVar14 - uVar13;
+        if (uVar7 < 0x4001) {
+          uVar12 = uVar7 - 1;
+          if ((uVar13 & 0xffffffff) < 0x22) {
+            bVar6 = (char)uVar13 - 2U | 0x20;
+          }
+          else {
+            *pbVar10 = 0x20;
+            uVar13 = uVar13 - 0x21;
+LAB_82cbfb70:
+            lVar8 = lVar8 + 1;
+            if (0xff < (uVar13 & 0xffffffff)) {
+              lVar18 = (uVar13 - 0x100 & 0xffffffff) / 0xff + 1;
+              do {
+                *(undefined1 *)lVar8 = 0;
+                uVar13 = uVar13 - 0xff;
+                lVar8 = lVar8 + 1;
+                lVar18 = lVar18 + -1;
+              } while (lVar18 != 0);
+            }
+            bVar6 = (byte)uVar13;
+          }
+        }
+        else {
+          uVar12 = uVar7 - 0x4000;
+          if (9 < (uVar13 & 0xffffffff)) {
+            uVar13 = uVar13 - 9;
+            *pbVar10 = (byte)((uVar12 & 0xffffffff) >> 0xb) & 8 | 0x10;
+            goto LAB_82cbfb70;
+          }
+LAB_82cbfbf8:
+          uVar12 = uVar7 - 0x4000;
+          bVar6 = (byte)((uVar12 & 0xffffffff) >> 0xb) & 8 | (char)uVar13 - 2U | 0x10;
+        }
+LAB_82cbfc08:
+        *(byte *)lVar8 = bVar6;
+        ((byte *)lVar8)[1] = (byte)((uVar12 & 0xffffffff) << 2);
+        lVar8 = lVar8 + 2;
+        *(undefined1 *)lVar8 = (char)((uVar12 & 0xffffffff) >> 6);
+      }
+      else {
+        uVar14 = uVar14 - 1;
+        uVar13 = uVar14 - uVar13;
+        if (0x800 < uVar7) {
+          if (0x4000 < uVar7) goto LAB_82cbfbf8;
+          uVar12 = uVar7 - 1;
+          bVar6 = (char)uVar13 - 2U | 0x20;
+          goto LAB_82cbfc08;
+        }
+        *pbVar10 = (byte)(((uVar13 + 0xff & 0x1fffffff) << 3 | uVar7 - 1 & 7) << 2);
+        lVar8 = lVar8 + 1;
+        *(undefined1 *)lVar8 = (char)((uVar7 - 1 & 0xffffffff) >> 3);
+      }
+      lVar8 = lVar8 + 1;
+      iVar9 = (int)lVar8;
+      if ((uVar16 - 0xd & 0xffffffff) <= (uVar14 & 0xffffffff)) goto LAB_82cbfc7c;
+      pbVar10 = (byte *)uVar14;
+      uVar11 = uVar14 & 0xffff;
+      uVar4 = (((ulonglong)pbVar10[1] ^ (ulonglong)pbVar10[2] << 5) << 3 ^ (ulonglong)*pbVar10) *
+              0x21 >> 5 & 0xfff;
+      iVar9 = (int)(uVar4 << 1);
+      uVar1 = *(ushort *)(iVar9 + param_5);
+      *(short *)(iVar9 + param_5) = (short)uVar14;
+      uVar12 = uVar14;
+      uVar7 = uVar11 - uVar1;
+    }
+  } while( true );
+}
+
+
+// 82CBFC90  lzopro_lzo1x_1_11_compress  (line unknown)
+
+undefined8 lzopro_lzo1x_1_11_compress(int param_1,uint param_2,char *param_3,int *param_4)
+
+{
+  byte bVar1;
+  uint uVar2;
+  int iVar3;
+  uint uVar4;
+  char *pcVar5;
+  char *pcVar6;
+  
+  pcVar6 = param_3;
+  uVar2 = param_2;
+  if (0xd < param_2) {
+    uVar2 = _lzopro_lzo1x_1_11_compress_core__YAKPBEKPAEPAKPAX_Z(param_1,param_2);
+    pcVar6 = param_3 + *param_4;
+  }
+  if (uVar2 == 0) goto LAB_82cbfd88;
+  bVar1 = (byte)uVar2;
+  if ((pcVar6 == param_3) && (uVar2 < 0xef)) {
+    *pcVar6 = bVar1 + 0x11;
+LAB_82cbfd6c:
+    pcVar6 = pcVar6 + 1;
+  }
+  else {
+    if (3 < uVar2) {
+      if (uVar2 < 0x13) {
+        *pcVar6 = bVar1 - 3;
+      }
+      else {
+        uVar4 = uVar2 - 0x12;
+        *pcVar6 = '\0';
+        pcVar6 = pcVar6 + 1;
+        if (0xff < uVar4) {
+          iVar3 = (uVar2 - 0x112) / 0xff + 1;
+          do {
+            *pcVar6 = '\0';
+            uVar4 = uVar4 - 0xff;
+            pcVar6 = pcVar6 + 1;
+            iVar3 = iVar3 + -1;
+          } while (iVar3 != 0);
+        }
+        *pcVar6 = (char)uVar4;
+      }
+      goto LAB_82cbfd6c;
+    }
+    pcVar6[-2] = pcVar6[-2] | bVar1;
+  }
+  pcVar5 = (char *)((param_1 - uVar2) + param_2 + -1);
+  do {
+    pcVar5 = pcVar5 + 1;
+    uVar2 = uVar2 - 1;
+    *pcVar6 = *pcVar5;
+    pcVar6 = pcVar6 + 1;
+  } while (uVar2 != 0);
+LAB_82cbfd88:
+  *pcVar6 = '\x11';
+  pcVar6[1] = '\0';
+  pcVar6[2] = '\0';
+  *param_4 = (int)(pcVar6 + 2 + (1 - (int)param_3));
+  return 0;
+}
+
+
+// 82CBFDC0  lzopro_lzo1x_decompress  (line unknown)
+
+longlong lzopro_lzo1x_decompress(byte *param_1,int param_2,byte *param_3,int *param_4)
+
+{
+  longlong lVar1;
+  byte bVar3;
+  byte *pbVar2;
+  ulonglong uVar4;
+  uint uVar5;
+  uint uVar7;
+  int iVar8;
+  longlong lVar6;
+  byte *pbVar9;
+  byte *pbVar10;
+  byte *pbVar11;
+  
+  lVar1 = 0;
+  pbVar11 = param_1 + param_2;
+  *param_4 = 0;
+  uVar7 = 0x100;
+  pbVar10 = param_3;
+  if (0x11 < (ulonglong)*param_1) {
+    uVar4 = (ulonglong)*param_1 - 0x11;
+    param_1 = param_1 + 1;
+    uVar7 = 4 - ((3 < uVar4) + 4) & 0x200;
+    do {
+      bVar3 = *param_1;
+      uVar4 = uVar4 - 1;
+      param_1 = param_1 + 1;
+      *pbVar10 = bVar3;
+      pbVar10 = pbVar10 + 1;
+    } while (uVar4 != 0);
+  }
+LAB_82cbfe2c:
+  do {
+    uVar5 = (uint)*param_1;
+    param_1 = param_1 + 1;
+    uVar7 = uVar5 + uVar7;
+    if (uVar7 < 0x300) {
+LAB_82cbfe40:
+      switch((&switchD_82cbfe54::switchdataD_82cbfe58)[uVar7]) {
+      case (undefined *)0x82cc0a58:
+        goto switchD_82cbfe54_caseD_82cc0a58;
+      case (undefined *)0x82cc0b40:
+        uVar7 = 0x200;
+        *pbVar10 = *param_1;
+        pbVar10[1] = param_1[1];
+        pbVar10[2] = param_1[2];
+        pbVar9 = param_1 + 3;
+        param_1 = param_1 + 4;
+        pbVar10[3] = *pbVar9;
+        pbVar10 = pbVar10 + 4;
+        goto LAB_82cbfe2c;
+      case (undefined *)0x82cc0b70:
+        uVar7 = 0x200;
+        *pbVar10 = *param_1;
+        pbVar10[1] = param_1[1];
+        pbVar10[2] = param_1[2];
+        pbVar10[3] = param_1[3];
+        pbVar9 = param_1 + 4;
+        param_1 = param_1 + 5;
+        pbVar10[4] = *pbVar9;
+        pbVar10 = pbVar10 + 5;
+        goto LAB_82cbfe2c;
+      case (undefined *)0x82cc0ba8:
+        uVar7 = 0x200;
+        *pbVar10 = *param_1;
+        pbVar10[1] = param_1[1];
+        pbVar10[2] = param_1[2];
+        pbVar10[3] = param_1[3];
+        pbVar10[4] = param_1[4];
+        pbVar9 = param_1 + 5;
+        param_1 = param_1 + 6;
+        pbVar10[5] = *pbVar9;
+        pbVar10 = pbVar10 + 6;
+        goto LAB_82cbfe2c;
+      case (undefined *)0x82cc0be8:
+        uVar7 = 0x200;
+        *pbVar10 = *param_1;
+        pbVar10[1] = param_1[1];
+        pbVar10[2] = param_1[2];
+        pbVar10[3] = param_1[3];
+        pbVar10[4] = param_1[4];
+        pbVar10[5] = param_1[5];
+        pbVar9 = param_1 + 6;
+        param_1 = param_1 + 7;
+        pbVar10[6] = *pbVar9;
+        pbVar10 = pbVar10 + 7;
+        goto LAB_82cbfe2c;
+      case (undefined *)0x82cc0c30:
+        uVar7 = 0x200;
+        *pbVar10 = *param_1;
+        pbVar10[1] = param_1[1];
+        pbVar10[2] = param_1[2];
+        pbVar10[3] = param_1[3];
+        pbVar10[4] = param_1[4];
+        pbVar10[5] = param_1[5];
+        pbVar10[6] = param_1[6];
+        pbVar9 = param_1 + 7;
+        param_1 = param_1 + 8;
+        pbVar10[7] = *pbVar9;
+        pbVar10 = pbVar10 + 8;
+        goto LAB_82cbfe2c;
+      case (undefined *)0x82cc0c80:
+        uVar7 = 0x200;
+        *pbVar10 = *param_1;
+        pbVar10[1] = param_1[1];
+        pbVar10[2] = param_1[2];
+        pbVar10[3] = param_1[3];
+        pbVar10[4] = param_1[4];
+        pbVar10[5] = param_1[5];
+        pbVar10[6] = param_1[6];
+        pbVar10[7] = param_1[7];
+        pbVar9 = param_1 + 8;
+        param_1 = param_1 + 9;
+        pbVar10[8] = *pbVar9;
+        pbVar10 = pbVar10 + 9;
+        goto LAB_82cbfe2c;
+      case (undefined *)0x82cc0cd8:
+        uVar7 = 0x200;
+        *pbVar10 = *param_1;
+        pbVar10[1] = param_1[1];
+        pbVar10[2] = param_1[2];
+        pbVar10[3] = param_1[3];
+        pbVar10[4] = param_1[4];
+        pbVar10[5] = param_1[5];
+        pbVar10[6] = param_1[6];
+        pbVar10[7] = param_1[7];
+        pbVar10[8] = param_1[8];
+        pbVar9 = param_1 + 9;
+        param_1 = param_1 + 10;
+        pbVar10[9] = *pbVar9;
+        pbVar10 = pbVar10 + 10;
+        goto LAB_82cbfe2c;
+      case (undefined *)0x82cc0d38:
+        uVar7 = 0x200;
+        *pbVar10 = *param_1;
+        pbVar10[1] = param_1[1];
+        pbVar10[2] = param_1[2];
+        pbVar10[3] = param_1[3];
+        pbVar10[4] = param_1[4];
+        pbVar10[5] = param_1[5];
+        pbVar10[6] = param_1[6];
+        pbVar10[7] = param_1[7];
+        pbVar10[8] = param_1[8];
+        pbVar10[9] = param_1[9];
+        pbVar9 = param_1 + 10;
+        param_1 = param_1 + 0xb;
+        pbVar10[10] = *pbVar9;
+        pbVar10 = pbVar10 + 0xb;
+        goto LAB_82cbfe2c;
+      case (undefined *)0x82cc0da0:
+        uVar7 = 0x200;
+        *pbVar10 = *param_1;
+        pbVar10[1] = param_1[1];
+        pbVar10[2] = param_1[2];
+        pbVar10[3] = param_1[3];
+        pbVar10[4] = param_1[4];
+        pbVar10[5] = param_1[5];
+        pbVar10[6] = param_1[6];
+        pbVar10[7] = param_1[7];
+        pbVar10[8] = param_1[8];
+        pbVar10[9] = param_1[9];
+        pbVar10[10] = param_1[10];
+        pbVar9 = param_1 + 0xb;
+        param_1 = param_1 + 0xc;
+        pbVar10[0xb] = *pbVar9;
+        pbVar10 = pbVar10 + 0xc;
+        goto LAB_82cbfe2c;
+      case (undefined *)0x82cc0e10:
+        uVar7 = 0x200;
+        *pbVar10 = *param_1;
+        pbVar10[1] = param_1[1];
+        pbVar10[2] = param_1[2];
+        pbVar10[3] = param_1[3];
+        pbVar10[4] = param_1[4];
+        pbVar10[5] = param_1[5];
+        pbVar10[6] = param_1[6];
+        pbVar10[7] = param_1[7];
+        pbVar10[8] = param_1[8];
+        pbVar10[9] = param_1[9];
+        pbVar10[10] = param_1[10];
+        pbVar10[0xb] = param_1[0xb];
+        pbVar9 = param_1 + 0xc;
+        param_1 = param_1 + 0xd;
+        pbVar10[0xc] = *pbVar9;
+        pbVar10 = pbVar10 + 0xd;
+        goto LAB_82cbfe2c;
+      case (undefined *)0x82cc0e88:
+        uVar7 = 0x200;
+        *pbVar10 = *param_1;
+        pbVar10[1] = param_1[1];
+        pbVar10[2] = param_1[2];
+        pbVar10[3] = param_1[3];
+        pbVar10[4] = param_1[4];
+        pbVar10[5] = param_1[5];
+        pbVar10[6] = param_1[6];
+        pbVar10[7] = param_1[7];
+        pbVar10[8] = param_1[8];
+        pbVar10[9] = param_1[9];
+        pbVar10[10] = param_1[10];
+        pbVar10[0xb] = param_1[0xb];
+        pbVar10[0xc] = param_1[0xc];
+        pbVar9 = param_1 + 0xd;
+        param_1 = param_1 + 0xe;
+        pbVar10[0xd] = *pbVar9;
+        pbVar10 = pbVar10 + 0xe;
+        goto LAB_82cbfe2c;
+      case (undefined *)0x82cc0f08:
+        uVar7 = 0x200;
+        *pbVar10 = *param_1;
+        pbVar10[1] = param_1[1];
+        pbVar10[2] = param_1[2];
+        pbVar10[3] = param_1[3];
+        pbVar10[4] = param_1[4];
+        pbVar10[5] = param_1[5];
+        pbVar10[6] = param_1[6];
+        pbVar10[7] = param_1[7];
+        pbVar10[8] = param_1[8];
+        pbVar10[9] = param_1[9];
+        pbVar10[10] = param_1[10];
+        pbVar10[0xb] = param_1[0xb];
+        pbVar10[0xc] = param_1[0xc];
+        pbVar10[0xd] = param_1[0xd];
+        pbVar9 = param_1 + 0xe;
+        param_1 = param_1 + 0xf;
+        pbVar10[0xe] = *pbVar9;
+        pbVar10 = pbVar10 + 0xf;
+        goto LAB_82cbfe2c;
+      case (undefined *)0x82cc0f90:
+        uVar7 = 0x200;
+        *pbVar10 = *param_1;
+        pbVar10[1] = param_1[1];
+        pbVar10[2] = param_1[2];
+        pbVar10[3] = param_1[3];
+        pbVar10[4] = param_1[4];
+        pbVar10[5] = param_1[5];
+        pbVar10[6] = param_1[6];
+        pbVar10[7] = param_1[7];
+        pbVar10[8] = param_1[8];
+        pbVar10[9] = param_1[9];
+        pbVar10[10] = param_1[10];
+        pbVar10[0xb] = param_1[0xb];
+        pbVar10[0xc] = param_1[0xc];
+        pbVar10[0xd] = param_1[0xd];
+        pbVar10[0xe] = param_1[0xe];
+        pbVar9 = param_1 + 0xf;
+        param_1 = param_1 + 0x10;
+        pbVar10[0xf] = *pbVar9;
+        pbVar10 = pbVar10 + 0x10;
+        goto LAB_82cbfe2c;
+      case (undefined *)0x82cc1020:
+        uVar7 = 0x200;
+        *pbVar10 = *param_1;
+        pbVar10[1] = param_1[1];
+        pbVar10[2] = param_1[2];
+        pbVar10[3] = param_1[3];
+        pbVar10[4] = param_1[4];
+        pbVar10[5] = param_1[5];
+        pbVar10[6] = param_1[6];
+        pbVar10[7] = param_1[7];
+        pbVar10[8] = param_1[8];
+        pbVar10[9] = param_1[9];
+        pbVar10[10] = param_1[10];
+        pbVar10[0xb] = param_1[0xb];
+        pbVar10[0xc] = param_1[0xc];
+        pbVar10[0xd] = param_1[0xd];
+        pbVar10[0xe] = param_1[0xe];
+        pbVar10[0xf] = param_1[0xf];
+        pbVar9 = param_1 + 0x10;
+        param_1 = param_1 + 0x11;
+        pbVar10[0x10] = *pbVar9;
+        pbVar10 = pbVar10 + 0x11;
+        goto LAB_82cbfe2c;
+      case (undefined *)0x82cc10b8:
+        uVar7 = 0x200;
+        *pbVar10 = *param_1;
+        pbVar10[1] = param_1[1];
+        pbVar10[2] = param_1[2];
+        pbVar10[3] = param_1[3];
+        pbVar10[4] = param_1[4];
+        pbVar10[5] = param_1[5];
+        pbVar10[6] = param_1[6];
+        pbVar10[7] = param_1[7];
+        pbVar10[8] = param_1[8];
+        pbVar10[9] = param_1[9];
+        pbVar10[10] = param_1[10];
+        pbVar10[0xb] = param_1[0xb];
+        pbVar10[0xc] = param_1[0xc];
+        pbVar10[0xd] = param_1[0xd];
+        pbVar10[0xe] = param_1[0xe];
+        pbVar10[0xf] = param_1[0xf];
+        pbVar10[0x10] = param_1[0x10];
+        pbVar9 = param_1 + 0x11;
+        param_1 = param_1 + 0x12;
+        pbVar10[0x11] = *pbVar9;
+        pbVar10 = pbVar10 + 0x12;
+        goto LAB_82cbfe2c;
+      case (undefined *)0x82cc1158:
+        bVar3 = *param_1;
+        param_1 = param_1 + 1;
+        *pbVar10 = pbVar10[(uint)bVar3 * -4 + -0x801];
+        pbVar10[1] = pbVar10[(uint)bVar3 * -4 + -0x800];
+        uVar7 = 0x100;
+        pbVar10[2] = pbVar10[(uint)bVar3 * -4 + -0x7ff];
+        pbVar10 = pbVar10 + 3;
+        goto LAB_82cbfe2c;
+      case (undefined *)0x82cc118c:
+        bVar3 = *param_1;
+        *pbVar10 = pbVar10[(uint)bVar3 * -4 + -0x801];
+        pbVar10[1] = pbVar10[(uint)bVar3 * -4 + -0x800];
+        pbVar10[2] = pbVar10[(uint)bVar3 * -4 + -0x7ff];
+        pbVar10 = pbVar10 + 3;
+        break;
+      case (undefined *)0x82cc11b8:
+        bVar3 = *param_1;
+        *pbVar10 = pbVar10[(uint)bVar3 * -4 + -0x801];
+        pbVar10[1] = pbVar10[(uint)bVar3 * -4 + -0x800];
+        pbVar10[2] = pbVar10[(uint)bVar3 * -4 + -0x7ff];
+        pbVar10 = pbVar10 + 3;
+        goto LAB_82cc64a0;
+      case (undefined *)0x82cc11e4:
+        bVar3 = *param_1;
+        *pbVar10 = pbVar10[(uint)bVar3 * -4 + -0x801];
+        pbVar10[1] = pbVar10[(uint)bVar3 * -4 + -0x800];
+        pbVar10[2] = pbVar10[(uint)bVar3 * -4 + -0x7ff];
+        pbVar10 = pbVar10 + 3;
+        goto LAB_82cc6514;
+      case (undefined *)0x82cc1210:
+        bVar3 = *param_1;
+        param_1 = param_1 + 1;
+        *pbVar10 = pbVar10[(uint)bVar3 * -4 + -0x802];
+        pbVar10[1] = pbVar10[(uint)bVar3 * -4 + -0x801];
+        uVar7 = 0x100;
+        pbVar10[2] = pbVar10[(uint)bVar3 * -4 + -0x800];
+        pbVar10 = pbVar10 + 3;
+        goto LAB_82cbfe2c;
+      case (undefined *)0x82cc1244:
+        bVar3 = *param_1;
+        *pbVar10 = pbVar10[(uint)bVar3 * -4 + -0x802];
+        pbVar10[1] = pbVar10[(uint)bVar3 * -4 + -0x801];
+        pbVar10[2] = pbVar10[(uint)bVar3 * -4 + -0x800];
+        pbVar10 = pbVar10 + 3;
+        break;
+      case (undefined *)0x82cc1270:
+        bVar3 = *param_1;
+        *pbVar10 = pbVar10[(uint)bVar3 * -4 + -0x802];
+        pbVar10[1] = pbVar10[(uint)bVar3 * -4 + -0x801];
+        pbVar10[2] = pbVar10[(uint)bVar3 * -4 + -0x800];
+        pbVar10 = pbVar10 + 3;
+        goto LAB_82cc64a0;
+      case (undefined *)0x82cc129c:
+        bVar3 = *param_1;
+        *pbVar10 = pbVar10[(uint)bVar3 * -4 + -0x802];
+        pbVar10[1] = pbVar10[(uint)bVar3 * -4 + -0x801];
+        pbVar10[2] = pbVar10[(uint)bVar3 * -4 + -0x800];
+        pbVar10 = pbVar10 + 3;
+        goto LAB_82cc6514;
+      case (undefined *)0x82cc12c8:
+        bVar3 = *param_1;
+        param_1 = param_1 + 1;
+        *pbVar10 = pbVar10[(uint)bVar3 * -4 + -0x803];
+        pbVar10[1] = pbVar10[(uint)bVar3 * -4 + -0x802];
+        uVar7 = 0x100;
+        pbVar10[2] = pbVar10[(uint)bVar3 * -4 + -0x801];
+        pbVar10 = pbVar10 + 3;
+        goto LAB_82cbfe2c;
+      case (undefined *)0x82cc12fc:
+        bVar3 = *param_1;
+        *pbVar10 = pbVar10[(uint)bVar3 * -4 + -0x803];
+        pbVar10[1] = pbVar10[(uint)bVar3 * -4 + -0x802];
+        pbVar10[2] = pbVar10[(uint)bVar3 * -4 + -0x801];
+        pbVar10 = pbVar10 + 3;
+        break;
+      case (undefined *)0x82cc1328:
+        bVar3 = *param_1;
+        *pbVar10 = pbVar10[(uint)bVar3 * -4 + -0x803];
+        pbVar10[1] = pbVar10[(uint)bVar3 * -4 + -0x802];
+        pbVar10[2] = pbVar10[(uint)bVar3 * -4 + -0x801];
+        pbVar10 = pbVar10 + 3;
+        goto LAB_82cc64a0;
+      case (undefined *)0x82cc1354:
+        bVar3 = *param_1;
+        *pbVar10 = pbVar10[(uint)bVar3 * -4 + -0x803];
+        pbVar10[1] = pbVar10[(uint)bVar3 * -4 + -0x802];
+        pbVar10[2] = pbVar10[(uint)bVar3 * -4 + -0x801];
+        pbVar10 = pbVar10 + 3;
+        goto LAB_82cc6514;
+      case (undefined *)0x82cc1380:
+        bVar3 = *param_1;
+        param_1 = param_1 + 1;
+        *pbVar10 = pbVar10[(uint)bVar3 * -4 + -0x804];
+        pbVar10[1] = pbVar10[(uint)bVar3 * -4 + -0x803];
+        uVar7 = 0x100;
+        pbVar10[2] = pbVar10[(uint)bVar3 * -4 + -0x802];
+        pbVar10 = pbVar10 + 3;
+        goto LAB_82cbfe2c;
+      case (undefined *)0x82cc13b4:
+        bVar3 = *param_1;
+        *pbVar10 = pbVar10[(uint)bVar3 * -4 + -0x804];
+        pbVar10[1] = pbVar10[(uint)bVar3 * -4 + -0x803];
+        pbVar10[2] = pbVar10[(uint)bVar3 * -4 + -0x802];
+        pbVar10 = pbVar10 + 3;
+        break;
+      case (undefined *)0x82cc13e0:
+        bVar3 = *param_1;
+        *pbVar10 = pbVar10[(uint)bVar3 * -4 + -0x804];
+        pbVar10[1] = pbVar10[(uint)bVar3 * -4 + -0x803];
+        pbVar10[2] = pbVar10[(uint)bVar3 * -4 + -0x802];
+        pbVar10 = pbVar10 + 3;
+LAB_82cc64a0:
+        uVar7 = 0;
+        *pbVar10 = param_1[1];
+        pbVar9 = param_1 + 2;
+        param_1 = param_1 + 3;
+        pbVar10[1] = *pbVar9;
+        pbVar10 = pbVar10 + 2;
+        goto LAB_82cbfe2c;
+      case (undefined *)0x82cc140c:
+        bVar3 = *param_1;
+        *pbVar10 = pbVar10[(uint)bVar3 * -4 + -0x804];
+        pbVar10[1] = pbVar10[(uint)bVar3 * -4 + -0x803];
+        pbVar10[2] = pbVar10[(uint)bVar3 * -4 + -0x802];
+        pbVar10 = pbVar10 + 3;
+LAB_82cc6514:
+        uVar7 = 0;
+        *pbVar10 = param_1[1];
+        pbVar10[1] = param_1[2];
+        pbVar9 = param_1 + 3;
+        param_1 = param_1 + 4;
+        pbVar10[2] = *pbVar9;
+        pbVar10 = pbVar10 + 3;
+        goto LAB_82cbfe2c;
+      case (undefined *)0x82cc1438:
+        bVar3 = *param_1;
+        param_1 = param_1 + 1;
+        *pbVar10 = (pbVar10 + (uint)bVar3 * -4)[-1];
+        pbVar10[1] = pbVar10[(uint)bVar3 * -4];
+        uVar7 = 0x100;
+        pbVar10 = pbVar10 + 2;
+        goto LAB_82cbfe2c;
+      case (undefined *)0x82cc1464:
+        bVar3 = *param_1;
+        *pbVar10 = (pbVar10 + (uint)bVar3 * -4)[-1];
+        pbVar10[1] = pbVar10[(uint)bVar3 * -4];
+        pbVar10 = pbVar10 + 2;
+        break;
+      case (undefined *)0x82cc1488:
+        bVar3 = *param_1;
+        *pbVar10 = (pbVar10 + (uint)bVar3 * -4)[-1];
+        pbVar10[1] = pbVar10[(uint)bVar3 * -4];
+        pbVar10 = pbVar10 + 2;
+        goto LAB_82cc64a0;
+      case (undefined *)0x82cc14ac:
+        bVar3 = *param_1;
+        *pbVar10 = (pbVar10 + (uint)bVar3 * -4)[-1];
+        pbVar10[1] = pbVar10[(uint)bVar3 * -4];
+        pbVar10 = pbVar10 + 2;
+        goto LAB_82cc6514;
+      case (undefined *)0x82cc14d0:
+        bVar3 = *param_1;
+        param_1 = param_1 + 1;
+        *pbVar10 = pbVar10[(uint)bVar3 * -4 + -2];
+        pbVar10[1] = pbVar10[(uint)bVar3 * -4 + -1];
+        uVar7 = 0x100;
+        pbVar10 = pbVar10 + 2;
+        goto LAB_82cbfe2c;
+      case (undefined *)0x82cc14fc:
+        bVar3 = *param_1;
+        *pbVar10 = pbVar10[(uint)bVar3 * -4 + -2];
+        pbVar10[1] = pbVar10[(uint)bVar3 * -4 + -1];
+        pbVar10 = pbVar10 + 2;
+        break;
+      case (undefined *)0x82cc1520:
+        bVar3 = *param_1;
+        *pbVar10 = pbVar10[(uint)bVar3 * -4 + -2];
+        pbVar10[1] = pbVar10[(uint)bVar3 * -4 + -1];
+        pbVar10 = pbVar10 + 2;
+        goto LAB_82cc64a0;
+      case (undefined *)0x82cc1544:
+        bVar3 = *param_1;
+        *pbVar10 = pbVar10[(uint)bVar3 * -4 + -2];
+        pbVar10[1] = pbVar10[(uint)bVar3 * -4 + -1];
+        pbVar10 = pbVar10 + 2;
+        goto LAB_82cc6514;
+      case (undefined *)0x82cc1568:
+        bVar3 = *param_1;
+        param_1 = param_1 + 1;
+        *pbVar10 = pbVar10[(uint)bVar3 * -4 + -3];
+        pbVar10[1] = pbVar10[(uint)bVar3 * -4 + -2];
+        uVar7 = 0x100;
+        pbVar10 = pbVar10 + 2;
+        goto LAB_82cbfe2c;
+      case (undefined *)0x82cc1594:
+        bVar3 = *param_1;
+        *pbVar10 = pbVar10[(uint)bVar3 * -4 + -3];
+        pbVar10[1] = pbVar10[(uint)bVar3 * -4 + -2];
+        pbVar10 = pbVar10 + 2;
+        break;
+      case (undefined *)0x82cc15b8:
+        bVar3 = *param_1;
+        *pbVar10 = pbVar10[(uint)bVar3 * -4 + -3];
+        pbVar10[1] = pbVar10[(uint)bVar3 * -4 + -2];
+        pbVar10 = pbVar10 + 2;
+        goto LAB_82cc64a0;
+      case (undefined *)0x82cc15dc:
+        bVar3 = *param_1;
+        *pbVar10 = pbVar10[(uint)bVar3 * -4 + -3];
+        pbVar10[1] = pbVar10[(uint)bVar3 * -4 + -2];
+        pbVar10 = pbVar10 + 2;
+        goto LAB_82cc6514;
+      case (undefined *)0x82cc1600:
+        bVar3 = *param_1;
+        param_1 = param_1 + 1;
+        *pbVar10 = pbVar10[(uint)bVar3 * -4 + -4];
+        pbVar10[1] = pbVar10[(uint)bVar3 * -4 + -3];
+        uVar7 = 0x100;
+        pbVar10 = pbVar10 + 2;
+        goto LAB_82cbfe2c;
+      case (undefined *)0x82cc162c:
+        bVar3 = *param_1;
+        *pbVar10 = pbVar10[(uint)bVar3 * -4 + -4];
+        pbVar10[1] = pbVar10[(uint)bVar3 * -4 + -3];
+        pbVar10 = pbVar10 + 2;
+        break;
+      case (undefined *)0x82cc1650:
+        bVar3 = *param_1;
+        *pbVar10 = pbVar10[(uint)bVar3 * -4 + -4];
+        pbVar10[1] = pbVar10[(uint)bVar3 * -4 + -3];
+        pbVar10 = pbVar10 + 2;
+        goto LAB_82cc64a0;
+      case (undefined *)0x82cc1674:
+        bVar3 = *param_1;
+        *pbVar10 = pbVar10[(uint)bVar3 * -4 + -4];
+        pbVar10[1] = pbVar10[(uint)bVar3 * -4 + -3];
+        pbVar10 = pbVar10 + 2;
+        goto LAB_82cc6514;
+      case (undefined *)0x82cc1698:
+        lVar6 = 0;
+        do {
+          pbVar9 = param_1;
+          lVar6 = lVar6 + 0xff;
+          param_1 = pbVar9 + 1;
+        } while (*pbVar9 == 0);
+        iVar8 = (uint)pbVar9[2] * -0x40 - (uint)(pbVar9[1] >> 2);
+        lVar6 = (ulonglong)*pbVar9 + lVar6 + -0xff;
+        param_1 = pbVar9 + 3;
+        pbVar9 = pbVar10 + iVar8 + -0x3ff8;
+        *pbVar10 = pbVar10[iVar8 + -0x4000];
+        pbVar10[1] = pbVar10[iVar8 + -0x3fff];
+        pbVar10[2] = pbVar10[iVar8 + -0x3ffe];
+        pbVar10[3] = pbVar10[iVar8 + -0x3ffd];
+        pbVar10[4] = pbVar10[iVar8 + -0x3ffc];
+        pbVar10[5] = pbVar10[iVar8 + -0x3ffb];
+        pbVar10[6] = pbVar10[iVar8 + -0x3ffa];
+        pbVar10[7] = pbVar10[iVar8 + -0x3ff9];
+        pbVar10[8] = pbVar10[iVar8 + -0x3ff8];
+        pbVar10 = pbVar10 + 9;
+        do {
+          pbVar9 = pbVar9 + 1;
+          lVar6 = lVar6 + -1;
+          *pbVar10 = *pbVar9;
+          pbVar10 = pbVar10 + 1;
+        } while (lVar6 != 0);
+        goto LAB_82cc1a40;
+      case (undefined *)0x82cc1744:
+        lVar6 = 0;
+        do {
+          pbVar9 = param_1;
+          lVar6 = lVar6 + 0xff;
+          param_1 = pbVar9 + 1;
+        } while (*pbVar9 == 0);
+        iVar8 = (uint)pbVar9[2] * -0x40 - (uint)(pbVar9[1] >> 2);
+        lVar6 = (ulonglong)*pbVar9 + lVar6 + -0xff;
+        param_1 = pbVar9 + 3;
+        pbVar9 = pbVar10 + iVar8 + -0x7ff8;
+        *pbVar10 = pbVar10[iVar8 + -0x8000];
+        pbVar10[1] = pbVar10[iVar8 + -0x7fff];
+        pbVar10[2] = pbVar10[iVar8 + -0x7ffe];
+        pbVar10[3] = pbVar10[iVar8 + -0x7ffd];
+        pbVar10[4] = pbVar10[iVar8 + -0x7ffc];
+        pbVar10[5] = pbVar10[iVar8 + -0x7ffb];
+        pbVar10[6] = pbVar10[iVar8 + -0x7ffa];
+        pbVar10[7] = pbVar10[iVar8 + -0x7ff9];
+        pbVar10[8] = pbVar10[iVar8 + -0x7ff8];
+        pbVar10 = pbVar10 + 9;
+        do {
+          pbVar9 = pbVar9 + 1;
+          lVar6 = lVar6 + -1;
+          *pbVar10 = *pbVar9;
+          pbVar10 = pbVar10 + 1;
+        } while (lVar6 != 0);
+        goto LAB_82cc1a40;
+      case (undefined *)0x82cc17f0:
+        pbVar9 = param_1 + 1;
+        bVar3 = *param_1;
+        param_1 = param_1 + 2;
+        pbVar9 = pbVar10 + ((uint)*pbVar9 * -0x40 - (uint)(bVar3 >> 2));
+        if (pbVar9 == pbVar10) {
+          *param_4 = (int)pbVar10 - (int)param_3;
+          if (param_1 != pbVar11) {
+            lVar1 = (-(ulonglong)(param_1 < pbVar11) & 0xfffffffc) - 4;
+          }
+          return lVar1;
+        }
+        *pbVar10 = pbVar9[-0x4000];
+        pbVar10[1] = pbVar9[-0x3fff];
+        pbVar10[2] = pbVar9[-0x3ffe];
+        pbVar10 = pbVar10 + 3;
+        goto LAB_82cc1a40;
+      case (undefined *)0x82cc1834:
+        pbVar9 = param_1 + 1;
+        bVar3 = *param_1;
+        param_1 = param_1 + 2;
+        iVar8 = (uint)*pbVar9 * -0x40 - (uint)(bVar3 >> 2);
+        *pbVar10 = pbVar10[iVar8 + -0x4000];
+        pbVar10[1] = pbVar10[iVar8 + -0x3fff];
+        pbVar10[2] = pbVar10[iVar8 + -0x3ffe];
+        pbVar10[3] = pbVar10[iVar8 + -0x3ffd];
+        pbVar10 = pbVar10 + 4;
+        goto LAB_82cc1a40;
+      case (undefined *)0x82cc1878:
+        pbVar9 = param_1 + 1;
+        bVar3 = *param_1;
+        param_1 = param_1 + 2;
+        iVar8 = (uint)*pbVar9 * -0x40 - (uint)(bVar3 >> 2);
+        *pbVar10 = pbVar10[iVar8 + -0x4000];
+        pbVar10[1] = pbVar10[iVar8 + -0x3fff];
+        pbVar10[2] = pbVar10[iVar8 + -0x3ffe];
+        pbVar10[3] = pbVar10[iVar8 + -0x3ffd];
+        pbVar10[4] = pbVar10[iVar8 + -0x3ffc];
+        pbVar10 = pbVar10 + 5;
+        goto LAB_82cc1a40;
+      case (undefined *)0x82cc18c4:
+        pbVar9 = param_1 + 1;
+        bVar3 = *param_1;
+        param_1 = param_1 + 2;
+        iVar8 = (uint)*pbVar9 * -0x40 - (uint)(bVar3 >> 2);
+        *pbVar10 = pbVar10[iVar8 + -0x4000];
+        pbVar10[1] = pbVar10[iVar8 + -0x3fff];
+        pbVar10[2] = pbVar10[iVar8 + -0x3ffe];
+        pbVar10[3] = pbVar10[iVar8 + -0x3ffd];
+        pbVar10[4] = pbVar10[iVar8 + -0x3ffc];
+        pbVar10[5] = pbVar10[iVar8 + -0x3ffb];
+        pbVar10 = pbVar10 + 6;
+        goto LAB_82cc1a40;
+      case (undefined *)0x82cc1918:
+        pbVar9 = param_1 + 1;
+        bVar3 = *param_1;
+        param_1 = param_1 + 2;
+        iVar8 = (uint)*pbVar9 * -0x40 - (uint)(bVar3 >> 2);
+        *pbVar10 = pbVar10[iVar8 + -0x4000];
+        pbVar10[1] = pbVar10[iVar8 + -0x3fff];
+        pbVar10[2] = pbVar10[iVar8 + -0x3ffe];
+        pbVar10[3] = pbVar10[iVar8 + -0x3ffd];
+        pbVar10[4] = pbVar10[iVar8 + -0x3ffc];
+        pbVar10[5] = pbVar10[iVar8 + -0x3ffb];
+        pbVar10[6] = pbVar10[iVar8 + -0x3ffa];
+        pbVar10 = pbVar10 + 7;
+        goto LAB_82cc1a40;
+      case (undefined *)0x82cc1974:
+        pbVar9 = param_1 + 1;
+        bVar3 = *param_1;
+        param_1 = param_1 + 2;
+        iVar8 = (uint)*pbVar9 * -0x40 - (uint)(bVar3 >> 2);
+        *pbVar10 = pbVar10[iVar8 + -0x4000];
+        pbVar10[1] = pbVar10[iVar8 + -0x3fff];
+        pbVar10[2] = pbVar10[iVar8 + -0x3ffe];
+        pbVar10[3] = pbVar10[iVar8 + -0x3ffd];
+        pbVar10[4] = pbVar10[iVar8 + -0x3ffc];
+        pbVar10[5] = pbVar10[iVar8 + -0x3ffb];
+        pbVar10[6] = pbVar10[iVar8 + -0x3ffa];
+        pbVar10[7] = pbVar10[iVar8 + -0x3ff9];
+        pbVar10 = pbVar10 + 8;
+        goto LAB_82cc1a40;
+      case (undefined *)0x82cc19d8:
+        iVar8 = (uint)param_1[1] * -0x40 - (uint)(*param_1 >> 2);
+        *pbVar10 = pbVar10[iVar8 + -0x4000];
+        pbVar10[1] = pbVar10[iVar8 + -0x3fff];
+        pbVar10[2] = pbVar10[iVar8 + -0x3ffe];
+        pbVar10[3] = pbVar10[iVar8 + -0x3ffd];
+        pbVar10[4] = pbVar10[iVar8 + -0x3ffc];
+        pbVar10[5] = pbVar10[iVar8 + -0x3ffb];
+        pbVar10[6] = pbVar10[iVar8 + -0x3ffa];
+        pbVar10[7] = pbVar10[iVar8 + -0x3ff9];
+        bVar3 = pbVar10[iVar8 + -0x3ff8];
+        goto LAB_82cc1a38;
+      case (undefined *)0x82cc1a74:
+        pbVar9 = param_1 + 1;
+        bVar3 = *param_1;
+        param_1 = param_1 + 2;
+        iVar8 = (uint)*pbVar9 * -0x40 - (uint)(bVar3 >> 2);
+        *pbVar10 = pbVar10[iVar8 + -0x8000];
+        pbVar10[1] = pbVar10[iVar8 + -0x7fff];
+        pbVar10[2] = pbVar10[iVar8 + -0x7ffe];
+        pbVar10 = pbVar10 + 3;
+        goto LAB_82cc1a40;
+      case (undefined *)0x82cc1ab4:
+        pbVar9 = param_1 + 1;
+        bVar3 = *param_1;
+        param_1 = param_1 + 2;
+        iVar8 = (uint)*pbVar9 * -0x40 - (uint)(bVar3 >> 2);
+        *pbVar10 = pbVar10[iVar8 + -0x8000];
+        pbVar10[1] = pbVar10[iVar8 + -0x7fff];
+        pbVar10[2] = pbVar10[iVar8 + -0x7ffe];
+        pbVar10[3] = pbVar10[iVar8 + -0x7ffd];
+        pbVar10 = pbVar10 + 4;
+        goto LAB_82cc1a40;
+      case (undefined *)0x82cc1afc:
+        pbVar9 = param_1 + 1;
+        bVar3 = *param_1;
+        param_1 = param_1 + 2;
+        iVar8 = (uint)*pbVar9 * -0x40 - (uint)(bVar3 >> 2);
+        *pbVar10 = pbVar10[iVar8 + -0x8000];
+        pbVar10[1] = pbVar10[iVar8 + -0x7fff];
+        pbVar10[2] = pbVar10[iVar8 + -0x7ffe];
+        pbVar10[3] = pbVar10[iVar8 + -0x7ffd];
+        pbVar10[4] = pbVar10[iVar8 + -0x7ffc];
+        pbVar10 = pbVar10 + 5;
+        goto LAB_82cc1a40;
+      case (undefined *)0x82cc1b4c:
+        pbVar9 = param_1 + 1;
+        bVar3 = *param_1;
+        param_1 = param_1 + 2;
+        iVar8 = (uint)*pbVar9 * -0x40 - (uint)(bVar3 >> 2);
+        *pbVar10 = pbVar10[iVar8 + -0x8000];
+        pbVar10[1] = pbVar10[iVar8 + -0x7fff];
+        pbVar10[2] = pbVar10[iVar8 + -0x7ffe];
+        pbVar10[3] = pbVar10[iVar8 + -0x7ffd];
+        pbVar10[4] = pbVar10[iVar8 + -0x7ffc];
+        pbVar10[5] = pbVar10[iVar8 + -0x7ffb];
+        pbVar10 = pbVar10 + 6;
+        goto LAB_82cc1a40;
+      case (undefined *)0x82cc1ba4:
+        pbVar9 = param_1 + 1;
+        bVar3 = *param_1;
+        param_1 = param_1 + 2;
+        iVar8 = (uint)*pbVar9 * -0x40 - (uint)(bVar3 >> 2);
+        *pbVar10 = pbVar10[iVar8 + -0x8000];
+        pbVar10[1] = pbVar10[iVar8 + -0x7fff];
+        pbVar10[2] = pbVar10[iVar8 + -0x7ffe];
+        pbVar10[3] = pbVar10[iVar8 + -0x7ffd];
+        pbVar10[4] = pbVar10[iVar8 + -0x7ffc];
+        pbVar10[5] = pbVar10[iVar8 + -0x7ffb];
+        pbVar10[6] = pbVar10[iVar8 + -0x7ffa];
+        pbVar10 = pbVar10 + 7;
+        goto LAB_82cc1a40;
+      case (undefined *)0x82cc1c04:
+        pbVar9 = param_1 + 1;
+        bVar3 = *param_1;
+        param_1 = param_1 + 2;
+        iVar8 = (uint)*pbVar9 * -0x40 - (uint)(bVar3 >> 2);
+        *pbVar10 = pbVar10[iVar8 + -0x8000];
+        pbVar10[1] = pbVar10[iVar8 + -0x7fff];
+        pbVar10[2] = pbVar10[iVar8 + -0x7ffe];
+        pbVar10[3] = pbVar10[iVar8 + -0x7ffd];
+        pbVar10[4] = pbVar10[iVar8 + -0x7ffc];
+        pbVar10[5] = pbVar10[iVar8 + -0x7ffb];
+        pbVar10[6] = pbVar10[iVar8 + -0x7ffa];
+        pbVar10[7] = pbVar10[iVar8 + -0x7ff9];
+        pbVar10 = pbVar10 + 8;
+        goto LAB_82cc1a40;
+      case (undefined *)0x82cc1c6c:
+        iVar8 = (uint)param_1[1] * -0x40 - (uint)(*param_1 >> 2);
+        *pbVar10 = pbVar10[iVar8 + -0x8000];
+        pbVar10[1] = pbVar10[iVar8 + -0x7fff];
+        pbVar10[2] = pbVar10[iVar8 + -0x7ffe];
+        pbVar10[3] = pbVar10[iVar8 + -0x7ffd];
+        pbVar10[4] = pbVar10[iVar8 + -0x7ffc];
+        pbVar10[5] = pbVar10[iVar8 + -0x7ffb];
+        pbVar10[6] = pbVar10[iVar8 + -0x7ffa];
+        pbVar10[7] = pbVar10[iVar8 + -0x7ff9];
+        pbVar10[8] = pbVar10[iVar8 + -0x7ff8];
+        goto LAB_82cc1a3c;
+      case (undefined *)0x82cc1cd8:
+        lVar6 = 0;
+        do {
+          pbVar9 = param_1;
+          lVar6 = lVar6 + 0xff;
+          param_1 = pbVar9 + 1;
+        } while (*pbVar9 == 0);
+        pbVar2 = pbVar10 + ((uint)pbVar9[2] * -0x40 - (uint)(pbVar9[1] >> 2));
+        lVar6 = (ulonglong)*pbVar9 + lVar6 + -0xff;
+        param_1 = pbVar9 + 3;
+        pbVar9 = pbVar2 + 0x1f;
+        *pbVar10 = pbVar2[-1];
+        pbVar10[1] = *pbVar2;
+        pbVar10[2] = pbVar2[1];
+        pbVar10[3] = pbVar2[2];
+        pbVar10[4] = pbVar2[3];
+        pbVar10[5] = pbVar2[4];
+        pbVar10[6] = pbVar2[5];
+        pbVar10[7] = pbVar2[6];
+        pbVar10[8] = pbVar2[7];
+        pbVar10[9] = pbVar2[8];
+        pbVar10[10] = pbVar2[9];
+        pbVar10[0xb] = pbVar2[10];
+        pbVar10[0xc] = pbVar2[0xb];
+        pbVar10[0xd] = pbVar2[0xc];
+        pbVar10[0xe] = pbVar2[0xd];
+        pbVar10[0xf] = pbVar2[0xe];
+        pbVar10[0x10] = pbVar2[0xf];
+        pbVar10[0x11] = pbVar2[0x10];
+        pbVar10[0x12] = pbVar2[0x11];
+        pbVar10[0x13] = pbVar2[0x12];
+        pbVar10[0x14] = pbVar2[0x13];
+        pbVar10[0x15] = pbVar2[0x14];
+        pbVar10[0x16] = pbVar2[0x15];
+        pbVar10[0x17] = pbVar2[0x16];
+        pbVar10[0x18] = pbVar2[0x17];
+        pbVar10[0x19] = pbVar2[0x18];
+        pbVar10[0x1a] = pbVar2[0x19];
+        pbVar10[0x1b] = pbVar2[0x1a];
+        pbVar10[0x1c] = pbVar2[0x1b];
+        pbVar10[0x1d] = pbVar2[0x1c];
+        pbVar10[0x1e] = pbVar2[0x1d];
+        pbVar10[0x1f] = pbVar2[0x1e];
+        pbVar10[0x20] = pbVar2[0x1f];
+        pbVar10 = pbVar10 + 0x21;
+        do {
+          pbVar9 = pbVar9 + 1;
+          lVar6 = lVar6 + -1;
+          *pbVar10 = *pbVar9;
+          pbVar10 = pbVar10 + 1;
+        } while (lVar6 != 0);
+        goto LAB_82cc1a40;
+      case (undefined *)0x82cc1e44:
+        pbVar9 = param_1 + 1;
+        bVar3 = *param_1;
+        param_1 = param_1 + 2;
+        pbVar9 = pbVar10 + ((uint)*pbVar9 * -0x40 - (uint)(bVar3 >> 2));
+        *pbVar10 = pbVar9[-1];
+        pbVar10[1] = *pbVar9;
+        pbVar10[2] = pbVar9[1];
+        pbVar10 = pbVar10 + 3;
+        goto LAB_82cc1a40;
+      case (undefined *)0x82cc1e80:
+        pbVar9 = param_1 + 1;
+        bVar3 = *param_1;
+        param_1 = param_1 + 2;
+        pbVar9 = pbVar10 + ((uint)*pbVar9 * -0x40 - (uint)(bVar3 >> 2));
+        *pbVar10 = pbVar9[-1];
+        pbVar10[1] = *pbVar9;
+        pbVar10[2] = pbVar9[1];
+        pbVar10[3] = pbVar9[2];
+        pbVar10 = pbVar10 + 4;
+        goto LAB_82cc1a40;
+      case (undefined *)0x82cc1ec4:
+        pbVar9 = param_1 + 1;
+        bVar3 = *param_1;
+        param_1 = param_1 + 2;
+        pbVar9 = pbVar10 + ((uint)*pbVar9 * -0x40 - (uint)(bVar3 >> 2));
+        *pbVar10 = pbVar9[-1];
+        pbVar10[1] = *pbVar9;
+        pbVar10[2] = pbVar9[1];
+        pbVar10[3] = pbVar9[2];
+        pbVar10[4] = pbVar9[3];
+        pbVar10 = pbVar10 + 5;
+        goto LAB_82cc1a40;
+      case (undefined *)0x82cc1f10:
+        pbVar9 = param_1 + 1;
+        bVar3 = *param_1;
+        param_1 = param_1 + 2;
+        pbVar9 = pbVar10 + ((uint)*pbVar9 * -0x40 - (uint)(bVar3 >> 2));
+        *pbVar10 = pbVar9[-1];
+        pbVar10[1] = *pbVar9;
+        pbVar10[2] = pbVar9[1];
+        pbVar10[3] = pbVar9[2];
+        pbVar10[4] = pbVar9[3];
+        pbVar10[5] = pbVar9[4];
+        pbVar10 = pbVar10 + 6;
+        goto LAB_82cc1a40;
+      case (undefined *)0x82cc1f64:
+        pbVar9 = param_1 + 1;
+        bVar3 = *param_1;
+        param_1 = param_1 + 2;
+        pbVar9 = pbVar10 + ((uint)*pbVar9 * -0x40 - (uint)(bVar3 >> 2));
+        *pbVar10 = pbVar9[-1];
+        pbVar10[1] = *pbVar9;
+        pbVar10[2] = pbVar9[1];
+        pbVar10[3] = pbVar9[2];
+        pbVar10[4] = pbVar9[3];
+        pbVar10[5] = pbVar9[4];
+        pbVar10[6] = pbVar9[5];
+        pbVar10 = pbVar10 + 7;
+        goto LAB_82cc1a40;
+      case (undefined *)0x82cc1fc0:
+        pbVar9 = param_1 + 1;
+        bVar3 = *param_1;
+        param_1 = param_1 + 2;
+        pbVar9 = pbVar10 + ((uint)*pbVar9 * -0x40 - (uint)(bVar3 >> 2));
+        *pbVar10 = pbVar9[-1];
+        pbVar10[1] = *pbVar9;
+        pbVar10[2] = pbVar9[1];
+        pbVar10[3] = pbVar9[2];
+        pbVar10[4] = pbVar9[3];
+        pbVar10[5] = pbVar9[4];
+        pbVar10[6] = pbVar9[5];
+        pbVar10[7] = pbVar9[6];
+        pbVar10 = pbVar10 + 8;
+        goto LAB_82cc1a40;
+      case (undefined *)0x82cc2024:
+        pbVar9 = pbVar10 + ((uint)param_1[1] * -0x40 - (uint)(*param_1 >> 2));
+        *pbVar10 = pbVar9[-1];
+        pbVar10[1] = *pbVar9;
+        pbVar10[2] = pbVar9[1];
+        pbVar10[3] = pbVar9[2];
+        pbVar10[4] = pbVar9[3];
+        pbVar10[5] = pbVar9[4];
+        pbVar10[6] = pbVar9[5];
+        pbVar10[7] = pbVar9[6];
+        bVar3 = pbVar9[7];
+LAB_82cc1a38:
+        pbVar10[8] = bVar3;
+LAB_82cc1a3c:
+        param_1 = param_1 + 2;
+        pbVar10 = pbVar10 + 9;
+        goto LAB_82cc1a40;
+      case (undefined *)0x82cc2088:
+        pbVar9 = param_1 + 1;
+        bVar3 = *param_1;
+        param_1 = param_1 + 2;
+        pbVar9 = pbVar10 + ((uint)*pbVar9 * -0x40 - (uint)(bVar3 >> 2));
+        *pbVar10 = pbVar9[-1];
+        pbVar10[1] = *pbVar9;
+        pbVar10[2] = pbVar9[1];
+        pbVar10[3] = pbVar9[2];
+        pbVar10[4] = pbVar9[3];
+        pbVar10[5] = pbVar9[4];
+        pbVar10[6] = pbVar9[5];
+        pbVar10[7] = pbVar9[6];
+        pbVar10[8] = pbVar9[7];
+        pbVar10[9] = pbVar9[8];
+        pbVar10 = pbVar10 + 10;
+        goto LAB_82cc1a40;
+      case (undefined *)0x82cc20fc:
+        pbVar9 = param_1 + 1;
+        bVar3 = *param_1;
+        param_1 = param_1 + 2;
+        pbVar9 = pbVar10 + ((uint)*pbVar9 * -0x40 - (uint)(bVar3 >> 2));
+        *pbVar10 = pbVar9[-1];
+        pbVar10[1] = *pbVar9;
+        pbVar10[2] = pbVar9[1];
+        pbVar10[3] = pbVar9[2];
+        pbVar10[4] = pbVar9[3];
+        pbVar10[5] = pbVar9[4];
+        pbVar10[6] = pbVar9[5];
+        pbVar10[7] = pbVar9[6];
+        pbVar10[8] = pbVar9[7];
+        pbVar10[9] = pbVar9[8];
+        pbVar10[10] = pbVar9[9];
+        pbVar10 = pbVar10 + 0xb;
+        goto LAB_82cc1a40;
+      case (undefined *)0x82cc2178:
+        pbVar9 = param_1 + 1;
+        bVar3 = *param_1;
+        param_1 = param_1 + 2;
+        pbVar9 = pbVar10 + ((uint)*pbVar9 * -0x40 - (uint)(bVar3 >> 2));
+        *pbVar10 = pbVar9[-1];
+        pbVar10[1] = *pbVar9;
+        pbVar10[2] = pbVar9[1];
+        pbVar10[3] = pbVar9[2];
+        pbVar10[4] = pbVar9[3];
+        pbVar10[5] = pbVar9[4];
+        pbVar10[6] = pbVar9[5];
+        pbVar10[7] = pbVar9[6];
+        pbVar10[8] = pbVar9[7];
+        pbVar10[9] = pbVar9[8];
+        pbVar10[10] = pbVar9[9];
+        pbVar10[0xb] = pbVar9[10];
+        pbVar10 = pbVar10 + 0xc;
+        goto LAB_82cc1a40;
+      case (undefined *)0x82cc21fc:
+        pbVar9 = param_1 + 1;
+        bVar3 = *param_1;
+        param_1 = param_1 + 2;
+        pbVar9 = pbVar10 + ((uint)*pbVar9 * -0x40 - (uint)(bVar3 >> 2));
+        *pbVar10 = pbVar9[-1];
+        pbVar10[1] = *pbVar9;
+        pbVar10[2] = pbVar9[1];
+        pbVar10[3] = pbVar9[2];
+        pbVar10[4] = pbVar9[3];
+        pbVar10[5] = pbVar9[4];
+        pbVar10[6] = pbVar9[5];
+        pbVar10[7] = pbVar9[6];
+        pbVar10[8] = pbVar9[7];
+        pbVar10[9] = pbVar9[8];
+        pbVar10[10] = pbVar9[9];
+        pbVar10[0xb] = pbVar9[10];
+        pbVar10[0xc] = pbVar9[0xb];
+        pbVar10 = pbVar10 + 0xd;
+        goto LAB_82cc1a40;
+      case (undefined *)0x82cc2288:
+        pbVar9 = param_1 + 1;
+        bVar3 = *param_1;
+        param_1 = param_1 + 2;
+        pbVar9 = pbVar10 + ((uint)*pbVar9 * -0x40 - (uint)(bVar3 >> 2));
+        *pbVar10 = pbVar9[-1];
+        pbVar10[1] = *pbVar9;
+        pbVar10[2] = pbVar9[1];
+        pbVar10[3] = pbVar9[2];
+        pbVar10[4] = pbVar9[3];
+        pbVar10[5] = pbVar9[4];
+        pbVar10[6] = pbVar9[5];
+        pbVar10[7] = pbVar9[6];
+        pbVar10[8] = pbVar9[7];
+        pbVar10[9] = pbVar9[8];
+        pbVar10[10] = pbVar9[9];
+        pbVar10[0xb] = pbVar9[10];
+        pbVar10[0xc] = pbVar9[0xb];
+        pbVar10[0xd] = pbVar9[0xc];
+        pbVar10 = pbVar10 + 0xe;
+        goto LAB_82cc1a40;
+      case (undefined *)0x82cc231c:
+        pbVar9 = param_1 + 1;
+        bVar3 = *param_1;
+        param_1 = param_1 + 2;
+        pbVar9 = pbVar10 + ((uint)*pbVar9 * -0x40 - (uint)(bVar3 >> 2));
+        *pbVar10 = pbVar9[-1];
+        pbVar10[1] = *pbVar9;
+        pbVar10[2] = pbVar9[1];
+        pbVar10[3] = pbVar9[2];
+        pbVar10[4] = pbVar9[3];
+        pbVar10[5] = pbVar9[4];
+        pbVar10[6] = pbVar9[5];
+        pbVar10[7] = pbVar9[6];
+        pbVar10[8] = pbVar9[7];
+        pbVar10[9] = pbVar9[8];
+        pbVar10[10] = pbVar9[9];
+        pbVar10[0xb] = pbVar9[10];
+        pbVar10[0xc] = pbVar9[0xb];
+        pbVar10[0xd] = pbVar9[0xc];
+        pbVar10[0xe] = pbVar9[0xd];
+        pbVar10 = pbVar10 + 0xf;
+        goto LAB_82cc1a40;
+      case (undefined *)0x82cc23b8:
+        pbVar9 = param_1 + 1;
+        bVar3 = *param_1;
+        param_1 = param_1 + 2;
+        pbVar9 = pbVar10 + ((uint)*pbVar9 * -0x40 - (uint)(bVar3 >> 2));
+        *pbVar10 = pbVar9[-1];
+        pbVar10[1] = *pbVar9;
+        pbVar10[2] = pbVar9[1];
+        pbVar10[3] = pbVar9[2];
+        pbVar10[4] = pbVar9[3];
+        pbVar10[5] = pbVar9[4];
+        pbVar10[6] = pbVar9[5];
+        pbVar10[7] = pbVar9[6];
+        pbVar10[8] = pbVar9[7];
+        pbVar10[9] = pbVar9[8];
+        pbVar10[10] = pbVar9[9];
+        pbVar10[0xb] = pbVar9[10];
+        pbVar10[0xc] = pbVar9[0xb];
+        pbVar10[0xd] = pbVar9[0xc];
+        pbVar10[0xe] = pbVar9[0xd];
+        pbVar10[0xf] = pbVar9[0xe];
+        pbVar10 = pbVar10 + 0x10;
+        goto LAB_82cc1a40;
+      case (undefined *)0x82cc245c:
+        pbVar9 = param_1 + 1;
+        bVar3 = *param_1;
+        param_1 = param_1 + 2;
+        pbVar9 = pbVar10 + ((uint)*pbVar9 * -0x40 - (uint)(bVar3 >> 2));
+        *pbVar10 = pbVar9[-1];
+        pbVar10[1] = *pbVar9;
+        pbVar10[2] = pbVar9[1];
+        pbVar10[3] = pbVar9[2];
+        pbVar10[4] = pbVar9[3];
+        pbVar10[5] = pbVar9[4];
+        pbVar10[6] = pbVar9[5];
+        pbVar10[7] = pbVar9[6];
+        pbVar10[8] = pbVar9[7];
+        pbVar10[9] = pbVar9[8];
+        pbVar10[10] = pbVar9[9];
+        pbVar10[0xb] = pbVar9[10];
+        pbVar10[0xc] = pbVar9[0xb];
+        pbVar10[0xd] = pbVar9[0xc];
+        pbVar10[0xe] = pbVar9[0xd];
+        pbVar10[0xf] = pbVar9[0xe];
+        pbVar10[0x10] = pbVar9[0xf];
+        pbVar10 = pbVar10 + 0x11;
+        goto LAB_82cc1a40;
+      case (undefined *)0x82cc2508:
+        pbVar9 = param_1 + 1;
+        bVar3 = *param_1;
+        param_1 = param_1 + 2;
+        pbVar9 = pbVar10 + ((uint)*pbVar9 * -0x40 - (uint)(bVar3 >> 2));
+        *pbVar10 = pbVar9[-1];
+        pbVar10[1] = *pbVar9;
+        pbVar10[2] = pbVar9[1];
+        pbVar10[3] = pbVar9[2];
+        pbVar10[4] = pbVar9[3];
+        pbVar10[5] = pbVar9[4];
+        pbVar10[6] = pbVar9[5];
+        pbVar10[7] = pbVar9[6];
+        pbVar10[8] = pbVar9[7];
+        pbVar10[9] = pbVar9[8];
+        pbVar10[10] = pbVar9[9];
+        pbVar10[0xb] = pbVar9[10];
+        pbVar10[0xc] = pbVar9[0xb];
+        pbVar10[0xd] = pbVar9[0xc];
+        pbVar10[0xe] = pbVar9[0xd];
+        pbVar10[0xf] = pbVar9[0xe];
+        pbVar10[0x10] = pbVar9[0xf];
+        pbVar10[0x11] = pbVar9[0x10];
+        pbVar10 = pbVar10 + 0x12;
+        goto LAB_82cc1a40;
+      case (undefined *)0x82cc25bc:
+        pbVar9 = param_1 + 1;
+        bVar3 = *param_1;
+        param_1 = param_1 + 2;
+        pbVar9 = pbVar10 + ((uint)*pbVar9 * -0x40 - (uint)(bVar3 >> 2));
+        *pbVar10 = pbVar9[-1];
+        pbVar10[1] = *pbVar9;
+        pbVar10[2] = pbVar9[1];
+        pbVar10[3] = pbVar9[2];
+        pbVar10[4] = pbVar9[3];
+        pbVar10[5] = pbVar9[4];
+        pbVar10[6] = pbVar9[5];
+        pbVar10[7] = pbVar9[6];
+        pbVar10[8] = pbVar9[7];
+        pbVar10[9] = pbVar9[8];
+        pbVar10[10] = pbVar9[9];
+        pbVar10[0xb] = pbVar9[10];
+        pbVar10[0xc] = pbVar9[0xb];
+        pbVar10[0xd] = pbVar9[0xc];
+        pbVar10[0xe] = pbVar9[0xd];
+        pbVar10[0xf] = pbVar9[0xe];
+        pbVar10[0x10] = pbVar9[0xf];
+        pbVar10[0x11] = pbVar9[0x10];
+        pbVar10[0x12] = pbVar9[0x11];
+        pbVar10 = pbVar10 + 0x13;
+        goto LAB_82cc1a40;
+      case (undefined *)0x82cc2678:
+        pbVar9 = param_1 + 1;
+        bVar3 = *param_1;
+        param_1 = param_1 + 2;
+        pbVar9 = pbVar10 + ((uint)*pbVar9 * -0x40 - (uint)(bVar3 >> 2));
+        *pbVar10 = pbVar9[-1];
+        pbVar10[1] = *pbVar9;
+        pbVar10[2] = pbVar9[1];
+        pbVar10[3] = pbVar9[2];
+        pbVar10[4] = pbVar9[3];
+        pbVar10[5] = pbVar9[4];
+        pbVar10[6] = pbVar9[5];
+        pbVar10[7] = pbVar9[6];
+        pbVar10[8] = pbVar9[7];
+        pbVar10[9] = pbVar9[8];
+        pbVar10[10] = pbVar9[9];
+        pbVar10[0xb] = pbVar9[10];
+        pbVar10[0xc] = pbVar9[0xb];
+        pbVar10[0xd] = pbVar9[0xc];
+        pbVar10[0xe] = pbVar9[0xd];
+        pbVar10[0xf] = pbVar9[0xe];
+        pbVar10[0x10] = pbVar9[0xf];
+        pbVar10[0x11] = pbVar9[0x10];
+        pbVar10[0x12] = pbVar9[0x11];
+        pbVar10[0x13] = pbVar9[0x12];
+        pbVar10 = pbVar10 + 0x14;
+        goto LAB_82cc1a40;
+      case (undefined *)0x82cc273c:
+        pbVar9 = param_1 + 1;
+        bVar3 = *param_1;
+        param_1 = param_1 + 2;
+        pbVar9 = pbVar10 + ((uint)*pbVar9 * -0x40 - (uint)(bVar3 >> 2));
+        *pbVar10 = pbVar9[-1];
+        pbVar10[1] = *pbVar9;
+        pbVar10[2] = pbVar9[1];
+        pbVar10[3] = pbVar9[2];
+        pbVar10[4] = pbVar9[3];
+        pbVar10[5] = pbVar9[4];
+        pbVar10[6] = pbVar9[5];
+        pbVar10[7] = pbVar9[6];
+        pbVar10[8] = pbVar9[7];
+        pbVar10[9] = pbVar9[8];
+        pbVar10[10] = pbVar9[9];
+        pbVar10[0xb] = pbVar9[10];
+        pbVar10[0xc] = pbVar9[0xb];
+        pbVar10[0xd] = pbVar9[0xc];
+        pbVar10[0xe] = pbVar9[0xd];
+        pbVar10[0xf] = pbVar9[0xe];
+        pbVar10[0x10] = pbVar9[0xf];
+        pbVar10[0x11] = pbVar9[0x10];
+        pbVar10[0x12] = pbVar9[0x11];
+        pbVar10[0x13] = pbVar9[0x12];
+        pbVar10[0x14] = pbVar9[0x13];
+        pbVar10 = pbVar10 + 0x15;
+        goto LAB_82cc1a40;
+      case (undefined *)0x82cc2808:
+        pbVar9 = param_1 + 1;
+        bVar3 = *param_1;
+        param_1 = param_1 + 2;
+        pbVar9 = pbVar10 + ((uint)*pbVar9 * -0x40 - (uint)(bVar3 >> 2));
+        *pbVar10 = pbVar9[-1];
+        pbVar10[1] = *pbVar9;
+        pbVar10[2] = pbVar9[1];
+        pbVar10[3] = pbVar9[2];
+        pbVar10[4] = pbVar9[3];
+        pbVar10[5] = pbVar9[4];
+        pbVar10[6] = pbVar9[5];
+        pbVar10[7] = pbVar9[6];
+        pbVar10[8] = pbVar9[7];
+        pbVar10[9] = pbVar9[8];
+        pbVar10[10] = pbVar9[9];
+        pbVar10[0xb] = pbVar9[10];
+        pbVar10[0xc] = pbVar9[0xb];
+        pbVar10[0xd] = pbVar9[0xc];
+        pbVar10[0xe] = pbVar9[0xd];
+        pbVar10[0xf] = pbVar9[0xe];
+        pbVar10[0x10] = pbVar9[0xf];
+        pbVar10[0x11] = pbVar9[0x10];
+        pbVar10[0x12] = pbVar9[0x11];
+        pbVar10[0x13] = pbVar9[0x12];
+        pbVar10[0x14] = pbVar9[0x13];
+        pbVar10[0x15] = pbVar9[0x14];
+        pbVar10 = pbVar10 + 0x16;
+        goto LAB_82cc1a40;
+      case (undefined *)0x82cc28dc:
+        pbVar9 = param_1 + 1;
+        bVar3 = *param_1;
+        param_1 = param_1 + 2;
+        pbVar9 = pbVar10 + ((uint)*pbVar9 * -0x40 - (uint)(bVar3 >> 2));
+        *pbVar10 = pbVar9[-1];
+        pbVar10[1] = *pbVar9;
+        pbVar10[2] = pbVar9[1];
+        pbVar10[3] = pbVar9[2];
+        pbVar10[4] = pbVar9[3];
+        pbVar10[5] = pbVar9[4];
+        pbVar10[6] = pbVar9[5];
+        pbVar10[7] = pbVar9[6];
+        pbVar10[8] = pbVar9[7];
+        pbVar10[9] = pbVar9[8];
+        pbVar10[10] = pbVar9[9];
+        pbVar10[0xb] = pbVar9[10];
+        pbVar10[0xc] = pbVar9[0xb];
+        pbVar10[0xd] = pbVar9[0xc];
+        pbVar10[0xe] = pbVar9[0xd];
+        pbVar10[0xf] = pbVar9[0xe];
+        pbVar10[0x10] = pbVar9[0xf];
+        pbVar10[0x11] = pbVar9[0x10];
+        pbVar10[0x12] = pbVar9[0x11];
+        pbVar10[0x13] = pbVar9[0x12];
+        pbVar10[0x14] = pbVar9[0x13];
+        pbVar10[0x15] = pbVar9[0x14];
+        pbVar10[0x16] = pbVar9[0x15];
+        pbVar10 = pbVar10 + 0x17;
+        goto LAB_82cc1a40;
+      case (undefined *)0x82cc29b8:
+        pbVar9 = param_1 + 1;
+        bVar3 = *param_1;
+        param_1 = param_1 + 2;
+        pbVar9 = pbVar10 + ((uint)*pbVar9 * -0x40 - (uint)(bVar3 >> 2));
+        *pbVar10 = pbVar9[-1];
+        pbVar10[1] = *pbVar9;
+        pbVar10[2] = pbVar9[1];
+        pbVar10[3] = pbVar9[2];
+        pbVar10[4] = pbVar9[3];
+        pbVar10[5] = pbVar9[4];
+        pbVar10[6] = pbVar9[5];
+        pbVar10[7] = pbVar9[6];
+        pbVar10[8] = pbVar9[7];
+        pbVar10[9] = pbVar9[8];
+        pbVar10[10] = pbVar9[9];
+        pbVar10[0xb] = pbVar9[10];
+        pbVar10[0xc] = pbVar9[0xb];
+        pbVar10[0xd] = pbVar9[0xc];
+        pbVar10[0xe] = pbVar9[0xd];
+        pbVar10[0xf] = pbVar9[0xe];
+        pbVar10[0x10] = pbVar9[0xf];
+        pbVar10[0x11] = pbVar9[0x10];
+        pbVar10[0x12] = pbVar9[0x11];
+        pbVar10[0x13] = pbVar9[0x12];
+        pbVar10[0x14] = pbVar9[0x13];
+        pbVar10[0x15] = pbVar9[0x14];
+        pbVar10[0x16] = pbVar9[0x15];
+        pbVar10[0x17] = pbVar9[0x16];
+        pbVar10 = pbVar10 + 0x18;
+        goto LAB_82cc1a40;
+      case (undefined *)0x82cc2a9c:
+        pbVar9 = param_1 + 1;
+        bVar3 = *param_1;
+        param_1 = param_1 + 2;
+        pbVar9 = pbVar10 + ((uint)*pbVar9 * -0x40 - (uint)(bVar3 >> 2));
+        *pbVar10 = pbVar9[-1];
+        pbVar10[1] = *pbVar9;
+        pbVar10[2] = pbVar9[1];
+        pbVar10[3] = pbVar9[2];
+        pbVar10[4] = pbVar9[3];
+        pbVar10[5] = pbVar9[4];
+        pbVar10[6] = pbVar9[5];
+        pbVar10[7] = pbVar9[6];
+        pbVar10[8] = pbVar9[7];
+        pbVar10[9] = pbVar9[8];
+        pbVar10[10] = pbVar9[9];
+        pbVar10[0xb] = pbVar9[10];
+        pbVar10[0xc] = pbVar9[0xb];
+        pbVar10[0xd] = pbVar9[0xc];
+        pbVar10[0xe] = pbVar9[0xd];
+        pbVar10[0xf] = pbVar9[0xe];
+        pbVar10[0x10] = pbVar9[0xf];
+        pbVar10[0x11] = pbVar9[0x10];
+        pbVar10[0x12] = pbVar9[0x11];
+        pbVar10[0x13] = pbVar9[0x12];
+        pbVar10[0x14] = pbVar9[0x13];
+        pbVar10[0x15] = pbVar9[0x14];
+        pbVar10[0x16] = pbVar9[0x15];
+        pbVar10[0x17] = pbVar9[0x16];
+        pbVar10[0x18] = pbVar9[0x17];
+        pbVar10 = pbVar10 + 0x19;
+        goto LAB_82cc1a40;
+      case (undefined *)0x82cc2b88:
+        pbVar9 = param_1 + 1;
+        bVar3 = *param_1;
+        param_1 = param_1 + 2;
+        pbVar9 = pbVar10 + ((uint)*pbVar9 * -0x40 - (uint)(bVar3 >> 2));
+        *pbVar10 = pbVar9[-1];
+        pbVar10[1] = *pbVar9;
+        pbVar10[2] = pbVar9[1];
+        pbVar10[3] = pbVar9[2];
+        pbVar10[4] = pbVar9[3];
+        pbVar10[5] = pbVar9[4];
+        pbVar10[6] = pbVar9[5];
+        pbVar10[7] = pbVar9[6];
+        pbVar10[8] = pbVar9[7];
+        pbVar10[9] = pbVar9[8];
+        pbVar10[10] = pbVar9[9];
+        pbVar10[0xb] = pbVar9[10];
+        pbVar10[0xc] = pbVar9[0xb];
+        pbVar10[0xd] = pbVar9[0xc];
+        pbVar10[0xe] = pbVar9[0xd];
+        pbVar10[0xf] = pbVar9[0xe];
+        pbVar10[0x10] = pbVar9[0xf];
+        pbVar10[0x11] = pbVar9[0x10];
+        pbVar10[0x12] = pbVar9[0x11];
+        pbVar10[0x13] = pbVar9[0x12];
+        pbVar10[0x14] = pbVar9[0x13];
+        pbVar10[0x15] = pbVar9[0x14];
+        pbVar10[0x16] = pbVar9[0x15];
+        pbVar10[0x17] = pbVar9[0x16];
+        pbVar10[0x18] = pbVar9[0x17];
+        pbVar10[0x19] = pbVar9[0x18];
+        pbVar10 = pbVar10 + 0x1a;
+        goto LAB_82cc1a40;
+      case (undefined *)0x82cc2c7c:
+        pbVar9 = param_1 + 1;
+        bVar3 = *param_1;
+        param_1 = param_1 + 2;
+        pbVar9 = pbVar10 + ((uint)*pbVar9 * -0x40 - (uint)(bVar3 >> 2));
+        *pbVar10 = pbVar9[-1];
+        pbVar10[1] = *pbVar9;
+        pbVar10[2] = pbVar9[1];
+        pbVar10[3] = pbVar9[2];
+        pbVar10[4] = pbVar9[3];
+        pbVar10[5] = pbVar9[4];
+        pbVar10[6] = pbVar9[5];
+        pbVar10[7] = pbVar9[6];
+        pbVar10[8] = pbVar9[7];
+        pbVar10[9] = pbVar9[8];
+        pbVar10[10] = pbVar9[9];
+        pbVar10[0xb] = pbVar9[10];
+        pbVar10[0xc] = pbVar9[0xb];
+        pbVar10[0xd] = pbVar9[0xc];
+        pbVar10[0xe] = pbVar9[0xd];
+        pbVar10[0xf] = pbVar9[0xe];
+        pbVar10[0x10] = pbVar9[0xf];
+        pbVar10[0x11] = pbVar9[0x10];
+        pbVar10[0x12] = pbVar9[0x11];
+        pbVar10[0x13] = pbVar9[0x12];
+        pbVar10[0x14] = pbVar9[0x13];
+        pbVar10[0x15] = pbVar9[0x14];
+        pbVar10[0x16] = pbVar9[0x15];
+        pbVar10[0x17] = pbVar9[0x16];
+        pbVar10[0x18] = pbVar9[0x17];
+        pbVar10[0x19] = pbVar9[0x18];
+        pbVar10[0x1a] = pbVar9[0x19];
+        pbVar10 = pbVar10 + 0x1b;
+        goto LAB_82cc1a40;
+      case (undefined *)0x82cc2d78:
+        pbVar9 = param_1 + 1;
+        bVar3 = *param_1;
+        param_1 = param_1 + 2;
+        pbVar9 = pbVar10 + ((uint)*pbVar9 * -0x40 - (uint)(bVar3 >> 2));
+        *pbVar10 = pbVar9[-1];
+        pbVar10[1] = *pbVar9;
+        pbVar10[2] = pbVar9[1];
+        pbVar10[3] = pbVar9[2];
+        pbVar10[4] = pbVar9[3];
+        pbVar10[5] = pbVar9[4];
+        pbVar10[6] = pbVar9[5];
+        pbVar10[7] = pbVar9[6];
+        pbVar10[8] = pbVar9[7];
+        pbVar10[9] = pbVar9[8];
+        pbVar10[10] = pbVar9[9];
+        pbVar10[0xb] = pbVar9[10];
+        pbVar10[0xc] = pbVar9[0xb];
+        pbVar10[0xd] = pbVar9[0xc];
+        pbVar10[0xe] = pbVar9[0xd];
+        pbVar10[0xf] = pbVar9[0xe];
+        pbVar10[0x10] = pbVar9[0xf];
+        pbVar10[0x11] = pbVar9[0x10];
+        pbVar10[0x12] = pbVar9[0x11];
+        pbVar10[0x13] = pbVar9[0x12];
+        pbVar10[0x14] = pbVar9[0x13];
+        pbVar10[0x15] = pbVar9[0x14];
+        pbVar10[0x16] = pbVar9[0x15];
+        pbVar10[0x17] = pbVar9[0x16];
+        pbVar10[0x18] = pbVar9[0x17];
+        pbVar10[0x19] = pbVar9[0x18];
+        pbVar10[0x1a] = pbVar9[0x19];
+        pbVar10[0x1b] = pbVar9[0x1a];
+        pbVar10 = pbVar10 + 0x1c;
+        goto LAB_82cc1a40;
+      case (undefined *)0x82cc2e7c:
+        pbVar9 = param_1 + 1;
+        bVar3 = *param_1;
+        param_1 = param_1 + 2;
+        pbVar9 = pbVar10 + ((uint)*pbVar9 * -0x40 - (uint)(bVar3 >> 2));
+        *pbVar10 = pbVar9[-1];
+        pbVar10[1] = *pbVar9;
+        pbVar10[2] = pbVar9[1];
+        pbVar10[3] = pbVar9[2];
+        pbVar10[4] = pbVar9[3];
+        pbVar10[5] = pbVar9[4];
+        pbVar10[6] = pbVar9[5];
+        pbVar10[7] = pbVar9[6];
+        pbVar10[8] = pbVar9[7];
+        pbVar10[9] = pbVar9[8];
+        pbVar10[10] = pbVar9[9];
+        pbVar10[0xb] = pbVar9[10];
+        pbVar10[0xc] = pbVar9[0xb];
+        pbVar10[0xd] = pbVar9[0xc];
+        pbVar10[0xe] = pbVar9[0xd];
+        pbVar10[0xf] = pbVar9[0xe];
+        pbVar10[0x10] = pbVar9[0xf];
+        pbVar10[0x11] = pbVar9[0x10];
+        pbVar10[0x12] = pbVar9[0x11];
+        pbVar10[0x13] = pbVar9[0x12];
+        pbVar10[0x14] = pbVar9[0x13];
+        pbVar10[0x15] = pbVar9[0x14];
+        pbVar10[0x16] = pbVar9[0x15];
+        pbVar10[0x17] = pbVar9[0x16];
+        pbVar10[0x18] = pbVar9[0x17];
+        pbVar10[0x19] = pbVar9[0x18];
+        pbVar10[0x1a] = pbVar9[0x19];
+        pbVar10[0x1b] = pbVar9[0x1a];
+        pbVar10[0x1c] = pbVar9[0x1b];
+        pbVar10 = pbVar10 + 0x1d;
+        goto LAB_82cc1a40;
+      case (undefined *)0x82cc2f88:
+        pbVar9 = param_1 + 1;
+        bVar3 = *param_1;
+        param_1 = param_1 + 2;
+        pbVar9 = pbVar10 + ((uint)*pbVar9 * -0x40 - (uint)(bVar3 >> 2));
+        *pbVar10 = pbVar9[-1];
+        pbVar10[1] = *pbVar9;
+        pbVar10[2] = pbVar9[1];
+        pbVar10[3] = pbVar9[2];
+        pbVar10[4] = pbVar9[3];
+        pbVar10[5] = pbVar9[4];
+        pbVar10[6] = pbVar9[5];
+        pbVar10[7] = pbVar9[6];
+        pbVar10[8] = pbVar9[7];
+        pbVar10[9] = pbVar9[8];
+        pbVar10[10] = pbVar9[9];
+        pbVar10[0xb] = pbVar9[10];
+        pbVar10[0xc] = pbVar9[0xb];
+        pbVar10[0xd] = pbVar9[0xc];
+        pbVar10[0xe] = pbVar9[0xd];
+        pbVar10[0xf] = pbVar9[0xe];
+        pbVar10[0x10] = pbVar9[0xf];
+        pbVar10[0x11] = pbVar9[0x10];
+        pbVar10[0x12] = pbVar9[0x11];
+        pbVar10[0x13] = pbVar9[0x12];
+        pbVar10[0x14] = pbVar9[0x13];
+        pbVar10[0x15] = pbVar9[0x14];
+        pbVar10[0x16] = pbVar9[0x15];
+        pbVar10[0x17] = pbVar9[0x16];
+        pbVar10[0x18] = pbVar9[0x17];
+        pbVar10[0x19] = pbVar9[0x18];
+        pbVar10[0x1a] = pbVar9[0x19];
+        pbVar10[0x1b] = pbVar9[0x1a];
+        pbVar10[0x1c] = pbVar9[0x1b];
+        pbVar10[0x1d] = pbVar9[0x1c];
+        pbVar10 = pbVar10 + 0x1e;
+        goto LAB_82cc1a40;
+      case (undefined *)0x82cc309c:
+        pbVar9 = param_1 + 1;
+        bVar3 = *param_1;
+        param_1 = param_1 + 2;
+        pbVar9 = pbVar10 + ((uint)*pbVar9 * -0x40 - (uint)(bVar3 >> 2));
+        *pbVar10 = pbVar9[-1];
+        pbVar10[1] = *pbVar9;
+        pbVar10[2] = pbVar9[1];
+        pbVar10[3] = pbVar9[2];
+        pbVar10[4] = pbVar9[3];
+        pbVar10[5] = pbVar9[4];
+        pbVar10[6] = pbVar9[5];
+        pbVar10[7] = pbVar9[6];
+        pbVar10[8] = pbVar9[7];
+        pbVar10[9] = pbVar9[8];
+        pbVar10[10] = pbVar9[9];
+        pbVar10[0xb] = pbVar9[10];
+        pbVar10[0xc] = pbVar9[0xb];
+        pbVar10[0xd] = pbVar9[0xc];
+        pbVar10[0xe] = pbVar9[0xd];
+        pbVar10[0xf] = pbVar9[0xe];
+        pbVar10[0x10] = pbVar9[0xf];
+        pbVar10[0x11] = pbVar9[0x10];
+        pbVar10[0x12] = pbVar9[0x11];
+        pbVar10[0x13] = pbVar9[0x12];
+        pbVar10[0x14] = pbVar9[0x13];
+        pbVar10[0x15] = pbVar9[0x14];
+        pbVar10[0x16] = pbVar9[0x15];
+        pbVar10[0x17] = pbVar9[0x16];
+        pbVar10[0x18] = pbVar9[0x17];
+        pbVar10[0x19] = pbVar9[0x18];
+        pbVar10[0x1a] = pbVar9[0x19];
+        pbVar10[0x1b] = pbVar9[0x1a];
+        pbVar10[0x1c] = pbVar9[0x1b];
+        pbVar10[0x1d] = pbVar9[0x1c];
+        pbVar10[0x1e] = pbVar9[0x1d];
+        pbVar10 = pbVar10 + 0x1f;
+        goto LAB_82cc1a40;
+      case (undefined *)0x82cc31b8:
+        pbVar9 = param_1 + 1;
+        bVar3 = *param_1;
+        param_1 = param_1 + 2;
+        pbVar9 = pbVar10 + ((uint)*pbVar9 * -0x40 - (uint)(bVar3 >> 2));
+        *pbVar10 = pbVar9[-1];
+        pbVar10[1] = *pbVar9;
+        pbVar10[2] = pbVar9[1];
+        pbVar10[3] = pbVar9[2];
+        pbVar10[4] = pbVar9[3];
+        pbVar10[5] = pbVar9[4];
+        pbVar10[6] = pbVar9[5];
+        pbVar10[7] = pbVar9[6];
+        pbVar10[8] = pbVar9[7];
+        pbVar10[9] = pbVar9[8];
+        pbVar10[10] = pbVar9[9];
+        pbVar10[0xb] = pbVar9[10];
+        pbVar10[0xc] = pbVar9[0xb];
+        pbVar10[0xd] = pbVar9[0xc];
+        pbVar10[0xe] = pbVar9[0xd];
+        pbVar10[0xf] = pbVar9[0xe];
+        pbVar10[0x10] = pbVar9[0xf];
+        pbVar10[0x11] = pbVar9[0x10];
+        pbVar10[0x12] = pbVar9[0x11];
+        pbVar10[0x13] = pbVar9[0x12];
+        pbVar10[0x14] = pbVar9[0x13];
+        pbVar10[0x15] = pbVar9[0x14];
+        pbVar10[0x16] = pbVar9[0x15];
+        pbVar10[0x17] = pbVar9[0x16];
+        pbVar10[0x18] = pbVar9[0x17];
+        pbVar10[0x19] = pbVar9[0x18];
+        pbVar10[0x1a] = pbVar9[0x19];
+        pbVar10[0x1b] = pbVar9[0x1a];
+        pbVar10[0x1c] = pbVar9[0x1b];
+        pbVar10[0x1d] = pbVar9[0x1c];
+        pbVar10[0x1e] = pbVar9[0x1d];
+        pbVar10[0x1f] = pbVar9[0x1e];
+        pbVar10 = pbVar10 + 0x20;
+        goto LAB_82cc1a40;
+      case (undefined *)0x82cc32dc:
+        pbVar9 = param_1 + 1;
+        bVar3 = *param_1;
+        param_1 = param_1 + 2;
+        pbVar9 = pbVar10 + ((uint)*pbVar9 * -0x40 - (uint)(bVar3 >> 2));
+        *pbVar10 = pbVar9[-1];
+        pbVar10[1] = *pbVar9;
+        pbVar10[2] = pbVar9[1];
+        pbVar10[3] = pbVar9[2];
+        pbVar10[4] = pbVar9[3];
+        pbVar10[5] = pbVar9[4];
+        pbVar10[6] = pbVar9[5];
+        pbVar10[7] = pbVar9[6];
+        pbVar10[8] = pbVar9[7];
+        pbVar10[9] = pbVar9[8];
+        pbVar10[10] = pbVar9[9];
+        pbVar10[0xb] = pbVar9[10];
+        pbVar10[0xc] = pbVar9[0xb];
+        pbVar10[0xd] = pbVar9[0xc];
+        pbVar10[0xe] = pbVar9[0xd];
+        pbVar10[0xf] = pbVar9[0xe];
+        pbVar10[0x10] = pbVar9[0xf];
+        pbVar10[0x11] = pbVar9[0x10];
+        pbVar10[0x12] = pbVar9[0x11];
+        pbVar10[0x13] = pbVar9[0x12];
+        pbVar10[0x14] = pbVar9[0x13];
+        pbVar10[0x15] = pbVar9[0x14];
+        pbVar10[0x16] = pbVar9[0x15];
+        pbVar10[0x17] = pbVar9[0x16];
+        pbVar10[0x18] = pbVar9[0x17];
+        pbVar10[0x19] = pbVar9[0x18];
+        pbVar10[0x1a] = pbVar9[0x19];
+        pbVar10[0x1b] = pbVar9[0x1a];
+        pbVar10[0x1c] = pbVar9[0x1b];
+        pbVar10[0x1d] = pbVar9[0x1c];
+        pbVar10[0x1e] = pbVar9[0x1d];
+        pbVar10[0x1f] = pbVar9[0x1e];
+        pbVar10[0x20] = pbVar9[0x1f];
+        pbVar10 = pbVar10 + 0x21;
+        goto LAB_82cc1a40;
+      case (undefined *)0x82cc3408:
+        bVar3 = *param_1;
+        param_1 = param_1 + 1;
+        pbVar9 = pbVar10 + (uint)bVar3 * -8;
+        *pbVar10 = pbVar9[-1];
+        pbVar10[1] = *pbVar9;
+        uVar7 = 0x100;
+        pbVar10[2] = pbVar9[1];
+        pbVar10 = pbVar10 + 3;
+        goto LAB_82cbfe2c;
+      case (undefined *)0x82cc343c:
+        pbVar9 = pbVar10 + (uint)*param_1 * -8;
+        *pbVar10 = pbVar9[-1];
+        pbVar10[1] = *pbVar9;
+        pbVar10[2] = pbVar9[1];
+        pbVar10 = pbVar10 + 3;
+        break;
+      case (undefined *)0x82cc3468:
+        pbVar9 = pbVar10 + (uint)*param_1 * -8;
+        *pbVar10 = pbVar9[-1];
+        pbVar10[1] = *pbVar9;
+        pbVar10[2] = pbVar9[1];
+        pbVar10 = pbVar10 + 3;
+        goto LAB_82cc64a0;
+      case (undefined *)0x82cc3494:
+        pbVar9 = pbVar10 + (uint)*param_1 * -8;
+        *pbVar10 = pbVar9[-1];
+        pbVar10[1] = *pbVar9;
+        pbVar10[2] = pbVar9[1];
+        pbVar10 = pbVar10 + 3;
+        goto LAB_82cc6514;
+      case (undefined *)0x82cc34c0:
+        bVar3 = *param_1;
+        param_1 = param_1 + 1;
+        pbVar9 = pbVar10 + (uint)bVar3 * -8;
+        *pbVar10 = pbVar9[-2];
+        pbVar10[1] = pbVar9[-1];
+        uVar7 = 0x100;
+        pbVar10[2] = *pbVar9;
+        pbVar10 = pbVar10 + 3;
+        goto LAB_82cbfe2c;
+      case (undefined *)0x82cc34f4:
+        pbVar9 = pbVar10 + (uint)*param_1 * -8;
+        *pbVar10 = pbVar9[-2];
+        pbVar10[1] = pbVar9[-1];
+        pbVar10[2] = *pbVar9;
+        pbVar10 = pbVar10 + 3;
+        break;
+      case (undefined *)0x82cc3520:
+        pbVar9 = pbVar10 + (uint)*param_1 * -8;
+        *pbVar10 = pbVar9[-2];
+        pbVar10[1] = pbVar9[-1];
+        pbVar10[2] = *pbVar9;
+        pbVar10 = pbVar10 + 3;
+        goto LAB_82cc64a0;
+      case (undefined *)0x82cc354c:
+        pbVar9 = pbVar10 + (uint)*param_1 * -8;
+        *pbVar10 = pbVar9[-2];
+        pbVar10[1] = pbVar9[-1];
+        pbVar10[2] = *pbVar9;
+        pbVar10 = pbVar10 + 3;
+        goto LAB_82cc6514;
+      case (undefined *)0x82cc3578:
+        bVar3 = *param_1;
+        param_1 = param_1 + 1;
+        *pbVar10 = pbVar10[(uint)bVar3 * -8 + -3];
+        pbVar10[1] = pbVar10[(uint)bVar3 * -8 + -2];
+        uVar7 = 0x100;
+        pbVar10[2] = pbVar10[(uint)bVar3 * -8 + -1];
+        pbVar10 = pbVar10 + 3;
+        goto LAB_82cbfe2c;
+      case (undefined *)0x82cc35ac:
+        bVar3 = *param_1;
+        *pbVar10 = pbVar10[(uint)bVar3 * -8 + -3];
+        pbVar10[1] = pbVar10[(uint)bVar3 * -8 + -2];
+        pbVar10[2] = pbVar10[(uint)bVar3 * -8 + -1];
+        pbVar10 = pbVar10 + 3;
+        break;
+      case (undefined *)0x82cc35d8:
+        bVar3 = *param_1;
+        *pbVar10 = pbVar10[(uint)bVar3 * -8 + -3];
+        pbVar10[1] = pbVar10[(uint)bVar3 * -8 + -2];
+        pbVar10[2] = pbVar10[(uint)bVar3 * -8 + -1];
+        pbVar10 = pbVar10 + 3;
+        goto LAB_82cc64a0;
+      case (undefined *)0x82cc3604:
+        bVar3 = *param_1;
+        *pbVar10 = pbVar10[(uint)bVar3 * -8 + -3];
+        pbVar10[1] = pbVar10[(uint)bVar3 * -8 + -2];
+        pbVar10[2] = pbVar10[(uint)bVar3 * -8 + -1];
+        pbVar10 = pbVar10 + 3;
+        goto LAB_82cc6514;
+      case (undefined *)0x82cc3630:
+        bVar3 = *param_1;
+        param_1 = param_1 + 1;
+        *pbVar10 = pbVar10[(uint)bVar3 * -8 + -4];
+        pbVar10[1] = pbVar10[(uint)bVar3 * -8 + -3];
+        uVar7 = 0x100;
+        pbVar10[2] = pbVar10[(uint)bVar3 * -8 + -2];
+        pbVar10 = pbVar10 + 3;
+        goto LAB_82cbfe2c;
+      case (undefined *)0x82cc3664:
+        bVar3 = *param_1;
+        *pbVar10 = pbVar10[(uint)bVar3 * -8 + -4];
+        pbVar10[1] = pbVar10[(uint)bVar3 * -8 + -3];
+        pbVar10[2] = pbVar10[(uint)bVar3 * -8 + -2];
+        pbVar10 = pbVar10 + 3;
+        break;
+      case (undefined *)0x82cc3690:
+        bVar3 = *param_1;
+        *pbVar10 = pbVar10[(uint)bVar3 * -8 + -4];
+        pbVar10[1] = pbVar10[(uint)bVar3 * -8 + -3];
+        pbVar10[2] = pbVar10[(uint)bVar3 * -8 + -2];
+        pbVar10 = pbVar10 + 3;
+        goto LAB_82cc64a0;
+      case (undefined *)0x82cc36bc:
+        bVar3 = *param_1;
+        *pbVar10 = pbVar10[(uint)bVar3 * -8 + -4];
+        pbVar10[1] = pbVar10[(uint)bVar3 * -8 + -3];
+        pbVar10[2] = pbVar10[(uint)bVar3 * -8 + -2];
+        pbVar10 = pbVar10 + 3;
+        goto LAB_82cc6514;
+      case (undefined *)0x82cc36e8:
+        bVar3 = *param_1;
+        param_1 = param_1 + 1;
+        *pbVar10 = pbVar10[(uint)bVar3 * -8 + -5];
+        pbVar10[1] = pbVar10[(uint)bVar3 * -8 + -4];
+        uVar7 = 0x100;
+        pbVar10[2] = pbVar10[(uint)bVar3 * -8 + -3];
+        pbVar10 = pbVar10 + 3;
+        goto LAB_82cbfe2c;
+      case (undefined *)0x82cc371c:
+        bVar3 = *param_1;
+        *pbVar10 = pbVar10[(uint)bVar3 * -8 + -5];
+        pbVar10[1] = pbVar10[(uint)bVar3 * -8 + -4];
+        pbVar10[2] = pbVar10[(uint)bVar3 * -8 + -3];
+        pbVar10 = pbVar10 + 3;
+        break;
+      case (undefined *)0x82cc3748:
+        bVar3 = *param_1;
+        *pbVar10 = pbVar10[(uint)bVar3 * -8 + -5];
+        pbVar10[1] = pbVar10[(uint)bVar3 * -8 + -4];
+        pbVar10[2] = pbVar10[(uint)bVar3 * -8 + -3];
+        pbVar10 = pbVar10 + 3;
+        goto LAB_82cc64a0;
+      case (undefined *)0x82cc3774:
+        bVar3 = *param_1;
+        *pbVar10 = pbVar10[(uint)bVar3 * -8 + -5];
+        pbVar10[1] = pbVar10[(uint)bVar3 * -8 + -4];
+        pbVar10[2] = pbVar10[(uint)bVar3 * -8 + -3];
+        pbVar10 = pbVar10 + 3;
+        goto LAB_82cc6514;
+      case (undefined *)0x82cc37a0:
+        bVar3 = *param_1;
+        param_1 = param_1 + 1;
+        *pbVar10 = pbVar10[(uint)bVar3 * -8 + -6];
+        pbVar10[1] = pbVar10[(uint)bVar3 * -8 + -5];
+        uVar7 = 0x100;
+        pbVar10[2] = pbVar10[(uint)bVar3 * -8 + -4];
+        pbVar10 = pbVar10 + 3;
+        goto LAB_82cbfe2c;
+      case (undefined *)0x82cc37d4:
+        bVar3 = *param_1;
+        *pbVar10 = pbVar10[(uint)bVar3 * -8 + -6];
+        pbVar10[1] = pbVar10[(uint)bVar3 * -8 + -5];
+        pbVar10[2] = pbVar10[(uint)bVar3 * -8 + -4];
+        pbVar10 = pbVar10 + 3;
+        break;
+      case (undefined *)0x82cc3800:
+        bVar3 = *param_1;
+        *pbVar10 = pbVar10[(uint)bVar3 * -8 + -6];
+        pbVar10[1] = pbVar10[(uint)bVar3 * -8 + -5];
+        pbVar10[2] = pbVar10[(uint)bVar3 * -8 + -4];
+        pbVar10 = pbVar10 + 3;
+        goto LAB_82cc64a0;
+      case (undefined *)0x82cc382c:
+        bVar3 = *param_1;
+        *pbVar10 = pbVar10[(uint)bVar3 * -8 + -6];
+        pbVar10[1] = pbVar10[(uint)bVar3 * -8 + -5];
+        pbVar10[2] = pbVar10[(uint)bVar3 * -8 + -4];
+        pbVar10 = pbVar10 + 3;
+        goto LAB_82cc6514;
+      case (undefined *)0x82cc3858:
+        bVar3 = *param_1;
+        param_1 = param_1 + 1;
+        *pbVar10 = pbVar10[(uint)bVar3 * -8 + -7];
+        pbVar10[1] = pbVar10[(uint)bVar3 * -8 + -6];
+        uVar7 = 0x100;
+        pbVar10[2] = pbVar10[(uint)bVar3 * -8 + -5];
+        pbVar10 = pbVar10 + 3;
+        goto LAB_82cbfe2c;
+      case (undefined *)0x82cc388c:
+        bVar3 = *param_1;
+        *pbVar10 = pbVar10[(uint)bVar3 * -8 + -7];
+        pbVar10[1] = pbVar10[(uint)bVar3 * -8 + -6];
+        pbVar10[2] = pbVar10[(uint)bVar3 * -8 + -5];
+        pbVar10 = pbVar10 + 3;
+        break;
+      case (undefined *)0x82cc38b8:
+        bVar3 = *param_1;
+        *pbVar10 = pbVar10[(uint)bVar3 * -8 + -7];
+        pbVar10[1] = pbVar10[(uint)bVar3 * -8 + -6];
+        pbVar10[2] = pbVar10[(uint)bVar3 * -8 + -5];
+        pbVar10 = pbVar10 + 3;
+        goto LAB_82cc64a0;
+      case (undefined *)0x82cc38e4:
+        bVar3 = *param_1;
+        *pbVar10 = pbVar10[(uint)bVar3 * -8 + -7];
+        pbVar10[1] = pbVar10[(uint)bVar3 * -8 + -6];
+        pbVar10[2] = pbVar10[(uint)bVar3 * -8 + -5];
+        pbVar10 = pbVar10 + 3;
+        goto LAB_82cc6514;
+      case (undefined *)0x82cc3910:
+        bVar3 = *param_1;
+        param_1 = param_1 + 1;
+        *pbVar10 = pbVar10[(uint)bVar3 * -8 + -8];
+        pbVar10[1] = pbVar10[(uint)bVar3 * -8 + -7];
+        uVar7 = 0x100;
+        pbVar10[2] = pbVar10[(uint)bVar3 * -8 + -6];
+        pbVar10 = pbVar10 + 3;
+        goto LAB_82cbfe2c;
+      case (undefined *)0x82cc3944:
+        bVar3 = *param_1;
+        *pbVar10 = pbVar10[(uint)bVar3 * -8 + -8];
+        pbVar10[1] = pbVar10[(uint)bVar3 * -8 + -7];
+        pbVar10[2] = pbVar10[(uint)bVar3 * -8 + -6];
+        pbVar10 = pbVar10 + 3;
+        break;
+      case (undefined *)0x82cc3970:
+        bVar3 = *param_1;
+        *pbVar10 = pbVar10[(uint)bVar3 * -8 + -8];
+        pbVar10[1] = pbVar10[(uint)bVar3 * -8 + -7];
+        pbVar10[2] = pbVar10[(uint)bVar3 * -8 + -6];
+        pbVar10 = pbVar10 + 3;
+        goto LAB_82cc64a0;
+      case (undefined *)0x82cc399c:
+        bVar3 = *param_1;
+        *pbVar10 = pbVar10[(uint)bVar3 * -8 + -8];
+        pbVar10[1] = pbVar10[(uint)bVar3 * -8 + -7];
+        pbVar10[2] = pbVar10[(uint)bVar3 * -8 + -6];
+        pbVar10 = pbVar10 + 3;
+        goto LAB_82cc6514;
+      case (undefined *)0x82cc39c8:
+        bVar3 = *param_1;
+        param_1 = param_1 + 1;
+        pbVar9 = pbVar10 + (uint)bVar3 * -8;
+        *pbVar10 = pbVar9[-1];
+        pbVar10[1] = *pbVar9;
+        pbVar10[2] = pbVar9[1];
+        pbVar10[3] = pbVar9[2];
+        uVar7 = 0x100;
+        pbVar10 = pbVar10 + 4;
+        goto LAB_82cbfe2c;
+      case (undefined *)0x82cc3a04:
+        pbVar9 = pbVar10 + (uint)*param_1 * -8;
+        *pbVar10 = pbVar9[-1];
+        pbVar10[1] = *pbVar9;
+        pbVar10[2] = pbVar9[1];
+        pbVar10[3] = pbVar9[2];
+        pbVar10 = pbVar10 + 4;
+        break;
+      case (undefined *)0x82cc3a38:
+        pbVar9 = pbVar10 + (uint)*param_1 * -8;
+        *pbVar10 = pbVar9[-1];
+        pbVar10[1] = *pbVar9;
+        pbVar10[2] = pbVar9[1];
+        pbVar10[3] = pbVar9[2];
+        pbVar10 = pbVar10 + 4;
+        goto LAB_82cc64a0;
+      case (undefined *)0x82cc3a6c:
+        pbVar9 = pbVar10 + (uint)*param_1 * -8;
+        *pbVar10 = pbVar9[-1];
+        pbVar10[1] = *pbVar9;
+        pbVar10[2] = pbVar9[1];
+        pbVar10[3] = pbVar9[2];
+        pbVar10 = pbVar10 + 4;
+        goto LAB_82cc6514;
+      case (undefined *)0x82cc3aa0:
+        bVar3 = *param_1;
+        param_1 = param_1 + 1;
+        pbVar9 = pbVar10 + (uint)bVar3 * -8;
+        *pbVar10 = pbVar9[-2];
+        pbVar10[1] = pbVar9[-1];
+        pbVar10[2] = *pbVar9;
+        pbVar10[3] = pbVar9[1];
+        uVar7 = 0x100;
+        pbVar10 = pbVar10 + 4;
+        goto LAB_82cbfe2c;
+      case (undefined *)0x82cc3adc:
+        pbVar9 = pbVar10 + (uint)*param_1 * -8;
+        *pbVar10 = pbVar9[-2];
+        pbVar10[1] = pbVar9[-1];
+        pbVar10[2] = *pbVar9;
+        pbVar10[3] = pbVar9[1];
+        pbVar10 = pbVar10 + 4;
+        break;
+      case (undefined *)0x82cc3b10:
+        pbVar9 = pbVar10 + (uint)*param_1 * -8;
+        *pbVar10 = pbVar9[-2];
+        pbVar10[1] = pbVar9[-1];
+        pbVar10[2] = *pbVar9;
+        pbVar10[3] = pbVar9[1];
+        pbVar10 = pbVar10 + 4;
+        goto LAB_82cc64a0;
+      case (undefined *)0x82cc3b44:
+        pbVar9 = pbVar10 + (uint)*param_1 * -8;
+        *pbVar10 = pbVar9[-2];
+        pbVar10[1] = pbVar9[-1];
+        pbVar10[2] = *pbVar9;
+        pbVar10[3] = pbVar9[1];
+        pbVar10 = pbVar10 + 4;
+        goto LAB_82cc6514;
+      case (undefined *)0x82cc3b78:
+        bVar3 = *param_1;
+        param_1 = param_1 + 1;
+        pbVar9 = pbVar10 + (uint)bVar3 * -8;
+        *pbVar10 = pbVar9[-3];
+        pbVar10[1] = pbVar9[-2];
+        pbVar10[2] = pbVar9[-1];
+        pbVar10[3] = *pbVar9;
+        uVar7 = 0x100;
+        pbVar10 = pbVar10 + 4;
+        goto LAB_82cbfe2c;
+      case (undefined *)0x82cc3bb4:
+        pbVar9 = pbVar10 + (uint)*param_1 * -8;
+        *pbVar10 = pbVar9[-3];
+        pbVar10[1] = pbVar9[-2];
+        pbVar10[2] = pbVar9[-1];
+        pbVar10[3] = *pbVar9;
+        pbVar10 = pbVar10 + 4;
+        break;
+      case (undefined *)0x82cc3be8:
+        pbVar9 = pbVar10 + (uint)*param_1 * -8;
+        *pbVar10 = pbVar9[-3];
+        pbVar10[1] = pbVar9[-2];
+        pbVar10[2] = pbVar9[-1];
+        pbVar10[3] = *pbVar9;
+        pbVar10 = pbVar10 + 4;
+        goto LAB_82cc64a0;
+      case (undefined *)0x82cc3c1c:
+        pbVar9 = pbVar10 + (uint)*param_1 * -8;
+        *pbVar10 = pbVar9[-3];
+        pbVar10[1] = pbVar9[-2];
+        pbVar10[2] = pbVar9[-1];
+        pbVar10[3] = *pbVar9;
+        pbVar10 = pbVar10 + 4;
+        goto LAB_82cc6514;
+      case (undefined *)0x82cc3c50:
+        bVar3 = *param_1;
+        param_1 = param_1 + 1;
+        *pbVar10 = pbVar10[(uint)bVar3 * -8 + -4];
+        pbVar10[1] = pbVar10[(uint)bVar3 * -8 + -3];
+        pbVar10[2] = pbVar10[(uint)bVar3 * -8 + -2];
+        pbVar10[3] = pbVar10[(uint)bVar3 * -8 + -1];
+        uVar7 = 0x100;
+        pbVar10 = pbVar10 + 4;
+        goto LAB_82cbfe2c;
+      case (undefined *)0x82cc3c8c:
+        bVar3 = *param_1;
+        *pbVar10 = pbVar10[(uint)bVar3 * -8 + -4];
+        pbVar10[1] = pbVar10[(uint)bVar3 * -8 + -3];
+        pbVar10[2] = pbVar10[(uint)bVar3 * -8 + -2];
+        pbVar10[3] = pbVar10[(uint)bVar3 * -8 + -1];
+        pbVar10 = pbVar10 + 4;
+        break;
+      case (undefined *)0x82cc3cc0:
+        bVar3 = *param_1;
+        *pbVar10 = pbVar10[(uint)bVar3 * -8 + -4];
+        pbVar10[1] = pbVar10[(uint)bVar3 * -8 + -3];
+        pbVar10[2] = pbVar10[(uint)bVar3 * -8 + -2];
+        pbVar10[3] = pbVar10[(uint)bVar3 * -8 + -1];
+        pbVar10 = pbVar10 + 4;
+        goto LAB_82cc64a0;
+      case (undefined *)0x82cc3cf4:
+        bVar3 = *param_1;
+        *pbVar10 = pbVar10[(uint)bVar3 * -8 + -4];
+        pbVar10[1] = pbVar10[(uint)bVar3 * -8 + -3];
+        pbVar10[2] = pbVar10[(uint)bVar3 * -8 + -2];
+        pbVar10[3] = pbVar10[(uint)bVar3 * -8 + -1];
+        pbVar10 = pbVar10 + 4;
+        goto LAB_82cc6514;
+      case (undefined *)0x82cc3d28:
+        bVar3 = *param_1;
+        param_1 = param_1 + 1;
+        *pbVar10 = pbVar10[(uint)bVar3 * -8 + -5];
+        pbVar10[1] = pbVar10[(uint)bVar3 * -8 + -4];
+        pbVar10[2] = pbVar10[(uint)bVar3 * -8 + -3];
+        pbVar10[3] = pbVar10[(uint)bVar3 * -8 + -2];
+        uVar7 = 0x100;
+        pbVar10 = pbVar10 + 4;
+        goto LAB_82cbfe2c;
+      case (undefined *)0x82cc3d64:
+        bVar3 = *param_1;
+        *pbVar10 = pbVar10[(uint)bVar3 * -8 + -5];
+        pbVar10[1] = pbVar10[(uint)bVar3 * -8 + -4];
+        pbVar10[2] = pbVar10[(uint)bVar3 * -8 + -3];
+        pbVar10[3] = pbVar10[(uint)bVar3 * -8 + -2];
+        pbVar10 = pbVar10 + 4;
+        break;
+      case (undefined *)0x82cc3d98:
+        bVar3 = *param_1;
+        *pbVar10 = pbVar10[(uint)bVar3 * -8 + -5];
+        pbVar10[1] = pbVar10[(uint)bVar3 * -8 + -4];
+        pbVar10[2] = pbVar10[(uint)bVar3 * -8 + -3];
+        pbVar10[3] = pbVar10[(uint)bVar3 * -8 + -2];
+        pbVar10 = pbVar10 + 4;
+        goto LAB_82cc64a0;
+      case (undefined *)0x82cc3dcc:
+        bVar3 = *param_1;
+        *pbVar10 = pbVar10[(uint)bVar3 * -8 + -5];
+        pbVar10[1] = pbVar10[(uint)bVar3 * -8 + -4];
+        pbVar10[2] = pbVar10[(uint)bVar3 * -8 + -3];
+        pbVar10[3] = pbVar10[(uint)bVar3 * -8 + -2];
+        pbVar10 = pbVar10 + 4;
+        goto LAB_82cc6514;
+      case (undefined *)0x82cc3e00:
+        bVar3 = *param_1;
+        param_1 = param_1 + 1;
+        *pbVar10 = pbVar10[(uint)bVar3 * -8 + -6];
+        pbVar10[1] = pbVar10[(uint)bVar3 * -8 + -5];
+        pbVar10[2] = pbVar10[(uint)bVar3 * -8 + -4];
+        pbVar10[3] = pbVar10[(uint)bVar3 * -8 + -3];
+        uVar7 = 0x100;
+        pbVar10 = pbVar10 + 4;
+        goto LAB_82cbfe2c;
+      case (undefined *)0x82cc3e3c:
+        bVar3 = *param_1;
+        *pbVar10 = pbVar10[(uint)bVar3 * -8 + -6];
+        pbVar10[1] = pbVar10[(uint)bVar3 * -8 + -5];
+        pbVar10[2] = pbVar10[(uint)bVar3 * -8 + -4];
+        pbVar10[3] = pbVar10[(uint)bVar3 * -8 + -3];
+        pbVar10 = pbVar10 + 4;
+        break;
+      case (undefined *)0x82cc3e70:
+        bVar3 = *param_1;
+        *pbVar10 = pbVar10[(uint)bVar3 * -8 + -6];
+        pbVar10[1] = pbVar10[(uint)bVar3 * -8 + -5];
+        pbVar10[2] = pbVar10[(uint)bVar3 * -8 + -4];
+        pbVar10[3] = pbVar10[(uint)bVar3 * -8 + -3];
+        pbVar10 = pbVar10 + 4;
+        goto LAB_82cc64a0;
+      case (undefined *)0x82cc3ea4:
+        bVar3 = *param_1;
+        *pbVar10 = pbVar10[(uint)bVar3 * -8 + -6];
+        pbVar10[1] = pbVar10[(uint)bVar3 * -8 + -5];
+        pbVar10[2] = pbVar10[(uint)bVar3 * -8 + -4];
+        pbVar10[3] = pbVar10[(uint)bVar3 * -8 + -3];
+        pbVar10 = pbVar10 + 4;
+        goto LAB_82cc6514;
+      case (undefined *)0x82cc3ed8:
+        bVar3 = *param_1;
+        param_1 = param_1 + 1;
+        *pbVar10 = pbVar10[(uint)bVar3 * -8 + -7];
+        pbVar10[1] = pbVar10[(uint)bVar3 * -8 + -6];
+        pbVar10[2] = pbVar10[(uint)bVar3 * -8 + -5];
+        pbVar10[3] = pbVar10[(uint)bVar3 * -8 + -4];
+        uVar7 = 0x100;
+        pbVar10 = pbVar10 + 4;
+        goto LAB_82cbfe2c;
+      case (undefined *)0x82cc3f14:
+        bVar3 = *param_1;
+        *pbVar10 = pbVar10[(uint)bVar3 * -8 + -7];
+        pbVar10[1] = pbVar10[(uint)bVar3 * -8 + -6];
+        pbVar10[2] = pbVar10[(uint)bVar3 * -8 + -5];
+        pbVar10[3] = pbVar10[(uint)bVar3 * -8 + -4];
+        pbVar10 = pbVar10 + 4;
+        break;
+      case (undefined *)0x82cc3f48:
+        bVar3 = *param_1;
+        *pbVar10 = pbVar10[(uint)bVar3 * -8 + -7];
+        pbVar10[1] = pbVar10[(uint)bVar3 * -8 + -6];
+        pbVar10[2] = pbVar10[(uint)bVar3 * -8 + -5];
+        pbVar10[3] = pbVar10[(uint)bVar3 * -8 + -4];
+        pbVar10 = pbVar10 + 4;
+        goto LAB_82cc64a0;
+      case (undefined *)0x82cc3f7c:
+        bVar3 = *param_1;
+        *pbVar10 = pbVar10[(uint)bVar3 * -8 + -7];
+        pbVar10[1] = pbVar10[(uint)bVar3 * -8 + -6];
+        pbVar10[2] = pbVar10[(uint)bVar3 * -8 + -5];
+        pbVar10[3] = pbVar10[(uint)bVar3 * -8 + -4];
+        pbVar10 = pbVar10 + 4;
+        goto LAB_82cc6514;
+      case (undefined *)0x82cc3fb0:
+        bVar3 = *param_1;
+        param_1 = param_1 + 1;
+        *pbVar10 = pbVar10[(uint)bVar3 * -8 + -8];
+        pbVar10[1] = pbVar10[(uint)bVar3 * -8 + -7];
+        pbVar10[2] = pbVar10[(uint)bVar3 * -8 + -6];
+        pbVar10[3] = pbVar10[(uint)bVar3 * -8 + -5];
+        uVar7 = 0x100;
+        pbVar10 = pbVar10 + 4;
+        goto LAB_82cbfe2c;
+      case (undefined *)0x82cc3fec:
+        bVar3 = *param_1;
+        *pbVar10 = pbVar10[(uint)bVar3 * -8 + -8];
+        pbVar10[1] = pbVar10[(uint)bVar3 * -8 + -7];
+        pbVar10[2] = pbVar10[(uint)bVar3 * -8 + -6];
+        pbVar10[3] = pbVar10[(uint)bVar3 * -8 + -5];
+        pbVar10 = pbVar10 + 4;
+        break;
+      case (undefined *)0x82cc4020:
+        bVar3 = *param_1;
+        *pbVar10 = pbVar10[(uint)bVar3 * -8 + -8];
+        pbVar10[1] = pbVar10[(uint)bVar3 * -8 + -7];
+        pbVar10[2] = pbVar10[(uint)bVar3 * -8 + -6];
+        pbVar10[3] = pbVar10[(uint)bVar3 * -8 + -5];
+        pbVar10 = pbVar10 + 4;
+        goto LAB_82cc64a0;
+      case (undefined *)0x82cc4054:
+        bVar3 = *param_1;
+        *pbVar10 = pbVar10[(uint)bVar3 * -8 + -8];
+        pbVar10[1] = pbVar10[(uint)bVar3 * -8 + -7];
+        pbVar10[2] = pbVar10[(uint)bVar3 * -8 + -6];
+        pbVar10[3] = pbVar10[(uint)bVar3 * -8 + -5];
+        pbVar10 = pbVar10 + 4;
+        goto LAB_82cc6514;
+      case (undefined *)0x82cc4088:
+        bVar3 = *param_1;
+        param_1 = param_1 + 1;
+        pbVar9 = pbVar10 + (uint)bVar3 * -8;
+        *pbVar10 = pbVar9[-1];
+        pbVar10[1] = *pbVar9;
+        pbVar10[2] = pbVar9[1];
+        pbVar10[3] = pbVar9[2];
+        uVar7 = 0x100;
+        pbVar10[4] = pbVar9[3];
+        pbVar10 = pbVar10 + 5;
+        goto LAB_82cbfe2c;
+      case (undefined *)0x82cc40cc:
+        pbVar9 = pbVar10 + (uint)*param_1 * -8;
+        *pbVar10 = pbVar9[-1];
+        pbVar10[1] = *pbVar9;
+        pbVar10[2] = pbVar9[1];
+        pbVar10[3] = pbVar9[2];
+        pbVar10[4] = pbVar9[3];
+        pbVar10 = pbVar10 + 5;
+        break;
+      case (undefined *)0x82cc4108:
+        pbVar9 = pbVar10 + (uint)*param_1 * -8;
+        *pbVar10 = pbVar9[-1];
+        pbVar10[1] = *pbVar9;
+        pbVar10[2] = pbVar9[1];
+        pbVar10[3] = pbVar9[2];
+        pbVar10[4] = pbVar9[3];
+        pbVar10 = pbVar10 + 5;
+        goto LAB_82cc64a0;
+      case (undefined *)0x82cc4144:
+        pbVar9 = pbVar10 + (uint)*param_1 * -8;
+        *pbVar10 = pbVar9[-1];
+        pbVar10[1] = *pbVar9;
+        pbVar10[2] = pbVar9[1];
+        pbVar10[3] = pbVar9[2];
+        pbVar10[4] = pbVar9[3];
+        pbVar10 = pbVar10 + 5;
+        goto LAB_82cc6514;
+      case (undefined *)0x82cc4180:
+        bVar3 = *param_1;
+        param_1 = param_1 + 1;
+        pbVar9 = pbVar10 + (uint)bVar3 * -8;
+        *pbVar10 = pbVar9[-2];
+        pbVar10[1] = pbVar9[-1];
+        pbVar10[2] = *pbVar9;
+        pbVar10[3] = pbVar9[1];
+        uVar7 = 0x100;
+        pbVar10[4] = pbVar9[2];
+        pbVar10 = pbVar10 + 5;
+        goto LAB_82cbfe2c;
+      case (undefined *)0x82cc41c4:
+        pbVar9 = pbVar10 + (uint)*param_1 * -8;
+        *pbVar10 = pbVar9[-2];
+        pbVar10[1] = pbVar9[-1];
+        pbVar10[2] = *pbVar9;
+        pbVar10[3] = pbVar9[1];
+        pbVar10[4] = pbVar9[2];
+        pbVar10 = pbVar10 + 5;
+        break;
+      case (undefined *)0x82cc4200:
+        pbVar9 = pbVar10 + (uint)*param_1 * -8;
+        *pbVar10 = pbVar9[-2];
+        pbVar10[1] = pbVar9[-1];
+        pbVar10[2] = *pbVar9;
+        pbVar10[3] = pbVar9[1];
+        pbVar10[4] = pbVar9[2];
+        pbVar10 = pbVar10 + 5;
+        goto LAB_82cc64a0;
+      case (undefined *)0x82cc423c:
+        pbVar9 = pbVar10 + (uint)*param_1 * -8;
+        *pbVar10 = pbVar9[-2];
+        pbVar10[1] = pbVar9[-1];
+        pbVar10[2] = *pbVar9;
+        pbVar10[3] = pbVar9[1];
+        pbVar10[4] = pbVar9[2];
+        pbVar10 = pbVar10 + 5;
+        goto LAB_82cc6514;
+      case (undefined *)0x82cc4278:
+        bVar3 = *param_1;
+        param_1 = param_1 + 1;
+        pbVar9 = pbVar10 + (uint)bVar3 * -8;
+        *pbVar10 = pbVar9[-3];
+        pbVar10[1] = pbVar9[-2];
+        pbVar10[2] = pbVar9[-1];
+        pbVar10[3] = *pbVar9;
+        uVar7 = 0x100;
+        pbVar10[4] = pbVar9[1];
+        pbVar10 = pbVar10 + 5;
+        goto LAB_82cbfe2c;
+      case (undefined *)0x82cc42bc:
+        pbVar9 = pbVar10 + (uint)*param_1 * -8;
+        *pbVar10 = pbVar9[-3];
+        pbVar10[1] = pbVar9[-2];
+        pbVar10[2] = pbVar9[-1];
+        pbVar10[3] = *pbVar9;
+        pbVar10[4] = pbVar9[1];
+        pbVar10 = pbVar10 + 5;
+        break;
+      case (undefined *)0x82cc42f8:
+        pbVar9 = pbVar10 + (uint)*param_1 * -8;
+        *pbVar10 = pbVar9[-3];
+        pbVar10[1] = pbVar9[-2];
+        pbVar10[2] = pbVar9[-1];
+        pbVar10[3] = *pbVar9;
+        pbVar10[4] = pbVar9[1];
+        pbVar10 = pbVar10 + 5;
+        goto LAB_82cc64a0;
+      case (undefined *)0x82cc4334:
+        pbVar9 = pbVar10 + (uint)*param_1 * -8;
+        *pbVar10 = pbVar9[-3];
+        pbVar10[1] = pbVar9[-2];
+        pbVar10[2] = pbVar9[-1];
+        pbVar10[3] = *pbVar9;
+        pbVar10[4] = pbVar9[1];
+        pbVar10 = pbVar10 + 5;
+        goto LAB_82cc6514;
+      case (undefined *)0x82cc4370:
+        bVar3 = *param_1;
+        param_1 = param_1 + 1;
+        pbVar9 = pbVar10 + (uint)bVar3 * -8;
+        *pbVar10 = pbVar9[-4];
+        pbVar10[1] = pbVar9[-3];
+        pbVar10[2] = pbVar9[-2];
+        pbVar10[3] = pbVar9[-1];
+        uVar7 = 0x100;
+        pbVar10[4] = *pbVar9;
+        pbVar10 = pbVar10 + 5;
+        goto LAB_82cbfe2c;
+      case (undefined *)0x82cc43b4:
+        pbVar9 = pbVar10 + (uint)*param_1 * -8;
+        *pbVar10 = pbVar9[-4];
+        pbVar10[1] = pbVar9[-3];
+        pbVar10[2] = pbVar9[-2];
+        pbVar10[3] = pbVar9[-1];
+        pbVar10[4] = *pbVar9;
+        pbVar10 = pbVar10 + 5;
+        break;
+      case (undefined *)0x82cc43f0:
+        pbVar9 = pbVar10 + (uint)*param_1 * -8;
+        *pbVar10 = pbVar9[-4];
+        pbVar10[1] = pbVar9[-3];
+        pbVar10[2] = pbVar9[-2];
+        pbVar10[3] = pbVar9[-1];
+        pbVar10[4] = *pbVar9;
+        pbVar10 = pbVar10 + 5;
+        goto LAB_82cc64a0;
+      case (undefined *)0x82cc442c:
+        pbVar9 = pbVar10 + (uint)*param_1 * -8;
+        *pbVar10 = pbVar9[-4];
+        pbVar10[1] = pbVar9[-3];
+        pbVar10[2] = pbVar9[-2];
+        pbVar10[3] = pbVar9[-1];
+        pbVar10[4] = *pbVar9;
+        pbVar10 = pbVar10 + 5;
+        goto LAB_82cc6514;
+      case (undefined *)0x82cc4468:
+        bVar3 = *param_1;
+        param_1 = param_1 + 1;
+        *pbVar10 = pbVar10[(uint)bVar3 * -8 + -5];
+        pbVar10[1] = pbVar10[(uint)bVar3 * -8 + -4];
+        pbVar10[2] = pbVar10[(uint)bVar3 * -8 + -3];
+        pbVar10[3] = pbVar10[(uint)bVar3 * -8 + -2];
+        uVar7 = 0x100;
+        pbVar10[4] = pbVar10[(uint)bVar3 * -8 + -1];
+        pbVar10 = pbVar10 + 5;
+        goto LAB_82cbfe2c;
+      case (undefined *)0x82cc44ac:
+        bVar3 = *param_1;
+        *pbVar10 = pbVar10[(uint)bVar3 * -8 + -5];
+        pbVar10[1] = pbVar10[(uint)bVar3 * -8 + -4];
+        pbVar10[2] = pbVar10[(uint)bVar3 * -8 + -3];
+        pbVar10[3] = pbVar10[(uint)bVar3 * -8 + -2];
+        pbVar10[4] = pbVar10[(uint)bVar3 * -8 + -1];
+        pbVar10 = pbVar10 + 5;
+        break;
+      case (undefined *)0x82cc44e8:
+        bVar3 = *param_1;
+        *pbVar10 = pbVar10[(uint)bVar3 * -8 + -5];
+        pbVar10[1] = pbVar10[(uint)bVar3 * -8 + -4];
+        pbVar10[2] = pbVar10[(uint)bVar3 * -8 + -3];
+        pbVar10[3] = pbVar10[(uint)bVar3 * -8 + -2];
+        pbVar10[4] = pbVar10[(uint)bVar3 * -8 + -1];
+        pbVar10 = pbVar10 + 5;
+        goto LAB_82cc64a0;
+      case (undefined *)0x82cc4524:
+        bVar3 = *param_1;
+        *pbVar10 = pbVar10[(uint)bVar3 * -8 + -5];
+        pbVar10[1] = pbVar10[(uint)bVar3 * -8 + -4];
+        pbVar10[2] = pbVar10[(uint)bVar3 * -8 + -3];
+        pbVar10[3] = pbVar10[(uint)bVar3 * -8 + -2];
+        pbVar10[4] = pbVar10[(uint)bVar3 * -8 + -1];
+        pbVar10 = pbVar10 + 5;
+        goto LAB_82cc6514;
+      case (undefined *)0x82cc4560:
+        bVar3 = *param_1;
+        param_1 = param_1 + 1;
+        *pbVar10 = pbVar10[(uint)bVar3 * -8 + -6];
+        pbVar10[1] = pbVar10[(uint)bVar3 * -8 + -5];
+        pbVar10[2] = pbVar10[(uint)bVar3 * -8 + -4];
+        pbVar10[3] = pbVar10[(uint)bVar3 * -8 + -3];
+        uVar7 = 0x100;
+        pbVar10[4] = pbVar10[(uint)bVar3 * -8 + -2];
+        pbVar10 = pbVar10 + 5;
+        goto LAB_82cbfe2c;
+      case (undefined *)0x82cc45a4:
+        bVar3 = *param_1;
+        *pbVar10 = pbVar10[(uint)bVar3 * -8 + -6];
+        pbVar10[1] = pbVar10[(uint)bVar3 * -8 + -5];
+        pbVar10[2] = pbVar10[(uint)bVar3 * -8 + -4];
+        pbVar10[3] = pbVar10[(uint)bVar3 * -8 + -3];
+        pbVar10[4] = pbVar10[(uint)bVar3 * -8 + -2];
+        pbVar10 = pbVar10 + 5;
+        break;
+      case (undefined *)0x82cc45e0:
+        bVar3 = *param_1;
+        *pbVar10 = pbVar10[(uint)bVar3 * -8 + -6];
+        pbVar10[1] = pbVar10[(uint)bVar3 * -8 + -5];
+        pbVar10[2] = pbVar10[(uint)bVar3 * -8 + -4];
+        pbVar10[3] = pbVar10[(uint)bVar3 * -8 + -3];
+        pbVar10[4] = pbVar10[(uint)bVar3 * -8 + -2];
+        pbVar10 = pbVar10 + 5;
+        goto LAB_82cc64a0;
+      case (undefined *)0x82cc461c:
+        bVar3 = *param_1;
+        *pbVar10 = pbVar10[(uint)bVar3 * -8 + -6];
+        pbVar10[1] = pbVar10[(uint)bVar3 * -8 + -5];
+        pbVar10[2] = pbVar10[(uint)bVar3 * -8 + -4];
+        pbVar10[3] = pbVar10[(uint)bVar3 * -8 + -3];
+        pbVar10[4] = pbVar10[(uint)bVar3 * -8 + -2];
+        pbVar10 = pbVar10 + 5;
+        goto LAB_82cc6514;
+      case (undefined *)0x82cc4658:
+        bVar3 = *param_1;
+        param_1 = param_1 + 1;
+        *pbVar10 = pbVar10[(uint)bVar3 * -8 + -7];
+        pbVar10[1] = pbVar10[(uint)bVar3 * -8 + -6];
+        pbVar10[2] = pbVar10[(uint)bVar3 * -8 + -5];
+        pbVar10[3] = pbVar10[(uint)bVar3 * -8 + -4];
+        uVar7 = 0x100;
+        pbVar10[4] = pbVar10[(uint)bVar3 * -8 + -3];
+        pbVar10 = pbVar10 + 5;
+        goto LAB_82cbfe2c;
+      case (undefined *)0x82cc469c:
+        bVar3 = *param_1;
+        *pbVar10 = pbVar10[(uint)bVar3 * -8 + -7];
+        pbVar10[1] = pbVar10[(uint)bVar3 * -8 + -6];
+        pbVar10[2] = pbVar10[(uint)bVar3 * -8 + -5];
+        pbVar10[3] = pbVar10[(uint)bVar3 * -8 + -4];
+        pbVar10[4] = pbVar10[(uint)bVar3 * -8 + -3];
+        pbVar10 = pbVar10 + 5;
+        break;
+      case (undefined *)0x82cc46d8:
+        bVar3 = *param_1;
+        *pbVar10 = pbVar10[(uint)bVar3 * -8 + -7];
+        pbVar10[1] = pbVar10[(uint)bVar3 * -8 + -6];
+        pbVar10[2] = pbVar10[(uint)bVar3 * -8 + -5];
+        pbVar10[3] = pbVar10[(uint)bVar3 * -8 + -4];
+        pbVar10[4] = pbVar10[(uint)bVar3 * -8 + -3];
+        pbVar10 = pbVar10 + 5;
+        goto LAB_82cc64a0;
+      case (undefined *)0x82cc4714:
+        bVar3 = *param_1;
+        *pbVar10 = pbVar10[(uint)bVar3 * -8 + -7];
+        pbVar10[1] = pbVar10[(uint)bVar3 * -8 + -6];
+        pbVar10[2] = pbVar10[(uint)bVar3 * -8 + -5];
+        pbVar10[3] = pbVar10[(uint)bVar3 * -8 + -4];
+        pbVar10[4] = pbVar10[(uint)bVar3 * -8 + -3];
+        pbVar10 = pbVar10 + 5;
+        goto LAB_82cc6514;
+      case (undefined *)0x82cc4750:
+        bVar3 = *param_1;
+        param_1 = param_1 + 1;
+        *pbVar10 = pbVar10[(uint)bVar3 * -8 + -8];
+        pbVar10[1] = pbVar10[(uint)bVar3 * -8 + -7];
+        pbVar10[2] = pbVar10[(uint)bVar3 * -8 + -6];
+        pbVar10[3] = pbVar10[(uint)bVar3 * -8 + -5];
+        uVar7 = 0x100;
+        pbVar10[4] = pbVar10[(uint)bVar3 * -8 + -4];
+        pbVar10 = pbVar10 + 5;
+        goto LAB_82cbfe2c;
+      case (undefined *)0x82cc4794:
+        bVar3 = *param_1;
+        *pbVar10 = pbVar10[(uint)bVar3 * -8 + -8];
+        pbVar10[1] = pbVar10[(uint)bVar3 * -8 + -7];
+        pbVar10[2] = pbVar10[(uint)bVar3 * -8 + -6];
+        pbVar10[3] = pbVar10[(uint)bVar3 * -8 + -5];
+        pbVar10[4] = pbVar10[(uint)bVar3 * -8 + -4];
+        pbVar10 = pbVar10 + 5;
+        break;
+      case (undefined *)0x82cc47d0:
+        bVar3 = *param_1;
+        *pbVar10 = pbVar10[(uint)bVar3 * -8 + -8];
+        pbVar10[1] = pbVar10[(uint)bVar3 * -8 + -7];
+        pbVar10[2] = pbVar10[(uint)bVar3 * -8 + -6];
+        pbVar10[3] = pbVar10[(uint)bVar3 * -8 + -5];
+        pbVar10[4] = pbVar10[(uint)bVar3 * -8 + -4];
+        pbVar10 = pbVar10 + 5;
+        goto LAB_82cc64a0;
+      case (undefined *)0x82cc480c:
+        bVar3 = *param_1;
+        *pbVar10 = pbVar10[(uint)bVar3 * -8 + -8];
+        pbVar10[1] = pbVar10[(uint)bVar3 * -8 + -7];
+        pbVar10[2] = pbVar10[(uint)bVar3 * -8 + -6];
+        pbVar10[3] = pbVar10[(uint)bVar3 * -8 + -5];
+        pbVar10[4] = pbVar10[(uint)bVar3 * -8 + -4];
+        pbVar10 = pbVar10 + 5;
+        goto LAB_82cc6514;
+      case (undefined *)0x82cc4848:
+        bVar3 = *param_1;
+        param_1 = param_1 + 1;
+        pbVar9 = pbVar10 + (uint)bVar3 * -8;
+        *pbVar10 = pbVar9[-1];
+        pbVar10[1] = *pbVar9;
+        pbVar10[2] = pbVar9[1];
+        pbVar10[3] = pbVar9[2];
+        pbVar10[4] = pbVar9[3];
+        pbVar10[5] = pbVar9[4];
+        uVar7 = 0x100;
+        pbVar10 = pbVar10 + 6;
+        goto LAB_82cbfe2c;
+      case (undefined *)0x82cc4894:
+        pbVar9 = pbVar10 + (uint)*param_1 * -8;
+        *pbVar10 = pbVar9[-1];
+        pbVar10[1] = *pbVar9;
+        pbVar10[2] = pbVar9[1];
+        pbVar10[3] = pbVar9[2];
+        pbVar10[4] = pbVar9[3];
+        pbVar10[5] = pbVar9[4];
+        pbVar10 = pbVar10 + 6;
+        break;
+      case (undefined *)0x82cc48d8:
+        pbVar9 = pbVar10 + (uint)*param_1 * -8;
+        *pbVar10 = pbVar9[-1];
+        pbVar10[1] = *pbVar9;
+        pbVar10[2] = pbVar9[1];
+        pbVar10[3] = pbVar9[2];
+        pbVar10[4] = pbVar9[3];
+        pbVar10[5] = pbVar9[4];
+        pbVar10 = pbVar10 + 6;
+        goto LAB_82cc64a0;
+      case (undefined *)0x82cc491c:
+        pbVar9 = pbVar10 + (uint)*param_1 * -8;
+        *pbVar10 = pbVar9[-1];
+        pbVar10[1] = *pbVar9;
+        pbVar10[2] = pbVar9[1];
+        pbVar10[3] = pbVar9[2];
+        pbVar10[4] = pbVar9[3];
+        pbVar10[5] = pbVar9[4];
+        pbVar10 = pbVar10 + 6;
+        goto LAB_82cc6514;
+      case (undefined *)0x82cc4960:
+        bVar3 = *param_1;
+        param_1 = param_1 + 1;
+        pbVar9 = pbVar10 + (uint)bVar3 * -8;
+        *pbVar10 = pbVar9[-2];
+        pbVar10[1] = pbVar9[-1];
+        pbVar10[2] = *pbVar9;
+        pbVar10[3] = pbVar9[1];
+        pbVar10[4] = pbVar9[2];
+        pbVar10[5] = pbVar9[3];
+        uVar7 = 0x100;
+        pbVar10 = pbVar10 + 6;
+        goto LAB_82cbfe2c;
+      case (undefined *)0x82cc49ac:
+        pbVar9 = pbVar10 + (uint)*param_1 * -8;
+        *pbVar10 = pbVar9[-2];
+        pbVar10[1] = pbVar9[-1];
+        pbVar10[2] = *pbVar9;
+        pbVar10[3] = pbVar9[1];
+        pbVar10[4] = pbVar9[2];
+        pbVar10[5] = pbVar9[3];
+        pbVar10 = pbVar10 + 6;
+        break;
+      case (undefined *)0x82cc49f0:
+        pbVar9 = pbVar10 + (uint)*param_1 * -8;
+        *pbVar10 = pbVar9[-2];
+        pbVar10[1] = pbVar9[-1];
+        pbVar10[2] = *pbVar9;
+        pbVar10[3] = pbVar9[1];
+        pbVar10[4] = pbVar9[2];
+        pbVar10[5] = pbVar9[3];
+        pbVar10 = pbVar10 + 6;
+        goto LAB_82cc64a0;
+      case (undefined *)0x82cc4a34:
+        pbVar9 = pbVar10 + (uint)*param_1 * -8;
+        *pbVar10 = pbVar9[-2];
+        pbVar10[1] = pbVar9[-1];
+        pbVar10[2] = *pbVar9;
+        pbVar10[3] = pbVar9[1];
+        pbVar10[4] = pbVar9[2];
+        pbVar10[5] = pbVar9[3];
+        pbVar10 = pbVar10 + 6;
+        goto LAB_82cc6514;
+      case (undefined *)0x82cc4a78:
+        bVar3 = *param_1;
+        param_1 = param_1 + 1;
+        pbVar9 = pbVar10 + (uint)bVar3 * -8;
+        *pbVar10 = pbVar9[-3];
+        pbVar10[1] = pbVar9[-2];
+        pbVar10[2] = pbVar9[-1];
+        pbVar10[3] = *pbVar9;
+        pbVar10[4] = pbVar9[1];
+        pbVar10[5] = pbVar9[2];
+        uVar7 = 0x100;
+        pbVar10 = pbVar10 + 6;
+        goto LAB_82cbfe2c;
+      case (undefined *)0x82cc4ac4:
+        pbVar9 = pbVar10 + (uint)*param_1 * -8;
+        *pbVar10 = pbVar9[-3];
+        pbVar10[1] = pbVar9[-2];
+        pbVar10[2] = pbVar9[-1];
+        pbVar10[3] = *pbVar9;
+        pbVar10[4] = pbVar9[1];
+        pbVar10[5] = pbVar9[2];
+        pbVar10 = pbVar10 + 6;
+        break;
+      case (undefined *)0x82cc4b08:
+        pbVar9 = pbVar10 + (uint)*param_1 * -8;
+        *pbVar10 = pbVar9[-3];
+        pbVar10[1] = pbVar9[-2];
+        pbVar10[2] = pbVar9[-1];
+        pbVar10[3] = *pbVar9;
+        pbVar10[4] = pbVar9[1];
+        pbVar10[5] = pbVar9[2];
+        pbVar10 = pbVar10 + 6;
+        goto LAB_82cc64a0;
+      case (undefined *)0x82cc4b4c:
+        pbVar9 = pbVar10 + (uint)*param_1 * -8;
+        *pbVar10 = pbVar9[-3];
+        pbVar10[1] = pbVar9[-2];
+        pbVar10[2] = pbVar9[-1];
+        pbVar10[3] = *pbVar9;
+        pbVar10[4] = pbVar9[1];
+        pbVar10[5] = pbVar9[2];
+        pbVar10 = pbVar10 + 6;
+        goto LAB_82cc6514;
+      case (undefined *)0x82cc4b90:
+        bVar3 = *param_1;
+        param_1 = param_1 + 1;
+        pbVar9 = pbVar10 + (uint)bVar3 * -8;
+        *pbVar10 = pbVar9[-4];
+        pbVar10[1] = pbVar9[-3];
+        pbVar10[2] = pbVar9[-2];
+        pbVar10[3] = pbVar9[-1];
+        pbVar10[4] = *pbVar9;
+        pbVar10[5] = pbVar9[1];
+        uVar7 = 0x100;
+        pbVar10 = pbVar10 + 6;
+        goto LAB_82cbfe2c;
+      case (undefined *)0x82cc4bdc:
+        pbVar9 = pbVar10 + (uint)*param_1 * -8;
+        *pbVar10 = pbVar9[-4];
+        pbVar10[1] = pbVar9[-3];
+        pbVar10[2] = pbVar9[-2];
+        pbVar10[3] = pbVar9[-1];
+        pbVar10[4] = *pbVar9;
+        pbVar10[5] = pbVar9[1];
+        pbVar10 = pbVar10 + 6;
+        break;
+      case (undefined *)0x82cc4c20:
+        pbVar9 = pbVar10 + (uint)*param_1 * -8;
+        *pbVar10 = pbVar9[-4];
+        pbVar10[1] = pbVar9[-3];
+        pbVar10[2] = pbVar9[-2];
+        pbVar10[3] = pbVar9[-1];
+        pbVar10[4] = *pbVar9;
+        pbVar10[5] = pbVar9[1];
+        pbVar10 = pbVar10 + 6;
+        goto LAB_82cc64a0;
+      case (undefined *)0x82cc4c64:
+        pbVar9 = pbVar10 + (uint)*param_1 * -8;
+        *pbVar10 = pbVar9[-4];
+        pbVar10[1] = pbVar9[-3];
+        pbVar10[2] = pbVar9[-2];
+        pbVar10[3] = pbVar9[-1];
+        pbVar10[4] = *pbVar9;
+        pbVar10[5] = pbVar9[1];
+        pbVar10 = pbVar10 + 6;
+        goto LAB_82cc6514;
+      case (undefined *)0x82cc4ca8:
+        bVar3 = *param_1;
+        param_1 = param_1 + 1;
+        pbVar9 = pbVar10 + (uint)bVar3 * -8;
+        *pbVar10 = pbVar9[-5];
+        pbVar10[1] = pbVar9[-4];
+        pbVar10[2] = pbVar9[-3];
+        pbVar10[3] = pbVar9[-2];
+        pbVar10[4] = pbVar9[-1];
+        pbVar10[5] = *pbVar9;
+        uVar7 = 0x100;
+        pbVar10 = pbVar10 + 6;
+        goto LAB_82cbfe2c;
+      case (undefined *)0x82cc4cf4:
+        pbVar9 = pbVar10 + (uint)*param_1 * -8;
+        *pbVar10 = pbVar9[-5];
+        pbVar10[1] = pbVar9[-4];
+        pbVar10[2] = pbVar9[-3];
+        pbVar10[3] = pbVar9[-2];
+        pbVar10[4] = pbVar9[-1];
+        pbVar10[5] = *pbVar9;
+        pbVar10 = pbVar10 + 6;
+        break;
+      case (undefined *)0x82cc4d38:
+        pbVar9 = pbVar10 + (uint)*param_1 * -8;
+        *pbVar10 = pbVar9[-5];
+        pbVar10[1] = pbVar9[-4];
+        pbVar10[2] = pbVar9[-3];
+        pbVar10[3] = pbVar9[-2];
+        pbVar10[4] = pbVar9[-1];
+        pbVar10[5] = *pbVar9;
+        pbVar10 = pbVar10 + 6;
+        goto LAB_82cc64a0;
+      case (undefined *)0x82cc4d7c:
+        pbVar9 = pbVar10 + (uint)*param_1 * -8;
+        *pbVar10 = pbVar9[-5];
+        pbVar10[1] = pbVar9[-4];
+        pbVar10[2] = pbVar9[-3];
+        pbVar10[3] = pbVar9[-2];
+        pbVar10[4] = pbVar9[-1];
+        pbVar10[5] = *pbVar9;
+        pbVar10 = pbVar10 + 6;
+        goto LAB_82cc6514;
+      case (undefined *)0x82cc4dc0:
+        bVar3 = *param_1;
+        param_1 = param_1 + 1;
+        *pbVar10 = pbVar10[(uint)bVar3 * -8 + -6];
+        pbVar10[1] = pbVar10[(uint)bVar3 * -8 + -5];
+        pbVar10[2] = pbVar10[(uint)bVar3 * -8 + -4];
+        pbVar10[3] = pbVar10[(uint)bVar3 * -8 + -3];
+        pbVar10[4] = pbVar10[(uint)bVar3 * -8 + -2];
+        pbVar10[5] = pbVar10[(uint)bVar3 * -8 + -1];
+        uVar7 = 0x100;
+        pbVar10 = pbVar10 + 6;
+        goto LAB_82cbfe2c;
+      case (undefined *)0x82cc4e0c:
+        bVar3 = *param_1;
+        *pbVar10 = pbVar10[(uint)bVar3 * -8 + -6];
+        pbVar10[1] = pbVar10[(uint)bVar3 * -8 + -5];
+        pbVar10[2] = pbVar10[(uint)bVar3 * -8 + -4];
+        pbVar10[3] = pbVar10[(uint)bVar3 * -8 + -3];
+        pbVar10[4] = pbVar10[(uint)bVar3 * -8 + -2];
+        pbVar10[5] = pbVar10[(uint)bVar3 * -8 + -1];
+        pbVar10 = pbVar10 + 6;
+        break;
+      case (undefined *)0x82cc4e50:
+        bVar3 = *param_1;
+        *pbVar10 = pbVar10[(uint)bVar3 * -8 + -6];
+        pbVar10[1] = pbVar10[(uint)bVar3 * -8 + -5];
+        pbVar10[2] = pbVar10[(uint)bVar3 * -8 + -4];
+        pbVar10[3] = pbVar10[(uint)bVar3 * -8 + -3];
+        pbVar10[4] = pbVar10[(uint)bVar3 * -8 + -2];
+        pbVar10[5] = pbVar10[(uint)bVar3 * -8 + -1];
+        pbVar10 = pbVar10 + 6;
+        goto LAB_82cc64a0;
+      case (undefined *)0x82cc4e94:
+        bVar3 = *param_1;
+        *pbVar10 = pbVar10[(uint)bVar3 * -8 + -6];
+        pbVar10[1] = pbVar10[(uint)bVar3 * -8 + -5];
+        pbVar10[2] = pbVar10[(uint)bVar3 * -8 + -4];
+        pbVar10[3] = pbVar10[(uint)bVar3 * -8 + -3];
+        pbVar10[4] = pbVar10[(uint)bVar3 * -8 + -2];
+        pbVar10[5] = pbVar10[(uint)bVar3 * -8 + -1];
+        pbVar10 = pbVar10 + 6;
+        goto LAB_82cc6514;
+      case (undefined *)0x82cc4ed8:
+        bVar3 = *param_1;
+        param_1 = param_1 + 1;
+        *pbVar10 = pbVar10[(uint)bVar3 * -8 + -7];
+        pbVar10[1] = pbVar10[(uint)bVar3 * -8 + -6];
+        pbVar10[2] = pbVar10[(uint)bVar3 * -8 + -5];
+        pbVar10[3] = pbVar10[(uint)bVar3 * -8 + -4];
+        pbVar10[4] = pbVar10[(uint)bVar3 * -8 + -3];
+        pbVar10[5] = pbVar10[(uint)bVar3 * -8 + -2];
+        uVar7 = 0x100;
+        pbVar10 = pbVar10 + 6;
+        goto LAB_82cbfe2c;
+      case (undefined *)0x82cc4f24:
+        bVar3 = *param_1;
+        *pbVar10 = pbVar10[(uint)bVar3 * -8 + -7];
+        pbVar10[1] = pbVar10[(uint)bVar3 * -8 + -6];
+        pbVar10[2] = pbVar10[(uint)bVar3 * -8 + -5];
+        pbVar10[3] = pbVar10[(uint)bVar3 * -8 + -4];
+        pbVar10[4] = pbVar10[(uint)bVar3 * -8 + -3];
+        pbVar10[5] = pbVar10[(uint)bVar3 * -8 + -2];
+        pbVar10 = pbVar10 + 6;
+        break;
+      case (undefined *)0x82cc4f68:
+        bVar3 = *param_1;
+        *pbVar10 = pbVar10[(uint)bVar3 * -8 + -7];
+        pbVar10[1] = pbVar10[(uint)bVar3 * -8 + -6];
+        pbVar10[2] = pbVar10[(uint)bVar3 * -8 + -5];
+        pbVar10[3] = pbVar10[(uint)bVar3 * -8 + -4];
+        pbVar10[4] = pbVar10[(uint)bVar3 * -8 + -3];
+        pbVar10[5] = pbVar10[(uint)bVar3 * -8 + -2];
+        pbVar10 = pbVar10 + 6;
+        goto LAB_82cc64a0;
+      case (undefined *)0x82cc4fac:
+        bVar3 = *param_1;
+        *pbVar10 = pbVar10[(uint)bVar3 * -8 + -7];
+        pbVar10[1] = pbVar10[(uint)bVar3 * -8 + -6];
+        pbVar10[2] = pbVar10[(uint)bVar3 * -8 + -5];
+        pbVar10[3] = pbVar10[(uint)bVar3 * -8 + -4];
+        pbVar10[4] = pbVar10[(uint)bVar3 * -8 + -3];
+        pbVar10[5] = pbVar10[(uint)bVar3 * -8 + -2];
+        pbVar10 = pbVar10 + 6;
+        goto LAB_82cc6514;
+      case (undefined *)0x82cc4ff0:
+        bVar3 = *param_1;
+        param_1 = param_1 + 1;
+        *pbVar10 = pbVar10[(uint)bVar3 * -8 + -8];
+        pbVar10[1] = pbVar10[(uint)bVar3 * -8 + -7];
+        pbVar10[2] = pbVar10[(uint)bVar3 * -8 + -6];
+        pbVar10[3] = pbVar10[(uint)bVar3 * -8 + -5];
+        pbVar10[4] = pbVar10[(uint)bVar3 * -8 + -4];
+        pbVar10[5] = pbVar10[(uint)bVar3 * -8 + -3];
+        uVar7 = 0x100;
+        pbVar10 = pbVar10 + 6;
+        goto LAB_82cbfe2c;
+      case (undefined *)0x82cc503c:
+        bVar3 = *param_1;
+        *pbVar10 = pbVar10[(uint)bVar3 * -8 + -8];
+        pbVar10[1] = pbVar10[(uint)bVar3 * -8 + -7];
+        pbVar10[2] = pbVar10[(uint)bVar3 * -8 + -6];
+        pbVar10[3] = pbVar10[(uint)bVar3 * -8 + -5];
+        pbVar10[4] = pbVar10[(uint)bVar3 * -8 + -4];
+        pbVar10[5] = pbVar10[(uint)bVar3 * -8 + -3];
+        pbVar10 = pbVar10 + 6;
+        break;
+      case (undefined *)0x82cc5080:
+        bVar3 = *param_1;
+        *pbVar10 = pbVar10[(uint)bVar3 * -8 + -8];
+        pbVar10[1] = pbVar10[(uint)bVar3 * -8 + -7];
+        pbVar10[2] = pbVar10[(uint)bVar3 * -8 + -6];
+        pbVar10[3] = pbVar10[(uint)bVar3 * -8 + -5];
+        pbVar10[4] = pbVar10[(uint)bVar3 * -8 + -4];
+        pbVar10[5] = pbVar10[(uint)bVar3 * -8 + -3];
+        pbVar10 = pbVar10 + 6;
+        goto LAB_82cc64a0;
+      case (undefined *)0x82cc50c4:
+        bVar3 = *param_1;
+        *pbVar10 = pbVar10[(uint)bVar3 * -8 + -8];
+        pbVar10[1] = pbVar10[(uint)bVar3 * -8 + -7];
+        pbVar10[2] = pbVar10[(uint)bVar3 * -8 + -6];
+        pbVar10[3] = pbVar10[(uint)bVar3 * -8 + -5];
+        pbVar10[4] = pbVar10[(uint)bVar3 * -8 + -4];
+        pbVar10[5] = pbVar10[(uint)bVar3 * -8 + -3];
+        pbVar10 = pbVar10 + 6;
+        goto LAB_82cc6514;
+      case (undefined *)0x82cc5108:
+        bVar3 = *param_1;
+        param_1 = param_1 + 1;
+        pbVar9 = pbVar10 + (uint)bVar3 * -8;
+        *pbVar10 = pbVar9[-1];
+        pbVar10[1] = *pbVar9;
+        pbVar10[2] = pbVar9[1];
+        pbVar10[3] = pbVar9[2];
+        pbVar10[4] = pbVar9[3];
+        pbVar10[5] = pbVar9[4];
+        uVar7 = 0x100;
+        pbVar10[6] = pbVar9[5];
+        pbVar10 = pbVar10 + 7;
+        goto LAB_82cbfe2c;
+      case (undefined *)0x82cc515c:
+        pbVar9 = pbVar10 + (uint)*param_1 * -8;
+        *pbVar10 = pbVar9[-1];
+        pbVar10[1] = *pbVar9;
+        pbVar10[2] = pbVar9[1];
+        pbVar10[3] = pbVar9[2];
+        pbVar10[4] = pbVar9[3];
+        pbVar10[5] = pbVar9[4];
+        pbVar10[6] = pbVar9[5];
+        pbVar10 = pbVar10 + 7;
+        break;
+      case (undefined *)0x82cc51a8:
+        pbVar9 = pbVar10 + (uint)*param_1 * -8;
+        *pbVar10 = pbVar9[-1];
+        pbVar10[1] = *pbVar9;
+        pbVar10[2] = pbVar9[1];
+        pbVar10[3] = pbVar9[2];
+        pbVar10[4] = pbVar9[3];
+        pbVar10[5] = pbVar9[4];
+        pbVar10[6] = pbVar9[5];
+        pbVar10 = pbVar10 + 7;
+        goto LAB_82cc64a0;
+      case (undefined *)0x82cc51f4:
+        pbVar9 = pbVar10 + (uint)*param_1 * -8;
+        *pbVar10 = pbVar9[-1];
+        pbVar10[1] = *pbVar9;
+        pbVar10[2] = pbVar9[1];
+        pbVar10[3] = pbVar9[2];
+        pbVar10[4] = pbVar9[3];
+        pbVar10[5] = pbVar9[4];
+        pbVar10[6] = pbVar9[5];
+        pbVar10 = pbVar10 + 7;
+        goto LAB_82cc6514;
+      case (undefined *)0x82cc5240:
+        bVar3 = *param_1;
+        param_1 = param_1 + 1;
+        pbVar9 = pbVar10 + (uint)bVar3 * -8;
+        *pbVar10 = pbVar9[-2];
+        pbVar10[1] = pbVar9[-1];
+        pbVar10[2] = *pbVar9;
+        pbVar10[3] = pbVar9[1];
+        pbVar10[4] = pbVar9[2];
+        pbVar10[5] = pbVar9[3];
+        uVar7 = 0x100;
+        pbVar10[6] = pbVar9[4];
+        pbVar10 = pbVar10 + 7;
+        goto LAB_82cbfe2c;
+      case (undefined *)0x82cc5294:
+        pbVar9 = pbVar10 + (uint)*param_1 * -8;
+        *pbVar10 = pbVar9[-2];
+        pbVar10[1] = pbVar9[-1];
+        pbVar10[2] = *pbVar9;
+        pbVar10[3] = pbVar9[1];
+        pbVar10[4] = pbVar9[2];
+        pbVar10[5] = pbVar9[3];
+        pbVar10[6] = pbVar9[4];
+        pbVar10 = pbVar10 + 7;
+        break;
+      case (undefined *)0x82cc52e0:
+        pbVar9 = pbVar10 + (uint)*param_1 * -8;
+        *pbVar10 = pbVar9[-2];
+        pbVar10[1] = pbVar9[-1];
+        pbVar10[2] = *pbVar9;
+        pbVar10[3] = pbVar9[1];
+        pbVar10[4] = pbVar9[2];
+        pbVar10[5] = pbVar9[3];
+        pbVar10[6] = pbVar9[4];
+        pbVar10 = pbVar10 + 7;
+        goto LAB_82cc64a0;
+      case (undefined *)0x82cc532c:
+        pbVar9 = pbVar10 + (uint)*param_1 * -8;
+        *pbVar10 = pbVar9[-2];
+        pbVar10[1] = pbVar9[-1];
+        pbVar10[2] = *pbVar9;
+        pbVar10[3] = pbVar9[1];
+        pbVar10[4] = pbVar9[2];
+        pbVar10[5] = pbVar9[3];
+        pbVar10[6] = pbVar9[4];
+        pbVar10 = pbVar10 + 7;
+        goto LAB_82cc6514;
+      case (undefined *)0x82cc5378:
+        bVar3 = *param_1;
+        param_1 = param_1 + 1;
+        pbVar9 = pbVar10 + (uint)bVar3 * -8;
+        *pbVar10 = pbVar9[-3];
+        pbVar10[1] = pbVar9[-2];
+        pbVar10[2] = pbVar9[-1];
+        pbVar10[3] = *pbVar9;
+        pbVar10[4] = pbVar9[1];
+        pbVar10[5] = pbVar9[2];
+        uVar7 = 0x100;
+        pbVar10[6] = pbVar9[3];
+        pbVar10 = pbVar10 + 7;
+        goto LAB_82cbfe2c;
+      case (undefined *)0x82cc53cc:
+        pbVar9 = pbVar10 + (uint)*param_1 * -8;
+        *pbVar10 = pbVar9[-3];
+        pbVar10[1] = pbVar9[-2];
+        pbVar10[2] = pbVar9[-1];
+        pbVar10[3] = *pbVar9;
+        pbVar10[4] = pbVar9[1];
+        pbVar10[5] = pbVar9[2];
+        pbVar10[6] = pbVar9[3];
+        pbVar10 = pbVar10 + 7;
+        break;
+      case (undefined *)0x82cc5418:
+        pbVar9 = pbVar10 + (uint)*param_1 * -8;
+        *pbVar10 = pbVar9[-3];
+        pbVar10[1] = pbVar9[-2];
+        pbVar10[2] = pbVar9[-1];
+        pbVar10[3] = *pbVar9;
+        pbVar10[4] = pbVar9[1];
+        pbVar10[5] = pbVar9[2];
+        pbVar10[6] = pbVar9[3];
+        pbVar10 = pbVar10 + 7;
+        goto LAB_82cc64a0;
+      case (undefined *)0x82cc5464:
+        pbVar9 = pbVar10 + (uint)*param_1 * -8;
+        *pbVar10 = pbVar9[-3];
+        pbVar10[1] = pbVar9[-2];
+        pbVar10[2] = pbVar9[-1];
+        pbVar10[3] = *pbVar9;
+        pbVar10[4] = pbVar9[1];
+        pbVar10[5] = pbVar9[2];
+        pbVar10[6] = pbVar9[3];
+        pbVar10 = pbVar10 + 7;
+        goto LAB_82cc6514;
+      case (undefined *)0x82cc54b0:
+        bVar3 = *param_1;
+        param_1 = param_1 + 1;
+        pbVar9 = pbVar10 + (uint)bVar3 * -8;
+        *pbVar10 = pbVar9[-4];
+        pbVar10[1] = pbVar9[-3];
+        pbVar10[2] = pbVar9[-2];
+        pbVar10[3] = pbVar9[-1];
+        pbVar10[4] = *pbVar9;
+        pbVar10[5] = pbVar9[1];
+        uVar7 = 0x100;
+        pbVar10[6] = pbVar9[2];
+        pbVar10 = pbVar10 + 7;
+        goto LAB_82cbfe2c;
+      case (undefined *)0x82cc5504:
+        pbVar9 = pbVar10 + (uint)*param_1 * -8;
+        *pbVar10 = pbVar9[-4];
+        pbVar10[1] = pbVar9[-3];
+        pbVar10[2] = pbVar9[-2];
+        pbVar10[3] = pbVar9[-1];
+        pbVar10[4] = *pbVar9;
+        pbVar10[5] = pbVar9[1];
+        pbVar10[6] = pbVar9[2];
+        pbVar10 = pbVar10 + 7;
+        break;
+      case (undefined *)0x82cc5550:
+        pbVar9 = pbVar10 + (uint)*param_1 * -8;
+        *pbVar10 = pbVar9[-4];
+        pbVar10[1] = pbVar9[-3];
+        pbVar10[2] = pbVar9[-2];
+        pbVar10[3] = pbVar9[-1];
+        pbVar10[4] = *pbVar9;
+        pbVar10[5] = pbVar9[1];
+        pbVar10[6] = pbVar9[2];
+        pbVar10 = pbVar10 + 7;
+        goto LAB_82cc64a0;
+      case (undefined *)0x82cc559c:
+        pbVar9 = pbVar10 + (uint)*param_1 * -8;
+        *pbVar10 = pbVar9[-4];
+        pbVar10[1] = pbVar9[-3];
+        pbVar10[2] = pbVar9[-2];
+        pbVar10[3] = pbVar9[-1];
+        pbVar10[4] = *pbVar9;
+        pbVar10[5] = pbVar9[1];
+        pbVar10[6] = pbVar9[2];
+        pbVar10 = pbVar10 + 7;
+        goto LAB_82cc6514;
+      case (undefined *)0x82cc55e8:
+        bVar3 = *param_1;
+        param_1 = param_1 + 1;
+        pbVar9 = pbVar10 + (uint)bVar3 * -8;
+        *pbVar10 = pbVar9[-5];
+        pbVar10[1] = pbVar9[-4];
+        pbVar10[2] = pbVar9[-3];
+        pbVar10[3] = pbVar9[-2];
+        pbVar10[4] = pbVar9[-1];
+        pbVar10[5] = *pbVar9;
+        uVar7 = 0x100;
+        pbVar10[6] = pbVar9[1];
+        pbVar10 = pbVar10 + 7;
+        goto LAB_82cbfe2c;
+      case (undefined *)0x82cc563c:
+        pbVar9 = pbVar10 + (uint)*param_1 * -8;
+        *pbVar10 = pbVar9[-5];
+        pbVar10[1] = pbVar9[-4];
+        pbVar10[2] = pbVar9[-3];
+        pbVar10[3] = pbVar9[-2];
+        pbVar10[4] = pbVar9[-1];
+        pbVar10[5] = *pbVar9;
+        pbVar10[6] = pbVar9[1];
+        pbVar10 = pbVar10 + 7;
+        break;
+      case (undefined *)0x82cc5688:
+        pbVar9 = pbVar10 + (uint)*param_1 * -8;
+        *pbVar10 = pbVar9[-5];
+        pbVar10[1] = pbVar9[-4];
+        pbVar10[2] = pbVar9[-3];
+        pbVar10[3] = pbVar9[-2];
+        pbVar10[4] = pbVar9[-1];
+        pbVar10[5] = *pbVar9;
+        pbVar10[6] = pbVar9[1];
+        pbVar10 = pbVar10 + 7;
+        goto LAB_82cc64a0;
+      case (undefined *)0x82cc56d4:
+        pbVar9 = pbVar10 + (uint)*param_1 * -8;
+        *pbVar10 = pbVar9[-5];
+        pbVar10[1] = pbVar9[-4];
+        pbVar10[2] = pbVar9[-3];
+        pbVar10[3] = pbVar9[-2];
+        pbVar10[4] = pbVar9[-1];
+        pbVar10[5] = *pbVar9;
+        pbVar10[6] = pbVar9[1];
+        pbVar10 = pbVar10 + 7;
+        goto LAB_82cc6514;
+      case (undefined *)0x82cc5720:
+        bVar3 = *param_1;
+        param_1 = param_1 + 1;
+        pbVar9 = pbVar10 + (uint)bVar3 * -8;
+        *pbVar10 = pbVar9[-6];
+        pbVar10[1] = pbVar9[-5];
+        pbVar10[2] = pbVar9[-4];
+        pbVar10[3] = pbVar9[-3];
+        pbVar10[4] = pbVar9[-2];
+        pbVar10[5] = pbVar9[-1];
+        uVar7 = 0x100;
+        pbVar10[6] = *pbVar9;
+        pbVar10 = pbVar10 + 7;
+        goto LAB_82cbfe2c;
+      case (undefined *)0x82cc5774:
+        pbVar9 = pbVar10 + (uint)*param_1 * -8;
+        *pbVar10 = pbVar9[-6];
+        pbVar10[1] = pbVar9[-5];
+        pbVar10[2] = pbVar9[-4];
+        pbVar10[3] = pbVar9[-3];
+        pbVar10[4] = pbVar9[-2];
+        pbVar10[5] = pbVar9[-1];
+        pbVar10[6] = *pbVar9;
+        pbVar10 = pbVar10 + 7;
+        break;
+      case (undefined *)0x82cc57c0:
+        pbVar9 = pbVar10 + (uint)*param_1 * -8;
+        *pbVar10 = pbVar9[-6];
+        pbVar10[1] = pbVar9[-5];
+        pbVar10[2] = pbVar9[-4];
+        pbVar10[3] = pbVar9[-3];
+        pbVar10[4] = pbVar9[-2];
+        pbVar10[5] = pbVar9[-1];
+        pbVar10[6] = *pbVar9;
+        pbVar10 = pbVar10 + 7;
+        goto LAB_82cc64a0;
+      case (undefined *)0x82cc580c:
+        pbVar9 = pbVar10 + (uint)*param_1 * -8;
+        *pbVar10 = pbVar9[-6];
+        pbVar10[1] = pbVar9[-5];
+        pbVar10[2] = pbVar9[-4];
+        pbVar10[3] = pbVar9[-3];
+        pbVar10[4] = pbVar9[-2];
+        pbVar10[5] = pbVar9[-1];
+        pbVar10[6] = *pbVar9;
+        pbVar10 = pbVar10 + 7;
+        goto LAB_82cc6514;
+      case (undefined *)0x82cc5858:
+        bVar3 = *param_1;
+        param_1 = param_1 + 1;
+        *pbVar10 = pbVar10[(uint)bVar3 * -8 + -7];
+        pbVar10[1] = pbVar10[(uint)bVar3 * -8 + -6];
+        pbVar10[2] = pbVar10[(uint)bVar3 * -8 + -5];
+        pbVar10[3] = pbVar10[(uint)bVar3 * -8 + -4];
+        pbVar10[4] = pbVar10[(uint)bVar3 * -8 + -3];
+        pbVar10[5] = pbVar10[(uint)bVar3 * -8 + -2];
+        uVar7 = 0x100;
+        pbVar10[6] = pbVar10[(uint)bVar3 * -8 + -1];
+        pbVar10 = pbVar10 + 7;
+        goto LAB_82cbfe2c;
+      case (undefined *)0x82cc58ac:
+        bVar3 = *param_1;
+        *pbVar10 = pbVar10[(uint)bVar3 * -8 + -7];
+        pbVar10[1] = pbVar10[(uint)bVar3 * -8 + -6];
+        pbVar10[2] = pbVar10[(uint)bVar3 * -8 + -5];
+        pbVar10[3] = pbVar10[(uint)bVar3 * -8 + -4];
+        pbVar10[4] = pbVar10[(uint)bVar3 * -8 + -3];
+        pbVar10[5] = pbVar10[(uint)bVar3 * -8 + -2];
+        pbVar10[6] = pbVar10[(uint)bVar3 * -8 + -1];
+        pbVar10 = pbVar10 + 7;
+        break;
+      case (undefined *)0x82cc58f8:
+        bVar3 = *param_1;
+        *pbVar10 = pbVar10[(uint)bVar3 * -8 + -7];
+        pbVar10[1] = pbVar10[(uint)bVar3 * -8 + -6];
+        pbVar10[2] = pbVar10[(uint)bVar3 * -8 + -5];
+        pbVar10[3] = pbVar10[(uint)bVar3 * -8 + -4];
+        pbVar10[4] = pbVar10[(uint)bVar3 * -8 + -3];
+        pbVar10[5] = pbVar10[(uint)bVar3 * -8 + -2];
+        pbVar10[6] = pbVar10[(uint)bVar3 * -8 + -1];
+        pbVar10 = pbVar10 + 7;
+        goto LAB_82cc64a0;
+      case (undefined *)0x82cc5944:
+        bVar3 = *param_1;
+        *pbVar10 = pbVar10[(uint)bVar3 * -8 + -7];
+        pbVar10[1] = pbVar10[(uint)bVar3 * -8 + -6];
+        pbVar10[2] = pbVar10[(uint)bVar3 * -8 + -5];
+        pbVar10[3] = pbVar10[(uint)bVar3 * -8 + -4];
+        pbVar10[4] = pbVar10[(uint)bVar3 * -8 + -3];
+        pbVar10[5] = pbVar10[(uint)bVar3 * -8 + -2];
+        pbVar10[6] = pbVar10[(uint)bVar3 * -8 + -1];
+        pbVar10 = pbVar10 + 7;
+        goto LAB_82cc6514;
+      case (undefined *)0x82cc5990:
+        bVar3 = *param_1;
+        param_1 = param_1 + 1;
+        *pbVar10 = pbVar10[(uint)bVar3 * -8 + -8];
+        pbVar10[1] = pbVar10[(uint)bVar3 * -8 + -7];
+        pbVar10[2] = pbVar10[(uint)bVar3 * -8 + -6];
+        pbVar10[3] = pbVar10[(uint)bVar3 * -8 + -5];
+        pbVar10[4] = pbVar10[(uint)bVar3 * -8 + -4];
+        pbVar10[5] = pbVar10[(uint)bVar3 * -8 + -3];
+        uVar7 = 0x100;
+        pbVar10[6] = pbVar10[(uint)bVar3 * -8 + -2];
+        pbVar10 = pbVar10 + 7;
+        goto LAB_82cbfe2c;
+      case (undefined *)0x82cc59e4:
+        bVar3 = *param_1;
+        *pbVar10 = pbVar10[(uint)bVar3 * -8 + -8];
+        pbVar10[1] = pbVar10[(uint)bVar3 * -8 + -7];
+        pbVar10[2] = pbVar10[(uint)bVar3 * -8 + -6];
+        pbVar10[3] = pbVar10[(uint)bVar3 * -8 + -5];
+        pbVar10[4] = pbVar10[(uint)bVar3 * -8 + -4];
+        pbVar10[5] = pbVar10[(uint)bVar3 * -8 + -3];
+        pbVar10[6] = pbVar10[(uint)bVar3 * -8 + -2];
+        pbVar10 = pbVar10 + 7;
+        break;
+      case (undefined *)0x82cc5a30:
+        bVar3 = *param_1;
+        *pbVar10 = pbVar10[(uint)bVar3 * -8 + -8];
+        pbVar10[1] = pbVar10[(uint)bVar3 * -8 + -7];
+        pbVar10[2] = pbVar10[(uint)bVar3 * -8 + -6];
+        pbVar10[3] = pbVar10[(uint)bVar3 * -8 + -5];
+        pbVar10[4] = pbVar10[(uint)bVar3 * -8 + -4];
+        pbVar10[5] = pbVar10[(uint)bVar3 * -8 + -3];
+        pbVar10[6] = pbVar10[(uint)bVar3 * -8 + -2];
+        pbVar10 = pbVar10 + 7;
+        goto LAB_82cc64a0;
+      case (undefined *)0x82cc5a7c:
+        bVar3 = *param_1;
+        *pbVar10 = pbVar10[(uint)bVar3 * -8 + -8];
+        pbVar10[1] = pbVar10[(uint)bVar3 * -8 + -7];
+        pbVar10[2] = pbVar10[(uint)bVar3 * -8 + -6];
+        pbVar10[3] = pbVar10[(uint)bVar3 * -8 + -5];
+        pbVar10[4] = pbVar10[(uint)bVar3 * -8 + -4];
+        pbVar10[5] = pbVar10[(uint)bVar3 * -8 + -3];
+        pbVar10[6] = pbVar10[(uint)bVar3 * -8 + -2];
+        pbVar10 = pbVar10 + 7;
+        goto LAB_82cc6514;
+      case (undefined *)0x82cc5ac8:
+        bVar3 = *param_1;
+        param_1 = param_1 + 1;
+        pbVar9 = pbVar10 + (uint)bVar3 * -8;
+        *pbVar10 = pbVar9[-1];
+        pbVar10[1] = *pbVar9;
+        pbVar10[2] = pbVar9[1];
+        pbVar10[3] = pbVar9[2];
+        pbVar10[4] = pbVar9[3];
+        pbVar10[5] = pbVar9[4];
+        pbVar10[6] = pbVar9[5];
+        pbVar10[7] = pbVar9[6];
+        uVar7 = 0x100;
+        pbVar10 = pbVar10 + 8;
+        goto LAB_82cbfe2c;
+      case (undefined *)0x82cc5b24:
+        pbVar9 = pbVar10 + (uint)*param_1 * -8;
+        *pbVar10 = pbVar9[-1];
+        pbVar10[1] = *pbVar9;
+        pbVar10[2] = pbVar9[1];
+        pbVar10[3] = pbVar9[2];
+        pbVar10[4] = pbVar9[3];
+        pbVar10[5] = pbVar9[4];
+        pbVar10[6] = pbVar9[5];
+        bVar3 = pbVar9[6];
+        goto LAB_82cc642c;
+      case (undefined *)0x82cc5b70:
+        pbVar9 = pbVar10 + (uint)*param_1 * -8;
+        *pbVar10 = pbVar9[-1];
+        pbVar10[1] = *pbVar9;
+        pbVar10[2] = pbVar9[1];
+        pbVar10[3] = pbVar9[2];
+        pbVar10[4] = pbVar9[3];
+        pbVar10[5] = pbVar9[4];
+        pbVar10[6] = pbVar9[5];
+        bVar3 = pbVar9[6];
+        goto LAB_82cc6498;
+      case (undefined *)0x82cc5bbc:
+        pbVar9 = pbVar10 + (uint)*param_1 * -8;
+        *pbVar10 = pbVar9[-1];
+        pbVar10[1] = *pbVar9;
+        pbVar10[2] = pbVar9[1];
+        pbVar10[3] = pbVar9[2];
+        pbVar10[4] = pbVar9[3];
+        pbVar10[5] = pbVar9[4];
+        pbVar10[6] = pbVar9[5];
+        bVar3 = pbVar9[6];
+        goto LAB_82cc650c;
+      case (undefined *)0x82cc5c08:
+        bVar3 = *param_1;
+        param_1 = param_1 + 1;
+        pbVar9 = pbVar10 + (uint)bVar3 * -8;
+        *pbVar10 = pbVar9[-2];
+        pbVar10[1] = pbVar9[-1];
+        pbVar10[2] = *pbVar9;
+        pbVar10[3] = pbVar9[1];
+        pbVar10[4] = pbVar9[2];
+        pbVar10[5] = pbVar9[3];
+        pbVar10[6] = pbVar9[4];
+        pbVar10[7] = pbVar9[5];
+        uVar7 = 0x100;
+        pbVar10 = pbVar10 + 8;
+        goto LAB_82cbfe2c;
+      case (undefined *)0x82cc5c64:
+        pbVar9 = pbVar10 + (uint)*param_1 * -8;
+        *pbVar10 = pbVar9[-2];
+        pbVar10[1] = pbVar9[-1];
+        pbVar10[2] = *pbVar9;
+        pbVar10[3] = pbVar9[1];
+        pbVar10[4] = pbVar9[2];
+        pbVar10[5] = pbVar9[3];
+        pbVar10[6] = pbVar9[4];
+        bVar3 = pbVar9[5];
+        goto LAB_82cc642c;
+      case (undefined *)0x82cc5cb0:
+        pbVar9 = pbVar10 + (uint)*param_1 * -8;
+        *pbVar10 = pbVar9[-2];
+        pbVar10[1] = pbVar9[-1];
+        pbVar10[2] = *pbVar9;
+        pbVar10[3] = pbVar9[1];
+        pbVar10[4] = pbVar9[2];
+        pbVar10[5] = pbVar9[3];
+        pbVar10[6] = pbVar9[4];
+        bVar3 = pbVar9[5];
+        goto LAB_82cc6498;
+      case (undefined *)0x82cc5cfc:
+        pbVar9 = pbVar10 + (uint)*param_1 * -8;
+        *pbVar10 = pbVar9[-2];
+        pbVar10[1] = pbVar9[-1];
+        pbVar10[2] = *pbVar9;
+        pbVar10[3] = pbVar9[1];
+        pbVar10[4] = pbVar9[2];
+        pbVar10[5] = pbVar9[3];
+        pbVar10[6] = pbVar9[4];
+        bVar3 = pbVar9[5];
+        goto LAB_82cc650c;
+      case (undefined *)0x82cc5d48:
+        bVar3 = *param_1;
+        param_1 = param_1 + 1;
+        pbVar9 = pbVar10 + (uint)bVar3 * -8;
+        *pbVar10 = pbVar9[-3];
+        pbVar10[1] = pbVar9[-2];
+        pbVar10[2] = pbVar9[-1];
+        pbVar10[3] = *pbVar9;
+        pbVar10[4] = pbVar9[1];
+        pbVar10[5] = pbVar9[2];
+        pbVar10[6] = pbVar9[3];
+        pbVar10[7] = pbVar9[4];
+        uVar7 = 0x100;
+        pbVar10 = pbVar10 + 8;
+        goto LAB_82cbfe2c;
+      case (undefined *)0x82cc5da4:
+        pbVar9 = pbVar10 + (uint)*param_1 * -8;
+        *pbVar10 = pbVar9[-3];
+        pbVar10[1] = pbVar9[-2];
+        pbVar10[2] = pbVar9[-1];
+        pbVar10[3] = *pbVar9;
+        pbVar10[4] = pbVar9[1];
+        pbVar10[5] = pbVar9[2];
+        pbVar10[6] = pbVar9[3];
+        bVar3 = pbVar9[4];
+        goto LAB_82cc642c;
+      case (undefined *)0x82cc5df0:
+        pbVar9 = pbVar10 + (uint)*param_1 * -8;
+        *pbVar10 = pbVar9[-3];
+        pbVar10[1] = pbVar9[-2];
+        pbVar10[2] = pbVar9[-1];
+        pbVar10[3] = *pbVar9;
+        pbVar10[4] = pbVar9[1];
+        pbVar10[5] = pbVar9[2];
+        pbVar10[6] = pbVar9[3];
+        bVar3 = pbVar9[4];
+        goto LAB_82cc6498;
+      case (undefined *)0x82cc5e3c:
+        pbVar9 = pbVar10 + (uint)*param_1 * -8;
+        *pbVar10 = pbVar9[-3];
+        pbVar10[1] = pbVar9[-2];
+        pbVar10[2] = pbVar9[-1];
+        pbVar10[3] = *pbVar9;
+        pbVar10[4] = pbVar9[1];
+        pbVar10[5] = pbVar9[2];
+        pbVar10[6] = pbVar9[3];
+        bVar3 = pbVar9[4];
+        goto LAB_82cc650c;
+      case (undefined *)0x82cc5e88:
+        bVar3 = *param_1;
+        param_1 = param_1 + 1;
+        pbVar9 = pbVar10 + (uint)bVar3 * -8;
+        *pbVar10 = pbVar9[-4];
+        pbVar10[1] = pbVar9[-3];
+        pbVar10[2] = pbVar9[-2];
+        pbVar10[3] = pbVar9[-1];
+        pbVar10[4] = *pbVar9;
+        pbVar10[5] = pbVar9[1];
+        pbVar10[6] = pbVar9[2];
+        pbVar10[7] = pbVar9[3];
+        uVar7 = 0x100;
+        pbVar10 = pbVar10 + 8;
+        goto LAB_82cbfe2c;
+      case (undefined *)0x82cc5ee4:
+        pbVar9 = pbVar10 + (uint)*param_1 * -8;
+        *pbVar10 = pbVar9[-4];
+        pbVar10[1] = pbVar9[-3];
+        pbVar10[2] = pbVar9[-2];
+        pbVar10[3] = pbVar9[-1];
+        pbVar10[4] = *pbVar9;
+        pbVar10[5] = pbVar9[1];
+        pbVar10[6] = pbVar9[2];
+        bVar3 = pbVar9[3];
+        goto LAB_82cc642c;
+      case (undefined *)0x82cc5f30:
+        pbVar9 = pbVar10 + (uint)*param_1 * -8;
+        *pbVar10 = pbVar9[-4];
+        pbVar10[1] = pbVar9[-3];
+        pbVar10[2] = pbVar9[-2];
+        pbVar10[3] = pbVar9[-1];
+        pbVar10[4] = *pbVar9;
+        pbVar10[5] = pbVar9[1];
+        pbVar10[6] = pbVar9[2];
+        bVar3 = pbVar9[3];
+        goto LAB_82cc6498;
+      case (undefined *)0x82cc5f7c:
+        pbVar9 = pbVar10 + (uint)*param_1 * -8;
+        *pbVar10 = pbVar9[-4];
+        pbVar10[1] = pbVar9[-3];
+        pbVar10[2] = pbVar9[-2];
+        pbVar10[3] = pbVar9[-1];
+        pbVar10[4] = *pbVar9;
+        pbVar10[5] = pbVar9[1];
+        pbVar10[6] = pbVar9[2];
+        bVar3 = pbVar9[3];
+        goto LAB_82cc650c;
+      case (undefined *)0x82cc5fc8:
+        bVar3 = *param_1;
+        param_1 = param_1 + 1;
+        pbVar9 = pbVar10 + (uint)bVar3 * -8;
+        *pbVar10 = pbVar9[-5];
+        pbVar10[1] = pbVar9[-4];
+        pbVar10[2] = pbVar9[-3];
+        pbVar10[3] = pbVar9[-2];
+        pbVar10[4] = pbVar9[-1];
+        pbVar10[5] = *pbVar9;
+        pbVar10[6] = pbVar9[1];
+        pbVar10[7] = pbVar9[2];
+        uVar7 = 0x100;
+        pbVar10 = pbVar10 + 8;
+        goto LAB_82cbfe2c;
+      case (undefined *)0x82cc6024:
+        pbVar9 = pbVar10 + (uint)*param_1 * -8;
+        *pbVar10 = pbVar9[-5];
+        pbVar10[1] = pbVar9[-4];
+        pbVar10[2] = pbVar9[-3];
+        pbVar10[3] = pbVar9[-2];
+        pbVar10[4] = pbVar9[-1];
+        pbVar10[5] = *pbVar9;
+        pbVar10[6] = pbVar9[1];
+        bVar3 = pbVar9[2];
+        goto LAB_82cc642c;
+      case (undefined *)0x82cc6070:
+        pbVar9 = pbVar10 + (uint)*param_1 * -8;
+        *pbVar10 = pbVar9[-5];
+        pbVar10[1] = pbVar9[-4];
+        pbVar10[2] = pbVar9[-3];
+        pbVar10[3] = pbVar9[-2];
+        pbVar10[4] = pbVar9[-1];
+        pbVar10[5] = *pbVar9;
+        pbVar10[6] = pbVar9[1];
+        bVar3 = pbVar9[2];
+        goto LAB_82cc6498;
+      case (undefined *)0x82cc60bc:
+        pbVar9 = pbVar10 + (uint)*param_1 * -8;
+        *pbVar10 = pbVar9[-5];
+        pbVar10[1] = pbVar9[-4];
+        pbVar10[2] = pbVar9[-3];
+        pbVar10[3] = pbVar9[-2];
+        pbVar10[4] = pbVar9[-1];
+        pbVar10[5] = *pbVar9;
+        pbVar10[6] = pbVar9[1];
+        bVar3 = pbVar9[2];
+        goto LAB_82cc650c;
+      case (undefined *)0x82cc6108:
+        bVar3 = *param_1;
+        param_1 = param_1 + 1;
+        pbVar9 = pbVar10 + (uint)bVar3 * -8;
+        *pbVar10 = pbVar9[-6];
+        pbVar10[1] = pbVar9[-5];
+        pbVar10[2] = pbVar9[-4];
+        pbVar10[3] = pbVar9[-3];
+        pbVar10[4] = pbVar9[-2];
+        pbVar10[5] = pbVar9[-1];
+        pbVar10[6] = *pbVar9;
+        pbVar10[7] = pbVar9[1];
+        uVar7 = 0x100;
+        pbVar10 = pbVar10 + 8;
+        goto LAB_82cbfe2c;
+      case (undefined *)0x82cc6164:
+        pbVar9 = pbVar10 + (uint)*param_1 * -8;
+        *pbVar10 = pbVar9[-6];
+        pbVar10[1] = pbVar9[-5];
+        pbVar10[2] = pbVar9[-4];
+        pbVar10[3] = pbVar9[-3];
+        pbVar10[4] = pbVar9[-2];
+        pbVar10[5] = pbVar9[-1];
+        pbVar10[6] = *pbVar9;
+        bVar3 = pbVar9[1];
+        goto LAB_82cc642c;
+      case (undefined *)0x82cc61b0:
+        pbVar9 = pbVar10 + (uint)*param_1 * -8;
+        *pbVar10 = pbVar9[-6];
+        pbVar10[1] = pbVar9[-5];
+        pbVar10[2] = pbVar9[-4];
+        pbVar10[3] = pbVar9[-3];
+        pbVar10[4] = pbVar9[-2];
+        pbVar10[5] = pbVar9[-1];
+        pbVar10[6] = *pbVar9;
+        bVar3 = pbVar9[1];
+        goto LAB_82cc6498;
+      case (undefined *)0x82cc61fc:
+        pbVar9 = pbVar10 + (uint)*param_1 * -8;
+        *pbVar10 = pbVar9[-6];
+        pbVar10[1] = pbVar9[-5];
+        pbVar10[2] = pbVar9[-4];
+        pbVar10[3] = pbVar9[-3];
+        pbVar10[4] = pbVar9[-2];
+        pbVar10[5] = pbVar9[-1];
+        pbVar10[6] = *pbVar9;
+        bVar3 = pbVar9[1];
+        goto LAB_82cc650c;
+      case (undefined *)0x82cc6248:
+        bVar3 = *param_1;
+        param_1 = param_1 + 1;
+        pbVar9 = pbVar10 + (uint)bVar3 * -8;
+        *pbVar10 = pbVar9[-7];
+        pbVar10[1] = pbVar9[-6];
+        pbVar10[2] = pbVar9[-5];
+        pbVar10[3] = pbVar9[-4];
+        pbVar10[4] = pbVar9[-3];
+        pbVar10[5] = pbVar9[-2];
+        pbVar10[6] = pbVar9[-1];
+        pbVar10[7] = *pbVar9;
+        uVar7 = 0x100;
+        pbVar10 = pbVar10 + 8;
+        goto LAB_82cbfe2c;
+      case (undefined *)0x82cc62a4:
+        pbVar9 = pbVar10 + (uint)*param_1 * -8;
+        *pbVar10 = pbVar9[-7];
+        pbVar10[1] = pbVar9[-6];
+        pbVar10[2] = pbVar9[-5];
+        pbVar10[3] = pbVar9[-4];
+        pbVar10[4] = pbVar9[-3];
+        pbVar10[5] = pbVar9[-2];
+        pbVar10[6] = pbVar9[-1];
+        bVar3 = *pbVar9;
+        goto LAB_82cc642c;
+      case (undefined *)0x82cc62f0:
+        pbVar9 = pbVar10 + (uint)*param_1 * -8;
+        *pbVar10 = pbVar9[-7];
+        pbVar10[1] = pbVar9[-6];
+        pbVar10[2] = pbVar9[-5];
+        pbVar10[3] = pbVar9[-4];
+        pbVar10[4] = pbVar9[-3];
+        pbVar10[5] = pbVar9[-2];
+        pbVar10[6] = pbVar9[-1];
+        bVar3 = *pbVar9;
+        goto LAB_82cc6498;
+      case (undefined *)0x82cc633c:
+        pbVar9 = pbVar10 + (uint)*param_1 * -8;
+        *pbVar10 = pbVar9[-7];
+        pbVar10[1] = pbVar9[-6];
+        pbVar10[2] = pbVar9[-5];
+        pbVar10[3] = pbVar9[-4];
+        pbVar10[4] = pbVar9[-3];
+        pbVar10[5] = pbVar9[-2];
+        pbVar10[6] = pbVar9[-1];
+        bVar3 = *pbVar9;
+        goto LAB_82cc650c;
+      case (undefined *)0x82cc6388:
+        bVar3 = *param_1;
+        param_1 = param_1 + 1;
+        *pbVar10 = pbVar10[(uint)bVar3 * -8 + -8];
+        pbVar10[1] = pbVar10[(uint)bVar3 * -8 + -7];
+        pbVar10[2] = pbVar10[(uint)bVar3 * -8 + -6];
+        pbVar10[3] = pbVar10[(uint)bVar3 * -8 + -5];
+        pbVar10[4] = pbVar10[(uint)bVar3 * -8 + -4];
+        pbVar10[5] = pbVar10[(uint)bVar3 * -8 + -3];
+        pbVar10[6] = pbVar10[(uint)bVar3 * -8 + -2];
+        pbVar10[7] = pbVar10[(uint)bVar3 * -8 + -1];
+        uVar7 = 0x100;
+        pbVar10 = pbVar10 + 8;
+        goto LAB_82cbfe2c;
+      case (undefined *)0x82cc63e4:
+        bVar3 = *param_1;
+        *pbVar10 = pbVar10[(uint)bVar3 * -8 + -8];
+        pbVar10[1] = pbVar10[(uint)bVar3 * -8 + -7];
+        pbVar10[2] = pbVar10[(uint)bVar3 * -8 + -6];
+        pbVar10[3] = pbVar10[(uint)bVar3 * -8 + -5];
+        pbVar10[4] = pbVar10[(uint)bVar3 * -8 + -4];
+        pbVar10[5] = pbVar10[(uint)bVar3 * -8 + -3];
+        pbVar10[6] = pbVar10[(uint)bVar3 * -8 + -2];
+        bVar3 = pbVar10[(uint)bVar3 * -8 + -1];
+LAB_82cc642c:
+        pbVar10[7] = bVar3;
+        pbVar10 = pbVar10 + 8;
+        break;
+      case (undefined *)0x82cc6450:
+        bVar3 = *param_1;
+        *pbVar10 = pbVar10[(uint)bVar3 * -8 + -8];
+        pbVar10[1] = pbVar10[(uint)bVar3 * -8 + -7];
+        pbVar10[2] = pbVar10[(uint)bVar3 * -8 + -6];
+        pbVar10[3] = pbVar10[(uint)bVar3 * -8 + -5];
+        pbVar10[4] = pbVar10[(uint)bVar3 * -8 + -4];
+        pbVar10[5] = pbVar10[(uint)bVar3 * -8 + -3];
+        pbVar10[6] = pbVar10[(uint)bVar3 * -8 + -2];
+        bVar3 = pbVar10[(uint)bVar3 * -8 + -1];
+LAB_82cc6498:
+        pbVar10[7] = bVar3;
+        pbVar10 = pbVar10 + 8;
+        goto LAB_82cc64a0;
+      case (undefined *)0x82cc64c4:
+        bVar3 = *param_1;
+        *pbVar10 = pbVar10[(uint)bVar3 * -8 + -8];
+        pbVar10[1] = pbVar10[(uint)bVar3 * -8 + -7];
+        pbVar10[2] = pbVar10[(uint)bVar3 * -8 + -6];
+        pbVar10[3] = pbVar10[(uint)bVar3 * -8 + -5];
+        pbVar10[4] = pbVar10[(uint)bVar3 * -8 + -4];
+        pbVar10[5] = pbVar10[(uint)bVar3 * -8 + -3];
+        pbVar10[6] = pbVar10[(uint)bVar3 * -8 + -2];
+        bVar3 = pbVar10[(uint)bVar3 * -8 + -1];
+LAB_82cc650c:
+        pbVar10[7] = bVar3;
+        pbVar10 = pbVar10 + 8;
+        goto LAB_82cc6514;
+      }
+      pbVar9 = param_1 + 1;
+      uVar7 = 0;
+      param_1 = param_1 + 2;
+      *pbVar10 = *pbVar9;
+      pbVar10 = pbVar10 + 1;
+      goto LAB_82cbfe2c;
+    }
+LAB_82cc1a40:
+    uVar7 = 0x100;
+    uVar4 = (ulonglong)param_1[-2] & 3;
+    if ((param_1[-2] & 3) != 0) {
+      do {
+        bVar3 = *param_1;
+        uVar4 = uVar4 - 1;
+        param_1 = param_1 + 1;
+        *pbVar10 = bVar3;
+        pbVar10 = pbVar10 + 1;
+      } while (uVar4 != 0);
+      uVar7 = 0;
+    }
+  } while( true );
+switchD_82cbfe54_caseD_82cc0a58:
+  do {
+    pbVar9 = param_1;
+    uVar5 = uVar5 + 0xff;
+    param_1 = pbVar9 + 1;
+  } while (*pbVar9 == 0);
+  bVar3 = *pbVar9;
+  *pbVar10 = pbVar9[1];
+  iVar8 = bVar3 + uVar5 + -0xff;
+  pbVar10[1] = pbVar9[2];
+  pbVar10[2] = pbVar9[3];
+  pbVar10[3] = pbVar9[4];
+  pbVar10[4] = pbVar9[5];
+  pbVar10[5] = pbVar9[6];
+  pbVar10[6] = pbVar9[7];
+  pbVar10[7] = pbVar9[8];
+  pbVar10[8] = pbVar9[9];
+  pbVar10[9] = pbVar9[10];
+  pbVar10[10] = pbVar9[0xb];
+  pbVar10[0xb] = pbVar9[0xc];
+  pbVar10[0xc] = pbVar9[0xd];
+  pbVar10[0xd] = pbVar9[0xe];
+  pbVar10[0xe] = pbVar9[0xf];
+  pbVar10[0xf] = pbVar9[0x10];
+  pbVar10[0x10] = pbVar9[0x11];
+  pbVar10[0x11] = pbVar9[0x12];
+  pbVar10 = pbVar10 + 0x12;
+  pbVar9 = pbVar9 + 0x13;
+  do {
+    param_1 = pbVar9;
+    iVar8 = iVar8 + -1;
+    *pbVar10 = *param_1;
+    pbVar10 = pbVar10 + 1;
+    pbVar9 = param_1 + 1;
+  } while (iVar8 != 0);
+  uVar5 = (uint)param_1[1];
+  param_1 = param_1 + 2;
+  uVar7 = uVar5 + 0x200;
+  if (0x2ff < uVar7) goto LAB_82cc1a40;
+  goto LAB_82cbfe40;
 }
 

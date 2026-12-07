@@ -23,12 +23,9 @@ void _SD_MixInit__YAXXZ(void)
 }
 
 
-// 82C18720  SD_MixShutdown  (line unknown)
+// 82C18720  ?SD_MixShutdown@@YAXXZ  (line unknown)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* void __cdecl SD_MixShutdown(void) */
-
-void SD_MixShutdown(void)
+void _SD_MixShutdown__YAXXZ(void)
 
 {
   return;
@@ -137,12 +134,36 @@ void _SD_MixParamFree__YAXPAUsd_mix_master_param___Z(int param_1)
 
 
 // 82C18918  ?SD_MixSetParam@@YAXPAUsd_mix_master_param@@@Z  (line unknown)
+// global DAT_8504a100 8504a100 HighGlobal int (4)
 
 void _SD_MixSetParam__YAXPAUsd_mix_master_param___Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  int iVar1;
+  undefined8 in_r0;
+  int iVar2;
+  char cVar4;
+  int iVar3;
+  
+  iVar2 = __savegprlr_29();
+  if (iVar2 != 0) {
+    PIXBeginNamedEvent_Copy_NoVarArgs(0xff00,0xffffffff821328c4);
+    if ((*(int *)(iVar2 + 0x70) != 1) &&
+       (cVar4 = Assert_MyHandler(0xffffffff82132860,0x57,0,0xffffffff82132898,0xffffffff8200143a),
+       cVar4 == '\0')) {
+      trapWord(0x1f,in_r0,0x16);
+    }
+    do {
+      iVar1 = DAT_8504a100;
+      iVar3 = __InlineInterlockedCompareExchangePointer(0xffffffff8504a100,iVar2,DAT_8504a100);
+    } while (iVar3 != iVar1);
+    if (iVar1 != 0) {
+      _SD_MixParamFree__YAXPAUsd_mix_master_param___Z(iVar1);
+    }
+    PIXEndNamedEvent();
+  }
+  __restgprlr_29();
+  return;
 }
 
 
@@ -184,8 +205,124 @@ void _SD_MixUpdateParam__YAXXZ(void)
 void _SD_MjpegCapture__YAXPAM_Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_14();
+  int iVar1;
+  char cVar2;
+  undefined1 (*pauVar3) [16];
+  uint uVar4;
+  longlong lVar5;
+  undefined1 auVar6 [16];
+  undefined1 auVar7 [16];
+  undefined1 auVar8 [16];
+  undefined1 auVar9 [16];
+  undefined1 auVar10 [16];
+  undefined1 auVar11 [16];
+  undefined1 auVar12 [16];
+  undefined1 auVar13 [16];
+  undefined1 auVar14 [16];
+  undefined1 auVar15 [16];
+  undefined1 auVar16 [16];
+  undefined1 auVar17 [16];
+  undefined1 auVar18 [16];
+  undefined1 auStack_2a0 [32];
+  undefined1 local_280 [640];
+  
+  iVar1 = __savegprlr_14();
+  cVar2 = _yuv420_is_capturing__YA_NXZ();
+  if (cVar2 != '\0') {
+    PIXBeginNamedEvent_Copy_NoVarArgs(0xff00,0xffffffff821328e4);
+    uVar4 = iVar1 + 0x810;
+    pauVar3 = (undefined1 (*) [16])local_280;
+    lVar5 = 8;
+    do {
+      auVar15 = vectorAddFloatingPoint
+                          (*(undefined1 (*) [16])(uVar4 & 0xfffffff0),
+                           *(undefined1 (*) [16])(uVar4 + 0x800 & 0xfffffff0));
+      auVar14 = vectorAddFloatingPoint
+                          (*(undefined1 (*) [16])(uVar4 - 0x10 & 0xfffffff0),
+                           *(undefined1 (*) [16])(uVar4 + 0x7f0 & 0xfffffff0));
+      auVar12 = vectorAddFloatingPoint
+                          (*(undefined1 (*) [16])(uVar4 + 0x20 & 0xfffffff0),
+                           *(undefined1 (*) [16])(uVar4 + 0x820 & 0xfffffff0));
+      auVar10 = vectorAddFloatingPoint
+                          (*(undefined1 (*) [16])(uVar4 + 0x10 & 0xfffffff0),
+                           *(undefined1 (*) [16])(uVar4 + 0x810 & 0xfffffff0));
+      auVar8 = vectorAddFloatingPoint
+                         (*(undefined1 (*) [16])(uVar4 - 0x800 & 0xfffffff0),
+                          *(undefined1 (*) [16])(uVar4 - 0x400 & 0xfffffff0));
+      auVar6 = vectorAddFloatingPoint
+                         (*(undefined1 (*) [16])(uVar4 - 0x810 & 0xfffffff0),
+                          *(undefined1 (*) [16])(uVar4 - 0x410 & 0xfffffff0));
+      auVar7 = vectorAddFloatingPoint(*(undefined1 (*) [16])(uVar4 + 0xc00 & 0xfffffff0),auVar15);
+      auVar15 = vectorAddFloatingPoint(*(undefined1 (*) [16])(uVar4 + 0xbf0 & 0xfffffff0),auVar14);
+      auVar14 = vectorAddFloatingPoint(*(undefined1 (*) [16])(uVar4 + 0xc20 & 0xfffffff0),auVar12);
+      auVar12 = vectorAddFloatingPoint
+                          (*(undefined1 (*) [16])(uVar4 - 0x7e0 & 0xfffffff0),
+                           *(undefined1 (*) [16])(uVar4 - 0x3e0 & 0xfffffff0));
+      auVar10 = vectorAddFloatingPoint(*(undefined1 (*) [16])(uVar4 + 0xc10 & 0xfffffff0),auVar10);
+      auVar18 = vectorAddFloatingPoint
+                          (*(undefined1 (*) [16])(uVar4 - 0x7f0 & 0xfffffff0),
+                           *(undefined1 (*) [16])(uVar4 - 0x3f0 & 0xfffffff0));
+      auVar17 = vectorAddFloatingPoint
+                          (*(undefined1 (*) [16])(uVar4 + 0x40 & 0xfffffff0),
+                           *(undefined1 (*) [16])(uVar4 + 0x840 & 0xfffffff0));
+      auVar16 = vectorAddFloatingPoint
+                          (*(undefined1 (*) [16])(uVar4 - 0x7c0 & 0xfffffff0),
+                           *(undefined1 (*) [16])(uVar4 - 0x3c0 & 0xfffffff0));
+      auVar11 = vectorAddFloatingPoint
+                          (*(undefined1 (*) [16])(uVar4 + 0x30 & 0xfffffff0),
+                           *(undefined1 (*) [16])(uVar4 + 0x830 & 0xfffffff0));
+      auVar13 = vectorAddFloatingPoint(auVar8,auVar7);
+      auVar9 = vectorAddFloatingPoint(auVar6,auVar15);
+      auVar8 = vectorAddFloatingPoint
+                         (*(undefined1 (*) [16])(uVar4 + 0x60 & 0xfffffff0),
+                          *(undefined1 (*) [16])(uVar4 + 0x860 & 0xfffffff0));
+      auVar6 = vectorAddFloatingPoint(auVar12,auVar14);
+      auVar7 = vectorAddFloatingPoint
+                         (*(undefined1 (*) [16])(uVar4 + 0x50 & 0xfffffff0),
+                          *(undefined1 (*) [16])(uVar4 + 0x850 & 0xfffffff0));
+      auVar12 = vectorAddFloatingPoint(auVar18,auVar10);
+      auVar10 = vectorAddFloatingPoint(*(undefined1 (*) [16])(uVar4 + 0xc40 & 0xfffffff0),auVar17);
+      auVar15 = vectorConvertToSignedFixedPointWordSaturate(auVar13,0xf);
+      auVar14 = vectorConvertToSignedFixedPointWordSaturate(auVar9,0xf);
+      auVar6 = vectorConvertToSignedFixedPointWordSaturate(auVar6,0xf);
+      auVar12 = vectorConvertToSignedFixedPointWordSaturate(auVar12,0xf);
+      auVar10 = vectorAddFloatingPoint(auVar16,auVar10);
+      auVar16 = vectorAddFloatingPoint(*(undefined1 (*) [16])(uVar4 + 0xc30 & 0xfffffff0),auVar11);
+      auVar13 = vectorAddFloatingPoint
+                          (*(undefined1 (*) [16])(uVar4 - 2000 & 0xfffffff0),
+                           *(undefined1 (*) [16])(uVar4 - 0x3d0 & 0xfffffff0));
+      auVar14 = vectorPackSignedWordSignedSaturate(auVar14,auVar15);
+      auVar11 = vectorAddFloatingPoint(*(undefined1 (*) [16])(uVar4 + 0xc60 & 0xfffffff0),auVar8);
+      auVar9 = vectorAddFloatingPoint
+                         (*(undefined1 (*) [16])(uVar4 - 0x7a0 & 0xfffffff0),
+                          *(undefined1 (*) [16])(uVar4 - 0x3a0 & 0xfffffff0));
+      auVar8 = vectorAddFloatingPoint(*(undefined1 (*) [16])(uVar4 + 0xc50 & 0xfffffff0),auVar7);
+      auVar10 = vectorConvertToSignedFixedPointWordSaturate(auVar10,0xf);
+      auVar7 = vectorAddFloatingPoint
+                         (*(undefined1 (*) [16])(uVar4 - 0x7b0 & 0xfffffff0),
+                          *(undefined1 (*) [16])(uVar4 - 0x3b0 & 0xfffffff0));
+      auVar12 = vectorPackSignedWordSignedSaturate(auVar12,auVar6);
+      uVar4 = uVar4 + 0x80;
+      pauVar3[-2] = auVar14;
+      auVar15 = vectorAddFloatingPoint(auVar13,auVar16);
+      pauVar3[-1] = auVar12;
+      auVar6 = vectorAddFloatingPoint(auVar9,auVar11);
+      auVar14 = vectorAddFloatingPoint(auVar7,auVar8);
+      auVar12 = vectorConvertToSignedFixedPointWordSaturate(auVar15,0xf);
+      auVar6 = vectorConvertToSignedFixedPointWordSaturate(auVar6,0xf);
+      auVar14 = vectorConvertToSignedFixedPointWordSaturate(auVar14,0xf);
+      auVar12 = vectorPackSignedWordSignedSaturate(auVar12,auVar10);
+      auVar10 = vectorPackSignedWordSignedSaturate(auVar14,auVar6);
+      *pauVar3 = auVar12;
+      pauVar3[1] = auVar10;
+      pauVar3 = pauVar3 + 4;
+      lVar5 = lVar5 + -1;
+    } while (lVar5 != 0);
+    _yuv420_add_samples__YAXPAFH_Z(auStack_2a0,0x100);
+    PIXEndNamedEvent();
+  }
+  __restgprlr_14();
+  return;
 }
 
 
@@ -279,23 +416,45 @@ LAB_82c18f10:
 
 
 // 82C18F30  ?SD_MixFrame@@YAXPAM0@Z  (line unknown)
+// global DAT_8504a104 8504a104 HighGlobal int (4)
 
-void _SD_MixFrame__YAXPAM0_Z(void)
+void _SD_MixFrame__YAXPAM0_Z(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined8 uVar1;
+  undefined8 local_30;
+  undefined8 local_28 [5];
+  
+  uVar1 = __savegprlr_29();
+  _SD_ProfileStart__YAXPBDPA_K_Z(0xffffffff821329c8,local_28);
+  _SD_MixUpdateParam__YAXXZ();
+  _SD_ProfileStart__YAXPBDPA_K_Z(0xffffffff821329b4,&local_30);
+  _SD_MixVoices__YAXIPAUsd_voice__PAPAUsd_voice_param__PAMPAFPAI4PAPAX_Z
+            (100,0xffffffff84f87200,0xffffffff84f90c00,0xffffffff8504a980,0xffffffff84f90e00,
+             0xffffffff85059b64,0xffffffff85059b68,0xffffffff85062c0c);
+  _SD_ProfileStop__YAX_KPAM_Z(local_30,0xffffffff85059b44);
+  if (DAT_8504a104 != 0) {
+    _SD_AuxProcess__YAXXZ();
+    _SD_VcsProcess__YAXXZ();
+    _SD_ProfileStart__YAXPBDPA_K_Z(0xffffffff821329a0,&local_30);
+    _SD_MixReverb__YAXXZ();
+    _SD_ProfileStop__YAX_KPAM_Z(local_30,0xffffffff85059b48);
+    _SD_ProfileStart__YAXPBDPA_K_Z(0xffffffff8213298c,&local_30);
+    _SD_MixMaster__YAXPAM0PAPAX_Z(uVar1,param_2,0xffffffff85062c14);
+    _SD_ProfileStop__YAX_KPAM_Z(local_30,0xffffffff85059b4c);
+    _SD_MjpegCapture__YAXPAM_Z(param_2);
+  }
+  _SD_ProfileStop__YAX_KPAM_Z(local_28[0],0xffffffff85059b3c);
+  __restgprlr_29();
+  return;
 }
 
 
-// 82C19058  SD_AuxProcess  (line unknown)
+// 82C19058  ?SD_AuxProcess@@YAXXZ  (line unknown)
 // global DAT_85059b70 85059b70 HighGlobal undefined * (4)
 // global DAT_8504a104 8504a104 HighGlobal int (4)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* void __cdecl SD_AuxProcess(void) */
-
-void SD_AuxProcess(void)
+void _SD_AuxProcess__YAXXZ(void)
 
 {
   char cVar2;

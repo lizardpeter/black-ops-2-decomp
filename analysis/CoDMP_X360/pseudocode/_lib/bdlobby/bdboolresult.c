@@ -48,11 +48,18 @@ void * __thiscall bdBoolResult::_scalar_deleting_destructor_(bdBoolResult *this,
 
 // 82C2CA18  ?deserialize@bdBoolResult@@UAA_NV?$bdReference@VbdByteBuffer@@@@@Z  (line unknown)
 
-void _deserialize_bdBoolResult__UAA_NV__bdReference_VbdByteBuffer_____Z(void)
+void _deserialize_bdBoolResult__UAA_NV__bdReference_VbdByteBuffer_____Z
+               (undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  longlong lVar1;
+  char cVar2;
+  
+  lVar1 = __savegprlr_29();
+  cVar2 = _readBool_bdByteBuffer__QAA_NAA_N_Z(*(undefined4 *)param_2,lVar1 + 4);
+  __1__bdReference_VbdByteBuffer____QAA_XZ(param_2);
+  __restgprlr_29(cVar2 != '\0');
+  return;
 }
 
 

@@ -279,21 +279,37 @@ void __1__bdFastArray__K__QAA_XZ(undefined4 param_1)
 
 // 831D9B28  ??A?$bdFastArray@_K@@QBAAB_KI@Z  (line unknown)
 
-void __A__bdFastArray__K__QBAAB_KI_Z(void)
+void __A__bdFastArray__K__QBAAB_KI_Z(undefined8 param_1,uint param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  uint *puVar2;
+  undefined8 uVar1;
+  
+  puVar2 = (uint *)__savegprlr_28();
+  uVar1 = _rangeCheck___bdFastArray__K__QBA_NI_Z(puVar2,param_2);
+  _bdHandleAssert__YAX_NQBD11I1ZZ
+            (uVar1,0xffffffff82139684,0xffffffff822714c8,0xffffffff82286c64,0x58,0xffffffff8227152c)
+  ;
+  __restgprlr_28((ulonglong)*puVar2 + ((ulonglong)param_2 & 0x1fffffff) * 8);
+  return;
 }
 
 
 // 831D9BA0  ??A?$bdFastArray@_K@@QAAAA_KI@Z  (line unknown)
 
-void __A__bdFastArray__K__QAAAA_KI_Z(void)
+void __A__bdFastArray__K__QAAAA_KI_Z(undefined8 param_1,uint param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  uint *puVar2;
+  undefined8 uVar1;
+  
+  puVar2 = (uint *)__savegprlr_28();
+  uVar1 = _rangeCheck___bdFastArray__K__QBA_NI_Z(puVar2,param_2);
+  _bdHandleAssert__YAX_NQBD11I1ZZ
+            (uVar1,0xffffffff82139684,0xffffffff822714c8,0xffffffff82286c64,0x50,0xffffffff8227152c)
+  ;
+  __restgprlr_28((ulonglong)*puVar2 + ((ulonglong)param_2 & 0x1fffffff) * 8);
+  return;
 }
 
 
@@ -393,21 +409,37 @@ void __1__bdFastArray__J__QAA_XZ(undefined4 param_1)
 
 // 831D9E00  ??A?$bdFastArray@_J@@QBAAB_JI@Z  (line unknown)
 
-void __A__bdFastArray__J__QBAAB_JI_Z(void)
+void __A__bdFastArray__J__QBAAB_JI_Z(undefined8 param_1,uint param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  uint *puVar2;
+  undefined8 uVar1;
+  
+  puVar2 = (uint *)__savegprlr_28();
+  uVar1 = _rangeCheck___bdFastArray__J__QBA_NI_Z(puVar2,param_2);
+  _bdHandleAssert__YAX_NQBD11I1ZZ
+            (uVar1,0xffffffff82139684,0xffffffff822714c8,0xffffffff82286c90,0x58,0xffffffff8227152c)
+  ;
+  __restgprlr_28((ulonglong)*puVar2 + ((ulonglong)param_2 & 0x1fffffff) * 8);
+  return;
 }
 
 
 // 831D9E78  ??A?$bdFastArray@_J@@QAAAA_JI@Z  (line unknown)
 
-void __A__bdFastArray__J__QAAAA_JI_Z(void)
+void __A__bdFastArray__J__QAAAA_JI_Z(undefined8 param_1,uint param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  uint *puVar2;
+  undefined8 uVar1;
+  
+  puVar2 = (uint *)__savegprlr_28();
+  uVar1 = _rangeCheck___bdFastArray__J__QBA_NI_Z(puVar2,param_2);
+  _bdHandleAssert__YAX_NQBD11I1ZZ
+            (uVar1,0xffffffff82139684,0xffffffff822714c8,0xffffffff82286c90,0x50,0xffffffff8227152c)
+  ;
+  __restgprlr_28((ulonglong)*puVar2 + ((ulonglong)param_2 & 0x1fffffff) * 8);
+  return;
 }
 
 

@@ -2,21 +2,36 @@
 
 // 82316FB0  ?ClampInt@@YAHHHH@Z  (line unknown)
 
-void _ClampInt__YAHHHH_Z(void)
+void _ClampInt__YAHHHH_Z(undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined8 in_r0;
+  undefined8 uVar1;
+  char cVar2;
+  
+  uVar1 = __savegprlr_29();
+  if (((int)param_3 <= (int)param_2) &&
+     (cVar2 = Assert_MyHandler(0xffffffff82009fd8,0x331,0,0xffffffff82007220,0xffffffff8225c6da),
+     cVar2 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if ((int)uVar1 < (int)param_2) {
+    __restgprlr_29(param_2);
+    return;
+  }
+  if ((int)uVar1 <= (int)param_3) {
+    param_3 = uVar1;
+  }
+  __restgprlr_29(param_3);
+  return;
 }
 
 
-// 82317030  get_laser_cache  (line unknown)
+// 82317030  ?get_laser_cache@@YAPAUlaser_cache_t@@H@Z  (line unknown)
 // global g_laser_cache_count 82f8ee00 HighGlobal int (4)
 // global DAT_82f8ee18 82f8ee18 HighGlobal int (4)
 
-/* struct laser_cache_t * __cdecl get_laser_cache(int) */
-
-laser_cache_t * get_laser_cache(int param_1)
+undefined4 * _get_laser_cache__YAPAUlaser_cache_t__H_Z(int param_1)
 
 {
   int *piVar1;
@@ -30,7 +45,7 @@ laser_cache_t * get_laser_cache(int param_1)
     piVar1 = &DAT_82f8ee14;
     do {
       if (*piVar1 == param_1) {
-        return (laser_cache_t *)(&DAT_82f8ee10 + iVar3 * 0x14);
+        return &DAT_82f8ee10 + iVar3 * 0x14;
       }
       iVar3 = iVar3 + 1;
       piVar1 = piVar1 + 0x14;
@@ -42,7 +57,7 @@ laser_cache_t * get_laser_cache(int param_1)
     g_laser_cache_count = g_laser_cache_count + 1;
     (&DAT_82f8ee14)[iVar2] = param_1;
     (&DAT_82f8ee10)[iVar3] = 0;
-    return (laser_cache_t *)(&DAT_82f8ee10 + iVar3);
+    return &DAT_82f8ee10 + iVar3;
   }
   iVar3 = 0;
   iVar2 = 1;
@@ -62,17 +77,117 @@ laser_cache_t * get_laser_cache(int param_1)
   }
   (&DAT_82f8ee14)[iVar3 * 0x14] = param_1;
   (&DAT_82f8ee10)[iVar3 * 0x14] = 0;
-  return (laser_cache_t *)(&DAT_82f8ee10 + iVar3 * 0x14);
+  return &DAT_82f8ee10 + iVar3 * 0x14;
 }
 
 
 // 82317118  ?CG_LaserRegisterDvars@@YAXXZ  (line unknown)
+// global laserForceOn register:0000001c HighGlobal dvar_t * (4)
+// global laserRange register:0000001c HighGlobal dvar_t * (4)
+// global laserRangePlayer register:0000001c HighGlobal dvar_t * (4)
+// global laserLightRangePlayer register:0000001c HighGlobal dvar_t * (4)
+// global laserRadius register:0000001c HighGlobal dvar_t * (4)
+// global laserFadeADS register:0000001c HighGlobal dvar_t * (4)
+// global laserLightWithoutNightvision register:0000001c HighGlobal dvar_t * (4)
+// global laserLightBodyTweak register:0000001c HighGlobal dvar_t * (4)
+// global laserLightRadius register:0000001c HighGlobal dvar_t * (4)
+// global laserLightBeginOffset register:0000001c HighGlobal dvar_t * (4)
+// global laserLightEndOffset register:0000001c HighGlobal dvar_t * (4)
+// global laserEndOffset register:0000001c HighGlobal dvar_t * (4)
+// global laserFlarePct register:0000001c HighGlobal dvar_t * (4)
+// global laserDebug register:0000001c HighGlobal dvar_t * (4)
+// global laserRange_alt register:0000001c HighGlobal dvar_t * (4)
+// global laserRadius_alt register:0000001c HighGlobal dvar_t * (4)
+// global laserLightRadius_alt register:0000001c HighGlobal dvar_t * (4)
+// global laserFlarePct_alt register:0000001c HighGlobal dvar_t * (4)
+// global laserAlpha register:0000001c HighGlobal dvar_t * (4)
 
 void _CG_LaserRegisterDvars__YAXXZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  undefined8 uVar1;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  undefined8 uVar4;
+  
   __savegprlr_28();
+  __savefpr_28();
+  laserForceOn = (dvar_t *)
+                 __Dvar_RegisterBool__YAPBUdvar_t__PBD_NI0_Z
+                           (0xffffffff82010a78,0,0x80,0xffffffff82010a88);
+  uVar4 = 0x47efffffe0000000;
+  uVar3 = 0x3ff0000000000000;
+  laserRange = (dvar_t *)
+               __Dvar_RegisterFloat__YAPBUdvar_t__PBDMMMI0_Z
+                         (0x4097700000000000,0x3ff0000000000000,0x47efffffe0000000,
+                          0xffffffff82010a44);
+  uVar1 = 0x409f400000000000;
+  laserRangePlayer =
+       (dvar_t *)
+       __Dvar_RegisterFloat__YAPBUdvar_t__PBDMMMI0_Z
+                 (0x409f400000000000,uVar3,uVar4,0xffffffff82010a2c);
+  laserLightRangePlayer =
+       (dvar_t *)__Dvar_RegisterFloat__YAPBUdvar_t__PBDMMMI0_Z(uVar1,uVar3,uVar4,0xffffffff82010984)
+  ;
+  uVar2 = 0x3f50624de0000000;
+  laserRadius = (dvar_t *)
+                __Dvar_RegisterFloat__YAPBUdvar_t__PBDMMMI0_Z
+                          (0x3fd6666660000000,0x3f50624de0000000,uVar4,0xffffffff82010950);
+  laserFadeADS = (dvar_t *)
+                 __Dvar_RegisterBool__YAPBUdvar_t__PBD_NI0_Z
+                           (0xffffffff820108f4,1,1,0xffffffff82010908);
+  laserLightWithoutNightvision =
+       (dvar_t *)
+       __Dvar_RegisterBool__YAPBUdvar_t__PBD_NI0_Z(0xffffffff82010854,0,1,0xffffffff82010878);
+  uVar1 = 0xc7efffffe0000000;
+  laserLightBodyTweak =
+       (dvar_t *)
+       __Dvar_RegisterFloat__YAPBUdvar_t__PBDMMMI0_Z
+                 (0x402e000000000000,0xc7efffffe0000000,uVar4,0xffffffff820107ec);
+  laserLightRadius =
+       (dvar_t *)
+       __Dvar_RegisterFloat__YAPBUdvar_t__PBDMMMI0_Z
+                 (0x3fdcccccc0000000,uVar2,uVar4,0xffffffff8201079c);
+  laserLightBeginOffset =
+       (dvar_t *)
+       __Dvar_RegisterFloat__YAPBUdvar_t__PBDMMMI0_Z
+                 (0x4024000000000000,uVar1,uVar4,0xffffffff82010738);
+  laserLightEndOffset =
+       (dvar_t *)
+       __Dvar_RegisterFloat__YAPBUdvar_t__PBDMMMI0_Z
+                 (0xbff0000000000000,uVar1,uVar4,0xffffffff820106e4);
+  laserEndOffset =
+       (dvar_t *)
+       __Dvar_RegisterFloat__YAPBUdvar_t__PBDMMMI0_Z
+                 (0xc000000000000000,uVar1,uVar4,0xffffffff82010698);
+  uVar1 = 0;
+  laserFlarePct =
+       (dvar_t *)
+       __Dvar_RegisterFloat__YAPBUdvar_t__PBDMMMI0_Z(0x3fd0000000000000,0,uVar4,0xffffffff82010654);
+  laserDebug = (dvar_t *)
+               __Dvar_RegisterBool__YAPBUdvar_t__PBD_NI0_Z
+                         (0xffffffff8201061c,0,0x80,0xffffffff82010628);
+  laserRange_alt =
+       (dvar_t *)
+       __Dvar_RegisterFloat__YAPBUdvar_t__PBDMMMI0_Z
+                 (0x40b3880000000000,uVar3,uVar4,0xffffffff8201060c);
+  laserRadius_alt =
+       (dvar_t *)
+       __Dvar_RegisterFloat__YAPBUdvar_t__PBDMMMI0_Z
+                 (0x403e000000000000,uVar2,uVar4,0xffffffff820105fc);
+  laserLightRadius_alt =
+       (dvar_t *)
+       __Dvar_RegisterFloat__YAPBUdvar_t__PBDMMMI0_Z
+                 (0x4059000000000000,uVar2,uVar4,0xffffffff820105e4);
+  laserFlarePct_alt =
+       (dvar_t *)__Dvar_RegisterFloat__YAPBUdvar_t__PBDMMMI0_Z(uVar1,uVar1,uVar4,0xffffffff820105d0)
+  ;
+  laserAlpha = (dvar_t *)
+               __Dvar_RegisterFloat__YAPBUdvar_t__PBDMMMI0_Z
+                         (0x3fe8000000000000,uVar1,uVar3,0xffffffff820105c4);
+  __restfpr_28();
+  __restgprlr_28();
+  return;
 }
 
 
@@ -87,38 +202,379 @@ void _CG_LaserForceOnEnabled__YA_NXZ(void)
 }
 
 
-// 823174D8  AddCore  (line unknown)
+// 823174D8  ?AddCore@@YAXW4LocalClientNum_t@@PAUcentity_t@@PAUorientation_t@@ABTvec3_t@@W4LaserOwnerEnum@@W4LaserLightEnum@@M_N@Z  (line unknown)
+// global laserRangePlayer 82f8ed20 HighGlobal dvar_t * (4)
+// global laserRange 82f8ed00 HighGlobal dvar_t * (4)
+// global com_frameNumber 83d76ef0 HighGlobal int (4)
+// global laserEndOffset 82f8ecf0 HighGlobal dvar_t * (4)
+// global laserFlarePct 82f8ed38 HighGlobal dvar_t * (4)
+// global laserRadius 82f8ed18 HighGlobal dvar_t * (4)
+// global DAT_8303cc80 8303cc80 HighGlobal undefined4 (4)
+// global DAT_8303cc84 8303cc84 HighGlobal undefined4 (4)
+// global cg_laserLight 842262a4 HighGlobal dvar_t * (4)
+// global laserLightRangePlayer 82f8ecfc HighGlobal dvar_t * (4)
+// global laserLightBeginOffset 82f8ecf8 HighGlobal dvar_t * (4)
+// global laserLightEndOffset 82f8ed3c HighGlobal dvar_t * (4)
+// global laserLightBodyTweak 82f8ed24 HighGlobal dvar_t * (4)
+// global laserLightRadius 82f8ed1c HighGlobal dvar_t * (4)
+// global DAT_8303cc88 8303cc88 HighGlobal undefined4 (4)
 
-/* void __cdecl AddCore(enum LocalClientNum_t,struct centity_t *,struct orientation_t *,union vec3_t
-   const &,enum LaserOwnerEnum,enum LaserLightEnum,float,bool) */
-
-void AddCore(LocalClientNum_t param_1,centity_t *param_2,orientation_t *param_3,vec3_t *param_4,
-            LaserOwnerEnum param_5,LaserLightEnum param_6,float param_7,bool param_8)
+void _AddCore__YAXW4LocalClientNum_t__PAUcentity_t__PAUorientation_t__ABTvec3_t__W4LaserOwnerEnum__W4LaserLightEnum__M_N_Z
+               (undefined8 param_1,float *param_2,float *param_3,undefined8 param_4,int param_5,
+               undefined8 param_6,ulonglong param_7)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_17((double)param_7,param_1,param_2,param_3,param_4,param_5,param_6,param_8);
+  float fVar1;
+  dvar_t *pdVar2;
+  int iVar3;
+  ulonglong uVar4;
+  bool bVar5;
+  undefined8 in_r0;
+  int iVar8;
+  char cVar10;
+  int *piVar9;
+  ulonglong uVar6;
+  ulonglong uVar7;
+  int iVar11;
+  uint uVar12;
+  int *piVar13;
+  float *pfVar14;
+  double extraout_f1;
+  double dVar15;
+  double dVar16;
+  double dVar17;
+  double dVar18;
+  float local_180;
+  float local_17c;
+  float local_178;
+  float local_170;
+  float local_16c;
+  float local_168;
+  longlong local_160;
+  float local_150;
+  float local_14c;
+  float local_148;
+  float local_144;
+  float local_140;
+  float local_13c;
+  float local_138;
+  uint local_134;
+  undefined4 local_130;
+  undefined1 local_120;
+  undefined1 local_11f;
+  byte local_11e;
+  float local_11c;
+  float local_118;
+  float local_114;
+  float local_110;
+  float local_10c;
+  float local_108;
+  uint local_104;
+  uint local_100;
+  float local_f0;
+  undefined4 local_ec;
+  undefined4 local_e8;
+  float local_e4;
+  undefined1 auStack_d0 [208];
+  
+  __savegprlr_17();
+  iVar8 = __savefpr_28();
+  iVar11 = (int)param_4;
+  dVar16 = extraout_f1;
+  pdVar2 = laserRangePlayer;
+  if (((iVar11 != 1) && (pdVar2 = laserRange, iVar11 != 0)) &&
+     (cVar10 = Assert_MyHandler(0xffffffff82010b5c,0xb9,0,0xffffffff82010af8,0xffffffff82010b48,
+                                param_4), pdVar2 = laserRange, cVar10 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  dVar15 = (double)_Dvar_GetFloat__YAMPBUdvar_t___Z(pdVar2);
+  iVar3 = *(int *)(iVar8 + 0x1d0);
+  local_170 = *param_2;
+  local_16c = param_2[1];
+  local_168 = param_2[2];
+  pfVar14 = param_2 + 3;
+  local_180 = (float)((double)param_2[3] * dVar15 + (double)local_170);
+  local_17c = (float)((double)param_2[4] * dVar15 + (double)local_16c);
+  local_178 = (float)(dVar15 * (double)param_2[5] + (double)local_168);
+  piVar9 = (int *)_get_laser_cache__YAPAUlaser_cache_t__H_Z(iVar3);
+  piVar13 = piVar9 + 4;
+  piVar9[2] = com_frameNumber;
+  if ((com_frameNumber + iVar3 & 3U) == 3 || *piVar9 == 0) {
+    if (*(int *)(iVar8 + 0x1d0) < 0x12) {
+      _CG_LocationalTrace__YAXPAUtrace_t__ABTvec3_t__1HH_NPAUcol_context_t___Z
+                (piVar13,&local_170,&local_180,iVar3,0x280f823,0,0);
+    }
+    else {
+      __0col_context_t__QAA_XZ(auStack_d0);
+      _CG_TraceCapsule__YAXPAUtrace_t__ABTvec3_t__111HHAAUcol_context_t___Z
+                (piVar13,&local_170,0xffffffff820d4558,0xffffffff820d4558,&local_180,iVar3,0x280f823
+                 ,auStack_d0);
+    }
+    *piVar9 = 1;
+  }
+  if (*(char *)((int)piVar9 + 0x3b) == '\0') {
+    dVar17 = (double)(float)((double)(float)piVar9[8] * dVar15);
+    dVar15 = (double)_Dvar_GetFloat__YAMPBUdvar_t___Z(laserEndOffset);
+    fVar1 = (float)(dVar17 - dVar15);
+    local_180 = *pfVar14 * fVar1 + *param_2;
+    local_17c = param_2[4] * fVar1 + param_2[1];
+    local_178 = fVar1 * param_2[5] + param_2[2];
+    if ((iVar11 != 1) || (bVar5 = true, (param_7 & 0xff) != 0)) {
+      bVar5 = false;
+    }
+    local_11e = -bVar5 & 0xf;
+    local_120 = 2;
+    local_11f = bVar5;
+    if ((1.0001 < (float)piVar9[8]) &&
+       (cVar10 = Assert_MyHandler(0xffffffff82010b5c,0xed,0,0xffffffff82010acc,0xffffffff8225c6da),
+       cVar10 == '\0')) {
+      trapWord(0x1f,in_r0,0x16);
+    }
+    local_11c = local_170;
+    local_118 = local_16c;
+    local_114 = local_168;
+    local_110 = local_180;
+    local_10c = local_17c;
+    local_108 = local_178;
+    dVar15 = 255.0;
+    local_160 = (longlong)(int)(dVar16 * 255.0);
+    uVar6 = _ClampInt__YAHHHH_Z((int)(dVar16 * 255.0),0,0xff);
+    dVar18 = 1.0;
+    uVar4 = uVar6 & 0xff;
+    iVar11 = (int)((double)(float)((double)(float)((double)(1.0 - (float)piVar9[8]) * dVar16) *
+                                  dVar16) * dVar15);
+    local_160 = (longlong)iVar11;
+    uVar7 = _ClampInt__YAHHHH_Z(iVar11,0,0xff);
+    uVar12 = (uint)((((uVar6 & 0xff) << 8 | uVar4) << 8 | uVar4) << 8) | (uint)uVar4;
+    local_100 = (uint)((((uVar7 & 0xff) << 8 | uVar4) << 8 | uVar4) << 8) | (uint)uVar4;
+    dVar15 = (double)SQRT((param_3[2] - local_178) * (param_3[2] - local_178) +
+                          (param_3[1] - local_17c) * (param_3[1] - local_17c) +
+                          (*param_3 - local_180) * (*param_3 - local_180));
+    local_104 = uVar12;
+    dVar16 = (double)_Dvar_GetFloat__YAMPBUdvar_t___Z(laserFlarePct);
+    dVar15 = (double)(float)((double)(float)(dVar16 * dVar15) * 0.009999999776482582 + dVar18);
+    dVar16 = (double)_Dvar_GetFloat__YAMPBUdvar_t___Z(laserRadius);
+    local_f0 = (float)dVar16;
+    local_e4 = (float)(dVar16 * dVar15);
+    local_ec = DAT_8303cc80;
+    if (bVar5) {
+      local_ec = DAT_8303cc84;
+    }
+    local_e8 = 1;
+    _FX_Beam_Add__YAXPAUFxBeam___Z(&local_120);
+    cVar10 = _Dvar_GetBool__YA_NPBUdvar_t___Z(cg_laserLight);
+    if ((cVar10 != '\0') && (param_5 == 1)) {
+      if ((double)(float)piVar9[8] == dVar18) {
+        dVar16 = (double)_Dvar_GetFloat__YAMPBUdvar_t___Z(laserLightRangePlayer);
+        dVar18 = (double)_Dvar_GetFloat__YAMPBUdvar_t___Z(laserRangePlayer);
+        if (dVar18 < dVar16) {
+          dVar16 = (double)_Dvar_GetFloat__YAMPBUdvar_t___Z(laserLightRangePlayer);
+          local_180 = (float)((double)*pfVar14 * dVar16 + (double)*param_2);
+          local_17c = (float)((double)param_2[4] * dVar16 + (double)param_2[1]);
+          local_178 = (float)(dVar16 * (double)param_2[5] + (double)param_2[2]);
+          if (*(int *)(iVar8 + 0x1d0) < 0x12) {
+            _CG_LocationalTrace__YAXPAUtrace_t__ABTvec3_t__1HH_NPAUcol_context_t___Z
+                      (piVar13,&local_170,&local_180,*(int *)(iVar8 + 0x1d0),0x280f823,0,0);
+          }
+          else {
+            __0col_context_t__QAA_XZ(auStack_d0);
+            _CG_TraceCapsule__YAXPAUtrace_t__ABTvec3_t__111HHAAUcol_context_t___Z
+                      (piVar13,&local_170,0xffffffff820d4558,0xffffffff820d4558,&local_180,
+                       *(undefined4 *)(iVar8 + 0x1d0),0x280f823,auStack_d0);
+          }
+          dVar16 = (double)_Dvar_GetFloat__YAMPBUdvar_t___Z(laserLightRangePlayer);
+          dVar17 = (double)(float)(dVar16 * (double)(float)piVar9[8]);
+        }
+      }
+      dVar16 = (double)_Dvar_GetFloat__YAMPBUdvar_t___Z(laserLightBeginOffset);
+      dVar18 = (double)_Dvar_GetFloat__YAMPBUdvar_t___Z(laserLightEndOffset);
+      dVar17 = (double)(float)(dVar17 - dVar18);
+      if ((piVar9[10] & 0x200c000U) != 0) {
+        dVar18 = (double)_Dvar_GetFloat__YAMPBUdvar_t___Z(laserLightBodyTweak);
+        dVar17 = (double)(float)(dVar18 + dVar17);
+      }
+      if ((float)(dVar17 - dVar16) < 4.0) {
+        fVar1 = (float)(dVar17 + dVar16) * 0.5;
+        dVar17 = (double)(fVar1 + 2.0);
+        dVar16 = (double)(fVar1 - 2.0);
+      }
+      local_150 = (float)(dVar16 * (double)*pfVar14 + (double)*param_2);
+      local_144 = (float)(dVar17 * (double)*pfVar14 + (double)*param_2);
+      local_14c = (float)(dVar16 * (double)param_2[4] + (double)param_2[1]);
+      local_140 = (float)(dVar17 * (double)param_2[4] + (double)param_2[1]);
+      local_148 = (float)((double)param_2[5] * dVar16 + (double)param_2[2]);
+      local_13c = (float)((double)param_2[5] * dVar17 + (double)param_2[2]);
+      dVar16 = (double)_Dvar_GetFloat__YAMPBUdvar_t___Z(laserLightRadius);
+      local_138 = (float)(dVar16 * dVar15);
+      local_130 = DAT_8303cc88;
+      local_134 = uVar12;
+      _FX_PostLight_Add__YAXPAUFxPostLight___Z(&local_150);
+    }
+  }
+  __restfpr_28();
+  __restgprlr_17();
+  return;
 }
 
 
 // 82317A90  ?CG_AddCore@@YAXABTvec3_t@@T1@1MMM@Z  (line unknown)
+// global laserFlarePct 82f8ed38 HighGlobal dvar_t * (4)
+// global DAT_8303cc80 8303cc80 HighGlobal undefined4 (4)
 
-void _CG_AddCore__YAXABTvec3_t__T1_1MMM_Z(void)
+void _CG_AddCore__YAXABTvec3_t__T1_1MMM_Z
+               (undefined8 param_1,double param_2,double param_3,undefined8 param_4,
+               undefined8 param_5,undefined8 param_6,undefined8 param_7,undefined8 param_8)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savefpr_24();
+  ulonglong uVar1;
+  float *pfVar4;
+  ulonglong uVar2;
+  ulonglong uVar3;
+  double extraout_f1;
+  double dVar5;
+  double dVar6;
+  double dVar7;
+  double dVar8;
+  double dVar9;
+  double dVar10;
+  undefined4 uStack00000020;
+  undefined4 uStack00000024;
+  float fStack00000030;
+  float fStack00000034;
+  undefined1 local_b0;
+  undefined1 local_af;
+  undefined1 local_ae;
+  undefined4 local_ac;
+  undefined4 local_a8;
+  undefined4 local_a4;
+  float local_a0;
+  float local_9c;
+  float local_98;
+  uint local_94;
+  uint local_90;
+  float local_80;
+  undefined4 local_7c;
+  undefined4 local_78;
+  float local_74;
+  
+  local_98 = (float)((ulonglong)param_8 >> 0x20);
+  local_a4 = (undefined4)((ulonglong)param_6 >> 0x20);
+  pfVar4 = (float *)__savefpr_24();
+  uStack00000024 = (undefined4)param_5;
+  fStack00000030 = (float)((ulonglong)param_7 >> 0x20);
+  dVar8 = (double)fStack00000030;
+  fStack00000034 = (float)param_7;
+  dVar7 = (double)fStack00000034;
+  dVar6 = (double)local_98;
+  uStack00000020 = (undefined4)((ulonglong)param_5 >> 0x20);
+  local_ac = uStack00000020;
+  local_a8 = uStack00000024;
+  local_b0 = 2;
+  local_af = 0;
+  local_a0 = fStack00000030;
+  local_ae = 0;
+  local_9c = fStack00000034;
+  dVar10 = 255.0;
+  dVar5 = extraout_f1;
+  uVar2 = _ClampInt__YAHHHH_Z((int)(param_2 * 255.0),0,0xff);
+  dVar9 = 1.0;
+  uVar1 = uVar2 & 0xff;
+  uVar3 = _ClampInt__YAHHHH_Z((int)((double)(float)((double)(float)((double)(float)(1.0 - dVar5) *
+                                                                   param_2) * param_2) * dVar10),0,
+                              0xff);
+  dVar8 = (double)(float)((double)*pfVar4 - dVar8);
+  dVar7 = (double)(float)((double)pfVar4[1] - dVar7);
+  dVar6 = (double)(float)((double)pfVar4[2] - dVar6);
+  local_90 = (uint)((((uVar3 & 0xff) << 8 | uVar1) << 8 | uVar1) << 8) | (uint)uVar1;
+  local_94 = (uint)((((uVar2 & 0xff) << 8 | uVar1) << 8 | uVar1) << 8) | (uint)uVar1;
+  dVar5 = (double)_Dvar_GetFloat__YAMPBUdvar_t___Z(laserFlarePct);
+  local_80 = (float)param_3;
+  local_78 = 1;
+  local_7c = DAT_8303cc80;
+  local_74 = (float)((double)(float)((double)(float)(dVar5 * (double)SQRT((float)(dVar8 * dVar8 +
+                                                                                 (double)(float)(
+                                                  dVar6 * dVar6 + (double)(float)(dVar7 * dVar7)))))
+                                     * 0.009999999776482582 + dVar9) * param_3);
+  _FX_Beam_Add__YAXPAUFxBeam___Z(&local_b0);
+  __restfpr_24();
+  return;
 }
 
 
 // 82317C30  ?CG_LaserDraw@@YAXW4LocalClientNum_t@@TWeapon@@PAUcentity_t@@PAUDObj@@PAUcpose_t@@ABTvec3_t@@W4LaserOwnerEnum@@W4LaserLightEnum@@@Z  (line unknown)
+// global DAT_83b90398 83b90398 HighGlobal undefined2 (2)
+// global DAT_83b90380 83b90380 HighGlobal undefined2 (2)
+// global laserDebug 82f8ed30 HighGlobal dvar_t * (4)
+// global laserFadeADS 82f8ed14 HighGlobal dvar_t * (4)
 
 void _CG_LaserDraw__YAXW4LocalClientNum_t__TWeapon__PAUcentity_t__PAUDObj__PAUcpose_t__ABTvec3_t__W4LaserOwnerEnum__W4LaserLightEnum___Z
-               (void)
+               (undefined8 param_1,ulonglong param_2,undefined8 param_3,undefined8 param_4,
+               undefined8 param_5,undefined8 param_6,undefined8 param_7,undefined8 param_8)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_23();
+  bool bVar1;
+  undefined8 uVar2;
+  char cVar4;
+  int iVar3;
+  int *piVar5;
+  double dVar6;
+  int local_b0 [4];
+  undefined4 local_a0 [3];
+  undefined1 auStack_94 [148];
+  
+  uVar2 = __savegprlr_23();
+  cVar4 = _CG_IsEMPJammed__YA_NW4LocalClientNum_t___Z();
+  if (cVar4 == '\0') {
+    PIXBeginNamedEvent_Copy_NoVarArgs(0xffffffffffffffff,0xffffffff82010bc0);
+    _PROFC_BeginEntry__YAXXZ();
+    iVar3 = _CG_DObjGetWorldTagMatrix__YAHPBUcpose_t__PAUDObj__IQATvec3_t__AAT3__Z
+                      (param_5,param_4,DAT_83b90398,auStack_94,local_a0);
+    if ((iVar3 == 0) &&
+       (iVar3 = _CG_DObjGetWorldTagMatrix__YAHPBUcpose_t__PAUDObj__IQATvec3_t__AAT3__Z
+                          (param_5,param_4,DAT_83b90380,auStack_94,local_a0), iVar3 == 0)) {
+      cVar4 = _Dvar_GetBool__YA_NPBUdvar_t___Z(laserDebug);
+      if (cVar4 != '\0') {
+        _Com_PrintWarning__YAXHPBDZZ(0x19,0xffffffff82010b80,*(undefined4 *)((int)param_3 + 0x1d0));
+      }
+    }
+    else {
+      dVar6 = 1.0;
+      cVar4 = _Dvar_GetBool__YA_NPBUdvar_t___Z(laserFadeADS);
+      if (cVar4 != '\0') {
+        iVar3 = _CG_GetLocalClientGlobals__YAPAUcg_t__W4LocalClientNum_t___Z(uVar2);
+        dVar6 = (double)(float)(dVar6 - (double)*(float *)(iVar3 + 0x48288));
+      }
+      if ((int)param_7 == 1) {
+        if (((param_2 & 0xffffffff) == 0) || (bVar1 = false, (param_2 & 0xff) == 0)) {
+          bVar1 = true;
+        }
+        if (!bVar1) {
+          _BG_GetWeaponAttachments__YAXTWeapon__AAY02PAUWeaponAttachment___Z(param_2,local_b0);
+          iVar3 = 0;
+          piVar5 = local_b0;
+          while (*piVar5 != 0) {
+            if (*(char *)(*piVar5 + 0x2e) != '\0') {
+              iVar3 = _BG_GetAttachmentUnique__YAPAUWeaponAttachmentUnique__TWeapon__W4eAttachment___Z
+                                (param_2,*(undefined4 *)(local_b0[iVar3] + 8));
+              if (iVar3 != 0) {
+                _CG_GetLocalClientGlobals__YAPAUcg_t__W4LocalClientNum_t___Z(uVar2);
+              }
+              break;
+            }
+            iVar3 = iVar3 + 1;
+            piVar5 = piVar5 + 1;
+            if (2 < iVar3) break;
+          }
+        }
+      }
+      _AddCore__YAXW4LocalClientNum_t__PAUcentity_t__PAUorientation_t__ABTvec3_t__W4LaserOwnerEnum__W4LaserLightEnum__M_N_Z
+                (dVar6,param_3,local_a0,param_6,param_7,param_8);
+    }
+    _PROFC_EndEntry__YAXXZ();
+    PIXEndNamedEvent();
+  }
+  __restgprlr_23();
+  return;
 }
 
 
@@ -133,44 +589,155 @@ void _CG_LaserClearAll__YAXXZ(void)
 }
 
 
-// 82317ED8  CG_LaserAdd  (line unknown)
+// 82317ED8  ?CG_LaserAdd@@YAXW4LocalClientNum_t@@H@Z  (line unknown)
 // global DAT_82f8ed2c 82f8ed2c HighGlobal int (4)
 
-/* void __cdecl CG_LaserAdd(enum LocalClientNum_t,int) */
-
-void CG_LaserAdd(LocalClientNum_t param_1,int param_2)
+void _CG_LaserAdd__YAXW4LocalClientNum_t__H_Z(undefined8 param_1,undefined2 param_2)
 
 {
-  int iVar1;
+  undefined2 *puVar1;
   
   if (0x5f < DAT_82f8ed2c) {
     return;
   }
-  iVar1 = DAT_82f8ed2c * 2;
+  puVar1 = &DAT_82f8ed40 + DAT_82f8ed2c;
   DAT_82f8ed2c = DAT_82f8ed2c + 1;
-  *(short *)(&DAT_82f8ed40 + iVar1) = (short)param_2;
+  *puVar1 = param_2;
   return;
 }
 
 
 // 82317F00  ?CG_LaserDrawAll@@YAXW4LocalClientNum_t@@@Z  (line unknown)
+// global DAT_82f8ed2c 82f8ed2c HighGlobal int (4)
 
 void _CG_LaserDrawAll__YAXW4LocalClientNum_t___Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_25();
+  ushort uVar1;
+  undefined8 uVar2;
+  int iVar4;
+  undefined8 uVar3;
+  DObj *pDVar5;
+  int iVar6;
+  ushort *puVar7;
+  undefined4 local_50;
+  undefined4 local_4c;
+  undefined4 local_48;
+  
+  uVar2 = __savegprlr_25();
+  iVar4 = _CG_GetLocalClientGlobals__YAPAUcg_t__W4LocalClientNum_t___Z();
+  puVar7 = &DAT_82f8ed40;
+  iVar6 = 0;
+  local_50 = *(undefined4 *)(iVar4 + 0x4d8b8);
+  local_4c = *(undefined4 *)(iVar4 + 0x4d8bc);
+  local_48 = *(undefined4 *)(iVar4 + 0x4d8c0);
+  iVar4 = DAT_82f8ed2c;
+  if (0 < DAT_82f8ed2c) {
+    do {
+      uVar1 = *puVar7;
+      if ((uint)uVar1 != (LocalClientNum_t)uVar2) {
+        uVar3 = _CG_GetEntity__YAPAUcentity_t__W4LocalClientNum_t__H_Z(uVar2,uVar1);
+        pDVar5 = Com_GetClientDObj((uint)uVar1,(LocalClientNum_t)uVar2);
+        _CG_LaserDraw__YAXW4LocalClientNum_t__TWeapon__PAUcentity_t__PAUDObj__PAUcpose_t__ABTvec3_t__W4LaserOwnerEnum__W4LaserLightEnum___Z
+                  (uVar2,0,uVar3,pDVar5,uVar3,&local_50,0,1);
+        iVar4 = DAT_82f8ed2c;
+      }
+      iVar6 = iVar6 + 1;
+      puVar7 = puVar7 + 1;
+    } while (iVar6 < iVar4);
+  }
+  __restgprlr_25();
+  return;
 }
 
 
 // 82D2ECA8  ??__Eg_laser_cache@@YAXXZ  (line unknown)
+// global _DAT_82f8ee20 82f8ee20 HighGlobal undefined4 (4)
+// global uRam82f8ee24 82f8ee24 HighGlobal undefined4 (4)
+// global uRam82f8ee28 82f8ee28 HighGlobal undefined4 (4)
+// global uRam82f8ee2c 82f8ee2c HighGlobal undefined4 (4)
+// global _DAT_82f8ee70 82f8ee70 HighGlobal undefined4 (4)
+// global uRam82f8ee74 82f8ee74 HighGlobal undefined4 (4)
+// global uRam82f8ee78 82f8ee78 HighGlobal undefined4 (4)
+// global uRam82f8ee7c 82f8ee7c HighGlobal undefined4 (4)
+// global _DAT_82f8eec0 82f8eec0 HighGlobal undefined4 (4)
+// global uRam82f8eec4 82f8eec4 HighGlobal undefined4 (4)
+// global uRam82f8eec8 82f8eec8 HighGlobal undefined4 (4)
+// global uRam82f8eecc 82f8eecc HighGlobal undefined4 (4)
+// global _DAT_82f8ef10 82f8ef10 HighGlobal undefined4 (4)
+// global uRam82f8ef14 82f8ef14 HighGlobal undefined4 (4)
+// global uRam82f8ef18 82f8ef18 HighGlobal undefined4 (4)
+// global uRam82f8ef1c 82f8ef1c HighGlobal undefined4 (4)
+// global _DAT_82f8ef60 82f8ef60 HighGlobal undefined4 (4)
+// global uRam82f8ef64 82f8ef64 HighGlobal undefined4 (4)
+// global uRam82f8ef68 82f8ef68 HighGlobal undefined4 (4)
+// global uRam82f8ef6c 82f8ef6c HighGlobal undefined4 (4)
+// global _DAT_82f8efb0 82f8efb0 HighGlobal undefined4 (4)
+// global uRam82f8efb4 82f8efb4 HighGlobal undefined4 (4)
+// global uRam82f8efb8 82f8efb8 HighGlobal undefined4 (4)
+// global uRam82f8efbc 82f8efbc HighGlobal undefined4 (4)
+// global _DAT_82f8f000 82f8f000 HighGlobal undefined4 (4)
+// global uRam82f8f004 82f8f004 HighGlobal undefined4 (4)
+// global uRam82f8f008 82f8f008 HighGlobal undefined4 (4)
+// global uRam82f8f00c 82f8f00c HighGlobal undefined4 (4)
+// global _DAT_82f8f050 82f8f050 HighGlobal undefined4 (4)
+// global uRam82f8f054 82f8f054 HighGlobal undefined4 (4)
+// global uRam82f8f058 82f8f058 HighGlobal undefined4 (4)
+// global uRam82f8f05c 82f8f05c HighGlobal undefined4 (4)
+// global _DAT_82f8f0a0 82f8f0a0 HighGlobal undefined4 (4)
+// global uRam82f8f0a4 82f8f0a4 HighGlobal undefined4 (4)
+// global uRam82f8f0a8 82f8f0a8 HighGlobal undefined4 (4)
+// global uRam82f8f0ac 82f8f0ac HighGlobal undefined4 (4)
+// global _DAT_82f8f0f0 82f8f0f0 HighGlobal undefined4 (4)
+// global uRam82f8f0f4 82f8f0f4 HighGlobal undefined4 (4)
+// global uRam82f8f0f8 82f8f0f8 HighGlobal undefined4 (4)
+// global uRam82f8f0fc 82f8f0fc HighGlobal undefined4 (4)
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void ____Eg_laser_cache__YAXXZ(void)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  _DAT_82f8ee20 = 0;
+  uRam82f8ee24 = 0;
+  uRam82f8ee28 = 0;
+  uRam82f8ee2c = 0;
+  _DAT_82f8ee70 = 0;
+  uRam82f8ee74 = 0;
+  uRam82f8ee78 = 0;
+  uRam82f8ee7c = 0;
+  _DAT_82f8eec0 = 0;
+  uRam82f8eec4 = 0;
+  uRam82f8eec8 = 0;
+  uRam82f8eecc = 0;
+  _DAT_82f8ef10 = 0;
+  uRam82f8ef14 = 0;
+  uRam82f8ef18 = 0;
+  uRam82f8ef1c = 0;
+  _DAT_82f8ef60 = 0;
+  uRam82f8ef64 = 0;
+  uRam82f8ef68 = 0;
+  uRam82f8ef6c = 0;
+  _DAT_82f8efb0 = 0;
+  uRam82f8efb4 = 0;
+  uRam82f8efb8 = 0;
+  uRam82f8efbc = 0;
+  _DAT_82f8f000 = 0;
+  uRam82f8f004 = 0;
+  uRam82f8f008 = 0;
+  uRam82f8f00c = 0;
+  _DAT_82f8f050 = 0;
+  uRam82f8f054 = 0;
+  uRam82f8f058 = 0;
+  uRam82f8f05c = 0;
+  _DAT_82f8f0a0 = 0;
+  uRam82f8f0a4 = 0;
+  uRam82f8f0a8 = 0;
+  uRam82f8f0ac = 0;
+  _DAT_82f8f0f0 = 0;
+  uRam82f8f0f4 = 0;
+  uRam82f8f0f8 = 0;
+  uRam82f8f0fc = 0;
+  return;
 }
 

@@ -22,7 +22,7 @@ LAB_82ca94e4:
   82CA94F4  4200FFF0             bdnz 0x82ca94e4
   82CA94F8  4E800020             blr
 
-; 82CA9500  R_SetWindDirection  (line unknown)
+; 82CA9500  ?R_SetWindDirection@@YAXAATvec3_t@@M@Z  (line unknown)
   82CA9500  7D8802A6             mfspr r12,LR
   82CA9504  9181FFF8             stw r12,-0x8(r1)
   82CA9508  FBC1FFE8             std r30,-0x18(r1)
@@ -57,7 +57,7 @@ LAB_82ca94e4:
   82CA957C  EBE1FFF0             ld r31,-0x10(r1)
   82CA9580  4E800020             blr
 
-; 82CA9588  R_SetVariantWindSpringAngle  (line unknown)
+; 82CA9588  ?R_SetVariantWindSpringAngle@@YAXIM@Z  (line unknown)
   82CA9588  7D8802A6             mfspr r12,LR
   82CA958C  9181FFF8             stw r12,-0x8(r1)
   82CA9590  FBE1FFF0             std r31,-0x10(r1)
@@ -95,7 +95,7 @@ LAB_82ca95e8:
   82CA960C  EBE1FFF0             ld r31,-0x10(r1)
   82CA9610  4E800020             blr
 
-; 82CA9618  R_SetVariantWindRustleAngle  (line unknown)
+; 82CA9618  ?R_SetVariantWindRustleAngle@@YAXIABTvec3_t@@@Z  (line unknown)
   82CA9618  7D8802A6             mfspr r12,LR
   82CA961C  9181FFF8             stw r12,-0x8(r1)
   82CA9620  FBC1FFE8             std r30,-0x18(r1)
@@ -141,9 +141,69 @@ LAB_82ca9678:
   82CA96BC  EBE1FFF0             ld r31,-0x10(r1)
   82CA96C0  4E800020             blr
 
-; 82CA96C8  R_SetWindShaderConstants  (line unknown)
+; 82CA96C8  ?R_SetWindShaderConstants@@YAXPAUGfxCmdBufInput@@@Z  (line unknown)
   82CA96C8  7D8802A6             mfspr r12,LR
   82CA96CC  4805736D             bl 0x82d00a38
+  82CA96D0  9421FF70             stwu r1,-0x90(r1)
+  82CA96D4  3D60853A             lis r11,-0x7ac6
+  82CA96D8  81431018             lwz r10,0x1018(r3)
+  82CA96DC  7C7C1B78             or r28,r3,r3
+  82CA96E0  3FAA0010             addis r29,r10,0x10
+  82CA96E4  38A10050             addi r5,r1,0x50
+  82CA96E8  3BBD7F80             addi r29,r29,0x7f80
+  82CA96EC  816B98E8             lwz r11,-0x6718(r11)
+  82CA96F0  3880004C             li r4,0x4c
+  82CA96F4  2F0B0003             cmpwi cr6,r11,0x3
+  82CA96F8  409A0078             bne cr6,0x82ca9770
+  82CA96FC  C01D0000             lfs f0,0x0(r29)
+  82CA9700  C1BD0004             lfs f13,0x4(r29)
+  82CA9704  C19D0008             lfs f12,0x8(r29)
+  82CA9708  C17D010C             lfs f11,0x10c(r29)
+  82CA970C  D0010050             stfs f0,0x50(r1)
+  82CA9710  D1A10054             stfs f13,0x54(r1)
+  82CA9714  D1810058             stfs f12,0x58(r1)
+  82CA9718  D161005C             stfs f11,0x5c(r1)
+  82CA971C  4BF9F74D             bl 0x82c48e68
+  82CA9720  3BFD0048             addi r31,r29,0x48
+  82CA9724  3BC00000             li r30,0x0
+  82CA9728  3BBD0008             addi r29,r29,0x8
+LAB_82ca972c:
+  82CA972C  C01F0004             lfs f0,0x4(r31)
+  82CA9730  38A10050             addi r5,r1,0x50
+  82CA9734  C1BF0008             lfs f13,0x8(r31)
+  82CA9738  389E005A             addi r4,r30,0x5a
+  82CA973C  C59D0004             lfsu f12,0x4(r29)
+  82CA9740  7F83E378             or r3,r28,r28
+  82CA9744  C57F000C             lfsu f11,0xc(r31)
+  82CA9748  D0010054             stfs f0,0x54(r1)
+  82CA974C  D1A10058             stfs f13,0x58(r1)
+  82CA9750  D1810050             stfs f12,0x50(r1)
+  82CA9754  D161005C             stfs f11,0x5c(r1)
+  82CA9758  4BF9F711             bl 0x82c48e68
+  82CA975C  3BDE0001             addi r30,r30,0x1
+  82CA9760  2B1E0010             cmplwi cr6,r30,0x10
+  82CA9764  4198FFC8             blt cr6,0x82ca972c
+  82CA9768  38210090             addi r1,r1,0x90
+  82CA976C  4805731C             b 0x82d00a88
+LAB_82ca9770:
+  82CA9770  3D608200             lis r11,-0x7e00
+  82CA9774  C00B1090             lfs f0,0x1090(r11)
+  82CA9778  D0010050             stfs f0,0x50(r1)
+  82CA977C  D0010054             stfs f0,0x54(r1)
+  82CA9780  D0010058             stfs f0,0x58(r1)
+  82CA9784  D001005C             stfs f0,0x5c(r1)
+  82CA9788  4BF9F6E1             bl 0x82c48e68
+  82CA978C  3BE00000             li r31,0x0
+LAB_82ca9790:
+  82CA9790  38A10050             addi r5,r1,0x50
+  82CA9794  389F005A             addi r4,r31,0x5a
+  82CA9798  7F83E378             or r3,r28,r28
+  82CA979C  4BF9F6CD             bl 0x82c48e68
+  82CA97A0  3BFF0001             addi r31,r31,0x1
+  82CA97A4  2B1F0010             cmplwi cr6,r31,0x10
+  82CA97A8  4198FFE8             blt cr6,0x82ca9790
+  82CA97AC  38210090             addi r1,r1,0x90
+  82CA97B0  480572D8             b 0x82d00a88
 
 ; 82CA97B8  ?R_CopyWindStateToBackEnd@@YAXXZ  (line unknown)
   82CA97B8  7D8802A6             mfspr r12,LR

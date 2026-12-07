@@ -16,6 +16,33 @@
   828298F8  3860FFFF             li r3,-0x1
   828298FC  388BCB50             subi r4,r11,0x34b0
   82829900  4833B529             bl 0x82b64e28
+  82829904  4BEB029D             bl 0x826d9ba0
+  82829908  3D40839E             lis r10,-0x7c62
+  8282990C  3D20839F             lis r9,-0x7c61
+  82829910  809F0004             lwz r4,0x4(r31)
+  82829914  390A8090             subi r8,r10,0x7f70
+  82829918  38E93500             addi r7,r9,0x3500
+  8282991C  3D680001             addis r11,r8,0x1
+  82829920  38C02720             li r6,0x2720
+  82829924  394B9128             subi r10,r11,0x6ed8
+  82829928  3860FFFF             li r3,-0x1
+  8282992C  8167002C             lwz r11,0x2c(r7)
+  82829930  7CABF850             subf r5,r11,r31
+  82829934  7D6533D6             divw r11,r5,r6
+  82829938  1D6B04F4             mulli r11,r11,0x4f4
+  8282993C  7CAB5214             add r5,r11,r10
+  82829940  4814BEA9             bl 0x829757e8
+  82829944  7FE3FB78             or r3,r31,r31
+  82829948  4BC667D9             bl 0x82490120
+  8282994C  7C7F1B78             or r31,r3,r3
+  82829950  4BEB0301             bl 0x826d9c50
+  82829954  4833B63D             bl 0x82b64f90
+  82829958  7FE3FB78             or r3,r31,r31
+  8282995C  38210060             addi r1,r1,0x60
+  82829960  8181FFF8             lwz r12,-0x8(r1)
+  82829964  7D8803A6             mtspr LR,r12
+  82829968  EBE1FFF0             ld r31,-0x10(r1)
+  8282996C  4E800020             blr
 
 ; 82829970  Actor_Zombie_Custom_Start  (line unknown)
   82829970  4BC66980             b 0x824902f0
@@ -30,3 +57,30 @@
   82829990  3860FFFF             li r3,-0x1
   82829994  388BCB60             subi r4,r11,0x34a0
   82829998  4833B491             bl 0x82b64e28
+  8282999C  4BEB0205             bl 0x826d9ba0
+  828299A0  3D40839E             lis r10,-0x7c62
+  828299A4  3D20839F             lis r9,-0x7c61
+  828299A8  809F0004             lwz r4,0x4(r31)
+  828299AC  390A8090             subi r8,r10,0x7f70
+  828299B0  38E93500             addi r7,r9,0x3500
+  828299B4  3D680001             addis r11,r8,0x1
+  828299B8  38C02720             li r6,0x2720
+  828299BC  394B9128             subi r10,r11,0x6ed8
+  828299C0  3860FFFF             li r3,-0x1
+  828299C4  8167002C             lwz r11,0x2c(r7)
+  828299C8  7CABF850             subf r5,r11,r31
+  828299CC  7D6533D6             divw r11,r5,r6
+  828299D0  1D6B04F4             mulli r11,r11,0x4f4
+  828299D4  7CAB5214             add r5,r11,r10
+  828299D8  4814BE11             bl 0x829757e8
+  828299DC  7FE3FB78             or r3,r31,r31
+  828299E0  4BC66949             bl 0x82490328
+  828299E4  7C7F1B78             or r31,r3,r3
+  828299E8  4BEB0269             bl 0x826d9c50
+  828299EC  4833B5A5             bl 0x82b64f90
+  828299F0  7FE3FB78             or r3,r31,r31
+  828299F4  38210060             addi r1,r1,0x60
+  828299F8  8181FFF8             lwz r12,-0x8(r1)
+  828299FC  7D8803A6             mtspr LR,r12
+  82829A00  EBE1FFF0             ld r31,-0x10(r1)
+  82829A04  4E800020             blr

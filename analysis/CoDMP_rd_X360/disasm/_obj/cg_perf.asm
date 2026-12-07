@@ -684,7 +684,7 @@ LAB_824010cc:
   8240110C  90C50084             stw r6,0x84(r5)
   82401110  4E800020             blr
 
-; 82401118  CG_PerfDrawJobs  (line unknown)
+; 82401118  ?CG_PerfDrawJobs@@YAXPBUScreenPlacement@@@Z  (line unknown)
   82401118  7D8802A6             mfspr r12,LR
   8240111C  9181FFF8             stw r12,-0x8(r1)
   82401120  FBE1FFF0             std r31,-0x10(r1)

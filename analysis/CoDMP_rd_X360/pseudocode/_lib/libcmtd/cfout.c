@@ -5,7 +5,81 @@
 STRFLT _fltout2(_CRT_DOUBLE _Dbl,STRFLT _Flt,char *_ResultStr,size_t _SizeInBytes)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29(_Dbl.x,_Flt,_ResultStr,_SizeInBytes);
+  int iVar1;
+  errno_t _ExpressionError;
+  STRFLT p_Var2;
+  undefined8 uStack00000010;
+  STRFLT p_Stack0000001c;
+  char *pcStack00000024;
+  size_t sStack0000002c;
+  short local_50;
+  char local_4e;
+  char acStack_4c [28];
+  undefined8 local_30;
+  ushort local_28;
+  
+  uStack00000010 = __savegprlr_29();
+  p_Stack0000001c = _Flt;
+  pcStack00000024 = _ResultStr;
+  sStack0000002c = _SizeInBytes;
+  __dtold(&local_30,&stack0x00000010);
+  iVar1 = _I10_OUTPUT(local_30,(ulonglong)local_28 << 0x30,0x11,0,&local_50);
+  p_Stack0000001c->flag = iVar1;
+  p_Stack0000001c->sign = (int)local_4e;
+  p_Stack0000001c->decpt = (int)local_50;
+  _ExpressionError = strcpy_s(pcStack00000024,sStack0000002c,acStack_4c);
+  _invoke_watson_if_error
+            (_ExpressionError,L"strcpy_s(resultstr, resultsize, autofos.man)",
+             L"开昀氀琀漀甀琀㈀",L"e:\\bt\\278379\\vctools\\crt\\src\\fpw32\\conv\\cfout.c",
+             0x28,0);
+  p_Stack0000001c->mantissa = pcStack00000024;
+  p_Var2 = (STRFLT)__restgprlr_29(p_Stack0000001c);
+  return p_Var2;
+}
+
+
+// 83157B20  __dtold  (line unknown)
+
+void __dtold(ushort *param_1,uint *param_2)
+
+{
+  ushort uVar1;
+  uint uVar2;
+  int iVar3;
+  uint local_1c;
+  ushort local_14;
+  
+  local_1c = 0x80000000;
+  iVar3 = (int)(*(ushort *)param_2 & 0x7ff0) >> 4;
+  uVar1 = *(ushort *)param_2;
+  uVar2 = param_2[1];
+  if (iVar3 == 0) {
+    if (((*param_2 & 0xfffff) == 0) && (uVar2 == 0)) {
+      param_1[1] = 0;
+      param_1[2] = 0;
+      param_1[3] = 0;
+      param_1[4] = 0;
+      *param_1 = uVar1 & 0x8000;
+      return;
+    }
+    local_14 = 0x3c01;
+    local_1c = 0;
+  }
+  else if (iVar3 == 0x7ff) {
+    local_14 = 0x7fff;
+  }
+  else {
+    local_14 = (short)iVar3 + 0x3c00;
+  }
+  *(uint *)(param_1 + 1) = local_1c | (*param_2 & 0xfffff) << 0xb | uVar2 >> 0x15;
+  *(uint *)(param_1 + 3) = uVar2 << 0xb;
+  while ((*(uint *)(param_1 + 1) & 0x80000000) == 0) {
+    *(uint *)(param_1 + 1) =
+         *(int *)(param_1 + 1) << 1 | (uint)LZCOUNT(*(uint *)(param_1 + 3) & 0x80000000) >> 5 ^ 1;
+    *(int *)(param_1 + 3) = *(int *)(param_1 + 3) << 1;
+    local_14 = local_14 - 1;
+  }
+  *param_1 = uVar1 & 0x8000 | local_14;
+  return;
 }
 

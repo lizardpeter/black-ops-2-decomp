@@ -2,11 +2,26 @@
 
 // 82C30A68  ??0bdRichPresenceInfo@@QAA@QBEI@Z  (line unknown)
 
-void __0bdRichPresenceInfo__QAA_QBEI_Z(void)
+void __0bdRichPresenceInfo__QAA_QBEI_Z(undefined8 param_1,ulonglong param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined4 *puVar1;
+  size_t _Size;
+  
+  puVar1 = (undefined4 *)__savegprlr_29();
+  __0bdTaskResult__QAA_XZ();
+  *(undefined1 *)(puVar1 + 1) = 0;
+  *puVar1 = &bdRichPresenceInfo::_vftable_;
+  _Size = (size_t)param_3;
+  if (0x1f < (param_3 & 0xffffffff)) {
+    _Size = 0x20;
+  }
+  puVar1[10] = _Size;
+  if ((param_2 & 0xffffffff) != 0) {
+    memcpy((void *)((int)puVar1 + 5),(void *)param_2,_Size);
+  }
+  __restgprlr_29(puVar1);
+  return;
 }
 
 
@@ -47,11 +62,27 @@ bdRichPresenceInfo::_scalar_deleting_destructor_(bdRichPresenceInfo *this,uint p
 
 // 82C30B48  ?deserialize@bdRichPresenceInfo@@UAA_NV?$bdReference@VbdByteBuffer@@@@@Z  (line unknown)
 
-void _deserialize_bdRichPresenceInfo__UAA_NV__bdReference_VbdByteBuffer_____Z(void)
+void _deserialize_bdRichPresenceInfo__UAA_NV__bdReference_VbdByteBuffer_____Z
+               (undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  int iVar1;
+  char cVar2;
+  undefined8 uVar3;
+  
+  iVar1 = __savegprlr_28();
+  *(undefined4 *)(iVar1 + 0x28) = 0x20;
+  cVar2 = _readBool_bdByteBuffer__QAA_NAA_N_Z(*(undefined4 *)param_2,iVar1 + 4);
+  if (cVar2 != '\0') {
+    cVar2 = _readBlob_bdByteBuffer__QAA_NQAEAAI_Z(*(undefined4 *)param_2,iVar1 + 5,iVar1 + 0x28);
+    uVar3 = 1;
+    if (cVar2 != '\0') goto LAB_82c30bb0;
+  }
+  uVar3 = 0;
+LAB_82c30bb0:
+  __1__bdReference_VbdByteBuffer____QAA_XZ(param_2);
+  __restgprlr_28(uVar3);
+  return;
 }
 
 

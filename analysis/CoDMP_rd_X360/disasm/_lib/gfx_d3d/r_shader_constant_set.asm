@@ -979,7 +979,7 @@ LAB_832bd0e8:
   832BD13C  7D8803A6             mtspr LR,r12
   832BD140  4E800020             blr
 
-; 832BD148  R_ShaderConstantSet_CopyToFrontEndDataOut  (line unknown)
+; 832BD148  ?R_ShaderConstantSet_CopyToFrontEndDataOut@@YAIPBUShaderConstantSet@@@Z  (line unknown)
   832BD148  7D8802A6             mfspr r12,LR
   832BD14C  9181FFF8             stw r12,-0x8(r1)
   832BD150  9421FFA0             stwu r1,-0x60(r1)

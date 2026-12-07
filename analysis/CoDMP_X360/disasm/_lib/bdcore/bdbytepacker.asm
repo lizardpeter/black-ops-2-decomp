@@ -74,7 +74,100 @@ LAB_82c12f78:
 ; 82C12F90  ?appendEncodedUInt16@bdBytePacker@@SA_NPAXIIAAIG@Z  (line unknown)
   82C12F90  7D8802A6             mfspr r12,LR
   82C12F94  480EDAA5             bl 0x82d00a38
+  82C12F98  9421FF80             stwu r1,-0x80(r1)
+  82C12F9C  54EB043E             rlwinm r11,r7,0x0,0x10,0x1f
+  82C12FA0  7C7E1B78             or r30,r3,r3
+  82C12FA4  7C9D2378             or r29,r4,r4
+  82C12FA8  7CDF3378             or r31,r6,r6
+  82C12FAC  2B0B007F             cmplwi cr6,r11,0x7f
+  82C12FB0  39000001             li r8,0x1
+  82C12FB4  40990068             ble cr6,0x82c1301c
+  82C12FB8  54EBC63E             rlwinm r11,r7,0x18,0x18,0x1f
+  82C12FBC  54FC063E             rlwinm r28,r7,0x0,0x18,0x1f
+  82C12FC0  616B0080             ori r11,r11,0x80
+  82C12FC4  38E10050             addi r7,r1,0x50
+  82C12FC8  99610050             stb r11,0x50(r1)
+  82C12FCC  4BFFFECD             bl 0x82c12e98
+  82C12FD0  546B063E             rlwinm r11,r3,0x0,0x18,0x1f
+  82C12FD4  314BFFFF             subic r10,r11,0x1
+  82C12FD8  7D6A5910             subfe r11,r10,r11
+  82C12FDC  556B063F             rlwinm. r11,r11,0x0,0x18,0x1f
+  82C12FE0  41820030             beq 0x82c13010
+  82C12FE4  9B810051             stb r28,0x51(r1)
+  82C12FE8  39000001             li r8,0x1
+  82C12FEC  38E10051             addi r7,r1,0x51
+  82C12FF0  80BF0000             lwz r5,0x0(r31)
+  82C12FF4  7FE6FB78             or r6,r31,r31
+  82C12FF8  7FA4EB78             or r4,r29,r29
+  82C12FFC  7FC3F378             or r3,r30,r30
+  82C13000  4BFFFE99             bl 0x82c12e98
+  82C13004  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  82C13008  39600001             li r11,0x1
+  82C1300C  40820008             bne 0x82c13014
+LAB_82c13010:
+  82C13010  39600000             li r11,0x0
+LAB_82c13014:
+  82C13014  5563063E             rlwinm r3,r11,0x0,0x18,0x1f
+  82C13018  48000010             b 0x82c13028
+LAB_82c1301c:
+  82C1301C  98E10052             stb r7,0x52(r1)
+  82C13020  38E10052             addi r7,r1,0x52
+  82C13024  4BFFFE75             bl 0x82c12e98
+LAB_82c13028:
+  82C13028  38210080             addi r1,r1,0x80
+  82C1302C  480EDA5C             b 0x82d00a88
 
 ; 82C13030  ?removeEncodedUInt16@bdBytePacker@@SA_NPBEIIAAIAAG@Z  (line unknown)
   82C13030  7D8802A6             mfspr r12,LR
   82C13034  480ED9FD             bl 0x82d00a30
+  82C13038  9421FF70             stwu r1,-0x90(r1)
+  82C1303C  7CFA3B78             or r26,r7,r7
+  82C13040  39000001             li r8,0x1
+  82C13044  38E10050             addi r7,r1,0x50
+  82C13048  7C7D1B78             or r29,r3,r3
+  82C1304C  7C9C2378             or r28,r4,r4
+  82C13050  7CDE3378             or r30,r6,r6
+  82C13054  3BE00000             li r31,0x0
+  82C13058  4BFFFEC1             bl 0x82c12f18
+  82C1305C  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  82C13060  41820008             beq 0x82c13068
+  82C13064  8BE10050             lbz r31,0x50(r1)
+LAB_82c13068:
+  82C13068  312BFFFF             subic r9,r11,0x1
+  82C1306C  57EA063E             rlwinm r10,r31,0x0,0x18,0x1f
+  82C13070  7D695910             subfe r11,r9,r11
+  82C13074  2B0A0080             cmplwi cr6,r10,0x80
+  82C13078  5563063E             rlwinm r3,r11,0x0,0x18,0x1f
+  82C1307C  41980060             blt cr6,0x82c130dc
+  82C13080  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  82C13084  555B067E             rlwinm r27,r10,0x0,0x19,0x1f
+  82C13088  3BE00000             li r31,0x0
+  82C1308C  41820038             beq 0x82c130c4
+  82C13090  39000001             li r8,0x1
+  82C13094  80BE0000             lwz r5,0x0(r30)
+  82C13098  38E10051             addi r7,r1,0x51
+  82C1309C  7FC6F378             or r6,r30,r30
+  82C130A0  7F84E378             or r4,r28,r28
+  82C130A4  7FA3EB78             or r3,r29,r29
+  82C130A8  4BFFFE71             bl 0x82c12f18
+  82C130AC  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  82C130B0  41820008             beq 0x82c130b8
+  82C130B4  8BE10051             lbz r31,0x51(r1)
+LAB_82c130b8:
+  82C130B8  2B0B0000             cmplwi cr6,r11,0x0
+  82C130BC  39200001             li r9,0x1
+  82C130C0  409A0008             bne cr6,0x82c130c8
+LAB_82c130c4:
+  82C130C4  39200000             li r9,0x0
+LAB_82c130c8:
+  82C130C8  576A442E             rlwinm r10,r27,0x8,0x10,0x17
+  82C130CC  57EB063E             rlwinm r11,r31,0x0,0x18,0x1f
+  82C130D0  5523063E             rlwinm r3,r9,0x0,0x18,0x1f
+  82C130D4  7D6A5A14             add r11,r10,r11
+  82C130D8  48000008             b 0x82c130e0
+LAB_82c130dc:
+  82C130DC  57EB063E             rlwinm r11,r31,0x0,0x18,0x1f
+LAB_82c130e0:
+  82C130E0  B17A0000             sth r11,0x0(r26)
+  82C130E4  38210090             addi r1,r1,0x90
+  82C130E8  480ED998             b 0x82d00a80

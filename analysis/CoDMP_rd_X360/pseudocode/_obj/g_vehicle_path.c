@@ -230,12 +230,9 @@ short _VP_FindClosestPathNode__YAFABTvec3_t___Z(undefined4 param_1)
 }
 
 
-// 82758300  VP_InitAIPaths  (line unknown)
+// 82758300  ?VP_InitAIPaths@@YAXXZ  (line unknown)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* void __cdecl VP_InitAIPaths(void) */
-
-void VP_InitAIPaths(void)
+void _VP_InitAIPaths__YAXXZ(void)
 
 {
   int local_10;
@@ -460,36 +457,31 @@ void _VP_UpdateAIPath__YAXABTvec3_t__AAUvehicle_pathpos_t___Z(undefined4 *param_
 }
 
 
-// 827588B8  VP_DrawAIPath  (line unknown)
+// 827588B8  ?VP_DrawAIPath@@YAXABTvec3_t@@ABUvehicle_pathpos_t@@@Z  (line unknown)
 
-/* void __cdecl VP_DrawAIPath(union vec3_t const &,struct vehicle_pathpos_t const &) */
-
-void VP_DrawAIPath(vec3_t *param_1,vehicle_pathpos_t *param_2)
+void _VP_DrawAIPath__YAXABTvec3_t__ABUvehicle_pathpos_t___Z(undefined4 param_1,int param_2)
 
 {
   char cVar1;
-  vec3_t *pvStack00000014;
-  vehicle_pathpos_t *pvStack0000001c;
+  undefined4 uStack00000014;
+  int iStack0000001c;
   
   if (*(int *)(param_2 + 300) != 0) {
-    pvStack00000014 = param_1;
-    pvStack0000001c = param_2;
+    uStack00000014 = param_1;
+    iStack0000001c = param_2;
     cVar1 = _Path_Exists__YI_NPBUpath_t___Z(*(undefined4 *)(param_2 + 300));
     if (cVar1 != '\0') {
       _Path_DebugDraw__YIXPAUpath_t__ABTvec3_t__HH_Z
-                (*(undefined4 *)(pvStack0000001c + 300),pvStack00000014,1,0xffffffffffffffff);
+                (*(undefined4 *)(iStack0000001c + 300),uStack00000014,1,0xffffffffffffffff);
     }
   }
   return;
 }
 
 
-// 82758920  VP_InitCustomPaths  (line unknown)
+// 82758920  ?VP_InitCustomPaths@@YAXXZ  (line unknown)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* void __cdecl VP_InitCustomPaths(void) */
-
-void VP_InitCustomPaths(void)
+void _VP_InitCustomPaths__YAXXZ(void)
 
 {
   int local_10;
@@ -831,24 +823,25 @@ _VP_FindCustomPath__YAHABTvec3_t__0AAUvehicle_pathpos_t___Z
 }
 
 
-// 82759628  VP_DrawCustomPath  (line unknown)
+// 82759628  ?VP_DrawCustomPath@@YAXPAUvehicle_custom_path_t@@@Z  (line unknown)
 
-/* void __cdecl VP_DrawCustomPath(struct vehicle_custom_path_t *) */
-
-void VP_DrawCustomPath(vehicle_custom_path_t *param_1)
+void _VP_DrawCustomPath__YAXPAUvehicle_custom_path_t___Z(int param_1)
 
 {
-  vehicle_custom_path_t *pvStack00000014;
+  ushort uVar1;
+  ushort uVar2;
+  int iStack00000014;
   int local_20;
   
-  if (param_1 != (vehicle_custom_path_t *)0x0) {
-    pvStack00000014 = param_1;
+  if (param_1 != 0) {
+    iStack00000014 = param_1;
     for (local_20 = 1;
-        ((local_20 < 0x80 && (*(ushort *)(pvStack00000014 + (local_20 + -1) * 2) < 0x8000)) &&
-        (*(ushort *)(pvStack00000014 + local_20 * 2) < 0x8000)); local_20 = local_20 + 1) {
+        ((local_20 < 0x80 &&
+         (uVar1 = *(ushort *)(iStack00000014 + (local_20 + -1) * 2), uVar1 < 0x8000)) &&
+        (uVar2 = *(ushort *)(iStack00000014 + local_20 * 2), uVar2 < 0x8000));
+        local_20 = local_20 + 1) {
       _G_DebugLine__YAXABTvec3_t__0ABTvec4_t__H_Z
-                ((short)*(ushort *)(pvStack00000014 + (local_20 + -1) * 2) * 0x50 + -0x7be73b08,
-                 (short)*(ushort *)(pvStack00000014 + local_20 * 2) * 0x50 + -0x7be73b08,
+                ((short)uVar1 * 0x50 + -0x7be73b08,(short)uVar2 * 0x50 + -0x7be73b08,
                  0xffffffff820ec8d0,1);
     }
   }
@@ -1927,22 +1920,19 @@ void _VP_DrawRaceTrack__YAXF_Z(void)
 }
 
 
-// 8275C258  G_InitVehiclePaths  (line unknown)
+// 8275C258  ?G_InitVehiclePaths@@YAXXZ  (line unknown)
 // global DAT_84175a10 84175a10 HighGlobal undefined2 (2)
 // global DAT_84188490 84188490 HighGlobal undefined2 (2)
 // global s_numAvoidNodes 8418c4d8 HighGlobal int (4)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* void __cdecl G_InitVehiclePaths(void) */
-
-void G_InitVehiclePaths(void)
+void _G_InitVehiclePaths__YAXXZ(void)
 
 {
   DAT_84175a10 = 0;
   DAT_84188490 = 0;
   s_numAvoidNodes = 0;
-  VP_InitAIPaths();
-  VP_InitCustomPaths();
+  _VP_InitAIPaths__YAXXZ();
+  _VP_InitCustomPaths__YAXXZ();
   return;
 }
 
@@ -3357,7 +3347,7 @@ _VP_UpdatePathPosCustom__YAHPAUvehicle_pathpos_t__ABTvec3_t___Z(short *param_1,u
                   ((uint)(byte)((0.0 - fVar2 < 0.0) << 2) | (uint)NAN(0.0 - fVar2) << 2)) < 0.0) {
       local_54 = fVar3;
     }
-    if (local_54 <= (float)0x3f733333) goto LAB_8275fc30;
+    if (local_54 <= 0.95) goto LAB_8275fc30;
     local_7a = local_7a + 1;
     local_50 = local_78;
   }

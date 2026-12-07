@@ -340,9 +340,10 @@ void libTomCryptFree(undefined4 param_1)
 
 // 8319A4D8  ?bdMemset@@YAPAXQAXHI@Z  (line unknown)
 
-void _bdMemset__YAPAXQAXHI_Z(void *param_1,int param_2,size_t param_3)
+void * _bdMemset__YAPAXQAXHI_Z(void *param_1,int param_2,size_t param_3)
 
 {
+  void *pvVar1;
   void *pvStack00000014;
   int iStack0000001c;
   size_t sStack00000024;
@@ -350,8 +351,8 @@ void _bdMemset__YAPAXQAXHI_Z(void *param_1,int param_2,size_t param_3)
   pvStack00000014 = param_1;
   iStack0000001c = param_2;
   sStack00000024 = param_3;
-                    /* WARNING: Subroutine does not return */
-  memset(param_1,param_2,param_3);
+  pvVar1 = memset(param_1,param_2,param_3);
+  return pvVar1;
 }
 
 

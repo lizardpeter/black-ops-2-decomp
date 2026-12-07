@@ -95,21 +95,59 @@ bool _LiveAntiCheat_GetMipsterChallengeResult__YA_NW4ControllerIndex_t__PA_K_Z
 
 // 8279E8B8  ?LiveAntiCheat_ProcessMipster@@YAXW4ControllerIndex_t@@@Z  (line unknown)
 // global DAT_841e18c8 841e18c8 HighGlobal int (4)
+// global DAT_841e18cd 841e18cd HighGlobal char (1)
+// global DAT_841e18ce 841e18ce HighGlobal char (1)
+// global DAT_834b6180 834b6180 HighGlobal int (4)
 
 /* WARNING: Removing unreachable block (ram,0x8279e900) */
 
 void _LiveAntiCheat_ProcessMipster__YAXW4ControllerIndex_t___Z(undefined4 param_1)
 
 {
-  undefined4 uVar1;
+  char cVar1;
   undefined4 uStack00000014;
+  undefined4 local_20 [2];
+  int local_18;
+  undefined4 local_14;
+  undefined4 local_10;
+  undefined4 local_c;
   
   if (DAT_841e18c8 != 0) {
     uStack00000014 = param_1;
-    uVar1 = _va__YAPADPBDZZ(0xffffffff82094384,param_1);
-    PIXBeginNamedEvent_Copy_NoVarArgs(0xffffffffffffffff,uVar1);
-                    /* WARNING: Subroutine does not return */
+    local_14 = _va__YAPADPBDZZ(0xffffffff82094384,param_1);
+    PIXBeginNamedEvent_Copy_NoVarArgs(0xffffffffffffffff,local_14);
+    local_10 = 0;
     _PROFC_BeginEntry__YAXXZ();
+    if (DAT_841e18cd == '\0') {
+      local_c = 0x32;
+    }
+    else {
+      local_c = 1000000;
+    }
+    local_18 = _Mipster_Run__YA_AW4MipsterResult__PAUMipsterState__HH_Z(DAT_841e18c8,local_c,0);
+    if ((local_18 == 5) || (DAT_841e18ce != '\0')) {
+      if ((local_18 == 5) && (DAT_834b6180 != -1)) {
+        *(undefined8 *)(&DAT_841e18a8 + DAT_834b6180 * 8) = 0xffffffffffffff02;
+        *(undefined1 *)((int)&DAT_841e18a0 + DAT_834b6180) = 1;
+      }
+      _Com_PrintWarning__YAXHPBDZZ(0x2c,0xffffffff8209435c);
+      _LiveAntiCheat_ResetMipster__YAXXZ();
+      _PROFC_EndEntry__YAXXZ();
+      PIXEndNamedEvent();
+    }
+    else {
+      cVar1 = _Mipster_IsComplete__YA_NPAUMipsterState__PAH_Z(DAT_841e18c8,local_20);
+      if (cVar1 == '\0') {
+        _PROFC_EndEntry__YAXXZ();
+        PIXEndNamedEvent();
+      }
+      else {
+        _Com_PrintWarning__YAXHPBDZZ(0x2c,0xffffffff82094330,local_20[0]);
+        _LiveAntiCheat_ResetMipster__YAXXZ();
+        _PROFC_EndEntry__YAXXZ();
+        PIXEndNamedEvent();
+      }
+    }
   }
   return;
 }

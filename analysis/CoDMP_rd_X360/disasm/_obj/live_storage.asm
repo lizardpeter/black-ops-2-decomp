@@ -5632,7 +5632,7 @@ LAB_82ca3d18:
   82CA3E1C  886BB039             lbz r3,-0x4fc7(r11)
   82CA3E20  4E800020             blr
 
-; 82CA3E28  LiveStorage_ReadMetPlayerList  (line unknown)
+; 82CA3E28  ?LiveStorage_ReadMetPlayerList@@YAPAUTaskRecord@@W4ControllerIndex_t@@PBDPAEH@Z  (line unknown)
   82CA3E28  7D8802A6             mfspr r12,LR
   82CA3E2C  9181FFF8             stw r12,-0x8(r1)
   82CA3E30  9421FF90             stwu r1,-0x70(r1)
@@ -12486,6 +12486,62 @@ LAB_82caa214:
 ; 82CAA250  ?LiveStorage_FileShare_WriteSummarySuccess@@YA_NPAUTaskRecord@@@Z  (line unknown)
   82CAA250  7D8802A6             mfspr r12,LR
   82CAA254  48477789             bl 0x831219dc
+  82CAA258  9421FF50             stwu r1,-0xb0(r1)
+  82CAA25C  906100C4             stw r3,0xc4(r1)
+  82CAA260  3D608215             lis r11,-0x7deb
+  82CAA264  388BFFEC             subi r4,r11,0x14
+  82CAA268  3860000A             li r3,0xa
+  82CAA26C  4BBAB3E5             bl 0x82855650
+  82CAA270  38800001             li r4,0x1
+  82CAA274  38610060             addi r3,r1,0x60
+  82CAA278  4BCB8651             bl 0x829628c8
+  82CAA27C  80C10060             lwz r6,0x60(r1)
+  82CAA280  80A10064             lwz r5,0x64(r1)
+  82CAA284  3D408215             lis r10,-0x7deb
+  82CAA288  388AFFBC             subi r4,r10,0x44
+  82CAA28C  3D200000             lis r9,0x0
+  82CAA290  61238000             ori r3,r9,0x8000
+  82CAA294  4805CE6D             bl 0x82d07100
+  82CAA298  810100C4             lwz r8,0xc4(r1)
+  82CAA29C  80E80054             lwz r7,0x54(r8)
+  82CAA2A0  90E10050             stw r7,0x50(r1)
+  82CAA2A4  80C10050             lwz r6,0x50(r1)
+  82CAA2A8  88A60024             lbz r5,0x24(r6)
+  82CAA2AC  2F050000             cmpwi cr6,r5,0x0
+  82CAA2B0  419A0044             beq cr6,0x82caa2f4
+  82CAA2B4  3C808215             lis r4,-0x7deb
+  82CAA2B8  3864FFA0             subi r3,r4,0x60
+  82CAA2BC  4BC42A35             bl 0x828eccf0
+  82CAA2C0  7C7F1B78             or r31,r3,r3
+  82CAA2C4  3C608200             lis r3,-0x7e00
+  82CAA2C8  3BC3143A             addi r30,r3,0x143a
+  82CAA2CC  3D608205             lis r11,-0x7dfb
+  82CAA2D0  3BAB1C60             addi r29,r11,0x1c60
+  82CAA2D4  814100C4             lwz r10,0xc4(r1)
+  82CAA2D8  806A000C             lwz r3,0xc(r10)
+  82CAA2DC  4BB915ED             bl 0x8283b8c8
+  82CAA2E0  7FA4EB78             or r4,r29,r29
+  82CAA2E4  7FC5F378             or r5,r30,r30
+  82CAA2E8  7FE6FB78             or r6,r31,r31
+  82CAA2EC  38E00A8C             li r7,0xa8c
+  82CAA2F0  4BC49531             bl 0x828f3820
+LAB_82caa2f4:
+  82CAA2F4  81210050             lwz r9,0x50(r1)
+  82CAA2F8  81090028             lwz r8,0x28(r9)
+  82CAA2FC  2B080000             cmplwi cr6,r8,0x0
+  82CAA300  419A0024             beq cr6,0x82caa324
+  82CAA304  80E10050             lwz r7,0x50(r1)
+  82CAA308  E8870000             ld r4,0x0(r7)
+  82CAA30C  80C100C4             lwz r6,0xc4(r1)
+  82CAA310  8066000C             lwz r3,0xc(r6)
+  82CAA314  80A10050             lwz r5,0x50(r1)
+  82CAA318  81650028             lwz r11,0x28(r5)
+  82CAA31C  7D6903A6             mtspr CTR,r11
+  82CAA320  4E800421             bctrl
+LAB_82caa324:
+  82CAA324  38600001             li r3,0x1
+  82CAA328  382100B0             addi r1,r1,0xb0
+  82CAA32C  48477700             b 0x83121a2c
 
 ; 82CAA330  ?LiveStorage_FileShare_ReadSummaryInProgress@@YA_NXZ  (line unknown)
   82CAA330  7D8802A6             mfspr r12,LR
@@ -13696,7 +13752,7 @@ LAB_82cab4b4:
   82CAB4BC  7D8803A6             mtspr LR,r12
   82CAB4C0  4E800020             blr
 
-; 82CAB4C8  LiveStorage_HandleMapPackMasks  (line unknown)
+; 82CAB4C8  ?LiveStorage_HandleMapPackMasks@@YAXW4ControllerIndex_t@@@Z  (line unknown)
   82CAB4C8  7D8802A6             mfspr r12,LR
   82CAB4CC  9181FFF8             stw r12,-0x8(r1)
   82CAB4D0  9421FFA0             stwu r1,-0x60(r1)
@@ -13733,7 +13789,7 @@ LAB_82cab53c:
   82CAB544  7D8803A6             mtspr LR,r12
   82CAB548  4E800020             blr
 
-; 82CAB550  LiveStorage_NeedToReadStatsBackup  (line unknown)
+; 82CAB550  ?LiveStorage_NeedToReadStatsBackup@@YA_NW4ControllerIndex_t@@@Z  (line unknown)
   82CAB550  7D8802A6             mfspr r12,LR
   82CAB554  9181FFF8             stw r12,-0x8(r1)
   82CAB558  9421FFA0             stwu r1,-0x60(r1)
@@ -13787,7 +13843,7 @@ LAB_82cab604:
   82CAB60C  7D8803A6             mtspr LR,r12
   82CAB610  4E800020             blr
 
-; 82CAB618  LiveStorage_NeedToWriteStatsBackup  (line unknown)
+; 82CAB618  ?LiveStorage_NeedToWriteStatsBackup@@YA_NW4ControllerIndex_t@@@Z  (line unknown)
   82CAB618  7D8802A6             mfspr r12,LR
   82CAB61C  9181FFF8             stw r12,-0x8(r1)
   82CAB620  9421FF90             stwu r1,-0x70(r1)
@@ -15357,7 +15413,7 @@ LAB_82cacc6c:
   82CACC84  886BB038             lbz r3,-0x4fc8(r11)
   82CACC88  4E800020             blr
 
-; 82CACC90  LiveStorage_CheckOngoingSessionTasks  (line unknown)
+; 82CACC90  ?LiveStorage_CheckOngoingSessionTasks@@YAXXZ  (line unknown)
   82CACC90  7D8802A6             mfspr r12,LR
   82CACC94  9181FFF8             stw r12,-0x8(r1)
   82CACC98  9421FFA0             stwu r1,-0x60(r1)

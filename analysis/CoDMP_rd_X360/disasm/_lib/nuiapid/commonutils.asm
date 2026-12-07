@@ -18,8 +18,38 @@
   82F89FA0  38800000             li r4,0x0
   82F89FA4  38610054             addi r3,r1,0x54
   82F89FA8  48196E69             bl 0x83120e10
+  82F89FAC  3D6082F9             lis r11,-0x7d07
+  82F89FB0  39400030             li r10,0x30
+  82F89FB4  93C1006C             stw r30,0x6c(r1)
+  82F89FB8  396B9F70             subi r11,r11,0x6090
+  82F89FBC  93C10070             stw r30,0x70(r1)
+  82F89FC0  91410050             stw r10,0x50(r1)
+  82F89FC4  7FC6F378             or r6,r30,r30
+  82F89FC8  91610074             stw r11,0x74(r1)
+  82F89FCC  39010050             addi r8,r1,0x50
+  82F89FD0  38E00000             li r7,0x0
+  82F89FD4  7FC5F378             or r5,r30,r30
+  82F89FD8  7FE4FB78             or r4,r31,r31
+  82F89FDC  38601000             li r3,0x1000
+  82F89FE0  480CAD29             bl 0x83054d08
+  82F89FE4  382100A0             addi r1,r1,0xa0
+  82F89FE8  8181FFF8             lwz r12,-0x8(r1)
+  82F89FEC  7D8803A6             mtspr LR,r12
+  82F89FF0  EBC1FFE8             ld r30,-0x18(r1)
+  82F89FF4  EBE1FFF0             ld r31,-0x10(r1)
+  82F89FF8  4E800020             blr
 
 ; 8346A880  ??__EvecZero@FaceCore@@YAXXZ  (line unknown)
   8346A880  3D608564             lis r11,-0x7a9c
+  8346A884  1BE00774             vspltisw128 vr63,0x0
+  8346A888  396BA170             subi r11,r11,0x5e90
+  8346A88C  13E059C7             stvx128 vr63,0,r11
+  8346A890  4E800020             blr
 
 ; 8346A898  ??__EvecOne@FaceCore@@YAXXZ  (line unknown)
+  8346A898  1BE10774             vspltisw128 vr63,0x1
+  8346A89C  3D608564             lis r11,-0x7a9c
+  8346A8A0  396BA180             subi r11,r11,0x5e80
+  8346A8A4  1BE0FAB5             vcsxwfp128 vr63,vr63,0x0
+  8346A8A8  13E059C7             stvx128 vr63,0,r11
+  8346A8AC  4E800020             blr

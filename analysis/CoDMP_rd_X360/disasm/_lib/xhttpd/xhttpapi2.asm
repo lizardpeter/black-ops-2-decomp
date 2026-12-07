@@ -3,3 +3,42 @@
 ; 833D5D98  XHttpCrackUrl  (line unknown)
   833D5D98  7D8802A6             mfspr r12,LR
   833D5D9C  4BD4BC3D             bl 0x831219d8
+  833D5DA0  9421FE80             stwu r1,-0x180(r1)
+  833D5DA4  7C7F1B78             or r31,r3,r3
+  833D5DA8  7C9D2378             or r29,r4,r4
+  833D5DAC  7CBC2B78             or r28,r5,r5
+  833D5DB0  7CDE3378             or r30,r6,r6
+  833D5DB4  2B030000             cmplwi cr6,r3,0x0
+  833D5DB8  419A000C             beq cr6,0x833d5dc4
+  833D5DBC  2B060000             cmplwi cr6,r6,0x0
+  833D5DC0  409A0024             bne cr6,0x833d5de4
+LAB_833d5dc4:
+  833D5DC4  3D60822E             lis r11,-0x7dd2
+  833D5DC8  386BBAE8             subi r3,r11,0x4518
+  833D5DCC  4BC78DFD             bl 0x8304ebc8
+  833D5DD0  3D60822E             lis r11,-0x7dd2
+  833D5DD4  38800000             li r4,0x0
+  833D5DD8  38ABBAC0             subi r5,r11,0x4540
+  833D5DDC  38600000             li r3,0x0
+  833D5DE0  4809D699             bl 0x83473478
+LAB_833d5de4:
+  833D5DE4  7FC7F378             or r7,r30,r30
+  833D5DE8  7F86E378             or r6,r28,r28
+  833D5DEC  7FA5EB78             or r5,r29,r29
+  833D5DF0  7FE4FB78             or r4,r31,r31
+  833D5DF4  38600001             li r3,0x1
+  833D5DF8  4809ECA1             bl 0x83474a98
+  833D5DFC  7C7F1B79             or. r31,r3,r3
+  833D5E00  40820024             bne 0x833d5e24
+  833D5E04  4BC7ACD5             bl 0x83050ad8
+  833D5E08  3D60822E             lis r11,-0x7dd2
+  833D5E0C  7C651B78             or r5,r3,r3
+  833D5E10  388BBA94             subi r4,r11,0x456c
+  833D5E14  38610050             addi r3,r1,0x50
+  833D5E18  48001099             bl 0x833d6eb0
+  833D5E1C  38610050             addi r3,r1,0x50
+  833D5E20  4BC78DA9             bl 0x8304ebc8
+LAB_833d5e24:
+  833D5E24  7FE3FB78             or r3,r31,r31
+  833D5E28  38210180             addi r1,r1,0x180
+  833D5E2C  4BD4BBFC             b 0x83121a28

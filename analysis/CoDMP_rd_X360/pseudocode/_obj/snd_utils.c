@@ -56,96 +56,102 @@ undefined4 _Snd_GetMapChannelCount__YAII_Z(undefined4 param_1)
 }
 
 
-// 82C388A0  Snd_PanMono  (line unknown)
+// 82C388A0  ?Snd_PanMono@@YAMM@Z  (line unknown)
 
-/* float __cdecl Snd_PanMono(float) */
-
-float Snd_PanMono(float param_1)
+double _Snd_PanMono__YAMM_Z(double param_1)
 
 {
   float fVar1;
   float fVar2;
   undefined8 in_r0;
   char cVar3;
+  double dVar4;
   float fStack00000014;
   
-  fStack00000014 = param_1;
-  fStack00000014 = Snd_NormalizeAngle(param_1);
-  if ((fStack00000014 <= 0.7853982) && (5.4977875 <= fStack00000014)) {
-    fVar1 = (fStack00000014 - 0.7853982) - (5.4977875 - fStack00000014);
-    fVar2 = 5.4977875 - fStack00000014;
-    if (*(float *)(&__real_3f800000bf800000 +
-                  ((uint)(byte)((fVar1 < 0.0) << 2) | (uint)NAN(fVar1) << 2)) < 0.0) {
-      fVar2 = fStack00000014 - 0.7853982;
-    }
-    fVar2 = fVar2 / 2.3561947;
-    if (((fVar2 < 0.0) || (1.0 < fVar2)) &&
-       (cVar3 = Assert_MyHandler(0xffffffff82136c90,0xa2,0,0xffffffff82136cd8,0xffffffff82136cf4,
-                                 (double)fVar2), cVar3 == '\0')) {
+  fStack00000014 = (float)param_1;
+  dVar4 = (double)_Snd_NormalizeAngle__YAMM_Z((double)fStack00000014);
+  fStack00000014 = (float)dVar4;
+  if ((0.7853982 < fStack00000014) || (fStack00000014 < 5.4977875)) {
+    fVar1 = 1.0;
+    goto LAB_82c38a30;
+  }
+  fVar1 = (fStack00000014 - 0.7853982) - (5.4977875 - fStack00000014);
+  fVar2 = 5.4977875 - fStack00000014;
+  if (*(float *)(&__real_3f800000bf800000 +
+                ((uint)(byte)((fVar1 < 0.0) << 2) | (uint)NAN(fVar1) << 2)) < 0.0) {
+    fVar2 = fStack00000014 - 0.7853982;
+  }
+  fVar2 = fVar2 / 2.3561947;
+  if (fVar2 < 0.0) {
+LAB_82c389c8:
+    cVar3 = Assert_MyHandler(0xffffffff82136c90,0xa2,0,0xffffffff82136cd8,0xffffffff82136cf4,
+                             (double)fVar2);
+    if (cVar3 == '\0') {
       trapWord(0x1f,in_r0,0x16);
     }
-    return fVar2 * 0.3 + 0.14;
   }
-  return 1.0;
+  else if (1.0 < fVar2) goto LAB_82c389c8;
+  fVar1 = fVar2 * 0.3 + 0.14;
+LAB_82c38a30:
+  return (double)fVar1;
 }
 
 
-// 82C38A40  Snd_NormalizeAngle  (line unknown)
+// 82C38A40  ?Snd_NormalizeAngle@@YAMM@Z  (line unknown)
 
-/* float __cdecl Snd_NormalizeAngle(float) */
-
-float Snd_NormalizeAngle(float param_1)
+double _Snd_NormalizeAngle__YAMM_Z(double param_1)
 
 {
   float fStack00000014;
   
-  for (fStack00000014 = param_1; 6.2831855 <= fStack00000014;
+  for (fStack00000014 = (float)param_1; 6.2831855 <= fStack00000014;
       fStack00000014 = fStack00000014 - 6.2831855) {
   }
   for (; fStack00000014 < 0.0; fStack00000014 = fStack00000014 + 6.2831855) {
   }
-  return fStack00000014;
+  return (double)fStack00000014;
 }
 
 
-// 82C38AA8  Snd_PanStereo  (line unknown)
+// 82C38AA8  ?Snd_PanStereo@@YAXMMPAM0@Z  (line unknown)
 
-/* void __cdecl Snd_PanStereo(float,float,float *,float *) */
-
-void Snd_PanStereo(float param_1,float param_2,float *param_3,float *param_4)
+void _Snd_PanStereo__YAXMMPAM0_Z
+               (double param_1,double param_2,undefined8 param_3,undefined8 param_4,float *param_5,
+               float *param_6)
 
 {
   float fVar1;
   float fVar2;
   float fVar3;
   undefined8 in_r0;
-  char cVar4;
-  float *in_r5;
-  float *in_r6;
-  float fVar5;
+  ulonglong uVar4;
+  double dVar5;
+  double extraout_f1;
   float fStack00000014;
   float fStack0000001c;
   float *pfStack00000024;
   float *pfStack0000002c;
   float local_10;
   
-  fStack00000014 = param_1;
-  fStack0000001c = param_2;
-  pfStack00000024 = in_r5;
-  pfStack0000002c = in_r6;
-  fVar5 = Snd_PanMono(param_1);
-  fStack00000014 = Snd_NormalizeAngle(fStack00000014 + 1.5707964);
+  fStack00000014 = (float)param_1;
+  fStack0000001c = (float)param_2;
+  pfStack00000024 = param_5;
+  pfStack0000002c = param_6;
+  dVar5 = (double)_Snd_PanMono__YAMM_Z((double)fStack00000014);
+  uVar4 = _Snd_NormalizeAngle__YAMM_Z((double)(fStack00000014 + 1.5707964));
+  fStack00000014 = (float)extraout_f1;
   local_10 = fStack00000014;
   if (3.1415927 < fStack00000014) {
     local_10 = 6.2831855 - fStack00000014;
   }
   if ((3.1415927 < local_10) &&
-     (cVar4 = Assert_MyHandler(0xffffffff82136c90,0xb0,0,0xffffffff82136d04,0xffffffff82136d2c,
-                               (double)local_10), cVar4 == '\0')) {
+     (uVar4 = Assert_MyHandler(0xffffffff82136c90,0xb0,0,0xffffffff82136d04,0xffffffff82136d2c,
+                               (double)local_10), (uVar4 & 0xff) == 0)) {
     trapWord(0x1f,in_r0,0x16);
   }
-  _SND_EqualPowerFadeCoefs__YAXMPAM0_Z((double)(local_10 / 3.1415927));
-  fVar1 = *pfStack00000024 * fVar5 + fStack0000001c;
+  _SND_EqualPowerFadeCoefs__YAXMPAM0_Z
+            ((double)(local_10 / 3.1415927),uVar4,pfStack00000024,pfStack0000002c);
+  fVar1 = *pfStack00000024 * (float)dVar5 + fStack0000001c;
   fVar2 = 1.0;
   if (*(float *)(&__real_3f800000bf800000 +
                 ((uint)(byte)((fVar1 - 1.0 < 0.0) << 2) | (uint)NAN(fVar1 - 1.0) << 2)) < 0.0) {
@@ -157,39 +163,36 @@ void Snd_PanStereo(float param_1,float param_2,float *param_3,float *param_4)
     fVar3 = fVar2;
   }
   *pfStack00000024 = fVar3;
-  fStack0000001c = *pfStack0000002c * fVar5 + fStack0000001c;
-  fVar5 = 1.0;
+  fStack0000001c = *pfStack0000002c * (float)dVar5 + fStack0000001c;
+  fVar1 = 1.0;
   if (*(float *)(&__real_3f800000bf800000 +
                 ((uint)(byte)((fStack0000001c - 1.0 < 0.0) << 2) |
                 (uint)NAN(fStack0000001c - 1.0) << 2)) < 0.0) {
-    fVar5 = fStack0000001c;
+    fVar1 = fStack0000001c;
   }
-  fVar1 = 0.0;
+  fVar2 = 0.0;
   if (*(float *)(&__real_3f800000bf800000 +
                 ((uint)(byte)((0.0 - fStack0000001c < 0.0) << 2) |
                 (uint)NAN(0.0 - fStack0000001c) << 2)) < 0.0) {
-    fVar1 = fVar5;
+    fVar2 = fVar1;
   }
-  *pfStack0000002c = fVar1;
+  *pfStack0000002c = fVar2;
   return;
 }
 
 
-// 82C38D08  Snd_Pan  (line unknown)
+// 82C38D08  ?Snd_Pan@@YAXIPBMMPAM@Z  (line unknown)
 
-/* void __cdecl Snd_Pan(unsigned int,float const *,float,float *) */
-
-void Snd_Pan(uint param_1,float *param_2,float param_3,float *param_4)
+void _Snd_Pan__YAXIPBMMPAM_Z(double param_1,uint param_2,int param_3,undefined8 param_4,int param_5)
 
 {
   undefined8 in_r0;
-  char cVar1;
-  bool bVar2;
-  int in_r6;
-  float fVar3;
-  float fVar4;
+  char cVar2;
+  ulonglong uVar1;
+  double dVar3;
+  double extraout_f1;
   uint uStack00000014;
-  float *pfStack0000001c;
+  int iStack0000001c;
   float fStack00000024;
   int iStack0000002c;
   uint local_2c;
@@ -198,21 +201,21 @@ void Snd_Pan(uint param_1,float *param_2,float param_3,float *param_4)
   uint local_1c;
   uint local_18;
   
+  fStack00000024 = (float)param_1;
   local_2c = 0xffffffff;
   local_28 = -1;
-  uStack00000014 = param_1;
-  pfStack0000001c = param_2;
-  fStack00000024 = param_3;
-  iStack0000002c = in_r6;
+  uStack00000014 = param_2;
+  iStack0000001c = param_3;
+  iStack0000002c = param_5;
   for (local_20 = 0; local_20 < uStack00000014; local_20 = local_20 + 1) {
-    if ((pfStack0000001c[local_20] < 0.0) &&
-       (cVar1 = Assert_MyHandler(0xffffffff82136c90,0xc0,0,0xffffffff82136e04,0xffffffff8200143a),
-       cVar1 == '\0')) {
+    if ((*(float *)(iStack0000001c + local_20 * 4) < 0.0) &&
+       (cVar2 = Assert_MyHandler(0xffffffff82136c90,0xc0,0,0xffffffff82136e04,0xffffffff8200143a),
+       cVar2 == '\0')) {
       trapWord(0x1f,in_r0,0x16);
     }
-    if ((6.2831855 <= pfStack0000001c[local_20]) &&
-       (cVar1 = Assert_MyHandler(0xffffffff82136c90,0xc1,0,0xffffffff82136de0,0xffffffff8200143a),
-       cVar1 == '\0')) {
+    if ((6.2831855 <= *(float *)(iStack0000001c + local_20 * 4)) &&
+       (cVar2 = Assert_MyHandler(0xffffffff82136c90,0xc1,0,0xffffffff82136de0,0xffffffff8200143a),
+       cVar2 == '\0')) {
       trapWord(0x1f,in_r0,0x16);
     }
     *(undefined4 *)(iStack0000002c + local_20 * 4) = 0;
@@ -222,48 +225,54 @@ void Snd_Pan(uint param_1,float *param_2,float param_3,float *param_4)
     if (uStack00000014 <= local_1c) {
 LAB_82c38ec4:
       if ((local_2c == 0xffffffff) &&
-         (cVar1 = Assert_MyHandler(0xffffffff82136c90,0xcf,0,0xffffffff82136dc4,0xffffffff8200143a),
-         cVar1 == '\0')) {
+         (cVar2 = Assert_MyHandler(0xffffffff82136c90,0xcf,0,0xffffffff82136dc4,0xffffffff8200143a),
+         cVar2 == '\0')) {
         trapWord(0x1f,in_r0,0x16);
       }
       if ((local_28 == -1) &&
-         (cVar1 = Assert_MyHandler(0xffffffff82136c90,0xd0,0,0xffffffff82136da4,0xffffffff8200143a),
-         cVar1 == '\0')) {
+         (cVar2 = Assert_MyHandler(0xffffffff82136c90,0xd0,0,0xffffffff82136da4,0xffffffff8200143a),
+         cVar2 == '\0')) {
         trapWord(0x1f,in_r0,0x16);
       }
-      fVar3 = Snd_NormalizeAngle(pfStack0000001c[local_28] - pfStack0000001c[local_2c]);
-      fVar4 = Snd_NormalizeAngle(fStack00000024 - pfStack0000001c[local_2c]);
-      if ((fVar3 - fVar4 <= -1.52879e-05) &&
-         (cVar1 = Assert_MyHandler(0xffffffff82136c90,0xd5,0,0xffffffff82136d84,0xffffffff8200143a),
-         cVar1 == '\0')) {
+      dVar3 = (double)_Snd_NormalizeAngle__YAMM_Z
+                                ((double)(*(float *)(iStack0000001c + local_28 * 4) -
+                                         *(float *)(iStack0000001c + local_2c * 4)));
+      uVar1 = _Snd_NormalizeAngle__YAMM_Z
+                        ((double)(fStack00000024 - *(float *)(iStack0000001c + local_2c * 4)));
+      if (((float)dVar3 - (float)extraout_f1 <= -1.52879e-05) &&
+         (uVar1 = Assert_MyHandler(0xffffffff82136c90,0xd5,0,0xffffffff82136d84,0xffffffff8200143a),
+         (uVar1 & 0xff) == 0)) {
         trapWord(0x1f,in_r0,0x16);
       }
-      _SND_EqualPowerFadeCoefs__YAXMPAM0_Z((double)(fVar4 / fVar3));
+      _SND_EqualPowerFadeCoefs__YAXMPAM0_Z
+                ((double)((float)extraout_f1 / (float)dVar3),uVar1,iStack0000002c + local_2c * 4,
+                 iStack0000002c + local_28 * 4);
       for (local_18 = 0; local_18 < uStack00000014; local_18 = local_18 + 1) {
         if (((*(uint *)(iStack0000002c + local_18 * 4) & 0x7f800000) == 0x7f800000) &&
-           (cVar1 = Assert_MyHandler(0xffffffff82136c90,0xdb,0,0xffffffff82136d6c,0xffffffff8200143a
-                                    ), cVar1 == '\0')) {
+           (cVar2 = Assert_MyHandler(0xffffffff82136c90,0xdb,0,0xffffffff82136d6c,0xffffffff8200143a
+                                    ), cVar2 == '\0')) {
           trapWord(0x1f,in_r0,0x16);
         }
         if ((*(float *)(iStack0000002c + local_18 * 4) < 0.0) &&
-           (cVar1 = Assert_MyHandler(0xffffffff82136c90,0xdc,0,0xffffffff82136d58,0xffffffff8200143a
-                                    ), cVar1 == '\0')) {
+           (cVar2 = Assert_MyHandler(0xffffffff82136c90,0xdc,0,0xffffffff82136d58,0xffffffff8200143a
+                                    ), cVar2 == '\0')) {
           trapWord(0x1f,in_r0,0x16);
         }
         if ((1.0 < *(float *)(iStack0000002c + local_18 * 4)) &&
-           (cVar1 = Assert_MyHandler(0xffffffff82136c90,0xdd,0,0xffffffff82136d44,0xffffffff8200143a
-                                    ), cVar1 == '\0')) {
+           (cVar2 = Assert_MyHandler(0xffffffff82136c90,0xdd,0,0xffffffff82136d44,0xffffffff8200143a
+                                    ), cVar2 == '\0')) {
           trapWord(0x1f,in_r0,0x16);
         }
       }
       return;
     }
     trapWord(6,(ulonglong)uStack00000014,0);
-    bVar2 = Snd_AngleInInterval(fStack00000024,pfStack0000001c[local_1c],
-                                pfStack0000001c
-                                [(local_1c + 1) - ((local_1c + 1) / uStack00000014) * uStack00000014
-                                ]);
-    if (bVar2) {
+    cVar2 = _Snd_AngleInInterval__YA_NMMM_Z
+                      ((double)fStack00000024,(double)*(float *)(iStack0000001c + local_1c * 4),
+                       (double)*(float *)(iStack0000001c +
+                                         ((local_1c + 1) -
+                                         ((local_1c + 1) / uStack00000014) * uStack00000014) * 4));
+    if (cVar2 != '\0') {
       local_2c = local_1c;
       trapWord(6,(ulonglong)uStack00000014,0);
       local_28 = (local_1c + 1) - ((local_1c + 1) / uStack00000014) * uStack00000014;
@@ -274,50 +283,50 @@ LAB_82c38ec4:
 }
 
 
-// 82C39160  Snd_AngleInInterval  (line unknown)
+// 82C39160  ?Snd_AngleInInterval@@YA_NMMM@Z  (line unknown)
 
-/* bool __cdecl Snd_AngleInInterval(float,float,float) */
-
-bool Snd_AngleInInterval(float param_1,float param_2,float param_3)
+undefined1 _Snd_AngleInInterval__YA_NMMM_Z(double param_1,double param_2,double param_3)
 
 {
-  bool bVar1;
+  undefined1 uVar1;
   float fVar2;
+  double dVar3;
   float fStack00000014;
   float fStack0000001c;
   float fStack00000024;
   
-  fStack00000014 = param_1;
-  fStack0000001c = param_2;
-  fStack00000024 = param_3;
-  fStack00000014 = Snd_NormalizeAngle(param_1);
-  fStack0000001c = Snd_NormalizeAngle(fStack0000001c);
-  fVar2 = Snd_NormalizeAngle(fStack00000024);
+  fStack00000014 = (float)param_1;
+  fStack0000001c = (float)param_2;
+  fStack00000024 = (float)param_3;
+  dVar3 = (double)_Snd_NormalizeAngle__YAMM_Z((double)fStack00000014);
+  fStack00000014 = (float)dVar3;
+  dVar3 = (double)_Snd_NormalizeAngle__YAMM_Z((double)fStack0000001c);
+  fStack0000001c = (float)dVar3;
+  dVar3 = (double)_Snd_NormalizeAngle__YAMM_Z((double)fStack00000024);
+  fVar2 = (float)dVar3;
   if (fVar2 <= fStack0000001c) {
     if ((fStack0000001c <= fStack00000014) || (fStack00000014 <= fVar2)) {
-      bVar1 = true;
+      uVar1 = 1;
     }
     else {
-      bVar1 = false;
+      uVar1 = 0;
     }
   }
   else if ((fVar2 < fStack00000014) || (fStack00000014 < fStack0000001c)) {
-    bVar1 = false;
+    uVar1 = 0;
   }
   else {
-    bVar1 = true;
+    uVar1 = 1;
   }
-  return bVar1;
+  return uVar1;
 }
 
 
-// 82C39240  Snd_Pan3d  (line unknown)
+// 82C39240  ?Snd_Pan3d@@YAXPBUSndSpeakerConfig@@ABTvec3_t@@11MMMPAUSndSpeakerMap@@@Z  (line unknown)
 
-/* void __cdecl Snd_Pan3d(struct SndSpeakerConfig const *,union vec3_t const &,union vec3_t const
-   &,union vec3_t const &,float,float,float,struct SndSpeakerMap *) */
-
-void Snd_Pan3d(SndSpeakerConfig *param_1,vec3_t *param_2,vec3_t *param_3,vec3_t *param_4,
-              float param_5,float param_6,float param_7,SndSpeakerMap *param_8)
+void _Snd_Pan3d__YAXPBUSndSpeakerConfig__ABTvec3_t__11MMMPAUSndSpeakerMap___Z
+               (double param_1,double param_2,double param_3,int param_4,uint *param_5,
+               float *param_6,uint *param_7)
 
 {
   float fVar1;
@@ -326,10 +335,10 @@ void Snd_Pan3d(SndSpeakerConfig *param_1,vec3_t *param_2,vec3_t *param_3,vec3_t 
   int *in_r10;
   double dVar3;
   undefined8 uVar4;
-  SndSpeakerConfig *pSStack00000014;
-  vec3_t *pvStack0000001c;
-  vec3_t *pvStack00000024;
-  vec3_t *pvStack0000002c;
+  int iStack00000014;
+  uint *puStack0000001c;
+  float *pfStack00000024;
+  uint *puStack0000002c;
   float fStack00000034;
   float fStack0000003c;
   float fStack00000044;
@@ -339,8 +348,9 @@ void Snd_Pan3d(SndSpeakerConfig *param_1,vec3_t *param_2,vec3_t *param_3,vec3_t 
   float fStack_e4;
   float local_dc;
   float local_d8;
-  float afStack_d0 [8];
-  float local_b0 [8];
+  undefined4 auStack_d0 [8];
+  float local_b0;
+  undefined1 auStack_ac [28];
   float local_90;
   float local_8c;
   float local_88;
@@ -368,35 +378,33 @@ void Snd_Pan3d(SndSpeakerConfig *param_1,vec3_t *param_2,vec3_t *param_3,vec3_t 
   float local_20;
   ulonglong local_18;
   
-  pSStack00000014 = param_1;
-  pvStack0000001c = param_2;
-  pvStack00000024 = param_3;
-  pvStack0000002c = param_4;
-  fStack00000034 = param_5;
-  fStack0000003c = param_6;
-  fStack00000044 = param_7;
+  fStack00000034 = (float)param_1;
+  fStack0000003c = (float)param_2;
+  fStack00000044 = (float)param_3;
+  iStack00000014 = param_4;
+  puStack0000001c = param_5;
+  pfStack00000024 = param_6;
+  puStack0000002c = param_7;
   piStack0000004c = in_r10;
-  if ((param_1 == (SndSpeakerConfig *)0x0) &&
+  if ((param_4 == 0) &&
      (cVar2 = Assert_MyHandler(0xffffffff82136c90,0xeb,0,0xffffffff82034cc4,0xffffffff8200143a),
      cVar2 == '\0')) {
     trapWord(0x1f,in_r0,0x16);
   }
-  local_68 = *(uint *)pvStack0000001c;
+  local_68 = *puStack0000001c;
   if (((((uint)LZCOUNT(0x7f800000 - (local_68 & 0x7f800000)) >> 5 != 0) ||
-       (local_64 = *(uint *)(pvStack0000001c + 4),
-       (uint)LZCOUNT(0x7f800000 - (local_64 & 0x7f800000)) >> 5 != 0)) ||
-      (local_60 = *(uint *)(pvStack0000001c + 8),
-      (uint)LZCOUNT(0x7f800000 - (local_60 & 0x7f800000)) >> 5 != 0)) &&
+       (local_64 = puStack0000001c[1], (uint)LZCOUNT(0x7f800000 - (local_64 & 0x7f800000)) >> 5 != 0
+       )) || (local_60 = puStack0000001c[2],
+             (uint)LZCOUNT(0x7f800000 - (local_60 & 0x7f800000)) >> 5 != 0)) &&
      (cVar2 = Assert_MyHandler(0xffffffff82136c90,0xec,0,0xffffffff8200f540,0xffffffff8200143a),
      cVar2 == '\0')) {
     trapWord(0x1f,in_r0,0x16);
   }
-  local_5c = *(uint *)pvStack0000002c;
+  local_5c = *puStack0000002c;
   if (((((uint)LZCOUNT(0x7f800000 - (local_5c & 0x7f800000)) >> 5 != 0) ||
-       (local_58 = *(uint *)(pvStack0000002c + 4),
-       (uint)LZCOUNT(0x7f800000 - (local_58 & 0x7f800000)) >> 5 != 0)) ||
-      (local_54 = *(uint *)(pvStack0000002c + 8),
-      (uint)LZCOUNT(0x7f800000 - (local_54 & 0x7f800000)) >> 5 != 0)) &&
+       (local_58 = puStack0000002c[1], (uint)LZCOUNT(0x7f800000 - (local_58 & 0x7f800000)) >> 5 != 0
+       )) || (local_54 = puStack0000002c[2],
+             (uint)LZCOUNT(0x7f800000 - (local_54 & 0x7f800000)) >> 5 != 0)) &&
      (cVar2 = Assert_MyHandler(0xffffffff82136c90,0xed,0,0xffffffff82134d40,0xffffffff8200143a),
      cVar2 == '\0')) {
     trapWord(0x1f,in_r0,0x16);
@@ -416,11 +424,11 @@ void Snd_Pan3d(SndSpeakerConfig *param_1,vec3_t *param_2,vec3_t *param_3,vec3_t 
                                (double)fStack00000044), cVar2 == '\0')) {
     trapWord(0x1f,in_r0,0x16);
   }
-  dVar3 = (double)_Vec3Length__YAMABTvec3_t___Z(pvStack00000024);
+  dVar3 = (double)_Vec3Length__YAMABTvec3_t___Z(pfStack00000024);
   if ((dVar3 <= 0.9999847412109375) ||
-     (dVar3 = (double)_Vec3Length__YAMABTvec3_t___Z(pvStack00000024), 1.0000152587890625 <= dVar3))
+     (dVar3 = (double)_Vec3Length__YAMABTvec3_t___Z(pfStack00000024), 1.0000152587890625 <= dVar3))
   {
-    uVar4 = _Vec3Length__YAMABTvec3_t___Z(pvStack00000024);
+    uVar4 = _Vec3Length__YAMABTvec3_t___Z(pfStack00000024);
     cVar2 = Assert_MyHandler(0xffffffff82136c90,0xf1,0,0xffffffff82136ea0,0xffffffff82136efc,uVar4);
     if (cVar2 == '\0') {
       trapWord(0x1f,in_r0,0x16);
@@ -436,13 +444,13 @@ void Snd_Pan3d(SndSpeakerConfig *param_1,vec3_t *param_2,vec3_t *param_3,vec3_t 
      cVar2 == '\0')) {
     trapWord(0x1f,in_r0,0x16);
   }
-  _Vec3Sub__YAXABTvec3_t__0AAT1__Z(pvStack0000001c,pvStack0000002c,&local_e8);
+  _Vec3Sub__YAXABTvec3_t__0AAT1__Z(puStack0000001c,puStack0000002c,&local_e8);
   local_d8 = local_e8 * local_e8 + fStack_e4 * fStack_e4;
   local_88 = SQRT(local_d8);
   local_8c = 0.0;
-  for (local_84 = 0; local_84 < *(uint *)(pSStack00000014 + 0x10); local_84 = local_84 + 1) {
-    local_b0[local_84] = 0.0;
-    afStack_d0[local_84] = *(float *)(pSStack00000014 + local_84 * 8 + 0x18);
+  for (local_84 = 0; local_84 < *(uint *)(iStack00000014 + 0x10); local_84 = local_84 + 1) {
+    *(undefined4 *)(auStack_ac + local_84 * 4 + -4) = 0;
+    auStack_d0[local_84] = *(undefined4 *)(iStack00000014 + local_84 * 8 + 0x18);
   }
   if (local_d8 <= 1.52879e-05) {
     local_f0 = 1.0;
@@ -451,11 +459,12 @@ void Snd_Pan3d(SndSpeakerConfig *param_1,vec3_t *param_2,vec3_t *param_3,vec3_t 
     local_40 = fStack_e4;
     dVar3 = atan2((double)local_e8,(double)fStack_e4);
     local_3c = (float)dVar3;
-    local_34 = *(float *)(pvStack00000024 + 4);
-    local_38 = *(float *)pvStack00000024;
+    local_34 = pfStack00000024[1];
+    local_38 = *pfStack00000024;
     dVar3 = atan2((double)local_38,(double)local_34);
     local_30 = (float)dVar3;
-    local_8c = Snd_NormalizeAngle(local_3c - local_30);
+    dVar3 = (double)_Snd_NormalizeAngle__YAMM_Z((double)(local_3c - local_30));
+    local_8c = (float)dVar3;
     local_2c = local_88 / 10.0;
     fVar1 = 1.0;
     if (*(float *)(&__real_3f800000bf800000 +
@@ -471,25 +480,32 @@ void Snd_Pan3d(SndSpeakerConfig *param_1,vec3_t *param_2,vec3_t *param_3,vec3_t 
     }
     local_f0 = 1.0 - local_f0;
   }
-  local_18 = (ulonglong)*(uint *)(pSStack00000014 + 8);
+  local_18 = (ulonglong)*(uint *)(iStack00000014 + 8);
   local_28 = 1.0 / (float)local_18;
   local_90 = SQRT(local_28);
   if (local_f0 != 1.0) {
-    if (*(float **)(pSStack00000014 + 0x10) == (float *)&DAT_00000001) {
-      local_b0[0] = Snd_PanMono(local_8c);
+    if (*(int *)(iStack00000014 + 0x10) == 1) {
+      dVar3 = (double)_Snd_PanMono__YAMM_Z((double)local_8c);
+      local_b0 = (float)dVar3;
     }
-    else if (*(int *)(pSStack00000014 + 0x10) == 2) {
-      Snd_PanStereo(local_8c,fStack00000034,(float *)pSStack00000014,
-                    *(float **)(pSStack00000014 + 0x10));
+    else if (*(int *)(iStack00000014 + 0x10) == 2) {
+      _Snd_PanStereo__YAXMMPAM0_Z
+                ((double)local_8c,(double)fStack00000034,iStack00000014,
+                 *(int *)(iStack00000014 + 0x10),&local_b0,auStack_ac);
     }
     else {
-      Snd_Pan(*(uint *)(pSStack00000014 + 0x10),afStack_d0,local_8c,(float *)pSStack00000014);
+      _Snd_Pan__YAXIPBMMPAM_Z
+                ((double)local_8c,*(undefined4 *)(iStack00000014 + 0x10),auStack_d0,iStack00000014,
+                 &local_b0);
     }
   }
   local_dc = 0.0;
-  for (local_80 = 0; local_80 < *(uint *)(pSStack00000014 + 0x10); local_80 = local_80 + 1) {
-    local_b0[local_80] = local_b0[local_80] * (1.0 - local_f0) + local_90 * local_f0;
-    local_dc = local_dc + local_b0[local_80] * local_b0[local_80];
+  for (local_80 = 0; local_80 < *(uint *)(iStack00000014 + 0x10); local_80 = local_80 + 1) {
+    *(float *)(auStack_ac + local_80 * 4 + -4) =
+         *(float *)(auStack_ac + local_80 * 4 + -4) * (1.0 - local_f0) + local_90 * local_f0;
+    local_dc = local_dc +
+               *(float *)(auStack_ac + local_80 * 4 + -4) *
+               *(float *)(auStack_ac + local_80 * 4 + -4);
   }
   local_24 = SQRT(local_dc);
   fVar1 = 1.0;
@@ -504,26 +520,28 @@ void Snd_Pan3d(SndSpeakerConfig *param_1,vec3_t *param_2,vec3_t *param_3,vec3_t 
   {
     local_dc = fVar1;
   }
-  for (local_7c = 0; local_7c < *(uint *)(pSStack00000014 + 0x10); local_7c = local_7c + 1) {
-    local_b0[local_7c] = local_b0[local_7c] * (1.0 - fStack00000044) + local_dc * fStack00000044;
+  for (local_7c = 0; local_7c < *(uint *)(iStack00000014 + 0x10); local_7c = local_7c + 1) {
+    *(float *)(auStack_ac + local_7c * 4 + -4) =
+         *(float *)(auStack_ac + local_7c * 4 + -4) * (1.0 - fStack00000044) +
+         local_dc * fStack00000044;
   }
-  if ((piStack0000004c[1] != *(int *)(pSStack00000014 + 8)) &&
+  if ((piStack0000004c[1] != *(int *)(iStack00000014 + 8)) &&
      (cVar2 = Assert_MyHandler(0xffffffff82136c90,0x132,0,0xffffffff82136e38,0xffffffff8200143a),
      cVar2 == '\0')) {
     trapWord(0x1f,in_r0,0x16);
   }
   local_78 = 0;
   do {
-    if (*(int *)(pSStack00000014 + 8) <= (int)local_78) {
+    if (*(int *)(iStack00000014 + 8) <= (int)local_78) {
       return;
     }
     local_74 = 0.0;
     local_70 = 1 << (local_78 & 0x3f);
     fVar1 = local_74;
-    if ((local_70 & *(uint *)(pSStack00000014 + 4)) != 0) {
-      for (local_6c = 0; local_6c < *(uint *)(pSStack00000014 + 0x10); local_6c = local_6c + 1) {
-        if (*(uint *)(pSStack00000014 + local_6c * 8 + 0x14) == local_70) {
-          local_74 = local_b0[local_6c];
+    if ((local_70 & *(uint *)(iStack00000014 + 4)) != 0) {
+      for (local_6c = 0; local_6c < *(uint *)(iStack00000014 + 0x10); local_6c = local_6c + 1) {
+        if (*(uint *)(iStack00000014 + 0x14 + local_6c * 8) == local_70) {
+          local_74 = *(float *)(auStack_ac + local_6c * 4 + -4);
           break;
         }
       }
@@ -748,21 +766,19 @@ void _SND_GetNearestPointOnSegment__YAXABTvec3_t__00AAT1__Z
 }
 
 
-// 82C3A580  SND_GetNearestPointOnStrip  (line unknown)
+// 82C3A580  ?SND_GetNearestPointOnStrip@@YAXABTvec3_t@@PBT1@IAAT1@@Z  (line unknown)
 
-/* void __cdecl SND_GetNearestPointOnStrip(union vec3_t const &,union vec3_t const *,unsigned
-   int,union vec3_t &) */
-
-void SND_GetNearestPointOnStrip(vec3_t *param_1,vec3_t *param_2,uint param_3,vec3_t *param_4)
+void _SND_GetNearestPointOnStrip__YAXABTvec3_t__PBT1_IAAT1__Z
+               (undefined4 param_1,uint param_2,int param_3,undefined4 param_4)
 
 {
   undefined8 in_r0;
   char cVar1;
   double dVar2;
-  vec3_t *pvStack00000014;
-  vec3_t *pvStack0000001c;
-  uint uStack00000024;
-  vec3_t *pvStack0000002c;
+  undefined4 uStack00000014;
+  uint uStack0000001c;
+  int iStack00000024;
+  undefined4 uStack0000002c;
   undefined1 auStack_40 [12];
   float local_34;
   char local_30;
@@ -772,20 +788,20 @@ void SND_GetNearestPointOnStrip(vec3_t *param_1,vec3_t *param_2,uint param_3,vec
   
   local_34 = 3.4028235e+38;
   local_30 = '\0';
-  pvStack00000014 = param_1;
-  pvStack0000001c = param_2;
-  uStack00000024 = param_3;
-  pvStack0000002c = param_4;
-  for (local_2c = 0; local_2c < uStack00000024 - 1; local_2c = local_2c + 1) {
+  uStack00000014 = param_1;
+  uStack0000001c = param_2;
+  iStack00000024 = param_3;
+  uStack0000002c = param_4;
+  for (local_2c = 0; local_2c < iStack00000024 - 1U; local_2c = local_2c + 1) {
     _SND_GetNearestPointOnSegment__YAXABTvec3_t__00AAT1__Z
-              (pvStack00000014,ZEXT48(pvStack0000001c) + (ulonglong)local_2c * 0xc,
-               ZEXT48(pvStack0000001c) + ((ulonglong)local_2c + 1) * 0xc,auStack_40);
-    _Vec3Sub__YAXABTvec3_t__0AAT1__Z(auStack_40,pvStack00000014,auStack_20);
+              (uStack00000014,(ulonglong)uStack0000001c + (ulonglong)local_2c * 0xc,
+               (ulonglong)uStack0000001c + ((ulonglong)local_2c + 1) * 0xc,auStack_40);
+    _Vec3Sub__YAXABTvec3_t__0AAT1__Z(auStack_40,uStack00000014,auStack_20);
     dVar2 = (double)_Vec3LengthSq__YAMABTvec3_t___Z(auStack_20);
     local_28 = (float)dVar2;
     if (local_28 < local_34) {
       local_34 = local_28;
-      _Vec3Copy__YAXABTvec3_t__AAT1__Z(auStack_40,pvStack0000002c);
+      _Vec3Copy__YAXABTvec3_t__AAT1__Z(auStack_40,uStack0000002c);
       local_30 = '\x01';
     }
   }
@@ -1589,17 +1605,17 @@ void _SND_PanToSpeakermap28__YAXPBUSndPan__PAUSndSpeakerMap___Z(int param_1,int 
 }
 
 
-// 82C3C090  SndSpeakerPairVolume  (line unknown)
+// 82C3C090  ?SndSpeakerPairVolume@@YA_NPBUSndSpeakerPair@@Tvec3_t@@QAM@Z  (line unknown)
 
-/* bool __cdecl SndSpeakerPairVolume(struct SndSpeakerPair const *,union vec3_t,float * const) */
-
-bool SndSpeakerPairVolume(int param_1,undefined8 param_2,undefined8 param_3,float *param_4)
+undefined8
+_SndSpeakerPairVolume__YA_NPBUSndSpeakerPair__Tvec3_t__QAM_Z
+          (int param_1,undefined8 param_2,undefined8 param_3,float *param_4)
 
 {
   float fVar1;
   float fVar2;
   float fVar3;
-  bool bVar4;
+  undefined8 uVar4;
   float fStack00000020;
   float fStack00000024;
   
@@ -1613,29 +1629,27 @@ bool SndSpeakerPairVolume(int param_1,undefined8 param_2,undefined8 param_3,floa
       fVar3 = SQRT(fVar1 * fVar1 + fVar2 * fVar2);
       *param_4 = fVar1 / fVar3;
       param_4[1] = fVar2 / fVar3;
-      bVar4 = true;
+      uVar4 = 1;
     }
     else {
-      bVar4 = false;
+      uVar4 = 0;
     }
   }
   else {
-    bVar4 = false;
+    uVar4 = 0;
   }
-  return bVar4;
+  return uVar4;
 }
 
 
-// 82C3C198  Snd_SpeakerPan  (line unknown)
+// 82C3C198  ?Snd_SpeakerPan@@YAXIPBUSndSpeakerPair@@Tvec3_t@@PAM@Z  (line unknown)
 
-/* void __cdecl Snd_SpeakerPan(unsigned int,struct SndSpeakerPair const *,union vec3_t,float *) */
-
-void Snd_SpeakerPan(uint param_1,int param_2,undefined8 param_3,ulonglong param_4,int param_5)
+void _Snd_SpeakerPan__YAXIPBUSndSpeakerPair__Tvec3_t__PAM_Z
+               (uint param_1,int param_2,undefined8 param_3,ulonglong param_4,int param_5)
 
 {
   undefined8 in_r0;
-  bool bVar1;
-  char cVar2;
+  char cVar1;
   uint uStack00000014;
   int iStack0000001c;
   undefined8 uStack00000020;
@@ -1657,16 +1671,16 @@ void Snd_SpeakerPan(uint param_1,int param_2,undefined8 param_3,ulonglong param_
   iStack00000034 = param_5;
   while( true ) {
     if (uStack00000014 <= local_1c) {
-      cVar2 = Assert_MyHandler(0xffffffff82136c90,0x34d,0,0xffffffff8200e9c4,0xffffffff8200143a);
-      if (cVar2 == '\0') {
+      cVar1 = Assert_MyHandler(0xffffffff82136c90,0x34d,0,0xffffffff8200e9c4,0xffffffff8200143a);
+      if (cVar1 == '\0') {
         trapWord(0x1f,in_r0,0x16);
       }
       return;
     }
-    bVar1 = SndSpeakerPairVolume
+    cVar1 = _SndSpeakerPairVolume__YA_NPBUSndSpeakerPair__Tvec3_t__QAM_Z
                       (iStack0000001c + local_1c * 0x18,uStack00000020,
                        uStack00000028 & 0xffffffff00000000,&local_18);
-    if (bVar1) break;
+    if (cVar1 != '\0') break;
     local_1c = local_1c + 1;
   }
   *(undefined4 *)(iStack00000034 + *(int *)(iStack0000001c + local_1c * 0x18) * 4) = local_18;
@@ -1675,14 +1689,13 @@ void Snd_SpeakerPan(uint param_1,int param_2,undefined8 param_3,ulonglong param_
 }
 
 
-// 82C3C2E8  Snd_Pan3dFast  (line unknown)
+// 82C3C2E8  ?Snd_Pan3dFast@@YAXABTvec3_t@@00MMMPAUSndSpeakerMap@@@Z  (line unknown)
 
 /* WARNING: Restarted to delay deadcode elimination for space: stack */
-/* void __cdecl Snd_Pan3dFast(union vec3_t const &,union vec3_t const &,union vec3_t const
-   &,float,float,float,struct SndSpeakerMap *) */
 
-void Snd_Pan3dFast(vec3_t *param_1,vec3_t *param_2,vec3_t *param_3,float param_4,float param_5,
-                  float param_6,SndSpeakerMap *param_7)
+void _Snd_Pan3dFast__YAXABTvec3_t__00MMMPAUSndSpeakerMap___Z
+               (double param_1,double param_2,double param_3,uint *param_4,float *param_5,
+               uint *param_6)
 
 {
   float fVar1;
@@ -1691,9 +1704,9 @@ void Snd_Pan3dFast(vec3_t *param_1,vec3_t *param_2,vec3_t *param_3,float param_4
   int in_r9;
   double dVar3;
   undefined8 uVar4;
-  vec3_t *pvStack00000014;
-  vec3_t *pvStack0000001c;
-  vec3_t *pvStack00000024;
+  uint *puStack00000014;
+  float *pfStack0000001c;
+  uint *puStack00000024;
   float fStack0000002c;
   float fStack00000034;
   float fStack0000003c;
@@ -1714,18 +1727,18 @@ void Snd_Pan3dFast(vec3_t *param_1,vec3_t *param_2,vec3_t *param_3,float param_4
   uint local_34;
   float local_18;
   
-  local_48 = *(uint *)param_1;
-  pvStack00000014 = param_1;
-  pvStack0000001c = param_2;
-  pvStack00000024 = param_3;
-  fStack0000002c = param_4;
-  fStack00000034 = param_5;
-  fStack0000003c = param_6;
+  fStack0000002c = (float)param_1;
+  fStack00000034 = (float)param_2;
+  fStack0000003c = (float)param_3;
+  local_48 = *param_4;
+  puStack00000014 = param_4;
+  pfStack0000001c = param_5;
+  puStack00000024 = param_6;
   iStack00000044 = in_r9;
   if ((uint)LZCOUNT(0x7f800000 - (local_48 & 0x7f800000)) >> 5 == 0) {
-    local_44 = *(uint *)(param_1 + 4);
+    local_44 = param_4[1];
     if ((uint)LZCOUNT(0x7f800000 - (local_44 & 0x7f800000)) >> 5 != 0) goto LAB_82c3c39c;
-    local_40 = *(uint *)(param_1 + 8);
+    local_40 = param_4[2];
     if ((uint)LZCOUNT(0x7f800000 - (local_40 & 0x7f800000)) >> 5 != 0) goto LAB_82c3c39c;
   }
   else {
@@ -1735,11 +1748,11 @@ LAB_82c3c39c:
       trapWord(0x1f,in_r0,0x16);
     }
   }
-  local_3c = *(uint *)pvStack00000024;
+  local_3c = *puStack00000024;
   if ((uint)LZCOUNT(0x7f800000 - (local_3c & 0x7f800000)) >> 5 == 0) {
-    local_38 = *(uint *)(pvStack00000024 + 4);
+    local_38 = puStack00000024[1];
     if ((uint)LZCOUNT(0x7f800000 - (local_38 & 0x7f800000)) >> 5 == 0) {
-      local_34 = *(uint *)(pvStack00000024 + 8);
+      local_34 = puStack00000024[2];
       if ((uint)LZCOUNT(0x7f800000 - (local_34 & 0x7f800000)) >> 5 == 0) goto LAB_82c3c490;
     }
   }
@@ -1769,11 +1782,11 @@ LAB_82c3c490:
       trapWord(0x1f,in_r0,0x16);
     }
   }
-  dVar3 = (double)_Vec3Length__YAMABTvec3_t___Z(pvStack0000001c);
+  dVar3 = (double)_Vec3Length__YAMABTvec3_t___Z(pfStack0000001c);
   if ((dVar3 <= 0.9999847412109375) ||
-     (dVar3 = (double)_Vec3Length__YAMABTvec3_t___Z(pvStack0000001c), 1.0000152587890625 <= dVar3))
+     (dVar3 = (double)_Vec3Length__YAMABTvec3_t___Z(pfStack0000001c), 1.0000152587890625 <= dVar3))
   {
-    uVar4 = _Vec3Length__YAMABTvec3_t___Z(pvStack0000001c);
+    uVar4 = _Vec3Length__YAMABTvec3_t___Z(pfStack0000001c);
     cVar2 = Assert_MyHandler(0xffffffff82136c90,0x360,0,0xffffffff82137360,0xffffffff821373b0,uVar4)
     ;
     if (cVar2 == '\0') {
@@ -1787,15 +1800,15 @@ LAB_82c3c490:
   }
   local_60 = 4;
   local_5c = &SndSpeakersDolby;
-  _Vec3Sub__YAXABTvec3_t__0AAT1__Z(pvStack00000014,pvStack00000024,&local_80);
+  _Vec3Sub__YAXABTvec3_t__0AAT1__Z(puStack00000014,puStack00000024,&local_80);
   _Vec3Normalize__YAMAATvec3_t___Z(&local_80);
-  fVar1 = -local_80 * *(float *)(pvStack0000001c + 4) + fStack_7c * *(float *)pvStack0000001c;
-  fStack_54 = local_80 * *(float *)pvStack0000001c + fStack_7c * *(float *)(pvStack0000001c + 4);
+  fVar1 = -local_80 * pfStack0000001c[1] + fStack_7c * *pfStack0000001c;
+  fStack_54 = local_80 * *pfStack0000001c + fStack_7c * pfStack0000001c[1];
   _Com_Printf__YAXHPBDZZ
-            (0xe,0xffffffff82137340,(double)local_80,(double)fStack_7c,
-             (double)*(float *)pvStack0000001c,(double)*(float *)(pvStack0000001c + 4),(double)fVar1
-             ,(double)fStack_54);
-  Snd_SpeakerPan(4,local_5c,CONCAT44(fVar1,fStack_54),(ulonglong)local_50 << 0x20,local_70);
+            (0xe,0xffffffff82137340,(double)local_80,(double)fStack_7c,(double)*pfStack0000001c,
+             (double)pfStack0000001c[1],(double)fVar1,(double)fStack_54);
+  _Snd_SpeakerPan__YAXIPBUSndSpeakerPair__Tvec3_t__PAM_Z
+            (4,local_5c,CONCAT44(fVar1,fStack_54),(ulonglong)local_50 << 0x20,local_70);
   for (local_4c = 0; local_4c < 4; local_4c = local_4c + 1) {
     if ((1.0 < local_70[local_4c]) &&
        (cVar2 = Assert_MyHandler(0xffffffff82136c90,0x377,0,0xffffffff82136d44,0xffffffff8200143a),
@@ -1975,79 +1988,73 @@ double _Snd_GetGlobalPriority__YAMPBUSndAlias__M_Z(double param_1,int param_2)
 }
 
 
-// 82C3D530  Snd_DistanceCurveEval  (line unknown)
+// 82C3D530  ?Snd_DistanceCurveEval@@YAMPBUSndCurve@@0MMM@Z  (line unknown)
 
-/* float __cdecl Snd_DistanceCurveEval(struct SndCurve const *,struct SndCurve const
-   *,float,float,float) */
-
-float Snd_DistanceCurveEval
-                (SndCurve *param_1,SndCurve *param_2,float param_3,float param_4,float param_5)
+void _Snd_DistanceCurveEval__YAMPBUSndCurve__0MMM_Z
+               (double param_1,double param_2,double param_3,undefined4 param_4,undefined4 param_5)
 
 {
-  double dVar1;
-  SndCurve *pSStack00000014;
-  SndCurve *pSStack0000001c;
+  undefined4 uStack00000014;
+  undefined4 uStack0000001c;
   float fStack00000024;
   float fStack0000002c;
   float fStack00000034;
   
-  pSStack00000014 = param_1;
-  pSStack0000001c = param_2;
-  fStack00000024 = param_3;
-  fStack0000002c = param_4;
-  fStack00000034 = param_5;
-  if (param_3 <= param_5) {
-    dVar1 = (double)_Snd_CurveEvalOverRange__YAMPBUSndCurve__MMM_Z
-                              ((double)param_5,(double)param_3,(double)param_4,param_2);
+  fStack00000024 = (float)param_1;
+  fStack0000002c = (float)param_2;
+  fStack00000034 = (float)param_3;
+  uStack00000014 = param_4;
+  uStack0000001c = param_5;
+  if (fStack00000024 <= fStack00000034) {
+    _Snd_CurveEvalOverRange__YAMPBUSndCurve__MMM_Z
+              ((double)fStack00000034,(double)fStack00000024,(double)fStack0000002c,param_5);
   }
   else {
-    dVar1 = (double)_Snd_CurveEvalOverRange__YAMPBUSndCurve__MMM_Z
-                              ((double)param_5,0,(double)param_3,param_1);
+    _Snd_CurveEvalOverRange__YAMPBUSndCurve__MMM_Z
+              ((double)fStack00000034,0,(double)fStack00000024,param_4);
   }
-  return (float)dVar1;
+  return;
 }
 
 
-// 82C3D5A8  SND_FixupStereoPan  (line unknown)
+// 82C3D5A8  ?SND_FixupStereoPan@@YAXPAUSndSpeakerMap@@@Z  (line unknown)
 
-/* void __cdecl SND_FixupStereoPan(struct SndSpeakerMap *) */
-
-void SND_FixupStereoPan(SndSpeakerMap *param_1)
+void _SND_FixupStereoPan__YAXPAUSndSpeakerMap___Z(int *param_1)
 
 {
   undefined8 in_r0;
   char cVar1;
-  SndSpeakerMap *pSStack00000014;
+  int *piStack00000014;
   
-  pSStack00000014 = param_1;
-  if ((*(int *)param_1 != 2) &&
+  piStack00000014 = param_1;
+  if ((*param_1 != 2) &&
      (cVar1 = Assert_MyHandler(0xffffffff82136c90,0x3d8,0,0xffffffff82137710,0xffffffff8200143a),
      cVar1 == '\0')) {
     trapWord(0x1f,in_r0,0x16);
   }
-  if (1 < *(int *)(pSStack00000014 + 4)) {
-    _Snd_SpeakerMapGetVolume__YAMPBUSndSpeakerMap__HH_Z(pSStack00000014,0,0);
-    _Snd_SpeakerMapSetVolume__YAXPAUSndSpeakerMap__HHM_Z(pSStack00000014,0,0);
-    _Snd_SpeakerMapGetVolume__YAMPBUSndSpeakerMap__HH_Z(pSStack00000014,0,1);
-    _Snd_SpeakerMapSetVolume__YAXPAUSndSpeakerMap__HHM_Z(pSStack00000014,1,1);
-    _Snd_SpeakerMapSetVolume__YAXPAUSndSpeakerMap__HHM_Z(0,pSStack00000014,1,0);
-    _Snd_SpeakerMapSetVolume__YAXPAUSndSpeakerMap__HHM_Z(0,pSStack00000014,0,1);
+  if (1 < piStack00000014[1]) {
+    _Snd_SpeakerMapGetVolume__YAMPBUSndSpeakerMap__HH_Z(piStack00000014,0,0);
+    _Snd_SpeakerMapSetVolume__YAXPAUSndSpeakerMap__HHM_Z(piStack00000014,0,0);
+    _Snd_SpeakerMapGetVolume__YAMPBUSndSpeakerMap__HH_Z(piStack00000014,0,1);
+    _Snd_SpeakerMapSetVolume__YAXPAUSndSpeakerMap__HHM_Z(piStack00000014,1,1);
+    _Snd_SpeakerMapSetVolume__YAXPAUSndSpeakerMap__HHM_Z(0,piStack00000014,1,0);
+    _Snd_SpeakerMapSetVolume__YAXPAUSndSpeakerMap__HHM_Z(0,piStack00000014,0,1);
   }
-  if (5 < *(int *)(pSStack00000014 + 4)) {
-    _Snd_SpeakerMapGetVolume__YAMPBUSndSpeakerMap__HH_Z(pSStack00000014,0,4);
-    _Snd_SpeakerMapSetVolume__YAXPAUSndSpeakerMap__HHM_Z(pSStack00000014,1,4);
-    _Snd_SpeakerMapGetVolume__YAMPBUSndSpeakerMap__HH_Z(pSStack00000014,0,5);
-    _Snd_SpeakerMapSetVolume__YAXPAUSndSpeakerMap__HHM_Z(pSStack00000014,0,5);
-    _Snd_SpeakerMapSetVolume__YAXPAUSndSpeakerMap__HHM_Z(0,pSStack00000014,0,4);
-    _Snd_SpeakerMapSetVolume__YAXPAUSndSpeakerMap__HHM_Z(0,pSStack00000014,1,5);
+  if (5 < piStack00000014[1]) {
+    _Snd_SpeakerMapGetVolume__YAMPBUSndSpeakerMap__HH_Z(piStack00000014,0,4);
+    _Snd_SpeakerMapSetVolume__YAXPAUSndSpeakerMap__HHM_Z(piStack00000014,1,4);
+    _Snd_SpeakerMapGetVolume__YAMPBUSndSpeakerMap__HH_Z(piStack00000014,0,5);
+    _Snd_SpeakerMapSetVolume__YAXPAUSndSpeakerMap__HHM_Z(piStack00000014,0,5);
+    _Snd_SpeakerMapSetVolume__YAXPAUSndSpeakerMap__HHM_Z(0,piStack00000014,0,4);
+    _Snd_SpeakerMapSetVolume__YAXPAUSndSpeakerMap__HHM_Z(0,piStack00000014,1,5);
   }
-  if (*(int *)(pSStack00000014 + 4) == 8) {
-    _Snd_SpeakerMapGetVolume__YAMPBUSndSpeakerMap__HH_Z(pSStack00000014,0,7);
-    _Snd_SpeakerMapSetVolume__YAXPAUSndSpeakerMap__HHM_Z(pSStack00000014,1,7);
-    _Snd_SpeakerMapGetVolume__YAMPBUSndSpeakerMap__HH_Z(pSStack00000014,0,6);
-    _Snd_SpeakerMapSetVolume__YAXPAUSndSpeakerMap__HHM_Z(pSStack00000014,0,6);
-    _Snd_SpeakerMapSetVolume__YAXPAUSndSpeakerMap__HHM_Z(0,pSStack00000014,1,6);
-    _Snd_SpeakerMapSetVolume__YAXPAUSndSpeakerMap__HHM_Z(0,pSStack00000014,0,7);
+  if (piStack00000014[1] == 8) {
+    _Snd_SpeakerMapGetVolume__YAMPBUSndSpeakerMap__HH_Z(piStack00000014,0,7);
+    _Snd_SpeakerMapSetVolume__YAXPAUSndSpeakerMap__HHM_Z(piStack00000014,1,7);
+    _Snd_SpeakerMapGetVolume__YAMPBUSndSpeakerMap__HH_Z(piStack00000014,0,6);
+    _Snd_SpeakerMapSetVolume__YAXPAUSndSpeakerMap__HHM_Z(piStack00000014,0,6);
+    _Snd_SpeakerMapSetVolume__YAXPAUSndSpeakerMap__HHM_Z(0,piStack00000014,1,6);
+    _Snd_SpeakerMapSetVolume__YAXPAUSndSpeakerMap__HHM_Z(0,piStack00000014,0,7);
   }
   return;
 }

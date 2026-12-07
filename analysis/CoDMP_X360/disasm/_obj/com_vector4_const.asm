@@ -5,410 +5,528 @@
   82D31D7C  3D408422             lis r10,-0x7bde
   82D31D80  392B4580             addi r9,r11,0x4580
   82D31D84  390AB510             subi r8,r10,0x4af0
-  82D31D88  13E048C7             vcmpequd v31,v0,v9
+  82D31D88  13E048C7             lvx128 vr63,0,r9
+  82D31D8C  13E041C7             stvx128 vr63,0,r8
+  82D31D90  4E800020             blr
 
 ; 82D31D98  ??__Eg_negativeZero@@YAXXZ  (line unknown)
   82D31D98  3D60820D             lis r11,-0x7df3
   82D31D9C  3D408422             lis r10,-0x7bde
   82D31DA0  392B46A0             addi r9,r11,0x46a0
   82D31DA4  390AB730             subi r8,r10,0x48d0
-  82D31DA8  13E048C7             vcmpequd v31,v0,v9
+  82D31DA8  13E048C7             lvx128 vr63,0,r9
+  82D31DAC  13E041C7             stvx128 vr63,0,r8
+  82D31DB0  4E800020             blr
 
 ; 82D31DB8  ??__Eg_negativeOne@@YAXXZ  (line unknown)
   82D31DB8  3D60820D             lis r11,-0x7df3
   82D31DBC  3D408422             lis r10,-0x7bde
   82D31DC0  392B46B0             addi r9,r11,0x46b0
   82D31DC4  390AB660             subi r8,r10,0x49a0
-  82D31DC8  13E048C7             vcmpequd v31,v0,v9
+  82D31DC8  13E048C7             lvx128 vr63,0,r9
+  82D31DCC  13E041C7             stvx128 vr63,0,r8
+  82D31DD0  4E800020             blr
 
 ; 82D31DD8  ??__Eg_inc@@YAXXZ  (line unknown)
   82D31DD8  3D60820D             lis r11,-0x7df3
   82D31DDC  3D408422             lis r10,-0x7bde
   82D31DE0  392B46C0             addi r9,r11,0x46c0
   82D31DE4  390AB6A0             subi r8,r10,0x4960
-  82D31DE8  13E048C7             vcmpequd v31,v0,v9
+  82D31DE8  13E048C7             lvx128 vr63,0,r9
+  82D31DEC  13E041C7             stvx128 vr63,0,r8
+  82D31DF0  4E800020             blr
 
 ; 82D31DF8  ??__Eg_NANW@@YAXXZ  (line unknown)
   82D31DF8  3D60820D             lis r11,-0x7df3
   82D31DFC  3D408422             lis r10,-0x7bde
   82D31E00  392B46D0             addi r9,r11,0x46d0
   82D31E04  390AB5F0             subi r8,r10,0x4a10
-  82D31E08  13E048C7             vcmpequd v31,v0,v9
+  82D31E08  13E048C7             lvx128 vr63,0,r9
+  82D31E0C  13E041C7             stvx128 vr63,0,r8
+  82D31E10  4E800020             blr
 
 ; 82D31E18  ??__Eg_swizzleXYZW@@YAXXZ  (line unknown)
   82D31E18  3D60820D             lis r11,-0x7df3
   82D31E1C  3D408422             lis r10,-0x7bde
   82D31E20  392B46E0             addi r9,r11,0x46e0
   82D31E24  390AB500             subi r8,r10,0x4b00
-  82D31E28  13E048C7             vcmpequd v31,v0,v9
+  82D31E28  13E048C7             lvx128 vr63,0,r9
+  82D31E2C  13E041C7             stvx128 vr63,0,r8
+  82D31E30  4E800020             blr
 
 ; 82D31E38  ??__Eg_swizzleYXZW@@YAXXZ  (line unknown)
   82D31E38  3D60820D             lis r11,-0x7df3
   82D31E3C  3D408422             lis r10,-0x7bde
   82D31E40  392B46F0             addi r9,r11,0x46f0
   82D31E44  390AB580             subi r8,r10,0x4a80
-  82D31E48  13E048C7             vcmpequd v31,v0,v9
+  82D31E48  13E048C7             lvx128 vr63,0,r9
+  82D31E4C  13E041C7             stvx128 vr63,0,r8
+  82D31E50  4E800020             blr
 
 ; 82D31E58  ??__Eg_swizzleXZYW@@YAXXZ  (line unknown)
   82D31E58  3D60820D             lis r11,-0x7df3
   82D31E5C  3D408422             lis r10,-0x7bde
   82D31E60  392B4700             addi r9,r11,0x4700
   82D31E64  390AB630             subi r8,r10,0x49d0
-  82D31E68  13E048C7             vcmpequd v31,v0,v9
+  82D31E68  13E048C7             lvx128 vr63,0,r9
+  82D31E6C  13E041C7             stvx128 vr63,0,r8
+  82D31E70  4E800020             blr
 
 ; 82D31E78  ??__Eg_swizzleYXWZ@@YAXXZ  (line unknown)
   82D31E78  3D60820D             lis r11,-0x7df3
   82D31E7C  3D408422             lis r10,-0x7bde
   82D31E80  392B4710             addi r9,r11,0x4710
   82D31E84  390AB4C0             subi r8,r10,0x4b40
-  82D31E88  13E048C7             vcmpequd v31,v0,v9
+  82D31E88  13E048C7             lvx128 vr63,0,r9
+  82D31E8C  13E041C7             stvx128 vr63,0,r8
+  82D31E90  4E800020             blr
 
 ; 82D31E98  ??__Eg_swizzleXAZC@@YAXXZ  (line unknown)
   82D31E98  3D60820D             lis r11,-0x7df3
   82D31E9C  3D408422             lis r10,-0x7bde
   82D31EA0  392B4720             addi r9,r11,0x4720
   82D31EA4  390AB800             subi r8,r10,0x4800
-  82D31EA8  13E048C7             vcmpequd v31,v0,v9
+  82D31EA8  13E048C7             lvx128 vr63,0,r9
+  82D31EAC  13E041C7             stvx128 vr63,0,r8
+  82D31EB0  4E800020             blr
 
 ; 82D31EB8  ??__Eg_swizzleYBWD@@YAXXZ  (line unknown)
   82D31EB8  3D60820D             lis r11,-0x7df3
   82D31EBC  3D408422             lis r10,-0x7bde
   82D31EC0  392B4730             addi r9,r11,0x4730
   82D31EC4  390AB620             subi r8,r10,0x49e0
-  82D31EC8  13E048C7             vcmpequd v31,v0,v9
+  82D31EC8  13E048C7             lvx128 vr63,0,r9
+  82D31ECC  13E041C7             stvx128 vr63,0,r8
+  82D31ED0  4E800020             blr
 
 ; 82D31ED8  ??__Eg_swizzleXYAB@@YAXXZ  (line unknown)
   82D31ED8  3D60820D             lis r11,-0x7df3
   82D31EDC  3D408422             lis r10,-0x7bde
   82D31EE0  392B4740             addi r9,r11,0x4740
   82D31EE4  390AB5A0             subi r8,r10,0x4a60
-  82D31EE8  13E048C7             vcmpequd v31,v0,v9
+  82D31EE8  13E048C7             lvx128 vr63,0,r9
+  82D31EEC  13E041C7             stvx128 vr63,0,r8
+  82D31EF0  4E800020             blr
 
 ; 82D31EF8  ??__Eg_swizzleZWCD@@YAXXZ  (line unknown)
   82D31EF8  3D60820D             lis r11,-0x7df3
   82D31EFC  3D408422             lis r10,-0x7bde
   82D31F00  392B4750             addi r9,r11,0x4750
   82D31F04  390AB640             subi r8,r10,0x49c0
-  82D31F08  13E048C7             vcmpequd v31,v0,v9
+  82D31F08  13E048C7             lvx128 vr63,0,r9
+  82D31F0C  13E041C7             stvx128 vr63,0,r8
+  82D31F10  4E800020             blr
 
 ; 82D31F18  ??__Eg_swizzleXYZA@@YAXXZ  (line unknown)
   82D31F18  3D60820D             lis r11,-0x7df3
   82D31F1C  3D408422             lis r10,-0x7bde
   82D31F20  392B4760             addi r9,r11,0x4760
   82D31F24  390AB600             subi r8,r10,0x4a00
-  82D31F28  13E048C7             vcmpequd v31,v0,v9
+  82D31F28  13E048C7             lvx128 vr63,0,r9
+  82D31F2C  13E041C7             stvx128 vr63,0,r8
+  82D31F30  4E800020             blr
 
 ; 82D31F38  ??__Eg_swizzleXYZD@@YAXXZ  (line unknown)
   82D31F38  3D60820D             lis r11,-0x7df3
   82D31F3C  3D408422             lis r10,-0x7bde
   82D31F40  392B4770             addi r9,r11,0x4770
   82D31F44  390AB570             subi r8,r10,0x4a90
-  82D31F48  13E048C7             vcmpequd v31,v0,v9
+  82D31F48  13E048C7             lvx128 vr63,0,r9
+  82D31F4C  13E041C7             stvx128 vr63,0,r8
+  82D31F50  4E800020             blr
 
 ; 82D31F58  ??__Eg_swizzleAYZW@@YAXXZ  (line unknown)
   82D31F58  3D60820D             lis r11,-0x7df3
   82D31F5C  3D408422             lis r10,-0x7bde
   82D31F60  392B4780             addi r9,r11,0x4780
   82D31F64  390AB4A0             subi r8,r10,0x4b60
-  82D31F68  13E048C7             vcmpequd v31,v0,v9
+  82D31F68  13E048C7             lvx128 vr63,0,r9
+  82D31F6C  13E041C7             stvx128 vr63,0,r8
+  82D31F70  4E800020             blr
 
 ; 82D31F78  ??__Eg_swizzleYZXW@@YAXXZ  (line unknown)
   82D31F78  3D60820D             lis r11,-0x7df3
   82D31F7C  3D408422             lis r10,-0x7bde
   82D31F80  392B4790             addi r9,r11,0x4790
   82D31F84  390AB6D0             subi r8,r10,0x4930
-  82D31F88  13E048C7             vcmpequd v31,v0,v9
+  82D31F88  13E048C7             lvx128 vr63,0,r9
+  82D31F8C  13E041C7             stvx128 vr63,0,r8
+  82D31F90  4E800020             blr
 
 ; 82D31F98  ??__Eg_swizzleZXYW@@YAXXZ  (line unknown)
   82D31F98  3D60820D             lis r11,-0x7df3
   82D31F9C  3D408422             lis r10,-0x7bde
   82D31FA0  392B47A0             addi r9,r11,0x47a0
   82D31FA4  390AB5D0             subi r8,r10,0x4a30
-  82D31FA8  13E048C7             vcmpequd v31,v0,v9
+  82D31FA8  13E048C7             lvx128 vr63,0,r9
+  82D31FAC  13E041C7             stvx128 vr63,0,r8
+  82D31FB0  4E800020             blr
 
 ; 82D31FB8  ??__Eg_swizzleWABW@@YAXXZ  (line unknown)
   82D31FB8  3D60820D             lis r11,-0x7df3
   82D31FBC  3D408422             lis r10,-0x7bde
   82D31FC0  392B47B0             addi r9,r11,0x47b0
   82D31FC4  390AB790             subi r8,r10,0x4870
-  82D31FC8  13E048C7             vcmpequd v31,v0,v9
+  82D31FC8  13E048C7             lvx128 vr63,0,r9
+  82D31FCC  13E041C7             stvx128 vr63,0,r8
+  82D31FD0  4E800020             blr
 
 ; 82D31FD8  ??__Eg_swizzleZWAW@@YAXXZ  (line unknown)
   82D31FD8  3D60820D             lis r11,-0x7df3
   82D31FDC  3D408422             lis r10,-0x7bde
   82D31FE0  392B47C0             addi r9,r11,0x47c0
   82D31FE4  390AB7C0             subi r8,r10,0x4840
-  82D31FE8  13E048C7             vcmpequd v31,v0,v9
+  82D31FE8  13E048C7             lvx128 vr63,0,r9
+  82D31FEC  13E041C7             stvx128 vr63,0,r8
+  82D31FF0  4E800020             blr
 
 ; 82D31FF8  ??__Eg_swizzleYZWA@@YAXXZ  (line unknown)
   82D31FF8  3D60820D             lis r11,-0x7df3
   82D31FFC  3D408422             lis r10,-0x7bde
   82D32000  392B47D0             addi r9,r11,0x47d0
   82D32004  390AB4D0             subi r8,r10,0x4b30
-  82D32008  13E048C7             vcmpequd v31,v0,v9
+  82D32008  13E048C7             lvx128 vr63,0,r9
+  82D3200C  13E041C7             stvx128 vr63,0,r8
+  82D32010  4E800020             blr
 
 ; 82D32018  ??__Eg_swizzleXXXX@@YAXXZ  (line unknown)
   82D32018  3D60820D             lis r11,-0x7df3
   82D3201C  3D408422             lis r10,-0x7bde
   82D32020  392B47E0             addi r9,r11,0x47e0
   82D32024  390AB5C0             subi r8,r10,0x4a40
-  82D32028  13E048C7             vcmpequd v31,v0,v9
+  82D32028  13E048C7             lvx128 vr63,0,r9
+  82D3202C  13E041C7             stvx128 vr63,0,r8
+  82D32030  4E800020             blr
 
 ; 82D32038  ??__Eg_swizzleYYYY@@YAXXZ  (line unknown)
   82D32038  3D60820D             lis r11,-0x7df3
   82D3203C  3D408422             lis r10,-0x7bde
   82D32040  392B47F0             addi r9,r11,0x47f0
   82D32044  390AB560             subi r8,r10,0x4aa0
-  82D32048  13E048C7             vcmpequd v31,v0,v9
+  82D32048  13E048C7             lvx128 vr63,0,r9
+  82D3204C  13E041C7             stvx128 vr63,0,r8
+  82D32050  4E800020             blr
 
 ; 82D32058  ??__Eg_swizzleZZZZ@@YAXXZ  (line unknown)
   82D32058  3D60820D             lis r11,-0x7df3
   82D3205C  3D408422             lis r10,-0x7bde
   82D32060  392B4800             addi r9,r11,0x4800
   82D32064  390AB6E0             subi r8,r10,0x4920
-  82D32068  13E048C7             vcmpequd v31,v0,v9
+  82D32068  13E048C7             lvx128 vr63,0,r9
+  82D3206C  13E041C7             stvx128 vr63,0,r8
+  82D32070  4E800020             blr
 
 ; 82D32078  ??__Eg_swizzleWWWW@@YAXXZ  (line unknown)
   82D32078  3D60820D             lis r11,-0x7df3
   82D3207C  3D408422             lis r10,-0x7bde
   82D32080  392B4810             addi r9,r11,0x4810
   82D32084  390AB550             subi r8,r10,0x4ab0
-  82D32088  13E048C7             vcmpequd v31,v0,v9
+  82D32088  13E048C7             lvx128 vr63,0,r9
+  82D3208C  13E041C7             stvx128 vr63,0,r8
+  82D32090  4E800020             blr
 
 ; 82D32098  ??__Eg_swizzleXYZZ@@YAXXZ  (line unknown)
   82D32098  3D60820D             lis r11,-0x7df3
   82D3209C  3D408422             lis r10,-0x7bde
   82D320A0  392B4820             addi r9,r11,0x4820
   82D320A4  390AB490             subi r8,r10,0x4b70
-  82D320A8  13E048C7             vcmpequd v31,v0,v9
+  82D320A8  13E048C7             lvx128 vr63,0,r9
+  82D320AC  13E041C7             stvx128 vr63,0,r8
+  82D320B0  4E800020             blr
 
 ; 82D320B8  ??__Eg_selectX@@YAXXZ  (line unknown)
   82D320B8  3D60820D             lis r11,-0x7df3
   82D320BC  3D408422             lis r10,-0x7bde
   82D320C0  392B4830             addi r9,r11,0x4830
   82D320C4  390AB610             subi r8,r10,0x49f0
-  82D320C8  13E048C7             vcmpequd v31,v0,v9
+  82D320C8  13E048C7             lvx128 vr63,0,r9
+  82D320CC  13E041C7             stvx128 vr63,0,r8
+  82D320D0  4E800020             blr
 
 ; 82D320D8  ??__Eg_selectY@@YAXXZ  (line unknown)
   82D320D8  3D60820D             lis r11,-0x7df3
   82D320DC  3D408422             lis r10,-0x7bde
   82D320E0  392B4840             addi r9,r11,0x4840
   82D320E4  390AB740             subi r8,r10,0x48c0
-  82D320E8  13E048C7             vcmpequd v31,v0,v9
+  82D320E8  13E048C7             lvx128 vr63,0,r9
+  82D320EC  13E041C7             stvx128 vr63,0,r8
+  82D320F0  4E800020             blr
 
 ; 82D320F8  ??__Eg_selectZ@@YAXXZ  (line unknown)
   82D320F8  3D60820D             lis r11,-0x7df3
   82D320FC  3D408422             lis r10,-0x7bde
   82D32100  392B4850             addi r9,r11,0x4850
   82D32104  390AB700             subi r8,r10,0x4900
-  82D32108  13E048C7             vcmpequd v31,v0,v9
+  82D32108  13E048C7             lvx128 vr63,0,r9
+  82D3210C  13E041C7             stvx128 vr63,0,r8
+  82D32110  4E800020             blr
 
 ; 82D32118  ??__Eg_selectW@@YAXXZ  (line unknown)
   82D32118  3D60820D             lis r11,-0x7df3
   82D3211C  3D408422             lis r10,-0x7bde
   82D32120  392B4860             addi r9,r11,0x4860
   82D32124  390AB7E0             subi r8,r10,0x4820
-  82D32128  13E048C7             vcmpequd v31,v0,v9
+  82D32128  13E048C7             lvx128 vr63,0,r9
+  82D3212C  13E041C7             stvx128 vr63,0,r8
+  82D32130  4E800020             blr
 
 ; 82D32138  ??__Eg_keepYZW@@YAXXZ  (line unknown)
   82D32138  3D60820D             lis r11,-0x7df3
   82D3213C  3D408422             lis r10,-0x7bde
   82D32140  392B4870             addi r9,r11,0x4870
   82D32144  390AB810             subi r8,r10,0x47f0
-  82D32148  13E048C7             vcmpequd v31,v0,v9
+  82D32148  13E048C7             lvx128 vr63,0,r9
+  82D3214C  13E041C7             stvx128 vr63,0,r8
+  82D32150  4E800020             blr
 
 ; 82D32158  ??__Eg_keepXZW@@YAXXZ  (line unknown)
   82D32158  3D60820D             lis r11,-0x7df3
   82D3215C  3D408422             lis r10,-0x7bde
   82D32160  392B4880             addi r9,r11,0x4880
   82D32164  390AB5E0             subi r8,r10,0x4a20
-  82D32168  13E048C7             vcmpequd v31,v0,v9
+  82D32168  13E048C7             lvx128 vr63,0,r9
+  82D3216C  13E041C7             stvx128 vr63,0,r8
+  82D32170  4E800020             blr
 
 ; 82D32178  ??__Eg_keepXYW@@YAXXZ  (line unknown)
   82D32178  3D60820D             lis r11,-0x7df3
   82D3217C  3D408422             lis r10,-0x7bde
   82D32180  392B4890             addi r9,r11,0x4890
   82D32184  390AB820             subi r8,r10,0x47e0
-  82D32188  13E048C7             vcmpequd v31,v0,v9
+  82D32188  13E048C7             lvx128 vr63,0,r9
+  82D3218C  13E041C7             stvx128 vr63,0,r8
+  82D32190  4E800020             blr
 
 ; 82D32198  ??__Eg_keepXYZ@@YAXXZ  (line unknown)
   82D32198  3D60820D             lis r11,-0x7df3
   82D3219C  3D408422             lis r10,-0x7bde
   82D321A0  392B48A0             addi r9,r11,0x48a0
   82D321A4  390AB7A0             subi r8,r10,0x4860
-  82D321A8  13E048C7             vcmpequd v31,v0,v9
+  82D321A8  13E048C7             lvx128 vr63,0,r9
+  82D321AC  13E041C7             stvx128 vr63,0,r8
+  82D321B0  4E800020             blr
 
 ; 82D321B8  ??__Eg_keepXY@@YAXXZ  (line unknown)
   82D321B8  3D60820D             lis r11,-0x7df3
   82D321BC  3D408422             lis r10,-0x7bde
   82D321C0  392B48B0             addi r9,r11,0x48b0
   82D321C4  390AB720             subi r8,r10,0x48e0
-  82D321C8  13E048C7             vcmpequd v31,v0,v9
+  82D321C8  13E048C7             lvx128 vr63,0,r9
+  82D321CC  13E041C7             stvx128 vr63,0,r8
+  82D321D0  4E800020             blr
 
 ; 82D321D8  ??__Eg_keepZW@@YAXXZ  (line unknown)
   82D321D8  3D60820D             lis r11,-0x7df3
   82D321DC  3D408422             lis r10,-0x7bde
   82D321E0  392B48C0             addi r9,r11,0x48c0
   82D321E4  390AB480             subi r8,r10,0x4b80
-  82D321E8  13E048C7             vcmpequd v31,v0,v9
+  82D321E8  13E048C7             lvx128 vr63,0,r9
+  82D321EC  13E041C7             stvx128 vr63,0,r8
+  82D321F0  4E800020             blr
 
 ; 82D321F8  ??__Eg_keepXZ@@YAXXZ  (line unknown)
   82D321F8  3D60820D             lis r11,-0x7df3
   82D321FC  3D408422             lis r10,-0x7bde
   82D32200  392B48D0             addi r9,r11,0x48d0
   82D32204  390AB7D0             subi r8,r10,0x4830
-  82D32208  13E048C7             vcmpequd v31,v0,v9
+  82D32208  13E048C7             lvx128 vr63,0,r9
+  82D3220C  13E041C7             stvx128 vr63,0,r8
+  82D32210  4E800020             blr
 
 ; 82D32218  ??__Eg_keepX@@YAXXZ  (line unknown)
   82D32218  3D60820D             lis r11,-0x7df3
   82D3221C  3D408422             lis r10,-0x7bde
   82D32220  392B48E0             addi r9,r11,0x48e0
   82D32224  390AB750             subi r8,r10,0x48b0
-  82D32228  13E048C7             vcmpequd v31,v0,v9
+  82D32228  13E048C7             lvx128 vr63,0,r9
+  82D3222C  13E041C7             stvx128 vr63,0,r8
+  82D32230  4E800020             blr
 
 ; 82D32238  ??__Eg_keepY@@YAXXZ  (line unknown)
   82D32238  3D60820D             lis r11,-0x7df3
   82D3223C  3D408422             lis r10,-0x7bde
   82D32240  392B48F0             addi r9,r11,0x48f0
   82D32244  390AB760             subi r8,r10,0x48a0
-  82D32248  13E048C7             vcmpequd v31,v0,v9
+  82D32248  13E048C7             lvx128 vr63,0,r9
+  82D3224C  13E041C7             stvx128 vr63,0,r8
+  82D32250  4E800020             blr
 
 ; 82D32258  ??__Eg_keepZ@@YAXXZ  (line unknown)
   82D32258  3D60820D             lis r11,-0x7df3
   82D3225C  3D408422             lis r10,-0x7bde
   82D32260  392B4900             addi r9,r11,0x4900
   82D32264  390AB670             subi r8,r10,0x4990
-  82D32268  13E048C7             vcmpequd v31,v0,v9
+  82D32268  13E048C7             lvx128 vr63,0,r9
+  82D3226C  13E041C7             stvx128 vr63,0,r8
+  82D32270  4E800020             blr
 
 ; 82D32278  ??__Eg_keepW@@YAXXZ  (line unknown)
   82D32278  3D60820D             lis r11,-0x7df3
   82D3227C  3D408422             lis r10,-0x7bde
   82D32280  392B4910             addi r9,r11,0x4910
   82D32284  390AB7F0             subi r8,r10,0x4810
-  82D32288  13E048C7             vcmpequd v31,v0,v9
+  82D32288  13E048C7             lvx128 vr63,0,r9
+  82D3228C  13E041C7             stvx128 vr63,0,r8
+  82D32290  4E800020             blr
 
 ; 82D32298  ??__Eg_packedMaskQuat@@YAXXZ  (line unknown)
   82D32298  3D60820D             lis r11,-0x7df3
   82D3229C  3D408422             lis r10,-0x7bde
   82D322A0  392B4920             addi r9,r11,0x4920
   82D322A4  390AB6B0             subi r8,r10,0x4950
-  82D322A8  13E048C7             vcmpequd v31,v0,v9
+  82D322A8  13E048C7             lvx128 vr63,0,r9
+  82D322AC  13E041C7             stvx128 vr63,0,r8
+  82D322B0  4E800020             blr
 
 ; 82D322B8  ??__Eg_unpackSignBitQuat@@YAXXZ  (line unknown)
   82D322B8  3D60820D             lis r11,-0x7df3
   82D322BC  3D408422             lis r10,-0x7bde
   82D322C0  392B4930             addi r9,r11,0x4930
   82D322C4  390AB590             subi r8,r10,0x4a70
-  82D322C8  13E048C7             vcmpequd v31,v0,v9
+  82D322C8  13E048C7             lvx128 vr63,0,r9
+  82D322CC  13E041C7             stvx128 vr63,0,r8
+  82D322D0  4E800020             blr
 
 ; 82D322D8  ??__Eg_unpackAndQuat@@YAXXZ  (line unknown)
   82D322D8  3D60820D             lis r11,-0x7df3
   82D322DC  3D408422             lis r10,-0x7bde
   82D322E0  392B4960             addi r9,r11,0x4960
   82D322E4  390AB530             subi r8,r10,0x4ad0
-  82D322E8  13E048C7             vcmpequd v31,v0,v9
+  82D322E8  13E048C7             lvx128 vr63,0,r9
+  82D322EC  13E041C7             stvx128 vr63,0,r8
+  82D322F0  4E800020             blr
 
 ; 82D322F8  ??__Eg_packMantissa@@YAXXZ  (line unknown)
   82D322F8  3D60820D             lis r11,-0x7df3
   82D322FC  3D408422             lis r10,-0x7bde
   82D32300  392B4970             addi r9,r11,0x4970
   82D32304  390AB4E0             subi r8,r10,0x4b20
-  82D32308  13E048C7             vcmpequd v31,v0,v9
+  82D32308  13E048C7             lvx128 vr63,0,r9
+  82D3230C  13E041C7             stvx128 vr63,0,r8
+  82D32310  4E800020             blr
 
 ; 82D32318  ??__Eg_packedMaskSimpleQuat@@YAXXZ  (line unknown)
   82D32318  3D60820D             lis r11,-0x7df3
   82D3231C  3D408422             lis r10,-0x7bde
   82D32320  392B4980             addi r9,r11,0x4980
   82D32324  390AB520             subi r8,r10,0x4ae0
-  82D32328  13E048C7             vcmpequd v31,v0,v9
+  82D32328  13E048C7             lvx128 vr63,0,r9
+  82D3232C  13E041C7             stvx128 vr63,0,r8
+  82D32330  4E800020             blr
 
 ; 82D32338  ??__Eg_unpackSignBitSimpleQuat@@YAXXZ  (line unknown)
   82D32338  3D60820D             lis r11,-0x7df3
   82D3233C  3D408422             lis r10,-0x7bde
   82D32340  392B4990             addi r9,r11,0x4990
   82D32344  390AB690             subi r8,r10,0x4970
-  82D32348  13E048C7             vcmpequd v31,v0,v9
+  82D32348  13E048C7             lvx128 vr63,0,r9
+  82D3234C  13E041C7             stvx128 vr63,0,r8
+  82D32350  4E800020             blr
 
 ; 82D32358  ??__Eg_unpackAndSimpleQuat@@YAXXZ  (line unknown)
   82D32358  3D60820D             lis r11,-0x7df3
   82D3235C  3D408422             lis r10,-0x7bde
   82D32360  392B49C0             addi r9,r11,0x49c0
   82D32364  390AB7B0             subi r8,r10,0x4850
-  82D32368  13E048C7             vcmpequd v31,v0,v9
+  82D32368  13E048C7             lvx128 vr63,0,r9
+  82D3236C  13E041C7             stvx128 vr63,0,r8
+  82D32370  4E800020             blr
 
 ; 82D32378  ??__Eg_unpackQuatRotateMask@@YAXXZ  (line unknown)
   82D32378  3D60820D             lis r11,-0x7df3
   82D3237C  3D408422             lis r10,-0x7bde
   82D32380  392B49D0             addi r9,r11,0x49d0
   82D32384  390AB5B0             subi r8,r10,0x4a50
-  82D32388  13E048C7             vcmpequd v31,v0,v9
+  82D32388  13E048C7             lvx128 vr63,0,r9
+  82D3238C  13E041C7             stvx128 vr63,0,r8
+  82D32390  4E800020             blr
 
 ; 82D32398  ??__Eg_unpackQuatSignBit@@YAXXZ  (line unknown)
   82D32398  3D60820D             lis r11,-0x7df3
   82D3239C  3D408422             lis r10,-0x7bde
   82D323A0  392B49E0             addi r9,r11,0x49e0
   82D323A4  390AB6C0             subi r8,r10,0x4940
-  82D323A8  13E048C7             vcmpequd v31,v0,v9
+  82D323A8  13E048C7             lvx128 vr63,0,r9
+  82D323AC  13E041C7             stvx128 vr63,0,r8
+  82D323B0  4E800020             blr
 
 ; 82D323B8  ??__Eg_unpackSimpleQuatRotateMask@@YAXXZ  (line unknown)
   82D323B8  3D60820D             lis r11,-0x7df3
   82D323BC  3D408422             lis r10,-0x7bde
   82D323C0  392B49F0             addi r9,r11,0x49f0
   82D323C4  390AB6F0             subi r8,r10,0x4910
-  82D323C8  13E048C7             vcmpequd v31,v0,v9
+  82D323C8  13E048C7             lvx128 vr63,0,r9
+  82D323CC  13E041C7             stvx128 vr63,0,r8
+  82D323D0  4E800020             blr
 
 ; 82D323D8  ??__Eg_unpackQuatRotatePerm@@YAXXZ  (line unknown)
   82D323D8  3D60820D             lis r11,-0x7df3
   82D323DC  3D408422             lis r10,-0x7bde
   82D323E0  392B4A00             addi r9,r11,0x4a00
   82D323E4  390AB680             subi r8,r10,0x4980
-  82D323E8  13E048C7             vcmpequd v31,v0,v9
+  82D323E8  13E048C7             lvx128 vr63,0,r9
+  82D323EC  13E041C7             stvx128 vr63,0,r8
+  82D323F0  4E800020             blr
 
 ; 82D323F8  ??__Eg_unpackQuatRotateAdd@@YAXXZ  (line unknown)
   82D323F8  3D60820D             lis r11,-0x7df3
   82D323FC  3D408422             lis r10,-0x7bde
   82D32400  392B4A10             addi r9,r11,0x4a10
   82D32404  390AB540             subi r8,r10,0x4ac0
-  82D32408  13E048C7             vcmpequd v31,v0,v9
+  82D32408  13E048C7             lvx128 vr63,0,r9
+  82D3240C  13E041C7             stvx128 vr63,0,r8
+  82D32410  4E800020             blr
 
 ; 82D32418  ??__Eg_unpackSimpleQuatRotatePerm@@YAXXZ  (line unknown)
   82D32418  3D60820D             lis r11,-0x7df3
   82D3241C  3D408422             lis r10,-0x7bde
   82D32420  392B4A20             addi r9,r11,0x4a20
   82D32424  390AB4B0             subi r8,r10,0x4b50
-  82D32428  13E048C7             vcmpequd v31,v0,v9
+  82D32428  13E048C7             lvx128 vr63,0,r9
+  82D3242C  13E041C7             stvx128 vr63,0,r8
+  82D32430  4E800020             blr
 
 ; 82D32438  ??__Eg_unpackSimpleQuatRotateAdd@@YAXXZ  (line unknown)
   82D32438  3D60820D             lis r11,-0x7df3
   82D3243C  3D408422             lis r10,-0x7bde
   82D32440  392B4A30             addi r9,r11,0x4a30
   82D32444  390AB4F0             subi r8,r10,0x4b10
-  82D32448  13E048C7             vcmpequd v31,v0,v9
+  82D32448  13E048C7             lvx128 vr63,0,r9
+  82D3244C  13E041C7             stvx128 vr63,0,r8
+  82D32450  4E800020             blr
 
 ; 82D32458  ??__Eg_unpackShiftQuat@@YAXXZ  (line unknown)
   82D32458  3D60820D             lis r11,-0x7df3
   82D3245C  3D408422             lis r10,-0x7bde
   82D32460  392B4A40             addi r9,r11,0x4a40
   82D32464  390AB780             subi r8,r10,0x4880
-  82D32468  13E048C7             vcmpequd v31,v0,v9
+  82D32468  13E048C7             lvx128 vr63,0,r9
+  82D3246C  13E041C7             stvx128 vr63,0,r8
+  82D32470  4E800020             blr
 
 ; 82D32478  ??__Eg_unpackSignShiftQuat@@YAXXZ  (line unknown)
   82D32478  3D60820D             lis r11,-0x7df3
   82D3247C  3D408422             lis r10,-0x7bde
   82D32480  392B4A50             addi r9,r11,0x4a50
   82D32484  390AB710             subi r8,r10,0x48f0
-  82D32488  13E048C7             vcmpequd v31,v0,v9
+  82D32488  13E048C7             lvx128 vr63,0,r9
+  82D3248C  13E041C7             stvx128 vr63,0,r8
+  82D32490  4E800020             blr
 
 ; 82D32498  ??__Eg_unpackShiftSimpleQuat@@YAXXZ  (line unknown)
   82D32498  3D60820D             lis r11,-0x7df3
   82D3249C  3D408422             lis r10,-0x7bde
   82D324A0  392B4A60             addi r9,r11,0x4a60
   82D324A4  390AB770             subi r8,r10,0x4890
-  82D324A8  13E048C7             vcmpequd v31,v0,v9
+  82D324A8  13E048C7             lvx128 vr63,0,r9
+  82D324AC  13E041C7             stvx128 vr63,0,r8
+  82D324B0  4E800020             blr
 
 ; 82D324B8  ??__ENATIVE_VERTEX_PERM@@YAXXZ  (line unknown)
   82D324B8  3D60820D             lis r11,-0x7df3
   82D324BC  3D408422             lis r10,-0x7bde
   82D324C0  392B4AB0             addi r9,r11,0x4ab0
   82D324C4  390AB650             subi r8,r10,0x49b0
-  82D324C8  13E048C7             vcmpequd v31,v0,v9
+  82D324C8  13E048C7             lvx128 vr63,0,r9
+  82D324CC  13E041C7             stvx128 vr63,0,r8
+  82D324D0  4E800020             blr

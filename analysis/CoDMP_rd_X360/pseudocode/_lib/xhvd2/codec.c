@@ -2,31 +2,150 @@
 
 // 83077C50  CodecSubmit  (line unknown)
 
-void CodecSubmit(void)
+void CodecSubmit(undefined8 param_1,ulonglong param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined4 uVar1;
+  undefined8 in_r0;
+  int iVar3;
+  undefined8 uVar2;
+  
+  iVar3 = __savegprlr_29();
+  if (iVar3 == 0) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  if ((param_3 & 0xffffffff) == 0) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  if ((param_2 & 0xffffffff) == 2) {
+    uVar1 = *(undefined4 *)(iVar3 + 4);
+  }
+  else {
+    if (1 < (param_2 & 0xffffffff)) {
+      trapWord(0x1f,in_r0,0x19);
+    }
+    uVar1 = *(undefined4 *)((int)((param_2 + 2 & 0xffffffff) << 2) + iVar3);
+  }
+  uVar2 = PacketProcessorSubmit(uVar1,param_3);
+  __restgprlr_29(uVar2);
+  return;
 }
 
 
 // 83077CC8  CodecProcess  (line unknown)
 
-void CodecProcess(void)
+void CodecProcess(undefined8 param_1,longlong param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  code *pcVar1;
+  bool bVar2;
+  int iVar3;
+  int *piVar4;
+  uint uVar5;
+  undefined8 uVar6;
+  ulonglong uVar7;
+  
+  iVar3 = __savegprlr_27();
+  uVar6 = 0;
+  piVar4 = (int *)(iVar3 + 0x10);
+  uVar5 = 0;
+  while ((piVar4[-2] == 0 || (*piVar4 != 1))) {
+    uVar5 = uVar5 + 1;
+    piVar4 = piVar4 + 1;
+    if (1 < uVar5) {
+      bVar2 = false;
+LAB_83077d1c:
+      uVar7 = param_2 - param_3;
+      if ((int)param_3 != -1) {
+        piVar4 = *(int **)(*(int *)(iVar3 + 4) + 8);
+        while (((uVar7 & 0xffffffff) != 0 && (uVar7 = uVar7 - 1, piVar4 != (int *)0x0))) {
+          *(undefined4 *)*piVar4 = 0;
+          *(undefined4 *)(*piVar4 + 4) = *(undefined4 *)(*piVar4 + 0xc);
+          piVar4 = (int *)PacketProcessorRetireContext(*(undefined4 *)(iVar3 + 4));
+        }
+      }
+      if (bVar2) {
+        pcVar1 = *(code **)(*(int *)(iVar3 + 0x18) + 8);
+        if (pcVar1 == (code *)0x0) {
+          uVar6 = 1;
+        }
+        else {
+          uVar6 = (*pcVar1)(iVar3,param_3);
+        }
+      }
+      else {
+        piVar4 = *(int **)(*(int *)(iVar3 + 4) + 8);
+        while (((param_3 & 0xffffffff) != 0 && (param_3 = param_3 - 1, piVar4 != (int *)0x0))) {
+          *(undefined4 *)*piVar4 = 0;
+          *(undefined4 *)(*piVar4 + 4) = *(undefined4 *)(*piVar4 + 0xc);
+          piVar4 = (int *)PacketProcessorRetireContext(*(undefined4 *)(iVar3 + 4));
+        }
+      }
+      __restgprlr_27(uVar6);
+      return;
+    }
+  }
+  bVar2 = true;
+  goto LAB_83077d1c;
 }
 
 
 // 83077DF8  CodecFlush  (line unknown)
 
-void CodecFlush(void)
+void CodecFlush(undefined8 param_1,ulonglong param_2,ulonglong param_3,ulonglong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_26();
+  int iVar1;
+  undefined4 *puVar2;
+  int *piVar3;
+  ulonglong uVar4;
+  
+  iVar1 = __savegprlr_26();
+  if ((param_2 & 0xffffffff) != 0) {
+    *(undefined4 *)param_2 = 0;
+  }
+  if ((param_3 & 0xffffffff) != 0) {
+    *(undefined4 *)param_3 = 0;
+  }
+  if (*(int *)(iVar1 + 4) != 0) {
+    puVar2 = *(undefined4 **)(*(int *)(iVar1 + 4) + 8);
+    if ((param_2 & 0xffffffff) == 0) {
+      while (puVar2 != (undefined4 *)0x0) {
+        *(undefined4 *)*puVar2 = 0xc0000001;
+        puVar2 = (undefined4 *)PacketProcessorRetireContext(*(undefined4 *)(iVar1 + 4));
+      }
+    }
+    else if (puVar2 != (undefined4 *)0x0) {
+      *(undefined4 *)*puVar2 = 0xc0000001;
+      *(undefined4 *)param_2 = *puVar2;
+      PacketProcessorRetireContext(*(undefined4 *)(iVar1 + 4));
+    }
+  }
+  uVar4 = 0;
+  piVar3 = (int *)(iVar1 + 8);
+  do {
+    if ((*piVar3 != 0) &&
+       (((param_3 & 0xffffffff) == 0 || ((uVar4 & 0xffffffff) == (param_4 & 0xffffffff))))) {
+      puVar2 = *(undefined4 **)(*piVar3 + 8);
+      if ((param_3 & 0xffffffff) != 0) {
+        if (puVar2 != (undefined4 *)0x0) {
+          *(undefined4 *)*puVar2 = 0xc0000001;
+          *(undefined4 *)param_3 = *puVar2;
+          PacketProcessorRetireContext
+                    (*(undefined4 *)((int)((uVar4 + 2 & 0xffffffff) << 2) + iVar1));
+        }
+        break;
+      }
+      while (puVar2 != (undefined4 *)0x0) {
+        *(undefined4 *)*puVar2 = 0xc0000001;
+        puVar2 = (undefined4 *)PacketProcessorRetireContext(*piVar3);
+      }
+    }
+    uVar4 = uVar4 + 1;
+    piVar3 = piVar3 + 1;
+  } while ((uVar4 & 0xffffffff) < 2);
+  __restgprlr_26(0);
+  return;
 }
 
 
@@ -35,7 +154,96 @@ void CodecFlush(void)
 void CodecDestroy(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  code *pcVar1;
+  int iVar2;
+  longlong lVar3;
+  int *piVar4;
+  
+  iVar2 = __savegprlr_28();
+  if (iVar2 != 0) {
+    CodecFlush(iVar2,0,0,0);
+    if (*(int *)(iVar2 + 0x18) != 0) {
+      pcVar1 = *(code **)(*(int *)(iVar2 + 0x18) + 4);
+      if (pcVar1 != (code *)0x0) {
+        (*pcVar1)(iVar2);
+      }
+      *(undefined4 *)(iVar2 + 0x18) = 0;
+    }
+    if (*(int *)(iVar2 + 4) != 0) {
+      PacketProcessorDestroy();
+      *(undefined4 *)(iVar2 + 4) = 0;
+    }
+    piVar4 = (int *)(iVar2 + 8);
+    lVar3 = 2;
+    do {
+      if (*piVar4 != 0) {
+        PacketProcessorDestroy();
+        *piVar4 = 0;
+      }
+      lVar3 = lVar3 + -1;
+      piVar4 = piVar4 + 1;
+    } while (lVar3 != 0);
+    XMemFree(iVar2,0x648a0008);
+  }
+  __restgprlr_28();
+  return;
+}
+
+
+// 83077FF0  CodecCreate  (line unknown)
+
+void CodecCreate(undefined8 param_1,ulonglong param_2,undefined8 param_3,longlong param_4,
+                undefined4 *param_5)
+
+{
+  undefined4 *puVar1;
+  undefined8 in_r0;
+  undefined4 uVar2;
+  undefined4 *puVar3;
+  uint uVar4;
+  undefined4 *puVar5;
+  longlong lVar6;
+  
+  uVar2 = __savegprlr_25();
+  if ((param_2 & 0xffffffff) == 0) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  puVar1 = (undefined4 *)param_2;
+  puVar3 = (undefined4 *)XMemAlloc(puVar1[4],0x648a0008);
+  if (puVar3 == (undefined4 *)0x0) {
+    lVar6 = -0x7ff8fff2;
+  }
+  else {
+    *puVar3 = uVar2;
+    lVar6 = PacketProcessorCreate(param_3,puVar3 + 1);
+    if (-1 < lVar6) {
+      uVar4 = 0;
+      puVar5 = puVar3 + 2;
+      do {
+        if (*(int *)param_4 != 0) {
+          lVar6 = PacketProcessorCreate(*(int *)param_4,puVar5);
+          if (lVar6 < 0) goto LAB_830780c8;
+        }
+        uVar4 = uVar4 + 1;
+        puVar5 = puVar5 + 1;
+        param_4 = param_4 + 4;
+      } while (uVar4 < 2);
+      puVar3[6] = puVar1;
+      if ((code *)*puVar1 == (code *)0x0) {
+        lVar6 = 1;
+      }
+      else {
+        lVar6 = (*(code *)*puVar1)(puVar3);
+      }
+      if (-1 < (int)lVar6) goto LAB_830780d4;
+    }
+  }
+LAB_830780c8:
+  CodecDestroy(puVar3);
+  puVar3 = (undefined4 *)0x0;
+LAB_830780d4:
+  *param_5 = puVar3;
+  __restgprlr_25(lVar6);
+  return;
 }
 

@@ -173,11 +173,75 @@ uint _serialize_bdCookieEchoChunk__MBAIPAEI_Z(int param_1,int param_2,uint param
 
 // 833EB328  ?deserialize@bdCookieEchoChunk@@MAA_NQBEIAAI@Z  (line unknown)
 
-void _deserialize_bdCookieEchoChunk__MAA_NQBEIAAI_Z(void)
+void _deserialize_bdCookieEchoChunk__MAA_NQBEIAAI_Z
+               (undefined8 param_1,undefined4 param_2,undefined4 param_3,int *param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  int iVar2;
+  char cVar3;
+  undefined8 uVar1;
+  ushort local_40;
+  byte local_3e;
+  char local_3d;
+  int local_3c;
+  int local_38;
+  int local_34;
+  uint local_30;
+  undefined4 local_2c;
+  undefined4 local_28;
+  undefined4 local_24;
+  
+  iVar2 = __savegprlr_29();
+  local_3d = 1;
+  local_38 = *param_4;
+  cVar3 = _deserialize_bdChunk__UAA_NQBEIAAI_Z(iVar2,param_2,param_3,&local_38);
+  local_3d = cVar3 != '\0';
+  local_30 = (uint)(byte)local_3d;
+  local_3e = 0;
+  if (((bool)local_3d) &&
+     (cVar3 = ___removeBasicType_E_bdBytePacker__SA_NPBXIIAAIAAE_Z
+                        (param_2,param_3,local_38,&local_38,&local_3e), cVar3 != '\0')) {
+    local_2c = 1;
+  }
+  else {
+    local_2c = 0;
+  }
+  local_3d = (char)local_2c;
+  *(uint *)(iVar2 + 0x10) = (uint)local_3e;
+  local_40 = 0;
+  if ((local_3d == '\0') ||
+     (cVar3 = ___removeBasicType_G_bdBytePacker__SA_NPBXIIAAIAAG_Z
+                        (param_2,param_3,local_38,&local_38,&local_40), cVar3 == '\0')) {
+    local_28 = 0;
+  }
+  else {
+    local_28 = 1;
+  }
+  local_3d = (char)local_28;
+  local_34 = __2bdCookie__SAPAXI_Z(0x18);
+  if (local_34 == 0) {
+    local_24 = 0;
+  }
+  else {
+    local_24 = __0bdCookie__QAA_XZ(local_34);
+  }
+  __4__bdReference_VbdCookie____QAAXPAVbdCookie___Z(iVar2 + 0x14,local_24);
+  local_3c = local_38;
+  if (local_3d != '\0') {
+    uVar1 = __C__bdReference_VbdCookie____QAAPAVbdCookie__XZ(iVar2 + 0x14);
+    cVar3 = _deserialize_bdCookie__QAA_NQBEIAAI_Z(uVar1,param_2,param_3,&local_38);
+    if ((cVar3 != '\0') && (local_38 - local_3c != (uint)local_40)) {
+      _bdLogMessage__YAXW4bdLogMessageType__QBD111I1ZZ
+                (1,0xffffffff822e6950,0xffffffff822e693c,0xffffffff822e68f8,0xffffffff822e68d8,0x70,
+                 0xffffffff822e68c0);
+      local_3d = '\0';
+    }
+  }
+  if (local_3d != '\0') {
+    *param_4 = local_38;
+  }
+  __restgprlr_29(local_3d);
+  return;
 }
 
 
@@ -241,28 +305,25 @@ int * __4__bdReference_VbdCookie____QAAABV0_ABV0__Z(int *param_1,int *param_2)
 }
 
 
-// 833EB6A8  operator=  (line unknown)
+// 833EB6A8  ??4?$bdReference@VbdCookie@@@@QAAXPAVbdCookie@@@Z  (line unknown)
 
-/* public: void __cdecl bdReference<class bdCookie>::operator=(class bdCookie *) */
-
-void __thiscall bdReference<bdCookie>::operator=(bdReference<bdCookie> *this,bdCookie *param_1)
+void __4__bdReference_VbdCookie____QAAXPAVbdCookie___Z(int *param_1,int param_2)
 
 {
   undefined4 *puVar1;
   int iVar2;
-  bdReference<bdCookie> *pbStack00000014;
-  bdCookie *pbStack0000001c;
+  int *piStack00000014;
+  int iStack0000001c;
   
-  pbStack00000014 = this;
-  pbStack0000001c = param_1;
-  if (((*(int *)this != 0) &&
-      (iVar2 = _releaseRef_bdReferencable__QAAHXZ(*(undefined4 *)this), iVar2 == 0)) &&
-     (puVar1 = *(undefined4 **)pbStack00000014, puVar1 != (undefined4 *)0x0)) {
+  piStack00000014 = param_1;
+  iStack0000001c = param_2;
+  if (((*param_1 != 0) && (iVar2 = _releaseRef_bdReferencable__QAAHXZ(*param_1), iVar2 == 0)) &&
+     (puVar1 = (undefined4 *)*piStack00000014, puVar1 != (undefined4 *)0x0)) {
     (**(code **)*puVar1)(puVar1,1);
   }
-  *(bdCookie **)pbStack00000014 = pbStack0000001c;
-  if (*(int *)pbStack00000014 != 0) {
-    _addRef_bdReferencable__QAAHXZ(*(int *)pbStack00000014);
+  *piStack00000014 = iStack0000001c;
+  if (*piStack00000014 != 0) {
+    _addRef_bdReferencable__QAAHXZ(*piStack00000014);
   }
   return;
 }

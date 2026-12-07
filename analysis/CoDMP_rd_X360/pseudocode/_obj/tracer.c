@@ -459,37 +459,35 @@ _Tracer_UpdateDrawRate__YAHW4LocalClientNum_t__TWeapon__PAUcentity_t___Z
 }
 
 
-// 82ACAC90  Tracer_FindTracer  (line unknown)
+// 82ACAC90  ?Tracer_FindTracer@@YAPAUTracerDef@@PBD@Z  (line unknown)
 
-/* struct TracerDef * __cdecl Tracer_FindTracer(char const *) */
-
-TracerDef * Tracer_FindTracer(char *param_1)
+undefined4 _Tracer_FindTracer__YAPAUTracerDef__PBD_Z(undefined4 param_1)
 
 {
   uint uVar1;
   int iVar2;
   int iVar3;
-  char *pcStack00000014;
+  undefined4 uStack00000014;
   uint local_14;
   
-  pcStack00000014 = param_1;
+  uStack00000014 = param_1;
   uVar1 = _BG_GetNumWeapons__YAIXZ();
   local_14 = 0;
   do {
     if (uVar1 <= local_14) {
-      return (TracerDef *)0x0;
+      return 0;
     }
     iVar2 = _BG_GetWeaponDef__YAPBUWeaponDef__TWeapon___Z(local_14 & 0xff);
     if ((iVar2 != 0) && (*(int *)(iVar2 + 0x910) != 0)) {
       if ((*(int *)(iVar2 + 0x910) != 0) &&
-         (iVar3 = _I_strcmp__YAHPBD0_Z(**(undefined4 **)(iVar2 + 0x910),pcStack00000014), iVar3 == 0
-         )) {
-        return *(TracerDef **)(iVar2 + 0x910);
+         (iVar3 = _I_strcmp__YAHPBD0_Z(**(undefined4 **)(iVar2 + 0x910),uStack00000014), iVar3 == 0)
+         ) {
+        return *(undefined4 *)(iVar2 + 0x910);
       }
       if ((*(int *)(iVar2 + 0x914) != 0) &&
-         (iVar3 = _I_strcmp__YAHPBD0_Z(**(undefined4 **)(iVar2 + 0x914),pcStack00000014), iVar3 == 0
-         )) {
-        return *(TracerDef **)(iVar2 + 0x914);
+         (iVar3 = _I_strcmp__YAHPBD0_Z(**(undefined4 **)(iVar2 + 0x914),uStack00000014), iVar3 == 0)
+         ) {
+        return *(undefined4 *)(iVar2 + 0x914);
       }
     }
     local_14 = local_14 + 1;

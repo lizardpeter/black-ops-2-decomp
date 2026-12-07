@@ -24,7 +24,6 @@ ulonglong png_create_struct_2(int param_1,code *param_2,undefined4 param_3)
     _Dst = malloc(_Size);
     uVar1 = (ulonglong)(int)_Dst;
     if (_Dst != (void *)0x0) {
-                    /* WARNING: Subroutine does not return */
       memset(_Dst,0,_Size);
     }
   }
@@ -32,7 +31,6 @@ ulonglong png_create_struct_2(int param_1,code *param_2,undefined4 param_3)
     local_88 = param_3;
     uVar1 = (*param_2)(auStack_7e0,_Size);
     if ((uVar1 & 0xffffffff) != 0) {
-                    /* WARNING: Subroutine does not return */
       memset((void *)uVar1,0,_Size);
     }
   }
@@ -144,16 +142,15 @@ void png_malloc_warn(int param_1)
 
 // 825C4B68  png_calloc  (line unknown)
 
-void png_calloc(undefined8 param_1,size_t param_2)
+ulonglong png_calloc(undefined8 param_1,size_t param_2)
 
 {
-  void *_Dst;
+  ulonglong uVar1;
   
-  _Dst = (void *)png_malloc();
-  if (_Dst != (void *)0x0) {
-                    /* WARNING: Subroutine does not return */
-    memset(_Dst,0,param_2);
+  uVar1 = png_malloc();
+  if ((uVar1 & 0xffffffff) != 0) {
+    memset((void *)uVar1,0,param_2);
   }
-  return;
+  return uVar1;
 }
 

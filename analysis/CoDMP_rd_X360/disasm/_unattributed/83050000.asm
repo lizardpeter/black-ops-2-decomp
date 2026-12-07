@@ -26,7 +26,6 @@ LAB_83053828:
   83056240  7D8802A6             mfspr r12,LR
   83056244  9181FFE8             stw r12,-0x18(r1)
   83056248  9421FF90             stwu r1,-0x70(r1)
-LAB_8305624c:
   8305624C  817F0068             lwz r11,0x68(r31)
   83056250  2B0B0000             cmplwi cr6,r11,0x0
   83056254  419A000C             beq cr6,0x83056260
@@ -80,6 +79,26 @@ LAB_83057500:
   83057510  8181FFE0             lwz r12,-0x20(r1)
   83057514  7D8803A6             mtspr LR,r12
   83057518  4E800020             blr
+
+; 83057AB8  FUN_83057ab8  (line unknown)
+  83057AB8  FBE1FFF8             std r31,-0x8(r1)
+  83057ABC  3BECFF40             subi r31,r12,0xc0
+  83057AC0  FB01FFF0             std r24,-0x10(r1)
+  83057AC4  7D8802A6             mfspr r12,LR
+  83057AC8  9181FFE8             stw r12,-0x18(r1)
+  83057ACC  9421FF90             stwu r1,-0x70(r1)
+  83057AD0  817F0054             lwz r11,0x54(r31)
+  83057AD4  2B0B0000             cmplwi cr6,r11,0x0
+  83057AD8  419A000C             beq cr6,0x83057ae4
+  83057ADC  80780580             lwz r3,0x580(r24)
+  83057AE0  4841B7D9             bl 0x834732b8
+LAB_83057ae4:
+  83057AE4  80210000             lwz r1,0x0(r1)
+  83057AE8  EBE1FFF8             ld r31,-0x8(r1)
+  83057AEC  EB01FFF0             ld r24,-0x10(r1)
+  83057AF0  8181FFE8             lwz r12,-0x18(r1)
+  83057AF4  7D8803A6             mtspr LR,r12
+  83057AF8  4E800020             blr
 
 ; 83058738  FUN_83058738  (line unknown)
   83058738  FBE1FFF8             std r31,-0x8(r1)

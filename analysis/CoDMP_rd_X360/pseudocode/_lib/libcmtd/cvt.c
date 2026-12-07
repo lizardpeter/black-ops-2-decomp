@@ -269,12 +269,129 @@ errno_t _cftoe_l(double *param_1,undefined1 *param_2,size_t param_3,int param_4,
 
 
 // 8313D240  _cftoe2_l  (line unknown)
+// global _outputformat 85659358 HighGlobal uint (4)
 
-void _cftoe2_l(void)
+void _cftoe2_l(undefined8 param_1,uint param_2,int param_3,int param_4,int *param_5,char param_6,
+              undefined4 param_7)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined8 in_r0;
+  undefined1 *puVar2;
+  int iVar3;
+  int *piVar4;
+  undefined8 uVar1;
+  errno_t _ExpressionError;
+  char *_Dst;
+  undefined1 *local_50;
+  int local_4c;
+  undefined1 auStack_44 [4];
+  undefined4 local_40;
+  uint local_3c;
+  uint local_38;
+  uint local_34;
+  int local_30;
+  uint local_2c;
+  rsize_t local_28;
+  
+  puVar2 = (undefined1 *)__savegprlr_29();
+  local_40 = 0;
+  __0_LocaleUpdate__QAA_PAUlocaleinfo_struct___Z(auStack_44,param_7);
+  local_3c = puVar2 == (undefined1 *)0x0 ^ 1;
+  if ((local_3c == 0) &&
+     (iVar3 = _CrtDbgReportW(2,0xffffffff822667c0,0x133,0,0xffffffff8226681c), iVar3 == 1)) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if (local_3c == 0) {
+    piVar4 = _errno();
+    *piVar4 = 0x16;
+    _invalid_parameter(0xffffffff8226681c,0xffffffff8226696c,0xffffffff822667c0,0x133,0);
+    uVar1 = 0x16;
+  }
+  else {
+    local_38 = -(uint)(param_2 != 0) & 1;
+    if ((local_38 == 0) &&
+       (iVar3 = _CrtDbgReportW(2,0xffffffff822667c0,0x134,0,0xffffffff82266788), iVar3 == 1)) {
+      trapWord(0x1f,in_r0,0x16);
+    }
+    if (local_38 == 0) {
+      piVar4 = _errno();
+      *piVar4 = 0x16;
+      _invalid_parameter(0xffffffff82266788,0xffffffff8226696c,0xffffffff822667c0,0x134,0);
+      uVar1 = 0x16;
+    }
+    else {
+      local_30 = param_3;
+      if (param_3 < 1) {
+        local_30 = 0;
+      }
+      local_34 = -(uint)(local_30 + 9U < param_2) & 1;
+      if ((local_34 == 0) &&
+         (iVar3 = _CrtDbgReportW(2,0xffffffff822667c0,0x13c,0,0xffffffff822668f8), iVar3 == 1)) {
+        trapWord(0x1f,in_r0,0x16);
+      }
+      if (local_34 == 0) {
+        piVar4 = _errno();
+        *piVar4 = 0x22;
+        _invalid_parameter(0xffffffff822668f8,0xffffffff8226696c,0xffffffff822667c0,0x13c,0);
+        uVar1 = 0x22;
+      }
+      else {
+        if (param_6 != '\0') {
+          local_2c = (uint)(0 < param_3);
+          _shift(puVar2 + (*param_5 == 0x2d),local_2c);
+        }
+        local_50 = puVar2;
+        if (*param_5 == 0x2d) {
+          *puVar2 = 0x2d;
+          local_50 = puVar2 + 1;
+        }
+        if (0 < param_3) {
+          *local_50 = local_50[1];
+          local_50 = local_50 + 1;
+          piVar4 = (int *)_GetLocaleT__LocaleUpdate__QAAPAUlocaleinfo_struct__XZ(auStack_44);
+          *local_50 = *(undefined1 *)**(undefined4 **)(*piVar4 + 0xbc);
+        }
+        _Dst = local_50 + ((uint)LZCOUNT((int)param_6) >> 5) + param_3;
+        if (param_2 == 0xffffffff) {
+          local_28 = 0xffffffff;
+        }
+        else {
+          local_28 = param_2 - ((int)_Dst - (int)puVar2);
+        }
+        _ExpressionError = strcpy_s(_Dst,local_28,"e+000");
+        _invoke_watson_if_error
+                  (_ExpressionError,
+                   L"strcpy_s(p, (sizeInBytes == (size_t)-1 ? sizeInBytes : sizeInBytes - (p - buf)), \"e+000\")"
+                   ,L"开挀昀琀漀攀㈀开氀",
+                   L"e:\\bt\\278379\\vctools\\crt\\src\\fpw32\\conv\\cvt.c",0x15f,0);
+        if (param_4 != 0) {
+          *_Dst = 'E';
+        }
+        if (*(char *)param_5[3] != '0') {
+          local_4c = param_5[1] + -1;
+          if (local_4c < 0) {
+            local_4c = -local_4c;
+            _Dst[1] = '-';
+          }
+          if (99 < local_4c) {
+            _Dst[2] = _Dst[2] + (char)(local_4c / 100);
+            local_4c = local_4c % 100;
+          }
+          if (9 < local_4c) {
+            _Dst[3] = _Dst[3] + (char)(local_4c / 10);
+            local_4c = local_4c % 10;
+          }
+          _Dst[4] = _Dst[4] + (char)local_4c;
+        }
+        if (((_outputformat & 1) != 0) && (_Dst[2] == '0')) {
+          memmove(_Dst + 2,_Dst + 3,3);
+        }
+        uVar1 = 0;
+      }
+    }
+  }
+  __restgprlr_29(uVar1);
+  return;
 }
 
 
@@ -708,7 +825,6 @@ _cftof2_l(undefined1 *param_1,int param_2,size_t param_3,int *param_4,char param
             sStack00000024 = -piStack0000002c[1];
           }
           _shift(local_30 + 1,sStack00000024);
-                    /* WARNING: Subroutine does not return */
           memset(local_30 + 1,0x30,sStack00000024);
         }
       }

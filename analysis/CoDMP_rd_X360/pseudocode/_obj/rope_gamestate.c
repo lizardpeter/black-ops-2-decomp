@@ -51,19 +51,41 @@ void _Rope_WriteGameState__YAXAAUmsg_t___Z(undefined4 param_1)
 
 
 // 82AB8F38  ?Rope_ReadGameState@@YAXAAUmsg_t@@W4LocalClientNum_t@@@Z  (line unknown)
+// global DAT_842911b8 842911b8 HighGlobal int (4)
+// global DAT_842911bc 842911bc HighGlobal int (4)
 
 /* WARNING: Removing unreachable block (ram,0x82ab8f5c) */
 
 void _Rope_ReadGameState__YAXAAUmsg_t__W4LocalClientNum_t___Z(undefined4 param_1,undefined4 param_2)
 
 {
+  undefined4 uVar1;
+  int iVar2;
   undefined4 uStack00000014;
   undefined4 uStack0000001c;
+  undefined4 local_1c;
   
   uStack00000014 = param_1;
   uStack0000001c = param_2;
   PIXBeginNamedEvent_Copy_NoVarArgs(0xffffffffffffffff,0xffffffff82103ae0);
-                    /* WARNING: Subroutine does not return */
   _PROFC_BeginEntry__YAXXZ();
+  for (local_1c = 0; local_1c < DAT_842911b8; local_1c = local_1c + 1) {
+    iVar2 = DAT_842911bc + local_1c * 0xa8;
+    if ((*(int *)(iVar2 + 4) == 8) && ((*(int *)(iVar2 + 8) == 2 || (*(int *)(iVar2 + 0x18) == 2))))
+    {
+      if (*(int *)(iVar2 + 8) == 2) {
+        uVar1 = _MSG_ReadLong__YAHPAUmsg_t___Z(uStack00000014);
+        *(undefined4 *)(iVar2 + 0xc) = uVar1;
+      }
+      if (*(int *)(iVar2 + 0x18) == 2) {
+        uVar1 = _MSG_ReadLong__YAHPAUmsg_t___Z(uStack00000014);
+        *(undefined4 *)(iVar2 + 0x1c) = uVar1;
+      }
+    }
+  }
+  _CreateRopes__YAXW4LocalClientNum_t___Z(uStack0000001c);
+  _PROFC_EndEntry__YAXXZ();
+  PIXEndNamedEvent();
+  return;
 }
 

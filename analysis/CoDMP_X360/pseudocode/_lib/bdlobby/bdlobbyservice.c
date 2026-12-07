@@ -18,362 +18,621 @@ ulonglong _writeBool_bdBitBuffer__QAA_N_N_Z(undefined8 param_1,ulonglong param_2
 
 
 // 82C158E8  operator_delete  (line unknown)
+// global m_deallocateFunc 84f16544 HighGlobal _func_void_void_ptr * (4)
 
 /* public: static void __cdecl bdLobbyConnection::operator delete(void *) */
 
 void bdLobbyConnection::operator_delete(void *param_1)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29(param_1);
+  void *pvVar1;
+  
+  pvVar1 = (void *)__savegprlr_29(param_1);
+  if (bdMemory::m_deallocateFunc != (_func_void_void_ptr *)0x0) {
+    bdMutex::lock(&g_MemoryThreadLock);
+    (*bdMemory::m_deallocateFunc)(pvVar1);
+    bdMutex::unlock(&g_MemoryThreadLock);
+  }
+  __restgprlr_29();
+  return;
 }
 
 
 // 82C158F0  operator_delete  (line unknown)
+// global m_deallocateFunc 84f16544 HighGlobal _func_void_void_ptr * (4)
 
 /* public: static void __cdecl bdAntiCheatChallenges::operator delete(void *) */
 
 void bdAntiCheatChallenges::operator_delete(void *param_1)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29(param_1);
+  void *pvVar1;
+  
+  pvVar1 = (void *)__savegprlr_29(param_1);
+  if (bdMemory::m_deallocateFunc != (_func_void_void_ptr *)0x0) {
+    bdMutex::lock(&g_MemoryThreadLock);
+    (*bdMemory::m_deallocateFunc)(pvVar1);
+    bdMutex::unlock(&g_MemoryThreadLock);
+  }
+  __restgprlr_29();
+  return;
 }
 
 
 // 82C158F8  operator_delete  (line unknown)
+// global m_deallocateFunc 84f16544 HighGlobal _func_void_void_ptr * (4)
 
 /* public: static void __cdecl bdAntiCheat::operator delete(void *) */
 
 void bdAntiCheat::operator_delete(void *param_1)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29(param_1);
+  void *pvVar1;
+  
+  pvVar1 = (void *)__savegprlr_29(param_1);
+  if (bdMemory::m_deallocateFunc != (_func_void_void_ptr *)0x0) {
+    bdMutex::lock(&g_MemoryThreadLock);
+    (*bdMemory::m_deallocateFunc)(pvVar1);
+    bdMutex::unlock(&g_MemoryThreadLock);
+  }
+  __restgprlr_29();
+  return;
 }
 
 
 // 82C15900  operator_delete  (line unknown)
+// global m_deallocateFunc 84f16544 HighGlobal _func_void_void_ptr * (4)
 
 /* public: static void __cdecl bdRemoteTaskManager::operator delete(void *) */
 
 void bdRemoteTaskManager::operator_delete(void *param_1)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29(param_1);
+  void *pvVar1;
+  
+  pvVar1 = (void *)__savegprlr_29(param_1);
+  if (bdMemory::m_deallocateFunc != (_func_void_void_ptr *)0x0) {
+    bdMutex::lock(&g_MemoryThreadLock);
+    (*bdMemory::m_deallocateFunc)(pvVar1);
+    bdMutex::unlock(&g_MemoryThreadLock);
+  }
+  __restgprlr_29();
+  return;
 }
 
 
 // 82C15908  operator_delete  (line unknown)
+// global m_deallocateFunc 84f16544 HighGlobal _func_void_void_ptr * (4)
 
 /* public: static void __cdecl bdMatchMaking::operator delete(void *) */
 
 void bdMatchMaking::operator_delete(void *param_1)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29(param_1);
+  void *pvVar1;
+  
+  pvVar1 = (void *)__savegprlr_29(param_1);
+  if (bdMemory::m_deallocateFunc != (_func_void_void_ptr *)0x0) {
+    bdMutex::lock(&g_MemoryThreadLock);
+    (*bdMemory::m_deallocateFunc)(pvVar1);
+    bdMutex::unlock(&g_MemoryThreadLock);
+  }
+  __restgprlr_29();
+  return;
 }
 
 
 // 82C15910  operator_delete  (line unknown)
+// global m_deallocateFunc 84f16544 HighGlobal _func_void_void_ptr * (4)
 
 /* public: static void __cdecl bdStats::operator delete(void *) */
 
 void bdStats::operator_delete(void *param_1)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29(param_1);
+  void *pvVar1;
+  
+  pvVar1 = (void *)__savegprlr_29(param_1);
+  if (bdMemory::m_deallocateFunc != (_func_void_void_ptr *)0x0) {
+    bdMutex::lock(&g_MemoryThreadLock);
+    (*bdMemory::m_deallocateFunc)(pvVar1);
+    bdMutex::unlock(&g_MemoryThreadLock);
+  }
+  __restgprlr_29();
+  return;
 }
 
 
 // 82C15918  operator_delete  (line unknown)
+// global m_deallocateFunc 84f16544 HighGlobal _func_void_void_ptr * (4)
 
 /* public: static void __cdecl bdProfiles::operator delete(void *) */
 
 void bdProfiles::operator_delete(void *param_1)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29(param_1);
+  void *pvVar1;
+  
+  pvVar1 = (void *)__savegprlr_29(param_1);
+  if (bdMemory::m_deallocateFunc != (_func_void_void_ptr *)0x0) {
+    bdMutex::lock(&g_MemoryThreadLock);
+    (*bdMemory::m_deallocateFunc)(pvVar1);
+    bdMutex::unlock(&g_MemoryThreadLock);
+  }
+  __restgprlr_29();
+  return;
 }
 
 
 // 82C15920  operator_delete  (line unknown)
+// global m_deallocateFunc 84f16544 HighGlobal _func_void_void_ptr * (4)
 
 /* public: static void __cdecl bdTeams::operator delete(void *) */
 
 void bdTeams::operator_delete(void *param_1)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29(param_1);
+  void *pvVar1;
+  
+  pvVar1 = (void *)__savegprlr_29(param_1);
+  if (bdMemory::m_deallocateFunc != (_func_void_void_ptr *)0x0) {
+    bdMutex::lock(&g_MemoryThreadLock);
+    (*bdMemory::m_deallocateFunc)(pvVar1);
+    bdMutex::unlock(&g_MemoryThreadLock);
+  }
+  __restgprlr_29();
+  return;
 }
 
 
 // 82C15928  operator_delete  (line unknown)
+// global m_deallocateFunc 84f16544 HighGlobal _func_void_void_ptr * (4)
 
 /* public: static void __cdecl bdStorage::operator delete(void *) */
 
 void bdStorage::operator_delete(void *param_1)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29(param_1);
+  void *pvVar1;
+  
+  pvVar1 = (void *)__savegprlr_29(param_1);
+  if (bdMemory::m_deallocateFunc != (_func_void_void_ptr *)0x0) {
+    bdMutex::lock(&g_MemoryThreadLock);
+    (*bdMemory::m_deallocateFunc)(pvVar1);
+    bdMutex::unlock(&g_MemoryThreadLock);
+  }
+  __restgprlr_29();
+  return;
 }
 
 
 // 82C15930  operator_delete  (line unknown)
+// global m_deallocateFunc 84f16544 HighGlobal _func_void_void_ptr * (4)
 
 /* public: static void __cdecl bdTitleUtilities::operator delete(void *) */
 
 void bdTitleUtilities::operator_delete(void *param_1)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29(param_1);
+  void *pvVar1;
+  
+  pvVar1 = (void *)__savegprlr_29(param_1);
+  if (bdMemory::m_deallocateFunc != (_func_void_void_ptr *)0x0) {
+    bdMutex::lock(&g_MemoryThreadLock);
+    (*bdMemory::m_deallocateFunc)(pvVar1);
+    bdMutex::unlock(&g_MemoryThreadLock);
+  }
+  __restgprlr_29();
+  return;
 }
 
 
 // 82C15938  operator_delete  (line unknown)
+// global m_deallocateFunc 84f16544 HighGlobal _func_void_void_ptr * (4)
 
 /* public: static void __cdecl bdEventLog::operator delete(void *) */
 
 void bdEventLog::operator_delete(void *param_1)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29(param_1);
+  void *pvVar1;
+  
+  pvVar1 = (void *)__savegprlr_29(param_1);
+  if (bdMemory::m_deallocateFunc != (_func_void_void_ptr *)0x0) {
+    bdMutex::lock(&g_MemoryThreadLock);
+    (*bdMemory::m_deallocateFunc)(pvVar1);
+    bdMutex::unlock(&g_MemoryThreadLock);
+  }
+  __restgprlr_29();
+  return;
 }
 
 
 // 82C15940  operator_delete  (line unknown)
+// global m_deallocateFunc 84f16544 HighGlobal _func_void_void_ptr * (4)
 
 /* public: static void __cdecl bdKeyArchive::operator delete(void *) */
 
 void bdKeyArchive::operator_delete(void *param_1)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29(param_1);
+  void *pvVar1;
+  
+  pvVar1 = (void *)__savegprlr_29(param_1);
+  if (bdMemory::m_deallocateFunc != (_func_void_void_ptr *)0x0) {
+    bdMutex::lock(&g_MemoryThreadLock);
+    (*bdMemory::m_deallocateFunc)(pvVar1);
+    bdMutex::unlock(&g_MemoryThreadLock);
+  }
+  __restgprlr_29();
+  return;
 }
 
 
 // 82C15948  operator_delete  (line unknown)
+// global m_deallocateFunc 84f16544 HighGlobal _func_void_void_ptr * (4)
 
 /* public: static void __cdecl bdMessaging::operator delete(void *) */
 
 void bdMessaging::operator_delete(void *param_1)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29(param_1);
+  void *pvVar1;
+  
+  pvVar1 = (void *)__savegprlr_29(param_1);
+  if (bdMemory::m_deallocateFunc != (_func_void_void_ptr *)0x0) {
+    bdMutex::lock(&g_MemoryThreadLock);
+    (*bdMemory::m_deallocateFunc)(pvVar1);
+    bdMutex::unlock(&g_MemoryThreadLock);
+  }
+  __restgprlr_29();
+  return;
 }
 
 
 // 82C15950  operator_delete  (line unknown)
+// global m_deallocateFunc 84f16544 HighGlobal _func_void_void_ptr * (4)
 
 /* public: static void __cdecl bdCounter::operator delete(void *) */
 
 void bdCounter::operator_delete(void *param_1)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29(param_1);
+  void *pvVar1;
+  
+  pvVar1 = (void *)__savegprlr_29(param_1);
+  if (bdMemory::m_deallocateFunc != (_func_void_void_ptr *)0x0) {
+    bdMutex::lock(&g_MemoryThreadLock);
+    (*bdMemory::m_deallocateFunc)(pvVar1);
+    bdMutex::unlock(&g_MemoryThreadLock);
+  }
+  __restgprlr_29();
+  return;
 }
 
 
 // 82C15958  operator_delete  (line unknown)
+// global m_deallocateFunc 84f16544 HighGlobal _func_void_void_ptr * (4)
 
 /* public: static void __cdecl bdGroup::operator delete(void *) */
 
 void bdGroup::operator_delete(void *param_1)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29(param_1);
+  void *pvVar1;
+  
+  pvVar1 = (void *)__savegprlr_29(param_1);
+  if (bdMemory::m_deallocateFunc != (_func_void_void_ptr *)0x0) {
+    bdMutex::lock(&g_MemoryThreadLock);
+    (*bdMemory::m_deallocateFunc)(pvVar1);
+    bdMutex::unlock(&g_MemoryThreadLock);
+  }
+  __restgprlr_29();
+  return;
 }
 
 
 // 82C15960  operator_delete  (line unknown)
+// global m_deallocateFunc 84f16544 HighGlobal _func_void_void_ptr * (4)
 
 /* public: static void __cdecl bdTags::operator delete(void *) */
 
 void bdTags::operator_delete(void *param_1)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29(param_1);
+  void *pvVar1;
+  
+  pvVar1 = (void *)__savegprlr_29(param_1);
+  if (bdMemory::m_deallocateFunc != (_func_void_void_ptr *)0x0) {
+    bdMutex::lock(&g_MemoryThreadLock);
+    (*bdMemory::m_deallocateFunc)(pvVar1);
+    bdMutex::unlock(&g_MemoryThreadLock);
+  }
+  __restgprlr_29();
+  return;
 }
 
 
 // 82C15968  operator_delete  (line unknown)
+// global m_deallocateFunc 84f16544 HighGlobal _func_void_void_ptr * (4)
 
 /* public: static void __cdecl bdLSPEnumerator::operator delete(void *) */
 
 void bdLSPEnumerator::operator_delete(void *param_1)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29(param_1);
+  void *pvVar1;
+  
+  pvVar1 = (void *)__savegprlr_29(param_1);
+  if (bdMemory::m_deallocateFunc != (_func_void_void_ptr *)0x0) {
+    bdMutex::lock(&g_MemoryThreadLock);
+    (*bdMemory::m_deallocateFunc)(pvVar1);
+    bdMutex::unlock(&g_MemoryThreadLock);
+  }
+  __restgprlr_29();
+  return;
 }
 
 
 // 82C15970  operator_delete  (line unknown)
+// global m_deallocateFunc 84f16544 HighGlobal _func_void_void_ptr * (4)
 
 /* public: static void __cdecl bdContentStreaming::operator delete(void *) */
 
 void bdContentStreaming::operator_delete(void *param_1)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29(param_1);
+  void *pvVar1;
+  
+  pvVar1 = (void *)__savegprlr_29(param_1);
+  if (bdMemory::m_deallocateFunc != (_func_void_void_ptr *)0x0) {
+    bdMutex::lock(&g_MemoryThreadLock);
+    (*bdMemory::m_deallocateFunc)(pvVar1);
+    bdMutex::unlock(&g_MemoryThreadLock);
+  }
+  __restgprlr_29();
+  return;
 }
 
 
 // 82C15978  operator_delete  (line unknown)
+// global m_deallocateFunc 84f16544 HighGlobal _func_void_void_ptr * (4)
 
 /* public: static void __cdecl bdPooledStorage::operator delete(void *) */
 
 void bdPooledStorage::operator_delete(void *param_1)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29(param_1);
+  void *pvVar1;
+  
+  pvVar1 = (void *)__savegprlr_29(param_1);
+  if (bdMemory::m_deallocateFunc != (_func_void_void_ptr *)0x0) {
+    bdMutex::lock(&g_MemoryThreadLock);
+    (*bdMemory::m_deallocateFunc)(pvVar1);
+    bdMutex::unlock(&g_MemoryThreadLock);
+  }
+  __restgprlr_29();
+  return;
 }
 
 
 // 82C15980  operator_delete  (line unknown)
+// global m_deallocateFunc 84f16544 HighGlobal _func_void_void_ptr * (4)
 
 /* public: static void __cdecl bdVoteRank::operator delete(void *) */
 
 void bdVoteRank::operator_delete(void *param_1)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29(param_1);
+  void *pvVar1;
+  
+  pvVar1 = (void *)__savegprlr_29(param_1);
+  if (bdMemory::m_deallocateFunc != (_func_void_void_ptr *)0x0) {
+    bdMutex::lock(&g_MemoryThreadLock);
+    (*bdMemory::m_deallocateFunc)(pvVar1);
+    bdMutex::unlock(&g_MemoryThreadLock);
+  }
+  __restgprlr_29();
+  return;
 }
 
 
 // 82C15988  operator_delete  (line unknown)
+// global m_deallocateFunc 84f16544 HighGlobal _func_void_void_ptr * (4)
 
 /* public: static void __cdecl bdTwitch::operator delete(void *) */
 
 void bdTwitch::operator_delete(void *param_1)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29(param_1);
+  void *pvVar1;
+  
+  pvVar1 = (void *)__savegprlr_29(param_1);
+  if (bdMemory::m_deallocateFunc != (_func_void_void_ptr *)0x0) {
+    bdMutex::lock(&g_MemoryThreadLock);
+    (*bdMemory::m_deallocateFunc)(pvVar1);
+    bdMutex::unlock(&g_MemoryThreadLock);
+  }
+  __restgprlr_29();
+  return;
 }
 
 
 // 82C15990  operator_delete  (line unknown)
+// global m_deallocateFunc 84f16544 HighGlobal _func_void_void_ptr * (4)
 
 /* public: static void __cdecl bdYouTube::operator delete(void *) */
 
 void bdYouTube::operator_delete(void *param_1)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29(param_1);
+  void *pvVar1;
+  
+  pvVar1 = (void *)__savegprlr_29(param_1);
+  if (bdMemory::m_deallocateFunc != (_func_void_void_ptr *)0x0) {
+    bdMutex::lock(&g_MemoryThreadLock);
+    (*bdMemory::m_deallocateFunc)(pvVar1);
+    bdMutex::unlock(&g_MemoryThreadLock);
+  }
+  __restgprlr_29();
+  return;
 }
 
 
 // 82C15998  operator_delete  (line unknown)
+// global m_deallocateFunc 84f16544 HighGlobal _func_void_void_ptr * (4)
 
 /* public: static void __cdecl bdTwitter::operator delete(void *) */
 
 void bdTwitter::operator_delete(void *param_1)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29(param_1);
+  void *pvVar1;
+  
+  pvVar1 = (void *)__savegprlr_29(param_1);
+  if (bdMemory::m_deallocateFunc != (_func_void_void_ptr *)0x0) {
+    bdMutex::lock(&g_MemoryThreadLock);
+    (*bdMemory::m_deallocateFunc)(pvVar1);
+    bdMutex::unlock(&g_MemoryThreadLock);
+  }
+  __restgprlr_29();
+  return;
 }
 
 
 // 82C159A0  operator_delete  (line unknown)
+// global m_deallocateFunc 84f16544 HighGlobal _func_void_void_ptr * (4)
 
 /* public: static void __cdecl bdFacebook::operator delete(void *) */
 
 void bdFacebook::operator_delete(void *param_1)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29(param_1);
+  void *pvVar1;
+  
+  pvVar1 = (void *)__savegprlr_29(param_1);
+  if (bdMemory::m_deallocateFunc != (_func_void_void_ptr *)0x0) {
+    bdMutex::lock(&g_MemoryThreadLock);
+    (*bdMemory::m_deallocateFunc)(pvVar1);
+    bdMutex::unlock(&g_MemoryThreadLock);
+  }
+  __restgprlr_29();
+  return;
 }
 
 
 // 82C159A8  operator_delete  (line unknown)
+// global m_deallocateFunc 84f16544 HighGlobal _func_void_void_ptr * (4)
 
 /* public: static void __cdecl bdDML::operator delete(void *) */
 
 void bdDML::operator_delete(void *param_1)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29(param_1);
+  void *pvVar1;
+  
+  pvVar1 = (void *)__savegprlr_29(param_1);
+  if (bdMemory::m_deallocateFunc != (_func_void_void_ptr *)0x0) {
+    bdMutex::lock(&g_MemoryThreadLock);
+    (*bdMemory::m_deallocateFunc)(pvVar1);
+    bdMutex::unlock(&g_MemoryThreadLock);
+  }
+  __restgprlr_29();
+  return;
 }
 
 
 // 82C159B0  operator_delete  (line unknown)
+// global m_deallocateFunc 84f16544 HighGlobal _func_void_void_ptr * (4)
 
 /* public: static void __cdecl bdUCD::operator delete(void *) */
 
 void bdUCD::operator_delete(void *param_1)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29(param_1);
+  void *pvVar1;
+  
+  pvVar1 = (void *)__savegprlr_29(param_1);
+  if (bdMemory::m_deallocateFunc != (_func_void_void_ptr *)0x0) {
+    bdMutex::lock(&g_MemoryThreadLock);
+    (*bdMemory::m_deallocateFunc)(pvVar1);
+    bdMutex::unlock(&g_MemoryThreadLock);
+  }
+  __restgprlr_29();
+  return;
 }
 
 
 // 82C159B8  operator_delete  (line unknown)
+// global m_deallocateFunc 84f16544 HighGlobal _func_void_void_ptr * (4)
 
 /* public: static void __cdecl bdRichPresenceService::operator delete(void *) */
 
 void bdRichPresenceService::operator_delete(void *param_1)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29(param_1);
+  void *pvVar1;
+  
+  pvVar1 = (void *)__savegprlr_29(param_1);
+  if (bdMemory::m_deallocateFunc != (_func_void_void_ptr *)0x0) {
+    bdMutex::lock(&g_MemoryThreadLock);
+    (*bdMemory::m_deallocateFunc)(pvVar1);
+    bdMutex::unlock(&g_MemoryThreadLock);
+  }
+  __restgprlr_29();
+  return;
 }
 
 
 // 82C159C0  operator_delete  (line unknown)
+// global m_deallocateFunc 84f16544 HighGlobal _func_void_void_ptr * (4)
 
 /* public: static void __cdecl bdSubscription::operator delete(void *) */
 
 void bdSubscription::operator_delete(void *param_1)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29(param_1);
+  void *pvVar1;
+  
+  pvVar1 = (void *)__savegprlr_29(param_1);
+  if (bdMemory::m_deallocateFunc != (_func_void_void_ptr *)0x0) {
+    bdMutex::lock(&g_MemoryThreadLock);
+    (*bdMemory::m_deallocateFunc)(pvVar1);
+    bdMutex::unlock(&g_MemoryThreadLock);
+  }
+  __restgprlr_29();
+  return;
 }
 
 
 // 82C159C8  operator_delete  (line unknown)
+// global m_deallocateFunc 84f16544 HighGlobal _func_void_void_ptr * (4)
 
 /* public: static void __cdecl bdLeague::operator delete(void *) */
 
 void bdLeague::operator_delete(void *param_1)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29(param_1);
+  void *pvVar1;
+  
+  pvVar1 = (void *)__savegprlr_29(param_1);
+  if (bdMemory::m_deallocateFunc != (_func_void_void_ptr *)0x0) {
+    bdMutex::lock(&g_MemoryThreadLock);
+    (*bdMemory::m_deallocateFunc)(pvVar1);
+    bdMutex::unlock(&g_MemoryThreadLock);
+  }
+  __restgprlr_29();
+  return;
 }
 
 
-// 82C159D0  registerEventHandler  (line unknown)
+// 82C159D0  ?registerEventHandler@bdLobbyService@@QAAXPAVbdLobbyEventHandler@@@Z  (line unknown)
 
-/* public: void __cdecl bdLobbyService::registerEventHandler(class bdLobbyEventHandler *) */
-
-void __thiscall
-bdLobbyService::registerEventHandler(bdLobbyService *this,bdLobbyEventHandler *param_1)
+void _registerEventHandler_bdLobbyService__QAAXPAVbdLobbyEventHandler___Z
+               (int param_1,undefined4 param_2)
 
 {
-  *(bdLobbyEventHandler **)(this + 0xa8) = param_1;
+  *(undefined4 *)(param_1 + 0xa8) = param_2;
   return;
 }
 
@@ -470,32 +729,30 @@ void __4__bdReference_VbdLobbyConnection____QAAXPAVbdLobbyConnection___Z
 }
 
 
-// 82C15B28  bdByteBuffer  (line unknown)
+// 82C15B28  ??0bdByteBuffer@@QAA@I_N@Z  (line unknown)
 
-/* public: __cdecl bdByteBuffer::bdByteBuffer(unsigned int,bool) */
-
-bdByteBuffer * __thiscall bdByteBuffer::bdByteBuffer(bdByteBuffer *this,uint param_1,bool param_2)
+undefined4 * __0bdByteBuffer__QAA_I_N_Z(undefined4 *param_1,undefined8 param_2,undefined1 param_3)
 
 {
   undefined4 uVar1;
-  bdByteBuffer *pbStack00000014;
+  undefined4 *puStack00000014;
   
-  *(undefined4 *)(this + 4) = 0;
-  *(uint *)(this + 8) = param_1;
-  this[0x18] = (bdByteBuffer)param_2;
-  this[0x19] = (bdByteBuffer)param_2;
-  *(undefined4 *)(this + 0xc) = 0;
-  *(undefined ***)this = &_vftable_;
-  this[0x1a] = (bdByteBuffer)0x0;
-  if (param_1 != 0) {
-    pbStack00000014 = this;
-    uVar1 = _allocate_bdMemory__SAPAXI_Z(param_1);
-    *(undefined4 *)(this + 0xc) = uVar1;
-    this[0x1a] = (bdByteBuffer)0x1;
+  param_1[1] = 0;
+  param_1[2] = (int)param_2;
+  *(undefined1 *)(param_1 + 6) = param_3;
+  *(undefined1 *)((int)param_1 + 0x19) = param_3;
+  param_1[3] = 0;
+  *param_1 = &bdByteBuffer::_vftable_;
+  *(undefined1 *)((int)param_1 + 0x1a) = 0;
+  if ((int)param_2 != 0) {
+    puStack00000014 = param_1;
+    uVar1 = _allocate_bdMemory__SAPAXI_Z(param_2);
+    param_1[3] = uVar1;
+    *(undefined1 *)((int)param_1 + 0x1a) = 1;
   }
-  *(undefined4 *)(this + 0x14) = *(undefined4 *)(this + 0xc);
-  *(undefined4 *)(this + 0x10) = *(undefined4 *)(this + 0xc);
-  return this;
+  param_1[5] = param_1[3];
+  param_1[4] = param_1[3];
+  return param_1;
 }
 
 
@@ -823,35 +1080,33 @@ void __unwind_89760(void)
 }
 
 
-// 82C16108  getKeyArchive  (line unknown)
+// 82C16108  ?getKeyArchive@bdLobbyService@@QAAPAVbdKeyArchive@@XZ  (line unknown)
 
-/* public: class bdKeyArchive * __cdecl bdLobbyService::getKeyArchive(void) */
-
-bdKeyArchive * __thiscall bdLobbyService::getKeyArchive(bdLobbyService *this)
+undefined4 _getKeyArchive_bdLobbyService__QAAPAVbdKeyArchive__XZ(int param_1)
 
 {
-  int iVar1;
-  bdKeyArchive *pbVar2;
+  int iVar2;
+  ulonglong uVar1;
   undefined4 uVar3;
   
-  iVar1 = _getStatus_bdLobbyService__QAA_AW4Status_bdLobbyConnection__XZ();
-  if (iVar1 == 2) {
-    if (*(int *)(this + 0x30) == 0) {
-      pbVar2 = (bdKeyArchive *)_allocate_bdMemory__SAPAXI_Z(4);
-      if (pbVar2 == (bdKeyArchive *)0x0) {
+  iVar2 = _getStatus_bdLobbyService__QAA_AW4Status_bdLobbyConnection__XZ();
+  if (iVar2 == 2) {
+    if (*(int *)(param_1 + 0x30) == 0) {
+      uVar1 = _allocate_bdMemory__SAPAXI_Z(4);
+      if ((uVar1 & 0xffffffff) == 0) {
         uVar3 = 0;
       }
       else {
-        uVar3 = bdKeyArchive::bdKeyArchive(pbVar2,*(bdRemoteTaskManager **)(this + 4));
+        uVar3 = __0bdKeyArchive__IAA_QAVbdRemoteTaskManager___Z(uVar1,*(undefined4 *)(param_1 + 4));
       }
-      *(undefined4 *)(this + 0x30) = uVar3;
+      *(undefined4 *)(param_1 + 0x30) = uVar3;
     }
-    pbVar2 = *(bdKeyArchive **)(this + 0x30);
+    uVar3 = *(undefined4 *)(param_1 + 0x30);
   }
   else {
-    pbVar2 = (bdKeyArchive *)0x0;
+    uVar3 = 0;
   }
-  return pbVar2;
+  return uVar3;
 }
 
 
@@ -867,35 +1122,33 @@ void __unwind_89783(void)
 }
 
 
-// 82C161B8  getCounter  (line unknown)
+// 82C161B8  ?getCounter@bdLobbyService@@QAAPAVbdCounter@@XZ  (line unknown)
 
-/* public: class bdCounter * __cdecl bdLobbyService::getCounter(void) */
-
-bdCounter * __thiscall bdLobbyService::getCounter(bdLobbyService *this)
+undefined4 _getCounter_bdLobbyService__QAAPAVbdCounter__XZ(int param_1)
 
 {
-  int iVar1;
-  bdCounter *pbVar2;
+  int iVar2;
+  ulonglong uVar1;
   undefined4 uVar3;
   
-  iVar1 = _getStatus_bdLobbyService__QAA_AW4Status_bdLobbyConnection__XZ();
-  if (iVar1 == 2) {
-    if (*(int *)(this + 0x34) == 0) {
-      pbVar2 = (bdCounter *)_allocate_bdMemory__SAPAXI_Z(4);
-      if (pbVar2 == (bdCounter *)0x0) {
+  iVar2 = _getStatus_bdLobbyService__QAA_AW4Status_bdLobbyConnection__XZ();
+  if (iVar2 == 2) {
+    if (*(int *)(param_1 + 0x34) == 0) {
+      uVar1 = _allocate_bdMemory__SAPAXI_Z(4);
+      if ((uVar1 & 0xffffffff) == 0) {
         uVar3 = 0;
       }
       else {
-        uVar3 = bdCounter::bdCounter(pbVar2,*(bdRemoteTaskManager **)(this + 4));
+        uVar3 = __0bdCounter__QAA_QAVbdRemoteTaskManager___Z(uVar1,*(undefined4 *)(param_1 + 4));
       }
-      *(undefined4 *)(this + 0x34) = uVar3;
+      *(undefined4 *)(param_1 + 0x34) = uVar3;
     }
-    pbVar2 = *(bdCounter **)(this + 0x34);
+    uVar3 = *(undefined4 *)(param_1 + 0x34);
   }
   else {
-    pbVar2 = (bdCounter *)0x0;
+    uVar3 = 0;
   }
-  return pbVar2;
+  return uVar3;
 }
 
 
@@ -1087,35 +1340,33 @@ void __unwind_89895(void)
 }
 
 
-// 82C16548  getTags  (line unknown)
+// 82C16548  ?getTags@bdLobbyService@@QAAPAVbdTags@@XZ  (line unknown)
 
-/* public: class bdTags * __cdecl bdLobbyService::getTags(void) */
-
-bdTags * __thiscall bdLobbyService::getTags(bdLobbyService *this)
+undefined4 _getTags_bdLobbyService__QAAPAVbdTags__XZ(int param_1)
 
 {
-  int iVar1;
-  bdTags *pbVar2;
+  int iVar2;
+  ulonglong uVar1;
   undefined4 uVar3;
   
-  iVar1 = _getStatus_bdLobbyService__QAA_AW4Status_bdLobbyConnection__XZ();
-  if (iVar1 == 2) {
-    if (*(int *)(this + 0x48) == 0) {
-      pbVar2 = (bdTags *)_allocate_bdMemory__SAPAXI_Z(4);
-      if (pbVar2 == (bdTags *)0x0) {
+  iVar2 = _getStatus_bdLobbyService__QAA_AW4Status_bdLobbyConnection__XZ();
+  if (iVar2 == 2) {
+    if (*(int *)(param_1 + 0x48) == 0) {
+      uVar1 = _allocate_bdMemory__SAPAXI_Z(4);
+      if ((uVar1 & 0xffffffff) == 0) {
         uVar3 = 0;
       }
       else {
-        uVar3 = bdTags::bdTags(pbVar2,*(bdRemoteTaskManager **)(this + 4));
+        uVar3 = __0bdTags__IAA_QAVbdRemoteTaskManager___Z(uVar1,*(undefined4 *)(param_1 + 4));
       }
-      *(undefined4 *)(this + 0x48) = uVar3;
+      *(undefined4 *)(param_1 + 0x48) = uVar3;
     }
-    pbVar2 = *(bdTags **)(this + 0x48);
+    uVar3 = *(undefined4 *)(param_1 + 0x48);
   }
   else {
-    pbVar2 = (bdTags *)0x0;
+    uVar3 = 0;
   }
-  return pbVar2;
+  return uVar3;
 }
 
 
@@ -1461,36 +1712,34 @@ void __unwind_90149(void)
 }
 
 
-// 82C16B98  getRichPresence  (line unknown)
+// 82C16B98  ?getRichPresence@bdLobbyService@@QAAPAVbdRichPresenceService@@XZ  (line unknown)
 
-/* public: class bdRichPresenceService * __cdecl bdLobbyService::getRichPresence(void) */
-
-bdRichPresenceService * __thiscall bdLobbyService::getRichPresence(bdLobbyService *this)
+undefined4 _getRichPresence_bdLobbyService__QAAPAVbdRichPresenceService__XZ(int param_1)
 
 {
-  int iVar1;
-  bdRichPresenceService *pbVar2;
+  int iVar2;
+  ulonglong uVar1;
   undefined4 uVar3;
   
-  iVar1 = _getStatus_bdLobbyService__QAA_AW4Status_bdLobbyConnection__XZ();
-  if (iVar1 == 2) {
-    if (*(int *)(this + 0x74) == 0) {
-      pbVar2 = (bdRichPresenceService *)_allocate_bdMemory__SAPAXI_Z(4);
-      if (pbVar2 == (bdRichPresenceService *)0x0) {
+  iVar2 = _getStatus_bdLobbyService__QAA_AW4Status_bdLobbyConnection__XZ();
+  if (iVar2 == 2) {
+    if (*(int *)(param_1 + 0x74) == 0) {
+      uVar1 = _allocate_bdMemory__SAPAXI_Z(4);
+      if ((uVar1 & 0xffffffff) == 0) {
         uVar3 = 0;
       }
       else {
-        uVar3 = bdRichPresenceService::bdRichPresenceService
-                          (pbVar2,*(bdRemoteTaskManager **)(this + 4));
+        uVar3 = __0bdRichPresenceService__QAA_QAVbdRemoteTaskManager___Z
+                          (uVar1,*(undefined4 *)(param_1 + 4));
       }
-      *(undefined4 *)(this + 0x74) = uVar3;
+      *(undefined4 *)(param_1 + 0x74) = uVar3;
     }
-    pbVar2 = *(bdRichPresenceService **)(this + 0x74);
+    uVar3 = *(undefined4 *)(param_1 + 0x74);
   }
   else {
-    pbVar2 = (bdRichPresenceService *)0x0;
+    uVar3 = 0;
   }
-  return pbVar2;
+  return uVar3;
 }
 
 
@@ -1591,15 +1840,64 @@ void __unwind_90347(void)
 }
 
 
-// 82C16DA8  bdLobbyService  (line unknown)
+// 82C16DA8  ??0bdLobbyService@@QAA@XZ  (line unknown)
 
-/* public: __cdecl bdLobbyService::bdLobbyService(void) */
-
-void __thiscall bdLobbyService::bdLobbyService(bdLobbyService *this)
+void __0bdLobbyService__QAA_XZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28(this);
+  undefined4 *puVar1;
+  
+  puVar1 = (undefined4 *)__savegprlr_28();
+  __0bdLobbyConnectionListener__QAA_XZ();
+  puVar1[1] = 0;
+  *puVar1 = &bdLobbyService::_vftable_;
+  puVar1[2] = 0;
+  puVar1[3] = 0;
+  puVar1[4] = 0;
+  puVar1[5] = 0;
+  puVar1[6] = 0;
+  puVar1[7] = 0;
+  puVar1[8] = 0;
+  puVar1[9] = 0;
+  puVar1[10] = 0;
+  puVar1[0xb] = 0;
+  puVar1[0xc] = 0;
+  puVar1[0xd] = 0;
+  puVar1[0xe] = 0;
+  puVar1[0xf] = 0;
+  puVar1[0x10] = 0;
+  puVar1[0x11] = 0;
+  puVar1[0x12] = 0;
+  puVar1[0x13] = 0;
+  puVar1[0x14] = 0;
+  puVar1[0x15] = 0;
+  puVar1[0x16] = 0;
+  puVar1[0x17] = 0;
+  puVar1[0x18] = 0;
+  puVar1[0x19] = 0;
+  puVar1[0x1a] = 0;
+  puVar1[0x1b] = 0;
+  puVar1[0x1c] = 0;
+  puVar1[0x1d] = 0;
+  puVar1[0x1e] = 0;
+  puVar1[0x1f] = 0;
+  puVar1[0x20] = 0;
+  puVar1[0x21] = 0;
+  puVar1[0x22] = 0;
+  puVar1[0x23] = 0;
+  __0bdAddr__QAA_XZ(puVar1 + 0x26);
+  *(undefined1 *)(puVar1 + 0x28) = 0;
+  puVar1[0x29] = 0;
+  puVar1[0x2a] = 0;
+  puVar1[0x2b] = 0;
+  *(undefined1 *)(puVar1 + 0x2c) = 0;
+  puVar1[0x2d] = 0;
+  puVar1[0x2e] = 0;
+  memset(puVar1 + 0x2f,0,0x80);
+  memset(puVar1 + 0x4f,0,0x18);
+  puVar1[0x56] = 0;
+  __restgprlr_28(puVar1);
+  return;
 }
 
 
@@ -1631,18 +1929,553 @@ void _onDisconnect_bdLobbyService__MAAXV__bdReference_VbdLobbyConnection_____Z
 void _cleanup_bdLobbyService__IAAXXZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined4 *puVar1;
+  int iVar2;
+  int iVar3;
+  
+  iVar3 = __savegprlr_29();
+  puVar1 = *(undefined4 **)(iVar3 + 4);
+  if (puVar1 != (undefined4 *)0x0) {
+    (**(code **)*puVar1)(puVar1,1);
+    *(undefined4 *)(iVar3 + 4) = 0;
+  }
+  iVar2 = *(int *)(iVar3 + 0x7c);
+  if (iVar2 != 0) {
+    __1bdCommerce__QAA_XZ(iVar2);
+    _deallocate_bdMemory__SAXPAX_Z(iVar2);
+    *(undefined4 *)(iVar3 + 0x7c) = 0;
+  }
+  iVar2 = *(int *)(iVar3 + 8);
+  if (iVar2 != 0) {
+    __1bdProfiles__QAA_XZ(iVar2);
+    _deallocate_bdMemory__SAXPAX_Z(iVar2);
+    *(undefined4 *)(iVar3 + 8) = 0;
+  }
+  iVar2 = *(int *)(iVar3 + 0xc);
+  if (iVar2 != 0) {
+    __1bdMessaging__QAA_XZ(iVar2);
+    _deallocate_bdMemory__SAXPAX_Z(iVar2);
+    *(undefined4 *)(iVar3 + 0xc) = 0;
+  }
+  iVar2 = *(int *)(iVar3 + 0x10);
+  if (iVar2 != 0) {
+    __1bdMatchMaking__QAA_XZ(iVar2);
+    _deallocate_bdMemory__SAXPAX_Z(iVar2);
+    *(undefined4 *)(iVar3 + 0x10) = 0;
+  }
+  iVar2 = *(int *)(iVar3 + 0x14);
+  if (iVar2 != 0) {
+    __1bdStats__QAA_XZ(iVar2);
+    _deallocate_bdMemory__SAXPAX_Z(iVar2);
+    *(undefined4 *)(iVar3 + 0x14) = 0;
+  }
+  iVar2 = *(int *)(iVar3 + 0x18);
+  if (iVar2 != 0) {
+    __1bdFriends__QAA_XZ(iVar2);
+    _deallocate_bdMemory__SAXPAX_Z(iVar2);
+    *(undefined4 *)(iVar3 + 0x18) = 0;
+  }
+  iVar2 = *(int *)(iVar3 + 0x1c);
+  if (iVar2 != 0) {
+    __1bdTeams__QAA_XZ(iVar2);
+    _deallocate_bdMemory__SAXPAX_Z(iVar2);
+    *(undefined4 *)(iVar3 + 0x1c) = 0;
+  }
+  iVar2 = *(int *)(iVar3 + 0x20);
+  if (iVar2 != 0) {
+    __1bdStorage__QAA_XZ(iVar2);
+    _deallocate_bdMemory__SAXPAX_Z(iVar2);
+    *(undefined4 *)(iVar3 + 0x20) = 0;
+  }
+  iVar2 = *(int *)(iVar3 + 0x24);
+  if (iVar2 != 0) {
+    __1bdContentUnlock__QAA_XZ(iVar2);
+    _deallocate_bdMemory__SAXPAX_Z(iVar2);
+    *(undefined4 *)(iVar3 + 0x24) = 0;
+  }
+  iVar2 = *(int *)(iVar3 + 0x28);
+  if (iVar2 != 0) {
+    __1bdTitleUtilities__QAA_XZ(iVar2);
+    _deallocate_bdMemory__SAXPAX_Z(iVar2);
+    *(undefined4 *)(iVar3 + 0x28) = 0;
+  }
+  iVar2 = *(int *)(iVar3 + 0x2c);
+  if (iVar2 != 0) {
+    __1bdEventLog__QAA_XZ(iVar2);
+    _deallocate_bdMemory__SAXPAX_Z(iVar2);
+    *(undefined4 *)(iVar3 + 0x2c) = 0;
+  }
+  iVar2 = *(int *)(iVar3 + 0x30);
+  if (iVar2 != 0) {
+    __1bdKeyArchive__QAA_XZ(iVar2);
+    _deallocate_bdMemory__SAXPAX_Z(iVar2);
+    *(undefined4 *)(iVar3 + 0x30) = 0;
+  }
+  iVar2 = *(int *)(iVar3 + 0x34);
+  if (iVar2 != 0) {
+    __1bdCounter__QAA_XZ(iVar2);
+    _deallocate_bdMemory__SAXPAX_Z(iVar2);
+    *(undefined4 *)(iVar3 + 0x34) = 0;
+  }
+  iVar2 = *(int *)(iVar3 + 0x38);
+  if (iVar2 != 0) {
+    __1bdGroup__QAA_XZ(iVar2);
+    _deallocate_bdMemory__SAXPAX_Z(iVar2);
+    *(undefined4 *)(iVar3 + 0x38) = 0;
+  }
+  puVar1 = *(undefined4 **)(iVar3 + 0x3c);
+  if (puVar1 != (undefined4 *)0x0) {
+    (**(code **)*puVar1)(puVar1,1);
+    *(undefined4 *)(iVar3 + 0x3c) = 0;
+  }
+  puVar1 = *(undefined4 **)(iVar3 + 0x40);
+  if (puVar1 != (undefined4 *)0x0) {
+    (**(code **)*puVar1)(puVar1,1);
+    *(undefined4 *)(iVar3 + 0x40) = 0;
+  }
+  iVar2 = *(int *)(iVar3 + 0x44);
+  if (iVar2 != 0) {
+    __1bdLSPEnumerator__QAA_XZ(iVar2);
+    _deallocate_bdMemory__SAXPAX_Z(iVar2);
+    *(undefined4 *)(iVar3 + 0x44) = 0;
+  }
+  iVar2 = *(int *)(iVar3 + 0x48);
+  if (iVar2 != 0) {
+    __1bdTags__QAA_XZ(iVar2);
+    _deallocate_bdMemory__SAXPAX_Z(iVar2);
+    *(undefined4 *)(iVar3 + 0x48) = 0;
+  }
+  iVar2 = *(int *)(iVar3 + 0x4c);
+  if (iVar2 != 0) {
+    __1bdVoteRank__QAA_XZ(iVar2);
+    _deallocate_bdMemory__SAXPAX_Z(iVar2);
+    *(undefined4 *)(iVar3 + 0x4c) = 0;
+  }
+  iVar2 = *(int *)(iVar3 + 0x50);
+  if (iVar2 != 0) {
+    __1bdTwitch__QAA_XZ(iVar2);
+    _deallocate_bdMemory__SAXPAX_Z(iVar2);
+    *(undefined4 *)(iVar3 + 0x50) = 0;
+  }
+  iVar2 = *(int *)(iVar3 + 0x54);
+  if (iVar2 != 0) {
+    __1bdYouTube__QAA_XZ(iVar2);
+    _deallocate_bdMemory__SAXPAX_Z(iVar2);
+    *(undefined4 *)(iVar3 + 0x54) = 0;
+  }
+  iVar2 = *(int *)(iVar3 + 0x58);
+  if (iVar2 != 0) {
+    __1bdTwitter__QAA_XZ(iVar2);
+    _deallocate_bdMemory__SAXPAX_Z(iVar2);
+    *(undefined4 *)(iVar3 + 0x58) = 0;
+  }
+  iVar2 = *(int *)(iVar3 + 0x5c);
+  if (iVar2 != 0) {
+    __1bdFacebook__QAA_XZ(iVar2);
+    _deallocate_bdMemory__SAXPAX_Z(iVar2);
+    *(undefined4 *)(iVar3 + 0x5c) = 0;
+  }
+  iVar2 = *(int *)(iVar3 + 0x60);
+  if (iVar2 != 0) {
+    __1bdLinkCode__QAA_XZ(iVar2);
+    _deallocate_bdMemory__SAXPAX_Z(iVar2);
+    *(undefined4 *)(iVar3 + 0x60) = 0;
+  }
+  iVar2 = *(int *)(iVar3 + 100);
+  if (iVar2 != 0) {
+    __1bdAntiCheat__QAA_XZ(iVar2);
+    _deallocate_bdMemory__SAXPAX_Z(iVar2);
+    *(undefined4 *)(iVar3 + 100) = 0;
+  }
+  iVar2 = *(int *)(iVar3 + 0x68);
+  if (iVar2 != 0) {
+    __1bdDML__QAA_XZ(iVar2);
+    _deallocate_bdMemory__SAXPAX_Z(iVar2);
+    *(undefined4 *)(iVar3 + 0x68) = 0;
+  }
+  iVar2 = *(int *)(iVar3 + 0x6c);
+  if (iVar2 != 0) {
+    __1bdUCD__QAA_XZ(iVar2);
+    _deallocate_bdMemory__SAXPAX_Z(iVar2);
+    *(undefined4 *)(iVar3 + 0x6c) = 0;
+  }
+  iVar2 = *(int *)(iVar3 + 0x70);
+  if (iVar2 != 0) {
+    __1bdUserGroups__QAA_XZ(iVar2);
+    _deallocate_bdMemory__SAXPAX_Z(iVar2);
+    *(undefined4 *)(iVar3 + 0x70) = 0;
+  }
+  iVar2 = *(int *)(iVar3 + 0x78);
+  if (iVar2 != 0) {
+    __1bdMarketplace__QAA_XZ(iVar2);
+    _deallocate_bdMemory__SAXPAX_Z(iVar2);
+    *(undefined4 *)(iVar3 + 0x78) = 0;
+  }
+  iVar2 = *(int *)(iVar3 + 0x74);
+  if (iVar2 != 0) {
+    __1bdRichPresenceService__QAA_XZ(iVar2);
+    _deallocate_bdMemory__SAXPAX_Z(iVar2);
+    *(undefined4 *)(iVar3 + 0x74) = 0;
+  }
+  iVar2 = *(int *)(iVar3 + 0x80);
+  if (iVar2 != 0) {
+    __1bdSubscription__QAA_XZ(iVar2);
+    _deallocate_bdMemory__SAXPAX_Z(iVar2);
+    *(undefined4 *)(iVar3 + 0x80) = 0;
+  }
+  iVar2 = *(int *)(iVar3 + 0x84);
+  if (iVar2 != 0) {
+    __1bdFeatureBan__QAA_XZ(iVar2);
+    _deallocate_bdMemory__SAXPAX_Z(iVar2);
+    *(undefined4 *)(iVar3 + 0x84) = 0;
+  }
+  iVar2 = *(int *)(iVar3 + 0x88);
+  if (iVar2 != 0) {
+    __1bdTencent__QAA_XZ(iVar2);
+    _deallocate_bdMemory__SAXPAX_Z(iVar2);
+    *(undefined4 *)(iVar3 + 0x88) = 0;
+  }
+  iVar2 = *(int *)(iVar3 + 0x8c);
+  if (iVar2 != 0) {
+    __1bdLeague__QAA_XZ(iVar2);
+    _deallocate_bdMemory__SAXPAX_Z(iVar2);
+    *(undefined4 *)(iVar3 + 0x8c) = 0;
+  }
+  __4__bdReference_VbdLobbyConnection____QAAXPAVbdLobbyConnection___Z(iVar3 + 0xac,0);
+  *(undefined1 *)(iVar3 + 0xb0) = 0;
+  __restgprlr_29();
+  return;
 }
 
 
 // 82C17390  ?handlePushMessage@bdLobbyService@@IAAXV?$bdReference@VbdByteBuffer@@@@@Z  (line unknown)
 
-void _handlePushMessage_bdLobbyService__IAAXV__bdReference_VbdByteBuffer_____Z(void)
+/* WARNING: Removing unreachable block (ram,0x82c18304) */
+/* WARNING: Removing unreachable block (ram,0x82c18308) */
+/* WARNING: Removing unreachable block (ram,0x82c18310) */
+/* WARNING: Removing unreachable block (ram,0x82c18328) */
+/* WARNING: Removing unreachable block (ram,0x82c1832c) */
+/* WARNING: Removing unreachable block (ram,0x82c1833c) */
+/* WARNING: Removing unreachable block (ram,0x82c18340) */
+/* WARNING: Removing unreachable block (ram,0x82c18348) */
+/* WARNING: Removing unreachable block (ram,0x82c1836c) */
+/* WARNING: Removing unreachable block (ram,0x82c18384) */
+/* WARNING: Removing unreachable block (ram,0x82c1839c) */
+/* WARNING: Removing unreachable block (ram,0x82c182f4) */
+/* WARNING: Removing unreachable block (ram,0x82c1793c) */
+/* WARNING: Removing unreachable block (ram,0x82c1794c) */
+/* WARNING: Removing unreachable block (ram,0x82c17950) */
+/* WARNING: Removing unreachable block (ram,0x82c17960) */
+/* WARNING: Removing unreachable block (ram,0x82c17964) */
+/* WARNING: Removing unreachable block (ram,0x82c1796c) */
+/* WARNING: Removing unreachable block (ram,0x82c1798c) */
+/* WARNING: Removing unreachable block (ram,0x82c1799c) */
+/* WARNING: Removing unreachable block (ram,0x82c179a0) */
+/* WARNING: Removing unreachable block (ram,0x82c179b0) */
+/* WARNING: Removing unreachable block (ram,0x82c179b4) */
+/* WARNING: Removing unreachable block (ram,0x82c179bc) */
+/* WARNING: Removing unreachable block (ram,0x82c179d4) */
+/* WARNING: Removing unreachable block (ram,0x82c179d8) */
+/* WARNING: Removing unreachable block (ram,0x82c179e0) */
+/* WARNING: Removing unreachable block (ram,0x82c179f0) */
+/* WARNING: Removing unreachable block (ram,0x82c179f4) */
+/* WARNING: Removing unreachable block (ram,0x82c17a04) */
+/* WARNING: Removing unreachable block (ram,0x82c17a08) */
+/* WARNING: Removing unreachable block (ram,0x82c17a10) */
+/* WARNING: Removing unreachable block (ram,0x82c17a1c) */
+/* WARNING: Removing unreachable block (ram,0x82c1784c) */
+/* WARNING: Removing unreachable block (ram,0x82c17854) */
+/* WARNING: Removing unreachable block (ram,0x82c1786c) */
+/* WARNING: Removing unreachable block (ram,0x82c17870) */
+/* WARNING: Removing unreachable block (ram,0x82c17878) */
+/* WARNING: Removing unreachable block (ram,0x82c17888) */
+/* WARNING: Removing unreachable block (ram,0x82c1788c) */
+/* WARNING: Removing unreachable block (ram,0x82c1789c) */
+/* WARNING: Removing unreachable block (ram,0x82c178a0) */
+/* WARNING: Removing unreachable block (ram,0x82c178a8) */
+/* WARNING: Removing unreachable block (ram,0x82c1743c) */
+/* WARNING: Removing unreachable block (ram,0x82c181c0) */
+/* WARNING: Removing unreachable block (ram,0x82c181cc) */
+/* WARNING: Removing unreachable block (ram,0x82c181d8) */
+/* WARNING: Removing unreachable block (ram,0x82c184e4) */
+/* WARNING: Removing unreachable block (ram,0x82c184f4) */
+/* WARNING: Removing unreachable block (ram,0x82c18504) */
+/* WARNING: Removing unreachable block (ram,0x82c18508) */
+/* WARNING: Removing unreachable block (ram,0x82c18518) */
+/* WARNING: Removing unreachable block (ram,0x82c1851c) */
+/* WARNING: Removing unreachable block (ram,0x82c18524) */
+/* WARNING: Removing unreachable block (ram,0x82c1853c) */
+/* WARNING: Removing unreachable block (ram,0x82c18540) */
+/* WARNING: Removing unreachable block (ram,0x82c18548) */
+/* WARNING: Removing unreachable block (ram,0x82c18560) */
+/* WARNING: Removing unreachable block (ram,0x82c1845c) */
+/* WARNING: Removing unreachable block (ram,0x82c1846c) */
+/* WARNING: Removing unreachable block (ram,0x82c1847c) */
+/* WARNING: Removing unreachable block (ram,0x82c18480) */
+/* WARNING: Removing unreachable block (ram,0x82c18490) */
+/* WARNING: Removing unreachable block (ram,0x82c18494) */
+/* WARNING: Removing unreachable block (ram,0x82c1849c) */
+/* WARNING: Removing unreachable block (ram,0x82c184b4) */
+/* WARNING: Removing unreachable block (ram,0x82c184b8) */
+/* WARNING: Removing unreachable block (ram,0x82c184c0) */
+/* WARNING: Removing unreachable block (ram,0x82c184d8) */
+/* WARNING: Removing unreachable block (ram,0x82c183a0) */
+/* WARNING: Removing unreachable block (ram,0x82c183b8) */
+/* WARNING: Removing unreachable block (ram,0x82c183d0) */
+/* WARNING: Removing unreachable block (ram,0x82c183d4) */
+/* WARNING: Removing unreachable block (ram,0x82c183dc) */
+/* WARNING: Removing unreachable block (ram,0x82c183f8) */
+/* WARNING: Removing unreachable block (ram,0x82c183fc) */
+/* WARNING: Removing unreachable block (ram,0x82c18404) */
+/* WARNING: Removing unreachable block (ram,0x82c18420) */
+/* WARNING: Removing unreachable block (ram,0x82c18424) */
+/* WARNING: Removing unreachable block (ram,0x82c1842c) */
+/* WARNING: Removing unreachable block (ram,0x82c18454) */
+/* WARNING: Removing unreachable block (ram,0x82c18294) */
+/* WARNING: Removing unreachable block (ram,0x82c182a0) */
+/* WARNING: Removing unreachable block (ram,0x82c182b8) */
+/* WARNING: Removing unreachable block (ram,0x82c182bc) */
+/* WARNING: Removing unreachable block (ram,0x82c182c8) */
+/* WARNING: Removing unreachable block (ram,0x82c182e0) */
+/* WARNING: Removing unreachable block (ram,0x82c182e4) */
+/* WARNING: Removing unreachable block (ram,0x82c17a58) */
+/* WARNING: Removing unreachable block (ram,0x82c17a84) */
+/* WARNING: Removing unreachable block (ram,0x82c17a9c) */
+/* WARNING: Removing unreachable block (ram,0x82c17aa0) */
+/* WARNING: Removing unreachable block (ram,0x82c17aa8) */
+/* WARNING: Removing unreachable block (ram,0x82c178e8) */
+/* WARNING: Removing unreachable block (ram,0x82c1790c) */
+/* WARNING: Removing unreachable block (ram,0x82c17924) */
+/* WARNING: Removing unreachable block (ram,0x82c17928) */
+/* WARNING: Removing unreachable block (ram,0x82c17930) */
+/* WARNING: Removing unreachable block (ram,0x82c17a3c) */
+/* WARNING: Removing unreachable block (ram,0x82c18160) */
+/* WARNING: Removing unreachable block (ram,0x82c18170) */
+/* WARNING: Removing unreachable block (ram,0x82c18188) */
+/* WARNING: Removing unreachable block (ram,0x82c1818c) */
+/* WARNING: Removing unreachable block (ram,0x82c18194) */
+/* WARNING: Removing unreachable block (ram,0x82c181a0) */
+/* WARNING: Removing unreachable block (ram,0x82c1812c) */
+/* WARNING: Removing unreachable block (ram,0x82c18138) */
+/* WARNING: Removing unreachable block (ram,0x82c18144) */
+/* WARNING: Removing unreachable block (ram,0x82c18150) */
+/* WARNING: Removing unreachable block (ram,0x82c181e8) */
+/* WARNING: Removing unreachable block (ram,0x82c181f4) */
+/* WARNING: Removing unreachable block (ram,0x82c1820c) */
+/* WARNING: Removing unreachable block (ram,0x82c18210) */
+/* WARNING: Removing unreachable block (ram,0x82c18218) */
+/* WARNING: Removing unreachable block (ram,0x82c18234) */
+/* WARNING: Removing unreachable block (ram,0x82c18238) */
+/* WARNING: Removing unreachable block (ram,0x82c1825c) */
+/* WARNING: Removing unreachable block (ram,0x82c1826c) */
+/* WARNING: Removing unreachable block (ram,0x82c17fc0) */
+/* WARNING: Removing unreachable block (ram,0x82c17fcc) */
+/* WARNING: Removing unreachable block (ram,0x82c17fe4) */
+/* WARNING: Removing unreachable block (ram,0x82c17fe8) */
+/* WARNING: Removing unreachable block (ram,0x82c17ff8) */
+/* WARNING: Removing unreachable block (ram,0x82c18000) */
+/* WARNING: Removing unreachable block (ram,0x82c18008) */
+/* WARNING: Removing unreachable block (ram,0x82c18024) */
+/* WARNING: Removing unreachable block (ram,0x82c18028) */
+/* WARNING: Removing unreachable block (ram,0x82c1804c) */
+/* WARNING: Removing unreachable block (ram,0x82c18040) */
+/* WARNING: Removing unreachable block (ram,0x82c18050) */
+/* WARNING: Removing unreachable block (ram,0x82c1805c) */
+/* WARNING: Removing unreachable block (ram,0x82c18060) */
+/* WARNING: Removing unreachable block (ram,0x82c18070) */
+/* WARNING: Removing unreachable block (ram,0x82c18074) */
+/* WARNING: Removing unreachable block (ram,0x82c1807c) */
+/* WARNING: Removing unreachable block (ram,0x82c18084) */
+/* WARNING: Removing unreachable block (ram,0x82c18094) */
+/* WARNING: Removing unreachable block (ram,0x82c18098) */
+/* WARNING: Removing unreachable block (ram,0x82c180a8) */
+/* WARNING: Removing unreachable block (ram,0x82c180ac) */
+/* WARNING: Removing unreachable block (ram,0x82c180b4) */
+/* WARNING: Removing unreachable block (ram,0x82c180cc) */
+/* WARNING: Removing unreachable block (ram,0x82c180d0) */
+/* WARNING: Removing unreachable block (ram,0x82c180d8) */
+/* WARNING: Removing unreachable block (ram,0x82c180e4) */
+/* WARNING: Removing unreachable block (ram,0x82c180e8) */
+/* WARNING: Removing unreachable block (ram,0x82c180f8) */
+/* WARNING: Removing unreachable block (ram,0x82c180fc) */
+/* WARNING: Removing unreachable block (ram,0x82c18104) */
+/* WARNING: Removing unreachable block (ram,0x82c18120) */
+/* WARNING: Removing unreachable block (ram,0x82c17fb0) */
+/* WARNING: Removing unreachable block (ram,0x82c17ec8) */
+/* WARNING: Removing unreachable block (ram,0x82c17ed4) */
+/* WARNING: Removing unreachable block (ram,0x82c17eec) */
+/* WARNING: Removing unreachable block (ram,0x82c17ef0) */
+/* WARNING: Removing unreachable block (ram,0x82c17f00) */
+/* WARNING: Removing unreachable block (ram,0x82c17f08) */
+/* WARNING: Removing unreachable block (ram,0x82c17f10) */
+/* WARNING: Removing unreachable block (ram,0x82c17f2c) */
+/* WARNING: Removing unreachable block (ram,0x82c17f30) */
+/* WARNING: Removing unreachable block (ram,0x82c17f4c) */
+/* WARNING: Removing unreachable block (ram,0x82c17f68) */
+/* WARNING: Removing unreachable block (ram,0x82c17f6c) */
+/* WARNING: Removing unreachable block (ram,0x82c17f78) */
+/* WARNING: Removing unreachable block (ram,0x82c17fa4) */
+/* WARNING: Removing unreachable block (ram,0x82c17d04) */
+/* WARNING: Removing unreachable block (ram,0x82c17d10) */
+/* WARNING: Removing unreachable block (ram,0x82c17d28) */
+/* WARNING: Removing unreachable block (ram,0x82c17d2c) */
+/* WARNING: Removing unreachable block (ram,0x82c17d3c) */
+/* WARNING: Removing unreachable block (ram,0x82c17d44) */
+/* WARNING: Removing unreachable block (ram,0x82c17d4c) */
+/* WARNING: Removing unreachable block (ram,0x82c17d68) */
+/* WARNING: Removing unreachable block (ram,0x82c17d6c) */
+/* WARNING: Removing unreachable block (ram,0x82c17d78) */
+/* WARNING: Removing unreachable block (ram,0x82c17d90) */
+/* WARNING: Removing unreachable block (ram,0x82c17d94) */
+/* WARNING: Removing unreachable block (ram,0x82c17da4) */
+/* WARNING: Removing unreachable block (ram,0x82c17dac) */
+/* WARNING: Removing unreachable block (ram,0x82c17db8) */
+/* WARNING: Removing unreachable block (ram,0x82c17dd4) */
+/* WARNING: Removing unreachable block (ram,0x82c17dd8) */
+/* WARNING: Removing unreachable block (ram,0x82c17dfc) */
+/* WARNING: Removing unreachable block (ram,0x82c17e0c) */
+/* WARNING: Removing unreachable block (ram,0x82c17c3c) */
+/* WARNING: Removing unreachable block (ram,0x82c17c48) */
+/* WARNING: Removing unreachable block (ram,0x82c17c60) */
+/* WARNING: Removing unreachable block (ram,0x82c17c64) */
+/* WARNING: Removing unreachable block (ram,0x82c17c74) */
+/* WARNING: Removing unreachable block (ram,0x82c17c7c) */
+/* WARNING: Removing unreachable block (ram,0x82c17c84) */
+/* WARNING: Removing unreachable block (ram,0x82c17ca0) */
+/* WARNING: Removing unreachable block (ram,0x82c17ca4) */
+/* WARNING: Removing unreachable block (ram,0x82c17cc8) */
+/* WARNING: Removing unreachable block (ram,0x82c17cd8) */
+/* WARNING: Removing unreachable block (ram,0x82c17ce8) */
+/* WARNING: Removing unreachable block (ram,0x82c17e20) */
+/* WARNING: Removing unreachable block (ram,0x82c17e2c) */
+/* WARNING: Removing unreachable block (ram,0x82c17e44) */
+/* WARNING: Removing unreachable block (ram,0x82c17e48) */
+/* WARNING: Removing unreachable block (ram,0x82c17e58) */
+/* WARNING: Removing unreachable block (ram,0x82c17e60) */
+/* WARNING: Removing unreachable block (ram,0x82c17e68) */
+/* WARNING: Removing unreachable block (ram,0x82c17e84) */
+/* WARNING: Removing unreachable block (ram,0x82c17e88) */
+/* WARNING: Removing unreachable block (ram,0x82c17e98) */
+/* WARNING: Removing unreachable block (ram,0x82c17ea8) */
+/* WARNING: Removing unreachable block (ram,0x82c17cf4) */
+/* WARNING: Removing unreachable block (ram,0x82c17530) */
+/* WARNING: Removing unreachable block (ram,0x82c1753c) */
+/* WARNING: Removing unreachable block (ram,0x82c17554) */
+/* WARNING: Removing unreachable block (ram,0x82c17558) */
+/* WARNING: Removing unreachable block (ram,0x82c17568) */
+/* WARNING: Removing unreachable block (ram,0x82c17570) */
+/* WARNING: Removing unreachable block (ram,0x82c1757c) */
+/* WARNING: Removing unreachable block (ram,0x82c17598) */
+/* WARNING: Removing unreachable block (ram,0x82c1759c) */
+/* WARNING: Removing unreachable block (ram,0x82c175a8) */
+/* WARNING: Removing unreachable block (ram,0x82c175c0) */
+/* WARNING: Removing unreachable block (ram,0x82c175c4) */
+/* WARNING: Removing unreachable block (ram,0x82c175d8) */
+/* WARNING: Removing unreachable block (ram,0x82c175e0) */
+/* WARNING: Removing unreachable block (ram,0x82c175ec) */
+/* WARNING: Removing unreachable block (ram,0x82c175fc) */
+/* WARNING: Removing unreachable block (ram,0x82c17628) */
+/* WARNING: Removing unreachable block (ram,0x82c1762c) */
+/* WARNING: Removing unreachable block (ram,0x82c17780) */
+/* WARNING: Removing unreachable block (ram,0x82c17798) */
+/* WARNING: Removing unreachable block (ram,0x82c177b0) */
+/* WARNING: Removing unreachable block (ram,0x82c177b4) */
+/* WARNING: Removing unreachable block (ram,0x82c177bc) */
+/* WARNING: Removing unreachable block (ram,0x82c177d8) */
+/* WARNING: Removing unreachable block (ram,0x82c177dc) */
+/* WARNING: Removing unreachable block (ram,0x82c177e4) */
+/* WARNING: Removing unreachable block (ram,0x82c177fc) */
+/* WARNING: Removing unreachable block (ram,0x82c17800) */
+/* WARNING: Removing unreachable block (ram,0x82c1781c) */
+/* WARNING: Removing unreachable block (ram,0x82c17834) */
+/* WARNING: Removing unreachable block (ram,0x82c17838) */
+/* WARNING: Removing unreachable block (ram,0x82c17840) */
+/* WARNING: Removing unreachable block (ram,0x82c178b4) */
+/* WARNING: Removing unreachable block (ram,0x82c176a8) */
+/* WARNING: Removing unreachable block (ram,0x82c176b4) */
+/* WARNING: Removing unreachable block (ram,0x82c176cc) */
+/* WARNING: Removing unreachable block (ram,0x82c176d0) */
+/* WARNING: Removing unreachable block (ram,0x82c176d8) */
+/* WARNING: Removing unreachable block (ram,0x82c176f4) */
+/* WARNING: Removing unreachable block (ram,0x82c176f8) */
+/* WARNING: Removing unreachable block (ram,0x82c17704) */
+/* WARNING: Removing unreachable block (ram,0x82c1771c) */
+/* WARNING: Removing unreachable block (ram,0x82c17720) */
+/* WARNING: Removing unreachable block (ram,0x82c17744) */
+/* WARNING: Removing unreachable block (ram,0x82c17754) */
+/* WARNING: Removing unreachable block (ram,0x82c17634) */
+/* WARNING: Removing unreachable block (ram,0x82c1764c) */
+/* WARNING: Removing unreachable block (ram,0x82c17650) */
+/* WARNING: Removing unreachable block (ram,0x82c17660) */
+/* WARNING: Removing unreachable block (ram,0x82c17664) */
+/* WARNING: Removing unreachable block (ram,0x82c1766c) */
+/* WARNING: Removing unreachable block (ram,0x82c17684) */
+/* WARNING: Removing unreachable block (ram,0x82c1769c) */
+/* WARNING: Removing unreachable block (ram,0x82c174a0) */
+/* WARNING: Removing unreachable block (ram,0x82c174ac) */
+/* WARNING: Removing unreachable block (ram,0x82c174c4) */
+/* WARNING: Removing unreachable block (ram,0x82c174c8) */
+/* WARNING: Removing unreachable block (ram,0x82c174dc) */
+/* WARNING: Removing unreachable block (ram,0x82c174e4) */
+/* WARNING: Removing unreachable block (ram,0x82c174f0) */
+/* WARNING: Removing unreachable block (ram,0x82c17500) */
+/* WARNING: Removing unreachable block (ram,0x82c17524) */
+/* WARNING: Removing unreachable block (ram,0x82c17528) */
+/* WARNING: Removing unreachable block (ram,0x82c17490) */
+/* WARNING: Removing unreachable block (ram,0x82c1747c) */
+/* WARNING: Removing unreachable block (ram,0x82c17488) */
+/* WARNING: Removing unreachable block (ram,0x82c17464) */
+/* WARNING: Removing unreachable block (ram,0x82c17474) */
+/* WARNING: Removing unreachable block (ram,0x82c17ab4) */
+/* WARNING: Removing unreachable block (ram,0x82c17ac4) */
+/* WARNING: Removing unreachable block (ram,0x82c17ac8) */
+/* WARNING: Removing unreachable block (ram,0x82c17ad8) */
+/* WARNING: Removing unreachable block (ram,0x82c17adc) */
+/* WARNING: Removing unreachable block (ram,0x82c17ae4) */
+/* WARNING: Removing unreachable block (ram,0x82c17b04) */
+/* WARNING: Removing unreachable block (ram,0x82c17b14) */
+/* WARNING: Removing unreachable block (ram,0x82c17b18) */
+/* WARNING: Removing unreachable block (ram,0x82c17b28) */
+/* WARNING: Removing unreachable block (ram,0x82c17b2c) */
+/* WARNING: Removing unreachable block (ram,0x82c17b34) */
+/* WARNING: Removing unreachable block (ram,0x82c17b4c) */
+/* WARNING: Removing unreachable block (ram,0x82c17b50) */
+/* WARNING: Removing unreachable block (ram,0x82c17b58) */
+/* WARNING: Removing unreachable block (ram,0x82c17b68) */
+/* WARNING: Removing unreachable block (ram,0x82c17b6c) */
+/* WARNING: Removing unreachable block (ram,0x82c17b7c) */
+/* WARNING: Removing unreachable block (ram,0x82c17b80) */
+/* WARNING: Removing unreachable block (ram,0x82c17b88) */
+/* WARNING: Removing unreachable block (ram,0x82c17ba0) */
+/* WARNING: Removing unreachable block (ram,0x82c17ba4) */
+/* WARNING: Removing unreachable block (ram,0x82c17bac) */
+/* WARNING: Removing unreachable block (ram,0x82c17bc4) */
+/* WARNING: Removing unreachable block (ram,0x82c17bc8) */
+/* WARNING: Removing unreachable block (ram,0x82c17bd0) */
+/* WARNING: Removing unreachable block (ram,0x82c17bdc) */
+/* WARNING: Removing unreachable block (ram,0x82c17c24) */
+/* WARNING: Removing unreachable block (ram,0x82c17a50) */
+/* WARNING: Removing unreachable block (ram,0x82c1844c) */
+/* WARNING: Removing unreachable block (ram,0x82c18288) */
+/* WARNING: Removing unreachable block (ram,0x82c173dc) */
+/* WARNING: Removing unreachable block (ram,0x82c173ec) */
+/* WARNING: Removing unreachable block (ram,0x82c173f0) */
+/* WARNING: Removing unreachable block (ram,0x82c17400) */
+/* WARNING: Removing unreachable block (ram,0x82c17404) */
+/* WARNING: Removing unreachable block (ram,0x82c1740c) */
+/* WARNING: Recovered jumptable eliminated as dead code */
+
+void _handlePushMessage_bdLobbyService__IAAXV__bdReference_VbdByteBuffer_____Z
+               (undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
+  undefined1 local_2480 [9344];
+  
   __savegprlr_26();
+  _readUInt32_bdByteBuffer__QAA_NAAI_Z(*(undefined4 *)param_2,local_2480);
+  __1__bdReference_VbdByteBuffer____QAA_XZ(param_2);
+  __restgprlr_26();
+  return;
 }
 
 
@@ -1838,16 +2671,46 @@ void __unwind_91038(void)
 }
 
 
-// 82C18800  connect  (line unknown)
+// 82C18800  ?connect@bdLobbyService@@QAA_NVbdAddr@@PBVbdAuthInfo@@II@Z  (line unknown)
 
-/* public: bool __cdecl bdLobbyService::connect(class bdAddr,class bdAuthInfo const *,unsigned
-   int,unsigned int) */
-
-bool __thiscall bdLobbyService::connect(void)
+void _connect_bdLobbyService__QAA_NVbdAddr__PBVbdAuthInfo__II_Z
+               (undefined8 param_1,undefined8 param_2,ulonglong param_3,undefined8 param_4,
+               undefined8 param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_24();
+  int iVar2;
+  longlong lVar1;
+  undefined8 uVar3;
+  undefined1 auStack_58 [88];
+  
+  iVar2 = __savegprlr_24();
+  if ((param_3 & 0xffffffff) == 0) {
+    uVar3 = 0;
+  }
+  else {
+    if (*(bdLobbyConnection **)(iVar2 + 0xac) != (bdLobbyConnection *)0x0) {
+      bdLobbyConnection::disconnect(*(bdLobbyConnection **)(iVar2 + 0xac));
+      _cleanup_bdLobbyService__IAAXXZ(iVar2);
+    }
+    *(undefined1 *)(iVar2 + 0x154) = 0;
+    memcpy((void *)(iVar2 + 0xb4),(void *)param_3,0xa0);
+    lVar1 = _allocate_bdMemory__SAPAXI_Z(0x70);
+    if (lVar1 == 0) {
+      uVar3 = 0;
+    }
+    else {
+      uVar3 = __0bdAddr__QAA_ABV0__Z(auStack_58,param_2);
+      uVar3 = __0bdLobbyConnection__QAA_VbdAddr__IIPAVbdLobbyConnectionListener___Z
+                        (lVar1,uVar3,param_4,param_5,iVar2);
+    }
+    __4__bdReference_VbdLobbyConnection____QAAXPAVbdLobbyConnection___Z
+              ((undefined4 *)(iVar2 + 0xac),uVar3);
+    uVar3 = _connect_bdLobbyConnection__QAA_NAAVbdAuthInfo___Z
+                      (*(undefined4 *)(iVar2 + 0xac),(void *)(iVar2 + 0xb4));
+  }
+  bdInetAddr::~bdInetAddr((bdInetAddr *)param_2);
+  __restgprlr_24(uVar3);
+  return;
 }
 
 
@@ -2054,11 +2917,156 @@ void __unwind_92008(void)
 
 // 82C18D50  ?onConnect@bdLobbyService@@MAAXV?$bdReference@VbdLobbyConnection@@@@@Z  (line unknown)
 
-void _onConnect_bdLobbyService__MAAXV__bdReference_VbdLobbyConnection_____Z(void)
+void _onConnect_bdLobbyService__MAAXV__bdReference_VbdLobbyConnection_____Z
+               (undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  bool bVar1;
+  uint uVar2;
+  int iVar3;
+  int iVar5;
+  ulonglong uVar4;
+  undefined4 uVar6;
+  uint *puVar7;
+  undefined1 *puVar8;
+  int *piVar9;
+  uint *puVar10;
+  int iVar11;
+  char in_RESERVE;
+  byte bVar12;
+  longlong lVar13;
+  undefined1 local_50 [4];
+  uint local_4c;
+  undefined1 auStack_48 [4];
+  undefined1 auStack_44 [4];
+  int local_40;
+  uint local_3c;
+  undefined4 local_38;
+  
+  iVar5 = __savegprlr_28();
+  puVar7 = (uint *)param_2;
+  *(undefined1 *)(iVar5 + 0xb0) = 0;
+  uVar4 = _allocate_bdMemory__SAPAXI_Z(0x1c);
+  local_3c = (uint)uVar4;
+  bVar1 = (uVar4 & 0xffffffff) == 0;
+  bVar12 = bVar1 << 1;
+  if (bVar1) {
+    uVar4 = 0;
+  }
+  else {
+    uVar4 = __0bdByteBuffer__QAA_I_N_Z(uVar4,8,0);
+  }
+  local_3c = (uint)uVar4;
+  if ((uVar4 & 0xffffffff) != 0) {
+    do {
+      puVar10 = (uint *)(uVar4 + 4);
+      if (in_RESERVE != '\0') {
+        uVar2 = storeWordConditionalIndexed((ulonglong)*puVar10 + 1,0,uVar4 + 4);
+        *puVar10 = uVar2;
+        bVar12 = 2;
+      }
+    } while (!(bool)(bVar12 >> 1 & 1));
+  }
+  iVar11 = 0;
+  local_4c = 200;
+  puVar8 = auStack_44;
+  lVar13 = 4;
+  do {
+    iVar3 = iVar11 + -4;
+    iVar11 = iVar11 + 1;
+    puVar8 = puVar8 + -1;
+    *puVar8 = auStack_48[iVar3];
+    lVar13 = lVar13 + -1;
+  } while (lVar13 != 0);
+  _write_bdByteBuffer__QAA_NPBXI_Z(uVar4,auStack_48,4);
+  local_4c = _getReceiveBufferSize_bdLobbyConnection__QBAIXZ(*puVar7);
+  iVar11 = 0;
+  piVar9 = &local_40;
+  lVar13 = 4;
+  do {
+    iVar3 = iVar11 + -4;
+    iVar11 = iVar11 + 1;
+    piVar9 = (int *)((int)piVar9 + -1);
+    *(undefined1 *)piVar9 = auStack_48[iVar3];
+    lVar13 = lVar13 + -1;
+  } while (lVar13 != 0);
+  _write_bdByteBuffer__QAA_NPBXI_Z(uVar4,auStack_44,4);
+  if ((uVar4 & 0xffffffff) != 0) {
+    do {
+      puVar10 = (uint *)(uVar4 + 4);
+      if (in_RESERVE != '\0') {
+        uVar2 = storeWordConditionalIndexed((ulonglong)*puVar10 + 1,0,uVar4 + 4);
+        *puVar10 = uVar2;
+        bVar12 = 2;
+      }
+    } while (!(bool)(bVar12 >> 1 & 1));
+  }
+  local_4c = (uint)uVar4;
+  _sendRaw_bdLobbyConnection__QAAXV__bdReference_VbdByteBuffer____I_Z(*puVar7,&local_4c,8);
+  uVar4 = _allocate_bdMemory__SAPAXI_Z(0x24);
+  local_40 = (int)uVar4;
+  bVar1 = (uVar4 & 0xffffffff) == 0;
+  bVar12 = bVar1 << 1;
+  if (bVar1) {
+    uVar4 = 0;
+  }
+  else {
+    uVar4 = __0bdBitBuffer__QAA_PBEI_N_Z(uVar4,local_50,8,1);
+  }
+  iVar11 = (int)uVar4;
+  if ((uVar4 & 0xffffffff) != 0) {
+    do {
+      puVar10 = (uint *)(uVar4 + 4);
+      if (in_RESERVE != '\0') {
+        uVar2 = storeWordConditionalIndexed((ulonglong)*puVar10 + 1,0,uVar4 + 4);
+        *puVar10 = uVar2;
+        bVar12 = 2;
+      }
+    } while (!(bool)(bVar12 >> 1 & 1));
+  }
+  local_40 = iVar11;
+  _setTypeCheck_bdBitBuffer__QAAX_N_Z(uVar4,0);
+  _writeBool_bdBitBuffer__QAA_N_N_Z(uVar4,1);
+  _setTypeCheck_bdBitBuffer__QAAX_N_Z(uVar4,1);
+  _writeUInt32_bdBitBuffer__QAAXI_Z(uVar4,*(undefined4 *)(iVar5 + 0xb4));
+  if (*(char *)(iVar5 + 0x154) == '\0') {
+    uVar6 = 0;
+  }
+  else {
+    uVar6 = *(undefined4 *)(iVar5 + 0xb8);
+  }
+  _writeUInt32_bdBitBuffer__QAAXI_Z(uVar4,uVar6);
+  _writeBits_bdBitBuffer__QAAXPBXI_Z(uVar4,iVar5 + 0xbc,0x400);
+  (**(code **)(*(int *)*puVar7 + 8))
+            ((int *)*puVar7,*(undefined4 *)(iVar11 + 8),*(undefined4 *)(iVar11 + 0x10),0);
+  uVar4 = _allocate_bdMemory__SAPAXI_Z(0x58);
+  local_38 = (undefined4)uVar4;
+  if ((uVar4 & 0xffffffff) == 0) {
+    uVar6 = 0;
+  }
+  else {
+    local_4c = *puVar7;
+    if ((ulonglong)local_4c != 0) {
+      lVar13 = (ulonglong)local_4c + 4;
+      bVar1 = false;
+      do {
+        puVar7 = (uint *)lVar13;
+        if (in_RESERVE != '\0') {
+          uVar2 = storeWordConditionalIndexed((ulonglong)*puVar7 + 1,0,lVar13);
+          *puVar7 = uVar2;
+          bVar1 = true;
+        }
+      } while (!bVar1);
+    }
+    uVar6 = __0bdRemoteTaskManager__QAA_V__bdReference_VbdLobbyConnection_____N_Z
+                      (uVar4,&local_4c,*(undefined1 *)(iVar5 + 0x154));
+  }
+  *(undefined4 *)(iVar5 + 4) = uVar6;
+  __1__bdReference_VbdBitBuffer____QAA_XZ(&local_40);
+  __1__bdReference_VbdByteBuffer____QAA_XZ(&local_3c);
+  __1__bdReference_VbdLobbyConnection____QAA_XZ(param_2);
+  __restgprlr_28();
+  return;
 }
 
 
@@ -2134,15 +3142,23 @@ void __unwind_92067(void)
 }
 
 
-// 82C190E0  connect  (line unknown)
+// 82C190E0  ?connect@bdLobbyService@@QAA_NVbdAddr@@PBVbdAuthInfo@@@Z  (line unknown)
 
-/* public: bool __cdecl bdLobbyService::connect(class bdAddr,class bdAuthInfo const *) */
-
-bool __thiscall bdLobbyService::connect(void)
+void _connect_bdLobbyService__QAA_NVbdAddr__PBVbdAuthInfo___Z
+               (undefined8 param_1,bdInetAddr *param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  undefined8 uVar1;
+  undefined8 uVar2;
+  undefined1 auStack_30 [48];
+  
+  uVar1 = __savegprlr_28();
+  uVar2 = __0bdAddr__QAA_ABV0__Z(auStack_30);
+  uVar1 = _connect_bdLobbyService__QAA_NVbdAddr__PBVbdAuthInfo__II_Z
+                    (uVar1,uVar2,param_3,0xffff,0xffff);
+  bdInetAddr::~bdInetAddr(param_2);
+  __restgprlr_28(uVar1);
+  return;
 }
 
 
@@ -2160,11 +3176,20 @@ void __unwind_92332(void)
 
 // 82C19170  ?connect@bdLobbyService@@QAA_NVbdAddr@@AAUXNKID@@PBVbdAuthInfo@@@Z  (line unknown)
 
-void _connect_bdLobbyService__QAA_NVbdAddr__AAUXNKID__PBVbdAuthInfo___Z(void)
+void _connect_bdLobbyService__QAA_NVbdAddr__AAUXNKID__PBVbdAuthInfo___Z
+               (undefined8 param_1,bdInetAddr *param_2,undefined8 param_3,undefined8 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  undefined8 uVar1;
+  undefined8 uVar2;
+  undefined1 auStack_30 [48];
+  
+  uVar1 = __savegprlr_28();
+  uVar2 = __0bdAddr__QAA_ABV0__Z(auStack_30);
+  uVar1 = _connect_bdLobbyService__QAA_NVbdAddr__PBVbdAuthInfo___Z(uVar1,uVar2,param_4);
+  bdInetAddr::~bdInetAddr(param_2);
+  __restgprlr_28(uVar1);
+  return;
 }
 
 

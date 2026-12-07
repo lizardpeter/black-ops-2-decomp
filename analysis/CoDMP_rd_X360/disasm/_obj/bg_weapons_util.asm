@@ -4099,7 +4099,7 @@ LAB_82e3202c:
   82E32034  7D8803A6             mtspr LR,r12
   82E32038  4E800020             blr
 
-; 82E32040  BG_FireSound  (line unknown)
+; 82E32040  ?BG_FireSound@@YAITWeapon@@@Z  (line unknown)
   82E32040  7D8802A6             mfspr r12,LR
   82E32044  9181FFF8             stw r12,-0x8(r1)
   82E32048  9421FFA0             stwu r1,-0x60(r1)

@@ -15,6 +15,21 @@ void FUN_82b6b928(void)
 }
 
 
+// 82B6BC28  FUN_82b6bc28  (line unknown)
+
+void FUN_82b6bc28(void)
+
+{
+  int unaff_r26;
+  int unaff_r30;
+  
+  if (unaff_r26 != 0) {
+    RtlLeaveCriticalSection(*(undefined4 *)(unaff_r30 + 0x580));
+  }
+  return;
+}
+
+
 // 82B6C490  FUN_82b6c490  (line unknown)
 
 void FUN_82b6c490(void)

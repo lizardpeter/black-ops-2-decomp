@@ -9,25 +9,46 @@ void _TRACK_g_svcmds__YAXXZ(void)
 }
 
 
-// 825443F8  Svcmd_EntityList_f  (line unknown)
+// 825443F8  ?Svcmd_EntityList_f@@YAXXZ  (line unknown)
+// global DAT_839f350c 839f350c HighGlobal int (4)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* void __cdecl Svcmd_EntityList_f(void) */
-
-void Svcmd_EntityList_f(void)
+void _Svcmd_EntityList_f__YAXXZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  undefined8 uVar1;
+  int iVar2;
+  longlong lVar3;
+  short *psVar4;
+  
   __savegprlr_25();
+  lVar3 = 1;
+  if (1 < DAT_839f350c) {
+    psVar4 = &DAT_8387c552;
+    iVar2 = DAT_839f350c;
+    do {
+      if (*(char *)((int)psVar4 + -0x7b) != '\0') {
+        _Com_Printf__YAXHPBDZZ(0,0xffffffff820846d0,lVar3);
+        uVar1 = _G_GetEntityTypeName__YAPBDPBUgentity_t___Z(psVar4 + -0xbb);
+        _Com_Printf__YAXHPBDZZ(0,0xffffffff820846d8,uVar1);
+        if (*psVar4 != 0) {
+          uVar1 = _SL_ConvertToString__YAPBDI_Z();
+          _Com_Printf__YAXHPBDZZ(0,0xffffffff820846e0,uVar1);
+        }
+        _Com_Printf__YAXHPBDZZ(0,0xffffffff82020d58);
+        iVar2 = DAT_839f350c;
+      }
+      lVar3 = lVar3 + 1;
+      psVar4 = psVar4 + 0x18e;
+    } while ((int)lVar3 < iVar2);
+  }
+  __restgprlr_25();
+  return;
 }
 
 
-// 825444C8  ConsoleCommand  (line unknown)
+// 825444C8  ?ConsoleCommand@@YAHXZ  (line unknown)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* int __cdecl ConsoleCommand(void) */
-
-int ConsoleCommand(void)
+undefined8 _ConsoleCommand__YAHXZ(void)
 
 {
   undefined8 uVar1;
@@ -36,7 +57,7 @@ int ConsoleCommand(void)
   uVar1 = _Cmd_Argv__YAPBDH_Z(0);
   iVar2 = _I_stricmp__YAHPBD0_Z(uVar1,0xffffffff820846e8);
   if (iVar2 == 0) {
-    Svcmd_EntityList_f();
+    _Svcmd_EntityList_f__YAXXZ();
     return 1;
   }
   return 0;

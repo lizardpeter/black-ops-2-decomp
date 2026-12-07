@@ -3,10 +3,108 @@
 ; 82F980A8  ?DLL_Create@Gesture@@YAHPAUtagDll@1@QAPAXI@Z  (line unknown)
   82F980A8  7D8802A6             mfspr r12,LR
   82F980AC  48189925             bl 0x831219d0
+  82F980B0  9421FF70             stwu r1,-0x90(r1)
+  82F980B4  7C7D1B78             or r29,r3,r3
+  82F980B8  7C9B2378             or r27,r4,r4
+  82F980BC  7CBA2B78             or r26,r5,r5
+  82F980C0  2B030000             cmplwi cr6,r3,0x0
+  82F980C4  409A000C             bne cr6,0x82f980d0
+  82F980C8  38600002             li r3,0x2
+  82F980CC  48000098             b 0x82f98164
+LAB_82f980d0:
+  82F980D0  3C80209C             lis r4,0x209c
+  82F980D4  3860000C             li r3,0xc
+  82F980D8  4B9F6C49             bl 0x8298ed20
+  82F980DC  7C6B1B79             or. r11,r3,r3
+  82F980E0  4082000C             bne 0x82f980ec
+LAB_82f980e4:
+  82F980E4  38600003             li r3,0x3
+  82F980E8  4800007C             b 0x82f98164
+LAB_82f980ec:
+  82F980EC  3BE00000             li r31,0x0
+  82F980F0  3BC00001             li r30,0x1
+  82F980F4  93EB0000             stw r31,0x0(r11)
+  82F980F8  2B1A0001             cmplwi cr6,r26,0x1
+  82F980FC  93EB0004             stw r31,0x4(r11)
+  82F98100  93EB0008             stw r31,0x8(r11)
+  82F98104  815B0000             lwz r10,0x0(r27)
+  82F98108  914B0000             stw r10,0x0(r11)
+  82F9810C  917D0004             stw r11,0x4(r29)
+  82F98110  917D0008             stw r11,0x8(r29)
+  82F98114  40990048             ble cr6,0x82f9815c
+LAB_82f98118:
+  82F98118  3C80209C             lis r4,0x209c
+  82F9811C  3860000C             li r3,0xc
+  82F98120  7D7C5B78             or r28,r11,r11
+  82F98124  4B9F6BFD             bl 0x8298ed20
+  82F98128  7C6B1B79             or. r11,r3,r3
+  82F9812C  4182FFB8             beq 0x82f980e4
+  82F98130  93EB0000             stw r31,0x0(r11)
+  82F98134  3BDE0001             addi r30,r30,0x1
+  82F98138  93EB0004             stw r31,0x4(r11)
+  82F9813C  93EB0008             stw r31,0x8(r11)
+  82F98140  7F1ED040             cmplw cr6,r30,r26
+  82F98144  855B0004             lwzu r10,0x4(r27)
+  82F98148  938B0004             stw r28,0x4(r11)
+  82F9814C  914B0000             stw r10,0x0(r11)
+  82F98150  917C0008             stw r11,0x8(r28)
+  82F98154  917D0008             stw r11,0x8(r29)
+  82F98158  4198FFC0             blt cr6,0x82f98118
+LAB_82f9815c:
+  82F9815C  935D0000             stw r26,0x0(r29)
+  82F98160  38600000             li r3,0x0
+LAB_82f98164:
+  82F98164  38210090             addi r1,r1,0x90
+  82F98168  481898B8             b 0x83121a20
 
 ; 82F98170  ?DLL_Insert@Gesture@@YAHPAUtagDll@1@PAUtagDllNode@1@PAX@Z  (line unknown)
   82F98170  7D8802A6             mfspr r12,LR
   82F98174  48189869             bl 0x831219dc
+  82F98178  9421FF90             stwu r1,-0x70(r1)
+  82F9817C  7C7E1B78             or r30,r3,r3
+  82F98180  7C9F2378             or r31,r4,r4
+  82F98184  7CBD2B78             or r29,r5,r5
+  82F98188  2B030000             cmplwi cr6,r3,0x0
+  82F9818C  419A0080             beq cr6,0x82f9820c
+  82F98190  2B040000             cmplwi cr6,r4,0x0
+  82F98194  419A0078             beq cr6,0x82f9820c
+  82F98198  3C80209C             lis r4,0x209c
+  82F9819C  3860000C             li r3,0xc
+  82F981A0  4B9F6B81             bl 0x8298ed20
+  82F981A4  28030000             cmplwi r3,0x0
+  82F981A8  4082000C             bne 0x82f981b4
+  82F981AC  38600003             li r3,0x3
+  82F981B0  48000060             b 0x82f98210
+LAB_82f981b4:
+  82F981B4  39600000             li r11,0x0
+  82F981B8  91630000             stw r11,0x0(r3)
+  82F981BC  91630004             stw r11,0x4(r3)
+  82F981C0  91630008             stw r11,0x8(r3)
+  82F981C4  93A30000             stw r29,0x0(r3)
+  82F981C8  817E0008             lwz r11,0x8(r30)
+  82F981CC  7F0BF840             cmplw cr6,r11,r31
+  82F981D0  817F0008             lwz r11,0x8(r31)
+  82F981D4  93E30004             stw r31,0x4(r3)
+  82F981D8  91630008             stw r11,0x8(r3)
+  82F981DC  409A0010             bne cr6,0x82f981ec
+  82F981E0  907F0008             stw r3,0x8(r31)
+  82F981E4  907E0008             stw r3,0x8(r30)
+  82F981E8  48000010             b 0x82f981f8
+LAB_82f981ec:
+  82F981EC  817F0008             lwz r11,0x8(r31)
+  82F981F0  906B0004             stw r3,0x4(r11)
+  82F981F4  907F0008             stw r3,0x8(r31)
+LAB_82f981f8:
+  82F981F8  817E0000             lwz r11,0x0(r30)
+  82F981FC  38600000             li r3,0x0
+  82F98200  396B0001             addi r11,r11,0x1
+  82F98204  917E0000             stw r11,0x0(r30)
+  82F98208  48000008             b 0x82f98210
+LAB_82f9820c:
+  82F9820C  38600002             li r3,0x2
+LAB_82f98210:
+  82F98210  38210070             addi r1,r1,0x70
+  82F98214  48189818             b 0x83121a2c
 
 ; 82F98218  ?DLL_Append@Gesture@@YAHPAUtagDll@1@PAX@Z  (line unknown)
   82F98218  7D8802A6             mfspr r12,LR

@@ -41,6 +41,8 @@ LAB_825c49a8:
   825C49BC  7FC5F378             or r5,r30,r30
   825C49C0  38800000             li r4,0x0
   825C49C4  4873CBBD             bl 0x82d01580
+  825C49C8  7FE3FB78             or r3,r31,r31
+  825C49CC  48000008             b 0x825c49d4
 LAB_825c49d0:
   825C49D0  38600000             li r3,0x0
 LAB_825c49d4:
@@ -175,6 +177,7 @@ LAB_825c4b50:
   825C4B90  7FC5F378             or r5,r30,r30
   825C4B94  38800000             li r4,0x0
   825C4B98  4873C9E9             bl 0x82d01580
+  825C4B9C  7FE3FB78             or r3,r31,r31
 LAB_825c4ba0:
   825C4BA0  38210070             addi r1,r1,0x70
   825C4BA4  8181FFF8             lwz r12,-0x8(r1)

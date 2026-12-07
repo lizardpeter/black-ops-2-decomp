@@ -28,23 +28,21 @@ void _GetArgumentInfo_CSchemaAccess__QAAJPAUSCHEMA_ARGUMENT_INFO___Z
 }
 
 
-// 82B80120  GetConformanceInfo  (line unknown)
+// 82B80120  ?GetConformanceInfo@CSchemaAccess@@QAAJPAUSCHEMA_CONFORMANCE_INFO@@@Z  (line unknown)
 
-/* public: long __cdecl CSchemaAccess::GetConformanceInfo(struct SCHEMA_CONFORMANCE_INFO *) */
-
-long __thiscall
-CSchemaAccess::GetConformanceInfo(CSchemaAccess *this,SCHEMA_CONFORMANCE_INFO *param_1)
+void _GetConformanceInfo_CSchemaAccess__QAAJPAUSCHEMA_CONFORMANCE_INFO___Z
+               (undefined8 param_1,longlong param_2)
 
 {
   int iVar1;
   undefined4 local_20 [2];
   
   local_20[0] = 2;
-  iVar1 = _GetData_CBaseEndianBuffer__QAAJPAEPAK_Z(this,(longlong)(int)param_1,local_20);
+  iVar1 = _GetData_CBaseEndianBuffer__QAAJPAEPAK_Z(param_1,param_2,local_20);
   if (-1 < iVar1) {
-    iVar1 = _GetWord_CBaseEndianBuffer__QAAJPAG_Z(this,(longlong)(int)param_1 + 2);
+    _GetWord_CBaseEndianBuffer__QAAJPAG_Z(param_1,param_2 + 2);
   }
-  return iVar1;
+  return;
 }
 
 
@@ -62,26 +60,166 @@ void _GetConformingInfo_CSchemaAccess__QAAJPAUSCHEMA_CONFORMING_INFO___Z
 }
 
 
-// 82B801A8  GetUnionInfo  (line unknown)
+// 82B801A8  ?GetUnionInfo@CSchemaAccess@@QAAJPAUSCHEMA_UNION_INFO@@PAG@Z  (line unknown)
 
-/* public: long __cdecl CSchemaAccess::GetUnionInfo(struct SCHEMA_UNION_INFO *,unsigned short *) */
-
-long __thiscall
-CSchemaAccess::GetUnionInfo(CSchemaAccess *this,SCHEMA_UNION_INFO *param_1,ushort *param_2)
+void _GetUnionInfo_CSchemaAccess__QAAJPAUSCHEMA_UNION_INFO__PAG_Z
+               (undefined8 param_1,byte *param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29(this,param_1,param_2);
+  undefined8 uVar1;
+  int iVar2;
+  
+  uVar1 = __savegprlr_29();
+  iVar2 = _GetData_CBaseEndianBuffer__QAAJPAEPAK_Z();
+  if ((-1 < iVar2) && ((*param_2 & 0x40) != 0)) {
+    _GetWord_CBaseEndianBuffer__QAAJPAG_Z(uVar1,param_3);
+  }
+  __restgprlr_29();
+  return;
 }
 
 
 // 82B801F8  ?SkipScope@CSchemaAccess@@QAAJK@Z  (line unknown)
 
-void _SkipScope_CSchemaAccess__QAAJK_Z(void)
+/* WARNING: Restarted to delay deadcode elimination for space: stack */
+
+void _SkipScope_CSchemaAccess__QAAJK_Z(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_26();
+  bool bVar1;
+  undefined4 uVar2;
+  byte bVar3;
+  byte bVar4;
+  CBaseEndianBuffer *this;
+  int iVar5;
+  ushort uVar6;
+  uint uVar7;
+  byte local_60;
+  byte local_5f;
+  byte local_5e;
+  undefined1 uStack_5d;
+  ushort local_5c;
+  byte local_5a [2];
+  undefined1 local_58;
+  byte bStack_57;
+  undefined4 local_54;
+  uint local_50;
+  byte *local_4c;
+  undefined1 auStack_48 [72];
+  
+  this = (CBaseEndianBuffer *)__savegprlr_26();
+  if ((param_2 & 0xffffffff) < 0x10) {
+    local_54 = 1;
+    iVar5 = _GetData_CBaseEndianBuffer__QAAJPAEPAK_Z(this,&local_5f,&local_54);
+    if (iVar5 < 0) goto LAB_82b80384;
+    bVar3 = local_5f >> 2 & 3;
+    if ((bVar3 != 0) && ((bVar3 == 1 || (bVar3 < 3)))) {
+      iVar5 = _GetWord_CBaseEndianBuffer__QAAJPAG_Z(this,&local_5c);
+      if (-1 < iVar5) {
+        if ((local_5f & 0x80) != 0) {
+          local_54 = 1;
+          iVar5 = _GetData_CBaseEndianBuffer__QAAJPAEPAK_Z(this,&uStack_5d,&local_54);
+          if (iVar5 < 0) goto LAB_82b80384;
+        }
+        if (((local_5f & 0x40) == 0) ||
+           (iVar5 = _GetWord_CBaseEndianBuffer__QAAJPAG_Z(this,&local_5c), -1 < iVar5)) {
+          if ((local_5f & 0x20) != 0) {
+            local_54 = 2;
+            iVar5 = _GetData_CBaseEndianBuffer__QAAJPAEPAK_Z(this,local_5a,&local_54);
+            if ((iVar5 < 0) ||
+               (((local_5a[0] & 0x80) != 0 &&
+                (iVar5 = _GetWord_CBaseEndianBuffer__QAAJPAG_Z(this,&local_5c), iVar5 < 0))))
+            goto LAB_82b80384;
+          }
+          if ((local_5f & 0xc) == 8) {
+            iVar5 = _GetUnionInfo_CSchemaAccess__QAAJPAUSCHEMA_UNION_INFO__PAG_Z
+                              (this,&local_58,&local_5c);
+            bVar3 = bStack_57;
+            if (iVar5 < 0) goto LAB_82b80384;
+          }
+          else {
+            bVar3 = 0;
+          }
+          uVar6 = 0;
+          do {
+            if ((local_5f & 0xc) == 8) {
+              if (uVar6 < bVar3) {
+                iVar5 = _GetByte_CBaseEndianBuffer__QAAJPAE_Z(this,&local_5e);
+                if (iVar5 < 0) break;
+                uVar7 = 0;
+                if (local_5e != 0) {
+                  do {
+                    iVar5 = _GetWord_CBaseEndianBuffer__QAAJPAG_Z(this,&local_5c);
+                    if (iVar5 < 0) goto LAB_82b80384;
+                    uVar7 = uVar7 + 1;
+                  } while (uVar7 < local_5e);
+                }
+                iVar5 = _GetWord_CBaseEndianBuffer__QAAJPAG_Z(this,&local_5c);
+                if (iVar5 < 0) break;
+                local_50 = (uint)local_5c;
+                iVar5 = CBaseEndianBuffer::GetDataPointer(this,&local_4c,&local_50);
+                if (iVar5 < 0) break;
+                local_60 = *local_4c;
+              }
+              else {
+                local_54 = 1;
+                iVar5 = _GetData_CBaseEndianBuffer__QAAJPAEPAK_Z(this,&local_60,&local_54);
+                if (iVar5 < 0) break;
+                bVar1 = (local_60 & 0xc) == 0xc;
+LAB_82b80378:
+                if (!bVar1) goto LAB_82b8037c;
+              }
+            }
+            else {
+              local_54 = 1;
+              uVar2 = *(undefined4 *)(this + 0xc);
+              iVar5 = _GetData_CBaseEndianBuffer__QAAJPAEPAK_Z(this,&local_60,&local_54);
+              if (iVar5 < 0) break;
+              bVar4 = local_60 >> 2 & 3;
+              if (bVar4 == 0) {
+                if ((local_60 & 0x80) != 0) {
+                  local_54 = 1;
+                  iVar5 = _GetData_CBaseEndianBuffer__QAAJPAEPAK_Z(this,&uStack_5d,&local_54);
+                  if (iVar5 < 0) break;
+                }
+                if (((local_60 & 0x40) != 0) &&
+                   (iVar5 = _GetWord_CBaseEndianBuffer__QAAJPAG_Z(this,&local_5c), iVar5 < 0))
+                break;
+                if ((local_60 & 0x20) != 0) {
+                  local_54 = 2;
+                  iVar5 = _GetData_CBaseEndianBuffer__QAAJPAEPAK_Z(this,local_5a,&local_54);
+                  if ((iVar5 < 0) ||
+                     (((local_5a[0] & 0x80) != 0 &&
+                      (iVar5 = _GetWord_CBaseEndianBuffer__QAAJPAG_Z(this,&local_5c), iVar5 < 0))))
+                  break;
+                }
+                if ((local_60 & 0x10) == 0) goto LAB_82b80468;
+                iVar5 = _GetConformanceInfo_CSchemaAccess__QAAJPAUSCHEMA_CONFORMANCE_INFO___Z
+                                  (this,auStack_48);
+              }
+              else {
+                bVar1 = bVar4 == 3;
+                if (2 < bVar4) goto LAB_82b80378;
+                _SeekTo_CBaseEndianBuffer__QAAJK_Z(this,uVar2);
+                iVar5 = _SkipScope_CSchemaAccess__QAAJK_Z(this,param_2 + 1);
+              }
+              if (iVar5 < 0) break;
+            }
+LAB_82b80468:
+            if ((local_5f & 0xc) == 8) {
+              uVar6 = uVar6 + 1;
+            }
+          } while ((local_60 & 0xc) != 0xc);
+        }
+      }
+      goto LAB_82b80384;
+    }
+  }
+LAB_82b8037c:
+  iVar5 = -0x7fffbffb;
+LAB_82b80384:
+  __restgprlr_26(iVar5);
+  return;
 }
 
 
@@ -120,20 +258,76 @@ _LookupConstantFromTable_CSchemaData__QAAJGPAK_Z(int param_1,uint param_2,undefi
 
 // 82B805D0  ?Bind@CSchemaInMemory@@QAAJPAEK@Z  (line unknown)
 
-void _Bind_CSchemaInMemory__QAAJPAEK_Z(void)
+void _Bind_CSchemaInMemory__QAAJPAEK_Z(undefined8 param_1,void *param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  ushort uVar1;
+  ushort uVar2;
+  void *_Dst;
+  int iVar3;
+  int iVar4;
+  undefined8 uVar5;
+  
+  _Dst = (void *)__savegprlr_29();
+  uVar5 = 0;
+  memcpy(_Dst,param_2,0x2c);
+  iVar3 = (int)param_2 + 0x2c;
+  if ((*(uint *)((int)_Dst + 8) & 1) == 0) {
+    uVar1 = *(ushort *)((int)_Dst + 0x26);
+    if (uVar1 != 0) {
+      *(int *)((int)_Dst + 0x3c) = iVar3;
+      iVar3 = (uint)uVar1 + iVar3;
+    }
+    uVar2 = *(ushort *)((int)_Dst + 0x28);
+    *(int *)((int)_Dst + 0x2c) = iVar3;
+    iVar4 = (uint)*(ushort *)((int)_Dst + 0x2a) * (uint)uVar2;
+    iVar3 = (uint)uVar2 * 4 + iVar3;
+    *(int *)((int)_Dst + 0x30) = iVar3;
+    iVar3 = iVar4 + iVar3;
+    iVar4 = (((*(int *)((int)_Dst + 0x14) + (uint)uVar2 * -4) - (uint)uVar1) - iVar4) + -0x2c;
+    *(int *)((int)_Dst + 0x34) = iVar3;
+    *(int *)((int)_Dst + 0x38) = iVar4;
+    iVar4 = iVar4 + iVar3;
+    *(int *)((int)_Dst + 0x40) = iVar4;
+    iVar4 = (uint)*(ushort *)((int)_Dst + 0x1a) * (uint)*(ushort *)((int)_Dst + 0x18) + iVar4;
+    *(int *)((int)_Dst + 0x44) = iVar4;
+    *(uint *)((int)_Dst + 0x48) = (uint)*(ushort *)((int)_Dst + 0x20) * 2 + iVar4;
+  }
+  else {
+    uVar5 = 0xffffffff80004005;
+  }
+  __restgprlr_29(uVar5);
+  return;
 }
 
 
 // 82B80698  ?BindToSchema@CSchemaAccess@@QAAJPAVCSchemaData@@KH@Z  (line unknown)
 
-void _BindToSchema_CSchemaAccess__QAAJPAVCSchemaData__KH_Z(void)
+void _BindToSchema_CSchemaAccess__QAAJPAVCSchemaData__KH_Z
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,int param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  int iVar2;
+  longlong lVar1;
+  undefined2 local_40;
+  undefined2 local_3e;
+  uint local_3c;
+  uint local_38;
+  
+  iVar2 = __savegprlr_28();
+  *(int *)(iVar2 + 0x14) = (int)param_2;
+  lVar1 = _GetSchemaEntry_CSchemaData__QAAJKPAUSCHEMA_TABLE_ENTRY___Z(param_2,param_3,&local_40);
+  if (-1 < lVar1) {
+    if (param_4 != 0) {
+      local_3e = local_40;
+      local_38 = local_3c;
+    }
+    lVar1 = 0;
+    _Bind_CBaseEndianBuffer__QAAXPAEKKH_Z
+              (iVar2,(ulonglong)*(uint *)((int)param_2 + 0x34) + (ulonglong)local_38,local_3e,
+               local_3e,1);
+  }
+  __restgprlr_28(lVar1);
+  return;
 }
 

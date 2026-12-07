@@ -2,11 +2,35 @@
 
 // 82972E38  cost  (line unknown)
 
-void cost(void)
+void cost(undefined8 param_1,undefined8 param_2,undefined8 param_3,ulonglong param_4,int param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_25();
+  char cVar1;
+  int iVar2;
+  ulonglong uVar3;
+  uint uVar4;
+  uint uVar5;
+  
+  iVar2 = __savegprlr_25();
+  uVar5 = (uint)*(byte *)(((int)param_4 >> 1) + (int)param_3);
+  uVar3 = param_4 & 1;
+  do {
+    cVar1 = *(char *)((int)param_2 + (int)param_4);
+    uVar4 = 0xff - uVar5;
+    if ((int)uVar3 == 0) {
+      uVar4 = uVar5;
+    }
+    if (cVar1 < '\x01') {
+      *(int *)(iVar2 + cVar1 * -4) = (&vp8_prob_cost)[uVar4] + param_5;
+    }
+    else {
+      cost(iVar2,param_2,param_3);
+    }
+    param_4 = param_4 + 1;
+    uVar3 = param_4 & 1;
+  } while ((int)uVar3 != 0);
+  __restgprlr_25();
+  return;
 }
 
 

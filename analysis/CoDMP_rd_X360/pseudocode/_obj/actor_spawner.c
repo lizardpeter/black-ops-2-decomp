@@ -27,8 +27,7 @@ undefined8 _SpotWouldTelefrag__YAHPAUgentity_t___Z(uint param_1)
     iVar1 = aiStack_1010[local_1040];
     if (((&DAT_83eaa514)[iVar1 * 199] != 0) && (*(int *)((&DAT_83eaa514)[iVar1 * 199] + 4) < 10))
     break;
-    if ((*(int *)(&DAT_83eaa518 + iVar1 * 0x31c) != 0) &&
-       (0 < *(int *)(iVar1 * 0x31c + -0x7c155a98))) {
+    if (((&DAT_83eaa518)[iVar1 * 199] != 0) && (0 < (int)(&DAT_83eaa568)[iVar1 * 199])) {
       return 1;
     }
     local_1040 = local_1040 + 1;
@@ -38,23 +37,55 @@ undefined8 _SpotWouldTelefrag__YAHPAUgentity_t___Z(uint param_1)
 
 
 // 82BD3F20  ?PointCouldSeeSpawn@@YAHABTvec3_t@@0HH@Z  (line unknown)
+// global DAT_84022a3c 84022a3c HighGlobal float (4)
 
-void _PointCouldSeeSpawn__YAHABTvec3_t__0HH_Z
-               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+undefined8
+_PointCouldSeeSpawn__YAHABTvec3_t__0HH_Z
+          (undefined4 param_1,int param_2,undefined4 param_3,undefined4 param_4)
 
 {
+  double dVar1;
   undefined4 uStack00000014;
-  undefined4 uStack0000001c;
+  int iStack0000001c;
   undefined4 uStack00000024;
   undefined4 uStack0000002c;
-  undefined1 auStack_30 [48];
+  undefined1 auStack_60 [12];
+  int local_54;
+  undefined1 local_50 [4];
+  float fStack_4c;
+  float fStack_48;
+  uint local_44;
+  float local_40;
+  undefined4 local_30 [4];
+  undefined4 local_20;
+  undefined4 local_1c;
   
   uStack00000014 = param_1;
-  uStack0000001c = param_2;
+  iStack0000001c = param_2;
   uStack00000024 = param_3;
   uStack0000002c = param_4;
-                    /* WARNING: Subroutine does not return */
-  __0col_context_t__QAA_XZ(auStack_30);
+  __0col_context_t__QAA_XZ(local_30);
+  _Vec3Sub__YAXABTvec3_t__0AAT1__Z(uStack00000014,iStack0000001c,auStack_60);
+  dVar1 = (double)_Vec3LengthSq__YAMABTvec3_t___Z(auStack_60);
+  local_40 = (float)dVar1;
+  if (local_40 * 1.0 <= DAT_84022a3c) {
+    local_54 = 0;
+    local_30[0] = 0x1801;
+    local_20 = uStack00000024;
+    local_1c = uStack0000002c;
+    for (local_44 = 0; local_44 < 0xb; local_44 = local_44 + 1) {
+      fStack_4c = *(float *)(iStack0000001c + 4) + -15.0 +
+                  *(float *)(&DAT_821274a4 + local_44 * 0xc) * 30.0;
+      fStack_48 = *(float *)(iStack0000001c + 8) + 0.0 +
+                  *(float *)(&DAT_821274a8 + local_44 * 0xc) * 48.0;
+      _SV_SightTracePoint__YAHPAHABTvec3_t__1AAUcol_context_t___Z
+                (&local_54,uStack00000014,local_50,local_30);
+      if (local_54 == 0) {
+        return 1;
+      }
+    }
+  }
+  return 0;
 }
 
 

@@ -189,43 +189,68 @@ undefined8 _LiveAntiCheat_RemoteConsoleText__YA_NW4ControllerIndex_t___Z(undefin
 
 // 8279FDB0  ?LiveAntiCheat_RemoteConsoleDumpLSPCache@@YA_NW4ControllerIndex_t@@@Z  (line unknown)
 
-void _LiveAntiCheat_RemoteConsoleDumpLSPCache__YA_NW4ControllerIndex_t___Z(undefined4 param_1)
+undefined8 _LiveAntiCheat_RemoteConsoleDumpLSPCache__YA_NW4ControllerIndex_t___Z(undefined4 param_1)
 
 {
   undefined4 uStack00000014;
-  undefined1 auStack_100f [4111];
+  undefined1 local_1010;
+  undefined1 auStack_100f [4095];
+  int local_10;
   
+  local_1010 = 0;
   uStack00000014 = param_1;
-                    /* WARNING: Subroutine does not return */
   memset(auStack_100f,0,0xfff);
+  local_10 = _Live_DumpLSPCacheToString__YAHPADH_Z(&local_1010,0x1000);
+  if (0 < local_10) {
+    _RCPrint__YAHW4ControllerIndex_t__PBD_Z(uStack00000014,&local_1010);
+    _RCSend__YAXW4ControllerIndex_t___Z(uStack00000014);
+  }
+  return 1;
 }
 
 
 // 8279FE20  ?LiveAntiCheat_RemoteConsoleDumpSGAddrCache@@YA_NW4ControllerIndex_t@@@Z  (line unknown)
 
-void _LiveAntiCheat_RemoteConsoleDumpSGAddrCache__YA_NW4ControllerIndex_t___Z(undefined4 param_1)
+undefined8
+_LiveAntiCheat_RemoteConsoleDumpSGAddrCache__YA_NW4ControllerIndex_t___Z(undefined4 param_1)
 
 {
   undefined4 uStack00000014;
-  undefined1 auStack_100f [4111];
+  undefined1 local_1010;
+  undefined1 auStack_100f [4095];
+  int local_10;
   
+  local_1010 = 0;
   uStack00000014 = param_1;
-                    /* WARNING: Subroutine does not return */
   memset(auStack_100f,0,0xfff);
+  local_10 = _Live_SGAddrCache_DumpToString__YAHPADH_Z(&local_1010,0x1000);
+  if (0 < local_10) {
+    _RCPrint__YAHW4ControllerIndex_t__PBD_Z(uStack00000014,&local_1010);
+    _RCSend__YAXW4ControllerIndex_t___Z(uStack00000014);
+  }
+  return 1;
 }
 
 
 // 8279FE90  ?LiveAntiCheat_GetLobbyPings@@YA_NW4ControllerIndex_t@@@Z  (line unknown)
 
-void _LiveAntiCheat_GetLobbyPings__YA_NW4ControllerIndex_t___Z(undefined4 param_1)
+undefined8 _LiveAntiCheat_GetLobbyPings__YA_NW4ControllerIndex_t___Z(undefined4 param_1)
 
 {
+  int iVar1;
   undefined4 uStack00000014;
+  undefined1 local_810;
   undefined1 auStack_80f [2063];
   
+  local_810 = 0;
   uStack00000014 = param_1;
-                    /* WARNING: Subroutine does not return */
   memset(auStack_80f,0,0x7ff);
+  iVar1 = _PartyMigrate_GetPingsAsString__YAHPADH_Z(&local_810,0x800);
+  if (0 < iVar1) {
+    _RCPrint__YAHW4ControllerIndex_t__PBD_Z(uStack00000014,&local_810);
+    _RCSend__YAXW4ControllerIndex_t___Z(uStack00000014);
+  }
+  return 1;
 }
 
 
@@ -299,15 +324,20 @@ undefined8 _LiveAntiCheat_RemoteConsoleCmd__YA_NW4ControllerIndex_t___Z(undefine
 
 // 827A0078  ?LiveAntiCheat_RemoteConsoleDumpTasks@@YA_NW4ControllerIndex_t@@@Z  (line unknown)
 
-void _LiveAntiCheat_RemoteConsoleDumpTasks__YA_NW4ControllerIndex_t___Z(undefined4 param_1)
+undefined8 _LiveAntiCheat_RemoteConsoleDumpTasks__YA_NW4ControllerIndex_t___Z(undefined4 param_1)
 
 {
   undefined4 uStack00000014;
+  undefined1 local_810;
   undefined1 auStack_80f [2063];
   
+  local_810 = 0;
   uStack00000014 = param_1;
-                    /* WARNING: Subroutine does not return */
   memset(auStack_80f,0,0x7ff);
+  _TaskManager2_DumpTasksToString__YAIPADI_Z(&local_810,0x800);
+  _RCPrint__YAHW4ControllerIndex_t__PBD_Z(uStack00000014,&local_810);
+  _RCSend__YAXW4ControllerIndex_t___Z(uStack00000014);
+  return 1;
 }
 
 

@@ -2540,7 +2540,7 @@ LAB_833088ec:
   833088F4  7D8803A6             mtspr LR,r12
   833088F8  4E800020             blr
 
-; 83308900  R_ReserveCodeMeshArgs  (line unknown)
+; 83308900  ?R_ReserveCodeMeshArgs@@YA_NHPAI@Z  (line unknown)
   83308900  7D8802A6             mfspr r12,LR
   83308904  9181FFF8             stw r12,-0x8(r1)
   83308908  9421FF90             stwu r1,-0x70(r1)
@@ -2733,7 +2733,7 @@ LAB_83308bb0:
   83308BB8  7D8803A6             mtspr LR,r12
   83308BBC  4E800020             blr
 
-; 83308BC0  R_GetCodeMeshArgs  (line unknown)
+; 83308BC0  ?R_GetCodeMeshArgs@@YAPATvec4_t@@I@Z  (line unknown)
   83308BC0  90610014             stw r3,0x14(r1)
   83308BC4  3D608586             lis r11,-0x7a7a
   83308BC8  814B6200             lwz r10,0x6200(r11)

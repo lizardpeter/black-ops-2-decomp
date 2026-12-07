@@ -5,9 +5,30 @@
   82C386D4  38630008             addi r3,r3,0x8
   82C386D8  480F5388             b 0x82d2da60
 
-; 82C386E8  getRealAddr  (line unknown)
+; 82C386E8  ?getRealAddr@bdAddrHandle@@QBA?BVbdAddr@@XZ  (line unknown)
   82C386E8  7D8802A6             mfspr r12,LR
   82C386EC  480C8351             bl 0x82d00a3c
+  82C386F0  3BE1FF80             subi r31,r1,0x80
+  82C386F4  9421FF80             stwu r1,-0x80(r1)
+  82C386F8  7C7E1B78             or r30,r3,r3
+  82C386FC  907F0094             stw r3,0x94(r31)
+  82C38700  7C9D2378             or r29,r4,r4
+  82C38704  39600000             li r11,0x0
+  82C38708  387F0050             addi r3,r31,0x50
+  82C3870C  917F0054             stw r11,0x54(r31)
+  82C38710  80840014             lwz r4,0x14(r4)
+  82C38714  4BFDA465             bl 0x82c12b78
+  82C38718  7FC3F378             or r3,r30,r30
+  82C3871C  389F0050             addi r4,r31,0x50
+  82C38720  A0BD0018             lhz r5,0x18(r29)
+  82C38724  4BFDA515             bl 0x82c12c38
+  82C38728  39600001             li r11,0x1
+  82C3872C  917F0054             stw r11,0x54(r31)
+  82C38730  387F0050             addi r3,r31,0x50
+  82C38734  4BFDA37D             bl 0x82c12ab0
+  82C38738  7FC3F378             or r3,r30,r30
+  82C3873C  383F0080             addi r1,r31,0x80
+  82C38740  480C834C             b 0x82d00a8c
 
 ; 82C38744  __unwind$71069  (line unknown)
   82C38744  3BECFF80             subi r31,r12,0x80

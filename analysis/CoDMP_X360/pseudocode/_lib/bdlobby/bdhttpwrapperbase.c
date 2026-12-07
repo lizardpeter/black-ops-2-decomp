@@ -11,47 +11,104 @@ void __3bdString__SAXPAX0_Z(void)
 
 // 82C31E40  ??$getHash@VbdString@@@bdHashingClass@@QBAIABVbdString@@@Z  (line unknown)
 
-void ___getHash_VbdString___bdHashingClass__QBAIABVbdString___Z(void)
+void ___getHash_VbdString___bdHashingClass__QBAIABVbdString___Z
+               (undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
+  char *pcVar1;
+  ulonglong uVar2;
+  ulonglong uVar3;
+  int iVar4;
+  longlong lVar5;
+  int iVar6;
+  
   __savegprlr_28();
+  lVar5 = 0;
+  iVar6 = 0;
+  uVar3 = _getLength_bdString__QBAIXZ(param_2);
+  iVar4 = _getBuffer_bdString__QBAPBDXZ(param_2);
+  uVar2 = uVar3 & 0xffffffff;
+  while (uVar2 != 0) {
+    pcVar1 = (char *)(iVar4 + iVar6);
+    iVar6 = iVar6 + 1;
+    lVar5 = (longlong)*pcVar1 + lVar5 * 0x1f;
+    uVar3 = uVar3 - 1;
+    uVar2 = uVar3;
+  }
+  __restgprlr_28(lVar5);
+  return;
 }
 
 
 // 82C31EA0  operator_delete  (line unknown)
+// global m_deallocateFunc 84f16544 HighGlobal _func_void_void_ptr * (4)
 
 /* public: static void __cdecl bdThread::operator delete(void *) */
 
 void bdThread::operator_delete(void *param_1)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29(param_1);
+  void *pvVar1;
+  
+  pvVar1 = (void *)__savegprlr_29(param_1);
+  if (bdMemory::m_deallocateFunc != (_func_void_void_ptr *)0x0) {
+    bdMutex::lock(&g_MemoryThreadLock);
+    (*bdMemory::m_deallocateFunc)(pvVar1);
+    bdMutex::unlock(&g_MemoryThreadLock);
+  }
+  __restgprlr_29();
+  return;
 }
 
 
 // 82C31EA8  operator_delete  (line unknown)
+// global m_deallocateFunc 84f16544 HighGlobal _func_void_void_ptr * (4)
 
 /* public: static void __cdecl bdSemaphore::operator delete(void *) */
 
 void bdSemaphore::operator_delete(void *param_1)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29(param_1);
+  void *pvVar1;
+  
+  pvVar1 = (void *)__savegprlr_29(param_1);
+  if (bdMemory::m_deallocateFunc != (_func_void_void_ptr *)0x0) {
+    bdMutex::lock(&g_MemoryThreadLock);
+    (*bdMemory::m_deallocateFunc)(pvVar1);
+    bdMutex::unlock(&g_MemoryThreadLock);
+  }
+  __restgprlr_29();
+  return;
 }
 
 
-// 82C31EB8  bdHTTPWrapperBase  (line unknown)
+// 82C31EB8  ??0bdHTTPWrapperBase@@QAA@XZ  (line unknown)
 
-/* public: __cdecl bdHTTPWrapperBase::bdHTTPWrapperBase(void) */
-
-void __thiscall bdHTTPWrapperBase::bdHTTPWrapperBase(bdHTTPWrapperBase *this)
+void __0bdHTTPWrapperBase__QAA_XZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29(this);
+  undefined4 *puVar2;
+  ulonglong uVar1;
+  undefined4 uVar3;
+  
+  puVar2 = (undefined4 *)__savegprlr_29();
+  __0bdRunnable__QAA_XZ();
+  *(undefined1 *)(puVar2 + 3) = 0;
+  *puVar2 = &bdHTTPWrapperBase::_vftable_;
+  __0bdMutex__QAA_XZ(puVar2 + 4);
+  puVar2[6] = 0;
+  puVar2[7] = 0;
+  puVar2[8] = 0;
+  uVar1 = _allocate_bdMemory__SAPAXI_Z(4);
+  if ((uVar1 & 0xffffffff) == 0) {
+    uVar3 = 0;
+  }
+  else {
+    uVar3 = __0bdSemaphore__QAA_II_Z(uVar1,0,1);
+  }
+  puVar2[5] = uVar3;
+  __restgprlr_29(puVar2);
+  return;
 }
 
 
@@ -166,11 +223,45 @@ void _finalize_bdHTTPWrapperBase__QAAXXZ(int param_1)
 
 // 82C32110  ?startAsyncOperation@bdHTTPWrapperBase@@IAA_NW4bdOperation@1@@Z  (line unknown)
 
-void _startAsyncOperation_bdHTTPWrapperBase__IAA_NW4bdOperation_1__Z(void)
+void _startAsyncOperation_bdHTTPWrapperBase__IAA_NW4bdOperation_1__Z
+               (undefined8 param_1,undefined4 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  int iVar2;
+  undefined8 uVar1;
+  ulonglong uVar3;
+  
+  iVar2 = __savegprlr_27();
+  uVar3 = 1;
+  bdMutex::lock((bdMutex *)(iVar2 + 0x10));
+  if (*(char *)(iVar2 + 0xc) == '\0') {
+    if (*(int *)(iVar2 + 0x18) == 0) {
+      uVar3 = _allocate_bdMemory__SAPAXI_Z(0x20);
+      if ((uVar3 & 0xffffffff) == 0) {
+        uVar1 = 0;
+      }
+      else {
+        uVar1 = __0bdThread__QAA_PAVbdRunnable__HI_Z(uVar3,iVar2,0,0x8000);
+      }
+      *(int *)(iVar2 + 0x18) = (int)uVar1;
+      uVar3 = _start_bdThread__QAA_NPBXI_Z(uVar1,0,0);
+    }
+  }
+  else {
+    uVar3 = 0;
+  }
+  bdMutex::unlock((bdMutex *)(iVar2 + 0x10));
+  if ((uVar3 & 0xff) == 0) {
+    *(undefined4 *)(iVar2 + 0x1c) = 3;
+    *(undefined4 *)(iVar2 + 0x20) = 0;
+  }
+  else {
+    *(undefined4 *)(iVar2 + 0x20) = param_2;
+    *(undefined4 *)(iVar2 + 0x1c) = 1;
+    bdSemaphore::release(*(bdSemaphore **)(iVar2 + 0x14));
+  }
+  __restgprlr_27(uVar3);
+  return;
 }
 
 
@@ -198,15 +289,49 @@ void _setLSPEnumState_bdHTTPWrapperBase__QAAXPAVbdLSPEnumerator___Z(int param_1,
 
 // 82C32210  ?start@bdLSPEnumerator@@QAAXPBD@Z  (line unknown)
 
-void _start_bdLSPEnumerator__QAAXPBD_Z(void)
+void _start_bdLSPEnumerator__QAAXPBD_Z(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  int iVar1;
+  int iVar2;
+  BOOL BVar3;
+  undefined4 *puVar4;
+  int local_30 [12];
+  
+  iVar1 = __savegprlr_29();
+  puVar4 = (undefined4 *)(iVar1 + 0x3c);
+  if (*(int *)(iVar1 + 0x3c) == 0) {
+    local_30[0] = 0;
+    if (*(int *)(iVar1 + 0x38) == 0) {
+      *(undefined4 *)(iVar1 + 0x38) = 0x41;
+    }
+    iVar2 = XTitleServerCreateEnumerator(param_2,*(undefined4 *)(iVar1 + 0x38),local_30,puVar4);
+    if ((iVar2 == 0) && (local_30[0] != 0)) {
+      if (*(int *)(iVar1 + 0x34) != 0) {
+        _deallocate_bdMemory__SAXPAX_Z();
+        *(undefined4 *)(iVar1 + 0x34) = 0;
+      }
+      param_2 = _allocate_bdMemory__SAPAXI_Z(local_30[0]);
+      *(int *)(iVar1 + 0x34) = (int)param_2;
+      if ((param_2 & 0xffffffff) != 0) {
+        memset((void *)(iVar1 + 0x18),0,0x1c);
+        param_2 = XEnumerate(*puVar4,*(undefined4 *)(iVar1 + 0x34),local_30[0],0,
+                             (void *)(iVar1 + 0x18));
+      }
+    }
+    else {
+      BVar3 = CloseHandle((HANDLE)*puVar4);
+      param_2 = (ulonglong)BVar3;
+      *puVar4 = 0;
+    }
+  }
+  __restgprlr_29(param_2);
+  return;
 }
 
 
 // 82C322E0  operator_delete  (line unknown)
+// global m_deallocateFunc 84f16544 HighGlobal _func_void_void_ptr * (4)
 
 /* public: static void __cdecl bdHashMap<class bdString,class bdArray<class bdString>,class
    bdHashingClass>::Node::operator delete(void *) */
@@ -214,26 +339,30 @@ void _start_bdLSPEnumerator__QAAXPBD_Z(void)
 void bdHashMap<bdString,bdArray<bdString>,bdHashingClass>::Node::operator_delete(void *param_1)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29(param_1);
+  void *pvVar1;
+  
+  pvVar1 = (void *)__savegprlr_29(param_1);
+  if (bdMemory::m_deallocateFunc != (_func_void_void_ptr *)0x0) {
+    bdMutex::lock(&g_MemoryThreadLock);
+    (*bdMemory::m_deallocateFunc)(pvVar1);
+    bdMutex::unlock(&g_MemoryThreadLock);
+  }
+  __restgprlr_29();
+  return;
 }
 
 
-// 82C322F0  copyConstructObjectObject  (line unknown)
+// 82C322F0  ?copyConstructObjectObject@?$bdArray@VbdString@@@@IBAXPAVbdString@@ABV2@@Z  (line unknown)
 
-/* protected: void __cdecl bdArray<class bdString>::copyConstructObjectObject(class bdString *,class
-   bdString const &)const  */
-
-void __thiscall
-bdArray<bdString>::copyConstructObjectObject
-          (bdArray<bdString> *this,bdString *param_1,bdString *param_2)
+void _copyConstructObjectObject___bdArray_VbdString____IBAXPAVbdString__ABV2__Z
+               (undefined8 param_1,ulonglong param_2,undefined8 param_3)
 
 {
-  bdString *pbStack0000001c;
+  undefined4 uStack0000001c;
   
-  if (param_1 != (bdString *)0x0) {
-    pbStack0000001c = param_1;
-    __0bdString__QAA_ABV0__Z(param_1,param_2);
+  uStack0000001c = (undefined4)param_2;
+  if ((param_2 & 0xffffffff) != 0) {
+    __0bdString__QAA_ABV0__Z(param_2,param_3);
   }
   return;
 }
@@ -253,11 +382,30 @@ void __unwind_72817(void)
 
 // 82C32368  ?copyConstructArrayArray@?$bdArray@VbdString@@@@IBAXPAVbdString@@PBV2@I@Z  (line unknown)
 
-void _copyConstructArrayArray___bdArray_VbdString____IBAXPAVbdString__PBV2_I_Z(void)
+void _copyConstructArrayArray___bdArray_VbdString____IBAXPAVbdString__PBV2_I_Z
+               (undefined8 param_1,ulonglong param_2,longlong param_3,undefined8 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
+  undefined4 uVar1;
+  int iVar2;
+  longlong lVar3;
+  
+  iVar2 = (int)param_4;
+  uVar1 = (undefined4)((ulonglong)param_4 >> 0x20);
   __savegprlr_28();
+  if (iVar2 != 0) {
+    param_3 = param_3 - param_2;
+    lVar3 = CONCAT44(uVar1,iVar2);
+    do {
+      if ((param_2 & 0xffffffff) != 0) {
+        __0bdString__QAA_ABV0__Z(param_2,param_3 + param_2);
+      }
+      lVar3 = lVar3 + -1;
+      param_2 = param_2 + 4;
+    } while (lVar3 != 0);
+  }
+  __restgprlr_28();
+  return;
 }
 
 
@@ -275,11 +423,22 @@ void __unwind_72853(void)
 
 // 82C323E8  ?uninitializedCopy@?$bdArray@VbdString@@@@IBAPAVbdString@@ABV1@@Z  (line unknown)
 
-void _uninitializedCopy___bdArray_VbdString____IBAPAVbdString__ABV1__Z(void)
+void _uninitializedCopy___bdArray_VbdString____IBAPAVbdString__ABV1__Z
+               (undefined8 param_1,undefined4 *param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined8 uVar1;
+  undefined8 uVar2;
+  
+  uVar1 = __savegprlr_29();
+  uVar2 = 0;
+  if (param_2[1] != 0) {
+    uVar2 = _allocate_bdMemory__SAPAXI_Z(param_2[1] << 2);
+    _copyConstructArrayArray___bdArray_VbdString____IBAXPAVbdString__PBV2_I_Z
+              (uVar1,uVar2,*param_2,param_2[2]);
+  }
+  __restgprlr_29(uVar2);
+  return;
 }
 
 
@@ -353,12 +512,12 @@ int _getIterator___bdHashMap_VbdString__V__bdArray_VbdString____VbdHashingClass_
 
 // 82C32568  ?createMap@?$bdHashMap@VbdString@@V?$bdArray@VbdString@@@@VbdHashingClass@@@@IAAXIM@Z  (line unknown)
 
-void _createMap___bdHashMap_VbdString__V__bdArray_VbdString____VbdHashingClass____IAAXIM_Z
-               (double param_1,undefined4 *param_2,undefined8 param_3)
+void * _createMap___bdHashMap_VbdString__V__bdArray_VbdString____VbdHashingClass____IAAXIM_Z
+                 (double param_1,undefined4 *param_2,undefined8 param_3)
 
 {
   ulonglong uVar1;
-  void *_Dst;
+  void *pvVar2;
   
   if ((param_1 <= 0.0) || (1.0 < param_1)) {
     param_2[2] = 0x3f400000;
@@ -368,20 +527,46 @@ void _createMap___bdHashMap_VbdString__V__bdArray_VbdString____VbdHashingClass__
   param_2[1] = (int)uVar1;
   param_2[2] = (float)param_1;
   param_2[3] = (int)(longlong)((double)(uVar1 & 0xffffffff) * param_1);
-  _Dst = (void *)_allocate_bdMemory__SAPAXI_Z((uVar1 & 0x3fffffff) << 2);
-  param_2[4] = _Dst;
-                    /* WARNING: Subroutine does not return */
-  memset(_Dst,0,param_2[1] << 2);
+  pvVar2 = (void *)_allocate_bdMemory__SAPAXI_Z((uVar1 & 0x3fffffff) << 2);
+  param_2[4] = pvVar2;
+  pvVar2 = memset(pvVar2,0,param_2[1] << 2);
+  return pvVar2;
 }
 
 
 // 82C32620  ?increaseCapacity@?$bdArray@VbdString@@@@QAAXI@Z  (line unknown)
 
-void _increaseCapacity___bdArray_VbdString____QAAXI_Z(void)
+void _increaseCapacity___bdArray_VbdString____QAAXI_Z(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  uint *puVar1;
+  ulonglong uVar2;
+  undefined8 uVar3;
+  ulonglong uVar4;
+  ulonglong uVar5;
+  
+  puVar1 = (uint *)__savegprlr_27();
+  uVar2 = (ulonglong)puVar1[1];
+  if ((param_2 & 0xffffffff) <= uVar2) {
+    param_2 = uVar2;
+  }
+  uVar2 = uVar2 + param_2;
+  uVar3 = 0;
+  if (uVar2 != 0) {
+    uVar3 = _allocate_bdMemory__SAPAXI_Z((uVar2 & 0x3fffffff) << 2);
+    _copyConstructArrayArray___bdArray_VbdString____IBAXPAVbdString__PBV2_I_Z
+              (puVar1,uVar3,*puVar1,puVar1[2]);
+  }
+  uVar4 = (ulonglong)*puVar1;
+  for (uVar5 = (ulonglong)puVar1[2]; uVar5 != 0; uVar5 = uVar5 - 1) {
+    __1bdString__QAA_XZ(uVar4);
+    uVar4 = uVar4 + 4;
+  }
+  _deallocate_bdMemory__SAXPAX_Z(*puVar1);
+  *puVar1 = (uint)uVar3;
+  puVar1[1] = (uint)uVar2;
+  __restgprlr_27();
+  return;
 }
 
 
@@ -390,20 +575,65 @@ void _increaseCapacity___bdArray_VbdString____QAAXI_Z(void)
 void _clear___bdArray_VbdString____QAAXXZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  uint *puVar1;
+  ulonglong uVar2;
+  ulonglong uVar3;
+  
+  puVar1 = (uint *)__savegprlr_29();
+  uVar2 = (ulonglong)*puVar1;
+  for (uVar3 = (ulonglong)puVar1[2]; uVar3 != 0; uVar3 = uVar3 - 1) {
+    __1bdString__QAA_XZ(uVar2);
+    uVar2 = uVar2 + 4;
+  }
+  _deallocate_bdMemory__SAXPAX_Z(*puVar1);
+  *puVar1 = 0;
+  puVar1[2] = 0;
+  puVar1[1] = 0;
+  __restgprlr_29();
+  return;
 }
 
 
-// 82C32708  decreaseCapacity  (line unknown)
+// 82C32708  ?decreaseCapacity@?$bdArray@VbdString@@@@QAAXI@Z  (line unknown)
 
-/* public: void __cdecl bdArray<class bdString>::decreaseCapacity(unsigned int) */
-
-void __thiscall bdArray<bdString>::decreaseCapacity(bdArray<bdString> *this,uint param_1)
+void _decreaseCapacity___bdArray_VbdString____QAAXI_Z(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28(this,param_1);
+  ulonglong uVar1;
+  uint *puVar2;
+  ulonglong uVar3;
+  ulonglong uVar4;
+  undefined8 uVar5;
+  
+  puVar2 = (uint *)__savegprlr_28();
+  uVar3 = (ulonglong)puVar2[1];
+  if (((ulonglong)puVar2[2] & 0x3fffffff) << 2 < uVar3) {
+    uVar4 = uVar3 - puVar2[2];
+    if ((param_2 & 0xffffffff) <= (uVar4 & 0xffffffff)) {
+      uVar4 = param_2;
+    }
+    uVar1 = (ulonglong)(puVar2[1] >> 1);
+    if ((uVar4 & 0xffffffff) <= uVar1) {
+      uVar4 = uVar1;
+    }
+    uVar3 = uVar3 - uVar4;
+    uVar5 = 0;
+    puVar2[1] = (uint)uVar3;
+    if (uVar3 != 0) {
+      uVar5 = _allocate_bdMemory__SAPAXI_Z((uVar3 & 0x3fffffff) << 2);
+      _copyConstructArrayArray___bdArray_VbdString____IBAXPAVbdString__PBV2_I_Z
+                (puVar2,uVar5,*puVar2,puVar2[2]);
+    }
+    uVar4 = (ulonglong)*puVar2;
+    for (uVar3 = (ulonglong)puVar2[2]; uVar3 != 0; uVar3 = uVar3 - 1) {
+      __1bdString__QAA_XZ(uVar4);
+      uVar4 = uVar4 + 4;
+    }
+    _deallocate_bdMemory__SAXPAX_Z(*puVar2);
+    *puVar2 = (uint)uVar5;
+  }
+  __restgprlr_28();
+  return;
 }
 
 
@@ -414,40 +644,51 @@ void __thiscall bdArray<bdString>::decreaseCapacity(bdArray<bdString> *this,uint
 void __thiscall bdArray<bdString>::~bdArray<bdString>(bdArray<bdString> *this)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29(this);
-}
-
-
-// 82C327C0  pushBack  (line unknown)
-
-/* public: void __cdecl bdArray<class bdString>::pushBack(class bdString const &) */
-
-void __thiscall bdArray<bdString>::pushBack(bdArray<bdString> *this,bdString *param_1)
-
-{
-  if (*(int *)(this + 8) == *(int *)(this + 4)) {
-    _increaseCapacity___bdArray_VbdString____QAAXI_Z(this,1);
+  uint *puVar1;
+  ulonglong uVar2;
+  ulonglong uVar3;
+  
+  puVar1 = (uint *)__savegprlr_29(this);
+  uVar2 = (ulonglong)*puVar1;
+  for (uVar3 = (ulonglong)puVar1[2]; uVar3 != 0; uVar3 = uVar3 - 1) {
+    __1bdString__QAA_XZ(uVar2);
+    uVar2 = uVar2 + 4;
   }
-  copyConstructObjectObject(this,(bdString *)(*(int *)(this + 8) * 4 + *(int *)this),param_1);
-  *(int *)(this + 8) = *(int *)(this + 8) + 1;
+  _deallocate_bdMemory__SAXPAX_Z(*puVar1);
+  *puVar1 = 0;
+  puVar1[2] = 0;
+  puVar1[1] = 0;
+  __restgprlr_29();
   return;
 }
 
 
-// 82C32840  ~Node  (line unknown)
+// 82C327C0  ?pushBack@?$bdArray@VbdString@@@@QAAXABVbdString@@@Z  (line unknown)
 
-/* public: __cdecl bdHashMap<class bdString,class bdArray<class bdString>,class
-   bdHashingClass>::Node::~Node(void) */
-
-void __thiscall bdHashMap<bdString,bdArray<bdString>,bdHashingClass>::Node::~Node(Node *this)
+void _pushBack___bdArray_VbdString____QAAXABVbdString___Z(uint *param_1,undefined8 param_2)
 
 {
-  Node *pNStack00000014;
+  if (param_1[2] == param_1[1]) {
+    _increaseCapacity___bdArray_VbdString____QAAXI_Z(param_1,1);
+  }
+  _copyConstructObjectObject___bdArray_VbdString____IBAXPAVbdString__ABV2__Z
+            (param_1,((ulonglong)param_1[2] & 0x3fffffff) * 4 + (ulonglong)*param_1,param_2);
+  param_1[2] = param_1[2] + 1;
+  return;
+}
+
+
+// 82C32840  ??1Node@?$bdHashMap@VbdString@@V?$bdArray@VbdString@@@@VbdHashingClass@@@@QAA@XZ  (line unknown)
+
+void __1Node___bdHashMap_VbdString__V__bdArray_VbdString____VbdHashingClass____QAA_XZ
+               (longlong param_1)
+
+{
+  undefined4 uStack00000014;
   
-  pNStack00000014 = this;
-  __1bdString__QAA_XZ((longlong)(int)this + 0xc);
-  _clear___bdArray_VbdString____QAAXXZ((longlong)(int)this);
+  uStack00000014 = (undefined4)param_1;
+  __1bdString__QAA_XZ(param_1 + 0xc);
+  _clear___bdArray_VbdString____QAAXXZ(param_1);
   return;
 }
 
@@ -464,19 +705,24 @@ void __unwind_73162(void)
 }
 
 
-// 82C328B8  Node  (line unknown)
+// 82C328B8  ??0Node@?$bdHashMap@VbdString@@V?$bdArray@VbdString@@@@VbdHashingClass@@@@QAA@ABVbdString@@ABV?$bdArray@VbdString@@@@QAV01@@Z  (line unknown)
 
-/* public: __cdecl bdHashMap<class bdString,class bdArray<class bdString>,class
-   bdHashingClass>::Node::Node(class bdString const &,class bdArray<class bdString> const &,class
-   bdHashMap<class bdString,class bdArray<class bdString>,class bdHashingClass>::Node * const) */
-
-void __thiscall
-bdHashMap<bdString,bdArray<bdString>,bdHashingClass>::Node::Node
-          (Node *this,bdString *param_1,bdArray<bdString> *param_2,Node *param_3)
+void __0Node___bdHashMap_VbdString__V__bdArray_VbdString____VbdHashingClass____QAA_ABVbdString__ABV__bdArray_VbdString____QAV01__Z
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined4 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28(this,param_1,param_2,param_3);
+  undefined4 *puVar1;
+  undefined4 uVar2;
+  
+  puVar1 = (undefined4 *)__savegprlr_28();
+  puVar1[1] = *(undefined4 *)((int)param_3 + 4);
+  puVar1[2] = *(undefined4 *)((int)param_3 + 8);
+  uVar2 = _uninitializedCopy___bdArray_VbdString____IBAPAVbdString__ABV1__Z(puVar1,param_3);
+  *puVar1 = uVar2;
+  __0bdString__QAA_ABV0__Z(puVar1 + 3,param_2);
+  puVar1[4] = param_4;
+  __restgprlr_28(puVar1);
+  return;
 }
 
 
@@ -494,27 +740,120 @@ void __unwind_73183(void)
 
 // 82C32938  ??4?$bdArray@VbdString@@@@QAAXABV0@@Z  (line unknown)
 
-void __4__bdArray_VbdString____QAAXABV0__Z(void)
+void __4__bdArray_VbdString____QAAXABV0__Z(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  uint uVar1;
+  uint *puVar2;
+  uint *puVar3;
+  ulonglong uVar4;
+  uint uVar5;
+  ulonglong uVar6;
+  ulonglong uVar7;
+  longlong lVar8;
+  longlong lVar9;
+  
+  uVar4 = __savegprlr_27();
+  if ((uVar4 & 0xffffffff) != (param_2 & 0xffffffff)) {
+    puVar2 = (uint *)param_2;
+    uVar1 = puVar2[2];
+    uVar6 = (ulonglong)uVar1;
+    puVar3 = (uint *)uVar4;
+    if (puVar3[1] < uVar6) {
+      _clear___bdArray_VbdString____QAAXXZ();
+      uVar5 = _uninitializedCopy___bdArray_VbdString____IBAPAVbdString__ABV1__Z(uVar4,param_2);
+      *puVar3 = uVar5;
+      puVar3[1] = puVar2[1];
+    }
+    else {
+      if (uVar6 <= puVar3[2]) {
+        if (uVar6 != 0) {
+          lVar9 = 0;
+          uVar7 = uVar6;
+          do {
+            __4bdString__QAAAAV0_ABV0__Z(lVar9 + (ulonglong)*puVar3,lVar9 + (ulonglong)*puVar2);
+            uVar7 = uVar7 - 1;
+            lVar9 = lVar9 + 4;
+          } while (uVar7 != 0);
+        }
+        lVar8 = ((ulonglong)uVar1 & 0x3fffffff) * 4 + (ulonglong)*puVar3;
+        for (lVar9 = puVar3[2] - uVar6; lVar9 != 0; lVar9 = lVar9 + -1) {
+          __1bdString__QAA_XZ(lVar8);
+          lVar8 = lVar8 + 4;
+        }
+        puVar3[2] = uVar1;
+        _decreaseCapacity___bdArray_VbdString____QAAXI_Z(uVar4,0);
+        goto LAB_82c32a64;
+      }
+      uVar5 = 0;
+      if (puVar3[2] != 0) {
+        lVar9 = 0;
+        do {
+          __4bdString__QAAAAV0_ABV0__Z(lVar9 + (ulonglong)*puVar3,lVar9 + (ulonglong)*puVar2);
+          uVar5 = uVar5 + 1;
+          lVar9 = lVar9 + 4;
+        } while (uVar5 < puVar3[2]);
+      }
+      lVar9 = ((ulonglong)puVar3[2] & 0x3fffffff) * 4;
+      _copyConstructArrayArray___bdArray_VbdString____IBAXPAVbdString__PBV2_I_Z
+                (uVar4,lVar9 + (ulonglong)*puVar3,(ulonglong)*puVar2 + lVar9,uVar6 - puVar3[2]);
+    }
+    puVar3[2] = uVar1;
+  }
+LAB_82c32a64:
+  __restgprlr_27();
+  return;
 }
 
 
-// 82C32A78  put  (line unknown)
+// 82C32A78  ?put@?$bdHashMap@VbdString@@V?$bdArray@VbdString@@@@VbdHashingClass@@@@QAA_NABVbdString@@ABV?$bdArray@VbdString@@@@@Z  (line unknown)
 
-/* public: bool __cdecl bdHashMap<class bdString,class bdArray<class bdString>,class
-   bdHashingClass>::put(class bdString const &,class bdArray<class bdString> const &) */
-
-bool __thiscall
-bdHashMap<bdString,bdArray<bdString>,bdHashingClass>::put
-          (bdHashMap<bdString,bdArray<bdString>,bdHashingClass> *this,bdString *param_1,
-          bdArray<bdString> *param_2)
+void _put___bdHashMap_VbdString__V__bdArray_VbdString____VbdHashingClass____QAA_NABVbdString__ABV__bdArray_VbdString_____Z
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_25(this,param_1,param_2);
+  int iVar1;
+  int *piVar4;
+  ulonglong uVar2;
+  char cVar6;
+  undefined4 uVar5;
+  undefined8 uVar3;
+  ulonglong uVar7;
+  
+  piVar4 = (int *)__savegprlr_25();
+  uVar2 = ___getHash_VbdString___bdHashingClass__QBAIABVbdString___Z(piVar4 + 5);
+  uVar7 = (ulonglong)(uint)piVar4[1] - 1 & uVar2;
+  iVar1 = *(int *)((int)((uVar7 & 0xffffffff) << 2) + piVar4[4]);
+  do {
+    if (iVar1 == 0) {
+      if ((uint)piVar4[3] < *piVar4 + 1U) {
+        _resize___bdHashMap_VbdString__V__bdArray_VbdString____VbdHashingClass____IAAXI_Z
+                  (piVar4,piVar4[1] << 1);
+        uVar7 = (ulonglong)(uint)piVar4[1] - 1 & uVar2;
+      }
+      *piVar4 = *piVar4 + 1;
+      uVar2 = _allocate_bdMemory__SAPAXI_Z(0x14);
+      if ((uVar2 & 0xffffffff) == 0) {
+        uVar5 = 0;
+      }
+      else {
+        uVar5 = __0Node___bdHashMap_VbdString__V__bdArray_VbdString____VbdHashingClass____QAA_ABVbdString__ABV__bdArray_VbdString____QAV01__Z
+                          (uVar2,param_2,param_3,
+                           *(undefined4 *)((int)((uVar7 & 0xffffffff) << 2) + piVar4[4]));
+      }
+      uVar3 = 1;
+      *(undefined4 *)((int)((uVar7 & 0xffffffff) << 2) + piVar4[4]) = uVar5;
+LAB_82c32b68:
+      __restgprlr_25(uVar3);
+      return;
+    }
+    cVar6 = __8bdString__QBA_NABV0__Z(param_2,iVar1 + 0xc);
+    if (cVar6 != '\0') {
+      uVar3 = 0;
+      goto LAB_82c32b68;
+    }
+    iVar1 = *(int *)(iVar1 + 0x10);
+  } while( true );
 }
 
 
@@ -536,23 +875,78 @@ void __unwind_73285(void)
 void _clear___bdHashMap_VbdString__V__bdArray_VbdString____VbdHashingClass____QAAXXZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_26();
+  int iVar1;
+  int iVar2;
+  undefined4 *puVar3;
+  uint uVar4;
+  int iVar5;
+  
+  puVar3 = (undefined4 *)__savegprlr_26();
+  uVar4 = 0;
+  if (puVar3[1] != 0) {
+    iVar5 = 0;
+    do {
+      iVar2 = *(int *)(puVar3[4] + iVar5);
+      while (iVar2 != 0) {
+        iVar1 = *(int *)(iVar2 + 0x10);
+        __1Node___bdHashMap_VbdString__V__bdArray_VbdString____VbdHashingClass____QAA_XZ(iVar2);
+        _deallocate_bdMemory__SAXPAX_Z(iVar2);
+        iVar2 = iVar1;
+      }
+      uVar4 = uVar4 + 1;
+      *(undefined4 *)(puVar3[4] + iVar5) = 0;
+      iVar5 = iVar5 + 4;
+    } while (uVar4 < (uint)puVar3[1]);
+  }
+  *puVar3 = 0;
+  __restgprlr_26();
+  return;
 }
 
 
-// 82C32C18  resize  (line unknown)
+// 82C32C18  ?resize@?$bdHashMap@VbdString@@V?$bdArray@VbdString@@@@VbdHashingClass@@@@IAAXI@Z  (line unknown)
 
-/* protected: void __cdecl bdHashMap<class bdString,class bdArray<class bdString>,class
-   bdHashingClass>::resize(unsigned int) */
-
-void __thiscall
-bdHashMap<bdString,bdArray<bdString>,bdHashingClass>::resize
-          (bdHashMap<bdString,bdArray<bdString>,bdHashingClass> *this,uint param_1)
+void _resize___bdHashMap_VbdString__V__bdArray_VbdString____VbdHashingClass____IAAXI_Z
+               (undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_26(this,param_1);
+  int *piVar1;
+  int iVar2;
+  int iVar3;
+  undefined4 *puVar5;
+  ulonglong uVar4;
+  void *_Dst;
+  int *piVar6;
+  ulonglong uVar7;
+  
+  puVar5 = (undefined4 *)__savegprlr_26();
+  piVar1 = (int *)puVar5[4];
+  uVar7 = (ulonglong)(uint)puVar5[1];
+  uVar4 = _nextPowerOf2_bdBitOperations__SAII_Z(param_2);
+  if ((ulonglong)(uint)puVar5[1] < (uVar4 & 0xffffffff)) {
+    puVar5[1] = (int)uVar4;
+    puVar5[3] = (int)(longlong)((float)puVar5[2] * (float)(uVar4 & 0xffffffff));
+    _Dst = (void *)_allocate_bdMemory__SAPAXI_Z((uVar4 & 0x3fffffff) << 2);
+    puVar5[4] = _Dst;
+    *puVar5 = 0;
+    memset(_Dst,0,puVar5[1] << 2);
+    piVar6 = piVar1;
+    for (; uVar7 != 0; uVar7 = uVar7 - 1) {
+      iVar3 = *piVar6;
+      while (iVar3 != 0) {
+        _put___bdHashMap_VbdString__V__bdArray_VbdString____VbdHashingClass____QAA_NABVbdString__ABV__bdArray_VbdString_____Z
+                  (puVar5,iVar3 + 0xc,iVar3);
+        iVar2 = *(int *)(iVar3 + 0x10);
+        __1Node___bdHashMap_VbdString__V__bdArray_VbdString____VbdHashingClass____QAA_XZ(iVar3);
+        _deallocate_bdMemory__SAXPAX_Z(iVar3);
+        iVar3 = iVar2;
+      }
+      piVar6 = piVar6 + 1;
+    }
+    _deallocate_bdMemory__SAXPAX_Z(piVar1);
+  }
+  __restgprlr_26();
+  return;
 }
 
 
@@ -567,31 +961,107 @@ void __1__bdHashMap_VbdString__V__bdArray_VbdString____VbdHashingClass____QAA_XZ
 }
 
 
-// 82C32D30  remove  (line unknown)
+// 82C32D30  ?remove@?$bdHashMap@VbdString@@V?$bdArray@VbdString@@@@VbdHashingClass@@@@QAA_NABVbdString@@AAV?$bdArray@VbdString@@@@@Z  (line unknown)
 
-/* public: bool __cdecl bdHashMap<class bdString,class bdArray<class bdString>,class
-   bdHashingClass>::remove(class bdString const &,class bdArray<class bdString> &) */
-
-bool __thiscall
-bdHashMap<bdString,bdArray<bdString>,bdHashingClass>::remove
-          (bdHashMap<bdString,bdArray<bdString>,bdHashingClass> *this,bdString *param_1,
-          bdArray<bdString> *param_2)
+void _remove___bdHashMap_VbdString__V__bdArray_VbdString____VbdHashingClass____QAA_NABVbdString__AAV__bdArray_VbdString_____Z
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_26(this,param_1,param_2);
+  int iVar1;
+  int iVar2;
+  int iVar3;
+  int *piVar5;
+  uint uVar6;
+  char cVar7;
+  undefined8 uVar4;
+  int iVar8;
+  
+  piVar5 = (int *)__savegprlr_26();
+  uVar6 = ___getHash_VbdString___bdHashingClass__QBAIABVbdString___Z(piVar5 + 5);
+  iVar1 = (piVar5[1] - 1U & uVar6) * 4;
+  iVar3 = *(int *)(piVar5[4] + iVar1);
+  iVar8 = 0;
+  do {
+    iVar2 = iVar3;
+    if (iVar2 == 0) {
+      uVar4 = 0;
+LAB_82c32d98:
+      __restgprlr_26(uVar4);
+      return;
+    }
+    cVar7 = __8bdString__QBA_NABV0__Z(param_2,iVar2 + 0xc);
+    if (cVar7 != '\0') {
+      if (iVar8 == 0) {
+        *(undefined4 *)(piVar5[4] + iVar1) = *(undefined4 *)(iVar2 + 0x10);
+      }
+      else {
+        *(undefined4 *)(iVar8 + 0x10) = *(undefined4 *)(iVar2 + 0x10);
+      }
+      __4__bdArray_VbdString____QAAXABV0__Z(param_3,iVar2);
+      __1Node___bdHashMap_VbdString__V__bdArray_VbdString____VbdHashingClass____QAA_XZ(iVar2);
+      _deallocate_bdMemory__SAXPAX_Z(iVar2);
+      uVar4 = 1;
+      *piVar5 = *piVar5 + -1;
+      goto LAB_82c32d98;
+    }
+    iVar3 = *(int *)(iVar2 + 0x10);
+    iVar8 = iVar2;
+  } while( true );
 }
 
 
-// 82C32DF8  serverNameToIP  (line unknown)
+// 82C32DF8  ?serverNameToIP@bdHTTPWrapperBase@@IAA_NPAD@Z  (line unknown)
 
-/* protected: bool __cdecl bdHTTPWrapperBase::serverNameToIP(char *) */
+/* WARNING: Removing unreachable block (ram,0x82c32f08) */
+/* WARNING: Removing unreachable block (ram,0x82c32ed0) */
+/* WARNING: Removing unreachable block (ram,0x82c32f0c) */
 
-bool __thiscall bdHTTPWrapperBase::serverNameToIP(bdHTTPWrapperBase *this,char *param_1)
+void _serverNameToIP_bdHTTPWrapperBase__IAA_NPAD_Z(undefined8 param_1,longlong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28(this,param_1);
+  int iVar1;
+  ulonglong uVar2;
+  char *pcVar5;
+  longlong lVar3;
+  longlong lVar4;
+  undefined1 auStack_b0 [8];
+  undefined1 local_a8 [24];
+  undefined1 auStack_90 [144];
+  
+  iVar1 = __savegprlr_28();
+  lVar3 = param_2;
+  do {
+    pcVar5 = (char *)lVar3;
+    lVar3 = lVar3 + 1;
+  } while (*pcVar5 != '\0');
+  uVar2 = (lVar3 - param_2) - 1;
+  pcVar5 = "OPS2 - DW ATVI LSP";
+  lVar3 = 0;
+  if ((uVar2 & 0xffffffff) != 0) {
+    lVar4 = param_2;
+    do {
+      lVar3 = (ulonglong)*(byte *)lVar4 - (ulonglong)(byte)*pcVar5;
+      if (lVar3 != 0) break;
+      lVar4 = lVar4 + 1;
+      pcVar5 = pcVar5 + 1;
+    } while ((int)lVar4 != (int)param_2 + (int)uVar2);
+  }
+  lVar4 = param_2;
+  if ((int)lVar3 == 0) {
+    lVar4 = -0x7ded5484;
+  }
+  _bdStrlcpy__YAIQADQBDI_Z(auStack_90,lVar4,100);
+  __0bdString__QAA_QBD_Z(auStack_b0,auStack_90);
+  lVar3 = _getIterator___bdHashMap_VbdString__V__bdArray_VbdString____VbdHashingClass____QBAPAXABVbdString___Z
+                    (*(undefined4 *)(iVar1 + 8),auStack_b0);
+  if (lVar3 != 0) {
+    __4__bdArray_VbdString____QAAXABV0__Z(local_a8);
+  }
+  _bdStrlcpy__YAIQADQBDI_Z(param_2,0xffffffff8225c6da,1);
+  _clear___bdArray_VbdString____QAAXXZ(local_a8);
+  __1bdString__QAA_XZ(auStack_b0);
+  __restgprlr_28(0);
+  return;
 }
 
 
@@ -646,15 +1116,27 @@ int __0bdLSPEnumerator__QAA_XZ(int param_1)
 }
 
 
-// 82C33038  ~bdLSPEnumerator  (line unknown)
+// 82C33038  ??1bdLSPEnumerator@@QAA@XZ  (line unknown)
 
-/* public: __cdecl bdLSPEnumerator::~bdLSPEnumerator(void) */
-
-void __thiscall bdLSPEnumerator::~bdLSPEnumerator(bdLSPEnumerator *this)
+void __1bdLSPEnumerator__QAA_XZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29(this);
+  int iVar1;
+  
+  iVar1 = __savegprlr_29();
+  if (*(int *)(iVar1 + 0x3c) != 0) {
+    XCancelOverlapped(iVar1 + 0x18);
+    CloseHandle(*(HANDLE *)(iVar1 + 0x3c));
+    *(undefined4 *)(iVar1 + 0x3c) = 0;
+  }
+  if (*(int *)(iVar1 + 0x34) != 0) {
+    _deallocate_bdMemory__SAXPAX_Z();
+    *(undefined4 *)(iVar1 + 0x34) = 0;
+  }
+  _clear___bdHashMap_VbdString__V__bdArray_VbdString____VbdHashingClass____QAAXXZ(iVar1);
+  _deallocate_bdMemory__SAXPAX_Z(*(undefined4 *)(iVar1 + 0x10));
+  __restgprlr_29();
+  return;
 }
 
 
@@ -673,11 +1155,45 @@ void __unwind_73563(void)
 
 // 82C330D0  ?pump@bdLSPEnumerator@@QAA_NXZ  (line unknown)
 
+/* WARNING: Removing unreachable block (ram,0x82c3313c) */
+/* WARNING: Removing unreachable block (ram,0x82c33148) */
+/* WARNING: Removing unreachable block (ram,0x82c33150) */
+/* WARNING: Removing unreachable block (ram,0x82c33160) */
+/* WARNING: Removing unreachable block (ram,0x82c33168) */
+/* WARNING: Removing unreachable block (ram,0x82c33198) */
+/* WARNING: Removing unreachable block (ram,0x82c331a4) */
+/* WARNING: Removing unreachable block (ram,0x82c33228) */
+/* WARNING: Removing unreachable block (ram,0x82c3320c) */
+/* WARNING: Removing unreachable block (ram,0x82c33240) */
+
 void _pump_bdLSPEnumerator__QAA_NXZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_26();
+  int *piVar2;
+  undefined8 uVar1;
+  undefined1 local_78 [120];
+  
+  piVar2 = (int *)__savegprlr_26();
+  if (*(char *)(piVar2 + 0x10) == '\0') {
+    if ((piVar2[0xf] == 0) || (piVar2[6] == 0x3e5)) {
+      uVar1 = 0;
+      goto LAB_82c33184;
+    }
+    XGetOverlappedResult(piVar2 + 6,local_78,0);
+    if (0 < *piVar2) {
+      *(undefined1 *)(piVar2 + 0x10) = 1;
+    }
+    CloseHandle((HANDLE)piVar2[0xf]);
+    piVar2[0xf] = 0;
+    if (piVar2[0xd] != 0) {
+      _deallocate_bdMemory__SAXPAX_Z();
+      piVar2[0xd] = 0;
+    }
+  }
+  uVar1 = 1;
+LAB_82c33184:
+  __restgprlr_26(uVar1);
+  return;
 }
 
 
@@ -731,11 +1247,46 @@ void __unwind_73595(void)
 
 // 82C33350  ?parseURL@bdHTTPWrapperBase@@IAA_NQBDPADPAPADAAI@Z  (line unknown)
 
-void _parseURL_bdHTTPWrapperBase__IAA_NQBDPADPAPADAAI_Z(void)
+void _parseURL_bdHTTPWrapperBase__IAA_NQBDPADPAPADAAI_Z
+               (undefined8 param_1,ulonglong param_2,undefined8 param_3,uint *param_4,int *param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_26();
+  undefined8 uVar1;
+  char *pcVar2;
+  int iVar3;
+  ulonglong uVar4;
+  char *_Str;
+  
+  uVar1 = __savegprlr_26();
+  _Str = (char *)param_2;
+  pcVar2 = strchr(_Str,0x2f);
+  *param_4 = (uint)pcVar2;
+  if (pcVar2 != (char *)0x0) {
+    pcVar2 = strchr(_Str,0x3a);
+    if ((longlong)(int)pcVar2 == 0) {
+      iVar3 = strncmp(_Str,"https://",8);
+      *param_5 = (-(uint)(iVar3 != 0) & 0xfffffe95) + 0x1bb;
+      uVar4 = (ulonglong)*param_4 - 1;
+    }
+    else {
+      iVar3 = atoi(pcVar2 + 1);
+      uVar4 = (longlong)(int)pcVar2 - 1;
+      *param_5 = iVar3;
+      if ((((uVar4 & 0xffffffff) < (param_2 & 0xffffffff)) ||
+          ((ulonglong)*param_4 < (uVar4 & 0xffffffff))) || (iVar3 == 0)) goto LAB_82c33430;
+    }
+    uVar4 = (uVar4 - param_2) + 2;
+    if ((-1 < (longlong)uVar4) && ((uVar4 & 0xffffffff) < 0x181)) {
+      _bdStrlcpy__YAIQADQBDI_Z(param_3,param_2);
+      uVar1 = _serverNameToIP_bdHTTPWrapperBase__IAA_NPAD_Z(uVar1,param_3);
+      goto LAB_82c33434;
+    }
+  }
+LAB_82c33430:
+  uVar1 = 0;
+LAB_82c33434:
+  __restgprlr_26(uVar1);
+  return;
 }
 
 

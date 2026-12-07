@@ -123,6 +123,45 @@ LAB_8294a370:
 ; 8294A520  vp8_default_coef_probs  (line unknown)
   8294A520  7D8802A6             mfspr r12,LR
   8294A524  483B6509             bl 0x82d00a2c
+  8294A528  9421FF10             stwu r1,-0xf0(r1)
+  8294A52C  3D20853C             lis r9,-0x7ac4
+  8294A530  3D408215             lis r10,-0x7deb
+  8294A534  3D60820E             lis r11,-0x7df2
+  8294A538  7C7A1B78             or r26,r3,r3
+  8294A53C  3BC00000             li r30,0x0
+  8294A540  3BA999A0             subi r29,r9,0x6660
+  8294A544  3B8A6198             addi r28,r10,0x6198
+  8294A548  3B6B77D0             addi r27,r11,0x77d0
+LAB_8294a54c:
+  8294A54C  3B200008             li r25,0x8
+LAB_8294a550:
+  8294A550  3BE00000             li r31,0x0
+LAB_8294a554:
+  8294A554  7D7EFA14             add r11,r30,r31
+  8294A558  7F85E378             or r5,r28,r28
+  8294A55C  5569083C             rlwinm r9,r11,0x1,0x0,0x1e
+  8294A560  1D4B000B             mulli r10,r11,0xb
+  8294A564  7D2B4A14             add r9,r11,r9
+  8294A568  7D6AD214             add r11,r10,r26
+  8294A56C  55282036             rlwinm r8,r9,0x4,0x0,0x1b
+  8294A570  7FA4EB78             or r4,r29,r29
+  8294A574  39400001             li r10,0x1
+  8294A578  39200100             li r9,0x100
+  8294A57C  7D08DA14             add r8,r8,r27
+  8294A580  38E10050             addi r7,r1,0x50
+  8294A584  38CB4CEE             addi r6,r11,0x4cee
+  8294A588  3860000C             li r3,0xc
+  8294A58C  48005915             bl 0x8294fea0
+  8294A590  3BFF0001             addi r31,r31,0x1
+  8294A594  2F1F0003             cmpwi cr6,r31,0x3
+  8294A598  4198FFBC             blt cr6,0x8294a554
+  8294A59C  3739FFFF             subic. r25,r25,0x1
+  8294A5A0  3BDE0003             addi r30,r30,0x3
+  8294A5A4  4082FFAC             bne 0x8294a550
+  8294A5A8  2F1E0060             cmpwi cr6,r30,0x60
+  8294A5AC  4198FFA0             blt cr6,0x8294a54c
+  8294A5B0  382100F0             addi r1,r1,0xf0
+  8294A5B4  483B64C8             b 0x82d00a7c
 
 ; 8294A5B8  vp8_coef_tree_initialize  (line unknown)
   8294A5B8  7D8802A6             mfspr r12,LR

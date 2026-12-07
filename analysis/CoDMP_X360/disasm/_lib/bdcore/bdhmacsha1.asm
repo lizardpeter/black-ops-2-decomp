@@ -28,7 +28,7 @@ LAB_82d2dd80:
   82D2DDA8  91630000             stw r11,0x0(r3)
   82D2DDAC  480002E4             b 0x82d2e090
 
-; 82D2DDB0  process  (line unknown)
+; 82D2DDB0  ?process@bdHMacSHA1@@UAA_NQBEI@Z  (line unknown)
   82D2DDB0  38600001             li r3,0x1
   82D2DDB4  4E800020             blr
 
@@ -40,8 +40,13 @@ LAB_82d2dd80:
   82D2DDC8  80A50000             lwz r5,0x0(r5)
   82D2DDCC  38800000             li r4,0x0
   82D2DDD0  4BFD37B1             bl 0x82d01580
+  82D2DDD4  38600001             li r3,0x1
+  82D2DDD8  38210060             addi r1,r1,0x60
+  82D2DDDC  8181FFF8             lwz r12,-0x8(r1)
+  82D2DDE0  7D8803A6             mtspr LR,r12
+  82D2DDE4  4E800020             blr
 
-; 82D2DDE8  bdHMacSHA1  (line unknown)
+; 82D2DDE8  ??0bdHMacSHA1@@QAA@QBEI@Z  (line unknown)
   82D2DDE8  3D608225             lis r11,-0x7ddb
   82D2DDEC  396B29B0             addi r11,r11,0x29b0
   82D2DDF0  91630000             stw r11,0x0(r3)

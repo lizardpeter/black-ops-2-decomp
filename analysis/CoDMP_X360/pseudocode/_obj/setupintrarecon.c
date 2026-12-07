@@ -2,10 +2,40 @@
 
 // 8294FC88  vp8_setup_intra_recon  (line unknown)
 
-void vp8_setup_intra_recon(int *param_1)
+void * vp8_setup_intra_recon(int *param_1)
 
 {
-                    /* WARNING: Subroutine does not return */
+  int iVar1;
+  void *pvVar2;
+  int iVar3;
+  
   memset((void *)((param_1[6] - param_1[2]) + -1),0x7f,*param_1 + 5);
+  iVar3 = 0;
+  if (0 < param_1[1]) {
+    do {
+      iVar1 = iVar3 * param_1[2];
+      iVar3 = iVar3 + 1;
+      *(undefined1 *)(iVar1 + param_1[6] + -1) = 0x81;
+    } while (iVar3 < param_1[1]);
+  }
+  memset((void *)((param_1[7] - param_1[5]) + -1),0x7f,param_1[3] + 5);
+  iVar3 = 0;
+  if (0 < param_1[4]) {
+    do {
+      iVar1 = param_1[5] * iVar3;
+      iVar3 = iVar3 + 1;
+      *(undefined1 *)(iVar1 + param_1[7] + -1) = 0x81;
+    } while (iVar3 < param_1[4]);
+  }
+  pvVar2 = memset((void *)((param_1[8] - param_1[5]) + -1),0x7f,param_1[3] + 5);
+  iVar3 = 0;
+  if (0 < param_1[4]) {
+    do {
+      iVar1 = param_1[5] * iVar3;
+      iVar3 = iVar3 + 1;
+      *(undefined1 *)(iVar1 + param_1[8] + -1) = 0x81;
+    } while (iVar3 < param_1[4]);
+  }
+  return pvVar2;
 }
 

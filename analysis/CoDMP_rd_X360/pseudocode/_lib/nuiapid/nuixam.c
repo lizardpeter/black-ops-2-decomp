@@ -2,19 +2,69 @@
 
 // 82F708F0  NuipBuildXamNuiFrameData  (line unknown)
 
-void NuipBuildXamNuiFrameData(void)
+void NuipBuildXamNuiFrameData
+               (undefined8 param_1,ulonglong param_2,ulonglong param_3,longlong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  undefined4 *puVar1;
+  undefined4 *puVar2;
+  undefined8 *puVar4;
+  ulonglong uVar3;
+  undefined8 *puVar5;
+  undefined4 uVar6;
+  undefined4 uVar7;
+  undefined4 uVar8;
+  
+  puVar4 = (undefined8 *)__savegprlr_27();
+  if (puVar4 == (undefined8 *)0x0) {
+    RtlRip(0xffffffff8219f248,0xffffffff8219f230,0);
+  }
+  if ((param_3 & 0xffffffff) == 0) {
+    RtlRip(0xffffffff8219f248,0xffffffff8219f210,0);
+  }
+  XMemSet(param_4,0,0xae0);
+  puVar5 = (undefined8 *)param_4;
+  *puVar5 = 5;
+  puVar5[1] = 0x527f;
+  puVar5[0x156] = *puVar4;
+  if ((param_2 & 0xffffffff) != 0) {
+    *(undefined4 *)((int)puVar5 + 0xabc) = ((undefined4 *)param_2)[1];
+    *(undefined4 *)(puVar5 + 0x158) = *(undefined4 *)param_2;
+  }
+  *(undefined4 *)((int)puVar5 + 0xac4) = ((undefined4 *)param_3)[1];
+  *(undefined4 *)(puVar5 + 0x159) = *(undefined4 *)param_3;
+  puVar1 = (undefined4 *)((uint)(puVar4 + 2) & 0xfffffff0);
+  uVar6 = puVar1[1];
+  uVar7 = puVar1[2];
+  uVar8 = puVar1[3];
+  puVar2 = (undefined4 *)((uint)(puVar5 + 2) & 0xfffffff0);
+  *puVar2 = *puVar1;
+  puVar2[1] = uVar6;
+  puVar2[2] = uVar7;
+  puVar2[3] = uVar8;
+  puVar1 = (undefined4 *)((uint)(puVar4 + 4) & 0xfffffff0);
+  uVar6 = puVar1[1];
+  uVar7 = puVar1[2];
+  uVar8 = puVar1[3];
+  puVar2 = (undefined4 *)((uint)(puVar5 + 4) & 0xfffffff0);
+  *puVar2 = *puVar1;
+  puVar2[1] = uVar6;
+  puVar2[2] = uVar7;
+  puVar2[3] = uVar8;
+  *(undefined4 *)(puVar5 + 0x157) = *(undefined4 *)((int)puVar4 + 0xc);
+  uVar3 = XamGetSystemVersion();
+  if (((uVar3 & 0xffff00) < 0x36b001) && ((*(uint *)(puVar5 + 0x157) & 8) != 0)) {
+    *(uint *)(puVar5 + 0x157) = *(uint *)(puVar5 + 0x157) | 4;
+  }
+  XMemCpy(param_4 + 0x30,puVar4 + 6,0xa80);
+  __restgprlr_27();
+  return;
 }
 
 
-// 82F70A08  NuipSendInitializationDataToXam  (line unknown)
+// 82F70A08  ?NuipSendInitializationDataToXam@@YAXK@Z  (line unknown)
 
-/* void __cdecl NuipSendInitializationDataToXam(unsigned long) */
-
-void NuipSendInitializationDataToXam(ulong param_1)
+void _NuipSendInitializationDataToXam__YAXK_Z(uint param_1)
 
 {
   undefined8 local_20;
@@ -38,7 +88,7 @@ void _NuipSendFrameToXam__YAXPBU_NUI_SKELETON_FRAME__PBG1_Z
                (ulonglong param_1,int param_2,int param_3)
 
 {
-  undefined *puVar1;
+  int iVar1;
   undefined4 local_b10;
   int local_b0c;
   undefined4 local_b08;
@@ -53,8 +103,8 @@ void _NuipSendFrameToXam__YAXPBU_NUI_SKELETON_FRAME__PBG1_Z
     local_b0c = param_2;
     local_b04 = param_3;
     NuipBuildXamNuiFrameData(param_1,&local_b10,&local_b08,auStack_b00);
-    puVar1 = (undefined *)XNuiInterpretFrame(auStack_b00);
-    if (puVar1 == &DAT_8301000b) {
+    iVar1 = XNuiInterpretFrame(auStack_b00);
+    if (iVar1 == -0x7cfefff5) {
       DAT_85627994 = 1;
       RtlEnterCriticalSection(0xffffffff834de7c4);
       DAT_856361cc._0_4_ = local_34 - DAT_856361bc;

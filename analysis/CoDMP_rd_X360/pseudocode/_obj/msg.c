@@ -995,11 +995,9 @@ void _MSG_WriteString__YAXPAUmsg_t__PBD_Z(int param_1,char *param_2)
 }
 
 
-// 8286F038  MSG_WriteBigString  (line unknown)
+// 8286F038  ?MSG_WriteBigString@@YAXPAUmsg_t@@PBD@Z  (line unknown)
 
-/* void __cdecl MSG_WriteBigString(struct msg_t *,char const *) */
-
-void MSG_WriteBigString(msg_t *param_1,char *param_2)
+void _MSG_WriteBigString__YAXPAUmsg_t__PBD_Z(undefined8 param_1,undefined4 param_2)
 
 {
   int iVar1;
@@ -1010,12 +1008,12 @@ void MSG_WriteBigString(msg_t *param_1,char *param_2)
   longlong lVar5;
   
   lVar5 = -0x5080;
-  uVar2 = _RtlCheckStack12(param_1);
+  uVar2 = _RtlCheckStack12();
   lVar5 = ZEXT48(&stack0x00000000) + lVar5;
   iVar1 = (int)lVar5;
   *(BADSPACEBASE **)iVar1 = register0x0000000c;
   *(undefined4 *)(iVar1 + 0x5094) = uVar2;
-  *(char **)(iVar1 + 0x509c) = param_2;
+  *(undefined4 *)(iVar1 + 0x509c) = param_2;
   if ((*(int *)(iVar1 + 0x509c) == 0) &&
      (cVar3 = Assert_MyHandler(0xffffffff820ab7a0,0x2f9,0,0xffffffff820ab970,0xffffffff8200143a),
      cVar3 == '\0')) {

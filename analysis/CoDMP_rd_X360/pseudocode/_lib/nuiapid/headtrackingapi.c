@@ -35,21 +35,52 @@ undefined8 __2_YAPAXIPAX_Z(undefined8 param_1,undefined8 param_2)
 
 
 // 82F63AD8  ?NuipHeadOrientationOnSkeletonFrame@@YAXPBU_NUI_SKELETON_FRAME@@@Z  (line unknown)
+// global DAT_85639221 85639221 HighGlobal char (1)
+// global DAT_8563921c 8563921c HighGlobal uint (4)
 
 void _NuipHeadOrientationOnSkeletonFrame__YAXPBU_NUI_SKELETON_FRAME___Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  int iVar1;
+  undefined4 *puVar2;
+  uint uVar3;
+  uint uVar4;
+  undefined4 *puVar5;
+  undefined4 uStack_34;
+  undefined4 local_30 [12];
+  
+  iVar1 = __savegprlr_29();
+  RtlEnterCriticalSection(0xffffffff834dea70);
+  if ((DAT_85639221 != '\0') && (XMemCpy(0xffffffff85638670,iVar1,0xab0), (DAT_8563921c & 2) == 0))
+  {
+    uVar4 = 0;
+    local_30[0] = 0;
+    uVar3 = 0;
+    puVar2 = &uStack_34;
+    puVar5 = (undefined4 *)(iVar1 + 0x34);
+    do {
+      if (puVar5[-1] == 2) {
+        uVar3 = uVar3 + 1;
+        puVar2 = puVar2 + 1;
+        *puVar2 = *puVar5;
+        if (1 < uVar3) break;
+      }
+      uVar4 = uVar4 + 1;
+      puVar5 = puVar5 + 0x70;
+    } while (uVar4 < 6);
+    _UpdateActiveTrackingIDs_HeadOrientation__YAXQAKPAUVolatileData_1__Z
+              (local_30,0xffffffff85638360);
+  }
+  RtlLeaveCriticalSection(0xffffffff834dea70);
+  __restgprlr_29();
+  return;
 }
 
 
-// 82F63B98  NuipHeadOrientationOnHeadPositionFrame  (line unknown)
+// 82F63B98  ?NuipHeadOrientationOnHeadPositionFrame@@YAXPBU_NUI_HEAD_POSITION_FRAME@@@Z  (line unknown)
 // global DAT_85639221 85639221 HighGlobal char (1)
 
-/* void __cdecl NuipHeadOrientationOnHeadPositionFrame(struct _NUI_HEAD_POSITION_FRAME const *) */
-
-void NuipHeadOrientationOnHeadPositionFrame(_NUI_HEAD_POSITION_FRAME *param_1)
+void _NuipHeadOrientationOnHeadPositionFrame__YAXPBU_NUI_HEAD_POSITION_FRAME___Z(undefined8 param_1)
 
 {
   RtlEnterCriticalSection(0xffffffff834dea70);
@@ -134,11 +165,32 @@ void ___XMemNew_VHeadTracker_HeadOrientation___FaceCommon__YAPAVHeadTracker_Head
 // 82F63D80  ??$XMemDelete@VHeadTracker@HeadOrientation@@@FaceCommon@@YAXAAPAVHeadTracker@HeadOrientation@@K@Z  (line unknown)
 
 void ___XMemDelete_VHeadTracker_HeadOrientation___FaceCommon__YAXAAPAVHeadTracker_HeadOrientation__K_Z
-               (void)
+               (undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  uint *puVar2;
+  ulonglong uVar1;
+  longlong lVar3;
+  ulonglong uVar4;
+  
+  puVar2 = (uint *)__savegprlr_27();
+  if (*puVar2 != 0) {
+    uVar1 = XMemSize();
+    uVar1 = (uVar1 & 0xffffffff) >> 4;
+    uVar4 = 0;
+    if (uVar1 != 0) {
+      lVar3 = 0;
+      do {
+        _Destroy_HeadTracker_HeadOrientation__QAAXXZ((ulonglong)*puVar2 + lVar3);
+        uVar4 = uVar4 + 1;
+        lVar3 = lVar3 + 0x10;
+      } while ((uVar4 & 0xffffffff) < uVar1);
+    }
+    XMemFree(*puVar2,param_2);
+    *puVar2 = 0;
+  }
+  __restgprlr_27();
+  return;
 }
 
 
@@ -183,11 +235,108 @@ void _NuipHeadOrientationShutdown__YAXXZ(void)
 
 
 // 82F63EC8  ?NuipHeadOrientationInitialize@@YAJPBDK@Z  (line unknown)
+// global DAT_8563923c register:0000001c HighGlobal uint (4)
+// global DAT_85639230 register:0000001c HighGlobal int (4)
+// global DAT_85639238 register:0000001c HighGlobal int (4)
+// global DAT_856393e4 register:0000001c HighGlobal HANDLE (4)
+// global DAT_856393e8 register:0000001c HighGlobal HANDLE (4)
+// global DAT_856393dc register:0000001c HighGlobal HANDLE (4)
+// global DAT_856393ec 856393ec HighGlobal undefined1 (1)
+// global DAT_856393f4 856393f4 HighGlobal undefined4 * (4)
+// global DAT_856393f8 856393f8 HighGlobal undefined4 * (4)
+// global DAT_856393f0 856393f0 HighGlobal undefined4 (4)
+// global DAT_85639224 85639224 HighGlobal undefined4 (4)
+// global DAT_85639190 85639190 HighGlobal undefined4 (4)
+// global DAT_8563921c 8563921c HighGlobal undefined4 (4)
+// global DAT_85639221 85639221 HighGlobal undefined1 (1)
+// global DAT_85639220 85639220 HighGlobal undefined1 (1)
+// global DAT_85639214 85639214 HighGlobal undefined4 (4)
+// global DAT_85639218 85639218 HighGlobal undefined4 (4)
+// global DAT_85639222 85639222 HighGlobal undefined1 (1)
 
-void _NuipHeadOrientationInitialize__YAJPBDK_Z(void)
+void _NuipHeadOrientationInitialize__YAJPBDK_Z(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  undefined8 in_r0;
+  undefined8 uVar1;
+  ulonglong uVar2;
+  ulonglong uVar3;
+  int iVar4;
+  DWORD DVar5;
+  
+  uVar1 = __savegprlr_27();
+  RtlEnterCriticalSection(0xffffffff834dea70);
+  uVar2 = _VerifyContentPackageVersion_HeadOrientation__YAJPBD_Z(uVar1);
+  if (-1 < (longlong)uVar2) {
+    DAT_8563923c = _GetIntegralImageSize_Image_FaceCore__YAKHH_Z(0x140,0x140);
+    DAT_85639230 = ___XMemNew_VHeadTracker_HeadOrientation___FaceCommon__YAPAVHeadTracker_HeadOrientation__KI_Z
+                             (0x209c0000,1);
+    DAT_85639238 = XMemAlloc(DAT_8563923c,0xffffffffa79c0000);
+    if ((DAT_85639230 == 0) || (DAT_85639238 == 0)) {
+      uVar2 = 0xffffffff8007000e;
+    }
+    if (((-1 < (int)uVar2) &&
+        (uVar2 = _CreateFaceDetector_FaceCore__YAJW4FACE_DETECTOR_TYPE_1_KPBDPAPAVIFaceDetector_1__Z
+                           (1,0x9c,uVar1,0xffffffff85639234), -1 < (longlong)uVar2)) &&
+       (uVar2 = _Initialize_HeadTracker_HeadOrientation__QAAJPBD_Z(DAT_85639230,uVar1),
+       -1 < (longlong)uVar2)) {
+      if (DAT_8563923c < 0xc000) {
+        trapWord(0x1f,in_r0,0x19);
+      }
+      DAT_856393e4 = CreateEventA((LPSECURITY_ATTRIBUTES)0x0,0,0,(LPCSTR)0x0);
+      DAT_856393e8 = CreateEventA((LPSECURITY_ATTRIBUTES)0x0,0,0,(LPCSTR)0x0);
+      DAT_856393dc = CreateThread((LPSECURITY_ATTRIBUTES)0x0,0x8000,
+                                  _HeadOrientationThreadRoutine_HeadOrientation__YAKPAX_Z,
+                                  (LPVOID)0x0,4,(LPDWORD)&DAT_856393e0);
+      uVar3 = (ulonglong)(int)DAT_856393dc;
+      if (((DAT_856393e4 == (HANDLE)0x0) || (DAT_856393e8 == (HANDLE)0x0)) ||
+         (DAT_856393dc == (HANDLE)0x0)) {
+        uVar2 = GetLastError();
+        uVar3 = ZEXT48(DAT_856393dc);
+        if (0 < (longlong)uVar2) {
+          uVar2 = uVar2 & 0xffff | 0xffffffff80070000;
+        }
+      }
+      if (-1 < (int)uVar2) {
+        iVar4 = XSetThreadProcessor(uVar3,param_2);
+        if ((iVar4 == -1) && (uVar2 = GetLastError(), 0 < (int)uVar2)) {
+          uVar2 = uVar2 & 0xffff | 0xffffffff80070000;
+        }
+        if (-1 < (int)uVar2) {
+          DVar5 = ResumeThread(DAT_856393dc);
+          if ((DVar5 == 0xffffffff) && (uVar2 = GetLastError(), 0 < (int)uVar2)) {
+            uVar2 = uVar2 & 0xffff | 0xffffffff80070000;
+          }
+          if (-1 < (int)uVar2) {
+            _NuipTrueColorSetFlickerRate_TrueColor__YAXW4_NUIP_CAMERA_OWNER__J_Z(0,0);
+            uVar2 = _NuipTrueColorInitialize_TrueColor__YAJW4_NUIP_CAMERA_OWNER__W4NUIP_TRUECOLOR_FACE_DETECTION_METHOD_1__Z
+                              (0,1);
+            if (-1 < (longlong)uVar2) {
+              DAT_856393ec = 1;
+              DAT_856393f4 = &DAT_856393f4;
+              DAT_856393f8 = &DAT_856393f4;
+              DAT_856393f0 = 0;
+              DAT_85639224 = 0;
+              DAT_85639190 = 0;
+              DAT_8563921c = 0;
+              DAT_85639221 = 0;
+              DAT_85639220 = 0;
+              memset(&HeadOrientation::g_htRuntime,0,0x310);
+              memset(&DAT_85638670,0,0xab0);
+              DAT_85639214 = 0;
+              DAT_85639218 = 0;
+              DAT_85639222 = 1;
+              goto LAB_82f64140;
+            }
+          }
+        }
+      }
+    }
+  }
+  _NuipHeadOrientationShutdown__YAXXZ();
+LAB_82f64140:
+  RtlLeaveCriticalSection(0xffffffff834dea70);
+  __restgprlr_27(uVar2);
+  return;
 }
 

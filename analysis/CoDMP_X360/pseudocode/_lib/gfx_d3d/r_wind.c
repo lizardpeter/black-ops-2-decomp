@@ -31,23 +31,21 @@ void _R_InitWind__YAXXZ(void)
 }
 
 
-// 82CA9500  R_SetWindDirection  (line unknown)
+// 82CA9500  ?R_SetWindDirection@@YAXAATvec3_t@@M@Z  (line unknown)
+// global DAT_85360a0c unique:0008d200 HighGlobal float (4)
 // global DAT_85360900 unique:00054600 HighGlobal float (4)
 // global DAT_85360904 unique:00054600 HighGlobal float (4)
 // global DAT_85360908 85360908 HighGlobal float (4)
-// global DAT_85360a0c unique:100000ed HighGlobal float (4)
 
-/* void __cdecl R_SetWindDirection(union vec3_t &,float) */
-
-void R_SetWindDirection(vec3_t *param_1,float param_2)
+void _R_SetWindDirection__YAXAATvec3_t__M_Z(double param_1,float *param_2)
 
 {
   double dVar1;
   
-  DAT_85360900 = *(float *)param_1;
-  DAT_85360904 = *(float *)(param_1 + 4);
+  DAT_85360a0c = (float)param_1;
+  DAT_85360900 = *param_2;
+  DAT_85360904 = param_2[1];
   DAT_85360908 = 0.0;
-  DAT_85360a0c = param_2;
   dVar1 = (double)_I_rsqrt__YAMM_Z((double)(DAT_85360904 * DAT_85360904 +
                                            DAT_85360900 * DAT_85360900));
   DAT_85360900 = (float)((double)DAT_85360900 * dVar1);
@@ -57,33 +55,27 @@ void R_SetWindDirection(vec3_t *param_1,float param_2)
 }
 
 
-// 82CA9588  R_SetVariantWindSpringAngle  (line unknown)
+// 82CA9588  ?R_SetVariantWindSpringAngle@@YAXIM@Z  (line unknown)
 
-/* void __cdecl R_SetVariantWindSpringAngle(unsigned int,float) */
-
-void R_SetVariantWindSpringAngle(uint param_1,float param_2)
+void _R_SetVariantWindSpringAngle__YAXIM_Z(double param_1,uint param_2)
 
 {
   undefined8 in_r0;
   char cVar1;
-  double dVar2;
   
-  dVar2 = (double)param_2;
-  if ((0xf < param_1) &&
+  if ((0xf < param_2) &&
      (cVar1 = Assert_MyHandler(0xffffffff8223432c,0x21,0,0xffffffff822341f8,0xffffffff822342d8,
-                               param_1,0x10), cVar1 == '\0')) {
+                               param_2,0x10), cVar1 == '\0')) {
     trapWord(0x1f,in_r0,0x16);
   }
-  (&DAT_8536090c)[param_1] = (float)dVar2;
+  (&DAT_8536090c)[param_2] = (float)param_1;
   return;
 }
 
 
-// 82CA9618  R_SetVariantWindRustleAngle  (line unknown)
+// 82CA9618  ?R_SetVariantWindRustleAngle@@YAXIABTvec3_t@@@Z  (line unknown)
 
-/* void __cdecl R_SetVariantWindRustleAngle(unsigned int,union vec3_t const &) */
-
-void R_SetVariantWindRustleAngle(uint param_1,vec3_t *param_2)
+void _R_SetVariantWindRustleAngle__YAXIABTvec3_t___Z(uint param_1,undefined4 *param_2)
 
 {
   undefined8 in_r0;
@@ -94,22 +86,69 @@ void R_SetVariantWindRustleAngle(uint param_1,vec3_t *param_2)
                                param_1,0x10), cVar1 == '\0')) {
     trapWord(0x1f,in_r0,0x16);
   }
-  (&DAT_8536094c)[param_1 * 3] = *(undefined4 *)param_2;
-  (&DAT_85360950)[param_1 * 3] = *(undefined4 *)(param_2 + 4);
-  (&DAT_85360954)[param_1 * 3] = *(undefined4 *)(param_2 + 8);
+  (&DAT_8536094c)[param_1 * 3] = *param_2;
+  (&DAT_85360950)[param_1 * 3] = param_2[1];
+  (&DAT_85360954)[param_1 * 3] = param_2[2];
   return;
 }
 
 
-// 82CA96C8  R_SetWindShaderConstants  (line unknown)
+// 82CA96C8  ?R_SetWindShaderConstants@@YAXPAUGfxCmdBufInput@@@Z  (line unknown)
+// global _gfxDrawMethod 853998e8 HighGlobal int (4)
 
-/* void __cdecl R_SetWindShaderConstants(struct GfxCmdBufInput *) */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void R_SetWindShaderConstants(GfxCmdBufInput *param_1)
+void _R_SetWindShaderConstants__YAXPAUGfxCmdBufInput___Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28(param_1);
+  int iVar1;
+  int iVar2;
+  undefined4 *puVar3;
+  ulonglong uVar4;
+  undefined4 *puVar5;
+  undefined4 local_40;
+  undefined4 local_3c;
+  undefined4 local_38;
+  undefined4 local_34;
+  
+  iVar2 = __savegprlr_28();
+  iVar1 = *(int *)(iVar2 + 0x1018);
+  if (_gfxDrawMethod == 3) {
+    local_40 = *(undefined4 *)(iVar1 + 0x107f80);
+    local_3c = *(undefined4 *)(iVar1 + 0x107f84);
+    local_38 = *(undefined4 *)(iVar1 + 0x107f88);
+    local_34 = *(undefined4 *)(iVar1 + 0x10808c);
+    _R_SetInputCodeConstantFromVec4__YAXPAUGfxCmdBufInput__IABTvec4_t___Z(iVar2,0x4c,&local_40);
+    puVar5 = (undefined4 *)(iVar1 + 0x107fc8);
+    uVar4 = 0;
+    puVar3 = (undefined4 *)(iVar1 + 0x107f88);
+    do {
+      local_3c = puVar5[1];
+      local_38 = puVar5[2];
+      puVar3 = puVar3 + 1;
+      local_40 = *puVar3;
+      puVar5 = puVar5 + 3;
+      local_34 = *puVar5;
+      _R_SetInputCodeConstantFromVec4__YAXPAUGfxCmdBufInput__IABTvec4_t___Z
+                (iVar2,uVar4 + 0x5a,&local_40);
+      uVar4 = uVar4 + 1;
+    } while ((uVar4 & 0xffffffff) < 0x10);
+    __restgprlr_28();
+    return;
+  }
+  local_40 = 0;
+  local_3c = 0;
+  local_38 = 0;
+  local_34 = 0;
+  _R_SetInputCodeConstantFromVec4__YAXPAUGfxCmdBufInput__IABTvec4_t___Z(iVar2,0x4c,&local_40);
+  uVar4 = 0;
+  do {
+    _R_SetInputCodeConstantFromVec4__YAXPAUGfxCmdBufInput__IABTvec4_t___Z
+              (iVar2,uVar4 + 0x5a,&local_40);
+    uVar4 = uVar4 + 1;
+  } while ((uVar4 & 0xffffffff) < 0x10);
+  __restgprlr_28();
+  return;
 }
 
 

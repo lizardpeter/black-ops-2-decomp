@@ -68,7 +68,7 @@ void _Cmd_EntHandle_PrintInfo_f__YAXXZ(void)
         dVar7 = (double)*(float *)(iVar3 + -0x7c155b04);
         dVar6 = (double)*(float *)(iVar3 + -0x7c155b08);
         dVar5 = (double)*(float *)(&DAT_83eaa4f4 + iVar3);
-        uVar1 = _SL_ConvertToStringSafe__YAPBDI_Z(*(undefined2 *)(&DAT_83eaa536 + iVar3));
+        uVar1 = _SL_ConvertToStringSafe__YAPBDI_Z((&DAT_83eaa536)[local_40 * 0x18e]);
         uVar2 = _BG_GetEntityTypeName__YAPBDH_Z(*(undefined2 *)(&DAT_83eaa498 + iVar3));
         _Com_Printf__YAXHPBDZZ(0x1a,0xffffffff82061f60,uVar2,uVar1,dVar5,dVar6,dVar7);
         if (*(short *)(&DAT_83eaa53a + iVar3) != 0) {
@@ -140,11 +140,9 @@ void _Shutdown_EntHandle__SAXXZ(void)
 }
 
 
-// 82646F28  Init  (line unknown)
+// 82646F28  ?Init@SentientHandle@@SAXXZ  (line unknown)
 
-/* public: static void __cdecl SentientHandle::Init(void) */
-
-void SentientHandle::Init(void)
+void _Init_SentientHandle__SAXXZ(void)
 
 {
   XMemSet(0xffffffff83e67d40,0,0x90);

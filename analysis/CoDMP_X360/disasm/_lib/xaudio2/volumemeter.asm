@@ -11,3 +11,29 @@
   82D3838C  38800000             li r4,0x0
   82D38390  387F0028             addi r3,r31,0x28
   82D38394  4BFC91ED             bl 0x82d01580
+  82D38398  3D60821F             lis r11,-0x7de1
+  82D3839C  387F0210             addi r3,r31,0x210
+  82D383A0  388BC928             subi r4,r11,0x36d8
+  82D383A4  38A00048             li r5,0x48
+  82D383A8  4BFC8A29             bl 0x82d00dd0
+  82D383AC  38A001B8             li r5,0x1b8
+  82D383B0  38800000             li r4,0x0
+  82D383B4  387F0258             addi r3,r31,0x258
+  82D383B8  4BFC91C9             bl 0x82d01580
+  82D383BC  39400000             li r10,0x0
+  82D383C0  3920003F             li r9,0x3f
+  82D383C4  915F0414             stw r10,0x414(r31)
+  82D383C8  39600001             li r11,0x1
+  82D383CC  913F0418             stw r9,0x418(r31)
+  82D383D0  39400001             li r10,0x1
+  82D383D4  39200001             li r9,0x1
+  82D383D8  917F0410             stw r11,0x410(r31)
+  82D383DC  917F041C             stw r11,0x41c(r31)
+  82D383E0  915F0420             stw r10,0x420(r31)
+  82D383E4  913F0424             stw r9,0x424(r31)
+  82D383E8  917F0428             stw r11,0x428(r31)
+  82D383EC  38210060             addi r1,r1,0x60
+  82D383F0  8181FFF8             lwz r12,-0x8(r1)
+  82D383F4  7D8803A6             mtspr LR,r12
+  82D383F8  EBE1FFF0             ld r31,-0x10(r1)
+  82D383FC  4E800020             blr

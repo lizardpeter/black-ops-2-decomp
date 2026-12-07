@@ -68,18 +68,40 @@ void _invoke_watson(wchar_t *param_1,wchar_t *param_2,wchar_t *param_3,uint para
 void _call_reportfault(int nDbgHookCode,DWORD dwExceptionCode,DWORD dwExceptionFlags)
 
 {
+  PVOID in_LR;
   int iStack00000014;
   DWORD DStack0000001c;
   DWORD DStack00000024;
-  undefined1 auStack_5c [92];
+  _EXCEPTION_POINTERS local_ac0;
+  int local_ab8;
+  CONTEXT aCStack_ab0 [3];
+  LONG local_70;
+  EXCEPTION_RECORD local_60;
+  PVOID local_8;
   
   iStack00000014 = nDbgHookCode;
   DStack0000001c = dwExceptionCode;
   DStack00000024 = dwExceptionFlags;
+  local_8 = in_LR;
   if (nDbgHookCode != -1) {
     __crt_debugger_hook(nDbgHookCode);
   }
-                    /* WARNING: Subroutine does not return */
-  memset(auStack_5c,0,0x4c);
+  local_60.ExceptionCode = 0;
+  memset(&local_60.ExceptionFlags,0,0x4c);
+  local_ac0.ExceptionRecord = &local_60;
+  local_ac0.ContextRecord = aCStack_ab0;
+  local_ab8 = 0;
+  local_70 = 0;
+  memset(aCStack_ab0,0,0xa40);
+  local_60.ExceptionCode = DStack0000001c;
+  local_60.ExceptionFlags = DStack00000024;
+  local_60.ExceptionAddress = local_8;
+  local_ab8 = 0;
+  SetUnhandledExceptionFilter((LPTOP_LEVEL_EXCEPTION_FILTER)0x0);
+  local_70 = UnhandledExceptionFilter(&local_ac0);
+  if (((local_70 == 0) && (local_ab8 == 0)) && (iStack00000014 != -1)) {
+    __crt_debugger_hook(iStack00000014);
+  }
+  return;
 }
 

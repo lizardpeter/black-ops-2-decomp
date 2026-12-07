@@ -4,33 +4,101 @@
 // global g_PrivateHeap 8563a140 HighGlobal void * (4)
 
 void _CreateClassifierArray_CLASSIFIER_MultiPoseDetector_FaceCore__SAJPAHPAPAE1100PAVDATABASE_23__Z
-               (undefined8 param_1,int *param_2)
+               (undefined8 param_1,int *param_2,int *param_3,int *param_4,ulonglong param_5,
+               ulonglong param_6,undefined8 param_7)
 
 {
+  void *_Dst;
+  void *_Dst_00;
+  void *_Dst_01;
   undefined8 in_r0;
   uint *puVar2;
-  undefined8 uVar1;
+  longlong lVar1;
   int iVar3;
-  undefined8 in_r9;
-  longlong lVar4;
-  uint local_90 [36];
+  ulonglong uVar4;
+  uint uVar6;
+  ulonglong uVar5;
+  int iVar7;
+  longlong lVar8;
+  longlong lVar9;
+  ulonglong uVar10;
+  uint local_90;
+  uint local_8c;
+  int local_88 [34];
   
   puVar2 = (uint *)__savegprlr_18();
-  local_90[0] = 0;
-  uVar1 = _Read_DATABASE_MultiPoseDetector_FaceCore__QAAJPAXK_N_Z(in_r9,local_90,4,1);
-  if (-1 < (int)uVar1) {
-    *puVar2 = local_90[0];
-    lVar4 = ((ulonglong)local_90[0] * 0x2c & 0x3fffffff) * 4;
-    iVar3 = RtlAllocateHeap(FaceCore::MultiPoseDetector::g_PrivateHeap,0,lVar4 + 0x7f);
+  local_90 = 0;
+  lVar1 = _Read_DATABASE_MultiPoseDetector_FaceCore__QAAJPAXK_N_Z(param_7,&local_90,4,1);
+  uVar6 = local_90;
+  if ((int)lVar1 < 0) goto LAB_82f95e74;
+  uVar4 = (ulonglong)local_90;
+  *puVar2 = local_90;
+  lVar8 = (uVar4 * 0x2c & 0x3fffffff) * 4;
+  iVar3 = RtlAllocateHeap(FaceCore::MultiPoseDetector::g_PrivateHeap,0,lVar8 + 0x7f);
+  if (iVar3 != 0) {
+    *param_2 = iVar3;
+    _Dst = (void *)(iVar3 + 0x7fU & 0xffffff80);
+    memset(_Dst,0,(size_t)lVar8);
+    lVar9 = ((ulonglong)local_90 & 0x7ffffff) * 0x20;
+    iVar3 = RtlAllocateHeap(FaceCore::MultiPoseDetector::g_PrivateHeap,0,lVar9 + 0x7f);
     if (iVar3 != 0) {
-      *param_2 = iVar3;
-                    /* WARNING: Subroutine does not return */
-      memset((void *)(iVar3 + 0x7fU & 0xffffff80),0,(size_t)lVar4);
+      *param_3 = iVar3;
+      _Dst_00 = (void *)(iVar3 + 0x7fU & 0xffffff80);
+      memset(_Dst_00,0,(size_t)lVar9);
+      local_8c = 0;
+      lVar1 = _Read_DATABASE_MultiPoseDetector_FaceCore__QAAJPAXK_N_Z(param_7,&local_8c,4,1);
+      if (lVar1 < 0) goto LAB_82f95e74;
+      iVar3 = RtlAllocateHeap(FaceCore::MultiPoseDetector::g_PrivateHeap,0,
+                              ((ulonglong)local_8c & 0x3fffffff) * 4 + 0x7f);
+      if (iVar3 != 0) {
+        *param_4 = iVar3;
+        _Dst_01 = (void *)(iVar3 + 0x7fU & 0xffffff80);
+        memset(_Dst_01,0,local_8c << 2);
+        uVar10 = 0;
+        iVar3 = 1;
+        iVar7 = 1;
+        if (0 < (int)local_90) {
+          do {
+            uVar6 = (uint)uVar4;
+            local_88[0] = 0;
+            lVar1 = _Read_DATABASE_MultiPoseDetector_FaceCore__QAAJPAXK_N_Z(param_7,local_88,4,1);
+            iVar3 = iVar7;
+            if (lVar1 < 0) goto LAB_82f95e58;
+            uVar5 = uVar4;
+            if (((1 < local_88[0]) && (uVar5 = uVar10, iVar3 = local_88[0], 1 < iVar7)) &&
+               (uVar5 = uVar4, iVar3 = iVar7, local_88[0] != iVar7)) {
+              lVar1 = -0x7cfefff1;
+              break;
+            }
+            uVar6 = (uint)uVar5;
+            uVar10 = uVar10 + 1;
+            uVar4 = uVar5;
+            iVar7 = iVar3;
+          } while ((int)uVar10 < (int)local_90);
+        }
+        if (((-1 < (int)lVar1) &&
+            (lVar1 = _Read_DATABASE_MultiPoseDetector_FaceCore__QAAJPAXK_N_Z(param_7,_Dst,lVar8,1),
+            -1 < lVar1)) &&
+           (lVar1 = _Read_DATABASE_MultiPoseDetector_FaceCore__QAAJPAXK_N_Z(param_7,_Dst_00,lVar9,1)
+           , -1 < lVar1)) {
+          lVar1 = _Read_DATABASE_MultiPoseDetector_FaceCore__QAAJPAXK_N_Z
+                            (param_7,_Dst_01,local_8c << 2,1);
+        }
+LAB_82f95e58:
+        if ((param_5 & 0xffffffff) != 0) {
+          *(int *)param_5 = iVar3;
+        }
+        if ((param_6 & 0xffffffff) != 0) {
+          *(uint *)param_6 = uVar6;
+        }
+        goto LAB_82f95e74;
+      }
     }
-    trapWord(0x1f,in_r0,0x19);
-    uVar1 = 0xffffffff8007000e;
   }
-  __restgprlr_18(uVar1);
+  trapWord(0x1f,in_r0,0x19);
+  lVar1 = -0x7ff8fff2;
+LAB_82f95e74:
+  __restgprlr_18(lVar1);
   return;
 }
 

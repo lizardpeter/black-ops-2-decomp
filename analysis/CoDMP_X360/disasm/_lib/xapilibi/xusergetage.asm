@@ -3,3 +3,17 @@
 ; 82B6F288  XUserGetAgeGroup  (line unknown)
   82B6F288  7D8802A6             mfspr r12,LR
   82B6F28C  481917B1             bl 0x82d00a3c
+  82B6F290  9421FF90             stwu r1,-0x70(r1)
+  82B6F294  7C7F1B78             or r31,r3,r3
+  82B6F298  7C9E2378             or r30,r4,r4
+  82B6F29C  7CBD2B78             or r29,r5,r5
+  82B6F2A0  7DAD6B78             or r13,r13,r13
+  82B6F2A4  7FA5EB78             or r5,r29,r29
+  82B6F2A8  7FC4F378             or r4,r30,r30
+  82B6F2AC  7FE3FB78             or r3,r31,r31
+  82B6F2B0  481CCB81             bl 0x82d3be30
+  82B6F2B4  7C7F1B78             or r31,r3,r3
+  82B6F2B8  7DCE7378             or r14,r14,r14
+  82B6F2BC  7FE3FB78             or r3,r31,r31
+  82B6F2C0  38210070             addi r1,r1,0x70
+  82B6F2C4  481917C8             b 0x82d00a8c

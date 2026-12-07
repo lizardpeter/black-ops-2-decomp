@@ -1031,21 +1031,21 @@ undefined4 _SEH_ReadCharFromString__YAIPAPBD_Z(int *param_1)
 }
 
 
-// 828D37D0  SEH_ReadCharFromStringAndUsedCount  (line unknown)
+// 828D37D0  ?SEH_ReadCharFromStringAndUsedCount@@YAIPAPBDPAH@Z  (line unknown)
 
-/* unsigned int __cdecl SEH_ReadCharFromStringAndUsedCount(char const * *,int *) */
-
-uint SEH_ReadCharFromStringAndUsedCount(char **param_1,int *param_2)
+undefined4 _SEH_ReadCharFromStringAndUsedCount__YAIPAPBDPAH_Z(int *param_1,int *param_2)
 
 {
-  uint uVar1;
-  char **ppcStack00000014;
+  undefined4 uVar1;
+  int *piStack00000014;
   int *piStack0000001c;
   
-  ppcStack00000014 = param_1;
+  piStack00000014 = param_1;
   piStack0000001c = param_2;
-  uVar1 = _SEH_DecodeLetter__YAIEEEPAH_Z(**param_1,(*param_1)[1],(*param_1)[2],param_2);
-  *ppcStack00000014 = *ppcStack00000014 + *piStack0000001c;
+  uVar1 = _SEH_DecodeLetter__YAIEEEPAH_Z
+                    (*(undefined1 *)*param_1,*(undefined1 *)(*param_1 + 1),
+                     *(undefined1 *)(*param_1 + 2),param_2);
+  *piStack00000014 = *piStack00000014 + *piStack0000001c;
   return uVar1;
 }
 

@@ -11,21 +11,92 @@ void _TRACK_rb_sunshadow__YAXXZ(void)
 
 
 // 8338D908  ?RB_SunShadowMaps@@YAXPBUGfxBackEndData@@PBUGfxViewInfo@@@Z  (line unknown)
+// global DAT_857e264c 857e264c HighGlobal int (4)
+// global DAT_85aeb870 85aeb870 HighGlobal undefined4 (4)
+// global alwaysfails 8480ce58 HighGlobal int (4)
 
+/* WARNING: Removing unreachable block (ram,0x8338da14) */
 /* WARNING: Removing unreachable block (ram,0x8338d92c) */
+/* WARNING: Removing unreachable block (ram,0x8338da9c) */
+/* WARNING: Removing unreachable block (ram,0x8338dc84) */
+/* WARNING: Removing unreachable block (ram,0x8338db10) */
 
-void _RB_SunShadowMaps__YAXPBUGfxBackEndData__PBUGfxViewInfo___Z
-               (undefined4 param_1,undefined4 param_2)
+void _RB_SunShadowMaps__YAXPBUGfxBackEndData__PBUGfxViewInfo___Z(int param_1,int param_2)
 
 {
-  undefined4 uStack00000014;
-  undefined4 uStack0000001c;
+  undefined4 uVar1;
+  undefined8 in_r0;
+  char cVar2;
+  int iStack00000014;
+  int iStack0000001c;
+  int local_50;
+  undefined1 auStack_40 [16];
+  uint local_30;
+  byte local_2b;
+  int local_28;
+  undefined4 local_24;
+  undefined4 local_20;
+  undefined4 local_1c;
+  undefined4 local_18;
+  undefined4 local_14;
+  undefined4 local_10;
+  undefined4 local_c;
   
-  uStack00000014 = param_1;
-  uStack0000001c = param_2;
+  iStack00000014 = param_1;
+  iStack0000001c = param_2;
   PIXBeginNamedEvent_Copy_NoVarArgs(0xffffffffffffffff,0xffffffff822d55b8);
-                    /* WARNING: Subroutine does not return */
+  local_18 = 0;
   _PROFC_BeginEntry__YAXXZ();
+  if ((iStack00000014 == 0) &&
+     (cVar2 = Assert_MyHandler(0xffffffff822d5590,0x24,0,0xffffffff82026480,0xffffffff8200143a),
+     cVar2 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if ((*(char *)(iStack00000014 + 0xdead4 + *(int *)(DAT_857e264c + 0x104)) == '\0') &&
+     (cVar2 = Assert_MyHandler(0xffffffff822d5590,0x25,0,0xffffffff822d5548,0xffffffff8200143a),
+     cVar2 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  PIXBeginNamedEvent_Copy_NoVarArgs(0xffffffffffffffff,0xffffffff822d5534);
+  local_14 = 0;
+  for (local_50 = 0; local_50 < 2; local_50 = local_50 + 1) {
+    PIXBeginNamedEvent_Copy_Int(0xffffffffffffffff,0xffffffff822d5510,local_50);
+    local_10 = 0;
+    local_2b = (char)local_50 + 0x1a;
+    local_28 = iStack00000014 + 0xf00c8 + *(int *)(iStack0000001c + 0x19c) * 0x3b8;
+    if (*(int *)(local_28 + (uint)local_2b * 4) == 0) {
+      _R_InitContext__YAXPBUGfxBackEndData__PAUGfxCmdBuf___Z(iStack00000014,auStack_40);
+      _R_DrawSunShadowMap__YAXPBUGfxViewInfo__IPAUGfxCmdBuf___Z(iStack0000001c,local_50,auStack_40);
+    }
+    else {
+      PIXBeginNamedEvent_Copy_NoVarArgs(0xffffffffffffffff,0xffffffff822d54f8);
+      local_c = 0;
+      _R_WaitDrawWorkerCmdsOfType__YAXPAUGfxWorkerData__EH_Z(local_28,local_2b,0);
+      PIXEndNamedEvent();
+      _R_RunCommandBuffer__YAXPBUGfxBackEndData__PAUGfxCmdBuf__PBD_Z
+                (iStack00000014,local_28 + 0x88 + (uint)local_2b * 0x10,0xffffffff822d54e8);
+    }
+    PIXEndNamedEvent();
+  }
+  local_30 = (uint)(byte)((ulonglong)*(undefined8 *)(iStack00000014 + 0x107820) >> 0x38);
+  if ((local_30 == 0x16) || (local_30 == 0x19)) {
+    _R_SetRenderTargetSize__YAXPAUGfxCmdBufSourceState__E_Z(0xffffffff85ae9b30,local_30);
+    _R_SetRenderTarget__YAXUGfxCmdBufContext__E_Z(0x85ae9b3085aeb780,local_30 & 0xff);
+    uVar1 = local_24;
+    do {
+      local_24 = uVar1;
+      local_1c = *(undefined4 *)(&DAT_85af3ad0 + local_30 * 0x18);
+      local_20 = DAT_85aeb870;
+      D3DDevice_Resolve(0,DAT_85aeb870,0x14,0,local_1c,0,0,0,0);
+      local_24 = 0;
+      uVar1 = local_24;
+      local_24 = 0;
+    } while (alwaysfails != 0);
+  }
+  PIXEndNamedEvent();
+  _PROFC_EndEntry__YAXXZ();
+  PIXEndNamedEvent();
+  return;
 }
 
 

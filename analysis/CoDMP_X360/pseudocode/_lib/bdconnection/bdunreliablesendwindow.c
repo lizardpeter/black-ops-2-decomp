@@ -36,24 +36,91 @@ void _removeAt___bdLinkedList_V__bdReference_VbdDataChunk______QAAXAAPAX_Z
 void _clear___bdLinkedList_V__bdReference_VbdDataChunk______QAAXXZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  int iVar1;
+  int iVar2;
+  int *piVar3;
+  
+  piVar3 = (int *)__savegprlr_29();
+  while( true ) {
+    if (*piVar3 == 0) break;
+    iVar1 = *piVar3;
+    iVar2 = *(int *)(iVar1 + 4);
+    if (iVar1 != 0) {
+      __1__bdReference_VbdDataChunk____QAA_XZ(iVar1);
+      _deallocate_bdMemory__SAXPAX_Z(iVar1);
+    }
+    *piVar3 = iVar2;
+  }
+  piVar3[1] = 0;
+  piVar3[2] = 0;
+  __restgprlr_29();
+  return;
 }
 
 
-// 82D27A50  insertAfter  (line unknown)
+// 82D27A50  ?insertAfter@?$bdLinkedList@V?$bdReference@VbdDataChunk@@@@@@QAAXQAXABV?$bdReference@VbdDataChunk@@@@@Z  (line unknown)
 
-/* public: void __cdecl bdLinkedList<class bdReference<class bdDataChunk> >::insertAfter(void *
-   const,class bdReference<class bdDataChunk> const &) */
-
-void __thiscall
-bdLinkedList<bdReference<bdDataChunk>_>::insertAfter
-          (bdLinkedList<bdReference<bdDataChunk>_> *this,void *param_1,
-          bdReference<bdDataChunk> *param_2)
+void _insertAfter___bdLinkedList_V__bdReference_VbdDataChunk______QAAXQAXABV__bdReference_VbdDataChunk_____Z
+               (undefined8 param_1,ulonglong param_2,uint *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29(this,param_1,param_2);
+  uint uVar1;
+  uint uVar2;
+  bool bVar3;
+  undefined4 *puVar4;
+  uint *puVar5;
+  longlong lVar6;
+  uint *puVar7;
+  char in_RESERVE;
+  
+  puVar4 = (undefined4 *)__savegprlr_29();
+  puVar5 = (uint *)_allocate_bdMemory__SAPAXI_Z(0xc);
+  if (puVar5 == (uint *)0x0) {
+    puVar5 = (uint *)0x0;
+  }
+  else {
+    uVar1 = *param_3;
+    *puVar5 = uVar1;
+    if ((ulonglong)uVar1 != 0) {
+      lVar6 = (ulonglong)uVar1 + 4;
+      bVar3 = false;
+      do {
+        puVar7 = (uint *)lVar6;
+        if (in_RESERVE != '\0') {
+          uVar1 = storeWordConditionalIndexed((ulonglong)*puVar7 + 1,0,lVar6);
+          *puVar7 = uVar1;
+          bVar3 = true;
+        }
+      } while (!bVar3);
+    }
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    puVar5[1] = 0;
+    puVar5[2] = puVar4[1];
+    if (puVar4[1] == 0) {
+      *puVar4 = puVar5;
+    }
+    else {
+      *(uint **)(puVar4[1] + 4) = puVar5;
+    }
+    puVar4[1] = puVar5;
+  }
+  else {
+    uVar2 = (uint)param_2;
+    uVar1 = *(uint *)(uVar2 + 4);
+    puVar5[2] = uVar2;
+    puVar5[1] = uVar1;
+    if (*(int *)(uVar2 + 4) == 0) {
+      puVar4[1] = puVar5;
+    }
+    else {
+      *(uint **)(*(int *)(uVar2 + 4) + 8) = puVar5;
+    }
+    *(uint **)(uVar2 + 4) = puVar5;
+  }
+  puVar4[2] = puVar4[2] + 1;
+  __restgprlr_29();
+  return;
 }
 
 
@@ -68,16 +135,39 @@ void __1bdUnreliableSendWindow__UAA_XZ(undefined4 *param_1)
 }
 
 
-// 82D27B48  getDataToSend  (line unknown)
+// 82D27B48  ?getDataToSend@bdUnreliableSendWindow@@QAAXAAVbdPacket@@@Z  (line unknown)
 
-/* public: void __cdecl bdUnreliableSendWindow::getDataToSend(class bdPacket &) */
+/* WARNING: Removing unreachable block (ram,0x82d27bac) */
+/* WARNING: Removing unreachable block (ram,0x82d27bb0) */
+/* WARNING: Removing unreachable block (ram,0x82d27bc0) */
+/* WARNING: Removing unreachable block (ram,0x82d27bc4) */
 
-void __thiscall
-bdUnreliableSendWindow::getDataToSend(bdUnreliableSendWindow *this,bdPacket *param_1)
+void _getDataToSend_bdUnreliableSendWindow__QAAXAAVbdPacket___Z
+               (undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27(this,param_1);
+  int iVar1;
+  char cVar2;
+  undefined1 local_40 [4];
+  undefined1 local_3c [60];
+  
+  iVar1 = __savegprlr_27();
+  if (*(int *)(iVar1 + 0x10) != 0) {
+    cVar2 = '\x01';
+    do {
+      if (cVar2 == '\0') break;
+      __4__bdReference_VbdDataChunk____QAAABV0_ABV0__Z(local_40,*(undefined4 *)(iVar1 + 8));
+      _setSequenceNumber_bdDataChunk__QAAXG_Z(0,*(undefined2 *)(iVar1 + 4));
+      cVar2 = _addChunk_bdPacket__QAA_NV__bdReference_VbdChunk_____Z(param_2,local_3c);
+      if (cVar2 != '\0') {
+        *(short *)(iVar1 + 4) = *(short *)(iVar1 + 4) + 1;
+        _removeAt___bdLinkedList_V__bdReference_VbdDataChunk______QAAXAAPAX_Z(iVar1 + 8,local_3c);
+      }
+    } while (*(int *)(iVar1 + 0x10) != 0);
+  }
+  __1__bdReference_VbdDataChunk____QAA_XZ(local_40);
+  __restgprlr_27();
+  return;
 }
 
 
@@ -93,21 +183,20 @@ void __unwind_72471(void)
 }
 
 
-// 82D27C48  reset  (line unknown)
+// 82D27C48  ?reset@bdUnreliableSendWindow@@QAAXXZ  (line unknown)
 
-/* public: void __cdecl bdUnreliableSendWindow::reset(void) */
-
-void __thiscall bdUnreliableSendWindow::reset(bdUnreliableSendWindow *this)
+void _reset_bdUnreliableSendWindow__QAAXXZ(int param_1)
 
 {
   undefined4 local_20 [2];
   
-  *(undefined2 *)(this + 4) = 0;
-  if (*(int *)(this + 0x10) != 0) {
+  *(undefined2 *)(param_1 + 4) = 0;
+  if (*(int *)(param_1 + 0x10) != 0) {
     do {
-      local_20[0] = *(undefined4 *)(this + 8);
-      _removeAt___bdLinkedList_V__bdReference_VbdDataChunk______QAAXAAPAX_Z(this + 8,local_20);
-    } while (*(int *)(this + 0x10) != 0);
+      local_20[0] = *(undefined4 *)(param_1 + 8);
+      _removeAt___bdLinkedList_V__bdReference_VbdDataChunk______QAAXAAPAX_Z
+                ((undefined4 *)(param_1 + 8),local_20);
+    } while (*(int *)(param_1 + 0x10) != 0);
   }
   return;
 }
@@ -145,19 +234,17 @@ bdUnreliableSendWindow::_scalar_deleting_destructor_(bdUnreliableSendWindow *thi
 }
 
 
-// 82D27D40  add  (line unknown)
+// 82D27D40  ?add@bdUnreliableSendWindow@@QAAXV?$bdReference@VbdDataChunk@@@@@Z  (line unknown)
 
-/* public: void __cdecl bdUnreliableSendWindow::add(class bdReference<class bdDataChunk>) */
-
-void __thiscall bdUnreliableSendWindow::add(bdUnreliableSendWindow *this,undefined8 param_2)
+void _add_bdUnreliableSendWindow__QAAXV__bdReference_VbdDataChunk_____Z
+               (int param_1,undefined8 param_2)
 
 {
-  bdReference<bdDataChunk> *pbStack0000001c;
+  undefined4 uStack0000001c;
   
-  pbStack0000001c = (bdReference<bdDataChunk> *)param_2;
-  bdLinkedList<bdReference<bdDataChunk>_>::insertAfter
-            ((bdLinkedList<bdReference<bdDataChunk>_> *)(this + 8),*(void **)(this + 0xc),
-             pbStack0000001c);
+  uStack0000001c = (undefined4)param_2;
+  _insertAfter___bdLinkedList_V__bdReference_VbdDataChunk______QAAXQAXABV__bdReference_VbdDataChunk_____Z
+            (param_1 + 8,*(undefined4 *)(param_1 + 0xc),param_2);
   __1__bdReference_VbdDataChunk____QAA_XZ(param_2);
   return;
 }

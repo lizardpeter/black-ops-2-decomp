@@ -11,6 +11,34 @@
 ; 82D06B28  ?_Copy_str@exception@std@@AAAXPBD@Z  (line unknown)
   82D06B28  7D8802A6             mfspr r12,LR
   82D06B2C  4BFF9F11             bl 0x82d00a3c
+  82D06B30  9421FF90             stwu r1,-0x70(r1)
+  82D06B34  7C7D1B78             or r29,r3,r3
+  82D06B38  7C9E2378             or r30,r4,r4
+  82D06B3C  2B040000             cmplwi cr6,r4,0x0
+  82D06B40  419A0050             beq cr6,0x82d06b90
+  82D06B44  7C8B2378             or r11,r4,r4
+LAB_82d06b48:
+  82D06B48  894B0000             lbz r10,0x0(r11)
+  82D06B4C  396B0001             addi r11,r11,0x1
+  82D06B50  2B0A0000             cmplwi cr6,r10,0x0
+  82D06B54  409AFFF4             bne cr6,0x82d06b48
+  82D06B58  7D7E5850             subf r11,r30,r11
+  82D06B5C  396BFFFF             subi r11,r11,0x1
+  82D06B60  556B003E             rlwinm r11,r11,0x0,0x0,0x1f
+  82D06B64  3BEB0001             addi r31,r11,0x1
+  82D06B68  7FE3FB78             or r3,r31,r31
+  82D06B6C  4BFFE0B5             bl 0x82d04c20
+  82D06B70  907D0004             stw r3,0x4(r29)
+  82D06B74  28030000             cmplwi r3,0x0
+  82D06B78  41820018             beq 0x82d06b90
+  82D06B7C  7FC5F378             or r5,r30,r30
+  82D06B80  7FE4FB78             or r4,r31,r31
+  82D06B84  48001965             bl 0x82d084e8
+  82D06B88  39600001             li r11,0x1
+  82D06B8C  997D0008             stb r11,0x8(r29)
+LAB_82d06b90:
+  82D06B90  38210070             addi r1,r1,0x70
+  82D06B94  4BFF9EF8             b 0x82d00a8c
 
 ; 82D06B98  ??4exception@std@@QAAAAV01@ABV01@@Z  (line unknown)
   82D06B98  7D8802A6             mfspr r12,LR

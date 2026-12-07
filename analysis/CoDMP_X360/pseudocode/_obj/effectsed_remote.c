@@ -5,26 +5,134 @@
 void _EffectsEdBinaryReceiveHandler__YAJPAU_DM_CMDCONT__PADK_Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  uint uVar1;
+  undefined8 in_r0;
+  undefined4 *puVar2;
+  char cVar3;
+  longlong lVar4;
+  uint *puVar5;
+  char in_RESERVE;
+  byte bVar6;
+  
+  puVar2 = (undefined4 *)__savegprlr_29();
+  uVar1 = puVar2[1];
+  lVar4 = (ulonglong)(uint)puVar2[5] - (ulonglong)uVar1;
+  bVar6 = (lVar4 == 0) << 1;
+  *puVar2 = _EffectsEdBinaryReceiveHandler__YAJPAU_DM_CMDCONT__PADK_Z;
+  puVar2[5] = (int)lVar4;
+  puVar2[2] = uVar1 + puVar2[2];
+  puVar2[3] = puVar2[3] - uVar1;
+  if (lVar4 == 0) {
+    lVar4 = (ulonglong)(uint)puVar2[4] + 0xc;
+    if ((*(int *)(puVar2[4] + 0xc) != 1) &&
+       (cVar3 = Assert_MyHandler(0xffffffff820a3950,0x56,0,0xffffffff820a3908,0xffffffff8225c6da),
+       cVar3 == '\0')) {
+      trapWord(0x1f,in_r0,0x16);
+    }
+    do {
+      puVar5 = (uint *)lVar4;
+      if (in_RESERVE != '\0') {
+        uVar1 = storeWordConditionalIndexed((ulonglong)*puVar5 + 1,0,lVar4);
+        *puVar5 = uVar1;
+        bVar6 = 2;
+      }
+    } while (!(bool)(bVar6 >> 1 & 1));
+    if (*puVar5 != 2) {
+      cVar3 = Assert_MyHandler(0xffffffff820a3950,0x58,0,0xffffffff820a38c0,0xffffffff8225c6da);
+      if (cVar3 == '\0') {
+        trapWord(0x1f,in_r0,0x16);
+      }
+    }
+  }
+  __restgprlr_29(0x2da0000);
+  return;
 }
 
 
 // 826031A0  ?AddEffectsEdCmd@@YAJPBDPADKPAU_DM_CMDCONT@@@Z  (line unknown)
+// global DAT_83dc9e68 83dc9e68 HighGlobal uint (4)
+// global _g_visStateSampleReceive 83dc9e5c HighGlobal uchar * * (4)
+// global DAT_83dc9e64 unique:0005b800 HighGlobal int (4)
+// global DAT_83dc9e60 unique:1000028a HighGlobal int (4)
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void _AddEffectsEdCmd__YAJPBDPADKPAU_DM_CMDCONT___Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  uint uVar1;
+  undefined8 in_r0;
+  int iVar2;
+  char cVar3;
+  undefined4 *in_r6;
+  char *pcVar4;
+  int iVar5;
+  int iVar6;
+  char in_RESERVE;
+  byte in_cr0;
+  int local_440;
+  int local_43c;
+  int local_438 [2];
+  char local_430 [1072];
+  
+  iVar2 = __savegprlr_27();
+  if (DAT_83dc9e68 != 0) {
+    _Com_Printf__YAXHPBDZZ(1,0xffffffff820a3a3c);
+    __restgprlr_27(0xffffffff82da0000);
+    return;
+  }
+  sscanf((char *)(iVar2 + 4),"!%x!%x!%x!%s",local_438,&local_440,&local_43c,local_430);
+  if (local_438[0] == 1) {
+    pcVar4 = local_430;
+    do {
+      cVar3 = *pcVar4;
+      pcVar4 = pcVar4 + 1;
+    } while (cVar3 != '\0');
+    iVar5 = (int)pcVar4 - (int)local_430;
+    iVar2 = local_440 + local_43c * -4;
+    uVar1 = local_43c * 4 + iVar5 + 0x83dc55a8U & 0xfffffff0;
+    iVar6 = uVar1 + local_43c * -4;
+    if ((FxLiveUpdate *)(uVar1 + iVar2) < &g_fxLiveUpdate) {
+      do {
+        if (in_RESERVE != '\0') {
+          DAT_83dc9e68 = storeWordConditionalIndexed
+                                   ((ulonglong)DAT_83dc9e68 + 1,0,0xffffffff83dc9e68);
+          in_cr0 = 2;
+        }
+      } while (!(bool)(in_cr0 >> 1 & 1));
+      if ((DAT_83dc9e68 != 1) &&
+         (cVar3 = Assert_MyHandler(0xffffffff820a3950,0x90,0,0xffffffff820a3908,0xffffffff8225c6da),
+         cVar3 == '\0')) {
+        trapWord(0x1f,in_r0,0x16);
+      }
+      _g_visStateSampleReceive = &g_receiveBuffer;
+      XMemCpy(0xffffffff83dc5598,local_430,iVar5);
+      DAT_83dc9e64 = local_43c;
+      DAT_83dc9e60 = iVar6;
+      *in_r6 = _EffectsEdBinaryReceiveHandler__YAJPAU_DM_CMDCONT__PADK_Z;
+      in_r6[1] = 0;
+      iVar2 = DAT_83dc9e60;
+      in_r6[3] = (int)&g_fxLiveUpdate - iVar6;
+      in_r6[2] = iVar2;
+      in_r6[5] = local_440;
+      in_r6[4] = &g_visStateSampleReceive;
+      __restgprlr_27(0x2da0004);
+      return;
+    }
+    _Com_Printf__YAXHPBDZZ(1,0xffffffff820a3980,local_430,uVar1 + 0x7c23aa68 + iVar2,0x4800);
+    __restgprlr_27(0xffffffff82da0000);
+    return;
+  }
+  _Com_Printf__YAXHPBDZZ(1,0xffffffff820a39e8,local_438[0],1);
+  __restgprlr_27(0xffffffff82da0000);
+  return;
 }
 
 
-// 82603380  ApplyUpdateToEffect  (line unknown)
+// 82603380  ?ApplyUpdateToEffect@@YAXPAUVisStateSampleReceive@@PBUFxEffectDef@@@Z  (line unknown)
 
-/* void __cdecl ApplyUpdateToEffect(struct VisStateSampleReceive *,struct FxEffectDef const *) */
-
-void ApplyUpdateToEffect(VisStateSampleReceive *param_1,FxEffectDef *param_2)
+void _ApplyUpdateToEffect__YAXPAUVisStateSampleReceive__PBUFxEffectDef___Z
+               (undefined4 *param_1,int param_2)
 
 {
   byte bVar1;
@@ -40,16 +148,16 @@ void ApplyUpdateToEffect(VisStateSampleReceive *param_1,FxEffectDef *param_2)
   if (0x1f < iVar3) {
     iVar3 = 0x20;
   }
-  if (iVar3 != *(int *)(param_1 + 8)) {
-    _Com_Printf__YAXHPBDZZ(1,0xffffffff820a3a80,*(undefined4 *)param_1);
+  if (iVar3 != param_1[2]) {
+    _Com_Printf__YAXHPBDZZ(1,0xffffffff820a3a80,*param_1);
     return;
   }
-  iVar4 = iVar3 * 4 + *(int *)(param_1 + 4);
+  iVar4 = iVar3 * 4 + param_1[1];
   if (iVar3 < 1) {
     return;
   }
   iVar6 = 0;
-  puVar5 = (undefined1 *)(*(int *)(param_1 + 4) + -3);
+  puVar5 = (undefined1 *)(param_1[1] + -3);
   do {
     bVar1 = puVar5[3];
     iVar7 = iVar6 + *(int *)(param_2 + 0x1c);
@@ -66,23 +174,17 @@ void ApplyUpdateToEffect(VisStateSampleReceive *param_1,FxEffectDef *param_2)
 }
 
 
-// 82603430  ProcessEffectsEdCmds  (line unknown)
+// 82603430  ?ProcessEffectsEdCmds@@YAXXZ  (line unknown)
 // global DAT_83dc9e68 83dc9e68 HighGlobal int (4)
 // global _g_visStateSampleReceive 83dc9e5c HighGlobal undefined4 (4)
-// global _g_fxLiveUpdate 83dc9d98 HighGlobal FxEffectDef * (4)
-// ptradd PTRADD 83dc9d98 10 1
-// ptradd PTRADD 83dc9d98 12 1
-// ptradd PTRADD 83dc9d98 8 1
-// ptradd PTRADD 83dc9d98 28 1
+// global _g_fxLiveUpdate 83dc9d98 HighGlobal int (4)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* void __cdecl ProcessEffectsEdCmds(void) */
 
-void ProcessEffectsEdCmds(void)
+void _ProcessEffectsEdCmds__YAXXZ(void)
 
 {
-  FxEffectDef *pFVar1;
+  int iVar1;
   undefined4 *puVar2;
   int iVar3;
   int iVar4;
@@ -92,9 +194,9 @@ void ProcessEffectsEdCmds(void)
   byte in_cr0;
   
   if (DAT_83dc9e68 == 2) {
-    pFVar1 = (FxEffectDef *)_FX_Register__YAPBUFxEffectDef__PBD_Z(_g_visStateSampleReceive);
-    if (pFVar1 != _g_fxLiveUpdate) {
-      if (_g_fxLiveUpdate != (FxEffectDef *)0x0) {
+    iVar1 = _FX_Register__YAPBUFxEffectDef__PBD_Z(_g_visStateSampleReceive);
+    if (iVar1 != _g_fxLiveUpdate) {
+      if (_g_fxLiveUpdate != 0) {
         lVar5 = (longlong)*(short *)(_g_fxLiveUpdate + 0xc) +
                 (longlong)*(short *)(_g_fxLiveUpdate + 10) +
                 (longlong)*(short *)(_g_fxLiveUpdate + 8);
@@ -117,21 +219,21 @@ void ProcessEffectsEdCmds(void)
           } while (lVar5 != 0);
         }
       }
-      lVar5 = (longlong)*(short *)(pFVar1 + 0xc) + (longlong)*(short *)(pFVar1 + 10) +
-              (longlong)*(short *)(pFVar1 + 8);
+      lVar5 = (longlong)*(short *)(iVar1 + 0xc) + (longlong)*(short *)(iVar1 + 10) +
+              (longlong)*(short *)(iVar1 + 8);
       if (0x1f < (int)lVar5) {
         lVar5 = 0x20;
       }
-      _g_fxLiveUpdate = pFVar1;
+      _g_fxLiveUpdate = iVar1;
       if (0 < (int)lVar5) {
         iVar4 = 0;
         puVar2 = (undefined4 *)0x83dc9db8;
         iVar3 = 0;
         do {
-          (&DAT_83dc9d9c)[iVar3] = *(undefined1 *)(*(int *)(pFVar1 + 0x1c) + iVar4 + 0xbb);
+          (&DAT_83dc9d9c)[iVar3] = *(undefined1 *)(*(int *)(iVar1 + 0x1c) + iVar4 + 0xbb);
           puVar2 = puVar2 + 1;
-          *puVar2 = *(undefined4 *)(*(int *)(pFVar1 + 0x1c) + iVar4 + 0xc0);
-          iVar6 = *(int *)(pFVar1 + 0x1c) + iVar4;
+          *puVar2 = *(undefined4 *)(*(int *)(iVar1 + 0x1c) + iVar4 + 0xc0);
+          iVar6 = *(int *)(iVar1 + 0x1c) + iVar4;
           iVar4 = iVar4 + 0x124;
           (&DAT_83dc9e3c)[iVar3] = *(undefined1 *)(iVar6 + 0x105);
           lVar5 = lVar5 + -1;
@@ -139,7 +241,7 @@ void ProcessEffectsEdCmds(void)
         } while (lVar5 != 0);
       }
     }
-    ApplyUpdateToEffect(&g_visStateSampleReceive,pFVar1);
+    _ApplyUpdateToEffect__YAXPAUVisStateSampleReceive__PBUFxEffectDef___Z(0xffffffff83dc9e5c);
     do {
       if (in_RESERVE != '\0') {
         DAT_83dc9e68 = storeWordConditionalIndexed(0,0,0xffffffff83dc9e68);

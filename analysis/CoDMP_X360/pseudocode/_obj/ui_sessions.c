@@ -115,12 +115,10 @@ void _UI_Sessions_Hide__YAXXZ(void)
 }
 
 
-// 8265C540  UI_Sessions_SetLobbyMerge  (line unknown)
-// global DAT_84176b25 84176b25 HighGlobal bool (1)
+// 8265C540  ?UI_Sessions_SetLobbyMerge@@YAX_N@Z  (line unknown)
+// global DAT_84176b25 84176b25 HighGlobal undefined1 (1)
 
-/* void __cdecl UI_Sessions_SetLobbyMerge(bool) */
-
-void UI_Sessions_SetLobbyMerge(bool param_1)
+void _UI_Sessions_SetLobbyMerge__YAX_N_Z(undefined1 param_1)
 
 {
   DAT_84176b25 = param_1;

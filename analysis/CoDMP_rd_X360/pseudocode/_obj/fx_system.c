@@ -816,23 +816,104 @@ void _FX_EffectRemoveBaseRef__YAXPBUFxSystem__PAUFxEffect___Z(undefined4 param_1
 
 /* WARNING: Removing unreachable block (ram,0x82625c80) */
 
-void _FX_RunGarbageCollection__YAXPBUFxSystem___Z(undefined4 param_1)
+void _FX_RunGarbageCollection__YAXPBUFxSystem___Z(int param_1)
 
 {
-  undefined4 uStack00000014;
+  undefined4 uVar1;
+  undefined8 in_r0;
+  char cVar3;
+  int iVar2;
+  char in_RESERVE;
+  byte in_cr0;
+  int iStack00000014;
+  uint local_850;
+  undefined2 auStack_840 [1024];
+  int local_40;
+  undefined2 local_3c;
+  undefined4 local_38;
+  undefined4 *local_30;
+  undefined4 local_1c;
+  undefined4 local_18;
   
-  uStack00000014 = param_1;
+  iStack00000014 = param_1;
   PIXBeginNamedEvent_Copy_NoVarArgs(0xffffffffffffffff,0xffffffff8205e580);
-                    /* WARNING: Subroutine does not return */
+  local_1c = 0;
   _PROFC_BeginEntry__YAXXZ();
+  if ((iStack00000014 == 0) &&
+     (cVar3 = Assert_MyHandler(0xffffffff8205e01c,0x484,0,0xffffffff82058b2c,0xffffffff8200143a),
+     cVar3 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if (*(int *)(iStack00000014 + 0x370) == 0) {
+    _PROFC_EndEntry__YAXXZ();
+    PIXEndNamedEvent();
+  }
+  else if (*(int *)(*(int *)(iStack00000014 + 0x370) + 0x850) == 0) {
+    _PROFC_EndEntry__YAXXZ();
+    PIXEndNamedEvent();
+  }
+  else {
+    cVar3 = _FX_BeginIteratingOverEffects_Exclusive__YA_NPBUFxSystem___Z(iStack00000014);
+    if (cVar3 == '\0') {
+      _PROFC_EndEntry__YAXXZ();
+      PIXEndNamedEvent();
+    }
+    else {
+      local_30 = (undefined4 *)(*(int *)(iStack00000014 + 0x370) + 0x850);
+      do {
+        local_18 = *local_30;
+        if (in_RESERVE != '\0') {
+          uVar1 = storeWordConditionalIndexed(0,0,ZEXT48(local_30));
+          *local_30 = uVar1;
+          in_cr0 = 2;
+        }
+      } while (!(bool)(in_cr0 >> 1 & 1));
+      local_850 = *(uint *)(*(int *)(iStack00000014 + 0x370) + 0x1c);
+      local_40 = 0;
+      while (local_850 != *(uint *)(*(int *)(iStack00000014 + 0x370) + 0x18)) {
+        local_850 = local_850 - 1;
+        local_3c = *(undefined2 *)
+                    (*(int *)(iStack00000014 + 0x370) + 0x30 + (local_850 & 0x3ff) * 2);
+        iVar2 = _FX_EffectFromHandle_ConstSystem__YAPAUFxEffect__PBUFxSystem__G_Z
+                          (iStack00000014,local_3c);
+        if ((*(uint *)(iVar2 + 0xfc) & 0x3fff) == 0) {
+          _FX_RunGarbageCollection_FreeTrails__YAXPBUFxSystem__PAUFxEffect___Z(iStack00000014,iVar2)
+          ;
+          _FX_RunGarbageCollection_FreeSpotLight__YAXPBUFxSystem__G_Z(iStack00000014,local_3c);
+          _FX_RunGarbageCollection_FreeOcclusionQuery__YAXPAUFxEffect___Z(iVar2);
+          auStack_840[local_40] = local_3c;
+          local_40 = local_40 + 1;
+        }
+        else {
+          *(undefined2 *)
+           (*(int *)(iStack00000014 + 0x370) + 0x30 + (local_850 + local_40 & 0x3ff) * 2) = local_3c
+          ;
+        }
+      }
+      while (local_40 != 0) {
+        local_40 = local_40 + -1;
+        *(undefined2 *)(*(int *)(iStack00000014 + 0x370) + 0x30 + (local_850 & 0x3ff) * 2) =
+             auStack_840[local_40];
+        local_850 = local_850 + 1;
+        local_38 = _FX_EffectFromHandle_ConstSystem__YAPAUFxEffect__PBUFxSystem__G_Z
+                             (iStack00000014,auStack_840[local_40]);
+        _UniqueHandleRelease__YAXPBUFxSystem__PAUFxEffect___Z(iStack00000014,local_38);
+        XMemSet(local_38,0,0x110);
+      }
+      sync(1);
+      *(uint *)(*(int *)(iStack00000014 + 0x370) + 0x18) = local_850;
+      *(undefined4 *)(*(int *)(iStack00000014 + 0x370) + 0x830) = 0;
+      _PROFC_EndEntry__YAXXZ();
+      PIXEndNamedEvent();
+    }
+  }
+  return;
 }
 
 
-// 82625F58  FX_RunGarbageCollection_FreeSpotLight  (line unknown)
+// 82625F58  ?FX_RunGarbageCollection_FreeSpotLight@@YAXPBUFxSystem@@G@Z  (line unknown)
 
-/* void __cdecl FX_RunGarbageCollection_FreeSpotLight(struct FxSystem const *,unsigned short) */
-
-void FX_RunGarbageCollection_FreeSpotLight(FxSystem *param_1,ushort param_2)
+void _FX_RunGarbageCollection_FreeSpotLight__YAXPBUFxSystem__G_Z(int param_1,short param_2)
 
 {
   uint uVar1;
@@ -841,19 +922,19 @@ void FX_RunGarbageCollection_FreeSpotLight(FxSystem *param_1,ushort param_2)
   uint *puVar3;
   char in_RESERVE;
   byte in_cr0;
-  FxSystem *pFStack00000014;
-  ushort uStack0000001e;
+  int iStack00000014;
+  short sStack0000001e;
   
   if ((*(int *)(*(int *)(param_1 + 0x370) + 0x28) != 0) &&
-     (*(ushort *)(*(int *)(param_1 + 0x370) + 0x24) == param_2)) {
-    pFStack00000014 = param_1;
+     (*(short *)(*(int *)(param_1 + 0x370) + 0x24) == param_2)) {
+    iStack00000014 = param_1;
     if ((*(int *)(*(int *)(param_1 + 0x370) + 0x28) != 1) &&
-       (uStack0000001e = param_2,
+       (sStack0000001e = param_2,
        cVar2 = Assert_MyHandler(0xffffffff8205e01c,0x36f,0,0xffffffff8205e598,0xffffffff8200143a),
        cVar2 == '\0')) {
       trapWord(0x1f,in_r0,0x16);
     }
-    puVar3 = (uint *)(*(int *)(pFStack00000014 + 0x370) + 0x28);
+    puVar3 = (uint *)(*(int *)(iStack00000014 + 0x370) + 0x28);
     do {
       if (in_RESERVE != '\0') {
         uVar1 = storeWordConditionalIndexed((ulonglong)*puVar3 - 1,0,ZEXT48(puVar3));
@@ -866,29 +947,25 @@ void FX_RunGarbageCollection_FreeSpotLight(FxSystem *param_1,ushort param_2)
 }
 
 
-// 82626030  FX_RunGarbageCollection_FreeOcclusionQuery  (line unknown)
+// 82626030  ?FX_RunGarbageCollection_FreeOcclusionQuery@@YAXPAUFxEffect@@@Z  (line unknown)
 
-/* void __cdecl FX_RunGarbageCollection_FreeOcclusionQuery(struct FxEffect *) */
-
-void FX_RunGarbageCollection_FreeOcclusionQuery(FxEffect *param_1)
+void _FX_RunGarbageCollection_FreeOcclusionQuery__YAXPAUFxEffect___Z(int param_1)
 
 {
-  FxEffect *pFStack00000014;
+  int iStack00000014;
   
   if (*(short *)(param_1 + 0xf4) != -1) {
-    pFStack00000014 = param_1;
+    iStack00000014 = param_1;
     _RB_FreeOcclusionQuery__YAXG_Z(*(short *)(param_1 + 0xf4));
-    *(undefined2 *)(pFStack00000014 + 0xf4) = 0xffff;
+    *(undefined2 *)(iStack00000014 + 0xf4) = 0xffff;
   }
   return;
 }
 
 
-// 82626088  FX_RunGarbageCollection_FreeTrails  (line unknown)
+// 82626088  ?FX_RunGarbageCollection_FreeTrails@@YAXPBUFxSystem@@PAUFxEffect@@@Z  (line unknown)
 
-/* void __cdecl FX_RunGarbageCollection_FreeTrails(struct FxSystem const *,struct FxEffect *) */
-
-void FX_RunGarbageCollection_FreeTrails(FxSystem *param_1,FxEffect *param_2)
+void _FX_RunGarbageCollection_FreeTrails__YAXPBUFxSystem__PAUFxEffect___Z(int param_1,int param_2)
 
 {
   short sVar1;
@@ -899,23 +976,23 @@ void FX_RunGarbageCollection_FreeTrails(FxSystem *param_1,FxEffect *param_2)
   uint *puVar5;
   char in_RESERVE;
   byte in_cr0;
-  FxSystem *pFStack00000014;
-  FxEffect *pFStack0000001c;
+  int iStack00000014;
+  int iStack0000001c;
   short local_bc;
   
-  pFStack00000014 = param_1;
-  pFStack0000001c = param_2;
+  iStack00000014 = param_1;
+  iStack0000001c = param_2;
   if (((*(short *)(param_2 + 0xac) != -1) &&
       (psVar3 = (short *)_FX_TrailFromHandle__YAPAUFxTrail__PBUFxSystem__G_Z
                                    (param_1,*(undefined2 *)(param_2 + 0xac)),
-      *(short *)(pFStack0000001c + 0xac) == *psVar3)) &&
+      *(short *)(iStack0000001c + 0xac) == *psVar3)) &&
      (cVar4 = Assert_MyHandler(0xffffffff8205e01c,0x38d,0,0xffffffff8205e61c,0xffffffff8200143a),
      cVar4 == '\0')) {
     trapWord(0x1f,in_r0,0x16);
   }
-  local_bc = *(short *)(pFStack0000001c + 0xac);
+  local_bc = *(short *)(iStack0000001c + 0xac);
   while (local_bc != -1) {
-    psVar3 = (short *)_FX_TrailFromHandle__YAPAUFxTrail__PBUFxSystem__G_Z(pFStack00000014,local_bc);
+    psVar3 = (short *)_FX_TrailFromHandle__YAPAUFxTrail__PBUFxSystem__G_Z(iStack00000014,local_bc);
     sVar1 = *psVar3;
     if ((local_bc == sVar1) &&
        (cVar4 = Assert_MyHandler(0xffffffff8205e01c,0x398,0,0xffffffff8205e5f4,0xffffffff8200143a),
@@ -924,10 +1001,10 @@ void FX_RunGarbageCollection_FreeTrails(FxSystem *param_1,FxEffect *param_2)
     }
     XMemSet(psVar3,0,8);
     ___FX_FreePool_Generic_UFxTrail__U1___YAXPAUFxEffect__PAUFxTrail__PATTaggedIndex__PAU__FxPool_UFxTrail__U1___PCJ_Z
-              (0,psVar3,(ulonglong)*(uint *)(pFStack00000014 + 0x370) + 8,
-               *(undefined4 *)(pFStack00000014 + 0x2a8),
-               (ulonglong)*(uint *)(pFStack00000014 + 0x370) + 0x14);
-    puVar5 = (uint *)(*(int *)(pFStack00000014 + 0x370) + 0x14);
+              (0,psVar3,(ulonglong)*(uint *)(iStack00000014 + 0x370) + 8,
+               *(undefined4 *)(iStack00000014 + 0x2a8),
+               (ulonglong)*(uint *)(iStack00000014 + 0x370) + 0x14);
+    puVar5 = (uint *)(*(int *)(iStack00000014 + 0x370) + 0x14);
     do {
       if (in_RESERVE != '\0') {
         uVar2 = storeWordConditionalIndexed((ulonglong)*puVar5 - 1,0,ZEXT48(puVar5));
@@ -936,13 +1013,13 @@ void FX_RunGarbageCollection_FreeTrails(FxSystem *param_1,FxEffect *param_2)
       }
     } while (!(bool)(in_cr0 >> 1 & 1));
     local_bc = sVar1;
-    if ((*(int *)(*(int *)(pFStack00000014 + 0x370) + 0x14) < 0) &&
+    if ((*(int *)(*(int *)(iStack00000014 + 0x370) + 0x14) < 0) &&
        (cVar4 = Assert_MyHandler(0xffffffff8205e01c,0x3a5,0,0xffffffff8205e5cc,0xffffffff8200143a),
        cVar4 == '\0')) {
       trapWord(0x1f,in_r0,0x16);
     }
   }
-  *(undefined2 *)(pFStack0000001c + 0xac) = 0xffff;
+  *(undefined2 *)(iStack0000001c + 0xac) = 0xffff;
   return;
 }
 
@@ -1117,12 +1194,10 @@ void _Fx_ResetPriority__YAXPBUFxSystem___Z(int param_1)
 }
 
 
-// 82626700  FX_SetWarningPriority  (line unknown)
+// 82626700  ?FX_SetWarningPriority@@YAXPBUFxSystem@@E@Z  (line unknown)
 // global fx_priority_enable 83e42f38 HighGlobal dvar_t * (4)
 
-/* void __cdecl FX_SetWarningPriority(struct FxSystem const *,unsigned char) */
-
-void FX_SetWarningPriority(FxSystem *param_1,uchar param_2)
+void _FX_SetWarningPriority__YAXPBUFxSystem__E_Z(int param_1,byte param_2)
 
 {
   uint uVar1;
@@ -1134,25 +1209,25 @@ void FX_SetWarningPriority(FxSystem *param_1,uchar param_2)
   uint *puVar6;
   char in_RESERVE;
   byte in_cr0;
-  FxSystem *pFStack00000014;
+  int iStack00000014;
   byte bStack0000001f;
   
-  pFStack00000014 = param_1;
+  iStack00000014 = param_1;
   bStack0000001f = param_2;
   cVar5 = _Dvar_GetBool__YA_NPBUdvar_t___Z(fx_priority_enable);
   if (cVar5 != '\0') {
-    iVar2 = *(int *)(*(int *)(pFStack00000014 + 0x370) + 0x848);
+    iVar2 = *(int *)(*(int *)(iStack00000014 + 0x370) + 0x848);
     if (((iVar2 < 0) || (1 < iVar2)) &&
        (cVar5 = Assert_MyHandler(0xffffffff8205e01c,0x5e2,0,0xffffffff8205e67c,0xffffffff8205e6a8,
                                  iVar2,0,1), cVar5 == '\0')) {
       trapWord(0x1f,in_r0,0x16);
     }
     do {
-      uVar3 = *(uint *)(*(int *)(pFStack00000014 + 0x370) + 0x840 + (1 - iVar2) * 4);
+      uVar3 = *(uint *)(*(int *)(iStack00000014 + 0x370) + 0x840 + (1 - iVar2) * 4);
       if ((int)(uint)bStack0000001f <= (int)uVar3) {
         return;
       }
-      puVar6 = (uint *)(*(int *)(pFStack00000014 + 0x370) + 0x840 + (1 - iVar2) * 4);
+      puVar6 = (uint *)(*(int *)(iStack00000014 + 0x370) + 0x840 + (1 - iVar2) * 4);
       do {
         uVar1 = *puVar6;
         if (uVar1 != uVar3) {
@@ -1254,75 +1329,474 @@ void _FX_Priority_Begin__YAXPAUFxSystem___Z(int param_1)
 
 
 // 82626A80  ?FX_SpawnEffect@@YAIPBUFxSystem@@PBUFxEffectDef@@HABTvec3_t@@QBT3@HHHIIPBUorientation_t@@_NIHMH@Z  (line unknown)
+// global fx_enable_bounding_boxes 83e42f80 HighGlobal dvar_t * (4)
+// global fx_force_bounding_boxes 83e42f24 HighGlobal dvar_t * (4)
+// global fx_enable_portal_culling 83e42f6c HighGlobal dvar_t * (4)
+// global fx_force_portal_culling 83e42f3c HighGlobal dvar_t * (4)
+// global fx_cull_effect_spawn 848552d0 HighGlobal dvar_t * (4)
+// global fx_logging 83e42f5c HighGlobal dvar_t * (4)
 
 /* WARNING: Removing unreachable block (ram,0x82626ac0) */
 
-void _FX_SpawnEffect__YAIPBUFxSystem__PBUFxEffectDef__HABTvec3_t__QBT3_HHHIIPBUorientation_t___NIHMH_Z
-               (double param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
-               undefined4 param_5,undefined4 param_6,undefined4 param_7,undefined4 param_8,
-               undefined4 param_9)
+undefined4
+_FX_SpawnEffect__YAIPBUFxSystem__PBUFxEffectDef__HABTvec3_t__QBT3_HHHIIPBUorientation_t___NIHMH_Z
+          (double param_1,int param_2,undefined4 *param_3,undefined4 param_4,undefined4 *param_5,
+          int param_6,uint param_7,uint param_8,uint param_9)
 
 {
-  undefined4 uStack00000014;
-  undefined4 uStack0000001c;
+  uint uVar1;
+  bool bVar2;
+  int iVar3;
+  undefined8 in_r0;
+  char cVar4;
+  char cVar5;
+  void *_Dst;
+  uint *puVar6;
+  longlong lVar7;
+  char in_RESERVE;
+  byte in_cr0;
+  int iStack00000014;
+  undefined4 *puStack0000001c;
   undefined4 uStack00000024;
-  undefined4 uStack0000002c;
-  undefined4 uStack00000034;
-  undefined4 uStack0000003c;
-  undefined4 uStack00000044;
-  undefined4 uStack0000004c;
+  undefined4 *puStack0000002c;
+  int iStack00000034;
+  uint uStack0000003c;
+  uint uStack00000044;
+  uint uStack0000004c;
+  int in_stack_00000054;
+  uint in_stack_0000005c;
+  void *in_stack_00000064;
+  char in_stack_0000006f;
+  int in_stack_00000074;
+  undefined4 in_stack_0000007c;
   float fStack00000084;
+  undefined4 in_stack_0000008c;
+  int local_140;
+  uint local_13c;
+  ushort local_124;
+  uint local_120 [2];
+  undefined2 local_118;
+  undefined4 *local_114;
+  undefined1 auStack_110 [16];
+  undefined1 auStack_100 [12];
+  undefined4 local_f4;
+  undefined4 local_f0;
+  undefined4 local_ec;
+  undefined4 local_e8;
+  undefined4 local_e4;
+  undefined4 local_e0;
+  undefined4 *local_4c;
+  undefined4 local_44;
+  int local_40;
+  uint local_3c;
+  uint local_38;
+  uint local_34;
+  undefined4 *local_30;
+  undefined4 *local_2c;
+  undefined4 local_28;
+  undefined4 *local_24;
+  undefined4 *local_20;
+  undefined4 local_1c;
+  uint local_18;
+  uint local_14;
   
   fStack00000084 = (float)param_1;
-  uStack00000014 = param_2;
-  uStack0000001c = param_3;
+  iStack00000014 = param_2;
+  puStack0000001c = param_3;
   uStack00000024 = param_4;
-  uStack0000002c = param_5;
-  uStack00000034 = param_6;
+  puStack0000002c = param_5;
+  iStack00000034 = param_6;
   uStack0000003c = param_7;
   uStack00000044 = param_8;
   uStack0000004c = param_9;
   PIXBeginNamedEvent_Copy_NoVarArgs(0xffffffffffffffff,0xffffffff8205ea94);
-                    /* WARNING: Subroutine does not return */
+  local_44 = 0;
   _PROFC_BeginEntry__YAXXZ();
+  if ((iStack00000014 == 0) &&
+     (cVar4 = Assert_MyHandler(0xffffffff8205e01c,0x683,0,0xffffffff82058b2c,0xffffffff8200143a),
+     cVar4 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if ((*(char *)(iStack00000014 + 0x2d5) != '\0') &&
+     (cVar4 = Assert_MyHandler(0xffffffff8205e01c,0x684,0,0xffffffff82058dc8,0xffffffff8200143a),
+     cVar4 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if ((puStack0000001c == (undefined4 *)0x0) &&
+     (cVar4 = Assert_MyHandler(0xffffffff8205e01c,0x685,0,0xffffffff8205ea88,0xffffffff8200143a),
+     cVar4 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if ((puStack0000002c == (undefined4 *)0x0) &&
+     (cVar4 = Assert_MyHandler(0xffffffff8205e01c,0x686,0,0xffffffff8205ea7c,0xffffffff8200143a),
+     cVar4 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if ((iStack00000034 == 0) &&
+     (cVar4 = Assert_MyHandler(0xffffffff8205e01c,0x687,0,0xffffffff82017fe4,0xffffffff8200143a),
+     cVar4 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  local_114 = puStack0000001c;
+  local_124 = *(ushort *)(puStack0000001c + 1);
+  cVar4 = _Dvar_GetBool__YA_NPBUdvar_t___Z(fx_enable_bounding_boxes);
+  if (cVar4 == '\0') {
+    local_124 = local_124 & 0xfffb;
+  }
+  else {
+    cVar4 = _Dvar_GetBool__YA_NPBUdvar_t___Z(fx_force_bounding_boxes);
+    if (cVar4 != '\0') {
+      local_124 = local_124 | 4;
+    }
+  }
+  cVar4 = _Dvar_GetBool__YA_NPBUdvar_t___Z(fx_enable_portal_culling);
+  if (cVar4 == '\0') {
+    local_124 = local_124 & 0xfbff;
+  }
+  else {
+    cVar4 = _Dvar_GetBool__YA_NPBUdvar_t___Z(fx_force_portal_culling);
+    if (cVar4 != '\0') {
+      local_124 = local_124 | 0x400;
+    }
+  }
+  local_120[1] = 3;
+  local_140 = 0;
+  bVar2 = false;
+  if ((local_124 & 4) != 0) {
+    _FX_GetWorldBoundingBox__YAXABTvec3_t__QBT1_00IAAT1_2_Z
+              (puStack0000002c,iStack00000034,local_114 + 0xb,local_114 + 8,local_124,auStack_110,
+               auStack_100);
+    local_140 = _FX_TestEffectBoundingBoxMinMaxAgainstFrustum__YAIPBUFxSystem__ABTvec3_t__1I_Z
+                          (iStack00000014,auStack_110,auStack_100,0);
+    if (((local_124 & 0x200) != 0) && (local_140 == 3)) {
+      local_f4 = 0;
+      _PROFC_EndEntry__YAXXZ();
+      PIXEndNamedEvent();
+      return local_f4;
+    }
+    if ((local_124 & 0x400) != 0) {
+      bVar2 = true;
+    }
+  }
+  cVar4 = _Dvar_GetBool__YA_NPBUdvar_t___Z(fx_cull_effect_spawn);
+  if ((cVar4 == '\0') ||
+     (((*(int *)(iStack00000014 + 0x1ec) != 0 &&
+       (cVar4 = _FX_CullEffectForSpawn__YA_NPBUFxCamera__PBUFxEffectDef__ABTvec3_t___Z
+                          (iStack00000014 + 0x1e0,local_114,puStack0000002c), cVar4 == '\0')) ||
+      (cVar4 = _FX_CullEffectForSpawn__YA_NPBUFxCamera__PBUFxEffectDef__ABTvec3_t___Z
+                         (iStack00000014 + 0xa0,local_114,puStack0000002c), cVar4 == '\0')))) {
+    cVar4 = _FX_IsSpotLightEffect__YA_NPBUFxEffectDef___Z(local_114);
+    if ((cVar4 == '\0') ||
+       (cVar5 = _FX_CanAllocSpotLightEffect__YA_NPBUFxSystem___Z(iStack00000014), cVar5 != '\0')) {
+      if (in_stack_00000074 == 0) {
+        local_40 = _UniqueHandleAlloc__YAIPBUFxSystem___Z(iStack00000014);
+      }
+      else {
+        local_40 = in_stack_00000074;
+      }
+      iVar3 = local_40;
+      if (local_40 == 0) {
+        local_e8 = 0;
+        _PROFC_EndEntry__YAXXZ();
+        PIXEndNamedEvent();
+        local_f0 = local_e8;
+      }
+      else {
+        cVar5 = _FX_RingBufferAllocate__YA_NPICJPIDJHPIAH_Z
+                          ((ulonglong)*(uint *)(iStack00000014 + 0x370) + 0x20,
+                           (ulonglong)*(uint *)(iStack00000014 + 0x370) + 0x18,0x400,local_120);
+        if (cVar5 == '\0') {
+          _FX_SetWarningPriority__YAXPBUFxSystem__E_Z
+                    (iStack00000014,*(undefined1 *)((int)local_114 + 6));
+          _UniqueHandleReleaseHandle__YAXPBUFxSystem__I_Z(iStack00000014,iVar3);
+          local_e4 = 0;
+          _PROFC_EndEntry__YAXXZ();
+          PIXEndNamedEvent();
+          local_f0 = local_e4;
+        }
+        else {
+          if (0x3f5 < (int)(local_120[0] - *(int *)(*(int *)(iStack00000014 + 0x370) + 0x18))) {
+            _FX_SetWarningPriority__YAXPBUFxSystem__E_Z
+                      (iStack00000014,*(undefined1 *)((int)local_114 + 6));
+          }
+          local_118 = *(undefined2 *)
+                       (*(int *)(iStack00000014 + 0x370) + 0x30 + (local_120[0] & 0x3ff) * 2);
+          _Dst = (void *)_FX_EffectFromHandle_ConstSystem__YAPAUFxEffect__PBUFxSystem__G_Z
+                                   (iStack00000014,local_118);
+          cVar5 = _Dvar_GetBool__YA_NPBUdvar_t___Z(fx_logging);
+          if (cVar5 != '\0') {
+            _Com_Printf__YAXHPBDZZ(0x14,0xffffffff8205ea58,_Dst,iVar3,*local_114);
+          }
+          *(undefined4 *)((int)_Dst + 0xfc) = 0;
+          *(undefined4 *)((int)_Dst + 0x100) = 0;
+          _FX_AcquireEffectLock__YAXPAUFxEffect___Z(_Dst);
+          _UniqueHandleRelease__YAXPBUFxSystem__PAUFxEffect___Z(iStack00000014,_Dst);
+          _UniqueHandleAssignEffect__YAXIPBUFxSystem__PAUFxEffect__1_Z
+                    (iVar3,iStack00000014,_Dst,_Dst);
+          *(undefined4 **)((int)_Dst + 0xa0) = puStack0000001c;
+          if (local_114[5] == 0) {
+            do {
+              puVar6 = (uint *)(ZEXT48(_Dst) + 0xfc);
+              local_38 = *puVar6;
+              if (in_RESERVE != '\0') {
+                uVar1 = storeWordConditionalIndexed((ulonglong)local_38 | 1,0,ZEXT48(_Dst) + 0xfc);
+                *puVar6 = uVar1;
+                in_cr0 = 2;
+              }
+            } while (!(bool)(in_cr0 >> 1 & 1));
+          }
+          else {
+            do {
+              puVar6 = (uint *)(ZEXT48(_Dst) + 0xfc);
+              local_3c = *puVar6;
+              if (in_RESERVE != '\0') {
+                uVar1 = storeWordConditionalIndexed
+                                  ((ulonglong)local_3c | 0x10002,0,ZEXT48(_Dst) + 0xfc);
+                *puVar6 = uVar1;
+                in_cr0 = 2;
+              }
+            } while (!(bool)(in_cr0 >> 1 & 1));
+          }
+          for (local_13c = 0; local_13c < 3; local_13c = local_13c + 1) {
+            *(undefined2 *)((int)_Dst + local_13c * 2 + 0xa4) = 0xffff;
+            *(undefined4 *)((int)_Dst + local_13c * 4 + 200) = 0;
+          }
+          *(undefined2 *)((int)_Dst + 0xaa) = 0xffff;
+          *(float *)((int)_Dst + 0xec) = fStack00000084;
+          *(undefined4 *)((int)_Dst + 0xf0) = in_stack_0000008c;
+          if ((*(ushort *)(local_114 + 1) & 1) == 0) {
+            *(undefined4 *)((int)_Dst + 0xe0) = 0;
+            *(undefined4 *)((int)_Dst + 0xe4) = 0;
+            *(undefined4 *)((int)_Dst + 0xe8) = 0;
+            *(undefined4 *)((int)_Dst + 0xdc) = 0;
+          }
+          else {
+            _FX_CalculatePackedLighting__YAXPAUFxEffect__ABTvec3_t__MH_Z
+                      ((double)fStack00000084,_Dst,puStack0000002c,0xffffffffffffffff,
+                       in_stack_0000008c);
+          }
+          memcpy(_Dst,in_stack_00000064,0x30);
+          *(undefined4 *)((int)_Dst + 0xbc) = uStack00000024;
+          *(undefined4 *)((int)_Dst + 0xc0) = *(undefined4 *)((int)_Dst + 0xbc);
+          *(undefined4 *)((int)_Dst + 0xc4) = 0;
+          *(undefined2 *)((int)_Dst + 0xf4) = 0xffff;
+          *(undefined4 *)((int)_Dst + 0xd8) = 0;
+          *(undefined2 *)((int)_Dst + 0xf8) = 0;
+          *(undefined1 *)((int)_Dst + 0xfa) = 0;
+          *(undefined1 *)((int)_Dst + 0xfb) = 0;
+          _FX_SetEffectRandomSeed__YAXPAUFxEffect__PBUFxEffectDef___Z(_Dst,puStack0000001c);
+          *(undefined2 *)((int)_Dst + 0xac) = 0xffff;
+          _FX_SpawnEffect_AllocTrails__YAXPBUFxSystem__PAUFxEffect__1PBUFxEffectDef___Z
+                    (iStack00000014,_Dst,_Dst,local_114);
+          if (cVar4 != '\0') {
+            _FX_SpawnEffect_AllocSpotLightEffect__YA_NPBUFxSystem__PAUFxEffect__1PBUFxEffectDef___Z
+                      (iStack00000014,_Dst,_Dst,local_114);
+          }
+          if (((*(uint *)((int)_Dst + 0xfc) & 0x7fe0000) != 0) &&
+             (cVar4 = Assert_MyHandler(0xffffffff8205e01c,0x735,0,0xffffffff8205e9e8,
+                                       0xffffffff8205ea30,*(undefined4 *)((int)_Dst + 0xfc)),
+             cVar4 == '\0')) {
+            trapWord(0x1f,in_r0,0x16);
+          }
+          if ((in_stack_00000054 == 0xffff) &&
+             (cVar4 = Assert_MyHandler(0xffffffff8205e01c,0x738,0,0xffffffff8205e9d0,
+                                       0xffffffff8200143a), cVar4 == '\0')) {
+            trapWord(0x1f,in_r0,0x16);
+          }
+          if (in_stack_00000054 == 0) {
+            *(int *)((int)_Dst + 0xb0) = iVar3;
+          }
+          else {
+            *(int *)((int)_Dst + 0xb0) = in_stack_00000054;
+            _FX_AddRefToOwnerEffect__YAXPBUFxSystem__IPAUFxEffect___Z
+                      (iStack00000014,in_stack_00000054,_Dst);
+          }
+          *(uint *)((int)_Dst + 0xb4) =
+               *(uint *)((int)_Dst + 0xb4) & 0xfffffc01 | (uStack00000044 & 0x1ff) << 1;
+          *(uint *)((int)_Dst + 0xb4) = *(uint *)((int)_Dst + 0xb4) & 0xfffffbff;
+          if (in_stack_0000006f != '\0') {
+            *(byte *)((int)_Dst + 0xfa) = *(byte *)((int)_Dst + 0xfa) | 1;
+          }
+          if ((uStack0000003c == 0x7ff) && (uStack00000044 != 0x1ff)) {
+            *(uint *)((int)_Dst + 0xb4) =
+                 *(uint *)((int)_Dst + 0xb4) & 0xffc00001 | (uStack00000044 & 0x1fffff) << 1;
+            *(uint *)((int)_Dst + 0xb4) = *(uint *)((int)_Dst + 0xb4) & 0xff3fffff | 0x800000;
+            if (((*(uint *)((int)_Dst + 0xb4) >> 1 & 0x1fffff) != uStack00000044) &&
+               (cVar4 = Assert_MyHandler(0xffffffff8205e01c,0x752,0,0xffffffff8205e930,
+                                         0xffffffff8205e980,
+                                         *(uint *)((int)_Dst + 0xb4) >> 1 & 0x1fffff,uStack00000044)
+               , cVar4 == '\0')) {
+              trapWord(0x1f,in_r0,0x16);
+            }
+          }
+          else if (in_stack_0000005c == 0x3ff) {
+            if (uStack0000003c == 0x7ff) {
+              *(uint *)((int)_Dst + 0xb4) = *(uint *)((int)_Dst + 0xb4) & 0xff3fffff;
+            }
+            else {
+              *(uint *)((int)_Dst + 0xb4) = *(uint *)((int)_Dst + 0xb4) & 0xff3fffff | 0x400000;
+            }
+            if (((int)uStack00000044 < 0) &&
+               (cVar4 = Assert_MyHandler(0xffffffff8205e01c,0x76d,0,0xffffffff8205e834,
+                                         0xffffffff8200143a), cVar4 == '\0')) {
+              trapWord(0x1f,in_r0,0x16);
+            }
+            *(uint *)((int)_Dst + 0xb4) =
+                 *(uint *)((int)_Dst + 0xb4) & 0xffc007ff | (uStack0000003c & 0x7ff) << 0xb;
+            local_34 = _FX_GetBoltTemporalBits__YAIW4LocalClientNum_t__HI_Z
+                                 (*(undefined1 *)(iStack00000014 + 0x2d6),uStack0000003c,
+                                  *(ushort *)(local_114 + 1) & 0x800);
+            *(uint *)((int)_Dst + 0xb4) =
+                 *(uint *)((int)_Dst + 0xb4) & 0xfffffbff | (local_34 & 1) << 10;
+          }
+          else {
+            if (in_stack_0000005c < 0x3fe) {
+              bVar2 = false;
+            }
+            if ((uStack00000044 != 0x1ff) &&
+               (cVar4 = Assert_MyHandler(0xffffffff8205e01c,0x75d,0,0xffffffff8205e910,
+                                         0xffffffff8200143a), cVar4 == '\0')) {
+              trapWord(0x1f,in_r0,0x16);
+            }
+            if ((0x7fe < in_stack_0000005c) &&
+               (cVar4 = Assert_MyHandler(0xffffffff8205e01c,0x75e,0,0xffffffff8205e894,
+                                         0xffffffff8205e8d0,in_stack_0000005c,0x7ff), cVar4 == '\0')
+               ) {
+              trapWord(0x1f,in_r0,0x16);
+            }
+            *(uint *)((int)_Dst + 0xb4) =
+                 *(uint *)((int)_Dst + 0xb4) & 0xffc007ff | (in_stack_0000005c & 0x7ff) << 0xb;
+            *(uint *)((int)_Dst + 0xb4) = *(uint *)((int)_Dst + 0xb4) | 0xc00000;
+            if (((*(uint *)((int)_Dst + 0xb4) >> 0xb & 0x7ff) != in_stack_0000005c) &&
+               (cVar4 = Assert_MyHandler(0xffffffff8205e01c,0x761,0,0xffffffff8205e848,
+                                         0xffffffff8205e880,in_stack_0000005c), cVar4 == '\0')) {
+              trapWord(0x1f,in_r0,0x16);
+            }
+          }
+          *(uint *)((int)_Dst + 0xb4) =
+               *(uint *)((int)_Dst + 0xb4) & 0xffffff | uStack0000004c << 0x18;
+          if ((*(uint *)((int)_Dst + 0xb4) >> 0x18 != uStack0000004c) &&
+             (cVar4 = Assert_MyHandler(0xffffffff8205e01c,0x775,0,0xffffffff8205e790,
+                                       0xffffffff8205e7e0,*(uint *)((int)_Dst + 0xb4) >> 0x18,
+                                       uStack0000004c), cVar4 == '\0')) {
+            trapWord(0x1f,in_r0,0x16);
+          }
+          local_4c = (undefined4 *)((int)_Dst + 0x40);
+          *local_4c = *puStack0000002c;
+          *(undefined4 *)((int)_Dst + 0x44) = puStack0000002c[1];
+          *(undefined4 *)((int)_Dst + 0x48) = puStack0000002c[2];
+          _AxisToQuat__YAXQBTvec3_t__AATvec4_t___Z(iStack00000034,(int)_Dst + 0x30);
+          local_30 = (undefined4 *)((int)_Dst + 100);
+          local_2c = (undefined4 *)((int)_Dst + 0x2c);
+          local_28 = 7;
+          lVar7 = 7;
+          do {
+            local_30 = local_30 + 1;
+            local_2c = local_2c + 1;
+            *local_30 = *local_2c;
+            lVar7 = lVar7 + -1;
+          } while (lVar7 != 0);
+          local_24 = (undefined4 *)((int)_Dst + 0x48);
+          local_20 = (undefined4 *)((int)_Dst + 0x2c);
+          local_1c = 7;
+          lVar7 = 7;
+          do {
+            local_24 = local_24 + 1;
+            local_20 = local_20 + 1;
+            *local_24 = *local_20;
+            lVar7 = lVar7 + -1;
+          } while (lVar7 != 0);
+          _FX_InitEffectGroundEntity__YAXPBUFxSystem__PAUFxEffect__ABTvec3_t__QBT3_H_Z
+                    (iStack00000014,_Dst,puStack0000002c,iStack00000034,in_stack_0000007c);
+          if ((local_140 == 3) || (bVar2)) {
+            _FX_AddRefToEffect__YAXPAUFxEffect___Z(_Dst);
+            *(byte *)((int)_Dst + 0xfa) = *(byte *)((int)_Dst + 0xfa) | 4;
+            do {
+              puVar6 = (uint *)(ZEXT48(_Dst) + 0x100);
+              local_18 = *puVar6;
+              if (in_RESERVE != '\0') {
+                uVar1 = storeWordConditionalIndexed((ulonglong)local_18 | 4,0,ZEXT48(_Dst) + 0x100);
+                *puVar6 = uVar1;
+                in_cr0 = 2;
+              }
+            } while (!(bool)(in_cr0 >> 1 & 1));
+          }
+          else {
+            _FX_StartNewEffect__YAXPBUFxSystem__PAUFxEffect__1PBUFxEffectDef___Z
+                      (iStack00000014,_Dst,_Dst,local_114);
+          }
+          sync(1);
+          do {
+            puVar6 = (uint *)(ZEXT48(_Dst) + 0xfc);
+            local_14 = *puVar6;
+            if (in_RESERVE != '\0') {
+              uVar1 = storeWordConditionalIndexed
+                                ((ulonglong)local_14 - 0x20000000,0,ZEXT48(_Dst) + 0xfc);
+              *puVar6 = uVar1;
+              in_cr0 = 2;
+            }
+          } while (!(bool)(in_cr0 >> 1 & 1));
+          _FX_RingBufferCommit__YAXPICJPIDJH_Z
+                    ((ulonglong)*(uint *)(iStack00000014 + 0x370) + 0x1c,
+                     (ulonglong)*(uint *)(iStack00000014 + 0x370) + 0x20,local_120[0]);
+          local_e0 = *(undefined4 *)((int)_Dst + 0xd4);
+          _PROFC_EndEntry__YAXXZ();
+          PIXEndNamedEvent();
+          local_f0 = local_e0;
+        }
+      }
+    }
+    else {
+      _R_WarnOncePerFrame__YAXW4GfxWarningType__ZZ(0x23);
+      local_ec = 0;
+      _PROFC_EndEntry__YAXXZ();
+      PIXEndNamedEvent();
+      local_f0 = local_ec;
+    }
+  }
+  else {
+    local_f0 = 0;
+    _PROFC_EndEntry__YAXXZ();
+    PIXEndNamedEvent();
+  }
+  return local_f0;
 }
 
 
-// 82627908  FX_CullEffectForSpawn  (line unknown)
+// 82627908  ?FX_CullEffectForSpawn@@YA_NPBUFxCamera@@PBUFxEffectDef@@ABTvec3_t@@@Z  (line unknown)
 
-/* bool __cdecl FX_CullEffectForSpawn(struct FxCamera const *,struct FxEffectDef const *,union
-   vec3_t const &) */
-
-bool FX_CullEffectForSpawn(FxCamera *param_1,FxEffectDef *param_2,vec3_t *param_3)
+undefined8
+_FX_CullEffectForSpawn__YA_NPBUFxCamera__PBUFxEffectDef__ABTvec3_t___Z
+          (undefined4 param_1,int param_2,undefined4 param_3)
 
 {
   short sVar1;
   short sVar2;
   char cVar3;
-  FxCamera *pFStack00000014;
-  FxEffectDef *pFStack0000001c;
-  vec3_t *pvStack00000024;
+  undefined4 uStack00000014;
+  int iStack0000001c;
+  undefined4 uStack00000024;
   int local_3c;
   undefined4 local_38;
   undefined4 local_34;
   
-  if (param_2 != (FxEffectDef *)0x0) {
+  if (param_2 != 0) {
     sVar1 = *(short *)(param_2 + 8);
     sVar2 = *(short *)(param_2 + 10);
-    pFStack00000014 = param_1;
-    pFStack0000001c = param_2;
-    pvStack00000024 = param_3;
+    uStack00000014 = param_1;
+    iStack0000001c = param_2;
+    uStack00000024 = param_3;
     for (local_3c = 0; local_3c < (int)sVar1 + (int)sVar2; local_3c = local_3c + 1) {
-      _Init_ElemDefGetter__QAAXPBUFxEffectDef__H_Z(&local_38,pFStack0000001c,local_3c);
+      _Init_ElemDefGetter__QAAXPBUFxEffectDef__H_Z(&local_38,iStack0000001c,local_3c);
       local_34 = local_38;
       cVar3 = _FX_CullElemForSpawn__YA_NPBUFxCamera__PBUFxElemDef__ABTvec3_t___Z
-                        (pFStack00000014,local_38,pvStack00000024);
+                        (uStack00000014,local_38,uStack00000024);
       if (cVar3 == '\0') {
-        return false;
+        return 0;
       }
     }
   }
-  return true;
+  return 1;
 }
 
 
@@ -1393,14 +1867,12 @@ void _FX_SetEffectRandomSeed__YAXPAUFxEffect__PBUFxEffectDef___Z(int param_1,und
 }
 
 
-// 82627B80  FX_SpawnEffect_AllocTrails  (line unknown)
+// 82627B80  ?FX_SpawnEffect_AllocTrails@@YAXPBUFxSystem@@PAUFxEffect@@1PBUFxEffectDef@@@Z  (line unknown)
 
 /* WARNING: Restarted to delay deadcode elimination for space: stack */
-/* void __cdecl FX_SpawnEffect_AllocTrails(struct FxSystem const *,struct FxEffect *,struct FxEffect
-   *,struct FxEffectDef const *) */
 
-void FX_SpawnEffect_AllocTrails
-               (FxSystem *param_1,FxEffect *param_2,FxEffect *param_3,FxEffectDef *param_4)
+void _FX_SpawnEffect_AllocTrails__YAXPBUFxSystem__PAUFxEffect__1PBUFxEffectDef___Z
+               (undefined4 param_1,int param_2,undefined4 param_3,int param_4)
 
 {
   short sVar1;
@@ -1408,40 +1880,40 @@ void FX_SpawnEffect_AllocTrails
   short sVar3;
   undefined8 in_r0;
   char cVar5;
-  ushort uVar4;
-  FxSystem *pFStack00000014;
-  FxEffect *pFStack0000001c;
-  FxEffect *pFStack00000024;
-  FxEffectDef *pFStack0000002c;
+  undefined2 uVar4;
+  undefined4 uStack00000014;
+  int iStack0000001c;
+  undefined4 uStack00000024;
+  int iStack0000002c;
   int local_2c;
   undefined2 local_28;
   undefined2 local_26;
   undefined2 local_24;
   undefined2 local_22;
-  FxTrail *local_20;
-  FxTrail *local_18;
+  undefined2 *local_20;
+  undefined2 *local_18;
   undefined2 *local_14;
   
   sVar1 = *(short *)(param_4 + 0xc);
   sVar2 = *(short *)(param_4 + 8);
   sVar3 = *(short *)(param_4 + 10);
   local_2c = 0;
-  pFStack00000014 = param_1;
-  pFStack0000001c = param_2;
-  pFStack00000024 = param_3;
-  pFStack0000002c = param_4;
+  uStack00000014 = param_1;
+  iStack0000001c = param_2;
+  uStack00000024 = param_3;
+  iStack0000002c = param_4;
   do {
     if (local_2c == (int)sVar1 + (int)sVar2 + (int)sVar3) {
       return;
     }
-    if (*(char *)(*(int *)(pFStack0000002c + 0x1c) + local_2c * 0x124 + 0xb8) == '\x05') {
-      local_20 = (FxTrail *)
+    if (*(char *)(*(int *)(iStack0000002c + 0x1c) + local_2c * 0x124 + 0xb8) == '\x05') {
+      local_20 = (undefined2 *)
                  _FX_AllocTrail__YAPAUFxTrail__PAUFxEffect__PBUFxSystem___Z
-                           (pFStack00000024,pFStack00000014);
-      if (local_20 == (FxTrail *)0x0) {
+                           (uStack00000024,uStack00000014);
+      if (local_20 == (undefined2 *)0x0) {
         return;
       }
-      local_28 = *(undefined2 *)(pFStack0000001c + 0xac);
+      local_28 = *(undefined2 *)(iStack0000001c + 0xac);
       if (((char)local_2c != local_2c) &&
          (local_22._0_1_ = (char)local_2c,
          cVar5 = Assert_MyHandler(0xffffffff8205e01c,0x53b,0,0xffffffff8205eaf4,0xffffffff8205eb1c,
@@ -1451,14 +1923,14 @@ void FX_SpawnEffect_AllocTrails
       local_26 = 0xffff;
       local_24 = 0xffff;
       local_22 = 0;
-      uVar4 = FX_TrailToHandle(pFStack00000014,local_20);
-      *(ushort *)(pFStack0000001c + 0xac) = uVar4;
+      uVar4 = _FX_TrailToHandle__YAGPBUFxSystem__PAUFxTrail___Z(uStack00000014,local_20);
+      *(undefined2 *)(iStack0000001c + 0xac) = uVar4;
       local_18 = local_20;
       local_14 = &local_28;
-      *(undefined2 *)local_20 = local_28;
-      *(undefined2 *)(local_20 + 2) = local_26;
-      *(undefined2 *)(local_20 + 4) = local_24;
-      *(undefined2 *)(local_20 + 6) = local_22;
+      *local_20 = local_28;
+      local_20[1] = local_26;
+      local_20[2] = local_24;
+      local_20[3] = local_22;
     }
     local_2c = local_2c + 1;
   } while( true );
@@ -1491,11 +1963,9 @@ bool _FX_IsSpotLightEffect__YA_NPBUFxEffectDef___Z(int param_1)
 }
 
 
-// 82627DA0  FX_CanAllocSpotLightEffect  (line unknown)
+// 82627DA0  ?FX_CanAllocSpotLightEffect@@YA_NPBUFxSystem@@@Z  (line unknown)
 
-/* bool __cdecl FX_CanAllocSpotLightEffect(struct FxSystem const *) */
-
-bool FX_CanAllocSpotLightEffect(FxSystem *param_1)
+bool _FX_CanAllocSpotLightEffect__YA_NPBUFxSystem___Z(int param_1)
 
 {
   return *(int *)(*(int *)(param_1 + 0x370) + 0x28) < 1;
@@ -1608,22 +2078,19 @@ void _FX_AddRefToOwnerEffect__YAXPBUFxSystem__IPAUFxEffect___Z
 }
 
 
-// 82628090  FX_InitEffectGroundEntity  (line unknown)
+// 82628090  ?FX_InitEffectGroundEntity@@YAXPBUFxSystem@@PAUFxEffect@@ABTvec3_t@@QBT3@H@Z  (line unknown)
 // global fx_use_ground_entity 83e42f28 HighGlobal dvar_t * (4)
 
-/* void __cdecl FX_InitEffectGroundEntity(struct FxSystem const *,struct FxEffect *,union vec3_t
-   const &,union vec3_t const * const,int) */
-
-void FX_InitEffectGroundEntity
-               (FxSystem *param_1,FxEffect *param_2,vec3_t *param_3,vec3_t *param_4,int param_5)
+void _FX_InitEffectGroundEntity__YAXPBUFxSystem__PAUFxEffect__ABTvec3_t__QBT3_H_Z
+               (int param_1,int param_2,undefined4 param_3,undefined4 param_4,int param_5)
 
 {
   char cVar2;
   int iVar1;
-  FxSystem *pFStack00000014;
-  FxEffect *pFStack0000001c;
-  vec3_t *pvStack00000024;
-  vec3_t *pvStack0000002c;
+  int iStack00000014;
+  int iStack0000001c;
+  undefined4 uStack00000024;
+  undefined4 uStack0000002c;
   int iStack00000034;
   undefined1 auStack_e0 [48];
   undefined1 auStack_b0 [12];
@@ -1634,10 +2101,10 @@ void FX_InitEffectGroundEntity
   int local_20;
   uint local_1c;
   
-  pFStack00000014 = param_1;
-  pFStack0000001c = param_2;
-  pvStack00000024 = param_3;
-  pvStack0000002c = param_4;
+  iStack00000014 = param_1;
+  iStack0000001c = param_2;
+  uStack00000024 = param_3;
+  uStack0000002c = param_4;
   iStack00000034 = param_5;
   cVar2 = _Dvar_GetBool__YA_NPBUdvar_t___Z(fx_use_ground_entity);
   if (cVar2 == '\0') {
@@ -1646,19 +2113,19 @@ void FX_InitEffectGroundEntity
   else if ((iStack00000034 == 0x3ff) || (iStack00000034 == 0x3fe)) {
     iStack00000034 = -1;
   }
-  *(short *)(pFStack0000001c + 0xf6) = (short)iStack00000034;
+  *(short *)(iStack0000001c + 0xf6) = (short)iStack00000034;
   if (-1 < iStack00000034) {
-    local_1c = (uint)(byte)pFStack00000014[0x2d6];
+    local_1c = (uint)*(byte *)(iStack00000014 + 0x2d6);
     iVar1 = _CG_GetEntity__YAPAUcentity_t__W4LocalClientNum_t__H_Z(local_1c,iStack00000034);
     local_20 = iVar1 + 0x38;
     _Vec3Copy__YAXABTvec3_t__AAT1__Z(iVar1 + 0x2c,auStack_50);
     _AnglesToAxis__YAXABTvec3_t__QAT1__Z(local_20,auStack_44);
     _OrientationInvert__YAXPBUorientation_t__PAU1__Z(auStack_50,auStack_80);
-    _Vec3Copy__YAXABTvec3_t__AAT1__Z(pvStack00000024,auStack_b0);
-    _AxisCopy__YAXQBTvec3_t__QAT1__Z(pvStack0000002c,auStack_a4);
+    _Vec3Copy__YAXABTvec3_t__AAT1__Z(uStack00000024,auStack_b0);
+    _AxisCopy__YAXQBTvec3_t__QAT1__Z(uStack0000002c,auStack_a4);
     _OrientationConcatenate__YAXPBUorientation_t__0PAU1__Z(auStack_b0,auStack_80,auStack_e0);
     _FX_OrientationToSpatialFrame__YAXPBUorientation_t__PAUFxSpatialFrame___Z
-              (auStack_e0,pFStack0000001c + 0x84);
+              (auStack_e0,iStack0000001c + 0x84);
   }
   return;
 }
@@ -1838,16 +2305,32 @@ void _FX_AssertNoPendingFxSpawnWorkers__YAXXZ(void)
 // 82628640  ?FX_WaitForFxSpawnWorkers@@YAXW4LocalClientNum_t@@@Z  (line unknown)
 
 /* WARNING: Removing unreachable block (ram,0x82628660) */
+/* WARNING: Removing unreachable block (ram,0x826286f0) */
 
 void _FX_WaitForFxSpawnWorkers__YAXW4LocalClientNum_t___Z(undefined4 param_1)
 
 {
+  undefined8 in_r0;
+  char cVar1;
   undefined4 uStack00000014;
   
   uStack00000014 = param_1;
   PIXBeginNamedEvent_Copy_NoVarArgs(0xffffffffffffffff,0xffffffff8205ed98);
-                    /* WARNING: Subroutine does not return */
   _PROFC_BeginEntry__YAXXZ();
+  cVar1 = _FX_FxSpawnWorkersAreOnHold__YA_NW4LocalClientNum_t___Z(uStack00000014);
+  if ((cVar1 != '\0') &&
+     (cVar1 = Assert_MyHandler(0xffffffff8205e01c,0x828,0,0xffffffff8205ed64,0xffffffff8200143a),
+     cVar1 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  PIXBeginNamedEvent_Copy_NoVarArgs(0xffffffffffffffff,0xffffffff8205ed4c);
+  _PROFC_BeginEntry__YAXH_Z(0x13);
+  _Sys_AssistAndWaitWorkerCmdInternal__YAXPAUjqWorkerCmd___Z(0xffffffff834f2130);
+  _PROFC_EndEntry__YAXXZ();
+  PIXEndNamedEvent();
+  _PROFC_EndEntry__YAXXZ();
+  PIXEndNamedEvent();
+  return;
 }
 
 
@@ -2046,32 +2529,30 @@ _FX_PlayOrientedEffectWithMarkEntity__YAIW4LocalClientNum_t__PBUFxEffectDef__HAB
 }
 
 
-// 82628BA0  FX_PlayOrientedEffectWithMarkViewmodel  (line unknown)
+// 82628BA0  ?FX_PlayOrientedEffectWithMarkViewmodel@@YAIW4LocalClientNum_t@@PBUFxEffectDef@@HABTvec3_t@@QBT3@@Z  (line unknown)
 
-/* unsigned int __cdecl FX_PlayOrientedEffectWithMarkViewmodel(enum LocalClientNum_t,struct
-   FxEffectDef const *,int,union vec3_t const &,union vec3_t const * const) */
-
-uint FX_PlayOrientedEffectWithMarkViewmodel
-               (LocalClientNum_t param_1,FxEffectDef *param_2,int param_3,vec3_t *param_4,
-               vec3_t *param_5)
+undefined4
+_FX_PlayOrientedEffectWithMarkViewmodel__YAIW4LocalClientNum_t__PBUFxEffectDef__HABTvec3_t__QBT3__Z
+          (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
+          undefined4 param_5)
 
 {
   undefined4 uVar1;
-  uint uVar2;
-  LocalClientNum_t LStack00000014;
-  FxEffectDef *pFStack0000001c;
-  int iStack00000024;
-  vec3_t *pvStack0000002c;
-  vec3_t *pvStack00000034;
+  undefined4 uVar2;
+  undefined4 uStack00000014;
+  undefined4 uStack0000001c;
+  undefined4 uStack00000024;
+  undefined4 uStack0000002c;
+  undefined4 uStack00000034;
   
-  LStack00000014 = param_1;
-  pFStack0000001c = param_2;
-  iStack00000024 = param_3;
-  pvStack0000002c = param_4;
-  pvStack00000034 = param_5;
+  uStack00000014 = param_1;
+  uStack0000001c = param_2;
+  uStack00000024 = param_3;
+  uStack0000002c = param_4;
+  uStack00000034 = param_5;
   uVar1 = _FX_GetSystem__YAPAUFxSystem__W4LocalClientNum_t___Z(param_1);
   uVar2 = _FX_SpawnOrientedEffect__YAIW4LocalClientNum_t__PBUFxEffectDef__HABTvec3_t__QBT3_I_NH_Z
-                    (LStack00000014,pFStack0000001c,iStack00000024,pvStack0000002c,pvStack00000034,
+                    (uStack00000014,uStack0000001c,uStack00000024,uStack0000002c,uStack00000034,
                      0x3ff,1,0xffffffffffffffff);
   _FX_PlayedEffectRemoveBaseRef__YAXPBUFxSystem__I_Z(uVar1,uVar2);
   return uVar2;
@@ -3816,32 +4297,30 @@ _FX_CullTrailElem__YA_NPBUFxCamera__PBUFxElemDef__ABTvec3_t__E_Z
 }
 
 
-// 8262BBB0  FX_ImpactMarkWithinRange  (line unknown)
+// 8262BBB0  ?FX_ImpactMarkWithinRange@@YA_NPBUFxSystem@@ABTvec3_t@@@Z  (line unknown)
 // global fx_marks_range 83e42f68 HighGlobal dvar_t * (4)
 
-/* bool __cdecl FX_ImpactMarkWithinRange(struct FxSystem const *,union vec3_t const &) */
-
-bool FX_ImpactMarkWithinRange(FxSystem *param_1,vec3_t *param_2)
+bool _FX_ImpactMarkWithinRange__YA_NPBUFxSystem__ABTvec3_t___Z(int param_1,undefined4 param_2)
 
 {
   float fVar1;
   bool bVar2;
   double dVar3;
   double dVar4;
-  FxSystem *pFStack00000014;
-  vec3_t *pvStack0000001c;
+  int iStack00000014;
+  undefined4 uStack0000001c;
   undefined1 auStack_28 [40];
   
   if (*(int *)(param_1 + 0xc) == 0) {
     bVar2 = true;
   }
   else {
-    pFStack00000014 = param_1;
-    pvStack0000001c = param_2;
+    iStack00000014 = param_1;
+    uStack0000001c = param_2;
     dVar3 = (double)_Dvar_GetFloat__YAMPBUdvar_t___Z(fx_marks_range);
     fVar1 = (float)dVar3;
     if (0.0 < fVar1) {
-      _Vec3Sub__YAXABTvec3_t__0AAT1__Z(pvStack0000001c,pFStack00000014,auStack_28);
+      _Vec3Sub__YAXABTvec3_t__0AAT1__Z(uStack0000001c,iStack00000014,auStack_28);
       dVar4 = (double)(fVar1 * fVar1);
       dVar3 = (double)_Vec3LengthSq__YAMABTvec3_t___Z(auStack_28);
       bVar2 = dVar3 < dVar4;
@@ -3857,32 +4336,252 @@ bool FX_ImpactMarkWithinRange(FxSystem *param_1,vec3_t *param_2)
 // 8262BC68  ?FX_SpawnElem@@YAXPBUFxSystem@@PAUFxEffect@@1PBUFxEffectDef@@PBUFxElemDef@@HPBUFxSpatialFrame@@HMH@Z  (line unknown)
 
 void _FX_SpawnElem__YAXPBUFxSystem__PAUFxEffect__1PBUFxEffectDef__PBUFxElemDef__HPBUFxSpatialFrame__HMH_Z
-               (void)
+               (undefined8 param_1,int param_2,undefined4 param_3,int param_4,uint *param_5,
+               uint param_6,uint param_7,int param_8)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  undefined1 uVar1;
+  short sVar2;
+  float fVar3;
+  float fVar4;
+  float fVar5;
+  uint uVar6;
+  bool bVar7;
+  undefined8 in_r0;
+  int iVar9;
+  char cVar13;
+  char cVar14;
+  undefined1 *puVar10;
+  int iVar11;
+  undefined2 uVar12;
+  undefined8 uVar8;
+  double extraout_f1;
+  uint in_stack_0000005c;
+  int local_f0;
+  int local_d0;
+  uint local_cc;
+  int local_b8;
+  undefined1 uStack_31;
+  
+  iVar9 = __savegprlr_28();
+  if ((iVar9 == 0) &&
+     (cVar13 = Assert_MyHandler(0xffffffff8205e01c,0xd8c,0,0xffffffff82058b2c,0xffffffff8200143a),
+     cVar13 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if ((param_2 == 0) &&
+     (cVar13 = Assert_MyHandler(0xffffffff8205e01c,0xd8d,0,0xffffffff82059d18,0xffffffff8200143a),
+     cVar13 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if ((*(char *)(param_5 + 0x2e) == '\x05') &&
+     (cVar13 = Assert_MyHandler(0xffffffff8205e01c,0xd8f,0,0xffffffff8205f36c,0xffffffff8200143a),
+     cVar13 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  cVar13 = _FX_ElemSpawnVisBits__YAEPBUFxSystem__PBUFxElemDef__ABTvec3_t___Z
+                     (iVar9,param_5,(ulonglong)param_7 + 0x10);
+  if (cVar13 != '\0') {
+    local_d0 = param_8 + param_5[10];
+    if (param_5[0xb] != 0) {
+      local_d0 = local_d0 +
+                 ((int)((uint)*(ushort *)
+                               ((int)&fx_randomTable +
+                               ((((uint)*(ushort *)(param_2 + 0xae) + local_d0 +
+                                 in_stack_0000005c * 0x128) % 0x1df + 0x12) * 2 + 1) * 2) *
+                       (param_5[0xb] + 1)) >> 0x10);
+    }
+    uVar6 = ((uint)*(ushort *)(param_2 + 0xae) + local_d0 + (in_stack_0000005c & 0xff) * 0x128) %
+            0x1df;
+    uVar1 = *(undefined1 *)(param_4 + 6);
+    if (((*param_5 & 0x80000000) == 0) ||
+       (cVar14 = _FX_ShouldHideMatureContent__YA_NXZ(), cVar14 == '\0')) {
+      bVar7 = false;
+    }
+    else {
+      bVar7 = true;
+    }
+    if (*(char *)(param_5 + 0x2e) == '\f') {
+      _FX_SpawnRunner__YAXPBUFxSystem__PAUFxEffect__PBUFxElemDef__PBUFxSpatialFrame__HH_Z
+                (iVar9,param_2,param_5,param_7,uVar6,local_d0);
+    }
+    else if (*(char *)(param_5 + 0x2e) == '\v') {
+      if (!bVar7) {
+        if ((*(uint *)(param_2 + 0xb4) >> 0x16 & 3) == 3) {
+          local_cc = *(uint *)(param_2 + 0xb4) >> 0xb & 0x7ff;
+        }
+        else {
+          local_cc = 0x3ff;
+        }
+        cVar13 = _FX_ImpactMarkWithinRange__YA_NPBUFxSystem__ABTvec3_t___Z
+                           (iVar9,(ulonglong)param_7 + 0x10);
+        if (cVar13 != '\0') {
+          _FX_CreateImpactMark__YAXW4LocalClientNum_t__PBUFxElemDef__PBUFxSpatialFrame__HI_N_Z
+                    (*(undefined1 *)(iVar9 + 0x2d6),
+                     (ulonglong)*(uint *)(param_4 + 0x1c) + (ulonglong)param_6 * 0x124,param_7,uVar6
+                     ,local_cc,(*(byte *)(param_2 + 0xfa) & 1) != 0);
+        }
+      }
+    }
+    else if (*(char *)(param_5 + 0x2e) == '\n') {
+      _FX_SpawnSound__YAXPBUFxSystem__PAUFxEffect__PBUFxElemDef__PBUFxSpatialFrame__HH_Z
+                (iVar9,param_2,param_5,param_7,uVar6,local_d0);
+    }
+    else if ((*(char *)(param_5 + 0x2e) != '\a') || (!bVar7)) {
+      if ((*(char *)(iVar9 + 0x368) != '\0') && ((*param_5 & 0x8000) != 0)) {
+        if (*(byte *)(param_5 + 0x2e) < 6) {
+          local_b8 = 0;
+        }
+        else if (*(byte *)(param_5 + 0x2e) == 6) {
+          local_b8 = 2;
+        }
+        else {
+          local_b8 = 1;
+        }
+        if (local_b8 == 0) goto LAB_8262c67c;
+      }
+      if (param_5[0x38] == 0) {
+        if (param_5[0x39] == 0) {
+          if (param_5[0x3a] == 0) {
+            bVar7 = false;
+          }
+          else {
+            bVar7 = true;
+          }
+        }
+        else {
+          bVar7 = true;
+        }
+      }
+      else {
+        bVar7 = true;
+      }
+      if ((bVar7) ||
+         (*(int *)(iVar9 + 0x2c4) <
+          (int)(local_d0 +
+               param_5[0xc] +
+               ((int)((uint)*(ushort *)((int)&fx_randomTable + ((uVar6 + 0x11) * 2 + 1) * 2) *
+                     (param_5[0xd] + 1)) >> 0x10)))) {
+        puVar10 = (undefined1 *)
+                  _FX_AllocElem__YAPAUFxElem__PAUFxEffect__PBUFxSystem___Z(param_3,iVar9);
+        if ((puVar10 == (undefined1 *)0x0) || (0x7e2 < *(int *)(*(int *)(iVar9 + 0x370) + 0xc))) {
+          _FX_SetWarningPriority__YAXPBUFxSystem__E_Z(iVar9,uVar1);
+        }
+        if (puVar10 == (undefined1 *)0x0) {
+          _R_WarnOncePerFrame__YAXW4GfxWarningType__ZZ(0x24);
+        }
+        else {
+          _FX_AddRefToEffect__YAXPAUFxEffect___Z(param_3);
+          *puVar10 = (char)param_6;
+          puVar10[1] = (char)in_stack_0000005c;
+          puVar10[2] = 0xff;
+          puVar10[3] = 0;
+          *(int *)(puVar10 + 4) = local_d0;
+          *(undefined4 *)(puVar10 + 0x24) = 0;
+          puVar10[0x29] = cVar13;
+          if (*(short *)((int)param_5 + 0x10a) == 0) {
+            puVar10[0x28] = 0;
+          }
+          else {
+            iVar11 = _FX_GetGlobalWind__YAABUFX_WindInfo__XZ();
+            fVar3 = *(float *)(iVar11 + 0x18) / (float)*(ushort *)((int)param_5 + 0x10a);
+            fVar4 = 1.0;
+            if (*(float *)(&__real_3f800000bf800000 +
+                          ((uint)(byte)((fVar3 - 1.0 < 0.0) << 2) | (uint)NAN(fVar3 - 1.0) << 2)) <
+                0.0) {
+              fVar4 = fVar3;
+            }
+            fVar5 = 0.0;
+            if (*(float *)(&__real_3f800000bf800000 +
+                          ((uint)(byte)((0.0 - fVar3 < 0.0) << 2) | (uint)NAN(0.0 - fVar3) << 2)) <
+                0.0) {
+              fVar5 = fVar4;
+            }
+            uStack_31 = (undefined1)(longlong)(fVar5 * 255.0 + 0.5);
+            puVar10[0x28] = uStack_31;
+          }
+          if (*(byte *)(param_5 + 0x2e) < 6) {
+            local_f0 = 0;
+          }
+          else if (*(byte *)(param_5 + 0x2e) == 6) {
+            local_f0 = 2;
+          }
+          else {
+            local_f0 = 1;
+          }
+          if (((local_f0 == 0) && ((*param_5 & 0x8000) != 0)) &&
+             (*(short *)(param_2 + 0xf8) = *(short *)(param_2 + 0xf8) + 1,
+             *(short *)(param_2 + 0xf4) == -1)) {
+            uVar12 = _RB_AllocOcclusionQuery__YAGW4LocalClientNum_t__PBTvec3_t___NM_Z
+                               ((double)*(float *)(param_4 + 0x38),*(undefined1 *)(iVar9 + 0x2d6),0,
+                                1);
+            *(undefined2 *)(param_2 + 0xf4) = uVar12;
+          }
+          if ((uVar6 != ((uint)*(ushort *)(param_2 + 0xae) + *(int *)(puVar10 + 4) +
+                        (uint)(byte)puVar10[1] * 0x128) % 0x1df) &&
+             (cVar13 = Assert_MyHandler(0xffffffff8205e01c,0xe15,0,0xffffffff8205f310,
+                                        0xffffffff8200143a), cVar13 == '\0')) {
+            trapWord(0x1f,in_r0,0x16);
+          }
+          _FX_GetOriginForElem__YAXPAUFxEffect__PBUFxElemDef__PBUFxSpatialFrame__HAATvec3_t___Z
+                    (param_2,param_5,param_7,uVar6,puVar10 + 0x14);
+          *(undefined4 *)(puVar10 + 8) = 0;
+          *(undefined4 *)(puVar10 + 0xc) = 0;
+          *(undefined4 *)(puVar10 + 0x10) = 0;
+          if (*(char *)(param_5 + 0x2e) == '\x05') {
+            *(float *)(puVar10 + 0x20) =
+                 (float)extraout_f1 / (float)(longlong)*(int *)(param_5[0x40] + 4);
+          }
+          *(undefined2 *)(puVar10 + 0x2e) = 0xffff;
+          if (*(char *)(param_5 + 0x2e) == '\t') {
+            _FX_SpawnSpotLightElem__YAXPBUFxSystem__PAUFxElem___Z(iVar9,puVar10);
+          }
+          else {
+            sVar2 = *(short *)(param_2 + 0xa4 + local_f0 * 2);
+            *(short *)(puVar10 + 0x2c) = sVar2;
+            uVar12 = _FX_ElemToHandle__YAGPBUFxSystem__PAUFxElem___Z(iVar9,puVar10);
+            *(undefined2 *)(param_2 + 0xa4 + local_f0 * 2) = uVar12;
+            *(int *)(param_2 + 200 + local_f0 * 4) = *(int *)(param_2 + 200 + local_f0 * 4) + 1;
+            if (sVar2 != -1) {
+              iVar11 = _FX_ElemFromHandle__YAPAUFxElem__PBUFxSystem__G_Z(iVar9,sVar2);
+              *(undefined2 *)(iVar11 + 0x2e) = *(undefined2 *)(param_2 + 0xa4 + local_f0 * 2);
+            }
+            if (((*(char *)(param_5 + 0x2e) == '\a') &&
+                (*(undefined2 *)(puVar10 + 0x20) = 0, (*param_5 & 0x8000000) != 0)) &&
+               (cVar13 = _FX_SpawnModelPhysics__YA_NPBUFxSystem__PBUFxEffect__PBUFxElemDef__HPAUFxElem__H_Z
+                                   (iVar9,param_2,param_5,uVar6,puVar10,in_stack_0000005c),
+               cVar13 == '\0')) {
+              uVar8 = _FX_ElemToHandle__YAGPBUFxSystem__PAUFxElem___Z(iVar9,puVar10);
+              _FX_FreeElem__YAXPBUFxSystem__GPAUFxEffect__1PBUFxEffectDef__I_Z
+                        (iVar9,uVar8,param_2,param_3,param_4,local_f0);
+            }
+            puVar10[0x23] = 0;
+            puVar10[0x22] = 0;
+          }
+        }
+      }
+    }
+  }
+LAB_8262c67c:
+  __restgprlr_28();
+  return;
 }
 
 
-// 8262C688  FX_AllocElem  (line unknown)
+// 8262C688  ?FX_AllocElem@@YAPAUFxElem@@PAUFxEffect@@PBUFxSystem@@@Z  (line unknown)
 
-/* struct FxElem * __cdecl FX_AllocElem(struct FxEffect *,struct FxSystem const *) */
-
-FxElem * FX_AllocElem(FxEffect *param_1,FxSystem *param_2)
+void _FX_AllocElem__YAPAUFxElem__PAUFxEffect__PBUFxSystem___Z(undefined4 param_1,int param_2)
 
 {
-  FxElem *pFVar1;
-  FxEffect *pFStack00000014;
-  FxSystem *pFStack0000001c;
+  undefined4 uStack00000014;
+  int iStack0000001c;
   
-  pFStack00000014 = param_1;
-  pFStack0000001c = param_2;
-  pFVar1 = FX_AllocPool_Generic<FxElem,FxElemContainer>
-                     (param_1,*(TaggedIndex **)(param_2 + 0x370),
-                      *(FxPool<FxElem,FxElemContainer> **)(param_2 + 0x2a4),
-                      (long *)(*(int *)(param_2 + 0x370) + 0xc));
-  return pFVar1;
+  uStack00000014 = param_1;
+  iStack0000001c = param_2;
+  ___FX_AllocPool_Generic_UFxElem__UFxElemContainer____YAPAUFxElem__PAUFxEffect__PATTaggedIndex__PAU__FxPool_UFxElem__UFxElemContainer____PCJ_Z
+            (param_1,*(undefined4 *)(param_2 + 0x370),*(undefined4 *)(param_2 + 0x2a4),
+             (ulonglong)*(uint *)(param_2 + 0x370) + 0xc);
+  return;
 }
 
 
@@ -4049,41 +4748,109 @@ void _FX_RandomlyRotateAxis__YAXQBTvec3_t__HQAT1__Z
 
 
 // 8262CBD8  ?FX_SpawnModelPhysics@@YA_NPBUFxSystem@@PBUFxEffect@@PBUFxElemDef@@HPAUFxElem@@H@Z  (line unknown)
+// global _g_unpackQuatSignBit 8484a0d0 HighGlobal uint (4)
+// global uRam8484a0d4 8484a0d4 HighGlobal uint (4)
+// global uRam8484a0d8 8484a0d8 HighGlobal uint (4)
+// global uRam8484a0dc 8484a0dc HighGlobal uint (4)
+// global _g_unpackShiftQuat 8484a190 HighGlobal undefined1[16] (16)
+// global _g_unpackSignShiftQuat 8484a120 HighGlobal undefined1[16] (16)
+// global _g_packedMaskQuat 8484a0c0 HighGlobal uint (4)
+// global uRam8484a0c4 8484a0c4 HighGlobal uint (4)
+// global uRam8484a0c8 8484a0c8 HighGlobal uint (4)
+// global uRam8484a0cc 8484a0cc HighGlobal uint (4)
+// global _g_packMantissa 84849ef0 HighGlobal undefined1[16] (16)
+// global _g_unpackSignBitQuat 84849fa0 HighGlobal uint (4)
+// global uRam84849fa4 84849fa4 HighGlobal uint (4)
+// global uRam84849fa8 84849fa8 HighGlobal uint (4)
+// global uRam84849fac 84849fac HighGlobal uint (4)
+// global _g_unpackAndQuat 84849f40 HighGlobal uint (4)
+// global uRam84849f44 84849f44 HighGlobal uint (4)
+// global uRam84849f48 84849f48 HighGlobal uint (4)
+// global uRam84849f4c 84849f4c HighGlobal uint (4)
+// global _g_unpackQuatRotatePerm 8484a090 HighGlobal undefined4 (4)
+// global uRam8484a094 8484a094 HighGlobal undefined4 (4)
+// global uRam8484a098 8484a098 HighGlobal undefined4 (4)
+// global uRam8484a09c 8484a09c HighGlobal undefined4 (4)
+// global _g_unpackQuatRotateMask 84849fc0 HighGlobal uint (4)
+// global uRam84849fc4 84849fc4 HighGlobal uint (4)
+// global uRam84849fc8 84849fc8 HighGlobal uint (4)
+// global uRam84849fcc 84849fcc HighGlobal uint (4)
+// global _g_unpackQuatRotateAdd 84849f50 HighGlobal undefined1[16] (16)
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* WARNING: Restarted to delay deadcode elimination for space: stack */
 
 bool _FX_SpawnModelPhysics__YA_NPBUFxSystem__PBUFxEffect__PBUFxElemDef__HPAUFxElem__H_Z
                (int param_1,uint param_2,uint *param_3,int param_4,int param_5,undefined4 param_6)
 
 {
+  undefined1 auVar1 [16];
+  undefined1 auVar2 [16];
+  undefined1 auVar3 [16];
+  undefined1 auVar4 [16];
+  undefined1 auVar5 [16];
+  undefined1 auVar6 [16];
+  undefined1 auVar7 [16];
   undefined8 in_r0;
-  char cVar2;
-  undefined4 uVar1;
-  double dVar3;
-  undefined1 in_vs36 [16];
-  undefined1 in_vs37 [16];
+  ulonglong uVar8;
+  char cVar10;
+  undefined4 uVar9;
+  undefined4 *puVar11;
+  double dVar12;
+  undefined1 auVar13 [16];
+  undefined1 auVar14 [16];
+  undefined1 auVar15 [16];
   int iStack00000014;
   uint uStack0000001c;
   uint *puStack00000024;
   int iStack0000002c;
   int iStack00000034;
   undefined4 uStack0000003c;
-  undefined1 auStack_530 [40];
+  undefined4 uStack_524;
+  undefined4 uStack_520;
+  undefined4 uStack_51c;
+  undefined4 uStack_518;
+  undefined4 uStack_514;
+  undefined4 uStack_510;
   undefined4 local_508;
   undefined4 local_504;
   undefined **local_500;
   undefined4 *local_4fc;
-  undefined1 auStack_4f8 [24];
-  undefined1 auStack_4e0 [12];
-  undefined1 auStack_4d4 [36];
-  undefined1 auStack_4b0 [16];
+  undefined4 uStack_4c8;
+  undefined4 uStack_4c4;
+  undefined4 uStack_4c0;
+  undefined4 uStack_4bc;
+  undefined4 uStack_4b8;
+  undefined4 uStack_4b4;
   float local_4a0;
   int local_49c;
   float local_498;
   float fStack_494;
   float fStack_490;
-  undefined1 auStack_488 [104];
   int local_420;
+  uint local_410;
+  uint uStack_40c;
+  uint uStack_408;
+  uint uStack_404;
+  uint local_400;
+  uint uStack_3fc;
+  uint uStack_3f8;
+  uint uStack_3f4;
+  uint local_3e0;
+  uint uStack_3dc;
+  uint uStack_3d8;
+  uint uStack_3d4;
+  uint local_380;
+  uint uStack_37c;
+  uint uStack_378;
+  uint uStack_374;
+  uint uStack_328;
+  uint uStack_324;
+  undefined1 local_60 [16];
+  undefined4 *local_50;
+  undefined4 *local_4c;
+  undefined4 *local_48;
+  undefined4 *local_44;
   uint *local_40;
   float *local_3c;
   float local_38;
@@ -4093,6 +4860,7 @@ bool _FX_SpawnModelPhysics__YA_NPBUFxSystem__PBUFxEffect__PBUFxElemDef__HPAUFxEl
   float local_28;
   longlong local_18;
   
+  uVar8 = ZEXT48(&stack0x00000000);
   iStack00000014 = param_1;
   uStack0000001c = param_2;
   puStack00000024 = param_3;
@@ -4100,17 +4868,111 @@ bool _FX_SpawnModelPhysics__YA_NPBUFxSystem__PBUFxEffect__PBUFxElemDef__HPAUFxEl
   iStack00000034 = param_5;
   uStack0000003c = param_6;
   _FX_GetOrientation__YAXPBUFxElemDef__PBUFxSpatialFrame__1HPAUorientation_t___Z
-            (param_3,(ulonglong)param_2 + 0x30,(ulonglong)param_2 + 0x4c,param_4,auStack_4e0);
+            (param_3,(ulonglong)param_2 + 0x30,(ulonglong)param_2 + 0x4c,param_4,uVar8 - 0x4e0);
   _FX_OrientationPosToWorldPos__YAXPBUorientation_t__ABTvec3_t__AAT2__Z
-            (auStack_4e0,iStack00000034 + 0x14,auStack_4f8);
+            (uVar8 - 0x4e0,iStack00000034 + 0x14,uVar8 - 0x4f8);
+  puVar11 = (undefined4 *)0x0;
   if ((*puStack00000024 & 0x800000) != 0) {
-    altv300_21(in_vs37,in_vs36);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+    auVar15 = *(undefined1 (*) [16])((uint)(puStack00000024 + 0x26) & 0xfffffff0) <<
+              ((uint)(puStack00000024 + 0x26) & 0xf) * 8;
+    local_380 = auVar15._0_4_;
+    uStack_37c = auVar15._4_4_;
+    uStack_378 = auVar15._8_4_;
+    uStack_374 = auVar15._12_4_;
+    auVar13._0_4_ = local_380 & _g_unpackQuatSignBit;
+    auVar13._4_4_ = uStack_37c & uRam8484a0d4;
+    auVar13._8_4_ = uStack_378 & uRam8484a0d8;
+    auVar13._12_4_ = uStack_374 & uRam8484a0dc;
+    auVar13 = auVar13 >> ZEXT116(0x60);
+    auVar14 = auVar13 & (undefined1  [16])0xffffffff | auVar13 << 0x20 |
+              (auVar13 & (undefined1  [16])0xffffffff) << 0x40 | auVar13 << 0x60;
+    uStack_328 = auVar14._8_4_;
+    uStack_324 = auVar14._12_4_;
+    auVar15 = auVar15 >> ZEXT116(0x60);
+    auVar13 = vectorShiftRightWord
+                        (auVar15 & (undefined1  [16])0xffffffff | auVar15 << 0x20 |
+                         (auVar15 & (undefined1  [16])0xffffffff) << 0x40 | auVar15 << 0x60,
+                         _g_unpackShiftQuat);
+    local_410 = auVar13._0_4_;
+    uStack_40c = auVar13._4_4_;
+    uStack_408 = auVar13._8_4_;
+    uStack_404 = auVar13._12_4_;
+    auVar13 = vectorShiftLeftIntegerWord(auVar13,_g_unpackSignShiftQuat);
+    local_400 = auVar13._0_4_;
+    uStack_3fc = auVar13._4_4_;
+    uStack_3f8 = auVar13._8_4_;
+    uStack_3f4 = auVar13._12_4_;
+    auVar15._0_4_ = local_410 & _g_packedMaskQuat;
+    auVar15._4_4_ = uStack_40c & uRam8484a0c4;
+    auVar15._8_4_ = uStack_408 & uRam8484a0c8;
+    auVar15._12_4_ = uStack_404 & uRam8484a0cc;
+    auVar13 = vectorAddUnsignedWordSaturate(auVar15,_g_packMantissa);
+    auVar1._0_4_ = local_400 & _g_unpackSignBitQuat;
+    auVar1._4_4_ = uStack_3fc & uRam84849fa4;
+    auVar1._8_4_ = uStack_3f8 & uRam84849fa8;
+    auVar1._12_4_ = uStack_3f4 & uRam84849fac;
+    auVar13 = vectorSubtractUnsignedWordSaturate(auVar13,auVar1);
+    local_3e0 = auVar13._0_4_;
+    uStack_3dc = auVar13._4_4_;
+    uStack_3d8 = auVar13._8_4_;
+    uStack_3d4 = auVar13._12_4_;
+    auVar3._0_8_ = 0xc0400000c0400000;
+    auVar3._8_4_ = 0xc0400000;
+    auVar3._12_4_ = 0x3f800000;
+    auVar2._0_4_ = local_3e0 & _g_unpackAndQuat;
+    auVar2._4_4_ = uStack_3dc & uRam84849f44;
+    auVar2._8_4_ = uStack_3d8 & uRam84849f48;
+    auVar2._12_4_ = uStack_3d4 & uRam84849f4c;
+    auVar13 = vectorAddFloatingPoint(auVar2,auVar3);
+    auVar4._0_8_ = 0x4680808146004020;
+    auVar4._8_4_ = 0x46004020;
+    auVar4._12_4_ = 0x3f800000;
+    auVar15 = vectorMultiplyFloatingPoint(auVar13,auVar4);
+    auVar13 = vectorDotProduct4FloatingPoint(auVar15,auVar15);
+    auVar13 = vectorReciprocalSquareRootEstimateFloatingPoint(auVar13);
+    auVar13 = vectorMultiplyFloatingPoint(auVar15,auVar13);
+    auVar14._0_8_ = auVar14._0_8_ | 0x3f8000003f800000;
+    auVar14._8_4_ = uStack_328 | 0x3f800000;
+    auVar14._12_4_ = uStack_324 | 0x3f800000;
+    auVar15 = vectorMultiplyFloatingPoint(auVar13,auVar14);
+    auVar7._0_4_ = _g_unpackQuatRotatePerm;
+    auVar7._4_4_ = uRam8484a094;
+    auVar7._8_4_ = uRam8484a098;
+    auVar7._12_4_ = uRam8484a09c;
+    auVar6._0_4_ = local_410 & _g_unpackQuatRotateMask;
+    auVar6._4_4_ = uStack_40c & uRam84849fc4;
+    auVar6._8_4_ = uStack_408 & uRam84849fc8;
+    auVar6._12_4_ = uStack_404 & uRam84849fcc;
+    auVar5._0_4_ = local_410 & _g_unpackQuatRotateMask;
+    auVar5._4_4_ = uStack_40c & uRam84849fc4;
+    auVar5._8_4_ = uStack_408 & uRam84849fc8;
+    auVar5._12_4_ = uStack_404 & uRam84849fcc;
+    auVar13 = vectorPermute(auVar5,auVar6,auVar7);
+    auVar13 = vectorAddUnsignedWordSaturate(_g_unpackQuatRotateAdd,auVar13);
+    vectorPermute(auVar15,auVar15,auVar13);
+    if ((uVar8 - 0x440 & 0xffffffff) == 0) {
+      _XMAssert__YAXPBD0I_Z(0xffffffff82010de0,0xffffffff8200d9e0,0x1f17);
+    }
+    storeVectorLeftIndexed(local_60,uVar8 - 0x440);
+    storeVectorRightIndexed(local_60,uVar8 - 0x430);
+    _UnitQuatToAxis__YAXABTvec4_t__QATvec3_t___Z(uVar8 - 0x440,uVar8 - 0x470,uVar8 - 0x440);
+    _MatrixMultiply__YAXQBTvec3_t__0QAT1__Z(uVar8 - 0x470,uVar8 - 0x4d4,uVar8 - 0x530);
+    _Vec3Copy__YAXABTvec3_t__AAT1__Z(uVar8 - 0x530,uVar8 - 0x4d4);
+    local_4c = &uStack_4c8;
+    local_50 = &uStack_524;
+    uStack_4c8 = uStack_524;
+    uStack_4c4 = uStack_520;
+    uStack_4c0 = uStack_51c;
+    local_44 = &uStack_4bc;
+    puVar11 = &uStack_518;
+    uStack_4bc = uStack_518;
+    uStack_4b8 = uStack_514;
+    uStack_4b4 = uStack_510;
+    local_48 = puVar11;
   }
   _FX_GetElemAxis__YAXPBUFxElemDef__HPBUorientation_t__MQATvec3_t___Z
-            (0,puStack00000024,iStack0000002c,auStack_4e0,0,auStack_530);
-  _AxisToQuat__YAXQBTvec3_t__AATvec4_t___Z(auStack_530,auStack_4b0);
+            (0,puStack00000024,iStack0000002c,uVar8 - 0x4e0,puVar11,uVar8 - 0x530);
+  _AxisToQuat__YAXQBTvec3_t__AATvec4_t___Z(uVar8 - 0x530,uVar8 - 0x4b0);
   local_40 = puStack00000024 + 0xc;
   local_18 = (longlong)
              (int)(*local_40 +
@@ -4120,44 +4982,44 @@ bool _FX_SpawnModelPhysics__YA_NPBUFxSystem__PBUFxEffect__PBUFxElemDef__HPAUFxEl
   local_4a0 = (float)local_18;
   _FX_GetVelocityAtTime__YAXPBUFxElemDef__HMMPBUorientation_t__ABTvec3_t__AAT3__Z
             ((double)local_18,0,puStack00000024,iStack0000002c,0xffffffff82000000,iStack00000034,
-             auStack_4e0,iStack00000034 + 8,auStack_488);
+             uVar8 - 0x4e0,iStack00000034 + 8,uVar8 - 0x488);
   local_3c = (float *)(puStack00000024 + 0x1e);
-  dVar3 = (double)_FX_Random__YAMHW4FxRandKey___Z(iStack0000002c,3);
-  local_38 = *local_3c + (float)(dVar3 * (double)local_3c[1]);
+  dVar12 = (double)_FX_Random__YAMHW4FxRandKey___Z(iStack0000002c,3);
+  local_38 = *local_3c + (float)(dVar12 * (double)local_3c[1]);
   local_498 = local_38 * 1000.0;
   local_34 = (float *)(puStack00000024 + 0x20);
-  dVar3 = (double)_FX_Random__YAMHW4FxRandKey___Z(iStack0000002c,4);
-  local_30 = *local_34 + (float)(dVar3 * (double)local_34[1]);
+  dVar12 = (double)_FX_Random__YAMHW4FxRandKey___Z(iStack0000002c,4);
+  local_30 = *local_34 + (float)(dVar12 * (double)local_34[1]);
   fStack_494 = local_30 * 1000.0;
   local_2c = (float *)(puStack00000024 + 0x22);
-  dVar3 = (double)_FX_Random__YAMHW4FxRandKey___Z(iStack0000002c,5);
-  local_28 = *local_2c + (float)(dVar3 * (double)local_2c[1]);
+  dVar12 = (double)_FX_Random__YAMHW4FxRandKey___Z(iStack0000002c,5);
+  local_28 = *local_2c + (float)(dVar12 * (double)local_2c[1]);
   fStack_490 = local_28 * 1000.0;
   _Phys_EnterPhysicsCriticalSection__YAXXZ();
   local_49c = _FX_GetElemVisuals__YA_ATFxElemVisuals__PBUFxElemDef__H_Z
                         (puStack00000024,iStack0000002c);
   local_420 = local_49c;
   if ((*(int *)(local_49c + 0xd4) == 0) &&
-     (cVar2 = Assert_MyHandler(0xffffffff8205e01c,0xc87,0,0xffffffff8205f464,0xffffffff8200143a),
-     cVar2 == '\0')) {
+     (cVar10 = Assert_MyHandler(0xffffffff8205e01c,0xc87,0,0xffffffff8205f464,0xffffffff8200143a),
+     cVar10 == '\0')) {
     trapWord(0x1f,in_r0,0x16);
   }
-  uVar1 = _FX_MakePhysId__YAHPBUFxElemDef__ABTvec3_t__1HH_Z
-                    (puStack00000024,auStack_4e0,auStack_4d4,*(undefined4 *)(iStack00000014 + 0x2d0)
-                     ,uStack0000003c);
+  uVar9 = _FX_MakePhysId__YAHPBUFxElemDef__ABTvec3_t__1HH_Z
+                    (puStack00000024,uVar8 - 0x4e0,uVar8 - 0x4d4,
+                     *(undefined4 *)(iStack00000014 + 0x2d0),uStack0000003c);
   local_508 = 0;
   local_504 = 0;
   local_500 = &create_gjk_geom_collision_visitor::_vftable_;
   local_4fc = &local_508;
   _create_xmodel_gjk_geom__YAXPBUXModel__PAVgjk_collision_visitor__HI_NHPAVphys_mat44___Z
-            (local_49c,&local_500,0xffffffffffffffff,0x280ec93,1,0,0);
-  uVar1 = _Phys_ObjCreate__YAHABTvec3_t__ABTvec4_t__0PBUPhysPreset__PAUgjk_geom_list_t___NHHW4PhysicsOwnerType___Z
-                    (auStack_4f8,auStack_4b0,auStack_488,*(undefined4 *)(local_49c + 0xd4),
-                     &local_508,1,uVar1,uStack0000001c);
-  *(undefined4 *)(iStack00000034 + 0x14) = uVar1;
+            (local_49c,uVar8 - 0x500,0xffffffffffffffff,0x280ec93,1,0,0);
+  uVar9 = _Phys_ObjCreate__YAHABTvec3_t__ABTvec4_t__0PBUPhysPreset__PAUgjk_geom_list_t___NHHW4PhysicsOwnerType___Z
+                    (uVar8 - 0x4f8,uVar8 - 0x4b0,uVar8 - 0x488,*(undefined4 *)(local_49c + 0xd4),
+                     uVar8 - 0x508,1,uVar9,uStack0000001c);
+  *(undefined4 *)(iStack00000034 + 0x14) = uVar9;
   if (*(int *)(iStack00000034 + 0x14) != 0) {
     _Phys_ObjSetAngularVelocity__YAXHABTvec3_t___Z
-              (*(undefined4 *)(iStack00000034 + 0x14),&local_498);
+              (*(undefined4 *)(iStack00000034 + 0x14),uVar8 - 0x498);
   }
   _Phys_LeavePhysicsCriticalSection__YAXXZ();
   return *(int *)(iStack00000034 + 0x14) != 0;
@@ -4309,40 +5171,38 @@ void _FX_SpawnSpotLightElem__YAXPBUFxSystem__PAUFxElem___Z(int param_1,undefined
 }
 
 
-// 8262D9C0  FX_ElemSpawnVisBits  (line unknown)
+// 8262D9C0  ?FX_ElemSpawnVisBits@@YAEPBUFxSystem@@PBUFxElemDef@@ABTvec3_t@@@Z  (line unknown)
 // global fx_cull_elem_spawn 848be7b8 HighGlobal dvar_t * (4)
 
 /* WARNING: Removing unreachable block (ram,0x8262da7c) */
 /* WARNING: Removing unreachable block (ram,0x8262daac) */
-/* unsigned char __cdecl FX_ElemSpawnVisBits(struct FxSystem const *,struct FxElemDef const *,union
-   vec3_t const &) */
 
-uchar FX_ElemSpawnVisBits(FxSystem *param_1,FxElemDef *param_2,vec3_t *param_3)
+byte _FX_ElemSpawnVisBits__YAEPBUFxSystem__PBUFxElemDef__ABTvec3_t___Z
+               (int param_1,undefined4 param_2,undefined4 param_3)
 
 {
   byte bVar1;
   char cVar2;
-  FxSystem *pFStack00000014;
-  FxElemDef *pFStack0000001c;
-  vec3_t *pvStack00000024;
+  int iStack00000014;
+  undefined4 uStack0000001c;
+  undefined4 uStack00000024;
   
   bVar1 = 3;
-  pFStack00000014 = param_1;
-  pFStack0000001c = param_2;
-  pvStack00000024 = param_3;
+  iStack00000014 = param_1;
+  uStack0000001c = param_2;
+  uStack00000024 = param_3;
   cVar2 = _Dvar_GetBool__YA_NPBUdvar_t___Z(fx_cull_elem_spawn);
   if (cVar2 == '\0') {
     bVar1 = 3;
   }
   else {
-    if ((*(int *)(pFStack00000014 + 0x1ec) == 0) ||
+    if ((*(int *)(iStack00000014 + 0x1ec) == 0) ||
        (cVar2 = _FX_CullElemForSpawn__YA_NPBUFxCamera__PBUFxElemDef__ABTvec3_t___Z
-                          (pFStack00000014 + 0x1e0,pFStack0000001c,pvStack00000024), cVar2 != '\0'))
-    {
+                          (iStack00000014 + 0x1e0,uStack0000001c,uStack00000024), cVar2 != '\0')) {
       bVar1 = 1;
     }
     cVar2 = _FX_CullElemForSpawn__YA_NPBUFxCamera__PBUFxElemDef__ABTvec3_t___Z
-                      (pFStack00000014 + 0xa0,pFStack0000001c,pvStack00000024);
+                      (iStack00000014 + 0xa0,uStack0000001c,uStack00000024);
     if (cVar2 != '\0') {
       bVar1 = bVar1 & 0xfe;
     }
@@ -4921,49 +5781,47 @@ undefined4 _FX_ShouldHideMatureContent__YA_NXZ(void)
 }
 
 
-// 8262EA60  FX_AllocPool_Generic<FxElem,FxElemContainer>  (line unknown)
+// 8262EA60  ??$FX_AllocPool_Generic@UFxElem@@UFxElemContainer@@@@YAPAUFxElem@@PAUFxEffect@@PATTaggedIndex@@PAU?$FxPool@UFxElem@@UFxElemContainer@@@@PCJ@Z  (line unknown)
 
-/* struct FxElem * __cdecl FX_AllocPool_Generic<struct FxElem,struct FxElemContainer>(struct
-   FxEffect *,union TaggedIndex *,struct FxPool<struct FxElem,struct FxElemContainer> *,long
-   volatile *) */
-
-FxElem * FX_AllocPool_Generic<FxElem,FxElemContainer>
-                   (FxEffect *param_1,TaggedIndex *param_2,FxPool<FxElem,FxElemContainer> *param_3,
-                   long *param_4)
+undefined4 *
+___FX_AllocPool_Generic_UFxElem__UFxElemContainer____YAPAUFxElem__PAUFxEffect__PATTaggedIndex__PAU__FxPool_UFxElem__UFxElemContainer____PCJ_Z
+          (undefined4 param_1,uint *param_2,int param_3,uint *param_4)
 
 {
   uint uVar1;
   uint uVar2;
-  undefined4 uVar3;
+  uint uVar3;
   ushort uVar4;
   undefined8 in_r0;
   char cVar5;
   int iVar6;
+  undefined4 *puVar7;
   char in_RESERVE;
   byte in_cr0;
-  FxEffect *pFStack00000014;
-  TaggedIndex *pTStack0000001c;
-  FxPool<FxElem,FxElemContainer> *pFStack00000024;
+  undefined4 uStack00000014;
+  uint *puStack0000001c;
+  int iStack00000024;
   uint *puStack0000002c;
   short local_a8;
   short sStack_a6;
   
   do {
-    uVar2 = *(uint *)param_2;
+    uVar2 = *param_2;
     sStack_a6 = (short)uVar2;
     iVar6 = (int)sStack_a6;
     if (iVar6 == -1) {
-      return (FxElem *)0x0;
+      return (undefined4 *)0x0;
     }
+    puVar7 = (undefined4 *)(param_3 + iVar6 * 0x30);
     sync(1);
-    uVar4 = (ushort)*(undefined4 *)(param_3 + iVar6 * 0x30);
+    uVar4 = (ushort)*puVar7;
     local_a8 = (short)(uVar2 >> 0x10);
     do {
-      uVar1 = *(uint *)param_2;
+      uVar1 = *param_2;
       if (uVar1 != uVar2) {
         if (in_RESERVE != '\0') {
           uVar3 = storeWordConditionalIndexed((ulonglong)uVar1,0,ZEXT48(param_2));
-          *(undefined4 *)param_2 = uVar3;
+          *param_2 = uVar3;
           in_cr0 = 2;
         }
         break;
@@ -4971,15 +5829,15 @@ FxElem * FX_AllocPool_Generic<FxElem,FxElemContainer>
       if (in_RESERVE != '\0') {
         uVar3 = storeWordConditionalIndexed
                           ((ulonglong)CONCAT22(local_a8 + 1,uVar4),0,ZEXT48(param_2));
-        *(undefined4 *)param_2 = uVar3;
+        *param_2 = uVar3;
         in_cr0 = 2;
       }
     } while (!(bool)(in_cr0 >> 1 & 1));
     if (uVar2 == uVar1) {
-      pFStack00000014 = param_1;
-      pTStack0000001c = param_2;
-      pFStack00000024 = param_3;
-      puStack0000002c = (uint *)param_4;
+      uStack00000014 = param_1;
+      puStack0000001c = param_2;
+      iStack00000024 = param_3;
+      puStack0000002c = param_4;
       if ((iVar6 != -1) &&
          (((iVar6 < 0 || (0x7ff < iVar6)) &&
           (cVar5 = Assert_MyHandler(0xffffffff8205e01c,0x128,0,0xffffffff8205f7d8,0xffffffff8205f824
@@ -4999,7 +5857,7 @@ FxElem * FX_AllocPool_Generic<FxElem,FxElemContainer>
           in_cr0 = 2;
         }
       } while (!(bool)(in_cr0 >> 1 & 1));
-      return (FxElem *)(param_3 + iVar6 * 0x30);
+      return puVar7;
     }
   } while( true );
 }
@@ -5556,11 +6414,9 @@ void _FX_DelRefToEffect__YAXPBUFxSystem__PAUFxEffect__I_Z
 }
 
 
-// 8262FAC8  FX_BeginIteratingOverEffects_Exclusive  (line unknown)
+// 8262FAC8  ?FX_BeginIteratingOverEffects_Exclusive@@YA_NPBUFxSystem@@@Z  (line unknown)
 
-/* bool __cdecl FX_BeginIteratingOverEffects_Exclusive(struct FxSystem const *) */
-
-bool FX_BeginIteratingOverEffects_Exclusive(FxSystem *param_1)
+bool _FX_BeginIteratingOverEffects_Exclusive__YA_NPBUFxSystem___Z(int param_1)
 
 {
   uint uVar1;
@@ -5570,15 +6426,15 @@ bool FX_BeginIteratingOverEffects_Exclusive(FxSystem *param_1)
   uint *puVar4;
   char in_RESERVE;
   byte in_cr0;
-  FxSystem *pFStack00000014;
+  int iStack00000014;
   
-  pFStack00000014 = param_1;
-  if ((param_1[0x2d5] != (FxSystem)0x0) &&
+  iStack00000014 = param_1;
+  if ((*(char *)(param_1 + 0x2d5) != '\0') &&
      (cVar3 = Assert_MyHandler(0xffffffff8205e17c,0x39a,0,0xffffffff82058dc8,0xffffffff8200143a),
      cVar3 == '\0')) {
     trapWord(0x1f,in_r0,0x16);
   }
-  puVar4 = (uint *)(*(int *)(pFStack00000014 + 0x370) + 0x830);
+  puVar4 = (uint *)(*(int *)(iStack00000014 + 0x370) + 0x830);
   do {
     uVar1 = *puVar4;
     if (uVar1 != 0) {
@@ -5640,29 +6496,27 @@ void _FX_AddRefToEffect__YAXPAUFxEffect___Z(uint param_1)
 }
 
 
-// 8262FC88  FX_TrailToHandle  (line unknown)
+// 8262FC88  ?FX_TrailToHandle@@YAGPBUFxSystem@@PAUFxTrail@@@Z  (line unknown)
 
-/* unsigned short __cdecl FX_TrailToHandle(struct FxSystem const *,struct FxTrail *) */
-
-ushort FX_TrailToHandle(FxSystem *param_1,FxTrail *param_2)
+void _FX_TrailToHandle__YAGPBUFxSystem__PAUFxTrail___Z(int param_1,undefined4 param_2)
 
 {
   undefined8 in_r0;
-  char cVar2;
-  ushort uVar1;
-  FxSystem *pFStack00000014;
-  FxTrail *pFStack0000001c;
+  char cVar1;
+  int iStack00000014;
+  undefined4 uStack0000001c;
   
-  pFStack00000014 = param_1;
-  pFStack0000001c = param_2;
-  if ((param_1 == (FxSystem *)0x0) &&
-     (cVar2 = Assert_MyHandler(0xffffffff8205e17c,0x24a,0,0xffffffff82058b2c,0xffffffff8200143a),
-     cVar2 == '\0')) {
-    trapWord(0x1f,in_r0,0x16);
+  iStack00000014 = param_1;
+  uStack0000001c = param_2;
+  if (param_1 == 0) {
+    cVar1 = Assert_MyHandler(0xffffffff8205e17c,0x24a,0,0xffffffff82058b2c,0xffffffff8200143a);
+    if (cVar1 == '\0') {
+      trapWord(0x1f,in_r0,0x16);
+    }
   }
-  uVar1 = FX_PoolToHandle_Generic<FxTrail,FxTrail,128>
-                    (*(FxPool<FxTrail,FxTrail> **)(pFStack00000014 + 0x2a8),pFStack0000001c);
-  return uVar1;
+  ___FX_PoolToHandle_Generic_UFxTrail__U1__0IA___YAGPAU__FxPool_UFxTrail__U1___PAUFxTrail___Z
+            (*(undefined4 *)(iStack00000014 + 0x2a8),uStack0000001c);
+  return;
 }
 
 
@@ -5752,32 +6606,32 @@ LAB_8262ff04:
 }
 
 
-// 8262FF30  FX_PoolToHandle_Generic<FxTrail,FxTrail,128>  (line unknown)
+// 8262FF30  ??$FX_PoolToHandle_Generic@UFxTrail@@U1@$0IA@@@YAGPAU?$FxPool@UFxTrail@@U1@@@PAUFxTrail@@@Z  (line unknown)
 
-/* unsigned short __cdecl FX_PoolToHandle_Generic<struct FxTrail,struct FxTrail,128>(struct
-   FxPool<struct FxTrail,struct FxTrail> *,struct FxTrail *) */
-
-ushort FX_PoolToHandle_Generic<FxTrail,FxTrail,128>
-                 (FxPool<FxTrail,FxTrail> *param_1,FxTrail *param_2)
+uint ___FX_PoolToHandle_Generic_UFxTrail__U1__0IA___YAGPAU__FxPool_UFxTrail__U1___PAUFxTrail___Z
+               (uint param_1,uint param_2)
 
 {
   undefined8 in_r0;
   undefined8 uVar1;
   char cVar2;
-  FxPool<FxTrail,FxTrail> *pFStack00000014;
-  FxTrail *pFStack0000001c;
+  uint uStack00000014;
+  uint uStack0000001c;
   
-  pFStack00000014 = param_1;
-  if (((param_2 == (FxTrail *)0x0) || (param_2 < param_1)) || (param_1 + 0x400 <= param_2)) {
-    pFStack0000001c = param_2;
-    uVar1 = _va__YAPADPBDZZ(0xffffffff8205dd90,param_1,param_2);
-    cVar2 = Assert_MyHandler(0xffffffff8205e17c,0x219,0,0xffffffff8205dd48,0xffffffff82002b2c,uVar1)
-    ;
-    if (cVar2 == '\0') {
-      trapWord(0x1f,in_r0,0x16);
+  uStack00000014 = param_1;
+  if (param_2 != 0) {
+    if (param_1 <= param_2) {
+      if (param_2 < param_1 + 0x400) goto LAB_8262ffc8;
     }
   }
-  return (ushort)(((int)param_2 - (int)pFStack00000014) / 4);
+  uStack0000001c = param_2;
+  uVar1 = _va__YAPADPBDZZ(0xffffffff8205dd90,param_1,param_2);
+  cVar2 = Assert_MyHandler(0xffffffff8205e17c,0x219,0,0xffffffff8205dd48,0xffffffff82002b2c,uVar1);
+  if (cVar2 == '\0') {
+    trapWord(0x1f,in_r0,0x16);
+  }
+LAB_8262ffc8:
+  return (int)(param_2 - uStack00000014) / 4 & 0xffff;
 }
 
 

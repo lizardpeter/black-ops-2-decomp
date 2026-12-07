@@ -2390,6 +2390,32 @@ LAB_831a1f0c:
 ; 831A1F48  ??A?$bdFastArray@E@@QAAAAEI@Z  (line unknown)
   831A1F48  7D8802A6             mfspr r12,LR
   831A1F4C  4BF7FA8D             bl 0x831219d8
+  831A1F50  9421FF80             stwu r1,-0x80(r1)
+  831A1F54  90610094             stw r3,0x94(r1)
+  831A1F58  9081009C             stw r4,0x9c(r1)
+  831A1F5C  3D608227             lis r11,-0x7dd9
+  831A1F60  3BEB152C             addi r31,r11,0x152c
+  831A1F64  3D408227             lis r10,-0x7dd9
+  831A1F68  3BCA1504             addi r30,r10,0x1504
+  831A1F6C  3D208227             lis r9,-0x7dd9
+  831A1F70  3BA914C8             addi r29,r9,0x14c8
+  831A1F74  3D008214             lis r8,-0x7dec
+  831A1F78  3B889684             subi r28,r8,0x697c
+  831A1F7C  8081009C             lwz r4,0x9c(r1)
+  831A1F80  80610094             lwz r3,0x94(r1)
+  831A1F84  48000145             bl 0x831a20c8
+  831A1F88  7F84E378             or r4,r28,r28
+  831A1F8C  7FA5EB78             or r5,r29,r29
+  831A1F90  7FC6F378             or r6,r30,r30
+  831A1F94  38E00050             li r7,0x50
+  831A1F98  7FE8FB78             or r8,r31,r31
+  831A1F9C  480596D5             bl 0x831fb670
+  831A1FA0  80E10094             lwz r7,0x94(r1)
+  831A1FA4  80C70000             lwz r6,0x0(r7)
+  831A1FA8  80A1009C             lwz r5,0x9c(r1)
+  831A1FAC  7C662A14             add r3,r6,r5
+  831A1FB0  38210080             addi r1,r1,0x80
+  831A1FB4  4BF7FA74             b 0x83121a28
 
 ; 831A1FB8  ?getSize@?$bdFastArray@E@@QBAIXZ  (line unknown)
   831A1FB8  90610014             stw r3,0x14(r1)

@@ -13,7 +13,7 @@
   833F047C  7D8803A6             mtspr LR,r12
   833F0480  4E800020             blr
 
-; 833F0488  bdEndpoint  (line unknown)
+; 833F0488  ??0bdEndpoint@@QAA@V?$bdReference@VbdCommonAddr@@@@ABUXNKID@@@Z  (line unknown)
   833F0488  7D8802A6             mfspr r12,LR
   833F048C  9181FFF8             stw r12,-0x8(r1)
   833F0490  9421FFA0             stwu r1,-0x60(r1)

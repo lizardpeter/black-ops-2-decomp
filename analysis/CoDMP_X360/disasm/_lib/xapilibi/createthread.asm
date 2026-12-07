@@ -3,3 +3,24 @@
 ; 82B683B0  CreateThread  (line unknown)
   82B683B0  7D8802A6             mfspr r12,LR
   82B683B4  4819867D             bl 0x82d00a30
+  82B683B8  9421FF70             stwu r1,-0x90(r1)
+  82B683BC  7C7F1B78             or r31,r3,r3
+  82B683C0  7C9E2378             or r30,r4,r4
+  82B683C4  7CBD2B78             or r29,r5,r5
+  82B683C8  7CDC3378             or r28,r6,r6
+  82B683CC  7CFB3B78             or r27,r7,r7
+  82B683D0  7D1A4378             or r26,r8,r8
+  82B683D4  7DAD6B78             or r13,r13,r13
+  82B683D8  7F49D378             or r9,r26,r26
+  82B683DC  3900FFFF             li r8,-0x1
+  82B683E0  7F67DB78             or r7,r27,r27
+  82B683E4  7F86E378             or r6,r28,r28
+  82B683E8  7FA5EB78             or r5,r29,r29
+  82B683EC  7FC4F378             or r4,r30,r30
+  82B683F0  7FE3FB78             or r3,r31,r31
+  82B683F4  48009F35             bl 0x82b72328
+  82B683F8  7C7F1B78             or r31,r3,r3
+  82B683FC  7DCE7378             or r14,r14,r14
+  82B68400  7FE3FB78             or r3,r31,r31
+  82B68404  38210090             addi r1,r1,0x90
+  82B68408  48198678             b 0x82d00a80

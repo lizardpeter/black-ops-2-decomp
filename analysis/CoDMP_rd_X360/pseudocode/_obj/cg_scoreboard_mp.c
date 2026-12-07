@@ -66,13 +66,11 @@ void _CG_ResetScoreboard__YAXW4LocalClientNum_t___Z(int param_1)
 }
 
 
-// 82414A88  CG_UpdateMatchScoreboard  (line unknown)
+// 82414A88  ?CG_UpdateMatchScoreboard@@YAXW4LocalClientNum_t@@@Z  (line unknown)
 // global scr_xpscale 843a5470 HighGlobal dvar_t * (4)
 // global cg_scoreboardPingText 848be714 HighGlobal dvar_t * (4)
 
-/* void __cdecl CG_UpdateMatchScoreboard(enum LocalClientNum_t) */
-
-void CG_UpdateMatchScoreboard(LocalClientNum_t param_1)
+void _CG_UpdateMatchScoreboard__YAXW4LocalClientNum_t___Z(int param_1)
 
 {
   matchScoreBoardData_t *pmVar1;
@@ -86,7 +84,7 @@ void CG_UpdateMatchScoreboard(LocalClientNum_t param_1)
   matchScoreBoardData_t **ppmVar8;
   int iVar9;
   double dVar10;
-  LocalClientNum_t LStack00000014;
+  int iStack00000014;
   int local_60;
   int local_58;
   float local_54;
@@ -96,10 +94,10 @@ void CG_UpdateMatchScoreboard(LocalClientNum_t param_1)
   int local_2c;
   float local_28;
   
-  LStack00000014 = param_1;
+  iStack00000014 = param_1;
   iVar2 = _CG_GetLocalClientGlobals__YAPAUcg_t__W4LocalClientNum_t___Z(param_1);
-  uVar3 = _CG_GetLocalClientStaticGlobals__YAPAUcgs_t__W4LocalClientNum_t___Z(LStack00000014);
-  iVar9 = LStack00000014 * 0xd38;
+  uVar3 = _CG_GetLocalClientStaticGlobals__YAPAUcgs_t__W4LocalClientNum_t___Z(iStack00000014);
+  iVar9 = iStack00000014 * 0xd38;
   local_60 = 0;
   *(undefined4 *)(&DAT_836959e0 + iVar9) = 0;
   *(undefined4 *)(&DAT_836959dc + iVar9) = 0;
@@ -115,7 +113,7 @@ void CG_UpdateMatchScoreboard(LocalClientNum_t param_1)
   *(undefined4 *)(&DAT_83695b54 + iVar9) = uVar4;
   uVar3 = _Live_DoubleXPGetServerGroupMask__YAIXZ();
   _Com_LocalClient_GetControllerIndex__YA_AW4ControllerIndex_t__W4LocalClientNum_t___Z
-            (LStack00000014);
+            (iStack00000014);
   uVar5 = _Live_DoubleXPGetGroupMaskForController__YAIW4ControllerIndex_t___Z();
   if ((uVar3 & uVar5) == 0) {
     local_28 = 1.0;
@@ -133,7 +131,7 @@ void CG_UpdateMatchScoreboard(LocalClientNum_t param_1)
       ((local_58 < 0x12 &&
        (pmVar1 = *(matchScoreBoardData_t **)(iVar2 + 0x6892c + local_58 * 4), -1 < (int)pmVar1)) &&
       ((int)pmVar1 < 0x12)); local_58 = local_58 + 1) {
-    ppmVar8 = &matchScoreBoardData + LStack00000014 * 0x34e + local_58 * 0x26;
+    ppmVar8 = &matchScoreBoardData + iStack00000014 * 0x34e + local_58 * 0x26;
     if (*(int *)(iVar2 + 0x184228 + (int)pmVar1 * 0x808) == 0) {
       if (*(char *)(ppmVar8 + 0x25) != '\0') {
         *(undefined1 *)(ppmVar8 + 0x25) = 0;
@@ -168,21 +166,21 @@ void CG_UpdateMatchScoreboard(LocalClientNum_t param_1)
     }
   }
   (&DAT_83695b50)[iVar9] = 1;
-  cVar6 = _CG_IsClientViewportLarge__YA_NW4LocalClientNum_t___Z(LStack00000014);
+  cVar6 = _CG_IsClientViewportLarge__YA_NW4LocalClientNum_t___Z(iStack00000014);
   if (cVar6 == '\0') {
     _CG_AddSBColumnToMatchScoreBoard__YAXW4LocalClientNum_t__W4listColumnTypes_t__MPBDHW4scoreboardColumnType_t___Z
-              (0x3fdcccccc0000000,LStack00000014,2,0xffffffff82010000,0xffffffff8200143a,0,0);
+              (0x3fdcccccc0000000,iStack00000014,2,0xffffffff82010000,0xffffffff8200143a,0,0);
     local_54 = 0.45;
   }
   else {
     _CG_AddSBColumnToMatchScoreBoard__YAXW4LocalClientNum_t__W4listColumnTypes_t__MPBDHW4scoreboardColumnType_t___Z
-              (0x3fb1eb8520000000,LStack00000014,0,0xffffffff82010000,0xffffffff8200143a,1,0);
+              (0x3fb1eb8520000000,iStack00000014,0,0xffffffff82010000,0xffffffff8200143a,1,0);
     _CG_AddSBColumnToMatchScoreBoard__YAXW4LocalClientNum_t__W4listColumnTypes_t__MPBDHW4scoreboardColumnType_t___Z
-              (0x3fa99999a0000000,LStack00000014,1);
+              (0x3fa99999a0000000,iStack00000014,1);
     _CG_AddSBColumnToMatchScoreBoard__YAXW4LocalClientNum_t__W4listColumnTypes_t__MPBDHW4scoreboardColumnType_t___Z
-              (0x3fd3d70a40000000,LStack00000014,2,0xffffffff82020000,0xffffffff8200143a,0,0);
+              (0x3fd3d70a40000000,iStack00000014,2,0xffffffff82020000,0xffffffff8200143a,0,0);
     _CG_AddSBColumnToMatchScoreBoard__YAXW4LocalClientNum_t__W4listColumnTypes_t__MPBDHW4scoreboardColumnType_t___Z
-              (0x3fa99999a0000000,LStack00000014,3);
+              (0x3fa99999a0000000,iStack00000014,3);
     local_54 = 0.48000002;
   }
   cVar6 = _Dvar_GetBool__YA_NPBUdvar_t___Z(cg_scoreboardPingText);
@@ -208,14 +206,14 @@ void CG_UpdateMatchScoreboard(LocalClientNum_t param_1)
   for (local_2c = 0; local_2c < 5; local_2c = local_2c + 1) {
     if ((1 < *(int *)(&DAT_836958d8 + local_2c * 4 + iVar9)) &&
        (*(int *)(&DAT_836958d8 + local_2c * 4 + iVar9) < 0x1a)) {
-      _CG_GetNameForScoreboardColumn__YAPBDW4LocalClientNum_t__H_Z(LStack00000014,local_2c);
+      _CG_GetNameForScoreboardColumn__YAPBDW4LocalClientNum_t__H_Z(iStack00000014,local_2c);
       _CG_AddSBColumnToMatchScoreBoard__YAXW4LocalClientNum_t__W4listColumnTypes_t__MPBDHW4scoreboardColumnType_t___Z
-                ((double)((1.0 - local_54) / (float)(longlong)local_60),LStack00000014,5);
+                ((double)((1.0 - local_54) / (float)(longlong)local_60),iStack00000014,5);
     }
   }
   if (cVar6 != '\0') {
     _CG_AddSBColumnToMatchScoreBoard__YAXW4LocalClientNum_t__W4listColumnTypes_t__MPBDHW4scoreboardColumnType_t___Z
-              (0x3fb99999a0000000,LStack00000014,6,cVar6,0xffffffff8201d4d8,2,0);
+              (0x3fb99999a0000000,iStack00000014,6,cVar6,0xffffffff8201d4d8,2,0);
   }
   return;
 }
@@ -669,69 +667,66 @@ ulonglong _CG_GetColumnValue__YAHPBUscore_s__HW4scoreboardColumnType_t___Z
 }
 
 
-// 824160F0  CG_PushScoreboardPlayerInfoToLUI  (line unknown)
+// 824160F0  ?CG_PushScoreboardPlayerInfoToLUI@@YAXW4LocalClientNum_t@@HW4team_t@@W4cgScoreboardSort_e@@@Z  (line unknown)
 // global LUI_luaVM 85482168 HighGlobal lua_State * (4)
 
-/* void __cdecl CG_PushScoreboardPlayerInfoToLUI(enum LocalClientNum_t,int,enum team_t,enum
-   cgScoreboardSort_e) */
-
-void CG_PushScoreboardPlayerInfoToLUI
-               (LocalClientNum_t param_1,int param_2,team_t param_3,cgScoreboardSort_e param_4)
+void _CG_PushScoreboardPlayerInfoToLUI__YAXW4LocalClientNum_t__HW4team_t__W4cgScoreboardSort_e___Z
+               (int param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
   lua_State *plVar1;
-  LocalClientNum_t LVar2;
+  int iVar2;
   int iVar4;
   undefined8 uVar3;
-  LocalClientNum_t LStack00000014;
-  int iStack0000001c;
-  team_t tStack00000024;
-  cgScoreboardSort_e cStack0000002c;
+  int iStack00000014;
+  undefined4 uStack0000001c;
+  undefined4 uStack00000024;
+  undefined4 uStack0000002c;
   
-  LStack00000014 = param_1;
-  iStack0000001c = param_2;
-  tStack00000024 = param_3;
-  cStack0000002c = param_4;
+  iStack00000014 = param_1;
+  uStack0000001c = param_2;
+  uStack00000024 = param_3;
+  uStack0000002c = param_4;
   iVar4 = _CG_GetMatchScoreboardIndexForTeam__YAHW4LocalClientNum_t__HW4team_t__W4cgScoreboardSort_e___Z
                     (param_1,param_2,param_3,param_4);
-  LVar2 = LStack00000014;
+  iVar2 = iStack00000014;
   plVar1 = LUI::LUI_luaVM;
   uVar3 = _CL_GetRankData__YAPBDHW4rankTableColumns_t___Z
-                    ((&matchScoreBoardData)[LStack00000014 * 0x34e + iVar4 * 0x26 + 4],0xe);
+                    ((&matchScoreBoardData)[iStack00000014 * 0x34e + iVar4 * 0x26 + 4],0xe);
   _LUI_SetTableString_LUI__YAXPBD0PAUlua_State___Z(0xffffffff8200bb70,uVar3,plVar1);
   plVar1 = LUI::LUI_luaVM;
-  if (*(char *)(&matchScoreBoardData + LVar2 * 0x34e + iVar4 * 0x26 + 0x10) == '\0') {
+  if (*(char *)(&matchScoreBoardData + iVar2 * 0x34e + iVar4 * 0x26 + 0x10) == '\0') {
     _LUI_SetTableString_LUI__YAXPBD0PAUlua_State___Z
-              (0xffffffff8200bbb0,&matchScoreBoardData + LVar2 * 0x34e + iVar4 * 0x26 + 8,
+              (0xffffffff8200bbb0,&matchScoreBoardData + iVar2 * 0x34e + iVar4 * 0x26 + 8,
                LUI::LUI_luaVM);
   }
   else {
     uVar3 = _va__YAPADPBDZZ(0xffffffff8201d69c,
-                            &matchScoreBoardData + LVar2 * 0x34e + iVar4 * 0x26 + 0x10,
-                            &matchScoreBoardData + LVar2 * 0x34e + iVar4 * 0x26 + 8);
+                            &matchScoreBoardData + iVar2 * 0x34e + iVar4 * 0x26 + 0x10,
+                            &matchScoreBoardData + iVar2 * 0x34e + iVar4 * 0x26 + 8);
     _LUI_SetTableString_LUI__YAXPBD0PAUlua_State___Z(0xffffffff8200bbb0,uVar3,plVar1);
   }
   _LUI_SetTableInt_LUI__YAXPBDHPAUlua_State___Z
-            (0xffffffff8201d690,(&matchScoreBoardData)[LVar2 * 0x34e + iVar4 * 0x26 + 0x15],
+            (0xffffffff8201d690,(&matchScoreBoardData)[iVar2 * 0x34e + iVar4 * 0x26 + 0x15],
              LUI::LUI_luaVM);
   _CG_PushScoreboardColumnToLUI__YAXW4LocalClientNum_t__PBDPBUscore_s__H_Z
-            (LStack00000014,0xffffffff8201d67c,
-             &matchScoreBoardData + LVar2 * 0x34e + iVar4 * 0x26 + 0x12,0);
+            (iStack00000014,0xffffffff8201d67c,
+             &matchScoreBoardData + iVar2 * 0x34e + iVar4 * 0x26 + 0x12,0);
   _CG_PushScoreboardColumnToLUI__YAXW4LocalClientNum_t__PBDPBUscore_s__H_Z
-            (LStack00000014,0xffffffff8201d668,
-             &matchScoreBoardData + LVar2 * 0x34e + iVar4 * 0x26 + 0x12,1);
+            (iStack00000014,0xffffffff8201d668,
+             &matchScoreBoardData + iVar2 * 0x34e + iVar4 * 0x26 + 0x12,1);
   _CG_PushScoreboardColumnToLUI__YAXW4LocalClientNum_t__PBDPBUscore_s__H_Z
-            (LStack00000014,0xffffffff8201d654,
-             &matchScoreBoardData + LVar2 * 0x34e + iVar4 * 0x26 + 0x12,2);
+            (iStack00000014,0xffffffff8201d654,
+             &matchScoreBoardData + iVar2 * 0x34e + iVar4 * 0x26 + 0x12,2);
   _CG_PushScoreboardColumnToLUI__YAXW4LocalClientNum_t__PBDPBUscore_s__H_Z
-            (LStack00000014,0xffffffff8201d640,
-             &matchScoreBoardData + LVar2 * 0x34e + iVar4 * 0x26 + 0x12,3);
+            (iStack00000014,0xffffffff8201d640,
+             &matchScoreBoardData + iVar2 * 0x34e + iVar4 * 0x26 + 0x12,3);
   _CG_PushScoreboardColumnToLUI__YAXW4LocalClientNum_t__PBDPBUscore_s__H_Z
-            (LStack00000014,0xffffffff8201d62c,
-             &matchScoreBoardData + LVar2 * 0x34e + iVar4 * 0x26 + 0x12,4);
-  if ((&matchScoreBoardData)[LVar2 * 0x34e + iVar4 * 0x26 + 7] != (matchScoreBoardData_t *)0x0) {
+            (iStack00000014,0xffffffff8201d62c,
+             &matchScoreBoardData + iVar2 * 0x34e + iVar4 * 0x26 + 0x12,4);
+  if ((&matchScoreBoardData)[iVar2 * 0x34e + iVar4 * 0x26 + 7] != (matchScoreBoardData_t *)0x0) {
     _LUI_SetTableMaterial_LUI__YAXPBDPAUMaterial__PAUlua_State___Z
-              (0xffffffff8200bb64,(&matchScoreBoardData)[LVar2 * 0x34e + iVar4 * 0x26 + 7],
+              (0xffffffff8200bb64,(&matchScoreBoardData)[iVar2 * 0x34e + iVar4 * 0x26 + 7],
                LUI::LUI_luaVM);
   }
   return;

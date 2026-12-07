@@ -16,32 +16,28 @@ void __0ExemplarStage_ST__QAA_XZ(undefined4 *param_1)
 }
 
 
-// 82B0A1F0  Init  (line unknown)
+// 82B0A1F0  ?Init@ExemplarStage@ST@@QAAKPAUD3DDevice@@PBDI@Z  (line unknown)
 
-/* public: unsigned long __cdecl ST::ExemplarStage::Init(struct D3DDevice *,char const *,unsigned
-   int) */
-
-ulong __thiscall
-ST::ExemplarStage::Init(ExemplarStage *this,D3DDevice *param_1,char *param_2,uint param_3)
+undefined8
+_Init_ExemplarStage_ST__QAAKPAUD3DDevice__PBDI_Z
+          (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
-  undefined *puVar1;
-  uint in_stack_ffffff98;
-  STEXSkeletalTracker **in_stack_ffffff9c;
+  undefined8 uVar1;
+  undefined *puVar2;
   
-  puVar1 = (undefined *)
-           STEXEMPLAR::STEXCreateSkeletalTracker
-                     (param_1,0,param_2,2,param_3,0x140,0xf0,0xa0,in_stack_ffffff98,
-                      in_stack_ffffff9c);
-  if ((int)puVar1 < 0) {
-    if ((puVar1 != (undefined *)0x84010002) && (puVar1 != &DAT_84010001)) {
+  uVar1 = _STEXCreateSkeletalTracker_STEXEMPLAR__YAJPAUD3DDevice__KPBDIIIIIIPAPAUSTEXSkeletalTracker_1__Z
+                    (param_2,0,param_3,2,param_4,0x140,0xf0,0xa0);
+  puVar2 = (undefined *)uVar1;
+  if ((int)puVar2 < 0) {
+    if ((puVar2 != (undefined *)0x84010002) && (puVar2 != &DAT_84010001)) {
       return 0xe;
     }
   }
   else {
-    puVar1 = (undefined *)0x0;
+    uVar1 = 0;
   }
-  return (ulong)puVar1;
+  return uVar1;
 }
 
 
@@ -58,42 +54,35 @@ void _Uninit_ExemplarStage_ST__QAAXXZ(int *param_1)
 }
 
 
-// 82B0A2C0  GetLastFrameCentroids  (line unknown)
+// 82B0A2C0  ?GetLastFrameCentroids@ExemplarStage@ST@@QAAXIPAU_XMFLOAT4@@@Z  (line unknown)
 
-/* public: void __cdecl ST::ExemplarStage::GetLastFrameCentroids(unsigned int,struct _XMFLOAT4 *) */
-
-void __thiscall
-ST::ExemplarStage::GetLastFrameCentroids(ExemplarStage *this,uint param_1,_XMFLOAT4 *param_2)
+void _GetLastFrameCentroids_ExemplarStage_ST__QAAXIPAU_XMFLOAT4___Z
+               (undefined4 *param_1,uint param_2,_XMFLOAT4 *param_3)
 
 {
   STEXEMPLAR::STEXSkeletalTracker_GetLastFrameCentroids
-            (*(STEXSkeletalTracker **)this,param_1,param_2);
+            ((STEXSkeletalTracker *)*param_1,param_2,param_3);
   return;
 }
 
 
-// 82B0A2C8  BeginBodyPartExtraction  (line unknown)
+// 82B0A2C8  ?BeginBodyPartExtraction@ExemplarStage@ST@@QAAXI@Z  (line unknown)
 
-/* public: void __cdecl ST::ExemplarStage::BeginBodyPartExtraction(unsigned int) */
-
-void __thiscall ST::ExemplarStage::BeginBodyPartExtraction(ExemplarStage *this,uint param_1)
+void _BeginBodyPartExtraction_ExemplarStage_ST__QAAXI_Z(undefined4 *param_1,uint param_2)
 
 {
-  STEXEMPLAR::STEXSkeletalTracker_BeginBodyPartExtraction(*(STEXSkeletalTracker **)this,param_1);
+  STEXEMPLAR::STEXSkeletalTracker_BeginBodyPartExtraction((STEXSkeletalTracker *)*param_1,param_2);
   return;
 }
 
 
-// 82B0A2D0  ExtractBodyPart  (line unknown)
+// 82B0A2D0  ?ExtractBodyPart@ExemplarStage@ST@@QAAXW4STEXCentroidType@STEXEMPLAR@@PAU_XMFLOAT4@@@Z  (line unknown)
 
-/* public: void __cdecl ST::ExemplarStage::ExtractBodyPart(enum STEXEMPLAR::STEXCentroidType,struct
-   _XMFLOAT4 *) */
-
-void __thiscall
-ST::ExemplarStage::ExtractBodyPart(ExemplarStage *this,STEXCentroidType param_1,_XMFLOAT4 *param_2)
+void _ExtractBodyPart_ExemplarStage_ST__QAAXW4STEXCentroidType_STEXEMPLAR__PAU_XMFLOAT4___Z
+               (undefined4 *param_1,STEXCentroidType param_2,_XMFLOAT4 *param_3)
 
 {
-  STEXEMPLAR::STEXSkeletalTracker_ExtractBodyPart(*(STEXSkeletalTracker **)this,param_1,param_2);
+  STEXEMPLAR::STEXSkeletalTracker_ExtractBodyPart((STEXSkeletalTracker *)*param_1,param_2,param_3);
   return;
 }
 
@@ -121,54 +110,63 @@ void _SetPlayerScale_ExemplarStage_ST__QAAXIIM_Z
 }
 
 
-// 82B0A2F8  CreateCommandBuffer  (line unknown)
+// 82B0A2F8  ?CreateCommandBuffer@ExemplarStage@ST@@QAAXPAPAUD3DCommandBuffer@@PAUD3DTexture@@1I@Z  (line unknown)
+// global g_pDebugCallback 84efd7c0 HighGlobal IDebugCallback * (4)
 
-/* public: void __cdecl ST::ExemplarStage::CreateCommandBuffer(struct D3DCommandBuffer * *,struct
-   D3DTexture *,struct D3DTexture *,unsigned int) */
-
-void __thiscall
-ST::ExemplarStage::CreateCommandBuffer
-          (ExemplarStage *this,D3DCommandBuffer **param_1,D3DTexture *param_2,D3DTexture *param_3,
-          uint param_4)
+void _CreateCommandBuffer_ExemplarStage_ST__QAAXPAPAUD3DCommandBuffer__PAUD3DTexture__1I_Z
+               (undefined8 param_1,D3DCommandBuffer **param_2,D3DTexture *param_3,
+               D3DTexture *param_4,uint param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27(this,param_1,param_2,param_3,param_4);
+  int *piVar1;
+  D3DTexture *local_40 [16];
+  
+  piVar1 = (int *)__savegprlr_27();
+  if (*piVar1 != 0) {
+    local_40[0] = (D3DTexture *)0x0;
+    if (ST::g_pDebugCallback != (IDebugCallback *)0x0) {
+      (**(code **)(*(int *)ST::g_pDebugCallback + 0x5c))
+                (ST::g_pDebugCallback,0xa0,0x78,4,2,0x182a0186,local_40);
+    }
+    STEXEMPLAR::STEXSkeletalTracker_Process
+              ((STEXSkeletalTracker *)*piVar1,param_2,param_3,param_4,2,param_5,local_40[0]);
+  }
+  __restgprlr_27();
+  return;
 }
 
 
-// 82B0A390  Process  (line unknown)
+// 82B0A390  ?Process@ExemplarStage@ST@@QAAXPAUSTPipelineProcessingState@@@Z  (line unknown)
 // global g_pDebugCallback 84efd7c0 HighGlobal IDebugCallback * (4)
 
-/* public: void __cdecl ST::ExemplarStage::Process(struct STPipelineProcessingState *) */
-
-void __thiscall ST::ExemplarStage::Process(ExemplarStage *this,STPipelineProcessingState *param_1)
+void _Process_ExemplarStage_ST__QAAXPAUSTPipelineProcessingState___Z
+               (undefined4 *param_1,int param_2)
 
 {
-  ExemplarStage *pEVar1;
-  STPipelineProcessingState *pSVar2;
+  undefined4 *puVar1;
+  undefined4 *puVar2;
   longlong lVar3;
   
-  pSVar2 = param_1 + 0xdc;
+  puVar2 = (undefined4 *)(param_2 + 0xdc);
   lVar3 = 3;
-  pEVar1 = this;
+  puVar1 = param_1;
   do {
-    if (*(int *)(pEVar1 + 4) == *(int *)(pSVar2 + -0x18)) {
-      *(undefined4 *)pSVar2 = *(undefined4 *)(pEVar1 + 8);
+    if (puVar1[1] == puVar2[-6]) {
+      *puVar2 = puVar1[2];
     }
     else {
-      *(undefined4 *)pSVar2 = 0x3f800000;
+      *puVar2 = 0x3f800000;
     }
-    pSVar2 = pSVar2 + 4;
+    puVar2 = puVar2 + 1;
     lVar3 = lVar3 + -1;
-    pEVar1 = pEVar1 + 8;
+    puVar1 = puVar1 + 2;
   } while (lVar3 != 0);
-  if (g_pDebugCallback == (IDebugCallback *)0x0) {
+  if (ST::g_pDebugCallback == (IDebugCallback *)0x0) {
     return;
   }
                     /* WARNING: Could not recover jumptable at 0x82b0a3f8. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-  (**(code **)(*(int *)g_pDebugCallback + 0x58))(g_pDebugCallback,this + 4);
+  (**(code **)(*(int *)ST::g_pDebugCallback + 0x58))(ST::g_pDebugCallback,param_1 + 1);
   return;
 }
 

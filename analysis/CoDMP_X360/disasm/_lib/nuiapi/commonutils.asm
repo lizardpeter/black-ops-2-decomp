@@ -5,7 +5,7 @@
   82AC4B2C  60630002             ori r3,r3,0x2
   82AC4B30  4E800020             blr
 
-; 82AC4B38  CreateFixSizeHeap  (line unknown)
+; 82AC4B38  ?CreateFixSizeHeap@FaceCore@@YAPAXPAXK@Z  (line unknown)
   82AC4B38  7D8802A6             mfspr r12,LR
   82AC4B3C  9181FFF8             stw r12,-0x8(r1)
   82AC4B40  FBC1FFE8             std r30,-0x18(r1)
@@ -17,8 +17,38 @@
   82AC4B58  38800000             li r4,0x0
   82AC4B5C  38610054             addi r3,r1,0x54
   82AC4B60  4823CA21             bl 0x82d01580
+  82AC4B64  3D6082AC             lis r11,-0x7d54
+  82AC4B68  39400030             li r10,0x30
+  82AC4B6C  93C1006C             stw r30,0x6c(r1)
+  82AC4B70  396B4B28             addi r11,r11,0x4b28
+  82AC4B74  93C10070             stw r30,0x70(r1)
+  82AC4B78  91410050             stw r10,0x50(r1)
+  82AC4B7C  7FC6F378             or r6,r30,r30
+  82AC4B80  91610074             stw r11,0x74(r1)
+  82AC4B84  39010050             addi r8,r1,0x50
+  82AC4B88  38E00000             li r7,0x0
+  82AC4B8C  7FC5F378             or r5,r30,r30
+  82AC4B90  7FE4FB78             or r4,r31,r31
+  82AC4B94  38601000             li r3,0x1000
+  82AC4B98  480A5EF9             bl 0x82b6aa90
+  82AC4B9C  382100A0             addi r1,r1,0xa0
+  82AC4BA0  8181FFF8             lwz r12,-0x8(r1)
+  82AC4BA4  7D8803A6             mtspr LR,r12
+  82AC4BA8  EBC1FFE8             ld r30,-0x18(r1)
+  82AC4BAC  EBE1FFF0             ld r31,-0x10(r1)
+  82AC4BB0  4E800020             blr
 
 ; 82D36BF0  ??__EvecZero@FaceCore@@YAXXZ  (line unknown)
   82D36BF0  3D6084EF             lis r11,-0x7b11
+  82D36BF4  1BE00774             vspltisw128 vr63,0x0
+  82D36BF8  396B7B30             addi r11,r11,0x7b30
+  82D36BFC  13E059C7             stvx128 vr63,0,r11
+  82D36C00  4E800020             blr
 
 ; 82D36C08  ??__EvecOne@FaceCore@@YAXXZ  (line unknown)
+  82D36C08  1BE10774             vspltisw128 vr63,0x1
+  82D36C0C  3D6084EF             lis r11,-0x7b11
+  82D36C10  396B7B40             addi r11,r11,0x7b40
+  82D36C14  1BE0FAB5             vcsxwfp128 vr63,vr63,0x0
+  82D36C18  13E059C7             stvx128 vr63,0,r11
+  82D36C1C  4E800020             blr

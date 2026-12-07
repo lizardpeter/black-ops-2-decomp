@@ -2,8 +2,6 @@
 
 // 83127750  longjmp  (line unknown)
 
-/* WARNING: Control flow encountered bad instruction data */
-
 void longjmp(int *_Buf,int _Value)
 
 {
@@ -15,8 +13,7 @@ void longjmp(int *_Buf,int _Value)
   }
   if (_Buf[0x4e] == 0) {
     _NLG_Notify(_Buf[0x4d]);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+    return;
   }
   _NLG_Notify(_Buf[1]);
   RtlUnwind((PVOID)*_Buf,(PVOID)_Buf[1],ExceptionRecord,(PVOID)_Value);

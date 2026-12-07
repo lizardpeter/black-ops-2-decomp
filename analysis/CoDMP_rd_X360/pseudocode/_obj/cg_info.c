@@ -24,11 +24,68 @@ void _CG_LoadingString__YAXW4LocalClientNum_t__PBD_Z(undefined4 param_1,char *pa
 
 
 // 823D3CC0  ?CG_DrawInformation@@YAXW4LocalClientNum_t@@@Z  (line unknown)
+// global g_waitingForServer 836d6740 HighGlobal bool (1)
 
 void _CG_DrawInformation__YAXW4LocalClientNum_t___Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  uint uVar1;
+  undefined4 uVar3;
+  char cVar7;
+  char cVar8;
+  undefined4 uVar4;
+  int iVar5;
+  undefined4 uVar6;
+  undefined8 uVar2;
+  double dVar9;
+  undefined8 uVar10;
+  undefined8 uVar11;
+  char *local_74;
+  
+  uVar3 = __savegprlr_28();
+  cVar7 = _CL_IsServerLoadingMap__YA_NXZ();
+  if (cVar7 == '\0') {
+    _CL_SetWaitingOnServerToLoadMap__YAXW4LocalClientNum_t___N_Z(uVar3,0);
+  }
+  else {
+    cVar8 = _CL_IsWaitingOnServerToLoadMap__YA_NW4LocalClientNum_t___Z(uVar3);
+    if (cVar8 == '\0') {
+      _CG_CloseScriptMenu__YAXW4LocalClientNum_t___N_Z(uVar3,0);
+      _UI_CloseAllMenus__YAXW4LocalClientNum_t___Z(uVar3);
+      _CL_SetWaitingOnServerToLoadMap__YAXW4LocalClientNum_t___N_Z(uVar3,1);
+    }
+  }
+  _UI_DrawMapLevelshot__YAXW4LocalClientNum_t___Z(uVar3);
+  dVar9 = (double)_DB_GetLoadedFraction__YAMXZ();
+  if (((dVar9 <= 0.0) && (cVar7 != '\0')) && (g_waitingForServer != false)) {
+    uVar4 = _UI_GetFontHandle__YAPAUFont_s__PBUScreenPlacement__HM_Z
+                      (0x3fe0000000000000,0xffffffff8377ed58,0);
+    iVar5 = _Sys_Milliseconds__YAHXZ();
+    uVar1 = iVar5 / 500 & 3;
+    if (uVar1 == 1) {
+      local_74 = ".";
+    }
+    else if (uVar1 == 2) {
+      local_74 = "..";
+    }
+    else if (uVar1 == 3) {
+      local_74 = "...";
+    }
+    else {
+      local_74 = "";
+    }
+    uVar6 = _UI_SafeTranslateString__YAPBDPBD_Z(0xffffffff82010e5c);
+    iVar5 = _UI_TextWidth__YAHW4LocalClientNum_t__PBDHPAUFont_s__M_Z
+                      (0x3fe0000000000000,uVar3,uVar6,0,uVar4);
+    uVar6 = _va__YAPADPBDZZ(0xffffffff82010e54,uVar6,local_74);
+    uVar11 = 0x3fe0000000000000;
+    uVar10 = 0x407b700000000000;
+    dVar9 = (double)((640.0 - (float)(longlong)iVar5) * 0.5);
+    uVar2 = _ScrPlace_GetView__YAPBUScreenPlacement__W4LocalClientNum_t___Z(uVar3);
+    _UI_DrawText__YAXPBUScreenPlacement__PBDHPAUFont_s__MMHHMABTvec4_t__HW4LocalClientNum_t___Z
+              (dVar9,uVar10,uVar11,uVar2,uVar6,0x7fffffff,uVar4,0,3,0,0);
+  }
+  __restgprlr_28();
+  return;
 }
 

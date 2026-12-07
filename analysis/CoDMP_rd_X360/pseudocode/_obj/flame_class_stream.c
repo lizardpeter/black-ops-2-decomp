@@ -174,20 +174,19 @@ void _Flame_Class_Stream_Free__YAX_NPAUflameStream_s___Z(char param_1,int param_
 }
 
 
-// 82AF80B0  Flame_Class_Stream_Light_Chunks  (line unknown)
+// 82AF80B0  ?Flame_Class_Stream_Light_Chunks@@YAXPBUflameStream_s@@@Z  (line unknown)
 
 /* WARNING: Heritage AFTER dead removal. Example location: s0xffffffa0 : 0x82af8180 */
 /* WARNING: Restarted to delay deadcode elimination for space: stack */
-/* void __cdecl Flame_Class_Stream_Light_Chunks(struct flameStream_s const *) */
 
-void Flame_Class_Stream_Light_Chunks(flameStream_s *param_1)
+void _Flame_Class_Stream_Light_Chunks__YAXPBUflameStream_s___Z(int param_1)
 
 {
   float fVar1;
   int iVar2;
   double dVar3;
   double dVar4;
-  flameStream_s *pfStack00000014;
+  int iStack00000014;
   int local_68;
   undefined4 local_60;
   undefined4 uStack_5c;
@@ -208,7 +207,7 @@ void Flame_Class_Stream_Light_Chunks(flameStream_s *param_1)
   local_60 = 0;
   uStack_5c = 0;
   uStack_58 = 0;
-  pfStack00000014 = param_1;
+  iStack00000014 = param_1;
   local_68 = *(int *)(param_1 + 0x68);
   while (local_68 != 0) {
     iVar2 = *(int *)(local_68 + 0x54);
@@ -231,22 +230,22 @@ void Flame_Class_Stream_Light_Chunks(flameStream_s *param_1)
       local_48 = 1.0;
     }
     dVar3 = (double)_Flame_CRandom__YAM_N_Z(0);
-    local_4c = (float)(dVar3 * (double)*(float *)(*(int *)(pfStack00000014 + 100) + 0xcc));
+    local_4c = (float)(dVar3 * (double)*(float *)(*(int *)(iStack00000014 + 100) + 0xcc));
     dVar3 = (double)_Flame_CRandom__YAM_N_Z(0);
-    fVar1 = *(float *)(*(int *)(pfStack00000014 + 100) + 0xdc);
+    fVar1 = *(float *)(*(int *)(iStack00000014 + 100) + 0xdc);
     dVar4 = (double)_Flame_CRandom__YAM_N_Z(0);
-    local_50 = (float)(dVar4 * (double)*(float *)(*(int *)(pfStack00000014 + 100) + 0xe0));
+    local_50 = (float)(dVar4 * (double)*(float *)(*(int *)(iStack00000014 + 100) + 0xe0));
     dVar4 = (double)_Flame_CRandom__YAM_N_Z(0);
     _R_AddOmniLightToScene__YAXABTvec3_t__MMMMM_Z
-              ((double)(*(float *)(*(int *)(pfStack00000014 + 100) + 200) + local_4c),
+              ((double)(*(float *)(*(int *)(iStack00000014 + 100) + 200) + local_4c),
                (double)(local_48 *
-                       (*(float *)(*(int *)(pfStack00000014 + 100) + 0xd0) +
+                       (*(float *)(*(int *)(iStack00000014 + 100) + 0xd0) +
                        (float)(dVar3 * (double)fVar1))),
                (double)(local_48 *
-                       (*(float *)(*(int *)(pfStack00000014 + 100) + 0xd4) +
-                       (float)(dVar4 * (double)*(float *)(*(int *)(pfStack00000014 + 100) + 0xe4))))
-               ,(double)(local_48 * (*(float *)(*(int *)(pfStack00000014 + 100) + 0xd8) + local_50))
-               ,0x3ff0000000000000,&local_60);
+                       (*(float *)(*(int *)(iStack00000014 + 100) + 0xd4) +
+                       (float)(dVar4 * (double)*(float *)(*(int *)(iStack00000014 + 100) + 0xe4)))),
+               (double)(local_48 * (*(float *)(*(int *)(iStack00000014 + 100) + 0xd8) + local_50)),
+               0x3ff0000000000000,&local_60);
   }
   return;
 }
@@ -547,15 +546,11 @@ void _Flame_Class_Stream_Fire_Chunks__YAXPAUflameSource_t__PAUflameWeaponConfig_
 }
 
 
-// 82AF8D08  Flame_Class_Stream_Render_Item  (line unknown)
-// global DAT_834cead8 register:0000001c HighGlobal int (4)
+// 82AF8D08  ?Flame_Class_Stream_Render_Item@@YAXW4LocalClientNum_t@@PBUflameStream_s@@PAUMaterial@@2PATvec3_t@@_N@Z  (line unknown)
+// global DAT_834cead8 register:0000001c HighGlobal undefined4 (4)
 
-/* void __cdecl Flame_Class_Stream_Render_Item(enum LocalClientNum_t,struct flameStream_s const
-   *,struct Material *,struct Material *,union vec3_t *,bool) */
-
-void Flame_Class_Stream_Render_Item
-               (LocalClientNum_t param_1,flameStream_s *param_2,Material *param_3,Material *param_4,
-               vec3_t *param_5,bool param_6)
+void _Flame_Class_Stream_Render_Item__YAXW4LocalClientNum_t__PBUflameStream_s__PAUMaterial__2PATvec3_t___N_Z
+               (undefined4 param_1,int param_2,int param_3,int param_4,int param_5,char param_6)
 
 {
   uint uVar1;
@@ -563,11 +558,11 @@ void Flame_Class_Stream_Render_Item
   char cVar2;
   ulonglong uVar3;
   double dVar4;
-  LocalClientNum_t LStack00000014;
-  flameStream_s *pfStack0000001c;
-  Material *pMStack00000024;
-  Material *pMStack0000002c;
-  vec3_t *pvStack00000034;
+  undefined4 uStack00000014;
+  int iStack0000001c;
+  int iStack00000024;
+  int iStack0000002c;
+  int iStack00000034;
   char cStack0000003f;
   float local_150;
   int local_14c;
@@ -586,11 +581,11 @@ void Flame_Class_Stream_Render_Item
   undefined4 local_f4;
   undefined4 local_f0;
   undefined4 local_e0;
-  Material *local_dc;
+  int local_dc;
   int local_d8;
   undefined4 local_d4;
-  vec3_t *local_d0;
-  Material *local_cc;
+  int local_d0;
+  int local_cc;
   undefined4 local_c8;
   float local_c4;
   int local_c0;
@@ -622,37 +617,37 @@ void Flame_Class_Stream_Render_Item
   longlong local_18;
   
   local_bc = 0;
-  if (((param_3 != (Material *)0x0) && (param_4 != (Material *)0x0)) &&
-     (LStack00000014 = param_1, pfStack0000001c = param_2, pMStack00000024 = param_3,
-     pMStack0000002c = param_4, pvStack00000034 = param_5, cStack0000003f = param_6,
+  if (((param_3 != 0) && (param_4 != 0)) &&
+     (uStack00000014 = param_1, iStack0000001c = param_2, iStack00000024 = param_3,
+     iStack0000002c = param_4, iStack00000034 = param_5, cStack0000003f = param_6,
      local_b4 = _Flame_Source_Get__YAPAUflameSource_t__H_Z(*(undefined4 *)(param_2 + 0x74)),
      local_b4 != 0)) {
-    local_c0 = _CG_GetLocalClientGlobals__YAPAUcg_t__W4LocalClientNum_t___Z(LStack00000014);
+    local_c0 = _CG_GetLocalClientGlobals__YAPAUcg_t__W4LocalClientNum_t___Z(uStack00000014);
     if (cStack0000003f == '\0') {
-      local_bc = (int)*(float *)(*(int *)(pfStack0000001c + 100) + 0xac);
+      local_bc = (int)*(float *)(*(int *)(iStack0000001c + 100) + 0xac);
       local_60 = (longlong)local_bc;
     }
     else {
-      local_bc = (int)*(float *)(*(int *)(pfStack0000001c + 100) + 0xc0);
+      local_bc = (int)*(float *)(*(int *)(iStack0000001c + 100) + 0xc0);
       local_68 = (longlong)local_bc;
     }
-    if ((*(flameStream_s **)(local_b4 + 0x24) == pfStack0000001c) &&
-       (local_148 = *(int *)(pfStack0000001c + 0x68), local_148 != 0)) {
+    if ((*(int *)(local_b4 + 0x24) == iStack0000001c) &&
+       (local_148 = *(int *)(iStack0000001c + 0x68), local_148 != 0)) {
       if (cStack0000003f == '\0') {
-        local_e0 = *(undefined4 *)(*(int *)(pfStack0000001c + 100) + 0xa0);
-        local_d4 = *(undefined4 *)(*(int *)(pfStack0000001c + 100) + 0xa4);
+        local_e0 = *(undefined4 *)(*(int *)(iStack0000001c + 100) + 0xa0);
+        local_d4 = *(undefined4 *)(*(int *)(iStack0000001c + 100) + 0xa4);
       }
       else {
-        local_e0 = *(undefined4 *)(*(int *)(pfStack0000001c + 100) + 0xb4);
-        local_d4 = *(undefined4 *)(*(int *)(pfStack0000001c + 100) + 0xb8);
+        local_e0 = *(undefined4 *)(*(int *)(iStack0000001c + 100) + 0xb4);
+        local_d4 = *(undefined4 *)(*(int *)(iStack0000001c + 100) + 0xb8);
       }
       local_a0 = *(int *)(local_b4 + 0x38);
       local_a4 = *(undefined1 *)(local_b4 + 0x54);
-      local_c0 = _CG_GetLocalClientGlobals__YAPAUcg_t__W4LocalClientNum_t___Z(LStack00000014);
-      local_b0 = Flame_GetLocalClientFlameSource
-                           (LStack00000014,*(int *)(*(int *)(local_c0 + 0x28) + 0x1b0));
+      local_c0 = _CG_GetLocalClientGlobals__YAPAUcg_t__W4LocalClientNum_t___Z(uStack00000014);
+      local_b0 = _Flame_GetLocalClientFlameSource__YAHW4LocalClientNum_t__H_Z
+                           (uStack00000014,*(undefined4 *)(*(int *)(local_c0 + 0x28) + 0x1b0));
       cVar2 = _Flame_GetLocalClientSourceRange__YA_NW4LocalClientNum_t__H_Z
-                        (LStack00000014,*(undefined4 *)(local_b4 + 0x34));
+                        (uStack00000014,*(undefined4 *)(local_b4 + 0x34));
       if ((cVar2 != '\0') && (*(int *)(local_b4 + 0x30) == 0)) {
         if (((local_b0 != *(int *)(local_b4 + 0x34)) ||
             ((((*(uint *)(*(int *)(local_c0 + 0x28) + 0x28) & 2) != 0 &&
@@ -663,7 +658,7 @@ void Flame_Class_Stream_Render_Item
           local_a4 = *(undefined1 *)(local_b4 + 0x55);
         }
         cVar2 = _FX_GetBoneOrientation__YA_NW4LocalClientNum_t__HHPAUorientation_t___N_Z
-                          (LStack00000014,local_a0,local_a4,auStack_140,0);
+                          (uStack00000014,local_a0,local_a4,auStack_140,0);
         if (cVar2 == '\0') {
           uStack_108 = 0;
           uStack_fc = 0;
@@ -677,13 +672,13 @@ void Flame_Class_Stream_Render_Item
         DAT_834cead8 = _GetFreeCurve_cCurveManager__SAHXZ();
         _AddNodeToCurve_cCurveManager__SAXHAATvec3_t___Z(DAT_834cead8,local_10c);
         if (cStack0000003f == '\0') {
-          local_14c = (int)(*(float *)(*(int *)(pfStack0000001c + 100) + 0xa8) *
-                           *(float *)(*(int *)(pfStack0000001c + 100) + 0xa8));
+          local_14c = (int)(*(float *)(*(int *)(iStack0000001c + 100) + 0xa8) *
+                           *(float *)(*(int *)(iStack0000001c + 100) + 0xa8));
           local_50 = (longlong)local_14c;
         }
         else {
-          local_14c = (int)(*(float *)(*(int *)(pfStack0000001c + 100) + 0xbc) *
-                           *(float *)(*(int *)(pfStack0000001c + 100) + 0xbc));
+          local_14c = (int)(*(float *)(*(int *)(iStack0000001c + 100) + 0xbc) *
+                           *(float *)(*(int *)(iStack0000001c + 100) + 0xbc));
           local_58 = (longlong)local_14c;
         }
         local_a8 = 144.0;
@@ -708,7 +703,7 @@ void Flame_Class_Stream_Render_Item
           }
           local_148 = *(int *)(local_148 + 0x54);
         } while ((local_148 != 0) && (local_144 < 300));
-        cCurveManager::SetCurveBSpline(DAT_834cead8);
+        _SetCurveBSpline_cCurveManager__SAXH_Z(DAT_834cead8);
         _SortCurve_cCurveManager__SAXHAATvec3_t___N_Z(DAT_834cead8,local_10c,1);
         _BuildCurve_cCurveManager__SAXH_Z(DAT_834cead8);
         local_38 = (longlong)local_bc;
@@ -716,12 +711,12 @@ void Flame_Class_Stream_Render_Item
         local_150 = 0.0;
         for (local_144 = 0; local_144 < local_bc; local_144 = local_144 + 1) {
           _GetPos_cCurveManager__SAXHMAATvec3_t___Z
-                    ((double)local_150,DAT_834cead8,local_144,pvStack00000034 + local_144 * 0xc);
-          local_74 = *(uint *)(pvStack00000034 + local_144 * 0xc);
+                    ((double)local_150,DAT_834cead8,local_144,iStack00000034 + local_144 * 0xc);
+          local_74 = *(uint *)(iStack00000034 + local_144 * 0xc);
           if (((((local_74 & 0x7f800000) == 0x7f800000) ||
-               (local_70 = *(uint *)(pvStack00000034 + local_144 * 0xc + 4),
+               (local_70 = *(uint *)(iStack00000034 + local_144 * 0xc + 4),
                (local_70 & 0x7f800000) == 0x7f800000)) ||
-              (local_6c = *(uint *)(pvStack00000034 + local_144 * 0xc + 8),
+              (local_6c = *(uint *)(iStack00000034 + local_144 * 0xc + 8),
               (uint)LZCOUNT(0x7f800000 - (local_6c & 0x7f800000)) >> 5 != 0)) &&
              (cVar2 = Assert_MyHandler(0xffffffff821070b0,0x2a8,0,0xffffffff82107110,
                                        0xffffffff8200143a), cVar2 == '\0')) {
@@ -731,20 +726,20 @@ void Flame_Class_Stream_Render_Item
         }
         local_f4 = 0xffffffff;
         local_f0 = 0xffffffff;
-        local_dc = pMStack00000024;
-        local_cc = pMStack0000002c;
-        local_d0 = pvStack00000034;
+        local_dc = iStack00000024;
+        local_cc = iStack0000002c;
+        local_d0 = iStack00000034;
         local_d8 = local_bc + -1;
         local_c8 = 1;
         local_110 = 3;
         local_10f = 0;
         local_10e = 0;
         if (cStack0000003f == '\0') {
-          local_ac = (uint)(*(float *)(*(int *)(pfStack0000001c + 100) + 0xb0) * 1000.0);
+          local_ac = (uint)(*(float *)(*(int *)(iStack0000001c + 100) + 0xb0) * 1000.0);
           local_28 = (longlong)(int)local_ac;
         }
         else {
-          local_ac = (uint)(*(float *)(*(int *)(pfStack0000001c + 100) + 0xc4) * 1000.0);
+          local_ac = (uint)(*(float *)(*(int *)(iStack0000001c + 100) + 0xc4) * 1000.0);
           local_30 = (longlong)(int)local_ac;
         }
         uVar1 = *(uint *)(local_b4 + 0x28);
@@ -763,31 +758,29 @@ void Flame_Class_Stream_Render_Item
 }
 
 
-// 82AF9470  Flame_Class_Stream_Render_All  (line unknown)
+// 82AF9470  ?Flame_Class_Stream_Render_All@@YAXW4LocalClientNum_t@@@Z  (line unknown)
 // global flameStreamsUsed 84bbde0c HighGlobal flameStream_s * (4)
 
-/* void __cdecl Flame_Class_Stream_Render_All(enum LocalClientNum_t) */
-
-void Flame_Class_Stream_Render_All(LocalClientNum_t param_1)
+void _Flame_Class_Stream_Render_All__YAXW4LocalClientNum_t___Z(undefined4 param_1)
 
 {
-  LocalClientNum_t LStack00000014;
+  undefined4 uStack00000014;
   flameStream_s *local_10;
   
-  LStack00000014 = param_1;
+  uStack00000014 = param_1;
   for (local_10 = flameStreamsUsed; local_10 != (flameStream_s *)0x0;
       local_10 = *(flameStream_s **)(local_10 + 0x4c)) {
     if (0.1 < *(float *)(*(int *)(local_10 + 100) + 0xa8)) {
-      Flame_Class_Stream_Render_Item
-                (LStack00000014,local_10,*(Material **)(*(int *)(local_10 + 100) + 0x1c4),
-                 *(Material **)(*(int *)(local_10 + 100) + 0x1c8),*(vec3_t **)(local_10 + 0x60),
-                 false);
+      _Flame_Class_Stream_Render_Item__YAXW4LocalClientNum_t__PBUflameStream_s__PAUMaterial__2PATvec3_t___N_Z
+                (uStack00000014,local_10,*(undefined4 *)(*(int *)(local_10 + 100) + 0x1c4),
+                 *(undefined4 *)(*(int *)(local_10 + 100) + 0x1c8),*(undefined4 *)(local_10 + 0x60),
+                 0);
     }
     if (0.1 < *(float *)(*(int *)(local_10 + 100) + 0xbc)) {
-      Flame_Class_Stream_Render_Item
-                (LStack00000014,local_10,*(Material **)(*(int *)(local_10 + 100) + 0x1cc),
-                 *(Material **)(*(int *)(local_10 + 100) + 0x1d0),
-                 (vec3_t *)(*(int *)(local_10 + 0x60) + 0x600),true);
+      _Flame_Class_Stream_Render_Item__YAXW4LocalClientNum_t__PBUflameStream_s__PAUMaterial__2PATvec3_t___N_Z
+                (uStack00000014,local_10,*(undefined4 *)(*(int *)(local_10 + 100) + 0x1cc),
+                 *(undefined4 *)(*(int *)(local_10 + 100) + 0x1d0),
+                 (ulonglong)*(uint *)(local_10 + 0x60) + 0x600,1);
     }
   }
   return;
@@ -795,18 +788,38 @@ void Flame_Class_Stream_Render_All(LocalClientNum_t param_1)
 
 
 // 82AF9558  ?CG_Flame_Render_Lights_Only@@YAXW4LocalClientNum_t@@@Z  (line unknown)
+// global flameStreamsUsed 84bbde0c HighGlobal flameStream_s * (4)
+// ptradd PTRADD 84bbde0c 116 1
 
 /* WARNING: Removing unreachable block (ram,0x82af9578) */
 
 void _CG_Flame_Render_Lights_Only__YAXW4LocalClientNum_t___Z(undefined4 param_1)
 
 {
+  char cVar1;
   undefined4 uStack00000014;
+  flameStream_s *local_20;
   
   uStack00000014 = param_1;
   PIXBeginNamedEvent_Copy_NoVarArgs(0xffffffffffffffff,0xffffffff8210717c);
-                    /* WARNING: Subroutine does not return */
   _PROFC_BeginEntry__YAXXZ();
+  local_20 = flameStreamsUsed;
+  if ((flameStreamsUsed == (flameStream_s *)0x0) ||
+     (cVar1 = _Flame_GetLocalClientSourceRange__YA_NW4LocalClientNum_t__H_Z
+                        (uStack00000014,*(undefined4 *)(flameStreamsUsed + 0x74)), cVar1 != '\0')) {
+    for (; local_20 != (flameStream_s *)0x0; local_20 = *(flameStream_s **)(local_20 + 0x4c)) {
+      if (0.1 < *(float *)(*(int *)(local_20 + 100) + 0xbc)) {
+        _Flame_Class_Stream_Light_Chunks__YAXPBUflameStream_s___Z(local_20);
+      }
+    }
+    _PROFC_EndEntry__YAXXZ();
+    PIXEndNamedEvent();
+  }
+  else {
+    _PROFC_EndEntry__YAXXZ();
+    PIXEndNamedEvent();
+  }
+  return;
 }
 
 

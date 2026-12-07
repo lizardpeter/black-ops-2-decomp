@@ -127,7 +127,7 @@ LAB_82456a34:
   82456A40  38600001             li r3,0x1
   82456A44  4E800020             blr
 
-; 82456A48  getSecurityID  (line unknown)
+; 82456A48  ?getSecurityID@MatchMakingInfo@@QAA_NAAUXNKID@@@Z  (line unknown)
   82456A48  39200008             li r9,0x8
   82456A4C  3963011F             addi r11,r3,0x11f
   82456A50  3944FFFF             subi r10,r4,0x1
@@ -152,7 +152,7 @@ LAB_82456a58:
   82456A94  7D8803A6             mtspr LR,r12
   82456A98  4E800020             blr
 
-; 82456AA0  getSecurityKey  (line unknown)
+; 82456AA0  ?getSecurityKey@MatchMakingInfo@@QAA_NAAUXNKEY@@@Z  (line unknown)
   82456AA0  7D8802A6             mfspr r12,LR
   82456AA4  9181FFF8             stw r12,-0x8(r1)
   82456AA8  9421FFA0             stwu r1,-0x60(r1)
@@ -171,7 +171,7 @@ LAB_82456a58:
   82456AD8  38600180             li r3,0x180
   82456ADC  4E800020             blr
 
-; 82456AE0  doUpdate  (line unknown)
+; 82456AE0  ?doUpdate@MatchMakingInfo@@QAA_NHII@Z  (line unknown)
   82456AE0  81630174             lwz r11,0x174(r3)
   82456AE4  7C691B78             or r9,r3,r3
   82456AE8  38600000             li r3,0x0

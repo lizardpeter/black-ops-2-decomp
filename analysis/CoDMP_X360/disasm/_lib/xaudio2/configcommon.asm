@@ -122,7 +122,7 @@ LAB_82bc48f0:
   82BC48F0  38600000             li r3,0x0
   82BC48F4  4E800020             blr
 
-; 82BC48F8  prvVersionFromFormatTag  (line unknown)
+; 82BC48F8  ?prvVersionFromFormatTag@xWMA@@YAKG@Z  (line unknown)
   82BC48F8  546B043E             rlwinm r11,r3,0x0,0x10,0x1f
   82BC48FC  396BFEA0             subi r11,r11,0x160
   82BC4900  2B0B0007             cmplwi cr6,r11,0x7
@@ -148,7 +148,7 @@ LAB_82bc4944:
   82BC4944  38600000             li r3,0x0
   82BC4948  4E800020             blr
 
-; 82BC4950  prvIsElementaryStream  (line unknown)
+; 82BC4950  ?prvIsElementaryStream@xWMA@@YAJG@Z  (line unknown)
   82BC4950  546B043E             rlwinm r11,r3,0x0,0x10,0x1f
   82BC4954  2B0B0165             cmplwi cr6,r11,0x165
   82BC4958  419A0018             beq cr6,0x82bc4970

@@ -801,15 +801,46 @@ void _R_GetPartBitsForSurfaceAndBoneIndex__YAXPIAUXSurface__IQAH_Z
 
 /* WARNING: Removing unreachable block (ram,0x83336900) */
 
-void _R_SkinGfxEntityCmd__YAXPAX_Z(undefined4 param_1)
+void _R_SkinGfxEntityCmd__YAXPAX_Z(undefined4 *param_1)
 
 {
-  undefined4 uStack00000014;
+  undefined4 uVar1;
+  undefined8 in_r0;
+  char cVar2;
+  undefined4 *puStack00000014;
+  int local_28;
+  undefined4 local_24 [2];
+  int local_1c;
+  undefined4 local_18;
   
-  uStack00000014 = param_1;
+  puStack00000014 = param_1;
   PIXBeginNamedEvent_Copy_NoVarArgs(0xffffffffffffffff,0xffffffff822c907c);
-                    /* WARNING: Subroutine does not return */
+  local_18 = 0;
   _PROFC_BeginEntry__YAXXZ();
+  if ((puStack00000014 == (undefined4 *)0x0) &&
+     (cVar2 = Assert_MyHandler(0xffffffff822c8d74,0x3de,0,0xffffffff82026480,0xffffffff8200143a),
+     cVar2 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  uVar1 = *puStack00000014;
+  local_1c = _R_UpdateSceneEntBounds__YAPAUDObjAnimMat__PAUGfxSceneEntity__PAPAU2_PAPBUDObj__H_Z
+                       (uVar1,&local_28,local_24,0);
+  if (local_1c == 0) {
+    _PROFC_EndEntry__YAXXZ();
+    PIXEndNamedEvent();
+  }
+  else {
+    if ((local_28 == 0) &&
+       (cVar2 = Assert_MyHandler(0xffffffff822c8d74,0x3ed,0,0xffffffff822a5038,0xffffffff8200143a),
+       cVar2 == '\0')) {
+      trapWord(0x1f,in_r0,0x16);
+    }
+    _R_SkinSceneDObj__YAXPAUGfxSceneEntity__0PIBUDObj__PIAUDObjAnimMat__H_Z
+              (uVar1,local_28,local_24[0],local_1c,0);
+    _PROFC_EndEntry__YAXXZ();
+    PIXEndNamedEvent();
+  }
+  return;
 }
 
 

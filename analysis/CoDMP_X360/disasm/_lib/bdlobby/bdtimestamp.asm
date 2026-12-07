@@ -48,6 +48,22 @@ LAB_82c31200:
 ; 82C31228  ?deserialize@bdTimeStamp@@UAA_NV?$bdReference@VbdByteBuffer@@@@@Z  (line unknown)
   82C31228  7D8802A6             mfspr r12,LR
   82C3122C  480CF811             bl 0x82d00a3c
+  82C31230  3BE1FF90             subi r31,r1,0x70
+  82C31234  9421FF90             stwu r1,-0x70(r1)
+  82C31238  7C9E2378             or r30,r4,r4
+  82C3123C  909F008C             stw r4,0x8c(r31)
+  82C31240  38830004             addi r4,r3,0x4
+  82C31244  807E0000             lwz r3,0x0(r30)
+  82C31248  4BFE0F79             bl 0x82c121c0
+  82C3124C  546B063E             rlwinm r11,r3,0x0,0x18,0x1f
+  82C31250  314BFFFF             subic r10,r11,0x1
+  82C31254  7D6A5910             subfe r11,r10,r11
+  82C31258  557D063E             rlwinm r29,r11,0x0,0x18,0x1f
+  82C3125C  7FC3F378             or r3,r30,r30
+  82C31260  4B8253E9             bl 0x82456648
+  82C31264  7FA3EB78             or r3,r29,r29
+  82C31268  383F0070             addi r1,r31,0x70
+  82C3126C  480CF820             b 0x82d00a8c
 
 ; 82C31270  __unwind$71097  (line unknown)
   82C31270  3BECFF90             subi r31,r12,0x70

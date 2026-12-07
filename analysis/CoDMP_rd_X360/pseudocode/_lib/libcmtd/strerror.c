@@ -28,7 +28,57 @@ char * _get_sys_err_msg(int m)
 errno_t strerror_s(char *_Buf,size_t _SizeInBytes,int _ErrNum)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28(_Buf,_SizeInBytes,_ErrNum);
+  bool bVar1;
+  undefined8 in_r0;
+  int iVar2;
+  int *piVar3;
+  char *_Src;
+  undefined4 uVar4;
+  errno_t eVar5;
+  rsize_t _MaxCount;
+  char *pcStack00000014;
+  size_t sStack0000001c;
+  int iStack00000024;
+  
+  sStack0000001c = _SizeInBytes;
+  iStack00000024 = _ErrNum;
+  pcStack00000014 = (char *)__savegprlr_28(_Buf);
+  bVar1 = pcStack00000014 != (char *)0x0;
+  if ((!bVar1) &&
+     (iVar2 = _CrtDbgReportW(2,0xffffffff82265438,0x7b,0,0xffffffff8226557c), iVar2 == 1)) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if (bVar1) {
+    bVar1 = sStack0000001c != 0;
+    if ((!bVar1) &&
+       (iVar2 = _CrtDbgReportW(2,0xffffffff82265438,0x7c,0,0xffffffff82265540), iVar2 == 1)) {
+      trapWord(0x1f,in_r0,0x16);
+    }
+    if (bVar1) {
+      _MaxCount = sStack0000001c - 1;
+      _Src = _get_sys_err_msg(iStack00000024);
+      eVar5 = strncpy_s(pcStack00000014,sStack0000001c,_Src,_MaxCount);
+      _invoke_watson_if_error
+                (eVar5,
+                 L"strncpy_s(buffer, sizeInTChars, _get_sys_err_msg(errnum), sizeInTChars - 1)",
+                 (wchar_t *)((int)L"strerror_s" + 1),
+                 L"e:\\bt\\278379\\core\\public\\xbox\\xdk\\df-src\\crt\\strerror.c",0x89,0);
+      uVar4 = 0;
+    }
+    else {
+      piVar3 = _errno();
+      *piVar3 = 0x16;
+      _invalid_parameter(0xffffffff82265540,0xffffffff82265564,0xffffffff82265438,0x7c,0);
+      uVar4 = 0x16;
+    }
+  }
+  else {
+    piVar3 = _errno();
+    *piVar3 = 0x16;
+    _invalid_parameter(0xffffffff8226557c,0xffffffff82265564,0xffffffff82265438,0x7b,0);
+    uVar4 = 0x16;
+  }
+  eVar5 = __restgprlr_28(uVar4);
+  return eVar5;
 }
 

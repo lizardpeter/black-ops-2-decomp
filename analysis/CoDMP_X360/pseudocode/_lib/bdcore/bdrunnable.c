@@ -31,14 +31,12 @@ void _stop_bdRunnable__UAAXXZ(int param_1)
 }
 
 
-// 82D2D728  start  (line unknown)
+// 82D2D728  ?start@bdRunnable@@QAAXXZ  (line unknown)
 
-/* public: void __cdecl bdRunnable::start(void) */
-
-void __thiscall bdRunnable::start(bdRunnable *this)
+void _start_bdRunnable__QAAXXZ(int param_1)
 
 {
-  this[4] = (bdRunnable)0x0;
+  *(undefined1 *)(param_1 + 4) = 0;
   return;
 }
 

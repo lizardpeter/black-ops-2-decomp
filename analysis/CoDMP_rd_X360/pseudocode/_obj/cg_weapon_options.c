@@ -448,13 +448,201 @@ void _SetupWeaponCamoRender_WeaponOptions__QAAXW4LocalClientNum_t__MW4Slot_Weapo
 
 
 // 82483798  ?SetupWeaponOptionsRender@WeaponOptions@@QAAXW4LocalClientNum_t@@PBTvec3_t@@W4Slot@WeaponDobjInfo@@UrenderOptions_s@@PBU5@PAUShaderConstantSet@@AAH@Z  (line unknown)
+// global weaponClanTagLodDist 848554d4 HighGlobal dvar_t * (4)
+// global weaponClanTagShieldLodDist 848be688 HighGlobal dvar_t * (4)
+// global cg_clanNameDebug 836a1050 HighGlobal dvar_t * (4)
+// global clanTagTextureChars 834ac6a8 HighGlobal undefined * (4)
+// global weaponEmblemLodDist 848551d4 HighGlobal dvar_t * (4)
+// global weaponEmblemShieldLodDist 84854cd8 HighGlobal dvar_t * (4)
 
 void _SetupWeaponOptionsRender_WeaponOptions__QAAXW4LocalClientNum_t__PBTvec3_t__W4Slot_WeaponDobjInfo__UrenderOptions_s__PBU5_PAUShaderConstantSet__AAH_Z
-               (void)
+               (undefined8 param_1,undefined4 param_2,int param_3,undefined4 param_4,uint param_5,
+               byte *param_6,int param_7,undefined4 param_8)
 
 {
-                    /* WARNING: Subroutine does not return */
+  undefined4 uVar1;
+  uint uVar2;
+  undefined8 in_r0;
+  int iVar4;
+  char cVar7;
+  char *pcVar5;
+  undefined8 uVar3;
+  int iVar6;
+  double extraout_f1;
+  double dVar8;
+  double dVar9;
+  double dVar10;
+  double dVar11;
+  undefined4 local_f0;
+  undefined4 local_ec;
+  undefined4 local_e8;
+  undefined4 local_e4;
+  undefined4 local_e0;
+  undefined4 local_dc;
+  undefined4 local_d8;
+  undefined4 local_d4;
+  char local_d0;
+  float local_cc;
+  int local_c8;
+  char local_c4;
+  int local_c0;
+  float local_b0 [4];
+  int local_a0;
+  int local_9c;
+  char *local_98;
+  int local_94;
+  int local_90;
+  uint local_8c;
+  uint local_88;
+  byte *local_84;
+  undefined1 auStack_80 [12];
+  float local_74;
+  float local_5c;
+  float local_58;
+  int local_54;
+  longlong local_50;
+  float local_48;
+  
   __savegprlr_29();
+  iVar4 = __savefpr_28();
+  if ((param_7 == 0) &&
+     (cVar7 = Assert_MyHandler(0xffffffff8202bd78,0x167,0,0xffffffff8202bda8,0xffffffff8200143a),
+     cVar7 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  local_f0 = 0;
+  local_ec = 0;
+  local_e8 = 0;
+  local_e4 = 0;
+  local_e0 = 0;
+  local_dc = 0;
+  local_d8 = 0;
+  local_d4 = 0;
+  if (param_5 != 0) {
+    local_c4 = param_3 == 0;
+    local_c8 = _CG_GetLocalClientGlobals__YAPAUcg_t__W4LocalClientNum_t___Z(param_2);
+    if (local_c4 == '\0') {
+      _Vec3Sub__YAXABTvec3_t__0AAT1__Z(local_c8 + 0x4d8b8,param_3,auStack_80);
+      uVar3 = _Vec3Length__YAMABTvec3_t___Z(auStack_80);
+      local_74 = (float)extraout_f1;
+      dVar8 = (double)_R_GetAdjustedLodDist__YAMMW4XModelLodRampType___Z((double)local_74,uVar3,0);
+      local_5c = (float)dVar8;
+    }
+    else {
+      local_5c = 0.0;
+    }
+    local_cc = local_5c;
+    local_d0 = '\0';
+    if (local_c4 == '\0') {
+      local_c0 = _GetWeapon_WeaponDobjInfo__QBAPBUWeaponDef__W4Slot_1__Z(param_6,param_4);
+      if ((local_c0 != 0) && (*(int *)(local_c0 + 0x1c) == 8)) {
+        local_d0 = '\x01';
+      }
+    }
+    _SetupWeaponCamoRender_WeaponOptions__QAAXW4LocalClientNum_t__MW4Slot_WeaponDobjInfo__IPBU4_AAH_Z
+              ((double)local_cc,iVar4,param_2);
+    if (local_d0 == '\0') {
+      dVar8 = (double)_Dvar_GetFloat__YAMPBUdvar_t___Z(weaponClanTagLodDist);
+    }
+    else {
+      dVar8 = (double)_Dvar_GetFloat__YAMPBUdvar_t___Z(weaponClanTagShieldLodDist);
+    }
+    local_58 = (float)dVar8;
+    if (local_cc < local_58) {
+      local_b0[0] = 0.0;
+      local_b0[1] = 0.0;
+      local_b0[2] = 0.0;
+      local_b0[3] = 0.0;
+      local_a0 = 0;
+      if (((param_5 & 0xf8000) != 0) && ((param_5 & 0x2000) != 0)) {
+        local_a0 = local_c8 + ((int)(((ulonglong)param_5 & 0xf8000) >> 0xf) + -1) * 0x808 + 0x1842a8
+        ;
+      }
+      pcVar5 = (char *)_Dvar_GetString__YAPBDPBUdvar_t___Z(cg_clanNameDebug);
+      if (*pcVar5 != '\0') {
+        local_a0 = _Dvar_GetString__YAPBDPBUdvar_t___Z(cg_clanNameDebug);
+      }
+      if (local_a0 != 0) {
+        for (local_9c = 0; local_9c < 4; local_9c = local_9c + 1) {
+          local_98 = strchr(clanTagTextureChars,(int)*(char *)(local_a0 + local_9c));
+          if (local_98 == (char *)0x0) {
+            local_54 = 0;
+          }
+          else {
+            local_54 = (int)local_98 - (int)clanTagTextureChars;
+          }
+          local_50 = (longlong)local_54;
+          local_b0[local_9c] = (float)local_50;
+        }
+      }
+      dVar11 = (double)local_b0[3];
+      dVar10 = (double)local_b0[2];
+      dVar9 = (double)local_b0[1];
+      dVar8 = (double)local_b0[0];
+      uVar3 = _GetDobjModelMask_WeaponDobjInfo__QBAIW4Slot_1__Z(param_6,param_4);
+      _R_AllocTextureOverride__YA_NIGMMMMAAH_Z(dVar8,dVar9,dVar10,dVar11,uVar3,0xb4);
+    }
+    if (((param_5 & 0xf8000) != 0) && ((param_5 & 0x4000) != 0)) {
+      if (local_d0 == '\0') {
+        dVar8 = (double)_Dvar_GetFloat__YAMPBUdvar_t___Z(weaponEmblemLodDist);
+      }
+      else {
+        dVar8 = (double)_Dvar_GetFloat__YAMPBUdvar_t___Z(weaponEmblemShieldLodDist);
+      }
+      local_48 = (float)dVar8;
+      if (local_cc < local_48) {
+        local_94 = ((param_5 & 0xf8000) >> 0xf) - 1;
+        iVar6 = _PCache_GetPlayerEmblem__YAPAUGfxImage__W4ControllerIndex_t___KPA_K_Z
+                          (0xffffffffffffffff,
+                           *(undefined8 *)(local_c8 + local_94 * 0x808 + 0x1842a0),0);
+        local_90 = iVar6;
+        if (iVar6 != 0) {
+          uVar1 = *(undefined4 *)(iVar4 + 0x1204);
+          uVar3 = _GetDobjModelMask_WeaponDobjInfo__QBAIW4Slot_1__Z(param_6,param_4);
+          _R_AllocTextureOverride__YA_NIPBUGfxImage__0AAH_Z(uVar3,uVar1,iVar6,param_8);
+        }
+      }
+    }
+    if ((local_c4 != '\0') && (local_8c = (param_5 & 0x1f80) >> 7, local_8c != 0)) {
+      for (local_88 = 0; uVar2 = local_8c, local_88 < *param_6; local_88 = local_88 + 1) {
+        local_84 = param_6 + local_88 * 0x10 + 0xc;
+        if ((*(int *)local_84 == 0) && (local_84[4] == 0)) {
+          if (*(int *)(*(int *)(local_84 + 8) + 4) == 0x14) {
+            uVar1 = *(undefined4 *)(local_84 + 0xc);
+            pcVar5 = strstr((char *)**(undefined4 **)(*(int *)(local_84 + 8) + 0x28),
+                            "t6_attach_optic_rmr_view");
+            _SetReticle_WeaponOptions__QAAXW4ReticleType_1_HIAAH_Z
+                      (iVar4,pcVar5 != (char *)0x0,uVar2,uVar1,param_8);
+          }
+          else if (*(int *)(*(int *)(local_84 + 8) + 4) == 1) {
+            _SetReticle_WeaponOptions__QAAXW4ReticleType_1_HIAAH_Z
+                      (iVar4,2,local_8c,*(undefined4 *)(local_84 + 0xc),param_8);
+          }
+          else if (*(int *)(*(int *)(local_84 + 8) + 4) == 0xd) {
+            _SetReticle_WeaponOptions__QAAXW4ReticleType_1_HIAAH_Z
+                      (iVar4,3,local_8c,*(undefined4 *)(local_84 + 0xc),param_8);
+          }
+          else if (*(int *)(*(int *)(local_84 + 8) + 4) == 3) {
+            _SetReticle_WeaponOptions__QAAXW4ReticleType_1_HIAAH_Z
+                      (iVar4,4,local_8c,*(undefined4 *)(local_84 + 0xc),param_8);
+            _SetReticle_WeaponOptions__QAAXW4ReticleType_1_HIAAH_Z
+                      (iVar4,5,local_8c,*(undefined4 *)(local_84 + 0xc),param_8);
+          }
+          else if (*(int *)(*(int *)(local_84 + 8) + 4) == 0x10) {
+            _SetReticle_WeaponOptions__QAAXW4ReticleType_1_HIAAH_Z
+                      (iVar4,6,local_8c,*(undefined4 *)(local_84 + 0xc),param_8);
+          }
+        }
+      }
+    }
+  }
+  uVar3 = _R_AllocShaderConstantSet__YAHPAUShaderConstantSet__PBD_Z(param_7,0xffffffff8202bd4c);
+  _R_SetShaderConstantSetValue__YA_NPAUShaderConstantSet__HABTvec4_t___Z(param_7,uVar3,&local_f0);
+  uVar3 = _R_AllocShaderConstantSet__YAHPAUShaderConstantSet__PBD_Z(param_7,0xffffffff8202bd3c);
+  _R_SetShaderConstantSetValue__YA_NPAUShaderConstantSet__HABTvec4_t___Z(param_7,uVar3,&local_e0);
+  __restfpr_28();
+  __restgprlr_29();
+  return;
 }
 
 
@@ -1085,11 +1273,29 @@ void _CG_SetWeaponHeatConstants__YAXW4LocalClientNum_t__PAUcentity_t__PAUWeaponD
 
 // 82484E08  ?CG_SetWeaponMMSConstants@@YAXW4LocalClientNum_t@@PAUShaderConstantSet@@@Z  (line unknown)
 
-void _CG_SetWeaponMMSConstants__YAXW4LocalClientNum_t__PAUShaderConstantSet___Z(void)
+void _CG_SetWeaponMMSConstants__YAXW4LocalClientNum_t__PAUShaderConstantSet___Z
+               (undefined8 param_1,undefined4 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savefpr_28();
+  undefined4 uVar2;
+  int iVar3;
+  undefined8 uVar1;
+  double dVar4;
+  double dVar5;
+  double dVar6;
+  double dVar7;
+  
+  uVar2 = __savefpr_28();
+  iVar3 = _CG_GetLocalClientGlobals__YAPAUcg_t__W4LocalClientNum_t___Z(uVar2);
+  dVar7 = (double)(1.0 / *(float *)(iVar3 + 0x648b8));
+  dVar6 = (double)(1.0 / *(float *)(iVar3 + 0x648b4));
+  dVar5 = (double)*(float *)(iVar3 + 0x648c0);
+  dVar4 = (double)*(float *)(iVar3 + 0x648bc);
+  uVar1 = _R_AllocShaderConstantSet__YAHPAUShaderConstantSet__PBD_Z(param_2,0xffffffff8202be60);
+  _R_SetShaderConstantSetValue__YA_NPAUShaderConstantSet__HMMMM_Z
+            (dVar4,dVar5,dVar6,dVar7,param_2,uVar1);
+  __restfpr_28();
+  return;
 }
 
 

@@ -3,6 +3,57 @@
 ; 82D01F40  printf  (line unknown)
   82D01F40  7D8802A6             mfspr r12,LR
   82D01F44  4BFFEAF9             bl 0x82d00a3c
+  82D01F48  F8810018             std r4,0x18(r1)
+  82D01F4C  F8A10020             std r5,0x20(r1)
+  82D01F50  F8C10028             std r6,0x28(r1)
+  82D01F54  F8E10030             std r7,0x30(r1)
+  82D01F58  F9010038             std r8,0x38(r1)
+  82D01F5C  F9210040             std r9,0x40(r1)
+  82D01F60  F9410048             std r10,0x48(r1)
+  82D01F64  3BE1FF80             subi r31,r1,0x80
+  82D01F68  9421FF80             stwu r1,-0x80(r1)
+  82D01F6C  907F0094             stw r3,0x94(r31)
+  82D01F70  3163FFFF             subic r11,r3,0x1
+  82D01F74  7D6B1911             subfe. r11,r11,r3
+  82D01F78  4082001C             bne 0x82d01f94
+  82D01F7C  480086FD             bl 0x82d0a678
+  82D01F80  39600016             li r11,0x16
+  82D01F84  91630000             stw r11,0x0(r3)
+  82D01F88  4800CF19             bl 0x82d0eea0
+  82D01F8C  3860FFFF             li r3,-0x1
+  82D01F90  48000074             b 0x82d02004
+LAB_82d01f94:
+  82D01F94  397F0050             addi r11,r31,0x50
+  82D01F98  395F0098             addi r10,r31,0x98
+  82D01F9C  914B0000             stw r10,0x0(r11)
+  82D01FA0  480018D9             bl 0x82d03878
+  82D01FA4  38830020             addi r4,r3,0x20
+  82D01FA8  38600001             li r3,0x1
+  82D01FAC  48001AB5             bl 0x82d03a60
+  82D01FB0  7D084378             or r8,r8,r8
+  82D01FB4  480018C5             bl 0x82d03878
+  82D01FB8  38630020             addi r3,r3,0x20
+  82D01FBC  4800F775             bl 0x82d11730
+  82D01FC0  83DF0094             lwz r30,0x94(r31)
+  82D01FC4  7C7D1B78             or r29,r3,r3
+  82D01FC8  480018B1             bl 0x82d03878
+  82D01FCC  38630020             addi r3,r3,0x20
+  82D01FD0  80DF0050             lwz r6,0x50(r31)
+  82D01FD4  7FC4F378             or r4,r30,r30
+  82D01FD8  38A00000             li r5,0x0
+  82D01FDC  4800C385             bl 0x82d0e360
+  82D01FE0  907F0054             stw r3,0x54(r31)
+  82D01FE4  48001895             bl 0x82d03878
+  82D01FE8  38830020             addi r4,r3,0x20
+  82D01FEC  7FA3EB78             or r3,r29,r29
+  82D01FF0  4800F831             bl 0x82d11820
+  82D01FF4  7D084378             or r8,r8,r8
+  82D01FF8  399F0080             addi r12,r31,0x80
+  82D01FFC  48000011             bl 0x82d0200c
+  82D02000  807F0054             lwz r3,0x54(r31)
+LAB_82d02004:
+  82D02004  383F0080             addi r1,r31,0x80
+  82D02008  4BFFEA84             b 0x82d00a8c
 
 ; 82D02038  _get_printf_count_output  (line unknown)
   82D02038  3D6082EC             lis r11,-0x7d14

@@ -2,20 +2,159 @@
 
 // 82B7B528  ?decode_uncompressed_block@XCOMPRESS@@YAHPAUt_decoder_context@1@JH@Z  (line unknown)
 
-void _decode_uncompressed_block_XCOMPRESS__YAHPAUt_decoder_context_1_JH_Z(void)
+void _decode_uncompressed_block_XCOMPRESS__YAHPAUt_decoder_context_1_JH_Z
+               (undefined8 param_1,longlong param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_20();
+  uint uVar1;
+  undefined1 auVar2 [16];
+  undefined1 auVar3 [16];
+  ulonglong uVar4;
+  undefined1 auVar5 [16];
+  undefined1 auVar6 [16];
+  undefined1 auVar7 [16];
+  undefined1 auVar8 [16];
+  uint uVar9;
+  uint *puVar10;
+  ulonglong uVar11;
+  ulonglong uVar12;
+  longlong lVar13;
+  longlong lVar14;
+  longlong lVar15;
+  ulonglong uVar16;
+  ulonglong uVar17;
+  ulonglong uVar18;
+  ulonglong uVar19;
+  ulonglong uVar20;
+  undefined1 auVar21 [16];
+  undefined1 auVar22 [16];
+  undefined1 auVar23 [16];
+  undefined1 auVar24 [16];
+  
+  puVar10 = (uint *)__savegprlr_20();
+  uVar19 = (ulonglong)puVar10[0xac1];
+  uVar16 = (ulonglong)*puVar10;
+  uVar1 = puVar10[1];
+  lVar15 = param_2 + param_3;
+  if ((int)(puVar10[0xac2] - uVar19) <= (int)param_3) {
+    param_3 = puVar10[0xac2] - uVar19;
+  }
+  uVar18 = uVar16 + param_2;
+  uVar17 = uVar18 + param_3;
+  uVar20 = uVar18;
+  if (((uVar18 & 0xffffffff) < uVar19) || ((uVar19 + 0x40 & 0xffffffff) <= (uVar18 & 0xffffffff))) {
+    uVar12 = (param_3 & 0xffffffc0) + uVar18;
+    uVar11 = (param_3 & 0xfffffff0) + uVar18;
+    if ((uVar18 & 0xffffffff) < (uVar12 & 0xffffffff)) {
+      lVar13 = (((uVar12 - uVar18) - 1 & 0xffffffff) >> 6) + 1;
+      do {
+        dataCacheBlockTouch(uVar19 + 0x80);
+        dataCacheBlockTouch(uVar20 + 0x80);
+        auVar22._0_8_ = 0;
+        auVar22._8_8_ = uVar19 + 0x10 & 0xf;
+        auVar24._0_8_ = 0;
+        auVar24._8_8_ = uVar19 & 0xf;
+        auVar23 = *(undefined1 (*) [16])((uint)uVar19 & 0xfffffff0) <<
+                  auVar24 * (undefined1  [16])0x8 |
+                  *(undefined1 (*) [16])((uint)(uVar19 + 0x10) & 0xfffffff0) >>
+                  ((undefined1  [16])0x10 - auVar22) * (undefined1  [16])0x8;
+        auVar5._0_8_ = 0;
+        auVar5._8_8_ = uVar19 + 0x20 & 0xf;
+        auVar21._0_8_ = 0;
+        auVar21._8_8_ = uVar19 + 0x10 & 0xf;
+        auVar22 = *(undefined1 (*) [16])((uint)(uVar19 + 0x10) & 0xfffffff0) <<
+                  auVar21 * (undefined1  [16])0x8 |
+                  *(undefined1 (*) [16])((uint)(uVar19 + 0x20) & 0xfffffff0) >>
+                  ((undefined1  [16])0x10 - auVar5) * (undefined1  [16])0x8;
+        auVar6._0_8_ = 0;
+        auVar6._8_8_ = uVar19 + 0x30 & 0xf;
+        auVar2._0_8_ = 0;
+        auVar2._8_8_ = uVar19 + 0x20 & 0xf;
+        auVar21 = *(undefined1 (*) [16])((uint)(uVar19 + 0x20) & 0xfffffff0) <<
+                  auVar2 * (undefined1  [16])0x8 |
+                  *(undefined1 (*) [16])((uint)(uVar19 + 0x30) & 0xfffffff0) >>
+                  ((undefined1  [16])0x10 - auVar6) * (undefined1  [16])0x8;
+        uVar4 = uVar19 + 0x40;
+        auVar7._0_8_ = 0;
+        auVar7._8_8_ = uVar4 & 0xf;
+        uVar12 = uVar19 + 0x30;
+        auVar3._0_8_ = 0;
+        auVar3._8_8_ = uVar12 & 0xf;
+        uVar19 = uVar19 + 0x40;
+        storeVectorLeftIndexed(auVar23,uVar20);
+        auVar24 = *(undefined1 (*) [16])((uint)uVar12 & 0xfffffff0) <<
+                  auVar3 * (undefined1  [16])0x8 |
+                  *(undefined1 (*) [16])((uint)uVar4 & 0xfffffff0) >>
+                  ((undefined1  [16])0x10 - auVar7) * (undefined1  [16])0x8;
+        storeVectorRightIndexed(auVar23,uVar20 + 0x10);
+        storeVectorLeftIndexed(auVar22,uVar20 + 0x10);
+        storeVectorRightIndexed(auVar22,uVar20 + 0x20);
+        storeVectorLeftIndexed(auVar21,uVar20 + 0x20);
+        storeVectorRightIndexed(auVar21,uVar20 + 0x30);
+        storeVectorLeftIndexed(auVar24,uVar20 + 0x30);
+        storeVectorRightIndexed(auVar24,uVar20 + 0x40);
+        uVar20 = uVar20 + 0x40;
+        lVar13 = lVar13 + -1;
+      } while (lVar13 != 0);
+    }
+  }
+  else {
+    if ((uVar18 & 0xffffffff) < (uVar19 + 0x10 & 0xffffffff)) goto LAB_82b7b680;
+    uVar11 = (param_3 & 0xfffffff0) + uVar18;
+  }
+  if ((uVar20 & 0xffffffff) < (uVar11 & 0xffffffff)) {
+    lVar13 = (((uVar11 - uVar20) - 1 & 0xffffffff) >> 4) + 1;
+    do {
+      uVar9 = (uint)uVar19;
+      auVar23._0_8_ = 0;
+      auVar23._8_8_ = uVar19 & 0xf;
+      uVar11 = uVar19 + 0x10;
+      auVar8._0_8_ = 0;
+      auVar8._8_8_ = uVar11 & 0xf;
+      uVar19 = uVar19 + 0x10;
+      auVar24 = *(undefined1 (*) [16])(uVar9 & 0xfffffff0) << auVar23 * (undefined1  [16])0x8 |
+                *(undefined1 (*) [16])((uint)uVar11 & 0xfffffff0) >>
+                ((undefined1  [16])0x10 - auVar8) * (undefined1  [16])0x8;
+      storeVectorLeftIndexed(auVar24,uVar20);
+      storeVectorRightIndexed(auVar24,uVar20 + 0x10);
+      uVar20 = uVar20 + 0x10;
+      lVar13 = lVar13 + -1;
+    } while (lVar13 != 0);
+  }
+LAB_82b7b680:
+  if ((uVar20 & 0xffffffff) < (uVar17 & 0xffffffff)) {
+    lVar13 = uVar17 - uVar20;
+    _blkmov(uVar20,uVar19,lVar13);
+    uVar19 = lVar13 + uVar19;
+    uVar20 = lVar13 + uVar20;
+  }
+  lVar13 = (uVar20 - uVar18) + param_2;
+  if ((uVar17 & 0xffffffff) == (lVar15 + uVar16 & 0xffffffff)) {
+    puVar10[0xac1] = (uint)uVar19;
+    lVar14 = 0x101;
+    if ((int)lVar15 < 0x102) {
+      lVar14 = lVar15;
+    }
+    uVar16 = param_2 + (ulonglong)uVar1 + uVar16;
+    uVar19 = (lVar14 - param_2) + uVar16;
+    if ((uVar16 & 0xffffffff) < (uVar19 & 0xffffffff)) {
+      _blkmov(uVar16,uVar16 - uVar1,uVar19 - uVar16);
+    }
+    lVar15 = lVar13 - lVar15;
+    puVar10[0xbae] = puVar10[2] & (uint)lVar13;
+  }
+  else {
+    lVar15 = -1;
+  }
+  __restgprlr_20(lVar15);
+  return;
 }
 
 
-// 82B7B710  handle_beginning_of_uncompressed_block  (line unknown)
+// 82B7B710  ?handle_beginning_of_uncompressed_block@XCOMPRESS@@YA_NPAUt_decoder_context@1@@Z  (line unknown)
 
-/* bool __cdecl XCOMPRESS::handle_beginning_of_uncompressed_block(struct
-   XCOMPRESS::t_decoder_context *) */
-
-bool XCOMPRESS::handle_beginning_of_uncompressed_block(t_decoder_context *param_1)
+undefined8
+_handle_beginning_of_uncompressed_block_XCOMPRESS__YA_NPAUt_decoder_context_1__Z(int param_1)
 
 {
   undefined1 uVar1;
@@ -23,7 +162,7 @@ bool XCOMPRESS::handle_beginning_of_uncompressed_block(t_decoder_context *param_
   undefined1 *puVar3;
   undefined1 *puVar4;
   undefined1 *puVar5;
-  t_decoder_context *ptVar6;
+  undefined4 *puVar6;
   undefined1 *puVar7;
   longlong lVar8;
   
@@ -31,9 +170,9 @@ bool XCOMPRESS::handle_beginning_of_uncompressed_block(t_decoder_context *param_
   puVar7 = (undefined1 *)(iVar2 + -2);
   *(undefined1 **)(param_1 + 0x2b04) = puVar7;
   if (*(uint *)(param_1 + 0x2b08) <= iVar2 + 2U) {
-    return false;
+    return 0;
   }
-  ptVar6 = param_1 + 8;
+  puVar6 = (undefined4 *)(param_1 + 8);
   lVar8 = 3;
   do {
     puVar3 = puVar7 + 3;
@@ -41,11 +180,11 @@ bool XCOMPRESS::handle_beginning_of_uncompressed_block(t_decoder_context *param_
     puVar5 = puVar7 + 1;
     uVar1 = *puVar7;
     puVar7 = puVar7 + 4;
-    ptVar6 = ptVar6 + 4;
-    *(uint *)ptVar6 = CONCAT31(CONCAT21(CONCAT11(*puVar3,*puVar4),*puVar5),uVar1);
+    puVar6 = puVar6 + 1;
+    *puVar6 = CONCAT31(CONCAT21(CONCAT11(*puVar3,*puVar4),*puVar5),uVar1);
     lVar8 = lVar8 + -1;
   } while (lVar8 != 0);
   *(undefined1 **)(param_1 + 0x2b04) = puVar7;
-  return true;
+  return 1;
 }
 

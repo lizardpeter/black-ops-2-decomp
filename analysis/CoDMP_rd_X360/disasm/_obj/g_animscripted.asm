@@ -582,6 +582,223 @@ LAB_8264c880:
   8264C924  90A10184             stw r5,0x184(r1)
   8264C928  90C1018C             stw r6,0x18c(r1)
   8264C92C  90E10194             stw r7,0x194(r1)
+  8264C930  1BE00774             vspltisw128 vr63,0x0
+  8264C934  39610130             addi r11,r1,0x130
+  8264C938  13E059C7             stvx128 vr63,0,r11
+  8264C93C  39410130             addi r10,r1,0x130
+  8264C940  13C050C7             lvx128 vr62,0,r10
+  8264C944  39210090             addi r9,r1,0x90
+  8264C948  13C049C7             stvx128 vr62,0,r9
+  8264C94C  3D000082             lis r8,0x82
+  8264C950  61070011             ori r7,r8,0x11
+  8264C954  90E100D4             stw r7,0xd4(r1)
+  8264C958  80C10174             lwz r6,0x174(r1)
+  8264C95C  80A60230             lwz r5,0x230(r6)
+  8264C960  90A100D8             stw r5,0xd8(r1)
+  8264C964  38810070             addi r4,r1,0x70
+  8264C968  8061018C             lwz r3,0x18c(r1)
+  8264C96C  4BCFCF35             bl 0x823498a0
+  8264C970  38610070             addi r3,r1,0x70
+  8264C974  39630008             addi r11,r3,0x8
+  8264C978  91610148             stw r11,0x148(r1)
+  8264C97C  81410148             lwz r10,0x148(r1)
+  8264C980  C00A0000             lfs f0,0x0(r10)
+  8264C984  3D208201             lis r9,-0x7dff
+  8264C988  C1A9AAEC             lfs f13,-0x5514(r9)
+  8264C98C  ED80682A             fadds f12,f0,f13
+  8264C990  81010148             lwz r8,0x148(r1)
+  8264C994  D1880000             stfs f12,0x0(r8)
+  8264C998  388100F0             addi r4,r1,0xf0
+  8264C99C  8061018C             lwz r3,0x18c(r1)
+  8264C9A0  4BCFCF01             bl 0x823498a0
+  8264C9A4  38C100F0             addi r6,r1,0xf0
+  8264C9A8  38A60008             addi r5,r6,0x8
+  8264C9AC  90A1014C             stw r5,0x14c(r1)
+  8264C9B0  8081014C             lwz r4,0x14c(r1)
+  8264C9B4  C1640000             lfs f11,0x0(r4)
+  8264C9B8  3C608201             lis r3,-0x7dff
+  8264C9BC  C14381A0             lfs f10,-0x7e60(r3)
+  8264C9C0  ED2B5028             fsubs f9,f11,f10
+  8264C9C4  8161014C             lwz r11,0x14c(r1)
+  8264C9C8  D12B0000             stfs f9,0x0(r11)
+  8264C9CC  38610100             addi r3,r1,0x100
+  8264C9D0  481CCE49             bl 0x82819818
+  8264C9D4  39410100             addi r10,r1,0x100
+  8264C9D8  3D200082             lis r9,0x82
+  8264C9DC  61290011             ori r9,r9,0x11
+  8264C9E0  81010174             lwz r8,0x174(r1)
+  8264C9E4  81080000             lwz r8,0x0(r8)
+  8264C9E8  38E100F0             addi r7,r1,0xf0
+  8264C9EC  3CC08212             lis r6,-0x7dee
+  8264C9F0  38C6E8FC             subi r6,r6,0x1704
+  8264C9F4  3CA08212             lis r5,-0x7dee
+  8264C9F8  38A5E8F0             subi r5,r5,0x1710
+  8264C9FC  38810070             addi r4,r1,0x70
+  8264CA00  38610090             addi r3,r1,0x90
+  8264CA04  48281CB5             bl 0x828ce6b8
+  8264CA08  888100BA             lbz r4,0xba(r1)
+  8264CA0C  2F040000             cmpwi cr6,r4,0x0
+  8264CA10  409A0034             bne cr6,0x8264ca44
+  8264CA14  C10100A0             lfs f8,0xa0(r1)
+  8264CA18  3C608200             lis r3,-0x7e00
+  8264CA1C  C0E32170             lfs f7,0x2170(r3)
+  8264CA20  FF083800             fcmpu cr6,f8,f7
+  8264CA24  40980020             bge cr6,0x8264ca44
+  8264CA28  816100D8             lwz r11,0xd8(r1)
+  8264CA2C  38CB0024             addi r6,r11,0x24
+  8264CA30  C02100A0             lfs f1,0xa0(r1)
+  8264CA34  388100F0             addi r4,r1,0xf0
+  8264CA38  38610070             addi r3,r1,0x70
+  8264CA3C  4BCFFE3D             bl 0x8234c878
+  8264CA40  48000050             b 0x8264ca90
+LAB_8264ca44:
+  8264CA44  814100D8             lwz r10,0xd8(r1)
+  8264CA48  392A0024             addi r9,r10,0x24
+  8264CA4C  91210140             stw r9,0x140(r1)
+  8264CA50  8101018C             lwz r8,0x18c(r1)
+  8264CA54  80E10140             lwz r7,0x140(r1)
+  8264CA58  C0C80000             lfs f6,0x0(r8)
+  8264CA5C  D0C70000             stfs f6,0x0(r7)
+  8264CA60  38C00004             li r6,0x4
+  8264CA64  80A1018C             lwz r5,0x18c(r1)
+  8264CA68  38800004             li r4,0x4
+  8264CA6C  80610140             lwz r3,0x140(r1)
+  8264CA70  7CA5342E             lfsx f5,r5,r6
+  8264CA74  7CA3252E             stfsx f5,r3,r4
+  8264CA78  39600008             li r11,0x8
+  8264CA7C  8141018C             lwz r10,0x18c(r1)
+  8264CA80  39200008             li r9,0x8
+  8264CA84  81010140             lwz r8,0x140(r1)
+  8264CA88  7C8A5C2E             lfsx f4,r10,r11
+  8264CA8C  7C884D2E             stfsx f4,r8,r9
+LAB_8264ca90:
+  8264CA90  80E100D8             lwz r7,0xd8(r1)
+  8264CA94  3CC08200             lis r6,-0x7e00
+  8264CA98  C0662174             lfs f3,0x2174(r6)
+  8264CA9C  D0670070             stfs f3,0x70(r7)
+  8264CAA0  38810050             addi r4,r1,0x50
+  8264CAA4  80610194             lwz r3,0x194(r1)
+  8264CAA8  4BCFCDF9             bl 0x823498a0
+  8264CAAC  38A10050             addi r5,r1,0x50
+  8264CAB0  3C808200             lis r4,-0x7e00
+  8264CAB4  C0442174             lfs f2,0x2174(r4)
+  8264CAB8  D0450000             stfs f2,0x0(r5)
+  8264CABC  808100D8             lwz r4,0xd8(r1)
+  8264CAC0  38610050             addi r3,r1,0x50
+  8264CAC4  4830F485             bl 0x8295bf48
+  8264CAC8  39010050             addi r8,r1,0x50
+  8264CACC  38E10060             addi r7,r1,0x60
+  8264CAD0  38C100E0             addi r6,r1,0xe0
+  8264CAD4  80A100D8             lwz r5,0xd8(r1)
+  8264CAD8  80810184             lwz r4,0x184(r1)
+  8264CADC  8061017C             lwz r3,0x17c(r1)
+  8264CAE0  480001A1             bl 0x8264cc80
+  8264CAE4  386100E0             addi r3,r1,0xe0
+  8264CAE8  4BCFD4E9             bl 0x82349fd0
+  8264CAEC  D02100D0             stfs f1,0xd0(r1)
+  8264CAF0  38810070             addi r4,r1,0x70
+  8264CAF4  38610060             addi r3,r1,0x60
+  8264CAF8  4BCFCDA9             bl 0x823498a0
+  8264CAFC  39610070             addi r11,r1,0x70
+  8264CB00  394B0008             addi r10,r11,0x8
+  8264CB04  91410150             stw r10,0x150(r1)
+  8264CB08  C02100D0             lfs f1,0xd0(r1)
+  8264CB0C  3D208200             lis r9,-0x7e00
+  8264CB10  C0092FC8             lfs f0,0x2fc8(r9)
+  8264CB14  EDA1002A             fadds f13,f1,f0
+  8264CB18  81010150             lwz r8,0x150(r1)
+  8264CB1C  C1880000             lfs f12,0x0(r8)
+  8264CB20  ED6C682A             fadds f11,f12,f13
+  8264CB24  80E10150             lwz r7,0x150(r1)
+  8264CB28  D1670000             stfs f11,0x0(r7)
+  8264CB2C  388100F0             addi r4,r1,0xf0
+  8264CB30  38610060             addi r3,r1,0x60
+  8264CB34  4BCFCD6D             bl 0x823498a0
+  8264CB38  38A100F0             addi r5,r1,0xf0
+  8264CB3C  38850008             addi r4,r5,0x8
+  8264CB40  90810154             stw r4,0x154(r1)
+  8264CB44  C14100D0             lfs f10,0xd0(r1)
+  8264CB48  3C608200             lis r3,-0x7e00
+  8264CB4C  C1232FC8             lfs f9,0x2fc8(r3)
+  8264CB50  ED0A482A             fadds f8,f10,f9
+  8264CB54  81610154             lwz r11,0x154(r1)
+  8264CB58  C0EB0000             lfs f7,0x0(r11)
+  8264CB5C  ECC74028             fsubs f6,f7,f8
+  8264CB60  81410154             lwz r10,0x154(r1)
+  8264CB64  D0CA0000             stfs f6,0x0(r10)
+  8264CB68  39410100             addi r10,r1,0x100
+  8264CB6C  3D200082             lis r9,0x82
+  8264CB70  61290011             ori r9,r9,0x11
+  8264CB74  81010174             lwz r8,0x174(r1)
+  8264CB78  81080000             lwz r8,0x0(r8)
+  8264CB7C  38E100F0             addi r7,r1,0xf0
+  8264CB80  3CC08212             lis r6,-0x7dee
+  8264CB84  38C6E8FC             subi r6,r6,0x1704
+  8264CB88  3CA08212             lis r5,-0x7dee
+  8264CB8C  38A5E8F0             subi r5,r5,0x1710
+  8264CB90  38810070             addi r4,r1,0x70
+  8264CB94  38610090             addi r3,r1,0x90
+  8264CB98  48281B21             bl 0x828ce6b8
+  8264CB9C  888100BA             lbz r4,0xba(r1)
+  8264CBA0  2F040000             cmpwi cr6,r4,0x0
+  8264CBA4  409A0068             bne cr6,0x8264cc0c
+  8264CBA8  C0A100A0             lfs f5,0xa0(r1)
+  8264CBAC  3C608200             lis r3,-0x7e00
+  8264CBB0  C0832170             lfs f4,0x2170(r3)
+  8264CBB4  FF052000             fcmpu cr6,f5,f4
+  8264CBB8  40980054             bge cr6,0x8264cc0c
+  8264CBBC  38C10080             addi r6,r1,0x80
+  8264CBC0  C02100A0             lfs f1,0xa0(r1)
+  8264CBC4  388100F0             addi r4,r1,0xf0
+  8264CBC8  38610070             addi r3,r1,0x70
+  8264CBCC  4BCFFCAD             bl 0x8234c878
+  8264CBD0  39200000             li r9,0x0
+  8264CBD4  816100D8             lwz r11,0xd8(r1)
+  8264CBD8  390B0078             addi r8,r11,0x78
+  8264CBDC  814100D8             lwz r10,0xd8(r1)
+  8264CBE0  38EA0074             addi r7,r10,0x74
+  8264CBE4  38C00004             li r6,0x4
+  8264CBE8  38A10050             addi r5,r1,0x50
+  8264CBEC  7C25342E             lfsx f1,r5,r6
+  8264CBF0  38A10080             addi r5,r1,0x80
+  8264CBF4  3C800082             lis r4,0x82
+  8264CBF8  60840011             ori r4,r4,0x11
+  8264CBFC  80610174             lwz r3,0x174(r1)
+  8264CC00  80630000             lwz r3,0x0(r3)
+  8264CC04  4854D425             bl 0x82b9a028
+  8264CC08  48000024             b 0x8264cc2c
+LAB_8264cc0c:
+  8264CC0C  816100D8             lwz r11,0xd8(r1)
+  8264CC10  3D408200             lis r10,-0x7e00
+  8264CC14  C06A2174             lfs f3,0x2174(r10)
+  8264CC18  D06B0074             stfs f3,0x74(r11)
+  8264CC1C  812100D8             lwz r9,0xd8(r1)
+  8264CC20  3D008200             lis r8,-0x7e00
+  8264CC24  C0482174             lfs f2,0x2174(r8)
+  8264CC28  D0490078             stfs f2,0x78(r9)
+LAB_8264cc2c:
+  8264CC2C  80810184             lwz r4,0x184(r1)
+  8264CC30  8061017C             lwz r3,0x17c(r1)
+  8264CC34  483AAFCD             bl 0x829f7c00
+  8264CC38  3CE08200             lis r7,-0x7e00
+  8264CC3C  C0072170             lfs f0,0x2170(r7)
+  8264CC40  FF010000             fcmpu cr6,f1,f0
+  8264CC44  40980018             bge cr6,0x8264cc5c
+  8264CC48  80C100D8             lwz r6,0xd8(r1)
+  8264CC4C  3CA08200             lis r5,-0x7e00
+  8264CC50  C1A5145C             lfs f13,0x145c(r5)
+  8264CC54  D1A6007C             stfs f13,0x7c(r6)
+  8264CC58  48000014             b 0x8264cc6c
+LAB_8264cc5c:
+  8264CC5C  808100D8             lwz r4,0xd8(r1)
+  8264CC60  3C608200             lis r3,-0x7e00
+  8264CC64  C1832174             lfs f12,0x2174(r3)
+  8264CC68  D184007C             stfs f12,0x7c(r4)
+LAB_8264cc6c:
+  8264CC6C  38210160             addi r1,r1,0x160
+  8264CC70  8181FFF8             lwz r12,-0x8(r1)
+  8264CC74  7D8803A6             mtspr LR,r12
+  8264CC78  4E800020             blr
 
 ; 8264CC80  ?GetDeltaOriginAndAngles@@YAXPBUXAnim_s@@IQBTvec3_t@@AAT2@22@Z  (line unknown)
   8264CC80  7D8802A6             mfspr r12,LR
@@ -813,7 +1030,7 @@ LAB_8264cfc4:
   8264CFCC  7D8803A6             mtspr LR,r12
   8264CFD0  4E800020             blr
 
-; 8264CFD8  G_ReduceAnglesError  (line unknown)
+; 8264CFD8  ?G_ReduceAnglesError@@YAXAATvec3_t@@0ABT1@HH@Z  (line unknown)
   8264CFD8  7D8802A6             mfspr r12,LR
   8264CFDC  9181FFF8             stw r12,-0x8(r1)
   8264CFE0  9421FFA0             stwu r1,-0x60(r1)
@@ -949,7 +1166,7 @@ LAB_8264d1c4:
   8264D1CC  7D8803A6             mtspr LR,r12
   8264D1D0  4E800020             blr
 
-; 8264D1D8  G_Animscripted_Think  (line unknown)
+; 8264D1D8  ?G_Animscripted_Think@@YAXPAUgentity_t@@@Z  (line unknown)
   8264D1D8  7D8802A6             mfspr r12,LR
   8264D1DC  9181FFF8             stw r12,-0x8(r1)
   8264D1E0  FBE1FFF0             std r31,-0x10(r1)
@@ -1182,7 +1399,7 @@ LAB_8264d530:
   8264D53C  EBE1FFF0             ld r31,-0x10(r1)
   8264D540  4E800020             blr
 
-; 8264D548  G_AnimScripted_Think_DeathPlant  (line unknown)
+; 8264D548  ?G_AnimScripted_Think_DeathPlant@@YAXPAUgentity_t@@PAUXAnimTree_s@@AATvec3_t@@2@Z  (line unknown)
   8264D548  7D8802A6             mfspr r12,LR
   8264D54C  9181FFF8             stw r12,-0x8(r1)
   8264D550  9421FED0             stwu r1,-0x130(r1)
@@ -1190,6 +1407,155 @@ LAB_8264d530:
   8264D558  9081014C             stw r4,0x14c(r1)
   8264D55C  90A10154             stw r5,0x154(r1)
   8264D560  90C1015C             stw r6,0x15c(r1)
+  8264D564  1BE00774             vspltisw128 vr63,0x0
+  8264D568  39610100             addi r11,r1,0x100
+  8264D56C  13E059C7             stvx128 vr63,0,r11
+  8264D570  39410100             addi r10,r1,0x100
+  8264D574  13C050C7             lvx128 vr62,0,r10
+  8264D578  39210070             addi r9,r1,0x70
+  8264D57C  13C049C7             stvx128 vr62,0,r9
+  8264D580  3D000082             lis r8,0x82
+  8264D584  61070011             ori r7,r8,0x11
+  8264D588  90E100B0             stw r7,0xb0(r1)
+  8264D58C  80C10144             lwz r6,0x144(r1)
+  8264D590  80A60230             lwz r5,0x230(r6)
+  8264D594  90A100B4             stw r5,0xb4(r1)
+  8264D598  38810050             addi r4,r1,0x50
+  8264D59C  80610154             lwz r3,0x154(r1)
+  8264D5A0  4BCFC301             bl 0x823498a0
+  8264D5A4  38610050             addi r3,r1,0x50
+  8264D5A8  39630008             addi r11,r3,0x8
+  8264D5AC  91610110             stw r11,0x110(r1)
+  8264D5B0  814100B4             lwz r10,0xb4(r1)
+  8264D5B4  C00A0070             lfs f0,0x70(r10)
+  8264D5B8  3D208201             lis r9,-0x7dff
+  8264D5BC  C1A981A0             lfs f13,-0x7e60(r9)
+  8264D5C0  ED80682A             fadds f12,f0,f13
+  8264D5C4  81010110             lwz r8,0x110(r1)
+  8264D5C8  C1680000             lfs f11,0x0(r8)
+  8264D5CC  ED4B602A             fadds f10,f11,f12
+  8264D5D0  80E10110             lwz r7,0x110(r1)
+  8264D5D4  D1470000             stfs f10,0x0(r7)
+  8264D5D8  388100B8             addi r4,r1,0xb8
+  8264D5DC  80610154             lwz r3,0x154(r1)
+  8264D5E0  4BCFC2C1             bl 0x823498a0
+  8264D5E4  38A100B8             addi r5,r1,0xb8
+  8264D5E8  38850008             addi r4,r5,0x8
+  8264D5EC  90810114             stw r4,0x114(r1)
+  8264D5F0  806100B4             lwz r3,0xb4(r1)
+  8264D5F4  C1230070             lfs f9,0x70(r3)
+  8264D5F8  3D608201             lis r11,-0x7dff
+  8264D5FC  C10B81A0             lfs f8,-0x7e60(r11)
+  8264D600  ECE94028             fsubs f7,f9,f8
+  8264D604  81410114             lwz r10,0x114(r1)
+  8264D608  C0CA0000             lfs f6,0x0(r10)
+  8264D60C  ECA6382A             fadds f5,f6,f7
+  8264D610  81210114             lwz r9,0x114(r1)
+  8264D614  D0A90000             stfs f5,0x0(r9)
+  8264D618  386100D0             addi r3,r1,0xd0
+  8264D61C  481CC1FD             bl 0x82819818
+  8264D620  394100D0             addi r10,r1,0xd0
+  8264D624  3D000082             lis r8,0x82
+  8264D628  61090011             ori r9,r8,0x11
+  8264D62C  80E10144             lwz r7,0x144(r1)
+  8264D630  81070000             lwz r8,0x0(r7)
+  8264D634  38E100B8             addi r7,r1,0xb8
+  8264D638  3CC08212             lis r6,-0x7dee
+  8264D63C  38C6E8FC             subi r6,r6,0x1704
+  8264D640  3CA08212             lis r5,-0x7dee
+  8264D644  38A5E8F0             subi r5,r5,0x1710
+  8264D648  38810050             addi r4,r1,0x50
+  8264D64C  38610070             addi r3,r1,0x70
+  8264D650  48281069             bl 0x828ce6b8
+  8264D654  8881009A             lbz r4,0x9a(r1)
+  8264D658  2F040000             cmpwi cr6,r4,0x0
+  8264D65C  409A005C             bne cr6,0x8264d6b8
+  8264D660  C0810080             lfs f4,0x80(r1)
+  8264D664  3C608200             lis r3,-0x7e00
+  8264D668  C0632170             lfs f3,0x2170(r3)
+  8264D66C  FF041800             fcmpu cr6,f4,f3
+  8264D670  40980048             bge cr6,0x8264d6b8
+  8264D674  38C10060             addi r6,r1,0x60
+  8264D678  C0210080             lfs f1,0x80(r1)
+  8264D67C  388100B8             addi r4,r1,0xb8
+  8264D680  38610050             addi r3,r1,0x50
+  8264D684  4BCFF1F5             bl 0x8234c878
+  8264D688  39600008             li r11,0x8
+  8264D68C  39410060             addi r10,r1,0x60
+  8264D690  39200008             li r9,0x8
+  8264D694  81010154             lwz r8,0x154(r1)
+  8264D698  7C4A5C2E             lfsx f2,r10,r11
+  8264D69C  7C284C2E             lfsx f1,r8,r9
+  8264D6A0  EC020828             fsubs f0,f2,f1
+  8264D6A4  80E100B4             lwz r7,0xb4(r1)
+  8264D6A8  D0070070             stfs f0,0x70(r7)
+  8264D6AC  80810154             lwz r4,0x154(r1)
+  8264D6B0  38610060             addi r3,r1,0x60
+  8264D6B4  4BCFC1ED             bl 0x823498a0
+LAB_8264d6b8:
+  8264D6B8  80C100B4             lwz r6,0xb4(r1)
+  8264D6BC  C1A6007C             lfs f13,0x7c(r6)
+  8264D6C0  3CA08200             lis r5,-0x7e00
+  8264D6C4  C1852174             lfs f12,0x2174(r5)
+  8264D6C8  FF0D6000             fcmpu cr6,f13,f12
+  8264D6CC  4098001C             bge cr6,0x8264d6e8
+  8264D6D0  808100B4             lwz r4,0xb4(r1)
+  8264D6D4  A0840060             lhz r4,0x60(r4)
+  8264D6D8  8061014C             lwz r3,0x14c(r1)
+  8264D6DC  483AAC35             bl 0x829f8310
+  8264D6E0  D021005C             stfs f1,0x5c(r1)
+  8264D6E4  48000054             b 0x8264d738
+LAB_8264d6e8:
+  8264D6E8  806100B4             lwz r3,0xb4(r1)
+  8264D6EC  C163007C             lfs f11,0x7c(r3)
+  8264D6F0  3D608200             lis r11,-0x7e00
+  8264D6F4  C14B1364             lfs f10,0x1364(r11)
+  8264D6F8  ED2B502A             fadds f9,f11,f10
+  8264D6FC  814100B4             lwz r10,0xb4(r1)
+  8264D700  D12A007C             stfs f9,0x7c(r10)
+  8264D704  812100B4             lwz r9,0xb4(r1)
+  8264D708  C109007C             lfs f8,0x7c(r9)
+  8264D70C  3D008200             lis r8,-0x7e00
+  8264D710  C0E82170             lfs f7,0x2170(r8)
+  8264D714  FF083800             fcmpu cr6,f8,f7
+  8264D718  40990014             ble cr6,0x8264d72c
+  8264D71C  80E100B4             lwz r7,0xb4(r1)
+  8264D720  3CC08200             lis r6,-0x7e00
+  8264D724  C0C62170             lfs f6,0x2170(r6)
+  8264D728  D0C7007C             stfs f6,0x7c(r7)
+LAB_8264d72c:
+  8264D72C  80A100B4             lwz r5,0xb4(r1)
+  8264D730  C0A5007C             lfs f5,0x7c(r5)
+  8264D734  D0A1005C             stfs f5,0x5c(r1)
+LAB_8264d738:
+  8264D738  8061015C             lwz r3,0x15c(r1)
+  8264D73C  39630000             addi r11,r3,0x0
+  8264D740  91610118             stw r11,0x118(r1)
+  8264D744  814100B4             lwz r10,0xb4(r1)
+  8264D748  C08A0074             lfs f4,0x74(r10)
+  8264D74C  C061005C             lfs f3,0x5c(r1)
+  8264D750  EC4400F2             fmuls f2,f4,f3
+  8264D754  81210118             lwz r9,0x118(r1)
+  8264D758  C0290000             lfs f1,0x0(r9)
+  8264D75C  EC01102A             fadds f0,f1,f2
+  8264D760  81010118             lwz r8,0x118(r1)
+  8264D764  D0080000             stfs f0,0x0(r8)
+  8264D768  80C1015C             lwz r6,0x15c(r1)
+  8264D76C  38A60008             addi r5,r6,0x8
+  8264D770  90A1011C             stw r5,0x11c(r1)
+  8264D774  808100B4             lwz r4,0xb4(r1)
+  8264D778  C1A40078             lfs f13,0x78(r4)
+  8264D77C  C181005C             lfs f12,0x5c(r1)
+  8264D780  ED6D0332             fmuls f11,f13,f12
+  8264D784  8061011C             lwz r3,0x11c(r1)
+  8264D788  C1430000             lfs f10,0x0(r3)
+  8264D78C  ED2A582A             fadds f9,f10,f11
+  8264D790  8161011C             lwz r11,0x11c(r1)
+  8264D794  D12B0000             stfs f9,0x0(r11)
+  8264D798  38210130             addi r1,r1,0x130
+  8264D79C  8181FFF8             lwz r12,-0x8(r1)
+  8264D7A0  7D8803A6             mtspr LR,r12
+  8264D7A4  4E800020             blr
 
 ; 8264D7A8  ?G_AnimScripted_UpdateEntityOriginAndAngles@@YAXPAUgentity_t@@ABTvec3_t@@1@Z  (line unknown)
   8264D7A8  7D8802A6             mfspr r12,LR

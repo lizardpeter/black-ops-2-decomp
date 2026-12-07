@@ -5,7 +5,431 @@
 void _auSubframeRecon_xWMA__YAHPAUCAudioObject_1__Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  double dVar1;
+  double dVar2;
+  undefined4 uVar3;
+  undefined4 uVar4;
+  float fVar5;
+  float fVar6;
+  float fVar7;
+  float fVar8;
+  float fVar9;
+  float fVar10;
+  float fVar11;
+  float fVar12;
+  float fVar13;
+  float fVar14;
+  float fVar15;
+  undefined4 uVar16;
+  ushort uVar17;
+  ushort uVar18;
+  undefined4 *puVar19;
+  int iVar20;
+  int iVar21;
+  int iVar22;
+  int iVar23;
+  int iVar24;
+  undefined8 in_r0;
+  int iVar26;
+  ulonglong uVar25;
+  int iVar27;
+  uint uVar28;
+  longlong lVar29;
+  ulonglong uVar30;
+  uint uVar31;
+  longlong lVar32;
+  longlong lVar33;
+  longlong lVar34;
+  float *pfVar36;
+  ulonglong uVar35;
+  int iVar37;
+  float *pfVar38;
+  int iVar39;
+  undefined4 *puVar41;
+  longlong lVar40;
+  float *pfVar42;
+  longlong lVar43;
+  float *pfVar44;
+  short sVar45;
+  bool bVar46;
+  double dVar47;
+  double dVar48;
+  double dVar49;
+  double dVar50;
+  double dVar51;
+  double dVar52;
+  double dVar53;
+  short local_90;
+  short local_8e;
+  short local_8c;
+  short local_8a [69];
+  
   __savegprlr_26();
+  iVar26 = __savefpr_23();
+  if (*(short *)(iVar26 + 0x244) == 2) {
+    iVar39 = **(short **)(iVar26 + 0x248) * 0x6f0 + *(int *)(iVar26 + 0x140);
+    uVar17 = *(ushort *)(iVar39 + 0x7a);
+    iVar37 = (*(short **)(iVar26 + 0x248))[1] * 0x6f0 + *(int *)(iVar26 + 0x140);
+    if ((*(int *)(iVar26 + 0x3c) < 3) || (uVar17 == *(ushort *)(iVar37 + 0x7a))) {
+      uVar18 = *(ushort *)(iVar39 + 0x7c);
+      dVar51 = (double)*(float *)(iVar39 + 0x48);
+      dVar53 = (double)*(float *)(iVar39 + 0x4c);
+      dVar50 = (double)*(float *)(iVar39 + 0x50);
+      dVar49 = (double)*(float *)(iVar39 + 0x54);
+      dVar52 = (double)*(float *)(iVar39 + 0x58);
+      _prvCalcQ3Q4_xWMA__YAXPAUCAudioObject_1_JFFJPAF1_Z
+                (iVar26,0,uVar17,uVar18,(longlong)(short)uVar17,&local_8c,local_8a);
+      _prvCalcQ1Q2_xWMA__YAXPAUCAudioObject_1_JFFPAF1_Z(iVar26,1,uVar17,uVar18,&local_90,&local_8e);
+      lVar32 = (longlong)(short)uVar18;
+      iVar26 = *(int *)(iVar39 + 0x38);
+      lVar34 = 0;
+      puVar19 = *(undefined4 **)(iVar37 + 0x38);
+      uVar25 = (longlong)((int)(short)uVar18 >> 1) +
+               (ulonglong)((short)uVar18 < 0 && (uVar18 & 1) != 0);
+      if (0 < (longlong)uVar25) {
+        lVar29 = ((uVar25 - 1 & 0xffffffff) >> 2) + 1;
+        puVar41 = puVar19;
+        do {
+          uVar30 = lVar32 - lVar34;
+          uVar16 = *(undefined4 *)((iVar26 - (int)puVar19) + (int)puVar41);
+          uVar3 = *puVar41;
+          lVar34 = lVar34 + 4;
+          iVar27 = (int)((uVar30 & 0x3fffffff) << 2);
+          uVar4 = *(undefined4 *)((int)puVar19 + iVar27 + -4);
+          *(undefined4 *)((iVar26 - (int)puVar19) + (int)puVar41) =
+               *(undefined4 *)(iVar27 + iVar26 + -4);
+          *puVar41 = uVar4;
+          puVar41 = puVar41 + 4;
+          *(undefined4 *)(iVar27 + iVar26 + -4) = uVar16;
+          *(undefined4 *)((int)puVar19 + iVar27 + -4) = uVar3;
+          lVar29 = lVar29 + -1;
+        } while (lVar29 != 0);
+      }
+      lVar34 = 1;
+      iVar27 = (int)uVar25;
+      if (1 < iVar27) {
+        puVar41 = puVar19 + 1;
+        lVar29 = ((uVar25 - 2 & 0xffffffff) >> 2) + 1;
+        do {
+          uVar30 = lVar32 - lVar34;
+          uVar16 = *(undefined4 *)((int)puVar41 + (iVar26 - (int)puVar19));
+          uVar3 = *puVar41;
+          lVar34 = lVar34 + 4;
+          iVar20 = (int)((uVar30 & 0x3fffffff) << 2);
+          uVar4 = *(undefined4 *)((int)puVar19 + iVar20 + -4);
+          *(undefined4 *)((int)puVar41 + (iVar26 - (int)puVar19)) =
+               *(undefined4 *)(iVar20 + iVar26 + -4);
+          *puVar41 = uVar4;
+          puVar41 = puVar41 + 4;
+          *(undefined4 *)(iVar20 + iVar26 + -4) = uVar16;
+          *(undefined4 *)((int)puVar19 + iVar20 + -4) = uVar3;
+          lVar29 = lVar29 + -1;
+        } while (lVar29 != 0);
+      }
+      lVar34 = 2;
+      if (2 < iVar27) {
+        puVar41 = puVar19 + 2;
+        lVar29 = ((uVar25 - 3 & 0xffffffff) >> 2) + 1;
+        do {
+          uVar30 = lVar32 - lVar34;
+          uVar16 = *(undefined4 *)((int)puVar41 + (iVar26 - (int)puVar19));
+          uVar3 = *puVar41;
+          lVar34 = lVar34 + 4;
+          iVar20 = (int)((uVar30 & 0x3fffffff) << 2);
+          uVar4 = *(undefined4 *)((int)puVar19 + iVar20 + -4);
+          *(undefined4 *)((int)puVar41 + (iVar26 - (int)puVar19)) =
+               *(undefined4 *)(iVar20 + iVar26 + -4);
+          *puVar41 = uVar4;
+          puVar41 = puVar41 + 4;
+          *(undefined4 *)(iVar20 + iVar26 + -4) = uVar16;
+          *(undefined4 *)((int)puVar19 + iVar20 + -4) = uVar3;
+          lVar29 = lVar29 + -1;
+        } while (lVar29 != 0);
+      }
+      lVar34 = 3;
+      if (3 < iVar27) {
+        puVar41 = puVar19 + 3;
+        lVar29 = ((uVar25 - 4 & 0xffffffff) >> 2) + 1;
+        do {
+          uVar30 = lVar32 - lVar34;
+          uVar16 = *(undefined4 *)((int)puVar41 + (iVar26 - (int)puVar19));
+          uVar3 = *puVar41;
+          lVar34 = lVar34 + 4;
+          iVar27 = (int)((uVar30 & 0x3fffffff) << 2);
+          uVar4 = *(undefined4 *)((int)puVar19 + iVar27 + -4);
+          *(undefined4 *)((int)puVar41 + (iVar26 - (int)puVar19)) =
+               *(undefined4 *)(iVar27 + iVar26 + -4);
+          *puVar41 = uVar4;
+          puVar41 = puVar41 + 4;
+          *(undefined4 *)(iVar27 + iVar26 + -4) = uVar16;
+          *(undefined4 *)((int)puVar19 + iVar27 + -4) = uVar3;
+          lVar29 = lVar29 + -1;
+        } while (lVar29 != 0);
+      }
+      lVar34 = (uVar25 & 0x3fffffff) * 4;
+      uVar25 = (longlong)((int)(short)uVar17 >> 1) +
+               (ulonglong)((short)uVar17 < 0 && (uVar17 & 1) != 0) & 0x3fffffff;
+      lVar40 = (ulonglong)*(uint *)(iVar39 + 0x38) + uVar25 * -4;
+      lVar43 = lVar34 + (ulonglong)*(uint *)(iVar39 + 0x38) + -4;
+      lVar34 = (ulonglong)*(uint *)(iVar37 + 0x38) + lVar34 + -4;
+      lVar29 = (ulonglong)*(uint *)(iVar37 + 0x38) + uVar25 * -4;
+      if ((int)(short)uVar17 < (int)(short)uVar18) {
+        uVar31 = (int)local_8e - (int)local_90;
+        lVar32 = (local_8e - lVar32 & 0x3fffffffU) * 4;
+        bVar46 = (int)uVar31 < 0 && (uVar31 & 1) != 0;
+        uVar28 = (int)local_8a[0] - (int)local_8c;
+        lVar43 = lVar32 + lVar43;
+        lVar34 = lVar32 + lVar34;
+      }
+      else {
+        uVar31 = (int)local_8e - (int)local_90;
+        uVar28 = (int)local_8a[0] - (int)local_8c;
+        bVar46 = (int)uVar31 < 0 && (uVar31 & 1) != 0;
+        lVar32 = ((longlong)local_8c - (longlong)(short)uVar17 & 0x3fffffffU) * 4;
+        lVar40 = lVar32 + lVar40;
+        lVar29 = lVar32 + lVar29;
+      }
+      iVar37 = (int)lVar34;
+      iVar26 = (int)lVar29;
+      lVar32 = (longlong)((int)uVar31 >> 1) + (ulonglong)bVar46;
+      iVar39 = (int)lVar32;
+      if (iVar39 != ((int)uVar28 >> 1) + (uint)((int)uVar28 < 0 && (uVar28 & 1) != 0)) {
+        trapWord(0x1f,in_r0,0x19);
+      }
+      lVar33 = 0;
+      if (3 < iVar39) {
+        do {
+          pfVar38 = (float *)lVar29;
+          fVar5 = *pfVar38;
+          pfVar36 = (float *)lVar34;
+          fVar6 = *pfVar36;
+          pfVar42 = (float *)lVar43;
+          fVar7 = pfVar42[-1];
+          dVar49 = -(double)(float)(dVar52 * dVar51 - dVar49);
+          pfVar44 = (float *)lVar40;
+          fVar8 = pfVar44[1];
+          dVar50 = (double)(float)(dVar52 * dVar53 + dVar50);
+          fVar9 = *pfVar44;
+          fVar10 = *pfVar42;
+          fVar11 = pfVar42[-2];
+          fVar12 = pfVar44[2];
+          lVar33 = lVar33 + 4;
+          fVar13 = pfVar44[3];
+          fVar14 = pfVar42[-3];
+          *pfVar38 = (float)(-dVar51 * (double)fVar6 + (double)(float)((double)fVar5 * dVar53));
+          fVar15 = pfVar36[-1];
+          *pfVar36 = (float)((double)fVar5 * dVar51 + (double)(float)((double)fVar6 * dVar53));
+          fVar5 = pfVar38[1];
+          pfVar42[-1] = (float)(dVar50 * (double)fVar8 + (double)(float)(dVar49 * (double)fVar7));
+          *pfVar44 = (float)(-dVar51 * (double)fVar10 + (double)(float)((double)fVar9 * dVar53));
+          *pfVar42 = (float)((double)fVar9 * dVar51 + (double)(float)((double)fVar10 * dVar53));
+          pfVar38[1] = (float)(-dVar50 * (double)fVar15 + (double)(float)(dVar49 * (double)fVar5));
+          pfVar36[-1] = (float)(dVar50 * (double)fVar5 + (double)(float)(dVar49 * (double)fVar15));
+          fVar5 = pfVar38[2];
+          dVar51 = (double)(float)(dVar49 * dVar52 + dVar51);
+          fVar6 = pfVar36[-2];
+          dVar53 = -(double)(float)(dVar52 * dVar50 - dVar53);
+          pfVar44[1] = (float)(-dVar50 * (double)fVar7 + (double)(float)(dVar49 * (double)fVar8));
+          pfVar42[-2] = (float)(dVar51 * (double)fVar12 + (double)(float)(dVar53 * (double)fVar11));
+          dVar50 = (double)(float)(dVar53 * dVar52 + dVar50);
+          dVar49 = -(double)(float)(dVar52 * dVar51 - dVar49);
+          pfVar38[2] = (float)(-dVar51 * (double)fVar6 + (double)(float)(dVar53 * (double)fVar5));
+          fVar7 = pfVar36[-3];
+          pfVar36[-2] = (float)(dVar51 * (double)fVar5 + (double)(float)(dVar53 * (double)fVar6));
+          fVar5 = pfVar38[3];
+          pfVar44[2] = (float)(-dVar51 * (double)fVar11 + (double)(float)(dVar53 * (double)fVar12));
+          pfVar44[3] = (float)(-dVar50 * (double)fVar14 + (double)(float)(dVar49 * (double)fVar13));
+          pfVar38[3] = (float)(-dVar50 * (double)fVar7 + (double)(float)(dVar49 * (double)fVar5));
+          pfVar42[-3] = (float)(dVar50 * (double)fVar13 + (double)(float)(dVar49 * (double)fVar14));
+          dVar51 = (double)(float)(dVar49 * dVar52 + dVar51);
+          pfVar36[-3] = (float)(dVar50 * (double)fVar5 + (double)(float)(dVar49 * (double)fVar7));
+          lVar43 = lVar43 + -0x10;
+          dVar53 = -(double)(float)(dVar52 * dVar50 - dVar53);
+          lVar40 = lVar40 + 0x10;
+          lVar29 = lVar29 + 0x10;
+          iVar26 = (int)lVar29;
+          lVar34 = lVar34 + -0x10;
+          iVar37 = (int)lVar34;
+        } while ((int)lVar33 < iVar39 + -3);
+      }
+      if ((int)lVar33 < iVar39) {
+        lVar32 = lVar32 - lVar33;
+        iVar26 = iVar26 - (int)lVar40;
+        iVar37 = iVar37 - (int)lVar43;
+        do {
+          pfVar42 = (float *)lVar40;
+          dVar48 = (double)*(float *)(iVar26 + (int)pfVar42);
+          pfVar44 = (float *)lVar43;
+          dVar47 = (double)*(float *)(iVar37 + (int)pfVar44);
+          fVar5 = *pfVar44;
+          fVar6 = *pfVar42;
+          dVar1 = dVar52 * dVar53 + dVar50;
+          dVar2 = dVar52 * dVar51 - dVar49;
+          *(float *)(iVar26 + (int)pfVar42) =
+               (float)(-dVar51 * dVar47 + (double)(float)(dVar48 * dVar53));
+          *(float *)(iVar37 + (int)pfVar44) =
+               (float)(dVar48 * dVar51 + (double)(float)(dVar47 * dVar53));
+          *pfVar44 = (float)((double)fVar6 * dVar51 + (double)(float)((double)fVar5 * dVar53));
+          *pfVar42 = (float)(-dVar51 * (double)fVar5 + (double)(float)((double)fVar6 * dVar53));
+          lVar43 = lVar43 + -4;
+          lVar40 = lVar40 + 4;
+          lVar32 = lVar32 + -1;
+          dVar49 = dVar53;
+          dVar50 = dVar51;
+          dVar51 = (double)(float)dVar1;
+          dVar53 = -(double)(float)dVar2;
+        } while (lVar32 != 0);
+        __restfpr_23(0);
+        __restgprlr_26();
+        return;
+      }
+      goto LAB_830fee20;
+    }
+  }
+  if (0 < *(short *)(iVar26 + 0x244)) {
+    iVar39 = 0;
+    iVar37 = 0;
+    do {
+      iVar27 = *(short *)(iVar37 + *(int *)(iVar26 + 0x248)) * 0x6f0 + *(int *)(iVar26 + 0x140);
+      uVar17 = *(ushort *)(iVar27 + 0x7a);
+      dVar53 = (double)*(float *)(iVar27 + 0x48);
+      uVar18 = *(ushort *)(iVar27 + 0x7c);
+      dVar51 = (double)*(float *)(iVar27 + 0x4c);
+      dVar50 = (double)*(float *)(iVar27 + 0x50);
+      dVar49 = (double)*(float *)(iVar27 + 0x54);
+      dVar52 = (double)*(float *)(iVar27 + 0x58);
+      _prvCalcQ3Q4_xWMA__YAXPAUCAudioObject_1_JFFJPAF1_Z
+                (iVar26,0,uVar17,uVar18,(longlong)(short)uVar17,&local_8c,local_8a);
+      _prvCalcQ1Q2_xWMA__YAXPAUCAudioObject_1_JFFPAF1_Z(iVar26,1,uVar17,uVar18,&local_90,&local_8e);
+      lVar32 = (longlong)(short)uVar18;
+      uVar31 = *(uint *)(iVar27 + 0x38);
+      uVar25 = 0;
+      uVar30 = (longlong)((int)(short)uVar18 >> 1) +
+               (ulonglong)((short)uVar18 < 0 && (uVar18 & 1) != 0);
+      iVar37 = (int)uVar30;
+      if (3 < iVar37) {
+        lVar34 = (ulonglong)uVar31 - 4;
+        do {
+          uVar35 = lVar32 - uVar25;
+          iVar20 = (int)lVar34;
+          uVar3 = *(undefined4 *)(iVar20 + 4);
+          uVar25 = uVar25 + 4;
+          iVar21 = (int)((uVar35 & 0xffffffff) << 2) + uVar31;
+          iVar22 = (int)((uVar35 - 2 & 0xffffffff) << 2);
+          iVar23 = (int)((uVar35 - 3 & 0xffffffff) << 2);
+          iVar24 = (int)((uVar35 - 4 & 0xffffffff) << 2);
+          *(undefined4 *)(iVar20 + 4) = *(undefined4 *)(iVar21 + -4);
+          *(undefined4 *)(iVar21 + -4) = uVar3;
+          uVar3 = *(undefined4 *)(iVar20 + 8);
+          *(undefined4 *)(iVar20 + 8) = *(undefined4 *)(iVar22 + uVar31);
+          *(undefined4 *)(iVar22 + uVar31) = uVar3;
+          uVar3 = *(undefined4 *)(iVar20 + 0xc);
+          *(undefined4 *)(iVar20 + 0xc) = *(undefined4 *)(iVar23 + uVar31);
+          *(undefined4 *)(iVar23 + uVar31) = uVar3;
+          uVar3 = *(undefined4 *)(iVar20 + 0x10);
+          lVar34 = lVar34 + 0x10;
+          *(undefined4 *)lVar34 = *(undefined4 *)(iVar24 + uVar31);
+          *(undefined4 *)(iVar24 + uVar31) = uVar3;
+        } while ((int)uVar25 < iVar37 + -3);
+      }
+      if ((int)uVar25 < iVar37) {
+        lVar29 = uVar30 - uVar25;
+        lVar34 = (uVar25 & 0x3fffffff) * 4 + (ulonglong)uVar31 + -4;
+        do {
+          lVar40 = lVar32 - uVar25;
+          uVar3 = *(undefined4 *)((int)lVar34 + 4);
+          uVar25 = uVar25 + 1;
+          iVar37 = (int)((lVar40 - 1U & 0xffffffff) << 2);
+          lVar34 = lVar34 + 4;
+          *(undefined4 *)lVar34 = *(undefined4 *)(iVar37 + uVar31);
+          *(undefined4 *)(iVar37 + uVar31) = uVar3;
+          lVar29 = lVar29 + -1;
+        } while (lVar29 != 0);
+      }
+      lVar29 = (uVar30 & 0x3fffffff) * 4 + (ulonglong)*(uint *)(iVar27 + 0x38) + -4;
+      lVar34 = (ulonglong)*(uint *)(iVar27 + 0x38) +
+               ((longlong)((int)(short)uVar17 >> 1) +
+                (ulonglong)((short)uVar17 < 0 && (uVar17 & 1) != 0) & 0x3fffffff) * -4;
+      if ((int)(short)uVar17 < (int)(short)uVar18) {
+        uVar28 = (int)local_8e - (int)local_90;
+        uVar31 = (int)local_8a[0] - (int)local_8c;
+        lVar40 = (longlong)((int)uVar28 >> 1) + (ulonglong)((int)uVar28 < 0 && (uVar28 & 1) != 0);
+        lVar29 = (local_8e - lVar32 & 0x3fffffffU) * 4 + lVar29;
+        bVar46 = (int)lVar40 == ((int)uVar31 >> 1) + (uint)((int)uVar31 < 0 && (uVar31 & 1) != 0);
+      }
+      else {
+        uVar28 = (int)local_8e - (int)local_90;
+        uVar31 = (int)local_8a[0] - (int)local_8c;
+        lVar40 = (longlong)((int)uVar28 >> 1) + (ulonglong)((int)uVar28 < 0 && (uVar28 & 1) != 0);
+        lVar34 = ((longlong)local_8c - (longlong)(short)uVar17 & 0x3fffffffU) * 4 + lVar34;
+        bVar46 = (int)lVar40 == ((int)uVar31 >> 1) + (uint)((int)uVar31 < 0 && (uVar31 & 1) != 0);
+      }
+      if (!bVar46) {
+        trapWord(0x1f,in_r0,0x19);
+      }
+      lVar32 = 0;
+      iVar37 = (int)lVar40;
+      if (3 < iVar37) {
+        do {
+          dVar49 = -(double)(float)(dVar52 * dVar53 - dVar49);
+          pfVar44 = (float *)lVar29;
+          fVar5 = *pfVar44;
+          dVar50 = (double)(float)(dVar52 * dVar51 + dVar50);
+          pfVar42 = (float *)lVar34;
+          fVar6 = *pfVar42;
+          fVar7 = pfVar44[-1];
+          fVar8 = pfVar42[1];
+          fVar9 = pfVar44[-2];
+          fVar10 = pfVar42[2];
+          lVar32 = lVar32 + 4;
+          fVar11 = pfVar42[3];
+          fVar12 = pfVar44[-3];
+          *pfVar44 = (float)((double)fVar6 * dVar53 + (double)(float)((double)fVar5 * dVar51));
+          *pfVar42 = (float)(-dVar53 * (double)fVar5 + (double)(float)((double)fVar6 * dVar51));
+          pfVar44[-1] = (float)(dVar50 * (double)fVar8 + (double)(float)(dVar49 * (double)fVar7));
+          dVar53 = (double)(float)(dVar49 * dVar52 + dVar53);
+          dVar51 = -(double)(float)(dVar52 * dVar50 - dVar51);
+          pfVar42[1] = (float)(-dVar50 * (double)fVar7 + (double)(float)(dVar49 * (double)fVar8));
+          pfVar44[-2] = (float)(dVar53 * (double)fVar10 + (double)(float)(dVar51 * (double)fVar9));
+          dVar50 = (double)(float)(dVar51 * dVar52 + dVar50);
+          dVar49 = -(double)(float)(dVar52 * dVar53 - dVar49);
+          pfVar42[2] = (float)(-dVar53 * (double)fVar9 + (double)(float)(dVar51 * (double)fVar10));
+          dVar53 = (double)(float)(dVar49 * dVar52 + dVar53);
+          dVar51 = -(double)(float)(dVar52 * dVar50 - dVar51);
+          pfVar42[3] = (float)(-dVar50 * (double)fVar12 + (double)(float)(dVar49 * (double)fVar11));
+          pfVar44[-3] = (float)(dVar50 * (double)fVar11 + (double)(float)(dVar49 * (double)fVar12));
+          lVar29 = lVar29 + -0x10;
+          lVar34 = lVar34 + 0x10;
+        } while ((int)lVar32 < iVar37 + -3);
+      }
+      if ((int)lVar32 < iVar37) {
+        lVar40 = lVar40 - lVar32;
+        lVar34 = lVar34 + -4;
+        lVar29 = lVar29 + 4;
+        do {
+          dVar48 = (double)*(float *)((int)lVar34 + 4);
+          dVar47 = (double)*(float *)((int)lVar29 + -4);
+          dVar1 = dVar52 * dVar51 + dVar50;
+          dVar2 = dVar52 * dVar53 - dVar49;
+          lVar34 = lVar34 + 4;
+          *(float *)lVar34 = (float)(-dVar53 * dVar47 + (double)(float)(dVar48 * dVar51));
+          lVar29 = lVar29 + -4;
+          *(float *)lVar29 = (float)(dVar48 * dVar53 + (double)(float)(dVar47 * dVar51));
+          lVar40 = lVar40 + -1;
+          dVar49 = dVar51;
+          dVar50 = dVar53;
+          dVar51 = -(double)(float)dVar2;
+          dVar53 = (double)(float)dVar1;
+        } while (lVar40 != 0);
+      }
+      sVar45 = (short)iVar39 + 1;
+      iVar39 = (int)sVar45;
+      iVar37 = iVar39 << 1;
+    } while (sVar45 < *(short *)(iVar26 + 0x244));
+  }
+LAB_830fee20:
+  __restfpr_23(0);
+  __restgprlr_26();
+  return;
 }
 

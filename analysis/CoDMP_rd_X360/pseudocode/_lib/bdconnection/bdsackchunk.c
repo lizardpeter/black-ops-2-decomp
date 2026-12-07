@@ -56,25 +56,21 @@ void __1bdSAckChunk__UAA_XZ(undefined4 *param_1)
 }
 
 
-// 833EC908  getCumulativeAck  (line unknown)
+// 833EC908  ?getCumulativeAck@bdSAckChunk@@QBAGXZ  (line unknown)
 
-/* public: unsigned short __cdecl bdSAckChunk::getCumulativeAck(void)const  */
-
-ushort __thiscall bdSAckChunk::getCumulativeAck(bdSAckChunk *this)
+undefined2 _getCumulativeAck_bdSAckChunk__QBAGXZ(int param_1)
 
 {
-  return *(ushort *)(this + 0x14);
+  return *(undefined2 *)(param_1 + 0x14);
 }
 
 
-// 833EC918  setCumulativeAck  (line unknown)
+// 833EC918  ?setCumulativeAck@bdSAckChunk@@QAAXG@Z  (line unknown)
 
-/* public: void __cdecl bdSAckChunk::setCumulativeAck(unsigned short) */
-
-void __thiscall bdSAckChunk::setCumulativeAck(bdSAckChunk *this,ushort param_1)
+void _setCumulativeAck_bdSAckChunk__QAAXG_Z(int param_1,undefined2 param_2)
 
 {
-  *(ushort *)(this + 0x14) = param_1;
+  *(undefined2 *)(param_1 + 0x14) = param_2;
   return;
 }
 
@@ -95,15 +91,13 @@ void _addGap_bdSAckChunk__QAAXABVbdGapAckBlock_1__Z(uint param_1,undefined4 para
 }
 
 
-// 833EC968  getGapList  (line unknown)
+// 833EC968  ?getGapList@bdSAckChunk@@QAAAAV?$bdLinkedList@VbdGapAckBlock@bdSAckChunk@@@@XZ  (line unknown)
 
-/* public: class bdLinkedList<class bdSAckChunk::bdGapAckBlock> & __cdecl
-   bdSAckChunk::getGapList(void) */
-
-bdLinkedList<bdSAckChunk::bdGapAckBlock> * __thiscall bdSAckChunk::getGapList(bdSAckChunk *this)
+longlong _getGapList_bdSAckChunk__QAAAAV__bdLinkedList_VbdGapAckBlock_bdSAckChunk____XZ
+                   (uint param_1)
 
 {
-  return (bdLinkedList<bdSAckChunk::bdGapAckBlock> *)(this + 0x18);
+  return (ulonglong)param_1 + 0x18;
 }
 
 
@@ -117,14 +111,12 @@ void _setWindowCredit_bdSAckChunk__QAAXH_Z(int param_1,undefined4 param_2)
 }
 
 
-// 833EC990  getWindowCredit  (line unknown)
+// 833EC990  ?getWindowCredit@bdSAckChunk@@QBAHXZ  (line unknown)
 
-/* public: int __cdecl bdSAckChunk::getWindowCredit(void)const  */
-
-int __thiscall bdSAckChunk::getWindowCredit(bdSAckChunk *this)
+undefined4 _getWindowCredit_bdSAckChunk__QBAHXZ(int param_1)
 
 {
-  return *(int *)(this + 0x24);
+  return *(undefined4 *)(param_1 + 0x24);
 }
 
 

@@ -24,37 +24,33 @@ void __1ControlMethod_TrueColor__UAA_XZ(undefined4 *param_1)
 }
 
 
-// 82AD1AD8  SetControlParameters  (line unknown)
+// 82AD1AD8  ?SetControlParameters@ControlMethod@TrueColor@@QAAJMMM@Z  (line unknown)
 
-/* public: long __cdecl TrueColor::ControlMethod::SetControlParameters(float,float,float) */
-
-long __thiscall
-TrueColor::ControlMethod::SetControlParameters
-          (ControlMethod *this,float param_1,float param_2,float param_3)
+undefined8
+_SetControlParameters_ControlMethod_TrueColor__QAAJMMM_Z
+          (double param_1,double param_2,double param_3,int param_4)
 
 {
   if (((0.0 <= param_1) && (0.0 < param_2)) && (0.0 < param_3)) {
-    *(float *)(this + 4) = param_1;
-    *(float *)(this + 8) = param_2;
-    *(float *)(this + 0xc) = param_3;
+    *(float *)(param_4 + 4) = (float)param_1;
+    *(float *)(param_4 + 8) = (float)param_2;
+    *(float *)(param_4 + 0xc) = (float)param_3;
     return 0;
   }
-  return -0x7ff8ffa9;
+  return 0xffffffff80070057;
 }
 
 
-// 82AD1B20  GetControlParameters  (line unknown)
+// 82AD1B20  ?GetControlParameters@ControlMethod@TrueColor@@QAAJAAM00@Z  (line unknown)
 
-/* public: long __cdecl TrueColor::ControlMethod::GetControlParameters(float &,float &,float &) */
-
-long __thiscall
-TrueColor::ControlMethod::GetControlParameters
-          (ControlMethod *this,float *param_1,float *param_2,float *param_3)
+undefined8
+_GetControlParameters_ControlMethod_TrueColor__QAAJAAM00_Z
+          (int param_1,undefined4 *param_2,undefined4 *param_3,undefined4 *param_4)
 
 {
-  *param_1 = *(float *)(this + 4);
-  *param_2 = *(float *)(this + 8);
-  *param_3 = *(float *)(this + 0xc);
+  *param_2 = *(undefined4 *)(param_1 + 4);
+  *param_3 = *(undefined4 *)(param_1 + 8);
+  *param_4 = *(undefined4 *)(param_1 + 0xc);
   return 0;
 }
 
@@ -107,21 +103,20 @@ TrueColor::ControlMethod::_scalar_deleting_destructor_(ControlMethod *this,uint 
 }
 
 
-// 82AD1C08  Initialize  (line unknown)
+// 82AD1C08  ?Initialize@ControlMethod@TrueColor@@QAAJMMM@Z  (line unknown)
 
-/* public: long __cdecl TrueColor::ControlMethod::Initialize(float,float,float) */
-
-long __thiscall
-TrueColor::ControlMethod::Initialize(ControlMethod *this,float param_1,float param_2,float param_3)
+undefined8
+_Initialize_ControlMethod_TrueColor__QAAJMMM_Z
+          (double param_1,double param_2,double param_3,int param_4)
 
 {
   if (((0.0 <= param_1) && (0.0 < param_2)) && (0.0 < param_3)) {
-    *(float *)(this + 4) = param_1;
-    *(float *)(this + 8) = param_2;
-    *(float *)(this + 0xc) = param_3;
+    *(float *)(param_4 + 4) = (float)param_1;
+    *(float *)(param_4 + 8) = (float)param_2;
+    *(float *)(param_4 + 0xc) = (float)param_3;
     return 0;
   }
-  return -0x7ff8ffa9;
+  return 0xffffffff80070057;
 }
 
 

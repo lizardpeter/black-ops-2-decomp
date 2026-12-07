@@ -14,6 +14,16 @@
   82C2C810  38800000             li r4,0x0
   82C2C814  917F0000             stw r11,0x0(r31)
   82C2C818  480D4D69             bl 0x82d01580
+  82C2C81C  387F0405             addi r3,r31,0x405
+  82C2C820  38A00101             li r5,0x101
+  82C2C824  38800000             li r4,0x0
+  82C2C828  480D4D59             bl 0x82d01580
+  82C2C82C  7FE3FB78             or r3,r31,r31
+  82C2C830  38210060             addi r1,r1,0x60
+  82C2C834  8181FFF8             lwz r12,-0x8(r1)
+  82C2C838  7D8803A6             mtspr LR,r12
+  82C2C83C  EBE1FFF0             ld r31,-0x10(r1)
+  82C2C840  4E800020             blr
 
 ; 82C2C848  ??1bdTwitchUserInfo@@UAA@XZ  (line unknown)
   82C2C848  3D608221             lis r11,-0x7ddf
@@ -53,6 +63,36 @@ LAB_82c2c89c:
 ; 82C2C8C0  ?deserialize@bdTwitchUserInfo@@UAA_NV?$bdReference@VbdByteBuffer@@@@@Z  (line unknown)
   82C2C8C0  7D8802A6             mfspr r12,LR
   82C2C8C4  480D4179             bl 0x82d00a3c
+  82C2C8C8  3BE1FF90             subi r31,r1,0x70
+  82C2C8CC  9421FF90             stwu r1,-0x70(r1)
+  82C2C8D0  7C7E1B78             or r30,r3,r3
+  82C2C8D4  909F008C             stw r4,0x8c(r31)
+  82C2C8D8  7C9D2378             or r29,r4,r4
+  82C2C8DC  80640000             lwz r3,0x0(r4)
+  82C2C8E0  38A00401             li r5,0x401
+  82C2C8E4  389E0004             addi r4,r30,0x4
+  82C2C8E8  4BFE4FC1             bl 0x82c118a8
+  82C2C8EC  546B063E             rlwinm r11,r3,0x0,0x18,0x1f
+  82C2C8F0  314BFFFF             subic r10,r11,0x1
+  82C2C8F4  7D6A5910             subfe r11,r10,r11
+  82C2C8F8  556B063F             rlwinm. r11,r11,0x0,0x18,0x1f
+  82C2C8FC  41820020             beq 0x82c2c91c
+  82C2C900  38A00401             li r5,0x401
+  82C2C904  807D0000             lwz r3,0x0(r29)
+  82C2C908  389E0405             addi r4,r30,0x405
+  82C2C90C  4BFE4F9D             bl 0x82c118a8
+  82C2C910  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  82C2C914  39600001             li r11,0x1
+  82C2C918  40820008             bne 0x82c2c920
+LAB_82c2c91c:
+  82C2C91C  39600000             li r11,0x0
+LAB_82c2c920:
+  82C2C920  557E063E             rlwinm r30,r11,0x0,0x18,0x1f
+  82C2C924  7FA3EB78             or r3,r29,r29
+  82C2C928  4B829D21             bl 0x82456648
+  82C2C92C  7FC3F378             or r3,r30,r30
+  82C2C930  383F0070             addi r1,r31,0x70
+  82C2C934  480D4158             b 0x82d00a8c
 
 ; 82C2C938  __unwind$71113  (line unknown)
   82C2C938  3BECFF90             subi r31,r12,0x70

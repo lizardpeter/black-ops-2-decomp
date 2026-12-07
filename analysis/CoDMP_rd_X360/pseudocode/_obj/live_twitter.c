@@ -1001,12 +1001,29 @@ void _LiveTwitter_UpdateOfficialFeedSuccess__YAXW4ControllerIndex_t___Z(undefine
 
 
 // 82CB3058  ?LiveTwitter_Update@@YAXW4ControllerIndex_t@@@Z  (line unknown)
+// global twEnabled 852e0bb0 HighGlobal dvar_t * (4)
+// global twTreyarchFeedSearchDelay 852e0ba8 HighGlobal dvar_t * (4)
+// global twTreyarchFeedSearchString 852e0bac HighGlobal dvar_t * (4)
 
 void _LiveTwitter_Update__YAXW4ControllerIndex_t___Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined4 uVar3;
+  char cVar4;
+  undefined8 uVar1;
+  undefined8 uVar2;
+  
+  uVar3 = __savegprlr_29();
+  cVar4 = _Dvar_GetBool__YA_NPBUdvar_t___Z(twEnabled);
+  if (cVar4 != '\0') {
+    _LiveTwitter_UpdateAccount__YAXW4ControllerIndex_t___Z(uVar3);
+    uVar1 = _Dvar_GetInt__YAHPBUdvar_t___Z(twTreyarchFeedSearchDelay);
+    uVar2 = _Dvar_GetString__YAPBDPBUdvar_t___Z(twTreyarchFeedSearchString);
+    _LiveTwitter_UpdateFeed__YAXW4ControllerIndex_t__PBDHPAUtwitterFeed_t__P6AX0_Z3_Z
+              (uVar3,uVar2,uVar1,0xffffffff852e0e58,0xffffffff82cb2ed0,0);
+  }
+  __restgprlr_29();
+  return;
 }
 
 
@@ -1176,12 +1193,39 @@ void _LiveTwitter_UnRegister_f__YAXXZ(void)
 
 
 // 82CB34E0  ?LiveTwitter_TestSearch_f@@YAXXZ  (line unknown)
+// global DAT_852e16d4 852e16d4 HighGlobal undefined4 (4)
+// global DAT_852e1f44 852e1f44 HighGlobal undefined4 (4)
+// global DAT_852e1f48 852e1f48 HighGlobal undefined4 (4)
+// global DAT_852e1f4c 852e1f4c HighGlobal undefined4 (4)
+// global DAT_852e16d8 register:0000001c HighGlobal int (4)
 
 void _LiveTwitter_TestSearch_f__YAXXZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  int iVar3;
+  char *_Str;
+  undefined8 uVar1;
+  undefined8 uVar2;
+  
   __savegprlr_29();
+  iVar3 = _Cmd_Argc__YAHXZ();
+  if (iVar3 == 3) {
+    DAT_852e16d4 = 0;
+    DAT_852e1f44 = 0;
+    DAT_852e1f48 = 0;
+    DAT_852e1f4c = 0;
+    _Str = (char *)_Cmd_Argv__YAPBDH_Z(2);
+    DAT_852e16d8 = atoi(_Str);
+    uVar1 = _Cmd_Argv__YAPBDH_Z(1);
+    uVar2 = _Cmd_LocalControllerIndex__YA_AW4ControllerIndex_t__XZ();
+    _LiveTwitter_Search__YAPAUTaskRecord__W4ControllerIndex_t__PBDHPAUtwitterFeed_t__P6AXW42__Z4_Z
+              (uVar2,uVar1,1,0xffffffff852e16d4,0xffffffff82cb35a0,0);
+  }
+  else {
+    _Com_Printf__YAXHPBDZZ(0x2d,0xffffffff82152c00);
+  }
+  __restgprlr_29();
+  return;
 }
 
 

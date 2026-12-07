@@ -64,7 +64,46 @@ BOOL SetRectEmpty(LPRECT lprc)
 BOOL IntersectRect(LPRECT lprcDst,RECT *lprcSrc1,RECT *lprcSrc2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29(lprcDst,lprcSrc1,lprcSrc2);
+  int iVar1;
+  int *piVar3;
+  undefined8 uVar2;
+  BOOL BVar4;
+  int iVar5;
+  
+  piVar3 = (int *)__savegprlr_29(lprcDst);
+  iVar1 = lprcSrc1->left;
+  if (lprcSrc1->left <= lprcSrc2->left) {
+    iVar1 = lprcSrc2->left;
+  }
+  *piVar3 = iVar1;
+  iVar5 = lprcSrc1->right;
+  if (lprcSrc2->right <= lprcSrc1->right) {
+    iVar5 = lprcSrc2->right;
+  }
+  piVar3[2] = iVar5;
+  if (iVar1 < iVar5) {
+    iVar1 = lprcSrc1->top;
+    if (lprcSrc1->top <= lprcSrc2->top) {
+      iVar1 = lprcSrc2->top;
+    }
+    piVar3[1] = iVar1;
+    iVar5 = lprcSrc2->bottom;
+    if (lprcSrc1->bottom < lprcSrc2->bottom) {
+      iVar5 = lprcSrc1->bottom;
+    }
+    piVar3[3] = iVar5;
+    if (iVar1 < iVar5) {
+      uVar2 = 1;
+      goto LAB_82b7042c;
+    }
+  }
+  *piVar3 = 0;
+  piVar3[1] = 0;
+  piVar3[2] = 0;
+  piVar3[3] = 0;
+  uVar2 = 0;
+LAB_82b7042c:
+  BVar4 = __restgprlr_29(uVar2);
+  return BVar4;
 }
 

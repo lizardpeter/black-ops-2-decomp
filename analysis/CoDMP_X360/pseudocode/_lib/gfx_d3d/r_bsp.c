@@ -34,12 +34,31 @@ void _R_CopyParseParamsFromDvars__YAXPAUSunLightParseParams___Z(void *param_1)
 
 
 // 82C8BF78  ?R_InterpretSunLightParseParams@@YAXPAUSunLightParseParams@@@Z  (line unknown)
+// global DAT_8509c3cc 8509c3cc HighGlobal int (4)
 
 void _R_InterpretSunLightParseParams__YAXPAUSunLightParseParams___Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  undefined8 in_r0;
+  undefined8 uVar1;
+  char cVar2;
+  
+  uVar1 = __savegprlr_28();
+  if ((DAT_8509c3cc == 0) &&
+     (cVar2 = Assert_MyHandler(0xffffffff8222d924,0x8e,0,0xffffffff82218b24,0xffffffff8225c6da),
+     cVar2 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if (*(int *)(DAT_8509c3cc + 0x100) == 0) {
+    cVar2 = Assert_MyHandler(0xffffffff8222d924,0x8f,0,0xffffffff82219bfc,0xffffffff8225c6da);
+    if (cVar2 == '\0') {
+      trapWord(0x1f,in_r0,0x16);
+    }
+  }
+  _R_InterpretSunLightParseParamsIntoLights__YAXPAUSunLightParseParams__PAUGfxLight___Z
+            (uVar1,*(undefined4 *)(DAT_8509c3cc + 0x100));
+  __restgprlr_28();
+  return;
 }
 
 
@@ -74,34 +93,210 @@ void _R_UpdateLightsFromDvars__YAXXZ(void)
 
 
 // 82C8C0E0  ?R_CopyParseParamsToDvars@@YAXPBUSunLightParseParams@@H@Z  (line unknown)
+// global r_lightTweakSunDirection 8509fb0c HighGlobal dvar_t * (4)
+// global r_lightTweakSunLight 8509e7a0 HighGlobal dvar_t * (4)
+// global r_lightTweakSunColor 8509fbf4 HighGlobal dvar_t * (4)
+// global r_lightTweakAmbient 8509fb64 HighGlobal dvar_t * (4)
+// global r_lightTweakSunDiffuseColor 8509fbc0 HighGlobal dvar_t * (4)
+// global r_lightTweakAmbientColor 8509fa38 HighGlobal dvar_t * (4)
 
-void _R_CopyParseParamsToDvars__YAXPBUSunLightParseParams__H_Z(void)
+void _R_CopyParseParamsToDvars__YAXPBUSunLightParseParams__H_Z(undefined8 param_1,int param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  undefined8 in_r0;
+  int iVar3;
+  ulonglong uVar1;
+  undefined8 uVar2;
+  char cVar5;
+  undefined8 *puVar4;
+  float local_60;
+  float local_5c;
+  float local_58;
+  undefined1 auStack_50 [80];
+  
+  iVar3 = __savegprlr_27();
+  uVar1 = _Dvar_GetFlags__YAIPBUdvar_t___Z(r_lightTweakSunDirection);
+  if ((uVar1 & 0x1000) == 0) {
+    uVar2 = _Dvar_GetName__YAPBDPBUdvar_t___Z(r_lightTweakSunDirection);
+    cVar5 = Assert_MyHandler(0xffffffff8222d924,0xdb,0,0xffffffff8222d948,0xffffffff8222d984,uVar2);
+    if (cVar5 == '\0') {
+      trapWord(0x1f,in_r0,0x16);
+    }
+  }
+  _Dvar_GetVec3__YAXPBUdvar_t__AATvec3_t___Z(r_lightTweakSunDirection,&local_60);
+  _Dvar_SetFloat__YAXPBUdvar_t__M_Z((double)*(float *)(iVar3 + 0x6c),r_lightTweakSunLight);
+  _Dvar_SetVec3__YAXPBUdvar_t__MMM_Z
+            ((double)*(float *)(iVar3 + 0x60),(double)*(float *)(iVar3 + 100),
+             (double)*(float *)(iVar3 + 0x68),r_lightTweakSunColor);
+  _Dvar_SetVec3__YAXPBUdvar_t__MMM_Z
+            ((double)*(float *)(iVar3 + 0x44),(double)*(float *)(iVar3 + 0x48),
+             (double)*(float *)(iVar3 + 0x4c),r_lightTweakSunDirection);
+  puVar4 = (undefined8 *)
+           _Dvar_GetCurrent__YA_ATDvarValue__PBUdvar_t___Z(auStack_50,r_lightTweakSunLight);
+  _Dvar_ChangeResetValue__YAXPBUdvar_t__TDvarValue___Z(r_lightTweakSunLight,*puVar4,puVar4[1]);
+  puVar4 = (undefined8 *)
+           _Dvar_GetCurrent__YA_ATDvarValue__PBUdvar_t___Z(auStack_50,r_lightTweakSunColor);
+  _Dvar_ChangeResetValue__YAXPBUdvar_t__TDvarValue___Z(r_lightTweakSunColor,*puVar4,puVar4[1]);
+  puVar4 = (undefined8 *)
+           _Dvar_GetCurrent__YA_ATDvarValue__PBUdvar_t___Z(auStack_50,r_lightTweakSunDirection);
+  _Dvar_ChangeResetValue__YAXPBUdvar_t__TDvarValue___Z(r_lightTweakSunDirection,*puVar4,puVar4[1]);
+  if (param_2 != 0) {
+    _Dvar_SetVec3__YAXPBUdvar_t__MMM_Z
+              ((double)local_60,(double)local_5c,(double)local_58,r_lightTweakSunDirection);
+  }
+  uVar2 = 0;
+  _Dvar_SetFloat__YAXPBUdvar_t__M_Z(0,r_lightTweakAmbient);
+  _Dvar_SetColor__YAXPBUdvar_t__MMMM_Z
+            (uVar2,uVar2,uVar2,0x3ff0000000000000,r_lightTweakSunDiffuseColor);
+  puVar4 = (undefined8 *)
+           _Dvar_GetCurrent__YA_ATDvarValue__PBUdvar_t___Z(auStack_50,r_lightTweakAmbient);
+  _Dvar_ChangeResetValue__YAXPBUdvar_t__TDvarValue___Z(r_lightTweakAmbient,*puVar4,puVar4[1]);
+  puVar4 = (undefined8 *)
+           _Dvar_GetCurrent__YA_ATDvarValue__PBUdvar_t___Z(auStack_50,r_lightTweakAmbientColor);
+  _Dvar_ChangeResetValue__YAXPBUdvar_t__TDvarValue___Z(r_lightTweakAmbientColor,*puVar4,puVar4[1]);
+  puVar4 = (undefined8 *)
+           _Dvar_GetCurrent__YA_ATDvarValue__PBUdvar_t___Z(auStack_50,r_lightTweakSunDiffuseColor);
+  _Dvar_ChangeResetValue__YAXPBUdvar_t__TDvarValue___Z
+            (r_lightTweakSunDiffuseColor,*puVar4,puVar4[1]);
+  __restgprlr_27();
+  return;
 }
 
 
 // 82C8C2C0  ?R_SetWorldPtr_FastFile@@YAXPBD@Z  (line unknown)
+// global DAT_8509c3cc register:0000001c HighGlobal int (4)
+// global g_addonMapEnts 83c637b0 HighGlobal AddonMapEnts * (4)
+// global DAT_8509c280 8509c280 HighGlobal undefined1 (1)
+// ptradd PTRADD 83c637b0 40 1
+// ptradd PTRADD 83c637b0 40 1
+// ptradd PTRADD 83c637b0 48 1
+// ptradd PTRADD 83c637b0 48 1
+// ptradd PTRADD 83c637b0 40 1
 
 void _R_SetWorldPtr_FastFile__YAXPBD_Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  undefined8 in_r0;
+  undefined8 uVar1;
+  char cVar2;
+  
+  uVar1 = __savegprlr_28();
+  DAT_8509c3cc = _DB_FindXAssetHeader__YA_ATXAssetHeader__W4XAssetType__PBD_NH_Z
+                           (0x12,uVar1,1,0xffffffffffffffff);
+  if ((g_addonMapEnts != (AddonMapEnts *)0x0) && (*(int *)(g_addonMapEnts + 0x28) != 0)) {
+    if ((DAT_8509c3cc == 0) &&
+       (cVar2 = Assert_MyHandler(0xffffffff8222d924,0x11a,0,0xffffffff82218b24,0xffffffff8225c6da),
+       cVar2 == '\0')) {
+      trapWord(0x1f,in_r0,0x16);
+    }
+    if ((*(uint *)(g_addonMapEnts + 0x28) < *(uint *)(DAT_8509c3cc + 0x274)) &&
+       (cVar2 = Assert_MyHandler(0xffffffff8222d924,0x11b,0,0xffffffff8222d9b4,0xffffffff8225c6da),
+       cVar2 == '\0')) {
+      trapWord(0x1f,in_r0,0x16);
+    }
+    XMemCpy(*(undefined4 *)(g_addonMapEnts + 0x30),*(undefined4 *)(DAT_8509c3cc + 0x278),
+            *(int *)(DAT_8509c3cc + 0x274) << 6);
+    *(undefined4 *)(DAT_8509c3cc + 0x278) = *(undefined4 *)(g_addonMapEnts + 0x30);
+    *(undefined4 *)(DAT_8509c3cc + 0x274) = *(undefined4 *)(g_addonMapEnts + 0x28);
+  }
+  sync(1);
+  DAT_8509c280 = 1;
+  __restgprlr_28();
+  return;
 }
 
 
-// 82C8C3E8  R_LoadWorld  (line unknown)
+// 82C8C3E8  ?R_LoadWorld@@YAXPBDPAHHH@Z  (line unknown)
+// global DAT_8509c3cc 8509c3cc HighGlobal int (4)
+// global g_worldDpvsPlanes register:00000054 HighGlobal GfxWorldDpvsPlanes * (4)
+// global g_worldDpvs register:0000004c HighGlobal GfxWorldDpvsStatic * (4)
+// global g_worldDraw register:00000044 HighGlobal GfxWorldDraw * (4)
+// global DAT_8509c288 8509c288 HighGlobal void * (4)
+// ptradd PTRADD 8509e744 4 1
+// ptradd PTRADD 8509e744 8 1
+// ptradd PTRADD 8509e744 12 1
+// ptradd PTRADD 8509e744 20 1
+// ptradd PTRADD 8509e744 16 1
+// ptradd PTRADD 8509e744 24 1
+// ptradd PTRADD 8509e744 12 1
 
-/* void __cdecl R_LoadWorld(char const *,int *,int,int) */
-
-void R_LoadWorld(char *param_1,int *param_2,int param_3,int param_4)
+void _R_LoadWorld__YAXPBDPAHHH_Z(undefined8 param_1,ulonglong param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_25(param_1,param_2,param_3,param_4);
+  undefined8 in_r0;
+  undefined8 uVar1;
+  char cVar3;
+  void *pvVar2;
+  uint uVar4;
+  int iVar5;
+  int iVar6;
+  int iVar7;
+  
+  uVar1 = __savegprlr_25();
+  _R_ResetHeroLights__YAXXZ();
+  if ((DAT_8509c3cc != 0) &&
+     (cVar3 = Assert_MyHandler(0xffffffff8222d924,0x13c,0,0xffffffff8222d9f4,0xffffffff8225c6da),
+     cVar3 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  _R_InvalidateShadowableLightCache__YAXXZ();
+  _R_InitCachedVisibleLights__YAXXZ();
+  _R_SetWorldPtr_FastFile__YAXPBD_Z(uVar1);
+  if ((DAT_8509c3cc == 0) &&
+     (cVar3 = Assert_MyHandler(0xffffffff8222d924,0x145,0,0xffffffff82218b24,0xffffffff8225c6da),
+     cVar3 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  _R_StreamInitStaticModels__YAXPAUGfxStaticModelDrawInst__H_Z
+            (*(undefined4 *)(DAT_8509c3cc + 0x3c8),*(undefined4 *)(DAT_8509c3cc + 0x36c));
+  g_worldDpvsPlanes = (GfxWorldDpvsPlanes *)(DAT_8509c3cc + 0x174);
+  g_worldDpvs = (GfxWorldDpvsStatic *)(DAT_8509c3cc + 0x36c);
+  g_worldDraw = (GfxWorldDraw *)(DAT_8509c3cc + 0x18c);
+  XMemCpy(0xffffffff8535f400,DAT_8509c3cc + 0x300,0x40);
+  if ((param_2 & 0xffffffff) != 0) {
+    *(undefined4 *)param_2 = *(undefined4 *)(DAT_8509c3cc + 0x294);
+  }
+  _R_CopyParseParamsToDvars__YAXPBUSunLightParseParams__H_Z(DAT_8509c3cc + 0x28,param_3);
+  _R_UpdateLightsFromDvars__YAXXZ();
+  _R_FlushSun__YAXXZ();
+  _R_ClearSkyboxModel__YAXXZ();
+  if ((*(char **)(DAT_8509c3cc + 0x24) != (char *)0x0) && (**(char **)(DAT_8509c3cc + 0x24) != '\0')
+     ) {
+    _R_RegisterSkyboxModel__YAXPBD_Z();
+  }
+  _R_InitStaticModelLighting__YAXI_Z(*(undefined4 *)(DAT_8509c3cc + 0x36c));
+  _R_ResetModelLighting__YAXXZ();
+  _RB_ResetCoronas__YAXXZ();
+  _RB_SetBspImages__YAXXZ();
+  _DynEntCl_InitFilter__YAXXZ();
+  pvVar2 = (void *)_R_GenerateShadowMapCasterCells__YAXXZ();
+  uVar4 = 0;
+  if (*(int *)g_worldDraw != 0) {
+    iVar5 = 0;
+    iVar6 = 0;
+    do {
+      pvVar2 = memcpy((void *)(*(int *)(g_worldDraw + 8) + iVar5),
+                      *(void **)(*(int *)(g_worldDraw + 4) + iVar6 + 0x3c),0x34);
+      uVar4 = uVar4 + 1;
+      iVar6 = iVar6 + 0x50;
+      iVar5 = iVar5 + 0x34;
+    } while (uVar4 < *(uint *)g_worldDraw);
+  }
+  iVar5 = 0;
+  if (0 < *(int *)(g_worldDraw + 0xc)) {
+    iVar7 = 0;
+    iVar6 = 0;
+    do {
+      memcpy((void *)(*(int *)(g_worldDraw + 0x14) + iVar7),DAT_8509c288,0x34);
+      pvVar2 = memcpy((void *)(*(int *)(g_worldDraw + 0x18) + iVar7),
+                      *(void **)(*(int *)(g_worldDraw + 0x10) + iVar6 + 4),0x34);
+      iVar5 = iVar5 + 1;
+      iVar6 = iVar6 + 8;
+      iVar7 = iVar7 + 0x34;
+    } while (iVar5 < *(int *)(g_worldDraw + 0xc));
+  }
+  __restgprlr_25(pvVar2);
+  return;
 }
 
 

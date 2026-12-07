@@ -42,14 +42,11 @@ void _NuipResetHeadPositionStream__YAXXZ(void)
 }
 
 
-// 82F64260  NuipHeadPositionForceFrameEvents  (line unknown)
+// 82F64260  ?NuipHeadPositionForceFrameEvents@@YAXXZ  (line unknown)
 // global DAT_8562a504 8562a504 HighGlobal int (4)
 // global DAT_8562a50c 8562a50c HighGlobal int (4)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* void __cdecl NuipHeadPositionForceFrameEvents(void) */
-
-void NuipHeadPositionForceFrameEvents(void)
+void _NuipHeadPositionForceFrameEvents__YAXXZ(void)
 
 {
   RtlEnterCriticalSection(0xffffffff834de9f0);
@@ -65,21 +62,40 @@ void NuipHeadPositionForceFrameEvents(void)
 
 
 // 82F642E0  ?NuipSetHeadPositionFrameEvents@@YAXHPBUNUIP_HEAD_POSITION_FRAME_DATA@@@Z  (line unknown)
+// global DAT_8562a504 8562a504 HighGlobal int (4)
+// global DAT_8562a508 8562a508 HighGlobal uint (4)
+// global DAT_8562a50c 8562a50c HighGlobal int (4)
 
-void _NuipSetHeadPositionFrameEvents__YAXHPBUNUIP_HEAD_POSITION_FRAME_DATA___Z(void)
+void _NuipSetHeadPositionFrameEvents__YAXHPBUNUIP_HEAD_POSITION_FRAME_DATA___Z
+               (undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  int iVar1;
+  
+  iVar1 = __savegprlr_28();
+  RtlEnterCriticalSection(0xffffffff834de9f0);
+  if (DAT_8562a504 == 1) {
+    if (iVar1 == 0) {
+      if ((DAT_8562a508 & 1) != 0) goto LAB_82f6436c;
+    }
+    else {
+      XMemCpy(0xffffffff8562a520,param_2,800);
+    }
+    KeSetEvent(0xffffffff8562a510,1,0);
+    if (DAT_8562a50c != 0) {
+      KeSetEvent(DAT_8562a50c,1,0);
+    }
+  }
+LAB_82f6436c:
+  RtlLeaveCriticalSection(0xffffffff834de9f0);
+  __restgprlr_28();
+  return;
 }
 
 
-// 82F64380  NuipHeadPositionOnHeadOrientationReady  (line unknown)
+// 82F64380  ?NuipHeadPositionOnHeadOrientationReady@@YAXPBU_NUI_HEAD_ORIENTATION_FRAME@@@Z  (line unknown)
 
-/* void __cdecl NuipHeadPositionOnHeadOrientationReady(struct _NUI_HEAD_ORIENTATION_FRAME const *)
-    */
-
-void NuipHeadPositionOnHeadOrientationReady(_NUI_HEAD_ORIENTATION_FRAME *param_1)
+void _NuipHeadPositionOnHeadOrientationReady__YAXPBU_NUI_HEAD_ORIENTATION_FRAME___Z(void)
 
 {
   return;

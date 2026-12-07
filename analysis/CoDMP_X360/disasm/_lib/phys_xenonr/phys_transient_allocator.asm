@@ -3,10 +3,57 @@
 ; 82C00920  ?reset@phys_transient_allocator@@QAAXXZ  (line unknown)
   82C00920  7D8802A6             mfspr r12,LR
   82C00924  48100119             bl 0x82d00a3c
+  82C00928  9421FF90             stwu r1,-0x70(r1)
+  82C0092C  80830000             lwz r4,0x0(r3)
+  82C00930  7C7E1B78             or r30,r3,r3
+  82C00934  83A30014             lwz r29,0x14(r3)
+  82C00938  2B040000             cmplwi cr6,r4,0x0
+  82C0093C  419A001C             beq cr6,0x82c00958
+LAB_82c00940:
+  82C00940  7FA3EB78             or r3,r29,r29
+  82C00944  83E40008             lwz r31,0x8(r4)
+  82C00948  4BFFA649             bl 0x82bfaf90
+  82C0094C  7FE4FB78             or r4,r31,r31
+  82C00950  2B1F0000             cmplwi cr6,r31,0x0
+  82C00954  409AFFEC             bne cr6,0x82c00940
+LAB_82c00958:
+  82C00958  39600000             li r11,0x0
+  82C0095C  917E0000             stw r11,0x0(r30)
+  82C00960  917E0004             stw r11,0x4(r30)
+  82C00964  917E0008             stw r11,0x8(r30)
+  82C00968  917E000C             stw r11,0xc(r30)
+  82C0096C  38210070             addi r1,r1,0x70
+  82C00970  4810011C             b 0x82d00a8c
 
 ; 82C00978  ?reset_to_state@phys_transient_allocator@@QAAXABUallocator_state@1@@Z  (line unknown)
   82C00978  7D8802A6             mfspr r12,LR
   82C0097C  481000BD             bl 0x82d00a38
+  82C00980  9421FF80             stwu r1,-0x80(r1)
+  82C00984  7C9E2378             or r30,r4,r4
+  82C00988  80830000             lwz r4,0x0(r3)
+  82C0098C  83830014             lwz r28,0x14(r3)
+  82C00990  7C7D1B78             or r29,r3,r3
+  82C00994  817E0000             lwz r11,0x0(r30)
+  82C00998  7F045840             cmplw cr6,r4,r11
+  82C0099C  419A0020             beq cr6,0x82c009bc
+LAB_82c009a0:
+  82C009A0  7F83E378             or r3,r28,r28
+  82C009A4  83E40008             lwz r31,0x8(r4)
+  82C009A8  4BFFA5E9             bl 0x82bfaf90
+  82C009AC  817E0000             lwz r11,0x0(r30)
+  82C009B0  7FE4FB78             or r4,r31,r31
+  82C009B4  7F1F5840             cmplw cr6,r31,r11
+  82C009B8  409AFFE8             bne cr6,0x82c009a0
+LAB_82c009bc:
+  82C009BC  917D0000             stw r11,0x0(r29)
+  82C009C0  817E0004             lwz r11,0x4(r30)
+  82C009C4  917D0004             stw r11,0x4(r29)
+  82C009C8  815E0008             lwz r10,0x8(r30)
+  82C009CC  915D0008             stw r10,0x8(r29)
+  82C009D0  813E000C             lwz r9,0xc(r30)
+  82C009D4  913D000C             stw r9,0xc(r29)
+  82C009D8  38210080             addi r1,r1,0x80
+  82C009DC  481000AC             b 0x82d00a88
 
 ; 82C009E0  ?resize@phys_transient_allocator@@AAAXXZ  (line unknown)
   82C009E0  7D8802A6             mfspr r12,LR

@@ -13,12 +13,23 @@ LARGE_INTEGER _getHiResTimeStamp_bdPlatformTiming__SA_KXZ(void)
 
 
 // 82C37FD8  ?getElapsedTime@bdPlatformTiming@@SAM_K0@Z  (line unknown)
+// global DAT_84f16598 84f16598 HighGlobal char (1)
+// global DAT_84f16590 84f16590 HighGlobal longlong (8)
 
-void _getElapsedTime_bdPlatformTiming__SAM_K0_Z(void)
+void _getElapsedTime_bdPlatformTiming__SAM_K0_Z(undefined8 param_1,longlong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  longlong lVar1;
+  double dVar2;
+  
+  lVar1 = __savegprlr_28();
+  if (DAT_84f16598 == '\0') {
+    QueryPerformanceFrequency((LARGE_INTEGER *)&DAT_84f16590);
+    DAT_84f16598 = '\x01';
+  }
+  dVar2 = (double)__u64tod(param_2 - lVar1);
+  __restgprlr_28((double)((float)dVar2 / (float)DAT_84f16590));
+  return;
 }
 
 

@@ -120,48 +120,45 @@ _dwCreateUCDAccount__YAPAUTaskRecord__W4ControllerIndex_t__QAUdwCreateUCDAccount
 }
 
 
-// 825D70C0  dwUCDGetUserDetails  (line unknown)
+// 825D70C0  ?dwUCDGetUserDetails@@YAPAUTaskRecord@@W4ControllerIndex_t@@QAUdwUCDGetUserDetailsTask@@@Z  (line unknown)
 
-/* struct TaskRecord * __cdecl dwUCDGetUserDetails(enum ControllerIndex_t,struct
-   dwUCDGetUserDetailsTask * const) */
-
-TaskRecord * dwUCDGetUserDetails(ControllerIndex_t param_1,dwUCDGetUserDetailsTask *param_2)
+undefined4
+_dwUCDGetUserDetails__YAPAUTaskRecord__W4ControllerIndex_t__QAUdwUCDGetUserDetailsTask___Z
+          (uint param_1,undefined4 *param_2)
 
 {
   undefined4 uVar1;
   undefined8 in_r0;
   char cVar3;
   int iVar2;
-  ControllerIndex_t CStack00000014;
-  dwUCDGetUserDetailsTask *pdStack0000001c;
-  TaskRecord *local_2c;
+  uint uStack00000014;
+  undefined4 *puStack0000001c;
+  undefined4 local_2c;
   undefined1 auStack_24 [4];
   undefined4 *local_20;
   
-  CStack00000014 = param_1;
-  pdStack0000001c = param_2;
-  if ((param_2 == (dwUCDGetUserDetailsTask *)0x0) &&
+  uStack00000014 = param_1;
+  puStack0000001c = param_2;
+  if ((param_2 == (undefined4 *)0x0) &&
      (cVar3 = Assert_MyHandler(0xffffffff820533c0,0x47,0,0xffffffff820533dc,0xffffffff8200143a),
      cVar3 == '\0')) {
     trapWord(0x1f,in_r0,0x16);
   }
-  if ((3 < CStack00000014) &&
+  if ((3 < uStack00000014) &&
      (cVar3 = Assert_MyHandler(0xffffffff820533c0,0x48,0,0xffffffff82033de0,0xffffffff82052db0,
-                               CStack00000014,4), cVar3 == '\0')) {
+                               uStack00000014,4), cVar3 == '\0')) {
     trapWord(0x1f,in_r0,0x16);
   }
-  local_2c = (TaskRecord *)0x0;
-  iVar2 = _dwGetUCD__YAPAVbdUCD__W4ControllerIndex_t___Z(CStack00000014);
-  if ((iVar2 != 0) && (pdStack0000001c != (dwUCDGetUserDetailsTask *)0x0)) {
+  local_2c = 0;
+  iVar2 = _dwGetUCD__YAPAVbdUCD__W4ControllerIndex_t___Z(uStack00000014);
+  if ((iVar2 != 0) && (puStack0000001c != (undefined4 *)0x0)) {
     local_20 = (undefined4 *)
                _getUserDetails_bdUCD__QAA_AV__bdReference_VbdRemoteTask____QBD0PAVbdUCDAccountInfo___Z
-                         (auStack_24,iVar2,*(undefined4 *)(pdStack0000001c + 4),
-                          *(undefined4 *)(pdStack0000001c + 8),*(undefined4 *)pdStack0000001c);
+                         (auStack_24,iVar2,puStack0000001c[1],puStack0000001c[2],*puStack0000001c);
     uVar1 = *local_20;
     __1__bdReference_VbdRemoteTask____QAA_XZ(auStack_24);
-    local_2c = (TaskRecord *)
-               _TaskManager2_SetupRemoteTask__YAPAUTaskRecord__PBUTaskDefinition__W4ControllerIndex_t__PAVbdRemoteTask__PAX_Z
-                         (0xffffffff82053360,CStack00000014,uVar1,pdStack0000001c);
+    local_2c = _TaskManager2_SetupRemoteTask__YAPAUTaskRecord__PBUTaskDefinition__W4ControllerIndex_t__PAVbdRemoteTask__PAX_Z
+                         (0xffffffff82053360,uStack00000014,uVar1,puStack0000001c);
   }
   return local_2c;
 }

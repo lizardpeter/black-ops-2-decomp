@@ -42,6 +42,43 @@ LAB_83058ee0:
 ; 83058EF8  XSecurityVerify  (line unknown)
   83058EF8  7D8802A6             mfspr r12,LR
   83058EFC  480C8AE1             bl 0x831219dc
+  83058F00  9421FF90             stwu r1,-0x70(r1)
+  83058F04  7C9E2378             or r30,r4,r4
+  83058F08  7CBD2B78             or r29,r5,r5
+  83058F0C  7C7F1B78             or r31,r3,r3
+  83058F10  2F030000             cmpwi cr6,r3,0x0
+  83058F14  41990010             bgt cr6,0x83058f24
+  83058F18  2F03FFFF             cmpwi cr6,r3,-0x1
+  83058F1C  419A0008             beq cr6,0x83058f24
+  83058F20  3BE00100             li r31,0x100
+LAB_83058f24:
+  83058F24  3D60821A             lis r11,-0x7de6
+  83058F28  386BE4E4             subi r3,r11,0x1b1c
+  83058F2C  4BFF7315             bl 0x83050240
+  83058F30  28030000             cmplwi r3,0x0
+  83058F34  4082000C             bne 0x83058f40
+  83058F38  4BFF7BA1             bl 0x83050ad8
+  83058F3C  48000040             b 0x83058f7c
+LAB_83058f40:
+  83058F40  388009BD             li r4,0x9bd
+  83058F44  4BFF7205             bl 0x83050148
+  83058F48  28030000             cmplwi r3,0x0
+  83058F4C  4082001C             bne 0x83058f68
+  83058F50  4BFF7B89             bl 0x83050ad8
+  83058F54  3963FF81             subi r11,r3,0x7f
+  83058F58  216B0000             subfic r11,r11,0x0
+  83058F5C  7D6B5910             subfe r11,r11,r11
+  83058F60  7D631838             and r3,r11,r3
+  83058F64  48000018             b 0x83058f7c
+LAB_83058f68:
+  83058F68  7C6903A6             mtspr CTR,r3
+  83058F6C  7FA5EB78             or r5,r29,r29
+  83058F70  7FC4F378             or r4,r30,r30
+  83058F74  7FE3FB78             or r3,r31,r31
+  83058F78  4E800421             bctrl
+LAB_83058f7c:
+  83058F7C  38210070             addi r1,r1,0x70
+  83058F80  480C8AAC             b 0x83121a2c
 
 ; 83058F88  XSecurityGetFailureInfo  (line unknown)
   83058F88  7D8802A6             mfspr r12,LR
@@ -70,6 +107,8 @@ LAB_83058fb8:
   83058FE0  38800000             li r4,0x0
   83058FE4  7FE3FB78             or r3,r31,r31
   83058FE8  480C7E29             bl 0x83120e10
+  83058FEC  39600001             li r11,0x1
+  83058FF0  917F0014             stw r11,0x14(r31)
 LAB_83058ff4:
   83058FF4  38600000             li r3,0x0
   83058FF8  48000010             b 0x83059008

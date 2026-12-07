@@ -31,21 +31,68 @@ void __1bdUnreliableSendWindow__UAA_XZ(undefined4 *param_1)
 
 // 833E37B0  ?add@bdUnreliableSendWindow@@QAAXV?$bdReference@VbdDataChunk@@@@@Z  (line unknown)
 
-void _add_bdUnreliableSendWindow__QAAXV__bdReference_VbdDataChunk_____Z(void)
+void _add_bdUnreliableSendWindow__QAAXV__bdReference_VbdDataChunk_____Z
+               (undefined8 param_1,undefined4 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  uint uVar2;
+  undefined8 uVar1;
+  
+  uVar2 = __savegprlr_28();
+  uVar1 = _notNull___bdReference_VbdDataChunk____QBA_NXZ(param_2);
+  _bdHandleAssert__YAX_NQBD11I1ZZ
+            (uVar1,0xffffffff822e5030,0xffffffff822e4fe8,0xffffffff822e4fcc,0x19,0xffffffff822e4fb0)
+  ;
+  _enqueue___bdQueue_V__bdReference_VbdDataChunk______QAAXABV__bdReference_VbdDataChunk_____Z
+            ((ulonglong)uVar2 + 8,param_2);
+  __1__bdReference_VbdDataChunk____QAA_XZ(param_2);
+  __restgprlr_28();
+  return;
 }
 
 
 // 833E3828  ?getDataToSend@bdUnreliableSendWindow@@QAAXAAVbdPacket@@@Z  (line unknown)
 
-void _getDataToSend_bdUnreliableSendWindow__QAAXAAVbdPacket___Z(void)
+void _getDataToSend_bdUnreliableSendWindow__QAAXAAVbdPacket___Z
+               (undefined8 param_1,undefined4 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  undefined2 uVar1;
+  int iVar3;
+  char cVar4;
+  undefined8 uVar2;
+  char local_40;
+  undefined1 auStack_3c [4];
+  undefined1 auStack_38 [4];
+  undefined1 *local_34;
+  
+  iVar3 = __savegprlr_28();
+  local_40 = '\x01';
+  __0__bdReference_VbdDataChunk____QAA_XZ(auStack_3c);
+  while ((cVar4 = _isEmpty___bdQueue_V__bdReference_VbdDataChunk______QBA_NXZ(iVar3 + 8),
+         cVar4 == '\0' && (local_40 != '\0'))) {
+    uVar2 = _peek___bdQueue_V__bdReference_VbdDataChunk______QAAAAV__bdReference_VbdDataChunk____XZ
+                      (iVar3 + 8);
+    __4__bdReference_VbdDataChunk____QAAABV0_ABV0__Z(auStack_3c,uVar2);
+    uVar2 = _notNull___bdReference_VbdDataChunk____QBA_NXZ(auStack_3c);
+    _bdHandleAssert__YAX_NQBD11I1ZZ
+              (uVar2,0xffffffff822e50d0,0xffffffff822e5088,0xffffffff822e505c,0x25,
+               0xffffffff822e5040);
+    uVar1 = *(undefined2 *)(iVar3 + 4);
+    uVar2 = __C__bdReference_VbdDataChunk____QAAPAVbdDataChunk__XZ(auStack_3c);
+    _setSequenceNumber_bdDataChunk__QAAXG_Z(uVar2,uVar1);
+    local_34 = auStack_38;
+    uVar2 = ____0VbdDataChunk_____bdReference_VbdChunk____QAA_AAV__bdReference_VbdDataChunk_____Z
+                      (local_34,auStack_3c);
+    local_40 = _addChunk_bdPacket__QAA_NV__bdReference_VbdChunk_____Z(param_2,uVar2);
+    if (local_40 != '\0') {
+      *(short *)(iVar3 + 4) = *(short *)(iVar3 + 4) + 1;
+      _dequeue___bdQueue_V__bdReference_VbdDataChunk______QAAXXZ(iVar3 + 8);
+    }
+  }
+  __1__bdReference_VbdDataChunk____QAA_XZ(auStack_3c);
+  __restgprlr_28();
+  return;
 }
 
 
@@ -203,8 +250,17 @@ void _enqueue___bdQueue_V__bdReference_VbdDataChunk______QAAXABV__bdReference_Vb
 void _dequeue___bdQueue_V__bdReference_VbdDataChunk______QAAXXZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  undefined4 uVar2;
+  longlong lVar1;
+  
+  uVar2 = __savegprlr_28();
+  lVar1 = _getSize___bdQueue_V__bdReference_VbdDataChunk______QBAIXZ(uVar2);
+  _bdHandleAssert__YAX_NQBD11I1ZZ
+            (-(lVar1 != 0) & 1,0xffffffff822894b0,0xffffffff822894c0,0xffffffff822e50e4,0x14,
+             0xffffffff82289528);
+  _removeHead___bdLinkedList_V__bdReference_VbdDataChunk______QAAXXZ(uVar2);
+  __restgprlr_28();
+  return;
 }
 
 
@@ -213,8 +269,18 @@ void _dequeue___bdQueue_V__bdReference_VbdDataChunk______QAAXXZ(void)
 void _peek___bdQueue_V__bdReference_VbdDataChunk______QAAAAV__bdReference_VbdDataChunk____XZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  undefined4 uVar2;
+  longlong lVar1;
+  
+  uVar2 = __savegprlr_28();
+  lVar1 = _getSize___bdQueue_V__bdReference_VbdDataChunk______QBAIXZ(uVar2);
+  _bdHandleAssert__YAX_NQBD11I1ZZ
+            (-(lVar1 != 0) & 1,0xffffffff822894b0,0xffffffff822894c0,0xffffffff822e511c,0x1b,
+             0xffffffff82289588);
+  _getHead___bdLinkedList_V__bdReference_VbdDataChunk______QAAAAV__bdReference_VbdDataChunk____XZ
+            (uVar2);
+  __restgprlr_28();
+  return;
 }
 
 
@@ -302,22 +368,19 @@ void _clear___bdLinkedList_V__bdReference_VbdDataChunk______QAAXXZ(int *param_1)
 }
 
 
-// 833E3E28  getHead  (line unknown)
+// 833E3E28  ?getHead@?$bdLinkedList@V?$bdReference@VbdDataChunk@@@@@@QAAAAV?$bdReference@VbdDataChunk@@@@XZ  (line unknown)
 
-/* public: class bdReference<class bdDataChunk> & __cdecl bdLinkedList<class bdReference<class
-   bdDataChunk> >::getHead(void) */
-
-bdReference<bdDataChunk> * __thiscall
-bdLinkedList<bdReference<bdDataChunk>_>::getHead(bdLinkedList<bdReference<bdDataChunk>_> *this)
+int _getHead___bdLinkedList_V__bdReference_VbdDataChunk______QAAAAV__bdReference_VbdDataChunk____XZ
+              (int *param_1)
 
 {
-  bdLinkedList<bdReference<bdDataChunk>_> *pbStack00000014;
+  int *piStack00000014;
   
-  pbStack00000014 = this;
+  piStack00000014 = param_1;
   _bdHandleAssert__YAX_NQBD11I1ZZ
-            (*(int *)this != 0,0xffffffff82284b98,0xffffffff82284bac,0xffffffff822e5154,0x37,
+            (*param_1 != 0,0xffffffff82284b98,0xffffffff82284bac,0xffffffff822e5154,0x37,
              0xffffffff82284c28);
-  return *(bdReference<bdDataChunk> **)pbStack00000014;
+  return *piStack00000014;
 }
 
 

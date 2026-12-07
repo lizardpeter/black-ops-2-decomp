@@ -26,11 +26,16 @@ undefined8 XShowFriendsUI(undefined8 param_1)
 
 // 82B68900  XShowKeyboardUI  (line unknown)
 
-void XShowKeyboardUI(void)
+void XShowKeyboardUI(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+                    undefined8 param_5,undefined8 param_6,undefined8 param_7,undefined8 param_8)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_24();
+  undefined8 uVar1;
+  
+  uVar1 = __savegprlr_24();
+  uVar1 = XamShowKeyboardUI(uVar1,param_2,param_3,param_4,param_5,param_6,param_7,param_8);
+  __restgprlr_24(uVar1);
+  return;
 }
 
 
@@ -48,21 +53,30 @@ undefined8 XShowGamerCardUI(undefined8 param_1,undefined8 param_2)
 
 // 82B689C0  XShowMarketplaceUI  (line unknown)
 
-void XShowMarketplaceUI(void)
+void XShowMarketplaceUI(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  undefined8 uVar1;
+  
+  uVar1 = __savegprlr_28();
+  uVar1 = XamShowMarketplaceUI(uVar1,param_2,param_3,0xffffffffffffffff,param_4,0);
+  __restgprlr_28(uVar1);
+  return;
 }
 
 
 // 82B68A10  XShowMessageBoxUI  (line unknown)
 
-void XShowMessageBoxUI(void)
+void XShowMessageBoxUI(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+                      undefined8 param_5,undefined8 param_6,undefined8 param_7,undefined8 param_8)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_24();
+  undefined8 uVar1;
+  
+  uVar1 = __savegprlr_24();
+  uVar1 = XamShowMessageBoxUI(uVar1,param_2,param_3,param_4,param_5,param_6,param_7,param_8);
+  __restgprlr_24(uVar1);
+  return;
 }
 
 

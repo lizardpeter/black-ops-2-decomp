@@ -5,8 +5,284 @@
 void _FilterFl32GeneralSafe_OAPIPELINE__YAXPIBUSFilterParameters_1__Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  float fVar1;
+  float fVar2;
+  uint uVar3;
+  uint uVar4;
+  int iVar5;
+  float *pfVar6;
+  uint uVar7;
+  undefined8 in_r0;
+  int *piVar8;
+  BOOL BVar9;
+  ulonglong uVar10;
+  float *pfVar11;
+  ulonglong uVar12;
+  float *pfVar13;
+  ulonglong uVar14;
+  ulonglong uVar15;
+  double dVar16;
+  double dVar17;
+  double dVar18;
+  double dVar19;
+  
+  piVar8 = (int *)__savegprlr_27();
+  if (piVar8 == (int *)0x0) {
+    _DebugMessage_OAPIPELINE__YAXW4EDebugMessageType_1_PBDI1ZZ
+              (0,0xffffffff8224122c,0x9e,0xffffffff82241210);
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if (*piVar8 == 0) {
+    _DebugMessage_OAPIPELINE__YAXW4EDebugMessageType_1_PBDI1ZZ
+              (0,0xffffffff8224122c,0x9f,0xffffffff822411ec);
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if (piVar8[1] == 0) {
+    _DebugMessage_OAPIPELINE__YAXW4EDebugMessageType_1_PBDI1ZZ
+              (0,0xffffffff8224122c,0xa0,0xffffffff822411c8);
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if (piVar8[2] == 0) {
+    _DebugMessage_OAPIPELINE__YAXW4EDebugMessageType_1_PBDI1ZZ
+              (0,0xffffffff8224122c,0xa1,0xffffffff82241198);
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if (piVar8[3] == 0) {
+    _DebugMessage_OAPIPELINE__YAXW4EDebugMessageType_1_PBDI1ZZ
+              (0,0xffffffff8224122c,0xa2,0xffffffff82241168);
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if (piVar8[5] == 0) {
+    _DebugMessage_OAPIPELINE__YAXW4EDebugMessageType_1_PBDI1ZZ
+              (0,0xffffffff8224122c,0xa3,0xffffffff82241140);
+    trapWord(0x1f,in_r0,0x16);
+  }
+  uVar3 = piVar8[5];
+  trapWord(6,(ulonglong)uVar3,0);
+  if ((ulonglong)(uint)piVar8[4] != (longlong)(int)((uint)piVar8[4] / uVar3) * (longlong)(int)uVar3)
+  {
+    _DebugMessage_OAPIPELINE__YAXW4EDebugMessageType_1_PBDI1ZZ
+              (0,0xffffffff8224122c,0xa4,0xffffffff822410f8);
+    trapWord(0x1f,in_r0,0x16);
+  }
+  dVar19 = 0.0;
+  dVar18 = 1.0;
+  if (((float)piVar8[7] < 0.0) || (1.0 < (float)piVar8[7])) {
+    _DebugMessage_OAPIPELINE__YAXW4EDebugMessageType_1_PBDI1ZZ
+              (0,0xffffffff8224122c,0xa5,0xffffffff822410a0);
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if (((double)(float)piVar8[8] <= dVar19) || (1.5 < (double)(float)piVar8[8])) {
+    _DebugMessage_OAPIPELINE__YAXW4EDebugMessageType_1_PBDI1ZZ
+              (0,0xffffffff8224122c,0xa6,0xffffffff82241048);
+    trapWord(0x1f,in_r0,0x16);
+  }
+  BVar9 = IsBadReadPtr((void *)*piVar8,piVar8[4] << 2);
+  if (BVar9 != 0) {
+    _DebugMessage_OAPIPELINE__YAXW4EDebugMessageType_1_PBDI1ZZ
+              (0,0xffffffff82231908,0x9d,0xffffffff82225848);
+    trapWord(0x1f,in_r0,0x16);
+  }
+  BVar9 = IsBadWritePtr((LPVOID)piVar8[1],piVar8[4] << 2);
+  if (BVar9 != 0) {
+    _DebugMessage_OAPIPELINE__YAXW4EDebugMessageType_1_PBDI1ZZ
+              (0,0xffffffff8223192c,0xa1,0xffffffff82231954);
+    trapWord(0x1f,in_r0,0x16);
+  }
+  BVar9 = IsBadReadPtr((void *)piVar8[2],piVar8[5] << 2);
+  if (BVar9 != 0) {
+    _DebugMessage_OAPIPELINE__YAXW4EDebugMessageType_1_PBDI1ZZ
+              (0,0xffffffff82231908,0x9d,0xffffffff82225848);
+    trapWord(0x1f,in_r0,0x16);
+  }
+  BVar9 = IsBadWritePtr((LPVOID)piVar8[3],piVar8[5] << 2);
+  if (BVar9 != 0) {
+    _DebugMessage_OAPIPELINE__YAXW4EDebugMessageType_1_PBDI1ZZ
+              (0,0xffffffff8223192c,0xa1,0xffffffff82231954);
+    trapWord(0x1f,in_r0,0x16);
+  }
+  uVar3 = piVar8[6];
+  uVar4 = piVar8[1];
+  uVar14 = (ulonglong)uVar4;
+  iVar5 = *piVar8;
+  dVar19 = (double)(float)piVar8[7];
+  dVar17 = (double)(float)piVar8[8];
+  pfVar6 = (float *)piVar8[2];
+  pfVar13 = (float *)piVar8[3];
+  uVar10 = (ulonglong)(uint)piVar8[4];
+  uVar7 = piVar8[5];
+  uVar12 = (ulonglong)uVar7;
+  if (uVar3 == 0) {
+    uVar10 = uVar10 / uVar12;
+    trapWord(6,uVar12,0);
+    if ((int)uVar10 != 0) {
+      do {
+        if (uVar12 != 0) {
+          uVar15 = uVar12;
+          pfVar11 = pfVar13;
+          do {
+            dVar18 = (double)*(float *)((int)pfVar11 + ((int)pfVar6 - (int)pfVar13));
+            fVar1 = (float)(-(double)(float)((double)*pfVar11 * dVar17 -
+                                            (double)(float)((double)*(float *)((int)pfVar11 +
+                                                                              ((int)uVar14 -
+                                                                              (int)pfVar13) +
+                                                                              (iVar5 - uVar4)) -
+                                                           dVar18)) * dVar19 + (double)*pfVar11);
+            fVar2 = (float)((double)fVar1 * dVar19 + dVar18);
+            dataCacheBlockTouch(uVar14 + 0x20);
+            *pfVar11 = fVar1;
+            *(float *)((int)pfVar11 + ((int)pfVar6 - (int)pfVar13)) = fVar2;
+            *(float *)((int)pfVar11 + ((int)uVar14 - (int)pfVar13)) = fVar2;
+            pfVar11 = pfVar11 + 1;
+            uVar15 = uVar15 - 1;
+          } while (uVar15 != 0);
+        }
+        uVar10 = uVar10 - 1;
+        uVar14 = ((ulonglong)uVar7 & 0x3fffffff) * 4 + uVar14;
+      } while (uVar10 != 0);
+    }
+  }
+  else if (uVar3 == 1) {
+    uVar10 = uVar10 / uVar12;
+    trapWord(6,uVar12,0);
+    if ((int)uVar10 != 0) {
+      do {
+        if (uVar12 != 0) {
+          uVar15 = uVar12;
+          pfVar11 = pfVar13;
+          do {
+            dVar18 = (double)*(float *)((int)pfVar11 + ((int)pfVar6 - (int)pfVar13));
+            fVar1 = (float)(-(double)(float)((double)*pfVar11 * dVar17 -
+                                            (double)(float)((double)*(float *)((int)pfVar11 +
+                                                                              ((int)uVar14 -
+                                                                              (int)pfVar13) +
+                                                                              (iVar5 - uVar4)) -
+                                                           dVar18)) * dVar19 + (double)*pfVar11);
+            dataCacheBlockTouch(uVar14 + 0x20);
+            *pfVar11 = fVar1;
+            *(float *)((int)pfVar11 + ((int)pfVar6 - (int)pfVar13)) =
+                 (float)((double)fVar1 * dVar19 + dVar18);
+            *(float *)((int)pfVar11 + ((int)uVar14 - (int)pfVar13)) = fVar1;
+            pfVar11 = pfVar11 + 1;
+            uVar15 = uVar15 - 1;
+          } while (uVar15 != 0);
+        }
+        uVar10 = uVar10 - 1;
+        uVar14 = ((ulonglong)uVar7 & 0x3fffffff) * 4 + uVar14;
+      } while (uVar10 != 0);
+    }
+  }
+  else if (uVar3 < 3) {
+    uVar10 = uVar10 / uVar12;
+    trapWord(6,uVar12,0);
+    if ((int)uVar10 != 0) {
+      do {
+        if (uVar12 != 0) {
+          uVar15 = uVar12;
+          pfVar11 = pfVar13;
+          do {
+            dVar16 = (double)*(float *)((int)pfVar11 + ((int)pfVar6 - (int)pfVar13));
+            dVar18 = -(double)(float)((double)*pfVar11 * dVar17 -
+                                     (double)(float)((double)*(float *)((int)pfVar11 +
+                                                                       ((int)uVar14 - (int)pfVar13)
+                                                                       + (iVar5 - uVar4)) - dVar16))
+            ;
+            fVar1 = (float)(dVar18 * dVar19 + (double)*pfVar11);
+            dataCacheBlockTouch(uVar14 + 0x20);
+            *pfVar11 = fVar1;
+            *(float *)((int)pfVar11 + ((int)pfVar6 - (int)pfVar13)) =
+                 (float)((double)fVar1 * dVar19 + dVar16);
+            *(float *)((int)pfVar11 + ((int)uVar14 - (int)pfVar13)) = (float)dVar18;
+            pfVar11 = pfVar11 + 1;
+            uVar15 = uVar15 - 1;
+          } while (uVar15 != 0);
+        }
+        uVar10 = uVar10 - 1;
+        uVar14 = ((ulonglong)uVar7 & 0x3fffffff) * 4 + uVar14;
+      } while (uVar10 != 0);
+    }
+  }
+  else if (uVar3 == 3) {
+    uVar10 = uVar10 / uVar12;
+    trapWord(6,uVar12,0);
+    if ((int)uVar10 != 0) {
+      do {
+        if (uVar12 != 0) {
+          uVar15 = uVar12;
+          pfVar11 = pfVar13;
+          do {
+            dVar16 = (double)*(float *)(((int)pfVar6 - (int)pfVar13) + (int)pfVar11);
+            dVar18 = -(double)(float)((double)*pfVar11 * dVar17 -
+                                     (double)(float)((double)*(float *)(((int)uVar14 - (int)pfVar13)
+                                                                        + (iVar5 - uVar4) +
+                                                                       (int)pfVar11) - dVar16));
+            fVar1 = (float)(dVar18 * dVar19 + (double)*pfVar11);
+            fVar2 = (float)((double)fVar1 * dVar19 + dVar16);
+            dataCacheBlockTouch(uVar14 + 0x20);
+            *pfVar11 = fVar1;
+            *(float *)(((int)pfVar6 - (int)pfVar13) + (int)pfVar11) = fVar2;
+            *(float *)(((int)uVar14 - (int)pfVar13) + (int)pfVar11) =
+                 (float)((double)fVar2 + dVar18);
+            pfVar11 = pfVar11 + 1;
+            uVar15 = uVar15 - 1;
+          } while (uVar15 != 0);
+        }
+        uVar10 = uVar10 - 1;
+        uVar14 = ((ulonglong)uVar7 & 0x3fffffff) * 4 + uVar14;
+      } while (uVar10 != 0);
+    }
+  }
+  else if (uVar3 < 5) {
+    uVar10 = uVar10 / uVar12;
+    trapWord(6,uVar12,0);
+    if ((int)uVar10 != 0) {
+      do {
+        if (uVar12 != 0) {
+          uVar15 = uVar12;
+          pfVar13 = pfVar6;
+          do {
+            fVar1 = (float)((double)*(float *)((int)pfVar13 +
+                                              ((int)uVar14 - (int)pfVar6) + (iVar5 - uVar4)) *
+                            dVar19 + (double)(*pfVar13 * (float)(dVar18 - dVar19)));
+            dataCacheBlockTouch(uVar14 + 0x20);
+            *pfVar13 = fVar1;
+            *(float *)(((int)uVar14 - (int)pfVar6) + (int)pfVar13) = fVar1;
+            pfVar13 = pfVar13 + 1;
+            uVar15 = uVar15 - 1;
+          } while (uVar15 != 0);
+        }
+        uVar10 = uVar10 - 1;
+        uVar14 = ((ulonglong)uVar7 & 0x3fffffff) * 4 + uVar14;
+      } while (uVar10 != 0);
+    }
+  }
+  else if (uVar3 == 5) {
+    uVar10 = uVar10 / uVar12;
+    trapWord(6,uVar12,0);
+    if ((int)uVar10 != 0) {
+      do {
+        if (uVar12 != 0) {
+          uVar15 = uVar12;
+          pfVar13 = pfVar6;
+          do {
+            dVar17 = (double)*(float *)((int)pfVar13 + ((int)uVar14 - (int)pfVar6) + (iVar5 - uVar4)
+                                       );
+            fVar1 = *pfVar13 * (float)(dVar18 - dVar19) + (float)(dVar17 * dVar19);
+            dataCacheBlockTouch(uVar14 + 0x20);
+            *pfVar13 = fVar1;
+            *(float *)(((int)uVar14 - (int)pfVar6) + (int)pfVar13) = (float)(dVar17 - (double)fVar1)
+            ;
+            pfVar13 = pfVar13 + 1;
+            uVar15 = uVar15 - 1;
+          } while (uVar15 != 0);
+        }
+        uVar10 = uVar10 - 1;
+        uVar14 = ((ulonglong)uVar7 & 0x3fffffff) * 4 + uVar14;
+      } while (uVar10 != 0);
+    }
+  }
+  __restgprlr_27();
+  return;
 }
 
 
@@ -15,8 +291,206 @@ void _FilterFl32GeneralSafe_OAPIPELINE__YAXPIBUSFilterParameters_1__Z(void)
 void _FilterFl32MonoSafe_OAPIPELINE__YAXPIBUSFilterParameters_1__Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  float fVar1;
+  float *pfVar2;
+  float *pfVar3;
+  uint uVar4;
+  int iVar5;
+  uint uVar6;
+  undefined8 in_r0;
+  int *piVar7;
+  BOOL BVar8;
+  ulonglong uVar9;
+  longlong lVar10;
+  ulonglong uVar11;
+  double dVar12;
+  double dVar13;
+  double dVar14;
+  double dVar15;
+  double dVar16;
+  
+  piVar7 = (int *)__savegprlr_27();
+  if (piVar7 == (int *)0x0) {
+    _DebugMessage_OAPIPELINE__YAXW4EDebugMessageType_1_PBDI1ZZ
+              (0,0xffffffff82241278,0x16c,0xffffffff82241210);
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if (*piVar7 == 0) {
+    _DebugMessage_OAPIPELINE__YAXW4EDebugMessageType_1_PBDI1ZZ
+              (0,0xffffffff82241278,0x16d,0xffffffff822411ec);
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if (piVar7[1] == 0) {
+    _DebugMessage_OAPIPELINE__YAXW4EDebugMessageType_1_PBDI1ZZ
+              (0,0xffffffff82241278,0x16e,0xffffffff822411c8);
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if (piVar7[2] == 0) {
+    _DebugMessage_OAPIPELINE__YAXW4EDebugMessageType_1_PBDI1ZZ
+              (0,0xffffffff82241278,0x16f,0xffffffff82241198);
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if (piVar7[3] == 0) {
+    _DebugMessage_OAPIPELINE__YAXW4EDebugMessageType_1_PBDI1ZZ
+              (0,0xffffffff82241278,0x170,0xffffffff82241168);
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if (piVar7[5] != 1) {
+    _DebugMessage_OAPIPELINE__YAXW4EDebugMessageType_1_PBDI1ZZ
+              (0,0xffffffff82241278,0x171,0xffffffff82241250);
+    trapWord(0x1f,in_r0,0x16);
+  }
+  dVar15 = 0.0;
+  dVar16 = 1.0;
+  if (((float)piVar7[7] < 0.0) || (1.0 < (float)piVar7[7])) {
+    _DebugMessage_OAPIPELINE__YAXW4EDebugMessageType_1_PBDI1ZZ
+              (0,0xffffffff82241278,0x172,0xffffffff822410a0);
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if (((double)(float)piVar7[8] <= dVar15) || (1.5 < (double)(float)piVar7[8])) {
+    _DebugMessage_OAPIPELINE__YAXW4EDebugMessageType_1_PBDI1ZZ
+              (0,0xffffffff82241278,0x173,0xffffffff82241048);
+    trapWord(0x1f,in_r0,0x16);
+  }
+  BVar8 = IsBadReadPtr((void *)*piVar7,piVar7[4] << 2);
+  if (BVar8 != 0) {
+    _DebugMessage_OAPIPELINE__YAXW4EDebugMessageType_1_PBDI1ZZ
+              (0,0xffffffff82231908,0x9d,0xffffffff82225848);
+    trapWord(0x1f,in_r0,0x16);
+  }
+  BVar8 = IsBadWritePtr((LPVOID)piVar7[1],piVar7[4] << 2);
+  if (BVar8 != 0) {
+    _DebugMessage_OAPIPELINE__YAXW4EDebugMessageType_1_PBDI1ZZ
+              (0,0xffffffff8223192c,0xa1,0xffffffff82231954);
+    trapWord(0x1f,in_r0,0x16);
+  }
+  BVar8 = IsBadReadPtr((void *)piVar7[2],4);
+  if (BVar8 != 0) {
+    _DebugMessage_OAPIPELINE__YAXW4EDebugMessageType_1_PBDI1ZZ
+              (0,0xffffffff82231908,0x9d,0xffffffff82225848);
+    trapWord(0x1f,in_r0,0x16);
+  }
+  BVar8 = IsBadWritePtr((LPVOID)piVar7[3],4);
+  if (BVar8 != 0) {
+    _DebugMessage_OAPIPELINE__YAXW4EDebugMessageType_1_PBDI1ZZ
+              (0,0xffffffff8223192c,0xa1,0xffffffff82231954);
+    trapWord(0x1f,in_r0,0x16);
+  }
+  pfVar2 = (float *)piVar7[2];
+  pfVar3 = (float *)piVar7[3];
+  uVar4 = piVar7[6];
+  iVar5 = *piVar7;
+  dVar15 = (double)*pfVar2;
+  uVar6 = piVar7[1];
+  uVar11 = (ulonglong)uVar6;
+  dVar14 = (double)*pfVar3;
+  dVar13 = (double)(float)piVar7[7];
+  dVar12 = (double)(float)piVar7[8];
+  uVar9 = (ulonglong)(uint)piVar7[4];
+  if (uVar4 < 6) {
+    if (uVar4 == 1) {
+      if (uVar9 != 0) {
+        lVar10 = uVar11 + 0x10;
+        do {
+          fVar1 = (float)(-(double)(float)(dVar12 * dVar14 -
+                                          (double)(float)((double)*(float *)((int)(float *)uVar11 +
+                                                                            (iVar5 - uVar6)) -
+                                                         dVar15)) * dVar13 + dVar14);
+          dVar14 = (double)fVar1;
+          dataCacheBlockTouch(lVar10);
+          *(float *)uVar11 = fVar1;
+          dVar15 = (double)(float)(dVar14 * dVar13 + dVar15);
+          lVar10 = uVar11 + 0x14;
+          uVar9 = uVar9 - 1;
+          uVar11 = uVar11 + 4;
+        } while (uVar9 != 0);
+      }
+    }
+    else if (uVar4 == 2) {
+      if (uVar9 != 0) {
+        lVar10 = uVar11 + 0x10;
+        do {
+          dVar16 = -(double)(float)(dVar12 * dVar14 -
+                                   (double)(float)((double)*(float *)((int)(float *)uVar11 +
+                                                                     (iVar5 - uVar6)) - dVar15));
+          dVar14 = (double)(float)(dVar16 * dVar13 + dVar14);
+          dataCacheBlockTouch(lVar10);
+          *(float *)uVar11 = (float)dVar16;
+          dVar15 = (double)(float)(dVar14 * dVar13 + dVar15);
+          lVar10 = uVar11 + 0x14;
+          uVar9 = uVar9 - 1;
+          uVar11 = uVar11 + 4;
+        } while (uVar9 != 0);
+      }
+    }
+    else if (uVar4 == 3) {
+      if (uVar9 != 0) {
+        lVar10 = uVar11 + 0x10;
+        do {
+          dVar16 = -(double)(float)(dVar12 * dVar14 -
+                                   (double)(float)((double)*(float *)((int)(float *)uVar11 +
+                                                                     (iVar5 - uVar6)) - dVar15));
+          dVar14 = (double)(float)(dVar16 * dVar13 + dVar14);
+          dVar15 = (double)(float)(dVar14 * dVar13 + dVar15);
+          dataCacheBlockTouch(lVar10);
+          *(float *)uVar11 = (float)(dVar15 + dVar16);
+          lVar10 = uVar11 + 0x14;
+          uVar9 = uVar9 - 1;
+          uVar11 = uVar11 + 4;
+        } while (uVar9 != 0);
+      }
+    }
+    else if (uVar4 == 4) {
+      if (uVar9 != 0) {
+        lVar10 = uVar11 + 0x10;
+        do {
+          fVar1 = (float)((double)*(float *)((iVar5 - uVar6) + (int)(float *)uVar11) * dVar13 +
+                         (double)(float)((double)(float)(dVar16 - dVar13) * dVar15));
+          dVar15 = (double)fVar1;
+          dataCacheBlockTouch(lVar10);
+          *(float *)uVar11 = fVar1;
+          lVar10 = uVar11 + 0x14;
+          uVar9 = uVar9 - 1;
+          uVar11 = uVar11 + 4;
+        } while (uVar9 != 0);
+      }
+    }
+    else if (uVar4 == 0) {
+      if (uVar9 != 0) {
+        lVar10 = uVar11 + 0x10;
+        do {
+          dVar14 = (double)(float)(-(double)(float)(dVar12 * dVar14 -
+                                                   (double)(float)((double)*(float *)((iVar5 - uVar6
+                                                                                      ) + (int)(
+                                                  float *)uVar11) - dVar15)) * dVar13 + dVar14);
+          fVar1 = (float)(dVar14 * dVar13 + dVar15);
+          dVar15 = (double)fVar1;
+          dataCacheBlockTouch(lVar10);
+          *(float *)uVar11 = fVar1;
+          lVar10 = uVar11 + 0x14;
+          uVar9 = uVar9 - 1;
+          uVar11 = uVar11 + 4;
+        } while (uVar9 != 0);
+      }
+    }
+    else if (uVar9 != 0) {
+      lVar10 = uVar11 + 0x10;
+      do {
+        dVar12 = (double)*(float *)((iVar5 - uVar6) + (int)(float *)uVar11);
+        dVar15 = (double)(float)(dVar12 * dVar13 +
+                                (double)(float)((double)(float)(dVar16 - dVar13) * dVar15));
+        dataCacheBlockTouch(lVar10);
+        *(float *)uVar11 = (float)(dVar12 - dVar15);
+        lVar10 = uVar11 + 0x14;
+        uVar9 = uVar9 - 1;
+        uVar11 = uVar11 + 4;
+      } while (uVar9 != 0);
+    }
+  }
+  *pfVar2 = (float)dVar15;
+  *pfVar3 = (float)dVar14;
+  __restgprlr_27();
+  return;
 }
 
 
@@ -25,35 +499,291 @@ void _FilterFl32MonoSafe_OAPIPELINE__YAXPIBUSFilterParameters_1__Z(void)
 void _FilterFl32StereoSafe_OAPIPELINE__YAXPIBUSFilterParameters_1__Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  float fVar1;
+  float fVar2;
+  float *pfVar3;
+  float *pfVar4;
+  uint uVar5;
+  int iVar6;
+  int iVar7;
+  uint uVar8;
+  float *pfVar9;
+  undefined8 in_r0;
+  int *piVar10;
+  BOOL BVar11;
+  longlong lVar12;
+  float *pfVar13;
+  longlong lVar14;
+  ulonglong uVar15;
+  double dVar16;
+  double dVar17;
+  double dVar18;
+  double dVar19;
+  double dVar20;
+  double dVar21;
+  double dVar22;
+  double dVar23;
+  
+  piVar10 = (int *)__savegprlr_27();
+  if (piVar10 == (int *)0x0) {
+    _DebugMessage_OAPIPELINE__YAXW4EDebugMessageType_1_PBDI1ZZ
+              (0,0xffffffff822412ec,0x217,0xffffffff82241210);
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if (*piVar10 == 0) {
+    _DebugMessage_OAPIPELINE__YAXW4EDebugMessageType_1_PBDI1ZZ
+              (0,0xffffffff822412ec,0x218,0xffffffff822411ec);
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if (piVar10[1] == 0) {
+    _DebugMessage_OAPIPELINE__YAXW4EDebugMessageType_1_PBDI1ZZ
+              (0,0xffffffff822412ec,0x219,0xffffffff822411c8);
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if (piVar10[2] == 0) {
+    _DebugMessage_OAPIPELINE__YAXW4EDebugMessageType_1_PBDI1ZZ
+              (0,0xffffffff822412ec,0x21a,0xffffffff82241198);
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if (piVar10[3] == 0) {
+    _DebugMessage_OAPIPELINE__YAXW4EDebugMessageType_1_PBDI1ZZ
+              (0,0xffffffff822412ec,0x21b,0xffffffff82241168);
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if (piVar10[5] != 2) {
+    _DebugMessage_OAPIPELINE__YAXW4EDebugMessageType_1_PBDI1ZZ
+              (0,0xffffffff822412ec,0x21c,0xffffffff822412c4);
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if ((piVar10[4] & 1U) != 0) {
+    _DebugMessage_OAPIPELINE__YAXW4EDebugMessageType_1_PBDI1ZZ
+              (0,0xffffffff822412ec,0x21d,0xffffffff82241298);
+    trapWord(0x1f,in_r0,0x16);
+  }
+  dVar22 = 0.0;
+  dVar23 = 1.0;
+  if (((float)piVar10[7] < 0.0) || (1.0 < (float)piVar10[7])) {
+    _DebugMessage_OAPIPELINE__YAXW4EDebugMessageType_1_PBDI1ZZ
+              (0,0xffffffff822412ec,0x21e,0xffffffff822410a0);
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if (((double)(float)piVar10[8] <= dVar22) || (1.5 < (double)(float)piVar10[8])) {
+    _DebugMessage_OAPIPELINE__YAXW4EDebugMessageType_1_PBDI1ZZ
+              (0,0xffffffff822412ec,0x21f,0xffffffff82241048);
+    trapWord(0x1f,in_r0,0x16);
+  }
+  BVar11 = IsBadReadPtr((void *)*piVar10,piVar10[4] << 2);
+  if (BVar11 != 0) {
+    _DebugMessage_OAPIPELINE__YAXW4EDebugMessageType_1_PBDI1ZZ
+              (0,0xffffffff82231908,0x9d,0xffffffff82225848);
+    trapWord(0x1f,in_r0,0x16);
+  }
+  BVar11 = IsBadWritePtr((LPVOID)piVar10[1],piVar10[4] << 2);
+  if (BVar11 != 0) {
+    _DebugMessage_OAPIPELINE__YAXW4EDebugMessageType_1_PBDI1ZZ
+              (0,0xffffffff8223192c,0xa1,0xffffffff82231954);
+    trapWord(0x1f,in_r0,0x16);
+  }
+  BVar11 = IsBadReadPtr((void *)piVar10[2],8);
+  if (BVar11 != 0) {
+    _DebugMessage_OAPIPELINE__YAXW4EDebugMessageType_1_PBDI1ZZ
+              (0,0xffffffff82231908,0x9d,0xffffffff82225848);
+    trapWord(0x1f,in_r0,0x16);
+  }
+  BVar11 = IsBadWritePtr((LPVOID)piVar10[3],8);
+  if (BVar11 != 0) {
+    _DebugMessage_OAPIPELINE__YAXW4EDebugMessageType_1_PBDI1ZZ
+              (0,0xffffffff8223192c,0xa1,0xffffffff82231954);
+    trapWord(0x1f,in_r0,0x16);
+  }
+  pfVar3 = (float *)piVar10[2];
+  pfVar4 = (float *)piVar10[3];
+  uVar5 = piVar10[6];
+  iVar6 = *piVar10;
+  dVar21 = (double)*pfVar3;
+  iVar7 = piVar10[4];
+  dVar19 = (double)*pfVar4;
+  dVar20 = (double)pfVar3[1];
+  dVar18 = (double)pfVar4[1];
+  dVar22 = (double)(float)piVar10[7];
+  dVar17 = (double)(float)piVar10[8];
+  uVar8 = piVar10[1];
+  uVar15 = (ulonglong)uVar8;
+  dVar23 = (double)(float)(dVar23 - dVar22);
+  if (uVar5 < 6) {
+    if (uVar5 == 1) {
+      if (iVar7 != 0) {
+        lVar14 = uVar15 + 4;
+        pfVar13 = (float *)(iVar6 + -8);
+        lVar12 = (ulonglong)(iVar7 - 1U >> 1) + 1;
+        do {
+          pfVar13 = pfVar13 + 2;
+          pfVar9 = (float *)lVar14;
+          fVar1 = (float)(-(double)(float)(dVar17 * dVar19 -
+                                          (double)(float)((double)*pfVar13 - dVar21)) * dVar22 +
+                         dVar19);
+          dVar19 = (double)fVar1;
+          fVar2 = (float)(-(double)(float)(dVar17 * dVar18 -
+                                          (double)(float)((double)*(float *)((int)pfVar9 +
+                                                                            (iVar6 - uVar8)) -
+                                                         dVar20)) * dVar22 + dVar18);
+          dVar18 = (double)fVar2;
+          dataCacheBlockTouch(lVar14 + 0xc);
+          pfVar9[-1] = fVar1;
+          dVar21 = (double)(float)(dVar19 * dVar22 + dVar21);
+          *pfVar9 = fVar2;
+          lVar14 = lVar14 + 8;
+          dVar20 = (double)(float)(dVar18 * dVar22 + dVar20);
+          lVar12 = lVar12 + -1;
+        } while (lVar12 != 0);
+      }
+    }
+    else if (uVar5 == 2) {
+      if (iVar7 != 0) {
+        lVar14 = uVar15 + 4;
+        pfVar13 = (float *)(iVar6 + -8);
+        lVar12 = (ulonglong)(iVar7 - 1U >> 1) + 1;
+        do {
+          pfVar13 = pfVar13 + 2;
+          pfVar9 = (float *)lVar14;
+          dVar16 = -(double)(float)(dVar17 * dVar19 - (double)(float)((double)*pfVar13 - dVar21));
+          dVar23 = -(double)(float)(dVar17 * dVar18 -
+                                   (double)(float)((double)*(float *)((int)pfVar9 + (iVar6 - uVar8))
+                                                  - dVar20));
+          dVar19 = (double)(float)(dVar16 * dVar22 + dVar19);
+          dVar18 = (double)(float)(dVar23 * dVar22 + dVar18);
+          dataCacheBlockTouch(lVar14 + 0xc);
+          pfVar9[-1] = (float)dVar16;
+          dVar21 = (double)(float)(dVar19 * dVar22 + dVar21);
+          *pfVar9 = (float)dVar23;
+          lVar14 = lVar14 + 8;
+          dVar20 = (double)(float)(dVar18 * dVar22 + dVar20);
+          lVar12 = lVar12 + -1;
+        } while (lVar12 != 0);
+      }
+    }
+    else if (uVar5 == 3) {
+      if (iVar7 != 0) {
+        lVar14 = uVar15 + 4;
+        pfVar13 = (float *)(iVar6 + -8);
+        lVar12 = (ulonglong)(iVar7 - 1U >> 1) + 1;
+        do {
+          pfVar13 = pfVar13 + 2;
+          pfVar9 = (float *)lVar14;
+          dVar16 = -(double)(float)(dVar17 * dVar19 - (double)(float)((double)*pfVar13 - dVar21));
+          dVar23 = -(double)(float)(dVar17 * dVar18 -
+                                   (double)(float)((double)*(float *)((int)pfVar9 + (iVar6 - uVar8))
+                                                  - dVar20));
+          dVar19 = (double)(float)(dVar16 * dVar22 + dVar19);
+          dVar18 = (double)(float)(dVar23 * dVar22 + dVar18);
+          dVar21 = (double)(float)(dVar19 * dVar22 + dVar21);
+          dVar20 = (double)(float)(dVar18 * dVar22 + dVar20);
+          dataCacheBlockTouch(lVar14 + 0xc);
+          pfVar9[-1] = (float)(dVar21 + dVar16);
+          *pfVar9 = (float)(dVar20 + dVar23);
+          lVar14 = lVar14 + 8;
+          lVar12 = lVar12 + -1;
+        } while (lVar12 != 0);
+      }
+    }
+    else if (uVar5 == 4) {
+      if (iVar7 != 0) {
+        lVar14 = uVar15 + 4;
+        pfVar13 = (float *)(iVar6 + -8);
+        lVar12 = (ulonglong)(iVar7 - 1U >> 1) + 1;
+        do {
+          pfVar13 = pfVar13 + 2;
+          pfVar9 = (float *)lVar14;
+          fVar1 = (float)((double)*pfVar13 * dVar22 + (double)(float)(dVar23 * dVar21));
+          dVar21 = (double)fVar1;
+          fVar2 = (float)((double)*(float *)((int)pfVar9 + (iVar6 - uVar8)) * dVar22 +
+                         (double)(float)(dVar23 * dVar20));
+          dVar20 = (double)fVar2;
+          dataCacheBlockTouch(lVar14 + 0xc);
+          pfVar9[-1] = fVar1;
+          *pfVar9 = fVar2;
+          lVar14 = lVar14 + 8;
+          lVar12 = lVar12 + -1;
+        } while (lVar12 != 0);
+      }
+    }
+    else if (uVar5 == 0) {
+      if (iVar7 != 0) {
+        lVar14 = uVar15 + 4;
+        pfVar13 = (float *)(iVar6 + -8);
+        lVar12 = (ulonglong)(iVar7 - 1U >> 1) + 1;
+        do {
+          pfVar13 = pfVar13 + 2;
+          pfVar9 = (float *)lVar14;
+          dVar19 = (double)(float)(-(double)(float)(dVar17 * dVar19 -
+                                                   (double)(float)((double)*pfVar13 - dVar21)) *
+                                   dVar22 + dVar19);
+          dVar18 = (double)(float)(-(double)(float)(dVar17 * dVar18 -
+                                                   (double)(float)((double)*(float *)((iVar6 - uVar8
+                                                                                      ) + (int)
+                                                  pfVar9) - dVar20)) * dVar22 + dVar18);
+          fVar1 = (float)(dVar19 * dVar22 + dVar21);
+          dVar21 = (double)fVar1;
+          fVar2 = (float)(dVar18 * dVar22 + dVar20);
+          dVar20 = (double)fVar2;
+          dataCacheBlockTouch(lVar14 + 0xc);
+          pfVar9[-1] = fVar1;
+          *pfVar9 = fVar2;
+          lVar14 = lVar14 + 8;
+          lVar12 = lVar12 + -1;
+        } while (lVar12 != 0);
+      }
+    }
+    else if (iVar7 != 0) {
+      lVar14 = uVar15 + 4;
+      pfVar13 = (float *)(iVar6 + -8);
+      lVar12 = (ulonglong)(iVar7 - 1U >> 1) + 1;
+      do {
+        pfVar13 = pfVar13 + 2;
+        pfVar9 = (float *)lVar14;
+        dVar17 = (double)*(float *)((int)pfVar9 + (iVar6 - uVar8));
+        dVar21 = (double)(float)((double)*pfVar13 * dVar22 + (double)(float)(dVar23 * dVar21));
+        dVar20 = (double)(float)(dVar17 * dVar22 + (double)(float)(dVar23 * dVar20));
+        dataCacheBlockTouch(lVar14 + 0xc);
+        pfVar9[-1] = (float)((double)*pfVar13 - dVar21);
+        *pfVar9 = (float)(dVar17 - dVar20);
+        lVar14 = lVar14 + 8;
+        lVar12 = lVar12 + -1;
+      } while (lVar12 != 0);
+    }
+  }
+  *pfVar3 = (float)dVar21;
+  pfVar3[1] = (float)dVar20;
+  *pfVar4 = (float)dVar19;
+  pfVar4[1] = (float)dVar18;
+  __restgprlr_27();
+  return;
 }
 
 
-// 830F1668  GetOptimalFilterFunction  (line unknown)
+// 830F1668  ?GetOptimalFilterFunction@OAPIPELINE@@YAP6AXPIBUSFilterParameters@1@@ZI@Z  (line unknown)
 
-/* void (__cdecl*__cdecl OAPIPELINE::GetOptimalFilterFunction(unsigned int))(struct
-   OAPIPELINE::SFilterParameters const * __restrict) */
-
-_func_void_SFilterParameters_ptr * OAPIPELINE::GetOptimalFilterFunction(uint param_1)
+undefined8
+_GetOptimalFilterFunction_OAPIPELINE__YAP6AXPIBUSFilterParameters_1__ZI_Z(ulonglong param_1)
 
 {
-  code *pcVar1;
+  undefined8 in_r0;
+  undefined8 uVar1;
   
-  if (param_1 == 0) {
-                    /* WARNING: Subroutine does not return */
+  if ((param_1 & 0xffffffff) == 0) {
     _DebugMessage_OAPIPELINE__YAXW4EDebugMessageType_1_PBDI1ZZ
-              (0,0xffffffff82241310,0x62,0xffffffff82240f00);
+              (param_1,0xffffffff82241310,0x62,0xffffffff82240f00);
+    trapWord(0x1f,in_r0,0x16);
   }
-  if (param_1 == 1) {
-    pcVar1 = _FilterFl32MonoSafe_OAPIPELINE__YAXPIBUSFilterParameters_1__Z;
+  if ((param_1 & 0xffffffff) == 1) {
+    uVar1 = 0xffffffff830f0c90;
   }
-  else if (param_1 == 2) {
-    pcVar1 = _FilterFl32StereoSafe_OAPIPELINE__YAXPIBUSFilterParameters_1__Z;
+  else if ((param_1 & 0xffffffff) == 2) {
+    uVar1 = 0xffffffff830f10e8;
   }
   else {
-    pcVar1 = _FilterFl32GeneralSafe_OAPIPELINE__YAXPIBUSFilterParameters_1__Z;
+    uVar1 = 0xffffffff830f0698;
   }
-  return pcVar1;
+  return uVar1;
 }
 

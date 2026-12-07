@@ -3,6 +3,47 @@
 ; 826E2258  ?Com_SurfaceTypeFromName@@YAHPBD@Z  (line unknown)
   826E2258  7D8802A6             mfspr r12,LR
   826E225C  4861E7DD             bl 0x82d00a38
+  826E2260  9421FF80             stwu r1,-0x80(r1)
+  826E2264  7C7C1B78             or r28,r3,r3
+  826E2268  2B030000             cmplwi cr6,r3,0x0
+  826E226C  419A0058             beq cr6,0x826e22c4
+  826E2270  3D608200             lis r11,-0x7e00
+  826E2274  388B5B3C             addi r4,r11,0x5b3c
+  826E2278  4BFFC789             bl 0x826dea00
+  826E227C  2F030000             cmpwi cr6,r3,0x0
+  826E2280  409A000C             bne cr6,0x826e228c
+  826E2284  38210080             addi r1,r1,0x80
+  826E2288  4861E800             b 0x82d00a88
+LAB_826e228c:
+  826E228C  3D6082D9             lis r11,-0x7d27
+  826E2290  3BC00000             li r30,0x0
+  826E2294  3BABBEF8             subi r29,r11,0x4108
+  826E2298  7FBFEB78             or r31,r29,r29
+LAB_826e229c:
+  826E229C  7F83E378             or r3,r28,r28
+  826E22A0  809F0000             lwz r4,0x0(r31)
+  826E22A4  4BFFC75D             bl 0x826dea00
+  826E22A8  2F030000             cmpwi cr6,r3,0x0
+  826E22AC  419A0024             beq cr6,0x826e22d0
+  826E22B0  3BFF0014             addi r31,r31,0x14
+  826E22B4  397D026C             addi r11,r29,0x26c
+  826E22B8  3BDE0001             addi r30,r30,0x1
+  826E22BC  7F1F5800             cmpw cr6,r31,r11
+  826E22C0  4198FFDC             blt cr6,0x826e229c
+LAB_826e22c4:
+  826E22C4  3860FFFF             li r3,-0x1
+  826E22C8  38210080             addi r1,r1,0x80
+  826E22CC  4861E7BC             b 0x82d00a88
+LAB_826e22d0:
+  826E22D0  57CB103A             rlwinm r11,r30,0x2,0x0,0x1d
+  826E22D4  395D0008             addi r10,r29,0x8
+  826E22D8  7D3E5A14             add r9,r30,r11
+  826E22DC  5528103A             rlwinm r8,r9,0x2,0x0,0x1d
+  826E22E0  7CE8502E             lwzx r7,r8,r10
+  826E22E4  7CE6A670             srawi r6,r7,0x14
+  826E22E8  54C306BE             rlwinm r3,r6,0x0,0x1a,0x1f
+  826E22EC  38210080             addi r1,r1,0x80
+  826E22F0  4861E798             b 0x82d00a88
 
 ; 826E22F8  ?Com_SurfaceTypeToName@@YAPBDH@Z  (line unknown)
   826E22F8  7D8802A6             mfspr r12,LR
@@ -54,7 +95,7 @@ LAB_826e2394:
   826E23A4  EBE1FFF0             ld r31,-0x10(r1)
   826E23A8  4E800020             blr
 
-; 826E23B0  Com_SurfaceBurns  (line unknown)
+; 826E23B0  ?Com_SurfaceBurns@@YA_NH@Z  (line unknown)
   826E23B0  3963FFFF             subi r11,r3,0x1
   826E23B4  2B0B0018             cmplwi cr6,r11,0x18
   826E23B8  41990088             bgt cr6,0x826e2440
@@ -72,7 +113,7 @@ caseD_2:
   826E2440  38600000             li r3,0x0
   826E2444  4E800020             blr
 
-; 826E2448  Com_SurfaceFloats  (line unknown)
+; 826E2448  ?Com_SurfaceFloats@@YA_NH@Z  (line unknown)
   826E2448  2F030015             cmpwi cr6,r3,0x15
   826E244C  419A001C             beq cr6,0x826e2468
   826E2450  2F030017             cmpwi cr6,r3,0x17
@@ -86,7 +127,7 @@ LAB_826e2468:
   826E2468  38600001             li r3,0x1
   826E246C  4E800020             blr
 
-; 826E2470  Com_SurfaceDensity  (line unknown)
+; 826E2470  ?Com_SurfaceDensity@@YAMH@Z  (line unknown)
   826E2470  3963FFF0             subi r11,r3,0x10
   826E2474  2B0B000B             cmplwi cr6,r11,0xb
   826E2478  41990094             bgt cr6,0x826e250c
@@ -126,7 +167,7 @@ caseD_11:
   826E2510  C02B0F30             lfs f1,0xf30(r11)
   826E2514  4E800020             blr
 
-; 826E2518  Com_SurfaceFrictionScale  (line unknown)
+; 826E2518  ?Com_SurfaceFrictionScale@@YAMH@Z  (line unknown)
   826E2518  3963FFFA             subi r11,r3,0x6
   826E251C  2B0B000D             cmplwi cr6,r11,0xd
   826E2520  41990078             bgt cr6,0x826e2598
@@ -154,7 +195,7 @@ caseD_7:
   826E259C  C02B0F30             lfs f1,0xf30(r11)
   826E25A0  4E800020             blr
 
-; 826E25A8  Com_SurfaceBounceScale  (line unknown)
+; 826E25A8  ?Com_SurfaceBounceScale@@YAMH@Z  (line unknown)
   826E25A8  3963FFFA             subi r11,r3,0x6
   826E25AC  2B0B000D             cmplwi cr6,r11,0xd
   826E25B0  41990078             bgt cr6,0x826e2628

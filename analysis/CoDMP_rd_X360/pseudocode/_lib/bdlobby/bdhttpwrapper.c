@@ -37,8 +37,41 @@ void __1bdHTTPWrapper__UAA_XZ(undefined4 *param_1)
 void _run_bdHTTPWrapper__UAAIPAX_Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  int iVar1;
+  int iVar2;
+  char cVar3;
+  
+  iVar1 = __savegprlr_28();
+  do {
+    _wait_bdSemaphore__QAA_NXZ(*(undefined4 *)(iVar1 + 0x14));
+    iVar2 = _getStatus_bdHTTPClient__QBA_AW4BD_HTTP_STATUS_1_XZ(iVar1 + 0x28);
+    if (iVar2 == 1) {
+      _bdHandleAssert__YAX_NQBD11I1ZZ
+                (*(int *)(iVar1 + 0x1c) == 1,0xffffffff82290ed8,0xffffffff82290e98,
+                 0xffffffff82290e84,0x2d,0xffffffff82290e78);
+      _performOperation_bdHTTPClient__QAAXXZ(iVar1 + 0x28);
+      cVar3 = _isAborted_bdHTTPClient__QBA_NXZ(iVar1 + 0x28);
+      if (cVar3 == '\0') {
+        iVar2 = _getStatus_bdHTTPClient__QBA_AW4BD_HTTP_STATUS_1_XZ(iVar1 + 0x28);
+        if (iVar2 == 2) {
+          *(undefined4 *)(iVar1 + 0x1c) = 2;
+        }
+        else {
+          iVar2 = _getStatus_bdHTTPClient__QBA_AW4BD_HTTP_STATUS_1_XZ(iVar1 + 0x28);
+          _bdHandleAssert__YAX_NQBD11I1ZZ
+                    (iVar2 != 1,0xffffffff82290f50,0xffffffff82290f10,0xffffffff82290efc,0x40,
+                     0xffffffff82290ef0);
+          *(undefined4 *)(iVar1 + 0x1c) = 3;
+        }
+      }
+      else {
+        *(undefined4 *)(iVar1 + 0x1c) = 3;
+      }
+      *(undefined4 *)(iVar1 + 0x20) = 0;
+    }
+  } while (*(char *)(iVar1 + 0xc) == '\0');
+  __restgprlr_28(0);
+  return;
 }
 
 

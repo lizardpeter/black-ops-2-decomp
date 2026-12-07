@@ -48,6 +48,61 @@ LAB_82d0c23c:
 ; 82D0C278  _getptd_noexit  (line unknown)
   82D0C278  7D8802A6             mfspr r12,LR
   82D0C27C  4BFF47C1             bl 0x82d00a3c
+  82D0C280  9421FF90             stwu r1,-0x70(r1)
+  82D0C284  4BE5B80D             bl 0x82b67a90
+  82D0C288  3FC082EC             lis r30,-0x7d14
+  82D0C28C  7C7D1B78             or r29,r3,r3
+  82D0C290  807E6E60             lwz r3,0x6e60(r30)
+  82D0C294  48030A2D             bl 0x82d3ccc0
+  82D0C298  7C7F1B79             or. r31,r3,r3
+  82D0C29C  4082008C             bne 0x82d0c328
+  82D0C2A0  38800001             li r4,0x1
+  82D0C2A4  807E6E60             lwz r3,0x6e60(r30)
+  82D0C2A8  48030A29             bl 0x82d3ccd0
+  82D0C2AC  2C030000             cmpwi r3,0x0
+  82D0C2B0  41820088             beq 0x82d0c338
+  82D0C2B4  388000C4             li r4,0xc4
+  82D0C2B8  38600001             li r3,0x1
+  82D0C2BC  4BFFBE45             bl 0x82d08100
+  82D0C2C0  7C7F1B79             or. r31,r3,r3
+  82D0C2C4  807E6E60             lwz r3,0x6e60(r30)
+  82D0C2C8  41820054             beq 0x82d0c31c
+  82D0C2CC  7FE4FB78             or r4,r31,r31
+  82D0C2D0  48030A01             bl 0x82d3ccd0
+  82D0C2D4  2C030000             cmpwi r3,0x0
+  82D0C2D8  41820034             beq 0x82d0c30c
+  82D0C2DC  3D608225             lis r11,-0x7ddb
+  82D0C2E0  39400000             li r10,0x0
+  82D0C2E4  396B9688             subi r11,r11,0x6978
+  82D0C2E8  39200001             li r9,0x1
+  82D0C2EC  915F0008             stw r10,0x8(r31)
+  82D0C2F0  917F005C             stw r11,0x5c(r31)
+  82D0C2F4  913F0014             stw r9,0x14(r31)
+  82D0C2F8  4BE59AD9             bl 0x82b65dd0
+  82D0C2FC  3960FFFF             li r11,-0x1
+  82D0C300  907F0000             stw r3,0x0(r31)
+  82D0C304  917F0004             stw r11,0x4(r31)
+  82D0C308  48000030             b 0x82d0c338
+LAB_82d0c30c:
+  82D0C30C  7FE3FB78             or r3,r31,r31
+  82D0C310  4BFF89D9             bl 0x82d04ce8
+  82D0C314  3BE00000             li r31,0x0
+  82D0C318  48000020             b 0x82d0c338
+LAB_82d0c31c:
+  82D0C31C  38800000             li r4,0x0
+  82D0C320  480309B1             bl 0x82d3ccd0
+  82D0C324  48000014             b 0x82d0c338
+LAB_82d0c328:
+  82D0C328  397FFFFF             subi r11,r31,0x1
+  82D0C32C  216B0000             subfic r11,r11,0x0
+  82D0C330  7D6B5910             subfe r11,r11,r11
+  82D0C334  7D7FF838             and r31,r11,r31
+LAB_82d0c338:
+  82D0C338  7FA3EB78             or r3,r29,r29
+  82D0C33C  4BE65675             bl 0x82b719b0
+  82D0C340  7FE3FB78             or r3,r31,r31
+  82D0C344  38210070             addi r1,r1,0x70
+  82D0C348  4BFF4744             b 0x82d00a8c
 
 ; 82D0C350  _getptd  (line unknown)
   82D0C350  7D8802A6             mfspr r12,LR

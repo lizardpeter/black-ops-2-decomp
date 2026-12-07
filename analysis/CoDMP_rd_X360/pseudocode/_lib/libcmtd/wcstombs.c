@@ -2,11 +2,163 @@
 
 // 8315A6F8  _wcstombs_l_helper  (line unknown)
 
-void _wcstombs_l_helper(void)
+void _wcstombs_l_helper(undefined8 param_1,LPCWSTR param_2,uint param_3,undefined4 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  WCHAR WVar1;
+  undefined8 in_r0;
+  LPSTR lpMultiByteStr;
+  int iVar2;
+  int *piVar3;
+  uint uVar4;
+  LPCWSTR pWStack0000001c;
+  uint uStack00000024;
+  uint local_60;
+  int local_5c;
+  BOOL local_54;
+  undefined1 auStack_50 [4];
+  CHAR aCStack_4c [8];
+  uint local_44;
+  uint local_40;
+  LPCWSTR local_3c;
+  
+  lpMultiByteStr = (LPSTR)__savegprlr_27();
+  local_60 = 0;
+  local_54 = 0;
+  if ((lpMultiByteStr == (LPSTR)0x0) || (param_3 != 0)) {
+    local_44 = (uint)LZCOUNT(param_2) >> 5 ^ 1;
+    if ((local_44 == 0) &&
+       (iVar2 = _CrtDbgReportW(2,0xffffffff8226b0c8,0x66,0,0xffffffff8226b138), iVar2 == 1)) {
+      trapWord(0x1f,in_r0,0x16);
+    }
+    if (local_44 == 0) {
+      piVar3 = _errno();
+      *piVar3 = 0x16;
+      _invalid_parameter(0xffffffff8226b138,0xffffffff8226b0a0,0xffffffff8226b0c8,0x66,0);
+      local_60 = 0xffffffff;
+    }
+    else {
+      __0_LocaleUpdate__QAA_PAUlocaleinfo_struct___Z(auStack_50,param_4);
+      if (lpMultiByteStr == (LPSTR)0x0) {
+        piVar3 = (int *)_GetLocaleT__LocaleUpdate__QAAPAUlocaleinfo_struct__XZ(auStack_50);
+        if (*(int *)(*piVar3 + 0x14) == 0) {
+          local_40 = 0;
+          for (local_3c = param_2; local_60 = local_40, *local_3c != L'\0'; local_3c = local_3c + 1)
+          {
+            if (0xff < (ushort)*local_3c) {
+              piVar3 = _errno();
+              *piVar3 = 0x2a;
+              local_60 = 0xffffffff;
+              break;
+            }
+            local_40 = local_40 + 1;
+          }
+        }
+        else {
+          piVar3 = (int *)_GetLocaleT__LocaleUpdate__QAAPAUlocaleinfo_struct__XZ(auStack_50);
+          iVar2 = WideCharToMultiByte(*(UINT *)(*piVar3 + 4),0,param_2,-1,(LPSTR)0x0,0,(LPCSTR)0x0,
+                                      &local_54);
+          if ((iVar2 == 0) || (local_54 != 0)) {
+            piVar3 = _errno();
+            *piVar3 = 0x2a;
+            local_60 = 0xffffffff;
+          }
+          else {
+            local_60 = iVar2 - 1;
+          }
+        }
+      }
+      else {
+        piVar3 = (int *)_GetLocaleT__LocaleUpdate__QAAPAUlocaleinfo_struct__XZ(auStack_50);
+        pWStack0000001c = param_2;
+        if (*(int *)(*piVar3 + 0x14) == 0) {
+          for (; local_60 < param_3; local_60 = local_60 + 1) {
+            if (0xff < (ushort)*pWStack0000001c) {
+              piVar3 = _errno();
+              *piVar3 = 0x2a;
+              local_60 = 0xffffffff;
+              break;
+            }
+            lpMultiByteStr[local_60] = (CHAR)*pWStack0000001c;
+            WVar1 = *pWStack0000001c;
+            pWStack0000001c = pWStack0000001c + 1;
+            if (WVar1 == L'\0') break;
+          }
+        }
+        else {
+          piVar3 = (int *)_GetLocaleT__LocaleUpdate__QAAPAUlocaleinfo_struct__XZ(auStack_50);
+          if (*(int *)(*piVar3 + 0xac) == 1) {
+            uStack00000024 = param_3;
+            if (param_3 != 0) {
+              uStack00000024 = _wcsncnt__YAIPB_WI_Z(param_2,param_3);
+            }
+            piVar3 = (int *)_GetLocaleT__LocaleUpdate__QAAPAUlocaleinfo_struct__XZ(auStack_50);
+            local_60 = WideCharToMultiByte(*(UINT *)(*piVar3 + 4),0,param_2,uStack00000024,
+                                           lpMultiByteStr,uStack00000024,(LPCSTR)0x0,&local_54);
+            if ((local_60 == 0) || (local_54 != 0)) {
+              piVar3 = _errno();
+              *piVar3 = 0x2a;
+              local_60 = 0xffffffff;
+            }
+            else if (lpMultiByteStr[local_60 - 1] == '\0') {
+              local_60 = local_60 - 1;
+            }
+          }
+          else {
+            piVar3 = (int *)_GetLocaleT__LocaleUpdate__QAAPAUlocaleinfo_struct__XZ(auStack_50);
+            local_60 = WideCharToMultiByte(*(UINT *)(*piVar3 + 4),0,param_2,-1,lpMultiByteStr,
+                                           param_3,(LPCSTR)0x0,&local_54);
+            if ((local_60 == 0) || (local_54 != 0)) {
+              if ((local_54 == 0) && (iVar2 = GetLastError(), iVar2 == 0x7a)) {
+                while (local_60 < param_3) {
+                  piVar3 = (int *)_GetLocaleT__LocaleUpdate__QAAPAUlocaleinfo_struct__XZ(auStack_50)
+                  ;
+                  iVar2 = *(int *)(*piVar3 + 0xac);
+                  piVar3 = (int *)_GetLocaleT__LocaleUpdate__QAAPAUlocaleinfo_struct__XZ(auStack_50)
+                  ;
+                  uVar4 = WideCharToMultiByte(*(UINT *)(*piVar3 + 4),0,pWStack0000001c,1,aCStack_4c,
+                                              iVar2,(LPCSTR)0x0,&local_54);
+                  if ((uVar4 == 0) || (local_54 != 0)) {
+                    piVar3 = _errno();
+                    *piVar3 = 0x2a;
+                    local_60 = 0xffffffff;
+                    break;
+                  }
+                  if (((int)uVar4 < 0) || (5 < uVar4)) {
+                    piVar3 = _errno();
+                    *piVar3 = 0x2a;
+                    local_60 = 0xffffffff;
+                    break;
+                  }
+                  if (param_3 < local_60 + uVar4) break;
+                  for (local_5c = 0; local_5c < (int)uVar4; local_5c = local_5c + 1) {
+                    lpMultiByteStr[local_60] = aCStack_4c[local_5c];
+                    if (lpMultiByteStr[local_60] == '\0') goto LAB_8315ac54;
+                    local_60 = local_60 + 1;
+                  }
+                  pWStack0000001c = pWStack0000001c + 1;
+                }
+              }
+              else {
+                piVar3 = _errno();
+                *piVar3 = 0x2a;
+                local_60 = 0xffffffff;
+              }
+            }
+            else {
+              local_60 = local_60 - 1;
+            }
+          }
+        }
+      }
+    }
+  }
+  else {
+    local_60 = 0;
+  }
+LAB_8315ac54:
+  __restgprlr_27(local_60);
+  return;
 }
 
 
@@ -103,7 +255,6 @@ errno_t _wcstombs_s_l(size_t *_PtNumOfCharConverted,char *_Dst,size_t _DstSizeIn
       else {
         local_24 = sStack00000024 - 1;
       }
-                    /* WARNING: Subroutine does not return */
       memset(pcStack0000001c + 1,0xfe,local_24);
     }
     if (psStack00000014 != (size_t *)0x0) {
@@ -131,7 +282,6 @@ errno_t _wcstombs_s_l(size_t *_PtNumOfCharConverted,char *_Dst,size_t _DstSizeIn
           else {
             local_1c = sStack00000024 - 1;
           }
-                    /* WARNING: Subroutine does not return */
           memset(pcStack0000001c + 1,0xfe,local_1c);
         }
         piVar2 = _errno();
@@ -151,7 +301,6 @@ errno_t _wcstombs_s_l(size_t *_PtNumOfCharConverted,char *_Dst,size_t _DstSizeIn
                 else {
                   local_18 = sStack00000024 - 1;
                 }
-                    /* WARNING: Subroutine does not return */
                 memset(pcStack0000001c + 1,0xfe,local_18);
               }
               bVar3 = sStack00000024 <= local_38;

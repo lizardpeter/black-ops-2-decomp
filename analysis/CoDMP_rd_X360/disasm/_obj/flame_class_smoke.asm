@@ -554,7 +554,7 @@ LAB_82af76dc:
   82AF76EC  EBE1FFF0             ld r31,-0x10(r1)
   82AF76F0  4E800020             blr
 
-; 82AF76F8  Flame_Class_Smoke_Render_Item  (line unknown)
+; 82AF76F8  ?Flame_Class_Smoke_Render_Item@@YAXW4LocalClientNum_t@@PAUflameSmoke_t@@@Z  (line unknown)
   82AF76F8  7D8802A6             mfspr r12,LR
   82AF76FC  9181FFF8             stw r12,-0x8(r1)
   82AF7700  9421FEC0             stwu r1,-0x140(r1)
@@ -847,7 +847,7 @@ LAB_82af7b54:
   82AF7B5C  7D8803A6             mtspr LR,r12
   82AF7B60  4E800020             blr
 
-; 82AF7B68  Flame_Class_Smoke_Render_All  (line unknown)
+; 82AF7B68  ?Flame_Class_Smoke_Render_All@@YAXW4LocalClientNum_t@@@Z  (line unknown)
   82AF7B68  7D8802A6             mfspr r12,LR
   82AF7B6C  9181FFF8             stw r12,-0x8(r1)
   82AF7B70  9421FFA0             stwu r1,-0x60(r1)

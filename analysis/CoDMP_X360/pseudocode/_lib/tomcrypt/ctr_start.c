@@ -2,10 +2,95 @@
 
 // 822A5428  ctr_start  (line unknown)
 
-void ctr_start(void)
+void ctr_start(undefined8 param_1,ulonglong param_2,ulonglong param_3,undefined8 param_4,
+              undefined8 param_5,ulonglong param_6,ulonglong param_7)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_20();
+  int *piVar1;
+  uint uVar2;
+  int iVar3;
+  FILE *pFVar4;
+  int iVar5;
+  char cVar6;
+  uint uVar7;
+  int iVar8;
+  
+  iVar3 = __savegprlr_20();
+  if ((param_2 & 0xffffffff) == 0) {
+    pFVar4 = __iob_func();
+    fprintf(pFVar4 + 2,"LTC_ARGCHK \'%s\' failure on line %d of file %s\n",0xffffffff8225b358,0x28,
+            0xffffffff8225b31c);
+  }
+  if ((param_3 & 0xffffffff) == 0) {
+    pFVar4 = __iob_func();
+    fprintf(pFVar4 + 2,"LTC_ARGCHK \'%s\' failure on line %d of file %s\n",0xffffffff8225aecc,0x29,
+            0xffffffff8225b31c);
+  }
+  if ((param_7 & 0xffffffff) == 0) {
+    pFVar4 = __iob_func();
+    fprintf(pFVar4 + 2,"LTC_ARGCHK \'%s\' failure on line %d of file %s\n",0xffffffff8225b2b8,0x2a,
+            0xffffffff8225b31c);
+  }
+  if (((iVar3 < 0) || (0x1f < iVar3)) ||
+     (iVar8 = iVar3 * 0x60, *(int *)(&cipher_descriptor + iVar8) == 0)) {
+    __restgprlr_20(10);
+    return;
+  }
+  uVar7 = (uint)param_6 & 0xff;
+  if ((param_6 & 0xff) == 0) {
+    uVar7 = *(uint *)(&DAT_853b86d0 + iVar8);
+  }
+  piVar1 = (int *)param_7;
+  piVar1[4] = uVar7;
+  if (*(int *)(&DAT_853b86d0 + iVar8) < (int)uVar7) {
+    __restgprlr_20(0x10);
+    return;
+  }
+  uVar2 = (uint)param_6 & 0x1000;
+  if (uVar2 == 0x1000) {
+    piVar1[4] = *(int *)(&DAT_853b86d0 + iVar8) - uVar7;
+  }
+  iVar5 = (**(code **)(&DAT_853b86d8 + iVar8))(param_3,param_4,param_5,param_7 + 0x114);
+  if (iVar5 == 0) {
+    iVar8 = *(int *)(&DAT_853b86d0 + iVar8);
+    *piVar1 = iVar3;
+    iVar3 = 0;
+    piVar1[2] = 0;
+    piVar1[3] = uVar2;
+    piVar1[1] = iVar8;
+    if (0 < iVar8) {
+      do {
+        *(undefined1 *)((int)piVar1 + iVar3 + 0x14) = *(undefined1 *)(iVar3 + (int)param_2);
+        iVar3 = iVar3 + 1;
+      } while (iVar3 < piVar1[1]);
+    }
+    if ((param_6 & 0x2000) != 0) {
+      if (piVar1[3] == 0) {
+        iVar3 = 0;
+        if (0 < piVar1[4]) {
+          do {
+            cVar6 = *(char *)((int)piVar1 + iVar3 + 0x14) + '\x01';
+            *(char *)((int)piVar1 + iVar3 + 0x14) = cVar6;
+            if (cVar6 != '\0') break;
+            iVar3 = iVar3 + 1;
+          } while (iVar3 < piVar1[4]);
+        }
+      }
+      else {
+        iVar3 = piVar1[1] + -1;
+        if (piVar1[4] <= iVar3) {
+          do {
+            cVar6 = *(char *)((int)piVar1 + iVar3 + 0x14) + '\x01';
+            *(char *)((int)piVar1 + iVar3 + 0x14) = cVar6;
+            if (cVar6 != '\0') break;
+            iVar3 = iVar3 + -1;
+          } while (piVar1[4] <= iVar3);
+        }
+      }
+    }
+    (**(code **)(&DAT_853b86dc + *piVar1 * 0x60))(param_7 + 0x14,param_7 + 0x94,param_7 + 0x114);
+  }
+  __restgprlr_20();
+  return;
 }
 

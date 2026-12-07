@@ -3,10 +3,10 @@
 ; 82BCCC18  ?prvFreeMCLMSPredictor@xWMA@@YAXPAUMCLMSPredictor@1@@Z  (line unknown)
   82BCCC18  4E800020             blr
 
-; 82BCCC20  prvMCLMSPredictorReset  (line unknown)
+; 82BCCC20  ?prvMCLMSPredictorReset@xWMA@@YAXPAUCAudioObject@1@PAUMCLMSPredictor@1@@Z  (line unknown)
   82BCCC20  4E800020             blr
 
-; 82BCCC28  prvInitMCLMSPredictor  (line unknown)
+; 82BCCC28  ?prvInitMCLMSPredictor@xWMA@@YAHPAUCAudioObject@1@PAUMCLMSPredictor@1@F@Z  (line unknown)
   82BCCC28  38600000             li r3,0x0
   82BCCC2C  4E800020             blr
 
@@ -22,14 +22,14 @@
 ; 82BCCC48  ?prvMCLMSPredictorPred_I32_C@xWMA@@YAXPAUCAudioObject@1@PAUMCLMSPredictor@1@PAJ2J@Z  (line unknown)
   82BCCC48  4E800020             blr
 
-; 82BCCC50  prvFreeLMSPredictor  (line unknown)
+; 82BCCC50  ?prvFreeLMSPredictor@xWMA@@YAXPAULMSPredictor@1@@Z  (line unknown)
   82BCCC50  4E800020             blr
 
-; 82BCCC58  prvResetLMSPredictor  (line unknown)
+; 82BCCC58  ?prvResetLMSPredictor@xWMA@@YAHPAUCAudioObject@1@PAULMSPredictor@1@@Z  (line unknown)
   82BCCC58  38600000             li r3,0x0
   82BCCC5C  4E800020             blr
 
-; 82BCCC60  prvInitLMSPredictor  (line unknown)
+; 82BCCC60  ?prvInitLMSPredictor@xWMA@@YAHPAULMSPredictor@1@GPAEPAJJ@Z  (line unknown)
   82BCCC60  38600000             li r3,0x0
   82BCCC64  4E800020             blr
 

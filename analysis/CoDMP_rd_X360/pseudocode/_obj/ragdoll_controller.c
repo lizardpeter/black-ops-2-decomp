@@ -57,11 +57,10 @@ int _Ragdoll_BodyPrevBoneOrientations__YAPAUBoneOrientation__PAURagdollBody___Z(
 }
 
 
-// 82ABE830  Ragdoll_DoControllers  (line unknown)
+// 82ABE830  ?Ragdoll_DoControllers@@YAXPBUcpose_t@@PBUDObj@@QAH@Z  (line unknown)
 
-/* void __cdecl Ragdoll_DoControllers(struct cpose_t const *,struct DObj const *,int * const) */
-
-void Ragdoll_DoControllers(cpose_t *param_1,DObj *param_2,int *param_3)
+void _Ragdoll_DoControllers__YAXPBUcpose_t__PBUDObj__QAH_Z
+               (int param_1,int param_2,undefined4 param_3)
 
 {
   byte bVar1;
@@ -70,48 +69,47 @@ void Ragdoll_DoControllers(cpose_t *param_1,DObj *param_2,int *param_3)
   int iVar2;
   int iVar3;
   int iVar5;
-  cpose_t *pcStack00000014;
-  DObj *pDStack0000001c;
-  int *piStack00000024;
+  int iStack00000014;
+  int iStack0000001c;
+  undefined4 uStack00000024;
   int local_40;
   int local_3c;
   int local_34;
   undefined4 *local_24;
   undefined4 local_20;
   
-  pcStack00000014 = param_1;
-  pDStack0000001c = param_2;
-  piStack00000024 = param_3;
-  if ((param_1 == (cpose_t *)0x0) &&
+  iStack00000014 = param_1;
+  iStack0000001c = param_2;
+  uStack00000024 = param_3;
+  if ((param_1 == 0) &&
      (cVar4 = Assert_MyHandler(0xffffffff821048f8,0x3b,0,0xffffffff8200e4cc,0xffffffff8200143a),
      cVar4 == '\0')) {
     trapWord(0x1f,in_r0,0x16);
   }
-  if ((pDStack0000001c == (DObj *)0x0) &&
+  if ((iStack0000001c == 0) &&
      (cVar4 = Assert_MyHandler(0xffffffff821048f8,0x3c,0,0xffffffff8200b82c,0xffffffff8200143a),
      cVar4 == '\0')) {
     trapWord(0x1f,in_r0,0x16);
   }
-  if ((pcStack00000014[5] != (cpose_t)0x0) &&
-     ((*(int *)(pcStack00000014 + 8) != 0 || (*(int *)(pcStack00000014 + 0x14) != 0)))) {
-    if (*(int *)(pcStack00000014 + 0x14) == 0) {
-      local_20 = *(undefined4 *)(pcStack00000014 + 8);
+  if ((*(char *)(iStack00000014 + 5) != '\0') &&
+     ((*(int *)(iStack00000014 + 8) != 0 || (*(int *)(iStack00000014 + 0x14) != 0)))) {
+    if (*(int *)(iStack00000014 + 0x14) == 0) {
+      local_20 = *(undefined4 *)(iStack00000014 + 8);
     }
     else {
-      local_20 = *(undefined4 *)(pcStack00000014 + 0x14);
+      local_20 = *(undefined4 *)(iStack00000014 + 0x14);
     }
     iVar2 = _Ragdoll_HandleBody__YAPAURagdollBody__H_Z(local_20);
     cVar4 = _Ragdoll_BodyPoseValid__YA_NPAURagdollBody___Z(iVar2);
     if ((cVar4 != '\0') &&
-       (iVar3 = _DObjGetRotTransArray__YAPAUDObjAnimMat__PBUDObj___Z(pDStack0000001c), iVar3 != 0))
-    {
+       (iVar3 = _DObjGetRotTransArray__YAPAUDObjAnimMat__PBUDObj___Z(iStack0000001c), iVar3 != 0)) {
       local_40 = iVar2 + 0x3c;
       local_24 = (undefined4 *)
                  _Ragdoll_BodyBoneOrientations__YAPAUBoneOrientation__PAURagdollBody___Z(iVar2);
       for (local_3c = 0; local_3c < *(int *)(iVar2 + 0x38); local_3c = local_3c + 1) {
         bVar1 = *(byte *)(local_40 + 4);
         cVar4 = _DObjSetSkelRotTransIndex__YA_NPBUDObj__QBHH_Z
-                          (pDStack0000001c,piStack00000024,(uint)bVar1);
+                          (iStack0000001c,uStack00000024,(uint)bVar1);
         if (cVar4 != '\0') {
           iVar5 = iVar3 + (uint)bVar1 * 0x20;
           *(undefined4 *)(iVar5 + 0x10) = *local_24;
@@ -127,7 +125,7 @@ void Ragdoll_DoControllers(cpose_t *param_1,DObj *param_2,int *param_3)
       for (local_3c = 0; local_3c < *(int *)(iVar2 + 0x1c4); local_3c = local_3c + 1) {
         bVar1 = *(byte *)(local_34 + 4);
         cVar4 = _DObjSetSkelRotTransIndex__YA_NPBUDObj__QBHH_Z
-                          (pDStack0000001c,piStack00000024,(uint)bVar1);
+                          (iStack0000001c,uStack00000024,(uint)bVar1);
         if (cVar4 != '\0') {
           iVar5 = iVar3 + (uint)bVar1 * 0x20;
           *(undefined4 *)(iVar5 + 0x10) = *local_24;

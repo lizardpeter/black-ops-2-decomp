@@ -2743,7 +2743,7 @@ LAB_8316d024:
   8316D31C  7D8803A6             mtspr LR,r12
   8316D320  4E800020             blr
 
-; 8316D328  phys_frame_advance  (line unknown)
+; 8316D328  ?phys_frame_advance@phys_sys@@SAXM@Z  (line unknown)
   8316D328  7D8802A6             mfspr r12,LR
   8316D32C  9181FFF8             stw r12,-0x8(r1)
   8316D330  9421FFA0             stwu r1,-0x60(r1)

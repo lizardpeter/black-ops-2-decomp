@@ -36,5 +36,5 @@
   8265E538  7D8803A6             mtspr LR,r12
   8265E53C  4E800020             blr
 
-; 8265E540  UI_FriendsUpdate  (line unknown)
+; 8265E540  ?UI_FriendsUpdate@@YAXW4ControllerIndex_t@@@Z  (line unknown)
   8265E540  4E800020             blr

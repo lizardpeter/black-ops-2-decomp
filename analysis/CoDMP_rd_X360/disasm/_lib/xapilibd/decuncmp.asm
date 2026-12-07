@@ -50,11 +50,33 @@ LAB_8306952c:
   83069558  396B0001             addi r11,r11,0x1
   8306955C  7D6903A6             mtspr CTR,r11
   83069560  39600030             li r11,0x30
+LAB_83069564:
   83069564  38C00080             li r6,0x80
   83069568  7C06F22C             dcbt r6,r30
   8306956C  7C06FA2C             dcbt r6,r31
-  83069570  13C8F447             vcmpneh. v30,v8,v30
-  83069574  13E0F407             vcmpneb. v31,v0,v30
+  83069570  13C8F447             lvrx128 vr62,r8,r30
+  83069574  13E0F407             lvlx128 vr63,0,r30
+  83069578  17FFF2F5             vor128 vr63,vr63,vr62
+  8306957C  13AAF447             lvrx128 vr61,r10,r30
+  83069580  13C8F407             lvlx128 vr62,r8,r30
+  83069584  17DEEAF5             vor128 vr62,vr62,vr61
+  83069588  138BF447             lvrx128 vr60,r11,r30
+  8306958C  13AAF407             lvlx128 vr61,r10,r30
+  83069590  17BDE2F5             vor128 vr61,vr61,vr60
+  83069594  1369F447             lvrx128 vr59,r9,r30
+  83069598  138BF407             lvlx128 vr60,r11,r30
+  8306959C  3BDE0040             addi r30,r30,0x40
+  830695A0  13E0FD07             stvlx128 vr63,0,r31
+  830695A4  179CDAF5             vor128 vr60,vr60,vr59
+  830695A8  13FF4547             stvrx128 vr63,r31,r8
+  830695AC  13DF4507             stvlx128 vr62,r31,r8
+  830695B0  13DF5547             stvrx128 vr62,r31,r10
+  830695B4  13BF5507             stvlx128 vr61,r31,r10
+  830695B8  13BF5D47             stvrx128 vr61,r31,r11
+  830695BC  139F5D07             stvlx128 vr60,r31,r11
+  830695C0  139F4D47             stvrx128 vr60,r31,r9
+  830695C4  3BFF0040             addi r31,r31,0x40
+  830695C8  4200FF9C             bdnz 0x83069564
 LAB_830695cc:
   830695CC  7F1F3840             cmplw cr6,r31,r7
   830695D0  40980038             bge cr6,0x83069608
@@ -63,9 +85,15 @@ LAB_830695cc:
   830695DC  556BE13E             rlwinm r11,r11,0x1c,0x4,0x1f
   830695E0  396B0001             addi r11,r11,0x1
   830695E4  7D6903A6             mtspr CTR,r11
-  830695E8  13E0F407             vcmpneb. v31,v0,v30
-  830695EC  13C8F447             vcmpneh. v30,v8,v30
+LAB_830695e8:
+  830695E8  13E0F407             lvlx128 vr63,0,r30
+  830695EC  13C8F447             lvrx128 vr62,r8,r30
   830695F0  3BDE0010             addi r30,r30,0x10
+  830695F4  17FFF2F5             vor128 vr63,vr63,vr62
+  830695F8  13E0FD07             stvlx128 vr63,0,r31
+  830695FC  13FF4547             stvrx128 vr63,r31,r8
+  83069600  3BFF0010             addi r31,r31,0x10
+  83069604  4200FFE4             bdnz 0x830695e8
 LAB_83069608:
   83069608  7F1FD040             cmplw cr6,r31,r26
   8306960C  40980020             bge cr6,0x8306962c

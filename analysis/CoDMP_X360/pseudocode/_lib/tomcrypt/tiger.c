@@ -23,21 +23,154 @@ undefined8 tiger_init(undefined8 *param_1)
 
 // 822B8D48  tiger_process  (line unknown)
 
-void tiger_process(void)
+void tiger_process(undefined8 param_1,ulonglong param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  uint uVar1;
+  int iVar3;
+  FILE *pFVar4;
+  undefined8 uVar2;
+  int iVar5;
+  ulonglong uVar6;
+  
+  iVar3 = __savegprlr_27();
+  if (iVar3 == 0) {
+    pFVar4 = __iob_func();
+    fprintf(pFVar4 + 2,"LTC_ARGCHK \'%s\' failure on line %d of file %s\n",0xffffffff8225ad44,0x2a4,
+            0xffffffff8225c6e4);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    pFVar4 = __iob_func();
+    fprintf(pFVar4 + 2,"LTC_ARGCHK \'%s\' failure on line %d of file %s\n",0xffffffff8225ad50,0x2a4,
+            0xffffffff8225c6e4);
+  }
+  if (0x40 < *(uint *)(iVar3 + 0x20)) {
+    __restgprlr_27(0x10);
+    return;
+  }
+joined_r0x822b8ddc:
+  if ((param_3 & 0xffffffff) == 0) {
+    uVar2 = 0;
+  }
+  else {
+    uVar1 = *(uint *)(iVar3 + 0x20);
+    if (((ulonglong)uVar1 != 0) || ((param_3 & 0xffffffff) < 0x40)) goto LAB_822b8e18;
+    uVar2 = _tiger_compress__YAHPATHash_state__PAE_Z(iVar3,param_2);
+    if ((int)uVar2 == 0) {
+      param_2 = param_2 + 0x40;
+      param_3 = param_3 - 0x40;
+      goto LAB_822b8e70;
+    }
+  }
+  goto LAB_822b8e88;
+LAB_822b8e18:
+  uVar6 = 0x40 - (ulonglong)uVar1;
+  if ((param_3 & 0xffffffff) < (uVar6 & 0xffffffff)) {
+    uVar6 = param_3;
+  }
+  memcpy((void *)(uVar1 + iVar3 + 0x24),(void *)param_2,(size_t)uVar6);
+  param_2 = uVar6 + param_2;
+  iVar5 = (size_t)uVar6 + *(int *)(iVar3 + 0x20);
+  param_3 = param_3 - uVar6;
+  *(int *)(iVar3 + 0x20) = iVar5;
+  if (iVar5 == 0x40) {
+    uVar2 = _tiger_compress__YAHPATHash_state__PAE_Z(iVar3,iVar3 + 0x24);
+    if ((int)uVar2 != 0) {
+LAB_822b8e88:
+      __restgprlr_27(uVar2);
+      return;
+    }
+    *(undefined4 *)(iVar3 + 0x20) = 0;
+LAB_822b8e70:
+    *(longlong *)(iVar3 + 0x18) = *(longlong *)(iVar3 + 0x18) + 0x200;
+  }
+  goto joined_r0x822b8ddc;
 }
 
 
 // 822B8E90  tiger_done  (line unknown)
 
-void tiger_done(void)
+void tiger_done(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  int iVar1;
+  undefined1 *puVar2;
+  undefined8 *puVar3;
+  FILE *pFVar4;
+  uint uVar5;
+  
+  puVar3 = (undefined8 *)__savegprlr_28();
+  if (puVar3 == (undefined8 *)0x0) {
+    pFVar4 = __iob_func();
+    fprintf(pFVar4 + 2,"LTC_ARGCHK \'%s\' failure on line %d of file %s\n",0xffffffff8225ad44,0x2ae,
+            0xffffffff8225c6e4);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    pFVar4 = __iob_func();
+    fprintf(pFVar4 + 2,"LTC_ARGCHK \'%s\' failure on line %d of file %s\n",0xffffffff8225ad5c,0x2af,
+            0xffffffff8225c6e4);
+  }
+  uVar5 = *(uint *)(puVar3 + 4);
+  if (0x3f < uVar5) {
+    __restgprlr_28(0x10);
+    return;
+  }
+  puVar3[3] = ((ulonglong)uVar5 & 0x1fffffff) * 8 + puVar3[3];
+  ((undefined1 *)(uVar5 + (int)puVar3))[0x24] = 1;
+  uVar5 = *(int *)(puVar3 + 4) + 1;
+  *(uint *)(puVar3 + 4) = uVar5;
+  if (0x38 < uVar5) {
+    while (uVar5 < 0x40) {
+      ((undefined1 *)((int)puVar3 + *(int *)(puVar3 + 4)))[0x24] = 0;
+      iVar1 = *(int *)(puVar3 + 4);
+      *(int *)(puVar3 + 4) = iVar1 + 1;
+      uVar5 = iVar1 + 1;
+    }
+    _tiger_compress__YAHPATHash_state__PAE_Z(puVar3,(undefined1 *)((int)puVar3 + 0x24));
+    *(undefined4 *)(puVar3 + 4) = 0;
+  }
+  uVar5 = *(uint *)(puVar3 + 4);
+  while (uVar5 < 0x38) {
+    ((undefined1 *)((int)puVar3 + *(int *)(puVar3 + 4)))[0x24] = 0;
+    uVar5 = *(int *)(puVar3 + 4) + 1;
+    *(uint *)(puVar3 + 4) = uVar5;
+  }
+  *(undefined1 *)((int)puVar3 + 99) = *(undefined1 *)(puVar3 + 3);
+  *(undefined1 *)((int)puVar3 + 0x62) = *(undefined1 *)((int)puVar3 + 0x19);
+  *(undefined1 *)((int)puVar3 + 0x61) = *(undefined1 *)((int)puVar3 + 0x1a);
+  *(undefined1 *)(puVar3 + 0xc) = *(undefined1 *)((int)puVar3 + 0x1b);
+  *(undefined1 *)((int)puVar3 + 0x5f) = *(undefined1 *)((int)puVar3 + 0x1c);
+  *(undefined1 *)((int)puVar3 + 0x5e) = *(undefined1 *)((int)puVar3 + 0x1d);
+  *(undefined1 *)((int)puVar3 + 0x5d) = *(undefined1 *)((int)puVar3 + 0x1e);
+  *(char *)((int)puVar3 + 0x5c) = (char)puVar3[3];
+  _tiger_compress__YAHPATHash_state__PAE_Z(puVar3,(undefined1 *)((int)puVar3 + 0x24));
+  puVar2 = (undefined1 *)param_2;
+  puVar2[7] = *(undefined1 *)puVar3;
+  puVar2[6] = *(undefined1 *)((int)puVar3 + 1);
+  puVar2[5] = *(undefined1 *)((int)puVar3 + 2);
+  puVar2[4] = *(undefined1 *)((int)puVar3 + 3);
+  puVar2[3] = *(undefined1 *)((int)puVar3 + 4);
+  puVar2[2] = *(undefined1 *)((int)puVar3 + 5);
+  puVar2[1] = *(undefined1 *)((int)puVar3 + 6);
+  *puVar2 = (char)*puVar3;
+  puVar2[0xf] = *(undefined1 *)(puVar3 + 1);
+  puVar2[0xe] = *(undefined1 *)((int)puVar3 + 9);
+  puVar2[0xd] = *(undefined1 *)((int)puVar3 + 10);
+  puVar2[0xc] = *(undefined1 *)((int)puVar3 + 0xb);
+  puVar2[0xb] = *(undefined1 *)((int)puVar3 + 0xc);
+  puVar2[10] = *(undefined1 *)((int)puVar3 + 0xd);
+  puVar2[9] = *(undefined1 *)((int)puVar3 + 0xe);
+  puVar2[8] = (char)puVar3[1];
+  puVar2[0x17] = *(undefined1 *)(puVar3 + 2);
+  puVar2[0x16] = *(undefined1 *)((int)puVar3 + 0x11);
+  puVar2[0x15] = *(undefined1 *)((int)puVar3 + 0x12);
+  puVar2[0x14] = *(undefined1 *)((int)puVar3 + 0x13);
+  puVar2[0x13] = *(undefined1 *)((int)puVar3 + 0x14);
+  puVar2[0x12] = *(undefined1 *)((int)puVar3 + 0x15);
+  puVar2[0x11] = *(undefined1 *)((int)puVar3 + 0x16);
+  puVar2[0x10] = (char)puVar3[2];
+  __restgprlr_28(0);
+  return;
 }
 
 
@@ -46,7 +179,56 @@ void tiger_done(void)
 void tiger_test(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  char cVar1;
+  byte bVar2;
+  byte bVar3;
+  char *pcVar4;
+  undefined **ppuVar5;
+  char *pcVar6;
+  byte *pbVar7;
+  undefined **ppuVar8;
+  byte local_b0 [24];
+  byte abStack_98 [8];
+  undefined8 local_90;
+  undefined8 local_88;
+  undefined8 local_80;
+  undefined8 local_78;
+  undefined4 local_70;
+  
   __savegprlr_29();
+  ppuVar8 = &PTR_s__8225c718;
+  do {
+    pcVar4 = *ppuVar8;
+    local_70 = 0;
+    local_78 = 0;
+    local_88 = 0xfedcba9876543210;
+    local_90 = 0x123456789abcdef;
+    local_80 = 0xf096a5b4c3b2e187;
+    pcVar6 = pcVar4;
+    do {
+      cVar1 = *pcVar6;
+      pcVar6 = pcVar6 + 1;
+    } while (cVar1 != '\0');
+    tiger_process(&local_90,pcVar4,pcVar6 + (-1 - (int)pcVar4));
+    tiger_done(&local_90,local_b0);
+    pbVar7 = local_b0;
+    ppuVar5 = ppuVar8 + 1;
+    do {
+      bVar2 = *pbVar7;
+      bVar3 = *(byte *)ppuVar5;
+      if ((ulonglong)bVar2 - (ulonglong)bVar3 != 0) break;
+      pbVar7 = pbVar7 + 1;
+      ppuVar5 = (undefined **)((int)ppuVar5 + 1);
+    } while (pbVar7 != abStack_98);
+    if ((int)((ulonglong)bVar2 - (ulonglong)bVar3) != 0) {
+      __restgprlr_29(5);
+      return;
+    }
+    ppuVar8 = ppuVar8 + 7;
+    if (-0x7dda385d < (int)ppuVar8) {
+      __restgprlr_29(0);
+      return;
+    }
+  } while( true );
 }
 

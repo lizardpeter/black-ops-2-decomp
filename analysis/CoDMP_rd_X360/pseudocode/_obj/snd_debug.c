@@ -22,18 +22,81 @@ void _SND_DebugFini__YAXXZ(void)
 
 
 // 82C11868  ?SND_DebugDrawWorldSounds@@YAXH@Z  (line unknown)
+// global snd_solo_alias_substring 848552b4 HighGlobal dvar_t * (4)
+// global snd_mute_alias_substring 84855570 HighGlobal dvar_t * (4)
+// global snd_solo_loaded 84855338 HighGlobal dvar_t * (4)
+// global snd_solo_streams 848be7b4 HighGlobal dvar_t * (4)
+// global snd_solo_snapshot_group 84855298 HighGlobal dvar_t * (4)
 
 /* WARNING: Removing unreachable block (ram,0x82c1188c) */
 
-void _SND_DebugDrawWorldSounds__YAXH_Z(undefined4 param_1)
+void _SND_DebugDrawWorldSounds__YAXH_Z(int param_1)
 
 {
-  undefined4 uStack00000014;
+  undefined8 in_r0;
+  char cVar1;
+  int iStack00000014;
+  float local_1c30 [2];
+  int local_1c28;
+  undefined1 auStack_1c20 [7168];
+  char *local_20;
+  int local_1c;
+  char *local_18;
+  char *local_14;
+  uint local_10;
+  undefined4 local_c;
   
-  uStack00000014 = param_1;
+  iStack00000014 = param_1;
   PIXBeginNamedEvent_Copy_NoVarArgs(0xffffffffffffffff,0xffffffff821312c4);
-                    /* WARNING: Subroutine does not return */
+  local_c = 0;
   _PROFC_BeginEntry__YAXXZ();
+  if (iStack00000014 == 0) {
+    _PROFC_EndEntry__YAXXZ();
+    PIXEndNamedEvent();
+  }
+  else {
+    local_1c = -1;
+    local_1c30[0] = -2.0;
+    XMemSet(auStack_1c20,0,0x1c00);
+    local_20 = (char *)_Dvar_GetString__YAPBDPBUdvar_t___Z(snd_solo_alias_substring);
+    local_18 = (char *)_Dvar_GetString__YAPBDPBUdvar_t___Z(snd_mute_alias_substring);
+    for (local_1c28 = 0; local_1c28 < 0x44; local_1c28 = local_1c28 + 1) {
+      if (*(int *)(&DAT_84eb9000 + local_1c28 * 4) != 0) {
+        if (((&DAT_84eb1968)[local_1c28 * 0x70] == 0) &&
+           (cVar1 = Assert_MyHandler(0xffffffff82131284,0xd1,0,0xffffffff821312a8,0xffffffff8200143a
+                                    ), cVar1 == '\0')) {
+          trapWord(0x1f,in_r0,0x16);
+        }
+        if ((((((*(uint *)((&DAT_84eb1968)[local_1c28 * 0x70] + 0x18) & 2) != 0) &&
+              (((local_20 == (char *)0x0 || (*local_20 == '\0')) ||
+               (cVar1 = _SND_IsSoloAlias__YA_NPBUSndAlias___Z((&DAT_84eb1968)[local_1c28 * 0x70]),
+               cVar1 != '\0')))) &&
+             (((local_18 == (char *)0x0 || (*local_18 == '\0')) ||
+              (cVar1 = _SND_IsMuteAlias__YA_NPBUSndAlias___Z((&DAT_84eb1968)[local_1c28 * 0x70]),
+              cVar1 == '\0')))) &&
+            (((*(uint *)((&DAT_84eb1968)[local_1c28 * 0x70] + 0x18) & 0x18000) != 0x8000 ||
+             (cVar1 = _Dvar_GetBool__YA_NPBUdvar_t___Z(snd_solo_loaded), cVar1 != '\0')))) &&
+           (((((int)(((ulonglong)*(uint *)((&DAT_84eb1968)[local_1c28 * 0x70] + 0x18) & 0x18000) >>
+                    0xf) != 2 &&
+              ((int)(((ulonglong)*(uint *)((&DAT_84eb1968)[local_1c28 * 0x70] + 0x18) & 0x18000) >>
+                    0xf) != 3)) ||
+             (cVar1 = _Dvar_GetBool__YA_NPBUdvar_t___Z(snd_solo_streams), cVar1 != '\0')) &&
+            ((((local_14 = (char *)_Dvar_GetString__YAPBDPBUdvar_t___Z(snd_solo_snapshot_group),
+               local_14 == (char *)0x0 || (*local_14 == '\0')) ||
+              (local_10 = atoi(local_14), (int)local_10 < 0)) ||
+             (local_10 == *(byte *)((&DAT_84eb1968)[local_1c28 * 0x70] + 0x5f))))))) {
+          _DebugDrawWorldSound3D__YAXHHPAH0PAM_Z
+                    (local_1c28,iStack00000014,auStack_1c20,&local_1c,local_1c30);
+        }
+      }
+    }
+    if (((local_1c != -1) && (0.93 <= local_1c30[0])) && (iStack00000014 == 1)) {
+      _DebugDrawWorldSound3D__YAXHHPAH0PAM_Z(local_1c,3,auStack_1c20,0,0);
+    }
+    _PROFC_EndEntry__YAXXZ();
+    PIXEndNamedEvent();
+  }
+  return;
 }
 
 
@@ -452,26 +515,26 @@ int _SND_GetSoundOverlay__YAHQAUSndOverlayInfo__HH_Z(int param_1,int param_2,int
 }
 
 
-// 82C12BC8  SND_GetSoundOverlay  (line unknown)
+// 82C12BC8  ?SND_GetSoundOverlay@@YAHW4SndOverlayType@@QAUSndOverlayInfo@@H@Z  (line unknown)
 
-/* int __cdecl SND_GetSoundOverlay(enum SndOverlayType,struct SndOverlayInfo * const,int) */
-
-int SND_GetSoundOverlay(SndOverlayType param_1,SndOverlayInfo *param_2,int param_3)
+undefined8
+_SND_GetSoundOverlay__YAHW4SndOverlayType__QAUSndOverlayInfo__H_Z
+          (int param_1,int param_2,int param_3)
 
 {
   undefined8 in_r0;
   char cVar2;
-  int iVar1;
-  SndOverlayType SStack00000014;
-  SndOverlayInfo *pSStack0000001c;
+  undefined8 uVar1;
+  int iStack00000014;
+  int iStack0000001c;
   int iStack00000024;
   int local_1c;
   int local_18;
   
-  SStack00000014 = param_1;
-  pSStack0000001c = param_2;
+  iStack00000014 = param_1;
+  iStack0000001c = param_2;
   iStack00000024 = param_3;
-  if ((param_2 == (SndOverlayInfo *)0x0) &&
+  if ((param_2 == 0) &&
      (cVar2 = Assert_MyHandler(0xffffffff82131284,0x173,0,0xffffffff82009b7c,0xffffffff8200143a),
      cVar2 == '\0')) {
     trapWord(0x1f,in_r0,0x16);
@@ -481,27 +544,27 @@ int SND_GetSoundOverlay(SndOverlayType param_1,SndOverlayInfo *param_2,int param
      cVar2 == '\0')) {
     trapWord(0x1f,in_r0,0x16);
   }
-  if (SStack00000014 == 1) {
+  if (iStack00000014 == 1) {
     if (iStack00000024 < 0x3b) {
       local_1c = iStack00000024;
     }
     else {
       local_1c = 0x3a;
     }
-    iVar1 = _SND_GetSoundOverlay__YAHQAUSndOverlayInfo__HH_Z(pSStack0000001c,10,local_1c);
+    uVar1 = _SND_GetSoundOverlay__YAHQAUSndOverlayInfo__HH_Z(iStack0000001c,10,local_1c);
   }
-  else if (SStack00000014 == 2) {
+  else if (iStack00000014 == 2) {
     if (iStack00000024 < 0xb) {
       local_18 = iStack00000024;
     }
     else {
       local_18 = 10;
     }
-    iVar1 = _SND_GetSoundOverlay__YAHQAUSndOverlayInfo__HH_Z(pSStack0000001c,0,local_18);
+    uVar1 = _SND_GetSoundOverlay__YAHQAUSndOverlayInfo__HH_Z(iStack0000001c,0,local_18);
   }
   else {
-    iVar1 = 0;
+    uVar1 = 0;
   }
-  return iVar1;
+  return uVar1;
 }
 

@@ -804,11 +804,9 @@ void _Live_SetControllerNetCodeVersion__YAXW4ControllerIndex_t___Z(undefined4 pa
 }
 
 
-// 82C78E18  Live_SetDeaths  (line unknown)
+// 82C78E18  ?Live_SetDeaths@@YAXH@Z  (line unknown)
 
-/* void __cdecl Live_SetDeaths(int) */
-
-void Live_SetDeaths(int param_1)
+void _Live_SetDeaths__YAXH_Z(void)
 
 {
   return;
@@ -841,32 +839,28 @@ void _Live_SetTheaterPlayingPresence__YAXW4ControllerIndex_t___Z(undefined4 para
 }
 
 
-// 82C78EC8  Live_PresenceUpdate  (line unknown)
+// 82C78EC8  ?Live_PresenceUpdate@@YAXW4ControllerIndex_t@@@Z  (line unknown)
 // global DAT_8519537c 8519537c HighGlobal int (4)
 
-/* void __cdecl Live_PresenceUpdate(enum ControllerIndex_t) */
-
-void Live_PresenceUpdate(ControllerIndex_t param_1)
+void _Live_PresenceUpdate__YAXW4ControllerIndex_t___Z(undefined4 param_1)
 
 {
   int iVar1;
-  ControllerIndex_t CStack00000014;
+  undefined4 uStack00000014;
   
-  CStack00000014 = param_1;
+  uStack00000014 = param_1;
   iVar1 = _Sys_Milliseconds__YAHXZ();
   if (DAT_8519537c + 15000 <= iVar1) {
     DAT_8519537c = iVar1;
-    _LivePresence_Upload__YAPAUTaskRecord__W4ControllerIndex_t___Z(CStack00000014);
+    _LivePresence_Upload__YAPAUTaskRecord__W4ControllerIndex_t___Z(uStack00000014);
   }
   return;
 }
 
 
-// 82C78F20  Live_SetScore  (line unknown)
+// 82C78F20  ?Live_SetScore@@YAXH@Z  (line unknown)
 
-/* void __cdecl Live_SetScore(int) */
-
-void Live_SetScore(int param_1)
+void _Live_SetScore__YAXH_Z(void)
 
 {
   return;

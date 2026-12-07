@@ -3,3 +3,35 @@
 ; 82D0CF80  ??_L@YAXPAXIHP6AX0@Z1@Z  (line unknown)
   82D0CF80  7D8802A6             mfspr r12,LR
   82D0CF84  4BFF3AAD             bl 0x82d00a30
+  82D0CF88  3BE1FF70             subi r31,r1,0x90
+  82D0CF8C  9421FF70             stwu r1,-0x90(r1)
+  82D0CF90  7C7E1B78             or r30,r3,r3
+  82D0CF94  907F00A4             stw r3,0xa4(r31)
+  82D0CF98  3B800000             li r28,0x0
+  82D0CF9C  90FF00C4             stw r7,0xc4(r31)
+  82D0CFA0  7C9D2378             or r29,r4,r4
+  82D0CFA4  939F0054             stw r28,0x54(r31)
+  82D0CFA8  7CBA2B78             or r26,r5,r5
+  82D0CFAC  909F00AC             stw r4,0xac(r31)
+  82D0CFB0  7CDB3378             or r27,r6,r6
+  82D0CFB4  7D084378             or r8,r8,r8
+LAB_82d0cfb8:
+  82D0CFB8  939F0050             stw r28,0x50(r31)
+  82D0CFBC  7F1CD000             cmpw cr6,r28,r26
+  82D0CFC0  40980024             bge cr6,0x82d0cfe4
+  82D0CFC4  7FC3F378             or r3,r30,r30
+  82D0CFC8  7F6903A6             mtspr CTR,r27
+  82D0CFCC  4E800421             bctrl
+  82D0CFD0  7FDEEA14             add r30,r30,r29
+  82D0CFD4  93DF00A4             stw r30,0xa4(r31)
+  82D0CFD8  7D084378             or r8,r8,r8
+  82D0CFDC  3B9C0001             addi r28,r28,0x1
+  82D0CFE0  4BFFFFD8             b 0x82d0cfb8
+LAB_82d0cfe4:
+  82D0CFE4  39600001             li r11,0x1
+  82D0CFE8  917F0054             stw r11,0x54(r31)
+  82D0CFEC  7D084378             or r8,r8,r8
+  82D0CFF0  399F0090             addi r12,r31,0x90
+  82D0CFF4  4800003D             bl 0x82d0d030
+  82D0CFF8  383F0090             addi r1,r31,0x90
+  82D0CFFC  4BFF3A84             b 0x82d00a80

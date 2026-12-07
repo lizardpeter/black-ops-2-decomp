@@ -589,22 +589,20 @@ undefined4 _I_isprint__YA_NH_Z(int param_1)
 }
 
 
-// 8299C780  I_islower  (line unknown)
+// 8299C780  ?I_islower@@YA_NH@Z  (line unknown)
 
-/* bool __cdecl I_islower(int) */
-
-bool I_islower(int param_1)
+undefined4 _I_islower__YA_NH_Z(int param_1)
 
 {
-  bool bVar1;
+  undefined4 local_10;
   
   if ((param_1 < 0x61) || (0x7a < param_1)) {
-    bVar1 = false;
+    local_10 = 0;
   }
   else {
-    bVar1 = true;
+    local_10 = 1;
   }
-  return bVar1;
+  return local_10;
 }
 
 
@@ -1261,23 +1259,24 @@ char * _I_strlwr__YAPADPAD_Z(char *param_1)
 }
 
 
-// 8299D940  I_strupr  (line unknown)
+// 8299D940  ?I_strupr@@YAPADPAD@Z  (line unknown)
 
-/* char * __cdecl I_strupr(char *) */
-
-char * I_strupr(char *param_1)
+char * _I_strupr__YAPADPAD_Z(char *param_1)
 
 {
-  bool bVar1;
+  char cVar1;
   char *pcStack00000014;
   char *local_10;
   
   pcStack00000014 = param_1;
-  for (local_10 = param_1; *local_10 != '\0'; local_10 = local_10 + 1) {
-    bVar1 = I_islower((int)*local_10);
-    if (bVar1) {
+  local_10 = param_1;
+  while( true ) {
+    if (*local_10 == '\0') break;
+    cVar1 = _I_islower__YA_NH_Z(*local_10);
+    if (cVar1 != '\0') {
       *local_10 = *local_10 + -0x20;
     }
+    local_10 = local_10 + 1;
   }
   return pcStack00000014;
 }

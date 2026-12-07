@@ -113,7 +113,7 @@ void _RConsWriteTextToRemote__YAXPBD_Z(char *param_1)
 
 // 82A353C0  ?NET_CmdProcessorStringEd@@YAJPBDPADKPAU_DM_CMDCONT@@@Z  (line unknown)
 
-undefined *
+undefined4
 _NET_CmdProcessorStringEd__YAJPBDPADKPAU_DM_CMDCONT___Z
           (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
@@ -123,7 +123,7 @@ _NET_CmdProcessorStringEd__YAJPBDPADKPAU_DM_CMDCONT___Z
   undefined4 uStack0000001c;
   undefined4 uStack00000024;
   undefined4 uStack0000002c;
-  undefined *local_10;
+  undefined4 local_10;
   
   uStack00000014 = param_1;
   uStack0000001c = param_2;
@@ -131,10 +131,10 @@ _NET_CmdProcessorStringEd__YAJPBDPADKPAU_DM_CMDCONT___Z
   uStack0000002c = param_4;
   cVar1 = _AddStringEdCmd__YA_NPBD_Z(param_1);
   if (cVar1 == '\0') {
-    local_10 = &DAT_82da0000;
+    local_10 = 0x82da0000;
   }
   else {
-    local_10 = (undefined *)0x2da0000;
+    local_10 = 0x2da0000;
   }
   return local_10;
 }
@@ -142,7 +142,7 @@ _NET_CmdProcessorStringEd__YAJPBDPADKPAU_DM_CMDCONT___Z
 
 // 82A35418  ?NET_CmdProcessorAssetManager@@YAJPBDPADKPAU_DM_CMDCONT@@@Z  (line unknown)
 
-undefined *
+undefined4
 _NET_CmdProcessorAssetManager__YAJPBDPADKPAU_DM_CMDCONT___Z
           (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
@@ -152,7 +152,7 @@ _NET_CmdProcessorAssetManager__YAJPBDPADKPAU_DM_CMDCONT___Z
   undefined4 uStack0000001c;
   undefined4 uStack00000024;
   undefined4 uStack0000002c;
-  undefined *local_10;
+  undefined4 local_10;
   
   uStack00000014 = param_1;
   uStack0000001c = param_2;
@@ -160,10 +160,10 @@ _NET_CmdProcessorAssetManager__YAJPBDPADKPAU_DM_CMDCONT___Z
   uStack0000002c = param_4;
   cVar1 = _AddGDTCmd__YA_NPBDPADK_Z(param_1,param_2,param_3);
   if (cVar1 == '\0') {
-    local_10 = &DAT_82da0000;
+    local_10 = 0x82da0000;
   }
   else {
-    local_10 = (undefined *)0x2da0000;
+    local_10 = 0x2da0000;
   }
   return local_10;
 }
@@ -171,7 +171,7 @@ _NET_CmdProcessorAssetManager__YAJPBDPADKPAU_DM_CMDCONT___Z
 
 // 82A35478  ?NET_CmdProcessorRadiant@@YAJPBDPADKPAU_DM_CMDCONT@@@Z  (line unknown)
 
-undefined *
+undefined4
 _NET_CmdProcessorRadiant__YAJPBDPADKPAU_DM_CMDCONT___Z
           (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
@@ -181,7 +181,7 @@ _NET_CmdProcessorRadiant__YAJPBDPADKPAU_DM_CMDCONT___Z
   undefined4 uStack0000001c;
   undefined4 uStack00000024;
   undefined4 uStack0000002c;
-  undefined *local_10;
+  undefined4 local_10;
   
   uStack00000014 = param_1;
   uStack0000001c = param_2;
@@ -189,10 +189,10 @@ _NET_CmdProcessorRadiant__YAJPBDPADKPAU_DM_CMDCONT___Z
   uStack0000002c = param_4;
   cVar1 = _AddRadiantCmd__YA_NPBDPADK_Z(param_1,param_2,param_3);
   if (cVar1 == '\0') {
-    local_10 = &DAT_82da0000;
+    local_10 = 0x82da0000;
   }
   else {
-    local_10 = (undefined *)0x2da0000;
+    local_10 = 0x2da0000;
   }
   return local_10;
 }

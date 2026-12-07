@@ -27,24 +27,22 @@ longlong _Release_RefCount_Nui__QAAIXZ(longlong param_1)
 }
 
 
-// 82AAF8E8  NuipTrueColorSetFlickerRate  (line unknown)
-// global _TrueColorState 84ef4dd8 HighGlobal long (4)
+// 82AAF8E8  ?NuipTrueColorSetFlickerRate@TrueColor@@YAXW4_NUIP_CAMERA_OWNER@@J@Z  (line unknown)
+// global _TrueColorState 84ef4dd8 HighGlobal int (4)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
-/* void __cdecl TrueColor::NuipTrueColorSetFlickerRate(enum _NUIP_CAMERA_OWNER,long) */
 
-void TrueColor::NuipTrueColorSetFlickerRate(_NUIP_CAMERA_OWNER param_1,long param_2)
+void _NuipTrueColorSetFlickerRate_TrueColor__YAXW4_NUIP_CAMERA_OWNER__J_Z(int param_1,int param_2)
 
 {
   _TrueColorState = param_2;
   if (param_2 < 1) {
     return;
   }
-  if (*(TrueColorAutoExposure **)(&DAT_84ef4e04 + param_1 * 0x30) == (TrueColorAutoExposure *)0x0) {
+  if (*(int *)(&DAT_84ef4e04 + param_1 * 0x30) == 0) {
     return;
   }
-  TrueColorAutoExposure::UpdateRecipeInfo
-            (*(TrueColorAutoExposure **)(&DAT_84ef4e04 + param_1 * 0x30));
+  _UpdateRecipeInfo_TrueColorAutoExposure_TrueColor__QAAXXZ();
   return;
 }
 
@@ -114,19 +112,17 @@ _NuipTrueColorAjustExposure_TrueColor__YAJW4_NUIP_CAMERA_OWNER__PBU_NUI_IMAGE_FR
 }
 
 
-// 82AAFA20  NuipTrueColorGetStatus  (line unknown)
+// 82AAFA20  ?NuipTrueColorGetStatus@TrueColor@@YAJW4_NUIP_CAMERA_OWNER@@PAW4_NUI_CAMERA_PROPERTY_AE_FACEBASED_STATUS_VALUES@@@Z  (line unknown)
 
-/* long __cdecl TrueColor::NuipTrueColorGetStatus(enum _NUIP_CAMERA_OWNER,enum
-   _NUI_CAMERA_PROPERTY_AE_FACEBASED_STATUS_VALUES *) */
-
-long TrueColor::NuipTrueColorGetStatus
-               (_NUIP_CAMERA_OWNER param_1,_NUI_CAMERA_PROPERTY_AE_FACEBASED_STATUS_VALUES *param_2)
+undefined8
+_NuipTrueColorGetStatus_TrueColor__YAJW4_NUIP_CAMERA_OWNER__PAW4_NUI_CAMERA_PROPERTY_AE_FACEBASED_STATUS_VALUES___Z
+          (int param_1,undefined4 *param_2)
 
 {
-  if (param_2 == (_NUI_CAMERA_PROPERTY_AE_FACEBASED_STATUS_VALUES *)0x0) {
-    return -0x7ff8ffa9;
+  if (param_2 == (undefined4 *)0x0) {
+    return 0xffffffff80070057;
   }
-  *param_2 = *(_NUI_CAMERA_PROPERTY_AE_FACEBASED_STATUS_VALUES *)(&DAT_84ef4e00 + param_1 * 0x30);
+  *param_2 = *(undefined4 *)(&DAT_84ef4e00 + param_1 * 0x30);
   return 0;
 }
 
@@ -179,65 +175,54 @@ ulonglong _NuipTrueColorVerifyCalibration_TrueColor__YAJW4_NUIP_CAMERA_OWNER___Z
 }
 
 
-// 82AAFB10  NuipTrueColorComputeYPreGammaForIdentity  (line unknown)
+// 82AAFB10  ?NuipTrueColorComputeYPreGammaForIdentity@TrueColor@@YAJW4_NUIP_CAMERA_OWNER@@PBEIIIPBU_D3DRECT@@PAE@Z  (line unknown)
 
-/* long __cdecl TrueColor::NuipTrueColorComputeYPreGammaForIdentity(enum _NUIP_CAMERA_OWNER,unsigned
-   char const *,unsigned int,unsigned int,unsigned int,struct _D3DRECT const *,unsigned char *) */
-
-long TrueColor::NuipTrueColorComputeYPreGammaForIdentity
-               (_NUIP_CAMERA_OWNER param_1,uchar *param_2,uint param_3,uint param_4,uint param_5,
-               _D3DRECT *param_6,uchar *param_7)
+undefined8
+_NuipTrueColorComputeYPreGammaForIdentity_TrueColor__YAJW4_NUIP_CAMERA_OWNER__PBEIIIPBU_D3DRECT__PAE_Z
+          (int param_1)
 
 {
-  long lVar1;
+  undefined8 uVar1;
   
-  if (*(TrueColorAutoExposure **)(&DAT_84ef4e04 + param_1 * 0x30) == (TrueColorAutoExposure *)0x0) {
-    return -0x7cfefffb;
+  if (*(int *)(&DAT_84ef4e04 + param_1 * 0x30) == 0) {
+    return 0xffffffff83010005;
   }
-  lVar1 = TrueColorAutoExposure::ComputeYPreGammaForIdentity
-                    (*(TrueColorAutoExposure **)(&DAT_84ef4e04 + param_1 * 0x30),param_2,param_3,
-                     param_4,param_5,param_6,param_7);
-  return lVar1;
+  uVar1 = _ComputeYPreGammaForIdentity_TrueColorAutoExposure_TrueColor__QAAJPBEIIIPBU_D3DRECT__PAE_Z
+                    ();
+  return uVar1;
 }
 
 
-// 82AAFB40  NuipTrueColorEvaluateLuminance  (line unknown)
+// 82AAFB40  ?NuipTrueColorEvaluateLuminance@TrueColor@@YAJW4_NUIP_CAMERA_OWNER@@MMPAW4NUIP_TRUECOLOR_EXPOSURE_VALUE@1@@Z  (line unknown)
 
-/* long __cdecl TrueColor::NuipTrueColorEvaluateLuminance(enum _NUIP_CAMERA_OWNER,float,float,enum
-   TrueColor::NUIP_TRUECOLOR_EXPOSURE_VALUE *) */
-
-long TrueColor::NuipTrueColorEvaluateLuminance
-               (_NUIP_CAMERA_OWNER param_1,float param_2,float param_3,
-               NUIP_TRUECOLOR_EXPOSURE_VALUE *param_4)
+undefined8
+_NuipTrueColorEvaluateLuminance_TrueColor__YAJW4_NUIP_CAMERA_OWNER__MMPAW4NUIP_TRUECOLOR_EXPOSURE_VALUE_1__Z
+          (int param_1)
 
 {
-  long lVar1;
+  undefined8 uVar1;
   
-  if (*(TrueColorAutoExposure **)(&DAT_84ef4e04 + param_1 * 0x30) == (TrueColorAutoExposure *)0x0) {
-    return -0x7cfefffb;
+  if (*(int *)(&DAT_84ef4e04 + param_1 * 0x30) == 0) {
+    return 0xffffffff83010005;
   }
-  lVar1 = TrueColorAutoExposure::EvaluateLuminance
-                    (*(TrueColorAutoExposure **)(&DAT_84ef4e04 + param_1 * 0x30),param_2,param_3,
-                     param_4);
-  return lVar1;
+  uVar1 = _EvaluateLuminance_TrueColorAutoExposure_TrueColor__QAAJMMPAW4NUIP_TRUECOLOR_EXPOSURE_VALUE_2__Z
+                    ();
+  return uVar1;
 }
 
 
-// 82AAFB70  NuipTrueColorUpdateControl  (line unknown)
+// 82AAFB70  ?NuipTrueColorUpdateControl@TrueColor@@YAJW4_NUIP_CAMERA_OWNER@@@Z  (line unknown)
 
-/* long __cdecl TrueColor::NuipTrueColorUpdateControl(enum _NUIP_CAMERA_OWNER) */
-
-long TrueColor::NuipTrueColorUpdateControl(_NUIP_CAMERA_OWNER param_1)
+undefined8 _NuipTrueColorUpdateControl_TrueColor__YAJW4_NUIP_CAMERA_OWNER___Z(int param_1)
 
 {
-  long lVar1;
+  undefined8 uVar1;
   
-  if (*(TrueColorAutoExposure **)(&DAT_84ef4e04 + param_1 * 0x30) == (TrueColorAutoExposure *)0x0) {
-    return -0x7cfefffb;
+  if (*(int *)(&DAT_84ef4e04 + param_1 * 0x30) == 0) {
+    return 0xffffffff83010005;
   }
-  lVar1 = TrueColorAutoExposure::UpdateControl
-                    (*(TrueColorAutoExposure **)(&DAT_84ef4e04 + param_1 * 0x30));
-  return lVar1;
+  uVar1 = _UpdateControl_TrueColorAutoExposure_TrueColor__QAAJXZ();
+  return uVar1;
 }
 
 
@@ -267,8 +252,19 @@ void _NuipTrueColorEstimateLux_TrueColor__YAJW4_NUIP_CAMERA_OWNER__PBEPBMJJPBU_D
                (void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  int iVar2;
+  undefined8 uVar1;
+  
+  iVar2 = __savegprlr_29();
+  if (*(int *)(&DAT_84ef4e04 + iVar2 * 0x30) == 0) {
+    uVar1 = 0xffffffff83010005;
+  }
+  else {
+    uVar1 = _EstimateLuminance_TrueColorAutoExposure_TrueColor__QAAJPBEPBMJJJABUtagRECT__MPAM3_N_Z()
+    ;
+  }
+  __restgprlr_29(uVar1);
+  return;
 }
 
 
@@ -323,44 +319,38 @@ undefined8 _NuipTrueColorIsMaxGain_TrueColor__YA_NW4_NUIP_CAMERA_OWNER___Z(int p
 }
 
 
-// 82AAFD60  NuipTrueColorIsMinGain  (line unknown)
+// 82AAFD60  ?NuipTrueColorIsMinGain@TrueColor@@YA_NW4_NUIP_CAMERA_OWNER@@@Z  (line unknown)
 
-/* bool __cdecl TrueColor::NuipTrueColorIsMinGain(enum _NUIP_CAMERA_OWNER) */
-
-bool TrueColor::NuipTrueColorIsMinGain(_NUIP_CAMERA_OWNER param_1)
+undefined8 _NuipTrueColorIsMinGain_TrueColor__YA_NW4_NUIP_CAMERA_OWNER___Z(int param_1)
 
 {
-  bool bVar1;
+  undefined8 uVar1;
   
-  if (*(TrueColorAutoExposure **)(&DAT_84ef4e04 + param_1 * 0x30) != (TrueColorAutoExposure *)0x0) {
-    bVar1 = TrueColorAutoExposure::IsMinGain
-                      (*(TrueColorAutoExposure **)(&DAT_84ef4e04 + param_1 * 0x30));
-    return bVar1;
+  if (*(int *)(&DAT_84ef4e04 + param_1 * 0x30) != 0) {
+    uVar1 = _IsMinGain_TrueColorAutoExposure_TrueColor__QAA_NXZ();
+    return uVar1;
   }
-  return false;
+  return 0;
 }
 
 
-// 82AAFD88  NuipTrueColorSetPlayer  (line unknown)
+// 82AAFD88  ?NuipTrueColorSetPlayer@TrueColor@@YAXW4_NUIP_CAMERA_OWNER@@K@Z  (line unknown)
 
-/* void __cdecl TrueColor::NuipTrueColorSetPlayer(enum _NUIP_CAMERA_OWNER,unsigned long) */
-
-void TrueColor::NuipTrueColorSetPlayer(_NUIP_CAMERA_OWNER param_1,ulong param_2)
+void _NuipTrueColorSetPlayer_TrueColor__YAXW4_NUIP_CAMERA_OWNER__K_Z(int param_1,undefined4 param_2)
 
 {
-  *(ulong *)(&DAT_84ef4df8 + param_1 * 0x30) = param_2;
+  *(undefined4 *)(&DAT_84ef4df8 + param_1 * 0x30) = param_2;
   return;
 }
 
 
-// 82AAFDA0  NuipTrueColorGetPlayer  (line unknown)
+// 82AAFDA0  ?NuipTrueColorGetPlayer@TrueColor@@YAXW4_NUIP_CAMERA_OWNER@@PAK@Z  (line unknown)
 
-/* void __cdecl TrueColor::NuipTrueColorGetPlayer(enum _NUIP_CAMERA_OWNER,unsigned long *) */
-
-void TrueColor::NuipTrueColorGetPlayer(_NUIP_CAMERA_OWNER param_1,ulong *param_2)
+void _NuipTrueColorGetPlayer_TrueColor__YAXW4_NUIP_CAMERA_OWNER__PAK_Z
+               (int param_1,undefined4 *param_2)
 
 {
-  *param_2 = *(ulong *)(&DAT_84ef4df8 + param_1 * 0x30);
+  *param_2 = *(undefined4 *)(&DAT_84ef4df8 + param_1 * 0x30);
   return;
 }
 
@@ -418,12 +408,32 @@ void _NuipTrueColorSetMinFrameRate_TrueColor__YAXW4_NUIP_CAMERA_OWNER__J_Z(int p
 
 
 // 82AAFE98  ?NuipGetTrueColorInfo@TrueColor@@YAJW4_NUIP_CAMERA_OWNER@@KPAXKPAK@Z  (line unknown)
+// global DAT_84ef4dd4 84ef4dd4 HighGlobal FARPROC (4)
 
-void _NuipGetTrueColorInfo_TrueColor__YAJW4_NUIP_CAMERA_OWNER__KPAXKPAK_Z(void)
+void _NuipGetTrueColorInfo_TrueColor__YAJW4_NUIP_CAMERA_OWNER__KPAXKPAK_Z
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+               undefined8 param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_26();
+  undefined8 uVar1;
+  HMODULE hModule;
+  int iVar2;
+  
+  uVar1 = __savegprlr_26();
+  if (DAT_84ef4dd4 == (FARPROC)0x0) {
+    hModule = GetModuleHandleA("xam.xex");
+    if (hModule != (HMODULE)0x0) {
+      DAT_84ef4dd4 = GetProcAddress(hModule,(LPCSTR)0x8df);
+    }
+    if (DAT_84ef4dd4 == (FARPROC)0x0) {
+      iVar2 = -0x7fffbfff;
+      goto LAB_82aaff24;
+    }
+  }
+  iVar2 = (*DAT_84ef4dd4)(uVar1,param_2,param_3,param_4,param_5);
+LAB_82aaff24:
+  __restgprlr_26(iVar2);
+  return;
 }
 
 

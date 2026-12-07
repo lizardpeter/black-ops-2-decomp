@@ -162,18 +162,77 @@ void _Sys_InitThread__YAXH_Z(int param_1)
 void _Sys_ThreadMain__YAKPAX_Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  int iVar1;
+  undefined8 in_r0;
+  ulonglong uVar2;
+  char cVar3;
+  int *in_r13;
+  
+  uVar2 = __savegprlr_27();
+  if ((0xc < (uVar2 & 0xffffffff)) &&
+     (cVar3 = Assert_MyHandler(0xffffffff820b4f10,0x3e3,0,0xffffffff820b4fd8,0xffffffff820b5018,
+                               uVar2,0xd), cVar3 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  iVar1 = (int)((uVar2 & 0x3fffffff) << 2);
+  if ((*(int *)(&DAT_8408d750 + iVar1) == 0) &&
+     (cVar3 = Assert_MyHandler(0xffffffff820b4f10,0x3e4,0,0xffffffff820b4fbc,0xffffffff8225c6da),
+     cVar3 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  _SetThreadName__YAXKPBD_Z(0xffffffffffffffff,*(undefined4 *)((int)&PTR_s_Main_82d862d4 + iVar1));
+  *(undefined **)(*in_r13 + 0x50) =
+       &DAT_8408d598 + (int)((uVar2 + (uVar2 & 0x3fffffff) * 4 & 0xffffffff) << 2);
+  _Com_InitThreadData__YAXH_Z(uVar2);
+  (**(code **)(&DAT_8408d750 + iVar1))(uVar2);
+  __restgprlr_27(0);
+  return;
 }
 
 
 // 82623CC8  ?Sys_CreateThread@@YAXP6AXI@ZI@Z  (line unknown)
 
-void _Sys_CreateThread__YAXP6AXI_ZI_Z(void)
+void _Sys_CreateThread__YAXP6AXI_ZI_Z(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_25();
+  int iVar1;
+  undefined8 in_r0;
+  undefined4 uVar2;
+  char cVar5;
+  HANDLE pvVar3;
+  DWORD DVar4;
+  
+  uVar2 = __savegprlr_25();
+  iVar1 = (int)((param_2 & 0x3fffffff) << 2);
+  if (*(int *)(&DAT_8408d750 + iVar1) != 0) {
+    cVar5 = Assert_MyHandler(0xffffffff820b4f10,0x401,0,0xffffffff820b50cc,0xffffffff8225c6da);
+    if (cVar5 == '\0') {
+      trapWord(0x1f,in_r0,0x16);
+    }
+  }
+  if ((0xc < (param_2 & 0xffffffff)) &&
+     (cVar5 = Assert_MyHandler(0xffffffff820b4f10,0x402,0,0xffffffff820b50a4,0xffffffff8225c6da),
+     cVar5 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  *(undefined4 *)(&DAT_8408d750 + iVar1) = uVar2;
+  pvVar3 = CreateThread((LPSECURITY_ATTRIBUTES)0x0,0,_Sys_ThreadMain__YAKPAX_Z,(LPVOID)param_2,4,
+                        (LPDWORD)((int)&DAT_8408d6b4 + iVar1));
+  *(HANDLE *)((int)&DAT_8408d6f8 + iVar1) = pvVar3;
+  if ((pvVar3 == (HANDLE)0x0) &&
+     (cVar5 = Assert_MyHandler(0xffffffff820b4f10,0x406,0,0xffffffff820b5080,0xffffffff8225c6da),
+     cVar5 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if (*(int *)((int)&DAT_8408d6f8 + iVar1) == 0) {
+    DVar4 = GetLastError();
+    _Com_Printf__YAXHPBDZZ(1,0xffffffff820b505c,DVar4,param_2);
+  }
+  _SetThreadName__YAXKPBD_Z
+            (*(LPDWORD)((int)&DAT_8408d6b4 + iVar1),
+             *(undefined4 *)((int)&PTR_s_Main_82d862d4 + iVar1));
+  __restgprlr_25();
+  return;
 }
 
 
@@ -202,13 +261,10 @@ void _Sys_InitDemoStreamingEvent__YAXXZ(void)
 }
 
 
-// 82623E70  Sys_WaitForDemoStreamingEvent  (line unknown)
+// 82623E70  ?Sys_WaitForDemoStreamingEvent@@YAXXZ  (line unknown)
 // global DAT_8408d578 8408d578 HighGlobal HANDLE (4)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* void __cdecl Sys_WaitForDemoStreamingEvent(void) */
-
-void Sys_WaitForDemoStreamingEvent(void)
+void _Sys_WaitForDemoStreamingEvent__YAXXZ(void)
 
 {
   undefined8 in_r0;
@@ -225,17 +281,13 @@ void Sys_WaitForDemoStreamingEvent(void)
 }
 
 
-// 82623EE0  Sys_WaitForDemoStreamingEventTimeout  (line unknown)
+// 82623EE0  ?Sys_WaitForDemoStreamingEventTimeout@@YAHI@Z  (line unknown)
 
-/* int __cdecl Sys_WaitForDemoStreamingEventTimeout(unsigned int) */
-
-int Sys_WaitForDemoStreamingEventTimeout(uint param_1)
+void _Sys_WaitForDemoStreamingEventTimeout__YAHI_Z(undefined8 param_1)
 
 {
-  int iVar1;
-  
-  iVar1 = _Sys_WaitForSingleObjectTimeout__YAHPAPAXI_Z(0xffffffff8408d578,param_1);
-  return iVar1;
+  _Sys_WaitForSingleObjectTimeout__YAHPAPAXI_Z(0xffffffff8408d578,param_1);
+  return;
 }
 
 
@@ -262,13 +314,10 @@ void _Sys_InitWebMStreamingEvent__YAXXZ(void)
 }
 
 
-// 82623F18  Sys_WaitForWebMStreamingEvent  (line unknown)
+// 82623F18  ?Sys_WaitForWebMStreamingEvent@@YAXXZ  (line unknown)
 // global DAT_8408d6f0 8408d6f0 HighGlobal HANDLE (4)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* void __cdecl Sys_WaitForWebMStreamingEvent(void) */
-
-void Sys_WaitForWebMStreamingEvent(void)
+void _Sys_WaitForWebMStreamingEvent__YAXXZ(void)
 
 {
   undefined8 in_r0;
@@ -319,12 +368,9 @@ BOOL _Sys_InitServerEvents__YAXXZ(void)
 }
 
 
-// 82623FF8  Sys_InitCmdEvents  (line unknown)
+// 82623FF8  ?Sys_InitCmdEvents@@YAXXZ  (line unknown)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* void __cdecl Sys_InitCmdEvents(void) */
-
-void Sys_InitCmdEvents(void)
+void _Sys_InitCmdEvents__YAXXZ(void)
 
 {
   _Sys_CreateEvent__YAXHHPAPAX_Z(1,1,0xffffffff8408d574);
@@ -360,12 +406,12 @@ DWORD _Sys_ResumeThread__YAXI_Z(int param_1)
   char cVar2;
   DWORD DVar1;
   
-  if ((*(int *)(&DAT_8408d6f8 + param_1 * 4) == 0) &&
+  if (((&DAT_8408d6f8)[param_1] == 0) &&
      (cVar2 = Assert_MyHandler(0xffffffff820b4f10,0x655,0,0xffffffff820b50f0,0xffffffff8225c6da),
      cVar2 == '\0')) {
     trapWord(0x1f,in_r0,0x16);
   }
-  DVar1 = ResumeThread(*(HANDLE *)(&DAT_8408d6f8 + param_1 * 4));
+  DVar1 = ResumeThread((HANDLE)(&DAT_8408d6f8)[param_1]);
   return DVar1;
 }
 
@@ -401,16 +447,46 @@ bool _Sys_RendererReady__YAHXZ(void)
 }
 
 
-// 82624108  Sys_FrontEndSleep  (line unknown)
+// 82624108  ?Sys_FrontEndSleep@@YAXXZ  (line unknown)
+// global DAT_8408d584 8408d584 HighGlobal HANDLE (4)
+// global DAT_8408d6a4 8408d6a4 HighGlobal HANDLE (4)
+// global DAT_8408d58c 8408d58c HighGlobal HANDLE (4)
+// global DAT_8408d734 8408d734 HighGlobal HANDLE (4)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* void __cdecl Sys_FrontEndSleep(void) */
-
-void Sys_FrontEndSleep(void)
+void _Sys_FrontEndSleep__YAXXZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  undefined8 in_r0;
+  DWORD DVar1;
+  char cVar2;
+  
   __savegprlr_27();
+  PIXBeginNamedEvent_Copy_NoVarArgs(0xffffffffffffffff,0xffffffff820b5150);
+  _PROFC_BeginEntry__YAXXZ();
+  DVar1 = WaitForSingleObject(DAT_8408d584,0);
+  if ((DVar1 != 0) &&
+     (cVar2 = Assert_MyHandler(0xffffffff820b4f10,0x679,0,0xffffffff820b5110,0xffffffff8225c6da),
+     cVar2 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  DVar1 = WaitForSingleObject(DAT_8408d6a4,0xffffffff);
+  if ((DVar1 != 0) &&
+     (cVar2 = Assert_MyHandler(0xffffffff820b4f10,0x136,0,0xffffffff820b4f8c,0xffffffff82010f88,
+                               DVar1), cVar2 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  ResetEvent(DAT_8408d584);
+  SetEvent(DAT_8408d58c);
+  DVar1 = WaitForSingleObject(DAT_8408d734,0xffffffff);
+  if ((DVar1 != 0) &&
+     (cVar2 = Assert_MyHandler(0xffffffff820b4f10,0x136,0,0xffffffff820b4f8c,0xffffffff82010f88,
+                               DVar1), cVar2 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  _PROFC_EndEntry__YAXXZ();
+  PIXEndNamedEvent();
+  __restgprlr_27();
+  return;
 }
 
 
@@ -447,54 +523,50 @@ BOOL _Sys_NotifyRenderer__YAXXZ(void)
 }
 
 
-// 826242E0  Sys_SleepServer  (line unknown)
+// 826242E0  ?Sys_SleepServer@@YAXXZ  (line unknown)
+// global DAT_8408d6f4 8408d6f4 HighGlobal HANDLE (4)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* void __cdecl Sys_SleepServer(void) */
-
-void Sys_SleepServer(void)
+BOOL _Sys_SleepServer__YAXXZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  PIXBeginNamedEvent_Copy_NoVarArgs(0xffffffffffffffff,0xffffffff820b51a0);
-}
-
-
-// 82624348  Sys_WaitServer  (line unknown)
-
-/* int __cdecl Sys_WaitServer(int) */
-
-int Sys_WaitServer(int param_1)
-
-{
-  int iVar1;
+  DWORD DVar1;
+  BOOL BVar2;
   
-  iVar1 = _Sys_WaitForSingleObjectTimeout__YAHPAPAXI_Z(0xffffffff8408d748,param_1);
-  return iVar1;
+  PIXBeginNamedEvent_Copy_NoVarArgs(0xffffffffffffffff,0xffffffff820b51a0);
+  DVar1 = WaitForSingleObject(DAT_8408d6f4,0);
+  BVar2 = PIXEndNamedEvent();
+  if ((uint)LZCOUNT(DVar1) >> 5 != 0) {
+    BVar2 = ResetEvent(DAT_8408d6f4);
+  }
+  return BVar2;
 }
 
 
-// 82624358  Sys_IsDBPrintingSuppressed  (line unknown)
+// 82624348  ?Sys_WaitServer@@YAHH@Z  (line unknown)
+
+void _Sys_WaitServer__YAHH_Z(undefined8 param_1)
+
+{
+  _Sys_WaitForSingleObjectTimeout__YAHPAPAXI_Z(0xffffffff8408d748,param_1);
+  return;
+}
+
+
+// 82624358  ?Sys_IsDBPrintingSuppressed@@YAHXZ  (line unknown)
 // global g_supress_db_prints 8408d78c HighGlobal int (4)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* int __cdecl Sys_IsDBPrintingSuppressed(void) */
-
-int Sys_IsDBPrintingSuppressed(void)
+int _Sys_IsDBPrintingSuppressed__YAHXZ(void)
 
 {
   return g_supress_db_prints;
 }
 
 
-// 82624368  Sys_StartGumpLoading  (line unknown)
+// 82624368  ?Sys_StartGumpLoading@@YAXXZ  (line unknown)
 // global g_gump_load_in_progress 8408d788 HighGlobal int (4)
 // global g_supress_db_prints 8408d78c HighGlobal int (4)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* void __cdecl Sys_StartGumpLoading(void) */
-
-void Sys_StartGumpLoading(void)
+void _Sys_StartGumpLoading__YAXXZ(void)
 
 {
   g_gump_load_in_progress = 1;
@@ -546,36 +618,33 @@ BOOL _Sys_WakeServer__YAXXZ(void)
 }
 
 
-// 826243C8  Sys_ServerCompleted  (line unknown)
+// 826243C8  ?Sys_ServerCompleted@@YAXXZ  (line unknown)
 // global DAT_8408d748 8408d748 HighGlobal HANDLE (4)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* void __cdecl Sys_ServerCompleted(void) */
-
-void Sys_ServerCompleted(void)
+BOOL _Sys_ServerCompleted__YAXXZ(void)
 
 {
-  SetEvent(DAT_8408d748);
-  return;
+  BOOL BVar1;
+  
+  BVar1 = SetEvent(DAT_8408d748);
+  return BVar1;
 }
 
 
-// 826243D8  Sys_WaitStartServer  (line unknown)
+// 826243D8  ?Sys_WaitStartServer@@YAHH@Z  (line unknown)
 // global DAT_8408d748 8408d748 HighGlobal HANDLE (4)
 // global DAT_8408d730 8408d730 HighGlobal int (4)
 
-/* int __cdecl Sys_WaitStartServer(int) */
-
-int Sys_WaitStartServer(int param_1)
+ulonglong _Sys_WaitStartServer__YAHH_Z(undefined8 param_1)
 
 {
-  uint uVar1;
+  ulonglong uVar1;
   
   uVar1 = _Sys_WaitForSingleObjectTimeout__YAHPAPAXI_Z(0xffffffff8408d6f4,param_1);
-  if (uVar1 != 0) {
+  if ((int)uVar1 != 0) {
     ResetEvent(DAT_8408d748);
   }
-  return -(uint)(DAT_8408d730 == 0) & uVar1;
+  return -(ulonglong)(DAT_8408d730 == 0) & uVar1;
 }
 
 
@@ -612,30 +681,26 @@ BOOL _Sys_DatabaseCompleted__YAXXZ(void)
 }
 
 
-// 826244D0  Sys_DatabaseCompleted_CodeZone  (line unknown)
+// 826244D0  ?Sys_DatabaseCompleted_CodeZone@@YAXXZ  (line unknown)
 // global DAT_8408d730 8408d730 HighGlobal undefined4 (4)
 // global DAT_8408d6b0 8408d6b0 HighGlobal HANDLE (4)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* void __cdecl Sys_DatabaseCompleted_CodeZone(void) */
-
-void Sys_DatabaseCompleted_CodeZone(void)
+BOOL _Sys_DatabaseCompleted_CodeZone__YAXXZ(void)
 
 {
+  BOOL BVar1;
+  
   DAT_8408d730 = 1;
   sync(1);
-  SetEvent(DAT_8408d6b0);
-  return;
+  BVar1 = SetEvent(DAT_8408d6b0);
+  return BVar1;
 }
 
 
-// 826244F0  Sys_WaitStartDatabase  (line unknown)
+// 826244F0  ?Sys_WaitStartDatabase@@YAXXZ  (line unknown)
 // global DAT_8408d56c 8408d56c HighGlobal HANDLE (4)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* void __cdecl Sys_WaitStartDatabase(void) */
-
-void Sys_WaitStartDatabase(void)
+void _Sys_WaitStartDatabase__YAXXZ(void)
 
 {
   undefined8 in_r0;
@@ -666,57 +731,71 @@ bool _Sys_IsDatabaseReady__YAHXZ(void)
 
 
 // 82624598  ?Sys_SyncDatabase@@YAXXZ  (line unknown)
+// global DAT_8408d6b0 8408d6b0 HighGlobal HANDLE (4)
 
 void _Sys_SyncDatabase__YAXXZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  DWORD DVar1;
+  undefined1 auStack_20 [16];
+  
   PIXBeginNamedEvent_Copy_NoVarArgs(0xffffffffffffffff,0xffffffff820b51b0);
+  _PROFC_BeginEntry__YAXXZ();
+  DVar1 = WaitForSingleObject(DAT_8408d6b0,0);
+  if (DVar1 != 0) {
+    __0ScopedOwnership__QAA__N_Z(auStack_20,1);
+    while( true ) {
+      DVar1 = WaitForSingleObject(DAT_8408d6b0,1000);
+      if (DVar1 == 0) break;
+      _R_Cinematic_ForceRelinquishIO__YAXXZ();
+    }
+    __1ScopedOwnership__QAA_XZ(auStack_20);
+  }
+  _PROFC_EndEntry__YAXXZ();
+  PIXEndNamedEvent();
+  return;
 }
 
 
-// 82624620  Sys_WakeDatabase  (line unknown)
+// 82624620  ?Sys_WakeDatabase@@YAXXZ  (line unknown)
 // global DAT_8408d6b0 8408d6b0 HighGlobal HANDLE (4)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* void __cdecl Sys_WakeDatabase(void) */
-
-void Sys_WakeDatabase(void)
+BOOL _Sys_WakeDatabase__YAXXZ(void)
 
 {
-  ResetEvent(DAT_8408d6b0);
-  return;
+  BOOL BVar1;
+  
+  BVar1 = ResetEvent(DAT_8408d6b0);
+  return BVar1;
 }
 
 
-// 82624630  Sys_NotifyDatabase  (line unknown)
+// 82624630  ?Sys_NotifyDatabase@@YAXXZ  (line unknown)
 // global DAT_8408d56c 8408d56c HighGlobal HANDLE (4)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* void __cdecl Sys_NotifyDatabase(void) */
-
-void Sys_NotifyDatabase(void)
+BOOL _Sys_NotifyDatabase__YAXXZ(void)
 
 {
-  SetEvent(DAT_8408d56c);
-  return;
+  BOOL BVar1;
+  
+  BVar1 = SetEvent(DAT_8408d56c);
+  return BVar1;
 }
 
 
-// 82624640  Sys_DatabaseCompleted2  (line unknown)
+// 82624640  ?Sys_DatabaseCompleted2@@YAXXZ  (line unknown)
 // global DAT_8408d730 8408d730 HighGlobal undefined4 (4)
 // global DAT_8408d740 8408d740 HighGlobal HANDLE (4)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* void __cdecl Sys_DatabaseCompleted2(void) */
-
-void Sys_DatabaseCompleted2(void)
+BOOL _Sys_DatabaseCompleted2__YAXXZ(void)
 
 {
+  BOOL BVar1;
+  
   sync(1);
   DAT_8408d730 = 0;
-  SetEvent(DAT_8408d740);
-  return;
+  BVar1 = SetEvent(DAT_8408d740);
+  return BVar1;
 }
 
 
@@ -733,30 +812,31 @@ bool _Sys_IsDatabaseReady2__YAHXZ(void)
 }
 
 
-// 82624698  Sys_WakeDatabase2  (line unknown)
+// 82624698  ?Sys_WakeDatabase2@@YAXXZ  (line unknown)
 // global DAT_8408d740 8408d740 HighGlobal HANDLE (4)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* void __cdecl Sys_WakeDatabase2(void) */
-
-void Sys_WakeDatabase2(void)
+BOOL _Sys_WakeDatabase2__YAXXZ(void)
 
 {
-  ResetEvent(DAT_8408d740);
-  return;
+  BOOL BVar1;
+  
+  BVar1 = ResetEvent(DAT_8408d740);
+  return BVar1;
 }
 
 
-// 826246A8  Sys_FinishRenderer  (line unknown)
+// 826246A8  ?Sys_FinishRenderer@@YAHXZ  (line unknown)
+// global DAT_8408d584 8408d584 HighGlobal HANDLE (4)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* int __cdecl Sys_FinishRenderer(void) */
-
-int Sys_FinishRenderer(void)
+bool _Sys_FinishRenderer__YAHXZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  DWORD DVar1;
+  
   PIXBeginNamedEvent_Copy_NoVarArgs(0xffffffffffffffff,0xffffffff820b51c4);
+  DVar1 = WaitForSingleObject(DAT_8408d584,0);
+  PIXEndNamedEvent();
+  return (uint)LZCOUNT(DVar1) >> 5 == 0;
 }
 
 
@@ -780,33 +860,31 @@ void _Sys_WaitForMainThread__YAXXZ(void)
 }
 
 
-// 82624770  Sys_StopRenderer  (line unknown)
+// 82624770  ?Sys_StopRenderer@@YAXXZ  (line unknown)
 // global DAT_8408d6a4 8408d6a4 HighGlobal HANDLE (4)
 // global DAT_8408d734 8408d734 HighGlobal HANDLE (4)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* void __cdecl Sys_StopRenderer(void) */
-
-void Sys_StopRenderer(void)
+BOOL _Sys_StopRenderer__YAXXZ(void)
 
 {
+  BOOL BVar1;
+  
   ResetEvent(DAT_8408d6a4);
-  SetEvent(DAT_8408d734);
-  return;
+  BVar1 = SetEvent(DAT_8408d734);
+  return BVar1;
 }
 
 
-// 826247B0  Sys_StartRenderer  (line unknown)
+// 826247B0  ?Sys_StartRenderer@@YAXXZ  (line unknown)
 // global DAT_8408d6a4 8408d6a4 HighGlobal HANDLE (4)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* void __cdecl Sys_StartRenderer(void) */
-
-void Sys_StartRenderer(void)
+BOOL _Sys_StartRenderer__YAXXZ(void)
 
 {
-  SetEvent(DAT_8408d6a4);
-  return;
+  BOOL BVar1;
+  
+  BVar1 = SetEvent(DAT_8408d6a4);
+  return BVar1;
 }
 
 
@@ -879,12 +957,9 @@ longlong _Sys_GetThreadContext__YAHXZ(void)
 }
 
 
-// 82624918  Sys_IsUnknownThread  (line unknown)
+// 82624918  ?Sys_IsUnknownThread@@YA_NXZ  (line unknown)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* bool __cdecl Sys_IsUnknownThread(void) */
-
-bool Sys_IsUnknownThread(void)
+undefined8 _Sys_IsUnknownThread__YA_NXZ(void)
 
 {
   DWORD DVar1;
@@ -894,11 +969,11 @@ bool Sys_IsUnknownThread(void)
   pDVar2 = &DAT_8408d6b4;
   do {
     if (*pDVar2 == DVar1) {
-      return false;
+      return 0;
     }
     pDVar2 = pDVar2 + 1;
   } while ((int)pDVar2 < -0x7bf72918);
-  return true;
+  return 1;
 }
 
 
@@ -940,32 +1015,47 @@ void _Sys_WaitBackendEvent__YAHI_Z(undefined8 param_1)
 void _Sys_SuspendOtherThreads__YAXXZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  DWORD DVar2;
+  ulonglong uVar1;
+  DWORD DVar3;
+  uint uVar4;
+  
   __savegprlr_29();
+  DVar2 = GetCurrentThreadId();
+  uVar4 = 0;
+  do {
+    uVar1 = ZEXT48(*(HANDLE *)((int)&DAT_8408d6f8 + uVar4));
+    if (((uVar1 != 0) && (*(DWORD *)((int)&DAT_8408d6b4 + uVar4) != 0)) &&
+       (*(DWORD *)((int)&DAT_8408d6b4 + uVar4) != DVar2)) {
+      DVar3 = SuspendThread(*(HANDLE *)((int)&DAT_8408d6f8 + uVar4));
+      uVar1 = (ulonglong)(int)DVar3;
+    }
+    uVar4 = uVar4 + 4;
+  } while (uVar4 < 0x34);
+  __restgprlr_29(uVar1);
+  return;
 }
 
 
-// 82624A20  Sys_ReleaseThreadOwnership  (line unknown)
+// 82624A20  ?Sys_ReleaseThreadOwnership@@YAXXZ  (line unknown)
 // global DAT_8408d584 8408d584 HighGlobal HANDLE (4)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* void __cdecl Sys_ReleaseThreadOwnership(void) */
-
-void Sys_ReleaseThreadOwnership(void)
+BOOL _Sys_ReleaseThreadOwnership__YAXXZ(void)
 
 {
   undefined8 in_r0;
   DWORD DVar1;
-  char cVar2;
+  char cVar3;
+  BOOL BVar2;
   
   DVar1 = WaitForSingleObject(DAT_8408d584,0);
   if ((DVar1 == 0) &&
-     (cVar2 = Assert_MyHandler(0xffffffff820b4f10,0x981,0,0xffffffff820b5200,0xffffffff8225c6da),
-     cVar2 == '\0')) {
+     (cVar3 = Assert_MyHandler(0xffffffff820b4f10,0x981,0,0xffffffff820b5200,0xffffffff8225c6da),
+     cVar3 == '\0')) {
     trapWord(0x1f,in_r0,0x16);
   }
-  SetEvent(DAT_8408d584);
-  return;
+  BVar2 = SetEvent(DAT_8408d584);
+  return BVar2;
 }
 
 
@@ -991,32 +1081,30 @@ bool _Sys_SpawnStreamThread__YA_NP6AXI_Z_Z(undefined8 param_1)
 }
 
 
-// 82624B40  Sys_StreamSleep  (line unknown)
+// 82624B40  ?Sys_StreamSleep@@YAXXZ  (line unknown)
 // global DAT_8408d738 8408d738 HighGlobal HANDLE (4)
 // global DAT_8408d73c 8408d73c HighGlobal HANDLE (4)
 // global DAT_8408d57c 8408d57c HighGlobal HANDLE (4)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* void __cdecl Sys_StreamSleep(void) */
-
-void Sys_StreamSleep(void)
+BOOL _Sys_StreamSleep__YAXXZ(void)
 
 {
   undefined8 in_r0;
   DWORD DVar1;
-  char cVar2;
+  char cVar3;
+  BOOL BVar2;
   
   SetEvent(DAT_8408d738);
   SetEvent(DAT_8408d73c);
   DVar1 = WaitForSingleObject(DAT_8408d57c,0xffffffff);
   if ((DVar1 != 0) &&
-     (cVar2 = Assert_MyHandler(0xffffffff820b4f10,0x136,0,0xffffffff820b4f8c,0xffffffff82010f88,
-                               DVar1), cVar2 == '\0')) {
+     (cVar3 = Assert_MyHandler(0xffffffff820b4f10,0x136,0,0xffffffff820b4f8c,0xffffffff82010f88,
+                               DVar1), cVar3 == '\0')) {
     trapWord(0x1f,in_r0,0x16);
   }
   ResetEvent(DAT_8408d738);
-  ResetEvent(DAT_8408d73c);
-  return;
+  BVar2 = ResetEvent(DAT_8408d73c);
+  return BVar2;
 }
 
 
@@ -1068,42 +1156,37 @@ void _Sys_SpawnMixThread__YAXP6AXI_Z_Z(undefined8 param_1)
 }
 
 
-// 82624C90  Sys_SetServerAllowNetworkEvent  (line unknown)
+// 82624C90  ?Sys_SetServerAllowNetworkEvent@@YAXXZ  (line unknown)
 // global DAT_8408d594 8408d594 HighGlobal HANDLE (4)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* void __cdecl Sys_SetServerAllowNetworkEvent(void) */
-
-void Sys_SetServerAllowNetworkEvent(void)
+BOOL _Sys_SetServerAllowNetworkEvent__YAXXZ(void)
 
 {
-  SetEvent(DAT_8408d594);
-  return;
+  BOOL BVar1;
+  
+  BVar1 = SetEvent(DAT_8408d594);
+  return BVar1;
 }
 
 
-// 82624CA0  Sys_ResetServerAllowNetworkEvent  (line unknown)
+// 82624CA0  ?Sys_ResetServerAllowNetworkEvent@@YAXXZ  (line unknown)
 // global DAT_8408d594 8408d594 HighGlobal HANDLE (4)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* void __cdecl Sys_ResetServerAllowNetworkEvent(void) */
-
-void Sys_ResetServerAllowNetworkEvent(void)
+BOOL _Sys_ResetServerAllowNetworkEvent__YAXXZ(void)
 
 {
-  ResetEvent(DAT_8408d594);
-  return;
+  BOOL BVar1;
+  
+  BVar1 = ResetEvent(DAT_8408d594);
+  return BVar1;
 }
 
 
-// 82624CB0  Sys_SetServerNetworkCompletedEvent  (line unknown)
+// 82624CB0  ?Sys_SetServerNetworkCompletedEvent@@YAXXZ  (line unknown)
 // global DAT_8408d568 8408d568 HighGlobal DWORD (4)
 // global DAT_8408d6ac 8408d6ac HighGlobal HANDLE (4)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* void __cdecl Sys_SetServerNetworkCompletedEvent(void) */
-
-void Sys_SetServerNetworkCompletedEvent(void)
+void _Sys_SetServerNetworkCompletedEvent__YAXXZ(void)
 
 {
   undefined8 in_r0;
@@ -1148,23 +1231,43 @@ void _Sys_ResetServerNetworkCompletedEvent__YAXXZ(void)
 
 
 // 82624DD8  ?Sys_WaitAllowServerNetworkLoop@@YAXXZ  (line unknown)
+// global DAT_8408d6c8 8408d6c8 HighGlobal DWORD (4)
+// global DAT_8408d594 8408d594 HighGlobal HANDLE (4)
 
 void _Sys_WaitAllowServerNetworkLoop__YAXXZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  undefined8 in_r0;
+  DWORD DVar1;
+  char cVar2;
+  
   __savegprlr_29();
+  PIXBeginNamedEvent_Copy_NoVarArgs(0xffffffffffffffff,0xffffffff820b52e4);
+  _PROFC_BeginEntry__YAXXZ();
+  DVar1 = GetCurrentThreadId();
+  if ((DVar1 != DAT_8408d6c8) &&
+     (cVar2 = Assert_MyHandler(0xffffffff820b4f10,0xb0b,0,0xffffffff82030cd0,0xffffffff8225c6da),
+     cVar2 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  DVar1 = WaitForSingleObject(DAT_8408d594,0xffffffff);
+  if ((DVar1 != 0) &&
+     (cVar2 = Assert_MyHandler(0xffffffff820b4f10,0x136,0,0xffffffff820b4f8c,0xffffffff82010f88,
+                               DVar1), cVar2 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  _PROFC_EndEntry__YAXXZ();
+  PIXEndNamedEvent();
+  __restgprlr_29();
+  return;
 }
 
 
-// 82624EA8  Sys_WaitServerNetworkCompleted  (line unknown)
+// 82624EA8  ?Sys_WaitServerNetworkCompleted@@YAXXZ  (line unknown)
 // global DAT_8408d6b4 8408d6b4 HighGlobal DWORD (4)
 // global DAT_8408d6ac 8408d6ac HighGlobal HANDLE (4)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* void __cdecl Sys_WaitServerNetworkCompleted(void) */
-
-void Sys_WaitServerNetworkCompleted(void)
+void _Sys_WaitServerNetworkCompleted__YAXXZ(void)
 
 {
   undefined8 in_r0;
@@ -1242,12 +1345,57 @@ void _Sys_SetDeviceOwner__YAXXZ(void)
 
 
 // 82625090  ?Sys_TrySetDeviceOwner@@YAHH@Z  (line unknown)
+// global DAT_8408d72c 8408d72c HighGlobal uint (4)
+// global DAT_8408d570 8408d570 HighGlobal uint (4)
+// global DAT_8408d6a0 unique:00091e00 HighGlobal uint (4)
+// global DAT_8408d574 unique:10000101 HighGlobal HANDLE (4)
+// global DAT_8408d6a8 8408d6a8 HighGlobal DWORD (4)
 
 void _Sys_TrySetDeviceOwner__YAHH_Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  uint uVar1;
+  undefined8 in_r0;
+  longlong lVar2;
+  char cVar3;
+  char in_RESERVE;
+  byte in_cr0;
+  
+  lVar2 = __savegprlr_29();
+  do {
+    uVar1 = DAT_8408d72c;
+    if (in_RESERVE != '\0') {
+      DAT_8408d72c = storeWordConditionalIndexed((ulonglong)DAT_8408d72c + 1,0,0xffffffff8408d72c);
+      in_cr0 = 2;
+    }
+  } while (!(bool)(in_cr0 >> 1 & 1));
+  if (uVar1 != DAT_8408d570) {
+    do {
+      if (in_RESERVE != '\0') {
+        DAT_8408d6a0 = storeWordConditionalIndexed((ulonglong)DAT_8408d6a0 + 1,0,0xffffffff8408d6a0)
+        ;
+        in_cr0 = 2;
+      }
+    } while (!(bool)(in_cr0 >> 1 & 1));
+    while (uVar1 != DAT_8408d570) {
+      ResetEvent(DAT_8408d574);
+      WaitForSingleObject(DAT_8408d574,1);
+      lVar2 = lVar2 + -1;
+      if (lVar2 < 0) {
+        __restgprlr_29(0);
+        return;
+      }
+    }
+  }
+  sync(1);
+  if ((DAT_8408d6a8 != 0) &&
+     (cVar3 = Assert_MyHandler(0xffffffff820b4f10,0xb4c,0,0xffffffff820b5304,0xffffffff8225c6da),
+     cVar3 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  DAT_8408d6a8 = GetCurrentThreadId();
+  __restgprlr_29(1);
+  return;
 }
 
 
@@ -1385,31 +1533,41 @@ bool _Sys_SpawnDatabaseThread__YA_NP6AXI_Z_Z(undefined8 param_1)
 }
 
 
-// 82625568  Sys_RenderCompleted  (line unknown)
+// 82625568  ?Sys_RenderCompleted@@YAXXZ  (line unknown)
 // global DAT_8408d744 8408d744 HighGlobal HANDLE (4)
 // global DAT_8408d588 8408d588 HighGlobal HANDLE (4)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* void __cdecl Sys_RenderCompleted(void) */
-
-void Sys_RenderCompleted(void)
+BOOL _Sys_RenderCompleted__YAXXZ(void)
 
 {
+  BOOL BVar1;
+  
   SetEvent(DAT_8408d744);
-  SetEvent(DAT_8408d588);
-  return;
+  BVar1 = SetEvent(DAT_8408d588);
+  return BVar1;
 }
 
 
-// 826255A8  Sys_WakeRenderer  (line unknown)
+// 826255A8  ?Sys_WakeRenderer@@YAXPAX@Z  (line unknown)
+// global DAT_8408d744 8408d744 HighGlobal HANDLE (4)
+// global DAT_8408d590 unique:10000052 HighGlobal undefined4 (4)
+// global DAT_8408d58c 8408d58c HighGlobal HANDLE (4)
+// global DAT_8408d588 8408d588 HighGlobal HANDLE (4)
 
-/* void __cdecl Sys_WakeRenderer(void *) */
-
-void Sys_WakeRenderer(void *param_1)
+void _Sys_WakeRenderer__YAXPAX_Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29(param_1);
+  undefined4 uVar1;
+  BOOL BVar2;
+  
+  uVar1 = __savegprlr_29();
+  ResetEvent(DAT_8408d744);
+  DAT_8408d590 = uVar1;
+  PIXSetMarker(0xffffffffffffffff,0xffffffff820b537c);
+  SetEvent(DAT_8408d58c);
+  BVar2 = SetEvent(DAT_8408d588);
+  __restgprlr_29(BVar2);
+  return;
 }
 
 
@@ -1467,36 +1625,34 @@ void _Sys_GumpPrint__YAXPBDZZ
 }
 
 
-// 826256D0  Sys_GumpLoaded  (line unknown)
+// 826256D0  ?Sys_GumpLoaded@@YAXXZ  (line unknown)
 // global g_gump_load_in_progress 8408d788 HighGlobal int (4)
 // global g_supress_db_prints 8408d78c HighGlobal int (4)
 // global gumpLoadedEvent 8408d6e8 HighGlobal void * (4)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* void __cdecl Sys_GumpLoaded(void) */
-
-void Sys_GumpLoaded(void)
+BOOL _Sys_GumpLoaded__YAXXZ(void)
 
 {
+  BOOL BVar1;
+  
   _Sys_GumpPrint__YAXPBDZZ(0xffffffff820b5398);
   g_gump_load_in_progress = 0;
   g_supress_db_prints = 0;
-  SetEvent(gumpLoadedEvent);
-  return;
+  BVar1 = SetEvent(gumpLoadedEvent);
+  return BVar1;
 }
 
 
-// 82625720  Sys_GumpFlushed  (line unknown)
+// 82625720  ?Sys_GumpFlushed@@YAXXZ  (line unknown)
 // global gumpFlushedEvent 8408d74c HighGlobal void * (4)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* void __cdecl Sys_GumpFlushed(void) */
-
-void Sys_GumpFlushed(void)
+BOOL _Sys_GumpFlushed__YAXXZ(void)
 
 {
+  BOOL BVar1;
+  
   _Sys_GumpPrint__YAXPBDZZ(0xffffffff820b53bc);
-  SetEvent(gumpFlushedEvent);
-  return;
+  BVar1 = SetEvent(gumpFlushedEvent);
+  return BVar1;
 }
 

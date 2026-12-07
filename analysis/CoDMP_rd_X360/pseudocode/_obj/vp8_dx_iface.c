@@ -14,8 +14,28 @@ undefined8 vp8_priv_sz(void)
 void vp8_init(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  int iVar2;
+  undefined8 uVar1;
+  undefined4 local_40;
+  undefined4 local_3c;
+  undefined4 local_38;
+  undefined4 local_34;
+  
+  iVar2 = __savegprlr_29();
+  uVar1 = 0;
+  if (*(int *)(iVar2 + 0x18) == 0) {
+    local_40 = 0x100;
+    local_3c = 0x178;
+    local_38 = 8;
+    local_34 = 1;
+    uVar1 = vp8_mmap_alloc(&local_40);
+    if ((int)uVar1 == 0) {
+      vp8_init_ctx(iVar2,&local_40);
+      *(undefined4 *)(*(int *)(*(int *)(iVar2 + 0x18) + 8) + 0x100) = 1;
+    }
+  }
+  __restgprlr_29(uVar1);
+  return;
 }
 
 
@@ -276,11 +296,37 @@ LAB_829d9814:
 
 // 829D9820  vp8_validate_mmaps  (line unknown)
 
-void vp8_validate_mmaps(void)
+void vp8_validate_mmaps(undefined8 param_1,longlong param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_25();
+  uint uVar1;
+  int iVar2;
+  uint uVar3;
+  undefined **ppuVar4;
+  undefined1 auStack_50 [4];
+  undefined4 local_4c;
+  undefined4 local_48;
+  
+  iVar2 = __savegprlr_25();
+  param_2 = param_2 + 4;
+  ppuVar4 = &PTR_vp8_priv_sz_820f2e6c;
+  while (((uint *)param_2)[3] != 0) {
+    if ((code *)*ppuVar4 != (code *)0x0) {
+      local_4c = *(undefined4 *)(iVar2 + 4);
+      local_48 = *(undefined4 *)(iVar2 + 8);
+      uVar1 = *(uint *)param_2;
+      uVar3 = (*(code *)*ppuVar4)(auStack_50,param_3);
+      if (uVar1 < uVar3) break;
+    }
+    ppuVar4 = ppuVar4 + 5;
+    param_2 = param_2 + 0x1c;
+    if (-0x7df0d181 < (int)ppuVar4) {
+      __restgprlr_25(0);
+      return;
+    }
+  }
+  __restgprlr_25(2);
+  return;
 }
 
 
@@ -359,11 +405,40 @@ int vp8_get_frame(int param_1,int *param_2)
 
 // 829D99D0  vp8_xma_get_mmap  (line unknown)
 
-void vp8_xma_get_mmap(void)
+void vp8_xma_get_mmap(undefined8 param_1,int *param_2,undefined4 *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  int *piVar1;
+  int iVar2;
+  int iVar3;
+  int *piVar4;
+  
+  iVar2 = __savegprlr_27();
+  piVar4 = (int *)*param_3;
+  do {
+    piVar1 = &DAT_820f2e5c;
+    if ((piVar4 != (int *)0x0) && (piVar1 = piVar4, *piVar4 != 0x101)) {
+      piVar1 = piVar4 + 5;
+    }
+    piVar4 = piVar1;
+    *param_3 = piVar4;
+    if (*piVar4 == 0x101) {
+      iVar3 = 9;
+    }
+    else {
+      *param_2 = *piVar4;
+      param_2[1] = piVar4[1];
+      param_2[2] = piVar4[2];
+      param_2[3] = piVar4[3];
+      if (piVar4[1] == 0) {
+        iVar3 = (*(code *)piVar4[4])(*(undefined4 *)(iVar2 + 0x14),*(undefined4 *)(iVar2 + 0x10));
+        param_2[1] = iVar3;
+      }
+      iVar3 = 0;
+    }
+  } while ((param_2[1] == 0) && (iVar3 != 9));
+  __restgprlr_27();
+  return;
 }
 
 

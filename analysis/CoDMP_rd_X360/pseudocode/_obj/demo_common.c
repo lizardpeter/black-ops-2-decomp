@@ -2801,15 +2801,105 @@ bool _Demo_InitRead__YA_NXZ(void)
 }
 
 
-// 82D07458  Demo_Frame  (line unknown)
+// 82D07458  ?Demo_Frame@@YAXHH@Z  (line unknown)
+// global DAT_83777ba6 83777ba6 HighGlobal char (1)
+// global DAT_83777b98 83777b98 HighGlobal longlong (8)
+// global DAT_83777ba4 83777ba4 HighGlobal undefined1 (1)
+// global DAT_83777ba0 83777ba0 HighGlobal undefined4 (4)
+// global ui_demoname 847a643c HighGlobal dvar_t * (4)
+// global DAT_853a6800 853a6800 HighGlobal int (4)
+// global DAT_852f6209 852f6209 HighGlobal char (1)
+// global DAT_852f620b 852f620b HighGlobal char (1)
 
-/* void __cdecl Demo_Frame(int,int) */
-
-void Demo_Frame(int param_1,int param_2)
+void _Demo_Frame__YAXHH_Z(undefined8 param_1,undefined4 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28(param_1,param_2);
+  longlong lVar1;
+  undefined1 uVar2;
+  char cVar7;
+  undefined4 uVar5;
+  int iVar6;
+  undefined8 uVar3;
+  undefined8 uVar4;
+  undefined4 local_2c;
+  
+  local_2c = __savegprlr_28();
+  cVar7 = _Demo_IsRecording__YA_NXZ();
+  if (cVar7 == '\0') {
+    cVar7 = _Demo_IsPlaying__YA_NXZ();
+    if (cVar7 == '\0') {
+      if ((DAT_83777ba6 != '\0') && (DAT_83777b98 != 0)) {
+        uVar3 = _Demo_GetFileShareTaskControllerIndex__YA_AW4ControllerIndex_t__XZ();
+        cVar7 = _LiveFileShare_IsReady__YA_NW4ControllerIndex_t___N_Z(uVar3,0);
+        if (cVar7 != '\0') {
+          DAT_83777ba6 = '\0';
+          _Demo_ResetFileShareAbort__YAXXZ();
+          uVar2 = DAT_83777ba4;
+          uVar5 = DAT_83777ba0;
+          lVar1 = DAT_83777b98;
+          uVar3 = _Dvar_GetString__YAPBDPBUdvar_t___Z(ui_demoname);
+          uVar4 = _Demo_GetFileShareTaskControllerIndex__YA_AW4ControllerIndex_t__XZ();
+          _Demo_DownloadFile__YAXW4ControllerIndex_t__PAD_KH_NPBD_Z(uVar4,uVar3,lVar1,uVar5,uVar2,0)
+          ;
+        }
+      }
+    }
+    else {
+      uVar5 = _Com_LocalClients_GetPrimary__YA_AW4LocalClientNum_t__XZ();
+      cVar7 = _Demo_IsRenderingMovie__YA_NXZ();
+      if (cVar7 != '\0') {
+        local_2c = param_2;
+      }
+      _Demo_UpdateClipTime__YAXH_Z(local_2c);
+      cVar7 = _Demo_IsPlaybackInited__YA_NXZ();
+      if (cVar7 != '\0') {
+        _Demo_UpdateInformationScreen__YAXW4LocalClientNum_t___Z(uVar5);
+        if ((*(char *)(DAT_853a6800 + 0x24) != '\0') &&
+           (iVar6 = _Sys_Milliseconds__YAHXZ(), 0xf9 < iVar6 - *(int *)(DAT_853a6800 + 0x2c))) {
+          _Demo_HandleHoldInput__YAXW4LocalClientNum_t__H_N_Z
+                    (uVar5,*(undefined4 *)(DAT_853a6800 + 0x28),1);
+        }
+        if (*(char *)(DAT_853a6800 + 0xee755) != '\0') {
+          _Demo_OpenDollyCamMarkerPopUp__YAXW4LocalClientNum_t___Z(uVar5);
+          *(undefined1 *)(DAT_853a6800 + 0xee755) = 0;
+        }
+        _SpawnSystem_DebugDemoRender__YAXXZ();
+        _Demo_UpdateLockOnCameraHighlight__YAXW4LocalClientNum_t___Z(uVar5);
+        _Demo_HighlightReelUpdate__YAXW4LocalClientNum_t___Z(uVar5);
+        cVar7 = _Demo_IsWaitingForDownloadData__YA_NXZ();
+        if (((cVar7 != '\0') && (iVar6 = _Demo_GetClipState__YA_AW4demoClipState__XZ(), iVar6 != 4))
+           && (cVar7 = _Demo_HaveWeDownloadedNextFileSegmentData__YA_NXZ(), cVar7 != '\0')) {
+          *(undefined1 *)(DAT_853a6800 + 0x13) = 0;
+        }
+        if (((DAT_852f6209 != '\0') && (DAT_852f620b == '\0')) &&
+           (iVar6 = _Demo_GetKeyFrameForJumpBack__YAHW4LocalClientNum_t__H_Z(uVar5,0), iVar6 != -1))
+        {
+          _Cbuf_AddText__YAXW4LocalClientNum_t__PBD_Z(uVar5,0xffffffff8215db10);
+          DAT_852f620b = '\x01';
+        }
+        _Com_LocalClient_GetControllerIndex__YA_AW4ControllerIndex_t__W4LocalClientNum_t___Z(uVar5);
+        _LiveFileshare_Update__YAXW4ControllerIndex_t___Z();
+      }
+    }
+  }
+  else {
+    _Demo_BBPostDemoStreamStatsForInterval__YAXXZ();
+  }
+  cVar7 = _Demo_IsStreamBufferAllocated__YA_NXZ();
+  if (cVar7 != '\0') {
+    cVar7 = _Demo_ShouldResumeAbortedDemoDownload__YA_NXZ();
+    if (cVar7 == '\0') {
+      cVar7 = _Demo_ShouldRetryDownloadOfFileSegment__YA_NXZ();
+      if (cVar7 != '\0') {
+        _Demo_RetryDownloadOfFileSegment__YAXXZ();
+      }
+    }
+    else {
+      _Demo_ResumeAbortedDemoDownload__YAXXZ();
+    }
+  }
+  __restgprlr_28();
+  return;
 }
 
 

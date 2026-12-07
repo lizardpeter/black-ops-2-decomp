@@ -28,27 +28,85 @@ int _bdFprintf__YAHPAXPBDZZ
 }
 
 
-// 823E9220  xnaddrToLSPDetails  (line unknown)
+// 823E9220  ?xnaddrToLSPDetails@@YA_NUXNADDR@@QADPAG2@Z  (line unknown)
 
-/* bool __cdecl xnaddrToLSPDetails(struct XNADDR,char * const,unsigned short *,unsigned short *) */
-
-bool xnaddrToLSPDetails(void)
+void _xnaddrToLSPDetails__YA_NUXNADDR__QADPAG2_Z
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+               undefined8 param_5,undefined8 param_6,undefined2 *param_7,undefined2 *param_8,
+               undefined4 param_9,undefined4 param_10,undefined8 param_11,undefined8 param_12,
+               undefined8 param_13,undefined8 param_14,undefined8 param_15)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  bool bVar1;
+  undefined8 in_r0;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  char cVar5;
+  undefined2 uVar4;
+  int local_70 [28];
+  
+  uVar2 = __savegprlr_27();
+  param_11._0_4_ = (int)((ulonglong)uVar2 >> 0x20);
+  uVar3 = 0;
+  bVar1 = param_11._0_4_ == -1;
+  param_11 = uVar2;
+  param_12 = param_2;
+  param_13 = param_3;
+  param_14 = param_4;
+  param_15 = param_5;
+  if (bVar1) {
+    _MSG_InitReadOnly__YAXPAUmsg_t__PAEH_Z(local_70,&param_11,0x24);
+    _MSG_BeginReading__YAXPAUmsg_t___Z(local_70);
+    uVar2 = _MSG_ReadLong__YAHPAUmsg_t___Z(local_70);
+    if ((int)uVar2 != -1) {
+      uVar2 = _va__YAPADPBDZZ(0xffffffff82039d20,uVar2);
+      cVar5 = Assert_MyHandler(0xffffffff82039d3c,0xa8,0,0xffffffff8225c6da,uVar2);
+      if (cVar5 == '\0') {
+        trapWord(0x1f,in_r0,0x16);
+      }
+    }
+    _MSG_ReadString__YAPADPAUmsg_t__PADI_Z(local_70,param_6,9);
+    uVar4 = _MSG_ReadShort__YAHPAUmsg_t___Z(local_70);
+    *param_7 = uVar4;
+    uVar4 = _MSG_ReadShort__YAHPAUmsg_t___Z(local_70);
+    *param_8 = uVar4;
+    if ((local_70[0] != 0) &&
+       (cVar5 = Assert_MyHandler(0xffffffff82039d3c,0xad,0,0xffffffff82035920,0xffffffff8225c6da),
+       cVar5 == '\0')) {
+      trapWord(0x1f,in_r0,0x16);
+    }
+    uVar3 = 1;
+  }
+  __restgprlr_27(uVar3);
+  return;
 }
 
 
-// 823E9340  NET_CopyNetAdrIP  (line unknown)
+// 823E9340  ?NET_CopyNetAdrIP@@YAXPBUnetadr_t@@PAU1@@Z  (line unknown)
 
-/* void __cdecl NET_CopyNetAdrIP(struct netadr_t const *,struct netadr_t *) */
-
-void NET_CopyNetAdrIP(netadr_t *param_1,netadr_t *param_2)
+void _NET_CopyNetAdrIP__YAXPBUnetadr_t__PAU1__Z(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28(param_1,param_2);
+  undefined8 in_r0;
+  undefined4 *puVar1;
+  char cVar2;
+  
+  puVar1 = (undefined4 *)__savegprlr_28();
+  if (puVar1 == (undefined4 *)0x0) {
+    cVar2 = Assert_MyHandler(0xffffffff82026260,0xb0,0,0xffffffff8202628c,0xffffffff8225c6da);
+    if (cVar2 == '\0') {
+      trapWord(0x1f,in_r0,0x16);
+    }
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    cVar2 = Assert_MyHandler(0xffffffff82026260,0xb1,0,0xffffffff82039d60,0xffffffff8225c6da);
+    if (cVar2 == '\0') {
+      trapWord(0x1f,in_r0,0x16);
+    }
+  }
+  *(undefined4 *)param_2 = *puVar1;
+  __restgprlr_28();
+  return;
 }
 
 
@@ -73,12 +131,10 @@ void _SetLobbyState__YAXPAUPartyData_s__E_Z(int param_1,byte param_2)
 }
 
 
-// 823E9478  Party_PacketIsFromPotentialHost  (line unknown)
+// 823E9478  ?Party_PacketIsFromPotentialHost@@YAHPAUPartyData_s@@Unetadr_t@@@Z  (line unknown)
 
-/* int __cdecl Party_PacketIsFromPotentialHost(struct PartyData_s *,struct netadr_t) */
-
-int Party_PacketIsFromPotentialHost
-              (int param_1,undefined8 param_2,undefined8 param_3,ulonglong param_4)
+bool _Party_PacketIsFromPotentialHost__YAHPAUPartyData_s__Unetadr_t___Z
+               (int param_1,undefined8 param_2,undefined8 param_3,ulonglong param_4)
 
 {
   byte bVar1;
@@ -103,7 +159,7 @@ int Party_PacketIsFromPotentialHost
                        (ulonglong)*(uint *)(param_1 + 0x94b8) << 0x20,param_2,param_3,
                        param_4 & 0xffffffff00000000);
     if ((iVar5 != 0) || ((iStack00000028 == 2 && (*(int *)(param_1 + 0x9598) != 0)))) {
-      return 1;
+      return true;
     }
     uVar4 = XNetInAddrToXnAddr(uStack00000020,local_40,local_50);
     if ((int)uVar4 == 0) {
@@ -119,11 +175,11 @@ int Party_PacketIsFromPotentialHost
       } while (pbVar7 != (byte *)(param_1 + 0x94e8));
       bVar3 = (int)((ulonglong)bVar1 - (ulonglong)bVar2) == 0;
       _Com_Printf__YAXHPBDZZ(0xb,0xffffffff82032a64,bVar3);
-      return (int)bVar3;
+      return bVar3;
     }
     _Com_Printf__YAXHPBDZZ(0xb,0xffffffff82032a38,uVar4);
   }
-  return 0;
+  return false;
 }
 
 
@@ -144,32 +200,25 @@ undefined * _Party_MemberStatusString__YAPBDH_Z(uint param_1)
 }
 
 
-// 823E9650  Party_LobbyFlagsString  (line unknown)
+// 823E9650  ?Party_LobbyFlagsString@@YAPBDE@Z  (line unknown)
 
-/* char const * __cdecl Party_LobbyFlagsString(unsigned char) */
-
-char * Party_LobbyFlagsString(uchar param_1)
+void _Party_LobbyFlagsString__YAPBDE_Z(ulonglong param_1)
 
 {
-  char *pcVar1;
-  
-  pcVar1 = (char *)_va__YAPADPBDZZ(0xffffffff82039e00,
-                                   (-(ulonglong)((param_1 & 1) != 0) & 0xfffffffe) + 0x2d,
-                                   (-(ulonglong)((param_1 & 2) != 0) & 0xfffffffe) + 0x2d,
-                                   (-(ulonglong)((param_1 & 4) != 0) & 0xfffffffe) + 0x2d,
-                                   (-(ulonglong)((param_1 & 8) != 0) & 0xfffffffe) + 0x2d,
-                                   (-(ulonglong)((param_1 & 0x10) != 0) & 0xfffffffe) + 0x2d,
-                                   (-(ulonglong)((param_1 & 0x20) != 0) & 0xfffffffe) + 0x2d);
-  return pcVar1;
+  _va__YAPADPBDZZ(0xffffffff82039e00,(-(ulonglong)((param_1 & 1) != 0) & 0xfffffffe) + 0x2d,
+                  (-(ulonglong)((param_1 & 2) != 0) & 0xfffffffe) + 0x2d,
+                  (-(ulonglong)((param_1 & 4) != 0) & 0xfffffffe) + 0x2d,
+                  (-(ulonglong)((param_1 & 8) != 0) & 0xfffffffe) + 0x2d,
+                  (-(ulonglong)((param_1 & 0x10) != 0) & 0xfffffffe) + 0x2d,
+                  (-(ulonglong)((param_1 & 0x20) != 0) & 0xfffffffe) + 0x2d);
+  return;
 }
 
 
-// 823E96D8  Party_UpdateMostRecentPlaylistEntry  (line unknown)
+// 823E96D8  ?Party_UpdateMostRecentPlaylistEntry@@YAXE@Z  (line unknown)
 // global party_mostRecentPlaylistEntryIndex 83140678 HighGlobal int (4)
 
-/* void __cdecl Party_UpdateMostRecentPlaylistEntry(unsigned char) */
-
-void Party_UpdateMostRecentPlaylistEntry(uchar param_1)
+void _Party_UpdateMostRecentPlaylistEntry__YAXE_Z(char param_1)
 
 {
   ulonglong uVar1;
@@ -179,7 +228,7 @@ void Party_UpdateMostRecentPlaylistEntry(uchar param_1)
   uVar1 = (longlong)iVar2 / 3 + ((longlong)iVar2 >> 0x3f);
   uVar1 = (uVar1 & 0xffffffff) + ((uVar1 & 0xffffffff) >> 0x1f);
   party_mostRecentPlaylistEntryIndex = iVar2 - ((int)uVar1 + (int)((uVar1 & 0xffffffff) << 1));
-  *(uchar *)((int)&party_recentPlaylistEntries + party_mostRecentPlaylistEntryIndex) =
+  *(char *)((int)&party_recentPlaylistEntries + party_mostRecentPlaylistEntryIndex) =
        param_1 + '\x01';
   return;
 }
@@ -224,8 +273,44 @@ void _Party_ValidateAddr__YAXUnetadr_t___Z(undefined8 param_1,undefined8 param_2
 void _Party_PlayerHasLoopbackAddr__YA_NPAUPartyMember___Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined8 in_r0;
+  int iVar1;
+  char cVar3;
+  int iVar2;
+  undefined8 uVar4;
+  undefined8 uVar5;
+  
+  iVar1 = __savegprlr_29();
+  if (iVar1 == 0) {
+    cVar3 = Assert_MyHandler(0xffffffff82039dd8,0x1c0,0,0xffffffff82039f30,0xffffffff8225c6da);
+    if (cVar3 == '\0') {
+      trapWord(0x1f,in_r0,0x16);
+    }
+  }
+  if (*(int *)(iVar1 + 0xa4) == 4) {
+    iVar2 = _NET_IsLocalIP__YAHUnetadr_t___Z
+                      (*(undefined8 *)(iVar1 + 0x9c),*(undefined8 *)(iVar1 + 0xa4),
+                       (ulonglong)*(uint *)(iVar1 + 0xac) << 0x20);
+    if (iVar2 == 0) goto LAB_823e9884;
+    uVar4 = 0x1c4;
+    uVar5 = 0xffffffff82039f00;
+  }
+  else {
+    if ((*(int *)(iVar1 + 0xa4) != 2) ||
+       (iVar2 = _NET_IsLocalIP__YAHUnetadr_t___Z
+                          (*(undefined8 *)(iVar1 + 0x9c),*(undefined8 *)(iVar1 + 0xa4),
+                           (ulonglong)*(uint *)(iVar1 + 0xac) << 0x20), iVar2 != 0))
+    goto LAB_823e9884;
+    uVar4 = 0x1c6;
+    uVar5 = 0xffffffff82039ed0;
+  }
+  cVar3 = Assert_MyHandler(0xffffffff82039dd8,uVar4,0,uVar5,0xffffffff8225c6da);
+  if (cVar3 == '\0') {
+    trapWord(0x1f,in_r0,0x16);
+  }
+LAB_823e9884:
+  __restgprlr_29(*(int *)(iVar1 + 0xa4) == 2);
+  return;
 }
 
 
@@ -264,31 +349,29 @@ undefined8 _Party_GetClientTimeout__YAHXZ(void)
 }
 
 
-// 823E9950  Party_GetSpecialFlags  (line unknown)
+// 823E9950  ?Party_GetSpecialFlags@@YAHW4ControllerIndex_t@@@Z  (line unknown)
 
-/* int __cdecl Party_GetSpecialFlags(enum ControllerIndex_t) */
-
-int Party_GetSpecialFlags(ControllerIndex_t param_1)
+undefined8 _Party_GetSpecialFlags__YAHW4ControllerIndex_t___Z(void)
 
 {
-  int iVar1;
   int iVar2;
+  undefined8 uVar1;
   
-  iVar1 = _Live_GetTier__YA_AW4EUserTier__W4ControllerIndex_t___Z(param_1);
-  if (iVar1 == 3) {
+  iVar2 = _Live_GetTier__YA_AW4EUserTier__W4ControllerIndex_t___Z();
+  if (iVar2 == 3) {
     return 0x30;
   }
-  if (iVar1 == 2) {
+  if (iVar2 == 2) {
     return 0x18;
   }
-  if (iVar1 == 1) {
+  if (iVar2 == 1) {
     return 0x1c;
   }
-  iVar2 = 2;
-  if (iVar1 != 4) {
-    iVar2 = 0;
+  uVar1 = 2;
+  if (iVar2 != 4) {
+    uVar1 = 0;
   }
-  return iVar2;
+  return uVar1;
 }
 
 
@@ -316,8 +399,40 @@ undefined8 _Live_CurrentLocalMapPackFlags__YAHXZ(void)
 void _Live_CurrentFullPartyMapPackFlags__YAHPAUPartyData_s___Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_25();
+  undefined8 in_r0;
+  int iVar4;
+  ulonglong uVar1;
+  undefined8 uVar2;
+  char cVar5;
+  ulonglong uVar3;
+  longlong lVar6;
+  uint *puVar7;
+  
+  iVar4 = __savegprlr_25();
+  uVar1 = _Content_GetEnabledContentPacks__YAHXZ();
+  puVar7 = (uint *)(iVar4 + 0x2e0);
+  lVar6 = 0x12;
+  do {
+    if (2 < *(byte *)(puVar7 + -0x36)) {
+      if (*puVar7 == 0) {
+        uVar2 = _va__YAPADPBDZZ(0xffffffff82039f54,puVar7 + -0x26);
+        cVar5 = Assert_MyHandler(0xffffffff82039dd8,0x220,0,0xffffffff82039f64,0xffffffff82002960,
+                                 uVar2);
+        if (cVar5 == '\0') {
+          trapWord(0x1f,in_r0,0x16);
+        }
+      }
+      uVar1 = *puVar7 & uVar1;
+    }
+    lVar6 = lVar6 + -1;
+    puVar7 = puVar7 + 0x52;
+  } while (lVar6 != 0);
+  uVar3 = 2;
+  if ((int)uVar1 != 0) {
+    uVar3 = uVar1;
+  }
+  __restgprlr_25(uVar3);
+  return;
 }
 
 
@@ -326,8 +441,40 @@ void _Live_CurrentFullPartyMapPackFlags__YAHPAUPartyData_s___Z(void)
 void _Live_GetPartyTotalMapPackFlags__YAHPAUPartyData_s___Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_25();
+  undefined8 in_r0;
+  int iVar2;
+  undefined8 uVar1;
+  char cVar4;
+  uint uVar3;
+  uint uVar5;
+  longlong lVar6;
+  uint *puVar7;
+  
+  iVar2 = __savegprlr_25();
+  uVar5 = 0;
+  puVar7 = (uint *)(iVar2 + 0x2e0);
+  lVar6 = 0x12;
+  do {
+    if (2 < *(byte *)(puVar7 + -0x36)) {
+      if (*puVar7 == 0) {
+        uVar1 = _va__YAPADPBDZZ(0xffffffff82039f54,puVar7 + -0x26);
+        cVar4 = Assert_MyHandler(0xffffffff82039dd8,0x235,0,0xffffffff82039f64,0xffffffff82002960,
+                                 uVar1);
+        if (cVar4 == '\0') {
+          trapWord(0x1f,in_r0,0x16);
+        }
+      }
+      uVar5 = *puVar7 | uVar5;
+    }
+    lVar6 = lVar6 + -1;
+    puVar7 = puVar7 + 0x52;
+  } while (lVar6 != 0);
+  uVar3 = uVar5 | 2;
+  if ((uVar5 & 2) != 0) {
+    uVar3 = uVar5;
+  }
+  __restgprlr_25(uVar3);
+  return;
 }
 
 
@@ -345,23 +492,73 @@ ulonglong _Live_CurrentDesiredLobbyMapPackFlags__YAHH_Z(void)
 }
 
 
-// 823E9C18  Party_MemberMissingMapPacks  (line unknown)
+// 823E9C18  ?Party_MemberMissingMapPacks@@YAHPBUPartyData_s@@HHPAH@Z  (line unknown)
+// global tu6_ignoreSeasonPass 8314011c HighGlobal dvar_t * (4)
 
-/* int __cdecl Party_MemberMissingMapPacks(struct PartyData_s const *,int,int,int *) */
-
-int Party_MemberMissingMapPacks(PartyData_s *param_1,int param_2,int param_3,int *param_4)
+void _Party_MemberMissingMapPacks__YAHPBUPartyData_s__HHPAH_Z
+               (undefined8 param_1,ulonglong param_2,uint param_3,ulonglong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_24(param_1,param_2,param_3,param_4);
+  uint uVar1;
+  undefined8 in_r0;
+  longlong lVar2;
+  char cVar6;
+  undefined8 uVar3;
+  int iVar5;
+  ulonglong uVar4;
+  ulonglong uVar7;
+  
+  lVar2 = __savegprlr_24();
+  uVar7 = 0;
+  if ((0x11 < (param_2 & 0xffffffff)) &&
+     (cVar6 = Assert_MyHandler(0xffffffff82039dd8,0x25c,0,0xffffffff82039fb0,0xffffffff82039fd4,
+                               param_2,0x12), cVar6 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  lVar2 = param_2 * 0x148 + lVar2;
+  iVar5 = (int)lVar2;
+  if (2 < *(byte *)(iVar5 + 0x208)) {
+    uVar1 = *(uint *)(iVar5 + 0x2e0);
+    if (uVar1 == 0) {
+      uVar3 = _va__YAPADPBDZZ(0xffffffff82039f54,lVar2 + 0x248);
+      cVar6 = Assert_MyHandler(0xffffffff82039dd8,0x262,0,0xffffffff82039f98,0xffffffff82002960,
+                               uVar3);
+      if (cVar6 == '\0') {
+        trapWord(0x1f,in_r0,0x16);
+      }
+    }
+    if ((uVar1 & param_3) != param_3) {
+      lVar2 = 0;
+      iVar5 = _Content_GetKnownContentPackCount__YAHXZ();
+      if (0 < iVar5) {
+        do {
+          uVar3 = _Content_GetIndexedContentPackMask__YAHH_Z(lVar2);
+          uVar4 = _Content_GetIndexedContentPackID__YAHH_Z(lVar2);
+          cVar6 = _Dvar_GetBool__YA_NPBUdvar_t___Z(tu6_ignoreSeasonPass);
+          if ((((cVar6 == '\0') || ((uVar4 & 0xffffffff) != 0x8000)) &&
+              (cVar6 = _Content_IsContentPackAllowedToBeListed__YA_NH_Z(uVar3), cVar6 != '\0')) &&
+             ((((uint)uVar4 & param_3) != 0 && (((uint)uVar4 & uVar1) == 0)))) {
+            if ((param_4 & 0xffffffff) != 0) {
+              *(undefined4 *)param_4 = (int)lVar2;
+            }
+            uVar7 = uVar4 | uVar7;
+          }
+          lVar2 = lVar2 + 1;
+          iVar5 = _Content_GetKnownContentPackCount__YAHXZ();
+        } while ((int)lVar2 < iVar5);
+      }
+    }
+    __restgprlr_24(uVar7);
+    return;
+  }
+  __restgprlr_24(0);
+  return;
 }
 
 
-// 823E9DA0  Party_ClearLastEntries  (line unknown)
+// 823E9DA0  ?Party_ClearLastEntries@@YAXPAUPartyData_s@@@Z  (line unknown)
 
-/* void __cdecl Party_ClearLastEntries(struct PartyData_s *) */
-
-void Party_ClearLastEntries(PartyData_s *param_1)
+void _Party_ClearLastEntries__YAXPAUPartyData_s___Z(int param_1)
 
 {
   int iVar1;
@@ -371,7 +568,7 @@ void Party_ClearLastEntries(PartyData_s *param_1)
   lVar2 = 8;
   *(undefined4 *)(param_1 + 0xb2cc) = 0;
   do {
-    param_1[iVar1 + 0xb2c4] = (PartyData_s)0xff;
+    *(undefined1 *)(param_1 + 0xb2c4 + iVar1) = 0xff;
     iVar1 = iVar1 + 1;
     lVar2 = lVar2 + -1;
   } while (lVar2 != 0);
@@ -379,15 +576,36 @@ void Party_ClearLastEntries(PartyData_s *param_1)
 }
 
 
-// 823E9DD8  RandomizeParty  (line unknown)
+// 823E9DD8  ?RandomizeParty@@YAXPAUPartyData_s@@@Z  (line unknown)
 
-/* void __cdecl RandomizeParty(struct PartyData_s *) */
-
-void RandomizeParty(PartyData_s *param_1)
+void _RandomizeParty__YAXPAUPartyData_s___Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_25(param_1);
+  int *piVar1;
+  undefined8 in_r0;
+  int iVar2;
+  char cVar3;
+  longlong lVar4;
+  int **ppiVar5;
+  
+  __savegprlr_25();
+  ppiVar5 = &sortedIndices;
+  lVar4 = 0;
+  do {
+    iVar2 = _irand__YAHHH_Z(lVar4,0x12);
+    if (((iVar2 < (int)lVar4) || (0x11 < iVar2)) &&
+       (cVar3 = Assert_MyHandler(0xffffffff82039dd8,0x2fc,0,0xffffffff8203a020,0xffffffff8203a010,
+                                 iVar2), cVar3 == '\0')) {
+      trapWord(0x1f,in_r0,0x16);
+    }
+    piVar1 = *ppiVar5;
+    lVar4 = lVar4 + 1;
+    *ppiVar5 = (&sortedIndices)[iVar2];
+    ppiVar5 = ppiVar5 + 1;
+    (&sortedIndices)[iVar2] = piVar1;
+  } while ((int)ppiVar5 < -0x7ceb4628);
+  __restgprlr_25();
+  return;
 }
 
 
@@ -470,19 +688,17 @@ ulonglong _Party_IsMemberDedicated__YA_NPBUPartyMember___Z(int param_1)
 }
 
 
-// 823E9FD8  Party_IsMemberVisible  (line unknown)
+// 823E9FD8  ?Party_IsMemberVisible@@YA_NPBUPartyMember@@@Z  (line unknown)
 
-/* bool __cdecl Party_IsMemberVisible(struct PartyMember const *) */
-
-bool Party_IsMemberVisible(PartyMember *param_1)
+undefined8 _Party_IsMemberVisible__YA_NPBUPartyMember___Z(byte *param_1)
 
 {
-  bool bVar1;
+  undefined8 uVar1;
   
-  if (((byte)*param_1 < 3) || (bVar1 = true, (*(uint *)(param_1 + 0x11c) & 2) != 0)) {
-    bVar1 = false;
+  if ((*param_1 < 3) || (uVar1 = 1, (*(uint *)(param_1 + 0x11c) & 2) != 0)) {
+    uVar1 = 0;
   }
-  return bVar1;
+  return uVar1;
 }
 
 
@@ -566,8 +782,30 @@ undefined8 _PartyClient_CountMembers__YAHPBUPartyData_s___Z(int param_1)
 void _PartyClient_CountLocalMembersEvenIfInactive__YAHPAUPartyData_s___Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  int iVar1;
+  char cVar2;
+  longlong lVar3;
+  longlong lVar4;
+  byte *pbVar5;
+  
+  iVar1 = __savegprlr_29();
+  lVar3 = 0;
+  if (*(int *)(iVar1 + 0x95a0) == 0) {
+    __restgprlr_29(0);
+    return;
+  }
+  pbVar5 = (byte *)(iVar1 + 0x208);
+  lVar4 = 0x12;
+  do {
+    cVar2 = _Live_XUIDIsLocalPlayer__YA_N_K_Z(*(undefined8 *)(pbVar5 + 0x38));
+    if ((cVar2 != '\0') && (2 < *pbVar5)) {
+      lVar3 = lVar3 + 1;
+    }
+    lVar4 = lVar4 + -1;
+    pbVar5 = pbVar5 + 0x148;
+  } while (lVar4 != 0);
+  __restgprlr_29(lVar3);
+  return;
 }
 
 
@@ -615,23 +853,90 @@ bool _PartyClient_IsMemberLocal__YA_NPAUPartyData_s__W4ClientNum_t___Z(int param
 
 // 823EA2E8  ?Party_CountMembersAtAddr@@YAHPAUPartyData_s@@Unetadr_t@@H@Z  (line unknown)
 
-void _Party_CountMembersAtAddr__YAHPAUPartyData_s__Unetadr_t__H_Z(void)
+void _Party_CountMembersAtAddr__YAHPAUPartyData_s__Unetadr_t__H_Z
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,ulonglong param_4,
+               longlong param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_25();
+  undefined8 in_r0;
+  longlong lVar1;
+  char cVar3;
+  int iVar2;
+  longlong lVar4;
+  longlong lVar5;
+  byte *pbVar6;
+  int iStack00000028;
+  
+  lVar1 = __savegprlr_25();
+  if ((0x11 < (int)param_5) &&
+     (cVar3 = Assert_MyHandler(0xffffffff82039dd8,0x39e,0,0xffffffff8203a204,0xffffffff8225c6da),
+     cVar3 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if (*(int *)((int)lVar1 + 0x95a4) != 0) {
+    lVar4 = 0;
+    if (*(int *)((int)lVar1 + 0x95a0) != 0) {
+      if ((int)param_5 < 0x12) {
+        iStack00000028 = (int)((ulonglong)param_3 >> 0x20);
+        lVar5 = 0x12 - param_5;
+        lVar1 = param_5 * 0x148 + lVar1 + 0x208;
+        do {
+          pbVar6 = (byte *)lVar1;
+          if (((2 < *pbVar6) && (*pbVar6 != 4)) &&
+             (((iStack00000028 == 2 && (*(int *)(pbVar6 + 0xa4) == 2)) ||
+              (iVar2 = _NET_CompareIPAdr__YAHUnetadr_t__0_Z
+                                 (param_2,param_3,param_4 & 0xffffffff00000000,
+                                  *(undefined8 *)(pbVar6 + 0x9c),*(undefined8 *)(pbVar6 + 0xa4),
+                                  (ulonglong)*(uint *)(pbVar6 + 0xac) << 0x20), iVar2 != 0)))) {
+            lVar4 = lVar4 + 1;
+          }
+          lVar5 = lVar5 + -1;
+          lVar1 = lVar1 + 0x148;
+        } while (lVar5 != 0);
+      }
+      __restgprlr_25(lVar4);
+      return;
+    }
+  }
+  __restgprlr_25(0);
+  return;
 }
 
 
-// 823EA410  PartyClient_GetLargestSplitscreenMemberCount  (line unknown)
+// 823EA410  ?PartyClient_GetLargestSplitscreenMemberCount@@YAHPAUPartyData_s@@@Z  (line unknown)
 
-/* int __cdecl PartyClient_GetLargestSplitscreenMemberCount(struct PartyData_s *) */
-
-int PartyClient_GetLargestSplitscreenMemberCount(PartyData_s *param_1)
+void _PartyClient_GetLargestSplitscreenMemberCount__YAHPAUPartyData_s___Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28(param_1);
+  int iVar2;
+  undefined8 uVar1;
+  undefined8 uVar3;
+  longlong lVar4;
+  byte *pbVar5;
+  
+  iVar2 = __savegprlr_28();
+  if (*(int *)(iVar2 + 0x95a4) != 0) {
+    uVar3 = 0;
+    if (*(int *)(iVar2 + 0x95a0) != 0) {
+      lVar4 = 0;
+      pbVar5 = (byte *)(iVar2 + 0x208);
+      do {
+        if (((2 < *pbVar5) && (*pbVar5 != 4)) &&
+           (uVar1 = _Party_CountMembersAtAddr__YAHPAUPartyData_s__Unetadr_t__H_Z
+                              (iVar2,*(undefined8 *)(pbVar5 + 0x9c),*(undefined8 *)(pbVar5 + 0xa4),
+                               (ulonglong)*(uint *)(pbVar5 + 0xac) << 0x20,lVar4),
+           (int)uVar3 < (int)uVar1)) {
+          uVar3 = uVar1;
+        }
+        lVar4 = lVar4 + 1;
+        pbVar5 = pbVar5 + 0x148;
+      } while ((int)lVar4 < 0x12);
+      __restgprlr_28(uVar3);
+      return;
+    }
+  }
+  __restgprlr_28(0);
+  return;
 }
 
 
@@ -659,11 +964,32 @@ longlong _Party_FindMemberByXUID__YA_AW4ClientNum_t__PAUPartyData_s___K_Z
 
 // 823EA4F8  ?Party_FindMemberByController@@YA?AW4ClientNum_t@@PAUPartyData_s@@W4ControllerIndex_t@@@Z  (line unknown)
 
-void _Party_FindMemberByController__YA_AW4ClientNum_t__PAUPartyData_s__W4ControllerIndex_t___Z(void)
+void _Party_FindMemberByController__YA_AW4ClientNum_t__PAUPartyData_s__W4ControllerIndex_t___Z
+               (undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  int iVar1;
+  int iVar2;
+  char cVar3;
+  longlong lVar4;
+  undefined8 *puVar5;
+  
+  iVar1 = __savegprlr_29();
+  iVar2 = _Com_ControllerIndex_GetNetworkID__YA_AW4netsrc_t__W4ControllerIndex_t___Z(param_2);
+  lVar4 = 0;
+  puVar5 = (undefined8 *)(iVar1 + 0x240);
+  while (((*(byte *)(puVar5 + -7) < 2 ||
+          (cVar3 = _Live_XUIDIsLocalPlayer__YA_N_K_Z(*puVar5), cVar3 == '\0')) ||
+         (*(int *)(puVar5 + 0xe) != iVar2))) {
+    lVar4 = lVar4 + 1;
+    puVar5 = puVar5 + 0x29;
+    if (0x11 < (int)lVar4) {
+      __restgprlr_29(0xffffffffffffffff);
+      return;
+    }
+  }
+  __restgprlr_29(lVar4);
+  return;
 }
 
 
@@ -697,11 +1023,38 @@ void _Party_ClearVotePossible__YAXPAUPartyData_s___Z(int param_1)
 
 // 823EA5E0  ?Party_GetVetoCount@@YAHPAUPartyData_s@@W4voteWinner_e@@@Z  (line unknown)
 
-void _Party_GetVetoCount__YAHPAUPartyData_s__W4voteWinner_e___Z(void)
+void _Party_GetVetoCount__YAHPAUPartyData_s__W4voteWinner_e___Z(undefined8 param_1,int param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_26();
+  int iVar1;
+  char cVar2;
+  int iVar3;
+  longlong lVar4;
+  longlong lVar5;
+  int *piVar6;
+  
+  iVar1 = __savegprlr_26();
+  lVar4 = 0;
+  piVar6 = (int *)(iVar1 + 0x314);
+  lVar5 = 0x12;
+  do {
+    if (2 < *(byte *)(piVar6 + -0x43)) {
+      cVar2 = _Live_XUIDIsLocalPlayer__YA_N_K_Z(*(undefined8 *)(piVar6 + -0x35));
+      if (cVar2 == '\0') {
+        iVar3 = *piVar6;
+      }
+      else {
+        iVar3 = *(int *)(iVar1 + 0x95a8);
+      }
+      if (iVar3 == param_2) {
+        lVar4 = lVar4 + 1;
+      }
+    }
+    lVar5 = lVar5 + -1;
+    piVar6 = piVar6 + 0x52;
+  } while (lVar5 != 0);
+  __restgprlr_26(lVar4);
+  return;
 }
 
 
@@ -808,22 +1161,97 @@ longlong _Party_HowManyReadiesNeeded__YAHPAUPartyData_s___Z(undefined8 param_1)
 
 
 // 823EA8A0  ?Party_GetPlayerInfoFromMutePlayerList@@YAPAUs_mutePlayerInfo@@_KPAPAU1@1@Z  (line unknown)
+// global DAT_83140658 83140658 HighGlobal int (4)
+// global DAT_8314065c 8314065c HighGlobal longlong * (4)
 
-void _Party_GetPlayerInfoFromMutePlayerList__YAPAUs_mutePlayerInfo___KPAPAU1_1_Z(void)
+void _Party_GetPlayerInfoFromMutePlayerList__YAPAUs_mutePlayerInfo___KPAPAU1_1_Z
+               (undefined8 param_1,ulonglong param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  undefined8 in_r0;
+  longlong lVar1;
+  char cVar3;
+  longlong *plVar2;
+  int iVar4;
+  
+  lVar1 = __savegprlr_28();
+  if ((0x40 < DAT_83140658) &&
+     (cVar3 = Assert_MyHandler(0xffffffff82039dd8,0x4cc,0,0xffffffff8203a228,0xffffffff8225c6da),
+     cVar3 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  plVar2 = DAT_8314065c;
+  for (iVar4 = 0; (plVar2 != (longlong *)0x0 && (iVar4 < DAT_83140658)); iVar4 = iVar4 + 1) {
+    if (*plVar2 == lVar1) goto LAB_823ea958;
+    if ((param_3 & 0xffffffff) != 0) {
+      *(int *)param_3 = *(int *)param_2;
+    }
+    if ((param_2 & 0xffffffff) != 0) {
+      *(int *)param_2 = (int)plVar2;
+    }
+    plVar2 = *(longlong **)((int)plVar2 + 0xc);
+  }
+  plVar2 = (longlong *)0x0;
+LAB_823ea958:
+  __restgprlr_28(plVar2);
+  return;
 }
 
 
 // 823EA960  ?Party_AddXuidIntoMutePlayerList@@YAX_K_N@Z  (line unknown)
+// global DAT_8314065c 8314065c HighGlobal undefined8 * (4)
+// global DAT_83140658 83140658 HighGlobal int (4)
+// ptradd PTRADD 8314065c 1 8
 
-void _Party_AddXuidIntoMutePlayerList__YAX_K_N_Z(void)
+void _Party_AddXuidIntoMutePlayerList__YAX_K_N_Z(undefined8 param_1,undefined1 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined8 uVar1;
+  undefined8 *puVar2;
+  undefined8 *local_30;
+  int local_2c [11];
+  
+  uVar1 = __savegprlr_29();
+  local_30 = (undefined8 *)0x0;
+  local_2c[0] = 0;
+  puVar2 = (undefined8 *)
+           _Party_GetPlayerInfoFromMutePlayerList__YAPAUs_mutePlayerInfo___KPAPAU1_1_Z
+                     ((int)uVar1,&local_30,local_2c);
+  if (puVar2 != (undefined8 *)0x0) {
+    if (puVar2 != DAT_8314065c) {
+      *(undefined4 *)((int)local_30 + 0xc) = *(undefined4 *)((int)puVar2 + 0xc);
+      *(undefined8 **)((int)puVar2 + 0xc) = DAT_8314065c;
+      DAT_8314065c = puVar2;
+    }
+    *(undefined1 *)(puVar2 + 1) = param_2;
+    __restgprlr_29();
+    return;
+  }
+  if (0x3f < DAT_83140658) {
+    *(undefined4 *)(local_2c[0] + 0xc) = 0;
+    *local_30 = uVar1;
+    *(undefined1 *)(local_30 + 1) = param_2;
+    *(undefined8 **)((int)local_30 + 0xc) = DAT_8314065c;
+    DAT_8314065c = local_30;
+    __restgprlr_29();
+    return;
+  }
+  if (local_30 == (undefined8 *)0x0) {
+    *DAT_8314065c = uVar1;
+    *(undefined1 *)(DAT_8314065c + 1) = param_2;
+    DAT_83140658 = DAT_83140658 + 1;
+    __restgprlr_29();
+    return;
+  }
+  puVar2 = *(undefined8 **)((int)local_30 + 0xc);
+  *puVar2 = uVar1;
+  *(undefined1 *)(puVar2 + 1) = param_2;
+  *(undefined4 *)((int)local_30 + 0xc) = *(undefined4 *)((int)puVar2 + 0xc);
+  *(undefined8 **)((int)puVar2 + 0xc) = DAT_8314065c;
+  DAT_83140658 = DAT_83140658 + 1;
+  DAT_8314065c = puVar2;
+  __restgprlr_29();
+  return;
 }
 
 
@@ -864,20 +1292,149 @@ void _Party_SetMuteStatusInMutePlayerList__YAX_K_N_Z(undefined8 param_1,undefine
 
 // 823EAB30  ?Party_ReAddAllPlayers_Internal@@YAXPAUPartyData_s@@_N@Z  (line unknown)
 
-void _Party_ReAddAllPlayers_Internal__YAXPAUPartyData_s___N_Z(void)
+void _Party_ReAddAllPlayers_Internal__YAXPAUPartyData_s___N_Z(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_23();
+  undefined1 uVar1;
+  undefined4 uVar2;
+  undefined4 uVar3;
+  undefined4 *puVar5;
+  char cVar7;
+  undefined8 uVar4;
+  int iVar6;
+  undefined4 *puVar8;
+  undefined8 *puVar9;
+  undefined8 uVar10;
+  longlong lVar11;
+  undefined8 *puVar12;
+  longlong lVar13;
+  undefined4 uStack_d4;
+  undefined8 local_d0;
+  undefined8 local_c8;
+  undefined4 uStack_b4;
+  undefined8 local_b0;
+  undefined8 local_a8;
+  uint local_a0;
+  undefined4 uStack_94;
+  undefined8 local_90;
+  undefined8 local_88;
+  undefined4 uStack_74;
+  undefined8 local_70;
+  undefined8 local_68;
+  uint local_60;
+  
+  puVar5 = (undefined4 *)__savegprlr_23();
+  lVar11 = 0;
+  puVar12 = (undefined8 *)(puVar5 + 0x90);
+  do {
+    if ((*(byte *)(puVar12 + -7) != 4) && (2 < *(byte *)(puVar12 + -7))) {
+      if ((param_2 & 0xff) == 0) {
+        cVar7 = _Live_XUIDIsLocalPlayer__YA_N_K_Z(*puVar12);
+        if (cVar7 != '\0') {
+          uVar4 = _Live_GetControllerFromXUID__YA_AW4ControllerIndex_t___K_Z(*puVar12);
+          cVar7 = _Live_UserIsGuest__YA_NW4ControllerIndex_t__PAW41__Z(uVar4,0);
+          if (cVar7 != '\0') goto LAB_823ead54;
+        }
+LAB_823eabcc:
+        iVar6 = _Session_FindRegisteredUser__YA_AW4ClientNum_t__PBUSessionData___K_Z
+                          (*puVar5,*puVar12);
+        puVar9 = puVar12 + 0xc;
+        lVar13 = 5;
+        if (iVar6 < 0) {
+          puVar8 = &uStack_d4;
+          do {
+            puVar9 = (undefined8 *)((int)puVar9 + 4);
+            puVar8 = puVar8 + 1;
+            *puVar8 = *(undefined4 *)puVar9;
+            lVar13 = lVar13 + -1;
+          } while (lVar13 != 0);
+          uVar2 = *(undefined4 *)(puVar12 + -1);
+          uVar1 = *(undefined1 *)((int)puVar12 + -0x14);
+          uVar10 = *puVar12;
+          uVar3 = *puVar5;
+          uVar4 = _Com_ControllerIndexes_GetPrimary__YA_AW4ControllerIndex_t__XZ();
+          _Session_RegisterRemotePlayer__YAXW4ControllerIndex_t__PAUSessionData___K_NW4ClientNum_t__HUnetadr_t___Z
+                    (uVar4,uVar3,uVar10,uVar1,lVar11,uVar2,local_d0,local_c8);
+        }
+        else {
+          puVar8 = &uStack_b4;
+          do {
+            puVar9 = (undefined8 *)((int)puVar9 + 4);
+            puVar8 = puVar8 + 1;
+            *puVar8 = *(undefined4 *)puVar9;
+            lVar13 = lVar13 + -1;
+          } while (lVar13 != 0);
+          uVar1 = *(undefined1 *)((int)puVar12 + -0x14);
+          uVar10 = *puVar12;
+          uVar2 = *puVar5;
+          uVar4 = _Com_ControllerIndexes_GetPrimary__YA_AW4ControllerIndex_t__XZ();
+          _Session_JoinSession__YAXW4ControllerIndex_t__PAUSessionData__H_K_NUnetadr_t___Z
+                    (uVar4,uVar2,lVar11,uVar10,uVar1,local_b0,local_a8,(ulonglong)local_a0 << 0x20);
+        }
+        if ((puVar5[1] == 0) ||
+           (iVar6 = _Session_FindRegisteredUser__YA_AW4ClientNum_t__PBUSessionData___K_Z
+                              (puVar5[1],*puVar12), -1 < iVar6)) {
+          iVar6 = puVar5[1];
+          if (iVar6 != 0) {
+            puVar8 = &uStack_74;
+            puVar9 = puVar12 + 0xc;
+            lVar13 = 5;
+            do {
+              puVar9 = (undefined8 *)((int)puVar9 + 4);
+              puVar8 = puVar8 + 1;
+              *puVar8 = *(undefined4 *)puVar9;
+              lVar13 = lVar13 + -1;
+            } while (lVar13 != 0);
+            uVar1 = *(undefined1 *)((int)puVar12 + -0x14);
+            uVar10 = *puVar12;
+            uVar4 = _Com_ControllerIndexes_GetPrimary__YA_AW4ControllerIndex_t__XZ();
+            _Session_JoinSession__YAXW4ControllerIndex_t__PAUSessionData__H_K_NUnetadr_t___Z
+                      (uVar4,iVar6,lVar11,uVar10,uVar1,local_70,local_68,(ulonglong)local_60 << 0x20
+                      );
+          }
+        }
+        else {
+          puVar8 = &uStack_94;
+          puVar9 = puVar12 + 0xc;
+          lVar13 = 5;
+          do {
+            puVar9 = (undefined8 *)((int)puVar9 + 4);
+            puVar8 = puVar8 + 1;
+            *puVar8 = *(undefined4 *)puVar9;
+            lVar13 = lVar13 + -1;
+          } while (lVar13 != 0);
+          uVar2 = *(undefined4 *)(puVar12 + -1);
+          uVar1 = *(undefined1 *)((int)puVar12 + -0x14);
+          uVar10 = *puVar12;
+          uVar3 = puVar5[1];
+          uVar4 = _Com_ControllerIndexes_GetPrimary__YA_AW4ControllerIndex_t__XZ();
+          _Session_RegisterRemotePlayer__YAXW4ControllerIndex_t__PAUSessionData___K_NW4ClientNum_t__HUnetadr_t___Z
+                    (uVar4,uVar3,uVar10,uVar1,lVar11,uVar2,local_90,local_88);
+        }
+      }
+      else {
+        cVar7 = _Live_XUIDIsLocalPlayer__YA_N_K_Z(*puVar12);
+        if (cVar7 != '\0') {
+          uVar4 = _Live_GetControllerFromXUID__YA_AW4ControllerIndex_t___K_Z(*puVar12);
+          cVar7 = _Live_UserIsGuest__YA_NW4ControllerIndex_t__PAW41__Z(uVar4,0);
+          if (cVar7 != '\0') goto LAB_823eabcc;
+        }
+      }
+    }
+LAB_823ead54:
+    lVar11 = lVar11 + 1;
+    puVar12 = puVar12 + 0x29;
+    if (0x11 < (int)lVar11) {
+      __restgprlr_23();
+      return;
+    }
+  } while( true );
 }
 
 
-// 823EAD70  Party_DisableAllMics  (line unknown)
+// 823EAD70  ?Party_DisableAllMics@@YAXXZ  (line unknown)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* void __cdecl Party_DisableAllMics(void) */
-
-void Party_DisableAllMics(void)
+void _Party_DisableAllMics__YAXXZ(void)
 
 {
   char cVar1;
@@ -898,28 +1455,34 @@ void Party_DisableAllMics(void)
 
 // 823EADC8  ?Party_MsgPrint@@YAXW4netsrc_t@@Unetadr_t@@PBD_N@Z  (line unknown)
 
-void _Party_MsgPrint__YAXW4netsrc_t__Unetadr_t__PBD_N_Z(void)
+void _Party_MsgPrint__YAXW4netsrc_t__Unetadr_t__PBD_N_Z
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,ulonglong param_4,
+               undefined8 param_5,ulonglong param_6)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_26();
+  undefined8 uVar1;
+  
+  uVar1 = __savegprlr_26();
+  _NET_OutOfBandPrint__YA_NW4netsrc_t__Unetadr_t__PBD_Z();
+  if ((param_6 & 0xff) != 0) {
+    _NET_OutOfBandPrint__YA_NW4netsrc_t__Unetadr_t__PBD_Z
+              (uVar1,param_2,param_3,param_4 & 0xffffffff00000000,param_5);
+  }
+  __restgprlr_26();
+  return;
 }
 
 
-// 823EAE28  Party_ShouldDisableLiveStream  (line unknown)
+// 823EAE28  ?Party_ShouldDisableLiveStream@@YA_NXZ  (line unknown)
 // global webm_encUiEnabledCustom 843e1080 HighGlobal dvar_t * (4)
 // global webm_encUiEnabledPublic 843e11b0 HighGlobal dvar_t * (4)
 // global webm_encUiSigningIn 843e1084 HighGlobal dvar_t * (4)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* bool __cdecl Party_ShouldDisableLiveStream(void) */
-
-bool Party_ShouldDisableLiveStream(void)
+bool _Party_ShouldDisableLiveStream__YA_NXZ(void)
 
 {
   int iVar1;
   char cVar2;
-  bool bVar3;
   
   iVar1 = _Com_LocalClients_GetUsedControllerCount__YAHXZ();
   if ((1 < iVar1) && (cVar2 = _WebMRTEnc_IsEnabled__YA_NXZ(), cVar2 != '\0')) {
@@ -931,7 +1494,7 @@ bool Party_ShouldDisableLiveStream(void)
     if ((cVar2 == '\0') || (cVar2 = _Com_GameMode_IsMode__YA_NW4eGameModes___Z(1), cVar2 == '\0')) {
       cVar2 = _Dvar_GetBool__YA_NPBUdvar_t___Z(webm_encUiEnabledPublic);
       if (((cVar2 == '\0') || (cVar2 = _Com_GameMode_IsMode__YA_NW4eGameModes___Z(0), cVar2 == '\0')
-          ) && (bVar3 = Demo_IsRenderFlagSet(), !bVar3)) {
+          ) && (cVar2 = _Demo_IsRenderFlagSet__YA_NXZ(), cVar2 == '\0')) {
         cVar2 = _Dvar_GetBool__YA_NPBUdvar_t___Z(webm_encUiSigningIn);
         if ((cVar2 == '\0') && (cVar2 = _WebMRTEnc_IsEnabled__YA_NXZ(), cVar2 != '\0')) {
           iVar1 = _Live_IsAnyUserInGame__YAHXZ();
@@ -944,13 +1507,10 @@ bool Party_ShouldDisableLiveStream(void)
 }
 
 
-// 823EAF50  Party_DisableLiveStream  (line unknown)
+// 823EAF50  ?Party_DisableLiveStream@@YAXXZ  (line unknown)
 // global webm_encStreamEnabled 843e104c HighGlobal dvar_t * (4)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* void __cdecl Party_DisableLiveStream(void) */
-
-void Party_DisableLiveStream(void)
+void _Party_DisableLiveStream__YAXXZ(void)
 
 {
   undefined8 in_r0;
@@ -1030,36 +1590,163 @@ _Party_NetAdrToPlatformNetAdr__YA_NUnetadr_t__PAUplatformNetAdr___Z
 }
 
 
-// 823EB140  Party_CompareMemberAdrToPlatformNetAdr  (line unknown)
+// 823EB140  ?Party_CompareMemberAdrToPlatformNetAdr@@YA_NPBUPartyMember@@PBUplatformNetAdr@@@Z  (line unknown)
 
-/* bool __cdecl Party_CompareMemberAdrToPlatformNetAdr(struct PartyMember const *,struct
-   platformNetAdr const *) */
-
-bool Party_CompareMemberAdrToPlatformNetAdr(PartyMember *param_1,platformNetAdr *param_2)
+void _Party_CompareMemberAdrToPlatformNetAdr__YA_NPBUPartyMember__PBUplatformNetAdr___Z
+               (undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28(param_1,param_2);
+  undefined8 in_r0;
+  int iVar1;
+  char cVar2;
+  longlong lVar3;
+  longlong lVar4;
+  byte *pbVar5;
+  
+  iVar1 = __savegprlr_28();
+  if (iVar1 == 0) {
+    cVar2 = Assert_MyHandler(0xffffffff82039dd8,0x848,0,0xffffffff82039f30,0xffffffff8225c6da);
+    if (cVar2 == '\0') {
+      trapWord(0x1f,in_r0,0x16);
+    }
+  }
+  if (((param_2 & 0xffffffff) == 0) &&
+     (cVar2 = Assert_MyHandler(0xffffffff82039dd8,0x849,0,0xffffffff8203a2d4,0xffffffff8225c6da),
+     cVar2 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  pbVar5 = (byte *)(iVar1 + 0xb0);
+  lVar4 = param_2 + 0x14;
+  do {
+    lVar3 = (ulonglong)*pbVar5 - (ulonglong)*(byte *)lVar4;
+    if (lVar3 != 0) break;
+    pbVar5 = pbVar5 + 1;
+    lVar4 = lVar4 + 1;
+  } while (pbVar5 != (byte *)(iVar1 + 0xd4));
+  __restgprlr_28((int)lVar3 == 0);
+  return;
 }
 
 
 // 823EB208  ?Party_FindMember@@YA?AW4ClientNum_t@@PAUPartyData_s@@UplatformNetAdr@@@Z  (line unknown)
 
-void _Party_FindMember__YA_AW4ClientNum_t__PAUPartyData_s__UplatformNetAdr___Z(void)
+void _Party_FindMember__YA_AW4ClientNum_t__PAUPartyData_s__UplatformNetAdr___Z
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,ulonglong param_4,
+               undefined8 param_5,undefined8 param_6,undefined8 param_7,undefined8 param_8)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  undefined8 in_r0;
+  undefined4 *puVar2;
+  int iVar3;
+  char cVar4;
+  undefined8 uVar1;
+  int iVar5;
+  undefined8 *puVar6;
+  int *piVar7;
+  undefined1 uStack00000020;
+  undefined1 uStack00000021;
+  undefined1 uStack00000022;
+  undefined1 uStack00000023;
+  int iStack00000028;
+  int iStack0000002c;
+  ulonglong in_stack_00000030;
+  undefined8 in_stack_00000038;
+  undefined8 in_stack_00000040;
+  undefined8 in_stack_00000048;
+  undefined8 in_stack_00000050;
+  
+  puVar2 = (undefined4 *)__savegprlr_28();
+  iVar5 = 0;
+  puVar6 = (undefined8 *)(puVar2 + 0xa9);
+  _uStack00000020 = param_2;
+  _iStack00000028 = param_3;
+  in_stack_00000030 = param_4;
+  in_stack_00000038 = param_5;
+  in_stack_00000040 = param_6;
+  in_stack_00000048 = param_7;
+  in_stack_00000050 = param_8;
+  do {
+    if ((*(char *)((int)puVar6 + -0x9c) != '\0') &&
+       (iVar3 = _NET_CompareAdr__YAHUnetadr_t__0_Z
+                          (*puVar6,puVar6[1],(ulonglong)*(uint *)(puVar6 + 2) << 0x20,
+                           _uStack00000020,_iStack00000028,in_stack_00000030 & 0xffffffff00000000),
+       iVar3 != 0)) goto LAB_823eb3fc;
+    iVar5 = iVar5 + 1;
+    puVar6 = puVar6 + 0x29;
+  } while (iVar5 < 0x12);
+  iVar5 = 0;
+  piVar7 = puVar2 + 0xac;
+  do {
+    if (((*(char *)(piVar7 + -0x2a) != '\0') && (iStack00000028 == 4)) &&
+       (cVar4 = _Party_CompareMemberAdrToPlatformNetAdr__YA_NPBUPartyMember__PBUplatformNetAdr___Z
+                          (piVar7 + -0x2a,&stack0x00000020), cVar4 != '\0')) {
+      if (iStack0000002c == *piVar7) {
+        uVar1 = _Session_FindRegisteredUser__YA_AW4ClientNum_t__PBUSessionData___K_Z
+                          (*puVar2,*(undefined8 *)(puVar2 + iVar5 * 0x52 + 0x90));
+        if (-1 < (int)uVar1) {
+          if ((int)uVar1 != iVar5) {
+            uVar1 = _va__YAPADPBDZZ(0xffffffff8203a2fc,uVar1,iVar5);
+            cVar4 = Assert_MyHandler(0xffffffff82039dd8,0x88b,0,0xffffffff8203a2e4,
+                                     0xffffffff82002960,uVar1);
+            if (cVar4 == '\0') {
+              trapWord(0x1f,in_r0,0x16);
+            }
+          }
+          cVar4 = _Live_IsClientRegistered__YA_NPBUSessionData__W4ClientNum_t___Z(*puVar2,iVar5);
+          if (cVar4 != '\0') {
+            _Live_UpdatePlayerNetAddr__YAXPAUSessionData__W4ClientNum_t__ABUnetadr_t___Z
+                      (*puVar2,iVar5,&stack0x00000020);
+          }
+          if ((puVar2[1] != 0) &&
+             (cVar4 = _Live_IsClientRegistered__YA_NPBUSessionData__W4ClientNum_t___Z
+                                (puVar2[1],iVar5), cVar4 != '\0')) {
+            _Live_UpdatePlayerNetAddr__YAXPAUSessionData__W4ClientNum_t__ABUnetadr_t___Z
+                      (puVar2[1],iVar5,&stack0x00000020);
+          }
+        }
+        XMemCpy(puVar2 + iVar5 * 0x52 + 0xa9,&stack0x00000020,0x14);
+        _Party_ValidateAddr__YAXUnetadr_t___Z
+                  (*(undefined8 *)(puVar2 + iVar5 * 0x52 + 0xa9),
+                   *(undefined8 *)(puVar2 + iVar5 * 0x52 + 0xab),
+                   (ulonglong)(uint)puVar2[iVar5 * 0x52 + 0xad] << 0x20);
+LAB_823eb3fc:
+        __restgprlr_28(iVar5);
+        return;
+      }
+      _Com_PrintWarning__YAXHPBDZZ
+                (0xb,0xffffffff8203a320,uStack00000020,uStack00000021,uStack00000022,uStack00000023)
+      ;
+    }
+    iVar5 = iVar5 + 1;
+    piVar7 = piVar7 + 0x52;
+    if (0x11 < iVar5) {
+      __restgprlr_28(0xffffffffffffffff);
+      return;
+    }
+  } while( true );
 }
 
 
 // 823EB408  ?Party_GetMemberDisplayName@@YAPBDPAUPartyData_s@@W4ClientNum_t@@H@Z  (line unknown)
 
-void _Party_GetMemberDisplayName__YAPBDPAUPartyData_s__W4ClientNum_t__H_Z(void)
+void _Party_GetMemberDisplayName__YAPBDPAUPartyData_s__W4ClientNum_t__H_Z
+               (undefined8 param_1,ulonglong param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined8 in_r0;
+  longlong lVar1;
+  char cVar2;
+  
+  lVar1 = __savegprlr_29();
+  if ((0x11 < (param_2 & 0xffffffff)) &&
+     (cVar2 = Assert_MyHandler(0xffffffff82039dd8,0x89e,0,0xffffffff8203a384,0xffffffff8203a3b0,
+                               param_2,0x12), cVar2 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  lVar1 = param_2 * 0x148 + lVar1;
+  _Com_DisplayName__YAPBDPBD0H_Z(lVar1 + 0x248,lVar1 + 0x294,param_3);
+  __restgprlr_29();
+  return;
 }
 
 
@@ -1082,30 +1769,55 @@ _Party_GetVoiceConnectivityBits__YAHPAUPartyData_s__W4ClientNum_t___Z(int param_
 
 
 // 823EB510  ?Party_GetAssignedTeam@@YAHPAUPartyData_s@@_K@Z  (line unknown)
+// global DAT_8314ba50 8314ba50 HighGlobal int (4)
 
-void _Party_GetAssignedTeam__YAHPAUPartyData_s___K_Z(void)
-
-{
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
-}
-
-
-// 823EB5C0  Party_SetAssignedTeam  (line unknown)
-
-/* void __cdecl Party_SetAssignedTeam(struct PartyData_s *,unsigned __int64,int) */
-
-void Party_SetAssignedTeam(PartyData_s *param_1,__uint64 param_2,int param_3)
+void _Party_GetAssignedTeam__YAHPAUPartyData_s___K_Z(undefined8 param_1,longlong param_2)
 
 {
   int iVar1;
-  PartyData_s *pPVar2;
+  int iVar2;
+  longlong *plVar3;
+  
+  iVar1 = __savegprlr_28();
+  iVar2 = 0;
+  plVar3 = (longlong *)(iVar1 + 0x240);
+  while ((*(byte *)(plVar3 + -7) < 2 || (*plVar3 != param_2))) {
+    iVar2 = iVar2 + 1;
+    plVar3 = plVar3 + 0x29;
+    if (0x11 < iVar2) {
+LAB_823eb560:
+      iVar2 = _Sys_Milliseconds__YAHXZ();
+      if (500 < iVar2 - DAT_8314ba50) {
+        _Com_PrintWarning__YAXHPBDZZ(0xb,0xffffffff8203a3f0,param_2,*(undefined4 *)(iVar1 + 0x95dc))
+        ;
+      }
+      DAT_8314ba50 = iVar2;
+      __restgprlr_28(0);
+      return;
+    }
+  }
+  if (iVar2 != -1) {
+    __restgprlr_28(*(undefined4 *)(iVar2 * 0x148 + iVar1 + 0x300));
+    return;
+  }
+  goto LAB_823eb560;
+}
+
+
+// 823EB5C0  ?Party_SetAssignedTeam@@YAXPAUPartyData_s@@_KH@Z  (line unknown)
+
+void _Party_SetAssignedTeam__YAXPAUPartyData_s___KH_Z
+               (int param_1,longlong param_2,undefined4 param_3)
+
+{
+  int iVar1;
+  longlong *plVar2;
   
   iVar1 = 0;
-  pPVar2 = param_1 + 0x240;
-  while (((byte)pPVar2[-0x38] < 2 || (*(__uint64 *)pPVar2 != param_2))) {
+  plVar2 = (longlong *)(param_1 + 0x240);
+  while ((*(byte *)(plVar2 + -7) < 2 || (*plVar2 != param_2))) {
     iVar1 = iVar1 + 1;
-    pPVar2 = pPVar2 + 0x148;
+    plVar2 = plVar2 + 0x29;
     if (0x11 < iVar1) {
 LAB_823eb600:
       _Com_PrintWarning__YAXHPBDZZ(0xb,0xffffffff8203a3f0,param_2,*(undefined4 *)(param_1 + 0x95dc))
@@ -1114,9 +1826,10 @@ LAB_823eb600:
     }
   }
   if (iVar1 != -1) {
-    *(int *)(param_1 + iVar1 * 0x148 + 0x300) = param_3;
-    *(int *)(param_1 + iVar1 * 0x148 + 0x304) = param_3;
-    *(undefined4 *)(param_1 + iVar1 * 0x148 + 0x308) = 0;
+    param_1 = iVar1 * 0x148 + param_1;
+    *(undefined4 *)(param_1 + 0x300) = param_3;
+    *(undefined4 *)(param_1 + 0x304) = param_3;
+    *(undefined4 *)(param_1 + 0x308) = 0;
     return;
   }
   goto LAB_823eb600;
@@ -1164,23 +1877,50 @@ longlong _Party_GetPreviousEntryIndex__YAHH_Z(longlong param_1)
 
 // 823EB750  ?Party_SetPlaylistEntryAlways@@YAXPAUPartyData_s@@H@Z  (line unknown)
 
-void _Party_SetPlaylistEntryAlways__YAXPAUPartyData_s__H_Z(void)
+void _Party_SetPlaylistEntryAlways__YAXPAUPartyData_s__H_Z(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined8 in_r0;
+  int iVar1;
+  char cVar2;
+  uint *puVar3;
+  
+  iVar1 = __savegprlr_29();
+  puVar3 = (uint *)(iVar1 + 0xb2cc);
+  *puVar3 = *puVar3 + 1 & 7;
+  if ((0xff < (param_2 & 0xffffffff)) &&
+     (cVar2 = Assert_MyHandler(0xffffffff82039dd8,0x8ef,0,0xffffffff8203a450,0xffffffff8203a47c,
+                               param_2,0x100), cVar2 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  *(char *)(iVar1 + *puVar3 + 0xb2c4) = (char)param_2;
+  _PartyHost_GamestateChanged__YAXPAUPartyData_s__PBD_Z(iVar1,0xffffffff8203a438);
+  __restgprlr_29();
+  return;
 }
 
 
-// 823EB7F0  Party_SetPreviousPlaylistEntry  (line unknown)
+// 823EB7F0  ?Party_SetPreviousPlaylistEntry@@YAXPAUPartyData_s@@H@Z  (line unknown)
 
-/* void __cdecl Party_SetPreviousPlaylistEntry(struct PartyData_s *,int) */
-
-void Party_SetPreviousPlaylistEntry(PartyData_s *param_1,int param_2)
+void _Party_SetPreviousPlaylistEntry__YAXPAUPartyData_s__H_Z(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29(param_1,param_2);
+  undefined8 in_r0;
+  int iVar1;
+  int iVar2;
+  char cVar3;
+  
+  iVar1 = __savegprlr_29();
+  iVar2 = _Party_GetPreviousEntryIndex__YAHH_Z(*(undefined4 *)(iVar1 + 0xb2cc));
+  if ((0xff < (param_2 & 0xffffffff)) &&
+     (cVar3 = Assert_MyHandler(0xffffffff82039dd8,0x8fe,0,0xffffffff8203a4cc,0xffffffff8203a500,
+                               param_2,0x100), cVar3 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  (&DAT_8314b954)[iVar2] = (char)param_2;
+  _PartyHost_GamestateChanged__YAXPAUPartyData_s__PBD_Z(iVar1,0xffffffff8203a4b0);
+  __restgprlr_29();
+  return;
 }
 
 
@@ -1210,8 +1950,53 @@ undefined1 _Party_GetPreviousPlaylistEntry__YAEPAUPartyData_s___Z(int param_1)
 void _Party_BlacklistSession__YAXABUXNKID___Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  byte bVar1;
+  byte bVar2;
+  byte *pbVar3;
+  XNKID **ppXVar4;
+  byte *pbVar5;
+  XNKID **ppXVar6;
+  ulonglong uVar7;
+  longlong lVar8;
+  
+  pbVar3 = (byte *)__savegprlr_28();
+  ppXVar4 = &s_blacklistedSessions;
+  uVar7 = 0;
+  do {
+    ppXVar6 = ppXVar4;
+    pbVar5 = pbVar3;
+    do {
+      bVar1 = *(byte *)ppXVar6;
+      bVar2 = *pbVar5;
+      if ((ulonglong)bVar1 - (ulonglong)bVar2 != 0) break;
+      ppXVar6 = (XNKID **)((int)ppXVar6 + 1);
+      pbVar5 = pbVar5 + 1;
+    } while (ppXVar6 != ppXVar4 + 2);
+    if ((int)((ulonglong)bVar1 - (ulonglong)bVar2) == 0) {
+      if (0 < (int)uVar7) {
+        lVar8 = (uVar7 & 0x1fffffff) * 8 + -0x7cebfe68;
+        do {
+          XMemCpy(lVar8,lVar8 + -8,8);
+          uVar7 = uVar7 - 1;
+          lVar8 = lVar8 + -8;
+        } while (uVar7 != 0);
+      }
+      goto LAB_823eb97c;
+    }
+    ppXVar4 = ppXVar4 + 2;
+    uVar7 = uVar7 + 1;
+    if (-0x7cebfe41 < (int)ppXVar4) {
+      lVar8 = -0x7cebfe60;
+      do {
+        XMemCpy(lVar8,lVar8 + -8,8);
+        lVar8 = lVar8 + 8;
+      } while ((int)lVar8 < -0x7cebfe40);
+LAB_823eb97c:
+      XMemCpy(0xffffffff83140198,pbVar3,8);
+      __restgprlr_28();
+      return;
+    }
+  } while( true );
 }
 
 
@@ -1253,8 +2038,53 @@ undefined8 _Party_IsSessionBlacklisted__YA_NABUXNKID___Z(byte *param_1)
 void _Party_AddSessionToRecentSessionsList__YAXABUXNKID___Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  byte bVar1;
+  byte bVar2;
+  byte *pbVar3;
+  XNKID **ppXVar4;
+  byte *pbVar5;
+  XNKID **ppXVar6;
+  ulonglong uVar7;
+  longlong lVar8;
+  
+  pbVar3 = (byte *)__savegprlr_28();
+  ppXVar4 = &s_recentSessions;
+  uVar7 = 0;
+  do {
+    ppXVar6 = ppXVar4;
+    pbVar5 = pbVar3;
+    do {
+      bVar1 = *(byte *)ppXVar6;
+      bVar2 = *pbVar5;
+      if ((ulonglong)bVar1 - (ulonglong)bVar2 != 0) break;
+      ppXVar6 = (XNKID **)((int)ppXVar6 + 1);
+      pbVar5 = pbVar5 + 1;
+    } while (ppXVar6 != ppXVar4 + 2);
+    if ((int)((ulonglong)bVar1 - (ulonglong)bVar2) == 0) {
+      if (0 < (int)uVar7) {
+        lVar8 = (uVar7 & 0x1fffffff) * 8 + -0x7cebff0c;
+        do {
+          XMemCpy(lVar8,lVar8 + -8,8);
+          uVar7 = uVar7 - 1;
+          lVar8 = lVar8 + -8;
+        } while (uVar7 != 0);
+      }
+      goto LAB_823ebab4;
+    }
+    ppXVar4 = ppXVar4 + 2;
+    uVar7 = uVar7 + 1;
+    if (-0x7cebfee5 < (int)ppXVar4) {
+      lVar8 = -0x7cebff04;
+      do {
+        XMemCpy(lVar8,lVar8 + -8,8);
+        lVar8 = lVar8 + 8;
+      } while ((int)lVar8 < -0x7cebfee4);
+LAB_823ebab4:
+      XMemCpy(0xffffffff831400f4,pbVar3,8);
+      __restgprlr_28();
+      return;
+    }
+  } while( true );
 }
 
 
@@ -1363,11 +2193,37 @@ ulonglong _Party_GetLobbySessionFlags__YAHPAUPartyData_s__W4ControllerIndex_t___
 
 // 823EBCA8  ?Party_XNetConnectToDedicated@@YA_NPAU_XSESSION_INFO@@PAUnetadr_t@@@Z  (line unknown)
 
-void _Party_XNetConnectToDedicated__YA_NPAU_XSESSION_INFO__PAUnetadr_t___Z(void)
+void _Party_XNetConnectToDedicated__YA_NPAU_XSESSION_INFO__PAUnetadr_t___Z
+               (undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  int iVar1;
+  char cVar2;
+  undefined2 local_40;
+  undefined2 local_3e [3];
+  undefined1 auStack_38 [56];
+  
+  iVar1 = __savegprlr_28();
+  cVar2 = _xnaddrToLSPDetails__YA_NUXNADDR__QADPAG2_Z
+                    (*(undefined8 *)(iVar1 + 8),*(undefined8 *)(iVar1 + 0x10),
+                     *(undefined8 *)(iVar1 + 0x18),*(undefined8 *)(iVar1 + 0x20),
+                     (ulonglong)*(uint *)(iVar1 + 0x28) << 0x20,auStack_38,local_3e,&local_40);
+  if (cVar2 == '\0') {
+    _Com_PrintError__YAXHPBDZZ(0x1c,0xffffffff8203a574);
+    __restgprlr_28(0);
+    return;
+  }
+  _Com_DPrintf__YAXHPBDZZ
+            (0x1c,0xffffffff8203a53c,0xffffffff8203a59c,auStack_38,local_3e[0],local_40);
+  cVar2 = _Live_SGAddrCache_Get__YA_NQADPAUin_addr___Z(auStack_38,param_2);
+  if (cVar2 != '\0') {
+    iVar1 = (int)param_2;
+    *(undefined2 *)(iVar1 + 4) = local_3e[0];
+    *(undefined2 *)(iVar1 + 0x10) = local_40;
+    *(undefined4 *)(iVar1 + 8) = 4;
+  }
+  __restgprlr_28(cVar2 != '\0');
+  return;
 }
 
 
@@ -1615,7 +2471,7 @@ LAB_823ec1cc:
       pcVar3 = "false";
     }
     else {
-      pcVar3 = "true";
+      pcVar3 = &s_true;
     }
   }
   else {
@@ -1702,42 +2558,40 @@ LAB_823ec338:
 }
 
 
-// 823EC3D0  Party_MemberEqual  (line unknown)
+// 823EC3D0  ?Party_MemberEqual@@YA_NPAUPartyMember@@0@Z  (line unknown)
 
-/* bool __cdecl Party_MemberEqual(struct PartyMember *,struct PartyMember *) */
-
-bool Party_MemberEqual(PartyMember *param_1,PartyMember *param_2)
+undefined8 _Party_MemberEqual__YA_NPAUPartyMember__0_Z(int param_1,int param_2)
 
 {
   uint uVar1;
   int *piVar2;
   longlong lVar3;
-  PartyMember *pPVar4;
-  PartyMember *pPVar5;
-  PartyMember *pPVar6;
+  byte *pbVar4;
+  byte *pbVar5;
+  byte *pbVar6;
   
   uVar1 = 0;
   piVar2 = &DAT_82d6db54;
   do {
     lVar3 = 0;
-    pPVar5 = param_2 + *piVar2;
-    pPVar6 = param_1 + *piVar2;
+    pbVar5 = (byte *)(*piVar2 + param_2);
+    pbVar6 = (byte *)(*piVar2 + param_1);
     if (piVar2[1] != 0) {
-      pPVar4 = pPVar6 + piVar2[1];
+      pbVar4 = pbVar6 + piVar2[1];
       do {
-        lVar3 = (ulonglong)(byte)*pPVar6 - (ulonglong)(byte)*pPVar5;
+        lVar3 = (ulonglong)*pbVar6 - (ulonglong)*pbVar5;
         if (lVar3 != 0) break;
-        pPVar6 = pPVar6 + 1;
-        pPVar5 = pPVar5 + 1;
-      } while (pPVar6 != pPVar4);
+        pbVar6 = pbVar6 + 1;
+        pbVar5 = pbVar5 + 1;
+      } while (pbVar6 != pbVar4);
     }
     if ((int)lVar3 != 0) {
-      return false;
+      return 0;
     }
     uVar1 = uVar1 + 0x10;
     piVar2 = piVar2 + 4;
     if (0x2bf < uVar1) {
-      return true;
+      return 1;
     }
   } while( true );
 }
@@ -1745,81 +2599,475 @@ bool Party_MemberEqual(PartyMember *param_1,PartyMember *param_2)
 
 // 823EC448  ?Party_ReadMemberField@@YAXPAUPartyMember@@PAUmsg_t@@PAUPartyField@@@Z  (line unknown)
 
-void _Party_ReadMemberField__YAXPAUPartyMember__PAUmsg_t__PAUPartyField___Z(void)
+void _Party_ReadMemberField__YAXPAUPartyMember__PAUmsg_t__PAUPartyField___Z
+               (undefined8 param_1,undefined8 param_2,uint *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  uint uVar1;
+  undefined8 in_r0;
+  int iVar4;
+  char cVar5;
+  longlong lVar2;
+  undefined8 uVar3;
+  ulonglong uVar6;
+  longlong *plVar7;
+  
+  iVar4 = __savegprlr_29();
+  uVar1 = *param_3;
+  uVar6 = (ulonglong)uVar1;
+  plVar7 = (longlong *)(param_3[1] + iVar4);
+  if (uVar1 == 0) {
+    _MSG_ReadData__YAXPAUmsg_t__PAXH_Z(param_2,plVar7,param_3[2]);
+    __restgprlr_29();
+    return;
+  }
+  if (uVar1 == 0xfffffffa) {
+LAB_823ec4d8:
+    XMemSet(plVar7,0,param_3[2]);
+    _MSG_ReadString__YAPADPAUmsg_t__PADI_Z(param_2,plVar7,param_3[2]);
+    __restgprlr_29();
+    return;
+  }
+  if (uVar1 == 0xfffffff9) {
+    if ((plVar7 != (longlong *)(iVar4 + 0x40)) &&
+       (cVar5 = Assert_MyHandler(0xffffffff82039dd8,0xc44,0,0xffffffff8203a658,0xffffffff8225c6da),
+       cVar5 == '\0')) {
+      trapWord(0x1f,in_r0,0x16);
+    }
+    goto LAB_823ec4d8;
+  }
+  if ((uVar6 + 5 & 0xffffffff) < 5) {
+    if ((int)(uVar6 + 5) != 0) {
+      if (uVar6 == 0xfffffffffffffffc) {
+        lVar2 = _MSG_ReadInt64__YA_KPAUmsg_t___Z(param_2);
+        goto LAB_823ec560;
+      }
+      if (uVar6 != 0xfffffffffffffffd) {
+        if (uVar6 == 0xfffffffffffffffe) {
+          iVar4 = _MSG_ReadShort__YAHPAUmsg_t___Z(param_2);
+        }
+        else {
+          iVar4 = _MSG_ReadByte__YAHPAUmsg_t___Z(param_2);
+        }
+        goto LAB_823ec55c;
+      }
+    }
+    iVar4 = _MSG_ReadLong__YAHPAUmsg_t___Z(param_2);
+  }
+  else {
+    iVar4 = _MSG_ReadBits__YAHPAUmsg_t__H_Z(param_2);
+  }
+LAB_823ec55c:
+  lVar2 = (longlong)iVar4;
+LAB_823ec560:
+  uVar1 = param_3[2];
+  if (uVar1 - 1 < 8) {
+    if (uVar1 == 2) {
+      *(short *)plVar7 = (short)lVar2;
+      __restgprlr_29();
+      return;
+    }
+    if (uVar1 != 3) {
+      if (uVar1 == 4) {
+        *(int *)plVar7 = (int)lVar2;
+        __restgprlr_29();
+        return;
+      }
+      if (((uVar1 != 5) && (uVar1 != 6)) && (uVar1 != 7)) {
+        if (uVar1 == 1) {
+          *(char *)plVar7 = (char)lVar2;
+          __restgprlr_29();
+          return;
+        }
+        *plVar7 = lVar2;
+        __restgprlr_29();
+        return;
+      }
+    }
+  }
+  uVar3 = _va__YAPADPBDZZ(0xffffffff8203a620,uVar1,param_3[3]);
+  cVar5 = Assert_MyHandler(0xffffffff82039dd8,0xc7b,0,0xffffffff8225c6da,uVar3);
+  if (cVar5 == '\0') {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  __restgprlr_29();
+  return;
 }
 
 
 // 823EC610  ?Party_WriteMember@@YA_NPAUPartyMember@@PAUmsg_t@@@Z  (line unknown)
+// global party_debugMembers 84226b24 HighGlobal dvar_t * (4)
 
-void _Party_WriteMember__YA_NPAUPartyMember__PAUmsg_t___Z(void)
+void _Party_WriteMember__YA_NPAUPartyMember__PAUmsg_t___Z(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_26();
+  undefined8 uVar1;
+  ulonglong uVar2;
+  undefined8 uVar3;
+  longlong lVar4;
+  undefined *puVar5;
+  
+  uVar1 = __savegprlr_26();
+  _MSG_WriteBit0__YAXPAUmsg_t___Z(param_2);
+  uVar2 = _Dvar_GetInt__YAHPBUdvar_t___Z(party_debugMembers);
+  if ((uVar2 & 1) != 0) {
+    _Com_Printf__YAXHPBDZZ(0xb,0xffffffff8203a694);
+  }
+  lVar4 = 0x2c;
+  puVar5 = &DAT_82d6db50;
+  do {
+    uVar2 = _Dvar_GetInt__YAHPBUdvar_t___Z(party_debugMembers);
+    if ((uVar2 & 1) != 0) {
+      uVar3 = _Party_MemberFieldToString__YAPBDPAUPartyMember__PAUPartyField___Z(uVar1,puVar5);
+      _Com_Printf__YAXHPBDZZ(0xb,0xffffffff8203a688,*(undefined4 *)(puVar5 + 0xc),uVar3);
+    }
+    _Party_WriteMemberField__YAXPAUPartyMember__PAUmsg_t__PAUPartyField___Z(uVar1,param_2,puVar5);
+    lVar4 = lVar4 + -1;
+    puVar5 = puVar5 + 0x10;
+  } while (lVar4 != 0);
+  __restgprlr_26(1);
+  return;
 }
 
 
 // 823EC6C8  ?Party_WriteDeltaMember@@YA_NPAUPartyMember@@0PAUmsg_t@@@Z  (line unknown)
+// global party_debugMembers 84226b24 HighGlobal dvar_t * (4)
 
-void _Party_WriteDeltaMember__YA_NPAUPartyMember__0PAUmsg_t___Z(void)
+void _Party_WriteDeltaMember__YA_NPAUPartyMember__0PAUmsg_t___Z
+               (undefined8 param_1,longlong param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_24();
+  int iVar1;
+  longlong lVar2;
+  ulonglong uVar3;
+  undefined8 uVar4;
+  longlong lVar5;
+  longlong lVar6;
+  longlong lVar7;
+  longlong lVar8;
+  uint *puVar9;
+  
+  lVar2 = __savegprlr_24();
+  _MSG_WriteBit1__YAXPAUmsg_t___Z(param_3);
+  uVar3 = _Dvar_GetInt__YAHPBUdvar_t___Z(party_debugMembers);
+  if ((uVar3 & 1) != 0) {
+    _Com_Printf__YAXHPBDZZ(0xb,0xffffffff8203a6b4);
+  }
+  lVar8 = 0x2c;
+  puVar9 = &DAT_82d6db54;
+  do {
+    lVar5 = 0;
+    lVar6 = (ulonglong)*puVar9 + param_2;
+    lVar7 = (ulonglong)*puVar9 + lVar2;
+    if (puVar9[1] != 0) {
+      iVar1 = (int)lVar7;
+      do {
+        lVar5 = (ulonglong)*(byte *)lVar7 - (ulonglong)*(byte *)lVar6;
+        if (lVar5 != 0) break;
+        lVar7 = lVar7 + 1;
+        lVar6 = lVar6 + 1;
+      } while ((int)lVar7 != iVar1 + puVar9[1]);
+    }
+    if ((int)lVar5 == 0) {
+      _MSG_WriteBit0__YAXPAUmsg_t___Z();
+    }
+    else {
+      _MSG_WriteBit1__YAXPAUmsg_t___Z(param_3);
+      _Party_WriteMemberField__YAXPAUPartyMember__PAUmsg_t__PAUPartyField___Z
+                (param_2,param_3,puVar9 + -1);
+      uVar3 = _Dvar_GetInt__YAHPBUdvar_t___Z(party_debugMembers);
+      if ((uVar3 & 1) != 0) {
+        uVar4 = _Party_MemberFieldToString__YAPBDPAUPartyMember__PAUPartyField___Z
+                          (param_2,puVar9 + -1);
+        _Com_Printf__YAXHPBDZZ(0xb,0xffffffff8203a688,puVar9[2],uVar4);
+      }
+    }
+    lVar8 = lVar8 + -1;
+    puVar9 = puVar9 + 4;
+    if (lVar8 == 0) {
+      __restgprlr_24(1);
+      return;
+    }
+  } while( true );
 }
 
 
 // 823EC7E0  ?Party_ReadMember@@YA_NPAUPartyMember@@PAUmsg_t@@_N@Z  (line unknown)
+// global party_debugMembers 84226b24 HighGlobal dvar_t * (4)
+// global tu9_testMissingContentPacks 83d76608 HighGlobal dvar_t * (4)
 
-void _Party_ReadMember__YA_NPAUPartyMember__PAUmsg_t___N_Z(void)
+void _Party_ReadMember__YA_NPAUPartyMember__PAUmsg_t___N_Z
+               (undefined8 param_1,undefined8 param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_21();
+  char cVar1;
+  bool bVar2;
+  char *pcVar5;
+  ulonglong uVar3;
+  uint uVar6;
+  char cVar8;
+  int iVar7;
+  ulonglong uVar4;
+  undefined8 uVar9;
+  char *pcVar10;
+  char *pcVar11;
+  int iVar12;
+  longlong lVar13;
+  undefined *puVar14;
+  bool bVar15;
+  char local_1b0 [328];
+  char acStack_68 [104];
+  
+  pcVar5 = (char *)__savegprlr_21();
+  bVar15 = true;
+  iVar12 = 0;
+  bVar2 = false;
+  uVar3 = _MSG_ReadBit__YAHPAUmsg_t___Z(param_2);
+  uVar3 = (-uVar3 & ~uVar3 & 0xffffffff) >> 0x1f;
+  uVar6 = _Dvar_GetInt__YAHPBUdvar_t___Z(party_debugMembers);
+  if ((uVar6 & 2) != 0) {
+    if (uVar3 == 0) {
+      uVar9 = 0xffffffff8203a768;
+    }
+    else {
+      uVar9 = 0xffffffff8203a774;
+    }
+    _Com_Printf__YAXHPBDZZ(0xb,0xffffffff8203a74c,uVar9);
+  }
+  if ((param_3 & 0xff) != 0) {
+    XMemCpy(local_1b0,pcVar5,0x148);
+  }
+  cVar8 = _Dvar_GetBool__YA_NPBUdvar_t___Z(tu9_testMissingContentPacks);
+  if ((cVar8 != '\0') &&
+     (cVar8 = _Live_XUIDIsLocalPlayer__YA_N_K_Z(*(undefined8 *)(pcVar5 + 0x38)), cVar8 != '\0')) {
+    iVar12 = *(int *)(pcVar5 + 0xd8);
+    bVar2 = true;
+  }
+  puVar14 = &DAT_82d6db50;
+  lVar13 = 0x2c;
+  do {
+    if ((uVar3 == 0) || (iVar7 = _MSG_ReadBit__YAHPAUmsg_t___Z(param_2), 0 < iVar7)) {
+      _Party_ReadMemberField__YAXPAUPartyMember__PAUmsg_t__PAUPartyField___Z(pcVar5,param_2,puVar14)
+      ;
+      uVar4 = _Dvar_GetInt__YAHPBUdvar_t___Z(party_debugMembers);
+      if ((uVar4 & 2) != 0) {
+        uVar9 = _Party_MemberFieldToString__YAPBDPAUPartyMember__PAUPartyField___Z(pcVar5,puVar14);
+        _Com_Printf__YAXHPBDZZ(0xb,0xffffffff8203a688,*(undefined4 *)(puVar14 + 0xc),uVar9);
+      }
+    }
+    lVar13 = lVar13 + -1;
+    puVar14 = puVar14 + 0x10;
+  } while (lVar13 != 0);
+  if ((bVar2) && (iVar7 = *(int *)(pcVar5 + 0xd8), iVar12 != iVar7)) {
+    uVar9 = _Com_ControllerIndexes_GetPrimary__YA_AW4ControllerIndex_t__XZ();
+    _dwRecordEventFormat__YAPAVbdRemoteTask__W4ControllerIndex_t__W4RecordEventType__PBDZZ
+              (uVar9,0x47,0xffffffff8203a6d8,iVar12,iVar7);
+  }
+  if ((*(int *)(pcVar5 + 0xfc) != *(int *)(pcVar5 + 0xf8)) && (*(int *)(pcVar5 + 0x100) == 0)) {
+    *(int *)(pcVar5 + 0xfc) = *(int *)(pcVar5 + 0xf8);
+  }
+  if ((param_3 & 0xff) != 0) {
+    pcVar11 = local_1b0;
+    pcVar10 = pcVar5;
+    do {
+      cVar8 = *pcVar11;
+      cVar1 = *pcVar10;
+      if (cVar8 != cVar1) break;
+      pcVar11 = pcVar11 + 1;
+      pcVar10 = pcVar10 + 1;
+    } while (pcVar11 != acStack_68);
+    bVar15 = cVar8 != cVar1;
+  }
+  pcVar5[0x60] = -1;
+  pcVar5[0x61] = -1;
+  pcVar5[0x62] = -1;
+  pcVar5[99] = -1;
+  __restgprlr_21(bVar15);
+  return;
 }
 
 
 // 823EC9D8  ?Party_SendLeagueStats@@YAXPAUPartyData_s@@W4ControllerIndex_t@@H@Z  (line unknown)
 
-void _Party_SendLeagueStats__YAXPAUPartyData_s__W4ControllerIndex_t__H_Z(void)
+void _Party_SendLeagueStats__YAXPAUPartyData_s__W4ControllerIndex_t__H_Z
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  undefined8 in_r0;
+  int iVar3;
+  longlong lVar1;
+  char cVar4;
+  undefined8 uVar2;
+  undefined4 *puVar5;
+  int iVar6;
+  undefined4 *puVar7;
+  longlong *plVar8;
+  undefined4 local_f0;
+  undefined4 local_ec;
+  undefined1 auStack_e8 [8];
+  undefined8 local_e0;
+  undefined8 local_d8;
+  undefined8 local_d0;
+  undefined8 local_c8;
+  uint local_c0;
+  undefined1 auStack_b0 [8];
+  undefined4 local_a8;
+  int local_9c;
+  int local_90;
+  undefined1 auStack_70 [112];
+  
+  iVar3 = __savegprlr_27();
+  lVar1 = _Live_GetXuid__YA_KW4ControllerIndex_t___Z(param_2);
+  iVar6 = 0;
+  plVar8 = (longlong *)(iVar3 + 0x240);
+  while ((*(byte *)(plVar8 + -7) < 2 || (*plVar8 != lVar1))) {
+    iVar6 = iVar6 + 1;
+    plVar8 = plVar8 + 0x29;
+    if (0x11 < iVar6) {
+      __restgprlr_27();
+      return;
+    }
+  }
+  if ((-1 < iVar6) &&
+     (cVar4 = _League_GetCurrentTeamID__YA_NW4ControllerIndex_t__PA_KPAH12_Z
+                        (param_2,&local_e0,&local_f0,&local_d8,&local_ec), cVar4 != '\0')) {
+    cVar4 = _League_GetCurrentStats__YA_NW4ControllerIndex_t__PAULeagueStats___Z(param_2,auStack_70)
+    ;
+    if (cVar4 != '\0') {
+      __0LargeLocal__QAA_H_Z(auStack_e8,0x10000);
+      uVar2 = _GetBuf_LargeLocal__QAAPAXXZ(auStack_e8);
+      _MSG_Init__YAXPAUmsg_t__PAEH_Z(auStack_b0,uVar2,0x10000);
+      if (local_9c != 0) {
+        cVar4 = Assert_MyHandler(0xffffffff82039dd8,0xda7,0,0xffffffff82035a0c,0xffffffff8225c6da);
+        if (cVar4 == '\0') {
+          trapWord(0x1f,in_r0,0x16);
+        }
+      }
+      if (local_90 != 0) {
+        cVar4 = Assert_MyHandler(0xffffffff82039dd8,0xda8,0,0xffffffff820359fc,0xffffffff8225c6da);
+        if (cVar4 == '\0') {
+          trapWord(0x1f,in_r0,0x16);
+        }
+      }
+      uVar2 = _League_GetCurrentTeamName__YAPBDW4ControllerIndex_t___Z(param_2);
+      uVar2 = _va__YAPADPBDZZ(0xffffffff8203a77c,*(undefined4 *)(iVar3 + 0x95dc),param_3,uVar2);
+      _MSG_WriteString__YAXPAUmsg_t__PBD_Z(auStack_b0,uVar2);
+      _MSG_WriteInt64__YAXPAUmsg_t___K_Z(auStack_b0,local_e0);
+      _MSG_WriteInt64__YAXPAUmsg_t___K_Z(auStack_b0,local_d8);
+      _MSG_WriteLong__YAXPAUmsg_t__H_Z(auStack_b0,local_ec);
+      _MSG_WriteLong__YAXPAUmsg_t__H_Z(auStack_b0,local_f0);
+      _League_MSGWriteStats__YAXPAUmsg_t__PBULeagueStats___Z(auStack_b0,auStack_70);
+      puVar5 = (undefined4 *)((int)&local_d8 + 4);
+      puVar7 = (undefined4 *)(iVar3 + 0x942c);
+      lVar1 = 5;
+      do {
+        puVar7 = puVar7 + 1;
+        puVar5 = puVar5 + 1;
+        *puVar5 = *puVar7;
+        lVar1 = lVar1 + -1;
+      } while (lVar1 != 0);
+      uVar2 = _Com_ControllerIndex_GetNetworkID__YA_AW4netsrc_t__W4ControllerIndex_t___Z(param_2);
+      _NET_OutOfBandData__YA_NW4netsrc_t__Unetadr_t__PBEH_Z
+                (uVar2,local_d0,local_c8,(ulonglong)local_c0 << 0x20,local_a8,local_9c);
+      __1LargeLocal__QAA_XZ(auStack_e8);
+    }
+  }
+  __restgprlr_27();
+  return;
 }
 
 
 // 823ECBF0  ?Party_SetQoSProgress@@YAXPAUPartyData_s@@MHH@Z  (line unknown)
 
-void _Party_SetQoSProgress__YAXPAUPartyData_s__MHH_Z(void)
+void _Party_SetQoSProgress__YAXPAUPartyData_s__MHH_Z
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined4 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  undefined8 in_r0;
+  int iVar1;
+  char cVar2;
+  double extraout_f1;
+  double dVar3;
+  
+  iVar1 = __savegprlr_28();
+  dVar3 = extraout_f1;
+  if ((100.0 < extraout_f1) || (extraout_f1 < 0.0)) {
+    cVar2 = Assert_MyHandler(extraout_f1,0xffffffff82039dd8,0xdc1,0,0xffffffff8203a7c8,
+                             0xffffffff8203a7f4,extraout_f1);
+    if (cVar2 == '\0') {
+      trapWord(0x1f,in_r0,0x16);
+    }
+  }
+  if (((int)param_3 < 0) &&
+     (cVar2 = Assert_MyHandler(0xffffffff82039dd8,0xdc2,0,0xffffffff8203a794,0xffffffff8203a7b0,
+                               param_3), cVar2 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  *(float *)(iVar1 + 0x955c) = (float)dVar3;
+  *(int *)(iVar1 + 0x9560) = (int)param_3;
+  *(undefined4 *)(iVar1 + 0x9564) = param_4;
+  __restgprlr_28();
+  return;
 }
 
 
 // 823ECCE0  ?PartyClient_ValidatePartyStateHeaderData@@YA_NPAUPartyData_s@@W4ControllerIndex_t@@PAUmsg_t@@H@Z  (line unknown)
+// global DAT_83149c30 83149c30 HighGlobal int (4)
+// global DAT_83149b34 83149b34 HighGlobal char (1)
 
 void _PartyClient_ValidatePartyStateHeaderData__YA_NPAUPartyData_s__W4ControllerIndex_t__PAUmsg_t__H_Z
-               (void)
+               (undefined8 param_1,undefined8 param_2,longlong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  bool bVar1;
+  undefined8 in_r0;
+  longlong lVar2;
+  int iVar3;
+  char cVar4;
+  longlong lVar5;
+  byte *pbVar6;
+  longlong lVar7;
+  undefined1 auStack_80 [32];
+  undefined1 auStack_60 [8];
+  byte local_58 [36];
+  undefined1 auStack_34 [52];
+  
+  lVar2 = __savegprlr_29();
+  _MSG_SetBookmark__YAXPBUmsg_t__PAUmsg_bookmark_t___Z(param_2,auStack_80);
+  _MSG_ReadLong__YAHPAUmsg_t___Z(param_2);
+  _MSG_ReadLong__YAHPAUmsg_t___Z(param_2);
+  _MSG_ReadData__YAXPAUmsg_t__PAXH_Z(param_2,auStack_60,8);
+  _MSG_ReadData__YAXPAUmsg_t__PAXH_Z(param_2,local_58,0x24);
+  iVar3 = _MSG_ReadByte__YAHPAUmsg_t___Z(param_2);
+  if ((DAT_83149c30 == 0) || (bVar1 = true, DAT_83149b34 == '\0')) {
+    bVar1 = false;
+  }
+  if (((!bVar1) && (iVar3 != 0xaa)) &&
+     (cVar4 = Assert_MyHandler(0xffffffff82039dd8,0xeb6,0,0xffffffff8203a804,0xffffffff8225c6da),
+     cVar4 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  _MSG_ReadData__YAXPAUmsg_t__PAXH_Z(param_2,auStack_34,0x10);
+  _MSG_GotoBookmark__YAXPAUmsg_t__PBUmsg_bookmark_t___Z(param_2,auStack_80);
+  lVar2 = param_3 * 0x148 + lVar2;
+  pbVar6 = local_58;
+  lVar7 = lVar2 + 0x2b8;
+  do {
+    lVar5 = (ulonglong)*(byte *)lVar7 - (ulonglong)*pbVar6;
+    if (lVar5 != 0) break;
+    lVar7 = lVar7 + 1;
+    pbVar6 = pbVar6 + 1;
+  } while ((int)lVar7 != (int)lVar2 + 0x2dc);
+  __restgprlr_29((int)lVar5 == 0);
+  return;
 }
 
 
-// 823ECE20  Party_TestConnectionIsEstablished  (line unknown)
+// 823ECE20  ?Party_TestConnectionIsEstablished@@YA_NUnetadr_t@@PBD@Z  (line unknown)
 
-/* bool __cdecl Party_TestConnectionIsEstablished(struct netadr_t,char const *) */
-
-bool Party_TestConnectionIsEstablished
-               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
+undefined8
+_Party_TestConnectionIsEstablished__YA_NUnetadr_t__PBD_Z
+          (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
   undefined8 uVar1;
@@ -1834,44 +3082,229 @@ bool Party_TestConnectionIsEstablished
   XMemCpy(local_20,&stack0x00000010,4);
   if (local_20[0] == 0) {
     _Com_Printf__YAXHPBDZZ(0xb,0xffffffff8203a834,param_4);
-    return false;
+    return 0;
   }
   uVar1 = XNetGetConnectStatus();
   if ((int)uVar1 != 2) {
     _Com_Printf__YAXHPBDZZ(0xb,0xffffffff8203a818,param_4,uVar1);
-    return false;
+    return 0;
   }
-  return true;
+  return 1;
 }
 
 
 // 823ECEE0  ?PartyClient_SwitchToLobby@@YAXW4ControllerIndex_t@@H_N1PAD2@Z  (line unknown)
+// global DAT_8314b95c 8314b95c HighGlobal int (4)
 
-void _PartyClient_SwitchToLobby__YAXW4ControllerIndex_t__H_N1PAD2_Z(void)
+void _PartyClient_SwitchToLobby__YAXW4ControllerIndex_t__H_N1PAD2_Z
+               (undefined8 param_1,undefined8 param_2,ulonglong param_3,ulonglong param_4,
+               undefined8 param_5,ulonglong param_6)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_25();
+  undefined8 uVar1;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  int iVar4;
+  char cVar5;
+  
+  uVar1 = __savegprlr_25();
+  if ((param_3 & 0xff) != 0) {
+    _Dvar_SetCanSetConfigDvars__YAX_N_Z(1);
+    uVar2 = _va__YAPADPBDZZ(0xffffffff8203a858,param_5);
+    uVar3 = _Com_ControllerIndex_GetLocalClientNum__YA_AW4LocalClientNum_t__W4ControllerIndex_t___Z
+                      (uVar1);
+    _Cbuf_ExecuteBuffer__YAXW4LocalClientNum_t__W4ControllerIndex_t__PBD_Z(uVar3,uVar1,uVar2);
+    if ((param_6 & 0xffffffff) != 0) {
+      uVar2 = _va__YAPADPBDZZ(0xffffffff8203a858,param_6);
+      uVar3 = _Com_ControllerIndex_GetLocalClientNum__YA_AW4LocalClientNum_t__W4ControllerIndex_t___Z
+                        (uVar1);
+      _Cbuf_ExecuteBuffer__YAXW4LocalClientNum_t__W4ControllerIndex_t__PBD_Z(uVar3,uVar1,uVar2);
+    }
+    if ((param_4 & 0xff) != 0) {
+      _Playlist_RunRules__YA_NW4ControllerIndex_t__H_Z(uVar1,(&DAT_8314b954)[DAT_8314b95c]);
+    }
+    _Dvar_SetCanSetConfigDvars__YAX_N_Z(0);
+  }
+  uVar2 = _Com_ControllerIndex_GetLocalClientNum__YA_AW4LocalClientNum_t__W4ControllerIndex_t___Z
+                    (uVar1);
+  iVar4 = _CL_GetLocalClientConnectionState__YA_AW4connstate_t__W4LocalClientNum_t___Z();
+  if (((iVar4 < 4) && (cVar5 = _Demo_IsPlaying__YA_NXZ(), cVar5 == '\0')) &&
+     ((iVar4 = _UI_GetActiveMenu__YA_AW4uiMenuCommand_t__W4LocalClientNum_t___Z(uVar2),
+      iVar4 != (int)param_2 || ((param_3 & 0xff) != 0)))) {
+    uVar1 = _Com_ControllerIndex_GetLocalClientNum__YA_AW4LocalClientNum_t__W4ControllerIndex_t___Z
+                      (uVar1);
+    _UI_SetActiveMenu__YAHW4LocalClientNum_t__H_Z(uVar1,param_2);
+  }
+  __restgprlr_25();
+  return;
 }
 
 
 // 823ED000  ?Party_CheckPlaylistRules@@YA_NW4ControllerIndex_t@@@Z  (line unknown)
+// global tu2_stopPartyForPlaylistRules 831400c8 HighGlobal dvar_t * (4)
+// global tu2_delayComErrorForPlaylistRules 8314b98c HighGlobal dvar_t * (4)
 
 void _Party_CheckPlaylistRules__YA_NW4ControllerIndex_t___Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined8 uVar1;
+  char cVar5;
+  undefined8 uVar2;
+  int iVar3;
+  int iVar4;
+  undefined1 auStack_420 [1056];
+  
+  uVar1 = __savegprlr_29();
+  cVar5 = _Com_SessionMode_IsPublicOnlineGame__YA_NXZ();
+  if (cVar5 != '\0') {
+    uVar2 = _Com_ControllerIndex_GetLocalClientNum__YA_AW4LocalClientNum_t__W4ControllerIndex_t___Z
+                      (uVar1);
+    iVar3 = Playlist_GetCurrentId();
+    uVar1 = _Playlist_IsLocked__YA_AW4PlaylistLockState__W4ControllerIndex_t__H_Z(uVar1,iVar3);
+    iVar4 = (int)uVar1;
+    if (iVar4 != 0) {
+      if ((iVar4 < 2) || (3 < iVar4)) {
+        uVar1 = _UI_GetPlaylistDescription__YAPBDW4LocalClientNum_t__HW4PlaylistLockState___Z
+                          (uVar2,iVar3,uVar1);
+      }
+      else {
+        uVar1 = 0xffffffff8203a860;
+      }
+      _Com_sprintf__YAHPADHPBDZZ(auStack_420,0x400,0xffffffff82002960,uVar1);
+      cVar5 = _Dvar_GetBool__YA_NPBUdvar_t___Z(tu2_stopPartyForPlaylistRules);
+      if (cVar5 != '\0') {
+        _Party_StopParty__YAXPAUPartyData_s___N1_Z(0xffffffff83140690,0,0);
+      }
+      cVar5 = _Dvar_GetBool__YA_NPBUdvar_t___Z(tu2_delayComErrorForPlaylistRules);
+      if (cVar5 != '\0') {
+        _Live_DelayedComError__YAXPBD_Z(auStack_420);
+        __restgprlr_29(0);
+        return;
+      }
+      _Com_Error__YAXW4errorParm_t__PBDZZ(1,0xffffffff82002960,auStack_420);
+      __restgprlr_29(0);
+      return;
+    }
+  }
+  __restgprlr_29(1);
+  return;
 }
 
 
 // 823ED110  ?PartyClient_SwitchLobbiesIfNeeded@@YAXW4ControllerIndex_t@@PAUPartyData_s@@_N@Z  (line unknown)
 
-void _PartyClient_SwitchLobbiesIfNeeded__YAXW4ControllerIndex_t__PAUPartyData_s___N_Z(void)
+void _PartyClient_SwitchLobbiesIfNeeded__YAXW4ControllerIndex_t__PAUPartyData_s___N_Z
+               (undefined8 param_1,int param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  undefined8 uVar1;
+  int iVar3;
+  char cVar4;
+  undefined8 uVar2;
+  bool bVar5;
+  undefined8 uVar6;
+  undefined8 uVar7;
+  
+  uVar1 = __savegprlr_28();
+  iVar3 = _Com_ControllerIndexes_GetPrimary__YA_AW4ControllerIndex_t__XZ();
+  if ((int)uVar1 != iVar3) goto LAB_823ed3a8;
+  _GamerProfile_SetBool__YAXW4profile_setting__W4ControllerIndex_t___N_Z(0x30,uVar1,0);
+  cVar4 = _Com_SessionMode_IsPublicOnlineGame__YA_NXZ();
+  if (cVar4 == '\0') {
+    uVar7 = 0xffffffff8203a92c;
+  }
+  else {
+    uVar7 = 0xffffffff8203a934;
+  }
+  uVar2 = _Com_GameMode_GetModeName__YAPBDXZ();
+  _Com_Printf__YAXHPBDZZ
+            (0x1c,0xffffffff8203a8dc,0xffffffff8203a908,*(int *)(param_2 + 0x95dc),uVar7,uVar2);
+  if (*(int *)(param_2 + 0x95dc) == 0) {
+    cVar4 = _Com_SessionMode_IsMode__YA_NW4eSessionModes___Z(0);
+    if (cVar4 != '\0') {
+      uVar7 = 0xb;
+      uVar2 = 0xffffffff8203a8c4;
+      goto LAB_823ed394;
+    }
+    cVar4 = _Com_SessionMode_IsMode__YA_NW4eSessionModes___Z(1);
+    if (cVar4 != '\0') {
+      uVar7 = 0x14;
+      uVar2 = 0xffffffff8203a8ac;
+      goto LAB_823ed394;
+    }
+    cVar4 = _Com_GameMode_IsMode__YA_NW4eGameModes___Z(5);
+    if (cVar4 == '\0') {
+      cVar4 = _Com_GameMode_IsMode__YA_NW4eGameModes___Z(1);
+      if (cVar4 == '\0') {
+        cVar4 = _Com_GameMode_IsMode__YA_NW4eGameModes___Z(3);
+        if (cVar4 != '\0') {
+          _PartyClient_SwitchToLobby__YAXW4ControllerIndex_t__H_N1PAD2_Z
+                    (uVar1,0x11,param_3,1,0xffffffff8203a880,0);
+          __restgprlr_28();
+          return;
+        }
+        cVar4 = _Com_GameMode_IsMode__YA_NW4eGameModes___Z(6);
+        if (cVar4 != '\0') {
+          _PartyClient_SwitchToLobby__YAXW4ControllerIndex_t__H_N1PAD2_Z
+                    (uVar1,0x13,param_3,1,0xffffffff8203a880,0);
+          __restgprlr_28();
+          return;
+        }
+        _PartyClient_SwitchToLobby__YAXW4ControllerIndex_t__H_N1PAD2_Z
+                  (uVar1,0x10,param_3,1,0xffffffff8203a880,0);
+        __restgprlr_28();
+        return;
+      }
+LAB_823ed22c:
+      uVar6 = 0xffffffff8203a898;
+      uVar2 = 0xffffffff8203a880;
+      uVar7 = 0x12;
+    }
+    else {
+      uVar6 = 0xffffffff8203a898;
+      uVar2 = 0xffffffff8203a880;
+      uVar7 = 0x15;
+    }
+  }
+  else {
+    cVar4 = _Com_GameMode_IsMode__YA_NW4eGameModes___Z(3);
+    if (cVar4 == '\0') {
+      cVar4 = _Com_GameMode_IsMode__YA_NW4eGameModes___Z(6);
+      if (cVar4 == '\0') {
+        cVar4 = _Com_GameMode_IsModeSet__YA_NXZ();
+        if ((cVar4 != '\0') ||
+           (cVar4 = _Com_SessionMode_IsMode__YA_NW4eSessionModes___Z(2), cVar4 == '\0')) {
+          cVar4 = _Com_GameMode_IsMode__YA_NW4eGameModes___Z(1);
+          if (cVar4 != '\0') goto LAB_823ed22c;
+          cVar4 = _Com_GameMode_IsModeSet__YA_NXZ();
+          if ((cVar4 == '\0') ||
+             (cVar4 = _Com_SessionMode_IsMode__YA_NW4eSessionModes___Z(0), cVar4 != '\0'))
+          goto LAB_823ed3a8;
+          bVar5 = Com_SessionMode_IsZombiesGame();
+          if (!bVar5) {
+            cVar4 = _Com_GameMode_IsMode__YA_NW4eGameModes___Z(0);
+            uVar7 = 0xd;
+            if (cVar4 != '\0') goto LAB_823ed38c;
+          }
+        }
+        uVar7 = 2;
+      }
+      else {
+        uVar7 = 0xf;
+      }
+    }
+    else {
+      uVar7 = 0xe;
+    }
+LAB_823ed38c:
+    uVar2 = 0xffffffff8203a880;
+LAB_823ed394:
+    uVar6 = 0;
+  }
+  _PartyClient_SwitchToLobby__YAXW4ControllerIndex_t__H_N1PAD2_Z(uVar1,uVar7,param_3,0,uVar2,uVar6);
+LAB_823ed3a8:
+  __restgprlr_28();
+  return;
 }
 
 
@@ -1886,7 +3319,7 @@ undefined8 _Party_HasDLCForItem__YA_NW4ClientNum_t__H_Z(int param_1,undefined8 p
   cVar2 = _BG_UnlockablesGetItemDLCIndex__YAEH_Z(param_2);
   if (((cVar2 != '\0') && (2 < (byte)(&DAT_83140898)[param_1 * 0x148])) &&
      (uVar1 = _Content_GetIndexedContentPackID__YAHH_Z(),
-     (uVar1 & *(uint *)(&DAT_83140970 + param_1 * 0x148)) == 0)) {
+     (uVar1 & (&DAT_83140970)[param_1 * 0x52]) == 0)) {
     return 0;
   }
   return 1;
@@ -1945,17 +3378,16 @@ void _Party_CheckGivenProbation__YAXPAUPartyData_s__W4ControllerIndex_t___Z
 }
 
 
-// 823ED548  Party_KickIfHasProbation  (line unknown)
+// 823ED548  ?Party_KickIfHasProbation@@YAXPAUPartyData_s@@W4ControllerIndex_t@@@Z  (line unknown)
 
-/* void __cdecl Party_KickIfHasProbation(struct PartyData_s *,enum ControllerIndex_t) */
-
-void Party_KickIfHasProbation(PartyData_s *param_1,ControllerIndex_t param_2)
+void _Party_KickIfHasProbation__YAXPAUPartyData_s__W4ControllerIndex_t___Z
+               (int param_1,undefined8 param_2)
 
 {
   char cVar2;
   undefined8 uVar1;
   
-  if (param_1[0x9514] == (PartyData_s)0x1) {
+  if (*(char *)(param_1 + 0x9514) == '\x01') {
     cVar2 = _Com_GameMode_IsMode__YA_NW4eGameModes___Z(0);
     if (cVar2 == '\0') {
       cVar2 = _Com_GameMode_IsMode__YA_NW4eGameModes___Z(6);
@@ -2018,11 +3450,59 @@ undefined8 _Party_ShouldUseLobbyMerging__YA_NPAUPartyData_s___Z(PartyData_s *par
 // 823ED6C0  ?PartyClient_PreParsePartyState@@YAXPAUPartyData_s@@W4ControllerIndex_t@@PAUmsg_t@@Unetadr_t@@@Z  (line unknown)
 
 void _PartyClient_PreParsePartyState__YAXPAUPartyData_s__W4ControllerIndex_t__PAUmsg_t__Unetadr_t___Z
-               (void)
+               (undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  undefined8 in_r0;
+  int iVar1;
+  int iVar2;
+  char cVar5;
+  undefined4 uVar3;
+  int iVar4;
+  
+  iVar1 = __savegprlr_27();
+  iVar2 = _MSG_ReadByte__YAHPAUmsg_t___Z(param_2);
+  if (5 < iVar2) {
+    cVar5 = Assert_MyHandler(0xffffffff82039dd8,0x1382,0,0xffffffff8203aad8,0xffffffff8225c6da);
+    if (cVar5 == '\0') {
+      trapWord(0x1f,in_r0,0x16);
+    }
+  }
+  iVar2 = iVar2 * 0x10 + iVar1;
+  uVar3 = _MSG_ReadLong__YAHPAUmsg_t___Z(param_2);
+  *(undefined4 *)(iVar2 + 0xb264) = uVar3;
+  uVar3 = _MSG_ReadLong__YAHPAUmsg_t___Z(param_2);
+  *(undefined4 *)(iVar2 + 0xb268) = uVar3;
+  uVar3 = _MSG_ReadShort__YAHPAUmsg_t___Z(param_2);
+  *(undefined4 *)(iVar2 + 0xb270) = uVar3;
+  iVar4 = _MSG_ReadShort__YAHPAUmsg_t___Z(param_2);
+  *(int *)(iVar2 + 0xb26c) = iVar4;
+  if ((0x4b0 < iVar4) &&
+     (cVar5 = Assert_MyHandler(0xffffffff82039dd8,0x138b,0,0xffffffff8203aab8,0xffffffff8225c6da),
+     cVar5 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if ((*(int *)(iVar2 + 0xb268) < *(int *)(iVar2 + 0xb26c) + *(int *)(iVar2 + 0xb270)) &&
+     (cVar5 = Assert_MyHandler(0xffffffff82039dd8,0x138c,0,0xffffffff8203aa80,0xffffffff8225c6da),
+     cVar5 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if (0x1c20 < (uint)(*(int *)(iVar2 + 0xb26c) + *(int *)(iVar2 + 0xb270))) {
+    cVar5 = Assert_MyHandler(0xffffffff82039dd8,0x138d,0,0xffffffff8203aa40,0xffffffff8225c6da);
+    if (cVar5 == '\0') {
+      trapWord(0x1f,in_r0,0x16);
+    }
+  }
+  if (0x1c20 < *(uint *)(iVar2 + 0xb268)) {
+    cVar5 = Assert_MyHandler(0xffffffff82039dd8,0x138e,0,0xffffffff8203aa08,0xffffffff8225c6da);
+    if (cVar5 == '\0') {
+      trapWord(0x1f,in_r0,0x16);
+    }
+  }
+  _MSG_ReadData__YAXPAUmsg_t__PAXH_Z
+            (param_2,*(int *)(iVar2 + 0xb270) + iVar1 + 0x9642,*(undefined4 *)(iVar2 + 0xb26c));
+  __restgprlr_27();
+  return;
 }
 
 
@@ -2071,75 +3551,74 @@ undefined8 _Party_IsReadyToParty__YA_NW4ControllerIndex_t___Z(undefined8 param_1
 void _Party_AreWeHost__YA_NPAUPartyData_s___Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined8 in_r0;
+  int iVar1;
+  char cVar2;
+  undefined8 uVar3;
+  
+  iVar1 = __savegprlr_29();
+  if (((*(int *)(iVar1 + 0x9598) != 0) && (*(int *)(iVar1 + 0x95a0) == 0)) &&
+     (cVar2 = Assert_MyHandler(0xffffffff82039dd8,0x13dd,0,0xffffffff8203aae8,0xffffffff8225c6da),
+     cVar2 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if (((*(int *)(iVar1 + 0x95a4) != 1) || (*(int *)(iVar1 + 0x9598) == 0)) ||
+     (uVar3 = 1, *(int *)(iVar1 + 0x95a0) == 0)) {
+    uVar3 = 0;
+  }
+  __restgprlr_29(uVar3);
+  return;
 }
 
 
-// 823ED9E8  Party_IsHostController  (line unknown)
+// 823ED9E8  ?Party_IsHostController@@YA_NPAUPartyData_s@@W4ControllerIndex_t@@@Z  (line unknown)
 
-/* bool __cdecl Party_IsHostController(struct PartyData_s *,enum ControllerIndex_t) */
-
-bool Party_IsHostController(PartyData_s *param_1,ControllerIndex_t param_2)
+bool _Party_IsHostController__YA_NPAUPartyData_s__W4ControllerIndex_t___Z(int param_1,int param_2)
 
 {
-  ControllerIndex_t CVar1;
+  int iVar1;
   
   if (*(int *)(param_1 + 0x9598) == 0) {
     return false;
   }
-  CVar1 = _Com_NetworkID_GetControllerIndex__YA_AW4ControllerIndex_t__W4netsrc_t___Z
-                    (*(undefined4 *)(param_1 + *(int *)(param_1 + 0x9498) * 0x148 + 0x2b0));
-  return CVar1 == param_2;
+  iVar1 = _Com_NetworkID_GetControllerIndex__YA_AW4ControllerIndex_t__W4netsrc_t___Z
+                    (*(undefined4 *)(*(int *)(param_1 + 0x9498) * 0x148 + param_1 + 0x2b0));
+  return iVar1 == param_2;
 }
 
 
-// 823EDA68  Party_ClearLiveVoiceFlags  (line unknown)
+// 823EDA68  ?Party_ClearLiveVoiceFlags@@YAXPAUPartyData_s@@@Z  (line unknown)
 
-/* void __cdecl Party_ClearLiveVoiceFlags(struct PartyData_s *) */
-
-void Party_ClearLiveVoiceFlags(PartyData_s *param_1)
+void _Party_ClearLiveVoiceFlags__YAXPAUPartyData_s___Z(int *param_1)
 
 {
-  PartyData_s *pPVar1;
+  undefined1 *puVar1;
   int iVar2;
   longlong lVar3;
   
-  pPVar1 = param_1 + 0xe7;
+  puVar1 = (undefined1 *)((int)param_1 + 0xe7);
   iVar2 = 0;
   lVar3 = 3;
   do {
-    pPVar1[0x148] = (PartyData_s)0x0;
-    *(uint *)(iVar2 + *(int *)param_1 + 0xb0) =
-         *(uint *)(iVar2 + *(int *)param_1 + 0xb0) & 0xfffffffb;
-    *(uint *)(iVar2 + *(int *)param_1 + 0xb0) =
-         *(uint *)(iVar2 + *(int *)param_1 + 0xb0) & 0xfffffff7;
-    pPVar1[0x290] = (PartyData_s)0x0;
-    *(uint *)(iVar2 + *(int *)param_1 + 0xf8) =
-         *(uint *)(iVar2 + *(int *)param_1 + 0xf8) & 0xfffffffb;
-    *(uint *)(iVar2 + *(int *)param_1 + 0xf8) =
-         *(uint *)(iVar2 + *(int *)param_1 + 0xf8) & 0xfffffff7;
-    pPVar1[0x3d8] = (PartyData_s)0x0;
-    *(uint *)(iVar2 + *(int *)param_1 + 0x140) =
-         *(uint *)(iVar2 + *(int *)param_1 + 0x140) & 0xfffffffb;
-    *(uint *)(iVar2 + *(int *)param_1 + 0x140) =
-         *(uint *)(iVar2 + *(int *)param_1 + 0x140) & 0xfffffff7;
-    pPVar1[0x520] = (PartyData_s)0x0;
-    *(uint *)(iVar2 + *(int *)param_1 + 0x188) =
-         *(uint *)(iVar2 + *(int *)param_1 + 0x188) & 0xfffffffb;
-    *(uint *)(iVar2 + *(int *)param_1 + 0x188) =
-         *(uint *)(iVar2 + *(int *)param_1 + 0x188) & 0xfffffff7;
-    pPVar1[0x668] = (PartyData_s)0x0;
-    *(uint *)(iVar2 + *(int *)param_1 + 0x1d0) =
-         *(uint *)(iVar2 + *(int *)param_1 + 0x1d0) & 0xfffffffb;
-    *(uint *)(iVar2 + *(int *)param_1 + 0x1d0) =
-         *(uint *)(iVar2 + *(int *)param_1 + 0x1d0) & 0xfffffff7;
-    pPVar1 = pPVar1 + 0x7b0;
-    *pPVar1 = (PartyData_s)0x0;
-    *(uint *)(iVar2 + *(int *)param_1 + 0x218) =
-         *(uint *)(iVar2 + *(int *)param_1 + 0x218) & 0xfffffffb;
-    *(uint *)(iVar2 + *(int *)param_1 + 0x218) =
-         *(uint *)(iVar2 + *(int *)param_1 + 0x218) & 0xfffffff7;
+    puVar1[0x148] = 0;
+    *(uint *)(iVar2 + *param_1 + 0xb0) = *(uint *)(iVar2 + *param_1 + 0xb0) & 0xfffffffb;
+    *(uint *)(iVar2 + *param_1 + 0xb0) = *(uint *)(iVar2 + *param_1 + 0xb0) & 0xfffffff7;
+    puVar1[0x290] = 0;
+    *(uint *)(iVar2 + *param_1 + 0xf8) = *(uint *)(iVar2 + *param_1 + 0xf8) & 0xfffffffb;
+    *(uint *)(iVar2 + *param_1 + 0xf8) = *(uint *)(iVar2 + *param_1 + 0xf8) & 0xfffffff7;
+    puVar1[0x3d8] = 0;
+    *(uint *)(iVar2 + *param_1 + 0x140) = *(uint *)(iVar2 + *param_1 + 0x140) & 0xfffffffb;
+    *(uint *)(iVar2 + *param_1 + 0x140) = *(uint *)(iVar2 + *param_1 + 0x140) & 0xfffffff7;
+    puVar1[0x520] = 0;
+    *(uint *)(iVar2 + *param_1 + 0x188) = *(uint *)(iVar2 + *param_1 + 0x188) & 0xfffffffb;
+    *(uint *)(iVar2 + *param_1 + 0x188) = *(uint *)(iVar2 + *param_1 + 0x188) & 0xfffffff7;
+    puVar1[0x668] = 0;
+    *(uint *)(iVar2 + *param_1 + 0x1d0) = *(uint *)(iVar2 + *param_1 + 0x1d0) & 0xfffffffb;
+    *(uint *)(iVar2 + *param_1 + 0x1d0) = *(uint *)(iVar2 + *param_1 + 0x1d0) & 0xfffffff7;
+    puVar1 = puVar1 + 0x7b0;
+    *puVar1 = 0;
+    *(uint *)(iVar2 + *param_1 + 0x218) = *(uint *)(iVar2 + *param_1 + 0x218) & 0xfffffffb;
+    *(uint *)(iVar2 + *param_1 + 0x218) = *(uint *)(iVar2 + *param_1 + 0x218) & 0xfffffff7;
     iVar2 = iVar2 + 0x1b0;
     lVar3 = lVar3 + -1;
   } while (lVar3 != 0);
@@ -2149,11 +3628,34 @@ void Party_ClearLiveVoiceFlags(PartyData_s *param_1)
 
 // 823EDBC0  ?Party_GetConnectivityBitsForAddr@@YAHPAUPartyData_s@@Unetadr_t@@@Z  (line unknown)
 
-void _Party_GetConnectivityBitsForAddr__YAHPAUPartyData_s__Unetadr_t___Z(void)
+void _Party_GetConnectivityBitsForAddr__YAHPAUPartyData_s__Unetadr_t___Z
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,ulonglong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_25();
+  int iVar1;
+  ulonglong uVar2;
+  longlong lVar3;
+  ulonglong uVar4;
+  undefined8 *puVar5;
+  
+  iVar1 = __savegprlr_25();
+  uVar2 = 0;
+  uVar4 = 1;
+  puVar5 = (undefined8 *)(iVar1 + 0x2a4);
+  lVar3 = 0x12;
+  do {
+    if ((1 < *(byte *)((int)puVar5 + -0x9c)) &&
+       (iVar1 = _NET_CompareIPAdr__YAHUnetadr_t__0_Z
+                          (param_2,param_3,param_4 & 0xffffffff00000000,*puVar5,puVar5[1],
+                           (ulonglong)*(uint *)(puVar5 + 2) << 0x20), iVar1 != 0)) {
+      uVar2 = uVar4 | uVar2;
+    }
+    lVar3 = lVar3 + -1;
+    puVar5 = puVar5 + 0x29;
+    uVar4 = (uVar4 & 0x7fffffff) << 1 | uVar4 >> 0x1f;
+  } while (lVar3 != 0);
+  __restgprlr_25(uVar2);
+  return;
 }
 
 
@@ -2189,54 +3691,359 @@ _Party_GetConnectivityBitsForClientAddress__YAHPAUPartyData_s__W4ClientNum_t___Z
 
 // 823EDCF8  ?Party_RebuildConnectionToClient@@YA_NPAUPartyData_s@@W4ClientNum_t@@@Z  (line unknown)
 
-void _Party_RebuildConnectionToClient__YA_NPAUPartyData_s__W4ClientNum_t___Z(void)
+void _Party_RebuildConnectionToClient__YA_NPAUPartyData_s__W4ClientNum_t___Z
+               (undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  uint uVar1;
+  int iVar2;
+  undefined8 in_r0;
+  ulonglong uVar3;
+  char cVar6;
+  uint *puVar4;
+  int iVar5;
+  undefined4 *puVar7;
+  longlong lVar8;
+  ulonglong uVar9;
+  uint uVar10;
+  longlong lVar11;
+  undefined4 local_a0;
+  undefined4 uStack_94;
+  undefined1 local_90;
+  undefined1 uStack_8f;
+  undefined1 uStack_8e;
+  undefined1 uStack_8d;
+  undefined2 local_8c;
+  undefined4 local_88;
+  undefined1 auStack_70 [8];
+  undefined1 auStack_68 [104];
+  
+  uVar3 = __savegprlr_28();
+  if ((uVar3 & 0xffffffff) == 0) {
+    cVar6 = Assert_MyHandler(0xffffffff82039dd8,0x142a,0,0xffffffff82032cc4,0xffffffff8225c6da);
+    if (cVar6 == '\0') {
+      trapWord(0x1f,in_r0,0x16);
+    }
+  }
+  uVar10 = (uint)param_2;
+  if ((uVar10 == 0xffffffff) &&
+     (cVar6 = Assert_MyHandler(0xffffffff82039dd8,0x142b,0,0xffffffff8203ac94,0xffffffff8225c6da),
+     cVar6 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if (((uVar3 & 0xffffffff) != 0) && (uVar10 != 0xffffffff)) {
+    puVar4 = (uint *)uVar3;
+    uVar1 = *puVar4;
+    uVar9 = (ulonglong)uVar1;
+    lVar8 = (param_2 + (param_2 & 0x1fffffff) * 8 & 0x1fffffff) * 8 + uVar9;
+    iVar2 = (int)lVar8;
+    if (*(char *)(iVar2 + 0x70) == '\0') {
+      _Com_PrintWarning__YAXHPBDZZ(10,0xffffffff8203ac30,param_2);
+    }
+    else {
+      puVar7 = &uStack_94;
+      lVar8 = lVar8 + 0x80;
+      lVar11 = 5;
+      do {
+        lVar8 = lVar8 + 4;
+        puVar7 = puVar7 + 1;
+        *puVar7 = *(undefined4 *)lVar8;
+        lVar11 = lVar11 + -1;
+      } while (lVar11 != 0);
+      local_8c = 1000;
+      local_88 = 4;
+      _Com_Printf__YAXHPBDZZ
+                (10,0xffffffff82038488,param_2,*(undefined8 *)(iVar2 + 0x78),local_90,uStack_8f,
+                 uStack_8e,uStack_8d);
+      memcpy(auStack_70,(void *)(uVar1 + 0x14),0x3c);
+      lVar8 = param_2 * 0x148 + uVar3;
+      iVar2 = (int)lVar8;
+      memcpy(auStack_68,(void *)(iVar2 + 0x2b8),0x24);
+      iVar5 = XNetXnAddrToInAddr(auStack_68,auStack_70,&local_a0);
+      if (iVar5 != 0) {
+        _Com_Printf__YAXHPBDZZ(10,0xffffffff82038468);
+        __restgprlr_28(0);
+        return;
+      }
+      _Com_Printf__YAXHPBDZZ
+                (10,0xffffffff82038408,local_a0._0_1_,local_a0._1_1_,local_a0._2_1_,(char)local_a0);
+      if ((((local_a0._0_1_ != '\x7f') || (local_a0._1_1_ != '\0')) || (local_a0._2_1_ != '\0')) ||
+         ((char)local_a0 != '\x01')) {
+        XMemCpy(&local_90,&local_a0,4);
+        XNetConnect(local_a0);
+        cVar6 = _Live_IsClientRegistered__YA_NPBUSessionData__W4ClientNum_t___Z(uVar9,param_2);
+        if (cVar6 == '\0') {
+          _Com_PrintWarning__YAXHPBDZZ(0xb,0xffffffff82038390,param_2);
+        }
+        else {
+          _Live_UpdatePlayerNetAddr__YAXPAUSessionData__W4ClientNum_t__ABUnetadr_t___Z
+                    (uVar9,param_2,&local_90);
+        }
+        if ((puVar4[1] == 0) ||
+           (cVar6 = _Live_IsClientRegistered__YA_NPBUSessionData__W4ClientNum_t___Z
+                              (puVar4[1],param_2), cVar6 == '\0')) {
+          _Com_PrintWarning__YAXHPBDZZ(0xb,0xffffffff8203abb0,param_2);
+        }
+        else {
+          _Live_UpdatePlayerNetAddr__YAXPAUSessionData__W4ClientNum_t__ABUnetadr_t___Z
+                    (puVar4[1],param_2,&local_90);
+        }
+        if (uVar10 == puVar4[0x2526]) {
+          XMemCpy(uVar3 + 0x9430,lVar8 + 0x2a4,4);
+        }
+        _Party_ValidateAddr__YAXUnetadr_t___Z
+                  (*(undefined8 *)(iVar2 + 0x2a4),*(undefined8 *)(iVar2 + 0x2ac),
+                   (ulonglong)*(uint *)(iVar2 + 0x2b4) << 0x20);
+        _Party_ValidateAddr__YAXUnetadr_t___Z
+                  (*(undefined8 *)(puVar4 + 0x250c),*(undefined8 *)(puVar4 + 0x250e),
+                   (ulonglong)puVar4[0x2510] << 0x20);
+        __restgprlr_28(1);
+        return;
+      }
+    }
+  }
+  __restgprlr_28(0);
+  return;
 }
 
 
 // 823EDFE8  ?PartyClient_SendHeartbeatAck@@YAXPAUPartyData_s@@W4ControllerIndex_t@@@Z  (line unknown)
+// global party_reconnectToHostOnTimeout 83140190 HighGlobal dvar_t * (4)
 
-void _PartyClient_SendHeartbeatAck__YAXPAUPartyData_s__W4ControllerIndex_t___Z(void)
+void _PartyClient_SendHeartbeatAck__YAXPAUPartyData_s__W4ControllerIndex_t___Z
+               (undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_22();
+  undefined4 uVar1;
+  undefined4 uVar2;
+  undefined8 in_r0;
+  int *piVar4;
+  undefined8 uVar3;
+  char cVar6;
+  int iVar5;
+  uint *puVar7;
+  uint *puVar8;
+  int *piVar9;
+  longlong lVar10;
+  uint local_594;
+  undefined8 local_590;
+  undefined8 local_588;
+  uint local_580;
+  undefined1 auStack_570 [8];
+  undefined4 local_568;
+  uint local_560;
+  undefined4 local_55c;
+  undefined1 local_530;
+  undefined1 auStack_52f [1327];
+  
+  piVar4 = (int *)__savegprlr_22();
+  piVar9 = piVar4 + 0x250c;
+  _Party_TestConnectionIsEstablished__YA_NUnetadr_t__PBD_Z
+            (*(undefined8 *)piVar9,*(undefined8 *)(piVar4 + 0x250e),
+             (ulonglong)(uint)piVar4[0x2510] << 0x20,0xffffffff8203ae4c);
+  local_530 = 0;
+  memset(auStack_52f,0,0x4cf);
+  _MSG_Init__YAXPAUmsg_t__PAEH_Z(auStack_570,&local_530,0x4d0);
+  if (local_560 < 100) {
+    uVar3 = _va__YAPADPBDZZ(0xffffffff8203acc4,0xffffffff8203acf4,100);
+    cVar6 = Assert_MyHandler(0xffffffff82039dd8,0x148d,0,0xffffffff8225c6da,uVar3);
+    if (cVar6 == '\0') {
+      trapWord(0x1f,in_r0,0x16);
+    }
+  }
+  else {
+    uVar3 = _va__YAPADPBDZZ(0xffffffff8203acbc,piVar4[0x2577]);
+    _MSG_WriteString__YAXPAUmsg_t__PBD_Z(auStack_570,uVar3);
+    uVar3 = _Com_ControllerIndexes_GetPrimary__YA_AW4ControllerIndex_t__XZ();
+    _PartyMigrate_ClientWrite__YAXPAUPartyData_s__W4ControllerIndex_t__PAUmsg_t___Z
+              (piVar4,uVar3,auStack_570);
+  }
+  uVar2 = local_55c;
+  uVar1 = local_568;
+  puVar8 = &local_594;
+  puVar7 = (uint *)(piVar4 + 0x250b);
+  lVar10 = 5;
+  do {
+    puVar7 = puVar7 + 1;
+    puVar8 = puVar8 + 1;
+    *puVar8 = *puVar7;
+    lVar10 = lVar10 + -1;
+  } while (lVar10 != 0);
+  uVar3 = _Com_ControllerIndex_GetNetworkID__YA_AW4netsrc_t__W4ControllerIndex_t___Z(param_2);
+  cVar6 = _NET_OutOfBandData__YA_NW4netsrc_t__Unetadr_t__PBEH_Z
+                    (uVar3,local_590,local_588,(ulonglong)local_580 << 0x20,uVar1,uVar2);
+  if (cVar6 == '\0') {
+    iVar5 = piVar4[0x2526];
+    local_594 = (uint)*(ushort *)(piVar4 + 0x250d);
+    _Com_Printf__YAXHPBDZZ
+              (0xb,0xffffffff8203ade0,iVar5,*(undefined8 *)(iVar5 * 0x48 + *piVar4 + 0x78),
+               piVar4 + iVar5 * 0x52 + 0x92,*(undefined1 *)piVar9,
+               *(undefined1 *)((int)piVar4 + 0x9431),*(undefined1 *)((int)piVar4 + 0x9432));
+    cVar6 = _Dvar_GetBool__YA_NPBUdvar_t___Z(party_reconnectToHostOnTimeout);
+    if ((cVar6 != '\0') &&
+       (cVar6 = _Party_RebuildConnectionToClient__YA_NPAUPartyData_s__W4ClientNum_t___Z
+                          (piVar4,iVar5), cVar6 != '\0')) {
+      local_594 = (uint)*(ushort *)(piVar4 + 0x250d);
+      _Com_Printf__YAXHPBDZZ
+                (0xb,0xffffffff8203ad50,iVar5,*(undefined8 *)(iVar5 * 0x48 + *piVar4 + 0x78),
+                 piVar4 + iVar5 * 0x52 + 0x92,*(undefined1 *)piVar9,
+                 *(undefined1 *)((int)piVar4 + 0x9431),*(undefined1 *)((int)piVar4 + 0x9432));
+      puVar8 = &local_594;
+      puVar7 = (uint *)(piVar4 + 0x250b);
+      lVar10 = 5;
+      do {
+        puVar7 = puVar7 + 1;
+        puVar8 = puVar8 + 1;
+        *puVar8 = *puVar7;
+        lVar10 = lVar10 + -1;
+      } while (lVar10 != 0);
+      uVar3 = _Com_ControllerIndex_GetNetworkID__YA_AW4netsrc_t__W4ControllerIndex_t___Z(param_2);
+      cVar6 = _NET_OutOfBandData__YA_NW4netsrc_t__Unetadr_t__PBEH_Z
+                        (uVar3,local_590,local_588,(ulonglong)local_580 << 0x20,local_568,local_55c)
+      ;
+      if (cVar6 == '\0') {
+        _Com_Printf__YAXHPBDZZ(0xb,0xffffffff8203ad1c);
+        _PartyClient_HostTimedOut__YAXPAUPartyData_s__W4ControllerIndex_t__PBD_Z(piVar4,param_2,0);
+        __restgprlr_22();
+        return;
+      }
+    }
+  }
+  iVar5 = _Sys_Milliseconds__YAHXZ();
+  piVar4[0x2523] = iVar5;
+  __restgprlr_22();
+  return;
 }
 
 
 // 823EE2B8  ?PartyClient_HandleHeartbeat@@YAXPAUPartyData_s@@W4ControllerIndex_t@@Unetadr_t@@PAUmsg_t@@@Z  (line unknown)
 
 void _PartyClient_HandleHeartbeat__YAXPAUPartyData_s__W4ControllerIndex_t__Unetadr_t__PAUmsg_t___Z
-               (void)
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+               ulonglong param_5,undefined8 param_6)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  int *piVar1;
+  int iVar2;
+  int iVar3;
+  uint uVar4;
+  
+  piVar1 = (int *)__savegprlr_29();
+  if (piVar1[0x2569] == 1) {
+    iVar2 = _Party_PacketIsFromHost__YAHPAUPartyData_s__Unetadr_t___Z
+                      (piVar1,param_3,param_4,param_5 & 0xffffffff00000000);
+    if (iVar2 != 0) {
+      _PartyMigrate_ClientRead__YAXPAUPartyData_s__W4ControllerIndex_t__PAUmsg_t___Z
+                (piVar1,param_2,param_6);
+      _PartyClient_SendHeartbeatAck__YAXPAUPartyData_s__W4ControllerIndex_t___Z(piVar1,param_2);
+      iVar3 = _Sys_Milliseconds__YAHXZ();
+      iVar2 = *piVar1;
+      piVar1[0x2522] = iVar3;
+      piVar1[0x258d] = 0;
+      uVar4 = _Party_GetConnectivityBitsForClientAddress__YAHPAUPartyData_s__W4ClientNum_t___Z
+                        (piVar1,piVar1[0x2526]);
+      *(uint *)(iVar2 + 0x5d8) = uVar4 | *(uint *)(iVar2 + 0x5d8);
+      __restgprlr_29();
+      return;
+    }
+    _Com_Printf__YAXHPBDZZ(0xb,0xffffffff8203aea8);
+  }
+  __restgprlr_29();
+  return;
 }
 
 
 // 823EE388  ?PartyClient_HandleReconnect@@YAXPAUPartyData_s@@W4ControllerIndex_t@@Unetadr_t@@PAUmsg_t@@@Z  (line unknown)
+// global g_partyProber 82d6e05c HighGlobal undefined * (4)
 
 void _PartyClient_HandleReconnect__YAXPAUPartyData_s__W4ControllerIndex_t__Unetadr_t__PAUmsg_t___Z
-               (void)
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+               ulonglong param_5,undefined8 param_6)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_24();
+  int iVar3;
+  char cVar5;
+  undefined8 uVar1;
+  undefined4 uVar4;
+  undefined8 uVar2;
+  undefined4 *puVar6;
+  undefined4 *puVar7;
+  longlong lVar8;
+  undefined8 in_stack_00000020;
+  undefined8 in_stack_00000028;
+  ulonglong in_stack_00000030;
+  undefined1 auStack_90 [144];
+  
+  iVar3 = __savegprlr_24();
+  in_stack_00000020 = param_3;
+  in_stack_00000028 = param_4;
+  in_stack_00000030 = param_5;
+  if (*(int *)(iVar3 + 0x95a4) == 1) {
+    cVar5 = _IsServerRunning__YA_NXZ();
+    if (cVar5 == '\0') {
+      if (*(char *)(iVar3 + 0x9641) != '\0') {
+        _Com_DPrintf__YAXHPBDZZ(0xb,0xffffffff8203af60);
+        __restgprlr_24();
+        return;
+      }
+      _Com_DPrintf__YAXHPBDZZ(0xb,0xffffffff8203af30);
+      _MSG_ReadData__YAXPAUmsg_t__PAXH_Z(param_6,auStack_90,0x3c);
+      uVar1 = _MSG_ReadByte__YAHPAUmsg_t___Z(param_6);
+      uVar4 = _MSG_ReadByte__YAHPAUmsg_t___Z(param_6);
+      *(char *)(iVar3 + 0x9641) = '\x01';
+      *(undefined4 *)(iVar3 + 0x95a0) = 0;
+      _Party_SetMigrateActive__YAXPAUPartyData_s___N_Z(iVar3,0);
+      uVar2 = _NET_AdrToString__YAPBDUnetadr_t___Z
+                        (param_3,param_4,in_stack_00000030 & 0xffffffff00000000);
+      _Com_DPrintf__YAXHPBDZZ(0xb,0xffffffff8203af0c,uVar2);
+      puVar6 = (undefined4 *)(iVar3 + 0x94a4);
+      puVar7 = (undefined4 *)&stack0x0000001c;
+      lVar8 = 5;
+      do {
+        puVar7 = puVar7 + 1;
+        puVar6 = puVar6 + 1;
+        *puVar6 = *puVar7;
+        lVar8 = lVar8 + -1;
+      } while (lVar8 != 0);
+      XMemCpy(iVar3 + 0x94bc,auStack_90,0x3c);
+      *(undefined4 *)(iVar3 + 0x9508) = uVar4;
+      *(int *)(iVar3 + 0x950c) = (int)uVar1;
+      *(undefined4 *)(iVar3 + 0x9500) = 0;
+      *(undefined4 *)(iVar3 + 0x9504) = 0;
+      _PartyProber_StartInvite__YAXPAUPartyProber__W4ControllerIndex_t__PAU_XSESSION_INFO__HH_Z
+                (g_partyProber,param_2,auStack_90,uVar1,1);
+      __restgprlr_24();
+      return;
+    }
+  }
+  _Com_DPrintf__YAXHPBDZZ(0xb,0xffffffff8203aeec);
+  __restgprlr_24();
+  return;
 }
 
 
 // 823EE530  ?Party_HandleVoiceFailMsg@@YAXPAUPartyData_s@@W4ControllerIndex_t@@Unetadr_t@@PAUmsg_t@@@Z  (line unknown)
 
 void _Party_HandleVoiceFailMsg__YAXPAUPartyData_s__W4ControllerIndex_t__Unetadr_t__PAUmsg_t___Z
-               (void)
+               (undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined4 uVar1;
+  undefined4 *puVar3;
+  char *_Str;
+  int iVar4;
+  undefined8 uVar2;
+  
+  puVar3 = (undefined4 *)__savegprlr_29();
+  _Str = (char *)_Cmd_Argv__YAPBDH_Z(1);
+  iVar4 = atoi(_Str);
+  uVar1 = *puVar3;
+  uVar2 = _Com_ControllerIndex_GetLocalClientNum__YA_AW4LocalClientNum_t__W4ControllerIndex_t___Z
+                    (param_2);
+  _CL_WeNowCantHearSomeone__YAXW4LocalClientNum_t__PAUSessionData__W4ClientNum_t___Z
+            (uVar2,uVar1,iVar4);
+  __restgprlr_29();
+  return;
 }
 
 
@@ -2298,30 +4105,221 @@ int _Party_ResetReportedConnStates__YAXXZ(void)
 void _Party_SendFinishedLoadingDemoMsg__YAXPAUPartyData_s___Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_24();
+  undefined8 in_r0;
+  int iVar1;
+  int iVar2;
+  char cVar4;
+  undefined4 uVar3;
+  undefined8 uVar5;
+  undefined8 uVar6;
+  longlong lVar7;
+  int *piVar8;
+  
+  iVar1 = __savegprlr_24();
+  if (*(int *)(iVar1 + 0x9598) == 0) {
+    if (*(int *)(iVar1 + 0x95a0) != 0) {
+      *(undefined1 *)(iVar1 + 0x95cd) = 1;
+      uVar3 = _Sys_Milliseconds__YAHXZ();
+      *(undefined4 *)(iVar1 + 0x948c) = uVar3;
+      _Demo_Printf__YAXHPBDZZ(0x2000,0xffffffff8203afe4);
+      uVar6 = _va__YAPADPBDZZ(0xffffffff8203afcc,*(undefined4 *)(iVar1 + 0x95dc));
+      _RMsg_AddPrint__YA_NW4netsrc_t__PAUnetadr_t__PBD_Z(4,iVar1 + 0x9430,uVar6);
+    }
+    __restgprlr_24();
+    return;
+  }
+  *(undefined1 *)(iVar1 + 0x95cd) = 1;
+  _Demo_SetDemoLoadedTime__YAXXZ();
+  lVar7 = 0;
+  piVar8 = (int *)(iVar1 + 0x2ac);
+  do {
+    if (2 < *(byte *)(piVar8 + -0x29)) {
+      if (*piVar8 == 4) {
+        iVar2 = _NET_IsLocalIP__YAHUnetadr_t___Z
+                          (*(undefined8 *)(piVar8 + -2),*(undefined8 *)piVar8,
+                           (ulonglong)(uint)piVar8[2] << 0x20);
+        if (iVar2 != 0) {
+          uVar5 = 0x1c4;
+          uVar6 = 0xffffffff82039f00;
+LAB_823ee714:
+          cVar4 = Assert_MyHandler(0xffffffff82039dd8,uVar5,0,uVar6,0xffffffff8225c6da);
+          if (cVar4 == '\0') {
+            trapWord(0x1f,in_r0,0x16);
+          }
+        }
+      }
+      else {
+        if (*piVar8 != 2) goto LAB_823ee750;
+        iVar2 = _NET_IsLocalIP__YAHUnetadr_t___Z
+                          (*(undefined8 *)(piVar8 + -2),*(undefined8 *)piVar8,
+                           (ulonglong)(uint)piVar8[2] << 0x20);
+        if (iVar2 == 0) {
+          uVar6 = 0xffffffff82039ed0;
+          uVar5 = 0x1c6;
+          goto LAB_823ee714;
+        }
+      }
+      if (*piVar8 == 2) {
+        *(undefined1 *)(piVar8 + -0x1f) = 1;
+        _PartyHost_MemberInfoChanged__YAXPAUPartyData_s__W4ClientNum_t___Z(iVar1,lVar7);
+      }
+    }
+LAB_823ee750:
+    lVar7 = lVar7 + 1;
+    piVar8 = piVar8 + 0x52;
+    if (0x11 < (int)lVar7) {
+      __restgprlr_24();
+      return;
+    }
+  } while( true );
 }
 
 
 // 823EE7E0  ?PartyClient_HandleStopDemoMsg@@YAXPAUPartyData_s@@W4ControllerIndex_t@@Unetadr_t@@PAUmsg_t@@@Z  (line unknown)
+// global DAT_84a58dc0 84a58dc0 HighGlobal int (4)
 
 void _PartyClient_HandleStopDemoMsg__YAXPAUPartyData_s__W4ControllerIndex_t__Unetadr_t__PAUmsg_t___Z
-               (void)
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+               ulonglong param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  byte bVar1;
+  PartyData_s PVar2;
+  PartyData_s *pPVar4;
+  undefined8 uVar3;
+  int iVar5;
+  int iVar6;
+  uint uVar7;
+  PartyData_s *pPVar8;
+  byte *pbVar9;
+  byte local_30 [8];
+  byte abStack_28 [40];
+  
+  pPVar4 = (PartyData_s *)__savegprlr_28();
+  if (*(int *)(pPVar4 + 0x95a4) == 1) {
+    uVar3 = _Cmd_Argv__YAPBDH_Z(1);
+    _Demo_Printf__YAXHPBDZZ(0x2000,0xffffffff8203b0f8,uVar3);
+    _Com_DPrintf__YAXHPBDZZ(0xb,0xffffffff8203b0bc,param_2);
+    if (*(int *)(pPVar4 + 0x95a0) != 0) {
+      if ((pPVar4 == &g_partyData) && (DAT_84a58dc0 == 0)) {
+        _Com_DPrintf__YAXHPBDZZ(0xb,0xffffffff8203b078);
+        __restgprlr_28();
+        return;
+      }
+      iVar5 = _Party_PacketIsFromHost__YAHPAUPartyData_s__Unetadr_t___Z
+                        (pPVar4,param_3,param_4,param_5 & 0xffffffff00000000);
+      if (iVar5 == 0) {
+        _Com_PrintError__YAXHPBDZZ(0xb,0xffffffff8203b00c);
+        __restgprlr_28();
+        return;
+      }
+      XMemSet(local_30,0,8);
+      pbVar9 = local_30;
+      pPVar8 = pPVar4 + 0x9444;
+      do {
+        bVar1 = *pbVar9;
+        PVar2 = *pPVar8;
+        if ((ulonglong)bVar1 - (ulonglong)(byte)PVar2 != 0) break;
+        pbVar9 = pbVar9 + 1;
+        pPVar8 = pPVar8 + 1;
+      } while (pbVar9 != abStack_28);
+      if ((int)((ulonglong)bVar1 - (ulonglong)(byte)PVar2) == 0) {
+        _Com_PrintError__YAXHPBDZZ(0xb,0xffffffff8203b030);
+        __restgprlr_28();
+        return;
+      }
+      _Demo_End__YAX_N_Z(0);
+      _Party_SetUIPlayerCount__YAXPAUPartyData_s___Z(0xffffffff83140690);
+      _Live_SetLobbyPresence__YAXW4ControllerIndex_t___Z(param_2);
+      iVar6 = _Sys_Milliseconds__YAHXZ();
+      iVar5 = *(int *)pPVar4;
+      *(int *)(pPVar4 + 0x9488) = iVar6;
+      *(int *)(pPVar4 + 0x9634) = 0;
+      uVar7 = _Party_GetConnectivityBitsForClientAddress__YAHPAUPartyData_s__W4ClientNum_t___Z
+                        (pPVar4,*(int *)(pPVar4 + 0x9498));
+      *(uint *)(iVar5 + 0x5d8) = uVar7 | *(uint *)(iVar5 + 0x5d8);
+      _Party_ResetReportedConnStates__YAXXZ();
+      __restgprlr_28();
+      return;
+    }
+  }
+  _Com_DPrintf__YAXHPBDZZ(0xb,0xffffffff8203b118);
+  __restgprlr_28();
+  return;
 }
 
 
 // 823EE9B0  ?PartyClient_HandleDemoHeartbeatMsg@@YAXPAUPartyData_s@@W4ControllerIndex_t@@Unetadr_t@@PAUmsg_t@@@Z  (line unknown)
+// global DAT_84a58dc0 84a58dc0 HighGlobal int (4)
 
 void _PartyClient_HandleDemoHeartbeatMsg__YAXPAUPartyData_s__W4ControllerIndex_t__Unetadr_t__PAUmsg_t___Z
-               (void)
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+               ulonglong param_5,undefined8 param_6)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  byte bVar1;
+  PartyData_s PVar2;
+  PartyData_s *pPVar4;
+  char cVar7;
+  int iVar5;
+  undefined8 uVar3;
+  undefined4 uVar6;
+  PartyData_s *pPVar8;
+  byte *pbVar9;
+  byte local_40 [8];
+  byte abStack_38 [56];
+  
+  pPVar4 = (PartyData_s *)__savegprlr_27();
+  if (*(int *)(pPVar4 + 0x95a4) == 1) {
+    cVar7 = _Com_GameMode_IsMode__YA_NW4eGameModes___Z(5);
+    if (cVar7 == '\0') {
+      _Com_DPrintf__YAXHPBDZZ(0xb,0xffffffff8203b210);
+      __restgprlr_27();
+      return;
+    }
+    if (*(int *)(pPVar4 + 0x95a0) != 0) {
+      if ((pPVar4 == &g_partyData) && (DAT_84a58dc0 == 0)) {
+        _Com_DPrintf__YAXHPBDZZ(0xb,0xffffffff8203b1d0);
+        __restgprlr_27();
+        return;
+      }
+      _Com_DPrintf__YAXHPBDZZ(10,0xffffffff8203b198,param_2);
+      iVar5 = _Party_PacketIsFromHost__YAHPAUPartyData_s__Unetadr_t___Z
+                        (pPVar4,param_3,param_4,param_5 & 0xffffffff00000000);
+      if (iVar5 == 0) {
+        _Com_PrintError__YAXHPBDZZ(0xb,0xffffffff8203b13c);
+        __restgprlr_27();
+        return;
+      }
+      XMemSet(local_40,0,8);
+      pbVar9 = local_40;
+      pPVar8 = pPVar4 + 0x9444;
+      do {
+        bVar1 = *pbVar9;
+        PVar2 = *pPVar8;
+        if ((ulonglong)bVar1 - (ulonglong)(byte)PVar2 != 0) break;
+        pbVar9 = pbVar9 + 1;
+        pPVar8 = pPVar8 + 1;
+      } while (pbVar9 != abStack_38);
+      if ((int)((ulonglong)bVar1 - (ulonglong)(byte)PVar2) == 0) {
+        _Com_PrintError__YAXHPBDZZ(0xb,0xffffffff8203b158);
+        __restgprlr_27();
+        return;
+      }
+      uVar3 = _Com_ControllerIndex_GetLocalClientNum__YA_AW4LocalClientNum_t__W4ControllerIndex_t___Z
+                        (param_2);
+      _Demo_ReadHeartbeat__YAXW4LocalClientNum_t__PAUPartyData_s__PAUmsg_t___Z(uVar3,pPVar4,param_6)
+      ;
+      uVar6 = _Sys_Milliseconds__YAHXZ();
+      *(undefined4 *)(pPVar4 + 0x9488) = uVar6;
+      *(undefined4 *)(pPVar4 + 0x9634) = 0;
+      __restgprlr_27();
+      return;
+    }
+  }
+  _Com_DPrintf__YAXHPBDZZ(0xb,0xffffffff8203b254);
+  __restgprlr_27();
+  return;
 }
 
 
@@ -2375,31 +4373,206 @@ void _Party_HandleLeagueStatsRequest__YAXPAUPartyData_s__W4ControllerIndex_t__Un
 // 823EEC68  ?Party_HandleLeagueOutcomes@@YAXPAUPartyData_s@@W4ControllerIndex_t@@Unetadr_t@@PAUmsg_t@@@Z  (line unknown)
 
 void _Party_HandleLeagueOutcomes__YAXPAUPartyData_s__W4ControllerIndex_t__Unetadr_t__PAUmsg_t___Z
-               (void)
+               (undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  int iVar3;
+  char cVar5;
+  undefined8 uVar1;
+  char *_Str;
+  int iVar4;
+  undefined8 uVar2;
+  undefined8 in_r8;
+  undefined4 *puVar6;
+  undefined4 *puVar7;
+  longlong lVar8;
+  undefined4 uStack_e4;
+  undefined8 local_e0;
+  undefined8 local_d8;
+  uint local_d0;
+  undefined1 auStack_c0 [52];
+  undefined1 auStack_8c [52];
+  undefined1 auStack_58 [88];
+  
+  iVar3 = __savegprlr_29();
+  if (*(int *)(iVar3 + 0x95a4) != 1) {
+    _Com_DPrintf__YAXHPBDZZ(0xb,0xffffffff8203b274);
+    __restgprlr_29();
+    return;
+  }
+  _League_MSGReadStats__YAXPAUmsg_t__PAULeagueStats___Z(in_r8,auStack_c0);
+  _League_MSGReadStats__YAXPAUmsg_t__PAULeagueStats___Z(in_r8,auStack_8c);
+  _League_MSGReadStats__YAXPAUmsg_t__PAULeagueStats___Z(in_r8,auStack_58);
+  cVar5 = _League_SetOutcomes__YA_NW4ControllerIndex_t__PBULeagueOutcomes___Z(param_2,auStack_c0);
+  if (cVar5 != '\0') {
+    uVar1 = _League_GetCurrentTeamName__YAPBDW4ControllerIndex_t___Z(param_2);
+    _Str = (char *)_Cmd_Argv__YAPBDH_Z(1);
+    iVar4 = atoi(_Str);
+    uVar1 = _va__YAPADPBDZZ(0xffffffff8203b298,*(undefined4 *)(iVar3 + 0x95dc),iVar4,uVar1);
+    puVar6 = &uStack_e4;
+    puVar7 = (undefined4 *)(iVar3 + 0x942c);
+    lVar8 = 5;
+    do {
+      puVar7 = puVar7 + 1;
+      puVar6 = puVar6 + 1;
+      *puVar6 = *puVar7;
+      lVar8 = lVar8 + -1;
+    } while (lVar8 != 0);
+    uVar2 = _Com_ControllerIndex_GetNetworkID__YA_AW4netsrc_t__W4ControllerIndex_t___Z(param_2);
+    _NET_OutOfBandPrint__YA_NW4netsrc_t__Unetadr_t__PBD_Z
+              (uVar2,local_e0,local_d8,(ulonglong)local_d0 << 0x20,uVar1);
+  }
+  __restgprlr_29();
+  return;
 }
 
 
 // 823EED78  ?PartyClient_PrivacyMsg@@YAXPAUPartyData_s@@W4ControllerIndex_t@@Unetadr_t@@PAUmsg_t@@@Z  (line unknown)
 
-void _PartyClient_PrivacyMsg__YAXPAUPartyData_s__W4ControllerIndex_t__Unetadr_t__PAUmsg_t___Z(void)
+void _PartyClient_PrivacyMsg__YAXPAUPartyData_s__W4ControllerIndex_t__Unetadr_t__PAUmsg_t___Z
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+               undefined8 param_5,undefined8 param_6)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_24();
+  PartyData_s *pPVar2;
+  int iVar3;
+  undefined8 uVar1;
+  bool bVar4;
+  uint uVar5;
+  PartyData_s *pPVar6;
+  
+  uVar5 = (uint)((ulonglong)param_5 >> 0x20);
+  pPVar2 = (PartyData_s *)__savegprlr_24();
+  if (*(int *)(pPVar2 + 0x95a4) != 1) {
+    _Com_DPrintf__YAXHPBDZZ(0xb,0xffffffff8203b2b4);
+    __restgprlr_24();
+    return;
+  }
+  bVar4 = false;
+  pPVar6 = (PartyData_s *)0x0;
+  iVar3 = _Party_PacketIsFromHost__YAHPAUPartyData_s__Unetadr_t___Z
+                    (pPVar2,param_3,param_4,(ulonglong)uVar5 << 0x20);
+  if (iVar3 == 0) {
+    iVar3 = _Party_PacketIsFromPotentialHost__YAHPAUPartyData_s__Unetadr_t___Z
+                      (pPVar2,param_3,param_4,(ulonglong)uVar5 << 0x20);
+    if (iVar3 == 0) goto LAB_823eee24;
+    pPVar6 = pPVar2 + 0x94a8;
+  }
+  else {
+    pPVar6 = pPVar2 + 0x9430;
+  }
+  bVar4 = true;
+LAB_823eee24:
+  if ((bVar4) && (pPVar6 != (PartyData_s *)0x0)) {
+    uVar1 = _MSG_ReadByte__YAHPAUmsg_t___Z(param_6);
+    bVar4 = Com_SessionMode_IsPrivateOnlineGame();
+    if ((((bVar4) && (pPVar2 == &g_lobbyData)) || (pPVar2 == &g_partyData)) &&
+       (_GamerProfile_SetInt__YAXW4profile_setting__W4ControllerIndex_t__H_Z(0x22,param_2,uVar1),
+       pPVar2 == &g_partyData)) {
+      iVar3 = *(int *)(pPVar2 + 4);
+    }
+    else {
+      iVar3 = *(int *)pPVar2;
+    }
+    uVar1 = _Live_SetPartyPrivacyFlags__YAHHH_Z(*(undefined4 *)(iVar3 + 0x68),uVar1);
+    if ((int)uVar1 != *(int *)(iVar3 + 0x68)) {
+      _Session_SyncParams__YAXW4ControllerIndex_t__PAUSessionData__HHH_Z
+                (param_2,iVar3,*(int *)(pPVar6 + 100),*(int *)(pPVar6 + 0x60),uVar1);
+    }
+  }
+  __restgprlr_24();
+  return;
 }
 
 
 // 823EEED0  ?Party_HandlePacket@@YAHPAUPartyData_s@@PBDW4ControllerIndex_t@@Unetadr_t@@PAUmsg_t@@@Z  (line unknown)
+// global party_debug 8422692c HighGlobal dvar_t * (4)
 
-void _Party_HandlePacket__YAHPAUPartyData_s__PBDW4ControllerIndex_t__Unetadr_t__PAUmsg_t___Z(void)
+void _Party_HandlePacket__YAHPAUPartyData_s__PBDW4ControllerIndex_t__Unetadr_t__PAUmsg_t___Z
+               (undefined8 param_1,longlong param_2,undefined8 param_3,undefined8 param_4,
+               undefined8 param_5,undefined8 param_6,undefined8 param_7)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_22();
+  bool bVar1;
+  undefined8 in_r0;
+  int iVar3;
+  char cVar5;
+  int iVar4;
+  undefined1 uVar6;
+  ulonglong uVar2;
+  uint uVar7;
+  int iVar8;
+  undefined **ppuVar9;
+  int iVar10;
+  undefined1 uStack00000030;
+  undefined1 uStack00000031;
+  undefined1 uStack00000032;
+  undefined1 uStack00000033;
+  undefined2 uStack00000034;
+  
+  uVar7 = (uint)((ulonglong)param_6 >> 0x20);
+  iVar3 = __savegprlr_22();
+  iVar8 = *(char *)param_2 + -0x30;
+  iVar10 = 0;
+  if (iVar8 == 2) {
+    cVar5 = _IsServerRunning__YA_NXZ();
+    if (cVar5 == '\0') {
+      if ((*(int *)(iVar3 + 0x95a4) != 1) || (bVar1 = true, *(int *)(iVar3 + 0x95a0) == 0)) {
+        bVar1 = false;
+      }
+      if (!bVar1) goto LAB_823eef64;
+    }
+  }
+  else if (iVar8 != *(int *)(iVar3 + 0x95dc)) {
+LAB_823eef64:
+    __restgprlr_22(0);
+    return;
+  }
+  ppuVar9 = &PTR_s_ph_82039c00;
+  iVar8 = 0;
+  do {
+    iVar4 = _I_stricmp__YAHPBD0_Z(param_2 + 1,*ppuVar9);
+    if (iVar4 == 0) {
+      uVar2 = _Dvar_GetInt__YAHPBUdvar_t___Z(party_debug);
+      if ((((uVar2 & 0xffffffff) >> 1 & 1) != 0) &&
+         ((uVar2 = _Dvar_GetInt__YAHPBUdvar_t___Z(party_debug), ((uVar2 & 0xffffffff) >> 2 & 1) != 0
+          || ((&DAT_82039c08)[iVar8] == '\0')))) {
+        uStack00000030 = (undefined1)((ulonglong)param_4 >> 0x38);
+        uStack00000034 = (undefined2)((ulonglong)param_4 >> 0x10);
+        uStack00000033 = (undefined1)((ulonglong)param_4 >> 0x20);
+        uStack00000032 = (undefined1)((ulonglong)param_4 >> 0x28);
+        uStack00000031 = (undefined1)((ulonglong)param_4 >> 0x30);
+        _Com_Printf__YAXHPBDZZ
+                  (0xb,0xffffffff8203b2dc,param_2,uStack00000030,uStack00000031,uStack00000032,
+                   uStack00000033,uStack00000034);
+      }
+      if ((*(int *)((int)&
+                         PTR__PartyClient_HandleHeartbeat__YAXPAUPartyData_s__W4ControllerIndex_t__Unetadr_t__PAUmsg_t___Z_82039c04
+                   + iVar8) == 0) &&
+         (cVar5 = Assert_MyHandler(0xffffffff82039dd8,0x1ac4,0,0xffffffff82035af0,0xffffffff8225c6da
+                                  ), cVar5 == '\0')) {
+        trapWord(0x1f,in_r0,0x16);
+      }
+      (**(code **)((int)&
+                        PTR__PartyClient_HandleHeartbeat__YAXPAUPartyData_s__W4ControllerIndex_t__Unetadr_t__PAUmsg_t___Z_82039c04
+                  + iVar8))(iVar3,param_3,param_4,param_5,(ulonglong)uVar7 << 0x20,param_7);
+      goto LAB_823ef124;
+    }
+    iVar10 = iVar10 + 1;
+    iVar8 = iVar10 * 0xc;
+    ppuVar9 = &PTR_s_ph_82039c00 + iVar10 * 3;
+  } while (*(&PTR_s_ph_82039c00)[iVar10 * 3] != '\0');
+  iVar8 = _PartyHost_HandlePacket__YAHPAUPartyData_s__PBDW4ControllerIndex_t__Unetadr_t__PAUmsg_t___Z
+                    (iVar3,param_2,param_3,param_4,param_5,(ulonglong)uVar7 << 0x20,param_7);
+  if (iVar8 == 0) {
+    uVar6 = _PartyMigrate_HandlePacket__YA_NPAUPartyData_s__PBDW4ControllerIndex_t__Unetadr_t__PAUmsg_t___Z
+                      (iVar3,param_2,param_3,param_4,param_5,(ulonglong)uVar7 << 0x20,param_7);
+    __restgprlr_22(uVar6);
+    return;
+  }
+LAB_823ef124:
+  __restgprlr_22(1);
+  return;
 }
 
 
@@ -2466,12 +4639,640 @@ void _Party_UpdateActiveMenu_f__YAXXZ(void)
 
 
 // 823EF270  ?Party_Init@@YAXXZ  (line unknown)
+// global DAT_83140654 83140654 HighGlobal undefined4 (4)
+// global DAT_8314065c 8314065c HighGlobal s_mutePlyerData * (4)
+// global DAT_83149c6c 83149c6c HighGlobal undefined4 (4)
+// global _g_lobbyData 83140690 HighGlobal SessionData * (4)
+// global DAT_83149ccc 83149ccc HighGlobal PartyData_s * (4)
+// global _g_partyData 83134dc8 HighGlobal SessionData * (4)
+// global DAT_83134dcc 83134dcc HighGlobal SessionData * (4)
+// global DAT_8313e3a4 8313e3a4 HighGlobal undefined4 (4)
+// global party_mostRecentPlaylistEntryIndex 83140678 HighGlobal int (4)
+// global qosPreferredPing register:0000001c HighGlobal dvar_t * (4)
+// global qosMaxAllowedPing register:0000001c HighGlobal dvar_t * (4)
+// global excellentPing register:0000001c HighGlobal dvar_t * (4)
+// global goodPing register:0000001c HighGlobal dvar_t * (4)
+// global terriblePing register:0000001c HighGlobal dvar_t * (4)
+// global tu9_checkForValidGameMode register:0000001c HighGlobal dvar_t * (4)
+// global tu9_rerunPlaylistRulesOnHost register:0000001c HighGlobal dvar_t * (4)
+// global tu9_offlinehostdisconnectfix register:0000001c HighGlobal dvar_t * (4)
+// global tu14_resumeLobbyCountdown register:0000001c HighGlobal dvar_t * (4)
+// global tu6_cacheinaddrs register:0000001c HighGlobal dvar_t * (4)
+// global tu6_cleanupinaddrs register:0000001c HighGlobal dvar_t * (4)
+// global party_maxChangeListDiff register:0000001c HighGlobal dvar_t * (4)
+// global party_reconnectToClientOnTimeout register:0000001c HighGlobal dvar_t * (4)
+// global party_reconnectToHostOnTimeout register:0000001c HighGlobal dvar_t * (4)
+// global party_forceMemberUpdateOnVoiceConnectivityBits register:0000001c HighGlobal dvar_t * (4)
+// global party_disconnectPlayerOnRemoval register:0000001c HighGlobal dvar_t * (4)
+// global party_disconnectPlayerOnJoinFailed register:0000001c HighGlobal dvar_t * (4)
+// global party_maxlocalplayers register:0000001c HighGlobal dvar_t * (4)
+// global party_allowguests register:0000001c HighGlobal dvar_t * (4)
+// global party_maxplayers_partylobby register:0000001c HighGlobal dvar_t * (4)
+// global party_maxlocalplayers_mainlobby register:0000001c HighGlobal dvar_t * (4)
+// global party_maxlocalplayers_playermatch register:0000001c HighGlobal dvar_t * (4)
+// global party_maxlocalplayers_privatematch register:0000001c HighGlobal dvar_t * (4)
+// global live_startmatchDeadline register:0000001c HighGlobal dvar_t * (4)
+// global party_maxplayers register:0000001c HighGlobal dvar_t * (4)
+// global party_maxplayers_wagerpartylobby register:0000001c HighGlobal dvar_t * (4)
+// global party_maxplayers_playermatch register:0000001c HighGlobal dvar_t * (4)
+// global party_maxplayers_privatematch register:0000001c HighGlobal dvar_t * (4)
+// global party_maxplayers_wagermatch register:0000001c HighGlobal dvar_t * (4)
+// global party_maxplayers_theater register:0000001c HighGlobal dvar_t * (4)
+// global party_maxlocalplayers_wagermatch register:0000001c HighGlobal dvar_t * (4)
+// global party_maxlocalplayers_theater register:0000001c HighGlobal dvar_t * (4)
+// global party_maxplayers_leaguematch register:0000001c HighGlobal dvar_t * (4)
+// global party_maxlocalplayers_leaguematch register:0000001c HighGlobal dvar_t * (4)
+// global party_maxplayers_systemlink register:0000001c HighGlobal dvar_t * (4)
+// global party_maxlocalplayers_systemlink register:0000001c HighGlobal dvar_t * (4)
+// global party_maxplayers_local_splitscreen register:0000001c HighGlobal dvar_t * (4)
+// global party_maxlocalplayers_local_splitscreen register:0000001c HighGlobal dvar_t * (4)
+// global party_disableLockin register:0000001c HighGlobal dvar_t * (4)
+// global party_connect_dedicated register:0000001c HighGlobal dvar_t * (4)
+// global party_dedicatedOnly register:0000001c HighGlobal dvar_t * (4)
+// global party_minplayers register:0000001c HighGlobal dvar_t * (4)
+// global party_gameStartTimerLengthPrivate register:0000001c HighGlobal dvar_t * (4)
+// global party_pregameStartTimerLengthPrivate register:0000001c HighGlobal dvar_t * (4)
+// global party_gameStartTimerLength register:0000001c HighGlobal dvar_t * (4)
+// global party_pregameStartTimerLength register:0000001c HighGlobal dvar_t * (4)
+// global party_vetoButtonVisible register:0000001c HighGlobal dvar_t * (4)
+// global party_isPreviousMapVoted register:0000001c HighGlobal dvar_t * (4)
+// global party_sequentialPreviousMapVotingAllowed register:0000001c HighGlobal dvar_t * (4)
+// global party_vetoPassed register:0000001c HighGlobal dvar_t * (4)
+// global party_vetoPercentRequired register:0000001c HighGlobal dvar_t * (4)
+// global party_vetoDelayTime register:0000001c HighGlobal dvar_t * (4)
+// global party_readyButtonVisible register:0000001c HighGlobal dvar_t * (4)
+// global party_readyPercentRequired register:0000001c HighGlobal dvar_t * (4)
+// global party_readyAllowOnlyLocalPlayers register:0000001c HighGlobal dvar_t * (4)
+// global party_linearMapCycle register:0000001c HighGlobal dvar_t * (4)
+// global party_linearMapCycleRandom register:0000001c HighGlobal dvar_t * (4)
+// global party_connectToOthers register:0000001c HighGlobal dvar_t * (4)
+// global party_debugLobbyConnectionStatus register:0000001c HighGlobal dvar_t * (4)
+// global party_debugShowSkill register:0000001c HighGlobal dvar_t * (4)
+// global party_editingsettings register:0000001c HighGlobal dvar_t * (4)
+// global party_gametype register:0000001c HighGlobal dvar_t * (4)
+// global party_gamesize register:0000001c HighGlobal dvar_t * (4)
+// global party_mapname register:0000001c HighGlobal dvar_t * (4)
+// global party_kickplayerquestion register:0000001c HighGlobal dvar_t * (4)
+// global party_playerCount register:0000001c HighGlobal dvar_t * (4)
+// global party_hostname register:0000001c HighGlobal dvar_t * (4)
+// global party_mappacks register:0000001c HighGlobal dvar_t * (4)
+// global party_matchedPlayerCount register:0000001c HighGlobal dvar_t * (4)
+// global party_autoteams register:0000001c HighGlobal dvar_t * (4)
+// global party_minlobbytime register:0000001c HighGlobal dvar_t * (4)
+// global party_skillBaseDifferenceAllowance register:0000001c HighGlobal dvar_t * (4)
+// global party_skillAllowancePerSecond register:0000001c HighGlobal dvar_t * (4)
+// global party_restartMatchmakingTimer register:0000001c HighGlobal dvar_t * (4)
+// global party_connectTimeout register:0000001c HighGlobal dvar_t * (4)
+// global party_playerVisible register:0000001c HighGlobal dvar_t * (4)
+// global party_IAmHostSelected register:0000001c HighGlobal dvar_t * (4)
+// global party_firstSubpartyIndex register:0000001c HighGlobal dvar_t * (4)
+// global party_membersMissingMapPack register:0000001c HighGlobal dvar_t * (4)
+// global party_mergingEnabled register:0000001c HighGlobal dvar_t * (4)
+// global party_forceMerge register:0000001c HighGlobal dvar_t * (4)
+// global party_forceJoinFailureReason register:0000001c HighGlobal dvar_t * (4)
+// global party_mergingJitter register:0000001c HighGlobal dvar_t * (4)
+// global party_searchInterval register:0000001c HighGlobal dvar_t * (4)
+// global party_subSearchInterval register:0000001c HighGlobal dvar_t * (4)
+// global party_dedicatedMergeMinPlayers register:0000001c HighGlobal dvar_t * (4)
+// global party_joinInProgressAllowed register:0000001c HighGlobal dvar_t * (4)
+// global party_minResumeMs register:0000001c HighGlobal dvar_t * (4)
+// global party_localTeamTest register:0000001c HighGlobal dvar_t * (4)
+// global party_clientTimeout register:0000001c HighGlobal dvar_t * (4)
+// global party_teamSwitchDelay register:0000001c HighGlobal dvar_t * (4)
+// global party_theaterTimeout register:0000001c HighGlobal dvar_t * (4)
+// global party_theaterTimeoutWhenLoading register:0000001c HighGlobal dvar_t * (4)
+// global party_lobbyExtensionTime register:0000001c HighGlobal dvar_t * (4)
+// global party_forceMigrateAfterRound register:0000001c HighGlobal dvar_t * (4)
+// global party_forceMigrateOnMatchStartRegression register:0000001c HighGlobal dvar_t * (4)
+// global party_requestMigrateDuringAutoStartIfStreaming register:0000001c HighGlobal dvar_t * (4)
+// global party_considerStreamingForHostMigration register:0000001c HighGlobal dvar_t * (4)
+// global party_keepPartyAliveWhileMatchmaking register:0000001c HighGlobal dvar_t * (4)
+// global party_chooseLowestPingSlot register:0000001c HighGlobal dvar_t * (4)
+// global using_original register:0000001c HighGlobal dvar_t * (4)
+// global partyend_reason register:0000001c HighGlobal dvar_t * (4)
+// global party_maxMigrationTime register:0000001c HighGlobal dvar_t * (4)
+// global party_maxDesperateMigrationTime register:0000001c HighGlobal dvar_t * (4)
+// global party_neverJoinRecent register:0000001c HighGlobal dvar_t * (4)
+// global party_leagueValidityGrace register:0000001c HighGlobal dvar_t * (4)
+// global partyprober_chanceToFailAssociation register:0000001c HighGlobal dvar_t * (4)
+// global partyprober_chanceToFailConnection register:0000001c HighGlobal dvar_t * (4)
+// global partyprober_chanceToFailSend register:0000001c HighGlobal dvar_t * (4)
+// global tu2_delayComErrorForPlaylistRules register:0000001c HighGlobal dvar_t * (4)
+// global tu2_stopPartyForPlaylistRules register:0000001c HighGlobal dvar_t * (4)
+// global tu6_ignoreSeasonPass register:0000001c HighGlobal dvar_t * (4)
+// global tu6_ignoreOtherModesDLC register:0000001c HighGlobal dvar_t * (4)
+// global tu7_partyDoublePartyCloseFix register:0000001c HighGlobal dvar_t * (4)
+// global tu8_cancelMatchStartReturnValue register:0000001c HighGlobal dvar_t * (4)
+// global tu9_partyErrorOnInGameMigrateFail register:0000001c HighGlobal dvar_t * (4)
+// global party_memberUpdateBackoffRate register:0000001c HighGlobal dvar_t * (4)
+// global party_minMemberUpdateInterval register:0000001c HighGlobal dvar_t * (4)
+// global party_maxMemberUpdateInterval register:0000001c HighGlobal dvar_t * (4)
+// global party_migrateRestTime register:0000001c HighGlobal dvar_t * (4)
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void _Party_Init__YAXXZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  bool bVar1;
+  dvar_t *pdVar2;
+  undefined4 *puVar3;
+  dvar_t **ppdVar4;
+  longlong lVar5;
+  undefined8 uVar6;
+  undefined8 uVar7;
+  undefined8 uVar8;
+  
   __savegprlr_27();
+  _PartyMigrate_Init__YAXXZ();
+  XMemSet(0xffffffff831400f4,0,0x28);
+  XMemSet(0xffffffff83140198,0,0x28);
+  XMemSet(0xffffffff83140690,0,0xb2f8);
+  XMemSet(0xffffffff83140258,0,0x408);
+  puVar3 = &DAT_83140644;
+  DAT_83140654 = 0;
+  lVar5 = 0x3f;
+  do {
+    *puVar3 = puVar3 + 1;
+    puVar3 = puVar3 + -4;
+    lVar5 = lVar5 + -1;
+  } while (lVar5 != 0);
+  DAT_8314065c = &g_playerMuteStatus;
+  DAT_83149c6c = 0;
+  _g_lobbyData = &g_serverSession;
+  DAT_83149ccc = &g_partyData;
+  XMemSet(0xffffffff83134dc8,0,0xb2f8);
+  _g_partyData = &g_partySession;
+  DAT_83134dcc = &g_partyPresenceSession;
+  DAT_8313e3a4 = 1;
+  XMemSet(0xffffffff8314ba2c,0,8);
+  XMemSet(0xffffffff83140120,0,3);
+  pdVar2 = (dvar_t *)0x0;
+  ppdVar4 = &tu2_delayComErrorForPlaylistRules;
+  lVar5 = 0x12;
+  party_mostRecentPlaylistEntryIndex = 0;
+  do {
+    ppdVar4 = ppdVar4 + 1;
+    *ppdVar4 = pdVar2;
+    pdVar2 = pdVar2 + 1;
+    lVar5 = lVar5 + -1;
+  } while (lVar5 != 0);
+  track_static_alloc_internal(0xffffffff83140690,0xb2f8,0xffffffff8203da54,0xb);
+  track_static_alloc_internal(0xffffffff83134dc8,0xb2f8,0xffffffff8203da48,0xb);
+  qosPreferredPing =
+       (dvar_t *)
+       __Dvar_RegisterInt__YAPBUdvar_t__PBDHHHI0_Z
+                 (0xffffffff8203da34,0x96,1,1000,0,0xffffffff8203da20);
+  qosMaxAllowedPing =
+       (dvar_t *)
+       __Dvar_RegisterInt__YAPBUdvar_t__PBDHHHI0_Z
+                 (0xffffffff8203d9f4,300,1,1000,0,0xffffffff8203da08);
+  excellentPing =
+       (dvar_t *)
+       __Dvar_RegisterInt__YAPBUdvar_t__PBDHHHI0_Z
+                 (0xffffffff8203d9b4,0x4b,1,1000,0x20000,0xffffffff8203d9c4);
+  goodPing = (dvar_t *)
+             __Dvar_RegisterInt__YAPBUdvar_t__PBDHHHI0_Z
+                       (0xffffffff8203d978,0x96,1,1000,0x20000,0xffffffff8203d984);
+  terriblePing = (dvar_t *)
+                 __Dvar_RegisterInt__YAPBUdvar_t__PBDHHHI0_Z
+                           (0xffffffff8203d944,300,1,1000,0x20000,0xffffffff8203d954);
+  tu9_checkForValidGameMode =
+       (dvar_t *)
+       __Dvar_RegisterBool__YAPBUdvar_t__PBD_NI0_Z(0xffffffff8203d928,1,0x20000,0xffffffff8225c6da);
+  tu9_rerunPlaylistRulesOnHost =
+       (dvar_t *)
+       __Dvar_RegisterBool__YAPBUdvar_t__PBD_NI0_Z(0xffffffff8203d908,1,0x20000,0xffffffff8225c6da);
+  tu9_offlinehostdisconnectfix =
+       (dvar_t *)
+       __Dvar_RegisterBool__YAPBUdvar_t__PBD_NI0_Z(0xffffffff8203d8e8,1,0x20000,0xffffffff8225c6da);
+  tu14_resumeLobbyCountdown =
+       (dvar_t *)
+       __Dvar_RegisterBool__YAPBUdvar_t__PBD_NI0_Z(0xffffffff8203d8cc,1,0x20000,0xffffffff8203d880);
+  tu6_cacheinaddrs =
+       (dvar_t *)
+       __Dvar_RegisterBool__YAPBUdvar_t__PBD_NI0_Z(0xffffffff8203d834,1,0x20000,0xffffffff8203d848);
+  tu6_cleanupinaddrs =
+       (dvar_t *)
+       __Dvar_RegisterBool__YAPBUdvar_t__PBD_NI0_Z(0xffffffff8203d7d0,0,0x20000,0xffffffff8203d7e8);
+  party_maxChangeListDiff =
+       (dvar_t *)
+       __Dvar_RegisterInt__YAPBUdvar_t__PBDHHHI0_Z
+                 (0xffffffff8203d764,0x7fffffff,0,0x7fffffff,0x20000,0xffffffff8203d780);
+  party_reconnectToClientOnTimeout =
+       (dvar_t *)
+       __Dvar_RegisterBool__YAPBUdvar_t__PBD_NI0_Z(0xffffffff8203d704,1,0x20000,0xffffffff8203d728);
+  party_reconnectToHostOnTimeout =
+       (dvar_t *)
+       __Dvar_RegisterBool__YAPBUdvar_t__PBD_NI0_Z(0xffffffff8203d6e4,1,0x20000,0xffffffff8203d6ac);
+  party_forceMemberUpdateOnVoiceConnectivityBits =
+       (dvar_t *)
+       __Dvar_RegisterBool__YAPBUdvar_t__PBD_NI0_Z(0xffffffff8203d610,0,0x20000,0xffffffff8203d640);
+  party_disconnectPlayerOnRemoval =
+       (dvar_t *)
+       __Dvar_RegisterBool__YAPBUdvar_t__PBD_NI0_Z(0xffffffff8203d5b8,0,0x20000,0xffffffff8203d5d8);
+  party_disconnectPlayerOnJoinFailed =
+       (dvar_t *)
+       __Dvar_RegisterBool__YAPBUdvar_t__PBD_NI0_Z(0xffffffff8203d594,0,0x20000,0xffffffff8203d560);
+  party_maxlocalplayers =
+       (dvar_t *)
+       __Dvar_RegisterInt__YAPBUdvar_t__PBDHHHI0_Z(0xffffffff8203d520,2,1,4,0,0xffffffff8203d538);
+  party_allowguests =
+       (dvar_t *)
+       __Dvar_RegisterBool__YAPBUdvar_t__PBD_NI0_Z(0xffffffff8203d50c,1,0,0xffffffff8203d4d8);
+  party_maxplayers_partylobby =
+       (dvar_t *)
+       __Dvar_RegisterInt__YAPBUdvar_t__PBDHHHI0_Z
+                 (0xffffffff8203d4bc,0x12,1,0x12,0,0xffffffff8203d538);
+  party_maxlocalplayers_mainlobby =
+       (dvar_t *)
+       __Dvar_RegisterInt__YAPBUdvar_t__PBDHHHI0_Z
+                 (0xffffffff8203d468,2,1,4,0x20000,0xffffffff8203d488);
+  party_maxlocalplayers_playermatch =
+       (dvar_t *)
+       __Dvar_RegisterInt__YAPBUdvar_t__PBDHHHI0_Z(0xffffffff8203d444,2,1,4,0,0xffffffff8203d538);
+  party_maxlocalplayers_privatematch =
+       (dvar_t *)
+       __Dvar_RegisterInt__YAPBUdvar_t__PBDHHHI0_Z(0xffffffff8203d420,2,1,4,0,0xffffffff8203d538);
+  live_startmatchDeadline =
+       (dvar_t *)
+       __Dvar_RegisterInt__YAPBUdvar_t__PBDHHHI0_Z
+                 (0xffffffff8203d3c0,0,0x3c,0x7fffffff,0,0xffffffff8203d3d8);
+  bVar1 = Com_SessionMode_IsZombiesGame();
+  party_maxplayers =
+       (dvar_t *)
+       __Dvar_RegisterInt__YAPBUdvar_t__PBDHHHI0_Z
+                 (0xffffffff8203d3ac,
+                  ((-(ulonglong)bVar1 & 0xfffffffe) << 0x20 | -(ulonglong)bVar1 & 0xfffffff6) + 0x12
+                  ,1,0x13,0,0xffffffff8203d538);
+  party_maxplayers_wagerpartylobby =
+       (dvar_t *)
+       __Dvar_RegisterInt__YAPBUdvar_t__PBDHHHI0_Z(0xffffffff8203d388,6,1,0x12,0,0xffffffff8203d538)
+  ;
+  party_maxplayers_playermatch =
+       (dvar_t *)
+       __Dvar_RegisterInt__YAPBUdvar_t__PBDHHHI0_Z
+                 (0xffffffff8203d368,0xc,1,0x12,0,0xffffffff8203d538);
+  bVar1 = Com_SessionMode_IsZombiesGame();
+  party_maxplayers_privatematch =
+       (dvar_t *)
+       __Dvar_RegisterInt__YAPBUdvar_t__PBDHHHI0_Z
+                 (0xffffffff8203d348,
+                  ((-(ulonglong)bVar1 & 0xfffffffe) << 0x20 | -(ulonglong)bVar1 & 0xfffffff6) + 0x12
+                  ,1,0x12,0,0xffffffff8203d538);
+  party_maxplayers_wagermatch =
+       (dvar_t *)
+       __Dvar_RegisterInt__YAPBUdvar_t__PBDHHHI0_Z(0xffffffff8203d32c,6,1,0x12,0,0xffffffff8203d538)
+  ;
+  party_maxplayers_theater =
+       (dvar_t *)
+       __Dvar_RegisterInt__YAPBUdvar_t__PBDHHHI0_Z(0xffffffff8203d310,6,1,0x12,0,0xffffffff8203d538)
+  ;
+  party_maxlocalplayers_wagermatch =
+       (dvar_t *)
+       __Dvar_RegisterInt__YAPBUdvar_t__PBDHHHI0_Z(0xffffffff8203d2ec,2,1,4,0,0xffffffff8203d538);
+  party_maxlocalplayers_theater =
+       (dvar_t *)
+       __Dvar_RegisterInt__YAPBUdvar_t__PBDHHHI0_Z
+                 (0xffffffff8203d2cc,1,1,4,0x20000,0xffffffff8203d538);
+  party_maxplayers_leaguematch =
+       (dvar_t *)
+       __Dvar_RegisterInt__YAPBUdvar_t__PBDHHHI0_Z
+                 (0xffffffff8203d280,4,1,0x12,0x20000,0xffffffff8203d2a0);
+  party_maxlocalplayers_leaguematch =
+       (dvar_t *)
+       __Dvar_RegisterInt__YAPBUdvar_t__PBDHHHI0_Z
+                 (0xffffffff8203d228,1,1,0x12,0x20000,0xffffffff8203d24c);
+  bVar1 = Com_SessionMode_IsZombiesGame();
+  party_maxplayers_systemlink =
+       (dvar_t *)
+       __Dvar_RegisterInt__YAPBUdvar_t__PBDHHHI0_Z
+                 (0xffffffff8203d20c,
+                  ((-(ulonglong)bVar1 & 0xfffffffe) << 0x20 | -(ulonglong)bVar1 & 0xfffffff6) + 0x12
+                  ,1,0x12,0,0xffffffff8203d1dc);
+  party_maxlocalplayers_systemlink =
+       (dvar_t *)
+       __Dvar_RegisterInt__YAPBUdvar_t__PBDHHHI0_Z(0xffffffff8203d180,2,1,4,0,0xffffffff8203d1a4);
+  party_maxplayers_local_splitscreen =
+       (dvar_t *)
+       __Dvar_RegisterInt__YAPBUdvar_t__PBDHHHI0_Z(0xffffffff8203d124,4,1,0x12,0,0xffffffff8203d148)
+  ;
+  party_maxlocalplayers_local_splitscreen =
+       (dvar_t *)
+       __Dvar_RegisterInt__YAPBUdvar_t__PBDHHHI0_Z(0xffffffff8203d0bc,4,1,4,0,0xffffffff8203d0e4);
+  party_disableLockin =
+       (dvar_t *)
+       __Dvar_RegisterBool__YAPBUdvar_t__PBD_NI0_Z(0xffffffff8203d088,0,0x20000,0xffffffff8203d09c);
+  party_connect_dedicated =
+       (dvar_t *)
+       __Dvar_RegisterBool__YAPBUdvar_t__PBD_NI0_Z(0xffffffff8203d050,0,0x20000,0xffffffff8203d068);
+  party_dedicatedOnly =
+       (dvar_t *)
+       __Dvar_RegisterBool__YAPBUdvar_t__PBD_NI0_Z(0xffffffff8203d014,0,0x20000,0xffffffff8203d028);
+  party_minplayers =
+       (dvar_t *)
+       __Dvar_RegisterInt__YAPBUdvar_t__PBDHHHI0_Z(0xffffffff8203cfd8,2,1,0x12,0,0xffffffff8203cfec)
+  ;
+  party_gameStartTimerLengthPrivate =
+       (dvar_t *)
+       __Dvar_RegisterInt__YAPBUdvar_t__PBDHHHI0_Z
+                 (0xffffffff8203cf6c,5,0,99999,0x20000,0xffffffff8203cf90);
+  party_pregameStartTimerLengthPrivate =
+       (dvar_t *)
+       __Dvar_RegisterInt__YAPBUdvar_t__PBDHHHI0_Z
+                 (0xffffffff8203cefc,0,0,99999,0x20000,0xffffffff8203cf28);
+  party_gameStartTimerLength =
+       (dvar_t *)
+       __Dvar_RegisterInt__YAPBUdvar_t__PBDHHHI0_Z
+                 (0xffffffff8203cee0,10,0,99999,0x20000,0xffffffff8203cf90);
+  party_pregameStartTimerLength =
+       (dvar_t *)
+       __Dvar_RegisterInt__YAPBUdvar_t__PBDHHHI0_Z
+                 (0xffffffff8203cec0,5,0,99999,0x20000,0xffffffff8203cf28);
+  party_vetoButtonVisible =
+       (dvar_t *)
+       __Dvar_RegisterBool__YAPBUdvar_t__PBD_NI0_Z(0xffffffff8203cea8,0,0,0xffffffff8203ce7c);
+  party_isPreviousMapVoted =
+       (dvar_t *)
+       __Dvar_RegisterBool__YAPBUdvar_t__PBD_NI0_Z(0xffffffff8203ce40,0,0,0xffffffff8203ce5c);
+  party_sequentialPreviousMapVotingAllowed =
+       (dvar_t *)
+       __Dvar_RegisterBool__YAPBUdvar_t__PBD_NI0_Z(0xffffffff8203cde4,0,0,0xffffffff8203ce10);
+  party_vetoPassed =
+       (dvar_t *)
+       __Dvar_RegisterBool__YAPBUdvar_t__PBD_NI0_Z(0xffffffff8203cdbc,0,0,0xffffffff8203cdd0);
+  uVar8 = 0;
+  uVar7 = 0x3ff0000000000000;
+  party_vetoPercentRequired =
+       (dvar_t *)
+       __Dvar_RegisterFloat__YAPBUdvar_t__PBDMMMI0_Z
+                 (0x3fe0083120000000,0,0x3ff0000000000000,0xffffffff8203cd48);
+  party_vetoDelayTime =
+       (dvar_t *)
+       __Dvar_RegisterInt__YAPBUdvar_t__PBDHHHI0_Z
+                 (0xffffffff8203ccf8,4,0,0x7fffffff,0x20000,0xffffffff8203cd0c);
+  party_readyButtonVisible =
+       (dvar_t *)
+       __Dvar_RegisterBool__YAPBUdvar_t__PBD_NI0_Z(0xffffffff8203ccdc,0,0,0xffffffff8203ccb0);
+  party_readyPercentRequired =
+       (dvar_t *)__Dvar_RegisterFloat__YAPBUdvar_t__PBDMMMI0_Z(uVar8,uVar8,uVar7,0xffffffff8203cc44)
+  ;
+  party_readyAllowOnlyLocalPlayers =
+       (dvar_t *)
+       __Dvar_RegisterBool__YAPBUdvar_t__PBD_NI0_Z(0xffffffff8203cbdc,0,0,0xffffffff8203cc00);
+  party_linearMapCycle =
+       (dvar_t *)
+       __Dvar_RegisterBool__YAPBUdvar_t__PBD_NI0_Z(0xffffffff8203cb88,0,0,0xffffffff8203cba0);
+  party_linearMapCycleRandom =
+       (dvar_t *)
+       __Dvar_RegisterBool__YAPBUdvar_t__PBD_NI0_Z(0xffffffff8203cb10,0,0,0xffffffff8203cb30);
+  party_connectToOthers =
+       (dvar_t *)
+       __Dvar_RegisterBool__YAPBUdvar_t__PBD_NI0_Z(0xffffffff8203caf8,1,0,0xffffffff8203ca90);
+  party_debugLobbyConnectionStatus =
+       (dvar_t *)
+       __Dvar_RegisterBool__YAPBUdvar_t__PBD_NI0_Z(0xffffffff8203c9f4,1,0,0xffffffff8203ca18);
+  party_debugShowSkill =
+       (dvar_t *)
+       __Dvar_RegisterBool__YAPBUdvar_t__PBD_NI0_Z(0xffffffff8203c99c,0,0,0xffffffff8203c9b4);
+  party_editingsettings =
+       (dvar_t *)
+       __Dvar_RegisterBool__YAPBUdvar_t__PBD_NI0_Z(0xffffffff8203c958,0,0,0xffffffff8203c970);
+  party_gametype =
+       (dvar_t *)
+       __Dvar_RegisterString__YAPBUdvar_t__PBD0I0_Z
+                 (0xffffffff8203c934,0xffffffff8225c6da,0x40,0xffffffff8203c944);
+  party_gamesize =
+       (dvar_t *)
+       __Dvar_RegisterString__YAPBUdvar_t__PBD0I0_Z
+                 (0xffffffff8203c924,0xffffffff8225c6da,0x40,0xffffffff8203c908);
+  party_mapname =
+       (dvar_t *)
+       __Dvar_RegisterString__YAPBUdvar_t__PBD0I0_Z
+                 (0xffffffff8203c8e4,0xffffffff8225c6da,0x40,0xffffffff8203c8f4);
+  party_kickplayerquestion =
+       (dvar_t *)
+       __Dvar_RegisterString__YAPBUdvar_t__PBD0I0_Z
+                 (0xffffffff8203c8c8,0xffffffff8225c6da,0x40,0xffffffff8203c888);
+  party_playerCount =
+       (dvar_t *)
+       __Dvar_RegisterInt__YAPBUdvar_t__PBDHHHI0_Z(0xffffffff8203c840,1,0,0x12,0,0xffffffff8203c854)
+  ;
+  party_hostname =
+       (dvar_t *)
+       __Dvar_RegisterString__YAPBUdvar_t__PBD0I0_Z
+                 (0xffffffff8203c814,0xffffffff8225c6da,0x40,0xffffffff8203c824);
+  party_mappacks =
+       (dvar_t *)
+       __Dvar_RegisterString__YAPBUdvar_t__PBD0I0_Z
+                 (0xffffffff8203c7c8,0xffffffff8225c6da,0x40,0xffffffff8203c7d8);
+  party_matchedPlayerCount =
+       (dvar_t *)
+       __Dvar_RegisterInt__YAPBUdvar_t__PBDHHHI0_Z(0xffffffff8203c7ac,4,0,0x12,0,0xffffffff8203c770)
+  ;
+  party_autoteams =
+       (dvar_t *)
+       __Dvar_RegisterBool__YAPBUdvar_t__PBD_NI0_Z(0xffffffff8203c734,1,0,0xffffffff8203c744);
+  party_minlobbytime =
+       (dvar_t *)
+       __Dvar_RegisterInt__YAPBUdvar_t__PBDHHHI0_Z
+                 (0xffffffff8203c720,0x2d,0,0x20c49b,0,0xffffffff8203c6d0);
+  party_skillBaseDifferenceAllowance =
+       (dvar_t *)
+       __Dvar_RegisterFloat__YAPBUdvar_t__PBDMMMI0_Z
+                 (0x3f947ae140000000,uVar8,uVar7,0xffffffff8203c664);
+  party_skillAllowancePerSecond =
+       (dvar_t *)
+       __Dvar_RegisterFloat__YAPBUdvar_t__PBDMMMI0_Z
+                 (0x3f847ae140000000,uVar8,uVar7,0xffffffff8203c644);
+  party_restartMatchmakingTimer =
+       (dvar_t *)
+       __Dvar_RegisterInt__YAPBUdvar_t__PBDHHHI0_Z
+                 (0xffffffff8203c574,0,0,0x20c49b,0x20000,0xffffffff8203c598);
+  party_connectTimeout =
+       (dvar_t *)
+       __Dvar_RegisterInt__YAPBUdvar_t__PBDHHHI0_Z
+                 (0xffffffff8203c54c,8000,0,0x7fffffff,0x20000,0xffffffff8203c564);
+  party_playerVisible =
+       (dvar_t *)
+       __Dvar_RegisterBool__YAPBUdvar_t__PBD_NI0_Z(0xffffffff8203c538,0,0x40,0xffffffff8203c4d0);
+  party_IAmHostSelected =
+       (dvar_t *)
+       __Dvar_RegisterBool__YAPBUdvar_t__PBD_NI0_Z(0xffffffff8203c454,0,0x40,0xffffffff8203c468);
+  party_firstSubpartyIndex =
+       (dvar_t *)
+       __Dvar_RegisterInt__YAPBUdvar_t__PBDHHHI0_Z(0xffffffff8203c438,0,0,0x12,0,0xffffffff8203c3c8)
+  ;
+  party_membersMissingMapPack =
+       (dvar_t *)
+       __Dvar_RegisterBool__YAPBUdvar_t__PBD_NI0_Z(0xffffffff8203c32c,0,0x40,0xffffffff8203c348);
+  party_mergingEnabled =
+       (dvar_t *)
+       __Dvar_RegisterBool__YAPBUdvar_t__PBD_NI0_Z(0xffffffff8203c2d8,1,0,0xffffffff8203c2f0);
+  party_forceMerge =
+       (dvar_t *)
+       __Dvar_RegisterBool__YAPBUdvar_t__PBD_NI0_Z(0xffffffff8203c2c4,0,0,0xffffffff8203c2a0);
+  party_forceJoinFailureReason =
+       (dvar_t *)
+       __Dvar_RegisterString__YAPBUdvar_t__PBD0I0_Z
+                 (0xffffffff8203c250,0xffffffff8225c6da,0,0xffffffff8203c270);
+  party_mergingJitter =
+       (dvar_t *)
+       __Dvar_RegisterInt__YAPBUdvar_t__PBDHHHI0_Z
+                 (0xffffffff8203c23c,15000,0,0x7fffffff,0x20000,0xffffffff8203c1f0);
+  party_searchInterval =
+       (dvar_t *)
+       __Dvar_RegisterInt__YAPBUdvar_t__PBDHHHI0_Z
+                 (0xffffffff8203c190,&DAT_00002710,&DAT_00002710,0x7fffffff,0x20000,
+                  0xffffffff8203c1a8);
+  party_subSearchInterval =
+       (dvar_t *)
+       __Dvar_RegisterInt__YAPBUdvar_t__PBDHHHI0_Z
+                 (0xffffffff8203c128,30000,&DAT_00002710,0x7fffffff,0x20000,0xffffffff8203c140);
+  party_dedicatedMergeMinPlayers =
+       (dvar_t *)
+       __Dvar_RegisterInt__YAPBUdvar_t__PBDHHHI0_Z
+                 (0xffffffff8203c0bc,8,0,0x24,0x20000,0xffffffff8203c0e0);
+  party_joinInProgressAllowed =
+       (dvar_t *)
+       __Dvar_RegisterBool__YAPBUdvar_t__PBD_NI0_Z(0xffffffff8203c070,1,0x20000,0xffffffff8203c08c);
+  party_minResumeMs =
+       (dvar_t *)
+       __Dvar_RegisterInt__YAPBUdvar_t__PBDHHHI0_Z
+                 (0xffffffff8203c014,2000,0,0x7fffffff,0x20000,0xffffffff8203c028);
+  party_localTeamTest =
+       (dvar_t *)
+       __Dvar_RegisterBool__YAPBUdvar_t__PBD_NI0_Z(0xffffffff8203bfac,0,0,0xffffffff8203bfc0);
+  party_clientTimeout =
+       (dvar_t *)
+       __Dvar_RegisterInt__YAPBUdvar_t__PBDHHHI0_Z
+                 (0xffffffff8203bf98,12000,1000,120000,0,0xffffffff8203bf38);
+  party_teamSwitchDelay =
+       (dvar_t *)
+       __Dvar_RegisterFloat__YAPBUdvar_t__PBDMMMI0_Z
+                 (0x3ff8000000000000,uVar8,0x4024000000000000,0xffffffff8203bed8);
+  party_theaterTimeout =
+       (dvar_t *)
+       __Dvar_RegisterInt__YAPBUdvar_t__PBDHHHI0_Z
+                 (0xffffffff8203beb8,18000,1000,0x7fffffff,0x20000,0xffffffff8203be58);
+  party_theaterTimeoutWhenLoading =
+       (dvar_t *)
+       __Dvar_RegisterInt__YAPBUdvar_t__PBDHHHI0_Z
+                 (0xffffffff8203bdc0,40000,1000,0x7fffffff,0x20000,0xffffffff8203bde0);
+  party_lobbyExtensionTime =
+       (dvar_t *)
+       __Dvar_RegisterInt__YAPBUdvar_t__PBDHHHI0_Z
+                 (0xffffffff8203bd58,10,0,0x20c49b,0x20000,0xffffffff8203bd78);
+  party_forceMigrateAfterRound =
+       (dvar_t *)
+       __Dvar_RegisterBool__YAPBUdvar_t__PBD_NI0_Z(0xffffffff8203bcf0,1,0x20000,0xffffffff8203bd10);
+  party_forceMigrateOnMatchStartRegression =
+       (dvar_t *)
+       __Dvar_RegisterBool__YAPBUdvar_t__PBD_NI0_Z(0xffffffff8203bcc4,0,0x20000,0xffffffff8203bc50);
+  party_requestMigrateDuringAutoStartIfStreaming =
+       (dvar_t *)
+       __Dvar_RegisterBool__YAPBUdvar_t__PBD_NI0_Z(0xffffffff8203bbb0,1,0x20000,0xffffffff8203bbe0);
+  party_considerStreamingForHostMigration =
+       (dvar_t *)
+       __Dvar_RegisterBool__YAPBUdvar_t__PBD_NI0_Z(0xffffffff8203bb88,1,0x20000,0xffffffff8203bbe0);
+  party_keepPartyAliveWhileMatchmaking =
+       (dvar_t *)
+       __Dvar_RegisterBool__YAPBUdvar_t__PBD_NI0_Z(0xffffffff8203bb60,1,0x20000,0xffffffff8203bb18);
+  party_chooseLowestPingSlot =
+       (dvar_t *)
+       __Dvar_RegisterBool__YAPBUdvar_t__PBD_NI0_Z(0xffffffff8203bafc,1,0x20000,0xffffffff8203bab8);
+  using_original =
+       (dvar_t *)
+       __Dvar_RegisterBool__YAPBUdvar_t__PBD_NI0_Z(0xffffffff8203ba7c,0,0,0xffffffff8203ba8c);
+  partyend_reason =
+       (dvar_t *)
+       __Dvar_RegisterString__YAPBUdvar_t__PBD0I0_Z
+                 (0xffffffff8203ba6c,0xffffffff8225c6da,0,0xffffffff8225c6da);
+  party_maxMigrationTime =
+       (dvar_t *)
+       __Dvar_RegisterInt__YAPBUdvar_t__PBDHHHI0_Z
+                 (0xffffffff8203ba24,&DAT_00002710,1000,0x7fffffff,0x20000,0xffffffff8203ba3c);
+  party_maxDesperateMigrationTime =
+       (dvar_t *)
+       __Dvar_RegisterInt__YAPBUdvar_t__PBDHHHI0_Z
+                 (0xffffffff8203ba04,6000,1000,0x7fffffff,0x20000,0xffffffff8203b9b8);
+  party_neverJoinRecent =
+       (dvar_t *)
+       __Dvar_RegisterBool__YAPBUdvar_t__PBD_NI0_Z(0xffffffff8203b95c,0,0x20000,0xffffffff8203b974);
+  party_leagueValidityGrace =
+       (dvar_t *)
+       __Dvar_RegisterInt__YAPBUdvar_t__PBDHHHI0_Z
+                 (0xffffffff8203b940,4000,0,0x7fffffff,0x20000,0xffffffff8203b900);
+  uVar6 = 0x3fb99999a0000000;
+  partyprober_chanceToFailAssociation =
+       (dvar_t *)
+       __Dvar_RegisterFloat__YAPBUdvar_t__PBDMMMI0_Z
+                 (0x3fb99999a0000000,uVar8,uVar7,0xffffffff8203b894);
+  partyprober_chanceToFailConnection =
+       (dvar_t *)__Dvar_RegisterFloat__YAPBUdvar_t__PBDMMMI0_Z(uVar6,uVar8,uVar7,0xffffffff8203b870)
+  ;
+  partyprober_chanceToFailSend =
+       (dvar_t *)__Dvar_RegisterFloat__YAPBUdvar_t__PBDMMMI0_Z(uVar6,uVar8,uVar7,0xffffffff8203b7b0)
+  ;
+  tu2_delayComErrorForPlaylistRules =
+       (dvar_t *)
+       __Dvar_RegisterBool__YAPBUdvar_t__PBD_NI0_Z(0xffffffff8203b750,1,0x20000,0xffffffff8203b774);
+  tu2_stopPartyForPlaylistRules =
+       (dvar_t *)
+       __Dvar_RegisterBool__YAPBUdvar_t__PBD_NI0_Z(0xffffffff8203b730,1,0x20000,0xffffffff8203b700);
+  tu6_ignoreSeasonPass =
+       (dvar_t *)
+       __Dvar_RegisterBool__YAPBUdvar_t__PBD_NI0_Z(0xffffffff8203b6b4,1,0x20000,0xffffffff8203b6cc);
+  tu6_ignoreOtherModesDLC =
+       (dvar_t *)
+       __Dvar_RegisterBool__YAPBUdvar_t__PBD_NI0_Z(0xffffffff8203b668,1,0x20000,0xffffffff8203b680);
+  tu7_partyDoublePartyCloseFix =
+       (dvar_t *)
+       __Dvar_RegisterBool__YAPBUdvar_t__PBD_NI0_Z(0xffffffff8203b5ec,1,0x20000,0xffffffff8203b610);
+  bVar1 = Com_SessionMode_IsZombiesGame();
+  tu8_cancelMatchStartReturnValue =
+       (dvar_t *)
+       __Dvar_RegisterBool__YAPBUdvar_t__PBD_NI0_Z
+                 (0xffffffff8203b5cc,bVar1,0x20000,0xffffffff8203b550);
+  tu9_partyErrorOnInGameMigrateFail =
+       (dvar_t *)
+       __Dvar_RegisterBool__YAPBUdvar_t__PBD_NI0_Z(0xffffffff8203b52c,1,0x20000,0xffffffff8225c6da);
+  party_memberUpdateBackoffRate =
+       (dvar_t *)
+       __Dvar_RegisterFloat__YAPBUdvar_t__PBDMMMI0_Z
+                 (0x4000000000000000,uVar7,0x408f400000000000,0xffffffff8203b50c);
+  party_minMemberUpdateInterval =
+       (dvar_t *)
+       __Dvar_RegisterInt__YAPBUdvar_t__PBDHHHI0_Z
+                 (0xffffffff8203b494,200,0x32,0x7fffffff,0x20000,0xffffffff8203b4b4);
+  party_maxMemberUpdateInterval =
+       (dvar_t *)
+       __Dvar_RegisterInt__YAPBUdvar_t__PBDHHHI0_Z
+                 (0xffffffff8203b474,5000,0x32,0x7fffffff,0x20000,0xffffffff8203b444);
+  party_migrateRestTime =
+       (dvar_t *)
+       __Dvar_RegisterInt__YAPBUdvar_t__PBDHHHI0_Z
+                 (0xffffffff8203b3e8,1000,0,0x7fffffff,0x20000,0xffffffff8203b400);
+  _Cmd_AddCommandInternal__YAXPBDP6AXXZPAUcmd_function_s___Z
+            (0xffffffff8203b3d0,0xffffffff823ff978,0xffffffff8314baf4);
+  _Cmd_AddCommandInternal__YAXPBDP6AXXZPAUcmd_function_s___Z
+            (0xffffffff8203b3bc,0xffffffff823e9e88,0xffffffff8314bae0);
+  _Cmd_AddCommandInternal__YAXPBDP6AXXZPAUcmd_function_s___Z
+            (0xffffffff8203b3a8,0xffffffff823ee5d8,0xffffffff8314bacc);
+  _Cmd_AddCommandInternal__YAXPBDP6AXXZPAUcmd_function_s___Z
+            (0xffffffff8203b390,0xffffffff82409098,0xffffffff8314bab8);
+  _Cmd_AddCommandInternal__YAXPBDP6AXXZPAUcmd_function_s___Z
+            (0xffffffff8203b378,0xffffffff823ffcc0,0xffffffff8314baa4);
+  _Cmd_AddCommandInternal__YAXPBDP6AXXZPAUcmd_function_s___Z
+            (0xffffffff8203b364,0xffffffff823e9f30,0xffffffff8314ba90);
+  _Cmd_AddCommandInternal__YAXPBDP6AXXZPAUcmd_function_s___Z
+            (0xffffffff8203b350,0xffffffff823ef130,0xffffffff8314ba7c);
+  _Cmd_AddCommandInternal__YAXPBDP6AXXZPAUcmd_function_s___Z
+            (0xffffffff8203b338,0xffffffff823ef170,0xffffffff8314ba68);
+  _Cmd_AddCommandInternal__YAXPBDP6AXXZPAUcmd_function_s___Z
+            (0xffffffff8203b324,0xffffffff823ef148,0xffffffff8314ba54);
+  __restgprlr_27();
+  return;
 }
 
 
@@ -2548,33 +5349,47 @@ void _Party_ChooseNextPlaylist__YAXW4ControllerIndex_t___Z(undefined8 param_1)
 }
 
 
-// 823F0A68  Party_ChooseNextAndPreviousPlaylist  (line unknown)
+// 823F0A68  ?Party_ChooseNextAndPreviousPlaylist@@YAXW4ControllerIndex_t@@@Z  (line unknown)
 
-/* void __cdecl Party_ChooseNextAndPreviousPlaylist(enum ControllerIndex_t) */
-
-void Party_ChooseNextAndPreviousPlaylist(ControllerIndex_t param_1)
+void _Party_ChooseNextAndPreviousPlaylist__YAXW4ControllerIndex_t___Z(undefined8 param_1)
 
 {
   char cVar2;
-  int iVar1;
+  undefined8 uVar1;
   
   cVar2 = _Com_SessionMode_IsPublicOnlineGame__YA_NXZ();
   if (cVar2 != '\0') {
     _Party_ChooseNextPlaylist__YAXW4ControllerIndex_t___Z(param_1);
-    iVar1 = _Party_ChoosePlaylistEntry__YAHW4ControllerIndex_t___Z(param_1);
-    Party_SetPreviousPlaylistEntry(&g_lobbyData,iVar1);
+    uVar1 = _Party_ChoosePlaylistEntry__YAHW4ControllerIndex_t___Z(param_1);
+    _Party_SetPreviousPlaylistEntry__YAXPAUPartyData_s__H_Z(0xffffffff83140690,uVar1);
   }
   return;
 }
 
 
 // 823F0AC0  ?Party_ChoosePreviousPlaylist@@YAXW4ControllerIndex_t@@@Z  (line unknown)
+// global DAT_8314b95c 8314b95c HighGlobal int (4)
 
 void _Party_ChoosePreviousPlaylist__YAXW4ControllerIndex_t___Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined1 uVar1;
+  undefined8 uVar2;
+  char cVar4;
+  int iVar3;
+  
+  uVar2 = __savegprlr_29();
+  cVar4 = _Com_SessionMode_IsPublicOnlineGame__YA_NXZ();
+  if (cVar4 != '\0') {
+    iVar3 = _Party_GetPreviousEntryIndex__YAHH_Z(DAT_8314b95c);
+    (&DAT_8314b954)[DAT_8314b95c] = 0xff;
+    uVar1 = (&DAT_8314b954)[iVar3];
+    DAT_8314b95c = iVar3;
+    _PartyHost_GamestateChanged__YAXPAUPartyData_s__PBD_Z(0xffffffff83140690,0xffffffff8203da60);
+    _Party_SetupPlayList__YAXW4ControllerIndex_t__H_Z(uVar2,uVar1);
+  }
+  __restgprlr_29();
+  return;
 }
 
 
@@ -2618,27 +5433,24 @@ undefined8 _Party_UpdateLobbyStatusRequired__YA_NPAUPartyData_s___Z(int param_1)
 }
 
 
-// 823F0C40  Party_GetPreGameStartTimerLength  (line unknown)
+// 823F0C40  ?Party_GetPreGameStartTimerLength@@YAHXZ  (line unknown)
 // global party_pregameStartTimerLengthPrivate 8314024c HighGlobal dvar_t * (4)
 // global party_pregameStartTimerLength 8314b9e0 HighGlobal dvar_t * (4)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* int __cdecl Party_GetPreGameStartTimerLength(void) */
-
-int Party_GetPreGameStartTimerLength(void)
+longlong _Party_GetPreGameStartTimerLength__YAHXZ(void)
 
 {
   dvar_t *pdVar1;
   char cVar3;
-  int iVar2;
+  longlong lVar2;
   
   cVar3 = _Com_SessionMode_IsPublicOnlineGame__YA_NXZ();
   pdVar1 = party_pregameStartTimerLengthPrivate;
   if (cVar3 != '\0') {
     pdVar1 = party_pregameStartTimerLength;
   }
-  iVar2 = _Dvar_GetInt__YAHPBUdvar_t___Z(pdVar1);
-  return iVar2 * 1000;
+  lVar2 = _Dvar_GetInt__YAHPBUdvar_t___Z(pdVar1);
+  return lVar2 * 1000;
 }
 
 
@@ -2691,49 +5503,420 @@ undefined8 _Party_IsPostGameLobby__YA_NPAUPartyData_s___Z(int param_1)
 }
 
 
-// 823F0D40  Party_UpdateLocalClient  (line unknown)
+// 823F0D40  ?Party_UpdateLocalClient@@YAXPAUPartyData_s@@W4ControllerIndex_t@@HPAUPartyMember@@@Z  (line unknown)
+// global tu9_testMissingContentPacks 83d76608 HighGlobal dvar_t * (4)
+// global party_mostRecentPlaylistEntryIndex 83140678 HighGlobal int (4)
+// global g_partyProber 82d6e05c HighGlobal undefined * (4)
+// global party_teamSwitchDelay 83140148 HighGlobal dvar_t * (4)
+// global DAT_8313e368 8313e368 HighGlobal int (4)
+// global _g_partyData 83134dc8 HighGlobal uint (4)
+// global DAT_8313e360 8313e360 HighGlobal int (4)
+// global terriblePing 83140680 HighGlobal dvar_t * (4)
+// global goodPing 83140210 HighGlobal dvar_t * (4)
+// global excellentPing 83140230 HighGlobal dvar_t * (4)
 
-/* void __cdecl Party_UpdateLocalClient(struct PartyData_s *,enum ControllerIndex_t,int,struct
-   PartyMember *) */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void Party_UpdateLocalClient
-               (PartyData_s *param_1,ControllerIndex_t param_2,int param_3,PartyMember *param_4)
+void _Party_UpdateLocalClient__YAXPAUPartyData_s__W4ControllerIndex_t__HPAUPartyMember___Z
+               (undefined8 param_1,undefined8 param_2,ulonglong param_3,longlong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_24(param_1,param_2,param_3,param_4);
+  int iVar1;
+  int *piVar4;
+  bool bVar9;
+  char cVar10;
+  undefined4 uVar5;
+  undefined8 uVar2;
+  bool bVar11;
+  int iVar6;
+  undefined1 uVar12;
+  ulonglong uVar3;
+  int iVar7;
+  char *pcVar8;
+  uint uVar13;
+  longlong *plVar14;
+  longlong lVar15;
+  longlong *plVar16;
+  double dVar17;
+  undefined4 local_1b0 [2];
+  longlong local_1a8;
+  longlong local_1a0 [2];
+  undefined1 auStack_190 [4];
+  undefined4 local_18c;
+  longlong local_150 [42];
+  
+  piVar4 = (int *)__savegprlr_24();
+  bVar9 = Com_SessionMode_IsPrivateOnlineGame();
+  cVar10 = _Com_SessionMode_IsMode__YA_NW4eSessionModes___Z(1);
+  if ((cVar10 != '\0') ||
+     (cVar10 = _Com_SessionMode_IsMode__YA_NW4eSessionModes___Z(0), cVar10 != '\0')) {
+    bVar9 = true;
+  }
+  uVar5 = _Live_GetLocalNatType__YA_AW4XONLINE_NAT_TYPE__XZ();
+  iVar1 = (int)param_4;
+  *(undefined4 *)(iVar1 + 0x30) = uVar5;
+  uVar2 = _Live_GetXuid__YA_KW4ControllerIndex_t___Z(param_2);
+  *(undefined8 *)(iVar1 + 0x38) = uVar2;
+  *(ControllerIndex_t *)(iVar1 + 0x60) = (ControllerIndex_t)param_2;
+  bVar11 = Com_SessionMode_IsZombiesGame();
+  if (bVar11) {
+    uVar5 = 0;
+  }
+  else {
+    uVar5 = _LiveStats_GetClanTagFeature__YAHW4ControllerIndex_t___Z(param_2);
+  }
+  *(undefined4 *)(iVar1 + 0x120) = uVar5;
+  cVar10 = _Dvar_GetBool__YA_NPBUdvar_t___Z(tu9_testMissingContentPacks);
+  if (((cVar10 != '\0') && (*(int *)(iVar1 + 0xd8) != 0)) &&
+     (iVar6 = _Content_GetAvailableContentPacks__YAHXZ(), *(int *)(iVar1 + 0xd8) != iVar6)) {
+    uVar2 = _Content_GetAvailableContentPacks__YAHXZ();
+    _dwRecordEventFormat__YAPAVbdRemoteTask__W4ControllerIndex_t__W4RecordEventType__PBDZZ
+              (param_2,0x47,0xffffffff8203da78,*(undefined4 *)(iVar1 + 0xd8),uVar2);
+  }
+  uVar5 = _Content_GetAvailableContentPacks__YAHXZ();
+  *(undefined4 *)(iVar1 + 0xd8) = uVar5;
+  uVar12 = _Voice_IsHeadsetPresent__YA_NPAUSessionData__W4ControllerIndex_t___Z(*piVar4,param_2);
+  *(undefined1 *)(iVar1 + 0x25) = uVar12;
+  uVar2 = _Com_ControllerIndex_GetLocalClientNum__YA_AW4LocalClientNum_t__W4ControllerIndex_t___Z
+                    (param_2);
+  uVar12 = _CL_LocalClient_IsCUIFlagSet__YA_NW4LocalClientNum_t__H_Z(uVar2,4);
+  *(undefined1 *)(iVar1 + 0x24) = uVar12;
+  *(int *)(iVar1 + 0x10c) = piVar4[0x256a];
+  *(undefined1 *)(iVar1 + 0x29) = *(undefined1 *)((int)piVar4 + 0x95ad);
+  uVar5 = _Party_GetSpecialFlags__YAHW4ControllerIndex_t___Z(param_2);
+  *(undefined4 *)(iVar1 + 0x11c) = uVar5;
+  *(undefined4 *)(iVar1 + 0x124) = *(undefined4 *)(*piVar4 + 0x5d8);
+  uVar12 = _Live_UserIsGuest__YA_NW4ControllerIndex_t__PAW41__Z(param_2,0);
+  *(undefined1 *)(iVar1 + 0x2a) = uVar12;
+  uVar3 = _Com_LocalClients_GetUsedControllerCount__YAHXZ();
+  *(byte *)(iVar1 + 0x2b) = (char)((~uVar3 & 0xffffffff) >> 0x1f) + (uVar3 < 2) & 1;
+  uVar3 = (longlong)party_mostRecentPlaylistEntryIndex / 3 +
+          ((longlong)party_mostRecentPlaylistEntryIndex >> 0x3f);
+  uVar3 = (uVar3 & 0xffffffff) + ((uVar3 & 0xffffffff) >> 0x1f);
+  *(undefined1 *)(iVar1 + 0x13d) =
+       *(undefined1 *)
+        ((int)&party_recentPlaylistEntries +
+        (party_mostRecentPlaylistEntryIndex - ((int)uVar3 + (int)((uVar3 & 0xffffffff) << 1))));
+  iVar6 = party_mostRecentPlaylistEntryIndex + 1;
+  uVar3 = (longlong)iVar6 / 3 + ((longlong)iVar6 >> 0x3f);
+  uVar3 = (uVar3 & 0xffffffff) + ((uVar3 & 0xffffffff) >> 0x1f);
+  *(undefined1 *)(iVar1 + 0x13e) =
+       *(undefined1 *)
+        ((int)&party_recentPlaylistEntries +
+        (iVar6 - ((int)uVar3 + (int)((uVar3 & 0xffffffff) << 1))));
+  iVar6 = party_mostRecentPlaylistEntryIndex + 2;
+  uVar3 = (longlong)iVar6 / 3 + ((longlong)iVar6 >> 0x3f);
+  uVar3 = (uVar3 & 0xffffffff) + ((uVar3 & 0xffffffff) >> 0x1f);
+  *(undefined1 *)(iVar1 + 0x13f) =
+       *(undefined1 *)
+        ((int)&party_recentPlaylistEntries +
+        (iVar6 - ((int)uVar3 + (int)((uVar3 & 0xffffffff) << 1))));
+  uVar5 = _GamerProfile_GetInt__YAHW4profile_setting__W4ControllerIndex_t___Z(0x4f,param_2);
+  *(undefined4 *)(iVar1 + 100) = uVar5;
+  uVar5 = _PartyProber_GetSearchStartUTC__YAHPAUPartyProber___Z(g_partyProber);
+  *(undefined4 *)(iVar1 + 0x134) = uVar5;
+  uVar5 = _Live_GetUploadSpeed__YAHXZ();
+  *(undefined4 *)(iVar1 + 0x138) = uVar5;
+  uVar5 = _LiveStats_GetConnectionType__YA_AW4connectionType_e__XZ();
+  *(undefined4 *)(iVar1 + 0x2c) = uVar5;
+  _LiveStats_GetSkillAndVariance__YA_NW4ControllerIndex_t__PAM1_Z
+            (param_2,param_4 + 0xf0,param_4 + 0xf4);
+  if ((bVar9) && (0 < *(int *)(iVar1 + 0x100))) {
+    if (party_teamSwitchDelay == (dvar_t *)0x0) {
+      iVar6 = 0x5dc;
+    }
+    else {
+      dVar17 = (double)_Dvar_GetFloat__YAMPBUdvar_t___Z();
+      iVar6 = (int)(dVar17 * 1000.0);
+      local_1a8 = (longlong)iVar6;
+    }
+    iVar7 = _Sys_Milliseconds__YAHXZ();
+    if (iVar6 <= iVar7 - *(int *)(iVar1 + 0x100)) {
+      *(undefined4 *)(iVar1 + 0x100) = 0;
+      *(undefined4 *)(iVar1 + 0xf8) = *(undefined4 *)(iVar1 + 0xfc);
+    }
+  }
+  *(byte *)(iVar1 + 0x26) =
+       (byte)(*(uint *)((int)((param_3 + (param_3 & 0x1fffffff) * 8 & 0xffffffff) << 3) + *piVar4 +
+                       0xb0) >> 2) & 1;
+  *(undefined4 *)(iVar1 + 0x98) = 0;
+  iVar6 = _Live_GetLivePartyList__YAHPA_KH_Z(local_150,0x20);
+  uVar3 = 1;
+  plVar16 = (longlong *)(piVar4 + 0x90);
+  lVar15 = 0x12;
+  do {
+    if ((*plVar16 != 0) &&
+       (cVar10 = _Friends_IsFriendByID__YA_NW4ControllerIndex_t___K_Z(param_2), cVar10 != '\0')) {
+      *(uint *)(iVar1 + 0x98) = *(uint *)(iVar1 + 0x98) | (uint)uVar3;
+    }
+    iVar7 = 0;
+    if (0 < iVar6) {
+      plVar14 = local_150;
+      do {
+        if (*plVar14 == *plVar16) {
+          *(uint *)(iVar1 + 0x98) = *(uint *)(iVar1 + 0x98) | (uint)uVar3;
+          break;
+        }
+        iVar7 = iVar7 + 1;
+        plVar14 = plVar14 + 1;
+      } while (iVar7 < iVar6);
+    }
+    lVar15 = lVar15 + -1;
+    plVar16 = plVar16 + 0x29;
+    uVar3 = (uVar3 & 0x7fffffff) << 1 | uVar3 >> 0x1f;
+  } while (lVar15 != 0);
+  _Live_UserGetName__YA_NW4ControllerIndex_t__PADH_Z(param_2,param_4 + 0x40,0x20);
+  _Live_GetTitleXnAddr__YAKAAUXNADDR___N_Z(param_4 + 0xb0,1);
+  cVar10 = _LiveStorage_DoWeHaveStats__YA_NW4ControllerIndex_t__W4statsLocation___Z(param_2,1);
+  if (cVar10 != '\0') {
+    pcVar8 = Clan_GetName((ControllerIndex_t)param_2);
+    _I_strncpyz__YAXPADPBDH_Z(param_4 + 0x8c,pcVar8,5);
+    uVar12 = _LiveElite_IsClanAbbrevValidated__YA_NW4ControllerIndex_t___Z(param_2);
+    *(undefined1 *)(iVar1 + 0x91) = uVar12;
+  }
+  if (DAT_8313e368 == 0) {
+    lVar15 = -0x7ceb45d4;
+  }
+  else {
+    lVar15 = (ulonglong)_g_partyData + 0x14;
+  }
+  XMemCpy(param_4 + 0xdc,lVar15,8);
+  if ((DAT_8313e368 != 0) && (DAT_8313e360 != 0)) {
+    iVar6 = _GamerProfile_GetInt__YAHW4profile_setting__W4ControllerIndex_t___Z(0x23,param_2);
+    if (iVar6 == 0) {
+      iVar6 = _Dvar_GetInt__YAHPBUdvar_t___Z(terriblePing);
+      iVar7 = _Dvar_GetInt__YAHPBUdvar_t___Z(goodPing);
+      uVar13 = iVar6 + iVar7;
+      *(uint *)(iVar1 + 0x118) = ((int)uVar13 >> 1) + (uint)((int)uVar13 < 0 && (uVar13 & 1) != 0);
+      goto LAB_823f11fc;
+    }
+    if (iVar6 == 1) {
+      iVar6 = _Dvar_GetInt__YAHPBUdvar_t___Z(excellentPing);
+      iVar7 = _Dvar_GetInt__YAHPBUdvar_t___Z(goodPing);
+      uVar13 = iVar6 + iVar7;
+      *(uint *)(iVar1 + 0x118) = ((int)uVar13 >> 1) + (uint)((int)uVar13 < 0 && (uVar13 & 1) != 0);
+      goto LAB_823f11fc;
+    }
+  }
+  *(undefined4 *)(iVar1 + 0x118) = 0;
+LAB_823f11fc:
+  cVar10 = _Com_GameMode_IsMode__YA_NW4eGameModes___Z(6);
+  if (cVar10 == '\0') {
+    uVar5 = _LiveStats_GetRank__YAHW4ControllerIndex_t___Z(param_2);
+    *(undefined4 *)(iVar1 + 0xe4) = uVar5;
+    bVar9 = Com_SessionMode_IsZombiesGame();
+    if (bVar9) {
+      uVar5 = _LiveStats_GetZombieLastDaysPlayed__YAHW4ControllerIndex_t___Z();
+    }
+    else {
+      uVar5 = _LiveStats_GetPrestige__YAHW4ControllerIndex_t___Z(param_2);
+    }
+    *(undefined4 *)(iVar1 + 0xe8) = uVar5;
+    uVar5 = _LiveStats_GetCurrency__YAHW4ControllerIndex_t___Z(param_2);
+    *(undefined4 *)(iVar1 + 0x94) = uVar5;
+  }
+  else {
+    local_1b0[0] = 0;
+    _League_GetCurrentTeamID__YA_NW4ControllerIndex_t__PA_KPAH12_Z
+              (param_2,local_1a0,&local_1a8,0,local_1b0);
+    if (piVar4[0x2577] == 0) {
+      *(longlong *)(iVar1 + 0x128) = local_1a0[0];
+      *(undefined4 *)(iVar1 + 0x130) = local_1a8._0_4_;
+    }
+    if (*(longlong *)(iVar1 + 0x128) == local_1a0[0]) {
+      *(undefined4 *)(iVar1 + 0xe8) = local_1b0[0];
+      cVar10 = _League_GetCurrentStats__YA_NW4ControllerIndex_t__PAULeagueStats___Z
+                         (param_2,auStack_190);
+      if (cVar10 != '\0') {
+        *(undefined4 *)(iVar1 + 0xe4) = local_18c;
+      }
+    }
+  }
+  cVar10 = _Com_GameMode_IsMode__YA_NW4eGameModes___Z(5);
+  if ((cVar10 != '\0') && (*(longlong *)(piVar4 + 0x2570) != 0)) {
+    dVar17 = (double)_Demo_GetStreamedDownloadProgress__YAMXZ();
+    *(int *)(iVar1 + 0x110) = (int)dVar17;
+    uVar12 = _Demo_IsReadyForStreamedDemoPlayback__YA_NXZ();
+    *(undefined1 *)(iVar1 + 0x114) = uVar12;
+    cVar10 = _Demo_IsPlaying__YA_NXZ();
+    if ((cVar10 == '\0') ||
+       (cVar10 = _Demo_AreAllPlayersReadyToLoadDemo__YA_NPAUPartyData_s___Z(piVar4), cVar10 == '\0')
+       ) {
+      _LUI_CoD_SystemNeedsUpdate_LUI__YAXW4ControllerIndex_t__W4LUISystem_1__Z(param_2,2);
+    }
+  }
+  *(undefined1 *)(iVar1 + 0x13c) = 0;
+  cVar10 = _LiveStats_Probation_CheckInProbation__YA_NW4ControllerIndex_t__W4eGameModes___N_Z
+                     (param_2,0,0);
+  if ((cVar10 != '\0') ||
+     (cVar10 = _LiveStats_Probation_CheckGettingProbation__YA_NW4ControllerIndex_t__W4eGameModes___Z
+                         (param_2,0), cVar10 != '\0')) {
+    *(byte *)(iVar1 + 0x13c) = *(byte *)(iVar1 + 0x13c) | 1;
+  }
+  bVar9 = Com_SessionMode_IsZombiesGame();
+  if ((!bVar9) &&
+     ((cVar10 = _LiveStats_Probation_CheckInProbation__YA_NW4ControllerIndex_t__W4eGameModes___N_Z
+                          (param_2,6,0), cVar10 != '\0' ||
+      (cVar10 = _LiveStats_Probation_CheckGettingProbation__YA_NW4ControllerIndex_t__W4eGameModes___Z
+                          (param_2,6), cVar10 != '\0')))) {
+    *(byte *)(iVar1 + 0x13c) = *(byte *)(iVar1 + 0x13c) | 2;
+  }
+  __restgprlr_24();
+  return;
 }
 
 
-// 823F13D0  Party_InactiveFrame  (line unknown)
+// 823F13D0  ?Party_InactiveFrame@@YAXPAUPartyData_s@@W4ControllerIndex_t@@@Z  (line unknown)
 
-/* void __cdecl Party_InactiveFrame(struct PartyData_s *,enum ControllerIndex_t) */
-
-void Party_InactiveFrame(PartyData_s *param_1,ControllerIndex_t param_2)
+void _Party_InactiveFrame__YAXPAUPartyData_s__W4ControllerIndex_t___Z
+               (undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_20(param_1,param_2);
+  int *piVar2;
+  undefined8 uVar1;
+  char cVar4;
+  int iVar3;
+  bool bVar5;
+  int *piVar6;
+  longlong lVar7;
+  char local_d0 [32];
+  undefined1 auStack_b0 [176];
+  
+  piVar2 = (int *)__savegprlr_20();
+  if (piVar2[0x2568] != 0) {
+    uVar1 = _Com_ControllerIndex_GetLocalClientNum__YA_AW4LocalClientNum_t__W4ControllerIndex_t___Z
+                      (param_2);
+    lVar7 = 0;
+    piVar6 = piVar2 + 0xbc;
+    do {
+      if ((*(char *)(piVar6 + -0x3a) == '\x02') && (piVar2[0x2566] != 0)) {
+        cVar4 = _Party_NetAdrToPlatformNetAdr__YA_NUnetadr_t__PAUplatformNetAdr___Z
+                          (*(undefined8 *)(piVar6 + -0x13),*(undefined8 *)(piVar6 + -0x11),
+                           (ulonglong)(uint)piVar6[-0xf] << 0x20,auStack_b0);
+        if (cVar4 != '\0') goto LAB_823f14a0;
+        _Com_Printf__YAXHPBDZZ(0x1a,0xffffffff8203dae0);
+        _Com_Printf__YAXHPBDZZ(0x1a,0xffffffff8203db08);
+        _PartyHost_RemovePlayer__YAXPAUPartyData_s__W4ClientNum_t___NPBD_Z
+                  (piVar2,lVar7,0,0xffffffff8225c6da);
+      }
+      else {
+LAB_823f14a0:
+        if ((piVar2[0x2577] == 0) && (*(char *)(piVar6 + -0x3a) == '\x03')) {
+          local_d0[0] = '\0';
+          cVar4 = _CG_GetPlayerName__YA_NW4LocalClientNum_t__W4ClientNum_t__PADH_Z
+                            (uVar1,lVar7,local_d0,0x20);
+          if (cVar4 != '\0') {
+            iVar3 = _CG_GetPlayerRank__YAHW4LocalClientNum_t__W4ClientNum_t___Z(uVar1,lVar7);
+            piVar6[-1] = iVar3;
+            bVar5 = Com_SessionMode_IsZombiesGame();
+            if (bVar5) {
+              iVar3 = _CG_GetZombiePlayerLastDaysPlayed__YAHW4LocalClientNum_t__W4ClientNum_t___Z();
+            }
+            else {
+              iVar3 = _CG_GetPlayerPrestige__YAHW4LocalClientNum_t__W4ClientNum_t___Z(uVar1,lVar7);
+            }
+            *piVar6 = iVar3;
+            iVar3 = _CG_GetPlayerScore__YAHW4LocalClientNum_t__W4ClientNum_t___Z(uVar1,lVar7);
+            piVar6[8] = iVar3;
+            if ((*(char *)(piVar6 + -0x2a) != '\0') && (local_d0[0] != '\0')) {
+              _CG_GetPlayerClanName__YA_NW4LocalClientNum_t__W4ClientNum_t__PADH_Z
+                        (uVar1,lVar7,piVar6 + -0x17,5);
+              _I_strncpyz__YAXPADPBDH_Z(piVar6 + -0x2a,local_d0,0x20);
+            }
+          }
+        }
+      }
+      lVar7 = lVar7 + 1;
+      piVar6 = piVar6 + 0x52;
+    } while ((int)lVar7 < 0x12);
+    if (((piVar2[0x2566] != 0) && (piVar2[0x2568] != 0)) && (*(char *)(*piVar2 + 0x6c) != '\0')) {
+      _Session_UpdateQoSPayload__YAXPAUSessionData___Z();
+    }
+  }
+  __restgprlr_20();
+  return;
 }
 
 
 // 823F15A8  ?Party_ShowTruePlayerInfo@@YA_NPAUPartyData_s@@W4ControllerIndex_t@@PBUPartyMember@@@Z  (line unknown)
+// global ui_showSessionMode 841778e4 HighGlobal dvar_t * (4)
 
-void _Party_ShowTruePlayerInfo__YA_NPAUPartyData_s__W4ControllerIndex_t__PBUPartyMember___Z(void)
+void _Party_ShowTruePlayerInfo__YA_NPAUPartyData_s__W4ControllerIndex_t__PBUPartyMember___Z
+               (undefined8 param_1,undefined8 param_2,int param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  int iVar2;
+  char cVar4;
+  undefined8 uVar1;
+  int iVar3;
+  
+  iVar2 = __savegprlr_29();
+  cVar4 = _Live_IsSignedIn__YA_NW4ControllerIndex_t___Z(param_2);
+  if (cVar4 == '\0') {
+    __restgprlr_29(0);
+    return;
+  }
+  cVar4 = _Dvar_GetBool__YA_NPBUdvar_t___Z(ui_showSessionMode);
+  if (cVar4 != '\0') {
+    __restgprlr_29(1);
+    return;
+  }
+  uVar1 = _Live_GetXuid__YA_KW4ControllerIndex_t___Z(param_2);
+  if ((*(byte *)(iVar2 + 0x9638) & 2) != 0) {
+    iVar3 = _PartyClient_FindSubpartyByXUID__YAHPAUPartyData_s___K_Z
+                      (iVar2,*(undefined8 *)(param_3 + 0x38));
+    iVar2 = _PartyClient_FindSubpartyByXUID__YAHPAUPartyData_s___K_Z(iVar2,uVar1);
+    uVar1 = 0;
+    if (iVar2 != iVar3) goto LAB_823f1654;
+  }
+  uVar1 = 1;
+LAB_823f1654:
+  __restgprlr_29(uVar1);
+  return;
 }
 
 
 // 823F1660  ?Party_AddRecentPlayers@@YAXPAUPartyData_s@@W4ControllerIndex_t@@@Z  (line unknown)
 
-void _Party_AddRecentPlayers__YAXPAUPartyData_s__W4ControllerIndex_t___Z(void)
+void _Party_AddRecentPlayers__YAXPAUPartyData_s__W4ControllerIndex_t___Z
+               (undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_26();
+  int iVar2;
+  char cVar4;
+  longlong lVar1;
+  char *pcVar3;
+  longlong lVar5;
+  char *_Str;
+  
+  iVar2 = __savegprlr_26();
+  cVar4 = _Live_IsSignedInToLive__YA_NW4ControllerIndex_t___Z(param_2);
+  if (((cVar4 != '\0') &&
+      (cVar4 = _Live_UserIsGuest__YA_NW4ControllerIndex_t__PAW41__Z(param_2,0), cVar4 == '\0')) &&
+     (cVar4 = _LiveMetPlayer_NeedToUpdateList__YA_NW4ControllerIndex_t___Z(param_2), cVar4 != '\0'))
+  {
+    lVar1 = _Live_GetXuid__YA_KW4ControllerIndex_t___Z(param_2);
+    _Str = (char *)(iVar2 + 0x248);
+    lVar5 = 0x12;
+    do {
+      if (((_Str[-0x40] == '\x03') && (*(longlong *)(_Str + -8) != lVar1)) &&
+         ((*_Str != '\0' &&
+          ((cVar4 = _Party_ShowTruePlayerInfo__YA_NPAUPartyData_s__W4ControllerIndex_t__PBUPartyMember___Z
+                              (iVar2,param_2,_Str + -0x40), cVar4 != '\0' &&
+           (cVar4 = _Friends_IsFriendByID__YA_NW4ControllerIndex_t___K_Z
+                              (param_2,*(undefined8 *)(_Str + -8)), cVar4 == '\0')))))) {
+        pcVar3 = strchr(_Str,0x28);
+        if (pcVar3 == (char *)0x0) {
+          _LiveMetPlayer_UpdateMetPlayerList__YA_NW4ControllerIndex_t__PAUPartyMember___Z
+                    (param_2,_Str + -0x40);
+        }
+      }
+      lVar5 = lVar5 + -1;
+      _Str = _Str + 0x148;
+    } while (lVar5 != 0);
+  }
+  __restgprlr_26();
+  return;
 }
 
 
@@ -2756,8 +5939,34 @@ void _Party_PlaySound__YAXPBD_Z(undefined8 param_1,undefined8 param_2,undefined8
 void _Party_PlaySounds__YAXPAUPartyData_s___Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  uint uVar1;
+  int iVar2;
+  
+  iVar2 = __savegprlr_29();
+  if (*(int *)(iVar2 + 0x95a0) != 0) {
+    if ((*(uint *)(iVar2 + 0xb2e0) & 8) != 0) {
+      _Party_PlaySound__YAXPBD_Z(0xffffffff8203db5c);
+    }
+    uVar1 = *(uint *)(iVar2 + 0xb2e0);
+    if ((uVar1 & 4) != 0) {
+      _Party_PlaySound__YAXPBD_Z(0xffffffff8203db48);
+      *(undefined4 *)(iVar2 + 0xb2e0) = 0;
+      __restgprlr_29();
+      return;
+    }
+    if ((uVar1 & 1) != 0) {
+      _Party_PlaySound__YAXPBD_Z(0xffffffff8203db38);
+      *(undefined4 *)(iVar2 + 0xb2e0) = 0;
+      __restgprlr_29();
+      return;
+    }
+    if ((uVar1 & 2) != 0) {
+      _Party_PlaySound__YAXPBD_Z(0xffffffff8203db28);
+    }
+  }
+  *(undefined4 *)(iVar2 + 0xb2e0) = 0;
+  __restgprlr_29();
+  return;
 }
 
 
@@ -2869,11 +6078,32 @@ undefined4 _Party_IsGameLobbyHost__YAHXZ(void)
 
 // 823F19D8  ?Party_IsTeamAllowed@@YA_NPAUPartyData_s@@W4team_t@@_N@Z  (line unknown)
 
-void _Party_IsTeamAllowed__YA_NPAUPartyData_s__W4team_t___N_Z(void)
+void _Party_IsTeamAllowed__YA_NPAUPartyData_s__W4team_t___N_Z
+               (undefined8 param_1,uint param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined8 in_r0;
+  int iVar1;
+  char cVar2;
+  
+  iVar1 = __savegprlr_29();
+  if ((iVar1 == 0) &&
+     (cVar2 = Assert_MyHandler(0xffffffff82039dd8,0x2216,0,0xffffffff82032cc4,0xffffffff8225c6da),
+     cVar2 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if (*(uint *)(iVar1 + 0x95b4) == 0) {
+    __restgprlr_29(param_2 == 0);
+    return;
+  }
+  if ((((param_3 & 0xff) != 0) ||
+      (cVar2 = _Com_SessionMode_IsMode__YA_NW4eSessionModes___Z(0), cVar2 != '\0')) &&
+     (param_2 == 9)) {
+    __restgprlr_29(0);
+    return;
+  }
+  __restgprlr_29((1 << (param_2 & 0x3f) & *(uint *)(iVar1 + 0x95b4)) != 0);
+  return;
 }
 
 
@@ -2902,17 +6132,15 @@ ulonglong _Party_GetPartyData__YAPAUPartyData_s__XZ(void)
 }
 
 
-// 823F1B38  Party_SetWeAreHost  (line unknown)
+// 823F1B38  ?Party_SetWeAreHost@@YAXPAUPartyData_s@@_N@Z  (line unknown)
 
-/* void __cdecl Party_SetWeAreHost(struct PartyData_s *,bool) */
-
-void Party_SetWeAreHost(PartyData_s *param_1,bool param_2)
+void _Party_SetWeAreHost__YAXPAUPartyData_s___N_Z(int param_1,uint param_2)
 
 {
-  if (*(int *)(param_1 + 0x9598) == (int)param_2) {
+  if (*(uint *)(param_1 + 0x9598) == (param_2 & 0xff)) {
     return;
   }
-  *(uint *)(param_1 + 0x9598) = (int)param_2 + (-(uint)(param_2 == 0) - (param_2 + -1));
+  *(uint *)(param_1 + 0x9598) = (uint)((param_2 & 0xff) != 0);
   _PartyUI_UpdateHost__YAXPAUPartyData_s___Z();
   return;
 }
@@ -2951,11 +6179,39 @@ void _Party_MuteAllPlayers__YAXPAUPartyData_s___Z(int param_1)
 
 // 823F1C28  ?Party_MuteAllPlayersButParty@@YAXPAUPartyData_s@@W4ControllerIndex_t@@@Z  (line unknown)
 
-void _Party_MuteAllPlayersButParty__YAXPAUPartyData_s__W4ControllerIndex_t___Z(void)
+void _Party_MuteAllPlayersButParty__YAXPAUPartyData_s__W4ControllerIndex_t___Z
+               (undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined8 in_r0;
+  int iVar2;
+  char cVar4;
+  undefined8 uVar1;
+  int iVar3;
+  longlong lVar5;
+  int *piVar6;
+  
+  iVar2 = __savegprlr_29();
+  if ((iVar2 == 0) &&
+     (cVar4 = Assert_MyHandler(0xffffffff82039dd8,0x2251,0,0xffffffff82032cc4,0xffffffff8225c6da),
+     cVar4 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if (*(int *)(iVar2 + 0x95a0) != 0) {
+    uVar1 = _Live_GetXuid__YA_KW4ControllerIndex_t___Z(param_2);
+    iVar3 = _PartyClient_FindSubpartyByXUID__YAHPAUPartyData_s___K_Z(iVar2,uVar1);
+    piVar6 = (int *)(iVar2 + 0x224);
+    lVar5 = 0x12;
+    do {
+      if ((2 < *(byte *)(piVar6 + -7)) && (*piVar6 != iVar3)) {
+        _Voice_MuteMemberByXuid__YAX_K_Z(*(undefined8 *)(piVar6 + 7));
+      }
+      lVar5 = lVar5 + -1;
+      piVar6 = piVar6 + 0x52;
+    } while (lVar5 != 0);
+  }
+  __restgprlr_29();
+  return;
 }
 
 
@@ -3053,14 +6309,11 @@ void _Party_SetMaxLocalPlayers__YAXPAUPartyData_s__H_Z(undefined8 param_1,ulongl
 }
 
 
-// 823F1EA8  Party_PushGameLobbyHostNotificationToLUI  (line unknown)
+// 823F1EA8  ?Party_PushGameLobbyHostNotificationToLUI@@YAXXZ  (line unknown)
 // global lui_enabled 8428fb08 HighGlobal dvar_t * (4)
 // global LUI_luaVM 84d40800 HighGlobal lua_State * (4)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* void __cdecl Party_PushGameLobbyHostNotificationToLUI(void) */
-
-void Party_PushGameLobbyHostNotificationToLUI(void)
+void _Party_PushGameLobbyHostNotificationToLUI__YAXXZ(void)
 
 {
   lua_State *plVar1;
@@ -3125,11 +6378,64 @@ char _Party_IsUserRegistered__YA_NPAUPartyData_s__W4ClientNum_t___Z(int param_1,
 
 // 823F2030  ?Party_DispatchInstantMessage@@YA_N_KW4ControllerIndex_t@@PAUmsg_t@@@Z  (line unknown)
 
-void _Party_DispatchInstantMessage__YA_N_KW4ControllerIndex_t__PAUmsg_t___Z(void)
+void _Party_DispatchInstantMessage__YA_N_KW4ControllerIndex_t__PAUmsg_t___Z
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  longlong lVar1;
+  char *pcVar3;
+  PartyData_s *pPVar4;
+  longlong lVar2;
+  PartyData_s *pPVar5;
+  int iVar6;
+  bool bVar7;
+  undefined1 auStack_1030 [4144];
+  
+  lVar1 = __savegprlr_27();
+  bVar7 = false;
+  _MSG_ReadStringLine__YAPADPAUmsg_t__PADI_Z(param_3,auStack_1030,0xffe);
+  _Cmd_TokenizeStringNoEval__YAXPBD_Z(auStack_1030);
+  pcVar3 = (char *)_Cmd_Argv__YAPBDH_Z(0);
+  _Com_Printf__YAXHPBDZZ(0x1c,0xffffffff8203dd10,lVar1,pcVar3);
+  if (*pcVar3 == '0') {
+    pPVar4 = &g_lobbyData;
+  }
+  else {
+    if (*pcVar3 != '1') {
+      _Com_PrintWarning__YAXHPBDZZ(0x1c,0xffffffff8203dcd0,pcVar3,lVar1);
+      _Cmd_EndTokenizedString__YAXXZ();
+      __restgprlr_27(0);
+      return;
+    }
+    pPVar4 = &g_partyData;
+  }
+  if (pPVar4 != (PartyData_s *)0x0) {
+    iVar6 = 0;
+    pPVar5 = pPVar4 + 0x240;
+    do {
+      if ((1 < (byte)pPVar5[-0x38]) && (*(longlong *)pPVar5 == lVar1)) {
+        if (iVar6 != -1) {
+          lVar2 = _Party_HandlePacket__YAHPAUPartyData_s__PBDW4ControllerIndex_t__Unetadr_t__PAUmsg_t___Z
+                            (pPVar4,pcVar3,param_2,*(undefined8 *)(pPVar4 + iVar6 * 0x148 + 0x2a4),
+                             *(undefined8 *)(pPVar4 + iVar6 * 0x148 + 0x2ac),
+                             (ulonglong)*(uint *)(pPVar4 + iVar6 * 0x148 + 0x2b4) << 0x20,param_3);
+          bVar7 = lVar2 != 0;
+          goto LAB_823f2130;
+        }
+        break;
+      }
+      iVar6 = iVar6 + 1;
+      pPVar5 = pPVar5 + 0x148;
+    } while (iVar6 < 0x12);
+    _Com_PrintWarning__YAXHPBDZZ(0x1c,0xffffffff8203dc88,pcVar3,lVar1);
+LAB_823f2130:
+    if (bVar7 == false) {
+      _Com_PrintWarning__YAXHPBDZZ(0x1c,0xffffffff8203dc58,pcVar3,lVar1);
+    }
+  }
+  _Cmd_EndTokenizedString__YAXXZ();
+  __restgprlr_27(bVar7);
+  return;
 }
 
 
@@ -3221,15 +6527,14 @@ longlong _Party_GetLeagueTeamName__YAPBDPAUPartyData_s___Z(longlong param_1)
 }
 
 
-// 823F2340  Party_BroadcastLeagueEmblemChange  (line unknown)
+// 823F2340  ?Party_BroadcastLeagueEmblemChange@@YAXW4ControllerIndex_t@@_K@Z  (line unknown)
 // global DAT_83149c34 83149c34 HighGlobal int (4)
 // global DAT_83149c30 83149c30 HighGlobal int (4)
 // global DAT_8313e36c 8313e36c HighGlobal int (4)
 // global DAT_8313e368 8313e368 HighGlobal int (4)
 
-/* void __cdecl Party_BroadcastLeagueEmblemChange(enum ControllerIndex_t,unsigned __int64) */
-
-void Party_BroadcastLeagueEmblemChange(ControllerIndex_t param_1,__uint64 param_2)
+void _Party_BroadcastLeagueEmblemChange__YAXW4ControllerIndex_t___K_Z
+               (undefined8 param_1,undefined8 param_2)
 
 {
   bool bVar1;
@@ -3273,20 +6578,18 @@ void Party_BroadcastLeagueEmblemChange(ControllerIndex_t param_1,__uint64 param_
 }
 
 
-// 823F2460  Party_CheckProbation  (line unknown)
+// 823F2460  ?Party_CheckProbation@@YA_NPAUPartyData_s@@W4eGameModes@@@Z  (line unknown)
 
-/* bool __cdecl Party_CheckProbation(struct PartyData_s *,enum eGameModes) */
-
-bool Party_CheckProbation(PartyData_s *param_1,eGameModes param_2)
+undefined8 _Party_CheckProbation__YA_NPAUPartyData_s__W4eGameModes___Z(int param_1,int param_2)
 
 {
   undefined8 in_r0;
   char cVar1;
   byte bVar2;
   int iVar3;
-  PartyData_s *pPVar4;
+  byte *pbVar4;
   
-  if ((param_1 == (PartyData_s *)0x0) &&
+  if ((param_1 == 0) &&
      (cVar1 = Assert_MyHandler(0xffffffff82039dd8,0x2393,0,0xffffffff82032cc4,0xffffffff8225c6da),
      cVar1 == '\0')) {
     trapWord(0x1f,in_r0,0x16);
@@ -3296,15 +6599,15 @@ bool Party_CheckProbation(PartyData_s *param_1,eGameModes param_2)
     bVar2 = 2;
   }
   iVar3 = 0;
-  pPVar4 = param_1 + 0x344;
-  while ((pPVar4[-0x13c] != (PartyData_s)0x3 || ((bVar2 & (byte)*pPVar4) == 0))) {
+  pbVar4 = (byte *)(param_1 + 0x344);
+  while ((pbVar4[-0x13c] != 3 || ((bVar2 & *pbVar4) == 0))) {
     iVar3 = iVar3 + 1;
-    pPVar4 = pPVar4 + 0x148;
+    pbVar4 = pbVar4 + 0x148;
     if (0x11 < iVar3) {
-      return false;
+      return 0;
     }
   }
-  return true;
+  return 1;
 }
 
 
@@ -3339,11 +6642,104 @@ void _destroyInstance___bdSingleton_VbdSingletonRegistryImpl____SAXXZ(void)
 
 // 823F25B8  ?Party_PartyMembersMissingMapPack@@YA_NPAUPartyData_s@@HPAH1_N@Z  (line unknown)
 
-void _Party_PartyMembersMissingMapPack__YA_NPAUPartyData_s__HPAH1_N_Z(void)
+void _Party_PartyMembersMissingMapPack__YA_NPAUPartyData_s__HPAH1_N_Z
+               (undefined8 param_1,undefined8 param_2,ulonglong param_3,ulonglong param_4,
+               ulonglong param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_25();
+  undefined8 in_r0;
+  int iVar2;
+  char cVar4;
+  longlong lVar1;
+  int iVar3;
+  byte *pbVar5;
+  longlong *plVar6;
+  int iVar7;
+  longlong lVar8;
+  
+  iVar2 = __savegprlr_25();
+  if (iVar2 == 0) {
+    cVar4 = Assert_MyHandler(0xffffffff82039dd8,0x285,0,0xffffffff82032cc4,0xffffffff8225c6da);
+    if (cVar4 == '\0') {
+      trapWord(0x1f,in_r0,0x16);
+    }
+  }
+  if ((param_3 & 0xffffffff) == 0) {
+    cVar4 = Assert_MyHandler(0xffffffff82039dd8,0x286,0,0xffffffff8203dd54,0xffffffff8225c6da);
+    if (cVar4 == '\0') {
+      trapWord(0x1f,in_r0,0x16);
+    }
+  }
+  if (((param_4 & 0xffffffff) == 0) &&
+     (cVar4 = Assert_MyHandler(0xffffffff82039dd8,0x287,0,0xffffffff8203dd44,0xffffffff8225c6da),
+     cVar4 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  iVar3 = 0;
+  iVar7 = 0;
+  pbVar5 = (byte *)(iVar2 + 0x350);
+  do {
+    if (2 < pbVar5[-0x148]) {
+      iVar3 = iVar3 + 1;
+      if (1 < iVar3) goto LAB_823f2744;
+    }
+    if (2 < *pbVar5) {
+      iVar3 = iVar3 + 1;
+      if (1 < iVar3) goto LAB_823f2744;
+    }
+    if (2 < pbVar5[0x148]) {
+      iVar3 = iVar3 + 1;
+      if (1 < iVar3) goto LAB_823f2744;
+    }
+    if (2 < pbVar5[0x290]) {
+      iVar3 = iVar3 + 1;
+      if (1 < iVar3) goto LAB_823f2744;
+    }
+    if (2 < pbVar5[0x3d8]) {
+      iVar3 = iVar3 + 1;
+      if (1 < iVar3) goto LAB_823f2744;
+    }
+    if (2 < pbVar5[0x520]) {
+      iVar3 = iVar3 + 1;
+      if (1 < iVar3) goto LAB_823f2744;
+    }
+    iVar7 = iVar7 + 6;
+    pbVar5 = pbVar5 + 0x7b0;
+  } while (iVar7 < 0x12);
+  if ((1 < iVar3) || ((param_5 & 0xff) == 0)) {
+LAB_823f2744:
+    _Com_ControllerIndexes_GetPrimary__YA_AW4ControllerIndex_t__XZ();
+    lVar1 = _Live_GetXuid__YA_KW4ControllerIndex_t___Z();
+    lVar8 = 0;
+    plVar6 = (longlong *)(iVar2 + 0x240);
+    do {
+      if ((1 < *(byte *)(plVar6 + -7)) && (*plVar6 == lVar1)) {
+        iVar7 = (int)lVar8;
+        if ((iVar7 < 0) ||
+           (iVar3 = _Party_MemberMissingMapPacks__YAHPBUPartyData_s__HHPAH_Z
+                              (iVar2,lVar8,param_2,param_4), iVar3 == 0)) goto LAB_823f2780;
+        goto LAB_823f27e8;
+      }
+      lVar8 = lVar8 + 1;
+      plVar6 = plVar6 + 0x29;
+    } while ((int)lVar8 < 0x12);
+    iVar7 = -1;
+LAB_823f2780:
+    lVar8 = 0;
+    do {
+      if (((int)lVar8 != iVar7) &&
+         (iVar3 = _Party_MemberMissingMapPacks__YAHPBUPartyData_s__HHPAH_Z
+                            (iVar2,lVar8,param_2,param_4), iVar3 != 0)) {
+LAB_823f27e8:
+        *(undefined4 *)param_3 = (int)lVar8;
+        __restgprlr_25(1);
+        return;
+      }
+      lVar8 = lVar8 + 1;
+    } while ((int)lVar8 < 0x12);
+  }
+  __restgprlr_25(0);
+  return;
 }
 
 
@@ -3352,8 +6748,33 @@ void _Party_PartyMembersMissingMapPack__YA_NPAUPartyData_s__HPAH1_N_Z(void)
 void _Party_MissingMapPackPlayerName__YAPBDXZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  undefined8 in_r0;
+  undefined8 uVar1;
+  char cVar2;
+  uint local_30;
+  undefined1 auStack_2c [44];
+  
   __savegprlr_29();
+  uVar1 = _Live_GetPartyTotalMapPackFlags__YAHPAUPartyData_s___Z(0xffffffff83134dc8);
+  cVar2 = _Party_PartyMembersMissingMapPack__YA_NPAUPartyData_s__HPAH1_N_Z
+                    (0xffffffff83134dc8,uVar1,&local_30,auStack_2c,1);
+  if (cVar2 == '\0') {
+    __restgprlr_29(0xffffffff8225c6da);
+    return;
+  }
+  if ((0x11 < local_30) &&
+     (cVar2 = Assert_MyHandler(0xffffffff82039dd8,0x2b8,0,0xffffffff8203ddb0,0xffffffff8203ddd8,
+                               local_30,0x12), cVar2 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if (((byte)(&DAT_83134fd0)[local_30 * 0x148] < 3) &&
+     (cVar2 = Assert_MyHandler(0xffffffff82039dd8,0x2b9,0,0xffffffff8203dd68,0xffffffff8225c6da),
+     cVar2 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  _PartyUI_MemberNameWithClan__YAPBDPAUPartyMember___Z(&DAT_83134fd0 + local_30 * 0x148);
+  __restgprlr_29();
+  return;
 }
 
 
@@ -3394,37 +6815,152 @@ void _Party_IsAnyMemberMissingMapPack__YA_NXZ(void)
 }
 
 
-// 823F29C0  PartyClient_RemovePartyMember  (line unknown)
+// 823F29C0  ?PartyClient_RemovePartyMember@@YAXPAUPartyData_s@@W4ClientNum_t@@@Z  (line unknown)
 
-/* void __cdecl PartyClient_RemovePartyMember(struct PartyData_s *,enum ClientNum_t) */
-
-void PartyClient_RemovePartyMember(PartyData_s *param_1,ClientNum_t param_2)
+void _PartyClient_RemovePartyMember__YAXPAUPartyData_s__W4ClientNum_t___Z
+               (undefined8 param_1,longlong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28(param_1,param_2);
+  undefined4 *puVar1;
+  int iVar2;
+  undefined8 in_r0;
+  longlong lVar3;
+  char cVar4;
+  undefined8 uVar5;
+  longlong lVar6;
+  undefined1 *puVar7;
+  
+  lVar3 = __savegprlr_28();
+  if (((int)param_2 < 0) &&
+     (cVar4 = Assert_MyHandler(0xffffffff82039dd8,1000,0,0xffffffff8203de68,0xffffffff8203a1f8,
+                               param_2), cVar4 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  lVar6 = param_2 * 0x148 + lVar3;
+  iVar2 = (int)lVar6;
+  puVar7 = (undefined1 *)(iVar2 + 0x208);
+  if (2 < *(byte *)(iVar2 + 0x208)) {
+    puVar1 = (undefined4 *)lVar3;
+    if (puVar1[0x2577] == 0) {
+      uVar5 = 0xffffffff8203de60;
+    }
+    else {
+      uVar5 = 0xffffffff8203de58;
+    }
+    _Com_Printf__YAXHPBDZZ(0xb,0xffffffff8203de18,lVar6 + 0x248,uVar5);
+    _Session_UnregisterRemotePlayer__YAXPAUSessionData__W4ClientNum_t___Z(*puVar1,param_2);
+    if (puVar1[1] != 0) {
+      _Session_UnregisterRemotePlayer__YAXPAUSessionData__W4ClientNum_t___Z(puVar1[1],param_2);
+    }
+    if ((puVar1[0x258f] != 0) && (cVar4 = _Party_AreWeHost__YA_NPAUPartyData_s___Z(), cVar4 != '\0')
+       ) {
+      _PartyHost_RemovePlayer__YAXPAUPartyData_s__W4ClientNum_t___NPBD_Z
+                (puVar1[0x258f],param_2,0,0xffffffff8225c6da);
+    }
+    puVar1[0x2cb8] = puVar1[0x2cb8] | 2;
+    *puVar7 = 0;
+    __restgprlr_28();
+    return;
+  }
+  *puVar7 = 0;
+  __restgprlr_28();
+  return;
 }
 
 
 // 823F2AF8  ?PartyClient_RemoveAllPartyMembersAtSlotAddress@@YAXPAUPartyData_s@@W4ClientNum_t@@@Z  (line unknown)
 
-void _PartyClient_RemoveAllPartyMembersAtSlotAddress__YAXPAUPartyData_s__W4ClientNum_t___Z(void)
+void _PartyClient_RemoveAllPartyMembersAtSlotAddress__YAXPAUPartyData_s__W4ClientNum_t___Z
+               (undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_26();
+  undefined8 *puVar1;
+  undefined8 in_r0;
+  longlong lVar2;
+  char cVar4;
+  int iVar3;
+  longlong lVar5;
+  longlong lVar6;
+  undefined4 *puVar7;
+  longlong lVar8;
+  undefined4 uStack_54;
+  undefined8 local_50;
+  undefined8 local_48;
+  uint local_40;
+  
+  lVar2 = __savegprlr_26();
+  if ((((int)param_2 < 0) || (0x12 < (param_2 & 0xffffffff))) &&
+     (cVar4 = Assert_MyHandler(0xffffffff82039dd8,0x402,0,0xffffffff8203a1a0,0xffffffff8203a1f8,
+                               param_2), cVar4 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  lVar6 = param_2 * 0x148 + lVar2;
+  puVar7 = &uStack_54;
+  lVar5 = lVar6 + 0x2a0;
+  lVar8 = 5;
+  do {
+    lVar5 = lVar5 + 4;
+    puVar7 = puVar7 + 1;
+    *puVar7 = *(undefined4 *)lVar5;
+    lVar8 = lVar8 + -1;
+  } while (lVar8 != 0);
+  if (*(char *)((int)lVar6 + 0x208) != '\0') {
+    lVar5 = 0;
+    lVar6 = lVar2 + 0x2a4;
+    do {
+      puVar1 = (undefined8 *)lVar6;
+      if ((2 < *(byte *)((int)puVar1 + -0x9c)) &&
+         (iVar3 = _NET_CompareIPAdr__YAHUnetadr_t__0_Z
+                            (local_50,local_48,(ulonglong)local_40 << 0x20,*puVar1,puVar1[1],
+                             (ulonglong)*(uint *)(puVar1 + 2) << 0x20), iVar3 != 0)) {
+        _PartyClient_RemovePartyMember__YAXPAUPartyData_s__W4ClientNum_t___Z(lVar2,lVar5);
+      }
+      lVar5 = lVar5 + 1;
+      lVar6 = lVar6 + 0x148;
+    } while ((int)lVar5 < 0x12);
+  }
+  __restgprlr_26();
+  return;
 }
 
 
-// 823F2BF8  Party_ReRegisterAllPlayersVoice  (line unknown)
+// 823F2BF8  ?Party_ReRegisterAllPlayersVoice@@YAXPAUPartyData_s@@W4ControllerIndex_t@@@Z  (line unknown)
 
-/* void __cdecl Party_ReRegisterAllPlayersVoice(struct PartyData_s *,enum ControllerIndex_t) */
-
-void Party_ReRegisterAllPlayersVoice(PartyData_s *param_1,ControllerIndex_t param_2)
+void _Party_ReRegisterAllPlayersVoice__YAXPAUPartyData_s__W4ControllerIndex_t___Z
+               (undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28(param_1,param_2);
+  bool bVar1;
+  undefined4 *puVar2;
+  char cVar3;
+  longlong lVar4;
+  byte *pbVar5;
+  
+  puVar2 = (undefined4 *)__savegprlr_28();
+  _Com_Printf__YAXHPBDZZ(0xb,0xffffffff8203deb8);
+  cVar3 = _Com_SessionMode_IsOnlineGame__YA_NXZ();
+  if (cVar3 != '\0') {
+    cVar3 = _IsServerRunning__YA_NXZ();
+    if (cVar3 == '\0') {
+      if ((puVar2[0x2569] != 1) || (bVar1 = true, puVar2[0x2568] == 0)) {
+        bVar1 = false;
+      }
+      if (!bVar1) goto LAB_823f2cb8;
+    }
+    lVar4 = 0;
+    pbVar5 = (byte *)(puVar2 + 0x82);
+    do {
+      if ((*pbVar5 != 4) && (2 < *pbVar5)) {
+        _Voice_RegisterRemotePlayer__YA_NW4ControllerIndex_t__PAUSessionData___KW4ClientNum_t___Z
+                  (param_2,*puVar2,*(undefined8 *)(pbVar5 + 0x38),lVar4);
+      }
+      lVar4 = lVar4 + 1;
+      pbVar5 = pbVar5 + 0x148;
+    } while ((int)lVar4 < 0x12);
+  }
+LAB_823f2cb8:
+  __restgprlr_28();
+  return;
 }
 
 
@@ -3461,31 +6997,169 @@ void _Party_ReAddAllPlayers__YAXPAUPartyData_s___Z(int param_1)
 
 // 823F2D80  ?PartyClient_DisconnectLocalPlayerFromHost@@YAXPAUPartyData_s@@W4ControllerIndex_t@@@Z  (line unknown)
 
-void _PartyClient_DisconnectLocalPlayerFromHost__YAXPAUPartyData_s__W4ControllerIndex_t___Z(void)
+void _PartyClient_DisconnectLocalPlayerFromHost__YAXPAUPartyData_s__W4ControllerIndex_t___Z
+               (undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  undefined8 in_r0;
+  int iVar3;
+  char cVar5;
+  undefined8 uVar1;
+  undefined8 uVar2;
+  ControllerIndex_t CVar4;
+  undefined4 *puVar6;
+  undefined4 *puVar7;
+  __uint64 *p_Var8;
+  longlong lVar9;
+  undefined4 uStack_44;
+  undefined8 local_40;
+  undefined8 local_38;
+  uint local_30;
+  
+  iVar3 = __savegprlr_28();
+  if ((*(int *)(iVar3 + 0x95a0) == 0) &&
+     (cVar5 = Assert_MyHandler(0xffffffff82039dd8,0x5a2,0,0xffffffff8203aae8,0xffffffff8225c6da),
+     cVar5 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  puVar6 = &uStack_44;
+  puVar7 = (undefined4 *)(iVar3 + 0x942c);
+  lVar9 = 5;
+  do {
+    puVar7 = puVar7 + 1;
+    puVar6 = puVar6 + 1;
+    *puVar6 = *puVar7;
+    lVar9 = lVar9 + -1;
+  } while (lVar9 != 0);
+  uVar1 = _va__YAPADPBDZZ(0xffffffff8203df1c,*(undefined4 *)(iVar3 + 0x95dc));
+  uVar2 = _Com_ControllerIndex_GetNetworkID__YA_AW4netsrc_t__W4ControllerIndex_t___Z(param_2);
+  _NET_OutOfBandPrint__YA_NW4netsrc_t__Unetadr_t__PBD_Z
+            (uVar2,local_40,local_38,(ulonglong)local_30 << 0x20,uVar1);
+  _Voice_DisableMic__YA_NW4ControllerIndex_t___Z(param_2);
+  lVar9 = 0;
+  p_Var8 = (__uint64 *)(iVar3 + 0x240);
+  do {
+    if (2 < *(byte *)(p_Var8 + -7)) {
+      cVar5 = _Live_XUIDIsLocalPlayer__YA_N_K_Z(*p_Var8);
+      if (cVar5 != '\0') {
+        CVar4 = Live_GetControllerFromXuid(*p_Var8);
+        if (CVar4 == (ControllerIndex_t)param_2) {
+          _PartyClient_RemovePartyMember__YAXPAUPartyData_s__W4ClientNum_t___Z(iVar3,lVar9);
+          __restgprlr_28();
+          return;
+        }
+      }
+    }
+    lVar9 = lVar9 + 1;
+    p_Var8 = p_Var8 + 0x29;
+  } while ((int)lVar9 < 0x12);
+  __restgprlr_28();
+  return;
 }
 
 
 // 823F2EA8  ?PartyClient_ProposeNewGamestate@@YAXPAUPartyData_s@@W4ControllerIndex_t@@@Z  (line unknown)
+// global ui_gametype 84177990 HighGlobal dvar_t * (4)
+// global ui_mapname 84177894 HighGlobal dvar_t * (4)
 
-void _PartyClient_ProposeNewGamestate__YAXPAUPartyData_s__W4ControllerIndex_t___Z(void)
+void _PartyClient_ProposeNewGamestate__YAXPAUPartyData_s__W4ControllerIndex_t___Z
+               (undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined8 in_r0;
+  int iVar3;
+  char cVar5;
+  int iVar4;
+  undefined8 uVar1;
+  undefined8 uVar2;
+  undefined4 *puVar6;
+  undefined4 *puVar7;
+  longlong lVar8;
+  undefined4 uStack_44;
+  undefined8 local_40;
+  undefined8 local_38;
+  uint local_30;
+  
+  iVar3 = __savegprlr_29();
+  cVar5 = _Party_AreWeHost__YA_NPAUPartyData_s___Z();
+  if ((cVar5 != '\0') &&
+     (cVar5 = Assert_MyHandler(0xffffffff82039dd8,0x6ab,0,0xffffffff8203df30,0xffffffff82002960,
+                               0xffffffff8203df50), cVar5 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  iVar4 = _Live_GetTier__YA_AW4EUserTier__W4ControllerIndex_t___Z(param_2);
+  if (iVar4 == 1) {
+    puVar6 = &uStack_44;
+    puVar7 = (undefined4 *)(iVar3 + 0x94a4);
+    lVar8 = 5;
+    do {
+      puVar7 = puVar7 + 1;
+      puVar6 = puVar6 + 1;
+      *puVar6 = *puVar7;
+      lVar8 = lVar8 + -1;
+    } while (lVar8 != 0);
+    uVar1 = _Dvar_GetString__YAPBDPBUdvar_t___Z(ui_gametype);
+    uVar2 = _Dvar_GetString__YAPBDPBUdvar_t___Z(ui_mapname);
+    uVar1 = _va__YAPADPBDZZ(0xffffffff8203df24,*(undefined4 *)(iVar3 + 0x95dc),uVar2,uVar1);
+    uVar2 = _Com_ControllerIndex_GetNetworkID__YA_AW4netsrc_t__W4ControllerIndex_t___Z(param_2);
+    _NET_OutOfBandPrint__YA_NW4netsrc_t__Unetadr_t__PBD_Z
+              (uVar2,local_40,local_38,(ulonglong)local_30 << 0x20,uVar1);
+  }
+  __restgprlr_29();
+  return;
 }
 
 
 // 823F2FA8  ?PartyClient_ProposeKick@@YAXPAUPartyData_s@@W4ControllerIndex_t@@W4ClientNum_t@@@Z  (line unknown)
 
-void _PartyClient_ProposeKick__YAXPAUPartyData_s__W4ControllerIndex_t__W4ClientNum_t___Z(void)
+void _PartyClient_ProposeKick__YAXPAUPartyData_s__W4ControllerIndex_t__W4ClientNum_t___Z
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  undefined8 in_r0;
+  int iVar3;
+  char cVar5;
+  int iVar4;
+  undefined8 uVar1;
+  undefined8 uVar2;
+  undefined4 *puVar6;
+  undefined4 *puVar7;
+  longlong lVar8;
+  undefined4 uStack_44;
+  undefined8 local_40;
+  undefined8 local_38;
+  uint local_30;
+  
+  iVar3 = __savegprlr_28();
+  cVar5 = _Party_AreWeHost__YA_NPAUPartyData_s___Z();
+  if ((cVar5 != '\0') &&
+     (cVar5 = Assert_MyHandler(0xffffffff82039dd8,0x6bc,0,0xffffffff8203df30,0xffffffff82002960,
+                               0xffffffff8203df50), cVar5 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if (((int)param_3 < 0) &&
+     (cVar5 = Assert_MyHandler(0xffffffff82039dd8,0x6bd,0,0xffffffff8203dfac,0xffffffff8225c6da),
+     cVar5 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  iVar4 = _Live_GetTier__YA_AW4EUserTier__W4ControllerIndex_t___Z(param_2);
+  if (iVar4 == 1) {
+    puVar6 = &uStack_44;
+    puVar7 = (undefined4 *)(iVar3 + 0x94a4);
+    lVar8 = 5;
+    do {
+      puVar7 = puVar7 + 1;
+      puVar6 = puVar6 + 1;
+      *puVar6 = *puVar7;
+      lVar8 = lVar8 + -1;
+    } while (lVar8 != 0);
+    uVar1 = _va__YAPADPBDZZ(0xffffffff8203dfa0,*(undefined4 *)(iVar3 + 0x95dc),param_3);
+    uVar2 = _Com_ControllerIndex_GetNetworkID__YA_AW4netsrc_t__W4ControllerIndex_t___Z(param_2);
+    _NET_OutOfBandPrint__YA_NW4netsrc_t__Unetadr_t__PBD_Z
+              (uVar2,local_40,local_38,(ulonglong)local_30 << 0x20,uVar1);
+  }
+  __restgprlr_28();
+  return;
 }
 
 
@@ -3544,100 +7218,393 @@ void _PartyClient_HandleLocalJoinFailed__YAXPAUPartyData_s__W4ControllerIndex_t_
 }
 
 
-// 823F3210  PartyClient_RequestLocalJoin  (line unknown)
+// 823F3210  ?PartyClient_RequestLocalJoin@@YAXPAUPartyData_s@@HW4ControllerIndex_t@@@Z  (line unknown)
 
-/* void __cdecl PartyClient_RequestLocalJoin(struct PartyData_s *,int,enum ControllerIndex_t) */
-
-void PartyClient_RequestLocalJoin(PartyData_s *param_1,int param_2,ControllerIndex_t param_3)
+void _PartyClient_RequestLocalJoin__YAXPAUPartyData_s__HW4ControllerIndex_t___Z
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27(param_1,param_2,param_3);
+  undefined8 in_r0;
+  int iVar2;
+  undefined8 uVar1;
+  char cVar3;
+  undefined4 *puVar4;
+  undefined4 *puVar5;
+  longlong lVar6;
+  undefined1 auStack_1f0 [12];
+  undefined4 uStack_1e4;
+  undefined8 local_1e0;
+  undefined8 local_1d8;
+  uint local_1d0;
+  undefined1 auStack_1c0 [8];
+  undefined4 local_1b8;
+  int local_1ac;
+  int local_1a0;
+  undefined1 auStack_180 [384];
+  
+  iVar2 = __savegprlr_27();
+  __0LargeLocal__QAA_H_Z(auStack_1f0,0x10000);
+  uVar1 = _GetBuf_LargeLocal__QAAPAXXZ(auStack_1f0);
+  cVar3 = _Com_LocalClients_NoneBeingUsed__YA_NXZ();
+  if (cVar3 != '\0') {
+    cVar3 = Assert_MyHandler(0xffffffff82039dd8,0x97c,0,0xffffffff8203e144,0xffffffff8225c6da);
+    if (cVar3 == '\0') {
+      trapWord(0x1f,in_r0,0x16);
+    }
+  }
+  _Com_Printf__YAXHPBDZZ(0xb,0xffffffff8203e11c);
+  _MSG_Init__YAXPAUmsg_t__PAEH_Z(auStack_1c0,uVar1,0x10000);
+  if (local_1ac != 0) {
+    cVar3 = Assert_MyHandler(0xffffffff82039dd8,0x982,0,0xffffffff8203e104,0xffffffff8225c6da);
+    if (cVar3 == '\0') {
+      trapWord(0x1f,in_r0,0x16);
+    }
+  }
+  if ((local_1a0 != 0) &&
+     (cVar3 = Assert_MyHandler(0xffffffff82039dd8,0x983,0,0xffffffff8203e0f0,0xffffffff8225c6da),
+     cVar3 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  uVar1 = _va__YAPADPBDZZ(0xffffffff8203e0e4,*(undefined4 *)(iVar2 + 0x95dc));
+  _MSG_WriteString__YAXPAUmsg_t__PBD_Z(auStack_1c0,uVar1);
+  XMemSet(auStack_180,0,0x148);
+  _Party_UpdateLocalClient__YAXPAUPartyData_s__W4ControllerIndex_t__HPAUPartyMember___Z
+            (iVar2,param_3,0,auStack_180);
+  _Party_WriteMember__YA_NPAUPartyMember__PAUmsg_t___Z(auStack_180,auStack_1c0);
+  puVar4 = &uStack_1e4;
+  puVar5 = (undefined4 *)(iVar2 + 0x942c);
+  lVar6 = 5;
+  do {
+    puVar5 = puVar5 + 1;
+    puVar4 = puVar4 + 1;
+    *puVar4 = *puVar5;
+    lVar6 = lVar6 + -1;
+  } while (lVar6 != 0);
+  uVar1 = _Com_ControllerIndex_GetNetworkID__YA_AW4netsrc_t__W4ControllerIndex_t___Z(param_3);
+  _NET_OutOfBandData__YA_NW4netsrc_t__Unetadr_t__PBEH_Z
+            (uVar1,local_1e0,local_1d8,(ulonglong)local_1d0 << 0x20,local_1b8,local_1ac);
+  __1LargeLocal__QAA_XZ(auStack_1f0);
+  __restgprlr_27();
+  return;
 }
 
 
 // 823F33D0  ?Party_ShouldCreateLobby@@YA_NPAUPartyData_s@@W4ControllerIndex_t@@PAH@Z  (line unknown)
+// global party_dedicatedOnly 8314ba14 HighGlobal dvar_t * (4)
+// global party_maxplayers 8314015c HighGlobal dvar_t * (4)
 
-void _Party_ShouldCreateLobby__YA_NPAUPartyData_s__W4ControllerIndex_t__PAH_Z(void)
+void _Party_ShouldCreateLobby__YA_NPAUPartyData_s__W4ControllerIndex_t__PAH_Z
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  int iVar2;
+  char cVar3;
+  undefined8 uVar1;
+  undefined4 *puVar4;
+  
+  iVar2 = __savegprlr_29();
+  puVar4 = (undefined4 *)param_3;
+  *puVar4 = 0;
+  cVar3 = _Live_BandwidthTestInProgress__YA_NXZ();
+  if (cVar3 != '\0') {
+    *puVar4 = 1;
+    __restgprlr_29(0);
+    return;
+  }
+  iVar2 = *(int *)(iVar2 + 0x963c);
+  if ((iVar2 != 0) && (*(int *)(iVar2 + 0x95a0) != 0)) {
+    if (*(int *)(iVar2 + 0x9598) == 0) {
+      *puVar4 = 2;
+      __restgprlr_29(0);
+      return;
+    }
+  }
+  cVar3 = _Dvar_GetBool__YA_NPBUdvar_t___Z(party_dedicatedOnly);
+  if (cVar3 != '\0') {
+    *puVar4 = 3;
+    __restgprlr_29(0);
+    return;
+  }
+  cVar3 = _WebMRTEnc_IsEnabled__YA_NXZ();
+  if (cVar3 != '\0') {
+    *puVar4 = 9;
+    __restgprlr_29(0);
+    return;
+  }
+  cVar3 = _LiveAntiCheat_FeatureIsBanned__YA_NH_Z(0xc);
+  if (cVar3 != '\0') {
+    *puVar4 = 10;
+    __restgprlr_29(0);
+    return;
+  }
+  uVar1 = _Dvar_GetInt__YAHPBUdvar_t___Z(party_maxplayers);
+  cVar3 = _Live_CanHostServer__YA_NW4ControllerIndex_t__HPAH_Z(param_2,uVar1,param_3);
+  __restgprlr_29(cVar3 != '\0');
+  return;
 }
 
 
 // 823F3510  ?PartyClient_JoinLocalClientsToParty_Internal@@YAXPAUPartyData_s@@Unetadr_t@@I_N@Z  (line unknown)
 
-void _PartyClient_JoinLocalClientsToParty_Internal__YAXPAUPartyData_s__Unetadr_t__I_N_Z(void)
+void _PartyClient_JoinLocalClientsToParty_Internal__YAXPAUPartyData_s__Unetadr_t__I_N_Z
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,ulonglong param_4,
+               undefined4 param_5,char param_6)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_14();
+  int iVar1;
+  undefined8 in_r0;
+  int iVar4;
+  char cVar6;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  undefined4 uVar5;
+  char cStack00000020;
+  char cStack00000021;
+  char cStack00000022;
+  char cStack00000023;
+  int iStack00000028;
+  int local_230;
+  undefined1 auStack_228 [8];
+  undefined1 auStack_220 [8];
+  undefined4 local_218;
+  int local_20c;
+  int local_200;
+  undefined1 auStack_1e0 [480];
+  
+  iVar4 = __savegprlr_14();
+  local_230 = 0;
+  iStack00000028 = (int)((ulonglong)param_3 >> 0x20);
+  do {
+    cVar6 = _Com_LocalClient_IsBeingUsed__YA_NW4LocalClientNum_t___Z(local_230);
+    if (cVar6 != '\0') {
+      uVar2 = _Com_LocalClient_GetControllerIndex__YA_AW4ControllerIndex_t__W4LocalClientNum_t___Z
+                        (local_230);
+      if (((int)uVar2 == -1) &&
+         (cVar6 = Assert_MyHandler(0xffffffff82039dd8,0xa74,0,0xffffffff820023a4,0xffffffff8225c6da)
+         , cVar6 == '\0')) {
+        trapWord(0x1f,in_r0,0x16);
+      }
+      cVar6 = _Live_UserIsGuest__YA_NW4ControllerIndex_t__PAW41__Z(uVar2,0);
+      if (param_6 == cVar6) {
+        __0LargeLocal__QAA_H_Z(auStack_228,0x10000);
+        uVar3 = _GetBuf_LargeLocal__QAAPAXXZ(auStack_228);
+        cVar6 = _Com_LocalClients_NoneBeingUsed__YA_NXZ();
+        if ((cVar6 != '\0') &&
+           (cVar6 = Assert_MyHandler(0xffffffff82039dd8,0xa4e,0,0xffffffff8203e144,
+                                     0xffffffff8225c6da), cVar6 == '\0')) {
+          trapWord(0x1f,in_r0,0x16);
+        }
+        _Com_Printf__YAXHPBDZZ(0xb,0xffffffff8203e1e0);
+        *(undefined1 *)(iVar4 + 0xb2dc) = 0;
+        uVar5 = _Sys_Milliseconds__YAHXZ();
+        *(undefined4 *)(iVar4 + 0x9428) = uVar5;
+        _MSG_Init__YAXPAUmsg_t__PAEH_Z(auStack_220,uVar3,0x10000);
+        if ((local_20c != 0) &&
+           (cVar6 = Assert_MyHandler(0xffffffff82039dd8,0xa57,0,0xffffffff8203e104,
+                                     0xffffffff8225c6da), cVar6 == '\0')) {
+          trapWord(0x1f,in_r0,0x16);
+        }
+        if ((local_200 != 0) &&
+           (cVar6 = Assert_MyHandler(0xffffffff82039dd8,0xa58,0,0xffffffff8203e0f0,
+                                     0xffffffff8225c6da), cVar6 == '\0')) {
+          trapWord(0x1f,in_r0,0x16);
+        }
+        uVar3 = _va__YAPADPBDZZ(0xffffffff8203e1d0,*(undefined4 *)(iVar4 + 0x95dc),param_5);
+        _MSG_WriteString__YAXPAUmsg_t__PBD_Z(auStack_220,uVar3);
+        XMemSet(auStack_1e0,0,0x148);
+        _Party_UpdateLocalClient__YAXPAUPartyData_s__W4ControllerIndex_t__HPAUPartyMember___Z
+                  (iVar4,uVar2,0,auStack_1e0);
+        _Party_WriteMember__YA_NPAUPartyMember__PAUmsg_t___Z(auStack_1e0,auStack_220);
+        uVar5 = _Sys_Milliseconds__YAHXZ();
+        *(undefined4 *)(iVar4 + 0x9504) = uVar5;
+        *(undefined1 *)(iVar4 + 0x9514) = 1;
+        _Party_AddSessionToRecentSessionsList__YAXABUXNKID___Z(iVar4 + 0x94bc);
+        if ((iStack00000028 != 4) &&
+           (cVar6 = Assert_MyHandler(0xffffffff82039dd8,0xa64,0,0xffffffff8203e1b8,
+                                     0xffffffff8225c6da), cVar6 == '\0')) {
+          trapWord(0x1f,in_r0,0x16);
+        }
+        cStack00000020 = (char)((ulonglong)param_2 >> 0x38);
+        if ((((cStack00000020 == '\x7f') &&
+             (cStack00000021 = (char)((ulonglong)param_2 >> 0x30), cStack00000021 == '\0')) &&
+            (cStack00000022 = (char)((ulonglong)param_2 >> 0x28), cStack00000022 == '\0')) &&
+           ((cStack00000023 = (char)((ulonglong)param_2 >> 0x20), cStack00000023 == '\x01' &&
+            (cVar6 = Assert_MyHandler(0xffffffff82039dd8,0xa65,0,0xffffffff8203e168,
+                                      0xffffffff8225c6da), cVar6 == '\0')))) {
+          trapWord(0x1f,in_r0,0x16);
+        }
+        iVar1 = local_20c;
+        uVar5 = local_218;
+        uVar2 = _Com_ControllerIndex_GetNetworkID__YA_AW4netsrc_t__W4ControllerIndex_t___Z(uVar2);
+        _NET_OutOfBandData__YA_NW4netsrc_t__Unetadr_t__PBEH_Z
+                  (uVar2,param_2,param_3,param_4 & 0xffffffff00000000,uVar5,iVar1);
+        __1LargeLocal__QAA_XZ(auStack_228);
+      }
+    }
+    local_230 = local_230 + 1;
+  } while (local_230 < 4);
+  __restgprlr_14();
+  return;
 }
 
 
 // 823F3850  ?PartyClient_JoinLocalClientsToParty@@YAXPAUPartyData_s@@Unetadr_t@@I@Z  (line unknown)
 
-void _PartyClient_JoinLocalClientsToParty__YAXPAUPartyData_s__Unetadr_t__I_Z(void)
+void _PartyClient_JoinLocalClientsToParty__YAXPAUPartyData_s__Unetadr_t__I_Z
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,ulonglong param_4,
+               undefined8 param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  undefined8 uVar1;
+  
+  uVar1 = __savegprlr_27();
+  _PartyClient_JoinLocalClientsToParty_Internal__YAXPAUPartyData_s__Unetadr_t__I_N_Z();
+  _PartyClient_JoinLocalClientsToParty_Internal__YAXPAUPartyData_s__Unetadr_t__I_N_Z
+            (uVar1,param_2,param_3,param_4 & 0xffffffff00000000,param_5,1);
+  __restgprlr_27();
+  return;
 }
 
 
-// 823F38A8  Party_IsChangeTeamAllowed  (line unknown)
+// 823F38A8  ?Party_IsChangeTeamAllowed@@YA_NPAUPartyData_s@@W4team_t@@_N@Z  (line unknown)
 
-/* bool __cdecl Party_IsChangeTeamAllowed(struct PartyData_s *,enum team_t,bool) */
-
-bool Party_IsChangeTeamAllowed(PartyData_s *param_1,team_t param_2,bool param_3)
+void _Party_IsChangeTeamAllowed__YA_NPAUPartyData_s__W4team_t___N_Z
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29(param_1,param_2,param_3);
+  int iVar1;
+  int iVar2;
+  
+  iVar1 = __savegprlr_29();
+  iVar2 = _Com_GametypeSettings_GetUInt__YAIW4GameTypeSettingsType___Z(3);
+  if (iVar2 == 0) {
+    if ((*(byte *)(iVar1 + 0x9638) & 0xfc) != 0x10) {
+      _Party_IsTeamAllowed__YA_NPAUPartyData_s__W4team_t___N_Z(iVar1,param_2,param_3);
+      __restgprlr_29();
+      return;
+    }
+  }
+  else {
+    iVar1 = _Com_GametypeSettings_GetUInt__YAIW4GameTypeSettingsType___Z(2);
+    if ((iVar1 == 0) || ((int)param_2 != 9)) {
+      if ((int)param_2 == 0) {
+        __restgprlr_29(1);
+        return;
+      }
+    }
+    else {
+      iVar1 = _Com_LocalClients_GetUsedControllerCount__YAHXZ();
+      if (iVar1 == 1) {
+        __restgprlr_29();
+        return;
+      }
+    }
+  }
+  __restgprlr_29(0);
+  return;
 }
 
 
-// 823F3950  Party_ChangeTeam  (line unknown)
+// 823F3950  ?Party_ChangeTeam@@YAXPAUPartyData_s@@W4ClientNum_t@@H@Z  (line unknown)
 
-/* void __cdecl Party_ChangeTeam(struct PartyData_s *,enum ClientNum_t,int) */
-
-void Party_ChangeTeam(PartyData_s *param_1,ClientNum_t param_2,int param_3)
+void _Party_ChangeTeam__YAXPAUPartyData_s__W4ClientNum_t__H_Z
+               (undefined8 param_1,ulonglong param_2,int param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_25(param_1,param_2,param_3);
+  undefined1 uVar1;
+  uint uVar2;
+  int iVar3;
+  undefined8 in_r0;
+  int iVar4;
+  char cVar7;
+  int iVar5;
+  undefined4 uVar6;
+  ulonglong uVar8;
+  ulonglong uVar9;
+  int iVar10;
+  
+  iVar4 = __savegprlr_25();
+  if ((0x11 < (param_2 & 0xffffffff)) &&
+     (cVar7 = Assert_MyHandler(0xffffffff82039dd8,0xad9,0,0xffffffff8203a384,0xffffffff8203a3b0,
+                               param_2,0x12), cVar7 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  iVar3 = (int)param_2 * 0x148 + iVar4;
+  uVar1 = *(undefined1 *)(iVar3 + 0x233);
+  uVar9 = (ulonglong)*(uint *)(iVar3 + 0x304);
+  do {
+    if (param_3 == 0) {
+      uVar9 = uVar9 - 1;
+      if ((longlong)uVar9 < 0) {
+        uVar9 = 9;
+      }
+    }
+    else {
+      iVar5 = (int)(uVar9 + 1);
+      uVar2 = iVar5 / 10 + (iVar5 >> 0x1f);
+      uVar8 = (longlong)(int)uVar2 + (ulonglong)(uVar2 >> 0x1f);
+      uVar9 = uVar9 + 1 + (uVar8 + (uVar8 & 0x3fffffff) * 4 & 0x7fffffff) * -2;
+    }
+    iVar5 = _Com_GametypeSettings_GetUInt__YAIW4GameTypeSettingsType___Z(3);
+    iVar10 = (int)uVar9;
+    if (iVar5 == 0) {
+      if ((*(byte *)(iVar4 + 0x9638) & 0xfc) == 0x10) goto LAB_823f3a64;
+      cVar7 = _Party_IsTeamAllowed__YA_NPAUPartyData_s__W4team_t___N_Z(iVar4,uVar9,uVar1);
+    }
+    else {
+      iVar5 = _Com_GametypeSettings_GetUInt__YAIW4GameTypeSettingsType___Z(2);
+      if ((iVar5 == 0) || (iVar10 != 9)) {
+        if (iVar10 != 0) goto LAB_823f3a64;
+        cVar7 = '\x01';
+      }
+      else {
+        iVar5 = _Com_LocalClients_GetUsedControllerCount__YAHXZ();
+        cVar7 = '\x01';
+        if (iVar5 != 1) {
+LAB_823f3a64:
+          cVar7 = '\0';
+        }
+      }
+    }
+    if ((cVar7 != '\0') || (*(int *)(iVar3 + 0x304) == iVar10)) {
+      if (iVar10 != *(int *)(iVar3 + 0x304)) {
+        *(int *)(iVar3 + 0x304) = iVar10;
+        uVar6 = _Sys_Milliseconds__YAHXZ();
+        *(undefined4 *)(iVar3 + 0x308) = uVar6;
+      }
+      __restgprlr_25();
+      return;
+    }
+  } while( true );
 }
 
 
-// 823F3AB8  Party_UpdateTeamSwitch  (line unknown)
+// 823F3AB8  ?Party_UpdateTeamSwitch@@YAXPAUPartyData_s@@W4ClientNum_t@@@Z  (line unknown)
 
-/* void __cdecl Party_UpdateTeamSwitch(struct PartyData_s *,enum ClientNum_t) */
-
-void Party_UpdateTeamSwitch(PartyData_s *param_1,ClientNum_t param_2)
+void _Party_UpdateTeamSwitch__YAXPAUPartyData_s__W4ClientNum_t___Z(int param_1,uint param_2)
 
 {
   undefined8 in_r0;
   char cVar1;
-  bool bVar2;
+  int iVar2;
   
-  if ((0x11 < param_2) &&
-     (cVar1 = Assert_MyHandler(0xffffffff82039dd8,0xaf7,0,0xffffffff8203a384,0xffffffff8203a3b0,
-                               param_2,0x12), cVar1 == '\0')) {
-    trapWord(0x1f,in_r0,0x16);
-  }
-  if (*(int *)(param_1 + param_2 * 0x148 + 0x308) != 0) {
-    bVar2 = Party_IsChangeTeamAllowed
-                      (param_1,*(team_t *)(param_1 + param_2 * 0x148 + 0x304),
-                       (bool)param_1[param_2 * 0x148 + 0x233]);
-    if (!bVar2) {
-      *(undefined4 *)(param_1 + param_2 * 0x148 + 0x308) = 0;
-      *(undefined4 *)(param_1 + param_2 * 0x148 + 0x304) =
-           *(undefined4 *)(param_1 + param_2 * 0x148 + 0x300);
+  if (0x11 < param_2) {
+    cVar1 = Assert_MyHandler(0xffffffff82039dd8,0xaf7,0,0xffffffff8203a384,0xffffffff8203a3b0,
+                             param_2,0x12);
+    if (cVar1 == '\0') {
+      trapWord(0x1f,in_r0,0x16);
     }
-    if (*(int *)(param_1 + param_2 * 0x148 + 0x300) == *(int *)(param_1 + param_2 * 0x148 + 0x304))
-    {
-      *(undefined4 *)(param_1 + param_2 * 0x148 + 0x308) = 0;
+  }
+  iVar2 = param_2 * 0x148 + param_1;
+  if (*(int *)(iVar2 + 0x308) != 0) {
+    cVar1 = _Party_IsChangeTeamAllowed__YA_NPAUPartyData_s__W4team_t___N_Z
+                      (param_1,*(undefined4 *)(iVar2 + 0x304),*(undefined1 *)(iVar2 + 0x233));
+    if (cVar1 == '\0') {
+      *(undefined4 *)(iVar2 + 0x308) = 0;
+      *(undefined4 *)(iVar2 + 0x304) = *(undefined4 *)(iVar2 + 0x300);
+    }
+    if (*(int *)(iVar2 + 0x300) == *(int *)(iVar2 + 0x304)) {
+      *(undefined4 *)(iVar2 + 0x308) = 0;
     }
   }
   return;
@@ -3646,21 +7613,122 @@ void Party_UpdateTeamSwitch(PartyData_s *param_1,ClientNum_t param_2)
 
 // 823F3B88  ?PartyClient_SendMemberMsg@@YAXPAUPartyData_s@@W4ControllerIndex_t@@PAUPartyMember@@2@Z  (line unknown)
 
-void _PartyClient_SendMemberMsg__YAXPAUPartyData_s__W4ControllerIndex_t__PAUPartyMember__2_Z(void)
+void _PartyClient_SendMemberMsg__YAXPAUPartyData_s__W4ControllerIndex_t__PAUPartyMember__2_Z
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_26();
+  undefined8 in_r0;
+  int iVar2;
+  undefined8 uVar1;
+  char cVar4;
+  undefined4 uVar3;
+  undefined4 *puVar5;
+  undefined4 *puVar6;
+  longlong lVar7;
+  undefined1 auStack_a0 [12];
+  undefined4 uStack_94;
+  undefined8 local_90;
+  undefined8 local_88;
+  uint local_80;
+  undefined1 auStack_70 [8];
+  undefined4 local_68;
+  int local_5c;
+  int local_50;
+  
+  iVar2 = __savegprlr_26();
+  __0LargeLocal__QAA_H_Z(auStack_a0,0x10000);
+  uVar1 = _GetBuf_LargeLocal__QAAPAXXZ(auStack_a0);
+  _MSG_Init__YAXPAUmsg_t__PAEH_Z(auStack_70,uVar1,0x10000);
+  if (local_5c != 0) {
+    cVar4 = Assert_MyHandler(0xffffffff82039dd8,0xb10,0,0xffffffff82035a0c,0xffffffff8225c6da);
+    if (cVar4 == '\0') {
+      trapWord(0x1f,in_r0,0x16);
+    }
+  }
+  if ((local_50 != 0) &&
+     (cVar4 = Assert_MyHandler(0xffffffff82039dd8,0xb11,0,0xffffffff820359fc,0xffffffff8225c6da),
+     cVar4 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  uVar1 = _va__YAPADPBDZZ(0xffffffff8203e204,*(undefined4 *)(iVar2 + 0x95dc));
+  _MSG_WriteString__YAXPAUmsg_t__PBD_Z(auStack_70,uVar1);
+  _Party_WriteDeltaMember__YA_NPAUPartyMember__0PAUmsg_t___Z(param_3,param_4,auStack_70);
+  puVar5 = &uStack_94;
+  puVar6 = (undefined4 *)(iVar2 + 0x942c);
+  lVar7 = 5;
+  do {
+    puVar6 = puVar6 + 1;
+    puVar5 = puVar5 + 1;
+    *puVar5 = *puVar6;
+    lVar7 = lVar7 + -1;
+  } while (lVar7 != 0);
+  uVar1 = _Com_ControllerIndex_GetNetworkID__YA_AW4netsrc_t__W4ControllerIndex_t___Z(param_2);
+  _NET_OutOfBandData__YA_NW4netsrc_t__Unetadr_t__PBEH_Z
+            (uVar1,local_90,local_88,(ulonglong)local_80 << 0x20,local_68,local_5c);
+  uVar3 = _Sys_Milliseconds__YAHXZ();
+  *(undefined4 *)(iVar2 + 0x948c) = uVar3;
+  __1LargeLocal__QAA_XZ(auStack_a0);
+  __restgprlr_26();
+  return;
 }
 
 
 // 823F3CF0  ?Party_SendChangeTeamMsg@@YAXW4ControllerIndex_t@@PAUPartyData_s@@_N@Z  (line unknown)
+// global lui_enabled 8428fb08 HighGlobal dvar_t * (4)
+// global LUI_luaVM 84d40800 HighGlobal lua_State * (4)
 
-void _Party_SendChangeTeamMsg__YAXW4ControllerIndex_t__PAUPartyData_s___N_Z(void)
+void _Party_SendChangeTeamMsg__YAXW4ControllerIndex_t__PAUPartyData_s___N_Z
+               (undefined8 param_1,longlong param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  int iVar1;
+  lua_State *plVar2;
+  undefined8 uVar3;
+  bool bVar5;
+  char cVar6;
+  longlong lVar4;
+  longlong lVar7;
+  longlong lVar8;
+  undefined1 auStack_40 [64];
+  
+  uVar3 = __savegprlr_28();
+  bVar5 = Com_SessionMode_IsPrivateOnlineGame();
+  if ((((bVar5) || (cVar6 = _Com_SessionMode_IsMode__YA_NW4eSessionModes___Z(1), cVar6 != '\0')) ||
+      (cVar6 = _Com_SessionMode_IsMode__YA_NW4eSessionModes___Z(0), cVar6 != '\0')) &&
+     (*(int *)((int)param_2 + 0x95a0) != 0)) {
+    lVar4 = _Live_GetXuid__YA_KW4ControllerIndex_t___Z(uVar3);
+    lVar8 = 0;
+    lVar7 = param_2 + 0x240;
+    do {
+      if ((1 < *(byte *)((longlong *)lVar7 + -7)) && (*(longlong *)lVar7 == lVar4))
+      goto LAB_823f3d90;
+      lVar8 = lVar8 + 1;
+      lVar7 = lVar7 + 0x148;
+    } while ((int)lVar8 < 0x12);
+    lVar8 = -1;
+LAB_823f3d90:
+    _Party_ChangeTeam__YAXPAUPartyData_s__W4ClientNum_t__H_Z(param_2,lVar8,param_3 & 0xff);
+    cVar6 = _Dvar_GetBool__YA_NPBUdvar_t___Z(lui_enabled);
+    plVar2 = LUI::LUI_luaVM;
+    if (cVar6 != '\0') {
+      uVar3 = _LUI_CoD_GetRootNameForController_LUI__YAPBDW4ControllerIndex_t___Z(uVar3);
+      cVar6 = _LUI_BeginEvent_LUI__YA_NPBD0PAUlua_State___Z(uVar3,0xffffffff8203e21c,plVar2);
+      if (cVar6 != '\0') {
+        iVar1 = (int)lVar8 * 0x148 + (int)param_2;
+        _Com_sprintf__YAHPADHPBDZZ
+                  (auStack_40,0x15,0xffffffff8200ae24,*(undefined8 *)(iVar1 + 0x240));
+        _LUI_SetTableString_LUI__YAXPBD0PAUlua_State___Z
+                  (0xffffffff8200b4d8,auStack_40,LUI::LUI_luaVM);
+        _LUI_SetTableInt_LUI__YAXPBDHPAUlua_State___Z
+                  (0xffffffff8201f2f0,*(undefined4 *)(iVar1 + 0x300),LUI::LUI_luaVM);
+        _LUI_SetTableInt_LUI__YAXPBDHPAUlua_State___Z
+                  (0xffffffff8203e210,*(undefined4 *)(iVar1 + 0x304),LUI::LUI_luaVM);
+        _LUI_EndEvent_LUI__YAXPAUlua_State___Z(LUI::LUI_luaVM);
+      }
+    }
+  }
+  __restgprlr_28();
+  return;
 }
 
 
@@ -3686,37 +7754,204 @@ ulonglong _Party_AllowSplitscreenSignin__YA_NPAUPartyData_s__W4ControllerIndex_t
 
 // 823F3EB8  ?Party_MemberProfileChanged@@YAXPAUPartyData_s@@W4ControllerIndex_t@@W4ClientNum_t@@@Z  (line unknown)
 
-void _Party_MemberProfileChanged__YAXPAUPartyData_s__W4ControllerIndex_t__W4ClientNum_t___Z(void)
+void _Party_MemberProfileChanged__YAXPAUPartyData_s__W4ControllerIndex_t__W4ClientNum_t___Z
+               (undefined8 param_1,undefined8 param_2,longlong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  uint uVar1;
+  int iVar2;
+  undefined8 in_r0;
+  longlong lVar3;
+  char cVar6;
+  undefined4 uVar4;
+  int iVar5;
+  longlong lVar7;
+  uint uVar8;
+  longlong lVar9;
+  
+  lVar3 = __savegprlr_27();
+  cVar6 = _Party_AreWeHost__YA_NPAUPartyData_s___Z();
+  uVar8 = (uint)param_3;
+  if (cVar6 != '\0') {
+    iVar2 = uVar8 * 0x410 + (int)lVar3;
+    uVar4 = _Sys_Milliseconds__YAHXZ();
+    *(undefined4 *)(iVar2 + 0x1a60) = uVar4;
+    uVar1 = 1 << (uVar8 & 0x3f);
+    lVar9 = 0x12;
+    *(uint *)(iVar2 + 0x1a6c) = *(uint *)(iVar2 + 0x1a6c) | uVar1;
+    lVar7 = lVar3 + 0x165c;
+    do {
+      iVar2 = (int)lVar7;
+      lVar7 = lVar7 + 0x410;
+      *(uint *)lVar7 = *(uint *)(iVar2 + 0x410) & ~uVar1;
+      lVar9 = lVar9 + -1;
+    } while (lVar9 != 0);
+  }
+  cVar6 = _PartyClient_IsMemberLocal__YA_NPAUPartyData_s__W4ClientNum_t___Z(lVar3,param_3);
+  if (cVar6 == '\0') {
+    _PCache_Lock__YAXXZ();
+    iVar2 = uVar8 * 0x148 + (int)lVar3;
+    iVar5 = _PCache_GetComponent__YAPAUPCacheComponent__W4ControllerIndex_t___KH_Z
+                      (param_2,*(undefined8 *)(iVar2 + 0x240),0);
+    if ((iVar5 == 0) &&
+       (cVar6 = Assert_MyHandler(0xffffffff82039dd8,0xd4b,0,0xffffffff8203e234,0xffffffff8225c6da),
+       cVar6 == '\0')) {
+      trapWord(0x1f,in_r0,0x16);
+    }
+    XMemCpy(iVar5 + 0x20,param_3 * 0x410 + lVar3 + 0x1a70,0x400);
+    uVar4 = _PCache_Time__YAIXZ();
+    *(undefined4 *)(iVar5 + 0x10) = uVar4;
+    *(uint *)(iVar5 + 0x18) = *(uint *)(iVar5 + 0x18) | 2;
+    _PCache_GetComponent__YAPAUPCacheComponent__W4ControllerIndex_t___KH_Z
+              (param_2,*(undefined8 *)(iVar2 + 0x240),1);
+    _PCache_InvalidateComponent__YAXPAUPCacheComponent___Z();
+    _PCache_Unlock__YAXXZ();
+  }
+  __restgprlr_27();
+  return;
 }
 
 
-// 823F3FE8  Party_UpdateProfile  (line unknown)
+// 823F3FE8  ?Party_UpdateProfile@@YAXPAUPartyData_s@@W4ControllerIndex_t@@@Z  (line unknown)
 
-/* void __cdecl Party_UpdateProfile(struct PartyData_s *,enum ControllerIndex_t) */
-
-void Party_UpdateProfile(PartyData_s *param_1,ControllerIndex_t param_2)
+void _Party_UpdateProfile__YAXPAUPartyData_s__W4ControllerIndex_t___Z
+               (undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_26(param_1,param_2);
+  byte bVar1;
+  byte bVar2;
+  undefined8 in_r0;
+  int iVar6;
+  longlong lVar3;
+  int iVar7;
+  char cVar9;
+  int iVar8;
+  undefined8 uVar4;
+  undefined8 uVar5;
+  undefined4 *puVar10;
+  byte *pbVar11;
+  undefined4 *puVar12;
+  longlong *plVar13;
+  int iVar14;
+  byte *pbVar15;
+  byte *pbVar16;
+  int *piVar17;
+  undefined1 auStack_a0 [12];
+  undefined4 uStack_94;
+  undefined8 local_90;
+  undefined8 local_88;
+  uint local_80;
+  undefined1 auStack_70 [8];
+  undefined4 local_68;
+  int local_5c;
+  int local_50;
+  
+  iVar6 = __savegprlr_26();
+  lVar3 = _Live_GetXuid__YA_KW4ControllerIndex_t___Z(param_2);
+  iVar8 = 0;
+  plVar13 = (longlong *)(iVar6 + 0x240);
+  while ((*(byte *)(plVar13 + -7) < 2 || (*plVar13 != lVar3))) {
+    iVar8 = iVar8 + 1;
+    plVar13 = plVar13 + 0x29;
+    if (0x11 < iVar8) {
+      __restgprlr_26();
+      return;
+    }
+  }
+  if (-1 < iVar8) {
+    iVar14 = iVar8 * 0x410 + iVar6;
+    piVar17 = (int *)(iVar14 + 0x1a60);
+    _PCache_Lock__YAXXZ();
+    iVar7 = _PCache_GetComponent__YAPAUPCacheComponent__W4ControllerIndex_t___KH_Z
+                      (param_2,*(undefined8 *)(iVar8 * 0x148 + iVar6 + 0x240),0);
+    cVar9 = _PCache_TouchComponent__YA_NPAUPCacheComponent___Z();
+    if (cVar9 == '\0') {
+      _PCache_Unlock__YAXXZ();
+      __restgprlr_26();
+      return;
+    }
+    pbVar16 = (byte *)(iVar14 + 0x1a70);
+    pbVar11 = pbVar16;
+    pbVar15 = (byte *)(iVar7 + 0x20);
+    do {
+      bVar1 = *pbVar15;
+      bVar2 = *pbVar11;
+      if ((ulonglong)bVar1 - (ulonglong)bVar2 != 0) break;
+      pbVar15 = pbVar15 + 1;
+      pbVar11 = pbVar11 + 1;
+    } while (pbVar15 != (byte *)(iVar7 + 0x420));
+    if ((int)((ulonglong)bVar1 - (ulonglong)bVar2) != 0) {
+      XMemCpy(pbVar16,(byte *)(iVar7 + 0x20),0x400);
+      cVar9 = _Party_AreWeHost__YA_NPAUPartyData_s___Z(iVar6);
+      if (cVar9 == '\0') {
+        iVar8 = _Sys_Milliseconds__YAHXZ();
+        *piVar17 = iVar8;
+      }
+      else {
+        iVar7 = _Sys_Milliseconds__YAHXZ();
+        *piVar17 = iVar7;
+        _Party_MemberProfileChanged__YAXPAUPartyData_s__W4ControllerIndex_t__W4ClientNum_t___Z
+                  (iVar6,param_2,iVar8);
+      }
+    }
+    _PCache_Unlock__YAXXZ();
+    cVar9 = _Party_AreWeHost__YA_NPAUPartyData_s___Z(iVar6);
+    if ((cVar9 == '\0') && (*piVar17 != *(int *)(iVar14 + 0x1a68))) {
+      uVar4 = _Sys_Milliseconds__YAHXZ();
+      iVar8 = (int)uVar4;
+      if (5000 < iVar8 - *(int *)(iVar14 + 0x1a64)) {
+        *(int *)(iVar14 + 0x1a64) = iVar8;
+        *piVar17 = iVar8;
+        __0LargeLocal__QAA_H_Z(auStack_a0,0x10000);
+        uVar5 = _GetBuf_LargeLocal__QAAPAXXZ(auStack_a0);
+        _MSG_Init__YAXPAUmsg_t__PAEH_Z(auStack_70,uVar5,0x10000);
+        if (local_5c != 0) {
+          cVar9 = Assert_MyHandler(0xffffffff82039dd8,0xd84,0,0xffffffff82035a0c,0xffffffff8225c6da)
+          ;
+          if (cVar9 == '\0') {
+            trapWord(0x1f,in_r0,0x16);
+          }
+        }
+        if ((local_50 != 0) &&
+           (cVar9 = Assert_MyHandler(0xffffffff82039dd8,0xd85,0,0xffffffff820359fc,
+                                     0xffffffff8225c6da), cVar9 == '\0')) {
+          trapWord(0x1f,in_r0,0x16);
+        }
+        uVar4 = _va__YAPADPBDZZ(0xffffffff8203e240,*(undefined4 *)(iVar6 + 0x95dc),uVar4);
+        _MSG_WriteString__YAXPAUmsg_t__PBD_Z(auStack_70,uVar4);
+        _MSG_WriteData__YAXPAUmsg_t__PBXH_Z(auStack_70,pbVar16,0x400);
+        puVar10 = &uStack_94;
+        puVar12 = (undefined4 *)(iVar6 + 0x942c);
+        lVar3 = 5;
+        do {
+          puVar12 = puVar12 + 1;
+          puVar10 = puVar10 + 1;
+          *puVar10 = *puVar12;
+          lVar3 = lVar3 + -1;
+        } while (lVar3 != 0);
+        uVar4 = _Com_ControllerIndex_GetNetworkID__YA_AW4netsrc_t__W4ControllerIndex_t___Z(param_2);
+        _NET_OutOfBandData__YA_NW4netsrc_t__Unetadr_t__PBEH_Z
+                  (uVar4,local_90,local_88,(ulonglong)local_80 << 0x20,local_68,local_5c);
+        __1LargeLocal__QAA_XZ(auStack_a0);
+      }
+    }
+  }
+  __restgprlr_26();
+  return;
 }
 
 
-// 823F4290  Part_PartyState_SetMaxPlayers  (line unknown)
+// 823F4290  ?Part_PartyState_SetMaxPlayers@@YAXPAUPartyData_s@@@Z  (line unknown)
 // global DAT_83149c30 83149c30 HighGlobal int (4)
 // global DAT_83149b34 83149b34 HighGlobal char (1)
 
-/* void __cdecl Part_PartyState_SetMaxPlayers(struct PartyData_s *) */
-
-void Part_PartyState_SetMaxPlayers(PartyData_s *param_1)
+void _Part_PartyState_SetMaxPlayers__YAXPAUPartyData_s___Z(int param_1)
 
 {
   bool bVar1;
+  longlong lVar2;
   
+  lVar2 = (ulonglong)*(uint *)(param_1 + 0x9494) + (ulonglong)*(uint *)(param_1 + 0x9490);
   if (DAT_83149c30 != 0) {
     bVar1 = true;
     if (DAT_83149b34 != '\0') goto LAB_823f42e4;
@@ -3724,28 +7959,560 @@ void Part_PartyState_SetMaxPlayers(PartyData_s *param_1)
   bVar1 = false;
 LAB_823f42e4:
   if (bVar1) {
-    _Party_SetMaxPlayers__YAXPAUPartyData_s__H_Z
-              (param_1,(ulonglong)*(uint *)(param_1 + 0x9494) +
-                       (ulonglong)*(uint *)(param_1 + 0x9490) + -1);
+    _Party_SetMaxPlayers__YAXPAUPartyData_s__H_Z(param_1,lVar2 + -1);
     return;
   }
-  _Party_SetMaxPlayers__YAXPAUPartyData_s__H_Z
-            (param_1,(ulonglong)*(uint *)(param_1 + 0x9494) + (ulonglong)*(uint *)(param_1 + 0x9490)
-            );
+  _Party_SetMaxPlayers__YAXPAUPartyData_s__H_Z(param_1,lVar2);
   return;
 }
 
 
-// 823F4300  PartyClient_ParsePartyStateHeaderData  (line unknown)
+// 823F4300  ?PartyClient_ParsePartyStateHeaderData@@YAXPAUPartyData_s@@W4ControllerIndex_t@@PAUmsg_t@@Unetadr_t@@_N@Z  (line unknown)
+// global DAT_83149c30 83149c30 HighGlobal int (4)
+// global DAT_83149b34 83149b34 HighGlobal char (1)
+// global DAT_84924a30 register:0000001c HighGlobal undefined4 (4)
+// global party_isPreviousMapVoted 83140684 HighGlobal dvar_t * (4)
+// global party_vetoButtonVisible 83140178 HighGlobal dvar_t * (4)
+// global party_vetoPassed 83140224 HighGlobal dvar_t * (4)
+// global ui_mapname 84177894 HighGlobal dvar_t * (4)
+// global ui_gametype 84177990 HighGlobal dvar_t * (4)
+// global party_gametype 83140158 HighGlobal dvar_t * (4)
+// global party_mapname 83140164 HighGlobal dvar_t * (4)
+// global ui_demoname 841779ec HighGlobal dvar_t * (4)
+// global LUI_luaVM 84d40800 HighGlobal lua_State * (4)
+// global _g_lobbyData 83140690 HighGlobal int (4)
 
-/* void __cdecl PartyClient_ParsePartyStateHeaderData(struct PartyData_s *,enum
-   ControllerIndex_t,struct msg_t *,struct netadr_t,bool) */
+/* WARNING: Heritage AFTER dead removal. Example location: r0x83149b34 : 0x823f5098 */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* WARNING: Restarted to delay deadcode elimination for space: ram */
 
-void PartyClient_ParsePartyStateHeaderData(void)
+void _PartyClient_ParsePartyStateHeaderData__YAXPAUPartyData_s__W4ControllerIndex_t__PAUmsg_t__Unetadr_t___N_Z
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+               undefined8 param_5,undefined8 param_6,ulonglong param_7)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_14();
+  bool bVar1;
+  lua_State *plVar2;
+  undefined8 in_r0;
+  uint *puVar9;
+  undefined8 uVar3;
+  uint uVar10;
+  int iVar11;
+  char cVar14;
+  byte bVar15;
+  byte bVar16;
+  undefined8 uVar4;
+  uint uVar12;
+  byte bVar17;
+  int iVar13;
+  undefined8 uVar5;
+  ulonglong uVar6;
+  longlong lVar7;
+  bool bVar18;
+  longlong lVar8;
+  uint *puVar19;
+  byte *pbVar20;
+  byte *pbVar21;
+  uint *puVar22;
+  uint *puVar23;
+  uint *puVar24;
+  bool bVar25;
+  undefined8 in_stack_00000030;
+  undefined8 in_stack_00000038;
+  undefined8 in_stack_00000040;
+  uint local_560;
+  undefined8 local_540;
+  undefined8 local_538;
+  uint local_530;
+  byte local_520 [8];
+  undefined1 auStack_518 [36];
+  undefined1 auStack_4f4 [20];
+  byte local_4e0 [64];
+  undefined1 auStack_4a0 [1184];
+  
+  puVar9 = (uint *)__savegprlr_14();
+  bVar1 = false;
+  in_stack_00000030 = param_4;
+  in_stack_00000038 = param_5;
+  in_stack_00000040 = param_6;
+  XMemSet(local_4e0,0,0x3c);
+  _Session_CloseJoinSessionPopup__YAXW4ControllerIndex_t___Z(param_2);
+  uVar3 = _Com_ControllerIndex_GetLocalClientNum__YA_AW4LocalClientNum_t__W4ControllerIndex_t___Z
+                    (param_2);
+  _UI_ClosePopup__YAXW4LocalClientNum_t__PBD_Z(uVar3,0xffffffff8203e760);
+  uVar10 = _MSG_ReadLong__YAHPAUmsg_t___Z(param_3);
+  puVar9[0x2cb9] = uVar10;
+  uVar3 = _Com_GetChangelist__YAHXZ();
+  _Com_Printf__YAXHPBDZZ(0x1c,0xffffffff8203e71c,0xffffffff8203e738,puVar9[0x2cb9],uVar3);
+  uVar10 = _MSG_ReadLong__YAHPAUmsg_t___Z(param_3);
+  puVar9[0x2586] = uVar10;
+  _MSG_ReadData__YAXPAUmsg_t__PAXH_Z(param_3,local_520,8);
+  _MSG_ReadData__YAXPAUmsg_t__PAXH_Z(param_3,auStack_518,0x24);
+  iVar11 = _MSG_ReadByte__YAHPAUmsg_t___Z(param_3);
+  if ((DAT_83149c30 == 0) || (bVar18 = true, DAT_83149b34 == '\0')) {
+    bVar18 = false;
+  }
+  if (((!bVar18) && (iVar11 != 0xaa)) &&
+     (cVar14 = Assert_MyHandler(0xffffffff82039dd8,0x1046,0,0xffffffff8203a804,0xffffffff8225c6da),
+     cVar14 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  _MSG_ReadData__YAXPAUmsg_t__PAXH_Z(param_3,auStack_4f4,0x10);
+  bVar15 = _Com_SessionMode_ReadModes__YA_NPAUmsg_t___Z(param_3);
+  bVar16 = _Com_GameMode_ReadModes__YA_NPAUmsg_t___Z(param_3);
+  bVar16 = bVar16 | bVar15;
+  cVar14 = _Com_SessionMode_IsPublicOnlineGame__YA_NXZ();
+  if (cVar14 == '\0') {
+    uVar3 = 0xffffffff8203a618;
+  }
+  else {
+    uVar3 = 0xffffffff820363c8;
+  }
+  uVar4 = _Com_GameMode_GetModeName__YAPBDXZ();
+  _Com_Printf__YAXHPBDZZ(0x1c,0xffffffff8203e6f4,0xffffffff8203e738,uVar3,uVar4);
+  uVar3 = _MSG_ReadByte__YAHPAUmsg_t___Z(param_3);
+  _Playlist_SetCurrentId__YAXH_Z();
+  _PartyMigrate_ClientRead__YAXPAUPartyData_s__W4ControllerIndex_t__PAUmsg_t___Z
+            (puVar9,param_2,param_3);
+  uVar10 = _MSG_ReadLong__YAHPAUmsg_t___Z(param_3);
+  uVar12 = _MSG_ReadLong__YAHPAUmsg_t___Z(param_3);
+  bVar18 = puVar9[0x254d] != uVar10;
+  if (bVar18) {
+    puVar9[0x254d] = uVar10;
+  }
+  bVar25 = puVar9[0x254e] != uVar12;
+  if (bVar25) {
+    puVar9[0x254e] = uVar12;
+    uVar10 = _Sys_Milliseconds__YAHXZ();
+    puVar9[0x254f] = uVar10;
+  }
+  if (*(char *)(puVar9 + 0x2545) == '\x01') {
+    bVar16 = 1;
+  }
+  uVar4 = _MSG_ReadInt64__YA_KPAUmsg_t___Z(param_3);
+  uVar10 = _MSG_ReadLong__YAHPAUmsg_t___Z(param_3);
+  if (((uVar10 & 1) != 0) &&
+     (cVar14 = Assert_MyHandler(0xffffffff82039dd8,0x1077,0,0xffffffff8203e6d0,0xffffffff8225c6da),
+     cVar14 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  puVar24 = puVar9 + 0x258e;
+  bVar15 = *(byte *)puVar24;
+  bVar17 = _MSG_ReadByte__YAHPAUmsg_t___Z(param_3);
+  *(byte *)puVar24 = bVar17;
+  if (((bVar15 & 0xfc) != (bVar17 & 0xfc)) && ((bVar17 & 0x10) != 0)) {
+    DAT_84924a30 = _Sys_Milliseconds__YAHXZ();
+  }
+  if (((bVar15 & 2) != 0) && ((*puVar24 & 0x2000000) == 0)) {
+    _RandomizeParty__YAXPAUPartyData_s___Z(puVar9);
+  }
+  if (bVar15 != *(byte *)puVar24 || (bVar25 || bVar18)) {
+    _PartyUI_UpdateStatus__YAXPAUPartyData_s__W4ControllerIndex_t___Z(puVar9,param_2);
+  }
+  iVar11 = _Sys_Milliseconds__YAHXZ();
+  iVar13 = _MSG_ReadLong__YAHPAUmsg_t___Z(param_3);
+  puVar9[0x2587] = iVar13 + iVar11;
+  iVar13 = _MSG_ReadLong__YAHPAUmsg_t___Z(param_3);
+  puVar23 = puVar9 + 0x2525;
+  puVar9[0x2589] = iVar13 + iVar11;
+  uVar12 = _MSG_ReadByte__YAHPAUmsg_t___Z(param_3);
+  *puVar23 = uVar12;
+  uVar12 = _MSG_ReadByte__YAHPAUmsg_t___Z(param_3);
+  puVar24 = puVar9 + 0x2524;
+  *puVar24 = uVar12;
+  if (0x13 < (int)(*puVar23 + uVar12)) {
+    uVar5 = _va__YAPADPBDZZ(0xffffffff8203e6a8);
+    cVar14 = Assert_MyHandler(0xffffffff82039dd8,0x10a0,0,0xffffffff8203e650,0xffffffff82002960,
+                              uVar5);
+    if (cVar14 == '\0') {
+      trapWord(0x1f,in_r0,0x16);
+    }
+  }
+  uVar12 = _MSG_ReadByte__YAHPAUmsg_t___Z(param_3);
+  puVar9[0x2526] = uVar12;
+  uVar12 = _MSG_ReadBits__YAHPAUmsg_t__H_Z(param_3,2);
+  if ((((param_7 & 0xff) == 0) &&
+      (cVar14 = _PartyMigrate_MigrateActive__YA_NPAUPartyData_s__W4ControllerIndex_t___Z
+                          (puVar9,param_2), cVar14 != '\0')) && (puVar9[2] != uVar12)) {
+    _Party_SetMigrateActive__YAXPAUPartyData_s___N_Z(puVar9,0);
+    _PartyMigrate_ClearData__YAXPAUPartyData_s__W4ControllerIndex_t___Z(puVar9,param_2);
+  }
+  puVar9[2] = uVar12;
+  uVar6 = _MSG_ReadBit__YAHPAUmsg_t___Z(param_3);
+  _Dvar_SetBool__YAXPBUdvar_t___N_Z(party_isPreviousMapVoted,(-uVar6 & ~uVar6 & 0xffffffff) >> 0x1f)
+  ;
+  iVar11 = _MSG_ReadByte__YAHPAUmsg_t___Z(param_3);
+  uVar6 = _MSG_ReadBit__YAHPAUmsg_t___Z(param_3);
+  if ((iVar11 == 0) || (uVar5 = 1, puVar9[0x256a] != 0)) {
+    uVar5 = 0;
+  }
+  _Dvar_SetBool__YAXPBUdvar_t___N_Z(party_vetoButtonVisible,uVar5);
+  _Dvar_SetBool__YAXPBUdvar_t___N_Z(party_vetoPassed,(-uVar6 & ~uVar6 & 0xffffffff) >> 0x1f);
+  *(char *)(puVar9 + 0x2552) = (char)iVar11;
+  iVar11 = _MSG_ReadBit__YAHPAUmsg_t___Z(param_3);
+  if (iVar11 == 0) {
+    local_560 = 0;
+  }
+  else {
+    bVar1 = true;
+    local_560 = _MSG_ReadLong__YAHPAUmsg_t___Z(param_3);
+    _MSG_ReadData__YAXPAUmsg_t__PAXH_Z(param_3,local_4e0,0x3c);
+    if ((puVar9[1] == 0) &&
+       (cVar14 = Assert_MyHandler(0xffffffff82039dd8,0x10c2,0,0xffffffff8203e634,0xffffffff8225c6da)
+       , cVar14 == '\0')) {
+      trapWord(0x1f,in_r0,0x16);
+    }
+  }
+  lVar7 = _MSG_ReadBit__YAHPAUmsg_t___Z(param_3);
+  *(char *)(puVar9 + 0x256e) = '\x01' - (lVar7 == 0);
+  uVar12 = _MSG_ReadBits__YAHPAUmsg_t__H_Z(param_3,10);
+  puVar9[0x256d] = uVar12;
+  iVar11 = _MSG_ReadBit__YAHPAUmsg_t___Z(param_3);
+  if (0 < iVar11) {
+    uVar5 = _MSG_ReadInt64__YA_KPAUmsg_t___Z(param_3);
+    *(undefined8 *)(puVar9 + 0x257c) = uVar5;
+    _MSG_ReadString__YAPADPAUmsg_t__PADI_Z(param_3,puVar9 + 0x257e,0x20);
+  }
+  puVar22 = puVar9 + 0x2577;
+  if (*puVar22 == 0) {
+    cVar14 = _Com_GameMode_IsMode__YA_NW4eGameModes___Z(1);
+    if (cVar14 == '\0') {
+      cVar14 = _Com_GameMode_IsMode__YA_NW4eGameModes___Z(5);
+      if (cVar14 == '\0') {
+        _Party_KickIfHasProbation__YAXPAUPartyData_s__W4ControllerIndex_t___Z(puVar9,param_2);
+        cVar14 = _Com_SessionMode_IsMode__YA_NW4eSessionModes___Z(1);
+        if ((cVar14 == '\0') &&
+           (cVar14 = _Com_SessionMode_IsMode__YA_NW4eSessionModes___Z(0), cVar14 == '\0')) {
+          _Live_SetPlaylistNum__YAXW4ControllerIndex_t__H_Z(param_2,uVar3);
+          iVar11 = Playlist_GetCurrentId();
+          if (((int)uVar3 != iVar11) &&
+             (cVar14 = Assert_MyHandler(0xffffffff82039dd8,0x115c,0,0xffffffff8203e5c0,
+                                        0xffffffff8203e5ec,uVar3), cVar14 == '\0')) {
+            trapWord(0x1f,in_r0,0x16);
+          }
+          iVar11 = _LiveStats_GetGametypeBan__YAHW4ControllerIndex_t___Z(param_2);
+          if ((3 < iVar11) &&
+             (cVar14 = _Playlist_IsGametypeBannable__YA_NW4ControllerIndex_t__H_Z(param_2,uVar3),
+             cVar14 != '\0')) {
+            uVar3 = _UI_SafeTranslateString__YAPBDPBD_Z(0xffffffff8203e5ac);
+            _Com_Error__YAXW4errorParm_t__PBDZZ(1,0xffffffff82002960,uVar3);
+            __restgprlr_14();
+            return;
+          }
+          lVar7 = 8;
+          do {
+            uVar3 = _MSG_ReadByte__YAHPAUmsg_t___Z(param_3);
+            _Party_SetPlaylistEntryAlways__YAXPAUPartyData_s__H_Z(puVar9,uVar3);
+            lVar7 = lVar7 + -1;
+          } while (lVar7 != 0);
+          cVar14 = _Playlist_RunRules__YA_NW4ControllerIndex_t__H_Z
+                             (param_2,*(undefined1 *)((int)puVar9 + puVar9[0x2cb3] + 0xb2c4));
+          if ((cVar14 == '\0') ||
+             (cVar14 = _Party_CheckPlaylistRules__YA_NW4ControllerIndex_t___Z(param_2),
+             cVar14 == '\0')) goto LAB_823f5528;
+        }
+        iVar11 = _MSG_ReadBit__YAHPAUmsg_t___Z(param_3);
+        if (iVar11 != 0) {
+          uVar3 = _MSG_ReadString__YAPADPAUmsg_t__PADI_Z(param_3,auStack_4a0,0x400);
+          _Dvar_SetString__YAXPBUdvar_t__PBD_Z(ui_mapname,uVar3);
+          uVar3 = _Dvar_GetString__YAPBDPBUdvar_t___Z(ui_mapname);
+          _Com_Printf__YAXHPBDZZ(0xb,0xffffffff8203e540,uVar3);
+        }
+        iVar11 = _MSG_ReadBit__YAHPAUmsg_t___Z(param_3);
+        if (iVar11 != 0) {
+          uVar3 = _MSG_ReadString__YAPADPAUmsg_t__PADI_Z(param_3,auStack_4a0,0x400);
+          _Com_GametypeSettings_SetGametype__YAXPBD_N1_Z(uVar3,0,0);
+          uVar3 = _Dvar_GetString__YAPBDPBUdvar_t___Z(ui_gametype);
+          _Com_Printf__YAXHPBDZZ(0xb,0xffffffff8203e4d0,uVar3);
+        }
+        uVar3 = _Dvar_GetString__YAPBDPBUdvar_t___Z(ui_gametype);
+        uVar3 = _UI_GetGameTypeDisplayName__YAPBDPBD0_Z(uVar3,0);
+        _Dvar_SetString__YAXPBUdvar_t__PBD_Z(party_gametype,uVar3);
+        _Dvar_GetString__YAPBDPBUdvar_t___Z(ui_mapname);
+        uVar3 = _UI_GetMapDisplayName__YAPBDPBD_Z();
+        _Dvar_SetString__YAXPBUdvar_t__PBD_Z(party_mapname,uVar3);
+      }
+      else {
+        uVar3 = _MSG_ReadString__YAPADPAUmsg_t__PADI_Z(param_3,auStack_4a0,0x400);
+        uVar5 = _UI_GetMapDisplayName__YAPBDPBD_Z();
+        _Dvar_SetString__YAXPBUdvar_t__PBD_Z(party_mapname,uVar5);
+        _Dvar_SetString__YAXPBUdvar_t__PBD_Z(ui_mapname,uVar3);
+        uVar3 = _MSG_ReadString__YAPADPAUmsg_t__PADI_Z(param_3,auStack_4a0,0x400);
+        uVar5 = _UI_GetGameTypeDisplayName__YAPBDPBD0_Z(uVar3,0);
+        _Dvar_SetString__YAXPBUdvar_t__PBD_Z(party_gametype,uVar5);
+        _Com_GametypeSettings_SetGametype__YAXPBD_N1_Z(uVar3,0,0);
+        uVar3 = _MSG_ReadString__YAPADPAUmsg_t__PADI_Z(param_3,auStack_4a0,0x400);
+        _Dvar_SetString__YAXPBUdvar_t__PBD_Z(ui_demoname,uVar3);
+        lVar7 = _MSG_ReadInt64__YA_KPAUmsg_t___Z(param_3);
+        uVar5 = _MSG_ReadLong__YAHPAUmsg_t___Z(param_3);
+        lVar8 = _MSG_ReadBit__YAHPAUmsg_t___Z(param_3);
+        bVar25 = lVar8 != 0;
+        lVar8 = _MSG_ReadInt64__YA_KPAUmsg_t___Z(param_3);
+        bVar18 = Com_SessionMode_IsZombiesGame();
+        if (bVar18) {
+          uVar3 = _MSG_ReadString__YAPADPAUmsg_t__PADI_Z(param_3,auStack_4a0,0x400);
+          _UI_SetMapStartLocation__YAXPBD_N_Z(uVar3,1);
+        }
+        cVar14 = _Live_CanConsoleViewContentFromUser__YA_N_K_Z(0);
+        if (cVar14 == '\0') {
+          _Com_SessionMode_SetOnlineGame__YAX_N_Z(0);
+          Live_Base_DisableDemonwareConnect();
+          _Live_DelayedComError__YAXPBD_Z(0xffffffff8203e600);
+          __restgprlr_14();
+          return;
+        }
+        bVar18 = true;
+        if ((((lVar7 != 0) &&
+             (cVar14 = _Live_CanConsoleViewContentFromUser__YA_N_K_Z(0), cVar14 == '\0')) &&
+            (bVar18 = false, bVar25)) &&
+           ((lVar8 != 0 &&
+            (cVar14 = _Live_CanConsoleViewContentFromUser__YA_N_K_Z(lVar8), cVar14 != '\0')))) {
+          bVar18 = true;
+        }
+        if (!bVar18) {
+          _Live_DelayedComError__YAXPBD_Z(0xffffffff8203e600);
+        }
+        if (((lVar7 != 0) &&
+            ((lVar7 != *(longlong *)(puVar9 + 0x2570) ||
+             (bVar25 != (bool)*(char *)(puVar9 + 0x2573))))) && (bVar18)) {
+          cVar14 = _Demo_IsFileShareAbortInProcess__YA_NXZ();
+          if ((cVar14 == '\0') &&
+             (cVar14 = _LiveFileShare_IsReady__YA_NW4ControllerIndex_t___N_Z(param_2,0),
+             cVar14 == '\0')) {
+            _Demo_AbortFileShareDownload__YAXW4ControllerIndex_t___Z(param_2);
+          }
+          *(bool *)(puVar9 + 0x2573) = bVar25;
+          *(longlong *)(puVar9 + 0x2570) = lVar7;
+          puVar9[0x2572] = (uint)uVar5;
+          *(undefined1 *)((int)puVar9 + 0x95cd) = 0;
+          cVar14 = _Demo_IsFileShareAbortInProcess__YA_NXZ();
+          if (cVar14 == '\0') {
+            _Demo_DownloadFile__YAXW4ControllerIndex_t__PAD_KH_NPBD_Z
+                      (param_2,uVar3,lVar7,uVar5,bVar25,0);
+            *(undefined1 *)((int)puVar9 + 0x95ce) = 0;
+          }
+          else {
+            *(undefined1 *)((int)puVar9 + 0x95ce) = 1;
+            _Demo_ResetReadyForStreamedDemoPlayback__YAXXZ();
+          }
+        }
+      }
+    }
+    else {
+      uVar3 = _MSG_ReadString__YAPADPAUmsg_t__PADI_Z(param_3,auStack_4a0,0x400);
+      uVar5 = _UI_GetMapDisplayName__YAPBDPBD_Z();
+      _Dvar_SetString__YAXPBUdvar_t__PBD_Z(party_mapname,uVar5);
+      _Dvar_SetString__YAXPBUdvar_t__PBD_Z(ui_mapname,uVar3);
+      uVar3 = _MSG_ReadString__YAPADPAUmsg_t__PADI_Z(param_3,auStack_4a0,0x400);
+      uVar5 = _UI_GetGameTypeDisplayName__YAPBDPBD0_Z(uVar3,0);
+      _Dvar_SetString__YAXPBUdvar_t__PBD_Z(party_gametype,uVar5);
+      uVar5 = _Dvar_GetString__YAPBDPBUdvar_t___Z(ui_gametype);
+      iVar11 = _I_strncmp__YAHPBD0H_Z(uVar5,uVar3,0x400);
+      plVar2 = LUI::LUI_luaVM;
+      if (iVar11 != 0) {
+        uVar5 = _LUI_CoD_GetRootNameForController_LUI__YAPBDW4ControllerIndex_t___Z(param_2);
+        cVar14 = _LUI_BeginEvent_LUI__YA_NPBD0PAUlua_State___Z(uVar5,0xffffffff8203e624,plVar2);
+        if (cVar14 != '\0') {
+          _LUI_EndEvent_LUI__YAXPAUlua_State___Z(LUI::LUI_luaVM);
+        }
+      }
+      _Com_GametypeSettings_SetGametype__YAXPBD_N1_Z(uVar3,1,0);
+      bVar18 = Com_SessionMode_IsZombiesGame();
+      if (bVar18) {
+        uVar3 = _MSG_ReadString__YAPADPAUmsg_t__PADI_Z(param_3,auStack_4a0,0x400);
+        _UI_SetMapStartLocation__YAXPBD_N_Z(uVar3,1);
+      }
+      _Party_CheckGivenProbation__YAXPAUPartyData_s__W4ControllerIndex_t___Z(puVar9,param_2);
+    }
+    cVar14 = _Com_GameMode_IsMode__YA_NW4eGameModes___Z(5);
+    if (cVar14 == '\0') {
+      _Com_GametypeSettings_Read__YA_NPAUmsg_t___Z(param_3);
+    }
+  }
+  else {
+    _Party_CheckGivenProbation__YAXPAUPartyData_s__W4ControllerIndex_t___Z(puVar9,param_2);
+  }
+  if ((*puVar22 == 1) && (cVar14 = _Com_GameMode_IsMode__YA_NW4eGameModes___Z(6), cVar14 != '\0')) {
+    _Playlist_RunRules__YA_NW4ControllerIndex_t__H_Z(param_2,0);
+  }
+  uVar12 = _MSG_ReadLong__YAHPAUmsg_t___Z(param_3);
+  puVar9[0x257a] = uVar12;
+  _Session_SetNonce__YAXPAUSessionData___K_Z(*puVar9,uVar4);
+  _PartyClient_SwitchLobbiesIfNeeded__YAXW4ControllerIndex_t__PAUPartyData_s___N_Z
+            (param_2,puVar9,bVar16);
+  if ((param_7 & 0xff) != 0) {
+    _Com_Printf__YAXHPBDZZ(0x32,0xffffffff8203e480);
+    XMemCpy((ulonglong)*puVar9 + 0x14,local_520,0x3c);
+    XMemCpy(puVar9 + 0x2511,local_520,0x3c);
+    _Session_WaitOnSessionTasks__YAXPAUSessionData___Z(*puVar9);
+    _Com_Printf__YAXHPBDZZ(0xb,0xffffffff8203e418);
+    uVar3 = _TaskManager2_XSessionMigrateHost__YAKPAUTaskRecord__PBD1HPAXKPAU_XSESSION_INFO__PAU_XOVERLAPPED___Z
+                      (0,"c:\\t6\\code\\src\\client_mp\\party.cpp",0xffffffff8203e738,0x11ac,
+                       *(undefined4 *)(*puVar9 + 0x10),0xfe,*puVar9 + 0x14,0);
+    _BB_XboxSession__YAXPAUSessionData___Z(*puVar9);
+    if ((int)uVar3 != 0) {
+      _Com_PrintError__YAXHPBDZZ(0xb,0xffffffff8203e3e0,uVar3);
+    }
+    if ((ulonglong)puVar9[1] != 0) {
+      XMemCpy((ulonglong)puVar9[1] + 0x14,local_4e0,0x3c);
+      _Session_WaitOnSessionTasks__YAXPAUSessionData___Z(puVar9[1]);
+      iVar11 = *(int *)(puVar9[1] + 0x10);
+      if ((iVar11 != 0) &&
+         (uVar3 = _TaskManager2_XSessionMigrateHost__YAKPAUTaskRecord__PBD1HPAXKPAU_XSESSION_INFO__PAU_XOVERLAPPED___Z
+                            (0,"c:\\t6\\code\\src\\client_mp\\party.cpp",0xffffffff8203e738,0x11bd,
+                             iVar11,0xfe,puVar9[1] + 0x14,0), (int)uVar3 != 0)) {
+        _Com_PrintError__YAXHPBDZZ(0xb,0xffffffff8203e398,uVar3);
+      }
+    }
+    _Party_SetMigrateActive__YAXPAUPartyData_s___N_Z(puVar9,0);
+    _PartyMigrate_ClearData__YAXPAUPartyData_s__W4ControllerIndex_t___Z(puVar9,param_2);
+  }
+  bVar18 = false;
+  if ((DAT_83149c30 == 0) || (bVar25 = true, DAT_83149b34 == '\0')) {
+    bVar25 = false;
+  }
+  if (bVar25) {
+    pbVar20 = local_520;
+    pbVar21 = (byte *)(*puVar9 + 0x14);
+    do {
+      bVar15 = *pbVar21;
+      bVar16 = *pbVar20;
+      if ((ulonglong)bVar15 - (ulonglong)bVar16 != 0) break;
+      pbVar21 = pbVar21 + 1;
+      pbVar20 = pbVar20 + 1;
+    } while (pbVar21 != (byte *)(*puVar9 + 0x1c));
+    if ((int)((ulonglong)bVar15 - (ulonglong)bVar16) != 0) {
+      if (*(char *)(puVar9 + 0x2cb7) == '\0') {
+        _Com_PrintWarning__YAXHPBDZZ(0x19,0xffffffff8203e340);
+        XNetUnregisterKey((ulonglong)*puVar9 + 0x14);
+        XMemCpy((ulonglong)*puVar9 + 0x14,local_520,0x3c);
+        _Session_StartClient__YA_NPAUSessionData__W4ControllerIndex_t__HPAU_XSESSION_INFO___KHH_Z
+                  (_g_lobbyData,param_2,uVar10,_g_lobbyData + 0x14,
+                   *(undefined8 *)(_g_lobbyData + 0x58),*puVar23,0);
+      }
+      else {
+        _Session_StoreXNKID__YAXPBUXNKID___Z(local_520);
+        _HostDelegate_HandleNewSessionInfo__YAXW4ControllerIndex_t__PAU_XSESSION_INFO___Z
+                  (param_2,local_520);
+      }
+    }
+  }
+  uVar12 = *puVar9;
+  if (*(int *)(uVar12 + 0x10) == 0) {
+LAB_823f51b4:
+    _Com_Printf__YAXHPBDZZ(0xb,0xffffffff8203e2e0);
+    if ((ulonglong)*puVar9 != 0) {
+      XNetUnregisterKey((ulonglong)*puVar9 + 0x14);
+    }
+    if (*puVar22 == 1) {
+      *(undefined4 *)(puVar9[1] + 0x10) = *(undefined4 *)(*puVar9 + 0x10);
+      memcpy((void *)(puVar9[1] + 0x14),(void *)(*puVar9 + 0x14),0x3c);
+      *(undefined4 *)(puVar9[1] + 0x60) = *(undefined4 *)(*puVar9 + 0x60);
+      *(undefined4 *)(puVar9[1] + 100) = *(undefined4 *)(*puVar9 + 100);
+      *(undefined1 *)(puVar9[1] + 0x50) = *(undefined1 *)(*puVar9 + 0x50);
+      *(undefined4 *)(puVar9[1] + 0x68) = *(undefined4 *)(*puVar9 + 0x68);
+    }
+    else {
+      if ((DAT_83149c30 == 0) || (bVar25 = true, DAT_83149b34 == '\0')) {
+        bVar25 = false;
+      }
+      if (!bVar25) {
+        _Session_DeleteSessionImmediately__YAXPAUSessionData___Z(*puVar9);
+        bVar18 = true;
+      }
+    }
+    *(undefined4 *)(*puVar9 + 0x10) = 0;
+    _Session_StartClient__YA_NPAUSessionData__W4ControllerIndex_t__HPAU_XSESSION_INFO___KHH_Z
+              (*puVar9,param_2,uVar10,local_520,0,*puVar23,*puVar24);
+    if ((DAT_83149c30 == 0) || (bVar25 = true, DAT_83149b34 == '\0')) {
+      bVar25 = false;
+    }
+    if (!bVar25) {
+      cVar14 = _Xenon_RegisterRemoteXenon__YA_NPBU_XSESSION_INFO__PAUnetadr_t___Z
+                         (local_520,&local_540);
+      if (cVar14 == '\0') {
+        _Com_Error__YAXW4errorParm_t__PBDZZ(1,0xffffffff8203e298);
+      }
+      else {
+        _Party_TestConnectionIsEstablished__YA_NUnetadr_t__PBD_Z
+                  (local_540,local_538,(ulonglong)local_530 << 0x20,0xffffffff8203e274);
+        _NET_CopyNetAdrIP__YAXPBUnetadr_t__PAU1__Z(&local_540,&stack0x00000030);
+        puVar19 = puVar9 + 0x250b;
+        puVar22 = (uint *)&stack0x0000002c;
+        lVar7 = 5;
+        do {
+          puVar22 = puVar22 + 1;
+          puVar19 = puVar19 + 1;
+          *puVar19 = *puVar22;
+          lVar7 = lVar7 + -1;
+        } while (lVar7 != 0);
+      }
+    }
+    XMemCpy(puVar9 + 0x2511,local_520,0x3c);
+  }
+  else {
+    pbVar21 = (byte *)(uVar12 + 0x14);
+    pbVar20 = local_520;
+    do {
+      bVar15 = *pbVar21;
+      bVar16 = *pbVar20;
+      if ((ulonglong)bVar15 - (ulonglong)bVar16 != 0) break;
+      pbVar21 = pbVar21 + 1;
+      pbVar20 = pbVar20 + 1;
+    } while (pbVar21 != (byte *)(uVar12 + 0x1c));
+    if ((int)((ulonglong)bVar15 - (ulonglong)bVar16) != 0) goto LAB_823f51b4;
+  }
+  if ((bVar1) && (uVar12 = puVar9[1], uVar12 != 0)) {
+    if (*(int *)(uVar12 + 0x10) != 0) {
+      pbVar21 = (byte *)(uVar12 + 0x14);
+      pbVar20 = local_4e0;
+      do {
+        bVar15 = *pbVar21;
+        bVar16 = *pbVar20;
+        if ((ulonglong)bVar15 - (ulonglong)bVar16 != 0) break;
+        pbVar21 = pbVar21 + 1;
+        pbVar20 = pbVar20 + 1;
+      } while (pbVar21 != (byte *)(uVar12 + 0x50));
+      if ((int)((ulonglong)bVar15 - (ulonglong)bVar16) == 0) goto LAB_823f5404;
+    }
+    _Session_DeleteSession__YAXPAUSessionData___Z();
+    _Session_StartClient__YA_NPAUSessionData__W4ControllerIndex_t__HPAU_XSESSION_INFO___KHH_Z
+              (puVar9[1],param_2,local_560,local_4e0,0,*puVar23,*puVar24);
+  }
+LAB_823f5404:
+  if ((*(int *)(*puVar9 + 0x10) == 0) &&
+     (cVar14 = Assert_MyHandler("c:\\t6\\code\\src\\client_mp\\party.cpp",0x1218,0,
+                                0xffffffff8203e250,""), cVar14 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  cVar14 = _Session_NeedToSyncParams__YA_NPAUSessionData__HHH_Z(*puVar9,*puVar23,*puVar24,uVar10);
+  if (cVar14 != '\0') {
+    _Session_SyncParams__YAXW4ControllerIndex_t__PAUSessionData__HHH_Z
+              (param_2,*puVar9,*puVar23,*puVar24,uVar10);
+  }
+  if (puVar9[1] != 0) {
+    uVar6 = _Session_CurrentFlags__YAHPAUSessionData___Z();
+    if ((((uint)uVar6 ^ local_560) & 0x200) != 0) {
+      uVar6 = uVar6 | 0x200;
+    }
+    cVar14 = _Session_NeedToSyncParams__YA_NPAUSessionData__HHH_Z(puVar9[1],*puVar23,*puVar24,uVar6)
+    ;
+    if (cVar14 != '\0') {
+      _Session_SyncParams__YAXW4ControllerIndex_t__PAUSessionData__HHH_Z
+                (param_2,puVar9[1],*puVar23,*puVar24,uVar6);
+    }
+  }
+  if (bVar18) {
+    _Party_ReAddAllPlayers__YAXPAUPartyData_s___Z(puVar9);
+  }
+  *(undefined1 *)((int)puVar9 + 0x9641) = 0;
+  _Part_PartyState_SetMaxPlayers__YAXPAUPartyData_s___Z(puVar9);
+  _Com_SetPrivateClients__YA_NH_Z(*puVar24);
+  XMemCpy(puVar9 + 0x2511,(ulonglong)*puVar9 + 0x14,0x3c);
+  *(undefined1 *)(puVar9 + 0x2cb7) = 1;
+LAB_823f5528:
+  __restgprlr_14();
+  return;
 }
 
 
@@ -3785,31 +8552,259 @@ void _PartyClient_SendJoinParty__YAXPAUPartyData_s__W4ControllerIndex_t___Z(int 
 // 823F55D0  ?PartyClient_HandleProfilesMsg@@YAXPAUPartyData_s@@W4ControllerIndex_t@@Unetadr_t@@PAUmsg_t@@@Z  (line unknown)
 
 void _PartyClient_HandleProfilesMsg__YAXPAUPartyData_s__W4ControllerIndex_t__Unetadr_t__PAUmsg_t___Z
-               (void)
+               (undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_23();
+  int iVar3;
+  char *_Str;
+  int iVar4;
+  int iVar5;
+  char cVar6;
+  undefined8 uVar1;
+  undefined8 uVar2;
+  undefined8 in_r8;
+  undefined4 *puVar7;
+  undefined4 *puVar8;
+  ulonglong uVar9;
+  ulonglong uVar10;
+  byte *pbVar11;
+  int *piVar12;
+  longlong lVar13;
+  undefined4 uStack_74;
+  undefined8 local_70;
+  undefined8 local_68;
+  uint local_60;
+  
+  iVar3 = __savegprlr_23();
+  uVar9 = 0;
+  if (*(int *)(iVar3 + 0x95a4) != 1) {
+    _Com_DPrintf__YAXHPBDZZ(0xb,0xffffffff8203e788);
+    __restgprlr_23();
+    return;
+  }
+  _Str = (char *)_Cmd_Argv__YAPBDH_Z(1);
+  iVar4 = atoi(_Str);
+  lVar13 = 0;
+  uVar10 = 1;
+  piVar12 = (int *)(iVar3 + 0x1a60);
+  pbVar11 = (byte *)(iVar3 + 0x208);
+  do {
+    iVar5 = _MSG_ReadBit__YAHPAUmsg_t___Z(in_r8);
+    if (iVar5 != 0) {
+      _MSG_ReadData__YAXPAUmsg_t__PAXH_Z(in_r8,piVar12 + 4,0x400);
+      if ((2 < *pbVar11) &&
+         (cVar6 = _PartyClient_IsMemberLocal__YA_NPAUPartyData_s__W4ClientNum_t___Z(iVar3,lVar13),
+         cVar6 == '\0')) {
+        *piVar12 = iVar4;
+        _Party_MemberProfileChanged__YAXPAUPartyData_s__W4ControllerIndex_t__W4ClientNum_t___Z
+                  (iVar3,param_2,lVar13);
+      }
+      uVar9 = uVar10 | uVar9;
+    }
+    lVar13 = lVar13 + 1;
+    pbVar11 = pbVar11 + 0x148;
+    piVar12 = piVar12 + 0x104;
+    uVar10 = (uVar10 & 0x7fffffff) << 1 | uVar10 >> 0x1f;
+  } while ((int)lVar13 < 0x12);
+  uVar1 = _va__YAPADPBDZZ(0xffffffff8203e774,*(undefined4 *)(iVar3 + 0x95dc),iVar4,uVar9);
+  puVar7 = &uStack_74;
+  puVar8 = (undefined4 *)(iVar3 + 0x942c);
+  lVar13 = 5;
+  do {
+    puVar8 = puVar8 + 1;
+    puVar7 = puVar7 + 1;
+    *puVar7 = *puVar8;
+    lVar13 = lVar13 + -1;
+  } while (lVar13 != 0);
+  uVar2 = _Com_ControllerIndex_GetNetworkID__YA_AW4netsrc_t__W4ControllerIndex_t___Z(param_2);
+  _NET_OutOfBandPrint__YA_NW4netsrc_t__Unetadr_t__PBD_Z
+            (uVar2,local_70,local_68,(ulonglong)local_60 << 0x20,uVar1);
+  __restgprlr_23();
+  return;
 }
 
 
 // 823F5720  ?PartyClient_GetInfoMsg@@YAXPAUPartyData_s@@W4ControllerIndex_t@@Unetadr_t@@PAUmsg_t@@@Z  (line unknown)
+// global party_joinInProgressAllowed 8314ba4c HighGlobal dvar_t * (4)
+// global party_maxplayers 8314015c HighGlobal dvar_t * (4)
+// global ui_gametype 84177990 HighGlobal dvar_t * (4)
+// global ui_mapname 84177894 HighGlobal dvar_t * (4)
+// global party_hostname 83140154 HighGlobal dvar_t * (4)
 
-void _PartyClient_GetInfoMsg__YAXPAUPartyData_s__W4ControllerIndex_t__Unetadr_t__PAUmsg_t___Z(void)
+void _PartyClient_GetInfoMsg__YAXPAUPartyData_s__W4ControllerIndex_t__Unetadr_t__PAUmsg_t___Z
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+               ulonglong param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_24();
+  int iVar5;
+  char cVar6;
+  undefined8 uVar1;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  undefined8 uVar4;
+  short sStack00000024;
+  undefined8 uStack00000028;
+  
+  iVar5 = __savegprlr_24();
+  cVar6 = _Com_SessionMode_IsOnlineGame__YA_NXZ();
+  if ((cVar6 == '\0') &&
+     (cVar6 = _Com_SessionMode_IsMode__YA_NW4eSessionModes___Z(1), cVar6 != '\0')) {
+    if (*(int *)(iVar5 + 0x9598) == 0) {
+      _Com_DPrintf__YAXHPBDZZ(0xb,0xffffffff8203e7ac);
+      __restgprlr_24();
+      return;
+    }
+    cVar6 = _IsServerRunning__YA_NXZ();
+    if ((cVar6 == '\0') ||
+       (cVar6 = _Dvar_GetBool__YA_NPBUdvar_t___Z(party_joinInProgressAllowed), cVar6 != '\0')) {
+      sStack00000024 = (short)((ulonglong)param_3 >> 0x10);
+      uStack00000028 = param_4;
+      if (sStack00000024 == 0x3e9) {
+        uStack00000028 = CONCAT44(3,(int)param_4);
+      }
+      _Dvar_GetInt__YAHPBUdvar_t___Z(party_maxplayers);
+      _Party_CountMembersEvenIfInactive__YAHPBUPartyData_s___Z(iVar5);
+      uVar1 = _Dvar_GetString__YAPBDPBUdvar_t___Z(ui_gametype);
+      uVar2 = _Dvar_GetString__YAPBDPBUdvar_t___Z(ui_mapname);
+      uVar3 = _Dvar_GetString__YAPBDPBUdvar_t___Z(party_hostname);
+      uVar4 = _Cmd_Argv__YAPBDH_Z(1);
+      _SVC_Info__YAXUnetadr_t__PBD111HHHH_Z
+                (param_3,uStack00000028,param_5 & 0xffffffff00000000,uVar4,uVar3,uVar2,uVar1,0);
+    }
+  }
+  __restgprlr_24();
+  return;
 }
 
 
 // 823F5868  ?PartyHost_ResetState@@YAXPAUPartyData_s@@W4ControllerIndex_t@@@Z  (line unknown)
+// global party_hostname 83140154 HighGlobal dvar_t * (4)
+// global party_maxplayers 8314015c HighGlobal dvar_t * (4)
+// global party_debug 8422692c HighGlobal dvar_t * (4)
+// global DAT_83149c34 83149c34 HighGlobal int (4)
+// global DAT_83149c30 83149c30 HighGlobal int (4)
 
-void _PartyHost_ResetState__YAXPAUPartyData_s__W4ControllerIndex_t___Z(void)
+void _PartyHost_ResetState__YAXPAUPartyData_s__W4ControllerIndex_t___Z
+               (undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_23();
+  bool bVar1;
+  undefined8 in_r0;
+  undefined4 *puVar6;
+  longlong lVar2;
+  longlong lVar3;
+  undefined8 uVar4;
+  char cVar8;
+  undefined8 uVar5;
+  undefined4 uVar7;
+  byte *pbVar9;
+  undefined4 *puVar10;
+  
+  puVar6 = (undefined4 *)__savegprlr_23();
+  _PartyHost_ResetClientTimeouts__YAXPAUPartyData_s___Z();
+  _Live_SetMapPacks__YAXH_Z(puVar6[0x257a]);
+  lVar2 = _Session_PrivateSlots__YAHPAUSessionData___Z(*puVar6);
+  lVar3 = _Session_PublicSlots__YAHPBUSessionData___Z(*puVar6);
+  _Party_SetMaxPlayers__YAXPAUPartyData_s__H_Z(puVar6,lVar2 + lVar3);
+  _Dvar_SetString__YAXPBUdvar_t__PBD_Z(party_hostname,puVar6 + puVar6[0x2526] * 0x52 + 0x92);
+  if (puVar6[1] != 0) {
+    _Com_SetPrivateClients__YA_NH_Z(1);
+    _Live_SetCurrentGametype__YAXXZ();
+    if (*(int *)(puVar6[1] + 0x10) == 0) {
+      lVar2 = _Dvar_GetInt__YAHPBUdvar_t___Z(party_maxplayers);
+      uVar4 = _GamerProfile_GetInt__YAHW4profile_setting__W4ControllerIndex_t___Z(0x22,param_2);
+      uVar4 = _Live_SetPartyPrivacyFlags__YAHHH_Z(0x223,uVar4);
+      cVar8 = _Com_SessionMode_IsMode__YA_NW4eSessionModes___Z(0);
+      if ((cVar8 != '\0') ||
+         (cVar8 = _Com_SessionMode_IsMode__YA_NW4eSessionModes___Z(1), cVar8 != '\0')) {
+        uVar4 = 0x21;
+      }
+      lVar3 = _Com_GetPrivateClients__YAHXZ();
+      uVar5 = _Com_GetPrivateClients__YAHXZ();
+      _Session_StartHost__YAXPAUSessionData__HHH_N_Z(puVar6[1],uVar4,uVar5,lVar2 - lVar3,0);
+    }
+  }
+  *(undefined1 *)((int)puVar6 + 0x954a) = 0;
+  puVar6[0x2588] = 0;
+  _Party_SetUIPlayerCount__YAXPAUPartyData_s___Z(puVar6);
+  _PartyHost_GamestateChanged__YAXPAUPartyData_s__PBD_Z(puVar6,0xffffffff8203e8b8);
+  puVar10 = puVar6 + 0xae;
+  lVar2 = -0x7cf567cc;
+  do {
+    XMemCpy(lVar2,puVar10,0x24);
+    lVar2 = lVar2 + 0x24;
+    puVar10 = puVar10 + 0x52;
+  } while ((int)lVar2 < -0x7cf56544);
+  lVar2 = 0;
+  pbVar9 = (byte *)(puVar6 + 0x82);
+  do {
+    if (2 < *pbVar9) {
+      _PartyHost_MarkMemberInfoDirty__YAXPAUPartyData_s__H_Z(puVar6,lVar2);
+      if (*pbVar9 != 4) {
+        cVar8 = _Session_IsUserRegistered__YA_NPBUSessionData__W4ClientNum_t___Z(*puVar6,lVar2);
+        if (cVar8 == '\0') {
+          uVar4 = _va__YAPADPBDZZ(0xffffffff8203e81c,*(undefined4 *)*puVar6,lVar2);
+          cVar8 = Assert_MyHandler(0xffffffff82039dd8,0x1c3a,0,0xffffffff8203e840,0xffffffff82002960
+                                   ,uVar4);
+          if (cVar8 == '\0') {
+            trapWord(0x1f,in_r0,0x16);
+          }
+        }
+      }
+    }
+    lVar2 = lVar2 + 1;
+    pbVar9 = pbVar9 + 0x148;
+  } while ((int)lVar2 < 0x12);
+  if (*(char *)(puVar6 + 0x2552) != '\x02') {
+    *(char *)(puVar6 + 0x2552) = '\x01';
+  }
+  puVar6[0x254c] = 0;
+  _Live_SetPartyState__YAXH_Z(0);
+  if (puVar6[0x2577] == 0) {
+    _Live_SetLobbyPresence__YAXW4ControllerIndex_t___Z(param_2);
+    if ((puVar6[0x2566] == 0) ||
+       (cVar8 = _Com_GameMode_IsMode__YA_NW4eGameModes___Z(3), cVar8 == '\0')) {
+      pbVar9 = (byte *)(puVar6 + 0x258e);
+      if (*pbVar9 != (*pbVar9 & 3 | 4)) {
+        cVar8 = _Dvar_GetInt__YAHPBUdvar_t___Z(party_debug);
+        if (cVar8 != '\0') {
+          _Com_Printf__YAXHPBDZZ(0xb,0xffffffff82032a20,4);
+        }
+        *pbVar9 = *pbVar9 & 3 | 4;
+      }
+    }
+    else {
+      uVar7 = _Sys_Milliseconds__YAHXZ();
+      puVar6[0x256c] = uVar7;
+      _SetLobbyState__YAXPAUPartyData_s__E_Z(puVar6,0x40);
+    }
+    goto LAB_823f5c10;
+  }
+  if ((puVar6[0x2577] != 1) &&
+     (cVar8 = Assert_MyHandler(0xffffffff82039dd8,0x1c55,0,0xffffffff8203e7ec,0xffffffff8203e804),
+     cVar8 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if (DAT_83149c34 == 1) {
+    bVar1 = true;
+    if (DAT_83149c30 == 0) goto LAB_823f5bf8;
+  }
+  else {
+LAB_823f5bf8:
+    bVar1 = false;
+  }
+  if (!bVar1) {
+    _Live_SetPartyPresence__YAXW4ControllerIndex_t___Z(param_2);
+  }
+LAB_823f5c10:
+  XMemSet(puVar6 + 0x255e,0,0x10);
+  XMemSet(puVar6 + 0x2562,0,0x10);
+  uVar7 = _Sys_Milliseconds__YAHXZ();
+  puVar6[0x2523] = uVar7;
+  uVar7 = _Sys_Milliseconds__YAHXZ();
+  puVar6[0x2522] = uVar7;
+  __restgprlr_23();
+  return;
 }
 
 
@@ -4069,45 +9064,445 @@ longlong _Party_ShowMatchBeginTimer__YA_NPAUPartyData_s___Z(int param_1)
 
 
 // 823F6378  ?PartyClient_UpdateLocalClient@@YAXPAUPartyData_s@@W4ControllerIndex_t@@W4LocalClientNum_t@@@Z  (line unknown)
+// global party_vetoPassed 83140224 HighGlobal dvar_t * (4)
+// global party_maxMemberUpdateInterval 83140134 HighGlobal dvar_t * (4)
+// global party_minMemberUpdateInterval 8314ba18 HighGlobal dvar_t * (4)
+// global party_memberUpdateBackoffRate 83140688 HighGlobal dvar_t * (4)
 
 void _PartyClient_UpdateLocalClient__YAXPAUPartyData_s__W4ControllerIndex_t__W4LocalClientNum_t___Z
-               (void)
+               (undefined8 param_1,longlong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_23();
+  int iVar1;
+  int iVar2;
+  int iVar5;
+  char cVar10;
+  longlong lVar3;
+  int iVar6;
+  int iVar7;
+  int iVar8;
+  undefined4 uVar9;
+  undefined8 uVar4;
+  longlong *plVar11;
+  int iVar12;
+  int iVar13;
+  int iVar14;
+  undefined8 uVar15;
+  double dVar16;
+  undefined1 auStack_1a0 [416];
+  
+  iVar5 = __savegprlr_23();
+  cVar10 = _Live_IsSignedIn__YA_NW4ControllerIndex_t___Z(param_2);
+  if (cVar10 != '\0') {
+    lVar3 = _Live_GetXuid__YA_KW4ControllerIndex_t___Z(param_2);
+    iVar14 = 0;
+    plVar11 = (longlong *)(iVar5 + 0x240);
+    while ((*(byte *)(plVar11 + -7) < 2 || (*plVar11 != lVar3))) {
+      iVar14 = iVar14 + 1;
+      plVar11 = plVar11 + 0x29;
+      if (0x11 < iVar14) {
+        __restgprlr_23();
+        return;
+      }
+    }
+    if (-1 < iVar14) {
+      iVar12 = iVar14 * 0x148 + iVar5;
+      iVar13 = iVar12 + 0x208;
+      iVar6 = _Sys_Milliseconds__YAHXZ();
+      cVar10 = _Dvar_GetBool__YA_NPBUdvar_t___Z(party_vetoPassed);
+      if (cVar10 != '\0') {
+        *(undefined4 *)(iVar5 + 0x95a8) = 0;
+      }
+      _Party_UpdateTeamSwitch__YAXPAUPartyData_s__W4ClientNum_t___Z(iVar5,iVar14);
+      iVar2 = (int)((param_2 + 0x2562U & 0xffffffff) << 2);
+      iVar1 = *(int *)(iVar2 + iVar5);
+      iVar7 = _Dvar_GetInt__YAHPBUdvar_t___Z(party_maxMemberUpdateInterval);
+      iVar8 = _Dvar_GetInt__YAHPBUdvar_t___Z(party_minMemberUpdateInterval);
+      if (iVar1 < iVar7) {
+        iVar7 = iVar1;
+      }
+      if (iVar7 <= iVar8) {
+        iVar7 = iVar8;
+      }
+      iVar1 = (int)((param_2 + 0x255eU & 0xffffffff) << 2);
+      if (iVar7 < iVar6 - *(int *)(iVar1 + iVar5)) {
+        XMemCpy(auStack_1a0,iVar13,0x148);
+        _Party_UpdateLocalClient__YAXPAUPartyData_s__W4ControllerIndex_t__HPAUPartyMember___Z
+                  (iVar5,param_2,iVar14,auStack_1a0);
+        cVar10 = _Party_MemberEqual__YA_NPAUPartyMember__0_Z(iVar13,auStack_1a0);
+        if (cVar10 == '\0') {
+          _PartyClient_SendMemberMsg__YAXPAUPartyData_s__W4ControllerIndex_t__PAUPartyMember__2_Z
+                    (iVar5,param_2,iVar13,auStack_1a0);
+          uVar9 = _Sys_Milliseconds__YAHXZ();
+          *(undefined4 *)(iVar1 + iVar5) = uVar9;
+          dVar16 = (double)_Dvar_GetFloat__YAMPBUdvar_t___Z(party_memberUpdateBackoffRate);
+          iVar7 = (int)(dVar16 * (double)(longlong)iVar7);
+        }
+        else {
+          dVar16 = (double)_Dvar_GetFloat__YAMPBUdvar_t___Z(party_memberUpdateBackoffRate);
+          iVar7 = (int)((double)(longlong)iVar7 / dVar16);
+        }
+      }
+      *(int *)(iVar2 + iVar5) = iVar7;
+      if ((*(int *)(iVar5 + 0x95dc) == 1) &&
+         (cVar10 = _Com_GameMode_IsMode__YA_NW4eGameModes___Z(6), cVar10 != '\0')) {
+        uVar9 = *(undefined4 *)(iVar12 + 0x338);
+        uVar15 = *(undefined8 *)(iVar12 + 0x330);
+        uVar4 = _League_GetCurrentID__YAHXZ();
+        _League_SetCurrentTeamID__YAXW4ControllerIndex_t__H_KH_Z(param_2,uVar4,uVar15,uVar9);
+      }
+      _CL_SendVoiceTestPackets__YAXW4ControllerIndex_t___Z(param_2);
+      _Party_UpdateProfile__YAXPAUPartyData_s__W4ControllerIndex_t___Z(iVar5,param_2);
+    }
+  }
+  __restgprlr_23();
+  return;
 }
 
 
 // 823F65B0  ?increaseCapacity@?$bdFastArray@P6AXXZ@@QAAXI@Z  (line unknown)
 
-void _increaseCapacity___bdFastArray_P6AXXZ__QAAXI_Z(void)
+void _increaseCapacity___bdFastArray_P6AXXZ__QAAXI_Z(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined4 *puVar1;
+  ulonglong uVar2;
+  undefined8 uVar3;
+  
+  puVar1 = (undefined4 *)__savegprlr_29();
+  uVar2 = (ulonglong)(uint)puVar1[1];
+  if ((param_2 & 0xffffffff) <= uVar2) {
+    param_2 = uVar2;
+  }
+  uVar2 = uVar2 + param_2;
+  uVar3 = 0;
+  if (uVar2 != 0) {
+    uVar3 = _allocate_bdMemory__SAPAXI_Z((uVar2 & 0x3fffffff) << 2);
+    if (puVar1[2] != 0) {
+      XMemCpy(uVar3,*puVar1,puVar1[2] << 2);
+    }
+  }
+  _deallocate_bdMemory__SAXPAX_Z(*puVar1);
+  *puVar1 = (int)uVar3;
+  puVar1[1] = (int)uVar2;
+  __restgprlr_29();
+  return;
 }
 
 
-// 823F6620  Party_GetStatus_ZombiePublicSoloMatch  (line unknown)
+// 823F6620  ?Party_GetStatus_ZombiePublicSoloMatch@@YAPBDPAUPartyData_s@@@Z  (line unknown)
+// global party_minplayers 8314b988 HighGlobal dvar_t * (4)
+// global party_readyPercentRequired 831400e8 HighGlobal dvar_t * (4)
+// global party_readyAllowOnlyLocalPlayers 831400e0 HighGlobal dvar_t * (4)
 
-/* char const * __cdecl Party_GetStatus_ZombiePublicSoloMatch(struct PartyData_s *) */
-
-char * Party_GetStatus_ZombiePublicSoloMatch(PartyData_s *param_1)
+void _Party_GetStatus_ZombiePublicSoloMatch__YAPBDPAUPartyData_s___Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27(param_1);
+  undefined4 uVar1;
+  byte bVar2;
+  int iVar4;
+  char cVar8;
+  undefined8 uVar3;
+  int iVar5;
+  int iVar6;
+  int iVar7;
+  double dVar9;
+  double dVar10;
+  
+  iVar4 = __savegprlr_27();
+  if (*(int *)(iVar4 + 0x95a0) != 0) {
+    bVar2 = *(byte *)(iVar4 + 0x9638) & 0xfc;
+    if (bVar2 == 4) {
+      if (*(int *)(iVar4 + 0x95a4) == 0) {
+        iVar7 = 0;
+      }
+      else {
+        iVar7 = _Party_CountMembersEvenIfInactive__YAHPBUPartyData_s___Z(iVar4);
+      }
+      iVar5 = _Dvar_GetInt__YAHPBUdvar_t___Z(party_minplayers);
+      iVar5 = iVar5 - iVar7;
+      dVar9 = (double)_Dvar_GetFloat__YAMPBUdvar_t___Z(party_readyPercentRequired);
+      dVar10 = 0.0;
+      cVar8 = _Dvar_GetBool__YA_NPBUdvar_t___Z(party_readyAllowOnlyLocalPlayers);
+      if (((iVar5 < 1) && (0.0 < dVar9)) && (cVar8 == '\0')) {
+        iVar7 = *(int *)(iVar4 + 0x95a4);
+        if (iVar7 == 0) {
+          iVar6 = 0;
+        }
+        else {
+          iVar6 = _Party_CountMembersEvenIfInactive__YAHPBUPartyData_s___Z(iVar4);
+        }
+        if (iVar7 == 0) {
+          iVar7 = 0;
+        }
+        else {
+          iVar7 = _PartyClient_CountLocalMembersEvenIfInactive__YAHPAUPartyData_s___Z(iVar4);
+        }
+        if (iVar6 == iVar7) {
+          iVar5 = 1;
+        }
+      }
+      dVar9 = (double)_Dvar_GetFloat__YAMPBUdvar_t___Z(party_readyPercentRequired);
+      if ((dVar10 < dVar9) && (iVar5 < 1)) {
+        iVar4 = _Party_HowManyReadiesNeeded__YAHPAUPartyData_s___Z(iVar4);
+        if (iVar4 == 1) {
+          _UI_SafeTranslateString__YAPBDPBD_Z(0xffffffff8203eca0);
+          __restgprlr_27();
+          return;
+        }
+        goto LAB_823f66a4;
+      }
+    }
+    else if (bVar2 == 0x10) {
+      cVar8 = _Party_ShowMatchBeginTimer__YA_NPAUPartyData_s___Z();
+      if (cVar8 != '\0') {
+        uVar1 = *(undefined4 *)(iVar4 + 0x9628);
+        uVar3 = _UI_SafeTranslateString__YAPBDPBD_Z(0xffffffff8203ecd8);
+        _UI_ReplaceConversionInt__YAPBDPBDH_Z(uVar3,uVar1);
+        __restgprlr_27();
+        return;
+      }
+LAB_823f66a4:
+      _UI_SafeTranslateString__YAPBDPBD_Z(0xffffffff8203ecc0);
+      __restgprlr_27();
+      return;
+    }
+  }
+  _UI_SafeTranslateString__YAPBDPBD_Z(0xffffffff8203ec8c);
+  __restgprlr_27();
+  return;
 }
 
 
 // 823F67E0  ?Party_GetStatus@@YAPBDPAUPartyData_s@@PAH@Z  (line unknown)
+// global party_maxplayers 8314015c HighGlobal dvar_t * (4)
+// global g_partyProber 82d6e05c HighGlobal undefined * (4)
+// global DAT_83149c30 83149c30 HighGlobal int (4)
+// global DAT_83149b34 83149b34 HighGlobal char (1)
+// global party_minplayers 8314b988 HighGlobal dvar_t * (4)
+// global party_readyPercentRequired 831400e8 HighGlobal dvar_t * (4)
+// global party_readyAllowOnlyLocalPlayers 831400e0 HighGlobal dvar_t * (4)
 
-void _Party_GetStatus__YAPBDPAUPartyData_s__PAH_Z(void)
+void _Party_GetStatus__YAPBDPAUPartyData_s__PAH_Z(undefined8 param_1,int *param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_26();
+  undefined4 uVar1;
+  byte bVar2;
+  int iVar6;
+  bool bVar9;
+  char cVar10;
+  int iVar7;
+  undefined8 uVar3;
+  undefined8 uVar4;
+  longlong lVar5;
+  int iVar8;
+  int *piVar11;
+  longlong lVar12;
+  double dVar13;
+  double dVar14;
+  int local_50;
+  int local_4c;
+  undefined4 local_48;
+  undefined4 local_44;
+  
+  iVar6 = __savegprlr_26();
+  piVar11 = (int *)(iVar6 + 0x95a4);
+  *param_2 = -1;
+  if (*piVar11 == 0) {
+LAB_823f6c88:
+    __restgprlr_26(0xffffffff8225c6da);
+    return;
+  }
+  bVar9 = Com_SessionMode_IsZombiesGame();
+  if (((bVar9) && (cVar10 = _Com_SessionMode_IsPublicOnlineGame__YA_NXZ(), cVar10 != '\0')) &&
+     (iVar7 = _Dvar_GetInt__YAHPBUdvar_t___Z(party_maxplayers), iVar7 == 1)) {
+    _Party_GetStatus_ZombiePublicSoloMatch__YAPBDPAUPartyData_s___Z(iVar6);
+    __restgprlr_26();
+    return;
+  }
+  if (*(int *)(iVar6 + 0x95a0) == 0) {
+    cVar10 = _PartyProber_IsSearching__YA_NPAUPartyProber___Z(g_partyProber);
+    if (cVar10 == '\0') {
+      cVar10 = _Live_QoSInProgress__YA_NXZ();
+      if (cVar10 != '\0') {
+        local_50 = (int)*(float *)(iVar6 + 0x955c);
+        local_48 = *(undefined4 *)(iVar6 + 0x9560);
+        local_44 = *(undefined4 *)(iVar6 + 0x9564);
+        local_4c = (int)((*(float *)(iVar6 + 0x955c) - (float)(longlong)local_50) * 10.0);
+        uVar3 = _UI_SafeTranslateString__YAPBDPBD_Z(0xffffffff8203eeb0);
+        _UI_ReplaceConversionInts__YAPBDPBDHPAH_Z(uVar3,4,&local_50);
+        __restgprlr_26();
+        return;
+      }
+      uVar3 = _PartyProber_GetHostCount__YAHPAUPartyProber__H_Z(g_partyProber,2);
+      if ((int)uVar3 != 0) {
+        uVar4 = _UI_SafeTranslateString__YAPBDPBD_Z(0xffffffff8203ee9c);
+        _UI_ReplaceConversionInt__YAPBDPBDH_Z(uVar4,uVar3);
+        __restgprlr_26();
+        return;
+      }
+      goto LAB_823f6c88;
+    }
+    iVar7 = _Content_GetAvailableContentPacks__YAHXZ();
+    if (iVar7 == 2) {
+      uVar3 = _UI_GetBusyDotsIndicator__YAPADXZ();
+      uVar4 = _UI_SafeTranslateString__YAPBDPBD_Z(0xffffffff8203eec8);
+      _UI_ReplaceConversionString__YAPBDPBD0_Z(uVar4,uVar3);
+      __restgprlr_26();
+      return;
+    }
+  }
+  uVar3 = _Com_ControllerIndexes_GetPrimary__YA_AW4ControllerIndex_t__XZ();
+  cVar10 = _PartyMigrate_MigrateActive__YA_NPAUPartyData_s__W4ControllerIndex_t___Z(iVar6,uVar3);
+  if (cVar10 != '\0') {
+    iVar7 = _Sys_Milliseconds__YAHXZ();
+    *param_2 = (int)((double)(longlong)(iVar7 - *(int *)(iVar6 + 0xc)) * 0.001);
+    _UI_SafeTranslateString__YAPBDPBD_Z(0xffffffff8203ee88);
+    __restgprlr_26();
+    return;
+  }
+  if ((DAT_83149c30 == 0) || (bVar9 = true, DAT_83149b34 == '\0')) {
+    bVar9 = false;
+  }
+  if ((!bVar9) && ((*(byte *)(iVar6 + 0x9638) & 1) != 0)) {
+    _UI_SafeTranslateString__YAPBDPBD_Z(0xffffffff8203ee6c);
+    __restgprlr_26();
+    return;
+  }
+  bVar2 = *(byte *)(iVar6 + 0x9638) & 0xfc;
+  if (bVar2 < 0x11) {
+    if (bVar2 == 0x10) {
+      cVar10 = _Party_ShowMatchBeginTimer__YA_NPAUPartyData_s___Z(iVar6);
+      if (cVar10 != '\0') {
+        uVar1 = *(undefined4 *)(iVar6 + 0x9628);
+        uVar3 = _UI_SafeTranslateString__YAPBDPBD_Z(0xffffffff8203ecd8);
+        _UI_ReplaceConversionInt__YAPBDPBDH_Z(uVar3,uVar1);
+        __restgprlr_26();
+        return;
+      }
+      cVar10 = _Com_GameMode_IsMode__YA_NW4eGameModes___Z(3);
+      if (cVar10 != '\0') {
+        _UI_SafeTranslateString__YAPBDPBD_Z(0xffffffff8203ed8c);
+        __restgprlr_26();
+        return;
+      }
+      cVar10 = _Com_GameMode_IsMode__YA_NW4eGameModes___Z(6);
+      if (cVar10 != '\0') {
+        _UI_SafeTranslateString__YAPBDPBD_Z(0xffffffff8203ed6c);
+        __restgprlr_26();
+        return;
+      }
+    }
+    else {
+      if (bVar2 != 4) {
+        if (bVar2 == 8) {
+          _UI_SafeTranslateString__YAPBDPBD_Z(0xffffffff8203ee58);
+          __restgprlr_26();
+          return;
+        }
+        goto LAB_823f6d44;
+      }
+      cVar10 = _Com_SessionMode_IsPublicOnlineGame__YA_NXZ();
+      if (cVar10 == '\0') {
+        _Party_AreWeHost__YA_NPAUPartyData_s___Z(iVar6);
+        goto LAB_823f6c88;
+      }
+      if (*piVar11 == 0) {
+        lVar12 = 0;
+      }
+      else {
+        lVar12 = _Party_CountMembersEvenIfInactive__YAHPBUPartyData_s___Z(iVar6);
+      }
+      lVar5 = _Dvar_GetInt__YAHPBUdvar_t___Z(party_minplayers);
+      lVar5 = lVar5 - lVar12;
+      dVar13 = (double)_Dvar_GetFloat__YAMPBUdvar_t___Z(party_readyPercentRequired);
+      dVar14 = 0.0;
+      cVar10 = _Dvar_GetBool__YA_NPBUdvar_t___Z(party_readyAllowOnlyLocalPlayers);
+      if ((((int)lVar5 < 1) && (0.0 < dVar13)) && (cVar10 == '\0')) {
+        iVar7 = *piVar11;
+        if (iVar7 == 0) {
+          iVar8 = 0;
+        }
+        else {
+          iVar8 = _Party_CountMembersEvenIfInactive__YAHPBUPartyData_s___Z(iVar6);
+        }
+        if (iVar7 == 0) {
+          iVar7 = 0;
+        }
+        else {
+          iVar7 = _PartyClient_CountLocalMembersEvenIfInactive__YAHPAUPartyData_s___Z(iVar6);
+        }
+        if (iVar8 == iVar7) {
+          lVar5 = 1;
+        }
+      }
+      dVar13 = (double)_Dvar_GetFloat__YAMPBUdvar_t___Z(party_readyPercentRequired);
+      iVar7 = (int)lVar5;
+      if ((dVar13 <= dVar14) || (0 < iVar7)) {
+        if (iVar7 == 1) {
+          _UI_SafeTranslateString__YAPBDPBD_Z(0xffffffff8203edec);
+          __restgprlr_26();
+          return;
+        }
+        if (0 < iVar7) {
+          uVar3 = _UI_SafeTranslateString__YAPBDPBD_Z(0xffffffff8203edcc);
+          _UI_ReplaceConversionInt__YAPBDPBDH_Z(uVar3,lVar5);
+          __restgprlr_26();
+          return;
+        }
+        _UI_SafeTranslateString__YAPBDPBD_Z(0xffffffff8203eda8);
+        __restgprlr_26();
+        return;
+      }
+      iVar6 = _Party_HowManyReadiesNeeded__YAHPAUPartyData_s___Z(iVar6);
+      if (1 < iVar6) {
+        uVar3 = _Party_HowManyReadiesNeeded__YAHPAUPartyData_s___Z(0xffffffff83140690);
+        uVar4 = _UI_SafeTranslateString__YAPBDPBD_Z(0xffffffff8203ee30);
+        _UI_ReplaceConversionInt__YAPBDPBDH_Z(uVar4,uVar3);
+        __restgprlr_26();
+        return;
+      }
+      if (iVar6 == 1) {
+        uVar3 = _Party_HowManyReadiesNeeded__YAHPAUPartyData_s___Z(0xffffffff83140690);
+        uVar4 = _UI_SafeTranslateString__YAPBDPBD_Z(0xffffffff8203ee0c);
+        _UI_ReplaceConversionInt__YAPBDPBDH_Z(uVar4,uVar3);
+        __restgprlr_26();
+        return;
+      }
+    }
+    _UI_SafeTranslateString__YAPBDPBD_Z(0xffffffff8203ecc0);
+    __restgprlr_26();
+    return;
+  }
+  if (bVar2 == 0x20) {
+    *param_2 = *(int *)(iVar6 + 0x9628);
+    if ((*(int *)(iVar6 + 0x962c) < 1) || (bVar9 = true, (*(byte *)(iVar6 + 0x9638) & 0xfc) != 0x20)
+       ) {
+      bVar9 = false;
+    }
+    if (bVar9) {
+      _UI_SafeTranslateString__YAPBDPBD_Z(0xffffffff8203ed0c);
+      __restgprlr_26();
+      return;
+    }
+    _UI_SafeTranslateString__YAPBDPBD_Z(0xffffffff8203ecf0);
+    __restgprlr_26();
+    return;
+  }
+  if (bVar2 == 0x40) {
+    _UI_SafeTranslateString__YAPBDPBD_Z(0xffffffff8203ed20);
+    __restgprlr_26();
+    return;
+  }
+LAB_823f6d44:
+  cVar10 = _Party_AreWeHost__YA_NPAUPartyData_s___Z(iVar6);
+  if (cVar10 == '\0') {
+    _UI_SafeTranslateString__YAPBDPBD_Z(0xffffffff8203ed54);
+    __restgprlr_26();
+    return;
+  }
+  __restgprlr_26(0xffffffff8203ed40);
+  return;
 }
 
 
@@ -4261,22 +9656,74 @@ void _Party_ResetSessionSearchTime__YAXPAUPartyData_s___Z(int param_1)
 
 
 // 823F7128  ?Party_ClearJoinParty@@YAXPAUPartyData_s@@@Z  (line unknown)
+// global m_instance 84f1655c HighGlobal bdTrulyRandomImpl * (4)
+// global party_mergingJitter 8314012c HighGlobal dvar_t * (4)
 
 void _Party_ClearJoinParty__YAXPAUPartyData_s___Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  bdTrulyRandomImpl *pbVar1;
+  undefined8 in_r0;
+  int iVar2;
+  char cVar7;
+  int iVar3;
+  FILE *pFVar4;
+  uint uVar5;
+  uint uVar6;
+  code *local_30 [12];
+  
+  iVar2 = __savegprlr_29();
+  if ((iVar2 == 0) &&
+     (cVar7 = Assert_MyHandler(0xffffffff82039dd8,0x577,0,0xffffffff82032cc4,0xffffffff8225c6da),
+     cVar7 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  *(undefined4 *)(iVar2 + 0x959c) = 0;
+  *(uint *)(iVar2 + 0x9570) = *(uint *)(iVar2 + 0x9570) & 0xfffffffe;
+  *(uint *)(iVar2 + 0x956c) = *(uint *)(iVar2 + 0x956c) & 0xfffffffe;
+  *(uint *)(iVar2 + 0x9568) = *(uint *)(iVar2 + 0x9568) & 0xfffffffe;
+  *(uint *)(iVar2 + 0x9574) = *(uint *)(iVar2 + 0x9574) & 0xfffffffe;
+  if (bdSingleton<bdTrulyRandomImpl>::m_instance != (bdTrulyRandomImpl *)0x0) goto LAB_823f7278;
+  iVar3 = _allocate_bdMemory__SAPAXI_Z(1);
+  if (iVar3 == 0) {
+LAB_823f726c:
+    bdSingleton<bdTrulyRandomImpl>::m_instance = (bdTrulyRandomImpl *)0x0;
+  }
+  else {
+    bdSingleton<bdTrulyRandomImpl>::m_instance = (bdTrulyRandomImpl *)__0bdTrulyRandomImpl__IAA_XZ()
+    ;
+    if (bdSingleton<bdTrulyRandomImpl>::m_instance != (bdTrulyRandomImpl *)0x0) {
+      local_30[0] = _destroyInstance___bdSingleton_VbdTrulyRandomImpl____SAXXZ;
+      iVar3 = _getInstance___bdSingleton_VbdSingletonRegistryImpl____SAPAVbdSingletonRegistryImpl__XZ
+                        ();
+      if (*(char *)(iVar3 + 0x10) == '\0') {
+        _pushBack___bdFastArray_P6AXXZ__QAAXABQ6AXXZ_Z(iVar3 + 4,local_30);
+        goto LAB_823f7278;
+      }
+      pFVar4 = __iob_func();
+      _bdFprintf__YAHPAXPBDZZ
+                ((longlong)(int)pFVar4 + 0x40,0xffffffff8203ef20,0xffffffff8203eee4,0x7d);
+      _deallocate_bdMemory__SAXPAX_Z(bdSingleton<bdTrulyRandomImpl>::m_instance);
+      goto LAB_823f726c;
+    }
+  }
+  DebugBreak();
+LAB_823f7278:
+  pbVar1 = bdSingleton<bdTrulyRandomImpl>::m_instance;
+  uVar5 = _Dvar_GetInt__YAHPBUdvar_t___Z(party_mergingJitter);
+  uVar6 = _getRandomUInt_bdTrulyRandomImpl__QBAIXZ(pbVar1);
+  iVar3 = _Sys_Milliseconds__YAHXZ();
+  *(uint *)(iVar2 + 0x9554) = iVar3 + (uVar6 - (uVar6 / uVar5) * uVar5);
+  __restgprlr_29();
+  return;
 }
 
 
-// 823F72C0  PartyClient_CleanUpInviteSessions  (line unknown)
+// 823F72C0  ?PartyClient_CleanUpInviteSessions@@YAXPAUPartyData_s@@@Z  (line unknown)
 // global g_acceptingInvite 83bc0c78 HighGlobal bool (1)
 // global DAT_8313e368 8313e368 HighGlobal int (4)
 
-/* void __cdecl PartyClient_CleanUpInviteSessions(struct PartyData_s *) */
-
-void PartyClient_CleanUpInviteSessions(PartyData_s *param_1)
+void _PartyClient_CleanUpInviteSessions__YAXPAUPartyData_s___Z(PartyData_s *param_1)
 
 {
   PartyData_s *pPVar1;
@@ -4295,43 +9742,757 @@ void PartyClient_CleanUpInviteSessions(PartyData_s *param_1)
 
 
 // 823F7348  ?PartyClient_SetUpPartyForHost@@YAXPAUPartyData_s@@W4ControllerIndex_t@@PAUPartyHostDetails@@@Z  (line unknown)
+// global g_acceptingInvite 83bc0c78 HighGlobal bool (1)
+// global party_vetoButtonVisible 83140178 HighGlobal dvar_t * (4)
+// global party_vetoPassed 83140224 HighGlobal dvar_t * (4)
+// global party_readyButtonVisible 8314020c HighGlobal dvar_t * (4)
+// global party_readyAllowOnlyLocalPlayers 831400e0 HighGlobal dvar_t * (4)
 
 void _PartyClient_SetUpPartyForHost__YAXPAUPartyData_s__W4ControllerIndex_t__PAUPartyHostDetails___Z
-               (void)
+               (undefined8 param_1,undefined8 param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  undefined8 in_r0;
+  int iVar1;
+  char cVar2;
+  longlong lVar3;
+  longlong lVar4;
+  byte *pbVar5;
+  byte local_40 [8];
+  byte abStack_38 [56];
+  
+  iVar1 = __savegprlr_27();
+  if ((param_3 & 0xffffffff) == 0) {
+    cVar2 = Assert_MyHandler(0xffffffff82039dd8,0x13a2,0,0xffffffff82034858,0xffffffff8225c6da);
+    if (cVar2 == '\0') {
+      trapWord(0x1f,in_r0,0x16);
+    }
+  }
+  XMemSet(local_40,0,8);
+  pbVar5 = local_40;
+  lVar4 = param_3 + 0x14;
+  do {
+    lVar3 = (ulonglong)*pbVar5 - (ulonglong)*(byte *)lVar4;
+    if (lVar3 != 0) break;
+    pbVar5 = pbVar5 + 1;
+    lVar4 = lVar4 + 1;
+  } while (pbVar5 != abStack_38);
+  if (((int)lVar3 == 0) &&
+     (cVar2 = Assert_MyHandler(0xffffffff82039dd8,0x13a6,0,0xffffffff8203efa0,0xffffffff8225c6da),
+     cVar2 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  memcpy((void *)(iVar1 + 0x9430),(void *)param_3,0x78);
+  *(undefined4 *)(iVar1 + 0x95a0) = 1;
+  if (*(int *)(iVar1 + 0x9598) != 0) {
+    *(int *)(iVar1 + 0x9598) = 0;
+    _PartyUI_UpdateHost__YAXPAUPartyData_s___Z(iVar1);
+  }
+  _Party_ClearJoinParty__YAXPAUPartyData_s___Z(iVar1);
+  *(undefined4 *)(iVar1 + 0x9634) = 0;
+  *(undefined1 *)(iVar1 + 0x9638) = 0;
+  cVar2 = _PartyMigrate_MigrateActive__YA_NPAUPartyData_s__W4ControllerIndex_t___Z(iVar1,param_2);
+  if (cVar2 == '\0') {
+    *(undefined4 *)(iVar1 + 0x95a8) = 0;
+    *(undefined1 *)(iVar1 + 0x95ad) = 0;
+  }
+  g_acceptingInvite = false;
+  *(undefined1 *)(iVar1 + 0x9640) = 0;
+  cVar2 = _PartyMigrate_MigrateActive__YA_NPAUPartyData_s__W4ControllerIndex_t___Z(iVar1,param_2);
+  if (cVar2 == '\0') {
+    _Dvar_SetBool__YAXPBUdvar_t___N_Z(party_vetoButtonVisible,1);
+    _Dvar_SetBool__YAXPBUdvar_t___N_Z(party_vetoPassed,0);
+    _Dvar_SetBool__YAXPBUdvar_t___N_Z(party_readyButtonVisible,1);
+    _Dvar_SetBool__YAXPBUdvar_t___N_Z(party_readyAllowOnlyLocalPlayers,0);
+  }
+  _Party_PushGameLobbyJoinNotificationToLUI__YAXXZ();
+  __restgprlr_27();
+  return;
 }
 
 
 // 823F7528  ?Party_Awake@@YAXPAUPartyData_s@@W4ControllerIndex_t@@@Z  (line unknown)
+// global party_debug 8422692c HighGlobal dvar_t * (4)
+// global party_vetoButtonVisible 83140178 HighGlobal dvar_t * (4)
+// global party_vetoPassed 83140224 HighGlobal dvar_t * (4)
+// global party_readyButtonVisible 8314020c HighGlobal dvar_t * (4)
+// global party_readyAllowOnlyLocalPlayers 831400e0 HighGlobal dvar_t * (4)
+// global party_restartMatchmakingTimer 83140218 HighGlobal dvar_t * (4)
+// global party_reconnectToHostOnTimeout 83140190 HighGlobal dvar_t * (4)
+// global g_dontUpdateTeamsHack 8314bb0c HighGlobal bool (1)
+// global DAT_83149c34 83149c34 HighGlobal int (4)
+// global DAT_83149c30 83149c30 HighGlobal int (4)
+// global party_minlobbytime 831400c0 HighGlobal dvar_t * (4)
+// global party_lobbyExtensionTime 83140234 HighGlobal dvar_t * (4)
+// global party_forceMigrateAfterRound 8314013c HighGlobal dvar_t * (4)
+// global party_isPreviousMapVoted 83140684 HighGlobal dvar_t * (4)
 
-void _Party_Awake__YAXPAUPartyData_s__W4ControllerIndex_t___Z(void)
+void _Party_Awake__YAXPAUPartyData_s__W4ControllerIndex_t___Z(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_21();
+  PartyData_s PVar1;
+  bool bVar2;
+  undefined8 in_r0;
+  PartyData_s *pPVar4;
+  char cVar10;
+  undefined8 uVar3;
+  int iVar5;
+  undefined4 uVar6;
+  int iVar7;
+  int iVar8;
+  ControllerIndex_t CVar9;
+  longlong lVar11;
+  undefined8 uVar12;
+  PartyData_s *pPVar13;
+  
+  pPVar4 = (PartyData_s *)__savegprlr_21();
+  if (*(int *)(pPVar4 + 0x95a4) == 0) {
+    cVar10 = _Live_IsSignedIn__YA_NW4ControllerIndex_t___Z(param_2);
+    if ((cVar10 == '\0') ||
+       ((cVar10 = _Com_SessionMode_IsMode__YA_NW4eSessionModes___Z(1), cVar10 == '\0' &&
+        (cVar10 = _Com_SessionMode_IsMode__YA_NW4eSessionModes___Z(0), cVar10 == '\0')))) {
+      cVar10 = _Live_IsUserSignedInToLive__YA_NW4ControllerIndex_t___Z(param_2);
+      if (cVar10 != '\0') {
+        cVar10 = _Live_HasMultiplayerPrivileges__YA_NW4ControllerIndex_t___Z(param_2);
+        bVar2 = true;
+        if (cVar10 != '\0') goto LAB_823f75cc;
+      }
+      goto LAB_823f75c8;
+    }
+    bVar2 = true;
+  }
+  else {
+LAB_823f75c8:
+    bVar2 = false;
+  }
+LAB_823f75cc:
+  if (!bVar2) goto LAB_823f7b18;
+  *(int *)(pPVar4 + 0x95a4) = 1;
+  cVar10 = _Dvar_GetInt__YAHPBUdvar_t___Z(party_debug);
+  if (cVar10 != '\0') {
+    if (pPVar4 == &g_partyData) {
+      uVar12 = 0xffffffff8203de58;
+    }
+    else {
+      uVar12 = 0xffffffff8203de60;
+    }
+    uVar3 = _Sys_Milliseconds__YAHXZ();
+    _Com_Printf__YAXHPBDZZ(0xb,0xffffffff8203eff8,uVar3,uVar12);
+  }
+  _Dvar_SetBool__YAXPBUdvar_t___N_Z(party_vetoButtonVisible,1);
+  _Dvar_SetBool__YAXPBUdvar_t___N_Z(party_vetoPassed,0);
+  _Dvar_SetBool__YAXPBUdvar_t___N_Z(party_readyButtonVisible,1);
+  _Dvar_SetBool__YAXPBUdvar_t___N_Z(party_readyAllowOnlyLocalPlayers,0);
+  _Party_ResetSessionSearchTime__YAXPAUPartyData_s___Z(pPVar4);
+  if (*(int *)(pPVar4 + 0x95a0) == 0) goto LAB_823f7b18;
+  iVar5 = _Dvar_GetInt__YAHPBUdvar_t___Z(party_restartMatchmakingTimer);
+  *(int *)(pPVar4 + 0x962c) = iVar5 * 1000;
+  if (*(int *)(pPVar4 + 0x9598) == 0) {
+    _Party_TestConnectionIsEstablished__YA_NUnetadr_t__PBD_Z
+              (*(undefined8 *)(pPVar4 + 0x9430),*(undefined8 *)(pPVar4 + 0x9438),
+               (ulonglong)*(uint *)(pPVar4 + 0x9440) << 0x20,0xffffffff8203ae70);
+    pPVar13 = pPVar4 + 0x240;
+    lVar11 = 0x12;
+    do {
+      if ((1 < (byte)pPVar13[-0x38]) &&
+         (cVar10 = _Live_XUIDIsLocalPlayer__YA_N_K_Z(*(undefined8 *)pPVar13), cVar10 != '\0')) {
+        CVar9 = Live_GetControllerFromXuid(*(__uint64 *)pPVar13);
+        _PartyClient_SendHeartbeatAck__YAXPAUPartyData_s__W4ControllerIndex_t___Z(pPVar4,CVar9);
+      }
+      lVar11 = lVar11 + -1;
+      pPVar13 = pPVar13 + 0x148;
+    } while (lVar11 != 0);
+    if (*(int *)(pPVar4 + 0x95dc) == 1) {
+      uVar12 = _Com_ControllerIndex_GetLocalClientNum__YA_AW4LocalClientNum_t__W4ControllerIndex_t___Z
+                         (param_2);
+      _UI_OpenPopup__YAXW4LocalClientNum_t__PBD_Z(uVar12,0xffffffff8203eb38);
+      cVar10 = _Dvar_GetBool__YA_NPBUdvar_t___Z(party_reconnectToHostOnTimeout);
+      if (cVar10 != '\0') {
+        uVar6 = _Sys_Milliseconds__YAHXZ();
+        *(undefined4 *)(pPVar4 + 0x9488) = uVar6;
+      }
+    }
+  }
+  else {
+    if (pPVar4 == &g_partyData) {
+      _GamerProfile_SetInt__YAXW4profile_setting__W4ControllerIndex_t__H_Z
+                (0x22,param_2,*(undefined4 *)(pPVar4 + 0x95d8));
+    }
+    _PartyHost_ResetState__YAXPAUPartyData_s__W4ControllerIndex_t___Z(pPVar4,param_2);
+    *(undefined4 *)(pPVar4 + 0x9628) = 0;
+    uVar6 = _Sys_Milliseconds__YAHXZ();
+    lVar11 = 0;
+    pPVar13 = pPVar4 + 0x208;
+    *(undefined4 *)(pPVar4 + 0xb2d8) = uVar6;
+    do {
+      PVar1 = *pPVar13;
+      if (2 < (byte)PVar1) {
+        if (PVar1 == (PartyData_s)0x4) {
+          XMemSet(pPVar13,0,0x148);
+          *pPVar13 = (PartyData_s)0x0;
+        }
+        else if (((*(int *)(pPVar4 + 0x95dc) == 1) && (PVar1 == (PartyData_s)0x3)) &&
+                (iVar5 = _Voice_FindUser__YAHPBUSessionData___K_Z
+                                   (*(undefined4 *)pPVar4,*(undefined8 *)(pPVar13 + 0x38)),
+                iVar5 == -1)) {
+          _Voice_RegisterRemotePlayer__YA_NW4ControllerIndex_t__PAUSessionData___KW4ClientNum_t___Z
+                    (param_2,*(undefined4 *)pPVar4,*(undefined8 *)(pPVar13 + 0x38),lVar11);
+        }
+      }
+      lVar11 = lVar11 + 1;
+      pPVar13 = pPVar13 + 0x148;
+    } while ((int)lVar11 < 0x12);
+    _Party_SetUIPlayerCount__YAXPAUPartyData_s___Z(pPVar4);
+    _PartyHost_ClearReadies__YAXPAUPartyData_s___Z(pPVar4);
+    _PartyHost_ClearVetoes__YAXPAUPartyData_s___Z(pPVar4);
+    if (*(int *)(pPVar4 + 0x95dc) == 1) {
+      g_dontUpdateTeamsHack = false;
+      *(undefined4 *)(pPVar4 + 0x9624) = 0;
+      if ((DAT_83149c34 != 1) || (bVar2 = true, DAT_83149c30 == 0)) {
+        bVar2 = false;
+      }
+      if (!bVar2) {
+        _PartyHost_SyncVoiceDataForAllPlayers__YAXPAUPartyData_s___Z(pPVar4);
+      }
+      _PartyHost_AddMissingLocalClientsToLobby__YAXPAUPartyData_s___Z(pPVar4);
+      _PartyClient_SwitchLobbiesIfNeeded__YAXW4ControllerIndex_t__PAUPartyData_s___N_Z
+                (param_2,pPVar4,0);
+    }
+    else {
+      cVar10 = _Com_GameMode_IsMode__YA_NW4eGameModes___Z(6);
+      if (cVar10 == '\0') {
+        iVar5 = _Dvar_GetInt__YAHPBUdvar_t___Z(party_minlobbytime);
+      }
+      else {
+        iVar5 = 0;
+      }
+      cVar10 = _Demo_IsStreamingFinished__YA_NXZ();
+      if (cVar10 == '\0') {
+        _Com_ControllerIndex_GetLocalClientNum__YA_AW4LocalClientNum_t__W4ControllerIndex_t___Z
+                  (param_2);
+        iVar7 = _Demo_GetEstimatedTimeToFinishStreaming__YAHW4LocalClientNum_t___Z();
+        iVar8 = _Dvar_GetInt__YAHPBUdvar_t___Z(party_lobbyExtensionTime);
+        if (((iVar8 + iVar5) * 1000 < iVar7 * 1000) || (iVar7 * 1000 < iVar5 * 1000)) {
+LAB_823f78d4:
+          iVar7 = iVar5 * 1000;
+        }
+      }
+      else {
+        iVar7 = *(int *)(pPVar4 + 0x962c);
+        if (iVar7 < 1) goto LAB_823f78d4;
+      }
+      iVar5 = _Sys_Milliseconds__YAHXZ();
+      *(int *)(pPVar4 + 0x9624) = iVar5 + iVar7;
+      cVar10 = _Com_SessionMode_IsPublicOnlineGame__YA_NXZ();
+      if (cVar10 != '\0') {
+        _Party_ChooseNextPlaylist__YAXW4ControllerIndex_t___Z(param_2);
+      }
+      _PartyHost_SyncVoiceDataForAllPlayers__YAXPAUPartyData_s___Z(pPVar4);
+      _PartyClient_SwitchLobbiesIfNeeded__YAXW4ControllerIndex_t__PAUPartyData_s___N_Z
+                (param_2,pPVar4,0);
+    }
+  }
+  _Live_SetPartyState__YAXH_Z(0);
+  if (*(int *)(pPVar4 + 0x95dc) == 0) {
+    _Live_SetLobbyPresence__YAXW4ControllerIndex_t___Z(param_2);
+    _SetLobbyState__YAXPAUPartyData_s__E_Z(pPVar4,0x20);
+    cVar10 = _Dvar_GetBool__YA_NPBUdvar_t___Z(party_forceMigrateAfterRound);
+    if (cVar10 != '\0') {
+      pPVar4[0x954a] = (PartyData_s)0x1;
+    }
+    if (pPVar4[0x954b] != (PartyData_s)0x0) {
+      pPVar4[0x954b] = (PartyData_s)0x0;
+      _PartyMigrate_RequestFindBestHost__YAXPAUPartyData_s__W4ControllerIndex_t___Z(pPVar4,param_2);
+    }
+    uVar12 = 1;
+  }
+  else {
+    if ((*(int *)(pPVar4 + 0x95dc) != 1) &&
+       (cVar10 = Assert_MyHandler(0xffffffff82039dd8,0x1d6c,0,0xffffffff8203e7ec,0xffffffff8203e804)
+       , cVar10 == '\0')) {
+      trapWord(0x1f,in_r0,0x16);
+    }
+    if ((DAT_83149c34 != 1) || (bVar2 = true, DAT_83149c30 == 0)) {
+      bVar2 = false;
+    }
+    if (!bVar2) {
+      _Live_SetPartyPresence__YAXW4ControllerIndex_t___Z(param_2);
+    }
+    _Dvar_SetBool__YAXPBUdvar_t___N_Z(party_isPreviousMapVoted,0);
+    uVar12 = 0;
+  }
+  _LUI_CoD_SystemNeedsUpdate_LUI__YAXW4ControllerIndex_t__W4LUISystem_1__Z(param_2,uVar12);
+  uVar6 = _Sys_Milliseconds__YAHXZ();
+  *(undefined4 *)(pPVar4 + 0x948c) = uVar6;
+  uVar6 = _Sys_Milliseconds__YAHXZ();
+  *(undefined4 *)(pPVar4 + 0x9488) = uVar6;
+  *(undefined4 *)(pPVar4 + 0x95a8) = 0;
+  pPVar4[0x95ad] = (PartyData_s)0x0;
+LAB_823f7b18:
+  __restgprlr_21();
+  return;
 }
 
 
 // 823F7B20  ?PartyClient_DisconnectFromHost@@YAXPAUPartyData_s@@W4ControllerIndex_t@@PBD_N3@Z  (line unknown)
+// global DAT_8313e360 8313e360 HighGlobal int (4)
+// global com_desiredMenu 83cf53d4 HighGlobal dvar_t * (4)
+// global DAT_83149c30 83149c30 HighGlobal int (4)
+// global DAT_83149b34 83149b34 HighGlobal char (1)
+// global tu6_cleanupinaddrs 83140160 HighGlobal dvar_t * (4)
+// global DAT_84924a48 84924a48 HighGlobal undefined4 (4)
+// global DAT_84924a38 register:0000001c HighGlobal undefined4 (4)
+// global DAT_831400b0 register:0000001c HighGlobal undefined4 (4)
+// global LUI_luaVM 84d40800 HighGlobal lua_State * (4)
+// global partyend_reason 83140174 HighGlobal dvar_t * (4)
+// global tu9_offlinehostdisconnectfix 83140144 HighGlobal dvar_t * (4)
+// global DAT_8313e368 8313e368 HighGlobal int (4)
 
-void _PartyClient_DisconnectFromHost__YAXPAUPartyData_s__W4ControllerIndex_t__PBD_N3_Z(void)
+void _PartyClient_DisconnectFromHost__YAXPAUPartyData_s__W4ControllerIndex_t__PBD_N3_Z
+               (undefined8 param_1,longlong param_2,ulonglong param_3,ulonglong param_4,char param_5
+               )
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_14();
+  lua_State *plVar1;
+  undefined8 in_r0;
+  PartyData_s *pPVar5;
+  char cVar8;
+  int iVar6;
+  char cVar9;
+  ControllerIndex_t CVar7;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  undefined8 uVar4;
+  bool bVar10;
+  int *piVar11;
+  PartyData_s *pPVar12;
+  ulonglong uVar13;
+  PartyData_s *pPVar14;
+  longlong lVar15;
+  PartyData_s *pPVar16;
+  longlong lVar17;
+  int iStack_b4;
+  undefined1 local_b0;
+  undefined1 uStack_af;
+  undefined1 uStack_ae;
+  undefined1 uStack_ad;
+  undefined4 uStack_ac;
+  undefined8 local_a8;
+  uint local_a0;
+  
+  pPVar5 = (PartyData_s *)__savegprlr_14();
+  pPVar14 = pPVar5 + 0x95a0;
+  if ((*(int *)pPVar14 == 0) &&
+     (cVar8 = Assert_MyHandler(0xffffffff82039dd8,0x5ec,0,0xffffffff8203aae8,0xffffffff8225c6da),
+     cVar8 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  piVar11 = &iStack_b4;
+  lVar17 = 5;
+  cVar8 = '\0';
+  pPVar12 = pPVar5 + 0x942c;
+  do {
+    pPVar12 = pPVar12 + 4;
+    piVar11 = piVar11 + 1;
+    *piVar11 = *(int *)pPVar12;
+    lVar17 = lVar17 + -1;
+  } while (lVar17 != 0);
+  pPVar12 = pPVar5 + 0x95dc;
+  if (((*(int *)pPVar12 == 0) && ((param_4 & 0xff) != 0)) && (DAT_8313e360 != 0)) {
+    cVar8 = _PartyHost_SendPartyAwakeMsgToParty__YA_NPAUPartyData_s__W4ControllerIndex_t___Z
+                      (0xffffffff83134dc8,param_2);
+  }
+  iVar6 = _Dvar_GetInt__YAHPBUdvar_t___Z(com_desiredMenu);
+  if (iVar6 == 0x12) {
+    _Dvar_Reset__YAXPBUdvar_t__W4DvarSetSource___Z(com_desiredMenu,0);
+  }
+  uVar4 = CONCAT44(CONCAT31(CONCAT21(CONCAT11(local_b0,uStack_af),uStack_ae),uStack_ad),uStack_ac);
+  pPVar16 = pPVar5 + 0x240;
+  lVar15 = 0x12;
+  uVar13 = param_3;
+  lVar17 = param_2;
+  do {
+    if (2 < (byte)pPVar16[-0x38]) {
+      cVar9 = _Live_XUIDIsLocalPlayer__YA_N_K_Z(*(undefined8 *)pPVar16);
+      if (cVar9 != '\0') {
+        CVar7 = Live_GetControllerFromXuid(*(__uint64 *)pPVar16);
+        lVar17 = (longlong)(int)CVar7;
+        if ((((param_4 & 0xff) == 0) || (pPVar5 != &g_lobbyData)) || (DAT_8313e360 == 0)) {
+          uVar2 = _va__YAPADPBDZZ(0xffffffff8203df1c,*(int *)pPVar12);
+          uVar3 = _Com_ControllerIndex_GetNetworkID__YA_AW4netsrc_t__W4ControllerIndex_t___Z(lVar17)
+          ;
+          _NET_OutOfBandPrint__YA_NW4netsrc_t__Unetadr_t__PBD_Z
+                    (uVar3,uVar4,local_a8,(ulonglong)local_a0 << 0x20,uVar2);
+        }
+        else {
+          uVar2 = _va__YAPADPBDZZ(0xffffffff8203f14c,*(int *)pPVar12);
+          uVar3 = _Com_ControllerIndex_GetNetworkID__YA_AW4netsrc_t__W4ControllerIndex_t___Z(lVar17)
+          ;
+          _Party_MsgPrint__YAXW4netsrc_t__Unetadr_t__PBD_N_Z
+                    (uVar3,uVar4,local_a8,(ulonglong)local_a0 << 0x20,uVar2,0);
+        }
+        uVar13 = param_3 & 0xffffffff;
+      }
+    }
+    lVar15 = lVar15 + -1;
+    pPVar16 = pPVar16 + 0x148;
+  } while (lVar15 != 0);
+  _Com_DPrintf__YAXHPBDZZ(0xb,0xffffffff8203f12c,local_b0,uStack_af,uStack_ae,uStack_ad);
+  if ((DAT_83149c30 == 0) || (bVar10 = true, DAT_83149b34 == '\0')) {
+    bVar10 = false;
+  }
+  if (bVar10) {
+    cVar9 = _Dvar_GetBool__YA_NPBUdvar_t___Z(tu6_cleanupinaddrs);
+    if (cVar9 != '\0') {
+      iVar6 = XNetUnregisterInAddr
+                        (CONCAT31(CONCAT21(CONCAT11(local_b0,uStack_af),uStack_ae),uStack_ad));
+      if (iVar6 < 0) {
+        _Com_PrintWarning__YAXHPBDZZ(0x1c,0xffffffff8203a5e0);
+      }
+      else {
+        _Com_Printf__YAXHPBDZZ(0x1c,0xffffffff8203a5bc);
+      }
+    }
+  }
+  if ((pPVar5 == &g_lobbyData) && (*(int *)pPVar14 != 0)) {
+    DAT_84924a48 = 1;
+    DAT_84924a38 = _Sys_Milliseconds__YAHXZ();
+    _SendLoggingDataFromLobby__YAXXZ();
+  }
+  _Party_SetMigrateActive__YAXPAUPartyData_s___N_Z(pPVar5,0);
+  *(int *)pPVar14 = 0;
+  pPVar5[0x9638] = (PartyData_s)0x0;
+  _Party_ClearJoinParty__YAXPAUPartyData_s___Z(pPVar5);
+  _HostDelegate_Disconnect__YAXXZ();
+  if (*(int *)(*(int *)pPVar5 + 0x10) != 0) {
+    _Session_DeleteSession__YAXPAUSessionData___Z();
+    if (*(int *)(pPVar5 + 4) != 0) {
+      _Session_DeleteSession__YAXPAUSessionData___Z();
+    }
+  }
+  _PartyHost_ClearMembers__YAXPAUPartyData_s___Z(pPVar5);
+  _PartyMigrate_ClearData__YAXPAUPartyData_s__W4ControllerIndex_t___Z(pPVar5,param_2);
+  _Party_DisableAllMics__YAXXZ();
+  uVar4 = _Com_ControllerIndex_GetLocalClientNum__YA_AW4LocalClientNum_t__W4ControllerIndex_t___Z
+                    (param_2);
+  cVar9 = _Com_GameMode_IsMode__YA_NW4eGameModes___Z(5);
+  if ((cVar9 != '\0') && (cVar9 = _Demo_IsPlaying__YA_NXZ(), cVar9 != '\0')) {
+    _Demo_End__YAX_N_Z(0);
+  }
+  _UI_CloseMenu__YAXW4LocalClientNum_t__PBD_Z(uVar4,0xffffffff8203f118);
+  _UI_CloseMenu__YAXW4LocalClientNum_t__PBD_Z(uVar4,0xffffffff8203f0fc);
+  _UI_CloseMenu__YAXW4LocalClientNum_t__PBD_Z(uVar4,0xffffffff8203f0e8);
+  _UI_ClosePopup__YAXW4LocalClientNum_t__PBD_Z(uVar4,0xffffffff8203eb38);
+  _UI_CloseMenu__YAXW4LocalClientNum_t__PBD_Z(uVar4,0xffffffff8203f0d0);
+  _UI_CloseMenu__YAXW4LocalClientNum_t__PBD_Z(uVar4,0xffffffff8203f0b4);
+  _UI_CloseMenu__YAXW4LocalClientNum_t__PBD_Z(uVar4,0xffffffff8203f09c);
+  _UI_CloseMenu__YAXW4LocalClientNum_t__PBD_Z(uVar4,0xffffffff820313bc);
+  _UI_CloseMenu__YAXW4LocalClientNum_t__PBD_Z(uVar4,0xffffffff8203f084);
+  _UI_CloseMenu__YAXW4LocalClientNum_t__PBD_Z(uVar4,0xffffffff8203f070);
+  _UI_CloseMenu__YAXW4LocalClientNum_t__PBD_Z(uVar4,0xffffffff8203f058);
+  if (*(int *)pPVar12 == 0) {
+    _Party_Awake__YAXPAUPartyData_s__W4ControllerIndex_t___Z(0xffffffff83134dc8,param_2);
+    if (cVar8 != '\0') {
+      uVar2 = _Com_ControllerIndex_GetLocalClientNum__YA_AW4LocalClientNum_t__W4ControllerIndex_t___Z
+                        (param_2);
+      _UI_OpenPopup__YAXW4LocalClientNum_t__PBD_Z(uVar2,0xffffffff8203eb38);
+      DAT_831400b0 = _Sys_Milliseconds__YAHXZ();
+    }
+    _Party_ReRegisterAllPlayersVoice__YAXPAUPartyData_s__W4ControllerIndex_t___Z
+              (0xffffffff83134dc8,param_2);
+    plVar1 = LUI::LUI_luaVM;
+    if (((uVar13 & 0xffffffff) != 0) && (*(char *)uVar13 != '\0')) {
+      uVar2 = _LUI_CoD_GetRootNameForController_LUI__YAPBDW4ControllerIndex_t___Z(lVar17);
+      cVar8 = _LUI_BeginEvent_LUI__YA_NPBD0PAUlua_State___Z(uVar2,0xffffffff8203f044,plVar1);
+      if (cVar8 != '\0') {
+        _LUI_SetTableBool_LUI__YAXPBD_NPAUlua_State___Z(0xffffffff8203f038,1,LUI::LUI_luaVM);
+        _LUI_SetTableInt_LUI__YAXPBDHPAUlua_State___Z(0xffffffff82009bfc,lVar17,LUI::LUI_luaVM);
+        _LUI_EndEvent_LUI__YAXPAUlua_State___Z(LUI::LUI_luaVM);
+      }
+      _Dvar_SetString__YAXPBUdvar_t__PBD_Z(partyend_reason,uVar13);
+      cVar8 = _Com_SessionMode_IsMode__YA_NW4eSessionModes___Z(0);
+      if (cVar8 == '\0') {
+        cVar8 = _Com_SessionMode_IsMode__YA_NW4eSessionModes___Z(1);
+        if (cVar8 == '\0') {
+          _UI_OpenPopup__YAXW4LocalClientNum_t__PBD_Z(uVar4,0xffffffff82032c30);
+        }
+        else {
+          _UI_OpenMenu__YAXW4LocalClientNum_t__PBD_Z(uVar4,0xffffffff8203f01c);
+        }
+      }
+      else {
+        _UI_OpenMenu__YAXW4LocalClientNum_t__PBD_Z(uVar4,0xffffffff8203f01c);
+      }
+    }
+    bVar10 = Com_SessionMode_IsPrivateOnlineGame();
+    if (bVar10) {
+      _UI_SetActiveMenu__YAHW4LocalClientNum_t__H_Z(uVar4,2);
+    }
+    else {
+      cVar8 = _Dvar_GetBool__YA_NPBUdvar_t___Z(tu9_offlinehostdisconnectfix);
+      if ((cVar8 != '\0') &&
+         ((cVar8 = _Com_SessionMode_IsMode__YA_NW4eSessionModes___Z(1), cVar8 != '\0' ||
+          (cVar8 = _Com_SessionMode_IsMode__YA_NW4eSessionModes___Z(0), cVar8 != '\0')))) {
+        _UI_SetActiveMenu__YAHW4LocalClientNum_t__H_Z(uVar4,1);
+        __restgprlr_14();
+        return;
+      }
+    }
+  }
+  else {
+    _UI_CloseFromMenuToTopOfStack__YAXW4LocalClientNum_t__PBD_Z(uVar4,0xffffffff8203ea84);
+    _UI_CloseFromMenuToTopOfStack__YAXW4LocalClientNum_t__PBD_Z(uVar4,0xffffffff8203ea68);
+    _UI_ClosePopup__YAXW4LocalClientNum_t__PBD_Z(uVar4,0xffffffff8203eaa0);
+    if (((uVar13 & 0xffffffff) != 0) && (*(char *)uVar13 != '\0')) {
+      _Dvar_SetString__YAXPBUdvar_t__PBD_Z(partyend_reason,uVar13);
+      _UI_OpenPopup__YAXW4LocalClientNum_t__PBD_Z(uVar4,0xffffffff82032c30);
+    }
+  }
+  if (param_5 == '\0') {
+    cVar8 = _Com_SessionMode_IsOnlineGame__YA_NXZ();
+    if (cVar8 == '\0') goto LAB_823f81f8;
+    bVar10 = Com_SessionMode_IsPrivateOnlineGame();
+    if (bVar10) goto LAB_823f81f8;
+  }
+  if ((DAT_8313e368 == 0) &&
+     (cVar8 = _Live_Base_IsConnected__YA_NW4ControllerIndex_t___Z(param_2), cVar8 != '\0')) {
+    _Cbuf_ExecuteBuffer__YAXW4LocalClientNum_t__W4ControllerIndex_t__PBD_Z
+              (uVar4,param_2,0xffffffff82033ce0);
+    bVar10 = Com_SessionMode_IsPrivateOnlineGame();
+    if ((bVar10) ||
+       ((cVar8 = _Com_SessionMode_IsMode__YA_NW4eSessionModes___Z(1), cVar8 != '\0' ||
+        (cVar8 = _Com_SessionMode_IsMode__YA_NW4eSessionModes___Z(0), cVar8 != '\0')))) {
+      _Cbuf_ExecuteBuffer__YAXW4LocalClientNum_t__W4ControllerIndex_t__PBD_Z
+                (uVar4,param_2,0xffffffff82033cf4);
+    }
+  }
+LAB_823f81f8:
+  __restgprlr_14();
+  return;
 }
 
 
 // 823F8200  ?Party_StopParty@@YAXPAUPartyData_s@@_N1@Z  (line unknown)
+// global ui_demoname 841779ec HighGlobal dvar_t * (4)
+// global DAT_8313e360 8313e360 HighGlobal int (4)
+// global DAT_831400b0 register:0000001c HighGlobal undefined4 (4)
+// global DAT_8313e368 8313e368 HighGlobal int (4)
+// global DAT_84924a48 84924a48 HighGlobal undefined4 (4)
+// global DAT_84924a38 register:0000001c HighGlobal undefined4 (4)
+// global party_vetoButtonVisible 83140178 HighGlobal dvar_t * (4)
+// global party_vetoPassed 83140224 HighGlobal dvar_t * (4)
+// global party_readyButtonVisible 8314020c HighGlobal dvar_t * (4)
+// global party_readyAllowOnlyLocalPlayers 831400e0 HighGlobal dvar_t * (4)
+// global party_hostname 83140154 HighGlobal dvar_t * (4)
+// global party_playerCount 83140140 HighGlobal dvar_t * (4)
+// global g_partyChatQuitting 84baa0d6 HighGlobal bool (1)
 
-void _Party_StopParty__YAXPAUPartyData_s___N1_Z(void)
+void _Party_StopParty__YAXPAUPartyData_s___N1_Z(undefined8 param_1,ulonglong param_2,char param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_14();
+  undefined8 in_r0;
+  PartyData_s *pPVar2;
+  char cVar4;
+  undefined8 uVar1;
+  int iVar3;
+  undefined8 uVar5;
+  PartyData_s *pPVar6;
+  longlong lVar7;
+  PartyData_s *pPVar8;
+  
+  pPVar2 = (PartyData_s *)__savegprlr_14();
+  if ((((pPVar2 == &g_lobbyData) &&
+       (cVar4 = _Com_GameMode_IsMode__YA_NW4eGameModes___Z(5), cVar4 != '\0')) &&
+      (cVar4 = _Demo_IsIdle__YA_NXZ(), cVar4 != '\0')) &&
+     (cVar4 = _Demo_IsShutdownInProgress__YA_NXZ(), cVar4 == '\0')) {
+    cVar4 = _Demo_IsStreamBufferAllocated__YA_NXZ();
+    if (cVar4 != '\0') {
+      _Demo_GetCurrentAllocatedFileSize__YAHXZ();
+      _Demo_ReturnStreamBufferMemory__YAXH_Z();
+    }
+    *(undefined8 *)(pPVar2 + 0x95c0) = 0;
+    *(int *)(pPVar2 + 0x95c8) = 0;
+    pPVar2[0x95ce] = (PartyData_s)0x0;
+    _Dvar_SetString__YAXPBUdvar_t__PBD_Z(ui_demoname,0xffffffff8225c6da);
+  }
+  if (pPVar2 == &g_partyData) {
+    cVar4 = _Party_ShouldDisableLiveStream__YA_NXZ();
+    if (cVar4 != '\0') {
+      _Party_DisableLiveStream__YAXXZ();
+    }
+    uVar5 = 0xffffffff8203de58;
+  }
+  else {
+    uVar5 = 0xffffffff8203de60;
+  }
+  _Com_Printf__YAXHPBDZZ(0xb,0xffffffff8203f1fc,uVar5);
+  lVar7 = 0;
+  do {
+    _Live_CleanUpQoSProbes__YAXW4ControllerIndex_t___Z(lVar7);
+    lVar7 = lVar7 + 1;
+  } while ((int)lVar7 < 4);
+  cVar4 = _Live_QoSInProgress__YA_NXZ();
+  if ((cVar4 != '\0') &&
+     (cVar4 = Assert_MyHandler(0xffffffff82039dd8,0x76c,0,0xffffffff8203f1e4,0xffffffff8225c6da),
+     cVar4 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if ((*(int *)pPVar2 != 0) &&
+     (cVar4 = _Session_SessionTasksInProgress__YA_NPAUSessionData___Z(), cVar4 != '\0')) {
+    _Com_PrintWarning__YAXHPBDZZ(10,0xffffffff8203f198);
+    _Session_CancelSessionTasks__YAXPAUSessionData___Z(*(int *)pPVar2);
+    _Session_WaitOnSessionTasks__YAXPAUSessionData___Z(*(int *)pPVar2);
+  }
+  if ((*(int *)(pPVar2 + 0x95a4) == 0) || (*(int *)(pPVar2 + 0x95a0) == 0)) {
+    if (*(int *)(pPVar2 + 0x95a0) != 0) {
+      _Party_DisableAllMics__YAXXZ();
+    }
+  }
+  else if (*(int *)(pPVar2 + 0x9598) == 0) {
+    _PartyClient_CleanUpInviteSessions__YAXPAUPartyData_s___Z(pPVar2);
+    cVar4 = _Com_LocalClients_NoneBeingUsed__YA_NXZ();
+    if (cVar4 == '\0') {
+      uVar5 = _Com_ControllerIndexes_GetPrimary__YA_AW4ControllerIndex_t__XZ();
+      _PartyClient_DisconnectFromHost__YAXPAUPartyData_s__W4ControllerIndex_t__PBD_N3_Z
+                (pPVar2,uVar5,0xffffffff8225c6da,param_2,0);
+    }
+  }
+  else {
+    pPVar6 = pPVar2 + 0x95dc;
+    if (((*(int *)(pPVar2 + 0x95dc) == 0) && ((param_2 & 0xff) != 0)) && (DAT_8313e360 != 0)) {
+      cVar4 = _PartyHost_SendPartyAwakeMsgToParty__YA_NPAUPartyData_s__W4ControllerIndex_t___Z
+                        (0xffffffff83134dc8,*(undefined4 *)(*(int *)pPVar2 + 0x5c8));
+      if (cVar4 != '\0') {
+        _Com_ControllerIndexes_GetPrimary__YA_AW4ControllerIndex_t__XZ();
+        uVar5 = _Com_ControllerIndex_GetLocalClientNum__YA_AW4LocalClientNum_t__W4ControllerIndex_t___Z
+                          ();
+        _UI_OpenPopup__YAXW4LocalClientNum_t__PBD_Z(uVar5,0xffffffff8203eb38);
+        DAT_831400b0 = _Sys_Milliseconds__YAHXZ();
+      }
+    }
+    lVar7 = 0;
+    pPVar8 = pPVar2 + 0x2a4;
+    do {
+      if ((pPVar8[-0x9c] != (PartyData_s)0x4) && (2 < (byte)pPVar8[-0x9c])) {
+        cVar4 = _Party_PlayerHasLoopbackAddr__YA_NPAUPartyMember___Z(pPVar8 + -0x9c);
+        if (cVar4 == '\0') {
+          if ((param_2 & 0xff) == 0) {
+            cVar4 = _Com_SessionMode_IsPublicOnlineGame__YA_NXZ();
+            if ((cVar4 == '\0') && (*(int *)pPVar6 == 0)) {
+              iVar3 = 0;
+              uVar5 = 0xffffffff8203f170;
+            }
+            else {
+              iVar3 = *(int *)pPVar6;
+              uVar5 = 0xffffffff8203eabc;
+            }
+            uVar5 = _va__YAPADPBDZZ(0xffffffff8203f188,iVar3,uVar5);
+          }
+          else {
+            uVar5 = _va__YAPADPBDZZ(0xffffffff8203f158,*(int *)pPVar6);
+          }
+          _Party_MsgPrint__YAXW4netsrc_t__Unetadr_t__PBD_N_Z
+                    (4,*(undefined8 *)pPVar8,*(undefined8 *)(pPVar8 + 8),
+                     (ulonglong)*(uint *)(pPVar8 + 0x10) << 0x20,uVar5,0);
+        }
+        else if ((int)lVar7 != *(int *)(pPVar2 + 0x9498)) {
+          _PartyHost_RemoveLocalPlayer__YAXPAUPartyData_s__W4ClientNum_t___N_Z(pPVar2,lVar7,0);
+        }
+      }
+      lVar7 = lVar7 + 1;
+      pPVar8 = pPVar8 + 0x148;
+    } while ((int)lVar7 < 0x12);
+    _PartyHost_RemoveLocalHost__YAXPAUPartyData_s___Z(pPVar2);
+    if ((((*(int *)pPVar6 == 0) &&
+         (cVar4 = _Com_LocalClients_NoneBeingUsed__YA_NXZ(), cVar4 == '\0')) && (DAT_8313e368 == 0))
+       && ((cVar4 = _Com_SessionMode_IsMode__YA_NW4eSessionModes___Z(1), cVar4 == '\0' &&
+           (cVar4 = _Com_SessionMode_IsMode__YA_NW4eSessionModes___Z(0), cVar4 == '\0')))) {
+      uVar5 = _Com_ControllerIndexes_GetPrimary__YA_AW4ControllerIndex_t__XZ();
+      cVar4 = _Live_UserIsGuest__YA_NW4ControllerIndex_t__PAW41__Z(uVar5,0);
+      if (cVar4 == '\0') {
+        uVar5 = _Com_ControllerIndexes_GetPrimary__YA_AW4ControllerIndex_t__XZ();
+        uVar1 = _Com_LocalClients_GetPrimary__YA_AW4LocalClientNum_t__XZ();
+        _Cbuf_ExecuteBuffer__YAXW4LocalClientNum_t__W4ControllerIndex_t__PBD_Z
+                  (uVar1,uVar5,0xffffffff82033ce0);
+      }
+    }
+    cVar4 = _Live_QoSInProgress__YA_NXZ();
+    if ((cVar4 != '\0') &&
+       (cVar4 = Assert_MyHandler(0xffffffff82039dd8,0x7b2,0,0xffffffff8203f1e4,0xffffffff8225c6da),
+       cVar4 == '\0')) {
+      trapWord(0x1f,in_r0,0x16);
+    }
+    if ((DAT_8313e368 != 0) && (DAT_8313e360 == 0)) {
+      uVar5 = _Com_ControllerIndexes_GetPrimary__YA_AW4ControllerIndex_t__XZ();
+      _Party_Awake__YAXPAUPartyData_s__W4ControllerIndex_t___Z(0xffffffff83134dc8,uVar5);
+    }
+  }
+  _PartyHost_ClearMembers__YAXPAUPartyData_s___Z(pPVar2);
+  if ((*(int *)pPVar2 != 0) && (*(int *)(*(int *)pPVar2 + 0x10) != 0)) {
+    if (param_3 == '\x01') {
+      _Session_DeleteSessionImmediately__YAXPAUSessionData___Z();
+    }
+    else {
+      _Session_DeleteSession__YAXPAUSessionData___Z();
+    }
+    if (*(int *)(pPVar2 + 4) != 0) {
+      _Session_DeleteSession__YAXPAUSessionData___Z();
+    }
+  }
+  if ((pPVar2 == &g_lobbyData) && (*(int *)(pPVar2 + 0x95a0) != 0)) {
+    DAT_84924a48 = 1;
+    DAT_84924a38 = _Sys_Milliseconds__YAHXZ();
+    _SendLoggingDataFromLobby__YAXXZ();
+  }
+  if (*(int *)pPVar2 != 0) {
+    _PartyMigrate_ClearData__YAXPAUPartyData_s__W4ControllerIndex_t___Z
+              (pPVar2,*(undefined4 *)(*(int *)pPVar2 + 0x5c8));
+  }
+  _Dvar_SetBool__YAXPBUdvar_t___N_Z(party_vetoButtonVisible,0);
+  _Dvar_SetBool__YAXPBUdvar_t___N_Z(party_vetoPassed,0);
+  _Dvar_SetBool__YAXPBUdvar_t___N_Z(party_readyButtonVisible,0);
+  _Dvar_SetBool__YAXPBUdvar_t___N_Z(party_readyAllowOnlyLocalPlayers,0);
+  _Dvar_SetString__YAXPBUdvar_t__PBD_Z(party_hostname,0xffffffff8225c6da);
+  if (*(int *)(pPVar2 + 0x95dc) == 1) {
+    _Dvar_SetInt__YAXPBUdvar_t__H_Z(party_playerCount,1);
+  }
+  if (*(int *)(pPVar2 + 0x9598) != 0) {
+    *(int *)(pPVar2 + 0x9598) = 0;
+    _PartyUI_UpdateHost__YAXPAUPartyData_s___Z(pPVar2);
+  }
+  *(int *)(pPVar2 + 0x95a0) = 0;
+  _Party_ClearJoinParty__YAXPAUPartyData_s___Z(pPVar2);
+  _Party_SetMigrateActive__YAXPAUPartyData_s___N_Z(pPVar2,0);
+  pPVar2[0x9641] = (PartyData_s)0x0;
+  XMemSet(pPVar2 + 0x9520,0,0x30);
+  _Party_ClearTempBannedXuidList__YAXXZ();
+  pPVar2[0x94a4] = (PartyData_s)0x0;
+  if (*(int *)(pPVar2 + 0x95dc) == 1) {
+    g_partyChatQuitting = false;
+  }
+  *(undefined8 *)(pPVar2 + 0x95c0) = 0;
+  cVar4 = _CL_AllLocalClientsDisconnected__YA_NXZ();
+  if (cVar4 != '\0') {
+    lVar7 = 0;
+    do {
+      uVar5 = _Com_ControllerIndex_GetLocalClientNum__YA_AW4LocalClientNum_t__W4ControllerIndex_t___Z
+                        (lVar7);
+      iVar3 = (int)uVar5;
+      if (iVar3 != -1) {
+        if (((iVar3 < 0) || (3 < iVar3)) &&
+           (cVar4 = Assert_MyHandler(0xffffffff820072a4,0x311,0,0xffffffff820072d0,
+                                     0xffffffff82007300,uVar5), cVar4 == '\0')) {
+          trapWord(0x1f,in_r0,0x16);
+        }
+        (&clientUIActives)[iVar3 * 0x116] =
+             (clientUIActive_t *)((uint)(&clientUIActives)[iVar3 * 0x116] & 0xfffffffb);
+      }
+      _Live_Disconnected__YAXW4ControllerIndex_t___Z(lVar7);
+      lVar7 = lVar7 + 1;
+    } while ((int)lVar7 < 4);
+  }
+  __restgprlr_14();
+  return;
 }
 
 
@@ -4347,24 +10508,291 @@ void _Party_StopParty__YAXPAUPartyData_s___N_Z(undefined8 param_1,undefined8 par
 
 // 823F88E8  ?Party_JoinAttemptFailed@@YAXPAUPartyData_s@@W4ControllerIndex_t@@PBD@Z  (line unknown)
 
-void _Party_JoinAttemptFailed__YAXPAUPartyData_s__W4ControllerIndex_t__PBD_Z(void)
+void _Party_JoinAttemptFailed__YAXPAUPartyData_s__W4ControllerIndex_t__PBD_Z
+               (undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  int iVar2;
+  undefined8 uVar1;
+  undefined4 *puVar3;
+  undefined4 *puVar4;
+  longlong lVar5;
+  undefined4 uStack_54;
+  undefined8 local_50;
+  undefined8 local_48;
+  uint local_40;
+  
+  iVar2 = __savegprlr_27();
+  puVar3 = &uStack_54;
+  lVar5 = 5;
+  puVar4 = (undefined4 *)(iVar2 + 0x94a4);
+  do {
+    puVar4 = puVar4 + 1;
+    puVar3 = puVar3 + 1;
+    *puVar3 = *puVar4;
+    lVar5 = lVar5 + -1;
+  } while (lVar5 != 0);
+  uVar1 = _va__YAPADPBDZZ(0xffffffff8203df1c,*(undefined4 *)(iVar2 + 0x95dc));
+  _NET_OutOfBandPrint__YA_NW4netsrc_t__Unetadr_t__PBD_Z
+            (4,local_50,local_48,(ulonglong)local_40 << 0x20,uVar1);
+  uVar1 = _NET_AdrToString__YAPBDUnetadr_t___Z(local_50,local_48,(ulonglong)local_40 << 0x20);
+  _Com_Printf__YAXHPBDZZ(0xb,0xffffffff8203f220,uVar1);
+  _PartyClient_CleanUpInviteSessions__YAXPAUPartyData_s___Z(iVar2);
+  _Party_StopParty__YAXPAUPartyData_s___N1_Z(iVar2,0,1);
+  _Party_ClearJoinParty__YAXPAUPartyData_s___Z(iVar2);
+  _Com_Error__YAXW4errorParm_t__PBDZZ(1,0xffffffff82002960,param_2);
+  __restgprlr_27();
+  return;
 }
 
 
-// 823F89C0  PartyClient_ParseMemberList  (line unknown)
+// 823F89C0  ?PartyClient_ParseMemberList@@YAXPAUPartyData_s@@W4ControllerIndex_t@@PAUmsg_t@@Unetadr_t@@@Z  (line unknown)
 
-/* void __cdecl PartyClient_ParseMemberList(struct PartyData_s *,enum ControllerIndex_t,struct msg_t
-   *,struct netadr_t) */
-
-void PartyClient_ParseMemberList(void)
+void _PartyClient_ParseMemberList__YAXPAUPartyData_s__W4ControllerIndex_t__PAUmsg_t__Unetadr_t___Z
+               (undefined8 param_1,undefined8 param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_14();
+  byte bVar1;
+  char *pcVar2;
+  undefined8 in_r0;
+  uint *puVar3;
+  int iVar4;
+  void *pvVar5;
+  undefined8 *puVar6;
+  char cVar8;
+  ControllerIndex_t CVar7;
+  undefined8 uVar9;
+  undefined8 uVar10;
+  uint *puVar11;
+  uint *puVar12;
+  int iVar13;
+  ulonglong uVar14;
+  longlong lVar15;
+  longlong lVar16;
+  uint *puVar17;
+  longlong lVar18;
+  char *local_110;
+  undefined1 auStack_100 [32];
+  undefined1 auStack_e0 [8];
+  undefined1 auStack_d8 [216];
+  
+  puVar3 = (uint *)__savegprlr_14();
+  XMemCpy(auStack_e0,(ulonglong)*puVar3 + 0x14,0x3c);
+  lVar16 = 0;
+  local_110 = "game lobby";
+  iVar13 = 0;
+  puVar17 = puVar3 + 0xcb;
+  uVar14 = param_3;
+  do {
+    iVar4 = _MSG_ReadBit__YAHPAUmsg_t___Z(uVar14);
+    if (iVar4 == 0) {
+      pvVar5 = (void *)_PartyClient_RemovePartyMember__YAXPAUPartyData_s__W4ClientNum_t___Z
+                                 (puVar3,lVar16);
+    }
+    else {
+      iVar4 = _MSG_ReadBit__YAHPAUmsg_t___Z(uVar14);
+      bVar1 = *(byte *)(puVar17 + -0x49);
+      if (iVar4 == 0) {
+        if (bVar1 < 3) {
+          _PartyClient_DisconnectFromHost__YAXPAUPartyData_s__W4ControllerIndex_t__PBD_N3_Z
+                    (puVar3,param_2,0xffffffff8203f250,0,1);
+          __restgprlr_14();
+          return;
+        }
+        pvVar5 = (void *)0x0;
+        if ((((bVar1 != 4) && (puVar3[1] != 0)) && (*(char *)(iVar13 + puVar3[1] + 0x70) == '\0'))
+           && ((pvVar5 = (void *)_Session_ModifyInProgress__YA_NXZ(), ((uint)pvVar5 & 0xff) == 0 &&
+               (pvVar5 = (void *)_Session_JoinInProgressForXUID__YA_N_K_Z
+                                           (*(undefined8 *)(puVar17 + -0x3b)),
+               ((uint)pvVar5 & 0xff) == 0)))) {
+          puVar6 = (undefined8 *)
+                   _Live_GetPlayerNetAddr__YA_AUnetadr_t__PBUSessionData__W4ClientNum_t___Z
+                             (auStack_100,*puVar3,lVar16);
+          pvVar5 = (void *)_Session_RegisterRemotePlayer__YAXW4ControllerIndex_t__PAUSessionData___K_NW4ClientNum_t__HUnetadr_t___Z
+                                     (param_2,puVar3[1],*(undefined8 *)(puVar17 + -0x3b),
+                                      *(undefined1 *)(puVar17 + -0x40),lVar16,puVar17[-0x3d],*puVar6
+                                      ,puVar6[1]);
+        }
+      }
+      else {
+        puVar12 = puVar17 + -0x49;
+        if (bVar1 < 2) {
+          lVar15 = 0;
+        }
+        else {
+          lVar15 = *(longlong *)(puVar17 + -0x3b);
+        }
+        pvVar5 = (void *)_Party_ReadMember__YA_NPAUPartyMember__PAUmsg_t___N_Z
+                                   (puVar12,(int)param_3,0);
+        if ((*(uint *)(iVar13 + *puVar3 + 0x98) != *puVar17) &&
+           (pvVar5 = (void *)_Live_XUIDIsLocalPlayer__YA_N_K_Z(*(undefined8 *)(puVar17 + -0x3b)),
+           ((uint)pvVar5 & 0xff) == 0)) {
+          *(uint *)(iVar13 + *puVar3 + 0x98) = *puVar17;
+        }
+        *(char *)puVar12 = '\x03';
+        if ((*(char *)(puVar17 + -0x39) == '!') || (*(char *)((int)puVar17 + -0xe3) == '!')) {
+          *(char *)puVar12 = '\x04';
+        }
+        else if (lVar15 == *(longlong *)(puVar17 + -0x3b)) {
+          if ((((puVar3[1] != 0) && (cVar8 = _Session_ModifyInProgress__YA_NXZ(), cVar8 == '\0')) &&
+              (*(char *)(iVar13 + puVar3[1] + 0x70) == '\0')) &&
+             (cVar8 = _Session_JoinInProgressForXUID__YA_N_K_Z(*(undefined8 *)(puVar17 + -0x3b)),
+             cVar8 == '\0')) {
+            _Session_RegisterRemotePlayer__YAXW4ControllerIndex_t__PAUSessionData___K_NW4ClientNum_t__HUnetadr_t___Z
+                      (param_2,puVar3[1],*(undefined8 *)(puVar17 + -0x3b),
+                       *(undefined1 *)(puVar17 + -0x40),lVar16,puVar17[-0x3d],
+                       *(undefined8 *)(puVar17 + -0x22),*(undefined8 *)(puVar17 + -0x20));
+          }
+          pvVar5 = (void *)0x0;
+          if ((*puVar3 != 0) &&
+             (pvVar5 = (void *)_Session_IsUserRegistered__YA_NPBUSessionData__W4ClientNum_t___Z
+                                         (*puVar3,lVar16), ((uint)pvVar5 & 0xff) != 0)) {
+            if (*(char *)(iVar13 + *puVar3 + 0x71) == '\0') {
+              pvVar5 = (void *)_Voice_RegisterRemotePlayer__YA_NW4ControllerIndex_t__PAUSessionData___KW4ClientNum_t___Z
+                                         (param_2,*puVar3,*(undefined8 *)(puVar17 + -0x3b),lVar16);
+            }
+          }
+        }
+        else {
+          puVar3[0x2cb8] = puVar3[0x2cb8] | 1;
+          pcVar2 = local_110;
+          if (puVar3[0x2577] != 0) {
+            pcVar2 = "party";
+          }
+          _Com_Printf__YAXHPBDZZ
+                    (0xb,0xffffffff8203f264,*(undefined8 *)(puVar17 + -0x3b),lVar16,pcVar2);
+          pvVar5 = memcpy(auStack_d8,puVar17 + -0x1d,0x24);
+          if (*(char *)puVar12 != '\x04') {
+            if (((void *)lVar16 == (void *)puVar3[0x2526]) &&
+               (iVar4 = _NET_CompareXNAddr__YAHPAUXNADDR__0_Z(puVar17 + -0x1d,puVar3 + 0x2513),
+               iVar4 != 0)) {
+              puVar11 = puVar17 + -0x23;
+              puVar12 = puVar3 + 0x250b;
+              lVar18 = 5;
+              do {
+                puVar12 = puVar12 + 1;
+                puVar11 = puVar11 + 1;
+                *puVar11 = *puVar12;
+                lVar18 = lVar18 + -1;
+              } while (lVar18 != 0);
+              cVar8 = '\x01';
+            }
+            else {
+              cVar8 = _Xenon_RegisterRemoteXenon__YA_NPBU_XSESSION_INFO__PAUnetadr_t___Z
+                                (auStack_e0,puVar17 + -0x22);
+            }
+            puVar12 = puVar17 + -0x22;
+            if (cVar8 == '\0') {
+              _NET_ClearNetAdrIP__YAXPAUnetadr_t___Z(puVar12);
+              pvVar5 = (void *)_Com_Printf__YAXHPBDZZ
+                                         (0xb,"Failed to map player %s to a routable IP\n",
+                                          puVar17 + -0x39);
+            }
+            else {
+              puVar17[-0x20] = 4;
+              *(undefined2 *)(puVar17 + -0x21) = 1000;
+              cVar8 = _Live_XUIDIsLocalPlayer__YA_N_K_Z(*(undefined8 *)(puVar17 + -0x3b));
+              if (cVar8 != '\0') {
+                CVar7 = Live_GetControllerFromXuid(*(__uint64 *)(puVar17 + -0x3b));
+                *(short *)(puVar17 + -0x21) = (short)CVar7;
+                _NetAdr_SetType__YAXPAUnetadr_t__W4netadrtype_t___Z(puVar12,2);
+              }
+              cVar8 = _Live_IsClientRegistered__YA_NPBUSessionData__W4ClientNum_t___Z
+                                (*puVar3,lVar16);
+              if (cVar8 != '\0') {
+                _Live_UpdatePlayerNetAddr__YAXPAUSessionData__W4ClientNum_t__ABUnetadr_t___Z
+                          (*puVar3,lVar16,puVar12);
+              }
+              cVar8 = _Live_XUIDIsLocalPlayer__YA_N_K_Z(*(undefined8 *)(puVar17 + -0x3b));
+              if (cVar8 == '\0') {
+                iVar4 = _NET_IsLocalIP__YAHUnetadr_t___Z
+                                  (*(undefined8 *)puVar12,*(undefined8 *)(puVar17 + -0x20),
+                                   (ulonglong)puVar17[-0x1e] << 0x20);
+                if ((iVar4 != 0) &&
+                   (cVar8 = Assert_MyHandler(0xffffffff82039dd8,0x12b2,0,0xffffffff8203f2c4,
+                                             0xffffffff8225c6da), cVar8 == '\0')) {
+                  trapWord(0x1f,in_r0,0x16);
+                }
+                if (puVar17[-0x20] == 2) {
+                  uVar10 = 0xffffffff8203f2fc;
+                  uVar9 = 0x12b3;
+                  goto LAB_823f8de8;
+                }
+              }
+              else {
+                iVar4 = _NET_IsLocalIP__YAHUnetadr_t___Z
+                                  (*(undefined8 *)puVar12,*(undefined8 *)(puVar17 + -0x20),
+                                   (ulonglong)puVar17[-0x1e] << 0x20);
+                if ((iVar4 == 0) &&
+                   (cVar8 = Assert_MyHandler(0xffffffff82039dd8,0x12ad,0,
+                                             "(NET_IsLocalIP( partyMember->platformAddr.netAddr ))",
+                                             0xffffffff8225c6da), cVar8 == '\0')) {
+                  trapWord(0x1f,in_r0,0x16);
+                }
+                if (puVar17[-0x20] != 2) {
+                  uVar9 = 0x12ae;
+                  uVar10 = 0xffffffff8203f28c;
+LAB_823f8de8:
+                  cVar8 = Assert_MyHandler(0xffffffff82039dd8,uVar9,0,uVar10,0xffffffff8225c6da);
+                  if (cVar8 == '\0') {
+                    trapWord(0x1f,in_r0,0x16);
+                  }
+                }
+              }
+              pvVar5 = (void *)_Session_ModifyInProgress__YA_NXZ();
+              if (((uint)pvVar5 & 0xff) == 0) {
+                if ((lVar15 != 0) ||
+                   (cVar8 = _Session_IsUserRegistered__YA_NPBUSessionData__W4ClientNum_t___Z
+                                      (*puVar3,lVar16), cVar8 != '\0')) {
+                  _Com_Printf__YAXHPBDZZ
+                            (0xb,0xffffffff8203f338,lVar15,*(undefined8 *)(puVar17 + -0x3b),lVar16);
+                  _Session_UnregisterRemotePlayer__YAXPAUSessionData__W4ClientNum_t___Z
+                            (*puVar3,lVar16);
+                  if (puVar3[1] != 0) {
+                    _Session_UnregisterRemotePlayer__YAXPAUSessionData__W4ClientNum_t___Z
+                              (puVar3[1],lVar16);
+                  }
+                }
+                pvVar5 = (void *)_Session_FindRegisteredUser__YA_AW4ClientNum_t__PBUSessionData___K_Z
+                                           (*puVar3,*(undefined8 *)(puVar17 + -0x3b));
+                if (pvVar5 != (void *)lVar16) {
+                  if (-1 < (int)pvVar5) {
+                    _Com_PrintError__YAXHPBDZZ
+                              (0xb,0xffffffff8203f380,*(undefined8 *)(puVar17 + -0x3b),pvVar5,lVar16
+                              );
+                    _PartyClient_RemovePartyMember__YAXPAUPartyData_s__W4ClientNum_t___Z
+                              (puVar3,pvVar5);
+                  }
+                  pvVar5 = (void *)_Session_RegisterRemotePlayer__YAXW4ControllerIndex_t__PAUSessionData___K_NW4ClientNum_t__HUnetadr_t___Z
+                                             (param_2,*puVar3,*(undefined8 *)(puVar17 + -0x3b),
+                                              *(undefined1 *)(puVar17 + -0x40),lVar16,puVar17[-0x3d]
+                                              ,*(undefined8 *)puVar12,
+                                              *(undefined8 *)(puVar17 + -0x20));
+                  if (puVar3[1] != 0) {
+                    puVar6 = (undefined8 *)
+                             _Live_GetPlayerNetAddr__YA_AUnetadr_t__PBUSessionData__W4ClientNum_t___Z
+                                       (auStack_100,*puVar3,lVar16);
+                    pvVar5 = (void *)_Session_RegisterRemotePlayer__YAXW4ControllerIndex_t__PAUSessionData___K_NW4ClientNum_t__HUnetadr_t___Z
+                                               (param_2,puVar3[1],*(undefined8 *)(puVar17 + -0x3b),
+                                                *(undefined1 *)(puVar17 + -0x40),lVar16,
+                                                puVar17[-0x3d],*puVar6,puVar6[1]);
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+    iVar13 = iVar13 + 0x48;
+    lVar16 = lVar16 + 1;
+    puVar17 = puVar17 + 0x52;
+    if (0x50f < iVar13) {
+      __restgprlr_14(pvVar5);
+      return;
+    }
+    uVar14 = param_3 & 0xffffffff;
+  } while( true );
 }
 
 
@@ -4405,11 +10833,39 @@ void _PartyClient_HandleBadLeague__YAXPAUPartyData_s__W4ControllerIndex_t__Uneta
 // 823F9168  ?PartyClient_HandleKicked@@YAXPAUPartyData_s@@W4ControllerIndex_t@@Unetadr_t@@PAUmsg_t@@@Z  (line unknown)
 
 void _PartyClient_HandleKicked__YAXPAUPartyData_s__W4ControllerIndex_t__Unetadr_t__PAUmsg_t___Z
-               (void)
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+               ulonglong param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  int iVar2;
+  int iVar3;
+  ulonglong uVar1;
+  
+  iVar2 = __savegprlr_29();
+  if (((*(int *)(iVar2 + 0x95a0) == 0) || (*(int *)(iVar2 + 0x9598) != 0)) ||
+     (iVar3 = _Party_PacketIsFromHost__YAHPAUPartyData_s__Unetadr_t___Z
+                        (iVar2,param_3,param_4,param_5 & 0xffffffff00000000), iVar3 == 0)) {
+    _Com_Printf__YAXHPBDZZ(0xb,0xffffffff8203f43c);
+  }
+  else {
+    uVar1 = _Cmd_Argv__YAPBDH_Z(1);
+    _Com_Printf__YAXHPBDZZ(0xb,0xffffffff8203f494,uVar1);
+    _Com_Printf__YAXHPBDZZ(0xb,0xffffffff8203f474);
+    if (*(int *)(iVar2 + 0x959c) == 0) {
+      if ((uVar1 & 0xffffffff) != 0) {
+        _PartyClient_DisconnectFromHost__YAXPAUPartyData_s__W4ControllerIndex_t__PBD_N3_Z
+                  (iVar2,param_2,uVar1,0,1);
+        __restgprlr_29();
+        return;
+      }
+      _PartyClient_DisconnectFromHost__YAXPAUPartyData_s__W4ControllerIndex_t__PBD_N3_Z
+                (iVar2,param_2,0xffffffff8203eabc,0,1);
+      __restgprlr_29();
+      return;
+    }
+  }
+  __restgprlr_29();
+  return;
 }
 
 
@@ -4435,7 +10891,7 @@ void _PartyClient_PartyAwakeMsg__YAXPAUPartyData_s__W4ControllerIndex_t__Unetadr
   }
   lVar1 = _MSG_ReadInt64__YA_KPAUmsg_t___Z(in_r8);
   if ((DAT_83149c30 != 0) && ((&DAT_83135008)[DAT_8313e260 * 0x29] == lVar1)) {
-    if (*(longlong *)(&DAT_831408d0 + DAT_83149b28 * 0x148) != lVar1) {
+    if ((&DAT_831408d0)[DAT_83149b28 * 0x29] != lVar1) {
       _Com_PrintWarning__YAXHPBDZZ(0x1c,0xffffffff8203f4bc);
       _Party_StopParty__YAXPAUPartyData_s___N1_Z(0xffffffff83140690,1,0);
     }
@@ -4445,13 +10901,37 @@ void _PartyClient_PartyAwakeMsg__YAXPAUPartyData_s__W4ControllerIndex_t__Unetadr
 
 
 // 823F9390  ?PartyClient_LeaderLeftMsg@@YAXPAUPartyData_s@@W4ControllerIndex_t@@Unetadr_t@@PAUmsg_t@@@Z  (line unknown)
+// global DAT_8313e260 8313e260 HighGlobal int (4)
 
 void _PartyClient_LeaderLeftMsg__YAXPAUPartyData_s__W4ControllerIndex_t__Unetadr_t__PAUmsg_t___Z
-               (void)
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+               ulonglong param_5,undefined8 param_6)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  PartyData_s *pPVar2;
+  int iVar3;
+  longlong lVar1;
+  
+  pPVar2 = (PartyData_s *)__savegprlr_29();
+  if (*(int *)(pPVar2 + 0x95a4) != 1) {
+    _Com_DPrintf__YAXHPBDZZ(0xb,0xffffffff8203f5a8);
+    __restgprlr_29();
+    return;
+  }
+  iVar3 = _Party_PacketIsFromHost__YAHPAUPartyData_s__Unetadr_t___Z
+                    (pPVar2,param_3,param_4,param_5 & 0xffffffff00000000);
+  if ((iVar3 != 0) && (pPVar2 == &g_lobbyData)) {
+    lVar1 = _MSG_ReadInt64__YA_KPAUmsg_t___Z(param_6);
+    if ((&DAT_83135008)[DAT_8313e260 * 0x29] == lVar1) {
+      _PartyClient_DisconnectFromHost__YAXPAUPartyData_s__W4ControllerIndex_t__PBD_N3_Z
+                (pPVar2,param_2,0xffffffff8225c6da,0,1);
+      __restgprlr_29();
+      return;
+    }
+    _Com_DPrintf__YAXHPBDZZ(0xb,0xffffffff8203f570);
+  }
+  __restgprlr_29();
+  return;
 }
 
 
@@ -4491,11 +10971,88 @@ void _Party_Sleep__YAXPAUPartyData_s__W4ControllerIndex_t___Z(PartyData_s *param
 
 // 823F9558  ?PartyClient_HostTimedOut@@YAXPAUPartyData_s@@W4ControllerIndex_t@@PBD@Z  (line unknown)
 
-void _PartyClient_HostTimedOut__YAXPAUPartyData_s__W4ControllerIndex_t__PBD_Z(void)
+void _PartyClient_HostTimedOut__YAXPAUPartyData_s__W4ControllerIndex_t__PBD_Z
+               (undefined8 param_1,undefined8 param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  undefined4 *puVar2;
+  char cVar4;
+  int iVar3;
+  undefined8 uVar1;
+  undefined8 uVar5;
+  undefined8 uVar6;
+  
+  puVar2 = (undefined4 *)__savegprlr_27();
+  cVar4 = _PartyMigrate_IsEnabled__YA_NPAUPartyData_s___Z();
+  if (cVar4 == '\0') {
+    if ((param_3 & 0xffffffff) != 0) {
+      _PartyClient_DisconnectFromHost__YAXPAUPartyData_s__W4ControllerIndex_t__PBD_N3_Z
+                (puVar2,param_2,param_3,0,1);
+      __restgprlr_27();
+      return;
+    }
+    _PartyClient_DisconnectFromHost__YAXPAUPartyData_s__W4ControllerIndex_t__PBD_N3_Z
+              (puVar2,param_2,0xffffffff8203eabc,0,1);
+    __restgprlr_27();
+    return;
+  }
+  iVar3 = _Live_GetOurClientNum__YA_AW4ClientNum_t__W4ControllerIndex_t__PAUSessionData___Z
+                    (param_2,*puVar2);
+  if (iVar3 < 0) {
+    _Party_StopParty__YAXPAUPartyData_s___N1_Z(puVar2,0,0);
+    __restgprlr_27();
+    return;
+  }
+  cVar4 = _PartyMigrate_MigrateActive__YA_NPAUPartyData_s__W4ControllerIndex_t___Z(puVar2,param_2);
+  if (cVar4 == '\0') {
+    _Com_Printf__YAXHPBDZZ(0xb,0xffffffff8203f6a8);
+    cVar4 = _HostDelegate_AreWeSessionOwner__YA_NXZ();
+    if (cVar4 == '\0') {
+      uVar5 = 0xffffffff8203f69c;
+    }
+    else {
+      uVar5 = 0xffffffff8203f6a4;
+    }
+    cVar4 = _Com_SessionMode_IsPublicOnlineGame__YA_NXZ();
+    if (cVar4 == '\0') {
+      uVar6 = 0xffffffff8203a92c;
+    }
+    else {
+      uVar6 = 0xffffffff8203a934;
+    }
+    uVar1 = _Com_GameMode_GetModeName__YAPBDXZ();
+    _Com_Printf__YAXHPBDZZ(0xb,0xffffffff8203f664,uVar6,uVar1,uVar5);
+    _PartyClient_RemoveAllPartyMembersAtSlotAddress__YAXPAUPartyData_s__W4ClientNum_t___Z
+              (puVar2,puVar2[0x2526]);
+    if (*(char *)(puVar2 + 0x2529) != '\0') {
+      *(char *)(puVar2 + 0x2529) = '\0';
+      _Party_XNetDisconnectFromDedicated__YAXPAUnetadr_t___Z(puVar2 + 0x250c);
+    }
+    _Party_SetMigrateActive__YAXPAUPartyData_s___N_Z(puVar2,1);
+    cVar4 = _PartyMigrate_MigrateActive__YA_NPAUPartyData_s__W4ControllerIndex_t___Z(puVar2,param_2)
+    ;
+    if (cVar4 == '\0') {
+      if ((param_3 & 0xffffffff) != 0) {
+        _PartyClient_DisconnectFromHost__YAXPAUPartyData_s__W4ControllerIndex_t__PBD_N3_Z
+                  (puVar2,param_2,param_3,0,1);
+        puVar2[0x2522] = 0;
+        __restgprlr_27();
+        return;
+      }
+      _PartyClient_DisconnectFromHost__YAXPAUPartyData_s__W4ControllerIndex_t__PBD_N3_Z
+                (puVar2,param_2,0xffffffff8203eabc,0,1);
+    }
+    puVar2[0x2522] = 0;
+    __restgprlr_27();
+    return;
+  }
+  cVar4 = _Session_IsUserRegistered__YA_NPBUSessionData__W4ClientNum_t___Z(*puVar2,puVar2[0x2526]);
+  if (cVar4 != '\0') {
+    _Com_Printf__YAXHPBDZZ(0xb,0xffffffff8203f618);
+    _PartyClient_RemovePartyMember__YAXPAUPartyData_s__W4ClientNum_t___Z(puVar2,puVar2[0x2526]);
+  }
+  __restgprlr_27();
+  return;
 }
 
 
@@ -4518,46 +11075,491 @@ void _PartyClient_HostTimedOutMidGame__YAXPAUPartyData_s__W4ControllerIndex_t___
 
 
 // 823F97D0  ?PartyClient_DoneParsingPartyState@@YAXPAUPartyData_s@@W4ControllerIndex_t@@PAUmsg_t@@Unetadr_t@@@Z  (line unknown)
+// global DAT_83149c30 83149c30 HighGlobal int (4)
+// global DAT_83149b34 83149b34 HighGlobal char (1)
+// global party_hostname 83140154 HighGlobal dvar_t * (4)
+// global DAT_83149c34 83149c34 HighGlobal int (4)
 
 void _PartyClient_DoneParsingPartyState__YAXPAUPartyData_s__W4ControllerIndex_t__PAUmsg_t__Unetadr_t___Z
-               (void)
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+               ulonglong param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_22();
+  int iVar1;
+  bool bVar2;
+  undefined8 in_r0;
+  undefined4 *puVar6;
+  undefined4 *puVar7;
+  undefined8 uVar3;
+  undefined8 uVar4;
+  undefined8 uVar5;
+  char cVar8;
+  int iVar9;
+  int iVar10;
+  undefined4 *puVar11;
+  int *piVar12;
+  undefined8 *puVar13;
+  int *piVar14;
+  longlong lVar15;
+  undefined2 local_b0;
+  undefined2 local_ae [3];
+  undefined1 auStack_a8 [20];
+  undefined4 uStack_94;
+  undefined8 local_90;
+  undefined8 local_88;
+  uint local_80;
+  undefined1 auStack_70 [12];
+  undefined4 local_64;
+  
+  puVar6 = (undefined4 *)__savegprlr_22();
+  if ((DAT_83149c30 == 0) || (bVar2 = true, DAT_83149b34 == '\0')) {
+    bVar2 = false;
+  }
+  if (bVar2) {
+    _xnaddrToLSPDetails__YA_NUXNADDR__QADPAG2_Z
+              (*(undefined8 *)(puVar6 + 0x2531),*(undefined8 *)(puVar6 + 0x2533),
+               *(undefined8 *)(puVar6 + 0x2535),*(undefined8 *)(puVar6 + 0x2537),
+               (ulonglong)(uint)puVar6[0x2539] << 0x20,auStack_a8,local_ae,&local_b0);
+    puVar7 = (undefined4 *)_va__YAPADPBDZZ(0xffffffff8203f800,auStack_a8,local_ae[0],local_b0);
+  }
+  else {
+    puVar7 = puVar6 + puVar6[0x2526] * 0x52 + 0x92;
+  }
+  _Dvar_SetString__YAXPBUdvar_t__PBD_Z(party_hostname,puVar7);
+  uVar3 = _Com_ControllerIndex_GetLocalClientNum__YA_AW4LocalClientNum_t__W4ControllerIndex_t___Z
+                    (param_2);
+  _CL_CheckMutes__YAXPAUSessionData__W4LocalClientNum_t___Z(*puVar6,uVar3);
+  _Party_SetUIPlayerCount__YAXPAUPartyData_s___Z(puVar6);
+  _Party_TestConnectionIsEstablished__YA_NUnetadr_t__PBD_Z
+            (param_3,param_4,param_5 & 0xffffffff00000000,0xffffffff8203f7dc);
+  piVar12 = puVar6 + 0x2577;
+  puVar13 = (undefined8 *)(puVar6 + 0x250c);
+  uVar4 = _va__YAPADPBDZZ(0xffffffff8203a9fc,*piVar12,puVar6[0x2586]);
+  puVar11 = &uStack_94;
+  puVar7 = puVar6 + 0x250b;
+  lVar15 = 5;
+  do {
+    puVar7 = puVar7 + 1;
+    puVar11 = puVar11 + 1;
+    *puVar11 = *puVar7;
+    lVar15 = lVar15 + -1;
+  } while (lVar15 != 0);
+  uVar5 = _Com_LocalClient_GetNetworkID__YA_AW4netsrc_t__W4LocalClientNum_t___Z(uVar3);
+  cVar8 = _NET_OutOfBandPrint__YA_NW4netsrc_t__Unetadr_t__PBD_Z
+                    (uVar5,local_90,local_88,(ulonglong)local_80 << 0x20,uVar4);
+  if (cVar8 == '\0') {
+    _Com_Printf__YAXHPBDZZ(0xb,0xffffffff8203f7a0);
+    cVar8 = _Xenon_RegisterRemoteXenon__YA_NPBU_XSESSION_INFO__PAUnetadr_t___Z
+                      (puVar6 + 0x2511,auStack_70);
+    if (cVar8 == '\0') {
+      _Com_Printf__YAXHPBDZZ(0xb,0xffffffff8203f76c);
+      _PartyClient_HostTimedOut__YAXPAUPartyData_s__W4ControllerIndex_t__PBD_Z(puVar6,param_2,0);
+      __restgprlr_22();
+      return;
+    }
+    puVar7 = puVar6 + 0x2526;
+    local_64 = (puVar6 + puVar6[0x2526] * 0x52)[0xac];
+    _Com_Printf__YAXHPBDZZ(0xb,0xffffffff8203f720);
+    XMemCpy(puVar13,auStack_70,0x14);
+    cVar8 = _Live_IsClientRegistered__YA_NPBUSessionData__W4ClientNum_t___Z(*puVar6,puVar6[0x2526]);
+    if (cVar8 != '\0') {
+      _Live_UpdatePlayerNetAddr__YAXPAUSessionData__W4ClientNum_t__ABUnetadr_t___Z
+                (*puVar6,*puVar7,puVar13);
+    }
+    if ((puVar6[1] != 0) &&
+       (cVar8 = _Live_IsClientRegistered__YA_NPBUSessionData__W4ClientNum_t___Z(puVar6[1],*puVar7),
+       cVar8 != '\0')) {
+      _Live_UpdatePlayerNetAddr__YAXPAUSessionData__W4ClientNum_t__ABUnetadr_t___Z
+                (puVar6[1],*puVar7,puVar13);
+    }
+    _Party_ValidateAddr__YAXUnetadr_t___Z
+              (*puVar13,*(undefined8 *)(puVar6 + 0x250e),(ulonglong)(uint)puVar6[0x2510] << 0x20);
+    uVar4 = _va__YAPADPBDZZ(0xffffffff8203a9fc,*piVar12,puVar6[0x2586]);
+    puVar11 = &uStack_94;
+    puVar7 = puVar6 + 0x250b;
+    lVar15 = 5;
+    do {
+      puVar7 = puVar7 + 1;
+      puVar11 = puVar11 + 1;
+      *puVar11 = *puVar7;
+      lVar15 = lVar15 + -1;
+    } while (lVar15 != 0);
+    uVar3 = _Com_LocalClient_GetNetworkID__YA_AW4netsrc_t__W4LocalClientNum_t___Z(uVar3);
+    cVar8 = _NET_OutOfBandPrint__YA_NW4netsrc_t__Unetadr_t__PBD_Z
+                      (uVar3,local_90,local_88,(ulonglong)local_80 << 0x20,uVar4);
+    if (cVar8 == '\0') {
+      _Com_Printf__YAXHPBDZZ(0xb,0xffffffff8203ad1c);
+      _PartyClient_HostTimedOut__YAXPAUPartyData_s__W4ControllerIndex_t__PBD_Z(puVar6,param_2,0);
+      __restgprlr_22();
+      return;
+    }
+  }
+  _PartyClient_SwitchLobbiesIfNeeded__YAXW4ControllerIndex_t__PAUPartyData_s___N_Z(param_2,puVar6,1)
+  ;
+  cVar8 = _Com_SessionMode_IsPublicOnlineGame__YA_NXZ();
+  if (cVar8 == '\0') {
+    uVar3 = 0xffffffff8203a92c;
+  }
+  else {
+    uVar3 = 0xffffffff8203a934;
+  }
+  _Com_Printf__YAXHPBDZZ(0x1c,0xffffffff8203f6e4,0xffffffff8203f6f8,uVar3);
+  _Part_PartyState_SetMaxPlayers__YAXPAUPartyData_s___Z(puVar6);
+  if (*piVar12 == 0) {
+    _Live_SetLobbyPresence__YAXW4ControllerIndex_t___Z(param_2);
+    uVar3 = 1;
+    goto LAB_823f9be0;
+  }
+  if (*piVar12 != 1) {
+    cVar8 = Assert_MyHandler(0xffffffff82039dd8,0x135c,0,0xffffffff8203e7ec,0xffffffff8203e804);
+    if (cVar8 == '\0') {
+      trapWord(0x1f,in_r0,0x16);
+    }
+  }
+  if (DAT_83149c34 == 1) {
+    bVar2 = true;
+    if (DAT_83149c30 == 0) goto LAB_823f9bc4;
+  }
+  else {
+LAB_823f9bc4:
+    bVar2 = false;
+  }
+  if (!bVar2) {
+    _Live_SetPartyPresence__YAXW4ControllerIndex_t___Z(param_2);
+  }
+  uVar3 = 0;
+LAB_823f9be0:
+  _LUI_CoD_SystemNeedsUpdate_LUI__YAXW4ControllerIndex_t__W4LUISystem_1__Z(param_2,uVar3);
+  piVar14 = puVar6 + 0x24c9;
+  *piVar14 = 0;
+  XMemSet(puVar6 + 0x1ea0,0,0x1758);
+  iVar9 = 0;
+  piVar12 = puVar6 + 0x89;
+  lVar15 = 6;
+  do {
+    if (2 < *(byte *)(piVar12 + -7)) {
+      iVar1 = *piVar12;
+      iVar10 = iVar1 + 1;
+      if (iVar1 + 1 <= *piVar14) {
+        iVar10 = *piVar14;
+      }
+      *piVar14 = iVar10;
+      puVar7 = puVar6 + iVar1 * 0x53;
+      puVar6[iVar1 * 0x53 + (puVar7[0x1eed] + 0x7a8) * 4] = iVar9;
+      puVar7[0x1eed] = puVar7[0x1eed] + 1;
+      puVar7[0x1ef2] = piVar12[0x37];
+      puVar7[0x1ef1] = puVar7[0x1ef1] + piVar12[0x3b];
+    }
+    if (2 < *(byte *)(piVar12 + 0x4b)) {
+      iVar1 = piVar12[0x52];
+      iVar10 = *piVar14;
+      if (*piVar14 < iVar1 + 1) {
+        iVar10 = iVar1 + 1;
+      }
+      *piVar14 = iVar10;
+      puVar7 = puVar6 + iVar1 * 0x53;
+      puVar6[iVar1 * 0x53 + (puVar7[0x1eed] + 0x7a8) * 4] = iVar9 + 1;
+      puVar7[0x1eed] = puVar7[0x1eed] + 1;
+      puVar7[0x1ef2] = piVar12[0x89];
+      puVar7[0x1ef1] = puVar7[0x1ef1] + piVar12[0x8d];
+    }
+    if (2 < *(byte *)(piVar12 + 0x9d)) {
+      iVar1 = piVar12[0xa4];
+      iVar10 = iVar1 + 1;
+      if (iVar1 + 1 <= *piVar14) {
+        iVar10 = *piVar14;
+      }
+      *piVar14 = iVar10;
+      puVar7 = puVar6 + iVar1 * 0x53;
+      puVar6[iVar1 * 0x53 + (puVar7[0x1eed] + 0x7a8) * 4] = iVar9 + 2;
+      puVar7[0x1eed] = puVar7[0x1eed] + 1;
+      puVar7[0x1ef2] = piVar12[0xdb];
+      puVar7[0x1ef1] = puVar7[0x1ef1] + piVar12[0xdf];
+    }
+    iVar9 = iVar9 + 3;
+    piVar12 = piVar12 + 0xf6;
+    lVar15 = lVar15 + -1;
+  } while (lVar15 != 0);
+  __restgprlr_22();
+  return;
 }
 
 
 // 823F9D70  ?PartyClient_JoinNewParty@@YA_NPAUPartyData_s@@W4ControllerIndex_t@@PAUPartyHostDetails@@@Z  (line unknown)
+// global DAT_84a55500 84a55500 HighGlobal int (4)
 
 void _PartyClient_JoinNewParty__YA_NPAUPartyData_s__W4ControllerIndex_t__PAUPartyHostDetails___Z
-               (void)
+               (undefined8 param_1,undefined8 param_2,longlong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_26();
+  undefined4 *puVar1;
+  undefined8 in_r0;
+  int *piVar3;
+  char cVar5;
+  ulonglong uVar2;
+  int iVar4;
+  
+  piVar3 = (int *)__savegprlr_26();
+  _Com_DPrintf__YAXHPBDZZ(0xb,0xffffffff8203f854);
+  if ((piVar3[0x2567] != 0) &&
+     (cVar5 = Assert_MyHandler(0xffffffff82039dd8,0x151c,0,0xffffffff8203f834,0xffffffff8225c6da),
+     cVar5 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  uVar2 = _Party_GetLobbySessionFlags__YAHPAUPartyData_s__W4ControllerIndex_t___Z(piVar3,param_2);
+  _Voice_ClearRemoteTalkers__YAXPAUSessionData___Z(*piVar3);
+  _HostDelegate_Disconnect__YAXXZ();
+  if (*(int *)(*piVar3 + 0x10) != 0) {
+    _Session_RemoveAllPlayersFromSession__YAXPAUSessionData___Z();
+  }
+  _Session_DeleteSession__YAXPAUSessionData___Z(*piVar3);
+  if (DAT_84a55500 != 0) {
+    _Session_RemoveAllPlayersFromSession__YAXPAUSessionData___Z(0xffffffff84a554f0);
+  }
+  _Session_DeleteSession__YAXPAUSessionData___Z(0xffffffff84a554f0);
+  _Session_WaitOnSessionTasks__YAXPAUSessionData___Z(*piVar3);
+  _Session_WaitOnSessionTasks__YAXPAUSessionData___Z(0xffffffff84a554f0);
+  iVar4 = (int)param_3;
+  *(undefined1 *)(*piVar3 + 5) = *(undefined1 *)(iVar4 + 0x74);
+  if ((uVar2 & 0x2e) != 0) {
+    _Com_SessionMode_SetMode__YAXW4eSessionModes___N_Z(0,0);
+    _Com_SessionMode_SetMode__YAXW4eSessionModes___N_Z(1,0);
+    _Com_SessionMode_SetOnlineGame__YAX_N_Z(1);
+    _Live_SetCurrentGametype__YAXXZ();
+  }
+  _HostDelegate_InitClient__YAXXZ();
+  cVar5 = _Session_StartClient__YA_NPAUSessionData__W4ControllerIndex_t__HPAU_XSESSION_INFO___KHH_Z
+                    (*piVar3,param_2,uVar2 & 0xfffffffe,param_3 + 0x14,0,
+                     *(undefined4 *)(iVar4 + 100),*(undefined4 *)(iVar4 + 0x60));
+  if ((cVar5 == '\0') && (*(char *)(*piVar3 + 5) == '\0')) {
+    _Com_PrintError__YAXHPBDZZ(0x1c,0xffffffff8203f80c);
+    __restgprlr_26(0);
+    return;
+  }
+  iVar4 = _Sys_Milliseconds__YAHXZ();
+  piVar3[0x2567] = 1;
+  XMemCpy(piVar3 + 0x252a,param_3,0x78);
+  puVar1 = (undefined4 *)piVar3[0x258f];
+  piVar3[0x2541] = iVar4;
+  piVar3[0x2540] = iVar4;
+  if (puVar1 != (undefined4 *)0x0) {
+    _Voice_ClearRemoteTalkers__YAXPAUSessionData___Z(*puVar1);
+  }
+  iVar4 = piVar3[0x258f];
+  if (iVar4 != 0) {
+    _Party_Sleep__YAXPAUPartyData_s__W4ControllerIndex_t___Z(iVar4,param_2);
+  }
+  _PartyClient_SendJoinParty__YAXPAUPartyData_s__W4ControllerIndex_t___Z(piVar3);
+  __restgprlr_26(1);
+  return;
 }
 
 
 // 823F9F68  ?PartyClient_HandleNewLobby@@YAXPAUPartyData_s@@W4ControllerIndex_t@@Unetadr_t@@PAUmsg_t@@@Z  (line unknown)
+// global DAT_83149c2c 83149c2c HighGlobal int (4)
+// global _g_lobbyData 83140690 HighGlobal int (4)
+// global DAT_84a55500 84a55500 HighGlobal int (4)
+// global DAT_83149b90 unique:100004eb HighGlobal undefined4 (4)
+// global DAT_83149b94 unique:100004ef HighGlobal undefined4 (4)
+// global DAT_83149bac unique:100004f3 HighGlobal char (1)
+// global DAT_83149ccc 83149ccc HighGlobal undefined4 * (4)
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void _PartyClient_HandleNewLobby__YAXPAUPartyData_s__W4ControllerIndex_t__Unetadr_t__PAUmsg_t___Z
-               (void)
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+               ulonglong param_5,undefined8 param_6)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_24();
+  byte bVar1;
+  byte bVar2;
+  undefined8 in_r0;
+  int *piVar7;
+  char cVar13;
+  int iVar8;
+  int iVar9;
+  uint uVar10;
+  char *_Str;
+  ulong uVar11;
+  undefined8 uVar3;
+  undefined8 uVar4;
+  longlong lVar5;
+  ulonglong uVar6;
+  char cVar14;
+  undefined4 uVar12;
+  byte *pbVar15;
+  undefined4 *puVar16;
+  byte *pbVar17;
+  undefined4 *puVar18;
+  uint uStack0000002c;
+  undefined4 uStack_b4;
+  undefined4 local_b0;
+  short sStack_ac;
+  undefined2 uStack_aa;
+  undefined4 local_a8;
+  uint uStack_a4;
+  uint local_a0;
+  byte local_90 [60];
+  byte abStack_54 [84];
+  
+  piVar7 = (int *)__savegprlr_24();
+  if (piVar7[0x2569] == 1) {
+    cVar13 = _IsServerRunning__YA_NXZ();
+    if (cVar13 == '\0') {
+      iVar8 = _Party_PacketIsFromHost__YAHPAUPartyData_s__Unetadr_t___Z
+                        (piVar7,param_3,param_4,param_5 & 0xffffffff00000000);
+      if (iVar8 == 0) {
+        _Com_DPrintf__YAXHPBDZZ(0xb,0xffffffff8203f9a8);
+        __restgprlr_24();
+        return;
+      }
+      iVar9 = _Sys_Milliseconds__YAHXZ();
+      iVar8 = *piVar7;
+      piVar7[0x2522] = iVar9;
+      piVar7[0x258d] = 0;
+      uVar10 = _Party_GetConnectivityBitsForClientAddress__YAHPAUPartyData_s__W4ClientNum_t___Z
+                         (piVar7,piVar7[0x2526]);
+      *(uint *)(iVar8 + 0x5d8) = uVar10 | *(uint *)(iVar8 + 0x5d8);
+      _Com_DPrintf__YAXHPBDZZ(0xb,0xffffffff8203f97c);
+      _Str = (char *)_Cmd_Argv__YAPBDH_Z(1);
+      uVar11 = strtoul(_Str,(char **)0x0,0x10);
+      _MSG_ReadData__YAXPAUmsg_t__PAXH_Z(param_6,local_90,0x3c);
+      uVar3 = _MSG_ReadByte__YAHPAUmsg_t___Z(param_6);
+      uVar4 = _MSG_ReadByte__YAHPAUmsg_t___Z(param_6);
+      lVar5 = _MSG_ReadByte__YAHPAUmsg_t___Z(param_6);
+      if (DAT_83149c2c != 0) {
+        pbVar17 = local_90;
+        pbVar15 = &DAT_83149b4c;
+        do {
+          bVar1 = *pbVar17;
+          bVar2 = *pbVar15;
+          if ((ulonglong)bVar1 - (ulonglong)bVar2 != 0) break;
+          pbVar17 = pbVar17 + 1;
+          pbVar15 = pbVar15 + 1;
+        } while (pbVar17 != abStack_54);
+        if ((int)((ulonglong)bVar1 - (ulonglong)bVar2) == 0) {
+          _Com_DPrintf__YAXHPBDZZ(0xb,0xffffffff8203f944);
+          __restgprlr_24();
+          return;
+        }
+      }
+      uVar6 = _Party_GetLobbySessionFlags__YAHPAUPartyData_s__W4ControllerIndex_t___Z
+                        (0xffffffff83140690,param_2);
+      _Voice_ClearRemoteTalkers__YAXPAUSessionData___Z(_g_lobbyData);
+      if (*(int *)(_g_lobbyData + 0x10) != 0) {
+        _Session_RemoveAllPlayersFromSession__YAXPAUSessionData___Z();
+      }
+      _Session_DeleteSession__YAXPAUSessionData___Z(_g_lobbyData);
+      if (DAT_84a55500 != 0) {
+        _Session_RemoveAllPlayersFromSession__YAXPAUSessionData___Z(0xffffffff84a554f0);
+      }
+      _Session_DeleteSession__YAXPAUSessionData___Z(0xffffffff84a554f0);
+      _Session_WaitOnSessionTasks__YAXPAUSessionData___Z(_g_lobbyData);
+      _Session_WaitOnSessionTasks__YAXPAUSessionData___Z(0xffffffff84a554f0);
+      cVar13 = '\x01' - (lVar5 == 0);
+      *(char *)(_g_lobbyData + 5) = cVar13;
+      cVar14 = _Session_StartClient__YA_NPAUSessionData__W4ControllerIndex_t__HPAU_XSESSION_INFO___KHH_Z
+                         (_g_lobbyData,param_2,uVar6 & 0xfffffffe,local_90,0,uVar3,uVar4);
+      if ((cVar14 != '\0') || (*(char *)(_g_lobbyData + 5) != '\0')) {
+        cVar14 = _Xenon_RegisterRemoteXenon__YA_NPBU_XSESSION_INFO__PAUnetadr_t___Z
+                           (local_90,&local_b0);
+        if ((cVar14 == '\0') && (*(char *)(_g_lobbyData + 5) == '\0')) {
+          _Com_Printf__YAXHPBDZZ(0xb,0xffffffff8203f90c);
+          __restgprlr_24();
+          return;
+        }
+        if (((int)lVar5 != 0) &&
+           (cVar14 = _Party_XNetConnectToDedicated__YA_NPAU_XSESSION_INFO__PAUnetadr_t___Z
+                               (local_90,&local_b0), cVar14 == '\0')) {
+          _Party_XNetDisconnectFromDedicated__YAXPAUnetadr_t___Z(&local_b0);
+          __restgprlr_24();
+          return;
+        }
+        local_a8 = 4;
+        if (sStack_ac == 0) {
+          sStack_ac = 1000;
+        }
+        uStack0000002c = (uint)param_4;
+        uStack_a4 = uStack0000002c;
+        if (4 < uStack0000002c) {
+          cVar14 = Assert_MyHandler(0xffffffff82039dd8,0x15ce,0,0xffffffff8203f884,
+                                    0xffffffff8203f8c8,uStack0000002c,5);
+          if (cVar14 == '\0') {
+            trapWord(0x1f,in_r0,0x16);
+          }
+        }
+        uVar12 = _Sys_Milliseconds__YAHXZ();
+        lVar5 = 5;
+        DAT_83149c2c = 1;
+        puVar16 = (undefined4 *)&DAT_83149b34;
+        puVar18 = &uStack_b4;
+        do {
+          puVar18 = puVar18 + 1;
+          puVar16 = puVar16 + 1;
+          *puVar16 = *puVar18;
+          lVar5 = lVar5 + -1;
+        } while (lVar5 != 0);
+        memcpy(&DAT_83149b4c,local_90,0x3c);
+        DAT_83149b90 = uVar12;
+        DAT_83149b94 = uVar12;
+        DAT_83149bac = cVar13;
+        uVar3 = _Com_ControllerIndex_GetLocalClientNum__YA_AW4LocalClientNum_t__W4ControllerIndex_t___Z
+                          (param_2);
+        _UI_SetActiveMenu__YAHW4LocalClientNum_t__H_Z(uVar3,0x10);
+        _Voice_ClearRemoteTalkers__YAXPAUSessionData___Z(*DAT_83149ccc);
+        _Party_Sleep__YAXPAUPartyData_s__W4ControllerIndex_t___Z(DAT_83149ccc,param_2);
+        _PartyClient_JoinLocalClientsToParty__YAXPAUPartyData_s__Unetadr_t__I_Z
+                  (0xffffffff83140690,CONCAT62(CONCAT42(local_b0,sStack_ac),uStack_aa),
+                   CONCAT44(local_a8,uStack_a4),(ulonglong)local_a0 << 0x20,uVar11);
+        __restgprlr_24();
+        return;
+      }
+      goto LAB_823fa364;
+    }
+  }
+  _Com_DPrintf__YAXHPBDZZ(0xb,0xffffffff8203f868);
+LAB_823fa364:
+  __restgprlr_24();
+  return;
 }
 
 
 // 823FA370  ?PartyClient_HandleEndParty@@YAXPAUPartyData_s@@W4ControllerIndex_t@@Unetadr_t@@PAUmsg_t@@@Z  (line unknown)
 
 void _PartyClient_HandleEndParty__YAXPAUPartyData_s__W4ControllerIndex_t__Unetadr_t__PAUmsg_t___Z
-               (void)
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+               ulonglong param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  int iVar2;
+  int iVar3;
+  undefined8 uVar1;
+  
+  iVar2 = __savegprlr_29();
+  if (((*(int *)(iVar2 + 0x95a0) == 0) || (*(int *)(iVar2 + 0x9598) != 0)) ||
+     (iVar3 = _Party_PacketIsFromHost__YAHPAUPartyData_s__Unetadr_t___Z
+                        (iVar2,param_3,param_4,param_5 & 0xffffffff00000000), iVar3 == 0)) {
+    _Com_Printf__YAXHPBDZZ(0xb,0xffffffff8203f9e4);
+  }
+  else {
+    uVar1 = _Cmd_Argv__YAPBDH_Z(1);
+    _Com_Printf__YAXHPBDZZ(0xb,0xffffffff8203fa28,uVar1);
+    _Com_Printf__YAXHPBDZZ(0xb,0xffffffff8203fa08);
+    if (*(int *)(iVar2 + 0x959c) == 0) {
+      if (*(int *)(iVar2 + 0x95dc) == 1) {
+        if (*(int *)(iVar2 + 0x95a4) == 0) {
+          _Party_StopParty__YAXPAUPartyData_s___N1_Z(iVar2,0,0);
+          __restgprlr_29();
+          return;
+        }
+      }
+      _PartyClient_HostTimedOut__YAXPAUPartyData_s__W4ControllerIndex_t__PBD_Z(iVar2,param_2,uVar1);
+      __restgprlr_29();
+      return;
+    }
+  }
+  __restgprlr_29();
+  return;
 }
 
 
@@ -4583,8 +11585,7 @@ void _PartyClient_HandleEndPartyKeepPartyTogether__YAXPAUPartyData_s__W4Controll
   else {
     _Com_Printf__YAXHPBDZZ(0xb,0xffffffff8203fa80);
     if ((param_1 == &g_lobbyData) &&
-       (*(longlong *)(&DAT_831408d0 + DAT_83149b28 * 0x148) == (&DAT_83135008)[DAT_8313e260 * 0x29])
-       ) {
+       ((&DAT_831408d0)[DAT_83149b28 * 0x29] == (&DAT_83135008)[DAT_8313e260 * 0x29])) {
       _PartyClient_DisconnectFromHost__YAXPAUPartyData_s__W4ControllerIndex_t__PBD_N3_Z
                 (&g_lobbyData,param_2,0xffffffff8225c6da,1,1);
     }
@@ -4605,72 +11606,803 @@ void _PartyClient_HandleEndPartyKeepPartyTogether__YAXPAUPartyData_s__W4Controll
 // 823FA5F8  ?PartyClient_ParsePartyStateMsg@@YA_NPAUPartyData_s@@W4ControllerIndex_t@@Unetadr_t@@PAUmsg_t@@@Z  (line unknown)
 
 void _PartyClient_ParsePartyStateMsg__YA_NPAUPartyData_s__W4ControllerIndex_t__Unetadr_t__PAUmsg_t___Z
-               (void)
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+               undefined8 param_5,undefined8 param_6)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_22();
+  uint uVar1;
+  int *piVar2;
+  int iVar3;
+  char cVar6;
+  int iVar4;
+  uint uVar5;
+  int *piVar7;
+  int iVar8;
+  int *piVar9;
+  undefined8 uVar10;
+  longlong lVar11;
+  undefined8 in_stack_00000020;
+  undefined8 in_stack_00000028;
+  uint uStack00000030;
+  undefined1 auStack_90 [144];
+  
+  piVar2 = (int *)__savegprlr_22();
+  in_stack_00000020 = param_3;
+  in_stack_00000028 = param_4;
+  _uStack00000030 = param_5;
+  _PartyClient_PreParsePartyState__YAXPAUPartyData_s__W4ControllerIndex_t__PAUmsg_t__Unetadr_t___Z
+            (piVar2,param_6);
+  piVar9 = piVar2 + 0x2c9a;
+  uVar10 = 0;
+  iVar8 = 0;
+  iVar3 = *piVar9;
+  iVar4 = 0;
+  while ((((piVar9[-1] == piVar2[0x2c99] && (*piVar9 == iVar3)) && (0 < piVar9[1])) &&
+         (piVar9[2] == iVar8))) {
+    iVar8 = piVar9[1] + iVar8;
+    if (iVar8 == iVar3) {
+      _MSG_InitReadOnly__YAXPAUmsg_t__PAEH_Z(auStack_90,(int)piVar2 + 0x9642);
+      _MSG_BeginReading__YAXPAUmsg_t___Z(auStack_90);
+      XMemSet(piVar2 + 0x2c99,0,0x60);
+      uVar1 = uStack00000030;
+      iVar3 = _Party_FindMember__YA_AW4ClientNum_t__PAUPartyData_s__Unetadr_t___Z
+                        (piVar2,param_3,param_4,(ulonglong)uStack00000030 << 0x20);
+      if ((-1 < iVar3) && (piVar2[0x2526] != iVar3)) {
+        cVar6 = _PartyClient_ValidatePartyStateHeaderData__YA_NPAUPartyData_s__W4ControllerIndex_t__PAUmsg_t__H_Z
+                          (piVar2,auStack_90,iVar3);
+        if (cVar6 == '\0') {
+          _Com_Printf__YAXHPBDZZ(0xb,0xffffffff8203faf0,iVar3,piVar2 + iVar3 * 0x52 + 0x92);
+          break;
+        }
+        _Com_Printf__YAXHPBDZZ(0xb,0xffffffff8203faac,iVar3,piVar2 + iVar3 * 0x52 + 0x92);
+        piVar9 = (int *)&stack0x0000001c;
+        piVar7 = piVar2 + 0x250b;
+        lVar11 = 5;
+        do {
+          piVar9 = piVar9 + 1;
+          piVar7 = piVar7 + 1;
+          *piVar7 = *piVar9;
+          lVar11 = lVar11 + -1;
+        } while (lVar11 != 0);
+        *(undefined1 *)(piVar2 + 0x2529) = 0;
+        memcpy(piVar2 + 0x2513,piVar2 + iVar3 * 0x52 + 0xae,0x24);
+        *(uint *)(*piVar2 + 0x68) = *(uint *)(*piVar2 + 0x68) & 0xfffffffe;
+        if (piVar2[0x2566] != 0) {
+          if (*(char *)(*piVar2 + 0x6c) != '\0') {
+            _Session_QoSListenStop__YAXPAUSessionData___Z();
+          }
+          _Session_DeleteDWSession__YAXXZ();
+        }
+        _PartyMigrate_SwapHostAndClient__YAXPAUPartyData_s__W4ClientNum_t___Z(piVar2,iVar3);
+        _PartyClient_SetUpPartyForHost__YAXPAUPartyData_s__W4ControllerIndex_t__PAUPartyHostDetails___Z
+                  (piVar2,*(undefined4 *)(*piVar2 + 0x5c8),piVar2 + 0x250c);
+        iVar4 = _Sys_Milliseconds__YAHXZ();
+        iVar3 = *piVar2;
+        piVar2[0x2522] = iVar4;
+        piVar2[0x258d] = 0;
+        uVar5 = _Party_GetConnectivityBitsForClientAddress__YAHPAUPartyData_s__W4ClientNum_t___Z
+                          (piVar2,piVar2[0x2526]);
+        *(uint *)(iVar3 + 0x5d8) = uVar5 | *(uint *)(iVar3 + 0x5d8);
+        _Party_SetMigrateActive__YAXPAUPartyData_s___N_Z(piVar2,0);
+        uVar10 = 1;
+      }
+      _PartyClient_ParsePartyStateHeaderData__YAXPAUPartyData_s__W4ControllerIndex_t__PAUmsg_t__Unetadr_t___N_Z
+                (piVar2,param_2,auStack_90,param_3,param_4,(ulonglong)uVar1 << 0x20,uVar10);
+      if (piVar2[0x2568] != 0) {
+        _PartyClient_ParseMemberList__YAXPAUPartyData_s__W4ControllerIndex_t__PAUmsg_t__Unetadr_t___Z
+                  (piVar2,param_2,auStack_90);
+      }
+      if (piVar2[0x2568] != 0) {
+        _PartyClient_DoneParsingPartyState__YAXPAUPartyData_s__W4ControllerIndex_t__PAUmsg_t__Unetadr_t___Z
+                  (piVar2,param_2,param_3,param_4,(ulonglong)uVar1 << 0x20);
+      }
+      if (piVar2[0x2577] == 1) {
+        uVar10 = _Com_ControllerIndex_GetLocalClientNum__YA_AW4LocalClientNum_t__W4ControllerIndex_t___Z
+                           (param_2);
+        _UI_ClosePopup__YAXW4LocalClientNum_t__PBD_Z(uVar10,0xffffffff8203eb38);
+      }
+      _Party_SetMigrateActive__YAXPAUPartyData_s___N_Z(piVar2,0);
+      __restgprlr_22(1);
+      return;
+    }
+    iVar4 = iVar4 + 1;
+    piVar9 = piVar9 + 4;
+    if (5 < iVar4) {
+      __restgprlr_22(0);
+      return;
+    }
+  }
+  __restgprlr_22(0);
+  return;
 }
 
 
 // 823FA8F0  ?PartyClient_HandlePartyStateMsg@@YAXPAUPartyData_s@@W4ControllerIndex_t@@Unetadr_t@@PAUmsg_t@@@Z  (line unknown)
+// global LUI_luaVM 84d40800 HighGlobal lua_State * (4)
 
 void _PartyClient_HandlePartyStateMsg__YAXPAUPartyData_s__W4ControllerIndex_t__Unetadr_t__PAUmsg_t___Z
-               (void)
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+               undefined8 param_5,undefined8 param_6)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_24();
+  lua_State *plVar1;
+  undefined8 in_r0;
+  int *piVar4;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  int iVar5;
+  char cVar8;
+  uint uVar6;
+  uint uVar7;
+  undefined1 uStack00000020;
+  undefined1 uStack00000021;
+  undefined1 uStack00000022;
+  undefined1 uStack00000023;
+  
+  uVar7 = (uint)((ulonglong)param_5 >> 0x20);
+  piVar4 = (int *)__savegprlr_24();
+  if (piVar4[0x2569] != 1) {
+    _Com_PrintWarning__YAXHPBDZZ(0xb,0xffffffff8203fc18);
+    uVar2 = _va__YAPADPBDZZ(0xffffffff8203df1c,piVar4[0x2577]);
+    uVar3 = _Com_ControllerIndex_GetNetworkID__YA_AW4netsrc_t__W4ControllerIndex_t___Z(param_2);
+    _NET_OutOfBandPrint__YA_NW4netsrc_t__Unetadr_t__PBD_Z
+              (uVar3,param_3,param_4,(ulonglong)uVar7 << 0x20,uVar2);
+    __restgprlr_24();
+    return;
+  }
+  iVar5 = _Party_PacketIsFromHost__YAHPAUPartyData_s__Unetadr_t___Z
+                    (piVar4,param_3,param_4,(ulonglong)uVar7 << 0x20);
+  if (iVar5 != 0) {
+    if (piVar4[0x2567] != 0) {
+      if ((piVar4[0x252c] == 0) &&
+         (cVar8 = Assert_MyHandler(0xffffffff82039dd8,0x16f6,0,0xffffffff8203fbec,0xffffffff8225c6da
+                                  ), cVar8 == '\0')) {
+        trapWord(0x1f,in_r0,0x16);
+      }
+      _Com_DPrintf__YAXHPBDZZ(0xb,0xffffffff8203fb80);
+      __restgprlr_24();
+      return;
+    }
+    uVar6 = _Com_ControllerIndex_GetLocalClientNum__YA_AW4LocalClientNum_t__W4ControllerIndex_t___Z
+                      (param_2);
+    if ((3 < uVar6) &&
+       (cVar8 = Assert_MyHandler(0xffffffff82039dd8,0x16fc,0,0xffffffff82000f40,0xffffffff82000f70,
+                                 uVar6,4), cVar8 == '\0')) {
+      trapWord(0x1f,in_r0,0x16);
+    }
+    *(uint *)(&DAT_8313e330 + uVar6 * 4) = *(uint *)(&DAT_8313e330 + uVar6 * 4) & 0xfffffffe;
+    iVar5 = _Sys_Milliseconds__YAHXZ();
+    piVar4[0x2522] = iVar5;
+    piVar4[0x258d] = 0;
+    cVar8 = _PartyClient_ParsePartyStateMsg__YA_NPAUPartyData_s__W4ControllerIndex_t__Unetadr_t__PAUmsg_t___Z
+                      (piVar4,param_2,param_3,param_4,(ulonglong)uVar7 << 0x20,param_6);
+    if (cVar8 != '\0') {
+      *(undefined1 *)(piVar4 + 0x2545) = 0;
+    }
+    iVar5 = *piVar4;
+    uVar7 = _Party_GetConnectivityBitsForClientAddress__YAHPAUPartyData_s__W4ClientNum_t___Z
+                      (piVar4,piVar4[0x2526]);
+    *(uint *)(iVar5 + 0x5d8) = uVar7 | *(uint *)(iVar5 + 0x5d8);
+    __restgprlr_24();
+    return;
+  }
+  iVar5 = _Party_PacketIsFromPotentialHost__YAHPAUPartyData_s__Unetadr_t___Z
+                    (piVar4,param_3,param_4,(ulonglong)uVar7 << 0x20);
+  if ((iVar5 == 0) || (*(char *)(piVar4 + 0x2545) == '\0')) {
+    cVar8 = _PartyMigrate_MigrateActive__YA_NPAUPartyData_s__W4ControllerIndex_t___Z(piVar4,param_2)
+    ;
+    if (cVar8 != '\0') {
+      _PartyClient_ParsePartyStateMsg__YA_NPAUPartyData_s__W4ControllerIndex_t__Unetadr_t__PAUmsg_t___Z
+                (piVar4,param_2,param_3,param_4,(ulonglong)uVar7 << 0x20,param_6);
+      __restgprlr_24();
+      return;
+    }
+    uVar2 = _va__YAPADPBDZZ(0xffffffff8203df1c,piVar4[0x2577]);
+    uVar3 = _Com_ControllerIndex_GetNetworkID__YA_AW4netsrc_t__W4ControllerIndex_t___Z(param_2);
+    _NET_OutOfBandPrint__YA_NW4netsrc_t__Unetadr_t__PBD_Z
+              (uVar3,param_3,param_4,(ulonglong)uVar7 << 0x20,uVar2);
+    uStack00000021 = (undefined1)((ulonglong)param_3 >> 0x30);
+    uStack00000020 = (undefined1)((ulonglong)param_3 >> 0x38);
+    uStack00000023 = (undefined1)((ulonglong)param_3 >> 0x20);
+    uStack00000022 = (undefined1)((ulonglong)param_3 >> 0x28);
+    _Com_Printf__YAXHPBDZZ
+              (0xb,0xffffffff8203fb38,uStack00000020,uStack00000021,uStack00000022,uStack00000023);
+  }
+  else {
+    iVar5 = _Sys_Milliseconds__YAHXZ();
+    piVar4[0x2540] = iVar5;
+    piVar4[0x258d] = 0;
+    _PartyClient_CleanUpInviteSessions__YAXPAUPartyData_s___Z(piVar4);
+    XMemSet(piVar4 + 0x82,0,0x1858);
+    _PartyClient_SetUpPartyForHost__YAXPAUPartyData_s__W4ControllerIndex_t__PAUPartyHostDetails___Z
+              (piVar4,param_2,piVar4 + 0x252a);
+    cVar8 = _PartyClient_ParsePartyStateMsg__YA_NPAUPartyData_s__W4ControllerIndex_t__Unetadr_t__PAUmsg_t___Z
+                      (piVar4,param_2,param_3,param_4,(ulonglong)uVar7 << 0x20,param_6);
+    if (cVar8 != '\0') {
+      *(char *)(piVar4 + 0x2545) = '\0';
+      piVar4[0x2cb8] = piVar4[0x2cb8] | 1;
+      _Party_ClearJoinParty__YAXPAUPartyData_s___Z(piVar4);
+    }
+    iVar5 = *piVar4;
+    piVar4[0x2528] = piVar4[0x2546];
+    uVar7 = _Party_GetConnectivityBitsForClientAddress__YAHPAUPartyData_s__W4ClientNum_t___Z
+                      (piVar4,piVar4[0x2526]);
+    *(uint *)(iVar5 + 0x5d8) = uVar7 | *(uint *)(iVar5 + 0x5d8);
+    plVar1 = LUI::LUI_luaVM;
+    uVar2 = _LUI_CoD_GetRootNameForController_LUI__YAPBDW4ControllerIndex_t___Z(param_2);
+    cVar8 = _LUI_BeginEvent_LUI__YA_NPBD0PAUlua_State___Z(uVar2,0xffffffff8203fb6c,plVar1);
+    if (cVar8 != '\0') {
+      _LUI_EndEvent_LUI__YAXPAUlua_State___Z(LUI::LUI_luaVM);
+      __restgprlr_24();
+      return;
+    }
+  }
+  __restgprlr_24();
+  return;
 }
 
 
 // 823FACE8  ?PartyClient_HandleGoMsg@@YAXPAUPartyData_s@@W4ControllerIndex_t@@Unetadr_t@@PAUmsg_t@@@Z  (line unknown)
+// global ui_mapname 84177894 HighGlobal dvar_t * (4)
+// global DAT_84a58dc0 84a58dc0 HighGlobal int (4)
+// global party_maxlocalplayers 83140204 HighGlobal dvar_t * (4)
+// global g_partyProber 82d6e05c HighGlobal undefined * (4)
+// global DAT_84924899 84924899 HighGlobal undefined1 (1)
+// global DAT_84924a34 register:0000001c HighGlobal undefined4 (4)
+// global DAT_849249ec register:0000001c HighGlobal undefined4 (4)
+// global DAT_849249f0 register:0000001c HighGlobal undefined4 (4)
+// global DAT_849249f4 register:0000001c HighGlobal undefined4 (4)
+// global party_mapname 83140164 HighGlobal dvar_t * (4)
+// global ui_gametype 84177990 HighGlobal dvar_t * (4)
+// global party_gametype 83140158 HighGlobal dvar_t * (4)
+// global party_mostRecentPlaylistEntryIndex 83140678 HighGlobal int (4)
 
-void _PartyClient_HandleGoMsg__YAXPAUPartyData_s__W4ControllerIndex_t__Unetadr_t__PAUmsg_t___Z(void)
+void _PartyClient_HandleGoMsg__YAXPAUPartyData_s__W4ControllerIndex_t__Unetadr_t__PAUmsg_t___Z
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+               ulonglong param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_20();
+  byte bVar1;
+  PartyData_s PVar2;
+  PartyData_s *pPVar4;
+  int iVar5;
+  char *pcVar6;
+  int iVar7;
+  int iVar8;
+  int iVar9;
+  int iVar10;
+  undefined8 uVar3;
+  int iVar11;
+  int iVar12;
+  char cVar14;
+  bool bVar15;
+  uint uVar13;
+  ulonglong uVar16;
+  PartyData_s *pPVar17;
+  byte *pbVar18;
+  byte local_280 [8];
+  byte abStack_278 [8];
+  undefined1 auStack_270 [256];
+  undefined1 auStack_170 [368];
+  
+  pPVar4 = (PartyData_s *)__savegprlr_20();
+  if (*(int *)(pPVar4 + 0x95a4) == 1) {
+    iVar5 = _Sys_Milliseconds__YAHXZ();
+    if (iVar5 < *(int *)(pPVar4 + 0x9630)) {
+      _Com_DPrintf__YAXHPBDZZ(0xb,0xffffffff8203fdec);
+      __restgprlr_20();
+      return;
+    }
+    _Com_DPrintf__YAXHPBDZZ(0xb,0xffffffff8203fdb8,param_2);
+    pcVar6 = (char *)_Cmd_Argv__YAPBDH_Z(1);
+    iVar5 = atoi(pcVar6);
+    pcVar6 = (char *)_Cmd_Argv__YAPBDH_Z(2);
+    iVar7 = atoi(pcVar6);
+    pcVar6 = (char *)_Cmd_Argv__YAPBDH_Z(3);
+    iVar8 = atoi(pcVar6);
+    pcVar6 = (char *)_Cmd_Argv__YAPBDH_Z(4);
+    iVar9 = atoi(pcVar6);
+    pcVar6 = (char *)_Cmd_Argv__YAPBDH_Z(5);
+    iVar10 = atoi(pcVar6);
+    uVar3 = _Cmd_Argv__YAPBDH_Z(6);
+    _I_strncpyz__YAXPADPBDH_Z(auStack_270,uVar3,0x100);
+    uVar3 = _Cmd_Argv__YAPBDH_Z(7);
+    _I_strncpyz__YAXPADPBDH_Z(auStack_170,uVar3,0x100);
+    uVar3 = _Dvar_GetString__YAPBDPBUdvar_t___Z(ui_mapname);
+    iVar11 = _I_strcmp__YAHPBD0_Z(auStack_270,uVar3);
+    if (iVar11 != 0) {
+      uVar3 = _Dvar_GetString__YAPBDPBUdvar_t___Z(ui_mapname);
+      _Com_PrintWarning__YAXHPBDZZ(0x1c,0xffffffff8203fd70,0xffffffff8203fda0,auStack_270,uVar3);
+      _Dvar_SetString__YAXPBUdvar_t__PBD_Z(ui_mapname,auStack_270);
+    }
+    if (*(int *)(pPVar4 + 0x95a0) != 0) {
+      if ((pPVar4 == &g_partyData) && (DAT_84a58dc0 == 0)) {
+        _Com_DPrintf__YAXHPBDZZ(0xb,0xffffffff8203fd30);
+        __restgprlr_20();
+        return;
+      }
+      iVar11 = _Dvar_GetInt__YAHPBUdvar_t___Z(party_maxlocalplayers);
+      iVar12 = _Com_LocalClients_GetUsedControllerCount__YAHXZ();
+      if (iVar11 < iVar12) {
+        _Com_Error__YAXW4errorParm_t__PBDZZ(1,0xffffffff8203fd14);
+        __restgprlr_20();
+        return;
+      }
+      iVar11 = _Party_PacketIsFromHost__YAHPAUPartyData_s__Unetadr_t___Z
+                         (pPVar4,param_3,param_4,param_5 & 0xffffffff00000000);
+      if (iVar11 != 0) {
+        _PartyProber_Clear__YAXPAUPartyProber___Z(g_partyProber);
+        _Com_GameMode_SetMode__YAXW4eGameModes___N_Z
+                  (1,(-(longlong)iVar8 & ~(longlong)iVar8 & 0xffffffffU) >> 0x1f);
+        _Com_GameMode_SetMode__YAXW4eGameModes___N_Z
+                  (6,(-(longlong)iVar10 & ~(longlong)iVar10 & 0xffffffffU) >> 0x1f);
+        _Com_GameMode_SetMode__YAXW4eGameModes___N_Z
+                  (3,(-(longlong)iVar9 & ~(longlong)iVar9 & 0xffffffffU) >> 0x1f);
+        DAT_84924899 = 1;
+        DAT_84924a34 = _Sys_Milliseconds__YAHXZ();
+        if (*(int *)(pPVar4 + 0x95a4) == 0) {
+          DAT_849249ec = 0;
+        }
+        else {
+          DAT_849249ec = _Party_CountMembersEvenIfInactive__YAHPBUPartyData_s___Z(pPVar4);
+        }
+        uVar3 = 0xffffffff8203fd00;
+        cVar14 = _Com_SessionMode_IsMode__YA_NW4eSessionModes___Z(1);
+        if (cVar14 == '\0') {
+          cVar14 = _Com_GameMode_IsMode__YA_NW4eGameModes___Z(1);
+          if (cVar14 == '\0') {
+            cVar14 = _Com_GameMode_IsMode__YA_NW4eGameModes___Z(2);
+            if (cVar14 == '\0') {
+              cVar14 = _Com_GameMode_IsMode__YA_NW4eGameModes___Z(5);
+              if (cVar14 == '\0') {
+                cVar14 = _Com_GameMode_IsMode__YA_NW4eGameModes___Z(0);
+                if ((cVar14 != '\0') ||
+                   (cVar14 = _Com_GameMode_IsMode__YA_NW4eGameModes___Z(6), cVar14 != '\0')) {
+                  uVar3 = _va__YAPADPBDZZ(0xffffffff8203fc9c,iVar5);
+                }
+              }
+              else {
+                uVar3 = 0xffffffff8203fca8;
+              }
+            }
+            else {
+              uVar3 = 0xffffffff8203fcbc;
+            }
+          }
+          else {
+            uVar3 = 0xffffffff8203fcd4;
+          }
+        }
+        else {
+          uVar3 = 0xffffffff8203fce8;
+        }
+        DAT_849249f0 = _LiveGroups_GetCount__YAIPBD_Z(uVar3);
+        DAT_849249f4 = _LiveGroups_GetCount__YAIPBD_Z(0xffffffff8203fc94);
+        cVar14 = _Com_SessionMode_IsPublicOnlineGame__YA_NXZ();
+        if (cVar14 != '\0') {
+          _Playlist_SetCurrentId__YAXH_Z(iVar5);
+          cVar14 = _Playlist_RunRules__YA_NW4ControllerIndex_t__H_Z(param_2,iVar7);
+          if ((cVar14 == '\0') ||
+             (cVar14 = _Party_CheckPlaylistRules__YA_NW4ControllerIndex_t___Z(param_2),
+             cVar14 == '\0')) goto LAB_823fb254;
+          _Dvar_GetString__YAPBDPBUdvar_t___Z(ui_mapname);
+          uVar3 = _UI_GetMapDisplayName__YAPBDPBD_Z();
+          _Dvar_SetString__YAXPBUdvar_t__PBD_Z(party_mapname,uVar3);
+          uVar3 = _Dvar_GetString__YAPBDPBUdvar_t___Z(ui_gametype);
+          uVar3 = _UI_GetGameTypeDisplayName__YAPBDPBD0_Z(uVar3,0);
+          _Dvar_SetString__YAXPBUdvar_t__PBD_Z(party_gametype,uVar3);
+          iVar5 = party_mostRecentPlaylistEntryIndex + 1;
+          uVar16 = (longlong)iVar5 / 3 + ((longlong)iVar5 >> 0x3f);
+          uVar16 = (uVar16 & 0xffffffff) + ((uVar16 & 0xffffffff) >> 0x1f);
+          party_mostRecentPlaylistEntryIndex =
+               iVar5 - ((int)uVar16 + (int)((uVar16 & 0xffffffff) << 1));
+          *(char *)((int)&party_recentPlaylistEntries + party_mostRecentPlaylistEntryIndex) =
+               (char)iVar7 + '\x01';
+        }
+        bVar15 = Com_SessionMode_IsZombiesGame();
+        if (bVar15) {
+          _UI_SetGameModeGroup__YAXPBD_Z(auStack_170);
+        }
+        XMemSet(local_280,0,8);
+        pbVar18 = local_280;
+        pPVar17 = pPVar4 + 0x9444;
+        do {
+          bVar1 = *pbVar18;
+          PVar2 = *pPVar17;
+          if ((ulonglong)bVar1 - (ulonglong)(byte)PVar2 != 0) break;
+          pbVar18 = pbVar18 + 1;
+          pPVar17 = pPVar17 + 1;
+        } while (pbVar18 != abStack_278);
+        if ((int)((ulonglong)bVar1 - (ulonglong)(byte)PVar2) == 0) {
+          _Com_PrintError__YAXHPBDZZ(0xb,0xffffffff8203fc54);
+          __restgprlr_20();
+          return;
+        }
+        cVar14 = _Party_ShouldDisableLiveStream__YA_NXZ();
+        if (cVar14 != '\0') {
+          _Party_DisableLiveStream__YAXXZ();
+        }
+        _CL_ConnectFromParty__YAXW4ControllerIndex_t__PAU_XSESSION_INFO__Unetadr_t__HHPBD3_Z
+                  (param_2,pPVar4 + 0x9444,*(undefined8 *)(pPVar4 + 0x9430),
+                   *(undefined8 *)(pPVar4 + 0x9438),(ulonglong)*(uint *)(pPVar4 + 0x9440) << 0x20,
+                   *(int *)(pPVar4 + 0x9494),*(int *)(pPVar4 + 0x9490),auStack_270);
+        _Party_Sleep__YAXPAUPartyData_s__W4ControllerIndex_t___Z(pPVar4,param_2);
+        iVar7 = _Sys_Milliseconds__YAHXZ();
+        iVar5 = *(int *)pPVar4;
+        *(int *)(pPVar4 + 0x9488) = iVar7;
+        *(int *)(pPVar4 + 0x9634) = 0;
+        uVar13 = _Party_GetConnectivityBitsForClientAddress__YAHPAUPartyData_s__W4ClientNum_t___Z
+                           (pPVar4,*(int *)(pPVar4 + 0x9498));
+        *(uint *)(iVar5 + 0x5d8) = uVar13 | *(uint *)(iVar5 + 0x5d8);
+        _Party_ResetReportedConnStates__YAXXZ();
+        __restgprlr_20();
+        return;
+      }
+      _Com_PrintError__YAXHPBDZZ(0xb,0xffffffff8203fc3c);
+LAB_823fb254:
+      __restgprlr_20();
+      return;
+    }
+  }
+  _Com_DPrintf__YAXHPBDZZ(0xb,0xffffffff8203fe1c);
+  __restgprlr_20();
+  return;
 }
 
 
 // 823FB260  ?PartyClient_HandlePlayDemoMsg@@YAXPAUPartyData_s@@W4ControllerIndex_t@@Unetadr_t@@PAUmsg_t@@@Z  (line unknown)
+// global DAT_84a58dc0 84a58dc0 HighGlobal int (4)
+// global party_maxlocalplayers 83140204 HighGlobal dvar_t * (4)
+// global ui_demoname 841779ec HighGlobal dvar_t * (4)
 
 void _PartyClient_HandlePlayDemoMsg__YAXPAUPartyData_s__W4ControllerIndex_t__Unetadr_t__PAUmsg_t___Z
-               (void)
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+               ulonglong param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_26();
+  byte bVar1;
+  PartyData_s PVar2;
+  PartyData_s *pPVar5;
+  undefined8 uVar3;
+  int iVar6;
+  int iVar7;
+  undefined8 uVar4;
+  uint uVar8;
+  PartyData_s *pPVar9;
+  byte *pbVar10;
+  byte local_40 [8];
+  byte abStack_38 [56];
+  
+  pPVar5 = (PartyData_s *)__savegprlr_26();
+  if (*(int *)(pPVar5 + 0x95a4) != 1) {
+    _Com_DPrintf__YAXHPBDZZ(0xb,0xffffffff8203ff50);
+    __restgprlr_26();
+    return;
+  }
+  _Com_DPrintf__YAXHPBDZZ(0xb,0xffffffff8203ff14,param_2);
+  uVar3 = _Cmd_Argv__YAPBDH_Z(1);
+  _Demo_Printf__YAXHPBDZZ(0x2000,0xffffffff8203fef4,uVar3);
+  if (*(int *)(pPVar5 + 0x95a0) == 0) {
+    _Com_DPrintf__YAXHPBDZZ(0xb,0xffffffff8203ff50);
+    __restgprlr_26();
+    return;
+  }
+  if ((pPVar5 == &g_partyData) && (DAT_84a58dc0 == 0)) {
+    _Com_DPrintf__YAXHPBDZZ(0xb,0xffffffff8203feb0);
+    __restgprlr_26();
+    return;
+  }
+  iVar6 = _Dvar_GetInt__YAHPBUdvar_t___Z(party_maxlocalplayers);
+  iVar7 = _Com_LocalClients_GetUsedControllerCount__YAHXZ();
+  if (iVar6 < iVar7) {
+    _Com_Error__YAXW4errorParm_t__PBDZZ(1,0xffffffff8203fd14);
+    __restgprlr_26();
+    return;
+  }
+  iVar6 = _Party_PacketIsFromHost__YAHPAUPartyData_s__Unetadr_t___Z
+                    (pPVar5,param_3,param_4,param_5 & 0xffffffff00000000);
+  if (iVar6 == 0) {
+    _Com_PrintError__YAXHPBDZZ(0xb,0xffffffff8203fe38);
+    __restgprlr_26();
+    return;
+  }
+  XMemSet(local_40,0,8);
+  pbVar10 = local_40;
+  pPVar9 = pPVar5 + 0x9444;
+  do {
+    bVar1 = *pbVar10;
+    PVar2 = *pPVar9;
+    if ((ulonglong)bVar1 - (ulonglong)(byte)PVar2 != 0) break;
+    pbVar10 = pbVar10 + 1;
+    pPVar9 = pPVar9 + 1;
+  } while (pbVar10 != abStack_38);
+  if ((int)((ulonglong)bVar1 - (ulonglong)(byte)PVar2) == 0) {
+    _Com_PrintError__YAXHPBDZZ(0xb,0xffffffff8203fe68);
+    __restgprlr_26();
+    return;
+  }
+  _Party_Sleep__YAXPAUPartyData_s__W4ControllerIndex_t___Z(0xffffffff83134dc8,param_2);
+  uVar3 = _Dvar_GetString__YAPBDPBUdvar_t___Z(ui_demoname);
+  uVar3 = _va__YAPADPBDZZ(0xffffffff8203fe58,uVar3);
+  uVar4 = _Com_ControllerIndex_GetLocalClientNum__YA_AW4LocalClientNum_t__W4ControllerIndex_t___Z
+                    (param_2);
+  _Cmd_ExecuteSingleCommand__YAXW4LocalClientNum_t__W4ControllerIndex_t__PBD_N_Z
+            (uVar4,param_2,uVar3,0);
+  iVar7 = _Sys_Milliseconds__YAHXZ();
+  iVar6 = *(int *)pPVar5;
+  *(int *)(pPVar5 + 0x9488) = iVar7;
+  *(int *)(pPVar5 + 0x9634) = 0;
+  uVar8 = _Party_GetConnectivityBitsForClientAddress__YAHPAUPartyData_s__W4ClientNum_t___Z
+                    (pPVar5,*(int *)(pPVar5 + 0x9498));
+  *(uint *)(iVar6 + 0x5d8) = uVar8 | *(uint *)(iVar6 + 0x5d8);
+  _Party_ResetReportedConnStates__YAXXZ();
+  __restgprlr_26();
+  return;
 }
 
 
 // 823FB4A0  ?PartyClient_Frame@@YAXPAUPartyData_s@@W4ControllerIndex_t@@W4LocalClientNum_t@@@Z  (line unknown)
 
-void _PartyClient_Frame__YAXPAUPartyData_s__W4ControllerIndex_t__W4LocalClientNum_t___Z(void)
+void _PartyClient_Frame__YAXPAUPartyData_s__W4ControllerIndex_t__W4LocalClientNum_t___Z
+               (undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_26();
+  int iVar3;
+  longlong lVar1;
+  char cVar5;
+  int iVar4;
+  undefined8 uVar2;
+  int iVar6;
+  
+  iVar3 = __savegprlr_26();
+  lVar1 = _Sys_Milliseconds__YAHXZ();
+  if ((((*(int *)(iVar3 + 0x95dc) == 0) && (*(uint *)(iVar3 + 0x961c) != 0)) &&
+      (-1 < (longlong)((ulonglong)*(uint *)(iVar3 + 0x961c) - lVar1))) &&
+     ((((*(byte *)(iVar3 + 0x9638) & 1) == 0 &&
+       (cVar5 = _Party_UpdateLobbyStatusRequired__YA_NPAUPartyData_s___Z(iVar3), cVar5 != '\0')) &&
+      (iVar4 = *(int *)(iVar3 + 0x9628),
+      _PartyUI_UpdateStatus__YAXPAUPartyData_s__W4ControllerIndex_t___Z(iVar3,param_2), iVar4 < 6)))
+     ) {
+    *(uint *)(iVar3 + 0xb2e0) = *(uint *)(iVar3 + 0xb2e0) | 8;
+  }
+  iVar6 = (int)lVar1 - *(int *)(iVar3 + 0x9488);
+  iVar4 = _Party_GetClientTimeout__YAHXZ();
+  if (iVar4 < iVar6) {
+    iVar4 = *(int *)(iVar3 + 0x9634) + 1;
+    *(int *)(iVar3 + 0x9634) = iVar4;
+    if ((3 < iVar4) && (cVar5 = _Session_CreateOrJoinInProgress__YA_NXZ(), cVar5 == '\0')) {
+      _Com_Printf__YAXHPBDZZ(0xb,0xffffffff8203ff74);
+      _PartyClient_HostTimedOut__YAXPAUPartyData_s__W4ControllerIndex_t__PBD_Z(iVar3,param_2,0);
+    }
+  }
+  else if (1000 < iVar6) {
+    if (500 < (int)lVar1 - *(int *)(iVar3 + 0x948c)) {
+      _PartyClient_SendHeartbeatAck__YAXPAUPartyData_s__W4ControllerIndex_t___Z(iVar3,param_2);
+    }
+  }
+  if ((((*(int *)(iVar3 + 0x95dc) == 0) && ((*(byte *)(iVar3 + 0x9638) & 0xfc) == 0x20)) &&
+      (cVar5 = _Com_SessionMode_IsPublicOnlineGame__YA_NXZ(), cVar5 != '\0')) &&
+     (cVar5 = _Party_UpdateLobbyStatusRequired__YA_NPAUPartyData_s___Z(iVar3), cVar5 != '\0')) {
+    _PartyUI_UpdateStatus__YAXPAUPartyData_s__W4ControllerIndex_t___Z(iVar3,param_2);
+  }
+  lVar1 = 0;
+  do {
+    uVar2 = _Com_ControllerIndex_GetLocalClientNum__YA_AW4LocalClientNum_t__W4ControllerIndex_t___Z
+                      (lVar1);
+    _PartyClient_UpdateLocalClient__YAXPAUPartyData_s__W4ControllerIndex_t__W4LocalClientNum_t___Z
+              (iVar3,lVar1,uVar2);
+    lVar1 = lVar1 + 1;
+  } while ((int)lVar1 < 4);
+  __restgprlr_26();
+  return;
 }
 
 
 // 823FB660  ?Party_UpdateConnect@@YAXPAUPartyData_s@@W4ControllerIndex_t@@@Z  (line unknown)
+// global g_partyProber 82d6e05c HighGlobal undefined * (4)
+// global party_maxplayers 8314015c HighGlobal dvar_t * (4)
+// global g_acceptingInvite 83bc0c78 HighGlobal bool (1)
+// global party_connectTimeout 8314ba20 HighGlobal dvar_t * (4)
 
-void _Party_UpdateConnect__YAXPAUPartyData_s__W4ControllerIndex_t___Z(void)
+void _Party_UpdateConnect__YAXPAUPartyData_s__W4ControllerIndex_t___Z
+               (undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_26();
+  bool bVar1;
+  undefined4 uVar2;
+  undefined8 in_r0;
+  int iVar7;
+  int iVar8;
+  char cVar10;
+  undefined8 uVar3;
+  longlong lVar4;
+  undefined8 uVar5;
+  int iVar9;
+  longlong lVar6;
+  undefined4 *puVar11;
+  undefined4 local_c0 [4];
+  undefined1 auStack_b0 [176];
+  
+  iVar7 = __savegprlr_26();
+  puVar11 = (undefined4 *)(iVar7 + 0x95dc);
+  iVar8 = _PartyProber_GetStatus__YA_AW4PartyProberStatus__PAUPartyProber__H_Z
+                    (g_partyProber,*puVar11);
+  if (iVar8 != 3) {
+    if (iVar8 == 4) {
+      local_c0[0] = 0;
+      cVar10 = _Party_ShouldCreateLobby__YA_NPAUPartyData_s__W4ControllerIndex_t__PAH_Z
+                         (iVar7,param_2,local_c0);
+      if (cVar10 == '\0') {
+        uVar3 = _Live_GetXuid__YA_KW4ControllerIndex_t___Z(param_2);
+        _LiveTracker_WriteByID__YAHW4trackerColumn_e___KH_Z(0x56,uVar3,1);
+        uVar2 = local_c0[0];
+        uVar3 = _Live_GetXuid__YA_KW4ControllerIndex_t___Z(param_2);
+        _LiveTracker_WriteByID__YAHW4trackerColumn_e___KH_Z(0x57,uVar3,uVar2);
+        iVar8 = *(int *)(iVar7 + 0x963c);
+        if (((iVar8 == 0) || (*(int *)(iVar8 + 0x95a0) == 0)) || (*(int *)(iVar8 + 0x9598) != 0)) {
+          _PartyProber_RestartSearch__YAXPAUPartyProber___Z(g_partyProber);
+        }
+      }
+      else {
+        _PartyProber_Clear__YAXPAUPartyProber___Z(g_partyProber);
+        _Session_DeleteSession__YAXPAUSessionData___Z(0xffffffff84a554f0);
+        uVar3 = _Party_GetLobbySessionFlags__YAHPAUPartyData_s__W4ControllerIndex_t___Z
+                          (0xffffffff83140690,param_2);
+        lVar6 = _Dvar_GetInt__YAHPBUdvar_t___Z(party_maxplayers);
+        lVar4 = _Com_GetPrivateClients__YAHXZ();
+        uVar5 = _Com_GetPrivateClients__YAHXZ();
+        _PartyHost_StartParty__YAXPAUPartyData_s__W4ControllerIndex_t__HHH_N_Z
+                  (0xffffffff83140690,param_2,uVar3,uVar5,lVar6 - lVar4,0);
+      }
+    }
+    else if (iVar8 == 5) {
+      if ((*(int *)(iVar7 + 0x959c) != 0) &&
+         (cVar10 = Assert_MyHandler(0xffffffff82039dd8,0x20f6,0,0xffffffff8203f834,
+                                    0xffffffff8225c6da), cVar10 == '\0')) {
+        trapWord(0x1f,in_r0,0x16);
+      }
+      uVar3 = _PartyProber_GetForcedError__YAPBDPAUPartyProber__H_Z(g_partyProber,*puVar11);
+      _PartyProber_Clear__YAXPAUPartyProber___Z(g_partyProber);
+      g_acceptingInvite = false;
+      _Com_Error__YAXW4errorParm_t__PBDZZ(1,0xffffffff82002960,uVar3);
+    }
+    goto LAB_823fb928;
+  }
+  if ((*(int *)(iVar7 + 0x959c) != 0) &&
+     (cVar10 = Assert_MyHandler(0xffffffff82039dd8,0x20c5,0,0xffffffff8203f834,0xffffffff8225c6da),
+     cVar10 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  cVar10 = _PartyProber_GetHostDetails__YA_NPAUPartyProber__HPAUPartyHostDetails___Z
+                     (g_partyProber,*puVar11,auStack_b0);
+  if (cVar10 == '\0') goto LAB_823fb928;
+  _PartyProber_Clear__YAXPAUPartyProber___Z(g_partyProber);
+  if (*(int *)(iVar7 + 0x95a4) == 1) {
+    bVar1 = true;
+    if (*(int *)(iVar7 + 0x95a0) == 0) goto LAB_823fb72c;
+  }
+  else {
+LAB_823fb72c:
+    bVar1 = false;
+  }
+  if (bVar1) {
+    *(uint *)(iVar7 + 0xb2e0) = *(uint *)(iVar7 + 0xb2e0) | 4;
+    _PartyClient_JoinNewParty__YA_NPAUPartyData_s__W4ControllerIndex_t__PAUPartyHostDetails___Z
+              (iVar7,param_2,auStack_b0);
+  }
+  else {
+    _Party_StopParty__YAXPAUPartyData_s___N1_Z(iVar7,0,1);
+    _Party_Awake__YAXPAUPartyData_s__W4ControllerIndex_t___Z(iVar7,param_2);
+    _PartyClient_JoinNewParty__YA_NPAUPartyData_s__W4ControllerIndex_t__PAUPartyHostDetails___Z
+              (iVar7,param_2,auStack_b0);
+  }
+LAB_823fb928:
+  iVar8 = _Dvar_GetInt__YAHPBUdvar_t___Z(party_connectTimeout);
+  if (*(int *)(iVar7 + 0x959c) != 0) {
+    iVar9 = _Sys_Milliseconds__YAHXZ();
+    if (iVar8 < (int)(iVar9 - *(uint *)(iVar7 + 0x9500))) {
+      lVar6 = _Sys_Milliseconds__YAHXZ();
+      _Com_Printf__YAXHPBDZZ(0xb,0xffffffff8203ffc0,lVar6 - (ulonglong)*(uint *)(iVar7 + 0x9500));
+      _Party_JoinAttemptFailed__YAXPAUPartyData_s__W4ControllerIndex_t__PBD_Z
+                (iVar7,0xffffffff820330c0);
+      __restgprlr_26();
+      return;
+    }
+    iVar8 = _Sys_Milliseconds__YAHXZ();
+    if (1000 < iVar8 - *(int *)(iVar7 + 0x9504)) {
+      _Com_Printf__YAXHPBDZZ(0xb,0xffffffff8203ffa8);
+      _PartyClient_SendJoinParty__YAXPAUPartyData_s__W4ControllerIndex_t___Z(iVar7);
+    }
+  }
+  __restgprlr_26();
+  return;
 }
 
 
 // 823FB9D0  ?Party_Frame@@YAXPAUPartyData_s@@W4ControllerIndex_t@@H@Z  (line unknown)
+// global ui_mapname 84177894 HighGlobal dvar_t * (4)
 
-void _Party_Frame__YAXPAUPartyData_s__W4ControllerIndex_t__H_Z(void)
+void _Party_Frame__YAXPAUPartyData_s__W4ControllerIndex_t__H_Z
+               (undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  undefined8 in_r0;
+  int iVar3;
+  undefined8 uVar1;
+  char cVar5;
+  int iVar4;
+  undefined8 uVar2;
+  longlong lVar6;
+  char *pcVar7;
+  
+  iVar3 = __savegprlr_27();
+  PIXBeginNamedEvent_Copy_NoVarArgs(0xffffffffffffffff,0xffffffff8203fff8);
+  _PROFC_BeginEntry__YAXXZ();
+  uVar1 = _Com_ControllerIndex_GetLocalClientNum__YA_AW4LocalClientNum_t__W4ControllerIndex_t___Z
+                    (param_2);
+  cVar5 = _Com_LocalClient_IsBeingUsed__YA_NW4LocalClientNum_t___Z();
+  if (cVar5 != '\0') {
+    lVar6 = 0;
+    pcVar7 = (char *)(iVar3 + 0x248);
+    do {
+      if ((pcVar7[-0x40] == '\x03') && (*pcVar7 == '\0')) {
+        _CG_GetPlayerClanName__YA_NW4LocalClientNum_t__W4ClientNum_t__PADH_Z
+                  (uVar1,lVar6,pcVar7 + 0x4c,5);
+        _CG_GetPlayerName__YA_NW4LocalClientNum_t__W4ClientNum_t__PADH_Z(uVar1,lVar6,pcVar7,0x20);
+      }
+      lVar6 = lVar6 + 1;
+      pcVar7 = pcVar7 + 0x148;
+    } while ((int)lVar6 < 0x12);
+    if ((((*(int *)(iVar3 + 0x95dc) == 0) && (*(int *)(iVar3 + 0x9598) != 0)) &&
+        (*(char *)(iVar3 + 0x9549) != '\0')) &&
+       (iVar4 = _DB_FinishedLoadingAssets__YAHXZ(), iVar4 != 0)) {
+      *(char *)(iVar3 + 0x9549) = '\0';
+      uVar2 = _Dvar_GetString__YAPBDPBUdvar_t___Z(ui_mapname);
+      uVar2 = _va__YAPADPBDZZ(0xffffffff8203ffe8,uVar2,0);
+      _Cbuf_AddText__YAXW4LocalClientNum_t__PBD_Z(uVar1,uVar2);
+    }
+    _Party_UpdateConnect__YAXPAUPartyData_s__W4ControllerIndex_t___Z(iVar3,param_2);
+    if (*(int *)(iVar3 + 0x95a4) == 0) {
+      _Party_InactiveFrame__YAXPAUPartyData_s__W4ControllerIndex_t___Z(iVar3,param_2);
+      _PROFC_EndEntry__YAXXZ();
+      PIXEndNamedEvent();
+      __restgprlr_27();
+      return;
+    }
+    cVar5 = _Party_ShouldDisableLiveStream__YA_NXZ();
+    if (cVar5 != '\0') {
+      _Party_DisableLiveStream__YAXXZ();
+    }
+    cVar5 = _PartyMigrate_IsEnabled__YA_NPAUPartyData_s___Z(iVar3);
+    if (cVar5 != '\0') {
+      _PartyMigrate_ClientFrame__YAXW4ControllerIndex_t__PAUPartyData_s___Z(param_2,iVar3);
+    }
+    uVar1 = _Com_ControllerIndex_GetLocalClientNum__YA_AW4LocalClientNum_t__W4ControllerIndex_t___Z
+                      (param_2);
+    if (((*(int *)(iVar3 + 0x9598) != 0) && (*(int *)(iVar3 + 0x95a0) == 0)) &&
+       (cVar5 = Assert_MyHandler(0xffffffff82039dd8,0x2170,0,0xffffffff8203aae8,0xffffffff8225c6da),
+       cVar5 == '\0')) {
+      trapWord(0x1f,in_r0,0x16);
+    }
+    cVar5 = _PartyHost_ShouldTryMerge__YA_NPAUPartyData_s___Z(iVar3);
+    if (cVar5 != '\0') {
+      _PartyHost_LookForNewSession__YAXPAUPartyData_s__W4ControllerIndex_t___Z(iVar3,param_2);
+    }
+    if (*(int *)(iVar3 + 0x9598) == 0) {
+      if (*(int *)(iVar3 + 0x95a0) != 0) {
+        _PartyClient_Frame__YAXPAUPartyData_s__W4ControllerIndex_t__W4LocalClientNum_t___Z
+                  (iVar3,param_2,uVar1);
+      }
+    }
+    else {
+      _PartyHost_Frame__YAXPAUPartyData_s__W4ControllerIndex_t__W4LocalClientNum_t___Z
+                (iVar3,param_2,uVar1);
+    }
+    _Party_PlaySounds__YAXPAUPartyData_s___Z(iVar3);
+  }
+  _PROFC_EndEntry__YAXXZ();
+  PIXEndNamedEvent();
+  __restgprlr_27();
+  return;
 }
 

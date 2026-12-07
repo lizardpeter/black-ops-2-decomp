@@ -1705,7 +1705,7 @@ LAB_82aba894:
   82ABA89C  7D8803A6             mtspr LR,r12
   82ABA8A0  4E800020             blr
 
-; 82ABA8A8  XDoll_UpdateHealth  (line unknown)
+; 82ABA8A8  ?XDoll_UpdateHealth@@YAXHH@Z  (line unknown)
   82ABA8A8  7D8802A6             mfspr r12,LR
   82ABA8AC  9181FFF8             stw r12,-0x8(r1)
   82ABA8B0  9421FF90             stwu r1,-0x70(r1)
@@ -1835,7 +1835,7 @@ LAB_82abaa74:
   82ABAA7C  7D8803A6             mtspr LR,r12
   82ABAA80  4E800020             blr
 
-; 82ABAA88  XDoll_CreateConstraint  (line unknown)
+; 82ABAA88  ?XDoll_CreateConstraint@@YAXAAUXDollBody@@ABUPhysConstraint@@AAUXDoll_ConstraintInfo@@@Z  (line unknown)
   82ABAA88  7D8802A6             mfspr r12,LR
   82ABAA8C  9181FFF8             stw r12,-0x8(r1)
   82ABAA90  FBE1FFF0             std r31,-0x10(r1)
@@ -2054,7 +2054,7 @@ LAB_82abadb8:
   82ABADC4  EBE1FFF0             ld r31,-0x10(r1)
   82ABADC8  4E800020             blr
 
-; 82ABADD0  XDoll_CreateHingeConstraint  (line unknown)
+; 82ABADD0  ?XDoll_CreateHingeConstraint@@YAPAVrigid_body_constraint_hinge@@PAVrigid_body@@0ABVphys_vec3@@11MMM@Z  (line unknown)
   82ABADD0  7D8802A6             mfspr r12,LR
   82ABADD4  9181FFF8             stw r12,-0x8(r1)
   82ABADD8  9421FDC0             stwu r1,-0x240(r1)
@@ -2129,7 +2129,7 @@ LAB_82abaedc:
   82ABAEE4  7D8803A6             mtspr LR,r12
   82ABAEE8  4E800020             blr
 
-; 82ABAEF0  XDoll_CreatePointConstraint  (line unknown)
+; 82ABAEF0  ?XDoll_CreatePointConstraint@@YAPAVrigid_body_constraint_point@@PAVrigid_body@@0ABVphys_vec3@@@Z  (line unknown)
   82ABAEF0  7D8802A6             mfspr r12,LR
   82ABAEF4  9181FFF8             stw r12,-0x8(r1)
   82ABAEF8  9421FEB0             stwu r1,-0x150(r1)
@@ -2172,7 +2172,7 @@ LAB_82abaf7c:
   82ABAF84  7D8803A6             mtspr LR,r12
   82ABAF88  4E800020             blr
 
-; 82ABAF90  XDoll_CreateActuatorConstraint  (line unknown)
+; 82ABAF90  ?XDoll_CreateActuatorConstraint@@YAPAVrigid_body_constraint_angular_actuator@@PAVrigid_body@@0M@Z  (line unknown)
   82ABAF90  7D8802A6             mfspr r12,LR
   82ABAF94  9181FFF8             stw r12,-0x8(r1)
   82ABAF98  9421FE90             stwu r1,-0x170(r1)

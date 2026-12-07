@@ -44,37 +44,34 @@ undefined4 _Tracer_Register_FastFile__YAPAUTracerDef__PBD_Z(int param_1)
 }
 
 
-// 82ACAE88  BG_TracerUpdateField  (line unknown)
+// 82ACAE88  ?BG_TracerUpdateField@@YA_NPBD0@Z  (line unknown)
 
-/* bool __cdecl BG_TracerUpdateField(char const *,char const *) */
-
-bool BG_TracerUpdateField(char *param_1,char *param_2)
+undefined8 _BG_TracerUpdateField__YA_NPBD0_Z(undefined4 param_1,undefined4 param_2)
 
 {
-  TracerDef *pTVar1;
   int iVar2;
-  bool bVar3;
-  char *pcStack00000014;
-  char *pcStack0000001c;
+  undefined8 uVar1;
+  undefined4 uStack00000014;
+  undefined4 uStack0000001c;
   
-  pcStack00000014 = param_1;
-  pcStack0000001c = param_2;
-  pTVar1 = Tracer_FindTracer(param_1);
-  if (pTVar1 == (TracerDef *)0x0) {
-    bVar3 = false;
+  uStack00000014 = param_1;
+  uStack0000001c = param_2;
+  iVar2 = _Tracer_FindTracer__YAPAUTracerDef__PBD_Z(param_1);
+  if (iVar2 == 0) {
+    uVar1 = 0;
   }
   else {
     iVar2 = _ParseConfigStringToStruct__YAHPAEPBUcspField_t__HPBDHP6AH02HH_ZP6AX02_Z_Z
-                      (pTVar1,0xffffffff834ce148,0x23,pcStack0000001c,0x13,0xffffffff82acaf10,
+                      (iVar2,0xffffffff834ce148,0x23,uStack0000001c,0x13,0xffffffff82acaf10,
                        0xffffffff82acb0d8);
     if (iVar2 == 0) {
-      bVar3 = false;
+      uVar1 = 0;
     }
     else {
-      bVar3 = true;
+      uVar1 = 1;
     }
   }
-  return bVar3;
+  return uVar1;
 }
 
 

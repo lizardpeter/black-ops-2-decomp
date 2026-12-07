@@ -8,7 +8,7 @@
   827AEF18  7D0A492E             stwx r8,r10,r9
   827AEF1C  4E800020             blr
 
-; 827AEF20  Scr_ResetScrVarDebugPub  (line unknown)
+; 827AEF20  ?Scr_ResetScrVarDebugPub@@YAXW4scriptInstance_t@@@Z  (line unknown)
   827AEF20  546B083C             rlwinm r11,r3,0x1,0x0,0x1e
   827AEF24  3D408482             lis r10,-0x7b7e
   827AEF28  7D235A14             add r9,r3,r11
@@ -21,7 +21,7 @@
   827AEF44  7CA6392E             stwx r5,r6,r7
   827AEF48  4E800020             blr
 
-; 827AEF50  Scr_ResetScrStringDebugGlob  (line unknown)
+; 827AEF50  ?Scr_ResetScrStringDebugGlob@@YAXXZ  (line unknown)
   827AEF50  3D608478             lis r11,-0x7b88
   827AEF54  3D408482             lis r10,-0x7b7e
   827AEF58  396B9280             subi r11,r11,0x6d80

@@ -1303,7 +1303,7 @@ LAB_8238eee0:
   8238EEE8  7D8803A6             mtspr LR,r12
   8238EEEC  4E800020             blr
 
-; 8238EEF0  CG_ClearHudGrenades  (line unknown)
+; 8238EEF0  ?CG_ClearHudGrenades@@YAXXZ  (line unknown)
   8238EEF0  3D608357             lis r11,-0x7ca9
   8238EEF4  39400000             li r10,0x0
   8238EEF8  914B5138             stw r10,0x5138(r11)

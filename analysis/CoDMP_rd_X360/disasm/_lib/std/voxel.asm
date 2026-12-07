@@ -6,24 +6,264 @@
 ; 82FD3908  ?ClosestForegroundVoxel@ST@@YAPAVVoxel@1@PBU__vector4@@PAV21@IMII@Z  (line unknown)
   82FD3908  7D8802A6             mfspr r12,LR
   82FD390C  4814E0C9             bl 0x831219d4
+  82FD3910  DBE1FFC8             stfd f31,-0x38(r1)
+  82FD3914  9421FF60             stwu r1,-0xa0(r1)
+  82FD3918  7C7B1B78             or r27,r3,r3
+  82FD391C  FFE00890             fmr f31,f1
+  82FD3920  7C9F2378             or r31,r4,r4
+  82FD3924  7CBE2B78             or r30,r5,r5
+  82FD3928  7CFD3B78             or r29,r7,r7
+  82FD392C  7D1C4378             or r28,r8,r8
+  82FD3930  2B050000             cmplwi cr6,r5,0x0
+  82FD3934  409A0030             bne cr6,0x82fd3964
+  82FD3938  3D60821F             lis r11,-0x7de1
+  82FD393C  3D40821F             lis r10,-0x7de1
+  82FD3940  38EB2CE8             addi r7,r11,0x2ce8
+  82FD3944  388A2C50             addi r4,r10,0x2c50
+  82FD3948  38C00000             li r6,0x0
+  82FD394C  38A0002E             li r5,0x2e
+  82FD3950  38600002             li r3,0x2
+  82FD3954  4815BBAD             bl 0x8312f500
+  82FD3958  2F030001             cmpwi cr6,r3,0x1
+  82FD395C  409A0008             bne cr6,0x82fd3964
+  82FD3960  0FE00016             twi r0,0x16
+LAB_82fd3964:
+  82FD3964  3D608201             lis r11,-0x7dff
+  82FD3968  38600000             li r3,0x0
+  82FD396C  C00B9570             lfs f0,-0x6a90(r11)
+LAB_82fd3970:
+  82FD3970  7C00FA2C             dcbt 0,r31
+  82FD3974  A17F000E             lhz r11,0xe(r31)
+  82FD3978  7D6AE038             and r10,r11,r28
+  82FD397C  7F0AE840             cmplw cr6,r10,r29
+  82FD3980  409A0030             bne cr6,0x82fd39b0
+  82FD3984  13E0F8C7             lvx128 vr63,0,r31
+  82FD3988  39610050             addi r11,r1,0x50
+  82FD398C  13C0D8C7             lvx128 vr62,0,r27
+  82FD3990  17BEF875             vsubfp128 vr61,vr62,vr63
+  82FD3994  179DE9B5             vmsum3fp128 vr60,vr61,vr61
+  82FD3998  138059C7             stvx128 vr60,0,r11
+  82FD399C  C1A10050             lfs f13,0x50(r1)
+  82FD39A0  FF0D0000             fcmpu cr6,f13,f0
+  82FD39A4  4098000C             bge cr6,0x82fd39b0
+  82FD39A8  7FE3FB78             or r3,r31,r31
+  82FD39AC  FC006890             fmr f0,f13
+LAB_82fd39b0:
+  82FD39B0  37DEFFFF             subic. r30,r30,0x1
+  82FD39B4  3BFF0010             addi r31,r31,0x10
+  82FD39B8  4082FFB8             bne 0x82fd3970
+  82FD39BC  FF00F800             fcmpu cr6,f0,f31
+  82FD39C0  40990008             ble cr6,0x82fd39c8
+  82FD39C4  38600000             li r3,0x0
+LAB_82fd39c8:
+  82FD39C8  382100A0             addi r1,r1,0xa0
+  82FD39CC  CBE1FFC8             lfd f31,-0x38(r1)
+  82FD39D0  4814E054             b 0x83121a24
 
 ; 82FD39D8  ?ClosestForegroundVoxelNotInIsland@ST@@YAPAVVoxel@1@PBU__vector4@@PAV21@IMIII@Z  (line unknown)
   82FD39D8  7D8802A6             mfspr r12,LR
   82FD39DC  4814DFF5             bl 0x831219d0
+  82FD39E0  DBE1FFC0             stfd f31,-0x40(r1)
+  82FD39E4  9421FF60             stwu r1,-0xa0(r1)
+  82FD39E8  7C7B1B78             or r27,r3,r3
+  82FD39EC  FFE00890             fmr f31,f1
+  82FD39F0  7C9F2378             or r31,r4,r4
+  82FD39F4  7CBE2B78             or r30,r5,r5
+  82FD39F8  7CFD3B78             or r29,r7,r7
+  82FD39FC  7D1C4378             or r28,r8,r8
+  82FD3A00  7D3A4B78             or r26,r9,r9
+  82FD3A04  2B050000             cmplwi cr6,r5,0x0
+  82FD3A08  409A0030             bne cr6,0x82fd3a38
+  82FD3A0C  3D60821F             lis r11,-0x7de1
+  82FD3A10  3D40821F             lis r10,-0x7de1
+  82FD3A14  38EB2CE8             addi r7,r11,0x2ce8
+  82FD3A18  388A2C50             addi r4,r10,0x2c50
+  82FD3A1C  38C00000             li r6,0x0
+  82FD3A20  38A00057             li r5,0x57
+  82FD3A24  38600002             li r3,0x2
+  82FD3A28  4815BAD9             bl 0x8312f500
+  82FD3A2C  2F030001             cmpwi cr6,r3,0x1
+  82FD3A30  409A0008             bne cr6,0x82fd3a38
+  82FD3A34  0FE00016             twi r0,0x16
+LAB_82fd3a38:
+  82FD3A38  3D608201             lis r11,-0x7dff
+  82FD3A3C  38600000             li r3,0x0
+  82FD3A40  C00B9570             lfs f0,-0x6a90(r11)
+LAB_82fd3a44:
+  82FD3A44  A17F000E             lhz r11,0xe(r31)
+  82FD3A48  7D6AE038             and r10,r11,r28
+  82FD3A4C  7F0AE840             cmplw cr6,r10,r29
+  82FD3A50  409A003C             bne cr6,0x82fd3a8c
+  82FD3A54  A17F000C             lhz r11,0xc(r31)
+  82FD3A58  7F0BD040             cmplw cr6,r11,r26
+  82FD3A5C  419A0030             beq cr6,0x82fd3a8c
+  82FD3A60  13E0F8C7             lvx128 vr63,0,r31
+  82FD3A64  39610050             addi r11,r1,0x50
+  82FD3A68  13C0D8C7             lvx128 vr62,0,r27
+  82FD3A6C  17BEF875             vsubfp128 vr61,vr62,vr63
+  82FD3A70  179DE9B5             vmsum3fp128 vr60,vr61,vr61
+  82FD3A74  138059C7             stvx128 vr60,0,r11
+  82FD3A78  C1A10050             lfs f13,0x50(r1)
+  82FD3A7C  FF0D0000             fcmpu cr6,f13,f0
+  82FD3A80  4098000C             bge cr6,0x82fd3a8c
+  82FD3A84  7FE3FB78             or r3,r31,r31
+  82FD3A88  FC006890             fmr f0,f13
+LAB_82fd3a8c:
+  82FD3A8C  37DEFFFF             subic. r30,r30,0x1
+  82FD3A90  3BFF0010             addi r31,r31,0x10
+  82FD3A94  4082FFB0             bne 0x82fd3a44
+  82FD3A98  FF00F800             fcmpu cr6,f0,f31
+  82FD3A9C  40990008             ble cr6,0x82fd3aa4
+  82FD3AA0  38600000             li r3,0x0
+LAB_82fd3aa4:
+  82FD3AA4  382100A0             addi r1,r1,0xa0
+  82FD3AA8  CBE1FFC0             lfd f31,-0x40(r1)
+  82FD3AAC  4814DF74             b 0x83121a20
 
 ; 82FD3AB0  ?ClosestForegroundVoxelInAnIsland@ST@@YAPAVVoxel@1@PBU__vector4@@PAV21@IMI@Z  (line unknown)
   82FD3AB0  7D8802A6             mfspr r12,LR
   82FD3AB4  4814DF25             bl 0x831219d8
+  82FD3AB8  DBE1FFD0             stfd f31,-0x30(r1)
+  82FD3ABC  9421FF70             stwu r1,-0x90(r1)
+  82FD3AC0  7C7D1B78             or r29,r3,r3
+  82FD3AC4  FFE00890             fmr f31,f1
+  82FD3AC8  7C9F2378             or r31,r4,r4
+  82FD3ACC  7CBE2B78             or r30,r5,r5
+  82FD3AD0  7CFC3B78             or r28,r7,r7
+  82FD3AD4  2B050000             cmplwi cr6,r5,0x0
+  82FD3AD8  409A0030             bne cr6,0x82fd3b08
+  82FD3ADC  3D60821F             lis r11,-0x7de1
+  82FD3AE0  3D40821F             lis r10,-0x7de1
+  82FD3AE4  38EB2CE8             addi r7,r11,0x2ce8
+  82FD3AE8  388A2C50             addi r4,r10,0x2c50
+  82FD3AEC  38C00000             li r6,0x0
+  82FD3AF0  38A0007E             li r5,0x7e
+  82FD3AF4  38600002             li r3,0x2
+  82FD3AF8  4815BA09             bl 0x8312f500
+  82FD3AFC  2F030001             cmpwi cr6,r3,0x1
+  82FD3B00  409A0008             bne cr6,0x82fd3b08
+  82FD3B04  0FE00016             twi r0,0x16
+LAB_82fd3b08:
+  82FD3B08  3D608201             lis r11,-0x7dff
+  82FD3B0C  38600000             li r3,0x0
+  82FD3B10  C00B9570             lfs f0,-0x6a90(r11)
+LAB_82fd3b14:
+  82FD3B14  A17F000C             lhz r11,0xc(r31)
+  82FD3B18  7F0BE040             cmplw cr6,r11,r28
+  82FD3B1C  409A0030             bne cr6,0x82fd3b4c
+  82FD3B20  13E0F8C7             lvx128 vr63,0,r31
+  82FD3B24  39610050             addi r11,r1,0x50
+  82FD3B28  13C0E8C7             lvx128 vr62,0,r29
+  82FD3B2C  17BEF875             vsubfp128 vr61,vr62,vr63
+  82FD3B30  179DE9B5             vmsum3fp128 vr60,vr61,vr61
+  82FD3B34  138059C7             stvx128 vr60,0,r11
+  82FD3B38  C1A10050             lfs f13,0x50(r1)
+  82FD3B3C  FF0D0000             fcmpu cr6,f13,f0
+  82FD3B40  4098000C             bge cr6,0x82fd3b4c
+  82FD3B44  7FE3FB78             or r3,r31,r31
+  82FD3B48  FC006890             fmr f0,f13
+LAB_82fd3b4c:
+  82FD3B4C  37DEFFFF             subic. r30,r30,0x1
+  82FD3B50  3BFF0010             addi r31,r31,0x10
+  82FD3B54  4082FFC0             bne 0x82fd3b14
+  82FD3B58  FF00F800             fcmpu cr6,f0,f31
+  82FD3B5C  40990008             ble cr6,0x82fd3b64
+  82FD3B60  38600000             li r3,0x0
+LAB_82fd3b64:
+  82FD3B64  38210090             addi r1,r1,0x90
+  82FD3B68  CBE1FFD0             lfd f31,-0x30(r1)
+  82FD3B6C  4814DEBC             b 0x83121a28
 
 ; 82FD3B70  ?ClosestForegroundVoxelInAnIslandWithFlags@ST@@YAPAVVoxel@1@PBU__vector4@@PAV21@IMIII@Z  (line unknown)
   82FD3B70  7D8802A6             mfspr r12,LR
   82FD3B74  4814DE5D             bl 0x831219d0
+  82FD3B78  DBE1FFC0             stfd f31,-0x40(r1)
+  82FD3B7C  9421FF60             stwu r1,-0xa0(r1)
+  82FD3B80  7C7B1B78             or r27,r3,r3
+  82FD3B84  FFE00890             fmr f31,f1
+  82FD3B88  7C9F2378             or r31,r4,r4
+  82FD3B8C  7CBE2B78             or r30,r5,r5
+  82FD3B90  7CFD3B78             or r29,r7,r7
+  82FD3B94  7D1C4378             or r28,r8,r8
+  82FD3B98  7D3A4B78             or r26,r9,r9
+  82FD3B9C  2B050000             cmplwi cr6,r5,0x0
+  82FD3BA0  409A0030             bne cr6,0x82fd3bd0
+  82FD3BA4  3D60821F             lis r11,-0x7de1
+  82FD3BA8  3D40821F             lis r10,-0x7de1
+  82FD3BAC  38EB2CE8             addi r7,r11,0x2ce8
+  82FD3BB0  388A2C50             addi r4,r10,0x2c50
+  82FD3BB4  38C00000             li r6,0x0
+  82FD3BB8  38A000A5             li r5,0xa5
+  82FD3BBC  38600002             li r3,0x2
+  82FD3BC0  4815B941             bl 0x8312f500
+  82FD3BC4  2F030001             cmpwi cr6,r3,0x1
+  82FD3BC8  409A0008             bne cr6,0x82fd3bd0
+  82FD3BCC  0FE00016             twi r0,0x16
+LAB_82fd3bd0:
+  82FD3BD0  3D608201             lis r11,-0x7dff
+  82FD3BD4  38600000             li r3,0x0
+  82FD3BD8  C00B9570             lfs f0,-0x6a90(r11)
+LAB_82fd3bdc:
+  82FD3BDC  A17F000E             lhz r11,0xe(r31)
+  82FD3BE0  7D6AE038             and r10,r11,r28
+  82FD3BE4  7F0AE840             cmplw cr6,r10,r29
+  82FD3BE8  409A003C             bne cr6,0x82fd3c24
+  82FD3BEC  A17F000C             lhz r11,0xc(r31)
+  82FD3BF0  7F0BD040             cmplw cr6,r11,r26
+  82FD3BF4  409A0030             bne cr6,0x82fd3c24
+  82FD3BF8  13E0F8C7             lvx128 vr63,0,r31
+  82FD3BFC  39610050             addi r11,r1,0x50
+  82FD3C00  13C0D8C7             lvx128 vr62,0,r27
+  82FD3C04  17BEF875             vsubfp128 vr61,vr62,vr63
+  82FD3C08  179DE9B5             vmsum3fp128 vr60,vr61,vr61
+  82FD3C0C  138059C7             stvx128 vr60,0,r11
+  82FD3C10  C1A10050             lfs f13,0x50(r1)
+  82FD3C14  FF0D0000             fcmpu cr6,f13,f0
+  82FD3C18  4098000C             bge cr6,0x82fd3c24
+  82FD3C1C  7FE3FB78             or r3,r31,r31
+  82FD3C20  FC006890             fmr f0,f13
+LAB_82fd3c24:
+  82FD3C24  37DEFFFF             subic. r30,r30,0x1
+  82FD3C28  3BFF0010             addi r31,r31,0x10
+  82FD3C2C  4082FFB0             bne 0x82fd3bdc
+  82FD3C30  FF00F800             fcmpu cr6,f0,f31
+  82FD3C34  40990008             ble cr6,0x82fd3c3c
+  82FD3C38  38600000             li r3,0x0
+LAB_82fd3c3c:
+  82FD3C3C  382100A0             addi r1,r1,0xa0
+  82FD3C40  CBE1FFC0             lfd f31,-0x40(r1)
+  82FD3C44  4814DDDC             b 0x83121a20
 
 ; 82FD3C48  ?ClearData@Voxel@ST@@QAAXXZ  (line unknown)
   82FD3C48  7D8802A6             mfspr r12,LR
   82FD3C4C  9181FFF8             stw r12,-0x8(r1)
   82FD3C50  FBE1FFF0             std r31,-0x10(r1)
   82FD3C54  9421FFA0             stwu r1,-0x60(r1)
+  82FD3C58  1BE00774             vspltisw128 vr63,0x0
+  82FD3C5C  7C7F1B78             or r31,r3,r3
+  82FD3C60  13E019C7             stvx128 vr63,0,r3
+  82FD3C64  A163000C             lhz r11,0xc(r3)
+  82FD3C68  2B0B0000             cmplwi cr6,r11,0x0
+  82FD3C6C  419A0030             beq cr6,0x82fd3c9c
+  82FD3C70  3D60821F             lis r11,-0x7de1
+  82FD3C74  3D40821F             lis r10,-0x7de1
+  82FD3C78  38EB2D00             addi r7,r11,0x2d00
+  82FD3C7C  388A2C50             addi r4,r10,0x2c50
+  82FD3C80  38C00000             li r6,0x0
+  82FD3C84  38A0001F             li r5,0x1f
+  82FD3C88  38600002             li r3,0x2
+  82FD3C8C  4815B875             bl 0x8312f500
+  82FD3C90  2F030001             cmpwi cr6,r3,0x1
+  82FD3C94  409A0008             bne cr6,0x82fd3c9c
+  82FD3C98  0FE00016             twi r0,0x16
+LAB_82fd3c9c:
+  82FD3C9C  39600008             li r11,0x8
+  82FD3CA0  B17F000E             sth r11,0xe(r31)
+  82FD3CA4  38210060             addi r1,r1,0x60
+  82FD3CA8  8181FFF8             lwz r12,-0x8(r1)
+  82FD3CAC  7D8803A6             mtspr LR,r12
+  82FD3CB0  EBE1FFF0             ld r31,-0x10(r1)
+  82FD3CB4  4E800020             blr
 
 ; 82FD3CB8  ??0Voxel@ST@@QAA@XZ  (line unknown)
   82FD3CB8  7D8802A6             mfspr r12,LR

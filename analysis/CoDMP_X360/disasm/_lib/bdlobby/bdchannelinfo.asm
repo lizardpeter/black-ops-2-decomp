@@ -63,6 +63,45 @@ LAB_82c35394:
 ; 82C353B8  ?deserialize@bdChannelInfo@@UAA_NV?$bdReference@VbdByteBuffer@@@@@Z  (line unknown)
   82C353B8  7D8802A6             mfspr r12,LR
   82C353BC  480CB681             bl 0x82d00a3c
+  82C353C0  3BE1FF90             subi r31,r1,0x70
+  82C353C4  9421FF90             stwu r1,-0x70(r1)
+  82C353C8  7C7E1B78             or r30,r3,r3
+  82C353CC  909F008C             stw r4,0x8c(r31)
+  82C353D0  7C9D2378             or r29,r4,r4
+  82C353D4  38830008             addi r4,r3,0x8
+  82C353D8  807D0000             lwz r3,0x0(r29)
+  82C353DC  4BFDCEB5             bl 0x82c12290
+  82C353E0  546B063E             rlwinm r11,r3,0x0,0x18,0x1f
+  82C353E4  314BFFFF             subic r10,r11,0x1
+  82C353E8  7D6A5910             subfe r11,r10,r11
+  82C353EC  556B063F             rlwinm. r11,r11,0x0,0x18,0x1f
+  82C353F0  4182001C             beq 0x82c3540c
+  82C353F4  389E0010             addi r4,r30,0x10
+  82C353F8  807D0000             lwz r3,0x0(r29)
+  82C353FC  4BFDCDC5             bl 0x82c121c0
+  82C35400  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  82C35404  39600001             li r11,0x1
+  82C35408  40820008             bne 0x82c35410
+LAB_82c3540c:
+  82C3540C  39600000             li r11,0x0
+LAB_82c35410:
+  82C35410  556B063F             rlwinm. r11,r11,0x0,0x18,0x1f
+  82C35414  4182001C             beq 0x82c35430
+  82C35418  389E0014             addi r4,r30,0x14
+  82C3541C  807D0000             lwz r3,0x0(r29)
+  82C35420  4BFDCDA1             bl 0x82c121c0
+  82C35424  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  82C35428  39600001             li r11,0x1
+  82C3542C  40820008             bne 0x82c35434
+LAB_82c35430:
+  82C35430  39600000             li r11,0x0
+LAB_82c35434:
+  82C35434  557E063E             rlwinm r30,r11,0x0,0x18,0x1f
+  82C35438  7FA3EB78             or r3,r29,r29
+  82C3543C  4B82120D             bl 0x82456648
+  82C35440  7FC3F378             or r3,r30,r30
+  82C35444  383F0070             addi r1,r31,0x70
+  82C35448  480CB644             b 0x82d00a8c
 
 ; 82C3544C  __unwind$71428  (line unknown)
   82C3544C  3BECFF90             subi r31,r12,0x70

@@ -251,7 +251,7 @@ LAB_82841e48:
   82841ECC  7D8803A6             mtspr LR,r12
   82841ED0  4E800020             blr
 
-; 82841ED8  ProfLoad_Activate  (line unknown)
+; 82841ED8  ?ProfLoad_Activate@@YAXXZ  (line unknown)
   82841ED8  7D8802A6             mfspr r12,LR
   82841EDC  9181FFF8             stw r12,-0x8(r1)
   82841EE0  9421FFA0             stwu r1,-0x60(r1)

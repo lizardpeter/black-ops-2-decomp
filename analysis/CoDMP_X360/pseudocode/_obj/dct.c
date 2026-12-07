@@ -2,11 +2,16 @@
 
 // 82952C00  vp8_short_fdct8x4_c  (line unknown)
 
-void vp8_short_fdct8x4_c(void)
+void vp8_short_fdct8x4_c(undefined8 param_1,longlong param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  longlong lVar1;
+  
+  lVar1 = __savegprlr_29();
+  vp8_short_fdct4x4_xenon();
+  vp8_short_fdct4x4_xenon(lVar1 + 8,param_2 + 0x20,param_3);
+  __restgprlr_29();
+  return;
 }
 
 

@@ -6227,6 +6227,27 @@ LAB_82c62204:
   82C6222C  38800000             li r4,0x0
   82C62230  38610061             addi r3,r1,0x61
   82C62234  484BEBDD             bl 0x83120e10
+  82C62238  80E100E4             lwz r7,0xe4(r1)
+  82C6223C  80C10054             lwz r6,0x54(r1)
+  82C62240  3CA08202             lis r5,-0x7dfe
+  82C62244  38A58638             subi r5,r5,0x79c8
+  82C62248  38800040             li r4,0x40
+  82C6224C  38610060             addi r3,r1,0x60
+  82C62250  4BD3BAF1             bl 0x8299dd40
+  82C62254  38610060             addi r3,r1,0x60
+  82C62258  4BC8AA99             bl 0x828eccf0
+  82C6225C  906100A0             stw r3,0xa0(r1)
+  82C62260  38810060             addi r4,r1,0x60
+  82C62264  806100A0             lwz r3,0xa0(r1)
+  82C62268  4BD3B321             bl 0x8299d588
+  82C6226C  2F030000             cmpwi cr6,r3,0x0
+  82C62270  409A0014             bne cr6,0x82c62284
+  82C62274  80610054             lwz r3,0x54(r1)
+  82C62278  4BC8AA79             bl 0x828eccf0
+  82C6227C  4800002C             b 0x82c622a8
+LAB_82c62284:
+  82C62284  806100A0             lwz r3,0xa0(r1)
+  82C62288  48000020             b 0x82c622a8
 LAB_82c6228c:
   82C6228C  80A100D4             lwz r5,0xd4(r1)
   82C62290  3C808214             lis r4,-0x7dec
@@ -6236,6 +6257,7 @@ LAB_82c6228c:
 LAB_82c622a0:
   82C622A0  3C608200             lis r3,-0x7e00
   82C622A4  3863143A             addi r3,r3,0x143a
+LAB_82c622a8:
   82C622A8  382100C0             addi r1,r1,0xc0
   82C622AC  8181FFF8             lwz r12,-0x8(r1)
   82C622B0  7D8803A6             mtspr LR,r12
@@ -7276,6 +7298,37 @@ LAB_82c631b8:
 ; 82C631D0  ?LiveFileshare_GetSummaryCmd@@YAXXZ  (line unknown)
   82C631D0  7D8802A6             mfspr r12,LR
   82C631D4  484BE809             bl 0x831219dc
+  82C631D8  9421FF60             stwu r1,-0xa0(r1)
+  82C631DC  4B71C8B5             bl 0x8237fa90
+  82C631E0  2F030003             cmpwi cr6,r3,0x3
+  82C631E4  419A0018             beq cr6,0x82c631fc
+  82C631E8  3D608214             lis r11,-0x7dec
+  82C631EC  388B01D8             addi r4,r11,0x1d8
+  82C631F0  3860000A             li r3,0xa
+  82C631F4  4BBF26A5             bl 0x82855898
+  82C631F8  4800004C             b 0x82c63244
+LAB_82c631fc:
+  82C631FC  38600001             li r3,0x1
+  82C63200  4B71C921             bl 0x8237fb20
+  82C63204  4BD39515             bl 0x8299c718
+  82C63208  F8610050             std r3,0x50(r1)
+  82C6320C  38600002             li r3,0x2
+  82C63210  4B71C911             bl 0x8237fb20
+  82C63214  484BE86D             bl 0x83121a80
+  82C63218  90610058             stw r3,0x58(r1)
+  82C6321C  3D4082CB             lis r10,-0x7d35
+  82C63220  3BEA9EC8             subi r31,r10,0x6138
+  82C63224  83C10058             lwz r30,0x58(r1)
+  82C63228  EBA10050             ld r29,0x50(r1)
+  82C6322C  4B854A9D             bl 0x824b7cc8
+  82C63230  7FA4EB78             or r4,r29,r29
+  82C63234  7FC5F378             or r5,r30,r30
+  82C63238  38C00003             li r6,0x3
+  82C6323C  7FE7FB78             or r7,r31,r31
+  82C63240  4BFFDBC9             bl 0x82c60e08
+LAB_82c63244:
+  82C63244  382100A0             addi r1,r1,0xa0
+  82C63248  484BE7E4             b 0x83121a2c
 
 ; 82C63250  ?LiveFileshare_AbortSummaryCmd@@YAXXZ  (line unknown)
   82C63250  7D8802A6             mfspr r12,LR
@@ -7389,8 +7442,45 @@ LAB_82c6335c:
 ; 82C633E0  ?LiveFileshare_CopyFileCmd@@YAXXZ  (line unknown)
   82C633E0  7D8802A6             mfspr r12,LR
   82C633E4  484BE5F9             bl 0x831219dc
+  82C633E8  9421FF50             stwu r1,-0xb0(r1)
+  82C633EC  4B71C6A5             bl 0x8237fa90
+  82C633F0  2F030004             cmpwi cr6,r3,0x4
+  82C633F4  419A0018             beq cr6,0x82c6340c
+  82C633F8  3D608214             lis r11,-0x7dec
+  82C633FC  388B0278             addi r4,r11,0x278
+  82C63400  3860000A             li r3,0xa
+  82C63404  4BBF2495             bl 0x82855898
+  82C63408  48000064             b 0x82c6346c
+LAB_82c6340c:
+  82C6340C  38600001             li r3,0x1
+  82C63410  4B71C711             bl 0x8237fb20
+  82C63414  4BD39305             bl 0x8299c718
+  82C63418  F8610050             std r3,0x50(r1)
+  82C6341C  38600002             li r3,0x2
+  82C63420  4B71C701             bl 0x8237fb20
+  82C63424  484BE65D             bl 0x83121a80
+  82C63428  3943FFFF             subi r10,r3,0x1
+  82C6342C  7D490034             cntlzw r9,r10
+  82C63430  5528DFFE             rlwinm r8,r9,0x1b,0x1f,0x1f
+  82C63434  5507063E             rlwinm r7,r8,0x0,0x18,0x1f
+  82C63438  98E10058             stb r7,0x58(r1)
+  82C6343C  38600003             li r3,0x3
+  82C63440  4B71C6E1             bl 0x8237fb20
+  82C63444  484BE63D             bl 0x83121a80
+  82C63448  9061005C             stw r3,0x5c(r1)
+  82C6344C  83E1005C             lwz r31,0x5c(r1)
+  82C63450  8BC10058             lbz r30,0x58(r1)
+  82C63454  EBA10050             ld r29,0x50(r1)
+  82C63458  4B854871             bl 0x824b7cc8
+  82C6345C  7FA4EB78             or r4,r29,r29
+  82C63460  7FC5F378             or r5,r30,r30
+  82C63464  7FE6FB78             or r6,r31,r31
+  82C63468  48000011             bl 0x82c63478
+LAB_82c6346c:
+  82C6346C  382100B0             addi r1,r1,0xb0
+  82C63470  484BE5BC             b 0x83121a2c
 
-; 82C63478  LiveFileshare_CopyFile  (line unknown)
+; 82C63478  ?LiveFileshare_CopyFile@@YAXW4ControllerIndex_t@@_K_NH@Z  (line unknown)
   82C63478  7D8802A6             mfspr r12,LR
   82C6347C  9181FFF8             stw r12,-0x8(r1)
   82C63480  9421FF80             stwu r1,-0x80(r1)

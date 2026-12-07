@@ -781,6 +781,28 @@ LAB_8287e504:
   8287E518  91410054             stw r10,0x54(r1)
 LAB_8287e51c:
   8287E51C  481135A5             bl 0x82991ac0
+  8287E520  3860003B             li r3,0x3b
+  8287E524  48127EAD             bl 0x829a63d0
+  8287E528  812100A4             lwz r9,0xa4(r1)
+  8287E52C  8101009C             lwz r8,0x9c(r1)
+  8287E530  80E10094             lwz r7,0x94(r1)
+  8287E534  80C1008C             lwz r6,0x8c(r1)
+  8287E538  80A10084             lwz r5,0x84(r1)
+  8287E53C  8081007C             lwz r4,0x7c(r1)
+  8287E540  80610074             lwz r3,0x74(r1)
+  8287E544  48000035             bl 0x8287e578
+  8287E548  98610051             stb r3,0x51(r1)
+  8287E54C  3860003B             li r3,0x3b
+  8287E550  48127F01             bl 0x829a6450
+  8287E554  89210051             lbz r9,0x51(r1)
+  8287E558  99210052             stb r9,0x52(r1)
+  8287E55C  48113625             bl 0x82991b80
+  8287E560  487CF9F1             bl 0x8304df50
+  8287E564  88610052             lbz r3,0x52(r1)
+  8287E568  38210060             addi r1,r1,0x60
+  8287E56C  8181FFF8             lwz r12,-0x8(r1)
+  8287E570  7D8803A6             mtspr LR,r12
+  8287E574  4E800020             blr
 
 ; 8287E578  ?PacketQueue_Dequeue@@YA_NPAUPacketQueue@@PAIPAW4netsrc_t@@PAUnetadr_t@@HPAHPAX@Z  (line unknown)
   8287E578  7D8802A6             mfspr r12,LR
@@ -923,6 +945,31 @@ LAB_8287e760:
   8287E774  9141005C             stw r10,0x5c(r1)
 LAB_8287e778:
   8287E778  48113349             bl 0x82991ac0
+  8287E77C  3860003B             li r3,0x3b
+  8287E780  48127C51             bl 0x829a63d0
+  8287E784  810100AC             lwz r8,0xac(r1)
+  8287E788  80E100A4             lwz r7,0xa4(r1)
+  8287E78C  80C1009C             lwz r6,0x9c(r1)
+  8287E790  80A10094             lwz r5,0x94(r1)
+  8287E794  8081008C             lwz r4,0x8c(r1)
+  8287E798  80610084             lwz r3,0x84(r1)
+  8287E79C  48000045             bl 0x8287e7e0
+  8287E7A0  90610054             stw r3,0x54(r1)
+  8287E7A4  3860003B             li r3,0x3b
+  8287E7A8  48127CA9             bl 0x829a6450
+  8287E7AC  81210054             lwz r9,0x54(r1)
+  8287E7B0  7D280034             cntlzw r8,r9
+  8287E7B4  5507DFFE             rlwinm r7,r8,0x1b,0x1f,0x1f
+  8287E7B8  68E60001             xori r6,r7,0x1
+  8287E7BC  54C5063E             rlwinm r5,r6,0x0,0x18,0x1f
+  8287E7C0  98A10058             stb r5,0x58(r1)
+  8287E7C4  481133BD             bl 0x82991b80
+  8287E7C8  487CF789             bl 0x8304df50
+  8287E7CC  88610058             lbz r3,0x58(r1)
+  8287E7D0  38210070             addi r1,r1,0x70
+  8287E7D4  8181FFF8             lwz r12,-0x8(r1)
+  8287E7D8  7D8803A6             mtspr LR,r12
+  8287E7DC  4E800020             blr
 
 ; 8287E7E0  ?PacketQueue_Enqueue@@YAPAUPacketQueueEntry@@PAUPacketQueue@@IW4netsrc_t@@PBUnetadr_t@@HPBX@Z  (line unknown)
   8287E7E0  7D8802A6             mfspr r12,LR
@@ -1862,7 +1909,7 @@ LAB_8287f514:
   8287F548  7D8803A6             mtspr LR,r12
   8287F54C  4E800020             blr
 
-; 8287F550  NET_UpdateEmulationDvars  (line unknown)
+; 8287F550  ?NET_UpdateEmulationDvars@@YAXXZ  (line unknown)
   8287F550  4E800020             blr
 
 ; 83405248  ??__ETRACKINST_s_packetQueueBlocks@@YAXXZ  (line unknown)

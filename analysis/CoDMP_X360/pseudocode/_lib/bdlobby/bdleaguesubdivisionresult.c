@@ -15,16 +15,13 @@ undefined4 * __0bdLeagueSubdivisionResult__QAA_XZ(undefined4 *param_1)
 }
 
 
-// 82C2A688  ~bdLeagueSubdivisionResult  (line unknown)
+// 82C2A688  ??1bdLeagueSubdivisionResult@@UAA@XZ  (line unknown)
 
-/* public: virtual __cdecl bdLeagueSubdivisionResult::~bdLeagueSubdivisionResult(void) */
-
-void __thiscall
-bdLeagueSubdivisionResult::~bdLeagueSubdivisionResult(bdLeagueSubdivisionResult *this)
+void __1bdLeagueSubdivisionResult__UAA_XZ(bdTaskResult *param_1)
 
 {
-  *(undefined ***)this = &_vftable_;
-  bdTaskResult::~bdTaskResult((bdTaskResult *)this);
+  *(undefined ***)param_1 = &bdLeagueSubdivisionResult::_vftable_;
+  bdTaskResult::~bdTaskResult(param_1);
   return;
 }
 
@@ -59,11 +56,48 @@ bdLeagueSubdivisionResult::_scalar_deleting_destructor_
 
 // 82C2A700  ?deserialize@bdLeagueSubdivisionResult@@UAA_NV?$bdReference@VbdByteBuffer@@@@@Z  (line unknown)
 
-void _deserialize_bdLeagueSubdivisionResult__UAA_NV__bdReference_VbdByteBuffer_____Z(void)
+void _deserialize_bdLeagueSubdivisionResult__UAA_NV__bdReference_VbdByteBuffer_____Z
+               (undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  bool bVar1;
+  int iVar2;
+  char cVar3;
+  undefined4 *puVar4;
+  undefined8 uVar5;
+  
+  iVar2 = __savegprlr_28();
+  puVar4 = (undefined4 *)param_2;
+  *(undefined4 *)(iVar2 + 0x60) = 0x40;
+  cVar3 = _readUInt64_bdByteBuffer__QAA_NAA_K_Z(*puVar4,iVar2 + 8);
+  if (cVar3 == '\0') {
+LAB_82c2a754:
+    bVar1 = false;
+  }
+  else {
+    cVar3 = _readUInt64_bdByteBuffer__QAA_NAA_K_Z(*puVar4,iVar2 + 0x10);
+    bVar1 = true;
+    if (cVar3 == '\0') goto LAB_82c2a754;
+  }
+  if (bVar1) {
+    cVar3 = _readUInt64_bdByteBuffer__QAA_NAA_K_Z(*puVar4,iVar2 + 0x18);
+    bVar1 = true;
+    if (cVar3 == '\0') goto LAB_82c2a778;
+  }
+  else {
+LAB_82c2a778:
+    bVar1 = false;
+  }
+  if (bVar1) {
+    cVar3 = _readBlob_bdByteBuffer__QAA_NQAEAAI_Z(*puVar4,iVar2 + 0x20,iVar2 + 0x60);
+    uVar5 = 1;
+    if (cVar3 != '\0') goto LAB_82c2a7a4;
+  }
+  uVar5 = 0;
+LAB_82c2a7a4:
+  __1__bdReference_VbdByteBuffer____QAA_XZ(param_2);
+  __restgprlr_28(uVar5);
+  return;
 }
 
 

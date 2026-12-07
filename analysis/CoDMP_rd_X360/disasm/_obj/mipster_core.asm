@@ -1010,7 +1010,7 @@ LAB_827d8998:
   827D89CC  994B0129             stb r10,0x129(r11)
   827D89D0  4E800020             blr
 
-; 827D89D8  Mipster_Run  (line unknown)
+; 827D89D8  ?Mipster_Run@@YA?AW4MipsterResult@@PAUMipsterState@@HH@Z  (line unknown)
   827D89D8  7D8802A6             mfspr r12,LR
   827D89DC  9181FFF8             stw r12,-0x8(r1)
   827D89E0  9421FFA0             stwu r1,-0x60(r1)
@@ -7797,7 +7797,7 @@ LAB_827df09c:
   827DF0A4  7D8803A6             mtspr LR,r12
   827DF0A8  4E800020             blr
 
-; 827DF0B0  Mipster_IsComplete  (line unknown)
+; 827DF0B0  ?Mipster_IsComplete@@YA_NPAUMipsterState@@PAH@Z  (line unknown)
   827DF0B0  90610014             stw r3,0x14(r1)
   827DF0B4  9081001C             stw r4,0x1c(r1)
   827DF0B8  81610014             lwz r11,0x14(r1)

@@ -2,13 +2,14 @@
 
 // 82C2CCA8  ??0bdYouTubeAuthorizationCode@@QAA@XZ  (line unknown)
 
-void __0bdYouTubeAuthorizationCode__QAA_XZ(undefined4 *param_1)
+undefined4 * __0bdYouTubeAuthorizationCode__QAA_XZ(undefined4 *param_1)
 
 {
   __0bdTaskResult__QAA_XZ();
   *param_1 = &bdYouTubeAuthorizationCode::_vftable_;
-                    /* WARNING: Subroutine does not return */
   memset(param_1 + 1,0,0x21);
+  memset((void *)((int)param_1 + 0x25),0,0x201);
+  return param_1;
 }
 
 
@@ -41,11 +42,26 @@ bdYouTubeAuthorizationCode::_scalar_deleting_destructor_
 
 // 82C2CD68  ?deserialize@bdYouTubeAuthorizationCode@@UAA_NV?$bdReference@VbdByteBuffer@@@@@Z  (line unknown)
 
-void _deserialize_bdYouTubeAuthorizationCode__UAA_NV__bdReference_VbdByteBuffer_____Z(void)
+void _deserialize_bdYouTubeAuthorizationCode__UAA_NV__bdReference_VbdByteBuffer_____Z
+               (undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  longlong lVar1;
+  char cVar2;
+  undefined8 uVar3;
+  
+  lVar1 = __savegprlr_29();
+  cVar2 = _readString_bdByteBuffer__QAA_NQADI_Z(*(undefined4 *)param_2,lVar1 + 4,0x20);
+  if (cVar2 != '\0') {
+    cVar2 = _readString_bdByteBuffer__QAA_NQADI_Z(*(undefined4 *)param_2,lVar1 + 0x25,0x200);
+    uVar3 = 1;
+    if (cVar2 != '\0') goto LAB_82c2cdc8;
+  }
+  uVar3 = 0;
+LAB_82c2cdc8:
+  __1__bdReference_VbdByteBuffer____QAA_XZ(param_2);
+  __restgprlr_29(uVar3);
+  return;
 }
 
 

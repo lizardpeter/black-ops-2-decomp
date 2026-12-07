@@ -10,11 +10,9 @@ void __0bdDML__QAA_QAVbdRemoteTaskManager___Z(undefined4 *param_1,undefined4 par
 }
 
 
-// 82C28108  ~bdDML  (line unknown)
+// 82C28108  ??1bdDML@@QAA@XZ  (line unknown)
 
-/* public: __cdecl bdDML::~bdDML(void) */
-
-void __thiscall bdDML::~bdDML(bdDML *this)
+void __1bdDML__QAA_XZ(void)
 
 {
   return;
@@ -24,11 +22,50 @@ void __thiscall bdDML::~bdDML(bdDML *this)
 // 82C28118  ?getUserHierarchicalData@bdDML@@QAA?AV?$bdReference@VbdRemoteTask@@@@PAVbdDMLHierarchicalInfo@@@Z  (line unknown)
 
 void _getUserHierarchicalData_bdDML__QAA_AV__bdReference_VbdRemoteTask____PAVbdDMLHierarchicalInfo___Z
-               (void)
+               (undefined8 param_1,undefined4 *param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  bool bVar1;
+  uint uVar2;
+  undefined4 *puVar4;
+  ulonglong uVar3;
+  int iVar5;
+  uint *puVar6;
+  char in_RESERVE;
+  byte bVar7;
+  undefined1 local_40 [64];
+  
+  puVar4 = (undefined4 *)__savegprlr_27();
+  *puVar4 = 0;
+  uVar3 = _allocate_bdMemory__SAPAXI_Z(0x2c);
+  bVar1 = (uVar3 & 0xffffffff) == 0;
+  bVar7 = bVar1 << 1;
+  if (bVar1) {
+    uVar3 = 0;
+  }
+  else {
+    uVar3 = __0bdTaskByteBuffer__QAA_I_N_Z(uVar3,0x40,1);
+  }
+  if ((uVar3 & 0xffffffff) != 0) {
+    do {
+      puVar6 = (uint *)(uVar3 + 4);
+      if (in_RESERVE != '\0') {
+        uVar2 = storeWordConditionalIndexed((ulonglong)*puVar6 + 1,0,uVar3 + 4);
+        *puVar6 = uVar2;
+        bVar7 = 2;
+      }
+    } while (!(bool)(bVar7 >> 1 & 1));
+  }
+  _initTaskBuffer_bdRemoteTaskManager__SAXAAV__bdReference_VbdTaskByteBuffer____EE_Z
+            (local_40,0x1b,3);
+  iVar5 = _startTask_bdRemoteTaskManager__QAA_AW4bdLobbyErrorCode__AAV__bdReference_VbdRemoteTask____AAV__bdReference_VbdTaskByteBuffer_____Z
+                    (*param_2,puVar4,local_40);
+  if (iVar5 == 0) {
+    _setTaskResult_bdRemoteTask__QAAXPAVbdTaskResult__I_Z(*puVar4,param_3,1);
+  }
+  __1__bdReference_VbdTaskByteBuffer____QAA_XZ(local_40);
+  __restgprlr_27(puVar4);
+  return;
 }
 
 

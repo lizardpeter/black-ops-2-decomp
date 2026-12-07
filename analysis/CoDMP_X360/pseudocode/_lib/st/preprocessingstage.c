@@ -15,8 +15,17 @@ void __0PreprocessingStage_ST__QAA_XZ(int param_1)
 void _ResetBackgroundRemoval_PreprocessingStage_ST__QAAXXZ(void *param_1)
 
 {
-                    /* WARNING: Subroutine does not return */
   memset(param_1,0,0x60);
+  *(undefined8 *)((int)param_1 + 0x78) = 0;
+  *(undefined8 *)((int)param_1 + 0x80) = 0;
+  *(undefined8 *)((int)param_1 + 0x88) = 0;
+  *(undefined8 *)((int)param_1 + 0x60) = 0;
+  *(undefined8 *)((int)param_1 + 0x68) = 0;
+  *(undefined8 *)((int)param_1 + 0x70) = 0;
+  *(undefined8 *)((int)param_1 + 0x90) = 0;
+  *(undefined4 *)((int)param_1 + 0x98) = 0;
+  _ResetBackgroundRemoval_DepthInterpreter_ST__QAAXXZ(*(undefined4 *)((int)param_1 + 0x9c));
+  return;
 }
 
 
@@ -106,24 +115,367 @@ void _Uninit_PreprocessingStage_ST__QAAXXZ(int param_1)
 }
 
 
-// 82AE7ED0  Process  (line unknown)
+// 82AE7ED0  ?Process@PreprocessingStage@ST@@QAAKPBGPAGIPAI2I2I2IQAU__vector4@@1PAUST_UPFILTER_SEGDEPTH_LINE_TEXTURE_PIXEL@@PAU3@PAUSTPipelineProcessingState@@@Z  (line unknown)
+// global ram0x82002870 82002870 HighGlobal undefined1[16] (16)
+// global g_pDebugCallback 84efd7c0 HighGlobal IDebugCallback * (4)
 
-/* public: unsigned long __cdecl ST::PreprocessingStage::Process(unsigned short const *,unsigned
-   short *,unsigned int,unsigned int *,unsigned int *,unsigned int,unsigned int *,unsigned
-   int,unsigned int *,unsigned int,struct __vector4 * const,unsigned short *,struct
-   ST_UPFILTER_SEGDEPTH_LINE_TEXTURE_PIXEL *,struct __vector4 *,struct STPipelineProcessingState *)
-    */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-ulong __thiscall
-ST::PreprocessingStage::Process
-          (PreprocessingStage *this,ushort *param_1,ushort *param_2,uint param_3,uint *param_4,
-          uint *param_5,uint param_6,uint *param_7,uint param_8,uint *param_9,uint param_10,
-          __vector4 *param_11,ushort *param_12,ST_UPFILTER_SEGDEPTH_LINE_TEXTURE_PIXEL *param_13,
-          __vector4 *param_14,STPipelineProcessingState *param_15)
+void _Process_PreprocessingStage_ST__QAAKPBGPAGIPAI2I2I2IQAU__vector4__1PAUST_UPFILTER_SEGDEPTH_LINE_TEXTURE_PIXEL__PAU3_PAUSTPipelineProcessingState___Z
+               (undefined8 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
+               longlong param_5,longlong param_6,ulonglong param_7,longlong param_8)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_14(this,param_1,param_2,param_3,param_4,param_5,param_6,param_7);
+  undefined4 uVar1;
+  undefined8 *puVar2;
+  uint uVar4;
+  undefined8 uVar3;
+  uint *puVar5;
+  int iVar6;
+  undefined8 *puVar7;
+  int *piVar8;
+  uint uVar9;
+  longlong lVar10;
+  int iVar11;
+  int *piVar12;
+  uint *puVar13;
+  float *pfVar14;
+  float *pfVar15;
+  uint uVar16;
+  undefined4 *puVar17;
+  ulonglong uVar18;
+  longlong lVar19;
+  ulonglong uVar20;
+  double dVar21;
+  double dVar22;
+  double dVar23;
+  double dVar24;
+  double dVar25;
+  double dVar26;
+  double dVar27;
+  undefined1 auVar28 [16];
+  undefined1 auVar29 [16];
+  uint in_stack_00000054;
+  int *in_stack_0000005c;
+  uint in_stack_00000064;
+  undefined4 in_stack_0000006c;
+  undefined4 in_stack_0000007c;
+  undefined4 in_stack_00000084;
+  int in_stack_0000008c;
+  float local_128 [4];
+  undefined4 local_118 [4];
+  undefined8 uStack_108;
+  undefined1 local_100 [8];
+  undefined4 local_f8;
+  undefined4 uStack_f4;
+  undefined8 local_f0;
+  undefined4 *local_e8;
+  undefined4 local_e4;
+  uint local_e0;
+  undefined4 local_dc;
+  uint local_d4;
+  undefined4 local_d0;
+  
+  __savegprlr_14();
+  uVar4 = __savefpr_26();
+  local_118[1] = 0;
+  local_128[1] = 1.0;
+  local_118[2] = 0;
+  local_128[2] = 1.0;
+  lVar19 = 6;
+  puVar2 = &uStack_108;
+  do {
+    puVar7 = puVar2;
+    puVar2 = puVar7 + 1;
+    *puVar2 = 0;
+    lVar19 = lVar19 + -1;
+  } while (lVar19 != 0);
+  *(undefined4 *)(puVar7 + 2) = 0;
+  _local_f8 = CONCAT44(param_3,param_4);
+  local_e8 = (undefined4 *)param_7;
+  local_e4 = (undefined4)param_8;
+  local_e0 = in_stack_00000054;
+  local_dc = in_stack_0000007c;
+  local_d0 = in_stack_0000006c;
+  local_f0 = CONCAT44((int)param_5,in_stack_0000005c);
+  local_d4 = in_stack_00000064;
+  NuiMetaCpuEvent(0,local_100,0x34);
+  uVar16 = 0;
+  dVar23 = 1.0;
+  do {
+    iVar6 = (uVar16 + 0x18) * 4;
+    if (*(int *)(iVar6 + uVar4) == 2) {
+      if ((param_7 & 0xffffffff) != 0) {
+        iVar11 = (uVar16 + 0x1e) * 4;
+        lVar19 = param_6;
+        uVar20 = param_7;
+        do {
+          if (*(int *)lVar19 == *(int *)(iVar11 + uVar4)) {
+            *(undefined4 *)(iVar6 + uVar4) = 0;
+            *(undefined4 *)(iVar11 + uVar4) = 0;
+          }
+          lVar19 = lVar19 + 4;
+          uVar20 = uVar20 - 1;
+        } while (uVar20 != 0);
+      }
+      if (in_stack_00000054 != 0) {
+        iVar11 = (uVar16 + 0x1e) * 4;
+        uVar20 = (ulonglong)in_stack_00000054;
+        lVar19 = param_8;
+        do {
+          if (*(int *)lVar19 == *(int *)(iVar11 + uVar4)) {
+            uVar18 = 0;
+            *(undefined4 *)(iVar6 + uVar4) = 1;
+            piVar8 = (int *)(uVar4 + 0x90);
+            do {
+              if (uVar16 + 1 == *piVar8) {
+                *piVar8 = 0;
+                _SetPlayerScale_ST__YAXIIM_Z(dVar23,uVar18,*(undefined4 *)(iVar11 + uVar4));
+              }
+              uVar18 = uVar18 + 1;
+              piVar8 = piVar8 + 1;
+            } while ((uVar18 & 0xffffffff) < 3);
+          }
+          uVar20 = uVar20 - 1;
+          lVar19 = lVar19 + 4;
+        } while (uVar20 != 0);
+      }
+    }
+    if ((*(int *)(iVar6 + uVar4) == 1) && (in_stack_00000064 != 0)) {
+      iVar11 = (uVar16 + 0x1e) * 4;
+      uVar20 = (ulonglong)in_stack_00000064;
+      piVar8 = in_stack_0000005c;
+      do {
+        if (*piVar8 == *(int *)(iVar11 + uVar4)) {
+          *(undefined4 *)(iVar6 + uVar4) = 0;
+          *(undefined4 *)(iVar11 + uVar4) = 0;
+        }
+        piVar8 = piVar8 + 1;
+        uVar20 = uVar20 - 1;
+      } while (uVar20 != 0);
+    }
+    if (*(int *)(iVar6 + uVar4) == 0) {
+      piVar8 = (int *)(uVar4 + 0x90);
+      lVar19 = 3;
+      puVar17 = (undefined4 *)(uVar16 * 0x10 + uVar4 & 0xfffffff0);
+      *puVar17 = 0;
+      puVar17[1] = 0;
+      puVar17[2] = 0;
+      puVar17[3] = 0;
+      do {
+        if (uVar16 + 1 == *piVar8) {
+          *piVar8 = 0;
+        }
+        piVar8 = piVar8 + 1;
+        lVar19 = lVar19 + -1;
+      } while (lVar19 != 0);
+    }
+    uVar16 = uVar16 + 1;
+  } while (uVar16 < 6);
+  puVar13 = (uint *)(uVar4 + 0x90);
+  lVar19 = 2;
+  puVar5 = puVar13;
+  do {
+    uVar16 = *puVar5;
+    if (uVar16 != 0) {
+      uVar9 = 0;
+      lVar10 = param_5;
+      do {
+        if (*(int *)lVar10 == *(int *)((uVar16 + 0x1d) * 4 + uVar4)) goto LAB_82ae8168;
+        uVar9 = uVar9 + 1;
+        lVar10 = lVar10 + 4;
+      } while (uVar9 < 2);
+      if (*(int *)((uVar16 + 0x17) * 4 + uVar4) != 2) {
+        *puVar5 = 0;
+      }
+    }
+LAB_82ae8168:
+    puVar5 = puVar5 + 1;
+    lVar19 = lVar19 + -1;
+  } while (lVar19 != 0);
+  lVar19 = 2;
+  do {
+    iVar6 = *(int *)param_5;
+    if (iVar6 != 0) {
+      uVar16 = 0;
+      puVar5 = puVar13;
+      do {
+        if ((*puVar5 != 0) && (iVar6 == *(int *)((*puVar5 + 0x1d) * 4 + uVar4))) goto LAB_82ae8254;
+        uVar16 = uVar16 + 1;
+        puVar5 = puVar5 + 1;
+      } while (uVar16 < 2);
+      iVar6 = 1;
+      piVar8 = (int *)(uVar4 + 0x78);
+      lVar10 = 6;
+LAB_82ae81cc:
+      if (*(int *)param_5 == *piVar8) {
+        uVar16 = 0;
+        puVar5 = puVar13;
+        do {
+          if (*puVar5 == 0) goto LAB_82ae8240;
+          uVar16 = uVar16 + 1;
+          puVar5 = puVar5 + 1;
+        } while (uVar16 < 2);
+        uVar16 = 0;
+        puVar5 = puVar13;
+        do {
+          if (*(int *)((*puVar5 + 0x17) * 4 + uVar4) == 2) goto LAB_82ae8240;
+          uVar16 = uVar16 + 1;
+          puVar5 = puVar5 + 1;
+        } while (uVar16 < 2);
+      }
+      goto LAB_82ae8248;
+    }
+LAB_82ae8254:
+    lVar19 = lVar19 + -1;
+    param_5 = param_5 + 4;
+  } while (lVar19 != 0);
+  piVar12 = (int *)(uVar4 + 0x60);
+  uVar3 = _GetSeatedProposalState_ST__YAPAUSeatedProposalState_1_XZ();
+  _HybridBGR_DepthInterpreter_ST__QAAXPAUSeatedProposalState_2_PBGPAGPAW4PLAYER_TRACKING_STATE__PAIIQAU__vector4__PAPBVVoxel_2_PAPBUDepthPlate_t_2_PAU5_482PAUST_UPFILTER_SEGDEPTH_LINE_TEXTURE_PIXEL__8_Z
+            (*(undefined4 *)(uVar4 + 0x9c),uVar3,param_2,param_3,piVar12,puVar13,param_4,
+             in_stack_0000006c);
+  uVar20 = 0;
+  pfVar15 = (float *)(in_stack_0000008c + 0xa0);
+  pfVar14 = (float *)(uVar4 + 8);
+  dVar26 = 0.0;
+  piVar8 = piVar12;
+  do {
+    if (*piVar8 == 0) {
+      if ((double)*pfVar14 != dVar26) {
+        *piVar8 = 2;
+        goto LAB_82ae8308;
+      }
+LAB_82ae8314:
+      *piVar8 = 0;
+      piVar8[6] = 0;
+      lVar19 = 3;
+      puVar5 = puVar13;
+      do {
+        if ((uVar20 + 1 & 0xffffffff) == (ulonglong)*puVar5) {
+          *puVar5 = 0;
+        }
+        puVar5 = puVar5 + 1;
+        lVar19 = lVar19 + -1;
+      } while (lVar19 != 0);
+    }
+    else {
+LAB_82ae8308:
+      if ((double)*pfVar14 == dVar26) goto LAB_82ae8314;
+    }
+    if (*piVar8 == 1) {
+      dVar21 = (double)_EstimatePlayerArea_DepthInterpreter_ST__QBAMI_Z
+                                 (*(undefined4 *)(uVar4 + 0x9c),uVar20);
+      *pfVar15 = (float)dVar21;
+    }
+    else {
+      *pfVar15 = (float)dVar26;
+    }
+    uVar20 = uVar20 + 1;
+    piVar8 = piVar8 + 1;
+    pfVar15 = pfVar15 + 1;
+    pfVar14 = pfVar14 + 4;
+    if (5 < (uVar20 & 0xffffffff)) {
+      lVar19 = 0;
+      dVar25 = 0.699999988079071;
+      puVar17 = (undefined4 *)(in_stack_0000008c + 0xc4);
+      dVar26 = 0.3639200031757355;
+      uVar16 = 0;
+      dVar21 = 1.4127099514007568;
+      dVar24 = 1000000.0;
+      do {
+        uVar20 = (ulonglong)*puVar13;
+        puVar17[3] = *puVar13;
+        if (uVar20 == 0) {
+          *puVar17 = 0;
+          puVar17[-3] = 0;
+        }
+        else {
+          iVar11 = (int)((uVar20 + 0x17 & 0xffffffff) << 2);
+          iVar6 = (int)((uVar20 + 0x1d & 0x3fffffff) << 2);
+          *puVar17 = *(undefined4 *)(iVar6 + uVar4);
+          puVar17[-3] = *(undefined4 *)(iVar11 + uVar4);
+          if (*(int *)(iVar11 + uVar4) == 2) {
+            dVar22 = (double)_EstimatePlayerArea_DepthInterpreter_ST__QBAMI_Z
+                                       (*(undefined4 *)(uVar4 + 0x9c),uVar20 - 1);
+            dVar27 = (double)(float)((double)(float)((double)(float)(dVar22 / dVar24) * dVar21) +
+                                    dVar26);
+            dVar22 = dVar25;
+            if ((dVar25 < dVar27) && (dVar22 = dVar27, dVar23 <= dVar27)) {
+              dVar22 = dVar23;
+            }
+            iVar11 = 0;
+            piVar8 = (int *)(uVar4 + 0x78);
+            do {
+              if (*piVar8 == *(int *)(iVar6 + uVar4)) {
+                if (*(int *)(iVar11 * 0x4b50 + *(int *)(uVar4 + 0x9c) + 0x5c) != 0) {
+                  dVar22 = dVar23;
+                }
+                break;
+              }
+              iVar11 = iVar11 + 1;
+              piVar8 = piVar8 + 1;
+            } while (iVar11 < 6);
+            _SetPlayerScale_ST__YAXIIM_Z(dVar22,lVar19);
+            uVar1 = *(undefined4 *)(iVar6 + uVar4);
+            *(float *)((int)local_128 + uVar16) = (float)dVar22;
+            *(undefined4 *)((int)local_118 + uVar16) = uVar1;
+          }
+        }
+        uVar16 = uVar16 + 4;
+        lVar19 = lVar19 + 1;
+        puVar13 = puVar13 + 1;
+        puVar17 = puVar17 + 1;
+        if (0xb < uVar16) {
+          *(undefined8 *)(in_stack_0000008c + 0x70) = *(undefined8 *)piVar12;
+          *(undefined8 *)(in_stack_0000008c + 0x78) = *(undefined8 *)(uVar4 + 0x68);
+          *(undefined8 *)(in_stack_0000008c + 0x80) = *(undefined8 *)(uVar4 + 0x70);
+          *(undefined8 *)(in_stack_0000008c + 0x88) = *(undefined8 *)(uVar4 + 0x78);
+          *(undefined8 *)(in_stack_0000008c + 0x90) = *(undefined8 *)(uVar4 + 0x80);
+          *(undefined8 *)(in_stack_0000008c + 0x98) = *(undefined8 *)(uVar4 + 0x88);
+          auVar28 = (ram0x82002870 << ZEXT816(0xc) * (undefined1  [16])0x8) >> ZEXT116(0x60);
+          auVar29 = auVar28 & (undefined1  [16])0xffffffff | auVar28 << 0x20 |
+                    (auVar28 & (undefined1  [16])0xffffffff) << 0x40 | auVar28 << 0x60;
+          auVar28 = vectorMultiplyFloatingPoint(*(undefined1 (*) [16])(uVar4 & 0xfffffff0),auVar29);
+          *(undefined1 (*) [16])(in_stack_0000008c + 0x10U & 0xfffffff0) = auVar28;
+          auVar28 = vectorMultiplyFloatingPoint
+                              (*(undefined1 (*) [16])(uVar4 + 0x10 & 0xfffffff0),auVar29);
+          *(undefined1 (*) [16])(in_stack_0000008c + 0x20U & 0xfffffff0) = auVar28;
+          auVar28 = vectorMultiplyFloatingPoint
+                              (*(undefined1 (*) [16])(uVar4 + 0x20 & 0xfffffff0),auVar29);
+          *(undefined1 (*) [16])(in_stack_0000008c + 0x30U & 0xfffffff0) = auVar28;
+          auVar28 = vectorMultiplyFloatingPoint
+                              (*(undefined1 (*) [16])(uVar4 + 0x30 & 0xfffffff0),auVar29);
+          *(undefined1 (*) [16])(in_stack_0000008c + 0x40U & 0xfffffff0) = auVar28;
+          auVar28 = vectorMultiplyFloatingPoint
+                              (*(undefined1 (*) [16])(uVar4 + 0x40 & 0xfffffff0),auVar29);
+          *(undefined1 (*) [16])(in_stack_0000008c + 0x50U & 0xfffffff0) = auVar28;
+          auVar28 = vectorMultiplyFloatingPoint
+                              (*(undefined1 (*) [16])(uVar4 + 0x50 & 0xfffffff0),auVar29);
+          *(undefined1 (*) [16])(in_stack_0000008c + 0x60U & 0xfffffff0) = auVar28;
+          if (ST::g_pDebugCallback != (IDebugCallback *)0x0) {
+            (**(code **)(*(int *)ST::g_pDebugCallback + 0x20))(ST::g_pDebugCallback,0,0x50,0x3c);
+            (**(code **)(*(int *)ST::g_pDebugCallback + 0x1c))(ST::g_pDebugCallback,0,0x50,0x3c);
+          }
+          local_e8 = local_118;
+          _local_f8 = CONCAT44(in_stack_0000007c,in_stack_00000084);
+          local_f0 = CONCAT44(in_stack_0000008c,local_128);
+          NuiMetaCpuEvent(1,local_100,0x1c);
+          __restfpr_26(0);
+          __restgprlr_14();
+          return;
+        }
+      } while( true );
+    }
+  } while( true );
+LAB_82ae8240:
+  *(int *)((uVar16 + 0x24) * 4 + uVar4) = iVar6;
+LAB_82ae8248:
+  piVar8 = piVar8 + 1;
+  iVar6 = iVar6 + 1;
+  lVar10 = lVar10 + -1;
+  if (lVar10 == 0) goto LAB_82ae8254;
+  goto LAB_82ae81cc;
 }
 
 

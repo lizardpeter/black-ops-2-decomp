@@ -79,6 +79,38 @@ LAB_82c1b88c:
 ; 82C1B8B0  ?deserialize@bdPerformanceValue@@UAA_NV?$bdReference@VbdByteBuffer@@@@@Z  (line unknown)
   82C1B8B0  7D8802A6             mfspr r12,LR
   82C1B8B4  480E5185             bl 0x82d00a38
+  82C1B8B8  3BE1FF70             subi r31,r1,0x90
+  82C1B8BC  9421FF70             stwu r1,-0x90(r1)
+  82C1B8C0  7C7D1B78             or r29,r3,r3
+  82C1B8C4  909F00AC             stw r4,0xac(r31)
+  82C1B8C8  7C9E2378             or r30,r4,r4
+  82C1B8CC  3B800000             li r28,0x0
+  82C1B8D0  80640000             lwz r3,0x0(r4)
+  82C1B8D4  389F0050             addi r4,r31,0x50
+  82C1B8D8  FB9F0050             std r28,0x50(r31)
+  82C1B8DC  4BFF69B5             bl 0x82c12290
+  82C1B8E0  E97F0050             ld r11,0x50(r31)
+  82C1B8E4  546A063F             rlwinm. r10,r3,0x0,0x18,0x1f
+  82C1B8E8  FB9F0058             std r28,0x58(r31)
+  82C1B8EC  F97D0008             std r11,0x8(r29)
+  82C1B8F0  4182001C             beq 0x82c1b90c
+  82C1B8F4  389F0058             addi r4,r31,0x58
+  82C1B8F8  807E0000             lwz r3,0x0(r30)
+  82C1B8FC  4BFF692D             bl 0x82c12228
+  82C1B900  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  82C1B904  39600001             li r11,0x1
+  82C1B908  40820008             bne 0x82c1b910
+LAB_82c1b90c:
+  82C1B90C  7F8BE378             or r11,r28,r28
+LAB_82c1b910:
+  82C1B910  E95F0058             ld r10,0x58(r31)
+  82C1B914  557C063E             rlwinm r28,r11,0x0,0x18,0x1f
+  82C1B918  F95D0010             std r10,0x10(r29)
+  82C1B91C  7FC3F378             or r3,r30,r30
+  82C1B920  4B83AD29             bl 0x82456648
+  82C1B924  7F83E378             or r3,r28,r28
+  82C1B928  383F0090             addi r1,r31,0x90
+  82C1B92C  480E515C             b 0x82d00a88
 
 ; 82C1B930  __unwind$71437  (line unknown)
   82C1B930  3BECFF70             subi r31,r12,0x90

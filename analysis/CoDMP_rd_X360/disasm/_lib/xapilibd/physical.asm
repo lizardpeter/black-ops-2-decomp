@@ -3,10 +3,115 @@
 ; 830519B8  XPhysicalAlloc  (line unknown)
   830519B8  7D8802A6             mfspr r12,LR
   830519BC  480D0019             bl 0x831219d4
+  830519C0  9421FF80             stwu r1,-0x80(r1)
+  830519C4  3D608222             lis r11,-0x7dde
+  830519C8  7C7E1B78             or r30,r3,r3
+  830519CC  7C9F2378             or r31,r4,r4
+  830519D0  7CBD2B78             or r29,r5,r5
+  830519D4  7CDB3378             or r27,r6,r6
+  830519D8  2B030000             cmplwi cr6,r3,0x0
+  830519DC  3B8BB1A0             subi r28,r11,0x4e60
+  830519E0  409A0018             bne cr6,0x830519f8
+  830519E4  3D608222             lis r11,-0x7dde
+  830519E8  7F83E378             or r3,r28,r28
+  830519EC  388BB190             subi r4,r11,0x4e70
+  830519F0  38A00000             li r5,0x0
+  830519F4  48421A85             bl 0x83473478
+LAB_830519f8:
+  830519F8  3D805FFF             lis r12,0x5fff
+  830519FC  618CF9F9             ori r12,r12,0xf9f9
+  83051A00  7F6B6039             and. r11,r27,r12
+  83051A04  41820018             beq 0x83051a1c
+  83051A08  3D608222             lis r11,-0x7dde
+  83051A0C  7F83E378             or r3,r28,r28
+  83051A10  388BB110             subi r4,r11,0x4ef0
+  83051A14  38A00000             li r5,0x0
+  83051A18  48421A61             bl 0x83473478
+LAB_83051a1c:
+  83051A1C  3D608564             lis r11,-0x7a9c
+  83051A20  816B4F1C             lwz r11,0x4f1c(r11)
+  83051A24  2F0B0000             cmpwi cr6,r11,0x0
+  83051A28  419A0008             beq cr6,0x83051a30
+  83051A2C  577B00C2             rlwinm r27,r27,0x0,0x3,0x1
+LAB_83051a30:
+  83051A30  2F1FFFFF             cmpwi cr6,r31,-0x1
+  83051A34  419A0034             beq cr6,0x83051a68
+  83051A38  57EB053F             rlwinm. r11,r31,0x0,0x14,0x1f
+  83051A3C  41820018             beq 0x83051a54
+  83051A40  3D608222             lis r11,-0x7dde
+  83051A44  7F83E378             or r3,r28,r28
+  83051A48  388BB0E8             subi r4,r11,0x4f18
+  83051A4C  38A00000             li r5,0x0
+  83051A50  48421A29             bl 0x83473478
+LAB_83051a54:
+  83051A54  7D7EFA14             add r11,r30,r31
+  83051A58  7FE6FB78             or r6,r31,r31
+  83051A5C  38EBFFFF             subi r7,r11,0x1
+  83051A60  3BA00000             li r29,0x0
+  83051A64  4800002C             b 0x83051a90
+LAB_83051a68:
+  83051A68  397DFFFF             subi r11,r29,0x1
+  83051A6C  7D6BE839             and. r11,r11,r29
+  83051A70  41820018             beq 0x83051a88
+  83051A74  3D608222             lis r11,-0x7dde
+  83051A78  7F83E378             or r3,r28,r28
+  83051A7C  388BB0BC             subi r4,r11,0x4f44
+  83051A80  38A00000             li r5,0x0
+  83051A84  484219F5             bl 0x83473478
+LAB_83051a88:
+  83051A88  38C00000             li r6,0x0
+  83051A8C  38E0FFFF             li r7,-0x1
+LAB_83051a90:
+  83051A90  7FA8EB78             or r8,r29,r29
+  83051A94  7F65DB78             or r5,r27,r27
+  83051A98  7FC4F378             or r4,r30,r30
+  83051A9C  38600000             li r3,0x0
+  83051AA0  48422289             bl 0x83473d28
+  83051AA4  7C7F1B79             or. r31,r3,r3
+  83051AA8  4082000C             bne 0x83051ab4
+  83051AAC  38600008             li r3,0x8
+  83051AB0  4800C329             bl 0x8305ddd8
+LAB_83051ab4:
+  83051AB4  7FE3FB78             or r3,r31,r31
+  83051AB8  38210080             addi r1,r1,0x80
+  83051ABC  480CFF68             b 0x83121a24
 
 ; 83051AC0  XPhysicalProtect  (line unknown)
   83051AC0  7D8802A6             mfspr r12,LR
   83051AC4  480CFF15             bl 0x831219d8
+  83051AC8  9421FF80             stwu r1,-0x80(r1)
+  83051ACC  3D408000             lis r10,-0x8000
+  83051AD0  3D608222             lis r11,-0x7dde
+  83051AD4  7C7F1B78             or r31,r3,r3
+  83051AD8  7C9E2378             or r30,r4,r4
+  83051ADC  7CBD2B78             or r29,r5,r5
+  83051AE0  7F035040             cmplw cr6,r3,r10
+  83051AE4  3B8BB240             subi r28,r11,0x4dc0
+  83051AE8  40980018             bge cr6,0x83051b00
+  83051AEC  3D608222             lis r11,-0x7dde
+  83051AF0  7F83E378             or r3,r28,r28
+  83051AF4  388BB1B4             subi r4,r11,0x4e4c
+  83051AF8  38A00000             li r5,0x0
+  83051AFC  4842197D             bl 0x83473478
+LAB_83051b00:
+  83051B00  57AB07F8             rlwinm r11,r29,0x0,0x1f,0x1c
+  83051B04  556B05E9             rlwinm. r11,r11,0x0,0x17,0x14
+  83051B08  41820018             beq 0x83051b20
+  83051B0C  3D608222             lis r11,-0x7dde
+  83051B10  7F83E378             or r3,r28,r28
+  83051B14  388BB1E0             subi r4,r11,0x4e20
+  83051B18  38A00000             li r5,0x0
+  83051B1C  4842195D             bl 0x83473478
+LAB_83051b20:
+  83051B20  2B1E0000             cmplwi cr6,r30,0x0
+  83051B24  419A0014             beq cr6,0x83051b38
+  83051B28  7FA5EB78             or r5,r29,r29
+  83051B2C  7FC4F378             or r4,r30,r30
+  83051B30  7FE3FB78             or r3,r31,r31
+  83051B34  484225B5             bl 0x834740e8
+LAB_83051b38:
+  83051B38  38210080             addi r1,r1,0x80
+  83051B3C  480CFEEC             b 0x83121a28
 
 ; 83051B40  XPhysicalFree  (line unknown)
   83051B40  7D8802A6             mfspr r12,LR

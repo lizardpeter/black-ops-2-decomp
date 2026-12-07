@@ -68,14 +68,77 @@ LAB_82cff464:
 }
 
 
-// 82CFF490  R_AddCellDynModelSurfacesInFrustumCmd  (line unknown)
+// 82CFF490  ?R_AddCellDynModelSurfacesInFrustumCmd@@YAXPAX@Z  (line unknown)
+// global r_drawDynEnts 8509f814 HighGlobal dvar_t * (4)
+// global DAT_8509c3cc 8509c3cc HighGlobal int (4)
 
-/* void __cdecl R_AddCellDynModelSurfacesInFrustumCmd(void *) */
-
-void R_AddCellDynModelSurfacesInFrustumCmd(void *param_1)
+void _R_AddCellDynModelSurfacesInFrustumCmd__YAXPAX_Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_18(param_1);
+  int iVar1;
+  uint uVar2;
+  uint uVar3;
+  undefined4 uVar4;
+  int iVar5;
+  int iVar6;
+  undefined8 in_r0;
+  char *pcVar8;
+  char cVar9;
+  undefined8 uVar7;
+  ulonglong uVar10;
+  uint uVar11;
+  uint uVar12;
+  longlong lVar13;
+  uint *puVar14;
+  
+  pcVar8 = (char *)__savegprlr_18();
+  cVar9 = _Dvar_GetBool__YA_NPBUdvar_t___Z(r_drawDynEnts);
+  iVar6 = DAT_8509c3cc;
+  if (cVar9 != '\0') {
+    iVar5 = DAT_8509c3cc + 0x3e0;
+    iVar1 = *(int *)(DAT_8509c3cc + 0x3e0);
+    uVar7 = _DynEnt_GetClientModelPoseList__YAPAUDynEntityPose__XZ();
+    if ((*pcVar8 != '\x01') &&
+       (cVar9 = Assert_MyHandler(0xffffffff82247840,0xb0,0,0xffffffff822194e8,0xffffffff82219518),
+       cVar9 == '\0')) {
+      trapWord(0x1f,in_r0,0x16);
+    }
+    uVar4 = *(undefined4 *)(((byte)pcVar8[1] + 6) * 4 + iVar5);
+    if ((*(short *)(pcVar8 + 0xe) == 0) &&
+       (cVar9 = Assert_MyHandler(0xffffffff82247840,0xb6,0,0xffffffff8223a99c,0xffffffff8225c6da),
+       cVar9 == '\0')) {
+      trapWord(0x1f,in_r0,0x16);
+    }
+    uVar11 = (uint)*(ushort *)(pcVar8 + 0xe);
+    lVar13 = 0;
+    uVar2 = *(uint *)(pcVar8 + 4);
+    uVar12 = 0xffffffff;
+    puVar14 = (uint *)(&DAT_84f22a44 + (uint)*(ushort *)(pcVar8 + 0xc) * 4);
+    while (uVar11 != 0) {
+      uVar3 = *puVar14;
+      uVar11 = uVar11 - 1;
+      if (uVar12 != uVar3 >> 0x16) {
+        if ((*(uint *)(DAT_8509c3cc + 0x174) <= uVar3 >> 0x16) &&
+           (cVar9 = Assert_MyHandler(0xffffffff82247840,0xce,0,0xffffffff822478c8,0xffffffff82247870
+                                    ), cVar9 == '\0')) {
+          trapWord(0x1f,in_r0,0x16);
+        }
+        uVar3 = *puVar14;
+        uVar12 = uVar3 >> 0x16;
+        lVar13 = ((longlong)(int)uVar12 * (longlong)iVar1 & 0x3fffffffU) * 4 +
+                 (ulonglong)*(uint *)(iVar6 + 0x3f0);
+      }
+      uVar10 = (ulonglong)uVar2;
+      if ((uVar3 & 0x1f) == 0) {
+        uVar10 = (((ulonglong)(uVar3 >> 10) & 0xfff) + ((ulonglong)(uVar3 >> 8) & 0x3ffc)) * 4 -
+                 0x7b0e99d4;
+      }
+      _R_CullDynModelInCell__YAXPBIIPAUDynEntityPose__PBUDpvsPlane__HPAE_Z
+                (lVar13,iVar1,uVar7,uVar10,uVar3 >> 5 & 0x1f,uVar4);
+      puVar14 = puVar14 + 1;
+    }
+  }
+  __restgprlr_18();
+  return;
 }
 

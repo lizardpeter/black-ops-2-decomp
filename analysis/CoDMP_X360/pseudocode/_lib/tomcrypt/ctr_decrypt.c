@@ -2,10 +2,30 @@
 
 // 822A6E78  ctr_decrypt  (line unknown)
 
-void ctr_decrypt(void)
+void ctr_decrypt(undefined8 param_1,ulonglong param_2,undefined8 param_3,ulonglong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_26();
+  ulonglong uVar1;
+  FILE *pFVar2;
+  
+  uVar1 = __savegprlr_26();
+  if ((param_2 & 0xffffffff) == 0) {
+    pFVar2 = __iob_func();
+    fprintf(pFVar2 + 2,"LTC_ARGCHK \'%s\' failure on line %d of file %s\n",0xffffffff8225b304,0x1e,
+            0xffffffff8225b4e4);
+  }
+  if ((uVar1 & 0xffffffff) == 0) {
+    pFVar2 = __iob_func();
+    fprintf(pFVar2 + 2,"LTC_ARGCHK \'%s\' failure on line %d of file %s\n",0xffffffff8225b310,0x1f,
+            0xffffffff8225b4e4);
+  }
+  if ((param_4 & 0xffffffff) == 0) {
+    pFVar2 = __iob_func();
+    fprintf(pFVar2 + 2,"LTC_ARGCHK \'%s\' failure on line %d of file %s\n",0xffffffff8225b2b8,0x20,
+            0xffffffff8225b4e4);
+  }
+  ctr_encrypt(uVar1,param_2,param_3,param_4);
+  __restgprlr_26();
+  return;
 }
 

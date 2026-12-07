@@ -50,11 +50,26 @@ void * __thiscall bdGroupCount::_scalar_deleting_destructor_(bdGroupCount *this,
 
 // 82C309D0  ?deserialize@bdGroupCount@@UAA_NV?$bdReference@VbdByteBuffer@@@@@Z  (line unknown)
 
-void _deserialize_bdGroupCount__UAA_NV__bdReference_VbdByteBuffer_____Z(void)
+void _deserialize_bdGroupCount__UAA_NV__bdReference_VbdByteBuffer_____Z
+               (undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  longlong lVar1;
+  char cVar2;
+  undefined8 uVar3;
+  
+  lVar1 = __savegprlr_29();
+  cVar2 = _readUInt32_bdByteBuffer__QAA_NAAI_Z(*(undefined4 *)param_2,lVar1 + 4);
+  if (cVar2 != '\0') {
+    cVar2 = _readUInt32_bdByteBuffer__QAA_NAAI_Z(*(undefined4 *)param_2,lVar1 + 8);
+    uVar3 = 1;
+    if (cVar2 != '\0') goto LAB_82c30a28;
+  }
+  uVar3 = 0;
+LAB_82c30a28:
+  __1__bdReference_VbdByteBuffer____QAA_XZ(param_2);
+  __restgprlr_29(uVar3);
+  return;
 }
 
 

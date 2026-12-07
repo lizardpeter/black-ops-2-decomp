@@ -2,11 +2,27 @@
 
 // 82C13FC0  ?bdAlignedOffsetMalloc@@YAPAXIII@Z  (line unknown)
 
-void _bdAlignedOffsetMalloc__YAPAXIII_Z(void)
+void _bdAlignedOffsetMalloc__YAPAXIII_Z(undefined8 param_1,ulonglong param_2,longlong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  int iVar1;
+  void *pvVar2;
+  longlong lVar3;
+  
+  iVar1 = __savegprlr_29();
+  if ((param_2 - 1 & param_2) == 0) {
+    lVar3 = param_2 + param_3 + 4;
+    pvVar2 = malloc((int)lVar3 + iVar1);
+    if (pvVar2 != (void *)0x0) {
+      param_3 = ((int)pvVar2 + lVar3 & ~(param_2 - 1)) - param_3;
+      *(void **)((int)param_3 + -4) = pvVar2;
+      goto LAB_82c14010;
+    }
+  }
+  param_3 = 0;
+LAB_82c14010:
+  __restgprlr_29(param_3);
+  return;
 }
 
 
@@ -22,10 +38,22 @@ void _bdAlignedOffsetFree__YAXPAX_Z(int param_1)
 
 // 82C14020  ?bdAlignedOffsetRealloc@@YAPAXPAXIIII@Z  (line unknown)
 
-void _bdAlignedOffsetRealloc__YAPAXPAXIIII_Z(void)
+void _bdAlignedOffsetRealloc__YAPAXPAXIIII_Z
+               (undefined8 param_1,ulonglong param_2,ulonglong param_3,undefined8 param_4,
+               undefined8 param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  void *_Src;
+  undefined8 uVar1;
+  
+  _Src = (void *)__savegprlr_28();
+  uVar1 = _bdAlignedOffsetMalloc__YAPAXIII_Z(param_3,param_4,param_5);
+  if ((param_2 & 0xffffffff) <= (param_3 & 0xffffffff)) {
+    param_3 = param_2;
+  }
+  memcpy((void *)uVar1,_Src,(size_t)param_3);
+  free(*(void **)((int)_Src + -4));
+  __restgprlr_28(uVar1);
+  return;
 }
 

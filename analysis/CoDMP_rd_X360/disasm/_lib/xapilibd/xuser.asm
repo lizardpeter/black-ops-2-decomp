@@ -144,14 +144,140 @@ LAB_8304efb4:
 ; 8304EFE0  XUserAreUsersFriends  (line unknown)
   8304EFE0  7D8802A6             mfspr r12,LR
   8304EFE4  480D29ED             bl 0x831219d0
+  8304EFE8  9421FF70             stwu r1,-0x90(r1)
+  8304EFEC  3D608222             lis r11,-0x7dde
+  8304EFF0  7C7F1B78             or r31,r3,r3
+  8304EFF4  7C9E2378             or r30,r4,r4
+  8304EFF8  7CBD2B78             or r29,r5,r5
+  8304EFFC  7CDA3378             or r26,r6,r6
+  8304F000  7CFC3B78             or r28,r7,r7
+  8304F004  2B030004             cmplwi cr6,r3,0x4
+  8304F008  3B6BA254             subi r27,r11,0x5dac
+  8304F00C  41980020             blt cr6,0x8304f02c
+  8304F010  2B0300FF             cmplwi cr6,r3,0xff
+  8304F014  419A0018             beq cr6,0x8304f02c
+  8304F018  3D608222             lis r11,-0x7dde
+  8304F01C  7F63DB78             or r3,r27,r27
+  8304F020  388BA1F8             subi r4,r11,0x5e08
+  8304F024  38A00000             li r5,0x0
+  8304F028  48424451             bl 0x83473478
+LAB_8304f02c:
+  8304F02C  2B1E0000             cmplwi cr6,r30,0x0
+  8304F030  419A000C             beq cr6,0x8304f03c
+  8304F034  2B1D0000             cmplwi cr6,r29,0x0
+  8304F038  409A0018             bne cr6,0x8304f050
+LAB_8304f03c:
+  8304F03C  3D608222             lis r11,-0x7dde
+  8304F040  7F63DB78             or r3,r27,r27
+  8304F044  388BA1D0             subi r4,r11,0x5e30
+  8304F048  38A00000             li r5,0x0
+  8304F04C  4842442D             bl 0x83473478
+LAB_8304f050:
+  8304F050  2B1C0000             cmplwi cr6,r28,0x0
+  8304F054  419A0018             beq cr6,0x8304f06c
+  8304F058  3D608222             lis r11,-0x7dde
+  8304F05C  7F63DB78             or r3,r27,r27
+  8304F060  388BA1B8             subi r4,r11,0x5e48
+  8304F064  38A00000             li r5,0x0
+  8304F068  48424411             bl 0x83473478
+LAB_8304f06c:
+  8304F06C  7F87E378             or r7,r28,r28
+  8304F070  7F46D378             or r6,r26,r26
+  8304F074  7FA5EB78             or r5,r29,r29
+  8304F078  7FC4F378             or r4,r30,r30
+  8304F07C  7FE3FB78             or r3,r31,r31
+  8304F080  48424839             bl 0x834738b8
+  8304F084  38210090             addi r1,r1,0x90
+  8304F088  480D2998             b 0x83121a20
 
 ; 8304F090  XUserCheckPrivilege  (line unknown)
   8304F090  7D8802A6             mfspr r12,LR
   8304F094  480D2945             bl 0x831219d8
+  8304F098  9421FF80             stwu r1,-0x80(r1)
+  8304F09C  3D608222             lis r11,-0x7dde
+  8304F0A0  7C7F1B78             or r31,r3,r3
+  8304F0A4  7C9C2378             or r28,r4,r4
+  8304F0A8  7CBD2B78             or r29,r5,r5
+  8304F0AC  2B030004             cmplwi cr6,r3,0x4
+  8304F0B0  3BCBA280             subi r30,r11,0x5d80
+  8304F0B4  41980020             blt cr6,0x8304f0d4
+  8304F0B8  2B0300FF             cmplwi cr6,r3,0xff
+  8304F0BC  419A0018             beq cr6,0x8304f0d4
+  8304F0C0  3D608222             lis r11,-0x7dde
+  8304F0C4  7FC3F378             or r3,r30,r30
+  8304F0C8  388BA1F8             subi r4,r11,0x5e08
+  8304F0CC  38A00000             li r5,0x0
+  8304F0D0  484243A9             bl 0x83473478
+LAB_8304f0d4:
+  8304F0D4  2B1D0000             cmplwi cr6,r29,0x0
+  8304F0D8  409A0018             bne cr6,0x8304f0f0
+  8304F0DC  3D608222             lis r11,-0x7dde
+  8304F0E0  7FC3F378             or r3,r30,r30
+  8304F0E4  388BA26C             subi r4,r11,0x5d94
+  8304F0E8  38A00000             li r5,0x0
+  8304F0EC  4842438D             bl 0x83473478
+LAB_8304f0f0:
+  8304F0F0  48424669             bl 0x83473758
+  8304F0F4  3D602009             lis r11,0x2009
+  8304F0F8  616B6B00             ori r11,r11,0x6b00
+  8304F0FC  7F035840             cmplw cr6,r3,r11
+  8304F100  40980050             bge cr6,0x8304f150
+  8304F104  2B1F00FF             cmplwi cr6,r31,0xff
+  8304F108  409A0038             bne cr6,0x8304f140
+  8304F10C  3BC00000             li r30,0x0
+LAB_8304f110:
+  8304F110  7FC3F378             or r3,r30,r30
+  8304F114  48424795             bl 0x834738a8
+  8304F118  2F030001             cmpwi cr6,r3,0x1
+  8304F11C  419A0014             beq cr6,0x8304f130
+  8304F120  3BDE0001             addi r30,r30,0x1
+  8304F124  2B1E0004             cmplwi cr6,r30,0x4
+  8304F128  4198FFE8             blt cr6,0x8304f110
+  8304F12C  48000024             b 0x8304f150
+LAB_8304f130:
+  8304F130  39600000             li r11,0x0
+  8304F134  386004DD             li r3,0x4dd
+  8304F138  917D0000             stw r11,0x0(r29)
+  8304F13C  48000024             b 0x8304f160
+LAB_8304f140:
+  8304F140  7FE3FB78             or r3,r31,r31
+  8304F144  48424765             bl 0x834738a8
+  8304F148  2F030001             cmpwi cr6,r3,0x1
+  8304F14C  419AFFE4             beq cr6,0x8304f130
+LAB_8304f150:
+  8304F150  7FA5EB78             or r5,r29,r29
+  8304F154  7F84E378             or r4,r28,r28
+  8304F158  7FE3FB78             or r3,r31,r31
+  8304F15C  4842476D             bl 0x834738c8
+LAB_8304f160:
+  8304F160  38210080             addi r1,r1,0x80
+  8304F164  480D28C4             b 0x83121a28
 
 ; 8304F168  XUserAwardGamerPicture  (line unknown)
   8304F168  7D8802A6             mfspr r12,LR
   8304F16C  480D2871             bl 0x831219dc
+  8304F170  9421FF90             stwu r1,-0x70(r1)
+  8304F174  7C7E1B78             or r30,r3,r3
+  8304F178  7C9F2378             or r31,r4,r4
+  8304F17C  7CDD3378             or r29,r6,r6
+  8304F180  2B050000             cmplwi cr6,r5,0x0
+  8304F184  419A001C             beq cr6,0x8304f1a0
+  8304F188  3D608222             lis r11,-0x7dde
+  8304F18C  3D408222             lis r10,-0x7dde
+  8304F190  388BA2B4             subi r4,r11,0x5d4c
+  8304F194  386AA29C             subi r3,r10,0x5d64
+  8304F198  38A00000             li r5,0x0
+  8304F19C  484242DD             bl 0x83473478
+LAB_8304f1a0:
+  8304F1A0  7FA8EB78             or r8,r29,r29
+  8304F1A4  38E00001             li r7,0x1
+  8304F1A8  67E60001             oris r6,r31,0x1
+  8304F1AC  67E50002             oris r5,r31,0x2
+  8304F1B0  38800000             li r4,0x0
+  8304F1B4  7FC3F378             or r3,r30,r30
+  8304F1B8  48424721             bl 0x834738d8
+  8304F1BC  38210070             addi r1,r1,0x70
+  8304F1C0  480D286C             b 0x83121a2c
 
 ; 8304F1C8  XUserGetXUID  (line unknown)
   8304F1C8  7D8802A6             mfspr r12,LR

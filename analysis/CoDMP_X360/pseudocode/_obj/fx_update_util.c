@@ -2,36 +2,139 @@
 
 // 8248E638  ?FX_OffsetSpawnOrigin@@YAXPBUFxSpatialFrame@@PBUFxElemDef@@HAATvec3_t@@@Z  (line unknown)
 
-void _FX_OffsetSpawnOrigin__YAXPBUFxSpatialFrame__PBUFxElemDef__HAATvec3_t___Z(void)
+void _FX_OffsetSpawnOrigin__YAXPBUFxSpatialFrame__PBUFxElemDef__HAATvec3_t___Z
+               (undefined8 param_1,uint *param_2,undefined8 param_3,float *param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  float fVar1;
+  float fVar2;
+  uint uVar3;
+  undefined8 in_r0;
+  undefined8 uVar4;
+  char cVar5;
+  double dVar6;
+  double dVar7;
+  float local_80;
+  float local_7c;
+  float local_78;
+  float local_74;
+  float local_70;
+  float local_60;
+  float local_5c;
+  float local_58;
+  float local_54;
+  float local_50;
+  float local_4c;
+  float local_48;
+  float local_44;
+  float local_40;
+  
+  uVar4 = __savegprlr_28();
+  uVar3 = *param_2 & 0x30;
+  if (uVar3 != 0) {
+    if (uVar3 != 0x10) {
+      if (uVar3 != 0x20) {
+        cVar5 = Assert_MyHandler(0xffffffff8205d3a0,0x75,0,0xffffffff8205d3d0,0xffffffff8205d424);
+        if (cVar5 == '\0') {
+          trapWord(0x1f,in_r0,0x16);
+        }
+      }
+      dVar6 = (double)_FX_Random__YAMHW4FxRandKey___Z(param_3,0xb);
+      dVar7 = (double)(float)(dVar6 * (double)(float)param_2[0x15] + (double)(float)param_2[0x14]);
+      dVar6 = (double)_FX_Random__YAMHW4FxRandKey___Z(param_3,9);
+      dVar6 = (double)(float)(dVar6 * 6.2831854820251465);
+      uVar4 = _UnitQuatToAxis__YAXABTvec4_t__QATvec3_t___Z(uVar4,&local_60);
+      _FastSinCos__YAXMPAM0_Z(dVar6,uVar4,&local_80,&local_7c);
+      fVar1 = (float)((double)local_80 * dVar7);
+      fVar2 = (float)((double)local_7c * dVar7);
+      *param_4 = local_54 * fVar2 + local_48 * fVar1 + *param_4;
+      param_4[1] = local_50 * fVar2 + local_44 * fVar1 + param_4[1];
+      param_4[2] = local_4c * fVar2 + local_40 * fVar1 + param_4[2];
+      dVar6 = (double)_FX_Random__YAMHW4FxRandKey___Z(param_3,10);
+      fVar1 = (float)(dVar6 * (double)(float)param_2[0x17] + (double)(float)param_2[0x16]);
+      *param_4 = local_60 * fVar1 + *param_4;
+      param_4[1] = local_5c * fVar1 + param_4[1];
+      param_4[2] = local_58 * fVar1 + param_4[2];
+      __restgprlr_28();
+      return;
+    }
+    _FX_RandomDir__YAXHAATvec3_t___Z(param_3,&local_78);
+    dVar6 = (double)_FX_Random__YAMHW4FxRandKey___Z(param_3,0xb);
+    fVar1 = (float)(dVar6 * (double)(float)param_2[0x15] + (double)(float)param_2[0x14]);
+    *param_4 = local_78 * fVar1 + *param_4;
+    param_4[1] = local_74 * fVar1 + param_4[1];
+    param_4[2] = local_70 * fVar1 + param_4[2];
+  }
+  __restgprlr_28();
+  return;
 }
 
 
 // 8248E820  ?FX_GetSpawnOrigin@@YAXPBUFxSpatialFrame@@PBUFxElemDef@@HAATvec3_t@@@Z  (line unknown)
 
-void _FX_GetSpawnOrigin__YAXPBUFxSpatialFrame__PBUFxElemDef__HAATvec3_t___Z(void)
+void _FX_GetSpawnOrigin__YAXPBUFxSpatialFrame__PBUFxElemDef__HAATvec3_t___Z
+               (undefined8 param_1,uint *param_2,undefined8 param_3,float *param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  float fVar1;
+  float fVar2;
+  float fVar3;
+  int iVar4;
+  double dVar5;
+  double dVar6;
+  double dVar7;
+  float local_70;
+  float local_6c;
+  float local_68;
+  float local_64;
+  float local_60;
+  float local_5c;
+  float local_58;
+  float local_54;
+  float local_50;
+  
+  iVar4 = __savegprlr_28();
+  dVar5 = (double)_FX_Random__YAMHW4FxRandKey___Z(param_3,6);
+  dVar7 = (double)(float)(dVar5 * (double)(float)param_2[0xf] + (double)(float)param_2[0xe]);
+  dVar5 = (double)_FX_Random__YAMHW4FxRandKey___Z(param_3,7);
+  dVar6 = (double)(float)(dVar5 * (double)(float)param_2[0x11] + (double)(float)param_2[0x10]);
+  dVar5 = (double)_FX_Random__YAMHW4FxRandKey___Z(param_3,8);
+  dVar5 = (double)(float)(dVar5 * (double)(float)param_2[0x13] + (double)(float)param_2[0x12]);
+  if ((*param_2 & 2) != 0) {
+    _UnitQuatToAxis__YAXABTvec4_t__QATvec3_t___Z(iVar4,&local_70);
+    fVar1 = (float)((double)local_70 * dVar7 + (double)*(float *)(iVar4 + 0x10));
+    *param_4 = fVar1;
+    fVar2 = (float)((double)local_6c * dVar7 + (double)*(float *)(iVar4 + 0x14));
+    param_4[1] = fVar2;
+    fVar3 = (float)((double)local_68 * dVar7 + (double)*(float *)(iVar4 + 0x18));
+    param_4[2] = fVar3;
+    *param_4 = (float)((double)local_58 * dVar5 + (double)(float)((double)local_64 * dVar6)) + fVar1
+    ;
+    param_4[1] = (float)((double)local_54 * dVar5 + (double)(float)((double)local_60 * dVar6)) +
+                 fVar2;
+    param_4[2] = (float)((double)local_50 * dVar5 + (double)(float)((double)local_5c * dVar6)) +
+                 fVar3;
+    __restgprlr_28();
+    return;
+  }
+  *param_4 = (float)(dVar7 + (double)*(float *)(iVar4 + 0x10));
+  param_4[1] = (float)((double)*(float *)(iVar4 + 0x14) + dVar6);
+  param_4[2] = (float)((double)*(float *)(iVar4 + 0x18) + dVar5);
+  __restgprlr_28();
+  return;
 }
 
 
-// 8248E980  FX_SpatialFrameToOrientation  (line unknown)
+// 8248E980  ?FX_SpatialFrameToOrientation@@YAXPBUFxSpatialFrame@@PAUorientation_t@@@Z  (line unknown)
 
-/* void __cdecl FX_SpatialFrameToOrientation(struct FxSpatialFrame const *,struct orientation_t *)
-    */
-
-void FX_SpatialFrameToOrientation(FxSpatialFrame *param_1,orientation_t *param_2)
+void _FX_SpatialFrameToOrientation__YAXPBUFxSpatialFrame__PAUorientation_t___Z
+               (int param_1,undefined4 *param_2)
 
 {
-  *(undefined4 *)param_2 = *(undefined4 *)(param_1 + 0x10);
-  *(undefined4 *)(param_2 + 4) = *(undefined4 *)(param_1 + 0x14);
-  *(undefined4 *)(param_2 + 8) = *(undefined4 *)(param_1 + 0x18);
-  _UnitQuatToAxis__YAXABTvec4_t__QATvec3_t___Z(param_1,(longlong)(int)param_2 + 0xc);
+  *param_2 = *(undefined4 *)(param_1 + 0x10);
+  param_2[1] = *(undefined4 *)(param_1 + 0x14);
+  param_2[2] = *(undefined4 *)(param_1 + 0x18);
+  _UnitQuatToAxis__YAXABTvec4_t__QATvec3_t___Z(param_1,param_2 + 3);
   return;
 }
 
@@ -52,98 +155,434 @@ void _FX_OrientationToSpatialFrame__YAXPBUorientation_t__PAUFxSpatialFrame___Z
 
 // 8248E9D0  ?FX_OrientationDirToWorldDir@@YAXPBUorientation_t@@ABTvec3_t@@AAT2@@Z  (line unknown)
 
-void _FX_OrientationDirToWorldDir__YAXPBUorientation_t__ABTvec3_t__AAT2__Z(void)
+void _FX_OrientationDirToWorldDir__YAXPBUorientation_t__ABTvec3_t__AAT2__Z
+               (undefined8 param_1,ulonglong param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined8 in_r0;
+  int iVar1;
+  char cVar2;
+  float *pfVar3;
+  float *pfVar4;
+  
+  iVar1 = __savegprlr_29();
+  if (((param_2 & 0xffffffff) == (param_3 & 0xffffffff)) &&
+     (cVar2 = Assert_MyHandler(0xffffffff8205d3a0,0xb3,0,0xffffffff8205d458,0xffffffff8225c6da),
+     cVar2 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  pfVar3 = (float *)param_2;
+  pfVar4 = (float *)param_3;
+  *pfVar4 = *(float *)(iVar1 + 0x24) * pfVar3[2] +
+            *(float *)(iVar1 + 0x18) * pfVar3[1] + *(float *)(iVar1 + 0xc) * *pfVar3;
+  pfVar4[1] = *(float *)(iVar1 + 0x28) * pfVar3[2] +
+              *(float *)(iVar1 + 0x1c) * pfVar3[1] + *(float *)(iVar1 + 0x10) * *pfVar3;
+  pfVar4[2] = *(float *)(iVar1 + 0x2c) * pfVar3[2] +
+              *(float *)(iVar1 + 0x20) * pfVar3[1] + *(float *)(iVar1 + 0x14) * *pfVar3;
+  __restgprlr_29();
+  return;
 }
 
 
-// 8248EAA8  FX_GetOrientation_RunRelativeToOffset  (line unknown)
+// 8248EAA8  ?FX_GetOrientation_RunRelativeToOffset@@YAXPBUFxElemDef@@PBUFxSpatialFrame@@1HPAUorientation_t@@@Z  (line unknown)
 
-/* void __cdecl FX_GetOrientation_RunRelativeToOffset(struct FxElemDef const *,struct FxSpatialFrame
-   const *,struct FxSpatialFrame const *,int,struct orientation_t *) */
-
-void FX_GetOrientation_RunRelativeToOffset
-               (FxElemDef *param_1,FxSpatialFrame *param_2,FxSpatialFrame *param_3,int param_4,
-               orientation_t *param_5)
+void _FX_GetOrientation_RunRelativeToOffset__YAXPBUFxElemDef__PBUFxSpatialFrame__1HPAUorientation_t___Z
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+               longlong param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_23(param_1,param_2,param_3,param_4,param_5);
+  float fVar1;
+  float fVar2;
+  float *pfVar3;
+  uint uVar4;
+  uint uVar5;
+  undefined8 in_r0;
+  uint *puVar6;
+  char cVar8;
+  float *pfVar7;
+  longlong lVar9;
+  double dVar10;
+  double dVar11;
+  double dVar12;
+  double dVar13;
+  float local_90;
+  float local_8c;
+  float local_88;
+  float afStack_84 [33];
+  
+  puVar6 = (uint *)__savegprlr_23();
+  uVar4 = *puVar6 & 0x1c0;
+  if (((uVar4 != 0xc0) && (uVar4 != 0x100)) &&
+     (cVar8 = Assert_MyHandler(0xffffffff8205d3a0,0xbd,0,0xffffffff8205c868,0xffffffff8205c8d0,uVar4
+                              ), cVar8 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  uVar5 = *puVar6 & 0x30;
+  if (uVar5 == 0) {
+    cVar8 = Assert_MyHandler(0xffffffff8205d3a0,0xc0,0,0xffffffff8205d4a0,0xffffffff8205d4d4,0);
+    if (cVar8 == '\0') {
+      trapWord(0x1f,in_r0,0x16);
+    }
+  }
+  if (uVar4 != 0xc0) {
+    param_2 = param_3;
+  }
+  _FX_GetSpawnOrigin__YAXPBUFxSpatialFrame__PBUFxElemDef__HAATvec3_t___Z
+            (param_2,puVar6,param_4,param_5);
+  lVar9 = param_5 + 0xc;
+  dVar13 = 0.0;
+  pfVar3 = (float *)param_5;
+  pfVar3[3] = 0.0;
+  pfVar3[4] = 0.0;
+  pfVar3[5] = 0.0;
+  _FX_OffsetSpawnOrigin__YAXPBUFxSpatialFrame__PBUFxElemDef__HAATvec3_t___Z
+            (param_2,puVar6,param_4,lVar9);
+  *pfVar3 = *pfVar3 + pfVar3[3];
+  pfVar3[1] = pfVar3[4] + pfVar3[1];
+  pfVar3[2] = pfVar3[2] + pfVar3[5];
+  fVar2 = pfVar3[3];
+  dVar12 = 1.0;
+  dVar11 = (double)SQRT(pfVar3[5] * pfVar3[5] + fVar2 * fVar2 + pfVar3[4] * pfVar3[4]);
+  dVar10 = dVar12;
+  if (-dVar11 < 0.0) {
+    dVar10 = dVar11;
+  }
+  fVar1 = (float)(1.0 / dVar10);
+  pfVar3[3] = fVar2 * fVar1;
+  pfVar3[4] = pfVar3[4] * fVar1;
+  pfVar3[5] = pfVar3[5] * fVar1;
+  if (dVar11 <= 9.999999747378752e-05) {
+    *(float *)lVar9 = 1.0;
+    pfVar3[4] = (float)dVar13;
+    pfVar3[5] = (float)dVar13;
+  }
+  if (uVar5 == 0x10) {
+    _Vec3Basis_RightHanded__YAXABTvec3_t__AAT1_1_Z(lVar9,param_5 + 0x18,param_5 + 0x24);
+    __restgprlr_23();
+    return;
+  }
+  if (uVar5 != 0x20) {
+    cVar8 = Assert_MyHandler(0xffffffff8205d3a0,0xd3,0,0xffffffff8205d468,0xffffffff8205d4d4,uVar5);
+    if (cVar8 == '\0') {
+      trapWord(0x1f,in_r0,0x16);
+    }
+  }
+  _UnitQuatToAxis__YAXABTvec4_t__QATvec3_t___Z(param_2,&local_90);
+  pfVar7 = &local_90;
+  if (0.9999 <= ABS(local_90 * *(float *)lVar9 + pfVar3[4] * local_8c + pfVar3[5] * local_88)) {
+    pfVar7 = afStack_84;
+  }
+  _Vec3Cross__YAXABTvec3_t__0AAT1__Z(pfVar7,lVar9,param_5 + 0x18);
+  fVar2 = pfVar3[6];
+  dVar11 = (double)SQRT(pfVar3[7] * pfVar3[7] + pfVar3[8] * pfVar3[8] + fVar2 * fVar2);
+  dVar10 = dVar12;
+  if (-dVar11 < 0.0) {
+    dVar10 = dVar11;
+  }
+  fVar1 = (float)(dVar12 / dVar10);
+  pfVar3[6] = fVar2 * fVar1;
+  pfVar3[7] = fVar1 * pfVar3[7];
+  pfVar3[8] = pfVar3[8] * fVar1;
+  _Vec3Cross__YAXABTvec3_t__0AAT1__Z(lVar9,param_5 + 0x18,param_5 + 0x24);
+  __restgprlr_23();
+  return;
 }
 
 
 // 8248ED80  ?FX_GetOrientation@@YAXPBUFxElemDef@@PBUFxSpatialFrame@@1HPAUorientation_t@@@Z  (line unknown)
 
-void _FX_GetOrientation__YAXPBUFxElemDef__PBUFxSpatialFrame__1HPAUorientation_t___Z(void)
+void _FX_GetOrientation__YAXPBUFxElemDef__PBUFxSpatialFrame__1HPAUorientation_t___Z
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+               longlong param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_24();
+  float *pfVar1;
+  float *pfVar2;
+  float *pfVar3;
+  uint uVar4;
+  undefined8 in_r0;
+  uint *puVar6;
+  undefined8 uVar5;
+  char cVar7;
+  double dVar8;
+  double dVar9;
+  double dVar10;
+  double dVar11;
+  double dVar12;
+  double dVar13;
+  
+  puVar6 = (uint *)__savegprlr_24();
+  pfVar1 = (float *)param_2;
+  dVar8 = (double)pfVar1[1];
+  dVar11 = (double)*pfVar1;
+  dVar10 = (double)pfVar1[2];
+  dVar9 = (double)pfVar1[3];
+  dVar13 = 1.0;
+  dVar12 = 0.0020000000949949026;
+  if (0.002 <= ABS((float)(dVar9 * dVar9 +
+                          (double)(float)(dVar10 * dVar10 +
+                                         (double)(float)(dVar11 * dVar11 +
+                                                        (double)(float)(dVar8 * dVar8)))) - 1.0)) {
+    uVar5 = _va__YAPADPBDZZ(dVar11,dVar8,dVar10,dVar9,0xffffffff8205d58c,dVar11,dVar8,dVar10,dVar9);
+    cVar7 = Assert_MyHandler(0xffffffff8205d3a0,0xec,0,0xffffffff8205d538,0xffffffff8200d8bc,
+                             0xffffffff8205d564,uVar5);
+    if (cVar7 == '\0') {
+      trapWord(0x1f,in_r0,0x16);
+    }
+  }
+  pfVar2 = (float *)param_3;
+  dVar8 = (double)pfVar2[1];
+  dVar11 = (double)*pfVar2;
+  dVar10 = (double)pfVar2[2];
+  dVar9 = (double)pfVar2[3];
+  if (dVar12 <= ABS((double)(float)((double)(float)(dVar9 * dVar9 +
+                                                   (double)(float)(dVar10 * dVar10 +
+                                                                  (double)(float)(dVar11 * dVar11 +
+                                                                                 (double)(float)(
+                                                  dVar8 * dVar8)))) - dVar13))) {
+    uVar5 = _va__YAPADPBDZZ(dVar11,dVar8,dVar10,dVar9,0xffffffff8205d58c,dVar11,dVar8,dVar10,dVar9);
+    cVar7 = Assert_MyHandler(0xffffffff8205d3a0,0xed,0,0xffffffff8205d4ec,0xffffffff8200d8bc,
+                             0xffffffff8205d514,uVar5);
+    if (cVar7 == '\0') {
+      trapWord(0x1f,in_r0,0x16);
+    }
+  }
+  uVar4 = *puVar6 & 0x1c0;
+  pfVar3 = (float *)param_5;
+  if (uVar4 == 0) {
+    *pfVar3 = 0.0;
+    pfVar3[1] = 0.0;
+    pfVar3[2] = 0.0;
+    pfVar3[3] = (float)dVar13;
+    pfVar3[4] = 0.0;
+    pfVar3[5] = 0.0;
+    pfVar3[6] = 0.0;
+    pfVar3[7] = (float)dVar13;
+    pfVar3[8] = 0.0;
+    pfVar3[9] = 0.0;
+    pfVar3[10] = 0.0;
+    pfVar3[0xb] = (float)dVar13;
+    __restgprlr_24();
+    return;
+  }
+  if (uVar4 == 0x40) {
+    *pfVar3 = pfVar1[4];
+    pfVar3[1] = pfVar1[5];
+    pfVar3[2] = pfVar1[6];
+    _UnitQuatToAxis__YAXABTvec4_t__QATvec3_t___Z(param_2,param_5 + 0xc);
+    __restgprlr_24();
+    return;
+  }
+  if (uVar4 == 0x80) {
+    *pfVar3 = pfVar2[4];
+    pfVar3[1] = pfVar2[5];
+    pfVar3[2] = pfVar2[6];
+    _UnitQuatToAxis__YAXABTvec4_t__QATvec3_t___Z(param_3,param_5 + 0xc);
+    __restgprlr_24();
+    return;
+  }
+  if ((uVar4 != 0xc0) && (uVar4 != 0x100)) {
+    cVar7 = Assert_MyHandler(0xffffffff8205d3a0,0x105,0,0xffffffff8205c868,0xffffffff8205c8d0);
+    if (cVar7 == '\0') {
+      trapWord(0x1f,in_r0,0x16);
+    }
+  }
+  _FX_GetOrientation_RunRelativeToOffset__YAXPBUFxElemDef__PBUFxSpatialFrame__1HPAUorientation_t___Z
+            (puVar6,param_2,param_3,param_4,param_5);
+  __restgprlr_24();
+  return;
 }
 
 
-// 8248F048  FX_GetVelocityAtTimeInFrame  (line unknown)
+// 8248F048  ?FX_GetVelocityAtTimeInFrame@@YAXPBUFxElemVelStateInFrame@@0ABTvec3_t@@QBMAAT2@@Z  (line unknown)
 
-/* void __cdecl FX_GetVelocityAtTimeInFrame(struct FxElemVelStateInFrame const *,struct
-   FxElemVelStateInFrame const *,union vec3_t const &,float const * const,union vec3_t &) */
-
-void FX_GetVelocityAtTimeInFrame
-               (FxElemVelStateInFrame *param_1,FxElemVelStateInFrame *param_2,vec3_t *param_3,
-               float *param_4,vec3_t *param_5)
+void _FX_GetVelocityAtTimeInFrame__YAXPBUFxElemVelStateInFrame__0ABTvec3_t__QBMAAT2__Z
+               (float *param_1,float *param_2,float *param_3,float *param_4,float *param_5)
 
 {
   float fVar1;
   
-  fVar1 = (*(float *)(param_1 + 0xc) * *(float *)param_3 + *(float *)param_1) * *param_4;
-  *(float *)param_5 = fVar1;
-  *(float *)param_5 =
-       (*(float *)(param_2 + 0xc) * *(float *)param_3 + *(float *)param_2) * param_4[1] + fVar1;
-  fVar1 = (*(float *)(param_1 + 0x10) * *(float *)(param_3 + 4) + *(float *)(param_1 + 4)) *
-          *param_4;
-  *(float *)(param_5 + 4) = fVar1;
-  *(float *)(param_5 + 4) =
-       (*(float *)(param_2 + 0x10) * *(float *)(param_3 + 4) + *(float *)(param_2 + 4)) * param_4[1]
-       + fVar1;
-  fVar1 = (*(float *)(param_1 + 0x14) * *(float *)(param_3 + 8) + *(float *)(param_1 + 8)) *
-          *param_4;
-  *(float *)(param_5 + 8) = fVar1;
-  *(float *)(param_5 + 8) =
-       (*(float *)(param_2 + 0x14) * *(float *)(param_3 + 8) + *(float *)(param_2 + 8)) * param_4[1]
-       + fVar1;
+  fVar1 = (param_1[3] * *param_3 + *param_1) * *param_4;
+  *param_5 = fVar1;
+  *param_5 = (param_2[3] * *param_3 + *param_2) * param_4[1] + fVar1;
+  fVar1 = (param_1[4] * param_3[1] + param_1[1]) * *param_4;
+  param_5[1] = fVar1;
+  param_5[1] = (param_2[4] * param_3[1] + param_2[1]) * param_4[1] + fVar1;
+  fVar1 = (param_1[5] * param_3[2] + param_1[2]) * *param_4;
+  param_5[2] = fVar1;
+  param_5[2] = (param_2[5] * param_3[2] + param_2[2]) * param_4[1] + fVar1;
   return;
 }
 
 
 // 8248F100  ?FX_GetVelocityAtTime@@YAXPBUFxElemDef@@HMMPBUorientation_t@@ABTvec3_t@@AAT3@@Z  (line unknown)
 
-void _FX_GetVelocityAtTime__YAXPBUFxElemDef__HMMPBUorientation_t__ABTvec3_t__AAT3__Z(void)
+void _FX_GetVelocityAtTime__YAXPBUFxElemDef__HMMPBUorientation_t__ABTvec3_t__AAT3__Z
+               (undefined8 param_1,double param_2,undefined8 param_3,undefined8 param_4,
+               undefined8 param_5,undefined8 param_6,undefined8 param_7,float *param_8,
+               float *param_9)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_25();
+  uint uVar1;
+  byte bVar2;
+  uint uVar3;
+  undefined8 in_r0;
+  uint *puVar5;
+  char cVar6;
+  undefined8 uVar4;
+  longlong lVar7;
+  ulonglong uVar8;
+  double extraout_f1;
+  double dVar9;
+  double _X;
+  double dVar10;
+  double dVar11;
+  undefined8 local_90;
+  float local_88;
+  float local_84;
+  float local_80;
+  float local_78;
+  float local_74;
+  float local_70;
+  undefined1 auStack_68 [104];
+  
+  puVar5 = (uint *)__savegprlr_25();
+  dVar9 = extraout_f1;
+  if (puVar5 == (uint *)0x0) {
+    cVar6 = Assert_MyHandler(0xffffffff8205d3a0,0x125,0,0xffffffff82055ec4,0xffffffff8225c6da);
+    if (cVar6 == '\0') {
+      trapWord(0x1f,in_r0,0x16);
+    }
+  }
+  if ((puVar5[0x2f] == 0) &&
+     (cVar6 = Assert_MyHandler(0xffffffff8205d3a0,0x126,0,0xffffffff8205c800,0xffffffff8225c6da),
+     cVar6 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if ((*(char *)((int)puVar5 + 0xba) == '\0') &&
+     (cVar6 = Assert_MyHandler(0xffffffff8205d3a0,0x127,0,0xffffffff8205c7b8,0xffffffff8205c7dc),
+     cVar6 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  dVar11 = (double)(float)(param_2 / dVar9);
+  if ((dVar11 < 0.0) || (1.0 <= dVar11)) {
+    uVar4 = _va__YAPADPBDZZ(dVar11,param_2,dVar9,0xffffffff8205d650,dVar11,param_2,dVar9);
+    cVar6 = Assert_MyHandler(0xffffffff8205d3a0,0x12a,0,0xffffffff8205d624,0xffffffff82002960,uVar4)
+    ;
+    if (cVar6 == '\0') {
+      trapWord(0x1f,in_r0,0x16);
+    }
+  }
+  dVar9 = (double)_FX_Random__YAMHW4FxRandKey___Z(param_4,0);
+  local_78 = (float)dVar9;
+  dVar9 = (double)_FX_Random__YAMHW4FxRandKey___Z(param_4,1);
+  local_74 = (float)dVar9;
+  dVar9 = (double)_FX_Random__YAMHW4FxRandKey___Z(param_4,2);
+  bVar2 = *(byte *)((int)puVar5 + 0xba);
+  uVar8 = (ulonglong)bVar2;
+  local_70 = (float)dVar9;
+  dVar10 = (double)uVar8;
+  _X = (double)(float)(dVar10 * dVar11);
+  local_90 = uVar8;
+  dVar9 = floor(_X);
+  uVar1 = (uint)dVar9;
+  local_90 = (ulonglong)(int)uVar1;
+  dVar9 = (double)(float)(_X - (double)(longlong)local_90);
+  if (((int)uVar1 < 0) || ((int)(uint)bVar2 <= (int)uVar1)) {
+    uVar4 = _va__YAPADPBDZZ(dVar11,0xffffffff82057848,(ulonglong)uVar1,dVar11,uVar8);
+    cVar6 = Assert_MyHandler(0xffffffff8205d3a0,0x134,1,0xffffffff8205d598,0xffffffff8205d5d0,uVar4)
+    ;
+    if (cVar6 == '\0') {
+      trapWord(0x1f,in_r0,0x16);
+    }
+  }
+  uVar3 = puVar5[0x2f];
+  *param_9 = *param_8;
+  dVar11 = 1000.0;
+  lVar7 = ((ulonglong)uVar1 + ((ulonglong)uVar1 & 0x7fffffff) * 2 & 0x7ffffff) * 0x20 +
+          (ulonglong)uVar3;
+  local_90 = CONCAT44((float)(dVar10 - (double)(float)(dVar10 * dVar9)),(float)(dVar10 * dVar9));
+  param_9[1] = param_8[1];
+  param_9[2] = param_8[2];
+  if ((*puVar5 & 0x2000000) != 0) {
+    _FX_GetVelocityAtTimeInFrame__YAXPBUFxElemVelStateInFrame__0ABTvec3_t__QBMAAT2__Z
+              (lVar7 + 0x30,lVar7 + 0x90,&local_78,&local_90,&local_88);
+    *param_9 = (float)((double)local_88 * dVar11 + (double)*param_9);
+    param_9[1] = (float)((double)local_84 * dVar11 + (double)param_9[1]);
+    param_9[2] = (float)((double)local_80 * dVar11 + (double)param_9[2]);
+  }
+  if ((*puVar5 & 0x1000000) != 0) {
+    _FX_GetVelocityAtTimeInFrame__YAXPBUFxElemVelStateInFrame__0ABTvec3_t__QBMAAT2__Z
+              (lVar7,lVar7 + 0x60,&local_78,&local_90,auStack_68);
+    _FX_OrientationDirToWorldDir__YAXPBUorientation_t__ABTvec3_t__AAT2__Z
+              (param_7,auStack_68,&local_88);
+    *param_9 = (float)((double)local_88 * dVar11 + (double)*param_9);
+    param_9[1] = (float)((double)local_84 * dVar11 + (double)param_9[1]);
+    param_9[2] = (float)((double)local_80 * dVar11 + (double)param_9[2]);
+  }
+  __restgprlr_25();
+  return;
 }
 
 
 // 8248F470  ?FX_OrientationPosToWorldPos@@YAXPBUorientation_t@@ABTvec3_t@@AAT2@@Z  (line unknown)
 
-void _FX_OrientationPosToWorldPos__YAXPBUorientation_t__ABTvec3_t__AAT2__Z(void)
+void _FX_OrientationPosToWorldPos__YAXPBUorientation_t__ABTvec3_t__AAT2__Z
+               (undefined8 param_1,ulonglong param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined8 in_r0;
+  float *pfVar1;
+  char cVar2;
+  float *pfVar3;
+  float *pfVar4;
+  
+  pfVar1 = (float *)__savegprlr_29();
+  if (((param_2 & 0xffffffff) == (param_3 & 0xffffffff)) &&
+     (cVar2 = Assert_MyHandler(0xffffffff8205d3a0,0x14f,0,0xffffffff8205d65c,0xffffffff8225c6da),
+     cVar2 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  pfVar3 = (float *)param_2;
+  pfVar4 = (float *)param_3;
+  *pfVar4 = pfVar1[9] * pfVar3[2] + pfVar1[6] * pfVar3[1] + pfVar1[3] * *pfVar3 + *pfVar1;
+  pfVar4[1] = pfVar1[10] * pfVar3[2] + pfVar1[7] * pfVar3[1] + pfVar1[4] * *pfVar3 + pfVar1[1];
+  pfVar4[2] = pfVar1[0xb] * pfVar3[2] + pfVar1[8] * pfVar3[1] + pfVar1[5] * *pfVar3 + pfVar1[2];
+  __restgprlr_29();
+  return;
 }
 
 
 // 8248F560  ?FX_OrientationPosFromWorldPos@@YAXPBUorientation_t@@ABTvec3_t@@AAT2@@Z  (line unknown)
 
-void _FX_OrientationPosFromWorldPos__YAXPBUorientation_t__ABTvec3_t__AAT2__Z(void)
+void _FX_OrientationPosFromWorldPos__YAXPBUorientation_t__ABTvec3_t__AAT2__Z
+               (undefined8 param_1,ulonglong param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  float fVar1;
+  float fVar2;
+  float fVar3;
+  undefined8 in_r0;
+  float *pfVar4;
+  char cVar5;
+  float *pfVar6;
+  
+  pfVar4 = (float *)__savegprlr_29();
+  if (((param_2 & 0xffffffff) == (param_3 & 0xffffffff)) &&
+     (cVar5 = Assert_MyHandler(0xffffffff8205d3a0,0x15a,0,0xffffffff8205d65c,0xffffffff8225c6da),
+     cVar5 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  pfVar6 = (float *)param_2;
+  fVar1 = pfVar6[1] - pfVar4[1];
+  fVar2 = pfVar6[2] - pfVar4[2];
+  fVar3 = *pfVar6 - *pfVar4;
+  pfVar6 = (float *)param_3;
+  *pfVar6 = pfVar4[3] * fVar3 + pfVar4[5] * fVar2 + pfVar4[4] * fVar1;
+  pfVar6[1] = pfVar4[6] * fVar3 + pfVar4[8] * fVar2 + pfVar4[7] * fVar1;
+  pfVar6[2] = pfVar4[9] * fVar3 + pfVar4[0xb] * fVar2 + pfVar4[10] * fVar1;
+  __restgprlr_29();
+  return;
 }
 
 
@@ -250,45 +689,240 @@ void _FX_ToggleVisBlockerFrame__YAXPAUFxSystem__0_Z(int param_1)
 
 // 8248F8B0  ?FX_CullSphere@@YA_NPBUFxCamera@@IABTvec3_t@@M@Z  (line unknown)
 
-void _FX_CullSphere__YA_NPBUFxCamera__IABTvec3_t__M_Z(void)
+void _FX_CullSphere__YA_NPBUFxCamera__IABTvec3_t__M_Z
+               (undefined8 param_1,ulonglong param_2,float *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_23();
+  undefined8 in_r0;
+  int iVar2;
+  char cVar3;
+  undefined8 uVar1;
+  ulonglong uVar4;
+  float *pfVar5;
+  double dVar6;
+  double extraout_f1;
+  double dVar7;
+  double dVar8;
+  double dVar9;
+  double dVar10;
+  double dVar11;
+  
+  iVar2 = __savegprlr_23();
+  dVar9 = extraout_f1;
+  if ((*(int *)(iVar2 + 0xc) == 0) &&
+     (cVar3 = Assert_MyHandler(0xffffffff8205d3a0,0x1c3,0,0xffffffff8205619c,0xffffffff8225c6da),
+     cVar3 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if (((param_2 & 0xffffffff) != (ulonglong)*(uint *)(iVar2 + 0x94)) &&
+     ((param_2 & 0xffffffff) != 5)) {
+    uVar1 = _va__YAPADPBDZZ(0xffffffff82056194,param_2);
+    cVar3 = Assert_MyHandler(0xffffffff8205d3a0,0x1c4,0,0xffffffff82056148,0xffffffff82002960,uVar1)
+    ;
+    if (cVar3 == '\0') {
+      trapWord(0x1f,in_r0,0x16);
+    }
+  }
+  uVar4 = 0;
+  if ((param_2 & 0xffffffff) != 0) {
+    dVar9 = -dVar9;
+    dVar10 = 0.0020000000949949026;
+    dVar11 = 1.0;
+    pfVar5 = (float *)(iVar2 + 0x14);
+    do {
+      dVar6 = (double)pfVar5[1];
+      dVar8 = (double)pfVar5[-1];
+      dVar7 = (double)*pfVar5;
+      if (dVar10 <= ABS((double)(float)((double)SQRT((float)(dVar7 * dVar7 +
+                                                            (double)(float)(dVar8 * dVar8 +
+                                                                           (double)(float)(dVar6 * 
+                                                  dVar6)))) - dVar11))) {
+        uVar1 = _va__YAPADPBDZZ(dVar8,dVar7,dVar6,0xffffffff8200d8c4,dVar8,dVar7,dVar6,
+                                (double)SQRT((float)(dVar7 * dVar7 +
+                                                    (double)(float)(dVar8 * dVar8 +
+                                                                   (double)(float)(dVar6 * dVar6))))
+                               );
+        cVar3 = Assert_MyHandler(0xffffffff8205d3a0,0x1c8,0,0xffffffff82056110,0xffffffff8200d8bc,
+                                 0xffffffff820560e0,uVar1);
+        if (cVar3 == '\0') {
+          trapWord(0x1f,in_r0,0x16);
+        }
+      }
+      if ((double)((pfVar5[1] * param_3[2] + *pfVar5 * param_3[1] + pfVar5[-1] * *param_3) -
+                  pfVar5[2]) <= dVar9) {
+        __restgprlr_23(1);
+        return;
+      }
+      uVar4 = uVar4 + 1;
+      pfVar5 = pfVar5 + 4;
+    } while ((uVar4 & 0xffffffff) < (param_2 & 0xffffffff));
+  }
+  __restgprlr_23(0);
+  return;
 }
 
 
-// 8248FAD0  FX_CullBox  (line unknown)
+// 8248FAD0  ?FX_CullBox@@YA_NPBUFxCamera@@IABTvec3_t@@1@Z  (line unknown)
+// global _g_keepXYZ 8421b7a0 HighGlobal undefined1[16] (16)
+// global _g_unit 820d45a0 HighGlobal undefined1[16] (16)
+// global _g_zero 820d4590 HighGlobal undefined1[16] (16)
 
-/* WARNING: Control flow encountered bad instruction data */
-/* bool __cdecl FX_CullBox(struct FxCamera const *,unsigned int,union vec3_t const &,union vec3_t
-   const &) */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-bool FX_CullBox(FxCamera *param_1,uint param_2,vec3_t *param_3,vec3_t *param_4)
+undefined8
+_FX_CullBox__YA_NPBUFxCamera__IABTvec3_t__1_Z
+          (uint param_1,uint param_2,ulonglong param_3,ulonglong param_4)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  undefined1 auVar1 [16];
+  undefined8 in_r0;
+  char cVar2;
+  uint uVar3;
+  undefined1 auVar4 [16];
+  undefined1 auVar5 [16];
+  undefined1 auVar6 [16];
+  
+  auVar5._0_8_ = 0;
+  auVar5._8_8_ = param_3 & 0xf;
+  auVar4._0_8_ = 0;
+  auVar4._8_8_ = param_4 & 0xf;
+  auVar6._0_8_ = 0;
+  auVar6._8_8_ = param_3 + 0x10 & 0xf;
+  auVar1._0_8_ = 0;
+  auVar1._8_8_ = param_4 + 0x10 & 0xf;
+  auVar6 = vectorSubtractFloatingPoint
+                     ((*(undefined1 (*) [16])((uint)param_3 & 0xfffffff0) <<
+                       auVar5 * (undefined1  [16])0x8 |
+                      *(undefined1 (*) [16])((uint)(param_3 + 0x10) & 0xfffffff0) >>
+                      ((undefined1  [16])0x10 - auVar6) * (undefined1  [16])0x8) & _g_keepXYZ,
+                      _g_unit);
+  auVar5 = vectorSubtractFloatingPoint
+                     ((*(undefined1 (*) [16])((uint)param_4 & 0xfffffff0) <<
+                       auVar4 * (undefined1  [16])0x8 |
+                      *(undefined1 (*) [16])((uint)(param_4 + 0x10) & 0xfffffff0) >>
+                      ((undefined1  [16])0x10 - auVar1) * (undefined1  [16])0x8) & _g_keepXYZ,
+                      _g_unit);
+  if (((param_1 & 0xf) != 0) &&
+     (cVar2 = Assert_MyHandler(0xffffffff8205d3a0,0x1ff,0,0xffffffff8205d710,0xffffffff8225c6da),
+     cVar2 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  uVar3 = 0;
+  if (param_2 != 0) {
+    do {
+      param_1 = param_1 + 0x10;
+      auVar4 = vectorCompareGreaterThanFloatingPoint
+                         (*(undefined1 (*) [16])(param_1 & 0xfffffff0),_g_zero);
+      auVar4 = vectorConditionalSelect(auVar6,auVar5,auVar4);
+      auVar4 = vectorDotProduct4FloatingPoint(*(undefined1 (*) [16])(param_1 & 0xfffffff0),auVar4);
+      if ((float)(SUB164(auVar4 >> ZEXT116(0x60),8) | SUB164(auVar4 >> ZEXT116(0x60),0)) < 0.0) {
+        return 1;
+      }
+      uVar3 = uVar3 + 1;
+    } while (uVar3 < param_2);
+  }
+  return 0;
 }
 
 
 // 8248FC18  ?FX_AnglesToOrientedAxis@@YAXABTvec3_t@@PBUorientation_t@@QAT1@@Z  (line unknown)
 
-void _FX_AnglesToOrientedAxis__YAXABTvec3_t__PBUorientation_t__QAT1__Z(void)
+void _FX_AnglesToOrientedAxis__YAXABTvec3_t__PBUorientation_t__QAT1__Z
+               (undefined8 param_1,undefined8 param_2,longlong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
+  float *pfVar1;
+  double dVar2;
+  double _X;
+  double dVar3;
+  double dVar4;
+  double dVar5;
+  double dVar6;
+  double dVar7;
+  float local_60;
+  float local_5c;
+  float local_58;
+  
   __savegprlr_29();
+  pfVar1 = (float *)__savefpr_26();
+  dVar6 = (double)pfVar1[1];
+  dVar2 = sin(dVar6);
+  dVar5 = (double)(float)dVar2;
+  dVar2 = cos(dVar6);
+  dVar6 = (double)*pfVar1;
+  dVar7 = (double)(float)dVar2;
+  dVar2 = sin(dVar6);
+  dVar3 = (double)(float)dVar2;
+  dVar2 = cos(dVar6);
+  _X = (double)pfVar1[2];
+  dVar4 = (double)(float)dVar2;
+  dVar2 = sin(_X);
+  dVar6 = (double)(float)dVar2;
+  dVar2 = cos(_X);
+  local_60 = (float)(dVar4 * dVar7);
+  local_5c = (float)(dVar4 * dVar5);
+  local_58 = (float)-dVar3;
+  dVar2 = (double)(float)dVar2;
+  _FX_OrientationDirToWorldDir__YAXPBUorientation_t__ABTvec3_t__AAT2__Z(param_2,&local_60,param_3);
+  local_58 = (float)(dVar6 * dVar4);
+  local_60 = (float)((double)(float)(dVar6 * dVar3) * dVar7 - (double)(float)(dVar2 * dVar5));
+  local_5c = (float)((double)(float)(dVar6 * dVar3) * dVar5 + (double)(float)(dVar2 * dVar7));
+  _FX_OrientationDirToWorldDir__YAXPBUorientation_t__ABTvec3_t__AAT2__Z
+            (param_2,&local_60,param_3 + 0xc);
+  local_58 = (float)(dVar2 * dVar4);
+  local_60 = (float)((double)(float)(dVar2 * dVar3) * dVar7 + (double)(float)(dVar6 * dVar5));
+  local_5c = (float)((double)(float)(dVar2 * dVar3) * dVar5 - (double)(float)(dVar6 * dVar7));
+  _FX_OrientationDirToWorldDir__YAXPBUorientation_t__ABTvec3_t__AAT2__Z
+            (param_2,&local_60,param_3 + 0x18);
+  __restfpr_26();
+  __restgprlr_29();
+  return;
 }
 
 
 // 8248FD30  ?FX_GetElemAxis@@YAXPBUFxElemDef@@HPBUorientation_t@@MQATvec3_t@@@Z  (line unknown)
 
-void _FX_GetElemAxis__YAXPBUFxElemDef__HPBUorientation_t__MQATvec3_t___Z(void)
+void _FX_GetElemAxis__YAXPBUFxElemDef__HPBUorientation_t__MQATvec3_t___Z
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+               undefined8 param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
+  int iVar1;
+  double extraout_f1;
+  double dVar2;
+  double dVar3;
+  double dVar4;
+  double dVar5;
+  double dVar6;
+  float local_60;
+  float local_5c;
+  float local_58;
+  
   __savegprlr_28();
+  iVar1 = __savefpr_28();
+  dVar6 = extraout_f1;
+  dVar2 = (double)_FX_Random__YAMHW4FxRandKey___Z(param_2,0xc);
+  dVar5 = (double)(float)(dVar2 * (double)*(float *)(iVar1 + 100) + (double)*(float *)(iVar1 + 0x60)
+                         );
+  dVar2 = (double)_FX_Random__YAMHW4FxRandKey___Z(param_2,0xd);
+  dVar4 = (double)(float)(dVar2 * (double)*(float *)(iVar1 + 0x6c) +
+                         (double)*(float *)(iVar1 + 0x68));
+  dVar2 = (double)_FX_Random__YAMHW4FxRandKey___Z(param_2,0xe);
+  dVar3 = (double)(float)(dVar2 * (double)*(float *)(iVar1 + 0x74) +
+                         (double)*(float *)(iVar1 + 0x70));
+  dVar2 = (double)_FX_Random__YAMHW4FxRandKey___Z(param_2,3);
+  local_60 = (float)((double)(float)(dVar2 * (double)*(float *)(iVar1 + 0x7c) +
+                                    (double)*(float *)(iVar1 + 0x78)) * dVar6 + dVar5);
+  dVar2 = (double)_FX_Random__YAMHW4FxRandKey___Z(param_2,4);
+  local_5c = (float)((double)(float)(dVar2 * (double)*(float *)(iVar1 + 0x84) +
+                                    (double)*(float *)(iVar1 + 0x80)) * dVar6 + dVar4);
+  dVar2 = (double)_FX_Random__YAMHW4FxRandKey___Z(param_2,5);
+  local_58 = (float)((double)(float)(dVar2 * (double)*(float *)(iVar1 + 0x8c) +
+                                    (double)*(float *)(iVar1 + 0x88)) * dVar6 + dVar3);
+  _FX_AnglesToOrientedAxis__YAXABTvec3_t__PBUorientation_t__QAT1__Z(&local_60,param_3,param_5);
+  __restfpr_28();
+  __restgprlr_28();
+  return;
 }
 
 
@@ -315,10 +949,46 @@ ulonglong _FX_GetElemLifeSpanMsec__YAHHMPBUFxElemDef___Z
 // 8248FEA8  ?FX_GetOriginForTrailElem@@YAXPAUFxEffect@@PBUFxElemDef@@PBUFxSpatialFrame@@HAATvec3_t@@33@Z  (line unknown)
 
 void _FX_GetOriginForTrailElem__YAXPAUFxEffect__PBUFxElemDef__PBUFxSpatialFrame__HAATvec3_t__33_Z
-               (void)
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+               undefined8 param_5,ulonglong param_6,ulonglong param_7)
 
 {
-                    /* WARNING: Subroutine does not return */
+  undefined8 in_r0;
+  char cVar1;
+  undefined4 *puVar2;
+  undefined1 auStack_70 [12];
+  undefined4 local_64;
+  undefined4 local_60;
+  undefined4 local_5c;
+  undefined4 local_58;
+  undefined4 local_54;
+  undefined4 local_50;
+  
   __savegprlr_25();
+  if ((((param_6 & 0xffffffff) == 0) || ((param_7 & 0xffffffff) == 0)) &&
+     (cVar1 = Assert_MyHandler(0xffffffff8205d3a0,0x89,0,0xffffffff8205d7b0,0xffffffff8225c6da),
+     cVar1 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if (((*(uint *)param_2 & 0x1c0) != 0) &&
+     (cVar1 = Assert_MyHandler(0xffffffff8205d3a0,0x8a,0,0xffffffff8205d738,0xffffffff8205d784),
+     cVar1 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  _UnitQuatToAxis__YAXABTvec4_t__QATvec3_t___Z(param_3,auStack_70);
+  puVar2 = (undefined4 *)param_6;
+  *puVar2 = local_64;
+  puVar2[1] = local_60;
+  puVar2[2] = local_5c;
+  puVar2 = (undefined4 *)param_7;
+  *puVar2 = local_58;
+  puVar2[1] = local_54;
+  puVar2[2] = local_50;
+  _FX_GetSpawnOrigin__YAXPBUFxSpatialFrame__PBUFxElemDef__HAATvec3_t___Z
+            (param_3,param_2,param_4,param_5);
+  _FX_OffsetSpawnOrigin__YAXPBUFxSpatialFrame__PBUFxElemDef__HAATvec3_t___Z
+            (param_3,param_2,param_4,param_5);
+  __restgprlr_25();
+  return;
 }
 

@@ -295,7 +295,7 @@ void png_destroy_info_struct(int param_1,int *param_2)
 
 // 827E06B0  png_info_init_3  (line unknown)
 
-void png_info_init_3(int *param_1,uint param_2)
+int * png_info_init_3(int *param_1,uint param_2)
 
 {
   int *piStack00000014;
@@ -303,18 +303,17 @@ void png_info_init_3(int *param_1,uint param_2)
   undefined4 local_10;
   
   local_10 = (void *)*param_1;
-  if (local_10 == (void *)0x0) {
-    return;
+  if (local_10 != (void *)0x0) {
+    piStack00000014 = param_1;
+    uStack0000001c = param_2;
+    if (param_2 < 0xec) {
+      png_destroy_struct(local_10);
+      local_10 = (void *)png_create_struct(2);
+      *piStack00000014 = (int)local_10;
+    }
+    param_1 = memset(local_10,0,0xec);
   }
-  piStack00000014 = param_1;
-  uStack0000001c = param_2;
-  if (param_2 < 0xec) {
-    png_destroy_struct(local_10);
-    local_10 = (void *)png_create_struct(2);
-    *piStack00000014 = (int)local_10;
-  }
-                    /* WARNING: Subroutine does not return */
-  memset(local_10,0,0xec);
+  return param_1;
 }
 
 

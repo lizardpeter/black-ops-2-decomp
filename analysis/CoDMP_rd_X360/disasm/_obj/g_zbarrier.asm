@@ -289,7 +289,7 @@ LAB_8264de6c:
   8264DE74  7D8803A6             mtspr LR,r12
   8264DE78  4E800020             blr
 
-; 8264DE80  ZBarrier_PumpAnimation  (line unknown)
+; 8264DE80  ?ZBarrier_PumpAnimation@@YAXPAUgentity_t@@H@Z  (line unknown)
   8264DE80  7D8802A6             mfspr r12,LR
   8264DE84  9181FFF8             stw r12,-0x8(r1)
   8264DE88  9421FF50             stwu r1,-0xb0(r1)
@@ -483,8 +483,63 @@ LAB_8264e154:
   8264E168  90C1005C             stw r6,0x5c(r1)
 LAB_8264e16c:
   8264E16C  48343955             bl 0x82991ac0
+  8264E170  80A10084             lwz r5,0x84(r1)
+  8264E174  80850054             lwz r4,0x54(r5)
+  8264E178  5483103A             rlwinm r3,r4,0x2,0x0,0x1d
+  8264E17C  3D608402             lis r11,-0x7bfe
+  8264E180  394B1800             addi r10,r11,0x1800
+  8264E184  3D2A0001             addis r9,r10,0x1
+  8264E188  39099BF0             subi r8,r9,0x6410
+  8264E18C  7CE8182E             lwzx r7,r8,r3
+  8264E190  80C70004             lwz r6,0x4(r7)
+  8264E194  90C10050             stw r6,0x50(r1)
+  8264E198  38A00000             li r5,0x0
+  8264E19C  90A10058             stw r5,0x58(r1)
+  8264E1A0  48000010             b 0x8264e1b0
+LAB_8264e1a4:
+  8264E1A4  80810058             lwz r4,0x58(r1)
+  8264E1A8  38640001             addi r3,r4,0x1
+  8264E1AC  90610058             stw r3,0x58(r1)
+LAB_8264e1b0:
+  8264E1B0  81610050             lwz r11,0x50(r1)
+  8264E1B4  81410058             lwz r10,0x58(r1)
+  8264E1B8  812B0034             lwz r9,0x34(r11)
+  8264E1BC  7F0A4800             cmpw cr6,r10,r9
+  8264E1C0  4098004C             bge cr6,0x8264e20c
+  8264E1C4  81010084             lwz r8,0x84(r1)
+  8264E1C8  38E8022C             addi r7,r8,0x22c
+  8264E1CC  80C10058             lwz r6,0x58(r1)
+  8264E1D0  54C51838             rlwinm r5,r6,0x3,0x0,0x1c
+  8264E1D4  7C8728AE             lbzx r4,r7,r5
+  8264E1D8  90810060             stw r4,0x60(r1)
+  8264E1DC  80610060             lwz r3,0x60(r1)
+  8264E1E0  2B030001             cmplwi cr6,r3,0x1
+  8264E1E4  419A0018             beq cr6,0x8264e1fc
+  8264E1E8  81610060             lwz r11,0x60(r1)
+  8264E1EC  2B0B0003             cmplwi cr6,r11,0x3
+  8264E1F0  419A000C             beq cr6,0x8264e1fc
+  8264E1F4  48000014             b 0x8264e208
+LAB_8264e1fc:
+  8264E1FC  80810058             lwz r4,0x58(r1)
+  8264E200  80610084             lwz r3,0x84(r1)
+  8264E204  4BFFFC7D             bl 0x8264de80
+LAB_8264e208:
+  8264E208  4BFFFF9C             b 0x8264e1a4
+LAB_8264e20c:
+  8264E20C  3D408402             lis r10,-0x7bfe
+  8264E210  392A1800             addi r9,r10,0x1800
+  8264E214  81090798             lwz r8,0x798(r9)
+  8264E218  38E80032             addi r7,r8,0x32
+  8264E21C  80C10084             lwz r6,0x84(r1)
+  8264E220  90E601A4             stw r7,0x1a4(r6)
+  8264E224  4834395D             bl 0x82991b80
+  8264E228  489FFD29             bl 0x8304df50
+  8264E22C  38210070             addi r1,r1,0x70
+  8264E230  8181FFF8             lwz r12,-0x8(r1)
+  8264E234  7D8803A6             mtspr LR,r12
+  8264E238  4E800020             blr
 
-; 8264E240  G_ZBarrier_FinishSpawningAll  (line unknown)
+; 8264E240  ?G_ZBarrier_FinishSpawningAll@@YAXXZ  (line unknown)
   8264E240  7D8802A6             mfspr r12,LR
   8264E244  9181FFF8             stw r12,-0x8(r1)
   8264E248  9421FF90             stwu r1,-0x70(r1)

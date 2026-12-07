@@ -29,6 +29,20 @@ void recon_dcblock(int param_1)
 }
 
 
+// 8294B420  vp8_inverse_transform_b  (line unknown)
+
+void vp8_inverse_transform_b(undefined8 param_1,int param_2)
+
+{
+  if (1 < *(int *)(param_2 + 0x2c)) {
+    vp8_short_idct4x4llm_c();
+    return;
+  }
+  vp8_short_idct4x4llm_1_c(*(undefined4 *)(param_2 + 4),*(undefined4 *)(param_2 + 0xc));
+  return;
+}
+
+
 // 8294B440  vp8_inverse_transform_mby  (line unknown)
 
 void vp8_inverse_transform_mby(undefined8 param_1,int param_2)
@@ -51,6 +65,77 @@ void vp8_inverse_transform_mby(undefined8 param_1,int param_2)
     lVar1 = lVar1 + -1;
     puVar2 = puVar2 + 0xd;
   } while (lVar1 != 0);
+  return;
+}
+
+
+// 8294B4C0  vp8_inverse_transform_mbuv  (line unknown)
+
+void vp8_inverse_transform_mbuv(undefined8 param_1,int param_2)
+
+{
+  longlong lVar1;
+  undefined4 *puVar2;
+  
+  puVar2 = (undefined4 *)(param_2 + 0xe48);
+  lVar1 = 8;
+  do {
+    if ((int)puVar2[8] < 2) {
+      vp8_short_idct4x4llm_1_c(puVar2[-2],*puVar2,0x10);
+    }
+    else {
+      vp8_short_idct4x4llm_c();
+    }
+    lVar1 = lVar1 + -1;
+    puVar2 = puVar2 + 0xd;
+  } while (lVar1 != 0);
+  return;
+}
+
+
+// 8294B528  vp8_inverse_transform_mb  (line unknown)
+
+void vp8_inverse_transform_mb(undefined8 param_1,longlong param_2)
+
+{
+  int iVar1;
+  undefined4 *puVar2;
+  longlong lVar3;
+  longlong lVar4;
+  
+  __savegprlr_29();
+  iVar1 = (int)param_2;
+  if ((**(int **)(iVar1 + 0x1088) != 4) && (**(int **)(iVar1 + 0x1088) != 9)) {
+    vp8_short_inv_walsh4x4_c(*(undefined4 *)(iVar1 + 0xfe0),*(undefined4 *)(iVar1 + 0xfe8));
+    recon_dcblock(param_2);
+  }
+  lVar4 = param_2 + 0xb08;
+  lVar3 = 0x10;
+  do {
+    puVar2 = (undefined4 *)lVar4;
+    if ((int)puVar2[8] < 2) {
+      vp8_short_idct4x4llm_1_c(puVar2[-2],*puVar2,0x20);
+    }
+    else {
+      vp8_short_idct4x4llm_c();
+    }
+    lVar3 = lVar3 + -1;
+    lVar4 = lVar4 + 0x34;
+  } while (lVar3 != 0);
+  param_2 = param_2 + 0xe48;
+  lVar3 = 8;
+  do {
+    puVar2 = (undefined4 *)param_2;
+    if ((int)puVar2[8] < 2) {
+      vp8_short_idct4x4llm_1_c(puVar2[-2],*puVar2,0x10);
+    }
+    else {
+      vp8_short_idct4x4llm_c();
+    }
+    lVar3 = lVar3 + -1;
+    param_2 = param_2 + 0x34;
+  } while (lVar3 != 0);
+  __restgprlr_29();
   return;
 }
 

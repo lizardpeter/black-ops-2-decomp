@@ -2,7 +2,7 @@
 
 // 82C14A00  ??0bdMatchMakingInfo@@QAA@XZ  (line unknown)
 
-void __0bdMatchMakingInfo__QAA_XZ(undefined4 *param_1)
+undefined4 * __0bdMatchMakingInfo__QAA_XZ(undefined4 *param_1)
 
 {
   __0bdTaskResult__QAA_XZ();
@@ -11,8 +11,8 @@ void __0bdMatchMakingInfo__QAA_XZ(undefined4 *param_1)
   param_1[0x44] = 0;
   param_1[0x45] = 0;
   param_1[0x46] = 0;
-                    /* WARNING: Subroutine does not return */
   memset(param_1 + 3,0,0xff);
+  return param_1;
 }
 
 
@@ -67,11 +67,26 @@ bdMatchMakingInfo::_scalar_deleting_destructor_(bdMatchMakingInfo *this,uint par
 
 // 82C14B38  ?setHostAddr@bdMatchMakingInfo@@QAAXV?$bdReference@VbdCommonAddr@@@@@Z  (line unknown)
 
-void _setHostAddr_bdMatchMakingInfo__QAAXV__bdReference_VbdCommonAddr_____Z(void)
+void _setHostAddr_bdMatchMakingInfo__QAAXV__bdReference_VbdCommonAddr_____Z
+               (undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  int iVar1;
+  undefined4 uVar2;
+  
+  iVar1 = __savegprlr_29();
+  if (*(int *)param_2 == 0) {
+    memset((void *)(iVar1 + 0xc),0,0xff);
+    uVar2 = 0;
+  }
+  else {
+    _serialize_bdCommonAddr__QBAXQAE_Z(*(int *)param_2,iVar1 + 0xc);
+    uVar2 = 0x2a;
+  }
+  *(undefined4 *)(iVar1 + 0x10c) = uVar2;
+  __1__bdReference_VbdCommonAddr____QAA_XZ(param_2);
+  __restgprlr_29();
+  return;
 }
 
 
@@ -87,16 +102,51 @@ void __unwind_71773(void)
 }
 
 
-// 82C14BD0  getHostAddrAsCommonAddr  (line unknown)
+// 82C14BD0  ?getHostAddrAsCommonAddr@bdMatchMakingInfo@@QBA?AV?$bdReference@VbdCommonAddr@@@@V2@@Z  (line unknown)
 
-/* public: class bdReference<class bdCommonAddr> __cdecl
-   bdMatchMakingInfo::getHostAddrAsCommonAddr(class bdReference<class bdCommonAddr>)const  */
-
-void __thiscall bdMatchMakingInfo::getHostAddrAsCommonAddr(void)
+void _getHostAddrAsCommonAddr_bdMatchMakingInfo__QBA_AV__bdReference_VbdCommonAddr____V2__Z
+               (undefined8 param_1,longlong param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  uint uVar1;
+  undefined4 *puVar3;
+  int iVar4;
+  undefined8 uVar2;
+  longlong lVar5;
+  uint *puVar6;
+  char in_RESERVE;
+  byte bVar7;
+  undefined1 local_3c [60];
+  
+  puVar3 = (undefined4 *)__savegprlr_27();
+  *puVar3 = 0;
+  if (*(int *)((int)param_2 + 0x10c) == 0x2a) {
+    iVar4 = _allocate_bdMemory__SAPAXI_Z(0x3c);
+    bVar7 = (iVar4 == 0) << 1;
+    if (iVar4 == 0) {
+      uVar2 = 0;
+    }
+    else {
+      uVar2 = __0bdCommonAddr__QAA_XZ();
+    }
+    __4__bdReference_VbdCommonAddr____QAAXPAVbdCommonAddr___Z(puVar3,uVar2);
+    if ((ulonglong)*(uint *)param_3 != 0) {
+      lVar5 = (ulonglong)*(uint *)param_3 + 4;
+      do {
+        puVar6 = (uint *)lVar5;
+        if (in_RESERVE != '\0') {
+          uVar1 = storeWordConditionalIndexed((ulonglong)*puVar6 + 1,0,lVar5);
+          *puVar6 = uVar1;
+          bVar7 = 2;
+        }
+      } while (!(bool)(bVar7 >> 1 & 1));
+    }
+    _deserialize_bdCommonAddr__QAA_NV__bdReference_VbdCommonAddr____QBE_Z
+              (*puVar3,local_3c,param_2 + 0xc);
+  }
+  __1__bdReference_VbdCommonAddr____QAA_XZ(param_3);
+  __restgprlr_27(puVar3);
+  return;
 }
 
 
@@ -141,11 +191,63 @@ void __unwind_71816(void)
 
 // 82C14D30  ?deserialize@bdMatchMakingInfo@@UAA_NV?$bdReference@VbdByteBuffer@@@@@Z  (line unknown)
 
-void _deserialize_bdMatchMakingInfo__UAA_NV__bdReference_VbdByteBuffer_____Z(void)
+void _deserialize_bdMatchMakingInfo__UAA_NV__bdReference_VbdByteBuffer_____Z
+               (undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  bool bVar1;
+  int iVar2;
+  char cVar3;
+  undefined4 *puVar4;
+  undefined8 uVar5;
+  undefined1 local_40 [4];
+  undefined1 local_3c [4];
+  undefined1 local_38 [56];
+  
+  iVar2 = __savegprlr_28();
+  puVar4 = (undefined4 *)param_2;
+  cVar3 = _readBlob_bdByteBuffer__QAA_NQAEAAI_Z(*puVar4,iVar2 + 0xc,local_40);
+  *(undefined4 *)(iVar2 + 0x10c) = 0xff;
+  if (cVar3 == '\0') {
+LAB_82c14d9c:
+    bVar1 = false;
+  }
+  else {
+    cVar3 = _readBlob_bdByteBuffer__QAA_NQAEAAI_Z(*puVar4,iVar2 + 4,local_40);
+    bVar1 = true;
+    if (cVar3 == '\0') goto LAB_82c14d9c;
+  }
+  if (bVar1) {
+    cVar3 = _readUInt32_bdByteBuffer__QAA_NAAI_Z(*puVar4,local_38);
+    bVar1 = true;
+    if (cVar3 == '\0') goto LAB_82c14dc4;
+  }
+  else {
+LAB_82c14dc4:
+    bVar1 = false;
+  }
+  *(undefined4 *)(iVar2 + 0x118) = 0;
+  if (bVar1) {
+    cVar3 = _readUInt32_bdByteBuffer__QAA_NAAI_Z(*puVar4,local_3c);
+    bVar1 = true;
+    if (cVar3 == '\0') goto LAB_82c14df4;
+  }
+  else {
+LAB_82c14df4:
+    bVar1 = false;
+  }
+  *(undefined4 *)(iVar2 + 0x110) = 0;
+  if (bVar1) {
+    cVar3 = _readUInt32_bdByteBuffer__QAA_NAAI_Z(*puVar4,local_3c);
+    uVar5 = 1;
+    if (cVar3 != '\0') goto LAB_82c14e24;
+  }
+  uVar5 = 0;
+LAB_82c14e24:
+  *(undefined4 *)(iVar2 + 0x114) = 0;
+  __1__bdReference_VbdByteBuffer____QAA_XZ(param_2);
+  __restgprlr_28(uVar5);
+  return;
 }
 
 

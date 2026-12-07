@@ -178,19 +178,17 @@ void _DB_GetMemoryBudgets__YAXPAI00_Z(int *param_1,int *param_2,undefined4 *para
 }
 
 
-// 825A3598  DB_GetLevelUsage  (line unknown)
-// global DAT_83876ce0 83876ce0 HighGlobal int (4)
-// global DAT_83876ce4 83876ce4 HighGlobal int (4)
-// global DAT_83876ce8 83876ce8 HighGlobal int (4)
-// global DAT_83876ccc 83876ccc HighGlobal int (4)
+// 825A3598  ?DB_GetLevelUsage@@YAIXZ  (line unknown)
+// global DAT_83876ce0 83876ce0 HighGlobal uint (4)
+// global DAT_83876ce4 83876ce4 HighGlobal uint (4)
+// global DAT_83876ce8 83876ce8 HighGlobal uint (4)
+// global DAT_83876ccc 83876ccc HighGlobal uint (4)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* unsigned int __cdecl DB_GetLevelUsage(void) */
-
-uint DB_GetLevelUsage(void)
+longlong _DB_GetLevelUsage__YAIXZ(void)
 
 {
-  return DAT_83876ce0 + DAT_83876ce4 + DAT_83876ce8 + DAT_83876ccc;
+  return (ulonglong)DAT_83876ce0 + (ulonglong)DAT_83876ce4 + (ulonglong)DAT_83876ce8 +
+         (ulonglong)DAT_83876ccc;
 }
 
 
@@ -206,39 +204,34 @@ longlong _DB_GetCommonUsage__YAIXZ(void)
 }
 
 
-// 825A3600  DB_GetWeaponUsage  (line unknown)
-// global DAT_83876cec 83876cec HighGlobal int (4)
-// global DAT_83876cf0 83876cf0 HighGlobal int (4)
-// global DAT_83876cf4 83876cf4 HighGlobal int (4)
+// 825A3600  ?DB_GetWeaponUsage@@YAIXZ  (line unknown)
+// global DAT_83876cec 83876cec HighGlobal uint (4)
+// global DAT_83876cf0 83876cf0 HighGlobal uint (4)
+// global DAT_83876cf4 83876cf4 HighGlobal uint (4)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* unsigned int __cdecl DB_GetWeaponUsage(void) */
-
-uint DB_GetWeaponUsage(void)
+longlong _DB_GetWeaponUsage__YAIXZ(void)
 
 {
-  return DAT_83876cec + DAT_83876cf0 + DAT_83876cf4;
+  return (ulonglong)DAT_83876cec + (ulonglong)DAT_83876cf0 + (ulonglong)DAT_83876cf4;
 }
 
 
-// 825A3630  DB_GetLevelFree  (line unknown)
+// 825A3630  ?DB_GetLevelFree@@YAHXZ  (line unknown)
 
 /* WARNING: Type propagation algorithm not settling */
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* int __cdecl DB_GetLevelFree(void) */
 
-int DB_GetLevelFree(void)
+longlong _DB_GetLevelFree__YAHXZ(void)
 
 {
-  uint uVar1;
-  int local_20 [8];
+  longlong lVar1;
+  uint local_20 [8];
   
   local_20[0] = 0;
   local_20[1] = 0;
   local_20[2] = 0;
   _DB_GetMemoryBudgets__YAXPAI00_Z(local_20 + 1,local_20,local_20 + 2);
-  uVar1 = DB_GetLevelUsage();
-  return local_20[0] - uVar1;
+  lVar1 = _DB_GetLevelUsage__YAIXZ();
+  return (ulonglong)local_20[0] - lVar1;
 }
 
 
@@ -262,27 +255,21 @@ longlong _DB_GetCommonFree__YAHXZ(void)
 }
 
 
-// 825A36D0  DB_GetFactionFree  (line unknown)
-// global DAT_83876cdc 83876cdc HighGlobal int (4)
+// 825A36D0  ?DB_GetFactionFree@@YAHXZ  (line unknown)
+// global DAT_83876cdc 83876cdc HighGlobal uint (4)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* int __cdecl DB_GetFactionFree(void) */
-
-int DB_GetFactionFree(void)
+longlong _DB_GetFactionFree__YAHXZ(void)
 
 {
-  return 0xa00000 - DAT_83876cdc;
+  return 0xa00000 - (ulonglong)DAT_83876cdc;
 }
 
 
-// 825A36E8  DB_CheckMemoryUsage  (line unknown)
+// 825A36E8  ?DB_CheckMemoryUsage@@YAXXZ  (line unknown)
 // global DAT_83876ccc 83876ccc HighGlobal undefined4 (4)
 // global DAT_83876cdc 83876cdc HighGlobal uint (4)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* void __cdecl DB_CheckMemoryUsage(void) */
-
-void DB_CheckMemoryUsage(void)
+void _DB_CheckMemoryUsage__YAXXZ(void)
 
 {
   char cVar1;
@@ -314,9 +301,9 @@ void DB_CheckMemoryUsage(void)
   local_74 = 0;
   DAT_83876ccc = 0;
   _DB_GetMemoryBudgets__YAXPAI00_Z(&local_78,&local_80,&local_64);
-  local_68 = DB_GetLevelUsage();
+  local_68 = _DB_GetLevelUsage__YAIXZ();
   local_7c = _DB_GetCommonUsage__YAIXZ();
-  local_74 = DB_GetWeaponUsage();
+  local_74 = _DB_GetWeaponUsage__YAIXZ();
   if (local_64 < local_74) {
     local_60 = (ulonglong)local_74;
     local_58 = (ulonglong)local_64;

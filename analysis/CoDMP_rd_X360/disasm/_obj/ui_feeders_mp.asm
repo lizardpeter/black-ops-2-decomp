@@ -195,7 +195,7 @@ LAB_828e2ce0:
   828E2CEC  7D8803A6             mtspr LR,r12
   828E2CF0  4E800020             blr
 
-; 828E2CF8  UI_FeederItemText_Maps  (line unknown)
+; 828E2CF8  ?UI_FeederItemText_Maps@@YAPBDW4ControllerIndex_t@@PAUitemDef_s@@HHPAPAUMaterial@@@Z  (line unknown)
   828E2CF8  7D8802A6             mfspr r12,LR
   828E2CFC  9181FFF8             stw r12,-0x8(r1)
   828E2D00  9421FF90             stwu r1,-0x70(r1)

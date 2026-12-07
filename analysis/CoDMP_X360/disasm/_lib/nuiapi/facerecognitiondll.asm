@@ -11,10 +11,109 @@
 ; 82AC1CD0  ?ExtractRepresentation@CFaceRepresentor@Identity@@UAAJPBEHHPAVFace@2@PAK@Z  (line unknown)
   82AC1CD0  7D8802A6             mfspr r12,LR
   82AC1CD4  4823ED61             bl 0x82d00a34
+  82AC1CD8  9421FF80             stwu r1,-0x80(r1)
+  82AC1CDC  80630004             lwz r3,0x4(r3)
+  82AC1CE0  7C9E2378             or r30,r4,r4
+  82AC1CE4  7CBD2B78             or r29,r5,r5
+  82AC1CE8  7CDC3378             or r28,r6,r6
+  82AC1CEC  7CFF3B78             or r31,r7,r7
+  82AC1CF0  7D1B4378             or r27,r8,r8
+  82AC1CF4  2B030000             cmplwi cr6,r3,0x0
+  82AC1CF8  419A007C             beq cr6,0x82ac1d74
+  82AC1CFC  48008A75             bl 0x82aca770
+  82AC1D00  2C030000             cmpwi r3,0x0
+  82AC1D04  40820078             bne 0x82ac1d7c
+  82AC1D08  C01F0014             lfs f0,0x14(r31)
+  82AC1D0C  3D608219             lis r11,-0x7de7
+  82AC1D10  C1BF001C             lfs f13,0x1c(r31)
+  82AC1D14  EDA06828             fsubs f13,f0,f13
+  82AC1D18  C01F0010             lfs f0,0x10(r31)
+  82AC1D1C  C19F0018             lfs f12,0x18(r31)
+  82AC1D20  ED806028             fsubs f12,f0,f12
+  82AC1D24  C17F0014             lfs f11,0x14(r31)
+  82AC1D28  C00BB530             lfs f0,-0x4ad0(r11)
+  82AC1D2C  EDAD0372             fmuls f13,f13,f13
+  82AC1D30  EDAC6B3A             fmadds f13,f12,f12,f13
+  82AC1D34  EDA0682C             fsqrts f13,f13
+  82AC1D38  EC0D0032             fmuls f0,f13,f0
+  82AC1D3C  FF005800             fcmpu cr6,f0,f11
+  82AC1D40  41990028             bgt cr6,0x82ac1d68
+  82AC1D44  C1BF001C             lfs f13,0x1c(r31)
+  82AC1D48  FF006800             fcmpu cr6,f0,f13
+  82AC1D4C  4199001C             bgt cr6,0x82ac1d68
+  82AC1D50  7FE6FB78             or r6,r31,r31
+  82AC1D54  7F85E378             or r5,r28,r28
+  82AC1D58  7FA4EB78             or r4,r29,r29
+  82AC1D5C  7FC3F378             or r3,r30,r30
+  82AC1D60  480088D9             bl 0x82aca638
+  82AC1D64  48000018             b 0x82ac1d7c
+LAB_82ac1d68:
+  82AC1D68  817B0000             lwz r11,0x0(r27)
+  82AC1D6C  616B0200             ori r11,r11,0x200
+  82AC1D70  917B0000             stw r11,0x0(r27)
+LAB_82ac1d74:
+  82AC1D74  3C608000             lis r3,-0x8000
+  82AC1D78  60634005             ori r3,r3,0x4005
+LAB_82ac1d7c:
+  82AC1D7C  38210080             addi r1,r1,0x80
+  82AC1D80  4823ED04             b 0x82d00a84
 
 ; 82AC1D88  ??_EFacePipelineDetect@Identity@@QAAPAXI@Z  (line unknown)
   82AC1D88  7D8802A6             mfspr r12,LR
   82AC1D8C  4823ECAD             bl 0x82d00a38
+  82AC1D90  9421FF80             stwu r1,-0x80(r1)
+  82AC1D94  7C7F1B78             or r31,r3,r3
+  82AC1D98  7C9C2378             or r28,r4,r4
+  82AC1D9C  548B07BD             rlwinm. r11,r4,0x0,0x1e,0x1e
+  82AC1DA0  41820068             beq 0x82ac1e08
+  82AC1DA4  8143FFFC             lwz r10,-0x4(r3)
+  82AC1DA8  3BA3FFFC             subi r29,r3,0x4
+  82AC1DAC  554B103A             rlwinm r11,r10,0x2,0x0,0x1d
+  82AC1DB0  37CAFFFF             subic. r30,r10,0x1
+  82AC1DB4  7FEBFA14             add r31,r11,r31
+  82AC1DB8  41800018             blt 0x82ac1dd0
+LAB_82ac1dbc:
+  82AC1DBC  3BFFFFFC             subi r31,r31,0x4
+  82AC1DC0  7FE3FB78             or r3,r31,r31
+  82AC1DC4  480087ED             bl 0x82aca5b0
+  82AC1DC8  37DEFFFF             subic. r30,r30,0x1
+  82AC1DCC  4080FFF0             bge 0x82ac1dbc
+LAB_82ac1dd0:
+  82AC1DD0  578B07FF             rlwinm. r11,r28,0x0,0x1f,0x1f
+  82AC1DD4  4182002C             beq 0x82ac1e00
+  82AC1DD8  2B1D0000             cmplwi cr6,r29,0x0
+  82AC1DDC  419A0024             beq cr6,0x82ac1e00
+  82AC1DE0  3D6084EF             lis r11,-0x7b11
+  82AC1DE4  3D400008             lis r10,0x8
+  82AC1DE8  7FA5EB78             or r5,r29,r29
+  82AC1DEC  614AF6B4             ori r10,r10,0xf6b4
+  82AC1DF0  38800000             li r4,0x0
+  82AC1DF4  816B4A14             lwz r11,0x4a14(r11)
+  82AC1DF8  7C6B502E             lwzx r3,r11,r10
+  82AC1DFC  480A9B7D             bl 0x82b6b978
+LAB_82ac1e00:
+  82AC1E00  7FA3EB78             or r3,r29,r29
+  82AC1E04  48000040             b 0x82ac1e44
+LAB_82ac1e08:
+  82AC1E08  7FE3FB78             or r3,r31,r31
+  82AC1E0C  480087A5             bl 0x82aca5b0
+  82AC1E10  578B07FF             rlwinm. r11,r28,0x0,0x1f,0x1f
+  82AC1E14  4182002C             beq 0x82ac1e40
+  82AC1E18  2B1F0000             cmplwi cr6,r31,0x0
+  82AC1E1C  419A0024             beq cr6,0x82ac1e40
+  82AC1E20  3D6084EF             lis r11,-0x7b11
+  82AC1E24  3D400008             lis r10,0x8
+  82AC1E28  7FE5FB78             or r5,r31,r31
+  82AC1E2C  614AF6B4             ori r10,r10,0xf6b4
+  82AC1E30  38800000             li r4,0x0
+  82AC1E34  816B4A14             lwz r11,0x4a14(r11)
+  82AC1E38  7C6B502E             lwzx r3,r11,r10
+  82AC1E3C  480A9B3D             bl 0x82b6b978
+LAB_82ac1e40:
+  82AC1E40  7FE3FB78             or r3,r31,r31
+LAB_82ac1e44:
+  82AC1E44  38210080             addi r1,r1,0x80
+  82AC1E48  4823EC40             b 0x82d00a88
 
 ; 82AC1E50  ??_GFacePipelineDetect@Identity@@QAAPAXI@Z  (line unknown)
   82AC1E50  7D8802A6             mfspr r12,LR
@@ -49,6 +148,59 @@ LAB_82ac1ea0:
 ; 82AC1EC0  ??_EFacePipelineDetectParts@Identity@@QAAPAXI@Z  (line unknown)
   82AC1EC0  7D8802A6             mfspr r12,LR
   82AC1EC4  4823EB75             bl 0x82d00a38
+  82AC1EC8  9421FF80             stwu r1,-0x80(r1)
+  82AC1ECC  7C7F1B78             or r31,r3,r3
+  82AC1ED0  7C9C2378             or r28,r4,r4
+  82AC1ED4  548B07BD             rlwinm. r11,r4,0x0,0x1e,0x1e
+  82AC1ED8  41820068             beq 0x82ac1f40
+  82AC1EDC  8143FFFC             lwz r10,-0x4(r3)
+  82AC1EE0  3BA3FFFC             subi r29,r3,0x4
+  82AC1EE4  554B103A             rlwinm r11,r10,0x2,0x0,0x1d
+  82AC1EE8  37CAFFFF             subic. r30,r10,0x1
+  82AC1EEC  7FEBFA14             add r31,r11,r31
+  82AC1EF0  41800018             blt 0x82ac1f08
+LAB_82ac1ef4:
+  82AC1EF4  3BFFFFFC             subi r31,r31,0x4
+  82AC1EF8  7FE3FB78             or r3,r31,r31
+  82AC1EFC  480088DD             bl 0x82aca7d8
+  82AC1F00  37DEFFFF             subic. r30,r30,0x1
+  82AC1F04  4080FFF0             bge 0x82ac1ef4
+LAB_82ac1f08:
+  82AC1F08  578B07FF             rlwinm. r11,r28,0x0,0x1f,0x1f
+  82AC1F0C  4182002C             beq 0x82ac1f38
+  82AC1F10  2B1D0000             cmplwi cr6,r29,0x0
+  82AC1F14  419A0024             beq cr6,0x82ac1f38
+  82AC1F18  3D6084EF             lis r11,-0x7b11
+  82AC1F1C  3D400008             lis r10,0x8
+  82AC1F20  7FA5EB78             or r5,r29,r29
+  82AC1F24  614AF6B4             ori r10,r10,0xf6b4
+  82AC1F28  38800000             li r4,0x0
+  82AC1F2C  816B4A14             lwz r11,0x4a14(r11)
+  82AC1F30  7C6B502E             lwzx r3,r11,r10
+  82AC1F34  480A9A45             bl 0x82b6b978
+LAB_82ac1f38:
+  82AC1F38  7FA3EB78             or r3,r29,r29
+  82AC1F3C  48000040             b 0x82ac1f7c
+LAB_82ac1f40:
+  82AC1F40  7FE3FB78             or r3,r31,r31
+  82AC1F44  48008895             bl 0x82aca7d8
+  82AC1F48  578B07FF             rlwinm. r11,r28,0x0,0x1f,0x1f
+  82AC1F4C  4182002C             beq 0x82ac1f78
+  82AC1F50  2B1F0000             cmplwi cr6,r31,0x0
+  82AC1F54  419A0024             beq cr6,0x82ac1f78
+  82AC1F58  3D6084EF             lis r11,-0x7b11
+  82AC1F5C  3D400008             lis r10,0x8
+  82AC1F60  7FE5FB78             or r5,r31,r31
+  82AC1F64  614AF6B4             ori r10,r10,0xf6b4
+  82AC1F68  38800000             li r4,0x0
+  82AC1F6C  816B4A14             lwz r11,0x4a14(r11)
+  82AC1F70  7C6B502E             lwzx r3,r11,r10
+  82AC1F74  480A9A05             bl 0x82b6b978
+LAB_82ac1f78:
+  82AC1F78  7FE3FB78             or r3,r31,r31
+LAB_82ac1f7c:
+  82AC1F7C  38210080             addi r1,r1,0x80
+  82AC1F80  4823EB08             b 0x82d00a88
 
 ; 82AC1F88  ??_GFacePipelineDetectParts@Identity@@QAAPAXI@Z  (line unknown)
   82AC1F88  7D8802A6             mfspr r12,LR
@@ -80,7 +232,7 @@ LAB_82ac1fd8:
   82AC1FEC  EBE1FFF0             ld r31,-0x10(r1)
   82AC1FF0  4E800020             blr
 
-; 82AC1FF8  CreateDetectorInstance  (line unknown)
+; 82AC1FF8  ?CreateDetectorInstance@Identity@@YAPAVIFaceDetector@1@XZ  (line unknown)
   82AC1FF8  7D8802A6             mfspr r12,LR
   82AC1FFC  9181FFF8             stw r12,-0x8(r1)
   82AC2000  9421FFA0             stwu r1,-0x60(r1)
@@ -109,7 +261,7 @@ LAB_82ac204c:
   82AC2054  7D8803A6             mtspr LR,r12
   82AC2058  4E800020             blr
 
-; 82AC2060  CreateRepresentorInstance  (line unknown)
+; 82AC2060  ?CreateRepresentorInstance@Identity@@YAPAVIFaceRepresentor@1@XZ  (line unknown)
   82AC2060  7D8802A6             mfspr r12,LR
   82AC2064  9181FFF8             stw r12,-0x8(r1)
   82AC2068  9421FFA0             stwu r1,-0x60(r1)

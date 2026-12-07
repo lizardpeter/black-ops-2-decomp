@@ -2,21 +2,91 @@
 
 // 83071D08  ?EstablishConformanceInfo@CConformanceList@@QAAJKK_KKPAUSCHEMA_CONFORMANCE_INFO@@PAE@Z  (line unknown)
 
-void _EstablishConformanceInfo_CConformanceList__QAAJKK_KKPAUSCHEMA_CONFORMANCE_INFO__PAE_Z(void)
+void _EstablishConformanceInfo_CConformanceList__QAAJKK_KKPAUSCHEMA_CONFORMANCE_INFO__PAE_Z
+               (undefined8 param_1,ulonglong param_2,ulonglong param_3,ulonglong param_4,
+               ulonglong param_5,ulonglong param_6,uint param_7)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_25();
+  uint *puVar1;
+  int iVar2;
+  undefined8 in_r0;
+  int iVar4;
+  undefined8 uVar3;
+  ulonglong uVar5;
+  
+  iVar4 = __savegprlr_25();
+  if (((param_2 & 0xffffffff) < 0x40) && ((param_3 & 0xffffffff) < 4)) {
+    iVar2 = (int)param_2 * 0x10;
+    puVar1 = (uint *)(iVar2 + iVar4);
+    if ((*(uint *)(iVar2 + iVar4) & 0x40000000) == 0) {
+      if ((param_6 & 0xffffffff) != 0) {
+        if ((param_3 & 0xffffffff) != (ulonglong)(*(byte *)param_6 >> 6)) {
+          trapWord(0x1f,in_r0,0x19);
+        }
+        if ((((byte *)param_6)[1] & 1) != 0) {
+          uVar5 = param_3 & 0xffffffff;
+          trapDoubleWordImmediate(6,uVar5,0);
+          if (param_4 != (param_4 / uVar5) * uVar5) {
+            trapWord(0x1f,in_r0,0x19);
+          }
+          uVar5 = 1L << (param_3 & 0x7f);
+          param_4 = param_4 / uVar5;
+          trapDoubleWordImmediate(6,uVar5,0);
+        }
+      }
+      if (((int)param_5 != -1) && ((param_5 & 0xffffffff) < param_4)) {
+        trapWord(0x1f,in_r0,0x19);
+      }
+      puVar1[1] = param_7;
+      *(ulonglong *)(puVar1 + 2) = param_4;
+      *puVar1 = (uint)param_3 & 3 | 0x80000000;
+      uVar3 = 0;
+    }
+    else {
+      trapWord(0x1f,in_r0,0x19);
+      uVar3 = 0xffffffff80004005;
+    }
+  }
+  else {
+    trapWord(0x1f,in_r0,0x19);
+    uVar3 = 0xffffffff80070057;
+  }
+  __restgprlr_25(uVar3);
+  return;
 }
 
 
 // 83071E10  ?AcquireConformanceInfo@CConformanceList@@QAAJKPAPAVCConformanceInfo@@@Z  (line unknown)
 
-void _AcquireConformanceInfo_CConformanceList__QAAJKPAPAVCConformanceInfo___Z(void)
+void _AcquireConformanceInfo_CConformanceList__QAAJKPAPAVCConformanceInfo___Z
+               (undefined8 param_1,ulonglong param_2,undefined4 *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  uint uVar1;
+  undefined8 in_r0;
+  int iVar3;
+  undefined8 uVar2;
+  uint *puVar4;
+  
+  iVar3 = __savegprlr_29();
+  if ((param_2 & 0xffffffff) < 0x40) {
+    puVar4 = (uint *)((int)((param_2 & 0xffffffff) << 4) + iVar3);
+    uVar1 = *puVar4;
+    if (((uVar1 & 0x80000000) == 0) || ((uVar1 & 0x40000000) != 0)) {
+      trapWord(0x1f,in_r0,0x19);
+      uVar2 = 0xffffffff80004005;
+    }
+    else {
+      *puVar4 = uVar1 | 0x40000000;
+      *param_3 = puVar4;
+      uVar2 = 0;
+    }
+  }
+  else {
+    uVar2 = 0xffffffff80070057;
+  }
+  __restgprlr_29(uVar2);
+  return;
 }
 
 
@@ -50,20 +120,83 @@ undefined8 _ReleaseConformanceInfo_CConformanceList__QAAJK_Z(int param_1,uint pa
 // 83071F28  ?GetConformingScopeAndValue@CConformanceList@@QAAJUSCHEMA_DESCRIPTOR@@PAVCSchemaAccess@@PAUSCHEMA_CONFORMING_INFO@@PAK@Z  (line unknown)
 
 void _GetConformingScopeAndValue_CConformanceList__QAAJUSCHEMA_DESCRIPTOR__PAVCSchemaAccess__PAUSCHEMA_CONFORMING_INFO__PAK_Z
-               (void)
+               (undefined8 param_1,ulonglong param_2,undefined8 param_3,undefined8 param_4,
+               undefined4 *param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_26();
+  undefined8 uVar1;
+  longlong lVar2;
+  byte *pbVar3;
+  int local_40;
+  undefined4 local_3c [15];
+  
+  uVar1 = __savegprlr_26();
+  lVar2 = _GetConformingInfo_CSchemaAccess__QAAJPAUSCHEMA_CONFORMING_INFO___Z(param_3,param_4);
+  if (-1 < lVar2) {
+    pbVar3 = (byte *)param_4;
+    if ((*pbVar3 & 0x3f) != 0x3f) {
+      if ((*pbVar3 & 0x80) != 0) {
+        lVar2 = _GetWord_CBaseEndianBuffer__QAAJPAG_Z(param_3,&local_40);
+        if (lVar2 < 0) goto LAB_83071ff8;
+        lVar2 = _LookupConstantFromTable_CSchemaData__QAAJGPAK_Z
+                          (*(undefined4 *)((int)param_3 + 0x14),local_40._0_2_,local_3c);
+        if (lVar2 < 0) goto LAB_83071ff8;
+        lVar2 = _EstablishConformanceInfo_CConformanceList__QAAJKK_KKPAUSCHEMA_CONFORMANCE_INFO__PAE_Z
+                          (uVar1,*pbVar3 & 0x3f,param_2 & 3,local_3c[0],local_3c[0],0,0);
+        if (lVar2 < 0) goto LAB_83071ff8;
+      }
+      lVar2 = _AcquireConformanceInfo_CConformanceList__QAAJKPAPAVCConformanceInfo___Z
+                        (uVar1,*pbVar3 & 0x3f,&local_40);
+      if (-1 < lVar2) {
+        *param_5 = (int)*(undefined8 *)(local_40 + 8);
+      }
+    }
+  }
+LAB_83071ff8:
+  __restgprlr_26(lVar2);
+  return;
 }
 
 
 // 83072008  ?UpdateConformance@CConformanceList@@QAAJK_KH@Z  (line unknown)
 
-void _UpdateConformance_CConformanceList__QAAJK_KH_Z(void)
+void _UpdateConformance_CConformanceList__QAAJK_KH_Z
+               (undefined8 param_1,int param_2,undefined8 param_3,undefined8 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  uint uVar1;
+  int iVar2;
+  undefined8 uVar3;
+  uint *puVar4;
+  undefined8 in_stack_00000020;
+  undefined1 local_50 [2];
+  undefined2 local_4e;
+  int local_4c [3];
+  undefined1 auStack_40 [64];
+  
+  iVar2 = __savegprlr_29();
+  puVar4 = (uint *)(param_2 * 0x10 + iVar2);
+  uVar3 = 0;
+  local_4c[0] = 1 << (*puVar4 & 3);
+  in_stack_00000020 = param_3;
+  _Bind_CBaseEndianBuffer__QAAXPAEKKH_Z(auStack_40,puVar4[1],local_4c[0],local_4c[0],param_4);
+  uVar1 = *puVar4 & 3;
+  if ((*puVar4 & 3) == 0) {
+    local_50[0] = (undefined1)in_stack_00000020;
+    uVar3 = _WriteBytes_CBaseEndianBuffer__QAAJPAEK_Z(auStack_40,local_50,1);
+  }
+  else if (uVar1 == 1) {
+    local_4e = (undefined2)in_stack_00000020;
+    uVar3 = _WriteWords_CBaseEndianBuffer__QAAJPAGK_Z(auStack_40,&local_4e,1);
+  }
+  else if (uVar1 < 3) {
+    local_4c[0] = (int)in_stack_00000020;
+    uVar3 = _WriteDwords_CBaseEndianBuffer__QAAJPAKK_Z(auStack_40,local_4c,1);
+  }
+  else if (uVar1 == 3) {
+    uVar3 = _WriteQwords_CBaseEndianBuffer__QAAJPA_KK_Z(auStack_40,&stack0x00000020,1);
+  }
+  __restgprlr_29(uVar3);
+  return;
 }
 

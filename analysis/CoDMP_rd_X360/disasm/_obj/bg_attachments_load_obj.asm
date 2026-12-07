@@ -596,7 +596,7 @@ LAB_8235120c:
   82351254  7D8803A6             mtspr LR,r12
   82351258  4E800020             blr
 
-; 82351260  BG_AttachmentUpdateField  (line unknown)
+; 82351260  ?BG_AttachmentUpdateField@@YA_NPBD0@Z  (line unknown)
   82351260  7D8802A6             mfspr r12,LR
   82351264  9181FFF8             stw r12,-0x8(r1)
   82351268  9421FFA0             stwu r1,-0x60(r1)

@@ -318,40 +318,58 @@ void _R_DrawQuadMesh__YAXUGfxCmdBufContext__PBUMaterial__PAUGfxMeshData___Z
 // global g_disableRendering register:00000044 HighGlobal int (4)
 // global alwaysfails 8480ce58 HighGlobal int (4)
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Restarted to delay deadcode elimination for space: stack */
 
 void _R_ResetVertexToObjectOffsetScale__YAXPAUGfxCmdBufState___Z(int param_1)
 
 {
-  int iVar2;
-  undefined8 uVar1;
-  undefined1 in_vs32 [16];
-  undefined1 in_vs36 [16];
+  undefined4 *puVar1;
+  uint uVar3;
+  undefined8 uVar2;
   int iStack00000014;
-  undefined4 local_c;
+  int local_c;
   
   iStack00000014 = param_1;
-  if (*(int *)(param_1 + 0xfc) == 0) {
-    return;
+  if (*(int *)(param_1 + 0xfc) != 0) {
+    do {
+      uVar3 = D3DDevice_GpuBeginShaderConstantF4(*(undefined4 *)(iStack00000014 + 0xf0),0,0x14,4);
+      if (uVar3 == 0) {
+        local_c = -0x7ff8fff2;
+      }
+      else {
+        local_c = 0;
+      }
+      if (local_c < 0) {
+        do {
+          g_disableRendering = g_disableRendering + 1;
+          uVar2 = _R_ErrorDescription__YAPBDH_Z(local_c);
+          _Com_Error__YAXW4errorParm_t__PBDZZ(0,0xffffffff822cf800,0x591,uVar2);
+        } while (alwaysfails != 0);
+      }
+    } while (alwaysfails != 0);
+    puVar1 = (undefined4 *)(uVar3 & 0xfffffff0);
+    *puVar1 = 0;
+    puVar1[1] = 0;
+    puVar1[2] = 0;
+    puVar1[3] = 0x3f800000;
+    puVar1 = (undefined4 *)(uVar3 + 0x10 & 0xfffffff0);
+    *puVar1 = 0;
+    puVar1[1] = 0;
+    puVar1[2] = 0;
+    puVar1[3] = 0;
+    puVar1 = (undefined4 *)(uVar3 + 0x20 & 0xfffffff0);
+    *puVar1 = 0;
+    puVar1[1] = 0;
+    puVar1[2] = 0;
+    puVar1[3] = 0;
+    puVar1 = (undefined4 *)(uVar3 + 0x30 & 0xfffffff0);
+    *puVar1 = 0;
+    puVar1[1] = 0;
+    puVar1[2] = 0;
+    puVar1[3] = 0;
+    D3DDevice_GpuEndShaderConstantF4_ParameterCheck(*(undefined4 *)(iStack00000014 + 0xf0));
+    *(undefined4 *)(iStack00000014 + 0xfc) = 0;
   }
-  do {
-    iVar2 = D3DDevice_GpuBeginShaderConstantF4(*(undefined4 *)(iStack00000014 + 0xf0),0,0x14,4);
-    if (iVar2 == 0) {
-      local_c = -0x7ff8fff2;
-    }
-    else {
-      local_c = 0;
-    }
-    if (local_c < 0) {
-      do {
-        g_disableRendering = g_disableRendering + 1;
-        uVar1 = _R_ErrorDescription__YAPBDH_Z(local_c);
-        _Com_Error__YAXW4errorParm_t__PBDZZ(0,0xffffffff822cf800,0x591,uVar1);
-      } while (alwaysfails != 0);
-    }
-  } while (alwaysfails != 0);
-  altv207_13(in_vs32,in_vs36);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  return;
 }
 

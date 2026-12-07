@@ -383,6 +383,10 @@ LAB_8319a49c:
   8319A4F4  8081007C             lwz r4,0x7c(r1)
   8319A4F8  80610074             lwz r3,0x74(r1)
   8319A4FC  4BF86915             bl 0x83120e10
+  8319A500  38210060             addi r1,r1,0x60
+  8319A504  8181FFF8             lwz r12,-0x8(r1)
+  8319A508  7D8803A6             mtspr LR,r12
+  8319A50C  4E800020             blr
 
 ; 8346E8A0  ??__Eg_MemoryThreadLock@@YAXXZ  (line unknown)
   8346E8A0  7D8802A6             mfspr r12,LR

@@ -15,86 +15,83 @@ void * __thiscall bdReferencable::_scalar_deleting_destructor_(bdReferencable *t
 }
 
 
-// 82C10E88  bdCommonAddr  (line unknown)
+// 82C10E88  ??0bdCommonAddr@@QAA@XZ  (line unknown)
 
-/* public: __cdecl bdCommonAddr::bdCommonAddr(void) */
-
-void __thiscall bdCommonAddr::bdCommonAddr(bdCommonAddr *this)
+void __0bdCommonAddr__QAA_XZ(undefined4 *param_1)
 
 {
-  *(undefined4 *)(this + 4) = 0;
-  *(undefined ***)this = &_vftable_;
-  *(undefined2 *)(this + 0x2c) = 0;
-  *(undefined4 *)(this + 0x30) = 0;
-  this[0x38] = (bdCommonAddr)0x0;
+  param_1[1] = 0;
+  *param_1 = &bdCommonAddr::_vftable_;
+  *(undefined2 *)(param_1 + 0xb) = 0;
+  param_1[0xc] = 0;
+  *(undefined1 *)(param_1 + 0xe) = 0;
   return;
 }
 
 
 // 82C10EB0  operator_delete  (line unknown)
+// global m_deallocateFunc 84f16544 HighGlobal _func_void_void_ptr * (4)
 
 /* public: static void __cdecl bdCommonAddr::operator delete(void *) */
 
 void bdCommonAddr::operator_delete(void *param_1)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29(param_1);
+  void *pvVar1;
+  
+  pvVar1 = (void *)__savegprlr_29(param_1);
+  if (bdMemory::m_deallocateFunc != (_func_void_void_ptr *)0x0) {
+    bdMutex::lock(&g_MemoryThreadLock);
+    (*bdMemory::m_deallocateFunc)(pvVar1);
+    bdMutex::unlock(&g_MemoryThreadLock);
+  }
+  __restgprlr_29();
+  return;
 }
 
 
-// 82C10EB8  getXNAddr  (line unknown)
+// 82C10EB8  ?getXNAddr@bdCommonAddr@@QBAABUXNADDR@@XZ  (line unknown)
 
-/* public: struct XNADDR const & __cdecl bdCommonAddr::getXNAddr(void)const  */
-
-XNADDR * __thiscall bdCommonAddr::getXNAddr(bdCommonAddr *this)
+longlong _getXNAddr_bdCommonAddr__QBAABUXNADDR__XZ(longlong param_1)
 
 {
-  return (XNADDR *)(this + 8);
+  return param_1 + 8;
 }
 
 
-// 82C10EC0  getHash  (line unknown)
+// 82C10EC0  ?getHash@bdCommonAddr@@QBAIXZ  (line unknown)
 
-/* public: unsigned int __cdecl bdCommonAddr::getHash(void)const  */
-
-uint __thiscall bdCommonAddr::getHash(bdCommonAddr *this)
+undefined4 _getHash_bdCommonAddr__QBAIXZ(int param_1)
 
 {
-  return *(uint *)(this + 0x34);
+  return *(undefined4 *)(param_1 + 0x34);
 }
 
 
-// 82C10EC8  isLoopback  (line unknown)
+// 82C10EC8  ?isLoopback@bdCommonAddr@@QBA_NXZ  (line unknown)
 
-/* public: bool __cdecl bdCommonAddr::isLoopback(void)const  */
-
-bool __thiscall bdCommonAddr::isLoopback(bdCommonAddr *this)
+undefined1 _isLoopback_bdCommonAddr__QBA_NXZ(int param_1)
 
 {
-  return (bool)this[0x38];
+  return *(undefined1 *)(param_1 + 0x38);
 }
 
 
-// 82C10ED0  getTitleId  (line unknown)
+// 82C10ED0  ?getTitleId@bdCommonAddr@@QBAIXZ  (line unknown)
 
-/* public: unsigned int __cdecl bdCommonAddr::getTitleId(void)const  */
-
-uint __thiscall bdCommonAddr::getTitleId(bdCommonAddr *this)
+undefined4 _getTitleId_bdCommonAddr__QBAIXZ(int param_1)
 
 {
-  return *(uint *)(this + 0x30);
+  return *(undefined4 *)(param_1 + 0x30);
 }
 
 
-// 82C10ED8  getPort  (line unknown)
+// 82C10ED8  ?getPort@bdCommonAddr@@QBAGXZ  (line unknown)
 
-/* public: unsigned short __cdecl bdCommonAddr::getPort(void)const  */
-
-ushort __thiscall bdCommonAddr::getPort(bdCommonAddr *this)
+undefined2 _getPort_bdCommonAddr__QBAGXZ(int param_1)
 
 {
-  return *(ushort *)(this + 0x2c);
+  return *(undefined2 *)(param_1 + 0x2c);
 }
 
 
@@ -152,21 +149,69 @@ void * __thiscall bdCommonAddr::_scalar_deleting_destructor_(bdCommonAddr *this,
 
 // 82C10FC0  ??0bdCommonAddr@@QAA@ABUXNADDR@@G@Z  (line unknown)
 
-void __0bdCommonAddr__QAA_ABUXNADDR__G_Z(void)
+void __0bdCommonAddr__QAA_ABUXNADDR__G_Z(undefined8 param_1,void *param_2,undefined2 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  int iVar1;
+  undefined4 *puVar2;
+  int iVar3;
+  longlong lVar4;
+  
+  puVar2 = (undefined4 *)__savegprlr_29();
+  puVar2[1] = 0;
+  *puVar2 = &bdCommonAddr::_vftable_;
+  memcpy(puVar2 + 2,param_2,0x24);
+  *(undefined2 *)(puVar2 + 0xb) = param_3;
+  puVar2[0xc] = 0;
+  iVar3 = 0;
+  *(undefined1 *)(puVar2 + 0xe) = 1;
+  puVar2[0xd] = 0;
+  lVar4 = 6;
+  do {
+    iVar1 = iVar3 + 0x12;
+    iVar3 = iVar3 + 1;
+    puVar2[0xd] = (uint)*(byte *)((int)puVar2 + iVar1) + puVar2[0xd] * 0x1f;
+    lVar4 = lVar4 + -1;
+  } while (lVar4 != 0);
+  __restgprlr_29(puVar2);
+  return;
 }
 
 
 // 82C11040  ??0bdCommonAddr@@QAA@V?$bdReference@VbdCommonAddr@@@@ABUXNADDR@@G@Z  (line unknown)
 
-void __0bdCommonAddr__QAA_V__bdReference_VbdCommonAddr____ABUXNADDR__G_Z(void)
+void __0bdCommonAddr__QAA_V__bdReference_VbdCommonAddr____ABUXNADDR__G_Z
+               (undefined8 param_1,undefined8 param_2,void *param_3,undefined2 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  undefined4 *puVar1;
+  int iVar2;
+  int iVar3;
+  longlong lVar4;
+  
+  puVar1 = (undefined4 *)__savegprlr_28();
+  puVar1[1] = 0;
+  *puVar1 = &bdCommonAddr::_vftable_;
+  memcpy(puVar1 + 2,param_3,0x24);
+  *(undefined2 *)(puVar1 + 0xb) = param_4;
+  iVar3 = 0;
+  puVar1[0xc] = 0;
+  *(undefined1 *)(puVar1 + 0xe) = 0;
+  puVar1[0xd] = 0;
+  lVar4 = 6;
+  do {
+    iVar2 = iVar3 + 0x12;
+    iVar3 = iVar3 + 1;
+    iVar2 = (uint)*(byte *)((int)puVar1 + iVar2) + puVar1[0xd] * 0x1f;
+    puVar1[0xd] = iVar2;
+    lVar4 = lVar4 + -1;
+  } while (lVar4 != 0);
+  if (*(int *)(*(int *)param_2 + 0x34) == iVar2) {
+    *(undefined1 *)(puVar1 + 0xe) = 1;
+  }
+  __1__bdReference_VbdCommonAddr____QAA_XZ(param_2);
+  __restgprlr_28(puVar1);
+  return;
 }
 
 
@@ -326,16 +371,64 @@ LAB_82c112cc:
 }
 
 
-// 82C11338  deserialize  (line unknown)
+// 82C11338  ?deserialize@bdCommonAddr@@QAA_NV?$bdReference@VbdCommonAddr@@@@QBE@Z  (line unknown)
 
-/* public: bool __cdecl bdCommonAddr::deserialize(class bdReference<class bdCommonAddr>,unsigned
-   char const * const) */
-
-bool __thiscall bdCommonAddr::deserialize(void)
+void _deserialize_bdCommonAddr__QAA_NV__bdReference_VbdCommonAddr____QBE_Z
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  byte *pbVar1;
+  bool bVar2;
+  int iVar3;
+  char cVar4;
+  int iVar5;
+  longlong lVar6;
+  int iVar7;
+  longlong lVar8;
+  undefined1 local_40 [64];
+  
+  iVar3 = __savegprlr_27();
+  cVar4 = ___removeBasicType_UXNADDR___bdBytePacker__SA_NPBXIIAAIAAUXNADDR___Z
+                    (param_3,0x2a,0,local_40,iVar3 + 8);
+  if (cVar4 == '\0') {
+LAB_82c113b0:
+    bVar2 = false;
+  }
+  else {
+    cVar4 = ___removeBasicType_G_bdBytePacker__SA_NPBXIIAAIAAG_Z
+                      (param_3,0x2a,0,local_40,iVar3 + 0x2c);
+    bVar2 = true;
+    if (cVar4 == '\0') goto LAB_82c113b0;
+  }
+  if (bVar2) {
+    cVar4 = ___removeBasicType_I_bdBytePacker__SA_NPBXIIAAI1_Z(param_3,0x2a,0,local_40,iVar3 + 0x30)
+    ;
+    lVar6 = 1;
+    if (cVar4 != '\0') goto LAB_82c113e4;
+  }
+  lVar6 = 0;
+LAB_82c113e4:
+  if (lVar6 != 0) {
+    *(undefined4 *)(iVar3 + 0x34) = 0;
+    iVar7 = 0;
+    lVar8 = 6;
+    do {
+      pbVar1 = (byte *)(iVar3 + 0x12 + iVar7);
+      iVar7 = iVar7 + 1;
+      iVar5 = (uint)*pbVar1 + *(int *)(iVar3 + 0x34) * 0x1f;
+      *(int *)(iVar3 + 0x34) = iVar5;
+      lVar8 = lVar8 + -1;
+    } while (lVar8 != 0);
+    if (*(int *)(*(int *)param_2 + 0x34) == iVar5) {
+      *(undefined1 *)(iVar3 + 0x38) = 1;
+    }
+    else {
+      *(undefined1 *)(iVar3 + 0x38) = 0;
+    }
+  }
+  __1__bdReference_VbdCommonAddr____QAA_XZ(param_2);
+  __restgprlr_27(lVar6);
+  return;
 }
 
 

@@ -35,11 +35,30 @@ void XHttpShutdown(void)
 
 // 833D56D0  XHttpOpen  (line unknown)
 
-void XHttpOpen(void)
+void XHttpOpen(undefined8 param_1,ulonglong param_2,undefined8 param_3,undefined8 param_4,
+              ulonglong param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  undefined8 uVar1;
+  longlong lVar2;
+  CHAR aCStack_130 [304];
+  
+  uVar1 = __savegprlr_27();
+  if (((((param_2 & 0xffffffff) != 3) && ((param_2 & 0xffffffff) != 0)) &&
+      ((param_2 & 0xffffffff) != 1)) || ((param_5 & 0xffffffff) != 0x10000000)) {
+    OutputDebugStringA(
+                      "[XHTTP] XHttpOpen: Invalid parameters, expecting (((dwAccessType == 3) || (dwAccessType == 0) || (dwAccessType == 1)) && (dwFlags == 0x10000000))\n"
+                      );
+    RtlRip(0,0,0xffffffff822db294);
+  }
+  lVar2 = NetDll_XHttpOpen(1,uVar1,param_2,param_3,param_4,param_5);
+  if (lVar2 == 0) {
+    uVar1 = GetLastError();
+    wsprintfA(aCStack_130,"[XHTTP] Warning: XHttpOpen failed: %d\n",uVar1);
+    OutputDebugStringA(aCStack_130);
+  }
+  __restgprlr_27(lVar2);
+  return;
 }
 
 
@@ -69,41 +88,108 @@ longlong XHttpCloseHandle(ulonglong param_1)
 
 // 833D5810  XHttpConnect  (line unknown)
 
-void XHttpConnect(void)
+void XHttpConnect(undefined8 param_1,ulonglong param_2,undefined8 param_3,ulonglong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  ulonglong uVar1;
+  longlong lVar2;
+  undefined8 uVar3;
+  CHAR aCStack_130 [304];
+  
+  uVar1 = __savegprlr_28();
+  if (((uVar1 & 0xffffffff) != 0) && ((param_2 & 0xffffffff) != 0)) {
+    if ((param_4 & 0xfffffffc) == 0 && (param_4 & 0xff7ffffc) == 0) goto LAB_833d5868;
+  }
+  OutputDebugStringA(
+                    "[XHTTP] XHttpConnect: Invalid parameters, expecting ((hSession != 0) && (pszServerName != 0) && (! (dwFlags & ~( 0x00000001 | 0x00800000 | 0x00000002))))\n"
+                    );
+  RtlRip(0,0,0xffffffff822db420);
+LAB_833d5868:
+  lVar2 = NetDll_XHttpConnect(1,uVar1,param_2,param_3,param_4);
+  if (lVar2 == 0) {
+    uVar3 = GetLastError();
+    wsprintfA(aCStack_130,"[XHTTP] Warning: XHttpConnect failed: %d\n",uVar3);
+    OutputDebugStringA(aCStack_130);
+  }
+  __restgprlr_28(lVar2);
+  return;
 }
 
 
 // 833D58B8  XHttpSetStatusCallback  (line unknown)
 
-void XHttpSetStatusCallback(void)
+void XHttpSetStatusCallback
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  ulonglong uVar1;
+  
+  uVar1 = __savegprlr_28();
+  if ((uVar1 & 0xffffffff) == 0) {
+    OutputDebugStringA(
+                      "[XHTTP] XHttpSetStatusCallback: Invalid parameters, expecting ((hInternet != 0))\n"
+                      );
+    RtlRip(0,0,0xffffffff822db4e4);
+  }
+  NetDll_XHttpSetStatusCallback(1,uVar1,param_2,param_3,param_4);
+  __restgprlr_28();
+  return;
 }
 
 
 // 833D5920  XHttpOpenRequest  (line unknown)
 
-void XHttpOpenRequest(void)
+void XHttpOpenRequest(undefined8 param_1,ulonglong param_2,ulonglong param_3,undefined8 param_4,
+                     undefined8 param_5,ulonglong param_6,undefined8 param_7)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_25();
+  undefined8 uVar1;
+  longlong lVar2;
+  CHAR aCStack_140 [320];
+  
+  uVar1 = __savegprlr_25();
+  if ((((param_2 & 0xffffffff) == 0) || ((param_3 & 0xffffffff) == 0)) ||
+     ((param_6 & 0xffffffff) != 0)) {
+    OutputDebugStringA(
+                      "[XHTTP] XHttpOpenRequest: Invalid parameters, expecting ((pszVerb != 0) && (pszObjectName != 0) && (ppszReserved == 0))\n"
+                      );
+    RtlRip(0,0,0xffffffff822db59c);
+  }
+  lVar2 = NetDll_XHttpOpenRequest(1,uVar1,param_2,param_3,param_4,param_5,param_6,param_7);
+  if (lVar2 == 0) {
+    uVar1 = GetLastError();
+    wsprintfA(aCStack_140,"[XHTTP] Warning: XHttpOpenRequest failed: %d\n",uVar1);
+    OutputDebugStringA(aCStack_140);
+  }
+  __restgprlr_25(lVar2);
+  return;
 }
 
 
 // 833D59D8  XHttpSendRequest  (line unknown)
 
-void XHttpSendRequest(void)
+void XHttpSendRequest(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+                     undefined8 param_5,undefined8 param_6,undefined8 param_7)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_25();
+  ulonglong uVar1;
+  longlong lVar2;
+  undefined8 uVar3;
+  CHAR aCStack_140 [320];
+  
+  uVar1 = __savegprlr_25();
+  if ((uVar1 & 0xffffffff) == 0) {
+    OutputDebugStringA("[XHTTP] XHttpSendRequest: Invalid parameters, expecting (hRequest != 0)\n");
+    RtlRip(0,0,0xffffffff822db674);
+  }
+  lVar2 = NetDll_XHttpSendRequest(1,uVar1,param_2,param_3,param_4,param_5,param_6,param_7);
+  if (lVar2 == 0) {
+    uVar3 = GetLastError();
+    wsprintfA(aCStack_140,"[XHTTP] Warning: XHttpSendRequest failed: %d\n",uVar3);
+    OutputDebugStringA(aCStack_140);
+  }
+  __restgprlr_25(lVar2);
+  return;
 }
 
 
@@ -134,31 +220,84 @@ longlong XHttpReceiveResponse(ulonglong param_1,ulonglong param_2)
 
 // 833D5B20  XHttpQueryHeaders  (line unknown)
 
-void XHttpQueryHeaders(void)
+void XHttpQueryHeaders(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+                      ulonglong param_5,undefined8 param_6)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_26();
+  ulonglong uVar1;
+  longlong lVar2;
+  CHAR aCStack_140 [320];
+  
+  uVar1 = __savegprlr_26();
+  if (((uVar1 & 0xffffffff) == 0) || ((param_5 & 0xffffffff) == 0)) {
+    OutputDebugStringA(
+                      "[XHTTP] XHttpQueryHeaders: Invalid parameters, expecting ((hRequest != 0) && (pdwBufferLength != 0))\n"
+                      );
+    RtlRip(0,0,0xffffffff822db7e4);
+  }
+  lVar2 = NetDll_XHttpQueryHeaders(1,uVar1,param_2,param_3,param_4,param_5,param_6);
+  if ((lVar2 == 0) && (uVar1 = GetLastError(), (uVar1 & 0xffffffff) != 0x2f76)) {
+    wsprintfA(aCStack_140,"[XHTTP] Warning: XHttpQueryHeaders failed: %d\n",uVar1);
+    OutputDebugStringA(aCStack_140);
+  }
+  __restgprlr_26(lVar2);
+  return;
 }
 
 
 // 833D5BD0  XHttpReadData  (line unknown)
 
-void XHttpReadData(void)
+void XHttpReadData(undefined8 param_1,undefined8 param_2,undefined8 param_3,ulonglong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  ulonglong uVar1;
+  longlong lVar2;
+  undefined8 uVar3;
+  CHAR aCStack_130 [304];
+  
+  uVar1 = __savegprlr_28();
+  if (((uVar1 & 0xffffffff) == 0) || ((param_4 & 0xffffffff) != 0)) {
+    OutputDebugStringA(
+                      "[XHTTP] XHttpReadData: Invalid parameters, expecting ((hRequest != 0) && (pdwNumberOfBytesRead == 0))\n"
+                      );
+    RtlRip(0,0,0xffffffff822db8a4);
+  }
+  lVar2 = NetDll_XHttpReadData(1,uVar1,param_2,param_3,param_4);
+  if (lVar2 == 0) {
+    uVar3 = GetLastError();
+    wsprintfA(aCStack_130,"[XHTTP] Warning: XHttpReadData failed: %d\n",uVar3);
+    OutputDebugStringA(aCStack_130);
+  }
+  __restgprlr_28(lVar2);
+  return;
 }
 
 
 // 833D5C68  XHttpWriteData  (line unknown)
 
-void XHttpWriteData(void)
+void XHttpWriteData(undefined8 param_1,undefined8 param_2,undefined8 param_3,ulonglong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  ulonglong uVar1;
+  longlong lVar2;
+  undefined8 uVar3;
+  CHAR aCStack_130 [304];
+  
+  uVar1 = __savegprlr_28();
+  if (((uVar1 & 0xffffffff) == 0) || ((param_4 & 0xffffffff) != 0)) {
+    OutputDebugStringA(
+                      "[XHTTP] XHttpWriteData: Invalid parameters, expecting ((hRequest != 0) && (pdwNumberOfBytesWritten == 0))\n"
+                      );
+    RtlRip(0,0,0xffffffff822db964);
+  }
+  lVar2 = NetDll_XHttpWriteData(1,uVar1,param_2,param_3,param_4);
+  if (lVar2 == 0) {
+    uVar3 = GetLastError();
+    wsprintfA(aCStack_130,"[XHTTP] Warning: XHttpWriteData failed: %d\n",uVar3);
+    OutputDebugStringA(aCStack_130);
+  }
+  __restgprlr_28(lVar2);
+  return;
 }
 
 

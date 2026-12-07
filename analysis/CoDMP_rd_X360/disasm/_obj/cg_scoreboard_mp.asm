@@ -129,7 +129,7 @@ LAB_82414a20:
   82414A7C  7D8803A6             mtspr LR,r12
   82414A80  4E800020             blr
 
-; 82414A88  CG_UpdateMatchScoreboard  (line unknown)
+; 82414A88  ?CG_UpdateMatchScoreboard@@YAXW4LocalClientNum_t@@@Z  (line unknown)
   82414A88  7D8802A6             mfspr r12,LR
   82414A8C  9181FFF8             stw r12,-0x8(r1)
   82414A90  FBE1FFF0             std r31,-0x10(r1)
@@ -1683,7 +1683,7 @@ LAB_824160d4:
 LAB_824160e8:
   824160E8  4E800020             blr
 
-; 824160F0  CG_PushScoreboardPlayerInfoToLUI  (line unknown)
+; 824160F0  ?CG_PushScoreboardPlayerInfoToLUI@@YAXW4LocalClientNum_t@@HW4team_t@@W4cgScoreboardSort_e@@@Z  (line unknown)
   824160F0  7D8802A6             mfspr r12,LR
   824160F4  9181FFF8             stw r12,-0x8(r1)
   824160F8  FBE1FFF0             std r31,-0x10(r1)

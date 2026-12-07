@@ -3,6 +3,47 @@
 ; 82D05E58  _fclose_nolock  (line unknown)
   82D05E58  7D8802A6             mfspr r12,LR
   82D05E5C  4BFFABE1             bl 0x82d00a3c
+  82D05E60  9421FF90             stwu r1,-0x70(r1)
+  82D05E64  7C7F1B78             or r31,r3,r3
+  82D05E68  3BC0FFFF             li r30,-0x1
+  82D05E6C  2B030000             cmplwi cr6,r3,0x0
+  82D05E70  409A001C             bne cr6,0x82d05e8c
+  82D05E74  48004805             bl 0x82d0a678
+  82D05E78  39600016             li r11,0x16
+  82D05E7C  91630000             stw r11,0x0(r3)
+  82D05E80  48009021             bl 0x82d0eea0
+  82D05E84  3860FFFF             li r3,-0x1
+  82D05E88  48000064             b 0x82d05eec
+LAB_82d05e8c:
+  82D05E8C  817F000C             lwz r11,0xc(r31)
+  82D05E90  3BA00000             li r29,0x0
+  82D05E94  716B0083             andi. r11,r11,0x83
+  82D05E98  2C0B0000             cmpwi r11,0x0
+  82D05E9C  41820048             beq 0x82d05ee4
+  82D05EA0  7FE3FB78             or r3,r31,r31
+  82D05EA4  4BFFF8E5             bl 0x82d05788
+  82D05EA8  7C7E1B78             or r30,r3,r3
+  82D05EAC  7FE3FB78             or r3,r31,r31
+  82D05EB0  48010D99             bl 0x82d16c48
+  82D05EB4  7FE3FB78             or r3,r31,r31
+  82D05EB8  4800C6A9             bl 0x82d12560
+  82D05EBC  48010C2D             bl 0x82d16ae8
+  82D05EC0  2C030000             cmpwi r3,0x0
+  82D05EC4  4080000C             bge 0x82d05ed0
+  82D05EC8  3BC0FFFF             li r30,-0x1
+  82D05ECC  48000018             b 0x82d05ee4
+LAB_82d05ed0:
+  82D05ED0  807F001C             lwz r3,0x1c(r31)
+  82D05ED4  2B030000             cmplwi cr6,r3,0x0
+  82D05ED8  419A000C             beq cr6,0x82d05ee4
+  82D05EDC  4BFFEE0D             bl 0x82d04ce8
+  82D05EE0  93BF001C             stw r29,0x1c(r31)
+LAB_82d05ee4:
+  82D05EE4  7FC3F378             or r3,r30,r30
+  82D05EE8  93BF000C             stw r29,0xc(r31)
+LAB_82d05eec:
+  82D05EEC  38210070             addi r1,r1,0x70
+  82D05EF0  4BFFAB9C             b 0x82d00a8c
 
 ; 82D05F00  fclose  (line unknown)
   82D05F00  7D8802A6             mfspr r12,LR

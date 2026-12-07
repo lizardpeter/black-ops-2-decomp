@@ -440,7 +440,7 @@ void _ScriptEntCmd_MoveTo__YAXUscr_entref_t___Z(undefined8 param_1)
 
 {
   bool bVar1;
-  int iVar2;
+  uint uVar2;
   undefined8 in_r0;
   char cVar4;
   undefined8 uVar3;
@@ -462,12 +462,12 @@ void _ScriptEntCmd_MoveTo__YAXUscr_entref_t___Z(undefined8 param_1)
        cVar4 == '\0')) {
       trapWord(0x1f,in_r0,0x16);
     }
-    iVar2 = (uint)uStack00000010 * 0x31c;
-    local_18 = &g_entities + (uint)uStack00000010 * 199;
-    if ((((*(short *)(&DAT_83eaa536 + iVar2) != DAT_841be8d8) &&
-         (*(short *)(&DAT_83eaa536 + iVar2) != DAT_841be8da)) &&
-        (*(short *)(&DAT_83eaa536 + iVar2) != DAT_841be8dc)) &&
-       (*(short *)(&DAT_83eaa536 + iVar2) != DAT_841be8a0)) {
+    uVar2 = (uint)uStack00000010;
+    local_18 = &g_entities + uVar2 * 199;
+    if (((((&DAT_83eaa536)[uVar2 * 0x18e] != DAT_841be8d8) &&
+         ((&DAT_83eaa536)[uVar2 * 0x18e] != DAT_841be8da)) &&
+        ((&DAT_83eaa536)[uVar2 * 0x18e] != DAT_841be8dc)) &&
+       ((&DAT_83eaa536)[uVar2 * 0x18e] != DAT_841be8a0)) {
       uVar3 = _va__YAPADPBDZZ(0xffffffff82085660,uStack00000010);
       _Scr_ObjectError__YAXW4scriptInstance_t__PBD_Z(0,uVar3);
     }
@@ -733,7 +733,7 @@ void _ScriptEntCmd_GravityMove__YAXUscr_entref_t___Z(undefined8 param_1)
 
 {
   bool bVar1;
-  int iVar2;
+  uint uVar2;
   undefined8 in_r0;
   char cVar4;
   undefined8 uVar3;
@@ -757,12 +757,12 @@ void _ScriptEntCmd_GravityMove__YAXUscr_entref_t___Z(undefined8 param_1)
        cVar4 == '\0')) {
       trapWord(0x1f,in_r0,0x16);
     }
-    iVar2 = (uint)uStack00000010 * 0x31c;
-    local_2c = &g_entities + (uint)uStack00000010 * 199;
-    if ((((*(short *)(&DAT_83eaa536 + iVar2) != DAT_841be8d8) &&
-         (*(short *)(&DAT_83eaa536 + iVar2) != DAT_841be8da)) &&
-        (*(short *)(&DAT_83eaa536 + iVar2) != DAT_841be8dc)) &&
-       (*(short *)(&DAT_83eaa536 + iVar2) != DAT_841be8a0)) {
+    uVar2 = (uint)uStack00000010;
+    local_2c = &g_entities + uVar2 * 199;
+    if (((((&DAT_83eaa536)[uVar2 * 0x18e] != DAT_841be8d8) &&
+         ((&DAT_83eaa536)[uVar2 * 0x18e] != DAT_841be8da)) &&
+        ((&DAT_83eaa536)[uVar2 * 0x18e] != DAT_841be8dc)) &&
+       ((&DAT_83eaa536)[uVar2 * 0x18e] != DAT_841be8a0)) {
       uVar3 = _va__YAPADPBDZZ(0xffffffff82085660,uStack00000010);
       _Scr_ObjectError__YAXW4scriptInstance_t__PBD_Z(0,uVar3);
     }
@@ -859,7 +859,7 @@ void _ScriptEntCmd_MoveSlide__YAXUscr_entref_t___Z(undefined8 param_1)
 
 {
   bool bVar1;
-  int iVar2;
+  uint uVar2;
   undefined8 in_r0;
   char cVar4;
   undefined8 uVar3;
@@ -885,12 +885,12 @@ void _ScriptEntCmd_MoveSlide__YAXUscr_entref_t___Z(undefined8 param_1)
        cVar4 == '\0')) {
       trapWord(0x1f,in_r0,0x16);
     }
-    iVar2 = (uint)uStack00000010 * 0x31c;
-    local_30 = &g_entities + (uint)uStack00000010 * 199;
-    if ((((*(short *)(&DAT_83eaa536 + iVar2) != DAT_841be8d8) &&
-         (*(short *)(&DAT_83eaa536 + iVar2) != DAT_841be8da)) &&
-        (*(short *)(&DAT_83eaa536 + iVar2) != DAT_841be8dc)) &&
-       (*(short *)(&DAT_83eaa536 + iVar2) != DAT_841be8a0)) {
+    uVar2 = (uint)uStack00000010;
+    local_30 = &g_entities + uVar2 * 199;
+    if (((((&DAT_83eaa536)[uVar2 * 0x18e] != DAT_841be8d8) &&
+         ((&DAT_83eaa536)[uVar2 * 0x18e] != DAT_841be8da)) &&
+        ((&DAT_83eaa536)[uVar2 * 0x18e] != DAT_841be8dc)) &&
+       ((&DAT_83eaa536)[uVar2 * 0x18e] != DAT_841be8a0)) {
       uVar3 = _va__YAPADPBDZZ(0xffffffff82085660,uStack00000010);
       _Scr_ObjectError__YAXW4scriptInstance_t__PBD_Z(0,uVar3);
     }
@@ -956,7 +956,7 @@ void _ScriptEntCmd_StopMoveSlide__YAXUscr_entref_t___Z(undefined8 param_1)
 
 {
   bool bVar1;
-  int iVar2;
+  uint uVar2;
   undefined8 in_r0;
   char cVar4;
   undefined8 uVar3;
@@ -974,12 +974,12 @@ void _ScriptEntCmd_StopMoveSlide__YAXUscr_entref_t___Z(undefined8 param_1)
        cVar4 == '\0')) {
       trapWord(0x1f,in_r0,0x16);
     }
-    iVar2 = (uint)uStack00000010 * 0x31c;
-    local_10 = &g_entities + (uint)uStack00000010 * 199;
-    if ((((*(short *)(&DAT_83eaa536 + iVar2) != DAT_841be8d8) &&
-         (*(short *)(&DAT_83eaa536 + iVar2) != DAT_841be8da)) &&
-        (*(short *)(&DAT_83eaa536 + iVar2) != DAT_841be8dc)) &&
-       (*(short *)(&DAT_83eaa536 + iVar2) != DAT_841be8a0)) {
+    uVar2 = (uint)uStack00000010;
+    local_10 = &g_entities + uVar2 * 199;
+    if (((((&DAT_83eaa536)[uVar2 * 0x18e] != DAT_841be8d8) &&
+         ((&DAT_83eaa536)[uVar2 * 0x18e] != DAT_841be8da)) &&
+        ((&DAT_83eaa536)[uVar2 * 0x18e] != DAT_841be8dc)) &&
+       ((&DAT_83eaa536)[uVar2 * 0x18e] != DAT_841be8a0)) {
       uVar3 = _va__YAPADPBDZZ(0xffffffff82085660,uStack00000010);
       _Scr_ObjectError__YAXW4scriptInstance_t__PBD_Z(0,uVar3);
     }
@@ -1014,7 +1014,7 @@ void _ScriptEnt_MoveAxis__YAXUscr_entref_t__H_Z(undefined8 param_1,int param_2)
 
 {
   bool bVar1;
-  int iVar2;
+  uint uVar2;
   undefined8 in_r0;
   char cVar4;
   undefined8 uVar3;
@@ -1039,12 +1039,12 @@ void _ScriptEnt_MoveAxis__YAXUscr_entref_t__H_Z(undefined8 param_1,int param_2)
        cVar4 == '\0')) {
       trapWord(0x1f,in_r0,0x16);
     }
-    iVar2 = (uint)uStack00000010 * 0x31c;
-    local_10 = &g_entities + (uint)uStack00000010 * 199;
-    if ((((*(short *)(&DAT_83eaa536 + iVar2) != DAT_841be8d8) &&
-         (*(short *)(&DAT_83eaa536 + iVar2) != DAT_841be8da)) &&
-        (*(short *)(&DAT_83eaa536 + iVar2) != DAT_841be8dc)) &&
-       (*(short *)(&DAT_83eaa536 + iVar2) != DAT_841be8a0)) {
+    uVar2 = (uint)uStack00000010;
+    local_10 = &g_entities + uVar2 * 199;
+    if (((((&DAT_83eaa536)[uVar2 * 0x18e] != DAT_841be8d8) &&
+         ((&DAT_83eaa536)[uVar2 * 0x18e] != DAT_841be8da)) &&
+        ((&DAT_83eaa536)[uVar2 * 0x18e] != DAT_841be8dc)) &&
+       ((&DAT_83eaa536)[uVar2 * 0x18e] != DAT_841be8a0)) {
       uVar3 = _va__YAPADPBDZZ(0xffffffff82085660,uStack00000010);
       _Scr_ObjectError__YAXW4scriptInstance_t__PBD_Z(0,uVar3);
     }
@@ -1113,7 +1113,7 @@ void _ScriptEntCmd_RotateTo__YAXUscr_entref_t___Z(undefined8 param_1)
 
 {
   bool bVar1;
-  int iVar2;
+  uint uVar2;
   undefined8 in_r0;
   char cVar4;
   undefined8 uVar3;
@@ -1139,12 +1139,12 @@ void _ScriptEntCmd_RotateTo__YAXUscr_entref_t___Z(undefined8 param_1)
        cVar4 == '\0')) {
       trapWord(0x1f,in_r0,0x16);
     }
-    iVar2 = (uint)uStack00000010 * 0x31c;
-    local_24 = &g_entities + (uint)uStack00000010 * 199;
-    if ((((*(short *)(&DAT_83eaa536 + iVar2) != DAT_841be8d8) &&
-         (*(short *)(&DAT_83eaa536 + iVar2) != DAT_841be8da)) &&
-        (*(short *)(&DAT_83eaa536 + iVar2) != DAT_841be8dc)) &&
-       (*(short *)(&DAT_83eaa536 + iVar2) != DAT_841be8a0)) {
+    uVar2 = (uint)uStack00000010;
+    local_24 = &g_entities + uVar2 * 199;
+    if (((((&DAT_83eaa536)[uVar2 * 0x18e] != DAT_841be8d8) &&
+         ((&DAT_83eaa536)[uVar2 * 0x18e] != DAT_841be8da)) &&
+        ((&DAT_83eaa536)[uVar2 * 0x18e] != DAT_841be8dc)) &&
+       ((&DAT_83eaa536)[uVar2 * 0x18e] != DAT_841be8a0)) {
       uVar3 = _va__YAPADPBDZZ(0xffffffff82085660,uStack00000010);
       _Scr_ObjectError__YAXW4scriptInstance_t__PBD_Z(0,uVar3);
     }
@@ -1218,7 +1218,7 @@ void _ScriptEntCmd_DevAddPitch__YAXUscr_entref_t___Z(undefined8 param_1)
 void _ScriptEnt_DevAddRotate__YAXUscr_entref_t__H_Z(undefined8 param_1,int param_2)
 
 {
-  int iVar1;
+  uint uVar1;
   undefined8 in_r0;
   char cVar3;
   undefined8 uVar2;
@@ -1249,12 +1249,12 @@ void _ScriptEnt_DevAddRotate__YAXUscr_entref_t__H_Z(undefined8 param_1,int param
        cVar3 == '\0')) {
       trapWord(0x1f,in_r0,0x16);
     }
-    iVar1 = (uint)uStack00000010 * 0x31c;
-    local_1c = &g_entities + (uint)uStack00000010 * 199;
-    if (((*(short *)(&DAT_83eaa536 + iVar1) != DAT_841be8d8) &&
-        (*(short *)(&DAT_83eaa536 + iVar1) != DAT_841be8da)) &&
-       ((*(short *)(&DAT_83eaa536 + iVar1) != DAT_841be8dc &&
-        (*(short *)(&DAT_83eaa536 + iVar1) != DAT_841be8a0)))) {
+    uVar1 = (uint)uStack00000010;
+    local_1c = &g_entities + uVar1 * 199;
+    if ((((&DAT_83eaa536)[uVar1 * 0x18e] != DAT_841be8d8) &&
+        ((&DAT_83eaa536)[uVar1 * 0x18e] != DAT_841be8da)) &&
+       (((&DAT_83eaa536)[uVar1 * 0x18e] != DAT_841be8dc &&
+        ((&DAT_83eaa536)[uVar1 * 0x18e] != DAT_841be8a0)))) {
       uVar2 = _va__YAPADPBDZZ(0xffffffff82085660,uStack00000010);
       _Scr_ObjectError__YAXW4scriptInstance_t__PBD_Z(0,uVar2);
     }
@@ -1326,7 +1326,7 @@ void _ScriptEnt_RotateAxis__YAXUscr_entref_t__H_Z(undefined8 param_1,int param_2
 
 {
   bool bVar1;
-  int iVar2;
+  uint uVar2;
   undefined8 in_r0;
   char cVar4;
   undefined8 uVar3;
@@ -1351,12 +1351,12 @@ void _ScriptEnt_RotateAxis__YAXUscr_entref_t__H_Z(undefined8 param_1,int param_2
        cVar4 == '\0')) {
       trapWord(0x1f,in_r0,0x16);
     }
-    iVar2 = (uint)uStack00000010 * 0x31c;
-    local_10 = &g_entities + (uint)uStack00000010 * 199;
-    if ((((*(short *)(&DAT_83eaa536 + iVar2) != DAT_841be8d8) &&
-         (*(short *)(&DAT_83eaa536 + iVar2) != DAT_841be8da)) &&
-        (*(short *)(&DAT_83eaa536 + iVar2) != DAT_841be8dc)) &&
-       (*(short *)(&DAT_83eaa536 + iVar2) != DAT_841be8a0)) {
+    uVar2 = (uint)uStack00000010;
+    local_10 = &g_entities + uVar2 * 199;
+    if (((((&DAT_83eaa536)[uVar2 * 0x18e] != DAT_841be8d8) &&
+         ((&DAT_83eaa536)[uVar2 * 0x18e] != DAT_841be8da)) &&
+        ((&DAT_83eaa536)[uVar2 * 0x18e] != DAT_841be8dc)) &&
+       ((&DAT_83eaa536)[uVar2 * 0x18e] != DAT_841be8a0)) {
       uVar3 = _va__YAPADPBDZZ(0xffffffff82085660,uStack00000010);
       _Scr_ObjectError__YAXW4scriptInstance_t__PBD_Z(0,uVar3);
     }
@@ -1426,7 +1426,7 @@ void _ScriptEntCmd_Vibrate__YAXUscr_entref_t___Z(undefined8 param_1)
 
 {
   bool bVar1;
-  int iVar2;
+  uint uVar2;
   undefined8 in_r0;
   char cVar4;
   undefined8 uVar3;
@@ -1459,12 +1459,12 @@ void _ScriptEntCmd_Vibrate__YAXUscr_entref_t___Z(undefined8 param_1)
        cVar4 == '\0')) {
       trapWord(0x1f,in_r0,0x16);
     }
-    iVar2 = (uint)uStack00000010 * 0x31c;
-    local_3c = &g_entities + (uint)uStack00000010 * 199;
-    if ((((*(short *)(&DAT_83eaa536 + iVar2) != DAT_841be8d8) &&
-         (*(short *)(&DAT_83eaa536 + iVar2) != DAT_841be8da)) &&
-        (*(short *)(&DAT_83eaa536 + iVar2) != DAT_841be8dc)) &&
-       (*(short *)(&DAT_83eaa536 + iVar2) != DAT_841be8a0)) {
+    uVar2 = (uint)uStack00000010;
+    local_3c = &g_entities + uVar2 * 199;
+    if (((((&DAT_83eaa536)[uVar2 * 0x18e] != DAT_841be8d8) &&
+         ((&DAT_83eaa536)[uVar2 * 0x18e] != DAT_841be8da)) &&
+        ((&DAT_83eaa536)[uVar2 * 0x18e] != DAT_841be8dc)) &&
+       ((&DAT_83eaa536)[uVar2 * 0x18e] != DAT_841be8a0)) {
       uVar3 = _va__YAPADPBDZZ(0xffffffff82085660,uStack00000010);
       _Scr_ObjectError__YAXW4scriptInstance_t__PBD_Z(0,uVar3);
     }
@@ -1518,7 +1518,7 @@ void _ScriptEntCmd_RotateVelocity__YAXUscr_entref_t___Z(undefined8 param_1)
 
 {
   bool bVar1;
-  int iVar2;
+  uint uVar2;
   undefined8 in_r0;
   char cVar4;
   undefined8 uVar3;
@@ -1540,12 +1540,12 @@ void _ScriptEntCmd_RotateVelocity__YAXUscr_entref_t___Z(undefined8 param_1)
        cVar4 == '\0')) {
       trapWord(0x1f,in_r0,0x16);
     }
-    iVar2 = (uint)uStack00000010 * 0x31c;
-    local_18 = &g_entities + (uint)uStack00000010 * 199;
-    if ((((*(short *)(&DAT_83eaa536 + iVar2) != DAT_841be8d8) &&
-         (*(short *)(&DAT_83eaa536 + iVar2) != DAT_841be8da)) &&
-        (*(short *)(&DAT_83eaa536 + iVar2) != DAT_841be8dc)) &&
-       (*(short *)(&DAT_83eaa536 + iVar2) != DAT_841be8a0)) {
+    uVar2 = (uint)uStack00000010;
+    local_18 = &g_entities + uVar2 * 199;
+    if (((((&DAT_83eaa536)[uVar2 * 0x18e] != DAT_841be8d8) &&
+         ((&DAT_83eaa536)[uVar2 * 0x18e] != DAT_841be8da)) &&
+        ((&DAT_83eaa536)[uVar2 * 0x18e] != DAT_841be8dc)) &&
+       ((&DAT_83eaa536)[uVar2 * 0x18e] != DAT_841be8a0)) {
       uVar3 = _va__YAPADPBDZZ(0xffffffff82085660,uStack00000010);
       _Scr_ObjectError__YAXW4scriptInstance_t__PBD_Z(0,uVar3);
     }
@@ -1919,13 +1919,14 @@ void _ScriptEntCmd_PhysicsLaunch__YAXUscr_entref_t___Z(undefined8 param_1)
 
 {
   bool bVar1;
+  uint uVar2;
   undefined8 in_r0;
-  char cVar4;
-  undefined8 uVar2;
-  int iVar3;
-  double dVar5;
+  char cVar5;
+  undefined8 uVar3;
+  int iVar4;
   double dVar6;
   double dVar7;
+  double dVar8;
   ushort uStack00000010;
   short sStack00000012;
   undefined1 local_50 [4];
@@ -1945,26 +1946,26 @@ void _ScriptEntCmd_PhysicsLaunch__YAXUscr_entref_t___Z(undefined8 param_1)
     uStack00000010 = (ushort)((ulonglong)param_1 >> 0x30);
     bVar1 = 0x3ff < uStack00000010;
     if ((bVar1) &&
-       (cVar4 = Assert_MyHandler(0xffffffff82085550,0x4e4,0,0xffffffff8206989c,0xffffffff8200143a),
-       cVar4 == '\0')) {
+       (cVar5 = Assert_MyHandler(0xffffffff82085550,0x4e4,0,0xffffffff8206989c,0xffffffff8200143a),
+       cVar5 == '\0')) {
       trapWord(0x1f,in_r0,0x16);
     }
-    iVar3 = (uint)uStack00000010 * 0x31c;
-    local_34 = &g_entities + (uint)uStack00000010 * 199;
-    if ((((*(short *)(&DAT_83eaa536 + iVar3) != DAT_841be8d8) &&
-         (*(short *)(&DAT_83eaa536 + iVar3) != DAT_841be8da)) &&
-        (*(short *)(&DAT_83eaa536 + iVar3) != DAT_841be8dc)) &&
-       (*(short *)(&DAT_83eaa536 + iVar3) != DAT_841be8a0)) {
-      uVar2 = _va__YAPADPBDZZ(0xffffffff82085660,uStack00000010);
-      _Scr_ObjectError__YAXW4scriptInstance_t__PBD_Z(0,uVar2);
+    uVar2 = (uint)uStack00000010;
+    local_34 = &g_entities + uVar2 * 199;
+    if (((((&DAT_83eaa536)[uVar2 * 0x18e] != DAT_841be8d8) &&
+         ((&DAT_83eaa536)[uVar2 * 0x18e] != DAT_841be8da)) &&
+        ((&DAT_83eaa536)[uVar2 * 0x18e] != DAT_841be8dc)) &&
+       ((&DAT_83eaa536)[uVar2 * 0x18e] != DAT_841be8a0)) {
+      uVar3 = _va__YAPADPBDZZ(0xffffffff82085660,uStack00000010);
+      _Scr_ObjectError__YAXW4scriptInstance_t__PBD_Z(0,uVar3);
     }
   }
   else {
     _Scr_ObjectError__YAXW4scriptInstance_t__PBD_Z(0,0xffffffff82021a10);
     local_34 = (gentity_t **)0x0;
   }
-  iVar3 = _Scr_GetNumParam__YAIW4scriptInstance_t___Z(0);
-  if (iVar3 == 2) {
+  iVar4 = _Scr_GetNumParam__YAIW4scriptInstance_t___Z(0);
+  if (iVar4 == 2) {
     _Scr_GetVector__YAXW4scriptInstance_t__IAATvec3_t___Z(0,0,local_40);
     _Scr_GetVector__YAXW4scriptInstance_t__IAATvec3_t___Z(0,1,local_50);
   }
@@ -1978,11 +1979,11 @@ void _ScriptEntCmd_PhysicsLaunch__YAXUscr_entref_t___Z(undefined8 param_1)
     local_30 = _CM_ClipHandleToModel__YAPAUcmodel_t__I_Z(*(undefined2 *)(local_34 + 0x37));
     local_2c = DAT_842910a4 + *(int *)(local_30 + 0x44) * 0x14;
     if (*(short *)(local_2c + 2) == 0) {
-      dVar7 = (double)(float)local_34[0x4f];
-      dVar6 = (double)(float)local_34[0x4e];
-      dVar5 = (double)(float)local_34[0x4d];
-      uVar2 = _SL_ConvertToString__YAPBDI_Z(*(undefined2 *)((int)local_34 + 0x17a));
-      _Com_PrintWarning__YAXHPBDZZ(0x13,0xffffffff82085858,uVar2,dVar5,dVar6,dVar7);
+      dVar8 = (double)(float)local_34[0x4f];
+      dVar7 = (double)(float)local_34[0x4e];
+      dVar6 = (double)(float)local_34[0x4d];
+      uVar3 = _SL_ConvertToString__YAPBDI_Z(*(undefined2 *)((int)local_34 + 0x17a));
+      _Com_PrintWarning__YAXHPBDZZ(0x13,0xffffffff82085858,uVar3,dVar6,dVar7,dVar8);
       _Scr_Error__YAXW4scriptInstance_t__PBD_N_Z(0,0xffffffff82085820,0);
       return;
     }

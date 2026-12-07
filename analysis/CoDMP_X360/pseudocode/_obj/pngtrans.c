@@ -122,3 +122,436 @@ void png_set_invert_mono(int param_1)
   return;
 }
 
+
+// 825D0B30  png_do_invert  (line unknown)
+
+/* WARNING: Removing unreachable block (ram,0x825d0bc0) */
+
+void png_do_invert(int param_1,int param_2)
+
+{
+  byte *pbVar1;
+  longlong lVar2;
+  ulonglong uVar3;
+  byte *pbVar4;
+  
+  if (*(char *)(param_1 + 8) == '\0') {
+    uVar3 = (ulonglong)*(uint *)(param_1 + 4);
+    if (uVar3 != 0) {
+      pbVar4 = (byte *)(param_2 + -1);
+      do {
+        pbVar1 = pbVar4 + 1;
+        pbVar4 = pbVar4 + 1;
+        *pbVar4 = ~*pbVar1;
+        uVar3 = uVar3 - 1;
+      } while (uVar3 != 0);
+      return;
+    }
+    return;
+  }
+  if (*(char *)(param_1 + 8) != '\x04') {
+    return;
+  }
+  if (*(char *)(param_1 + 9) == '\b') {
+    if (*(int *)(param_1 + 4) != 0) {
+      pbVar4 = (byte *)(param_2 + -2);
+      lVar2 = (ulonglong)(*(int *)(param_1 + 4) - 1U >> 1) + 1;
+      do {
+        pbVar1 = pbVar4 + 2;
+        pbVar4 = pbVar4 + 2;
+        *pbVar4 = ~*pbVar1;
+        lVar2 = lVar2 + -1;
+      } while (lVar2 != 0);
+      return;
+    }
+    return;
+  }
+  if (*(char *)(param_1 + 9) == '\x10') {
+    if (*(int *)(param_1 + 4) != 0) {
+      pbVar4 = (byte *)(param_2 + -3);
+      lVar2 = (ulonglong)(*(int *)(param_1 + 4) - 1U >> 2) + 1;
+      do {
+        pbVar1 = pbVar4 + 4;
+        pbVar4[3] = ~pbVar4[3];
+        pbVar4 = pbVar4 + 4;
+        *pbVar4 = ~*pbVar1;
+        lVar2 = lVar2 + -1;
+      } while (lVar2 != 0);
+      return;
+    }
+    return;
+  }
+  return;
+}
+
+
+// 825D0C20  png_do_swap  (line unknown)
+
+void png_do_swap(int *param_1,int param_2)
+
+{
+  undefined1 uVar1;
+  longlong lVar2;
+  undefined1 *puVar3;
+  
+  if (*(char *)((int)param_1 + 9) != '\x10') {
+    return;
+  }
+  lVar2 = (longlong)(int)(uint)*(byte *)((int)param_1 + 10) * (longlong)*param_1;
+  if (lVar2 == 0) {
+    return;
+  }
+  puVar3 = (undefined1 *)(param_2 + -1);
+  do {
+    uVar1 = puVar3[1];
+    puVar3[1] = puVar3[2];
+    puVar3 = puVar3 + 2;
+    *puVar3 = uVar1;
+    lVar2 = lVar2 + -1;
+  } while (lVar2 != 0);
+  return;
+}
+
+
+// 825D0C60  png_do_packswap  (line unknown)
+
+void png_do_packswap(int param_1,uint param_2)
+
+{
+  byte bVar1;
+  byte *pbVar2;
+  uint uVar3;
+  int iVar4;
+  undefined *puVar5;
+  undefined1 *puVar6;
+  
+  bVar1 = *(byte *)(param_1 + 9);
+  if (7 < bVar1) {
+    return;
+  }
+  uVar3 = *(int *)(param_1 + 4) + param_2;
+  if (bVar1 == 1) {
+    puVar5 = &DAT_8209b4f0;
+  }
+  else if (bVar1 == 2) {
+    puVar5 = &DAT_8209b5f0;
+  }
+  else {
+    if (bVar1 != 4) {
+      return;
+    }
+    puVar5 = &DAT_8209b6f0;
+  }
+  if (uVar3 <= param_2) {
+    return;
+  }
+  iVar4 = uVar3 - param_2;
+  puVar6 = (undefined1 *)(param_2 - 1);
+  do {
+    pbVar2 = puVar6 + 1;
+    puVar6 = puVar6 + 1;
+    *puVar6 = puVar5[*pbVar2];
+    iVar4 = iVar4 + -1;
+  } while (iVar4 != 0);
+  return;
+}
+
+
+// 825D0CE0  png_do_strip_channel  (line unknown)
+
+void png_do_strip_channel(int param_1,undefined1 *param_2,int param_3)
+
+{
+  undefined1 *puVar2;
+  longlong lVar1;
+  undefined1 *puVar3;
+  undefined1 *puVar4;
+  undefined1 uVar5;
+  undefined1 *puVar6;
+  
+  puVar2 = param_2 + *(int *)(param_1 + 4);
+  puVar6 = param_2;
+  if (*(char *)(param_1 + 10) == '\x02') {
+    if (*(char *)(param_1 + 9) == '\b') {
+      if (param_3 == 0) {
+        puVar3 = param_2 + 2;
+        puVar6 = param_2 + 1;
+      }
+      else {
+        puVar3 = param_2 + 1;
+      }
+      if (puVar3 < puVar2) {
+        puVar4 = puVar3 + -2;
+        lVar1 = (ulonglong)((uint)(puVar2 + (-1 - (int)puVar3)) >> 1) + 1;
+        do {
+          puVar4 = puVar4 + 2;
+          *puVar6 = *puVar4;
+          puVar6 = puVar6 + 1;
+          lVar1 = lVar1 + -1;
+        } while (lVar1 != 0);
+      }
+      uVar5 = 8;
+    }
+    else {
+      if (*(char *)(param_1 + 9) != '\x10') {
+        return;
+      }
+      if (param_3 == 0) {
+        puVar3 = param_2 + 4;
+        puVar6 = param_2 + 2;
+      }
+      else {
+        puVar3 = param_2 + 2;
+      }
+      for (; puVar3 < puVar2; puVar3 = puVar3 + 4) {
+        *puVar6 = *puVar3;
+        puVar6[1] = puVar3[1];
+        puVar6 = puVar6 + 2;
+      }
+      uVar5 = 0x10;
+    }
+    *(undefined1 *)(param_1 + 0xb) = uVar5;
+    *(undefined1 *)(param_1 + 10) = 1;
+    if (*(char *)(param_1 + 8) == '\x04') {
+      *(undefined1 *)(param_1 + 8) = 0;
+      *(int *)(param_1 + 4) = (int)puVar6 - (int)param_2;
+      return;
+    }
+  }
+  else {
+    if (*(char *)(param_1 + 10) != '\x04') {
+      return;
+    }
+    if (*(char *)(param_1 + 9) == '\b') {
+      if (param_3 == 0) {
+        puVar3 = param_2 + 4;
+        puVar6 = param_2 + 3;
+      }
+      else {
+        puVar3 = param_2 + 1;
+      }
+      for (; puVar3 < puVar2; puVar3 = puVar3 + 4) {
+        *puVar6 = *puVar3;
+        puVar6[1] = puVar3[1];
+        puVar6[2] = puVar3[2];
+        puVar6 = puVar6 + 3;
+      }
+      uVar5 = 0x18;
+    }
+    else {
+      if (*(char *)(param_1 + 9) != '\x10') {
+        return;
+      }
+      if (param_3 == 0) {
+        puVar3 = param_2 + 8;
+        puVar6 = param_2 + 6;
+      }
+      else {
+        puVar3 = param_2 + 2;
+      }
+      for (; puVar3 < puVar2; puVar3 = puVar3 + 8) {
+        *puVar6 = *puVar3;
+        puVar6[1] = puVar3[1];
+        puVar6[2] = puVar3[2];
+        puVar6[3] = puVar3[3];
+        puVar6[4] = puVar3[4];
+        puVar6[5] = puVar3[5];
+        puVar6 = puVar6 + 6;
+      }
+      uVar5 = 0x30;
+    }
+    *(undefined1 *)(param_1 + 0xb) = uVar5;
+    *(undefined1 *)(param_1 + 10) = 3;
+    if (*(char *)(param_1 + 8) == '\x06') {
+      *(undefined1 *)(param_1 + 8) = 2;
+    }
+  }
+  *(int *)(param_1 + 4) = (int)puVar6 - (int)param_2;
+  return;
+}
+
+
+// 825D0EC8  png_do_bgr  (line unknown)
+
+void png_do_bgr(uint *param_1,int param_2)
+
+{
+  byte bVar1;
+  undefined1 uVar2;
+  undefined1 uVar3;
+  undefined1 *puVar4;
+  ulonglong uVar5;
+  
+  bVar1 = *(byte *)(param_1 + 2);
+  if ((bVar1 & 2) == 0) {
+    return;
+  }
+  uVar5 = (ulonglong)*param_1;
+  if (*(char *)((int)param_1 + 9) == '\b') {
+    if (bVar1 == 2) {
+      if (uVar5 == 0) {
+        return;
+      }
+      puVar4 = (undefined1 *)(param_2 + -1);
+      do {
+        uVar2 = puVar4[1];
+        puVar4[1] = puVar4[3];
+        puVar4 = puVar4 + 3;
+        *puVar4 = uVar2;
+        uVar5 = uVar5 - 1;
+      } while (uVar5 != 0);
+      return;
+    }
+    if (bVar1 != 6) {
+      return;
+    }
+    if (uVar5 == 0) {
+      return;
+    }
+    puVar4 = (undefined1 *)(param_2 + -2);
+    do {
+      uVar2 = puVar4[2];
+      puVar4[2] = puVar4[4];
+      puVar4 = puVar4 + 4;
+      *puVar4 = uVar2;
+      uVar5 = uVar5 - 1;
+    } while (uVar5 != 0);
+    return;
+  }
+  if (*(char *)((int)param_1 + 9) != '\x10') {
+    return;
+  }
+  if (bVar1 == 2) {
+    if (uVar5 == 0) {
+      return;
+    }
+    puVar4 = (undefined1 *)(param_2 + -1);
+    do {
+      uVar2 = puVar4[5];
+      uVar3 = puVar4[2];
+      puVar4[5] = puVar4[1];
+      puVar4[1] = uVar2;
+      puVar4[2] = puVar4[6];
+      puVar4 = puVar4 + 6;
+      *puVar4 = uVar3;
+      uVar5 = uVar5 - 1;
+    } while (uVar5 != 0);
+    return;
+  }
+  if (bVar1 != 6) {
+    return;
+  }
+  if (uVar5 == 0) {
+    return;
+  }
+  puVar4 = (undefined1 *)(param_2 + -3);
+  do {
+    uVar2 = puVar4[7];
+    uVar3 = puVar4[4];
+    puVar4[7] = puVar4[3];
+    puVar4[3] = uVar2;
+    puVar4[4] = puVar4[8];
+    puVar4 = puVar4 + 8;
+    *puVar4 = uVar3;
+    uVar5 = uVar5 - 1;
+  } while (uVar5 != 0);
+  return;
+}
+
+
+// 825D0FD0  png_do_check_palette_indexes  (line unknown)
+
+void png_do_check_palette_indexes(int param_1,int *param_2)
+
+{
+  byte *pbVar1;
+  uint uVar2;
+  uint uVar3;
+  byte *pbVar4;
+  
+  uVar3 = (uint)*(byte *)((int)param_2 + 9);
+  if (1 << (*(byte *)((int)param_2 + 9) & 0x3f) <= (int)(uint)*(ushort *)(param_1 + 0x624)) {
+    return;
+  }
+  if (*(ushort *)(param_1 + 0x624) == 0) {
+    return;
+  }
+  pbVar1 = *(byte **)(param_1 + 0x600);
+  pbVar4 = pbVar1 + param_2[1];
+  uVar2 = -((uint)*(byte *)((int)param_2 + 0xb) * *param_2) & 7;
+  if (7 < uVar3 - 1) {
+    return;
+  }
+  if (uVar3 != 2) {
+    if (uVar3 != 3) {
+      if (uVar3 == 4) {
+        if (pbVar4 <= pbVar1) {
+          return;
+        }
+        do {
+          uVar3 = *pbVar4 >> uVar2 & 0xf;
+          if (*(int *)(param_1 + 0x628) < (int)uVar3) {
+            *(uint *)(param_1 + 0x628) = uVar3;
+          }
+          uVar3 = (uint)(byte)((*pbVar4 >> uVar2) >> 4);
+          if (*(int *)(param_1 + 0x628) < (int)uVar3) {
+            *(uint *)(param_1 + 0x628) = uVar3;
+          }
+          pbVar4 = pbVar4 + -1;
+          uVar2 = 0;
+        } while (*(byte **)(param_1 + 0x600) < pbVar4);
+        return;
+      }
+      if (((uVar3 != 5) && (uVar3 != 6)) && (uVar3 != 7)) {
+        if (uVar3 == 1) {
+          if (pbVar4 <= pbVar1) {
+            return;
+          }
+          do {
+            if (*pbVar4 >> uVar2 != 0) {
+              *(undefined4 *)(param_1 + 0x628) = 1;
+            }
+            pbVar4 = pbVar4 + -1;
+            uVar2 = 0;
+          } while (*(byte **)(param_1 + 0x600) < pbVar4);
+          return;
+        }
+        if (pbVar4 <= pbVar1) {
+          return;
+        }
+        do {
+          if (*(int *)(param_1 + 0x628) < (int)(uint)*pbVar4) {
+            *(uint *)(param_1 + 0x628) = (uint)*pbVar4;
+          }
+          pbVar4 = pbVar4 + -1;
+        } while (*(byte **)(param_1 + 0x600) < pbVar4);
+      }
+    }
+    return;
+  }
+  if (pbVar4 <= pbVar1) {
+    return;
+  }
+  do {
+    uVar3 = *pbVar4 >> uVar2 & 3;
+    if (*(int *)(param_1 + 0x628) < (int)uVar3) {
+      *(uint *)(param_1 + 0x628) = uVar3;
+    }
+    uVar3 = (byte)((*pbVar4 >> uVar2) >> 2) & 3;
+    if (*(int *)(param_1 + 0x628) < (int)uVar3) {
+      *(uint *)(param_1 + 0x628) = uVar3;
+    }
+    uVar3 = (byte)((*pbVar4 >> uVar2) >> 4) & 3;
+    if (*(int *)(param_1 + 0x628) < (int)uVar3) {
+      *(uint *)(param_1 + 0x628) = uVar3;
+    }
+    uVar3 = (uint)(byte)((*pbVar4 >> uVar2) >> 6);
+    if (*(int *)(param_1 + 0x628) < (int)uVar3) {
+      *(uint *)(param_1 + 0x628) = uVar3;
+    }
+    pbVar4 = pbVar4 + -1;
+    uVar2 = 0;
+  } while (*(byte **)(param_1 + 0x600) < pbVar4);
+  return;
+}
+

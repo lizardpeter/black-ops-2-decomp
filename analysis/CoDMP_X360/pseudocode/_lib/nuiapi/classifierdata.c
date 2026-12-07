@@ -80,206 +80,388 @@ _Read_ClassifierDataBaseClassForOneJoint_Gesture__UAAJPAX_Z(int param_1,undefine
 
 // 82AD5708  ?Read@ClassifierDataBaseClassForTwoJoints@Gesture@@UAAJPAU_iobuf@@@Z  (line unknown)
 
-void _Read_ClassifierDataBaseClassForTwoJoints_Gesture__UAAJPAU_iobuf___Z(void)
+void _Read_ClassifierDataBaseClassForTwoJoints_Gesture__UAAJPAU_iobuf___Z
+               (undefined8 param_1,FILE *param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  int iVar2;
+  undefined8 uVar1;
+  uint uVar3;
+  undefined4 *puVar4;
+  undefined4 local_30 [12];
+  
+  iVar2 = __savegprlr_29();
+  uVar1 = _Read_ClassifierData_Gesture__UAAJPAU_iobuf___Z();
+  if (-1 < (int)uVar1) {
+    uVar3 = 0;
+    puVar4 = (undefined4 *)(iVar2 + 0x14);
+    do {
+      fread(local_30,4,1,param_2);
+      iVar2 = ferror(param_2);
+      if (iVar2 != 0) {
+        uVar1 = 0xffffffff80004005;
+        break;
+      }
+      uVar3 = uVar3 + 1;
+      puVar4 = puVar4 + 1;
+      *puVar4 = local_30[0];
+      uVar1 = 0;
+    } while (uVar3 < 2);
+  }
+  __restgprlr_29(uVar1);
+  return;
 }
 
 
 // 82AD5780  ?Read@ClassifierDataBaseClassForTwoJoints@Gesture@@UAAJPAX@Z  (line unknown)
 
-void _Read_ClassifierDataBaseClassForTwoJoints_Gesture__UAAJPAX_Z(void)
+void _Read_ClassifierDataBaseClassForTwoJoints_Gesture__UAAJPAX_Z
+               (undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  int iVar2;
+  undefined8 uVar1;
+  undefined4 *puVar3;
+  longlong lVar4;
+  undefined4 local_30 [12];
+  
+  iVar2 = __savegprlr_29();
+  uVar1 = _Read_ClassifierData_Gesture__UAAJPAX_Z();
+  if (-1 < (int)uVar1) {
+    puVar3 = (undefined4 *)(iVar2 + 0x14);
+    lVar4 = 2;
+    do {
+      _mread_Gesture__YAIPAXII0_Z(local_30,4,1,param_2);
+      lVar4 = lVar4 + -1;
+      puVar3 = puVar3 + 1;
+      *puVar3 = local_30[0];
+    } while (lVar4 != 0);
+    uVar1 = 0;
+  }
+  __restgprlr_29(uVar1);
+  return;
 }
 
 
 // 82AD57D8  ?Read@ClassifierDataBaseClassForThreeJoints@Gesture@@UAAJPAU_iobuf@@@Z  (line unknown)
 
-void _Read_ClassifierDataBaseClassForThreeJoints_Gesture__UAAJPAU_iobuf___Z(void)
+void _Read_ClassifierDataBaseClassForThreeJoints_Gesture__UAAJPAU_iobuf___Z
+               (undefined8 param_1,FILE *param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  int iVar2;
+  undefined8 uVar1;
+  uint uVar3;
+  undefined4 *puVar4;
+  undefined4 local_30 [12];
+  
+  iVar2 = __savegprlr_29();
+  uVar1 = _Read_ClassifierData_Gesture__UAAJPAU_iobuf___Z();
+  if (-1 < (int)uVar1) {
+    uVar3 = 0;
+    puVar4 = (undefined4 *)(iVar2 + 0x14);
+    do {
+      fread(local_30,4,1,param_2);
+      iVar2 = ferror(param_2);
+      if (iVar2 != 0) {
+        uVar1 = 0xffffffff80004005;
+        break;
+      }
+      uVar3 = uVar3 + 1;
+      puVar4 = puVar4 + 1;
+      *puVar4 = local_30[0];
+      uVar1 = 0;
+    } while (uVar3 < 3);
+  }
+  __restgprlr_29(uVar1);
+  return;
 }
 
 
 // 82AD5850  ?Read@ClassifierDataBaseClassForThreeJoints@Gesture@@UAAJPAX@Z  (line unknown)
 
-void _Read_ClassifierDataBaseClassForThreeJoints_Gesture__UAAJPAX_Z(void)
+void _Read_ClassifierDataBaseClassForThreeJoints_Gesture__UAAJPAX_Z
+               (undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  int iVar2;
+  undefined8 uVar1;
+  undefined4 *puVar3;
+  longlong lVar4;
+  undefined4 local_30 [12];
+  
+  iVar2 = __savegprlr_29();
+  uVar1 = _Read_ClassifierData_Gesture__UAAJPAX_Z();
+  if (-1 < (int)uVar1) {
+    puVar3 = (undefined4 *)(iVar2 + 0x14);
+    lVar4 = 3;
+    do {
+      _mread_Gesture__YAIPAXII0_Z(local_30,4,1,param_2);
+      lVar4 = lVar4 + -1;
+      puVar3 = puVar3 + 1;
+      *puVar3 = local_30[0];
+    } while (lVar4 != 0);
+    uVar1 = 0;
+  }
+  __restgprlr_29(uVar1);
+  return;
 }
 
 
 // 82AD58A8  ?Update@ClassifierDataUsingDiffPositionX@Gesture@@UAAXIPAX@Z  (line unknown)
 
-/* WARNING: Control flow encountered bad instruction data */
-
 void _Update_ClassifierDataUsingDiffPositionX_Gesture__UAAXIPAX_Z(int param_1,int param_2)
 
 {
-  RingBuffer **ppRVar1;
-  undefined1 in_vs40 [16];
-  undefined1 in_vs42 [16];
-  undefined1 in_vs43 [16];
+  uint uVar1;
+  RingBuffer **ppRVar2;
+  undefined1 auVar3 [16];
+  undefined4 local_10;
+  undefined4 uStack_c;
+  undefined4 uStack_8;
   
-  ppRVar1 = &Gesture::ClassifierData::m_SkeletonDataHistory + param_2 * 0x154 +
+  ppRVar2 = &Gesture::ClassifierData::m_SkeletonDataHistory + param_2 * 0x154 +
             (int)(&Gesture::ClassifierData::m_SkeletonDataHistory)[param_2 * 0x154] * 0x70 + 4;
-  if (*ppRVar1 == (RingBuffer *)0x2) {
+  if (*ppRVar2 == (RingBuffer *)0x2) {
     if (*(int *)(param_1 + 0x14) == 0) {
-      if ((ppRVar1[*(int *)(param_1 + 0x18) + 0x58] != (RingBuffer *)0x0) &&
-         (ppRVar1[*(int *)(param_1 + 0x1c) + 0x58] != (RingBuffer *)0x0)) goto LAB_82ad5938;
+      if ((ppRVar2[*(int *)(param_1 + 0x18) + 0x58] != (RingBuffer *)0x0) &&
+         (ppRVar2[*(int *)(param_1 + 0x1c) + 0x58] != (RingBuffer *)0x0)) goto LAB_82ad5938;
     }
-    else if ((ppRVar1[*(int *)(param_1 + 0x18) + 0x58] == (RingBuffer *)0x2) &&
-            (ppRVar1[*(int *)(param_1 + 0x1c) + 0x58] == (RingBuffer *)0x2)) {
+    else if ((ppRVar2[*(int *)(param_1 + 0x18) + 0x58] == (RingBuffer *)0x2) &&
+            (ppRVar2[*(int *)(param_1 + 0x1c) + 0x58] == (RingBuffer *)0x2)) {
 LAB_82ad5938:
-      altv207_13(in_vs40,in_vs43);
-      altv207_13(in_vs42,in_vs43);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-      halt_baddata();
+      uVar1 = *(uint *)(param_1 + 0xc);
+      auVar3 = vectorSubtractFloatingPoint
+                         (*(undefined1 (*) [16])(ppRVar2 + (*(int *)(param_1 + 0x18) + 2) * 4),
+                          *(undefined1 (*) [16])(ppRVar2 + (*(int *)(param_1 + 0x1c) + 2) * 4));
+      if (uVar1 == 0) {
+        local_10 = auVar3._0_4_;
+        uStack_8 = local_10;
+      }
+      else if (uVar1 == 1) {
+        uStack_c = auVar3._4_4_;
+        uStack_8 = uStack_c;
+      }
+      else {
+        if (2 < uVar1) {
+          return;
+        }
+        uStack_8 = auVar3._8_4_;
+      }
+      goto LAB_82ad5918;
     }
   }
-  *(undefined4 *)((param_2 + 1) * 4 + param_1) = 0xff7fffff;
+  uStack_8 = 0xff7fffff;
+LAB_82ad5918:
+  *(undefined4 *)((param_2 + 1) * 4 + param_1) = uStack_8;
   return;
 }
 
 
 // 82AD5990  ?Update@ClassifierDataUsingAngles@Gesture@@UAAXIPAX@Z  (line unknown)
+// global _g_XMASinEstCoefficients 82000ef0 HighGlobal undefined1[16] (16)
+// global _g_XMASinEstConstants 82000f00 HighGlobal undefined1[16] (16)
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void _Update_ClassifierDataUsingAngles_Gesture__UAAXIPAX_Z(int param_1,int param_2)
+void _Update_ClassifierDataUsingAngles_Gesture__UAAXIPAX_Z(int param_1,longlong param_2)
 
 {
-  RingBuffer **ppRVar1;
+  undefined1 auVar1 [32];
+  undefined1 auVar2 [32];
+  undefined1 auVar3 [16];
+  RingBuffer **ppRVar4;
+  undefined1 auVar5 [16];
+  undefined1 auVar6 [16];
+  undefined1 auVar7 [16];
+  undefined1 auVar8 [16];
+  undefined1 auVar9 [16];
+  undefined1 auVar10 [16];
+  undefined1 auVar11 [16];
+  undefined1 auVar12 [16];
+  undefined1 auVar13 [16];
+  undefined1 auVar14 [16];
+  undefined1 auVar15 [16];
+  undefined1 auVar16 [16];
+  undefined1 auVar17 [16];
+  float local_20;
   
-  ppRVar1 = &Gesture::ClassifierData::m_SkeletonDataHistory + param_2 * 0x154 +
-            (int)(&Gesture::ClassifierData::m_SkeletonDataHistory)[param_2 * 0x154] * 0x70 + 4;
-  if (*ppRVar1 == (RingBuffer *)0x2) {
+  ppRVar4 = &Gesture::ClassifierData::m_SkeletonDataHistory + (int)param_2 * 0x154 +
+            (int)(&Gesture::ClassifierData::m_SkeletonDataHistory)[(int)param_2 * 0x154] * 0x70 + 4;
+  if (*ppRVar4 == (RingBuffer *)0x2) {
     if (*(int *)(param_1 + 0x14) == 0) {
-      if (((ppRVar1[*(int *)(param_1 + 0x18) + 0x58] != (RingBuffer *)0x0) &&
-          (ppRVar1[*(int *)(param_1 + 0x1c) + 0x58] != (RingBuffer *)0x0)) &&
-         (ppRVar1[*(int *)(param_1 + 0x20) + 0x58] != (RingBuffer *)0x0)) {
-        halt_baddata();
-      }
+      if (((ppRVar4[*(int *)(param_1 + 0x18) + 0x58] != (RingBuffer *)0x0) &&
+          (ppRVar4[*(int *)(param_1 + 0x1c) + 0x58] != (RingBuffer *)0x0)) &&
+         (ppRVar4[*(int *)(param_1 + 0x20) + 0x58] != (RingBuffer *)0x0)) goto LAB_82ad5a48;
     }
-    else if (((ppRVar1[*(int *)(param_1 + 0x18) + 0x58] == (RingBuffer *)0x2) &&
-             (ppRVar1[*(int *)(param_1 + 0x1c) + 0x58] == (RingBuffer *)0x2)) &&
-            (ppRVar1[*(int *)(param_1 + 0x20) + 0x58] == (RingBuffer *)0x2)) {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-      halt_baddata();
+    else if (((ppRVar4[*(int *)(param_1 + 0x18) + 0x58] == (RingBuffer *)0x2) &&
+             (ppRVar4[*(int *)(param_1 + 0x1c) + 0x58] == (RingBuffer *)0x2)) &&
+            (ppRVar4[*(int *)(param_1 + 0x20) + 0x58] == (RingBuffer *)0x2)) {
+LAB_82ad5a48:
+      auVar15 = ZEXT416(0);
+      auVar13 = auVar15 | auVar15 << 0x20 | auVar15 << 0x40 | auVar15 << 0x60;
+      auVar15 = ZEXT416(0xffffffff);
+      auVar16 = auVar15 | auVar15 << 0x20 | auVar15 << 0x40 | auVar15 << 0x60;
+      auVar15 = vectorUnpackD3D(auVar13,4);
+      auVar12 = vectorConvertFromSignedFixedPointWord(auVar16,0);
+      auVar11 = vectorShiftLeftIntegerWord(auVar16,auVar16);
+      auVar15 = auVar15 >> ZEXT116(0);
+      auVar9 = vectorSubtractFloatingPoint
+                         (*(undefined1 (*) [16])(ppRVar4 + (*(int *)(param_1 + 0x18) + 2) * 4),
+                          *(undefined1 (*) [16])(ppRVar4 + (*(int *)(param_1 + 0x1c) + 2) * 4));
+      auVar10 = vectorSubtractFloatingPoint
+                          (*(undefined1 (*) [16])(ppRVar4 + (*(int *)(param_1 + 0x20) + 2) * 4),
+                           *(undefined1 (*) [16])(ppRVar4 + (*(int *)(param_1 + 0x1c) + 2) * 4));
+      auVar16 = _g_XMASinEstCoefficients >> ZEXT116(0x40);
+      auVar6 = _g_XMASinEstCoefficients >> ZEXT116(0x20);
+      auVar14 = _g_XMASinEstCoefficients >> ZEXT116(0);
+      auVar5 = _g_XMASinEstCoefficients >> ZEXT116(0x60);
+      auVar17 = _g_XMASinEstConstants >> ZEXT116(0x60);
+      auVar3 = _g_XMASinEstConstants >> ZEXT116(0x40);
+      auVar8 = vectorDotProduct3FloatingPoint(auVar9,auVar9);
+      auVar7 = vectorDotProduct3FloatingPoint(auVar10,auVar10);
+      auVar8 = vectorReciprocalSquareRootEstimateFloatingPoint(auVar8);
+      auVar7 = vectorReciprocalSquareRootEstimateFloatingPoint(auVar7);
+      auVar8 = vectorMultiplyFloatingPoint(auVar9,auVar8);
+      auVar7 = vectorMultiplyFloatingPoint(auVar10,auVar7);
+      auVar1._0_16_ = auVar13;
+      auVar1._16_16_ = auVar8;
+      auVar2._0_16_ = auVar13;
+      auVar2._16_16_ = auVar7;
+      auVar7 = vectorDotProduct4FloatingPoint(auVar1._8_16_,auVar2._8_16_);
+      auVar7 = vectorMaximumFloatingPoint(auVar12,auVar7);
+      auVar15 = vectorMinimumFloatingPoint
+                          (auVar15 & (undefined1  [16])0xffffffff | auVar15 << 0x20 |
+                           (auVar15 & (undefined1  [16])0xffffffff) << 0x40 | auVar15 << 0x60,auVar7
+                          );
+      auVar7 = auVar15 & ~auVar11;
+      auVar5 = vectorMultiplyFloatingPoint
+                         (auVar15,auVar5 & (undefined1  [16])0xffffffff | auVar5 << 0x20 |
+                                  (auVar5 & (undefined1  [16])0xffffffff) << 0x40 | auVar5 << 0x60);
+      auVar16 = vectorMultiplyFloatingPoint
+                          (auVar15,auVar16 & (undefined1  [16])0xffffffff | auVar16 << 0x20 |
+                                   (auVar16 & (undefined1  [16])0xffffffff) << 0x40 |
+                                   auVar16 << 0x60);
+      auVar15 = vectorMultiplyFloatingPoint(auVar15,auVar7);
+      auVar17 = vectorSubtractFloatingPoint
+                          (auVar17 & (undefined1  [16])0xffffffff | auVar17 << 0x20 |
+                           (auVar17 & (undefined1  [16])0xffffffff) << 0x40 | auVar17 << 0x60,auVar7
+                          );
+      auVar6 = vectorMultiplyAddFloatingPoint
+                         (auVar15,auVar6 & (undefined1  [16])0xffffffff | auVar6 << 0x20 |
+                                  (auVar6 & (undefined1  [16])0xffffffff) << 0x40 | auVar6 << 0x60,
+                          auVar16);
+      auVar15 = vectorMultiplyFloatingPoint
+                          (auVar15,auVar14 & (undefined1  [16])0xffffffff | auVar14 << 0x20 |
+                                   (auVar14 & (undefined1  [16])0xffffffff) << 0x40 |
+                                   auVar14 << 0x60);
+      auVar16 = vectorMultiplyFloatingPoint(auVar17,auVar7);
+      auVar14 = vectorReciprocalSquareRootEstimateFloatingPoint(auVar17);
+      auVar15 = vectorMultiplyAddFloatingPoint(auVar15,auVar16,auVar6);
+      auVar16 = vectorMultiplyFloatingPoint(auVar17,auVar14);
+      auVar15 = vectorMultiplyAddFloatingPoint(auVar5,auVar16,auVar15);
+      auVar15 = vectorSubtractFloatingPoint
+                          (auVar3 & (undefined1  [16])0xffffffff | auVar3 << 0x20 |
+                           (auVar3 & (undefined1  [16])0xffffffff) << 0x40 | auVar3 << 0x60,auVar15)
+      ;
+      local_20 = auVar15._0_4_;
+      *(float *)((int)((param_2 + 1U & 0xffffffff) << 2) + param_1) = local_20 * 57.295776;
+      return;
     }
   }
-  *(undefined4 *)((param_2 + 1) * 4 + param_1) = 0xff7fffff;
+  *(undefined4 *)((int)((param_2 + 1U & 0xffffffff) << 2) + param_1) = 0xff7fffff;
+                    /* WARNING: Read-only address (ram,0x82000ef0) is written */
+                    /* WARNING: Read-only address (ram,0x82000f00) is written */
   return;
 }
 
 
 // 82AD5B48  ?Update@ClassifierDataUsingMuscleForceX@Gesture@@UAAXIPAX@Z  (line unknown)
 
-/* WARNING: Control flow encountered bad instruction data */
-
 void _Update_ClassifierDataUsingMuscleForceX_Gesture__UAAXIPAX_Z(int param_1,longlong param_2)
 
 {
   int iVar1;
-  undefined4 uVar2;
+  int iVar2;
   RingBuffer **ppRVar3;
-  undefined1 in_vs42 [16];
-  undefined1 in_vs43 [16];
+  float fVar4;
   
   ppRVar3 = &Gesture::ClassifierData::m_SkeletonDataHistory + (int)param_2 * 0x154;
-  if (ppRVar3[(int)*ppRVar3 * 0x70 + 4] == (RingBuffer *)0x2) {
-    if (*(int *)(param_1 + 0x14) == 0) {
-      if (ppRVar3[(int)*ppRVar3 * 0x70 + *(int *)(param_1 + 0x18) + 0x5c] != (RingBuffer *)0x0)
-      goto LAB_82ad5bbc;
-    }
-    else if (ppRVar3[(int)*ppRVar3 * 0x70 + *(int *)(param_1 + 0x18) + 0x5c] == (RingBuffer *)0x2) {
-LAB_82ad5bbc:
-      iVar1 = *(int *)(param_1 + 0xc);
-      if (iVar1 == 0xb) {
-        altv207_13(in_vs42,in_vs43);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-        halt_baddata();
-      }
-      if (iVar1 == 0xc) {
-        altv207_13(in_vs42,in_vs43);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-        halt_baddata();
-      }
-      if (iVar1 != 0xd) {
-        uVar2 = 0;
-        if (*(float *)(&DAT_84ef9484 + *(int *)(param_1 + 0x18) * 0x160 + (int)param_2 * 0x1cf0) -
-            1.1920929e-07 < 0.0) {
-          uVar2 = 0xff7fffff;
-        }
-        *(undefined4 *)((int)((param_2 + 1U & 0xffffffff) << 2) + param_1) = uVar2;
-        return;
-      }
-      altv207_13(in_vs42,in_vs43);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-      halt_baddata();
-    }
+  if (ppRVar3[(int)*ppRVar3 * 0x70 + 4] != (RingBuffer *)0x2) {
+LAB_82ad5b74:
+    *(undefined4 *)((int)((param_2 + 1U & 0xffffffff) << 2) + param_1) = 0xff7fffff;
+    return;
   }
-  *(undefined4 *)((int)((param_2 + 1U & 0xffffffff) << 2) + param_1) = 0xff7fffff;
+  if (*(int *)(param_1 + 0x14) == 0) {
+    if (ppRVar3[(int)*ppRVar3 * 0x70 + *(int *)(param_1 + 0x18) + 0x5c] == (RingBuffer *)0x0)
+    goto LAB_82ad5b74;
+  }
+  else if (ppRVar3[(int)*ppRVar3 * 0x70 + *(int *)(param_1 + 0x18) + 0x5c] != (RingBuffer *)0x2)
+  goto LAB_82ad5b74;
+  iVar1 = *(int *)(param_1 + 0xc);
+  iVar2 = *(int *)(param_1 + 0x18) * 0x160 + (int)param_2 * 0x1cf0;
+  fVar4 = 0.0;
+  if (iVar1 == 0xb) {
+    fVar4 = *(float *)(&DAT_84ef93f0 + iVar2);
+  }
+  else if (iVar1 == 0xc) {
+    fVar4 = *(float *)(iVar2 + -0x7b106c0c);
+  }
+  else {
+    if (iVar1 != 0xd) goto LAB_82ad5c44;
+    fVar4 = *(float *)(iVar2 + -0x7b106c08);
+  }
+  fVar4 = fVar4 / *(float *)(&DAT_84ef9484 + iVar2);
+LAB_82ad5c44:
+  if (*(float *)(&DAT_84ef9484 + iVar2) - 1.1920929e-07 < 0.0) {
+    fVar4 = -3.4028235e+38;
+  }
+  *(float *)((int)((param_2 + 1U & 0xffffffff) << 2) + param_1) = fVar4;
   return;
 }
 
 
 // 82AD5C70  ?Update@ClassifierDataUsingMuscleTorqueX@Gesture@@UAAXIPAX@Z  (line unknown)
 
-/* WARNING: Control flow encountered bad instruction data */
-
 void _Update_ClassifierDataUsingMuscleTorqueX_Gesture__UAAXIPAX_Z(int param_1,longlong param_2)
 
 {
   int iVar1;
-  undefined4 uVar2;
+  int iVar2;
   RingBuffer **ppRVar3;
-  undefined1 in_vs42 [16];
-  undefined1 in_vs43 [16];
+  float fVar4;
   
   ppRVar3 = &Gesture::ClassifierData::m_SkeletonDataHistory + (int)param_2 * 0x154;
-  if (ppRVar3[(int)*ppRVar3 * 0x70 + 4] == (RingBuffer *)0x2) {
-    if (*(int *)(param_1 + 0x14) == 0) {
-      if (ppRVar3[(int)*ppRVar3 * 0x70 + *(int *)(param_1 + 0x18) + 0x5c] != (RingBuffer *)0x0)
-      goto LAB_82ad5ce4;
-    }
-    else if (ppRVar3[(int)*ppRVar3 * 0x70 + *(int *)(param_1 + 0x18) + 0x5c] == (RingBuffer *)0x2) {
-LAB_82ad5ce4:
-      iVar1 = *(int *)(param_1 + 0xc);
-      if (iVar1 == 0xe) {
-        altv207_13(in_vs42,in_vs43);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-        halt_baddata();
-      }
-      if (iVar1 == 0xf) {
-        altv207_13(in_vs42,in_vs43);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-        halt_baddata();
-      }
-      if (iVar1 != 0x10) {
-        uVar2 = 0;
-        if (*(float *)(&DAT_84ef9488 + *(int *)(param_1 + 0x18) * 0x160 + (int)param_2 * 0x1cf0) -
-            1.1920929e-07 < 0.0) {
-          uVar2 = 0xff7fffff;
-        }
-        *(undefined4 *)((int)((param_2 + 1U & 0xffffffff) << 2) + param_1) = uVar2;
-        return;
-      }
-      altv207_13(in_vs42,in_vs43);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-      halt_baddata();
-    }
+  if (ppRVar3[(int)*ppRVar3 * 0x70 + 4] != (RingBuffer *)0x2) {
+LAB_82ad5c9c:
+    *(undefined4 *)((int)((param_2 + 1U & 0xffffffff) << 2) + param_1) = 0xff7fffff;
+    return;
   }
-  *(undefined4 *)((int)((param_2 + 1U & 0xffffffff) << 2) + param_1) = 0xff7fffff;
+  if (*(int *)(param_1 + 0x14) == 0) {
+    if (ppRVar3[(int)*ppRVar3 * 0x70 + *(int *)(param_1 + 0x18) + 0x5c] == (RingBuffer *)0x0)
+    goto LAB_82ad5c9c;
+  }
+  else if (ppRVar3[(int)*ppRVar3 * 0x70 + *(int *)(param_1 + 0x18) + 0x5c] != (RingBuffer *)0x2)
+  goto LAB_82ad5c9c;
+  iVar1 = *(int *)(param_1 + 0xc);
+  iVar2 = *(int *)(param_1 + 0x18) * 0x160 + (int)param_2 * 0x1cf0;
+  fVar4 = 0.0;
+  if (iVar1 == 0xe) {
+    fVar4 = *(float *)(&DAT_84ef9400 + iVar2);
+  }
+  else if (iVar1 == 0xf) {
+    fVar4 = *(float *)(iVar2 + -0x7b106bfc);
+  }
+  else {
+    if (iVar1 != 0x10) goto LAB_82ad5d6c;
+    fVar4 = *(float *)(iVar2 + -0x7b106bf8);
+  }
+  fVar4 = fVar4 / *(float *)(&DAT_84ef9488 + iVar2);
+LAB_82ad5d6c:
+  if (*(float *)(&DAT_84ef9488 + iVar2) - 1.1920929e-07 < 0.0) {
+    fVar4 = -3.4028235e+38;
+  }
+  *(float *)((int)((param_2 + 1U & 0xffffffff) << 2) + param_1) = fVar4;
   return;
 }
 
@@ -316,31 +498,72 @@ LAB_82ad5e28:
 
 // 82AD5E70  ?Update@ClassifierDataUsingDiffMuscleForceX@Gesture@@UAAXIPAX@Z  (line unknown)
 
-/* WARNING: Control flow encountered bad instruction data */
-
-void _Update_ClassifierDataUsingDiffMuscleForceX_Gesture__UAAXIPAX_Z(int param_1,int param_2)
+void _Update_ClassifierDataUsingDiffMuscleForceX_Gesture__UAAXIPAX_Z(int param_1,longlong param_2)
 
 {
-  RingBuffer **ppRVar1;
-  undefined1 in_vs32 [16];
-  undefined1 in_vs37 [16];
+  int iVar1;
+  int iVar2;
+  int iVar3;
+  RingBuffer **ppRVar4;
+  undefined1 auVar5 [16];
+  undefined1 auVar6 [16];
+  undefined1 auStack_2c [12];
+  undefined4 local_20;
+  undefined4 uStack_1c;
+  undefined4 uStack_18;
   
-  ppRVar1 = &Gesture::ClassifierData::m_SkeletonDataHistory + param_2 * 0x154 +
-            (int)(&Gesture::ClassifierData::m_SkeletonDataHistory)[param_2 * 0x154] * 0x70 + 4;
-  if (*ppRVar1 == (RingBuffer *)0x2) {
+  ppRVar4 = &Gesture::ClassifierData::m_SkeletonDataHistory + (int)param_2 * 0x154 +
+            (int)(&Gesture::ClassifierData::m_SkeletonDataHistory)[(int)param_2 * 0x154] * 0x70 + 4;
+  if (*ppRVar4 == (RingBuffer *)0x2) {
     if (*(int *)(param_1 + 0x14) == 0) {
-      if ((ppRVar1[*(int *)(param_1 + 0x18) + 0x58] != (RingBuffer *)0x0) &&
-         (ppRVar1[*(int *)(param_1 + 0x1c) + 0x58] != (RingBuffer *)0x0)) goto LAB_82ad5f10;
+      if ((ppRVar4[*(int *)(param_1 + 0x18) + 0x58] != (RingBuffer *)0x0) &&
+         (ppRVar4[*(int *)(param_1 + 0x1c) + 0x58] != (RingBuffer *)0x0)) goto LAB_82ad5f10;
     }
-    else if ((ppRVar1[*(int *)(param_1 + 0x18) + 0x58] == (RingBuffer *)0x2) &&
-            (ppRVar1[*(int *)(param_1 + 0x1c) + 0x58] == (RingBuffer *)0x2)) {
+    else if ((ppRVar4[*(int *)(param_1 + 0x18) + 0x58] == (RingBuffer *)0x2) &&
+            (ppRVar4[*(int *)(param_1 + 0x1c) + 0x58] == (RingBuffer *)0x2)) {
 LAB_82ad5f10:
-      altv300_21(in_vs32,in_vs37);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-      halt_baddata();
+      iVar3 = (int)param_2 * 0x1cf0;
+      iVar1 = *(int *)(param_1 + 0xc);
+      iVar2 = *(int *)(param_1 + 0x1c) * 0x160 + iVar3;
+      iVar3 = *(int *)(param_1 + 0x18) * 0x160 + iVar3;
+      auVar6._0_4_ = 1.0 / *(float *)(&DAT_84ef9488 + iVar3);
+      auVar6._4_12_ = auStack_2c;
+      auVar6 = (auVar6 << ZEXT816(0) * (undefined1  [16])0x8) >> ZEXT116(0x60);
+      auVar5._0_4_ = 1.0 / *(float *)(&DAT_84ef9488 + iVar2);
+      auVar5._4_12_ = auStack_2c;
+      auVar5 = (auVar5 << ZEXT816(0) * (undefined1  [16])0x8) >> ZEXT116(0x60);
+      auVar5 = vectorMultiplyFloatingPoint
+                         (*(undefined1 (*) [16])(&DAT_84ef93f0 + iVar2),
+                          auVar5 & (undefined1  [16])0xffffffff | auVar5 << 0x20 |
+                          (auVar5 & (undefined1  [16])0xffffffff) << 0x40 | auVar5 << 0x60);
+      auVar6 = vectorMultiplyFloatingPoint
+                         (*(undefined1 (*) [16])(&DAT_84ef93f0 + iVar3),
+                          auVar6 & (undefined1  [16])0xffffffff | auVar6 << 0x20 |
+                          (auVar6 & (undefined1  [16])0xffffffff) << 0x40 | auVar6 << 0x60);
+      uStack_18 = 0;
+      auVar6 = vectorSubtractFloatingPoint(auVar6,auVar5);
+      if (iVar1 == 0x12) {
+        local_20 = auVar6._0_4_;
+        uStack_18 = local_20;
+      }
+      else if (iVar1 == 0x13) {
+        uStack_1c = auVar6._4_4_;
+        uStack_18 = uStack_1c;
+      }
+      else if (iVar1 == 0x14) {
+        uStack_18 = auVar6._8_4_;
+      }
+      if (*(float *)(&DAT_84ef9488 + iVar3) - 1.1920929e-07 < 0.0) {
+        uStack_18 = 0xff7fffff;
+      }
+      if (*(float *)(&DAT_84ef9488 + iVar2) - 1.1920929e-07 < 0.0) {
+        uStack_18 = 0xff7fffff;
+      }
+      *(undefined4 *)((int)((param_2 + 1U & 0xffffffff) << 2) + param_1) = uStack_18;
+      return;
     }
   }
-  *(undefined4 *)((param_2 + 1) * 4 + param_1) = 0xff7fffff;
+  *(undefined4 *)((int)((param_2 + 1U & 0xffffffff) << 2) + param_1) = 0xff7fffff;
   return;
 }
 
@@ -714,17 +937,88 @@ LAB_82ad67ac:
 }
 
 
-// 82AD67D0  UpdateHistory  (line unknown)
+// 82AD67D0  ?UpdateHistory@ClassifierData@Gesture@@SAXIPBU_NUI_SKELETON_DATA@@MPAH@Z  (line unknown)
 
-/* public: static void __cdecl Gesture::ClassifierData::UpdateHistory(unsigned int,struct
-   _NUI_SKELETON_DATA const *,float,int *) */
-
-void Gesture::ClassifierData::UpdateHistory
-               (uint param_1,_NUI_SKELETON_DATA *param_2,float param_3,int *param_4)
+void _UpdateHistory_ClassifierData_Gesture__SAXIPBU_NUI_SKELETON_DATA__MPAH_Z
+               (undefined8 param_1,longlong param_2,undefined8 param_3,uint *param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_26((double)param_3,param_1,param_2,param_4);
+  int iVar1;
+  RingBuffer *pRVar2;
+  int *piVar3;
+  int iVar4;
+  int iVar5;
+  MUSCLE_FRAME **ppMVar6;
+  MUSCLE_FRAME **ppMVar7;
+  ulonglong uVar8;
+  ulonglong uVar9;
+  int iVar10;
+  RingBuffer **ppRVar11;
+  uint uVar12;
+  double extraout_f1;
+  double dVar13;
+  
+  iVar5 = __savegprlr_26();
+  *param_4 = (uint)(extraout_f1 == 0.0);
+  iVar10 = iVar5 * 0x550;
+  ppRVar11 = &Gesture::ClassifierData::m_SkeletonDataHistory + iVar5 * 0x154;
+  pRVar2 = (&Gesture::ClassifierData::m_SkeletonDataHistory)[iVar5 * 0x154];
+  (&Gesture::ClassifierData::m_SkeletonDataHistory)[iVar5 * 0x154] = pRVar2 + -1;
+  if ((RingBuffer *)0x2 < pRVar2 + -1) {
+    *ppRVar11 = (RingBuffer *)0x2;
+  }
+  iVar1 = (&DAT_84efcbb4)[iVar5 * 0x154];
+  (&DAT_84efcbb4)[iVar5 * 0x154] = iVar1 - 1U;
+  if (2 < iVar1 - 1U) {
+    (&DAT_84efcbb4)[iVar5 * 0x154] = 2;
+  }
+  dVar13 = extraout_f1;
+  XMemCpy(ppRVar11 + (int)*ppRVar11 * 0x70 + 4,param_2,0x1c0);
+  piVar3 = (int *)param_2;
+  uVar8 = -(ulonglong)(ZEXT48(*ppRVar11) + 1 < 3) & ZEXT48(*ppRVar11) + 1;
+  uVar9 = uVar8 + 1;
+  iVar1 = (int)uVar8 * 0x1c0 + iVar10;
+  iVar4 = (-(uint)(uVar9 < 3) & (uint)uVar9) * 0x1c0 + iVar10;
+  if ((((piVar3[1] != *(int *)(&DAT_84efcbc4 + iVar1)) ||
+       (*piVar3 != *(int *)(&DAT_84efcbc0 + iVar1))) ||
+      (*(int *)(&DAT_84efcbc4 + iVar1) != *(int *)(&DAT_84efcbc4 + iVar4))) ||
+     (*(int *)(&DAT_84efcbc0 + iVar1) != *(int *)(&DAT_84efcbc0 + iVar4))) {
+    uVar12 = 0;
+    do {
+      XMemCpy(&DAT_84efcbc0 + uVar12 + iVar10,param_2,0x1c0);
+      uVar12 = uVar12 + 0x1c0;
+    } while (uVar12 < 0x540);
+    *param_4 = 1;
+  }
+  if (*piVar3 == 2) {
+    if (*param_4 == 0) {
+      ppMVar7 = &Gesture::ClassifierData::m_Muscles + iVar5 * 0x73c;
+      ppMVar6 = ppMVar7;
+    }
+    else {
+      uVar12 = 0;
+      do {
+        XMemCpy(&DAT_84efcbc0 + uVar12 + iVar10,param_2,0x1c0);
+        uVar12 = uVar12 + 0x1c0;
+      } while (uVar12 < 0x540);
+      XMemSet(&Gesture::ClassifierData::m_Muscles + iVar5 * 0x73c,0,0x1cf0);
+      ppMVar7 = (MUSCLE_FRAME **)0x0;
+      dVar13 = 0.032999999821186066;
+      ppMVar6 = &Gesture::ClassifierData::m_Muscles + iVar5 * 0x73c;
+    }
+    _MuscleFrameCalculate_Gesture__YAJPAUMUSCLE_FRAME_1_PBU21_PBU__vector4__U3_PBW4_NUI_SKELETON_POSITION_TRACKING_STATE__M_Z
+              (dVar13,ppMVar6,ppMVar7,param_2 + 0x20,param_2 + 0x160);
+  }
+  else {
+    uVar12 = 0;
+    do {
+      XMemCpy(&DAT_84efcbc0 + uVar12 + iVar10,param_2,0x1c0);
+      uVar12 = uVar12 + 0x1c0;
+    } while (uVar12 < 0x540);
+    XMemSet(&Gesture::ClassifierData::m_Muscles + iVar5 * 0x73c,0,0x1cf0);
+  }
+  __restgprlr_26();
+  return;
 }
 
 
@@ -752,21 +1046,75 @@ ulonglong _Write_ClassifierDataBaseClassForOneJoint_Gesture__UAAJPAU_iobuf___Z
 
 // 82AD6AA0  ?Write@ClassifierDataBaseClassForTwoJoints@Gesture@@UAAJPAU_iobuf@@@Z  (line unknown)
 
-void _Write_ClassifierDataBaseClassForTwoJoints_Gesture__UAAJPAU_iobuf___Z(void)
+void _Write_ClassifierDataBaseClassForTwoJoints_Gesture__UAAJPAU_iobuf___Z
+               (undefined8 param_1,FILE *param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  uint uVar1;
+  int iVar3;
+  undefined8 uVar2;
+  uint uVar4;
+  uint *puVar5;
+  uint local_30 [12];
+  
+  iVar3 = __savegprlr_29();
+  uVar2 = _Write_ClassifierData_Gesture__UAAJPAU_iobuf___Z();
+  if (-1 < (int)uVar2) {
+    uVar4 = 0;
+    puVar5 = (uint *)(iVar3 + 0x18);
+    do {
+      uVar1 = *puVar5;
+      local_30[0] = uVar1 << 0x18 | (uVar1 & 0xff00) << 8 | uVar1 >> 8 & 0xff00 | uVar1 >> 0x18;
+      fwrite(local_30,4,1,param_2);
+      iVar3 = ferror(param_2);
+      if (iVar3 != 0) {
+        uVar2 = 0xffffffff80004005;
+        break;
+      }
+      uVar4 = uVar4 + 1;
+      puVar5 = puVar5 + 1;
+      uVar2 = 0;
+    } while (uVar4 < 2);
+  }
+  __restgprlr_29(uVar2);
+  return;
 }
 
 
 // 82AD6B28  ?Write@ClassifierDataBaseClassForThreeJoints@Gesture@@UAAJPAU_iobuf@@@Z  (line unknown)
 
-void _Write_ClassifierDataBaseClassForThreeJoints_Gesture__UAAJPAU_iobuf___Z(void)
+void _Write_ClassifierDataBaseClassForThreeJoints_Gesture__UAAJPAU_iobuf___Z
+               (undefined8 param_1,FILE *param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  uint uVar1;
+  int iVar3;
+  undefined8 uVar2;
+  uint uVar4;
+  uint *puVar5;
+  uint local_30 [12];
+  
+  iVar3 = __savegprlr_29();
+  uVar2 = _Write_ClassifierData_Gesture__UAAJPAU_iobuf___Z();
+  if (-1 < (int)uVar2) {
+    uVar4 = 0;
+    puVar5 = (uint *)(iVar3 + 0x18);
+    do {
+      uVar1 = *puVar5;
+      local_30[0] = uVar1 << 0x18 | (uVar1 & 0xff00) << 8 | uVar1 >> 8 & 0xff00 | uVar1 >> 0x18;
+      fwrite(local_30,4,1,param_2);
+      iVar3 = ferror(param_2);
+      if (iVar3 != 0) {
+        uVar2 = 0xffffffff80004005;
+        break;
+      }
+      uVar4 = uVar4 + 1;
+      puVar5 = puVar5 + 1;
+      uVar2 = 0;
+    } while (uVar4 < 3);
+  }
+  __restgprlr_29(uVar2);
+  return;
 }
 
 
@@ -938,45 +1286,130 @@ void _Clone_ClassifierDataUsingAngles_Gesture__UAAPAV12_XZ(int param_1)
 
 
 // 82AD6E98  ?Update@ClassifierDataUsingTimeSpaceAngles@Gesture@@UAAXIPAX@Z  (line unknown)
+// global _g_XMASinEstCoefficients 82000ef0 HighGlobal undefined1[16] (16)
+// global _g_XMASinEstConstants 82000f00 HighGlobal undefined1[16] (16)
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void _Update_ClassifierDataUsingTimeSpaceAngles_Gesture__UAAXIPAX_Z(int param_1,int param_2)
+void _Update_ClassifierDataUsingTimeSpaceAngles_Gesture__UAAXIPAX_Z(int param_1,longlong param_2)
 
 {
-  int iVar1;
-  int iVar2;
-  ulonglong uVar3;
-  ulonglong uVar4;
-  int iVar5;
-  int iVar6;
+  undefined1 auVar1 [32];
+  undefined1 auVar2 [32];
+  undefined1 auVar3 [16];
+  int *piVar4;
+  int *piVar5;
+  ulonglong uVar6;
+  ulonglong uVar7;
+  int iVar8;
+  int *piVar9;
+  undefined1 auVar10 [16];
+  undefined1 auVar11 [16];
+  undefined1 auVar12 [16];
+  undefined1 auVar13 [16];
+  undefined1 auVar14 [16];
+  undefined1 auVar15 [16];
+  undefined1 auVar16 [16];
+  undefined1 auVar17 [16];
+  undefined1 auVar18 [16];
+  undefined1 auVar19 [16];
+  undefined1 auVar20 [16];
+  undefined1 auVar21 [16];
+  undefined1 auVar22 [16];
+  float local_20;
   
-  iVar6 = param_2 * 0x550;
-  uVar3 = ZEXT48((&Gesture::ClassifierData::m_SkeletonDataHistory)[param_2 * 0x154]) + 1;
-  uVar3 = -(ulonglong)(uVar3 < 3) & uVar3;
-  uVar4 = uVar3 + 1;
-  if (((*(int *)(&DAT_84efcbc0 +
-                (int)(&Gesture::ClassifierData::m_SkeletonDataHistory)[param_2 * 0x154] * 0x1c0 +
-                iVar6) == 2) && (*(int *)(&DAT_84efcbc0 + (int)uVar3 * 0x1c0 + iVar6) == 2)) &&
-     (*(int *)(&DAT_84efcbc0 + (-(uint)(uVar4 < 3) & (uint)uVar4) * 0x1c0 + iVar6) == 2)) {
-    iVar5 = *(int *)(param_1 + 0x18) + 0x58;
-    iVar1 = *(int *)((int)(&DAT_84efcbc0 +
-                          (int)(&Gesture::ClassifierData::m_SkeletonDataHistory)[param_2 * 0x154] *
-                          0x1c0 + iVar6) + iVar5 * 4);
-    iVar2 = *(int *)((int)(&DAT_84efcbc0 + (int)uVar3 * 0x1c0 + iVar6) + iVar5 * 4);
-    iVar6 = *(int *)((int)(&DAT_84efcbc0 + (-(uint)(uVar4 < 3) & (uint)uVar4) * 0x1c0 + iVar6) +
-                    iVar5 * 4);
+  iVar8 = (int)param_2 * 0x550;
+  uVar6 = ZEXT48((&Gesture::ClassifierData::m_SkeletonDataHistory)[(int)param_2 * 0x154]) + 1;
+  piVar4 = (int *)(&DAT_84efcbc0 +
+                  (int)(&Gesture::ClassifierData::m_SkeletonDataHistory)[(int)param_2 * 0x154] *
+                  0x1c0 + iVar8);
+  uVar6 = -(ulonglong)(uVar6 < 3) & uVar6;
+  uVar7 = uVar6 + 1;
+  piVar5 = (int *)(&DAT_84efcbc0 + (int)uVar6 * 0x1c0 + iVar8);
+  piVar9 = (int *)(&DAT_84efcbc0 + (-(uint)(uVar7 < 3) & (uint)uVar7) * 0x1c0 + iVar8);
+  if (((*piVar4 == 2) && (*piVar5 == 2)) && (*piVar9 == 2)) {
+    iVar8 = *(int *)(param_1 + 0x18) + 0x58;
     if (*(int *)(param_1 + 0x14) == 0) {
-      if (((iVar1 != 0) && (iVar2 != 0)) && (iVar6 != 0)) {
-        halt_baddata();
-      }
+      if (((piVar4[iVar8] != 0) && (piVar5[iVar8] != 0)) && (piVar9[iVar8] != 0)) goto LAB_82ad6f94;
     }
-    else if (((iVar1 == 2) && (iVar2 == 2)) && (iVar6 == 2)) {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-      halt_baddata();
+    else if (((piVar4[iVar8] == 2) && (piVar5[iVar8] == 2)) && (piVar9[iVar8] == 2)) {
+LAB_82ad6f94:
+      auVar20 = ZEXT416(0);
+      auVar18 = auVar20 | auVar20 << 0x20 | auVar20 << 0x40 | auVar20 << 0x60;
+      auVar20 = ZEXT416(0xffffffff);
+      auVar21 = auVar20 | auVar20 << 0x20 | auVar20 << 0x40 | auVar20 << 0x60;
+      iVar8 = *(int *)(param_1 + 0x18) + 2;
+      auVar20 = vectorUnpackD3D(auVar18,4);
+      auVar17 = vectorConvertFromSignedFixedPointWord(auVar21,0);
+      auVar16 = vectorShiftLeftIntegerWord(auVar21,auVar21);
+      auVar20 = auVar20 >> ZEXT116(0);
+      auVar14 = vectorSubtractFloatingPoint
+                          (*(undefined1 (*) [16])(piVar4 + iVar8 * 4),
+                           *(undefined1 (*) [16])(piVar5 + iVar8 * 4));
+      auVar15 = vectorSubtractFloatingPoint
+                          (*(undefined1 (*) [16])(piVar9 + iVar8 * 4),
+                           *(undefined1 (*) [16])(piVar5 + iVar8 * 4));
+      auVar21 = _g_XMASinEstCoefficients >> ZEXT116(0x40);
+      auVar11 = _g_XMASinEstCoefficients >> ZEXT116(0x20);
+      auVar19 = _g_XMASinEstCoefficients >> ZEXT116(0);
+      auVar10 = _g_XMASinEstCoefficients >> ZEXT116(0x60);
+      auVar22 = _g_XMASinEstConstants >> ZEXT116(0x60);
+      auVar3 = _g_XMASinEstConstants >> ZEXT116(0x40);
+      auVar13 = vectorDotProduct3FloatingPoint(auVar14,auVar14);
+      auVar12 = vectorDotProduct3FloatingPoint(auVar15,auVar15);
+      auVar13 = vectorReciprocalSquareRootEstimateFloatingPoint(auVar13);
+      auVar12 = vectorReciprocalSquareRootEstimateFloatingPoint(auVar12);
+      auVar13 = vectorMultiplyFloatingPoint(auVar14,auVar13);
+      auVar12 = vectorMultiplyFloatingPoint(auVar15,auVar12);
+      auVar1._0_16_ = auVar18;
+      auVar1._16_16_ = auVar13;
+      auVar2._0_16_ = auVar18;
+      auVar2._16_16_ = auVar12;
+      auVar12 = vectorDotProduct4FloatingPoint(auVar1._8_16_,auVar2._8_16_);
+      auVar12 = vectorMaximumFloatingPoint(auVar17,auVar12);
+      auVar20 = vectorMinimumFloatingPoint
+                          (auVar20 & (undefined1  [16])0xffffffff | auVar20 << 0x20 |
+                           (auVar20 & (undefined1  [16])0xffffffff) << 0x40 | auVar20 << 0x60,
+                           auVar12);
+      auVar12 = auVar20 & ~auVar16;
+      auVar10 = vectorMultiplyFloatingPoint
+                          (auVar20,auVar10 & (undefined1  [16])0xffffffff | auVar10 << 0x20 |
+                                   (auVar10 & (undefined1  [16])0xffffffff) << 0x40 |
+                                   auVar10 << 0x60);
+      auVar21 = vectorMultiplyFloatingPoint
+                          (auVar20,auVar21 & (undefined1  [16])0xffffffff | auVar21 << 0x20 |
+                                   (auVar21 & (undefined1  [16])0xffffffff) << 0x40 |
+                                   auVar21 << 0x60);
+      auVar20 = vectorMultiplyFloatingPoint(auVar20,auVar12);
+      auVar22 = vectorSubtractFloatingPoint
+                          (auVar22 & (undefined1  [16])0xffffffff | auVar22 << 0x20 |
+                           (auVar22 & (undefined1  [16])0xffffffff) << 0x40 | auVar22 << 0x60,
+                           auVar12);
+      auVar11 = vectorMultiplyAddFloatingPoint
+                          (auVar20,auVar11 & (undefined1  [16])0xffffffff | auVar11 << 0x20 |
+                                   (auVar11 & (undefined1  [16])0xffffffff) << 0x40 |
+                                   auVar11 << 0x60,auVar21);
+      auVar20 = vectorMultiplyFloatingPoint
+                          (auVar20,auVar19 & (undefined1  [16])0xffffffff | auVar19 << 0x20 |
+                                   (auVar19 & (undefined1  [16])0xffffffff) << 0x40 |
+                                   auVar19 << 0x60);
+      auVar21 = vectorMultiplyFloatingPoint(auVar22,auVar12);
+      auVar19 = vectorReciprocalSquareRootEstimateFloatingPoint(auVar22);
+      auVar20 = vectorMultiplyAddFloatingPoint(auVar20,auVar21,auVar11);
+      auVar21 = vectorMultiplyFloatingPoint(auVar22,auVar19);
+      auVar20 = vectorMultiplyAddFloatingPoint(auVar10,auVar21,auVar20);
+      auVar20 = vectorSubtractFloatingPoint
+                          (auVar3 & (undefined1  [16])0xffffffff | auVar3 << 0x20 |
+                           (auVar3 & (undefined1  [16])0xffffffff) << 0x40 | auVar3 << 0x60,auVar20)
+      ;
+      local_20 = auVar20._0_4_;
+      *(float *)((int)((param_2 + 1U & 0xffffffff) << 2) + param_1) = local_20 * 57.295776;
+      return;
     }
   }
-  *(undefined4 *)((param_2 + 1) * 4 + param_1) = 0xff7fffff;
+  *(undefined4 *)((int)((param_2 + 1U & 0xffffffff) << 2) + param_1) = 0xff7fffff;
+                    /* WARNING: Read-only address (ram,0x82000ef0) is written */
+                    /* WARNING: Read-only address (ram,0x82000f00) is written */
   return;
 }
 
@@ -1021,41 +1454,98 @@ void _Clone_ClassifierDataUsingTimeSpaceAngles_Gesture__UAAPAV12_XZ(int param_1)
 
 // 82AD7138  ?Update@ClassifierDataUsingPositionSpeed@Gesture@@UAAXIPAX@Z  (line unknown)
 
-/* WARNING: Control flow encountered bad instruction data */
-
-void _Update_ClassifierDataUsingPositionSpeed_Gesture__UAAXIPAX_Z(int param_1,int param_2)
+void _Update_ClassifierDataUsingPositionSpeed_Gesture__UAAXIPAX_Z
+               (int param_1,longlong param_2,float *param_3)
 
 {
-  int iVar1;
+  float fVar1;
   int iVar2;
-  ulonglong uVar3;
-  undefined1 in_vs32 [16];
-  undefined1 in_vs39 [16];
+  int *piVar3;
+  int iVar4;
+  ulonglong uVar5;
+  int *piVar6;
+  undefined1 auVar7 [16];
+  undefined1 auVar8 [16];
+  undefined1 auVar9 [16];
+  undefined1 auVar10 [16];
+  undefined1 auStack_1c [12];
+  float local_10;
+  float fStack_c;
+  float fStack_8;
   
-  uVar3 = ZEXT48((&Gesture::ClassifierData::m_SkeletonDataHistory)[param_2 * 0x154]) + 1;
-  if ((*(int *)(&DAT_84efcbc0 +
-               (int)(&Gesture::ClassifierData::m_SkeletonDataHistory)[param_2 * 0x154] * 0x1c0 +
-               param_2 * 0x550) == 2) &&
-     (*(int *)(&DAT_84efcbc0 + (-(uint)(uVar3 < 3) & (uint)uVar3) * 0x1c0 + param_2 * 0x550) == 2))
-  {
-    iVar2 = *(int *)(param_1 + 0x18) + 0x58;
-    iVar1 = *(int *)((int)(&DAT_84efcbc0 +
-                          (int)(&Gesture::ClassifierData::m_SkeletonDataHistory)[param_2 * 0x154] *
-                          0x1c0 + param_2 * 0x550) + iVar2 * 4);
-    iVar2 = *(int *)((int)(&DAT_84efcbc0 +
-                          (-(uint)(uVar3 < 3) & (uint)uVar3) * 0x1c0 + param_2 * 0x550) + iVar2 * 4)
-    ;
-    if (*(int *)(param_1 + 0x14) == 0) {
-      if ((iVar1 != 0) && (iVar2 != 0)) goto LAB_82ad71ec;
-    }
-    else if ((iVar1 == 2) && (iVar2 == 2)) {
-LAB_82ad71ec:
-      altv300_21(in_vs32,in_vs39);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-      halt_baddata();
+  iVar4 = (int)param_2 * 0x550;
+  uVar5 = ZEXT48((&Gesture::ClassifierData::m_SkeletonDataHistory)[(int)param_2 * 0x154]) + 1;
+  piVar3 = (int *)(&DAT_84efcbc0 +
+                  (int)(&Gesture::ClassifierData::m_SkeletonDataHistory)[(int)param_2 * 0x154] *
+                  0x1c0 + iVar4);
+  piVar6 = (int *)(&DAT_84efcbc0 + (-(uint)(uVar5 < 3) & (uint)uVar5) * 0x1c0 + iVar4);
+  if ((*piVar3 != 2) || (*piVar6 != 2)) {
+LAB_82ad71c4:
+    *(undefined4 *)((int)((param_2 + 1U & 0xffffffff) << 2) + param_1) = 0xff7fffff;
+    return;
+  }
+  iVar4 = *(int *)(param_1 + 0x18) + 0x58;
+  if (*(int *)(param_1 + 0x14) == 0) {
+    if ((piVar3[iVar4] == 0) || (piVar6[iVar4] == 0)) goto LAB_82ad71c4;
+  }
+  else if ((piVar3[iVar4] != 2) || (piVar6[iVar4] != 2)) goto LAB_82ad71c4;
+  iVar2 = *(int *)(param_1 + 0x18) + 2;
+  iVar4 = *(int *)(param_1 + 0xc);
+  auVar9._0_4_ = 1.0 / *param_3;
+  auVar9._4_12_ = auStack_1c;
+  auVar9 = (auVar9 << ZEXT816(0) * (undefined1  [16])0x8) >> ZEXT116(0x60);
+  auVar8 = vectorSubtractFloatingPoint
+                     (*(undefined1 (*) [16])(piVar3 + iVar2 * 4),
+                      *(undefined1 (*) [16])(piVar6 + iVar2 * 4));
+  fVar1 = 0.0;
+  auVar9 = vectorMultiplyFloatingPoint
+                     (auVar8,auVar9 & (undefined1  [16])0xffffffff | auVar9 << 0x20 |
+                             (auVar9 & (undefined1  [16])0xffffffff) << 0x40 | auVar9 << 0x60);
+  fStack_8 = auVar9._8_4_;
+  fStack_c = auVar9._4_4_;
+  if (iVar4 < 0x16) {
+    local_10 = auVar9._0_4_;
+    if (iVar4 != 0x15) {
+      if (iVar4 == 5) {
+        auVar10 = vectorDotProduct3FloatingPoint(auVar9,auVar9);
+        auVar9 = ZEXT416(0);
+        auVar7 = vectorReciprocalSquareRootEstimateFloatingPoint(auVar10);
+        auVar8 = vectorCompareEqualToFloatingPoint
+                           (auVar10,auVar9 | auVar9 << 0x20 | auVar9 << 0x40 | auVar9 << 0x60);
+        auVar9 = vectorMultiplyFloatingPoint(auVar10,auVar7);
+        auVar9 = vectorConditionalSelect(auVar9,auVar10,auVar8);
+        local_10 = auVar9._0_4_;
+        local_10 = ABS(local_10);
+      }
+      else if (((iVar4 != 6) && (local_10 = fStack_c, iVar4 != 7)) && (local_10 = fVar1, iVar4 == 8)
+              ) {
+        local_10 = fStack_8;
+      }
+      goto LAB_82ad7314;
     }
   }
-  *(undefined4 *)((param_2 + 1) * 4 + param_1) = 0xff7fffff;
+  else {
+    local_10 = fStack_c;
+    if ((iVar4 != 0x16) && (local_10 = fStack_8, iVar4 != 0x17)) {
+      local_10 = fVar1;
+      if (iVar4 != 0x18) goto LAB_82ad7314;
+      auVar7 = vectorDotProduct3FloatingPoint(auVar9,auVar9);
+      auVar9 = ZEXT416(0);
+      auVar8 = vectorReciprocalSquareRootEstimateFloatingPoint(auVar7);
+      auVar9 = vectorCompareEqualToFloatingPoint
+                         (auVar7,auVar9 | auVar9 << 0x20 | auVar9 << 0x40 | auVar9 << 0x60);
+      auVar8 = vectorMultiplyFloatingPoint(auVar7,auVar8);
+      auVar9 = vectorConditionalSelect(auVar8,auVar7,auVar9);
+      local_10 = auVar9._0_4_;
+      local_10 = ABS(local_10);
+    }
+  }
+  local_10 = local_10 * local_10;
+LAB_82ad7314:
+  if (*param_3 - 1.1920929e-07 < 0.0) {
+    local_10 = fVar1;
+  }
+  *(float *)((int)((param_2 + 1U & 0xffffffff) << 2) + param_1) = local_10;
   return;
 }
 
@@ -1099,56 +1589,96 @@ void _Clone_ClassifierDataUsingPositionSpeed_Gesture__UAAPAV12_XZ(int param_1)
 
 
 // 82AD73E8  ?Update@ClassifierDataUsingPositionAcceleration@Gesture@@UAAXIPAX@Z  (line unknown)
+// global ram0x82002340 82002340 HighGlobal undefined1[16] (16)
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void _Update_ClassifierDataUsingPositionAcceleration_Gesture__UAAXIPAX_Z(int param_1,int param_2)
+void _Update_ClassifierDataUsingPositionAcceleration_Gesture__UAAXIPAX_Z
+               (int param_1,longlong param_2,float *param_3)
 
 {
   int iVar1;
-  int iVar2;
-  ulonglong uVar3;
+  int *piVar2;
+  int *piVar3;
   ulonglong uVar4;
-  int iVar5;
+  ulonglong uVar5;
   int iVar6;
-  undefined1 in_vs32 [16];
-  undefined1 in_vs39 [16];
-  undefined1 in_vs40 [16];
-  undefined1 in_vs41 [16];
-  undefined1 in_vs43 [16];
-  undefined1 auVar7 [16];
+  int *piVar7;
   undefined1 auVar8 [16];
+  undefined1 auVar9 [16];
+  undefined1 auVar10 [16];
+  undefined1 auVar11 [16];
+  undefined1 auStack_2c [12];
+  float local_20;
+  float fStack_1c;
+  float fStack_18;
   
-  iVar6 = param_2 * 0x550;
-  uVar3 = ZEXT48((&Gesture::ClassifierData::m_SkeletonDataHistory)[param_2 * 0x154]) + 1;
-  uVar3 = -(ulonglong)(uVar3 < 3) & uVar3;
-  uVar4 = uVar3 + 1;
-  if (((*(int *)(&DAT_84efcbc0 +
-                (int)(&Gesture::ClassifierData::m_SkeletonDataHistory)[param_2 * 0x154] * 0x1c0 +
-                iVar6) == 2) && (*(int *)(&DAT_84efcbc0 + (int)uVar3 * 0x1c0 + iVar6) == 2)) &&
-     (*(int *)(&DAT_84efcbc0 + (-(uint)(uVar4 < 3) & (uint)uVar4) * 0x1c0 + iVar6) == 2)) {
-    iVar5 = *(int *)(param_1 + 0x18) + 0x58;
-    iVar1 = *(int *)((int)(&DAT_84efcbc0 +
-                          (int)(&Gesture::ClassifierData::m_SkeletonDataHistory)[param_2 * 0x154] *
-                          0x1c0 + iVar6) + iVar5 * 4);
-    iVar2 = *(int *)((int)(&DAT_84efcbc0 + (int)uVar3 * 0x1c0 + iVar6) + iVar5 * 4);
-    iVar6 = *(int *)((int)(&DAT_84efcbc0 + (-(uint)(uVar4 < 3) & (uint)uVar4) * 0x1c0 + iVar6) +
-                    iVar5 * 4);
+  iVar6 = (int)param_2 * 0x550;
+  uVar4 = ZEXT48((&Gesture::ClassifierData::m_SkeletonDataHistory)[(int)param_2 * 0x154]) + 1;
+  piVar2 = (int *)(&DAT_84efcbc0 +
+                  (int)(&Gesture::ClassifierData::m_SkeletonDataHistory)[(int)param_2 * 0x154] *
+                  0x1c0 + iVar6);
+  uVar4 = -(ulonglong)(uVar4 < 3) & uVar4;
+  uVar5 = uVar4 + 1;
+  piVar3 = (int *)(&DAT_84efcbc0 + (int)uVar4 * 0x1c0 + iVar6);
+  piVar7 = (int *)(&DAT_84efcbc0 + (-(uint)(uVar5 < 3) & (uint)uVar5) * 0x1c0 + iVar6);
+  if (((*piVar2 == 2) && (*piVar3 == 2)) && (*piVar7 == 2)) {
+    iVar6 = *(int *)(param_1 + 0x18) + 0x58;
     if (*(int *)(param_1 + 0x14) == 0) {
-      if (((iVar1 != 0) && (iVar2 != 0)) && (iVar6 != 0)) goto LAB_82ad74ec;
+      if (((piVar2[iVar6] != 0) && (piVar3[iVar6] != 0)) && (piVar7[iVar6] != 0)) goto LAB_82ad74ec;
     }
-    else if (((iVar1 == 2) && (iVar2 == 2)) && (iVar6 == 2)) {
+    else if (((piVar2[iVar6] == 2) && (piVar3[iVar6] == 2)) && (piVar7[iVar6] == 2)) {
 LAB_82ad74ec:
-      auVar8 = altv207_13(in_vs39,in_vs41);
-      auVar7 = altv207_13(in_vs39,in_vs40);
-      altv207_13(in_vs39,in_vs43);
-      altv300_21(in_vs32,auVar8);
-      altv300_21(in_vs32,auVar7);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-      halt_baddata();
+      iVar6 = *(int *)(param_1 + 0xc);
+      iVar1 = *(int *)(param_1 + 0x18) + 2;
+      auVar9._0_4_ = 1.0 / (*param_3 * 2.0);
+      auVar9._4_12_ = auStack_2c;
+      auVar10 = (ram0x82002340 << ZEXT816(4) * (undefined1  [16])0x8) >> ZEXT116(0x60);
+      auVar8 = vectorMultiplyFloatingPoint
+                         (*(undefined1 (*) [16])(piVar3 + iVar1 * 4),
+                          auVar10 & (undefined1  [16])0xffffffff | auVar10 << 0x20 |
+                          (auVar10 & (undefined1  [16])0xffffffff) << 0x40 | auVar10 << 0x60);
+      auVar10 = (auVar9 << ZEXT816(0) * (undefined1  [16])0x8) >> ZEXT116(0x60);
+      auVar9 = vectorSubtractFloatingPoint(*(undefined1 (*) [16])(piVar2 + iVar1 * 4),auVar8);
+      auVar9 = vectorAddFloatingPoint(auVar9,*(undefined1 (*) [16])(piVar7 + iVar1 * 4));
+      auVar10 = vectorMultiplyFloatingPoint
+                          (auVar9,auVar10 & (undefined1  [16])0xffffffff | auVar10 << 0x20 |
+                                  (auVar10 & (undefined1  [16])0xffffffff) << 0x40 | auVar10 << 0x60
+                          );
+      if (iVar6 == 0x19) {
+        auVar11 = vectorDotProduct3FloatingPoint(auVar10,auVar10);
+        auVar10 = ZEXT416(0);
+        auVar8 = vectorReciprocalSquareRootEstimateFloatingPoint(auVar11);
+        auVar9 = vectorCompareEqualToFloatingPoint
+                           (auVar11,auVar10 | auVar10 << 0x20 | auVar10 << 0x40 | auVar10 << 0x60);
+        auVar10 = vectorMultiplyFloatingPoint(auVar11,auVar8);
+        auVar10 = vectorConditionalSelect(auVar10,auVar11,auVar9);
+        local_20 = auVar10._0_4_;
+        fStack_18 = ABS(local_20);
+      }
+      else if (iVar6 == 0x1a) {
+        local_20 = auVar10._0_4_;
+        fStack_18 = local_20;
+      }
+      else if (iVar6 == 0x1b) {
+        fStack_1c = auVar10._4_4_;
+        fStack_18 = fStack_1c;
+      }
+      else {
+        fStack_18 = 0.0;
+        if (iVar6 == 0x1c) {
+          fStack_18 = auVar10._8_4_;
+        }
+      }
+      if (*param_3 - 1.1920929e-07 < 0.0) {
+        fStack_18 = 0.0;
+      }
+      *(float *)((int)((param_2 + 1U & 0xffffffff) << 2) + param_1) = fStack_18;
+      return;
     }
   }
-  *(undefined4 *)((param_2 + 1) * 4 + param_1) = 0xff7fffff;
+  *(undefined4 *)((int)((param_2 + 1U & 0xffffffff) << 2) + param_1) = 0xff7fffff;
+                    /* WARNING: Read-only address (ram,0x82002340) is written */
   return;
 }
 
@@ -1572,12 +2102,183 @@ void _Clone_ClassifierDataUsingPositionVelocitySQZ_Gesture__UAAPAV12_XZ(int para
 
 
 // 82AD7D78  ?Update@ClassifierDataUsingAngleVelocities@Gesture@@UAAXIPAX@Z  (line unknown)
+// global _g_XMASinEstCoefficients 82000ef0 HighGlobal undefined1[16] (16)
+// global _g_XMASinEstConstants 82000f00 HighGlobal undefined1[16] (16)
 
-void _Update_ClassifierDataUsingAngleVelocities_Gesture__UAAXIPAX_Z(void)
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void _Update_ClassifierDataUsingAngleVelocities_Gesture__UAAXIPAX_Z
+               (undefined8 param_1,longlong param_2,float *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_26();
+  int iVar1;
+  int iVar2;
+  undefined1 auVar3 [32];
+  undefined1 auVar4 [32];
+  undefined1 auVar5 [32];
+  undefined1 auVar6 [32];
+  int iVar7;
+  float fVar8;
+  int iVar9;
+  int iVar10;
+  int iVar11;
+  int iVar12;
+  ulonglong uVar13;
+  int *piVar14;
+  int *piVar15;
+  undefined1 auVar16 [16];
+  undefined1 auVar17 [16];
+  undefined1 auVar18 [16];
+  undefined1 auVar19 [16];
+  undefined1 auVar20 [16];
+  undefined1 auVar21 [16];
+  undefined1 auVar22 [16];
+  undefined1 auVar23 [16];
+  undefined1 auVar24 [16];
+  undefined1 auVar25 [16];
+  undefined1 auVar26 [16];
+  undefined1 auVar27 [16];
+  undefined1 auVar28 [16];
+  undefined1 auVar29 [16];
+  undefined1 auVar30 [16];
+  undefined1 auVar31 [16];
+  undefined1 auVar32 [16];
+  undefined1 auVar33 [16];
+  undefined1 auVar34 [16];
+  float local_50;
+  
+  iVar12 = __savegprlr_26();
+  iVar7 = (int)param_2 * 0x550;
+  uVar13 = ZEXT48((&Gesture::ClassifierData::m_SkeletonDataHistory)[(int)param_2 * 0x154]) + 1;
+  piVar15 = (int *)(&DAT_84efcbc0 +
+                   (int)(&Gesture::ClassifierData::m_SkeletonDataHistory)[(int)param_2 * 0x154] *
+                   0x1c0 + iVar7);
+  piVar14 = (int *)(&DAT_84efcbc0 + (-(uint)(uVar13 < 3) & (uint)uVar13) * 0x1c0 + iVar7);
+  if ((*piVar15 == 2) && (*piVar14 == 2)) {
+    iVar9 = (int)(((ulonglong)*(uint *)(iVar12 + 0x18) + 0x58 & 0xffffffff) << 2);
+    iVar10 = (int)(((ulonglong)*(uint *)(iVar12 + 0x1c) + 0x58 & 0xffffffff) << 2);
+    iVar11 = (int)(((ulonglong)*(uint *)(iVar12 + 0x20) + 0x58 & 0xffffffff) << 2);
+    iVar7 = *(int *)(iVar9 + (int)piVar15);
+    iVar1 = *(int *)(iVar10 + (int)piVar15);
+    iVar2 = *(int *)(iVar11 + (int)piVar15);
+    if (*(int *)(iVar12 + 0x14) == 0) {
+      if (((iVar7 != 0) && (iVar1 != 0)) && (iVar2 != 0)) goto LAB_82ad7e60;
+    }
+    else if (((iVar7 == 2) && (iVar1 == 2)) && (iVar2 == 2)) {
+LAB_82ad7e60:
+      iVar7 = *(int *)(iVar10 + (int)piVar14);
+      iVar1 = *(int *)(iVar9 + (int)piVar14);
+      iVar2 = *(int *)(iVar11 + (int)piVar14);
+      if (*(int *)(iVar12 + 0x14) == 0) {
+        if (((iVar1 != 0) && (iVar7 != 0)) && (iVar2 != 0)) goto LAB_82ad7ea8;
+      }
+      else if (((iVar1 == 2) && (iVar7 == 2)) && (iVar2 == 2)) {
+LAB_82ad7ea8:
+        auVar31 = ZEXT416(0);
+        auVar30 = auVar31 | auVar31 << 0x20 | auVar31 << 0x40 | auVar31 << 0x60;
+        auVar31 = ZEXT416(0xffffffff);
+        auVar33 = auVar31 | auVar31 << 0x20 | auVar31 << 0x40 | auVar31 << 0x60;
+        iVar7 = (int)(((ulonglong)*(uint *)(iVar12 + 0x1c) + 2 & 0xffffffff) << 4);
+        auVar31 = vectorUnpackD3D(auVar30,4);
+        iVar1 = (int)(((ulonglong)*(uint *)(iVar12 + 0x18) + 2 & 0xffffffff) << 4);
+        iVar2 = (int)(((ulonglong)*(uint *)(iVar12 + 0x20) + 2 & 0xffffffff) << 4);
+        auVar29 = vectorConvertFromSignedFixedPointWord(auVar33,0);
+        auVar28 = vectorShiftLeftIntegerWord(auVar33,auVar33);
+        auVar27 = vectorShiftLeftIntegerWord(auVar33,auVar33);
+        auVar31 = auVar31 >> ZEXT116(0);
+        auVar26 = auVar31 & (undefined1  [16])0xffffffff | auVar31 << 0x20 |
+                  (auVar31 & (undefined1  [16])0xffffffff) << 0x40 | auVar31 << 0x60;
+        auVar31 = *(undefined1 (*) [16])(iVar7 + (int)piVar14);
+        auVar24 = vectorSubtractFloatingPoint(*(undefined1 (*) [16])(iVar1 + (int)piVar14),auVar31);
+        auVar25 = vectorSubtractFloatingPoint(*(undefined1 (*) [16])(iVar2 + (int)piVar14),auVar31);
+        auVar31 = *(undefined1 (*) [16])(iVar7 + (int)piVar15);
+        auVar22 = vectorSubtractFloatingPoint(*(undefined1 (*) [16])(iVar1 + (int)piVar15),auVar31);
+        auVar23 = vectorSubtractFloatingPoint(*(undefined1 (*) [16])(iVar2 + (int)piVar15),auVar31);
+        auVar31 = _g_XMASinEstCoefficients >> ZEXT116(0x40);
+        auVar21 = auVar31 & (undefined1  [16])0xffffffff | auVar31 << 0x20 |
+                  (auVar31 & (undefined1  [16])0xffffffff) << 0x40 | auVar31 << 0x60;
+        auVar31 = _g_XMASinEstCoefficients >> ZEXT116(0x20);
+        auVar33 = auVar31 & (undefined1  [16])0xffffffff | auVar31 << 0x20 |
+                  (auVar31 & (undefined1  [16])0xffffffff) << 0x40 | auVar31 << 0x60;
+        auVar31 = _g_XMASinEstCoefficients >> ZEXT116(0);
+        auVar20 = auVar31 & (undefined1  [16])0xffffffff | auVar31 << 0x20 |
+                  (auVar31 & (undefined1  [16])0xffffffff) << 0x40 | auVar31 << 0x60;
+        auVar31 = _g_XMASinEstCoefficients >> ZEXT116(0x60);
+        auVar34 = auVar31 & (undefined1  [16])0xffffffff | auVar31 << 0x20 |
+                  (auVar31 & (undefined1  [16])0xffffffff) << 0x40 | auVar31 << 0x60;
+        auVar31 = _g_XMASinEstConstants >> ZEXT116(0x60);
+        auVar19 = auVar31 & (undefined1  [16])0xffffffff | auVar31 << 0x20 |
+                  (auVar31 & (undefined1  [16])0xffffffff) << 0x40 | auVar31 << 0x60;
+        auVar31 = _g_XMASinEstConstants >> ZEXT116(0x40);
+        auVar32 = auVar31 & (undefined1  [16])0xffffffff | auVar31 << 0x20 |
+                  (auVar31 & (undefined1  [16])0xffffffff) << 0x40 | auVar31 << 0x60;
+        auVar18 = vectorDotProduct3FloatingPoint(auVar24,auVar24);
+        auVar17 = vectorDotProduct3FloatingPoint(auVar25,auVar25);
+        auVar16 = vectorDotProduct3FloatingPoint(auVar22,auVar22);
+        auVar31 = vectorDotProduct3FloatingPoint(auVar23,auVar23);
+        auVar18 = vectorReciprocalSquareRootEstimateFloatingPoint(auVar18);
+        auVar17 = vectorReciprocalSquareRootEstimateFloatingPoint(auVar17);
+        auVar16 = vectorReciprocalSquareRootEstimateFloatingPoint(auVar16);
+        auVar31 = vectorReciprocalSquareRootEstimateFloatingPoint(auVar31);
+        auVar18 = vectorMultiplyFloatingPoint(auVar24,auVar18);
+        auVar17 = vectorMultiplyFloatingPoint(auVar25,auVar17);
+        auVar16 = vectorMultiplyFloatingPoint(auVar22,auVar16);
+        auVar31 = vectorMultiplyFloatingPoint(auVar23,auVar31);
+        auVar3._0_16_ = auVar30;
+        auVar3._16_16_ = auVar18;
+        auVar4._0_16_ = auVar30;
+        auVar4._16_16_ = auVar17;
+        auVar5._0_16_ = auVar30;
+        auVar5._16_16_ = auVar16;
+        auVar6._0_16_ = auVar30;
+        auVar6._16_16_ = auVar31;
+        auVar31 = vectorDotProduct4FloatingPoint(auVar3._8_16_,auVar4._8_16_);
+        auVar16 = vectorDotProduct4FloatingPoint(auVar5._8_16_,auVar6._8_16_);
+        auVar31 = vectorMaximumFloatingPoint(auVar29,auVar31);
+        auVar17 = vectorMaximumFloatingPoint(auVar29,auVar16);
+        auVar16 = vectorMinimumFloatingPoint(auVar26,auVar31);
+        auVar22 = vectorMinimumFloatingPoint(auVar26,auVar17);
+        auVar25 = auVar16 & ~auVar28;
+        auVar17 = vectorMultiplyFloatingPoint(auVar16,auVar34);
+        auVar18 = vectorMultiplyFloatingPoint(auVar16,auVar21);
+        auVar24 = auVar22 & ~auVar27;
+        auVar31 = vectorMultiplyFloatingPoint(auVar22,auVar21);
+        auVar21 = vectorMultiplyFloatingPoint(auVar16,auVar25);
+        auVar26 = vectorSubtractFloatingPoint(auVar19,auVar25);
+        auVar16 = vectorMultiplyFloatingPoint(auVar22,auVar34);
+        auVar23 = vectorMultiplyFloatingPoint(auVar22,auVar24);
+        auVar27 = vectorSubtractFloatingPoint(auVar19,auVar24);
+        auVar19 = vectorMultiplyAddFloatingPoint(auVar21,auVar33,auVar18);
+        auVar22 = vectorMultiplyFloatingPoint(auVar21,auVar20);
+        auVar18 = vectorMultiplyFloatingPoint(auVar26,auVar25);
+        auVar25 = vectorReciprocalSquareRootEstimateFloatingPoint(auVar26);
+        auVar31 = vectorMultiplyAddFloatingPoint(auVar23,auVar33,auVar31);
+        auVar21 = vectorMultiplyFloatingPoint(auVar23,auVar20);
+        auVar33 = vectorMultiplyFloatingPoint(auVar27,auVar24);
+        auVar23 = vectorReciprocalSquareRootEstimateFloatingPoint(auVar27);
+        auVar19 = vectorMultiplyAddFloatingPoint(auVar22,auVar18,auVar19);
+        auVar18 = vectorMultiplyFloatingPoint(auVar26,auVar25);
+        auVar31 = vectorMultiplyAddFloatingPoint(auVar21,auVar33,auVar31);
+        auVar33 = vectorMultiplyFloatingPoint(auVar27,auVar23);
+        auVar17 = vectorMultiplyAddFloatingPoint(auVar17,auVar18,auVar19);
+        auVar31 = vectorMultiplyAddFloatingPoint(auVar16,auVar33,auVar31);
+        auVar33 = vectorSubtractFloatingPoint(auVar32,auVar17);
+        auVar31 = vectorSubtractFloatingPoint(auVar32,auVar31);
+        auVar31 = vectorSubtractFloatingPoint(auVar31,auVar33);
+        local_50 = auVar31._0_4_;
+        fVar8 = local_50 / *param_3;
+        if (*param_3 - 1.1920929e-07 < 0.0) {
+          fVar8 = 0.0;
+        }
+        *(float *)((int)((param_2 + 1U & 0xffffffff) << 2) + iVar12) = fVar8;
+        goto LAB_82ad7e44;
+      }
+    }
+  }
+  *(undefined4 *)((int)((param_2 + 1U & 0xffffffff) << 2) + iVar12) = 0xff7fffff;
+LAB_82ad7e44:
+  __restgprlr_26();
+  return;
 }
 
 
@@ -1626,12 +2327,240 @@ void _Clone_ClassifierDataUsingAngleVelocities_Gesture__UAAPAV12_XZ(int param_1)
 
 
 // 82AD80F8  ?Update@ClassifierDataUsingAngleAcceleration@Gesture@@UAAXIPAX@Z  (line unknown)
+// global _g_XMASinEstCoefficients 82000ef0 HighGlobal undefined1[16] (16)
+// global _g_XMASinEstConstants 82000f00 HighGlobal undefined1[16] (16)
 
-void _Update_ClassifierDataUsingAngleAcceleration_Gesture__UAAXIPAX_Z(void)
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void _Update_ClassifierDataUsingAngleAcceleration_Gesture__UAAXIPAX_Z
+               (undefined8 param_1,longlong param_2,float *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_25();
+  undefined1 auVar1 [32];
+  undefined1 auVar2 [32];
+  undefined1 auVar3 [32];
+  undefined1 auVar4 [32];
+  undefined1 auVar5 [32];
+  undefined1 auVar6 [32];
+  int iVar7;
+  int iVar8;
+  int iVar9;
+  int iVar10;
+  float fVar11;
+  int iVar12;
+  int *piVar13;
+  ulonglong uVar14;
+  ulonglong uVar15;
+  int *piVar16;
+  int *piVar17;
+  undefined1 auVar18 [16];
+  undefined1 auVar19 [16];
+  undefined1 auVar20 [16];
+  undefined1 auVar21 [16];
+  undefined1 auVar22 [16];
+  undefined1 auVar23 [16];
+  undefined1 auVar24 [16];
+  undefined1 auVar25 [16];
+  undefined1 auVar26 [16];
+  undefined1 auVar27 [16];
+  undefined1 auVar28 [16];
+  undefined1 auVar29 [16];
+  undefined1 auVar30 [16];
+  undefined1 auVar31 [16];
+  undefined1 auVar32 [16];
+  undefined1 auVar33 [16];
+  undefined1 auVar34 [16];
+  undefined1 auVar35 [16];
+  undefined1 auVar36 [16];
+  undefined1 auVar37 [16];
+  undefined1 auVar38 [16];
+  undefined1 auVar39 [16];
+  undefined1 auVar40 [16];
+  float local_50;
+  
+  iVar12 = __savegprlr_25();
+  iVar7 = (int)param_2 * 0x550;
+  uVar14 = ZEXT48((&Gesture::ClassifierData::m_SkeletonDataHistory)[(int)param_2 * 0x154]) + 1;
+  piVar16 = (int *)(&DAT_84efcbc0 +
+                   (int)(&Gesture::ClassifierData::m_SkeletonDataHistory)[(int)param_2 * 0x154] *
+                   0x1c0 + iVar7);
+  uVar14 = -(ulonglong)(uVar14 < 3) & uVar14;
+  uVar15 = uVar14 + 1;
+  piVar13 = (int *)(&DAT_84efcbc0 + (int)uVar14 * 0x1c0 + iVar7);
+  piVar17 = (int *)(&DAT_84efcbc0 + (-(uint)(uVar15 < 3) & (uint)uVar15) * 0x1c0 + iVar7);
+  if (((*piVar16 == 2) && (*piVar13 == 2)) && (*piVar17 == 2)) {
+    iVar7 = *(int *)(iVar12 + 0x14);
+    iVar8 = (int)(((ulonglong)*(uint *)(iVar12 + 0x18) + 0x58 & 0x3fffffff) << 2);
+    iVar9 = (int)(((ulonglong)*(uint *)(iVar12 + 0x1c) + 0x58 & 0x3fffffff) << 2);
+    iVar10 = (int)(((ulonglong)*(uint *)(iVar12 + 0x20) + 0x58 & 0x3fffffff) << 2);
+    if (iVar7 == 0) {
+      if (((*(int *)(iVar8 + (int)piVar16) != 0) && (*(int *)(iVar9 + (int)piVar16) != 0)) &&
+         (*(int *)(iVar10 + (int)piVar16) != 0)) goto LAB_82ad820c;
+    }
+    else if (((*(int *)(iVar8 + (int)piVar16) == 2) && (*(int *)(iVar9 + (int)piVar16) == 2)) &&
+            (*(int *)(iVar10 + (int)piVar16) == 2)) {
+LAB_82ad820c:
+      if (iVar7 == 0) {
+        if (((*(int *)(iVar8 + (int)piVar13) != 0) && (*(int *)(iVar9 + (int)piVar13) != 0)) &&
+           (*(int *)(iVar10 + (int)piVar13) != 0)) goto LAB_82ad8254;
+      }
+      else if (((*(int *)(iVar8 + (int)piVar13) == 2) && (*(int *)(iVar9 + (int)piVar13) == 2)) &&
+              (*(int *)(iVar10 + (int)piVar13) == 2)) {
+LAB_82ad8254:
+        if (iVar7 == 0) {
+          if (((*(int *)(iVar8 + (int)piVar17) != 0) && (*(int *)(iVar9 + (int)piVar17) != 0)) &&
+             (*(int *)(iVar10 + (int)piVar17) != 0)) goto LAB_82ad829c;
+        }
+        else if (((*(int *)(iVar8 + (int)piVar17) == 2) && (*(int *)(iVar9 + (int)piVar17) == 2)) &&
+                (*(int *)(iVar10 + (int)piVar17) == 2)) {
+LAB_82ad829c:
+          auVar39 = ZEXT416(0);
+          auVar37 = auVar39 | auVar39 << 0x20 | auVar39 << 0x40 | auVar39 << 0x60;
+          auVar39 = ZEXT416(0xffffffff);
+          auVar36 = auVar39 | auVar39 << 0x20 | auVar39 << 0x40 | auVar39 << 0x60;
+          auVar39 = vectorUnpackD3D(auVar37,4);
+          auVar35 = vectorConvertFromSignedFixedPointWord(auVar36,0);
+          auVar34 = vectorShiftLeftIntegerWord(auVar36,auVar36);
+          auVar33 = vectorShiftLeftIntegerWord(auVar36,auVar36);
+          auVar39 = auVar39 >> ZEXT116(0);
+          auVar32 = auVar39 & (undefined1  [16])0xffffffff | auVar39 << 0x20 |
+                    (auVar39 & (undefined1  [16])0xffffffff) << 0x40 | auVar39 << 0x60;
+          iVar7 = (int)(((ulonglong)*(uint *)(iVar12 + 0x1c) + 2 & 0xfffffff) << 4);
+          iVar8 = (int)(((ulonglong)*(uint *)(iVar12 + 0x18) + 2 & 0xfffffff) << 4);
+          iVar9 = (int)(((ulonglong)*(uint *)(iVar12 + 0x20) + 2 & 0xfffffff) << 4);
+          auVar30 = vectorSubtractFloatingPoint
+                              (*(undefined1 (*) [16])(iVar8 + (int)piVar13),
+                               *(undefined1 (*) [16])(iVar7 + (int)piVar13));
+          auVar31 = vectorSubtractFloatingPoint
+                              (*(undefined1 (*) [16])(iVar9 + (int)piVar13),
+                               *(undefined1 (*) [16])(iVar7 + (int)piVar13));
+          auVar28 = vectorSubtractFloatingPoint
+                              (*(undefined1 (*) [16])(iVar8 + (int)piVar16),
+                               *(undefined1 (*) [16])(iVar7 + (int)piVar16));
+          auVar29 = vectorSubtractFloatingPoint
+                              (*(undefined1 (*) [16])(iVar9 + (int)piVar16),
+                               *(undefined1 (*) [16])(iVar7 + (int)piVar16));
+          auVar26 = vectorSubtractFloatingPoint
+                              (*(undefined1 (*) [16])(iVar9 + (int)piVar17),
+                               *(undefined1 (*) [16])(iVar7 + (int)piVar17));
+          auVar27 = vectorSubtractFloatingPoint
+                              (*(undefined1 (*) [16])(iVar8 + (int)piVar17),
+                               *(undefined1 (*) [16])(iVar7 + (int)piVar17));
+          auVar39 = _g_XMASinEstCoefficients >> ZEXT116(0x40);
+          auVar25 = auVar39 & (undefined1  [16])0xffffffff | auVar39 << 0x20 |
+                    (auVar39 & (undefined1  [16])0xffffffff) << 0x40 | auVar39 << 0x60;
+          auVar39 = _g_XMASinEstCoefficients >> ZEXT116(0x20);
+          auVar18 = auVar39 & (undefined1  [16])0xffffffff | auVar39 << 0x20 |
+                    (auVar39 & (undefined1  [16])0xffffffff) << 0x40 | auVar39 << 0x60;
+          auVar39 = _g_XMASinEstCoefficients >> ZEXT116(0);
+          auVar24 = auVar39 & (undefined1  [16])0xffffffff | auVar39 << 0x20 |
+                    (auVar39 & (undefined1  [16])0xffffffff) << 0x40 | auVar39 << 0x60;
+          auVar22 = vectorDotProduct3FloatingPoint(auVar30,auVar30);
+          auVar39 = _g_XMASinEstCoefficients >> ZEXT116(0x60);
+          auVar40 = auVar39 & (undefined1  [16])0xffffffff | auVar39 << 0x20 |
+                    (auVar39 & (undefined1  [16])0xffffffff) << 0x40 | auVar39 << 0x60;
+          auVar21 = vectorDotProduct3FloatingPoint(auVar31,auVar31);
+          auVar39 = _g_XMASinEstConstants >> ZEXT116(0x60);
+          auVar23 = auVar39 & (undefined1  [16])0xffffffff | auVar39 << 0x20 |
+                    (auVar39 & (undefined1  [16])0xffffffff) << 0x40 | auVar39 << 0x60;
+          auVar39 = _g_XMASinEstConstants >> ZEXT116(0x40);
+          auVar38 = auVar39 & (undefined1  [16])0xffffffff | auVar39 << 0x20 |
+                    (auVar39 & (undefined1  [16])0xffffffff) << 0x40 | auVar39 << 0x60;
+          auVar20 = vectorDotProduct3FloatingPoint(auVar28,auVar28);
+          auVar19 = vectorDotProduct3FloatingPoint(auVar29,auVar29);
+          auVar39 = vectorDotProduct3FloatingPoint(auVar26,auVar26);
+          auVar22 = vectorReciprocalSquareRootEstimateFloatingPoint(auVar22);
+          auVar21 = vectorReciprocalSquareRootEstimateFloatingPoint(auVar21);
+          auVar20 = vectorReciprocalSquareRootEstimateFloatingPoint(auVar20);
+          auVar19 = vectorReciprocalSquareRootEstimateFloatingPoint(auVar19);
+          auVar39 = vectorReciprocalSquareRootEstimateFloatingPoint(auVar39);
+          auVar22 = vectorMultiplyFloatingPoint(auVar30,auVar22);
+          auVar21 = vectorMultiplyFloatingPoint(auVar31,auVar21);
+          auVar20 = vectorMultiplyFloatingPoint(auVar28,auVar20);
+          auVar19 = vectorMultiplyFloatingPoint(auVar29,auVar19);
+          auVar39 = vectorMultiplyFloatingPoint(auVar26,auVar39);
+          auVar1._0_16_ = auVar37;
+          auVar1._16_16_ = auVar22;
+          auVar2._0_16_ = auVar37;
+          auVar2._16_16_ = auVar21;
+          auVar3._0_16_ = auVar37;
+          auVar3._16_16_ = auVar20;
+          auVar4._0_16_ = auVar37;
+          auVar4._16_16_ = auVar19;
+          auVar19 = vectorDotProduct4FloatingPoint(auVar1._8_16_,auVar2._8_16_);
+          auVar5._0_16_ = auVar37;
+          auVar5._16_16_ = auVar39;
+          auVar39 = vectorDotProduct4FloatingPoint(auVar3._8_16_,auVar4._8_16_);
+          auVar19 = vectorMaximumFloatingPoint(auVar35,auVar19);
+          auVar39 = vectorMaximumFloatingPoint(auVar35,auVar39);
+          auVar20 = vectorMinimumFloatingPoint(auVar32,auVar19);
+          auVar28 = vectorMinimumFloatingPoint(auVar32,auVar39);
+          auVar31 = auVar20 & ~auVar34;
+          auVar19 = vectorMultiplyFloatingPoint(auVar20,auVar25);
+          auVar39 = vectorMultiplyFloatingPoint(auVar20,auVar40);
+          auVar30 = auVar28 & ~auVar33;
+          auVar21 = vectorMultiplyFloatingPoint(auVar20,auVar31);
+          auVar29 = vectorSubtractFloatingPoint(auVar23,auVar31);
+          auVar26 = vectorSubtractFloatingPoint(auVar23,auVar30);
+          auVar22 = vectorMultiplyFloatingPoint(auVar28,auVar30);
+          auVar20 = vectorMultiplyAddFloatingPoint(auVar21,auVar18,auVar19);
+          auVar21 = vectorMultiplyFloatingPoint(auVar21,auVar24);
+          auVar19 = vectorMultiplyFloatingPoint(auVar29,auVar31);
+          auVar31 = vectorReciprocalSquareRootEstimateFloatingPoint(auVar29);
+          auVar20 = vectorMultiplyAddFloatingPoint(auVar21,auVar19,auVar20);
+          auVar19 = vectorMultiplyFloatingPoint(auVar29,auVar31);
+          auVar39 = vectorMultiplyAddFloatingPoint(auVar39,auVar19,auVar20);
+          auVar31 = vectorDotProduct3FloatingPoint(auVar27,auVar27);
+          auVar21 = vectorMultiplyFloatingPoint(auVar28,auVar25);
+          auVar20 = vectorMultiplyFloatingPoint(auVar22,auVar24);
+          auVar33 = vectorShiftLeftIntegerWord(auVar36,auVar36);
+          auVar19 = vectorMultiplyFloatingPoint(auVar26,auVar30);
+          auVar30 = vectorReciprocalSquareRootEstimateFloatingPoint(auVar26);
+          auVar29 = vectorSubtractFloatingPoint(auVar38,auVar39);
+          auVar39 = vectorMultiplyFloatingPoint(auVar28,auVar40);
+          fVar11 = 1.0 / *param_3;
+          auVar22 = vectorMultiplyAddFloatingPoint(auVar22,auVar18,auVar21);
+          auVar21 = vectorMultiplyFloatingPoint(auVar26,auVar30);
+          auVar26 = vectorReciprocalSquareRootEstimateFloatingPoint(auVar31);
+          auVar19 = vectorMultiplyAddFloatingPoint(auVar20,auVar19,auVar22);
+          auVar20 = vectorMultiplyFloatingPoint(auVar27,auVar26);
+          auVar39 = vectorMultiplyAddFloatingPoint(auVar39,auVar21,auVar19);
+          auVar6._0_16_ = auVar37;
+          auVar6._16_16_ = auVar20;
+          auVar19 = vectorDotProduct4FloatingPoint(auVar6._8_16_,auVar5._8_16_);
+          auVar39 = vectorSubtractFloatingPoint(auVar38,auVar39);
+          auVar19 = vectorMaximumFloatingPoint(auVar35,auVar19);
+          auVar39 = vectorSubtractFloatingPoint(auVar39,auVar29);
+          auVar20 = vectorMinimumFloatingPoint(auVar32,auVar19);
+          local_50 = auVar39._0_4_;
+          auVar21 = auVar20 & ~auVar33;
+          auVar19 = vectorMultiplyFloatingPoint(auVar20,auVar40);
+          auVar39 = vectorMultiplyFloatingPoint(auVar20,auVar25);
+          auVar20 = vectorMultiplyFloatingPoint(auVar20,auVar21);
+          auVar22 = vectorSubtractFloatingPoint(auVar23,auVar21);
+          auVar39 = vectorMultiplyAddFloatingPoint(auVar20,auVar18,auVar39);
+          auVar18 = vectorMultiplyFloatingPoint(auVar22,auVar21);
+          auVar20 = vectorMultiplyFloatingPoint(auVar20,auVar24);
+          auVar21 = vectorReciprocalSquareRootEstimateFloatingPoint(auVar22);
+          auVar39 = vectorMultiplyAddFloatingPoint(auVar20,auVar18,auVar39);
+          auVar18 = vectorMultiplyFloatingPoint(auVar22,auVar21);
+          auVar39 = vectorMultiplyAddFloatingPoint(auVar19,auVar18,auVar39);
+          auVar39 = vectorSubtractFloatingPoint(auVar38,auVar39);
+          vectorSubtractFloatingPoint(auVar29,auVar39);
+          fVar11 = (local_50 * fVar11 - local_50 * fVar11) * fVar11;
+          if (*param_3 - 1.1920929e-07 < 0.0) {
+            fVar11 = 0.0;
+          }
+          *(float *)((int)((param_2 + 1U & 0xffffffff) << 2) + iVar12) = fVar11;
+          goto LAB_82ad81f0;
+        }
+      }
+    }
+  }
+  *(undefined4 *)((int)((param_2 + 1U & 0xffffffff) << 2) + iVar12) = 0xff7fffff;
+LAB_82ad81f0:
+  __restgprlr_25();
+  return;
 }
 
 
@@ -2070,40 +2999,69 @@ void _Clone_ClassifierDataUsingDiffMuscleForceZ_Gesture__UAAPAV12_XZ(int param_1
 
 // 82AD8C80  ?Update@ClassifierDataUsingBoneLengthChanges@Gesture@@UAAXIPAX@Z  (line unknown)
 
-/* WARNING: Control flow encountered bad instruction data */
-
-void _Update_ClassifierDataUsingBoneLengthChanges_Gesture__UAAXIPAX_Z(int param_1,int param_2)
+void _Update_ClassifierDataUsingBoneLengthChanges_Gesture__UAAXIPAX_Z(int param_1,longlong param_2)
 
 {
-  int iVar1;
-  RingBuffer *pRVar2;
-  uint uVar3;
+  float fVar1;
+  int iVar2;
+  ulonglong uVar3;
   int iVar4;
   int *piVar5;
   int *piVar6;
+  undefined1 auVar7 [16];
+  undefined1 auVar8 [16];
+  undefined1 auVar9 [16];
+  undefined1 auVar10 [16];
+  undefined1 auVar11 [16];
+  undefined1 auVar12 [16];
+  undefined1 auVar13 [16];
+  float local_10;
   
-  pRVar2 = (&Gesture::ClassifierData::m_SkeletonDataHistory)[param_2 * 0x154] + 1;
+  iVar2 = (int)param_2 * 0x550;
+  uVar3 = ZEXT48((&Gesture::ClassifierData::m_SkeletonDataHistory)[(int)param_2 * 0x154]) + 1;
   piVar5 = (int *)(&DAT_84efcbc0 +
-                  (int)(&Gesture::ClassifierData::m_SkeletonDataHistory)[param_2 * 0x154] * 0x1c0 +
-                  param_2 * 0x550);
-  uVar3 = (-(uint)(pRVar2 < (RingBuffer *)0x3) & (uint)pRVar2) + 1;
-  piVar6 = (int *)(&DAT_84efcbc0 + (-(uint)(uVar3 < 3) & uVar3) * 0x1c0 + param_2 * 0x550);
+                  (int)(&Gesture::ClassifierData::m_SkeletonDataHistory)[(int)param_2 * 0x154] *
+                  0x1c0 + iVar2);
+  uVar3 = (-(ulonglong)(uVar3 < 3) & uVar3) + 1;
+  piVar6 = (int *)(&DAT_84efcbc0 + (-(uint)(uVar3 < 3) & (uint)uVar3) * 0x1c0 + iVar2);
   if ((*piVar5 == 2) && (*piVar6 == 2)) {
     iVar4 = *(int *)(param_1 + 0x18) + 0x58;
-    iVar1 = *(int *)(param_1 + 0x1c) + 0x58;
+    iVar2 = *(int *)(param_1 + 0x1c) + 0x58;
     if (*(int *)(param_1 + 0x14) == 0) {
-      if ((((piVar5[iVar4] != 0) && (piVar5[iVar1] != 0)) && (piVar6[iVar4] != 0)) &&
-         (piVar6[iVar1] != 0)) {
-        halt_baddata();
-      }
+      if ((((piVar5[iVar4] != 0) && (piVar5[iVar2] != 0)) && (piVar6[iVar4] != 0)) &&
+         (piVar6[iVar2] != 0)) goto LAB_82ad8d78;
     }
-    else if (((piVar5[iVar4] == 2) && (piVar5[iVar1] == 2)) &&
-            ((piVar6[iVar4] == 2 && (piVar6[iVar1] == 2)))) {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-      halt_baddata();
+    else if (((piVar5[iVar4] == 2) && (piVar5[iVar2] == 2)) &&
+            ((piVar6[iVar4] == 2 && (piVar6[iVar2] == 2)))) {
+LAB_82ad8d78:
+      auVar9 = ZEXT416(0);
+      auVar13 = auVar9 | auVar9 << 0x20 | auVar9 << 0x40 | auVar9 << 0x60;
+      iVar4 = *(int *)(param_1 + 0x1c) + 2;
+      iVar2 = *(int *)(param_1 + 0x18) + 2;
+      auVar11 = vectorSubtractFloatingPoint
+                          (*(undefined1 (*) [16])(piVar5 + iVar2 * 4),
+                           *(undefined1 (*) [16])(piVar5 + iVar4 * 4));
+      auVar9 = vectorSubtractFloatingPoint
+                         (*(undefined1 (*) [16])(piVar6 + iVar2 * 4),
+                          *(undefined1 (*) [16])(piVar6 + iVar4 * 4));
+      auVar12 = vectorDotProduct3FloatingPoint(auVar11,auVar11);
+      auVar10 = vectorDotProduct3FloatingPoint(auVar9,auVar9);
+      auVar8 = vectorReciprocalSquareRootEstimateFloatingPoint(auVar12);
+      auVar9 = vectorCompareEqualToFloatingPoint(auVar12,auVar13);
+      auVar7 = vectorReciprocalSquareRootEstimateFloatingPoint(auVar10);
+      auVar11 = vectorCompareEqualToFloatingPoint(auVar10,auVar13);
+      auVar8 = vectorMultiplyFloatingPoint(auVar12,auVar8);
+      auVar7 = vectorMultiplyFloatingPoint(auVar10,auVar7);
+      auVar9 = vectorConditionalSelect(auVar8,auVar12,auVar9);
+      auVar11 = vectorConditionalSelect(auVar7,auVar10,auVar11);
+      local_10 = auVar9._0_4_;
+      fVar1 = local_10;
+      local_10 = auVar11._0_4_;
+      *(float *)((int)((param_2 + 1U & 0xffffffff) << 2) + param_1) = fVar1 / local_10;
+      return;
     }
   }
-  *(undefined4 *)((param_2 + 1) * 4 + param_1) = 0xff7fffff;
+  *(undefined4 *)((int)((param_2 + 1U & 0xffffffff) << 2) + param_1) = 0xff7fffff;
   return;
 }
 

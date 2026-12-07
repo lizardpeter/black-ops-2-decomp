@@ -625,7 +625,7 @@ LAB_8315d2ac:
   8315D2B4  7D8803A6             mtspr LR,r12
   8315D2B8  4E800020             blr
 
-; 8315D2C0  tlPcGetTick  (line unknown)
+; 8315D2C0  ?tlPcGetTick@@YA_KXZ  (line unknown)
   8315D2C0  7D8802A6             mfspr r12,LR
   8315D2C4  9181FFF8             stw r12,-0x8(r1)
   8315D2C8  9421FFA0             stwu r1,-0x60(r1)

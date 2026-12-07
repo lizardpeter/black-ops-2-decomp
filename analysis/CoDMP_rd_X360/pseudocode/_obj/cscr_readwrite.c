@@ -1541,7 +1541,7 @@ void _Scr_SavePre__YAXW4scriptInstance_t__H_Z(int param_1,int param_2)
   
   iStack00000014 = param_1;
   iStack0000001c = param_2;
-  if (*(int *)(&DAT_84e6f614 + param_1 * 0x74) == 0) {
+  if ((&DAT_84e6f614)[param_1 * 0x1d] == 0) {
     cVar1 = Assert_MyHandler(0xffffffff821129ac,0x392,0,0xffffffff82112f80,0xffffffff82002b2c,
                              0xffffffff82112fa0);
     if (cVar1 == '\0') {
@@ -1575,12 +1575,10 @@ void _Scr_SavePre__YAXW4scriptInstance_t__H_Z(int param_1,int param_2)
   }
   _Com_Memset__YAXPAXHH_Z(*(undefined4 *)(&DAT_84e6f650 + iStack00000014 * 0x74),0,local_18 << 1);
   *(undefined2 *)(&DAT_84e6f632 + iStack00000014 * 0x74) = 0;
-  _AddSaveObject__YAXW4scriptInstance_t__I_Z
-            (iStack00000014,*(undefined4 *)(&DAT_84e6f61c + iStack00000014 * 0x74));
+  _AddSaveObject__YAXW4scriptInstance_t__I_Z(iStack00000014,(&DAT_84e6f61c)[iStack00000014 * 0x1d]);
   _AddSaveObject__YAXW4scriptInstance_t__I_Z
             (iStack00000014,*(undefined4 *)(&DAT_84e6f624 + iStack00000014 * 0x74));
-  _AddSaveObject__YAXW4scriptInstance_t__I_Z
-            (iStack00000014,*(undefined4 *)(&DAT_84e6f614 + iStack00000014 * 0x74));
+  _AddSaveObject__YAXW4scriptInstance_t__I_Z(iStack00000014,(&DAT_84e6f614)[iStack00000014 * 0x1d]);
   _AddSaveObject__YAXW4scriptInstance_t__I_Z
             (iStack00000014,*(undefined4 *)(&DAT_84e6f618 + iStack00000014 * 0x74));
   _AddSaveObject__YAXW4scriptInstance_t__I_Z
@@ -1668,6 +1666,7 @@ void _Scr_ReadGameEntry__YAXW4scriptInstance_t__PAUMemoryFile___Z(int param_1,un
 // 82B37938  ?Scr_SavePost@@YAXPAUMemoryFile@@W4scriptInstance_t@@@Z  (line unknown)
 
 /* WARNING: Removing unreachable block (ram,0x82b379c4) */
+/* WARNING: Removing unreachable block (ram,0x82b37a84) */
 
 void _Scr_SavePost__YAXPAUMemoryFile__W4scriptInstance_t___Z(undefined4 param_1,int param_2)
 
@@ -1675,6 +1674,8 @@ void _Scr_SavePost__YAXPAUMemoryFile__W4scriptInstance_t___Z(undefined4 param_1,
   uint *in_r13;
   undefined4 uStack00000014;
   int iStack0000001c;
+  uint local_20;
+  uint local_1c;
   
   uStack00000014 = param_1;
   iStack0000001c = param_2;
@@ -1685,8 +1686,43 @@ void _Scr_SavePost__YAXPAUMemoryFile__W4scriptInstance_t___Z(undefined4 param_1,
   _MemFile_WriteShort__YAXPAUMemoryFile__F_Z
             (uStack00000014,*(undefined2 *)(&DAT_84e6f632 + iStack0000001c * 0x74));
   PIXBeginNamedEvent_Copy_NoVarArgs(0xffffffffffffffff,0xffffffff82113004);
-                    /* WARNING: Subroutine does not return */
   _PROFC_BeginEntry__YAXXZ();
+  for (local_20 = 1; local_20 <= *(ushort *)(&DAT_84e6f632 + iStack0000001c * 0x74);
+      local_20 = local_20 + 1) {
+    _DoSaveObjectInfo__YAXW4scriptInstance_t__IPAUMemoryFile___Z
+              (iStack0000001c,
+               *(undefined2 *)(*(int *)(&DAT_84e6f650 + iStack0000001c * 0x74) + local_20 * 2),
+               uStack00000014);
+  }
+  _PROFC_EndEntry__YAXXZ();
+  PIXEndNamedEvent();
+  PIXBeginNamedEvent_Copy_NoVarArgs(0xffffffffffffffff,0xffffffff82112ff8);
+  _PROFC_BeginEntry__YAXXZ();
+  _WriteGameEntry__YAXW4scriptInstance_t__PAUMemoryFile___Z(iStack0000001c,uStack00000014);
+  _PROFC_EndEntry__YAXXZ();
+  PIXEndNamedEvent();
+  _WriteId__YAXW4scriptInstance_t__IIPAUMemoryFile___Z
+            (iStack0000001c,(&DAT_84e6f61c)[iStack0000001c * 0x1d],0,uStack00000014);
+  _WriteId__YAXW4scriptInstance_t__IIPAUMemoryFile___Z
+            (iStack0000001c,*(undefined4 *)(&DAT_84e6f624 + iStack0000001c * 0x74),0,uStack00000014)
+  ;
+  _WriteId__YAXW4scriptInstance_t__IIPAUMemoryFile___Z
+            (iStack0000001c,(&DAT_84e6f614)[iStack0000001c * 0x1d],0,uStack00000014);
+  _WriteId__YAXW4scriptInstance_t__IIPAUMemoryFile___Z
+            (iStack0000001c,*(undefined4 *)(&DAT_84e6f618 + iStack0000001c * 0x74),0,uStack00000014)
+  ;
+  _WriteId__YAXW4scriptInstance_t__IIPAUMemoryFile___Z
+            (iStack0000001c,*(undefined4 *)(&DAT_84e6f628 + iStack0000001c * 0x74),0,uStack00000014)
+  ;
+  for (local_1c = 0; local_1c < 6; local_1c = local_1c + 1) {
+    _WriteId__YAXW4scriptInstance_t__IIPAUMemoryFile___Z
+              (iStack0000001c,*(undefined2 *)((&gScrClassMap)[iStack0000001c] + local_1c * 0xc),0,
+               uStack00000014);
+    _WriteId__YAXW4scriptInstance_t__IIPAUMemoryFile___Z
+              (iStack0000001c,*(undefined2 *)((&gScrClassMap)[iStack0000001c] + local_1c * 0xc + 2),
+               0,uStack00000014);
+  }
+  return;
 }
 
 
@@ -1849,19 +1885,18 @@ void _Scr_LoadPre__YAXW4scriptInstance_t__HPAUMemoryFile___Z
   }
   _Scr_ReadGameEntry__YAXW4scriptInstance_t__PAUMemoryFile___Z(iStack00000014,uStack00000024);
   _MemFile_ReadData__YAXPAUMemoryFile__HPAX_Z(uStack00000024,1,&local_1a);
-  if ((*(int *)(&DAT_84e6f61c + iStack00000014 * 0x74) != 0) &&
+  if (((&DAT_84e6f61c)[iStack00000014 * 0x1d] != 0) &&
      (cVar4 = Assert_MyHandler(0xffffffff821129ac,0x458,0,0xffffffff821131a4,0xffffffff82002b2c,
                                0xffffffff821131c0), cVar4 == '\0')) {
     trapWord(0x1f,in_r0,0x16);
   }
   uVar2 = _Scr_ReadId__YAIW4scriptInstance_t__PAUMemoryFile__I_Z
                     (iStack00000014,uStack00000024,local_1a);
-  *(undefined4 *)(&DAT_84e6f61c + iStack00000014 * 0x74) = uVar2;
+  (&DAT_84e6f61c)[iStack00000014 * 0x1d] = uVar2;
   if ((&gScrVarDebugPub)[iStack00000014] != (scrVarDebugPub_t **)0x0) {
-    *(short *)((&gScrVarDebugPub)[iStack00000014][2] +
-              *(int *)(&DAT_84e6f61c + iStack00000014 * 0x74) * 2) =
+    *(short *)((&gScrVarDebugPub)[iStack00000014][2] + (&DAT_84e6f61c)[iStack00000014 * 0x1d] * 2) =
          *(short *)((&gScrVarDebugPub)[iStack00000014][2] +
-                   *(int *)(&DAT_84e6f61c + iStack00000014 * 0x74) * 2) + 1;
+                   (&DAT_84e6f61c)[iStack00000014 * 0x1d] * 2) + 1;
   }
   _MemFile_ReadData__YAXPAUMemoryFile__HPAX_Z(uStack00000024,1,&local_19);
   if ((*(int *)(&DAT_84e6f624 + iStack00000014 * 0x74) != 0) &&
@@ -1879,19 +1914,18 @@ void _Scr_LoadPre__YAXW4scriptInstance_t__HPAUMemoryFile___Z
                    *(int *)(&DAT_84e6f624 + iStack00000014 * 0x74) * 2) + 1;
   }
   _MemFile_ReadData__YAXPAUMemoryFile__HPAX_Z(uStack00000024,1,&local_18);
-  if ((*(int *)(&DAT_84e6f614 + iStack00000014 * 0x74) != 0) &&
+  if (((&DAT_84e6f614)[iStack00000014 * 0x1d] != 0) &&
      (cVar4 = Assert_MyHandler(0xffffffff821129ac,0x468,0,0xffffffff8211312c,0xffffffff82002b2c,
                                0xffffffff8211314c), cVar4 == '\0')) {
     trapWord(0x1f,in_r0,0x16);
   }
   uVar2 = _Scr_ReadId__YAIW4scriptInstance_t__PAUMemoryFile__I_Z
                     (iStack00000014,uStack00000024,local_18);
-  *(undefined4 *)(&DAT_84e6f614 + iStack00000014 * 0x74) = uVar2;
+  (&DAT_84e6f614)[iStack00000014 * 0x1d] = uVar2;
   if ((&gScrVarDebugPub)[iStack00000014] != (scrVarDebugPub_t **)0x0) {
-    *(short *)((&gScrVarDebugPub)[iStack00000014][2] +
-              *(int *)(&DAT_84e6f614 + iStack00000014 * 0x74) * 2) =
+    *(short *)((&gScrVarDebugPub)[iStack00000014][2] + (&DAT_84e6f614)[iStack00000014 * 0x1d] * 2) =
          *(short *)((&gScrVarDebugPub)[iStack00000014][2] +
-                   *(int *)(&DAT_84e6f614 + iStack00000014 * 0x74) * 2) + 1;
+                   (&DAT_84e6f614)[iStack00000014 * 0x1d] * 2) + 1;
   }
   _MemFile_ReadData__YAXPAUMemoryFile__HPAX_Z(uStack00000024,1,&local_17);
   if ((*(int *)(&DAT_84e6f618 + iStack00000014 * 0x74) != 0) &&

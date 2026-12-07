@@ -3,3 +3,95 @@
 ; 82B719E8  UnicodeToUTF8  (line unknown)
   82B719E8  7D8802A6             mfspr r12,LR
   82B719EC  4818F049             bl 0x82d00a34
+  82B719F0  9421FF80             stwu r1,-0x80(r1)
+  82B719F4  7C7B1B78             or r27,r3,r3
+  82B719F8  7C9E2378             or r30,r4,r4
+  82B719FC  7CBF2B78             or r31,r5,r5
+  82B71A00  7CDC3378             or r28,r6,r6
+  82B71A04  7DAD6B78             or r13,r13,r13
+  82B71A08  3BA00000             li r29,0x0
+  82B71A0C  2F1EFFFF             cmpwi cr6,r30,-0x1
+  82B71A10  409A0010             bne cr6,0x82b71a20
+  82B71A14  7F63DB78             or r3,r27,r27
+  82B71A18  48196C19             bl 0x82d08630
+  82B71A1C  3BC30001             addi r30,r3,0x1
+LAB_82b71a20:
+  82B71A20  2F1E0000             cmpwi cr6,r30,0x0
+  82B71A24  409900D8             ble cr6,0x82b71afc
+  82B71A28  7FC903A6             mtspr CTR,r30
+  82B71A2C  39200001             li r9,0x1
+LAB_82b71a30:
+  82B71A30  A15B0000             lhz r10,0x0(r27)
+  82B71A34  7D4B5378             or r11,r10,r10
+  82B71A38  2B0A007F             cmplwi cr6,r10,0x7f
+  82B71A3C  41990024             bgt cr6,0x82b71a60
+  82B71A40  3BBD0001             addi r29,r29,0x1
+  82B71A44  7F1DE000             cmpw cr6,r29,r28
+  82B71A48  419900AC             bgt cr6,0x82b71af4
+  82B71A4C  2B1F0000             cmplwi cr6,r31,0x0
+  82B71A50  419A00A4             beq cr6,0x82b71af4
+  82B71A54  554B063E             rlwinm r11,r10,0x0,0x18,0x1f
+  82B71A58  997F0000             stb r11,0x0(r31)
+  82B71A5C  48000094             b 0x82b71af0
+LAB_82b71a60:
+  82B71A60  2B0B07FF             cmplwi cr6,r11,0x7ff
+  82B71A64  397D0001             addi r11,r29,0x1
+  82B71A68  41990020             bgt cr6,0x82b71a88
+  82B71A6C  7F0BE000             cmpw cr6,r11,r28
+  82B71A70  41990060             bgt cr6,0x82b71ad0
+  82B71A74  2B1F0000             cmplwi cr6,r31,0x0
+  82B71A78  419A0058             beq cr6,0x82b71ad0
+  82B71A7C  390000C0             li r8,0xc0
+  82B71A80  5148D6FE             rlwimi r8,r10,0x1a,0x1b,0x1f
+  82B71A84  48000044             b 0x82b71ac8
+LAB_82b71a88:
+  82B71A88  7F0BE000             cmpw cr6,r11,r28
+  82B71A8C  4199001C             bgt cr6,0x82b71aa8
+  82B71A90  2B1F0000             cmplwi cr6,r31,0x0
+  82B71A94  419A0014             beq cr6,0x82b71aa8
+  82B71A98  390000E0             li r8,0xe0
+  82B71A9C  5148A73E             rlwimi r8,r10,0x14,0x1c,0x1f
+  82B71AA0  991F0000             stb r8,0x0(r31)
+  82B71AA4  3BFF0001             addi r31,r31,0x1
+LAB_82b71aa8:
+  82B71AA8  396B0001             addi r11,r11,0x1
+  82B71AAC  7F0BE000             cmpw cr6,r11,r28
+  82B71AB0  41990020             bgt cr6,0x82b71ad0
+  82B71AB4  2B1F0000             cmplwi cr6,r31,0x0
+  82B71AB8  419A0018             beq cr6,0x82b71ad0
+  82B71ABC  A15B0000             lhz r10,0x0(r27)
+  82B71AC0  39000080             li r8,0x80
+  82B71AC4  5148D6BE             rlwimi r8,r10,0x1a,0x1a,0x1f
+LAB_82b71ac8:
+  82B71AC8  991F0000             stb r8,0x0(r31)
+  82B71ACC  3BFF0001             addi r31,r31,0x1
+LAB_82b71ad0:
+  82B71AD0  3BAB0001             addi r29,r11,0x1
+  82B71AD4  7F1DE000             cmpw cr6,r29,r28
+  82B71AD8  4199001C             bgt cr6,0x82b71af4
+  82B71ADC  2B1F0000             cmplwi cr6,r31,0x0
+  82B71AE0  419A0014             beq cr6,0x82b71af4
+  82B71AE4  A17B0000             lhz r11,0x0(r27)
+  82B71AE8  512B3832             rlwimi r11,r9,0x7,0x0,0x19
+  82B71AEC  997F0000             stb r11,0x0(r31)
+LAB_82b71af0:
+  82B71AF0  3BFF0001             addi r31,r31,0x1
+LAB_82b71af4:
+  82B71AF4  3B7B0002             addi r27,r27,0x2
+  82B71AF8  4200FF38             bdnz 0x82b71a30
+LAB_82b71afc:
+  82B71AFC  2F1C0000             cmpwi cr6,r28,0x0
+  82B71B00  419A0020             beq cr6,0x82b71b20
+  82B71B04  7F1CE800             cmpw cr6,r28,r29
+  82B71B08  40980018             bge cr6,0x82b71b20
+  82B71B0C  3860007A             li r3,0x7a
+  82B71B10  4BFFFEA1             bl 0x82b719b0
+  82B71B14  7DCE7378             or r14,r14,r14
+  82B71B18  38600000             li r3,0x0
+  82B71B1C  4800000C             b 0x82b71b28
+LAB_82b71b20:
+  82B71B20  7DCE7378             or r14,r14,r14
+  82B71B24  7FA3EB78             or r3,r29,r29
+LAB_82b71b28:
+  82B71B28  38210080             addi r1,r1,0x80
+  82B71B2C  4818EF58             b 0x82d00a84

@@ -1302,12 +1302,9 @@ void _migrateClient_UpdateState__YAXW4migrateClientState_t___Z(undefined4 param_
 }
 
 
-// 825322F8  PartyMigrate_HandleTestPacket  (line unknown)
+// 825322F8  ?PartyMigrate_HandleTestPacket@@YAXW4ControllerIndex_t@@Unetadr_t@@PAUmsg_t@@@Z  (line unknown)
 
-/* void __cdecl PartyMigrate_HandleTestPacket(enum ControllerIndex_t,struct netadr_t,struct msg_t *)
-    */
-
-void PartyMigrate_HandleTestPacket
+void _PartyMigrate_HandleTestPacket__YAXW4ControllerIndex_t__Unetadr_t__PAUmsg_t___Z
                (int param_1,undefined8 param_2,undefined8 param_3,ulonglong param_4,
                undefined4 param_5)
 
@@ -1342,16 +1339,18 @@ void PartyMigrate_HandleTestPacket
     local_18 = iVar1 != 0;
     local_1c = _MSG_ReadByte__YAHPAUmsg_t___Z(uStack0000003c);
     if (local_18 == '\0') {
-      handleTestPacketAck(iStack00000014,uStack00000020,uStack00000028,
-                          (ulonglong)uStack00000030 << 0x20,uStack0000003c,local_1c);
+      _handleTestPacketAck__YAXW4ControllerIndex_t__Unetadr_t__PAUmsg_t__H_Z
+                (iStack00000014,uStack00000020,uStack00000028,(ulonglong)uStack00000030 << 0x20,
+                 uStack0000003c,local_1c);
     }
     else {
       local_14 = _parseBandwidthTestPacketSyn__YAHW4ControllerIndex_t__Unetadr_t__PAUmsg_t__H_Z
                            (iStack00000014,uStack00000020,uStack00000028,
                             (ulonglong)uStack00000030 << 0x20,uStack0000003c,local_1c);
       if (local_14 != 0) {
-        sendTestPacketAck(iStack00000014,uStack00000020,uStack00000028,
-                          _uStack00000030 & 0xffffffff00000000,local_14,local_1c);
+        _sendTestPacketAck__YAXW4ControllerIndex_t__Unetadr_t__HH_Z
+                  (iStack00000014,uStack00000020,uStack00000028,_uStack00000030 & 0xffffffff00000000
+                   ,local_14,local_1c);
       }
     }
   }
@@ -1411,41 +1410,76 @@ _parseBandwidthTestPacketSyn__YAHW4ControllerIndex_t__Unetadr_t__PAUmsg_t__H_Z
 }
 
 
-// 82532548  sendTestPacketAck  (line unknown)
+// 82532548  ?sendTestPacketAck@@YAXW4ControllerIndex_t@@Unetadr_t@@HH@Z  (line unknown)
 
-/* void __cdecl sendTestPacketAck(enum ControllerIndex_t,struct netadr_t,int,int) */
-
-void sendTestPacketAck(undefined4 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
-                      undefined4 param_5,undefined4 param_6)
+void _sendTestPacketAck__YAXW4ControllerIndex_t__Unetadr_t__HH_Z
+               (undefined4 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+               undefined4 param_5,undefined4 param_6)
 
 {
+  undefined8 uVar1;
+  longlong lVar2;
   undefined4 uStack00000014;
   undefined8 uStack00000020;
   undefined8 uStack00000028;
   undefined8 uStack00000030;
   undefined4 uStack0000003c;
   undefined4 uStack00000044;
-  undefined1 auStack_4f [79];
+  undefined1 auStack_90 [8];
+  undefined4 local_88;
+  undefined4 local_7c;
+  undefined1 local_50;
+  undefined1 auStack_4f [27];
+  undefined4 uStack_34;
+  undefined8 local_30;
+  undefined8 local_28;
+  uint local_20;
+  undefined4 local_1c;
+  undefined4 local_18;
+  undefined4 *local_14;
+  undefined4 *local_10;
+  undefined4 local_c;
   
+  local_50 = 0;
   uStack00000014 = param_1;
   uStack00000020 = param_2;
   uStack00000028 = param_3;
   uStack00000030 = param_4;
   uStack0000003c = param_5;
   uStack00000044 = param_6;
-                    /* WARNING: Subroutine does not return */
   memset(auStack_4f,0,0x1f);
+  _MSG_Init__YAXPAUmsg_t__PAEH_Z(auStack_90,&local_50,0x20);
+  _MSG_WriteString__YAXPAUmsg_t__PBD_Z(auStack_90,0xffffffff820347a4);
+  _MSG_WriteBit0__YAXPAUmsg_t___Z(auStack_90);
+  _MSG_WriteByte__YAXPAUmsg_t__H_Z(auStack_90,uStack00000044);
+  _MSG_WriteLong__YAXPAUmsg_t__H_Z(auStack_90,uStack0000003c);
+  local_1c = local_7c;
+  local_18 = local_88;
+  local_14 = &uStack_34;
+  local_10 = (undefined4 *)&stack0x0000001c;
+  local_c = 5;
+  lVar2 = 5;
+  do {
+    local_14 = local_14 + 1;
+    local_10 = local_10 + 1;
+    *local_14 = *local_10;
+    lVar2 = lVar2 + -1;
+  } while (lVar2 != 0);
+  uVar1 = _Com_ControllerIndex_GetNetworkID__YA_AW4netsrc_t__W4ControllerIndex_t___Z(uStack00000014)
+  ;
+  _NET_OutOfBandData__YA_NW4netsrc_t__Unetadr_t__PBEH_Z
+            (uVar1,local_30,local_28,(ulonglong)local_20 << 0x20,local_18,local_1c);
+  return;
 }
 
 
-// 82532660  handleTestPacketAck  (line unknown)
+// 82532660  ?handleTestPacketAck@@YAXW4ControllerIndex_t@@Unetadr_t@@PAUmsg_t@@H@Z  (line unknown)
 // global DAT_83779dc0 83779dc0 HighGlobal int (4)
 // global partymigrate_MaxBWPackets 83779e04 HighGlobal dvar_t * (4)
 
-/* void __cdecl handleTestPacketAck(enum ControllerIndex_t,struct netadr_t,struct msg_t *,int) */
-
-void handleTestPacketAck(undefined4 param_1,undefined8 param_2,undefined8 param_3,ulonglong param_4,
-                        undefined4 param_5,int param_6)
+void _handleTestPacketAck__YAXW4ControllerIndex_t__Unetadr_t__PAUmsg_t__H_Z
+               (undefined4 param_1,undefined8 param_2,undefined8 param_3,ulonglong param_4,
+               undefined4 param_5,int param_6)
 
 {
   int iVar1;
@@ -1861,7 +1895,7 @@ ulonglong _calcPeerXor__YA_KPAUPartyData_s___Z(int param_1)
 }
 
 
-// 825335E0  PartyMigrate_ClientFrame  (line unknown)
+// 825335E0  ?PartyMigrate_ClientFrame@@YAXW4ControllerIndex_t@@PAUPartyData_s@@@Z  (line unknown)
 // global DAT_83779dc0 83779dc0 HighGlobal uint (4)
 // global DAT_83779de0 83779de0 HighGlobal int (4)
 // global DAT_83779dc8 83779dc8 HighGlobal int (4)
@@ -1876,9 +1910,8 @@ ulonglong _calcPeerXor__YA_KPAUPartyData_s___Z(int param_1)
 // global partymigrate_MaxBWPackets 83779e04 HighGlobal dvar_t * (4)
 // global DAT_83779dc4 83779dc4 HighGlobal uint (4)
 
-/* void __cdecl PartyMigrate_ClientFrame(enum ControllerIndex_t,struct PartyData_s *) */
-
-void PartyMigrate_ClientFrame(ControllerIndex_t param_1,PartyData_s *param_2)
+void _PartyMigrate_ClientFrame__YAXW4ControllerIndex_t__PAUPartyData_s___Z
+               (undefined4 param_1,int param_2)
 
 {
   undefined8 in_r0;
@@ -1889,24 +1922,24 @@ void PartyMigrate_ClientFrame(ControllerIndex_t param_1,PartyData_s *param_2)
   int iVar4;
   int iVar5;
   longlong lVar7;
-  ControllerIndex_t CStack00000014;
-  PartyData_s *pPStack0000001c;
+  undefined4 uStack00000014;
+  int iStack0000001c;
   
   if (*(int *)(param_2 + 0x95dc) == 0) {
-    CStack00000014 = param_1;
-    pPStack0000001c = param_2;
+    uStack00000014 = param_1;
+    iStack0000001c = param_2;
     if (DAT_83779dc0 < 5) {
       if (DAT_83779dc0 == 0) {
         cVar6 = _PartyMigrate_ShouldWeSendTestPackets__YA_NXZ();
         if (cVar6 == '\0') {
           return;
         }
-        iVar4 = _Party_CountMembersEvenIfInactive__YAHPBUPartyData_s___Z(pPStack0000001c);
+        iVar4 = _Party_CountMembersEvenIfInactive__YAHPBUPartyData_s___Z(iStack0000001c);
         if (iVar4 < 2) {
           return;
         }
         _Com_ControllerIndex_GetLocalClientNum__YA_AW4LocalClientNum_t__W4ControllerIndex_t___Z
-                  (CStack00000014);
+                  (uStack00000014);
         iVar4 = _CL_GetLocalClientConnectionState__YA_AW4connstate_t__W4LocalClientNum_t___Z();
         if (iVar4 != 0) {
           return;
@@ -1942,26 +1975,29 @@ void PartyMigrate_ClientFrame(ControllerIndex_t param_1,PartyData_s *param_2)
           iVar4 = iVar4 - DAT_83779dd8;
           iVar5 = _Dvar_GetInt__YAHPBUdvar_t___Z(partymigrate_HostWaitMS);
           if (iVar4 < iVar5) {
-            sendHostAnnounceToParty(pPStack0000001c,CStack00000014);
+            _sendHostAnnounceToParty__YAXPAUPartyData_s__W4ControllerIndex_t___Z
+                      (iStack0000001c,uStack00000014);
             return;
           }
           _Com_Printf__YAXHPBDZZ(0x32,0xffffffff8204662c);
           _PartyMigrate_BecomeHost__YAXPAUPartyData_s__W4ControllerIndex_t___Z
-                    (pPStack0000001c,CStack00000014);
+                    (iStack0000001c,uStack00000014);
           _migrateClient_UpdateState__YAXW4migrateClientState_t___Z(0);
           return;
         }
         if (DAT_83779dcc == 0x12) {
           _Com_PrintWarning__YAXHPBDZZ(0x32,0xffffffff82046710);
-          quitOrBecomeHost(pPStack0000001c,CStack00000014);
+          _quitOrBecomeHost__YAXPAUPartyData_s__W4ControllerIndex_t___Z
+                    (iStack0000001c,uStack00000014);
         }
         lVar7 = (&DAT_83779d30)[DAT_83779dcc];
         if (lVar7 == 0) {
           _Com_PrintError__YAXHPBDZZ(0x32,0xffffffff820466ec,DAT_83779dcc);
-          quitOrBecomeHost(pPStack0000001c,CStack00000014);
+          _quitOrBecomeHost__YAXPAUPartyData_s__W4ControllerIndex_t___Z
+                    (iStack0000001c,uStack00000014);
           return;
         }
-        lVar2 = _Live_GetXuid__YA_KW4ControllerIndex_t___Z(CStack00000014);
+        lVar2 = _Live_GetXuid__YA_KW4ControllerIndex_t___Z(uStack00000014);
         if (lVar7 != lVar2) {
           iVar4 = _Sys_Milliseconds__YAHXZ();
           iVar4 = iVar4 - DAT_83779dd0;
@@ -1975,7 +2011,7 @@ void PartyMigrate_ClientFrame(ControllerIndex_t param_1,PartyData_s *param_2)
           return;
         }
         cVar6 = _PartyMigrate_CanWeHost__YA_NPAUPartyData_s__W4ControllerIndex_t___N2_Z
-                          (pPStack0000001c,CStack00000014,0,1);
+                          (iStack0000001c,uStack00000014,0,1);
         if (cVar6 != '\0') {
           _Com_Printf__YAXHPBDZZ(0x32,0xffffffff820466c0);
           DAT_83779dd8 = _Sys_Milliseconds__YAHXZ();
@@ -1992,7 +2028,7 @@ void PartyMigrate_ClientFrame(ControllerIndex_t param_1,PartyData_s *param_2)
       uVar3 = _Dvar_GetInt__YAHPBUdvar_t___Z(partymigrate_MaxBWPackets);
       if (DAT_83779dc4 < uVar3) {
         _sendTestPacketToPeers__YAXPAUPartyData_s__W4ControllerIndex_t___Z
-                  (pPStack0000001c,CStack00000014);
+                  (iStack0000001c,uStack00000014);
         DAT_83779dc4 = DAT_83779dc4 + 1;
       }
       else {
@@ -2096,20 +2132,19 @@ void _sendTestPacketToPeers__YAXPAUPartyData_s__W4ControllerIndex_t___Z
 }
 
 
-// 82533CD0  sendHostAnnounceToParty  (line unknown)
+// 82533CD0  ?sendHostAnnounceToParty@@YAXPAUPartyData_s@@W4ControllerIndex_t@@@Z  (line unknown)
 // global party_maxplayers 8376e0a4 HighGlobal dvar_t * (4)
 // global DAT_83779dd4 83779dd4 HighGlobal undefined4 (4)
 
-/* void __cdecl sendHostAnnounceToParty(struct PartyData_s *,enum ControllerIndex_t) */
-
-void sendHostAnnounceToParty(PartyData_s *param_1,ControllerIndex_t param_2)
+void _sendHostAnnounceToParty__YAXPAUPartyData_s__W4ControllerIndex_t___Z
+               (int param_1,undefined4 param_2)
 
 {
   int iVar2;
   undefined8 uVar1;
   longlong lVar3;
-  PartyData_s *pPStack00000014;
-  ControllerIndex_t CStack0000001c;
+  int iStack00000014;
+  undefined4 uStack0000001c;
   int local_3c;
   undefined4 uStack_34;
   undefined8 local_30;
@@ -2117,31 +2152,31 @@ void sendHostAnnounceToParty(PartyData_s *param_1,ControllerIndex_t param_2)
   uint local_20;
   undefined4 local_1c;
   undefined4 *local_18;
-  PartyData_s *local_14;
+  undefined4 *local_14;
   undefined4 local_10;
   
   if (*(int *)(param_1 + 0x95dc) == 0) {
-    pPStack00000014 = param_1;
-    CStack0000001c = param_2;
+    iStack00000014 = param_1;
+    uStack0000001c = param_2;
     iVar2 = _Dvar_GetInt__YAHPBUdvar_t___Z(party_maxplayers);
     for (local_3c = 0; local_3c < iVar2; local_3c = local_3c + 1) {
-      if ((2 < (byte)pPStack00000014[local_3c * 0x148 + 0x208]) &&
-         (*(int *)(pPStack00000014 + local_3c * 0x148 + 0x2ac) == 4)) {
-        _Com_DPrintf__YAXHPBDZZ(0x32,0xffffffff820467a8,pPStack00000014 + local_3c * 0x148 + 0x248);
-        local_1c = _va__YAPADPBDZZ(0xffffffff82046794,*(undefined4 *)(pPStack00000014 + 0x95dc),
+      if ((2 < *(byte *)(iStack00000014 + 0x208 + local_3c * 0x148)) &&
+         (*(int *)(iStack00000014 + local_3c * 0x148 + 0x2ac) == 4)) {
+        _Com_DPrintf__YAXHPBDZZ(0x32,0xffffffff820467a8,iStack00000014 + local_3c * 0x148 + 0x248);
+        local_1c = _va__YAPADPBDZZ(0xffffffff82046794,*(undefined4 *)(iStack00000014 + 0x95dc),
                                    DAT_83779dd4);
         local_18 = &uStack_34;
-        local_14 = pPStack00000014 + local_3c * 0x148 + 0x2a0;
+        local_14 = (undefined4 *)(iStack00000014 + local_3c * 0x148 + 0x2a0);
         local_10 = 5;
         lVar3 = 5;
         do {
           local_18 = local_18 + 1;
-          local_14 = local_14 + 4;
-          *local_18 = *(undefined4 *)local_14;
+          local_14 = local_14 + 1;
+          *local_18 = *local_14;
           lVar3 = lVar3 + -1;
         } while (lVar3 != 0);
         uVar1 = _Com_ControllerIndex_GetNetworkID__YA_AW4netsrc_t__W4ControllerIndex_t___Z
-                          (CStack0000001c);
+                          (uStack0000001c);
         _NET_OutOfBandPrint__YA_NW4netsrc_t__Unetadr_t__PBD_Z
                   (uVar1,local_30,local_28,(ulonglong)local_20 << 0x20,local_1c);
       }
@@ -2151,33 +2186,32 @@ void sendHostAnnounceToParty(PartyData_s *param_1,ControllerIndex_t param_2)
 }
 
 
-// 82533E70  quitOrBecomeHost  (line unknown)
+// 82533E70  ?quitOrBecomeHost@@YAXPAUPartyData_s@@W4ControllerIndex_t@@@Z  (line unknown)
 // global party_maxplayers 8376e0a4 HighGlobal dvar_t * (4)
 
-/* void __cdecl quitOrBecomeHost(struct PartyData_s *,enum ControllerIndex_t) */
-
-void quitOrBecomeHost(PartyData_s *param_1,ControllerIndex_t param_2)
+void _quitOrBecomeHost__YAXPAUPartyData_s__W4ControllerIndex_t___Z
+               (undefined4 param_1,undefined4 param_2)
 
 {
   undefined8 uVar1;
   char cVar2;
-  PartyData_s *pPStack00000014;
-  ControllerIndex_t CStack0000001c;
+  undefined4 uStack00000014;
+  undefined4 uStack0000001c;
   
-  pPStack00000014 = param_1;
-  CStack0000001c = param_2;
+  uStack00000014 = param_1;
+  uStack0000001c = param_2;
   uVar1 = _Dvar_GetInt__YAHPBUdvar_t___Z(party_maxplayers);
-  cVar2 = _Live_CanHostServer__YA_NW4ControllerIndex_t__H_Z(CStack0000001c,uVar1);
+  cVar2 = _Live_CanHostServer__YA_NW4ControllerIndex_t__H_Z(uStack0000001c,uVar1);
   if (cVar2 != '\0') {
     uVar1 = _Playlist_GetCurrentId__YAHXZ();
-    cVar2 = _Playlist_CanWeHostThisPlaylist__YA_NW4ControllerIndex_t__H_Z(CStack0000001c,uVar1);
+    cVar2 = _Playlist_CanWeHostThisPlaylist__YA_NW4ControllerIndex_t__H_Z(uStack0000001c,uVar1);
     if (cVar2 != '\0') {
       _PartyMigrate_BecomeHost__YAXPAUPartyData_s__W4ControllerIndex_t___Z
-                (pPStack00000014,CStack0000001c);
+                (uStack00000014,uStack0000001c);
       return;
     }
   }
-  _Party_StopParty__YAXPAUPartyData_s___N_Z(pPStack00000014,0);
+  _Party_StopParty__YAXPAUPartyData_s___N_Z(uStack00000014,0);
   _Com_Error__YAXW4errorParm_t__PBDZZ(4,0xffffffff820434dc);
   return;
 }
@@ -2254,12 +2288,9 @@ void _PartyMigrate_Start__YAXPAUPartyData_s___Z(int param_1)
 }
 
 
-// 82534138  PartyMigrate_HostRead  (line unknown)
+// 82534138  ?PartyMigrate_HostRead@@YAXPAUPartyData_s@@W4ControllerIndex_t@@PAUmsg_t@@Unetadr_t@@@Z  (line unknown)
 
-/* void __cdecl PartyMigrate_HostRead(struct PartyData_s *,enum ControllerIndex_t,struct msg_t
-   *,struct netadr_t) */
-
-void PartyMigrate_HostRead
+void _PartyMigrate_HostRead__YAXPAUPartyData_s__W4ControllerIndex_t__PAUmsg_t__Unetadr_t___Z
                (int param_1,undefined4 param_2,undefined4 param_3,undefined8 param_4,
                undefined8 param_5,ulonglong param_6)
 
@@ -2726,19 +2757,14 @@ void _PartyMigrate_ComErrorCleanup__YAXXZ(void)
 }
 
 
-// 82534F48  PartyMigrate_IsDebugEnabled  (line unknown)
+// 82534F48  ?PartyMigrate_IsDebugEnabled@@YA_NXZ  (line unknown)
 // global partymigrate_debugEnabled 83779df8 HighGlobal dvar_t * (4)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* bool __cdecl PartyMigrate_IsDebugEnabled(void) */
-
-bool PartyMigrate_IsDebugEnabled(void)
+void _PartyMigrate_IsDebugEnabled__YA_NXZ(void)
 
 {
-  undefined1 uVar1;
-  
-  uVar1 = _Dvar_GetBool__YA_NPBUdvar_t___Z(partymigrate_debugEnabled);
-  return (bool)uVar1;
+  _Dvar_GetBool__YA_NPBUdvar_t___Z(partymigrate_debugEnabled);
+  return;
 }
 
 
@@ -2906,78 +2932,74 @@ _PartyMigrate_HandlePacket__YA_NPAUPartyData_s__PBDW4ControllerIndex_t__Unetadr_
 }
 
 
-// 82535410  PartyMigrate_GetDebugInfoAsString  (line unknown)
+// 82535410  ?PartyMigrate_GetDebugInfoAsString@@YAPBDPAUPartyData_s@@@Z  (line unknown)
 // global tu11_partymigrate_WirelessLatencyIncrease 83779df0 HighGlobal dvar_t * (4)
 
-/* char const * __cdecl PartyMigrate_GetDebugInfoAsString(struct PartyData_s *) */
-
-char * PartyMigrate_GetDebugInfoAsString(PartyData_s *param_1)
+undefined8 _PartyMigrate_GetDebugInfoAsString__YAPBDPAUPartyData_s___Z(int param_1)
 
 {
-  int iVar1;
-  PartyData_s *pPVar2;
-  char cVar5;
+  char cVar3;
+  int iVar2;
+  ulonglong uVar1;
   int iVar4;
-  ulonglong uVar3;
-  double dVar6;
-  PartyData_s *pPStack00000014;
+  double dVar5;
+  int iStack00000014;
   uint local_40;
   int local_38;
   float local_20;
   undefined4 local_1c;
   
   local_38 = 0;
-  pPStack00000014 = param_1;
-  cVar5 = _Party_AreWeHost__YA_NPAUPartyData_s___Z(0xffffffff8376e5d8);
-  if (cVar5 == '\0') {
+  iStack00000014 = param_1;
+  cVar3 = _Party_AreWeHost__YA_NPAUPartyData_s___Z(0xffffffff8376e5d8);
+  if (cVar3 == '\0') {
     for (local_40 = 0; (local_40 < 0x12 && ((&DAT_83779d30)[local_40] != 0));
         local_40 = local_40 + 1) {
-      iVar4 = _Party_FindMemberByXUID__YA_AW4ClientNum_t__PAUPartyData_s___K_Z
-                        (pPStack00000014,(&DAT_83779d30)[local_40]);
-      pPVar2 = pPStack00000014;
-      if (iVar4 != -1) {
-        if (*(int *)(&DAT_83779c10 + iVar4 * 0x10) == 0) {
+      iVar2 = _Party_FindMemberByXUID__YA_AW4ClientNum_t__PAUPartyData_s___K_Z
+                        (iStack00000014,(&DAT_83779d30)[local_40]);
+      if (iVar2 != -1) {
+        iVar4 = iStack00000014 + iVar2 * 0x148;
+        if (*(int *)(&DAT_83779c10 + iVar2 * 0x10) == 0) {
           local_1c = 999;
         }
         else {
-          uVar3 = _CountBitsEnabled__YAHI_Z(*(undefined4 *)(&DAT_83779c10 + iVar4 * 0x10));
-          trapWord(6,uVar3,0);
+          uVar1 = _CountBitsEnabled__YAHI_Z(*(undefined4 *)(&DAT_83779c10 + iVar2 * 0x10));
+          trapWord(6,uVar1,0);
           local_1c = (undefined4)
-                     ((ulonglong)*(uint *)(&DAT_83779c14 + iVar4 * 0x10) / (uVar3 & 0xffffffff));
+                     ((ulonglong)*(uint *)(&DAT_83779c14 + iVar2 * 0x10) / (uVar1 & 0xffffffff));
         }
-        iVar4 = _Com_sprintf__YAHPADHPBDZZ
+        iVar2 = _Com_sprintf__YAHPADHPBDZZ
                           (&DAT_8377a730 + local_38,0x400 - local_38,0xffffffff82047010,
-                           pPVar2 + iVar4 * 0x148 + 0x248,local_1c);
-        local_38 = local_38 + iVar4;
+                           iVar4 + 0x248,local_1c);
+        local_38 = local_38 + iVar2;
       }
     }
   }
   else {
     for (local_40 = 0; *(longlong *)(&DAT_8377a558 + local_40 * 8) != 0; local_40 = local_40 + 1) {
-      iVar4 = _Party_FindMemberByXUID__YA_AW4ClientNum_t__PAUPartyData_s___K_Z
-                        (pPStack00000014,*(undefined8 *)(&DAT_8377a558 + local_40 * 8));
-      pPVar2 = pPStack00000014;
-      if (iVar4 != -1) {
-        iVar1 = iVar4 * 0x148;
-        if (*(int *)(pPStack00000014 + iVar1 + 0x234) == 2) {
-          dVar6 = (double)_Dvar_GetFloat__YAMPBUdvar_t___Z
+      iVar2 = _Party_FindMemberByXUID__YA_AW4ClientNum_t__PAUPartyData_s___K_Z
+                        (iStack00000014,*(undefined8 *)(&DAT_8377a558 + local_40 * 8));
+      if (iVar2 != -1) {
+        iVar4 = iStack00000014 + 0x208 + iVar2 * 0x148;
+        if (*(int *)(iVar4 + 0x2c) == 2) {
+          dVar5 = (double)_Dvar_GetFloat__YAMPBUdvar_t___Z
                                     (tu11_partymigrate_WirelessLatencyIncrease);
-          local_20 = (float)dVar6;
+          local_20 = (float)dVar5;
         }
         else {
           local_20 = 0.0;
         }
-        iVar4 = _Com_sprintf__YAHPADHPBDZZ
-                          (&DAT_8377a730 + local_38,0x400 - local_38,0xffffffff8204701c,
-                           pPVar2 + iVar1 + 0x248,*(undefined4 *)(&DAT_8377a5ec + iVar4 * 0x10),
-                           *(undefined4 *)(&DAT_8377a5e8 + iVar4 * 0x10),
-                           *(undefined4 *)(pPVar2 + iVar1 + 0x234),(double)local_20);
-        local_38 = local_38 + iVar4;
+        iVar2 = _Com_sprintf__YAHPADHPBDZZ
+                          (&DAT_8377a730 + local_38,0x400 - local_38,0xffffffff8204701c,iVar4 + 0x40
+                           ,*(undefined4 *)(&DAT_8377a5ec + iVar2 * 0x10),
+                           *(undefined4 *)(&DAT_8377a5e8 + iVar2 * 0x10),
+                           *(undefined4 *)(iVar4 + 0x2c),(double)local_20);
+        local_38 = local_38 + iVar2;
       }
     }
   }
   (&DAT_8377a730)[local_38] = 0;
-  return &DAT_8377a730;
+  return 0xffffffff8377a730;
 }
 
 
@@ -3017,24 +3039,22 @@ void _PartyMigrate_MatchStarted__YAXXZ(void)
 }
 
 
-// 82535758  PartyMigrate_GetPingsAsString  (line unknown)
+// 82535758  ?PartyMigrate_GetPingsAsString@@YAHPADH@Z  (line unknown)
 
-/* int __cdecl PartyMigrate_GetPingsAsString(char *,int) */
-
-int PartyMigrate_GetPingsAsString(char *param_1,int param_2)
+int _PartyMigrate_GetPingsAsString__YAHPADH_Z(int param_1,int param_2)
 
 {
   char cVar3;
   ulonglong uVar1;
   int iVar2;
-  char *pcStack00000014;
+  int iStack00000014;
   int iStack0000001c;
   int local_28;
   int local_24;
   undefined4 local_18;
   
   local_24 = 0;
-  pcStack00000014 = param_1;
+  iStack00000014 = param_1;
   iStack0000001c = param_2;
   cVar3 = _Party_InParty__YA_NPAUPartyData_s___Z(&g_lobbyData);
   if (cVar3 != '\0') {
@@ -3050,13 +3070,13 @@ int PartyMigrate_GetPingsAsString(char *param_1,int param_2)
                      ((ulonglong)*(uint *)(&DAT_83779c14 + local_28 * 0x10) / (uVar1 & 0xffffffff));
         }
         iVar2 = _Com_sprintf__YAHPADHPBDZZ
-                          (pcStack00000014 + local_24,iStack0000001c - local_24,0xffffffff82047010,
+                          (iStack00000014 + local_24,iStack0000001c - local_24,0xffffffff82047010,
                            local_28 * 0x148 + -0x7c8917e0,local_18);
         local_24 = local_24 + iVar2;
       }
     }
   }
-  pcStack00000014[local_24] = '\0';
+  *(undefined1 *)(iStack00000014 + local_24) = 0;
   return local_24;
 }
 

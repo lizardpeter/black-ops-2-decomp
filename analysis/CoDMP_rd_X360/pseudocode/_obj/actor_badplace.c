@@ -1329,15 +1329,69 @@ void _Actor_BadPlace_Flee_Finish__YIXPAUactor_t__W4ai_state_t___Z(void)
 
 /* WARNING: Removing unreachable block (ram,0x82b974e0) */
 
-void _Actor_BadPlace_Flee_Think__YI_AW4actor_think_result_t__PAUactor_t___Z(undefined4 param_1)
+undefined4 _Actor_BadPlace_Flee_Think__YI_AW4actor_think_result_t__PAUactor_t___Z(int param_1)
 
 {
-  undefined4 uStack00000014;
+  undefined8 in_r0;
+  char cVar3;
+  undefined4 uVar1;
+  int iVar2;
+  int iStack00000014;
   
-  uStack00000014 = param_1;
+  iStack00000014 = param_1;
   PIXBeginNamedEvent_Copy_NoVarArgs(0xffffffffffffffff,0xffffffff82120d68);
-                    /* WARNING: Subroutine does not return */
   _PROFC_BeginEntry__YAXXZ();
+  if ((iStack00000014 == 0) &&
+     (cVar3 = Assert_MyHandler(0xffffffff82120ab0,0x41d,0,0xffffffff8202968c,0xffffffff8200143a),
+     cVar3 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if (*(int *)(iStack00000014 + 0x9b4) == 0) {
+    _Actor_SetState__YIXPAUactor_t__W4ai_state_t___Z(iStack00000014,1);
+    _PROFC_EndEntry__YAXXZ();
+    PIXEndNamedEvent();
+    uVar1 = 1;
+  }
+  else {
+    _Actor_PreThink__YIXPAUactor_t___Z(iStack00000014);
+    *(char **)(iStack00000014 + 0x26b0) = "badplace_flee";
+    cVar3 = _Actor_HasPath__YI_NPAUactor_t___Z(iStack00000014);
+    if (cVar3 == '\0') {
+      cVar3 = _Actor_IsInAnyBadPlace__YA_NPAUactor_t___Z(iStack00000014);
+      if ((cVar3 != '\0') &&
+         (iVar2 = _Actor_NearClaimNode__YIHPAUactor_t__M_Z(0x4040000000000000,iStack00000014),
+         iVar2 != 0)) {
+        _Path_MarkNodeInvalid__YAXPAUpathnode_t__W4team_t__H_Z
+                  (*(undefined4 *)(*(int *)(iStack00000014 + 8) + 100),
+                   *(undefined4 *)(*(int *)(iStack00000014 + 8) + 4),5000);
+      }
+      if ((cVar3 == '\0') ||
+         (cVar3 = _Actor_BadPlace_AttemptEscape__YA_NPAUactor_t___Z(iStack00000014), cVar3 == '\0'))
+      {
+        *(undefined4 *)(iStack00000014 + 0x9b4) = 0;
+        _Actor_SetState__YIXPAUactor_t__W4ai_state_t___Z(iStack00000014,1);
+        _PROFC_EndEntry__YAXXZ();
+        PIXEndNamedEvent();
+        return 1;
+      }
+      _Actor_AnimStopOrCombat__YIXPAUactor_t___Z(iStack00000014);
+    }
+    else {
+      _Actor_SetOrientMode__YIXPAUactor_t__W4ai_orient_mode_t___Z(iStack00000014,4);
+      _Actor_TeamMoveBlockedClear__YIXPAUactor_t___Z(iStack00000014);
+      _Actor_MoveAlongPathWithTeam__YAXPAUactor_t__W4AI_MOVE_MODE___N2_Z
+                (iStack00000014,0xffffffffffffffff,0,0);
+      iVar2 = _isDefined_EntHandle__QBAHXZ(iStack00000014 + 0x9b0);
+      if ((iVar2 != 0) || (*(int *)(iStack00000014 + 0x97c) != 0)) {
+        _Actor_ClearPath__YIXPAUactor_t___Z(iStack00000014);
+      }
+    }
+    _Actor_PostThink__YIXPAUactor_t___Z(iStack00000014);
+    _PROFC_EndEntry__YAXXZ();
+    PIXEndNamedEvent();
+    uVar1 = 0;
+  }
+  return uVar1;
 }
 
 

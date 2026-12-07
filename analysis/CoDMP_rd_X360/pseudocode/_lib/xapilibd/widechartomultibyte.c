@@ -7,8 +7,71 @@ int WideCharToMultiByte(UINT CodePage,DWORD dwFlags,LPCWSTR lpWideCharStr,int cc
                        LPBOOL lpUsedDefaultChar)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_24(CodePage,dwFlags,lpWideCharStr,cchWideChar,lpMultiByteStr,cbMultiByte,lpDefaultChar
-                 ,lpUsedDefaultChar);
+  int iVar3;
+  ulonglong uVar1;
+  size_t sVar4;
+  undefined8 uVar2;
+  ulonglong uVar5;
+  ulonglong uVar6;
+  longlong lVar7;
+  ulonglong uVar8;
+  ulonglong uVar9;
+  int iVar10;
+  int iVar11;
+  
+  uVar9 = (ulonglong)(int)lpUsedDefaultChar;
+  uVar8 = (ulonglong)(int)lpDefaultChar;
+  lVar7 = (longlong)cbMultiByte;
+  uVar6 = (ulonglong)(int)lpMultiByteStr;
+  uVar1 = (ulonglong)cchWideChar;
+  uVar5 = (ulonglong)(int)lpWideCharStr;
+  iVar3 = __savegprlr_24(CodePage,dwFlags);
+  if ((iVar3 != 0xfde9) && (iVar3 != 0)) {
+    RtlRip(0xffffffff8221a3fc,0xffffffff8221a3cc,0);
+  }
+  if ((uVar6 & 0xffffffff) == (uVar5 & 0xffffffff)) {
+    RtlRip(0xffffffff8221a3fc,0xffffffff8221a394,0);
+  }
+  if ((uVar5 & 0xffffffff) == 0) {
+    RtlRip(0xffffffff8221a3fc,0xffffffff8221a37c,0);
+  }
+  iVar11 = (int)uVar1;
+  if ((iVar11 != -1) && (iVar11 < 1)) {
+    RtlRip(0xffffffff8221a3fc,0xffffffff8221a350,0);
+  }
+  iVar10 = (int)lVar7;
+  if (((uVar6 & 0xffffffff) == 0) && (iVar10 != 0)) {
+    RtlRip(0xffffffff8221a3fc,0xffffffff8221a320,0);
+  }
+  if ((uVar8 & 0xffffffff) != 0) {
+    RtlRip(0xffffffff8221a3fc,0xffffffff8221a308,0);
+  }
+  if ((uVar9 & 0xffffffff) != 0) {
+    *(undefined4 *)uVar9 = 0;
+  }
+  if (iVar3 == 0xfde9) {
+    uVar1 = UnicodeToUTF8(uVar5,uVar1,uVar6,lVar7);
+  }
+  else {
+    if (iVar11 == -1) {
+      sVar4 = wcslen((wchar_t *)uVar5);
+      uVar1 = (longlong)(int)sVar4 + 1;
+    }
+    if (iVar10 != 0) {
+      if (((int)uVar1 < 0) || (iVar10 < (int)uVar1)) {
+        uVar2 = 0x7a;
+      }
+      else {
+        iVar3 = RtlUnicodeToMultiByteN(uVar6,lVar7,0,uVar5,(uVar1 & 0x7fffffff) << 1);
+        if (-1 < iVar3) goto LAB_8304f7a0;
+        uVar2 = RtlNtStatusToDosError();
+      }
+      SetLastError(uVar2);
+      uVar1 = 0;
+    }
+  }
+LAB_8304f7a0:
+  iVar3 = __restgprlr_24(uVar1);
+  return iVar3;
 }
 

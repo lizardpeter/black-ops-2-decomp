@@ -562,7 +562,7 @@ LAB_82928648:
   82928654  EBE1FFF0             ld r31,-0x10(r1)
   82928658  4E800020             blr
 
-; 82928660  BB_Update  (line unknown)
+; 82928660  ?BB_Update@@YAXW4ControllerIndex_t@@@Z  (line unknown)
   82928660  90610014             stw r3,0x14(r1)
   82928664  4E800020             blr
 

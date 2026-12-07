@@ -787,7 +787,7 @@ LAB_824e8fc8:
   824E900C  7D8803A6             mtspr LR,r12
   824E9010  4E800020             blr
 
-; 824E9018  CL_LoadMigrationPers  (line unknown)
+; 824E9018  ?CL_LoadMigrationPers@@YAXW4LocalClientNum_t@@@Z  (line unknown)
   824E9018  7D8802A6             mfspr r12,LR
   824E901C  9181FFF8             stw r12,-0x8(r1)
   824E9020  9421FF90             stwu r1,-0x70(r1)

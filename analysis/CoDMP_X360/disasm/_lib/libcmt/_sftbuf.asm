@@ -3,6 +3,69 @@
 ; 82D11730  _stbuf  (line unknown)
   82D11730  7D8802A6             mfspr r12,LR
   82D11734  4BFEF309             bl 0x82d00a3c
+  82D11738  9421FF90             stwu r1,-0x70(r1)
+  82D1173C  7C7F1B78             or r31,r3,r3
+  82D11740  48000E21             bl 0x82d12560
+  82D11744  480086FD             bl 0x82d19e40
+  82D11748  2C030000             cmpwi r3,0x0
+  82D1174C  418200C4             beq 0x82d11810
+  82D11750  4BFF2129             bl 0x82d03878
+  82D11754  39630020             addi r11,r3,0x20
+  82D11758  7F1F5840             cmplw cr6,r31,r11
+  82D1175C  409A000C             bne cr6,0x82d11768
+  82D11760  39400000             li r10,0x0
+  82D11764  48000018             b 0x82d1177c
+LAB_82d11768:
+  82D11768  4BFF2111             bl 0x82d03878
+  82D1176C  39630040             addi r11,r3,0x40
+  82D11770  7F1F5840             cmplw cr6,r31,r11
+  82D11774  409A009C             bne cr6,0x82d11810
+  82D11778  39400001             li r10,0x1
+LAB_82d1177c:
+  82D1177C  3D20853B             lis r9,-0x7ac5
+  82D11780  8169631C             lwz r11,0x631c(r9)
+  82D11784  396B0001             addi r11,r11,0x1
+  82D11788  9169631C             stw r11,0x631c(r9)
+  82D1178C  817F000C             lwz r11,0xc(r31)
+  82D11790  716B010C             andi. r11,r11,0x10c
+  82D11794  2C0B0000             cmpwi r11,0x0
+  82D11798  40820078             bne 0x82d11810
+  82D1179C  3D60853B             lis r11,-0x7ac5
+  82D117A0  555D103A             rlwinm r29,r10,0x2,0x0,0x1d
+  82D117A4  3BCB63B8             addi r30,r11,0x63b8
+  82D117A8  7D7DF02E             lwzx r11,r29,r30
+  82D117AC  2B0B0000             cmplwi cr6,r11,0x0
+  82D117B0  409A0034             bne cr6,0x82d117e4
+  82D117B4  38601000             li r3,0x1000
+  82D117B8  4BFF3469             bl 0x82d04c20
+  82D117BC  7C7DF12E             stwx r3,r29,r30
+  82D117C0  28030000             cmplwi r3,0x0
+  82D117C4  40820020             bne 0x82d117e4
+  82D117C8  39400002             li r10,0x2
+  82D117CC  397F0014             addi r11,r31,0x14
+  82D117D0  915F0018             stw r10,0x18(r31)
+  82D117D4  917F0008             stw r11,0x8(r31)
+  82D117D8  917F0000             stw r11,0x0(r31)
+  82D117DC  915F0004             stw r10,0x4(r31)
+  82D117E0  4800001C             b 0x82d117fc
+LAB_82d117e4:
+  82D117E4  7D5DF02E             lwzx r10,r29,r30
+  82D117E8  39601000             li r11,0x1000
+  82D117EC  917F0018             stw r11,0x18(r31)
+  82D117F0  917F0004             stw r11,0x4(r31)
+  82D117F4  915F0008             stw r10,0x8(r31)
+  82D117F8  915F0000             stw r10,0x0(r31)
+LAB_82d117fc:
+  82D117FC  817F000C             lwz r11,0xc(r31)
+  82D11800  38600001             li r3,0x1
+  82D11804  616B1102             ori r11,r11,0x1102
+  82D11808  917F000C             stw r11,0xc(r31)
+  82D1180C  48000008             b 0x82d11814
+LAB_82d11810:
+  82D11810  38600000             li r3,0x0
+LAB_82d11814:
+  82D11814  38210070             addi r1,r1,0x70
+  82D11818  4BFEF274             b 0x82d00a8c
 
 ; 82D11820  _ftbuf  (line unknown)
   82D11820  7D8802A6             mfspr r12,LR

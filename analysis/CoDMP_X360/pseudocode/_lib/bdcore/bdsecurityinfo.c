@@ -2,21 +2,68 @@
 
 // 82C10BA0  ?bdSnprintf@@YAHPADIPBDZZ  (line unknown)
 
-void _bdSnprintf__YAHPADIPBDZZ(void)
+void _bdSnprintf__YAHPADIPBDZZ
+               (undefined8 param_1,size_t param_2,char *param_3,undefined8 param_4,
+               undefined8 param_5,undefined8 param_6,undefined8 param_7,undefined8 param_8)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  char *_DstBuf;
+  int iVar1;
+  undefined8 in_stack_00000028;
+  undefined8 in_stack_00000030;
+  undefined8 in_stack_00000038;
+  undefined8 in_stack_00000040;
+  undefined8 in_stack_00000048;
+  
+  _DstBuf = (char *)__savegprlr_27();
+  in_stack_00000028 = param_4;
+  in_stack_00000030 = param_5;
+  in_stack_00000038 = param_6;
+  in_stack_00000040 = param_7;
+  in_stack_00000048 = param_8;
+  iVar1 = _vscprintf(param_3,(va_list)&stack0x00000028);
+  vsnprintf_s(_DstBuf,param_2,0xffffffff,param_3,(va_list)&stack0x00000028);
+  __restgprlr_27(iVar1);
+  return;
 }
 
 
 // 82C10C18  ?bufferToString@bdSecurityInfo@@KAIPBEIPADI@Z  (line unknown)
 
-void _bufferToString_bdSecurityInfo__KAIPBEIPADI_Z(void)
+void _bufferToString_bdSecurityInfo__KAIPBEIPADI_Z
+               (undefined8 param_1,ulonglong param_2,longlong param_3,longlong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_24();
+  int iVar2;
+  longlong lVar1;
+  int iVar3;
+  ulonglong uVar4;
+  longlong lVar5;
+  
+  iVar2 = __savegprlr_24();
+  uVar4 = 0;
+  lVar5 = param_3;
+  if ((param_2 & 0xffffffff) != 0) {
+    do {
+      if (((uVar4 & 3) == 0) && ((uVar4 & 0xffffffff) != 0)) {
+        lVar1 = _bdSnprintf__YAHPADIPBDZZ(lVar5,(param_3 - lVar5) + param_4,0xffffffff8200edf0);
+        lVar5 = lVar1 + lVar5;
+      }
+      iVar3 = _bdSnprintf__YAHPADIPBDZZ
+                        (lVar5,(param_3 - lVar5) + param_4,0xffffffff8221118c,
+                         *(undefined1 *)((int)uVar4 + iVar2));
+      if (iVar3 != 2) {
+        lVar5 = 0;
+        goto LAB_82c10cb0;
+      }
+      uVar4 = uVar4 + 1;
+      lVar5 = lVar5 + 2;
+    } while ((uVar4 & 0xffffffff) < (param_2 & 0xffffffff));
+  }
+  lVar5 = lVar5 - param_3;
+LAB_82c10cb0:
+  __restgprlr_24(lVar5);
+  return;
 }
 
 

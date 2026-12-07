@@ -3,6 +3,135 @@
 ; 82694FE8  ?Com_EncodeYEnc@@YAHPAEHPADH@Z  (line unknown)
   82694FE8  7D8802A6             mfspr r12,LR
   82694FEC  4866BA29             bl 0x82d00a14
+  82694FF0  9421FF40             stwu r1,-0xc0(r1)
+  82694FF4  3A600000             li r19,0x0
+  82694FF8  3D40820D             lis r10,-0x7df3
+  82694FFC  3D608226             lis r11,-0x7dda
+  82695000  7C781B78             or r24,r3,r3
+  82695004  7C9A2378             or r26,r4,r4
+  82695008  7CBB2B78             or r27,r5,r5
+  8269500C  7CD93378             or r25,r6,r6
+  82695010  7E7F9B78             or r31,r19,r19
+  82695014  7E7C9B78             or r28,r19,r19
+  82695018  2F040000             cmpwi cr6,r4,0x0
+  8269501C  3AEACA54             subi r23,r10,0x35ac
+  82695020  3ACBC6DA             subi r22,r11,0x3926
+  82695024  40990154             ble cr6,0x82695178
+  82695028  3D60820D             lis r11,-0x7df3
+  8269502C  3BA00001             li r29,0x1
+  82695030  3AA0003D             li r21,0x3d
+  82695034  3A8BCA3C             subi r20,r11,0x35c4
+LAB_82695038:
+  82695038  7D7CC0AE             lbzx r11,r28,r24
+  8269503C  396B002A             addi r11,r11,0x2a
+  82695040  557E063E             rlwinm r30,r11,0x0,0x18,0x1f
+  82695044  7FCBF378             or r11,r30,r30
+  82695048  2B1E0000             cmplwi cr6,r30,0x0
+  8269504C  419A0050             beq cr6,0x8269509c
+  82695050  2B1E003D             cmplwi cr6,r30,0x3d
+  82695054  419A0048             beq cr6,0x8269509c
+  82695058  2B1E000A             cmplwi cr6,r30,0xa
+  8269505C  419A0040             beq cr6,0x8269509c
+  82695060  2B1E000D             cmplwi cr6,r30,0xd
+  82695064  419A0038             beq cr6,0x8269509c
+  82695068  2B1E007F             cmplwi cr6,r30,0x7f
+  8269506C  419A0030             beq cr6,0x8269509c
+  82695070  2B1E005C             cmplwi cr6,r30,0x5c
+  82695074  419A0028             beq cr6,0x8269509c
+  82695078  2B1E0025             cmplwi cr6,r30,0x25
+  8269507C  419A0020             beq cr6,0x8269509c
+  82695080  2B1E0092             cmplwi cr6,r30,0x92
+  82695084  419A0018             beq cr6,0x8269509c
+  82695088  2B1E0022             cmplwi cr6,r30,0x22
+  8269508C  419A0010             beq cr6,0x8269509c
+  82695090  2B1E003B             cmplwi cr6,r30,0x3b
+  82695094  7E6A9B78             or r10,r19,r19
+  82695098  409A0008             bne cr6,0x826950a0
+LAB_8269509c:
+  8269509C  39400001             li r10,0x1
+LAB_826950a0:
+  826950A0  554A063E             rlwinm r10,r10,0x0,0x18,0x1f
+  826950A4  2B0A0000             cmplwi cr6,r10,0x0
+  826950A8  419A0020             beq cr6,0x826950c8
+  826950AC  396B0040             addi r11,r11,0x40
+  826950B0  7F1DC800             cmpw cr6,r29,r25
+  826950B4  557E063E             rlwinm r30,r11,0x0,0x18,0x1f
+  826950B8  419A0104             beq cr6,0x826951bc
+  826950BC  7EBFD9AE             stbx r21,r31,r27
+  826950C0  3BBD0001             addi r29,r29,0x1
+  826950C4  3BFF0001             addi r31,r31,0x1
+LAB_826950c8:
+  826950C8  7F1DC800             cmpw cr6,r29,r25
+  826950CC  419A00F0             beq cr6,0x826951bc
+  826950D0  57CB063E             rlwinm r11,r30,0x0,0x18,0x1f
+  826950D4  2B0B0000             cmplwi cr6,r11,0x0
+  826950D8  419A0050             beq cr6,0x82695128
+  826950DC  2B0B003D             cmplwi cr6,r11,0x3d
+  826950E0  419A0048             beq cr6,0x82695128
+  826950E4  2B0B000A             cmplwi cr6,r11,0xa
+  826950E8  419A0040             beq cr6,0x82695128
+  826950EC  2B0B000D             cmplwi cr6,r11,0xd
+  826950F0  419A0038             beq cr6,0x82695128
+  826950F4  2B0B007F             cmplwi cr6,r11,0x7f
+  826950F8  419A0030             beq cr6,0x82695128
+  826950FC  2B0B005C             cmplwi cr6,r11,0x5c
+  82695100  419A0028             beq cr6,0x82695128
+  82695104  2B0B0025             cmplwi cr6,r11,0x25
+  82695108  419A0020             beq cr6,0x82695128
+  8269510C  2B0B0092             cmplwi cr6,r11,0x92
+  82695110  419A0018             beq cr6,0x82695128
+  82695114  2B0B0022             cmplwi cr6,r11,0x22
+  82695118  419A0010             beq cr6,0x82695128
+  8269511C  2B0B003B             cmplwi cr6,r11,0x3b
+  82695120  7E6B9B78             or r11,r19,r19
+  82695124  409A0008             bne cr6,0x8269512c
+LAB_82695128:
+  82695128  39600001             li r11,0x1
+LAB_8269512c:
+  8269512C  556B063E             rlwinm r11,r11,0x0,0x18,0x1f
+  82695130  2B0B0000             cmplwi cr6,r11,0x0
+  82695134  419A002C             beq cr6,0x82695160
+  82695138  7EC7B378             or r7,r22,r22
+  8269513C  7E86A378             or r6,r20,r20
+  82695140  7EE3BB78             or r3,r23,r23
+  82695144  38A00000             li r5,0x0
+  82695148  38800031             li r4,0x31
+  8269514C  4BFFB32D             bl 0x82690478
+  82695150  546B063E             rlwinm r11,r3,0x0,0x18,0x1f
+  82695154  2B0B0000             cmplwi cr6,r11,0x0
+  82695158  409A0008             bne cr6,0x82695160
+  8269515C  0FE00016             twi r0,0x16
+LAB_82695160:
+  82695160  3B9C0001             addi r28,r28,0x1
+  82695164  7FDFD9AE             stbx r30,r31,r27
+  82695168  3BFF0001             addi r31,r31,0x1
+  8269516C  3BBD0001             addi r29,r29,0x1
+  82695170  7F1CD000             cmpw cr6,r28,r26
+  82695174  4198FEC4             blt cr6,0x82695038
+LAB_82695178:
+  82695178  7F1FC800             cmpw cr6,r31,r25
+  8269517C  41980030             blt cr6,0x826951ac
+  82695180  3D60820D             lis r11,-0x7df3
+  82695184  7EC7B378             or r7,r22,r22
+  82695188  38CBCA2C             subi r6,r11,0x35d4
+  8269518C  7EE3BB78             or r3,r23,r23
+  82695190  38A00000             li r5,0x0
+  82695194  38800036             li r4,0x36
+  82695198  4BFFB2E1             bl 0x82690478
+  8269519C  546A063E             rlwinm r10,r3,0x0,0x18,0x1f
+  826951A0  2B0A0000             cmplwi cr6,r10,0x0
+  826951A4  409A0008             bne cr6,0x826951ac
+  826951A8  0FE00016             twi r0,0x16
+LAB_826951ac:
+  826951AC  7FE3FB78             or r3,r31,r31
+  826951B0  7E7FD9AE             stbx r19,r31,r27
+  826951B4  382100C0             addi r1,r1,0xc0
+  826951B8  4866B8AC             b 0x82d00a64
+LAB_826951bc:
+  826951BC  38600000             li r3,0x0
+  826951C0  9A7B0000             stb r19,0x0(r27)
+  826951C4  382100C0             addi r1,r1,0xc0
+  826951C8  4866B89C             b 0x82d00a64
 
 ; 826951D0  ?Com_DecodeYEnc@@YAHPBDPAEH@Z  (line unknown)
   826951D0  89630000             lbz r11,0x0(r3)

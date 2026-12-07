@@ -23,12 +23,55 @@ undefined8 __onexitinit(void)
 
 
 // 82D02CA8  _onexit  (line unknown)
+// global __onexitbegin 853ba044 HighGlobal undefined4 * (4)
+// global __onexitend 853ba040 HighGlobal undefined4 * (4)
 
 _onexit_t _onexit(_onexit_t _Func)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_23(_Func);
+  undefined4 *_Memory;
+  size_t sVar1;
+  undefined4 *puVar2;
+  _onexit_t p_Var3;
+  size_t sVar4;
+  int iVar5;
+  uint uVar6;
+  undefined4 *puVar7;
+  undefined4 local_60;
+  
+  local_60 = __savegprlr_23(_Func);
+  _lockexit();
+  _Memory = __onexitbegin;
+  puVar7 = __onexitend;
+  if (__onexitbegin <= __onexitend) {
+    iVar5 = (int)__onexitend - (int)__onexitbegin;
+    uVar6 = iVar5 + 4;
+    if (3 < uVar6) {
+      sVar1 = _msize(__onexitbegin);
+      if (sVar1 < uVar6) {
+        sVar4 = sVar1;
+        if (0x7ff < sVar1) {
+          sVar4 = 0x800;
+        }
+        if (((sVar4 + sVar1 < sVar1) ||
+            (puVar2 = realloc(_Memory,sVar4 + sVar1), puVar2 == (undefined4 *)0x0)) &&
+           ((sVar1 + 0x10 < sVar1 ||
+            (puVar2 = realloc(_Memory,sVar1 + 0x10), puVar2 == (undefined4 *)0x0))))
+        goto LAB_82d02d6c;
+        puVar7 = puVar2 + (iVar5 >> 2);
+        __onexitbegin = puVar2;
+      }
+      __onexitend = puVar7 + 1;
+      *puVar7 = local_60;
+      goto LAB_82d02d74;
+    }
+  }
+LAB_82d02d6c:
+  local_60 = 0;
+LAB_82d02d74:
+  FUN_82d02d8c();
+  p_Var3 = (_onexit_t)__restgprlr_23(local_60);
+  return p_Var3;
 }
 
 

@@ -20,8 +20,10 @@ DWORD GetTimeZoneInformation(LPTIME_ZONE_INFORMATION lpTimeZoneInformation)
   if (dwErrCode == 0) {
     if (local_40[0] == 0) {
       lpTimeZoneInformation->StandardBias = 0;
-                    /* WARNING: Subroutine does not return */
       memset(&lpTimeZoneInformation->StandardDate,0,0x10);
+      lpTimeZoneInformation->DaylightBias = 0;
+      memset(&lpTimeZoneInformation->DaylightDate,0,0x10);
+      memset(lpTimeZoneInformation->DaylightName,0,0x40);
     }
     KeQuerySystemTime(&local_38);
     if (((((lpTimeZoneInformation->StandardDate).wMonth != 0) &&

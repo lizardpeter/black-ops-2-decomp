@@ -19,16 +19,15 @@ void _VCS_DestroyMachine__YAXPAUMachine___Z(void)
 }
 
 
-// 829A6510  VCS_SetScreen  (line unknown)
+// 829A6510  ?VCS_SetScreen@@YAXPAUMachine@@PAXHH@Z  (line unknown)
 
-/* void __cdecl VCS_SetScreen(struct Machine *,void *,int,int) */
-
-void VCS_SetScreen(Machine *param_1,void *param_2,int param_3,int param_4)
+void _VCS_SetScreen__YAXPAUMachine__PAXHH_Z
+               (int param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
-  *(void **)(param_1 + 0x94) = param_2;
-  *(int *)(param_1 + 0x98) = param_3;
-  *(int *)(param_1 + 0x9c) = param_4;
+  *(undefined4 *)(param_1 + 0x94) = param_2;
+  *(undefined4 *)(param_1 + 0x98) = param_3;
+  *(undefined4 *)(param_1 + 0x9c) = param_4;
   return;
 }
 
@@ -459,67 +458,63 @@ undefined8 _VCS_InitMachine__YA_NPAUMachine__PAUROMInfo___Z(int param_1,undefine
 }
 
 
-// 829A71C8  VCS_SetInput  (line unknown)
+// 829A71C8  ?VCS_SetInput@@YAXPAUMachine@@HH_N@Z  (line unknown)
 // global DAT_84a0f39c 84a0f39c HighGlobal char (1)
 
-/* void __cdecl VCS_SetInput(struct Machine *,int,int,bool) */
-
-void VCS_SetInput(Machine *param_1,int param_2,int param_3,bool param_4)
+void _VCS_SetInput__YAXPAUMachine__HH_N_Z(int param_1,int param_2,byte param_3,char param_4)
 
 {
-  byte local_10;
-  byte local_f;
+  undefined1 local_10;
+  undefined1 local_f;
   
   if (param_2 == 0) {
     if (DAT_84a0f39c == '\0') {
-      local_10 = ~((byte)param_3 << 4);
+      local_10 = ~(param_3 << 4);
       local_f = 0xf0;
-      if (param_4) {
-        param_1[0x1320] = (Machine)((byte)param_1[0x1320] & 0x7f);
+      if (param_4 == '\0') {
+        *(byte *)(param_1 + 0x1320) = *(byte *)(param_1 + 0x1320) | 0x80;
       }
       else {
-        param_1[0x1320] = (Machine)((byte)param_1[0x1320] | 0x80);
+        *(byte *)(param_1 + 0x1320) = *(byte *)(param_1 + 0x1320) & 0x7f;
       }
     }
     else {
       local_f = 0xc0;
-      if (param_4) {
-        local_10 = 0x7f;
+      if (param_4 == '\0') {
+        local_10 = 0x80;
       }
       else {
-        local_10 = 0x80;
+        local_10 = 0x7f;
       }
     }
   }
   else if (DAT_84a0f39c == '\0') {
-    local_10 = ~(byte)param_3;
+    local_10 = ~param_3;
     local_f = 0xf;
-    if (param_4) {
-      param_1[0x1321] = (Machine)((byte)param_1[0x1321] & 0x7f);
+    if (param_4 == '\0') {
+      *(byte *)(param_1 + 0x1321) = *(byte *)(param_1 + 0x1321) | 0x80;
     }
     else {
-      param_1[0x1321] = (Machine)((byte)param_1[0x1321] | 0x80);
+      *(byte *)(param_1 + 0x1321) = *(byte *)(param_1 + 0x1321) & 0x7f;
     }
   }
   else {
     local_f = 0xc;
-    if (param_4) {
-      local_10 = 0xf7;
-    }
-    else {
+    if (param_4 == '\0') {
       local_10 = 8;
     }
+    else {
+      local_10 = 0xf7;
+    }
   }
-  param_1[0x12] = (Machine)((byte)param_1[0x12] & ~local_f | local_10 & local_f);
+  *(byte *)(param_1 + 0x12) = *(byte *)(param_1 + 0x12) & ~local_f | local_10 & local_f;
   return;
 }
 
 
-// 829A7350  VCS_SetPaddle  (line unknown)
+// 829A7350  ?VCS_SetPaddle@@YAXPAUMachine@@HM@Z  (line unknown)
 
-/* void __cdecl VCS_SetPaddle(struct Machine *,int,float) */
-
-void VCS_SetPaddle(Machine *param_1,int param_2,float param_3)
+void _VCS_SetPaddle__YAXPAUMachine__HM_Z(double param_1,int param_2,int param_3)
 
 {
   float fVar1;
@@ -528,7 +523,7 @@ void VCS_SetPaddle(Machine *param_1,int param_2,float param_3)
   int local_14;
   int local_8;
   
-  fVar1 = param_3 * 0.5 + 0.5;
+  fVar1 = (float)param_1 * 0.5 + 0.5;
   fVar2 = 1.0;
   if (*(float *)(&__real_3f800000bf800000 +
                 ((uint)(byte)((fVar1 - 1.0 < 0.0) << 2) | (uint)NAN(fVar1 - 1.0) << 2)) < 0.0) {
@@ -549,11 +544,11 @@ void VCS_SetPaddle(Machine *param_1,int param_2,float param_3)
   else {
     local_8 = local_14;
   }
-  if (param_2 == 0) {
-    *(int *)(param_1 + 0x1370) = local_8;
+  if (param_3 == 0) {
+    *(int *)(param_2 + 0x1370) = local_8;
   }
-  else if (param_2 == 1) {
-    *(int *)(param_1 + 0x1378) = local_8;
+  else if (param_3 == 1) {
+    *(int *)(param_2 + 0x1378) = local_8;
   }
   return;
 }
@@ -577,26 +572,22 @@ void _VCS_SetDifficulty__YAXPAUMachine__HH_Z(int param_1,uint param_2,int param_
 }
 
 
-// 829A7528  VCS_PressReset  (line unknown)
+// 829A7528  ?VCS_PressReset@@YAXPAUMachine@@@Z  (line unknown)
 
-/* void __cdecl VCS_PressReset(struct Machine *) */
-
-void VCS_PressReset(Machine *param_1)
+void _VCS_PressReset__YAXPAUMachine___Z(int param_1)
 
 {
-  param_1[0x13] = (Machine)((byte)param_1[0x13] & 0xfe);
+  *(byte *)(param_1 + 0x13) = *(byte *)(param_1 + 0x13) & 0xfe;
   return;
 }
 
 
-// 829A7548  VCS_PressSelect  (line unknown)
+// 829A7548  ?VCS_PressSelect@@YAXPAUMachine@@@Z  (line unknown)
 
-/* void __cdecl VCS_PressSelect(struct Machine *) */
-
-void VCS_PressSelect(Machine *param_1)
+void _VCS_PressSelect__YAXPAUMachine___Z(int param_1)
 
 {
-  param_1[0x13] = (Machine)((byte)param_1[0x13] & 0xfd);
+  *(byte *)(param_1 + 0x13) = *(byte *)(param_1 + 0x13) & 0xfd;
   return;
 }
 
@@ -661,60 +652,56 @@ _VCS_GetAudioData__YA_NPAUMachine__PAMHH_Z(int param_1,float *param_2,int param_
 }
 
 
-// 829A77B0  VCS_RunFrame  (line unknown)
+// 829A77B0  ?VCS_RunFrame@@YA_NPAUMachine@@@Z  (line unknown)
 
-/* bool __cdecl VCS_RunFrame(struct Machine *) */
-
-bool VCS_RunFrame(Machine *param_1)
+undefined8 _VCS_RunFrame__YA_NPAUMachine___Z(int param_1)
 
 {
-  Machine *pMStack00000014;
-  uint local_10;
+  int iStack00000014;
+  undefined4 local_10;
   
-  pMStack00000014 = param_1;
-  while (pMStack00000014[0xac] == (Machine)0x0) {
-    RunMOS(pMStack00000014);
+  iStack00000014 = param_1;
+  while (*(char *)(iStack00000014 + 0xac) == '\0') {
+    _RunMOS__YAXPIAUMachine___Z(iStack00000014);
   }
-  pMStack00000014[0xac] = (Machine)0x0;
-  pMStack00000014[0x13] = (Machine)((byte)pMStack00000014[0x13] | 3);
-  local_10 = *(uint *)(pMStack00000014 + 0x1394);
-  if (*(uint *)(pMStack00000014 + 0x139c) < local_10) {
-    local_10 = *(uint *)(pMStack00000014 + 0x139c);
+  *(undefined1 *)(iStack00000014 + 0xac) = 0;
+  *(byte *)(iStack00000014 + 0x13) = *(byte *)(iStack00000014 + 0x13) | 3;
+  local_10 = *(uint *)(iStack00000014 + 0x1394);
+  if (*(uint *)(iStack00000014 + 0x139c) < local_10) {
+    local_10 = *(uint *)(iStack00000014 + 0x139c);
   }
-  if (*(uint *)(pMStack00000014 + 0x1398) < local_10) {
-    local_10 = *(uint *)(pMStack00000014 + 0x1398);
+  if (*(uint *)(iStack00000014 + 0x1398) < local_10) {
+    local_10 = *(uint *)(iStack00000014 + 0x1398);
   }
-  if ((*(int *)(*(int *)(pMStack00000014 + 0x1324) + 4) == 3) &&
-     (*(uint *)(pMStack00000014 + 0x13a0) < local_10)) {
-    local_10 = *(uint *)(pMStack00000014 + 0x13a0);
+  if ((*(int *)(*(int *)(iStack00000014 + 0x1324) + 4) == 3) &&
+     (*(uint *)(iStack00000014 + 0x13a0) < local_10)) {
+    local_10 = *(uint *)(iStack00000014 + 0x13a0);
   }
-  *(uint *)(pMStack00000014 + 0x1394) = *(int *)(pMStack00000014 + 0x1394) - local_10;
-  *(uint *)(pMStack00000014 + 0x139c) = *(int *)(pMStack00000014 + 0x139c) - local_10;
-  *(uint *)(pMStack00000014 + 0x1398) = *(int *)(pMStack00000014 + 0x1398) - local_10;
-  *(uint *)(pMStack00000014 + 0x13a0) = *(int *)(pMStack00000014 + 0x13a0) - local_10;
-  return true;
+  *(uint *)(iStack00000014 + 0x1394) = *(int *)(iStack00000014 + 0x1394) - local_10;
+  *(uint *)(iStack00000014 + 0x139c) = *(int *)(iStack00000014 + 0x139c) - local_10;
+  *(uint *)(iStack00000014 + 0x1398) = *(int *)(iStack00000014 + 0x1398) - local_10;
+  *(uint *)(iStack00000014 + 0x13a0) = *(int *)(iStack00000014 + 0x13a0) - local_10;
+  return 1;
 }
 
 
-// 829A78F8  RunMOS  (line unknown)
+// 829A78F8  ?RunMOS@@YAXPIAUMachine@@@Z  (line unknown)
 // global DAT_84a0f39c 84a0f39c HighGlobal char (1)
 
-/* void __cdecl RunMOS(struct Machine * __restrict) */
-
-void RunMOS(Machine *param_1)
+void _RunMOS__YAXPIAUMachine___Z(ushort *param_1)
 
 {
   undefined8 in_r0;
-  int iVar1;
-  uchar uVar5;
   int iVar2;
-  Machine MVar6;
-  byte bVar7;
-  char cVar8;
-  ushort uVar3;
-  undefined2 uVar4;
-  byte bVar9;
-  Machine *pMStack00000014;
+  undefined8 uVar1;
+  byte bVar6;
+  int iVar3;
+  undefined1 uVar7;
+  byte bVar8;
+  char cVar9;
+  short sVar4;
+  ushort uVar5;
+  ushort *puStack00000014;
   int local_58;
   undefined4 local_50;
   ushort local_4a;
@@ -735,349 +722,351 @@ void RunMOS(Machine *param_1)
   uint local_1c;
   
   local_50 = 0;
-  pMStack00000014 = param_1;
+  puStack00000014 = param_1;
   local_47 = _ReadOp__YAEPAUMachine___Z(param_1);
   local_46 = (byte)((int)(uint)local_47 >> 5);
-  bVar9 = (byte)((int)(uint)local_47 >> 2) & 7;
-  bVar7 = local_47 & 3;
+  bVar8 = (byte)((int)(uint)local_47 >> 2) & 7;
+  bVar6 = local_47 & 3;
   if ((local_47 & 0xf) == 8) {
-    _SetupOperand__YAXPAUMachine__W4AddressingMode__PAUOperand___Z(pMStack00000014,1,&local_50);
+    _SetupOperand__YAXPAUMachine__W4AddressingMode__PAUOperand___Z(puStack00000014,1,&local_50);
     local_40 = (int)(uint)local_47 >> 4;
     switch(local_40) {
     case 0:
-      _PushByte__YAXPAUMachine__E_Z(pMStack00000014,param_1[6]);
+      _PushByte__YAXPAUMachine__E_Z(puStack00000014,*(undefined1 *)(param_1 + 3));
       break;
     case 1:
-      param_1[6] = (Machine)((byte)param_1[6] & 0xfe);
+      *(byte *)(param_1 + 3) = *(byte *)(param_1 + 3) & 0xfe;
       break;
     case 2:
-      MVar6 = (Machine)_PopByte__YAEPAUMachine___Z(pMStack00000014);
-      param_1[6] = MVar6;
+      uVar7 = _PopByte__YAEPAUMachine___Z(puStack00000014);
+      *(undefined1 *)(param_1 + 3) = uVar7;
       break;
     case 3:
-      param_1[6] = (Machine)((byte)param_1[6] | 1);
+      *(byte *)(param_1 + 3) = *(byte *)(param_1 + 3) | 1;
       break;
     case 4:
-      _PushByte__YAXPAUMachine__E_Z(pMStack00000014,param_1[5]);
+      _PushByte__YAXPAUMachine__E_Z(puStack00000014,*(undefined1 *)((int)param_1 + 5));
       break;
     case 5:
-      param_1[6] = (Machine)((byte)param_1[6] & 0xfb);
+      *(byte *)(param_1 + 3) = *(byte *)(param_1 + 3) & 0xfb;
       break;
     case 6:
-      MVar6 = (Machine)_PopByte__YAEPAUMachine___Z(pMStack00000014);
-      param_1[5] = MVar6;
-      SetNZ((MOSState *)param_1,(uchar)param_1[5]);
+      uVar7 = _PopByte__YAEPAUMachine___Z(puStack00000014);
+      *(undefined1 *)((int)param_1 + 5) = uVar7;
+      _SetNZ__YAXPAUMOSState__E_Z(param_1,*(undefined1 *)((int)param_1 + 5));
       break;
     case 7:
-      param_1[6] = (Machine)((byte)param_1[6] | 4);
+      *(byte *)(param_1 + 3) = *(byte *)(param_1 + 3) | 4;
       break;
     case 8:
-      param_1[4] = (Machine)((char)param_1[4] + -1);
-      SetNZ((MOSState *)param_1,(uchar)param_1[4]);
+      *(char *)(param_1 + 2) = *(char *)(param_1 + 2) + -1;
+      _SetNZ__YAXPAUMOSState__E_Z(param_1,*(undefined1 *)(param_1 + 2));
       break;
     case 9:
-      param_1[5] = param_1[4];
-      SetNZ((MOSState *)param_1,(uchar)param_1[5]);
+      *(undefined1 *)((int)param_1 + 5) = *(undefined1 *)(param_1 + 2);
+      _SetNZ__YAXPAUMOSState__E_Z(param_1,*(undefined1 *)((int)param_1 + 5));
       break;
     case 10:
-      param_1[4] = param_1[5];
-      SetNZ((MOSState *)param_1,(uchar)param_1[4]);
+      *(undefined1 *)(param_1 + 2) = *(undefined1 *)((int)param_1 + 5);
+      _SetNZ__YAXPAUMOSState__E_Z(param_1,*(undefined1 *)(param_1 + 2));
       break;
     case 0xb:
-      param_1[6] = (Machine)((byte)param_1[6] & 0xbf);
+      *(byte *)(param_1 + 3) = *(byte *)(param_1 + 3) & 0xbf;
       break;
     case 0xc:
-      param_1[4] = (Machine)((char)param_1[4] + '\x01');
-      SetNZ((MOSState *)param_1,(uchar)param_1[4]);
+      *(char *)(param_1 + 2) = *(char *)(param_1 + 2) + '\x01';
+      _SetNZ__YAXPAUMOSState__E_Z(param_1,*(undefined1 *)(param_1 + 2));
       break;
     case 0xd:
-      param_1[6] = (Machine)((byte)param_1[6] & 0xf7);
+      *(byte *)(param_1 + 3) = *(byte *)(param_1 + 3) & 0xf7;
       break;
     case 0xe:
-      param_1[3] = (Machine)((char)param_1[3] + '\x01');
-      SetNZ((MOSState *)param_1,(uchar)param_1[3]);
+      *(char *)((int)param_1 + 3) = *(char *)((int)param_1 + 3) + '\x01';
+      _SetNZ__YAXPAUMOSState__E_Z(param_1,*(undefined1 *)((int)param_1 + 3));
       break;
     case 0xf:
-      param_1[6] = (Machine)((byte)param_1[6] | 8);
+      *(byte *)(param_1 + 3) = *(byte *)(param_1 + 3) | 8;
     }
     goto switchD_829a79c0_default;
   }
-  if (bVar7 == 1) {
-    local_3c = (uint)bVar9;
+  if (bVar6 == 1) {
+    local_3c = (uint)bVar8;
     if (local_3c < 8) {
       if (local_3c == 0) {
         _SetupOperand__YAXPAUMachine__W4AddressingMode__PAUOperand___Z
-                  (pMStack00000014,0xb,&local_50);
+                  (puStack00000014,0xb,&local_50);
       }
       else if (local_3c == 1) {
-        _SetupOperand__YAXPAUMachine__W4AddressingMode__PAUOperand___Z(pMStack00000014,5,&local_50);
+        _SetupOperand__YAXPAUMachine__W4AddressingMode__PAUOperand___Z(puStack00000014,5,&local_50);
       }
       else if (local_3c == 2) {
-        _SetupOperand__YAXPAUMachine__W4AddressingMode__PAUOperand___Z(pMStack00000014,3,&local_50);
+        _SetupOperand__YAXPAUMachine__W4AddressingMode__PAUOperand___Z(puStack00000014,3,&local_50);
       }
       else if (local_3c == 3) {
-        _SetupOperand__YAXPAUMachine__W4AddressingMode__PAUOperand___Z(pMStack00000014,8,&local_50);
+        _SetupOperand__YAXPAUMachine__W4AddressingMode__PAUOperand___Z(puStack00000014,8,&local_50);
       }
       else if (local_3c == 4) {
         _SetupOperand__YAXPAUMachine__W4AddressingMode__PAUOperand___Z
-                  (pMStack00000014,0xc,&local_50);
+                  (puStack00000014,0xc,&local_50);
       }
       else if (local_3c == 5) {
-        _SetupOperand__YAXPAUMachine__W4AddressingMode__PAUOperand___Z(pMStack00000014,6,&local_50);
+        _SetupOperand__YAXPAUMachine__W4AddressingMode__PAUOperand___Z(puStack00000014,6,&local_50);
       }
       else if (local_3c == 6) {
-        _SetupOperand__YAXPAUMachine__W4AddressingMode__PAUOperand___Z(pMStack00000014,10,&local_50)
+        _SetupOperand__YAXPAUMachine__W4AddressingMode__PAUOperand___Z(puStack00000014,10,&local_50)
         ;
       }
       else {
-        _SetupOperand__YAXPAUMachine__W4AddressingMode__PAUOperand___Z(pMStack00000014,9,&local_50);
+        _SetupOperand__YAXPAUMachine__W4AddressingMode__PAUOperand___Z(puStack00000014,9,&local_50);
       }
     }
     local_38 = (uint)local_46;
     if (local_38 < 8) {
       if (local_38 == 0) {
-        bVar7 = _ReadOperand__YAEPAUMachine__PAUOperand___Z(pMStack00000014,&local_50);
-        param_1[5] = (Machine)((byte)param_1[5] | bVar7);
-        SetNZ((MOSState *)param_1,(uchar)param_1[5]);
+        bVar6 = _ReadOperand__YAEPAUMachine__PAUOperand___Z(puStack00000014,&local_50);
+        *(byte *)((int)param_1 + 5) = *(byte *)((int)param_1 + 5) | bVar6;
+        _SetNZ__YAXPAUMOSState__E_Z(param_1,*(undefined1 *)((int)param_1 + 5));
       }
       else if (local_38 == 1) {
-        bVar7 = _ReadOperand__YAEPAUMachine__PAUOperand___Z(pMStack00000014,&local_50);
-        param_1[5] = (Machine)(bVar7 & (byte)param_1[5]);
-        SetNZ((MOSState *)param_1,(uchar)param_1[5]);
+        bVar6 = _ReadOperand__YAEPAUMachine__PAUOperand___Z(puStack00000014,&local_50);
+        *(byte *)((int)param_1 + 5) = bVar6 & *(byte *)((int)param_1 + 5);
+        _SetNZ__YAXPAUMOSState__E_Z(param_1,*(undefined1 *)((int)param_1 + 5));
       }
       else if (local_38 == 2) {
-        bVar7 = _ReadOperand__YAEPAUMachine__PAUOperand___Z(pMStack00000014,&local_50);
-        param_1[5] = (Machine)((byte)param_1[5] ^ bVar7);
-        SetNZ((MOSState *)param_1,(uchar)param_1[5]);
+        bVar6 = _ReadOperand__YAEPAUMachine__PAUOperand___Z(puStack00000014,&local_50);
+        *(byte *)((int)param_1 + 5) = *(byte *)((int)param_1 + 5) ^ bVar6;
+        _SetNZ__YAXPAUMOSState__E_Z(param_1,*(undefined1 *)((int)param_1 + 5));
       }
       else if (local_38 == 3) {
-        if (((byte)param_1[6] & 8) == 0) {
-          MVar6 = param_1[6];
-          uVar5 = _ReadOperand__YAEPAUMachine__PAUOperand___Z(pMStack00000014,&local_50);
-          MVar6 = (Machine)AddWithCarry((uchar)param_1[5],uVar5,(byte)MVar6 & 1,
-                                        (uchar *)(param_1 + 6));
-          param_1[5] = MVar6;
+        if ((param_1[3] & 0x800) == 0) {
+          bVar6 = *(byte *)(param_1 + 3);
+          uVar1 = _ReadOperand__YAEPAUMachine__PAUOperand___Z(puStack00000014,&local_50);
+          uVar7 = _AddWithCarry__YAEEEEPAE_Z
+                            (*(undefined1 *)((int)param_1 + 5),uVar1,bVar6 & 1,param_1 + 3);
+          *(undefined1 *)((int)param_1 + 5) = uVar7;
         }
         else {
-          iVar2 = GetDecimal((uchar)param_1[5]);
-          uVar5 = _ReadOperand__YAEPAUMachine__PAUOperand___Z(pMStack00000014,&local_50);
-          iVar1 = GetDecimal(uVar5);
-          iVar2 = iVar2 + iVar1 + ((byte)param_1[6] & 1);
-          MVar6 = (Machine)GetBCD(iVar2);
-          param_1[5] = MVar6;
-          SetNZ((MOSState *)param_1,(uchar)param_1[5]);
-          if (iVar2 < 100) {
-            param_1[6] = (Machine)((byte)param_1[6] & 0xfe);
+          iVar3 = _GetDecimal__YAHE_Z(*(undefined1 *)((int)param_1 + 5));
+          _ReadOperand__YAEPAUMachine__PAUOperand___Z(puStack00000014,&local_50);
+          iVar2 = _GetDecimal__YAHE_Z();
+          iVar3 = iVar3 + iVar2 + (*(byte *)(param_1 + 3) & 1);
+          uVar7 = _GetBCD__YAEH_Z(iVar3);
+          *(undefined1 *)((int)param_1 + 5) = uVar7;
+          _SetNZ__YAXPAUMOSState__E_Z(param_1,*(undefined1 *)((int)param_1 + 5));
+          if (iVar3 < 100) {
+            *(byte *)(param_1 + 3) = *(byte *)(param_1 + 3) & 0xfe;
           }
           else {
-            param_1[6] = (Machine)((byte)param_1[6] | 1);
+            *(byte *)(param_1 + 3) = *(byte *)(param_1 + 3) | 1;
           }
         }
       }
       else if (local_38 == 4) {
-        _WriteOperand__YAXPAUMachine__PAUOperand__E_Z(pMStack00000014,&local_50,param_1[5]);
+        _WriteOperand__YAXPAUMachine__PAUOperand__E_Z
+                  (puStack00000014,&local_50,*(undefined1 *)((int)param_1 + 5));
       }
       else if (local_38 == 5) {
-        MVar6 = (Machine)_ReadOperand__YAEPAUMachine__PAUOperand___Z(pMStack00000014,&local_50);
-        param_1[5] = MVar6;
-        SetNZ((MOSState *)param_1,(uchar)param_1[5]);
+        uVar7 = _ReadOperand__YAEPAUMachine__PAUOperand___Z(puStack00000014,&local_50);
+        *(undefined1 *)((int)param_1 + 5) = uVar7;
+        _SetNZ__YAXPAUMOSState__E_Z(param_1,*(undefined1 *)((int)param_1 + 5));
       }
       else if (local_38 == 6) {
-        MVar6 = (Machine)_ReadOperand__YAEPAUMachine__PAUOperand___Z(pMStack00000014,&local_50);
-        SetNZ((MOSState *)param_1,(char)param_1[5] - (char)MVar6);
-        if ((byte)param_1[5] < (byte)MVar6) {
-          param_1[6] = (Machine)((byte)param_1[6] & 0xfe);
+        bVar6 = _ReadOperand__YAEPAUMachine__PAUOperand___Z(puStack00000014,&local_50);
+        _SetNZ__YAXPAUMOSState__E_Z(param_1,*(char *)((int)param_1 + 5) - bVar6);
+        if (*(byte *)((int)param_1 + 5) < bVar6) {
+          *(byte *)(param_1 + 3) = *(byte *)(param_1 + 3) & 0xfe;
         }
         else {
-          param_1[6] = (Machine)((byte)param_1[6] | 1);
+          *(byte *)(param_1 + 3) = *(byte *)(param_1 + 3) | 1;
         }
       }
-      else if (((byte)param_1[6] & 8) == 0) {
-        MVar6 = param_1[6];
-        bVar7 = _ReadOperand__YAEPAUMachine__PAUOperand___Z(pMStack00000014,&local_50);
-        MVar6 = (Machine)AddWithCarry((uchar)param_1[5],~bVar7,(byte)MVar6 & 1,
-                                      (uchar *)(param_1 + 6));
-        param_1[5] = MVar6;
+      else if ((param_1[3] & 0x800) == 0) {
+        bVar6 = *(byte *)(param_1 + 3);
+        bVar8 = _ReadOperand__YAEPAUMachine__PAUOperand___Z(puStack00000014,&local_50);
+        uVar7 = _AddWithCarry__YAEEEEPAE_Z
+                          (*(undefined1 *)((int)param_1 + 5),~bVar8,bVar6 & 1,param_1 + 3);
+        *(undefined1 *)((int)param_1 + 5) = uVar7;
       }
       else {
-        local_58 = GetDecimal((uchar)param_1[5]);
-        uVar5 = _ReadOperand__YAEPAUMachine__PAUOperand___Z(pMStack00000014,&local_50);
-        iVar2 = GetDecimal(uVar5);
-        local_58 = local_58 - iVar2;
-        if (((byte)param_1[6] & 1) == 0) {
+        local_58 = _GetDecimal__YAHE_Z(*(undefined1 *)((int)param_1 + 5));
+        _ReadOperand__YAEPAUMachine__PAUOperand___Z(puStack00000014,&local_50);
+        iVar3 = _GetDecimal__YAHE_Z();
+        local_58 = local_58 - iVar3;
+        if ((param_1[3] & 0x100) == 0) {
           local_58 = local_58 + -1;
         }
-        MVar6 = (Machine)GetBCD(local_58);
-        param_1[5] = MVar6;
-        SetNZ((MOSState *)param_1,(uchar)param_1[5]);
+        uVar7 = _GetBCD__YAEH_Z(local_58);
+        *(undefined1 *)((int)param_1 + 5) = uVar7;
+        _SetNZ__YAXPAUMOSState__E_Z(param_1,*(undefined1 *)((int)param_1 + 5));
         if (local_58 < 0) {
-          param_1[6] = (Machine)((byte)param_1[6] & 0xfe);
+          *(byte *)(param_1 + 3) = *(byte *)(param_1 + 3) & 0xfe;
         }
         else {
-          param_1[6] = (Machine)((byte)param_1[6] | 1);
+          *(byte *)(param_1 + 3) = *(byte *)(param_1 + 3) | 1;
         }
       }
     }
     goto switchD_829a79c0_default;
   }
-  if (bVar7 == 2) {
+  if (bVar6 == 2) {
     local_34 = (uint)local_47;
     if (local_34 < 0xbb) {
       if (local_34 == 0xba) {
-        _SetupOperand__YAXPAUMachine__W4AddressingMode__PAUOperand___Z(pMStack00000014,1,&local_50);
-        param_1[3] = param_1[2];
-        SetNZ((MOSState *)param_1,(uchar)param_1[3]);
+        _SetupOperand__YAXPAUMachine__W4AddressingMode__PAUOperand___Z(puStack00000014,1,&local_50);
+        *(undefined1 *)((int)param_1 + 3) = *(undefined1 *)(param_1 + 1);
+        _SetNZ__YAXPAUMOSState__E_Z(param_1,*(undefined1 *)((int)param_1 + 3));
         goto switchD_829a79c0_default;
       }
       if (local_34 == 0x8a) {
-        _SetupOperand__YAXPAUMachine__W4AddressingMode__PAUOperand___Z(pMStack00000014,1,&local_50);
-        param_1[5] = param_1[3];
-        SetNZ((MOSState *)param_1,(uchar)param_1[5]);
+        _SetupOperand__YAXPAUMachine__W4AddressingMode__PAUOperand___Z(puStack00000014,1,&local_50);
+        *(undefined1 *)((int)param_1 + 5) = *(undefined1 *)((int)param_1 + 3);
+        _SetNZ__YAXPAUMOSState__E_Z(param_1,*(undefined1 *)((int)param_1 + 5));
         goto switchD_829a79c0_default;
       }
       if (local_34 == 0x9a) {
-        _SetupOperand__YAXPAUMachine__W4AddressingMode__PAUOperand___Z(pMStack00000014,1,&local_50);
-        param_1[2] = param_1[3];
-        SetNZ((MOSState *)param_1,(uchar)param_1[2]);
+        _SetupOperand__YAXPAUMachine__W4AddressingMode__PAUOperand___Z(puStack00000014,1,&local_50);
+        *(undefined1 *)(param_1 + 1) = *(undefined1 *)((int)param_1 + 3);
+        _SetNZ__YAXPAUMOSState__E_Z(param_1,*(undefined1 *)(param_1 + 1));
         goto switchD_829a79c0_default;
       }
       if (local_34 == 0xaa) {
-        _SetupOperand__YAXPAUMachine__W4AddressingMode__PAUOperand___Z(pMStack00000014,1,&local_50);
-        param_1[3] = param_1[5];
-        SetNZ((MOSState *)param_1,(uchar)param_1[3]);
+        _SetupOperand__YAXPAUMachine__W4AddressingMode__PAUOperand___Z(puStack00000014,1,&local_50);
+        *(undefined1 *)((int)param_1 + 3) = *(undefined1 *)((int)param_1 + 5);
+        _SetNZ__YAXPAUMOSState__E_Z(param_1,*(undefined1 *)((int)param_1 + 3));
         goto switchD_829a79c0_default;
       }
     }
     else {
       if (local_34 == 0xca) {
-        _SetupOperand__YAXPAUMachine__W4AddressingMode__PAUOperand___Z(pMStack00000014,1,&local_50);
-        param_1[3] = (Machine)((char)param_1[3] + -1);
-        SetNZ((MOSState *)param_1,(uchar)param_1[3]);
+        _SetupOperand__YAXPAUMachine__W4AddressingMode__PAUOperand___Z(puStack00000014,1,&local_50);
+        *(char *)((int)param_1 + 3) = *(char *)((int)param_1 + 3) + -1;
+        _SetNZ__YAXPAUMOSState__E_Z(param_1,*(undefined1 *)((int)param_1 + 3));
         goto switchD_829a79c0_default;
       }
       if (local_34 == 0xea) {
-        _SetupOperand__YAXPAUMachine__W4AddressingMode__PAUOperand___Z(pMStack00000014,1,&local_50);
+        _SetupOperand__YAXPAUMachine__W4AddressingMode__PAUOperand___Z(puStack00000014,1,&local_50);
         goto switchD_829a79c0_default;
       }
     }
-    local_30 = (uint)bVar9;
+    local_30 = (uint)bVar8;
     if (7 < local_30) goto LAB_829a831c;
     if (local_30 == 0) {
-      _SetupOperand__YAXPAUMachine__W4AddressingMode__PAUOperand___Z(pMStack00000014,3,&local_50);
+      _SetupOperand__YAXPAUMachine__W4AddressingMode__PAUOperand___Z(puStack00000014,3,&local_50);
     }
     else if (local_30 == 1) {
-      _SetupOperand__YAXPAUMachine__W4AddressingMode__PAUOperand___Z(pMStack00000014,5,&local_50);
+      _SetupOperand__YAXPAUMachine__W4AddressingMode__PAUOperand___Z(puStack00000014,5,&local_50);
     }
     else if (local_30 == 2) {
-      _SetupOperand__YAXPAUMachine__W4AddressingMode__PAUOperand___Z(pMStack00000014,2,&local_50);
+      _SetupOperand__YAXPAUMachine__W4AddressingMode__PAUOperand___Z(puStack00000014,2,&local_50);
     }
     else if (local_30 == 3) {
-      _SetupOperand__YAXPAUMachine__W4AddressingMode__PAUOperand___Z(pMStack00000014,8,&local_50);
+      _SetupOperand__YAXPAUMachine__W4AddressingMode__PAUOperand___Z(puStack00000014,8,&local_50);
     }
     else if (local_30 == 4) {
 LAB_829a831c:
-      cVar8 = Assert_MyHandler(0xffffffff820ee5a0,0x831,0,0xffffffff8200e9c4,0xffffffff8200143a);
-      if (cVar8 == '\0') {
+      cVar9 = Assert_MyHandler(0xffffffff820ee5a0,0x831,0,0xffffffff8200e9c4,0xffffffff8200143a);
+      if (cVar9 == '\0') {
         trapWord(0x1f,in_r0,0x16);
       }
     }
     else if (local_30 == 5) {
       if ((local_46 == 4) || (local_46 == 5)) {
-        _SetupOperand__YAXPAUMachine__W4AddressingMode__PAUOperand___Z(pMStack00000014,7,&local_50);
+        _SetupOperand__YAXPAUMachine__W4AddressingMode__PAUOperand___Z(puStack00000014,7,&local_50);
       }
       else {
-        _SetupOperand__YAXPAUMachine__W4AddressingMode__PAUOperand___Z(pMStack00000014,6,&local_50);
+        _SetupOperand__YAXPAUMachine__W4AddressingMode__PAUOperand___Z(puStack00000014,6,&local_50);
       }
     }
     else {
       if (local_30 == 6) goto LAB_829a831c;
       if (local_46 == 5) {
-        _SetupOperand__YAXPAUMachine__W4AddressingMode__PAUOperand___Z(pMStack00000014,10,&local_50)
+        _SetupOperand__YAXPAUMachine__W4AddressingMode__PAUOperand___Z(puStack00000014,10,&local_50)
         ;
       }
       else {
-        _SetupOperand__YAXPAUMachine__W4AddressingMode__PAUOperand___Z(pMStack00000014,9,&local_50);
+        _SetupOperand__YAXPAUMachine__W4AddressingMode__PAUOperand___Z(puStack00000014,9,&local_50);
       }
     }
     local_2c = (uint)local_46;
     if (local_2c < 8) {
       if (local_2c == 0) {
-        bVar7 = _ReadOperand__YAEPAUMachine__PAUOperand___Z(pMStack00000014,&local_50);
-        if ((bVar7 & 0x80) == 0) {
-          param_1[6] = (Machine)((byte)param_1[6] & 0xfe);
+        bVar6 = _ReadOperand__YAEPAUMachine__PAUOperand___Z(puStack00000014,&local_50);
+        if ((bVar6 & 0x80) == 0) {
+          *(byte *)(param_1 + 3) = *(byte *)(param_1 + 3) & 0xfe;
         }
         else {
-          param_1[6] = (Machine)((byte)param_1[6] | 1);
+          *(byte *)(param_1 + 3) = *(byte *)(param_1 + 3) | 1;
         }
-        _WriteOperand__YAXPAUMachine__PAUOperand__E_Z(pMStack00000014,&local_50,bVar7 << 1);
-        SetNZ((MOSState *)param_1,bVar7 << 1);
+        _WriteOperand__YAXPAUMachine__PAUOperand__E_Z(puStack00000014,&local_50,bVar6 << 1);
+        _SetNZ__YAXPAUMOSState__E_Z(param_1,bVar6 << 1);
       }
       else if (local_2c == 1) {
-        bVar7 = _ReadOperand__YAEPAUMachine__PAUOperand___Z(pMStack00000014,&local_50);
-        local_48 = bVar7 << 1;
-        if (((byte)param_1[6] & 1) != 0) {
+        bVar6 = _ReadOperand__YAEPAUMachine__PAUOperand___Z(puStack00000014,&local_50);
+        local_48 = bVar6 << 1;
+        if ((param_1[3] & 0x100) != 0) {
           local_48 = local_48 | 1;
         }
-        if ((bVar7 & 0x80) == 0) {
-          param_1[6] = (Machine)((byte)param_1[6] & 0xfe);
+        if ((bVar6 & 0x80) == 0) {
+          *(byte *)(param_1 + 3) = *(byte *)(param_1 + 3) & 0xfe;
         }
         else {
-          param_1[6] = (Machine)((byte)param_1[6] | 1);
+          *(byte *)(param_1 + 3) = *(byte *)(param_1 + 3) | 1;
         }
-        _WriteOperand__YAXPAUMachine__PAUOperand__E_Z(pMStack00000014,&local_50,local_48);
-        SetNZ((MOSState *)param_1,local_48);
+        _WriteOperand__YAXPAUMachine__PAUOperand__E_Z(puStack00000014,&local_50,local_48);
+        _SetNZ__YAXPAUMOSState__E_Z(param_1,local_48);
       }
       else if (local_2c == 2) {
-        bVar7 = _ReadOperand__YAEPAUMachine__PAUOperand___Z(pMStack00000014,&local_50);
-        if ((bVar7 & 1) == 0) {
-          param_1[6] = (Machine)((byte)param_1[6] & 0xfe);
+        bVar6 = _ReadOperand__YAEPAUMachine__PAUOperand___Z(puStack00000014,&local_50);
+        if ((bVar6 & 1) == 0) {
+          *(byte *)(param_1 + 3) = *(byte *)(param_1 + 3) & 0xfe;
         }
         else {
-          param_1[6] = (Machine)((byte)param_1[6] | 1);
+          *(byte *)(param_1 + 3) = *(byte *)(param_1 + 3) | 1;
         }
-        _WriteOperand__YAXPAUMachine__PAUOperand__E_Z(pMStack00000014,&local_50,bVar7 >> 1);
-        SetNZ((MOSState *)param_1,bVar7 >> 1);
+        _WriteOperand__YAXPAUMachine__PAUOperand__E_Z(puStack00000014,&local_50,bVar6 >> 1);
+        _SetNZ__YAXPAUMOSState__E_Z(param_1,bVar6 >> 1);
       }
       else if (local_2c == 3) {
-        bVar7 = _ReadOperand__YAEPAUMachine__PAUOperand___Z(pMStack00000014,&local_50);
-        local_48 = (byte)((int)(uint)bVar7 >> 1);
-        if (((byte)param_1[6] & 1) != 0) {
+        bVar6 = _ReadOperand__YAEPAUMachine__PAUOperand___Z(puStack00000014,&local_50);
+        local_48 = (byte)((int)(uint)bVar6 >> 1);
+        if ((param_1[3] & 0x100) != 0) {
           local_48 = local_48 | 0x80;
         }
-        if ((bVar7 & 1) == 0) {
-          param_1[6] = (Machine)((byte)param_1[6] & 0xfe);
+        if ((bVar6 & 1) == 0) {
+          *(byte *)(param_1 + 3) = *(byte *)(param_1 + 3) & 0xfe;
         }
         else {
-          param_1[6] = (Machine)((byte)param_1[6] | 1);
+          *(byte *)(param_1 + 3) = *(byte *)(param_1 + 3) | 1;
         }
-        _WriteOperand__YAXPAUMachine__PAUOperand__E_Z(pMStack00000014,&local_50,local_48);
-        SetNZ((MOSState *)param_1,local_48);
+        _WriteOperand__YAXPAUMachine__PAUOperand__E_Z(puStack00000014,&local_50,local_48);
+        _SetNZ__YAXPAUMOSState__E_Z(param_1,local_48);
       }
       else if (local_2c == 4) {
-        _WriteOperand__YAXPAUMachine__PAUOperand__E_Z(pMStack00000014,&local_50,param_1[3]);
+        _WriteOperand__YAXPAUMachine__PAUOperand__E_Z
+                  (puStack00000014,&local_50,*(undefined1 *)((int)param_1 + 3));
       }
       else if (local_2c == 5) {
-        MVar6 = (Machine)_ReadOperand__YAEPAUMachine__PAUOperand___Z(pMStack00000014,&local_50);
-        param_1[3] = MVar6;
-        SetNZ((MOSState *)param_1,(uchar)param_1[3]);
+        uVar7 = _ReadOperand__YAEPAUMachine__PAUOperand___Z(puStack00000014,&local_50);
+        *(undefined1 *)((int)param_1 + 3) = uVar7;
+        _SetNZ__YAXPAUMOSState__E_Z(param_1,*(undefined1 *)((int)param_1 + 3));
       }
       else if (local_2c == 6) {
-        cVar8 = _ReadOperand__YAEPAUMachine__PAUOperand___Z(pMStack00000014,&local_50);
-        *(int *)(pMStack00000014 + 0x1394) = *(int *)(pMStack00000014 + 0x1394) + 1;
-        _WriteOperand__YAXPAUMachine__PAUOperand__E_Z(pMStack00000014,&local_50,cVar8 + 0xff);
-        SetNZ((MOSState *)param_1,cVar8 + 0xff);
+        cVar9 = _ReadOperand__YAEPAUMachine__PAUOperand___Z(puStack00000014,&local_50);
+        *(int *)(puStack00000014 + 0x9ca) = *(int *)(puStack00000014 + 0x9ca) + 1;
+        _WriteOperand__YAXPAUMachine__PAUOperand__E_Z(puStack00000014,&local_50,cVar9 + -1);
+        _SetNZ__YAXPAUMOSState__E_Z(param_1,cVar9 + -1);
       }
       else {
-        cVar8 = _ReadOperand__YAEPAUMachine__PAUOperand___Z(pMStack00000014,&local_50);
-        *(int *)(pMStack00000014 + 0x1394) = *(int *)(pMStack00000014 + 0x1394) + 1;
-        _WriteOperand__YAXPAUMachine__PAUOperand__E_Z(pMStack00000014,&local_50,cVar8 + '\x01');
-        SetNZ((MOSState *)param_1,cVar8 + '\x01');
+        cVar9 = _ReadOperand__YAEPAUMachine__PAUOperand___Z(puStack00000014,&local_50);
+        *(int *)(puStack00000014 + 0x9ca) = *(int *)(puStack00000014 + 0x9ca) + 1;
+        _WriteOperand__YAXPAUMachine__PAUOperand__E_Z(puStack00000014,&local_50,cVar9 + '\x01');
+        _SetNZ__YAXPAUMOSState__E_Z(param_1,cVar9 + '\x01');
       }
     }
     goto switchD_829a79c0_default;
   }
   if ((local_47 & 0x1f) == 0x10) {
-    _SetupOperand__YAXPAUMachine__W4AddressingMode__PAUOperand___Z(pMStack00000014,4,&local_50);
+    _SetupOperand__YAXPAUMachine__W4AddressingMode__PAUOperand___Z(puStack00000014,4,&local_50);
     local_44 = -((local_47 & 0x20) != 0);
     local_28 = (int)(uint)local_47 >> 6;
     if (local_28 < 4) {
@@ -1095,46 +1084,46 @@ LAB_829a831c:
       }
     }
     else {
-      cVar8 = Assert_MyHandler(0xffffffff820ee5a0,0x898,0,0xffffffff8200e9c4,0xffffffff8200143a);
-      if (cVar8 == '\0') {
+      cVar9 = Assert_MyHandler(0xffffffff820ee5a0,0x898,0,0xffffffff8200e9c4,0xffffffff8200143a);
+      if (cVar9 == '\0') {
         trapWord(0x1f,in_r0,0x16);
       }
       local_45 = 0;
     }
-    if ((((byte)param_1[6] ^ local_44) & local_45) == 0) {
-      *(int *)(pMStack00000014 + 0x1394) = *(int *)(pMStack00000014 + 0x1394) + 1;
-      if ((*(ushort *)param_1 & 0xff00) != (local_4a & 0xff00)) {
-        *(int *)(pMStack00000014 + 0x1394) = *(int *)(pMStack00000014 + 0x1394) + 1;
+    if (((*(byte *)(param_1 + 3) ^ local_44) & local_45) == 0) {
+      *(int *)(puStack00000014 + 0x9ca) = *(int *)(puStack00000014 + 0x9ca) + 1;
+      if ((*param_1 & 0xff00) != (local_4a & 0xff00)) {
+        *(int *)(puStack00000014 + 0x9ca) = *(int *)(puStack00000014 + 0x9ca) + 1;
       }
-      *(ushort *)param_1 = local_4a;
+      *param_1 = local_4a;
     }
     goto switchD_829a79c0_default;
   }
-  if (bVar7 != 0) {
-    UndefinedOp(pMStack00000014,local_47);
+  if (bVar6 != 0) {
+    _UndefinedOp__YAXPAUMachine__E_Z(puStack00000014,local_47);
     goto switchD_829a79c0_default;
   }
   local_24 = (uint)local_47;
   if (local_24 < 0x4d) {
     if (local_24 == 0x4c) {
-      _SetupOperand__YAXPAUMachine__W4AddressingMode__PAUOperand___Z(pMStack00000014,8,&local_50);
-      *(ushort *)param_1 = local_4a;
+      _SetupOperand__YAXPAUMachine__W4AddressingMode__PAUOperand___Z(puStack00000014,8,&local_50);
+      *param_1 = local_4a;
       goto switchD_829a79c0_default;
     }
     if (local_24 == 0) {
-      _SetupOperand__YAXPAUMachine__W4AddressingMode__PAUOperand___Z(pMStack00000014,1,&local_50);
+      _SetupOperand__YAXPAUMachine__W4AddressingMode__PAUOperand___Z(puStack00000014,1,&local_50);
       goto switchD_829a79c0_default;
     }
     if (local_24 == 0x20) {
-      _SetupOperand__YAXPAUMachine__W4AddressingMode__PAUOperand___Z(pMStack00000014,8,&local_50);
-      *(int *)(pMStack00000014 + 0x1394) = *(int *)(pMStack00000014 + 0x1394) + 1;
-      PushWord(pMStack00000014,*(short *)param_1 - 1);
-      *(ushort *)param_1 = local_4a;
+      _SetupOperand__YAXPAUMachine__W4AddressingMode__PAUOperand___Z(puStack00000014,8,&local_50);
+      *(int *)(puStack00000014 + 0x9ca) = *(int *)(puStack00000014 + 0x9ca) + 1;
+      _PushWord__YAXPAUMachine__G_Z(puStack00000014,*param_1 - 1);
+      *param_1 = local_4a;
       goto switchD_829a79c0_default;
     }
     if (local_24 == 0x40) {
-      cVar8 = Assert_MyHandler(0xffffffff820ee5a0,0x8b8,0,0xffffffff8200e9c4,0xffffffff8200143a);
-      if (cVar8 == '\0') {
+      cVar9 = Assert_MyHandler(0xffffffff820ee5a0,0x8b8,0,0xffffffff8200e9c4,0xffffffff8200143a);
+      if (cVar9 == '\0') {
         trapWord(0x1f,in_r0,0x16);
       }
       goto switchD_829a79c0_default;
@@ -1142,102 +1131,102 @@ LAB_829a831c:
   }
   else {
     if (local_24 == 0x60) {
-      _SetupOperand__YAXPAUMachine__W4AddressingMode__PAUOperand___Z(pMStack00000014,1,&local_50);
-      *(int *)(pMStack00000014 + 0x1394) = *(int *)(pMStack00000014 + 0x1394) + 1;
-      uVar3 = PopWord(pMStack00000014);
-      *(ushort *)param_1 = uVar3 + 1;
-      *(int *)(pMStack00000014 + 0x1394) = *(int *)(pMStack00000014 + 0x1394) + 1;
+      _SetupOperand__YAXPAUMachine__W4AddressingMode__PAUOperand___Z(puStack00000014,1,&local_50);
+      *(int *)(puStack00000014 + 0x9ca) = *(int *)(puStack00000014 + 0x9ca) + 1;
+      sVar4 = _PopWord__YAGPAUMachine___Z(puStack00000014);
+      *param_1 = sVar4 + 1;
+      *(int *)(puStack00000014 + 0x9ca) = *(int *)(puStack00000014 + 0x9ca) + 1;
       goto switchD_829a79c0_default;
     }
     if (local_24 == 0x6c) {
-      _SetupOperand__YAXPAUMachine__W4AddressingMode__PAUOperand___Z(pMStack00000014,8,&local_50);
-      uVar4 = _ReadWord__YAGPAUMachine__G_Z(pMStack00000014,local_4a);
-      *(undefined2 *)param_1 = uVar4;
+      _SetupOperand__YAXPAUMachine__W4AddressingMode__PAUOperand___Z(puStack00000014,8,&local_50);
+      uVar5 = _ReadWord__YAGPAUMachine__G_Z(puStack00000014,local_4a);
+      *param_1 = uVar5;
       goto switchD_829a79c0_default;
     }
   }
-  local_20 = (uint)bVar9;
+  local_20 = (uint)bVar8;
   if (7 < local_20) goto LAB_829a8a64;
   if (local_20 == 0) {
-    _SetupOperand__YAXPAUMachine__W4AddressingMode__PAUOperand___Z(pMStack00000014,3,&local_50);
+    _SetupOperand__YAXPAUMachine__W4AddressingMode__PAUOperand___Z(puStack00000014,3,&local_50);
   }
   else if (local_20 == 1) {
-    _SetupOperand__YAXPAUMachine__W4AddressingMode__PAUOperand___Z(pMStack00000014,5,&local_50);
+    _SetupOperand__YAXPAUMachine__W4AddressingMode__PAUOperand___Z(puStack00000014,5,&local_50);
   }
   else if (local_20 == 2) {
 LAB_829a8a64:
-    cVar8 = Assert_MyHandler(0xffffffff820ee5a0,0x8db,0,0xffffffff8200e9c4,0xffffffff8200143a);
-    if (cVar8 == '\0') {
+    cVar9 = Assert_MyHandler(0xffffffff820ee5a0,0x8db,0,0xffffffff8200e9c4,0xffffffff8200143a);
+    if (cVar9 == '\0') {
       trapWord(0x1f,in_r0,0x16);
     }
   }
   else if (local_20 == 3) {
-    _SetupOperand__YAXPAUMachine__W4AddressingMode__PAUOperand___Z(pMStack00000014,8,&local_50);
+    _SetupOperand__YAXPAUMachine__W4AddressingMode__PAUOperand___Z(puStack00000014,8,&local_50);
   }
   else {
     if (local_20 == 4) goto LAB_829a8a64;
     if (local_20 == 5) {
-      _SetupOperand__YAXPAUMachine__W4AddressingMode__PAUOperand___Z(pMStack00000014,6,&local_50);
+      _SetupOperand__YAXPAUMachine__W4AddressingMode__PAUOperand___Z(puStack00000014,6,&local_50);
     }
     else {
       if (local_20 == 6) goto LAB_829a8a64;
-      _SetupOperand__YAXPAUMachine__W4AddressingMode__PAUOperand___Z(pMStack00000014,9,&local_50);
+      _SetupOperand__YAXPAUMachine__W4AddressingMode__PAUOperand___Z(puStack00000014,9,&local_50);
     }
   }
   local_1c = local_46 - 1;
   if (local_1c < 7) {
     if (local_1c == 0) {
-      bVar7 = _ReadOperand__YAEPAUMachine__PAUOperand___Z(pMStack00000014,&local_50);
-      param_1[6] = (Machine)((byte)param_1[6] & 0x3d);
-      param_1[6] = (Machine)((byte)param_1[6] | bVar7 & 0xc0);
-      if ((bVar7 & (byte)param_1[5]) == 0) {
-        param_1[6] = (Machine)((byte)param_1[6] | 2);
+      bVar6 = _ReadOperand__YAEPAUMachine__PAUOperand___Z(puStack00000014,&local_50);
+      *(byte *)(param_1 + 3) = *(byte *)(param_1 + 3) & 0x3d;
+      *(byte *)(param_1 + 3) = *(byte *)(param_1 + 3) | bVar6 & 0xc0;
+      if ((bVar6 & *(byte *)((int)param_1 + 5)) == 0) {
+        *(byte *)(param_1 + 3) = *(byte *)(param_1 + 3) | 2;
       }
       goto switchD_829a79c0_default;
     }
     if ((local_1c != 1) && (local_1c != 2)) {
       if (local_1c == 3) {
-        _WriteOperand__YAXPAUMachine__PAUOperand__E_Z(pMStack00000014,&local_50,param_1[4]);
+        _WriteOperand__YAXPAUMachine__PAUOperand__E_Z
+                  (puStack00000014,&local_50,*(undefined1 *)(param_1 + 2));
       }
       else if (local_1c == 4) {
-        MVar6 = (Machine)_ReadOperand__YAEPAUMachine__PAUOperand___Z(pMStack00000014,&local_50);
-        param_1[4] = MVar6;
-        SetNZ((MOSState *)param_1,(uchar)param_1[4]);
+        uVar7 = _ReadOperand__YAEPAUMachine__PAUOperand___Z(puStack00000014,&local_50);
+        *(undefined1 *)(param_1 + 2) = uVar7;
+        _SetNZ__YAXPAUMOSState__E_Z(param_1,*(undefined1 *)(param_1 + 2));
       }
       else if (local_1c == 5) {
-        MVar6 = (Machine)_ReadOperand__YAEPAUMachine__PAUOperand___Z(pMStack00000014,&local_50);
-        SetNZ((MOSState *)param_1,(char)param_1[4] - (char)MVar6);
-        if ((byte)param_1[4] < (byte)MVar6) {
-          param_1[6] = (Machine)((byte)param_1[6] & 0xfe);
+        bVar6 = _ReadOperand__YAEPAUMachine__PAUOperand___Z(puStack00000014,&local_50);
+        _SetNZ__YAXPAUMOSState__E_Z(param_1,*(char *)(param_1 + 2) - bVar6);
+        if (*(byte *)(param_1 + 2) < bVar6) {
+          *(byte *)(param_1 + 3) = *(byte *)(param_1 + 3) & 0xfe;
         }
         else {
-          param_1[6] = (Machine)((byte)param_1[6] | 1);
+          *(byte *)(param_1 + 3) = *(byte *)(param_1 + 3) | 1;
         }
       }
       else {
-        MVar6 = (Machine)_ReadOperand__YAEPAUMachine__PAUOperand___Z(pMStack00000014,&local_50);
-        SetNZ((MOSState *)param_1,(char)param_1[3] - (char)MVar6);
-        if ((byte)param_1[3] < (byte)MVar6) {
-          param_1[6] = (Machine)((byte)param_1[6] & 0xfe);
+        bVar6 = _ReadOperand__YAEPAUMachine__PAUOperand___Z(puStack00000014,&local_50);
+        _SetNZ__YAXPAUMOSState__E_Z(param_1,*(char *)((int)param_1 + 3) - bVar6);
+        if (*(byte *)((int)param_1 + 3) < bVar6) {
+          *(byte *)(param_1 + 3) = *(byte *)(param_1 + 3) & 0xfe;
         }
         else {
-          param_1[6] = (Machine)((byte)param_1[6] | 1);
+          *(byte *)(param_1 + 3) = *(byte *)(param_1 + 3) | 1;
         }
       }
       goto switchD_829a79c0_default;
     }
   }
-  cVar8 = Assert_MyHandler(0xffffffff820ee5a0,0x90a,0,0xffffffff8200e9c4,0xffffffff8200143a);
-  if (cVar8 == '\0') {
+  cVar9 = Assert_MyHandler(0xffffffff820ee5a0,0x90a,0,0xffffffff8200e9c4,0xffffffff8200143a);
+  if (cVar9 == '\0') {
     trapWord(0x1f,in_r0,0x16);
   }
 switchD_829a79c0_default:
   if (DAT_84a0f39c != '\0') {
     for (local_58 = 0; local_58 < 4; local_58 = local_58 + 1) {
-      if (*(uint *)(pMStack00000014 + local_58 * 4 + 0x1380) < *(uint *)(pMStack00000014 + 0x1394))
-      {
-        pMStack00000014[local_58 + 0x131c] =
-             (Machine)((byte)pMStack00000014[local_58 + 0x131c] | 0x80);
+      if (*(uint *)(puStack00000014 + local_58 * 2 + 0x9c0) < *(uint *)(puStack00000014 + 0x9ca)) {
+        *(byte *)((int)puStack00000014 + local_58 + 0x131c) =
+             *(byte *)((int)puStack00000014 + local_58 + 0x131c) | 0x80;
       }
     }
   }
@@ -1278,24 +1267,22 @@ undefined1 _ReadOp__YAEPAUMachine___Z(short *param_1)
 }
 
 
-// 829A8E30  SetNZ  (line unknown)
+// 829A8E30  ?SetNZ@@YAXPAUMOSState@@E@Z  (line unknown)
 
-/* void __cdecl SetNZ(struct MOSState *,unsigned char) */
-
-void SetNZ(MOSState *param_1,uchar param_2)
+void _SetNZ__YAXPAUMOSState__E_Z(int param_1,byte param_2)
 
 {
-  if (param_2 == '\0') {
-    param_1[6] = (MOSState)((byte)param_1[6] | 2);
-    param_1[6] = (MOSState)((byte)param_1[6] & 0x7f);
+  if (param_2 == 0) {
+    *(byte *)(param_1 + 6) = *(byte *)(param_1 + 6) | 2;
+    *(byte *)(param_1 + 6) = *(byte *)(param_1 + 6) & 0x7f;
   }
   else {
-    param_1[6] = (MOSState)((byte)param_1[6] & 0xfd);
+    *(byte *)(param_1 + 6) = *(byte *)(param_1 + 6) & 0xfd;
     if ((param_2 & 0x80) == 0) {
-      param_1[6] = (MOSState)((byte)param_1[6] & 0x7f);
+      *(byte *)(param_1 + 6) = *(byte *)(param_1 + 6) & 0x7f;
     }
     else {
-      param_1[6] = (MOSState)((byte)param_1[6] | 0x80);
+      *(byte *)(param_1 + 6) = *(byte *)(param_1 + 6) | 0x80;
     }
   }
   return;
@@ -2453,38 +2440,34 @@ void _PopByte__YAEPAUMachine___Z(int param_1)
 }
 
 
-// 829ABF80  PushWord  (line unknown)
+// 829ABF80  ?PushWord@@YAXPAUMachine@@G@Z  (line unknown)
 
-/* void __cdecl PushWord(struct Machine *,unsigned short) */
-
-void PushWord(Machine *param_1,ushort param_2)
+void _PushWord__YAXPAUMachine__G_Z(undefined4 param_1,ushort param_2)
 
 {
-  Machine *pMStack00000014;
+  undefined4 uStack00000014;
   ushort uStack0000001e;
   
-  pMStack00000014 = param_1;
+  uStack00000014 = param_1;
   uStack0000001e = param_2;
   _PushByte__YAXPAUMachine__E_Z(param_1,(int)(uint)param_2 >> 8);
-  _PushByte__YAXPAUMachine__E_Z(pMStack00000014,uStack0000001e & 0xff);
+  _PushByte__YAXPAUMachine__E_Z(uStack00000014,uStack0000001e & 0xff);
   return;
 }
 
 
-// 829ABFD0  PopWord  (line unknown)
+// 829ABFD0  ?PopWord@@YAGPAUMachine@@@Z  (line unknown)
 
-/* unsigned short __cdecl PopWord(struct Machine *) */
-
-ushort PopWord(Machine *param_1)
+ushort _PopWord__YAGPAUMachine___Z(undefined4 param_1)
 
 {
   ushort uVar1;
   short sVar2;
-  Machine *pMStack00000014;
+  undefined4 uStack00000014;
   
-  pMStack00000014 = param_1;
+  uStack00000014 = param_1;
   uVar1 = _PopByte__YAEPAUMachine___Z(param_1);
-  sVar2 = _PopByte__YAEPAUMachine___Z(pMStack00000014);
+  sVar2 = _PopByte__YAEPAUMachine___Z(uStack00000014);
   return uVar1 & 0xff | sVar2 << 8;
 }
 
@@ -2672,22 +2655,20 @@ void _WriteOperand__YAXPAUMachine__PAUOperand__E_Z(int param_1,int *param_2,unde
 }
 
 
-// 829AC678  GetDecimal  (line unknown)
+// 829AC678  ?GetDecimal@@YAHE@Z  (line unknown)
 
-/* int __cdecl GetDecimal(unsigned char) */
-
-int GetDecimal(uchar param_1)
+longlong _GetDecimal__YAHE_Z(byte param_1)
 
 {
-  return ((uint)((int)(uint)param_1 >> 4) % 10) * 10 + (param_1 & 0xf) % 10;
+  return ((longlong)((int)(uint)param_1 >> 4) +
+         (longlong)(int)((uint)((int)(uint)param_1 >> 4) / 10) * -10) * 10 +
+         ((ulonglong)param_1 & 0xf) + (longlong)(int)((uint)((ulonglong)param_1 & 0xf) / 10) * -10;
 }
 
 
-// 829AC6B8  GetBCD  (line unknown)
+// 829AC6B8  ?GetBCD@@YAEH@Z  (line unknown)
 
-/* unsigned char __cdecl GetBCD(int) */
-
-uchar GetBCD(int param_1)
+byte _GetBCD__YAEH_Z(int param_1)
 
 {
   int iStack00000014;
@@ -2702,11 +2683,9 @@ uchar GetBCD(int param_1)
 }
 
 
-// 829AC728  AddWithCarry  (line unknown)
+// 829AC728  ?AddWithCarry@@YAEEEEPAE@Z  (line unknown)
 
-/* unsigned char __cdecl AddWithCarry(unsigned char,unsigned char,unsigned char,unsigned char *) */
-
-uchar AddWithCarry(uchar param_1,uchar param_2,uchar param_3,uchar *param_4)
+char _AddWithCarry__YAEEEEPAE_Z(byte param_1,byte param_2,byte param_3,byte *param_4)
 
 {
   ushort uVar1;
@@ -2715,7 +2694,7 @@ uchar AddWithCarry(uchar param_1,uchar param_2,uchar param_3,uchar *param_4)
   uVar1 = (ushort)param_1 + (ushort)param_2 + (ushort)param_3;
   sVar2 = (short)(char)param_1 + (short)(char)param_2 + (short)(char)param_3;
   *param_4 = *param_4 & 0x3c;
-  if ((uchar)uVar1 == '\0') {
+  if ((char)uVar1 == '\0') {
     *param_4 = *param_4 | 2;
   }
   else if ((uVar1 & 0x80) != 0) {
@@ -2727,15 +2706,13 @@ uchar AddWithCarry(uchar param_1,uchar param_2,uchar param_3,uchar *param_4)
   if ((sVar2 < -0x80) || (0x7f < sVar2)) {
     *param_4 = *param_4 | 0x40;
   }
-  return (uchar)uVar1;
+  return (char)uVar1;
 }
 
 
-// 829AC880  UndefinedOp  (line unknown)
+// 829AC880  ?UndefinedOp@@YAXPAUMachine@@E@Z  (line unknown)
 
-/* void __cdecl UndefinedOp(struct Machine *,unsigned char) */
-
-void UndefinedOp(Machine *param_1,uchar param_2)
+void _UndefinedOp__YAXPAUMachine__E_Z(void)
 
 {
   return;

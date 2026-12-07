@@ -1296,11 +1296,19 @@ void __1__bdFastArray_E__QAA_XZ(undefined4 param_1)
 
 // 831A1F48  ??A?$bdFastArray@E@@QAAAAEI@Z  (line unknown)
 
-void __A__bdFastArray_E__QAAAAEI_Z(void)
+void __A__bdFastArray_E__QAAAAEI_Z(undefined8 param_1,uint param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  uint *puVar2;
+  undefined8 uVar1;
+  
+  puVar2 = (uint *)__savegprlr_28();
+  uVar1 = _rangeCheck___bdFastArray_E__QBA_NI_Z(puVar2,param_2);
+  _bdHandleAssert__YAX_NQBD11I1ZZ
+            (uVar1,0xffffffff82139684,0xffffffff822714c8,0xffffffff82271504,0x50,0xffffffff8227152c)
+  ;
+  __restgprlr_28((ulonglong)*puVar2 + (ulonglong)param_2);
+  return;
 }
 
 

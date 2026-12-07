@@ -10,3 +10,38 @@
   82CEC1D8  3860FFFF             li r3,-0x1
   82CEC1DC  388B3774             addi r4,r11,0x3774
   82CEC1E0  4BE78C49             bl 0x82b64e28
+  82CEC1E4  4B9ED9BD             bl 0x826d9ba0
+  82CEC1E8  3D408535             lis r10,-0x7acb
+  82CEC1EC  3D20000F             lis r9,0xf
+  82CEC1F0  61281168             ori r8,r9,0x1168
+  82CEC1F4  816ADB80             lwz r11,-0x2480(r10)
+  82CEC1F8  7FEB402E             lwzx r31,r11,r8
+  82CEC1FC  2B1F0000             cmplwi cr6,r31,0x0
+  82CEC200  419A004C             beq cr6,0x82cec24c
+  82CEC204  4BFF9F7D             bl 0x82ce6180
+  82CEC208  3D60853A             lis r11,-0x7ac6
+  82CEC20C  38800012             li r4,0x12
+  82CEC210  3BCBFAE0             subi r30,r11,0x520
+  82CEC214  7FC3F378             or r3,r30,r30
+  82CEC218  4BFF5761             bl 0x82ce1978
+  82CEC21C  3D408224             lis r10,-0x7ddc
+  82CEC220  38800012             li r4,0x12
+  82CEC224  E86AF0C4             ld r3,-0xf3c(r10)
+  82CEC228  4BFF58E1             bl 0x82ce1b08
+  82CEC22C  7FC3F378             or r3,r30,r30
+  82CEC230  4BFF9C41             bl 0x82ce5e70
+  82CEC234  38800000             li r4,0x0
+  82CEC238  7FE3FB78             or r3,r31,r31
+  82CEC23C  4BFB7265             bl 0x82ca34a0
+  82CEC240  3D20853A             lis r9,-0x7ac6
+  82CEC244  38691730             addi r3,r9,0x1730
+  82CEC248  4BFF9871             bl 0x82ce5ab8
+LAB_82cec24c:
+  82CEC24C  4B9EDA05             bl 0x826d9c50
+  82CEC250  4BE78D41             bl 0x82b64f90
+  82CEC254  38210070             addi r1,r1,0x70
+  82CEC258  8181FFF8             lwz r12,-0x8(r1)
+  82CEC25C  7D8803A6             mtspr LR,r12
+  82CEC260  EBC1FFE8             ld r30,-0x18(r1)
+  82CEC264  EBE1FFF0             ld r31,-0x10(r1)
+  82CEC268  4E800020             blr

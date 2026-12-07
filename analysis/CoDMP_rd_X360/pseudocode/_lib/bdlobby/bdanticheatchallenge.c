@@ -231,11 +231,20 @@ void __1__bdArray_VbdAntiCheatChallengeParam____QAA_XZ(undefined4 param_1)
 
 // 831F70C8  ??A?$bdArray@VbdAntiCheatChallengeParam@@@@QAAAAVbdAntiCheatChallengeParam@@I@Z  (line unknown)
 
-void __A__bdArray_VbdAntiCheatChallengeParam____QAAAAVbdAntiCheatChallengeParam__I_Z(void)
+void __A__bdArray_VbdAntiCheatChallengeParam____QAAAAVbdAntiCheatChallengeParam__I_Z
+               (undefined8 param_1,uint param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  uint *puVar2;
+  undefined8 uVar1;
+  
+  puVar2 = (uint *)__savegprlr_28();
+  uVar1 = _rangeCheck___bdArray_VbdAntiCheatChallengeParam____QBA_NI_Z(puVar2,param_2);
+  _bdHandleAssert__YAX_NQBD11I1ZZ
+            (uVar1,0xffffffff82139684,0xffffffff82139694,0xffffffff821396cc,0x68,0xffffffff82139704)
+  ;
+  __restgprlr_28((ulonglong)*puVar2 + (ulonglong)param_2 * 0xc);
+  return;
 }
 
 

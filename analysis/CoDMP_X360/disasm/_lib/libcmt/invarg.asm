@@ -24,6 +24,45 @@ LAB_82d0eecc:
 ; 82D0EED8  _call_reportfault  (line unknown)
   82D0EED8  7D8802A6             mfspr r12,LR
   82D0EEDC  4BFF1B61             bl 0x82d00a3c
+  82D0EEE0  9421F4F0             stwu r1,-0xb10(r1)
+  82D0EEE4  7C7F1B78             or r31,r3,r3
+  82D0EEE8  7C9E2378             or r30,r4,r4
+  82D0EEEC  7CBD2B78             or r29,r5,r5
+  82D0EEF0  2F03FFFF             cmpwi cr6,r3,-0x1
+  82D0EEF4  419A0008             beq cr6,0x82d0eefc
+  82D0EEF8  4800B051             bl 0x82d19f48
+LAB_82d0eefc:
+  82D0EEFC  39600000             li r11,0x0
+  82D0EF00  38A0004C             li r5,0x4c
+  82D0EF04  38800000             li r4,0x0
+  82D0EF08  91610060             stw r11,0x60(r1)
+  82D0EF0C  38610064             addi r3,r1,0x64
+  82D0EF10  4BFF2671             bl 0x82d01580
+  82D0EF14  39610060             addi r11,r1,0x60
+  82D0EF18  394100B0             addi r10,r1,0xb0
+  82D0EF1C  38A00A40             li r5,0xa40
+  82D0EF20  91610050             stw r11,0x50(r1)
+  82D0EF24  38800000             li r4,0x0
+  82D0EF28  91410054             stw r10,0x54(r1)
+  82D0EF2C  386100B0             addi r3,r1,0xb0
+  82D0EF30  4BFF2651             bl 0x82d01580
+  82D0EF34  81610B08             lwz r11,0xb08(r1)
+  82D0EF38  93C10060             stw r30,0x60(r1)
+  82D0EF3C  38600000             li r3,0x0
+  82D0EF40  93A10064             stw r29,0x64(r1)
+  82D0EF44  9161006C             stw r11,0x6c(r1)
+  82D0EF48  4BE596E9             bl 0x82b68630
+  82D0EF4C  38610050             addi r3,r1,0x50
+  82D0EF50  4BE59829             bl 0x82b68778
+  82D0EF54  28030000             cmplwi r3,0x0
+  82D0EF58  40820014             bne 0x82d0ef6c
+  82D0EF5C  2F1FFFFF             cmpwi cr6,r31,-0x1
+  82D0EF60  419A000C             beq cr6,0x82d0ef6c
+  82D0EF64  7FE3FB78             or r3,r31,r31
+  82D0EF68  4800AFE1             bl 0x82d19f48
+LAB_82d0ef6c:
+  82D0EF6C  38210B10             addi r1,r1,0xb10
+  82D0EF70  4BFF1B1C             b 0x82d00a8c
 
 ; 82D0EF78  _invoke_watson  (line unknown)
   82D0EF78  7D8802A6             mfspr r12,LR

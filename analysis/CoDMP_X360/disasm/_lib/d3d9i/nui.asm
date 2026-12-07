@@ -73,7 +73,7 @@ LAB_82b36e3c:
   82B36E8C  EBE1FFF0             ld r31,-0x10(r1)
   82B36E90  4E800020             blr
 
-; 82B36E98  D3DDevice_NuiStop  (line unknown)
+; 82B36E98  ?D3DDevice_NuiStop@@YAXPAUD3DDevice@@@Z  (line unknown)
   82B36E98  7D8802A6             mfspr r12,LR
   82B36E9C  9181FFF8             stw r12,-0x8(r1)
   82B36EA0  FBE1FFF0             std r31,-0x10(r1)

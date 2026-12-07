@@ -55,7 +55,224 @@
 ; 82AC6E50  ?InitExposureRecipeFromCamera@ExposureRecipe@TrueColor@@QAAJPAW4RecipeAction@2@@Z  (line unknown)
   82AC6E50  7D8802A6             mfspr r12,LR
   82AC6E54  48239BE5             bl 0x82d00a38
+  82AC6E58  9421FF70             stwu r1,-0x90(r1)
+  82AC6E5C  7C7F1B78             or r31,r3,r3
+  82AC6E60  7C9C2378             or r28,r4,r4
+  82AC6E64  2B040000             cmplwi cr6,r4,0x0
+  82AC6E68  409A0010             bne cr6,0x82ac6e78
+  82AC6E6C  3FC08007             lis r30,-0x7ff9
+  82AC6E70  63DE0057             ori r30,r30,0x57
+  82AC6E74  48000108             b 0x82ac6f7c
+LAB_82ac6e78:
+  82AC6E78  3D608200             lis r11,-0x7e00
+  82AC6E7C  83BF0000             lwz r29,0x0(r31)
+  82AC6E80  38600000             li r3,0x0
+  82AC6E84  7FA4EB78             or r4,r29,r29
+  82AC6E88  C00B1090             lfs f0,0x1090(r11)
+  82AC6E8C  D0010050             stfs f0,0x50(r1)
+  82AC6E90  D0010054             stfs f0,0x54(r1)
+  82AC6E94  D0010058             stfs f0,0x58(r1)
+  82AC6E98  D001005C             stfs f0,0x5c(r1)
+  82AC6E9C  4BFDB5D5             bl 0x82aa2470
+  82AC6EA0  7C7E1B79             or. r30,r3,r3
+  82AC6EA4  38600000             li r3,0x0
+  82AC6EA8  418000CC             blt 0x82ac6f74
+  82AC6EAC  38C10050             addi r6,r1,0x50
+  82AC6EB0  809F0000             lwz r4,0x0(r31)
+  82AC6EB4  38A00000             li r5,0x0
+  82AC6EB8  4BFDBDD9             bl 0x82aa2c90
+  82AC6EBC  7C7E1B79             or. r30,r3,r3
+  82AC6EC0  418000B0             blt 0x82ac6f70
+  82AC6EC4  3D608200             lis r11,-0x7e00
+  82AC6EC8  C1810050             lfs f12,0x50(r1)
+  82AC6ECC  C01F0014             lfs f0,0x14(r31)
+  82AC6ED0  C1AB287C             lfs f13,0x287c(r11)
+  82AC6ED4  EDAC0372             fmuls f13,f12,f13
+  82AC6ED8  D1A10050             stfs f13,0x50(r1)
+  82AC6EDC  FF006800             fcmpu cr6,f0,f13
+  82AC6EE0  40990008             ble cr6,0x82ac6ee8
+  82AC6EE4  D0010050             stfs f0,0x50(r1)
+LAB_82ac6ee8:
+  82AC6EE8  38C10054             addi r6,r1,0x54
+  82AC6EEC  809F0000             lwz r4,0x0(r31)
+  82AC6EF0  38A00007             li r5,0x7
+  82AC6EF4  38600000             li r3,0x0
+  82AC6EF8  4BFDBD99             bl 0x82aa2c90
+  82AC6EFC  7C7E1B79             or. r30,r3,r3
+  82AC6F00  38600000             li r3,0x0
+  82AC6F04  41800070             blt 0x82ac6f74
+  82AC6F08  38C10058             addi r6,r1,0x58
+  82AC6F0C  809F0000             lwz r4,0x0(r31)
+  82AC6F10  38A00006             li r5,0x6
+  82AC6F14  4BFDBD7D             bl 0x82aa2c90
+  82AC6F18  7C7E1B79             or. r30,r3,r3
+  82AC6F1C  38600000             li r3,0x0
+  82AC6F20  41800054             blt 0x82ac6f74
+  82AC6F24  38C1005C             addi r6,r1,0x5c
+  82AC6F28  809F0000             lwz r4,0x0(r31)
+  82AC6F2C  38A00008             li r5,0x8
+  82AC6F30  4BFDBD61             bl 0x82aa2c90
+  82AC6F34  7C7E1B79             or. r30,r3,r3
+  82AC6F38  41800038             blt 0x82ac6f70
+  82AC6F3C  C0010050             lfs f0,0x50(r1)
+  82AC6F40  3D608202             lis r11,-0x7dfe
+  82AC6F44  D01F0010             stfs f0,0x10(r31)
+  82AC6F48  C0410054             lfs f2,0x54(r1)
+  82AC6F4C  C82BD698             lfd f1,-0x2968(r11)
+  82AC6F50  4823C121             bl 0x82d03070
+  82AC6F54  3D608200             lis r11,-0x7e00
+  82AC6F58  FC000818             frsp f0,f1
+  82AC6F5C  D01F0008             stfs f0,0x8(r31)
+  82AC6F60  39400000             li r10,0x0
+  82AC6F64  C00B2A14             lfs f0,0x2a14(r11)
+  82AC6F68  D01F000C             stfs f0,0xc(r31)
+  82AC6F6C  915C0000             stw r10,0x0(r28)
+LAB_82ac6f70:
+  82AC6F70  38600000             li r3,0x0
+LAB_82ac6f74:
+  82AC6F74  7FA4EB78             or r4,r29,r29
+  82AC6F78  4BFDBF91             bl 0x82aa2f08
+LAB_82ac6f7c:
+  82AC6F7C  7FC3F378             or r3,r30,r30
+  82AC6F80  38210090             addi r1,r1,0x90
+  82AC6F84  48239B04             b 0x82d00a88
 
 ; 82AC6F88  ?SetExposureRecipeToCamera@ExposureRecipe@TrueColor@@QAAJMMMPAW4RecipeAction@2@@Z  (line unknown)
   82AC6F88  7D8802A6             mfspr r12,LR
   82AC6F8C  48239AAD             bl 0x82d00a38
+  82AC6F90  3981FFD8             subi r12,r1,0x28
+  82AC6F94  48239D15             bl 0x82d00ca8
+  82AC6F98  9421FF60             stwu r1,-0xa0(r1)
+  82AC6F9C  3D208200             lis r9,-0x7e00
+  82AC6FA0  81630000             lwz r11,0x0(r3)
+  82AC6FA4  3D4084EF             lis r10,-0x7b11
+  82AC6FA8  7C7E1B78             or r30,r3,r3
+  82AC6FAC  7CFC3B78             or r28,r7,r7
+  82AC6FB0  2F0B0001             cmpwi cr6,r11,0x1
+  82AC6FB4  C009205C             lfs f0,0x205c(r9)
+  82AC6FB8  3BEA4DD8             addi r31,r10,0x4dd8
+  82AC6FBC  EF820032             fmuls f28,f2,f0
+  82AC6FC0  419A001C             beq cr6,0x82ac6fdc
+  82AC6FC4  1D6B0030             mulli r11,r11,0x30
+  82AC6FC8  395F0014             addi r10,r31,0x14
+  82AC6FCC  7DAB542E             lfsx f13,r11,r10
+  82AC6FD0  FF026800             fcmpu cr6,f2,f13
+  82AC6FD4  40990008             ble cr6,0x82ac6fdc
+  82AC6FD8  EF8D0032             fmuls f28,f13,f0
+LAB_82ac6fdc:
+  82AC6FDC  4823D2E5             bl 0x82d042c0
+  82AC6FE0  3D608202             lis r11,-0x7dfe
+  82AC6FE4  FFE00818             frsp f31,f1
+  82AC6FE8  C82BD698             lfd f1,-0x2968(r11)
+  82AC6FEC  4823D2D5             bl 0x82d042c0
+  82AC6FF0  FDA00818             frsp f13,f1
+  82AC6FF4  83BE0000             lwz r29,0x0(r30)
+  82AC6FF8  395F000C             addi r10,r31,0xc
+  82AC6FFC  1D7D0030             mulli r11,r29,0x30
+  82AC7000  7C0B542E             lfsx f0,r11,r10
+  82AC7004  EFFF6824             fdivs f31,f31,f13
+  82AC7008  FF1F0000             fcmpu cr6,f31,f0
+  82AC700C  40990008             ble cr6,0x82ac7014
+  82AC7010  FFE00090             fmr f31,f0
+LAB_82ac7014:
+  82AC7014  395F0010             addi r10,r31,0x10
+  82AC7018  7C0B542E             lfsx f0,r11,r10
+  82AC701C  FF1F0000             fcmpu cr6,f31,f0
+  82AC7020  40980008             bge cr6,0x82ac7028
+  82AC7024  FFE00090             fmr f31,f0
+LAB_82ac7028:
+  82AC7028  395F0008             addi r10,r31,0x8
+  82AC702C  393F0004             addi r9,r31,0x4
+  82AC7030  3D008200             lis r8,-0x7e00
+  82AC7034  7C0B542E             lfsx f0,r11,r10
+  82AC7038  EFA0F82A             fadds f29,f0,f31
+  82AC703C  7DAB4C2E             lfsx f13,r11,r9
+  82AC7040  C0087638             lfs f0,0x7638(r8)
+  82AC7044  EFCDF82A             fadds f30,f13,f31
+  82AC7048  FF1D0000             fcmpu cr6,f29,f0
+  82AC704C  4098000C             bge cr6,0x82ac7058
+  82AC7050  FDA0E890             fmr f13,f29
+  82AC7054  48000008             b 0x82ac705c
+LAB_82ac7058:
+  82AC7058  FDA00090             fmr f13,f0
+LAB_82ac705c:
+  82AC705C  3D60820C             lis r11,-0x7df4
+  82AC7060  C18B1EC0             lfs f12,0x1ec0(r11)
+  82AC7064  FF0D6000             fcmpu cr6,f13,f12
+  82AC7068  40990014             ble cr6,0x82ac707c
+  82AC706C  FF1D0000             fcmpu cr6,f29,f0
+  82AC7070  41980010             blt cr6,0x82ac7080
+  82AC7074  FFA00090             fmr f29,f0
+  82AC7078  48000008             b 0x82ac7080
+LAB_82ac707c:
+  82AC707C  FFA06090             fmr f29,f12
+LAB_82ac7080:
+  82AC7080  FF1E0000             fcmpu cr6,f30,f0
+  82AC7084  4098000C             bge cr6,0x82ac7090
+  82AC7088  FDA0F090             fmr f13,f30
+  82AC708C  48000008             b 0x82ac7094
+LAB_82ac7090:
+  82AC7090  FDA00090             fmr f13,f0
+LAB_82ac7094:
+  82AC7094  FF0D6000             fcmpu cr6,f13,f12
+  82AC7098  40990014             ble cr6,0x82ac70ac
+  82AC709C  FF1E0000             fcmpu cr6,f30,f0
+  82AC70A0  41980010             blt cr6,0x82ac70b0
+  82AC70A4  FFC00090             fmr f30,f0
+  82AC70A8  48000008             b 0x82ac70b0
+LAB_82ac70ac:
+  82AC70AC  FFC06090             fmr f30,f12
+LAB_82ac70b0:
+  82AC70B0  FF1F0000             fcmpu cr6,f31,f0
+  82AC70B4  4098000C             bge cr6,0x82ac70c0
+  82AC70B8  FDA0F890             fmr f13,f31
+  82AC70BC  48000008             b 0x82ac70c4
+LAB_82ac70c0:
+  82AC70C0  FDA00090             fmr f13,f0
+LAB_82ac70c4:
+  82AC70C4  FF0D6000             fcmpu cr6,f13,f12
+  82AC70C8  40990014             ble cr6,0x82ac70dc
+  82AC70CC  FF1F0000             fcmpu cr6,f31,f0
+  82AC70D0  41980010             blt cr6,0x82ac70e0
+  82AC70D4  FFE00090             fmr f31,f0
+  82AC70D8  48000008             b 0x82ac70e0
+LAB_82ac70dc:
+  82AC70DC  FFE06090             fmr f31,f12
+LAB_82ac70e0:
+  82AC70E0  38600000             li r3,0x0
+  82AC70E4  7FA4EB78             or r4,r29,r29
+  82AC70E8  4BFDB389             bl 0x82aa2470
+  82AC70EC  7C7F1B79             or. r31,r3,r3
+  82AC70F0  40800014             bge 0x82ac7104
+LAB_82ac70f4:
+  82AC70F4  7FA4EB78             or r4,r29,r29
+  82AC70F8  38600000             li r3,0x0
+LAB_82ac70fc:
+  82AC70FC  4BFDBE0D             bl 0x82aa2f08
+  82AC7100  48000050             b 0x82ac7150
+LAB_82ac7104:
+  82AC7104  807E0000             lwz r3,0x0(r30)
+  82AC7108  FC20E090             fmr f1,f28
+  82AC710C  4BFDC705             bl 0x82aa3810
+  82AC7110  7C7F1B79             or. r31,r3,r3
+  82AC7114  4180FFE0             blt 0x82ac70f4
+  82AC7118  807E0000             lwz r3,0x0(r30)
+  82AC711C  FC60E890             fmr f3,f29
+  82AC7120  FC40F890             fmr f2,f31
+  82AC7124  FC20F090             fmr f1,f30
+  82AC7128  4BFDC7B1             bl 0x82aa38d8
+  82AC712C  7C7F1B79             or. r31,r3,r3
+  82AC7130  7FA4EB78             or r4,r29,r29
+  82AC7134  38600000             li r3,0x0
+  82AC7138  4180FFC4             blt 0x82ac70fc
+  82AC713C  4BFDBDCD             bl 0x82aa2f08
+  82AC7140  7F84E378             or r4,r28,r28
+  82AC7144  7FC3F378             or r3,r30,r30
+  82AC7148  4BFFFD09             bl 0x82ac6e50
+  82AC714C  7C7F1B78             or r31,r3,r3
+LAB_82ac7150:
+  82AC7150  7FE3FB78             or r3,r31,r31
+  82AC7154  382100A0             addi r1,r1,0xa0
+  82AC7158  3981FFD8             subi r12,r1,0x28
+  82AC715C  48239B99             bl 0x82d00cf4
+  82AC7160  48239928             b 0x82d00a88

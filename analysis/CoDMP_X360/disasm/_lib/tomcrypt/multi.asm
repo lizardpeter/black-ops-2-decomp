@@ -3,6 +3,65 @@
 ; 822AB7B0  ltc_init_multi  (line unknown)
   822AB7B0  7D8802A6             mfspr r12,LR
   822AB7B4  48A55289             bl 0x82d00a3c
+  822AB7B8  F8810018             std r4,0x18(r1)
+  822AB7BC  F8A10020             std r5,0x20(r1)
+  822AB7C0  F8C10028             std r6,0x28(r1)
+  822AB7C4  F8E10030             std r7,0x30(r1)
+  822AB7C8  F9010038             std r8,0x38(r1)
+  822AB7CC  F9210040             std r9,0x40(r1)
+  822AB7D0  F9410048             std r10,0x48(r1)
+  822AB7D4  9421FF80             stwu r1,-0x80(r1)
+  822AB7D8  39610050             addi r11,r1,0x50
+  822AB7DC  90610094             stw r3,0x94(r1)
+  822AB7E0  39410098             addi r10,r1,0x98
+  822AB7E4  3BE00000             li r31,0x0
+  822AB7E8  2B030000             cmplwi cr6,r3,0x0
+  822AB7EC  914B0000             stw r10,0x0(r11)
+  822AB7F0  419A0040             beq cr6,0x822ab830
+  822AB7F4  3D60853B             lis r11,-0x7ac5
+  822AB7F8  83C10050             lwz r30,0x50(r1)
+  822AB7FC  3BAB78F8             addi r29,r11,0x78f8
+LAB_822ab800:
+  822AB800  817D0008             lwz r11,0x8(r29)
+  822AB804  7D6903A6             mtspr CTR,r11
+  822AB808  4E800421             bctrl
+  822AB80C  2F030000             cmpwi cr6,r3,0x0
+  822AB810  409A002C             bne cr6,0x822ab83c
+  822AB814  397E0007             addi r11,r30,0x7
+  822AB818  3BFF0001             addi r31,r31,0x1
+  822AB81C  556B0038             rlwinm r11,r11,0x0,0x0,0x1c
+  822AB820  3BCB0008             addi r30,r11,0x8
+  822AB824  806B0004             lwz r3,0x4(r11)
+  822AB828  2B030000             cmplwi cr6,r3,0x0
+  822AB82C  409AFFD4             bne cr6,0x822ab800
+LAB_822ab830:
+  822AB830  38600000             li r3,0x0
+  822AB834  38210080             addi r1,r1,0x80
+  822AB838  48A55254             b 0x82d00a8c
+LAB_822ab83c:
+  822AB83C  39410050             addi r10,r1,0x50
+  822AB840  81610094             lwz r11,0x94(r1)
+  822AB844  39210098             addi r9,r1,0x98
+  822AB848  2F1F0000             cmpwi cr6,r31,0x0
+  822AB84C  912A0000             stw r9,0x0(r10)
+  822AB850  419A0034             beq cr6,0x822ab884
+  822AB854  83C10050             lwz r30,0x50(r1)
+LAB_822ab858:
+  822AB858  815D0010             lwz r10,0x10(r29)
+  822AB85C  3BFFFFFF             subi r31,r31,0x1
+  822AB860  806B0000             lwz r3,0x0(r11)
+  822AB864  7D4903A6             mtspr CTR,r10
+  822AB868  4E800421             bctrl
+  822AB86C  393E0007             addi r9,r30,0x7
+  822AB870  2F1F0000             cmpwi cr6,r31,0x0
+  822AB874  552B0038             rlwinm r11,r9,0x0,0x0,0x1c
+  822AB878  3BCB0008             addi r30,r11,0x8
+  822AB87C  816B0004             lwz r11,0x4(r11)
+  822AB880  409AFFD8             bne cr6,0x822ab858
+LAB_822ab884:
+  822AB884  3860000D             li r3,0xd
+  822AB888  38210080             addi r1,r1,0x80
+  822AB88C  48A55200             b 0x82d00a8c
 
 ; 822AB890  ltc_deinit_multi  (line unknown)
   822AB890  7D8802A6             mfspr r12,LR

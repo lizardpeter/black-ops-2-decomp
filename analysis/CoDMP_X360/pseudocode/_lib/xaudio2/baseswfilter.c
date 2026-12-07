@@ -90,12 +90,30 @@ undefined4 _IsEnabled_CBaseSWFilter_LEAPCORE__UAAHI_Z(int param_1)
 
 
 // 82BC88C0  ??3@YAXPAX@Z  (line unknown)
+// global DAT_84f03878 register:0000004c HighGlobal int (4)
 
 void __3_YAXPAX_Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  uint uVar1;
+  int *piVar2;
+  int iVar3;
+  int iVar4;
+  
+  iVar3 = __savegprlr_27();
+  uVar1 = *(uint *)(iVar3 + -8);
+  iVar3 = iVar3 - *(int *)(iVar3 + -4);
+  iVar4 = *(int *)(*(int *)(iVar3 + -8) + 4) + -8;
+  RtlEnterCriticalSection(0xffffffff84f038bc);
+  piVar2 = *(int **)(iVar3 + -8);
+  trapWord(6,(ulonglong)(uint)piVar2[1],0);
+  piVar2[2] = 1 << ((uint)((iVar3 + -8) - *piVar2) / (uint)piVar2[1] & 0x3f) ^ piVar2[2];
+  RtlLeaveCriticalSection(0xffffffff84f038bc);
+  iVar3 = (uVar1 & 0x1fff) * 4;
+  DAT_84f03878 = DAT_84f03878 - iVar4;
+  *(int *)(&DAT_84f0387c + iVar3) = *(int *)(&DAT_84f0387c + iVar3) - iVar4;
+  __restgprlr_27();
+  return;
 }
 
 
@@ -159,8 +177,34 @@ void __0CBaseSWFilter_LEAPCORE__QAA_PAVCBufferManager_1__Z(undefined4 *param_1,u
 void __1CBaseSWFilter_LEAPCORE__UAA_XZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined4 *puVar1;
+  
+  puVar1 = (undefined4 *)__savegprlr_29();
+  *puVar1 = &LEAPCORE::CBaseSWFilter::_vftable_;
+  if ((int *)puVar1[2] != (int *)0x0) {
+    (**(code **)(*(int *)puVar1[2] + 0x24))();
+  }
+  if (puVar1[0xc] != 0) {
+    do {
+      _RemoveHead___CPointerList_VCBuffer_LEAPCORE___00_0PPPPPPPP__0A___QAAPAVCBuffer_LEAPCORE__XZ
+                (puVar1 + 4);
+      _DecrementUserCount_CBuffer_LEAPCORE__QAAXXZ();
+    } while (puVar1[0xc] != 0);
+  }
+  if (puVar1[0x16] != 0) {
+    do {
+      _RemoveHead___CPointerList_VCBuffer_LEAPCORE___00_0PPPPPPPP__0A___QAAPAVCBuffer_LEAPCORE__XZ
+                (puVar1 + 0xe);
+      _DecrementUserCount_CBuffer_LEAPCORE__QAAXXZ();
+    } while (puVar1[0x16] != 0);
+  }
+  ___RELEASE_UIXAPO____YAXAAPAUIXAPO___Z(puVar1 + 2);
+  ___RELEASE_UIXAPOParameters____YAXAAPAUIXAPOParameters___Z(puVar1 + 3);
+  *puVar1 = 0;
+  __1__CPointerList_VCBuffer_LEAPCORE___00_0PPPPPPPP__0A___QAA_XZ(puVar1 + 0xe);
+  __1__CPointerList_VCBuffer_LEAPCORE___00_0PPPPPPPP__0A___QAA_XZ(puVar1 + 4);
+  __restgprlr_29();
+  return;
 }
 
 

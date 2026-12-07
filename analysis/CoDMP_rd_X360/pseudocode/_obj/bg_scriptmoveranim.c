@@ -107,8 +107,8 @@ ulonglong _BG_ScriptMoverAnim_FindAnimTree__YAHPAUXAnimTree_s___Z(int *param_1)
   uint local_1c;
   uint local_18;
   uint local_14;
-  char *local_10;
-  char *local_c;
+  undefined *local_10;
+  undefined *local_c;
   
   piVar1 = (int *)in_r13;
   piStack00000014 = param_1;
@@ -122,16 +122,16 @@ ulonglong _BG_ScriptMoverAnim_FindAnimTree__YAHPAUXAnimTree_s___Z(int *param_1)
     _Com_Printf__YAXHPBDZZ(0,0xffffffff82006100);
     for (local_1c = 0; piVar1 = (int *)in_r13, local_1c < local_14; local_1c = local_1c + 1) {
       if (local_1c < cg_scriptmoveranim_tree_count) {
-        local_10 = *(char **)(&cg_scriptmoveranim_trees)[local_1c];
+        local_10 = *(undefined **)(&cg_scriptmoveranim_trees)[local_1c];
       }
       else {
-        local_10 = "none";
+        local_10 = &s_none;
       }
       if (local_1c < g_scriptmoveranim_tree_count) {
-        local_c = *(char **)(&g_scriptmoveranim_trees)[local_1c];
+        local_c = *(undefined **)(&g_scriptmoveranim_trees)[local_1c];
       }
       else {
-        local_c = "none";
+        local_c = &s_none;
       }
       _Com_Printf__YAXHPBDZZ(0,0xffffffff82005fa8,local_1c,local_c,local_10);
     }
@@ -176,12 +176,10 @@ void _BG_ScriptMoverAnim_ClearServerEntity__YAXPAUgentity_t___Z(int param_1)
 }
 
 
-// 82355FF0  BG_ScriptMoverAnim_SetupServerEntity  (line unknown)
+// 82355FF0  ?BG_ScriptMoverAnim_SetupServerEntity@@YAXPAUgentity_t@@PAUXAnimTree_s@@Uscr_anim_s@@I@Z  (line unknown)
 
-/* void __cdecl BG_ScriptMoverAnim_SetupServerEntity(struct gentity_t *,struct XAnimTree_s *,struct
-   scr_anim_s,unsigned int) */
-
-void BG_ScriptMoverAnim_SetupServerEntity(int param_1,int *param_2,undefined4 param_3,uint param_4)
+void _BG_ScriptMoverAnim_SetupServerEntity__YAXPAUgentity_t__PAUXAnimTree_s__Uscr_anim_s__I_Z
+               (int param_1,int *param_2,undefined4 param_3,uint param_4)
 
 {
   undefined8 in_r0;
@@ -232,96 +230,93 @@ void BG_ScriptMoverAnim_SetupServerEntity(int param_1,int *param_2,undefined4 pa
 }
 
 
-// 823561A0  BG_ScriptMoverAnim_UpdateClientAnimation  (line unknown)
+// 823561A0  ?BG_ScriptMoverAnim_UpdateClientAnimation@@YAXW4LocalClientNum_t@@PAUcentity_t@@@Z  (line unknown)
 
 /* WARNING: Removing unreachable block (ram,0x823564ec) */
-/* void __cdecl BG_ScriptMoverAnim_UpdateClientAnimation(enum LocalClientNum_t,struct centity_t *)
-    */
 
-void BG_ScriptMoverAnim_UpdateClientAnimation(LocalClientNum_t param_1,centity_t *param_2)
+void _BG_ScriptMoverAnim_UpdateClientAnimation__YAXW4LocalClientNum_t__PAUcentity_t___Z
+               (undefined4 param_1,int param_2)
 
 {
-  centity_t cVar1;
+  byte bVar1;
   short sVar2;
   int iVar3;
-  centity_t *pcVar4;
+  int iVar4;
   undefined8 in_r0;
-  char cVar9;
+  char cVar8;
   int iVar5;
   int iVar6;
-  int iVar7;
-  undefined4 uVar8;
-  centity_t *pcVar10;
+  undefined4 uVar7;
+  undefined4 *puVar9;
   int *in_r13;
-  LocalClientNum_t LStack00000014;
-  centity_t *pcStack0000001c;
+  undefined4 uStack00000014;
+  int iStack0000001c;
   undefined4 local_2c;
   uint local_1c;
   
-  LStack00000014 = param_1;
-  pcStack0000001c = param_2;
-  cVar9 = _BG_ScriptMoverAnim_InUse__YA_NXZ();
-  if (cVar9 != '\0') {
-    if ((pcStack0000001c == (centity_t *)0x0) &&
-       (cVar9 = Assert_MyHandler(0xffffffff82006034,0xaa,0,0xffffffff820027c0,0xffffffff8200143a),
-       cVar9 == '\0')) {
+  uStack00000014 = param_1;
+  iStack0000001c = param_2;
+  cVar8 = _BG_ScriptMoverAnim_InUse__YA_NXZ();
+  if (cVar8 != '\0') {
+    if ((iStack0000001c == 0) &&
+       (cVar8 = Assert_MyHandler(0xffffffff82006034,0xaa,0,0xffffffff820027c0,0xffffffff8200143a),
+       cVar8 == '\0')) {
       trapWord(0x1f,in_r0,0x16);
     }
-    if (((*(uint *)(pcStack0000001c + 0x36c) >> 0x1e & 1) == 0) &&
-       (cVar9 = Assert_MyHandler(0xffffffff82006034,0xab,0,0xffffffff820061d4,0xffffffff8200143a),
-       cVar9 == '\0')) {
+    if (((*(uint *)(iStack0000001c + 0x36c) >> 0x1e & 1) == 0) &&
+       (cVar8 = Assert_MyHandler(0xffffffff82006034,0xab,0,0xffffffff820061d4,0xffffffff8200143a),
+       cVar8 == '\0')) {
       trapWord(0x1f,in_r0,0x16);
     }
-    pcVar4 = pcStack0000001c;
-    pcVar10 = pcStack0000001c + 0x1d0;
-    if (((*(short *)(pcStack0000001c + 0x2a8) == 6) || (*(short *)(pcStack0000001c + 0x2a8) == 0xe))
-       && ((*(int *)(pcStack0000001c + 600) != 0xffffff ||
-           (*(short *)(pcStack0000001c + 0x2a8) == 0xe)))) {
-      iVar5 = _CG_GetLocalClientStaticGlobals__YAPAUcgs_t__W4LocalClientNum_t___Z(LStack00000014);
-      if (*(short *)(pcVar4 + 0x2a8) == 0xe) {
-        local_2c = *(undefined4 *)(iVar5 + 0x2cc + *(int *)(pcVar4 + 0x270) * 4);
+    iVar4 = iStack0000001c;
+    puVar9 = (undefined4 *)(iStack0000001c + 0x1d0);
+    if (((*(short *)(iStack0000001c + 0x2a8) == 6) || (*(short *)(iStack0000001c + 0x2a8) == 0xe))
+       && ((*(int *)(iStack0000001c + 600) != 0xffffff ||
+           (*(short *)(iStack0000001c + 0x2a8) == 0xe)))) {
+      iVar5 = _CG_GetLocalClientStaticGlobals__YAPAUcgs_t__W4LocalClientNum_t___Z(uStack00000014);
+      if (*(short *)(iVar4 + 0x2a8) == 0xe) {
+        local_2c = *(undefined4 *)(iVar5 + 0x2cc + *(int *)(iVar4 + 0x270) * 4);
       }
       else {
-        local_2c = *(undefined4 *)(iVar5 + 0x2cc + *(short *)(pcVar4 + 0x2ac) * 4);
+        local_2c = *(undefined4 *)(iVar5 + 0x2cc + *(short *)(iVar4 + 0x2ac) * 4);
       }
       iVar5 = _CG_PreProcess_GetDObj__YAPAUDObj__W4LocalClientNum_t__HHPAUXModel__1_Z
-                        (LStack00000014,*(undefined4 *)pcVar10,*(undefined2 *)(pcVar4 + 0x2a8),
-                         local_2c,0);
+                        (uStack00000014,*puVar9,*(undefined2 *)(iVar4 + 0x2a8),local_2c,0);
       if (iVar5 != 0) {
-        if (*(short *)(pcVar4 + 0x2a8) == 0xe) {
-          cVar1 = pcVar4[0x263];
-          sVar2 = *(short *)(pcVar4 + 0x264);
+        if (*(short *)(iVar4 + 0x2a8) == 0xe) {
+          bVar1 = *(byte *)(iVar4 + 0x263);
+          sVar2 = *(short *)(iVar4 + 0x264);
         }
         else {
-          cVar1 = pcVar4[0x261];
-          sVar2 = *(short *)(pcVar4 + 0x262);
+          bVar1 = *(byte *)(iVar4 + 0x261);
+          sVar2 = *(short *)(iVar4 + 0x262);
         }
-        local_1c = (uint)(byte)cVar1;
+        local_1c = (uint)bVar1;
         if ((local_1c == 0) && (sVar2 == 0)) {
-          if (*(int *)(pcStack0000001c + 0x2e0) != 0) {
-            *(undefined4 *)(pcStack0000001c + 0x2e0) = 0;
+          if (*(int *)(iStack0000001c + 0x2e0) != 0) {
+            *(undefined4 *)(iStack0000001c + 0x2e0) = 0;
             _DObjSetTree__YAXPAUDObj__PAUXAnimTree_s___Z
-                      (iVar5,*(undefined4 *)(pcStack0000001c + 0x2e0));
+                      (iVar5,*(undefined4 *)(iStack0000001c + 0x2e0));
           }
         }
         else {
-          iVar5 = *(int *)(*(int *)(*(int *)(*in_r13 + 0x3a70) + 8) + (local_1c - 1) * 4);
-          if (((iVar5 != 0) &&
-              (iVar6 = _Com_GetClientDObj__YAPAUDObj__HW4LocalClientNum_t___Z
-                                 (*(undefined4 *)(pcStack0000001c + 0x1d0),pcStack0000001c[4]),
-              iVar6 != 0)) &&
-             ((iVar3 = *(int *)(pcStack0000001c + 0x2e0), iVar3 == 0 ||
-              (iVar7 = _XAnimGetInfoIndex__YAIPBUXAnimTree_s__I_Z(iVar3,sVar2), iVar7 == 0)))) {
+          iVar4 = *(int *)(*(int *)(*(int *)(*in_r13 + 0x3a70) + 8) + (local_1c - 1) * 4);
+          if (((iVar4 != 0) &&
+              (iVar5 = _Com_GetClientDObj__YAPAUDObj__HW4LocalClientNum_t___Z
+                                 (*(undefined4 *)(iStack0000001c + 0x1d0),
+                                  *(undefined1 *)(iStack0000001c + 4)), iVar5 != 0)) &&
+             ((iVar3 = *(int *)(iStack0000001c + 0x2e0), iVar3 == 0 ||
+              (iVar6 = _XAnimGetInfoIndex__YAIPBUXAnimTree_s__I_Z(iVar3,sVar2), iVar6 == 0)))) {
             if (iVar3 != 0) {
               _XAnimFreeTree__YAXPAUXAnimTree_s__P6AXPAXH_Z_Z(iVar3,0xffffffff82b29f08);
             }
-            uVar8 = _XAnimCreateTree__YAPAUXAnimTree_s__PAUXAnim_s__P6APAXH_Z_Z
-                              (iVar5,0xffffffff823b89c8);
-            *(undefined4 *)(pcStack0000001c + 0x2e0) = uVar8;
+            uVar7 = _XAnimCreateTree__YAPAUXAnimTree_s__PAUXAnim_s__P6APAXH_Z_Z
+                              (iVar4,0xffffffff823b89c8);
+            *(undefined4 *)(iStack0000001c + 0x2e0) = uVar7;
             _DObjSetTree__YAXPAUDObj__PAUXAnimTree_s___Z
-                      (iVar6,*(undefined4 *)(pcStack0000001c + 0x2e0));
+                      (iVar5,*(undefined4 *)(iStack0000001c + 0x2e0));
             _XAnimSetCompleteGoalWeight__YAHPAUDObj__IMMMIIHH_Z
-                      (0x3ff0000000000000,0x3fc99999a0000000,0x3ff0000000000000,iVar6,sVar2);
+                      (0x3ff0000000000000,0x3fc99999a0000000,0x3ff0000000000000,iVar5,sVar2);
           }
         }
       }

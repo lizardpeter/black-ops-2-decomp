@@ -2372,10 +2372,60 @@ LAB_833da0d4:
 ; 833DA188  ?dequeue@?$bdQueue@V?$bdReference@VbdConnection@@@@@@QAAXXZ  (line unknown)
   833DA188  7D8802A6             mfspr r12,LR
   833DA18C  4BD4784D             bl 0x831219d8
+  833DA190  9421FF80             stwu r1,-0x80(r1)
+  833DA194  90610094             stw r3,0x94(r1)
+  833DA198  3D608229             lis r11,-0x7dd7
+  833DA19C  3BEB9528             subi r31,r11,0x6ad8
+  833DA1A0  3D40822E             lis r10,-0x7dd2
+  833DA1A4  3BCA2AD0             addi r30,r10,0x2ad0
+  833DA1A8  3D208229             lis r9,-0x7dd7
+  833DA1AC  3BA994C0             subi r29,r9,0x6b40
+  833DA1B0  3D008229             lis r8,-0x7dd7
+  833DA1B4  3B8894B0             subi r28,r8,0x6b50
+  833DA1B8  80610094             lwz r3,0x94(r1)
+  833DA1BC  48000E3D             bl 0x833daff8
+  833DA1C0  20E30000             subfic r7,r3,0x0
+  833DA1C4  7CC73910             subfe r6,r7,r7
+  833DA1C8  54C307FE             rlwinm r3,r6,0x0,0x1f,0x1f
+  833DA1CC  7F84E378             or r4,r28,r28
+  833DA1D0  7FA5EB78             or r5,r29,r29
+  833DA1D4  7FC6F378             or r6,r30,r30
+  833DA1D8  38E00014             li r7,0x14
+  833DA1DC  7FE8FB78             or r8,r31,r31
+  833DA1E0  4BE21491             bl 0x831fb670
+  833DA1E4  80610094             lwz r3,0x94(r1)
+  833DA1E8  48000DD9             bl 0x833dafc0
+  833DA1EC  38210080             addi r1,r1,0x80
+  833DA1F0  4BD47838             b 0x83121a28
 
 ; 833DA1F8  ?peek@?$bdQueue@V?$bdReference@VbdConnection@@@@@@QAAAAV?$bdReference@VbdConnection@@@@XZ  (line unknown)
   833DA1F8  7D8802A6             mfspr r12,LR
   833DA1FC  4BD477DD             bl 0x831219d8
+  833DA200  9421FF80             stwu r1,-0x80(r1)
+  833DA204  90610094             stw r3,0x94(r1)
+  833DA208  3D608229             lis r11,-0x7dd7
+  833DA20C  3BEB9588             subi r31,r11,0x6a78
+  833DA210  3D40822E             lis r10,-0x7dd2
+  833DA214  3BCA2B0C             addi r30,r10,0x2b0c
+  833DA218  3D208229             lis r9,-0x7dd7
+  833DA21C  3BA994C0             subi r29,r9,0x6b40
+  833DA220  3D008229             lis r8,-0x7dd7
+  833DA224  3B8894B0             subi r28,r8,0x6b50
+  833DA228  80610094             lwz r3,0x94(r1)
+  833DA22C  48000DCD             bl 0x833daff8
+  833DA230  20E30000             subfic r7,r3,0x0
+  833DA234  7CC73910             subfe r6,r7,r7
+  833DA238  54C307FE             rlwinm r3,r6,0x0,0x1f,0x1f
+  833DA23C  7F84E378             or r4,r28,r28
+  833DA240  7FA5EB78             or r5,r29,r29
+  833DA244  7FC6F378             or r6,r30,r30
+  833DA248  38E0001B             li r7,0x1b
+  833DA24C  7FE8FB78             or r8,r31,r31
+  833DA250  4BE21421             bl 0x831fb670
+  833DA254  80610094             lwz r3,0x94(r1)
+  833DA258  48000CC1             bl 0x833daf18
+  833DA25C  38210080             addi r1,r1,0x80
+  833DA260  4BD477C8             b 0x83121a28
 
 ; 833DA268  ?isEmpty@?$bdQueue@V?$bdReference@VbdConnection@@@@@@QBA_NXZ  (line unknown)
   833DA268  7D8802A6             mfspr r12,LR
@@ -2630,6 +2680,33 @@ LAB_833da594:
 ; 833DA5D0  ??A?$bdArray@V?$bdReference@VbdConnection@@@@@@QAAAAV?$bdReference@VbdConnection@@@@I@Z  (line unknown)
   833DA5D0  7D8802A6             mfspr r12,LR
   833DA5D4  4BD47405             bl 0x831219d8
+  833DA5D8  9421FF80             stwu r1,-0x80(r1)
+  833DA5DC  90610094             stw r3,0x94(r1)
+  833DA5E0  9081009C             stw r4,0x9c(r1)
+  833DA5E4  3D608214             lis r11,-0x7dec
+  833DA5E8  3BEB9704             subi r31,r11,0x68fc
+  833DA5EC  3D40822E             lis r10,-0x7dd2
+  833DA5F0  3BCA2B44             addi r30,r10,0x2b44
+  833DA5F4  3D208214             lis r9,-0x7dec
+  833DA5F8  3BA99694             subi r29,r9,0x696c
+  833DA5FC  3D008214             lis r8,-0x7dec
+  833DA600  3B889684             subi r28,r8,0x697c
+  833DA604  8081009C             lwz r4,0x9c(r1)
+  833DA608  80610094             lwz r3,0x94(r1)
+  833DA60C  48000B5D             bl 0x833db168
+  833DA610  7F84E378             or r4,r28,r28
+  833DA614  7FA5EB78             or r5,r29,r29
+  833DA618  7FC6F378             or r6,r30,r30
+  833DA61C  38E00068             li r7,0x68
+  833DA620  7FE8FB78             or r8,r31,r31
+  833DA624  4BE2104D             bl 0x831fb670
+  833DA628  80E1009C             lwz r7,0x9c(r1)
+  833DA62C  54E6103A             rlwinm r6,r7,0x2,0x0,0x1d
+  833DA630  80A10094             lwz r5,0x94(r1)
+  833DA634  80850000             lwz r4,0x0(r5)
+  833DA638  7C643214             add r3,r4,r6
+  833DA63C  38210080             addi r1,r1,0x80
+  833DA640  4BD473E8             b 0x83121a28
 
 ; 833DA648  ?getSize@?$bdArray@V?$bdReference@VbdConnection@@@@@@QBAIXZ  (line unknown)
   833DA648  90610014             stw r3,0x14(r1)
@@ -3253,7 +3330,7 @@ LAB_833daeec:
   833DAF0C  7D8803A6             mtspr LR,r12
   833DAF10  4E800020             blr
 
-; 833DAF18  getHead  (line unknown)
+; 833DAF18  ?getHead@?$bdLinkedList@V?$bdReference@VbdConnection@@@@@@QAAAAV?$bdReference@VbdConnection@@@@XZ  (line unknown)
   833DAF18  7D8802A6             mfspr r12,LR
   833DAF1C  9181FFF8             stw r12,-0x8(r1)
   833DAF20  9421FFA0             stwu r1,-0x60(r1)
@@ -3414,7 +3491,7 @@ LAB_833db0b0:
   833DB160  7D8803A6             mtspr LR,r12
   833DB164  4E800020             blr
 
-; 833DB168  rangeCheck  (line unknown)
+; 833DB168  ?rangeCheck@?$bdArray@V?$bdReference@VbdConnection@@@@@@QBA_NI@Z  (line unknown)
   833DB168  90610014             stw r3,0x14(r1)
   833DB16C  9081001C             stw r4,0x1c(r1)
   833DB170  81610014             lwz r11,0x14(r1)

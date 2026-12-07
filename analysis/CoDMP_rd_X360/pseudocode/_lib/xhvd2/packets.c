@@ -18,21 +18,93 @@ longlong PacketQueueLength(int *param_1)
 
 // 83079A40  PacketProcessorRetireContext  (line unknown)
 
-void PacketProcessorRetireContext(void)
+void PacketProcessorRetireContext(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  int iVar1;
+  undefined8 in_r0;
+  undefined4 *puVar2;
+  undefined4 *puVar3;
+  int *piVar4;
+  
+  puVar2 = (undefined4 *)__savegprlr_28();
+  if ((param_2 & 0xffffffff) == 0) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  puVar3 = (undefined4 *)param_2;
+  if (*(int *)*puVar3 == 0x103) {
+    *(int *)*puVar3 = 0;
+  }
+  *puVar3 = 0;
+  piVar4 = puVar2 + 2;
+  if ((param_2 & 0xffffffff) == (ulonglong)(uint)puVar2[2]) {
+    iVar1 = *piVar4;
+    if (iVar1 != 0) {
+      if (iVar1 == puVar2[3]) {
+        puVar2[3] = 0;
+      }
+      *piVar4 = *(int *)(iVar1 + 4);
+      *(undefined4 *)(iVar1 + 4) = 0;
+    }
+  }
+  else {
+    RtlRip(0,0,0xffffffff82220f88);
+  }
+  puVar3[1] = 0;
+  if (puVar2[1] == 0) {
+    *puVar2 = puVar3;
+  }
+  else {
+    *(undefined4 **)(puVar2[1] + 4) = puVar3;
+  }
+  puVar2[1] = puVar3;
+  __restgprlr_28(*piVar4);
+  return;
 }
 
 
 // 83079B00  PacketProcessorSubmit  (line unknown)
 
-void PacketProcessorSubmit(void)
+void PacketProcessorSubmit(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  undefined4 *puVar1;
+  undefined4 *puVar2;
+  undefined8 in_r0;
+  undefined4 *puVar3;
+  undefined8 uVar4;
+  
+  puVar3 = (undefined4 *)__savegprlr_28();
+  uVar4 = 0;
+  if ((param_2 & 0xffffffff) == 0) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  puVar1 = (undefined4 *)*puVar3;
+  if (puVar1 == (undefined4 *)0x0) {
+    uVar4 = 0xffffffff8007007a;
+  }
+  else {
+    if (puVar1 == (undefined4 *)puVar3[1]) {
+      puVar3[1] = 0;
+    }
+    *puVar3 = puVar1[1];
+    puVar1[1] = 0;
+    XMemSet(puVar1,0,8);
+    puVar2 = (undefined4 *)param_2;
+    puVar2[1] = 0;
+    *puVar2 = 0x103;
+    *puVar1 = puVar2;
+    puVar1[1] = 0;
+    if (puVar3[3] == 0) {
+      puVar3[2] = puVar1;
+    }
+    else {
+      *(undefined4 **)(puVar3[3] + 4) = puVar1;
+    }
+    puVar3[3] = puVar1;
+  }
+  __restgprlr_28(uVar4);
+  return;
 }
 
 
@@ -74,20 +146,115 @@ void PacketBufferDestroy(int *param_1)
 
 // 83079CA8  PacketProcessorCreate  (line unknown)
 
-void PacketProcessorCreate(void)
+void PacketProcessorCreate(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  undefined8 in_r0;
+  uint uVar1;
+  int *piVar2;
+  int iVar3;
+  int iVar4;
+  undefined8 uVar5;
+  
+  uVar1 = __savegprlr_27();
+  uVar5 = 0;
+  if ((param_2 & 0xffffffff) == 0) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  if (uVar1 < 2) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  piVar2 = (int *)XMemAlloc(0x14,0x618a8005);
+  if (piVar2 != (int *)0x0) {
+    iVar4 = uVar1 << 3;
+    iVar3 = XMemAlloc(iVar4,0x618a0003);
+    piVar2[4] = iVar3;
+    if (iVar3 != 0) {
+      for (; uVar1 != 0; uVar1 = uVar1 - 1) {
+        iVar4 = iVar4 + -8;
+        iVar3 = iVar4 + piVar2[4];
+        *(undefined4 *)(iVar3 + 4) = 0;
+        if (piVar2[1] == 0) {
+          *piVar2 = iVar3;
+        }
+        else {
+          *(int *)(piVar2[1] + 4) = iVar3;
+        }
+        piVar2[1] = iVar3;
+      }
+      goto LAB_83079d08;
+    }
+  }
+  uVar5 = 0xffffffff8007000e;
+  PacketProcessorDestroy(piVar2);
+  piVar2 = (int *)0x0;
+LAB_83079d08:
+  *(undefined4 *)param_2 = piVar2;
+  __restgprlr_27(uVar5);
+  return;
 }
 
 
 // 83079D88  PacketBufferCreate  (line unknown)
 
-void PacketBufferCreate(void)
+void PacketBufferCreate(undefined8 param_1,ulonglong param_2,ulonglong param_3,ulonglong param_4,
+                       ulonglong param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_24();
+  undefined8 in_r0;
+  ulonglong uVar1;
+  int *piVar2;
+  int iVar3;
+  undefined8 uVar4;
+  longlong lVar5;
+  ulonglong uVar6;
+  
+  uVar1 = __savegprlr_24();
+  uVar4 = 0;
+  if ((param_5 & 0xffffffff) == 0) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  if ((param_3 & 0xffffffff) == 0) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  if ((uVar1 & 0xffffffff) == 0) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  if ((uVar1 & 0xffffffff) <= (param_4 & 0xffffffff)) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  piVar2 = (int *)XMemAlloc(0xc,0x618a8006);
+  if (piVar2 != (int *)0x0) {
+    piVar2[2] = (int)param_2;
+    lVar5 = (longlong)(int)uVar1 * (longlong)(int)param_3;
+    iVar3 = XMemAlloc(lVar5,0x608a2002);
+    *piVar2 = iVar3;
+    iVar3 = XMemAlloc((longlong)(int)param_2 * (longlong)(int)param_3,0x618a0009);
+    piVar2[1] = iVar3;
+    if ((*piVar2 != 0) && (iVar3 != 0)) {
+      if ((param_3 & 0xffffffff) != 0) {
+        uVar6 = param_3;
+        do {
+          param_3 = param_3 - 1;
+          lVar5 = lVar5 - uVar1;
+          iVar3 = piVar2[2] * (int)param_3 + piVar2[1];
+          *(int *)(iVar3 + 0xc) = (int)uVar1 - (int)param_4;
+          *(int *)(iVar3 + 8) = *piVar2 + (int)lVar5 + (int)param_4;
+          uVar6 = uVar6 - 1;
+        } while (uVar6 != 0);
+      }
+      goto LAB_83079ea4;
+    }
+  }
+  uVar4 = 0xffffffff8007000e;
+  PacketBufferDestroy(piVar2);
+  piVar2 = (int *)0x0;
+LAB_83079ea4:
+  *(undefined4 *)param_5 = piVar2;
+  __restgprlr_24(uVar4);
+  return;
 }
 

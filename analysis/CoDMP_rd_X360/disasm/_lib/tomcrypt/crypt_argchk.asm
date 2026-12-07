@@ -3,3 +3,21 @@
 ; 8320F700  crypt_argchk  (line unknown)
   8320F700  7D8802A6             mfspr r12,LR
   8320F704  4BF122D5             bl 0x831219d8
+  8320F708  9421FF80             stwu r1,-0x80(r1)
+  8320F70C  90610094             stw r3,0x94(r1)
+  8320F710  9081009C             stw r4,0x9c(r1)
+  8320F714  90A100A4             stw r5,0xa4(r1)
+  8320F718  83E1009C             lwz r31,0x9c(r1)
+  8320F71C  83C100A4             lwz r30,0xa4(r1)
+  8320F720  83A10094             lwz r29,0x94(r1)
+  8320F724  3D60822A             lis r11,-0x7dd6
+  8320F728  3B8BE1AC             subi r28,r11,0x1e54
+  8320F72C  4BF1617D             bl 0x831258a8
+  8320F730  38630040             addi r3,r3,0x40
+  8320F734  7F84E378             or r4,r28,r28
+  8320F738  7FA5EB78             or r5,r29,r29
+  8320F73C  7FC6F378             or r6,r30,r30
+  8320F740  7FE7FB78             or r7,r31,r31
+  8320F744  4BF17B15             bl 0x83127258
+  8320F748  38210080             addi r1,r1,0x80
+  8320F74C  4BF122DC             b 0x83121a28

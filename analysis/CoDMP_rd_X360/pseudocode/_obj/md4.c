@@ -58,10 +58,11 @@ void * _MD4Update__YAXPAUMD4_CTX__PAEI_Z(uint param_1,void *param_2,uint param_3
 
 // 82AC86C0  ?MD4Final@@YAXQAEPAUMD4_CTX@@@Z  (line unknown)
 
-void _MD4Final__YAXQAEPAUMD4_CTX___Z(undefined4 param_1,void *param_2)
+void * _MD4Final__YAXQAEPAUMD4_CTX___Z(undefined4 param_1,void *param_2)
 
 {
   uint uVar1;
+  void *pvVar2;
   undefined4 uStack00000014;
   void *pvStack0000001c;
   undefined1 auStack_18 [8];
@@ -82,8 +83,8 @@ void _MD4Final__YAXQAEPAUMD4_CTX___Z(undefined4 param_1,void *param_2)
   _MD4Update__YAXPAUMD4_CTX__PAEI_Z(pvStack0000001c,0xffffffff834ce0c8,local_c);
   _MD4Update__YAXPAUMD4_CTX__PAEI_Z(pvStack0000001c,auStack_18,8);
   _Encode__YAXPAEPAKI_Z(uStack00000014,pvStack0000001c,0x10);
-                    /* WARNING: Subroutine does not return */
-  memset(pvStack0000001c,0,0x58);
+  pvVar2 = memset(pvStack0000001c,0,0x58);
+  return pvVar2;
 }
 
 

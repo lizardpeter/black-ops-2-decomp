@@ -2,11 +2,77 @@
 
 // 827298C0  ?ConvertQuatToInverseMat@@YAXPBUDObjAnimMat@@QATvec3_t@@@Z  (line unknown)
 
-void _ConvertQuatToInverseMat__YAXPBUDObjAnimMat__QATvec3_t___Z(void)
+void _ConvertQuatToInverseMat__YAXPBUDObjAnimMat__QATvec3_t___Z(undefined8 param_1,float *param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  float fVar1;
+  float fVar2;
+  float fVar3;
+  float fVar4;
+  float fVar5;
+  float fVar6;
+  float fVar7;
+  float fVar8;
+  float fVar9;
+  float fVar10;
+  float fVar11;
+  float fVar12;
+  float fVar13;
+  undefined8 in_r0;
+  float *pfVar14;
+  char cVar15;
+  
+  pfVar14 = (float *)__savegprlr_27();
+  if (((uint)*pfVar14 & 0x7f800000) != 0x7f800000) {
+    if (((uint)pfVar14[1] & 0x7f800000) != 0x7f800000) {
+      if (((uint)pfVar14[2] & 0x7f800000) != 0x7f800000) {
+        if (((uint)pfVar14[3] & 0x7f800000) != 0x7f800000) goto LAB_82729974;
+      }
+    }
+  }
+  cVar15 = Assert_MyHandler(0xffffffff820071fc,0x75e,0,0xffffffff8200a028,0xffffffff8225c6da);
+  if (cVar15 == '\0') {
+    trapWord(0x1f,in_r0,0x16);
+  }
+LAB_82729974:
+  if (((uint)pfVar14[7] & 0x7f800000) == 0x7f800000) {
+    cVar15 = Assert_MyHandler(0xffffffff820071fc,0x75f,0,0xffffffff8200a008,0xffffffff8225c6da);
+    if (cVar15 == '\0') {
+      trapWord(0x1f,in_r0,0x16);
+    }
+  }
+  fVar1 = pfVar14[2];
+  fVar2 = pfVar14[7];
+  fVar3 = pfVar14[1];
+  fVar7 = fVar3 * fVar2;
+  fVar8 = *pfVar14 * fVar2;
+  fVar4 = pfVar14[3];
+  fVar5 = fVar1 * fVar1 * fVar2;
+  fVar6 = *pfVar14 * fVar8;
+  fVar2 = fVar4 * fVar1 * fVar2;
+  fVar12 = fVar4 * fVar7 + fVar1 * fVar8;
+  param_2[2] = fVar12;
+  fVar11 = fVar1 * fVar7 - fVar4 * fVar8;
+  param_2[5] = fVar11;
+  fVar10 = fVar3 * fVar8 - fVar2;
+  param_2[1] = fVar10;
+  fVar2 = fVar2 + fVar3 * fVar8;
+  param_2[3] = fVar2;
+  fVar13 = fVar1 * fVar8 - fVar4 * fVar7;
+  param_2[6] = fVar13;
+  fVar9 = 1.0 - (fVar5 + fVar3 * fVar7);
+  *param_2 = fVar9;
+  fVar5 = 1.0 - (fVar5 + fVar6);
+  param_2[4] = fVar5;
+  fVar4 = fVar1 * fVar7 + fVar4 * fVar8;
+  param_2[7] = fVar4;
+  fVar1 = 1.0 - (fVar3 * fVar7 + fVar6);
+  param_2[8] = fVar1;
+  param_2[9] = -(fVar13 * pfVar14[6] + fVar2 * pfVar14[5] + pfVar14[4] * fVar9);
+  param_2[10] = -(fVar4 * pfVar14[6] + fVar5 * pfVar14[5] + pfVar14[4] * fVar10);
+  param_2[0xb] = -(fVar1 * pfVar14[6] + fVar11 * pfVar14[5] + pfVar14[4] * fVar12);
+  __restgprlr_27();
+  return;
 }
 
 
@@ -30,12 +96,9 @@ undefined1 _XModelBad__YAHPBUXModel___Z(undefined4 *param_1)
 }
 
 
-// 82729B30  TRACK_xmodel  (line unknown)
+// 82729B30  ?TRACK_xmodel@@YAXXZ  (line unknown)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* void __cdecl TRACK_xmodel(void) */
-
-void TRACK_xmodel(void)
+void _TRACK_xmodel__YAXXZ(void)
 
 {
   return;
@@ -121,43 +184,534 @@ void XModelRenderString(vec3_t *param_1,char *param_2)
 
 // 82729BA8  ?XSurfaceGetArea@@YAMPBUXSurface@@HPAG@Z  (line unknown)
 
-void _XSurfaceGetArea__YAMPBUXSurface__HPAG_Z(void)
+void _XSurfaceGetArea__YAMPBUXSurface__HPAG_Z(undefined8 param_1,longlong param_2,longlong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  ushort uVar1;
+  float fVar2;
+  float fVar3;
+  float fVar4;
+  float fVar5;
+  ushort *puVar6;
+  int iVar7;
+  int iVar8;
+  float *pfVar9;
+  short *psVar10;
+  short *psVar11;
+  int iVar12;
+  double dVar13;
+  float local_a8;
+  float local_a4;
+  float local_a0;
+  float local_98;
+  float local_94;
+  float local_90;
+  float local_88;
+  float local_84;
+  float local_80;
+  longlong local_78;
+  longlong local_70;
+  longlong local_68;
+  longlong local_60;
+  longlong local_58;
+  longlong local_50;
+  longlong local_48;
+  longlong local_40;
+  longlong local_38;
+  
+  pfVar9 = (float *)__savegprlr_29();
+  dVar13 = 0.0;
+  if ((int)param_2 != 0) {
+    param_3 = param_3 + 4;
+    do {
+      param_2 = param_2 + -1;
+      puVar6 = (ushort *)param_3;
+      uVar1 = puVar6[-2];
+      if ((*(ushort *)((int)pfVar9 + 0x12) & 3) == 1) {
+        fVar3 = pfVar9[0xc];
+        fVar2 = pfVar9[3];
+        local_a8 = *pfVar9;
+        local_a0 = pfVar9[2];
+        local_a4 = pfVar9[1];
+        psVar11 = (short *)((uint)uVar1 * 0x18 + (int)fVar3);
+        psVar10 = (short *)((uint)puVar6[-1] * 0x18 + (int)fVar3);
+        local_48 = (longlong)*psVar11;
+        local_60 = (longlong)*psVar10;
+        local_68 = (longlong)psVar10[1];
+        local_58 = (longlong)psVar10[2];
+        local_38 = (longlong)psVar11[1];
+        local_50 = (longlong)psVar11[2];
+        local_78 = (longlong)*(short *)((uint)*puVar6 * 0x18 + (int)fVar3);
+        iVar12 = (uint)*puVar6 * 0x18 + (int)fVar3;
+        local_70 = (longlong)*(short *)(iVar12 + 4);
+        local_40 = (longlong)*(short *)(iVar12 + 2);
+        fVar4 = (float)local_50 * fVar2 + local_a0;
+        fVar5 = (float)local_48 * fVar2 + local_a8;
+        fVar3 = (float)local_38 * fVar2 + local_a4;
+        local_94 = (float)local_68 * fVar2 + local_a4;
+        local_98 = (float)local_60 * fVar2 + local_a8;
+        local_a8 = (float)local_78 * fVar2 + local_a8;
+        local_90 = (float)local_58 * fVar2 + local_a0;
+        local_a0 = (float)local_70 * fVar2 + local_a0;
+        local_a4 = (float)local_40 * fVar2 + local_a4;
+      }
+      else {
+        fVar2 = pfVar9[0xc];
+        iVar12 = (uint)uVar1 * 0x20 + (int)fVar2;
+        iVar7 = (uint)puVar6[-1] * 0x20 + (int)fVar2;
+        iVar8 = (uint)*puVar6 * 0x20 + (int)fVar2;
+        fVar5 = *(float *)((uint)uVar1 * 0x20 + (int)fVar2);
+        local_98 = *(float *)((uint)puVar6[-1] * 0x20 + (int)fVar2);
+        fVar3 = *(float *)(iVar12 + 4);
+        fVar4 = *(float *)(iVar12 + 8);
+        local_a8 = *(float *)((uint)*puVar6 * 0x20 + (int)fVar2);
+        local_94 = *(float *)(iVar7 + 4);
+        local_a4 = *(float *)(iVar8 + 4);
+        local_90 = *(float *)(iVar7 + 8);
+        local_a0 = *(float *)(iVar8 + 8);
+      }
+      local_98 = local_98 - fVar5;
+      local_94 = local_94 - fVar3;
+      local_90 = local_90 - fVar4;
+      local_a8 = local_a8 - fVar5;
+      local_a4 = local_a4 - fVar3;
+      local_a0 = local_a0 - fVar4;
+      _Vec3Cross__YAXABTvec3_t__0AAT1__Z(&local_98,&local_a8,&local_88);
+      param_3 = param_3 + 6;
+      dVar13 = (double)(float)((double)SQRT(local_88 * local_88 +
+                                            local_80 * local_80 + local_84 * local_84) + dVar13);
+    } while ((int)param_2 != 0);
+  }
+  __restgprlr_29(dVar13);
+  return;
 }
 
 
-// 82729E58  XSurfaceGetVertDensity  (line unknown)
+// 82729E58  ?XSurfaceGetVertDensity@@YAXPBUXModel@@PAUDObj@@PAHPAMH@Z  (line unknown)
 
-/* void __cdecl XSurfaceGetVertDensity(struct XModel const *,struct DObj *,int *,float *,int) */
-
-void XSurfaceGetVertDensity(XModel *param_1,DObj *param_2,int *param_3,float *param_4,int param_5)
+void _XSurfaceGetVertDensity__YAXPBUXModel__PAUDObj__PAHPAMH_Z
+               (undefined8 param_1,ulonglong param_2,int *param_3,float *param_4,int param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_19(param_1,param_2,param_3,param_4,param_5);
+  ushort uVar1;
+  int iVar3;
+  longlong lVar2;
+  int iVar4;
+  uint uVar5;
+  int iVar6;
+  int iVar7;
+  int iVar8;
+  int iVar9;
+  int iVar10;
+  int iVar11;
+  double dVar12;
+  double dVar13;
+  int local_a0 [4];
+  uint auStack_90 [36];
+  
+  iVar3 = __savegprlr_19();
+  lVar2 = _XModelGetSurfaces__YAHPBUXModel__PAPAUXSurface__H_Z
+                    (iVar3,local_a0,*(undefined2 *)(iVar3 + 0xc6));
+  if ((param_2 & 0xffffffff) != 0) {
+    _DObjGetHidePartBits__YAXPBUDObj__QAI_Z(param_2,auStack_90);
+  }
+  iVar8 = 0;
+  *param_3 = 0;
+  dVar13 = 0.0;
+  if (0 < (int)lVar2) {
+    iVar7 = 0;
+    do {
+      iVar11 = iVar7 + local_a0[0];
+      iVar4 = _XSurfaceGetVertListCount__YAHPAUXSurface___Z(iVar11);
+      if (0 < iVar4) {
+        iVar10 = 0;
+        iVar9 = iVar8 * 0x24;
+        iVar8 = iVar4 + iVar8;
+        do {
+          if (((param_2 & 0xffffffff) == 0) ||
+             (uVar5 = *(int *)(*(int *)(iVar3 + 0x98) + iVar9 + 0x18) + param_5,
+             (0x80000000U >> (uVar5 & 0x1f) & auStack_90[(int)uVar5 >> 5]) == 0)) {
+            iVar6 = *(int *)(iVar11 + 0x54) + iVar10;
+            uVar1 = *(ushort *)(iVar6 + 6);
+            *param_3 = *param_3 + (uint)uVar1;
+            dVar12 = (double)_XSurfaceGetArea__YAMPBUXSurface__HPAG_Z
+                                       (iVar11,uVar1,
+                                        (ulonglong)*(ushort *)(iVar6 + 4) * 6 +
+                                        (ulonglong)*(uint *)(iVar11 + 0x1c));
+            dVar13 = (double)(float)(dVar12 + dVar13);
+          }
+          iVar4 = iVar4 + -1;
+          iVar10 = iVar10 + 0xc;
+          iVar9 = iVar9 + 0x24;
+        } while (iVar4 != 0);
+      }
+      lVar2 = lVar2 + -1;
+      iVar7 = iVar7 + 0x90;
+    } while (lVar2 != 0);
+  }
+  *param_4 = (float)(dVar13 * 0.5);
+  __restgprlr_19();
+  return;
 }
 
 
 // 82729FB0  ?XModelRenderBulletMesh@@YAHPBUXModel@@ABTvec3_t@@PBT2@1PAUDObj@@PAUDObjAnimMat@@_NPAMH@Z  (line unknown)
+// global DAT_82d8d150 82d8d150 HighGlobal float (4)
 
-void _XModelRenderBulletMesh__YAHPBUXModel__ABTvec3_t__PBT2_1PAUDObj__PAUDObjAnimMat___NPAMH_Z(void)
+void _XModelRenderBulletMesh__YAHPBUXModel__ABTvec3_t__PBT2_1PAUDObj__PAUDObjAnimMat___NPAMH_Z
+               (undefined8 param_1,float *param_2,undefined4 *param_3,undefined8 param_4,
+               ulonglong param_5,longlong param_6,undefined8 param_7,ulonglong param_8)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_14();
+  uint uVar1;
+  int iVar2;
+  int iVar5;
+  longlong lVar3;
+  longlong lVar4;
+  int iVar6;
+  undefined4 *puVar7;
+  uint uVar8;
+  ulonglong uVar9;
+  longlong lVar10;
+  longlong lVar11;
+  int iVar12;
+  int iVar14;
+  ulonglong uVar13;
+  longlong lVar15;
+  longlong lVar16;
+  double dVar17;
+  double dVar18;
+  int in_stack_00000054;
+  int local_1c0 [4];
+  float local_1b0;
+  float local_1ac;
+  float local_1a8;
+  undefined4 local_1a4;
+  undefined8 local_1a0;
+  uint local_198 [2];
+  undefined4 local_190;
+  undefined4 local_18c;
+  undefined4 local_188;
+  undefined4 local_184;
+  undefined4 local_180;
+  undefined4 local_17c;
+  undefined4 local_178;
+  undefined4 local_174;
+  undefined4 local_170;
+  float local_16c;
+  float local_168;
+  float local_164;
+  undefined4 auStack_160 [9];
+  float local_13c;
+  float local_138;
+  float local_134;
+  undefined1 auStack_130 [36];
+  undefined4 local_10c;
+  undefined4 local_108;
+  undefined4 local_104;
+  uint auStack_100 [8];
+  undefined1 auStack_e0 [224];
+  
+  iVar5 = __savegprlr_14();
+  if ((param_5 & 0xffffffff) != 0) {
+    _DObjGetHidePartBits__YAXPBUDObj__QAI_Z(param_5,auStack_100);
+  }
+  dVar18 = 0.0;
+  local_1a0 = (ulonglong)local_1a0._4_4_;
+  lVar3 = _XModelGetSurfaces__YAHPBUXModel__PAPAUXSurface__H_Z
+                    (iVar5,local_198,*(undefined2 *)(iVar5 + 0xc6));
+  _XSurfaceGetVertDensity__YAXPBUXModel__PAUDObj__PAHPAMH_Z
+            (iVar5,param_5,local_1c0,&local_1a0,in_stack_00000054);
+  iVar6 = local_1c0[0];
+  local_1b0 = (float)dVar18;
+  local_1a8 = (float)dVar18;
+  local_1ac = 0.5;
+  local_1a4 = 0x3f000000;
+  dVar17 = (double)(local_1a0._0_4_ / (float)(longlong)local_1c0[0]);
+  if ((double)DAT_82d8d150 <= dVar17) {
+    if ((double)(float)((double)DAT_82d8d150 * 2.0) <= dVar17) goto LAB_8272a0a8;
+    local_1ac = 0.5;
+  }
+  else {
+    local_1ac = (float)dVar18;
+  }
+  local_1b0 = 0.5;
+LAB_8272a0a8:
+  iVar12 = 0;
+  local_1a0 = (longlong)local_1c0[0];
+  lVar4 = _XModelGetBasePose__YAPBUDObjAnimMat__PBUXModel___Z(iVar5);
+  if ((int)lVar3 < 1) {
+    *(float *)param_8 = (float)dVar17;
+    __restgprlr_14(iVar6);
+    return;
+  }
+  lVar11 = 0;
+  uVar13 = param_8;
+  do {
+    uVar9 = (ulonglong)local_198[0];
+    iVar6 = _XSurfaceGetVertListCount__YAHPAUXSurface___Z(lVar11 + uVar9);
+    lVar15 = 0;
+    if (0 < iVar6) {
+      iVar14 = iVar12 * 0x24;
+      do {
+        if ((param_5 & 0xffffffff) == 0) {
+          local_190 = *param_3;
+          puVar7 = &local_190;
+          local_18c = param_3[1];
+          local_188 = param_3[2];
+          local_184 = param_3[3];
+          local_180 = param_3[4];
+          local_17c = param_3[5];
+          local_178 = param_3[6];
+          local_174 = param_3[7];
+          local_170 = param_3[8];
+          local_16c = *param_2;
+          local_168 = param_2[1];
+          local_164 = param_2[2];
+LAB_8272a21c:
+          _XSurfaceRenderVertList__YAHPBUXSurface__HPBTvec3_t__ABT2_ABTvec4_t___N_Z
+                    (lVar11 + uVar9,lVar15,puVar7,param_4,&local_1b0,param_7);
+        }
+        else {
+          uVar1 = *(uint *)(*(int *)(iVar5 + 0x98) + iVar14 + 0x18);
+          uVar8 = uVar1 + in_stack_00000054;
+          if ((0x80000000U >> (uVar8 & 0x1f) & auStack_100[(int)uVar8 >> 5]) == 0) {
+            lVar10 = ((ulonglong)uVar1 & 0x7ffffff) * 0x20;
+            lVar16 = lVar10 + param_6;
+            _ConvertQuatToInverseMat__YAXPBUDObjAnimMat__QATvec3_t___Z(lVar10 + lVar4,auStack_e0);
+            _ConvertQuatToMat__YAXPBUDObjAnimMat__QATvec3_t___Z(lVar16,auStack_130);
+            iVar2 = (int)lVar16;
+            local_10c = *(undefined4 *)(iVar2 + 0x10);
+            local_108 = *(undefined4 *)(iVar2 + 0x14);
+            local_104 = *(undefined4 *)(iVar2 + 0x18);
+            _MatrixMultiply43__YAXQBTvec3_t__0QAT1__Z(auStack_e0,auStack_130,auStack_160);
+            puVar7 = auStack_160;
+            local_13c = local_13c + *param_2;
+            local_138 = param_2[1] + local_138;
+            local_134 = param_2[2] + local_134;
+            goto LAB_8272a21c;
+          }
+        }
+        lVar15 = lVar15 + 1;
+        iVar14 = iVar14 + 0x24;
+      } while ((int)lVar15 < iVar6);
+      uVar13 = param_8 & 0xffffffff;
+      iVar12 = iVar6 + iVar12;
+    }
+    lVar3 = lVar3 + -1;
+    lVar11 = lVar11 + 0x90;
+    if (lVar3 == 0) {
+      *(float *)uVar13 = (float)dVar17;
+      __restgprlr_14(local_1c0[0]);
+      return;
+    }
+  } while( true );
 }
 
 
 // 8272A288  ?XModelTraceLineAnimated@@YAHPBUDObj@@IHPAUtrace_t@@PBUDObjAnimMat@@AATvec3_t@@3H@Z  (line unknown)
 
-void _XModelTraceLineAnimated__YAHPBUDObj__IHPAUtrace_t__PBUDObjAnimMat__AATvec3_t__3H_Z(void)
+void _XModelTraceLineAnimated__YAHPBUDObj__IHPAUtrace_t__PBUDObjAnimMat__AATvec3_t__3H_Z
+               (undefined8 param_1,ulonglong param_2,int param_3,undefined8 param_4,int param_5,
+               float *param_6,float *param_7,uint param_8)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_14();
+  int iVar1;
+  undefined4 *puVar2;
+  undefined8 in_r0;
+  int iVar5;
+  int iVar6;
+  ulonglong uVar3;
+  int iVar7;
+  undefined8 uVar4;
+  char cVar9;
+  int iVar8;
+  uint uVar10;
+  ulonglong uVar11;
+  int iVar12;
+  ulonglong uVar13;
+  int iVar14;
+  longlong lVar15;
+  int iVar16;
+  float *pfVar17;
+  bool bVar18;
+  uint local_1d0;
+  undefined4 local_1cc;
+  uint local_1c8;
+  uint local_1c4;
+  undefined4 local_1c0;
+  undefined4 local_1bc;
+  undefined4 local_1b8;
+  float local_1b4;
+  float local_1b0;
+  float fStack_1ac;
+  float fStack_1a8;
+  undefined4 uStack_1a4;
+  float local_1a0;
+  float fStack_19c;
+  float fStack_198;
+  undefined4 uStack_194;
+  undefined4 local_190;
+  undefined4 uStack_18c;
+  undefined4 uStack_188;
+  undefined4 uStack_184;
+  float local_180;
+  float local_17c;
+  float local_178;
+  float local_170;
+  float local_16c;
+  float local_168;
+  float local_160;
+  float local_15c;
+  float local_158;
+  undefined1 auStack_150 [36];
+  float local_12c;
+  float local_128;
+  float local_124;
+  undefined1 auStack_120 [36];
+  float local_fc;
+  float local_f8;
+  float local_f4;
+  uint auStack_f0 [8];
+  undefined1 auStack_d0 [208];
+  
+  iVar5 = __savegprlr_14();
+  PIXBeginNamedEvent_Copy_NoVarArgs(0xffffffffffffffff,0xffffffff820eef5c);
+  _PROFC_BeginEntry__YAXXZ();
+  local_1b0 = 0.0;
+  fStack_1ac = 0.0;
+  fStack_1a8 = 0.0;
+  uStack_1a4 = 0;
+  local_1a0 = 0.0;
+  fStack_19c = 0.0;
+  fStack_198 = 0.0;
+  uStack_194 = 0;
+  local_190 = 0;
+  uStack_18c = 0;
+  uStack_188 = 0;
+  uStack_184 = 0;
+  iVar1 = *(int *)(*(int *)(iVar5 + 0x78) + (int)((param_2 & 0xffffffff) << 2));
+  if (0x7fff < *(ushort *)(iVar1 + 0xc6)) {
+    _PROFC_EndEntry__YAXXZ();
+    PIXEndNamedEvent();
+    __restgprlr_14(0xffffffffffffffff);
+    return;
+  }
+  local_1cc = 0xffffffff;
+  iVar6 = _XModelGetBasePose__YAPBUDObjAnimMat__PBUXModel___Z(iVar1);
+  _DObjGetHidePartBits__YAXPBUDObj__QAI_Z(iVar5,auStack_f0);
+  puVar2 = (undefined4 *)param_4;
+  local_1b4 = (float)puVar2[4];
+  iVar5 = 0;
+  uVar3 = _XModelGetSurfaces__YAHPBUXModel__PAPAUXSurface__H_Z
+                    (iVar1,&local_1c8,*(undefined2 *)(iVar1 + 0xc6));
+  local_1c4 = (uint)uVar3;
+  uVar13 = 0;
+  if ((uVar3 & 0xffffffff) != 0) {
+    local_1d0 = 0;
+    do {
+      uVar11 = (ulonglong)local_1c8;
+      iVar7 = _XSurfaceGetVertListCount__YAHPAUXSurface___Z(local_1d0 + uVar11);
+      lVar15 = 0;
+      if (0 < iVar7) {
+        iVar14 = iVar5 * 0x24;
+        do {
+          if (*(int *)(iVar1 + 0x9c) <= iVar5) {
+            uVar4 = _va__YAPADPBDZZ(0xffffffff820eef24,iVar5,*(int *)(iVar1 + 0x9c),uVar13,lVar15);
+            cVar9 = Assert_MyHandler(0xffffffff820eeec0,0x33c,0,0xffffffff820eef34,
+                                     0xffffffff82002960,uVar4);
+            if (cVar9 == '\0') {
+              trapWord(0x1f,in_r0,0x16);
+            }
+          }
+          iVar16 = iVar14 + *(int *)(iVar1 + 0x98);
+          if ((*(uint *)(iVar16 + 0x1c) & param_8) != 0) {
+            uVar10 = *(int *)(iVar16 + 0x18) + param_3;
+            if ((0x80000000U >> (uVar10 & 0x1f) & auStack_f0[(int)uVar10 >> 5]) == 0) {
+              iVar12 = *(int *)(iVar16 + 0x18) * 0x20;
+              pfVar17 = (float *)(iVar12 + param_5);
+              iVar8 = iVar12 + iVar6;
+              if (((((*pfVar17 == *(float *)(iVar12 + iVar6)) &&
+                    (pfVar17[1] == *(float *)(iVar8 + 4))) && (pfVar17[2] == *(float *)(iVar8 + 8)))
+                  && ((pfVar17[3] == *(float *)(iVar8 + 0xc) &&
+                      (pfVar17[4] == *(float *)(iVar8 + 0x10))))) &&
+                 ((pfVar17[5] == *(float *)(iVar8 + 0x14) &&
+                  (pfVar17[6] == *(float *)(iVar8 + 0x18))))) {
+                local_1b0 = *param_6;
+                bVar18 = false;
+                fStack_1ac = param_6[1];
+                fStack_1a8 = param_6[2];
+                local_1a0 = *param_7;
+                fStack_19c = param_7[1];
+                fStack_198 = param_7[2];
+              }
+              else {
+                _ConvertQuatToInverseMat__YAXPBUDObjAnimMat__QATvec3_t___Z(iVar8,auStack_d0);
+                _ConvertQuatToMat__YAXPBUDObjAnimMat__QATvec3_t___Z(pfVar17,auStack_120);
+                local_fc = pfVar17[4];
+                local_f8 = pfVar17[5];
+                local_f4 = pfVar17[6];
+                _MatrixMultiply43__YAXQBTvec3_t__0QAT1__Z(auStack_d0,auStack_120,auStack_150);
+                local_170 = *param_6 - local_12c;
+                local_16c = param_6[1] - local_128;
+                local_168 = param_6[2] - local_124;
+                local_160 = *param_7 - local_12c;
+                local_15c = param_7[1] - local_128;
+                local_158 = param_7[2] - local_124;
+                _MatrixTransposeTransformVector__YAXABTvec3_t__QBT1_AAT1__Z
+                          (&local_170,auStack_150,&local_1b0);
+                _MatrixTransposeTransformVector__YAXABTvec3_t__QBT1_AAT1__Z
+                          (&local_160,auStack_150,&local_1a0);
+                bVar18 = true;
+              }
+              _CM_CalcTraceExtents__YAXPAUTraceExtents___Z(&local_1b0);
+              iVar8 = _intersect_extents_aabb__YAHPBUTraceExtents__ABTvec3_t__1M_Z
+                                ((double)(float)puVar2[4],&local_1b0,iVar16,iVar16 + 0xc);
+              if (iVar8 != 0) {
+                local_180 = local_1a0 - local_1b0;
+                local_17c = fStack_19c - fStack_1ac;
+                local_178 = fStack_198 - fStack_1a8;
+                _XSurfaceTraceLine__YAXPAUXSurface__IAATvec3_t__1PAUxtrace_t___Z
+                          (local_1d0 + uVar11,lVar15,&local_1b0,&local_180,&local_1c0);
+                if ((float)puVar2[4] != local_1b4) {
+                  local_1cc = *(undefined4 *)(iVar16 + 0x18);
+                  puVar2[4] = local_1b4;
+                  if (bVar18) {
+                    _MatrixTransformVector__YAXABTvec3_t__QBT1_AAT1__Z
+                              (&local_1c0,auStack_150,param_4);
+                  }
+                  else {
+                    *puVar2 = local_1c0;
+                    puVar2[1] = local_1bc;
+                    puVar2[2] = local_1b8;
+                  }
+                  *(undefined1 *)((int)puVar2 + 0x2b) = 0;
+                  *(undefined1 *)((int)puVar2 + 0x2a) = 0;
+                  puVar2[5] = *(undefined4 *)(iVar16 + 0x20);
+                  puVar2[6] = *(undefined4 *)(iVar16 + 0x1c);
+                }
+              }
+            }
+          }
+          lVar15 = lVar15 + 1;
+          iVar5 = iVar5 + 1;
+          iVar14 = iVar14 + 0x24;
+        } while ((int)lVar15 < iVar7);
+        uVar3 = (ulonglong)local_1c4;
+      }
+      uVar13 = uVar13 + 1;
+      local_1d0 = local_1d0 + 0x90;
+    } while ((uVar13 & 0xffffffff) < (uVar3 & 0xffffffff));
+  }
+  if ((iVar5 != *(int *)(iVar1 + 0x9c)) &&
+     (cVar9 = Assert_MyHandler(0xffffffff820eeec0,0x37b,0,0xffffffff820eeee0,0xffffffff820eef0c,
+                               iVar5), cVar9 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  _PROFC_EndEntry__YAXXZ();
+  PIXEndNamedEvent();
+  __restgprlr_14(local_1cc);
+  return;
 }
 
 
@@ -242,22 +796,73 @@ void _XModelTraceLineAnimatedPartBits__YAXPBUDObj__IHHQAH_Z
 // 8272A8D8  ?XSurfaceVisitTrianglesInAabb_ConvertAabb@@YAXPBUXSurfaceCollisionTree@@ABTvec3_t@@1QAH2@Z  (line unknown)
 
 void _XSurfaceVisitTrianglesInAabb_ConvertAabb__YAXPBUXSurfaceCollisionTree__ABTvec3_t__1QAH2_Z
-               (void)
+               (undefined8 param_1,float *param_2,float *param_3,undefined4 *param_4,
+               undefined4 *param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
+  float *pfVar1;
+  double dVar2;
+  double dVar3;
+  double dVar4;
+  double dVar5;
+  double dVar6;
+  double dVar7;
+  double dVar8;
+  double dVar9;
+  double dVar10;
+  double dVar11;
+  double dVar12;
+  double dVar13;
+  double dVar14;
+  double dVar15;
+  double dVar16;
+  undefined8 uVar17;
+  undefined8 uVar18;
+  
   __savegprlr_28();
+  pfVar1 = (float *)__savefpr_24();
+  dVar9 = (double)(float)((double)*param_2 + (double)*pfVar1);
+  dVar3 = (double)(param_2[1] + pfVar1[1]);
+  dVar2 = (double)(param_2[2] + pfVar1[2]);
+  dVar6 = (double)pfVar1[3];
+  dVar10 = (double)(param_3[1] + pfVar1[1]);
+  dVar8 = (double)(param_3[2] + pfVar1[2]);
+  dVar7 = (double)pfVar1[4];
+  dVar5 = (double)pfVar1[5];
+  dVar4 = (double)(float)(dVar6 * dVar9);
+  uVar18 = 0x412e848000000000;
+  uVar17 = 0xc12e848000000000;
+  dVar13 = (double)(float)(dVar6 * (double)(float)((double)*param_3 + (double)*pfVar1));
+  dVar16 = 0.5;
+  dVar15 = (double)(float)(dVar7 * dVar3);
+  dVar14 = (double)(float)(dVar5 * dVar2);
+  dVar12 = (double)(float)(dVar7 * dVar10);
+  dVar11 = (double)(float)(dVar5 * dVar8);
+  dVar2 = (double)_ClampFloat__YAMMMM_Z
+                            ((double)(float)(dVar4 - 0.5),0xc12e848000000000,0x412e848000000000,
+                             dVar2,(double)*param_3,dVar3,dVar4,dVar5,dVar6,dVar7,dVar8,dVar9,dVar10
+                            );
+  *param_4 = (int)(longlong)dVar2;
+  dVar2 = (double)_ClampFloat__YAMMMM_Z((double)(float)(dVar15 - dVar16),uVar17,uVar18);
+  param_4[1] = (int)(longlong)dVar2;
+  dVar2 = (double)_ClampFloat__YAMMMM_Z((double)(float)(dVar14 - dVar16),uVar17,uVar18);
+  param_4[2] = (int)(longlong)dVar2;
+  dVar2 = (double)_ClampFloat__YAMMMM_Z((double)(float)(dVar13 + dVar16),uVar17,uVar18);
+  *param_5 = (int)(longlong)dVar2;
+  dVar2 = (double)_ClampFloat__YAMMMM_Z((double)(float)(dVar12 + dVar16),uVar17,uVar18);
+  param_5[1] = (int)(longlong)dVar2;
+  dVar2 = (double)_ClampFloat__YAMMMM_Z((double)(float)(dVar11 + dVar16),uVar17,uVar18);
+  param_5[2] = (int)(longlong)dVar2;
+  __restfpr_24();
+  __restgprlr_28();
+  return;
 }
 
 
-// 8272AA18  XSurfaceVisitTrianglesInAabb_UnConvertAabb  (line unknown)
+// 8272AA18  ?XSurfaceVisitTrianglesInAabb_UnConvertAabb@@YAXPBUXSurfaceCollisionTree@@QBG1AATvec3_t@@2@Z  (line unknown)
 
-/* void __cdecl XSurfaceVisitTrianglesInAabb_UnConvertAabb(struct XSurfaceCollisionTree const
-   *,unsigned short const * const,unsigned short const * const,union vec3_t &,union vec3_t &) */
-
-void XSurfaceVisitTrianglesInAabb_UnConvertAabb
-               (XSurfaceCollisionTree *param_1,ushort *param_2,ushort *param_3,vec3_t *param_4,
-               vec3_t *param_5)
+void _XSurfaceVisitTrianglesInAabb_UnConvertAabb__YAXPBUXSurfaceCollisionTree__QBG1AATvec3_t__2_Z
+               (float *param_1,ushort *param_2,ushort *param_3,float *param_4,float *param_5)
 
 {
   float fVar1;
@@ -271,31 +876,53 @@ void XSurfaceVisitTrianglesInAabb_UnConvertAabb
   
   uVar4 = param_2[1];
   uVar5 = param_2[2];
-  fVar1 = *(float *)(param_1 + 0xc);
+  fVar1 = param_1[3];
   uVar6 = *param_3;
   uVar7 = param_3[1];
   uVar8 = param_3[2];
-  fVar2 = *(float *)(param_1 + 0x10);
-  fVar3 = *(float *)(param_1 + 0x14);
-  *(float *)param_4 = (float)*param_2 * (1.0 / fVar1) - *(float *)param_1;
-  *(float *)(param_4 + 4) = (float)uVar4 * (1.0 / fVar2) - *(float *)(param_1 + 4);
-  *(float *)(param_4 + 8) = (float)uVar5 * (1.0 / fVar3) - *(float *)(param_1 + 8);
-  *(float *)param_5 = (float)uVar6 * (1.0 / fVar1) - *(float *)param_1;
-  *(float *)(param_5 + 4) = (float)uVar7 * (1.0 / fVar2) - *(float *)(param_1 + 4);
-  *(float *)(param_5 + 8) = (float)uVar8 * (1.0 / fVar3) - *(float *)(param_1 + 8);
+  fVar2 = param_1[4];
+  fVar3 = param_1[5];
+  *param_4 = (float)*param_2 * (1.0 / fVar1) - *param_1;
+  param_4[1] = (float)uVar4 * (1.0 / fVar2) - param_1[1];
+  param_4[2] = (float)uVar5 * (1.0 / fVar3) - param_1[2];
+  *param_5 = (float)uVar6 * (1.0 / fVar1) - *param_1;
+  param_5[1] = (float)uVar7 * (1.0 / fVar2) - param_1[1];
+  param_5[2] = (float)uVar8 * (1.0 / fVar3) - param_1[2];
   return;
 }
 
 
-// 8272AB38  PrefetchArrayIndexed  (line unknown)
+// 8272AB38  ?PrefetchArrayIndexed@@YAXPBXIII@Z  (line unknown)
 
-/* void __cdecl PrefetchArrayIndexed(void const *,unsigned int,unsigned int,unsigned int) */
-
-void PrefetchArrayIndexed(void *param_1,uint param_2,uint param_3,uint param_4)
+void _PrefetchArrayIndexed__YAXPBXIII_Z
+               (undefined8 param_1,ulonglong param_2,int param_3,int param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29(param_1,param_2,param_3,param_4);
+  undefined8 in_r0;
+  longlong lVar1;
+  char cVar2;
+  ulonglong uVar3;
+  ulonglong uVar4;
+  
+  lVar1 = __savegprlr_29();
+  uVar4 = (longlong)param_3 * (longlong)param_4 + lVar1;
+  if (((param_2 & 0xffffffff) == 0) &&
+     (cVar2 = Assert_MyHandler(0xffffffff820eeec0,0x48c,0,0xffffffff820eef74,0xffffffff8225c6da),
+     cVar2 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  uVar3 = uVar4 & 0xffffff80;
+  uVar4 = ((longlong)(int)param_2 * (longlong)param_4 + uVar4) - 1 & 0xffffff80;
+  if (uVar3 <= uVar4) {
+    lVar1 = ((uVar4 - uVar3 & 0xffffffff) >> 7) + 1;
+    do {
+      dataCacheBlockTouch(uVar3);
+      uVar3 = uVar3 + 0x80;
+      lVar1 = lVar1 + -1;
+    } while (lVar1 != 0);
+  }
+  __restgprlr_29();
+  return;
 }
 
 
@@ -369,38 +996,245 @@ void _XSurfaceVisitTrianglesInAabb_ProcessVertices__YA_NAAUXSurfaceGetTriCandida
 }
 
 
-// 8272AD28  XSurfaceVisitTrianglesInAabb_ProcessTriangles  (line unknown)
+// 8272AD28  ?XSurfaceVisitTrianglesInAabb_ProcessTriangles@@YA_NAAUXSurfaceGetTriCandidatesLocals@@@Z  (line unknown)
 
-/* bool __cdecl XSurfaceVisitTrianglesInAabb_ProcessTriangles(struct XSurfaceGetTriCandidatesLocals
-   &) */
-
-bool XSurfaceVisitTrianglesInAabb_ProcessTriangles(XSurfaceGetTriCandidatesLocals *param_1)
+void _XSurfaceVisitTrianglesInAabb_ProcessTriangles__YA_NAAUXSurfaceGetTriCandidatesLocals___Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28(param_1);
+  ushort uVar1;
+  int iVar2;
+  ulonglong uVar3;
+  int iVar4;
+  char cVar5;
+  int iVar6;
+  longlong lVar7;
+  uint uVar9;
+  ulonglong uVar8;
+  int iVar10;
+  int iVar11;
+  ushort *puVar12;
+  
+  iVar4 = __savegprlr_28();
+  iVar6 = *(int *)(iVar4 + 0x44);
+  iVar11 = 0;
+  iVar10 = *(int *)(iVar6 * 8 + iVar4 + 0x274);
+  iVar2 = *(int *)((iVar6 + 0x4f) * 8 + iVar4);
+  *(uint *)(iVar4 + 0x44) = iVar6 + 1U & 3;
+  puVar12 = (ushort *)(*(int *)(iVar4 + 0x1c) + iVar10 * 6);
+  if (iVar2 != 0) {
+    do {
+      iVar6 = 0;
+      do {
+        uVar1 = *puVar12;
+        uVar9 = (uint)uVar1 * (uint)*(ushort *)(iVar4 + 0x30) + *(int *)(iVar4 + 0x20);
+        uVar8 = (ulonglong)uVar9 & 0xffffff80;
+        uVar3 = (ulonglong)((uVar9 + *(ushort *)(iVar4 + 0x30)) - 1) & 0xffffff80;
+        if (uVar8 <= uVar3) {
+          lVar7 = ((uVar3 - uVar8 & 0xffffffff) >> 7) + 1;
+          do {
+            dataCacheBlockTouch(uVar8);
+            uVar8 = uVar8 + 0x80;
+            lVar7 = lVar7 + -1;
+          } while (lVar7 != 0);
+        }
+        puVar12 = puVar12 + 1;
+        iVar10 = (*(int *)(iVar4 + 0x50) + 0x6e) * 3 + iVar6;
+        iVar6 = iVar6 + 1;
+        *(ushort *)(iVar10 * 2 + iVar4) = uVar1;
+      } while (iVar6 != 3);
+      uVar9 = *(int *)(iVar4 + 0x50) + 1U & 3;
+      *(uint *)(iVar4 + 0x50) = uVar9;
+      if ((*(uint *)(iVar4 + 0x4c) == uVar9) &&
+         (cVar5 = _XSurfaceVisitTrianglesInAabb_ProcessVertices__YA_NAAUXSurfaceGetTriCandidatesLocals___Z
+                            (iVar4), cVar5 == '\0')) {
+        __restgprlr_28(0);
+        return;
+      }
+      iVar11 = iVar11 + 1;
+    } while (iVar11 != iVar2);
+  }
+  __restgprlr_28(1);
+  return;
 }
 
 
 // 8272AE50  ?XModelTraceLine@@YAHPBUXModel@@PAUtrace_t@@ABTvec3_t@@2H@Z  (line unknown)
 
-void _XModelTraceLine__YAHPBUXModel__PAUtrace_t__ABTvec3_t__2H_Z(void)
+/* WARNING: Restarted to delay deadcode elimination for space: stack */
+
+void _XModelTraceLine__YAHPBUXModel__PAUtrace_t__ABTvec3_t__2H_Z
+               (undefined8 param_1,undefined4 *param_2,float *param_3,float *param_4,uint param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_14();
+  float fVar1;
+  float fVar2;
+  float fVar3;
+  undefined8 in_r0;
+  int iVar6;
+  ulonglong uVar4;
+  int iVar7;
+  undefined8 uVar5;
+  char cVar9;
+  int iVar8;
+  ulonglong uVar10;
+  ulonglong uVar11;
+  longlong lVar12;
+  ulonglong uVar13;
+  int iVar14;
+  int iVar15;
+  longlong lVar16;
+  int iVar17;
+  uint local_100 [2];
+  float local_f8;
+  float local_f4;
+  float local_f0;
+  undefined4 local_e0;
+  undefined4 local_dc;
+  undefined4 local_d8;
+  float local_d4;
+  undefined1 local_d0 [16];
+  float local_c0;
+  float fStack_bc;
+  float fStack_b8;
+  undefined4 uStack_b4;
+  undefined4 local_b0;
+  undefined4 uStack_ac;
+  undefined4 uStack_a8;
+  undefined4 uStack_a4;
+  
+  iVar6 = __savegprlr_14();
+  local_c0 = 0.0;
+  fStack_bc = 0.0;
+  fStack_b8 = 0.0;
+  uStack_b4 = 0;
+  local_b0 = 0;
+  uStack_ac = 0;
+  uStack_a8 = 0;
+  uStack_a4 = 0;
+  if (0x7fff < *(ushort *)(iVar6 + 0xc6)) {
+    __restgprlr_14(0xffffffffffffffff);
+    return;
+  }
+  fVar1 = *param_3;
+  fVar2 = param_3[1];
+  uVar11 = 0xffffffffffffffff;
+  fVar3 = param_3[2];
+  local_c0 = *param_4;
+  fStack_bc = param_4[1];
+  fStack_b8 = param_4[2];
+  _CM_CalcTraceExtents__YAXPAUTraceExtents___Z(local_d0);
+  local_f8 = local_c0 - fVar1;
+  local_f4 = fStack_bc - fVar2;
+  local_d4 = (float)param_2[4];
+  local_f0 = fStack_b8 - fVar3;
+  iVar15 = 0;
+  uVar4 = _XModelGetSurfaces__YAHPBUXModel__PAPAUXSurface__H_Z
+                    (iVar6,local_100,*(undefined2 *)(iVar6 + 0xc6));
+  uVar13 = 0;
+  if ((uVar4 & 0xffffffff) != 0) {
+    lVar12 = 0;
+    do {
+      uVar10 = (ulonglong)local_100[0];
+      iVar7 = _XSurfaceGetVertListCount__YAHPAUXSurface___Z(lVar12 + uVar10);
+      lVar16 = 0;
+      if (0 < iVar7) {
+        iVar14 = iVar15 * 0x24;
+        do {
+          if (*(int *)(iVar6 + 0x9c) <= iVar15) {
+            uVar5 = _va__YAPADPBDZZ(0xffffffff820eef24,iVar15,*(int *)(iVar6 + 0x9c),uVar13,lVar16);
+            cVar9 = Assert_MyHandler(0xffffffff820eeec0,0x288,0,0xffffffff820eef34,
+                                     0xffffffff82002960,uVar5);
+            if (cVar9 == '\0') {
+              trapWord(0x1f,in_r0,0x16);
+            }
+          }
+          iVar17 = *(int *)(iVar6 + 0x98) + iVar14;
+          if (((*(uint *)(iVar17 + 0x1c) & param_5) != 0) &&
+             (iVar8 = _intersect_extents_aabb__YAHPBUTraceExtents__ABTvec3_t__1M_Z
+                                ((double)local_d4,local_d0,iVar17,iVar17 + 0xc), iVar8 != 0)) {
+            _XSurfaceTraceLine__YAXPAUXSurface__IAATvec3_t__1PAUxtrace_t___Z
+                      (lVar12 + uVar10,lVar16,local_d0,&local_f8,&local_e0);
+            if ((float)param_2[4] != local_d4) {
+              uVar11 = (ulonglong)*(uint *)(iVar17 + 0x18);
+              param_2[4] = local_d4;
+              *param_2 = local_e0;
+              param_2[1] = local_dc;
+              param_2[2] = local_d8;
+              *(undefined1 *)((int)param_2 + 0x2b) = 0;
+              *(undefined1 *)((int)param_2 + 0x2a) = 0;
+              param_2[5] = *(undefined4 *)(iVar17 + 0x20);
+              param_2[6] = *(undefined4 *)(iVar17 + 0x1c);
+            }
+          }
+          lVar16 = lVar16 + 1;
+          iVar15 = iVar15 + 1;
+          iVar14 = iVar14 + 0x24;
+        } while ((int)lVar16 < iVar7);
+      }
+      uVar13 = uVar13 + 1;
+      lVar12 = lVar12 + 0x90;
+    } while ((uVar13 & 0xffffffff) < (uVar4 & 0xffffffff));
+  }
+  if ((iVar15 != *(int *)(iVar6 + 0x9c)) &&
+     (cVar9 = Assert_MyHandler(0xffffffff820eeec0,0x2a9,0,0xffffffff820eeee0,0xffffffff820eef0c,
+                               iVar15), cVar9 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  __restgprlr_14(uVar11);
+  return;
 }
 
 
-// 8272B0E0  XSurfaceVisitTrianglesInAabb_ProcessLeaf  (line unknown)
+// 8272B0E0  ?XSurfaceVisitTrianglesInAabb_ProcessLeaf@@YA_NAAUXSurfaceGetTriCandidatesLocals@@@Z  (line unknown)
 
-/* bool __cdecl XSurfaceVisitTrianglesInAabb_ProcessLeaf(struct XSurfaceGetTriCandidatesLocals &) */
-
-bool XSurfaceVisitTrianglesInAabb_ProcessLeaf(XSurfaceGetTriCandidatesLocals *param_1)
+void _XSurfaceVisitTrianglesInAabb_ProcessLeaf__YA_NAAUXSurfaceGetTriCandidatesLocals___Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_25(param_1);
+  uint uVar1;
+  int iVar2;
+  char cVar3;
+  int iVar4;
+  int iVar5;
+  int iVar6;
+  int iVar7;
+  ulonglong uVar8;
+  
+  iVar2 = __savegprlr_25();
+  iVar6 = *(int *)(iVar2 + 0x3c);
+  iVar5 = *(int *)(iVar6 * 8 + iVar2 + 0x254);
+  iVar4 = *(int *)((iVar6 + 0x4b) * 8 + iVar2);
+  *(uint *)(iVar2 + 0x3c) = iVar6 + 1U & 3;
+  iVar4 = iVar4 + iVar5;
+  if (iVar5 != iVar4) {
+    iVar6 = iVar5 << 1;
+    do {
+      uVar8 = (ulonglong)*(ushort *)(*(int *)(*(int *)(iVar2 + 0x18) + 0x24) + iVar6);
+      if (uVar8 < 0x8000) {
+        iVar7 = 1;
+      }
+      else {
+        iVar7 = 2;
+        uVar8 = uVar8 - 0x8000;
+      }
+      _PrefetchArrayIndexed__YAXPBXIII_Z
+                ((uVar8 + (uVar8 & 0x7fffffff) * 2 & 0x7fffffff) * 2 +
+                 (ulonglong)*(uint *)(iVar2 + 0x1c),iVar7 * 3,0,2);
+      *(int *)(*(int *)(iVar2 + 0x48) * 8 + iVar2 + 0x274) = (int)uVar8;
+      *(int *)((*(int *)(iVar2 + 0x48) + 0x4f) * 8 + iVar2) = iVar7;
+      uVar1 = *(int *)(iVar2 + 0x48) + 1U & 3;
+      *(uint *)(iVar2 + 0x48) = uVar1;
+      if ((*(uint *)(iVar2 + 0x44) == uVar1) &&
+         (cVar3 = _XSurfaceVisitTrianglesInAabb_ProcessTriangles__YA_NAAUXSurfaceGetTriCandidatesLocals___Z
+                            (iVar2), cVar3 == '\0')) {
+        __restgprlr_25(0);
+        return;
+      }
+      iVar5 = iVar5 + 1;
+      iVar6 = iVar6 + 2;
+    } while (iVar5 != iVar4);
+  }
+  __restgprlr_25(1);
+  return;
 }
 
 
@@ -409,17 +1243,184 @@ bool XSurfaceVisitTrianglesInAabb_ProcessLeaf(XSurfaceGetTriCandidatesLocals *pa
 void _XSurfaceVisitTrianglesInAabb_ProcessNode__YA_NAAUXSurfaceGetTriCandidatesLocals___Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_25();
+  bool bVar1;
+  ushort uVar2;
+  ushort uVar3;
+  int iVar4;
+  uint uVar5;
+  int *piVar6;
+  char cVar7;
+  int iVar8;
+  int iVar9;
+  int iVar10;
+  int iVar11;
+  ulonglong uVar12;
+  
+  piVar6 = (int *)__savegprlr_25();
+  iVar11 = piVar6[0xd];
+  iVar10 = (piVar6 + iVar11 * 2)[0x15];
+  iVar9 = piVar6[(iVar11 + 0xb) * 2];
+  piVar6[0xd] = iVar11 + 1U & 0x3f;
+  iVar9 = iVar9 + iVar10;
+  if (iVar10 != iVar9) {
+    iVar11 = iVar10 << 4;
+    do {
+      iVar4 = *(int *)(piVar6[6] + 0x1c);
+      iVar8 = iVar11 + iVar4;
+      if (((((int)(uint)*(ushort *)(iVar11 + iVar4) <= piVar6[3]) &&
+           (*piVar6 <= (int)(uint)*(ushort *)(iVar8 + 6))) &&
+          ((int)(uint)*(ushort *)(iVar8 + 2) <= piVar6[4])) &&
+         ((piVar6[1] <= (int)(uint)*(ushort *)(iVar8 + 8) &&
+          ((int)(uint)*(ushort *)(iVar8 + 4) <= piVar6[5])))) {
+        if (piVar6[2] <= (int)(uint)*(ushort *)(iVar8 + 10)) {
+          uVar2 = *(ushort *)(iVar8 + 0xe);
+          uVar12 = (ulonglong)uVar2;
+          uVar3 = *(ushort *)(iVar8 + 0xc);
+          if (uVar12 < 0x8000) {
+            _PrefetchArrayIndexed__YAXPBXIII_Z((uint)uVar3 * 0x10 + iVar4,uVar12,0,0x10);
+            (piVar6 + piVar6[0xe] * 2)[0x15] = (uint)uVar3;
+            piVar6[(piVar6[0xe] + 0xb) * 2] = (uint)uVar2;
+            uVar5 = piVar6[0xe] + 1U & 0x3f;
+            piVar6[0xe] = uVar5;
+            bVar1 = piVar6[0xd] == uVar5;
+          }
+          else {
+            _PrefetchArrayIndexed__YAXPBXIII_Z
+                      (*(int *)(piVar6[6] + 0x24) + (uint)uVar3 * 2,uVar12 - 0x8000,0,2);
+            (piVar6 + piVar6[0x10] * 2)[0x95] = (uint)uVar3;
+            piVar6[(piVar6[0x10] + 0x4b) * 2] = (int)(uVar12 - 0x8000);
+            uVar5 = piVar6[0x10] + 1U & 3;
+            piVar6[0x10] = uVar5;
+            if (piVar6[0xf] != uVar5) goto LAB_8272b388;
+            cVar7 = _XSurfaceVisitTrianglesInAabb_ProcessLeaf__YA_NAAUXSurfaceGetTriCandidatesLocals___Z
+                              (piVar6);
+            bVar1 = cVar7 == '\0';
+          }
+          if (bVar1) {
+            __restgprlr_25(0);
+            return;
+          }
+        }
+      }
+LAB_8272b388:
+      iVar10 = iVar10 + 1;
+      iVar11 = iVar11 + 0x10;
+    } while (iVar10 != iVar9);
+  }
+  __restgprlr_25(1);
+  return;
 }
 
 
 // 8272B3B0  ?XSurfaceVisitTrianglesInAabb@@YA_NPBUXSurface@@IABTvec3_t@@1P6A_NPAXPAPBE3@Z2@Z  (line unknown)
 
-void _XSurfaceVisitTrianglesInAabb__YA_NPBUXSurface__IABTvec3_t__1P6A_NPAXPAPBE3_Z2_Z(void)
+void _XSurfaceVisitTrianglesInAabb__YA_NPBUXSurface__IABTvec3_t__1P6A_NPAXPAPBE3_Z2_Z
+               (undefined8 param_1,ulonglong param_2,undefined8 param_3,undefined8 param_4,
+               undefined4 param_5,undefined4 param_6)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_25();
+  int iVar1;
+  ulonglong uVar2;
+  undefined8 in_r0;
+  int iVar3;
+  char cVar4;
+  longlong lVar5;
+  ulonglong uVar6;
+  undefined1 auStack_2f0 [12];
+  undefined1 auStack_2e4 [12];
+  int local_2d8;
+  undefined4 local_2d4;
+  undefined4 local_2d0;
+  undefined4 local_2cc;
+  undefined4 local_2c8;
+  undefined4 local_2c4;
+  short local_2c0;
+  ushort local_2be;
+  int local_2bc;
+  int local_2b8;
+  int local_2b4;
+  int local_2b0;
+  int local_2ac;
+  int local_2a8;
+  int local_2a4;
+  int local_2a0;
+  undefined4 local_29c;
+  undefined4 local_298;
+  
+  iVar3 = __savegprlr_25();
+  if (((ulonglong)*(byte *)(iVar3 + 0x11) <= (param_2 & 0xffffffff)) &&
+     (cVar4 = Assert_MyHandler(0xffffffff820eeec0,0x594,0,0xffffffff820eeff8,0xffffffff820ef03c,
+                               param_2), cVar4 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  iVar1 = *(int *)(*(int *)(iVar3 + 0x54) +
+                   (int)((param_2 + (param_2 & 0x7fffffff) * 2 & 0xffffffff) << 2) + 8);
+  local_2d8 = iVar1;
+  if ((iVar1 == 0) &&
+     (cVar4 = Assert_MyHandler(0xffffffff820eeec0,0x599,0,0xffffffff820eefe4,0xffffffff8225c6da),
+     cVar4 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  uVar6 = (ulonglong)*(uint *)(iVar1 + 0x1c) & 0xffffff80;
+  uVar2 = (ulonglong)*(uint *)(iVar1 + 0x1c) + 0xf & 0xffffff80;
+  if (uVar6 <= uVar2) {
+    lVar5 = ((uVar2 - uVar6 & 0xffffffff) >> 7) + 1;
+    do {
+      dataCacheBlockTouch(uVar6);
+      uVar6 = uVar6 + 0x80;
+      lVar5 = lVar5 + -1;
+    } while (lVar5 != 0);
+  }
+  local_2d0 = *(undefined4 *)(iVar3 + 0x30);
+  local_2d4 = *(undefined4 *)(iVar3 + 0x1c);
+  local_2cc = local_2d0;
+  local_2c8 = param_5;
+  local_2c4 = param_6;
+  _XSurfaceVisitTrianglesInAabb_ConvertAabb__YAXPBUXSurfaceCollisionTree__ABTvec3_t__1QAH2_Z
+            (iVar1,param_3,param_4,auStack_2f0,auStack_2e4);
+  local_2be = *(ushort *)(iVar3 + 0x12);
+  local_29c = 0;
+  local_2bc = 0;
+  local_2b4 = 0;
+  local_2b0 = 0;
+  local_2ac = 0;
+  local_2a8 = 0;
+  local_2a4 = 0;
+  local_2a0 = 0;
+  local_298 = 1;
+  local_2c0 = (-(ushort)((local_2be & 1) != 0) & 0xfff8) + 0x20;
+  local_2b8 = 1;
+  do {
+    cVar4 = _XSurfaceVisitTrianglesInAabb_ProcessNode__YA_NAAUXSurfaceGetTriCandidatesLocals___Z
+                      (auStack_2f0);
+    if (cVar4 == '\0') goto LAB_8272b5f4;
+  } while (local_2bc != local_2b8);
+  if (local_2b4 != local_2b0) {
+    do {
+      cVar4 = _XSurfaceVisitTrianglesInAabb_ProcessLeaf__YA_NAAUXSurfaceGetTriCandidatesLocals___Z
+                        (auStack_2f0);
+      if (cVar4 == '\0') goto LAB_8272b5f4;
+    } while (local_2b4 != local_2b0);
+  }
+  if (local_2ac != local_2a8) {
+    do {
+      cVar4 = _XSurfaceVisitTrianglesInAabb_ProcessTriangles__YA_NAAUXSurfaceGetTriCandidatesLocals___Z
+                        (auStack_2f0);
+      if (cVar4 == '\0') goto LAB_8272b5f4;
+    } while (local_2ac != local_2a8);
+  }
+  if (local_2a4 != local_2a0) {
+    do {
+      cVar4 = _XSurfaceVisitTrianglesInAabb_ProcessVertices__YA_NAAUXSurfaceGetTriCandidatesLocals___Z
+                        (auStack_2f0);
+      if (cVar4 == '\0') {
+LAB_8272b5f4:
+        __restgprlr_25(0);
+        return;
+      }
+    } while (local_2a4 != local_2a0);
+  }
+  __restgprlr_25(1);
+  return;
 }
 

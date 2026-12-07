@@ -7476,6 +7476,89 @@ LAB_827fe138:
   827FE164  80C10084             lwz r6,0x84(r1)
   827FE168  806605FC             lwz r3,0x5fc(r6)
   827FE16C  48922CA5             bl 0x83120e10
+LAB_827fe170:
+  827FE170  80A10084             lwz r5,0x84(r1)
+  827FE174  88850631             lbz r4,0x631(r5)
+  827FE178  38640001             addi r3,r4,0x1
+  827FE17C  81610084             lwz r11,0x84(r1)
+  827FE180  986B0631             stb r3,0x631(r11)
+  827FE184  81410084             lwz r10,0x84(r1)
+  827FE188  892A0631             lbz r9,0x631(r10)
+  827FE18C  2F090007             cmpwi cr6,r9,0x7
+  827FE190  41980008             blt cr6,0x827fe198
+  827FE194  48000100             b 0x827fe294
+LAB_827fe198:
+  827FE198  81010084             lwz r8,0x84(r1)
+  827FE19C  80E10084             lwz r7,0x84(r1)
+  827FE1A0  88C70631             lbz r6,0x631(r7)
+  827FE1A4  3CA0820A             lis r5,-0x7df6
+  827FE1A8  3885EF80             subi r4,r5,0x1080
+  827FE1AC  7C6430AE             lbzx r3,r4,r6
+  827FE1B0  816805DC             lwz r11,0x5dc(r8)
+  827FE1B4  7D4B1A14             add r10,r11,r3
+  827FE1B8  392AFFFF             subi r9,r10,0x1
+  827FE1BC  81010084             lwz r8,0x84(r1)
+  827FE1C0  88E80631             lbz r7,0x631(r8)
+  827FE1C4  3CC0820A             lis r6,-0x7df6
+  827FE1C8  38A6EF78             subi r5,r6,0x1088
+  827FE1CC  7C8538AE             lbzx r4,r5,r7
+  827FE1D0  7C644850             subf r3,r4,r9
+  827FE1D4  81610084             lwz r11,0x84(r1)
+  827FE1D8  894B0631             lbz r10,0x631(r11)
+  827FE1DC  3D20820A             lis r9,-0x7df6
+  827FE1E0  3909EF80             subi r8,r9,0x1080
+  827FE1E4  7CE850AE             lbzx r7,r8,r10
+  827FE1E8  7CC33B96             divwu r6,r3,r7
+  827FE1EC  0CC70000             twllei r7,0x0
+  827FE1F0  80A10084             lwz r5,0x84(r1)
+  827FE1F4  90C505F0             stw r6,0x5f0(r5)
+  827FE1F8  80810084             lwz r4,0x84(r1)
+  827FE1FC  80640574             lwz r3,0x574(r4)
+  827FE200  546B07BC             rlwinm r11,r3,0x0,0x1e,0x1e
+  827FE204  2B0B0000             cmplwi cr6,r11,0x0
+  827FE208  409A0068             bne cr6,0x827fe270
+  827FE20C  81410084             lwz r10,0x84(r1)
+  827FE210  81210084             lwz r9,0x84(r1)
+  827FE214  89090631             lbz r8,0x631(r9)
+  827FE218  3CE0820A             lis r7,-0x7df6
+  827FE21C  38C7EF90             subi r6,r7,0x1070
+  827FE220  7CA640AE             lbzx r5,r6,r8
+  827FE224  808A05E0             lwz r4,0x5e0(r10)
+  827FE228  7C642A14             add r3,r4,r5
+  827FE22C  3963FFFF             subi r11,r3,0x1
+  827FE230  81410084             lwz r10,0x84(r1)
+  827FE234  892A0631             lbz r9,0x631(r10)
+  827FE238  3D00820A             lis r8,-0x7df6
+  827FE23C  38E8EF88             subi r7,r8,0x1078
+  827FE240  7CC748AE             lbzx r6,r7,r9
+  827FE244  7CA65850             subf r5,r6,r11
+  827FE248  80810084             lwz r4,0x84(r1)
+  827FE24C  88640631             lbz r3,0x631(r4)
+  827FE250  3D60820A             lis r11,-0x7df6
+  827FE254  394BEF90             subi r10,r11,0x1070
+  827FE258  7D2A18AE             lbzx r9,r10,r3
+  827FE25C  7D054B96             divwu r8,r5,r9
+  827FE260  0CC90000             twllei r9,0x0
+  827FE264  80E10084             lwz r7,0x84(r1)
+  827FE268  910705E4             stw r8,0x5e4(r7)
+  827FE26C  48000008             b 0x827fe274
+LAB_827fe270:
+  827FE270  48000024             b 0x827fe294
+LAB_827fe274:
+  827FE274  80C10084             lwz r6,0x84(r1)
+  827FE278  80A605E4             lwz r5,0x5e4(r6)
+  827FE27C  2B050000             cmplwi cr6,r5,0x0
+  827FE280  419AFEF0             beq cr6,0x827fe170
+  827FE284  80810084             lwz r4,0x84(r1)
+  827FE288  806405F0             lwz r3,0x5f0(r4)
+  827FE28C  2B030000             cmplwi cr6,r3,0x0
+  827FE290  419AFEE0             beq cr6,0x827fe170
+LAB_827fe294:
+  827FE294  81610084             lwz r11,0x84(r1)
+  827FE298  894B0631             lbz r10,0x631(r11)
+  827FE29C  2F0A0007             cmpwi cr6,r10,0x7
+  827FE2A0  40980008             bge cr6,0x827fe2a8
+  827FE2A4  48000290             b 0x827fe534
 LAB_827fe2a8:
   827FE2A8  81210084             lwz r9,0x84(r1)
   827FE2AC  81090570             lwz r8,0x570(r9)
@@ -8067,3 +8150,12 @@ LAB_827feae0:
   827FEAF0  81610084             lwz r11,0x84(r1)
   827FEAF4  806B05FC             lwz r3,0x5fc(r11)
   827FEAF8  48922319             bl 0x83120e10
+  827FEAFC  81410084             lwz r10,0x84(r1)
+  827FEB00  812A0570             lwz r9,0x570(r10)
+  827FEB04  61280040             ori r8,r9,0x40
+  827FEB08  80E10084             lwz r7,0x84(r1)
+  827FEB0C  91070570             stw r8,0x570(r7)
+  827FEB10  38210070             addi r1,r1,0x70
+  827FEB14  8181FFF8             lwz r12,-0x8(r1)
+  827FEB18  7D8803A6             mtspr LR,r12
+  827FEB1C  4E800020             blr

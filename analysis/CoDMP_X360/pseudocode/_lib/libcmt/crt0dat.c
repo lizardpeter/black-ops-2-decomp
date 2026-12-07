@@ -49,13 +49,78 @@ void _init_pointers(void)
 }
 
 
-// 82D072B8  doexit  (line unknown)
+// 82D07258  _initterm  (line unknown)
 
-void doexit(void)
+void _initterm(undefined4 *param_1,undefined4 *param_2)
 
 {
+  for (; param_1 < param_2; param_1 = param_1 + 1) {
+    if ((code *)*param_1 != (code *)0x0) {
+      (*(code *)*param_1)();
+    }
+  }
+  return;
+}
+
+
+// 82D072B8  doexit  (line unknown)
+// global _C_Exit_Done 853b6358 HighGlobal int (4)
+// global _C_Termination_Done 853b6354 HighGlobal int (4)
+// global _exitflag register:000000c7 HighGlobal undefined1 (1)
+// global __onexitbegin 853ba044 HighGlobal int * (4)
+// global __onexitend 853ba040 HighGlobal int * (4)
+
+void doexit(undefined8 param_1,int param_2)
+
+{
+  code *pcVar1;
+  int iVar2;
+  int *piVar3;
+  int *piVar4;
+  int *piVar5;
+  int *piVar6;
+  
+  iVar2 = __savegprlr_24();
+  _lock(8);
+  if (_C_Exit_Done != 1) {
+    if (_C_Termination_Done == 1) {
                     /* WARNING: Subroutine does not return */
-  __savegprlr_24();
+      KeBugCheck(0);
+    }
+    _C_Termination_Done = 1;
+    _exitflag = (undefined1)param_2;
+    if (iVar2 == 0) {
+      piVar4 = __onexitbegin;
+      piVar5 = __onexitbegin;
+      piVar3 = __onexitend;
+      piVar6 = __onexitend;
+      if (__onexitbegin != (int *)0x0) {
+        while (piVar6 = piVar6 + -1, piVar4 <= piVar6) {
+          if (*piVar6 != 0) {
+            if (piVar6 < piVar4) break;
+            pcVar1 = (code *)*piVar6;
+            *piVar6 = 0;
+            (*pcVar1)();
+            if ((piVar5 != __onexitbegin) || (piVar3 != __onexitend)) {
+              piVar4 = __onexitbegin;
+              piVar5 = __onexitbegin;
+              piVar3 = __onexitend;
+              piVar6 = __onexitend;
+            }
+          }
+        }
+      }
+      _initterm(0xffffffff82d6668c,0xffffffff82d66698);
+    }
+    _initterm(0xffffffff82d6669c,0xffffffff82d666a0);
+  }
+  FUN_82d0743c();
+  if (param_2 != 0) {
+    __restgprlr_24();
+    return;
+  }
+                    /* WARNING: Subroutine does not return */
+  KeBugCheck(0);
 }
 
 

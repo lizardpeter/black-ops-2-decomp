@@ -51,11 +51,46 @@ void StfcDereferenceBlock(int param_1,int param_2)
 
 // 8305EDB8  StfcMoveBlockCacheEntry  (line unknown)
 
-void StfcMoveBlockCacheEntry(void)
+void StfcMoveBlockCacheEntry(undefined8 param_1,uint param_2,int param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  byte bVar1;
+  byte bVar2;
+  byte bVar3;
+  int iVar4;
+  int iVar5;
+  undefined1 uVar6;
+  int iVar7;
+  int iVar8;
+  
+  iVar5 = __savegprlr_29();
+  bVar1 = *(byte *)(iVar5 + 0xc9);
+  iVar4 = *(int *)(iVar5 + 0x30);
+  iVar7 = (uint)bVar1 * 8 + iVar4;
+  if (param_2 == bVar1) {
+    if (param_3 == 0) {
+      *(undefined1 *)(iVar5 + 0xc9) = *(undefined1 *)(iVar7 + 5);
+    }
+  }
+  else {
+    uVar6 = (undefined1)param_2;
+    if (param_2 != *(byte *)(iVar7 + 6)) {
+      iVar8 = param_2 * 8 + iVar4;
+      bVar2 = *(byte *)(iVar8 + 6);
+      bVar3 = *(byte *)(iVar8 + 5);
+      *(byte *)((uint)bVar2 * 8 + iVar4 + 5) = bVar3;
+      *(byte *)((uint)bVar3 * 8 + iVar4 + 6) = bVar2;
+      *(byte *)(iVar8 + 5) = bVar1;
+      *(undefined1 *)(iVar8 + 6) = *(undefined1 *)(iVar7 + 6);
+      *(undefined1 *)((uint)*(byte *)(iVar7 + 6) * 8 + iVar4 + 5) = uVar6;
+      *(undefined1 *)(iVar7 + 6) = uVar6;
+    }
+    if (param_3 != 0) {
+      *(undefined1 *)(iVar5 + 0xc9) = uVar6;
+    }
+  }
+  __restgprlr_29();
+  return;
 }
 
 
@@ -94,13 +129,97 @@ StfcLookupBlockCacheEntry(int param_1,uint param_2,uint param_3,uint *param_4,un
 }
 
 
-// 8305F040  StfcDiscardBlock  (line unknown)
+// 8305EF00  StfcCleanBlockCacheEntry  (line unknown)
 
-void StfcDiscardBlock(void)
+void StfcCleanBlockCacheEntry(undefined8 param_1,ulonglong param_2,uint *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  uint uVar1;
+  undefined8 in_r0;
+  void *pvVar2;
+  int iVar3;
+  ulonglong uVar4;
+  longlong lVar5;
+  int local_50;
+  uint local_4c [3];
+  undefined1 auStack_40 [64];
+  
+  pvVar2 = (void *)__savegprlr_29();
+  uVar1 = *(byte *)((int)param_3 + 7) & 3;
+  if ((*(byte *)((int)param_3 + 7) & 0x10) != 0) {
+    XeCryptSha((param_2 & 0xfffff) * 0x1000 + (ulonglong)*(uint *)((int)pvVar2 + 0x34),0x1000,0,0,0,
+               0,auStack_40,0x14);
+    if (uVar1 == *(byte *)((int)pvVar2 + 0xca) + 1) {
+      pvVar2 = memcpy((void *)((int)pvVar2 + 0xb0),auStack_40,0x14);
+    }
+    else {
+      iVar3 = StfcLookupBlockCacheEntry(pvVar2,*param_3,uVar1 + 1,local_4c,&local_50);
+      if (iVar3 == 0) {
+        trapWord(0x1f,in_r0,0x19);
+      }
+      if (*(char *)(local_50 + 4) == '\0') {
+        trapWord(0x1f,in_r0,0x19);
+      }
+      if ((*(byte *)(local_50 + 7) & 0x40) == 0) {
+        trapWord(0x1f,in_r0,0x19);
+      }
+      lVar5 = ((ulonglong)local_4c[0] & 0xfffff) * 0x1000 + (ulonglong)*(uint *)((int)pvVar2 + 0x34)
+      ;
+      trapWord(6,(ulonglong)*(uint *)("pSrcSize != NULL" + uVar1 * 4 + 0x10),0);
+      uVar4 = (ulonglong)*param_3 / (ulonglong)*(uint *)("pSrcSize != NULL" + uVar1 * 4 + 0x10);
+      memcpy((void *)(((int)uVar4 + (int)(uVar4 / 0xaa) * -0xaa) * 0x18 + (int)lVar5),auStack_40,
+             0x14);
+      pvVar2 = (void *)StfcDereferenceBlock(pvVar2,lVar5);
+    }
+    *(byte *)((int)param_3 + 7) = *(byte *)((int)param_3 + 7) & 0xef;
+  }
+  *(byte *)((int)param_3 + 7) = *(byte *)((int)param_3 + 7) & 0xbf;
+  __restgprlr_29(pvVar2);
+  return;
+}
+
+
+// 8305F040  StfcDiscardBlock  (line unknown)
+
+void StfcDiscardBlock(undefined8 param_1,undefined8 param_2,ulonglong param_3)
+
+{
+  int iVar1;
+  undefined8 in_r0;
+  int iVar2;
+  int iVar3;
+  int local_30;
+  uint local_2c;
+  undefined4 local_28;
+  
+  iVar2 = __savegprlr_29();
+  iVar3 = StfcLookupBlockCacheEntry();
+  iVar1 = local_30;
+  if (iVar3 != 0) {
+    if (*(char *)(local_30 + 4) != '\0') {
+      trapWord(0x1f,in_r0,0x19);
+    }
+    if (((*(byte *)(local_30 + 7) & 0x10) != 0) &&
+       ((param_3 & 0xffffffff) != (ulonglong)*(byte *)(iVar2 + 0xca) + 1)) {
+      iVar3 = StfcLookupBlockCacheEntry(iVar2,param_2,param_3 + 1,&local_2c,&local_30);
+      if (iVar3 == 0) {
+        trapWord(0x1f,in_r0,0x19);
+      }
+      if (*(char *)(local_30 + 4) == '\0') {
+        trapWord(0x1f,in_r0,0x19);
+      }
+      if ((*(byte *)(local_30 + 7) & 0x40) == 0) {
+        trapWord(0x1f,in_r0,0x19);
+      }
+      StfcDereferenceBlock
+                (iVar2,((ulonglong)local_2c & 0xfffff) * 0x1000 + (ulonglong)*(uint *)(iVar2 + 0x34)
+                );
+    }
+    *(undefined1 *)(iVar1 + 7) = 0;
+    StfcMoveBlockCacheEntry(iVar2,local_28,0);
+  }
+  __restgprlr_29();
+  return;
 }
 
 
@@ -109,18 +228,340 @@ void StfcDiscardBlock(void)
 void StfcMapExistingBlock(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  int iVar1;
+  undefined8 in_r0;
+  int iVar3;
+  longlong lVar2;
+  int *in_r6;
+  int *in_r7;
+  int local_30;
+  int local_2c;
+  
+  iVar3 = __savegprlr_28();
+  lVar2 = StfcLookupBlockCacheEntry();
+  if (lVar2 != 0) {
+    iVar1 = *(int *)(iVar3 + 0x34);
+    StfcMoveBlockCacheEntry(iVar3,local_30,1);
+    if (*(char *)(local_2c + 4) == -1) {
+      trapWord(0x1f,in_r0,0x19);
+    }
+    *(char *)(local_2c + 4) = *(char *)(local_2c + 4) + '\x01';
+    *in_r6 = local_30 * 0x1000 + iVar1;
+    *in_r7 = local_2c;
+  }
+  __restgprlr_28(lVar2);
+  return;
+}
+
+
+// 8305F198  StfcResetBlockCache  (line unknown)
+
+void StfcResetBlockCache(void)
+
+{
+  byte bVar1;
+  void *_Dst;
+  int iVar2;
+  int iVar3;
+  void *pvVar4;
+  char *pcVar5;
+  char cVar6;
+  uint uVar7;
+  
+  iVar3 = __savegprlr_28();
+  bVar1 = *(byte *)(iVar3 + 200);
+  uVar7 = (uint)bVar1;
+  _Dst = *(void **)(iVar3 + 0x30);
+  iVar2 = uVar7 * 8;
+  pvVar4 = memset(_Dst,0,(uint)bVar1 << 3);
+  if (uVar7 != 0) {
+    pcVar5 = (char *)((int)_Dst + -3);
+    cVar6 = '\x01';
+    do {
+      pcVar5[9] = cVar6 + -2;
+      pcVar5 = pcVar5 + 8;
+      *pcVar5 = cVar6;
+      uVar7 = uVar7 - 1;
+      cVar6 = cVar6 + '\x01';
+    } while (uVar7 != 0);
+  }
+  *(byte *)((int)_Dst + 6) = bVar1 - 1;
+  *(undefined1 *)((int)_Dst + iVar2 + -3) = 0;
+  *(undefined1 *)(iVar3 + 0xc9) = 0;
+  __restgprlr_28(pvVar4);
+  return;
+}
+
+
+// 8305F218  StfcBuildVolumeDescriptorFn  (line unknown)
+
+void * StfcBuildVolumeDescriptorFn(int param_1,undefined1 *param_2)
+
+{
+  byte bVar1;
+  undefined4 uVar2;
+  uint uVar3;
+  bool bVar4;
+  byte bVar5;
+  undefined8 in_r0;
+  void *pvVar6;
+  undefined4 *puVar7;
+  undefined4 *puVar8;
+  longlong lVar9;
+  
+  pvVar6 = memset(param_2,0,0x24);
+  *param_2 = 0x24;
+  param_2[1] = 0xf0;
+  bVar1 = param_2[2];
+  bVar4 = *(char *)(param_1 + 0xce) == '\0';
+  param_2[2] = bVar4 | bVar1 & 0xfe;
+  bVar5 = (byte)(((ulonglong)(*(uint *)(param_1 + 0xc4) >> 0x1e) & 1) << 1);
+  param_2[2] = bVar5 | bVar4 | bVar1 & 0xfc;
+  param_2[2] = (*(byte *)(param_1 + 0x90) & 1) << 3 | bVar5 | bVar4 | bVar1 & 0xf4;
+  uVar2 = *(undefined4 *)(param_1 + 0x58);
+  uVar3 = *(uint *)(param_1 + 0x4c) >> 0xc;
+  param_2[3] = (char)uVar3;
+  param_2[5] = (char)uVar2;
+  param_2[6] = (char)((uint)uVar2 >> 8);
+  param_2[4] = (char)(uVar3 >> 8);
+  param_2[7] = (char)((uint)uVar2 >> 0x10);
+  if (*(uint *)(param_1 + 0x54) < *(uint *)(param_1 + 0x4c)) {
+    if (*(uint *)(param_1 + 0x4c) - *(uint *)(param_1 + 0x54) != 0x1000) {
+      trapWord(0x1f,in_r0,0x19);
+    }
+    param_2[2] = param_2[2] | 4;
+  }
+  puVar8 = (undefined4 *)(param_1 + 0xac);
+  puVar7 = (undefined4 *)(param_2 + 4);
+  *(undefined4 *)(param_2 + 0x1c) = *(undefined4 *)(param_1 + 0x9c);
+  lVar9 = 5;
+  *(int *)(param_2 + 0x20) = *(int *)(param_1 + 0xa4) + *(int *)(param_1 + 0xa0);
+  do {
+    puVar8 = puVar8 + 1;
+    puVar7 = puVar7 + 1;
+    *puVar7 = *puVar8;
+    lVar9 = lVar9 + -1;
+  } while (lVar9 != 0);
+  return pvVar6;
+}
+
+
+// 8305F348  StfcComputeNumberOfDataBlocks  (line unknown)
+
+longlong StfcComputeNumberOfDataBlocks(ulonglong param_1)
+
+{
+  ulonglong uVar1;
+  ulonglong uVar2;
+  
+  if (0x4bda84 < (param_1 & 0xffffffff)) {
+    return 0x4af768;
+  }
+  if ((param_1 & 0xffffffff) < 0x723a) {
+    if ((0xab < (param_1 & 0xffffffff)) &&
+       (uVar2 = param_1 & 0xffffffff, param_1 = param_1 - 2, uVar2 < 0xb1)) {
+      param_1 = 0xac;
+    }
+  }
+  else {
+    uVar2 = param_1 - 2;
+    if ((param_1 & 0xffffffff) < 0x7241) {
+      uVar2 = 0x723a;
+    }
+    uVar1 = uVar2 + ((uVar2 & 0xffffffff) / 0x723a) * -0x723a;
+    if ((uVar1 & 0xffffffff) < 5) {
+      uVar2 = uVar2 - uVar1;
+    }
+    param_1 = uVar2 + ((uVar2 + 0x7239 & 0xffffffff) / 0x723a) * -2;
+  }
+  uVar2 = param_1 + ((param_1 & 0xffffffff) / 0xac) * -0xac;
+  if ((uVar2 & 0xffffffff) < 3) {
+    param_1 = param_1 - uVar2;
+  }
+  return param_1 + ((param_1 + 0xab & 0xffffffff) / 0xac) * -2;
 }
 
 
 // 8305F3F8  StfcCreateDevice  (line unknown)
 
-void StfcCreateDevice(void)
+void StfcCreateDevice(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_26();
+  byte bVar1;
+  byte bVar2;
+  undefined4 uVar3;
+  int iVar4;
+  int iVar5;
+  undefined8 in_r0;
+  longlong lVar6;
+  int iVar8;
+  longlong lVar7;
+  uint uVar9;
+  ulonglong uVar10;
+  undefined4 uVar11;
+  int iVar12;
+  ulonglong uVar13;
+  ulonglong uVar14;
+  undefined8 uVar15;
+  undefined4 *puVar16;
+  undefined4 local_70;
+  int local_6c;
+  uint local_68 [2];
+  undefined1 auStack_60 [16];
+  undefined1 auStack_50 [20];
+  uint local_3c;
+  
+  lVar6 = __savegprlr_26();
+  iVar8 = KeGetCurrentProcessType();
+  if (iVar8 != 2) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  if ((((param_2 & 0xffffffff) != 0x58) || (iVar8 = (int)lVar6, *(byte *)(iVar8 + 0x50) < 5)) ||
+     ((*(uint *)(iVar8 + 0x40) & 0xfff) != 0)) {
+    lVar7 = -0x3ffffff3;
+    goto LAB_8305f7b8;
+  }
+  uVar3 = *(undefined4 *)(iVar8 + 0x18);
+  lVar7 = NtQueryVolumeInformationFile(uVar3,auStack_60,auStack_50,0x18,3);
+  if ((int)lVar7 < 0) goto LAB_8305f7b8;
+  if (0x1000 < local_3c) {
+    lVar7 = -0x3ffffff0;
+    goto LAB_8305f7b8;
+  }
+  lVar7 = NtQueryInformationFile(uVar3,auStack_60,local_68,4,0x11);
+  if (((int)lVar7 < 0) || (lVar7 = NtCreateEvent(&local_70,0,1,0), (int)lVar7 < 0))
+  goto LAB_8305f7b8;
+  bVar1 = *(byte *)(iVar8 + 0x50);
+  lVar7 = IoCreateDevice(0xffffffff834e2144,
+                         (ulonglong)*(uint *)(iVar8 + 0x44) + (ulonglong)bVar1 * 8 + 0xd8,lVar6,0x3d
+                         ,(-(ulonglong)(*(char *)(iVar8 + 0x51) != '\0') & 0xfffff000) + 0x2000,
+                         &local_6c);
+  if (lVar7 < 0) {
+    NtClose(local_70);
+    goto LAB_8305f7b8;
+  }
+  *(int *)(local_6c + 0xc) = local_6c;
+  if (*(uint *)(local_6c + 0x24) < local_68[0]) {
+    *(uint *)(local_6c + 0x24) = local_68[0];
+  }
+  lVar6 = lVar6 + 0x1c;
+  iVar4 = *(int *)(local_6c + 0x18);
+  uVar11 = 1;
+  *(uint *)(local_6c + 0x20) = local_3c & 0xffff;
+  uVar15 = *(undefined8 *)(iVar8 + 8);
+  *(undefined4 *)(iVar4 + 0x28) = uVar3;
+  *(undefined8 *)(iVar4 + 0x20) = uVar15;
+  *(undefined4 *)(iVar4 + 0x2c) = local_70;
+  *(undefined1 *)(iVar4 + 0xcf) = *(undefined1 *)(iVar8 + 0x53);
+  uVar9 = *(uint *)(iVar8 + 0x38);
+  uVar10 = (ulonglong)uVar9;
+  bVar2 = *(byte *)(iVar8 + 0x1e);
+  *(uint *)(iVar4 + 0x9c) = uVar9;
+  *(undefined4 *)(iVar4 + 0xa0) = *(undefined4 *)(iVar8 + 0x3c);
+  if (uVar9 < 0x70e5) {
+    if (uVar10 < 0xab) {
+      *(undefined1 *)(iVar4 + 0xca) = 0;
+    }
+    else {
+      *(undefined1 *)(iVar4 + 0xca) = 1;
+    }
+  }
+  else {
+    *(undefined1 *)(iVar4 + 0xca) = 2;
+  }
+  if ((bVar2 & 1) == 0) {
+    *(undefined1 *)(iVar4 + 0xce) = 1;
+    *(undefined4 *)(iVar4 + 0x94) = 0x723a;
+    *(undefined1 *)(iVar4 + 0x91) = 0xac;
+    uVar13 = *(ulonglong *)(iVar8 + 0x10) >> 0xc;
+    if (0xffffffff < uVar13) {
+      uVar13 = 0xffffffff;
+    }
+    iVar12 = (int)uVar13;
+    uVar11 = 1;
+    uVar9 = StfcComputeNumberOfDataBlocks(uVar13 & 0xffffffff);
+    if (0x4af768 < uVar9) {
+      trapWord(0x1f,in_r0,0x19);
+    }
+    *(uint *)(iVar4 + 0x98) = uVar9;
+    *(undefined1 *)(iVar4 + 0xcd) = *(undefined1 *)(iVar8 + 0x52);
+    *(uint *)(iVar4 + 0xac) = iVar12 - uVar9;
+  }
+  else {
+    *(undefined1 *)(iVar4 + 0xce) = 0;
+    *(undefined1 *)(iVar4 + 0x91) = 0xab;
+    *(undefined4 *)(iVar4 + 0x94) = 0x718f;
+  }
+  *(undefined4 *)(iVar4 + 0x8c) = 0x14;
+  *(int *)(iVar4 + 0x38) = iVar4 + 0x38;
+  *(undefined1 *)(iVar4 + 0x6d) = 6;
+  *(undefined4 *)(iVar4 + 0x48) = uVar11;
+  *(int *)(iVar4 + 0x3c) = iVar4 + 0x38;
+  *(int *)(iVar4 + 0x78) = iVar4 + 0x78;
+  *(int *)(iVar4 + 0x7c) = iVar4 + 0x78;
+  *(undefined2 *)(iVar4 + 0x6e) = 0xffff;
+  iVar12 = (int)lVar6;
+  uVar13 = (ulonglong)*(byte *)(iVar12 + 4) * 0x100 + (ulonglong)*(byte *)(iVar12 + 3);
+  uVar14 = ((ulonglong)*(byte *)(iVar12 + 7) * 0x100 + (ulonglong)*(byte *)(iVar12 + 6)) * 0x100 +
+           (ulonglong)*(byte *)(iVar12 + 5);
+  if ((uVar10 & 0xffffffff) == 0) {
+    if (uVar14 != 0) {
+      trapWord(0x1f,in_r0,0x19);
+    }
+    if (uVar13 != 0) goto LAB_8305f6c8;
+  }
+  else {
+    if ((uVar10 & 0xffffffff) <= uVar14) {
+      trapWord(0x1f,in_r0,0x19);
+    }
+    if ((uVar10 & 0xffffffff) < uVar13) {
+LAB_8305f6c8:
+      trapWord(0x1f,in_r0,0x19);
+    }
+  }
+  *(int *)(iVar4 + 0x58) = (int)uVar14;
+  iVar5 = (int)uVar13 * 0x1000;
+  *(undefined4 *)(iVar4 + 0x5c) = 0xffffffff;
+  *(undefined4 *)(iVar4 + 0x60) = 0xffffffff;
+  *(int *)(iVar4 + 0x4c) = iVar5;
+  *(int *)(iVar4 + 0x54) = iVar5;
+  *(undefined2 *)(iVar4 + 0x52) = 0xfffe;
+  *(int *)(iVar4 + 0xa8) = (int)uVar13;
+  if ((*(byte *)(iVar12 + 2) & 4) != 0) {
+    if (*(int *)(iVar4 + 0x54) == 0) {
+      trapWord(0x1f,in_r0,0x19);
+    }
+    *(int *)(iVar4 + 0x54) = *(int *)(iVar4 + 0x54) + -0x1000;
+  }
+  lVar6 = lVar6 + 4;
+  puVar16 = (undefined4 *)(iVar4 + 0xac);
+  lVar7 = 5;
+  do {
+    lVar6 = lVar6 + 4;
+    puVar16 = puVar16 + 1;
+    *puVar16 = *(undefined4 *)lVar6;
+    lVar7 = lVar7 + -1;
+  } while (lVar7 != 0);
+  *(uint *)(iVar4 + 0xc4) =
+       (*(byte *)(iVar12 + 2) & 2) << 0x1d | *(uint *)(iVar4 + 0xc4) & 0xbfffffff;
+  if ((bVar2 & 1) != 0) {
+    *(byte *)(iVar4 + 0x90) = *(byte *)(iVar12 + 2) >> 3 & 1;
+  }
+  RtlInitializeCriticalSection(iVar4);
+  *(int *)(iVar4 + 0x80) = iVar4 + 0x80;
+  *(int *)(iVar4 + 0x84) = iVar4 + 0x80;
+  *(byte *)(iVar4 + 200) = bVar1;
+  *(int *)(iVar4 + 0x30) = iVar4 + 0xd8;
+  *(undefined4 *)(iVar4 + 0x34) = *(undefined4 *)(iVar8 + 0x40);
+  StfcResetBlockCache(iVar4);
+  ObReferenceObject(local_6c);
+  *(int *)(iVar8 + 0x48) = local_6c;
+  lVar7 = 0;
+  *(uint *)(iVar8 + 0x4c) = iVar4 + (uint)bVar1 * 8 + 0xd8;
+  *(uint *)(local_6c + 0x14) = *(uint *)(local_6c + 0x14) & 0xffffffef;
+LAB_8305f7b8:
+  __restgprlr_26(lVar7);
+  return;
 }
 
 
@@ -129,8 +570,32 @@ void StfcCreateDevice(void)
 void StfcDismountVolume(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  int iVar1;
+  int iVar2;
+  undefined8 uVar3;
+  
+  iVar2 = __savegprlr_29();
+  iVar1 = *(int *)(iVar2 + 0x18);
+  KeEnterCriticalRegion();
+  RtlEnterCriticalSection(iVar1);
+  if (*(char *)(iVar1 + 0xcb) == '\0') {
+    *(undefined1 *)(iVar1 + 0xcb) = 1;
+    *(undefined4 *)(iVar1 + 0x88) = 0xc000026e;
+    NtClose(*(undefined4 *)(iVar1 + 0x2c));
+    uVar3 = 0;
+    *(undefined4 *)(iVar1 + 0x2c) = 0;
+    *(undefined4 *)(iVar1 + 0x34) = 0;
+  }
+  else {
+    uVar3 = 0xffffffffc000026e;
+  }
+  RtlLeaveCriticalSection(iVar1);
+  if (-1 < (int)uVar3) {
+    IoDeleteDevice(iVar2);
+  }
+  KeLeaveCriticalRegion();
+  __restgprlr_29(uVar3);
+  return;
 }
 
 
@@ -159,37 +624,161 @@ undefined8 StfcDriverShutdown(void)
 
 // 8305F8D0  StfcAllocateFcb  (line unknown)
 
-undefined8 StfcAllocateFcb(int param_1)
+void * StfcAllocateFcb(int param_1)
 
 {
-  longlong lVar1;
+  void *_Dst;
   
-  lVar1 = ExAllocatePoolTypeWithTag(0x78,0x63467453,(param_1 == 0) + '\x01');
-  if (lVar1 != 0) {
-                    /* WARNING: Subroutine does not return */
-    memset((void *)lVar1,0,0x78);
+  _Dst = (void *)ExAllocatePoolTypeWithTag(0x78,0x63467453,(param_1 == 0) + '\x01');
+  if (_Dst != (void *)0x0) {
+    memset(_Dst,0,0x78);
+    *(undefined4 *)((int)_Dst + 0x10) = 1;
+    if (param_1 != 0) {
+      *(undefined1 *)((int)_Dst + 0x35) = 1;
+    }
+    *(void **)_Dst = _Dst;
+    *(void **)((int)_Dst + 4) = _Dst;
+    *(undefined4 *)((int)_Dst + 0x24) = 0xffffffff;
+    *(undefined4 *)((int)_Dst + 0x28) = 0xffffffff;
   }
-  return 0;
+  return _Dst;
 }
 
 
 // 8305F960  StfcCreateFcb  (line unknown)
 
-void StfcCreateFcb(void)
+void StfcCreateFcb(undefined8 param_1,int *param_2,ulonglong param_3,void *param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_26();
+  byte bVar1;
+  byte bVar2;
+  byte bVar3;
+  uint uVar4;
+  undefined4 uVar5;
+  undefined4 uVar6;
+  uint _Size;
+  undefined8 in_r0;
+  int iVar7;
+  int iVar8;
+  int iVar9;
+  int *piVar10;
+  
+  iVar7 = __savegprlr_26();
+  iVar8 = StfcAllocateFcb(param_3);
+  if (iVar8 != 0) {
+    bVar1 = *(byte *)((int)param_4 + 0x28);
+    uVar4 = *(uint *)((int)param_4 + 0x40);
+    _Size = bVar1 & 0x3f;
+    *(char *)(iVar8 + 0x34) = (char)_Size;
+    *(short *)(iVar8 + 0x36) = (short)(uVar4 >> 6);
+    memcpy((void *)(iVar8 + 0x50),param_4,_Size);
+    if ((bVar1 & 0x80) != 0) {
+      *(byte *)(iVar8 + 0x35) = *(byte *)(iVar8 + 0x35) | 2;
+    }
+    bVar1 = *(byte *)((int)param_4 + 0x31);
+    bVar2 = *(byte *)((int)param_4 + 0x30);
+    bVar3 = *(byte *)((int)param_4 + 0x2f);
+    iVar9 = ((uint)*(byte *)((int)param_4 + 0x2e) * 0x100 + (uint)*(byte *)((int)param_4 + 0x2d)) *
+            0x100 + (uint)*(byte *)((int)param_4 + 0x2c);
+    uVar5 = *(undefined4 *)((int)param_4 + 0x38);
+    uVar6 = *(undefined4 *)((int)param_4 + 0x3c);
+    uVar4 = (((uint)*(byte *)((int)param_4 + 0x2b) * 0x100 + (uint)*(byte *)((int)param_4 + 0x2a)) *
+             0x100 + (uint)*(byte *)((int)param_4 + 0x29)) * 0x1000;
+    *(undefined4 *)(iVar8 + 0x18) = *(undefined4 *)((int)param_4 + 0x34);
+    *(undefined4 *)(iVar8 + 0x40) = uVar5;
+    *(uint *)(iVar8 + 0x20) = ((uint)bVar1 * 0x100 + (uint)bVar2) * 0x100 + (uint)bVar3;
+    *(int *)(iVar8 + 0x14) = iVar9 * 0x1000;
+    *(uint *)(iVar8 + 0x1c) = uVar4;
+    *(undefined4 *)(iVar8 + 0x44) = uVar6;
+    if ((*(byte *)(iVar8 + 0x35) & 2) == 0) {
+      if ((uint)(iVar9 * 0x1000) < uVar4) {
+        trapWord(0x1f,in_r0,0x19);
+      }
+      if (*(uint *)(iVar8 + 0x14) < *(uint *)(iVar8 + 0x18)) {
+        trapWord(0x1f,in_r0,0x19);
+      }
+    }
+    if (((*(byte *)((int)param_4 + 0x28) & 0x40) == 0) || (iVar9 == 0)) {
+      *(undefined4 *)(iVar8 + 0x24) = 0xffffffff;
+      *(undefined4 *)(iVar8 + 0x28) = 0xffffffff;
+    }
+    else {
+      *(undefined4 *)(iVar8 + 0x28) = 0;
+      *(int *)(iVar8 + 0x30) = *(int *)(iVar8 + 0x20);
+      *(int *)(iVar8 + 0x24) = *(int *)(iVar8 + 0x20) + iVar9 + -1;
+      *(undefined4 *)(iVar8 + 0x2c) = *(undefined4 *)(iVar8 + 0x14);
+    }
+    *(int **)(iVar8 + 8) = param_2;
+    param_2[4] = param_2[4] + 1;
+    if (((param_3 & 0xffffffff) != 0) ||
+       (piVar10 = (int *)(iVar7 + 0x78), (*(byte *)((int)param_2 + 0x35) & 4) == 0)) {
+      piVar10 = param_2;
+    }
+    iVar7 = *piVar10;
+    *(int **)(iVar8 + 0x4c) = piVar10;
+    *(int *)(iVar8 + 0x48) = iVar7;
+    *(int *)(iVar7 + 4) = iVar8 + 0x48;
+    *piVar10 = iVar8 + 0x48;
+  }
+  __restgprlr_26(iVar8);
+  return;
 }
 
 
 // 8305FB08  StfcCreateCloneFcb  (line unknown)
 
-void StfcCreateCloneFcb(void)
+void StfcCreateCloneFcb(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  byte bVar1;
+  undefined2 uVar2;
+  undefined4 uVar3;
+  undefined4 uVar4;
+  undefined4 uVar5;
+  undefined4 uVar6;
+  undefined4 uVar7;
+  undefined4 uVar8;
+  undefined4 uVar9;
+  undefined4 uVar10;
+  undefined4 uVar11;
+  int iVar12;
+  int iVar13;
+  
+  iVar12 = __savegprlr_29();
+  iVar13 = StfcAllocateFcb(param_2);
+  if (iVar13 != 0) {
+    bVar1 = *(byte *)(iVar12 + 0x34);
+    uVar2 = *(undefined2 *)(iVar12 + 0x36);
+    *(byte *)(iVar13 + 0x34) = bVar1;
+    *(undefined2 *)(iVar13 + 0x36) = uVar2;
+    memcpy((void *)(iVar13 + 0x50),(void *)(iVar12 + 0x50),(uint)bVar1);
+    if ((*(byte *)(iVar12 + 0x35) & 2) != 0) {
+      *(byte *)(iVar13 + 0x35) = *(byte *)(iVar13 + 0x35) | 2;
+    }
+    uVar3 = *(undefined4 *)(iVar12 + 0x14);
+    uVar4 = *(undefined4 *)(iVar12 + 0x18);
+    uVar5 = *(undefined4 *)(iVar12 + 0x1c);
+    uVar6 = *(undefined4 *)(iVar12 + 0x40);
+    uVar7 = *(undefined4 *)(iVar12 + 0x44);
+    uVar8 = *(undefined4 *)(iVar12 + 0x24);
+    uVar9 = *(undefined4 *)(iVar12 + 0x28);
+    uVar10 = *(undefined4 *)(iVar12 + 0x2c);
+    uVar11 = *(undefined4 *)(iVar12 + 0x30);
+    *(undefined4 *)(iVar13 + 0x20) = *(undefined4 *)(iVar12 + 0x20);
+    *(undefined4 *)(iVar13 + 0x14) = uVar3;
+    *(undefined4 *)(iVar13 + 0x18) = uVar4;
+    *(undefined4 *)(iVar13 + 0x1c) = uVar5;
+    *(undefined4 *)(iVar13 + 0x40) = uVar6;
+    *(undefined4 *)(iVar13 + 0x44) = uVar7;
+    *(undefined4 *)(iVar13 + 0x24) = uVar8;
+    *(undefined4 *)(iVar13 + 0x28) = uVar9;
+    *(undefined4 *)(iVar13 + 0x2c) = uVar10;
+    *(undefined4 *)(iVar13 + 0x30) = uVar11;
+    *(int *)(iVar13 + 0xc) = iVar12;
+    *(int *)(iVar12 + 0xc) = iVar13;
+  }
+  __restgprlr_29(iVar13);
+  return;
 }
 
 
@@ -239,21 +828,118 @@ void StfcDereferenceFcb(int *param_1)
 
 // 8305FC70  StfcReferenceFcb  (line unknown)
 
-void StfcReferenceFcb(void)
+void StfcReferenceFcb(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  int iVar1;
+  undefined8 in_r0;
+  int *piVar2;
+  int *piVar3;
+  int *piVar4;
+  int *piVar5;
+  int *piVar6;
+  
+  piVar2 = (int *)__savegprlr_28();
+  if (((*(byte *)((int)piVar2 + 0x35) & 4) == 0) &&
+     ((bool)(*(byte *)((int)piVar2 + 0x35) & 1) != (param_2 != 0))) {
+    piVar6 = (int *)piVar2[3];
+    if (piVar6 == (int *)0x0) {
+      piVar3 = (int *)StfcCreateCloneFcb(piVar2,param_2);
+      piVar6 = piVar2;
+      piVar5 = (int *)0x0;
+      if (piVar3 != (int *)0x0) {
+        do {
+          piVar4 = piVar3;
+          if (piVar5 != (int *)0x0) {
+            piVar5[2] = (int)piVar4;
+            iVar1 = *piVar4;
+            piVar5[0x13] = (int)piVar4;
+            piVar5[0x12] = iVar1;
+            *(int **)(iVar1 + 4) = piVar5 + 0x12;
+            *piVar4 = (int)(piVar5 + 0x12);
+          }
+          piVar6 = (int *)piVar6[2];
+          if ((*(byte *)((int)piVar6 + 0x35) & 4) != 0) {
+            piVar3 = piVar6;
+            piVar5 = piVar6;
+            if ((param_2 & 0xffffffff) == 0) {
+              piVar5 = piVar6 + 0x10;
+            }
+LAB_8305fd78:
+            piVar4[2] = (int)piVar3;
+            piVar3[4] = piVar3[4] + 1;
+            iVar1 = *piVar5;
+            piVar4[0x12] = iVar1;
+            piVar4[0x13] = (int)piVar5;
+            *(int **)(iVar1 + 4) = piVar4 + 0x12;
+            *piVar5 = (int)(piVar4 + 0x12);
+            piVar2 = (int *)piVar2[3];
+            goto LAB_8305fdb8;
+          }
+          piVar3 = (int *)piVar6[3];
+          piVar5 = piVar3;
+          if (piVar3 != (int *)0x0) goto LAB_8305fd78;
+          piVar3 = (int *)StfcCreateCloneFcb(piVar6,param_2);
+          piVar5 = piVar4;
+        } while (piVar3 != (int *)0x0);
+        if ((piVar6 != piVar2) && (StfcDereferenceFcb(piVar2[3]), piVar2[3] != 0)) {
+          trapWord(0x1f,in_r0,0x19);
+        }
+      }
+      piVar2 = (int *)0x0;
+    }
+    else {
+      piVar6[4] = piVar6[4] + 1;
+      piVar2 = piVar6;
+    }
+  }
+  else {
+    piVar2[4] = piVar2[4] + 1;
+  }
+LAB_8305fdb8:
+  __restgprlr_28(piVar2);
+  return;
 }
 
 
 // 8305FDC0  StfcFindOpenChildFcb  (line unknown)
 
-void StfcFindOpenChildFcb(void)
+void StfcFindOpenChildFcb(undefined8 param_1,undefined2 *param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  undefined4 *puVar1;
+  bool bVar2;
+  undefined4 *puVar3;
+  int iVar4;
+  undefined4 *puVar5;
+  undefined4 *puVar6;
+  
+  puVar3 = (undefined4 *)__savegprlr_27();
+  bVar2 = false;
+  puVar6 = puVar3;
+  do {
+    for (puVar1 = (undefined4 *)*puVar6; puVar1 != puVar6; puVar1 = (undefined4 *)*puVar1) {
+      puVar5 = puVar1 + -0x12;
+      iVar4 = RtlCompareStringN(*(undefined4 *)(param_2 + 2),*param_2,puVar1 + 2,
+                                *(undefined1 *)(puVar1 + -5),1);
+      if (iVar4 == 0) goto LAB_8305fe50;
+    }
+    if (bVar2) goto LAB_8305fe4c;
+    if ((*(byte *)((int)puVar3 + 0x35) & 4) == 0) {
+      puVar6 = (undefined4 *)puVar3[3];
+      if (puVar6 == (undefined4 *)0x0) {
+LAB_8305fe4c:
+        puVar5 = (undefined4 *)0x0;
+LAB_8305fe50:
+        __restgprlr_27(puVar5);
+        return;
+      }
+    }
+    else {
+      puVar6 = puVar3 + 0x10;
+    }
+    bVar2 = true;
+  } while( true );
 }
 
 
@@ -409,43 +1095,387 @@ ulonglong StfcComputeLevelNBackingHashBlockNumber(int param_1,uint param_2,int p
 }
 
 
-// 83060260  StfcEndDataBlockUpdate  (line unknown)
+// 83060170  StfcResetWriteableDirectoryBlock  (line unknown)
 
-void StfcEndDataBlockUpdate(void)
+void StfcResetWriteableDirectoryBlock(int param_1,ulonglong param_2,uint param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  int iVar1;
+  ulonglong uVar2;
+  uint uVar3;
+  undefined8 in_r0;
+  longlong lVar4;
+  undefined4 *puVar5;
+  byte *pbVar6;
+  
+  if ((param_2 & 0xfff) != 0) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  if (param_3 < param_3 + 0x1000) {
+    pbVar6 = (byte *)(param_3 + 0x29);
+    lVar4 = (ulonglong)(((param_3 + 0x1000) - param_3) - 1 >> 6) + 1;
+    do {
+      if ((pbVar6[-1] & 0x80) == 0) {
+        uVar2 = ((ulonglong)*(uint *)(pbVar6 + 0xb) + 0xfff & 0xffffffff) >> 0xc;
+        if (uVar2 < ((ulonglong)pbVar6[2] * 0x100 + (ulonglong)pbVar6[1]) * 0x100 +
+                    (ulonglong)*pbVar6) {
+          *pbVar6 = (byte)uVar2;
+          pbVar6[1] = (byte)(uVar2 >> 8);
+          pbVar6[2] = (byte)(uVar2 >> 0x10);
+        }
+      }
+      pbVar6 = pbVar6 + 0x40;
+      lVar4 = lVar4 + -1;
+    } while (lVar4 != 0);
+  }
+  uVar2 = (param_2 & 0xffffffff) >> 6;
+  puVar5 = *(undefined4 **)(param_1 + 0x80);
+  while (puVar5 != (undefined4 *)(param_1 + 0x80)) {
+    iVar1 = puVar5[-0x12];
+    puVar5 = (undefined4 *)*puVar5;
+    if (((((*(byte *)(iVar1 + 0x35) & 2) == 0) && (uVar2 <= *(ushort *)(iVar1 + 0x36))) &&
+        ((ulonglong)*(ushort *)(iVar1 + 0x36) < uVar2 + 0x40)) &&
+       (uVar3 = *(int *)(iVar1 + 0x18) + 0xfffU & 0xfffff000, uVar3 < *(uint *)(iVar1 + 0x1c))) {
+      *(uint *)(iVar1 + 0x1c) = uVar3;
+    }
+  }
+  return;
+}
+
+
+// 83060260  StfcEndDataBlockUpdate  (line unknown)
+
+void StfcEndDataBlockUpdate
+               (undefined8 param_1,ulonglong param_2,undefined8 param_3,longlong param_4)
+
+{
+  undefined8 in_r0;
+  int iVar2;
+  undefined8 uVar1;
+  
+  iVar2 = __savegprlr_29();
+  if (*(char *)(iVar2 + 0xce) == '\0') {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  if ((ulonglong)*(uint *)(iVar2 + 0x9c) <= (param_2 & 0xffffffff)) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  XeCryptSha(param_3,0x1000,0,0,0,0,
+             (param_2 + ((param_2 & 0xffffffff) / 0xaa) * -0xaa) * 0x18 + param_4,0x14);
+  uVar1 = StfcDereferenceBlock(iVar2,param_3);
+  StfcDereferenceBlock(uVar1,param_4);
+  __restgprlr_29();
+  return;
+}
+
+
+// 830602F0  StfcFillDirectoryEntryFromFcb  (line unknown)
+
+void StfcFillDirectoryEntryFromFcb(undefined8 param_1,ulonglong param_2,void *param_3)
+
+{
+  byte bVar1;
+  undefined2 uVar2;
+  uint uVar3;
+  uint uVar4;
+  int iVar5;
+  undefined4 uVar6;
+  undefined4 uVar7;
+  undefined4 uVar8;
+  uint uVar9;
+  uint uVar10;
+  undefined8 in_r0;
+  int iVar11;
+  int iVar12;
+  int iVar13;
+  byte bVar14;
+  
+  iVar11 = __savegprlr_25();
+  uVar3 = *(uint *)(iVar11 + 0x1c);
+  uVar4 = *(uint *)(iVar11 + 0x14);
+  iVar5 = *(int *)(iVar11 + 0x20);
+  bVar14 = 0;
+  uVar9 = uVar3 >> 0xc;
+  uVar10 = uVar4 >> 0xc;
+  if (*(int *)(iVar11 + 0x28) == 0) {
+    if (uVar10 == 0) {
+      trapWord(0x1f,in_r0,0x19);
+    }
+    if (*(int *)(iVar11 + 0x2c) != *(int *)(iVar11 + 0x14)) {
+      if (*(int *)(iVar11 + 0x2c) + 0x1000 != *(int *)(iVar11 + 0x14)) goto LAB_83060380;
+      iVar12 = *(int *)(iVar11 + 0x24);
+      iVar13 = iVar5 + uVar10 + -1;
+      goto LAB_83060374;
+    }
+  }
+  else {
+    if (uVar10 != 2) goto LAB_83060380;
+    iVar13 = *(int *)(iVar11 + 0x24);
+    iVar12 = iVar5 + 1;
+LAB_83060374:
+    if (iVar12 != iVar13) goto LAB_83060380;
+  }
+  bVar14 = 1;
+LAB_83060380:
+  memcpy(param_3,(void *)(iVar11 + 0x50),0x28);
+  bVar1 = *(byte *)(iVar11 + 0x35);
+  bVar14 = (bVar14 | bVar1 & 0xfe) << 6;
+  *(byte *)((int)param_3 + 0x28) = bVar14 | *(byte *)((int)param_3 + 0x28) & 0x3f;
+  if (((param_2 & 0xffffffff) == 0) || ((bVar1 & 8) == 0)) {
+    *(byte *)((int)param_3 + 0x28) = bVar14 | *(byte *)(iVar11 + 0x34) & 0x3f;
+  }
+  else {
+    *(byte *)((int)param_3 + 0x28) = bVar14;
+  }
+  iVar12 = *(int *)(iVar11 + 8);
+  uVar6 = *(undefined4 *)(iVar11 + 0x18);
+  uVar7 = *(undefined4 *)(iVar11 + 0x40);
+  uVar8 = *(undefined4 *)(iVar11 + 0x44);
+  *(char *)((int)param_3 + 0x2a) = (char)(uVar9 >> 8);
+  uVar2 = *(undefined2 *)(iVar12 + 0x36);
+  *(byte *)((int)param_3 + 0x2b) = (byte)(uVar3 >> 0x1c);
+  *(char *)((int)param_3 + 0x29) = (char)uVar9;
+  *(char *)((int)param_3 + 0x2c) = (char)uVar10;
+  *(char *)((int)param_3 + 0x2d) = (char)(uVar4 >> 0x14);
+  *(byte *)((int)param_3 + 0x2e) = (byte)(uVar4 >> 0x1c);
+  *(char *)((int)param_3 + 0x2f) = (char)iVar5;
+  *(char *)((int)param_3 + 0x30) = (char)((uint)iVar5 >> 8);
+  *(char *)((int)param_3 + 0x31) = (char)((uint)iVar5 >> 0x10);
+  *(undefined2 *)((int)param_3 + 0x32) = uVar2;
+  *(undefined4 *)((int)param_3 + 0x34) = uVar6;
+  *(undefined4 *)((int)param_3 + 0x38) = uVar7;
+  *(undefined4 *)((int)param_3 + 0x3c) = uVar8;
+  __restgprlr_25();
+  return;
 }
 
 
 // 83060440  StfcFsdQueryVolumeInformation  (line unknown)
 
-void StfcFsdQueryVolumeInformation(void)
+void StfcFsdQueryVolumeInformation(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  int iVar1;
+  int iVar2;
+  undefined4 *puVar3;
+  ulonglong *puVar4;
+  int iVar5;
+  undefined8 in_r0;
+  int iVar6;
+  uint uVar7;
+  int iVar8;
+  
+  iVar6 = __savegprlr_28();
+  iVar5 = (int)param_2;
+  iVar1 = *(int *)(iVar5 + 0x50);
+  RtlEnterCriticalSection();
+  iVar8 = *(int *)(iVar6 + 0x88);
+  if (iVar8 == 0) {
+    memset(*(void **)(iVar5 + 0x1c),0,*(size_t *)(iVar1 + 4));
+    iVar2 = *(int *)(iVar1 + 8);
+    iVar8 = 0;
+    if (iVar2 == 1) {
+      uVar7 = 0x11;
+    }
+    else if (iVar2 == 3) {
+      puVar4 = *(ulonglong **)(iVar5 + 0x1c);
+      uVar7 = *(uint *)(iVar6 + 0xa0);
+      if ((*(char *)(iVar6 + 0xcd) == '\0') || (*(uint *)(iVar6 + 0x98) < *(uint *)(iVar6 + 0x9c)))
+      {
+        *puVar4 = (ulonglong)*(uint *)(iVar6 + 0x9c);
+      }
+      else {
+        *puVar4 = (ulonglong)*(uint *)(iVar6 + 0x98);
+        uVar7 = (uVar7 - *(int *)(iVar6 + 0x9c)) + *(int *)(iVar6 + 0x98);
+      }
+      if (*(uint *)(iVar6 + 0xa8) <= uVar7) {
+        uVar7 = uVar7 - *(uint *)(iVar6 + 0xa8);
+      }
+      puVar4[1] = (ulonglong)uVar7;
+      *(undefined4 *)(puVar4 + 2) = 8;
+      uVar7 = 0x18;
+      *(undefined4 *)((int)puVar4 + 0x14) = 0x200;
+    }
+    else if (iVar2 == 4) {
+      puVar3 = *(undefined4 **)(iVar5 + 0x1c);
+      uVar7 = 8;
+      *puVar3 = 0x3d;
+      puVar3[1] = (uint)*(byte *)(iVar6 + 0xcf);
+    }
+    else if (iVar2 == 5) {
+      puVar3 = *(undefined4 **)(iVar5 + 0x1c);
+      *puVar3 = 0;
+      puVar3[1] = 0x28;
+      puVar3[2] = 4;
+      if (*(uint *)(iVar1 + 4) < 0x10) {
+        uVar7 = 0xc;
+        iVar8 = -0x7ffffffb;
+      }
+      else {
+        uVar7 = 0x10;
+        puVar3[3] = 0x53544643;
+      }
+    }
+    else {
+      uVar7 = 0;
+      iVar8 = -0x3ffffff3;
+    }
+    *(uint *)(iVar5 + 0x14) = uVar7;
+    if (*(uint *)(iVar1 + 4) < uVar7) {
+      trapWord(0x1f,in_r0,0x19);
+    }
+  }
+  RtlLeaveCriticalSection(iVar6);
+  *(int *)(iVar5 + 0x10) = iVar8;
+  IoCompleteRequest(param_2,1);
+  __restgprlr_28();
+  return;
 }
 
 
 // 830605D0  StfcSynchronousReadFile  (line unknown)
+// global DAT_85645230 register:0000005c HighGlobal int (4)
 
-void StfcSynchronousReadFile(void)
+void StfcSynchronousReadFile
+               (undefined8 param_1,undefined8 param_2,ulonglong param_3,undefined8 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined4 uVar1;
+  int iVar3;
+  ulonglong uVar2;
+  uint local_30;
+  uint local_2c;
+  undefined8 local_28 [5];
+  
+  iVar3 = __savegprlr_29();
+  uVar1 = *(undefined4 *)(iVar3 + 0x2c);
+  DAT_85645230 = DAT_85645230 + 1;
+  local_28[0] = param_4;
+  uVar2 = NtReadFile(*(undefined4 *)(iVar3 + 0x28),uVar1,0,0,&local_30,param_2,param_3,local_28);
+  if ((int)uVar2 == 0x103) {
+    NtWaitForSingleObjectEx(uVar1,0,0,0);
+    uVar2 = (ulonglong)local_30;
+  }
+  if ((-1 < (int)uVar2) && ((param_3 & 0xffffffff) != (ulonglong)local_2c)) {
+    uVar2 = 0xffffffffc0000185;
+  }
+  __restgprlr_29(uVar2);
+  return;
+}
+
+
+// 83060668  StfcSynchronousWriteFile  (line unknown)
+// global DAT_85645234 register:0000005c HighGlobal int (4)
+
+void StfcSynchronousWriteFile
+               (undefined8 param_1,undefined8 param_2,ulonglong param_3,undefined8 param_4)
+
+{
+  undefined4 uVar1;
+  int iVar3;
+  ulonglong uVar2;
+  uint local_30;
+  uint local_2c;
+  undefined8 local_28 [5];
+  
+  iVar3 = __savegprlr_29();
+  uVar1 = *(undefined4 *)(iVar3 + 0x2c);
+  DAT_85645234 = DAT_85645234 + 1;
+  local_28[0] = param_4;
+  uVar2 = NtWriteFile(*(undefined4 *)(iVar3 + 0x28),uVar1,0,0,&local_30,param_2,param_3,local_28);
+  if ((int)uVar2 == 0x103) {
+    NtWaitForSingleObjectEx(uVar1,0,0,0);
+    uVar2 = (ulonglong)local_30;
+  }
+  if ((-1 < (int)uVar2) && ((param_3 & 0xffffffff) != (ulonglong)local_2c)) {
+    uVar2 = 0xffffffffc0000185;
+  }
+  __restgprlr_29(uVar2);
+  return;
+}
+
+
+// 83060700  StfcSynchronousWriteFileGather  (line unknown)
+// global DAT_85645234 register:0000005c HighGlobal int (4)
+
+void StfcSynchronousWriteFileGather
+               (undefined8 param_1,undefined8 param_2,ulonglong param_3,undefined8 param_4)
+
+{
+  undefined4 uVar1;
+  int iVar3;
+  ulonglong uVar2;
+  uint local_30;
+  uint local_2c;
+  undefined8 local_28 [5];
+  
+  iVar3 = __savegprlr_29();
+  uVar1 = *(undefined4 *)(iVar3 + 0x2c);
+  DAT_85645234 = DAT_85645234 + 1;
+  local_28[0] = param_4;
+  uVar2 = NtWriteFileGather(*(undefined4 *)(iVar3 + 0x28),uVar1,0,0,&local_30,param_2,param_3,
+                            local_28);
+  if ((int)uVar2 == 0x103) {
+    NtWaitForSingleObjectEx(uVar1,0,0,0);
+    uVar2 = (ulonglong)local_30;
+  }
+  if ((-1 < (int)uVar2) && ((param_3 & 0xffffffff) != (ulonglong)local_2c)) {
+    uVar2 = 0xffffffffc0000185;
+  }
+  __restgprlr_29(uVar2);
+  return;
 }
 
 
 // 83060798  StfcWorkerThread  (line unknown)
+// global DAT_8564522c register:0000005c HighGlobal int (4)
 
 void StfcWorkerThread(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_25();
+  int *piVar1;
+  int *piVar2;
+  int iVar3;
+  int iVar5;
+  undefined8 uVar4;
+  int iVar6;
+  
+  iVar5 = __savegprlr_25();
+  if (*(int *)(iVar5 + 0x20) == 0) {
+    do {
+      KeWaitForSingleObject(iVar5 + 0x10,0,0,0,0);
+      while( true ) {
+        uVar4 = KfAcquireSpinLock(iVar5 + 4);
+        piVar1 = *(int **)(iVar5 + 8);
+        piVar2 = (int *)piVar1[1];
+        iVar6 = *piVar1;
+        *piVar2 = iVar6;
+        *(int **)(iVar6 + 4) = piVar2;
+        KfReleaseSpinLock(iVar5 + 4,uVar4);
+        if (piVar1 == (int *)(iVar5 + 8)) break;
+        DAT_8564522c = DAT_8564522c + 1;
+        (*(code *)(&PTR_StfcFsdCreate_834e217c)[*(byte *)piVar1[8]])
+                  (*(undefined4 *)(*(int *)((byte *)piVar1[8] + 0x14) + 0x18),piVar1 + -0xc);
+      }
+    } while (*(int *)(iVar5 + 0x20) == 0);
+  }
+  iVar6 = iVar5 + 4;
+  uVar4 = KfAcquireSpinLock(iVar6);
+  piVar1 = *(int **)(iVar5 + 8);
+  while( true ) {
+    piVar2 = (int *)piVar1[1];
+    iVar3 = *piVar1;
+    *piVar2 = iVar3;
+    *(int **)(iVar3 + 4) = piVar2;
+    KfReleaseSpinLock(iVar6,uVar4);
+    if (piVar1 == (int *)(iVar5 + 8)) break;
+    piVar1[-8] = -0x3ffffd92;
+    IoCompleteRequest(piVar1 + -0xc,1);
+    uVar4 = KfAcquireSpinLock(iVar6);
+    piVar1 = *(int **)(iVar5 + 8);
+  }
+  __restgprlr_25();
+  return;
 }
 
 
@@ -576,31 +1606,293 @@ void ObDissectName(undefined8 param_1,short *param_2,short *param_3)
 
 // 83060B58  IopCopyTemplateFileName  (line unknown)
 
-void IopCopyTemplateFileName(void)
+void IopCopyTemplateFileName(undefined8 param_1,ulonglong param_2,ushort *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_24();
+  undefined2 *puVar1;
+  bool bVar2;
+  undefined8 in_r0;
+  undefined2 *puVar4;
+  uint uVar5;
+  undefined2 uVar6;
+  undefined8 uVar3;
+  undefined2 *puVar7;
+  byte *pbVar8;
+  int iVar9;
+  int iVar10;
+  byte *pbVar11;
+  byte *pbVar12;
+  
+  puVar4 = (undefined2 *)__savegprlr_24();
+  pbVar11 = *(byte **)(param_3 + 2);
+  puVar1 = *(undefined2 **)(puVar4 + 2);
+  bVar2 = false;
+  pbVar8 = pbVar11 + *param_3;
+  puVar7 = puVar1;
+  if (pbVar11 < pbVar8) {
+    iVar9 = (int)pbVar8 - (int)pbVar11;
+    do {
+      uVar5 = (uint)*pbVar11;
+      pbVar12 = pbVar11 + 1;
+      iVar10 = iVar9 + -1;
+      if (((param_2 & 0xffffffff) != 0) && (0x7f < uVar5)) {
+        if (0xbf < uVar5) {
+          if (uVar5 < 0xe0) {
+            if (0 < iVar10) {
+              if (*pbVar12 - 0x80 < 0x40) {
+                uVar5 = (uVar5 & 0x1f) << 6 | *pbVar12 - 0x80 & 0x3f;
+                pbVar12 = pbVar11 + 2;
+                iVar10 = iVar9 + -2;
+                goto LAB_83060c30;
+              }
+            }
+          }
+          else if ((uVar5 < 0xf0) && (1 < iVar10)) {
+            if ((*pbVar12 - 0x80 < 0x40) && (pbVar11[2] - 0x80 < 0x40)) {
+              uVar5 = ((uVar5 & 0xf) << 6 | *pbVar12 - 0x80 & 0x3f) << 6 | pbVar11[2] - 0x80 & 0x3f;
+              pbVar12 = pbVar11 + 3;
+              iVar10 = iVar9 + -3;
+              goto LAB_83060c30;
+            }
+          }
+        }
+LAB_83060c94:
+        uVar3 = 0;
+        goto LAB_83060c8c;
+      }
+LAB_83060c30:
+      iVar9 = iVar10;
+      pbVar11 = pbVar12;
+      if (bVar2) {
+        if (uVar5 != 0x2e) goto LAB_83060c94;
+        bVar2 = false;
+      }
+      if (uVar5 == 0x2a) {
+        bVar2 = true;
+        uVar6 = 0x2a;
+      }
+      else {
+        uVar6 = RtlUpcaseUnicodeChar();
+      }
+      *puVar7 = uVar6;
+      puVar7 = puVar7 + 1;
+    } while (pbVar11 < pbVar8);
+  }
+  *puVar4 = (short)((int)puVar7 - (int)puVar1);
+  if ((uint)(ushort)puVar4[1] < ((int)puVar7 - (int)puVar1 & 0xffffU)) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  uVar3 = 1;
+LAB_83060c8c:
+  __restgprlr_24(uVar3);
+  return;
+}
+
+
+// 83060CA0  IoCreateDirectoryEnumContext  (line unknown)
+
+void IoCreateDirectoryEnumContext
+               (undefined8 param_1,ulonglong param_2,undefined8 param_3,undefined4 *param_4)
+
+{
+  int iVar2;
+  undefined4 *puVar3;
+  undefined8 uVar1;
+  ulonglong uVar4;
+  longlong lVar5;
+  
+  __savegprlr_26();
+  if ((param_2 & 0xffffffff) == 0) {
+LAB_83060cf0:
+    lVar5 = 0;
+  }
+  else {
+    uVar4 = (ulonglong)*(ushort *)param_2;
+    if ((uVar4 == 0) || ((uVar4 == 1 && (**(char **)((ushort *)param_2 + 2) == '*'))))
+    goto LAB_83060cf0;
+    lVar5 = uVar4 << 1;
+  }
+  iVar2 = ObIsTitleObject();
+  puVar3 = (undefined4 *)ExAllocatePoolTypeWithTag(lVar5 + 0xc,0x65446f49,(iVar2 == 0) + '\x01');
+  if (puVar3 == (undefined4 *)0x0) {
+    uVar1 = 0xffffffffc000009a;
+  }
+  else {
+    *puVar3 = 0;
+    puVar3[1] = 0;
+    puVar3[2] = 0;
+    if (lVar5 != 0) {
+      *(short *)((int)puVar3 + 6) = (short)lVar5;
+      puVar3[2] = puVar3 + 3;
+      iVar2 = IopCopyTemplateFileName(puVar3 + 1,param_3,param_2);
+      if (iVar2 == 0) {
+        ExFreePool(puVar3);
+        uVar1 = 0xffffffffc000000d;
+        goto LAB_83060d7c;
+      }
+    }
+    *param_4 = puVar3;
+    uVar1 = 0;
+  }
+LAB_83060d7c:
+  __restgprlr_26(uVar1);
+  return;
 }
 
 
 // 83060D88  IoIsNameInExpression  (line unknown)
 
-void IoIsNameInExpression(void)
+void IoIsNameInExpression(undefined8 param_1,ulonglong param_2,uint param_3,ulonglong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_26();
+  undefined8 in_r0;
+  ushort *puVar1;
+  uint uVar2;
+  bool bVar3;
+  ulonglong uVar4;
+  ushort *puVar5;
+  uint uVar6;
+  short *psVar7;
+  char *pcVar8;
+  ushort *puVar9;
+  ushort *puVar10;
+  
+  puVar1 = (ushort *)__savegprlr_26();
+  if (*puVar1 == 0) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  if (((param_4 & 0xffffffff) != 0) && ((param_3 & 1) != 0)) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  if (param_3 != 0) {
+    uVar4 = param_2 + param_3;
+    puVar5 = (ushort *)((uint)*puVar1 + (int)*(ushort **)(puVar1 + 2));
+    puVar1 = *(ushort **)(puVar1 + 2);
+LAB_83060e90:
+    do {
+      puVar9 = (ushort *)param_2;
+      if (puVar5 <= puVar1) {
+        bVar3 = (ushort *)uVar4 == puVar9;
+        goto LAB_83060ea4;
+      }
+      uVar6 = (uint)*puVar1;
+      puVar10 = puVar1 + 1;
+      if (uVar6 == 0x2a) {
+        if (puVar10 == puVar5) {
+          bVar3 = true;
+          goto LAB_83060ea4;
+        }
+        if (*puVar10 != 0x2e) {
+          trapWord(0x1f,in_r0,0x19);
+        }
+        puVar1 = puVar1 + 2;
+        if ((param_4 & 0xffffffff) == 0) {
+          do {
+            if ((param_2 & 0xffffffff) == (uVar4 & 0xffffffff)) break;
+            pcVar8 = (char *)param_2;
+            param_2 = param_2 + 1;
+          } while (*pcVar8 != '.');
+        }
+        else {
+          do {
+            if ((param_2 & 0xffffffff) == (uVar4 & 0xffffffff)) break;
+            psVar7 = (short *)param_2;
+            param_2 = param_2 + 2;
+          } while (*psVar7 != 0x2e);
+        }
+        goto LAB_83060e90;
+      }
+      if ((param_2 & 0xffffffff) == (uVar4 & 0xffffffff)) break;
+      if ((param_4 & 0xffffffff) == 0) {
+        uVar2 = (uint)*(byte *)puVar9;
+        param_2 = param_2 + 1;
+      }
+      else {
+        uVar2 = (uint)*puVar9;
+        param_2 = param_2 + 2;
+      }
+      puVar1 = puVar10;
+    } while (((uVar6 == 0x3f) || (uVar2 == uVar6)) ||
+            (uVar2 = RtlUpcaseUnicodeChar(), uVar2 == uVar6));
+  }
+  bVar3 = false;
+LAB_83060ea4:
+  __restgprlr_26(bVar3);
+  return;
 }
 
 
 // 83060EB8  StfcFlushBlockCacheEntry  (line unknown)
 
-void StfcFlushBlockCacheEntry(void)
+void StfcFlushBlockCacheEntry(undefined8 param_1,ulonglong param_2,uint *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_23();
+  byte bVar1;
+  uint uVar2;
+  uint *puVar3;
+  undefined8 in_r0;
+  int iVar5;
+  undefined8 uVar4;
+  ulonglong uVar6;
+  longlong lVar7;
+  int *piVar8;
+  longlong lVar9;
+  ulonglong uVar10;
+  ulonglong uVar11;
+  int local_d0 [52];
+  
+  iVar5 = __savegprlr_23();
+  bVar1 = *(byte *)((int)param_3 + 7);
+  uVar6 = (ulonglong)*param_3;
+  if ((bVar1 & 0x40) == 0) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  local_d0[0] = (int)((param_2 & 0xffffffff) << 0xc) + *(int *)(iVar5 + 0x34);
+  StfcCleanBlockCacheEntry(iVar5);
+  if ((bVar1 & 3) == 0) {
+    uVar11 = 1;
+    uVar10 = (ulonglong)*(byte *)((int)param_3 + 6);
+    lVar7 = *(uint *)(iVar5 + 0xac) + uVar6;
+    uVar2 = *(uint *)(iVar5 + 0x30);
+    if (uVar10 != *(byte *)(iVar5 + 0xc9)) {
+      piVar8 = local_d0;
+      do {
+        lVar9 = uVar10 * 8 + (ulonglong)uVar2;
+        puVar3 = (uint *)lVar9;
+        if ((((*(char *)(puVar3 + 1) == '\0') && ((*(byte *)((int)puVar3 + 7) & 0x40) != 0)) &&
+            ((ulonglong)*puVar3 == (uVar11 + uVar6 & 0xffffffff))) &&
+           ((*(byte *)((int)puVar3 + 7) & 3) == 0)) {
+          StfcCleanBlockCacheEntry(iVar5,uVar10,lVar9);
+          uVar11 = uVar11 + 1;
+          piVar8 = piVar8 + 1;
+          *piVar8 = (int)(uVar10 << 0xc) + *(int *)(iVar5 + 0x34);
+          if ((uVar11 & 0xffffffff) == 0x20) break;
+        }
+        uVar10 = (ulonglong)*(byte *)((int)puVar3 + 6);
+      } while (uVar10 != *(byte *)(iVar5 + 0xc9));
+    }
+  }
+  else {
+    if (((bVar1 & 3) == 0) || (3 < ((ulonglong)bVar1 & 3))) {
+      trapWord(0x1f,in_r0,0x19);
+    }
+    lVar7 = StfcComputeLevelNBackingHashBlockNumber(iVar5,uVar6,((ulonglong)bVar1 & 3) - 1);
+    uVar11 = 1;
+  }
+  if ((uVar11 & 0xffffffff) == 1) {
+    uVar4 = StfcSynchronousWriteFile(iVar5,local_d0[0],0x1000);
+  }
+  else {
+    uVar4 = StfcSynchronousWriteFileGather
+                      (iVar5,local_d0,(uVar11 & 0xfffff) << 0xc,
+                       ((((ulonglong)(*(byte *)((int)param_3 + 7) >> 5) & 1) + lVar7) * 0x1000 &
+                       0xffffffff000) + *(longlong *)(iVar5 + 0x20));
+  }
+  if ((int)uVar4 < 0) {
+    StfcSetPersistentStatus(iVar5,uVar4);
+  }
+  __restgprlr_23(uVar4);
+  return;
 }
 
 
@@ -609,18 +1901,89 @@ void StfcFlushBlockCacheEntry(void)
 void StfcFlushInAllocationSupportBlocks(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  byte bVar1;
+  int iVar2;
+  undefined8 in_r0;
+  int iVar4;
+  undefined8 uVar3;
+  int iVar5;
+  int iVar6;
+  
+  iVar4 = __savegprlr_28();
+  if (*(char *)(iVar4 + 0xcc) == '\0') {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  iVar2 = *(int *)(iVar4 + 0x30);
+  iVar5 = (uint)*(byte *)(iVar4 + 0xc9) * 8 + iVar2;
+  bVar1 = *(byte *)(iVar5 + 6);
+  while( true ) {
+    iVar6 = (uint)bVar1 * 8 + iVar2;
+    if (*(char *)(iVar6 + 4) == '\0') {
+      if ((((*(byte *)(iVar6 + 7) & 0x40) != 0) && ((*(byte *)(iVar6 + 7) & 8) != 0)) &&
+         (uVar3 = StfcFlushBlockCacheEntry(iVar4,(uint)bVar1,iVar6), (int)uVar3 < 0))
+      goto LAB_830610bc;
+    }
+    if (iVar6 == iVar5) break;
+    bVar1 = *(byte *)(iVar6 + 6);
+  }
+  uVar3 = 0;
+LAB_830610bc:
+  __restgprlr_28(uVar3);
+  return;
 }
 
 
 // 830610C8  StfcAllocateBlockCacheEntry  (line unknown)
 
-void StfcAllocateBlockCacheEntry(void)
+void StfcAllocateBlockCacheEntry(undefined8 param_1,uint *param_2,int *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  byte bVar1;
+  undefined8 in_r0;
+  int iVar3;
+  undefined8 uVar2;
+  int iVar4;
+  uint uVar5;
+  int iVar6;
+  
+  iVar3 = __savegprlr_27();
+  iVar4 = (uint)*(byte *)(iVar3 + 0xc9) * 8 + *(int *)(iVar3 + 0x30);
+  bVar1 = *(byte *)(iVar4 + 6);
+  while( true ) {
+    uVar5 = (uint)bVar1;
+    iVar6 = uVar5 * 8 + *(int *)(iVar3 + 0x30);
+    if (*(char *)(iVar6 + 4) == '\0') break;
+    if (iVar6 == iVar4) {
+      DbgPrint(0xffffffff8221dc84);
+      StfcSetPersistentStatus(iVar3,0xffffffffc00000e5);
+      uVar2 = 0xffffffffc00000e5;
+      goto LAB_830611b8;
+    }
+    bVar1 = *(byte *)(iVar6 + 6);
+  }
+  if ((*(byte *)(iVar6 + 7) & 0x40) != 0) {
+    if ((*(byte *)(iVar6 + 7) & 8) == 0) {
+      uVar2 = StfcFlushBlockCacheEntry(iVar3,uVar5,iVar6);
+    }
+    else {
+      uVar2 = StfcFlushInAllocationSupportBlocks(iVar3);
+    }
+    if ((int)uVar2 < 0) goto LAB_830611b8;
+    if ((*(byte *)(iVar6 + 7) & 0x40) != 0) {
+      trapWord(0x1f,in_r0,0x19);
+    }
+  }
+  *(undefined1 *)(iVar6 + 7) = 0;
+  StfcMoveBlockCacheEntry(iVar3,uVar5,0);
+  *param_2 = (uint)bVar1;
+  *param_3 = iVar6;
+  if (*(char *)(iVar6 + 4) != '\0') {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  uVar2 = 0;
+LAB_830611b8:
+  __restgprlr_27(uVar2);
+  return;
 }
 
 
@@ -702,21 +2065,133 @@ LAB_83061390:
 
 // 83061398  StfcMapNewEmptyBlock  (line unknown)
 
-void StfcMapNewEmptyBlock(void)
+void StfcMapNewEmptyBlock
+               (undefined8 param_1,ulonglong param_2,ulonglong param_3,undefined4 *param_4,
+               undefined4 *param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_24();
+  uint uVar1;
+  undefined8 in_r0;
+  int iVar3;
+  int iVar4;
+  undefined8 uVar2;
+  void *_Dst;
+  int local_50;
+  undefined4 *local_4c [19];
+  
+  iVar3 = __savegprlr_24();
+  if (*(char *)(iVar3 + 0xce) == '\0') {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  iVar4 = StfcLookupBlockCacheEntry(iVar3,param_2,param_3,&local_50,local_4c);
+  if ((iVar4 != 0) ||
+     (uVar2 = StfcAllocateBlockCacheEntry(iVar3,&local_50,local_4c), -1 < (int)uVar2)) {
+    if (((param_3 & 0xffffffff) != 0) && ((param_3 & 0xffffffff) < 4)) {
+      uVar1 = *(uint *)("pSrcSize != NULL" + (int)((param_3 & 0xffffffff) << 2) + 0x10);
+      trapWord(6,(ulonglong)uVar1,0);
+      param_2 = (longlong)(int)((param_2 & 0xffffffff) / (ulonglong)uVar1) * (longlong)(int)uVar1;
+    }
+    _Dst = (void *)(local_50 * 0x1000 + *(int *)(iVar3 + 0x34));
+    memset(_Dst,0,0x1000);
+    *param_4 = _Dst;
+    *param_5 = local_4c[0];
+    StfcMoveBlockCacheEntry(iVar3,local_50,1);
+    *local_4c[0] = (int)param_2;
+    *(byte *)((int)local_4c[0] + 7) =
+         (byte)param_3 & 3 | *(byte *)((int)local_4c[0] + 7) & 0x1c | 0xc0;
+    if (*(char *)(local_4c[0] + 1) == -1) {
+      trapWord(0x1f,in_r0,0x19);
+    }
+    uVar2 = 0;
+    *(char *)(local_4c[0] + 1) = *(char *)(local_4c[0] + 1) + '\x01';
+  }
+  __restgprlr_24(uVar2);
+  return;
 }
 
 
 // 830614B8  StfcMapReadableHashBlock  (line unknown)
+// global DAT_85645244 register:0000005c HighGlobal int (4)
+// global DAT_8564524c register:0000005c HighGlobal int (4)
+// global DAT_85645248 register:0000005c HighGlobal int (4)
 
-void StfcMapReadableHashBlock(void)
+void StfcMapReadableHashBlock(undefined8 param_1,ulonglong param_2,ulonglong param_3,int *param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_23();
+  byte bVar1;
+  undefined8 in_r0;
+  int iVar3;
+  int iVar4;
+  undefined8 uVar2;
+  ulonglong uVar5;
+  undefined1 *puVar6;
+  ulonglong uVar7;
+  ulonglong uVar8;
+  int local_80;
+  int local_7c [3];
+  undefined1 auStack_70 [20];
+  uint local_5c;
+  
+  iVar3 = __savegprlr_23();
+  if ((ulonglong)*(uint *)(iVar3 + 0x9c) <= (param_2 & 0xffffffff)) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  if ((ulonglong)*(byte *)(iVar3 + 0xca) < (param_3 & 0xffffffff)) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  bVar1 = *(byte *)(iVar3 + 0xca);
+  DAT_85645244 = DAT_85645244 + 1;
+  iVar4 = StfcMapExistingBlock
+                    (iVar3,param_2,param_3 + 1,&stack0x00000000 + -0x80,&stack0x00000000 + -0x7c);
+  uVar5 = param_3 + 1;
+  uVar8 = param_3;
+  if (iVar4 == 0) {
+    do {
+      uVar7 = uVar5;
+      if ((uVar8 & 0xffffffff) == (ulonglong)bVar1) {
+        puVar6 = (undefined1 *)(iVar3 + 0xb0);
+        DAT_8564524c = DAT_8564524c + 1;
+        goto LAB_8306159c;
+      }
+      iVar4 = StfcMapExistingBlock
+                        (iVar3,param_2,uVar7 + 1,&stack0x00000000 + -0x80,&stack0x00000000 + -0x7c);
+      uVar5 = uVar7 + 1;
+      uVar8 = uVar7;
+    } while (iVar4 == 0);
+    if ((uVar7 & 0xffffffff) != (param_3 & 0xffffffff)) {
+      do {
+        trapWord(6,(ulonglong)
+                   *(uint *)("pSrcSize != NULL" + (int)((uVar7 & 0xffffffff) << 2) + 0x10),0);
+        uVar5 = (param_2 & 0xffffffff) /
+                (ulonglong)*(uint *)("pSrcSize != NULL" + (int)((uVar7 & 0xffffffff) << 2) + 0x10);
+        memcpy(auStack_70,(void *)(((int)uVar5 + (int)(uVar5 / 0xaa) * -0xaa) * 0x18 + local_80),
+               0x18);
+        puVar6 = &stack0x00000000 + -0x70;
+        if ((*(byte *)(local_7c[0] + 7) & 4) == 0) {
+          local_5c = local_5c & 0x7fffffff;
+        }
+        StfcDereferenceBlock(iVar3,local_80);
+        uVar8 = uVar7 - 1;
+LAB_8306159c:
+        uVar2 = StfcMapNewBlock(iVar3,param_2,uVar8 + 1,puVar6,&stack0x00000000 + -0x80,
+                                &stack0x00000000 + -0x7c);
+        if ((int)uVar2 < 0) goto LAB_830615f0;
+        if ((*(uint *)(puVar6 + 0x14) & 0x80000000) != 0) {
+          *(byte *)(local_7c[0] + 7) = *(byte *)(local_7c[0] + 7) | 4;
+        }
+        uVar7 = uVar8;
+      } while ((uVar8 & 0xffffffff) != (param_3 & 0xffffffff));
+      *param_4 = local_80;
+      goto LAB_830615ec;
+    }
+  }
+  DAT_85645248 = DAT_85645248 + 1;
+  *param_4 = local_80;
+LAB_830615ec:
+  uVar2 = 0;
+LAB_830615f0:
+  __restgprlr_23(uVar2);
+  return;
 }
 
 
@@ -845,51 +2320,250 @@ LAB_830618d4:
 
 // 830618E0  StfcMapReadableDataBlock  (line unknown)
 
-void StfcMapReadableDataBlock(void)
+void StfcMapReadableDataBlock(undefined8 param_1,ulonglong param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  undefined8 in_r0;
+  int iVar1;
+  int iVar2;
+  undefined8 uVar3;
+  int local_50 [4];
+  undefined1 auStack_40 [20];
+  uint local_2c;
+  
+  iVar1 = __savegprlr_28();
+  if ((ulonglong)*(uint *)(iVar1 + 0x9c) <= (param_2 & 0xffffffff)) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  uVar3 = 0;
+  iVar2 = StfcMapExistingBlock(iVar1,param_2,0,param_3,local_50);
+  if ((iVar2 == 0) && (uVar3 = StfcMapReadableHashBlock(iVar1,param_2,0,local_50), -1 < (int)uVar3))
+  {
+    memcpy(auStack_40,
+           (void *)(((int)param_2 + (int)((param_2 & 0xffffffff) / 0xaa) * -0xaa) * 0x18 +
+                   local_50[0]),0x18);
+    StfcDereferenceBlock(iVar1,local_50[0]);
+    if ((local_2c >> 0x1e == 2) || (local_2c >> 0x1e == 3)) {
+      uVar3 = StfcMapNewBlock(iVar1,param_2,0,auStack_40,param_3,local_50);
+    }
+    else {
+      DbgPrint(0xffffffff8221dcd8,param_2);
+      StfcSetPersistentStatus(iVar1,0xffffffffc0000032);
+      uVar3 = 0xffffffffc0000032;
+    }
+  }
+  __restgprlr_28(uVar3);
+  return;
+}
+
+
+// 830619F0  StfcMapWriteableDataBlock  (line unknown)
+
+void StfcMapWriteableDataBlock
+               (undefined8 param_1,ulonglong param_2,undefined8 param_3,undefined8 param_4)
+
+{
+  undefined8 in_r0;
+  int iVar1;
+  int iVar2;
+  longlong lVar3;
+  uint *local_40 [16];
+  
+  iVar1 = __savegprlr_27();
+  if (*(char *)(iVar1 + 0xce) == '\0') {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  if ((ulonglong)*(uint *)(iVar1 + 0x9c) <= (param_2 & 0xffffffff)) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  lVar3 = 0;
+  iVar2 = StfcMapExistingBlock(iVar1,param_2,0,param_4,local_40);
+  if ((iVar2 != 0) ||
+     (lVar3 = StfcMapNewBlock(iVar1,param_2,0,param_3,param_4,local_40), -1 < lVar3)) {
+    if ((ulonglong)*local_40[0] != (param_2 & 0xffffffff)) {
+      trapWord(0x1f,in_r0,0x19);
+    }
+    if (*(char *)(local_40[0] + 1) != '\x01') {
+      trapWord(0x1f,in_r0,0x19);
+    }
+    *(byte *)((int)local_40[0] + 7) = *(byte *)((int)local_40[0] + 7) | 0x40;
+  }
+  __restgprlr_27(lVar3);
+  return;
 }
 
 
 // 83061AB0  StfcMapWriteableCopyOfDataBlock  (line unknown)
 
-void StfcMapWriteableCopyOfDataBlock(void)
+void StfcMapWriteableCopyOfDataBlock
+               (undefined8 param_1,ulonglong param_2,ulonglong param_3,undefined8 param_4,
+               undefined8 param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_26();
+  undefined8 in_r0;
+  int iVar1;
+  int iVar2;
+  longlong lVar3;
+  uint *local_40 [16];
+  
+  iVar1 = __savegprlr_26();
+  if (*(char *)(iVar1 + 0xce) == '\0') {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  if ((ulonglong)*(uint *)(iVar1 + 0x9c) <= (param_2 & 0xffffffff)) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  StfcDiscardBlock(iVar1,param_2,0);
+  lVar3 = 0;
+  iVar2 = StfcMapExistingBlock(iVar1,param_3,0,param_5,local_40);
+  if (iVar2 == 0) {
+    lVar3 = StfcMapNewBlock(iVar1,param_3,0,param_4,param_5,local_40);
+    if (lVar3 < 0) goto LAB_83061b8c;
+  }
+  if ((ulonglong)*local_40[0] != (param_3 & 0xffffffff)) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  if (*(char *)(local_40[0] + 1) != '\x01') {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  if ((*(byte *)((int)local_40[0] + 7) & 0x40) != 0) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  *local_40[0] = (uint)param_2;
+  *(byte *)((int)local_40[0] + 7) = *(byte *)((int)local_40[0] + 7) | 0x40;
+LAB_83061b8c:
+  __restgprlr_26(lVar3);
+  return;
 }
 
 
 // 83061B98  StfcFlushBlockCache  (line unknown)
 
-void StfcFlushBlockCache(void)
+void StfcFlushBlockCache(undefined8 param_1,ulonglong param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_24();
+  byte bVar1;
+  int iVar2;
+  undefined8 in_r0;
+  int iVar4;
+  undefined8 uVar3;
+  uint uVar5;
+  uint *puVar6;
+  uint uVar7;
+  uint *puVar8;
+  
+  iVar4 = __savegprlr_24();
+  iVar2 = *(int *)(iVar4 + 0x30);
+  puVar6 = (uint *)((uint)*(byte *)(iVar4 + 0xc9) * 8 + iVar2);
+  if ((int)param_3 == -1) {
+    uVar5 = *(byte *)(iVar4 + 0xca) + 1;
+  }
+  else {
+    uVar5 = 0;
+  }
+  uVar7 = 0;
+  do {
+    bVar1 = *(byte *)((int)puVar6 + 6);
+    while( true ) {
+      puVar8 = (uint *)((uint)bVar1 * 8 + iVar2);
+      if ((*(byte *)((int)puVar8 + 7) & 3) == uVar7) {
+        if (*(char *)(puVar8 + 1) != '\0') {
+          trapWord(0x1f,in_r0,0x19);
+        }
+        if (((((*(byte *)((int)puVar8 + 7) & 0x40) != 0) &&
+             ((param_2 & 0xffffffff) <= (ulonglong)*puVar8)) &&
+            ((ulonglong)*puVar8 <= (param_3 & 0xffffffff))) &&
+           (uVar3 = StfcFlushBlockCacheEntry(iVar4,(uint)bVar1,puVar8), (int)uVar3 < 0))
+        goto LAB_83061c5c;
+      }
+      if (puVar8 == puVar6) break;
+      bVar1 = *(byte *)((int)puVar8 + 6);
+    }
+    uVar7 = uVar7 + 1;
+  } while (uVar7 <= uVar5);
+  uVar3 = 0;
+LAB_83061c5c:
+  __restgprlr_24(uVar3);
+  return;
 }
 
 
 // 83061C68  StfcFsdClose  (line unknown)
 
-void StfcFsdClose(void)
+void StfcFsdClose(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  int iVar1;
+  int iVar2;
+  int *piVar3;
+  undefined8 uVar4;
+  
+  uVar4 = __savegprlr_29();
+  iVar1 = *(int *)(*(int *)((int)param_2 + 0x50) + 0x18);
+  if (*(int *)(iVar1 + 0xc) != 0) {
+    ExFreePool();
+  }
+  RtlEnterCriticalSection(uVar4);
+  if (*(int *)(iVar1 + 8) != 0) {
+    StfcDereferenceFcb();
+  }
+  iVar2 = *(int *)(iVar1 + 0x50);
+  piVar3 = *(int **)(iVar1 + 0x54);
+  *piVar3 = iVar2;
+  *(int **)(iVar2 + 4) = piVar3;
+  RtlLeaveCriticalSection(uVar4);
+  *(undefined4 *)((int)param_2 + 0x10) = 0;
+  IoCompleteRequest(param_2,1);
+  __restgprlr_29();
+  return;
 }
 
 
 // 83061CE0  StfcOpenTargetDirectory  (line unknown)
 
-void StfcOpenTargetDirectory(void)
+void StfcOpenTargetDirectory(undefined8 param_1,int param_2,longlong param_3,undefined4 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  int iVar1;
+  int iVar2;
+  int iVar3;
+  undefined8 in_r0;
+  int iVar5;
+  undefined8 uVar4;
+  
+  iVar5 = __savegprlr_27();
+  iVar1 = *(int *)(param_2 + 0x50);
+  iVar3 = (int)param_3;
+  iVar2 = *(int *)(iVar1 + 0x18);
+  if ((*(byte *)(iVar3 + 0x35) & 2) == 0) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  if (*(char *)(iVar5 + 0xce) == '\0') {
+    uVar4 = 0xffffffffc0000022;
+  }
+  else {
+    if (*(char *)(iVar3 + 0x38) == '\0') {
+      IoSetShareAccess();
+    }
+    else {
+      uVar4 = IoCheckShareAccess(*(undefined4 *)(iVar1 + 4),*(undefined2 *)(iVar1 + 0xe),iVar2,
+                                 param_3 + 0x38,1);
+      if ((int)uVar4 < 0) goto LAB_83061da0;
+    }
+    StfcReferenceFcb(param_3,*(byte *)(iVar3 + 0x35) & 1);
+    uVar4 = 0;
+    *(int *)(iVar2 + 8) = iVar3;
+    *(undefined4 *)(iVar2 + 0xc) = 0;
+    iVar1 = *(int *)(iVar5 + 0x80);
+    *(int *)(iVar2 + 0x54) = iVar5 + 0x80;
+    *(int *)(iVar2 + 0x50) = iVar1;
+    *(int *)(iVar1 + 4) = iVar2 + 0x50;
+    *(int *)(iVar5 + 0x80) = iVar2 + 0x50;
+    *(undefined4 *)(param_2 + 0x14) = param_4;
+  }
+LAB_83061da0:
+  __restgprlr_27(uVar4);
+  return;
 }
 
 
@@ -903,33 +2577,160 @@ void StfcDriverEntry(void)
 }
 
 
-// 83061E30  StfcQueryNetworkOpenInformation  (line unknown)
+// 83061DB8  StfcRefreshDirectoryEntryFromOpenChildFcb  (line unknown)
 
-void StfcQueryNetworkOpenInformation(void)
+void StfcRefreshDirectoryEntryFromOpenChildFcb(undefined4 *param_1,int param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined4 *puVar1;
+  bool bVar2;
+  undefined4 *puVar3;
+  
+  bVar2 = false;
+  puVar3 = param_1;
+  while( true ) {
+    for (puVar1 = (undefined4 *)*puVar3; puVar1 != puVar3; puVar1 = (undefined4 *)*puVar1) {
+      if ((uint)*(ushort *)((int)puVar1 + -0x12) == *(uint *)(param_2 + 0x40) >> 6) {
+        StfcFillDirectoryEntryFromFcb(puVar1 + -0x12,0,param_2);
+        return;
+      }
+    }
+    if (bVar2) break;
+    if ((*(byte *)((int)param_1 + 0x35) & 4) == 0) {
+      puVar3 = (undefined4 *)param_1[3];
+      if (puVar3 == (undefined4 *)0x0) {
+        return;
+      }
+    }
+    else {
+      puVar3 = param_1 + 0x10;
+    }
+    bVar2 = true;
+  }
+  return;
+}
+
+
+// 83061E30  StfcQueryNetworkOpenInformation  (line unknown)
+
+void StfcQueryNetworkOpenInformation(undefined8 param_1,undefined8 *param_2)
+
+{
+  int iVar2;
+  undefined8 uVar1;
+  
+  iVar2 = __savegprlr_29();
+  if ((*(byte *)(iVar2 + 0x35) & 4) == 0) {
+    uVar1 = StfcTimeStampToTime(*(undefined4 *)(iVar2 + 0x40));
+    *param_2 = uVar1;
+    uVar1 = StfcTimeStampToTime(*(undefined4 *)(iVar2 + 0x44));
+  }
+  else {
+    uVar1 = 0;
+    *param_2 = 0;
+  }
+  param_2[1] = uVar1;
+  param_2[2] = uVar1;
+  param_2[3] = uVar1;
+  if ((*(byte *)(iVar2 + 0x35) & 2) == 0) {
+    *(undefined4 *)(param_2 + 6) = 0x80;
+    param_2[4] = (ulonglong)*(uint *)(iVar2 + 0x14);
+    param_2[5] = (ulonglong)*(uint *)(iVar2 + 0x18);
+  }
+  else {
+    param_2[4] = 0;
+    param_2[5] = 0;
+    *(undefined4 *)(param_2 + 6) = 0x10;
+  }
+  __restgprlr_29();
+  return;
 }
 
 
 // 83061EC0  StfcFsdQueryInformation  (line unknown)
 
-void StfcFsdQueryInformation(void)
+void StfcFsdQueryInformation(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_26();
+  int iVar1;
+  int iVar2;
+  int iVar3;
+  int iVar4;
+  int *piVar5;
+  int iVar6;
+  undefined8 in_r0;
+  int iVar7;
+  uint uVar8;
+  int iVar9;
+  
+  iVar7 = __savegprlr_26();
+  iVar6 = (int)param_2;
+  iVar1 = *(int *)(iVar6 + 0x50);
+  iVar2 = *(int *)(iVar1 + 0x18);
+  iVar3 = *(int *)(iVar2 + 8);
+  RtlEnterCriticalSection();
+  iVar9 = *(int *)(iVar7 + 0x88);
+  if (iVar9 != 0) goto LAB_83061f98;
+  if ((*(byte *)(iVar2 + 2) & 0x10) != 0) {
+    iVar9 = -0x3ffffed8;
+    goto LAB_83061f98;
+  }
+  memset(*(void **)(iVar6 + 0x1c),0,*(size_t *)(iVar1 + 4));
+  iVar4 = *(int *)(iVar1 + 8);
+  iVar9 = 0;
+  if (iVar4 == 6) {
+    piVar5 = *(int **)(iVar6 + 0x1c);
+    *piVar5 = iVar7;
+    piVar5[1] = iVar3;
+LAB_83061f80:
+    uVar8 = 8;
+  }
+  else {
+    if (iVar4 == 0xe) {
+      **(undefined8 **)(iVar6 + 0x1c) = *(undefined8 *)(iVar2 + 0x14);
+      goto LAB_83061f80;
+    }
+    if (iVar4 == 0x22) {
+      StfcQueryNetworkOpenInformation(iVar3,*(undefined4 *)(iVar6 + 0x1c));
+      uVar8 = 0x38;
+    }
+    else {
+      uVar8 = 0;
+      iVar9 = -0x3ffffff3;
+    }
+  }
+  *(uint *)(iVar6 + 0x14) = uVar8;
+  if (*(uint *)(iVar1 + 4) < uVar8) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+LAB_83061f98:
+  RtlLeaveCriticalSection(iVar7);
+  *(int *)(iVar6 + 0x10) = iVar9;
+  IoCompleteRequest(param_2,1);
+  __restgprlr_26();
+  return;
 }
 
 
 // 83061FB8  StfcFsdFlushBuffers  (line unknown)
 
-void StfcFsdFlushBuffers(void)
+void StfcFsdFlushBuffers(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  int iVar1;
+  int iVar2;
+  
+  iVar1 = __savegprlr_29();
+  RtlEnterCriticalSection();
+  iVar2 = *(int *)(iVar1 + 0x88);
+  if (iVar2 == 0) {
+    iVar2 = StfcFlushBlockCache(iVar1,0,0xffffffffffffffff);
+  }
+  RtlLeaveCriticalSection(iVar1);
+  *(int *)((int)param_2 + 0x10) = iVar2;
+  IoCompleteRequest(param_2,1);
+  __restgprlr_29();
+  return;
 }
 
 
@@ -1194,21 +2995,236 @@ LAB_83062480:
 
 // 830624E0  StfcFindExitingBlock  (line unknown)
 
-void StfcFindExitingBlock(void)
+void StfcFindExitingBlock(undefined8 param_1,ulonglong param_2,int param_3,ulonglong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  undefined8 uVar1;
+  int iVar3;
+  ulonglong uVar2;
+  int local_30 [12];
+  
+  uVar1 = __savegprlr_28();
+  iVar3 = StfcMapExistingBlock();
+  if ((iVar3 == 0) &&
+     ((param_3 == 0 || (iVar3 = StfcMapReadableHashBlock(uVar1,param_2,0,local_30), iVar3 < 0)))) {
+    uVar2 = 0xffffffffffffffff;
+  }
+  else {
+    uVar2 = param_2 + ((param_2 & 0xffffffff) / 0xaa) * -0xaa;
+    iVar3 = 0;
+    while ((uVar2 = (ulonglong)*(uint *)((int)uVar2 * 0x18 + local_30[0] + 0x14) & 0xffffff,
+           uVar2 != 0xffffff && (uVar2 / 0xaa == (param_2 & 0xffffffff) / 0xaa))) {
+      iVar3 = iVar3 + 1;
+      uVar2 = uVar2 % 0xaa;
+    }
+    StfcDereferenceBlock(uVar1);
+    if ((param_4 & 0xffffffff) != 0) {
+      *(int *)param_4 = iVar3;
+    }
+  }
+  __restgprlr_28(uVar2);
+  return;
+}
+
+
+// 830625C0  StfcExtendBackingFileSize  (line unknown)
+
+void StfcExtendBackingFileSize(undefined8 param_1,ulonglong param_2)
+
+{
+  uint uVar1;
+  uint uVar2;
+  uint uVar3;
+  uint uVar4;
+  uint uVar5;
+  int iVar6;
+  undefined8 in_r0;
+  int iVar8;
+  undefined8 uVar7;
+  undefined4 *puVar9;
+  ulonglong uVar10;
+  ulonglong uVar11;
+  undefined4 *puVar12;
+  ulonglong uVar13;
+  ulonglong uVar14;
+  ulonglong uVar15;
+  longlong lVar16;
+  int local_60;
+  undefined1 auStack_5c [4];
+  longlong local_58;
+  undefined1 auStack_50 [80];
+  
+  iVar8 = __savegprlr_24();
+  if ((param_2 & 0xffffffff) == 0) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  uVar1 = *(uint *)(iVar8 + 0x9c);
+  uVar14 = uVar1 + param_2;
+  if (((ulonglong)*(uint *)(iVar8 + 0x98) < (param_2 & 0xffffffff)) ||
+     ((ulonglong)*(uint *)(iVar8 + 0x98) < (uVar14 & 0xffffffff))) {
+    uVar7 = 0xffffffffc000007f;
+  }
+  else {
+    uVar10 = (uVar14 + 0xa9 & 0xffffffff) / 0xaa;
+    if (uVar10 < 2) {
+      uVar13 = 0;
+    }
+    else {
+      uVar13 = (uVar10 + 0xa9) / 0xaa;
+    }
+    uVar15 = (ulonglong)(uVar10 >= 2);
+    if (uVar13 < 2) {
+      uVar11 = 0;
+    }
+    else {
+      uVar15 = 2;
+      uVar11 = (uVar13 + 0xa9) / 0xaa;
+    }
+    if (*(char *)(iVar8 + 0xcd) == '\0') {
+      local_58 = (((uVar11 + uVar13 + uVar10) * 2 + uVar14) * 0x1000 & 0xffffffff000) +
+                 *(longlong *)(iVar8 + 0x20);
+      uVar7 = NtSetInformationFile(*(undefined4 *)(iVar8 + 0x28),auStack_50,&local_58,8,0x14);
+      if ((int)uVar7 < 0) goto LAB_830627c0;
+    }
+    if (((ulonglong)uVar1 != 0) && (*(byte *)(iVar8 + 0xca) < uVar15)) {
+      StfcFlushBlockCache(iVar8,0,0xffffffffffffffff);
+      uVar13 = (ulonglong)*(byte *)(iVar8 + 0xca) + 1;
+      uVar10 = uVar13;
+      while (uVar10 <= uVar15) {
+        uVar13 = uVar13 + 1;
+        uVar7 = StfcMapNewEmptyBlock(iVar8,0,uVar13,&local_60,auStack_5c);
+        iVar6 = local_60;
+        if ((int)uVar7 < 0) goto LAB_830627c0;
+        puVar9 = (undefined4 *)(local_60 + -4);
+        puVar12 = (undefined4 *)(iVar8 + 0xac);
+        lVar16 = 5;
+        do {
+          puVar12 = puVar12 + 1;
+          puVar9 = puVar9 + 1;
+          *puVar9 = *puVar12;
+          lVar16 = lVar16 + -1;
+        } while (lVar16 != 0);
+        uVar2 = *(uint *)(local_60 + 0x14);
+        uVar3 = *(uint *)(iVar8 + 0xa0) & 0x7fff;
+        *(uint *)(local_60 + 0x14) = uVar2 & 0xffff8000 | uVar3;
+        uVar5 = (*(uint *)(iVar8 + 0xa4) & 0x7fff) << 0xf;
+        *(uint *)(local_60 + 0x14) = uVar5 | uVar2 & 0xc0000000 | uVar3;
+        uVar4 = *(uint *)(iVar8 + 0xc4) & 0x80000000;
+        *(uint *)(local_60 + 0x14) = uVar5 | uVar2 & 0x40000000 | uVar3 | uVar4;
+        *(uint *)(local_60 + 0x14) = *(uint *)(iVar8 + 0xc4) & 0x40000000 | uVar5 | uVar3 | uVar4;
+        *(uint *)(local_60 + 0xff0) = uVar1;
+        XeCryptSha(local_60,0x1000,0,0,0,0,iVar8 + 0xb0,0x14);
+        StfcDereferenceBlock(iVar8,iVar6);
+        *(uint *)(iVar8 + 0xc4) = *(uint *)(iVar8 + 0xc4) & 0x3fffffff | 0x80000000;
+        uVar10 = uVar13 & 0xffffffff;
+      }
+    }
+    uVar7 = 0;
+    *(int *)(iVar8 + 0x9c) = (int)uVar14;
+    *(char *)(iVar8 + 0xca) = (char)uVar15;
+    *(int *)(iVar8 + 0xa0) = *(int *)(iVar8 + 0xa0) + (int)param_2;
+  }
+LAB_830627c0:
+  __restgprlr_24(uVar7);
+  return;
 }
 
 
 // 830627C8  StfcAllocateBlocksFromLevel0HashBlock  (line unknown)
 
-void StfcAllocateBlocksFromLevel0HashBlock(void)
+void StfcAllocateBlocksFromLevel0HashBlock
+               (undefined8 param_1,ulonglong param_2,undefined8 param_3,uint *param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  undefined8 in_r0;
+  int iVar2;
+  undefined8 uVar1;
+  uint uVar3;
+  ulonglong uVar4;
+  uint uVar5;
+  longlong lVar6;
+  ulonglong uVar7;
+  ulonglong uVar8;
+  ulonglong uVar9;
+  ulonglong uVar10;
+  ulonglong uVar12;
+  uint local_40 [16];
+  uint uVar11;
+  
+  iVar2 = __savegprlr_27();
+  if (param_2 != ((param_2 & 0xffffffff) / 0xaa) * 0xaa) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  uVar1 = StfcMapWriteableHashBlock(iVar2,param_2,0,param_3,local_40);
+  if (-1 < (int)uVar1) {
+    uVar9 = *(uint *)(iVar2 + 0x9c) - param_2;
+    if (0xaa < (uVar9 & 0xffffffff)) {
+      uVar9 = 0xaa;
+    }
+    uVar7 = (ulonglong)*param_4;
+    uVar10 = 0xffffffffffffffff;
+    uVar11 = 0xffffffff;
+    uVar8 = (ulonglong)param_4[3];
+    uVar9 = uVar9 + param_2;
+    uVar3 = param_4[4];
+    uVar12 = 0xffffffffffffffff;
+    uVar5 = *(uint *)(iVar2 + 0xa0);
+    uVar4 = (ulonglong)uVar5;
+    if (uVar7 == 0) {
+      trapWord(0x1f,in_r0,0x19);
+    }
+    if (uVar4 < uVar7) {
+      trapWord(0x1f,in_r0,0x19);
+    }
+    if ((param_2 & 0xffffffff) < (uVar9 & 0xffffffff)) {
+      lVar6 = (ulonglong)local_40[0] + 0x14;
+      do {
+        uVar11 = (uint)param_2;
+        if ((*(uint *)lVar6 & 0xc0000000) == 0) {
+          if ((uVar8 & 0xffffffff) != 0) {
+            *(uint *)((int)uVar8 + 0x14) =
+                 *(uint *)((int)uVar8 + 0x14) & 0xff000000 | uVar11 & 0xffffff;
+            if (uVar3 != 0) {
+              StfcDereferenceBlock(iVar2);
+              uVar3 = 0;
+              param_4[4] = 0;
+            }
+          }
+          *(uint *)lVar6 = *(uint *)lVar6 | 0xc0000000;
+          if ((param_2 & 0xffffffff) < (uVar12 & 0xffffffff)) {
+            uVar12 = param_2;
+          }
+          uVar7 = uVar7 - 1;
+          uVar8 = lVar6 - 0x14;
+          uVar4 = uVar4 - 1;
+          uVar5 = (uint)uVar4;
+          uVar10 = param_2;
+          if (uVar7 == 0) break;
+        }
+        uVar11 = (uint)uVar10;
+        uVar5 = (uint)uVar4;
+        param_2 = param_2 + 1;
+        lVar6 = lVar6 + 0x18;
+      } while ((param_2 & 0xffffffff) < (uVar9 & 0xffffffff));
+    }
+    *param_4 = (uint)uVar7;
+    *(uint *)(iVar2 + 0xa0) = uVar5;
+    if (uVar3 != 0) {
+      trapWord(0x1f,in_r0,0x19);
+    }
+    if ((uVar8 & 0xffffffff) == 0) {
+      trapWord(0x1f,in_r0,0x19);
+    }
+    if ((uVar12 & 0xffffffff) < (ulonglong)param_4[1]) {
+      param_4[1] = (uint)uVar12;
+    }
+    param_4[2] = uVar11;
+    uVar1 = 0;
+    param_4[3] = (uint)uVar8;
+    param_4[4] = local_40[0];
+  }
+  __restgprlr_27(uVar1);
+  return;
 }
 
 
@@ -1358,11 +3374,122 @@ void StfcAllocateBlocksFromLevelNHashBlock
 
 // 83062BB8  StfcAllocateBlocks  (line unknown)
 
-void StfcAllocateBlocks(void)
+void StfcAllocateBlocks(undefined8 param_1,ulonglong param_2,ulonglong param_3,ulonglong param_4,
+                       ulonglong param_5,undefined4 *param_6,ulonglong param_7)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_24();
+  byte *pbVar1;
+  undefined8 in_r0;
+  int iVar3;
+  longlong lVar2;
+  byte *pbVar4;
+  uint uVar5;
+  ulonglong uVar6;
+  int local_70 [4];
+  undefined4 local_60;
+  uint uStack_5c;
+  undefined8 local_58;
+  undefined4 local_50;
+  
+  iVar3 = __savegprlr_24();
+  uVar5 = (uint)param_5;
+  if (*(char *)(iVar3 + 0xce) == '\0') {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  if (uVar5 == 0xffffffff) {
+    uVar5 = 0xffffff;
+  }
+  else if (((param_5 & 0xffffffff) != 0xffffff) &&
+          ((ulonglong)*(uint *)(iVar3 + 0x9c) <= (param_5 & 0xffffffff))) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  if ((param_3 & 0xffffffff) == 0) {
+LAB_83062c4c:
+    uVar6 = *(uint *)(iVar3 + 0xa8) + param_2;
+  }
+  else if ((param_3 & 0xffffffff) == 1) {
+    if ((param_2 & 0xffffffff) != 1) {
+      trapWord(0x1f,in_r0,0x19);
+    }
+    uVar6 = *(uint *)(iVar3 + 0xa8) + param_2 + 1;
+  }
+  else {
+    if (2 < (param_3 & 0xffffffff)) {
+      if ((param_3 & 0xffffffff) != 3) {
+        trapWord(0x1f,in_r0,0x19);
+      }
+      goto LAB_83062c4c;
+    }
+    if ((param_2 & 0xffffffff) != 1) {
+      trapWord(0x1f,in_r0,0x19);
+    }
+    if (*(int *)(iVar3 + 0xa8) == 0) {
+      trapWord(0x1f,in_r0,0x19);
+    }
+    uVar6 = (*(uint *)(iVar3 + 0xa8) + param_2) - 1;
+  }
+  if ((ulonglong)*(uint *)(iVar3 + 0xa0) < (uVar6 & 0xffffffff)) {
+    lVar2 = StfcExtendBackingFileSize(iVar3,uVar6 - *(uint *)(iVar3 + 0xa0));
+    if ((int)lVar2 < 0) goto LAB_83062e24;
+    if ((ulonglong)*(uint *)(iVar3 + 0xa0) != (uVar6 & 0xffffffff)) {
+      trapWord(0x1f,in_r0,0x19);
+    }
+  }
+  if ((int)param_3 == 3) {
+    lVar2 = 0;
+  }
+  else {
+    *(undefined1 *)(iVar3 + 0xcc) = 1;
+    local_58 = 0;
+    local_50 = 0;
+    _local_60 = CONCAT44((int)param_2,0xffffffff);
+    if (*(char *)(iVar3 + 0xca) == '\0') {
+      lVar2 = StfcAllocateBlocksFromLevel0HashBlock();
+    }
+    else {
+      lVar2 = StfcAllocateBlocksFromLevelNHashBlock
+                        (iVar3,0,*(char *)(iVar3 + 0xca),
+                         *(int *)(iVar3 + 0xa0) == *(int *)(iVar3 + 0x9c),&local_60);
+    }
+    uVar6 = (ulonglong)*(byte *)(iVar3 + 200);
+    *(undefined1 *)(iVar3 + 0xcc) = 0;
+    if (uVar6 != 0) {
+      pbVar4 = (byte *)(*(int *)(iVar3 + 0x30) + -1);
+      do {
+        pbVar1 = pbVar4 + 8;
+        pbVar4 = pbVar4 + 8;
+        *pbVar4 = *pbVar1 & 0xf7;
+        uVar6 = uVar6 - 1;
+      } while (uVar6 != 0);
+    }
+    if (local_58._4_4_ != 0) {
+      *(uint *)(local_58._4_4_ + 0x14) =
+           *(uint *)(local_58._4_4_ + 0x14) & 0xff000000 | uVar5 & 0xffffff;
+      StfcDereferenceBlock(iVar3,local_50);
+    }
+    if ((int)param_4 != -1) {
+      if ((ulonglong)*(uint *)(iVar3 + 0x9c) <= (param_4 & 0xffffffff)) {
+        trapWord(0x1f,in_r0,0x19);
+      }
+      lVar2 = StfcMapWriteableHashBlock(iVar3,param_4,0,0,local_70);
+      if (lVar2 < 0) goto LAB_83062e24;
+      local_70[0] = ((int)param_4 + (int)((param_4 & 0xffffffff) / 0xaa) * -0xaa) * 0x18 +
+                    local_70[0];
+      *(uint *)(local_70[0] + 0x14) =
+           uStack_5c & 0xffffff | *(uint *)(local_70[0] + 0x14) & 0xff000000;
+      StfcDereferenceBlock(iVar3);
+    }
+    *param_6 = uStack_5c;
+    if ((param_7 & 0xffffffff) != 0) {
+      *(undefined4 *)param_7 = local_58._0_4_;
+    }
+  }
+LAB_83062e24:
+  __restgprlr_24(lVar2);
+  return;
 }
 
 
@@ -1548,53 +3675,512 @@ void StfcFreeBlocksFromLevelNHashBlock
 }
 
 
-// 830632D8  StfcFsdDirectoryControl  (line unknown)
+// 830631F0  StfcFreeBlocks  (line unknown)
 
-void StfcFsdDirectoryControl(void)
+void StfcFreeBlocks(int param_1,undefined8 param_2,undefined4 param_3,undefined4 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_23();
+  byte *pbVar1;
+  undefined8 in_r0;
+  byte *pbVar2;
+  ulonglong uVar3;
+  int local_30;
+  int local_2c;
+  undefined1 auStack_28 [8];
+  undefined4 local_20;
+  undefined4 uStack_1c;
+  
+  if (*(char *)(param_1 + 0xce) == '\0') {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  *(undefined1 *)(param_1 + 0xcc) = 1;
+  _local_20 = CONCAT44(param_3,param_4);
+  if (*(char *)(param_1 + 0xca) == '\0') {
+    StfcFreeBlocksFromLevel0HashBlock(param_1,param_2,&local_30,&local_2c,auStack_28,&local_20);
+  }
+  else {
+    StfcFreeBlocksFromLevelNHashBlock
+              (param_1,param_2,*(char *)(param_1 + 0xca),&local_30,&local_2c,auStack_28,&local_20);
+  }
+  uVar3 = (ulonglong)*(byte *)(param_1 + 200);
+  *(undefined1 *)(param_1 + 0xcc) = 0;
+  if (uVar3 != 0) {
+    pbVar2 = (byte *)(*(int *)(param_1 + 0x30) + -1);
+    do {
+      pbVar1 = pbVar2 + 8;
+      pbVar2 = pbVar2 + 8;
+      *pbVar2 = *pbVar1 & 0xf7;
+      uVar3 = uVar3 - 1;
+    } while (uVar3 != 0);
+  }
+  *(int *)(param_1 + 0xa4) = *(int *)(param_1 + 0xa4) + local_30;
+  *(int *)(param_1 + 0xa0) = *(int *)(param_1 + 0xa0) + local_2c;
+  return;
+}
+
+
+// 830632D8  StfcFsdDirectoryControl  (line unknown)
+
+void StfcFsdDirectoryControl(undefined8 param_1,undefined8 param_2)
+
+{
+  int iVar1;
+  int iVar2;
+  int iVar3;
+  int iVar4;
+  bool bVar5;
+  uint uVar6;
+  int *piVar7;
+  undefined8 in_r0;
+  int iVar9;
+  undefined8 uVar8;
+  uint _Size;
+  ulonglong uVar10;
+  int *local_b0 [4];
+  undefined1 auStack_a0 [40];
+  byte local_78;
+  uint local_6c;
+  undefined4 local_68;
+  undefined4 local_64;
+  int local_60;
+  
+  iVar9 = __savegprlr_23();
+  iVar4 = (int)param_2;
+  iVar1 = *(int *)(iVar4 + 0x50);
+  iVar2 = *(int *)(iVar1 + 0x18);
+  iVar3 = *(int *)(iVar2 + 8);
+  RtlEnterCriticalSection();
+  if ((*(byte *)(iVar3 + 0x35) & 2) == 0) {
+    uVar10 = 0xffffffffc000000d;
+  }
+  else {
+    uVar10 = (ulonglong)*(uint *)(iVar9 + 0x88);
+    if (*(uint *)(iVar9 + 0x88) == 0) {
+      if ((*(byte *)(iVar2 + 2) & 0x10) == 0) {
+        local_b0[0] = *(int **)(iVar2 + 0xc);
+        if (local_b0[0] == (int *)0x0) {
+          uVar10 = IoCreateDirectoryEnumContext(iVar2,*(undefined4 *)(iVar1 + 8),0,local_b0);
+          if ((longlong)uVar10 < 0) goto LAB_830634a8;
+          *(int **)(iVar2 + 0xc) = local_b0[0];
+          bVar5 = true;
+        }
+        else {
+          bVar5 = false;
+        }
+        piVar7 = local_b0[0];
+        if ((*(byte *)(iVar1 + 2) & 1) != 0) {
+          *local_b0[0] = 0;
+        }
+        uVar10 = StfcLookupElementNameInDirectory(iVar9,iVar3,0,local_b0[0],auStack_a0);
+        if ((longlong)uVar10 < 0) {
+          if ((int)uVar10 == -0x3fffffcc) {
+            if (bVar5) {
+              uVar10 = 0xffffffffc000000f;
+            }
+            else {
+              uVar10 = 0xffffffff80000006;
+            }
+          }
+        }
+        else {
+          StfcRefreshDirectoryEntryFromOpenChildFcb(iVar3,auStack_a0);
+          iVar2 = *(int *)(iVar4 + 0x1c);
+          uVar8 = StfcTimeStampToTime(local_68);
+          *(undefined8 *)(iVar2 + 8) = uVar8;
+          uVar8 = StfcTimeStampToTime(local_64);
+          *(undefined8 *)(iVar2 + 0x18) = uVar8;
+          *(undefined8 *)(iVar2 + 0x10) = uVar8;
+          *(undefined8 *)(iVar2 + 0x20) = uVar8;
+          if ((local_78 & 0x80) == 0) {
+            *(undefined4 *)(iVar2 + 0x38) = 0x80;
+            *(ulonglong *)(iVar2 + 0x28) = (ulonglong)local_6c;
+            *(ulonglong *)(iVar2 + 0x30) = (ulonglong)local_6c;
+          }
+          else {
+            *(undefined8 *)(iVar2 + 0x28) = 0;
+            *(undefined8 *)(iVar2 + 0x30) = 0;
+            *(undefined4 *)(iVar2 + 0x38) = 0x10;
+          }
+          uVar6 = local_78 & 0x3f;
+          _Size = *(int *)(iVar1 + 4) - 0x40U & 0xfffffffc;
+          if (_Size < uVar6) {
+            uVar10 = 0xffffffff80000005;
+          }
+          else {
+            uVar10 = 0;
+            _Size = uVar6;
+          }
+          memcpy((void *)(iVar2 + 0x40),auStack_a0,_Size);
+          *(uint *)(iVar2 + 0x3c) = uVar6;
+          *(uint *)(iVar4 + 0x14) = _Size + 0x40;
+          if (*(uint *)(iVar1 + 4) < _Size + 0x40) {
+            trapWord(0x1f,in_r0,0x19);
+          }
+          *piVar7 = local_60 + 0x40;
+        }
+      }
+      else {
+        uVar10 = 0xffffffffc0000128;
+      }
+    }
+  }
+LAB_830634a8:
+  RtlLeaveCriticalSection(iVar9);
+  *(int *)(iVar4 + 0x10) = (int)uVar10;
+  IoCompleteRequest(param_2,1);
+  __restgprlr_23();
+  return;
 }
 
 
 // 830634C8  StfcPreloadLevel0Hashblocks  (line unknown)
 
-void StfcPreloadLevel0Hashblocks(void)
+void StfcPreloadLevel0Hashblocks(undefined8 param_1,undefined8 param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined8 uVar1;
+  int iVar2;
+  ulonglong uVar3;
+  
+  uVar1 = __savegprlr_29();
+  uVar3 = 0;
+  if ((param_3 & 0xffffffff) != 0) {
+    do {
+      iVar2 = StfcFindExitingBlock(uVar1);
+      if ((iVar2 == -1) || (iVar2 == 0xffffff)) break;
+      uVar3 = uVar3 + 1;
+    } while ((uVar3 & 0xffffffff) < (param_3 & 0xffffffff));
+  }
+  __restgprlr_29();
+  return;
 }
 
 
 // 83063528  StfcNonCachedRead  (line unknown)
 
-void StfcNonCachedRead(void)
+void StfcNonCachedRead(undefined8 param_1,undefined8 param_2,longlong param_3,ulonglong param_4,
+                      ulonglong param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_23();
+  undefined8 in_r0;
+  int iVar3;
+  longlong lVar1;
+  int iVar4;
+  undefined8 uVar2;
+  longlong lVar5;
+  byte *pbVar6;
+  ulonglong uVar7;
+  longlong lVar8;
+  ulonglong uVar9;
+  ulonglong uVar10;
+  uint local_80;
+  uint local_7c;
+  int local_78;
+  uint local_74;
+  byte local_70 [112];
+  
+  iVar3 = __savegprlr_23();
+  if ((param_4 & 0xffffffff) == 0) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  if ((param_4 & 0xfff) != 0) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  iVar4 = (int)param_2;
+  if ((ulonglong)*(uint *)(iVar4 + 0x18) <= (param_5 & 0xffffffff)) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  if ((ulonglong)*(uint *)(iVar4 + 0x1c) <= (param_5 & 0xffffffff)) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  if ((ulonglong)*(uint *)(iVar4 + 0x18) < (param_4 + param_5 & 0xffffffff)) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  if ((ulonglong)*(uint *)(iVar4 + 0x1c) < (param_4 + param_5 & 0xffffffff)) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  do {
+    lVar1 = StfcByteOffsetToBlockNumber(iVar3,param_2,param_5,&local_74,&local_80,&local_78);
+    if ((int)lVar1 < 0) goto LAB_8306375c;
+    uVar9 = (ulonglong)local_74;
+    if ((local_78 != 0) || (iVar4 = StfcIsLevel0HashBlockResident(iVar3,uVar9), iVar4 == 0)) {
+      StfcPreloadLevel0Hashblocks(iVar3,uVar9,*(undefined4 *)(iVar3 + 0x8c));
+    }
+    uVar7 = (0xaa - uVar9 % 0xaa & 0xfffff) << 0xc;
+    uVar10 = (ulonglong)local_80;
+    if (uVar7 < local_80) {
+      uVar10 = uVar7;
+    }
+    if ((param_4 & 0xffffffff) < uVar10) {
+      uVar10 = param_4;
+    }
+    if (0x10000 < (uVar10 & 0xffffffff)) {
+      uVar10 = 0x10000;
+    }
+    if ((uVar10 & 0xffffffff) == 0) {
+      trapWord(0x1f,in_r0,0x19);
+    }
+    if ((*(char *)(iVar3 + 0xce) != '\0') &&
+       (lVar1 = StfcFlushBlockCache(iVar3,uVar9,((uVar10 & 0xffffffff) >> 0xc) + uVar9 + -1),
+       (int)lVar1 < 0)) goto LAB_8306375c;
+    lVar1 = StfcMapReadableHashBlock(iVar3,uVar9,0,&local_7c);
+    if ((int)lVar1 < 0) goto LAB_8306375c;
+    lVar1 = StfcSynchronousReadFile
+                      (iVar3,param_3,uVar10,
+                       ((*(uint *)(iVar3 + 0xac) + uVar9) * 0x1000 & 0xffffffff000) +
+                       *(longlong *)(iVar3 + 0x20));
+    if (lVar1 < 0) {
+      StfcDereferenceBlock(iVar3,local_7c);
+      goto LAB_8306375c;
+    }
+    uVar7 = (ulonglong)local_7c;
+    param_4 = param_4 - uVar10;
+    param_5 = uVar10 + param_5;
+    lVar1 = (uVar9 % 0xaa) * 0x18 + uVar7;
+    do {
+      XeCryptSha(param_3,0x1000,0,0,0,0,local_70,0x14);
+      pbVar6 = local_70;
+      lVar8 = lVar1;
+      do {
+        lVar5 = (ulonglong)*(byte *)lVar8 - (ulonglong)*pbVar6;
+        if (lVar5 != 0) break;
+        lVar8 = lVar8 + 1;
+        pbVar6 = pbVar6 + 1;
+      } while ((int)lVar8 != (int)lVar1 + 0x14);
+      if ((int)lVar5 != 0) {
+        DbgPrint(0xffffffff8221ddd0,uVar9);
+        uVar2 = StfcDereferenceBlock(iVar3,uVar7);
+        StfcSetPersistentStatus(uVar2,0xffffffffc0000032);
+        lVar1 = -0x3fffffce;
+        goto LAB_8306375c;
+      }
+      uVar10 = uVar10 - 0x1000;
+      lVar1 = lVar1 + 0x18;
+      local_80 = (uint)uVar10;
+      param_3 = param_3 + 0x1000;
+    } while (uVar10 != 0);
+    StfcDereferenceBlock(iVar3,uVar7);
+  } while ((param_4 & 0xffffffff) != 0);
+  lVar1 = 0;
+LAB_8306375c:
+  __restgprlr_23(lVar1);
+  return;
 }
 
 
 // 830637B0  StfcFullyCachedRead  (line unknown)
 
-void StfcFullyCachedRead(void)
+void StfcFullyCachedRead(undefined8 param_1,undefined8 param_2,longlong param_3,ulonglong param_4,
+                        ulonglong param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_24();
+  int iVar1;
+  int iVar2;
+  undefined8 in_r0;
+  undefined8 uVar3;
+  undefined8 uVar4;
+  ulonglong uVar5;
+  undefined4 local_60;
+  int local_5c;
+  undefined1 auStack_58 [88];
+  
+  uVar3 = __savegprlr_24();
+  if ((param_4 & 0xffffffff) == 0) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  iVar1 = (int)param_2;
+  if ((ulonglong)*(uint *)(iVar1 + 0x18) <= (param_5 & 0xffffffff)) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  if ((ulonglong)*(uint *)(iVar1 + 0x18) < (param_4 + param_5 & 0xffffffff)) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  do {
+    uVar5 = 0x1000 - (param_5 & 0xfff);
+    if ((param_4 & 0xffffffff) < (uVar5 & 0xffffffff)) {
+      uVar5 = param_4;
+    }
+    if ((param_5 & 0xffffffff) < (ulonglong)*(uint *)(iVar1 + 0x1c)) {
+      uVar4 = StfcByteOffsetToBlockNumber(uVar3,param_2,param_5,&local_60,auStack_58,0);
+      if ((int)uVar4 < 0) goto LAB_830638a4;
+      uVar4 = StfcMapReadableDataBlock(uVar3,local_60,&local_5c);
+      iVar2 = local_5c;
+      if ((int)uVar4 < 0) goto LAB_830638a4;
+      memcpy((void *)param_3,(void *)(local_5c + (int)(param_5 & 0xfff)),(size_t)uVar5);
+      StfcDereferenceBlock(uVar3,iVar2);
+    }
+    else {
+      memset((void *)param_3,0,(size_t)uVar5);
+    }
+    param_4 = param_4 - uVar5;
+    param_3 = uVar5 + param_3;
+    param_5 = uVar5 + param_5;
+  } while (param_4 != 0);
+  uVar4 = 0;
+LAB_830638a4:
+  __restgprlr_24(uVar4);
+  return;
+}
+
+
+// 830638B0  StfcPartiallyCachedRead  (line unknown)
+
+void StfcPartiallyCachedRead
+               (undefined8 param_1,undefined8 param_2,longlong param_3,ulonglong param_4,
+               ulonglong param_5)
+
+{
+  void *pvVar1;
+  undefined8 in_r0;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  int iVar4;
+  ulonglong uVar5;
+  undefined4 local_50;
+  void *local_4c;
+  undefined1 auStack_48 [72];
+  
+  uVar2 = __savegprlr_26();
+  if ((param_5 & 0xfff) != 0) {
+    uVar5 = 0x1000 - (param_5 & 0xfff);
+    if ((param_4 & 0xffffffff) <= (uVar5 & 0xffffffff)) {
+      trapWord(0x1f,in_r0,0x19);
+    }
+    uVar3 = StfcFullyCachedRead(uVar2,param_2,param_3,uVar5,param_5);
+    if ((int)uVar3 < 0) goto LAB_83063a50;
+    param_3 = uVar5 + param_3;
+    param_4 = param_4 - uVar5;
+    param_5 = uVar5 + param_5;
+  }
+  if ((param_4 & 0xffffffff) < 0x1000) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  do {
+    iVar4 = (int)param_2;
+    if ((ulonglong)*(uint *)(iVar4 + 0x18) <= (param_5 & 0xffffffff)) {
+      trapWord(0x1f,in_r0,0x19);
+    }
+    if ((ulonglong)*(uint *)(iVar4 + 0x1c) <= (param_5 & 0xffffffff)) {
+      trapWord(0x1f,in_r0,0x19);
+    }
+    if ((ulonglong)*(uint *)(iVar4 + 0x18) < (param_4 + param_5 & 0xffffffff)) {
+      trapWord(0x1f,in_r0,0x19);
+    }
+    if ((ulonglong)*(uint *)(iVar4 + 0x1c) < (param_4 + param_5 & 0xffffffff)) {
+      trapWord(0x1f,in_r0,0x19);
+    }
+    uVar3 = StfcByteOffsetToBlockNumber(uVar2,param_2,param_5,&local_50,auStack_48,0);
+    if ((int)uVar3 < 0) goto LAB_83063a50;
+    iVar4 = StfcMapExistingBlock(uVar2,local_50,0,&local_4c,auStack_48);
+    pvVar1 = local_4c;
+    if (iVar4 == 0) {
+      if (0xfff < (param_4 & 0xffffffff)) {
+        uVar5 = param_4 & 0xfffff000;
+        if (uVar5 < 0x1000) {
+          trapWord(0x1f,in_r0,0x19);
+        }
+        uVar3 = StfcNonCachedRead(uVar2,param_2,param_3,uVar5,param_5);
+        if ((int)uVar3 < 0) goto LAB_83063a50;
+        param_3 = uVar5 + param_3;
+        param_4 = param_4 - uVar5;
+        param_5 = uVar5 + param_5;
+      }
+      break;
+    }
+    memcpy((void *)param_3,local_4c,0x1000);
+    StfcDereferenceBlock(uVar2,pvVar1);
+    param_4 = param_4 - 0x1000;
+    param_3 = param_3 + 0x1000;
+    param_5 = param_5 + 0x1000;
+  } while (0xfff < (param_4 & 0xffffffff));
+  if (((param_4 & 0xffffffff) == 0) ||
+     (uVar3 = StfcFullyCachedRead(uVar2,param_2,param_3,param_4,param_5), -1 < (int)uVar3)) {
+    uVar3 = 0;
+  }
+LAB_83063a50:
+  __restgprlr_26(uVar3);
+  return;
 }
 
 
 // 83063A58  StfcFsdRead  (line unknown)
+// global DAT_85645238 register:0000005c HighGlobal int (4)
 
-void StfcFsdRead(void)
+void StfcFsdRead(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_24();
+  int iVar1;
+  int iVar2;
+  int iVar3;
+  int iVar4;
+  int iVar5;
+  int iVar6;
+  ulonglong uVar7;
+  ulonglong uVar8;
+  ulonglong uVar9;
+  
+  iVar4 = __savegprlr_24();
+  iVar3 = (int)param_2;
+  iVar5 = *(int *)(iVar3 + 0x50);
+  iVar1 = *(int *)(iVar5 + 0x18);
+  uVar9 = (ulonglong)*(uint *)(iVar5 + 4);
+  DAT_85645238 = DAT_85645238 + 1;
+  iVar2 = *(int *)(iVar1 + 8);
+  RtlEnterCriticalSection();
+  iVar6 = *(int *)(iVar4 + 0x88);
+  if (iVar6 == 0) {
+    if ((*(byte *)(iVar1 + 2) & 0x10) == 0) {
+      if ((*(byte *)(iVar2 + 0x35) & 2) == 0) {
+        if (uVar9 == 0) {
+          iVar6 = 0;
+          *(undefined4 *)(iVar3 + 0x14) = 0;
+        }
+        else {
+          uVar8 = (ulonglong)*(uint *)(iVar5 + 0x10);
+          if ((*(int *)(iVar5 + 0xc) == 0) && (uVar8 < *(uint *)(iVar2 + 0x18))) {
+            uVar7 = *(uint *)(iVar2 + 0x18) - uVar8;
+            if ((uVar7 & 0xffffffff) <= uVar9) {
+              uVar9 = uVar7;
+            }
+            if (((ulonglong)*(uint *)(iVar2 + 0x1c) < (uVar8 + uVar9 & 0xffffffff)) ||
+               (iVar5 = StfcTestForFullyCachedRead
+                                  (*(undefined4 *)(iVar5 + 0x14),*(undefined4 *)(iVar3 + 0x1c),uVar9
+                                   ,uVar8), iVar5 != 0)) {
+              iVar6 = StfcFullyCachedRead(iVar4,iVar2,*(undefined4 *)(iVar3 + 0x1c),uVar9,uVar8);
+            }
+            else {
+              iVar6 = StfcPartiallyCachedRead(iVar4,iVar2,*(undefined4 *)(iVar3 + 0x1c),uVar9,uVar8)
+              ;
+            }
+            if (iVar6 < 0) {
+              memset(*(void **)(iVar3 + 0x1c),0,(size_t)uVar9);
+            }
+            else {
+              if ((*(byte *)(iVar1 + 2) & 1) != 0) {
+                *(int *)(iVar1 + 0x18) = (int)(uVar8 + uVar9);
+                *(undefined4 *)(iVar1 + 0x14) = 0;
+              }
+              *(size_t *)(iVar3 + 0x14) = (size_t)uVar9;
+            }
+          }
+          else {
+            iVar6 = -0x3fffffef;
+          }
+        }
+      }
+      else {
+        iVar6 = -0x3ffffff0;
+      }
+    }
+    else {
+      iVar6 = -0x3ffffed8;
+    }
+  }
+  RtlLeaveCriticalSection(iVar4);
+  *(int *)(iVar3 + 0x10) = iVar6;
+  IoCompleteRequest(param_2,1);
+  __restgprlr_24();
+  return;
 }
 
 
@@ -1709,41 +4295,503 @@ LAB_83063e2c:
 
 // 83063E38  StfcBeginDataBlockUpdate  (line unknown)
 
-void StfcBeginDataBlockUpdate(void)
+void StfcBeginDataBlockUpdate
+               (undefined8 param_1,undefined8 param_2,ulonglong param_3,ulonglong param_4,
+               uint *param_5,undefined8 param_6,undefined8 param_7)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_19();
+  uint uVar1;
+  uint uVar2;
+  uint uVar3;
+  uint uVar4;
+  int iVar5;
+  uint uVar6;
+  undefined8 in_r0;
+  int iVar8;
+  longlong lVar7;
+  undefined8 uVar9;
+  ulonglong uVar10;
+  int iVar11;
+  ulonglong uVar12;
+  int iVar13;
+  uint local_a0;
+  uint local_9c [3];
+  undefined1 auStack_90 [144];
+  
+  iVar8 = __savegprlr_19();
+  if (*(char *)(iVar8 + 0xce) == '\0') {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  iVar5 = (int)param_2;
+  param_3 = param_3 & 0xfffff000;
+  if (*(uint *)(iVar5 + 0x14) <= param_3) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  uVar1 = *(uint *)(iVar5 + 0x28);
+  uVar12 = (ulonglong)uVar1;
+  uVar2 = *(uint *)(iVar5 + 0x2c);
+  uVar3 = *(uint *)(iVar5 + 0x30);
+  lVar7 = StfcByteOffsetToBlockNumber(iVar8,param_2,param_3,&local_a0,local_9c,0);
+  uVar6 = local_a0;
+  if (((int)lVar7 < 0) ||
+     (lVar7 = StfcMapWriteableHashBlock(iVar8,local_a0,0,0,param_7), (int)lVar7 < 0))
+  goto LAB_8306420c;
+  iVar11 = *(int *)param_7;
+  iVar13 = (uVar6 % 0xaa) * 0x18 + iVar11;
+  uVar10 = (ulonglong)(*(uint *)(iVar13 + 0x14) >> 0x1e);
+  if (param_3 == *(uint *)(iVar5 + 0x1c)) {
+    if ((uVar10 == 2) || (uVar10 == 3)) {
+      lVar7 = StfcMapNewEmptyBlock(iVar8,uVar6,0,param_6,local_9c);
+      if (-1 < lVar7) {
+        lVar7 = 0;
+        *(uint *)(iVar13 + 0x14) = *(uint *)(iVar13 + 0x14) | 0xc0000000;
+        *param_5 = uVar6;
+        goto LAB_8306420c;
+      }
+    }
+    else {
+      DbgPrint(0xffffffff8221ddf4,uVar6);
+      StfcSetPersistentStatus(iVar8,0xffffffffc0000032);
+      lVar7 = -0x3fffffce;
+    }
+  }
+  else {
+    if (*(uint *)(iVar5 + 0x1c) <= param_3) {
+      trapWord(0x1f,in_r0,0x19);
+    }
+    if (uVar10 != 3) {
+      uVar4 = *(uint *)(iVar13 + 0x14);
+      StfcDereferenceBlock(iVar8,iVar11);
+      if ((uVar10 & 0xffffffff) == 2) {
+        uVar10 = 0xffffffffffffffff;
+        local_a0 = 0xffffffff;
+        if (param_3 != 0) {
+          uVar10 = param_3 - 0x1000;
+          if (((uVar10 & 0xffffffff) < uVar12) ||
+             ((uVar2 + uVar12 & 0xffffffff) <= (uVar10 & 0xffffffff))) {
+            lVar7 = StfcByteOffsetToBlockNumber(iVar8,param_2,uVar10,&local_a0,local_9c,0);
+            if ((int)lVar7 < 0) goto LAB_8306420c;
+            uVar10 = (ulonglong)local_a0;
+          }
+          else {
+            uVar10 = ((uVar10 - uVar12 & 0xffffffff) >> 0xc) + (ulonglong)uVar3;
+          }
+        }
+        if ((*(byte *)(iVar5 + 0x35) & 4) == 0) {
+          uVar9 = 0;
+        }
+        else {
+          if (*(int *)(iVar8 + 0xa8) == 0) {
+            trapWord(0x1f,in_r0,0x19);
+          }
+          uVar9 = 2;
+        }
+        lVar7 = StfcAllocateBlocks(iVar8,1,uVar9,uVar10,uVar4 & 0xffffff,local_9c,0);
+        if (-1 < (int)lVar7) {
+          uVar10 = (ulonglong)local_9c[0];
+          if (*(uint *)(iVar5 + 0x20) == uVar6) {
+            *(uint *)(iVar5 + 0x20) = local_9c[0];
+          }
+          if (*(uint *)(iVar5 + 0x24) == uVar6) {
+            *(uint *)(iVar5 + 0x24) = local_9c[0];
+          }
+          if (((uVar2 + uVar12 & 0xffffffff) == param_3) &&
+             (((ulonglong)(uVar2 >> 0xc) + (ulonglong)uVar3 & 0xffffffff) == uVar10)) {
+            iVar11 = uVar2 + 0x1000;
+            *(uint *)(iVar5 + 0x28) = uVar1;
+            *(uint *)(iVar5 + 0x30) = uVar3;
+          }
+          else {
+            iVar11 = 0x1000;
+            *(int *)(iVar5 + 0x28) = (int)param_3;
+            *(uint *)(iVar5 + 0x30) = local_9c[0];
+          }
+          *(int *)(iVar5 + 0x2c) = iVar11;
+          if ((*(byte *)(iVar5 + 0x35) & 4) == 0) {
+            if ((*(byte *)(iVar5 + 0x35) & 0x20) == 0) {
+              trapWord(0x1f,in_r0,0x19);
+            }
+            *(byte *)(iVar5 + 0x35) = *(byte *)(iVar5 + 0x35) | 0x10;
+          }
+          else {
+            *(int *)(iVar8 + 0xa8) = *(int *)(iVar8 + 0xa8) + -1;
+          }
+          lVar7 = StfcFreeBlocks(iVar8,uVar6,0,auStack_90);
+          if (-1 < (int)lVar7) {
+            if ((param_4 & 0xffffffff) == 0) {
+              lVar7 = StfcMapWriteableCopyOfDataBlock(iVar8,uVar10,uVar6,auStack_90,param_6);
+            }
+            else {
+              lVar7 = StfcMapNewEmptyBlock(iVar8,uVar10,0,param_6,local_9c);
+            }
+            if (-1 < (int)lVar7) {
+              if (((param_4 & 0xffffffff) == 0) && ((*(byte *)(iVar5 + 0x35) & 4) != 0)) {
+                StfcResetWriteableDirectoryBlock(iVar8,param_3,*(undefined4 *)param_6);
+              }
+              lVar7 = StfcMapWriteableHashBlock(iVar8,uVar10,0,0,param_7);
+              if (lVar7 < 0) {
+                StfcDereferenceBlock(iVar8,*(undefined4 *)param_6);
+              }
+            }
+            *param_5 = local_9c[0];
+          }
+        }
+      }
+      else {
+        DbgPrint(0xffffffff8221ddf4,uVar6);
+        StfcSetPersistentStatus(iVar8,0xffffffffc0000032);
+        lVar7 = -0x3fffffce;
+      }
+      goto LAB_8306420c;
+    }
+    if ((param_4 & 0xffffffff) == 0) {
+      lVar7 = StfcMapWriteableDataBlock(iVar8,uVar6,iVar13,param_6);
+    }
+    else {
+      lVar7 = StfcMapNewEmptyBlock(iVar8,uVar6,0,param_6,local_9c);
+    }
+    if (-1 < (int)lVar7) {
+      *param_5 = uVar6;
+      lVar7 = 0;
+      goto LAB_8306420c;
+    }
+  }
+  StfcDereferenceBlock(iVar8,iVar11);
+LAB_8306420c:
+  __restgprlr_19(lVar7);
+  return;
+}
+
+
+// 83064218  StfcBeginDirectoryEntryUpdate  (line unknown)
+
+void StfcBeginDirectoryEntryUpdate
+               (undefined8 param_1,ulonglong param_2,int *param_3,undefined8 param_4,
+               undefined8 param_5,undefined8 param_6)
+
+{
+  undefined8 in_r0;
+  int iVar1;
+  int iVar2;
+  
+  iVar1 = __savegprlr_28();
+  iVar2 = StfcBeginDataBlockUpdate(iVar1,iVar1 + 0x38,param_2,0,param_4,param_5,param_6);
+  if (-1 < iVar2) {
+    *param_3 = ((uint)param_2 & 0xfff) + *(int *)param_5;
+    if (((param_2 & 0xffffffff) == (ulonglong)*(uint *)(iVar1 + 0x54)) &&
+       (iVar2 = *(uint *)(iVar1 + 0x54) + 0x1000, *(int *)(iVar1 + 0x54) = iVar2,
+       iVar2 != *(int *)(iVar1 + 0x4c))) {
+      trapWord(0x1f,in_r0,0x19);
+    }
+  }
+  __restgprlr_28();
+  return;
+}
+
+
+// 83064298  StfcUpdateDirectoryEntry  (line unknown)
+
+void StfcUpdateDirectoryEntry(undefined8 param_1,undefined8 param_2,undefined8 param_3)
+
+{
+  int iVar1;
+  undefined8 in_r0;
+  int iVar3;
+  longlong lVar2;
+  undefined4 local_40;
+  undefined4 local_3c;
+  undefined4 local_38;
+  undefined4 local_34 [13];
+  
+  iVar3 = __savegprlr_28();
+  if (*(char *)(iVar3 + 0xce) == '\0') {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  iVar1 = (int)param_2;
+  if ((*(byte *)(iVar1 + 0x35) & 4) != 0) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  if ((*(uint *)(iVar1 + 0x1c) & 0xfff) != 0) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  if ((*(uint *)(iVar1 + 0x14) & 0xfff) != 0) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  if ((*(byte *)(iVar1 + 0x35) & 2) == 0) {
+    if (*(uint *)(iVar1 + 0x14) < *(uint *)(iVar1 + 0x1c)) {
+      trapWord(0x1f,in_r0,0x19);
+    }
+    if (*(uint *)(iVar1 + 0x14) < *(uint *)(iVar1 + 0x18)) {
+      trapWord(0x1f,in_r0,0x19);
+    }
+  }
+  lVar2 = StfcBeginDirectoryEntryUpdate
+                    (iVar3,(ulonglong)*(ushort *)(iVar1 + 0x36) << 6,&local_40,local_34,&local_38,
+                     &local_3c);
+  if (-1 < lVar2) {
+    StfcFillDirectoryEntryFromFcb(param_2,param_3,local_40);
+    *(byte *)(iVar1 + 0x35) = *(byte *)(iVar1 + 0x35) & 0xcf | 0x20;
+    StfcEndDataBlockUpdate(iVar3,local_34[0],local_38,local_3c);
+  }
+  __restgprlr_28(lVar2);
+  return;
 }
 
 
 // 83064390  StfcEnsureWriteableDirectoryEntry  (line unknown)
 
-void StfcEnsureWriteableDirectoryEntry(void)
+void StfcEnsureWriteableDirectoryEntry(undefined8 param_1,int param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined8 in_r0;
+  int iVar2;
+  longlong lVar1;
+  undefined4 local_30;
+  undefined4 local_2c;
+  undefined4 local_28;
+  undefined1 auStack_24 [36];
+  
+  iVar2 = __savegprlr_29();
+  if (*(char *)(iVar2 + 0xce) == '\0') {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  if ((*(byte *)(param_2 + 0x35) & 4) != 0) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  if ((*(byte *)(param_2 + 0x35) & 0x20) == 0) {
+    lVar1 = StfcBeginDirectoryEntryUpdate
+                      (iVar2,(ulonglong)*(ushort *)(param_2 + 0x36) << 6,auStack_24,&local_28,
+                       &local_2c,&local_30);
+    if (-1 < lVar1) {
+      *(byte *)(param_2 + 0x35) = *(byte *)(param_2 + 0x35) | 0x20;
+      StfcEndDataBlockUpdate(iVar2,local_28,local_2c,local_30);
+    }
+  }
+  else {
+    lVar1 = 0;
+  }
+  __restgprlr_29(lVar1);
+  return;
+}
+
+
+// 83064430  StfcDeleteFileAllocation  (line unknown)
+
+undefined8 StfcDeleteFileAllocation(int param_1,int param_2)
+
+{
+  undefined8 in_r0;
+  undefined8 uVar1;
+  
+  if (*(char *)(param_1 + 0xce) == '\0') {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  if ((*(byte *)(param_2 + 0x35) & 2) != 0) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  if (*(int *)(param_2 + 0x14) == 0) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  uVar1 = StfcFreeBlocks(param_1,*(undefined4 *)(param_2 + 0x20),0,0);
+  if (-1 < (int)uVar1) {
+    *(undefined4 *)(param_2 + 0x20) = 0;
+    *(undefined4 *)(param_2 + 0x24) = 0xffffffff;
+    *(undefined4 *)(param_2 + 0x14) = 0;
+    *(undefined4 *)(param_2 + 0x18) = 0;
+    *(undefined4 *)(param_2 + 0x1c) = 0;
+    *(undefined4 *)(param_2 + 0x28) = 0xffffffff;
+    if ((*(byte *)(param_2 + 0x35) & 0x20) == 0) {
+      trapWord(0x1f,in_r0,0x19);
+    }
+    uVar1 = 0;
+    *(byte *)(param_2 + 0x35) = *(byte *)(param_2 + 0x35) | 0x10;
+  }
+  return uVar1;
 }
 
 
 // 830644E0  StfcTruncateFileAllocation  (line unknown)
 
-void StfcTruncateFileAllocation(void)
+void StfcTruncateFileAllocation(undefined8 param_1,undefined8 param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  int iVar1;
+  undefined8 in_r0;
+  int iVar3;
+  undefined8 uVar2;
+  undefined4 uVar4;
+  undefined4 local_30;
+  undefined1 auStack_2c [44];
+  
+  iVar3 = __savegprlr_28();
+  if (*(char *)(iVar3 + 0xce) == '\0') {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  if ((param_3 & 0xffffffff) == 0) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  if ((param_3 & 0xfff) != 0) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  iVar1 = (int)param_2;
+  if ((ulonglong)*(uint *)(iVar1 + 0x14) <= (param_3 & 0xffffffff)) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  if ((*(byte *)(iVar1 + 0x35) & 2) != 0) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  uVar2 = StfcByteOffsetToBlockNumber(iVar3,param_2,param_3 - 1,&local_30,auStack_2c,0);
+  if (-1 < (int)uVar2) {
+    uVar2 = StfcFreeBlocks(iVar3,local_30,1,0);
+    if (-1 < (int)uVar2) {
+      *(undefined4 *)(iVar1 + 0x24) = local_30;
+      uVar4 = (undefined4)param_3;
+      *(undefined4 *)(iVar1 + 0x14) = uVar4;
+      *(undefined4 *)(iVar1 + 0x28) = 0xffffffff;
+      if ((param_3 & 0xffffffff) < (ulonglong)*(uint *)(iVar1 + 0x18)) {
+        *(undefined4 *)(iVar1 + 0x18) = uVar4;
+      }
+      if ((param_3 & 0xffffffff) < (ulonglong)*(uint *)(iVar1 + 0x1c)) {
+        *(undefined4 *)(iVar1 + 0x1c) = uVar4;
+      }
+      if ((*(byte *)(iVar1 + 0x35) & 0x20) == 0) {
+        trapWord(0x1f,in_r0,0x19);
+      }
+      uVar2 = 0;
+      *(byte *)(iVar1 + 0x35) = *(byte *)(iVar1 + 0x35) | 0x10;
+    }
+  }
+  __restgprlr_28(uVar2);
+  return;
+}
+
+
+// 830645E0  StfcExtendFileAllocation  (line unknown)
+
+void StfcExtendFileAllocation(undefined8 param_1,undefined8 param_2,ulonglong param_3)
+
+{
+  ulonglong uVar1;
+  int iVar2;
+  undefined8 in_r0;
+  int iVar4;
+  undefined8 uVar3;
+  ulonglong uVar5;
+  uint local_40;
+  uint local_3c [15];
+  
+  iVar4 = __savegprlr_27();
+  if (*(char *)(iVar4 + 0xce) == '\0') {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  if ((param_3 & 0xffffffff) == 0) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  if ((param_3 & 0xfff) != 0) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  iVar2 = (int)param_2;
+  if ((param_3 & 0xffffffff) <= (ulonglong)*(uint *)(iVar2 + 0x14)) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  local_40 = *(uint *)(iVar2 + 0x24);
+  uVar5 = (ulonglong)*(uint *)(iVar2 + 0x14);
+  if ((uVar5 != 0) && (local_40 == 0xffffffff)) {
+    uVar3 = StfcByteOffsetToBlockNumber(iVar4,param_2,uVar5 - 1,&local_40,local_3c,0);
+    if ((int)uVar3 < 0) goto LAB_83064744;
+    *(uint *)(iVar2 + 0x24) = local_40;
+  }
+  uVar1 = (param_3 - uVar5 & 0xffffffff) >> 0xc;
+  if ((*(byte *)(iVar2 + 0x35) & 4) == 0) {
+    if ((*(byte *)(iVar2 + 0x35) & 2) != 0) {
+      trapWord(0x1f,in_r0,0x19);
+    }
+    uVar3 = 0;
+  }
+  else {
+    if (uVar1 != 1) {
+      trapWord(0x1f,in_r0,0x19);
+    }
+    uVar3 = 1;
+  }
+  uVar3 = StfcAllocateBlocks(iVar4,uVar1,uVar3,local_40,0xffffffffffffffff,local_3c,&local_40);
+  if (-1 < (int)uVar3) {
+    *(int *)(iVar2 + 0x14) = (int)param_3;
+    *(uint *)(iVar2 + 0x24) = local_40;
+    if (uVar5 == 0) {
+      *(uint *)(iVar2 + 0x20) = local_3c[0];
+      if ((((ulonglong)local_40 - (ulonglong)local_3c[0]) + 1 & 0xffffffff) == uVar1) {
+        *(int *)(iVar2 + 0x2c) = (int)param_3;
+        *(uint *)(iVar2 + 0x30) = local_3c[0];
+        *(undefined4 *)(iVar2 + 0x28) = 0;
+      }
+    }
+    if ((*(byte *)(iVar2 + 0x35) & 4) == 0) {
+      if ((*(byte *)(iVar2 + 0x35) & 0x20) == 0) {
+        trapWord(0x1f,in_r0,0x19);
+      }
+      *(byte *)(iVar2 + 0x35) = *(byte *)(iVar2 + 0x35) | 0x10;
+    }
+    else {
+      *(int *)(iVar4 + 0xa8) = *(int *)(iVar4 + 0xa8) + 1;
+    }
+    uVar3 = 0;
+  }
+LAB_83064744:
+  __restgprlr_27(uVar3);
+  return;
 }
 
 
 // 83064750  StfcSetAllocationSize  (line unknown)
 
-void StfcSetAllocationSize(void)
+void StfcSetAllocationSize
+               (undefined8 param_1,undefined8 param_2,ulonglong param_3,ulonglong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  int iVar1;
+  ulonglong uVar2;
+  undefined8 in_r0;
+  int iVar4;
+  undefined8 uVar3;
+  
+  iVar4 = __savegprlr_28();
+  if (*(char *)(iVar4 + 0xce) == '\0') {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  iVar1 = (int)param_2;
+  if (*(int *)(iVar1 + 0xc) != 0) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  if (((*(byte *)(iVar1 + 0x35) & 2) == 0) && (*(uint *)(iVar1 + 0x14) < *(uint *)(iVar1 + 0x18))) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  if ((param_3 & 0xffffffff) < 0xfffff001) {
+    uVar3 = 0;
+    uVar2 = param_3 + 0xfff & 0xfffff000;
+    if (*(uint *)(iVar1 + 0x14) != uVar2) {
+      if ((((*(byte *)(iVar1 + 0x35) & 4) != 0) || ((*(byte *)(iVar1 + 0x35) & 0x20) != 0)) ||
+         (uVar3 = StfcEnsureWriteableDirectoryEntry(iVar4,param_2), -1 < (int)uVar3)) {
+        if (uVar2 == 0) {
+          uVar3 = StfcDeleteFileAllocation(iVar4,param_2);
+        }
+        else if (*(uint *)(iVar1 + 0x14) < uVar2) {
+          uVar3 = StfcExtendFileAllocation(iVar4,param_2,uVar2);
+        }
+        else if (((param_4 & 0xffffffff) == 0) && (uVar2 < *(uint *)(iVar1 + 0x14))) {
+          uVar3 = StfcTruncateFileAllocation(iVar4,param_2,uVar2);
+        }
+        else {
+          uVar3 = 0;
+        }
+      }
+    }
+  }
+  else {
+    uVar3 = 0xffffffffc000007f;
+  }
+  __restgprlr_28(uVar3);
+  return;
 }
 
 
@@ -1882,31 +4930,162 @@ LAB_83064b0c:
 
 // 83064B30  StfcFsdCleanup  (line unknown)
 
-void StfcFsdCleanup(void)
+void StfcFsdCleanup(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  int iVar1;
+  int iVar2;
+  int *piVar3;
+  undefined8 in_r0;
+  int iVar4;
+  int iVar5;
+  
+  iVar4 = __savegprlr_27();
+  iVar1 = *(int *)(*(int *)((int)param_2 + 0x50) + 0x18);
+  iVar2 = *(int *)(iVar1 + 8);
+  RtlEnterCriticalSection();
+  IoRemoveShareAccess(iVar1,iVar2 + 0x38);
+  if ((*(int *)(iVar4 + 0x88) == 0) && (*(int *)(iVar2 + 0x10) == 1)) {
+    if ((*(byte *)(iVar2 + 0x35) & 8) == 0) {
+      if ((*(byte *)(iVar2 + 0x35) & 0x10) != 0) {
+        StfcUpdateDirectoryEntry(iVar4,iVar2,0);
+      }
+    }
+    else {
+      if (*(int *)(iVar2 + 0xc) != 0) {
+        trapWord(0x1f,in_r0,0x19);
+      }
+      iVar5 = StfcUpdateDirectoryEntry(iVar4,iVar2,1);
+      if (-1 < iVar5) {
+        if (((*(byte *)(iVar2 + 0x35) & 2) == 0) && (*(int *)(iVar2 + 0x14) != 0)) {
+          StfcFreeBlocks(iVar4,*(undefined4 *)(iVar2 + 0x20),0,0);
+        }
+        iVar5 = *(int *)(iVar2 + 0x48);
+        piVar3 = *(int **)(iVar2 + 0x4c);
+        *piVar3 = iVar5;
+        *(int **)(iVar5 + 4) = piVar3;
+        StfcDereferenceFcb(*(undefined4 *)(iVar2 + 8));
+        *(undefined4 *)(iVar2 + 8) = 0;
+      }
+    }
+  }
+  *(byte *)(iVar1 + 2) = *(byte *)(iVar1 + 2) | 0x10;
+  RtlLeaveCriticalSection(iVar4);
+  *(undefined4 *)((int)param_2 + 0x10) = 0;
+  IoCompleteRequest(param_2,1);
+  __restgprlr_27();
+  return;
 }
 
 
 // 83064C40  StfcCreateNewFile  (line unknown)
 
-void StfcCreateNewFile(void)
+void StfcCreateNewFile(undefined8 param_1,undefined8 param_2,ushort *param_3,ulonglong param_4,
+                      undefined8 param_5,undefined8 param_6,undefined8 param_7,int *param_8)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_23();
+  void *_Dst;
+  undefined8 in_r0;
+  int iVar2;
+  longlong lVar1;
+  int iVar3;
+  uint uVar4;
+  undefined4 local_60 [2];
+  undefined8 local_58 [11];
+  
+  iVar2 = __savegprlr_23();
+  if ((*(byte *)((int)param_2 + 0x35) & 2) == 0) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  if (*param_3 == 0) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  if (0x28 < *param_3) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  if (*(char *)(iVar2 + 0xce) == '\0') {
+LAB_83064ca8:
+    lVar1 = -0x3ffffd16;
+  }
+  else {
+    _Dst = (void *)param_6;
+    uVar4 = *(uint *)((int)_Dst + 0x44);
+    if (uVar4 == 0xffffffff) {
+      uVar4 = *(uint *)(iVar2 + 0x54);
+      if ((uVar4 & 0xfff) != 0) {
+        trapWord(0x1f,in_r0,0x19);
+      }
+      lVar1 = StfcSetAllocationSize(iVar2,iVar2 + 0x38,(ulonglong)uVar4 + 0x1000,0);
+      if ((int)lVar1 < 0) goto LAB_83064df0;
+    }
+    else if (0x3fff80 < uVar4) {
+      DbgPrint(0xffffffff8221de24);
+      goto LAB_83064ca8;
+    }
+    *(uint *)((int)_Dst + 0x40) = uVar4;
+    memset(_Dst,0,0x40);
+    memcpy(_Dst,*(void **)(param_3 + 2),(uint)*param_3);
+    *(byte *)((int)_Dst + 0x28) =
+         (byte)((param_4 & 0xffffffff) << 7) |
+         *(byte *)((int)_Dst + 0x28) & 0x40 | (byte)*param_3 & 0x3f;
+    KeQuerySystemTime(local_58);
+    StfcTimeToTimeStamp(local_58[0],local_60);
+    *(undefined4 *)((int)_Dst + 0x38) = local_60[0];
+    *(undefined4 *)((int)_Dst + 0x3c) = local_60[0];
+    iVar3 = StfcCreateFcb(iVar2,param_2,param_7,param_6);
+    if (iVar3 == 0) {
+      lVar1 = -0x3fffff66;
+    }
+    else {
+      if ((*(byte *)(iVar3 + 0x35) & 2) == 0) {
+        lVar1 = StfcSetAllocationSize(iVar2,iVar3,param_5,0);
+      }
+      else {
+        lVar1 = 0;
+      }
+      if (((int)lVar1 < 0) || (lVar1 = StfcUpdateDirectoryEntry(iVar2,iVar3,0), lVar1 < 0)) {
+        StfcDereferenceFcb(iVar3);
+      }
+      else {
+        *param_8 = iVar3;
+        lVar1 = 0;
+      }
+    }
+  }
+LAB_83064df0:
+  __restgprlr_23(lVar1);
+  return;
 }
 
 
 // 83064DF8  StfcOverwriteExistingFile  (line unknown)
 
-void StfcOverwriteExistingFile(void)
+void StfcOverwriteExistingFile(undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined8 in_r0;
+  undefined8 uVar1;
+  int iVar2;
+  undefined4 local_30 [2];
+  undefined8 local_28 [5];
+  
+  uVar1 = __savegprlr_29();
+  iVar2 = (int)param_2;
+  if ((*(byte *)(iVar2 + 0x35) & 2) != 0) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  *(undefined4 *)(iVar2 + 0x18) = 0;
+  *(undefined4 *)(iVar2 + 0x1c) = 0;
+  KeQuerySystemTime(local_28);
+  StfcTimeToTimeStamp(local_28[0],local_30);
+  *(undefined4 *)(iVar2 + 0x40) = local_30[0];
+  *(undefined4 *)(iVar2 + 0x44) = local_30[0];
+  iVar2 = StfcSetAllocationSize(uVar1,param_2,param_3,0);
+  if (-1 < iVar2) {
+    StfcUpdateDirectoryEntry(uVar1,param_2,0);
+  }
+  __restgprlr_29();
+  return;
 }
 
 
@@ -2184,27 +5363,500 @@ LAB_830650c8:
 void StfcFlushUpdateDirectoryEntries(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  int iVar1;
+  undefined8 in_r0;
+  int iVar3;
+  undefined8 uVar2;
+  undefined4 *puVar4;
+  
+  iVar3 = __savegprlr_28();
+  puVar4 = *(undefined4 **)(iVar3 + 0x80);
+  while (puVar4 != (undefined4 *)(iVar3 + 0x80)) {
+    iVar1 = puVar4[-0x12];
+    puVar4 = (undefined4 *)*puVar4;
+    if ((*(byte *)(iVar1 + 0x35) & 0x10) != 0) {
+      uVar2 = StfcUpdateDirectoryEntry(iVar3,iVar1,0);
+      if ((int)uVar2 < 0) goto LAB_830654bc;
+      if ((*(byte *)(iVar1 + 0x35) & 0x10) != 0) {
+        trapWord(0x1f,in_r0,0x19);
+      }
+    }
+  }
+  uVar2 = 0;
+LAB_830654bc:
+  __restgprlr_28(uVar2);
+  return;
 }
 
 
 // 830654C8  StfcControlDevice  (line unknown)
 
-void StfcControlDevice(void)
+void StfcControlDevice(undefined8 param_1,ulonglong param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  bool bVar1;
+  int *piVar2;
+  byte *pbVar3;
+  undefined8 in_r0;
+  int iVar5;
+  int iVar6;
+  ulonglong uVar4;
+  undefined4 *puVar7;
+  byte *pbVar8;
+  ulonglong uVar9;
+  
+  iVar5 = __savegprlr_28();
+  iVar6 = KeGetCurrentProcessType();
+  if (iVar6 != 2) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  iVar5 = *(int *)(iVar5 + 0x18);
+  iVar6 = (int)param_2;
+  if (((iVar6 == 0) || (iVar6 == 1)) ||
+     (uVar4 = (ulonglong)*(uint *)(iVar5 + 0x88), *(uint *)(iVar5 + 0x88) == 0)) {
+    uVar4 = 0;
+    if ((param_2 & 0xffffffff) < 9) {
+      bVar1 = iVar6 != 0;
+      if (param_2 == 1 && bVar1) {
+        RtlLeaveCriticalSection(iVar5);
+      }
+      else if (param_2 == 2 && bVar1) {
+        uVar4 = (ulonglong)*(uint *)(iVar5 + 0x88);
+        if ((*(uint *)(iVar5 + 0x88) == 0) &&
+           (uVar4 = StfcFlushUpdateDirectoryEntries(iVar5), -1 < (longlong)uVar4)) {
+          uVar4 = StfcFlushBlockCache(iVar5,0,0xffffffffffffffff);
+        }
+      }
+      else if (param_2 == 3 && bVar1) {
+        uVar4 = (ulonglong)*(uint *)(iVar5 + 0x88);
+        StfcBuildVolumeDescriptorFn(iVar5,param_3);
+      }
+      else if (param_2 == 4 && bVar1) {
+        uVar4 = (ulonglong)*(uint *)(iVar5 + 0x88);
+        if (*(uint *)(iVar5 + 0x88) == 0) {
+          puVar7 = *(undefined4 **)(iVar5 + 0x80);
+          *(int *)(iVar5 + 0xa0) = *(int *)(iVar5 + 0xa4) + *(int *)(iVar5 + 0xa0);
+          *(uint *)(iVar5 + 0xc4) = *(uint *)(iVar5 + 0xc4) & 0x7fffffff;
+          *(uint *)(iVar5 + 0xa8) = *(uint *)(iVar5 + 0x4c) >> 0xc;
+          *(undefined4 *)(iVar5 + 0xa4) = 0;
+          while (puVar7 != (undefined4 *)(iVar5 + 0x80)) {
+            piVar2 = puVar7 + -0x12;
+            puVar7 = (undefined4 *)*puVar7;
+            *(byte *)(*piVar2 + 0x35) = *(byte *)(*piVar2 + 0x35) & 0xdf;
+          }
+          uVar9 = (ulonglong)*(byte *)(iVar5 + 200);
+          if (uVar9 != 0) {
+            pbVar8 = (byte *)(*(int *)(iVar5 + 0x30) + -1);
+            do {
+              pbVar3 = pbVar8 + 8;
+              pbVar8 = pbVar8 + 8;
+              *pbVar8 = *pbVar3 & 0xfb;
+              uVar9 = uVar9 - 1;
+            } while (uVar9 != 0);
+          }
+        }
+      }
+      else {
+        puVar7 = (undefined4 *)param_3;
+        if (param_2 == 5 && bVar1) {
+          *puVar7 = *(undefined4 *)(iVar5 + 0x8c);
+        }
+        else if (param_2 == 6 && bVar1) {
+          *(undefined4 *)(iVar5 + 0x8c) = *puVar7;
+        }
+        else if (param_2 == 7 && bVar1) {
+          memcpy(puVar7,&DAT_8564522c,0x28);
+        }
+        else if (bVar1) {
+          *(undefined4 *)(iVar5 + 0xd0) = *puVar7;
+          *(undefined4 *)(iVar5 + 0xd4) = puVar7[1];
+        }
+        else {
+          RtlEnterCriticalSection(iVar5);
+        }
+      }
+    }
+    else {
+      uVar4 = 0xffffffffc0000010;
+    }
+  }
+  __restgprlr_28(uVar4);
+  return;
+}
+
+
+// 83065690  StfcSetBasicInformation  (line unknown)
+
+void StfcSetBasicInformation(undefined8 param_1,undefined8 param_2,longlong *param_3)
+
+{
+  uint uVar1;
+  int iVar2;
+  bool bVar3;
+  undefined8 in_r0;
+  undefined8 uVar4;
+  int iVar5;
+  int iVar6;
+  longlong lVar7;
+  int local_40 [16];
+  
+  uVar4 = __savegprlr_26();
+  lVar7 = *param_3;
+  bVar3 = false;
+  iVar2 = (int)param_2;
+  if ((lVar7 != -1) && (lVar7 != 0)) {
+    iVar5 = StfcTimeToTimeStamp(lVar7,local_40);
+    if (iVar5 != 0) {
+      iVar5 = local_40[0];
+      if (local_40[0] != *(int *)(iVar2 + 0x40)) {
+        bVar3 = true;
+      }
+      goto LAB_830656fc;
+    }
+    goto LAB_830656d4;
+  }
+  iVar5 = *(int *)(iVar2 + 0x40);
+LAB_830656fc:
+  lVar7 = param_3[2];
+  if ((lVar7 == -1) || (lVar7 == 0)) {
+    iVar6 = *(int *)(iVar2 + 0x44);
+  }
+  else {
+    iVar6 = StfcTimeToTimeStamp(lVar7,local_40);
+    if (iVar6 == 0) goto LAB_830656d4;
+    iVar6 = local_40[0];
+    if (local_40[0] != *(int *)(iVar2 + 0x44)) {
+      bVar3 = true;
+    }
+  }
+  uVar1 = *(uint *)(param_3 + 4);
+  if (uVar1 == 0) {
+LAB_83065770:
+    if (bVar3) {
+      uVar4 = StfcEnsureWriteableDirectoryEntry(uVar4,param_2);
+      if ((int)uVar4 < 0) goto LAB_830657b4;
+      *(int *)(iVar2 + 0x40) = iVar5;
+      *(int *)(iVar2 + 0x44) = iVar6;
+      if ((*(byte *)(iVar2 + 0x35) & 0x20) == 0) {
+        trapWord(0x1f,in_r0,0x19);
+      }
+      *(byte *)(iVar2 + 0x35) = *(byte *)(iVar2 + 0x35) | 0x10;
+    }
+    uVar4 = 0;
+  }
+  else {
+    if ((*(byte *)(iVar2 + 0x35) & 2) == 0) {
+      if ((uVar1 & 0x10) == 0) goto LAB_83065770;
+    }
+    else if ((uVar1 & 0x10) != 0) goto LAB_83065770;
+LAB_830656d4:
+    uVar4 = 0xffffffffc000000d;
+  }
+LAB_830657b4:
+  __restgprlr_26(uVar4);
+  return;
+}
+
+
+// 830657C0  StfcSetRenameInformation  (line unknown)
+
+void StfcSetRenameInformation(undefined8 param_1,int param_2,ulonglong param_3,char *param_4)
+
+{
+  byte bVar1;
+  uint uVar2;
+  uint *puVar3;
+  undefined2 uVar4;
+  undefined8 in_r0;
+  int iVar6;
+  undefined8 uVar5;
+  int iVar7;
+  int iVar8;
+  char *pcVar9;
+  uint *puVar10;
+  uint *puVar11;
+  char *_Src;
+  uint *puVar12;
+  int local_a0;
+  undefined4 local_9c;
+  undefined4 local_98 [2];
+  undefined4 local_90;
+  char *local_8c;
+  undefined1 auStack_80 [40];
+  byte local_58;
+  byte local_54;
+  byte local_53;
+  byte local_52;
+  byte local_51;
+  byte local_50;
+  byte local_4f;
+  undefined4 local_40;
+  
+  iVar6 = __savegprlr_26();
+  iVar8 = *(int *)(param_2 + 0x50);
+  if (*(ushort *)(param_4 + 8) == 0) {
+    uVar5 = 0xffffffffc000000d;
+    goto LAB_83065a6c;
+  }
+  pcVar9 = *(char **)(param_4 + 0xc) + *(ushort *)(param_4 + 8);
+  _Src = pcVar9;
+  if (pcVar9[-1] == '\\') {
+    _Src = pcVar9 + -1;
+    pcVar9 = pcVar9 + -1;
+  }
+  for (; *(char **)(param_4 + 0xc) < _Src; _Src = _Src + -1) {
+    if (*_Src == '\\') {
+      _Src = _Src + 1;
+      break;
+    }
+  }
+  uVar4 = (undefined2)((int)pcVar9 - (int)_Src);
+  uVar2 = (int)pcVar9 - (int)_Src & 0xffff;
+  local_90 = CONCAT22(uVar4,uVar4);
+  local_8c = _Src;
+  iVar7 = StfcIsValidFileName(&local_90);
+  if (iVar7 == 0) {
+    uVar5 = 0xffffffffc0000033;
+    goto LAB_83065a6c;
+  }
+  puVar3 = (uint *)param_3;
+  if (*(int *)(iVar8 + 0xc) == 0) {
+    puVar11 = (uint *)puVar3[2];
+LAB_830658a8:
+    if ((*(byte *)((int)puVar11 + 0x35) & 2) == 0) {
+      trapWord(0x1f,in_r0,0x19);
+    }
+    if ((ulonglong)*puVar3 == (param_3 & 0xffffffff)) {
+      uVar5 = StfcLookupElementNameInDirectory(iVar6,puVar11,&local_90,0,auStack_80);
+      if ((int)uVar5 < 0) {
+        if ((int)uVar5 != -0x3fffffcc) goto LAB_83065a6c;
+      }
+      else {
+        if ((*param_4 == '\0') || ((local_58 & 0x80) != 0)) {
+          uVar5 = 0xffffffffc0000035;
+          goto LAB_83065a6c;
+        }
+        iVar8 = StfcFindOpenChildFcb(puVar11,&local_90);
+        if (iVar8 != 0) goto LAB_83065898;
+        uVar5 = StfcBeginDirectoryEntryUpdate(iVar6,local_40,&local_a0,&local_90,local_98,&local_9c)
+        ;
+        if ((int)uVar5 < 0) goto LAB_83065a6c;
+        *(byte *)(local_a0 + 0x28) = *(byte *)(local_a0 + 0x28) & 0xc0;
+        StfcEndDataBlockUpdate(iVar6,local_90,local_98[0],local_9c);
+        if (((ulonglong)local_52 * 0x100 + (ulonglong)local_53) * 0x100 + (ulonglong)local_54 != 0)
+        {
+          StfcFreeBlocks(iVar6,((ulonglong)local_4f * 0x100 + (ulonglong)local_50) * 0x100 +
+                               (ulonglong)local_51,0,0);
+        }
+      }
+      memcpy(puVar3 + 0x14,_Src,uVar2);
+      *(char *)(puVar3 + 0xd) = (char)uVar2;
+      if ((uint *)puVar3[2] != puVar11) {
+        uVar2 = puVar3[0x12];
+        puVar12 = puVar3 + 0x12;
+        puVar10 = (uint *)puVar3[0x13];
+        *puVar10 = uVar2;
+        *(uint **)(uVar2 + 4) = puVar10;
+        StfcDereferenceFcb(puVar3[2]);
+        bVar1 = *(byte *)((int)puVar11 + 0x35);
+        puVar3[2] = (uint)puVar11;
+        StfcReferenceFcb(puVar11,bVar1 & 1);
+        if (((bVar1 & 1) != 0) ||
+           (puVar10 = (uint *)(iVar6 + 0x78), (*(byte *)((int)puVar11 + 0x35) & 4) == 0)) {
+          puVar10 = puVar11;
+        }
+        uVar2 = *puVar10;
+        puVar3[0x13] = (uint)puVar10;
+        *puVar12 = uVar2;
+        *(uint **)(uVar2 + 4) = puVar12;
+        *puVar10 = (uint)puVar12;
+      }
+      uVar5 = StfcUpdateDirectoryEntry(iVar6,param_3,0);
+      goto LAB_83065a6c;
+    }
+    if ((*(byte *)((int)puVar3 + 0x35) & 2) == 0) {
+      trapWord(0x1f,in_r0,0x19);
+    }
+  }
+  else {
+    puVar11 = *(uint **)(*(int *)(iVar8 + 0xc) + 8);
+    if (((*(byte *)((int)puVar11 + 0x35) & 4) != 0) ||
+       (((*(byte *)((int)puVar3 + 0x35) ^ *(byte *)((int)puVar11 + 0x35)) & 1) == 0))
+    goto LAB_830658a8;
+  }
+LAB_83065898:
+  uVar5 = 0xffffffffc0000022;
+LAB_83065a6c:
+  __restgprlr_26(uVar5);
+  return;
+}
+
+
+// 83065A78  StfcSetDispositionInformation  (line unknown)
+
+undefined8 StfcSetDispositionInformation(undefined8 param_1,int param_2,char *param_3)
+
+{
+  undefined8 uVar1;
+  byte bVar2;
+  undefined8 local_70;
+  undefined4 local_68;
+  undefined1 auStack_60 [72];
+  
+  if (*param_3 == '\0') {
+    bVar2 = *(byte *)(param_2 + 0x35) & 0xf7;
+  }
+  else {
+    if ((*(byte *)(param_2 + 0x35) & 2) != 0) {
+      local_70 = 0;
+      local_68 = 0;
+      uVar1 = StfcLookupElementNameInDirectory(param_1,param_2,0,&local_70,auStack_60);
+      if (-1 < (int)uVar1) {
+        return 0xffffffffc0000101;
+      }
+      if ((int)uVar1 != -0x3fffffcc) {
+        return uVar1;
+      }
+    }
+    uVar1 = StfcEnsureWriteableDirectoryEntry(param_1,param_2);
+    if ((int)uVar1 < 0) {
+      return uVar1;
+    }
+    bVar2 = *(byte *)(param_2 + 0x35) | 8;
+  }
+  *(byte *)(param_2 + 0x35) = bVar2;
+  return 0;
+}
+
+
+// 83065B40  StfcSetEndOfFileInformation  (line unknown)
+
+void StfcSetEndOfFileInformation(undefined8 param_1,undefined8 param_2,int *param_3)
+
+{
+  uint uVar1;
+  uint uVar2;
+  int iVar3;
+  undefined8 in_r0;
+  undefined8 uVar4;
+  undefined8 uVar5;
+  
+  uVar4 = __savegprlr_28();
+  if (*param_3 == 0) {
+    uVar1 = param_3[1];
+    iVar3 = (int)param_2;
+    uVar2 = *(uint *)(iVar3 + 0x18);
+    if (uVar1 != uVar2) {
+      uVar5 = StfcEnsureWriteableDirectoryEntry(uVar4,param_2);
+      if ((int)uVar5 < 0) goto LAB_83065be8;
+      if (uVar2 < uVar1) {
+        uVar5 = StfcSetAllocationSize(uVar4,param_2,uVar1,1);
+        if ((int)uVar5 < 0) goto LAB_83065be8;
+        if (*(uint *)(iVar3 + 0x18) != uVar2) {
+          trapWord(0x1f,in_r0,0x19);
+        }
+      }
+      *(uint *)(iVar3 + 0x18) = uVar1;
+      if ((*(byte *)(iVar3 + 0x35) & 0x20) == 0) {
+        trapWord(0x1f,in_r0,0x19);
+      }
+      *(byte *)(iVar3 + 0x35) = *(byte *)(iVar3 + 0x35) | 0x10;
+    }
+    uVar5 = 0;
+  }
+  else {
+    uVar5 = 0xffffffffc000007f;
+  }
+LAB_83065be8:
+  __restgprlr_28(uVar5);
+  return;
 }
 
 
 // 83065BF0  StfcFsdSetInformation  (line unknown)
 
-void StfcFsdSetInformation(void)
+void StfcFsdSetInformation(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_26();
+  int iVar1;
+  int iVar2;
+  int iVar3;
+  int iVar4;
+  int iVar5;
+  int iVar6;
+  
+  iVar5 = __savegprlr_26();
+  iVar4 = (int)param_2;
+  iVar1 = *(int *)(iVar4 + 0x50);
+  iVar2 = *(int *)(iVar1 + 0x18);
+  iVar3 = *(int *)(iVar2 + 8);
+  RtlEnterCriticalSection();
+  iVar6 = *(int *)(iVar5 + 0x88);
+  if (iVar6 != 0) goto LAB_83065db0;
+  if ((*(byte *)(iVar2 + 2) & 0x10) != 0) {
+    iVar6 = -0x3ffffed8;
+    goto LAB_83065db0;
+  }
+  if ((*(char *)(iVar5 + 0xce) != '\0') || (*(int *)(iVar1 + 8) == 0xe)) {
+    iVar1 = *(int *)(iVar1 + 8);
+    iVar6 = 0;
+    if (iVar1 == 4) {
+      if ((*(byte *)(iVar3 + 0x35) & 4) != 0) goto LAB_83065d84;
+      if (*(int *)(iVar3 + 0xc) == 0) {
+        iVar6 = StfcSetBasicInformation(iVar5,iVar3,*(undefined4 *)(iVar4 + 0x1c));
+        goto LAB_83065db0;
+      }
+    }
+    else if (iVar1 == 10) {
+      if ((*(byte *)(iVar3 + 0x35) & 4) != 0) goto LAB_83065d84;
+      if (*(int *)(iVar3 + 0xc) == 0) {
+        iVar6 = StfcSetRenameInformation(iVar5,param_2,iVar3,*(undefined4 *)(iVar4 + 0x1c));
+        goto LAB_83065db0;
+      }
+    }
+    else if (iVar1 == 0xd) {
+      if ((*(byte *)(iVar3 + 0x35) & 4) != 0) goto LAB_83065d84;
+      if (*(int *)(iVar3 + 0xc) == 0) {
+        iVar6 = StfcSetDispositionInformation(iVar5,iVar3,*(undefined4 *)(iVar4 + 0x1c));
+        goto LAB_83065db0;
+      }
+    }
+    else {
+      if (iVar1 == 0xe) {
+        *(undefined8 *)(iVar2 + 0x14) = **(undefined8 **)(iVar4 + 0x1c);
+        goto LAB_83065db0;
+      }
+      if (iVar1 == 0x13) {
+        if ((*(byte *)(iVar3 + 0x35) & 2) != 0) goto LAB_83065d84;
+        if (*(int *)(iVar3 + 0xc) == 0) {
+          if (**(int **)(iVar4 + 0x1c) == 0) {
+            iVar6 = StfcSetAllocationSize(iVar5,iVar3,(*(int **)(iVar4 + 0x1c))[1],0);
+          }
+          else {
+            iVar6 = -0x3fffff81;
+          }
+          goto LAB_83065db0;
+        }
+      }
+      else {
+        if ((iVar1 != 0x14) || ((*(byte *)(iVar3 + 0x35) & 2) != 0)) {
+LAB_83065d84:
+          iVar6 = -0x3ffffff3;
+          goto LAB_83065db0;
+        }
+        if (*(int *)(iVar3 + 0xc) == 0) {
+          iVar6 = StfcSetEndOfFileInformation(iVar5,iVar3,*(undefined4 *)(iVar4 + 0x1c));
+          goto LAB_83065db0;
+        }
+      }
+    }
+  }
+  iVar6 = -0x3fffffde;
+LAB_83065db0:
+  RtlLeaveCriticalSection(iVar5);
+  *(int *)(iVar4 + 0x10) = iVar6;
+  IoCompleteRequest(param_2,1);
+  __restgprlr_26();
+  return;
 }
 

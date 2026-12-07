@@ -2,22 +2,95 @@
 
 // 82FA0D00  ?BINARY_TREE_Create@Gesture@@YAHPAUtagBinaryTree@1@PAX@Z  (line unknown)
 
-void _BINARY_TREE_Create_Gesture__YAHPAUtagBinaryTree_1_PAX_Z(void)
+void _BINARY_TREE_Create_Gesture__YAHPAUtagBinaryTree_1_PAX_Z(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined4 *puVar2;
+  undefined4 *puVar3;
+  undefined8 uVar1;
+  
+  puVar2 = (undefined4 *)__savegprlr_29();
+  if ((puVar2 == (undefined4 *)0x0) || ((param_2 & 0xffffffff) == 0)) {
+    uVar1 = 2;
+  }
+  else {
+    *puVar2 = 0;
+    puVar2[1] = 0;
+    puVar3 = (undefined4 *)XMemAlloc(0x14,0x209c0000);
+    if (puVar3 == (undefined4 *)0x0) {
+      uVar1 = 3;
+    }
+    else {
+      *puVar3 = 0;
+      uVar1 = 0;
+      puVar3[1] = 0;
+      puVar3[2] = 0;
+      puVar3[3] = 0;
+      puVar3[4] = 0;
+      *puVar3 = 0;
+      puVar3[1] = (int)param_2;
+      puVar3[2] = 0;
+      puVar3[3] = 0;
+      puVar3[4] = 0;
+      *puVar2 = 0;
+      puVar2[1] = puVar3;
+    }
+  }
+  __restgprlr_29(uVar1);
+  return;
 }
 
 
 // 82FA0D90  ?BINARY_TREE_Add@Gesture@@YAHPAUtagBinaryTree@1@PAUtagBinaryTreeNode@1@W4tagBinaryTreeNodeType@1@PAX@Z  (line unknown)
 
 void _BINARY_TREE_Add_Gesture__YAHPAUtagBinaryTree_1_PAUtagBinaryTreeNode_1_W4tagBinaryTreeNodeType_1_PAX_Z
-               (void)
+               (undefined8 param_1,ulonglong param_2,int param_3,uint param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  int iVar1;
+  int *piVar2;
+  uint *puVar4;
+  uint *puVar5;
+  undefined8 uVar3;
+  uint uVar6;
+  
+  puVar4 = (uint *)__savegprlr_28();
+  if (((puVar4 == (uint *)0x0) || ((param_2 & 0xffffffff) == 0)) || (param_4 == 0)) {
+    uVar3 = 2;
+  }
+  else {
+    puVar5 = (uint *)XMemAlloc(0x14,0x209c0000);
+    if (puVar5 == (uint *)0x0) {
+      uVar3 = 3;
+    }
+    else {
+      *puVar5 = 0;
+      puVar5[1] = 0;
+      puVar5[2] = 0;
+      puVar5[3] = 0;
+      puVar5[4] = 0;
+      piVar2 = (int *)param_2;
+      if (param_3 == 0) {
+        piVar2[3] = (int)puVar5;
+      }
+      else {
+        piVar2[4] = (int)puVar5;
+      }
+      iVar1 = *piVar2;
+      puVar5[1] = param_4;
+      uVar6 = iVar1 + 1;
+      puVar5[2] = (uint)piVar2;
+      puVar5[3] = 0;
+      *puVar5 = uVar6;
+      puVar5[4] = 0;
+      if (*puVar4 < uVar6) {
+        *puVar4 = uVar6;
+      }
+      uVar3 = 0;
+    }
+  }
+  __restgprlr_28(uVar3);
+  return;
 }
 
 
@@ -58,57 +131,187 @@ _BINARY_TREE_Delete_Gesture__YAHPAUtagBinaryTree_1_PAUtagBinaryTreeNode_1__Z
 // 82FA0EE8  ?BINARY_TREE_Walk@Gesture@@YAHPAUtagBinaryTree@1@W4tagBinaryTreeTraversalOrder@1@P6AHPAPAXPAX@Z3@Z  (line unknown)
 
 void _BINARY_TREE_Walk_Gesture__YAHPAUtagBinaryTree_1_W4tagBinaryTreeTraversalOrder_1_P6AHPAPAXPAX_Z3_Z
-               (void)
+               (undefined8 param_1,int param_2,code *param_3,undefined8 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  bool bVar1;
+  int iVar2;
+  int iVar4;
+  undefined8 uVar3;
+  ulonglong uVar5;
+  int iVar6;
+  int iVar7;
+  
+  iVar4 = __savegprlr_27();
+  if ((iVar4 == 0) || (param_3 == (code *)0x0)) {
+    uVar3 = 2;
+  }
+  else {
+    iVar4 = *(int *)(iVar4 + 4);
+    if (iVar4 != 0) {
+      iVar7 = iVar4;
+      if (param_2 == 0) {
+        do {
+          do {
+            iVar6 = iVar7;
+            iVar7 = *(int *)(iVar6 + 0x10);
+          } while (*(int *)(iVar6 + 0x10) != 0);
+          iVar7 = *(int *)(iVar6 + 0xc);
+        } while (*(int *)(iVar6 + 0xc) != 0);
+LAB_82fa0f4c:
+        do {
+          uVar5 = 0;
+          iVar7 = iVar4;
+          while( true ) {
+            while (*(int *)(iVar7 + 0xc) == 0) {
+              if (uVar5 != 0) goto joined_r0x82fa0fa4;
+              (*param_3)(iVar7 + 4,param_4);
+              if (iVar6 == iVar7) goto LAB_82fa0f18;
+              uVar5 = 1;
+            }
+            if (uVar5 == 0) break;
+joined_r0x82fa0fa4:
+            if (uVar5 == 1) {
+              iVar4 = *(int *)(iVar7 + 0x10);
+              if (iVar4 != 0) goto LAB_82fa0f4c;
+              uVar5 = 2;
+            }
+            else if ((uVar5 < 3) &&
+                    (iVar4 = *(int *)(iVar7 + 8), bVar1 = *(int *)(iVar4 + 0x10) != iVar7,
+                    iVar7 = iVar4, bVar1)) {
+              uVar5 = 1;
+            }
+          }
+          (*param_3)(iVar7 + 4,param_4);
+          if (iVar6 == iVar7) goto LAB_82fa0f18;
+          iVar4 = *(int *)(iVar7 + 0xc);
+        } while( true );
+      }
+      if (param_2 == 1) {
+        iVar7 = *(int *)(iVar4 + 0x10);
+        iVar6 = iVar4;
+        while (iVar2 = iVar7, iVar2 != 0) {
+          iVar6 = iVar2;
+          iVar7 = *(int *)(iVar2 + 0x10);
+        }
+        do {
+          uVar5 = 0;
+          iVar7 = iVar4;
+          while( true ) {
+            while (iVar4 = *(int *)(iVar7 + 0xc), iVar4 == 0) {
+              if (uVar5 == 0) {
+                uVar5 = 1;
+              }
+              else {
+                if (uVar5 == 1) goto LAB_82fa1054;
+                if (uVar5 < 3) {
+                  (*param_3)(iVar7 + 4,param_4);
+                  if (iVar6 != iVar7) goto LAB_82fa1094;
+                  goto LAB_82fa0f18;
+                }
+              }
+            }
+            if (uVar5 == 0) break;
+            if (uVar5 == 1) {
+              (*param_3)(iVar7 + 4,param_4);
+              if (iVar6 == iVar7) goto LAB_82fa0f18;
+LAB_82fa1054:
+              iVar4 = *(int *)(iVar7 + 0x10);
+              if (iVar4 != 0) break;
+              uVar5 = 2;
+            }
+            else if (uVar5 < 3) {
+LAB_82fa1094:
+              iVar4 = *(int *)(iVar7 + 8);
+              bVar1 = *(int *)(iVar4 + 0x10) != iVar7;
+              iVar7 = iVar4;
+              if (bVar1) {
+                uVar5 = 1;
+              }
+            }
+          }
+        } while( true );
+      }
+      if (param_2 == 2) {
+        do {
+          uVar5 = 0;
+          iVar6 = iVar7;
+          while( true ) {
+            while (iVar7 = *(int *)(iVar6 + 0xc), iVar7 == 0) {
+              if (uVar5 != 0) goto joined_r0x82fa1100;
+              uVar5 = 1;
+            }
+            if (uVar5 == 0) break;
+joined_r0x82fa1100:
+            if (uVar5 == 1) {
+              iVar7 = *(int *)(iVar6 + 0x10);
+              if (iVar7 != 0) break;
+              uVar5 = 2;
+            }
+            else if (uVar5 < 3) {
+              (*param_3)(iVar6 + 4,param_4);
+              if (iVar4 == iVar6) goto LAB_82fa0f18;
+              iVar7 = *(int *)(iVar6 + 8);
+              bVar1 = *(int *)(iVar7 + 0x10) != iVar6;
+              iVar6 = iVar7;
+              if (bVar1) {
+                uVar5 = 1;
+              }
+            }
+          }
+        } while( true );
+      }
+    }
+LAB_82fa0f18:
+    uVar3 = 0;
+  }
+  __restgprlr_27(uVar3);
+  return;
 }
 
 
-// 82FA1160  BINARY_TREE_Destroy  (line unknown)
+// 82FA1160  ?BINARY_TREE_Destroy@Gesture@@YAHPAUtagBinaryTree@1@@Z  (line unknown)
 
-/* int __cdecl Gesture::BINARY_TREE_Destroy(struct Gesture::tagBinaryTree *) */
-
-int Gesture::BINARY_TREE_Destroy(tagBinaryTree *param_1)
+undefined8 _BINARY_TREE_Destroy_Gesture__YAHPAUtagBinaryTree_1__Z(undefined4 *param_1)
 
 {
   int iVar1;
-  int iVar2;
+  undefined8 uVar2;
   int iVar3;
+  int iVar4;
   
-  if (param_1 == (tagBinaryTree *)0x0) {
-    iVar2 = 2;
+  if (param_1 == (undefined4 *)0x0) {
+    uVar2 = 2;
   }
   else {
-    iVar2 = *(int *)(param_1 + 4);
-    if (iVar2 != 0) {
+    iVar3 = param_1[1];
+    if (iVar3 != 0) {
       do {
-        iVar1 = *(int *)(iVar2 + 0xc);
+        iVar1 = *(int *)(iVar3 + 0xc);
+        while (iVar4 = iVar1, iVar4 != 0) {
+          iVar3 = iVar4;
+          iVar1 = *(int *)(iVar4 + 0xc);
+        }
+        iVar1 = *(int *)(iVar3 + 0x10);
+        iVar4 = iVar3;
         while (iVar3 = iVar1, iVar3 != 0) {
-          iVar2 = iVar3;
-          iVar1 = *(int *)(iVar3 + 0xc);
+          iVar4 = iVar3;
+          iVar1 = *(int *)(iVar3 + 0x10);
         }
-        iVar1 = *(int *)(iVar2 + 0x10);
-        iVar3 = iVar2;
-        while (iVar2 = iVar1, iVar2 != 0) {
-          iVar3 = iVar2;
-          iVar1 = *(int *)(iVar2 + 0x10);
-        }
-        iVar2 = iVar3;
-        if (*(int *)(iVar3 + 0xc) == 0) {
-          if (*(int *)(iVar3 + 8) != 0) {
-            iVar2 = *(int *)(iVar3 + 8);
+        iVar3 = iVar4;
+        if (*(int *)(iVar4 + 0xc) == 0) {
+          if (*(int *)(iVar4 + 8) != 0) {
+            iVar3 = *(int *)(iVar4 + 8);
           }
           _BINARY_TREE_Delete_Gesture__YAHPAUtagBinaryTree_1_PAUtagBinaryTreeNode_1__Z
-                    (param_1,iVar3);
+                    (param_1,iVar4);
         }
-      } while (*(int *)(param_1 + 4) != 0);
-      *(undefined4 *)param_1 = 0;
-      *(undefined4 *)(param_1 + 4) = 0;
+      } while (param_1[1] != 0);
+      *param_1 = 0;
+      param_1[1] = 0;
     }
-    iVar2 = 0;
+    uVar2 = 0;
   }
-  return iVar2;
+  return uVar2;
 }
 

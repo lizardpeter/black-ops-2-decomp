@@ -43,17 +43,15 @@ void _set_bdInetAddr__QAAXABV1__Z(undefined4 *param_1,undefined4 *param_2)
 }
 
 
-// 82C12B18  isValid  (line unknown)
+// 82C12B18  ?isValid@bdInetAddr@@QBA_NXZ  (line unknown)
 
-/* public: bool __cdecl bdInetAddr::isValid(void)const  */
-
-bool __thiscall bdInetAddr::isValid(bdInetAddr *this)
+bool _isValid_bdInetAddr__QBA_NXZ(int *param_1)
 
 {
   int local_20 [4];
   
   __0bdInAddr__QAA_XZ(local_20);
-  return (bool)('\x01' - (local_20[0] == *(int *)this));
+  return local_20[0] != *param_1;
 }
 
 

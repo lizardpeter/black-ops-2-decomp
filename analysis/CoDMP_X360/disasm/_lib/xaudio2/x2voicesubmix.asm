@@ -3,6 +3,41 @@
 ; 82B901F0  ??3@YAXPAX@Z  (line unknown)
   82B901F0  7D8802A6             mfspr r12,LR
   82B901F4  48170841             bl 0x82d00a34
+  82B901F8  9421FF80             stwu r1,-0x80(r1)
+  82B901FC  8163FFFC             lwz r11,-0x4(r3)
+  82B90200  3D4084F0             lis r10,-0x7b10
+  82B90204  8363FFF8             lwz r27,-0x8(r3)
+  82B90208  7FCB1850             subf r30,r11,r3
+  82B9020C  3BEA3868             addi r31,r10,0x3868
+  82B90210  3BBEFFF8             subi r29,r30,0x8
+  82B90214  387F0054             addi r3,r31,0x54
+  82B90218  817EFFF8             lwz r11,-0x8(r30)
+  82B9021C  816B0004             lwz r11,0x4(r11)
+  82B90220  3B8BFFF8             subi r28,r11,0x8
+  82B90224  481AB42D             bl 0x82d3b650
+  82B90228  815EFFF8             lwz r10,-0x8(r30)
+  82B9022C  39600001             li r11,0x1
+  82B90230  387F0054             addi r3,r31,0x54
+  82B90234  812A0000             lwz r9,0x0(r10)
+  82B90238  810A0004             lwz r8,0x4(r10)
+  82B9023C  7D29E850             subf r9,r9,r29
+  82B90240  80EA0008             lwz r7,0x8(r10)
+  82B90244  0CC80000             twllei r8,0x0
+  82B90248  7D294396             divwu r9,r9,r8
+  82B9024C  7D6B4830             slw r11,r11,r9
+  82B90250  7D6B3A78             xor r11,r11,r7
+  82B90254  916A0008             stw r11,0x8(r10)
+  82B90258  481AB3E9             bl 0x82d3b640
+  82B9025C  813F0010             lwz r9,0x10(r31)
+  82B90260  576A147A             rlwinm r10,r27,0x2,0x11,0x1d
+  82B90264  397F0014             addi r11,r31,0x14
+  82B90268  7D3C4850             subf r9,r28,r9
+  82B9026C  913F0010             stw r9,0x10(r31)
+  82B90270  7D2A582E             lwzx r9,r10,r11
+  82B90274  7D3C4850             subf r9,r28,r9
+  82B90278  7D2A592E             stwx r9,r10,r11
+  82B9027C  38210080             addi r1,r1,0x80
+  82B90280  48170804             b 0x82d00a84
 
 ; 82B90288  ?Destroy@CX2SubmixVoice@XAUDIO2@@UAAXXZ  (line unknown)
   82B90288  81630054             lwz r11,0x54(r3)
@@ -23,13 +58,105 @@
   82B902C4  914B0028             stw r10,0x28(r11)
   82B902C8  48008958             b 0x82b98c20
 
-; 82B902D0  Initialize  (line unknown)
+; 82B902D0  ?Initialize@CX2SubmixVoice@XAUDIO2@@QAAJIPBUXAUDIO2_VOICE_SENDS@@PBUXAUDIO2_EFFECT_CHAIN@@@Z  (line unknown)
   82B902D0  7D8802A6             mfspr r12,LR
   82B902D4  48170765             bl 0x82d00a38
+  82B902D8  9421FF80             stwu r1,-0x80(r1)
+  82B902DC  7C7F1B78             or r31,r3,r3
+  82B902E0  2B050000             cmplwi cr6,r5,0x0
+  82B902E4  409A000C             bne cr6,0x82b902f0
+  82B902E8  81630058             lwz r11,0x58(r3)
+  82B902EC  38AB0254             addi r5,r11,0x254
+LAB_82b902f0:
+  82B902F0  3BBF0004             addi r29,r31,0x4
+  82B902F4  7FA3EB78             or r3,r29,r29
+  82B902F8  48008D21             bl 0x82b99018
+  82B902FC  7C7E1B79             or. r30,r3,r3
+  82B90300  418000E4             blt 0x82b903e4
+  82B90304  3D601337             lis r11,0x1337
+  82B90308  7FA3EB78             or r3,r29,r29
+  82B9030C  617CF001             ori r28,r11,0xf001
+  82B90310  7F84E378             or r4,r28,r28
+  82B90314  48006DF5             bl 0x82b97108
+  82B90318  7C7E1B79             or. r30,r3,r3
+  82B9031C  418000C8             blt 0x82b903e4
+  82B90320  817D0000             lwz r11,0x0(r29)
+  82B90324  38800000             li r4,0x0
+  82B90328  7FA3EB78             or r3,r29,r29
+  82B9032C  816B005C             lwz r11,0x5c(r11)
+  82B90330  7D6903A6             mtspr CTR,r11
+  82B90334  4E800421             bctrl
+  82B90338  807F00B0             lwz r3,0xb0(r31)
+  82B9033C  2B030000             cmplwi cr6,r3,0x0
+  82B90340  419A001C             beq cr6,0x82b9035c
+  82B90344  81630000             lwz r11,0x0(r3)
+  82B90348  7F84E378             or r4,r28,r28
+  82B9034C  816B0000             lwz r11,0x0(r11)
+  82B90350  7D6903A6             mtspr CTR,r11
+  82B90354  4E800421             bctrl
+  82B90358  7C7E1B78             or r30,r3,r3
+LAB_82b9035c:
+  82B9035C  2F1E0000             cmpwi cr6,r30,0x0
+  82B90360  41980084             blt cr6,0x82b903e4
+  82B90364  817D0000             lwz r11,0x0(r29)
+  82B90368  7FA3EB78             or r3,r29,r29
+  82B9036C  816B006C             lwz r11,0x6c(r11)
+  82B90370  7D6903A6             mtspr CTR,r11
+  82B90374  4E800421             bctrl
+  82B90378  7C7E1B79             or. r30,r3,r3
+  82B9037C  41800068             blt 0x82b903e4
+  82B90380  817F0058             lwz r11,0x58(r31)
+  82B90384  7F84E378             or r4,r28,r28
+  82B90388  806B00B4             lwz r3,0xb4(r11)
+  82B9038C  81630000             lwz r11,0x0(r3)
+  82B90390  816B0048             lwz r11,0x48(r11)
+  82B90394  7D6903A6             mtspr CTR,r11
+  82B90398  4E800421             bctrl
+  82B9039C  7C7E1B79             or. r30,r3,r3
+  82B903A0  41800044             blt 0x82b903e4
+  82B903A4  817F0058             lwz r11,0x58(r31)
+  82B903A8  814B0018             lwz r10,0x18(r11)
+  82B903AC  394A0001             addi r10,r10,0x1
+  82B903B0  914B0018             stw r10,0x18(r11)
+  82B903B4  817F0058             lwz r11,0x58(r31)
+  82B903B8  815F00AC             lwz r10,0xac(r31)
+  82B903BC  312AFFFF             subic r9,r10,0x1
+  82B903C0  7D295110             subfe r9,r9,r10
+  82B903C4  814B0024             lwz r10,0x24(r11)
+  82B903C8  7D495214             add r10,r9,r10
+  82B903CC  914B0024             stw r10,0x24(r11)
+  82B903D0  817F0058             lwz r11,0x58(r31)
+  82B903D4  815F0050             lwz r10,0x50(r31)
+  82B903D8  812B0028             lwz r9,0x28(r11)
+  82B903DC  7D4A4A14             add r10,r10,r9
+  82B903E0  914B0028             stw r10,0x28(r11)
+LAB_82b903e4:
+  82B903E4  7FC3F378             or r3,r30,r30
+  82B903E8  38210080             addi r1,r1,0x80
+  82B903EC  4817069C             b 0x82d00a88
 
 ; 82B903F0  ??0CX2SubmixVoice@XAUDIO2@@QAA@PAVCX2Engine@1@IPAUILeapFilter@@II@Z  (line unknown)
   82B903F0  7D8802A6             mfspr r12,LR
   82B903F4  48170649             bl 0x82d00a3c
+  82B903F8  9421FF90             stwu r1,-0x70(r1)
+  82B903FC  7C7F1B78             or r31,r3,r3
+  82B90400  7CBE2B78             or r30,r5,r5
+  82B90404  7CDD3378             or r29,r6,r6
+  82B90408  38630004             addi r3,r3,0x4
+  82B9040C  7D064378             or r6,r8,r8
+  82B90410  7CE53B78             or r5,r7,r7
+  82B90414  4800810D             bl 0x82b98520
+  82B90418  3D60821F             lis r11,-0x7de1
+  82B9041C  3D40821F             lis r10,-0x7de1
+  82B90420  93BF00B4             stw r29,0xb4(r31)
+  82B90424  396BC780             subi r11,r11,0x3880
+  82B90428  93DF00B8             stw r30,0xb8(r31)
+  82B9042C  394AC708             subi r10,r10,0x38f8
+  82B90430  917F0000             stw r11,0x0(r31)
+  82B90434  7FE3FB78             or r3,r31,r31
+  82B90438  915F0004             stw r10,0x4(r31)
+  82B9043C  38210070             addi r1,r1,0x70
+  82B90440  4817064C             b 0x82d00a8c
 
 ; 82B90448  ?GetVoiceDetails@CX2SubmixVoice@XAUDIO2@@UAAXPAUXAUDIO2_VOICE_DETAILS@@@Z  (line unknown)
   82B90448  38630004             addi r3,r3,0x4

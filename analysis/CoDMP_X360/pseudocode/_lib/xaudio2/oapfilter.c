@@ -5,8 +5,192 @@
 void _FilterFl32GeneralSafe_OAPIPELINE__YAXPIBUSFilterParameters_1__Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  float fVar1;
+  float fVar2;
+  float fVar3;
+  uint uVar4;
+  uint uVar5;
+  int iVar6;
+  float *pfVar7;
+  uint uVar8;
+  float fVar9;
+  float fVar10;
+  int *piVar11;
+  ulonglong uVar12;
+  float *pfVar13;
+  ulonglong uVar14;
+  float *pfVar15;
+  ulonglong uVar16;
+  ulonglong uVar17;
+  
+  piVar11 = (int *)__savegprlr_29();
+  fVar2 = (float)piVar11[7];
+  fVar3 = (float)piVar11[8];
+  uVar4 = piVar11[6];
+  uVar5 = piVar11[1];
+  uVar16 = (ulonglong)uVar5;
+  iVar6 = *piVar11;
+  pfVar7 = (float *)piVar11[2];
+  pfVar15 = (float *)piVar11[3];
+  uVar12 = (ulonglong)(uint)piVar11[4];
+  uVar8 = piVar11[5];
+  uVar14 = (ulonglong)uVar8;
+  if (uVar4 == 0) {
+    uVar12 = uVar12 / uVar14;
+    trapWord(6,uVar14,0);
+    if ((int)uVar12 != 0) {
+      do {
+        if (uVar14 != 0) {
+          uVar17 = uVar14;
+          pfVar13 = pfVar15;
+          do {
+            fVar1 = *(float *)((int)pfVar13 + ((int)pfVar7 - (int)pfVar15));
+            fVar9 = -(*pfVar13 * fVar3 -
+                     (*(float *)((int)pfVar13 + ((iVar6 - uVar5) - (int)pfVar15) + (int)uVar16) -
+                     fVar1)) * fVar2 + *pfVar13;
+            fVar1 = fVar9 * fVar2 + fVar1;
+            dataCacheBlockTouch(uVar16 + 0x20);
+            *pfVar13 = fVar9;
+            *(float *)((int)pfVar13 + ((int)pfVar7 - (int)pfVar15)) = fVar1;
+            *(float *)((int)pfVar13 + ((int)uVar16 - (int)pfVar15)) = fVar1;
+            pfVar13 = pfVar13 + 1;
+            uVar17 = uVar17 - 1;
+          } while (uVar17 != 0);
+        }
+        uVar12 = uVar12 - 1;
+        uVar16 = ((ulonglong)uVar8 & 0x3fffffff) * 4 + uVar16;
+      } while (uVar12 != 0);
+    }
+  }
+  else if (uVar4 == 1) {
+    uVar12 = uVar12 / uVar14;
+    trapWord(6,uVar14,0);
+    if ((int)uVar12 != 0) {
+      do {
+        if (uVar14 != 0) {
+          uVar17 = uVar14;
+          pfVar13 = pfVar15;
+          do {
+            fVar1 = *(float *)((int)pfVar13 + ((int)pfVar7 - (int)pfVar15));
+            fVar9 = -(*pfVar13 * fVar3 -
+                     (*(float *)((int)pfVar13 + ((iVar6 - uVar5) - (int)pfVar15) + (int)uVar16) -
+                     fVar1)) * fVar2 + *pfVar13;
+            dataCacheBlockTouch(uVar16 + 0x20);
+            *pfVar13 = fVar9;
+            *(float *)((int)pfVar13 + ((int)pfVar7 - (int)pfVar15)) = fVar9 * fVar2 + fVar1;
+            *(float *)((int)pfVar13 + ((int)uVar16 - (int)pfVar15)) = fVar9;
+            pfVar13 = pfVar13 + 1;
+            uVar17 = uVar17 - 1;
+          } while (uVar17 != 0);
+        }
+        uVar12 = uVar12 - 1;
+        uVar16 = ((ulonglong)uVar8 & 0x3fffffff) * 4 + uVar16;
+      } while (uVar12 != 0);
+    }
+  }
+  else if (uVar4 < 3) {
+    uVar12 = uVar12 / uVar14;
+    trapWord(6,uVar14,0);
+    if ((int)uVar12 != 0) {
+      do {
+        if (uVar14 != 0) {
+          uVar17 = uVar14;
+          pfVar13 = pfVar15;
+          do {
+            fVar1 = *(float *)((int)pfVar13 + ((int)pfVar7 - (int)pfVar15));
+            fVar10 = -(*pfVar13 * fVar3 -
+                      (*(float *)((int)pfVar13 + ((iVar6 - uVar5) - (int)pfVar15) + (int)uVar16) -
+                      fVar1));
+            fVar9 = fVar10 * fVar2 + *pfVar13;
+            dataCacheBlockTouch(uVar16 + 0x20);
+            *pfVar13 = fVar9;
+            *(float *)((int)pfVar13 + ((int)pfVar7 - (int)pfVar15)) = fVar9 * fVar2 + fVar1;
+            *(float *)((int)pfVar13 + ((int)uVar16 - (int)pfVar15)) = fVar10;
+            pfVar13 = pfVar13 + 1;
+            uVar17 = uVar17 - 1;
+          } while (uVar17 != 0);
+        }
+        uVar12 = uVar12 - 1;
+        uVar16 = ((ulonglong)uVar8 & 0x3fffffff) * 4 + uVar16;
+      } while (uVar12 != 0);
+    }
+  }
+  else if (uVar4 == 3) {
+    uVar12 = uVar12 / uVar14;
+    trapWord(6,uVar14,0);
+    if ((int)uVar12 != 0) {
+      do {
+        if (uVar14 != 0) {
+          uVar17 = uVar14;
+          pfVar13 = pfVar15;
+          do {
+            fVar1 = *(float *)(((int)pfVar7 - (int)pfVar15) + (int)pfVar13);
+            fVar10 = -(*pfVar13 * fVar3 -
+                      (*(float *)(((iVar6 - uVar5) - (int)pfVar15) + (int)uVar16 + (int)pfVar13) -
+                      fVar1));
+            fVar9 = fVar10 * fVar2 + *pfVar13;
+            fVar1 = fVar9 * fVar2 + fVar1;
+            dataCacheBlockTouch(uVar16 + 0x20);
+            *pfVar13 = fVar9;
+            *(float *)(((int)pfVar7 - (int)pfVar15) + (int)pfVar13) = fVar1;
+            *(float *)(((int)uVar16 - (int)pfVar15) + (int)pfVar13) = fVar1 + fVar10;
+            pfVar13 = pfVar13 + 1;
+            uVar17 = uVar17 - 1;
+          } while (uVar17 != 0);
+        }
+        uVar12 = uVar12 - 1;
+        uVar16 = ((ulonglong)uVar8 & 0x3fffffff) * 4 + uVar16;
+      } while (uVar12 != 0);
+    }
+  }
+  else if (uVar4 < 5) {
+    uVar12 = uVar12 / uVar14;
+    trapWord(6,uVar14,0);
+    if ((int)uVar12 != 0) {
+      do {
+        if (uVar14 != 0) {
+          uVar17 = uVar14;
+          pfVar15 = pfVar7;
+          do {
+            fVar3 = *(float *)((int)pfVar15 + ((iVar6 - uVar5) - (int)pfVar7) + (int)uVar16) * fVar2
+                    + *pfVar15 * (1.0 - fVar2);
+            dataCacheBlockTouch(uVar16 + 0x20);
+            *pfVar15 = fVar3;
+            *(float *)((int)pfVar15 + ((int)uVar16 - (int)pfVar7)) = fVar3;
+            pfVar15 = pfVar15 + 1;
+            uVar17 = uVar17 - 1;
+          } while (uVar17 != 0);
+        }
+        uVar12 = uVar12 - 1;
+        uVar16 = ((ulonglong)uVar8 & 0x3fffffff) * 4 + uVar16;
+      } while (uVar12 != 0);
+    }
+  }
+  else if (uVar4 == 5) {
+    uVar12 = uVar12 / uVar14;
+    trapWord(6,uVar14,0);
+    if ((int)uVar12 != 0) {
+      do {
+        if (uVar14 != 0) {
+          uVar17 = uVar14;
+          pfVar15 = pfVar7;
+          do {
+            fVar3 = *(float *)(((iVar6 - uVar5) - (int)pfVar7) + (int)uVar16 + (int)pfVar15);
+            fVar1 = *pfVar15 * (1.0 - fVar2) + fVar3 * fVar2;
+            dataCacheBlockTouch(uVar16 + 0x20);
+            *pfVar15 = fVar1;
+            *(float *)(((int)uVar16 - (int)pfVar7) + (int)pfVar15) = fVar3 - fVar1;
+            pfVar15 = pfVar15 + 1;
+            uVar17 = uVar17 - 1;
+          } while (uVar17 != 0);
+        }
+        uVar12 = uVar12 - 1;
+        uVar16 = ((ulonglong)uVar8 & 0x3fffffff) * 4 + uVar16;
+      } while (uVar12 != 0);
+    }
+  }
+  __restgprlr_29();
+  return;
 }
 
 

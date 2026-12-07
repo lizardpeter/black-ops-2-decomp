@@ -1899,7 +1899,7 @@ LAB_823abf74:
   823AC03C  7D8803A6             mtspr LR,r12
   823AC040  4E800020             blr
 
-; 823AC048  CG_UpdateCompassOrientation  (line unknown)
+; 823AC048  ?CG_UpdateCompassOrientation@@YAXW4LocalClientNum_t@@@Z  (line unknown)
   823AC048  7D8802A6             mfspr r12,LR
   823AC04C  9181FFF8             stw r12,-0x8(r1)
   823AC050  9421FF40             stwu r1,-0xc0(r1)

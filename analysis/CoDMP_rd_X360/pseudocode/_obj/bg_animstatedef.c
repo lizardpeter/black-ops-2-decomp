@@ -282,36 +282,82 @@ void _BG_AnimStateDef_Load__YAXP6APAXH_Z_Z(int param_1)
 
 
 // 8234EB58  ?BG_AnimStateDef_Load_Internal@@YAXPAUAnimStateDef@@P6APAXH@Z@Z  (line unknown)
+// global DAT_841be858 841be858 HighGlobal undefined2 (2)
 
 void _BG_AnimStateDef_Load_Internal__YAXPAUAnimStateDef__P6APAXH_Z_Z
                (undefined8 param_1,undefined4 param_2)
 
 {
-  undefined1 *puVar1;
+  int iVar1;
   undefined4 uVar2;
-  int iVar3;
+  longlong lVar3;
   
-  iVar3 = -0x10c90;
+  lVar3 = -0x10c90;
   uVar2 = _RtlCheckStack12();
-  puVar1 = &stack0x00000000 + iVar3;
-  *(BADSPACEBASE **)puVar1 = register0x0000000c;
-  *(undefined4 *)(puVar1 + 0x10ca4) = uVar2;
-  *(undefined4 *)(puVar1 + 0x10cac) = param_2;
-  *(undefined4 *)(puVar1 + 0xc50) = 0;
-  *(undefined1 **)(puVar1 + 0x10c78) = puVar1 + 0xc54;
-  **(undefined4 **)(puVar1 + 0x10c78) = 0;
-  *(undefined4 *)(*(int *)(puVar1 + 0x10c78) + 4) = 0;
-  *(undefined2 *)(puVar1 + 0x50) = 0;
-                    /* WARNING: Subroutine does not return */
-  memset(puVar1 + 0x52,0,0xbfe);
+  iVar1 = (int)(ZEXT48(&stack0x00000000) + lVar3);
+  *(BADSPACEBASE **)iVar1 = register0x0000000c;
+  *(undefined4 *)(iVar1 + 0x10ca4) = uVar2;
+  *(undefined4 *)(iVar1 + 0x10cac) = param_2;
+  *(undefined4 *)(iVar1 + 0xc50) = 0;
+  *(int *)(iVar1 + 0x10c78) = iVar1 + 0xc54;
+  **(undefined4 **)(iVar1 + 0x10c78) = 0;
+  *(undefined4 *)(*(int *)(iVar1 + 0x10c78) + 4) = 0;
+  *(undefined2 *)(iVar1 + 0x50) = 0;
+  memset((void *)(iVar1 + 0x52),0,0xbfe);
+  *(undefined2 *)(iVar1 + 0xc70) = 0;
+  memset((void *)(iVar1 + 0xc72),0,0xfffe);
+  *(int *)(iVar1 + 0xc58) = iVar1 + 0x50;
+  *(undefined4 *)(iVar1 + 0x10c74) = 0;
+  while (*(int *)(iVar1 + 0x10c74) < 0x100) {
+    *(undefined2 *)(*(int *)(iVar1 + 0xc58) + *(int *)(iVar1 + 0x10c74) * 0xc + 2) = DAT_841be858;
+    *(int *)(*(int *)(iVar1 + 0xc58) + *(int *)(iVar1 + 0x10c74) * 0xc + 8) =
+         iVar1 + 0xc70 + *(int *)(iVar1 + 0x10c74) * 0x100;
+    *(int *)(iVar1 + 0x10c74) = *(int *)(iVar1 + 0x10c74) + 1;
+  }
+  *(undefined4 *)(iVar1 + 0xc50) = **(undefined4 **)(iVar1 + 0x10ca4);
+  *(undefined2 *)(iVar1 + 0xc54) = *(undefined2 *)(*(int *)(iVar1 + 0x10ca4) + 4);
+  _BG_AnimStateDef_Parse__YAXPAUAnimStateDef__P6APAXH_Z_Z
+            (ZEXT48(&stack0x00000000) + lVar3 + 0xc50,*(undefined4 *)(iVar1 + 0x10cac));
+  *(undefined2 *)(*(int *)(iVar1 + 0x10ca4) + 6) = *(undefined2 *)(iVar1 + 0xc56);
+  *(uint *)(iVar1 + 0xc5c) = (uint)*(ushort *)(*(int *)(iVar1 + 0x10ca4) + 6) * 0xc;
+  uVar2 = (**(code **)(iVar1 + 0x10cac))(*(undefined4 *)(iVar1 + 0xc5c));
+  *(undefined4 *)(*(int *)(iVar1 + 0x10ca4) + 8) = uVar2;
+  *(undefined4 *)(iVar1 + 0x10c74) = 0;
+  while (*(int *)(iVar1 + 0x10c74) < (int)(uint)*(ushort *)(*(int *)(iVar1 + 0x10ca4) + 6)) {
+    *(int *)(iVar1 + 0x10c70) =
+         *(int *)(*(int *)(iVar1 + 0x10ca4) + 8) + *(int *)(iVar1 + 0x10c74) * 0xc;
+    **(undefined2 **)(iVar1 + 0x10c70) =
+         *(undefined2 *)(*(int *)(iVar1 + 0xc58) + *(int *)(iVar1 + 0x10c74) * 0xc);
+    *(undefined2 *)(*(int *)(iVar1 + 0x10c70) + 2) =
+         *(undefined2 *)(*(int *)(iVar1 + 0xc58) + *(int *)(iVar1 + 0x10c74) * 0xc + 2);
+    *(undefined1 *)(*(int *)(iVar1 + 0x10c70) + 4) =
+         *(undefined1 *)(*(int *)(iVar1 + 0xc58) + *(int *)(iVar1 + 0x10c74) * 0xc + 4);
+    *(undefined1 *)(*(int *)(iVar1 + 0x10c70) + 5) =
+         *(undefined1 *)(*(int *)(iVar1 + 0xc58) + *(int *)(iVar1 + 0x10c74) * 0xc + 5);
+    *(uint *)(iVar1 + 0xc5c) = (uint)*(byte *)(*(int *)(iVar1 + 0x10c70) + 5) << 2;
+    uVar2 = (**(code **)(iVar1 + 0x10cac))(*(undefined4 *)(iVar1 + 0xc5c));
+    *(undefined4 *)(*(int *)(iVar1 + 0x10c70) + 8) = uVar2;
+    *(undefined4 *)(iVar1 + 0xc60) = 0;
+    while (*(int *)(iVar1 + 0xc60) < (int)(uint)*(byte *)(*(int *)(iVar1 + 0x10c70) + 5)) {
+      *(undefined2 *)(*(int *)(*(int *)(iVar1 + 0x10c70) + 8) + *(int *)(iVar1 + 0xc60) * 4) =
+           *(undefined2 *)
+            (*(int *)(*(int *)(iVar1 + 0xc58) + *(int *)(iVar1 + 0x10c74) * 0xc + 8) +
+            *(int *)(iVar1 + 0xc60) * 4);
+      *(undefined2 *)(*(int *)(*(int *)(iVar1 + 0x10c70) + 8) + *(int *)(iVar1 + 0xc60) * 4 + 2) =
+           *(undefined2 *)
+            (*(int *)(*(int *)(iVar1 + 0xc58) + *(int *)(iVar1 + 0x10c74) * 0xc + 8) +
+             *(int *)(iVar1 + 0xc60) * 4 + 2);
+      *(int *)(iVar1 + 0xc60) = *(int *)(iVar1 + 0xc60) + 1;
+    }
+    *(int *)(iVar1 + 0x10c74) = *(int *)(iVar1 + 0x10c74) + 1;
+  }
+  return;
 }
 
 
-// 8234EF88  BG_AnimStateDef_Parse  (line unknown)
+// 8234EF88  ?BG_AnimStateDef_Parse@@YAXPAUAnimStateDef@@P6APAXH@Z@Z  (line unknown)
 
-/* void __cdecl BG_AnimStateDef_Parse(struct AnimStateDef *,void * (__cdecl*)(int)) */
-
-void BG_AnimStateDef_Parse(AnimStateDef *param_1,_func_void_ptr_int *param_2)
+void _BG_AnimStateDef_Parse__YAXPAUAnimStateDef__P6APAXH_Z_Z(undefined4 *param_1,undefined4 param_2)
 
 {
   undefined8 in_r0;
@@ -320,8 +366,8 @@ void BG_AnimStateDef_Parse(AnimStateDef *param_1,_func_void_ptr_int *param_2)
   undefined2 uVar4;
   undefined8 uVar1;
   undefined8 uVar2;
-  AnimStateDef *pAStack00000014;
-  _func_void_ptr_int *p_Stack0000001c;
+  undefined4 *puStack00000014;
+  undefined4 uStack0000001c;
   char local_480 [1024];
   int local_80;
   int local_7c;
@@ -335,9 +381,9 @@ void BG_AnimStateDef_Parse(AnimStateDef *param_1,_func_void_ptr_int *param_2)
   char *local_1c;
   char *local_18;
   
-  pAStack00000014 = param_1;
-  p_Stack0000001c = param_2;
-  local_70 = (char *)_SL_ConvertToString__YAPBDI_Z(*(undefined2 *)(param_1 + 4));
+  puStack00000014 = param_1;
+  uStack0000001c = param_2;
+  local_70 = (char *)_SL_ConvertToString__YAPBDI_Z(*(undefined2 *)(param_1 + 1));
   local_20 = local_70;
   do {
     cVar5 = *local_20;
@@ -400,7 +446,7 @@ void BG_AnimStateDef_Parse(AnimStateDef *param_1,_func_void_ptr_int *param_2)
             _BG_AnimStateDef_ParseError__YAXPBD0ZZ(local_70,0xffffffff82003980,uVar2,uVar1);
           }
         }
-        iVar3 = _XAnimGetAnimIndex__YAHPAUXAnim_s__PBD_Z(*(undefined4 *)pAStack00000014,local_480);
+        iVar3 = _XAnimGetAnimIndex__YAHPAUXAnim_s__PBD_Z(*puStack00000014,local_480);
         if (iVar3 < 0) {
           uVar1 = _SL_ConvertToString__YAPBDI_Z(*local_68);
           _BG_AnimStateDef_ParseError__YAXPBD0ZZ(local_70,0xffffffff820038d8,uVar1,local_480);
@@ -412,14 +458,14 @@ void BG_AnimStateDef_Parse(AnimStateDef *param_1,_func_void_ptr_int *param_2)
     if ((iVar3 == 0) || (iVar3 = _I_strcmp__YAHPBD0_Z(local_480,0xffffffff820037d0), iVar3 == 0)) {
       _BG_AnimStateDef_ParseError__YAXPBD0ZZ(local_70,0xffffffff82003bac);
     }
-    if (0xff < *(ushort *)(pAStack00000014 + 6)) {
+    if (0xff < *(ushort *)((int)puStack00000014 + 6)) {
       _BG_AnimStateDef_ParseError__YAXPBD0ZZ(local_70,0xffffffff82003b78,0x100);
     }
     _BG_AnimStateDef_ValidateAgainstPropertyNames__YAXPADPBD1_Z
               (local_480,local_70,0xffffffff82003758);
     local_68 = (undefined2 *)
-               (*(int *)(pAStack00000014 + 8) + (uint)*(ushort *)(pAStack00000014 + 6) * 0xc);
-    *(short *)(pAStack00000014 + 6) = *(short *)(pAStack00000014 + 6) + 1;
+               (puStack00000014[2] + (uint)*(ushort *)((int)puStack00000014 + 6) * 0xc);
+    *(short *)((int)puStack00000014 + 6) = *(short *)((int)puStack00000014 + 6) + 1;
     uVar4 = SL_GetString_(local_480,0,4);
     *local_68 = uVar4;
     _BG_AnimStateDef_GetNextToken_TestEOF__YAXPAPBDPAD_NPBD3_Z
@@ -1012,25 +1058,82 @@ ulonglong _BG_AnimStateDef_GetAnimSubStateCount__YAHPBUentityState_s__G_Z(int pa
 
 // 82350518  ?BG_AnimStateDef_GetAnimSubStateIndex@@YAHPBUentityState_s@@HGHPAI@Z  (line unknown)
 
-void _BG_AnimStateDef_GetAnimSubStateIndex__YAHPBUentityState_s__HGHPAI_Z
-               (undefined4 param_1,undefined4 param_2,undefined2 param_3,undefined4 param_4,
-               undefined4 param_5)
+ulonglong _BG_AnimStateDef_GetAnimSubStateIndex__YAHPBUentityState_s__HGHPAI_Z
+                    (int param_1,int param_2,short param_3,uint param_4,int param_5)
 
 {
-  undefined4 uStack00000014;
-  undefined4 uStack0000001c;
-  undefined2 uStack00000026;
-  undefined4 uStack0000002c;
-  undefined4 uStack00000034;
-  undefined1 auStack_11c [284];
+  undefined8 in_r0;
+  char cVar3;
+  ulonglong uVar1;
+  int iVar2;
+  int iStack00000014;
+  int iStack0000001c;
+  short sStack00000026;
+  uint uStack0000002c;
+  int iStack00000034;
+  uint local_120;
+  undefined1 auStack_11c [252];
+  int local_20;
+  int local_1c;
+  int local_18;
+  int local_14;
   
-  uStack00000014 = param_1;
-  uStack0000001c = param_2;
-  uStack00000026 = param_3;
+  local_120 = 0;
+  iStack00000014 = param_1;
+  iStack0000001c = param_2;
+  sStack00000026 = param_3;
   uStack0000002c = param_4;
-  uStack00000034 = param_5;
-                    /* WARNING: Subroutine does not return */
+  iStack00000034 = param_5;
   memset(auStack_11c,0,0xfc);
+  if ((iStack00000014 == 0) &&
+     (cVar3 = Assert_MyHandler(0xffffffff82003724,0x2b2,0,0xffffffff82003d6c,0xffffffff8200143a),
+     cVar3 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  local_18 = _BG_AnimStateDef_GetDefFromEntityState__YAPAUAnimStateDef__PBUentityState_s___Z
+                       (iStack00000014);
+  if (iStack0000001c < (int)(uint)*(ushort *)(local_18 + 6)) {
+    local_14 = *(int *)(local_18 + 8) + iStack0000001c * 0xc;
+    if (sStack00000026 == 0) {
+      if (uStack0000002c == 0xffffffff) {
+        if ((iStack00000034 == 0) &&
+           (cVar3 = Assert_MyHandler(0xffffffff82003724,0x2bd,0,0xffffffff82003e84,
+                                     0xffffffff8200143a), cVar3 == '\0')) {
+          trapWord(0x1f,in_r0,0x16);
+        }
+        uStack0000002c = _BG_irand__YAHHHPAI_Z(0,*(undefined1 *)(local_14 + 5),iStack00000034);
+      }
+      if ((int)uStack0000002c < (int)(uint)*(byte *)(local_14 + 5)) {
+        uVar1 = (ulonglong)uStack0000002c;
+      }
+      else {
+        uVar1 = 0xfffffffffffffffb;
+      }
+    }
+    else {
+      local_1c = 0;
+      local_20 = 0;
+      while( true ) {
+        if ((int)(uint)*(byte *)(local_14 + 5) <= local_20) break;
+        if (*(short *)(*(int *)(local_14 + 8) + local_20 * 4 + 2) == sStack00000026) {
+          *(int *)(auStack_11c + local_1c * 4 + -4) = local_20;
+          local_1c = local_1c + 1;
+        }
+        local_20 = local_20 + 1;
+      }
+      if (local_1c == 0) {
+        uVar1 = 0xfffffffffffffffc;
+      }
+      else {
+        iVar2 = _BG_irand__YAHHHPAI_Z(0,local_1c,iStack00000034);
+        uVar1 = (ulonglong)*(uint *)(auStack_11c + iVar2 * 4 + -4);
+      }
+    }
+  }
+  else {
+    uVar1 = 0xfffffffffffffffd;
+  }
+  return uVar1;
 }
 
 

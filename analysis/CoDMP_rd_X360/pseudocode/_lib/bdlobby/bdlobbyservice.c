@@ -2,11 +2,24 @@
 
 // 831AE660  ?connect@bdLobbyService@@QAA_NVbdAddr@@PBVbdAuthInfo@@@Z  (line unknown)
 
-void _connect_bdLobbyService__QAA_NVbdAddr__PBVbdAuthInfo___Z(void)
+void _connect_bdLobbyService__QAA_NVbdAddr__PBVbdAuthInfo___Z
+               (undefined8 param_1,undefined4 param_2,undefined4 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined4 uVar2;
+  undefined8 uVar1;
+  undefined1 uVar3;
+  undefined1 auStack_38 [8];
+  undefined1 *local_30;
+  
+  uVar2 = __savegprlr_29();
+  local_30 = auStack_38;
+  uVar1 = __0bdAddr__QAA_ABV0__Z(local_30,param_2);
+  uVar3 = _connect_bdLobbyService__QAA_NVbdAddr__PBVbdAuthInfo__II_Z
+                    (uVar2,uVar1,param_3,0xffff,0xffff);
+  __1bdAddr__QAA_XZ(param_2);
+  __restgprlr_29(uVar3);
+  return;
 }
 
 
@@ -38,26 +51,81 @@ _connect_bdLobbyService__QAA_NVbdAddr__AAUXNKID__PBVbdAuthInfo___Z
 }
 
 
-// 831AE740  connect  (line unknown)
+// 831AE740  ?connect@bdLobbyService@@QAA_NVbdAddr@@PBVbdAuthInfo@@II@Z  (line unknown)
 
-/* public: bool __cdecl bdLobbyService::connect(class bdAddr,class bdAuthInfo const *,unsigned
-   int,unsigned int) */
-
-bool __thiscall bdLobbyService::connect(void)
+void _connect_bdLobbyService__QAA_NVbdAddr__PBVbdAuthInfo__II_Z
+               (undefined8 param_1,undefined4 param_2,void *param_3,undefined4 param_4,
+               undefined4 param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  int iVar2;
+  char cVar4;
+  int iVar3;
+  undefined8 uVar1;
+  undefined1 local_40;
+  undefined1 auStack_38 [8];
+  undefined1 *local_30;
+  undefined1 local_2c;
+  undefined4 local_28;
+  
+  iVar2 = __savegprlr_29();
+  if (param_3 == (void *)0x0) {
+    _bdLogMessage__YAXW4bdLogMessageType__QBD111I1ZZ
+              (2,0xffffffff822772e4,0xffffffff822772d4,0xffffffff822772a4,0xffffffff8227728c,0xc9,
+               0xffffffff82277268);
+    local_40 = 0;
+  }
+  else {
+    cVar4 = _isNull___bdReference_VbdLobbyConnection____QBA_NXZ(iVar2 + 0xac);
+    if (cVar4 == '\0') {
+      __C__bdReference_VbdLobbyConnection____QAAPAVbdLobbyConnection__XZ(iVar2 + 0xac);
+      _disconnect_bdLobbyConnection__QAAXXZ();
+      _cleanup_bdLobbyService__IAAXXZ(iVar2);
+    }
+    *(undefined1 *)(iVar2 + 0x154) = 0;
+    memcpy((void *)(iVar2 + 0xb4),param_3,0xa0);
+    iVar3 = __2bdLobbyConnection__SAPAXI_Z(0x70);
+    if (iVar3 == 0) {
+      local_28 = 0;
+    }
+    else {
+      local_30 = auStack_38;
+      uVar1 = __0bdAddr__QAA_ABV0__Z(local_30,param_2);
+      local_28 = __0bdLobbyConnection__QAA_VbdAddr__IIPAVbdLobbyConnectionListener___Z
+                           (iVar3,uVar1,param_4,param_5,iVar2);
+    }
+    __4__bdReference_VbdLobbyConnection____QAAXPAVbdLobbyConnection___Z(iVar2 + 0xac,local_28);
+    uVar1 = __C__bdReference_VbdLobbyConnection____QAAPAVbdLobbyConnection__XZ(iVar2 + 0xac);
+    local_40 = _connect_bdLobbyConnection__QAA_NAAVbdAuthInfo___Z(uVar1,iVar2 + 0xb4);
+  }
+  local_2c = local_40;
+  __1bdAddr__QAA_XZ(param_2);
+  __restgprlr_29(local_2c);
+  return;
 }
 
 
 // 831AE8B0  ?connect@bdLobbyService@@QAA_NVbdAddr@@PBVbdAuthInfo@@PAXI2I@Z  (line unknown)
 
-void _connect_bdLobbyService__QAA_NVbdAddr__PBVbdAuthInfo__PAXI2I_Z(void)
+void _connect_bdLobbyService__QAA_NVbdAddr__PBVbdAuthInfo__PAXI2I_Z
+               (undefined8 param_1,undefined4 param_2,undefined4 param_3,undefined8 param_4,
+               undefined4 param_5,undefined8 param_6,undefined4 param_7)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined4 uVar2;
+  undefined8 uVar1;
+  undefined1 uVar3;
+  undefined1 auStack_38 [8];
+  undefined1 *local_30;
+  
+  uVar2 = __savegprlr_29();
+  local_30 = auStack_38;
+  uVar1 = __0bdAddr__QAA_ABV0__Z(local_30,param_2);
+  uVar3 = _connect_bdLobbyService__QAA_NVbdAddr__PBVbdAuthInfo__II_Z
+                    (uVar2,uVar1,param_3,param_5,param_7);
+  __1bdAddr__QAA_XZ(param_2);
+  __restgprlr_29(uVar3);
+  return;
 }
 
 
@@ -1549,11 +1617,30 @@ undefined4 _getErrorCode_bdLobbyService__QAAIXZ(int param_1)
 
 // 831B0BD8  ?getHandleInfo@bdLobbyService@@QAAXAAHAA_N1AAM@Z  (line unknown)
 
-void _getHandleInfo_bdLobbyService__QAAXAAHAA_N1AAM_Z(void)
+void _getHandleInfo_bdLobbyService__QAAXAAHAA_N1AAM_Z
+               (undefined8 param_1,undefined4 *param_2,undefined1 *param_3,undefined1 *param_4,
+               undefined4 *param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  uint uVar2;
+  char cVar3;
+  undefined8 uVar1;
+  
+  uVar2 = __savegprlr_28();
+  cVar3 = _notNull___bdReference_VbdLobbyConnection____QBA_NXZ((ulonglong)uVar2 + 0xac);
+  if (cVar3 == '\0') {
+    *param_2 = 0xffffffff;
+    *param_3 = 0;
+    *param_4 = 0;
+    *param_5 = 0xbf800000;
+  }
+  else {
+    uVar1 = __C__bdReference_VbdLobbyConnection____QAAPAVbdLobbyConnection__XZ
+                      ((ulonglong)uVar2 + 0xac);
+    _getHandleInfo_bdLobbyConnection__QAAXAAHAA_N1AAM_Z(uVar1,param_2,param_3,param_4,param_5);
+  }
+  __restgprlr_28();
+  return;
 }
 
 
@@ -4850,14 +4937,12 @@ bool __7__bdReference_VbdLobbyConnection____QBA_NXZ(int *param_1)
 }
 
 
-// 831B56C0  isNull  (line unknown)
+// 831B56C0  ?isNull@?$bdReference@VbdLobbyConnection@@@@QBA_NXZ  (line unknown)
 
-/* public: bool __cdecl bdReference<class bdLobbyConnection>::isNull(void)const  */
-
-bool __thiscall bdReference<bdLobbyConnection>::isNull(bdReference<bdLobbyConnection> *this)
+bool _isNull___bdReference_VbdLobbyConnection____QBA_NXZ(int *param_1)
 
 {
-  return *(int *)this == 0;
+  return *param_1 == 0;
 }
 
 

@@ -48,11 +48,9 @@ void _D3DDevice_NuiStart__YAXPAUD3DDevice__P6AXXZ_Z(int param_1,undefined4 param
 }
 
 
-// 82B36E98  D3DDevice_NuiStop  (line unknown)
+// 82B36E98  ?D3DDevice_NuiStop@@YAXPAUD3DDevice@@@Z  (line unknown)
 
-/* void __cdecl D3DDevice_NuiStop(struct D3DDevice *) */
-
-void D3DDevice_NuiStop(D3DDevice *param_1)
+void _D3DDevice_NuiStop__YAXPAUD3DDevice___Z(int param_1)
 
 {
   *(undefined4 *)(param_1 + 0x3670) = 0;

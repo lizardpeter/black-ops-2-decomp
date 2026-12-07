@@ -52,6 +52,80 @@ LAB_825ef880:
 ; 825EF8A0  ?Com_SessionMode_ReadModes@@YA_NPAUmsg_t@@@Z  (line unknown)
   825EF8A0  7D8802A6             mfspr r12,LR
   825EF8A4  48711195             bl 0x82d00a38
+  825EF8A8  9421FF80             stwu r1,-0x80(r1)
+  825EF8AC  4801977D             bl 0x82609028
+  825EF8B0  3D60820A             lis r11,-0x7df6
+  825EF8B4  3D408226             lis r10,-0x7dda
+  825EF8B8  7C7F1B78             or r31,r3,r3
+  825EF8BC  2F030000             cmpwi cr6,r3,0x0
+  825EF8C0  3BABF210             subi r29,r11,0xdf0
+  825EF8C4  3B8AC6DA             subi r28,r10,0x3926
+  825EF8C8  4198000C             blt cr6,0x825ef8d4
+  825EF8CC  2F0300FF             cmpwi cr6,r3,0xff
+  825EF8D0  41980030             blt cr6,0x825ef900
+LAB_825ef8d4:
+  825EF8D4  3D60820A             lis r11,-0x7df6
+  825EF8D8  7F87E378             or r7,r28,r28
+  825EF8DC  38CBF428             subi r6,r11,0xbd8
+  825EF8E0  7FA3EB78             or r3,r29,r29
+  825EF8E4  38A00000             li r5,0x0
+  825EF8E8  388000E6             li r4,0xe6
+  825EF8EC  480A0B8D             bl 0x82690478
+  825EF8F0  546A063E             rlwinm r10,r3,0x0,0x18,0x1f
+  825EF8F4  2B0A0000             cmplwi cr6,r10,0x0
+  825EF8F8  409A0008             bne cr6,0x825ef900
+  825EF8FC  0FE00016             twi r0,0x16
+LAB_825ef900:
+  825EF900  3FC083CF             lis r30,-0x7c31
+  825EF904  817E32E4             lwz r11,0x32e4(r30)
+  825EF908  7D6AFA78             xor r10,r11,r31
+  825EF90C  554906F6             rlwinm r9,r10,0x0,0x1b,0x1b
+  825EF910  2F090000             cmpwi cr6,r9,0x0
+  825EF914  419A0030             beq cr6,0x825ef944
+  825EF918  3D60820A             lis r11,-0x7df6
+  825EF91C  7F87E378             or r7,r28,r28
+  825EF920  38CBF3C0             subi r6,r11,0xc40
+  825EF924  7FA3EB78             or r3,r29,r29
+  825EF928  38A00000             li r5,0x0
+  825EF92C  388000E7             li r4,0xe7
+  825EF930  480A0B49             bl 0x82690478
+  825EF934  546A063E             rlwinm r10,r3,0x0,0x18,0x1f
+  825EF938  2B0A0000             cmplwi cr6,r10,0x0
+  825EF93C  409A0008             bne cr6,0x825ef944
+  825EF940  0FE00016             twi r0,0x16
+LAB_825ef944:
+  825EF944  817E32E4             lwz r11,0x32e4(r30)
+  825EF948  7D6AFA78             xor r10,r11,r31
+  825EF94C  5549077A             rlwinm r9,r10,0x0,0x1d,0x1d
+  825EF950  2F090000             cmpwi cr6,r9,0x0
+  825EF954  419A0050             beq cr6,0x825ef9a4
+  825EF958  556B003E             rlwinm r11,r11,0x0,0x0,0x1f
+  825EF95C  7D6BFA78             xor r11,r11,r31
+  825EF960  556A07BC             rlwinm r10,r11,0x0,0x1e,0x1e
+  825EF964  2F0A0000             cmpwi cr6,r10,0x0
+  825EF968  409A003C             bne cr6,0x825ef9a4
+  825EF96C  556B07FE             rlwinm r11,r11,0x0,0x1f,0x1f
+  825EF970  2F0B0000             cmpwi cr6,r11,0x0
+  825EF974  409A0030             bne cr6,0x825ef9a4
+  825EF978  3D60820A             lis r11,-0x7df6
+  825EF97C  7F87E378             or r7,r28,r28
+  825EF980  38CBF278             subi r6,r11,0xd88
+  825EF984  7FA3EB78             or r3,r29,r29
+  825EF988  38A00000             li r5,0x0
+  825EF98C  388000ED             li r4,0xed
+  825EF990  480A0AE9             bl 0x82690478
+  825EF994  546A063E             rlwinm r10,r3,0x0,0x18,0x1f
+  825EF998  2B0A0000             cmplwi cr6,r10,0x0
+  825EF99C  409A0008             bne cr6,0x825ef9a4
+  825EF9A0  0FE00016             twi r0,0x16
+LAB_825ef9a4:
+  825EF9A4  817E32E4             lwz r11,0x32e4(r30)
+  825EF9A8  93FE32E4             stw r31,0x32e4(r30)
+  825EF9AC  7D5F5850             subf r10,r31,r11
+  825EF9B0  312AFFFF             subic r9,r10,0x1
+  825EF9B4  7C695110             subfe r3,r9,r10
+  825EF9B8  38210080             addi r1,r1,0x80
+  825EF9BC  487110CC             b 0x82d00a88
 
 ; 825EF9C0  ?Com_SessionMode_IsOnlineGame@@YA_NXZ  (line unknown)
   825EF9C0  3D6083CF             lis r11,-0x7c31
@@ -207,8 +281,37 @@ LAB_825efbb8:
 ; 825EFBC8  ?Com_SessionMode_SetMode@@YAXW4eSessionModes@@_N@Z  (line unknown)
   825EFBC8  7D8802A6             mfspr r12,LR
   825EFBCC  48710E71             bl 0x82d00a3c
+  825EFBD0  9421FF90             stwu r1,-0x70(r1)
+  825EFBD4  3D6083CF             lis r11,-0x7c31
+  825EFBD8  7C7E1B78             or r30,r3,r3
+  825EFBDC  3BEB32E0             addi r31,r11,0x32e0
+  825EFBE0  7C9D2378             or r29,r4,r4
+  825EFBE4  896B32E0             lbz r11,0x32e0(r11)
+  825EFBE8  2B0B0000             cmplwi cr6,r11,0x0
+  825EFBEC  419A0014             beq cr6,0x825efc00
+  825EFBF0  3D60820A             lis r11,-0x7df6
+  825EFBF4  38600000             li r3,0x0
+  825EFBF8  388BE3B0             subi r4,r11,0x1c50
+  825EFBFC  48006145             bl 0x825f5d40
+LAB_825efc00:
+  825EFC00  4BFFFF11             bl 0x825efb10
+  825EFC04  57AB063E             rlwinm r11,r29,0x0,0x18,0x1f
+  825EFC08  39400001             li r10,0x1
+  825EFC0C  2B0B0000             cmplwi cr6,r11,0x0
+  825EFC10  7D49F030             slw r9,r10,r30
+  825EFC14  817F0004             lwz r11,0x4(r31)
+  825EFC18  419A0014             beq cr6,0x825efc2c
+  825EFC1C  7D2B5B78             or r11,r9,r11
+  825EFC20  917F0004             stw r11,0x4(r31)
+  825EFC24  38210070             addi r1,r1,0x70
+  825EFC28  48710E64             b 0x82d00a8c
+LAB_825efc2c:
+  825EFC2C  7D6B4878             andc r11,r11,r9
+  825EFC30  917F0004             stw r11,0x4(r31)
+  825EFC34  38210070             addi r1,r1,0x70
+  825EFC38  48710E54             b 0x82d00a8c
 
-; 825EFC40  Com_SessionMode_IsPublicBotGame  (line unknown)
+; 825EFC40  ?Com_SessionMode_IsPublicBotGame@@YA_NXZ  (line unknown)
   825EFC40  7D8802A6             mfspr r12,LR
   825EFC44  9181FFF8             stw r12,-0x8(r1)
   825EFC48  9421FFA0             stwu r1,-0x60(r1)

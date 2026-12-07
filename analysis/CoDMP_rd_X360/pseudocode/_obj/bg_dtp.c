@@ -255,25 +255,82 @@ void _Dtp_End__YAXPAUpmove_t___Z(int *param_1)
 
 
 // 82DB8A38  ?Dtp_ReduceFriction@@YAMPAUpmove_t@@PBUplayerState_s@@@Z  (line unknown)
+// global dtp_max_slide_duration 85440d7c HighGlobal dvar_t * (4)
+// global dtp_max_slide_addition 85440d64 HighGlobal dvar_t * (4)
 
-/* WARNING: Control flow encountered bad instruction data */
-
-void _Dtp_ReduceFriction__YAMPAUpmove_t__PBUplayerState_s___Z(undefined4 param_1,int param_2)
+double _Dtp_ReduceFriction__YAMPAUpmove_t__PBUplayerState_s___Z(int *param_1,int param_2)
 
 {
   undefined8 in_r0;
   char cVar1;
-  undefined4 uStack00000014;
+  double dVar2;
+  double dVar3;
+  int *piStack00000014;
   int iStack0000001c;
+  undefined1 local_b0 [4];
+  undefined4 uStack_ac;
+  float fStack_a8;
+  float local_a4;
+  undefined1 local_a0 [16];
+  float local_90;
+  undefined1 local_60 [4];
+  undefined4 uStack_5c;
+  float fStack_58;
+  int local_54;
+  undefined4 local_40;
+  undefined4 local_3c;
+  float local_38;
+  undefined4 local_34;
+  undefined4 local_30;
+  float local_2c;
+  longlong local_28;
+  longlong local_20;
   
+  piStack00000014 = param_1;
+  iStack0000001c = param_2;
   if (((*(uint *)(param_2 + 0xc) & 0x200000) == 0) &&
-     (uStack00000014 = param_1, iStack0000001c = param_2,
-     cVar1 = Assert_MyHandler(0xffffffff8216e0d0,0xa4,0,0xffffffff8216e110,0xffffffff8200143a),
+     (cVar1 = Assert_MyHandler(0xffffffff8216e0d0,0xa4,0,0xffffffff8216e110,0xffffffff8200143a),
      cVar1 == '\0')) {
     trapWord(0x1f,in_r0,0x16);
   }
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  if (*(int *)(iStack0000001c + 0xc0) < 0) {
+    local_54 = piStack00000014[1] + *(int *)(*piStack00000014 + 0xc0);
+    fStack_58 = *(float *)(iStack0000001c + 0x30) + 1.0;
+    uStack_5c = *(undefined4 *)(iStack0000001c + 0x2c);
+    local_40 = *(undefined4 *)(iStack0000001c + 0x28);
+    fStack_a8 = *(float *)(iStack0000001c + 0x30) - 1.0;
+    uStack_ac = *(undefined4 *)(iStack0000001c + 0x2c);
+    local_34 = *(undefined4 *)(iStack0000001c + 0x28);
+    local_3c = uStack_5c;
+    local_38 = fStack_58;
+    local_30 = uStack_ac;
+    local_2c = fStack_a8;
+    _PM_trace__YAXPAUpmove_t__PAUtrace_t__ABTvec3_t__222HH_Z
+              (piStack00000014,local_a0,local_60,piStack00000014 + 0x62,piStack00000014 + 0x65,
+               local_b0,*(undefined4 *)(iStack0000001c + 0x1a0),0x1000000);
+    dVar2 = (double)_Dvar_GetFloat__YAMPBUdvar_t___Z(dtp_max_slide_duration);
+    local_a4 = (float)dVar2;
+    if (local_90 < 1.0) {
+      local_28 = (longlong)local_54;
+      dVar3 = (double)local_28;
+      dVar2 = (double)_Dvar_GetFloat__YAMPBUdvar_t___Z(dtp_max_slide_addition);
+      if (dVar3 < (double)(float)((double)local_a4 + dVar2)) {
+        return 0.0;
+      }
+    }
+    local_20 = (longlong)local_54;
+    if (local_a4 <= (float)local_20) {
+      _Dtp_End__YAXPAUpmove_t___Z(piStack00000014);
+      dVar2 = 1.0;
+    }
+    else {
+      dVar2 = (double)((float)(longlong)local_54 / local_a4);
+    }
+  }
+  else {
+    dVar2 = 1.0;
+  }
+  return dVar2;
 }
 
 

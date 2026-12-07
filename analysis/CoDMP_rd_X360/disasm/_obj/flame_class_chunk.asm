@@ -476,7 +476,7 @@ LAB_82af49ac:
   82AF49B4  7D8803A6             mtspr LR,r12
   82AF49B8  4E800020             blr
 
-; 82AF49C0  Flame_Class_Chunk_Age  (line unknown)
+; 82AF49C0  ?Flame_Class_Chunk_Age@@YAX_NHW4LocalClientNum_t@@@Z  (line unknown)
   82AF49C0  7D8802A6             mfspr r12,LR
   82AF49C4  9181FFF8             stw r12,-0x8(r1)
   82AF49C8  9421FF40             stwu r1,-0xc0(r1)

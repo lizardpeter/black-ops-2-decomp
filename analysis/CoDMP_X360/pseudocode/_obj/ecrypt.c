@@ -2,11 +2,84 @@
 
 // 82440DE8  ?salsa20_wordtobyte@@YAXQAEQBI@Z  (line unknown)
 
-void _salsa20_wordtobyte__YAXQAEQBI_Z(void)
+void _salsa20_wordtobyte__YAXQAEQBI_Z(undefined8 param_1,longlong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_19();
+  int iVar1;
+  int iVar2;
+  uint uVar3;
+  int iVar4;
+  uint uVar5;
+  int iVar6;
+  int iVar7;
+  uint uVar8;
+  uint uVar9;
+  int *piVar10;
+  int iVar11;
+  int iVar12;
+  int iVar13;
+  undefined4 *puVar14;
+  uint *puVar15;
+  longlong lVar16;
+  uint *puVar17;
+  longlong lVar18;
+  uint auStack_bc [2];
+  undefined4 uStack_b4;
+  uint local_b0 [44];
+  
+  iVar13 = __savegprlr_19();
+  puVar14 = &uStack_b4;
+  lVar16 = param_2 + -4;
+  lVar18 = 0x10;
+  do {
+    lVar16 = lVar16 + 4;
+    puVar14 = puVar14 + 1;
+    *puVar14 = *(undefined4 *)lVar16;
+    lVar18 = lVar18 + -1;
+  } while (lVar18 != 0);
+  lVar16 = 10;
+  do {
+    lVar16 = lVar16 + -1;
+  } while (lVar16 != 0);
+  puVar15 = auStack_bc;
+  lVar18 = 4;
+  iVar11 = (int)local_b0 - (int)param_2;
+  lVar16 = param_2 + 8;
+  iVar12 = (int)local_b0 + (4 - (int)param_2);
+  do {
+    piVar10 = (int *)lVar16;
+    iVar6 = *(int *)(iVar11 + (int)piVar10);
+    iVar1 = *piVar10;
+    iVar7 = *(int *)(iVar12 + (int)piVar10);
+    iVar2 = piVar10[1];
+    uVar3 = puVar15[4];
+    iVar4 = piVar10[-1];
+    puVar15[3] = piVar10[-2] + puVar15[3];
+    *(int *)(iVar11 + (int)piVar10) = iVar6 + iVar1;
+    *(int *)(iVar12 + (int)piVar10) = iVar2 + iVar7;
+    lVar16 = lVar16 + 0x10;
+    puVar15 = puVar15 + 4;
+    *puVar15 = iVar4 + uVar3;
+    lVar18 = lVar18 + -1;
+  } while (lVar18 != 0);
+  puVar15 = auStack_bc;
+  puVar17 = (uint *)(iVar13 + 8);
+  lVar16 = 4;
+  do {
+    uVar3 = puVar15[3];
+    uVar8 = *(uint *)((int)local_b0 + ((int)puVar17 - iVar13));
+    uVar9 = *(uint *)((int)puVar17 + (int)local_b0 + (4 - iVar13));
+    puVar15 = puVar15 + 4;
+    uVar5 = *puVar15;
+    puVar17[-2] = uVar3 << 0x18 | uVar3 >> 8 & 0xff00ff00 | (uVar3 & 0xff00) << 8 | uVar3 >> 0x18;
+    *puVar17 = uVar8 << 0x18 | uVar8 >> 8 & 0xff00ff00 | (uVar8 & 0xff00) << 8 | uVar8 >> 0x18;
+    puVar17[-1] = uVar5 << 0x18 | uVar5 >> 8 & 0xff00ff00 | (uVar5 & 0xff00) << 8 | uVar5 >> 0x18;
+    puVar17[1] = uVar9 << 0x18 | uVar9 >> 8 & 0xff00ff00 | (uVar9 & 0xff00) << 8 | uVar9 >> 0x18;
+    puVar17 = puVar17 + 4;
+    lVar16 = lVar16 + -1;
+  } while (lVar16 != 0);
+  __restgprlr_19();
+  return;
 }
 
 
@@ -77,10 +150,76 @@ void _ECRYPT_ivsetup__YAXPAUECRYPT_ctx__PBE_Z(int param_1,uint *param_2)
 
 // 824412F8  ?ECRYPT_encrypt_bytes@@YAXPAUECRYPT_ctx@@PBEPAEI@Z  (line unknown)
 
-void _ECRYPT_encrypt_bytes__YAXPAUECRYPT_ctx__PBEPAEI_Z(void)
+void _ECRYPT_encrypt_bytes__YAXPAUECRYPT_ctx__PBEPAEI_Z
+               (undefined8 param_1,longlong param_2,longlong param_3,ulonglong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_22();
+  int iVar1;
+  int iVar2;
+  byte *pbVar3;
+  int iVar4;
+  longlong lVar5;
+  int iVar6;
+  int iVar7;
+  byte *pbVar8;
+  
+  iVar4 = __savegprlr_22();
+  if ((param_4 & 0xffffffff) != 0) {
+    while (*(uint *)(iVar4 + 0x80) < 0x40) {
+      pbVar8 = (byte *)param_2;
+      param_4 = param_4 - 1;
+      param_2 = param_2 + 1;
+      *(byte *)param_3 = *(byte *)(*(uint *)(iVar4 + 0x80) + iVar4 + 0x40) ^ *pbVar8;
+      param_3 = param_3 + 1;
+      *(int *)(iVar4 + 0x80) = *(int *)(iVar4 + 0x80) + 1;
+      if (param_4 == 0) {
+        __restgprlr_22();
+        return;
+      }
+    }
+    if ((param_4 & 0xffffffff) != 0) {
+      iVar7 = iVar4 + 0x40;
+      while( true ) {
+        _salsa20_wordtobyte__YAXQAEQBI_Z(iVar7,iVar4);
+        lVar5 = (ulonglong)*(uint *)(iVar4 + 0x20) + 1;
+        *(int *)(iVar4 + 0x20) = (int)lVar5;
+        if (lVar5 == 0) {
+          *(int *)(iVar4 + 0x24) = *(int *)(iVar4 + 0x24) + 1;
+        }
+        iVar6 = 0;
+        iVar2 = (int)param_2;
+        iVar1 = (int)param_3;
+        if ((param_4 & 0xffffffff) < 0x41) break;
+        lVar5 = 0x10;
+        do {
+          *(byte *)(iVar6 + iVar1) = *(byte *)(iVar2 + iVar6) ^ *(byte *)(iVar7 + iVar6);
+          *(byte *)(iVar1 + 1 + iVar6) =
+               *(byte *)(iVar4 + 0x41 + iVar6) ^ *(byte *)(iVar2 + 1 + iVar6);
+          *(byte *)(iVar1 + 2 + iVar6) =
+               *(byte *)(iVar2 + 2 + iVar6) ^ *(byte *)(iVar4 + 0x42 + iVar6);
+          *(byte *)(iVar1 + 3 + iVar6) =
+               *(byte *)(iVar2 + 3 + iVar6) ^ *(byte *)(iVar4 + 0x43 + iVar6);
+          iVar6 = iVar6 + 4;
+          lVar5 = lVar5 + -1;
+        } while (lVar5 != 0);
+        param_4 = param_4 - 0x40;
+        *(undefined4 *)(iVar4 + 0x80) = 0x40;
+        param_3 = param_3 + 0x40;
+        param_2 = param_2 + 0x40;
+      }
+      if ((param_4 & 0xffffffff) != 0) {
+        do {
+          pbVar3 = (byte *)(iVar6 + iVar1);
+          pbVar8 = (byte *)(iVar7 + iVar6);
+          iVar6 = iVar6 + 1;
+          *pbVar3 = pbVar3[iVar2 - iVar1] ^ *pbVar8;
+          param_4 = param_4 - 1;
+        } while (param_4 != 0);
+      }
+      *(int *)(iVar4 + 0x80) = iVar6;
+    }
+  }
+  __restgprlr_22();
+  return;
 }
 

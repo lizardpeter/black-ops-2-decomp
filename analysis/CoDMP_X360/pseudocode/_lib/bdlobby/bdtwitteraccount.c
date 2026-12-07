@@ -50,11 +50,26 @@ bdTwitterAccount::_scalar_deleting_destructor_(bdTwitterAccount *this,uint param
 
 // 82C31350  ?deserialize@bdTwitterAccount@@UAA_NV?$bdReference@VbdByteBuffer@@@@@Z  (line unknown)
 
-void _deserialize_bdTwitterAccount__UAA_NV__bdReference_VbdByteBuffer_____Z(void)
+void _deserialize_bdTwitterAccount__UAA_NV__bdReference_VbdByteBuffer_____Z
+               (undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  longlong lVar1;
+  char cVar2;
+  undefined8 uVar3;
+  
+  lVar1 = __savegprlr_29();
+  cVar2 = _readUInt64_bdByteBuffer__QAA_NAA_K_Z(*(undefined4 *)param_2,lVar1 + 8);
+  if (cVar2 != '\0') {
+    cVar2 = _readString_bdByteBuffer__QAA_NQADI_Z(*(undefined4 *)param_2,lVar1 + 0x10,0x80);
+    uVar3 = 1;
+    if (cVar2 != '\0') goto LAB_82c313ac;
+  }
+  uVar3 = 0;
+LAB_82c313ac:
+  __1__bdReference_VbdByteBuffer____QAA_XZ(param_2);
+  __restgprlr_29(uVar3);
+  return;
 }
 
 

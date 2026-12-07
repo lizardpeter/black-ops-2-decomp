@@ -119,7 +119,7 @@ va	type	value
 82001DD0	TerminatedCString	Enable/disable acceleration of the turnrates
 82001E00	TerminatedCString	aim_linkto_autorecenter_delay
 82001E24	TerminatedCString	The auto recenter delay used when the player is linked
-82001E5C	TerminatedCString	aim_linkto_autorecenter_rate
+82001E5C	string	aim_linkto_autorecenter_rate
 82001E80	TerminatedCString	The auto recenter rate used when the player is linked
 82001EB8	TerminatedCString	aim_turnrate_yaw_ads
 82001ED0	TerminatedCString	The horizontal turn rate for aim assist when aiming down the sight
@@ -709,8 +709,7 @@ va	type	value
 82006034	TerminatedCString	D:\\t6\\code\\src\\bgame\\bg_scriptmoveranim.cpp
 82006060	TerminatedCString	(*bgs->scriptmoveranim_tree_count<16)
 82006088	TerminatedCString	Error -  different numbers of script mover animtrees registered on client and server. server <%u> client <%u>. 
-820060F8	TerminatedCString	none
-82006100	TerminatedCString	Error - different numbers of script mover animtrees registered on client and server: 
+82006100	string	Error - different numbers of script mover animtrees registered on client and server: 
 82006158	TerminatedCString	(flags & (1 << 0))
 82006170	TerminatedCString	Unrecognized animtree '%s'. You may need to call ScriptModelsUseAnimTree()
 820061BC	TerminatedCString	(tree->anims)
@@ -1049,7 +1048,7 @@ va	type	value
 820096B8	TerminatedCString	(rect->h)
 820096C4	TerminatedCString	(rect->w)
 820096D0	TerminatedCString	Compass ownerdraw had width or height of 0
-820096FC	TerminatedCString	(parentRect)
+820096FC	string	(parentRect)
 82009710	TerminatedCString	%.4f
 8200971C	TerminatedCString	%i 
 82009720	TerminatedCString	(compassType == COMPASS_TYPE_PARTIAL)
@@ -1307,7 +1306,7 @@ va	type	value
 8200B140	TerminatedCString	%4.2f
 8200B148	TerminatedCString	 %s
 8200B14C	TerminatedCString	%i / %i
-8200B158	string	?s33 tex
+8200B15C	TerminatedCString	 tex
 8200B164	TerminatedCString	(!budget is %g!) %d
 8200B180	TerminatedCString	-Level-
 8200B188	TerminatedCString	 prim
@@ -2912,7 +2911,6 @@ va	type	value
 82018D74	TerminatedCString	findstruct
 82018D80	TerminatedCString	createstruct
 82018D90	TerminatedCString	initstructs
-82018D9C	TerminatedCString	main
 82018DA4	TerminatedCString	clientscripts/mp/
 82018DB8	TerminatedCString	CodeCallback_PrecacheGameType
 82018DD8	TerminatedCString	CodeCallback_StartGameType
@@ -4222,7 +4220,6 @@ va	type	value
 8202297C	TerminatedCString	CloseFile failed, file number %i was not open 
 820229AC	TerminatedCString	(!((g_cs_file != 0) && (g_cs_file_buffer != 0)))
 820229E0	TerminatedCString	CloseFile failed, invalid file number %i 
-82022A0C	TerminatedCString	,
 82022A10	TerminatedCString	FPrintln failed, file number %i was not open for writing 
 82022A4C	TerminatedCString	FPrintln failed, invalid file number %i 
 82022A78	TerminatedCString	freadln failed, file number %i was not open for reading 
@@ -5331,8 +5328,6 @@ va	type	value
 8202D480	TerminatedCString	weapon.attachment1 doesn't index ATTACHMENT_TYPE_COUNT  %i not in [0, %i)
 8202D4D0	TerminatedCString	(unsigned)(weapon.weaponIdx) < (unsigned)(bg_lastParsedWeaponIndex)
 8202D518	TerminatedCString	weapon.weaponIdx doesn't index bg_lastParsedWeaponIndex  %i not in [0, %i)
-8202D564	TerminatedCString	_zm
-8202D568	TerminatedCString	_mp
 8202D56C	TerminatedCString	(itemIndex != -1)
 8202D580	TerminatedCString	(CUSTOM_CLASS_FIRST) <= (classIndex) && (classIndex) <= (BG_UnlockablesGetCustomClassCount( controllerIndex ))
 8202D5F0	TerminatedCString	classIndex not in [CUSTOM_CLASS_FIRST, BG_UnlockablesGetCustomClassCount( controllerIndex )]  %i not in [%i, %i]
@@ -5939,7 +5934,6 @@ va	type	value
 820327F0	TerminatedCString	(
 820327F4	TerminatedCString	'
 820327F8	TerminatedCString	"
-820327FC	TerminatedCString	&
 82032800	TerminatedCString	togglescores
 82032810	TerminatedCString	inventory
 8203281C	TerminatedCString	pause
@@ -6326,7 +6320,7 @@ va	type	value
 82034238	TerminatedCString	(packetToSend) = %i
 8203424C	TerminatedCString	stats
 82034254	TerminatedCString	EXE_DISCONNECTED
-82034268	TerminatedCString	connect 
+82034268	string	connect 
 82034274	TerminatedCString	Sending xnaddr %s to host 
 82034290	TerminatedCString	xnaddr
 82034298	TerminatedCString	migrating
@@ -6354,7 +6348,6 @@ va	type	value
 82034450	TerminatedCString	Server changing map %s, gametype %s 
 82034478	TerminatedCString	recv: %s->'%s' 
 82034488	TerminatedCString	reliable recv: %s (%i)->'%s' 
-820344A8	TerminatedCString	R
 820344AC	TerminatedCString	fastrestart
 820344B8	TerminatedCString	loadingnewmap
 820344C8	TerminatedCString	error
@@ -7351,7 +7344,7 @@ va	type	value
 8203BBF4	TerminatedCString	(clientNum >= 0)
 8203BC08	TerminatedCString	Apparently the host actually left and as usual we're the last to find out 
 8203BC54	TerminatedCString	SessionMode is %s GameMode is %s We %s session owner 
-8203BC8C	TerminatedCString	private
+8203BC8C	string	private
 8203BC94	TerminatedCString	public
 8203BC9C	TerminatedCString	are not
 8203BCA4	TerminatedCString	are
@@ -19256,7 +19249,7 @@ va	type	value
 820A8E18	TerminatedCString	Cmd_Args()->nesting == -1  %i, %i
 820A8E40	unicode	g_slowmoCommon.type == SLOW_MOTION_LINEAR
 820A8E94	TerminatedCString	Hitch warning: %i msec frame time 
-820A8EB8	TerminatedCString	main_text
+820A8EB8	string	main_text
 820A8EC4	string	main_lockout
 820A8ED8	unicode	weaponInfoSource == WEAPMEMSOURCE_NONE
 820A8F28	unicode	(source == WEAPMEMSOURCE_SERVER) || (source == WEAPMEMSOURCE_CLIENT)
@@ -19723,7 +19716,7 @@ va	type	value
 820AC2BC	TerminatedCString	entityStateFields[0].bits == MSG_FIELD_ETYPE
 820AC2EC	TerminatedCString	(strcmp( entityStateFields[0].name, "eType" ) == 0)
 820AC320	TerminatedCString	strcmp( entityStateFields[0].name, "eType" ) == 0
-820AC354	TerminatedCString	eType
+820AC354	string	eType
 820AC35C	TerminatedCString	(number < (1u << 10))
 820AC374	TerminatedCString	(sizeof( bitFieldsChanged ) * 8 >= (uint)totalFields)
 820AC3AC	TerminatedCString	PlayerState - FieldName: PS_HUDELEMS BitsUsed: %d 
@@ -21176,7 +21169,7 @@ va	type	value
 820BE244	TerminatedCString	Gamestate has %i bytes of config string data 
 820BE274	TerminatedCString	(sequentialCount == 0)
 820BE28C	TerminatedCString	(emptyCount == 0)
-820BE2A0	TerminatedCString	userinfo
+820BE2A0	string	userinfo
 820BE2C0	TerminatedCString	challengeResponse %i
 820BE2D8	TerminatedCString	This xuid (%llx) is already banned 
 820BE2FC	TerminatedCString	Can't ban user, no xuid was found 
@@ -24401,7 +24394,7 @@ va	type	value
 820D7730	TerminatedCString	IsItemGroupNew() = %i 
 820D7748	TerminatedCString	GetWeaponFullName() = %s 
 820D7764	TerminatedCString	 / 
-820D7768	TerminatedCString	MPUI_NO_ATTACHMENT
+820D7768	string	MPUI_NO_ATTACHMENT
 820D777C	TerminatedCString	(unsigned)(attachmentNum) < (unsigned)(ATTACHMENT_TYPE_COUNT)
 820D77C0	TerminatedCString	attachmentNum doesn't index ATTACHMENT_TYPE_COUNT  %i not in [0, %i)
 820D7808	TerminatedCString	Expected at least one GetWeaponOptionGroupIndex() 
@@ -25196,7 +25189,7 @@ va	type	value
 820DF4A8	TerminatedCString	3rd person player view aim blend - neck
 820DF4D0	TerminatedCString	player_AimBlend_Head
 820DF4E8	TerminatedCString	3rd person player view aim blend - head
-820DF510	TerminatedCString	player_AimBlend_Back_Up
+820DF510	string	player_AimBlend_Back_Up
 820DF52C	TerminatedCString	3rd person player view aim blend - upper back
 820DF55C	TerminatedCString	player_AimBlend_Back_Mid
 820DF578	TerminatedCString	3rd person player view aim blend - mid back
@@ -27243,7 +27236,7 @@ va	type	value
 820F34E8	TerminatedCString	Games
 820F34F0	TerminatedCString	youtube category
 820F3504	TerminatedCString	YouTube_listing
-820F3514	TerminatedCString	unlisted
+820F3514	string	unlisted
 820F3520	TerminatedCString	youtube listing mode for the stream, unlisted, public or private
 820F3564	TerminatedCString	YouTube_stateChange
 820F3578	TerminatedCString	ready=live
@@ -27357,7 +27350,7 @@ va	type	value
 820F4FEC	TerminatedCString	%s?v=2&inline=true&alt=json
 820F5008	TerminatedCString	href
 820F5010	TerminatedCString	rel
-820F5014	TerminatedCString	http://gdata.youtube.com/schemas/2007#live.event
+820F5014	string	http://gdata.youtube.com/schemas/2007#live.event
 820F5048	TerminatedCString	%s/feeds/api/videos/%s?v=2&alt=json
 820F5070	TerminatedCString	<?xml version='1.0' encoding='UTF-8'?> <entry xmlns='http://www.w3.org/2005/Atom'   xmlns:app='http://www.w3.org/2007/app'   xmlns:gd='http://schemas.google.com/g/2005'   xmlns:yt='http://gdata.youtube.com/schemas/2007' gd:etag='some_etag'>   <yt:broadcastId>%s</yt:broadcastId>   <yt:cuepoint       type='ad'       state='start' />   <yt:marker       duration='30000'       modes='live'       devices='mobile,desktop,set_top' /> </entry> 
 820F5228	TerminatedCString	%s/feeds/api/users/default/live/broadcasts/%s/adscuepoints
@@ -28623,7 +28616,7 @@ va	type	value
 82103188	TerminatedCString	(indexCount) = %i
 8210319C	TerminatedCString	d:\\t6\\code\\src\\physics\\../gfx_d3d/rb_backend.h
 821031CC	TerminatedCString	((vertexCount <= 2048))
-821031E4	TerminatedCString	(vertexCount) = %i
+821031E4	string	(vertexCount) = %i
 821031FC	TerminatedCString	(chull->nverts < 100)
 82103214	TerminatedCString	(edgeColor)
 82103220	TerminatedCString	(first->nverts < 100)
@@ -42917,10 +42910,7 @@ va	type	value
 821896D0	TerminatedCString	nil
 821896D4	TerminatedCString	in
 821896D8	TerminatedCString	for
-821896DC	TerminatedCString	elseif
-821896E4	TerminatedCString	else
-821896EC	TerminatedCString	do
-821896F0	TerminatedCString	break
+821896F0	string	break
 821896F8	TerminatedCString	and
 821896FC	TerminatedCString	HavokScriptTemp
 821897E4	string	break
@@ -43093,19 +43083,17 @@ va	type	value
 8218B1A4	TerminatedCString	=?
 8218B1A8	TerminatedCString	code too deep
 8218B1B8	TerminatedCString	Header mismatch when loading bytecode.
-8218B1E0	TerminatedCString	TSTRUCT
-8218B1E8	TerminatedCString	TUI64
-8218B1F0	TerminatedCString	TCFUNCTION
-8218B1FC	TerminatedCString	TIFUNCTION
-8218B208	TerminatedCString	TTHREAD
-8218B210	TerminatedCString	TUSERDATA
-8218B21C	TerminatedCString	TFUNCTION
-8218B228	TerminatedCString	TTABLE
-8218B230	TerminatedCString	TSTRING
-8218B238	TerminatedCString	TNUMBER
-8218B240	TerminatedCString	TLIGHTUSERDATA
-8218B250	TerminatedCString	TBOOLEAN
-8218B25C	TerminatedCString	TNIL
+8218B1E0	string	TSTRUCT
+8218B1F0	string	TCFUNCTION
+8218B1FC	string	TIFUNCTION
+8218B208	string	TTHREAD
+8218B210	string	TUSERDATA
+8218B21C	string	TFUNCTION
+8218B228	string	TTABLE
+8218B230	string	TSTRING
+8218B238	string	TNUMBER
+8218B240	string	TLIGHTUSERDATA
+8218B250	string	TBOOLEAN
 8218B268	TerminatedCString	Attempting to load inplace bytecode dumped with wrong endianess.
 8218B2AC	TerminatedCString	Attempting to load ref bytecode in non-referenced mode.
 8218B2E8	TerminatedCString	Attempting to load non-ref bytecode in BYTECODE_REFERENCED mode.
@@ -43191,7 +43179,7 @@ va	type	value
 8218C50C	string	(anonymous)
 8218C518	TerminatedCString	lua_getinfo_cfunction
 8218C530	TerminatedCString	field
-8218C538	TerminatedCString	method
+8218C538	string	method
 8218C540	TerminatedCString	upvalue
 8218C548	TerminatedCString	__unm
 8218C550	TerminatedCString	__pow
@@ -43719,8 +43707,8 @@ va	type	value
 82190770	TerminatedCString	hksi_hks_graphheap
 82190784	TerminatedCString	hksi_hks_memorystats
 821909E8	TerminatedCString	hksi_hks_debugbreakpoint
-82190A04	TerminatedCString	(*combine*)
-82190A10	TerminatedCString	HKS_GET_TYPE(funcs[i]) == TIFUNCTION
+82190A04	string	(*combine*)
+82190A10	string	HKS_GET_TYPE(funcs[i]) == TIFUNCTION
 82190A38	TerminatedCString	Not all provided arguments are Havok Script functions
 82190A70	TerminatedCString	hksi_hks_combine
 82190A84	TerminatedCString	numFuncs > 0
@@ -45683,7 +45671,7 @@ va	type	value
 821A053C	TerminatedCString	RFRProgress
 821A0548	TerminatedCString	PCAProgress
 821A0554	TerminatedCString	AdaBoostTrigger
-821A0644	string	? =qExposureControlSystem_EvaluateLuminance
+821A0648	TerminatedCString	ExposureControlSystem_EvaluateLuminance
 821A068C	TerminatedCString	FaceDetector_ComputeIntegralImage
 821A06B0	TerminatedCString	FaceDetector_Detect
 821A074C	TerminatedCString	imageAnalysis_.pCurrentImageStatistics_->windowMeanY != NULL
@@ -47900,14 +47888,14 @@ va	type	value
 82216244	TerminatedCString	!pGlobal->bPendingSave
 8221625C	TerminatedCString	!pGlobal->bForceContextSwitch
 82216280	TerminatedCString	D3D: When doing low-priority work, the worker thread must be initializedwith D3DCREATE_CREATE_THREAD_ON_1, not _%d. 
-82217DA8	TerminatedCString	{EndCapture}
-82217DB8	TerminatedCString	{BeginCapture}
+82217DA8	string	{EndCapture}
+82217DB8	string	{BeginCapture}
 82217DC8	TerminatedCString	{EndCaptureFileCreation}
 82217DE4	TerminatedCString	{BeginCaptureFileCreation}
-82217E00	TerminatedCString	{LimitCaptureSize}
-82217E14	TerminatedCString	{Version}
-82217E20	TerminatedCString	{Disconnect}
-82217E30	TerminatedCString	{Connect}
+82217E00	string	{LimitCaptureSize}
+82217E14	string	{Version}
+82217E20	string	{Disconnect}
+82217E30	string	{Connect}
 82217E3C	TerminatedCString	There is not enough memory available to capture video frames. 
 82217E80	TerminatedCString	There is not enough contiguous physical memory available to capture video frames. 
 82217ED4	TerminatedCString	(UINT)pContext->pFrameData[i] > XBMAUDIO_SAMPLE_SIZE
@@ -54689,10 +54677,12 @@ va	type	value
 822805C0	string	bdTwitch::linkAccount
 822805D8	string	D:\\t6\\code\\DemonWare\\bdLobby\\bdTwitch\\bdTwitch.cpp
 8228060C	string	twitch
+82280614	string	warn/
 8228061C	string	Failed to write param into buffer
 82280640	string	bdTwitch::linkAccount
 82280658	string	D:\\t6\\code\\DemonWare\\bdLobby\\bdTwitch\\bdTwitch.cpp
 8228068C	string	twitch
+82280694	string	warn/
 8228069C	string	Failed to start task: Error %i
 822806BC	string	bdTwitch::unlinkAccount
 822806D4	string	D:\\t6\\code\\DemonWare\\bdLobby\\bdTwitch\\bdTwitch.cpp
@@ -55263,10 +55253,12 @@ va	type	value
 82285784	string	bdYouTube::uploadVideo
 8228579C	string	D:\\t6\\code\\DemonWare\\bdLobby\\bdYouTube\\bdYouTube.cpp
 822857D4	string	youtube
+822857DC	string	warn/
 822857E4	string	Failed to write param into buffer
 82285808	string	bdYouTube::uploadVideo
 82285820	string	D:\\t6\\code\\DemonWare\\bdLobby\\bdYouTube\\bdYouTube.cpp
 82285858	string	youtube
+82285860	string	warn/
 82285868	string	Failed to start task: Error %i
 82285888	string	bdYouTube::getUploadStats
 822858A4	string	D:\\t6\\code\\DemonWare\\bdLobby\\bdYouTube\\bdYouTube.cpp
@@ -57147,6 +57139,7 @@ va	type	value
 82294924	string	bdAddressMap::findAddrHandle
 82294944	string	D:\\t6\\code\\DemonWare\\bdSocket\\bdAddressMap-xbox.cpp
 82294978	string	bdSocket/bdAddressMap-xbox
+82294994	string	warn/
 8229499C	string	Should not return null addrHandle
 822949C0	string	bdAddressMap::findAddrHandle
 822949E0	string	D:\\t6\\code\\DemonWare\\bdSocket\\bdAddressMap-xbox.cpp
@@ -57159,6 +57152,7 @@ va	type	value
 82294AF8	string	bdAddressMap::findAddrHandle
 82294B18	string	D:\\t6\\code\\DemonWare\\bdSocket\\bdAddressMap-xbox.cpp
 82294B4C	string	bdSocket/bdAddressMap-xbox
+82294B68	string	warn/
 82294B70	string	Should not return null addrHandle
 82294B94	string	bdAddressMap::findAddrHandle
 82294BB4	string	D:\\t6\\code\\DemonWare\\bdSocket\\bdAddressMap-xbox.cpp
@@ -57211,10 +57205,13 @@ va	type	value
 822951D0	string	bdSocket/bdAddressMap-xbox
 822951EC	string	info/
 822951F4	TerminatedCString	bdArray<class bdReference<class bdAddrHandle> >::operator []
+82295234	string	%u.%u.%u.%u
+82295240	string	%u.%u.%u.%u
 8229524C	string	real %s local %s public %s secID %x %x %x %x
 8229527C	string	bdAddrHandle::print
 82295290	string	D:\\t6\\code\\DemonWare\\bdSocket\\bdAddrHandle-xbox.cpp
 822952C4	string	bdSocket/bdAddrHandle
+822952DC	string	info/
 822952E8	string	D:\\t6\\code\\libs\\libtomcrypt-1.17\\src\\misc\\crypt\\crypt_register_hash.c
 82295330	string	hash != NULL
 82295340	string	sha256
@@ -63140,18 +63137,22 @@ va	type	value
 822E579C	string	bdReliableSendWindow::handleAck
 822E57C0	string	D:\\t6\\code\\DemonWare\\bdConnection\\bdWindow\\bdReliableSendWindow.cpp
 822E5804	string	bdConnection/windows
+822E581C	string	warn/
 822E5824	string	Invalid ack.
 822E5834	string	bdReliableSendWindow::handleAck
 822E5858	string	D:\\t6\\code\\DemonWare\\bdConnection\\bdWindow\\bdReliableSendWindow.cpp
 822E589C	string	bdConnection/windows
+822E58B4	string	warn/
 822E58BC	string	Shouldn't be null!
 822E58D0	string	bdReliableSendWindow::handleAck
 822E58F0	string	D:\\t6\\code\\DemonWare\\bdConnection\\bdWindow\\bdReliableSendWindow.cpp
 822E5934	string	bdConnection/windows
+822E594C	string	warn/
 822E5954	string	Send count should be > 0
 822E5970	string	bdReliableSendWindow::handleAck
 822E5990	string	D:\\t6\\code\\DemonWare\\bdConnection\\bdWindow\\bdReliableSendWindow.cpp
 822E59D4	string	bdConnection/windows
+822E59EC	string	warn/
 822E59F4	TerminatedCString	bdLinkedList<class bdSAckChunk::bdGapAckBlock>::getHead
 822E5A2C	string	BD_DC_UNENC_DATA flag set but no unencrypted payload.
 822E5A64	string	bdDataChunk::serializeUnencrypted
@@ -63173,6 +63174,7 @@ va	type	value
 822E5D10	string	bdReliableReceiveWindow::add
 822E5D30	string	D:\\t6\\code\\DemonWare\\bdConnection\\bdWindow\\bdReliableReceiveWindow.cpp
 822E5D78	string	bdConnection/windows
+822E5D90	string	info/
 822E5D98	string	Window overflow (b) - error
 822E5DB4	string	bdReliableReceiveWindow::add
 822E5DD8	string	D:\\t6\\code\\DemonWare\\bdConnection\\bdWindow\\bdReliableReceiveWindow.cpp
@@ -63181,6 +63183,7 @@ va	type	value
 822E5E60	string	bdReliableReceiveWindow::add
 822E5E80	string	D:\\t6\\code\\DemonWare\\bdConnection\\bdWindow\\bdReliableReceiveWindow.cpp
 822E5EC8	string	bdConnection/windows
+822E5EE0	string	info/
 822E5EE8	string	SACK chunk didn't fit in packet
 822E5F08	string	bdReliableReceiveWindow::getDataToSend
 822E5F30	string	D:\\t6\\code\\DemonWare\\bdConnection\\bdWindow\\bdReliableReceiveWindow.cpp
@@ -63251,9 +63254,11 @@ va	type	value
 822E6868	string	D:\\t6\\code\\DemonWare\\bdConnection\\bdPacket\\bdCookie.cpp
 822E68A0	string	bdConnection/packet
 822E68B4	string	warn/
+822E68C0	string	Invalid cookie echo.
 822E68D8	string	bdCookieEchoChunk::deserialize
 822E68F8	string	D:\\t6\\code\\DemonWare\\bdConnection\\bdPacket\\bdCookieEchoChunk.cpp
 822E693C	string	bdConnection/packet
+822E6950	string	warn/
 822E69D0	string	gap ack: %hu-%hu
 822E69E4	string	bdSAckChunk::deserialize
 822E6A00	string	D:\\t6\\code\\DemonWare\\bdConnection\\bdPacket\\bdSAckChunk.cpp
@@ -63372,6 +63377,7 @@ va	type	value
 822E7784	string	bdHashTiger192::hash
 822E779C	string	D:\\t6\\code\\DemonWare\\bdCore\\bdCrypto\\bdHashTiger192.cpp
 822E77D4	string	hashtiger192
+822E77E4	string	warn/
 822E77EC	string	tiger
 822E77F4	string	Unable to create tiger hash of less than 24 bytes in length!.
 822E7834	string	bdHashTiger192::hash

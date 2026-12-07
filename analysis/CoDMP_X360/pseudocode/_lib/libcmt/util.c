@@ -23,6 +23,21 @@ short _get_exp(undefined8 param_1)
 }
 
 
+// 82D0DE68  _add_exp  (line unknown)
+
+undefined8 _add_exp(undefined8 param_1,undefined8 param_2,short param_3)
+
+{
+  ushort uStack00000010;
+  undefined8 local_10;
+  
+  uStack00000010 = (ushort)((ulonglong)param_1 >> 0x30);
+  local_10 = CONCAT26(((uStack00000010 >> 4 & 0x7ff) + param_3) * 0x10 | uStack00000010 & 0x800f,
+                      (int6)param_1);
+  return local_10;
+}
+
+
 // 82D0DEA0  _sptype  (line unknown)
 
 undefined8 _sptype(ulonglong param_1)

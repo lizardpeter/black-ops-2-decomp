@@ -23,31 +23,197 @@ void _CM_CalcTraceExtents__YAXPAUTraceExtents___Z(int param_1)
 
 
 // 8282FFD8  ?intersect_extents_aabb@@YAHPBUTraceExtents@@ABTvec3_t@@1M@Z  (line unknown)
+// global uRam8484a1bc 8484a1bc HighGlobal uint (4)
+// global uRam8484a1b8 8484a1b8 HighGlobal uint (4)
+// global uRam8484a1b4 8484a1b4 HighGlobal uint (4)
+// global _g_keepXYZ 8484a1b0 HighGlobal uint (4)
+// global _g_NANW 8484a000 HighGlobal undefined4 (4)
+// global uRam8484a004 8484a004 HighGlobal undefined4 (4)
+// global uRam8484a008 8484a008 HighGlobal undefined4 (4)
+// global uRam8484a00c 8484a00c HighGlobal undefined4 (4)
+// global _g_swizzleYZXW 8484a0e0 HighGlobal undefined4 (4)
+// global uRam8484a0e4 8484a0e4 HighGlobal undefined4 (4)
+// global uRam8484a0e8 8484a0e8 HighGlobal undefined4 (4)
+// global uRam8484a0ec 8484a0ec HighGlobal undefined4 (4)
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* WARNING: Restarted to delay deadcode elimination for space: stack */
 
-void _intersect_extents_aabb__YAHPBUTraceExtents__ABTvec3_t__1M_Z
-               (double param_1,undefined4 param_2,int param_3,undefined4 param_4)
+undefined8
+_intersect_extents_aabb__YAHPBUTraceExtents__ABTvec3_t__1M_Z
+          (double param_1,uint param_2,int param_3,uint param_4)
 
 {
-  undefined1 in_vs32 [16];
-  undefined1 in_vs40 [16];
-  undefined4 uStack00000014;
+  undefined1 auVar1 [16];
+  undefined1 auVar2 [16];
+  undefined1 auVar3 [16];
+  undefined1 auVar4 [16];
+  undefined1 auVar5 [16];
+  undefined1 auVar6 [16];
+  undefined1 auVar7 [16];
+  undefined1 auVar8 [16];
+  undefined1 auVar9 [16];
+  undefined1 auVar10 [16];
+  undefined1 auVar11 [16];
+  undefined1 auVar12 [16];
+  ulonglong uVar13;
+  undefined1 auVar14 [16];
+  undefined1 auVar15 [16];
+  undefined1 auVar16 [16];
+  undefined1 auVar17 [16];
+  uint uVar18;
+  uint uVar19;
+  uint uVar20;
+  uint uVar21;
+  undefined1 auVar22 [16];
+  uint uStack00000014;
   int iStack0000001c;
-  undefined4 uStack00000024;
+  uint uStack00000024;
   float fStack0000002c;
+  undefined1 local_910 [16];
+  uint local_790;
+  uint uStack_78c;
+  uint uStack_788;
+  uint uStack_784;
+  uint local_780;
+  uint uStack_77c;
+  uint uStack_778;
+  uint uStack_774;
+  uint uStack_6e8;
+  uint uStack_6e4;
+  undefined1 local_680 [16];
+  uint uStack_1c8;
+  uint uStack_1c4;
   
   fStack0000002c = (float)param_1;
+  uStack00000014 = param_2;
+  iStack0000001c = param_3;
+  uStack00000024 = param_4;
   if (param_3 == 0) {
-    uStack00000014 = param_2;
-    iStack0000001c = param_3;
-    uStack00000024 = param_4;
-                    /* WARNING: Subroutine does not return */
     _XMAssert__YAXPBD0I_Z(0xffffffff8200d9d8,0xffffffff8200d9e0,0x10f5);
   }
-  altv300_21(in_vs32,in_vs40);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  if (uStack00000024 == 0) {
+    _XMAssert__YAXPBD0I_Z(0xffffffff8200d9d8,0xffffffff8200d9e0,0x10f5);
+  }
+  auVar16._0_8_ = 0;
+  auVar16._8_8_ = (ulonglong)uStack00000024 & 0xf;
+  auVar16 = *(undefined1 (*) [16])(uStack00000024 & 0xfffffff0) << auVar16 * (undefined1  [16])0x8;
+  local_790 = auVar16._0_4_;
+  uStack_78c = auVar16._4_4_;
+  uStack_788 = auVar16._8_4_;
+  uStack_784 = auVar16._12_4_;
+  auVar22._0_8_ = 0;
+  auVar22._8_8_ = (ulonglong)uStack00000024 + 0x10 & 0xf;
+  auVar16 = *(undefined1 (*) [16])((uint)((ulonglong)uStack00000024 + 0x10) & 0xfffffff0) >>
+            ((undefined1  [16])0x10 - auVar22) * (undefined1  [16])0x8;
+  local_780 = auVar16._0_4_;
+  uStack_77c = auVar16._4_4_;
+  uStack_778 = auVar16._8_4_;
+  uStack_774 = auVar16._12_4_;
+  uVar21 = (uStack_784 | uStack_774) & uRam8484a1bc;
+  uVar20 = (uStack_788 | uStack_778) & uRam8484a1b8;
+  uVar19 = (uStack_78c | uStack_77c) & uRam8484a1b4;
+  uVar18 = (local_790 | local_780) & _g_keepXYZ;
+  auVar17 = vectorSubtractFloatingPoint
+                      (*(undefined1 (*) [16])(uStack00000014 + 0x10 & 0xfffffff0),
+                       *(undefined1 (*) [16])(uStack00000014 & 0xfffffff0));
+  uStack_6e8 = auVar17._8_4_;
+  uStack_6e4 = auVar17._12_4_;
+  auVar16 = (local_680 << ZEXT816(0) * (undefined1  [16])0x8) >> ZEXT116(0x60);
+  auVar16 = vectorMultiplyAddFloatingPoint
+                      (auVar17,auVar16 & (undefined1  [16])0xffffffff | auVar16 << 0x20 |
+                               (auVar16 & (undefined1  [16])0xffffffff) << 0x40 | auVar16 << 0x60,
+                       *(undefined1 (*) [16])(uStack00000014 & 0xfffffff0));
+  auVar22 = vectorMaximumFloatingPoint(auVar16,*(undefined1 (*) [16])(uStack00000014 & 0xfffffff0));
+  auVar16 = vectorMinimumFloatingPoint(auVar16,*(undefined1 (*) [16])(uStack00000014 & 0xfffffff0));
+  auVar22 = vectorSubtractFloatingPoint(local_910,auVar22);
+  auVar14._0_4_ = uVar18;
+  auVar14._4_4_ = uVar19;
+  auVar14._8_4_ = uVar20;
+  auVar14._12_4_ = uVar21;
+  auVar16 = vectorSubtractFloatingPoint(auVar16,auVar14);
+  auVar16 = vectorMaximumFloatingPoint(auVar16,auVar22);
+  auVar15._0_4_ = _g_NANW;
+  auVar15._4_4_ = uRam8484a004;
+  auVar15._8_4_ = uRam8484a008;
+  auVar15._12_4_ = uRam8484a00c;
+  auVar16 = vectorCompareGreaterThanOrEqualToFloatingPoint(auVar16,auVar15);
+  if ((uint)LZCOUNT((uint)(byte)((auVar16 == ZEXT116(0)) << 1) << 4) >> 5 != 1) {
+    auVar1._0_4_ = uVar18;
+    auVar1._4_4_ = uVar19;
+    auVar1._8_4_ = uVar20;
+    auVar1._12_4_ = uVar21;
+    auVar16 = vectorAddFloatingPoint(auVar1,local_910);
+    auVar3._0_8_ = 0x3f0000003f000000;
+    auVar3._8_4_ = 0x3f000000;
+    auVar3._12_4_ = 0x3f000000;
+    auVar22 = vectorMultiplyFloatingPoint(auVar16,auVar3);
+    auVar2._0_4_ = uVar18;
+    auVar2._4_4_ = uVar19;
+    auVar2._8_4_ = uVar20;
+    auVar2._12_4_ = uVar21;
+    auVar16 = vectorSubtractFloatingPoint(auVar2,local_910);
+    auVar4._0_8_ = 0x3f0000003f000000;
+    auVar4._8_4_ = 0x3f000000;
+    auVar4._12_4_ = 0x3f000000;
+    auVar14 = vectorMultiplyFloatingPoint(auVar16,auVar4);
+    auVar16 = vectorSubtractFloatingPoint
+                        (*(undefined1 (*) [16])(uStack00000014 & 0xfffffff0),auVar22);
+    uStack_6e4 = uStack_6e4 & 0x7fffffff;
+    uStack_6e8 = uStack_6e8 & 0x7fffffff;
+    auVar6._0_4_ = _g_swizzleYZXW;
+    auVar6._4_4_ = uRam8484a0e4;
+    auVar6._8_4_ = uRam8484a0e8;
+    auVar6._12_4_ = uRam8484a0ec;
+    auVar22 = vectorPermute(auVar16,auVar16,auVar6);
+    auVar15 = vectorMultiplyFloatingPoint(auVar22,auVar17);
+    auVar7._0_4_ = _g_swizzleYZXW;
+    auVar7._4_4_ = uRam8484a0e4;
+    auVar7._8_4_ = uRam8484a0e8;
+    auVar7._12_4_ = uRam8484a0ec;
+    auVar22 = vectorPermute(auVar17,auVar17,auVar7);
+    auVar16 = vectorMultiplyFloatingPoint(auVar16,auVar22);
+    auVar15 = vectorSubtractFloatingPoint(auVar16,auVar15);
+    uStack_1c8 = auVar15._8_4_;
+    uStack_1c4 = auVar15._12_4_;
+    auVar8._0_4_ = _g_swizzleYZXW;
+    auVar8._4_4_ = uRam8484a0e4;
+    auVar8._8_4_ = uRam8484a0e8;
+    auVar8._12_4_ = uRam8484a0ec;
+    auVar16 = vectorPermute(auVar14,auVar14,auVar8);
+    uVar13 = auVar17._0_8_;
+    auVar9._0_8_ = uVar13 & 0x7fffffff7fffffff;
+    auVar9._8_4_ = uStack_6e8;
+    auVar9._12_4_ = uStack_6e4;
+    auVar16 = vectorMultiplyFloatingPoint(auVar16,auVar9);
+    auVar12._0_4_ = _g_swizzleYZXW;
+    auVar12._4_4_ = uRam8484a0e4;
+    auVar12._8_4_ = uRam8484a0e8;
+    auVar12._12_4_ = uRam8484a0ec;
+    auVar11._0_8_ = uVar13 & 0x7fffffff7fffffff;
+    auVar11._8_4_ = uStack_6e8;
+    auVar11._12_4_ = uStack_6e4;
+    auVar10._0_8_ = uVar13 & 0x7fffffff7fffffff;
+    auVar10._8_4_ = uStack_6e8;
+    auVar10._12_4_ = uStack_6e4;
+    auVar22 = vectorPermute(auVar10,auVar11,auVar12);
+    auVar22 = vectorMultiplyFloatingPoint(auVar14,auVar22);
+    auVar16 = vectorAddFloatingPoint(auVar22,auVar16);
+    auVar5._0_8_ = auVar15._0_8_ & 0x7fffffff7fffffff;
+    auVar5._8_4_ = uStack_1c8 & 0x7fffffff;
+    auVar5._12_4_ = uStack_1c4 & 0x7fffffff;
+    auVar16 = vectorSubtractFloatingPoint(auVar16,auVar5);
+    auVar17._0_4_ = _g_NANW;
+    auVar17._4_4_ = uRam8484a004;
+    auVar17._8_4_ = uRam8484a008;
+    auVar17._12_4_ = uRam8484a00c;
+    auVar16 = vectorCompareGreaterThanFloatingPoint(auVar17,auVar16);
+    if ((uint)LZCOUNT((uint)LZCOUNT((uint)(byte)((auVar16 == ZEXT116(0)) << 1) << 4) >> 5) >> 5 != 0
+       ) {
+      return 1;
+    }
+  }
+  return 0;
 }
 
 

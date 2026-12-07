@@ -3,3 +3,35 @@
 ; 82B6FEA0  WaitForSingleObjectEx  (line unknown)
   82B6FEA0  7D8802A6             mfspr r12,LR
   82B6FEA4  48190B91             bl 0x82d00a34
+  82B6FEA8  9421FF70             stwu r1,-0x90(r1)
+  82B6FEAC  7C7E1B78             or r30,r3,r3
+  82B6FEB0  7C9F2378             or r31,r4,r4
+  82B6FEB4  7CBB2B78             or r27,r5,r5
+  82B6FEB8  7DAD6B78             or r13,r13,r13
+  82B6FEBC  7FE4FB78             or r4,r31,r31
+  82B6FEC0  38610050             addi r3,r1,0x50
+  82B6FEC4  48002525             bl 0x82b723e8
+  82B6FEC8  7C7D1B78             or r29,r3,r3
+  82B6FECC  577C063E             rlwinm r28,r27,0x0,0x18,0x1f
+LAB_82b6fed0:
+  82B6FED0  7FA6EB78             or r6,r29,r29
+  82B6FED4  7F85E378             or r5,r28,r28
+  82B6FED8  38800001             li r4,0x1
+  82B6FEDC  7FC3F378             or r3,r30,r30
+  82B6FEE0  481CB8E1             bl 0x82d3b7c0
+  82B6FEE4  7C7F1B79             or. r31,r3,r3
+  82B6FEE8  41800018             blt 0x82b6ff00
+  82B6FEEC  2F1B0000             cmpwi cr6,r27,0x0
+  82B6FEF0  419A001C             beq cr6,0x82b6ff0c
+  82B6FEF4  2F1F0101             cmpwi cr6,r31,0x101
+  82B6FEF8  419AFFD8             beq cr6,0x82b6fed0
+  82B6FEFC  48000010             b 0x82b6ff0c
+LAB_82b6ff00:
+  82B6FF00  7FE3FB78             or r3,r31,r31
+  82B6FF04  48001995             bl 0x82b71898
+  82B6FF08  3BE0FFFF             li r31,-0x1
+LAB_82b6ff0c:
+  82B6FF0C  7DCE7378             or r14,r14,r14
+  82B6FF10  7FE3FB78             or r3,r31,r31
+  82B6FF14  38210090             addi r1,r1,0x90
+  82B6FF18  48190B6C             b 0x82d00a84

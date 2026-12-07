@@ -326,7 +326,7 @@ LAB_82af809c:
   82AF80A4  7D8803A6             mtspr LR,r12
   82AF80A8  4E800020             blr
 
-; 82AF80B0  Flame_Class_Stream_Light_Chunks  (line unknown)
+; 82AF80B0  ?Flame_Class_Stream_Light_Chunks@@YAXPBUflameStream_s@@@Z  (line unknown)
   82AF80B0  7D8802A6             mfspr r12,LR
   82AF80B4  9181FFF8             stw r12,-0x8(r1)
   82AF80B8  9421FF40             stwu r1,-0xc0(r1)
@@ -1153,7 +1153,7 @@ LAB_82af8cf0:
   82AF8CFC  EBE1FFF0             ld r31,-0x10(r1)
   82AF8D00  4E800020             blr
 
-; 82AF8D08  Flame_Class_Stream_Render_Item  (line unknown)
+; 82AF8D08  ?Flame_Class_Stream_Render_Item@@YAXW4LocalClientNum_t@@PBUflameStream_s@@PAUMaterial@@2PATvec3_t@@_N@Z  (line unknown)
   82AF8D08  7D8802A6             mfspr r12,LR
   82AF8D0C  9181FFF8             stw r12,-0x8(r1)
   82AF8D10  9421FE60             stwu r1,-0x1a0(r1)
@@ -1659,7 +1659,7 @@ LAB_82af945c:
   82AF9464  7D8803A6             mtspr LR,r12
   82AF9468  4E800020             blr
 
-; 82AF9470  Flame_Class_Stream_Render_All  (line unknown)
+; 82AF9470  ?Flame_Class_Stream_Render_All@@YAXW4LocalClientNum_t@@@Z  (line unknown)
   82AF9470  7D8802A6             mfspr r12,LR
   82AF9474  9181FFF8             stw r12,-0x8(r1)
   82AF9478  9421FFA0             stwu r1,-0x60(r1)
@@ -1747,6 +1747,48 @@ LAB_82af9594:
   82AF95A8  90C10058             stw r6,0x58(r1)
 LAB_82af95ac:
   82AF95AC  4BE98515             bl 0x82991ac0
+  82AF95B0  3CA084BC             lis r5,-0x7b44
+  82AF95B4  8085DE0C             lwz r4,-0x21f4(r5)
+  82AF95B8  90810050             stw r4,0x50(r1)
+  82AF95BC  80610050             lwz r3,0x50(r1)
+  82AF95C0  2B030000             cmplwi cr6,r3,0x0
+  82AF95C4  419A002C             beq cr6,0x82af95f0
+  82AF95C8  81610050             lwz r11,0x50(r1)
+  82AF95CC  808B0074             lwz r4,0x74(r11)
+  82AF95D0  80610084             lwz r3,0x84(r1)
+  82AF95D4  4800AFB5             bl 0x82b04588
+  82AF95D8  546A063E             rlwinm r10,r3,0x0,0x18,0x1f
+  82AF95DC  2F0A0000             cmpwi cr6,r10,0x0
+  82AF95E0  409A0010             bne cr6,0x82af95f0
+  82AF95E4  4BE9859D             bl 0x82991b80
+  82AF95E8  48554969             bl 0x8304df50
+  82AF95EC  4800004C             b 0x82af9638
+LAB_82af95f0:
+  82AF95F0  81210050             lwz r9,0x50(r1)
+  82AF95F4  2B090000             cmplwi cr6,r9,0x0
+  82AF95F8  419A0038             beq cr6,0x82af9630
+  82AF95FC  81010050             lwz r8,0x50(r1)
+  82AF9600  80E80064             lwz r7,0x64(r8)
+  82AF9604  C00700BC             lfs f0,0xbc(r7)
+  82AF9608  3CC08200             lis r6,-0x7e00
+  82AF960C  C1A61E20             lfs f13,0x1e20(r6)
+  82AF9610  FF006800             fcmpu cr6,f0,f13
+  82AF9614  4099000C             ble cr6,0x82af9620
+  82AF9618  80610050             lwz r3,0x50(r1)
+  82AF961C  4BFFEA95             bl 0x82af80b0
+LAB_82af9620:
+  82AF9620  80A10050             lwz r5,0x50(r1)
+  82AF9624  8085004C             lwz r4,0x4c(r5)
+  82AF9628  90810050             stw r4,0x50(r1)
+  82AF962C  4BFFFFC4             b 0x82af95f0
+LAB_82af9630:
+  82AF9630  4BE98551             bl 0x82991b80
+  82AF9634  4855491D             bl 0x8304df50
+LAB_82af9638:
+  82AF9638  38210070             addi r1,r1,0x70
+  82AF963C  8181FFF8             lwz r12,-0x8(r1)
+  82AF9640  7D8803A6             mtspr LR,r12
+  82AF9644  4E800020             blr
 
 ; 8344D9F0  ??__EPHYS_ZERO_VEC@@YAXXZ  (line unknown)
   8344D9F0  3D608200             lis r11,-0x7e00

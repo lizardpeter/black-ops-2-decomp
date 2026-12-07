@@ -17,12 +17,36 @@ void _Demo_InitFileHandlerSystem__YAXXZ(void)
 
 
 // 828FC688  ?Demo_AllocateMemoryFromStreamBuffer@@YAXH@Z  (line unknown)
+// global demo_usefilesystem 84226320 HighGlobal dvar_t * (4)
+// global DAT_84ceb588 84ceb588 HighGlobal int (4)
+// global DAT_84ceb58c register:000000f4 HighGlobal undefined4 (4)
+// global DAT_84ceb590 84ceb590 HighGlobal undefined4 (4)
 
 void _Demo_AllocateMemoryFromStreamBuffer__YAXH_Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  undefined8 in_r0;
+  undefined8 uVar1;
+  char cVar2;
+  
+  uVar1 = __savegprlr_28();
+  cVar2 = _Dvar_GetBool__YA_NPBUdvar_t___Z(demo_usefilesystem);
+  if (cVar2 == '\0') {
+    if ((DAT_84ceb588 != 0) &&
+       (cVar2 = Assert_MyHandler(0xffffffff8215146c,0x58,0,0xffffffff82151450,0xffffffff8225c6da),
+       cVar2 == '\0')) {
+      trapWord(0x1f,in_r0,0x16);
+    }
+    _PMem_BeginAlloc__YAXPBDIW4EMemTrack___Z(0xffffffff82151440,0,0xc);
+    DAT_84ceb588 = __PMem_AllocNamed__YAPAXIIIIPBDW4EMemTrack__0H_Z
+                             (uVar1,0x10,4,0,0xffffffff82151440,0xc,0xffffffff8215146c,0x5c);
+    _PMem_EndAlloc__YAXPBDI_Z(0xffffffff82151440,0);
+    XMemSet(DAT_84ceb588,0,uVar1);
+    DAT_84ceb58c = (undefined4)uVar1;
+    DAT_84ceb590 = 0;
+  }
+  __restgprlr_28();
+  return;
 }
 
 
@@ -77,13 +101,10 @@ undefined4 _Demo_GetCurrentAllocatedFileSize__YAHXZ(void)
 }
 
 
-// 828FC870  Demo_GetStreamAllocatedBuffer  (line unknown)
-// global DAT_84ceb588 84ceb588 HighGlobal char * (4)
+// 828FC870  ?Demo_GetStreamAllocatedBuffer@@YAPADXZ  (line unknown)
+// global DAT_84ceb588 84ceb588 HighGlobal undefined4 (4)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* char * __cdecl Demo_GetStreamAllocatedBuffer(void) */
-
-char * Demo_GetStreamAllocatedBuffer(void)
+undefined4 _Demo_GetStreamAllocatedBuffer__YAPADXZ(void)
 
 {
   return DAT_84ceb588;
@@ -124,44 +145,134 @@ void _Demo_GetDemoPath__YAXPAD_Z(undefined8 param_1)
 
 
 // 828FC920  ?Demo_OpenFileWrite@@YAPAXPBD0_N@Z  (line unknown)
+// global demo_usefilesystem 84226320 HighGlobal dvar_t * (4)
 
-void _Demo_OpenFileWrite__YAPAXPBD0_N_Z(void)
+void _Demo_OpenFileWrite__YAPAXPBD0_N_Z(undefined8 param_1,undefined8 param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined8 uVar1;
+  char cVar3;
+  LPCSTR lpFileName;
+  HANDLE pvVar2;
+  
+  uVar1 = __savegprlr_29();
+  cVar3 = _Dvar_GetBool__YA_NPBUdvar_t___Z(demo_usefilesystem);
+  if (cVar3 == '\0') {
+    __restgprlr_29(1);
+    return;
+  }
+  Sys_Mkdir((char *)param_2);
+  lpFileName = (LPCSTR)_va__YAPADPBDZZ(0xffffffff82010564,param_2,uVar1);
+  pvVar2 = CreateFileA(lpFileName,0x40000000,0,(LPSECURITY_ATTRIBUTES)0x0,2,0,(HANDLE)0x0);
+  if (pvVar2 == (HANDLE)0xffffffff) {
+    if ((param_3 & 0xff) == 0) {
+      _Com_PrintError__YAXHPBDZZ(0,0xffffffff821514d0);
+    }
+    pvVar2 = (HANDLE)0x0;
+  }
+  __restgprlr_29(pvVar2);
+  return;
 }
 
 
-// 828FC9C8  Demo_OpenFileRead  (line unknown)
+// 828FC9C8  ?Demo_OpenFileRead@@YAPAXPBD0_N@Z  (line unknown)
+// global demo_usefilesystem 84226320 HighGlobal dvar_t * (4)
+// global DAT_84ceb588 84ceb588 HighGlobal int (4)
 
-/* void * __cdecl Demo_OpenFileRead(char const *,char const *,bool) */
-
-void * Demo_OpenFileRead(char *param_1,char *param_2,bool param_3)
+void _Demo_OpenFileRead__YAPAXPBD0_N_Z(undefined8 param_1,undefined8 param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29(param_1,param_2,param_3);
+  undefined8 in_r0;
+  undefined8 uVar1;
+  char cVar3;
+  HANDLE pvVar2;
+  CHAR aCStack_120 [288];
+  
+  uVar1 = __savegprlr_29();
+  cVar3 = _Dvar_GetBool__YA_NPBUdvar_t___Z(demo_usefilesystem);
+  if (cVar3 == '\0') {
+    if ((DAT_84ceb588 == 0) &&
+       (cVar3 = Assert_MyHandler(0xffffffff8215146c,0x14e,0,0xffffffff82151490,0xffffffff8225c6da),
+       cVar3 == '\0')) {
+      trapWord(0x1f,in_r0,0x16);
+    }
+    __restgprlr_29(1);
+    return;
+  }
+  _FS_BuildOSPath__YAXPBD00QAD_Z(param_2,0xffffffff8225c6da,uVar1,aCStack_120);
+  pvVar2 = CreateFileA(aCStack_120,0x80000000,0,(LPSECURITY_ATTRIBUTES)0x0,3,0,(HANDLE)0x0);
+  if (pvVar2 == (HANDLE)0xffffffff) {
+    if ((param_3 & 0xff) == 0) {
+      _Com_PrintError__YAXHPBDZZ(0,0xffffffff8209bc80);
+    }
+    pvVar2 = (HANDLE)0x0;
+  }
+  __restgprlr_29(pvVar2);
+  return;
 }
 
 
 // 828FCAB0  ?Demo_Write@@YAHPBXHPAX@Z  (line unknown)
+// global demo_usefilesystem 84226320 HighGlobal dvar_t * (4)
+// global DAT_84ceb588 84ceb588 HighGlobal uint (4)
+// global DAT_84ceb590 84ceb590 HighGlobal uint (4)
 
-void _Demo_Write__YAHPBXHPAX_Z(void)
+void _Demo_Write__YAHPBXHPAX_Z(undefined8 param_1,undefined8 param_2,HANDLE param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined8 uVar1;
+  char cVar2;
+  DWORD local_30 [12];
+  
+  uVar1 = __savegprlr_29();
+  local_30[0] = 0;
+  cVar2 = _Dvar_GetBool__YA_NPBUdvar_t___Z(demo_usefilesystem);
+  if (cVar2 != '\0') {
+    WriteFile(param_3,(LPCVOID)uVar1,(DWORD)param_2,local_30,(LPOVERLAPPED)0x0);
+    __restgprlr_29(local_30[0]);
+    return;
+  }
+  cVar2 = _Demo_IsRecording__YA_NXZ();
+  if (cVar2 != '\0') {
+    _Demo_SaveToStreamBuffer__YAXPBXH_Z(uVar1,param_2);
+    __restgprlr_29(param_2);
+    return;
+  }
+  if ((ulonglong)DAT_84ceb588 != 0) {
+    XMemCpy((ulonglong)DAT_84ceb590 + (ulonglong)DAT_84ceb588,uVar1,param_2);
+    DAT_84ceb590 = DAT_84ceb590 + (DWORD)param_2;
+    __restgprlr_29(param_2);
+    return;
+  }
+  __restgprlr_29(0);
+  return;
 }
 
 
 // 828FCB80  ?Demo_Read@@YAHPAXH0@Z  (line unknown)
+// global demo_usefilesystem 84226320 HighGlobal dvar_t * (4)
+// global DAT_84ceb590 84ceb590 HighGlobal uint (4)
+// global DAT_84ceb588 84ceb588 HighGlobal uint (4)
 
-void _Demo_Read__YAHPAXH0_Z(void)
+void _Demo_Read__YAHPAXH0_Z(undefined8 param_1,undefined8 param_2,HANDLE param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined8 uVar1;
+  char cVar2;
+  DWORD local_30 [12];
+  
+  uVar1 = __savegprlr_29();
+  local_30[0] = 0;
+  cVar2 = _Dvar_GetBool__YA_NPBUdvar_t___Z(demo_usefilesystem);
+  if (cVar2 == '\0') {
+    XMemCpy(uVar1,(ulonglong)DAT_84ceb590 + (ulonglong)DAT_84ceb588);
+    DAT_84ceb590 = DAT_84ceb590 + (DWORD)param_2;
+    __restgprlr_29(param_2);
+    return;
+  }
+  ReadFile(param_3,(LPVOID)uVar1,(DWORD)param_2,local_30,(LPOVERLAPPED)0x0);
+  __restgprlr_29(local_30[0]);
+  return;
 }
 
 
@@ -184,14 +295,49 @@ void _Demo_CloseFile__YAXPAX_Z(undefined8 param_1)
 }
 
 
-// 828FCC80  Demo_SeekFile  (line unknown)
+// 828FCC80  ?Demo_SeekFile@@YAHPAXJH@Z  (line unknown)
+// global demo_usefilesystem 84226320 HighGlobal dvar_t * (4)
+// global DAT_84ceb590 register:0000005c HighGlobal int (4)
+// global DAT_84ceb58c 84ceb58c HighGlobal int (4)
 
-/* int __cdecl Demo_SeekFile(void *,long,int) */
-
-int Demo_SeekFile(void *param_1,long param_2,int param_3)
+void _Demo_SeekFile__YAHPAXJH_Z(undefined8 param_1,undefined8 param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29(param_1,param_2,param_3);
+  undefined8 in_r0;
+  void *pvVar2;
+  char cVar4;
+  undefined8 uVar1;
+  int iVar3;
+  
+  pvVar2 = (void *)__savegprlr_29();
+  cVar4 = _Dvar_GetBool__YA_NPBUdvar_t___Z(demo_usefilesystem);
+  iVar3 = (int)param_2;
+  if (cVar4 != '\0') {
+    iVar3 = FS_Seek(pvVar2,iVar3,(int)param_3);
+    __restgprlr_29(iVar3);
+    return;
+  }
+  if ((param_3 & 0xffffffff) == 0) {
+    DAT_84ceb590 = DAT_84ceb590 + iVar3;
+    __restgprlr_29(param_2);
+    return;
+  }
+  if ((param_3 & 0xffffffff) == 1) {
+    DAT_84ceb590 = DAT_84ceb58c + iVar3;
+    __restgprlr_29(param_2);
+    return;
+  }
+  if (2 < (param_3 & 0xffffffff)) {
+    uVar1 = _va__YAPADPBDZZ(0xffffffff8209e19c,param_3);
+    cVar4 = Assert_MyHandler(0xffffffff8215146c,0x224,0,0xffffffff8225c6da,uVar1);
+    if (cVar4 == '\0') {
+      trapWord(0x1f,in_r0,0x16);
+    }
+    __restgprlr_29(0);
+    return;
+  }
+  DAT_84ceb590 = iVar3;
+  __restgprlr_29(param_2);
+  return;
 }
 

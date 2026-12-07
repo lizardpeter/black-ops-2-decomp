@@ -22,11 +22,27 @@ undefined8 _sizeOf_bdTwitterUserAttribute__UAAIXZ(void)
 
 // 82C31450  ?deserialize@bdTwitterUserAttribute@@UAA_NV?$bdReference@VbdByteBuffer@@@@@Z  (line unknown)
 
-void _deserialize_bdTwitterUserAttribute__UAA_NV__bdReference_VbdByteBuffer_____Z(void)
+void _deserialize_bdTwitterUserAttribute__UAA_NV__bdReference_VbdByteBuffer_____Z
+               (undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  longlong lVar1;
+  char cVar2;
+  undefined8 uVar3;
+  
+  lVar1 = __savegprlr_28();
+  memset((void *)(lVar1 + 8),0,0x200);
+  cVar2 = _readUInt32_bdByteBuffer__QAA_NAAI_Z(*(undefined4 *)param_2,lVar1 + 4);
+  if (cVar2 != '\0') {
+    cVar2 = _readString_bdByteBuffer__QAA_NQADI_Z(*(undefined4 *)param_2,lVar1 + 8,0x200);
+    uVar3 = 1;
+    if (cVar2 != '\0') goto LAB_82c314c0;
+  }
+  uVar3 = 0;
+LAB_82c314c0:
+  __1__bdReference_VbdByteBuffer____QAA_XZ(param_2);
+  __restgprlr_28(uVar3);
+  return;
 }
 
 

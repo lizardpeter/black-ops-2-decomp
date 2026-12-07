@@ -134,15 +134,12 @@ void _ProfLoad_Init__YAXXZ(void)
 }
 
 
-// 82841ED8  ProfLoad_Activate  (line unknown)
+// 82841ED8  ?ProfLoad_Activate@@YAXXZ  (line unknown)
 // global DAT_84317060 84317060 HighGlobal char (1)
 // global DAT_84321870 84321870 HighGlobal LARGE_INTEGER (8)
 // global DAT_84321878 84321878 HighGlobal LARGE_INTEGER (8)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* void __cdecl ProfLoad_Activate(void) */
-
-void ProfLoad_Activate(void)
+void _ProfLoad_Activate__YAXXZ(void)
 
 {
   undefined8 in_r0;

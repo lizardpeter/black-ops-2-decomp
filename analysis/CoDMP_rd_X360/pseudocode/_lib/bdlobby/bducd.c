@@ -805,16 +805,24 @@ void _aesEncryptPayload_bdUCD__IAAXPAE00V__bdReference_VbdByteBuffer____I_Z
 
 // 831CDDC8  ?rsaEncryptKeyData@bdUCD@@IAAIPAE0I0@Z  (line unknown)
 
-void _rsaEncryptKeyData_bdUCD__IAAIPAE0I0_Z
-               (undefined4 param_1,int param_2,int param_3,undefined4 param_4,int param_5)
+/* WARNING: Type propagation algorithm not settling */
+
+int _rsaEncryptKeyData_bdUCD__IAAIPAE0I0_Z
+              (uint param_1,int param_2,int param_3,undefined4 param_4,int param_5)
 
 {
-  undefined4 uStack00000014;
+  uint uStack00000014;
   int iStack0000001c;
   int iStack00000024;
   undefined4 uStack0000002c;
   int iStack00000034;
-  undefined1 auStack_3f [63];
+  undefined1 local_50 [4];
+  undefined4 local_4c;
+  undefined1 local_40;
+  undefined1 auStack_3f [23];
+  undefined1 auStack_28 [16];
+  undefined1 auStack_18 [4];
+  int local_14 [5];
   
   uStack00000014 = param_1;
   iStack0000001c = param_2;
@@ -830,8 +838,22 @@ void _rsaEncryptKeyData_bdUCD__IAAIPAE0I0_Z
   _bdHandleAssert__YAX_NQBD11I1ZZ
             (iStack00000034 != 0,0xffffffff822838dc,0xffffffff822838ac,0xffffffff82283890,0x183,
              0xffffffff8228385c);
-                    /* WARNING: Subroutine does not return */
+  local_40 = 0;
   memset(auStack_3f,0,0x28);
+  _bdMemcpy__YAPAXQAXQBXI_Z(&local_40,iStack0000001c,0x18);
+  _bdMemcpy__YAPAXQAXQBXI_Z(auStack_28,iStack00000024,0x10);
+  local_50[0] = (undefined1)uStack0000002c;
+  _bdMemcpy__YAPAXQAXQBXI_Z(auStack_18,local_50,1);
+  local_4c = 0x80;
+  _bdMemset__YAPAXQAXHI_Z(iStack00000034,0,0x80);
+  local_14[0] = 0x80;
+  local_14[1] = 0x29;
+  _encrypt_bdRSAKey__QAA_NPBEABKPAEAAK_Z
+            ((ulonglong)uStack00000014 + 4,&local_40,local_14 + 1,iStack00000034,local_14);
+  _bdHandleAssert__YAX_NQBD11I1ZZ
+            (local_14[0] == 0x80,0xffffffff82283954,0xffffffff82283924,0xffffffff82283908,0x191,
+             0xffffffff822838ec);
+  return local_14[0];
 }
 
 

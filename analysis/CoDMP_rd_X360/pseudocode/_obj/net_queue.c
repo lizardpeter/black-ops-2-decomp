@@ -338,13 +338,15 @@ int _PacketQueueBlock_Peek__YAPAUPacketQueueEntry__PAUPacketQueueBlock___Z(int p
 
 /* WARNING: Removing unreachable block (ram,0x8287e4e8) */
 
-void _NET_DequeuePacket__YA_NPAUPacketQueue__PAIPAW4netsrc_t__PAUnetadr_t__HPAHPAX_Z
-               (int param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
-               undefined4 param_5,undefined4 param_6,undefined4 param_7)
+undefined1
+_NET_DequeuePacket__YA_NPAUPacketQueue__PAIPAW4netsrc_t__PAUnetadr_t__HPAHPAX_Z
+          (int param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,undefined4 param_5,
+          undefined4 param_6,undefined4 param_7)
 
 {
   undefined8 in_r0;
   char cVar1;
+  undefined1 uVar2;
   int iStack00000014;
   undefined4 uStack0000001c;
   undefined4 uStack00000024;
@@ -366,8 +368,15 @@ void _NET_DequeuePacket__YA_NPAUPacketQueue__PAIPAW4netsrc_t__PAUnetadr_t__HPAHP
     trapWord(0x1f,in_r0,0x16);
   }
   PIXBeginNamedEvent_Copy_NoVarArgs(0xffffffffffffffff,0xffffffff820ad350);
-                    /* WARNING: Subroutine does not return */
   _PROFC_BeginEntry__YAXXZ();
+  _Sys_EnterCriticalSection__YAXW4CriticalSection___Z(0x3b);
+  uVar2 = _PacketQueue_Dequeue__YA_NPAUPacketQueue__PAIPAW4netsrc_t__PAUnetadr_t__HPAHPAX_Z
+                    (iStack00000014,uStack0000001c,uStack00000024,uStack0000002c,uStack00000034,
+                     uStack0000003c,uStack00000044);
+  _Sys_LeaveCriticalSection__YAXW4CriticalSection___Z(0x3b);
+  _PROFC_EndEntry__YAXXZ();
+  PIXEndNamedEvent();
+  return uVar2;
 }
 
 
@@ -432,13 +441,14 @@ _PacketQueue_Dequeue__YA_NPAUPacketQueue__PAIPAW4netsrc_t__PAUnetadr_t__HPAHPAX_
 
 /* WARNING: Removing unreachable block (ram,0x8287e744) */
 
-void _NET_EnqueuePacket__YA_NPAUPacketQueue__IW4netsrc_t__PBUnetadr_t__HPBX_Z
+bool _NET_EnqueuePacket__YA_NPAUPacketQueue__IW4netsrc_t__PBUnetadr_t__HPBX_Z
                (int param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
                undefined4 param_5,undefined4 param_6)
 
 {
   undefined8 in_r0;
-  char cVar1;
+  char cVar2;
+  int iVar1;
   int iStack00000014;
   undefined4 uStack0000001c;
   undefined4 uStack00000024;
@@ -453,13 +463,20 @@ void _NET_EnqueuePacket__YA_NPAUPacketQueue__IW4netsrc_t__PBUnetadr_t__HPBX_Z
   uStack00000034 = param_5;
   uStack0000003c = param_6;
   if ((param_1 == 0) &&
-     (cVar1 = Assert_MyHandler(0xffffffff820ad1e8,0x1e8,0,0xffffffff820ad234,0xffffffff8200143a),
-     cVar1 == '\0')) {
+     (cVar2 = Assert_MyHandler(0xffffffff820ad1e8,0x1e8,0,0xffffffff820ad234,0xffffffff8200143a),
+     cVar2 == '\0')) {
     trapWord(0x1f,in_r0,0x16);
   }
   PIXBeginNamedEvent_Copy_NoVarArgs(0xffffffffffffffff,0xffffffff820ad3a8);
-                    /* WARNING: Subroutine does not return */
   _PROFC_BeginEntry__YAXXZ();
+  _Sys_EnterCriticalSection__YAXW4CriticalSection___Z(0x3b);
+  iVar1 = _PacketQueue_Enqueue__YAPAUPacketQueueEntry__PAUPacketQueue__IW4netsrc_t__PBUnetadr_t__HPBX_Z
+                    (iStack00000014,uStack0000001c,uStack00000024,uStack0000002c,uStack00000034,
+                     uStack0000003c);
+  _Sys_LeaveCriticalSection__YAXW4CriticalSection___Z(0x3b);
+  _PROFC_EndEntry__YAXXZ();
+  PIXEndNamedEvent();
+  return iVar1 != 0;
 }
 
 
@@ -944,12 +961,9 @@ void _PacketQueue_PrintInfo__YAXPAUPacketQueue___Z(int param_1)
 }
 
 
-// 8287F550  NET_UpdateEmulationDvars  (line unknown)
+// 8287F550  ?NET_UpdateEmulationDvars@@YAXXZ  (line unknown)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* void __cdecl NET_UpdateEmulationDvars(void) */
-
-void NET_UpdateEmulationDvars(void)
+void _NET_UpdateEmulationDvars__YAXXZ(void)
 
 {
   return;

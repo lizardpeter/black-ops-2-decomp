@@ -17,7 +17,7 @@
   82BB56CC  60848000             ori r4,r4,0x8000
   82BB56D0  4BB220B0             b 0x826d7780
 
-; 82BB56D8  mallocAligned  (line unknown)
+; 82BB56D8  ?mallocAligned@xWMA@@YAPAXIJ@Z  (line unknown)
   82BB56D8  7D8802A6             mfspr r12,LR
   82BB56DC  9181FFF8             stw r12,-0x8(r1)
   82BB56E0  FBE1FFF0             std r31,-0x10(r1)

@@ -2,10 +2,54 @@
 
 // 822A79D0  cbc_start  (line unknown)
 
-void cbc_start(void)
+void cbc_start(undefined8 param_1,ulonglong param_2,ulonglong param_3,undefined8 param_4,
+              undefined8 param_5,ulonglong param_6)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_24();
+  int iVar2;
+  FILE *pFVar3;
+  undefined8 uVar1;
+  int *piVar4;
+  int iVar5;
+  int iVar6;
+  
+  iVar2 = __savegprlr_24();
+  if ((param_2 & 0xffffffff) == 0) {
+    pFVar3 = __iob_func();
+    fprintf(pFVar3 + 2,"LTC_ARGCHK \'%s\' failure on line %d of file %s\n",0xffffffff8225b358,0x23,
+            0xffffffff8225b590);
+  }
+  if ((param_3 & 0xffffffff) == 0) {
+    pFVar3 = __iob_func();
+    fprintf(pFVar3 + 2,"LTC_ARGCHK \'%s\' failure on line %d of file %s\n",0xffffffff8225aecc,0x24,
+            0xffffffff8225b590);
+  }
+  if ((param_6 & 0xffffffff) == 0) {
+    pFVar3 = __iob_func();
+    fprintf(pFVar3 + 2,"LTC_ARGCHK \'%s\' failure on line %d of file %s\n",0xffffffff8225b5cc,0x25,
+            0xffffffff8225b590);
+  }
+  if (((-1 < iVar2) && (iVar2 < 0x20)) &&
+     (iVar6 = iVar2 * 0x60, *(int *)(&cipher_descriptor + iVar6) != 0)) {
+    uVar1 = (**(code **)(&DAT_853b86d8 + iVar6))(param_3,param_4,param_5,param_6 + 0x88);
+    if ((int)uVar1 == 0) {
+      iVar5 = 0;
+      iVar6 = *(int *)(&DAT_853b86d0 + iVar6);
+      piVar4 = (int *)param_6;
+      *piVar4 = iVar2;
+      piVar4[1] = iVar6;
+      if (0 < iVar6) {
+        do {
+          *(undefined1 *)((int)piVar4 + iVar5 + 8) = *(undefined1 *)(iVar5 + (int)param_2);
+          iVar5 = iVar5 + 1;
+        } while (iVar5 < piVar4[1]);
+      }
+      uVar1 = 0;
+    }
+    __restgprlr_24(uVar1);
+    return;
+  }
+  __restgprlr_24(10);
+  return;
 }
 

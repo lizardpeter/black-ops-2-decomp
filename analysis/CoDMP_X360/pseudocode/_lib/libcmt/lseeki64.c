@@ -33,3 +33,58 @@ longlong _lseeki64_nolock(int _FileHandle,longlong _Offset,int _Origin)
   return local_20;
 }
 
+
+// 82D19CC0  _lseeki64  (line unknown)
+// global _nhandle 853b9f24 HighGlobal uint (4)
+
+longlong _lseeki64(int _FileHandle,longlong _Offset,int _Origin)
+
+{
+  int iVar1;
+  uint _Filehandle;
+  ulong *puVar3;
+  int *piVar4;
+  longlong lVar2;
+  uint uStack00000014;
+  longlong local_50;
+  
+  _Filehandle = __savegprlr_24(_FileHandle);
+  uStack00000014 = _Filehandle;
+  if (_Filehandle == 0xfffffffe) {
+    puVar3 = __doserrno();
+    *puVar3 = 0;
+    piVar4 = _errno();
+    local_50 = -1;
+    *piVar4 = 9;
+  }
+  else {
+    if ((-1 < (int)_Filehandle) && (_Filehandle < _nhandle)) {
+      iVar1 = (_Filehandle & 0x1f) * 0x48;
+      if ((*(byte *)((&__pioinfo)[(int)_Filehandle >> 5] + iVar1 + 4) & 1) != 0) {
+        __lock_fhandle(_Filehandle);
+        if ((*(byte *)((&__pioinfo)[(int)_Filehandle >> 5] + iVar1 + 4) & 1) == 0) {
+          piVar4 = _errno();
+          *piVar4 = 9;
+          puVar3 = __doserrno();
+          *puVar3 = 0;
+          local_50 = -1;
+        }
+        else {
+          local_50 = _lseeki64_nolock(_Filehandle,_Offset,_Origin);
+        }
+        FUN_82d19e08();
+        goto LAB_82d19de0;
+      }
+    }
+    puVar3 = __doserrno();
+    *puVar3 = 0;
+    piVar4 = _errno();
+    *piVar4 = 9;
+    _invalid_parameter_noinfo();
+    local_50 = -1;
+  }
+LAB_82d19de0:
+  lVar2 = __restgprlr_24(local_50);
+  return lVar2;
+}
+

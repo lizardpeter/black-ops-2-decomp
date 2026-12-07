@@ -21,19 +21,9 @@ typedef unsigned short    word;
 typedef ulonglong __uint64;
 
 typedef unsigned short    wchar16;
-typedef struct hks hks, *Phks;
-
-struct hks { /* PlaceHolder Class Structure */
-};
-
 typedef struct type_info type_info, *Ptype_info;
 
 struct type_info { /* PlaceHolder Class Structure */
-};
-
-typedef struct OAPIPELINE OAPIPELINE, *POAPIPELINE;
-
-struct OAPIPELINE { /* PlaceHolder Class Structure */
 };
 
 typedef struct _OVERLAPPED _OVERLAPPED, *P_OVERLAPPED;
@@ -979,19 +969,14 @@ typedef struct cbrushside_t cbrushside_t, *Pcbrushside_t;
 struct cbrushside_t { /* PlaceHolder Structure */
 };
 
-typedef struct GfxSaveScreenParam GfxSaveScreenParam, *PGfxSaveScreenParam;
+typedef struct half half, *Phalf;
 
-struct GfxSaveScreenParam { /* PlaceHolder Structure */
+struct half { /* PlaceHolder Structure */
 };
 
 typedef struct XSurfaceCollisionNode XSurfaceCollisionNode, *PXSurfaceCollisionNode;
 
 struct XSurfaceCollisionNode { /* PlaceHolder Structure */
-};
-
-typedef struct half half, *Phalf;
-
-struct half { /* PlaceHolder Structure */
 };
 
 typedef struct GfxSkyDynamicIntensity GfxSkyDynamicIntensity, *PGfxSkyDynamicIntensity;
@@ -1002,11 +987,6 @@ struct GfxSkyDynamicIntensity { /* PlaceHolder Structure */
 typedef struct FxElemSpawnSound FxElemSpawnSound, *PFxElemSpawnSound;
 
 struct FxElemSpawnSound { /* PlaceHolder Structure */
-};
-
-typedef struct callbackInfo callbackInfo, *PcallbackInfo;
-
-struct callbackInfo { /* PlaceHolder Structure */
 };
 
 typedef struct bdLeagueSubdivisionInfo bdLeagueSubdivisionInfo, *PbdLeagueSubdivisionInfo;
@@ -1052,11 +1032,6 @@ typedef struct XDollBody XDollBody, *PXDollBody;
 struct XDollBody { /* PlaceHolder Structure */
 };
 
-typedef struct NUIP_LUMINANCE_IMAGE_FRAME NUIP_LUMINANCE_IMAGE_FRAME, *PNUIP_LUMINANCE_IMAGE_FRAME;
-
-struct NUIP_LUMINANCE_IMAGE_FRAME { /* PlaceHolder Structure */
-};
-
 typedef struct GfxSurface GfxSurface, *PGfxSurface;
 
 struct GfxSurface { /* PlaceHolder Structure */
@@ -1065,11 +1040,6 @@ struct GfxSurface { /* PlaceHolder Structure */
 typedef struct CPointerList<XAUDIO2::CX2SourceVoice,16,4294967295,0> CPointerList<XAUDIO2::CX2SourceVoice,16,4294967295,0>, *PCPointerList<XAUDIO2::CX2SourceVoice,16,4294967295,0>;
 
 struct CPointerList<XAUDIO2::CX2SourceVoice,16,4294967295,0> { /* PlaceHolder Structure */
-};
-
-typedef struct XAUDIO2_FILTER_PARAMETERS XAUDIO2_FILTER_PARAMETERS, *PXAUDIO2_FILTER_PARAMETERS;
-
-struct XAUDIO2_FILTER_PARAMETERS { /* PlaceHolder Structure */
 };
 
 typedef struct com_devhost_globals com_devhost_globals, *Pcom_devhost_globals;
@@ -1097,19 +1067,14 @@ typedef union FxSpawnDef FxSpawnDef, *PFxSpawnDef;
 union FxSpawnDef {
 };
 
-typedef struct GfxScaledPlacement GfxScaledPlacement, *PGfxScaledPlacement;
-
-struct GfxScaledPlacement { /* PlaceHolder Structure */
-};
-
-typedef struct GfxModelRigidSurface GfxModelRigidSurface, *PGfxModelRigidSurface;
-
-struct GfxModelRigidSurface { /* PlaceHolder Structure */
-};
-
 typedef struct GfxStaticModelLmapVertexInfo GfxStaticModelLmapVertexInfo, *PGfxStaticModelLmapVertexInfo;
 
 struct GfxStaticModelLmapVertexInfo { /* PlaceHolder Structure */
+};
+
+typedef struct GfxScaledPlacement GfxScaledPlacement, *PGfxScaledPlacement;
+
+struct GfxScaledPlacement { /* PlaceHolder Structure */
 };
 
 typedef struct eventAccumulator eventAccumulator, *PeventAccumulator;
@@ -1125,16 +1090,6 @@ struct DynEntityServer { /* PlaceHolder Structure */
 typedef struct bdTwitterUserAttribute bdTwitterUserAttribute, *PbdTwitterUserAttribute;
 
 struct bdTwitterUserAttribute { /* PlaceHolder Structure */
-};
-
-typedef struct FixedSizeAllocator<GlassShard> FixedSizeAllocator<GlassShard>, *PFixedSizeAllocator<GlassShard>;
-
-struct FixedSizeAllocator<GlassShard> { /* PlaceHolder Structure */
-};
-
-typedef struct FxElem FxElem, *PFxElem;
-
-struct FxElem { /* PlaceHolder Structure */
 };
 
 typedef struct GfxExposureVolume GfxExposureVolume, *PGfxExposureVolume;
@@ -1167,11 +1122,6 @@ typedef struct MINIZPNGAllocData MINIZPNGAllocData, *PMINIZPNGAllocData;
 struct MINIZPNGAllocData { /* PlaceHolder Structure */
 };
 
-typedef struct demoDefaultBookmark demoDefaultBookmark, *PdemoDefaultBookmark;
-
-struct demoDefaultBookmark { /* PlaceHolder Structure */
-};
-
 typedef struct GfxShadowGeometry GfxShadowGeometry, *PGfxShadowGeometry;
 
 struct GfxShadowGeometry { /* PlaceHolder Structure */
@@ -1185,29 +1135,14 @@ typedef struct scrAnimPub_t scrAnimPub_t, *PscrAnimPub_t;
 struct scrAnimPub_t { /* PlaceHolder Structure */
 };
 
-typedef struct GlassShard GlassShard, *PGlassShard;
+typedef struct StringTable StringTable, *PStringTable;
 
-struct GlassShard { /* PlaceHolder Structure */
+struct StringTable { /* PlaceHolder Structure */
 };
 
 typedef struct LbColumnDef LbColumnDef, *PLbColumnDef;
 
 struct LbColumnDef { /* PlaceHolder Structure */
-};
-
-typedef struct BulletFireParams BulletFireParams, *PBulletFireParams;
-
-struct BulletFireParams { /* PlaceHolder Structure */
-};
-
-typedef struct SndPlayback SndPlayback, *PSndPlayback;
-
-struct SndPlayback { /* PlaceHolder Structure */
-};
-
-typedef struct bdSequenceNumber bdSequenceNumber, *PbdSequenceNumber;
-
-struct bdSequenceNumber { /* PlaceHolder Structure */
 };
 
 typedef struct FootstepFXTableDef FootstepFXTableDef, *PFootstepFXTableDef;
@@ -1233,24 +1168,19 @@ typedef struct bdLobbyService bdLobbyService, *PbdLobbyService;
 struct bdLobbyService { /* PlaceHolder Structure */
 };
 
-typedef struct bdArray<bdQoSRemoteAddr> bdArray<bdQoSRemoteAddr>, *PbdArray<bdQoSRemoteAddr>;
-
-struct bdArray<bdQoSRemoteAddr> { /* PlaceHolder Structure */
-};
-
 typedef struct auto_rigid_body auto_rigid_body, *Pauto_rigid_body;
 
 struct auto_rigid_body { /* PlaceHolder Structure */
 };
 
-typedef struct lua_State lua_State, *Plua_State;
-
-struct lua_State { /* PlaceHolder Structure */
-};
-
 typedef struct Bounds Bounds, *PBounds;
 
 struct Bounds { /* PlaceHolder Structure */
+};
+
+typedef struct lua_State lua_State, *Plua_State;
+
+struct lua_State { /* PlaceHolder Structure */
 };
 
 typedef struct XMVECTORU8 XMVECTORU8, *PXMVECTORU8;
@@ -1293,16 +1223,6 @@ typedef struct WeaponAttachment WeaponAttachment, *PWeaponAttachment;
 struct WeaponAttachment { /* PlaceHolder Structure */
 };
 
-typedef struct sd_decoder sd_decoder, *Psd_decoder;
-
-struct sd_decoder { /* PlaceHolder Structure */
-};
-
-typedef struct CMemoryHelper CMemoryHelper, *PCMemoryHelper;
-
-struct CMemoryHelper { /* PlaceHolder Structure */
-};
-
 typedef struct bdTaskByteBuffer bdTaskByteBuffer, *PbdTaskByteBuffer;
 
 struct bdTaskByteBuffer { /* PlaceHolder Structure */
@@ -1313,14 +1233,14 @@ typedef union XAnimIndices XAnimIndices, *PXAnimIndices;
 union XAnimIndices {
 };
 
+typedef struct CMemoryHelper CMemoryHelper, *PCMemoryHelper;
+
+struct CMemoryHelper { /* PlaceHolder Structure */
+};
+
 typedef struct bdKeyValuePair bdKeyValuePair, *PbdKeyValuePair;
 
 struct bdKeyValuePair { /* PlaceHolder Structure */
-};
-
-typedef struct SndRvParams SndRvParams, *PSndRvParams;
-
-struct SndRvParams { /* PlaceHolder Structure */
 };
 
 typedef struct flameDrips_t flameDrips_t, *PflameDrips_t;
@@ -1341,34 +1261,14 @@ typedef struct objFileInfo_t objFileInfo_t, *PobjFileInfo_t;
 struct objFileInfo_t { /* PlaceHolder Structure */
 };
 
-typedef struct SndSpeakerMap SndSpeakerMap, *PSndSpeakerMap;
-
-struct SndSpeakerMap { /* PlaceHolder Structure */
-};
-
 typedef struct bdPooledStorage bdPooledStorage, *PbdPooledStorage;
 
 struct bdPooledStorage { /* PlaceHolder Structure */
 };
 
-typedef struct GfxImageFilterPass GfxImageFilterPass, *PGfxImageFilterPass;
-
-struct GfxImageFilterPass { /* PlaceHolder Structure */
-};
-
-typedef struct FxBeamInfo FxBeamInfo, *PFxBeamInfo;
-
-struct FxBeamInfo { /* PlaceHolder Structure */
-};
-
 typedef struct GjkTraceGeom GjkTraceGeom, *PGjkTraceGeom;
 
 struct GjkTraceGeom { /* PlaceHolder Structure */
-};
-
-typedef struct bdReference<bdConnection> bdReference<bdConnection>, *PbdReference<bdConnection>;
-
-struct bdReference<bdConnection> { /* PlaceHolder Structure */
 };
 
 typedef struct GfxStaticModelDrawInst GfxStaticModelDrawInst, *PGfxStaticModelDrawInst;
@@ -1381,24 +1281,9 @@ typedef struct DObjAnimMat DObjAnimMat, *PDObjAnimMat;
 struct DObjAnimMat { /* PlaceHolder Structure */
 };
 
-typedef struct streamInfo streamInfo, *PstreamInfo;
-
-struct streamInfo { /* PlaceHolder Structure */
-};
-
 typedef struct FxElemMarkVisuals FxElemMarkVisuals, *PFxElemMarkVisuals;
 
 struct FxElemMarkVisuals { /* PlaceHolder Structure */
-};
-
-typedef struct VisualRope VisualRope, *PVisualRope;
-
-struct VisualRope { /* PlaceHolder Structure */
-};
-
-typedef struct GfxViewInfo GfxViewInfo, *PGfxViewInfo;
-
-struct GfxViewInfo { /* PlaceHolder Structure */
 };
 
 typedef struct StringTableCell StringTableCell, *PStringTableCell;
@@ -1411,19 +1296,9 @@ typedef struct jqQueue jqQueue, *PjqQueue;
 struct jqQueue { /* PlaceHolder Structure */
 };
 
-typedef struct GPUTimerFrame GPUTimerFrame, *PGPUTimerFrame;
-
-struct GPUTimerFrame { /* PlaceHolder Structure */
-};
-
 typedef union entryInternalData entryInternalData, *PentryInternalData;
 
 union entryInternalData {
-};
-
-typedef struct FontIcon FontIcon, *PFontIcon;
-
-struct FontIcon { /* PlaceHolder Structure */
 };
 
 typedef struct GfxCompressedLightGridCoeffs GfxCompressedLightGridCoeffs, *PGfxCompressedLightGridCoeffs;
@@ -1431,14 +1306,14 @@ typedef struct GfxCompressedLightGridCoeffs GfxCompressedLightGridCoeffs, *PGfxC
 struct GfxCompressedLightGridCoeffs { /* PlaceHolder Structure */
 };
 
+typedef struct FontIcon FontIcon, *PFontIcon;
+
+struct FontIcon { /* PlaceHolder Structure */
+};
+
 typedef struct CThreadBase CThreadBase, *PCThreadBase;
 
 struct CThreadBase { /* PlaceHolder Structure */
-};
-
-typedef struct BotSearchInfo BotSearchInfo, *PBotSearchInfo;
-
-struct BotSearchInfo { /* PlaceHolder Structure */
 };
 
 typedef struct snd_autosim snd_autosim, *Psnd_autosim;
@@ -1461,11 +1336,6 @@ typedef struct GfxLightDef GfxLightDef, *PGfxLightDef;
 struct GfxLightDef { /* PlaceHolder Structure */
 };
 
-typedef struct ILeapFilter ILeapFilter, *PILeapFilter;
-
-struct ILeapFilter { /* PlaceHolder Structure */
-};
-
 typedef struct MenuList MenuList, *PMenuList;
 
 struct MenuList { /* PlaceHolder Structure */
@@ -1486,24 +1356,9 @@ typedef struct _D3DCAPS9 _D3DCAPS9, *P_D3DCAPS9;
 struct _D3DCAPS9 { /* PlaceHolder Structure */
 };
 
-typedef struct CustomSearchInfo_FindPath CustomSearchInfo_FindPath, *PCustomSearchInfo_FindPath;
-
-struct CustomSearchInfo_FindPath { /* PlaceHolder Structure */
-};
-
 typedef struct SCROLLDATA_LINE SCROLLDATA_LINE, *PSCROLLDATA_LINE;
 
 struct SCROLLDATA_LINE { /* PlaceHolder Structure */
-};
-
-typedef struct clientState_s clientState_s, *PclientState_s;
-
-struct clientState_s { /* PlaceHolder Structure */
-};
-
-typedef struct bdReference<class_bdByteBuffer> bdReference<class_bdByteBuffer>, *PbdReference<class_bdByteBuffer>;
-
-struct bdReference<class_bdByteBuffer> { /* PlaceHolder Structure */
 };
 
 typedef struct com_parse_mark_t com_parse_mark_t, *Pcom_parse_mark_t;
@@ -1521,22 +1376,9 @@ typedef struct ddlHash_t ddlHash_t, *PddlHash_t;
 struct ddlHash_t { /* PlaceHolder Structure */
 };
 
-typedef struct CMemoryBlock CMemoryBlock, *PCMemoryBlock;
-
-struct CMemoryBlock { /* PlaceHolder Structure */
-};
-
 typedef struct bdTrulyRandomImpl bdTrulyRandomImpl, *PbdTrulyRandomImpl;
 
 struct bdTrulyRandomImpl { /* PlaceHolder Structure */
-};
-
-typedef enum team_t {
-} team_t;
-
-typedef struct pulse_sum_contact_point pulse_sum_contact_point, *Ppulse_sum_contact_point;
-
-struct pulse_sum_contact_point { /* PlaceHolder Structure */
 };
 
 typedef struct rope_t rope_t, *Prope_t;
@@ -1544,27 +1386,9 @@ typedef struct rope_t rope_t, *Prope_t;
 struct rope_t { /* PlaceHolder Structure */
 };
 
-typedef struct SndDspMasterEqParam SndDspMasterEqParam, *PSndDspMasterEqParam;
-
-struct SndDspMasterEqParam { /* PlaceHolder Structure */
-};
-
 typedef struct Material Material, *PMaterial;
 
 struct Material { /* PlaceHolder Structure */
-};
-
-typedef struct flameGeneric_s flameGeneric_s, *PflameGeneric_s;
-
-struct flameGeneric_s { /* PlaceHolder Structure */
-};
-
-typedef enum XMP_CLIENT {
-} XMP_CLIENT;
-
-typedef struct QUEUE_NODE QUEUE_NODE, *PQUEUE_NODE;
-
-struct QUEUE_NODE { /* PlaceHolder Structure */
 };
 
 typedef struct ClientGameState ClientGameState, *PClientGameState;
@@ -1577,19 +1401,9 @@ typedef struct bdTeamMember bdTeamMember, *PbdTeamMember;
 struct bdTeamMember { /* PlaceHolder Structure */
 };
 
-typedef struct snd_weapon_shot snd_weapon_shot, *Psnd_weapon_shot;
-
-struct snd_weapon_shot { /* PlaceHolder Structure */
-};
-
 typedef struct FxLiveUpdate FxLiveUpdate, *PFxLiveUpdate;
 
 struct FxLiveUpdate { /* PlaceHolder Structure */
-};
-
-typedef struct _XSTUDIO_EVENT_DATA_IDENTITY _XSTUDIO_EVENT_DATA_IDENTITY, *P_XSTUDIO_EVENT_DATA_IDENTITY;
-
-struct _XSTUDIO_EVENT_DATA_IDENTITY { /* PlaceHolder Structure */
 };
 
 typedef struct phys_assert_info phys_assert_info, *Pphys_assert_info;
@@ -1607,11 +1421,6 @@ typedef struct DynEntityColl DynEntityColl, *PDynEntityColl;
 struct DynEntityColl { /* PlaceHolder Structure */
 };
 
-typedef struct _D3DPRIVATE_SCALER_PARAMETERS _D3DPRIVATE_SCALER_PARAMETERS, *P_D3DPRIVATE_SCALER_PARAMETERS;
-
-struct _D3DPRIVATE_SCALER_PARAMETERS { /* PlaceHolder Structure */
-};
-
 typedef struct sd_stream_globals sd_stream_globals, *Psd_stream_globals;
 
 struct sd_stream_globals { /* PlaceHolder Structure */
@@ -1627,37 +1436,9 @@ typedef struct jqBatchPool jqBatchPool, *PjqBatchPool;
 struct jqBatchPool { /* PlaceHolder Structure */
 };
 
-typedef struct STIsland STIsland, *PSTIsland;
-
-struct STIsland { /* PlaceHolder Structure */
-};
-
-typedef struct bdPendingBufferTransfer bdPendingBufferTransfer, *PbdPendingBufferTransfer;
-
-struct bdPendingBufferTransfer { /* PlaceHolder Structure */
-};
-
-typedef struct Corona Corona, *PCorona;
-
-struct Corona { /* PlaceHolder Structure */
-};
-
-typedef enum _ST_SKELETON_POSITION_TRACKING_STATE {
-} _ST_SKELETON_POSITION_TRACKING_STATE;
-
 typedef struct cgCloudLayer_t cgCloudLayer_t, *PcgCloudLayer_t;
 
 struct cgCloudLayer_t { /* PlaceHolder Structure */
-};
-
-typedef struct NUIP_CAMERA_SYNC NUIP_CAMERA_SYNC, *PNUIP_CAMERA_SYNC;
-
-struct NUIP_CAMERA_SYNC { /* PlaceHolder Structure */
-};
-
-typedef struct CgEntCollNode CgEntCollNode, *PCgEntCollNode;
-
-struct CgEntCollNode { /* PlaceHolder Structure */
 };
 
 typedef struct GfxReflectionProbeVolumeData GfxReflectionProbeVolumeData, *PGfxReflectionProbeVolumeData;
@@ -1665,9 +1446,9 @@ typedef struct GfxReflectionProbeVolumeData GfxReflectionProbeVolumeData, *PGfxR
 struct GfxReflectionProbeVolumeData { /* PlaceHolder Structure */
 };
 
-typedef struct GfxViewport GfxViewport, *PGfxViewport;
+typedef struct CgEntCollNode CgEntCollNode, *PCgEntCollNode;
 
-struct GfxViewport { /* PlaceHolder Structure */
+struct CgEntCollNode { /* PlaceHolder Structure */
 };
 
 typedef struct DPFCONTEXT DPFCONTEXT, *PDPFCONTEXT;
@@ -1685,9 +1466,6 @@ typedef struct sunflare_t sunflare_t, *Psunflare_t;
 struct sunflare_t { /* PlaceHolder Structure */
 };
 
-typedef enum ClientNum_t {
-} ClientNum_t;
-
 typedef struct bdCypher3Des bdCypher3Des, *PbdCypher3Des;
 
 struct bdCypher3Des { /* PlaceHolder Structure */
@@ -1696,21 +1474,6 @@ struct bdCypher3Des { /* PlaceHolder Structure */
 typedef struct flameSource_t flameSource_t, *PflameSource_t;
 
 struct flameSource_t { /* PlaceHolder Structure */
-};
-
-typedef struct bdHTTPClient bdHTTPClient, *PbdHTTPClient;
-
-struct bdHTTPClient { /* PlaceHolder Structure */
-};
-
-typedef struct BspSurfRegions BspSurfRegions, *PBspSurfRegions;
-
-struct BspSurfRegions { /* PlaceHolder Structure */
-};
-
-typedef struct GfxDrawSurfListInfo GfxDrawSurfListInfo, *PGfxDrawSurfListInfo;
-
-struct GfxDrawSurfListInfo { /* PlaceHolder Structure */
 };
 
 typedef struct ExpressionStatement ExpressionStatement, *PExpressionStatement;
@@ -1756,24 +1519,9 @@ typedef struct XAnimPartTransFrames XAnimPartTransFrames, *PXAnimPartTransFrames
 struct XAnimPartTransFrames { /* PlaceHolder Structure */
 };
 
-typedef struct tWAVEFORMATEX tWAVEFORMATEX, *PtWAVEFORMATEX;
-
-struct tWAVEFORMATEX { /* PlaceHolder Structure */
-};
-
 typedef struct msg_t msg_t, *Pmsg_t;
 
 struct msg_t { /* PlaceHolder Structure */
-};
-
-typedef struct pulse_sum_wheel pulse_sum_wheel, *Ppulse_sum_wheel;
-
-struct pulse_sum_wheel { /* PlaceHolder Structure */
-};
-
-typedef struct bdReference<bdBitBuffer> bdReference<bdBitBuffer>, *PbdReference<bdBitBuffer>;
-
-struct bdReference<bdBitBuffer> { /* PlaceHolder Structure */
 };
 
 typedef struct _NUIP_MOTION_FILTER_STATE _NUIP_MOTION_FILTER_STATE, *P_NUIP_MOTION_FILTER_STATE;
@@ -1784,11 +1532,6 @@ struct _NUIP_MOTION_FILTER_STATE { /* PlaceHolder Structure */
 typedef struct gclient_t gclient_t, *Pgclient_t;
 
 struct gclient_t { /* PlaceHolder Structure */
-};
-
-typedef struct rigid_body_constraint_wheel rigid_body_constraint_wheel, *Prigid_body_constraint_wheel;
-
-struct rigid_body_constraint_wheel { /* PlaceHolder Structure */
 };
 
 typedef struct imageDef_s imageDef_s, *PimageDef_s;
@@ -1804,29 +1547,19 @@ struct short4 { /* PlaceHolder Structure */
 typedef enum weapOverlayReticle_t {
 } weapOverlayReticle_t;
 
-typedef struct actor_fields_s actor_fields_s, *Pactor_fields_s;
-
-struct actor_fields_s { /* PlaceHolder Structure */
-};
-
-typedef struct FxMarkPoint FxMarkPoint, *PFxMarkPoint;
-
-struct FxMarkPoint { /* PlaceHolder Structure */
-};
-
 typedef struct textExp_s textExp_s, *PtextExp_s;
 
 struct textExp_s { /* PlaceHolder Structure */
 };
 
-typedef struct bitarray<768> bitarray<768>, *Pbitarray<768>;
-
-struct bitarray<768> { /* PlaceHolder Structure */
-};
-
 typedef struct GfxStaticModelInst GfxStaticModelInst, *PGfxStaticModelInst;
 
 struct GfxStaticModelInst { /* PlaceHolder Structure */
+};
+
+typedef struct bitarray<768> bitarray<768>, *Pbitarray<768>;
+
+struct bitarray<768> { /* PlaceHolder Structure */
 };
 
 typedef enum eAttachmentPoint {
@@ -1842,11 +1575,6 @@ typedef struct textDef_s textDef_s, *PtextDef_s;
 struct textDef_s { /* PlaceHolder Structure */
 };
 
-typedef struct phys_gjk_geom phys_gjk_geom, *Pphys_gjk_geom;
-
-struct phys_gjk_geom { /* PlaceHolder Structure */
-};
-
 typedef struct XAnimDeltaPartQuatDataFrames2 XAnimDeltaPartQuatDataFrames2, *PXAnimDeltaPartQuatDataFrames2;
 
 struct XAnimDeltaPartQuatDataFrames2 { /* PlaceHolder Structure */
@@ -1860,24 +1588,9 @@ typedef struct flameStream_s flameStream_s, *PflameStream_s;
 struct flameStream_s { /* PlaceHolder Structure */
 };
 
-typedef struct FxPostLight FxPostLight, *PFxPostLight;
-
-struct FxPostLight { /* PlaceHolder Structure */
-};
-
 typedef struct LeaderboardDef LeaderboardDef, *PLeaderboardDef;
 
 struct LeaderboardDef { /* PlaceHolder Structure */
-};
-
-typedef struct FxSpriteInfo FxSpriteInfo, *PFxSpriteInfo;
-
-struct FxSpriteInfo { /* PlaceHolder Structure */
-};
-
-typedef struct D3DDevice D3DDevice, *PD3DDevice;
-
-struct D3DDevice { /* PlaceHolder Structure */
 };
 
 typedef struct phys_simple_allocator<auto_rigid_body> phys_simple_allocator<auto_rigid_body>, *Pphys_simple_allocator<auto_rigid_body>;
@@ -1888,11 +1601,6 @@ struct phys_simple_allocator<auto_rigid_body> { /* PlaceHolder Structure */
 typedef struct downloadStreamingInformation_t downloadStreamingInformation_t, *PdownloadStreamingInformation_t;
 
 struct downloadStreamingInformation_t { /* PlaceHolder Structure */
-};
-
-typedef struct RagdollBody RagdollBody, *PRagdollBody;
-
-struct RagdollBody { /* PlaceHolder Structure */
 };
 
 typedef struct EmblemSet EmblemSet, *PEmblemSet;
@@ -1930,11 +1638,6 @@ typedef struct _USBD_XCAM_OBJECT _USBD_XCAM_OBJECT, *P_USBD_XCAM_OBJECT;
 struct _USBD_XCAM_OBJECT { /* PlaceHolder Structure */
 };
 
-typedef struct CPointerList<XAUDIO2::CX2EffectChain::EffectEntry,1,4294967295,0> CPointerList<XAUDIO2::CX2EffectChain::EffectEntry,1,4294967295,0>, *PCPointerList<XAUDIO2::CX2EffectChain::EffectEntry,1,4294967295,0>;
-
-struct CPointerList<XAUDIO2::CX2EffectChain::EffectEntry,1,4294967295,0> { /* PlaceHolder Structure */
-};
-
 typedef struct DynEnt_FadeData DynEnt_FadeData, *PDynEnt_FadeData;
 
 struct DynEnt_FadeData { /* PlaceHolder Structure */
@@ -1960,19 +1663,9 @@ typedef struct MaterialTechnique MaterialTechnique, *PMaterialTechnique;
 struct MaterialTechnique { /* PlaceHolder Structure */
 };
 
-typedef struct _NUICAM_IMAGE_STREAM_STATE _NUICAM_IMAGE_STREAM_STATE, *P_NUICAM_IMAGE_STREAM_STATE;
-
-struct _NUICAM_IMAGE_STREAM_STATE { /* PlaceHolder Structure */
-};
-
 typedef struct Font_s Font_s, *PFont_s;
 
 struct Font_s { /* PlaceHolder Structure */
-};
-
-typedef struct phys_mat44 phys_mat44, *Pphys_mat44;
-
-struct phys_mat44 { /* PlaceHolder Structure */
 };
 
 typedef struct Glasses Glasses, *PGlasses;
@@ -1990,19 +1683,9 @@ typedef struct bdMutex bdMutex, *PbdMutex;
 struct bdMutex { /* PlaceHolder Structure */
 };
 
-typedef struct actorState_s actorState_s, *PactorState_s;
-
-struct actorState_s { /* PlaceHolder Structure */
-};
-
 typedef struct cgs_t cgs_t, *Pcgs_t;
 
 struct cgs_t { /* PlaceHolder Structure */
-};
-
-typedef struct pulse_sum_constraint_solver pulse_sum_constraint_solver, *Ppulse_sum_constraint_solver;
-
-struct pulse_sum_constraint_solver { /* PlaceHolder Structure */
 };
 
 typedef struct bdPagingToken bdPagingToken, *PbdPagingToken;
@@ -2025,24 +1708,9 @@ typedef struct visitor_base_t visitor_base_t, *Pvisitor_base_t;
 struct visitor_base_t { /* PlaceHolder Structure */
 };
 
-typedef struct pulse_sum_normal pulse_sum_normal, *Ppulse_sum_normal;
-
-struct pulse_sum_normal { /* PlaceHolder Structure */
-};
-
 typedef struct ColVert ColVert, *PColVert;
 
 struct ColVert { /* PlaceHolder Structure */
-};
-
-typedef struct TempPackedOutline TempPackedOutline, *PTempPackedOutline;
-
-struct TempPackedOutline { /* PlaceHolder Structure */
-};
-
-typedef union GPUFLOW_EXEC GPUFLOW_EXEC, *PGPUFLOW_EXEC;
-
-union GPUFLOW_EXEC {
 };
 
 typedef struct EmblemLayer EmblemLayer, *PEmblemLayer;
@@ -2070,29 +1738,14 @@ typedef struct KeyValuePair KeyValuePair, *PKeyValuePair;
 struct KeyValuePair { /* PlaceHolder Structure */
 };
 
-typedef struct XAPO_PROCESS_BUFFER_PARAMETERS XAPO_PROCESS_BUFFER_PARAMETERS, *PXAPO_PROCESS_BUFFER_PARAMETERS;
-
-struct XAPO_PROCESS_BUFFER_PARAMETERS { /* PlaceHolder Structure */
-};
-
 typedef struct enumDvarDef_s enumDvarDef_s, *PenumDvarDef_s;
 
 struct enumDvarDef_s { /* PlaceHolder Structure */
 };
 
-typedef struct GlassOutline GlassOutline, *PGlassOutline;
-
-struct GlassOutline { /* PlaceHolder Structure */
-};
-
 typedef struct GamerPics GamerPics, *PGamerPics;
 
 struct GamerPics { /* PlaceHolder Structure */
-};
-
-typedef struct bdEndpoint bdEndpoint, *PbdEndpoint;
-
-struct bdEndpoint { /* PlaceHolder Structure */
 };
 
 typedef struct rectData_s rectData_s, *PrectData_s;
@@ -2103,11 +1756,6 @@ struct rectData_s { /* PlaceHolder Structure */
 typedef struct bdNetImpl bdNetImpl, *PbdNetImpl;
 
 struct bdNetImpl { /* PlaceHolder Structure */
-};
-
-typedef struct SndOverlayInfo SndOverlayInfo, *PSndOverlayInfo;
-
-struct SndOverlayInfo { /* PlaceHolder Structure */
 };
 
 typedef struct scr_const_t scr_const_t, *Pscr_const_t;
@@ -2125,40 +1773,27 @@ typedef struct CMemoryManagedUnknown CMemoryManagedUnknown, *PCMemoryManagedUnkn
 struct CMemoryManagedUnknown { /* PlaceHolder Structure */
 };
 
+typedef enum SndMenuCategory {
+} SndMenuCategory;
+
 typedef struct vehicle_custom_path_t vehicle_custom_path_t, *Pvehicle_custom_path_t;
 
 struct vehicle_custom_path_t { /* PlaceHolder Structure */
 };
-
-typedef enum SndMenuCategory {
-} SndMenuCategory;
 
 typedef struct CMemoryPool CMemoryPool, *PCMemoryPool;
 
 struct CMemoryPool { /* PlaceHolder Structure */
 };
 
-typedef enum PIXMeta {
-} PIXMeta;
-
 typedef struct phys_simple_allocator<gjk_partition_t> phys_simple_allocator<gjk_partition_t>, *Pphys_simple_allocator<gjk_partition_t>;
 
 struct phys_simple_allocator<gjk_partition_t> { /* PlaceHolder Structure */
 };
 
-typedef struct CArgument CArgument, *PCArgument;
-
-struct CArgument { /* PlaceHolder Structure */
-};
-
 typedef struct entityHandler_t entityHandler_t, *PentityHandler_t;
 
 struct entityHandler_t { /* PlaceHolder Structure */
-};
-
-typedef struct BspSurfRegionSetupInfo BspSurfRegionSetupInfo, *PBspSurfRegionSetupInfo;
-
-struct BspSurfRegionSetupInfo { /* PlaceHolder Structure */
 };
 
 typedef struct jqModule jqModule, *PjqModule;
@@ -2176,11 +1811,6 @@ typedef struct MemoryBlock MemoryBlock, *PMemoryBlock;
 struct MemoryBlock { /* PlaceHolder Structure */
 };
 
-typedef struct LFMEM LFMEM, *PLFMEM;
-
-struct LFMEM { /* PlaceHolder Structure */
-};
-
 typedef struct gump_info_t gump_info_t, *Pgump_info_t;
 
 struct gump_info_t { /* PlaceHolder Structure */
@@ -2196,9 +1826,6 @@ typedef struct GfxRenderTarget GfxRenderTarget, *PGfxRenderTarget;
 struct GfxRenderTarget { /* PlaceHolder Structure */
 };
 
-typedef enum cgScoreboardSort_e {
-} cgScoreboardSort_e;
-
 typedef struct qosPayload_t qosPayload_t, *PqosPayload_t;
 
 struct qosPayload_t { /* PlaceHolder Structure */
@@ -2209,24 +1836,9 @@ typedef struct FxElemVelStateInFrame FxElemVelStateInFrame, *PFxElemVelStateInFr
 struct FxElemVelStateInFrame { /* PlaceHolder Structure */
 };
 
-typedef struct IXAPOParameters IXAPOParameters, *PIXAPOParameters;
-
-struct IXAPOParameters { /* PlaceHolder Structure */
-};
-
 typedef struct ScreenPlacement ScreenPlacement, *PScreenPlacement;
 
 struct ScreenPlacement { /* PlaceHolder Structure */
-};
-
-typedef struct bdCookie bdCookie, *PbdCookie;
-
-struct bdCookie { /* PlaceHolder Structure */
-};
-
-typedef struct DObj DObj, *PDObj;
-
-struct DObj { /* PlaceHolder Structure */
 };
 
 typedef struct CollisionAabbTree CollisionAabbTree, *PCollisionAabbTree;
@@ -2259,16 +1871,6 @@ typedef struct SndAlias SndAlias, *PSndAlias;
 struct SndAlias { /* PlaceHolder Structure */
 };
 
-typedef struct _XMFLOAT4 _XMFLOAT4, *P_XMFLOAT4;
-
-struct _XMFLOAT4 { /* PlaceHolder Structure */
-};
-
-typedef struct _D3DRESOLVE_PARAMETERSEX _D3DRESOLVE_PARAMETERSEX, *P_D3DRESOLVE_PARAMETERSEX;
-
-struct _D3DRESOLVE_PARAMETERSEX { /* PlaceHolder Structure */
-};
-
 typedef struct CCriticalSection CCriticalSection, *PCCriticalSection;
 
 struct CCriticalSection { /* PlaceHolder Structure */
@@ -2292,16 +1894,6 @@ struct GfxSceneDynBrush { /* PlaceHolder Structure */
 typedef enum LbAggType {
 } LbAggType;
 
-typedef struct FxCamera FxCamera, *PFxCamera;
-
-struct FxCamera { /* PlaceHolder Structure */
-};
-
-typedef struct TracerDef TracerDef, *PTracerDef;
-
-struct TracerDef { /* PlaceHolder Structure */
-};
-
 typedef struct fileShareDownloadInterceptor fileShareDownloadInterceptor, *PfileShareDownloadInterceptor;
 
 struct fileShareDownloadInterceptor { /* PlaceHolder Structure */
@@ -2312,14 +1904,14 @@ typedef struct FxFloatRange FxFloatRange, *PFxFloatRange;
 struct FxFloatRange { /* PlaceHolder Structure */
 };
 
+typedef struct TracerDef TracerDef, *PTracerDef;
+
+struct TracerDef { /* PlaceHolder Structure */
+};
+
 typedef struct SndFutz SndFutz, *PSndFutz;
 
 struct SndFutz { /* PlaceHolder Structure */
-};
-
-typedef struct FxCameraUpdate FxCameraUpdate, *PFxCameraUpdate;
-
-struct FxCameraUpdate { /* PlaceHolder Structure */
 };
 
 typedef struct VariantWind VariantWind, *PVariantWind;
@@ -2327,14 +1919,14 @@ typedef struct VariantWind VariantWind, *PVariantWind;
 struct VariantWind { /* PlaceHolder Structure */
 };
 
-typedef struct D3DResource D3DResource, *PD3DResource;
-
-struct D3DResource { /* PlaceHolder Structure */
-};
-
 typedef struct multiDef_s multiDef_s, *PmultiDef_s;
 
 struct multiDef_s { /* PlaceHolder Structure */
+};
+
+typedef struct ClientSnapshotData ClientSnapshotData, *PClientSnapshotData;
+
+struct ClientSnapshotData { /* PlaceHolder Structure */
 };
 
 typedef struct _NUI_SKELETON_DATA _NUI_SKELETON_DATA, *P_NUI_SKELETON_DATA;
@@ -2342,22 +1934,9 @@ typedef struct _NUI_SKELETON_DATA _NUI_SKELETON_DATA, *P_NUI_SKELETON_DATA;
 struct _NUI_SKELETON_DATA { /* PlaceHolder Structure */
 };
 
-typedef enum _D3DBLOCKTYPE {
-} _D3DBLOCKTYPE;
-
-typedef struct ClientSnapshotData ClientSnapshotData, *PClientSnapshotData;
-
-struct ClientSnapshotData { /* PlaceHolder Structure */
-};
-
 typedef struct flameTable flameTable, *PflameTable;
 
 struct flameTable { /* PlaceHolder Structure */
-};
-
-typedef struct clientInfo_t clientInfo_t, *PclientInfo_t;
-
-struct clientInfo_t { /* PlaceHolder Structure */
 };
 
 typedef struct SndPatch SndPatch, *PSndPatch;
@@ -2378,11 +1957,6 @@ typedef struct Avoid Avoid, *PAvoid;
 struct Avoid { /* PlaceHolder Structure */
 };
 
-typedef struct IXAudio2Voice IXAudio2Voice, *PIXAudio2Voice;
-
-struct IXAudio2Voice { /* PlaceHolder Structure */
-};
-
 typedef struct bdTaskResultProcessor bdTaskResultProcessor, *PbdTaskResultProcessor;
 
 struct bdTaskResultProcessor { /* PlaceHolder Structure */
@@ -2391,11 +1965,6 @@ struct bdTaskResultProcessor { /* PlaceHolder Structure */
 typedef struct _XOVERLAPPED _XOVERLAPPED, *P_XOVERLAPPED;
 
 struct _XOVERLAPPED { /* PlaceHolder Structure */
-};
-
-typedef struct FixedSizeAllocator<TempPackedOutline> FixedSizeAllocator<TempPackedOutline>, *PFixedSizeAllocator<TempPackedOutline>;
-
-struct FixedSizeAllocator<TempPackedOutline> { /* PlaceHolder Structure */
 };
 
 typedef struct D3DTexture D3DTexture, *PD3DTexture;
@@ -2413,11 +1982,6 @@ typedef struct GfxWorldDpvsPlanes GfxWorldDpvsPlanes, *PGfxWorldDpvsPlanes;
 struct GfxWorldDpvsPlanes { /* PlaceHolder Structure */
 };
 
-typedef struct bdAddrHandle bdAddrHandle, *PbdAddrHandle;
-
-struct bdAddrHandle { /* PlaceHolder Structure */
-};
-
 typedef struct GlassesClient GlassesClient, *PGlassesClient;
 
 struct GlassesClient { /* PlaceHolder Structure */
@@ -2428,37 +1992,19 @@ typedef struct TriggerModel TriggerModel, *PTriggerModel;
 struct TriggerModel { /* PlaceHolder Structure */
 };
 
-typedef struct animParamsDef_t animParamsDef_t, *PanimParamsDef_t;
-
-struct animParamsDef_t { /* PlaceHolder Structure */
-};
-
 typedef struct MaterialVertexShader MaterialVertexShader, *PMaterialVertexShader;
 
 struct MaterialVertexShader { /* PlaceHolder Structure */
 };
 
-typedef struct NUIP_FRAME_OUTPUT_STATE NUIP_FRAME_OUTPUT_STATE, *PNUIP_FRAME_OUTPUT_STATE;
+typedef struct animParamsDef_t animParamsDef_t, *PanimParamsDef_t;
 
-struct NUIP_FRAME_OUTPUT_STATE { /* PlaceHolder Structure */
-};
-
-typedef enum CompassType {
-} CompassType;
-
-typedef struct TaskRecord TaskRecord, *PTaskRecord;
-
-struct TaskRecord { /* PlaceHolder Structure */
+struct animParamsDef_t { /* PlaceHolder Structure */
 };
 
 typedef struct GfxLightingSHQuantized GfxLightingSHQuantized, *PGfxLightingSHQuantized;
 
 struct GfxLightingSHQuantized { /* PlaceHolder Structure */
-};
-
-typedef struct GfxCmdBuf GfxCmdBuf, *PGfxCmdBuf;
-
-struct GfxCmdBuf { /* PlaceHolder Structure */
 };
 
 typedef struct TIMED_RADIUS_DAMAGE TIMED_RADIUS_DAMAGE, *PTIMED_RADIUS_DAMAGE;
@@ -2479,16 +2025,8 @@ typedef struct dvar_t dvar_t, *Pdvar_t;
 struct dvar_t { /* PlaceHolder Structure */
 };
 
-typedef enum NuipStreamObjectIndexValues {
-} NuipStreamObjectIndexValues;
-
 typedef enum weapAnimFiles_t {
 } weapAnimFiles_t;
-
-typedef struct netchan_t netchan_t, *Pnetchan_t;
-
-struct netchan_t { /* PlaceHolder Structure */
-};
 
 typedef struct bdTwitchUserInfo bdTwitchUserInfo, *PbdTwitchUserInfo;
 
@@ -2508,42 +2046,14 @@ struct pathlink_s { /* PlaceHolder Structure */
 typedef enum GfxLightType {
 } GfxLightType;
 
-typedef struct _UCODE_R500VSUCODE _UCODE_R500VSUCODE, *P_UCODE_R500VSUCODE;
-
-struct _UCODE_R500VSUCODE { /* PlaceHolder Structure */
-};
-
-typedef enum SndAliasType {
-} SndAliasType;
-
 typedef struct _pendedBadPlace _pendedBadPlace, *P_pendedBadPlace;
 
 struct _pendedBadPlace { /* PlaceHolder Structure */
 };
 
-typedef struct vehicle_pathpos_t vehicle_pathpos_t, *Pvehicle_pathpos_t;
-
-struct vehicle_pathpos_t { /* PlaceHolder Structure */
-};
-
-typedef struct bdLinkedList<bdReference<bdDataChunk>_> bdLinkedList<bdReference<bdDataChunk>_>, *PbdLinkedList<bdReference<bdDataChunk>_>;
-
-struct bdLinkedList<bdReference<bdDataChunk>_> { /* PlaceHolder Structure */
-};
-
 typedef struct r_global_permanent_t r_global_permanent_t, *Pr_global_permanent_t;
 
 struct r_global_permanent_t { /* PlaceHolder Structure */
-};
-
-typedef struct jqAtomicQueue<struct_jqConditionalQueue*,32> jqAtomicQueue<struct_jqConditionalQueue*,32>, *PjqAtomicQueue<struct_jqConditionalQueue*,32>;
-
-struct jqAtomicQueue<struct_jqConditionalQueue*,32> { /* PlaceHolder Structure */
-};
-
-typedef struct CXLiveAsyncTaskInternal CXLiveAsyncTaskInternal, *PCXLiveAsyncTaskInternal;
-
-struct CXLiveAsyncTaskInternal { /* PlaceHolder Structure */
 };
 
 typedef struct FxInt16Range FxInt16Range, *PFxInt16Range;
@@ -2587,16 +2097,6 @@ typedef enum GPUANISOFILTER {
 typedef enum expDataType {
 } expDataType;
 
-typedef struct XAUDIO2_EFFECT_CHAIN XAUDIO2_EFFECT_CHAIN, *PXAUDIO2_EFFECT_CHAIN;
-
-struct XAUDIO2_EFFECT_CHAIN { /* PlaceHolder Structure */
-};
-
-typedef struct NUIP_STREAM_OBJECT NUIP_STREAM_OBJECT, *PNUIP_STREAM_OBJECT;
-
-struct NUIP_STREAM_OBJECT { /* PlaceHolder Structure */
-};
-
 typedef struct Slug Slug, *PSlug;
 
 struct Slug { /* PlaceHolder Structure */
@@ -2637,11 +2137,6 @@ typedef struct StreamDelayInfo StreamDelayInfo, *PStreamDelayInfo;
 struct StreamDelayInfo { /* PlaceHolder Structure */
 };
 
-typedef union LF_DATA LF_DATA, *PLF_DATA;
-
-union LF_DATA {
-};
-
 typedef undefined ...;
 
 typedef struct TempImage TempImage, *PTempImage;
@@ -2654,14 +2149,6 @@ typedef struct SndContext SndContext, *PSndContext;
 struct SndContext { /* PlaceHolder Structure */
 };
 
-typedef enum HksProfileUserEventType {
-} HksProfileUserEventType;
-
-typedef struct SaveGame SaveGame, *PSaveGame;
-
-struct SaveGame { /* PlaceHolder Structure */
-};
-
 typedef struct bdSessionInvite bdSessionInvite, *PbdSessionInvite;
 
 struct bdSessionInvite { /* PlaceHolder Structure */
@@ -2669,11 +2156,6 @@ struct bdSessionInvite { /* PlaceHolder Structure */
 
 typedef enum ImpactType {
 } ImpactType;
-
-typedef struct _NUI_IMAGE_FRAME _NUI_IMAGE_FRAME, *P_NUI_IMAGE_FRAME;
-
-struct _NUI_IMAGE_FRAME { /* PlaceHolder Structure */
-};
 
 typedef struct XSurfaceCollisionTree XSurfaceCollisionTree, *PXSurfaceCollisionTree;
 
@@ -2725,16 +2207,6 @@ typedef struct GfxSceneDynModel GfxSceneDynModel, *PGfxSceneDynModel;
 struct GfxSceneDynModel { /* PlaceHolder Structure */
 };
 
-typedef struct sd_decoder_init sd_decoder_init, *Psd_decoder_init;
-
-struct sd_decoder_init { /* PlaceHolder Structure */
-};
-
-typedef struct SndDspBiquadState SndDspBiquadState, *PSndDspBiquadState;
-
-struct SndDspBiquadState { /* PlaceHolder Structure */
-};
-
 typedef struct bdGenericLeagueID bdGenericLeagueID, *PbdGenericLeagueID;
 
 struct bdGenericLeagueID { /* PlaceHolder Structure */
@@ -2748,11 +2220,6 @@ struct __type_info_node { /* PlaceHolder Structure */
 typedef struct TextureList TextureList, *PTextureList;
 
 struct TextureList { /* PlaceHolder Structure */
-};
-
-typedef struct demoHighlightReelInformationDefine demoHighlightReelInformationDefine, *PdemoHighlightReelInformationDefine;
-
-struct demoHighlightReelInformationDefine { /* PlaceHolder Structure */
 };
 
 typedef struct clientUIActive_t clientUIActive_t, *PclientUIActive_t;
@@ -2780,11 +2247,6 @@ typedef struct GfxWorldDpvsDynamic GfxWorldDpvsDynamic, *PGfxWorldDpvsDynamic;
 struct GfxWorldDpvsDynamic { /* PlaceHolder Structure */
 };
 
-typedef struct PerfTimerFrameHistory PerfTimerFrameHistory, *PPerfTimerFrameHistory;
-
-struct PerfTimerFrameHistory { /* PlaceHolder Structure */
-};
-
 typedef enum nodeType {
 } nodeType;
 
@@ -2806,11 +2268,6 @@ struct VehicleEngineSound { /* PlaceHolder Structure */
 typedef union PackedLightingCoords PackedLightingCoords, *PPackedLightingCoords;
 
 union PackedLightingCoords {
-};
-
-typedef struct CompassTurrets CompassTurrets, *PCompassTurrets;
-
-struct CompassTurrets { /* PlaceHolder Structure */
 };
 
 typedef struct GfxWorldDraw GfxWorldDraw, *PGfxWorldDraw;
@@ -2868,11 +2325,6 @@ typedef struct BBBulletInfo BBBulletInfo, *PBBBulletInfo;
 struct BBBulletInfo { /* PlaceHolder Structure */
 };
 
-typedef struct activeControllerIndexList activeControllerIndexList, *PactiveControllerIndexList;
-
-struct activeControllerIndexList { /* PlaceHolder Structure */
-};
-
 typedef struct SndDriverGlobals SndDriverGlobals, *PSndDriverGlobals;
 
 struct SndDriverGlobals { /* PlaceHolder Structure */
@@ -2881,11 +2333,6 @@ struct SndDriverGlobals { /* PlaceHolder Structure */
 typedef union GfxDrawSurf GfxDrawSurf, *PGfxDrawSurf;
 
 union GfxDrawSurf {
-};
-
-typedef struct GfxCmdBufContext GfxCmdBufContext, *PGfxCmdBufContext;
-
-struct GfxCmdBufContext { /* PlaceHolder Structure */
 };
 
 typedef struct Picmip Picmip, *PPicmip;
@@ -2906,11 +2353,6 @@ typedef struct stype_t stype_t, *Pstype_t;
 struct stype_t { /* PlaceHolder Structure */
 };
 
-typedef struct FixedSizeAllocator<GlassRenderer::FreeCmd> FixedSizeAllocator<GlassRenderer::FreeCmd>, *PFixedSizeAllocator<GlassRenderer::FreeCmd>;
-
-struct FixedSizeAllocator<GlassRenderer::FreeCmd> { /* PlaceHolder Structure */
-};
-
 typedef struct bb_profilelog_t bb_profilelog_t, *Pbb_profilelog_t;
 
 struct bb_profilelog_t { /* PlaceHolder Structure */
@@ -2924,11 +2366,6 @@ struct bdCommonAddr { /* PlaceHolder Structure */
 typedef struct _STRING _STRING, *P_STRING;
 
 struct _STRING { /* PlaceHolder Structure */
-};
-
-typedef struct _D3DPWLGAMMAENTRY _D3DPWLGAMMAENTRY, *P_D3DPWLGAMMAENTRY;
-
-struct _D3DPWLGAMMAENTRY { /* PlaceHolder Structure */
 };
 
 typedef struct cached_tag_mat_t cached_tag_mat_t, *Pcached_tag_mat_t;
@@ -2949,6 +2386,11 @@ struct FxInt8Range { /* PlaceHolder Structure */
 typedef struct XBlock XBlock, *PXBlock;
 
 struct XBlock { /* PlaceHolder Structure */
+};
+
+typedef struct bdPendingBufferTransfer bdPendingBufferTransfer, *PbdPendingBufferTransfer;
+
+struct bdPendingBufferTransfer { /* PlaceHolder Structure */
 };
 
 typedef struct bdLobbyConnectionListener bdLobbyConnectionListener, *PbdLobbyConnectionListener;
@@ -2976,11 +2418,6 @@ typedef struct bdAntiCheatChallengeParam bdAntiCheatChallengeParam, *PbdAntiChea
 struct bdAntiCheatChallengeParam { /* PlaceHolder Structure */
 };
 
-typedef struct IKJointVars IKJointVars, *PIKJointVars;
-
-struct IKJointVars { /* PlaceHolder Structure */
-};
-
 typedef struct FontIconAlias FontIconAlias, *PFontIconAlias;
 
 struct FontIconAlias { /* PlaceHolder Structure */
@@ -2999,19 +2436,6 @@ struct debug_patch_info_t { /* PlaceHolder Structure */
 typedef struct Ui3dTextureWindow Ui3dTextureWindow, *PUi3dTextureWindow;
 
 struct Ui3dTextureWindow { /* PlaceHolder Structure */
-};
-
-typedef enum MaterialVertexDeclType {
-} MaterialVertexDeclType;
-
-typedef struct CompassArtillery CompassArtillery, *PCompassArtillery;
-
-struct CompassArtillery { /* PlaceHolder Structure */
-};
-
-typedef struct Machine Machine, *PMachine;
-
-struct Machine { /* PlaceHolder Structure */
 };
 
 typedef struct SCROLLDATA SCROLLDATA, *PSCROLLDATA;
@@ -3039,13 +2463,13 @@ typedef struct CinematicGlob CinematicGlob, *PCinematicGlob;
 struct CinematicGlob { /* PlaceHolder Structure */
 };
 
+typedef enum PerfTimerDisplayType {
+} PerfTimerDisplayType;
+
 typedef struct bdCookieAckChunk bdCookieAckChunk, *PbdCookieAckChunk;
 
 struct bdCookieAckChunk { /* PlaceHolder Structure */
 };
-
-typedef enum PerfTimerDisplayType {
-} PerfTimerDisplayType;
 
 typedef struct _XSESSION_SEARCHRESULT_HEADER _XSESSION_SEARCHRESULT_HEADER, *P_XSESSION_SEARCHRESULT_HEADER;
 
@@ -3082,11 +2506,6 @@ typedef struct MaterialTechniqueSet MaterialTechniqueSet, *PMaterialTechniqueSet
 struct MaterialTechniqueSet { /* PlaceHolder Structure */
 };
 
-typedef struct IUnknown IUnknown, *PIUnknown;
-
-struct IUnknown { /* PlaceHolder Structure */
-};
-
 typedef struct GfxPackedVertexQuant GfxPackedVertexQuant, *PGfxPackedVertexQuant;
 
 struct GfxPackedVertexQuant { /* PlaceHolder Structure */
@@ -3097,14 +2516,14 @@ typedef struct HunkUser HunkUser, *PHunkUser;
 struct HunkUser { /* PlaceHolder Structure */
 };
 
-typedef struct SndAssetBankEntry SndAssetBankEntry, *PSndAssetBankEntry;
-
-struct SndAssetBankEntry { /* PlaceHolder Structure */
-};
-
 typedef struct bdInitAckChunk bdInitAckChunk, *PbdInitAckChunk;
 
 struct bdInitAckChunk { /* PlaceHolder Structure */
+};
+
+typedef struct SndAssetBankEntry SndAssetBankEntry, *PSndAssetBankEntry;
+
+struct SndAssetBankEntry { /* PlaceHolder Structure */
 };
 
 typedef struct playerState_s playerState_s, *PplayerState_s;
@@ -3115,11 +2534,6 @@ struct playerState_s { /* PlaceHolder Structure */
 typedef struct phys_inplace_avl_tree<unsigned_int,generic_avl_map_node_t,generic_avl_map_node_t> phys_inplace_avl_tree<unsigned_int,generic_avl_map_node_t,generic_avl_map_node_t>, *Pphys_inplace_avl_tree<unsigned_int,generic_avl_map_node_t,generic_avl_map_node_t>;
 
 struct phys_inplace_avl_tree<unsigned_int,generic_avl_map_node_t,generic_avl_map_node_t> { /* PlaceHolder Structure */
-};
-
-typedef struct D3DCommandBuffer D3DCommandBuffer, *PD3DCommandBuffer;
-
-struct D3DCommandBuffer { /* PlaceHolder Structure */
 };
 
 typedef struct SessionCreateData SessionCreateData, *PSessionCreateData;
@@ -3164,16 +2578,6 @@ struct SndSpeakerPair { /* PlaceHolder Structure */
 
 typedef enum Bind_t {
 } Bind_t;
-
-typedef struct vehicle_physic_t vehicle_physic_t, *Pvehicle_physic_t;
-
-struct vehicle_physic_t { /* PlaceHolder Structure */
-};
-
-typedef struct bdReference<bdTaskByteBuffer> bdReference<bdTaskByteBuffer>, *PbdReference<bdTaskByteBuffer>;
-
-struct bdReference<bdTaskByteBuffer> { /* PlaceHolder Structure */
-};
 
 typedef struct Glass Glass, *PGlass;
 
@@ -3223,16 +2627,6 @@ struct phys_simple_allocator<generic_avl_map_node_t> { /* PlaceHolder Structure 
 typedef enum DBLOCK_READY {
 } DBLOCK_READY;
 
-typedef struct RendererDetails RendererDetails, *PRendererDetails;
-
-struct RendererDetails { /* PlaceHolder Structure */
-};
-
-typedef struct tagInfo_t tagInfo_t, *PtagInfo_t;
-
-struct tagInfo_t { /* PlaceHolder Structure */
-};
-
 typedef struct SndMaster SndMaster, *PSndMaster;
 
 struct SndMaster { /* PlaceHolder Structure */
@@ -3243,19 +2637,9 @@ typedef struct LeaderboardRow<10> LeaderboardRow<10>, *PLeaderboardRow<10>;
 struct LeaderboardRow<10> { /* PlaceHolder Structure */
 };
 
-typedef struct laser_cache_t laser_cache_t, *Plaser_cache_t;
-
-struct laser_cache_t { /* PlaceHolder Structure */
-};
-
 typedef struct SSkinAnim SSkinAnim, *PSSkinAnim;
 
 struct SSkinAnim { /* PlaceHolder Structure */
-};
-
-typedef struct bdLinkedList<bdSAckChunk::bdGapAckBlock> bdLinkedList<bdSAckChunk::bdGapAckBlock>, *PbdLinkedList<bdSAckChunk::bdGapAckBlock>;
-
-struct bdLinkedList<bdSAckChunk::bdGapAckBlock> { /* PlaceHolder Structure */
 };
 
 typedef struct SSkinInstance SSkinInstance, *PSSkinInstance;
@@ -3268,14 +2652,14 @@ typedef struct GfxLightRegionAxis GfxLightRegionAxis, *PGfxLightRegionAxis;
 struct GfxLightRegionAxis { /* PlaceHolder Structure */
 };
 
-typedef struct gentity_t gentity_t, *Pgentity_t;
-
-struct gentity_t { /* PlaceHolder Structure */
-};
-
 typedef struct keyNumToNameMapping_t keyNumToNameMapping_t, *PkeyNumToNameMapping_t;
 
 struct keyNumToNameMapping_t { /* PlaceHolder Structure */
+};
+
+typedef struct gentity_t gentity_t, *Pgentity_t;
+
+struct gentity_t { /* PlaceHolder Structure */
 };
 
 typedef struct GfxLightmapArray GfxLightmapArray, *PGfxLightmapArray;
@@ -3293,24 +2677,9 @@ typedef struct AnimScriptList AnimScriptList, *PAnimScriptList;
 struct AnimScriptList { /* PlaceHolder Structure */
 };
 
-typedef union GPUTEXTURE_FETCH_CONSTANT GPUTEXTURE_FETCH_CONSTANT, *PGPUTEXTURE_FETCH_CONSTANT;
-
-union GPUTEXTURE_FETCH_CONSTANT {
-};
-
-typedef struct vehicle_t vehicle_t, *Pvehicle_t;
-
-struct vehicle_t { /* PlaceHolder Structure */
-};
-
 typedef struct scrVarDebugPub_t scrVarDebugPub_t, *PscrVarDebugPub_t;
 
 struct scrVarDebugPub_t { /* PlaceHolder Structure */
-};
-
-typedef struct ILeap ILeap, *PILeap;
-
-struct ILeap { /* PlaceHolder Structure */
 };
 
 typedef struct CmdArgs CmdArgs, *PCmdArgs;
@@ -3321,14 +2690,6 @@ struct CmdArgs { /* PlaceHolder Structure */
 typedef struct GenericEventHandler GenericEventHandler, *PGenericEventHandler;
 
 struct GenericEventHandler { /* PlaceHolder Structure */
-};
-
-typedef enum _XCAMCONFIGIDS {
-} _XCAMCONFIGIDS;
-
-typedef struct pointtrace_t pointtrace_t, *Ppointtrace_t;
-
-struct pointtrace_t { /* PlaceHolder Structure */
 };
 
 typedef enum MaterialUpdateFrequency {
@@ -3354,26 +2715,6 @@ typedef struct gjk_geom_list_t gjk_geom_list_t, *Pgjk_geom_list_t;
 struct gjk_geom_list_t { /* PlaceHolder Structure */
 };
 
-typedef struct lua_Debug lua_Debug, *Plua_Debug;
-
-struct lua_Debug { /* PlaceHolder Structure */
-};
-
-typedef struct phys_gjk_cache_info phys_gjk_cache_info, *Pphys_gjk_cache_info;
-
-struct phys_gjk_cache_info { /* PlaceHolder Structure */
-};
-
-typedef struct hksInstruction hksInstruction, *PhksInstruction;
-
-struct hksInstruction { /* PlaceHolder Structure */
-};
-
-typedef struct imageBufferBlockInfo imageBufferBlockInfo, *PimageBufferBlockInfo;
-
-struct imageBufferBlockInfo { /* PlaceHolder Structure */
-};
-
 typedef struct SndAliasList SndAliasList, *PSndAliasList;
 
 struct SndAliasList { /* PlaceHolder Structure */
@@ -3382,16 +2723,6 @@ struct SndAliasList { /* PlaceHolder Structure */
 typedef struct BattleChatterParams BattleChatterParams, *PBattleChatterParams;
 
 struct BattleChatterParams { /* PlaceHolder Structure */
-};
-
-typedef struct scr_animscript_t scr_animscript_t, *Pscr_animscript_t;
-
-struct scr_animscript_t { /* PlaceHolder Structure */
-};
-
-typedef struct ShaderConstantSet ShaderConstantSet, *PShaderConstantSet;
-
-struct ShaderConstantSet { /* PlaceHolder Structure */
 };
 
 typedef struct ComWorld ComWorld, *PComWorld;
@@ -3409,14 +2740,6 @@ typedef struct GfxVolumePlane GfxVolumePlane, *PGfxVolumePlane;
 struct GfxVolumePlane { /* PlaceHolder Structure */
 };
 
-typedef enum GfxPrimStatsCounters {
-} GfxPrimStatsCounters;
-
-typedef struct GfxCmdBufInput GfxCmdBufInput, *PGfxCmdBufInput;
-
-struct GfxCmdBufInput { /* PlaceHolder Structure */
-};
-
 typedef struct EmblemIconType EmblemIconType, *PEmblemIconType;
 
 struct EmblemIconType { /* PlaceHolder Structure */
@@ -3429,11 +2752,6 @@ struct _XSESSION_INFO { /* PlaceHolder Structure */
 
 typedef enum _PixDataOpcodesType {
 } _PixDataOpcodesType;
-
-typedef struct _KEVENT _KEVENT, *P_KEVENT;
-
-struct _KEVENT { /* PlaceHolder Structure */
-};
 
 typedef struct keyBoardUtitlity keyBoardUtitlity, *PkeyBoardUtitlity;
 
@@ -3453,19 +2771,9 @@ typedef struct phys_collision_pair phys_collision_pair, *Pphys_collision_pair;
 struct phys_collision_pair { /* PlaceHolder Structure */
 };
 
-typedef struct PartyData_s PartyData_s, *PPartyData_s;
-
-struct PartyData_s { /* PlaceHolder Structure */
-};
-
 typedef struct gameMsgDef_s gameMsgDef_s, *PgameMsgDef_s;
 
 struct gameMsgDef_s { /* PlaceHolder Structure */
-};
-
-typedef struct DObjSkelMat DObjSkelMat, *PDObjSkelMat;
-
-struct DObjSkelMat { /* PlaceHolder Structure */
 };
 
 typedef struct half2 half2, *Phalf2;
@@ -3473,18 +2781,8 @@ typedef struct half2 half2, *Phalf2;
 struct half2 { /* PlaceHolder Structure */
 };
 
-typedef struct scr_entref_t scr_entref_t, *Pscr_entref_t;
-
-struct scr_entref_t { /* PlaceHolder Structure */
-};
-
 typedef enum PerfTimerDisplayMode {
 } PerfTimerDisplayMode;
-
-typedef struct CPointerList<XAUDIO2::CX2SubmixVoice,1,4294967295,0> CPointerList<XAUDIO2::CX2SubmixVoice,1,4294967295,0>, *PCPointerList<XAUDIO2::CX2SubmixVoice,1,4294967295,0>;
-
-struct CPointerList<XAUDIO2::CX2SubmixVoice,1,4294967295,0> { /* PlaceHolder Structure */
-};
 
 typedef struct contact_point_info contact_point_info, *Pcontact_point_info;
 
@@ -3501,29 +2799,9 @@ typedef struct VehicleAntenna VehicleAntenna, *PVehicleAntenna;
 struct VehicleAntenna { /* PlaceHolder Structure */
 };
 
-typedef struct PartyField PartyField, *PPartyField;
-
-struct PartyField { /* PlaceHolder Structure */
-};
-
 typedef struct bdDMLHierarchicalInfo bdDMLHierarchicalInfo, *PbdDMLHierarchicalInfo;
 
 struct bdDMLHierarchicalInfo { /* PlaceHolder Structure */
-};
-
-typedef struct CinematicInfo CinematicInfo, *PCinematicInfo;
-
-struct CinematicInfo { /* PlaceHolder Structure */
-};
-
-typedef struct CArgumentList CArgumentList, *PCArgumentList;
-
-struct CArgumentList { /* PlaceHolder Structure */
-};
-
-typedef struct CPointerList<unsigned_int,1,4294967295,0> CPointerList<unsigned_int,1,4294967295,0>, *PCPointerList<unsigned_int,1,4294967295,0>;
-
-struct CPointerList<unsigned_int,1,4294967295,0> { /* PlaceHolder Structure */
 };
 
 typedef struct bdTimeStamp bdTimeStamp, *PbdTimeStamp;
@@ -3551,9 +2829,6 @@ typedef struct EmblemBackground EmblemBackground, *PEmblemBackground;
 struct EmblemBackground { /* PlaceHolder Structure */
 };
 
-typedef enum GfxPrimStatsStage {
-} GfxPrimStatsStage;
-
 typedef enum weapClipType_t {
 } weapClipType_t;
 
@@ -3567,17 +2842,9 @@ typedef struct GfxScene GfxScene, *PGfxScene;
 struct GfxScene { /* PlaceHolder Structure */
 };
 
-typedef enum _D3DFORMAT {
-} _D3DFORMAT;
-
 typedef struct GfxGlobals GfxGlobals, *PGfxGlobals;
 
 struct GfxGlobals { /* PlaceHolder Structure */
-};
-
-typedef union Weapon Weapon, *PWeapon;
-
-union Weapon {
 };
 
 typedef struct SSkinVert SSkinVert, *PSSkinVert;
@@ -3585,24 +2852,14 @@ typedef struct SSkinVert SSkinVert, *PSSkinVert;
 struct SSkinVert { /* PlaceHolder Structure */
 };
 
-typedef struct cpose_t cpose_t, *Pcpose_t;
+typedef union Weapon Weapon, *PWeapon;
 
-struct cpose_t { /* PlaceHolder Structure */
-};
-
-typedef struct _XSTUDIO_IDENTITY_PRIVATE_INDEX_DATA _XSTUDIO_IDENTITY_PRIVATE_INDEX_DATA, *P_XSTUDIO_IDENTITY_PRIVATE_INDEX_DATA;
-
-struct _XSTUDIO_IDENTITY_PRIVATE_INDEX_DATA { /* PlaceHolder Structure */
+union Weapon {
 };
 
 typedef struct columnInfo_s columnInfo_s, *PcolumnInfo_s;
 
 struct columnInfo_s { /* PlaceHolder Structure */
-};
-
-typedef struct CMemoryBucket CMemoryBucket, *PCMemoryBucket;
-
-struct CMemoryBucket { /* PlaceHolder Structure */
 };
 
 typedef struct SndBankGlobals SndBankGlobals, *PSndBankGlobals;
@@ -3615,11 +2872,6 @@ typedef struct PlayerKeyState PlayerKeyState, *PPlayerKeyState;
 struct PlayerKeyState { /* PlaceHolder Structure */
 };
 
-typedef struct _UCODE_R500PSUCODE _UCODE_R500PSUCODE, *P_UCODE_R500PSUCODE;
-
-struct _UCODE_R500PSUCODE { /* PlaceHolder Structure */
-};
-
 typedef struct FontIconName FontIconName, *PFontIconName;
 
 struct FontIconName { /* PlaceHolder Structure */
@@ -3628,27 +2880,6 @@ struct FontIconName { /* PlaceHolder Structure */
 typedef struct GfxShadowMapVolume GfxShadowMapVolume, *PGfxShadowMapVolume;
 
 struct GfxShadowMapVolume { /* PlaceHolder Structure */
-};
-
-typedef enum GfxPrimStatsTarget {
-} GfxPrimStatsTarget;
-
-typedef enum HksBytecodeStrippingLevel {
-} HksBytecodeStrippingLevel;
-
-typedef struct gjkcc_info gjkcc_info, *Pgjkcc_info;
-
-struct gjkcc_info { /* PlaceHolder Structure */
-};
-
-typedef struct CNonBlockingQueue<ILeapFilter*> CNonBlockingQueue<ILeapFilter*>, *PCNonBlockingQueue<ILeapFilter*>;
-
-struct CNonBlockingQueue<ILeapFilter*> { /* PlaceHolder Structure */
-};
-
-typedef struct bdLinkedList<bdPendingBufferTransfer> bdLinkedList<bdPendingBufferTransfer>, *PbdLinkedList<bdPendingBufferTransfer>;
-
-struct bdLinkedList<bdPendingBufferTransfer> { /* PlaceHolder Structure */
 };
 
 typedef struct sysEvent_t sysEvent_t, *PsysEvent_t;
@@ -3661,9 +2892,6 @@ typedef union itemDefData_t itemDefData_t, *PitemDefData_t;
 union itemDefData_t {
 };
 
-typedef enum FxUpdateEffectType {
-} FxUpdateEffectType;
-
 typedef union XAnimDeltaPartQuatData XAnimDeltaPartQuatData, *PXAnimDeltaPartQuatData;
 
 union XAnimDeltaPartQuatData {
@@ -3672,26 +2900,6 @@ union XAnimDeltaPartQuatData {
 typedef struct GfxAssets GfxAssets, *PGfxAssets;
 
 struct GfxAssets { /* PlaceHolder Structure */
-};
-
-typedef struct D3DLineTexture D3DLineTexture, *PD3DLineTexture;
-
-struct D3DLineTexture { /* PlaceHolder Structure */
-};
-
-typedef struct MaterialTrace MaterialTrace, *PMaterialTrace;
-
-struct MaterialTrace { /* PlaceHolder Structure */
-};
-
-typedef struct _ST_SKELETON_DATA _ST_SKELETON_DATA, *P_ST_SKELETON_DATA;
-
-struct _ST_SKELETON_DATA { /* PlaceHolder Structure */
-};
-
-typedef struct XModelRigidCullInfoContext XModelRigidCullInfoContext, *PXModelRigidCullInfoContext;
-
-struct XModelRigidCullInfoContext { /* PlaceHolder Structure */
 };
 
 typedef struct editFieldDef_s editFieldDef_s, *PeditFieldDef_s;
@@ -3707,11 +2915,6 @@ struct tlAtomicReadWriteMutex { /* PlaceHolder Structure */
 typedef struct listBoxDef_s listBoxDef_s, *PlistBoxDef_s;
 
 struct listBoxDef_s { /* PlaceHolder Structure */
-};
-
-typedef struct FxSystem FxSystem, *PFxSystem;
-
-struct FxSystem { /* PlaceHolder Structure */
 };
 
 typedef struct centity_t centity_t, *Pcentity_t;
@@ -3749,19 +2952,9 @@ typedef struct phys_simple_allocator<gjk_polygon_cylinder_t> phys_simple_allocat
 struct phys_simple_allocator<gjk_polygon_cylinder_t> { /* PlaceHolder Structure */
 };
 
-typedef struct ShardGroup ShardGroup, *PShardGroup;
-
-struct ShardGroup { /* PlaceHolder Structure */
-};
-
 typedef struct UrlMethod UrlMethod, *PUrlMethod;
 
 struct UrlMethod { /* PlaceHolder Structure */
-};
-
-typedef struct FxSpatialFrame FxSpatialFrame, *PFxSpatialFrame;
-
-struct FxSpatialFrame { /* PlaceHolder Structure */
 };
 
 typedef struct GfxStreamingAabbTree GfxStreamingAabbTree, *PGfxStreamingAabbTree;
@@ -3769,17 +2962,9 @@ typedef struct GfxStreamingAabbTree GfxStreamingAabbTree, *PGfxStreamingAabbTree
 struct GfxStreamingAabbTree { /* PlaceHolder Structure */
 };
 
-typedef enum eGameModes {
-} eGameModes;
-
 typedef struct ownerDrawDef_s ownerDrawDef_s, *PownerDrawDef_s;
 
 struct ownerDrawDef_s { /* PlaceHolder Structure */
-};
-
-typedef struct QUEUE QUEUE, *PQUEUE;
-
-struct QUEUE { /* PlaceHolder Structure */
 };
 
 typedef struct VehicleDef VehicleDef, *PVehicleDef;
@@ -3807,24 +2992,9 @@ typedef struct IKState IKState, *PIKState;
 struct IKState { /* PlaceHolder Structure */
 };
 
-typedef struct CPointerList<LEAPCORE::CBuffer,1,4294967295,0> CPointerList<LEAPCORE::CBuffer,1,4294967295,0>, *PCPointerList<LEAPCORE::CBuffer,1,4294967295,0>;
-
-struct CPointerList<LEAPCORE::CBuffer,1,4294967295,0> { /* PlaceHolder Structure */
-};
-
 typedef struct query_brush_model_gjk_geom_visitor query_brush_model_gjk_geom_visitor, *Pquery_brush_model_gjk_geom_visitor;
 
 struct query_brush_model_gjk_geom_visitor { /* PlaceHolder Structure */
-};
-
-typedef struct CIN_CALLBACK_INFO CIN_CALLBACK_INFO, *PCIN_CALLBACK_INFO;
-
-struct CIN_CALLBACK_INFO { /* PlaceHolder Structure */
-};
-
-typedef struct orientation_t orientation_t, *Porientation_t;
-
-struct orientation_t { /* PlaceHolder Structure */
 };
 
 typedef struct bdLoopbackConnection bdLoopbackConnection, *PbdLoopbackConnection;
@@ -3832,14 +3002,14 @@ typedef struct bdLoopbackConnection bdLoopbackConnection, *PbdLoopbackConnection
 struct bdLoopbackConnection { /* PlaceHolder Structure */
 };
 
+typedef struct orientation_t orientation_t, *Porientation_t;
+
+struct orientation_t { /* PlaceHolder Structure */
+};
+
 typedef struct GfxPackedPlacement GfxPackedPlacement, *PGfxPackedPlacement;
 
 struct GfxPackedPlacement { /* PlaceHolder Structure */
-};
-
-typedef struct bot_goal_t bot_goal_t, *Pbot_goal_t;
-
-struct bot_goal_t { /* PlaceHolder Structure */
 };
 
 typedef struct CSchemaInMemory CSchemaInMemory, *PCSchemaInMemory;
@@ -3862,11 +3032,6 @@ typedef struct yuv420_render yuv420_render, *Pyuv420_render;
 struct yuv420_render { /* PlaceHolder Structure */
 };
 
-typedef struct CSchemaAccess CSchemaAccess, *PCSchemaAccess;
-
-struct CSchemaAccess { /* PlaceHolder Structure */
-};
-
 typedef struct AimAssistGlobals AimAssistGlobals, *PAimAssistGlobals;
 
 struct AimAssistGlobals { /* PlaceHolder Structure */
@@ -3880,11 +3045,6 @@ struct ddlState_t { /* PlaceHolder Structure */
 typedef struct SndDuckGroup SndDuckGroup, *PSndDuckGroup;
 
 struct SndDuckGroup { /* PlaceHolder Structure */
-};
-
-typedef struct _NUI_IMAGE_VIEW_AREA _NUI_IMAGE_VIEW_AREA, *P_NUI_IMAGE_VIEW_AREA;
-
-struct _NUI_IMAGE_VIEW_AREA { /* PlaceHolder Structure */
 };
 
 typedef struct XAnimNotifyInfo XAnimNotifyInfo, *PXAnimNotifyInfo;
@@ -3910,9 +3070,6 @@ typedef struct GfxPixelShaderLoadDef GfxPixelShaderLoadDef, *PGfxPixelShaderLoad
 struct GfxPixelShaderLoadDef { /* PlaceHolder Structure */
 };
 
-typedef enum DynEntityDrawType {
-} DynEntityDrawType;
-
 typedef enum weapType_t {
 } weapType_t;
 
@@ -3936,6 +3093,11 @@ typedef struct bdVoteRankStatsInfo bdVoteRankStatsInfo, *PbdVoteRankStatsInfo;
 struct bdVoteRankStatsInfo { /* PlaceHolder Structure */
 };
 
+typedef struct bdAddrHandle bdAddrHandle, *PbdAddrHandle;
+
+struct bdAddrHandle { /* PlaceHolder Structure */
+};
+
 typedef struct cStaticModel_s cStaticModel_s, *PcStaticModel_s;
 
 struct cStaticModel_s { /* PlaceHolder Structure */
@@ -3949,11 +3111,6 @@ struct GfxImage { /* PlaceHolder Structure */
 typedef struct phys_free_list<NitrousVehicle> phys_free_list<NitrousVehicle>, *Pphys_free_list<NitrousVehicle>;
 
 struct phys_free_list<NitrousVehicle> { /* PlaceHolder Structure */
-};
-
-typedef struct demoHighlightReelPreparingInformation demoHighlightReelPreparingInformation, *PdemoHighlightReelPreparingInformation;
-
-struct demoHighlightReelPreparingInformation { /* PlaceHolder Structure */
 };
 
 typedef struct Occluder Occluder, *POccluder;
@@ -3971,36 +3128,13 @@ typedef struct XSurfaceSection XSurfaceSection, *PXSurfaceSection;
 struct XSurfaceSection { /* PlaceHolder Structure */
 };
 
-typedef struct GfxStaticModelDrawStream GfxStaticModelDrawStream, *PGfxStaticModelDrawStream;
-
-struct GfxStaticModelDrawStream { /* PlaceHolder Structure */
-};
-
 typedef enum weapInventoryType_t {
 } weapInventoryType_t;
-
-typedef union SndEntHandle SndEntHandle, *PSndEntHandle;
-
-union SndEntHandle {
-};
-
-typedef struct _D3DVOLUME_DESC _D3DVOLUME_DESC, *P_D3DVOLUME_DESC;
-
-struct _D3DVOLUME_DESC { /* PlaceHolder Structure */
-};
 
 typedef struct GfxWorldSun GfxWorldSun, *PGfxWorldSun;
 
 struct GfxWorldSun { /* PlaceHolder Structure */
 };
-
-typedef struct _EX_TITLE_TERMINATE_REGISTRATION _EX_TITLE_TERMINATE_REGISTRATION, *P_EX_TITLE_TERMINATE_REGISTRATION;
-
-struct _EX_TITLE_TERMINATE_REGISTRATION { /* PlaceHolder Structure */
-};
-
-typedef enum MipsterResult {
-} MipsterResult;
 
 typedef struct SndBank SndBank, *PSndBank;
 
@@ -4043,11 +3177,6 @@ typedef struct _XCONTENT_CROSS_TITLE_DATA _XCONTENT_CROSS_TITLE_DATA, *P_XCONTEN
 struct _XCONTENT_CROSS_TITLE_DATA { /* PlaceHolder Structure */
 };
 
-typedef struct BufferAllocator BufferAllocator, *PBufferAllocator;
-
-struct BufferAllocator { /* PlaceHolder Structure */
-};
-
 typedef struct FxSpotLightDef FxSpotLightDef, *PFxSpotLightDef;
 
 struct FxSpotLightDef { /* PlaceHolder Structure */
@@ -4066,19 +3195,9 @@ typedef struct cmodel_t cmodel_t, *Pcmodel_t;
 struct cmodel_t { /* PlaceHolder Structure */
 };
 
-typedef struct statAddValue_t statAddValue_t, *PstatAddValue_t;
-
-struct statAddValue_t { /* PlaceHolder Structure */
-};
-
 typedef struct Operand Operand, *POperand;
 
 struct Operand { /* PlaceHolder Structure */
-};
-
-typedef struct antilagActorStore_t antilagActorStore_t, *PantilagActorStore_t;
-
-struct antilagActorStore_t { /* PlaceHolder Structure */
 };
 
 typedef struct jqWorker jqWorker, *PjqWorker;
@@ -4093,16 +3212,6 @@ struct SSkinModel { /* PlaceHolder Structure */
 
 typedef enum _XCAMRESOLUTION {
 } _XCAMRESOLUTION;
-
-typedef struct StreamBlockIterator StreamBlockIterator, *PStreamBlockIterator;
-
-struct StreamBlockIterator { /* PlaceHolder Structure */
-};
-
-typedef struct bdReference<bdCookie> bdReference<bdCookie>, *PbdReference<bdCookie>;
-
-struct bdReference<bdCookie> { /* PlaceHolder Structure */
-};
 
 typedef struct GfxWorldFogModifierVolume GfxWorldFogModifierVolume, *PGfxWorldFogModifierVolume;
 
@@ -4124,27 +3233,17 @@ typedef struct XAnimDeltaPartQuat XAnimDeltaPartQuat, *PXAnimDeltaPartQuat;
 struct XAnimDeltaPartQuat { /* PlaceHolder Structure */
 };
 
-typedef union GPUFLOW_INSTRUCTION GPUFLOW_INSTRUCTION, *PGPUFLOW_INSTRUCTION;
-
-union GPUFLOW_INSTRUCTION {
-};
-
 typedef enum IKBoneNames {
 } IKBoneNames;
 
-typedef struct CPointerList<XAUDIO2::CLeapBufferPool::NonStandardBufferSet,1,4294967295,0> CPointerList<XAUDIO2::CLeapBufferPool::NonStandardBufferSet,1,4294967295,0>, *PCPointerList<XAUDIO2::CLeapBufferPool::NonStandardBufferSet,1,4294967295,0>;
+typedef struct dmaterial_t dmaterial_t, *Pdmaterial_t;
 
-struct CPointerList<XAUDIO2::CLeapBufferPool::NonStandardBufferSet,1,4294967295,0> { /* PlaceHolder Structure */
+struct dmaterial_t { /* PlaceHolder Structure */
 };
 
 typedef struct GfxBackEndData GfxBackEndData, *PGfxBackEndData;
 
 struct GfxBackEndData { /* PlaceHolder Structure */
-};
-
-typedef struct dmaterial_t dmaterial_t, *Pdmaterial_t;
-
-struct dmaterial_t { /* PlaceHolder Structure */
 };
 
 typedef struct XAssetList XAssetList, *PXAssetList;
@@ -4167,26 +3266,6 @@ typedef struct DestructiblePose DestructiblePose, *PDestructiblePose;
 struct DestructiblePose { /* PlaceHolder Structure */
 };
 
-typedef struct _D3DGAMMARAMP _D3DGAMMARAMP, *P_D3DGAMMARAMP;
-
-struct _D3DGAMMARAMP { /* PlaceHolder Structure */
-};
-
-typedef struct PathFindInput PathFindInput, *PPathFindInput;
-
-struct PathFindInput { /* PlaceHolder Structure */
-};
-
-typedef union statValue_t statValue_t, *PstatValue_t;
-
-union statValue_t {
-};
-
-typedef struct FxGenerateVertsCmd FxGenerateVertsCmd, *PFxGenerateVertsCmd;
-
-struct FxGenerateVertsCmd { /* PlaceHolder Structure */
-};
-
 typedef struct standard_query standard_query, *Pstandard_query;
 
 struct standard_query { /* PlaceHolder Structure */
@@ -4202,11 +3281,6 @@ typedef struct KeyValuePairs KeyValuePairs, *PKeyValuePairs;
 struct KeyValuePairs { /* PlaceHolder Structure */
 };
 
-typedef struct CXAudio2VoiceCallback CXAudio2VoiceCallback, *PCXAudio2VoiceCallback;
-
-struct CXAudio2VoiceCallback { /* PlaceHolder Structure */
-};
-
 typedef struct GfxWaterBuffer GfxWaterBuffer, *PGfxWaterBuffer;
 
 struct GfxWaterBuffer { /* PlaceHolder Structure */
@@ -4220,11 +3294,6 @@ struct phys_free_list<RagdollBody> { /* PlaceHolder Structure */
 typedef struct pmove_t pmove_t, *Ppmove_t;
 
 struct pmove_t { /* PlaceHolder Structure */
-};
-
-typedef struct LeapVoicePacket LeapVoicePacket, *PLeapVoicePacket;
-
-struct LeapVoicePacket { /* PlaceHolder Structure */
 };
 
 typedef struct MaterialPixelShader MaterialPixelShader, *PMaterialPixelShader;
@@ -4255,29 +3324,6 @@ typedef struct XModelPieces XModelPieces, *PXModelPieces;
 struct XModelPieces { /* PlaceHolder Structure */
 };
 
-typedef struct dwUCDGetUserDetailsTask dwUCDGetUserDetailsTask, *PdwUCDGetUserDetailsTask;
-
-struct dwUCDGetUserDetailsTask { /* PlaceHolder Structure */
-};
-
-typedef enum luiReturnCount_e {
-} luiReturnCount_e;
-
-typedef struct bdDataChunk bdDataChunk, *PbdDataChunk;
-
-struct bdDataChunk { /* PlaceHolder Structure */
-};
-
-typedef struct GfxXModelDrawStream GfxXModelDrawStream, *PGfxXModelDrawStream;
-
-struct GfxXModelDrawStream { /* PlaceHolder Structure */
-};
-
-typedef struct _D3DBOX _D3DBOX, *P_D3DBOX;
-
-struct _D3DBOX { /* PlaceHolder Structure */
-};
-
 typedef struct bdRunnable bdRunnable, *PbdRunnable;
 
 struct bdRunnable { /* PlaceHolder Structure */
@@ -4301,21 +3347,6 @@ typedef struct GamePadCheat GamePadCheat, *PGamePadCheat;
 struct GamePadCheat { /* PlaceHolder Structure */
 };
 
-typedef struct _ETX_PRODUCER _ETX_PRODUCER, *P_ETX_PRODUCER;
-
-struct _ETX_PRODUCER { /* PlaceHolder Structure */
-};
-
-typedef struct PageHeap PageHeap, *PPageHeap;
-
-struct PageHeap { /* PlaceHolder Structure */
-};
-
-typedef struct SndStartAliasInfo SndStartAliasInfo, *PSndStartAliasInfo;
-
-struct SndStartAliasInfo { /* PlaceHolder Structure */
-};
-
 typedef struct collision_material_t collision_material_t, *Pcollision_material_t;
 
 struct collision_material_t { /* PlaceHolder Structure */
@@ -4336,11 +3367,6 @@ typedef struct _ETX_EVENT_DESCRIPTOR _ETX_EVENT_DESCRIPTOR, *P_ETX_EVENT_DESCRIP
 struct _ETX_EVENT_DESCRIPTOR { /* PlaceHolder Structure */
 };
 
-typedef struct phys_gjk_input phys_gjk_input, *Pphys_gjk_input;
-
-struct phys_gjk_input { /* PlaceHolder Structure */
-};
-
 typedef struct scrDebuggerGlob_t scrDebuggerGlob_t, *PscrDebuggerGlob_t;
 
 struct scrDebuggerGlob_t { /* PlaceHolder Structure */
@@ -4356,22 +3382,9 @@ typedef struct RCinematicsBinkDuck RCinematicsBinkDuck, *PRCinematicsBinkDuck;
 struct RCinematicsBinkDuck { /* PlaceHolder Structure */
 };
 
-typedef enum _D3DCOUNTER {
-} _D3DCOUNTER;
-
 typedef struct PhysConstraints PhysConstraints, *PPhysConstraints;
 
 struct PhysConstraints { /* PlaceHolder Structure */
-};
-
-typedef struct GlassPackedOutline GlassPackedOutline, *PGlassPackedOutline;
-
-struct GlassPackedOutline { /* PlaceHolder Structure */
-};
-
-typedef struct bdReference<bdChunk> bdReference<bdChunk>, *PbdReference<bdChunk>;
-
-struct bdReference<bdChunk> { /* PlaceHolder Structure */
 };
 
 typedef struct GfxLightingSH GfxLightingSH, *PGfxLightingSH;
@@ -4394,24 +3407,9 @@ typedef struct GfxPlacement GfxPlacement, *PGfxPlacement;
 struct GfxPlacement { /* PlaceHolder Structure */
 };
 
-typedef struct usercmd_s usercmd_s, *Pusercmd_s;
-
-struct usercmd_s { /* PlaceHolder Structure */
-};
-
-typedef struct _NUICAM_CONTROL_REQUEST _NUICAM_CONTROL_REQUEST, *P_NUICAM_CONTROL_REQUEST;
-
-struct _NUICAM_CONTROL_REQUEST { /* PlaceHolder Structure */
-};
-
 typedef struct GfxPosColorVertex GfxPosColorVertex, *PGfxPosColorVertex;
 
 struct GfxPosColorVertex { /* PlaceHolder Structure */
-};
-
-typedef struct GfxExtraCamParms GfxExtraCamParms, *PGfxExtraCamParms;
-
-struct GfxExtraCamParms { /* PlaceHolder Structure */
 };
 
 typedef enum weaponIconRatioType_t {
@@ -4420,11 +3418,6 @@ typedef enum weaponIconRatioType_t {
 typedef union MaterialVertexStreamRouting MaterialVertexStreamRouting, *PMaterialVertexStreamRouting;
 
 union MaterialVertexStreamRouting {
-};
-
-typedef struct CSchemaData CSchemaData, *PCSchemaData;
-
-struct CSchemaData { /* PlaceHolder Structure */
 };
 
 typedef struct scrVmDebugPub_t scrVmDebugPub_t, *PscrVmDebugPub_t;
@@ -4451,14 +3444,6 @@ typedef struct huffman_t huffman_t, *Phuffman_t;
 
 struct huffman_t { /* PlaceHolder Structure */
 };
-
-typedef struct traceWork_t traceWork_t, *PtraceWork_t;
-
-struct traceWork_t { /* PlaceHolder Structure */
-};
-
-typedef enum turret_handler {
-} turret_handler;
 
 typedef struct bdHeartbeatAckChunk bdHeartbeatAckChunk, *PbdHeartbeatAckChunk;
 
@@ -4496,22 +3481,9 @@ struct DpvsGlob { /* PlaceHolder Structure */
 typedef enum WeapStickinessType {
 } WeapStickinessType;
 
-typedef enum ai_animmode_t {
-} ai_animmode_t;
-
-typedef struct rigid_body rigid_body, *Prigid_body;
-
-struct rigid_body { /* PlaceHolder Structure */
-};
-
 typedef struct scr_animtree_t scr_animtree_t, *Pscr_animtree_t;
 
 struct scr_animtree_t { /* PlaceHolder Structure */
-};
-
-typedef struct SndDspVoiceFilterParam SndDspVoiceFilterParam, *PSndDspVoiceFilterParam;
-
-struct SndDspVoiceFilterParam { /* PlaceHolder Structure */
 };
 
 typedef struct _XCONTENT_DATA _XCONTENT_DATA, *P_XCONTENT_DATA;
@@ -4523,9 +3495,6 @@ typedef struct bdPerformanceValue bdPerformanceValue, *PbdPerformanceValue;
 
 struct bdPerformanceValue { /* PlaceHolder Structure */
 };
-
-typedef enum _NUIP_CAMERA_OWNER {
-} _NUIP_CAMERA_OWNER;
 
 typedef struct AimTarget_Cmd AimTarget_Cmd, *PAimTarget_Cmd;
 
@@ -4567,11 +3536,6 @@ typedef struct bdUnicastConnection bdUnicastConnection, *PbdUnicastConnection;
 struct bdUnicastConnection { /* PlaceHolder Structure */
 };
 
-typedef struct bdReference<bdMessage> bdReference<bdMessage>, *PbdReference<bdMessage>;
-
-struct bdReference<bdMessage> { /* PlaceHolder Structure */
-};
-
 typedef struct FxIntRange FxIntRange, *PFxIntRange;
 
 struct FxIntRange { /* PlaceHolder Structure */
@@ -4595,19 +3559,14 @@ struct rectDef_s { /* PlaceHolder Structure */
 typedef enum WeapOverlayInteface_t {
 } WeapOverlayInteface_t;
 
-typedef struct MaterialTextureDef MaterialTextureDef, *PMaterialTextureDef;
-
-struct MaterialTextureDef { /* PlaceHolder Structure */
-};
-
 typedef struct SlowMotionCommon SlowMotionCommon, *PSlowMotionCommon;
 
 struct SlowMotionCommon { /* PlaceHolder Structure */
 };
 
-typedef struct bdBitBuffer bdBitBuffer, *PbdBitBuffer;
+typedef struct MaterialTextureDef MaterialTextureDef, *PMaterialTextureDef;
 
-struct bdBitBuffer { /* PlaceHolder Structure */
+struct MaterialTextureDef { /* PlaceHolder Structure */
 };
 
 typedef struct RedBlackCache RedBlackCache, *PRedBlackCache;
@@ -4620,11 +3579,6 @@ typedef struct XAnimDeltaPartQuat2 XAnimDeltaPartQuat2, *PXAnimDeltaPartQuat2;
 struct XAnimDeltaPartQuat2 { /* PlaceHolder Structure */
 };
 
-typedef struct CPointerList<XAUDIO2_BUFFER,1,64,0> CPointerList<XAUDIO2_BUFFER,1,64,0>, *PCPointerList<XAUDIO2_BUFFER,1,64,0>;
-
-struct CPointerList<XAUDIO2_BUFFER,1,64,0> { /* PlaceHolder Structure */
-};
-
 typedef union PackedTexCoords PackedTexCoords, *PPackedTexCoords;
 
 union PackedTexCoords {
@@ -4633,16 +3587,6 @@ union PackedTexCoords {
 typedef union PackedLmapCoords PackedLmapCoords, *PPackedLmapCoords;
 
 union PackedLmapCoords {
-};
-
-typedef struct PerfTimerStyle PerfTimerStyle, *PPerfTimerStyle;
-
-struct PerfTimerStyle { /* PlaceHolder Structure */
-};
-
-typedef struct CompassActor CompassActor, *PCompassActor;
-
-struct CompassActor { /* PlaceHolder Structure */
 };
 
 typedef struct bdUCDAccountStatus bdUCDAccountStatus, *PbdUCDAccountStatus;
@@ -4660,6 +3604,11 @@ typedef struct DebugHelpConfiguration DebugHelpConfiguration, *PDebugHelpConfigu
 struct DebugHelpConfiguration { /* PlaceHolder Structure */
 };
 
+typedef struct D3DDevice D3DDevice, *PD3DDevice;
+
+struct D3DDevice { /* PlaceHolder Structure */
+};
+
 typedef struct XSurfaceCollisionAabb XSurfaceCollisionAabb, *PXSurfaceCollisionAabb;
 
 struct XSurfaceCollisionAabb { /* PlaceHolder Structure */
@@ -4668,14 +3617,9 @@ struct XSurfaceCollisionAabb { /* PlaceHolder Structure */
 typedef enum WeapRotateType {
 } WeapRotateType;
 
-typedef struct CustomSearchInfo_FindPathClosestPossible CustomSearchInfo_FindPathClosestPossible, *PCustomSearchInfo_FindPathClosestPossible;
+typedef struct GfxCmdBufInput GfxCmdBufInput, *PGfxCmdBufInput;
 
-struct CustomSearchInfo_FindPathClosestPossible { /* PlaceHolder Structure */
-};
-
-typedef union FxElemExtendedDefPtr FxElemExtendedDefPtr, *PFxElemExtendedDefPtr;
-
-union FxElemExtendedDefPtr {
+struct GfxCmdBufInput { /* PlaceHolder Structure */
 };
 
 typedef struct XAnimDeltaPart XAnimDeltaPart, *PXAnimDeltaPart;
@@ -4683,14 +3627,14 @@ typedef struct XAnimDeltaPart XAnimDeltaPart, *PXAnimDeltaPart;
 struct XAnimDeltaPart { /* PlaceHolder Structure */
 };
 
+typedef union FxElemExtendedDefPtr FxElemExtendedDefPtr, *PFxElemExtendedDefPtr;
+
+union FxElemExtendedDefPtr {
+};
+
 typedef struct WeaponCamo WeaponCamo, *PWeaponCamo;
 
 struct WeaponCamo { /* PlaceHolder Structure */
-};
-
-typedef struct huff_t huff_t, *Phuff_t;
-
-struct huff_t { /* PlaceHolder Structure */
 };
 
 typedef struct STInitParams STInitParams, *PSTInitParams;
@@ -4713,19 +3657,9 @@ typedef struct StreamBackendGlob StreamBackendGlob, *PStreamBackendGlob;
 struct StreamBackendGlob { /* PlaceHolder Structure */
 };
 
-typedef struct IXAudio2EngineCallback IXAudio2EngineCallback, *PIXAudio2EngineCallback;
-
-struct IXAudio2EngineCallback { /* PlaceHolder Structure */
-};
-
 typedef struct MatchMakingInfo MatchMakingInfo, *PMatchMakingInfo;
 
 struct MatchMakingInfo { /* PlaceHolder Structure */
-};
-
-typedef struct MipsterState MipsterState, *PMipsterState;
-
-struct MipsterState { /* PlaceHolder Structure */
 };
 
 typedef enum MaterialWorldVertexFormat {
@@ -4736,14 +3670,14 @@ typedef struct IPakLoadedPackfile IPakLoadedPackfile, *PIPakLoadedPackfile;
 struct IPakLoadedPackfile { /* PlaceHolder Structure */
 };
 
-typedef struct bot_t bot_t, *Pbot_t;
-
-struct bot_t { /* PlaceHolder Structure */
-};
-
 typedef struct bdMatchMakingInfo bdMatchMakingInfo, *PbdMatchMakingInfo;
 
 struct bdMatchMakingInfo { /* PlaceHolder Structure */
+};
+
+typedef struct bot_t bot_t, *Pbot_t;
+
+struct bot_t { /* PlaceHolder Structure */
 };
 
 typedef struct actor_t actor_t, *Pactor_t;
@@ -4766,36 +3700,8 @@ typedef struct pathbasenode_t pathbasenode_t, *Ppathbasenode_t;
 struct pathbasenode_t { /* PlaceHolder Structure */
 };
 
-typedef struct scr_anim_s scr_anim_s, *Pscr_anim_s;
-
-struct scr_anim_s { /* PlaceHolder Structure */
-};
-
-typedef struct _XSTUDIO_IDENTITY_PUBLIC_INDEX_DATA _XSTUDIO_IDENTITY_PUBLIC_INDEX_DATA, *P_XSTUDIO_IDENTITY_PUBLIC_INDEX_DATA;
-
-struct _XSTUDIO_IDENTITY_PUBLIC_INDEX_DATA { /* PlaceHolder Structure */
-};
-
-typedef enum ST_TRACKING_MODE {
-} ST_TRACKING_MODE;
-
 typedef enum weapPositionAnimNum_t {
 } weapPositionAnimNum_t;
-
-typedef struct bdReliableSendWindow bdReliableSendWindow, *PbdReliableSendWindow;
-
-struct bdReliableSendWindow { /* PlaceHolder Structure */
-};
-
-typedef struct checkStopParams_t checkStopParams_t, *PcheckStopParams_t;
-
-struct checkStopParams_t { /* PlaceHolder Structure */
-};
-
-typedef struct SCHEMA_UNION_INFO SCHEMA_UNION_INFO, *PSCHEMA_UNION_INFO;
-
-struct SCHEMA_UNION_INFO { /* PlaceHolder Structure */
-};
 
 typedef struct XRigidVertList XRigidVertList, *PXRigidVertList;
 
@@ -4822,14 +3728,6 @@ typedef struct bdTaskResult bdTaskResult, *PbdTaskResult;
 struct bdTaskResult { /* PlaceHolder Structure */
 };
 
-typedef struct _OBJECT_TYPE _OBJECT_TYPE, *P_OBJECT_TYPE;
-
-struct _OBJECT_TYPE { /* PlaceHolder Structure */
-};
-
-typedef enum GPUCOLORFORMAT {
-} GPUCOLORFORMAT;
-
 typedef struct MenuRow MenuRow, *PMenuRow;
 
 struct MenuRow { /* PlaceHolder Structure */
@@ -4845,19 +3743,6 @@ typedef struct scr_classStruct_t scr_classStruct_t, *Pscr_classStruct_t;
 struct scr_classStruct_t { /* PlaceHolder Structure */
 };
 
-typedef enum profile_setting {
-} profile_setting;
-
-typedef struct CustomSearchInfo_FindCloseNode CustomSearchInfo_FindCloseNode, *PCustomSearchInfo_FindCloseNode;
-
-struct CustomSearchInfo_FindCloseNode { /* PlaceHolder Structure */
-};
-
-typedef struct CompassFakeFire CompassFakeFire, *PCompassFakeFire;
-
-struct CompassFakeFire { /* PlaceHolder Structure */
-};
-
 typedef struct bdFeatureBanInfo bdFeatureBanInfo, *PbdFeatureBanInfo;
 
 struct bdFeatureBanInfo { /* PlaceHolder Structure */
@@ -4868,39 +3753,14 @@ typedef struct DestructibleDef DestructibleDef, *PDestructibleDef;
 struct DestructibleDef { /* PlaceHolder Structure */
 };
 
-typedef struct trace_t trace_t, *Ptrace_t;
+typedef struct bdDataChunk bdDataChunk, *PbdDataChunk;
 
-struct trace_t { /* PlaceHolder Structure */
-};
-
-typedef struct PartyProber PartyProber, *PPartyProber;
-
-struct PartyProber { /* PlaceHolder Structure */
-};
-
-typedef struct STPipelineProcessingState STPipelineProcessingState, *PSTPipelineProcessingState;
-
-struct STPipelineProcessingState { /* PlaceHolder Structure */
+struct bdDataChunk { /* PlaceHolder Structure */
 };
 
 typedef struct bdSingletonRegistryImpl bdSingletonRegistryImpl, *PbdSingletonRegistryImpl;
 
 struct bdSingletonRegistryImpl { /* PlaceHolder Structure */
-};
-
-typedef struct _UCODE_HEADER _UCODE_HEADER, *P_UCODE_HEADER;
-
-struct _UCODE_HEADER { /* PlaceHolder Structure */
-};
-
-typedef struct PhysObjUserData PhysObjUserData, *PPhysObjUserData;
-
-struct PhysObjUserData { /* PlaceHolder Structure */
-};
-
-typedef struct CMarshaller CMarshaller, *PCMarshaller;
-
-struct CMarshaller { /* PlaceHolder Structure */
 };
 
 typedef struct scrMemTreeGlob_t scrMemTreeGlob_t, *PscrMemTreeGlob_t;
@@ -4946,11 +3806,6 @@ typedef struct sharedUiInfo_t sharedUiInfo_t, *PsharedUiInfo_t;
 struct sharedUiInfo_t { /* PlaceHolder Structure */
 };
 
-typedef struct team_move_other_context_t team_move_other_context_t, *Pteam_move_other_context_t;
-
-struct team_move_other_context_t { /* PlaceHolder Structure */
-};
-
 typedef struct CinematicGlob_WebM CinematicGlob_WebM, *PCinematicGlob_WebM;
 
 struct CinematicGlob_WebM { /* PlaceHolder Structure */
@@ -4966,39 +3821,9 @@ typedef struct lagometer_t lagometer_t, *Plagometer_t;
 struct lagometer_t { /* PlaceHolder Structure */
 };
 
-typedef struct DpvsDynamicCellCmd DpvsDynamicCellCmd, *PDpvsDynamicCellCmd;
-
-struct DpvsDynamicCellCmd { /* PlaceHolder Structure */
-};
-
-typedef struct _PageHeap _PageHeap, *P_PageHeap;
-
-struct _PageHeap { /* PlaceHolder Structure */
-};
-
-typedef struct StreamImageBlock StreamImageBlock, *PStreamImageBlock;
-
-struct StreamImageBlock { /* PlaceHolder Structure */
-};
-
-typedef struct scoreInfo_t scoreInfo_t, *PscoreInfo_t;
-
-struct scoreInfo_t { /* PlaceHolder Structure */
-};
-
 typedef struct bdSubscriptionInfo bdSubscriptionInfo, *PbdSubscriptionInfo;
 
 struct bdSubscriptionInfo { /* PlaceHolder Structure */
-};
-
-typedef struct FxCmd FxCmd, *PFxCmd;
-
-struct FxCmd { /* PlaceHolder Structure */
-};
-
-typedef struct GfxModelSkinnedSurface GfxModelSkinnedSurface, *PGfxModelSkinnedSurface;
-
-struct GfxModelSkinnedSurface { /* PlaceHolder Structure */
 };
 
 typedef struct GfxWorldVertexData0 GfxWorldVertexData0, *PGfxWorldVertexData0;
@@ -5016,24 +3841,9 @@ typedef struct bdPreCopyResult bdPreCopyResult, *PbdPreCopyResult;
 struct bdPreCopyResult { /* PlaceHolder Structure */
 };
 
-typedef struct RopeGenerateVertsCmd RopeGenerateVertsCmd, *PRopeGenerateVertsCmd;
-
-struct RopeGenerateVertsCmd { /* PlaceHolder Structure */
-};
-
-typedef struct cachedSnapshot_t cachedSnapshot_t, *PcachedSnapshot_t;
-
-struct cachedSnapshot_t { /* PlaceHolder Structure */
-};
-
 typedef struct phys_simple_allocator<gjk_double_sphere_t> phys_simple_allocator<gjk_double_sphere_t>, *Pphys_simple_allocator<gjk_double_sphere_t>;
 
 struct phys_simple_allocator<gjk_double_sphere_t> { /* PlaceHolder Structure */
-};
-
-typedef struct MemoryFile MemoryFile, *PMemoryFile;
-
-struct MemoryFile { /* PlaceHolder Structure */
 };
 
 typedef struct TriggerSlab TriggerSlab, *PTriggerSlab;
@@ -5066,11 +3876,6 @@ typedef struct GfxFrameStats GfxFrameStats, *PGfxFrameStats;
 struct GfxFrameStats { /* PlaceHolder Structure */
 };
 
-typedef struct CPointerList<XAUDIO2::CX2SourceVoiceXMA::CompletedXmaBuffer,1,4294967295,0> CPointerList<XAUDIO2::CX2SourceVoiceXMA::CompletedXmaBuffer,1,4294967295,0>, *PCPointerList<XAUDIO2::CX2SourceVoiceXMA::CompletedXmaBuffer,1,4294967295,0>;
-
-struct CPointerList<XAUDIO2::CX2SourceVoiceXMA::CompletedXmaBuffer,1,4294967295,0> { /* PlaceHolder Structure */
-};
-
 typedef struct MatchMakingQuery MatchMakingQuery, *PMatchMakingQuery;
 
 struct MatchMakingQuery { /* PlaceHolder Structure */
@@ -5079,11 +3884,6 @@ struct MatchMakingQuery { /* PlaceHolder Structure */
 typedef struct scrMemTreeDebugGlob_t scrMemTreeDebugGlob_t, *PscrMemTreeDebugGlob_t;
 
 struct scrMemTreeDebugGlob_t { /* PlaceHolder Structure */
-};
-
-typedef struct bdReference<bdCommonAddr> bdReference<bdCommonAddr>, *PbdReference<bdCommonAddr>;
-
-struct bdReference<bdCommonAddr> { /* PlaceHolder Structure */
 };
 
 typedef struct sentient_t sentient_t, *Psentient_t;
@@ -5096,11 +3896,6 @@ typedef struct bdPacket bdPacket, *PbdPacket;
 struct bdPacket { /* PlaceHolder Structure */
 };
 
-typedef struct PlayerVehicleState PlayerVehicleState, *PPlayerVehicleState;
-
-struct PlayerVehicleState { /* PlaceHolder Structure */
-};
-
 typedef struct SCRIPT_PENDING_BINUPDATE SCRIPT_PENDING_BINUPDATE, *PSCRIPT_PENDING_BINUPDATE;
 
 struct SCRIPT_PENDING_BINUPDATE { /* PlaceHolder Structure */
@@ -5109,14 +3904,6 @@ struct SCRIPT_PENDING_BINUPDATE { /* PlaceHolder Structure */
 typedef struct GfxLightCorona GfxLightCorona, *PGfxLightCorona;
 
 struct GfxLightCorona { /* PlaceHolder Structure */
-};
-
-typedef enum bdSocketStatusCode {
-} bdSocketStatusCode;
-
-typedef union GPU_INTERPOLATORCONTROL GPU_INTERPOLATORCONTROL, *PGPU_INTERPOLATORCONTROL;
-
-union GPU_INTERPOLATORCONTROL {
 };
 
 typedef struct GfxWorld GfxWorld, *PGfxWorld;
@@ -5132,11 +3919,6 @@ struct FontIconEntry { /* PlaceHolder Structure */
 typedef enum ControllerIndex_t {
 } ControllerIndex_t;
 
-typedef struct bdReference<bdPendingBufferTransfer> bdReference<bdPendingBufferTransfer>, *PbdReference<bdPendingBufferTransfer>;
-
-struct bdReference<bdPendingBufferTransfer> { /* PlaceHolder Structure */
-};
-
 typedef struct bgsClientFieldCallbacks_s bgsClientFieldCallbacks_s, *PbgsClientFieldCallbacks_s;
 
 struct bgsClientFieldCallbacks_s { /* PlaceHolder Structure */
@@ -5145,16 +3927,6 @@ struct bgsClientFieldCallbacks_s { /* PlaceHolder Structure */
 typedef struct SurfaceTypeSoundList SurfaceTypeSoundList, *PSurfaceTypeSoundList;
 
 struct SurfaceTypeSoundList { /* PlaceHolder Structure */
-};
-
-typedef struct CXLiveAsyncTask CXLiveAsyncTask, *PCXLiveAsyncTask;
-
-struct CXLiveAsyncTask { /* PlaceHolder Structure */
-};
-
-typedef struct CompassGuidedMissile CompassGuidedMissile, *PCompassGuidedMissile;
-
-struct CompassGuidedMissile { /* PlaceHolder Structure */
 };
 
 typedef struct MaterialShaderArgument MaterialShaderArgument, *PMaterialShaderArgument;
@@ -5172,11 +3944,6 @@ typedef union operandInternalDataUnion operandInternalDataUnion, *PoperandIntern
 union operandInternalDataUnion {
 };
 
-typedef struct SaveHeader SaveHeader, *PSaveHeader;
-
-struct SaveHeader { /* PlaceHolder Structure */
-};
-
 typedef struct ddlMemberDef_t ddlMemberDef_t, *PddlMemberDef_t;
 
 struct ddlMemberDef_t { /* PlaceHolder Structure */
@@ -5185,11 +3952,6 @@ struct ddlMemberDef_t { /* PlaceHolder Structure */
 typedef struct MatchmakingLogData MatchmakingLogData, *PMatchmakingLogData;
 
 struct MatchmakingLogData { /* PlaceHolder Structure */
-};
-
-typedef struct bdYouTubeUserToken bdYouTubeUserToken, *PbdYouTubeUserToken;
-
-struct bdYouTubeUserToken { /* PlaceHolder Structure */
 };
 
 typedef union XAnimDynamicIndices XAnimDynamicIndices, *PXAnimDynamicIndices;
@@ -5210,11 +3972,6 @@ struct CustomCodeConstantMapping { /* PlaceHolder Structure */
 typedef enum tracerType_t {
 } tracerType_t;
 
-typedef struct _NUI_HEAD_ORIENTATION_FRAME _NUI_HEAD_ORIENTATION_FRAME, *P_NUI_HEAD_ORIENTATION_FRAME;
-
-struct _NUI_HEAD_ORIENTATION_FRAME { /* PlaceHolder Structure */
-};
-
 typedef struct CPartyLib CPartyLib, *PCPartyLib;
 
 struct CPartyLib { /* PlaceHolder Structure */
@@ -5223,16 +3980,6 @@ struct CPartyLib { /* PlaceHolder Structure */
 typedef struct _ETX_COMPONENT_ID _ETX_COMPONENT_ID, *P_ETX_COMPONENT_ID;
 
 struct _ETX_COMPONENT_ID { /* PlaceHolder Structure */
-};
-
-typedef struct bdAddr bdAddr, *PbdAddr;
-
-struct bdAddr { /* PlaceHolder Structure */
-};
-
-typedef struct STHeadProposal STHeadProposal, *PSTHeadProposal;
-
-struct STHeadProposal { /* PlaceHolder Structure */
 };
 
 typedef struct bdUCDAccountID bdUCDAccountID, *PbdUCDAccountID;
@@ -5245,22 +3992,9 @@ typedef struct HashEntry HashEntry, *PHashEntry;
 struct HashEntry { /* PlaceHolder Structure */
 };
 
-typedef enum _XCAMFRAMERATE {
-} _XCAMFRAMERATE;
-
-typedef struct rigid_body_constraint_point rigid_body_constraint_point, *Prigid_body_constraint_point;
-
-struct rigid_body_constraint_point { /* PlaceHolder Structure */
-};
-
 typedef struct SndRuntimeAssetBank SndRuntimeAssetBank, *PSndRuntimeAssetBank;
 
 struct SndRuntimeAssetBank { /* PlaceHolder Structure */
-};
-
-typedef struct GfxModelSurfaceInfo GfxModelSurfaceInfo, *PGfxModelSurfaceInfo;
-
-struct GfxModelSurfaceInfo { /* PlaceHolder Structure */
 };
 
 typedef struct complex_s complex_s, *Pcomplex_s;
@@ -5306,17 +4040,9 @@ typedef struct bdUserInfo bdUserInfo, *PbdUserInfo;
 struct bdUserInfo { /* PlaceHolder Structure */
 };
 
-typedef enum UIContextIndex_t {
-} UIContextIndex_t;
-
 typedef struct WeaponCamoMaterialSet WeaponCamoMaterialSet, *PWeaponCamoMaterialSet;
 
 struct WeaponCamoMaterialSet { /* PlaceHolder Structure */
-};
-
-typedef struct MarkInfo MarkInfo, *PMarkInfo;
-
-struct MarkInfo { /* PlaceHolder Structure */
 };
 
 typedef struct XAnimDeltaPartQuatDataFrames XAnimDeltaPartQuatDataFrames, *PXAnimDeltaPartQuatDataFrames;
@@ -5334,16 +4060,6 @@ typedef struct ZBarrierDef ZBarrierDef, *PZBarrierDef;
 struct ZBarrierDef { /* PlaceHolder Structure */
 };
 
-typedef struct bdArray<bdString> bdArray<bdString>, *PbdArray<bdString>;
-
-struct bdArray<bdString> { /* PlaceHolder Structure */
-};
-
-typedef struct GfxImageFilter GfxImageFilter, *PGfxImageFilter;
-
-struct GfxImageFilter { /* PlaceHolder Structure */
-};
-
 typedef struct ButtonToCodeMap_t ButtonToCodeMap_t, *PButtonToCodeMap_t;
 
 struct ButtonToCodeMap_t { /* PlaceHolder Structure */
@@ -5359,47 +4075,9 @@ typedef struct bdInitChunk bdInitChunk, *PbdInitChunk;
 struct bdInitChunk { /* PlaceHolder Structure */
 };
 
-typedef struct actor_physics_t actor_physics_t, *Pactor_physics_t;
-
-struct actor_physics_t { /* PlaceHolder Structure */
-};
-
-typedef struct CPointerList<LEAPCORE::Command,16,4294967295,4> CPointerList<LEAPCORE::Command,16,4294967295,4>, *PCPointerList<LEAPCORE::Command,16,4294967295,4>;
-
-struct CPointerList<LEAPCORE::Command,16,4294967295,4> { /* PlaceHolder Structure */
-};
-
-typedef struct HksCompilerSettings HksCompilerSettings, *PHksCompilerSettings;
-
-struct HksCompilerSettings { /* PlaceHolder Structure */
-};
-
-typedef struct LUI LUI, *PLUI;
-
-struct LUI { /* PlaceHolder Structure */
-};
-
-typedef struct phys_wheel_collide_info phys_wheel_collide_info, *Pphys_wheel_collide_info;
-
-struct phys_wheel_collide_info { /* PlaceHolder Structure */
-};
-
-typedef struct _NUI_TILT_OBJECTS _NUI_TILT_OBJECTS, *P_NUI_TILT_OBJECTS;
-
-struct _NUI_TILT_OBJECTS { /* PlaceHolder Structure */
-};
-
 typedef struct overlay_info_t overlay_info_t, *Poverlay_info_t;
 
 struct overlay_info_t { /* PlaceHolder Structure */
-};
-
-typedef enum demoBookmarkType {
-} demoBookmarkType;
-
-typedef struct rigid_body_constraint_hinge rigid_body_constraint_hinge, *Prigid_body_constraint_hinge;
-
-struct rigid_body_constraint_hinge { /* PlaceHolder Structure */
 };
 
 typedef struct GfxReflectionProbeStreamPart GfxReflectionProbeStreamPart, *PGfxReflectionProbeStreamPart;
@@ -5407,14 +4085,14 @@ typedef struct GfxReflectionProbeStreamPart GfxReflectionProbeStreamPart, *PGfxR
 struct GfxReflectionProbeStreamPart { /* PlaceHolder Structure */
 };
 
-typedef struct uiInfo_s uiInfo_s, *PuiInfo_s;
-
-struct uiInfo_s { /* PlaceHolder Structure */
-};
-
 typedef struct GfxLightRegionHull GfxLightRegionHull, *PGfxLightRegionHull;
 
 struct GfxLightRegionHull { /* PlaceHolder Structure */
+};
+
+typedef struct uiInfo_s uiInfo_s, *PuiInfo_s;
+
+struct uiInfo_s { /* PlaceHolder Structure */
 };
 
 typedef struct TaskDefinition TaskDefinition, *PTaskDefinition;
@@ -5426,9 +4104,6 @@ typedef struct destructible_gamestate destructible_gamestate, *Pdestructible_gam
 
 struct destructible_gamestate { /* PlaceHolder Structure */
 };
-
-typedef enum MarkFragmentsAgainstEnum {
-} MarkFragmentsAgainstEnum;
 
 typedef struct __vector4 __vector4, *P__vector4;
 
@@ -5460,21 +4135,6 @@ typedef struct MemoryNode MemoryNode, *PMemoryNode;
 struct MemoryNode { /* PlaceHolder Structure */
 };
 
-typedef struct GfxCmdBufPrimState GfxCmdBufPrimState, *PGfxCmdBufPrimState;
-
-struct GfxCmdBufPrimState { /* PlaceHolder Structure */
-};
-
-typedef union GPU_CONTEXTMISC GPU_CONTEXTMISC, *PGPU_CONTEXTMISC;
-
-union GPU_CONTEXTMISC {
-};
-
-typedef struct bdRSAKey bdRSAKey, *PbdRSAKey;
-
-struct bdRSAKey { /* PlaceHolder Structure */
-};
-
 typedef union CollisionAabbTreeIndex CollisionAabbTreeIndex, *PCollisionAabbTreeIndex;
 
 union CollisionAabbTreeIndex {
@@ -5485,11 +4145,6 @@ typedef struct ClientTriggers ClientTriggers, *PClientTriggers;
 struct ClientTriggers { /* PlaceHolder Structure */
 };
 
-typedef struct SndDspVoiceFilterState SndDspVoiceFilterState, *PSndDspVoiceFilterState;
-
-struct SndDspVoiceFilterState { /* PlaceHolder Structure */
-};
-
 typedef enum expOperationEnum {
 } expOperationEnum;
 
@@ -5498,24 +4153,9 @@ typedef struct mapping_data_t mapping_data_t, *Pmapping_data_t;
 struct mapping_data_t { /* PlaceHolder Structure */
 };
 
-typedef struct SndAssetToLoad SndAssetToLoad, *PSndAssetToLoad;
-
-struct SndAssetToLoad { /* PlaceHolder Structure */
-};
-
 typedef struct ddlDef_t ddlDef_t, *PddlDef_t;
 
 struct ddlDef_t { /* PlaceHolder Structure */
-};
-
-typedef struct CNonBlockingQueue<XAUDIO2::CX2SourceVoiceWMA::SWMABufferParameters*> CNonBlockingQueue<XAUDIO2::CX2SourceVoiceWMA::SWMABufferParameters*>, *PCNonBlockingQueue<XAUDIO2::CX2SourceVoiceWMA::SWMABufferParameters*>;
-
-struct CNonBlockingQueue<XAUDIO2::CX2SourceVoiceWMA::SWMABufferParameters*> { /* PlaceHolder Structure */
-};
-
-typedef struct _XSESSION_LOCAL_DETAILS _XSESSION_LOCAL_DETAILS, *P_XSESSION_LOCAL_DETAILS;
-
-struct _XSESSION_LOCAL_DETAILS { /* PlaceHolder Structure */
 };
 
 typedef struct _D3DVIEWPORT9 _D3DVIEWPORT9, *P_D3DVIEWPORT9;
@@ -5553,11 +4193,6 @@ typedef union expressionRpnDataUnion expressionRpnDataUnion, *PexpressionRpnData
 union expressionRpnDataUnion {
 };
 
-typedef struct CPointerList<XAUDIO2::CX2SourceVoice::DeferredStartStopInfo,16,4294967295,0> CPointerList<XAUDIO2::CX2SourceVoice::DeferredStartStopInfo,16,4294967295,0>, *PCPointerList<XAUDIO2::CX2SourceVoice::DeferredStartStopInfo,16,4294967295,0>;
-
-struct CPointerList<XAUDIO2::CX2SourceVoice::DeferredStartStopInfo,16,4294967295,0> { /* PlaceHolder Structure */
-};
-
 typedef struct MaterialMemory MaterialMemory, *PMaterialMemory;
 
 struct MaterialMemory { /* PlaceHolder Structure */
@@ -5571,11 +4206,6 @@ struct bdURL { /* PlaceHolder Structure */
 typedef enum weapProjExposion_t {
 } weapProjExposion_t;
 
-typedef struct CPointerList<XAUDIO2::CPhysicalMemoryPool::CBlock::CRegion,8,4294967295,0> CPointerList<XAUDIO2::CPhysicalMemoryPool::CBlock::CRegion,8,4294967295,0>, *PCPointerList<XAUDIO2::CPhysicalMemoryPool::CBlock::CRegion,8,4294967295,0>;
-
-struct CPointerList<XAUDIO2::CPhysicalMemoryPool::CBlock::CRegion,8,4294967295,0> { /* PlaceHolder Structure */
-};
-
 typedef struct MaterialStreamRouting MaterialStreamRouting, *PMaterialStreamRouting;
 
 struct MaterialStreamRouting { /* PlaceHolder Structure */
@@ -5586,16 +4216,6 @@ typedef struct SortData SortData, *PSortData;
 struct SortData { /* PlaceHolder Structure */
 };
 
-typedef struct netadr_t netadr_t, *Pnetadr_t;
-
-struct netadr_t { /* PlaceHolder Structure */
-};
-
-typedef struct uJson uJson, *PuJson;
-
-struct uJson { /* PlaceHolder Structure */
-};
-
 typedef union FxElemDefVisuals FxElemDefVisuals, *PFxElemDefVisuals;
 
 union FxElemDefVisuals {
@@ -5604,11 +4224,6 @@ union FxElemDefVisuals {
 typedef struct serverStaticHeader_t serverStaticHeader_t, *PserverStaticHeader_t;
 
 struct serverStaticHeader_t { /* PlaceHolder Structure */
-};
-
-typedef struct XAnimTree_s XAnimTree_s, *PXAnimTree_s;
-
-struct XAnimTree_s { /* PlaceHolder Structure */
 };
 
 typedef enum DynEntityType {
@@ -5654,11 +4269,6 @@ typedef struct cgMedia_t cgMedia_t, *PcgMedia_t;
 struct cgMedia_t { /* PlaceHolder Structure */
 };
 
-typedef struct FxMarkTri FxMarkTri, *PFxMarkTri;
-
-struct FxMarkTri { /* PlaceHolder Structure */
-};
-
 typedef struct phys_simple_allocator<pathnode_parent_t> phys_simple_allocator<pathnode_parent_t>, *Pphys_simple_allocator<pathnode_parent_t>;
 
 struct phys_simple_allocator<pathnode_parent_t> { /* PlaceHolder Structure */
@@ -5679,19 +4289,9 @@ typedef struct RagdollDef RagdollDef, *PRagdollDef;
 struct RagdollDef { /* PlaceHolder Structure */
 };
 
-typedef struct footstepEvent_t footstepEvent_t, *PfootstepEvent_t;
-
-struct footstepEvent_t { /* PlaceHolder Structure */
-};
-
 typedef struct flameRender_s flameRender_s, *PflameRender_s;
 
 struct flameRender_s { /* PlaceHolder Structure */
-};
-
-typedef struct weaponState_t weaponState_t, *PweaponState_t;
-
-struct weaponState_t { /* PlaceHolder Structure */
 };
 
 typedef struct contact_t contact_t, *Pcontact_t;
@@ -5702,21 +4302,6 @@ struct contact_t { /* PlaceHolder Structure */
 typedef struct clientActive_t clientActive_t, *PclientActive_t;
 
 struct clientActive_t { /* PlaceHolder Structure */
-};
-
-typedef struct _D3DPWLGAMMA _D3DPWLGAMMA, *P_D3DPWLGAMMA;
-
-struct _D3DPWLGAMMA { /* PlaceHolder Structure */
-};
-
-typedef struct MessageWindow MessageWindow, *PMessageWindow;
-
-struct MessageWindow { /* PlaceHolder Structure */
-};
-
-typedef struct FxTrail FxTrail, *PFxTrail;
-
-struct FxTrail { /* PlaceHolder Structure */
 };
 
 typedef struct bdMessagingGroup bdMessagingGroup, *PbdMessagingGroup;
@@ -5734,11 +4319,6 @@ typedef struct GfxLutVolume GfxLutVolume, *PGfxLutVolume;
 struct GfxLutVolume { /* PlaceHolder Structure */
 };
 
-typedef struct NUIP_FRAME_PROCESSING_STATE NUIP_FRAME_PROCESSING_STATE, *PNUIP_FRAME_PROCESSING_STATE;
-
-struct NUIP_FRAME_PROCESSING_STATE { /* PlaceHolder Structure */
-};
-
 typedef struct StackAllocator StackAllocator, *PStackAllocator;
 
 struct StackAllocator { /* PlaceHolder Structure */
@@ -5752,11 +4332,6 @@ struct bdSAckChunk { /* PlaceHolder Structure */
 typedef struct bdConsoleID bdConsoleID, *PbdConsoleID;
 
 struct bdConsoleID { /* PlaceHolder Structure */
-};
-
-typedef struct bdAuthInfo bdAuthInfo, *PbdAuthInfo;
-
-struct bdAuthInfo { /* PlaceHolder Structure */
 };
 
 typedef struct DpvsPlane DpvsPlane, *PDpvsPlane;
@@ -5787,16 +4362,6 @@ struct bdBoolResult { /* PlaceHolder Structure */
 typedef struct TraceThreadInfo TraceThreadInfo, *PTraceThreadInfo;
 
 struct TraceThreadInfo { /* PlaceHolder Structure */
-};
-
-typedef struct NUIP_IMAGE_FRAME NUIP_IMAGE_FRAME, *PNUIP_IMAGE_FRAME;
-
-struct NUIP_IMAGE_FRAME { /* PlaceHolder Structure */
-};
-
-typedef struct VehicleJitter VehicleJitter, *PVehicleJitter;
-
-struct VehicleJitter { /* PlaceHolder Structure */
 };
 
 typedef struct GfxHeroLightTree GfxHeroLightTree, *PGfxHeroLightTree;
@@ -5852,11 +4417,6 @@ typedef struct bdSummaryMetaHandler bdSummaryMetaHandler, *PbdSummaryMetaHandler
 struct bdSummaryMetaHandler { /* PlaceHolder Structure */
 };
 
-typedef union TaggedIndex TaggedIndex, *PTaggedIndex;
-
-union TaggedIndex {
-};
-
 typedef struct bdNotification bdNotification, *PbdNotification;
 
 struct bdNotification { /* PlaceHolder Structure */
@@ -5865,11 +4425,6 @@ struct bdNotification { /* PlaceHolder Structure */
 typedef struct TriggerHull TriggerHull, *PTriggerHull;
 
 struct TriggerHull { /* PlaceHolder Structure */
-};
-
-typedef struct tagPOINT tagPOINT, *PtagPOINT;
-
-struct tagPOINT { /* PlaceHolder Structure */
 };
 
 typedef struct CollisionPartition CollisionPartition, *PCollisionPartition;
@@ -5882,16 +4437,6 @@ typedef struct PublicTeamProfile PublicTeamProfile, *PPublicTeamProfile;
 struct PublicTeamProfile { /* PlaceHolder Structure */
 };
 
-typedef struct ILeapLock ILeapLock, *PILeapLock;
-
-struct ILeapLock { /* PlaceHolder Structure */
-};
-
-typedef struct SCHEMA_CONFORMANCE_INFO SCHEMA_CONFORMANCE_INFO, *PSCHEMA_CONFORMANCE_INFO;
-
-struct SCHEMA_CONFORMANCE_INFO { /* PlaceHolder Structure */
-};
-
 typedef struct HksObject HksObject, *PHksObject;
 
 struct HksObject { /* PlaceHolder Structure */
@@ -5902,27 +4447,9 @@ typedef struct clientConnection_t clientConnection_t, *PclientConnection_t;
 struct clientConnection_t { /* PlaceHolder Structure */
 };
 
-typedef struct IKJointBones IKJointBones, *PIKJointBones;
-
-struct IKJointBones { /* PlaceHolder Structure */
-};
-
 typedef struct cg_level_locals_t cg_level_locals_t, *Pcg_level_locals_t;
 
 struct cg_level_locals_t { /* PlaceHolder Structure */
-};
-
-typedef struct _D3DRECT _D3DRECT, *P_D3DRECT;
-
-struct _D3DRECT { /* PlaceHolder Structure */
-};
-
-typedef enum actor_think_result_t {
-} actor_think_result_t;
-
-typedef struct XDoll_ConstraintInfo XDoll_ConstraintInfo, *PXDoll_ConstraintInfo;
-
-struct XDoll_ConstraintInfo { /* PlaceHolder Structure */
 };
 
 typedef struct dynent_hit dynent_hit, *Pdynent_hit;
@@ -5930,42 +4457,14 @@ typedef struct dynent_hit dynent_hit, *Pdynent_hit;
 struct dynent_hit { /* PlaceHolder Structure */
 };
 
-typedef union GPUSHADER_INSTRUCTION GPUSHADER_INSTRUCTION, *PGPUSHADER_INSTRUCTION;
-
-union GPUSHADER_INSTRUCTION {
-};
-
 typedef struct ping_t ping_t, *Pping_t;
 
 struct ping_t { /* PlaceHolder Structure */
 };
 
-typedef struct GSC_IMPORT_ITEM GSC_IMPORT_ITEM, *PGSC_IMPORT_ITEM;
-
-struct GSC_IMPORT_ITEM { /* PlaceHolder Structure */
-};
-
-typedef struct bdReference<bdLobbyConnection> bdReference<bdLobbyConnection>, *PbdReference<bdLobbyConnection>;
-
-struct bdReference<bdLobbyConnection> { /* PlaceHolder Structure */
-};
-
 typedef struct LocaleGeographicalRegionLookup LocaleGeographicalRegionLookup, *PLocaleGeographicalRegionLookup;
 
 struct LocaleGeographicalRegionLookup { /* PlaceHolder Structure */
-};
-
-typedef struct CPointerList<XAUDIO2::CX2Engine::SubmixStage,1,4294967295,0> CPointerList<XAUDIO2::CX2Engine::SubmixStage,1,4294967295,0>, *PCPointerList<XAUDIO2::CX2Engine::SubmixStage,1,4294967295,0>;
-
-struct CPointerList<XAUDIO2::CX2Engine::SubmixStage,1,4294967295,0> { /* PlaceHolder Structure */
-};
-
-typedef enum SndOverlayType {
-} SndOverlayType;
-
-typedef struct FxPool<FxElem,FxElemContainer> FxPool<FxElem,FxElemContainer>, *PFxPool<FxElem,FxElemContainer>;
-
-struct FxPool<FxElem,FxElemContainer> { /* PlaceHolder Structure */
 };
 
 typedef struct BrushWrapper BrushWrapper, *PBrushWrapper;
@@ -5993,11 +4492,6 @@ typedef struct ddlRoot_t ddlRoot_t, *PddlRoot_t;
 struct ddlRoot_t { /* PlaceHolder Structure */
 };
 
-typedef struct PCacheLeagueTeamInfo PCacheLeagueTeamInfo, *PPCacheLeagueTeamInfo;
-
-struct PCacheLeagueTeamInfo { /* PlaceHolder Structure */
-};
-
 typedef struct SunLightParseParams SunLightParseParams, *PSunLightParseParams;
 
 struct SunLightParseParams { /* PlaceHolder Structure */
@@ -6007,9 +4501,6 @@ typedef struct OcclusionQuery OcclusionQuery, *POcclusionQuery;
 
 struct OcclusionQuery { /* PlaceHolder Structure */
 };
-
-typedef enum GPUTimerId {
-} GPUTimerId;
 
 typedef struct SSkinShaders SSkinShaders, *PSSkinShaders;
 
@@ -6021,23 +4512,10 @@ typedef struct SndVolumeGroup SndVolumeGroup, *PSndVolumeGroup;
 struct SndVolumeGroup { /* PlaceHolder Structure */
 };
 
-typedef struct moveclip_t moveclip_t, *Pmoveclip_t;
-
-struct moveclip_t { /* PlaceHolder Structure */
-};
-
 typedef struct ItemKeyHandler ItemKeyHandler, *PItemKeyHandler;
 
 struct ItemKeyHandler { /* PlaceHolder Structure */
 };
-
-typedef struct svEntity_s svEntity_s, *PsvEntity_s;
-
-struct svEntity_s { /* PlaceHolder Structure */
-};
-
-typedef enum _PixGroupsType {
-} _PixGroupsType;
 
 typedef struct r_globals_t r_globals_t, *Pr_globals_t;
 
@@ -6059,6 +4537,11 @@ typedef union pathnode_tree_info_t pathnode_tree_info_t, *Ppathnode_tree_info_t;
 union pathnode_tree_info_t {
 };
 
+typedef struct PartyData_s PartyData_s, *PPartyData_s;
+
+struct PartyData_s { /* PlaceHolder Structure */
+};
+
 typedef struct level_locals_t level_locals_t, *Plevel_locals_t;
 
 struct level_locals_t { /* PlaceHolder Structure */
@@ -6074,16 +4557,6 @@ typedef struct AddonMapEnts AddonMapEnts, *PAddonMapEnts;
 struct AddonMapEnts { /* PlaceHolder Structure */
 };
 
-typedef struct bdStreamSocket bdStreamSocket, *PbdStreamSocket;
-
-struct bdStreamSocket { /* PlaceHolder Structure */
-};
-
-typedef struct FxPostLightInfo FxPostLightInfo, *PFxPostLightInfo;
-
-struct FxPostLightInfo { /* PlaceHolder Structure */
-};
-
 typedef struct bdEventInfo bdEventInfo, *PbdEventInfo;
 
 struct bdEventInfo { /* PlaceHolder Structure */
@@ -6092,14 +4565,6 @@ struct bdEventInfo { /* PlaceHolder Structure */
 typedef struct badplace_t badplace_t, *Pbadplace_t;
 
 struct badplace_t { /* PlaceHolder Structure */
-};
-
-typedef enum CubemapShot {
-} CubemapShot;
-
-typedef struct CompassZombie CompassZombie, *PCompassZombie;
-
-struct CompassZombie { /* PlaceHolder Structure */
 };
 
 typedef enum ammoCounterClipType_t {
@@ -6130,24 +4595,9 @@ typedef struct bdChannelInfo bdChannelInfo, *PbdChannelInfo;
 struct bdChannelInfo { /* PlaceHolder Structure */
 };
 
-typedef struct SndVoice SndVoice, *PSndVoice;
-
-struct SndVoice { /* PlaceHolder Structure */
-};
-
-typedef struct XAnimCalcAnimInfo XAnimCalcAnimInfo, *PXAnimCalcAnimInfo;
-
-struct XAnimCalcAnimInfo { /* PlaceHolder Structure */
-};
-
 typedef struct FxElemVec3Range FxElemVec3Range, *PFxElemVec3Range;
 
 struct FxElemVec3Range { /* PlaceHolder Structure */
-};
-
-typedef struct NitrousVehicle NitrousVehicle, *PNitrousVehicle;
-
-struct NitrousVehicle { /* PlaceHolder Structure */
 };
 
 typedef struct NUIP_RUNTIME_STATE NUIP_RUNTIME_STATE, *PNUIP_RUNTIME_STATE;
@@ -6158,11 +4608,6 @@ struct NUIP_RUNTIME_STATE { /* PlaceHolder Structure */
 typedef struct GlassDef GlassDef, *PGlassDef;
 
 struct GlassDef { /* PlaceHolder Structure */
-};
-
-typedef struct team_move_context_t team_move_context_t, *Pteam_move_context_t;
-
-struct team_move_context_t { /* PlaceHolder Structure */
 };
 
 typedef struct path_t path_t, *Ppath_t;
@@ -6205,31 +4650,8 @@ typedef struct GfxUI3DStack GfxUI3DStack, *PGfxUI3DStack;
 struct GfxUI3DStack { /* PlaceHolder Structure */
 };
 
-typedef enum SaveType {
-} SaveType;
-
-typedef struct CPointerList<XAUDIO2::CX2Voice,1,4294967295,0> CPointerList<XAUDIO2::CX2Voice,1,4294967295,0>, *PCPointerList<XAUDIO2::CX2Voice,1,4294967295,0>;
-
-struct CPointerList<XAUDIO2::CX2Voice,1,4294967295,0> { /* PlaceHolder Structure */
-};
-
-typedef struct GfxCmdBufSourceState GfxCmdBufSourceState, *PGfxCmdBufSourceState;
-
-struct GfxCmdBufSourceState { /* PlaceHolder Structure */
-};
-
 typedef enum LbColType {
 } LbColType;
-
-typedef struct GfxSunShadowProjection GfxSunShadowProjection, *PGfxSunShadowProjection;
-
-struct GfxSunShadowProjection { /* PlaceHolder Structure */
-};
-
-typedef struct CPointerList<LEAPCORE::CBaseSkin,16,4294967295,0> CPointerList<LEAPCORE::CBaseSkin,16,4294967295,0>, *PCPointerList<LEAPCORE::CBaseSkin,16,4294967295,0>;
-
-struct CPointerList<LEAPCORE::CBaseSkin,16,4294967295,0> { /* PlaceHolder Structure */
-};
 
 typedef struct MaterialInfo MaterialInfo, *PMaterialInfo;
 
@@ -6251,35 +4673,14 @@ typedef struct _gscBuiltinProfileInfo_t _gscBuiltinProfileInfo_t, *P_gscBuiltinP
 struct _gscBuiltinProfileInfo_t { /* PlaceHolder Structure */
 };
 
-typedef struct bdReference<bdAddrHandle> bdReference<bdAddrHandle>, *PbdReference<bdAddrHandle>;
-
-struct bdReference<bdAddrHandle> { /* PlaceHolder Structure */
-};
-
-typedef enum HEAD_PROPOSAL_ENGINE {
-} HEAD_PROPOSAL_ENGINE;
-
-typedef enum LaserOwnerEnum {
-} LaserOwnerEnum;
-
 typedef struct _NUI_SKELETON_FRAME _NUI_SKELETON_FRAME, *P_NUI_SKELETON_FRAME;
 
 struct _NUI_SKELETON_FRAME { /* PlaceHolder Structure */
 };
 
-typedef struct pulse_sum_point pulse_sum_point, *Ppulse_sum_point;
-
-struct pulse_sum_point { /* PlaceHolder Structure */
-};
-
 typedef struct phys_simple_allocator<gjk_cylinder_t> phys_simple_allocator<gjk_cylinder_t>, *Pphys_simple_allocator<gjk_cylinder_t>;
 
 struct phys_simple_allocator<gjk_cylinder_t> { /* PlaceHolder Structure */
-};
-
-typedef struct ExtraCamLodInfo ExtraCamLodInfo, *PExtraCamLodInfo;
-
-struct ExtraCamLodInfo { /* PlaceHolder Structure */
 };
 
 typedef struct tlAtomicMutex tlAtomicMutex, *PtlAtomicMutex;
@@ -6295,11 +4696,6 @@ struct pathnode_t { /* PlaceHolder Structure */
 typedef struct cgCloud_t cgCloud_t, *PcgCloud_t;
 
 struct cgCloud_t { /* PlaceHolder Structure */
-};
-
-typedef struct GfxDrawPrimArgs GfxDrawPrimArgs, *PGfxDrawPrimArgs;
-
-struct GfxDrawPrimArgs { /* PlaceHolder Structure */
 };
 
 typedef struct bdLeagueTeamInfo bdLeagueTeamInfo, *PbdLeagueTeamInfo;
@@ -6332,11 +4728,6 @@ typedef struct cLeafBrushNode_s cLeafBrushNode_s, *PcLeafBrushNode_s;
 struct cLeafBrushNode_s { /* PlaceHolder Structure */
 };
 
-typedef struct segment segment, *Psegment;
-
-struct segment { /* PlaceHolder Structure */
-};
-
 typedef struct PlayerDetails PlayerDetails, *PPlayerDetails;
 
 struct PlayerDetails { /* PlaceHolder Structure */
@@ -6347,29 +4738,9 @@ typedef struct GfxSkyGridVolume GfxSkyGridVolume, *PGfxSkyGridVolume;
 struct GfxSkyGridVolume { /* PlaceHolder Structure */
 };
 
-typedef struct _XGPOINT3D _XGPOINT3D, *P_XGPOINT3D;
-
-struct _XGPOINT3D { /* PlaceHolder Structure */
-};
-
-typedef struct CPointerList<XAUDIO2::CX2Voice::CVoiceSend,1,4294967295,0> CPointerList<XAUDIO2::CX2Voice::CVoiceSend,1,4294967295,0>, *PCPointerList<XAUDIO2::CX2Voice::CVoiceSend,1,4294967295,0>;
-
-struct CPointerList<XAUDIO2::CX2Voice::CVoiceSend,1,4294967295,0> { /* PlaceHolder Structure */
-};
-
-typedef struct XAUDIO2_BUFFER XAUDIO2_BUFFER, *PXAUDIO2_BUFFER;
-
-struct XAUDIO2_BUFFER { /* PlaceHolder Structure */
-};
-
 typedef struct destructible_hit destructible_hit, *Pdestructible_hit;
 
 struct destructible_hit { /* PlaceHolder Structure */
-};
-
-typedef struct CPointerList<LEAPCORE::IGraphNode,16,4294967295,0> CPointerList<LEAPCORE::IGraphNode,16,4294967295,0>, *PCPointerList<LEAPCORE::IGraphNode,16,4294967295,0>;
-
-struct CPointerList<LEAPCORE::IGraphNode,16,4294967295,0> { /* PlaceHolder Structure */
 };
 
 typedef struct FxElemVisStateSample FxElemVisStateSample, *PFxElemVisStateSample;
@@ -6380,16 +4751,6 @@ struct FxElemVisStateSample { /* PlaceHolder Structure */
 typedef struct phys_simple_allocator<gjkcc_info> phys_simple_allocator<gjkcc_info>, *Pphys_simple_allocator<gjkcc_info>;
 
 struct phys_simple_allocator<gjkcc_info> { /* PlaceHolder Structure */
-};
-
-typedef struct ProbeSorter ProbeSorter, *PProbeSorter;
-
-struct ProbeSorter { /* PlaceHolder Structure */
-};
-
-typedef struct CPointerList<XAUDIO2::CLeapBuffer,16,4294967295,0> CPointerList<XAUDIO2::CLeapBuffer,16,4294967295,0>, *PCPointerList<XAUDIO2::CLeapBuffer,16,4294967295,0>;
-
-struct CPointerList<XAUDIO2::CLeapBuffer,16,4294967295,0> { /* PlaceHolder Structure */
 };
 
 typedef struct SessionJoinData SessionJoinData, *PSessionJoinData;
@@ -6427,16 +4788,6 @@ typedef struct FxElemAtlas FxElemAtlas, *PFxElemAtlas;
 struct FxElemAtlas { /* PlaceHolder Structure */
 };
 
-typedef struct PartyMember PartyMember, *PPartyMember;
-
-struct PartyMember { /* PlaceHolder Structure */
-};
-
-typedef struct refdef_t refdef_t, *Prefdef_t;
-
-struct refdef_t { /* PlaceHolder Structure */
-};
-
 typedef struct phys_simple_allocator<gjk_aabb_t> phys_simple_allocator<gjk_aabb_t>, *Pphys_simple_allocator<gjk_aabb_t>;
 
 struct phys_simple_allocator<gjk_aabb_t> { /* PlaceHolder Structure */
@@ -6467,19 +4818,9 @@ typedef struct bdLeagueTeamMemberInfo bdLeagueTeamMemberInfo, *PbdLeagueTeamMemb
 struct bdLeagueTeamMemberInfo { /* PlaceHolder Structure */
 };
 
-typedef struct CPointerList<IXAudio2EngineCallback,1,4294967295,0> CPointerList<IXAudio2EngineCallback,1,4294967295,0>, *PCPointerList<IXAudio2EngineCallback,1,4294967295,0>;
-
-struct CPointerList<IXAudio2EngineCallback,1,4294967295,0> { /* PlaceHolder Structure */
-};
-
 typedef struct FxEffect FxEffect, *PFxEffect;
 
 struct FxEffect { /* PlaceHolder Structure */
-};
-
-typedef struct luaL_Reg luaL_Reg, *PluaL_Reg;
-
-struct luaL_Reg { /* PlaceHolder Structure */
 };
 
 typedef struct XSurface XSurface, *PXSurface;
@@ -6497,29 +4838,14 @@ typedef struct bdAntiCheatResponses bdAntiCheatResponses, *PbdAntiCheatResponses
 struct bdAntiCheatResponses { /* PlaceHolder Structure */
 };
 
-typedef struct DSMEMTRACK DSMEMTRACK, *PDSMEMTRACK;
-
-struct DSMEMTRACK { /* PlaceHolder Structure */
-};
-
 typedef struct CinematicGlob_Bink CinematicGlob_Bink, *PCinematicGlob_Bink;
 
 struct CinematicGlob_Bink { /* PlaceHolder Structure */
 };
 
-typedef struct bdReference<bdByteBuffer> bdReference<bdByteBuffer>, *PbdReference<bdByteBuffer>;
-
-struct bdReference<bdByteBuffer> { /* PlaceHolder Structure */
-};
-
 typedef struct bdHashTiger192 bdHashTiger192, *PbdHashTiger192;
 
 struct bdHashTiger192 { /* PlaceHolder Structure */
-};
-
-typedef union GPU_COLORINFO GPU_COLORINFO, *PGPU_COLORINFO;
-
-union GPU_COLORINFO {
 };
 
 typedef struct Replicator Replicator, *PReplicator;
@@ -6535,31 +4861,6 @@ union MaterialVertexShaderProgram {
 typedef struct bdAntiCheatChallenge bdAntiCheatChallenge, *PbdAntiCheatChallenge;
 
 struct bdAntiCheatChallenge { /* PlaceHolder Structure */
-};
-
-typedef struct AnimStateDef AnimStateDef, *PAnimStateDef;
-
-struct AnimStateDef { /* PlaceHolder Structure */
-};
-
-typedef struct bdArray<bdReference<bdConnection>_> bdArray<bdReference<bdConnection>_>, *PbdArray<bdReference<bdConnection>_>;
-
-struct bdArray<bdReference<bdConnection>_> { /* PlaceHolder Structure */
-};
-
-typedef struct GfxViewParms GfxViewParms, *PGfxViewParms;
-
-struct GfxViewParms { /* PlaceHolder Structure */
-};
-
-typedef struct GfxSceneEntity GfxSceneEntity, *PGfxSceneEntity;
-
-struct GfxSceneEntity { /* PlaceHolder Structure */
-};
-
-typedef struct CBaseEndianBuffer CBaseEndianBuffer, *PCBaseEndianBuffer;
-
-struct CBaseEndianBuffer { /* PlaceHolder Structure */
 };
 
 typedef struct PrivateTeamProfile PrivateTeamProfile, *PPrivateTeamProfile;
@@ -6587,17 +4888,17 @@ typedef struct OverviewProfile OverviewProfile, *POverviewProfile;
 struct OverviewProfile { /* PlaceHolder Structure */
 };
 
-typedef enum eAttachment {
-} eAttachment;
-
 typedef struct bdCookieEchoChunk bdCookieEchoChunk, *PbdCookieEchoChunk;
 
 struct bdCookieEchoChunk { /* PlaceHolder Structure */
 };
 
-typedef struct snd_ambient_collider snd_ambient_collider, *Psnd_ambient_collider;
+typedef enum eAttachment {
+} eAttachment;
 
-struct snd_ambient_collider { /* PlaceHolder Structure */
+typedef struct _KEVENT _KEVENT, *P_KEVENT;
+
+struct _KEVENT { /* PlaceHolder Structure */
 };
 
 typedef struct PhysGeomInfo PhysGeomInfo, *PPhysGeomInfo;
@@ -6610,11 +4911,6 @@ typedef struct XNKID XNKID, *PXNKID;
 struct XNKID { /* PlaceHolder Structure */
 };
 
-typedef union GPU_PROGRAMCONTROL GPU_PROGRAMCONTROL, *PGPU_PROGRAMCONTROL;
-
-union GPU_PROGRAMCONTROL {
-};
-
 typedef struct windowDef_t windowDef_t, *PwindowDef_t;
 
 struct windowDef_t { /* PlaceHolder Structure */
@@ -6623,11 +4919,6 @@ struct windowDef_t { /* PlaceHolder Structure */
 typedef struct bdHeartbeatChunk bdHeartbeatChunk, *PbdHeartbeatChunk;
 
 struct bdHeartbeatChunk { /* PlaceHolder Structure */
-};
-
-typedef struct Gesture Gesture, *PGesture;
-
-struct Gesture { /* PlaceHolder Structure */
 };
 
 typedef struct dec4 dec4, *Pdec4;
@@ -6640,11 +4931,6 @@ typedef struct bdTwitterSearchResult bdTwitterSearchResult, *PbdTwitterSearchRes
 struct bdTwitterSearchResult { /* PlaceHolder Structure */
 };
 
-typedef struct FxPool<FxTrail,FxTrail> FxPool<FxTrail,FxTrail>, *PFxPool<FxTrail,FxTrail>;
-
-struct FxPool<FxTrail,FxTrail> { /* PlaceHolder Structure */
-};
-
 typedef struct bdCypher bdCypher, *PbdCypher;
 
 struct bdCypher { /* PlaceHolder Structure */
@@ -6655,24 +4941,9 @@ typedef struct cscr_data_t cscr_data_t, *Pcscr_data_t;
 struct cscr_data_t { /* PlaceHolder Structure */
 };
 
-typedef struct rigid_body_constraint_angular_actuator rigid_body_constraint_angular_actuator, *Prigid_body_constraint_angular_actuator;
-
-struct rigid_body_constraint_angular_actuator { /* PlaceHolder Structure */
-};
-
 typedef struct FX_WindInfo FX_WindInfo, *PFX_WindInfo;
 
 struct FX_WindInfo { /* PlaceHolder Structure */
-};
-
-typedef struct bdReference<bdDataChunk> bdReference<bdDataChunk>, *PbdReference<bdDataChunk>;
-
-struct bdReference<bdDataChunk> { /* PlaceHolder Structure */
-};
-
-typedef struct pathpoint_t pathpoint_t, *Ppathpoint_t;
-
-struct pathpoint_t { /* PlaceHolder Structure */
 };
 
 typedef struct D3DVertexBuffer D3DVertexBuffer, *PD3DVertexBuffer;
@@ -6685,9 +4956,6 @@ typedef struct GfxWorldVertex GfxWorldVertex, *PGfxWorldVertex;
 struct GfxWorldVertex { /* PlaceHolder Structure */
 };
 
-typedef enum ai_teammove_t {
-} ai_teammove_t;
-
 typedef struct bdStatsInfo bdStatsInfo, *PbdStatsInfo;
 
 struct bdStatsInfo { /* PlaceHolder Structure */
@@ -6696,11 +4964,6 @@ struct bdStatsInfo { /* PlaceHolder Structure */
 typedef struct bdSessionID bdSessionID, *PbdSessionID;
 
 struct bdSessionID { /* PlaceHolder Structure */
-};
-
-typedef struct _NUI_HEAD_POSITION_FRAME _NUI_HEAD_POSITION_FRAME, *P_NUI_HEAD_POSITION_FRAME;
-
-struct _NUI_HEAD_POSITION_FRAME { /* PlaceHolder Structure */
 };
 
 typedef struct flameSmoke_t flameSmoke_t, *PflameSmoke_t;
@@ -6728,42 +4991,12 @@ typedef struct nrm3_10_11_11 nrm3_10_11_11, *Pnrm3_10_11_11;
 struct nrm3_10_11_11 { /* PlaceHolder Structure */
 };
 
-typedef struct MOSState MOSState, *PMOSState;
-
-struct MOSState { /* PlaceHolder Structure */
-};
-
-typedef struct gunLevelRow_t gunLevelRow_t, *PgunLevelRow_t;
-
-struct gunLevelRow_t { /* PlaceHolder Structure */
-};
-
 typedef enum LbUpdateType {
 } LbUpdateType;
-
-typedef struct GlassUpdateCmd GlassUpdateCmd, *PGlassUpdateCmd;
-
-struct GlassUpdateCmd { /* PlaceHolder Structure */
-};
-
-typedef struct CXAPOBase CXAPOBase, *PCXAPOBase;
-
-struct CXAPOBase { /* PlaceHolder Structure */
-};
-
-typedef struct imageReadInfo_t imageReadInfo_t, *PimageReadInfo_t;
-
-struct imageReadInfo_t { /* PlaceHolder Structure */
-};
 
 typedef struct EXT_List<LocalizeEntry> EXT_List<LocalizeEntry>, *PEXT_List<LocalizeEntry>;
 
 struct EXT_List<LocalizeEntry> { /* PlaceHolder Structure */
-};
-
-typedef struct GlassClient GlassClient, *PGlassClient;
-
-struct GlassClient { /* PlaceHolder Structure */
 };
 
 typedef struct D3DBaseTexture D3DBaseTexture, *PD3DBaseTexture;
@@ -6776,18 +5009,10 @@ typedef struct s_mutePlyerData s_mutePlyerData, *Ps_mutePlyerData;
 struct s_mutePlyerData { /* PlaceHolder Structure */
 };
 
-typedef struct LeapPerformanceData LeapPerformanceData, *PLeapPerformanceData;
-
-struct LeapPerformanceData { /* PlaceHolder Structure */
-};
-
 typedef struct bdTeamInfo bdTeamInfo, *PbdTeamInfo;
 
 struct bdTeamInfo { /* PlaceHolder Structure */
 };
-
-typedef enum language_t {
-} language_t;
 
 typedef struct GSC_OBJ GSC_OBJ, *PGSC_OBJ;
 
@@ -6797,11 +5022,6 @@ struct GSC_OBJ { /* PlaceHolder Structure */
 typedef struct SkinnedVertsDef SkinnedVertsDef, *PSkinnedVertsDef;
 
 struct SkinnedVertsDef { /* PlaceHolder Structure */
-};
-
-typedef struct ExtraCamClientStateRestore ExtraCamClientStateRestore, *PExtraCamClientStateRestore;
-
-struct ExtraCamClientStateRestore { /* PlaceHolder Structure */
 };
 
 typedef struct phys_simple_allocator<mover_info_t> phys_simple_allocator<mover_info_t>, *Pphys_simple_allocator<mover_info_t>;
@@ -6829,19 +5049,9 @@ typedef struct bdSocket bdSocket, *PbdSocket;
 struct bdSocket { /* PlaceHolder Structure */
 };
 
-typedef struct PartyInfo PartyInfo, *PPartyInfo;
-
-struct PartyInfo { /* PlaceHolder Structure */
-};
-
 typedef struct pathnode_constant_t pathnode_constant_t, *Ppathnode_constant_t;
 
 struct pathnode_constant_t { /* PlaceHolder Structure */
-};
-
-typedef struct bdLinkedList<bdReference<bdConnection>_> bdLinkedList<bdReference<bdConnection>_>, *PbdLinkedList<bdReference<bdConnection>_>;
-
-struct bdLinkedList<bdReference<bdConnection>_> { /* PlaceHolder Structure */
 };
 
 typedef struct bdUnreliableReceiveWindow bdUnreliableReceiveWindow, *PbdUnreliableReceiveWindow;
@@ -6849,8 +5059,10 @@ typedef struct bdUnreliableReceiveWindow bdUnreliableReceiveWindow, *PbdUnreliab
 struct bdUnreliableReceiveWindow { /* PlaceHolder Structure */
 };
 
-typedef enum GamepadPhysicalAxis {
-} GamepadPhysicalAxis;
+typedef struct bdYouTubeUserToken bdYouTubeUserToken, *PbdYouTubeUserToken;
+
+struct bdYouTubeUserToken { /* PlaceHolder Structure */
+};
 
 typedef struct GfxWorldStreamInfo GfxWorldStreamInfo, *PGfxWorldStreamInfo;
 
@@ -6867,19 +5079,9 @@ typedef struct bdHash bdHash, *PbdHash;
 struct bdHash { /* PlaceHolder Structure */
 };
 
-typedef struct client_t client_t, *Pclient_t;
-
-struct client_t { /* PlaceHolder Structure */
-};
-
 typedef struct VehicleParameter VehicleParameter, *PVehicleParameter;
 
 struct VehicleParameter { /* PlaceHolder Structure */
-};
-
-typedef struct bdArray<bdInetAddr> bdArray<bdInetAddr>, *PbdArray<bdInetAddr>;
-
-struct bdArray<bdInetAddr> { /* PlaceHolder Structure */
 };
 
 typedef struct _KDPC _KDPC, *P_KDPC;
@@ -6902,11 +5104,6 @@ typedef struct GfxVertexShaderLoadDef GfxVertexShaderLoadDef, *PGfxVertexShaderL
 struct GfxVertexShaderLoadDef { /* PlaceHolder Structure */
 };
 
-typedef struct bdLinkedList<bdQoSProbe::bdQoSProbeEntryWrapper*> bdLinkedList<bdQoSProbe::bdQoSProbeEntryWrapper*>, *PbdLinkedList<bdQoSProbe::bdQoSProbeEntryWrapper*>;
-
-struct bdLinkedList<bdQoSProbe::bdQoSProbeEntryWrapper*> { /* PlaceHolder Structure */
-};
-
 typedef struct CoronaState CoronaState, *PCoronaState;
 
 struct CoronaState { /* PlaceHolder Structure */
@@ -6920,11 +5117,6 @@ struct CAPOXHV { /* PlaceHolder Structure */
 typedef struct bdLobbyEventHandler bdLobbyEventHandler, *PbdLobbyEventHandler;
 
 struct bdLobbyEventHandler { /* PlaceHolder Structure */
-};
-
-typedef struct pulse_sum_angular pulse_sum_angular, *Ppulse_sum_angular;
-
-struct pulse_sum_angular { /* PlaceHolder Structure */
 };
 
 typedef struct NUIP_DETROIT_RUNTIME_STATE NUIP_DETROIT_RUNTIME_STATE, *PNUIP_DETROIT_RUNTIME_STATE;
@@ -6946,9 +5138,6 @@ typedef struct dwLobbyEventHandler dwLobbyEventHandler, *PdwLobbyEventHandler;
 
 struct dwLobbyEventHandler { /* PlaceHolder Structure */
 };
-
-typedef enum R_StreamAllocResult {
-} R_StreamAllocResult;
 
 typedef struct CollisionBorder CollisionBorder, *PCollisionBorder;
 
@@ -6980,19 +5169,9 @@ typedef struct scrParserGlob_t scrParserGlob_t, *PscrParserGlob_t;
 struct scrParserGlob_t { /* PlaceHolder Structure */
 };
 
-typedef struct sd_voice sd_voice, *Psd_voice;
-
-struct sd_voice { /* PlaceHolder Structure */
-};
-
 typedef struct bdAntiCheatChallenges bdAntiCheatChallenges, *PbdAntiCheatChallenges;
 
 struct bdAntiCheatChallenges { /* PlaceHolder Structure */
-};
-
-typedef struct jqAtomicQueue<jqConditionalQueue*,32> jqAtomicQueue<jqConditionalQueue*,32>, *PjqAtomicQueue<jqConditionalQueue*,32>;
-
-struct jqAtomicQueue<jqConditionalQueue*,32> { /* PlaceHolder Structure */
 };
 
 typedef struct view_limits_t view_limits_t, *Pview_limits_t;
@@ -7015,18 +5194,10 @@ typedef struct axis_aligned_sweep_and_prune axis_aligned_sweep_and_prune, *Paxis
 struct axis_aligned_sweep_and_prune { /* PlaceHolder Structure */
 };
 
-typedef struct snapshot_s snapshot_s, *Psnapshot_s;
-
-struct snapshot_s { /* PlaceHolder Structure */
-};
-
 typedef struct MaterialsForMipCount MaterialsForMipCount, *PMaterialsForMipCount;
 
 struct MaterialsForMipCount { /* PlaceHolder Structure */
 };
-
-typedef enum DemoType {
-} DemoType;
 
 typedef struct demoMain demoMain, *PdemoMain;
 
@@ -7038,8 +5209,10 @@ typedef struct bdHMacSHA1 bdHMacSHA1, *PbdHMacSHA1;
 struct bdHMacSHA1 { /* PlaceHolder Structure */
 };
 
-typedef enum LaserLightEnum {
-} LaserLightEnum;
+typedef struct bdBitBuffer bdBitBuffer, *PbdBitBuffer;
+
+struct bdBitBuffer { /* PlaceHolder Structure */
+};
 
 typedef struct bdYouTubeAuthorizationCode bdYouTubeAuthorizationCode, *PbdYouTubeAuthorizationCode;
 
@@ -7071,16 +5244,6 @@ typedef struct bdMailHeader bdMailHeader, *PbdMailHeader;
 struct bdMailHeader { /* PlaceHolder Structure */
 };
 
-typedef struct CustomSearchInfo_FindPathWithLOS CustomSearchInfo_FindPathWithLOS, *PCustomSearchInfo_FindPathWithLOS;
-
-struct CustomSearchInfo_FindPathWithLOS { /* PlaceHolder Structure */
-};
-
-typedef struct gjk_base_t gjk_base_t, *Pgjk_base_t;
-
-struct gjk_base_t { /* PlaceHolder Structure */
-};
-
 typedef struct WalkPathNodeData WalkPathNodeData, *PWalkPathNodeData;
 
 struct WalkPathNodeData { /* PlaceHolder Structure */
@@ -7096,43 +5259,19 @@ typedef struct phys_inplace_avl_tree<centity_t_const*,auto_rigid_body,auto_rigid
 struct phys_inplace_avl_tree<centity_t_const*,auto_rigid_body,auto_rigid_body> { /* PlaceHolder Structure */
 };
 
-typedef enum _XMEMCODEC_TYPE {
-} _XMEMCODEC_TYPE;
-
 typedef struct bdRichPresenceInfo bdRichPresenceInfo, *PbdRichPresenceInfo;
 
 struct bdRichPresenceInfo { /* PlaceHolder Structure */
 };
-
-typedef enum _MEMORY_REGION_TYPE {
-} _MEMORY_REGION_TYPE;
 
 typedef struct bdLeagueUserTeamResult bdLeagueUserTeamResult, *PbdLeagueUserTeamResult;
 
 struct bdLeagueUserTeamResult { /* PlaceHolder Structure */
 };
 
-typedef union GPU_SURFACEINFO GPU_SURFACEINFO, *PGPU_SURFACEINFO;
-
-union GPU_SURFACEINFO {
-};
-
 typedef struct Twitch Twitch, *PTwitch;
 
 struct Twitch { /* PlaceHolder Structure */
-};
-
-typedef struct bdLinkedList<bdReference<bdChunk>_> bdLinkedList<bdReference<bdChunk>_>, *PbdLinkedList<bdReference<bdChunk>_>;
-
-struct bdLinkedList<bdReference<bdChunk>_> { /* PlaceHolder Structure */
-};
-
-typedef enum demoHighlightReelPlayerPriority {
-} demoHighlightReelPlayerPriority;
-
-typedef struct CPointerList<void,1,64,0> CPointerList<void,1,64,0>, *PCPointerList<void,1,64,0>;
-
-struct CPointerList<void,1,64,0> { /* PlaceHolder Structure */
 };
 
 typedef struct FxMarksSystem FxMarksSystem, *PFxMarksSystem;
@@ -7148,6 +5287,11 @@ struct cdl_proftimer { /* PlaceHolder Structure */
 typedef struct flameChunk_s flameChunk_s, *PflameChunk_s;
 
 struct flameChunk_s { /* PlaceHolder Structure */
+};
+
+typedef struct clientState_s clientState_s, *PclientState_s;
+
+struct clientState_s { /* PlaceHolder Structure */
 };
 
 typedef struct jqBatchGroup jqBatchGroup, *PjqBatchGroup;
@@ -7175,9 +5319,9 @@ typedef struct bdCounterValue bdCounterValue, *PbdCounterValue;
 struct bdCounterValue { /* PlaceHolder Structure */
 };
 
-typedef struct GlassRenderer GlassRenderer, *PGlassRenderer;
+typedef struct PageHeap PageHeap, *PPageHeap;
 
-struct GlassRenderer { /* PlaceHolder Structure */
+struct PageHeap { /* PlaceHolder Structure */
 };
 
 typedef struct XSurfaceCollisionLeaf XSurfaceCollisionLeaf, *PXSurfaceCollisionLeaf;
@@ -7200,14 +5344,14 @@ typedef struct vidConfig_t vidConfig_t, *PvidConfig_t;
 struct vidConfig_t { /* PlaceHolder Structure */
 };
 
-typedef struct bdLeagueSubdivisionResult bdLeagueSubdivisionResult, *PbdLeagueSubdivisionResult;
-
-struct bdLeagueSubdivisionResult { /* PlaceHolder Structure */
-};
-
 typedef struct bdTag bdTag, *PbdTag;
 
 struct bdTag { /* PlaceHolder Structure */
+};
+
+typedef struct bdLeagueSubdivisionResult bdLeagueSubdivisionResult, *PbdLeagueSubdivisionResult;
+
+struct bdLeagueSubdivisionResult { /* PlaceHolder Structure */
 };
 
 typedef struct bdHTTPWrapper bdHTTPWrapper, *PbdHTTPWrapper;
@@ -7235,9 +5379,9 @@ typedef struct XMVECTORU32 XMVECTORU32, *PXMVECTORU32;
 struct XMVECTORU32 { /* PlaceHolder Structure */
 };
 
-typedef struct RopeRenderInfo RopeRenderInfo, *PRopeRenderInfo;
+typedef struct actorState_s actorState_s, *PactorState_s;
 
-struct RopeRenderInfo { /* PlaceHolder Structure */
+struct actorState_s { /* PlaceHolder Structure */
 };
 
 typedef struct bdChannelMember bdChannelMember, *PbdChannelMember;
@@ -7255,6 +5399,11 @@ typedef struct vec16sb_sat vec16sb_sat, *Pvec16sb_sat;
 struct vec16sb_sat { /* PlaceHolder Structure */
 };
 
+typedef struct GfxCmdBufSourceState GfxCmdBufSourceState, *PGfxCmdBufSourceState;
+
+struct GfxCmdBufSourceState { /* PlaceHolder Structure */
+};
+
 typedef struct CPointerList<XAUDIO2::CX2SourceVoice,1,4294967295,0> CPointerList<XAUDIO2::CX2SourceVoice,1,4294967295,0>, *PCPointerList<XAUDIO2::CX2SourceVoice,1,4294967295,0>;
 
 struct CPointerList<XAUDIO2::CX2SourceVoice,1,4294967295,0> { /* PlaceHolder Structure */
@@ -7265,22 +5414,9 @@ typedef struct sd_globals sd_globals, *Psd_globals;
 struct sd_globals { /* PlaceHolder Structure */
 };
 
-typedef enum _D3DSAMPLERSTATETYPE {
-} _D3DSAMPLERSTATETYPE;
-
-typedef struct CPointerList<XAUDIO2::CX2SourceVoiceWMA::SWMABufferParameters,1,64,0> CPointerList<XAUDIO2::CX2SourceVoiceWMA::SWMABufferParameters,1,64,0>, *PCPointerList<XAUDIO2::CX2SourceVoiceWMA::SWMABufferParameters,1,64,0>;
-
-struct CPointerList<XAUDIO2::CX2SourceVoiceWMA::SWMABufferParameters,1,64,0> { /* PlaceHolder Structure */
-};
-
 typedef struct GfxDisplayInfo GfxDisplayInfo, *PGfxDisplayInfo;
 
 struct GfxDisplayInfo { /* PlaceHolder Structure */
-};
-
-typedef struct ray2_t ray2_t, *Pray2_t;
-
-struct ray2_t { /* PlaceHolder Structure */
 };
 
 typedef struct bdCategorizedRatingInfo bdCategorizedRatingInfo, *PbdCategorizedRatingInfo;
@@ -7308,14 +5444,6 @@ typedef struct bdRatingInfo bdRatingInfo, *PbdRatingInfo;
 struct bdRatingInfo { /* PlaceHolder Structure */
 };
 
-typedef struct CNonBlockingQueue<LEAPCORE::Command*> CNonBlockingQueue<LEAPCORE::Command*>, *PCNonBlockingQueue<LEAPCORE::Command*>;
-
-struct CNonBlockingQueue<LEAPCORE::Command*> { /* PlaceHolder Structure */
-};
-
-typedef enum SndFileLoadingState {
-} SndFileLoadingState;
-
 typedef struct bdContentStreamingBase bdContentStreamingBase, *PbdContentStreamingBase;
 
 struct bdContentStreamingBase { /* PlaceHolder Structure */
@@ -7341,11 +5469,6 @@ typedef struct r_SkinConditions r_SkinConditions, *Pr_SkinConditions;
 struct r_SkinConditions { /* PlaceHolder Structure */
 };
 
-typedef struct _XCAMERA_SKELETON _XCAMERA_SKELETON, *P_XCAMERA_SKELETON;
-
-struct _XCAMERA_SKELETON { /* PlaceHolder Structure */
-};
-
 typedef struct bdConnection bdConnection, *PbdConnection;
 
 struct bdConnection { /* PlaceHolder Structure */
@@ -7361,19 +5484,9 @@ typedef struct bdTencentAASRecord bdTencentAASRecord, *PbdTencentAASRecord;
 struct bdTencentAASRecord { /* PlaceHolder Structure */
 };
 
-typedef struct CPointerList<LeapVoicePacket,2,4294967295,2> CPointerList<LeapVoicePacket,2,4294967295,2>, *PCPointerList<LeapVoicePacket,2,4294967295,2>;
-
-struct CPointerList<LeapVoicePacket,2,4294967295,2> { /* PlaceHolder Structure */
-};
-
 typedef struct bdUploadInterceptor bdUploadInterceptor, *PbdUploadInterceptor;
 
 struct bdUploadInterceptor { /* PlaceHolder Structure */
-};
-
-typedef struct CPointerList<LEAPCORE::CRendererConnection,1,4294967295,0> CPointerList<LEAPCORE::CRendererConnection,1,4294967295,0>, *PCPointerList<LEAPCORE::CRendererConnection,1,4294967295,0>;
-
-struct CPointerList<LEAPCORE::CRendererConnection,1,4294967295,0> { /* PlaceHolder Structure */
 };
 
 typedef struct bdLinkable bdLinkable, *PbdLinkable;
@@ -7404,44 +5517,20 @@ typedef struct bdFileData bdFileData, *PbdFileData;
 struct bdFileData { /* PlaceHolder Structure */
 };
 
-typedef struct bdLinkedList<bdUnicastConnection::bdControlChunkStore> bdLinkedList<bdUnicastConnection::bdControlChunkStore>, *PbdLinkedList<bdUnicastConnection::bdControlChunkStore>;
+typedef struct bdCookie bdCookie, *PbdCookie;
 
-struct bdLinkedList<bdUnicastConnection::bdControlChunkStore> { /* PlaceHolder Structure */
+struct bdCookie { /* PlaceHolder Structure */
 };
-
-typedef enum LitPhaseID {
-} LitPhaseID;
 
 typedef struct bdShutdownChunk bdShutdownChunk, *PbdShutdownChunk;
 
 struct bdShutdownChunk { /* PlaceHolder Structure */
 };
 
-typedef enum _ST_SKELETON_POSITION_INDEX {
-} _ST_SKELETON_POSITION_INDEX;
-
-typedef struct gjk_polygon_cylinder_t gjk_polygon_cylinder_t, *Pgjk_polygon_cylinder_t;
-
-struct gjk_polygon_cylinder_t { /* PlaceHolder Structure */
-};
-
-typedef struct CConformanceList CConformanceList, *PCConformanceList;
-
-struct CConformanceList { /* PlaceHolder Structure */
-};
-
-typedef struct col_context_t col_context_t, *Pcol_context_t;
-
-struct col_context_t { /* PlaceHolder Structure */
-};
-
 typedef struct colgeom_visitor_inlined_t<500> colgeom_visitor_inlined_t<500>, *Pcolgeom_visitor_inlined_t<500>;
 
 struct colgeom_visitor_inlined_t<500> { /* PlaceHolder Structure */
 };
-
-typedef enum XMP_SETPLAYBACKCONTROLLERREQUEST {
-} XMP_SETPLAYBACKCONTROLLERREQUEST;
 
 typedef struct minspec_mutex minspec_mutex, *Pminspec_mutex;
 
@@ -7453,23 +5542,10 @@ typedef struct bdTeamProfile bdTeamProfile, *PbdTeamProfile;
 struct bdTeamProfile { /* PlaceHolder Structure */
 };
 
-typedef struct bdLinkedList<bdReference<bdMessage>_> bdLinkedList<bdReference<bdMessage>_>, *PbdLinkedList<bdReference<bdMessage>_>;
-
-struct bdLinkedList<bdReference<bdMessage>_> { /* PlaceHolder Structure */
-};
-
-typedef struct bdArray<bdAntiCheatChallenge> bdArray<bdAntiCheatChallenge>, *PbdArray<bdAntiCheatChallenge>;
-
-struct bdArray<bdAntiCheatChallenge> { /* PlaceHolder Structure */
-};
-
 typedef struct bdHMac bdHMac, *PbdHMac;
 
 struct bdHMac { /* PlaceHolder Structure */
 };
-
-typedef enum Phys_SurfaceType {
-} Phys_SurfaceType;
 
 typedef struct serverStatic_t serverStatic_t, *PserverStatic_t;
 
@@ -7481,112 +5557,9 @@ typedef struct bdReferencable bdReferencable, *PbdReferencable;
 struct bdReferencable { /* PlaceHolder Structure */
 };
 
-typedef struct Node Node, *PNode;
-
-struct Node { /* PlaceHolder Structure */
-};
-
-typedef struct NodeBlock NodeBlock, *PNodeBlock;
-
-struct NodeBlock { /* PlaceHolder Structure */
-};
-
-typedef struct _WMAPlayerInfo _WMAPlayerInfo, *P_WMAPlayerInfo;
-
-struct _WMAPlayerInfo { /* PlaceHolder Structure */
-};
-
-typedef struct _DRC _DRC, *P_DRC;
-
-struct _DRC { /* PlaceHolder Structure */
-};
-
-typedef struct BufScaleDelay BufScaleDelay, *PBufScaleDelay;
-
-struct BufScaleDelay { /* PlaceHolder Structure */
-};
-
-typedef struct CAudioObject CAudioObject, *PCAudioObject;
-
-struct CAudioObject { /* PlaceHolder Structure */
-};
-
-typedef struct CChannelGroupInfo CChannelGroupInfo, *PCChannelGroupInfo;
-
-struct CChannelGroupInfo { /* PlaceHolder Structure */
-};
-
-typedef struct PerChannelInfo PerChannelInfo, *PPerChannelInfo;
-
-struct PerChannelInfo { /* PlaceHolder Structure */
-};
-
-typedef struct _PCMFormat _PCMFormat, *P_PCMFormat;
-
-struct _PCMFormat { /* PlaceHolder Structure */
-};
-
-typedef struct LMSPredictor LMSPredictor, *PLMSPredictor;
-
-struct LMSPredictor { /* PlaceHolder Structure */
-};
-
-typedef struct CAudioObjectDecoder CAudioObjectDecoder, *PCAudioObjectDecoder;
-
-struct CAudioObjectDecoder { /* PlaceHolder Structure */
-};
-
-typedef struct _audecGetPCMParams _audecGetPCMParams, *P_audecGetPCMParams;
-
-struct _audecGetPCMParams { /* PlaceHolder Structure */
-};
-
-typedef struct WMARateEntry_tag WMARateEntry_tag, *PWMARateEntry_tag;
-
-struct WMARateEntry_tag { /* PlaceHolder Structure */
-};
-
-typedef struct CWMAInputBitStream CWMAInputBitStream, *PCWMAInputBitStream;
-
-struct CWMAInputBitStream { /* PlaceHolder Structure */
-};
-
-typedef struct _audecInitParams _audecInitParams, *P_audecInitParams;
-
-struct _audecInitParams { /* PlaceHolder Structure */
-};
-
 typedef struct CAudioEncoderDynamicOverride CAudioEncoderDynamicOverride, *PCAudioEncoderDynamicOverride;
 
 struct CAudioEncoderDynamicOverride { /* PlaceHolder Structure */
-};
-
-typedef enum _audecState {
-} _audecState;
-
-typedef struct _WMAEncFormatOpts _WMAEncFormatOpts, *P_WMAEncFormatOpts;
-
-struct _WMAEncFormatOpts { /* PlaceHolder Structure */
-};
-
-typedef struct LtRtDownmix LtRtDownmix, *PLtRtDownmix;
-
-struct LtRtDownmix { /* PlaceHolder Structure */
-};
-
-typedef struct _WMAFormatInfo _WMAFormatInfo, *P_WMAFormatInfo;
-
-struct _WMAFormatInfo { /* PlaceHolder Structure */
-};
-
-typedef struct WMARateList_tag WMARateList_tag, *PWMARateList_tag;
-
-struct WMARateList_tag { /* PlaceHolder Structure */
-};
-
-typedef struct _WMAFormat _WMAFormat, *P_WMAFormat;
-
-struct _WMAFormat { /* PlaceHolder Structure */
 };
 
 typedef union SPFRAME SPFRAME, *PSPFRAME;
@@ -7594,9 +5567,9 @@ typedef union SPFRAME SPFRAME, *PSPFRAME;
 union SPFRAME {
 };
 
-typedef struct BufFilt BufFilt, *PBufFilt;
+typedef struct iterator iterator, *Piterator;
 
-struct BufFilt { /* PlaceHolder Structure */
+struct iterator { /* PlaceHolder Structure */
 };
 
 typedef struct LineEntry LineEntry, *PLineEntry;
@@ -7604,9 +5577,49 @@ typedef struct LineEntry LineEntry, *PLineEntry;
 struct LineEntry { /* PlaceHolder Structure */
 };
 
-typedef struct EdgeDistance EdgeDistance, *PEdgeDistance;
+typedef struct CX2Voice CX2Voice, *PCX2Voice;
 
-struct EdgeDistance { /* PlaceHolder Structure */
+struct CX2Voice { /* PlaceHolder Structure */
+};
+
+typedef struct CX2SourceVoiceXMA CX2SourceVoiceXMA, *PCX2SourceVoiceXMA;
+
+struct CX2SourceVoiceXMA { /* PlaceHolder Structure */
+};
+
+typedef struct CX2SourceVoiceWMA CX2SourceVoiceWMA, *PCX2SourceVoiceWMA;
+
+struct CX2SourceVoiceWMA { /* PlaceHolder Structure */
+};
+
+typedef struct CLeapBufferPool CLeapBufferPool, *PCLeapBufferPool;
+
+struct CLeapBufferPool { /* PlaceHolder Structure */
+};
+
+typedef struct CPhysicalMemoryPool CPhysicalMemoryPool, *PCPhysicalMemoryPool;
+
+struct CPhysicalMemoryPool { /* PlaceHolder Structure */
+};
+
+typedef struct CX2OutputVoice CX2OutputVoice, *PCX2OutputVoice;
+
+struct CX2OutputVoice { /* PlaceHolder Structure */
+};
+
+typedef struct CX2Engine CX2Engine, *PCX2Engine;
+
+struct CX2Engine { /* PlaceHolder Structure */
+};
+
+typedef struct CX2SubmixVoice CX2SubmixVoice, *PCX2SubmixVoice;
+
+struct CX2SubmixVoice { /* PlaceHolder Structure */
+};
+
+typedef struct CX2SourceVoice CX2SourceVoice, *PCX2SourceVoice;
+
+struct CX2SourceVoice { /* PlaceHolder Structure */
 };
 
 typedef struct StaticLocals StaticLocals, *PStaticLocals;
@@ -7614,12 +5627,137 @@ typedef struct StaticLocals StaticLocals, *PStaticLocals;
 struct StaticLocals { /* PlaceHolder Structure */
 };
 
-typedef enum wheel_flags_e {
-} wheel_flags_e;
+typedef struct Debugger Debugger, *PDebugger;
 
-typedef struct STEXSkeletalTracker STEXSkeletalTracker, *PSTEXSkeletalTracker;
+struct Debugger { /* PlaceHolder Structure */
+};
 
-struct STEXSkeletalTracker { /* PlaceHolder Structure */
+typedef struct CompilerParseAcceptor CompilerParseAcceptor, *PCompilerParseAcceptor;
+
+struct CompilerParseAcceptor { /* PlaceHolder Structure */
+};
+
+typedef struct HksOpcodeDesc HksOpcodeDesc, *PHksOpcodeDesc;
+
+struct HksOpcodeDesc { /* PlaceHolder Structure */
+};
+
+typedef struct Visitor Visitor, *PVisitor;
+
+struct Visitor { /* PlaceHolder Structure */
+};
+
+typedef struct ChunkVisitor ChunkVisitor, *PChunkVisitor;
+
+struct ChunkVisitor { /* PlaceHolder Structure */
+};
+
+typedef struct netTransport netTransport, *PnetTransport;
+
+struct netTransport { /* PlaceHolder Structure */
+};
+
+typedef struct NetworkDebugger NetworkDebugger, *PNetworkDebugger;
+
+struct NetworkDebugger { /* PlaceHolder Structure */
+};
+
+typedef struct ReachableChunksAreValid ReachableChunksAreValid, *PReachableChunksAreValid;
+
+struct ReachableChunksAreValid { /* PlaceHolder Structure */
+};
+
+typedef struct CodeGenerator CodeGenerator, *PCodeGenerator;
+
+struct CodeGenerator { /* PlaceHolder Structure */
+};
+
+typedef struct netTransportTCPIP netTransportTCPIP, *PnetTransportTCPIP;
+
+struct netTransportTCPIP { /* PlaceHolder Structure */
+};
+
+typedef struct SimpleCompilerState SimpleCompilerState, *PSimpleCompilerState;
+
+struct SimpleCompilerState { /* PlaceHolder Structure */
+};
+
+typedef struct IProfiler IProfiler, *PIProfiler;
+
+struct IProfiler { /* PlaceHolder Structure */
+};
+
+typedef struct FrequencyProfiler FrequencyProfiler, *PFrequencyProfiler;
+
+struct FrequencyProfiler { /* PlaceHolder Structure */
+};
+
+typedef struct CompilerStateInterface CompilerStateInterface, *PCompilerStateInterface;
+
+struct CompilerStateInterface { /* PlaceHolder Structure */
+};
+
+typedef struct GettableProfiler GettableProfiler, *PGettableProfiler;
+
+struct GettableProfiler { /* PlaceHolder Structure */
+};
+
+typedef struct MemoryAllocationsByType MemoryAllocationsByType, *PMemoryAllocationsByType;
+
+struct MemoryAllocationsByType { /* PlaceHolder Structure */
+};
+
+typedef struct Preprocessor Preprocessor, *PPreprocessor;
+
+struct Preprocessor { /* PlaceHolder Structure */
+};
+
+typedef struct HeapVisualizer HeapVisualizer, *PHeapVisualizer;
+
+struct HeapVisualizer { /* PlaceHolder Structure */
+};
+
+typedef struct PreprocessorStateProxy PreprocessorStateProxy, *PPreprocessorStateProxy;
+
+struct PreprocessorStateProxy { /* PlaceHolder Structure */
+};
+
+typedef enum ActionType {
+} ActionType;
+
+typedef struct TokenData TokenData, *PTokenData;
+
+struct TokenData { /* PlaceHolder Structure */
+};
+
+typedef struct ProfilerDbgMessage ProfilerDbgMessage, *PProfilerDbgMessage;
+
+struct ProfilerDbgMessage { /* PlaceHolder Structure */
+};
+
+typedef struct OperatorPriorityDesc OperatorPriorityDesc, *POperatorPriorityDesc;
+
+struct OperatorPriorityDesc { /* PlaceHolder Structure */
+};
+
+typedef struct GeneralDebugMessage GeneralDebugMessage, *PGeneralDebugMessage;
+
+struct GeneralDebugMessage { /* PlaceHolder Structure */
+};
+
+typedef struct DbgMessage DbgMessage, *PDbgMessage;
+
+struct DbgMessage { /* PlaceHolder Structure */
+};
+
+typedef struct DATABASE DATABASE, *PDATABASE;
+
+struct DATABASE { /* PlaceHolder Structure */
+};
+
+typedef struct DETECTOR DETECTOR, *PDETECTOR;
+
+struct DETECTOR { /* PlaceHolder Structure */
 };
 
 typedef struct BodyPart BodyPart, *PBodyPart;
@@ -7627,39 +5765,14 @@ typedef struct BodyPart BodyPart, *PBodyPart;
 struct BodyPart { /* PlaceHolder Structure */
 };
 
-typedef struct CentroidTolerance CentroidTolerance, *PCentroidTolerance;
-
-struct CentroidTolerance { /* PlaceHolder Structure */
-};
-
-typedef struct ExemplarLineTexture ExemplarLineTexture, *PExemplarLineTexture;
-
-struct ExemplarLineTexture { /* PlaceHolder Structure */
-};
-
-typedef struct ProbabilityBlob ProbabilityBlob, *PProbabilityBlob;
-
-struct ProbabilityBlob { /* PlaceHolder Structure */
-};
-
 typedef struct HeadDetector HeadDetector, *PHeadDetector;
 
 struct HeadDetector { /* PlaceHolder Structure */
 };
 
-typedef struct HeadProposal HeadProposal, *PHeadProposal;
+typedef struct CentroidTolerance CentroidTolerance, *PCentroidTolerance;
 
-struct HeadProposal { /* PlaceHolder Structure */
-};
-
-typedef struct CSkeletalTracker CSkeletalTracker, *PCSkeletalTracker;
-
-struct CSkeletalTracker { /* PlaceHolder Structure */
-};
-
-typedef struct ProposalEngine ProposalEngine, *PProposalEngine;
-
-struct ProposalEngine { /* PlaceHolder Structure */
+struct CentroidTolerance { /* PlaceHolder Structure */
 };
 
 typedef struct CExemplar CExemplar, *PCExemplar;
@@ -7667,32 +5780,19 @@ typedef struct CExemplar CExemplar, *PCExemplar;
 struct CExemplar { /* PlaceHolder Structure */
 };
 
-typedef enum STEXCentroidType {
-} STEXCentroidType;
-
-typedef struct CTechManager CTechManager, *PCTechManager;
-
-struct CTechManager { /* PlaceHolder Structure */
-};
-
 typedef struct GestureManager GestureManager, *PGestureManager;
 
 struct GestureManager { /* PlaceHolder Structure */
 };
 
-typedef struct PoseGenOptions PoseGenOptions, *PPoseGenOptions;
+typedef struct MUSCLE_FRAME MUSCLE_FRAME, *PMUSCLE_FRAME;
 
-struct PoseGenOptions { /* PlaceHolder Structure */
+struct MUSCLE_FRAME { /* PlaceHolder Structure */
 };
 
-typedef struct CPoseContextImpl CPoseContextImpl, *PCPoseContextImpl;
+typedef struct ClassifierData ClassifierData, *PClassifierData;
 
-struct CPoseContextImpl { /* PlaceHolder Structure */
-};
-
-typedef struct PackFileReader PackFileReader, *PPackFileReader;
-
-struct PackFileReader { /* PlaceHolder Structure */
+struct ClassifierData { /* PlaceHolder Structure */
 };
 
 typedef struct RingBuffer RingBuffer, *PRingBuffer;
@@ -7705,64 +5805,19 @@ typedef struct StreamReader StreamReader, *PStreamReader;
 struct StreamReader { /* PlaceHolder Structure */
 };
 
-typedef struct RF_Reg_Model RF_Reg_Model, *PRF_Reg_Model;
-
-struct RF_Reg_Model { /* PlaceHolder Structure */
-};
-
-typedef struct ClassifierData ClassifierData, *PClassifierData;
-
-struct ClassifierData { /* PlaceHolder Structure */
-};
-
-typedef struct StrongClassifier StrongClassifier, *PStrongClassifier;
-
-struct StrongClassifier { /* PlaceHolder Structure */
-};
-
 typedef struct MemoryReader MemoryReader, *PMemoryReader;
 
 struct MemoryReader { /* PlaceHolder Structure */
 };
 
-typedef struct CGestureTech CGestureTech, *PCGestureTech;
+typedef struct PackFileReader PackFileReader, *PPackFileReader;
 
-struct CGestureTech { /* PlaceHolder Structure */
+struct PackFileReader { /* PlaceHolder Structure */
 };
 
-typedef struct MUSCLE_FRAME MUSCLE_FRAME, *PMUSCLE_FRAME;
+typedef struct FaceDetectionSoftCascade FaceDetectionSoftCascade, *PFaceDetectionSoftCascade;
 
-struct MUSCLE_FRAME { /* PlaceHolder Structure */
-};
-
-typedef struct BigVector BigVector, *PBigVector;
-
-struct BigVector { /* PlaceHolder Structure */
-};
-
-typedef struct MuscleCalculator MuscleCalculator, *PMuscleCalculator;
-
-struct MuscleCalculator { /* PlaceHolder Structure */
-};
-
-typedef struct CFeaturePCA CFeaturePCA, *PCFeaturePCA;
-
-struct CFeaturePCA { /* PlaceHolder Structure */
-};
-
-typedef struct tagBinaryTree tagBinaryTree, *PtagBinaryTree;
-
-struct tagBinaryTree { /* PlaceHolder Structure */
-};
-
-typedef struct TechDefine TechDefine, *PTechDefine;
-
-struct TechDefine { /* PlaceHolder Structure */
-};
-
-typedef struct RegProgress RegProgress, *PRegProgress;
-
-struct RegProgress { /* PlaceHolder Structure */
+struct FaceDetectionSoftCascade { /* PlaceHolder Structure */
 };
 
 typedef struct IN_IMAGE IN_IMAGE, *PIN_IMAGE;
@@ -7775,147 +5830,9 @@ typedef struct FacePipelineDetectParts FacePipelineDetectParts, *PFacePipelineDe
 struct FacePipelineDetectParts { /* PlaceHolder Structure */
 };
 
-typedef struct SampleCQueue<20,Identity::ClothesColorFeature> SampleCQueue<20,Identity::ClothesColorFeature>, *PSampleCQueue<20,Identity::ClothesColorFeature>;
-
-struct SampleCQueue<20,Identity::ClothesColorFeature> { /* PlaceHolder Structure */
-};
-
 typedef struct FacePartsDetectionNeuralNet FacePartsDetectionNeuralNet, *PFacePartsDetectionNeuralNet;
 
 struct FacePartsDetectionNeuralNet { /* PlaceHolder Structure */
-};
-
-typedef struct SampleCQueue<102,Identity::FaceFeature> SampleCQueue<102,Identity::FaceFeature>, *PSampleCQueue<102,Identity::FaceFeature>;
-
-struct SampleCQueue<102,Identity::FaceFeature> { /* PlaceHolder Structure */
-};
-
-typedef struct ClothesColorFeature ClothesColorFeature, *PClothesColorFeature;
-
-struct ClothesColorFeature { /* PlaceHolder Structure */
-};
-
-typedef struct NUIP_IDENTITY_THREAD_OPERATION_SCRATCH NUIP_IDENTITY_THREAD_OPERATION_SCRATCH, *PNUIP_IDENTITY_THREAD_OPERATION_SCRATCH;
-
-struct NUIP_IDENTITY_THREAD_OPERATION_SCRATCH { /* PlaceHolder Structure */
-};
-
-typedef enum IdentityDescriptorMatchResult {
-} IdentityDescriptorMatchResult;
-
-typedef struct NUIP_IDENTITY_SKELETON_OPERATION_DATA NUIP_IDENTITY_SKELETON_OPERATION_DATA, *PNUIP_IDENTITY_SKELETON_OPERATION_DATA;
-
-struct NUIP_IDENTITY_SKELETON_OPERATION_DATA { /* PlaceHolder Structure */
-};
-
-typedef struct NUIP_BIOMETRIC_ENROLLMENT NUIP_BIOMETRIC_ENROLLMENT, *PNUIP_BIOMETRIC_ENROLLMENT;
-
-struct NUIP_BIOMETRIC_ENROLLMENT { /* PlaceHolder Structure */
-};
-
-typedef struct EnrolledBodyHeightDescriptor EnrolledBodyHeightDescriptor, *PEnrolledBodyHeightDescriptor;
-
-struct EnrolledBodyHeightDescriptor { /* PlaceHolder Structure */
-};
-
-typedef struct IFaceDetector IFaceDetector, *PIFaceDetector;
-
-struct IFaceDetector { /* PlaceHolder Structure */
-};
-
-typedef struct FacePartsDetectionBase FacePartsDetectionBase, *PFacePartsDetectionBase;
-
-struct FacePartsDetectionBase { /* PlaceHolder Structure */
-};
-
-typedef struct NUIP_IDENTITY_REPORT_DATA NUIP_IDENTITY_REPORT_DATA, *PNUIP_IDENTITY_REPORT_DATA;
-
-struct NUIP_IDENTITY_REPORT_DATA { /* PlaceHolder Structure */
-};
-
-typedef struct FaceDetectionSoftCascade FaceDetectionSoftCascade, *PFaceDetectionSoftCascade;
-
-struct FaceDetectionSoftCascade { /* PlaceHolder Structure */
-};
-
-typedef struct SampleCDataDistFun<102,Identity::FaceFeature> SampleCDataDistFun<102,Identity::FaceFeature>, *PSampleCDataDistFun<102,Identity::FaceFeature>;
-
-struct SampleCDataDistFun<102,Identity::FaceFeature> { /* PlaceHolder Structure */
-};
-
-typedef struct TrackedFaceDescriptor TrackedFaceDescriptor, *PTrackedFaceDescriptor;
-
-struct TrackedFaceDescriptor { /* PlaceHolder Structure */
-};
-
-typedef struct SampleCQueue<20,Identity::FaceFeature> SampleCQueue<20,Identity::FaceFeature>, *PSampleCQueue<20,Identity::FaceFeature>;
-
-struct SampleCQueue<20,Identity::FaceFeature> { /* PlaceHolder Structure */
-};
-
-typedef struct IdentityEnrolledDescriptor IdentityEnrolledDescriptor, *PIdentityEnrolledDescriptor;
-
-struct IdentityEnrolledDescriptor { /* PlaceHolder Structure */
-};
-
-typedef struct NUIP_IDENTITY_PANZOOM_ARRAY NUIP_IDENTITY_PANZOOM_ARRAY, *PNUIP_IDENTITY_PANZOOM_ARRAY;
-
-struct NUIP_IDENTITY_PANZOOM_ARRAY { /* PlaceHolder Structure */
-};
-
-typedef struct NUIP_BIOMETRIC_FIELD_METADATA NUIP_BIOMETRIC_FIELD_METADATA, *PNUIP_BIOMETRIC_FIELD_METADATA;
-
-struct NUIP_BIOMETRIC_FIELD_METADATA { /* PlaceHolder Structure */
-};
-
-typedef struct IDebugCallback IDebugCallback, *PIDebugCallback;
-
-struct IDebugCallback { /* PlaceHolder Structure */
-};
-
-typedef struct NUIP_BIOMETRIC_ENROLLMENT_HEADER NUIP_BIOMETRIC_ENROLLMENT_HEADER, *PNUIP_BIOMETRIC_ENROLLMENT_HEADER;
-
-struct NUIP_BIOMETRIC_ENROLLMENT_HEADER { /* PlaceHolder Structure */
-};
-
-typedef struct NUIP_IDENTITY_VOLATILE_DATA NUIP_IDENTITY_VOLATILE_DATA, *PNUIP_IDENTITY_VOLATILE_DATA;
-
-struct NUIP_IDENTITY_VOLATILE_DATA { /* PlaceHolder Structure */
-};
-
-typedef struct IdentityTrackedDescriptor IdentityTrackedDescriptor, *PIdentityTrackedDescriptor;
-
-struct IdentityTrackedDescriptor { /* PlaceHolder Structure */
-};
-
-typedef struct SampleCDataDistFun<500,Identity::BiometricFaceFeature> SampleCDataDistFun<500,Identity::BiometricFaceFeature>, *PSampleCDataDistFun<500,Identity::BiometricFaceFeature>;
-
-struct SampleCDataDistFun<500,Identity::BiometricFaceFeature> { /* PlaceHolder Structure */
-};
-
-typedef struct FaceFeature FaceFeature, *PFaceFeature;
-
-struct FaceFeature { /* PlaceHolder Structure */
-};
-
-typedef struct SampleCQueue<500,Identity::BiometricFaceFeature> SampleCQueue<500,Identity::BiometricFaceFeature>, *PSampleCQueue<500,Identity::BiometricFaceFeature>;
-
-struct SampleCQueue<500,Identity::BiometricFaceFeature> { /* PlaceHolder Structure */
-};
-
-typedef struct NUIP_IDENTITY_SESSION_CACHE NUIP_IDENTITY_SESSION_CACHE, *PNUIP_IDENTITY_SESSION_CACHE;
-
-struct NUIP_IDENTITY_SESSION_CACHE { /* PlaceHolder Structure */
-};
-
-typedef struct Face Face, *PFace;
-
-struct Face { /* PlaceHolder Structure */
-};
-
-typedef struct BiometricFaceFeature BiometricFaceFeature, *PBiometricFaceFeature;
-
-struct BiometricFaceFeature { /* PlaceHolder Structure */
 };
 
 typedef struct IdentityRuntimeState IdentityRuntimeState, *PIdentityRuntimeState;
@@ -7923,14 +5840,9 @@ typedef struct IdentityRuntimeState IdentityRuntimeState, *PIdentityRuntimeState
 struct IdentityRuntimeState { /* PlaceHolder Structure */
 };
 
-typedef struct EnrolledFaceDescriptor EnrolledFaceDescriptor, *PEnrolledFaceDescriptor;
+typedef struct IdentityTrackedDescriptor IdentityTrackedDescriptor, *PIdentityTrackedDescriptor;
 
-struct EnrolledFaceDescriptor { /* PlaceHolder Structure */
-};
-
-typedef struct NUIP_IDENTITY_QUALITY_FLAG_HISTORY NUIP_IDENTITY_QUALITY_FLAG_HISTORY, *PNUIP_IDENTITY_QUALITY_FLAG_HISTORY;
-
-struct NUIP_IDENTITY_QUALITY_FLAG_HISTORY { /* PlaceHolder Structure */
+struct IdentityTrackedDescriptor { /* PlaceHolder Structure */
 };
 
 typedef struct Classifier Classifier, *PClassifier;
@@ -7938,58 +5850,15 @@ typedef struct Classifier Classifier, *PClassifier;
 struct Classifier { /* PlaceHolder Structure */
 };
 
+typedef struct NUIP_BIOMETRIC_FIELD_METADATA NUIP_BIOMETRIC_FIELD_METADATA, *PNUIP_BIOMETRIC_FIELD_METADATA;
+
+struct NUIP_BIOMETRIC_FIELD_METADATA { /* PlaceHolder Structure */
+};
+
 typedef struct TrackedBodyHeightDescriptor TrackedBodyHeightDescriptor, *PTrackedBodyHeightDescriptor;
 
 struct TrackedBodyHeightDescriptor { /* PlaceHolder Structure */
 };
-
-typedef struct IFaceRepresentor IFaceRepresentor, *PIFaceRepresentor;
-
-struct IFaceRepresentor { /* PlaceHolder Structure */
-};
-
-typedef struct tagClassifierDataHeader tagClassifierDataHeader, *PtagClassifierDataHeader;
-
-struct tagClassifierDataHeader { /* PlaceHolder Structure */
-};
-
-typedef struct MostSpreadSampleSelector MostSpreadSampleSelector, *PMostSpreadSampleSelector;
-
-struct MostSpreadSampleSelector { /* PlaceHolder Structure */
-};
-
-typedef struct _NUIP_IDENTITY_FRAME_METADATA _NUIP_IDENTITY_FRAME_METADATA, *P_NUIP_IDENTITY_FRAME_METADATA;
-
-struct _NUIP_IDENTITY_FRAME_METADATA { /* PlaceHolder Structure */
-};
-
-typedef struct SampleCData<10,Identity::ClothesColorFeature> SampleCData<10,Identity::ClothesColorFeature>, *PSampleCData<10,Identity::ClothesColorFeature>;
-
-struct SampleCData<10,Identity::ClothesColorFeature> { /* PlaceHolder Structure */
-};
-
-typedef struct NUIP_IDENTITY_QUALITY_FLAG_CONFIG NUIP_IDENTITY_QUALITY_FLAG_CONFIG, *PNUIP_IDENTITY_QUALITY_FLAG_CONFIG;
-
-struct NUIP_IDENTITY_QUALITY_FLAG_CONFIG { /* PlaceHolder Structure */
-};
-
-typedef struct FacialDataUploader FacialDataUploader, *PFacialDataUploader;
-
-struct FacialDataUploader { /* PlaceHolder Structure */
-};
-
-typedef struct DETECTOR DETECTOR, *PDETECTOR;
-
-struct DETECTOR { /* PlaceHolder Structure */
-};
-
-typedef struct CNeuralNet CNeuralNet, *PCNeuralNet;
-
-struct CNeuralNet { /* PlaceHolder Structure */
-};
-
-typedef enum IdentityFeatureDescriptorType {
-} IdentityFeatureDescriptorType;
 
 typedef struct FacePipelineDetect FacePipelineDetect, *PFacePipelineDetect;
 
@@ -8001,22 +5870,22 @@ typedef struct FaceDetectionBase FaceDetectionBase, *PFaceDetectionBase;
 struct FaceDetectionBase { /* PlaceHolder Structure */
 };
 
-typedef struct SampleCData<500,Identity::BiometricFaceFeature> SampleCData<500,Identity::BiometricFaceFeature>, *PSampleCData<500,Identity::BiometricFaceFeature>;
+typedef struct IDebugCallback IDebugCallback, *PIDebugCallback;
 
-struct SampleCData<500,Identity::BiometricFaceFeature> { /* PlaceHolder Structure */
+struct IDebugCallback { /* PlaceHolder Structure */
 };
 
-typedef struct C1dKernel C1dKernel, *PC1dKernel;
+typedef enum IdentityDescriptorMatchResult {
+} IdentityDescriptorMatchResult;
 
-struct C1dKernel { /* PlaceHolder Structure */
+typedef struct Face Face, *PFace;
+
+struct Face { /* PlaceHolder Structure */
 };
 
-typedef enum ExtendMode {
-} ExtendMode;
+typedef struct FacePartsDetectionBase FacePartsDetectionBase, *PFacePartsDetectionBase;
 
-typedef struct CTypedImg<unsigned_char> CTypedImg<unsigned_char>, *PCTypedImg<unsigned_char>;
-
-struct CTypedImg<unsigned_char> { /* PlaceHolder Structure */
+struct FacePartsDetectionBase { /* PlaceHolder Structure */
 };
 
 typedef struct CObj CObj, *PCObj;
@@ -8024,24 +5893,14 @@ typedef struct CObj CObj, *PCObj;
 struct CObj { /* PlaceHolder Structure */
 };
 
-typedef struct CSeparableFilter2<unsigned_char,float> CSeparableFilter2<unsigned_char,float>, *PCSeparableFilter2<unsigned_char,float>;
-
-struct CSeparableFilter2<unsigned_char,float> { /* PlaceHolder Structure */
-};
-
-typedef struct CRect CRect, *PCRect;
-
-struct CRect { /* PlaceHolder Structure */
-};
-
-typedef struct vector<Identity::vt::C1dKernel,&void*___cdecl_memmove(void*,void_const*,unsigned_int),0> vector<Identity::vt::C1dKernel,&void*___cdecl_memmove(void*,void_const*,unsigned_int),0>, *Pvector<Identity::vt::C1dKernel,&void*___cdecl_memmove(void*,void_const*,unsigned_int),0>;
-
-struct vector<Identity::vt::C1dKernel,&void*___cdecl_memmove(void*,void_const*,unsigned_int),0> { /* PlaceHolder Structure */
-};
-
 typedef struct CTypedImg<float> CTypedImg<float>, *PCTypedImg<float>;
 
 struct CTypedImg<float> { /* PlaceHolder Structure */
+};
+
+typedef struct CTypedImg<unsigned_char> CTypedImg<unsigned_char>, *PCTypedImg<unsigned_char>;
+
+struct CTypedImg<unsigned_char> { /* PlaceHolder Structure */
 };
 
 typedef struct CMemShare CMemShare, *PCMemShare;
@@ -8049,19 +5908,117 @@ typedef struct CMemShare CMemShare, *PCMemShare;
 struct CMemShare { /* PlaceHolder Structure */
 };
 
-typedef struct C1dKernelSet C1dKernelSet, *PC1dKernelSet;
-
-struct C1dKernelSet { /* PlaceHolder Structure */
-};
-
 typedef struct CImg CImg, *PCImg;
 
 struct CImg { /* PlaceHolder Structure */
 };
 
-typedef struct _SFilterData _SFilterData, *P_SFilterData;
+typedef struct CVoiceSkin CVoiceSkin, *PCVoiceSkin;
 
-struct _SFilterData { /* PlaceHolder Structure */
+struct CVoiceSkin { /* PlaceHolder Structure */
+};
+
+typedef struct CFilterSkin CFilterSkin, *PCFilterSkin;
+
+struct CFilterSkin { /* PlaceHolder Structure */
+};
+
+typedef struct CGraphManager CGraphManager, *PCGraphManager;
+
+struct CGraphManager { /* PlaceHolder Structure */
+};
+
+typedef struct CSWFilter CSWFilter, *PCSWFilter;
+
+struct CSWFilter { /* PlaceHolder Structure */
+};
+
+typedef struct CLeapSystem CLeapSystem, *PCLeapSystem;
+
+struct CLeapSystem { /* PlaceHolder Structure */
+};
+
+typedef struct CSWVoice CSWVoice, *PCSWVoice;
+
+struct CSWVoice { /* PlaceHolder Structure */
+};
+
+typedef struct CRendererConnection CRendererConnection, *PCRendererConnection;
+
+struct CRendererConnection { /* PlaceHolder Structure */
+};
+
+typedef struct CAudioOutput CAudioOutput, *PCAudioOutput;
+
+struct CAudioOutput { /* PlaceHolder Structure */
+};
+
+typedef struct CBaseSkin CBaseSkin, *PCBaseSkin;
+
+struct CBaseSkin { /* PlaceHolder Structure */
+};
+
+typedef struct CSWOutput CSWOutput, *PCSWOutput;
+
+struct CSWOutput { /* PlaceHolder Structure */
+};
+
+typedef struct CXboxRendererConnection CXboxRendererConnection, *PCXboxRendererConnection;
+
+struct CXboxRendererConnection { /* PlaceHolder Structure */
+};
+
+typedef struct CBaseSWFilter CBaseSWFilter, *PCBaseSWFilter;
+
+struct CBaseSWFilter { /* PlaceHolder Structure */
+};
+
+typedef struct COutputSkin COutputSkin, *PCOutputSkin;
+
+struct COutputSkin { /* PlaceHolder Structure */
+};
+
+typedef struct TiltControl TiltControl, *PTiltControl;
+
+struct TiltControl { /* PlaceHolder Structure */
+};
+
+typedef struct Pipeline Pipeline, *PPipeline;
+
+struct Pipeline { /* PlaceHolder Structure */
+};
+
+typedef struct ColorDepthAndRegistration ColorDepthAndRegistration, *PColorDepthAndRegistration;
+
+struct ColorDepthAndRegistration { /* PlaceHolder Structure */
+};
+
+typedef struct DepthInterpreter DepthInterpreter, *PDepthInterpreter;
+
+struct DepthInterpreter { /* PlaceHolder Structure */
+};
+
+typedef struct HandTracker HandTracker, *PHandTracker;
+
+struct HandTracker { /* PlaceHolder Structure */
+};
+
+typedef struct SamplerStateData SamplerStateData, *PSamplerStateData;
+
+struct SamplerStateData { /* PlaceHolder Structure */
+};
+
+typedef enum HEAD_DETECTION_VISUALIZATION_TYPE {
+} HEAD_DETECTION_VISUALIZATION_TYPE;
+
+typedef struct StopWatch StopWatch, *PStopWatch;
+
+struct StopWatch { /* PlaceHolder Structure */
+};
+
+typedef struct RenderStateData RenderStateData, *PRenderStateData;
+
+struct RenderStateData { /* PlaceHolder Structure */
 };
 
 typedef struct CAudioClip CAudioClip, *PCAudioClip;
@@ -8089,6 +6046,31 @@ typedef struct CAudioSRC CAudioSRC, *PCAudioSRC;
 struct CAudioSRC { /* PlaceHolder Structure */
 };
 
+typedef struct LUIPool<LUI::LUIElement,3072,3072> LUIPool<LUI::LUIElement,3072,3072>, *PLUIPool<LUI::LUIElement,3072,3072>;
+
+struct LUIPool<LUI::LUIElement,3072,3072> { /* PlaceHolder Structure */
+};
+
+typedef struct LUIPool<LUI::LUIAnimationState,3648,3648> LUIPool<LUI::LUIAnimationState,3648,3648>, *PLUIPool<LUI::LUIAnimationState,3648,3648>;
+
+struct LUIPool<LUI::LUIAnimationState,3648,3648> { /* PlaceHolder Structure */
+};
+
+typedef struct LUIPool<LUI::LUIElement,0,3072> LUIPool<LUI::LUIElement,0,3072>, *PLUIPool<LUI::LUIElement,0,3072>;
+
+struct LUIPool<LUI::LUIElement,0,3072> { /* PlaceHolder Structure */
+};
+
+typedef struct LUIPool<LUI::LUIAnimationState,0,3648> LUIPool<LUI::LUIAnimationState,0,3648>, *PLUIPool<LUI::LUIAnimationState,0,3648>;
+
+struct LUIPool<LUI::LUIAnimationState,0,3648> { /* PlaceHolder Structure */
+};
+
+typedef struct OpenedMenuData OpenedMenuData, *POpenedMenuData;
+
+struct OpenedMenuData { /* PlaceHolder Structure */
+};
+
 typedef struct exception exception, *Pexception;
 
 struct exception { /* PlaceHolder Structure */
@@ -8104,955 +6086,9 @@ typedef struct length_error length_error, *Plength_error;
 struct length_error { /* PlaceHolder Structure */
 };
 
-typedef struct random_access_iterator_tag random_access_iterator_tag, *Prandom_access_iterator_tag;
-
-struct random_access_iterator_tag { /* PlaceHolder Structure */
-};
-
 typedef struct logic_error logic_error, *Plogic_error;
 
 struct logic_error { /* PlaceHolder Structure */
-};
-
-typedef struct Outlines Outlines, *POutlines;
-
-struct Outlines { /* PlaceHolder Structure */
-};
-
-typedef struct iterator iterator, *Piterator;
-
-struct iterator { /* PlaceHolder Structure */
-};
-
-typedef struct poly_verts poly_verts, *Ppoly_verts;
-
-struct poly_verts { /* PlaceHolder Structure */
-};
-
-typedef struct bdMemoryChainElement bdMemoryChainElement, *PbdMemoryChainElement;
-
-struct bdMemoryChainElement { /* PlaceHolder Structure */
-};
-
-typedef struct CRTCurrentMemoryTracker CRTCurrentMemoryTracker, *PCRTCurrentMemoryTracker;
-
-struct CRTCurrentMemoryTracker { /* PlaceHolder Structure */
-};
-
-typedef struct Edram Edram, *PEdram;
-
-struct Edram { /* PlaceHolder Structure */
-};
-
-typedef struct StringWithList<D3D::CRTUniqueNameDimensionsInfo,&void*___cdecl_D3D::RTDebugMemAlloc(unsigned_long),&void___cdecl_D3D::RTDebugMemFree(void*)> StringWithList<D3D::CRTUniqueNameDimensionsInfo,&void*___cdecl_D3D::RTDebugMemAlloc(unsigned_long),&void___cdecl_D3D::RTDebugMemFree(void*)>, *PStringWithList<D3D::CRTUniqueNameDimensionsInfo,&void*___cdecl_D3D::RTDebugMemAlloc(unsigned_long),&void___cdecl_D3D::RTDebugMemFree(void*)>;
-
-struct StringWithList<D3D::CRTUniqueNameDimensionsInfo,&void*___cdecl_D3D::RTDebugMemAlloc(unsigned_long),&void___cdecl_D3D::RTDebugMemFree(void*)> { /* PlaceHolder Structure */
-};
-
-typedef struct NonSnoopedWriteBacks NonSnoopedWriteBacks, *PNonSnoopedWriteBacks;
-
-struct NonSnoopedWriteBacks { /* PlaceHolder Structure */
-};
-
-typedef struct CPixelShaderHashEntry CPixelShaderHashEntry, *PCPixelShaderHashEntry;
-
-struct CPixelShaderHashEntry { /* PlaceHolder Structure */
-};
-
-typedef struct TimingMarker TimingMarker, *PTimingMarker;
-
-struct TimingMarker { /* PlaceHolder Structure */
-};
-
-typedef struct CXpsGlobal CXpsGlobal, *PCXpsGlobal;
-
-struct CXpsGlobal { /* PlaceHolder Structure */
-};
-
-typedef struct CTSSortedList<D3D::CVertexShaderHashEntry,unsigned___int64,&void*___cdecl_D3D::RTDebugMemAlloc(unsigned_long),&void___cdecl_D3D::RTDebugMemFree(void*)> CTSSortedList<D3D::CVertexShaderHashEntry,unsigned___int64,&void*___cdecl_D3D::RTDebugMemAlloc(unsigned_long),&void___cdecl_D3D::RTDebugMemFree(void*)>, *PCTSSortedList<D3D::CVertexShaderHashEntry,unsigned___int64,&void*___cdecl_D3D::RTDebugMemAlloc(unsigned_long),&void___cdecl_D3D::RTDebugMemFree(void*)>;
-
-struct CTSSortedList<D3D::CVertexShaderHashEntry,unsigned___int64,&void*___cdecl_D3D::RTDebugMemAlloc(unsigned_long),&void___cdecl_D3D::RTDebugMemFree(void*)> { /* PlaceHolder Structure */
-};
-
-typedef struct RTUnusedTextureInfo RTUnusedTextureInfo, *PRTUnusedTextureInfo;
-
-struct RTUnusedTextureInfo { /* PlaceHolder Structure */
-};
-
-typedef struct CCapture CCapture, *PCCapture;
-
-struct CCapture { /* PlaceHolder Structure */
-};
-
-typedef struct CCommandBuffer CCommandBuffer, *PCCommandBuffer;
-
-struct CCommandBuffer { /* PlaceHolder Structure */
-};
-
-typedef struct ALUNode ALUNode, *PALUNode;
-
-struct ALUNode { /* PlaceHolder Structure */
-};
-
-typedef struct StringWithList<D3D::RTUnusedTextureInfo,&void*___cdecl_D3D::RTDebugMemAlloc(unsigned_long),&void___cdecl_D3D::RTDebugMemFree(void*)> StringWithList<D3D::RTUnusedTextureInfo,&void*___cdecl_D3D::RTDebugMemAlloc(unsigned_long),&void___cdecl_D3D::RTDebugMemFree(void*)>, *PStringWithList<D3D::RTUnusedTextureInfo,&void*___cdecl_D3D::RTDebugMemAlloc(unsigned_long),&void___cdecl_D3D::RTDebugMemFree(void*)>;
-
-struct StringWithList<D3D::RTUnusedTextureInfo,&void*___cdecl_D3D::RTDebugMemAlloc(unsigned_long),&void___cdecl_D3D::RTDebugMemFree(void*)> { /* PlaceHolder Structure */
-};
-
-typedef struct CRingAllocList CRingAllocList, *PCRingAllocList;
-
-struct CRingAllocList { /* PlaceHolder Structure */
-};
-
-typedef struct TagDescription TagDescription, *PTagDescription;
-
-struct TagDescription { /* PlaceHolder Structure */
-};
-
-typedef struct RecycleQueue<D3D::RTPerfCounterMipResultsDescription,&void___cdecl_D3D::RTDebugMemFree(void*)> RecycleQueue<D3D::RTPerfCounterMipResultsDescription,&void___cdecl_D3D::RTDebugMemFree(void*)>, *PRecycleQueue<D3D::RTPerfCounterMipResultsDescription,&void___cdecl_D3D::RTDebugMemFree(void*)>;
-
-struct RecycleQueue<D3D::RTPerfCounterMipResultsDescription,&void___cdecl_D3D::RTDebugMemFree(void*)> { /* PlaceHolder Structure */
-};
-
-typedef struct D3DFastVector<D3D::CCapture::HashMap::ENTRY,&public:_static_void*___cdecl_D3D::CCapture::HashMap::HashMemAlloc(unsigned_long),&public:_static_void___cdecl_D3D::CCapture::HashMap::HashMemFree(void*)> D3DFastVector<D3D::CCapture::HashMap::ENTRY,&public:_static_void*___cdecl_D3D::CCapture::HashMap::HashMemAlloc(unsigned_long),&public:_static_void___cdecl_D3D::CCapture::HashMap::HashMemFree(void*)>, *PD3DFastVector<D3D::CCapture::HashMap::ENTRY,&public:_static_void*___cdecl_D3D::CCapture::HashMap::HashMemAlloc(unsigned_long),&public:_static_void___cdecl_D3D::CCapture::HashMap::HashMemFree(void*)>;
-
-struct D3DFastVector<D3D::CCapture::HashMap::ENTRY,&public:_static_void*___cdecl_D3D::CCapture::HashMap::HashMemAlloc(unsigned_long),&public:_static_void___cdecl_D3D::CCapture::HashMap::HashMemFree(void*)> { /* PlaceHolder Structure */
-};
-
-typedef struct HACKED_VARIATION_LIST HACKED_VARIATION_LIST, *PHACKED_VARIATION_LIST;
-
-struct HACKED_VARIATION_LIST { /* PlaceHolder Structure */
-};
-
-typedef struct RTGracefulShutdownThreadScoped RTGracefulShutdownThreadScoped, *PRTGracefulShutdownThreadScoped;
-
-struct RTGracefulShutdownThreadScoped { /* PlaceHolder Structure */
-};
-
-typedef struct CVertexShaderHashEntry CVertexShaderHashEntry, *PCVertexShaderHashEntry;
-
-struct CVertexShaderHashEntry { /* PlaceHolder Structure */
-};
-
-typedef struct RTRareInstructionInfo RTRareInstructionInfo, *PRTRareInstructionInfo;
-
-struct RTRareInstructionInfo { /* PlaceHolder Structure */
-};
-
-typedef struct SHADER_REHACKING_INFO SHADER_REHACKING_INFO, *PSHADER_REHACKING_INFO;
-
-struct SHADER_REHACKING_INFO { /* PlaceHolder Structure */
-};
-
-typedef struct CDevice CDevice, *PCDevice;
-
-struct CDevice { /* PlaceHolder Structure */
-};
-
-typedef struct RecycleQueue<D3D::RTPerfCounterMipResultsBuffer,&void___cdecl_D3D::RTMemFreePhysicalReadWrite(void*)> RecycleQueue<D3D::RTPerfCounterMipResultsBuffer,&void___cdecl_D3D::RTMemFreePhysicalReadWrite(void*)>, *PRecycleQueue<D3D::RTPerfCounterMipResultsBuffer,&void___cdecl_D3D::RTMemFreePhysicalReadWrite(void*)>;
-
-struct RecycleQueue<D3D::RTPerfCounterMipResultsBuffer,&void___cdecl_D3D::RTMemFreePhysicalReadWrite(void*)> { /* PlaceHolder Structure */
-};
-
-typedef struct CRTUniqueNameDimensionsInfo CRTUniqueNameDimensionsInfo, *PCRTUniqueNameDimensionsInfo;
-
-struct CRTUniqueNameDimensionsInfo { /* PlaceHolder Structure */
-};
-
-typedef struct AutoCriticalSection AutoCriticalSection, *PAutoCriticalSection;
-
-struct AutoCriticalSection { /* PlaceHolder Structure */
-};
-
-typedef struct CShaderHacker CShaderHacker, *PCShaderHacker;
-
-struct CShaderHacker { /* PlaceHolder Structure */
-};
-
-typedef struct D3DFastVector<unsigned_long,&void*___cdecl_D3D::RTDebugMemAlloc(unsigned_long),&void___cdecl_D3D::RTDebugMemFree(void*)> D3DFastVector<unsigned_long,&void*___cdecl_D3D::RTDebugMemAlloc(unsigned_long),&void___cdecl_D3D::RTDebugMemFree(void*)>, *PD3DFastVector<unsigned_long,&void*___cdecl_D3D::RTDebugMemAlloc(unsigned_long),&void___cdecl_D3D::RTDebugMemFree(void*)>;
-
-struct D3DFastVector<unsigned_long,&void*___cdecl_D3D::RTDebugMemAlloc(unsigned_long),&void___cdecl_D3D::RTDebugMemFree(void*)> { /* PlaceHolder Structure */
-};
-
-typedef struct RTPM4Chunk RTPM4Chunk, *PRTPM4Chunk;
-
-struct RTPM4Chunk { /* PlaceHolder Structure */
-};
-
-typedef struct Hang Hang, *PHang;
-
-struct Hang { /* PlaceHolder Structure */
-};
-
-typedef struct GPUTimingMarkerSmall GPUTimingMarkerSmall, *PGPUTimingMarkerSmall;
-
-struct GPUTimingMarkerSmall { /* PlaceHolder Structure */
-};
-
-typedef struct RTRelevantTextureFields RTRelevantTextureFields, *PRTRelevantTextureFields;
-
-struct RTRelevantTextureFields { /* PlaceHolder Structure */
-};
-
-typedef struct SHADER_REGISTER SHADER_REGISTER, *PSHADER_REGISTER;
-
-struct SHADER_REGISTER { /* PlaceHolder Structure */
-};
-
-typedef enum EShaderRegisterType {
-} EShaderRegisterType;
-
-typedef struct CVertexShader CVertexShader, *PCVertexShader;
-
-struct CVertexShader { /* PlaceHolder Structure */
-};
-
-typedef union SHADER_REGISTER.conflict SHADER_REGISTER.conflict, *PSHADER_REGISTER.conflict;
-
-union SHADER_REGISTER.conflict {
-};
-
-typedef enum HackFailureReason {
-} HackFailureReason;
-
-typedef struct RTBasicTextureInfo RTBasicTextureInfo, *PRTBasicTextureInfo;
-
-struct RTBasicTextureInfo { /* PlaceHolder Structure */
-};
-
-typedef struct FlowNode FlowNode, *PFlowNode;
-
-struct FlowNode { /* PlaceHolder Structure */
-};
-
-typedef struct HACKED_SHADER_VARIATION HACKED_SHADER_VARIATION, *PHACKED_SHADER_VARIATION;
-
-struct HACKED_SHADER_VARIATION { /* PlaceHolder Structure */
-};
-
-typedef struct GraphMicrocodeBuilder GraphMicrocodeBuilder, *PGraphMicrocodeBuilder;
-
-struct GraphMicrocodeBuilder { /* PlaceHolder Structure */
-};
-
-typedef struct CRTGlobalData CRTGlobalData, *PCRTGlobalData;
-
-struct CRTGlobalData { /* PlaceHolder Structure */
-};
-
-typedef struct CRTTextureTracker CRTTextureTracker, *PCRTTextureTracker;
-
-struct CRTTextureTracker { /* PlaceHolder Structure */
-};
-
-typedef enum CleanupResult {
-} CleanupResult;
-
-typedef struct LazyDescription LazyDescription, *PLazyDescription;
-
-struct LazyDescription { /* PlaceHolder Structure */
-};
-
-typedef struct CVertexDeclaration CVertexDeclaration, *PCVertexDeclaration;
-
-struct CVertexDeclaration { /* PlaceHolder Structure */
-};
-
-typedef struct CRTCommandBufferHacker CRTCommandBufferHacker, *PCRTCommandBufferHacker;
-
-struct CRTCommandBufferHacker { /* PlaceHolder Structure */
-};
-
-typedef struct QueueRecord_YieldPointParams QueueRecord_YieldPointParams, *PQueueRecord_YieldPointParams;
-
-struct QueueRecord_YieldPointParams { /* PlaceHolder Structure */
-};
-
-typedef struct CRTPM4RingManager CRTPM4RingManager, *PCRTPM4RingManager;
-
-struct CRTPM4RingManager { /* PlaceHolder Structure */
-};
-
-typedef struct RingAllocChunk RingAllocChunk, *PRingAllocChunk;
-
-struct RingAllocChunk { /* PlaceHolder Structure */
-};
-
-typedef struct WorkerState WorkerState, *PWorkerState;
-
-struct WorkerState { /* PlaceHolder Structure */
-};
-
-typedef struct RTShadowState RTShadowState, *PRTShadowState;
-
-struct RTShadowState { /* PlaceHolder Structure */
-};
-
-typedef struct CXpsQueryPatchListChunk CXpsQueryPatchListChunk, *PCXpsQueryPatchListChunk;
-
-struct CXpsQueryPatchListChunk { /* PlaceHolder Structure */
-};
-
-typedef struct CPixelShader CPixelShader, *PCPixelShader;
-
-struct CPixelShader { /* PlaceHolder Structure */
-};
-
-typedef enum ERTWorkerCollectorCommands {
-} ERTWorkerCollectorCommands;
-
-typedef struct HACKED_VARIATION_LIST2 HACKED_VARIATION_LIST2, *PHACKED_VARIATION_LIST2;
-
-struct HACKED_VARIATION_LIST2 { /* PlaceHolder Structure */
-};
-
-typedef struct CFullCapture CFullCapture, *PCFullCapture;
-
-struct CFullCapture { /* PlaceHolder Structure */
-};
-
-typedef struct CTSSortedList<D3D::StringWithList<D3D::RTUnusedTextureInfo,&void*___cdecl_D3D::RTDebugMemAlloc(unsigned_long),&void___cdecl_D3D::RTDebugMemFree(void*)>,unsigned___int64,&void*___cdecl_D3D::RTDebugMemAlloc(unsigned_long),&void___cdecl_D3D::RTDebugMemFree(void*)> CTSSortedList<D3D::StringWithList<D3D::RTUnusedTextureInfo,&void*___cdecl_D3D::RTDebugMemAlloc(unsigned_long),&void___cdecl_D3D::RTDebugMemFree(void*)>,unsigned___int64,&void*___cdecl_D3D::RTDebugMemAlloc(unsigned_long),&void___cdecl_D3D::RTDebugMemFree(void*)>, *PCTSSortedList<D3D::StringWithList<D3D::RTUnusedTextureInfo,&void*___cdecl_D3D::RTDebugMemAlloc(unsigned_long),&void___cdecl_D3D::RTDebugMemFree(void*)>,unsigned___int64,&void*___cdecl_D3D::RTDebugMemAlloc(unsigned_long),&void___cdecl_D3D::RTDebugMemFree(void*)>;
-
-struct CTSSortedList<D3D::StringWithList<D3D::RTUnusedTextureInfo,&void*___cdecl_D3D::RTDebugMemAlloc(unsigned_long),&void___cdecl_D3D::RTDebugMemFree(void*)>,unsigned___int64,&void*___cdecl_D3D::RTDebugMemAlloc(unsigned_long),&void___cdecl_D3D::RTDebugMemFree(void*)> { /* PlaceHolder Structure */
-};
-
-typedef enum ERareInstruction {
-} ERareInstruction;
-
-typedef struct CTSSortedList<D3D::StringWithList<D3D::CRTUniqueNameDimensionsInfo,&void*___cdecl_D3D::RTDebugMemAlloc(unsigned_long),&void___cdecl_D3D::RTDebugMemFree(void*)>,unsigned___int64,&void*___cdecl_D3D::RTDebugMemAlloc(unsigned_long),&void___cdecl_D3D::RTDebugMemFree(void*)> CTSSortedList<D3D::StringWithList<D3D::CRTUniqueNameDimensionsInfo,&void*___cdecl_D3D::RTDebugMemAlloc(unsigned_long),&void___cdecl_D3D::RTDebugMemFree(void*)>,unsigned___int64,&void*___cdecl_D3D::RTDebugMemAlloc(unsigned_long),&void___cdecl_D3D::RTDebugMemFree(void*)>, *PCTSSortedList<D3D::StringWithList<D3D::CRTUniqueNameDimensionsInfo,&void*___cdecl_D3D::RTDebugMemAlloc(unsigned_long),&void___cdecl_D3D::RTDebugMemFree(void*)>,unsigned___int64,&void*___cdecl_D3D::RTDebugMemAlloc(unsigned_long),&void___cdecl_D3D::RTDebugMemFree(void*)>;
-
-struct CTSSortedList<D3D::StringWithList<D3D::CRTUniqueNameDimensionsInfo,&void*___cdecl_D3D::RTDebugMemAlloc(unsigned_long),&void___cdecl_D3D::RTDebugMemFree(void*)>,unsigned___int64,&void*___cdecl_D3D::RTDebugMemAlloc(unsigned_long),&void___cdecl_D3D::RTDebugMemFree(void*)> { /* PlaceHolder Structure */
-};
-
-typedef struct CStringHashOfLists<D3D::RTUnusedTextureInfo,&void*___cdecl_D3D::RTDebugMemAlloc(unsigned_long),&void___cdecl_D3D::RTDebugMemFree(void*)> CStringHashOfLists<D3D::RTUnusedTextureInfo,&void*___cdecl_D3D::RTDebugMemAlloc(unsigned_long),&void___cdecl_D3D::RTDebugMemFree(void*)>, *PCStringHashOfLists<D3D::RTUnusedTextureInfo,&void*___cdecl_D3D::RTDebugMemAlloc(unsigned_long),&void___cdecl_D3D::RTDebugMemFree(void*)>;
-
-struct CStringHashOfLists<D3D::RTUnusedTextureInfo,&void*___cdecl_D3D::RTDebugMemAlloc(unsigned_long),&void___cdecl_D3D::RTDebugMemFree(void*)> { /* PlaceHolder Structure */
-};
-
-typedef struct CRTResultsTracker CRTResultsTracker, *PCRTResultsTracker;
-
-struct CRTResultsTracker { /* PlaceHolder Structure */
-};
-
-typedef struct CTBitSet<128> CTBitSet<128>, *PCTBitSet<128>;
-
-struct CTBitSet<128> { /* PlaceHolder Structure */
-};
-
-typedef struct CTBitSet<16> CTBitSet<16>, *PCTBitSet<16>;
-
-struct CTBitSet<16> { /* PlaceHolder Structure */
-};
-
-typedef struct CTBitSet<256> CTBitSet<256>, *PCTBitSet<256>;
-
-struct CTBitSet<256> { /* PlaceHolder Structure */
-};
-
-typedef struct CClassForInsertingPerFetchStuff CClassForInsertingPerFetchStuff, *PCClassForInsertingPerFetchStuff;
-
-struct CClassForInsertingPerFetchStuff { /* PlaceHolder Structure */
-};
-
-typedef struct bdQoSProbeEntryWrapper bdQoSProbeEntryWrapper, *PbdQoSProbeEntryWrapper;
-
-struct bdQoSProbeEntryWrapper { /* PlaceHolder Structure */
-};
-
-typedef struct FreeCmd FreeCmd, *PFreeCmd;
-
-struct FreeCmd { /* PlaceHolder Structure */
-};
-
-typedef struct CMemoryTracker CMemoryTracker, *PCMemoryTracker;
-
-struct CMemoryTracker { /* PlaceHolder Structure */
-};
-
-typedef struct CXMemMemoryManager CXMemMemoryManager, *PCXMemMemoryManager;
-
-struct CXMemMemoryManager { /* PlaceHolder Structure */
-};
-
-typedef struct NUIP_CHUNK NUIP_CHUNK, *PNUIP_CHUNK;
-
-struct NUIP_CHUNK { /* PlaceHolder Structure */
-};
-
-typedef struct _SESSION_CACHE_STATE _SESSION_CACHE_STATE, *P_SESSION_CACHE_STATE;
-
-struct _SESSION_CACHE_STATE { /* PlaceHolder Structure */
-};
-
-typedef struct CX2Voice CX2Voice, *PCX2Voice;
-
-struct CX2Voice { /* PlaceHolder Structure */
-};
-
-typedef struct CLeapBufferPool CLeapBufferPool, *PCLeapBufferPool;
-
-struct CLeapBufferPool { /* PlaceHolder Structure */
-};
-
-typedef struct CX2SourceVoice CX2SourceVoice, *PCX2SourceVoice;
-
-struct CX2SourceVoice { /* PlaceHolder Structure */
-};
-
-typedef struct CX2SubmixVoice CX2SubmixVoice, *PCX2SubmixVoice;
-
-struct CX2SubmixVoice { /* PlaceHolder Structure */
-};
-
-typedef struct CX2SourceVoiceXMA CX2SourceVoiceXMA, *PCX2SourceVoiceXMA;
-
-struct CX2SourceVoiceXMA { /* PlaceHolder Structure */
-};
-
-typedef struct CX2SourceVoiceWMA CX2SourceVoiceWMA, *PCX2SourceVoiceWMA;
-
-struct CX2SourceVoiceWMA { /* PlaceHolder Structure */
-};
-
-typedef struct CPhysicalMemoryPool CPhysicalMemoryPool, *PCPhysicalMemoryPool;
-
-struct CPhysicalMemoryPool { /* PlaceHolder Structure */
-};
-
-typedef struct CX2EffectChain CX2EffectChain, *PCX2EffectChain;
-
-struct CX2EffectChain { /* PlaceHolder Structure */
-};
-
-typedef struct CX2OutputVoice CX2OutputVoice, *PCX2OutputVoice;
-
-struct CX2OutputVoice { /* PlaceHolder Structure */
-};
-
-typedef struct CX2Engine CX2Engine, *PCX2Engine;
-
-struct CX2Engine { /* PlaceHolder Structure */
-};
-
-typedef struct CLeapBuffer CLeapBuffer, *PCLeapBuffer;
-
-struct CLeapBuffer { /* PlaceHolder Structure */
-};
-
-typedef struct CMixMatrix CMixMatrix, *PCMixMatrix;
-
-struct CMixMatrix { /* PlaceHolder Structure */
-};
-
-typedef struct CompletedXmaBuffer CompletedXmaBuffer, *PCompletedXmaBuffer;
-
-struct CompletedXmaBuffer { /* PlaceHolder Structure */
-};
-
-typedef struct CVoiceSend CVoiceSend, *PCVoiceSend;
-
-struct CVoiceSend { /* PlaceHolder Structure */
-};
-
-typedef struct SubmixStage SubmixStage, *PSubmixStage;
-
-struct SubmixStage { /* PlaceHolder Structure */
-};
-
-typedef struct SWMABufferParameters SWMABufferParameters, *PSWMABufferParameters;
-
-struct SWMABufferParameters { /* PlaceHolder Structure */
-};
-
-typedef struct DeferredStartStopInfo DeferredStartStopInfo, *PDeferredStartStopInfo;
-
-struct DeferredStartStopInfo { /* PlaceHolder Structure */
-};
-
-typedef struct bdGapAckBlock bdGapAckBlock, *PbdGapAckBlock;
-
-struct bdGapAckBlock { /* PlaceHolder Structure */
-};
-
-typedef struct t_decoder_context t_decoder_context, *Pt_decoder_context;
-
-struct t_decoder_context { /* PlaceHolder Structure */
-};
-
-typedef struct Debugger Debugger, *PDebugger;
-
-struct Debugger { /* PlaceHolder Structure */
-};
-
-typedef struct ChunkHeader ChunkHeader, *PChunkHeader;
-
-struct ChunkHeader { /* PlaceHolder Structure */
-};
-
-typedef struct StringCache StringCache, *PStringCache;
-
-struct StringCache { /* PlaceHolder Structure */
-};
-
-typedef struct InternString InternString, *PInternString;
-
-struct InternString { /* PlaceHolder Structure */
-};
-
-typedef struct cclosure cclosure, *Pcclosure;
-
-struct cclosure { /* PlaceHolder Structure */
-};
-
-typedef struct HashTable HashTable, *PHashTable;
-
-struct HashTable { /* PlaceHolder Structure */
-};
-
-typedef struct Visitor Visitor, *PVisitor;
-
-struct Visitor { /* PlaceHolder Structure */
-};
-
-typedef struct CallStack CallStack, *PCallStack;
-
-struct CallStack { /* PlaceHolder Structure */
-};
-
-typedef struct netTransport netTransport, *PnetTransport;
-
-struct netTransport { /* PlaceHolder Structure */
-};
-
-typedef struct NetworkDebugger NetworkDebugger, *PNetworkDebugger;
-
-struct NetworkDebugger { /* PlaceHolder Structure */
-};
-
-typedef struct BytecodeWriter BytecodeWriter, *PBytecodeWriter;
-
-struct BytecodeWriter { /* PlaceHolder Structure */
-};
-
-typedef struct RuntimeProfileScoper RuntimeProfileScoper, *PRuntimeProfileScoper;
-
-struct RuntimeProfileScoper { /* PlaceHolder Structure */
-};
-
-typedef struct HksOpcodeDesc HksOpcodeDesc, *PHksOpcodeDesc;
-
-struct HksOpcodeDesc { /* PlaceHolder Structure */
-};
-
-typedef struct DebugInstance DebugInstance, *PDebugInstance;
-
-struct DebugInstance { /* PlaceHolder Structure */
-};
-
-typedef struct StringTable StringTable, *PStringTable;
-
-struct StringTable { /* PlaceHolder Structure */
-};
-
-typedef struct SimpleCompilerState SimpleCompilerState, *PSimpleCompilerState;
-
-struct SimpleCompilerState { /* PlaceHolder Structure */
-};
-
-typedef struct CompilerStateInterface CompilerStateInterface, *PCompilerStateInterface;
-
-struct CompilerStateInterface { /* PlaceHolder Structure */
-};
-
-typedef struct HksClosure HksClosure, *PHksClosure;
-
-struct HksClosure { /* PlaceHolder Structure */
-};
-
-typedef struct CompilerParseAcceptor CompilerParseAcceptor, *PCompilerParseAcceptor;
-
-struct CompilerParseAcceptor { /* PlaceHolder Structure */
-};
-
-typedef struct Method Method, *PMethod;
-
-struct Method { /* PlaceHolder Structure */
-};
-
-typedef struct BytecodeReader BytecodeReader, *PBytecodeReader;
-
-struct BytecodeReader { /* PlaceHolder Structure */
-};
-
-typedef struct ChunkVisitor ChunkVisitor, *PChunkVisitor;
-
-struct ChunkVisitor { /* PlaceHolder Structure */
-};
-
-typedef struct ReachableChunksAreValid ReachableChunksAreValid, *PReachableChunksAreValid;
-
-struct ReachableChunksAreValid { /* PlaceHolder Structure */
-};
-
-typedef struct CodeGenerator CodeGenerator, *PCodeGenerator;
-
-struct CodeGenerator { /* PlaceHolder Structure */
-};
-
-typedef struct MemoryManager MemoryManager, *PMemoryManager;
-
-struct MemoryManager { /* PlaceHolder Structure */
-};
-
-typedef struct netTransportTCPIP netTransportTCPIP, *PnetTransportTCPIP;
-
-struct netTransportTCPIP { /* PlaceHolder Structure */
-};
-
-typedef struct IProfiler IProfiler, *PIProfiler;
-
-struct IProfiler { /* PlaceHolder Structure */
-};
-
-typedef struct FrequencyProfiler FrequencyProfiler, *PFrequencyProfiler;
-
-struct FrequencyProfiler { /* PlaceHolder Structure */
-};
-
-typedef struct MemoryAllocationsByType MemoryAllocationsByType, *PMemoryAllocationsByType;
-
-struct MemoryAllocationsByType { /* PlaceHolder Structure */
-};
-
-typedef struct GettableProfiler GettableProfiler, *PGettableProfiler;
-
-struct GettableProfiler { /* PlaceHolder Structure */
-};
-
-typedef struct BreakpointList BreakpointList, *PBreakpointList;
-
-struct BreakpointList { /* PlaceHolder Structure */
-};
-
-typedef enum AllocTypes {
-} AllocTypes;
-
-typedef struct Preprocessor Preprocessor, *PPreprocessor;
-
-struct Preprocessor { /* PlaceHolder Structure */
-};
-
-typedef struct HeapVisualizer HeapVisualizer, *PHeapVisualizer;
-
-struct HeapVisualizer { /* PlaceHolder Structure */
-};
-
-typedef struct GarbageCollector GarbageCollector, *PGarbageCollector;
-
-struct GarbageCollector { /* PlaceHolder Structure */
-};
-
-typedef struct TokenData TokenData, *PTokenData;
-
-struct TokenData { /* PlaceHolder Structure */
-};
-
-typedef struct ProfilerInstance ProfilerInstance, *PProfilerInstance;
-
-struct ProfilerInstance { /* PlaceHolder Structure */
-};
-
-typedef struct ProfilerDbgMessage ProfilerDbgMessage, *PProfilerDbgMessage;
-
-struct ProfilerDbgMessage { /* PlaceHolder Structure */
-};
-
-typedef struct Reader Reader, *PReader;
-
-struct Reader { /* PlaceHolder Structure */
-};
-
-typedef struct GeneralDebugMessage GeneralDebugMessage, *PGeneralDebugMessage;
-
-struct GeneralDebugMessage { /* PlaceHolder Structure */
-};
-
-typedef struct DbgMessage DbgMessage, *PDbgMessage;
-
-struct DbgMessage { /* PlaceHolder Structure */
-};
-
-typedef struct MethodVector MethodVector, *PMethodVector;
-
-struct MethodVector { /* PlaceHolder Structure */
-};
-
-typedef enum scriptProfilerFunctionType {
-} scriptProfilerFunctionType;
-
-typedef struct PreprocessorStateProxy PreprocessorStateProxy, *PPreprocessorStateProxy;
-
-struct PreprocessorStateProxy { /* PlaceHolder Structure */
-};
-
-typedef enum ActionType {
-} ActionType;
-
-typedef struct OperatorPriorityDesc OperatorPriorityDesc, *POperatorPriorityDesc;
-
-struct OperatorPriorityDesc { /* PlaceHolder Structure */
-};
-
-typedef struct FrontalFaceDetection FrontalFaceDetection, *PFrontalFaceDetection;
-
-struct FrontalFaceDetection { /* PlaceHolder Structure */
-};
-
-typedef struct SCORED_RECT SCORED_RECT, *PSCORED_RECT;
-
-struct SCORED_RECT { /* PlaceHolder Structure */
-};
-
-typedef struct DATABASE DATABASE, *PDATABASE;
-
-struct DATABASE { /* PlaceHolder Structure */
-};
-
-typedef struct MERGERECT MERGERECT, *PMERGERECT;
-
-struct MERGERECT { /* PlaceHolder Structure */
-};
-
-typedef struct LBP_Config LBP_Config, *PLBP_Config;
-
-struct LBP_Config { /* PlaceHolder Structure */
-};
-
-typedef enum WaveFmtSize {
-} WaveFmtSize;
-
-typedef struct CSWFilter CSWFilter, *PCSWFilter;
-
-struct CSWFilter { /* PlaceHolder Structure */
-};
-
-typedef enum SystemNotification {
-} SystemNotification;
-
-typedef struct CBuffer CBuffer, *PCBuffer;
-
-struct CBuffer { /* PlaceHolder Structure */
-};
-
-typedef struct CGraphManager CGraphManager, *PCGraphManager;
-
-struct CGraphManager { /* PlaceHolder Structure */
-};
-
-typedef struct COutputSkin COutputSkin, *PCOutputSkin;
-
-struct COutputSkin { /* PlaceHolder Structure */
-};
-
-typedef struct CRendererConnection CRendererConnection, *PCRendererConnection;
-
-struct CRendererConnection { /* PlaceHolder Structure */
-};
-
-typedef struct Command Command, *PCommand;
-
-struct Command { /* PlaceHolder Structure */
-};
-
-typedef struct IGraphNode IGraphNode, *PIGraphNode;
-
-struct IGraphNode { /* PlaceHolder Structure */
-};
-
-typedef struct IObjectStore IObjectStore, *PIObjectStore;
-
-struct IObjectStore { /* PlaceHolder Structure */
-};
-
-typedef struct CAudioOutput CAudioOutput, *PCAudioOutput;
-
-struct CAudioOutput { /* PlaceHolder Structure */
-};
-
-typedef struct CSWOutput CSWOutput, *PCSWOutput;
-
-struct CSWOutput { /* PlaceHolder Structure */
-};
-
-typedef struct CFilterSkin CFilterSkin, *PCFilterSkin;
-
-struct CFilterSkin { /* PlaceHolder Structure */
-};
-
-typedef struct CXboxRendererConnection CXboxRendererConnection, *PCXboxRendererConnection;
-
-struct CXboxRendererConnection { /* PlaceHolder Structure */
-};
-
-typedef struct CBaseSWFilter CBaseSWFilter, *PCBaseSWFilter;
-
-struct CBaseSWFilter { /* PlaceHolder Structure */
-};
-
-typedef struct CVoiceSkin CVoiceSkin, *PCVoiceSkin;
-
-struct CVoiceSkin { /* PlaceHolder Structure */
-};
-
-typedef struct CBufferManager CBufferManager, *PCBufferManager;
-
-struct CBufferManager { /* PlaceHolder Structure */
-};
-
-typedef struct CSWVoice CSWVoice, *PCSWVoice;
-
-struct CSWVoice { /* PlaceHolder Structure */
-};
-
-typedef struct CLeapSystem CLeapSystem, *PCLeapSystem;
-
-struct CLeapSystem { /* PlaceHolder Structure */
-};
-
-typedef struct CBaseSkin CBaseSkin, *PCBaseSkin;
-
-struct CBaseSkin { /* PlaceHolder Structure */
-};
-
-typedef struct CCommandManager CCommandManager, *PCCommandManager;
-
-struct CCommandManager { /* PlaceHolder Structure */
-};
-
-typedef struct LUIPool<LUI::LUIAnimationState,3648,3648> LUIPool<LUI::LUIAnimationState,3648,3648>, *PLUIPool<LUI::LUIAnimationState,3648,3648>;
-
-struct LUIPool<LUI::LUIAnimationState,3648,3648> { /* PlaceHolder Structure */
-};
-
-typedef struct LUIElement LUIElement, *PLUIElement;
-
-struct LUIElement { /* PlaceHolder Structure */
-};
-
-typedef struct LUIPool<LUI::LUIAnimationState,0,3648> LUIPool<LUI::LUIAnimationState,0,3648>, *PLUIPool<LUI::LUIAnimationState,0,3648>;
-
-struct LUIPool<LUI::LUIAnimationState,0,3648> { /* PlaceHolder Structure */
-};
-
-typedef struct RootData RootData, *PRootData;
-
-struct RootData { /* PlaceHolder Structure */
-};
-
-typedef struct LUIPool<LUI::LUIElement,3072,3072> LUIPool<LUI::LUIElement,3072,3072>, *PLUIPool<LUI::LUIElement,3072,3072>;
-
-struct LUIPool<LUI::LUIElement,3072,3072> { /* PlaceHolder Structure */
-};
-
-typedef struct LUIPool<LUI::LUIElement,0,3072> LUIPool<LUI::LUIElement,0,3072>, *PLUIPool<LUI::LUIElement,0,3072>;
-
-struct LUIPool<LUI::LUIElement,0,3072> { /* PlaceHolder Structure */
-};
-
-typedef struct OpenedMenuData OpenedMenuData, *POpenedMenuData;
-
-struct OpenedMenuData { /* PlaceHolder Structure */
-};
-
-typedef struct TiltControl TiltControl, *PTiltControl;
-
-struct TiltControl { /* PlaceHolder Structure */
-};
-
-typedef struct _ISLAND _ISLAND, *P_ISLAND;
-
-struct _ISLAND { /* PlaceHolder Structure */
-};
-
-typedef struct ColorDepthAndRegistration ColorDepthAndRegistration, *PColorDepthAndRegistration;
-
-struct ColorDepthAndRegistration { /* PlaceHolder Structure */
-};
-
-typedef struct DepthInterpreter DepthInterpreter, *PDepthInterpreter;
-
-struct DepthInterpreter { /* PlaceHolder Structure */
-};
-
-typedef struct DepthSampler DepthSampler, *PDepthSampler;
-
-struct DepthSampler { /* PlaceHolder Structure */
-};
-
-typedef struct ProposalStats ProposalStats, *PProposalStats;
-
-struct ProposalStats { /* PlaceHolder Structure */
-};
-
-typedef struct PreprocessingStage PreprocessingStage, *PPreprocessingStage;
-
-struct PreprocessingStage { /* PlaceHolder Structure */
-};
-
-typedef struct ExemplarStage ExemplarStage, *PExemplarStage;
-
-struct ExemplarStage { /* PlaceHolder Structure */
-};
-
-typedef struct Pipeline Pipeline, *PPipeline;
-
-struct Pipeline { /* PlaceHolder Structure */
-};
-
-typedef enum GPUTIMESTAMP_STAGE {
-} GPUTIMESTAMP_STAGE;
-
-typedef struct HandTracker HandTracker, *PHandTracker;
-
-struct HandTracker { /* PlaceHolder Structure */
-};
-
-typedef struct SamplerStateData SamplerStateData, *PSamplerStateData;
-
-struct SamplerStateData { /* PlaceHolder Structure */
-};
-
-typedef enum HEAD_DETECTION_VISUALIZATION_TYPE {
-} HEAD_DETECTION_VISUALIZATION_TYPE;
-
-typedef struct StopWatch StopWatch, *PStopWatch;
-
-struct StopWatch { /* PlaceHolder Structure */
-};
-
-typedef struct RenderStateData RenderStateData, *PRenderStateData;
-
-struct RenderStateData { /* PlaceHolder Structure */
-};
-
-typedef struct ModelFittingStage ModelFittingStage, *PModelFittingStage;
-
-struct ModelFittingStage { /* PlaceHolder Structure */
-};
-
-typedef struct BlobState BlobState, *PBlobState;
-
-struct BlobState { /* PlaceHolder Structure */
-};
-
-typedef struct PlayerState PlayerState, *PPlayerState;
-
-struct PlayerState { /* PlaceHolder Structure */
-};
-
-typedef struct CentroidState CentroidState, *PCentroidState;
-
-struct CentroidState { /* PlaceHolder Structure */
 };
 
 typedef struct RefCount RefCount, *PRefCount;
@@ -9060,63 +6096,9 @@ typedef struct RefCount RefCount, *PRefCount;
 struct RefCount { /* PlaceHolder Structure */
 };
 
-typedef struct MovingWindow<Nui::Fitness::VelocitySample,10> MovingWindow<Nui::Fitness::VelocitySample,10>, *PMovingWindow<Nui::Fitness::VelocitySample,10>;
-
-struct MovingWindow<Nui::Fitness::VelocitySample,10> { /* PlaceHolder Structure */
-};
-
-typedef struct JointVelocity JointVelocity, *PJointVelocity;
-
-struct JointVelocity { /* PlaceHolder Structure */
-};
-
-typedef struct JointVelocities JointVelocities, *PJointVelocities;
-
-struct JointVelocities { /* PlaceHolder Structure */
-};
-
 typedef struct NUIP_FITNESS_STATE NUIP_FITNESS_STATE, *PNUIP_FITNESS_STATE;
 
 struct NUIP_FITNESS_STATE { /* PlaceHolder Structure */
-};
-
-typedef struct CalorieCounter CalorieCounter, *PCalorieCounter;
-
-struct CalorieCounter { /* PlaceHolder Structure */
-};
-
-typedef enum NUIP_TRUECOLOR_SCENE_TYPE {
-} NUIP_TRUECOLOR_SCENE_TYPE;
-
-typedef enum RecipeAction {
-} RecipeAction;
-
-typedef struct FaceDetectionData FaceDetectionData, *PFaceDetectionData;
-
-struct FaceDetectionData { /* PlaceHolder Structure */
-};
-
-typedef enum NUIP_TRUECOLOR_EXPOSURE_VALUE {
-} NUIP_TRUECOLOR_EXPOSURE_VALUE;
-
-typedef struct NUIP_TRUECOLOR_DEBUG_DATA NUIP_TRUECOLOR_DEBUG_DATA, *PNUIP_TRUECOLOR_DEBUG_DATA;
-
-struct NUIP_TRUECOLOR_DEBUG_DATA { /* PlaceHolder Structure */
-};
-
-typedef struct ImageAnalysis ImageAnalysis, *PImageAnalysis;
-
-struct ImageAnalysis { /* PlaceHolder Structure */
-};
-
-typedef struct ThreeTapMedianFilter ThreeTapMedianFilter, *PThreeTapMedianFilter;
-
-struct ThreeTapMedianFilter { /* PlaceHolder Structure */
-};
-
-typedef struct ExposureRecipe ExposureRecipe, *PExposureRecipe;
-
-struct ExposureRecipe { /* PlaceHolder Structure */
 };
 
 typedef struct TrueColorAutoExposure TrueColorAutoExposure, *PTrueColorAutoExposure;
@@ -9134,29 +6116,9 @@ typedef struct FaceDetector FaceDetector, *PFaceDetector;
 struct FaceDetector { /* PlaceHolder Structure */
 };
 
-typedef struct SceneEstimation SceneEstimation, *PSceneEstimation;
+typedef struct NUIP_TRUECOLOR_DEBUG_DATA NUIP_TRUECOLOR_DEBUG_DATA, *PNUIP_TRUECOLOR_DEBUG_DATA;
 
-struct SceneEstimation { /* PlaceHolder Structure */
-};
-
-typedef struct IlluminationEstimation IlluminationEstimation, *PIlluminationEstimation;
-
-struct IlluminationEstimation { /* PlaceHolder Structure */
-};
-
-typedef struct ExposureControlSystem ExposureControlSystem, *PExposureControlSystem;
-
-struct ExposureControlSystem { /* PlaceHolder Structure */
-};
-
-typedef struct RecipeTable RecipeTable, *PRecipeTable;
-
-struct RecipeTable { /* PlaceHolder Structure */
-};
-
-typedef struct ImagingPipelineInverter ImagingPipelineInverter, *PImagingPipelineInverter;
-
-struct ImagingPipelineInverter { /* PlaceHolder Structure */
+struct NUIP_TRUECOLOR_DEBUG_DATA { /* PlaceHolder Structure */
 };
 
 typedef struct ControlMethod ControlMethod, *PControlMethod;
@@ -9164,45 +6126,19 @@ typedef struct ControlMethod ControlMethod, *PControlMethod;
 struct ControlMethod { /* PlaceHolder Structure */
 };
 
+typedef struct RecipeTable RecipeTable, *PRecipeTable;
+
+struct RecipeTable { /* PlaceHolder Structure */
+};
+
 typedef struct RecipeEntry RecipeEntry, *PRecipeEntry;
 
 struct RecipeEntry { /* PlaceHolder Structure */
 };
 
-typedef enum ControlResponseMode {
-} ControlResponseMode;
+typedef struct poly_verts poly_verts, *Ppoly_verts;
 
-typedef struct array_iter array_iter, *Parray_iter;
-
-struct array_iter { /* PlaceHolder Structure */
-};
-
-typedef struct FaceInputData FaceInputData, *PFaceInputData;
-
-struct FaceInputData { /* PlaceHolder Structure */
-};
-
-typedef struct FaceInputFrame FaceInputFrame, *PFaceInputFrame;
-
-struct FaceInputFrame { /* PlaceHolder Structure */
-};
-
-typedef enum ANGLE_TYPE {
-} ANGLE_TYPE;
-
-typedef struct LDARegressor LDARegressor, *PLDARegressor;
-
-struct LDARegressor { /* PlaceHolder Structure */
-};
-
-typedef struct VolatileData VolatileData, *PVolatileData;
-
-struct VolatileData { /* PlaceHolder Structure */
-};
-
-typedef struct knn_finder<float> knn_finder<float>, *Pknn_finder<float>;
-
-struct knn_finder<float> { /* PlaceHolder Structure */
+struct poly_verts { /* PlaceHolder Structure */
 };
 
 typedef struct HeadOrientationRuntime HeadOrientationRuntime, *PHeadOrientationRuntime;
@@ -9210,27 +6146,9 @@ typedef struct HeadOrientationRuntime HeadOrientationRuntime, *PHeadOrientationR
 struct HeadOrientationRuntime { /* PlaceHolder Structure */
 };
 
-typedef struct AllocationRecord AllocationRecord, *PAllocationRecord;
-
-struct AllocationRecord { /* PlaceHolder Structure */
-};
-
-typedef enum MemType {
-} MemType;
-
-typedef struct LuaFunction<void> LuaFunction<void>, *PLuaFunction<void>;
-
-struct LuaFunction<void> { /* PlaceHolder Structure */
-};
-
 typedef struct LuaStateOutFile LuaStateOutFile, *PLuaStateOutFile;
 
 struct LuaStateOutFile { /* PlaceHolder Structure */
-};
-
-typedef struct LuaObject LuaObject, *PLuaObject;
-
-struct LuaObject { /* PlaceHolder Structure */
 };
 
 typedef struct GamepadCommand GamepadCommand, *PGamepadCommand;
@@ -9238,20 +6156,44 @@ typedef struct GamepadCommand GamepadCommand, *PGamepadCommand;
 struct GamepadCommand { /* PlaceHolder Structure */
 };
 
-typedef enum BD_HTTP_OPERATION {
-} BD_HTTP_OPERATION;
+typedef struct bdMemoryChainElement bdMemoryChainElement, *PbdMemoryChainElement;
 
-typedef struct SFilterParameters SFilterParameters, *PSFilterParameters;
-
-struct SFilterParameters { /* PlaceHolder Structure */
+struct bdMemoryChainElement { /* PlaceHolder Structure */
 };
 
-typedef enum EAudioFormat {
-} EAudioFormat;
+typedef struct RTRareInstructionInfo RTRareInstructionInfo, *PRTRareInstructionInfo;
 
-typedef struct bdControlChunkStore bdControlChunkStore, *PbdControlChunkStore;
+struct RTRareInstructionInfo { /* PlaceHolder Structure */
+};
 
-struct bdControlChunkStore { /* PlaceHolder Structure */
+typedef struct TagDescription TagDescription, *PTagDescription;
+
+struct TagDescription { /* PlaceHolder Structure */
+};
+
+typedef struct CCapture CCapture, *PCCapture;
+
+struct CCapture { /* PlaceHolder Structure */
+};
+
+typedef struct Edram Edram, *PEdram;
+
+struct Edram { /* PlaceHolder Structure */
+};
+
+typedef union SHADER_REGISTER SHADER_REGISTER, *PSHADER_REGISTER;
+
+union SHADER_REGISTER {
+};
+
+typedef struct LazyDescription LazyDescription, *PLazyDescription;
+
+struct LazyDescription { /* PlaceHolder Structure */
+};
+
+typedef struct CFullCapture CFullCapture, *PCFullCapture;
+
+struct CFullCapture { /* PlaceHolder Structure */
 };
 
 typedef struct _XCAM_COMP_CONFIG_ENTRY _XCAM_COMP_CONFIG_ENTRY, *P_XCAM_COMP_CONFIG_ENTRY;
@@ -9272,11 +6214,6 @@ struct CXCamVideo { /* PlaceHolder Structure */
 typedef struct CObjectRefCount CObjectRefCount, *PCObjectRefCount;
 
 struct CObjectRefCount { /* PlaceHolder Structure */
-};
-
-typedef struct vt vt, *Pvt;
-
-struct vt { /* PlaceHolder Class Structure */
 };
 
 typedef struct _LDBL12 _LDBL12, *P_LDBL12;

@@ -1932,6 +1932,39 @@ LAB_82cb3040:
 ; 82CB3058  ?LiveTwitter_Update@@YAXW4ControllerIndex_t@@@Z  (line unknown)
   82CB3058  7D8802A6             mfspr r12,LR
   82CB305C  4846E981             bl 0x831219dc
+  82CB3060  9421FF90             stwu r1,-0x70(r1)
+  82CB3064  90610084             stw r3,0x84(r1)
+  82CB3068  3D60852E             lis r11,-0x7ad2
+  82CB306C  806B0BB0             lwz r3,0xbb0(r11)
+  82CB3070  4BCBFF59             bl 0x82972fc8
+  82CB3074  546A063E             rlwinm r10,r3,0x0,0x18,0x1f
+  82CB3078  2F0A0000             cmpwi cr6,r10,0x0
+  82CB307C  409A0008             bne cr6,0x82cb3084
+  82CB3080  48000054             b 0x82cb30d4
+LAB_82cb3084:
+  82CB3084  80610084             lwz r3,0x84(r1)
+  82CB3088  4BFFFCB9             bl 0x82cb2d40
+  82CB308C  3D2082CB             lis r9,-0x7d35
+  82CB3090  3BE92ED0             addi r31,r9,0x2ed0
+  82CB3094  3D00852E             lis r8,-0x7ad2
+  82CB3098  3BC80E58             addi r30,r8,0xe58
+  82CB309C  3CE0852E             lis r7,-0x7ad2
+  82CB30A0  80670BA8             lwz r3,0xba8(r7)
+  82CB30A4  4BCC00AD             bl 0x82973150
+  82CB30A8  7C7D1B78             or r29,r3,r3
+  82CB30AC  3CC0852E             lis r6,-0x7ad2
+  82CB30B0  80660BAC             lwz r3,0xbac(r6)
+  82CB30B4  4BCC0E9D             bl 0x82973f50
+  82CB30B8  7C641B78             or r4,r3,r3
+  82CB30BC  80610084             lwz r3,0x84(r1)
+  82CB30C0  7FA5EB78             or r5,r29,r29
+  82CB30C4  7FC6F378             or r6,r30,r30
+  82CB30C8  7FE7FB78             or r7,r31,r31
+  82CB30CC  39000000             li r8,0x0
+  82CB30D0  4BFFFD89             bl 0x82cb2e58
+LAB_82cb30d4:
+  82CB30D4  38210070             addi r1,r1,0x70
+  82CB30D8  4846E954             b 0x83121a2c
 
 ; 82CB30E0  ?LiveTwitter_IsAccountChecked@@YA_NW4ControllerIndex_t@@@Z  (line unknown)
   82CB30E0  7D8802A6             mfspr r12,LR
@@ -2216,6 +2249,54 @@ LAB_82cb34cc:
 ; 82CB34E0  ?LiveTwitter_TestSearch_f@@YAXXZ  (line unknown)
   82CB34E0  7D8802A6             mfspr r12,LR
   82CB34E4  4846E4F9             bl 0x831219dc
+  82CB34E8  9421FF70             stwu r1,-0x90(r1)
+  82CB34EC  4B6CC5A5             bl 0x8237fa90
+  82CB34F0  2F030003             cmpwi cr6,r3,0x3
+  82CB34F4  419A0018             beq cr6,0x82cb350c
+  82CB34F8  3D608215             lis r11,-0x7deb
+  82CB34FC  388B2C00             addi r4,r11,0x2c00
+  82CB3500  3860002D             li r3,0x2d
+  82CB3504  4BBA214D             bl 0x82855650
+  82CB3508  48000090             b 0x82cb3598
+LAB_82cb350c:
+  82CB350C  3D40852E             lis r10,-0x7ad2
+  82CB3510  39200000             li r9,0x0
+  82CB3514  912A16D4             stw r9,0x16d4(r10)
+  82CB3518  3D00852E             lis r8,-0x7ad2
+  82CB351C  38E816D4             addi r7,r8,0x16d4
+  82CB3520  38C00000             li r6,0x0
+  82CB3524  90C70870             stw r6,0x870(r7)
+  82CB3528  3CA0852E             lis r5,-0x7ad2
+  82CB352C  388516D4             addi r4,r5,0x16d4
+  82CB3530  38600000             li r3,0x0
+  82CB3534  90640874             stw r3,0x874(r4)
+  82CB3538  3D60852E             lis r11,-0x7ad2
+  82CB353C  394B16D4             addi r10,r11,0x16d4
+  82CB3540  39200000             li r9,0x0
+  82CB3544  912A0878             stw r9,0x878(r10)
+  82CB3548  38600002             li r3,0x2
+  82CB354C  4B6CC5D5             bl 0x8237fb20
+  82CB3550  4846E531             bl 0x83121a80
+  82CB3554  3D00852E             lis r8,-0x7ad2
+  82CB3558  38E816D4             addi r7,r8,0x16d4
+  82CB355C  90670004             stw r3,0x4(r7)
+  82CB3560  3CC082CB             lis r6,-0x7d35
+  82CB3564  3BE635A0             addi r31,r6,0x35a0
+  82CB3568  3CA0852E             lis r5,-0x7ad2
+  82CB356C  3BC516D4             addi r30,r5,0x16d4
+  82CB3570  38600001             li r3,0x1
+  82CB3574  4B6CC5AD             bl 0x8237fb20
+  82CB3578  7C7D1B78             or r29,r3,r3
+  82CB357C  4B80474D             bl 0x824b7cc8
+  82CB3580  7FA4EB78             or r4,r29,r29
+  82CB3584  38A00001             li r5,0x1
+  82CB3588  7FC6F378             or r6,r30,r30
+  82CB358C  7FE7FB78             or r7,r31,r31
+  82CB3590  39000000             li r8,0x0
+  82CB3594  4BFFF635             bl 0x82cb2bc8
+LAB_82cb3598:
+  82CB3598  38210090             addi r1,r1,0x90
+  82CB359C  4846E490             b 0x83121a2c
 
 ; 82CB35A0  ?LiveTwitter_TestFeedSuccess@@YAXW4ControllerIndex_t@@@Z  (line unknown)
   82CB35A0  90610014             stw r3,0x14(r1)

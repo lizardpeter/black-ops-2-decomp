@@ -66,25 +66,102 @@ void SetConfigString2(uchar *param_1,char *param_2)
 }
 
 
-// 822C4200  Attachment_GetStringArrayIndex  (line unknown)
+// 822C4200  ?Attachment_GetStringArrayIndex@@YAHPBDPAPBDH@Z  (line unknown)
 
-/* int __cdecl Attachment_GetStringArrayIndex(char const *,char const * *,int) */
-
-int Attachment_GetStringArrayIndex(char *param_1,char **param_2,int param_3)
+void _Attachment_GetStringArrayIndex__YAHPBDPAPBDH_Z
+               (undefined8 param_1,ulonglong param_2,int param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27(param_1,param_2,param_3);
+  undefined8 in_r0;
+  ulonglong uVar1;
+  char cVar3;
+  int iVar2;
+  longlong lVar4;
+  
+  uVar1 = __savegprlr_27();
+  if ((uVar1 & 0xffffffff) == 0) {
+    cVar3 = Assert_MyHandler(0xffffffff82003f28,0xce,0,0xffffffff82003f20,0xffffffff8225c6da);
+    if (cVar3 == '\0') {
+      trapWord(0x1f,in_r0,0x16);
+    }
+  }
+  if (((param_2 & 0xffffffff) == 0) &&
+     (cVar3 = Assert_MyHandler(0xffffffff82003f28,0xcf,0,0xffffffff82003f10,0xffffffff8225c6da),
+     cVar3 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  lVar4 = 0;
+  if (0 < param_3) {
+    do {
+      iVar2 = _I_stricmp__YAHPBD0_Z(uVar1,*(undefined4 *)param_2);
+      if (iVar2 == 0) {
+        __restgprlr_27(lVar4);
+        return;
+      }
+      lVar4 = lVar4 + 1;
+      param_2 = param_2 + 4;
+    } while ((int)lVar4 < param_3);
+  }
+  __restgprlr_27(0xffffffffffffffff);
+  return;
 }
 
 
 // 822C42D8  ?BG_ParseAttachmentSpecificFieldType@@YAHPAEPBDHH@Z  (line unknown)
 
-void _BG_ParseAttachmentSpecificFieldType__YAHPAEPBDHH_Z(void)
+void _BG_ParseAttachmentSpecificFieldType__YAHPAEPBDHH_Z
+               (undefined8 param_1,ulonglong param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  undefined8 in_r0;
+  undefined4 *puVar1;
+  char cVar3;
+  int iVar2;
+  
+  puVar1 = (undefined4 *)__savegprlr_27();
+  if (puVar1 == (undefined4 *)0x0) {
+    cVar3 = Assert_MyHandler(0xffffffff82003f28,0xe4,0,0xffffffff82003ffc,0xffffffff8225c6da);
+    if (cVar3 == '\0') {
+      trapWord(0x1f,in_r0,0x16);
+    }
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    cVar3 = Assert_MyHandler(0xffffffff82003f28,0xe5,0,0xffffffff82003ff0,0xffffffff8225c6da);
+    if (cVar3 == '\0') {
+      trapWord(0x1f,in_r0,0x16);
+    }
+  }
+  iVar2 = (int)param_3;
+  if (iVar2 == 0x12) {
+    iVar2 = _BG_GetAttachmentIndex__YA_AW4eAttachment__PBD_Z(param_2);
+    if (iVar2 < 0) {
+      _Com_Error__YAXW4errorParm_t__PBDZZ(1,0xffffffff82003f5c,param_2,*puVar1);
+    }
+    puVar1[2] = iVar2;
+    __restgprlr_27(1);
+    return;
+  }
+  if (iVar2 == 0x17) {
+    iVar2 = _Attachment_GetStringArrayIndex__YAHPBDPAPBDH_Z(param_2,0xffffffff82eac0f8,4);
+    if (iVar2 < 0) {
+      _Com_Error__YAXW4errorParm_t__PBDZZ(1,0xffffffff82003f84,param_2,*puVar1);
+    }
+    puVar1[4] = iVar2;
+    __restgprlr_27(1);
+    return;
+  }
+  if (iVar2 != 0x18) {
+    _Com_Error__YAXW4errorParm_t__PBDZZ(1,0xffffffff82003fd4,param_3,*puVar1);
+    __restgprlr_27(0);
+    return;
+  }
+  iVar2 = _Attachment_GetStringArrayIndex__YAHPBDPAPBDH_Z(param_2,0xffffffff82eac0b8,10);
+  if (iVar2 < 0) {
+    _Com_Error__YAXW4errorParm_t__PBDZZ(1,0xffffffff82003fac,param_2,*puVar1);
+  }
+  puVar1[5] = iVar2;
+  __restgprlr_27(1);
+  return;
 }
 
 

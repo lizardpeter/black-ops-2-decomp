@@ -16,3 +16,37 @@ char * _get_sys_err_msg(int m)
   return ppcVar2[m];
 }
 
+
+// 82D0A588  strerror_s  (line unknown)
+
+errno_t strerror_s(char *_Buf,size_t _SizeInBytes,int _ErrNum)
+
+{
+  char *_Dst;
+  int *piVar2;
+  undefined8 uVar1;
+  errno_t eVar3;
+  char *_Src;
+  ulonglong uVar4;
+  
+  uVar4 = (ulonglong)(int)_SizeInBytes;
+  _Dst = (char *)__savegprlr_29(_Buf);
+  if ((_Dst == (char *)0x0) || ((uVar4 & 0xffffffff) == 0)) {
+    piVar2 = _errno();
+    *piVar2 = 0x16;
+    _invalid_parameter_noinfo();
+    uVar1 = 0x16;
+  }
+  else {
+    _Src = _get_sys_err_msg(_ErrNum);
+    eVar3 = strncpy_s(_Dst,(rsize_t)uVar4,_Src,(rsize_t)uVar4 - 1);
+    uVar1 = 0;
+    if (eVar3 != 0) {
+                    /* WARNING: Subroutine does not return */
+      _invoke_watson((wchar_t *)0x0,(wchar_t *)0x0,(wchar_t *)0x0,0,0);
+    }
+  }
+  eVar3 = __restgprlr_29(uVar1);
+  return eVar3;
+}
+

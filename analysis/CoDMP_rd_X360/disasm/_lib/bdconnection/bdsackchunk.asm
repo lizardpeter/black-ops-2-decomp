@@ -81,13 +81,13 @@
   833EC8FC  7D8803A6             mtspr LR,r12
   833EC900  4E800020             blr
 
-; 833EC908  getCumulativeAck  (line unknown)
+; 833EC908  ?getCumulativeAck@bdSAckChunk@@QBAGXZ  (line unknown)
   833EC908  90610014             stw r3,0x14(r1)
   833EC90C  81610014             lwz r11,0x14(r1)
   833EC910  A06B0014             lhz r3,0x14(r11)
   833EC914  4E800020             blr
 
-; 833EC918  setCumulativeAck  (line unknown)
+; 833EC918  ?setCumulativeAck@bdSAckChunk@@QAAXG@Z  (line unknown)
   833EC918  90610014             stw r3,0x14(r1)
   833EC91C  B081001E             sth r4,0x1e(r1)
   833EC920  81610014             lwz r11,0x14(r1)
@@ -110,7 +110,7 @@
   833EC95C  7D8803A6             mtspr LR,r12
   833EC960  4E800020             blr
 
-; 833EC968  getGapList  (line unknown)
+; 833EC968  ?getGapList@bdSAckChunk@@QAAAAV?$bdLinkedList@VbdGapAckBlock@bdSAckChunk@@@@XZ  (line unknown)
   833EC968  90610014             stw r3,0x14(r1)
   833EC96C  81610014             lwz r11,0x14(r1)
   833EC970  386B0018             addi r3,r11,0x18
@@ -124,7 +124,7 @@
   833EC988  914B0024             stw r10,0x24(r11)
   833EC98C  4E800020             blr
 
-; 833EC990  getWindowCredit  (line unknown)
+; 833EC990  ?getWindowCredit@bdSAckChunk@@QBAHXZ  (line unknown)
   833EC990  90610014             stw r3,0x14(r1)
   833EC994  81610014             lwz r11,0x14(r1)
   833EC998  806B0024             lwz r3,0x24(r11)

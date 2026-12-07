@@ -14,6 +14,12 @@
   82D15698  FDFE058E             mtfsf 0xff,f0
   82D1569C  4E800020             blr
 
+; 82D156A0  _statfp  (line unknown)
+  82D156A0  FC00048E             mffs f0
+  82D156A4  D801FFF8             stfd f0,-0x8(r1)
+  82D156A8  8061FFFC             lwz r3,-0x4(r1)
+  82D156AC  4E800020             blr
+
 ; 82D156B0  _FPreset  (line unknown)
   82D156B0  FC00048E             mffs f0
   82D156B4  38600004             li r3,0x4
@@ -24,6 +30,16 @@
   82D156C8  C821FFF8             lfd f1,-0x8(r1)
   82D156CC  FDFE0D8E             mtfsf 0xff,f1
   82D156D0  4E800020             blr
+
+; 82D156D4  _set_statfp  (line unknown)
+  82D156D4  FC00048E             mffs f0
+  82D156D8  D801FFF8             stfd f0,-0x8(r1)
+  82D156DC  80A1FFFC             lwz r5,-0x4(r1)
+  82D156E0  7C652B78             or r5,r3,r5
+  82D156E4  90A1FFFC             stw r5,-0x4(r1)
+  82D156E8  C821FFF8             lfd f1,-0x8(r1)
+  82D156EC  FDFE0D8E             mtfsf 0xff,f1
+  82D156F0  4E800020             blr
 
 ; 82D156F4  _set_fsr  (line unknown)
   82D156F4  9061FFFC             stw r3,-0x4(r1)

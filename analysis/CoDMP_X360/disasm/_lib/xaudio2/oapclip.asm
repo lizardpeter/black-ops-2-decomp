@@ -927,7 +927,7 @@ LAB_82bb38bc:
   82BB38C0  EBE1FFF8             ld r31,-0x8(r1)
   82BB38C4  4E800020             blr
 
-; 82BB38C8  GetOptimalClipFunction  (line unknown)
+; 82BB38C8  ?GetOptimalClipFunction@OAPIPELINE@@YAP6AXPIAXPIBMI@ZW4EAudioFormat@1@@Z  (line unknown)
   82BB38C8  7C6903A6             mtspr CTR,r3
   82BB38CC  2F030000             cmpwi cr6,r3,0x0
   82BB38D0  419A0070             beq cr6,0x82bb3940

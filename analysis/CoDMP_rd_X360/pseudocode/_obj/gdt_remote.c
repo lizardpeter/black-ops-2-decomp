@@ -5,12 +5,17 @@
 void _GDT_RemoteWeaponUpdate__YA_NPBD_Z(undefined4 param_1)
 
 {
+  undefined4 uVar1;
   undefined4 uStack00000014;
+  undefined1 local_90;
   undefined1 auStack_8f [143];
   
+  local_90 = 0;
   uStack00000014 = param_1;
-                    /* WARNING: Subroutine does not return */
   memset(auStack_8f,0,0x7f);
+  uVar1 = _GDTCmd_NextToken__YAPBDPBDPADI_Z(uStack00000014,&local_90,0x80);
+  _BG_WeaponUpdateField__YA_NPBD0_Z(&local_90,uVar1);
+  return;
 }
 
 
@@ -75,11 +80,16 @@ void _GDT_RemoteAttachmentUpdate__YA_NPBD_Z(undefined4 param_1)
 
 {
   undefined4 uStack00000014;
-  undefined1 auStack_8f [143];
+  undefined1 local_90;
+  undefined1 auStack_8f [127];
+  undefined4 local_10;
   
+  local_90 = 0;
   uStack00000014 = param_1;
-                    /* WARNING: Subroutine does not return */
   memset(auStack_8f,0,0x7f);
+  local_10 = _GDTCmd_NextToken__YAPBDPBDPADI_Z(uStack00000014,&local_90,0x80);
+  _BG_AttachmentUpdateField__YA_NPBD0_Z(&local_90,local_10);
+  return;
 }
 
 
@@ -89,11 +99,16 @@ void _GDT_RemoteAttachmentUniqueUpdate__YA_NPBD_Z(undefined4 param_1)
 
 {
   undefined4 uStack00000014;
-  undefined1 auStack_8f [143];
+  undefined1 local_90;
+  undefined1 auStack_8f [127];
+  undefined4 local_10;
   
+  local_90 = 0;
   uStack00000014 = param_1;
-                    /* WARNING: Subroutine does not return */
   memset(auStack_8f,0,0x7f);
+  local_10 = _GDTCmd_NextToken__YAPBDPBDPADI_Z(uStack00000014,&local_90,0x80);
+  _BG_AttachmentUniqueUpdateField__YA_NPBD0_Z(&local_90,local_10);
+  return;
 }
 
 
@@ -102,12 +117,17 @@ void _GDT_RemoteAttachmentUniqueUpdate__YA_NPBD_Z(undefined4 param_1)
 void _GDT_RemoteWeaponCamoUpdate__YA_NPBD_Z(undefined4 param_1)
 
 {
+  undefined4 uVar1;
   undefined4 uStack00000014;
+  undefined1 local_90;
   undefined1 auStack_8f [143];
   
+  local_90 = 0;
   uStack00000014 = param_1;
-                    /* WARNING: Subroutine does not return */
   memset(auStack_8f,0,0x7f);
+  uVar1 = _GDTCmd_NextToken__YAPBDPBDPADI_Z(uStack00000014,&local_90,0x80);
+  _BG_WeaponCamoUpdateField__YA_NPBD0_Z(&local_90,uVar1);
+  return;
 }
 
 
@@ -117,11 +137,16 @@ void _GDT_RemoteFlametableUpdate__YA_NPBD_Z(undefined4 param_1)
 
 {
   undefined4 uStack00000014;
-  undefined1 auStack_8f [143];
+  undefined1 local_90;
+  undefined1 auStack_8f [127];
+  undefined4 local_10;
   
+  local_90 = 0;
   uStack00000014 = param_1;
-                    /* WARNING: Subroutine does not return */
   memset(auStack_8f,0,0x7f);
+  local_10 = _GDTCmd_NextToken__YAPBDPBDPADI_Z(uStack00000014,&local_90,0x80);
+  _BG_FlameTableUpdateField__YA_NPBD0_Z(&local_90,local_10);
+  return;
 }
 
 
@@ -131,25 +156,35 @@ void _GDT_TracerUpdate__YA_NPBD_Z(undefined4 param_1)
 
 {
   undefined4 uStack00000014;
-  undefined1 auStack_8f [143];
+  undefined1 local_90;
+  undefined1 auStack_8f [127];
+  undefined4 local_10;
   
+  local_90 = 0;
   uStack00000014 = param_1;
-                    /* WARNING: Subroutine does not return */
   memset(auStack_8f,0,0x7f);
+  local_10 = _GDTCmd_NextToken__YAPBDPBDPADI_Z(uStack00000014,&local_90,0x80);
+  _BG_TracerUpdateField__YA_NPBD0_Z(&local_90,local_10);
+  return;
 }
 
 
 // 82867608  ?GDT_ZBarrierUpdate@@YA_NPBD@Z  (line unknown)
 
-void _GDT_ZBarrierUpdate__YA_NPBD_Z(undefined4 param_1)
+undefined8 _GDT_ZBarrierUpdate__YA_NPBD_Z(undefined4 param_1)
 
 {
+  undefined4 uVar1;
   undefined4 uStack00000014;
+  undefined1 local_90;
   undefined1 auStack_8f [143];
   
+  local_90 = 0;
   uStack00000014 = param_1;
-                    /* WARNING: Subroutine does not return */
   memset(auStack_8f,0,0x7f);
+  uVar1 = _GDTCmd_NextToken__YAPBDPBDPADI_Z(uStack00000014,&local_90,0x80);
+  _G_ZBarrierUpdateField__YA_NPBD0_Z(&local_90,uVar1);
+  return 1;
 }
 
 
@@ -164,15 +199,20 @@ undefined8 _GDT_RemotePhysPresetUpdate__YA_NPBD_Z(void)
 
 // 82867678  ?GDT_RemotePhysConstraintsUpdate@@YA_NPBD@Z  (line unknown)
 
-void _GDT_RemotePhysConstraintsUpdate__YA_NPBD_Z(undefined4 param_1)
+undefined8 _GDT_RemotePhysConstraintsUpdate__YA_NPBD_Z(undefined4 param_1)
 
 {
   undefined4 uStack00000014;
-  undefined1 auStack_8f [143];
+  undefined1 local_90;
+  undefined1 auStack_8f [127];
+  undefined4 local_10;
   
+  local_90 = 0;
   uStack00000014 = param_1;
-                    /* WARNING: Subroutine does not return */
   memset(auStack_8f,0,0x7f);
+  local_10 = _GDTCmd_NextToken__YAPBDPBDPADI_Z(uStack00000014,&local_90,0x80);
+  _PhysConstraintsUpdateField__YAXPBD0_Z(&local_90,local_10);
+  return 1;
 }
 
 
@@ -182,11 +222,16 @@ void _GDT_RemoteVehicleUpdate__YA_NPBD_Z(undefined4 param_1)
 
 {
   undefined4 uStack00000014;
-  undefined1 auStack_8f [143];
+  undefined1 local_90;
+  undefined1 auStack_8f [127];
+  undefined4 local_10;
   
+  local_90 = 0;
   uStack00000014 = param_1;
-                    /* WARNING: Subroutine does not return */
   memset(auStack_8f,0,0x7f);
+  local_10 = _GDTCmd_NextToken__YAPBDPBDPADI_Z(uStack00000014,&local_90,0x80);
+  _VEH_UpdateField__YA_NPBD0_Z(&local_90,local_10);
+  return;
 }
 
 

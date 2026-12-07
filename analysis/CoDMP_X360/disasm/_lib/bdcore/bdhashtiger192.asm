@@ -31,6 +31,35 @@ LAB_82d2d3c8:
 ; 82D2D3F8  ?hash@bdHashTiger192@@UAA_NPBEIPAEAAI@Z  (line unknown)
   82D2D3F8  7D8802A6             mfspr r12,LR
   82D2D3FC  4BFD363D             bl 0x82d00a38
+  82D2D400  9421FF80             stwu r1,-0x80(r1)
+  82D2D404  81670000             lwz r11,0x0(r7)
+  82D2D408  3D408226             lis r10,-0x7dda
+  82D2D40C  7C9E2378             or r30,r4,r4
+  82D2D410  386AC6DC             subi r3,r10,0x3924
+  82D2D414  7CBD2B78             or r29,r5,r5
+  82D2D418  7CDC3378             or r28,r6,r6
+  82D2D41C  91610050             stw r11,0x50(r1)
+  82D2D420  7CFF3B78             or r31,r7,r7
+  82D2D424  4B577A4D             bl 0x822a4e70
+  82D2D428  7FC4F378             or r4,r30,r30
+  82D2D42C  7FA5EB78             or r5,r29,r29
+  82D2D430  7F86E378             or r6,r28,r28
+  82D2D434  38E10050             addi r7,r1,0x50
+  82D2D438  4B57F231             bl 0x822ac668
+  82D2D43C  2F030006             cmpwi cr6,r3,0x6
+  82D2D440  409A000C             bne cr6,0x82d2d44c
+LAB_82d2d444:
+  82D2D444  38600000             li r3,0x0
+  82D2D448  48000018             b 0x82d2d460
+LAB_82d2d44c:
+  82D2D44C  2F030000             cmpwi cr6,r3,0x0
+  82D2D450  409AFFF4             bne cr6,0x82d2d444
+  82D2D454  81610050             lwz r11,0x50(r1)
+  82D2D458  38600001             li r3,0x1
+  82D2D45C  917F0000             stw r11,0x0(r31)
+LAB_82d2d460:
+  82D2D460  38210080             addi r1,r1,0x80
+  82D2D464  4BFD3624             b 0x82d00a88
 
 ; 82D2D468  ??0bdHashTiger192@@QAA@XZ  (line unknown)
   82D2D468  7D8802A6             mfspr r12,LR

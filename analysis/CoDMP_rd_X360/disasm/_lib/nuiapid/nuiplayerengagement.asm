@@ -3,10 +3,215 @@
 ; 82F831F0  ?NuiWaveTransformWorldToStdScreen@@YAXU__vector4@@PAH1@Z  (line unknown)
   82F831F0  3D608200             lis r11,-0x7e00
   82F831F4  39800010             li r12,0x10
+  82F831F8  102161C3             stvx128 vr1,r1,r12
+  82F831FC  C1810018             lfs f12,0x18(r1)
+  82F83200  C00B2174             lfs f0,0x2174(r11)
+  82F83204  FF0C0000             fcmpu cr6,f12,f0
+  82F83208  419A0054             beq cr6,0x82f8325c
+  82F8320C  3D608200             lis r11,-0x7e00
+  82F83210  C1610010             lfs f11,0x10(r1)
+  82F83214  3D40821A             lis r10,-0x7de6
+  82F83218  C1410014             lfs f10,0x14(r1)
+  82F8321C  3D208200             lis r9,-0x7e00
+  82F83220  3D008200             lis r8,-0x7e00
+  82F83224  C1AB2170             lfs f13,0x2170(r11)
+  82F83228  C00A05F0             lfs f0,0x5f0(r10)
+  82F8322C  ED8D6024             fdivs f12,f13,f12
+  82F83230  ED6B0032             fmuls f11,f11,f0
+  82F83234  C1A918A8             lfs f13,0x18a8(r9)
+  82F83238  ED4A0032             fmuls f10,f10,f0
+  82F8323C  C008183C             lfs f0,0x183c(r8)
+  82F83240  EDAB6B3A             fmadds f13,f11,f12,f13
+  82F83244  EC0A033C             fnmsubs f0,f10,f12,f0
+  82F83248  FDA0681E             fctiwz f13,f13
+  82F8324C  7DA01FAE             stfiwx f13,0,r3
+  82F83250  FC00001E             fctiwz f0,f0
+  82F83254  7C0027AE             stfiwx f0,0,r4
+  82F83258  4E800020             blr
+LAB_82f8325c:
+  82F8325C  39600000             li r11,0x0
+  82F83260  91630000             stw r11,0x0(r3)
+  82F83264  91640000             stw r11,0x0(r4)
+  82F83268  4E800020             blr
 
 ; 82F83270  ?NuiSkeletonScore@@YAXPBU_NUI_SKELETON_DATA@@U__vector4@@PAU_NUI_SKELETON_SCORE@@@Z  (line unknown)
   82F83270  7D8802A6             mfspr r12,LR
   82F83274  4819E765             bl 0x831219d8
+  82F83278  DBE1FFD0             stfd f31,-0x30(r1)
+  82F8327C  3980FFC0             li r12,-0x40
+  82F83280  13E161CF             stvx128 vr127,r1,r12
+  82F83284  9421FF40             stwu r1,-0xc0(r1)
+  82F83288  7C7E1B78             or r30,r3,r3
+  82F8328C  17E10ADC             vor128 vr127,vr1,vr1
+  82F83290  7C9F2378             or r31,r4,r4
+  82F83294  2B030000             cmplwi cr6,r3,0x0
+  82F83298  409A0008             bne cr6,0x82f832a0
+  82F8329C  0FE00019             twi r0,0x19
+LAB_82f832a0:
+  82F832A0  2B1F0000             cmplwi cr6,r31,0x0
+  82F832A4  409A0008             bne cr6,0x82f832ac
+  82F832A8  0FE00019             twi r0,0x19
+LAB_82f832ac:
+  82F832AC  38A0003C             li r5,0x3c
+  82F832B0  38800000             li r4,0x0
+  82F832B4  7FE3FB78             or r3,r31,r31
+  82F832B8  4819DB59             bl 0x83120e10
+  82F832BC  817E0000             lwz r11,0x0(r30)
+  82F832C0  917F0000             stw r11,0x0(r31)
+  82F832C4  817E0000             lwz r11,0x0(r30)
+  82F832C8  917F0004             stw r11,0x4(r31)
+  82F832CC  817E0000             lwz r11,0x0(r30)
+  82F832D0  2F0B0002             cmpwi cr6,r11,0x2
+  82F832D4  409A0220             bne cr6,0x82f834f4
+  82F832D8  3960000B             li r11,0xb
+  82F832DC  3BA00000             li r29,0x0
+  82F832E0  3D40834E             lis r10,-0x7cb2
+  82F832E4  7FA9EB78             or r9,r29,r29
+  82F832E8  394AED94             subi r10,r10,0x126c
+  82F832EC  7D6903A6             mtspr CTR,r11
+LAB_82f832f0:
+  82F832F0  816A0000             lwz r11,0x0(r10)
+  82F832F4  396B0058             addi r11,r11,0x58
+  82F832F8  556B103A             rlwinm r11,r11,0x2,0x0,0x1d
+  82F832FC  7D6BF02E             lwzx r11,r11,r30
+  82F83300  2F0B0002             cmpwi cr6,r11,0x2
+  82F83304  419A0008             beq cr6,0x82f8330c
+  82F83308  39290001             addi r9,r9,0x1
+LAB_82f8330c:
+  82F8330C  394A0004             addi r10,r10,0x4
+  82F83310  4200FFE0             bdnz 0x82f832f0
+  82F83314  792B0020             rldicl r11,r9,0x0,0x20
+  82F83318  93BF000C             stw r29,0xc(r31)
+  82F8331C  39400010             li r10,0x10
+  82F83320  93A10050             stw r29,0x50(r1)
+  82F83324  F9610060             std r11,0x60(r1)
+  82F83328  C8010060             lfd f0,0x60(r1)
+  82F8332C  FC00069C             fcfid f0,f0
+  82F83330  38810060             addi r4,r1,0x60
+  82F83334  FC000018             frsp f0,f0
+  82F83338  38610050             addi r3,r1,0x50
+  82F8333C  D01F0008             stfs f0,0x8(r31)
+  82F83340  3B9F000C             addi r28,r31,0xc
+  82F83344  103E50C3             lvx128 vr1,r30,r10
+  82F83348  93A10060             stw r29,0x60(r1)
+  82F8334C  4BFFFEA5             bl 0x82f831f0
+  82F83350  81410050             lwz r10,0x50(r1)
+  82F83354  214A00A0             subfic r10,r10,0xa0
+  82F83358  3D60821A             lis r11,-0x7de6
+  82F8335C  7D4A07B4             extsw r10,r10
+  82F83360  F9410060             std r10,0x60(r1)
+  82F83364  C9A10060             lfd f13,0x60(r1)
+  82F83368  FD806E9C             fcfid f12,f13
+  82F8336C  FD806018             frsp f12,f12
+  82F83370  C00B0610             lfs f0,0x610(r11)
+  82F83374  3D608200             lis r11,-0x7e00
+  82F83378  C1AB6D44             lfs f13,0x6d44(r11)
+  82F8337C  39600001             li r11,0x1
+  82F83380  EC0C0032             fmuls f0,f12,f0
+  82F83384  D01F0010             stfs f0,0x10(r31)
+  82F83388  FC000210             fabs f0,f0
+  82F8338C  FF006800             fcmpu cr6,f0,f13
+  82F83390  40980008             bge cr6,0x82f83398
+  82F83394  7FABEB78             or r11,r29,r29
+LAB_82f83398:
+  82F83398  917F0014             stw r11,0x14(r31)
+  82F8339C  C01E0018             lfs f0,0x18(r30)
+  82F833A0  D01F0018             stfs f0,0x18(r31)
+  82F833A4  3D608200             lis r11,-0x7e00
+  82F833A8  C18B2170             lfs f12,0x2170(r11)
+  82F833AC  39600001             li r11,0x1
+  82F833B0  C01E0018             lfs f0,0x18(r30)
+  82F833B4  FF006000             fcmpu cr6,f0,f12
+  82F833B8  40990008             ble cr6,0x82f833c0
+  82F833BC  7FABEB78             or r11,r29,r29
+LAB_82f833c0:
+  82F833C0  917F001C             stw r11,0x1c(r31)
+  82F833C4  39600060             li r11,0x60
+  82F833C8  394000A0             li r10,0xa0
+  82F833CC  1BE3FAD7             vpermwi128 vr63,vr127,#0x63
+  82F833D0  1807FB13             vpermwi128 vr0,vr127,#0x87
+  82F833D4  39210070             addi r9,r1,0x70
+  82F833D8  3D008200             lis r8,-0x7e00
+  82F833DC  1BC10774             vspltisw128 vr62,0x1
+  82F833E0  38E10060             addi r7,r1,0x60
+  82F833E4  1BA00774             vspltisw128 vr61,0x0
+  82F833E8  139E50C7             lvx128 vr60,r30,r10
+  82F833EC  3D40821A             lis r10,-0x7de6
+  82F833F0  1941F2B1             vcsxwfp128 vr10,vr62,0x1
+  82F833F4  C3E82174             lfs f31,0x2174(r8)
+  82F833F8  3D008200             lis r8,-0x7e00
+  82F833FC  D3E10064             stfs f31,0x64(r1)
+  82F83400  D3E1006C             stfs f31,0x6c(r1)
+  82F83404  C1A8145C             lfs f13,0x145c(r8)
+  82F83408  137E58C7             lvx128 vr59,r30,r11
+  82F8340C  396A0600             addi r11,r10,0x600
+  82F83410  179CD875             vsubfp128 vr60,vr60,vr59
+  82F83414  39410070             addi r10,r1,0x70
+  82F83418  1B67E315             vpermwi128 vr59,vr60,#0x87
+  82F8341C  13C058C7             lvx128 vr62,0,r11
+  82F83420  19A3E2D1             vpermwi128 vr13,vr60,#0x63
+  82F83424  159FD8B1             vmulfp128 vr12,vr63,vr59
+  82F83428  1180636F             vnmsubfp v12,v0,v13,v12
+  82F8342C  118049C3             stvx128 vr12,0,r9
+  82F83430  C0010070             lfs f0,0x70(r1)
+  82F83434  D0010060             stfs f0,0x60(r1)
+  82F83438  C0010078             lfs f0,0x78(r1)
+  82F8343C  D0010068             stfs f0,0x68(r1)
+  82F83440  13E038C7             lvx128 vr63,0,r7
+  82F83444  179FF9B5             vmsum3fp128 vr60,vr63,vr63
+  82F83448  1800E671             vrsqrtefp128 vr0,vr60
+  82F8344C  157CE2F1             vor128 vr11,vr60,vr60
+  82F83450  15BC50B0             vmulfp128 vr13,vr60,vr10
+  82F83454  193CE821             vcmpeqfp128 vr9,vr60,vr61
+  82F83458  15800090             vmulfp128 vr12,vr0,vr0
+  82F8345C  114D532F             vnmsubfp v10,v13,v12,v10
+  82F83460  100002AE             vmaddfp v0,v0,v10,v0
+  82F83464  141F00B0             vmulfp128 vr0,vr63,vr0
+  82F83468  11A05A6A             vsel v13,v0,v11,v9
+  82F8346C  17EDF195             vmsum3fp128 vr63,vr13,vr62
+  82F83470  13E051C7             stvx128 vr63,0,r10
+  82F83474  C0010070             lfs f0,0x70(r1)
+  82F83478  FC200090             fmr f1,f0
+  82F8347C  FF006800             fcmpu cr6,f0,f13
+  82F83480  41980014             blt cr6,0x82f83494
+  82F83484  FF006000             fcmpu cr6,f0,f12
+  82F83488  4099000C             ble cr6,0x82f83494
+  82F8348C  FC206090             fmr f1,f12
+  82F83490  48000010             b 0x82f834a0
+LAB_82f83494:
+  82F83494  FF006800             fcmpu cr6,f0,f13
+  82F83498  40980008             bge cr6,0x82f834a0
+  82F8349C  FC206890             fmr f1,f13
+LAB_82f834a0:
+  82F834A0  4819EEA1             bl 0x83122340
+  82F834A4  FDA00818             frsp f13,f1
+  82F834A8  3D208200             lis r9,-0x7e00
+  82F834AC  D3FF0028             stfs f31,0x28(r31)
+  82F834B0  93BF0024             stw r29,0x24(r31)
+  82F834B4  7FABEB78             or r11,r29,r29
+  82F834B8  93BF002C             stw r29,0x2c(r31)
+  82F834BC  7F8AE378             or r10,r28,r28
+  82F834C0  C0097F18             lfs f0,0x7f18(r9)
+  82F834C4  EC0D0032             fmuls f0,f13,f0
+  82F834C8  D01F0020             stfs f0,0x20(r31)
+LAB_82f834cc:
+  82F834CC  812A0000             lwz r9,0x0(r10)
+  82F834D0  2F090001             cmpwi cr6,r9,0x1
+  82F834D4  419A0018             beq cr6,0x82f834ec
+  82F834D8  396B0001             addi r11,r11,0x1
+  82F834DC  394A0008             addi r10,r10,0x8
+  82F834E0  2B0B0005             cmplwi cr6,r11,0x5
+  82F834E4  4198FFE8             blt cr6,0x82f834cc
+  82F834E8  4800000C             b 0x82f834f4
+LAB_82f834ec:
+  82F834EC  39600001             li r11,0x1
+  82F834F0  917F0004             stw r11,0x4(r31)
+LAB_82f834f4:
+  82F834F4  382100C0             addi r1,r1,0xc0
+  82F834F8  3800FFC0             li r0,-0x40
+  82F834FC  13E100CF             lvx128 vr127,r1,r0
+  82F83500  CBE1FFD0             lfd f31,-0x30(r1)
+  82F83504  4819E524             b 0x83121a28
 
 ; 82F83508  ?NuiSkeletonScoreUpdate@@YAJPBU_NUI_SKELETON_FRAME@@PAU_NUI_SKELETON_FRAME_SCORES@@@Z  (line unknown)
   82F83508  7D8802A6             mfspr r12,LR
@@ -81,6 +286,8 @@ LAB_82f835b8:
   82F835FC  38800000             li r4,0x0
   82F83600  7FE3FB78             or r3,r31,r31
   82F83604  4819D80D             bl 0x83120e10
+  82F83608  81610054             lwz r11,0x54(r1)
+  82F8360C  91610050             stw r11,0x50(r1)
 LAB_82f83610:
   82F83610  2B160000             cmplwi cr6,r22,0x0
   82F83614  419A00A4             beq cr6,0x82f836b8
@@ -90,6 +297,7 @@ LAB_82f83610:
   82F83624  3B2BFFFC             subi r25,r11,0x4
   82F83628  3BF50030             addi r31,r21,0x30
   82F8362C  7EDBB378             or r27,r22,r22
+LAB_82f83630:
   82F83630  817E0000             lwz r11,0x0(r30)
   82F83634  3B400000             li r26,0x0
   82F83638  2F0BFFFF             cmpwi cr6,r11,-0x1
@@ -112,8 +320,20 @@ LAB_82f8364c:
   82F83678  38800000             li r4,0x0
   82F8367C  387FFFD0             subi r3,r31,0x30
   82F83680  4819D791             bl 0x83120e10
+  82F83684  3B400001             li r26,0x1
 LAB_82f83688:
   82F83688  389FFFD0             subi r4,r31,0x30
+  82F8368C  1020C0C3             lvx128 vr1,0,r24
+  82F83690  7FA3EB78             or r3,r29,r29
+  82F83694  4BFFFBDD             bl 0x82f83270
+  82F83698  817D0004             lwz r11,0x4(r29)
+  82F8369C  939F0004             stw r28,0x4(r31)
+  82F836A0  377BFFFF             subic. r27,r27,0x1
+  82F836A4  935F0008             stw r26,0x8(r31)
+  82F836A8  3BDE0004             addi r30,r30,0x4
+  82F836AC  917F0000             stw r11,0x0(r31)
+  82F836B0  3BFF003C             addi r31,r31,0x3c
+  82F836B4  4082FF7C             bne 0x82f83630
 LAB_82f836b8:
   82F836B8  92D50168             stw r22,0x168(r21)
   82F836BC  38600000             li r3,0x0

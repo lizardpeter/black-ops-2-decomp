@@ -6,9 +6,10 @@ size_t fread_s(void *_DstBuf,size_t _DstSize,size_t _ElementSize,size_t _Count,F
 
 {
   undefined8 in_r0;
-  int iVar1;
-  int *piVar2;
-  size_t sVar3;
+  uint uVar1;
+  int iVar2;
+  int *piVar3;
+  size_t sVar4;
   void *pvStack00000014;
   size_t sStack0000001c;
   size_t sStack00000024;
@@ -16,7 +17,7 @@ size_t fread_s(void *_DstBuf,size_t _DstSize,size_t _ElementSize,size_t _Count,F
   FILE *pFStack00000034;
   
   if ((_ElementSize == 0) || (_Count == 0)) {
-    sVar3 = 0;
+    sVar4 = 0;
   }
   else {
     pvStack00000014 = _DstBuf;
@@ -26,26 +27,26 @@ size_t fread_s(void *_DstBuf,size_t _DstSize,size_t _ElementSize,size_t _Count,F
     pFStack00000034 = _File;
     if (_File == (FILE *)0x0) {
       if (_DstSize != 0xffffffff) {
-                    /* WARNING: Subroutine does not return */
         memset(_DstBuf,0xfe,_DstSize);
       }
-      iVar1 = _CrtDbgReportW(2,0xffffffff82261f00,0x66,0,0xffffffff82261f6c);
-      if (iVar1 == 1) {
+      uVar1 = (uint)LZCOUNT(pFStack00000034) >> 5 ^ 1;
+      if ((uVar1 == 0) &&
+         (iVar2 = _CrtDbgReportW(2,0xffffffff82261f00,0x66,0,0xffffffff82261f6c), iVar2 == 1)) {
         trapWord(0x1f,in_r0,0x16);
       }
-      piVar2 = _errno();
-      *piVar2 = 0x16;
-      _invalid_parameter(0xffffffff82261f6c,0xffffffff82261ef0,0xffffffff82261f00,0x66,0);
-      sVar3 = 0;
+      if (uVar1 == 0) {
+        piVar3 = _errno();
+        *piVar3 = 0x16;
+        _invalid_parameter(0xffffffff82261f6c,0xffffffff82261ef0,0xffffffff82261f00,0x66,0);
+        return 0;
+      }
     }
-    else {
-      _lock_file(_File);
-      sVar3 = _fread_nolock_s(pvStack00000014,sStack0000001c,sStack00000024,sStack0000002c,
-                              pFStack00000034);
-      FUN_83127bc4();
-    }
+    _lock_file(pFStack00000034);
+    sVar4 = _fread_nolock_s(pvStack00000014,sStack0000001c,sStack00000024,sStack0000002c,
+                            pFStack00000034);
+    FUN_83127bc4();
   }
-  return sVar3;
+  return sVar4;
 }
 
 
@@ -97,7 +98,6 @@ size_t _fread_nolock_s(void *_DstBuf,size_t _DstSize,size_t _ElementSize,size_t 
          (trapWord(6,(ulonglong)sStack00000024,0),
          0xffffffff / (ulonglong)sStack00000024 < (ulonglong)sStack0000002c)) {
         if (sStack0000001c != 0xffffffff) {
-                    /* WARNING: Subroutine does not return */
           memset(pvStack00000014,0xfe,sStack0000001c);
         }
         uVar3 = (uint)LZCOUNT(pFStack00000034) >> 5 ^ 1;
@@ -144,19 +144,17 @@ size_t _fread_nolock_s(void *_DstBuf,size_t _DstSize,size_t _ElementSize,size_t 
                              (ulonglong)sStack00000024);
             }
             if (local_64 == 0) {
-              if (sStack0000001c == 0xffffffff) {
-                iVar1 = _CrtDbgReportW(2,0xffffffff82261f00,0x118,0,0xffffffff82261f90);
-                if (iVar1 == 1) {
-                  trapWord(0x1f,in_r0,0x16);
-                }
-                piVar2 = _errno();
-                *piVar2 = 0x22;
-                _invalid_parameter(0xffffffff82261f90,0xffffffff822620b8,0xffffffff82261f00,0x118,0)
-                ;
-                return 0;
+              if (sStack0000001c != 0xffffffff) {
+                memset(pvStack00000014,0xfe,sStack0000001c);
               }
-                    /* WARNING: Subroutine does not return */
-              memset(pvStack00000014,0xfe,sStack0000001c);
+              iVar1 = _CrtDbgReportW(2,0xffffffff82261f00,0x118,0,0xffffffff82261f90);
+              if (iVar1 == 1) {
+                trapWord(0x1f,in_r0,0x16);
+              }
+              piVar2 = _errno();
+              *piVar2 = 0x22;
+              _invalid_parameter(0xffffffff82261f90,0xffffffff822620b8,0xffffffff82261f00,0x118,0);
+              return 0;
             }
             *local_58 = (char)iVar1;
             local_58 = local_58 + 1;
@@ -184,18 +182,17 @@ size_t _fread_nolock_s(void *_DstBuf,size_t _DstSize,size_t _ElementSize,size_t 
                          (0x7fffffff - (int)(0x7fffffff / (ulonglong)local_6c) * local_6c);
             }
             if (local_64 < local_5c) {
-              if (sStack0000001c == 0xffffffff) {
-                iVar1 = _CrtDbgReportW(2,0xffffffff82261f00,0xf4,0,0xffffffff82261f90);
-                if (iVar1 == 1) {
-                  trapWord(0x1f,in_r0,0x16);
-                }
-                piVar2 = _errno();
-                *piVar2 = 0x22;
-                _invalid_parameter(0xffffffff82261f90,0xffffffff822620b8,0xffffffff82261f00,0xf4,0);
-                return 0;
+              if (sStack0000001c != 0xffffffff) {
+                memset(pvStack00000014,0xfe,sStack0000001c);
               }
-                    /* WARNING: Subroutine does not return */
-              memset(pvStack00000014,0xfe,sStack0000001c);
+              iVar1 = _CrtDbgReportW(2,0xffffffff82261f00,0xf4,0,0xffffffff82261f90);
+              if (iVar1 == 1) {
+                trapWord(0x1f,in_r0,0x16);
+              }
+              piVar2 = _errno();
+              *piVar2 = 0x22;
+              _invalid_parameter(0xffffffff82261f90,0xffffffff822620b8,0xffffffff82261f00,0xf4,0);
+              return 0;
             }
             iVar1 = _fileno(pFStack00000034);
             iVar1 = _read(iVar1,local_58,local_5c);
@@ -235,18 +232,17 @@ size_t _fread_nolock_s(void *_DstBuf,size_t _DstSize,size_t _ElementSize,size_t 
             local_38 = pFStack00000034->_cnt;
           }
           if (local_64 < local_38) {
-            if (sStack0000001c == 0xffffffff) {
-              iVar1 = _CrtDbgReportW(2,0xffffffff82261f00,0xc2,0,0xffffffff82261f90);
-              if (iVar1 == 1) {
-                trapWord(0x1f,in_r0,0x16);
-              }
-              piVar2 = _errno();
-              *piVar2 = 0x22;
-              _invalid_parameter(0xffffffff82261f90,0xffffffff822620b8,0xffffffff82261f00,0xc2,0);
-              return 0;
+            if (sStack0000001c != 0xffffffff) {
+              memset(pvStack00000014,0xfe,sStack0000001c);
             }
-                    /* WARNING: Subroutine does not return */
-            memset(pvStack00000014,0xfe,sStack0000001c);
+            iVar1 = _CrtDbgReportW(2,0xffffffff82261f00,0xc2,0,0xffffffff82261f90);
+            if (iVar1 == 1) {
+              trapWord(0x1f,in_r0,0x16);
+            }
+            piVar2 = _errno();
+            *piVar2 = 0x22;
+            _invalid_parameter(0xffffffff82261f90,0xffffffff822620b8,0xffffffff82261f00,0xc2,0);
+            return 0;
           }
           memcpy_s(local_58,local_64,pFStack00000034->_ptr,local_38);
           local_70 = local_70 - local_38;

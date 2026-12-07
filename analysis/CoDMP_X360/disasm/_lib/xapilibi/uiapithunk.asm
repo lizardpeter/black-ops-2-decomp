@@ -43,6 +43,30 @@
 ; 82B68900  XShowKeyboardUI  (line unknown)
   82B68900  7D8802A6             mfspr r12,LR
   82B68904  48198125             bl 0x82d00a28
+  82B68908  9421FF60             stwu r1,-0xa0(r1)
+  82B6890C  7C7F1B78             or r31,r3,r3
+  82B68910  7C9E2378             or r30,r4,r4
+  82B68914  7CBD2B78             or r29,r5,r5
+  82B68918  7CDC3378             or r28,r6,r6
+  82B6891C  7CFB3B78             or r27,r7,r7
+  82B68920  7D1A4378             or r26,r8,r8
+  82B68924  7D394B78             or r25,r9,r9
+  82B68928  7D585378             or r24,r10,r10
+  82B6892C  7DAD6B78             or r13,r13,r13
+  82B68930  7F0AC378             or r10,r24,r24
+  82B68934  7F29CB78             or r9,r25,r25
+  82B68938  7F48D378             or r8,r26,r26
+  82B6893C  7F67DB78             or r7,r27,r27
+  82B68940  7F86E378             or r6,r28,r28
+  82B68944  7FA5EB78             or r5,r29,r29
+  82B68948  7FC4F378             or r4,r30,r30
+  82B6894C  7FE3FB78             or r3,r31,r31
+  82B68950  481D3311             bl 0x82d3bc60
+  82B68954  7C7F1B78             or r31,r3,r3
+  82B68958  7DCE7378             or r14,r14,r14
+  82B6895C  7FE3FB78             or r3,r31,r31
+  82B68960  382100A0             addi r1,r1,0xa0
+  82B68964  48198114             b 0x82d00a78
 
 ; 82B68968  XShowGamerCardUI  (line unknown)
   82B68968  7D8802A6             mfspr r12,LR
@@ -70,10 +94,54 @@
 ; 82B689C0  XShowMarketplaceUI  (line unknown)
   82B689C0  7D8802A6             mfspr r12,LR
   82B689C4  48198075             bl 0x82d00a38
+  82B689C8  9421FF80             stwu r1,-0x80(r1)
+  82B689CC  7C7F1B78             or r31,r3,r3
+  82B689D0  7C9E2378             or r30,r4,r4
+  82B689D4  7CBD2B78             or r29,r5,r5
+  82B689D8  7CDC3378             or r28,r6,r6
+  82B689DC  7DAD6B78             or r13,r13,r13
+  82B689E0  39000000             li r8,0x0
+  82B689E4  7F87E378             or r7,r28,r28
+  82B689E8  38C0FFFF             li r6,-0x1
+  82B689EC  7FA5EB78             or r5,r29,r29
+  82B689F0  7FC4F378             or r4,r30,r30
+  82B689F4  7FE3FB78             or r3,r31,r31
+  82B689F8  481D3289             bl 0x82d3bc80
+  82B689FC  7C7F1B78             or r31,r3,r3
+  82B68A00  7DCE7378             or r14,r14,r14
+  82B68A04  7FE3FB78             or r3,r31,r31
+  82B68A08  38210080             addi r1,r1,0x80
+  82B68A0C  4819807C             b 0x82d00a88
 
 ; 82B68A10  XShowMessageBoxUI  (line unknown)
   82B68A10  7D8802A6             mfspr r12,LR
   82B68A14  48198015             bl 0x82d00a28
+  82B68A18  9421FF60             stwu r1,-0xa0(r1)
+  82B68A1C  7C7F1B78             or r31,r3,r3
+  82B68A20  7C9E2378             or r30,r4,r4
+  82B68A24  7CBD2B78             or r29,r5,r5
+  82B68A28  7CDC3378             or r28,r6,r6
+  82B68A2C  7CFB3B78             or r27,r7,r7
+  82B68A30  7D1A4378             or r26,r8,r8
+  82B68A34  7D394B78             or r25,r9,r9
+  82B68A38  7D585378             or r24,r10,r10
+  82B68A3C  7DAD6B78             or r13,r13,r13
+  82B68A40  816100F4             lwz r11,0xf4(r1)
+  82B68A44  7F0AC378             or r10,r24,r24
+  82B68A48  7F29CB78             or r9,r25,r25
+  82B68A4C  7F48D378             or r8,r26,r26
+  82B68A50  7F67DB78             or r7,r27,r27
+  82B68A54  7F86E378             or r6,r28,r28
+  82B68A58  7FA5EB78             or r5,r29,r29
+  82B68A5C  91610054             stw r11,0x54(r1)
+  82B68A60  7FC4F378             or r4,r30,r30
+  82B68A64  7FE3FB78             or r3,r31,r31
+  82B68A68  481D3229             bl 0x82d3bc90
+  82B68A6C  7C7F1B78             or r31,r3,r3
+  82B68A70  7DCE7378             or r14,r14,r14
+  82B68A74  7FE3FB78             or r3,r31,r31
+  82B68A78  382100A0             addi r1,r1,0xa0
+  82B68A7C  48197FFC             b 0x82d00a78
 
 ; 82B68A80  XShowFriendRequestUI  (line unknown)
   82B68A80  7D8802A6             mfspr r12,LR

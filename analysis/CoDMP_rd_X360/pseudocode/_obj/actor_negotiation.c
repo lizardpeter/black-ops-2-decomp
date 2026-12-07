@@ -36,17 +36,97 @@ void _Actor_Negotiation_Finish__YIXPAUactor_t__W4ai_state_t___Z(int param_1,int 
 
 
 // 82BC2B50  ?Actor_Negotiation_Think@@YI?AW4actor_think_result_t@@PAUactor_t@@@Z  (line unknown)
+// global DAT_8402182c 8402182c HighGlobal int (4)
 
 /* WARNING: Removing unreachable block (ram,0x82bc2b70) */
 
-void _Actor_Negotiation_Think__YI_AW4actor_think_result_t__PAUactor_t___Z(undefined4 param_1)
+undefined4 _Actor_Negotiation_Think__YI_AW4actor_think_result_t__PAUactor_t___Z(uint *param_1)
 
 {
-  undefined4 uStack00000014;
+  undefined8 in_r0;
+  undefined8 uVar1;
+  char cVar4;
+  int iVar2;
+  undefined4 uVar3;
+  uint *puStack00000014;
+  undefined4 local_30;
   
-  uStack00000014 = param_1;
+  puStack00000014 = param_1;
   PIXBeginNamedEvent_Copy_NoVarArgs(0xffffffffffffffff,0xffffffff82125510);
-                    /* WARNING: Subroutine does not return */
   _PROFC_BeginEntry__YAXXZ();
+  local_30 = 6;
+  if (puStack00000014[0x147] == 1) {
+    local_30 = 4;
+  }
+  else if (puStack00000014[0x147] == 3) {
+    local_30 = 5;
+  }
+  else if (puStack00000014[0x147] != 2) {
+    uVar1 = _va__YAPADPBDZZ(0xffffffff821254e8,puStack00000014[0x147]);
+    cVar4 = Assert_MyHandler(0xffffffff821254bc,0x43,0,0xffffffff8200143a,uVar1);
+    if (cVar4 == '\0') {
+      trapWord(0x1f,in_r0,0x16);
+    }
+  }
+  if (puStack00000014[0x144] == 0) {
+    uVar1 = _SL_ConvertToString__YAPBDI_Z(*(undefined2 *)(puStack00000014 + 0x146));
+    uVar1 = _va__YAPADPBDZZ(0xffffffff8212549c,uVar1);
+    cVar4 = Assert_MyHandler(0xffffffff821254bc,0x46,0,0xffffffff82125474,0xffffffff82002b2c,uVar1);
+    if (cVar4 == '\0') {
+      trapWord(0x1f,in_r0,0x16);
+    }
+  }
+  _Actor_AnimSpecific__YIXPAUactor_t__PAUscr_animscript_t__W4ai_animmode_t___N_Z
+            (puStack00000014,puStack00000014 + 0x144,local_30,1);
+  *puStack00000014 = *puStack00000014 & 0xefffffff;
+  *(undefined1 *)((int)puStack00000014 + 0x1aa) = 1;
+  iVar2 = _Actor_IsAnimScriptAlive__YI_BHPAUactor_t___Z(puStack00000014);
+  if (iVar2 == 0) {
+    cVar4 = _Path_HasNegotiationNode__YI_NPBUpath_t___Z(puStack00000014 + 0x150);
+    if (cVar4 != '\0') {
+      if ((*(short *)(puStack00000014 + 0x230) <= *(short *)((int)puStack00000014 + 0x8c6)) &&
+         (cVar4 = Assert_MyHandler(0xffffffff821254bc,0x51,0,0xffffffff82125420,0xffffffff8200143a),
+         cVar4 == '\0')) {
+        trapWord(0x1f,in_r0,0x16);
+      }
+      if (((int)puStack00000014[(*(short *)((int)puStack00000014 + 0x8c6) + -1) * 7 + 0x156] < 0) &&
+         (cVar4 = Assert_MyHandler(0xffffffff821254bc,0x52,0,0xffffffff821253c0,0xffffffff8200143a),
+         cVar4 == '\0')) {
+        trapWord(0x1f,in_r0,0x16);
+      }
+      uVar3 = _Path_ConvertIndexToNode__YAPAUpathnode_t__H_Z
+                        (puStack00000014
+                         [(*(short *)((int)puStack00000014 + 0x8c6) + -1) * 7 + 0x156]);
+      *(undefined4 *)(puStack00000014[2] + 0x6c) = uVar3;
+      *(undefined1 *)(puStack00000014[2] + 0x71) = 0;
+      *(undefined1 *)(puStack00000014[2] + 0x70) = 1;
+    }
+    puStack00000014[0x6ef] = 0;
+    puStack00000014[0x6f0] = 0;
+    puStack00000014[0x6f1] = 0;
+    puStack00000014[0x6e7] = 0;
+    puStack00000014[0x6e8] = 0;
+    puStack00000014[0x6e9] = 0;
+    _YawVectors2D__YAXMPATvec2_t__0_Z
+              ((double)(float)puStack00000014[0x59],puStack00000014 + 0x6e7,puStack00000014 + 0x269,
+               0);
+    _Actor_RecalcPath__YIXPAUactor_t___Z(puStack00000014);
+    _Actor_PopState__YIXPAUactor_t___Z(puStack00000014);
+    _PROFC_EndEntry__YAXXZ();
+    PIXEndNamedEvent();
+    uVar3 = 1;
+  }
+  else {
+    puStack00000014[0x9ac] = (uint)"negotiation";
+    _Actor_PreThink__YIXPAUactor_t___Z(puStack00000014);
+    _Actor_UpdateOriginAndAngles__YIXPAUactor_t___Z(puStack00000014);
+    _BG_Actor_UpdateAnimationState__YAXW4LocalClientNum_t__PBUentityState_s__PAUactorInfo_t___Z
+              (0xffffffffffffffff,puStack00000014[1],
+               (longlong)(((int)puStack00000014 - DAT_8402182c) / 0x2720) * 0x4f4 + -0x7bff0b48);
+    _PROFC_EndEntry__YAXXZ();
+    PIXEndNamedEvent();
+    uVar3 = 0;
+  }
+  return uVar3;
 }
 

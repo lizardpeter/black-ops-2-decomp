@@ -163,7 +163,7 @@ int _Scr_GetValueString__YAXW4scriptInstance_t__IPAUVariableValue__HPAD_Z
                           (pcStack00000034,uStack0000002c,0xffffffff8210d128,uVar8,uVar3);
       }
       else {
-        if (uVar1 == *(uint *)(&DAT_84e6f61c + iStack00000014 * 0x74)) {
+        if (uVar1 == (&DAT_84e6f61c)[iStack00000014 * 0x1d]) {
           local_24 = "level";
         }
         else {
@@ -1341,9 +1341,8 @@ void _Scr_EvalPrimitiveExpression__YAXW4scriptInstance_t__Tsval_u__IPAUVariableV
       break;
     case 0x1d:
       *(undefined4 *)param_4 = 1;
-      *(undefined4 *)((int)param_4 + 4) = *(undefined4 *)(&DAT_84e6f61c + param_1 * 0x74);
-      _AddRefToObject__YAXW4scriptInstance_t__I_Z
-                (param_1,*(undefined4 *)(&DAT_84e6f61c + param_1 * 0x74));
+      *(undefined4 *)((int)param_4 + 4) = (&DAT_84e6f61c)[param_1 * 0x1d];
+      _AddRefToObject__YAXW4scriptInstance_t__I_Z(param_1,(&DAT_84e6f61c)[param_1 * 0x1d]);
       break;
     case 0x1e:
       uVar2 = _Scr_EvalVariable__YA_AUVariableValue__W4scriptInstance_t__I_Z
@@ -1808,7 +1807,7 @@ ulonglong _Scr_EvalPrimitiveExpressionFieldObject__YAIW4scriptInstance_t__Tsval_
       uVar1 = (ulonglong)*(uint *)(pbStack0000001c + 8);
       break;
     case 0x13:
-      uVar1 = (ulonglong)*(uint *)(&DAT_84e6f61c + param_1 * 0x74);
+      uVar1 = (ulonglong)(uint)(&DAT_84e6f61c)[param_1 * 0x1d];
       break;
     case 0x15:
       uVar1 = (ulonglong)*(uint *)(&DAT_84e6f624 + param_1 * 0x74);
@@ -1920,7 +1919,7 @@ void _Scr_PreEvalBuiltin__YAXW4scriptInstance_t__Tsval_u__I_Z
                                0xffffffff8210d6dc), cVar2 == '\0')) {
     trapWord(0x1f,in_r0,0x16);
   }
-  if (*(int *)(&DAT_84e6f738 + iStack00000014 * 0x47b0) != 0) {
+  if ((&DAT_84e6f738)[iStack00000014 * 0x11ec] != 0) {
     cVar2 = Assert_MyHandler(0xffffffff8210d158,0x599,0,0xffffffff8210d678,0xffffffff82002b2c,
                              0xffffffff8210d698);
     if (cVar2 == '\0') {
@@ -1999,16 +1998,16 @@ void _Scr_PostEvalBuiltin__YAXW4scriptInstance_t__PAUVariableValue___Z
   }
   (&DAT_84e6f606)[iStack00000014 * 0x74] = 1;
   _Scr_ClearOutParams__YAXW4scriptInstance_t___Z(iStack00000014);
-  if (*(int *)(&DAT_84e6f738 + iStack00000014 * 0x47b0) == 0) {
+  if ((&DAT_84e6f738)[iStack00000014 * 0x11ec] == 0) {
     *(undefined4 *)puStack0000001c = 0;
   }
   else {
-    if ((*(int *)(&DAT_84e6f738 + iStack00000014 * 0x47b0) != 1) &&
+    if (((&DAT_84e6f738)[iStack00000014 * 0x11ec] != 1) &&
        (cVar1 = Assert_MyHandler(0xffffffff8210d158,0x5c5,0,0xffffffff8210d6fc,0xffffffff82002b2c,
                                  0xffffffff8210d720), cVar1 == '\0')) {
       trapWord(0x1f,in_r0,0x16);
     }
-    *(undefined4 *)(&DAT_84e6f738 + iStack00000014 * 0x47b0) = 0;
+    (&DAT_84e6f738)[iStack00000014 * 0x11ec] = 0;
     *puStack0000001c = *(undefined8 *)(&DAT_84e6f730)[iStack00000014 * 0x11ec];
     (&DAT_84e6f730)[iStack00000014 * 0x11ec] = (&DAT_84e6f730)[iStack00000014 * 0x11ec] + -8;
   }

@@ -3,3 +3,18 @@
 ; 82B6D0C8  XUserGetSigninInfo  (line unknown)
   82B6D0C8  7D8802A6             mfspr r12,LR
   82B6D0CC  48193971             bl 0x82d00a3c
+  82B6D0D0  9421FF90             stwu r1,-0x70(r1)
+  82B6D0D4  7C7F1B78             or r31,r3,r3
+  82B6D0D8  7C9E2378             or r30,r4,r4
+  82B6D0DC  7CBD2B78             or r29,r5,r5
+  82B6D0E0  7DAD6B78             or r13,r13,r13
+  82B6D0E4  7FA5EB78             or r5,r29,r29
+  82B6D0E8  7FC4F378             or r4,r30,r30
+  82B6D0EC  7FE3FB78             or r3,r31,r31
+  82B6D0F0  481CECB1             bl 0x82d3bda0
+  82B6D0F4  4BFAC48D             bl 0x82b19580
+  82B6D0F8  7C7F1B78             or r31,r3,r3
+  82B6D0FC  7DCE7378             or r14,r14,r14
+  82B6D100  7FE3FB78             or r3,r31,r31
+  82B6D104  38210070             addi r1,r1,0x70
+  82B6D108  48193984             b 0x82d00a8c

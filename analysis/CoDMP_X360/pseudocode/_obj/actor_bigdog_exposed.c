@@ -49,24 +49,124 @@ void _Actor_BigDog_Exposed_Suspend__YIXPAUactor_t__W4ai_state_t___Z(int param_1)
 }
 
 
-// 827FC370  Actor_BigDog_Attack  (line unknown)
+// 827FC370  ?Actor_BigDog_Attack@@YAXPAUactor_t@@@Z  (line unknown)
 
-/* void __cdecl Actor_BigDog_Attack(struct actor_t *) */
-
-void Actor_BigDog_Attack(actor_t *param_1)
+void _Actor_BigDog_Attack__YAXPAUactor_t___Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29(param_1);
+  undefined8 in_r0;
+  int iVar1;
+  char cVar3;
+  int iVar2;
+  
+  iVar1 = __savegprlr_29();
+  if (iVar1 == 0) {
+    cVar3 = Assert_MyHandler(0xffffffff821156a0,0x52,0,0xffffffff82028964,0xffffffff8225c6da);
+    if (cVar3 == '\0') {
+      trapWord(0x1f,in_r0,0x16);
+    }
+  }
+  if (*(int *)(iVar1 + 8) == 0) {
+    cVar3 = Assert_MyHandler(0xffffffff821156a0,0x53,0,0xffffffff8208f600,0xffffffff8225c6da);
+    if (cVar3 == '\0') {
+      trapWord(0x1f,in_r0,0x16);
+    }
+  }
+  iVar2 = _isDefined_EntHandle__QBAHXZ((ulonglong)*(uint *)(iVar1 + 8) + 0x3c);
+  if (iVar2 != 0) {
+    _Actor_SetAnimScript__YIXPAUactor_t__PAUscr_animscript_t__EW4ai_animmode_t__W4scriptAnimAIFunctionTypes_t___Z
+              (iVar1,(&g_animScriptTable)[*(int *)(iVar1 + 0xc)],0,1,0);
+  }
+  __restgprlr_29();
+  return;
 }
 
 
 // 827FC440  ?Actor_BigDog_Exposed_Think@@YI?AW4actor_think_result_t@@PAUactor_t@@@Z  (line unknown)
+// global DAT_839f3c98 839f3c98 HighGlobal undefined4 (4)
 
 void _Actor_BigDog_Exposed_Think__YI_AW4actor_think_result_t__PAUactor_t___Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  float fVar1;
+  float fVar2;
+  bool bVar3;
+  undefined8 in_r0;
+  int iVar4;
+  char cVar6;
+  int iVar5;
+  
+  iVar4 = __savegprlr_29();
+  PIXBeginNamedEvent_Copy_NoVarArgs(0xffffffffffffffff,0xffffffff821156d8);
+  _PROFC_BeginEntry__YAXXZ();
+  if (iVar4 == 0) {
+    cVar6 = Assert_MyHandler(0xffffffff821156a0,0x79,0,0xffffffff82028964,0xffffffff8225c6da);
+    if (cVar6 == '\0') {
+      trapWord(0x1f,in_r0,0x16);
+    }
+  }
+  if ((*(int *)(iVar4 + 8) == 0) &&
+     (cVar6 = Assert_MyHandler(0xffffffff821156a0,0x7a,0,0xffffffff8208f600,0xffffffff8225c6da),
+     cVar6 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  bVar3 = false;
+  *(char **)(iVar4 + 0x26b0) = "exposed";
+  _Actor_PreThink__YIXPAUactor_t___Z(iVar4);
+  if (*(int *)((*(int *)(iVar4 + 0x40) + 10) * 4 + iVar4) == 0x66) {
+    cVar6 = _Actor_HasPath__YI_NPAUactor_t___Z(iVar4);
+    if (cVar6 == '\0') {
+      *(undefined4 *)(iVar4 + 0x9bc) = DAT_839f3c98;
+      _Actor_SetSubState__YIXPAUactor_t__W4ai_substate_t___Z(iVar4,100);
+    }
+    else {
+      _Actor_SetOrientMode__YIXPAUactor_t__W4ai_orient_mode_t___Z(iVar4,4);
+      _Actor_MoveAlongPathWithTeam__YAXPAUactor_t__W4AI_MOVE_MODE___N2_Z(iVar4,3,0,1);
+    }
+  }
+  if (*(int *)((*(int *)(iVar4 + 0x40) + 10) * 4 + iVar4) != 100) goto LAB_827fc6f8;
+  cVar6 = _Actor_KnowAboutEnemy__YI_NPAUactor_t___Z(iVar4);
+  if (cVar6 == '\0') {
+    *(undefined1 *)(iVar4 + 0x9d8) = 0;
+  }
+  _Actor_UpdateGoalPos__YIXPAUactor_t___Z(iVar4);
+  iVar5 = _Actor_GetTargetEntity__YIPAUgentity_t__PAUactor_t___Z(iVar4);
+  if ((iVar5 != 0) &&
+     (_Actor_PointAtGoal__YI_NABTvec3_t__PBUactor_goal_s___Z(iVar5 + 0x134,iVar4 + 0xb34),
+     fVar1 = *(float *)(iVar5 + 0x134) - *(float *)(*(int *)(iVar4 + 4) + 0x134),
+     fVar2 = *(float *)(iVar5 + 0x138) - *(float *)(*(int *)(iVar4 + 4) + 0x138),
+     fVar2 * fVar2 + fVar1 * fVar1 < *(float *)(iVar4 + 0x9d0) * *(float *)(iVar4 + 0x9d0))) {
+    bVar3 = true;
+  }
+  _Actor_OrientPitchToGround__YAXPAUgentity_t__H_Z(*(undefined4 *)(iVar4 + 4),1);
+  _Actor_FindPathToGoal__YIXPAUactor_t___Z(iVar4);
+  cVar6 = _Actor_HasPath__YI_NPAUactor_t___Z(iVar4);
+  if ((((cVar6 == '\0') && (*(int *)(*(int *)(iVar4 + 8) + 100) != 0)) && (iVar5 != 0)) &&
+     (*(char *)(iVar4 + 0xa19) != '\0')) {
+    _Actor_NodeClaimRevoked__YIXPAUactor_t__H_Z(iVar4,15000);
+  }
+  if (((!bVar3) || (cVar6 = _Actor_CanSeeEnemy__YI_NPAUactor_t___Z(iVar4), cVar6 == '\0')) &&
+     ((iVar5 == 0 ||
+      ((cVar6 = _Actor_CanSeeEnemy__YI_NPAUactor_t___Z(iVar4), cVar6 == '\0' ||
+       (*(int *)(iVar4 + 0xad4) < 1)))))) {
+    cVar6 = _Actor_HasPath__YI_NPAUactor_t___Z(iVar4);
+    if (cVar6 != '\0') {
+      _Actor_SetOrientMode__YIXPAUactor_t__W4ai_orient_mode_t___Z(iVar4,2);
+      _Actor_MoveAlongPathWithTeam__YAXPAUactor_t__W4AI_MOVE_MODE___N2_Z(iVar4,3,0,0);
+      goto LAB_827fc6f8;
+    }
+    if (iVar5 == 0) {
+      _Actor_AnimStop__YIXPAUactor_t__PAUscr_animscript_t___Z
+                (iVar4,ZEXT48((&g_animScriptTable)[*(int *)(iVar4 + 0xc)]) + 0xcc);
+      goto LAB_827fc6f8;
+    }
+  }
+  _Actor_BigDog_Attack__YAXPAUactor_t___Z(iVar4);
+LAB_827fc6f8:
+  _Actor_PostThink__YIXPAUactor_t___Z(iVar4);
+  _PROFC_EndEntry__YAXXZ();
+  PIXEndNamedEvent();
+  __restgprlr_29(0);
+  return;
 }
 

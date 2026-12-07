@@ -3,3 +3,61 @@
 ; 82B66BE8  MultiByteToWideChar  (line unknown)
   82B66BE8  7D8802A6             mfspr r12,LR
   82B66BEC  48199E49             bl 0x82d00a34
+  82B66BF0  9421FF80             stwu r1,-0x80(r1)
+  82B66BF4  7C7B1B78             or r27,r3,r3
+  82B66BF8  7CBE2B78             or r30,r5,r5
+  82B66BFC  7CDF3378             or r31,r6,r6
+  82B66C00  7CFC3B78             or r28,r7,r7
+  82B66C04  7D1D4378             or r29,r8,r8
+  82B66C08  7DAD6B78             or r13,r13,r13
+  82B66C0C  2B1BFDE9             cmplwi cr6,r27,0xfde9
+  82B66C10  409A0028             bne cr6,0x82b66c38
+  82B66C14  7FA6EB78             or r6,r29,r29
+  82B66C18  7F85E378             or r5,r28,r28
+  82B66C1C  7FE4FB78             or r4,r31,r31
+  82B66C20  7FC3F378             or r3,r30,r30
+  82B66C24  4800AF0D             bl 0x82b71b30
+  82B66C28  7C7F1B78             or r31,r3,r3
+LAB_82b66c2c:
+  82B66C2C  7DCE7378             or r14,r14,r14
+  82B66C30  7FE3FB78             or r3,r31,r31
+  82B66C34  48000080             b 0x82b66cb4
+LAB_82b66c38:
+  82B66C38  2F1FFFFF             cmpwi cr6,r31,-0x1
+  82B66C3C  409A0028             bne cr6,0x82b66c64
+  82B66C40  7FCBF378             or r11,r30,r30
+LAB_82b66c44:
+  82B66C44  894B0000             lbz r10,0x0(r11)
+  82B66C48  396B0001             addi r11,r11,0x1
+  82B66C4C  2B0A0000             cmplwi cr6,r10,0x0
+  82B66C50  409AFFF4             bne cr6,0x82b66c44
+  82B66C54  7D7E5850             subf r11,r30,r11
+  82B66C58  396BFFFF             subi r11,r11,0x1
+  82B66C5C  556B003E             rlwinm r11,r11,0x0,0x0,0x1f
+  82B66C60  3BEB0001             addi r31,r11,0x1
+LAB_82b66c64:
+  82B66C64  2F1D0000             cmpwi cr6,r29,0x0
+  82B66C68  419AFFC4             beq cr6,0x82b66c2c
+  82B66C6C  2F1F0000             cmpwi cr6,r31,0x0
+  82B66C70  41980034             blt cr6,0x82b66ca4
+  82B66C74  7F1DF800             cmpw cr6,r29,r31
+  82B66C78  4198002C             blt cr6,0x82b66ca4
+  82B66C7C  7FE7FB78             or r7,r31,r31
+  82B66C80  7FC6F378             or r6,r30,r30
+  82B66C84  38A00000             li r5,0x0
+  82B66C88  57A4083C             rlwinm r4,r29,0x1,0x0,0x1e
+  82B66C8C  7F83E378             or r3,r28,r28
+  82B66C90  481D5B21             bl 0x82d3c7b0
+  82B66C94  2C030000             cmpwi r3,0x0
+  82B66C98  4080FF94             bge 0x82b66c2c
+  82B66C9C  481D4B75             bl 0x82d3b810
+  82B66CA0  48000008             b 0x82b66ca8
+LAB_82b66ca4:
+  82B66CA4  3860007A             li r3,0x7a
+LAB_82b66ca8:
+  82B66CA8  4800AD09             bl 0x82b719b0
+  82B66CAC  7DCE7378             or r14,r14,r14
+  82B66CB0  38600000             li r3,0x0
+LAB_82b66cb4:
+  82B66CB4  38210080             addi r1,r1,0x80
+  82B66CB8  48199DCC             b 0x82d00a84

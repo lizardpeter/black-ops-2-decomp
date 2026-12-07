@@ -2,11 +2,34 @@
 
 // 8294FE00  tree2tok  (line unknown)
 
-void tree2tok(void)
+void tree2tok(undefined8 param_1,longlong param_2,longlong param_3,ulonglong param_4,
+             longlong param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  char cVar1;
+  int iVar2;
+  undefined4 *puVar3;
+  longlong lVar4;
+  ulonglong uVar5;
+  
+  iVar2 = __savegprlr_27();
+  uVar5 = (param_4 & 0x7fffffff) << 1;
+  lVar4 = param_2 + param_3 + -1;
+  do {
+    lVar4 = lVar4 + 1;
+    cVar1 = *(char *)lVar4;
+    if (cVar1 < '\x01') {
+      puVar3 = (undefined4 *)(iVar2 - (int)(((longlong)cVar1 & 0xffffffffU) << 3));
+      *puVar3 = (int)uVar5;
+      puVar3[1] = (int)(param_5 + 1);
+    }
+    else {
+      tree2tok(iVar2,param_2,(longlong)cVar1,uVar5,param_5 + 1);
+    }
+    uVar5 = uVar5 + 1;
+  } while ((uVar5 & 1) != 0);
+  __restgprlr_27();
+  return;
 }
 
 
@@ -32,10 +55,84 @@ void vp8_tokens_from_tree_offset(longlong param_1,undefined8 param_2,ulonglong p
 
 // 8294FEA0  vp8_tree_probs_from_distribution  (line unknown)
 
-void vp8_tree_probs_from_distribution(void)
+void vp8_tree_probs_from_distribution
+               (undefined8 param_1,longlong param_2,int param_3,int param_4,longlong param_5,
+               longlong param_6,int param_7,int param_8)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_22();
+  char cVar1;
+  int iVar2;
+  int iVar3;
+  uint uVar4;
+  int iVar5;
+  int iVar6;
+  ulonglong uVar7;
+  uint uVar8;
+  int iVar10;
+  int iVar11;
+  ulonglong uVar9;
+  int iVar12;
+  longlong lVar13;
+  
+  iVar6 = __savegprlr_22();
+  lVar13 = param_5 + -8;
+  iVar12 = 0;
+  iVar10 = 0;
+  do {
+    iVar10 = iVar10 + 1;
+    *(undefined4 *)((int)lVar13 + 0xc) = 0;
+    lVar13 = lVar13 + 8;
+    *(undefined4 *)lVar13 = 0;
+  } while (iVar10 < iVar6 + -1);
+  iVar10 = 0;
+  do {
+    uVar8 = ((int *)param_2)[1];
+    iVar11 = 0;
+    iVar2 = *(int *)param_2;
+    iVar3 = *(int *)param_6;
+    do {
+      uVar8 = uVar8 - 1;
+      uVar4 = iVar2 >> (uVar8 & 0x3f) & 1;
+      iVar5 = ((iVar11 >> 1) * 2 + uVar4) * 4;
+      *(int *)(iVar5 + (int)param_5) = *(int *)(iVar5 + (int)param_5) + iVar3;
+      cVar1 = *(char *)(iVar11 + uVar4 + param_3);
+      iVar11 = (int)cVar1;
+    } while ('\0' < cVar1);
+    iVar10 = iVar10 + 1;
+    param_2 = param_2 + 8;
+    param_6 = param_6 + 4;
+  } while (iVar10 < iVar6);
+  do {
+    uVar8 = *(uint *)param_5;
+    uVar9 = (ulonglong)((uint *)param_5)[1] + (ulonglong)uVar8;
+    if (uVar9 == 0) {
+      *(undefined1 *)(iVar12 + param_4) = 0x80;
+    }
+    else {
+      uVar7 = (uVar9 & 0xffffffff) >> 1;
+      if (param_8 == 0) {
+        uVar7 = 0;
+      }
+      uVar9 = ((longlong)(int)uVar8 * (longlong)param_7 + uVar7 & 0xffffffff) / (uVar9 & 0xffffffff)
+      ;
+      if (uVar9 < 0x100) {
+        if (uVar9 == 0) {
+          *(undefined1 *)(iVar12 + param_4) = 1;
+          goto LAB_8294ffa0;
+        }
+      }
+      else {
+        uVar9 = 0xff;
+      }
+      *(char *)(iVar12 + param_4) = (char)uVar9;
+    }
+LAB_8294ffa0:
+    iVar12 = iVar12 + 1;
+    param_5 = param_5 + 8;
+    if (iVar6 + -1 <= iVar12) {
+      __restgprlr_22();
+      return;
+    }
+  } while( true );
 }
 

@@ -70,6 +70,12 @@ LAB_82b7d2cc:
   82B7D310  38600001             li r3,0x1
   82B7D314  481BECAC             b 0x82d3bfc0
 
+; 82B7D318  XNetRegisterKey  (line unknown)
+  82B7D318  7C852378             or r5,r4,r4
+  82B7D31C  7C641B78             or r4,r3,r3
+  82B7D320  38600001             li r3,0x1
+  82B7D324  481BECAC             b 0x82d3bfd0
+
 ; 82B7D328  XNetUnregisterKey  (line unknown)
   82B7D328  7C641B78             or r4,r3,r3
   82B7D32C  38600001             li r3,0x1
@@ -81,6 +87,13 @@ LAB_82b7d2cc:
   82B7D340  7C641B78             or r4,r3,r3
   82B7D344  38600001             li r3,0x1
   82B7D348  481BECA8             b 0x82d3bff0
+
+; 82B7D350  XNetServerToInAddr  (line unknown)
+  82B7D350  7CA62B78             or r6,r5,r5
+  82B7D354  7C852378             or r5,r4,r4
+  82B7D358  7C641B78             or r4,r3,r3
+  82B7D35C  38600001             li r3,0x1
+  82B7D360  481BECA0             b 0x82d3c000
 
 ; 82B7D368  XNetInAddrToXnAddr  (line unknown)
   82B7D368  7CA62B78             or r6,r5,r5
@@ -117,6 +130,18 @@ LAB_82b7d2cc:
   82B7D3CC  38600001             li r3,0x1
   82B7D3D0  481BEC90             b 0x82d3c060
 
+; 82B7D3D8  XNetDnsLookup  (line unknown)
+  82B7D3D8  7CA62B78             or r6,r5,r5
+  82B7D3DC  7C852378             or r5,r4,r4
+  82B7D3E0  7C641B78             or r4,r3,r3
+  82B7D3E4  38600001             li r3,0x1
+  82B7D3E8  481BEC88             b 0x82d3c070
+
+; 82B7D3F0  XNetDnsRelease  (line unknown)
+  82B7D3F0  7C641B78             or r4,r3,r3
+  82B7D3F4  38600001             li r3,0x1
+  82B7D3F8  481BEC88             b 0x82d3c080
+
 ; 82B7D400  XNetQosListen  (line unknown)
   82B7D400  7CE83B78             or r8,r7,r7
   82B7D404  7CC73378             or r7,r6,r6
@@ -129,6 +154,35 @@ LAB_82b7d2cc:
 ; 82B7D420  XNetQosLookup  (line unknown)
   82B7D420  7D8802A6             mfspr r12,LR
   82B7D424  48183615             bl 0x82d00a38
+  82B7D428  9421FF60             stwu r1,-0xa0(r1)
+  82B7D42C  7D4B5378             or r11,r10,r10
+  82B7D430  83E1010C             lwz r31,0x10c(r1)
+  82B7D434  7D2A4B78             or r10,r9,r9
+  82B7D438  83C10104             lwz r30,0x104(r1)
+  82B7D43C  7D094378             or r9,r8,r8
+  82B7D440  83A100FC             lwz r29,0xfc(r1)
+  82B7D444  7CE83B78             or r8,r7,r7
+  82B7D448  838100F4             lwz r28,0xf4(r1)
+  82B7D44C  7CC73378             or r7,r6,r6
+  82B7D450  91610054             stw r11,0x54(r1)
+  82B7D454  7CA62B78             or r6,r5,r5
+  82B7D458  93E10074             stw r31,0x74(r1)
+  82B7D45C  7C852378             or r5,r4,r4
+  82B7D460  93C1006C             stw r30,0x6c(r1)
+  82B7D464  7C641B78             or r4,r3,r3
+  82B7D468  93A10064             stw r29,0x64(r1)
+  82B7D46C  38600001             li r3,0x1
+  82B7D470  9381005C             stw r28,0x5c(r1)
+  82B7D474  481BEC2D             bl 0x82d3c0a0
+  82B7D478  382100A0             addi r1,r1,0xa0
+  82B7D47C  4818360C             b 0x82d00a88
+
+; 82B7D480  XNetQosServiceLookup  (line unknown)
+  82B7D480  7CA62B78             or r6,r5,r5
+  82B7D484  7C852378             or r5,r4,r4
+  82B7D488  7C641B78             or r4,r3,r3
+  82B7D48C  38600001             li r3,0x1
+  82B7D490  481BEC20             b 0x82d3c0b0
 
 ; 82B7D498  XNetQosRelease  (line unknown)
   82B7D498  7C641B78             or r4,r3,r3

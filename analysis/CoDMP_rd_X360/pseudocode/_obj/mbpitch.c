@@ -86,10 +86,73 @@ void vp8_build_block_doffsets(undefined8 param_1)
 
 // 82D74230  setup_macroblock  (line unknown)
 
-void setup_macroblock(void)
+void setup_macroblock(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_24();
+  int iVar1;
+  int iVar2;
+  int iVar3;
+  int iVar4;
+  int iVar5;
+  int iVar6;
+  uint uVar7;
+  
+  iVar2 = __savegprlr_24();
+  if ((int)param_2 == 1) {
+    iVar5 = iVar2 + 0x1064;
+    iVar4 = iVar2 + 0x1068;
+    iVar3 = iVar2 + 0x106c;
+  }
+  else {
+    iVar5 = iVar2 + 0x1028;
+    iVar4 = iVar2 + 0x102c;
+    iVar3 = iVar2 + 0x1030;
+  }
+  uVar7 = 0;
+  iVar6 = iVar2 + 0xafc;
+  do {
+    iVar1 = *(int *)(iVar2 + 0x1054);
+    setup_block(iVar6,iVar1,iVar5,iVar1,
+                ((longlong)((int)uVar7 >> 2) * (longlong)iVar1 + ((ulonglong)uVar7 & 3) & 0x3fffffff
+                ) << 2,param_2);
+    uVar7 = uVar7 + 1;
+    iVar6 = iVar6 + 0x34;
+  } while ((int)uVar7 < 0x10);
+  uVar7 = 0x10;
+  iVar5 = iVar2 + 0xf0c;
+  do {
+    iVar6 = *(int *)(iVar2 + 0x1060);
+    iVar1 = (int)(uVar7 - 0x10) >> 1;
+    setup_block(iVar5 + -0xd0,iVar6,iVar4,iVar6,
+                ((longlong)iVar6 * (longlong)iVar1 + ((ulonglong)uVar7 & 1) & 0x3fffffff) << 2,
+                param_2);
+    iVar6 = *(int *)(iVar2 + 0x1060);
+    setup_block(iVar5,iVar6,iVar3,iVar6,
+                ((longlong)iVar6 * (longlong)iVar1 + ((ulonglong)uVar7 & 1) & 0x3fffffff) << 2,
+                param_2);
+    uVar7 = uVar7 + 1;
+    iVar5 = iVar5 + 0x34;
+  } while ((int)uVar7 < 0x14);
+  __restgprlr_24();
+  return;
+}
+
+
+// 82D74320  setup_block  (line unknown)
+
+void setup_block(int param_1,undefined8 param_2,undefined4 param_3,undefined4 param_4,
+                undefined4 param_5,int param_6)
+
+{
+  if (param_6 == 1) {
+    *(undefined4 *)(param_1 + 0x28) = param_4;
+    *(undefined4 *)(param_1 + 0x24) = param_5;
+    *(undefined4 *)(param_1 + 0x20) = param_3;
+    return;
+  }
+  *(undefined4 *)(param_1 + 0x1c) = param_4;
+  *(undefined4 *)(param_1 + 0x18) = param_5;
+  *(undefined4 *)(param_1 + 0x14) = param_3;
+  return;
 }
 

@@ -165,11 +165,145 @@ _unregister_bdYouTube__QAA_AV__bdReference_VbdRemoteTask____XZ
 
 // 831D2718  ?uploadVideo@bdYouTube@@QAA?AV?$bdReference@VbdRemoteTask@@@@_K_NIQBQBD@Z  (line unknown)
 
-void _uploadVideo_bdYouTube__QAA_AV__bdReference_VbdRemoteTask_____K_NIQBQBD_Z(void)
+void _uploadVideo_bdYouTube__QAA_AV__bdReference_VbdRemoteTask_____K_NIQBQBD_Z
+               (undefined8 param_1,undefined4 *param_2,undefined8 param_3,undefined1 param_4,
+               uint param_5,int param_6)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  undefined4 uVar1;
+  undefined4 uVar4;
+  ulonglong uVar2;
+  undefined8 uVar3;
+  char cVar5;
+  int local_70;
+  char local_6c;
+  undefined1 auStack_68 [4];
+  undefined1 auStack_64 [4];
+  uint local_60;
+  uint local_5c;
+  uint local_58;
+  int local_54;
+  int local_50;
+  undefined4 local_4c;
+  int local_48;
+  undefined4 local_44;
+  undefined4 local_40;
+  undefined4 local_3c;
+  undefined4 local_38;
+  undefined4 local_34;
+  
+  uVar4 = __savegprlr_28();
+  local_70 = 0x50;
+  local_6c = '\x01';
+  for (local_60 = 0; local_60 < param_5; local_60 = local_60 + 1) {
+    _bdHandleAssert__YAX_NQBD11I1ZZ
+              (*(int *)(param_6 + local_60 * 4) != 0,0xffffffff822855ec,0xffffffff822855b4,
+               0xffffffff8228559c,0x62,0xffffffff82285584);
+    uVar2 = _bdStrlen__YAIQBD_Z(*(undefined4 *)(param_6 + local_60 * 4));
+    _bdHandleAssert__YAX_NQBD11I1ZZ
+              (2 < uVar2,0xffffffff82285670,0xffffffff82285638,0xffffffff82285620,99,
+               0xffffffff82285608);
+    uVar2 = _bdStrlen__YAIQBD_Z(*(undefined4 *)(param_6 + local_60 * 4));
+    _bdHandleAssert__YAX_NQBD11I1ZZ
+              (uVar2 < 0x1a,0xffffffff82285740,0xffffffff822856e4,0xffffffff822856cc,100,
+               0xffffffff822856b4);
+    if ((local_6c == '\0') || (*(int *)(param_6 + local_60 * 4) == 0)) {
+      local_4c = 0;
+    }
+    else {
+      local_4c = 1;
+    }
+    local_6c = (char)local_4c;
+  }
+  for (local_5c = 0; local_5c < param_5; local_5c = local_5c + 1) {
+    if (*(int *)(param_6 + local_5c * 4) == 0) {
+      local_48 = 0;
+    }
+    else {
+      local_48 = _bdStrnlen__YAIQBDI_Z(*(undefined4 *)(param_6 + local_5c * 4),0x19);
+      local_48 = local_48 + 2;
+    }
+    local_70 = local_70 + local_48;
+  }
+  local_50 = __2bdTaskByteBuffer__SAPAXI_Z(0x2c);
+  if (local_50 == 0) {
+    local_44 = 0;
+  }
+  else {
+    local_44 = __0bdTaskByteBuffer__QAA_I_N_Z(local_50,local_70,1);
+  }
+  __0__bdReference_VbdTaskByteBuffer____QAA_PAVbdTaskByteBuffer___Z(auStack_64,local_44);
+  __0__bdReference_VbdRemoteTask____QAA_PAVbdRemoteTask___Z(auStack_68,0);
+  _initTaskBuffer_bdRemoteTaskManager__SAXAAV__bdReference_VbdTaskByteBuffer____EE_Z
+            (auStack_64,0x21,4);
+  if (local_6c == '\0') {
+LAB_831d29cc:
+    local_40 = 0;
+  }
+  else {
+    uVar3 = __C__bdReference_VbdTaskByteBuffer____QAAPAVbdTaskByteBuffer__XZ(auStack_64);
+    cVar5 = _writeUInt64_bdByteBuffer__QAA_N_K_Z(uVar3,param_3);
+    if (cVar5 == '\0') goto LAB_831d29cc;
+    local_40 = 1;
+  }
+  if ((char)local_40 == '\0') {
+LAB_831d2a18:
+    local_3c = 0;
+  }
+  else {
+    uVar3 = __C__bdReference_VbdTaskByteBuffer____QAAPAVbdTaskByteBuffer__XZ(auStack_64);
+    cVar5 = _writeBool_bdByteBuffer__QAA_N_N_Z(uVar3,param_4);
+    if (cVar5 == '\0') goto LAB_831d2a18;
+    local_3c = 1;
+  }
+  if ((char)local_3c != '\0') {
+    uVar3 = __C__bdReference_VbdTaskByteBuffer____QAAPAVbdTaskByteBuffer__XZ(auStack_64);
+    cVar5 = _writeUInt32_bdByteBuffer__QAA_NI_Z(uVar3,param_5);
+    if (cVar5 != '\0') {
+      local_38 = 1;
+      goto LAB_831d2a6c;
+    }
+  }
+  local_38 = 0;
+LAB_831d2a6c:
+  local_6c = (char)local_38;
+  local_58 = 0;
+  do {
+    if (param_5 <= local_58) {
+      if (local_6c == '\0') {
+        _bdLogMessage__YAXW4bdLogMessageType__QBD111I1ZZ
+                  (1,0xffffffff82285860,0xffffffff82285858,0xffffffff82285820,0xffffffff82285808,
+                   0x84,0xffffffff822857e4);
+      }
+      else {
+        local_54 = _startTask_bdRemoteTaskManager__QAA_AW4bdLobbyErrorCode__AAV__bdReference_VbdRemoteTask____AAV__bdReference_VbdTaskByteBuffer_____Z
+                             (*param_2,auStack_68,auStack_64);
+        if (local_54 != 0) {
+          _bdLogMessage__YAXW4bdLogMessageType__QBD111I1ZZ
+                    (1,0xffffffff822857dc,0xffffffff822857d4,0xffffffff8228579c,0xffffffff82285784,
+                     0x7f,0xffffffff8228571c,local_54);
+        }
+      }
+      ____0VbdRemoteTask_____bdReference_VbdRemoteTask____QAA_AAV0__Z(uVar4,auStack_68);
+      __1__bdReference_VbdRemoteTask____QAA_XZ(auStack_68);
+      __1__bdReference_VbdTaskByteBuffer____QAA_XZ(auStack_64);
+      __restgprlr_28(uVar4);
+      return;
+    }
+    if (local_6c == '\0') {
+LAB_831d2ae8:
+      local_34 = 0;
+    }
+    else {
+      uVar1 = *(undefined4 *)(param_6 + local_58 * 4);
+      uVar3 = __C__bdReference_VbdTaskByteBuffer____QAAPAVbdTaskByteBuffer__XZ(auStack_64);
+      cVar5 = _writeString_bdByteBuffer__QAA_NQBDI_Z(uVar3,uVar1,0x19);
+      if (cVar5 == '\0') goto LAB_831d2ae8;
+      local_34 = 1;
+    }
+    local_6c = (char)local_34;
+    local_58 = local_58 + 1;
+  } while( true );
 }
 
 

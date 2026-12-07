@@ -61,28 +61,132 @@ void __1CPoseContextImpl_Gesture__QAA_XZ(int param_1)
 }
 
 
-// 82F8B938  Update  (line unknown)
+// 82F8B938  ?Update@CPoseContextImpl@Gesture@@QAAXKPBU_NUI_SKELETON_DATA@@PBUPoseGenOptions@2@@Z  (line unknown)
 
-/* public: void __cdecl Gesture::CPoseContextImpl::Update(unsigned long,struct _NUI_SKELETON_DATA
-   const *,struct Gesture::PoseGenOptions const *) */
-
-void __thiscall
-Gesture::CPoseContextImpl::Update
-          (CPoseContextImpl *this,ulong param_1,_NUI_SKELETON_DATA *param_2,PoseGenOptions *param_3)
+void _Update_CPoseContextImpl_Gesture__QAAXKPBU_NUI_SKELETON_DATA__PBUPoseGenOptions_2__Z
+               (undefined8 param_1,undefined8 param_2,longlong param_3,undefined8 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28(this,param_1,param_2,param_3);
+  int iVar1;
+  int iVar2;
+  uint uVar3;
+  uint uVar4;
+  longlong lVar5;
+  
+  iVar2 = __savegprlr_28();
+  iVar1 = ((int *)param_4)[1];
+  if (*(int *)param_4 == 0) {
+    if (iVar1 == 0) {
+      _ConvertToRotInvFeatureVector_SkeletonPCAFeatureConverter_Gesture__YAJPBU_NUI_SKELETON_DATA__PAMK_Z
+                (param_3,*(undefined4 *)(iVar2 + 0xb0),*(undefined4 *)(iVar2 + 0xb4));
+    }
+    else {
+      _ConvertToRotFeatureVector_SkeletonPCAFeatureConverter_Gesture__YAJPBU_NUI_SKELETON_DATA__PAMK_Z
+                ();
+    }
+  }
+  else if (iVar1 == 0) {
+    _ConvertToRotInvFeatureVector_SkeletonPCAFeatureConverterSeated_Gesture__YAJPBU_NUI_SKELETON_DATA__PAMK_Z
+              ();
+  }
+  else {
+    _ConvertToRotFeatureVector_SkeletonPCAFeatureConverterSeated_Gesture__YAJPBU_NUI_SKELETON_DATA__PAMK_Z
+              ();
+  }
+  uVar3 = 0;
+  uVar4 = 0;
+  param_3 = param_3 + 0x160;
+  lVar5 = 0x14;
+  do {
+    if (((((uVar4 == 0) || (uVar4 == 1)) || (uVar4 == 2)) ||
+        (((uVar4 == 3 || (uVar4 == 4)) || ((uVar4 == 5 || ((uVar4 == 6 || (uVar4 == 8)))))))) ||
+       ((uVar4 == 9 ||
+        (((((uVar4 == 10 || (uVar4 == 0xc)) || (uVar4 == 0xd)) ||
+          ((uVar4 == 0xe || (uVar4 == 0x10)))) || ((uVar4 == 0x11 || (uVar4 == 0x12)))))))) {
+      uVar3 = ((uint)LZCOUNT(*(int *)param_3 + -2) >> 5) << (uVar4 & 0x3f) | uVar3;
+    }
+    uVar4 = uVar4 + 1;
+    param_3 = param_3 + 4;
+    lVar5 = lVar5 + -1;
+  } while (lVar5 != 0);
+  _UpdateTrackingState_ContextMapping_Gesture__QAAXKK_Z(iVar2,param_2,uVar3);
+  _Search_ContextMapping_Gesture__QAAMKPBMPBUPoseGenOptions_2_PAKPAM33_Z
+            (iVar2,param_2,*(undefined4 *)(iVar2 + 0xb0),param_4,*(undefined4 *)(iVar2 + 0xc4),
+             *(undefined4 *)(iVar2 + 0xbc),*(undefined4 *)(iVar2 + 0xb8),
+             *(undefined4 *)(iVar2 + 0xc0));
+  __restgprlr_28();
+  return;
 }
 
 
 // 82F8BA90  ?GetPlayerPayload@CPCAProgressImpl@Gesture@@QAAXQAPAX@Z  (line unknown)
 
-void _GetPlayerPayload_CPCAProgressImpl_Gesture__QAAXQAPAX_Z(void)
+void _GetPlayerPayload_CPCAProgressImpl_Gesture__QAAXQAPAX_Z(undefined8 param_1,int param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_26();
+  float *pfVar1;
+  int *piVar2;
+  uint uVar3;
+  int iVar4;
+  float *pfVar5;
+  _NUI_SKELETON_DATA ***ppp_Var6;
+  ulonglong uVar7;
+  double dVar8;
+  double dVar9;
+  double dVar10;
+  double dVar11;
+  double dVar12;
+  double dVar13;
+  double dVar14;
+  
+  piVar2 = (int *)__savegprlr_26();
+  ppp_Var6 = &Gesture::CPCAProgressImpl::m_StaticSkeletonDatas;
+  dVar12 = 3.4028234663852886e+38;
+  dVar14 = 0.0;
+  uVar7 = 0;
+  dVar13 = 1.0;
+  do {
+    pfVar1 = *(float **)(param_2 + 0x7a9c5e34 + (int)ppp_Var6);
+    if (*ppp_Var6 == (_NUI_SKELETON_DATA **)0x0) {
+LAB_82f8bb80:
+      pfVar1[1] = 0.0;
+    }
+    else {
+      _Update_CPoseContextImpl_Gesture__QAAXKPBU_NUI_SKELETON_DATA__PBUPoseGenOptions_2__Z
+                (*piVar2,uVar7,*ppp_Var6,piVar2 + 1);
+      uVar3 = 0;
+      pfVar5 = *(float **)(*piVar2 + 0xc0);
+      if (piVar2[6] == 0) goto LAB_82f8bb80;
+      iVar4 = *(int *)(*piVar2 + 0xbc) - (int)pfVar5;
+      dVar8 = dVar14;
+      dVar11 = dVar14;
+      do {
+        dVar10 = (double)*pfVar5;
+        if (dVar10 < dVar12) {
+          if (piVar2[7] == 0) {
+            dVar11 = (double)(float)(dVar10 + dVar11);
+            dVar8 = (double)(float)(dVar8 + dVar13);
+          }
+          else {
+            dVar9 = (double)*(float *)(iVar4 + (int)pfVar5);
+            dVar11 = (double)(float)(dVar9 * dVar10 + dVar11);
+            dVar8 = (double)(float)(dVar9 + dVar8);
+          }
+        }
+        uVar3 = uVar3 + 1;
+        pfVar5 = pfVar5 + 1;
+      } while (uVar3 < (uint)piVar2[6]);
+      if (dVar8 <= dVar14) goto LAB_82f8bb80;
+      *pfVar1 = (float)(dVar11 / dVar8);
+      pfVar1[1] = 1.4013e-45;
+    }
+    uVar7 = uVar7 + 1;
+    ppp_Var6 = ppp_Var6 + 1;
+    if (1 < (uVar7 & 0xffffffff)) {
+      __restgprlr_26();
+      return;
+    }
+  } while( true );
 }
 
 
@@ -106,8 +210,69 @@ void _PCAProgress_ResetHistory_Gesture__YAXPAXK_Z(int *param_1)
 void Gesture::PCAProgress_GetPlayerPayload(void *param_1,void **param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_26(param_1,param_2);
+  float *pfVar1;
+  int *piVar2;
+  uint uVar3;
+  int iVar4;
+  float *pfVar5;
+  _NUI_SKELETON_DATA ***ppp_Var6;
+  ulonglong uVar7;
+  double dVar8;
+  double dVar9;
+  double dVar10;
+  double dVar11;
+  double dVar12;
+  double dVar13;
+  double dVar14;
+  
+  piVar2 = (int *)__savegprlr_26(param_1);
+  ppp_Var6 = &CPCAProgressImpl::m_StaticSkeletonDatas;
+  dVar12 = 3.4028234663852886e+38;
+  dVar14 = 0.0;
+  uVar7 = 0;
+  dVar13 = 1.0;
+  do {
+    pfVar1 = *(float **)((int)(param_2 + 0x1ea7178d) + (int)ppp_Var6);
+    if (*ppp_Var6 == (_NUI_SKELETON_DATA **)0x0) {
+LAB_82f8bb80:
+      pfVar1[1] = 0.0;
+    }
+    else {
+      _Update_CPoseContextImpl_Gesture__QAAXKPBU_NUI_SKELETON_DATA__PBUPoseGenOptions_2__Z
+                (*piVar2,uVar7,*ppp_Var6,piVar2 + 1);
+      uVar3 = 0;
+      pfVar5 = *(float **)(*piVar2 + 0xc0);
+      if (piVar2[6] == 0) goto LAB_82f8bb80;
+      iVar4 = *(int *)(*piVar2 + 0xbc) - (int)pfVar5;
+      dVar8 = dVar14;
+      dVar11 = dVar14;
+      do {
+        dVar10 = (double)*pfVar5;
+        if (dVar10 < dVar12) {
+          if (piVar2[7] == 0) {
+            dVar11 = (double)(float)(dVar10 + dVar11);
+            dVar8 = (double)(float)(dVar8 + dVar13);
+          }
+          else {
+            dVar9 = (double)*(float *)(iVar4 + (int)pfVar5);
+            dVar11 = (double)(float)(dVar9 * dVar10 + dVar11);
+            dVar8 = (double)(float)(dVar9 + dVar8);
+          }
+        }
+        uVar3 = uVar3 + 1;
+        pfVar5 = pfVar5 + 1;
+      } while (uVar3 < (uint)piVar2[6]);
+      if (dVar8 <= dVar14) goto LAB_82f8bb80;
+      *pfVar1 = (float)(dVar11 / dVar8);
+      pfVar1[1] = 1.4013e-45;
+    }
+    uVar7 = uVar7 + 1;
+    ppp_Var6 = ppp_Var6 + 1;
+    if (1 < (uVar7 & 0xffffffff)) {
+      __restgprlr_26();
+      return;
+    }
+  } while( true );
 }
 
 
@@ -145,11 +310,87 @@ void _PCAProgress_StaticUpdate_Gesture__YAXQAPBU_NUI_SKELETON_DATA__ABT_LARGE_IN
 
 // 82F8BBF8  ?Initialize@CPoseContextImpl@Gesture@@QAAJPBVPackFileReader@2@PBUPoseGenOptions@2@@Z  (line unknown)
 
-void _Initialize_CPoseContextImpl_Gesture__QAAJPBVPackFileReader_2_PBUPoseGenOptions_2__Z(void)
+void _Initialize_CPoseContextImpl_Gesture__QAAJPBVPackFileReader_2_PBUPoseGenOptions_2__Z
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  int iVar4;
+  ulonglong uVar1;
+  longlong lVar2;
+  int iVar5;
+  longlong lVar3;
+  undefined4 uVar6;
+  int *piVar7;
+  
+  iVar4 = __savegprlr_27();
+  piVar7 = (int *)param_3;
+  if (*piVar7 == 0) {
+    if (piVar7[1] == 0) {
+      uVar1 = _GetNumRotInvFeatures_SkeletonPCAFeatureConverter_Gesture__YAKXZ();
+    }
+    else {
+      uVar1 = _GetNumRotFeatures_SkeletonPCAFeatureConverter_Gesture__YAKXZ();
+    }
+  }
+  else if (piVar7[1] == 0) {
+    uVar1 = _GetNumRotInvFeatures_SkeletonPCAFeatureConverterSeated_Gesture__YAKXZ();
+  }
+  else {
+    uVar1 = _GetNumRotFeatures_SkeletonPCAFeatureConverterSeated_Gesture__YAKXZ();
+  }
+  *(int *)(iVar4 + 0xb4) = (int)uVar1;
+  lVar2 = (uVar1 & 0x3fffffff) << 2;
+  if (0x3fffffff < (uVar1 & 0xffffffff)) {
+    lVar2 = -1;
+  }
+  iVar5 = XMemAlloc(lVar2,0x209c0000);
+  *(int *)(iVar4 + 0xb0) = iVar5;
+  if (iVar5 == 0) {
+    lVar2 = -0x7ff8fff2;
+  }
+  else {
+    lVar2 = _LoadPCAs_ContextMapping_Gesture__QAAJPBVPackFileReader_2_PBUPoseGenOptions_2__Z
+                      (iVar4,param_2,param_3);
+    if (-1 < lVar2) {
+      lVar3 = ((ulonglong)(uint)piVar7[5] & 0x3fffffff) << 2;
+      if (0x3fffffff < (uint)piVar7[5]) {
+        lVar3 = -1;
+      }
+      uVar6 = XMemAlloc(lVar3,0x209c0000);
+      *(undefined4 *)(iVar4 + 0xb8) = uVar6;
+      lVar3 = ((ulonglong)(uint)piVar7[5] & 0x3fffffff) << 2;
+      if (0x3fffffff < (uint)piVar7[5]) {
+        lVar3 = -1;
+      }
+      uVar6 = XMemAlloc(lVar3,0x209c0000);
+      *(undefined4 *)(iVar4 + 0xbc) = uVar6;
+      lVar3 = ((ulonglong)(uint)piVar7[5] & 0x3fffffff) << 2;
+      if (0x3fffffff < (uint)piVar7[5]) {
+        lVar3 = -1;
+      }
+      uVar6 = XMemAlloc(lVar3,0x209c0000);
+      *(undefined4 *)(iVar4 + 0xc0) = uVar6;
+      lVar3 = ((ulonglong)(uint)piVar7[5] & 0x3fffffff) << 2;
+      if (0x3fffffff < (uint)piVar7[5]) {
+        lVar3 = -1;
+      }
+      iVar5 = XMemAlloc(lVar3,0x209c0000);
+      *(int *)(iVar4 + 0xc4) = iVar5;
+      if ((((*(int *)(iVar4 + 0xb8) == 0) || (*(int *)(iVar4 + 0xbc) == 0)) ||
+          (*(int *)(iVar4 + 0xc0) == 0)) || (iVar5 == 0)) {
+        lVar2 = -0x7ff8fff2;
+      }
+      if (-1 < (int)lVar2) {
+        uVar1 = 0;
+        do {
+          _ResetHistory_ContextMapping_Gesture__QAAXK_Z(iVar4,uVar1);
+          uVar1 = uVar1 + 1;
+        } while ((uVar1 & 0xffffffff) < 2);
+      }
+    }
+  }
+  __restgprlr_27(lVar2);
+  return;
 }
 
 
@@ -287,10 +528,38 @@ void _PCAProgress_Shutdown_Gesture__YAXPAX_Z(ulonglong param_1)
 
 // 82F8C040  ?PCAProgress_Initialize@Gesture@@YAJPBQBDPBKKPBXKPAPAX@Z  (line unknown)
 
-void _PCAProgress_Initialize_Gesture__YAJPBQBDPBKKPBXKPAPAX_Z(void)
+void _PCAProgress_Initialize_Gesture__YAJPBQBDPBKKPBXKPAPAX_Z
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+               undefined8 param_5,undefined4 *param_6)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_25();
+  undefined8 uVar1;
+  undefined4 *puVar3;
+  longlong lVar2;
+  
+  uVar1 = __savegprlr_25();
+  puVar3 = (undefined4 *)XMemAlloc(0x24,0x209c0000);
+  if (puVar3 == (undefined4 *)0x0) {
+    puVar3 = (undefined4 *)0x0;
+  }
+  else {
+    *puVar3 = 0;
+  }
+  if (puVar3 == (undefined4 *)0x0) {
+    lVar2 = -0x7ff8fff2;
+  }
+  else {
+    lVar2 = _Initialize_CPCAProgressImpl_Gesture__QAAJPBQBDPBKKPBXK_Z
+                      (puVar3,uVar1,param_2,param_3,param_4,param_5);
+    if (lVar2 < 0) {
+      _DestroyLocal_CPCAProgressImpl_Gesture__AAAXXZ(puVar3);
+      XMemFree(puVar3,0x209c0000);
+    }
+    else {
+      *param_6 = puVar3;
+    }
+  }
+  __restgprlr_25(lVar2);
+  return;
 }
 

@@ -5,8 +5,228 @@
 void _prvDecodeFrameHeader_xWMA__YAHPAUCAudioObjectDecoder_1__Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_17();
+  int iVar1;
+  int *piVar2;
+  int iVar3;
+  short sVar4;
+  short sVar5;
+  uint uVar6;
+  short sVar7;
+  int iVar8;
+  undefined8 uVar9;
+  longlong lVar10;
+  int *piVar11;
+  ulonglong uVar12;
+  uint uVar13;
+  uint local_90;
+  int local_8c [35];
+  
+  piVar2 = (int *)__savegprlr_17();
+  iVar1 = *piVar2;
+  uVar9 = 0;
+  if ((*(int *)(iVar1 + 0xd8) != 0) && (*(int *)(iVar1 + 0xe4) < 2)) {
+    __restgprlr_17(0xffffffff80040002);
+    return;
+  }
+  if (*(int *)(iVar1 + 0xb0) == 1) {
+    *(undefined4 *)(iVar1 + 0x17c) = 0;
+  }
+  iVar3 = piVar2[0xd];
+  while (iVar3 != 0) {
+    switch(piVar2[0xd]) {
+    case 1:
+      if (*(int *)(iVar1 + 600) != 0) {
+        uVar9 = _ibstrmGetBits_xWMA__YAHPAUCWMAInputBitStream_1_KPAK_Z
+                          (piVar2 + 0x38,*(undefined4 *)(iVar1 + 0x268),(uint *)(iVar1 + 0x260));
+        if ((int)uVar9 < 0) goto LAB_82bbd8c0;
+        if (piVar2[0xb0] != 0) {
+          _ibstrmSetGap_xWMA__YAXPAUCWMAInputBitStream_1_K_Z
+                    (piVar2 + 0x38,
+                     (ulonglong)*(uint *)(iVar1 + 0x260) - (ulonglong)*(uint *)(iVar1 + 0x268));
+        }
+      }
+      piVar2[0xd] = 3;
+      goto switchD_82bbd390_caseD_3;
+    case 2:
+      if ((*(int *)(iVar1 + 0xd8) == 0) || (2 < *(int *)(iVar1 + 0x3c))) {
+        if (2 < *(int *)(iVar1 + 0x3c)) {
+          piVar2[0xd] = 1;
+          _prvInitDecodeTileHdr_xWMA__YAXPAUCAudioObjectDecoder_1_W4ConfigFrame_1__Z(piVar2,0);
+          break;
+        }
+      }
+      else {
+        uVar6 = 0;
+        uVar13 = *(uint *)(iVar1 + 0xe4);
+        while (1 < uVar13) {
+          uVar6 = uVar6 + 1;
+          uVar13 = *(uint *)(iVar1 + 0xe4) >> (uVar6 & 0x3f);
+        }
+        lVar10 = 0;
+        uVar13 = uVar6;
+        while (1 < uVar13) {
+          lVar10 = lVar10 + 1;
+          uVar13 = uVar6 >> ((uint)lVar10 & 0x3f);
+        }
+        uVar12 = lVar10 + 1;
+        piVar11 = piVar2 + 0x38;
+        uVar9 = _ibstrmLookForBits_xWMA__YAHPAUCWMAInputBitStream_1_K_Z
+                          (piVar11,(uVar12 & 0x7fffffff) << 1);
+        if (((int)uVar9 < 0) ||
+           (uVar9 = _ibstrmGetBits_xWMA__YAHPAUCWMAInputBitStream_1_KPAK_Z(piVar11,uVar12,&local_90)
+           , (int)uVar9 < 0)) goto LAB_82bbd8c0;
+        sVar5 = (short)(*(int *)(iVar1 + 0x100) / (1 << (local_90 & 0x3f)));
+        uVar9 = _ibstrmGetBits_xWMA__YAHPAUCWMAInputBitStream_1_KPAK_Z(piVar11,uVar12,&local_90);
+        if ((int)uVar9 < 0) goto LAB_82bbd8c0;
+        iVar3 = *(int *)(iVar1 + 0x100);
+        sVar4 = (short)(iVar3 / (1 << (local_90 & 0x3f)));
+        if (((((int)sVar5 < *(int *)(iVar1 + 0xec)) || (iVar3 < sVar5)) ||
+            ((int)sVar4 < *(int *)(iVar1 + 0xec))) || (iVar3 < sVar4)) {
+          __restgprlr_17(0xffffffff80040002);
+          return;
+        }
+        if (*(short *)(iVar1 + 0x22) != 0) {
+          iVar3 = 0;
+          do {
+            iVar8 = iVar3 * 0x6f0 + *(int *)(iVar1 + 0x140);
+            sVar7 = (short)iVar3 + 1;
+            iVar3 = (int)sVar7;
+            *(short *)(*(int *)(*(int *)(iVar8 + 0x1a8) + 8) + -2) = sVar5;
+            **(undefined2 **)(iVar8 + 0x1a8) = 0;
+            **(short **)(*(int *)(iVar8 + 0x1a8) + 8) = sVar4;
+            **(undefined2 **)(*(int *)(iVar8 + 0x1a8) + 0xc) = 0;
+            **(short **)(iVar8 + 0x1a8) = **(short **)(iVar8 + 0x1a8) + 1;
+          } while ((int)sVar7 < (int)(uint)*(ushort *)(iVar1 + 0x22));
+        }
+      }
+      piVar2[0xd] = 0xb;
+      break;
+    case 3:
+switchD_82bbd390_caseD_3:
+      if ((2 < *(int *)(iVar1 + 0x3c)) &&
+         (uVar9 = _prvDecodeTileHdr_xWMA__YAJPAUCAudioObjectDecoder_1_W4ConfigFrame_1__Z(piVar2,0),
+         (int)uVar9 < 0)) goto LAB_82bbd8c0;
+      piVar2[0x6d] = 0;
+      piVar2[0xd] = 4;
+switchD_82bbd390_caseD_4:
+      uVar9 = _prvEntropyDecodePostProcXform_xWMA__YAHPAUCAudioObjectDecoder_1__Z(piVar2);
+      if ((int)uVar9 < 0) goto LAB_82bbd8c0;
+      piVar2[0xd] = 5;
+switchD_82bbd390_caseD_5:
+      if (*(int *)(iVar1 + 0x270) != 0) {
+        uVar9 = _ibstrmGetBits_xWMA__YAHPAUCWMAInputBitStream_1_KPAK_Z(piVar2 + 0x38,8,&local_90);
+        if ((int)uVar9 < 0) goto LAB_82bbd8c0;
+        *(char *)(iVar1 + 0xc9) = (char)local_90;
+      }
+      piVar2[0xd] = 6;
+      break;
+    case 4:
+      goto switchD_82bbd390_caseD_4;
+    case 5:
+      goto switchD_82bbd390_caseD_5;
+    case 6:
+      local_90 = 0;
+      if (2 < *(int *)(iVar1 + 0x3c)) {
+        *(undefined4 *)(iVar1 + 0x174) = 0;
+        uVar9 = _ibstrmGetBits_xWMA__YAHPAUCWMAInputBitStream_1_KPAK_Z(piVar2 + 0x38,1,&local_90);
+        if ((int)uVar9 < 0) goto LAB_82bbd8c0;
+        if (local_90 != 0) {
+          piVar2[0xd] = 7;
+          break;
+        }
+      }
+      piVar2[0xd] = 0xb;
+      break;
+    case 7:
+      uVar9 = _ibstrmGetBits_xWMA__YAHPAUCWMAInputBitStream_1_KPAK_Z(piVar2 + 0x38,1,&local_90);
+      if ((int)uVar9 < 0) goto LAB_82bbd8c0;
+      *(uint *)(iVar1 + 0x174) = local_90;
+      piVar2[0xd] = ((uint)LZCOUNT(local_90) >> 5) + 8;
+      break;
+    case 8:
+      lVar10 = 0;
+      uVar13 = *(uint *)(iVar1 + 0xfc);
+      while (1 < uVar13) {
+        lVar10 = lVar10 + 1;
+        uVar13 = *(uint *)(iVar1 + 0xfc) >> ((uint)lVar10 & 0x3f);
+      }
+      local_90 = 0;
+      uVar9 = _ibstrmGetBits_xWMA__YAHPAUCWMAInputBitStream_1_KPAK_Z(piVar2 + 0x38,lVar10,&local_90)
+      ;
+      if ((int)uVar9 < 0) goto LAB_82bbd8c0;
+      *(uint *)(iVar1 + 0x178) = local_90;
+      piVar2[0xd] = 9;
+      break;
+    case 9:
+      uVar9 = _ibstrmGetBits_xWMA__YAHPAUCWMAInputBitStream_1_KPAK_Z(piVar2 + 0x38,1,&local_90);
+      if ((int)uVar9 < 0) goto LAB_82bbd8c0;
+      piVar2[0xd] = ((uint)LZCOUNT(local_90) >> 5) + 10;
+      break;
+    case 10:
+      lVar10 = 0;
+      uVar13 = *(uint *)(iVar1 + 0xfc);
+      while (1 < uVar13) {
+        lVar10 = lVar10 + 1;
+        uVar13 = *(uint *)(iVar1 + 0xfc) >> ((uint)lVar10 & 0x3f);
+      }
+      local_90 = 0;
+      uVar9 = _ibstrmGetBits_xWMA__YAHPAUCWMAInputBitStream_1_KPAK_Z(piVar2 + 0x38,lVar10,&local_90)
+      ;
+      if ((int)uVar9 < 0) goto LAB_82bbd8c0;
+      *(uint *)(iVar1 + 0x17c) = local_90;
+      piVar2[0xd] = 0xb;
+      break;
+    case 0xb:
+      if (((2 < *(int *)(iVar1 + 0x3c)) && (piVar2[0x28] != 0)) && (piVar2[0x29] == 0)) {
+        iVar3 = _prvContinuousDecodeAdjustment_xWMA__YAJPBUCAudioObject_1__Z(iVar1);
+        lVar10 = (longlong)iVar3;
+        if (*(longlong *)(piVar2 + 0x2e) < lVar10) {
+LAB_82bbd88c:
+          piVar2[0x2e] = 0;
+          piVar2[0x2f] = 0;
+        }
+        else {
+          uVar13 = *(uint *)(iVar1 + 0x17c);
+          if ((uVar13 == 0) || (*(int *)(iVar1 + 0xb0) == 1)) {
+            *(longlong *)(piVar2 + 0x2e) = *(longlong *)(piVar2 + 0x2e) - lVar10;
+          }
+          else {
+            if (*(int *)(iVar1 + 0x1bc) == 0) {
+              if (*(int *)(iVar1 + 0x1c0) != 0) {
+                uVar13 = uVar13 << (*(uint *)(iVar1 + 0x1c8) & 0x3f);
+              }
+            }
+            else {
+              uVar13 = uVar13 >> (*(uint *)(iVar1 + 0x1c8) & 0x3f);
+            }
+            _prvGetFramePCM_xWMA__YAXPAUCAudioObject_1_PAJ_Z(iVar1,local_8c);
+            if (*(int *)(iVar1 + 0x184) < *(int *)(iVar1 + 0x188)) {
+              local_8c[0] = (*(int *)(iVar1 + 0x184) - *(int *)(iVar1 + 0x188)) + local_8c[0];
+            }
+            if ((int)uVar13 <= local_8c[0]) {
+              if ((int)(local_8c[0] - uVar13) < iVar3) {
+                *(longlong *)(piVar2 + 0x2e) =
+                     *(longlong *)(piVar2 + 0x2e) - (longlong)(int)(local_8c[0] - uVar13);
+              }
+              else {
+                *(longlong *)(piVar2 + 0x2e) = *(longlong *)(piVar2 + 0x2e) - lVar10;
+              }
+            }
+            if (*(longlong *)(piVar2 + 0x2e) < 0) goto LAB_82bbd88c;
+          }
+        }
+        piVar2[0x28] = 0;
+      }
+      piVar2[0xd] = 0;
+    }
+    iVar3 = piVar2[0xd];
+  }
+  if (*(int *)(iVar1 + 0xb0) == 1) {
+    *(int *)(iVar1 + 0x180) = *(int *)(iVar1 + 0x100) - *(int *)(iVar1 + 0x17c);
+  }
+LAB_82bbd8c0:
+  __restgprlr_17(uVar9);
+  return;
 }
 
 
@@ -15,7 +235,728 @@ void _prvDecodeFrameHeader_xWMA__YAHPAUCAudioObjectDecoder_1__Z(void)
 void _prvDecodeSubFrameHeader_xWMA__YAHPAUCAudioObjectDecoder_1__Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_14();
+  ushort uVar1;
+  short sVar2;
+  int iVar3;
+  short *psVar4;
+  uint uVar5;
+  bool bVar6;
+  int *piVar7;
+  void *_Dst;
+  int iVar9;
+  ulonglong uVar8;
+  short sVar11;
+  short sVar12;
+  ulonglong uVar10;
+  uint uVar15;
+  int *piVar16;
+  short *psVar17;
+  short sVar21;
+  int iVar18;
+  longlong lVar13;
+  ulonglong uVar14;
+  int iVar19;
+  int iVar20;
+  ulonglong uVar22;
+  uint uVar23;
+  undefined8 uVar24;
+  undefined8 uVar25;
+  undefined4 *puVar26;
+  double dVar27;
+  uint local_b0;
+  int local_ac;
+  undefined4 local_a8 [42];
+  
+  piVar7 = (int *)__savegprlr_14();
+  iVar3 = *piVar7;
+  uVar23 = 0;
+  uVar24 = 0;
+  uVar22 = (ulonglong)*(uint *)(iVar3 + 0x100);
+  if (piVar7[10] == 10) {
+LAB_82bbecac:
+    __restgprlr_14(uVar24);
+    return;
+  }
+  do {
+    switch(piVar7[10]) {
+    case 0:
+      if (*(int *)(iVar3 + 0x3c) < 3) {
+        if (*(int *)(iVar3 + 0xd8) != 0) {
+          uVar15 = 0;
+          uVar5 = *(uint *)(iVar3 + 0xe4);
+          while (1 < uVar5) {
+            uVar15 = uVar15 + 1;
+            uVar5 = *(uint *)(iVar3 + 0xe4) >> (uVar15 & 0x3f);
+          }
+          lVar13 = 0;
+          uVar5 = uVar15;
+          while (1 < uVar5) {
+            lVar13 = lVar13 + 1;
+            uVar5 = uVar15 >> ((uint)lVar13 & 0x3f);
+          }
+          uVar24 = _ibstrmGetBits_xWMA__YAHPAUCWMAInputBitStream_1_KPAK_Z
+                             (piVar7 + 0x38,lVar13 + 1,&local_b0);
+          if ((int)uVar24 < 0) goto LAB_82bbecac;
+          iVar18 = *(int *)(iVar3 + 0x100) / (1 << (local_b0 & 0x3f));
+          uVar22 = (ulonglong)iVar18;
+          if ((iVar18 < *(int *)(iVar3 + 0xec)) || (*(int *)(iVar3 + 0x100) < iVar18)) {
+            __restgprlr_14(0xffffffff80040002);
+            return;
+          }
+        }
+        *(short *)(iVar3 + 0x244) = *(short *)(iVar3 + 0x22);
+        if (*(short *)(iVar3 + 0x22) != 0) {
+          iVar9 = 0;
+          iVar18 = 0;
+          do {
+            sVar21 = (short)iVar9 + 1;
+            *(short *)(iVar18 + *(int *)(iVar3 + 0x248)) = (short)iVar9;
+            iVar9 = (int)sVar21;
+            iVar18 = iVar9 << 1;
+          } while ((int)sVar21 < (int)(uint)*(ushort *)(iVar3 + 0x22));
+        }
+        uVar24 = _prvUpdateSubFrameConfig_xWMA__YAHPAUCAudioObjectDecoder_1_J_Z(piVar7,uVar22);
+        if ((int)uVar24 < 0) goto LAB_82bbecac;
+      }
+      else {
+        uVar1 = *(ushort *)(iVar3 + 0x22);
+        sVar11 = (short)*(int *)(iVar3 + 0x100);
+        iVar18 = (uint)uVar1 * *(int *)(iVar3 + 0x100);
+        sVar21 = sVar11;
+        if (uVar1 != 0) {
+          sVar12 = 0;
+          piVar16 = (int *)(*(int *)(iVar3 + 0x140) + 0x1a8);
+          do {
+            sVar2 = **(short **)(*piVar16 + 0xc);
+            if (sVar2 < sVar11) {
+              sVar21 = *(short *)(*(short *)((int)piVar16 + -0x136) * 2 + *(int *)(*piVar16 + 8));
+              sVar11 = sVar2;
+            }
+            sVar12 = sVar12 + 1;
+            piVar16 = piVar16 + 0x1bc;
+          } while ((int)sVar12 < (int)(uint)uVar1);
+        }
+        sVar12 = 0;
+        *(undefined2 *)(iVar3 + 0x244) = 0;
+        if (uVar1 != 0) {
+          psVar17 = (short *)(*(int *)(iVar3 + 0x140) + 0x72);
+          do {
+            psVar4 = *(short **)(*(int *)(psVar17 + 0x9b) + 0xc);
+            iVar9 = *(int *)(*(int *)(psVar17 + 0x9b) + 8);
+            iVar18 = iVar18 - *psVar4;
+            if ((sVar11 == *psVar4) && (sVar21 == *(short *)(*psVar17 * 2 + iVar9))) {
+              *(short *)(*(short *)(iVar3 + 0x244) * 2 + *(int *)(iVar3 + 0x248)) = sVar12;
+              *(short *)(iVar3 + 0x244) = *(short *)(iVar3 + 0x244) + 1;
+              psVar17[6] = *(short *)((*psVar17 + 1) * 2 + iVar9);
+              psVar17[5] = *(short *)(*psVar17 * 2 + iVar9);
+              psVar17[4] = *(short *)(*psVar17 * 2 + iVar9 + -2);
+              sVar2 = *(short *)(*psVar17 * 2 + iVar9);
+              *psVar4 = sVar2 + *psVar4;
+              iVar18 = iVar18 - sVar2;
+            }
+            sVar12 = sVar12 + 1;
+            psVar17 = psVar17 + 0x378;
+          } while ((int)sVar12 < (int)(uint)*(ushort *)(iVar3 + 0x22));
+        }
+        if ((((int)(uint)*(ushort *)(iVar3 + 0x22) < (int)*(short *)(iVar3 + 0x244)) ||
+            (*(short *)(iVar3 + 0x244) < 1)) || (iVar18 < 0)) goto LAB_82bbeca4;
+        piVar7[0x36] = (uint)LZCOUNT(iVar18) >> 5;
+      }
+      uVar24 = _auAdaptToSubFrameConfig_xWMA__YAHPAUCAudioObject_1__Z(iVar3);
+      if ((-1 < (int)uVar24) &&
+         (uVar24 = _auAdaptToSubFrameConfigDEC_xWMA__YAHPAUCAudioObject_1__Z(iVar3),
+         -1 < (int)uVar24)) {
+        if (*(int *)(iVar3 + 0x3c) < 3) {
+          iVar18 = 0x34;
+        }
+        else {
+          if (0 < *(short *)(iVar3 + 0x244)) {
+            iVar9 = 0;
+            iVar18 = 0;
+            do {
+              iVar18 = *(short *)(iVar18 + *(int *)(iVar3 + 0x248)) * 0x6f0 +
+                       *(int *)(iVar3 + 0x140);
+              if (*(short *)(iVar18 + 0x72) == 0) {
+                *(undefined4 *)(iVar18 + 0x1bc) = 0;
+                *(undefined4 *)(iVar18 + 0x1b4) = 1;
+                memset(*(void **)(iVar18 + 4),0,0x70);
+                memset(*(void **)(iVar18 + 8),0,0x70);
+                *(undefined4 *)(iVar18 + 0x40) = 0;
+              }
+              _prvSetDecTable_xWMA__YAXPAUCAudioObjectDecoder_1_PAUPerChannelInfo_1_F_Z
+                        (piVar7,iVar18,0);
+              sVar21 = (short)iVar9 + 1;
+              iVar9 = (int)sVar21;
+              iVar18 = iVar9 << 1;
+            } while (sVar21 < *(short *)(iVar3 + 0x244));
+          }
+          iVar18 = 0xb;
+        }
+        goto LAB_82bbec64;
+      }
+      goto LAB_82bbecac;
+    case 3:
+      piVar7[10] = 0x13;
+    case 0x13:
+      piVar7[10] = 0x1d;
+switchD_82bbd968_caseD_1d:
+      *(undefined2 *)((int)piVar7 + 0x96) = 0;
+      piVar7[0xb] = 0;
+      piVar7[10] = 0x21;
+switchD_82bbd968_caseD_21:
+      iVar18 = 10;
+      goto LAB_82bbec64;
+    case 4:
+      goto switchD_82bbd968_caseD_4;
+    case 5:
+      goto switchD_82bbd968_caseD_5;
+    case 6:
+    case 7:
+      goto switchD_82bbd968_caseD_6;
+    case 8:
+      goto switchD_82bbd968_caseD_8;
+    case 9:
+      goto switchD_82bbd968_caseD_9;
+    case 0xb:
+      piVar16 = piVar7 + 0x38;
+      uVar24 = _ibstrmLookForBits_xWMA__YAHPAUCWMAInputBitStream_1_K_Z(piVar16,0x16);
+      if ((int)uVar24 < 0) goto LAB_82bbecac;
+      piVar7[0xf] = 0;
+      uVar24 = _ibstrmGetBits_xWMA__YAHPAUCWMAInputBitStream_1_KPAK_Z(piVar16,1,&local_b0);
+      if ((int)uVar24 < 0) goto LAB_82bbecac;
+      if (local_b0 == 0) {
+        piVar7[10] = 0xe;
+      }
+      else {
+        uVar24 = _ibstrmGetBits_xWMA__YAHPAUCWMAInputBitStream_1_KPAK_Z(piVar16,2,&local_b0);
+        if ((int)uVar24 < 0) goto LAB_82bbecac;
+        if (local_b0 == 0) {
+          uVar24 = _ibstrmGetBits_xWMA__YAHPAUCWMAInputBitStream_1_KPAK_Z(piVar16,4,local_a8);
+          if (((int)uVar24 < 0) ||
+             (uVar24 = _ibstrmGetBits_xWMA__YAHPAUCWMAInputBitStream_1_KPAK_Z
+                                 (piVar16,local_a8[0],&local_b0), (int)uVar24 < 0))
+          goto LAB_82bbecac;
+          piVar7[10] = 0xc;
+          piVar7[0xf] = local_b0 + 1;
+        }
+        else {
+          piVar7[0xf] = local_b0;
+          piVar7[10] = 0xc;
+        }
+      }
+      break;
+    case 0xc:
+      if (0 < piVar7[0xf]) {
+        do {
+          iVar18 = piVar7[0xf];
+          if (0x18 < iVar18) {
+            iVar18 = 0x18;
+          }
+          uVar24 = _ibstrmGetBits_xWMA__YAHPAUCWMAInputBitStream_1_KPAK_Z
+                             (piVar7 + 0x38,iVar18,&local_b0);
+          if ((int)uVar24 < 0) goto LAB_82bbecac;
+          iVar9 = piVar7[0xf];
+          piVar7[0xf] = iVar9 - iVar18;
+        } while (0 < iVar9 - iVar18);
+      }
+      piVar7[10] = 0xe;
+      break;
+    case 0xd:
+      if (0 < piVar7[0xf]) {
+        do {
+          iVar18 = piVar7[0xf];
+          if (8 < iVar18) {
+            iVar18 = 8;
+          }
+          uVar24 = _ibstrmGetBits_xWMA__YAHPAUCWMAInputBitStream_1_KPAK_Z
+                             (piVar7 + 0x38,iVar18,&local_b0);
+          if ((int)uVar24 < 0) goto LAB_82bbecac;
+          if (iVar18 < 8) {
+            local_b0 = (local_b0 & 0xff) << (8U - iVar18 & 0x3f);
+          }
+          iVar9 = piVar7[0xf];
+          piVar7[0xf] = iVar9 - iVar18;
+        } while (0 < iVar9 - iVar18);
+      }
+      piVar7[10] = 0xe;
+      break;
+    case 0xe:
+      uVar24 = _ibstrmGetBits_xWMA__YAHPAUCWMAInputBitStream_1_KPAK_Z(piVar7 + 0x38,1,&local_b0);
+      if ((int)uVar24 < 0) goto LAB_82bbecac;
+      *(undefined4 *)(iVar3 + 0x8c) = 0;
+      *(uint *)(iVar3 + 0x84) = local_b0;
+      if (0 < *(short *)(iVar3 + 0x244)) {
+        sVar21 = 0;
+        do {
+          sVar21 = sVar21 + 1;
+        } while (sVar21 < *(short *)(iVar3 + 0x244));
+      }
+      if (*(int *)(iVar3 + 0x84) != 0) {
+        iVar18 = 0x28;
+        *(undefined4 *)(iVar3 + 0xc0) = 1;
+        goto LAB_82bbec64;
+      }
+      piVar7[0x16] = 0;
+      piVar7[10] = 0xf;
+      *(undefined4 *)(iVar3 + 0xc0) = 1;
+      break;
+    case 0xf:
+      uVar24 = _prvEntropyDecodeChannelXform_xWMA__YAHPAUCAudioObjectDecoder_1__Z(piVar7);
+      if (-1 < (int)uVar24) {
+        piVar7[10] = 0x20;
+        goto switchD_82bbd968_caseD_20;
+      }
+      goto LAB_82bbecac;
+    case 0x12:
+      goto switchD_82bbd968_caseD_12;
+    case 0x1d:
+      goto switchD_82bbd968_caseD_1d;
+    case 0x1e:
+      *(undefined4 *)(iVar3 + 0x250) = 0;
+      if (2 < *(int *)(iVar3 + 0x3c)) {
+        uVar24 = _ibstrmGetBits_xWMA__YAHPAUCWMAInputBitStream_1_KPAK_Z(piVar7 + 0x38,1,&local_b0);
+        if ((int)uVar24 < 0) goto LAB_82bbecac;
+        if (local_b0 != 0) {
+          *(undefined4 *)(iVar3 + 0x250) = 1;
+        }
+      }
+      *(undefined2 *)((int)piVar7 + 0x96) = 0;
+      piVar7[10] = 0x1f;
+      goto switchD_82bbd968_caseD_1f;
+    case 0x1f:
+switchD_82bbd968_caseD_1f:
+      if ((*(int *)(iVar3 + 0x250) == 1) &&
+         (*(short *)((int)piVar7 + 0x96) < *(short *)(iVar3 + 0x244))) {
+        do {
+          lVar13 = 0;
+          iVar9 = *(short *)(*(short *)((int)piVar7 + 0x96) * 2 + *(int *)(iVar3 + 0x248)) * 0x6f0 +
+                  *(int *)(iVar3 + 0x140);
+          iVar18 = *(int *)(iVar9 + 0x24);
+          if (1 < (uint)(iVar18 + 3 >> 2)) {
+            do {
+              lVar13 = lVar13 + 1;
+            } while (1 < (uint)(iVar18 + 3 >> 2) >> ((uint)lVar13 & 0x3f));
+          }
+          uVar24 = _ibstrmGetBits_xWMA__YAHPAUCWMAInputBitStream_1_KPAK_Z
+                             (piVar7 + 0x38,lVar13 + 1,&local_b0);
+          if ((int)uVar24 < 0) goto LAB_82bbecac;
+          *(uint *)(iVar9 + 0x1e4) = local_b0;
+          sVar21 = *(short *)((int)piVar7 + 0x96);
+          *(short *)((int)piVar7 + 0x96) = sVar21 + 1;
+        } while ((short)(sVar21 + 1) < *(short *)(iVar3 + 0x244));
+      }
+      piVar7[10] = 4;
+switchD_82bbd968_caseD_4:
+      if (*(int *)(iVar3 + 0x3c) < 3) {
+        uVar24 = _prvDecodeQuantStepV2_xWMA__YAHPAUCAudioObjectDecoder_1__Z();
+      }
+      else {
+        uVar24 = _prvDecodeQuantStepV3_xWMA__YAHPAUCAudioObjectDecoder_1__Z(piVar7);
+      }
+      if ((int)uVar24 < 0) goto LAB_82bbecac;
+      _auUpdateMaxEsc_xWMA__YAXPAUCAudioObject_1_J_Z(iVar3,*(undefined4 *)(iVar3 + 0x128));
+      *(undefined2 *)((int)piVar7 + 0x96) = 0xffff;
+      if (0 < *(short *)(iVar3 + 0x244)) {
+        iVar9 = 0;
+        iVar18 = 0;
+        do {
+          iVar18 = *(short *)(iVar18 + *(int *)(iVar3 + 0x248)) * 0x6f0 + *(int *)(iVar3 + 0x140);
+          *(undefined1 *)(iVar18 + 0xb4) = 0;
+          dVar27 = (double)_qstCalcQuantStepModifier_xWMA__YAMJJ_Z(0,0);
+          sVar21 = (short)iVar9 + 1;
+          *(float *)(iVar18 + 0xc4) = (float)dVar27;
+          iVar9 = (int)sVar21;
+          iVar18 = iVar9 << 1;
+        } while (sVar21 < *(short *)(iVar3 + 0x244));
+      }
+      piVar7[0x21] = 0;
+      piVar7[10] = 5;
+switchD_82bbd968_caseD_5:
+      uVar24 = _prvDecodeQuantStepModifiers_xWMA__YAHPAUCAudioObjectDecoder_1__Z(piVar7);
+      if ((int)uVar24 < 0) goto LAB_82bbecac;
+      *(short *)(piVar7 + 0x26) = (short)*(undefined4 *)(iVar3 + 400);
+      *(undefined2 *)((int)piVar7 + 0x96) = 0;
+      piVar7[10] = 6;
+switchD_82bbd968_caseD_6:
+      if ((*(int *)(iVar3 + 0x28) == 1) &&
+         (uVar24 = _prvDecodeSubFrameHeaderNoiseSub_xWMA__YAHPAUCAudioObjectDecoder_1__Z(piVar7),
+         (int)uVar24 < 0)) goto LAB_82bbecac;
+      piVar7[10] = 8;
+switchD_82bbd968_caseD_8:
+      if (*(int *)(iVar3 + 0x3c) < 3) {
+        uVar24 = _ibstrmLookForBits_xWMA__YAHPAUCWMAInputBitStream_1_K_Z(piVar7 + 0x38,1);
+        if ((int)uVar24 < 0) goto LAB_82bbecac;
+        uVar23 = 1;
+        if ((*(int *)(iVar3 + 0xd8) != 0) && (1 < **(short **)(*(int *)(iVar3 + 0x140) + 0x1a8))) {
+          uVar24 = _ibstrmGetBits_xWMA__YAHPAUCWMAInputBitStream_1_KPAK_Z(piVar7 + 0x38,1,&local_b0)
+          ;
+          if ((int)uVar24 < 0) goto LAB_82bbecac;
+          uVar23 = local_b0;
+          if ((*(short *)(*(int *)(iVar3 + 0x140) + 0x72) == 0) && (local_b0 != 1)) {
+LAB_82bbeca4:
+            uVar24 = 0xffffffff80040002;
+            goto LAB_82bbecac;
+          }
+        }
+      }
+      if (0 < *(short *)(iVar3 + 0x244)) {
+        iVar9 = 0;
+        iVar18 = 0;
+        do {
+          iVar19 = piVar7[2];
+          iVar18 = (int)*(short *)(iVar18 + *(int *)(iVar3 + 0x248));
+          puVar26 = (undefined4 *)(iVar18 * 0x6f0 + *(int *)(iVar3 + 0x140));
+          if (*(int *)(iVar3 + 0x1cc) == 0) {
+            uVar8 = (ulonglong)*(short *)((int)puVar26 + 0x76);
+            if (*(int *)(iVar3 + 0x1c0) != 0) {
+              uVar8 = (ulonglong)
+                      (uint)((int)*(short *)((int)puVar26 + 0x76) <<
+                            (*(uint *)(iVar3 + 0x1c8) & 0x3f));
+            }
+          }
+          else {
+            uVar8 = (ulonglong)
+                    ((int)*(short *)((int)puVar26 + 0x76) >>
+                    ((int)(short)*(undefined4 *)(iVar3 + 0x1c8) & 0x3fU));
+          }
+          if (*(int *)(iVar3 + 0x1cc) == 0) {
+            uVar14 = (ulonglong)(uint)puVar26[9];
+            uVar10 = uVar14;
+            if (*(int *)(iVar3 + 0x1c0) != 0) {
+              uVar10 = (ulonglong)(uint)(puVar26[9] << (*(uint *)(iVar3 + 0x1c8) & 0x3f));
+            }
+          }
+          else {
+            uVar14 = (ulonglong)(uint)puVar26[9];
+            uVar10 = (longlong)((int)puVar26[9] >> (*(uint *)(iVar3 + 0x1c8) & 0x3f));
+          }
+          _Dst = (void *)((int)((uVar8 - uVar10 & 0xffffffff) << 2) + puVar26[0xe]);
+          *puVar26 = _Dst;
+          if (*(int *)(iVar3 + 0x1cc) == 0) {
+            if (*(int *)(iVar3 + 0x1c0) != 0) {
+              uVar14 = (ulonglong)(uint)((int)uVar14 << (*(uint *)(iVar3 + 0x1c8) & 0x3f));
+            }
+          }
+          else {
+            uVar14 = (ulonglong)((int)uVar14 >> (*(uint *)(iVar3 + 0x1c8) & 0x3f));
+          }
+          memset(_Dst,0,(size_t)((uVar14 & 0xffffffff) << 2));
+          *(undefined4 *)(iVar18 * 8 + iVar19 + 4) = 0;
+          sVar21 = (short)iVar9 + 1;
+          iVar9 = (int)sVar21;
+          iVar18 = iVar9 << 1;
+          **(undefined1 **)(puVar26[0x6a] + 0x10) = (char)uVar23;
+        } while (sVar21 < *(short *)(iVar3 + 0x244));
+      }
+      *(undefined2 *)((int)piVar7 + 0x96) = 0;
+      *(undefined2 *)(piVar7 + 0x26) = 0;
+      piVar7[10] = 9;
+switchD_82bbd968_caseD_9:
+      if ((*(int *)(iVar3 + 0x118) == 1) &&
+         (*(short *)((int)piVar7 + 0x96) < *(short *)(iVar3 + 0x244))) {
+        do {
+          iVar18 = (int)*(short *)(*(short *)((int)piVar7 + 0x96) * 2 + *(int *)(iVar3 + 0x248));
+          iVar9 = iVar18 * 0x6f0 + *(int *)(iVar3 + 0x140);
+          if ((2 < *(int *)(iVar3 + 0x3c)) && (*(int *)(iVar18 * 8 + piVar7[2] + 4) == 0)) {
+            uVar24 = _prvDecodeMaskHeaderV3_Channel_xWMA__YAHPAUCAudioObjectDecoder_1_J_Z(piVar7);
+          }
+          if ((int)uVar24 < 0) goto LAB_82bbecac;
+          uVar23 = (uint)**(byte **)(*(int *)(iVar9 + 0x1a8) + 0x10);
+          if ((*(int *)(iVar9 + 0x28) == 0) && (*(int *)(iVar3 + 0x3c) < 3)) {
+            if (uVar23 == 1) {
+              memset(*(void **)(iVar9 + 4),0,*(int *)(iVar3 + 0x130) << 2);
+              *(undefined4 *)(iVar9 + 0x40) = 0;
+            }
+          }
+          else {
+            iVar18 = *(int *)(iVar3 + 0x3c);
+            piVar16 = *(int **)(iVar9 + 4);
+            uVar25 = 0xffffffff821f3a00;
+            if (2 < iVar18) {
+              uVar25 = 0xffffffff8220ac30;
+            }
+            if (uVar23 == 1) {
+              if ((iVar18 < 3) || (*(int *)(iVar9 + 0x1bc) != 1)) {
+                if (iVar18 == 1) {
+                  uVar24 = _ibstrmGetBits_xWMA__YAHPAUCWMAInputBitStream_1_KPAK_Z
+                                     (piVar7 + 0x38,5,&local_b0);
+                  if ((int)uVar24 < 0) goto LAB_82bbecac;
+                  *piVar16 = local_b0 + 10;
+                  *(short *)(piVar7 + 0x26) = *(short *)(piVar7 + 0x26) + 1;
+                }
+                if ((int)*(short *)(piVar7 + 0x26) < *(int *)(iVar3 + 0x130)) {
+                  do {
+                    uVar24 = _huffDecGet_xWMA__YAHPBGPAUCWMAInputBitStream_1_PAK22_Z
+                                       (uVar25,piVar7 + 0x38,&local_b0,&local_ac,0);
+                    if (((int)uVar24 < 0) ||
+                       (uVar24 = _ibstrmFlushBits_xWMA__YAHPAUCWMAInputBitStream_1_K_Z
+                                           (piVar7 + 0x38,local_b0), (int)uVar24 < 0))
+                    goto LAB_82bbecac;
+                    local_ac = local_ac + -0x3c;
+                    if ((*(int *)(iVar3 + 0x3c) < 3) || (*(short *)(piVar7 + 0x26) != 0)) {
+                      iVar18 = (int)*(short *)(piVar7 + 0x26);
+                      if (*(short *)(piVar7 + 0x26) == 0) {
+                        iVar19 = 0x24;
+                      }
+                      else {
+                        iVar19 = piVar16[iVar18 + -1];
+                      }
+                    }
+                    else {
+                      iVar19 = 0x2d / *(int *)(iVar9 + 0x1b4);
+                      iVar18 = 0;
+                    }
+                    piVar16[iVar18] = iVar19 + local_ac;
+                    sVar21 = *(short *)(piVar7 + 0x26);
+                    *(short *)(piVar7 + 0x26) = sVar21 + 1;
+                  } while ((int)(short)(sVar21 + 1) < *(int *)(iVar3 + 0x130));
+                }
+              }
+              else {
+                uVar24 = _prvDecodeMaskRunLevel_xWMA__YAHPAUCAudioObjectDecoder_1_PAUPerChannelInfo_1_J_Z
+                                   (piVar7,iVar9,*(undefined4 *)(iVar3 + 0x130));
+                if ((int)uVar24 < 0) goto LAB_82bbecac;
+              }
+              *(int *)(iVar3 + 0xe0) =
+                   (int)*(short *)(*(short *)(iVar9 + 0x72) * 2 +
+                                  *(int *)(*(int *)(iVar9 + 0x1a8) + 8));
+              *(undefined2 *)(piVar7 + 0x26) = 0;
+            }
+            else if (uVar23 == 0) goto LAB_82bbec08;
+            iVar18 = *piVar16;
+            if (1 < *(int *)(iVar3 + 0x130)) {
+              iVar20 = 1;
+              iVar19 = 4;
+              do {
+                if (iVar18 < *(int *)(iVar19 + (int)piVar16)) {
+                  iVar18 = *(int *)(iVar19 + (int)piVar16);
+                }
+                sVar21 = (short)iVar20 + 1;
+                iVar20 = (int)sVar21;
+                iVar19 = iVar20 << 2;
+              } while ((int)sVar21 < *(int *)(iVar3 + 0x130));
+            }
+            *(int *)(iVar9 + 0x40) = iVar18;
+            *(undefined4 *)(iVar9 + 0x1bc) = 1;
+          }
+LAB_82bbec08:
+          if ((2 < *(int *)(iVar3 + 0x3c)) && (uVar23 == 1)) {
+            *(int *)(iVar9 + 0x1ac) = (int)*(short *)(iVar9 + 0x76);
+            *(undefined4 *)(iVar9 + 0x1b0) = *(undefined4 *)(iVar3 + 0x130);
+          }
+          sVar21 = *(short *)((int)piVar7 + 0x96);
+          *(short *)((int)piVar7 + 0x96) = sVar21 + 1;
+        } while ((short)(sVar21 + 1) < *(short *)(iVar3 + 0x244));
+      }
+      iVar18 = 10;
+      goto LAB_82bbec64;
+    case 0x20:
+switchD_82bbd968_caseD_20:
+      bVar6 = true;
+      uVar24 = _ibstrmLookForBits_xWMA__YAHPAUCWMAInputBitStream_1_K_Z
+                         (piVar7 + 0x38,*(undefined2 *)(iVar3 + 0x244));
+      if (-1 < (int)uVar24) {
+        if (0 < *(short *)(iVar3 + 0x244)) {
+          iVar9 = 0;
+          iVar18 = 0;
+          bVar6 = true;
+          do {
+            iVar18 = *(short *)(iVar18 + *(int *)(iVar3 + 0x248)) * 0x6f0 + *(int *)(iVar3 + 0x140);
+            uVar24 = _ibstrmGetBits_xWMA__YAHPAUCWMAInputBitStream_1_KPAK_Z
+                               (piVar7 + 0x38,1,&local_b0);
+            if ((int)uVar24 < 0) goto LAB_82bbecac;
+            *(uint *)(iVar18 + 0x28) = local_b0;
+            bVar6 = (bool)(local_b0 == 0 & bVar6);
+            uVar24 = _prvPrepareResampledMaskV3_Channel_xWMA__YAHPAUCAudioObject_1_PAUPerChannelInfo_1__Z
+                               (iVar3,iVar18);
+            if ((int)uVar24 < 0) goto LAB_82bbecac;
+            sVar21 = (short)iVar9 + 1;
+            iVar9 = (int)sVar21;
+            iVar18 = iVar9 << 1;
+          } while (sVar21 < *(short *)(iVar3 + 0x244));
+        }
+        *(int *)(iVar3 + 0x128) = (int)((uint)*(ushort *)(iVar3 + 0x6e) * 0x5a) >> 4;
+        piVar7[0x22] = 0x7fffffff;
+        if (bVar6) {
+LAB_82bbec90:
+          piVar7[10] = 10;
+          __restgprlr_14(uVar24);
+          return;
+        }
+        iVar18 = 0x1e;
+        goto LAB_82bbec64;
+      }
+      goto LAB_82bbecac;
+    case 0x21:
+      goto switchD_82bbd968_caseD_21;
+    case 0x24:
+    case 0x27:
+      goto switchD_82bbd968_caseD_24;
+    case 0x25:
+      goto switchD_82bbd968_caseD_25;
+    case 0x26:
+      goto switchD_82bbd968_caseD_26;
+    case 0x28:
+      uVar24 = _ibstrmGetBits_xWMA__YAHPAUCWMAInputBitStream_1_KPAK_Z(piVar7 + 0x38,1,&local_b0);
+      if (-1 < (int)uVar24) {
+        *(uint *)(iVar3 + 0x8c) = local_b0;
+        if (local_b0 != 1) {
+          piVar7[10] = 0x24;
+          break;
+        }
+        goto LAB_82bbeca4;
+      }
+      goto LAB_82bbecac;
+    case 0x29:
+      piVar7[10] = 0x2a;
+    case 0x2a:
+      piVar7[10] = 0x27;
+switchD_82bbd968_caseD_24:
+      uVar24 = _ibstrmGetBits_xWMA__YAHPAUCWMAInputBitStream_1_KPAK_Z(piVar7 + 0x38,1,&local_b0);
+      if (-1 < (int)uVar24) {
+        *(uint *)(iVar3 + 0xcc) = local_b0;
+        piVar7[10] = 0x30;
+switchD_82bbd968_caseD_30:
+        uVar24 = _ibstrmLookForBits_xWMA__YAHPAUCWMAInputBitStream_1_K_Z
+                           (piVar7 + 0x38,*(undefined2 *)(iVar3 + 0x22));
+        if (-1 < (int)uVar24) {
+          if (0 < *(short *)(iVar3 + 0x244)) {
+            iVar9 = 0;
+            iVar18 = 0;
+            do {
+              iVar18 = *(short *)(iVar18 + *(int *)(iVar3 + 0x248)) * 0x6f0 +
+                       *(int *)(iVar3 + 0x140);
+              uVar24 = _ibstrmGetBits_xWMA__YAHPAUCWMAInputBitStream_1_KPAK_Z
+                                 (piVar7 + 0x38,1,&local_b0);
+              if ((int)uVar24 < 0) goto LAB_82bbecac;
+              *(uint *)(iVar18 + 0x28) = local_b0;
+              uVar24 = _prvPrepareResampledMaskV3_Channel_xWMA__YAHPAUCAudioObject_1_PAUPerChannelInfo_1__Z
+                                 (iVar3,iVar18);
+              if ((int)uVar24 < 0) goto LAB_82bbecac;
+              sVar21 = (short)iVar9 + 1;
+              iVar9 = (int)sVar21;
+              iVar18 = iVar9 << 1;
+            } while (sVar21 < *(short *)(iVar3 + 0x244));
+          }
+          *(undefined4 *)(iVar3 + 0x28) = 0;
+          piVar7[10] = 0x12;
+switchD_82bbd968_caseD_12:
+          piVar7[10] = 0x26;
+switchD_82bbd968_caseD_26:
+          if (*(int *)(iVar3 + 0x78) == 1) {
+            uVar24 = _ibstrmGetBits_xWMA__YAHPAUCWMAInputBitStream_1_KPAK_Z
+                               (piVar7 + 0x38,1,&local_b0);
+            if ((int)uVar24 < 0) goto LAB_82bbecac;
+            *(uint *)(iVar3 + 0xa4) = local_b0;
+          }
+          piVar7[10] = 0x25;
+switchD_82bbd968_caseD_25:
+          if (*(int *)(iVar3 + 0x78) == 1) {
+            if (*(int *)(iVar3 + 0xa4) == 1) {
+              uVar24 = _ibstrmGetBits_xWMA__YAHPAUCWMAInputBitStream_1_KPAK_Z
+                                 (piVar7 + 0x38,5,&local_b0);
+              if ((int)uVar24 < 0) goto LAB_82bbecac;
+              *(short *)(iVar3 + 0xa8) = (short)local_b0 + 1;
+            }
+LAB_82bbe2e8:
+            piVar7[10] = 0x2c;
+switchD_82bbd968_caseD_2c:
+            if ((*(int *)(iVar3 + 0x78) == 1) && (*(int *)(iVar3 + 0xa4) == 1)) {
+              uVar24 = _ibstrmGetBits_xWMA__YAHPAUCWMAInputBitStream_1_KPAK_Z
+                                 (piVar7 + 0x38,4,&local_b0);
+              if ((int)uVar24 < 0) goto LAB_82bbecac;
+              sVar21 = (short)local_b0;
+              if ((0xc < sVar21) || (sVar21 < 0)) goto LAB_82bbeca4;
+              *(short *)(iVar3 + 0xaa) = sVar21;
+            }
+            piVar7[10] = 0x2e;
+switchD_82bbd968_caseD_2e:
+            if ((*(int *)(iVar3 + 0x78) == 1) && (*(int *)(iVar3 + 0xa4) == 1)) {
+              uVar24 = _ibstrmGetBits_xWMA__YAHPAUCWMAInputBitStream_1_KPAK_Z
+                                 (piVar7 + 0x38,3,&local_b0);
+              if ((int)uVar24 < 0) goto LAB_82bbecac;
+              iVar18 = (short)local_b0 + 1;
+              if ((iVar18 < 1) || (8 < iVar18)) goto LAB_82bbeca4;
+              *(short *)(iVar3 + 0xac) = (short)local_b0 + 1;
+            }
+            piVar7[10] = 0x2d;
+switchD_82bbd968_caseD_2d:
+            if ((*(int *)(iVar3 + 0xcc) != 1) && (*(int *)(iVar3 + 0xc0) == 1)) {
+              uVar24 = _ibstrmGetBits_xWMA__YAHPAUCWMAInputBitStream_1_KPAK_Z
+                                 (piVar7 + 0x38,8,&local_b0);
+              if ((int)uVar24 < 0) goto LAB_82bbecac;
+              *(short *)(iVar3 + 0xae) = (short)local_b0 + 1;
+            }
+            if (*(int *)(iVar3 + 0x8c) == 1) {
+              iVar18 = 3;
+              goto LAB_82bbec64;
+            }
+            piVar7[10] = 8;
+            break;
+          }
+          if ((*(int *)(iVar3 + 0xc0) != 1) || (*(int *)(iVar3 + 0xcc) == 1)) goto LAB_82bbe2e8;
+          uVar24 = _ibstrmGetBits_xWMA__YAHPAUCWMAInputBitStream_1_KPAK_Z(piVar7 + 0x38,6,&local_b0)
+          ;
+          if (-1 < (int)uVar24) {
+            if ((local_b0 < 0x40) && (-1 < (short)local_b0)) {
+              *(int *)(iVar3 + 0x278) = (int)(short)local_b0;
+              goto LAB_82bbe2e8;
+            }
+            goto LAB_82bbeca4;
+          }
+        }
+      }
+      goto LAB_82bbecac;
+    case 0x2c:
+      goto switchD_82bbd968_caseD_2c;
+    case 0x2d:
+      goto switchD_82bbd968_caseD_2d;
+    case 0x2e:
+      goto switchD_82bbd968_caseD_2e;
+    case 0x30:
+      goto switchD_82bbd968_caseD_30;
+    case 0x34:
+      piVar16 = piVar7 + 0x38;
+      uVar24 = _ibstrmLookForBits_xWMA__YAHPAUCWMAInputBitStream_1_K_Z
+                         (piVar16,(ulonglong)*(ushort *)(iVar3 + 0x22) + 1);
+      if ((int)uVar24 < 0) goto LAB_82bbecac;
+      if (*(short *)(iVar3 + 0x22) == 1) {
+        uVar24 = _ibstrmGetBits_xWMA__YAHPAUCWMAInputBitStream_1_KPAK_Z(piVar16,1,&local_b0);
+        if ((int)uVar24 < 0) goto LAB_82bbecac;
+        *(uint *)(*(int *)(iVar3 + 0x140) + 0x28) = local_b0;
+        iVar18 = *(int *)(iVar3 + 0x140);
+        *(undefined4 *)(iVar18 + 0x44) = 0;
+        uVar5 = (uint)LZCOUNT(*(undefined4 *)(iVar18 + 0x28));
+        *(undefined4 *)(iVar3 + 0x11c) = 0;
+      }
+      else {
+        uVar24 = _ibstrmGetBits_xWMA__YAHPAUCWMAInputBitStream_1_KPAK_Z(piVar16,1,&local_b0);
+        if ((int)uVar24 < 0) goto LAB_82bbecac;
+        *(uint *)(*(int *)(iVar3 + 0x140) + 0x44) = local_b0;
+        *(uint *)(*(int *)(iVar3 + 0x140) + 0x734) = local_b0;
+        *(uint *)(iVar3 + 0x11c) = local_b0;
+        uVar24 = _ibstrmGetBits_xWMA__YAHPAUCWMAInputBitStream_1_KPAK_Z(piVar16,1,&local_b0);
+        if ((int)uVar24 < 0) goto LAB_82bbecac;
+        *(uint *)(*(int *)(iVar3 + 0x140) + 0x28) = local_b0;
+        uVar24 = _ibstrmGetBits_xWMA__YAHPAUCWMAInputBitStream_1_KPAK_Z(piVar16,1,&local_b0);
+        if ((int)uVar24 < 0) goto LAB_82bbecac;
+        *(uint *)(*(int *)(iVar3 + 0x140) + 0x718) = local_b0;
+        iVar18 = *(int *)(iVar3 + 0x140);
+        uVar5 = (uint)LZCOUNT(*(undefined4 *)(iVar18 + 0x718)) &
+                (uint)LZCOUNT(*(undefined4 *)(iVar18 + 0x28));
+        _prvSetDecTable_xWMA__YAXPAUCAudioObjectDecoder_1_PAUPerChannelInfo_1_F_Z
+                  (piVar7,iVar18 + 0x6f0,*(int *)(iVar18 + 0x44) == 1);
+      }
+      *(undefined4 *)(iVar3 + 0x128) = 1;
+      if (uVar5 >> 5 != 0) goto LAB_82bbec90;
+      iVar18 = 4;
+LAB_82bbec64:
+      piVar7[10] = iVar18;
+    }
+    if (piVar7[10] == 10) {
+      __restgprlr_14(uVar24);
+      return;
+    }
+  } while( true );
 }
 

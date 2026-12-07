@@ -10,46 +10,36 @@ void _GetPartyMemberCount__YAHXZ(void)
 }
 
 
-// 8266E528  GetPartyMemberCountEvenIfInactive  (line unknown)
+// 8266E528  ?GetPartyMemberCountEvenIfInactive@@YAHXZ  (line unknown)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* int __cdecl GetPartyMemberCountEvenIfInactive(void) */
-
-int GetPartyMemberCountEvenIfInactive(void)
+void _GetPartyMemberCountEvenIfInactive__YAHXZ(void)
 
 {
-  int iVar1;
-  
-  iVar1 = _Party_CountMembersEvenIfInactive__YAHPBUPartyData_s___Z(0xffffffff83134dc8);
-  return iVar1;
+  _Party_CountMembersEvenIfInactive__YAHPBUPartyData_s___Z(0xffffffff83134dc8);
+  return;
 }
 
 
-// 8266E538  GetPartyMemberRankXP  (line unknown)
+// 8266E538  ?GetPartyMemberRankXP@@YAHW4ControllerIndex_t@@W4ClientNum_t@@@Z  (line unknown)
 
-/* int __cdecl GetPartyMemberRankXP(enum ControllerIndex_t,enum ClientNum_t) */
-
-int GetPartyMemberRankXP(ControllerIndex_t param_1,ClientNum_t param_2)
+void _GetPartyMemberRankXP__YAHW4ControllerIndex_t__W4ClientNum_t___Z
+               (undefined8 param_1,undefined8 param_2)
 
 {
-  int iVar1;
-  
-  iVar1 = _PartyUI_MemberRankXP__YAHPAUPartyData_s__W4ControllerIndex_t__W4ClientNum_t___Z
-                    (0xffffffff83134dc8,param_1,param_2);
-  return iVar1;
+  _PartyUI_MemberRankXP__YAHPAUPartyData_s__W4ControllerIndex_t__W4ClientNum_t___Z
+            (0xffffffff83134dc8,param_1,param_2);
+  return;
 }
 
 
-// 8266E550  GetPartyMemberPrestige  (line unknown)
+// 8266E550  ?GetPartyMemberPrestige@@YAHW4ControllerIndex_t@@W4ClientNum_t@@@Z  (line unknown)
 
-/* int __cdecl GetPartyMemberPrestige(enum ControllerIndex_t,enum ClientNum_t) */
-
-int GetPartyMemberPrestige(ControllerIndex_t param_1,ClientNum_t param_2)
+void _GetPartyMemberPrestige__YAHW4ControllerIndex_t__W4ClientNum_t___Z
+               (undefined8 param_1,undefined8 param_2)
 
 {
-  int iVar1;
-  
-  iVar1 = PartyUI_MemberPrestige(&g_partyData,param_1,param_2);
-  return iVar1;
+  _PartyUI_MemberPrestige__YAHPAUPartyData_s__W4ControllerIndex_t__W4ClientNum_t___Z
+            (0xffffffff83134dc8,param_1,param_2);
+  return;
 }
 

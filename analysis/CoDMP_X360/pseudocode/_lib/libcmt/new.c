@@ -14,11 +14,34 @@ ulonglong _what_exception_std__UBAPBDXZ(int param_1)
 
 // 82D06B28  ?_Copy_str@exception@std@@AAAXPBD@Z  (line unknown)
 
-void __Copy_str_exception_std__AAAXPBD_Z(void)
+void __Copy_str_exception_std__AAAXPBD_Z(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  size_t _Size;
+  int iVar1;
+  char *pcVar2;
+  int iVar3;
+  ulonglong uVar4;
+  
+  iVar1 = __savegprlr_29();
+  uVar4 = param_2;
+  iVar3 = iVar1;
+  if ((param_2 & 0xffffffff) != 0) {
+    do {
+      pcVar2 = (char *)uVar4;
+      uVar4 = uVar4 + 1;
+    } while (*pcVar2 != '\0');
+    _Size = (int)uVar4 - (int)(char *)param_2;
+    pcVar2 = malloc(_Size);
+    *(char **)(iVar1 + 4) = pcVar2;
+    iVar3 = 0;
+    if (pcVar2 != (char *)0x0) {
+      iVar3 = strcpy_s(pcVar2,_Size,(char *)param_2);
+      *(undefined1 *)(iVar1 + 8) = 1;
+    }
+  }
+  __restgprlr_29(iVar3);
+  return;
 }
 
 

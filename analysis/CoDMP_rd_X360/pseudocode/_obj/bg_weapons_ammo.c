@@ -240,12 +240,77 @@ void _BG_SetupWeaponAttachmentsAmmoIndexes__YAXTWeapon__PAUWeaponDef__PAUWeaponV
 
 
 // 82E25268  ?BG_SetupWeaponDefSharedAmmoIndexes@@YAXTWeapon@@PAUWeaponDef@@@Z  (line unknown)
+// global DAT_8547c508 8547c508 HighGlobal uint (4)
 
-void _BG_SetupWeaponDefSharedAmmoIndexes__YAXTWeapon__PAUWeaponDef___Z(void)
+void _BG_SetupWeaponDefSharedAmmoIndexes__YAXTWeapon__PAUWeaponDef___Z
+               (undefined8 param_1,int param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined4 uVar1;
+  undefined4 uVar2;
+  undefined8 in_r0;
+  uint uVar5;
+  char cVar7;
+  undefined8 uVar3;
+  int iVar6;
+  undefined8 uVar4;
+  undefined1 auStack_840 [1024];
+  uint local_440;
+  undefined1 auStack_430 [1024];
+  uint local_30;
+  int local_2c;
+  
+  uVar5 = __savegprlr_29();
+  if ((param_2 == 0) &&
+     (cVar7 = Assert_MyHandler(0xffffffff82182154,0xc0,0,0xffffffff82006f78,0xffffffff8200143a),
+     cVar7 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  *(undefined4 *)(param_2 + 0x3d8) = 0xffffffff;
+  if (**(char **)(param_2 + 0x3d4) != '\0') {
+    uVar1 = *(undefined4 *)(param_2 + 0x3d4);
+    uVar3 = _BG_GetWeaponName__YAPADTWeapon__PADI_Z(uVar5,auStack_430,0x400);
+    _Com_DPrintf__YAXHPBDZZ(0x1b,0xffffffff82182218,uVar3,uVar1);
+    for (local_440 = 0; local_440 < DAT_8547c508; local_440 = local_440 + 1) {
+      iVar6 = _I_stricmp__YAHPBD0_Z
+                        (*(undefined4 *)((&DAT_8547b908)[local_440] + 0x3d4),
+                         *(undefined4 *)(param_2 + 0x3d4));
+      if (iVar6 == 0) {
+        *(uint *)(param_2 + 0x3d8) = local_440;
+        if ((*(int *)((&DAT_8547b908)[local_440] + 0x3dc) != *(int *)(param_2 + 0x3dc)) &&
+           (local_440 != 0)) {
+          for (local_30 = 1; (local_30 & 0xff) < (uVar5 & 0xff);
+              local_30 = local_30 & 0xffffff00 | (local_30 & 0xff) + 1 & 0xff) {
+            local_2c = _BG_GetWeaponDef__YAPBUWeaponDef__TWeapon___Z(local_30);
+            iVar6 = _I_stricmp__YAHPBD0_Z
+                              (*(undefined4 *)((&DAT_8547b908)[local_440] + 0x3d4),
+                               *(undefined4 *)(local_2c + 0x3d4));
+            if ((iVar6 == 0) &&
+               (*(int *)(local_2c + 0x3dc) == *(int *)((&DAT_8547b908)[local_440] + 0x3dc))) {
+              uVar1 = *(undefined4 *)(local_2c + 0x3dc);
+              uVar3 = _BG_GetWeaponName__YAPADTWeapon__PADI_Z(local_30,auStack_840,0x400);
+              uVar2 = *(undefined4 *)(param_2 + 0x3dc);
+              uVar4 = _BG_GetWeaponName__YAPADTWeapon__PADI_Z(uVar5,auStack_430,0x400);
+              _Com_Error__YAXW4errorParm_t__PBDZZ
+                        (1,0xffffffff821821b0,*(undefined4 *)(param_2 + 0x3d4),uVar4,uVar2,uVar3,
+                         uVar1);
+            }
+          }
+          cVar7 = Assert_MyHandler(0xffffffff82182154,0xe7,0,0xffffffff8200143a,0xffffffff820145cc);
+          if (cVar7 == '\0') {
+            trapWord(0x1f,in_r0,0x16);
+          }
+        }
+        goto LAB_82e25534;
+      }
+    }
+    (&DAT_8547b908)[local_440] = param_2;
+    *(uint *)(param_2 + 0x3d8) = local_440;
+    DAT_8547c508 = DAT_8547c508 + 1;
+  }
+LAB_82e25534:
+  __restgprlr_29();
+  return;
 }
 
 

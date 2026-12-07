@@ -4,6 +4,11 @@
   82B0A4B8  4E800020             blr
 
 ; 82B0A4C0  ?ClearData@Voxel@ST@@QAAXXZ  (line unknown)
+  82B0A4C0  1BE00774             vspltisw128 vr63,0x0
+  82B0A4C4  39600008             li r11,0x8
+  82B0A4C8  13E019C7             stvx128 vr63,0,r3
+  82B0A4CC  B163000E             sth r11,0xe(r3)
+  82B0A4D0  4E800020             blr
 
 ; 82B0A4D8  ?ClosestForegroundVoxel@ST@@YAPAVVoxel@1@PBU__vector4@@PAV21@IMII@Z  (line unknown)
   82B0A4D8  3D408201             lis r10,-0x7dff
@@ -15,9 +20,17 @@ LAB_82b0a4e4:
   82B0A4EC  7D494038             and r9,r10,r8
   82B0A4F0  7F093840             cmplw cr6,r9,r7
   82B0A4F4  409A0030             bne cr6,0x82b0a524
-  82B0A4F8  13E020C7             vcmpequd v31,v0,v4
+  82B0A4F8  13E020C7             lvx128 vr63,0,r4
   82B0A4FC  3941FFF0             subi r10,r1,0x10
-  82B0A500  13C018C7             vcmpequd v30,v0,v3
+  82B0A500  13C018C7             lvx128 vr62,0,r3
+  82B0A504  17BEF875             vsubfp128 vr61,vr62,vr63
+  82B0A508  179DE9B5             vmsum3fp128 vr60,vr61,vr61
+  82B0A50C  138051C7             stvx128 vr60,0,r10
+  82B0A510  C1A1FFF0             lfs f13,-0x10(r1)
+  82B0A514  FF0D0000             fcmpu cr6,f13,f0
+  82B0A518  4098000C             bge cr6,0x82b0a524
+  82B0A51C  7C8B2378             or r11,r4,r4
+  82B0A520  FC006890             fmr f0,f13
 LAB_82b0a524:
   82B0A524  34A5FFFF             subic. r5,r5,0x1
   82B0A528  38840010             addi r4,r4,0x10
@@ -40,9 +53,17 @@ LAB_82b0a554:
   82B0A564  A144000C             lhz r10,0xc(r4)
   82B0A568  7F0A4840             cmplw cr6,r10,r9
   82B0A56C  419A0030             beq cr6,0x82b0a59c
-  82B0A570  13E020C7             vcmpequd v31,v0,v4
+  82B0A570  13E020C7             lvx128 vr63,0,r4
   82B0A574  3941FFF0             subi r10,r1,0x10
-  82B0A578  13C018C7             vcmpequd v30,v0,v3
+  82B0A578  13C018C7             lvx128 vr62,0,r3
+  82B0A57C  17BEF875             vsubfp128 vr61,vr62,vr63
+  82B0A580  179DE9B5             vmsum3fp128 vr60,vr61,vr61
+  82B0A584  138051C7             stvx128 vr60,0,r10
+  82B0A588  C1A1FFF0             lfs f13,-0x10(r1)
+  82B0A58C  FF0D0000             fcmpu cr6,f13,f0
+  82B0A590  4098000C             bge cr6,0x82b0a59c
+  82B0A594  7C8B2378             or r11,r4,r4
+  82B0A598  FC006890             fmr f0,f13
 LAB_82b0a59c:
   82B0A59C  34A5FFFF             subic. r5,r5,0x1
   82B0A5A0  38840010             addi r4,r4,0x10
@@ -61,9 +82,17 @@ LAB_82b0a5cc:
   82B0A5CC  A144000C             lhz r10,0xc(r4)
   82B0A5D0  7F0A3840             cmplw cr6,r10,r7
   82B0A5D4  409A0030             bne cr6,0x82b0a604
-  82B0A5D8  13E020C7             vcmpequd v31,v0,v4
+  82B0A5D8  13E020C7             lvx128 vr63,0,r4
   82B0A5DC  3941FFF0             subi r10,r1,0x10
-  82B0A5E0  13C018C7             vcmpequd v30,v0,v3
+  82B0A5E0  13C018C7             lvx128 vr62,0,r3
+  82B0A5E4  17BEF875             vsubfp128 vr61,vr62,vr63
+  82B0A5E8  179DE9B5             vmsum3fp128 vr60,vr61,vr61
+  82B0A5EC  138051C7             stvx128 vr60,0,r10
+  82B0A5F0  C1A1FFF0             lfs f13,-0x10(r1)
+  82B0A5F4  FF0D0000             fcmpu cr6,f13,f0
+  82B0A5F8  4098000C             bge cr6,0x82b0a604
+  82B0A5FC  7C8B2378             or r11,r4,r4
+  82B0A600  FC006890             fmr f0,f13
 LAB_82b0a604:
   82B0A604  34A5FFFF             subic. r5,r5,0x1
   82B0A608  38840010             addi r4,r4,0x10
@@ -86,9 +115,17 @@ LAB_82b0a634:
   82B0A644  A144000C             lhz r10,0xc(r4)
   82B0A648  7F0A4840             cmplw cr6,r10,r9
   82B0A64C  409A0030             bne cr6,0x82b0a67c
-  82B0A650  13E020C7             vcmpequd v31,v0,v4
+  82B0A650  13E020C7             lvx128 vr63,0,r4
   82B0A654  3941FFF0             subi r10,r1,0x10
-  82B0A658  13C018C7             vcmpequd v30,v0,v3
+  82B0A658  13C018C7             lvx128 vr62,0,r3
+  82B0A65C  17BEF875             vsubfp128 vr61,vr62,vr63
+  82B0A660  179DE9B5             vmsum3fp128 vr60,vr61,vr61
+  82B0A664  138051C7             stvx128 vr60,0,r10
+  82B0A668  C1A1FFF0             lfs f13,-0x10(r1)
+  82B0A66C  FF0D0000             fcmpu cr6,f13,f0
+  82B0A670  4098000C             bge cr6,0x82b0a67c
+  82B0A674  7C8B2378             or r11,r4,r4
+  82B0A678  FC006890             fmr f0,f13
 LAB_82b0a67c:
   82B0A67C  34A5FFFF             subic. r5,r5,0x1
   82B0A680  38840010             addi r4,r4,0x10
@@ -100,3 +137,8 @@ LAB_82b0a67c:
   82B0A698  4E800020             blr
 
 ; 82B0A6A0  ??0Voxel@ST@@QAA@XZ  (line unknown)
+  82B0A6A0  1BE00774             vspltisw128 vr63,0x0
+  82B0A6A4  39600008             li r11,0x8
+  82B0A6A8  13E019C7             stvx128 vr63,0,r3
+  82B0A6AC  B163000E             sth r11,0xe(r3)
+  82B0A6B0  4E800020             blr

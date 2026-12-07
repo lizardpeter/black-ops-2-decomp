@@ -2,10 +2,81 @@
 
 // 822A8A98  hmac_done  (line unknown)
 
-void hmac_done(void)
+void hmac_done(undefined8 param_1,ulonglong param_2,uint *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_21();
+  uint uVar1;
+  int iVar4;
+  FILE *pFVar5;
+  int iVar6;
+  ulonglong uVar2;
+  undefined8 uVar3;
+  uint uVar7;
+  int iVar8;
+  
+  iVar4 = __savegprlr_21();
+  if (iVar4 == 0) {
+    pFVar5 = __iob_func();
+    fprintf(pFVar5 + 2,"LTC_ARGCHK \'%s\' failure on line %d of file %s\n",0xffffffff8225b7c0,0x23,
+            0xffffffff8225b784);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    pFVar5 = __iob_func();
+    fprintf(pFVar5 + 2,"LTC_ARGCHK \'%s\' failure on line %d of file %s\n",0xffffffff8225ad5c,0x24,
+            0xffffffff8225b784);
+  }
+  iVar6 = *(int *)(iVar4 + 0x70);
+  if (((iVar6 < 0) || (0x1f < iVar6)) ||
+     (iVar8 = iVar6 * 0x68, (&hash_descriptor)[iVar6 * 0x1a] == 0)) {
+    __restgprlr_21(0xb);
+    return;
+  }
+  uVar1 = *(uint *)(&DAT_853b79c8 + iVar8);
+  iVar6 = tom_game_malloc(*(undefined4 *)(&DAT_853b79cc + iVar8));
+  uVar2 = tom_game_malloc(uVar1);
+  if (iVar6 == 0) {
+    if ((uVar2 & 0xffffffff) != 0) {
+      tom_game_free(uVar2);
+    }
+    __restgprlr_21(0xd);
+    return;
+  }
+  if ((uVar2 & 0xffffffff) == 0) {
+    tom_game_free(iVar6);
+    __restgprlr_21(0xd);
+    return;
+  }
+  uVar3 = (**(code **)(&DAT_853b7a1c + iVar8))(iVar4,uVar2);
+  if ((int)uVar3 == 0) {
+    uVar7 = 0;
+    if (*(int *)(&DAT_853b79cc + iVar8) != 0) {
+      do {
+        *(byte *)(uVar7 + iVar6) = *(byte *)(uVar7 + *(int *)(iVar4 + 0xe8)) ^ 0x5c;
+        uVar7 = uVar7 + 1;
+      } while (uVar7 < *(uint *)(&DAT_853b79cc + iVar8));
+    }
+    uVar3 = (**(code **)(&DAT_853b7a14 + iVar8))(iVar4);
+    if ((((int)uVar3 == 0) &&
+        (uVar3 = (**(code **)(&DAT_853b7a18 + iVar8))
+                           (iVar4,iVar6,*(undefined4 *)(&DAT_853b79cc + iVar8)), (int)uVar3 == 0))
+       && ((uVar3 = (**(code **)(&DAT_853b7a18 + iVar8))(iVar4,uVar2,uVar1), (int)uVar3 == 0 &&
+           (uVar3 = (**(code **)(&DAT_853b7a1c + iVar8))(iVar4,iVar6), (int)uVar3 == 0)))) {
+      uVar7 = 0;
+      if (uVar1 != 0) {
+        do {
+          if (*param_3 <= uVar7) break;
+          *(undefined1 *)(uVar7 + (int)param_2) = *(undefined1 *)(iVar6 + uVar7);
+          uVar7 = uVar7 + 1;
+        } while (uVar7 < uVar1);
+      }
+      *param_3 = uVar7;
+      uVar3 = 0;
+    }
+  }
+  tom_game_free(*(undefined4 *)(iVar4 + 0xe8));
+  tom_game_free(uVar2);
+  tom_game_free(iVar6);
+  __restgprlr_21(uVar3);
+  return;
 }
 

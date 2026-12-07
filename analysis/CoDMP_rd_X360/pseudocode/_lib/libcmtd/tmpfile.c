@@ -2,11 +2,111 @@
 
 // 83136EE8  _tmpnam_helper  (line unknown)
 
-void _tmpnam_helper(void)
+void _tmpnam_helper(undefined8 param_1,rsize_t param_2,int param_3,undefined4 param_4,
+                   undefined4 *param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  uint uVar1;
+  undefined8 in_r0;
+  uint *puVar2;
+  int iVar3;
+  int *piVar4;
+  errno_t eVar5;
+  _ptiddata p_Var6;
+  char *pcVar7;
+  size_t sVar8;
+  ulonglong uVar9;
+  char *pcStack00000014;
+  int local_40;
+  undefined4 local_38;
+  char *local_30;
+  
+  pcStack00000014 = (char *)__savegprlr_28();
+  local_40 = 0;
+  puVar2 = (uint *)_errno();
+  uVar1 = *puVar2;
+  uVar9 = (ulonglong)uVar1;
+  iVar3 = _mtinitlocknum(2);
+  if (iVar3 == 0) {
+    *param_5 = 0;
+    piVar4 = _errno();
+    local_40 = *piVar4;
+  }
+  else {
+    _lock(2);
+    if (param_3 == 0) {
+      local_30 = &DAT_856585bc;
+      local_38 = 0x10;
+    }
+    else {
+      local_30 = &DAT_856585e0;
+      uVar9 = 0x14;
+      local_38 = 0x14;
+    }
+    if (*local_30 != '\0') {
+      iVar3 = genfname(local_30,local_38,param_4,*local_30,local_30,uVar9);
+      goto joined_r0x83136fcc;
+    }
+    init_namebuf(param_3);
+    do {
+      eVar5 = _access_s(local_30,0);
+      if (eVar5 != 0) {
+        if (pcStack00000014 != (char *)0x0) {
+          if ((param_3 == 0) || (sVar8 = strlen(local_30), sVar8 < param_2)) {
+            eVar5 = strcpy_s(pcStack00000014,param_2,local_30);
+            _invoke_watson_if_error
+                      (eVar5,L"strcpy_s(s, sz, pfnam)",L"开琀洀瀀渀愀洀开栀攀氀瀀攀爀"
+                       ,L"e:\\bt\\278379\\core\\public\\xbox\\xdk\\df-src\\crt\\tmpfile.c",0xce,0);
+          }
+          else {
+            local_40 = 0x22;
+            if (param_2 != 0) {
+              *pcStack00000014 = '\0';
+            }
+          }
+          break;
+        }
+        if ((local_30 != &DAT_856585bc) &&
+           (iVar3 = _CrtDbgReportW(2,0xffffffff82265728,0xa4,0,0xffffffff82265798), iVar3 == 1)) {
+          trapWord(0x1f,in_r0,0x16);
+        }
+        p_Var6 = _getptd_noexit();
+        if (p_Var6 == (_ptiddata)0x0) {
+          local_40 = 0xc;
+          break;
+        }
+        if (p_Var6->_namebuf0 == (char *)0x0) {
+          pcVar7 = (char *)_malloc_dbg(0x10,2,0xffffffff822656ec,0xb6);
+          p_Var6->_namebuf0 = pcVar7;
+          if (pcVar7 == (char *)0x0) {
+            local_40 = 0xc;
+            break;
+          }
+        }
+        pcStack00000014 = p_Var6->_namebuf0;
+        eVar5 = strcpy_s(pcStack00000014,0x10,local_30);
+        _invoke_watson_if_error
+                  (eVar5,L"strcpy_s(s, (sizeof(\"D:\\\\\") + 12), pfnam)",
+                   L"开琀洀瀀渀愀洀开栀攀氀瀀攀爀",
+                   L"e:\\bt\\278379\\core\\public\\xbox\\xdk\\df-src\\crt\\tmpfile.c",0xb9,0);
+        break;
+      }
+      iVar3 = genfname(local_30,local_38,param_4);
+joined_r0x83136fcc:
+    } while (iVar3 == 0);
+    FUN_831371ec();
+    *param_5 = pcStack00000014;
+    if (local_40 == 0) {
+      puVar2 = (uint *)_errno();
+      *puVar2 = uVar1;
+    }
+    else {
+      piVar4 = _errno();
+      *piVar4 = local_40;
+    }
+  }
+  __restgprlr_28(local_40);
+  return;
 }
 
 
@@ -25,12 +125,118 @@ char * tmpnam(char *_Buffer)
 }
 
 
-// 83137460  genfname  (line unknown)
+// 83137258  init_namebuf  (line unknown)
 
-void genfname(void)
+void init_namebuf(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  uint uVar1;
+  errno_t eVar2;
+  DWORD _Val;
+  char *local_50;
+  rsize_t local_4c;
+  char *local_48;
+  
+  uVar1 = __savegprlr_27();
+  local_4c = 0;
+  if (uVar1 == 0) {
+    local_50 = &DAT_856585bc;
+    local_4c = 0x10;
+  }
+  else if (uVar1 == 1) {
+    local_50 = &DAT_856585cc;
+    local_4c = 0x14;
+  }
+  else if (uVar1 < 3) {
+    local_50 = &DAT_856585e0;
+    local_4c = 0x14;
+  }
+  eVar2 = strcpy_s(local_50,local_4c,"D:\\");
+  _invoke_watson_if_error
+            (eVar2,L"strcpy_s(p, size, \"D:\\\\\")",L"椀渀椀琀开渀愀洀攀戀甀昀",
+             L"e:\\bt\\278379\\core\\public\\xbox\\xdk\\df-src\\crt\\tmpfile.c",0x1f2,0);
+  local_48 = local_50 + 3;
+  if ((local_50[2] != '\\') && (local_50[2] != '/')) {
+    *local_48 = '\\';
+    local_48 = local_50 + 4;
+  }
+  if (uVar1 == 1) {
+    *local_48 = 't';
+  }
+  else {
+    *local_48 = 's';
+  }
+  local_48 = local_48 + 1;
+  _Val = GetCurrentThreadId();
+  eVar2 = _ultoa_s(_Val,local_48,local_4c - ((int)local_48 - (int)local_50),0x20);
+  _invoke_watson_if_error
+            (eVar2,L"_ultoa_s((unsigned long)GetCurrentThreadId(), q, size - (q - p), 32)",
+             L"椀渀椀琀开渀愀洀攀戀甀昀",
+             L"e:\\bt\\278379\\core\\public\\xbox\\xdk\\df-src\\crt\\tmpfile.c",0x207,0);
+  eVar2 = strcat_s(local_50,local_4c,".");
+  _invoke_watson_if_error
+            (eVar2,L"strcat_s(p, size, \".\")",L"椀渀椀琀开渀愀洀攀戀甀昀",
+             L"e:\\bt\\278379\\core\\public\\xbox\\xdk\\df-src\\crt\\tmpfile.c",0x208,0);
+  __restgprlr_27();
+  return;
+}
+
+
+// 83137460  genfname  (line unknown)
+
+void genfname(undefined8 param_1,uint param_2,uint param_3)
+
+{
+  undefined8 in_r0;
+  uchar *_Str;
+  uchar *puVar2;
+  int iVar3;
+  undefined8 uVar1;
+  errno_t eVar4;
+  char acStack_38 [8];
+  ulong local_30;
+  int local_2c;
+  int local_28;
+  
+  _Str = (uchar *)__savegprlr_29();
+  puVar2 = _mbsrchr(_Str,0x2e);
+  puVar2 = puVar2 + 1;
+  if ((puVar2 < _Str) || (param_2 <= (uint)((int)puVar2 - (int)_Str))) {
+    local_28 = 0;
+  }
+  else {
+    local_28 = 1;
+  }
+  local_2c = local_28;
+  if ((local_28 == 0) &&
+     (iVar3 = _CrtDbgReportW(2,0xffffffff82265728,0x229,0,0xffffffff822659b8), iVar3 == 1)) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if (local_2c == 0) {
+    _invalid_parameter(0xffffffff822659b8,0xffffffff822659a4,0xffffffff82265728,0x229,0);
+    uVar1 = 0xffffffffffffffff;
+  }
+  else {
+    local_30 = strtoul((char *)puVar2,(char **)0x0,0x20);
+    local_30 = local_30 + 1;
+    if (local_30 < param_3) {
+      eVar4 = _ultoa_s(local_30,acStack_38,8,0x20);
+      _invoke_watson_if_error
+                (eVar4,L"_ultoa_s(extnum, pext, (sizeof(pext) / sizeof(pext[0])), 32)",
+                 (wchar_t *)((int)L"genfname" + 1),
+                 L"e:\\bt\\278379\\core\\public\\xbox\\xdk\\df-src\\crt\\tmpfile.c",0x22f,0);
+      eVar4 = strcpy_s((char *)puVar2,param_2 - ((int)puVar2 - (int)_Str),acStack_38);
+      _invoke_watson_if_error
+                (eVar4,L"strcpy_s(p, fnameSize - (p - fname), pext)",
+                 (wchar_t *)((int)L"genfname" + 1),
+                 L"e:\\bt\\278379\\core\\public\\xbox\\xdk\\df-src\\crt\\tmpfile.c",0x230,0);
+      uVar1 = 0;
+    }
+    else {
+      uVar1 = 0xffffffffffffffff;
+    }
+  }
+  __restgprlr_29(uVar1);
+  return;
 }
 

@@ -3,3 +3,52 @@
 ; 82D0C630  memcpy_s  (line unknown)
   82D0C630  7D8802A6             mfspr r12,LR
   82D0C634  4BFF4409             bl 0x82d00a3c
+  82D0C638  9421FF90             stwu r1,-0x70(r1)
+  82D0C63C  7C9E2378             or r30,r4,r4
+  82D0C640  7CBD2B78             or r29,r5,r5
+  82D0C644  7CDF3378             or r31,r6,r6
+  82D0C648  2B060000             cmplwi cr6,r6,0x0
+  82D0C64C  409A000C             bne cr6,0x82d0c658
+LAB_82d0c650:
+  82D0C650  38600000             li r3,0x0
+  82D0C654  48000020             b 0x82d0c674
+LAB_82d0c658:
+  82D0C658  2B030000             cmplwi cr6,r3,0x0
+  82D0C65C  409A0020             bne cr6,0x82d0c67c
+  82D0C660  4BFFE019             bl 0x82d0a678
+  82D0C664  39600016             li r11,0x16
+  82D0C668  91630000             stw r11,0x0(r3)
+  82D0C66C  48002835             bl 0x82d0eea0
+LAB_82d0c670:
+  82D0C670  38600016             li r3,0x16
+LAB_82d0c674:
+  82D0C674  38210070             addi r1,r1,0x70
+  82D0C678  4BFF4414             b 0x82d00a8c
+LAB_82d0c67c:
+  82D0C67C  2B1D0000             cmplwi cr6,r29,0x0
+  82D0C680  419A001C             beq cr6,0x82d0c69c
+  82D0C684  7F1EF840             cmplw cr6,r30,r31
+  82D0C688  41980014             blt cr6,0x82d0c69c
+  82D0C68C  7FE5FB78             or r5,r31,r31
+  82D0C690  7FA4EB78             or r4,r29,r29
+  82D0C694  4BFF473D             bl 0x82d00dd0
+  82D0C698  4BFFFFB8             b 0x82d0c650
+LAB_82d0c69c:
+  82D0C69C  7FC5F378             or r5,r30,r30
+  82D0C6A0  38800000             li r4,0x0
+  82D0C6A4  4BFF4EDD             bl 0x82d01580
+  82D0C6A8  2B1D0000             cmplwi cr6,r29,0x0
+  82D0C6AC  409A001C             bne cr6,0x82d0c6c8
+  82D0C6B0  4BFFDFC9             bl 0x82d0a678
+  82D0C6B4  3BE00016             li r31,0x16
+LAB_82d0c6b8:
+  82D0C6B8  93E30000             stw r31,0x0(r3)
+  82D0C6BC  480027E5             bl 0x82d0eea0
+  82D0C6C0  7FE3FB78             or r3,r31,r31
+  82D0C6C4  4BFFFFB0             b 0x82d0c674
+LAB_82d0c6c8:
+  82D0C6C8  7F1EF840             cmplw cr6,r30,r31
+  82D0C6CC  4098FFA4             bge cr6,0x82d0c670
+  82D0C6D0  4BFFDFA9             bl 0x82d0a678
+  82D0C6D4  3BE00022             li r31,0x22
+  82D0C6D8  4BFFFFE0             b 0x82d0c6b8

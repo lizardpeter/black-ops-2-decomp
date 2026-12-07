@@ -23,46 +23,211 @@ void _Vec4Normalize__YAMAATvec4_t___Z(float *param_1)
 }
 
 
-// 82465B58  MSG_ReadQuat  (line unknown)
+// 82465B58  ?MSG_ReadQuat@@YAXAAUmsg_t@@AATvec4_t@@@Z  (line unknown)
 
-/* void __cdecl MSG_ReadQuat(struct msg_t &,union vec4_t &) */
-
-void MSG_ReadQuat(msg_t *param_1,vec4_t *param_2)
+void _MSG_ReadQuat__YAXAAUmsg_t__AATvec4_t___Z(undefined8 param_1,float *param_2)
 
 {
   int iVar1;
   double dVar2;
   
-  iVar1 = _MSG_ReadByte__YAHPAUmsg_t___Z(param_1);
+  iVar1 = _MSG_ReadByte__YAHPAUmsg_t___Z();
   dVar2 = 0.0078125;
-  *(float *)param_2 = (float)((double)(longlong)(iVar1 + -0x80) * 0.0078125);
+  *param_2 = (float)((double)(longlong)(iVar1 + -0x80) * 0.0078125);
   iVar1 = _MSG_ReadByte__YAHPAUmsg_t___Z(param_1);
-  *(float *)(param_2 + 4) = (float)((double)(longlong)(iVar1 + -0x80) * dVar2);
+  param_2[1] = (float)((double)(longlong)(iVar1 + -0x80) * dVar2);
   iVar1 = _MSG_ReadByte__YAHPAUmsg_t___Z(param_1);
-  *(float *)(param_2 + 8) = (float)((double)(longlong)(iVar1 + -0x80) * dVar2);
+  param_2[2] = (float)((double)(longlong)(iVar1 + -0x80) * dVar2);
   iVar1 = _MSG_ReadByte__YAHPAUmsg_t___Z(param_1);
-  *(float *)(param_2 + 0xc) = (float)((double)(longlong)(iVar1 + -0x80) * dVar2);
+  param_2[3] = (float)((double)(longlong)(iVar1 + -0x80) * dVar2);
   _Vec4Normalize__YAMAATvec4_t___Z(param_2);
   return;
 }
 
 
 // 82465C40  ?DynEnt_WriteGameState@@YAXAAUmsg_t@@@Z  (line unknown)
+// global DAT_83c62bfc 83c62bfc HighGlobal ushort (2)
 
 void _DynEnt_WriteGameState__YAXAAUmsg_t___Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_14();
+  uint uVar1;
+  uint uVar2;
+  int *piVar3;
+  int iVar4;
+  int iVar5;
+  undefined8 in_r0;
+  int iVar7;
+  ulonglong uVar6;
+  char cVar11;
+  undefined2 uVar10;
+  float *pfVar8;
+  int iVar9;
+  ulonglong uVar12;
+  ulonglong uVar13;
+  undefined8 uVar14;
+  double dVar15;
+  undefined4 local_c8;
+  undefined4 local_c4;
+  undefined4 local_c0;
+  undefined4 local_b8;
+  undefined4 local_b4;
+  undefined4 local_b0;
+  
+  iVar7 = __savegprlr_14();
+  uVar1 = *(uint *)(iVar7 + 0x14);
+  dVar15 = -128.0;
+  uVar14 = 0x3f847ae140000000;
+  uVar12 = 0;
+  do {
+    uVar6 = _DynEnt_GetEntityCount__YAGW4DynEntityCollType___Z(uVar12);
+    if ((uVar12 & 0xffffffff) == 0) {
+      uVar6 = (ulonglong)DAT_83c62bfc;
+    }
+    if ((uVar6 & 0xffff) != 0) {
+      iVar4 = (int)((uVar12 & 0xffffffff) << 1);
+      iVar5 = (int)((uVar12 & 0xffffffff) << 2);
+      uVar13 = 0;
+      do {
+        if ((*(ushort *)((int)&DAT_83c62bfe + iVar4) <= uVar13) &&
+           (cVar11 = Assert_MyHandler(0xffffffff82054b64,0x3c,0,0xffffffff82053e48,
+                                      0xffffffff82053ea0,uVar13), cVar11 == '\0')) {
+          trapWord(0x1f,in_r0,0x16);
+        }
+        uVar2 = *(uint *)((int)&DAT_83c62c08 + iVar5);
+        if ((*(ushort *)((int)&DAT_83c62bfe + iVar4) <= uVar13) &&
+           (cVar11 = Assert_MyHandler(0xffffffff82054b64,0x43,0,0xffffffff82053e48,
+                                      0xffffffff82053ea0,uVar13), cVar11 == '\0')) {
+          trapWord(0x1f,in_r0,0x16);
+        }
+        piVar3 = (int *)((int)uVar13 * 0x14 + *(int *)((int)&DAT_83c62c18 + iVar5));
+        uVar10 = _DynEnt_GetClientAbsId__YAGGW4DynEntityDrawType___Z(uVar13,uVar12);
+        pfVar8 = (float *)_DynEnt_GetClientPose__YAPAUDynEntityPose__GW4DynEntityDrawType___Z
+                                    (uVar13,uVar12);
+        if ((*(ushort *)(piVar3 + 1) & 1) != 0) {
+          iVar9 = _VecNCompareCustomEpsilon__YAHABTvec3_t__0MH_Z
+                            (uVar14,(ulonglong)uVar2 + uVar13 * 0x54 + 0x14,pfVar8 + 4);
+          if (iVar9 == 0) {
+            _MSG_WriteShort__YAXPAUmsg_t__H_Z(iVar7,uVar10);
+            _MSG_WriteBits__YAXPAUmsg_t__HH_Z(iVar7,pfVar8[4],0x20);
+            _MSG_WriteBits__YAXPAUmsg_t__HH_Z(iVar7,pfVar8[5],0x20);
+            _MSG_WriteBits__YAXPAUmsg_t__HH_Z(iVar7,pfVar8[6],0x20);
+            _MSG_WriteByte__YAXPAUmsg_t__H_Z
+                      (iVar7,0x80 - (ulonglong)(uint)(int)((double)*pfVar8 * dVar15));
+            _MSG_WriteByte__YAXPAUmsg_t__H_Z
+                      (iVar7,0x80 - (ulonglong)(uint)(int)((double)pfVar8[1] * dVar15));
+            _MSG_WriteByte__YAXPAUmsg_t__H_Z
+                      (iVar7,0x80 - (ulonglong)(uint)(int)((double)pfVar8[2] * dVar15));
+            _MSG_WriteByte__YAXPAUmsg_t__H_Z
+                      (iVar7,0x80 - (ulonglong)(uint)(int)((double)pfVar8[3] * dVar15));
+            _Sys_EnterCriticalSection__YAXW4CriticalSection___Z(3);
+            if (*piVar3 == 0) {
+              _MSG_WriteBit0__YAXPAUmsg_t___Z(iVar7);
+            }
+            else {
+              _MSG_WriteBit1__YAXPAUmsg_t___Z();
+              _Phys_ObjGetVelocities__YAXHAATvec3_t__0_Z(*piVar3,&local_c8,&local_b8);
+              _MSG_WriteBits__YAXPAUmsg_t__HH_Z(iVar7,local_c8,0x20);
+              _MSG_WriteBits__YAXPAUmsg_t__HH_Z(iVar7,local_c4,0x20);
+              _MSG_WriteBits__YAXPAUmsg_t__HH_Z(iVar7,local_c0,0x20);
+              _MSG_WriteBits__YAXPAUmsg_t__HH_Z(iVar7,local_b8,0x20);
+              _MSG_WriteBits__YAXPAUmsg_t__HH_Z(iVar7,local_b4,0x20);
+              _MSG_WriteBits__YAXPAUmsg_t__HH_Z(iVar7,local_b0,0x20);
+            }
+            _Sys_LeaveCriticalSection__YAXW4CriticalSection___Z(3);
+          }
+        }
+        uVar13 = uVar13 + 1 & 0xffff;
+      } while (uVar13 < (uVar6 & 0xffff));
+    }
+    uVar12 = uVar12 + 1;
+  } while ((uVar12 & 0xffffffff) < 2);
+  _MSG_WriteShort__YAXPAUmsg_t__H_Z(iVar7,0xffffffffffffffff);
+  uVar14 = _va__YAPADPBDZZ(0xffffffff82054e20,(ulonglong)*(uint *)(iVar7 + 0x14) - (ulonglong)uVar1)
+  ;
+  _Com_PrintMessage__YAXHPBDH_Z(0,uVar14,0);
+  __restgprlr_14();
+  return;
 }
 
 
 // 82465F68  ?DynEnt_ReadGameState@@YAXAAUmsg_t@@W4LocalClientNum_t@@@Z  (line unknown)
 
-void _DynEnt_ReadGameState__YAXAAUmsg_t__W4LocalClientNum_t___Z(void)
+void _DynEnt_ReadGameState__YAXAAUmsg_t__W4LocalClientNum_t___Z
+               (undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_26();
+  undefined8 uVar1;
+  short sVar6;
+  int iVar3;
+  char cVar7;
+  int *piVar4;
+  undefined8 uVar2;
+  undefined4 *puVar5;
+  undefined2 local_90 [2];
+  undefined4 local_8c;
+  undefined4 local_88;
+  undefined4 local_84;
+  undefined4 local_80;
+  undefined4 local_78;
+  undefined4 local_74;
+  undefined4 local_70;
+  undefined4 local_68;
+  undefined4 local_64;
+  undefined4 local_60;
+  undefined4 local_50;
+  undefined4 local_4c;
+  undefined4 local_48;
+  undefined4 local_44;
+  
+  uVar1 = __savegprlr_26();
+  sVar6 = _MSG_ReadShort__YAHPAUmsg_t___Z();
+  do {
+    if (sVar6 == -1) {
+      __restgprlr_26();
+      return;
+    }
+    local_88 = _MSG_ReadBits__YAHPAUmsg_t__H_Z(uVar1,0x20);
+    local_84 = _MSG_ReadBits__YAHPAUmsg_t__H_Z(uVar1,0x20);
+    local_80 = _MSG_ReadBits__YAHPAUmsg_t__H_Z(uVar1,0x20);
+    _MSG_ReadQuat__YAXAAUmsg_t__AATvec4_t___Z(uVar1,&local_50);
+    iVar3 = _MSG_ReadBit__YAHPAUmsg_t___Z(uVar1);
+    if (iVar3 != 0) {
+      local_78 = _MSG_ReadBits__YAHPAUmsg_t__H_Z(uVar1,0x20);
+      local_74 = _MSG_ReadBits__YAHPAUmsg_t__H_Z(uVar1,0x20);
+      local_70 = _MSG_ReadBits__YAHPAUmsg_t__H_Z(uVar1,0x20);
+      local_68 = _MSG_ReadBits__YAHPAUmsg_t__H_Z(uVar1,0x20);
+      local_64 = _MSG_ReadBits__YAHPAUmsg_t__H_Z(uVar1,0x20);
+      local_60 = _MSG_ReadBits__YAHPAUmsg_t__H_Z(uVar1,0x20);
+    }
+    cVar7 = _CL_LocalClient_IsFirstActive__YA_NW4LocalClientNum_t___Z(param_2);
+    if (cVar7 != '\0') {
+      piVar4 = (int *)_DynEnt_GetClientEntity__YAPAUDynEntityClient__G_Z(sVar6);
+      uVar2 = _DynEnt_GetEntityDef__YAPBUDynEntityDef__G_Z(sVar6);
+      _DynEnt_GetClientIdDrawType__YAXGPAGPAW4DynEntityDrawType___Z(sVar6,local_90,&local_8c);
+      puVar5 = (undefined4 *)
+               _DynEnt_GetClientPose__YAPAUDynEntityPose__GW4DynEntityDrawType___Z
+                         (local_90[0],local_8c);
+      puVar5[4] = local_88;
+      puVar5[5] = local_84;
+      puVar5[6] = local_80;
+      *puVar5 = local_50;
+      puVar5[1] = local_4c;
+      puVar5[2] = local_48;
+      puVar5[3] = local_44;
+      if (iVar3 != 0) {
+        if (*piVar4 == 0) {
+          iVar3 = _DynEntCl_CreatePhysObj__YAHPBUDynEntityDef__PAUDynEntityClient__PBUGfxPlacement___Z
+                            (uVar2,piVar4,puVar5);
+          *piVar4 = iVar3;
+          if (iVar3 == 0) goto LAB_82466104;
+        }
+        _Phys_ObjSetVelocity__YAXHABTvec3_t___Z(*piVar4,&local_78);
+        _Phys_ObjSetAngularVelocity__YAXHABTvec3_t___Z(*piVar4,&local_68);
+      }
+    }
+LAB_82466104:
+    sVar6 = _MSG_ReadShort__YAHPAUmsg_t___Z(uVar1);
+  } while( true );
 }
 

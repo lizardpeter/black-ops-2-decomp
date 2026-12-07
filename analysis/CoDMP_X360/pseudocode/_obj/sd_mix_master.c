@@ -37,96 +37,375 @@ longlong _SD_GetBusBuffer__YAPAMPAMI_Z(longlong param_1,ulonglong param_2)
 
 // 8264CD68  ?SD_BusFutz@@YAXPBUSndDspFutzParam@@PAUSndDspFutzState@@PAM2@Z  (line unknown)
 
-void _SD_BusFutz__YAXPBUSndDspFutzParam__PAUSndDspFutzState__PAM2_Z(void)
+void _SD_BusFutz__YAXPBUSndDspFutzParam__PAUSndDspFutzState__PAM2_Z
+               (undefined8 param_1,longlong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  float *pfVar1;
+  int iVar2;
+  undefined8 uVar3;
+  
+  pfVar1 = (float *)__savegprlr_27();
+  if (1.52879e-05 < *pfVar1) {
+    iVar2 = 0;
+    uVar3 = 0x40e7700000000000;
+    do {
+      if (iVar2 != 3) {
+        _SND_DspFutzMono__YAXPIBUSndDspFutzParam__PIAUSndDspFutzState__MIPIAM22_Z
+                  (uVar3,pfVar1,param_2);
+      }
+      iVar2 = iVar2 + 1;
+      param_2 = param_2 + 0x50;
+    } while (iVar2 < 6);
+  }
+  __restgprlr_27();
+  return;
 }
 
 
 // 8264CDF0  ?SD_BusVoiceAnalisys@@YAXPBUSndDspVoiceFilterParam@@PBMPAM2@Z  (line unknown)
 
-void _SD_BusVoiceAnalisys__YAXPBUSndDspVoiceFilterParam__PBMPAM2_Z(void)
+void _SD_BusVoiceAnalisys__YAXPBUSndDspVoiceFilterParam__PBMPAM2_Z
+               (undefined8 param_1,longlong param_2,undefined8 param_3,longlong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
-}
-
-
-// 8264CE80  SD_BusVoiceFilter  (line unknown)
-
-/* void __cdecl SD_BusVoiceFilter(struct SndDspVoiceFilterParam const *,struct
-   SndDspVoiceFilterState *,float const *,float *) */
-
-void SD_BusVoiceFilter(SndDspVoiceFilterParam *param_1,SndDspVoiceFilterState *param_2,
-                      float *param_3,float *param_4)
-
-{
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27(param_1,param_2,param_3,param_4);
-}
-
-
-// 8264CF20  SD_BusCompressor  (line unknown)
-
-/* void __cdecl SD_BusCompressor(struct SndDspDynamoParam const *,struct SndDspDynamoState *,struct
-   SndDspMeters *,float *,bool) */
-
-void SD_BusCompressor(SndDspDynamoParam *param_1,SndDspDynamoState *param_2,SndDspMeters *param_3,
-                     float *param_4,bool param_5)
-
-{
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_26(param_1,param_2,param_3,param_4,param_5);
-}
-
-
-// 8264CFD8  SD_BusEq  (line unknown)
-
-/* void __cdecl SD_BusEq(struct SndDspMasterEqParam const *,struct SndDspBiquadState *,struct
-   SndDspBiquadState *,struct SndDspBiquadState *,struct SndDspBiquadState *,float *) */
-
-void SD_BusEq(SndDspMasterEqParam *param_1,SndDspBiquadState *param_2,SndDspBiquadState *param_3,
-             SndDspBiquadState *param_4,SndDspBiquadState *param_5,float *param_6)
-
-{
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_25(param_1,param_2,param_3,param_4,param_5,param_6);
-}
-
-
-// 8264D288  SD_MixMaster  (line unknown)
-
-/* void __cdecl SD_MixMaster(float *,float *,float *,float *,struct sd_mix_master_param *,struct
-   sd_mix_master_state *,struct SndDspMeters *) */
-
-void SD_MixMaster(float *param_1,float *param_2,float *param_3,float *param_4,
-                 sd_mix_master_param *param_5,sd_mix_master_state *param_6,SndDspMeters *param_7)
-
-{
-  __savegprlr_16(param_1,param_2,param_3,param_4,param_5,param_6,param_7);
-                    /* WARNING: Subroutine does not return */
-  PIXBeginNamedEvent_Copy_NoVarArgs(0xffffffffffffffff,0xffffffff820c0ad0);
-}
-
-
-// 8264D698  sd_mix_masterCallback_Implementation  (line unknown)
-
-/* int __cdecl sd_mix_masterCallback_Implementation(struct jqBatch *,void *) */
-
-int sd_mix_masterCallback_Implementation(jqBatch *param_1,void *param_2)
-
-{
-  char cVar1;
+  int iVar1;
   
-  cVar1 = _Sys_IsMainThread__YA_NXZ(param_1,param_2);
-  if (cVar1 != '\0') {
-    return 1;
+  iVar1 = __savegprlr_28();
+  PIXBeginNamedEvent_Copy_NoVarArgs(0xffffffffffffffff,0xffffffff820c0a28);
+  _PROFC_BeginEntry__YAXXZ();
+  if (1.52879e-05 <= ABS(*(float *)(iVar1 + 4))) {
+    iVar1 = 0;
+    do {
+      if (iVar1 != 3) {
+        _SND_DspVoiceLevel__YAXIPBMPAM1_Z(0x100,param_2,param_3,param_4);
+      }
+      iVar1 = iVar1 + 1;
+      param_4 = param_4 + 4;
+      param_2 = param_2 + 0x400;
+    } while (iVar1 < 6);
   }
-                    /* WARNING: Subroutine does not return */
-  PIXBeginNamedEvent_Copy_NoVarArgs(0xffffffffffffffff,0xffffffff820c0ae0);
+  _PROFC_EndEntry__YAXXZ();
+  PIXEndNamedEvent();
+  __restgprlr_28();
+  return;
+}
+
+
+// 8264CE80  ?SD_BusVoiceFilter@@YAXPBUSndDspVoiceFilterParam@@PAUSndDspVoiceFilterState@@PBMPAM@Z  (line unknown)
+
+void _SD_BusVoiceFilter__YAXPBUSndDspVoiceFilterParam__PAUSndDspVoiceFilterState__PBMPAM_Z
+               (undefined8 param_1,longlong param_2,longlong param_3,longlong param_4,
+               undefined8 param_5)
+
+{
+  int iVar1;
+  int iVar2;
+  
+  iVar1 = __savegprlr_27();
+  PIXBeginNamedEvent_Copy_NoVarArgs(0xffffffffffffffff,0xffffffff820c0a3c);
+  _PROFC_BeginEntry__YAXXZ();
+  if (1.52879e-05 <= ABS(*(float *)(iVar1 + 4))) {
+    iVar2 = 0;
+    do {
+      if (iVar2 != 3) {
+        _SND_DspVoiceFilter__YAXIIPIBUSndDspVoiceFilterParam__PIAUSndDspVoiceFilterState__MPIAM_Z
+                  ((double)*(float *)param_3,0x100,48000,iVar1,param_2,param_5,param_4);
+      }
+      iVar2 = iVar2 + 1;
+      param_4 = param_4 + 0x400;
+      param_3 = param_3 + 4;
+      param_2 = param_2 + 0x3c;
+    } while (iVar2 < 6);
+  }
+  _PROFC_EndEntry__YAXXZ();
+  PIXEndNamedEvent();
+  __restgprlr_27();
+  return;
+}
+
+
+// 8264CF20  ?SD_BusCompressor@@YAXPBUSndDspDynamoParam@@PAUSndDspDynamoState@@PAUSndDspMeters@@PAM_N@Z  (line unknown)
+
+void _SD_BusCompressor__YAXPBUSndDspDynamoParam__PAUSndDspDynamoState__PAUSndDspMeters__PAM_N_Z
+               (void)
+
+{
+  int *piVar1;
+  int iVar2;
+  undefined8 uVar3;
+  
+  piVar1 = (int *)__savegprlr_26();
+  if (*piVar1 != 0) {
+    PIXBeginNamedEvent_Copy_NoVarArgs(0xffffffffffffffff,0xffffffff820c0a50);
+    _PROFC_BeginEntry__YAXXZ();
+    iVar2 = 0;
+    uVar3 = 0x40e7700000000000;
+    do {
+      if (iVar2 != 3) {
+        _SND_DspCompressor__YAXIMPIBUSndDspDynamoParam__PIAUSndDspDynamoState__PIAM2_Z(uVar3,0x100);
+      }
+      iVar2 = iVar2 + 1;
+    } while (iVar2 < 6);
+    _PROFC_EndEntry__YAXXZ();
+    PIXEndNamedEvent();
+  }
+  __restgprlr_26();
+  return;
+}
+
+
+// 8264CFD8  ?SD_BusEq@@YAXPBUSndDspMasterEqParam@@PAUSndDspBiquadState@@111PAM@Z  (line unknown)
+
+void _SD_BusEq__YAXPBUSndDspMasterEqParam__PAUSndDspBiquadState__111PAM_Z
+               (undefined8 param_1,longlong param_2,longlong param_3,longlong param_4,
+               longlong param_5,undefined8 param_6)
+
+{
+  int *piVar1;
+  longlong lVar2;
+  undefined8 uVar3;
+  undefined1 auStack_c0 [32];
+  undefined1 auStack_a0 [32];
+  undefined1 auStack_80 [32];
+  undefined1 auStack_60 [96];
+  
+  piVar1 = (int *)__savegprlr_25();
+  PIXBeginNamedEvent_Copy_NoVarArgs(0xffffffffffffffff,0xffffffff820c0a64);
+  _PROFC_BeginEntry__YAXXZ();
+  _SND_DspScale__YAXIMPAM_Z((double)(float)piVar1[0x10],0x600);
+  uVar3 = 0x40e7700000000000;
+  if (*piVar1 == 0) {
+    lVar2 = 6;
+    do {
+      XMemSet(param_2,0,0x20);
+      lVar2 = lVar2 + -1;
+      param_2 = param_2 + 0x20;
+    } while (lVar2 != 0);
+  }
+  else {
+    _SND_DspBiquadLShelve__YAXMMMMPAUSndDspBiQuadCoef___Z
+              (0x40e7700000000000,(double)(float)piVar1[1],(double)(float)piVar1[2],
+               (double)(float)piVar1[3]);
+    _SND_DspBiquadInPlace5__YAXPBUSndDspBiQuadCoef__PAUSndDspBiquadState__1111IPAM2222_Z
+              (auStack_c0,param_2,param_2 + 0x20,param_2 + 0x40,param_2 + 0x80,param_2 + 0xa0,0x100,
+               param_6);
+  }
+  if (piVar1[4] == 0) {
+    lVar2 = 6;
+    do {
+      XMemSet(param_3,0,0x20);
+      lVar2 = lVar2 + -1;
+      param_3 = param_3 + 0x20;
+    } while (lVar2 != 0);
+  }
+  else {
+    _SND_DspBiquadPeak__YAXMMMMPAUSndDspBiQuadCoef___Z
+              (uVar3,(double)(float)piVar1[5],(double)(float)piVar1[6],(double)(float)piVar1[7]);
+    _SND_DspBiquadInPlace5__YAXPBUSndDspBiQuadCoef__PAUSndDspBiquadState__1111IPAM2222_Z
+              (auStack_a0,param_3,param_3 + 0x20,param_3 + 0x40,param_3 + 0x80,param_3 + 0xa0,0x100,
+               param_6);
+  }
+  if (piVar1[8] == 0) {
+    lVar2 = 6;
+    do {
+      XMemSet(param_4,0,0x20);
+      lVar2 = lVar2 + -1;
+      param_4 = param_4 + 0x20;
+    } while (lVar2 != 0);
+  }
+  else {
+    _SND_DspBiquadPeak__YAXMMMMPAUSndDspBiQuadCoef___Z
+              (uVar3,(double)(float)piVar1[9],(double)(float)piVar1[10],(double)(float)piVar1[0xb]);
+    _SND_DspBiquadInPlace5__YAXPBUSndDspBiQuadCoef__PAUSndDspBiquadState__1111IPAM2222_Z
+              (auStack_80,param_4,param_4 + 0x20,param_4 + 0x40,param_4 + 0x80,param_4 + 0xa0,0x100,
+               param_6);
+  }
+  if (piVar1[0xc] != 0) {
+    _SND_DspBiquadHShelve__YAXMMMMPAUSndDspBiQuadCoef___Z
+              (uVar3,(double)(float)piVar1[0xd],(double)(float)piVar1[0xe],
+               (double)(float)piVar1[0xf]);
+    _SND_DspBiquadInPlace5__YAXPBUSndDspBiQuadCoef__PAUSndDspBiquadState__1111IPAM2222_Z
+              (auStack_60,param_5,param_5 + 0x20,param_5 + 0x40,param_5 + 0x80,param_5 + 0xa0,0x100,
+               param_6);
+    _PROFC_EndEntry__YAXXZ();
+    PIXEndNamedEvent();
+    __restgprlr_25();
+    return;
+  }
+  lVar2 = 6;
+  do {
+    XMemSet(param_5,0,0x20);
+    lVar2 = lVar2 + -1;
+    param_5 = param_5 + 0x20;
+  } while (lVar2 != 0);
+  _PROFC_EndEntry__YAXXZ();
+  PIXEndNamedEvent();
+  __restgprlr_25();
+  return;
+}
+
+
+// 8264D288  ?SD_MixMaster@@YAXPAM000PAUsd_mix_master_param@@PAUsd_mix_master_state@@PAUSndDspMeters@@@Z  (line unknown)
+// global g_sd_master_trace 841656c0 HighGlobal bool (1)
+
+void _SD_MixMaster__YAXPAM000PAUsd_mix_master_param__PAUsd_mix_master_state__PAUSndDspMeters___Z
+               (undefined8 param_1,undefined8 param_2,longlong param_3,undefined8 param_4,
+               longlong param_5,longlong param_6,undefined8 param_7)
+
+{
+  int iVar1;
+  undefined8 in_r0;
+  longlong lVar2;
+  char cVar3;
+  longlong lVar4;
+  longlong lVar5;
+  longlong lVar6;
+  longlong lVar7;
+  LARGE_INTEGER local_b0 [2];
+  undefined1 auStack_a0 [160];
+  
+  lVar2 = __savegprlr_16();
+  PIXBeginNamedEvent_Copy_NoVarArgs(0xffffffffffffffff,0xffffffff820c0ad0);
+  _PROFC_BeginEntry__YAXXZ();
+  if (g_sd_master_trace != false) {
+    XTraceStopRecording();
+    g_sd_master_trace = false;
+  }
+  QueryPerformanceCounter(local_b0);
+  QueryPerformanceCounter(local_b0);
+  lVar7 = lVar2 + 0x1800;
+  lVar5 = lVar2 + 0x3000;
+  lVar4 = lVar2 + 0x6000;
+  _SND_DspSum__YAXIPBMPAM_Z(0x600,lVar2,lVar7);
+  _SND_ProfileStop__YAX_KPAI_Z(CONCAT44(local_b0[0].s.LowPart,local_b0[0].s.HighPart),param_6 + 8);
+  QueryPerformanceCounter(local_b0);
+  _SD_BusFutz__YAXPBUSndDspFutzParam__PAUSndDspFutzState__PAM2_Z
+            (param_5 + 0x19c,param_6 + 0x6e30,lVar2 + 0x4800,param_4);
+  _SND_DspSum__YAXIPBMPAM_Z(0x600,lVar2 + 0x4800,lVar5);
+  _SND_ProfileStop__YAX_KPAI_Z(CONCAT44(local_b0[0].s.LowPart,local_b0[0].s.HighPart),param_6 + 0xc)
+  ;
+  QueryPerformanceCounter(local_b0);
+  lVar6 = param_5 + 0x144;
+  _SD_BusVoiceAnalisys__YAXPBUSndDspVoiceFilterParam__PBMPAM2_Z(lVar6,lVar5,param_4,auStack_a0);
+  _SD_BusVoiceFilter__YAXPBUSndDspVoiceFilterParam__PAUSndDspVoiceFilterState__PBMPAM_Z
+            (lVar6,param_6 + 0x6980,auStack_a0,lVar7);
+  _SD_BusVoiceFilter__YAXPBUSndDspVoiceFilterParam__PAUSndDspVoiceFilterState__PBMPAM_Z
+            (lVar6,param_6 + 0x6ae8,auStack_a0,lVar4);
+  iVar1 = (int)param_5;
+  if (*(int *)(iVar1 + 0xc4) != 0) {
+    _SND_DspSum__YAXIPBMPAM_Z(0x600,lVar5,lVar7);
+  }
+  if (*(int *)(iVar1 + 0xbc) != 0) {
+    _SND_DspSum__YAXIPBMPAM_Z(0x600,lVar4,lVar7);
+  }
+  _SND_ProfileStop__YAX_KPAI_Z
+            (CONCAT44(local_b0[0].s.LowPart,local_b0[0].s.HighPart),param_6 + 0x14);
+  QueryPerformanceCounter(local_b0);
+  _SD_BusCompressor__YAXPBUSndDspDynamoParam__PAUSndDspDynamoState__PAUSndDspMeters__PAM_N_Z
+            (param_5 + 200,param_6 + 0x80,param_7,lVar7,1);
+  if ((*(int *)(iVar1 + 0xc4) == 0) && (*(int *)(iVar1 + 0xc0) != 0)) {
+    _SND_DspSum__YAXIPBMPAM_Z(0x600,lVar5,lVar7);
+  }
+  if (*(int *)(iVar1 + 0xbc) == 0) {
+    _SND_DspSum__YAXIPBMPAM_Z(0x600,lVar4,lVar7);
+  }
+  _SND_ProfileStop__YAX_KPAI_Z
+            (CONCAT44(local_b0[0].s.LowPart,local_b0[0].s.HighPart),param_6 + 0x18);
+  QueryPerformanceCounter(local_b0);
+  _SD_BusEq__YAXPBUSndDspMasterEqParam__PAUSndDspBiquadState__111PAM_Z
+            (param_5 + 0x100,param_6 + 0x6680,param_6 + 0x6740,param_6 + 0x6800,param_6 + 0x68c0,
+             lVar7);
+  if ((*(int *)(iVar1 + 0xc4) == 0) && (*(int *)(iVar1 + 0xc0) == 0)) {
+    _SND_DspSum__YAXIPBMPAM_Z(0x600,lVar5,lVar7);
+  }
+  _SND_ProfileStop__YAX_KPAI_Z
+            (CONCAT44(local_b0[0].s.LowPart,local_b0[0].s.HighPart),param_6 + 0x1c);
+  QueryPerformanceCounter(local_b0);
+  _SD_BusFutz__YAXPBUSndDspFutzParam__PAUSndDspFutzState__PAM2_Z
+            (param_5 + 0x15c,param_6 + 0x6c50,lVar7,param_4);
+  _SND_DspSum__YAXIPBMPAM_Z(0x600,lVar2 + 0x7800,lVar7);
+  _SND_ProfileStop__YAX_KPAI_Z
+            (CONCAT44(local_b0[0].s.LowPart,local_b0[0].s.HighPart),param_6 + 0x10);
+  QueryPerformanceCounter(local_b0);
+  _SD_BusCompressor__YAXPBUSndDspDynamoParam__PAUSndDspDynamoState__PAUSndDspMeters__PAM_N_Z
+            (param_5 + 0xe4,param_6 + 0x3380,param_7,lVar7,0);
+  _SND_DspSum__YAXIPBMPAM_Z(0x600,lVar2 + 0x9000,lVar7);
+  _SND_DspSum__YAXIPBMPAM_Z(0x600,lVar2 + 0xa800,lVar7);
+  _SND_DspSum__YAXIPBMPAM_Z(0x600,lVar2 + 0xc000,lVar7);
+  _SND_ProfileStop__YAX_KPAI_Z
+            (CONCAT44(local_b0[0].s.LowPart,local_b0[0].s.HighPart),param_6 + 0x20);
+  QueryPerformanceCounter(local_b0);
+  _SND_DspMeter6__YAXMIMMMMPIBM00000PIAUSndDspMeters___Z
+            (0x40e7700000000000,0x3ef4f8b580000000,0x40b3880000000000,0x3f08a43bc0000000,
+             lVar2 + 0x2000,0x100);
+  _SND_ProfileStop__YAX_KPAI_Z
+            (CONCAT44(local_b0[0].s.LowPart,local_b0[0].s.HighPart),param_6 + 0x24);
+  QueryPerformanceCounter(local_b0);
+  XMemCpy128(param_3,lVar7,0x1800);
+  _SND_DspInterleave__YAXIIPBMPAM_Z(6,0x100,param_3,param_2);
+  _SND_ProfileStop__YAX_KPAI_Z
+            (CONCAT44(local_b0[0].s.LowPart,local_b0[0].s.HighPart),param_6 + 0x28);
+  if (g_sd_master_trace != false) {
+    XTraceStartRecording(0xffffffff820c0ab4);
+  }
+  lVar2 = 0x600;
+  do {
+    local_b0[0]._0_4_ = *(uint *)param_3;
+    if (((local_b0[0]._0_4_ & 0x7f800000) == 0x7f800000) &&
+       (cVar3 = Assert_MyHandler(0xffffffff820c0a8c,0x20a,0,0xffffffff820c0a70,0xffffffff8225c6da),
+       cVar3 == '\0')) {
+      trapWord(0x1f,in_r0,0x16);
+    }
+    lVar2 = lVar2 + -1;
+    param_3 = param_3 + 4;
+  } while (lVar2 != 0);
+  _PROFC_EndEntry__YAXXZ();
+  PIXEndNamedEvent();
+  __restgprlr_16();
+  return;
+}
+
+
+// 8264D698  ?sd_mix_masterCallback_Implementation@@YAHPAUjqBatch@@PAX@Z  (line unknown)
+
+bool _sd_mix_masterCallback_Implementation__YAHPAUjqBatch__PAX_Z
+               (undefined8 param_1,undefined4 *param_2)
+
+{
+  undefined4 uVar1;
+  undefined4 uVar2;
+  undefined4 uVar3;
+  undefined4 uVar4;
+  undefined4 *puVar5;
+  char cVar7;
+  BOOL BVar6;
+  longlong lVar8;
+  LARGE_INTEGER local_20;
+  
+  puVar5 = (undefined4 *)(ZEXT48(&stack0x00000000) - 0x70);
+  *puVar5 = register0x0000000c;
+  cVar7 = _Sys_IsMainThread__YA_NXZ();
+  if (cVar7 == '\0') {
+    PIXBeginNamedEvent_Copy_NoVarArgs(0xffffffffffffffff,0xffffffff820c0ae0);
+    _PROFC_BeginEntry__YAXH_Z(0xb);
+    BVar6 = QueryPerformanceCounter(&local_20);
+    lVar8 = -0x1880;
+    _RtlCheckStack12(BVar6);
+    uVar1 = param_2[5];
+    uVar2 = param_2[4];
+    uVar3 = param_2[3];
+    uVar4 = param_2[2];
+    lVar8 = (ZEXT48(&stack0x00000000) - 0x70) + lVar8;
+    *(undefined4 *)lVar8 = *puVar5;
+    _SD_MixMaster__YAXPAM000PAUsd_mix_master_param__PAUsd_mix_master_state__PAUSndDspMeters___Z
+              (*param_2,param_2[1],uVar4,lVar8 + 0xd0U & 0xffffff80,uVar3,uVar2,uVar1);
+    _Sys_SetEvent__YAXPAPAX_Z(param_2[6]);
+    _SND_ProfileStop__YAX_KPAI_Z(local_20.QuadPart,(ulonglong)(uint)param_2[4] + 4);
+    _PROFC_EndEntry__YAXXZ();
+    PIXEndNamedEvent();
+  }
+  return cVar7 != '\0';
 }
 
 
@@ -167,8 +446,16 @@ void _SD_MixMaster__YAXPAM0PAPAX_Z(undefined4 param_1,undefined4 param_2,undefin
 void _sd_mix_masterCallback__YAHPAUjqBatch___Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined8 uVar1;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  
+  uVar1 = __savegprlr_29();
+  uVar2 = _jqCallbackPre__YAPAXPAUjqBatch__PBD_Z(uVar1,0xffffffff820c0b08);
+  uVar3 = _sd_mix_masterCallback_Implementation__YAHPAUjqBatch__PAX_Z(uVar1,uVar2);
+  _jqCallbackPost__YAXPAUjqBatch__PAX_N_Z(uVar1,uVar2,(int)uVar3 == 0);
+  __restgprlr_29(uVar3);
+  return;
 }
 
 

@@ -123,34 +123,222 @@ undefined8 _checkSocketException_bdPlatformStreamSocket__SA_NH_Z(SOCKET param_1)
 }
 
 
-// 82D2E2D8  isWritable  (line unknown)
+// 82D2E2D8  ?isWritable@bdPlatformStreamSocket@@SA_NHAAW4bdSocketStatusCode@@@Z  (line unknown)
 
-/* public: static bool __cdecl bdPlatformStreamSocket::isWritable(int,enum bdSocketStatusCode &) */
-
-bool bdPlatformStreamSocket::isWritable(int param_1,bdSocketStatusCode *param_2)
+void _isWritable_bdPlatformStreamSocket__SA_NHAAW4bdSocketStatusCode___Z
+               (undefined8 param_1,undefined4 *param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27(param_1,param_2);
+  bool bVar1;
+  SOCKET SVar2;
+  int iVar3;
+  int iVar4;
+  undefined4 uVar5;
+  undefined8 uVar6;
+  timeval local_260 [2];
+  fd_set local_250;
+  fd_set local_140;
+  
+  SVar2 = __savegprlr_27();
+  uVar6 = 1;
+  *param_2 = 1;
+  local_260[0].tv_sec = 0;
+  local_260[0].tv_usec = 0;
+  local_250.fd_count = 1;
+  local_140.fd_count = 1;
+  local_250.fd_array[0] = SVar2;
+  local_140.fd_array[0] = SVar2;
+  iVar3 = select(0,(fd_set *)0x0,&local_250,&local_140,local_260);
+  iVar4 = __WSAFDIsSet(SVar2,&local_250);
+  if ((iVar4 == 0) || (iVar3 == -1)) {
+    uVar6 = 0;
+  }
+  iVar3 = __WSAFDIsSet(SVar2,&local_140);
+  if (iVar3 == 0) goto LAB_82d2e3dc;
+  iVar3 = WSAGetLastError();
+  if (iVar3 < 0x2747) {
+    if (iVar3 < 0x2745) {
+      if (iVar3 == 0x2714) {
+        uVar5 = 0xfffffff8;
+      }
+      else {
+        if (iVar3 != 0x2726) {
+          if (iVar3 != 0x2742) {
+            bVar1 = iVar3 == 0x2743;
+            goto LAB_82d2e3b8;
+          }
+          goto LAB_82d2e3cc;
+        }
+        uVar5 = 0xfffffff6;
+      }
+    }
+    else {
+LAB_82d2e3cc:
+      uVar5 = 0xfffffffb;
+    }
+  }
+  else if (iVar3 == 0x2749) {
+    uVar5 = 0xfffffff5;
+  }
+  else {
+    if (iVar3 == 0x274c) goto LAB_82d2e3cc;
+    bVar1 = iVar3 == 0x2751;
+LAB_82d2e3b8:
+    if (bVar1) {
+      uVar5 = 0xfffffff3;
+    }
+    else {
+      uVar5 = 0xffffffff;
+    }
+  }
+  *param_2 = uVar5;
+LAB_82d2e3dc:
+  __restgprlr_27(uVar6);
+  return;
 }
 
 
 // 82D2E3E8  ?send@bdPlatformStreamSocket@@SAHHQBXI@Z  (line unknown)
+// global m_totalBytesSent register:00000058 HighGlobal __uint64 (8)
 
-void _send_bdPlatformStreamSocket__SAHHQBXI_Z(void)
+void _send_bdPlatformStreamSocket__SAHHQBXI_Z(undefined8 param_1,char *param_2,int param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined8 uVar1;
+  longlong lVar2;
+  char cVar4;
+  int iVar3;
+  undefined1 auStack_30 [48];
+  
+  uVar1 = __savegprlr_29();
+  if ((SOCKET)uVar1 == 0xffffffff) {
+    lVar2 = -10;
+    goto LAB_82d2e53c;
+  }
+  cVar4 = _isWritable_bdPlatformStreamSocket__SA_NHAAW4bdSocketStatusCode___Z(uVar1,auStack_30);
+  if ((cVar4 == '\0') &&
+     (cVar4 = _checkSocketException_bdPlatformStreamSocket__SA_NH_Z(uVar1), cVar4 != '\0'))
+  goto LAB_82d2e434;
+  iVar3 = send((SOCKET)uVar1,param_2,param_3,0);
+  lVar2 = (longlong)iVar3;
+  if (-1 < iVar3) {
+    bdPlatformStreamSocket::m_totalBytesSent =
+         (longlong)iVar3 + bdPlatformStreamSocket::m_totalBytesSent;
+    goto LAB_82d2e53c;
+  }
+  iVar3 = WSAGetLastError();
+  if (iVar3 < 0x2742) {
+    if (iVar3 != 0x2741) {
+      if (iVar3 == 0x2714) {
+        lVar2 = -8;
+        goto LAB_82d2e53c;
+      }
+      if (iVar3 != 0x2726) {
+        if (iVar3 == 0x2733) {
+          lVar2 = -2;
+          goto LAB_82d2e53c;
+        }
+        if (iVar3 != 0x2737) {
+          if (iVar3 == 0x2738) {
+            lVar2 = -6;
+            goto LAB_82d2e53c;
+          }
+          if (iVar3 != 0x273f) goto LAB_82d2e520;
+        }
+      }
+    }
+    lVar2 = -7;
+    goto LAB_82d2e53c;
+  }
+  if (iVar3 < 0x274a) {
+    if (iVar3 == 0x2749) {
+      cVar4 = _checkSocketException_bdPlatformStreamSocket__SA_NH_Z(uVar1);
+      lVar2 = (-(ulonglong)(cVar4 != '\0') & 6) - 0xb;
+      goto LAB_82d2e53c;
+    }
+    if ((0x2741 < iVar3) && ((iVar3 < 0x2744 || ((0x2744 < iVar3 && (iVar3 < 0x2747))))))
+    goto LAB_82d2e434;
+  }
+  else if ((0x274b < iVar3) && ((iVar3 < 0x274e || (iVar3 == 0x2751)))) {
+LAB_82d2e434:
+    lVar2 = -5;
+    goto LAB_82d2e53c;
+  }
+LAB_82d2e520:
+  lVar2 = -1;
+LAB_82d2e53c:
+  __restgprlr_29(lVar2);
+  return;
 }
 
 
 // 82D2E548  ?receive@bdPlatformStreamSocket@@SAHHQAXI@Z  (line unknown)
+// global m_totalBytesRecvd register:00000058 HighGlobal __uint64 (8)
 
-void _receive_bdPlatformStreamSocket__SAHHQAXI_Z(void)
+void _receive_bdPlatformStreamSocket__SAHHQAXI_Z(undefined8 param_1,char *param_2,int param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined8 uVar1;
+  longlong lVar2;
+  char cVar4;
+  int iVar3;
+  undefined1 auStack_30 [48];
+  
+  uVar1 = __savegprlr_29();
+  if ((SOCKET)uVar1 == 0xffffffff) {
+    lVar2 = -10;
+    goto LAB_82d2e670;
+  }
+  cVar4 = _isWritable_bdPlatformStreamSocket__SA_NHAAW4bdSocketStatusCode___Z(uVar1,auStack_30);
+  if ((cVar4 == '\0') &&
+     (cVar4 = _checkSocketException_bdPlatformStreamSocket__SA_NH_Z(uVar1), cVar4 != '\0'))
+  goto LAB_82d2e594;
+  iVar3 = recv((SOCKET)uVar1,param_2,param_3,0);
+  lVar2 = (longlong)iVar3;
+  if (-1 < iVar3) {
+    bdPlatformStreamSocket::m_totalBytesRecvd =
+         (longlong)iVar3 + bdPlatformStreamSocket::m_totalBytesRecvd;
+    goto LAB_82d2e670;
+  }
+  iVar3 = WSAGetLastError();
+  if (iVar3 < 0x2744) {
+    if (iVar3 < 0x2742) {
+      if (iVar3 == 0x2714) {
+        lVar2 = -8;
+        goto LAB_82d2e670;
+      }
+      if (iVar3 == 0x2726) {
+        lVar2 = -9;
+        goto LAB_82d2e670;
+      }
+      if (iVar3 == 0x2733) {
+        lVar2 = -2;
+        goto LAB_82d2e670;
+      }
+      if (iVar3 == 0x2738) {
+        lVar2 = -6;
+        goto LAB_82d2e670;
+      }
+LAB_82d2e634:
+      lVar2 = -1;
+      goto LAB_82d2e670;
+    }
+  }
+  else {
+    if (iVar3 < 0x2745) goto LAB_82d2e634;
+    if (0x2746 < iVar3) {
+      if (iVar3 == 0x2749) {
+        cVar4 = _checkSocketException_bdPlatformStreamSocket__SA_NH_Z(uVar1);
+        lVar2 = (-(ulonglong)(cVar4 != '\0') & 6) - 0xb;
+        goto LAB_82d2e670;
+      }
+      if ((iVar3 != 0x274c) && (iVar3 != 0x2751)) goto LAB_82d2e634;
+    }
+  }
+LAB_82d2e594:
+  lVar2 = -5;
+LAB_82d2e670:
+  __restgprlr_29(lVar2);
+  return;
 }
 

@@ -2,13 +2,14 @@
 
 // 82C2C7E8  ??0bdTwitchUserInfo@@QAA@XZ  (line unknown)
 
-void __0bdTwitchUserInfo__QAA_XZ(undefined4 *param_1)
+undefined4 * __0bdTwitchUserInfo__QAA_XZ(undefined4 *param_1)
 
 {
   __0bdTaskResult__QAA_XZ();
   *param_1 = &bdTwitchUserInfo::_vftable_;
-                    /* WARNING: Subroutine does not return */
   memset(param_1 + 1,0,0x401);
+  memset((void *)((int)param_1 + 0x405),0,0x101);
+  return param_1;
 }
 
 
@@ -51,11 +52,26 @@ bdTwitchUserInfo::_scalar_deleting_destructor_(bdTwitchUserInfo *this,uint param
 
 // 82C2C8C0  ?deserialize@bdTwitchUserInfo@@UAA_NV?$bdReference@VbdByteBuffer@@@@@Z  (line unknown)
 
-void _deserialize_bdTwitchUserInfo__UAA_NV__bdReference_VbdByteBuffer_____Z(void)
+void _deserialize_bdTwitchUserInfo__UAA_NV__bdReference_VbdByteBuffer_____Z
+               (undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  longlong lVar1;
+  char cVar2;
+  undefined8 uVar3;
+  
+  lVar1 = __savegprlr_29();
+  cVar2 = _readString_bdByteBuffer__QAA_NQADI_Z(*(undefined4 *)param_2,lVar1 + 4,0x401);
+  if (cVar2 != '\0') {
+    cVar2 = _readString_bdByteBuffer__QAA_NQADI_Z(*(undefined4 *)param_2,lVar1 + 0x405,0x401);
+    uVar3 = 1;
+    if (cVar2 != '\0') goto LAB_82c2c920;
+  }
+  uVar3 = 0;
+LAB_82c2c920:
+  __1__bdReference_VbdByteBuffer____QAA_XZ(param_2);
+  __restgprlr_29(uVar3);
+  return;
 }
 
 

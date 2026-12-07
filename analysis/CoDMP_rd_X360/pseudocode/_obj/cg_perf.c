@@ -252,18 +252,16 @@ void _UpdateData__YAXPAUCG_PerfData__H_Z(int param_1,undefined4 param_2)
 }
 
 
-// 82401118  CG_PerfDrawJobs  (line unknown)
+// 82401118  ?CG_PerfDrawJobs@@YAXPBUScreenPlacement@@@Z  (line unknown)
 // global cg_drawJobsPerf 835cd114 HighGlobal dvar_t * (4)
 // global DAT_83673338 83673338 HighGlobal uint (4)
 
-/* void __cdecl CG_PerfDrawJobs(struct ScreenPlacement const *) */
-
-void CG_PerfDrawJobs(ScreenPlacement *param_1)
+void _CG_PerfDrawJobs__YAXPBUScreenPlacement___Z(undefined4 param_1)
 
 {
   int iVar1;
   undefined8 uVar2;
-  ScreenPlacement *pSStack00000014;
+  undefined4 uStack00000014;
   float local_230;
   int aiStack_220 [100];
   code *local_90 [4];
@@ -287,7 +285,7 @@ void CG_PerfDrawJobs(ScreenPlacement *param_1)
   vec4_t *local_2c;
   char *local_28;
   
-  pSStack00000014 = param_1;
+  uStack00000014 = param_1;
   iVar1 = _Dvar_GetInt__YAHPBUdvar_t___Z(cg_drawJobsPerf);
   if (0 < iVar1) {
     for (local_80 = 0; local_80 < DAT_83673338; local_80 = local_80 + 1) {
@@ -311,18 +309,18 @@ void CG_PerfDrawJobs(ScreenPlacement *param_1)
       uStack_58 = 0;
       local_48 = *(undefined4 *)(aiStack_220[local_7c] + 0x2c);
       _CG_DrawStringExt__YAXPBUScreenPlacement__MMPBDABTvec4_t__HHMH_Z
-                (0,(double)local_230,0x402c000000000000,pSStack00000014,local_7c,0,local_48,
+                (0,(double)local_230,0x402c000000000000,uStack00000014,local_7c,0,local_48,
                  0xffffffff820eca30,1,1);
       local_44 = *(float *)(aiStack_220[local_7c] + 0xb8);
       uVar2 = 0x402c000000000000;
       _va__YAPADPBDZZ(0xffffffff8201bdd8,(double)local_44);
       _CG_DrawStringExt__YAXPBUScreenPlacement__MMPBDABTvec4_t__HHMH_Z
-                ((double)local_6c,(double)local_230,uVar2,pSStack00000014);
+                ((double)local_6c,(double)local_230,uVar2,uStack00000014);
       local_40 = *(int *)aiStack_220[local_7c];
       uVar2 = 0x402c000000000000;
       _va__YAPADPBDZZ(0xffffffff8201bdd4,*(undefined2 *)(local_40 + 0x20));
       _CG_DrawStringExt__YAXPBUScreenPlacement__MMPBDABTvec4_t__HHMH_Z
-                ((double)local_68,(double)local_230,uVar2,pSStack00000014);
+                ((double)local_68,(double)local_230,uVar2,uStack00000014);
       local_3c = *(int *)aiStack_220[local_7c];
       local_54 = (uint)*(ushort *)(local_3c + 0x22);
       if (local_54 < 1000) {
@@ -339,7 +337,7 @@ void CG_PerfDrawJobs(ScreenPlacement *param_1)
         local_28 = "++++";
       }
       _CG_DrawStringExt__YAXPBUScreenPlacement__MMPBDABTvec4_t__HHMH_Z
-                ((double)local_64,(double)local_230,0x402c000000000000,pSStack00000014);
+                ((double)local_64,(double)local_230,0x402c000000000000,uStack00000014);
       local_230 = local_230 + 12.0;
     }
     for (local_50 = 0; local_50 < DAT_83673338; local_50 = local_50 + 1) {

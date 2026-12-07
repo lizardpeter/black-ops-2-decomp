@@ -163,66 +163,67 @@ void _UI_BuildPlayerList__YAXW4LocalClientNum_t___Z(undefined4 param_1)
 }
 
 
-// 828DDF08  UI_FeederItemText  (line unknown)
+// 828DDF08  ?UI_FeederItemText@@YAPBDW4LocalClientNum_t@@W4UIContextIndex_t@@PAUitemDef_s@@MHHPAPAUMaterial@@PAM@Z  (line unknown)
 // global DAT_847af884 847af884 HighGlobal int (4)
 
-/* char const * __cdecl UI_FeederItemText(enum LocalClientNum_t,enum UIContextIndex_t,struct
-   itemDef_s *,float,int,int,struct Material * *,float *) */
-
-char * UI_FeederItemText(LocalClientNum_t param_1,UIContextIndex_t param_2,itemDef_s *param_3,
-                        float param_4,int param_5,int param_6,Material **param_7,float *param_8)
+char * _UI_FeederItemText__YAPBDW4LocalClientNum_t__W4UIContextIndex_t__PAUitemDef_s__MHHPAPAUMaterial__PAM_Z
+                 (double param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
+                 undefined8 param_5,int param_6,undefined4 param_7,undefined4 *param_8,
+                 undefined4 param_9)
 
 {
+  int iVar1;
   undefined8 in_r0;
-  undefined4 uVar1;
-  ControllerIndex_t CVar2;
+  undefined4 uVar2;
+  int iVar3;
   char cVar5;
-  char *pcVar3;
-  int iVar4;
-  LocalClientNum_t LStack00000014;
-  UIContextIndex_t UStack0000001c;
-  itemDef_s *piStack00000024;
+  char *pcVar4;
+  undefined4 uStack00000014;
+  undefined4 uStack0000001c;
+  undefined4 uStack00000024;
   float fStack0000002c;
   int iStack00000034;
-  Material **ppMStack0000003c;
-  Material **ppMStack00000044;
+  undefined4 uStack0000003c;
+  undefined4 *puStack00000044;
+  undefined4 uStack0000004c;
   char *local_28;
   
-  LStack00000014 = param_1;
-  UStack0000001c = param_2;
-  piStack00000024 = param_3;
-  fStack0000002c = param_4;
+  fStack0000002c = (float)param_1;
+  uStack00000014 = param_2;
+  uStack0000001c = param_3;
+  uStack00000024 = param_4;
   iStack00000034 = param_6;
-  ppMStack0000003c = param_7;
-  ppMStack00000044 = (Material **)param_8;
-  uVar1 = _Item_GetListBoxDef__YAPAUlistBoxDef_s__PAUitemDef_s___Z(param_3,param_2,param_3,param_5);
-  CVar2 = _Com_LocalClient_GetControllerIndex__YA_AW4ControllerIndex_t__W4LocalClientNum_t___Z
-                    (LStack00000014);
-  if ((CVar2 == 0xffffffff) &&
+  uStack0000003c = param_7;
+  puStack00000044 = param_8;
+  uStack0000004c = param_9;
+  uVar2 = _Item_GetListBoxDef__YAPAUlistBoxDef_s__PAUitemDef_s___Z(param_4);
+  iVar3 = _Com_LocalClient_GetControllerIndex__YA_AW4ControllerIndex_t__W4LocalClientNum_t___Z
+                    (uStack00000014);
+  if ((iVar3 == -1) &&
      (cVar5 = Assert_MyHandler(0xffffffff820c9f30,0x292,0,0xffffffff82002348,0xffffffff8200143a),
      cVar5 == '\0')) {
     trapWord(0x1f,in_r0,0x16);
   }
-  *ppMStack00000044 = (Material *)0x0;
-  iVar4 = (int)fStack0000002c;
-  if (iVar4 < 0xe) {
-    if (iVar4 == 0xd) {
-      pcVar3 = (char *)_UI_FeederItemText_ServerStatus__YAPBDHH_Z(iStack00000034,ppMStack0000003c);
-      return pcVar3;
+  *puStack00000044 = 0;
+  iVar1 = (int)fStack0000002c;
+  if (iVar1 < 0xe) {
+    if (iVar1 == 0xd) {
+      pcVar4 = (char *)_UI_FeederItemText_ServerStatus__YAPBDHH_Z(iStack00000034,uStack0000003c);
+      return pcVar4;
     }
-    if (iVar4 == 1) {
-      pcVar3 = UI_FeederItemText_Maps
-                         (CVar2,piStack00000024,iStack00000034,(int)ppMStack0000003c,
-                          ppMStack00000044);
-      return pcVar3;
+    if (iVar1 == 1) {
+      pcVar4 = (char *)_UI_FeederItemText_Maps__YAPBDW4ControllerIndex_t__PAUitemDef_s__HHPAPAUMaterial___Z
+                                 (iVar3,uStack00000024,iStack00000034,uStack0000003c,puStack00000044
+                                 );
+      return pcVar4;
     }
-    if (iVar4 == 2) {
-      pcVar3 = UI_FeederItemText_Servers
-                         (LStack00000014,UStack0000001c,iStack00000034,(int)ppMStack0000003c,
-                          ppMStack00000044);
-      return pcVar3;
+    if (iVar1 == 2) {
+      pcVar4 = (char *)_UI_FeederItemText_Servers__YAPBDW4LocalClientNum_t__W4UIContextIndex_t__HHPAPAUMaterial___Z
+                                 (uStack00000014,uStack0000001c,iStack00000034,uStack0000003c,
+                                  puStack00000044);
+      return pcVar4;
     }
-    if (iVar4 == 7) {
+    if (iVar1 == 7) {
       if ((-1 < iStack00000034) && (iStack00000034 < DAT_847af884)) {
         return &DAT_847af888 + iStack00000034 * 0x20;
       }
@@ -230,64 +231,60 @@ char * UI_FeederItemText(LocalClientNum_t param_1,UIContextIndex_t param_2,itemD
     }
   }
   else {
-    if (iVar4 == 0x1b) {
+    if (iVar1 == 0x1b) {
       if ((-1 < iStack00000034) &&
-         (iVar4 = _Playlist_GetGametypeCount__YAHXZ(), iStack00000034 < iVar4)) {
-        pcVar3 = Playlist_GetGametypeLocalizedName(iStack00000034);
-        return pcVar3;
+         (iVar3 = _Playlist_GetGametypeCount__YAHXZ(), iStack00000034 < iVar3)) {
+        pcVar4 = (char *)_Playlist_GetGametypeLocalizedName__YAPBDH_Z(iStack00000034);
+        return pcVar4;
       }
       local_28 = "";
       return local_28;
     }
-    if (iVar4 == 0x36) {
-      pcVar3 = (char *)_UI_FeederItemText_DynamicMenu__YAPBDW4UIContextIndex_t__HHPAUlistBoxDef_s__PAPAUMaterial___Z
-                                 (UStack0000001c,iStack00000034,ppMStack0000003c,uVar1,
-                                  ppMStack00000044);
-      return pcVar3;
+    if (iVar1 == 0x36) {
+      pcVar4 = (char *)_UI_FeederItemText_DynamicMenu__YAPBDW4UIContextIndex_t__HHPAUlistBoxDef_s__PAPAUMaterial___Z
+                                 (uStack0000001c,iStack00000034,uStack0000003c,uVar2,puStack00000044
+                                 );
+      return pcVar4;
     }
-    if (iVar4 == 0x5b) {
-      pcVar3 = (char *)_UI_FeederItemText_ServerStatusScoreboard__YAPBDHH_Z
-                                 (iStack00000034,ppMStack0000003c);
-      return pcVar3;
+    if (iVar1 == 0x5b) {
+      pcVar4 = (char *)_UI_FeederItemText_ServerStatusScoreboard__YAPBDHH_Z
+                                 (iStack00000034,uStack0000003c);
+      return pcVar4;
     }
   }
   return "";
 }
 
 
-// 828DE130  UI_FeederItemText_Servers  (line unknown)
+// 828DE130  ?UI_FeederItemText_Servers@@YAPBDW4LocalClientNum_t@@W4UIContextIndex_t@@HHPAPAUMaterial@@@Z  (line unknown)
 // global ui_netSource 847a6360 HighGlobal dvar_t * (4)
 // global DAT_847d03fc 847d03fc HighGlobal int (4)
 // global DAT_834c7a20 834c7a20 HighGlobal uint (4)
 // global DAT_847a5090 847a5090 HighGlobal int (4)
 
-/* char const * __cdecl UI_FeederItemText_Servers(enum LocalClientNum_t,enum
-   UIContextIndex_t,int,int,struct Material * *) */
-
-char * UI_FeederItemText_Servers
-                 (LocalClientNum_t param_1,UIContextIndex_t param_2,int param_3,int param_4,
-                 Material **param_5)
+undefined8
+_UI_FeederItemText_Servers__YAPBDW4LocalClientNum_t__W4UIContextIndex_t__HHPAPAUMaterial___Z
+          (undefined4 param_1,undefined4 param_2,int param_3,uint param_4,undefined4 *param_5)
 
 {
   int iVar3;
   undefined4 uVar4;
   char *pcVar5;
-  Material *pMVar6;
   undefined8 uVar1;
   undefined8 uVar2;
-  LocalClientNum_t LStack00000014;
-  UIContextIndex_t UStack0000001c;
+  undefined4 uStack00000014;
+  undefined4 uStack0000001c;
   int iStack00000024;
   uint uStack0000002c;
-  Material **ppMStack00000034;
+  undefined4 *puStack00000034;
   
-  LStack00000014 = param_1;
-  UStack0000001c = param_2;
+  uStack00000014 = param_1;
+  uStack0000001c = param_2;
   iStack00000024 = param_3;
   uStack0000002c = param_4;
-  ppMStack00000034 = param_5;
+  puStack00000034 = param_5;
   iVar3 = _UI_UIContext_GetInfo__YAPAUuiInfo_s__W4UIContextIndex_t___Z(param_2);
-  _UI_UpdateDisplayServers__YAXW4LocalClientNum_t__PAUuiInfo_s___Z(LStack00000014,iVar3);
+  _UI_UpdateDisplayServers__YAXW4LocalClientNum_t__PAUuiInfo_s___Z(uStack00000014,iVar3);
   uVar4 = _Dvar_GetInt__YAHPBUdvar_t___Z(ui_netSource);
   if ((-1 < iStack00000024) && (iStack00000024 < DAT_847d03fc)) {
     if ((DAT_834c7a20 != uStack0000002c) || (*(int *)(iVar3 + 8) + 5000 < DAT_847a5090)) {
@@ -302,67 +299,65 @@ char * UI_FeederItemText_Servers
     if (uStack0000002c < 7) {
       if (uStack0000002c == 0) {
         if (0 < DAT_847d03fc) {
-          pMVar6 = (Material *)
-                   _Material_RegisterHandle__YAPAUMaterial__PBDH_NH_Z
-                             (0xffffffff820c9f68,7,1,0xffffffffffffffff);
-          *ppMStack00000034 = pMVar6;
+          uVar4 = _Material_RegisterHandle__YAPAUMaterial__PBDH_NH_Z
+                            (0xffffffff820c9f68,7,1,0xffffffffffffffff);
+          *puStack00000034 = uVar4;
         }
-        pcVar5 = "";
+        uVar2 = 0xffffffff8200143a;
       }
       else if (uStack0000002c == 1) {
         if (iStack00000024 == (iStack00000024 / 2) * 2) {
-          pMVar6 = (Material *)
-                   _Material_RegisterHandle__YAPAUMaterial__PBDH_NH_Z
-                             (0xffffffff82019590,7,1,0xffffffffffffffff);
-          *ppMStack00000034 = pMVar6;
+          uVar4 = _Material_RegisterHandle__YAPAUMaterial__PBDH_NH_Z
+                            (0xffffffff82019590,7,1,0xffffffffffffffff);
+          *puStack00000034 = uVar4;
         }
-        pcVar5 = "";
+        uVar2 = 0xffffffff8200143a;
       }
       else if (uStack0000002c == 2) {
         if (iVar3 < 1) {
-          pcVar5 = (char *)_Info_ValueForKey__YAPBDPBD0_Z(0xffffffff847a4c90,0xffffffff820c9f60);
+          uVar2 = _Info_ValueForKey__YAPBDPBD0_Z(0xffffffff847a4c90,0xffffffff820c9f60);
         }
         else {
           uVar2 = _Info_ValueForKey__YAPBDPBD0_Z(0xffffffff847a4c90,0xffffffff8203631c);
           _I_strncpyz__YAXPADPBDH_Z(0xffffffff847a4c68,uVar2,0x26);
-          pcVar5 = &DAT_847a4c68;
+          uVar2 = 0xffffffff847a4c68;
         }
       }
       else if (uStack0000002c == 3) {
         _Info_ValueForKey__YAPBDPBD0_Z(0xffffffff847a4c90,0xffffffff82026dd0);
-        pcVar5 = (char *)_UI_GetMapDisplayName__YAPBDPBD_Z();
+        uVar2 = _UI_GetMapDisplayName__YAPBDPBD_Z();
       }
       else if (uStack0000002c == 4) {
         uVar2 = _Info_ValueForKey__YAPBDPBD0_Z(0xffffffff847a4c90,0xffffffff82026e88);
         uVar1 = _Info_ValueForKey__YAPBDPBD0_Z(0xffffffff847a4c90,0xffffffff8201927c);
         _Com_sprintf__YAHPADHPBDZZ(0xffffffff847a4c68,0x26,0xffffffff820c9f58,uVar1,uVar2);
-        pcVar5 = &DAT_847a4c68;
+        uVar2 = 0xffffffff847a4c68;
       }
       else if (uStack0000002c == 5) {
         iVar3 = _Info_ValueForKey__YAPBDPBD0_Z(0xffffffff847a4c90,0xffffffff82036308);
         if ((iVar3 == 0) ||
            (pcVar5 = (char *)_Info_ValueForKey__YAPBDPBD0_Z(0xffffffff847a4c90,0xffffffff82036308),
            *pcVar5 == '\0')) {
-          pcVar5 = "?";
+          uVar2 = 0xffffffff8200c02c;
         }
         else {
           uVar2 = _Info_ValueForKey__YAPBDPBD0_Z(0xffffffff847a4c90,0xffffffff82036308);
-          pcVar5 = (char *)_UI_GetGameTypeDisplayName__YAPBDPBD0_Z(uVar2,0);
+          uVar2 = _UI_GetGameTypeDisplayName__YAPBDPBD0_Z(uVar2,0);
         }
       }
       else if (iVar3 < 1) {
-        pcVar5 = "...";
+        uVar2 = 0xffffffff82010e78;
       }
       else {
-        pcVar5 = (char *)_Info_ValueForKey__YAPBDPBD0_Z(0xffffffff847a4c90,0xffffffff820369d0);
+        uVar2 = _Info_ValueForKey__YAPBDPBD0_Z(0xffffffff847a4c90,0xffffffff820369d0);
       }
     }
     else {
-      pcVar5 = "Dt";
+      uVar2 = 0xffffffff820c9f54;
     }
-    return pcVar5;
+    return uVar2;
   }
-  return "";
+  return 0xffffffff8200143a;
 }
 
 

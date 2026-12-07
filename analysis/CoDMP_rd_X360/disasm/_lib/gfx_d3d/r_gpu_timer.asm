@@ -945,13 +945,119 @@ LAB_8332dbec:
   8332DC00  90C1005C             stw r6,0x5c(r1)
 LAB_8332dc04:
   8332DC04  4B663EBD             bl 0x82991ac0
+  8332DC08  3CA085AC             lis r5,-0x7a54
+  8332DC0C  808546B0             lwz r4,0x46b0(r5)
+  8332DC10  90810054             stw r4,0x54(r1)
+  8332DC14  80810054             lwz r4,0x54(r1)
+  8332DC18  3C6085AC             lis r3,-0x7a54
+  8332DC1C  806346AC             lwz r3,0x46ac(r3)
+  8332DC20  48000819             bl 0x8332e438
+  8332DC24  81610054             lwz r11,0x54(r1)
+  8332DC28  3D4085AC             lis r10,-0x7a54
+  8332DC2C  916A46AC             stw r11,0x46ac(r10)
+  8332DC30  81210054             lwz r9,0x54(r1)
+  8332DC34  1D090530             mulli r8,r9,0x530
+  8332DC38  3CE085AB             lis r7,-0x7a55
+  8332DC3C  38C78FB0             subi r6,r7,0x7050
+  8332DC40  7CA64214             add r5,r6,r8
+  8332DC44  90A10058             stw r5,0x58(r1)
+  8332DC48  80610058             lwz r3,0x58(r1)
+  8332DC4C  48000485             bl 0x8332e0d0
+  8332DC50  80610058             lwz r3,0x58(r1)
+  8332DC54  4800015D             bl 0x8332ddb0
+  8332DC58  80810054             lwz r4,0x54(r1)
+  8332DC5C  3C6085AC             lis r3,-0x7a54
+  8332DC60  9083DBF8             stw r4,-0x2408(r3)
+  8332DC64  81610058             lwz r11,0x58(r1)
+  8332DC68  3D4085AC             lis r10,-0x7a54
+  8332DC6C  812ADBF8             lwz r9,-0x2408(r10)
+  8332DC70  1D090148             mulli r8,r9,0x148
+  8332DC74  3CE085AC             lis r7,-0x7a54
+  8332DC78  38C7DBF8             subi r6,r7,0x2408
+  8332DC7C  38A60008             addi r5,r6,0x8
+  8332DC80  808B0004             lwz r4,0x4(r11)
+  8332DC84  7C85412E             stwx r4,r5,r8
+  8332DC88  80610058             lwz r3,0x58(r1)
+  8332DC8C  3D6085AC             lis r11,-0x7a54
+  8332DC90  814BDBF8             lwz r10,-0x2408(r11)
+  8332DC94  1D2A0148             mulli r9,r10,0x148
+  8332DC98  3D0085AC             lis r8,-0x7a54
+  8332DC9C  38E8DBF8             subi r7,r8,0x2408
+  8332DCA0  38C70008             addi r6,r7,0x8
+  8332DCA4  7CA64A14             add r5,r6,r9
+  8332DCA8  80830008             lwz r4,0x8(r3)
+  8332DCAC  90850004             stw r4,0x4(r5)
+  8332DCB0  3C6085AC             lis r3,-0x7a54
+  8332DCB4  8163DBF0             lwz r11,-0x2410(r3)
+  8332DCB8  556A103A             rlwinm r10,r11,0x2,0x0,0x1d
+  8332DCBC  3D20834F             lis r9,-0x7cb1
+  8332DCC0  39092634             addi r8,r9,0x2634
+  8332DCC4  7CE8502E             lwzx r7,r8,r10
+  8332DCC8  3CC085AC             lis r6,-0x7a54
+  8332DCCC  38A6DBB0             subi r5,r6,0x2450
+  8332DCD0  90E5000C             stw r7,0xc(r5)
+  8332DCD4  3C8085AC             lis r4,-0x7a54
+  8332DCD8  8064DBF0             lwz r3,-0x2410(r4)
+  8332DCDC  546B103A             rlwinm r11,r3,0x2,0x0,0x1d
+  8332DCE0  3D40834F             lis r10,-0x7cb1
+  8332DCE4  392A266C             addi r9,r10,0x266c
+  8332DCE8  7D09582E             lwzx r8,r9,r11
+  8332DCEC  3CE085AC             lis r7,-0x7a54
+  8332DCF0  38C7DBB0             subi r6,r7,0x2450
+  8332DCF4  91060010             stw r8,0x10(r6)
+  8332DCF8  3CA085AC             lis r5,-0x7a54
+  8332DCFC  8085DBF0             lwz r4,-0x2410(r5)
+  8332DD00  2F04000D             cmpwi cr6,r4,0xd
+  8332DD04  419A0090             beq cr6,0x8332dd94
+  8332DD08  3C6085AC             lis r3,-0x7a54
+  8332DD0C  8163DBF0             lwz r11,-0x2410(r3)
+  8332DD10  2F0B0001             cmpwi cr6,r11,0x1
+  8332DD14  409A0014             bne cr6,0x8332dd28
+  8332DD18  3D4085AB             lis r10,-0x7a55
+  8332DD1C  812A8FA8             lwz r9,-0x7058(r10)
+  8332DD20  91210060             stw r9,0x60(r1)
+  8332DD24  48000010             b 0x8332dd34
+LAB_8332dd28:
+  8332DD28  3D0085AB             lis r8,-0x7a55
+  8332DD2C  80E88FAC             lwz r7,-0x7054(r8)
+  8332DD30  90E10060             stw r7,0x60(r1)
+LAB_8332dd34:
+  8332DD34  80C10060             lwz r6,0x60(r1)
+  8332DD38  3CA085AC             lis r5,-0x7a54
+  8332DD3C  3885DBB0             subi r4,r5,0x2450
+  8332DD40  90C4001C             stw r6,0x1c(r4)
+  8332DD44  3C6085AC             lis r3,-0x7a54
+  8332DD48  8163DBF0             lwz r11,-0x2410(r3)
+  8332DD4C  2F0B0001             cmpwi cr6,r11,0x1
+  8332DD50  409A0014             bne cr6,0x8332dd64
+  8332DD54  3D40834F             lis r10,-0x7cb1
+  8332DD58  392A2590             addi r9,r10,0x2590
+  8332DD5C  91210064             stw r9,0x64(r1)
+  8332DD60  48000010             b 0x8332dd70
+LAB_8332dd64:
+  8332DD64  3D00834F             lis r8,-0x7cb1
+  8332DD68  38E824E8             addi r7,r8,0x24e8
+  8332DD6C  90E10064             stw r7,0x64(r1)
+LAB_8332dd70:
+  8332DD70  80C10064             lwz r6,0x64(r1)
+  8332DD74  3CA085AC             lis r5,-0x7a54
+  8332DD78  3885DBB0             subi r4,r5,0x2450
+  8332DD7C  90C40020             stw r6,0x20(r4)
+  8332DD80  3C6085AC             lis r3,-0x7a54
+  8332DD84  3883DBB0             subi r4,r3,0x2450
+  8332DD88  3D6085AC             lis r11,-0x7a54
+  8332DD8C  386BDBF8             subi r3,r11,0x2408
+  8332DD90  48077C81             bl 0x833a5a10
+LAB_8332dd94:
+  8332DD94  4B663DED             bl 0x82991b80
+  8332DD98  4BD201B9             bl 0x8304df50
 LAB_8332dd9c:
   8332DD9C  38210070             addi r1,r1,0x70
   8332DDA0  8181FFF8             lwz r12,-0x8(r1)
   8332DDA4  7D8803A6             mtspr LR,r12
   8332DDA8  4E800020             blr
 
-; 8332DDB0  R_GPU_CalcDerivedTimers  (line unknown)
+; 8332DDB0  ?R_GPU_CalcDerivedTimers@@YAXPAUGPUTimerFrame@@@Z  (line unknown)
   8332DDB0  90610014             stw r3,0x14(r1)
   8332DDB4  3960FFFF             li r11,-0x1
   8332DDB8  9161FFE0             stw r11,-0x20(r1)
@@ -1401,7 +1507,7 @@ LAB_8332e3f8:
   8332E42C  9107DBEC             stw r8,-0x2414(r7)
   8332E430  4E800020             blr
 
-; 8332E438  R_GPU_FreeInterveningTimeStamps  (line unknown)
+; 8332E438  ?R_GPU_FreeInterveningTimeStamps@@YAXHH@Z  (line unknown)
   8332E438  7D8802A6             mfspr r12,LR
   8332E43C  9181FFF8             stw r12,-0x8(r1)
   8332E440  9421FF90             stwu r1,-0x70(r1)

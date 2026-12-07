@@ -9,11 +9,9 @@ undefined8 _ControlFPNoop_OAPIPELINE__YAIIH_Z(void)
 }
 
 
-// 830F0680  AssertIsRoundToNearestFPMode  (line unknown)
+// 830F0680  ?AssertIsRoundToNearestFPMode@OAPIPELINE@@YAXXZ  (line unknown)
 
-/* void __cdecl OAPIPELINE::AssertIsRoundToNearestFPMode(void) */
-
-void OAPIPELINE::AssertIsRoundToNearestFPMode(void)
+void _AssertIsRoundToNearestFPMode_OAPIPELINE__YAXXZ(void)
 
 {
   return;

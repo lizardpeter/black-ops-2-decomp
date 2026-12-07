@@ -1259,7 +1259,7 @@ LAB_829f30bc:
   829F30C4  7D8803A6             mtspr LR,r12
   829F30C8  4E800020             blr
 
-; 829F30D0  DObjGetModelRemote  (line unknown)
+; 829F30D0  ?DObjGetModelRemote@@YAPAUXModel@@PBUDObj@@H@Z  (line unknown)
   829F30D0  7D8802A6             mfspr r12,LR
   829F30D4  9181FFF8             stw r12,-0x8(r1)
   829F30D8  9421FFA0             stwu r1,-0x60(r1)

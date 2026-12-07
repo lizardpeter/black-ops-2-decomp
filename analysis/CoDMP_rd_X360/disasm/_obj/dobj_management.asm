@@ -1423,10 +1423,10 @@ LAB_82863df8:
   82863E00  7D8803A6             mtspr LR,r12
   82863E04  4E800020             blr
 
-; 82863E08  DB_SaveDObjs  (line unknown)
+; 82863E08  ?DB_SaveDObjs@@YAXXZ  (line unknown)
   82863E08  4E800020             blr
 
-; 82863E10  DB_LoadDObjs  (line unknown)
+; 82863E10  ?DB_LoadDObjs@@YAXXZ  (line unknown)
   82863E10  4E800020             blr
 
 ; 82863E18  ?Com_GetClientDObj@@YAPAUDObj@@HW4LocalClientNum_t@@@Z  (line unknown)

@@ -373,11 +373,38 @@ void _UI_DrawCustomEmblem__YAXW4UIContextIndex_t__PBUrectDef_s__ABTvec4_t___Z
 // 828D88E8  ?UI_DrawCustomEmblemInternal@@YAXW4UIContextIndex_t@@PBUrectDef_s@@ABTvec4_t@@PAUCompositeEmblemLayer@@H_N@Z  (line unknown)
 
 void _UI_DrawCustomEmblemInternal__YAXW4UIContextIndex_t__PBUrectDef_s__ABTvec4_t__PAUCompositeEmblemLayer__H_N_Z
-               (void)
+               (undefined8 param_1,float *param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_26();
+  float fVar1;
+  float fVar2;
+  undefined4 uVar4;
+  undefined8 uVar3;
+  char cVar5;
+  char in_r8;
+  float local_50;
+  float local_4c;
+  float local_48;
+  float local_44 [17];
+  
+  uVar4 = __savegprlr_26();
+  local_44[0] = *param_2;
+  local_48 = param_2[1];
+  local_50 = param_2[2];
+  local_4c = param_2[3];
+  fVar1 = param_2[5];
+  fVar2 = param_2[4];
+  uVar3 = _ScrPlace_GetViewUIContext__YAPBUScreenPlacement__W4UIContextIndex_t___Z(uVar4);
+  _ScrPlace_ApplyRect__YAXPBUScreenPlacement__PAM111HH_Z
+            (uVar3,local_44,&local_48,&local_50,&local_4c,fVar2,fVar1);
+  cVar5 = _CL_CompositeDrawEmblemPhysical__YA_NMMMMABTvec4_t__PAUCompositeEmblemLayer__H_N_Z
+                    ((double)local_44[0],(double)local_48,(double)local_50,(double)local_4c);
+  if ((cVar5 == '\0') && (in_r8 != '\0')) {
+    _CL_DrawSpinnerPhysical__YAXMMMMABTvec4_t___Z
+              ((double)local_44[0],(double)local_48,(double)local_50,(double)local_4c);
+  }
+  __restgprlr_26();
+  return;
 }
 
 
@@ -2589,12 +2616,27 @@ LAB_828dc040:
 
 
 // 828DC228  ?UI_EmblemSetProfile_f@@YAXXZ  (line unknown)
+// global DAT_847a4040 847a4040 HighGlobal undefined8 (8)
+// global DAT_834c7878 834c7878 HighGlobal undefined2 (2)
 
 void _UI_EmblemSetProfile_f__YAXXZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  undefined2 uVar1;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  
   __savegprlr_29();
+  _LiveCounter_AddToQueueByName__YAXPBD_J_Z(0xffffffff820c990c,1);
+  _PCache_Lock__YAXXZ();
+  uVar2 = DAT_847a4040;
+  uVar1 = DAT_834c7878;
+  uVar3 = _Cmd_LocalControllerIndex__YA_AW4ControllerIndex_t__XZ();
+  _PCache_SetProfileEmblem__YAXW4ControllerIndex_t__PBUCompositeEmblemLayer__H_KF_Z
+            (uVar3,0xffffffff847a3930,0x20,uVar2,uVar1);
+  _PCache_Unlock__YAXXZ();
+  __restgprlr_29();
+  return;
 }
 
 

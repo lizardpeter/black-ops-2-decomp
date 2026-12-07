@@ -20,7 +20,7 @@
   829A6508  90610014             stw r3,0x14(r1)
   829A650C  4E800020             blr
 
-; 829A6510  VCS_SetScreen  (line unknown)
+; 829A6510  ?VCS_SetScreen@@YAXPAUMachine@@PAXHH@Z  (line unknown)
   829A6510  90610014             stw r3,0x14(r1)
   829A6514  9081001C             stw r4,0x1c(r1)
   829A6518  90A10024             stw r5,0x24(r1)
@@ -917,7 +917,7 @@ LAB_829a7120:
   829A71BC  7D8803A6             mtspr LR,r12
   829A71C0  4E800020             blr
 
-; 829A71C8  VCS_SetInput  (line unknown)
+; 829A71C8  ?VCS_SetInput@@YAXPAUMachine@@HH_N@Z  (line unknown)
   829A71C8  90610014             stw r3,0x14(r1)
   829A71CC  9081001C             stw r4,0x1c(r1)
   829A71D0  90A10024             stw r5,0x24(r1)
@@ -1028,7 +1028,7 @@ LAB_829a731c:
   829A7348  99490012             stb r10,0x12(r9)
   829A734C  4E800020             blr
 
-; 829A7350  VCS_SetPaddle  (line unknown)
+; 829A7350  ?VCS_SetPaddle@@YAXPAUMachine@@HM@Z  (line unknown)
   829A7350  90610014             stw r3,0x14(r1)
   829A7354  9081001C             stw r4,0x1c(r1)
   829A7358  D0210024             stfs f1,0x24(r1)
@@ -1158,7 +1158,7 @@ LAB_829a7504:
 LAB_829a7524:
   829A7524  4E800020             blr
 
-; 829A7528  VCS_PressReset  (line unknown)
+; 829A7528  ?VCS_PressReset@@YAXPAUMachine@@@Z  (line unknown)
   829A7528  90610014             stw r3,0x14(r1)
   829A752C  81610014             lwz r11,0x14(r1)
   829A7530  894B0013             lbz r10,0x13(r11)
@@ -1168,7 +1168,7 @@ LAB_829a7524:
   829A7540  98E80013             stb r7,0x13(r8)
   829A7544  4E800020             blr
 
-; 829A7548  VCS_PressSelect  (line unknown)
+; 829A7548  ?VCS_PressSelect@@YAXPAUMachine@@@Z  (line unknown)
   829A7548  90610014             stw r3,0x14(r1)
   829A754C  81610014             lwz r11,0x14(r1)
   829A7550  894B0013             lbz r10,0x13(r11)
@@ -1335,7 +1335,7 @@ LAB_829a7758:
   829A77A4  7D8803A6             mtspr LR,r12
   829A77A8  4E800020             blr
 
-; 829A77B0  VCS_RunFrame  (line unknown)
+; 829A77B0  ?VCS_RunFrame@@YA_NPAUMachine@@@Z  (line unknown)
   829A77B0  7D8802A6             mfspr r12,LR
   829A77B4  9181FFF8             stw r12,-0x8(r1)
   829A77B8  9421FFA0             stwu r1,-0x60(r1)
@@ -1423,7 +1423,7 @@ LAB_829a7880:
   829A78EC  7D8803A6             mtspr LR,r12
   829A78F0  4E800020             blr
 
-; 829A78F8  RunMOS  (line unknown)
+; 829A78F8  ?RunMOS@@YAXPIAUMachine@@@Z  (line unknown)
   829A78F8  7D8802A6             mfspr r12,LR
   829A78FC  9181FFF8             stw r12,-0x8(r1)
   829A7900  FBC1FFE8             std r30,-0x18(r1)
@@ -2902,7 +2902,7 @@ LAB_829a8d64:
   829A8E24  7D8803A6             mtspr LR,r12
   829A8E28  4E800020             blr
 
-; 829A8E30  SetNZ  (line unknown)
+; 829A8E30  ?SetNZ@@YAXPAUMOSState@@E@Z  (line unknown)
   829A8E30  90610014             stw r3,0x14(r1)
   829A8E34  9881001F             stb r4,0x1f(r1)
   829A8E38  8961001F             lbz r11,0x1f(r1)
@@ -6049,7 +6049,7 @@ LAB_829abf24:
   829ABF74  7D8803A6             mtspr LR,r12
   829ABF78  4E800020             blr
 
-; 829ABF80  PushWord  (line unknown)
+; 829ABF80  ?PushWord@@YAXPAUMachine@@G@Z  (line unknown)
   829ABF80  7D8802A6             mfspr r12,LR
   829ABF84  9181FFF8             stw r12,-0x8(r1)
   829ABF88  9421FFA0             stwu r1,-0x60(r1)
@@ -6070,7 +6070,7 @@ LAB_829abf24:
   829ABFC4  7D8803A6             mtspr LR,r12
   829ABFC8  4E800020             blr
 
-; 829ABFD0  PopWord  (line unknown)
+; 829ABFD0  ?PopWord@@YAGPAUMachine@@@Z  (line unknown)
   829ABFD0  7D8802A6             mfspr r12,LR
   829ABFD4  9181FFF8             stw r12,-0x8(r1)
   829ABFD8  9421FFA0             stwu r1,-0x60(r1)
@@ -6507,7 +6507,7 @@ LAB_829ac664:
   829AC66C  7D8803A6             mtspr LR,r12
   829AC670  4E800020             blr
 
-; 829AC678  GetDecimal  (line unknown)
+; 829AC678  ?GetDecimal@@YAHE@Z  (line unknown)
   829AC678  98610017             stb r3,0x17(r1)
   829AC67C  89610017             lbz r11,0x17(r1)
   829AC680  7D6A2670             srawi r10,r11,0x4
@@ -6525,7 +6525,7 @@ LAB_829ac664:
   829AC6B0  7C654214             add r3,r5,r8
   829AC6B4  4E800020             blr
 
-; 829AC6B8  GetBCD  (line unknown)
+; 829AC6B8  ?GetBCD@@YAEH@Z  (line unknown)
   829AC6B8  90610014             stw r3,0x14(r1)
   829AC6BC  81610014             lwz r11,0x14(r1)
   829AC6C0  2F0B0000             cmpwi cr6,r11,0x0
@@ -6555,7 +6555,7 @@ LAB_829ac6d4:
   829AC71C  8861FFF0             lbz r3,-0x10(r1)
   829AC720  4E800020             blr
 
-; 829AC728  AddWithCarry  (line unknown)
+; 829AC728  ?AddWithCarry@@YAEEEEPAE@Z  (line unknown)
   829AC728  98610017             stb r3,0x17(r1)
   829AC72C  9881001F             stb r4,0x1f(r1)
   829AC730  98A10027             stb r5,0x27(r1)
@@ -6648,7 +6648,7 @@ LAB_829ac878:
   829AC878  8861FFF4             lbz r3,-0xc(r1)
   829AC87C  4E800020             blr
 
-; 829AC880  UndefinedOp  (line unknown)
+; 829AC880  ?UndefinedOp@@YAXPAUMachine@@E@Z  (line unknown)
   829AC880  90610014             stw r3,0x14(r1)
   829AC884  9881001F             stb r4,0x1f(r1)
   829AC888  4E800020             blr

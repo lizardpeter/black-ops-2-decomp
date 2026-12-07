@@ -2,10 +2,31 @@
 
 // 822A8CF0  hmac_process  (line unknown)
 
-void hmac_process(void)
+void hmac_process(undefined8 param_1,ulonglong param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  int iVar1;
+  int iVar2;
+  FILE *pFVar3;
+  
+  iVar2 = __savegprlr_27();
+  if (iVar2 == 0) {
+    pFVar3 = __iob_func();
+    fprintf(pFVar3 + 2,"LTC_ARGCHK \'%s\' failure on line %d of file %s\n",0xffffffff8225b7c0,0x1e,
+            0xffffffff8225b7d0);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    pFVar3 = __iob_func();
+    fprintf(pFVar3 + 2,"LTC_ARGCHK \'%s\' failure on line %d of file %s\n",0xffffffff8225ad50,0x1f,
+            0xffffffff8225b7d0);
+  }
+  iVar1 = *(int *)(iVar2 + 0x70);
+  if (((-1 < iVar1) && (iVar1 < 0x20)) && ((&hash_descriptor)[iVar1 * 0x1a] != 0)) {
+    (**(code **)(&DAT_853b7a18 + iVar1 * 0x68))(iVar2,param_2,param_3);
+    __restgprlr_27();
+    return;
+  }
+  __restgprlr_27(0xb);
+  return;
 }
 

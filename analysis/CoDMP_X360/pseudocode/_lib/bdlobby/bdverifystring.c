@@ -38,11 +38,25 @@ void * __thiscall bdVerifyString::_scalar_deleting_destructor_(bdVerifyString *t
 
 // 82C14190  ?deserialize@bdVerifyString@@UAA_NV?$bdReference@VbdByteBuffer@@@@@Z  (line unknown)
 
-void _deserialize_bdVerifyString__UAA_NV__bdReference_VbdByteBuffer_____Z(void)
+void _deserialize_bdVerifyString__UAA_NV__bdReference_VbdByteBuffer_____Z
+               (undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  int iVar2;
+  ulonglong uVar1;
+  undefined1 local_40 [64];
+  
+  iVar2 = __savegprlr_27();
+  uVar1 = _readUInt32_bdByteBuffer__QAA_NAAI_Z(*(undefined4 *)param_2,local_40);
+  if ((uVar1 & 0xff) == 0) {
+    *(undefined1 *)(iVar2 + 4) = 0;
+  }
+  else {
+    *(undefined1 *)(iVar2 + 4) = 1;
+  }
+  __1__bdReference_VbdByteBuffer____QAA_XZ(param_2);
+  __restgprlr_27(uVar1);
+  return;
 }
 
 

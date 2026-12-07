@@ -19,7 +19,7 @@
   82C13F5C  5463083C             rlwinm r3,r3,0x1,0x0,0x1e
   82C13F60  4E800020             blr
 
-; 82C13F68  highBitNumber  (line unknown)
+; 82C13F68  ?highBitNumber@bdBitOperations@@SAII@Z  (line unknown)
   82C13F68  546B001E             rlwinm r11,r3,0x0,0x0,0xf
   82C13F6C  39400010             li r10,0x10
   82C13F70  216B0000             subfic r11,r11,0x0

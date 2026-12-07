@@ -3,3 +3,77 @@
 ; 82D08658  bsearch  (line unknown)
   82D08658  7D8802A6             mfspr r12,LR
   82D0865C  4BFF83CD             bl 0x82d00a28
+  82D08660  9421FF60             stwu r1,-0xa0(r1)
+  82D08664  3965FFFF             subi r11,r5,0x1
+  82D08668  7C791B78             or r25,r3,r3
+  82D0866C  7D6B31D6             mullw r11,r11,r6
+  82D08670  7CDE3378             or r30,r6,r6
+  82D08674  7CFA3B78             or r26,r7,r7
+  82D08678  7C9D2378             or r29,r4,r4
+  82D0867C  7F0B2214             add r24,r11,r4
+  82D08680  2B040000             cmplwi cr6,r4,0x0
+  82D08684  409A0028             bne cr6,0x82d086ac
+  82D08688  2B050000             cmplwi cr6,r5,0x0
+  82D0868C  419A0020             beq cr6,0x82d086ac
+LAB_82d08690:
+  82D08690  48001FE9             bl 0x82d0a678
+  82D08694  39600016             li r11,0x16
+  82D08698  91630000             stw r11,0x0(r3)
+  82D0869C  48006805             bl 0x82d0eea0
+LAB_82d086a0:
+  82D086A0  38600000             li r3,0x0
+LAB_82d086a4:
+  82D086A4  382100A0             addi r1,r1,0xa0
+  82D086A8  4BFF83D0             b 0x82d00a78
+LAB_82d086ac:
+  82D086AC  2B1E0000             cmplwi cr6,r30,0x0
+  82D086B0  419AFFE0             beq cr6,0x82d08690
+  82D086B4  2B1A0000             cmplwi cr6,r26,0x0
+  82D086B8  419AFFD8             beq cr6,0x82d08690
+  82D086BC  7F04C040             cmplw cr6,r4,r24
+  82D086C0  4199FFE0             bgt cr6,0x82d086a0
+LAB_82d086c4:
+  82D086C4  54BCF87F             rlwinm. r28,r5,0x1f,0x1,0x1f
+  82D086C8  4182006C             beq 0x82d08734
+  82D086CC  54BB07FF             rlwinm. r27,r5,0x0,0x1f,0x1f
+  82D086D0  7F8BE378             or r11,r28,r28
+  82D086D4  40820008             bne 0x82d086dc
+  82D086D8  397CFFFF             subi r11,r28,0x1
+LAB_82d086dc:
+  82D086DC  7D6BF1D6             mullw r11,r11,r30
+  82D086E0  7F4903A6             mtspr CTR,r26
+  82D086E4  7FEBEA14             add r31,r11,r29
+  82D086E8  7F23CB78             or r3,r25,r25
+  82D086EC  7FE4FB78             or r4,r31,r31
+  82D086F0  4E800421             bctrl
+  82D086F4  2C030000             cmpwi r3,0x0
+  82D086F8  41820034             beq 0x82d0872c
+  82D086FC  2F030000             cmpwi cr6,r3,0x0
+  82D08700  40980018             bge cr6,0x82d08718
+  82D08704  7F1EF850             subf r24,r30,r31
+  82D08708  2B1B0000             cmplwi cr6,r27,0x0
+  82D0870C  409A0010             bne cr6,0x82d0871c
+  82D08710  38BCFFFF             subi r5,r28,0x1
+  82D08714  4800000C             b 0x82d08720
+LAB_82d08718:
+  82D08718  7FBFF214             add r29,r31,r30
+LAB_82d0871c:
+  82D0871C  7F85E378             or r5,r28,r28
+LAB_82d08720:
+  82D08720  7F1DC040             cmplw cr6,r29,r24
+  82D08724  4099FFA0             ble cr6,0x82d086c4
+  82D08728  4BFFFF78             b 0x82d086a0
+LAB_82d0872c:
+  82D0872C  7FE3FB78             or r3,r31,r31
+  82D08730  4BFFFF74             b 0x82d086a4
+LAB_82d08734:
+  82D08734  2B050000             cmplwi cr6,r5,0x0
+  82D08738  419AFF68             beq cr6,0x82d086a0
+  82D0873C  7FA4EB78             or r4,r29,r29
+  82D08740  7F4903A6             mtspr CTR,r26
+  82D08744  7F23CB78             or r3,r25,r25
+  82D08748  4E800421             bctrl
+  82D0874C  3163FFFF             subic r11,r3,0x1
+  82D08750  7D6B5910             subfe r11,r11,r11
+  82D08754  7D63E838             and r3,r11,r29
+  82D08758  4BFFFF4C             b 0x82d086a4

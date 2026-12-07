@@ -27,12 +27,34 @@ void _Initialize_FacialDataUploader_Identity__QAAXXZ(undefined1 *param_1)
 
 
 // 82AB5A90  ?Cleanup@FacialDataUploader@Identity@@QAAXXZ  (line unknown)
+// global g_pIdentityData 84ef4a14 HighGlobal IdentityRuntimeState * (4)
+// ptradd PTRADD 84ef4a14 587444 1
+// ptradd PTRADD 84ef4a14 587444 1
 
 void _Cleanup_FacialDataUploader_Identity__QAAXXZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  undefined1 *puVar1;
+  undefined1 local_30 [48];
+  
+  puVar1 = (undefined1 *)__savegprlr_28();
+  if (*(int *)(puVar1 + 0x14) != 0) {
+    XamXlfsUninitializeUploadQueue(*(int *)(puVar1 + 0x14),local_30);
+    *(undefined4 *)(puVar1 + 0x14) = 0;
+  }
+  if (*(int *)(puVar1 + 0x10) != 0) {
+    RtlFreeHeap(*(undefined4 *)(Identity::g_pIdentityData + 0x8f6b4),0);
+    *(undefined4 *)(puVar1 + 0x10) = 0;
+  }
+  if (*(int *)(puVar1 + 8) != 0) {
+    RtlFreeHeap(*(undefined4 *)(Identity::g_pIdentityData + 0x8f6b4),0);
+    *(undefined4 *)(puVar1 + 8) = 0;
+  }
+  *puVar1 = 0;
+  *(undefined4 *)(puVar1 + 4) = 0;
+  *(undefined4 *)(puVar1 + 0xc) = 0;
+  __restgprlr_28();
+  return;
 }
 
 
@@ -53,27 +75,229 @@ void _XlfsUnmountNotifyCallback_FacialDataUploader_Identity__SAXPAXPBD_Z(void)
 }
 
 
-// 82AB5B80  StartRecording  (line unknown)
+// 82AB5B80  ?StartRecording@FacialDataUploader@Identity@@QAAJPBVTrackedFaceDescriptor@2@@Z  (line unknown)
+// global g_pIdentityData 84ef4a14 HighGlobal IdentityRuntimeState * (4)
+// ptradd PTRADD 84ef4a14 587444 1
+// ptradd PTRADD 84ef4a14 587444 1
 
-/* public: long __cdecl Identity::FacialDataUploader::StartRecording(class
-   Identity::TrackedFaceDescriptor const *) */
-
-long __thiscall
-Identity::FacialDataUploader::StartRecording
-          (FacialDataUploader *this,TrackedFaceDescriptor *param_1)
+void _StartRecording_FacialDataUploader_Identity__QAAJPBVTrackedFaceDescriptor_2__Z
+               (undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28(this,param_1);
+  int iVar2;
+  undefined8 uVar1;
+  int iVar3;
+  
+  iVar2 = __savegprlr_28();
+  if ((*(int *)(iVar2 + 0x10) == 0) && (*(int *)(iVar2 + 8) == 0)) {
+    iVar3 = *(int *)((int)param_2 + 0x9c98);
+    if (iVar3 == 0) {
+      iVar3 = 0;
+    }
+    else {
+      iVar3 = iVar3 * 0x7d4 + 8;
+    }
+    *(int *)(iVar2 + 0xc) = iVar3;
+    if (iVar3 == 0) {
+      uVar1 = 0xffffffff800700e8;
+    }
+    else {
+      iVar3 = RtlAllocateHeap(*(undefined4 *)(Identity::g_pIdentityData + 0x8f6b4),0);
+      *(int *)(iVar2 + 0x10) = iVar3;
+      if (iVar3 != 0) {
+        iVar3 = RtlAllocateHeap(*(undefined4 *)(Identity::g_pIdentityData + 0x8f6b4),0,0x400);
+        *(int *)(iVar2 + 8) = iVar3;
+        if (iVar3 != 0) {
+          *(undefined4 *)(iVar2 + 4) = 0;
+          uVar1 = _UploadFacialVec_TrackedFaceDescriptor_Identity__QBAJPAEK_Z
+                            (param_2,*(undefined4 *)(iVar2 + 0x10),*(undefined4 *)(iVar2 + 0xc));
+          goto LAB_82ab5c60;
+        }
+      }
+      uVar1 = 0xffffffff8007000e;
+    }
+  }
+  else {
+    uVar1 = 0xffffffff8000000a;
+  }
+LAB_82ab5c60:
+  __restgprlr_28(uVar1);
+  return;
 }
 
 
 // 82AB5C68  ?Upload@FacialDataUploader@Identity@@QAAJXZ  (line unknown)
+// global g_pIdentityData 84ef4a14 HighGlobal IdentityRuntimeState * (4)
+// ptradd PTRADD 84ef4a14 587444 1
+// ptradd PTRADD 84ef4a14 587444 1
+
+/* WARNING: Restarted to delay deadcode elimination for space: stack */
 
 void _Upload_FacialDataUploader_Identity__QAAJXZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_25();
+  int iVar1;
+  int iVar2;
+  char *pcVar4;
+  ulonglong uVar3;
+  int iVar5;
+  HANDLE pvVar6;
+  DWORD DVar7;
+  BOOL BVar8;
+  DWORD *lpBuffer;
+  undefined8 *puVar9;
+  ulonglong uVar10;
+  longlong lVar11;
+  DWORD local_2e0 [2];
+  undefined1 local_2d8 [8];
+  _SYSTEMTIME local_2d0;
+  undefined4 local_2c0 [2];
+  undefined8 uStack_2b8;
+  undefined4 local_2b0;
+  undefined4 uStack_2ac;
+  undefined4 local_2a8;
+  undefined4 local_2a4;
+  uchar **local_2a0;
+  undefined4 local_29c;
+  uint local_274;
+  code *local_270;
+  char local_260;
+  undefined1 auStack_25f [271];
+  CHAR local_150;
+  undefined1 auStack_14f [258];
+  undefined1 local_4d;
+  
+  pcVar4 = (char *)__savegprlr_25();
+  if (*(int *)(pcVar4 + 0x14) != 0) {
+    if (*pcVar4 == '\0') {
+      uVar3 = 0xffffffff8000000a;
+      goto LAB_82ab6044;
+    }
+    if ((*(int *)(pcVar4 + 0x10) != 0) && (*(int *)(pcVar4 + 8) != 0)) {
+      local_150 = '\0';
+      memset(auStack_14f,0,0x103);
+      local_260 = '\0';
+      memset(auStack_25f,0,0x103);
+      iVar1 = *(int *)(pcVar4 + 4);
+      iVar2 = *(int *)(pcVar4 + 0xc);
+      local_2e0[0] = 0;
+      local_2d0.wYear = 0;
+      local_2c0[0] = 0x104;
+      lpBuffer = (DWORD *)(pcVar4 + 4);
+      memset(&local_2d0.wMonth,0,0xe);
+      GetSystemTime(&local_2d0);
+      uVar10 = 0;
+      uVar3 = 0xffffffff80070525;
+      while (iVar5 = XUserGetSigninState(uVar10), iVar5 != 2) {
+        uVar10 = uVar10 + 1;
+        if (3 < (uVar10 & 0xffffffff)) goto LAB_82ab5dd8;
+      }
+      puVar9 = &uStack_2b8;
+      lVar11 = 9;
+      do {
+        puVar9 = puVar9 + 1;
+        *puVar9 = 0;
+        lVar11 = lVar11 + -1;
+      } while (lVar11 != 0);
+      local_2b0 = 0x48;
+      local_2a0 = &Identity::s_IdentityDataUploaderCertificate;
+      uStack_2ac = 3;
+      local_2a8 = 1;
+      local_2a4 = 0x18;
+      local_29c = 0x26c;
+      local_270 = _XlfsUnmountNotifyCallback_FacialDataUploader_Identity__SAXPAXPBD_Z;
+      local_274 = iVar1 + iVar2 + 0x1003U >> 0xc;
+      uVar3 = XamXlfsMountUploadQueueInstance
+                        (*(undefined4 *)(pcVar4 + 0x14),&local_2b0,&local_260,local_2c0);
+      if ((-1 < (longlong)uVar3) && (local_260 == '\0')) {
+        uVar3 = 0xffffffff80004005;
+      }
+LAB_82ab5dd8:
+      RtlEnterCriticalSection(pcVar4 + 0x18);
+      if (-1 < (int)uVar3) {
+        pcVar4[0x34] = pcVar4[0x34] + '\x01';
+        XamNuiIdentityGetSessionId();
+        RtlSnprintf(&local_150,0x104,0xffffffff8218b210,&local_260,local_2d0.wYear,local_2d0.wMonth,
+                    local_2d0.wDay,local_2d0.wHour);
+        local_4d = 0;
+        pvVar6 = CreateFileA(&local_150,0x40000000,0,(LPSECURITY_ATTRIBUTES)0x0,2,0x80,(HANDLE)0x0);
+        uVar10 = -(ulonglong)((longlong)(int)pvVar6 != 0xffffffffffffffff) & (longlong)(int)pvVar6;
+        if ((uVar10 & 0xffffffff) == 0) {
+          DVar7 = GetLastError();
+          uVar3 = (ulonglong)(int)DVar7;
+          if (0 < (int)DVar7) {
+            uVar3 = (ulonglong)DVar7 & 0xffff | 0xffffffff80070000;
+          }
+          if ((int)uVar3 < 0) goto LAB_82ab5f98;
+          uVar3 = 0xffffffff80004005;
+        }
+        if (-1 < (int)uVar3) {
+          pvVar6 = (HANDLE)uVar10;
+          BVar8 = WriteFile(pvVar6,lpBuffer,4,local_2e0,(LPOVERLAPPED)0x0);
+          if (BVar8 == 0) {
+            DVar7 = GetLastError();
+            uVar3 = (ulonglong)(int)DVar7;
+            if (0 < (int)DVar7) {
+              uVar3 = (ulonglong)DVar7 & 0xffff | 0xffffffff80070000;
+            }
+          }
+          if (-1 < (int)uVar3) {
+            BVar8 = WriteFile(pvVar6,*(LPCVOID *)(pcVar4 + 8),*lpBuffer,local_2e0,(LPOVERLAPPED)0x0)
+            ;
+            if (BVar8 == 0) {
+              DVar7 = GetLastError();
+              uVar3 = (ulonglong)(int)DVar7;
+              if (0 < (int)DVar7) {
+                uVar3 = (ulonglong)DVar7 & 0xffff | 0xffffffff80070000;
+              }
+            }
+            if (-1 < (int)uVar3) {
+              BVar8 = WriteFile(pvVar6,*(LPCVOID *)(pcVar4 + 0x10),*(DWORD *)(pcVar4 + 0xc),
+                                local_2e0,(LPOVERLAPPED)0x0);
+              if (BVar8 == 0) {
+                DVar7 = GetLastError();
+                uVar3 = (ulonglong)(int)DVar7;
+                if (0 < (int)DVar7) {
+                  uVar3 = (ulonglong)DVar7 & 0xffff | 0xffffffff80070000;
+                }
+              }
+              if (-1 < (int)uVar3) {
+                CloseHandle(pvVar6);
+              }
+            }
+          }
+        }
+      }
+LAB_82ab5f98:
+      RtlLeaveCriticalSection(pcVar4 + 0x18);
+      if (local_260 != '\0') {
+        XamXlfsUnmountUploadQueueInstance(*(undefined4 *)(pcVar4 + 0x14),&local_260,local_2d8);
+        local_260 = '\0';
+      }
+      RtlFreeHeap(*(undefined4 *)(Identity::g_pIdentityData + 0x8f6b4),0,
+                  *(undefined4 *)(pcVar4 + 0x10));
+      RtlFreeHeap(*(undefined4 *)(Identity::g_pIdentityData + 0x8f6b4),0,*(undefined4 *)(pcVar4 + 8)
+                 );
+      *pcVar4 = '\0';
+      pcVar4[0x10] = '\0';
+      pcVar4[0x11] = '\0';
+      pcVar4[0x12] = '\0';
+      pcVar4[0x13] = '\0';
+      pcVar4[8] = '\0';
+      pcVar4[9] = '\0';
+      pcVar4[10] = '\0';
+      pcVar4[0xb] = '\0';
+      *lpBuffer = 0;
+      pcVar4[0xc] = '\0';
+      pcVar4[0xd] = '\0';
+      pcVar4[0xe] = '\0';
+      pcVar4[0xf] = '\0';
+      goto LAB_82ab6044;
+    }
+  }
+  uVar3 = 0xffffffff8007000e;
+LAB_82ab6044:
+  __restgprlr_25(uVar3);
+  return;
 }
 

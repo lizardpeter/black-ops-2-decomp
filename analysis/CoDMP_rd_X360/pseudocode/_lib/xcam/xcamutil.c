@@ -91,15 +91,14 @@ LAB_833d4c3c:
 }
 
 
-// 833D4C48  XcamLookupFrameInterval  (line unknown)
+// 833D4C48  ?XcamLookupFrameInterval@XCAM@@YAKW4_XCAMFRAMERATE@@PAK@Z  (line unknown)
 
-/* unsigned long __cdecl XCAM::XcamLookupFrameInterval(enum _XCAMFRAMERATE,unsigned long *) */
-
-ulong XCAM::XcamLookupFrameInterval(_XCAMFRAMERATE param_1,ulong *param_2)
+undefined8
+_XcamLookupFrameInterval_XCAM__YAKW4_XCAMFRAMERATE__PAK_Z(ulonglong param_1,undefined4 *param_2)
 
 {
-  trapWord(6,(longlong)(int)param_1,0);
-  *param_2 = (ulong)(10000000 / (ulonglong)param_1);
+  trapWord(6,param_1,0);
+  *param_2 = (int)(10000000 / (param_1 & 0xffffffff));
   return 0;
 }
 
@@ -193,15 +192,14 @@ void _ApcNormalRoutine_XCAM__YAXPAX00_Z(undefined4 *param_1)
 }
 
 
-// 833D4D88  RetrieveFlashSettings  (line unknown)
+// 833D4D88  ?RetrieveFlashSettings@XCAM@@YAXXZ  (line unknown)
 // global g_lFlashBrightnessComp 85afd32c HighGlobal long (4)
 // global g_lFlashLightingComp 85afd330 HighGlobal long (4)
 // global g_bFlashAntiFlicker 85afd334 HighGlobal uchar (1)
 
 /* WARNING: Restarted to delay deadcode elimination for space: stack */
-/* void __cdecl XCAM::RetrieveFlashSettings(void) */
 
-void XCAM::RetrieveFlashSettings(void)
+void _RetrieveFlashSettings_XCAM__YAXXZ(void)
 
 {
   undefined2 local_20 [2];
@@ -209,20 +207,80 @@ void XCAM::RetrieveFlashSettings(void)
   
   local_20[0] = 0;
   ExGetXConfigSetting(7,4,local_1c,4,local_20);
-  g_lFlashBrightnessComp = 0;
-  g_lFlashLightingComp = 0;
-  g_bFlashAntiFlicker = '\0';
+  XCAM::g_lFlashBrightnessComp = 0;
+  XCAM::g_lFlashLightingComp = 0;
+  XCAM::g_bFlashAntiFlicker = '\0';
   return;
 }
 
 
 // 833D4E28  ?SetFlashSettings@XCAM@@YAKHK@Z  (line unknown)
+// global g_fSetFlashSettingsComplete 85afd320 HighGlobal int (4)
+// global g_fSetFlashSettingsSuccessful 834f5750 HighGlobal int (4)
+// global g_fSetFlashSettingsInProgress 85afd324 HighGlobal int (4)
+// global g_lFlashBrightnessComp 85afd32c HighGlobal long (4)
+// global g_lFlashLightingComp 85afd330 HighGlobal long (4)
+// global g_bFlashAntiFlicker 85afd334 HighGlobal uchar (1)
 
-void _SetFlashSettings_XCAM__YAKHK_Z(void)
+void _SetFlashSettings_XCAM__YAKHK_Z(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_26();
+  long lVar1;
+  uchar uVar2;
+  int iVar3;
+  
+  iVar3 = __savegprlr_26();
+  if (XCAM::g_fSetFlashSettingsComplete != 0) {
+    param_2 = -(ulonglong)(XCAM::g_fSetFlashSettingsSuccessful == 0) & 0x65b;
+    goto LAB_833d4fa0;
+  }
+  if (iVar3 == 0) {
+    if (XCAM::g_fSetFlashSettingsInProgress == 1) {
+      param_2 = 0x3e5;
+      goto LAB_833d4fa0;
+    }
+LAB_833d4e9c:
+    if (XCAM::g_fSetFlashSettingsInProgress == 0) {
+      _RetrieveFlashSettings_XCAM__YAXXZ();
+      XCAM::g_fSetFlashSettingsInProgress = 1;
+    }
+    lVar1 = XCAM::g_lFlashBrightnessComp;
+    param_2 = 0;
+    if (XCAM::g_lFlashBrightnessComp != 0) {
+      memset(&XCAM::g_SetFlashSettingsOverlapped,0,0x1c);
+      param_2 = _XCamSetConfigInternal_XCAM__YAKW4_XCAMCONFIGIDS__JPAU_XOVERLAPPED___Z
+                          (300,lVar1,0xffffffff85afcc00);
+      XCAM::g_lFlashBrightnessComp = 0;
+      if (param_2 != 0) goto LAB_833d4f74;
+    }
+    lVar1 = XCAM::g_lFlashLightingComp;
+    if (XCAM::g_lFlashLightingComp != 0) {
+      memset(&XCAM::g_SetFlashSettingsOverlapped,0,0x1c);
+      param_2 = _XCamSetConfigInternal_XCAM__YAKW4_XCAMCONFIGIDS__JPAU_XOVERLAPPED___Z
+                          (0x12d,lVar1,0xffffffff85afcc00);
+      XCAM::g_lFlashLightingComp = 0;
+      if (param_2 != 0) goto LAB_833d4f74;
+    }
+    uVar2 = XCAM::g_bFlashAntiFlicker;
+    if (XCAM::g_bFlashAntiFlicker != '\0') {
+      memset(&XCAM::g_SetFlashSettingsOverlapped,0,0x1c);
+      param_2 = _XCamSetConfigInternal_XCAM__YAKW4_XCAMCONFIGIDS__JPAU_XOVERLAPPED___Z
+                          (0x69,uVar2,0xffffffff85afcc00);
+      XCAM::g_bFlashAntiFlicker = '\0';
+      goto LAB_833d4f74;
+    }
+  }
+  else {
+    if ((iVar3 != 1) || ((param_2 & 0xffffffff) == 0)) goto LAB_833d4e9c;
+LAB_833d4f74:
+    if ((param_2 & 0xffffffff) == 0x3e5) goto LAB_833d4fa0;
+  }
+  XCAM::g_fSetFlashSettingsSuccessful = (uint)LZCOUNT((int)param_2) >> 5;
+  XCAM::g_fSetFlashSettingsComplete = 1;
+  XCAM::g_fSetFlashSettingsInProgress = 0;
+LAB_833d4fa0:
+  __restgprlr_26(param_2);
+  return;
 }
 
 
@@ -320,12 +378,55 @@ _SignalOverlap_XCAM__YAKPAU_XCAM_OVERLAPPED_INFO_1_KKK_Z
 
 
 // 833D5188  ?HandleCompletion@XCAM@@YAXPAXKK@Z  (line unknown)
+// global g_SetCaptureModeInProgress unique:1000013b HighGlobal int (4)
+// global g_ReadFrameResolution unique:0005b800 HighGlobal _XCAMRESOLUTION (4)
+// global g_CaptureModeHasBeenSet 85afd344 HighGlobal int (4)
+// global g_fSetFlashSettingsInProgress 85afd324 HighGlobal int (4)
 
-void _HandleCompletion_XCAM__YAXPAXKK_Z(void)
+void _HandleCompletion_XCAM__YAXPAXKK_Z(undefined8 param_1,ulonglong param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  int iVar1;
+  int iVar2;
+  int *piVar3;
+  int local_30;
+  undefined1 auStack_2c [4];
+  undefined1 auStack_28 [40];
+  
+  iVar1 = __savegprlr_29();
+  if (*(int *)(iVar1 + 0xc) == 0) {
+    XCAM::g_SetCaptureModeInProgress = 0;
+    if ((param_2 & 0xffffffff) == 0) {
+      XCAM::g_ReadFrameResolution = *(_XCAMRESOLUTION *)(iVar1 + 0x14);
+      XCAM::g_CaptureModeHasBeenSet = 1;
+    }
+    goto LAB_833d5250;
+  }
+  if ((*(int *)(iVar1 + 0xc) != 5) || ((param_2 & 0xffffffff) != 0)) goto LAB_833d5250;
+  _XCamGetControlIDTerminalID_XCAM__YAXW4_XCAMCONFIGIDS__PAK11_Z
+            (*(undefined4 *)(iVar1 + 0x18),auStack_28,auStack_2c,&local_30);
+  if (local_30 == 1) {
+    piVar3 = *(int **)(iVar1 + 0x14);
+    iVar2 = (int)*(char *)piVar3;
+LAB_833d5228:
+    *piVar3 = iVar2;
+  }
+  else if (local_30 == 2) {
+    piVar3 = *(int **)(iVar1 + 0x14);
+    iVar2 = (int)*(short *)piVar3;
+    goto LAB_833d5228;
+  }
+  if (*(int *)(iVar1 + 0x18) == 2) {
+    **(uint **)(iVar1 + 0x14) = (uint)LZCOUNT(**(uint **)(iVar1 + 0x14) - 8) >> 5;
+  }
+LAB_833d5250:
+  if (XCAM::g_fSetFlashSettingsInProgress == 1) {
+    _SetFlashSettings_XCAM__YAKHK_Z(1,param_2);
+  }
+  _SignalOverlap_XCAM__YAKPAU_XCAM_OVERLAPPED_INFO_1_KKK_Z(iVar1,param_2,0,param_3);
+  *(undefined4 *)(iVar1 + 0x10) = 0;
+  __restgprlr_29();
+  return;
 }
 
 
@@ -410,11 +511,83 @@ void _HandleSetCompCompletion_XCAM__YAXPAXKK_Z
 
 
 // 833D5480  ?XCamHandleSetCompConfig@XCAM@@YAKW4_XCAMCONFIGIDS@@JPAU_XOVERLAPPED@@@Z  (line unknown)
+// global g_XcamObject 85afcbe4 HighGlobal _USBD_XCAM_OBJECT * (4)
 
-void _XCamHandleSetCompConfig_XCAM__YAKW4_XCAMCONFIGIDS__JPAU_XOVERLAPPED___Z(void)
+void _XCamHandleSetCompConfig_XCAM__YAKW4_XCAMCONFIGIDS__JPAU_XOVERLAPPED___Z
+               (undefined8 param_1,longlong param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_23();
+  undefined4 *puVar1;
+  uint uVar2;
+  ulonglong uVar3;
+  ulonglong uVar4;
+  int iVar5;
+  longlong lVar6;
+  ulonglong uVar7;
+  long *plVar8;
+  ulonglong uVar9;
+  undefined4 local_60;
+  int local_5c;
+  undefined4 local_58;
+  undefined4 local_54 [21];
+  
+  uVar3 = __savegprlr_23();
+  uVar4 = 0;
+  iVar5 = 0;
+  local_60 = 0;
+  uVar7 = 0;
+  uVar2 = (uint)param_2;
+  if ((param_3 & 0xffffffff) != 0) {
+    iVar5 = _GetOverlappedInfo_XCAM__YAPAU_XCAM_OVERLAPPED_INFO_1_XZ();
+    if (iVar5 == 0) {
+      uVar4 = 0xaa;
+      goto LAB_833d5624;
+    }
+    *(uint *)(iVar5 + 0x14) = (uint)((uVar3 & 0xffffffff) << 0x10) | uVar2 & 0xff;
+    uVar4 = _SetupOverlap_XCAM__YAKPAU_XCAM_OVERLAPPED_INFO_1_PAU_XOVERLAPPED___Z(iVar5,param_3);
+    if ((uVar4 & 0xffffffff) != 0) goto LAB_833d5624;
+  }
+  if ((int)uVar3 == 300) {
+    param_2 = param_2 * 0x48;
+    lVar6 = -0x7cb0a8a8;
+    plVar8 = &XCAM::g_CurCompRoomLightValue;
+    uVar9 = 9;
+  }
+  else {
+    param_2 = param_2 * 0x18;
+    lVar6 = -0x7cb0a7d0;
+    plVar8 = &XCAM::g_CurCompCorrectedLightSourceValue;
+    uVar9 = 3;
+  }
+  lVar6 = param_2 + lVar6 + 4;
+  while (puVar1 = (undefined4 *)lVar6, puVar1[-1] != 0x7fffffff) {
+    _XCamGetControlIDTerminalID_XCAM__YAXW4_XCAMCONFIGIDS__PAK11_Z
+              (puVar1[-1],&local_58,local_54,&local_5c);
+    if (local_5c == 1) {
+      local_60 = CONCAT13((char)*puVar1,local_60._1_3_);
+    }
+    else if (local_5c == 2) {
+      local_60 = CONCAT22((short)*puVar1,local_60._2_2_);
+    }
+    else if (local_5c == 4) {
+      local_60 = *puVar1;
+    }
+    uVar4 = XUsbcamSetConfig(XCAM::g_XcamObject,local_54[0],local_58,&local_60,local_5c,
+                             -(ulonglong)(param_3 != 0) & 0xffffffff833d52d0,iVar5);
+    if ((uVar4 & 0xffffffff) != 0) goto LAB_833d5624;
+    uVar7 = uVar7 + 1 & 0xff;
+    if (uVar7 == uVar9) goto LAB_833d5620;
+    lVar6 = lVar6 + 8;
+    if ((param_3 & 0xffffffff) != 0) {
+      *(uint *)(iVar5 + 0x14) = (uint)(((uVar3 & 0xffff) << 8 | uVar7) << 8) | uVar2 & 0xff;
+    }
+  }
+  if ((uVar4 & 0xffffffff) == 0) {
+LAB_833d5620:
+    *plVar8 = uVar2;
+  }
+LAB_833d5624:
+  __restgprlr_23(uVar4);
+  return;
 }
 

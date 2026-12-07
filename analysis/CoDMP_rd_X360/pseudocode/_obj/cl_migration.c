@@ -442,30 +442,28 @@ void _SendToHost__YAXW4LocalClientNum_t__PBDPBEH_Z
 }
 
 
-// 824E9018  CL_LoadMigrationPers  (line unknown)
+// 824E9018  ?CL_LoadMigrationPers@@YAXW4LocalClientNum_t@@@Z  (line unknown)
 
-/* void __cdecl CL_LoadMigrationPers(enum LocalClientNum_t) */
-
-void CL_LoadMigrationPers(LocalClientNum_t param_1)
+void _CL_LoadMigrationPers__YAXW4LocalClientNum_t___Z(undefined4 param_1)
 
 {
   int iVar1;
   int iVar2;
-  LocalClientNum_t LStack00000014;
+  undefined4 uStack00000014;
   
-  LStack00000014 = param_1;
+  uStack00000014 = param_1;
   iVar1 = _CL_GetLocalClientMigrationState__YA_AW4clientMigState_t__W4LocalClientNum_t___Z(param_1);
   if (iVar1 != 0) {
     iVar1 = _CL_GetLocalClientUIGlobals__YAPAUclientUIActive_t__W4LocalClientNum_t___Z
-                      (LStack00000014);
-    iVar2 = _CL_GetLocalClientGlobals__YAPAUclientActive_t__W4LocalClientNum_t___Z(LStack00000014);
+                      (uStack00000014);
+    iVar2 = _CL_GetLocalClientGlobals__YAPAUclientActive_t__W4LocalClientNum_t___Z(uStack00000014);
     *(undefined1 *)(iVar2 + 0x2bcc) = *(undefined1 *)(iVar1 + 0x18);
     *(undefined4 *)(iVar2 + 0x2bd0) = *(undefined4 *)(iVar1 + 0x1c);
     *(undefined4 *)(iVar2 + 0x2bd4) = *(undefined4 *)(iVar1 + 0x20);
     *(undefined4 *)(iVar2 + 0x2bd8) = *(undefined4 *)(iVar1 + 0x24);
     *(undefined4 *)(iVar2 + 0x2be8) = *(undefined4 *)(iVar1 + 0x28);
     *(undefined4 *)(iVar2 + 0x2bec) = *(undefined4 *)(iVar1 + 0x2c);
-    CG_LoadMigrationPers(LStack00000014);
+    _CG_LoadMigrationPers__YAXW4LocalClientNum_t___Z(uStack00000014);
   }
   return;
 }

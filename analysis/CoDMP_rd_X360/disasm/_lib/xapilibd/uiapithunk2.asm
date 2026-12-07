@@ -25,3 +25,7 @@
   83058BD8  39400000             li r10,0x0
   83058BDC  38E00000             li r7,0x0
   83058BE0  4841AE18             b 0x834739f8
+
+; 83058BE8  XShowRequiredGameVoiceChannelUI  (line unknown)
+  83058BE8  38600001             li r3,0x1
+  83058BEC  4841AE1C             b 0x83473a08

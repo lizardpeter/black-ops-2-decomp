@@ -12,12 +12,58 @@ void FUN_83151bac(void)
 }
 
 
+// 83152988  FUN_83152988  (line unknown)
+// global _crtAssertBusy unique:00091e00 HighGlobal uint (4)
+
+void FUN_83152988(void)
+
+{
+  int in_r12;
+  char in_RESERVE;
+  byte in_cr0;
+  
+  if (*(int *)(in_r12 + 0x14) == 2) {
+    do {
+      if (in_RESERVE != '\0') {
+        _crtAssertBusy =
+             storeWordConditionalIndexed((ulonglong)_crtAssertBusy - 1,0,0xffffffff834f0b9c);
+        in_cr0 = 2;
+      }
+    } while (!(bool)(in_cr0 >> 1 & 1));
+  }
+  return;
+}
+
+
 // 831529CC  FUN_831529cc  (line unknown)
 
 void FUN_831529cc(void)
 
 {
   _unlock(0xf);
+  return;
+}
+
+
+// 83153534  FUN_83153534  (line unknown)
+// global _crtAssertBusy unique:00091e00 HighGlobal uint (4)
+
+void FUN_83153534(void)
+
+{
+  int in_r12;
+  char in_RESERVE;
+  byte in_cr0;
+  
+  if (*(int *)(in_r12 + 0x14) == 2) {
+    do {
+      if (in_RESERVE != '\0') {
+        _crtAssertBusy =
+             storeWordConditionalIndexed((ulonglong)_crtAssertBusy - 1,0,0xffffffff834f0b9c);
+        in_cr0 = 2;
+      }
+    } while (!(bool)(in_cr0 >> 1 & 1));
+  }
   return;
 }
 

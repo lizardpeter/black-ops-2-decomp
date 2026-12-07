@@ -5,43 +5,59 @@
 void _Destroy_CTechManager_Gesture__QAAXXZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  int *piVar1;
+  uint uVar2;
+  int iVar3;
+  
+  piVar1 = (int *)__savegprlr_28();
+  if ((undefined **)*piVar1 != &Gesture::g_DefaultTechs) {
+    uVar2 = 3;
+    if (3 < (uint)piVar1[1]) {
+      iVar3 = 0x6c;
+      do {
+        if (*(int *)(iVar3 + *piVar1) != 0) {
+          XMemFree(*(int *)(iVar3 + *piVar1),0x209c0000);
+        }
+        uVar2 = uVar2 + 1;
+        iVar3 = iVar3 + 0x24;
+      } while (uVar2 < (uint)piVar1[1]);
+    }
+    if (*piVar1 != 0) {
+      XMemFree(*piVar1,0x209c0000);
+    }
+  }
+  *piVar1 = (int)&Gesture::g_DefaultTechs;
+  piVar1[1] = 3;
+  __restgprlr_28();
+  return;
 }
 
 
-// 82ABED60  StaticUpdate  (line unknown)
+// 82ABED60  ?StaticUpdate@CTechManager@Gesture@@QAAXPAUTechDefine@2@QAPBU_NUI_SKELETON_DATA@@ABT_LARGE_INTEGER@@@Z  (line unknown)
 
-/* public: void __cdecl Gesture::CTechManager::StaticUpdate(struct Gesture::TechDefine *,struct
-   _NUI_SKELETON_DATA const * * const,union _LARGE_INTEGER const &) */
-
-void __thiscall
-Gesture::CTechManager::StaticUpdate
-          (CTechManager *this,TechDefine *param_1,_NUI_SKELETON_DATA **param_2,
-          _LARGE_INTEGER *param_3)
+void _StaticUpdate_CTechManager_Gesture__QAAXPAUTechDefine_2_QAPBU_NUI_SKELETON_DATA__ABT_LARGE_INTEGER___Z
+               (int *param_1,int param_2,undefined8 param_3,undefined8 param_4)
 
 {
   uint uVar1;
   int iVar2;
   
-  uVar1 = ((int)param_1 - *(int *)this) / 0x24;
-  if (uVar1 < *(uint *)(this + 4)) {
+  uVar1 = (param_2 - *param_1) / 0x24;
+  if (uVar1 < (uint)param_1[1]) {
     iVar2 = uVar1 * 0x24;
-    (**(code **)(iVar2 + *(int *)this + 0x1c))(param_2,param_3);
-    *(undefined4 *)(iVar2 + *(int *)this + 0x20) = 1;
+    (**(code **)(iVar2 + *param_1 + 0x1c))(param_3,param_4);
+    *(undefined4 *)(iVar2 + *param_1 + 0x20) = 1;
   }
   return;
 }
 
 
-// 82ABEDE0  TechManager_ResetStaticUpdatedFlags  (line unknown)
+// 82ABEDE0  ?TechManager_ResetStaticUpdatedFlags@Gesture@@YAXXZ  (line unknown)
 // global DAT_82eb1910 82eb1910 HighGlobal uint (4)
 // global g_techManager 82eb190c HighGlobal undefined * (4)
 // ptradd PTRADD 82eb190c -1 1
 
-/* void __cdecl Gesture::TechManager_ResetStaticUpdatedFlags(void) */
-
-void Gesture::TechManager_ResetStaticUpdatedFlags(void)
+void _TechManager_ResetStaticUpdatedFlags_Gesture__YAXXZ(void)
 
 {
   undefined *puVar1;
@@ -53,27 +69,25 @@ void Gesture::TechManager_ResetStaticUpdatedFlags(void)
     return;
   }
   iVar3 = 0;
-  puVar1 = g_techManager;
+  puVar1 = Gesture::g_techManager;
   do {
     *(undefined4 *)(puVar1 + 0x20) = 0;
     uVar2 = uVar2 + 1;
     iVar3 = iVar3 + 0x24;
-    puVar1 = g_techManager + iVar3;
+    puVar1 = Gesture::g_techManager + iVar3;
   } while (uVar2 < DAT_82eb1910);
   return;
 }
 
 
-// 82ABEE30  TechManager_StaticUpdate  (line unknown)
+// 82ABEE30  ?TechManager_StaticUpdate@Gesture@@YAXPAUTechDefine@1@QAPBU_NUI_SKELETON_DATA@@ABT_LARGE_INTEGER@@@Z  (line unknown)
 
-/* void __cdecl Gesture::TechManager_StaticUpdate(struct Gesture::TechDefine *,struct
-   _NUI_SKELETON_DATA const * * const,union _LARGE_INTEGER const &) */
-
-void Gesture::TechManager_StaticUpdate
-               (TechDefine *param_1,_NUI_SKELETON_DATA **param_2,_LARGE_INTEGER *param_3)
+void _TechManager_StaticUpdate_Gesture__YAXPAUTechDefine_1_QAPBU_NUI_SKELETON_DATA__ABT_LARGE_INTEGER___Z
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-  CTechManager::StaticUpdate((CTechManager *)&g_techManager,param_1,param_2,param_3);
+  _StaticUpdate_CTechManager_Gesture__QAAXPAUTechDefine_2_QAPBU_NUI_SKELETON_DATA__ABT_LARGE_INTEGER___Z
+            (0xffffffff82eb190c,param_1,param_2,param_3);
   return;
 }
 

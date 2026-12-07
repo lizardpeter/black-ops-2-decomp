@@ -667,7 +667,7 @@ LAB_82b93804:
   82B9381C  38600001             li r3,0x1
   82B93820  4E800020             blr
 
-; 82B93828  Actor_Ambush_CheckPathToNode  (line unknown)
+; 82B93828  ?Actor_Ambush_CheckPathToNode@@YIHPAUactor_t@@PAUpathnode_t@@@Z  (line unknown)
   82B93828  90610014             stw r3,0x14(r1)
   82B9382C  9081001C             stw r4,0x1c(r1)
   82B93830  38600001             li r3,0x1

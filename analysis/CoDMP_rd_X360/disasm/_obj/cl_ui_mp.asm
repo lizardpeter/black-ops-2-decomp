@@ -78,7 +78,7 @@ LAB_824fa284:
   824FA28C  7D8803A6             mtspr LR,r12
   824FA290  4E800020             blr
 
-; 824FA298  LAN_ResetPings  (line unknown)
+; 824FA298  ?LAN_ResetPings@@YAXH@Z  (line unknown)
   824FA298  90610014             stw r3,0x14(r1)
   824FA29C  39600000             li r11,0x0
   824FA2A0  9161FFF0             stw r11,-0x10(r1)

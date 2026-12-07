@@ -838,7 +838,7 @@ LAB_82632048:
   82632074  7D8803A6             mtspr LR,r12
   82632078  4E800020             blr
 
-; 82632080  UniqueHandleRelease  (line unknown)
+; 82632080  ?UniqueHandleRelease@@YAXPBUFxSystem@@PAUFxEffect@@@Z  (line unknown)
   82632080  7D8802A6             mfspr r12,LR
   82632084  9181FFF8             stw r12,-0x8(r1)
   82632088  9421FFA0             stwu r1,-0x60(r1)

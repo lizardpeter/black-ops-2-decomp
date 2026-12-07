@@ -46,17 +46,82 @@ undefined8 _Actor_Pain_Start__YI_NPAUactor_t__W4ai_state_t___Z(int param_1)
 void _Actor_Pain_Finish__YIXPAUactor_t__W4ai_state_t___Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined8 in_r0;
+  int iVar1;
+  char cVar3;
+  int iVar2;
+  
+  iVar1 = __savegprlr_29();
+  if (iVar1 == 0) {
+    cVar3 = Assert_MyHandler(0xffffffff82119b00,0x3d,0,0xffffffff82028964,0xffffffff8225c6da);
+    if (cVar3 == '\0') {
+      trapWord(0x1f,in_r0,0x16);
+    }
+  }
+  if (*(int *)(iVar1 + 4) == 0) {
+    cVar3 = Assert_MyHandler(0xffffffff82119b00,0x3e,0,0xffffffff821135a0,0xffffffff8225c6da);
+    if (cVar3 == '\0') {
+      trapWord(0x1f,in_r0,0x16);
+    }
+  }
+  iVar2 = _isDefined_EntHandle__QBAHXZ((ulonglong)*(uint *)(iVar1 + 8) + 0x34);
+  if (iVar2 != 0) {
+    _Actor_BroadcastTeamEvent__YIXPAUsentient_t__W4ai_event_t___Z(*(undefined4 *)(iVar1 + 8),5);
+    _setEnt_EntHandle__QAAXPAUgentity_t___Z((ulonglong)*(uint *)(iVar1 + 8) + 0x34,0);
+  }
+  __restgprlr_29();
+  return;
 }
 
 
 // 82818108  ?Actor_Pain_Think@@YI?AW4actor_think_result_t@@PAUactor_t@@@Z  (line unknown)
+// global DAT_839f3c98 839f3c98 HighGlobal int (4)
 
 void _Actor_Pain_Think__YI_AW4actor_think_result_t__PAUactor_t___Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined8 in_r0;
+  int iVar1;
+  char cVar3;
+  int iVar2;
+  
+  iVar1 = __savegprlr_29();
+  PIXBeginNamedEvent_Copy_NoVarArgs(0xffffffffffffffff,0xffffffff82119b24);
+  _PROFC_BeginEntry__YAXXZ();
+  if (iVar1 == 0) {
+    cVar3 = Assert_MyHandler(0xffffffff82119b00,0x53,0,0xffffffff82028964,0xffffffff8225c6da);
+    if (cVar3 == '\0') {
+      trapWord(0x1f,in_r0,0x16);
+    }
+  }
+  if ((*(int *)(iVar1 + 4) == 0) &&
+     (cVar3 = Assert_MyHandler(0xffffffff82119b00,0x54,0,0xffffffff821135a0,0xffffffff8225c6da),
+     cVar3 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  *(char **)(iVar1 + 0x26b0) = "pain";
+  if ((*(int *)(iVar1 + 0x1d4) < DAT_839f3c98) &&
+     (iVar2 = _Actor_IsAnimScriptAlive__YI_BHPAUactor_t___Z(iVar1), iVar2 == 0)) {
+    _Actor_PopState__YIXPAUactor_t___Z(iVar1);
+    _PROFC_EndEntry__YAXXZ();
+    PIXEndNamedEvent();
+    __restgprlr_29(1);
+    return;
+  }
+  iVar2 = _isDefined_EntHandle__QBAHXZ((ulonglong)*(uint *)(iVar1 + 8) + 0x34);
+  if (iVar2 != 0) {
+    if (499 < DAT_839f3c98 - *(int *)(iVar1 + 0x1d4)) {
+      _Actor_BroadcastTeamEvent__YIXPAUsentient_t__W4ai_event_t___Z(*(undefined4 *)(iVar1 + 8),5);
+      _setEnt_EntHandle__QAAXPAUgentity_t___Z((ulonglong)*(uint *)(iVar1 + 8) + 0x34,0);
+    }
+  }
+  _Actor_PreThink__YIXPAUactor_t___Z(iVar1);
+  _Actor_SetOrientMode__YIXPAUactor_t__W4ai_orient_mode_t___Z(iVar1,1);
+  _Actor_AnimPain__YIXPAUactor_t___Z(iVar1);
+  _Actor_PostThink__YIXPAUactor_t___Z(iVar1);
+  _PROFC_EndEntry__YAXXZ();
+  PIXEndNamedEvent();
+  __restgprlr_29(0);
+  return;
 }
 

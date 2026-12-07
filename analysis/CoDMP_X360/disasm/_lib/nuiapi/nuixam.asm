@@ -3,6 +3,59 @@
 ; 82AB0018  NuipBuildXamNuiFrameData  (line unknown)
   82AB0018  7D8802A6             mfspr r12,LR
   82AB001C  48250A1D             bl 0x82d00a38
+  82AB0020  9421FF80             stwu r1,-0x80(r1)
+  82AB0024  7C7E1B78             or r30,r3,r3
+  82AB0028  7C9D2378             or r29,r4,r4
+  82AB002C  7CBC2B78             or r28,r5,r5
+  82AB0030  38A00AE0             li r5,0xae0
+  82AB0034  38800000             li r4,0x0
+  82AB0038  7CC33378             or r3,r6,r6
+  82AB003C  7CDF3378             or r31,r6,r6
+  82AB0040  480B5469             bl 0x82b654a8
+  82AB0044  39600005             li r11,0x5
+  82AB0048  3940527F             li r10,0x527f
+  82AB004C  F97F0000             std r11,0x0(r31)
+  82AB0050  2B1D0000             cmplwi cr6,r29,0x0
+  82AB0054  F95F0008             std r10,0x8(r31)
+  82AB0058  E93E0000             ld r9,0x0(r30)
+  82AB005C  F93F0AB0             std r9,0xab0(r31)
+  82AB0060  419A0014             beq cr6,0x82ab0074
+  82AB0064  817D0004             lwz r11,0x4(r29)
+  82AB0068  917F0ABC             stw r11,0xabc(r31)
+  82AB006C  815D0000             lwz r10,0x0(r29)
+  82AB0070  915F0AC0             stw r10,0xac0(r31)
+LAB_82ab0074:
+  82AB0074  813C0004             lwz r9,0x4(r28)
+  82AB0078  39400010             li r10,0x10
+  82AB007C  39600020             li r11,0x20
+  82AB0080  913F0AC4             stw r9,0xac4(r31)
+  82AB0084  811C0000             lwz r8,0x0(r28)
+  82AB0088  911F0AC8             stw r8,0xac8(r31)
+  82AB008C  13FE50C7             lvx128 vr63,r30,r10
+  82AB0090  13FF51C7             stvx128 vr63,r31,r10
+  82AB0094  13DE58C7             lvx128 vr62,r30,r11
+  82AB0098  13DF59C7             stvx128 vr62,r31,r11
+  82AB009C  80FE000C             lwz r7,0xc(r30)
+  82AB00A0  90FF0AB8             stw r7,0xab8(r31)
+  82AB00A4  4828B9FD             bl 0x82d3baa0
+  82AB00A8  3CC00036             lis r6,0x36
+  82AB00AC  5465022E             rlwinm r5,r3,0x0,0x8,0x17
+  82AB00B0  60C4B000             ori r4,r6,0xb000
+  82AB00B4  7F052040             cmplw cr6,r5,r4
+  82AB00B8  4199001C             bgt cr6,0x82ab00d4
+  82AB00BC  817F0AB8             lwz r11,0xab8(r31)
+  82AB00C0  556A0738             rlwinm r10,r11,0x0,0x1c,0x1c
+  82AB00C4  2B0A0000             cmplwi cr6,r10,0x0
+  82AB00C8  419A000C             beq cr6,0x82ab00d4
+  82AB00CC  616B0004             ori r11,r11,0x4
+  82AB00D0  917F0AB8             stw r11,0xab8(r31)
+LAB_82ab00d4:
+  82AB00D4  38A00A80             li r5,0xa80
+  82AB00D8  389E0030             addi r4,r30,0x30
+  82AB00DC  387F0030             addi r3,r31,0x30
+  82AB00E0  480B59A1             bl 0x82b65a80
+  82AB00E4  38210080             addi r1,r1,0x80
+  82AB00E8  482509A0             b 0x82d00a88
 
 ; 82AB00F0  ?NuipSendInitializationDataToXam@@YAXK@Z  (line unknown)
   82AB00F0  7D8802A6             mfspr r12,LR

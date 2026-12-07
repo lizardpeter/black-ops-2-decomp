@@ -51,12 +51,42 @@ void _CM_TraceStaticModel__YAXPAUcStaticModel_s__PAUtrace_t__ABTvec3_t__2H_Z
 
 // 82817BE8  ?CM_TraceStaticModelComplete@@YAHPAUcStaticModel_s@@ABTvec3_t@@1H@Z  (line unknown)
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Restarted to delay deadcode elimination for space: stack */
 
-void _CM_TraceStaticModelComplete__YAHPAUcStaticModel_s__ABTvec3_t__1H_Z(void)
+bool _CM_TraceStaticModelComplete__YAHPAUcStaticModel_s__ABTvec3_t__1H_Z
+               (int param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  undefined4 uVar1;
+  int iStack00000014;
+  undefined4 uStack0000001c;
+  undefined4 uStack00000024;
+  undefined4 uStack0000002c;
+  undefined4 local_90;
+  undefined4 uStack_8c;
+  undefined4 uStack_88;
+  undefined4 uStack_84;
+  undefined4 local_80;
+  undefined1 auStack_50 [16];
+  undefined1 auStack_40 [16];
+  undefined1 auStack_30 [48];
+  
+  local_90 = 0;
+  uStack_8c = 0;
+  uStack_88 = 0;
+  uStack_84 = 0;
+  iStack00000014 = param_1;
+  uStack0000001c = param_2;
+  uStack00000024 = param_3;
+  uStack0000002c = param_4;
+  _Vec3Sub__YAXABTvec3_t__0AAT1__Z(param_2,param_1 + 0xc,auStack_40);
+  _MatrixTransformVector__YAXABTvec3_t__QBT1_AAT1__Z(auStack_40,iStack00000014 + 0x18,auStack_30);
+  _Vec3Sub__YAXABTvec3_t__0AAT1__Z(uStack00000024,iStack00000014 + 0xc,auStack_40);
+  _MatrixTransformVector__YAXABTvec3_t__QBT1_AAT1__Z(auStack_40,iStack00000014 + 0x18,auStack_50);
+  local_80 = 0x3f800000;
+  uVar1 = _XModelTraceLine__YAHPBUXModel__PAUtrace_t__ABTvec3_t__2H_Z
+                    (*(undefined4 *)(iStack00000014 + 4),&local_90,auStack_30,auStack_50,
+                     uStack0000002c);
+  return (int)LZCOUNT(uVar1) == 0;
 }
 

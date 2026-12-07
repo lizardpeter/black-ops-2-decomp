@@ -49,19 +49,35 @@ _League_Friends_GetIndexByXUID__YA_NW4ControllerIndex_t___KPAH_Z
 
 // 825A9448  ?League_Friends_GetInfo@@YAPBULeagueFriendInfo@@W4ControllerIndex_t@@H@Z  (line unknown)
 
-void _League_Friends_GetInfo__YAPBULeagueFriendInfo__W4ControllerIndex_t__H_Z(void)
+void _League_Friends_GetInfo__YAPBULeagueFriendInfo__W4ControllerIndex_t__H_Z
+               (undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  int iVar1;
+  undefined8 in_r0;
+  longlong lVar2;
+  char cVar3;
+  
+  lVar2 = __savegprlr_29();
+  iVar1 = (int)(lVar2 * 0x7d8);
+  if (((ulonglong)*(uint *)((int)&DAT_83c414f0 + iVar1) <= (param_2 & 0xffffffff)) &&
+     (cVar3 = Assert_MyHandler(0xffffffff82094c3c,0x68,0,0xffffffff82094c68,0xffffffff82094cc0,
+                               param_2), cVar3 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if ((int)param_2 < *(int *)((int)&DAT_83c414f0 + iVar1)) {
+    __restgprlr_29((param_2 + (param_2 & 0x3fffffff) * 4 & 0x1fffffff) * 8 + lVar2 * 0x7d8 +
+                   -0x7c3beb08);
+    return;
+  }
+  __restgprlr_29(0);
+  return;
 }
 
 
-// 825A94E0  League_Friends_Clear  (line unknown)
+// 825A94E0  ?League_Friends_Clear@@YAXW4ControllerIndex_t@@@Z  (line unknown)
 
-/* void __cdecl League_Friends_Clear(enum ControllerIndex_t) */
-
-void League_Friends_Clear(ControllerIndex_t param_1)
+void _League_Friends_Clear__YAXW4ControllerIndex_t___Z(int param_1)
 
 {
   (&DAT_83c414f0)[param_1 * 0x1f6] = 0;
@@ -71,36 +87,127 @@ void League_Friends_Clear(ControllerIndex_t param_1)
 
 
 // 825A9500  ?League_Friends_NeedFriends@@YA_NW4ControllerIndex_t@@@Z  (line unknown)
+// global league_friendsRefetchTime 83be5554 HighGlobal dvar_t * (4)
 
 void _League_Friends_NeedFriends__YA_NW4ControllerIndex_t___Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  int iVar1;
+  int iVar2;
+  int iVar3;
+  int iVar4;
+  undefined8 uVar5;
+  
+  iVar1 = __savegprlr_29();
+  if ((&DAT_83c414f4)[iVar1 * 0x1f6] != 0) {
+    iVar2 = _Dvar_GetInt__YAHPBUdvar_t___Z(league_friendsRefetchTime);
+    iVar4 = (&DAT_83c414f4)[iVar1 * 0x1f6];
+    iVar3 = _Sys_Milliseconds__YAHXZ();
+    if (iVar3 <= iVar2 * 60000 + iVar4) {
+      iVar4 = _Sys_Milliseconds__YAHXZ();
+      uVar5 = 0;
+      if ((int)(&DAT_83c414f4)[iVar1 * 0x1f6] <= iVar4) goto LAB_825a956c;
+    }
+  }
+  uVar5 = 1;
+LAB_825a956c:
+  __restgprlr_29(uVar5);
+  return;
 }
 
 
 // 825A9578  ?League_Friends_TeamMemberInfoDownloaded@@YAXW4ControllerIndex_t@@PBULeagueTeamsData@@@Z  (line unknown)
 
-void _League_Friends_TeamMemberInfoDownloaded__YAXW4ControllerIndex_t__PBULeagueTeamsData___Z(void)
+void _League_Friends_TeamMemberInfoDownloaded__YAXW4ControllerIndex_t__PBULeagueTeamsData___Z
+               (undefined8 param_1,longlong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_22();
+  int iVar1;
+  int iVar3;
+  longlong lVar2;
+  undefined4 uVar4;
+  int iVar5;
+  longlong *plVar6;
+  ulonglong uVar7;
+  uint uVar8;
+  longlong lVar9;
+  longlong lVar10;
+  longlong lVar11;
+  int *piVar12;
+  
+  iVar3 = __savegprlr_22();
+  uVar8 = *(uint *)((int)param_2 + 4);
+  uVar7 = (ulonglong)uVar8;
+  if (0 < (int)uVar8) {
+    param_2 = param_2 + 0x5c68;
+    do {
+      uVar8 = 0;
+      if (*(uint *)param_2 != 0) {
+        lVar10 = param_2 + 0x88;
+        piVar12 = &DAT_83c414f0 + iVar3 * 0x1f6;
+        lVar9 = param_2;
+        do {
+          lVar9 = lVar9 + 8;
+          lVar11 = *(longlong *)lVar9;
+          lVar2 = _Live_GetXuid__YA_KW4ControllerIndex_t___Z(iVar3);
+          if (lVar11 != lVar2) {
+            iVar1 = *piVar12;
+            if (iVar1 != 0x32) {
+              iVar5 = 0;
+              if (0 < iVar1) {
+                plVar6 = (longlong *)(&DAT_83c414f8 + iVar3 * 0x7d8);
+                do {
+                  if (*plVar6 == lVar11) goto LAB_825a9650;
+                  iVar5 = iVar5 + 1;
+                  plVar6 = plVar6 + 5;
+                } while (iVar5 < *piVar12);
+              }
+              *piVar12 = iVar1 + 1;
+              *(longlong *)(piVar12 + iVar1 * 10 + 2) = lVar11;
+              _Com_sprintf__YAHPADHPBDZZ(piVar12 + iVar1 * 10 + 4,0x20,0xffffffff82002960,lVar10);
+            }
+          }
+LAB_825a9650:
+          uVar8 = uVar8 + 1;
+          lVar10 = lVar10 + 0x41;
+        } while (uVar8 < *(uint *)param_2);
+      }
+      uVar7 = uVar7 - 1;
+      param_2 = param_2 + 0x4a8;
+    } while (uVar7 != 0);
+  }
+  uVar4 = _Sys_Milliseconds__YAHXZ();
+  (&DAT_83c414f4)[iVar3 * 0x1f6] = uVar4;
+  __restgprlr_22();
+  return;
 }
 
 
-// 825A9690  League_Friends_GetFriendInfoById  (line unknown)
+// 825A9690  ?League_Friends_GetFriendInfoById@@YA_NW4ControllerIndex_t@@_KPAUPlayerIdentityData@@@Z  (line unknown)
 
-/* bool __cdecl League_Friends_GetFriendInfoById(enum ControllerIndex_t,unsigned __int64,struct
-   PlayerIdentityData *) */
-
-bool League_Friends_GetFriendInfoById
-               (ControllerIndex_t param_1,__uint64 param_2,PlayerIdentityData *param_3)
+void _League_Friends_GetFriendInfoById__YA_NW4ControllerIndex_t___KPAUPlayerIdentityData___Z
+               (undefined8 param_1,undefined8 param_2,undefined8 *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29(param_1,param_2,param_3);
+  undefined8 uVar1;
+  char cVar3;
+  int iVar2;
+  undefined4 local_30;
+  
+  uVar1 = __savegprlr_29();
+  cVar3 = _League_Friends_GetIndexByXUID__YA_NW4ControllerIndex_t___KPAH_Z();
+  if (cVar3 != '\0') {
+    iVar2 = _League_Friends_GetInfo__YAPBULeagueFriendInfo__W4ControllerIndex_t__H_Z(uVar1,local_30)
+    ;
+    *param_3 = param_2;
+    if (iVar2 != 0) {
+      *(int *)(param_3 + 1) = iVar2 + 8;
+    }
+    __restgprlr_29(1);
+    return;
+  }
+  __restgprlr_29(0);
+  return;
 }
 
 

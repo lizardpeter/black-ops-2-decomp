@@ -154,11 +154,18 @@ bool _FileWrapper_Seek__YAHPAXJJ_Z(HANDLE param_1,int param_2,ulonglong param_3)
 
 // 825EADE8  FS_FileRead  (line unknown)
 
-void FS_FileRead(void)
+void FS_FileRead(undefined8 param_1,DWORD param_2,HANDLE param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  LPVOID lpBuffer;
+  DWORD local_30 [12];
+  
+  lpBuffer = (LPVOID)__savegprlr_29();
+  _ProfLoad_BeginTrackedValue__YAXW4MapProfileTrackedValue___Z(2);
+  ReadFile(param_3,lpBuffer,param_2,local_30,(LPOVERLAPPED)0x0);
+  _ProfLoad_EndTrackedValue__YAXW4MapProfileTrackedValue___Z(2);
+  __restgprlr_29(local_30[0]);
+  return;
 }
 
 
@@ -246,11 +253,17 @@ undefined8 FS_FileOpenWriteText(undefined8 param_1)
 
 // 825EAFF0  FS_FileSeek  (line unknown)
 
-void FS_FileSeek(void)
+void FS_FileSeek(undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined8 uVar1;
+  
+  uVar1 = __savegprlr_29();
+  _ProfLoad_BeginTrackedValue__YAXW4MapProfileTrackedValue___Z(1);
+  uVar1 = _FileWrapper_Seek__YAHPAXJJ_Z(uVar1,param_2,param_3);
+  _ProfLoad_EndTrackedValue__YAXW4MapProfileTrackedValue___Z(1);
+  __restgprlr_29(uVar1);
+  return;
 }
 
 

@@ -14,32 +14,120 @@ undefined8 _Mipster_exit__YAIPAUMipsterState__I_Z(int param_1,undefined8 param_2
 
 
 // 825C1D60  ?Mipster_writev@@YAIPAUMipsterState@@III@Z  (line unknown)
+// global DAT_83c61dc0 83c61dc0 HighGlobal int (4)
+// global DAT_83c61ec6 83c61ec6 HighGlobal undefined1 (1)
 
-void _Mipster_writev__YAIPAUMipsterState__III_Z(void)
+void _Mipster_writev__YAIPAUMipsterState__III_Z
+               (undefined8 param_1,undefined8 param_2,longlong param_3,ulonglong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_21();
+  char cVar1;
+  undefined1 *puVar2;
+  ulonglong uVar3;
+  int iVar4;
+  int iVar5;
+  int iVar6;
+  uint uVar7;
+  uint uVar8;
+  int local_f0;
+  uint local_ec [3];
+  char local_e0 [224];
+  
+  iVar5 = __savegprlr_21();
+  iVar6 = 0;
+  uVar3 = param_4 & 0xffffffff;
+  while (uVar3 != 0) {
+    _Mipster_ReadWord__YA_NPAUMipsterState__IPAI_Z(iVar5,param_3,&local_f0);
+    _Mipster_ReadWord__YA_NPAUMipsterState__IPAI_Z(iVar5,param_3 + 4,local_ec);
+    param_3 = param_3 + 8;
+    for (; local_ec[0] != 0; local_ec[0] = local_ec[0] - uVar7) {
+      uVar7 = 0x80;
+      if (local_ec[0] < 0x81) {
+        uVar7 = local_ec[0];
+      }
+      _Mipster_Read__YA_NPAUMipsterState__IIPAX_Z(iVar5,local_f0,uVar7,local_e0);
+      uVar8 = 0;
+      if (uVar7 != 0) {
+        do {
+          if (DAT_83c61dc0 == 0xfe) {
+            DAT_83c61ec6 = 0;
+            _Com_Printf__YAXHPBDZZ(0x2c,0xffffffff82009ccc,0xffffffff83c61dc8);
+            DAT_83c61dc0 = 0;
+          }
+          cVar1 = local_e0[uVar8];
+          (&DAT_83c61dc8)[DAT_83c61dc0] = cVar1;
+          if ((cVar1 == '\n') || (iVar4 = DAT_83c61dc0 + 1, cVar1 == '\0')) {
+            puVar2 = &DAT_83c61dc9 + DAT_83c61dc0;
+            DAT_83c61dc0 = DAT_83c61dc0 + 1;
+            *puVar2 = 0;
+            _Com_Printf__YAXHPBDZZ(0x2c,0xffffffff82002960,0xffffffff83c61dc8);
+            DAT_83c61dc0 = 0;
+            iVar4 = DAT_83c61dc0;
+          }
+          DAT_83c61dc0 = iVar4;
+          uVar8 = uVar8 + 1;
+        } while (uVar8 < uVar7);
+      }
+      iVar6 = uVar7 + iVar6;
+      local_f0 = uVar7 + local_f0;
+    }
+    param_4 = param_4 - 1;
+    uVar3 = param_4;
+  }
+  *(undefined4 *)(iVar5 + 0x164) = 0;
+  __restgprlr_21(iVar6);
+  return;
 }
 
 
 // 825C1EB8  ?Mipster_brk@@YAIPAUMipsterState@@I@Z  (line unknown)
 
-void _Mipster_brk__YAIPAUMipsterState__I_Z(void)
+void _Mipster_brk__YAIPAUMipsterState__I_Z(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  uint uVar1;
+  uint uVar2;
+  int iVar3;
+  ulonglong uVar4;
+  
+  iVar3 = __savegprlr_27();
+  uVar1 = **(uint **)(iVar3 + 0x110);
+  uVar2 = (*(uint **)(iVar3 + 0x110))[3];
+  uVar4 = (ulonglong)*(uint *)(iVar3 + 0x114) + (ulonglong)uVar1;
+  _Com_Printf__YAXHPBDZZ(0x2c,0xffffffff82099354,param_2);
+  if (((uVar4 & 0xffffffff) < (param_2 & 0xffffffff)) &&
+     ((param_2 & 0xffffffff) <= ((ulonglong)uVar2 + (ulonglong)uVar1 & 0xffffffff))) {
+    *(uint *)(iVar3 + 0x114) = (int)param_2 - uVar1;
+    _Com_Printf__YAXHPBDZZ(0x2c,0xffffffff82099340);
+    *(undefined4 *)(iVar3 + 0x164) = 0;
+    __restgprlr_27(param_2);
+    return;
+  }
+  __restgprlr_27(uVar4);
+  return;
 }
 
 
 // 825C1F40  ?Mipster_clock_gettime@@YAIPAUMipsterState@@II@Z  (line unknown)
 
-void _Mipster_clock_gettime__YAIPAUMipsterState__II_Z(void)
+void _Mipster_clock_gettime__YAIPAUMipsterState__II_Z
+               (undefined8 param_1,undefined8 param_2,longlong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  int iVar2;
+  __time64_t _Var1;
+  undefined4 local_30;
+  undefined4 local_2c [11];
+  
+  iVar2 = __savegprlr_29();
+  _Var1 = _time64((__time64_t *)0x0);
+  local_30 = (undefined4)_Var1;
+  local_2c[0] = 0;
+  _Mipster_WriteWord__YA_NPAUMipsterState__IPBI_Z(iVar2,param_3,&local_30);
+  _Mipster_WriteWord__YA_NPAUMipsterState__IPBI_Z(iVar2,param_3 + 4,local_2c);
+  *(undefined4 *)(iVar2 + 0x164) = 0;
+  __restgprlr_29(0);
+  return;
 }
 
 

@@ -298,7 +298,7 @@ LAB_825a3588:
   825A3590  7D8803A6             mtspr LR,r12
   825A3594  4E800020             blr
 
-; 825A3598  DB_GetLevelUsage  (line unknown)
+; 825A3598  ?DB_GetLevelUsage@@YAIXZ  (line unknown)
   825A3598  3D608387             lis r11,-0x7c79
   825A359C  814B6CE0             lwz r10,0x6ce0(r11)
   825A35A0  3D208387             lis r9,-0x7c79
@@ -327,7 +327,7 @@ LAB_825a3588:
   825A35F4  7C661A14             add r3,r6,r3
   825A35F8  4E800020             blr
 
-; 825A3600  DB_GetWeaponUsage  (line unknown)
+; 825A3600  ?DB_GetWeaponUsage@@YAIXZ  (line unknown)
   825A3600  3D608387             lis r11,-0x7c79
   825A3604  814B6CEC             lwz r10,0x6cec(r11)
   825A3608  3D208387             lis r9,-0x7c79
@@ -340,7 +340,7 @@ LAB_825a3588:
   825A3624  7C661A14             add r3,r6,r3
   825A3628  4E800020             blr
 
-; 825A3630  DB_GetLevelFree  (line unknown)
+; 825A3630  ?DB_GetLevelFree@@YAHXZ  (line unknown)
   825A3630  7D8802A6             mfspr r12,LR
   825A3634  9181FFF8             stw r12,-0x8(r1)
   825A3638  9421FF90             stwu r1,-0x70(r1)
@@ -384,14 +384,14 @@ LAB_825a3588:
   825A36C8  7D8803A6             mtspr LR,r12
   825A36CC  4E800020             blr
 
-; 825A36D0  DB_GetFactionFree  (line unknown)
+; 825A36D0  ?DB_GetFactionFree@@YAHXZ  (line unknown)
   825A36D0  3D608387             lis r11,-0x7c79
   825A36D4  814B6CDC             lwz r10,0x6cdc(r11)
   825A36D8  3D2000A0             lis r9,0xa0
   825A36DC  7C6A4850             subf r3,r10,r9
   825A36E0  4E800020             blr
 
-; 825A36E8  DB_CheckMemoryUsage  (line unknown)
+; 825A36E8  ?DB_CheckMemoryUsage@@YAXXZ  (line unknown)
   825A36E8  7D8802A6             mfspr r12,LR
   825A36EC  9181FFF8             stw r12,-0x8(r1)
   825A36F0  9421FF30             stwu r1,-0xd0(r1)

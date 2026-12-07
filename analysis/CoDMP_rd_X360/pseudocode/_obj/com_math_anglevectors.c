@@ -59,50 +59,564 @@ void _AngleVectors__YAXABTvec3_t__PAT1_11_Z
 
 
 // 8295BF48  ?AnglesToAxis@@YAXABTvec3_t@@QAT1@@Z  (line unknown)
+// global uRam8484a1bc 8484a1bc HighGlobal uint (4)
+// global uRam8484a1b8 8484a1b8 HighGlobal uint (4)
+// global uRam8484a1b4 8484a1b4 HighGlobal uint (4)
+// global _g_keepXYZ 8484a1b0 HighGlobal uint (4)
+// global _g_swizzleXZYW 8484a040 HighGlobal undefined1[16] (16)
+// global _g_swizzleYXZW 84849f90 HighGlobal undefined1[16] (16)
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* WARNING: Restarted to delay deadcode elimination for space: stack */
 
-void _AnglesToAxis__YAXABTvec3_t__QAT1__Z(int param_1,undefined4 param_2)
+void _AnglesToAxis__YAXABTvec3_t__QAT1__Z(uint param_1,uint param_2)
 
 {
-  undefined1 in_vs32 [16];
-  undefined1 in_vs40 [16];
-  int iStack00000014;
-  undefined4 uStack0000001c;
+  undefined1 auVar1 [16];
+  undefined1 auVar2 [16];
+  undefined1 auVar3 [16];
+  undefined1 auVar4 [16];
+  undefined1 auVar5 [16];
+  undefined1 auVar6 [16];
+  undefined1 auVar7 [16];
+  undefined1 auVar8 [16];
+  undefined1 auVar9 [16];
+  undefined1 auVar10 [16];
+  undefined1 auVar11 [16];
+  longlong lVar12;
+  uint uVar13;
+  uint uVar15;
+  uint uVar16;
+  uint uVar17;
+  undefined1 auVar14 [16];
+  undefined1 auVar18 [16];
+  undefined1 auVar19 [16];
+  undefined1 auVar20 [16];
+  uint uStack00000014;
+  uint uStack0000001c;
+  undefined4 local_970;
+  undefined4 uStack_96c;
+  undefined4 uStack_968;
+  undefined4 uStack_964;
+  uint local_920;
+  uint uStack_91c;
+  uint uStack_918;
+  uint uStack_914;
+  uint local_910;
+  uint uStack_90c;
+  uint uStack_908;
+  uint uStack_904;
+  uint local_7a0;
+  uint uStack_79c;
+  uint uStack_798;
+  uint uStack_794;
+  uint local_700;
+  uint uStack_6fc;
+  uint uStack_6f8;
+  uint uStack_6f4;
+  undefined1 local_650 [7] [16];
+  undefined1 local_5e0 [4] [16];
+  undefined8 auStack_598 [5];
+  undefined4 uStack_570;
+  undefined4 uStack_56c;
+  undefined4 uStack_568;
+  undefined4 uStack_564;
+  undefined4 uStack_560;
+  undefined4 uStack_55c;
+  undefined4 uStack_558;
+  undefined4 uStack_554;
+  undefined4 local_530;
+  undefined4 uStack_52c;
+  undefined4 uStack_528;
+  undefined4 uStack_524;
+  undefined4 uStack_520;
+  undefined4 uStack_51c;
+  undefined4 uStack_518;
+  undefined4 uStack_514;
+  undefined8 auStack_348 [49];
+  undefined1 local_1c0 [16];
+  uint local_f0;
+  undefined1 local_30 [16];
+  uint local_20;
+  undefined8 *local_1c;
+  undefined8 *local_18;
+  undefined4 local_14;
   
+  uStack00000014 = param_1;
+  uStack0000001c = param_2;
   if (param_1 == 0) {
-    iStack00000014 = param_1;
-    uStack0000001c = param_2;
-                    /* WARNING: Subroutine does not return */
     _XMAssert__YAXPBD0I_Z(0xffffffff8200d9d8,0xffffffff8200d9e0,0x10f5);
   }
-  altv300_21(in_vs32,in_vs40);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  auVar20._0_8_ = 0;
+  auVar20._8_8_ = (ulonglong)uStack00000014 & 0xf;
+  auVar20 = *(undefined1 (*) [16])(uStack00000014 & 0xfffffff0) << auVar20 * (undefined1  [16])0x8;
+  local_920 = auVar20._0_4_;
+  uStack_91c = auVar20._4_4_;
+  uStack_918 = auVar20._8_4_;
+  uStack_914 = auVar20._12_4_;
+  auVar19._0_8_ = 0;
+  auVar19._8_8_ = (ulonglong)uStack00000014 + 0x10 & 0xf;
+  auVar20 = *(undefined1 (*) [16])((uint)((ulonglong)uStack00000014 + 0x10) & 0xfffffff0) >>
+            ((undefined1  [16])0x10 - auVar19) * (undefined1  [16])0x8;
+  local_910 = auVar20._0_4_;
+  uStack_90c = auVar20._4_4_;
+  uStack_908 = auVar20._8_4_;
+  uStack_904 = auVar20._12_4_;
+  uVar17 = (uStack_914 | uStack_904) & uRam8484a1bc;
+  uVar16 = (uStack_918 | uStack_908) & uRam8484a1b8;
+  uVar15 = (uStack_91c | uStack_90c) & uRam8484a1b4;
+  uVar13 = (local_920 | local_910) & _g_keepXYZ;
+  auVar2._0_4_ = uVar13;
+  auVar2._4_4_ = uVar15;
+  auVar2._8_4_ = uVar16;
+  auVar2._12_4_ = uVar17;
+  auVar3._0_4_ = uVar13;
+  auVar3._4_4_ = uVar15;
+  auVar3._8_4_ = uVar16;
+  auVar3._12_4_ = uVar17;
+  auVar20 = vectorPermute(auVar3,auVar2,_g_swizzleXZYW);
+  auVar9._4_8_ = 0x3c8efa353c8efa35;
+  auVar9._12_4_ = 0x3c8efa35;
+  auVar9._0_4_ = 0;
+  auVar20 = vectorMultiplyFloatingPoint(auVar20,auVar9 << 0x20);
+  auVar4._0_8_ = 0x100000001;
+  auVar4._8_4_ = 1;
+  auVar4._12_4_ = 1;
+  auVar19 = vectorConvertFromSignedFixedPointWord(auVar4,1);
+  vectorMultiplyFloatingPoint(auVar20,auVar19);
+  _XMVectorSinCos__YAXPAU__vector4__0U1__Z(local_5e0,local_650);
+  auVar18._0_8_ = 0xffffffffffffffff;
+  auVar18._8_4_ = 0xffffffff;
+  auVar18._12_4_ = 0xffffffff;
+  auVar14._0_8_ = 0xffffffffffffffff;
+  auVar14._8_4_ = 0xffffffff;
+  auVar14._12_4_ = 0xffffffff;
+  auVar18 = vectorShiftLeftIntegerWord(auVar14,auVar18);
+  auVar20 = ZEXT116(0) * (undefined1  [16])0x20;
+  auVar19 = ZEXT116(1) * (ZEXT416(0xffffffff) << 0x60) | ZEXT116(0) * (ZEXT416(0xffffffff) << 0x40)
+            | ZEXT116(0) * (ZEXT416(0xffffffff) << 0x20) | ZEXT116(1) * ZEXT416(0xffffffff);
+  auVar20 = auVar18 & ~auVar19 |
+            ((ZEXT816(0) << 0x40) << auVar20 |
+            ((ZEXT816(0) << 0x40) >>
+            (ZEXT116(0) * (undefined1  [16])0xffffffffffffffe0 + (undefined1  [16])0x80 &
+            (undefined1  [16])0x7f)) * ZEXT116(auVar20 != (undefined1  [16])0x0)) & auVar19;
+  local_7a0 = auVar20._0_4_;
+  uStack_79c = auVar20._4_4_;
+  uStack_798 = auVar20._8_4_;
+  uStack_794 = auVar20._12_4_;
+  auVar6 = local_650[0] >> ZEXT116(0x60);
+  auVar7 = local_650[0] >> ZEXT116(0x40);
+  auVar8 = local_650[0] >> ZEXT116(0x20);
+  auVar9 = local_5e0[0] >> ZEXT116(0x60);
+  auVar10 = local_5e0[0] >> ZEXT116(0x40);
+  auVar11 = local_5e0[0] >> ZEXT116(0x20);
+  auVar20 = ZEXT116(0) * (undefined1  [16])0x20;
+  auVar1 = ZEXT116(1) * (ZEXT416(0xffffffff) << 0x60) | ZEXT116(0) * (ZEXT416(0xffffffff) << 0x40) |
+           ZEXT116(0) * (ZEXT416(0xffffffff) << 0x20) | ZEXT116(0) * ZEXT416(0xffffffff);
+  auVar19 = ZEXT116(0) * (undefined1  [16])0x20;
+  auVar2 = ZEXT116(0) * (ZEXT416(0xffffffff) << 0x60) | ZEXT116(1) * (ZEXT416(0xffffffff) << 0x40) |
+           ZEXT116(0) * (ZEXT416(0xffffffff) << 0x20) | ZEXT116(0) * ZEXT416(0xffffffff);
+  auVar18 = ZEXT116(0) * (undefined1  [16])0x20;
+  auVar3 = ZEXT116(0) * (ZEXT416(0xffffffff) << 0x60) | ZEXT116(0) * (ZEXT416(0xffffffff) << 0x40) |
+           ZEXT116(1) * (ZEXT416(0xffffffff) << 0x20) | ZEXT116(0) * ZEXT416(0xffffffff);
+  auVar14 = ZEXT116(0) * (undefined1  [16])0x20;
+  auVar4 = ZEXT116(1) * (ZEXT416(0xffffffff) << 0x60) | ZEXT116(0) * (ZEXT416(0xffffffff) << 0x40) |
+           ZEXT116(0) * (ZEXT416(0xffffffff) << 0x20) | ZEXT116(0) * ZEXT416(0xffffffff);
+  auVar14 = (auVar9 & (undefined1  [16])0xffffffff | auVar9 << 0x20 |
+             (auVar9 & (undefined1  [16])0xffffffff) << 0x40 | auVar9 << 0x60) & ~auVar4 |
+            (local_650[0] << auVar14 |
+            (local_650[0] >>
+            (ZEXT116(0) * (undefined1  [16])0xffffffffffffffe0 + (undefined1  [16])0x80 &
+            (undefined1  [16])0x7f)) * ZEXT116(auVar14 != (undefined1  [16])0x0)) & auVar4;
+  local_700 = auVar14._0_4_;
+  uStack_6fc = auVar14._4_4_;
+  uStack_6f8 = auVar14._8_4_;
+  uStack_6f4 = auVar14._12_4_;
+  auVar14 = ZEXT116(0) * (undefined1  [16])0x20;
+  auVar9 = ZEXT116(0) * (ZEXT416(0xffffffff) << 0x60) | ZEXT116(1) * (ZEXT416(0xffffffff) << 0x40) |
+           ZEXT116(0) * (ZEXT416(0xffffffff) << 0x20) | ZEXT116(0) * ZEXT416(0xffffffff);
+  auVar4 = ZEXT116(0) * (undefined1  [16])0x20;
+  auVar5 = ZEXT116(0) * (ZEXT416(0xffffffff) << 0x60) | ZEXT116(0) * (ZEXT416(0xffffffff) << 0x40) |
+           ZEXT116(1) * (ZEXT416(0xffffffff) << 0x20) | ZEXT116(0) * ZEXT416(0xffffffff);
+  auVar20 = vectorMultiplyFloatingPoint
+                      ((auVar6 & (undefined1  [16])0xffffffff | auVar6 << 0x20 |
+                        (auVar6 & (undefined1  [16])0xffffffff) << 0x40 | auVar6 << 0x60) & ~auVar1
+                       | (local_5e0[0] << auVar20 |
+                         (local_5e0[0] >>
+                         (ZEXT116(0) * (undefined1  [16])0xffffffffffffffe0 + (undefined1  [16])0x80
+                         & (undefined1  [16])0x7f)) * ZEXT116(auVar20 != (undefined1  [16])0x0)) &
+                         auVar1,(auVar7 & (undefined1  [16])0xffffffff | auVar7 << 0x20 |
+                                 (auVar7 & (undefined1  [16])0xffffffff) << 0x40 | auVar7 << 0x60) &
+                                ~auVar2 | (local_5e0[0] << auVar19 |
+                                          (local_5e0[0] >>
+                                          (ZEXT116(0) * (undefined1  [16])0xffffffffffffffe0 +
+                                           (undefined1  [16])0x80 & (undefined1  [16])0x7f)) *
+                                          ZEXT116(auVar19 != (undefined1  [16])0x0)) & auVar2);
+  auVar1._0_4_ = local_700 ^ local_7a0;
+  auVar1._4_4_ = uStack_6fc ^ uStack_79c;
+  auVar1._8_4_ = uStack_6f8 ^ uStack_798;
+  auVar1._12_4_ = uStack_6f4 ^ uStack_794;
+  auVar19 = vectorMultiplyFloatingPoint
+                      (auVar1,(auVar10 & (undefined1  [16])0xffffffff | auVar10 << 0x20 |
+                               (auVar10 & (undefined1  [16])0xffffffff) << 0x40 | auVar10 << 0x60) &
+                              ~auVar9 | (local_650[0] << auVar14 |
+                                        (local_650[0] >>
+                                        (ZEXT116(0) * (undefined1  [16])0xffffffffffffffe0 +
+                                         (undefined1  [16])0x80 & (undefined1  [16])0x7f)) *
+                                        ZEXT116(auVar14 != (undefined1  [16])0x0)) & auVar9);
+  auVar20 = vectorMultiplyFloatingPoint
+                      (auVar20,(auVar8 & (undefined1  [16])0xffffffff | auVar8 << 0x20 |
+                                (auVar8 & (undefined1  [16])0xffffffff) << 0x40 | auVar8 << 0x60) &
+                               ~auVar3 | (local_5e0[0] << auVar18 |
+                                         (local_5e0[0] >>
+                                         (ZEXT116(0) * (undefined1  [16])0xffffffffffffffe0 +
+                                          (undefined1  [16])0x80 & (undefined1  [16])0x7f)) *
+                                         ZEXT116(auVar18 != (undefined1  [16])0x0)) & auVar3);
+  auVar20 = vectorMultiplyAddFloatingPoint
+                      (auVar19,(auVar11 & (undefined1  [16])0xffffffff | auVar11 << 0x20 |
+                                (auVar11 & (undefined1  [16])0xffffffff) << 0x40 | auVar11 << 0x60)
+                               & ~auVar5 |
+                               (local_650[0] << auVar4 |
+                               (local_650[0] >>
+                               (ZEXT116(0) * (undefined1  [16])0xffffffffffffffe0 +
+                                (undefined1  [16])0x80 & (undefined1  [16])0x7f)) *
+                               ZEXT116(auVar4 != (undefined1  [16])0x0)) & auVar5,auVar20);
+  auVar20 = vectorPermute(auVar20,auVar20,_g_swizzleYXZW);
+  auVar14 = vectorAddFloatingPoint(auVar20,auVar20);
+  auVar18 = vectorMultiplyFloatingPoint(auVar20,auVar14);
+  auVar19 = vectorUnpackD3D(ZEXT816(0) << 0x40,4);
+  auVar19 = vectorSubtractFloatingPoint
+                      ((auVar19 >> ZEXT116(0)) << 0x60 |
+                       (auVar19 >> ZEXT116(0) & (undefined1  [16])0xffffffff) << 0x40 |
+                       (auVar19 >> ZEXT116(0)) << 0x20 |
+                       auVar19 >> ZEXT116(0x20) & (undefined1  [16])0xffffffff,
+                       (auVar18 >> ZEXT116(0x40)) << 0x60 |
+                       (auVar18 >> ZEXT116(0x60) & (undefined1  [16])0xffffffff) << 0x40 |
+                       (auVar18 >> ZEXT116(0x60)) << 0x20 |
+                       auVar18 >> ZEXT116(0x60) & (undefined1  [16])0xffffffff);
+  vectorSubtractFloatingPoint
+            (auVar19,(auVar18 >> ZEXT116(0x20)) << 0x60 |
+                     (auVar18 >> ZEXT116(0x20) & (undefined1  [16])0xffffffff) << 0x40 |
+                     (auVar18 >> ZEXT116(0x40)) << 0x20 |
+                     auVar18 >> ZEXT116(0x60) & (undefined1  [16])0xffffffff);
+  auVar19 = vectorMultiplyFloatingPoint
+                      ((auVar20 >> ZEXT116(0x60)) << 0x60 |
+                       (auVar20 >> ZEXT116(0x60) & (undefined1  [16])0xffffffff) << 0x40 |
+                       (auVar20 >> ZEXT116(0x40)) << 0x20 |
+                       auVar20 >> ZEXT116(0) & (undefined1  [16])0xffffffff,
+                       (auVar14 >> ZEXT116(0x20)) << 0x60 |
+                       (auVar14 >> ZEXT116(0x40) & (undefined1  [16])0xffffffff) << 0x40 |
+                       (auVar14 >> ZEXT116(0x20)) << 0x20 |
+                       auVar14 >> ZEXT116(0) & (undefined1  [16])0xffffffff);
+  auVar20 = auVar20 >> ZEXT116(0);
+  auVar20 = vectorMultiplyFloatingPoint
+                      (auVar20 & (undefined1  [16])0xffffffff | auVar20 << 0x20 |
+                       (auVar20 & (undefined1  [16])0xffffffff) << 0x40 | auVar20 << 0x60,
+                       (auVar14 >> ZEXT116(0x40)) << 0x60 |
+                       (auVar14 >> ZEXT116(0x20) & (undefined1  [16])0xffffffff) << 0x40 |
+                       (auVar14 >> ZEXT116(0x60)) << 0x20 |
+                       auVar14 >> ZEXT116(0) & (undefined1  [16])0xffffffff);
+  vectorAddFloatingPoint(auVar19,auVar20);
+  vectorSubtractFloatingPoint(auVar19,auVar20);
+  local_1c = auStack_598;
+  local_18 = auStack_348;
+  local_14 = 8;
+  lVar12 = 8;
+  do {
+    local_1c = local_1c + 1;
+    local_18 = local_18 + 1;
+    *local_1c = *local_18;
+    lVar12 = lVar12 + -1;
+  } while (lVar12 != 0);
+  local_530 = uStack_570;
+  uStack_52c = uStack_56c;
+  uStack_528 = uStack_568;
+  uStack_524 = uStack_564;
+  uStack_520 = uStack_560;
+  uStack_51c = uStack_55c;
+  uStack_518 = uStack_558;
+  uStack_514 = uStack_554;
+  if (uStack0000001c == 0) {
+    _XMAssert__YAXPBD0I_Z(0xffffffff82010de0,0xffffffff8200d9e0,0x1bd4);
+  }
+  if ((uStack0000001c & 3) != 0) {
+    _XMAssert__YAXPBD0I_Z(0xffffffff8202e3ac,0xffffffff8200d9e0,0x1bd5);
+  }
+  auVar20 = local_1c0 >> ZEXT116(0x60);
+  auVar19 = local_1c0 >> ZEXT116(0x40);
+  auVar18 = local_1c0 >> ZEXT116(0x20);
+  *(int *)(uStack0000001c & 0xfffffffc) =
+       SUB164((auVar20 & (undefined1  [16])0xffffffff | auVar20 << 0x20 |
+               (auVar20 & (undefined1  [16])0xffffffff) << 0x40 | auVar20 << 0x60) >>
+              (0xc - (uint)((byte)uStack0000001c & 0xc)) * 8,0);
+  *(int *)(uStack0000001c + 4 & 0xfffffffc) =
+       SUB164((auVar19 & (undefined1  [16])0xffffffff | auVar19 << 0x20 |
+               (auVar19 & (undefined1  [16])0xffffffff) << 0x40 | auVar19 << 0x60) >>
+              (0xc - (uint)((byte)(uStack0000001c + 4) & 0xc)) * 8,0);
+  *(int *)(uStack0000001c + 8 & 0xfffffffc) =
+       SUB164((auVar18 & (undefined1  [16])0xffffffff | auVar18 << 0x20 |
+               (auVar18 & (undefined1  [16])0xffffffff) << 0x40 | auVar18 << 0x60) >>
+              (0xc - (uint)((byte)(uStack0000001c + 8) & 0xc)) * 8,0);
+  local_f0 = uStack0000001c + 0xc;
+  if (local_f0 == 0) {
+    _XMAssert__YAXPBD0I_Z(0xffffffff82010de0,0xffffffff8200d9e0,0x1bd4);
+  }
+  if ((local_f0 & 3) != 0) {
+    _XMAssert__YAXPBD0I_Z(0xffffffff8202e3ac,0xffffffff8200d9e0,0x1bd5);
+  }
+  auVar5._0_4_ = local_970;
+  auVar5._4_4_ = uStack_96c;
+  auVar5._8_4_ = uStack_968;
+  auVar5._12_4_ = uStack_964;
+  auVar5 = auVar5 >> ZEXT116(0x60);
+  auVar6._0_4_ = local_970;
+  auVar6._4_4_ = uStack_96c;
+  auVar6._8_4_ = uStack_968;
+  auVar6._12_4_ = uStack_964;
+  auVar6 = auVar6 >> ZEXT116(0x40);
+  auVar7._0_4_ = local_970;
+  auVar7._4_4_ = uStack_96c;
+  auVar7._8_4_ = uStack_968;
+  auVar7._12_4_ = uStack_964;
+  auVar7 = auVar7 >> ZEXT116(0x20);
+  *(int *)(local_f0 & 0xfffffffc) =
+       SUB164((auVar5 & (undefined1  [16])0xffffffff | auVar5 << 0x20 |
+               (auVar5 & (undefined1  [16])0xffffffff) << 0x40 | auVar5 << 0x60) >>
+              (0xc - (uint)((byte)local_f0 & 0xc)) * 8,0);
+  *(int *)(local_f0 + 4 & 0xfffffffc) =
+       SUB164((auVar6 & (undefined1  [16])0xffffffff | auVar6 << 0x20 |
+               (auVar6 & (undefined1  [16])0xffffffff) << 0x40 | auVar6 << 0x60) >>
+              (0xc - (uint)((byte)(local_f0 + 4) & 0xc)) * 8,0);
+  *(int *)(local_f0 + 8 & 0xfffffffc) =
+       SUB164((auVar7 & (undefined1  [16])0xffffffff | auVar7 << 0x20 |
+               (auVar7 & (undefined1  [16])0xffffffff) << 0x40 | auVar7 << 0x60) >>
+              (0xc - (uint)((byte)(local_f0 + 8) & 0xc)) * 8,0);
+  local_20 = uStack0000001c + 0x18;
+  if (local_20 == 0) {
+    _XMAssert__YAXPBD0I_Z(0xffffffff82010de0,0xffffffff8200d9e0,0x1bd4);
+  }
+  if ((local_20 & 3) != 0) {
+    _XMAssert__YAXPBD0I_Z(0xffffffff8202e3ac,0xffffffff8200d9e0,0x1bd5);
+  }
+  auVar20 = local_30 >> ZEXT116(0x60);
+  auVar19 = local_30 >> ZEXT116(0x40);
+  auVar18 = local_30 >> ZEXT116(0x20);
+  *(int *)(local_20 & 0xfffffffc) =
+       SUB164((auVar20 & (undefined1  [16])0xffffffff | auVar20 << 0x20 |
+               (auVar20 & (undefined1  [16])0xffffffff) << 0x40 | auVar20 << 0x60) >>
+              (0xc - (uint)((byte)local_20 & 0xc)) * 8,0);
+  *(int *)(local_20 + 4 & 0xfffffffc) =
+       SUB164((auVar19 & (undefined1  [16])0xffffffff | auVar19 << 0x20 |
+               (auVar19 & (undefined1  [16])0xffffffff) << 0x40 | auVar19 << 0x60) >>
+              (0xc - (uint)((byte)(local_20 + 4) & 0xc)) * 8,0);
+  *(int *)(local_20 + 8 & 0xfffffffc) =
+       SUB164((auVar18 & (undefined1  [16])0xffffffff | auVar18 << 0x20 |
+               (auVar18 & (undefined1  [16])0xffffffff) << 0x40 | auVar18 << 0x60) >>
+              (0xc - (uint)((byte)(local_20 + 8) & 0xc)) * 8,0);
+  return;
 }
 
 
 // 8295CDB8  ?AnglesToQuat@@YAXABTvec3_t@@AATvec4_t@@@Z  (line unknown)
+// global uRam8484a1bc 8484a1bc HighGlobal uint (4)
+// global uRam8484a1b8 8484a1b8 HighGlobal uint (4)
+// global uRam8484a1b4 8484a1b4 HighGlobal uint (4)
+// global _g_keepXYZ 8484a1b0 HighGlobal uint (4)
+// global _g_swizzleXZYW 8484a040 HighGlobal undefined1[16] (16)
+// global _g_swizzleYXZW 84849f90 HighGlobal undefined1[16] (16)
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* WARNING: Restarted to delay deadcode elimination for space: stack */
 
-void _AnglesToQuat__YAXABTvec3_t__AATvec4_t___Z(int param_1,undefined4 param_2)
+void _AnglesToQuat__YAXABTvec3_t__AATvec4_t___Z(uint param_1,uint param_2)
 
 {
-  undefined1 in_vs32 [16];
-  undefined1 in_vs40 [16];
-  int iStack00000014;
-  undefined4 uStack0000001c;
+  undefined1 auVar1 [16];
+  undefined1 auVar2 [16];
+  undefined1 auVar3 [16];
+  undefined1 auVar4 [16];
+  undefined1 auVar5 [16];
+  undefined1 auVar6 [16];
+  undefined1 auVar7 [16];
+  undefined1 auVar8 [16];
+  undefined1 auVar9 [16];
+  undefined1 auVar10 [16];
+  undefined1 auVar11 [16];
+  uint uVar12;
+  uint uVar14;
+  uint uVar15;
+  uint uVar16;
+  undefined1 auVar13 [16];
+  undefined1 auVar17 [16];
+  undefined1 auVar18 [16];
+  undefined1 auVar19 [16];
+  uint uStack00000014;
+  uint uStack0000001c;
+  uint local_410;
+  uint uStack_40c;
+  uint uStack_408;
+  uint uStack_404;
+  uint local_400;
+  uint uStack_3fc;
+  uint uStack_3f8;
+  uint uStack_3f4;
+  uint local_270;
+  uint uStack_26c;
+  uint uStack_268;
+  uint uStack_264;
+  uint local_1d0;
+  uint uStack_1cc;
+  uint uStack_1c8;
+  uint uStack_1c4;
+  undefined1 local_120 [7] [16];
+  undefined1 local_b0 [11] [16];
   
+  uStack00000014 = param_1;
+  uStack0000001c = param_2;
   if (param_1 == 0) {
-    iStack00000014 = param_1;
-    uStack0000001c = param_2;
-                    /* WARNING: Subroutine does not return */
     _XMAssert__YAXPBD0I_Z(0xffffffff8200d9d8,0xffffffff8200d9e0,0x10f5);
   }
-  altv300_21(in_vs32,in_vs40);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  auVar19._0_8_ = 0;
+  auVar19._8_8_ = (ulonglong)uStack00000014 & 0xf;
+  auVar19 = *(undefined1 (*) [16])(uStack00000014 & 0xfffffff0) << auVar19 * (undefined1  [16])0x8;
+  local_410 = auVar19._0_4_;
+  uStack_40c = auVar19._4_4_;
+  uStack_408 = auVar19._8_4_;
+  uStack_404 = auVar19._12_4_;
+  auVar18._0_8_ = 0;
+  auVar18._8_8_ = (ulonglong)uStack00000014 + 0x10 & 0xf;
+  auVar19 = *(undefined1 (*) [16])((uint)((ulonglong)uStack00000014 + 0x10) & 0xfffffff0) >>
+            ((undefined1  [16])0x10 - auVar18) * (undefined1  [16])0x8;
+  local_400 = auVar19._0_4_;
+  uStack_3fc = auVar19._4_4_;
+  uStack_3f8 = auVar19._8_4_;
+  uStack_3f4 = auVar19._12_4_;
+  uVar16 = (uStack_404 | uStack_3f4) & uRam8484a1bc;
+  uVar15 = (uStack_408 | uStack_3f8) & uRam8484a1b8;
+  uVar14 = (uStack_40c | uStack_3fc) & uRam8484a1b4;
+  uVar12 = (local_410 | local_400) & _g_keepXYZ;
+  auVar2._0_4_ = uVar12;
+  auVar2._4_4_ = uVar14;
+  auVar2._8_4_ = uVar15;
+  auVar2._12_4_ = uVar16;
+  auVar3._0_4_ = uVar12;
+  auVar3._4_4_ = uVar14;
+  auVar3._8_4_ = uVar15;
+  auVar3._12_4_ = uVar16;
+  auVar19 = vectorPermute(auVar3,auVar2,_g_swizzleXZYW);
+  auVar9._4_8_ = 0x3c8efa353c8efa35;
+  auVar9._12_4_ = 0x3c8efa35;
+  auVar9._0_4_ = 0;
+  auVar19 = vectorMultiplyFloatingPoint(auVar19,auVar9 << 0x20);
+  auVar4._0_8_ = 0x100000001;
+  auVar4._8_4_ = 1;
+  auVar4._12_4_ = 1;
+  auVar18 = vectorConvertFromSignedFixedPointWord(auVar4,1);
+  vectorMultiplyFloatingPoint(auVar19,auVar18);
+  _XMVectorSinCos__YAXPAU__vector4__0U1__Z(local_b0,local_120);
+  auVar17._0_8_ = 0xffffffffffffffff;
+  auVar17._8_4_ = 0xffffffff;
+  auVar17._12_4_ = 0xffffffff;
+  auVar13._0_8_ = 0xffffffffffffffff;
+  auVar13._8_4_ = 0xffffffff;
+  auVar13._12_4_ = 0xffffffff;
+  auVar17 = vectorShiftLeftIntegerWord(auVar13,auVar17);
+  auVar19 = ZEXT116(0) * (undefined1  [16])0x20;
+  auVar18 = ZEXT116(1) * (ZEXT416(0xffffffff) << 0x60) | ZEXT116(0) * (ZEXT416(0xffffffff) << 0x40)
+            | ZEXT116(0) * (ZEXT416(0xffffffff) << 0x20) | ZEXT116(1) * ZEXT416(0xffffffff);
+  auVar19 = auVar17 & ~auVar18 |
+            ((ZEXT816(0) << 0x40) << auVar19 |
+            ((ZEXT816(0) << 0x40) >>
+            (ZEXT116(0) * (undefined1  [16])0xffffffffffffffe0 + (undefined1  [16])0x80 &
+            (undefined1  [16])0x7f)) * ZEXT116(auVar19 != (undefined1  [16])0x0)) & auVar18;
+  local_270 = auVar19._0_4_;
+  uStack_26c = auVar19._4_4_;
+  uStack_268 = auVar19._8_4_;
+  uStack_264 = auVar19._12_4_;
+  auVar6 = local_120[0] >> ZEXT116(0x60);
+  auVar7 = local_120[0] >> ZEXT116(0x40);
+  auVar8 = local_120[0] >> ZEXT116(0x20);
+  auVar9 = local_b0[0] >> ZEXT116(0x60);
+  auVar10 = local_b0[0] >> ZEXT116(0x40);
+  auVar11 = local_b0[0] >> ZEXT116(0x20);
+  auVar19 = ZEXT116(0) * (undefined1  [16])0x20;
+  auVar1 = ZEXT116(1) * (ZEXT416(0xffffffff) << 0x60) | ZEXT116(0) * (ZEXT416(0xffffffff) << 0x40) |
+           ZEXT116(0) * (ZEXT416(0xffffffff) << 0x20) | ZEXT116(0) * ZEXT416(0xffffffff);
+  auVar18 = ZEXT116(0) * (undefined1  [16])0x20;
+  auVar2 = ZEXT116(0) * (ZEXT416(0xffffffff) << 0x60) | ZEXT116(1) * (ZEXT416(0xffffffff) << 0x40) |
+           ZEXT116(0) * (ZEXT416(0xffffffff) << 0x20) | ZEXT116(0) * ZEXT416(0xffffffff);
+  auVar17 = ZEXT116(0) * (undefined1  [16])0x20;
+  auVar3 = ZEXT116(0) * (ZEXT416(0xffffffff) << 0x60) | ZEXT116(0) * (ZEXT416(0xffffffff) << 0x40) |
+           ZEXT116(1) * (ZEXT416(0xffffffff) << 0x20) | ZEXT116(0) * ZEXT416(0xffffffff);
+  auVar13 = ZEXT116(0) * (undefined1  [16])0x20;
+  auVar4 = ZEXT116(1) * (ZEXT416(0xffffffff) << 0x60) | ZEXT116(0) * (ZEXT416(0xffffffff) << 0x40) |
+           ZEXT116(0) * (ZEXT416(0xffffffff) << 0x20) | ZEXT116(0) * ZEXT416(0xffffffff);
+  auVar13 = (auVar9 & (undefined1  [16])0xffffffff | auVar9 << 0x20 |
+             (auVar9 & (undefined1  [16])0xffffffff) << 0x40 | auVar9 << 0x60) & ~auVar4 |
+            (local_120[0] << auVar13 |
+            (local_120[0] >>
+            (ZEXT116(0) * (undefined1  [16])0xffffffffffffffe0 + (undefined1  [16])0x80 &
+            (undefined1  [16])0x7f)) * ZEXT116(auVar13 != (undefined1  [16])0x0)) & auVar4;
+  local_1d0 = auVar13._0_4_;
+  uStack_1cc = auVar13._4_4_;
+  uStack_1c8 = auVar13._8_4_;
+  uStack_1c4 = auVar13._12_4_;
+  auVar13 = ZEXT116(0) * (undefined1  [16])0x20;
+  auVar9 = ZEXT116(0) * (ZEXT416(0xffffffff) << 0x60) | ZEXT116(1) * (ZEXT416(0xffffffff) << 0x40) |
+           ZEXT116(0) * (ZEXT416(0xffffffff) << 0x20) | ZEXT116(0) * ZEXT416(0xffffffff);
+  auVar4 = ZEXT116(0) * (undefined1  [16])0x20;
+  auVar5 = ZEXT116(0) * (ZEXT416(0xffffffff) << 0x60) | ZEXT116(0) * (ZEXT416(0xffffffff) << 0x40) |
+           ZEXT116(1) * (ZEXT416(0xffffffff) << 0x20) | ZEXT116(0) * ZEXT416(0xffffffff);
+  auVar19 = vectorMultiplyFloatingPoint
+                      ((auVar6 & (undefined1  [16])0xffffffff | auVar6 << 0x20 |
+                        (auVar6 & (undefined1  [16])0xffffffff) << 0x40 | auVar6 << 0x60) & ~auVar1
+                       | (local_b0[0] << auVar19 |
+                         (local_b0[0] >>
+                         (ZEXT116(0) * (undefined1  [16])0xffffffffffffffe0 + (undefined1  [16])0x80
+                         & (undefined1  [16])0x7f)) * ZEXT116(auVar19 != (undefined1  [16])0x0)) &
+                         auVar1,(auVar7 & (undefined1  [16])0xffffffff | auVar7 << 0x20 |
+                                 (auVar7 & (undefined1  [16])0xffffffff) << 0x40 | auVar7 << 0x60) &
+                                ~auVar2 | (local_b0[0] << auVar18 |
+                                          (local_b0[0] >>
+                                          (ZEXT116(0) * (undefined1  [16])0xffffffffffffffe0 +
+                                           (undefined1  [16])0x80 & (undefined1  [16])0x7f)) *
+                                          ZEXT116(auVar18 != (undefined1  [16])0x0)) & auVar2);
+  auVar1._0_4_ = local_1d0 ^ local_270;
+  auVar1._4_4_ = uStack_1cc ^ uStack_26c;
+  auVar1._8_4_ = uStack_1c8 ^ uStack_268;
+  auVar1._12_4_ = uStack_1c4 ^ uStack_264;
+  auVar18 = vectorMultiplyFloatingPoint
+                      (auVar1,(auVar10 & (undefined1  [16])0xffffffff | auVar10 << 0x20 |
+                               (auVar10 & (undefined1  [16])0xffffffff) << 0x40 | auVar10 << 0x60) &
+                              ~auVar9 | (local_120[0] << auVar13 |
+                                        (local_120[0] >>
+                                        (ZEXT116(0) * (undefined1  [16])0xffffffffffffffe0 +
+                                         (undefined1  [16])0x80 & (undefined1  [16])0x7f)) *
+                                        ZEXT116(auVar13 != (undefined1  [16])0x0)) & auVar9);
+  auVar19 = vectorMultiplyFloatingPoint
+                      (auVar19,(auVar8 & (undefined1  [16])0xffffffff | auVar8 << 0x20 |
+                                (auVar8 & (undefined1  [16])0xffffffff) << 0x40 | auVar8 << 0x60) &
+                               ~auVar3 | (local_b0[0] << auVar17 |
+                                         (local_b0[0] >>
+                                         (ZEXT116(0) * (undefined1  [16])0xffffffffffffffe0 +
+                                          (undefined1  [16])0x80 & (undefined1  [16])0x7f)) *
+                                         ZEXT116(auVar17 != (undefined1  [16])0x0)) & auVar3);
+  auVar19 = vectorMultiplyAddFloatingPoint
+                      (auVar18,(auVar11 & (undefined1  [16])0xffffffff | auVar11 << 0x20 |
+                                (auVar11 & (undefined1  [16])0xffffffff) << 0x40 | auVar11 << 0x60)
+                               & ~auVar5 |
+                               (local_120[0] << auVar4 |
+                               (local_120[0] >>
+                               (ZEXT116(0) * (undefined1  [16])0xffffffffffffffe0 +
+                                (undefined1  [16])0x80 & (undefined1  [16])0x7f)) *
+                               ZEXT116(auVar4 != (undefined1  [16])0x0)) & auVar5,auVar19);
+  auVar19 = vectorPermute(auVar19,auVar19,_g_swizzleYXZW);
+  if (uStack0000001c == 0) {
+    _XMAssert__YAXPBD0I_Z(0xffffffff82010de0,0xffffffff8200d9e0,0x1f17);
+  }
+  storeVectorLeftIndexed(auVar19,(ulonglong)uStack0000001c);
+  storeVectorRightIndexed(auVar19,(ulonglong)uStack0000001c + 0x10);
+  return;
 }
 
 

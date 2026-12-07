@@ -2,10 +2,28 @@
 
 // 82D1EDC8  XHttpCrackUrl  (line unknown)
 
-void XHttpCrackUrl(void)
+void XHttpCrackUrl(undefined8 param_1,undefined8 param_2,undefined8 param_3,ulonglong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  ulonglong uVar1;
+  longlong lVar2;
+  DWORD DVar3;
+  CHAR aCStack_130 [304];
+  
+  uVar1 = __savegprlr_28();
+  if (((uVar1 & 0xffffffff) == 0) || ((param_4 & 0xffffffff) == 0)) {
+    OutputDebugStringA(
+                      "[XHTTP] XHttpCrackUrl: Invalid parameters, expecting (pszUrl != 0 && pUrlComponents != 0)\n"
+                      );
+    RtlRip(0,0,0xffffffff8224b3d0);
+  }
+  lVar2 = NetDll_XHttpCrackUrl(1,uVar1,param_2,param_3,param_4);
+  if (lVar2 == 0) {
+    DVar3 = GetLastError();
+    wsprintfA(aCStack_130,"[XHTTP] Warning: XHttpCrackUrl failed: %d\n",DVar3);
+    OutputDebugStringA(aCStack_130);
+  }
+  __restgprlr_28(lVar2);
+  return;
 }
 

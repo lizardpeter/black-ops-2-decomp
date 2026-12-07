@@ -29,7 +29,67 @@ LAB_82b6c5b4:
 ; 82B6C5C8  CreateSemaphoreA  (line unknown)
   82B6C5C8  7D8802A6             mfspr r12,LR
   82B6C5CC  48194471             bl 0x82d00a3c
+  82B6C5D0  9421FF70             stwu r1,-0x90(r1)
+  82B6C5D4  7C9E2378             or r30,r4,r4
+  82B6C5D8  7CBD2B78             or r29,r5,r5
+  82B6C5DC  7CDF3378             or r31,r6,r6
+  82B6C5E0  7DAD6B78             or r13,r13,r13
+  82B6C5E4  2B1F0000             cmplwi cr6,r31,0x0
+  82B6C5E8  419A001C             beq cr6,0x82b6c604
+  82B6C5EC  7FE5FB78             or r5,r31,r31
+  82B6C5F0  38810058             addi r4,r1,0x58
+  82B6C5F4  38610060             addi r3,r1,0x60
+  82B6C5F8  48005CE1             bl 0x82b722d8
+  82B6C5FC  7C641B78             or r4,r3,r3
+  82B6C600  48000008             b 0x82b6c608
+LAB_82b6c604:
+  82B6C604  38800000             li r4,0x0
+LAB_82b6c608:
+  82B6C608  7FA6EB78             or r6,r29,r29
+  82B6C60C  7FC5F378             or r5,r30,r30
+  82B6C610  38610050             addi r3,r1,0x50
+  82B6C614  481D030D             bl 0x82d3c920
+  82B6C618  2C030000             cmpwi r3,0x0
+  82B6C61C  41800028             blt 0x82b6c644
+  82B6C620  3D604000             lis r11,0x4000
+  82B6C624  7F035800             cmpw cr6,r3,r11
+  82B6C628  386000B7             li r3,0xb7
+  82B6C62C  419A0008             beq cr6,0x82b6c634
+  82B6C630  38600000             li r3,0x0
+LAB_82b6c634:
+  82B6C634  4800537D             bl 0x82b719b0
+  82B6C638  7DCE7378             or r14,r14,r14
+  82B6C63C  80610050             lwz r3,0x50(r1)
+  82B6C640  48000010             b 0x82b6c650
+LAB_82b6c644:
+  82B6C644  48005895             bl 0x82b71ed8
+  82B6C648  7DCE7378             or r14,r14,r14
+  82B6C64C  38600000             li r3,0x0
+LAB_82b6c650:
+  82B6C650  38210090             addi r1,r1,0x90
+  82B6C654  48194438             b 0x82d00a8c
 
 ; 82B6C658  ReleaseSemaphore  (line unknown)
   82B6C658  7D8802A6             mfspr r12,LR
   82B6C65C  481943E1             bl 0x82d00a3c
+  82B6C660  9421FF90             stwu r1,-0x70(r1)
+  82B6C664  7C7F1B78             or r31,r3,r3
+  82B6C668  7C9E2378             or r30,r4,r4
+  82B6C66C  7CBD2B78             or r29,r5,r5
+  82B6C670  7DAD6B78             or r13,r13,r13
+  82B6C674  7FA5EB78             or r5,r29,r29
+  82B6C678  7FC4F378             or r4,r30,r30
+  82B6C67C  7FE3FB78             or r3,r31,r31
+  82B6C680  481D02B1             bl 0x82d3c930
+  82B6C684  2C030000             cmpwi r3,0x0
+  82B6C688  41800010             blt 0x82b6c698
+  82B6C68C  7DCE7378             or r14,r14,r14
+  82B6C690  38600001             li r3,0x1
+  82B6C694  48000010             b 0x82b6c6a4
+LAB_82b6c698:
+  82B6C698  48005841             bl 0x82b71ed8
+  82B6C69C  7DCE7378             or r14,r14,r14
+  82B6C6A0  38600000             li r3,0x0
+LAB_82b6c6a4:
+  82B6C6A4  38210070             addi r1,r1,0x70
+  82B6C6A8  481943E4             b 0x82d00a8c

@@ -63,58 +63,105 @@ void _GenerateLightGridBasisDirs__YAXXZ(void)
 
 // 82CEB6A8  ?GatherIncidentEnergyInSpaceForLightFromDir@@YAXABTvec3_t@@0QAT1@@Z  (line unknown)
 
-void _GatherIncidentEnergyInSpaceForLightFromDir__YAXABTvec3_t__0QAT1__Z(void)
+void _GatherIncidentEnergyInSpaceForLightFromDir__YAXABTvec3_t__0QAT1__Z
+               (undefined8 param_1,float *param_2,longlong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  float fVar1;
+  float *pfVar2;
+  int iVar3;
+  float *pfVar4;
+  float *pfVar5;
+  longlong lVar6;
+  
+  pfVar4 = (float *)__savegprlr_28();
+  lVar6 = 0xe;
+  iVar3 = (int)param_3;
+  pfVar5 = (float *)&DAT_853b53b4;
+  param_3 = param_3 + 0x14;
+  do {
+    fVar1 = pfVar5[-1] * *param_2 + pfVar5[1] * param_2[2] + *pfVar5 * param_2[1];
+    pfVar2 = (float *)param_3;
+    if (0.0 < fVar1) {
+      pfVar2[-5] = *pfVar4 * fVar1 + pfVar2[-5];
+      pfVar2[-4] = pfVar4[1] * fVar1 + pfVar2[-4];
+      pfVar2[-3] = pfVar4[2] * fVar1 + pfVar2[-3];
+    }
+    fVar1 = pfVar5[3] * param_2[1] +
+            *(float *)((int)pfVar2 + ((int)&gridBasisDirs - iVar3)) * param_2[2] +
+            pfVar5[2] * *param_2;
+    if (0.0 < fVar1) {
+      pfVar2[-2] = *pfVar4 * fVar1 + pfVar2[-2];
+      pfVar2[-1] = pfVar4[1] * fVar1 + pfVar2[-1];
+      *pfVar2 = pfVar4[2] * fVar1 + *pfVar2;
+    }
+    fVar1 = *(float *)((int)pfVar2 + ((int)&DAT_853b53bc - iVar3)) * param_2[2] +
+            *(float *)((int)pfVar2 + ((int)&DAT_853b53b8 - iVar3)) * param_2[1] +
+            *(float *)((int)pfVar2 + ((int)&DAT_853b53b4 - iVar3)) * *param_2;
+    if (0.0 < fVar1) {
+      pfVar2[1] = *pfVar4 * fVar1 + pfVar2[1];
+      pfVar2[2] = pfVar4[1] * fVar1 + pfVar2[2];
+      pfVar2[3] = pfVar4[2] * fVar1 + pfVar2[3];
+    }
+    fVar1 = *(float *)((int)pfVar2 + ((int)&DAT_853b53c0 - iVar3)) * *param_2 +
+            *(float *)((int)pfVar2 + (-0x7ac4ac3c - iVar3)) * param_2[1] +
+            *(float *)((int)pfVar2 + (-0x7ac4ac38 - iVar3)) * param_2[2];
+    if (0.0 < fVar1) {
+      pfVar2[4] = *pfVar4 * fVar1 + pfVar2[4];
+      pfVar2[5] = pfVar4[1] * fVar1 + pfVar2[5];
+      pfVar2[6] = pfVar4[2] * fVar1 + pfVar2[6];
+    }
+    pfVar5 = pfVar5 + 0xc;
+    param_3 = param_3 + 0x30;
+    lVar6 = lVar6 + -1;
+  } while (lVar6 != 0);
+  __restgprlr_28();
+  return;
 }
 
 
-// 82CEB888  AddLightGridLightingForDir  (line unknown)
+// 82CEB888  ?AddLightGridLightingForDir@@YAXQATvec3_t@@PAUGfxDecodedLightGridColors@@@Z  (line unknown)
 
-/* void __cdecl AddLightGridLightingForDir(union vec3_t * const,struct GfxDecodedLightGridColors *)
-    */
-
-void AddLightGridLightingForDir(vec3_t *param_1,GfxDecodedLightGridColors *param_2)
+void _AddLightGridLightingForDir__YAXQATvec3_t__PAUGfxDecodedLightGridColors___Z
+               (int param_1,int param_2)
 
 {
-  GfxDecodedLightGridColors *pGVar1;
-  vec3_t *pvVar2;
-  GfxDecodedLightGridColors *pGVar3;
+  float *pfVar1;
+  float *pfVar2;
+  float *pfVar3;
   longlong lVar4;
   
-  pGVar3 = param_2 + -8;
-  pvVar2 = param_1 + -4;
+  pfVar3 = (float *)(param_2 + -8);
+  pfVar2 = (float *)(param_1 + -4);
   lVar4 = 7;
   do {
-    *(float *)(pGVar3 + 8) = *(float *)(pvVar2 + 4) + *(float *)(pGVar3 + 8);
-    *(float *)(pGVar3 + 0xc) = *(float *)(pvVar2 + 8) + *(float *)(pGVar3 + 0xc);
-    *(float *)(pGVar3 + 0x10) = *(float *)(pvVar2 + 0xc) + *(float *)(pGVar3 + 0x10);
-    *(float *)(pGVar3 + 0x18) = *(float *)(pvVar2 + 0x10) + *(float *)(pGVar3 + 0x18);
-    *(float *)(pGVar3 + 0x1c) = *(float *)(pvVar2 + 0x14) + *(float *)(pGVar3 + 0x1c);
-    *(float *)(pGVar3 + 0x20) = *(float *)(pvVar2 + 0x18) + *(float *)(pGVar3 + 0x20);
-    *(float *)(pGVar3 + 0x28) = *(float *)(pvVar2 + 0x1c) + *(float *)(pGVar3 + 0x28);
-    *(float *)(pGVar3 + 0x2c) = *(float *)(pvVar2 + 0x20) + *(float *)(pGVar3 + 0x2c);
-    *(float *)(pGVar3 + 0x30) = *(float *)(pvVar2 + 0x24) + *(float *)(pGVar3 + 0x30);
-    *(float *)(pGVar3 + 0x38) = *(float *)(pvVar2 + 0x28) + *(float *)(pGVar3 + 0x38);
-    *(float *)(pGVar3 + 0x3c) = *(float *)(pvVar2 + 0x2c) + *(float *)(pGVar3 + 0x3c);
-    *(float *)(pGVar3 + 0x40) = *(float *)(pvVar2 + 0x30) + *(float *)(pGVar3 + 0x40);
-    *(float *)(pGVar3 + 0x48) = *(float *)(pvVar2 + 0x34) + *(float *)(pGVar3 + 0x48);
-    *(float *)(pGVar3 + 0x4c) = *(float *)(pvVar2 + 0x38) + *(float *)(pGVar3 + 0x4c);
-    *(float *)(pGVar3 + 0x50) = *(float *)(pvVar2 + 0x3c) + *(float *)(pGVar3 + 0x50);
-    *(float *)(pGVar3 + 0x58) = *(float *)(pvVar2 + 0x40) + *(float *)(pGVar3 + 0x58);
-    *(float *)(pGVar3 + 0x5c) = *(float *)(pvVar2 + 0x44) + *(float *)(pGVar3 + 0x5c);
-    *(float *)(pGVar3 + 0x60) = *(float *)(pvVar2 + 0x48) + *(float *)(pGVar3 + 0x60);
-    *(float *)(pGVar3 + 0x68) = *(float *)(pvVar2 + 0x4c) + *(float *)(pGVar3 + 0x68);
-    *(float *)(pGVar3 + 0x6c) = *(float *)(pvVar2 + 0x50) + *(float *)(pGVar3 + 0x6c);
-    *(float *)(pGVar3 + 0x70) = *(float *)(pvVar2 + 0x54) + *(float *)(pGVar3 + 0x70);
-    *(float *)(pGVar3 + 0x78) = *(float *)(pvVar2 + 0x58) + *(float *)(pGVar3 + 0x78);
-    *(float *)(pGVar3 + 0x7c) = *(float *)(pvVar2 + 0x5c) + *(float *)(pGVar3 + 0x7c);
-    pvVar2 = pvVar2 + 0x60;
-    pGVar1 = pGVar3 + 0x80;
-    pGVar3 = pGVar3 + 0x80;
-    *(float *)pGVar3 = *(float *)pvVar2 + *(float *)pGVar1;
+    pfVar3[2] = pfVar2[1] + pfVar3[2];
+    pfVar3[3] = pfVar2[2] + pfVar3[3];
+    pfVar3[4] = pfVar2[3] + pfVar3[4];
+    pfVar3[6] = pfVar2[4] + pfVar3[6];
+    pfVar3[7] = pfVar2[5] + pfVar3[7];
+    pfVar3[8] = pfVar2[6] + pfVar3[8];
+    pfVar3[10] = pfVar2[7] + pfVar3[10];
+    pfVar3[0xb] = pfVar2[8] + pfVar3[0xb];
+    pfVar3[0xc] = pfVar2[9] + pfVar3[0xc];
+    pfVar3[0xe] = pfVar2[10] + pfVar3[0xe];
+    pfVar3[0xf] = pfVar2[0xb] + pfVar3[0xf];
+    pfVar3[0x10] = pfVar2[0xc] + pfVar3[0x10];
+    pfVar3[0x12] = pfVar2[0xd] + pfVar3[0x12];
+    pfVar3[0x13] = pfVar2[0xe] + pfVar3[0x13];
+    pfVar3[0x14] = pfVar2[0xf] + pfVar3[0x14];
+    pfVar3[0x16] = pfVar2[0x10] + pfVar3[0x16];
+    pfVar3[0x17] = pfVar2[0x11] + pfVar3[0x17];
+    pfVar3[0x18] = pfVar2[0x12] + pfVar3[0x18];
+    pfVar3[0x1a] = pfVar2[0x13] + pfVar3[0x1a];
+    pfVar3[0x1b] = pfVar2[0x14] + pfVar3[0x1b];
+    pfVar3[0x1c] = pfVar2[0x15] + pfVar3[0x1c];
+    pfVar3[0x1e] = pfVar2[0x16] + pfVar3[0x1e];
+    pfVar3[0x1f] = pfVar2[0x17] + pfVar3[0x1f];
+    pfVar2 = pfVar2 + 0x18;
+    pfVar1 = pfVar3 + 0x20;
+    pfVar3 = pfVar3 + 0x20;
+    *pfVar3 = *pfVar2 + *pfVar1;
     lVar4 = lVar4 + -1;
   } while (lVar4 != 0);
   return;
@@ -123,11 +170,76 @@ void AddLightGridLightingForDir(vec3_t *param_1,GfxDecodedLightGridColors *param
 
 // 82CEBA20  ?EvaluateHeroLightForGrid@@YA_NPBUGfxHeroLight@@PBTvec3_t@@AAT2@2@Z  (line unknown)
 
-void _EvaluateHeroLightForGrid__YA_NPBUGfxHeroLight__PBTvec3_t__AAT2_2_Z(void)
+void _EvaluateHeroLightForGrid__YA_NPBUGfxHeroLight__PBTvec3_t__AAT2_2_Z
+               (undefined8 param_1,ulonglong param_2,float *param_3,float *param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  float fVar1;
+  float fVar2;
+  float fVar3;
+  float *pfVar4;
+  float fVar5;
+  float fVar6;
+  float fVar7;
+  float fVar8;
+  float fVar9;
+  float fVar10;
+  undefined8 in_r0;
+  char *pcVar11;
+  char cVar12;
+  
+  pcVar11 = (char *)__savegprlr_28();
+  if (((param_2 & 0xffffffff) == 0) &&
+     (cVar12 = Assert_MyHandler(0xffffffff82243534,0x54,0,0xffffffff8209c344,0xffffffff8225c6da),
+     cVar12 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  pfVar4 = (float *)param_2;
+  fVar3 = *(float *)(pcVar11 + 0x20) - pfVar4[1];
+  fVar5 = *(float *)(pcVar11 + 0x24) - pfVar4[2];
+  fVar8 = *(float *)(pcVar11 + 0x1c) - *pfVar4;
+  fVar1 = *(float *)(pcVar11 + 0x28);
+  fVar7 = fVar8 * fVar8 + fVar5 * fVar5 + fVar3 * fVar3;
+  if (*pcVar11 != '\x05') {
+    if (1e-06 < *(float *)(pcVar11 + 0x2c)) {
+      fVar1 = fVar1 / *(float *)(pcVar11 + 0x2c);
+    }
+  }
+  if ((fVar7 <= fVar1 * fVar1) && (fVar7 = SQRT(fVar7), 0.001 <= fVar7)) {
+    fVar10 = 1.0;
+    fVar9 = 1.0 / fVar7;
+    *param_3 = fVar8 * fVar9;
+    param_3[1] = fVar3 * fVar9;
+    param_3[2] = fVar5 * fVar9;
+    fVar6 = fVar10;
+    if (*pcVar11 != '\x05') {
+      fVar2 = *(float *)(pcVar11 + 0x2c);
+      fVar3 = *(float *)(pcVar11 + 0x10) * fVar8 * fVar9 +
+              *(float *)(pcVar11 + 0x18) * fVar5 * fVar9 +
+              *(float *)(pcVar11 + 0x14) * fVar3 * fVar9;
+      if (fVar3 <= fVar2) goto LAB_82cebadc;
+      if (fVar3 < *(float *)(pcVar11 + 0x30)) {
+        fVar6 = (fVar3 - fVar2) / (*(float *)(pcVar11 + 0x30) - fVar2);
+      }
+    }
+    fVar7 = fVar7 / fVar1;
+    if (fVar7 - 1.0 < 0.0) {
+      fVar10 = fVar7;
+    }
+    fVar1 = 0.0;
+    if (-fVar7 < 0.0) {
+      fVar1 = fVar10;
+    }
+    fVar6 = (1.0 - fVar1) * (1.0 - fVar1) * fVar6;
+    *param_4 = *(float *)(pcVar11 + 4) * fVar6;
+    param_4[1] = *(float *)(pcVar11 + 8) * fVar6;
+    param_4[2] = *(float *)(pcVar11 + 0xc) * fVar6;
+    __restgprlr_28(1);
+    return;
+  }
+LAB_82cebadc:
+  __restgprlr_28(0);
+  return;
 }
 
 
@@ -203,7 +315,7 @@ void _R_ResetHeroLights__YAXXZ(void)
 }
 
 
-// 82CEBDA8  R_AddHeroOnlyLightsToGridColors  (line unknown)
+// 82CEBDA8  ?R_AddHeroOnlyLightsToGridColors@@YAXPAUGfxDecodedLightGridColors@@PBTvec3_t@@@Z  (line unknown)
 // global r_heroLighting 8509faf8 HighGlobal dvar_t * (4)
 // global r_lightGridEnableTweaks 8509fc6c HighGlobal dvar_t * (4)
 // global DAT_853b5654 unique:0005b800 HighGlobal uint (4)
@@ -214,10 +326,8 @@ void _R_ResetHeroLights__YAXXZ(void)
 // global r_showLightGrid 8509fd8c HighGlobal dvar_t * (4)
 // global frontEndDataOut 8511e400 HighGlobal GfxBackEndData * (4)
 
-/* void __cdecl R_AddHeroOnlyLightsToGridColors(struct GfxDecodedLightGridColors *,union vec3_t
-   const *) */
-
-void R_AddHeroOnlyLightsToGridColors(GfxDecodedLightGridColors *param_1,vec3_t *param_2)
+void _R_AddHeroOnlyLightsToGridColors__YAXPAUGfxDecodedLightGridColors__PBTvec3_t___Z
+               (undefined8 param_1,ulonglong param_2)
 
 {
   float fVar1;
@@ -225,16 +335,15 @@ void R_AddHeroOnlyLightsToGridColors(GfxDecodedLightGridColors *param_1,vec3_t *
   undefined8 in_r0;
   undefined8 uVar3;
   char cVar4;
-  ulonglong uVar5;
-  float *pfVar6;
-  int iVar7;
+  float *pfVar5;
+  int iVar6;
+  float *pfVar7;
   float *pfVar8;
   float *pfVar9;
-  float *pfVar10;
+  ulonglong uVar10;
   ulonglong uVar11;
-  ulonglong uVar12;
-  int iVar13;
-  double dVar14;
+  int iVar12;
+  double dVar13;
   float local_410;
   float local_40c;
   float local_408;
@@ -249,12 +358,11 @@ void R_AddHeroOnlyLightsToGridColors(GfxDecodedLightGridColors *param_1,vec3_t *
   undefined1 auStack_3d0 [16];
   undefined4 local_3c0;
   float afStack_3bc [31];
-  vec3_t avStack_340 [832];
+  undefined1 auStack_340 [832];
   
-  uVar5 = (ulonglong)(int)param_2;
-  uVar3 = __savegprlr_15(param_1);
+  uVar3 = __savegprlr_15();
   cVar4 = _Dvar_GetBool__YA_NPBUdvar_t___Z(r_heroLighting);
-  if ((cVar4 != '\0') && ((uVar5 & 0xffffffff) != 0)) {
+  if ((cVar4 != '\0') && ((param_2 & 0xffffffff) != 0)) {
     cVar4 = _Dvar_GetBool__YA_NPBUdvar_t___Z(r_lightGridEnableTweaks);
     if (cVar4 != '\0') {
       _R_AdjustLightColorSamples__YAXPAUGfxDecodedLightGridColors___Z(uVar3);
@@ -281,50 +389,50 @@ void R_AddHeroOnlyLightsToGridColors(GfxDecodedLightGridColors *param_1,vec3_t *
         }
         local_3c0 = 0;
       }
-      dVar14 = 1.0;
-      pfVar9 = afStack_3bc;
-      uVar11 = 1;
+      dVar13 = 1.0;
+      pfVar8 = afStack_3bc;
+      uVar10 = 1;
       do {
-        pfVar10 = pfVar9 + -1;
-        fVar1 = *pfVar10;
-        uVar12 = uVar11 - 1;
+        pfVar9 = pfVar8 + -1;
+        fVar1 = *pfVar9;
+        uVar11 = uVar10 - 1;
         if ((int)fVar1 < 0) {
           if ((DAT_853b5654 <= -(int)fVar1 - 1U) &&
              (cVar4 = Assert_MyHandler(0xffffffff82243534,0xe4,0,0xffffffff82243650,
                                        0xffffffff8225c6da), cVar4 == '\0')) {
             trapWord(0x1f,in_r0,0x16);
           }
-          iVar13 = (-(int)fVar1 - 1U) * 0x38;
+          iVar12 = (-(int)fVar1 - 1U) * 0x38;
           cVar4 = _EvaluateHeroLightForGrid__YA_NPBUGfxHeroLight__PBTvec3_t__AAT2_2_Z
-                            (iVar13 + DAT_853b565c,uVar5,auStack_3d0,auStack_3e0);
+                            (iVar12 + DAT_853b565c,param_2,auStack_3d0,auStack_3e0);
           if (cVar4 != '\0') {
             cVar4 = _Dvar_GetBool__YA_NPBUdvar_t___Z(r_showLightGrid);
             if (cVar4 != '\0') {
-              iVar7 = iVar13 + DAT_853b565c;
-              local_3f8 = -*(float *)(iVar7 + 0x28);
-              local_400 = *(float *)(iVar7 + 0x1c) + local_3f8;
-              local_3fc = *(float *)(iVar7 + 0x20) + local_3f8;
-              local_3f8 = *(float *)(iVar7 + 0x24) + local_3f8;
-              local_408 = *(float *)(iVar7 + 0x28);
-              local_410 = *(float *)(iVar7 + 0x1c) + local_408;
-              local_40c = *(float *)(iVar7 + 0x20) + local_408;
-              local_408 = *(float *)(iVar7 + 0x24) + local_408;
-              local_3f0 = *(undefined4 *)(iVar7 + 4);
-              local_3ec = *(undefined4 *)(iVar7 + 8);
-              local_3e8 = *(undefined4 *)(iVar7 + 0xc);
-              local_3e4 = (float)dVar14;
+              iVar6 = iVar12 + DAT_853b565c;
+              local_3f8 = -*(float *)(iVar6 + 0x28);
+              local_400 = *(float *)(iVar6 + 0x1c) + local_3f8;
+              local_3fc = *(float *)(iVar6 + 0x20) + local_3f8;
+              local_3f8 = *(float *)(iVar6 + 0x24) + local_3f8;
+              local_408 = *(float *)(iVar6 + 0x28);
+              local_410 = *(float *)(iVar6 + 0x1c) + local_408;
+              local_40c = *(float *)(iVar6 + 0x20) + local_408;
+              local_408 = *(float *)(iVar6 + 0x24) + local_408;
+              local_3f0 = *(undefined4 *)(iVar6 + 4);
+              local_3ec = *(undefined4 *)(iVar6 + 8);
+              local_3e8 = *(undefined4 *)(iVar6 + 0xc);
+              local_3e4 = (float)dVar13;
               _R_AddDebugBox__YAXPAUDebugGlobals__ABTvec3_t__1ABTvec4_t___Z
                         (ZEXT48(frontEndDataOut) + 0xf12e8,&local_400,&local_410,&local_3f0);
               _R_AddDebugLine__YAXPAUDebugGlobals__ABTvec3_t__1ABTvec4_t__H_Z
-                        (ZEXT48(frontEndDataOut) + 0xf12e8,uVar5,iVar13 + DAT_853b565c + 0x1c,
+                        (ZEXT48(frontEndDataOut) + 0xf12e8,param_2,iVar12 + DAT_853b565c + 0x1c,
                          0xffffffff820e4740,0);
             }
             if (!bVar2) {
               bVar2 = true;
-              XMemSet(avStack_340,0,0x2a0);
+              XMemSet(auStack_340,0,0x2a0);
             }
             _GatherIncidentEnergyInSpaceForLightFromDir__YAXABTvec3_t__0QAT1__Z
-                      (auStack_3e0,auStack_3d0,avStack_340);
+                      (auStack_3e0,auStack_3d0,auStack_340);
           }
         }
         else {
@@ -333,32 +441,33 @@ void R_AddHeroOnlyLightsToGridColors(GfxDecodedLightGridColors *param_1,vec3_t *
                                        0xffffffff8225c6da), cVar4 == '\0')) {
             trapWord(0x1f,in_r0,0x16);
           }
-          pfVar6 = (float *)uVar5;
-          pfVar8 = (float *)((int)fVar1 * 0x20 + DAT_853b5660);
-          if (((((*pfVar8 <= *pfVar6) && (pfVar8[1] <= pfVar6[1])) && (pfVar8[2] <= pfVar6[2])) &&
-              ((*pfVar6 <= pfVar8[3] && (pfVar6[1] <= pfVar8[4])))) && (pfVar6[2] <= pfVar8[5])) {
-            if (pfVar8[6] != 0.0) {
-              *pfVar10 = pfVar8[6];
-              uVar12 = uVar11;
-              pfVar10 = pfVar9;
+          pfVar5 = (float *)param_2;
+          pfVar7 = (float *)((int)fVar1 * 0x20 + DAT_853b5660);
+          if (((((*pfVar7 <= *pfVar5) && (pfVar7[1] <= pfVar5[1])) && (pfVar7[2] <= pfVar5[2])) &&
+              ((*pfVar5 <= pfVar7[3] && (pfVar5[1] <= pfVar7[4])))) && (pfVar5[2] <= pfVar7[5])) {
+            if (pfVar7[6] != 0.0) {
+              *pfVar9 = pfVar7[6];
+              uVar11 = uVar10;
+              pfVar9 = pfVar8;
             }
-            if (pfVar8[7] != 0.0) {
-              *pfVar10 = pfVar8[7];
-              uVar12 = uVar12 + 1;
-              pfVar10 = pfVar10 + 1;
+            if (pfVar7[7] != 0.0) {
+              *pfVar9 = pfVar7[7];
+              uVar11 = uVar11 + 1;
+              pfVar9 = pfVar9 + 1;
             }
-            if ((0x1f < (uVar12 & 0xffffffff)) &&
+            if ((0x1f < (uVar11 & 0xffffffff)) &&
                (cVar4 = Assert_MyHandler(0xffffffff82243534,0x112,0,0xffffffff822435d0,
-                                         0xffffffff82243590,uVar12,0x20), cVar4 == '\0')) {
+                                         0xffffffff82243590,uVar11,0x20), cVar4 == '\0')) {
               trapWord(0x1f,in_r0,0x16);
             }
           }
         }
-        pfVar9 = pfVar10;
-        uVar11 = uVar12;
-      } while ((uVar12 & 0xffffffff) != 0);
+        pfVar8 = pfVar9;
+        uVar10 = uVar11;
+      } while ((uVar11 & 0xffffffff) != 0);
       if (bVar2) {
-        AddLightGridLightingForDir(avStack_340,(GfxDecodedLightGridColors *)uVar3);
+        _AddLightGridLightingForDir__YAXQATvec3_t__PAUGfxDecodedLightGridColors___Z
+                  (auStack_340,uVar3);
       }
     }
   }

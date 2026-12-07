@@ -2,10 +2,29 @@
 
 // 822B9238  cbc_setiv  (line unknown)
 
-void cbc_setiv(void)
+void cbc_setiv(undefined8 param_1,ulonglong param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  void *_Src;
+  FILE *pFVar1;
+  
+  _Src = (void *)__savegprlr_27();
+  if (_Src == (void *)0x0) {
+    pFVar1 = __iob_func();
+    fprintf(pFVar1 + 2,"LTC_ARGCHK \'%s\' failure on line %d of file %s\n",0xffffffff8225b358,0x1e,
+            0xffffffff8225c7a4);
+  }
+  if ((param_3 & 0xffffffff) == 0) {
+    pFVar1 = __iob_func();
+    fprintf(pFVar1 + 2,"LTC_ARGCHK \'%s\' failure on line %d of file %s\n",0xffffffff8225b5cc,0x1f,
+            0xffffffff8225c7a4);
+  }
+  if ((param_2 & 0xffffffff) != (ulonglong)*(uint *)((int)param_3 + 4)) {
+    __restgprlr_27(0x10);
+    return;
+  }
+  memcpy((void *)((int)param_3 + 8),_Src,(size_t)param_2);
+  __restgprlr_27(0);
+  return;
 }
 

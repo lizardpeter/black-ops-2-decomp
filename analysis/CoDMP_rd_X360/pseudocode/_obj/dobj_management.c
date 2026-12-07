@@ -576,24 +576,18 @@ void _Com_ShutdownDObj__YAXXZ(void)
 }
 
 
-// 82863E08  DB_SaveDObjs  (line unknown)
+// 82863E08  ?DB_SaveDObjs@@YAXXZ  (line unknown)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* void __cdecl DB_SaveDObjs(void) */
-
-void DB_SaveDObjs(void)
+void _DB_SaveDObjs__YAXXZ(void)
 
 {
   return;
 }
 
 
-// 82863E10  DB_LoadDObjs  (line unknown)
+// 82863E10  ?DB_LoadDObjs@@YAXXZ  (line unknown)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* void __cdecl DB_LoadDObjs(void) */
-
-void DB_LoadDObjs(void)
+void _DB_LoadDObjs__YAXXZ(void)
 
 {
   return;

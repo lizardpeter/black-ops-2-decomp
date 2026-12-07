@@ -3,3 +3,74 @@
 ; 82F70B60  NuipWaveUpdate  (line unknown)
   82F70B60  7D8802A6             mfspr r12,LR
   82F70B64  481B0E61             bl 0x831219c4
+  82F70B68  DBE1FFA8             stfd f31,-0x58(r1)
+  82F70B6C  9421FF50             stwu r1,-0xb0(r1)
+  82F70B70  7C7C1B78             or r28,r3,r3
+  82F70B74  2B030000             cmplwi cr6,r3,0x0
+  82F70B78  409A0010             bne cr6,0x82f70b88
+  82F70B7C  3C608007             lis r3,-0x7ff9
+  82F70B80  60630057             ori r3,r3,0x57
+  82F70B84  480000DC             b 0x82f70c60
+LAB_82f70b88:
+  82F70B88  3D608564             lis r11,-0x7a9c
+  82F70B8C  816B8340             lwz r11,-0x7cc0(r11)
+  82F70B90  2F0B0000             cmpwi cr6,r11,0x0
+  82F70B94  409A0010             bne cr6,0x82f70ba4
+  82F70B98  3C608000             lis r3,-0x8000
+  82F70B9C  60634005             ori r3,r3,0x4005
+  82F70BA0  480000C0             b 0x82f70c60
+LAB_82f70ba4:
+  82F70BA4  3D608563             lis r11,-0x7a9d
+  82F70BA8  7F83E378             or r3,r28,r28
+  82F70BAC  3BCB6850             addi r30,r11,0x6850
+  82F70BB0  389E1980             addi r4,r30,0x1980
+  82F70BB4  48012955             bl 0x82f83508
+  82F70BB8  3D60834E             lis r11,-0x7cb2
+  82F70BBC  3B0BEA54             subi r24,r11,0x15ac
+  82F70BC0  7F03C378             or r3,r24,r24
+  82F70BC4  48502705             bl 0x834732c8
+  82F70BC8  3EE08564             lis r23,-0x7a9c
+  82F70BCC  E9778348             ld r11,-0x7cb8(r23)
+  82F70BD0  2F2B0000             cmpdi cr6,r11,0x0
+  82F70BD4  419A0078             beq cr6,0x82f70c4c
+  82F70BD8  E95C0000             ld r10,0x0(r28)
+  82F70BDC  3B3C0020             addi r25,r28,0x20
+  82F70BE0  3B400000             li r26,0x0
+  82F70BE4  7D6B5050             subf r11,r11,r10
+  82F70BE8  3BBE1980             addi r29,r30,0x1980
+  82F70BEC  F9610050             std r11,0x50(r1)
+  82F70BF0  C8010050             lfd f0,0x50(r1)
+  82F70BF4  FC00069C             fcfid f0,f0
+  82F70BF8  3B7C0030             addi r27,r28,0x30
+  82F70BFC  FFE00018             frsp f31,f0
+LAB_82f70c00:
+  82F70C00  3BE00000             li r31,0x0
+LAB_82f70c04:
+  82F70C04  7D7AFA14             add r11,r26,r31
+  82F70C08  1020C8C3             lvx128 vr1,0,r25
+  82F70C0C  7FE6FB78             or r6,r31,r31
+  82F70C10  FC20F890             fmr f1,f31
+  82F70C14  1D6B0220             mulli r11,r11,0x220
+  82F70C18  7FA5EB78             or r5,r29,r29
+  82F70C1C  7F64DB78             or r4,r27,r27
+  82F70C20  7C6BF214             add r3,r11,r30
+  82F70C24  480123AD             bl 0x82f82fd0
+  82F70C28  3BFF0001             addi r31,r31,0x1
+  82F70C2C  2F1F0002             cmpwi cr6,r31,0x2
+  82F70C30  4198FFD4             blt cr6,0x82f70c04
+  82F70C34  3BBD003C             addi r29,r29,0x3c
+  82F70C38  397E1AE8             addi r11,r30,0x1ae8
+  82F70C3C  3B7B01C0             addi r27,r27,0x1c0
+  82F70C40  3B5A0002             addi r26,r26,0x2
+  82F70C44  7F1D5800             cmpw cr6,r29,r11
+  82F70C48  4198FFB8             blt cr6,0x82f70c00
+LAB_82f70c4c:
+  82F70C4C  7F03C378             or r3,r24,r24
+  82F70C50  48502669             bl 0x834732b8
+  82F70C54  E97C0000             ld r11,0x0(r28)
+  82F70C58  38600000             li r3,0x0
+  82F70C5C  F9778348             std r11,-0x7cb8(r23)
+LAB_82f70c60:
+  82F70C60  382100B0             addi r1,r1,0xb0
+  82F70C64  CBE1FFA8             lfd f31,-0x58(r1)
+  82F70C68  481B0DAC             b 0x83121a14

@@ -574,33 +574,31 @@ undefined8 _DObjHasCollision__YAHPBUDObj___Z(int param_1)
 }
 
 
-// 829F30D0  DObjGetModelRemote  (line unknown)
+// 829F30D0  ?DObjGetModelRemote@@YAPAUXModel@@PBUDObj@@H@Z  (line unknown)
 
-/* struct XModel * __cdecl DObjGetModelRemote(struct DObj const *,int) */
-
-XModel * DObjGetModelRemote(DObj *param_1,int param_2)
+undefined4 _DObjGetModelRemote__YAPAUXModel__PBUDObj__H_Z(int param_1,int param_2)
 
 {
   undefined8 in_r0;
   char cVar2;
-  XModel *pXVar1;
-  DObj *pDStack00000014;
+  undefined4 uVar1;
+  int iStack00000014;
   int iStack0000001c;
   
-  pDStack00000014 = param_1;
+  iStack00000014 = param_1;
   iStack0000001c = param_2;
-  if ((param_1 == (DObj *)0x0) &&
+  if ((param_1 == 0) &&
      (cVar2 = Assert_MyHandler(0xffffffff820f6c84,0x212,0,0xffffffff8200b82c,0xffffffff8200143a),
      cVar2 == '\0')) {
     trapWord(0x1f,in_r0,0x16);
   }
-  if ((iStack0000001c < 0) || ((int)(uint)(byte)pDStack00000014[9] <= iStack0000001c)) {
-    pXVar1 = (XModel *)0x0;
+  if ((iStack0000001c < 0) || ((int)(uint)*(byte *)(iStack00000014 + 9) <= iStack0000001c)) {
+    uVar1 = 0;
   }
   else {
-    pXVar1 = *(XModel **)(*(int *)(pDStack00000014 + 0x78) + iStack0000001c * 4);
+    uVar1 = *(undefined4 *)(*(int *)(iStack00000014 + 0x78) + iStack0000001c * 4);
   }
-  return pXVar1;
+  return uVar1;
 }
 
 

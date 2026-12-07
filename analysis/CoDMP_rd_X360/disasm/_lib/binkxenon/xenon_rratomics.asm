@@ -38,3 +38,17 @@ LAB_833d7bf4:
   833D7C10  7D635B78             or r3,r11,r11
   833D7C14  7C2004AC             sync 0x1
   833D7C18  4E800020             blr
+
+; 833D7C20  rrAtomicAddExchange64  (line unknown)
+  833D7C20  7C0004AC             sync 0x0
+LAB_833d7c24:
+  833D7C24  7D2000A6             mfmsr r9
+  833D7C28  7DA10164             mtmsrd r13,1
+  833D7C2C  7D6018A8             ldarx r11,0,r3,0x0
+  833D7C30  7D445A14             add r10,r4,r11
+  833D7C34  7D4019AD             stdcx. r10,0,r3
+  833D7C38  7D210164             mtmsrd r9,1
+  833D7C3C  4082FFE8             bne 0x833d7c24
+  833D7C40  7D635B78             or r3,r11,r11
+  833D7C44  7C2004AC             sync 0x1
+  833D7C48  4E800020             blr

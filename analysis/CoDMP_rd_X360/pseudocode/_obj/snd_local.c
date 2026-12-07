@@ -1181,17 +1181,15 @@ undefined4 _SNDL_IsPlaying__YA_NH_Z(undefined4 param_1)
 }
 
 
-// 82C27D78  SNDL_GetPlaybackTime  (line unknown)
+// 82C27D78  ?SNDL_GetPlaybackTime@@YAHH@Z  (line unknown)
 
-/* int __cdecl SNDL_GetPlaybackTime(int) */
-
-int SNDL_GetPlaybackTime(int param_1)
+int _SNDL_GetPlaybackTime__YAHH_Z(undefined4 param_1)
 
 {
   int iVar1;
-  int iStack00000014;
+  undefined4 uStack00000014;
   
-  iStack00000014 = param_1;
+  uStack00000014 = param_1;
   iVar1 = _SND_GetPlaybackVoice__YAPAUSndVoice__H_Z(param_1);
   if ((iVar1 == 0) || (*(int *)(iVar1 + 8) == 0)) {
     iVar1 = 0;

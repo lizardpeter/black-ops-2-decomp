@@ -10,6 +10,87 @@
   82B66CD8  7D635B78             or r3,r11,r11
   82B66CDC  4800B0C4             b 0x82b71da0
 
+; 82B66CE8  XMemResetDecompressionContext  (line unknown)
+  82B66CE8  81430004             lwz r10,0x4(r3)
+  82B66CEC  7C6B1B78             or r11,r3,r3
+  82B66CF0  3C608000             lis r3,-0x8000
+  82B66CF4  2F0A0001             cmpwi cr6,r10,0x1
+  82B66CF8  60634005             ori r3,r3,0x4005
+  82B66CFC  4C9A0020             bnelr cr6
+  82B66D00  7D635B78             or r3,r11,r11
+  82B66D04  4800B0A4             b 0x82b71da8
+
+; 82B66D10  XMemDecompress  (line unknown)
+  82B66D10  81430004             lwz r10,0x4(r3)
+  82B66D14  7C6B1B78             or r11,r3,r3
+  82B66D18  3C608000             lis r3,-0x8000
+  82B66D1C  2F0A0001             cmpwi cr6,r10,0x1
+  82B66D20  60634005             ori r3,r3,0x4005
+  82B66D24  4C9A0020             bnelr cr6
+  82B66D28  7D635B78             or r3,r11,r11
+  82B66D2C  4800B0DC             b 0x82b71e08
+
+; 82B66D38  XMemDecompressStream  (line unknown)
+  82B66D38  81430004             lwz r10,0x4(r3)
+  82B66D3C  7C6B1B78             or r11,r3,r3
+  82B66D40  3C608000             lis r3,-0x8000
+  82B66D44  2F0A0001             cmpwi cr6,r10,0x1
+  82B66D48  60634005             ori r3,r3,0x4005
+  82B66D4C  4C9A0020             bnelr cr6
+  82B66D50  7D635B78             or r3,r11,r11
+  82B66D54  4800B124             b 0x82b71e78
+
+; 82B66D60  XMemInitializeDecompressionContext  (line unknown)
+  82B66D60  7C6A1B78             or r10,r3,r3
+  82B66D64  7C8B2378             or r11,r4,r4
+  82B66D68  7CA42B78             or r4,r5,r5
+  82B66D6C  7CC53378             or r5,r6,r6
+  82B66D70  38600000             li r3,0x0
+  82B66D74  2B0A0002             cmplwi cr6,r10,0x2
+  82B66D78  4C980020             bgelr cr6
+  82B66D7C  7CE63B78             or r6,r7,r7
+  82B66D80  7D635B78             or r3,r11,r11
+  82B66D84  4800AFD4             b 0x82b71d58
+
 ; 82B66D90  XMemCreateDecompressionContext  (line unknown)
   82B66D90  7D8802A6             mfspr r12,LR
   82B66D94  48199CA1             bl 0x82d00a34
+  82B66D98  9421FF80             stwu r1,-0x80(r1)
+  82B66D9C  7C7F1B78             or r31,r3,r3
+  82B66DA0  7C9D2378             or r29,r4,r4
+  82B66DA4  7CBC2B78             or r28,r5,r5
+  82B66DA8  7CDB3378             or r27,r6,r6
+  82B66DAC  3BC00000             li r30,0x0
+  82B66DB0  2B030002             cmplwi cr6,r3,0x2
+  82B66DB4  40980014             bge cr6,0x82b66dc8
+  82B66DB8  7CA42B78             or r4,r5,r5
+  82B66DBC  7FA3EB78             or r3,r29,r29
+  82B66DC0  4800AFE1             bl 0x82b71da0
+  82B66DC4  7C7E1B78             or r30,r3,r3
+LAB_82b66dc8:
+  82B66DC8  3C802483             lis r4,0x2483
+  82B66DCC  7FC3F378             or r3,r30,r30
+  82B66DD0  4BB6FC81             bl 0x826d6a50
+  82B66DD4  7C651B79             or. r5,r3,r3
+  82B66DD8  40820010             bne 0x82b66de8
+  82B66DDC  3C608007             lis r3,-0x7ff9
+  82B66DE0  6063000E             ori r3,r3,0xe
+  82B66DE4  48000038             b 0x82b66e1c
+LAB_82b66de8:
+  82B66DE8  39600000             li r11,0x0
+  82B66DEC  2B1F0002             cmplwi cr6,r31,0x2
+  82B66DF0  40980018             bge cr6,0x82b66e08
+  82B66DF4  7FC6F378             or r6,r30,r30
+  82B66DF8  7F84E378             or r4,r28,r28
+  82B66DFC  7FA3EB78             or r3,r29,r29
+  82B66E00  4800AF59             bl 0x82b71d58
+  82B66E04  7C6B1B78             or r11,r3,r3
+LAB_82b66e08:
+  82B66E08  814B0008             lwz r10,0x8(r11)
+  82B66E0C  38600000             li r3,0x0
+  82B66E10  654A4000             oris r10,r10,0x4000
+  82B66E14  914B0008             stw r10,0x8(r11)
+  82B66E18  917B0000             stw r11,0x0(r27)
+LAB_82b66e1c:
+  82B66E1C  38210080             addi r1,r1,0x80
+  82B66E20  48199C64             b 0x82d00a84

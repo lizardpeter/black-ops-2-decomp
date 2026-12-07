@@ -2,11 +2,21 @@
 
 // 83071688  ?Bind@CBaseEndianBuffer@@QAAXPAEKKH@Z  (line unknown)
 
-void _Bind_CBaseEndianBuffer__QAAXPAEKKH_Z(void)
+void _Bind_CBaseEndianBuffer__QAAXPAEKKH_Z
+               (undefined8 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
+               undefined4 param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  undefined4 *puVar1;
+  
+  puVar1 = (undefined4 *)__savegprlr_27();
+  *puVar1 = param_2;
+  puVar1[1] = param_3;
+  puVar1[2] = param_4;
+  puVar1[3] = 0;
+  puVar1[4] = param_5;
+  __restgprlr_27();
+  return;
 }
 
 
@@ -30,89 +40,256 @@ undefined8 _SeekTo_CBaseEndianBuffer__QAAJK_Z(int param_1,uint param_2)
 
 // 83071730  ?GetPointerAndAdvance@CBaseEndianBuffer@@IAAJPAPAEPAK@Z  (line unknown)
 
-void _GetPointerAndAdvance_CBaseEndianBuffer__IAAJPAPAEPAK_Z(void)
+void _GetPointerAndAdvance_CBaseEndianBuffer__IAAJPAPAEPAK_Z
+               (undefined8 param_1,int *param_2,uint *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  int *piVar2;
+  undefined8 uVar1;
+  uint uVar3;
+  
+  piVar2 = (int *)__savegprlr_29();
+  uVar3 = piVar2[2] - piVar2[3];
+  if (uVar3 < *param_3) {
+    *param_3 = uVar3;
+    uVar1 = 0xffffffff80182001;
+  }
+  else {
+    *param_2 = piVar2[3] + *piVar2;
+    piVar2[3] = *param_3 + piVar2[3];
+    uVar1 = 0;
+  }
+  __restgprlr_29(uVar1);
+  return;
 }
 
 
 // 830717A8  ?GetDataAndAdvance@CBaseEndianBuffer@@IAAJPAXPAKH@Z  (line unknown)
 
-void _GetDataAndAdvance_CBaseEndianBuffer__IAAJPAXPAKH_Z(void)
+void _GetDataAndAdvance_CBaseEndianBuffer__IAAJPAXPAKH_Z
+               (undefined8 param_1,ulonglong *param_2,undefined8 param_3,int param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  size_t sVar1;
+  undefined8 uVar2;
+  longlong lVar3;
+  ushort *local_30 [12];
+  
+  uVar2 = __savegprlr_28();
+  lVar3 = _GetPointerAndAdvance_CBaseEndianBuffer__IAAJPAPAEPAK_Z(uVar2,local_30,param_3);
+  if (-1 < lVar3) {
+    if (param_4 == 0) {
+      memcpy(param_2,local_30[0],*(size_t *)param_3);
+    }
+    else {
+      sVar1 = *(size_t *)param_3;
+      if (sVar1 == 1) {
+        *(undefined1 *)param_2 = *(undefined1 *)local_30[0];
+      }
+      else if (sVar1 == 2) {
+        *(ushort *)param_2 = *local_30[0] << 8 | *local_30[0] >> 8;
+      }
+      else if (sVar1 == 4) {
+        *(uint *)param_2 =
+             (uint)*(byte *)((int)local_30[0] + 3) << 0x18 |
+             (uint)*(byte *)(local_30[0] + 1) << 0x10 | (uint)(byte)*local_30[0] << 8 |
+             (uint)*(byte *)local_30[0];
+      }
+      else if (sVar1 == 8) {
+        *param_2 = ((ulonglong)*(byte *)((int)local_30[0] + 7) << 0x18 |
+                    (ulonglong)*(byte *)(local_30[0] + 3) << 0x10 |
+                    (ulonglong)*(byte *)((int)local_30[0] + 5) << 8 |
+                   (ulonglong)*(byte *)(local_30[0] + 2)) << 0x20 |
+                   (ulonglong)*(byte *)((int)local_30[0] + 3) << 0x18 |
+                   (ulonglong)*(byte *)(local_30[0] + 1) << 0x10 |
+                   (ulonglong)(byte)*local_30[0] << 8 | (ulonglong)*(byte *)local_30[0];
+      }
+      else {
+        lVar3 = -0x7ff8fff3;
+      }
+    }
+  }
+  __restgprlr_28(lVar3);
+  return;
 }
 
 
 // 83071890  ?WriteBytes@CBaseEndianBuffer@@QAAJPAEK@Z  (line unknown)
 
-void _WriteBytes_CBaseEndianBuffer__QAAJPAEK_Z(void)
+void _WriteBytes_CBaseEndianBuffer__QAAJPAEK_Z(undefined8 param_1,void *param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  int *piVar2;
+  undefined8 uVar1;
+  
+  piVar2 = (int *)__savegprlr_29();
+  if (((ulonglong)(uint)piVar2[2] - (ulonglong)(uint)piVar2[3] & 0xffffffff) <
+      (param_3 & 0xffffffff)) {
+    uVar1 = 0xffffffff8007007a;
+  }
+  else {
+    memcpy((void *)(piVar2[3] + *piVar2),param_2,(size_t)param_3);
+    piVar2[3] = (size_t)param_3 + piVar2[3];
+    uVar1 = 0;
+  }
+  __restgprlr_29(uVar1);
+  return;
 }
 
 
 // 83071900  ?WriteWords@CBaseEndianBuffer@@QAAJPAGK@Z  (line unknown)
 
-void _WriteWords_CBaseEndianBuffer__QAAJPAGK_Z(void)
+void _WriteWords_CBaseEndianBuffer__QAAJPAGK_Z
+               (undefined8 param_1,longlong param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  uint *puVar2;
+  undefined8 uVar1;
+  longlong lVar3;
+  ushort uVar4;
+  
+  puVar2 = (uint *)__savegprlr_29();
+  if (((ulonglong)puVar2[2] - (ulonglong)puVar2[3] & 0xffffffff) < (param_3 & 0x7fffffff) << 1) {
+    uVar1 = 0xffffffff8007007a;
+  }
+  else {
+    if ((param_3 & 0xffffffff) != 0) {
+      lVar3 = (ulonglong)puVar2[3] + (ulonglong)*puVar2 + -2;
+      param_2 = param_2 + -2;
+      do {
+        if (puVar2[4] == 0) {
+          uVar4 = *(ushort *)((int)param_2 + 2);
+        }
+        else {
+          uVar4 = *(ushort *)((int)param_2 + 2);
+          uVar4 = uVar4 << 8 | uVar4 >> 8;
+        }
+        param_2 = param_2 + 2;
+        lVar3 = lVar3 + 2;
+        *(ushort *)lVar3 = uVar4;
+        puVar2[3] = puVar2[3] + 2;
+        param_3 = param_3 - 1;
+      } while (param_3 != 0);
+    }
+    uVar1 = 0;
+  }
+  __restgprlr_29(uVar1);
+  return;
 }
 
 
 // 830719A8  ?WriteDwords@CBaseEndianBuffer@@QAAJPAKK@Z  (line unknown)
 
-void _WriteDwords_CBaseEndianBuffer__QAAJPAKK_Z(void)
+void _WriteDwords_CBaseEndianBuffer__QAAJPAKK_Z
+               (undefined8 param_1,longlong param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  uint *puVar2;
+  undefined8 uVar1;
+  longlong lVar3;
+  uint uVar4;
+  
+  puVar2 = (uint *)__savegprlr_29();
+  if (((ulonglong)puVar2[2] - (ulonglong)puVar2[3] & 0xffffffff) < (param_3 & 0x3fffffff) << 2) {
+    uVar1 = 0xffffffff8007007a;
+  }
+  else {
+    if ((param_3 & 0xffffffff) != 0) {
+      lVar3 = (ulonglong)puVar2[3] + (ulonglong)*puVar2 + -4;
+      param_2 = param_2 + -4;
+      do {
+        if (puVar2[4] == 0) {
+          uVar4 = *(uint *)((int)param_2 + 4);
+        }
+        else {
+          uVar4 = *(uint *)((int)param_2 + 4);
+          uVar4 = uVar4 << 0x18 | (uVar4 & 0xff00) << 8 | uVar4 >> 8 & 0xff00 | uVar4 >> 0x18;
+        }
+        param_2 = param_2 + 4;
+        lVar3 = lVar3 + 4;
+        *(uint *)lVar3 = uVar4;
+        puVar2[3] = puVar2[3] + 4;
+        param_3 = param_3 - 1;
+      } while (param_3 != 0);
+    }
+    uVar1 = 0;
+  }
+  __restgprlr_29(uVar1);
+  return;
 }
 
 
 // 83071A58  ?WriteQwords@CBaseEndianBuffer@@QAAJPA_KK@Z  (line unknown)
 
-void _WriteQwords_CBaseEndianBuffer__QAAJPA_KK_Z(void)
+void _WriteQwords_CBaseEndianBuffer__QAAJPA_KK_Z
+               (undefined8 param_1,longlong param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
-}
-
-
-// 83071B30  AppendBytes  (line unknown)
-
-/* public: long __cdecl CBaseEndianBuffer::AppendBytes(unsigned long) */
-
-long __thiscall CBaseEndianBuffer::AppendBytes(CBaseEndianBuffer *this,ulong param_1)
-
-{
-  long lVar1;
+  uint *puVar2;
+  undefined8 uVar1;
+  longlong lVar3;
+  ulonglong uVar4;
+  uint local_30;
+  uint uStack_2c;
   
-  if ((uint)(*(int *)(this + 8) - *(int *)(this + 0xc)) < param_1) {
-    lVar1 = -0x7ff8ff86;
+  puVar2 = (uint *)__savegprlr_29();
+  if (((ulonglong)puVar2[2] - (ulonglong)puVar2[3] & 0xffffffff) < (param_3 & 0x1fffffff) << 3) {
+    uVar1 = 0xffffffff8007007a;
   }
   else {
-    *(ulong *)(this + 0xc) = *(int *)(this + 0xc) + param_1;
-    lVar1 = 0;
+    if ((param_3 & 0xffffffff) != 0) {
+      lVar3 = (ulonglong)puVar2[3] + (ulonglong)*puVar2 + -8;
+      param_2 = param_2 + -8;
+      do {
+        if (puVar2[4] == 0) {
+          uVar4 = *(ulonglong *)((int)param_2 + 8);
+        }
+        else {
+          uVar4 = *(ulonglong *)((int)param_2 + 8);
+          uStack_2c = (uint)uVar4;
+          local_30 = (uint)(uVar4 >> 0x20);
+          uVar4 = ((uVar4 & 0xff) << 0x18 |
+                  (uVar4 & 0xff00) << 8 |
+                  (ulonglong)(uStack_2c >> 8) & 0xff00 | (ulonglong)(uStack_2c >> 0x18)) << 0x20 |
+                  ((ulonglong)local_30 & 0xff) << 0x18 |
+                  ((ulonglong)local_30 & 0xff00) << 8 |
+                  (ulonglong)(local_30 >> 8) & 0xff00 | (ulonglong)(local_30 >> 0x18);
+        }
+        param_2 = param_2 + 8;
+        lVar3 = lVar3 + 8;
+        *(ulonglong *)lVar3 = uVar4;
+        puVar2[3] = puVar2[3] + 8;
+        param_3 = param_3 - 1;
+      } while (param_3 != 0);
+    }
+    uVar1 = 0;
   }
-  return lVar1;
+  __restgprlr_29(uVar1);
+  return;
 }
 
 
-// 83071BA0  GetByte  (line unknown)
+// 83071B30  ?AppendBytes@CBaseEndianBuffer@@QAAJK@Z  (line unknown)
 
-/* public: long __cdecl CBaseEndianBuffer::GetByte(unsigned char *) */
+undefined8 _AppendBytes_CBaseEndianBuffer__QAAJK_Z(int param_1,uint param_2)
 
-long __thiscall CBaseEndianBuffer::GetByte(CBaseEndianBuffer *this,uchar *param_1)
+{
+  undefined8 uVar1;
+  
+  if ((uint)(*(int *)(param_1 + 8) - *(int *)(param_1 + 0xc)) < param_2) {
+    uVar1 = 0xffffffff8007007a;
+  }
+  else {
+    *(uint *)(param_1 + 0xc) = *(int *)(param_1 + 0xc) + param_2;
+    uVar1 = 0;
+  }
+  return uVar1;
+}
+
+
+// 83071BA0  ?GetByte@CBaseEndianBuffer@@QAAJPAE@Z  (line unknown)
+
+longlong _GetByte_CBaseEndianBuffer__QAAJPAE_Z(undefined8 param_1,void *param_2)
 
 {
   longlong lVar1;
@@ -120,11 +297,11 @@ long __thiscall CBaseEndianBuffer::GetByte(CBaseEndianBuffer *this,uchar *param_
   void *local_1c;
   
   local_20 = 1;
-  lVar1 = _GetPointerAndAdvance_CBaseEndianBuffer__IAAJPAPAEPAK_Z(this,&local_1c,&local_20);
+  lVar1 = _GetPointerAndAdvance_CBaseEndianBuffer__IAAJPAPAEPAK_Z(param_1,&local_1c,&local_20);
   if (-1 < lVar1) {
-    memcpy(param_1,local_1c,local_20);
+    memcpy(param_2,local_1c,local_20);
   }
-  return (long)lVar1;
+  return lVar1;
 }
 
 
@@ -145,23 +322,34 @@ undefined8 _GetWord_CBaseEndianBuffer__QAAJPAG_Z(int param_1,undefined8 param_2)
 
 // 83071C70  ?GetData@CBaseEndianBuffer@@QAAJPAEPAK@Z  (line unknown)
 
-void _GetData_CBaseEndianBuffer__QAAJPAEPAK_Z(void)
+void _GetData_CBaseEndianBuffer__QAAJPAEPAK_Z(undefined8 param_1,void *param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined8 uVar1;
+  longlong lVar2;
+  void *local_30 [12];
+  
+  uVar1 = __savegprlr_29();
+  lVar2 = _GetPointerAndAdvance_CBaseEndianBuffer__IAAJPAPAEPAK_Z(uVar1,local_30,param_3);
+  if (-1 < lVar2) {
+    memcpy(param_2,local_30[0],*(size_t *)param_3);
+  }
+  __restgprlr_29(lVar2);
+  return;
 }
 
 
-// 83071CC8  GetDataPointer  (line unknown)
+// 83071CC8  ?GetDataPointer@CBaseEndianBuffer@@QAAJPAPAEPAK@Z  (line unknown)
 
-/* public: long __cdecl CBaseEndianBuffer::GetDataPointer(unsigned char * *,unsigned long *) */
-
-long __thiscall
-CBaseEndianBuffer::GetDataPointer(CBaseEndianBuffer *this,uchar **param_1,ulong *param_2)
+void _GetDataPointer_CBaseEndianBuffer__QAAJPAPAEPAK_Z
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29(this,param_1,param_2);
+  undefined8 uVar1;
+  
+  uVar1 = __savegprlr_29();
+  uVar1 = _GetPointerAndAdvance_CBaseEndianBuffer__IAAJPAPAEPAK_Z(uVar1,param_2,param_3);
+  __restgprlr_29(uVar1);
+  return;
 }
 

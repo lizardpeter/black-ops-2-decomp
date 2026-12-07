@@ -320,7 +320,7 @@ LAB_82a707e4:
   82A707EC  7D8803A6             mtspr LR,r12
   82A707F0  4E800020             blr
 
-; 82A707F8  update  (line unknown)
+; 82A707F8  ?update@auto_rigid_body@@SAXXZ  (line unknown)
   82A707F8  7D8802A6             mfspr r12,LR
   82A707FC  9181FFF8             stw r12,-0x8(r1)
   82A70800  9421FD90             stwu r1,-0x270(r1)

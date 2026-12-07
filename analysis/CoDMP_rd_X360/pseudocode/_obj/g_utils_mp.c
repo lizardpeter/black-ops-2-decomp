@@ -143,12 +143,9 @@ int _G_LocalizedStringIndex__YAHPBD_Z(char *param_1)
 }
 
 
-// 82733580  ClearRegisteredLeaderboards  (line unknown)
+// 82733580  ?ClearRegisteredLeaderboards@@YAXXZ  (line unknown)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* void __cdecl ClearRegisteredLeaderboards(void) */
-
-void ClearRegisteredLeaderboards(void)
+void _ClearRegisteredLeaderboards__YAXXZ(void)
 
 {
   XMemSet(0xffffffff84151ef0,0,0x400);
@@ -1876,7 +1873,7 @@ void _G_PrintEntities__YAXXZ(void)
       dVar7 = (double)*(float *)(iVar3 + -0x7c155b04);
       dVar6 = (double)*(float *)(iVar3 + -0x7c155b08);
       dVar5 = (double)*(float *)(&DAT_83eaa4f4 + iVar3);
-      uVar1 = _SL_ConvertToStringSafe__YAPBDI_Z(*(undefined2 *)(&DAT_83eaa536 + iVar3));
+      uVar1 = _SL_ConvertToStringSafe__YAPBDI_Z((&DAT_83eaa536)[local_2c * 0x18e]);
       uVar2 = _BG_GetEntityTypeName__YAPBDH_Z(*(undefined2 *)(&DAT_83eaa498 + iVar3));
       _Com_Printf__YAXHPBDZZ(0x1a,0xffffffff820892c0,local_2c,uVar2,uVar1,dVar5,dVar6,dVar7);
       if (*(short *)(&DAT_83eaa53a + iVar3) != 0) {
@@ -1891,7 +1888,7 @@ void _G_PrintEntities__YAXXZ(void)
         uVar1 = _SL_ConvertToString__YAPBDI_Z(*(undefined2 *)(iVar3 + -0x7c155ac4));
         _Com_Printf__YAXHPBDZZ(0x1a,0xffffffff82061f30,uVar1);
       }
-      if ((DAT_841be8da == *(short *)(&DAT_83eaa536 + iVar3)) &&
+      if ((DAT_841be8da == (&DAT_83eaa536)[local_2c * 0x18e]) &&
          (*(short *)(iVar3 + -0x7c155ad4) != 0)) {
         puVar4 = (undefined4 *)_G_GetModel__YAPAUXModel__H_Z(*(undefined2 *)(iVar3 + -0x7c155ad4));
         _Com_Printf__YAXHPBDZZ(0x1a,0xffffffff820892a0,*puVar4);
@@ -2667,12 +2664,56 @@ int _G_PlaySoundAliasWithNotify__YAPAUgentity_t__PAU1_III_Z
 
 
 // 827383C0  ?G_RegisterSoundWait@@YAXPAUgentity_t@@II@Z  (line unknown)
+// global DAT_84715930 84715930 HighGlobal undefined4 (4)
 
-void _G_RegisterSoundWait__YAXPAUgentity_t__II_Z(void)
+void _G_RegisterSoundWait__YAXPAUgentity_t__II_Z
+               (undefined8 param_1,undefined4 param_2,undefined4 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  undefined4 uVar1;
+  char *pcVar2;
+  undefined4 *puVar5;
+  undefined8 uVar3;
+  undefined8 uVar4;
+  double dVar6;
+  double dVar7;
+  double dVar8;
+  undefined2 local_5c [2];
+  char *local_58;
+  
+  puVar5 = (undefined4 *)__savegprlr_27();
+  local_5c[0] = 0;
+  _Scr_SetString__YAXPAGI_Z(local_5c,param_3);
+  if (*(short *)(puVar5 + 0xa4) != 0) {
+    _Scr_Notify__YAXPAUgentity_t__GI_Z(puVar5,*(undefined2 *)(puVar5 + 0xa4),0);
+    if (*(char *)(puVar5 + 0xa6) == '\0') {
+      _Scr_SetString__YAXPAGI_Z(local_5c,0);
+      if (*(short *)((int)puVar5 + 0x17a) == 0) {
+        local_58 = "<undefined>";
+      }
+      else {
+        local_58 = (char *)_SL_ConvertToString__YAPBDI_Z(*(undefined2 *)((int)puVar5 + 0x17a));
+      }
+      _SL_ConvertToString__YAPBDI_Z(local_5c[0]);
+      uVar3 = _SL_ConvertToString__YAPBDI_Z(*(undefined2 *)(puVar5 + 0xa4));
+      pcVar2 = local_58;
+      dVar8 = (double)(float)puVar5[0x4f];
+      dVar7 = (double)(float)puVar5[0x4e];
+      dVar6 = (double)(float)puVar5[0x4d];
+      uVar4 = _SL_ConvertToString__YAPBDI_Z(*(undefined2 *)((int)puVar5 + 0x176));
+      uVar3 = _va__YAPADPBDZZ(0xffffffff82089630,*puVar5,uVar4,pcVar2,dVar6,dVar7,dVar8,uVar3);
+      _Scr_Error__YAXW4scriptInstance_t__PBD_N_Z(0,uVar3,0);
+    }
+  }
+  _Scr_SetString__YAXPAGI_Z(puVar5 + 0xa4,local_5c[0]);
+  _Scr_SetString__YAXPAGI_Z(local_5c,0);
+  uVar1 = DAT_84715930;
+  puVar5[0xa5] = param_2;
+  puVar5[0xa7] = uVar1;
+  puVar5[0xa8] = 0xffffffff;
+  *(undefined1 *)(puVar5 + 0xa6) = 1;
+  __restgprlr_27();
+  return;
 }
 
 
@@ -2902,12 +2943,10 @@ bool _G_SpeciesCanUseNegotiations__YA_NH_Z(undefined4 param_1)
 }
 
 
-// 82738B58  G_srand  (line unknown)
-// global DAT_834b579c 834b579c HighGlobal uint (4)
+// 82738B58  ?G_srand@@YAXI@Z  (line unknown)
+// global DAT_834b579c 834b579c HighGlobal undefined4 (4)
 
-/* void __cdecl G_srand(unsigned int) */
-
-void G_srand(uint param_1)
+void _G_srand__YAXI_Z(undefined4 param_1)
 
 {
   DAT_834b579c = param_1;

@@ -39,120 +39,137 @@ void _Lock_GlassLock__QBAXXZ(undefined8 param_1)
 }
 
 
-// 828D1110  Init  (line unknown)
+// 828D1110  ?Init@SmallAllocator@@QAAXPAXII@Z  (line unknown)
 
-/* public: void __cdecl SmallAllocator::Init(void *,unsigned int,unsigned int) */
-
-void __thiscall SmallAllocator::Init(SmallAllocator *this,void *param_1,uint param_2,uint param_3)
+void _Init_SmallAllocator__QAAXPAXII_Z
+               (undefined4 *param_1,int *param_2,int param_3,longlong param_4)
 
 {
   uint uVar1;
   
-  *(void **)this = param_1;
-  *(void **)(this + 4) = param_1;
-  *(undefined4 *)(this + 0x10) = 0;
-  *(uint *)(this + 8) = param_2;
+  *param_1 = param_2;
+  param_1[1] = param_2;
+  param_1[4] = 0;
+  param_1[2] = param_3;
   uVar1 = 0;
-  *(uint *)(this + 0xc) = param_3;
-  *(undefined4 *)(this + 0x14) = 0;
-  if (param_3 != 1) {
+  param_1[3] = (int)param_4;
+  param_1[5] = 0;
+  if (param_4 != 1) {
     do {
       uVar1 = uVar1 + 1;
-      *(uint *)param_1 = param_2 + (int)param_1;
-      param_2 = *(uint *)(this + 8);
-      param_1 = (void *)(param_2 + (int)param_1);
-    } while (uVar1 < *(int *)(this + 0xc) - 1U);
+      *param_2 = param_3 + (int)param_2;
+      param_3 = param_1[2];
+      param_2 = (int *)(param_3 + (int)param_2);
+    } while (uVar1 < param_1[3] - 1);
   }
-  *(int *)param_1 = 0;
+  *param_2 = 0;
   return;
 }
 
 
 // 828D1170  ?Allocate@SmallAllocator@@QAAPAXI@Z  (line unknown)
 
-void _Allocate_SmallAllocator__QAAPAXI_Z(void)
+void _Allocate_SmallAllocator__QAAPAXI_Z(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined8 in_r0;
+  int iVar1;
+  char cVar2;
+  int iVar3;
+  
+  iVar1 = __savegprlr_29();
+  if ((ulonglong)*(uint *)(iVar1 + 8) < (param_2 & 0xffffffff)) {
+    cVar2 = Assert_MyHandler(0xffffffff82149688,0x3b,0,0xffffffff82149674,0xffffffff8225c6da);
+    if (cVar2 == '\0') {
+      trapWord(0x1f,in_r0,0x16);
+    }
+  }
+  if ((*(int *)(iVar1 + 4) == 0) &&
+     (cVar2 = Assert_MyHandler(0xffffffff82149688,0x3c,0,0xffffffff82149668,0xffffffff8225c6da),
+     cVar2 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  iVar3 = *(int *)(iVar1 + 0x10) + 1;
+  *(int *)(iVar1 + 0x10) = iVar3;
+  if (iVar3 <= *(int *)(iVar1 + 0x14)) {
+    iVar3 = *(int *)(iVar1 + 0x14);
+  }
+  *(int *)(iVar1 + 0x14) = iVar3;
+  *(undefined4 *)(iVar1 + 4) = **(undefined4 **)(iVar1 + 4);
+  __restgprlr_29();
+  return;
 }
 
 
-// 828D1238  MakeFree  (line unknown)
+// 828D1238  ?MakeFree@Memory@Allocator@@AAA_NXZ  (line unknown)
 
-/* private: bool __cdecl Allocator::Memory::MakeFree(void) */
-
-bool __thiscall Allocator::Memory::MakeFree(Memory *this)
+undefined8 _MakeFree_Memory_Allocator__AAA_NXZ(undefined4 *param_1)
 
 {
   undefined4 *puVar1;
   int iVar2;
   
-  puVar1 = *(undefined4 **)this;
+  puVar1 = (undefined4 *)*param_1;
   while( true ) {
     if (puVar1 == (undefined4 *)0x0) {
-      iVar2 = *(int *)(this + 4);
+      iVar2 = param_1[1];
       while( true ) {
         if (iVar2 == 0) {
-          return false;
+          return 0;
         }
         if (*(int *)(iVar2 + 0xc) != 0) break;
         iVar2 = *(int *)(iVar2 + 4);
       }
-      *(int *)(this + 0x10) = iVar2;
-      *(undefined4 *)(this + 0xc) = *(undefined4 *)(iVar2 + 0xc);
-      *(Memory **)(iVar2 + 0xc) = this;
-      if (*(int *)(this + 0xc) != 0) {
-        *(Memory **)(*(int *)(this + 0xc) + 0x10) = this;
+      param_1[4] = iVar2;
+      param_1[3] = *(undefined4 *)(iVar2 + 0xc);
+      *(undefined4 **)(iVar2 + 0xc) = param_1;
+      if (param_1[3] != 0) {
+        *(undefined4 **)(param_1[3] + 0x10) = param_1;
       }
-      return true;
+      return 1;
     }
     if (puVar1[3] != 0) break;
     puVar1 = (undefined4 *)*puVar1;
   }
-  *(undefined4 **)(this + 0xc) = puVar1;
-  *(undefined4 *)(this + 0x10) = puVar1[4];
-  puVar1[4] = this;
-  if (*(int *)(this + 0x10) == 0) {
-    return true;
+  param_1[3] = puVar1;
+  param_1[4] = puVar1[4];
+  puVar1[4] = param_1;
+  if (param_1[4] == 0) {
+    return 1;
   }
-  *(Memory **)(*(int *)(this + 0x10) + 0xc) = this;
-  return true;
+  *(undefined4 **)(param_1[4] + 0xc) = param_1;
+  return 1;
 }
 
 
-// 828D12D8  FreeAll  (line unknown)
+// 828D12D8  ?FreeAll@Allocator@@QAAXXZ  (line unknown)
 
-/* public: void __cdecl Allocator::FreeAll(void) */
-
-void __thiscall Allocator::FreeAll(Allocator *this)
+void _FreeAll_Allocator__QAAXXZ(int param_1)
 
 {
-  *(undefined4 *)(*(int *)(this + 4) + 0xc) = *(undefined4 *)(this + 8);
-  **(undefined4 **)(this + 4) = (*(undefined4 **)(this + 4))[3];
-  *(undefined4 *)(*(int *)(this + 4) + 0x10) = 0;
-  *(undefined4 *)(*(int *)(this + 4) + 4) = 0;
-  *(undefined4 *)(*(int *)(this + 8) + 0x10) = *(undefined4 *)(this + 4);
-  *(undefined4 *)(*(int *)(this + 8) + 4) = *(undefined4 *)(*(int *)(this + 8) + 0x10);
-  *(undefined4 *)(*(int *)(this + 8) + 0xc) = 0;
-  **(undefined4 **)(this + 8) = 0;
-  *(undefined4 *)(this + 0xc) = *(undefined4 *)(this + 4);
+  *(undefined4 *)(*(int *)(param_1 + 4) + 0xc) = *(undefined4 *)(param_1 + 8);
+  **(undefined4 **)(param_1 + 4) = (*(undefined4 **)(param_1 + 4))[3];
+  *(undefined4 *)(*(int *)(param_1 + 4) + 0x10) = 0;
+  *(undefined4 *)(*(int *)(param_1 + 4) + 4) = 0;
+  *(undefined4 *)(*(int *)(param_1 + 8) + 0x10) = *(undefined4 *)(param_1 + 4);
+  *(undefined4 *)(*(int *)(param_1 + 8) + 4) = *(undefined4 *)(*(int *)(param_1 + 8) + 0x10);
+  *(undefined4 *)(*(int *)(param_1 + 8) + 0xc) = 0;
+  **(undefined4 **)(param_1 + 8) = 0;
+  *(undefined4 *)(param_1 + 0xc) = *(undefined4 *)(param_1 + 4);
   return;
 }
 
 
-// 828D1338  GetMemorySize  (line unknown)
+// 828D1338  ?GetMemorySize@Allocator@@QBAHPAX@Z  (line unknown)
 
-/* public: int __cdecl Allocator::GetMemorySize(void *)const  */
-
-int __thiscall Allocator::GetMemorySize(Allocator *this,void *param_1)
+int _GetMemorySize_Allocator__QBAHPAX_Z(undefined8 param_1,int param_2)
 
 {
-  if (param_1 == (void *)0x0) {
+  if (param_2 == 0) {
     return -1;
   }
-  if (*(int *)((int)param_1 + -0x10) != 0) {
-    return *(int *)((int)param_1 + -0x10) - ((int)param_1 + -0x10);
+  if (*(int *)(param_2 + -0x10) != 0) {
+    return *(int *)(param_2 + -0x10) - (param_2 + -0x10);
   }
   return 0;
 }
@@ -160,51 +177,154 @@ int __thiscall Allocator::GetMemorySize(Allocator *this,void *param_1)
 
 // 828D1368  ?Split@Allocator@@AAAXPAVMemory@1@H@Z  (line unknown)
 
-void _Split_Allocator__AAAXPAVMemory_1_H_Z(void)
+void _Split_Allocator__AAAXPAVMemory_1_H_Z(undefined8 param_1,int *param_2,int param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
+  int iVar1;
+  undefined8 in_r0;
+  char cVar2;
+  int iVar3;
+  
   __savegprlr_28();
+  if (param_2[3] == 0) {
+    cVar2 = Assert_MyHandler(0xffffffff82149688,0x115,0,0xffffffff821496cc,0xffffffff8225c6da);
+    if (cVar2 == '\0') {
+      trapWord(0x1f,in_r0,0x16);
+    }
+  }
+  iVar3 = *param_2 - (int)param_2;
+  if (*param_2 == 0) {
+    iVar3 = 0;
+  }
+  if (iVar3 <= param_3) {
+    cVar2 = Assert_MyHandler(0xffffffff82149688,0x116,0,0xffffffff821496b4,0xffffffff8225c6da);
+    if (cVar2 == '\0') {
+      trapWord(0x1f,in_r0,0x16);
+    }
+  }
+  iVar3 = *param_2 - (int)param_2;
+  if (*param_2 == 0) {
+    iVar3 = 0;
+  }
+  if (0x20 < iVar3 - param_3) {
+    iVar1 = (int)param_2 + param_3;
+    *(undefined4 *)(iVar1 + 8) = 0;
+    iVar3 = *param_2;
+    *(int *)((int)param_2 + param_3) = iVar3;
+    *(int **)(iVar1 + 4) = param_2;
+    *(int *)(iVar1 + 0xc) = param_2[3];
+    *(int **)(iVar1 + 0x10) = param_2;
+    if (iVar3 != 0) {
+      *(int *)(iVar3 + 4) = iVar1;
+    }
+    if (*(int *)(iVar1 + 0xc) != 0) {
+      *(int *)(*(int *)(iVar1 + 0xc) + 0x10) = iVar1;
+    }
+    *param_2 = iVar1;
+    param_2[3] = iVar1;
+  }
+  __restgprlr_28();
+  return;
 }
 
 
 // 828D1480  ?Merge@Allocator@@AAAXPAVMemory@1@0@Z  (line unknown)
 
-void _Merge_Allocator__AAAXPAVMemory_1_0_Z(void)
+void _Merge_Allocator__AAAXPAVMemory_1_0_Z(undefined8 param_1,longlong param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  uint uVar1;
+  uint *puVar2;
+  uint *puVar3;
+  undefined8 in_r0;
+  int iVar4;
+  char cVar5;
+  
+  iVar4 = __savegprlr_28();
+  if ((param_3 & 0xffffffff) != (ulonglong)*(uint *)(iVar4 + 8)) {
+    puVar2 = (uint *)param_2;
+    if (puVar2[3] == 0) {
+      cVar5 = Assert_MyHandler(0xffffffff82149688,0x131,0,0xffffffff8214972c,0xffffffff8225c6da);
+      if (cVar5 == '\0') {
+        trapWord(0x1f,in_r0,0x16);
+      }
+    }
+    puVar3 = (uint *)param_3;
+    if ((puVar3[3] == 0) &&
+       (cVar5 = Assert_MyHandler(0xffffffff82149688,0x132,0,0xffffffff82149718,0xffffffff8225c6da),
+       cVar5 == '\0')) {
+      trapWord(0x1f,in_r0,0x16);
+    }
+    if ((param_3 + 0x10 & 0xffffffff) <= (param_2 + 0x10U & 0xffffffff)) {
+      cVar5 = Assert_MyHandler(0xffffffff82149688,0x133,0,0xffffffff821496f4,0xffffffff8225c6da);
+      if (cVar5 == '\0') {
+        trapWord(0x1f,in_r0,0x16);
+      }
+    }
+    if (((ulonglong)*puVar2 != (param_3 & 0xffffffff)) &&
+       (cVar5 = Assert_MyHandler(0xffffffff82149688,0x134,0,0xffffffff821496dc,0xffffffff8225c6da),
+       cVar5 == '\0')) {
+      trapWord(0x1f,in_r0,0x16);
+    }
+    uVar1 = *puVar3;
+    *puVar2 = uVar1;
+    puVar2[3] = puVar3[3];
+    if (uVar1 != 0) {
+      *(uint **)(uVar1 + 4) = puVar2;
+    }
+    if (puVar2[3] != 0) {
+      *(uint **)(puVar2[3] + 0x10) = puVar2;
+    }
+  }
+  __restgprlr_28();
+  return;
 }
 
 
-// 828D15D0  Defrag  (line unknown)
+// 828D15D0  ?Defrag@Allocator@@QBAHP6AXPAX@ZH@Z  (line unknown)
 
-/* public: int __cdecl Allocator::Defrag(void (__cdecl*)(void *),int)const  */
-
-int __thiscall Allocator::Defrag(Allocator *this,_func_void_void_ptr *param_1,int param_2)
+void _Defrag_Allocator__QBAHP6AXPAX_ZH_Z(undefined8 param_1,code *param_2,longlong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_26(this,param_1,param_2);
+  int *piVar1;
+  undefined8 in_r0;
+  int iVar2;
+  char cVar3;
+  
+  iVar2 = __savegprlr_26();
+  if (0 < (int)param_3) {
+    do {
+      if ((*(int **)(iVar2 + 0xc) == *(int **)(iVar2 + 8)) ||
+         (piVar1 = (int *)**(int **)(iVar2 + 0xc), piVar1 == *(int **)(iVar2 + 8))) break;
+      if ((piVar1[3] != 0) &&
+         (cVar3 = Assert_MyHandler(0xffffffff82149688,0x191,0,0xffffffff82149740,0xffffffff8225c6da)
+         , cVar3 == '\0')) {
+        trapWord(0x1f,in_r0,0x16);
+      }
+      if (*(int *)(**(int **)(iVar2 + 0xc) + 8) != 0) {
+        (*param_2)();
+      }
+      param_3 = param_3 + -1;
+    } while (0 < param_3);
+  }
+  __restgprlr_26(param_3);
+  return;
 }
 
 
-// 828D1690  GetFree  (line unknown)
+// 828D1690  ?GetFree@Allocator@@QBAHXZ  (line unknown)
 
-/* public: int __cdecl Allocator::GetFree(void)const  */
-
-int __thiscall Allocator::GetFree(Allocator *this)
+int _GetFree_Allocator__QBAHXZ(int param_1)
 
 {
   int iVar1;
   int iVar2;
   int *piVar3;
   
-  piVar3 = *(int **)(this + 0xc);
+  piVar3 = *(int **)(param_1 + 0xc);
   iVar1 = 0;
   if (piVar3 == (int *)0x0) {
-    return 0;
+    return iVar1;
   }
   do {
     iVar2 = *piVar3 - (int)piVar3;
@@ -218,21 +338,19 @@ int __thiscall Allocator::GetFree(Allocator *this)
 }
 
 
-// 828D16C8  GetLargestFree  (line unknown)
+// 828D16C8  ?GetLargestFree@Allocator@@QBAHXZ  (line unknown)
 
-/* public: int __cdecl Allocator::GetLargestFree(void)const  */
-
-int __thiscall Allocator::GetLargestFree(Allocator *this)
+void _GetLargestFree_Allocator__QBAHXZ(int param_1)
 
 {
   int iVar1;
   int *piVar2;
   int iVar3;
   
-  piVar2 = *(int **)(this + 0xc);
+  piVar2 = *(int **)(param_1 + 0xc);
   iVar1 = 0;
   if (piVar2 == (int *)0x0) {
-    return 0;
+    return;
   }
   do {
     iVar3 = *piVar2 - (int)piVar2;
@@ -244,49 +362,47 @@ int __thiscall Allocator::GetLargestFree(Allocator *this)
     }
     piVar2 = (int *)piVar2[3];
   } while (piVar2 != (int *)0x0);
-  return iVar1;
+  return;
 }
 
 
-// 828D1708  MakeFree  (line unknown)
+// 828D1708  ?MakeFree@Memory@BufferAllocator@@AAA_NXZ  (line unknown)
 
-/* private: bool __cdecl BufferAllocator::Memory::MakeFree(void) */
-
-bool __thiscall BufferAllocator::Memory::MakeFree(Memory *this)
+undefined8 _MakeFree_Memory_BufferAllocator__AAA_NXZ(int param_1)
 
 {
   int iVar1;
   
-  iVar1 = *(int *)(this + 8);
+  iVar1 = *(int *)(param_1 + 8);
   while( true ) {
     if (iVar1 == 0) {
-      iVar1 = *(int *)(this + 0xc);
+      iVar1 = *(int *)(param_1 + 0xc);
       while( true ) {
         if (iVar1 == 0) {
-          return false;
+          return 0;
         }
         if (*(int *)(iVar1 + 0x10) != 0) break;
         iVar1 = *(int *)(iVar1 + 0xc);
       }
-      *(int *)(this + 0x14) = iVar1;
-      *(undefined4 *)(this + 0x10) = *(undefined4 *)(iVar1 + 0x10);
-      *(Memory **)(iVar1 + 0x10) = this;
-      if (*(int *)(this + 0x10) != 0) {
-        *(Memory **)(*(int *)(this + 0x10) + 0x14) = this;
+      *(int *)(param_1 + 0x14) = iVar1;
+      *(undefined4 *)(param_1 + 0x10) = *(undefined4 *)(iVar1 + 0x10);
+      *(int *)(iVar1 + 0x10) = param_1;
+      if (*(int *)(param_1 + 0x10) != 0) {
+        *(int *)(*(int *)(param_1 + 0x10) + 0x14) = param_1;
       }
-      return true;
+      return 1;
     }
     if (*(int *)(iVar1 + 0x10) != 0) break;
     iVar1 = *(int *)(iVar1 + 8);
   }
-  *(int *)(this + 0x10) = iVar1;
-  *(undefined4 *)(this + 0x14) = *(undefined4 *)(iVar1 + 0x14);
-  *(Memory **)(iVar1 + 0x14) = this;
-  if (*(int *)(this + 0x14) == 0) {
-    return true;
+  *(int *)(param_1 + 0x10) = iVar1;
+  *(undefined4 *)(param_1 + 0x14) = *(undefined4 *)(iVar1 + 0x14);
+  *(int *)(iVar1 + 0x14) = param_1;
+  if (*(int *)(param_1 + 0x14) == 0) {
+    return 1;
   }
-  *(Memory **)(*(int *)(this + 0x14) + 0x10) = this;
-  return true;
+  *(int *)(*(int *)(param_1 + 0x14) + 0x10) = param_1;
+  return 1;
 }
 
 
@@ -345,84 +461,182 @@ void _ReturnUnused_BufferAllocator__AAAXPAVMemory_1__Z(int *param_1,int param_2)
 
 // 828D18E8  ?Split@BufferAllocator@@AAAXPAVMemory@1@H@Z  (line unknown)
 
-void _Split_BufferAllocator__AAAXPAVMemory_1_H_Z(void)
+void _Split_BufferAllocator__AAAXPAVMemory_1_H_Z(undefined8 param_1,int *param_2,int param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  undefined8 in_r0;
+  undefined8 uVar1;
+  char cVar3;
+  int *piVar2;
+  int iVar4;
+  
+  uVar1 = __savegprlr_27();
+  if (param_2[4] == 0) {
+    cVar3 = Assert_MyHandler(0xffffffff82149688,0x2bf,0,0xffffffff821496cc,0xffffffff8225c6da);
+    if (cVar3 == '\0') {
+      trapWord(0x1f,in_r0,0x16);
+    }
+  }
+  if ((int *)param_2[2] == (int *)0x0) {
+    iVar4 = 0;
+  }
+  else {
+    iVar4 = *(int *)param_2[2] - *param_2;
+  }
+  if (iVar4 <= param_3) {
+    cVar3 = Assert_MyHandler(0xffffffff82149688,0x2c0,0,0xffffffff821496b4,0xffffffff8225c6da);
+    if (cVar3 == '\0') {
+      trapWord(0x1f,in_r0,0x16);
+    }
+  }
+  piVar2 = (int *)_GetUnused_BufferAllocator__AAAPAVMemory_1_XZ(uVar1);
+  iVar4 = *param_2;
+  piVar2[1] = 0;
+  *piVar2 = iVar4 + param_3;
+  iVar4 = param_2[2];
+  piVar2[2] = iVar4;
+  piVar2[3] = (int)param_2;
+  piVar2[4] = param_2[4];
+  piVar2[5] = (int)param_2;
+  if (iVar4 != 0) {
+    *(int **)(iVar4 + 0xc) = piVar2;
+  }
+  if (piVar2[4] != 0) {
+    *(int **)(piVar2[4] + 0x14) = piVar2;
+  }
+  param_2[4] = (int)piVar2;
+  param_2[2] = (int)piVar2;
+  __restgprlr_27();
+  return;
 }
 
 
 // 828D1A00  ?Merge@BufferAllocator@@AAAXPAVMemory@1@0@Z  (line unknown)
 
-void _Merge_BufferAllocator__AAAXPAVMemory_1_0_Z(void)
+void _Merge_BufferAllocator__AAAXPAVMemory_1_0_Z(undefined8 param_1,uint *param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  uint uVar1;
+  uint *puVar2;
+  undefined8 in_r0;
+  int iVar3;
+  char cVar4;
+  
+  iVar3 = __savegprlr_27();
+  if ((param_3 & 0xffffffff) != (ulonglong)*(uint *)(iVar3 + 0xc)) {
+    if (param_2[4] == 0) {
+      cVar4 = Assert_MyHandler(0xffffffff82149688,0x2da,0,0xffffffff8214972c,0xffffffff8225c6da);
+      if (cVar4 == '\0') {
+        trapWord(0x1f,in_r0,0x16);
+      }
+    }
+    puVar2 = (uint *)param_3;
+    if ((puVar2[4] == 0) &&
+       (cVar4 = Assert_MyHandler(0xffffffff82149688,0x2db,0,0xffffffff82149718,0xffffffff8225c6da),
+       cVar4 == '\0')) {
+      trapWord(0x1f,in_r0,0x16);
+    }
+    if (*puVar2 <= *param_2) {
+      cVar4 = Assert_MyHandler(0xffffffff82149688,0x2dc,0,0xffffffff821496f4,0xffffffff8225c6da);
+      if (cVar4 == '\0') {
+        trapWord(0x1f,in_r0,0x16);
+      }
+    }
+    if (((ulonglong)param_2[2] != (param_3 & 0xffffffff)) &&
+       (cVar4 = Assert_MyHandler(0xffffffff82149688,0x2dd,0,0xffffffff821496dc,0xffffffff8225c6da),
+       cVar4 == '\0')) {
+      trapWord(0x1f,in_r0,0x16);
+    }
+    uVar1 = puVar2[2];
+    param_2[2] = uVar1;
+    param_2[4] = puVar2[4];
+    if (uVar1 != 0) {
+      *(uint **)(uVar1 + 0xc) = param_2;
+    }
+    if (param_2[4] != 0) {
+      *(uint **)(param_2[4] + 0x14) = param_2;
+    }
+    _ReturnUnused_BufferAllocator__AAAXPAVMemory_1__Z(iVar3,param_3);
+  }
+  __restgprlr_27();
+  return;
 }
 
 
-// 828D1B60  Defrag  (line unknown)
+// 828D1B60  ?Defrag@BufferAllocator@@QBAHP6AXPAX@ZH@Z  (line unknown)
 
-/* public: int __cdecl BufferAllocator::Defrag(void (__cdecl*)(void *),int)const  */
-
-int __thiscall
-BufferAllocator::Defrag(BufferAllocator *this,_func_void_void_ptr *param_1,int param_2)
+void _Defrag_BufferAllocator__QBAHP6AXPAX_ZH_Z(undefined8 param_1,code *param_2,longlong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_25(this,param_1,param_2);
+  int iVar1;
+  undefined8 in_r0;
+  int iVar2;
+  char cVar3;
+  
+  iVar2 = __savegprlr_25();
+  if ((*(int *)(iVar2 + 8) != *(int *)(iVar2 + 0xc)) &&
+     (iVar1 = *(int *)(*(int *)(iVar2 + 8) + 8), 0 < (int)param_3)) {
+    do {
+      if ((iVar1 == 0) || ((iVar1 == *(int *)(iVar2 + 0xc) || (*(int *)(iVar1 + 0x10) != 0))))
+      break;
+      (*param_2)(*(undefined4 *)(iVar1 + 4));
+      if ((*(int *)(iVar1 + 0x10) != 0) &&
+         (cVar3 = Assert_MyHandler(0xffffffff82149688,0x343,0,0xffffffff82149774,0xffffffff8225c6da)
+         , cVar3 == '\0')) {
+        trapWord(0x1f,in_r0,0x16);
+      }
+      iVar1 = *(int *)(iVar1 + 8);
+      param_3 = param_3 + -1;
+    } while (0 < param_3);
+  }
+  __restgprlr_25(param_3);
+  return;
 }
 
 
-// 828D1C28  GetFree  (line unknown)
+// 828D1C28  ?GetFree@BufferAllocator@@QBAHXZ  (line unknown)
 
-/* public: int __cdecl BufferAllocator::GetFree(void)const  */
-
-int __thiscall BufferAllocator::GetFree(BufferAllocator *this)
+longlong _GetFree_BufferAllocator__QBAHXZ(int param_1)
 
 {
-  int *piVar1;
+  uint *puVar1;
   undefined8 in_r0;
   char cVar2;
-  int iVar3;
-  int iVar4;
+  longlong lVar3;
+  longlong lVar4;
   
-  iVar4 = 0;
-  for (piVar1 = *(int **)(this + 8); piVar1 != (int *)0x0; piVar1 = (int *)piVar1[4]) {
-    if ((int *)piVar1[2] == (int *)0x0) {
-      iVar3 = 0;
+  lVar4 = 0;
+  for (puVar1 = *(uint **)(param_1 + 8); puVar1 != (uint *)0x0; puVar1 = (uint *)puVar1[4]) {
+    if ((uint *)puVar1[2] == (uint *)0x0) {
+      lVar3 = 0;
     }
     else {
-      iVar3 = *(int *)piVar1[2] - *piVar1;
+      lVar3 = (ulonglong)*(uint *)puVar1[2] - (ulonglong)*puVar1;
     }
-    iVar4 = iVar3 + iVar4;
+    lVar4 = lVar3 + lVar4;
   }
-  if ((iVar4 != *(int *)(this + 0x20)) &&
+  if (((int)lVar4 != *(int *)(param_1 + 0x20)) &&
      (cVar2 = Assert_MyHandler(0xffffffff82149688,0x351,0,0xffffffff82149788,0xffffffff8225c6da),
      cVar2 == '\0')) {
     trapWord(0x1f,in_r0,0x16);
   }
-  return iVar4;
+  return lVar4;
 }
 
 
-// 828D1CD0  GetLargestFree  (line unknown)
+// 828D1CD0  ?GetLargestFree@BufferAllocator@@QBAHXZ  (line unknown)
 
-/* public: int __cdecl BufferAllocator::GetLargestFree(void)const  */
-
-int __thiscall BufferAllocator::GetLargestFree(BufferAllocator *this)
+void _GetLargestFree_BufferAllocator__QBAHXZ(int param_1)
 
 {
   int iVar1;
   int *piVar2;
   int iVar3;
   
-  piVar2 = *(int **)(this + 8);
+  piVar2 = *(int **)(param_1 + 8);
   iVar1 = 0;
   if (piVar2 == (int *)0x0) {
-    return 0;
+    return;
   }
   do {
     if ((int *)piVar2[2] == (int *)0x0) {
@@ -436,15 +650,13 @@ int __thiscall BufferAllocator::GetLargestFree(BufferAllocator *this)
     }
     piVar2 = (int *)piVar2[4];
   } while (piVar2 != (int *)0x0);
-  return iVar1;
+  return;
 }
 
 
-// 828D1D20  GetUsed  (line unknown)
+// 828D1D20  ?GetUsed@Allocator@@QBAHXZ  (line unknown)
 
-/* public: int __cdecl Allocator::GetUsed(void)const  */
-
-int __thiscall Allocator::GetUsed(Allocator *this)
+int _GetUsed_Allocator__QBAHXZ(int param_1)
 
 {
   int *piVar1;
@@ -452,116 +664,483 @@ int __thiscall Allocator::GetUsed(Allocator *this)
   int iVar3;
   
   iVar2 = 0;
-  for (piVar1 = *(int **)(this + 0xc); piVar1 != (int *)0x0; piVar1 = (int *)piVar1[3]) {
+  for (piVar1 = *(int **)(param_1 + 0xc); piVar1 != (int *)0x0; piVar1 = (int *)piVar1[3]) {
     iVar3 = *piVar1 - (int)piVar1;
     if (*piVar1 == 0) {
       iVar3 = 0;
     }
     iVar2 = iVar3 + iVar2;
   }
-  return (*(int *)(this + 8) - *(int *)(this + 4)) - iVar2;
+  return (*(int *)(param_1 + 8) - *(int *)(param_1 + 4)) - iVar2;
 }
 
 
 // 828D1D68  ?Free@SmallAllocator@@QAAXPAXI@Z  (line unknown)
 
-void _Free_SmallAllocator__QAAXPAXI_Z(void)
+void _Free_SmallAllocator__QAAXPAXI_Z(undefined8 param_1,ulonglong param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  uint uVar1;
+  bool bVar2;
+  undefined8 in_r0;
+  uint *puVar3;
+  char cVar4;
+  ulonglong uVar5;
+  
+  puVar3 = (uint *)__savegprlr_28();
+  if (((param_3 & 0xffffffff) != 1) &&
+     (cVar4 = Assert_MyHandler(0xffffffff82149688,0x49,0,0xffffffff821497cc,0xffffffff8225c6da),
+     cVar4 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if ((ulonglong)*puVar3 <= (param_2 & 0xffffffff)) {
+    uVar1 = puVar3[2];
+    uVar5 = param_2 - *puVar3;
+    if ((uVar5 == (longlong)(int)((uVar5 & 0xffffffff) / (ulonglong)uVar1) * (longlong)(int)uVar1)
+       && (bVar2 = true,
+          (uVar5 & 0xffffffff) < ((longlong)(int)puVar3[3] * (longlong)(int)uVar1 & 0xffffffffU)))
+    goto LAB_828d1dfc;
+  }
+  bVar2 = false;
+LAB_828d1dfc:
+  if (!bVar2) {
+    cVar4 = Assert_MyHandler(0xffffffff82149688,0x4a,0,0xffffffff821497b4,0xffffffff8225c6da);
+    if (cVar4 == '\0') {
+      trapWord(0x1f,in_r0,0x16);
+    }
+  }
+  if ((puVar3[4] == 0) &&
+     (cVar4 = Assert_MyHandler(0xffffffff82149688,0x4b,0,0xffffffff821497a4,0xffffffff8225c6da),
+     cVar4 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  puVar3[4] = puVar3[4] - 1;
+  *(uint *)param_2 = puVar3[1];
+  puVar3[1] = (uint)(uint *)param_2;
+  __restgprlr_28();
+  return;
 }
 
 
-// 828D1E90  Init  (line unknown)
+// 828D1E90  ?Init@Allocator@@QAAXPAXH@Z  (line unknown)
 
-/* public: void __cdecl Allocator::Init(void *,int) */
-
-void __thiscall Allocator::Init(Allocator *this,void *param_1,int param_2)
+void _Init_Allocator__QAAXPAXH_Z(int *param_1,int param_2,int param_3)
 
 {
   uint uVar1;
   uint uVar2;
   int iVar3;
   
-  *(void **)this = param_1;
-  uVar1 = (int)param_1 + 0xfU & 0xfffffff0;
-  *(uint *)(this + 4) = uVar1;
-  uVar2 = (int)param_1 + param_2 + -0x15 & 0xfffffff0;
+  *param_1 = param_2;
+  uVar1 = param_2 + 0xfU & 0xfffffff0;
+  param_1[1] = uVar1;
+  uVar2 = (param_2 + param_3) - 0x15U & 0xfffffff0;
   XMemSet(uVar1,0,0x14);
-  *(uint *)(this + 8) = uVar2;
+  param_1[2] = uVar2;
   XMemSet(uVar2,0,0x14);
-  *(undefined4 *)(*(int *)(this + 4) + 0xc) = *(undefined4 *)(this + 8);
-  **(undefined4 **)(this + 4) = (*(undefined4 **)(this + 4))[3];
-  *(undefined4 *)(*(int *)(this + 4) + 0x10) = 0;
-  *(undefined4 *)(*(int *)(this + 4) + 4) = 0;
-  *(undefined4 *)(*(int *)(this + 8) + 0x10) = *(undefined4 *)(this + 4);
-  *(undefined4 *)(*(int *)(this + 8) + 4) = *(undefined4 *)(*(int *)(this + 8) + 0x10);
-  *(undefined4 *)(*(int *)(this + 8) + 0xc) = 0;
-  **(undefined4 **)(this + 8) = 0;
-  *(undefined4 *)(this + 0xc) = *(undefined4 *)(this + 4);
-  iVar3 = GetUsed(this);
-  *(int *)(this + 0x10) = iVar3;
+  *(int *)(param_1[1] + 0xc) = param_1[2];
+  *(undefined4 *)param_1[1] = ((undefined4 *)param_1[1])[3];
+  *(undefined4 *)(param_1[1] + 0x10) = 0;
+  *(undefined4 *)(param_1[1] + 4) = 0;
+  *(int *)(param_1[2] + 0x10) = param_1[1];
+  *(undefined4 *)(param_1[2] + 4) = *(undefined4 *)(param_1[2] + 0x10);
+  *(undefined4 *)(param_1[2] + 0xc) = 0;
+  *(undefined4 *)param_1[2] = 0;
+  param_1[3] = param_1[1];
+  iVar3 = _GetUsed_Allocator__QBAHXZ(param_1);
+  param_1[4] = iVar3;
   return;
 }
 
 
-// 828D1F68  Allocate  (line unknown)
+// 828D1F68  ?Allocate@Allocator@@QAAPAXHPAX@Z  (line unknown)
 
-/* public: void * __cdecl Allocator::Allocate(int,void *) */
-
-void * __thiscall Allocator::Allocate(Allocator *this,int param_1,void *param_2)
+void _Allocate_Allocator__QAAPAXHPAX_Z(undefined8 param_1,int param_2,int param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27(this,param_1,param_2);
+  undefined8 in_r0;
+  int iVar1;
+  char cVar2;
+  uint uVar3;
+  int *piVar4;
+  int iVar5;
+  int iVar6;
+  int *piVar7;
+  
+  iVar1 = __savegprlr_27();
+  piVar4 = *(int **)(iVar1 + 0xc);
+  if (piVar4 != *(int **)(iVar1 + 8)) {
+    uVar3 = param_2 + 0x1fU & 0xfffffff0;
+    piVar7 = (int *)0x0;
+    do {
+      iVar5 = *piVar4;
+      iVar6 = iVar5 - (int)piVar4;
+      if (iVar5 == 0) {
+        iVar6 = 0;
+      }
+      if ((int)uVar3 <= iVar6) {
+        if (piVar7 != (int *)0x0) {
+          iVar6 = iVar5 - (int)piVar4;
+          if (iVar5 == 0) {
+            iVar6 = 0;
+          }
+          iVar5 = *piVar7 - (int)piVar7;
+          if (*piVar7 == 0) {
+            iVar5 = 0;
+          }
+          if (iVar5 <= iVar6) goto LAB_828d1ff4;
+        }
+        piVar7 = piVar4;
+      }
+LAB_828d1ff4:
+      piVar4 = (int *)piVar4[3];
+    } while (piVar4 != *(int **)(iVar1 + 8));
+    if (piVar7 != (int *)0x0) {
+      iVar5 = *piVar7 - (int)piVar7;
+      if (*piVar7 == 0) {
+        iVar5 = 0;
+      }
+      if ((int)uVar3 < iVar5) {
+        _Split_Allocator__AAAXPAVMemory_1_H_Z(iVar1,piVar7);
+      }
+      piVar4 = piVar7 + 4;
+      piVar7[2] = param_3;
+      if (piVar7[4] == 0) {
+        if ((*(int **)(iVar1 + 0xc) != piVar7) &&
+           (cVar2 = Assert_MyHandler(0xffffffff82149688,0xce,0,0xffffffff821497d8,0xffffffff8225c6da
+                                    ), cVar2 == '\0')) {
+          trapWord(0x1f,in_r0,0x16);
+        }
+        *(int *)(iVar1 + 0xc) = piVar7[3];
+      }
+      else {
+        *(int *)(piVar7[4] + 0xc) = piVar7[3];
+      }
+      if (piVar7[3] != 0) {
+        *(int *)(piVar7[3] + 0x10) = *piVar4;
+      }
+      piVar7[3] = 0;
+      iVar5 = 0;
+      *piVar4 = 0;
+      for (piVar7 = *(int **)(iVar1 + 0xc); piVar7 != (int *)0x0; piVar7 = (int *)piVar7[3]) {
+        iVar6 = *piVar7 - (int)piVar7;
+        if (*piVar7 == 0) {
+          iVar6 = 0;
+        }
+        iVar5 = iVar6 + iVar5;
+      }
+      iVar5 = (*(int *)(iVar1 + 8) - *(int *)(iVar1 + 4)) - iVar5;
+      iVar6 = *(int *)(iVar1 + 0x10);
+      if (*(int *)(iVar1 + 0x10) < iVar5) {
+        iVar6 = iVar5;
+      }
+      *(int *)(iVar1 + 0x10) = iVar6;
+      __restgprlr_27(piVar4);
+      return;
+    }
+  }
+  __restgprlr_27(0);
+  return;
 }
 
 
-// 828D2128  Free  (line unknown)
+// 828D2128  ?Free@Allocator@@QAAXPAX@Z  (line unknown)
 
-/* public: void __cdecl Allocator::Free(void *) */
-
-void __thiscall Allocator::Free(Allocator *this,void *param_1)
+void _Free_Allocator__QAAXPAX_Z(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28(this,param_1);
+  uint uVar1;
+  int iVar2;
+  int *piVar3;
+  ulonglong uVar4;
+  undefined8 in_r0;
+  int iVar5;
+  char cVar6;
+  
+  iVar5 = __savegprlr_28();
+  if ((param_2 & 0xffffffff) == 0) goto LAB_828d2264;
+  piVar3 = (int *)param_2;
+  param_2 = param_2 - 0x10;
+  if ((piVar3[-1] != 0) &&
+     (cVar6 = Assert_MyHandler(0xffffffff82149688,0xe9,0,0xffffffff82149774,0xffffffff8225c6da),
+     cVar6 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if (*(int *)(iVar5 + 0xc) == *(int *)(iVar5 + 8)) {
+    *piVar3 = 0;
+    piVar3[-1] = *(int *)(iVar5 + 8);
+LAB_828d21fc:
+    *(int *)(iVar5 + 0xc) = (int)param_2;
+  }
+  else {
+    cVar6 = _MakeFree_Memory_Allocator__AAA_NXZ(param_2);
+    if ((cVar6 == '\0') &&
+       (cVar6 = Assert_MyHandler(0xffffffff82149688,0xfa,0,0xffffffff8225c6da,0xffffffff821497f0),
+       cVar6 == '\0')) {
+      trapWord(0x1f,in_r0,0x16);
+    }
+    if (*piVar3 == 0) goto LAB_828d21fc;
+  }
+  uVar1 = piVar3[-3];
+  while( true ) {
+    uVar4 = (ulonglong)uVar1;
+    piVar3 = (int *)param_2;
+    if ((uVar4 == 0) || (uVar4 != (uint)piVar3[4])) break;
+    uVar1 = *(uint *)(uVar1 + 4);
+    param_2 = uVar4;
+  }
+  iVar2 = piVar3[3];
+  while (((iVar2 != 0 && (iVar2 == *piVar3)) && (*piVar3 != *(int *)(iVar5 + 8)))) {
+    _Merge_Allocator__AAAXPAVMemory_1_0_Z(iVar5,param_2);
+    iVar2 = piVar3[3];
+  }
+LAB_828d2264:
+  __restgprlr_28();
+  return;
 }
 
 
-// 828D2270  Init  (line unknown)
+// 828D2270  ?Init@BufferAllocator@@QAAXPAXH0H@Z  (line unknown)
 
-/* public: void __cdecl BufferAllocator::Init(void *,int,void *,int) */
-
-void __thiscall
-BufferAllocator::Init(BufferAllocator *this,void *param_1,int param_2,void *param_3,int param_4)
+void _Init_BufferAllocator__QAAXPAXH0H_Z
+               (undefined8 param_1,int param_2,int param_3,longlong param_4,longlong param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_26(this,param_1,param_2,param_3,param_4);
+  int iVar1;
+  int *piVar2;
+  int *piVar3;
+  int iVar4;
+  
+  piVar2 = (int *)__savegprlr_26();
+  piVar2[4] = (int)param_4;
+  *piVar2 = (int)param_4;
+  iVar4 = (int)param_5;
+  if (0 < iVar4) {
+    do {
+      XMemSet(param_4,0,0x18);
+      iVar1 = (int)param_4;
+      param_4 = param_4 + 0x18;
+      *(int *)(iVar1 + 0xc) = iVar1 + -0x18;
+      param_5 = param_5 + -1;
+      *(int *)(iVar1 + 8) = (int)param_4;
+    } while (param_5 != 0);
+  }
+  *(undefined4 *)(*piVar2 + 0xc) = 0;
+  *(undefined4 *)((int)param_4 + -0x10) = 0;
+  piVar2[5] = iVar4;
+  piVar2[6] = iVar4;
+  piVar3 = (int *)_GetUnused_BufferAllocator__AAAPAVMemory_1_XZ(piVar2);
+  piVar2[2] = (int)piVar3;
+  piVar2[1] = (int)piVar3;
+  *piVar3 = param_2;
+  piVar3 = (int *)_GetUnused_BufferAllocator__AAAPAVMemory_1_XZ(piVar2);
+  piVar2[3] = (int)piVar3;
+  *piVar3 = param_2 + param_3;
+  *(int *)(piVar2[1] + 8) = piVar2[3];
+  *(int *)(piVar2[1] + 0x10) = piVar2[3];
+  *(int *)(piVar2[3] + 0xc) = piVar2[1];
+  *(int *)(piVar2[3] + 0x14) = piVar2[1];
+  piVar2[8] = *(int *)piVar2[3] - *(int *)piVar2[1];
+  __restgprlr_26();
+  return;
 }
 
 
-// 828D2368  Allocate  (line unknown)
+// 828D2368  ?Allocate@BufferAllocator@@QAAPBVMemory@1@HPAX@Z  (line unknown)
 
-/* public: class BufferAllocator::Memory const * __cdecl BufferAllocator::Allocate(int,void *) */
-
-Memory * __thiscall BufferAllocator::Allocate(BufferAllocator *this,int param_1,void *param_2)
+void _Allocate_BufferAllocator__QAAPBVMemory_1_HPAX_Z
+               (undefined8 param_1,undefined8 param_2,int param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_24(this,param_1,param_2);
+  int *piVar1;
+  int *piVar2;
+  undefined8 in_r0;
+  int iVar3;
+  char cVar4;
+  int iVar5;
+  int iVar6;
+  undefined4 *puVar7;
+  int iVar8;
+  int *piVar9;
+  
+  iVar3 = __savegprlr_24();
+  puVar7 = (undefined4 *)(iVar3 + 0x28);
+  if (*(int *)(iVar3 + 0x28) != 0) {
+    cVar4 = Assert_MyHandler(0xffffffff82149688,0x246,0,0xffffffff82149818,0xffffffff8225c6da);
+    if (cVar4 == '\0') {
+      trapWord(0x1f,in_r0,0x16);
+    }
+  }
+  _Lock_GlassLock__QBAXXZ(puVar7);
+  piVar1 = *(int **)(iVar3 + 8);
+  if ((piVar1 != *(int **)(iVar3 + 0xc)) && (1 < *(int *)(iVar3 + 0x18))) {
+    piVar9 = (int *)0x0;
+    do {
+      piVar2 = (int *)piVar1[2];
+      if (piVar2 == (int *)0x0) {
+        iVar5 = 0;
+      }
+      else {
+        iVar5 = *piVar2 - *piVar1;
+      }
+      iVar8 = (int)param_2;
+      if (iVar8 <= iVar5) {
+        if (piVar9 != (int *)0x0) {
+          if (piVar2 == (int *)0x0) {
+            iVar5 = 0;
+          }
+          else {
+            iVar5 = *piVar2 - *piVar1;
+          }
+          if ((int *)piVar9[2] == (int *)0x0) {
+            iVar6 = 0;
+          }
+          else {
+            iVar6 = *(int *)piVar9[2] - *piVar9;
+          }
+          if (iVar6 <= iVar5) goto LAB_828d2498;
+        }
+        if (piVar2 == (int *)0x0) {
+          iVar5 = 0;
+        }
+        else {
+          iVar5 = *piVar2 - *piVar1;
+        }
+        piVar9 = piVar1;
+        if (iVar5 == iVar8) break;
+      }
+LAB_828d2498:
+      piVar1 = (int *)piVar1[4];
+    } while (piVar1 != *(int **)(iVar3 + 0xc));
+    if (piVar9 != (int *)0x0) {
+      if ((int *)piVar9[2] == (int *)0x0) {
+        iVar5 = 0;
+      }
+      else {
+        iVar5 = *(int *)piVar9[2] - *piVar9;
+      }
+      if (iVar8 < iVar5) {
+        _Split_BufferAllocator__AAAXPAVMemory_1_H_Z(iVar3,piVar9,param_2);
+      }
+      piVar9[1] = param_3;
+      if (piVar9[5] == 0) {
+        if ((*(int **)(iVar3 + 8) != piVar9) &&
+           (cVar4 = Assert_MyHandler(0xffffffff82149688,0x274,0,0xffffffff821497d8,
+                                     0xffffffff8225c6da), cVar4 == '\0')) {
+          trapWord(0x1f,in_r0,0x16);
+        }
+        *(int *)(iVar3 + 8) = piVar9[4];
+      }
+      else {
+        *(int *)(piVar9[5] + 0x10) = piVar9[4];
+      }
+      if (piVar9[4] != 0) {
+        *(int *)(piVar9[4] + 0x14) = piVar9[5];
+      }
+      piVar9[4] = 0;
+      piVar9[5] = 0;
+      if ((int *)piVar9[2] == (int *)0x0) {
+        iVar5 = 0;
+      }
+      else {
+        iVar5 = *(int *)piVar9[2] - *piVar9;
+      }
+      iVar5 = *(int *)(iVar3 + 0x20) - iVar5;
+      *(int *)(iVar3 + 0x20) = iVar5;
+      iVar5 = (**(int **)(iVar3 + 0xc) - **(int **)(iVar3 + 4)) - iVar5;
+      iVar8 = *(int *)(iVar3 + 0x1c);
+      if (*(int *)(iVar3 + 0x1c) < iVar5) {
+        iVar8 = iVar5;
+      }
+      *(int *)(iVar3 + 0x1c) = iVar8;
+      sync(1);
+      *puVar7 = 0;
+      __restgprlr_24(piVar9);
+      return;
+    }
+  }
+  sync(1);
+  *puVar7 = 0;
+  __restgprlr_24(0);
+  return;
 }
 
 
 // 828D25E0  ?Free@BufferAllocator@@QAAXPBVMemory@1@@Z  (line unknown)
 
-void _Free_BufferAllocator__QAAXPBVMemory_1__Z(void)
+void _Free_BufferAllocator__QAAXPBVMemory_1__Z(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_26();
+  uint uVar1;
+  int iVar2;
+  int *piVar3;
+  ulonglong uVar4;
+  undefined8 in_r0;
+  int iVar5;
+  char cVar6;
+  int iVar7;
+  
+  iVar5 = __savegprlr_26();
+  if ((*(int *)(iVar5 + 0x28) != 0) &&
+     (cVar6 = Assert_MyHandler(0xffffffff82149688,0x28d,0,0xffffffff82149818,0xffffffff8225c6da),
+     cVar6 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  _Lock_GlassLock__QBAXXZ((undefined4 *)(iVar5 + 0x28));
+  if ((param_2 & 0xffffffff) == 0) goto LAB_828d27d8;
+  piVar3 = (int *)param_2;
+  iVar7 = ((int)piVar3 - *(int *)(iVar5 + 0x10)) / 0x18;
+  if (((iVar7 < 0) || (*(int *)(iVar5 + 0x14) <= iVar7)) &&
+     (cVar6 = Assert_MyHandler(0xffffffff82149688,0x292,0,0xffffffff82149848,0xffffffff8225c6da),
+     cVar6 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if ((piVar3[4] != 0) &&
+     (cVar6 = Assert_MyHandler(0xffffffff82149688,0x293,0,0xffffffff82149830,0xffffffff8225c6da),
+     cVar6 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if ((int *)piVar3[2] == (int *)0x0) {
+    iVar7 = 0;
+  }
+  else {
+    iVar7 = *(int *)piVar3[2] - *piVar3;
+  }
+  *(int *)(iVar5 + 0x20) = *(int *)(iVar5 + 0x20) + iVar7;
+  if (*(int *)(iVar5 + 8) == *(int *)(iVar5 + 0xc)) {
+    piVar3[5] = 0;
+    piVar3[4] = *(int *)(iVar5 + 0xc);
+LAB_828d2770:
+    *(int **)(iVar5 + 8) = piVar3;
+  }
+  else {
+    cVar6 = _MakeFree_Memory_BufferAllocator__AAA_NXZ(param_2);
+    if ((cVar6 == '\0') &&
+       (cVar6 = Assert_MyHandler(0xffffffff82149688,0x2a9,0,0xffffffff8225c6da,0xffffffff821497f0),
+       cVar6 == '\0')) {
+      trapWord(0x1f,in_r0,0x16);
+    }
+    if (piVar3[5] == 0) goto LAB_828d2770;
+  }
+  uVar1 = piVar3[3];
+  while( true ) {
+    uVar4 = (ulonglong)uVar1;
+    iVar7 = (int)param_2;
+    if ((uVar4 == 0) || (uVar4 != *(uint *)(iVar7 + 0x14))) break;
+    uVar1 = *(uint *)(uVar1 + 0xc);
+    param_2 = uVar4;
+  }
+  iVar2 = *(int *)(iVar7 + 0x10);
+  while (((iVar2 != 0 && (iVar2 == *(int *)(iVar7 + 8))) &&
+         (*(int *)(iVar7 + 8) != *(int *)(iVar5 + 0xc)))) {
+    _Merge_BufferAllocator__AAAXPAVMemory_1_0_Z(iVar5,param_2);
+    iVar2 = *(int *)(iVar7 + 0x10);
+  }
+LAB_828d27d8:
+  sync(1);
+  *(undefined4 *)(iVar5 + 0x28) = 0;
+  __restgprlr_26();
+  return;
 }
 
 
@@ -570,7 +1149,79 @@ void _Free_BufferAllocator__QAAXPBVMemory_1__Z(void)
 void _FreeAll_BufferAllocator__QAAXXZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_21();
+  int *piVar1;
+  int *piVar2;
+  int *piVar3;
+  undefined8 in_r0;
+  int *piVar4;
+  char cVar5;
+  int iVar6;
+  int *piVar7;
+  
+  piVar4 = (int *)__savegprlr_21();
+  if ((*piVar4 != 0) && (*(int *)(piVar4[1] + 8) != piVar4[3])) {
+    piVar7 = piVar4 + 10;
+    do {
+      piVar1 = (int *)piVar4[1];
+      if (piVar1[4] != 0) {
+        piVar1 = (int *)piVar1[2];
+      }
+      if ((*piVar7 != 0) &&
+         (cVar5 = Assert_MyHandler(0xffffffff82149688,0x28d,0,0xffffffff82149818,0xffffffff8225c6da)
+         , cVar5 == '\0')) {
+        trapWord(0x1f,in_r0,0x16);
+      }
+      _Lock_GlassLock__QBAXXZ(piVar7);
+      if (piVar1 != (int *)0x0) {
+        iVar6 = ((int)piVar1 - piVar4[4]) / 0x18;
+        if (((iVar6 < 0) || (piVar4[5] <= iVar6)) &&
+           (cVar5 = Assert_MyHandler(0xffffffff82149688,0x292,0,0xffffffff82149848,
+                                     0xffffffff8225c6da), cVar5 == '\0')) {
+          trapWord(0x1f,in_r0,0x16);
+        }
+        if ((piVar1[4] != 0) &&
+           (cVar5 = Assert_MyHandler(0xffffffff82149688,0x293,0,0xffffffff82149830,
+                                     0xffffffff8225c6da), cVar5 == '\0')) {
+          trapWord(0x1f,in_r0,0x16);
+        }
+        if ((int *)piVar1[2] == (int *)0x0) {
+          iVar6 = 0;
+        }
+        else {
+          iVar6 = *(int *)piVar1[2] - *piVar1;
+        }
+        piVar4[8] = piVar4[8] + iVar6;
+        if (piVar4[2] == piVar4[3]) {
+          piVar1[5] = 0;
+          piVar1[4] = piVar4[3];
+LAB_828d29b8:
+          piVar4[2] = (int)piVar1;
+        }
+        else {
+          cVar5 = _MakeFree_Memory_BufferAllocator__AAA_NXZ(piVar1);
+          if ((cVar5 == '\0') &&
+             (cVar5 = Assert_MyHandler(0xffffffff82149688,0x2a9,0,0xffffffff8225c6da,
+                                       0xffffffff821497f0), cVar5 == '\0')) {
+            trapWord(0x1f,in_r0,0x16);
+          }
+          if (piVar1[5] == 0) goto LAB_828d29b8;
+        }
+        piVar3 = (int *)piVar1[3];
+        while ((piVar2 = piVar3, piVar2 != (int *)0x0 && (piVar2 == (int *)piVar1[5]))) {
+          piVar1 = piVar2;
+          piVar3 = (int *)piVar2[3];
+        }
+        iVar6 = piVar1[4];
+        while (((iVar6 != 0 && (iVar6 == piVar1[2])) && (piVar1[2] != piVar4[3]))) {
+          _Merge_BufferAllocator__AAAXPAVMemory_1_0_Z(piVar4,piVar1);
+          iVar6 = piVar1[4];
+        }
+      }
+      sync(1);
+      *piVar7 = 0;
+    } while (*(int *)(piVar4[1] + 8) != piVar4[3]);
+  }
+  __restgprlr_21();
+  return;
 }
 

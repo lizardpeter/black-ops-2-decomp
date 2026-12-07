@@ -67,30 +67,192 @@ undefined8 VerifyCachePartitionData(longlong param_1)
 void WriteCachePartitionData(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  longlong lVar1;
+  longlong lVar2;
+  undefined4 local_470 [2];
+  undefined1 local_468 [8];
+  undefined1 auStack_460 [8];
+  undefined4 local_458;
+  undefined *local_454;
+  undefined4 local_450;
+  undefined1 auStack_440 [32];
+  undefined1 local_420;
+  undefined1 auStack_41f [1055];
+  
+  lVar1 = __savegprlr_29();
+  local_420 = 0;
+  memset(auStack_41f,0,0x3ff);
+  local_458 = 0;
+  local_450 = 0x40;
+  local_454 = &XapiHardDisk;
+  lVar2 = NtCreateFile(local_470,0xffffffffc0100000,&local_458,auStack_460,0,4,1,1);
+  if (-1 < lVar2) {
+    XeCryptSha(lVar1 + 0x22c,0x58,0,0,0,0,auStack_440,0x14);
+    XeKeysConsolePrivateKeySign(auStack_440,lVar1 + 4);
+    lVar2 = NtReadFile(local_470[0],0,0,0,auStack_460,&local_420,0x400,local_468);
+    if (-1 < lVar2) {
+      memcpy(&local_420,(void *)lVar1,0x284);
+      lVar2 = NtWriteFile(local_470[0],0,0,0,auStack_460,&local_420,0x400,local_468);
+    }
+    NtClose(local_470[0]);
+  }
+  __restgprlr_29(lVar2);
+  return;
 }
 
 
 // 83059910  CommitSuicide  (line unknown)
 
-void CommitSuicide(void)
+void CommitSuicide(int param_1)
 
 {
+  int iVar1;
+  undefined4 local_450 [2];
+  undefined4 local_448;
+  undefined *local_444;
+  undefined4 local_440;
+  undefined1 auStack_438 [8];
+  undefined8 local_430 [2];
+  undefined1 local_420;
   undefined1 auStack_41f [1031];
   
-                    /* WARNING: Subroutine does not return */
+  local_420 = 0;
   memset(auStack_41f,0,0x3ff);
+  memset((void *)(param_1 + 0x1c),0,0x24);
+  memset(&DAT_85644f64,0,0x284);
+  local_448 = 0;
+  local_440 = 0x40;
+  local_444 = &XapiHardDisk;
+  iVar1 = NtCreateFile(local_450,0xffffffffc0100000,&local_448,auStack_438,0,4,1,1);
+  if (-1 < iVar1) {
+    local_430[0] = 0x800;
+    NtWriteFile(local_450[0],0,0,0,auStack_438,&local_420,0x400,local_430);
+    NtClose(local_450[0]);
+  }
+  return;
 }
 
 
 // 83059A00  PrepareStfVolume  (line unknown)
 
-void PrepareStfVolume(void)
+void PrepareStfVolume(undefined8 param_1,int param_2,longlong param_3,undefined8 param_4,
+                     undefined8 param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_23();
+  undefined8 in_r0;
+  undefined8 uVar1;
+  void *_Dst;
+  longlong lVar2;
+  int *piVar3;
+  uint uVar4;
+  code *local_e0;
+  void *local_dc;
+  undefined1 auStack_d8 [8];
+  undefined1 auStack_d0 [8];
+  undefined4 local_c8;
+  undefined1 *local_c4;
+  undefined4 local_c0;
+  longlong local_b0 [2];
+  int local_a0;
+  int local_9c;
+  undefined1 auStack_90 [144];
+  
+  uVar1 = __savegprlr_23();
+  RtlSnprintf(auStack_90,0x40,0xffffffff8221c99c,uVar1);
+  RtlInitAnsiString(auStack_d8,auStack_90);
+  _Dst = (void *)param_3;
+  memset(_Dst,0,0x58);
+  local_c4 = auStack_d8;
+  local_c8 = 0;
+  local_c0 = 0x40;
+  lVar2 = NtCreateFile(param_3 + 0x18,0xffffffffc0000000,&local_c8,auStack_d0,0,0x80,0,1);
+  piVar3 = (int *)(param_3 + 0x18);
+  if (-1 < lVar2) {
+    uVar4 = *(uint *)(param_2 + 4);
+    if (uVar4 < 5) {
+      uVar4 = 5;
+    }
+    if (0xff < uVar4) {
+      trapWord(0x1f,in_r0,0x19);
+    }
+    *(int *)param_4 = uVar4 << 0xc;
+    lVar2 = NtAllocateVirtualMemory(param_3 + 0x40,param_4,0x903000,4,1);
+    if (-1 < lVar2) {
+      lVar2 = NtQueryVolumeInformationFile(*piVar3,auStack_d0,local_b0,0x18,3);
+      if (-1 < lVar2) {
+        RtlSnprintf(param_5,0x40,0xffffffff8221c9d4,uVar1);
+        RtlInitAnsiString(param_3,param_5);
+        *(char *)((int)_Dst + 0x50) = (char)uVar4;
+        *(undefined1 *)((int)_Dst + 0x52) = 1;
+        *(undefined1 *)((int)_Dst + 0x51) = 1;
+        *(undefined8 *)((int)_Dst + 8) = 0x1000;
+        *(ulonglong *)((int)_Dst + 0x10) =
+             ((longlong)local_a0 * (longlong)local_9c & 0xffffffffU) * local_b0[0] + -0x1000;
+        memcpy((void *)((int)_Dst + 0x1c),(void *)(((int)uVar1 + 0x10) * 0x24 + param_2),0x24);
+        lVar2 = (**(code **)(*(int *)(param_2 + 0x298) + 8))(param_3,0x58);
+        if (lVar2 < 0) {
+          memset((void *)((int)_Dst + 0x1c),0,0x24);
+          lVar2 = (**(code **)(*(int *)(param_2 + 0x298) + 8))(param_3,0x58);
+          if (lVar2 < 0) goto LAB_83059c14;
+        }
+        if (*(char *)(*(int *)(param_2 + 0x298) + 1) != '\0') {
+          local_e0 = CommitSuicide;
+          local_dc = _Dst;
+          (**(code **)(*(int *)(param_2 + 0x298) + 0xc))
+                    (*(undefined4 *)((int)_Dst + 0x48),8,&local_e0);
+        }
+        if (-1 < (int)lVar2) goto LAB_83059c48;
+      }
+    }
+  }
+LAB_83059c14:
+  if (*piVar3 != 0) {
+    NtClose();
+  }
+  if (*(int *)((int)_Dst + 0x40) != 0) {
+    NtFreeVirtualMemory(param_3 + 0x40,param_4,0x8000,1);
+  }
+LAB_83059c48:
+  __restgprlr_23(lVar2);
+  return;
+}
+
+
+// 83059C58  FlushStfDrive  (line unknown)
+
+void FlushStfDrive(undefined8 param_1,longlong param_2,longlong param_3)
+
+{
+  int iVar1;
+  int iVar2;
+  undefined8 in_r0;
+  int iVar3;
+  int iVar4;
+  undefined1 auStack_30 [48];
+  
+  iVar3 = __savegprlr_28();
+  KeEnterCriticalRegion();
+  iVar1 = (int)param_2;
+  iVar2 = (int)param_3;
+  (**(code **)(*(int *)(iVar1 + 0x298) + 0xc))(*(undefined4 *)(iVar2 + 0x48),0,0);
+  iVar4 = (**(code **)(*(int *)(iVar1 + 0x298) + 0xc))(*(undefined4 *)(iVar2 + 0x48),2,0);
+  if (-1 < iVar4) {
+    param_3 = param_3 + 0x1c;
+    iVar4 = (**(code **)(*(int *)(iVar1 + 0x298) + 0xc))(*(undefined4 *)(iVar2 + 0x48),3,param_3);
+    if (-1 < iVar4) {
+      iVar4 = (**(code **)(*(int *)(iVar1 + 0x298) + 0xc))(*(undefined4 *)(iVar2 + 0x48),4,param_3);
+      if (iVar4 < 0) {
+        trapWord(0x1f,in_r0,0x19);
+      }
+      memcpy((void *)((iVar3 + 0x10) * 0x24 + iVar1),(void *)param_3,0x24);
+      WriteCachePartitionData(param_2 + 0x14);
+      NtFlushBuffersFile(*(undefined4 *)(iVar2 + 0x18),auStack_30);
+    }
+  }
+  (**(code **)(*(int *)(iVar1 + 0x298) + 0xc))(*(undefined4 *)(iVar2 + 0x48),1,0);
+  KeLeaveCriticalRegion();
+  __restgprlr_28();
+  return;
 }
 
 
@@ -124,13 +286,75 @@ longlong XapiValidateDiskPartitionEx(undefined4 param_1,int param_2)
 }
 
 
-// 83059F30  MountDrive  (line unknown)
+// 83059E18  ValidateFatxPartition  (line unknown)
 
-void MountDrive(void)
+void ValidateFatxPartition(undefined8 param_1,undefined8 param_2,int param_3,undefined8 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  int iVar2;
+  int iVar3;
+  undefined8 uVar1;
+  undefined1 auStack_70 [8];
+  undefined1 auStack_68 [8];
+  undefined1 local_60;
+  undefined1 auStack_5f [95];
+  
+  iVar2 = __savegprlr_27();
+  local_60 = 0;
+  memset(auStack_5f,0,0x29);
+  RtlSnprintf(&local_60,0x2a,0xffffffff8221c99c,param_2);
+  RtlInitAnsiString(auStack_70,&local_60);
+  RtlSnprintf(&local_60,0x2a,0xffffffff8221c9b8,param_2);
+  RtlInitAnsiString(auStack_68,&local_60);
+  if (param_3 == 0) {
+LAB_83059ed0:
+    iVar3 = XapiValidateDiskPartitionEx(auStack_68,param_4);
+    if (-1 < iVar3) {
+LAB_83059f24:
+      uVar1 = 0;
+      goto LAB_83059f28;
+    }
+    iVar3 = XapiFormatFATVolumeEx(auStack_70,param_4);
+    if (-1 < iVar3) {
+      memset((void *)((int)param_2 * 0x24 + iVar2 + 0x22c),0,0x24);
+      iVar2 = XapiValidateDiskPartitionEx(auStack_68,param_4);
+      if (-1 < iVar2) goto LAB_83059f24;
+    }
+  }
+  else {
+    memset((void *)((int)param_2 * 0x24 + iVar2 + 0x22c),0,0x24);
+    iVar3 = XapiFormatFATVolumeEx(auStack_70,param_4);
+    if (-1 < iVar3) goto LAB_83059ed0;
+  }
+  uVar1 = RtlNtStatusToDosError();
+LAB_83059f28:
+  __restgprlr_27(uVar1);
+  return;
+}
+
+
+// 83059F30  MountDrive  (line unknown)
+
+void MountDrive(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+               uint *param_5)
+
+{
+  undefined8 uVar1;
+  uint uVar2;
+  undefined1 auStack_b0 [8];
+  undefined1 auStack_a8 [8];
+  undefined1 auStack_a0 [64];
+  undefined1 auStack_60 [96];
+  
+  uVar1 = __savegprlr_29();
+  RtlSnprintf(auStack_a0,0x40,uVar1,param_2);
+  RtlInitAnsiString(auStack_b0,auStack_a0);
+  RtlSnprintf(auStack_60,0x40,param_3,param_4);
+  RtlInitAnsiString(auStack_a8,auStack_60);
+  uVar2 = ObCreateSymbolicLink(auStack_b0,auStack_a8);
+  *param_5 = uVar2 >> 0x1f ^ 1;
+  __restgprlr_29();
+  return;
 }
 
 
@@ -169,21 +393,56 @@ void UnmountDrives(void)
 
 // 8305A098  MountDrives  (line unknown)
 
-void MountDrives(void)
+void MountDrives(undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  int iVar2;
+  longlong lVar1;
+  
+  iVar2 = __savegprlr_27();
+  lVar1 = MountDrive(0xffffffff8221c980,0,param_2,param_3,0xffffffff85644f44);
+  if (-1 < lVar1) {
+    if (iVar2 != 0) {
+      lVar1 = MountDrive(0xffffffff8221c98c,0,param_2,0,0xffffffff85644f48);
+      if (lVar1 < 0) goto LAB_8305a128;
+      lVar1 = MountDrive(0xffffffff8221c98c,1,param_2,1,0xffffffff85644f4c);
+    }
+    if (-1 < (int)lVar1) goto LAB_8305a12c;
+  }
+LAB_8305a128:
+  UnmountDrives();
+LAB_8305a12c:
+  __restgprlr_27(lVar1);
+  return;
 }
 
 
 // 8305A138  InternalFlush  (line unknown)
+// global g_UtilityProcParams 85644f50 HighGlobal undefined4 (4)
+// global DAT_85644f60 85644f60 HighGlobal undefined4 (4)
 
 void InternalFlush(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  int iVar1;
+  undefined4 uVar2;
+  
   __savegprlr_29();
+  uVar2 = 0;
+  iVar1 = XexCheckExecutablePrivilege(0xb);
+  if (iVar1 == 0) {
+    KeEnterCriticalRegion();
+    RtlEnterCriticalSection(0xffffffff834e2078);
+    g_UtilityProcParams = 1;
+    KeSetEvent(0xffffffff834e2094,1,0);
+    KeWaitForSingleObject(0xffffffff834e20a4,3,1,0,0);
+    KeResetEvent(0xffffffff834e20a4);
+    uVar2 = DAT_85644f60;
+    RtlLeaveCriticalSection(0xffffffff834e2078);
+    KeLeaveCriticalRegion();
+  }
+  __restgprlr_29(uVar2);
+  return;
 }
 
 
@@ -207,44 +466,376 @@ void XFlushUtilityDrive(void)
 
 
 // 8305A218  XUnmountUtilityDriveInternal  (line unknown)
+// global DAT_85644f40 85644f40 HighGlobal int (4)
+// global DAT_85644f3c 85644f3c HighGlobal int (4)
+// global DAT_85644f38 85644f38 HighGlobal int (4)
+// global g_UtilityProcParams 85644f50 HighGlobal undefined4 (4)
 
 void XUnmountUtilityDriveInternal(void)
 
 {
-                    /* WARNING: Subroutine does not return */
   __savegprlr_29();
+  if (DAT_85644f40 == 0) {
+    if (DAT_85644f3c != 0) {
+      UnmountDrives();
+    }
+  }
+  else {
+    KeEnterCriticalRegion();
+    if (DAT_85644f38 != 0) {
+      DAT_85644f38 = 0;
+      ExRegisterTitleTerminateNotification(0xffffffff834e20b4,0);
+    }
+    RtlEnterCriticalSection(0xffffffff834e2078);
+    g_UtilityProcParams = 2;
+    KeSetEvent(0xffffffff834e2094,1,0);
+    KeWaitForSingleObject(0xffffffff834e20a4,3,1,0,0);
+    KeResetEvent(0xffffffff834e20a4);
+    RtlLeaveCriticalSection(0xffffffff834e2078);
+    if (DAT_85644f40 != 0) {
+      RtlAssert(0xffffffff8221ca28,0xffffffff8221c9ec,0x1db,0);
+    }
+    KeLeaveCriticalRegion();
+  }
+  DAT_85644f3c = 0;
+  __restgprlr_29();
+  return;
 }
 
 
 // 8305A310  UtilityDriveTaskProc  (line unknown)
+// global DAT_85644f38 85644f38 HighGlobal int (4)
+// global DAT_85644f40 85644f40 HighGlobal undefined4 (4)
 
 void UtilityDriveTaskProc(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_24();
+  bool bVar1;
+  bool bVar2;
+  undefined8 in_r0;
+  int *piVar4;
+  int iVar5;
+  longlong lVar3;
+  undefined1 auStack_190 [4];
+  undefined1 auStack_18c [12];
+  undefined1 auStack_180 [24];
+  undefined4 local_168;
+  undefined1 auStack_140 [8];
+  int local_138;
+  undefined1 auStack_128 [24];
+  undefined4 local_110;
+  undefined1 auStack_e8 [8];
+  int local_e0;
+  undefined1 auStack_d0 [64];
+  undefined1 auStack_90 [144];
+  
+  piVar4 = (int *)__savegprlr_24();
+  bVar1 = false;
+  iVar5 = KeGetCurrentProcessType();
+  if (iVar5 != 2) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  if (piVar4 != &g_UtilityProcParams) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  if (*piVar4 != 0) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  if (1 < (uint)piVar4[2]) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  if ((*(code **)(piVar4[0xa6] + 4) != (code *)0x0) &&
+     (lVar3 = (**(code **)(piVar4[0xa6] + 4))(), lVar3 < 0)) goto LAB_8305a5a0;
+  lVar3 = PrepareStfVolume(piVar4[2],piVar4,auStack_180,auStack_190,auStack_d0);
+  if (-1 < lVar3) {
+    bVar2 = false;
+    if (piVar4[3] == 0) {
+LAB_8305a3e8:
+      bVar1 = bVar2;
+      lVar3 = MountDrives(piVar4[3],0xffffffff8221c9d4,piVar4[2]);
+      if (-1 < lVar3) {
+        DAT_85644f38 = 1;
+        ExRegisterTitleTerminateNotification(0xffffffff834e20b4,1);
+        piVar4[4] = (int)lVar3;
+        DAT_85644f40 = 1;
+        KeSetEvent(0xffffffff834e20a4,1,0);
+        if (local_138 == 0) {
+          trapWord(0x1f,in_r0,0x19);
+        }
+        if ((piVar4[3] != 0) && (local_e0 == 0)) {
+          trapWord(0x1f,in_r0,0x19);
+        }
+        do {
+          KeWaitForSingleObject(0xffffffff834e2094,3,1,0,0);
+          iVar5 = *piVar4;
+          if ((iVar5 != 1) && (iVar5 != 2)) {
+            trapWord(0x1f,in_r0,0x19);
+          }
+          FlushStfDrive(piVar4[2],piVar4,auStack_180);
+          if (piVar4[3] != 0) {
+            FlushStfDrive(1,piVar4,auStack_128);
+          }
+          if (iVar5 == 1) {
+            piVar4[4] = (int)lVar3;
+            KeSetEvent(0xffffffff834e20a4,1,0);
+          }
+        } while ((iVar5 != 2) && (iVar5 = XamTaskShouldExit(), iVar5 == 0));
+        if (DAT_85644f38 != 0) {
+          DAT_85644f38 = 0;
+          ExRegisterTitleTerminateNotification(0xffffffff834e20b4,0);
+        }
+        UnmountDrives();
+      }
+    }
+    else {
+      lVar3 = PrepareStfVolume(1,piVar4,auStack_128,auStack_18c,auStack_90);
+      if (-1 < lVar3) {
+        bVar2 = true;
+        goto LAB_8305a3e8;
+      }
+    }
+    IoDismountVolume(local_138);
+    ObDereferenceObject(local_138);
+    NtFreeVirtualMemory(auStack_140,auStack_190,0x8000,1);
+    NtClose(local_168);
+    if (bVar1) {
+      IoDismountVolume(local_e0);
+      ObDereferenceObject(local_e0);
+      NtFreeVirtualMemory(auStack_e8,auStack_18c,0x8000,1);
+      NtClose(local_110);
+    }
+  }
+  if (*(code **)(piVar4[0xa6] + 0x10) != (code *)0x0) {
+    (**(code **)(piVar4[0xa6] + 0x10))();
+  }
+LAB_8305a5a0:
+  piVar4[4] = (int)lVar3;
+  DAT_85644f40 = 0;
+  KeSetEvent(0xffffffff834e20a4,1,0);
+  __restgprlr_24(0);
+  return;
 }
 
 
 // 8305A5C8  XMountUtilityDriveFileSystem  (line unknown)
+// global DAT_85644f3c 85644f3c HighGlobal int (4)
+// global DAT_85644f54 unique:10000336 HighGlobal uint (4)
+// global g_UtilityProcParams 85644f50 HighGlobal undefined4 (4)
+// global DAT_85644f58 unique:100006cd HighGlobal int (4)
+// global DAT_85644f5c unique:100006d1 HighGlobal uint (4)
+// global DAT_856451e8 unique:100006d5 HighGlobal byte * (4)
+// global DAT_85644f60 85644f60 HighGlobal uint (4)
 
-void XMountUtilityDriveFileSystem(void)
+void XMountUtilityDriveFileSystem
+               (undefined8 param_1,ulonglong param_2,ulonglong param_3,ulonglong param_4,
+               byte *param_5)
 
 {
-  undefined1 auStack_47f [1151];
+  bool bVar1;
+  uint uVar3;
+  int iVar4;
+  ulonglong uVar2;
+  uint uVar5;
+  int *piVar6;
+  byte *pbVar7;
+  uint *puVar8;
+  ulonglong uVar9;
+  ulonglong uVar10;
+  longlong lVar11;
+  int local_4c0 [4];
+  undefined1 local_4b0 [8];
+  undefined4 local_4a8 [2];
+  undefined1 local_4a0 [8];
+  undefined4 local_498;
+  undefined *local_494;
+  undefined4 local_490;
+  undefined1 auStack_488 [8];
+  undefined4 local_480;
+  byte local_253 [71];
+  int local_20c;
+  int local_208;
+  uint local_204 [129];
   
-  __savegprlr_18();
-                    /* WARNING: Subroutine does not return */
-  memset(auStack_47f,0,0x3ff);
+  uVar3 = __savegprlr_18();
+  local_480 = local_480 & 0xffffff;
+  memset((void *)((int)&local_480 + 1),0,0x3ff);
+  local_4c0[0] = 0;
+  local_4c0[2] = 0xffffffff;
+  if ((param_3 & 0x1ff) != 0) {
+    RtlRip(0,0xffffffff8221cab4,0xffffffff8221cae8);
+  }
+  if (0xff000 < (param_4 & 0xffffffff)) {
+    RtlRip(0,0xffffffff8221ca50,0xffffffff8221ca7c);
+  }
+  if (((DAT_85644f3c != 0) || (0xff000 < (param_4 & 0xffffffff))) || ((param_3 & 0x1ff) != 0)) {
+    uVar2 = 0x57;
+    goto LAB_8305aa8c;
+  }
+  iVar4 = XexCheckExecutablePrivilege(0x17);
+  bVar1 = iVar4 != 0;
+  local_498 = 0;
+  local_490 = 0x40;
+  local_494 = &XapiHardDisk;
+  uVar2 = NtCreateFile(local_4c0 + 2,0xffffffffc0100000,&local_498,auStack_488,0,4,1,1);
+  if (-1 < (int)uVar2) {
+    uVar2 = NtReadFile(local_4c0[2],0,0,0,auStack_488,&local_480,0x400,local_4b0);
+    NtClose(local_4c0[2]);
+    if (-1 < (int)uVar2) {
+      if (((local_480 != 0x4a6f7368) || (iVar4 = VerifyCachePartitionData(&local_480), iVar4 == 0))
+         || (local_20c != 1)) {
+        local_480 = 0x4a6f7368;
+        local_20c = 1;
+        param_2 = param_2 | 0xf;
+        local_204[1] = 0;
+      }
+      if (bVar1) {
+        pbVar7 = local_253;
+        iVar4 = 0;
+        lVar11 = 2;
+        do {
+          if (*(uint *)((int)local_204 + iVar4) == uVar3) {
+            if (*param_5 < 0xf0) {
+              uVar5 = -(uint)(*pbVar7 < 0xf0) & 1;
+            }
+            else {
+              uVar5 = -((*pbVar7 < 0xf0) - 1);
+            }
+            if (uVar5 == 0) goto LAB_8305a7e0;
+          }
+          else {
+LAB_8305a7e0:
+            *(undefined4 *)((int)local_4c0 + iVar4) = 1;
+          }
+          *(uint *)((int)local_204 + iVar4) = uVar3;
+          pbVar7 = pbVar7 + 0x24;
+          iVar4 = iVar4 + 4;
+          lVar11 = lVar11 + -1;
+        } while (lVar11 != 0);
+        uVar9 = 0;
+      }
+      else {
+        uVar9 = 0;
+        puVar8 = local_204;
+        do {
+          if (*puVar8 == uVar3) break;
+          uVar9 = uVar9 + 1;
+          puVar8 = puVar8 + 1;
+        } while ((uVar9 & 0xffffffff) < 2);
+        if ((uVar9 & 0xffffffff) == 2) {
+          uVar9 = (ulonglong)(local_208 == 0);
+        }
+        else {
+          if (*param_5 < 0xf0) {
+            uVar5 = -(uint)(local_253[(int)uVar9 * 0x24] < 0xf0) & 1;
+          }
+          else {
+            uVar5 = -((local_253[(int)uVar9 * 0x24] < 0xf0) - 1);
+          }
+          if (uVar5 != 0) goto LAB_8305a884;
+        }
+        *(undefined4 *)((int)local_4c0 + (int)((uVar9 & 0xffffffff) << 2)) = 1;
+      }
+LAB_8305a884:
+      iVar4 = (int)((uVar9 & 0xffffffff) << 2);
+      *(uint *)((int)local_204 + iVar4) = uVar3;
+      local_208 = (int)uVar9;
+      WriteCachePartitionData(&local_480);
+      if ((param_2 & 0xf) != 0) {
+        if (bVar1) {
+          uVar5 = 0;
+          piVar6 = local_4c0;
+          lVar11 = 2;
+          do {
+            if (((uint)(1 << (uVar5 & 0x3f)) & param_2) != 0) {
+              *piVar6 = 1;
+            }
+            uVar5 = uVar5 + 1;
+            piVar6 = piVar6 + 1;
+            lVar11 = lVar11 + -1;
+          } while (lVar11 != 0);
+        }
+        else {
+          *(undefined4 *)((int)local_4c0 + (int)((uVar9 & 0xffffffff) << 2)) = 1;
+        }
+      }
+      if (bVar1 == 0) {
+        uVar2 = ValidateFatxPartition
+                          (&local_480,uVar9,
+                           *(undefined4 *)((int)local_4c0 + (int)((uVar9 & 0xffffffff) << 2)),
+                           param_3);
+        if ((uVar2 & 0xffffffff) != 0) goto LAB_8305aa8c;
+      }
+      else {
+        uVar10 = 0;
+        piVar6 = local_4c0;
+        do {
+          if ((*(uint *)((int)local_204 + iVar4) == uVar3) &&
+             (uVar2 = ValidateFatxPartition(&local_480,uVar10,*piVar6,param_3),
+             (uVar2 & 0xffffffff) != 0)) goto LAB_8305aa8c;
+          uVar10 = uVar10 + 1;
+          piVar6 = piVar6 + 1;
+        } while ((uVar10 & 0xffffffff) < 2);
+      }
+      iVar4 = XexCheckExecutablePrivilege(0xb);
+      if (iVar4 == 0) {
+        KeEnterCriticalRegion();
+        RtlEnterCriticalSection(0xffffffff834e2078);
+        DAT_85644f54 = (uint)param_4 >> 0xc;
+        g_UtilityProcParams = 0;
+        DAT_85644f58 = (int)uVar9;
+        DAT_85644f5c = (uint)bVar1;
+        DAT_856451e8 = param_5;
+        memcpy(&DAT_85644f64,&local_480,0x284);
+        iVar4 = XamTaskSchedule(0xffffffff8305a310,0xffffffff85644f50,local_4a0,local_4a8);
+        if (-1 < iVar4) {
+          XamTaskCloseHandle(local_4a8[0]);
+          KeWaitForSingleObject(0xffffffff834e20a4,3,1,0,0);
+          KeResetEvent(0xffffffff834e20a4);
+        }
+        uVar2 = (ulonglong)DAT_85644f60;
+        RtlLeaveCriticalSection(0xffffffff834e2078);
+        KeLeaveCriticalRegion();
+      }
+      else {
+        uVar2 = MountDrives(bVar1,0xffffffff8221c9b8,uVar9);
+      }
+      if ((int)uVar2 < 0) {
+        UnmountDrives();
+      }
+      else {
+        uVar3 = 0;
+        piVar6 = local_4c0;
+        do {
+          if (*piVar6 != 0) {
+            InternalFlush();
+            break;
+          }
+          uVar3 = uVar3 + 1;
+          piVar6 = piVar6 + 1;
+        } while (uVar3 < 2);
+        DAT_85644f3c = 1;
+      }
+    }
+  }
+  uVar2 = RtlNtStatusToDosError(uVar2);
+LAB_8305aa8c:
+  __restgprlr_18(uVar2);
+  return;
 }
 
 
 // 8305AA98  XMountUtilityDrive  (line unknown)
 
-void XMountUtilityDrive(void)
+void XMountUtilityDrive(undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  longlong lVar1;
+  undefined8 uVar2;
+  
+  lVar1 = __savegprlr_29();
+  uVar2 = XapiGetCurrentTitleId();
+  XMountUtilityDriveFileSystem(uVar2,-(lVar1 != 0) & 0xf,param_2,param_3,0xffffffff834e20d8);
+  __restgprlr_29();
+  return;
 }
 

@@ -23,21 +23,74 @@ void _NotifyGraphChange_CGraphManager_LEAPCORE__QAAXH_Z(int param_1,int param_2)
 
 // 82BA2990  ?BucketUsage@CMemoryHelper@@QBAJIPAIH@Z  (line unknown)
 
-void _BucketUsage_CMemoryHelper__QBAJIPAIH_Z(void)
+void _BucketUsage_CMemoryHelper__QBAJIPAIH_Z
+               (undefined8 param_1,longlong param_2,undefined4 *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  uint uVar1;
+  longlong lVar2;
+  longlong lVar3;
+  uint *puVar4;
+  undefined4 uVar5;
+  char in_RESERVE;
+  byte in_cr0;
+  
+  lVar2 = __savegprlr_28();
+  lVar3 = lVar2 + 0xc;
+  do {
+    puVar4 = (uint *)lVar3;
+    if (*puVar4 != 0) {
+      if (in_RESERVE != '\0') {
+        uVar1 = storeWordConditionalIndexed((ulonglong)*puVar4,0,lVar3);
+        *puVar4 = uVar1;
+      }
+      break;
+    }
+    if (in_RESERVE != '\0') {
+      uVar1 = storeWordConditionalIndexed(0,0,lVar3);
+      *puVar4 = uVar1;
+      in_cr0 = 2;
+    }
+  } while (!(bool)(in_cr0 >> 1 & 1));
+  RtlEnterCriticalSection(0xffffffff84f038bc);
+  if ((int)param_2 == -1) {
+    uVar5 = *(undefined4 *)((int)lVar2 + 0x10);
+  }
+  else {
+    uVar5 = *(undefined4 *)((int)((param_2 + 5U & 0xffffffff) << 2) + (int)lVar2);
+  }
+  *param_3 = uVar5;
+  RtlLeaveCriticalSection(0xffffffff84f038bc);
+  __restgprlr_28(0);
+  return;
 }
 
 
 // 82BA2A20  ??3@YAXPAX@Z  (line unknown)
+// global DAT_84f03878 register:0000004c HighGlobal int (4)
 
 void __3_YAXPAX_Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  uint uVar1;
+  int *piVar2;
+  int iVar3;
+  int iVar4;
+  
+  iVar3 = __savegprlr_27();
+  uVar1 = *(uint *)(iVar3 + -8);
+  iVar3 = iVar3 - *(int *)(iVar3 + -4);
+  iVar4 = *(int *)(*(int *)(iVar3 + -8) + 4) + -8;
+  RtlEnterCriticalSection(0xffffffff84f038bc);
+  piVar2 = *(int **)(iVar3 + -8);
+  trapWord(6,(ulonglong)(uint)piVar2[1],0);
+  piVar2[2] = 1 << ((uint)((iVar3 + -8) - *piVar2) / (uint)piVar2[1] & 0x3f) ^ piVar2[2];
+  RtlLeaveCriticalSection(0xffffffff84f038bc);
+  iVar3 = (uVar1 & 0x1fff) * 4;
+  DAT_84f03878 = DAT_84f03878 - iVar4;
+  *(int *)(&DAT_84f0387c + iVar3) = *(int *)(&DAT_84f0387c + iVar3) - iVar4;
+  __restgprlr_27();
+  return;
 }
 
 
@@ -119,21 +172,191 @@ undefined8 _StaticWorkerThreadProc_CThreadBase__CAKPAX_Z(int *param_1)
 
 // 82BA2C90  ?ProcessVoiceChains@CGraphManager@LEAPCORE@@AAAXI@Z  (line unknown)
 
-void _ProcessVoiceChains_CGraphManager_LEAPCORE__AAAXI_Z(void)
+void _ProcessVoiceChains_CGraphManager_LEAPCORE__AAAXI_Z(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_26();
+  int iVar1;
+  uint uVar2;
+  int iVar3;
+  longlong lVar4;
+  BOOL BVar5;
+  ulonglong uVar6;
+  longlong lVar7;
+  uint *puVar8;
+  longlong lVar9;
+  int *piVar10;
+  undefined4 *puVar11;
+  int *piVar12;
+  char in_RESERVE;
+  byte in_cr0;
+  
+  lVar4 = __savegprlr_26();
+  iVar3 = (int)lVar4;
+  iVar1 = *(int *)(iVar3 + 100);
+  lVar9 = lVar4 + 100;
+  while( true ) {
+    (**(code **)(iVar1 + 8))(lVar9);
+    piVar10 = (int *)lVar9;
+    if ((*(int *)(iVar3 + 0x268) == 0) || (*(int *)(iVar3 + 0x278) != 0)) break;
+    puVar11 = *(undefined4 **)(iVar3 + 0x268);
+    if (puVar11 == (undefined4 *)0x0) {
+      piVar12 = (int *)0x0;
+    }
+    else {
+      *(undefined4 *)(iVar3 + 0x268) = puVar11[1];
+      piVar12 = (int *)*puVar11;
+    }
+    uVar6 = (**(code **)(*piVar12 + 0xc))(piVar12);
+    puVar11 = *(undefined4 **)(iVar3 + 0x268);
+    if ((int)uVar6 == -1) {
+      uVar6 = 0;
+      *(undefined4 *)(iVar3 + 0x278) = 1;
+    }
+    else {
+      lVar7 = uVar6 - 1;
+      in_cr0 = (lVar7 == 0) << 1;
+      if (lVar7 != 0) {
+        do {
+          if (*(int *)(iVar3 + 0x268) != 0) {
+            *(undefined4 *)(iVar3 + 0x268) = *(undefined4 *)(*(int *)(iVar3 + 0x268) + 4);
+          }
+          lVar7 = lVar7 + -1;
+        } while (lVar7 != 0);
+      }
+    }
+    (**(code **)(*piVar10 + 0x14))(lVar9);
+    if ((uVar6 & 0xffffffff) != 0) {
+      do {
+        (**(code **)*piVar12)(piVar12,param_2);
+        if (puVar11 == (undefined4 *)0x0) {
+          piVar12 = (int *)0x0;
+        }
+        else {
+          piVar12 = (int *)*puVar11;
+          puVar11 = (undefined4 *)puVar11[1];
+        }
+        uVar6 = uVar6 - 1;
+        in_cr0 = (uVar6 == 0) << 1;
+      } while (uVar6 != 0);
+    }
+    iVar1 = *piVar10;
+  }
+  BVar5 = (**(code **)(*piVar10 + 0x14))(lVar9);
+  if (1 < *(uint *)(iVar3 + 0x3c)) {
+    do {
+      puVar8 = (uint *)(lVar4 + 0x270);
+      uVar6 = (ulonglong)*puVar8 + 1;
+      if (in_RESERVE != '\0') {
+        uVar2 = storeWordConditionalIndexed(uVar6,0,lVar4 + 0x270);
+        *puVar8 = uVar2;
+        in_cr0 = 2;
+      }
+    } while (!(bool)(in_cr0 >> 1 & 1));
+    if ((uVar6 & 0xffffffff) == (ulonglong)*(uint *)(iVar3 + 0x3c)) {
+      BVar5 = SetEvent(*(HANDLE *)(iVar3 + 0x264));
+    }
+  }
+  __restgprlr_26(BVar5);
+  return;
 }
 
 
 // 82BA2E10  ?UpdatePerformanceData@CGraphManager@LEAPCORE@@AAAXII@Z  (line unknown)
+// global DAT_82ebda18 82ebda18 HighGlobal undefined8 (8)
 
-void _UpdatePerformanceData_CGraphManager_LEAPCORE__AAAXII_Z(void)
+void _UpdatePerformanceData_CGraphManager_LEAPCORE__AAAXII_Z
+               (undefined8 param_1,ulonglong param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_25();
+  longlong *plVar1;
+  int iVar2;
+  undefined8 uVar3;
+  int iVar4;
+  undefined8 *puVar5;
+  longlong lVar6;
+  undefined4 uVar7;
+  ulonglong uVar8;
+  undefined8 *puVar9;
+  int *piVar10;
+  char in_RESERVE;
+  byte in_cr0;
+  double dVar11;
+  double dVar12;
+  ulonglong local_90;
+  undefined8 uStack_88;
+  undefined1 local_80 [4];
+  undefined4 uStack_7c;
+  undefined4 local_78;
+  int local_74;
+  undefined4 local_70;
+  float local_6c;
+  undefined4 local_68;
+  undefined4 local_64;
+  
+  lVar6 = __savegprlr_25();
+  do {
+    piVar10 = (int *)(lVar6 + 0x2d8);
+    plVar1 = (longlong *)*piVar10;
+    if (in_RESERVE != '\0') {
+      iVar2 = storeWordConditionalIndexed(0,0,lVar6 + 0x2d8);
+      *piVar10 = iVar2;
+      in_cr0 = 2;
+    }
+  } while (!(bool)(in_cr0 >> 1 & 1));
+  *plVar1 = (param_2 & 0xffffffff) + *plVar1;
+  if ((*(uint *)(plVar1 + 2) == 0) || ((param_2 & 0xffffffff) < (ulonglong)*(uint *)(plVar1 + 2))) {
+    *(int *)(plVar1 + 2) = (int)param_2;
+  }
+  if ((*(uint *)((int)plVar1 + 0x14) == 0) ||
+     ((ulonglong)*(uint *)((int)plVar1 + 0x14) < (param_2 & 0xffffffff))) {
+    *(int *)((int)plVar1 + 0x14) = (int)param_2;
+  }
+  iVar4 = (int)lVar6;
+  uVar7 = (**(code **)(**(int **)(*(int *)(iVar4 + 0x9c) + 0x80) + 4))();
+  *(undefined4 *)((int)plVar1 + 0x1c) = uVar7;
+  iVar2 = *(int *)(iVar4 + 0x9c);
+  if (*(int *)(iVar2 + 0x90) != 0) {
+    local_90 = param_2 & 0xffffffff;
+    dVar12 = (double)__u64tod(DAT_82ebda18);
+    uVar8 = (ulonglong)*(uint *)(iVar4 + 0x8c);
+    dVar11 = (double)(longlong)local_90;
+    local_90 = uVar8;
+    if ((double)*(uint *)(iVar4 + 0x88) / (double)uVar8 < dVar11 / dVar12) {
+      _ReportGlitch_CSWOutput_LEAPCORE__QBAXXZ(iVar2);
+    }
+  }
+  lVar6 = 7;
+  *(undefined4 *)(plVar1 + 4) = *(undefined4 *)(*(int *)(iVar4 + 0x9c) + 0x94);
+  puVar5 = &uStack_88;
+  do {
+    puVar9 = puVar5;
+    puVar5 = puVar9 + 1;
+    *puVar5 = 0;
+    lVar6 = lVar6 + -1;
+  } while (lVar6 != 0);
+  *(undefined4 *)(puVar9 + 2) = 0;
+  uVar3 = TBLr;
+  local_78 = (undefined4)uVar3;
+  uStack_7c = (undefined4)((ulonglong)uVar3 >> 0x20);
+  local_70 = 2;
+  local_74 = iVar4;
+  dVar11 = (double)__u64tod((param_3 & 0xffffffff) - *(longlong *)(iVar4 + 0x2f0));
+  *(ulonglong *)(iVar4 + 0x2f0) = param_3 & 0xffffffff;
+  local_90 = param_2 & 0xffffffff;
+  local_6c = ((float)(param_2 & 0xffffffff) / (float)dVar11) * 100.0;
+  _BucketUsage_CMemoryHelper__QBAJIPAIH_Z(0xffffffff84f03868,0xffffffffffffffff,&local_90,0);
+  local_68 = local_90._0_4_;
+  if (*(int *)(*(int *)(iVar4 + 0x9c) + 0x94) != *(int *)(iVar4 + 0x2e4)) {
+    local_64 = 1;
+    *(undefined4 *)(iVar4 + 0x2e4) = *(undefined4 *)(*(int *)(iVar4 + 0x9c) + 0x94);
+  }
+  (**(code **)(**(int **)(iVar4 + 0x90) + 0xc))(*(int **)(iVar4 + 0x90),local_80);
+  PIXSubmitDrPixCounters(0x58417532,local_80,0x3c);
+  sync(1);
+  *piVar10 = (int)plVar1;
+  *(undefined4 *)(iVar4 + 0x2e0) = 1;
+  __restgprlr_25();
+  return;
 }
 
 
@@ -218,15 +441,9 @@ void _GetPerformanceData_CGraphManager_LEAPCORE__QAAXPAULeapPerformanceData___Z
 }
 
 
-// 82BA3180  CPointerList<LEAPCORE::IGraphNode,16,4294967295,0>  (line unknown)
+// 82BA3180  ??0?$CPointerList@UIGraphNode@LEAPCORE@@$0BA@$0PPPPPPPP@$0A@@@QAA@XZ  (line unknown)
 
-/* public: __cdecl CPointerList<struct LEAPCORE::IGraphNode,16,4294967295,0>::CPointerList<struct
-   LEAPCORE::IGraphNode,16,4294967295,0>(void) */
-
-void __thiscall
-CPointerList<LEAPCORE::IGraphNode,16,4294967295,0>::
-CPointerList<LEAPCORE::IGraphNode,16,4294967295,0>
-          (CPointerList<LEAPCORE::IGraphNode,16,4294967295,0> *this)
+void __0__CPointerList_UIGraphNode_LEAPCORE___0BA__0PPPPPPPP__0A___QAA_XZ(int *param_1)
 
 {
   int iVar1;
@@ -234,19 +451,19 @@ CPointerList<LEAPCORE::IGraphNode,16,4294967295,0>
   longlong lVar3;
   
   iVar2 = 0;
-  *(undefined4 *)(this + 0xd8) = 0x10;
-  *(undefined4 *)this = 0;
-  *(undefined4 *)(this + 0xcc) = 0;
-  *(undefined4 *)(this + 0xd0) = 0;
+  param_1[0x36] = 0x10;
+  *param_1 = 0;
+  param_1[0x33] = 0;
+  param_1[0x34] = 0;
   lVar3 = 0x10;
-  *(undefined4 *)(this + 0xd4) = 0;
-  *(CPointerList<LEAPCORE::IGraphNode,16,4294967295,0> **)(this + 4) = this + 8;
-  *(undefined4 *)(this + 8) = 0;
+  param_1[0x35] = 0;
+  param_1[1] = (int)(param_1 + 2);
+  param_1[2] = 0;
   do {
-    iVar1 = *(int *)(this + 4) + iVar2;
+    iVar1 = param_1[1] + iVar2;
     iVar2 = iVar2 + 0xc;
-    *(undefined4 *)(iVar1 + 8) = *(undefined4 *)this;
-    *(int *)this = iVar1 + 4;
+    *(int *)(iVar1 + 8) = *param_1;
+    *param_1 = iVar1 + 4;
     lVar3 = lVar3 + -1;
   } while (lVar3 != 0);
   return;
@@ -353,15 +570,48 @@ undefined8 _CloseXboxEventHandle__YAHPAX_Z(longlong param_1)
 }
 
 
-// 82BA3398  Initialize  (line unknown)
+// 82BA3398  ?Initialize@CThreadBase@@IAAJXZ  (line unknown)
 
-/* protected: long __cdecl CThreadBase::Initialize(void) */
-
-long __thiscall CThreadBase::Initialize(CThreadBase *this)
+void _Initialize_CThreadBase__IAAJXZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28(this);
+  int iVar1;
+  int iVar2;
+  undefined8 uVar3;
+  
+  iVar1 = __savegprlr_28();
+  RtlInitializeCriticalSection(iVar1 + 0x18);
+  iVar2 = _CreateXboxEvent__YAPAXPAXHHPBD_Z(0,0);
+  *(int *)(iVar1 + 0x14) = iVar2;
+  if ((iVar2 != 0) && (iVar2 != -1)) {
+    iVar2 = _CreateXboxEvent__YAPAXPAXHHPBD_Z(0,0);
+    *(int *)(iVar1 + 0x10) = iVar2;
+    if ((iVar2 != 0) && (iVar2 != -1)) {
+      iVar2 = _CreateXboxEvent__YAPAXPAXHHPBD_Z(1,0);
+      *(int *)(iVar1 + 0xc) = iVar2;
+      if ((iVar2 != 0) && (iVar2 != -1)) {
+        uVar3 = 0;
+        *(undefined4 *)(iVar1 + 8) = 1;
+        goto LAB_82ba34b8;
+      }
+    }
+  }
+  uVar3 = 0xffffffff8007000e;
+  if ((*(int *)(iVar1 + 0xc) != 0) && (*(int *)(iVar1 + 0xc) != -1)) {
+    _CloseXboxEventHandle__YAHPAX_Z();
+    *(undefined4 *)(iVar1 + 0xc) = 0;
+  }
+  if ((*(int *)(iVar1 + 0x10) != 0) && (*(int *)(iVar1 + 0x10) != -1)) {
+    _CloseXboxEventHandle__YAHPAX_Z();
+    *(undefined4 *)(iVar1 + 0x10) = 0;
+  }
+  if ((*(int *)(iVar1 + 0x14) != 0) && (*(int *)(iVar1 + 0x14) != -1)) {
+    _CloseXboxEventHandle__YAHPAX_Z();
+    *(undefined4 *)(iVar1 + 0x14) = 0;
+  }
+LAB_82ba34b8:
+  __restgprlr_28(uVar3);
+  return;
 }
 
 
@@ -370,38 +620,98 @@ long __thiscall CThreadBase::Initialize(CThreadBase *this)
 void _StopThread_CThreadBase__IAAXXZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_26();
+  undefined4 *puVar1;
+  HANDLE pvVar2;
+  int iVar3;
+  int iVar4;
+  uint uVar5;
+  int iVar6;
+  
+  iVar4 = __savegprlr_26();
+  RtlEnterCriticalSection(iVar4 + 0x18);
+  if (*(int **)(iVar4 + 0x34) != (int *)0x0) {
+    if (**(int **)(iVar4 + 0x34) != 0) {
+      KeSetEvent(*(undefined4 *)(iVar4 + 0xc),1,0);
+      WaitForSingleObject((HANDLE)**(undefined4 **)(iVar4 + 0x34),0xffffffff);
+      puVar1 = *(undefined4 **)(iVar4 + 0x34);
+      pvVar2 = (HANDLE)*puVar1;
+      if ((pvVar2 != (HANDLE)0x0) && (pvVar2 != (HANDLE)0xffffffff)) {
+        CloseHandle(pvVar2);
+        *puVar1 = 0;
+      }
+    }
+    uVar5 = 1;
+    if (1 < *(uint *)(iVar4 + 0x3c)) {
+      iVar6 = 4;
+      do {
+        iVar3 = *(int *)(iVar4 + 0x34);
+        pvVar2 = *(HANDLE *)(iVar6 + iVar3);
+        if ((pvVar2 != (HANDLE)0x0) && (pvVar2 != (HANDLE)0xffffffff)) {
+          CloseHandle(pvVar2);
+          *(undefined4 *)(iVar6 + iVar3) = 0;
+        }
+        uVar5 = uVar5 + 1;
+        iVar6 = iVar6 + 4;
+      } while (uVar5 < *(uint *)(iVar4 + 0x3c));
+    }
+    if (*(int *)(iVar4 + 0x34) != 0) {
+      __3_YAXPAX_Z();
+      *(undefined4 *)(iVar4 + 0x34) = 0;
+    }
+  }
+  if (*(int *)(iVar4 + 0x38) != 0) {
+    __3_YAXPAX_Z();
+    *(undefined4 *)(iVar4 + 0x38) = 0;
+  }
+  *(undefined4 *)(iVar4 + 0x3c) = 0;
+  RtlLeaveCriticalSection(iVar4 + 0x18);
+  __restgprlr_26();
+  return;
 }
 
 
-// 82BA35E8  SetWakeEvent  (line unknown)
+// 82BA35E8  ?SetWakeEvent@CThreadBase@@IAAXPAX@Z  (line unknown)
 
-/* protected: void __cdecl CThreadBase::SetWakeEvent(void *) */
-
-void __thiscall CThreadBase::SetWakeEvent(CThreadBase *this,void *param_1)
+void _SetWakeEvent_CThreadBase__IAAXPAX_Z(undefined8 param_1,longlong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29(this,param_1);
+  uint uVar1;
+  int iVar2;
+  uint *puVar3;
+  char in_RESERVE;
+  byte in_cr0;
+  
+  iVar2 = __savegprlr_29();
+  RtlEnterCriticalSection(iVar2 + 0x18);
+  _CloseXboxEventHandle__YAHPAX_Z(*(undefined4 *)(iVar2 + 0x14));
+  do {
+    puVar3 = (uint *)(param_2 + 0x10);
+    if (in_RESERVE != '\0') {
+      uVar1 = storeWordConditionalIndexed((ulonglong)*puVar3 + 1,0,param_2 + 0x10);
+      *puVar3 = uVar1;
+      in_cr0 = 2;
+    }
+  } while (!(bool)(in_cr0 >> 1 & 1));
+  *(int *)(iVar2 + 0x14) = (int)param_2;
+  RtlLeaveCriticalSection(iVar2 + 0x18);
+  __restgprlr_29();
+  return;
 }
 
 
-// 82BA3648  Initialize  (line unknown)
+// 82BA3648  ?Initialize@CGraphManager@LEAPCORE@@QAAJXZ  (line unknown)
 
-/* public: long __cdecl LEAPCORE::CGraphManager::Initialize(void) */
-
-long __thiscall LEAPCORE::CGraphManager::Initialize(CGraphManager *this)
+void _Initialize_CGraphManager_LEAPCORE__QAAJXZ(int param_1)
 
 {
   int iVar1;
   
-  iVar1 = (**(code **)(*(int *)(this + 0x40) + 4))((longlong)(int)this + 0x40);
+  iVar1 = (**(code **)(*(int *)(param_1 + 0x40) + 4))(param_1 + 0x40);
   if ((-1 < iVar1) &&
-     (iVar1 = (**(code **)(*(int *)(this + 100) + 4))((longlong)(int)this + 100), -1 < iVar1)) {
-    iVar1 = CThreadBase::Initialize((CThreadBase *)this);
+     (iVar1 = (**(code **)(*(int *)(param_1 + 100) + 4))(param_1 + 100), -1 < iVar1)) {
+    _Initialize_CThreadBase__IAAJXZ(param_1);
   }
-  return iVar1;
+  return;
 }
 
 
@@ -430,15 +740,65 @@ void _RemoveNode_CGraphManager_LEAPCORE__QAAXPAUIGraphNode_2__Z(int param_1,int 
 }
 
 
-// 82BA3750  Stop  (line unknown)
+// 82BA3750  ?Stop@CGraphManager@LEAPCORE@@QAAXH@Z  (line unknown)
 
-/* public: void __cdecl LEAPCORE::CGraphManager::Stop(int) */
-
-void __thiscall LEAPCORE::CGraphManager::Stop(CGraphManager *this,int param_1)
+void _Stop_CGraphManager_LEAPCORE__QAAXH_Z(undefined8 param_1,int param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28(this,param_1);
+  undefined8 uVar1;
+  undefined8 *puVar2;
+  int iVar3;
+  int *piVar4;
+  undefined8 *puVar5;
+  undefined4 *puVar6;
+  longlong lVar7;
+  undefined8 uStack_78;
+  undefined1 local_70 [4];
+  undefined4 uStack_6c;
+  undefined4 local_68;
+  int local_64;
+  undefined4 local_60;
+  
+  iVar3 = __savegprlr_28();
+  if (*(int *)(iVar3 + 0xa4) != 0) {
+    _StopThread_CThreadBase__IAAXXZ();
+    *(undefined4 *)(iVar3 + 0x2e4) = 0;
+    if (param_2 == 0) {
+      *(undefined4 *)(iVar3 + 0xa4) = 1;
+    }
+    else {
+      puVar6 = *(undefined4 **)(iVar3 + 0x174);
+      *(undefined4 *)(iVar3 + 0xa4) = 0;
+      while (puVar6 != (undefined4 *)0x0) {
+        if (puVar6 == (undefined4 *)0x0) {
+          piVar4 = (int *)0x0;
+        }
+        else {
+          piVar4 = (int *)*puVar6;
+          puVar6 = (undefined4 *)puVar6[1];
+        }
+        (**(code **)(*piVar4 + 4))();
+      }
+    }
+    *(undefined4 *)(iVar3 + 0x9c) = 0;
+    lVar7 = 7;
+    puVar2 = &uStack_78;
+    do {
+      puVar5 = puVar2;
+      puVar2 = puVar5 + 1;
+      *puVar2 = 0;
+      lVar7 = lVar7 + -1;
+    } while (lVar7 != 0);
+    *(undefined4 *)(puVar5 + 2) = 0;
+    uVar1 = TBLr;
+    local_60 = 1;
+    uStack_6c = (undefined4)((ulonglong)uVar1 >> 0x20);
+    local_68 = (undefined4)uVar1;
+    local_64 = iVar3;
+    PIXSubmitDrPixCounters(0x58417532,local_70,0x3c);
+  }
+  __restgprlr_28();
+  return;
 }
 
 
@@ -447,8 +807,30 @@ void __thiscall LEAPCORE::CGraphManager::Stop(CGraphManager *this,int param_1)
 void _WorkerThreadProc_CGraphManager_LEAPCORE__EAAXXZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  uint uVar1;
+  longlong lVar2;
+  DWORD DVar3;
+  ulonglong uVar4;
+  uint *puVar5;
+  char in_RESERVE;
+  byte in_cr0;
+  
+  lVar2 = __savegprlr_29();
+  do {
+    puVar5 = (uint *)(lVar2 + 0x274);
+    uVar4 = (ulonglong)*puVar5;
+    if (in_RESERVE != '\0') {
+      uVar1 = storeWordConditionalIndexed(uVar4 + 1,0,lVar2 + 0x274);
+      *puVar5 = uVar1;
+      in_cr0 = 2;
+    }
+  } while (!(bool)(in_cr0 >> 1 & 1));
+  while (DVar3 = WaitForSingleObject(*(HANDLE *)((int)lVar2 + 0x260),0xffffffff),
+        *(int *)((int)lVar2 + 0x27c) == 0) {
+    _ProcessVoiceChains_CGraphManager_LEAPCORE__AAAXI_Z(lVar2,uVar4);
+  }
+  __restgprlr_29(DVar3);
+  return;
 }
 
 
@@ -457,8 +839,34 @@ void _WorkerThreadProc_CGraphManager_LEAPCORE__EAAXXZ(void)
 void __1__CPointerList_UIGraphNode_LEAPCORE___0BA__0PPPPPPPP__0A___QAA_XZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  int iVar1;
+  int *piVar2;
+  int iVar3;
+  int *piVar4;
+  
+  piVar4 = (int *)__savegprlr_28();
+  while (piVar4[0x33] != 0) {
+    iVar3 = piVar4[0x33];
+    iVar1 = *(int *)(iVar3 + 4);
+    *(int *)(iVar3 + 4) = *piVar4;
+    *piVar4 = iVar3;
+    piVar4[0x33] = iVar1;
+  }
+  piVar4[0x35] = 0;
+  piVar4[0x34] = 0;
+  if (piVar4[1] != 0) {
+    do {
+      piVar2 = (int *)piVar4[1];
+      iVar3 = *piVar2;
+      if ((piVar2 != piVar4 + 2) && (piVar2 != (int *)0x0)) {
+        __3_YAXPAX_Z();
+        piVar4[1] = 0;
+      }
+      piVar4[1] = iVar3;
+    } while (iVar3 != 0);
+  }
+  __restgprlr_28();
+  return;
 }
 
 
@@ -490,14 +898,10 @@ void _AddHead___CPointerList_UIGraphNode_LEAPCORE___0BA__0PPPPPPPP__0A___QAAPAXP
 }
 
 
-// 82BA39A8  AddTail  (line unknown)
+// 82BA39A8  ?AddTail@?$CPointerList@UIGraphNode@LEAPCORE@@$0BA@$0PPPPPPPP@$0A@@@QAAPAXPAUIGraphNode@LEAPCORE@@@Z  (line unknown)
 
-/* public: void * __cdecl CPointerList<struct LEAPCORE::IGraphNode,16,4294967295,0>::AddTail(struct
-   LEAPCORE::IGraphNode *) */
-
-void * __thiscall
-CPointerList<LEAPCORE::IGraphNode,16,4294967295,0>::AddTail
-          (CPointerList<LEAPCORE::IGraphNode,16,4294967295,0> *this,IGraphNode *param_1)
+void _AddTail___CPointerList_UIGraphNode_LEAPCORE___0BA__0PPPPPPPP__0A___QAAPAXPAUIGraphNode_LEAPCORE___Z
+               (int param_1,undefined4 param_2)
 
 {
   undefined4 *puVar1;
@@ -506,30 +910,58 @@ CPointerList<LEAPCORE::IGraphNode,16,4294967295,0>::AddTail
            _AcquireNode___CPointerList_UIGraphNode_LEAPCORE___0BA__0PPPPPPPP__0A___AAAPAUNode_1_XZ()
   ;
   if (puVar1 != (undefined4 *)0x0) {
-    *puVar1 = param_1;
+    *puVar1 = param_2;
     puVar1[1] = 0;
-    puVar1[2] = *(undefined4 *)(this + 0xd0);
-    if (*(int *)(this + 0xd0) == 0) {
-      *(undefined4 **)(this + 0xcc) = puVar1;
+    puVar1[2] = *(undefined4 *)(param_1 + 0xd0);
+    if (*(int *)(param_1 + 0xd0) == 0) {
+      *(undefined4 **)(param_1 + 0xcc) = puVar1;
     }
     else {
-      *(undefined4 **)(*(int *)(this + 0xd0) + 4) = puVar1;
+      *(undefined4 **)(*(int *)(param_1 + 0xd0) + 4) = puVar1;
     }
-    *(undefined4 **)(this + 0xd0) = puVar1;
-    *(int *)(this + 0xd4) = *(int *)(this + 0xd4) + 1;
+    *(undefined4 **)(param_1 + 0xd0) = puVar1;
+    *(int *)(param_1 + 0xd4) = *(int *)(param_1 + 0xd4) + 1;
   }
-  return puVar1;
+  return;
 }
 
 
 // 82BA3A28  ?InsertAfter@?$CPointerList@UIGraphNode@LEAPCORE@@$0BA@$0PPPPPPPP@$0A@@@QAAPAXPAXPAUIGraphNode@LEAPCORE@@@Z  (line unknown)
 
 void _InsertAfter___CPointerList_UIGraphNode_LEAPCORE___0BA__0PPPPPPPP__0A___QAAPAXPAXPAUIGraphNode_LEAPCORE___Z
-               (void)
+               (undefined8 param_1,ulonglong param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  int iVar1;
+  undefined4 *puVar2;
+  int iVar3;
+  
+  iVar1 = __savegprlr_29();
+  if ((param_2 & 0xffffffff) == 0) {
+    _AddHead___CPointerList_UIGraphNode_LEAPCORE___0BA__0PPPPPPPP__0A___QAAPAXPAUIGraphNode_LEAPCORE___Z
+              (iVar1,param_3);
+  }
+  else {
+    puVar2 = (undefined4 *)
+             _AcquireNode___CPointerList_UIGraphNode_LEAPCORE___0BA__0PPPPPPPP__0A___AAAPAUNode_1_XZ
+                       ();
+    if (puVar2 != (undefined4 *)0x0) {
+      *puVar2 = (int)param_3;
+      iVar3 = (int)param_2;
+      puVar2[2] = iVar3;
+      puVar2[1] = *(undefined4 *)(iVar3 + 4);
+      if (*(int *)(iVar3 + 4) == 0) {
+        *(undefined4 **)(iVar1 + 0xd0) = puVar2;
+      }
+      else {
+        *(undefined4 **)(*(int *)(iVar3 + 4) + 8) = puVar2;
+      }
+      *(undefined4 **)(iVar3 + 4) = puVar2;
+      *(int *)(iVar1 + 0xd4) = *(int *)(iVar1 + 0xd4) + 1;
+    }
+  }
+  __restgprlr_29();
+  return;
 }
 
 
@@ -551,11 +983,122 @@ void __1CThreadBase__MAA_XZ(undefined4 *param_1)
 
 // 82BA3B00  ?StartThread@CThreadBase@@IAAJPAKII@Z  (line unknown)
 
-void _StartThread_CThreadBase__IAAJPAKII_Z(void)
+void _StartThread_CThreadBase__IAAJPAKII_Z
+               (undefined8 param_1,undefined8 param_2,ulonglong param_3,ulonglong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_22();
+  undefined4 uVar1;
+  bool bVar2;
+  LPVOID lpParameter;
+  int iVar3;
+  HANDLE pvVar4;
+  longlong lVar5;
+  LPDWORD lpThreadId;
+  LPDWORD lpThreadId_00;
+  ulonglong uVar6;
+  undefined8 uVar7;
+  undefined4 local_e0;
+  undefined1 auStack_dc [220];
+  
+  lpParameter = (LPVOID)__savegprlr_22();
+  RtlEnterCriticalSection((int)lpParameter + 0x18);
+  lVar5 = (param_3 & 0x3fffffff) << 2;
+  *(undefined4 *)(*(int *)((int)lpParameter + 0xc) + 4) = 0;
+  if (0x3fffffff < (param_3 & 0xffffffff)) {
+    lVar5 = -1;
+  }
+  iVar3 = _New_CMemoryHelper__AAAPAXIII_Z(0xffffffff84f03868,lVar5,0x20970006,0);
+  *(int *)((int)lpParameter + 0x34) = iVar3;
+  if (iVar3 == 0) {
+LAB_82ba3ba8:
+    uVar7 = 0xffffffff8007000e;
+  }
+  else {
+    lVar5 = (param_3 & 0x3fffffff) << 2;
+    if (0x3fffffff < (param_3 & 0xffffffff)) {
+      lVar5 = -1;
+    }
+    iVar3 = _New_CMemoryHelper__AAAPAXIII_Z(0xffffffff84f03868,lVar5,0x20970006,0);
+    *(int *)((int)lpParameter + 0x38) = iVar3;
+    if (iVar3 == 0) goto LAB_82ba3ba8;
+    lVar5 = (param_3 & 0x3fffffff) << 2;
+    XMemSet(*(undefined4 *)((int)lpParameter + 0x34),0,lVar5);
+    XMemSet(*(undefined4 *)((int)lpParameter + 0x38),0,lVar5);
+    *(int *)((int)lpParameter + 0x3c) = (int)param_3;
+    local_e0 = 0;
+    memset(auStack_dc,0,0x7c);
+    bVar2 = (param_4 & 0x10) != 0;
+    iVar3 = 4;
+    if (bVar2) {
+      local_e0 = 4;
+    }
+    uVar6 = (ulonglong)bVar2;
+    if ((param_4 & 0x20) != 0) {
+      uVar6 = uVar6 + 1;
+      *(undefined4 *)(auStack_dc + (uint)bVar2 * 4 + -4) = 5;
+    }
+    if ((param_4 & 8) != 0) {
+      lVar5 = uVar6 << 2;
+      uVar6 = uVar6 + 1;
+      *(undefined4 *)(auStack_dc + (int)lVar5 + -4) = 3;
+    }
+    if ((param_4 & 4) != 0) {
+      lVar5 = uVar6 << 2;
+      uVar6 = uVar6 + 1;
+      *(undefined4 *)(auStack_dc + (int)lVar5 + -4) = 2;
+    }
+    if ((param_4 & 2) != 0) {
+      *(undefined4 *)(auStack_dc + (int)(uVar6 << 2) + -4) = 1;
+    }
+    lpThreadId = (LPDWORD)param_2;
+    pvVar4 = CreateThread((LPSECURITY_ATTRIBUTES)0x0,0,_StaticGraphThreadProc_CThreadBase__CAKPAX_Z,
+                          lpParameter,4,lpThreadId);
+    **(undefined4 **)((int)lpParameter + 0x34) = pvVar4;
+    pvVar4 = (HANDLE)**(undefined4 **)((int)lpParameter + 0x34);
+    if (pvVar4 == (HANDLE)0x0) {
+      uVar7 = 0xffffffff8007000e;
+    }
+    else {
+      uVar7 = 0;
+      XSetThreadProcessor(pvVar4,local_e0);
+      SetThreadPriority(pvVar4,0xf);
+      ResumeThread(pvVar4);
+      **(DWORD **)((int)lpParameter + 0x38) = *lpThreadId;
+    }
+    uVar6 = 1;
+    if (1 < (param_3 & 0xffffffff)) {
+      do {
+        if ((int)uVar7 < 0) goto LAB_82ba3d88;
+        lpThreadId_00 = (LPDWORD)(iVar3 + (int)lpThreadId);
+        pvVar4 = CreateThread((LPSECURITY_ATTRIBUTES)0x0,0,
+                              _StaticWorkerThreadProc_CThreadBase__CAKPAX_Z,lpParameter,4,
+                              lpThreadId_00);
+        *(HANDLE *)(*(int *)((int)lpParameter + 0x34) + iVar3) = pvVar4;
+        if (*(int *)(*(int *)((int)lpParameter + 0x34) + iVar3) == 0) {
+          uVar7 = 0xffffffff8007000e;
+        }
+        else {
+          uVar7 = 0;
+          uVar1 = *(undefined4 *)(auStack_dc + (-4 - (int)lpThreadId) + (int)lpThreadId_00);
+          *(DWORD *)(*(int *)((int)lpParameter + 0x38) + iVar3) = *lpThreadId_00;
+          pvVar4 = *(HANDLE *)(*(int *)((int)lpParameter + 0x34) + iVar3);
+          XSetThreadProcessor(pvVar4,uVar1);
+          SetThreadPriority(pvVar4,0xf);
+          ResumeThread(pvVar4);
+        }
+        uVar6 = uVar6 + 1;
+        iVar3 = iVar3 + 4;
+      } while ((uVar6 & 0xffffffff) < (param_3 & 0xffffffff));
+    }
+    if (-1 < (int)uVar7) goto LAB_82ba3da0;
+  }
+LAB_82ba3d88:
+  _StopThread_CThreadBase__IAAXXZ(lpParameter);
+  XMemSet(param_2,0,(param_3 & 0x3fffffff) << 2);
+LAB_82ba3da0:
+  RtlLeaveCriticalSection((int)lpParameter + 0x18);
+  __restgprlr_22(uVar7);
+  return;
 }
 
 
@@ -574,60 +1117,53 @@ void * __thiscall CThreadBase::_scalar_deleting_destructor_(CThreadBase *this,ui
 }
 
 
-// 82BA3E20  CGraphManager  (line unknown)
+// 82BA3E20  ??0CGraphManager@LEAPCORE@@QAA@IIPAUILeapCallback@@PAVCBufferManager@1@PAVCCommandManager@1@@Z  (line unknown)
 
-/* public: __cdecl LEAPCORE::CGraphManager::CGraphManager(unsigned int,unsigned int,struct
-   ILeapCallback *,class LEAPCORE::CBufferManager *,class LEAPCORE::CCommandManager *) */
-
-CGraphManager * __thiscall
-LEAPCORE::CGraphManager::CGraphManager
-          (CGraphManager *this,uint param_1,uint param_2,ILeapCallback *param_3,
-          CBufferManager *param_4,CCommandManager *param_5)
+undefined4 *
+__0CGraphManager_LEAPCORE__QAA_IIPAUILeapCallback__PAVCBufferManager_1_PAVCCommandManager_1__Z
+          (undefined4 *param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
+          undefined4 param_5,undefined4 param_6)
 
 {
-  *(undefined4 *)(this + 4) = 0;
-  *(undefined ***)this = &_vftable_;
-  *(undefined4 *)(this + 8) = 0;
-  *(undefined4 *)(this + 0x34) = 0;
-  *(undefined4 *)(this + 0x38) = 0;
-  *(undefined4 *)(this + 0x3c) = 0;
-  *(undefined4 *)(this + 0xc) = 0;
-  *(undefined4 *)(this + 0x10) = 0;
-  *(undefined4 *)(this + 0x14) = 0;
-  *(undefined ***)(this + 0x40) = &CCriticalSectionLock::_vftable_;
-  *(undefined4 *)(this + 0x60) = 0;
-  *(undefined ***)(this + 100) = &CCriticalSectionLock::_vftable_;
-  *(undefined4 *)(this + 0x84) = 0;
-  *(uint *)(this + 0x88) = param_1;
-  *(uint *)(this + 0x8c) = param_2;
-  *(ILeapCallback **)(this + 0x90) = param_3;
-  *(CBufferManager **)(this + 0x94) = param_4;
-  *(CCommandManager **)(this + 0x98) = param_5;
-  *(undefined4 *)(this + 0x9c) = 0;
-  *(undefined4 *)(this + 0xa0) = 0;
-  *(undefined4 *)(this + 0xa4) = 0;
-  CPointerList<LEAPCORE::IGraphNode,16,4294967295,0>::
-  CPointerList<LEAPCORE::IGraphNode,16,4294967295,0>
-            ((CPointerList<LEAPCORE::IGraphNode,16,4294967295,0> *)(this + 0xa8));
-  CPointerList<LEAPCORE::IGraphNode,16,4294967295,0>::
-  CPointerList<LEAPCORE::IGraphNode,16,4294967295,0>
-            ((CPointerList<LEAPCORE::IGraphNode,16,4294967295,0> *)(this + 0x184));
-  *(undefined4 *)(this + 0x260) = 0;
-  *(CGraphManager **)(this + 0x2d8) = this + 0x288;
-  *(undefined4 *)(this + 0x264) = 0;
-  *(undefined4 *)(this + 0x268) = 0;
-  *(undefined4 *)(this + 0x26c) = 0;
-  *(undefined4 *)(this + 0x270) = 0;
-  *(undefined4 *)(this + 0x274) = 0;
-  *(undefined4 *)(this + 0x278) = 0;
-  *(undefined4 *)(this + 0x27c) = 0;
-  *(undefined4 *)(this + 0x280) = 0;
-  *(undefined4 *)(this + 0x2dc) = 0;
-  *(undefined4 *)(this + 0x2e0) = 0;
-  *(undefined4 *)(this + 0x2e4) = 0;
-  *(undefined8 *)(this + 0x2e8) = 0;
-  *(undefined8 *)(this + 0x2f0) = 0;
-  return this;
+  param_1[1] = 0;
+  *param_1 = &LEAPCORE::CGraphManager::_vftable_;
+  param_1[2] = 0;
+  param_1[0xd] = 0;
+  param_1[0xe] = 0;
+  param_1[0xf] = 0;
+  param_1[3] = 0;
+  param_1[4] = 0;
+  param_1[5] = 0;
+  param_1[0x10] = &CCriticalSectionLock::_vftable_;
+  param_1[0x18] = 0;
+  param_1[0x19] = &CCriticalSectionLock::_vftable_;
+  param_1[0x21] = 0;
+  param_1[0x22] = param_2;
+  param_1[0x23] = param_3;
+  param_1[0x24] = param_4;
+  param_1[0x25] = param_5;
+  param_1[0x26] = param_6;
+  param_1[0x27] = 0;
+  param_1[0x28] = 0;
+  param_1[0x29] = 0;
+  __0__CPointerList_UIGraphNode_LEAPCORE___0BA__0PPPPPPPP__0A___QAA_XZ(param_1 + 0x2a);
+  __0__CPointerList_UIGraphNode_LEAPCORE___0BA__0PPPPPPPP__0A___QAA_XZ(param_1 + 0x61);
+  param_1[0x98] = 0;
+  param_1[0xb6] = param_1 + 0xa2;
+  param_1[0x99] = 0;
+  param_1[0x9a] = 0;
+  param_1[0x9b] = 0;
+  param_1[0x9c] = 0;
+  param_1[0x9d] = 0;
+  param_1[0x9e] = 0;
+  param_1[0x9f] = 0;
+  param_1[0xa0] = 0;
+  param_1[0xb7] = 0;
+  param_1[0xb8] = 0;
+  param_1[0xb9] = 0;
+  *(undefined8 *)(param_1 + 0xba) = 0;
+  *(undefined8 *)(param_1 + 0xbc) = 0;
+  return param_1;
 }
 
 
@@ -700,35 +1236,192 @@ ulonglong _AddNode_CGraphManager_LEAPCORE__QAAJPAUIGraphNode_2_0_Z
 void _RebuildActiveList_CGraphManager_LEAPCORE__AAAJXZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_26();
+  int iVar1;
+  int iVar3;
+  int iVar4;
+  longlong lVar2;
+  int *piVar5;
+  ulonglong uVar6;
+  int *piVar7;
+  undefined4 *puVar8;
+  undefined4 *puVar9;
+  
+  iVar3 = __savegprlr_26();
+  uVar6 = 0;
+  if (*(int *)(iVar3 + 0x280) == 2) {
+    iVar4 = *(int *)(iVar3 + 0x250);
+    piVar5 = (int *)(iVar3 + 0x184);
+    while (iVar4 != 0) {
+      iVar1 = *(int *)(iVar3 + 0x250);
+      iVar4 = *(int *)(iVar1 + 4);
+      *(int *)(iVar1 + 4) = *piVar5;
+      *piVar5 = iVar1;
+      *(int *)(iVar3 + 0x250) = iVar4;
+    }
+    *(undefined4 *)(iVar3 + 600) = 0;
+    *(undefined4 *)(iVar3 + 0x254) = 0;
+    puVar8 = *(undefined4 **)(iVar3 + 0x174);
+    if (puVar8 != (undefined4 *)0x0) {
+      do {
+        if ((int)uVar6 < 0) goto LAB_82ba4198;
+        if (puVar8 == (undefined4 *)0x0) {
+          piVar7 = (int *)0x0;
+        }
+        else {
+          piVar7 = (int *)*puVar8;
+          puVar8 = (undefined4 *)puVar8[1];
+        }
+        iVar4 = (**(code **)(*piVar7 + 8))(piVar7);
+        if (iVar4 != 0) {
+          lVar2 = _AddTail___CPointerList_UIGraphNode_LEAPCORE___0BA__0PPPPPPPP__0A___QAAPAXPAUIGraphNode_LEAPCORE___Z
+                            (piVar5,piVar7);
+          uVar6 = -(ulonglong)(lVar2 == 0) & 0xffffffff8007000e;
+        }
+      } while (puVar8 != (undefined4 *)0x0);
+LAB_82ba418c:
+      if ((int)uVar6 < 0) goto LAB_82ba4198;
+    }
+  }
+  else if ((*(int *)(iVar3 + 0x280) == 1) &&
+          (puVar8 = *(undefined4 **)(iVar3 + 0x250),
+          *(undefined4 **)(iVar3 + 0x250) != (undefined4 *)0x0)) {
+    do {
+      if (puVar8 == (undefined4 *)0x0) {
+        piVar5 = (int *)0x0;
+        puVar9 = puVar8;
+      }
+      else {
+        piVar5 = (int *)*puVar8;
+        puVar9 = (undefined4 *)puVar8[1];
+      }
+      iVar4 = (**(code **)(*piVar5 + 8))();
+      if (iVar4 == 0) {
+        _RemoveAt___CPointerList_UIGraphNode_LEAPCORE___0BA__0PPPPPPPP__0A___QAAPAUIGraphNode_LEAPCORE__PAX_Z
+                  (iVar3 + 0x184,puVar8);
+      }
+      puVar8 = puVar9;
+    } while (puVar9 != (undefined4 *)0x0);
+    goto LAB_82ba418c;
+  }
+  *(undefined4 *)(iVar3 + 0x280) = 0;
+LAB_82ba4198:
+  __restgprlr_26(uVar6);
+  return;
 }
 
 
-// 82BA41A8  Create  (line unknown)
+// 82BA41A8  ?Create@CGraphManager@LEAPCORE@@QAAJIPAVCSWOutput@2@PAKI@Z  (line unknown)
 
-/* public: long __cdecl LEAPCORE::CGraphManager::Create(unsigned int,class LEAPCORE::CSWOutput
-   *,unsigned long *,unsigned int) */
-
-long __thiscall
-LEAPCORE::CGraphManager::Create
-          (CGraphManager *this,uint param_1,CSWOutput *param_2,ulong *param_3,uint param_4)
+void _Create_CGraphManager_LEAPCORE__QAAJIPAVCSWOutput_2_PAKI_Z
+               (undefined8 param_1,undefined8 param_2,int param_3,undefined8 param_4,
+               ulonglong param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_26(this,param_1,param_2,param_3,param_4);
+  undefined4 uVar1;
+  int iVar4;
+  longlong lVar2;
+  HANDLE pvVar5;
+  undefined8 uVar3;
+  
+  iVar4 = __savegprlr_26();
+  *(int *)(iVar4 + 0x9c) = param_3;
+  uVar1 = *(undefined4 *)(iVar4 + 0xa4);
+  lVar2 = (**(code **)(**(int **)(param_3 + 0x80) + 8))();
+  if ((lVar2 == 0) || ((int)lVar2 == -1)) {
+    *(undefined4 *)(iVar4 + 0xa0) = 0;
+  }
+  else {
+    _SetWakeEvent_CThreadBase__IAAXPAX_Z(iVar4);
+    *(undefined4 *)(iVar4 + 0xa0) = 1;
+  }
+  *(undefined4 *)(iVar4 + 0xa4) = 2;
+  *(undefined4 *)(iVar4 + 0x280) = 2;
+  uVar3 = TBLr;
+  *(undefined8 *)(iVar4 + 0x2e8) = uVar3;
+  *(undefined8 *)(iVar4 + 0x2f0) = uVar3;
+  memset((void *)(iVar4 + 0x288),0,0x50);
+  *(undefined4 *)(iVar4 + 0x2e0) = 0;
+  *(undefined4 *)(iVar4 + 0x27c) = 0;
+  *(undefined4 *)(iVar4 + 0x274) = 0;
+  if ((param_5 & 0xffffffff) < 2) {
+LAB_82ba4294:
+    uVar3 = _StartThread_CThreadBase__IAAJPAKII_Z(iVar4,param_4,param_5,param_2);
+    if (-1 < (int)uVar3) goto LAB_82ba42b4;
+  }
+  else {
+    pvVar5 = CreateSemaphoreA((LPSECURITY_ATTRIBUTES)0x0,0,(int)param_5 + -1,(LPCSTR)0x0);
+    *(HANDLE *)(iVar4 + 0x260) = pvVar5;
+    if (pvVar5 != (HANDLE)0x0) {
+      pvVar5 = CreateEventA((LPSECURITY_ATTRIBUTES)0x0,1,0,(LPCSTR)0x0);
+      *(HANDLE *)(iVar4 + 0x264) = pvVar5;
+      if (pvVar5 != (HANDLE)0x0) goto LAB_82ba4294;
+    }
+    uVar3 = 0xffffffff8007000e;
+  }
+  *(undefined4 *)(iVar4 + 0xa4) = uVar1;
+LAB_82ba42b4:
+  __restgprlr_26(uVar3);
+  return;
 }
 
 
-// 82BA42C0  ProcessGraph  (line unknown)
+// 82BA42C0  ?ProcessGraph@CGraphManager@LEAPCORE@@AAAJI@Z  (line unknown)
 
-/* private: long __cdecl LEAPCORE::CGraphManager::ProcessGraph(unsigned int) */
-
-long __thiscall LEAPCORE::CGraphManager::ProcessGraph(CGraphManager *this,uint param_1)
+void _ProcessGraph_CGraphManager_LEAPCORE__AAAJI_Z(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27(this,param_1);
+  longlong lVar1;
+  ulonglong uVar2;
+  int iVar4;
+  ulonglong uVar3;
+  int iVar5;
+  int *piVar6;
+  
+  iVar4 = __savegprlr_27();
+  piVar6 = (int *)(iVar4 + 0x40);
+  (**(code **)(*(int *)(iVar4 + 0x40) + 8))(piVar6);
+  lVar1 = TBLr;
+  (**(code **)**(undefined4 **)(iVar4 + 0x90))();
+  uVar3 = _ExecuteCommands_CCommandManager_LEAPCORE__QAAJXZ(*(undefined4 *)(iVar4 + 0x98));
+  if (-1 < (longlong)uVar3) {
+    if (*(int *)(iVar4 + 0x280) != 0) {
+      uVar3 = _RebuildActiveList_CGraphManager_LEAPCORE__AAAJXZ(iVar4);
+    }
+    if ((-1 < (int)uVar3) &&
+       (uVar3 = _ResetAllBuffers_CBufferManager_LEAPCORE__QAAJXZ(*(undefined4 *)(iVar4 + 0x94)),
+       -1 < (longlong)uVar3)) {
+      iVar5 = *(int *)(iVar4 + 0x250);
+      *(undefined4 *)(iVar4 + 0x26c) = 0;
+      *(int *)(iVar4 + 0x268) = iVar5;
+      while (iVar5 != 0) {
+        *(undefined4 *)(iVar4 + 0x278) = 0;
+        if (1 < *(uint *)(iVar4 + 0x3c)) {
+          *(undefined4 *)(iVar4 + 0x270) = 0;
+          ResetEvent(*(HANDLE *)(iVar4 + 0x264));
+          ReleaseSemaphore(*(HANDLE *)(iVar4 + 0x260),*(int *)(iVar4 + 0x3c) + -1,(LPLONG)0x0);
+        }
+        _ProcessVoiceChains_CGraphManager_LEAPCORE__AAAXI_Z(iVar4,param_2);
+        if ((1 < *(uint *)(iVar4 + 0x3c)) &&
+           (WaitForSingleObject(*(HANDLE *)(iVar4 + 0x264),0xffffffff), *(int *)(iVar4 + 0x268) != 0
+           )) {
+          _MergeBuffers_CBufferManager_LEAPCORE__QAAXXZ(*(undefined4 *)(iVar4 + 0x94));
+        }
+        iVar5 = *(int *)(iVar4 + 0x268);
+      }
+      uVar3 = (ulonglong)*(uint *)(iVar4 + 0x26c);
+      if (-1 < (int)*(uint *)(iVar4 + 0x26c)) {
+        (**(code **)(**(int **)(iVar4 + 0x90) + 4))();
+      }
+    }
+  }
+  uVar2 = TBLr;
+  if (uVar2 - lVar1 < 0x100000000) {
+    _UpdatePerformanceData_CGraphManager_LEAPCORE__AAAXII_Z
+              (iVar4,uVar2 - lVar1 & 0xffffffff,uVar2 & 0xffffffff);
+  }
+  (**(code **)(*piVar6 + 0x14))(piVar6);
+  __restgprlr_27(uVar3);
+  return;
 }
 
 
@@ -754,7 +1447,74 @@ LEAPCORE::CGraphManager::_scalar_deleting_destructor_(CGraphManager *this,uint p
 void _GraphThreadProc_CGraphManager_LEAPCORE__EAAXXZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_25();
+  int iVar1;
+  longlong lVar2;
+  code *pcVar3;
+  int iVar4;
+  int iVar5;
+  int iVar6;
+  ulonglong uVar7;
+  uint *puVar8;
+  ulonglong uVar9;
+  uint uVar10;
+  char in_RESERVE;
+  byte in_cr0;
+  uint local_50 [20];
+  
+  lVar2 = __savegprlr_25();
+  do {
+    puVar8 = (uint *)(lVar2 + 0x274);
+    uVar7 = (ulonglong)*puVar8;
+    if (in_RESERVE != '\0') {
+      uVar10 = storeWordConditionalIndexed(uVar7 + 1,0,lVar2 + 0x274);
+      *puVar8 = uVar10;
+      in_cr0 = 2;
+    }
+  } while (!(bool)(in_cr0 >> 1 & 1));
+  pcVar3 = (code *)_GetOptimalControlFPFunction_OAPIPELINE__YAP6AIIH_ZXZ();
+  (*pcVar3)(0xffffffffffffffff,0);
+  iVar1 = (int)lVar2;
+  uVar10 = *(uint *)(iVar1 + 0x8c);
+  trapDoubleWordImmediate(6,(ulonglong)uVar10,0);
+  uVar9 = ((ulonglong)(uVar10 >> 1) + (ulonglong)*(uint *)(iVar1 + 0x88) * 1000) / (ulonglong)uVar10
+          & 0xffffffff;
+  do {
+    local_50[0] = 0;
+    iVar4 = _GetRequiredProcessingPasses_CSWOutput_LEAPCORE__QBAJPAI_Z
+                      (*(undefined4 *)(iVar1 + 0x9c),local_50);
+    for (uVar10 = 0; (-1 < iVar4 && (uVar10 < local_50[0])); uVar10 = uVar10 + 1) {
+      iVar4 = _ProcessGraph_CGraphManager_LEAPCORE__AAAJI_Z(lVar2,uVar7);
+    }
+    if (*(int *)(iVar1 + 0xa0) != 0) {
+      uVar9 = 0xffffffffffffffff;
+    }
+    iVar6 = iVar4;
+    if (iVar4 < 0) break;
+    iVar5 = _ThreadSleep_CThreadBase__IAAHI_Z(lVar2,uVar9);
+    iVar6 = 0;
+  } while (iVar5 != 0);
+  uVar10 = 1;
+  *(undefined4 *)(iVar1 + 0x27c) = 1;
+  if (1 < *(uint *)(iVar1 + 0x3c)) {
+    ReleaseSemaphore(*(HANDLE *)(iVar1 + 0x260),*(uint *)(iVar1 + 0x3c) - 1,(LPLONG)0x0);
+    if (1 < *(uint *)(iVar1 + 0x3c)) {
+      iVar6 = 4;
+      do {
+        WaitForSingleObject(*(HANDLE *)(iVar6 + *(int *)(iVar1 + 0x34)),0xffffffff);
+        uVar10 = uVar10 + 1;
+        iVar6 = iVar6 + 4;
+      } while (uVar10 < *(uint *)(iVar1 + 0x3c));
+    }
+    CloseHandle(*(HANDLE *)(iVar1 + 0x260));
+    *(undefined4 *)(iVar1 + 0x260) = 0;
+    iVar6 = CloseHandle(*(HANDLE *)(iVar1 + 0x264));
+    *(undefined4 *)(iVar1 + 0x264) = 0;
+  }
+  if (iVar4 < 0) {
+    *(undefined4 *)(iVar1 + 0xa4) = 0;
+    iVar6 = (**(code **)(**(int **)(iVar1 + 0x90) + 8))(*(int **)(iVar1 + 0x90),iVar4);
+  }
+  __restgprlr_25(iVar6);
+  return;
 }
 

@@ -2392,7 +2392,7 @@ LAB_825f03e4:
   825F03EC  7D8803A6             mtspr LR,r12
   825F03F0  4E800020             blr
 
-; 825F03F8  DynEnt_PointTraceToModel  (line unknown)
+; 825F03F8  ?DynEnt_PointTraceToModel@@YAXPBUDynEntityDef@@PBUXModel@@PBUGfxPlacement@@PBUpointtrace_t@@PAUtrace_t@@@Z  (line unknown)
   825F03F8  7D8802A6             mfspr r12,LR
   825F03FC  9181FFF8             stw r12,-0x8(r1)
   825F0400  9421FF30             stwu r1,-0xd0(r1)

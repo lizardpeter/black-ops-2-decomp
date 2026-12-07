@@ -5,8 +5,60 @@
 int printf(char *_Format,...)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29(_Format);
+  undefined8 in_r0;
+  char *_Format_00;
+  int iVar2;
+  int *piVar3;
+  ulonglong uVar1;
+  FILE *pFVar4;
+  uint uVar5;
+  undefined8 in_r4;
+  undefined8 in_r5;
+  undefined8 in_r6;
+  undefined8 in_r7;
+  undefined8 in_r8;
+  undefined8 in_r9;
+  undefined8 in_r10;
+  undefined8 in_stack_00000018;
+  undefined8 in_stack_00000020;
+  undefined8 in_stack_00000028;
+  undefined8 in_stack_00000030;
+  undefined8 in_stack_00000038;
+  undefined8 in_stack_00000040;
+  undefined8 in_stack_00000048;
+  
+  _Format_00 = (char *)__savegprlr_29(_Format);
+  in_stack_00000018 = in_r4;
+  in_stack_00000020 = in_r5;
+  in_stack_00000028 = in_r6;
+  in_stack_00000030 = in_r7;
+  in_stack_00000038 = in_r8;
+  in_stack_00000040 = in_r9;
+  in_stack_00000048 = in_r10;
+  if ((_Format_00 == (char *)0x0) &&
+     (iVar2 = _CrtDbgReportW(2,0xffffffff822615d0,0x36,0,0xffffffff82261390), iVar2 == 1)) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if (_Format_00 != (char *)0x0) {
+    pFVar4 = __iob_func();
+    _lock_file2(1,pFVar4 + 1);
+    pFVar4 = __iob_func();
+    iVar2 = _stbuf(pFVar4 + 1);
+    pFVar4 = __iob_func();
+    uVar5 = _output_l(pFVar4 + 1,_Format_00,(_locale_t)0x0,(va_list)&stack0x00000018);
+    pFVar4 = __iob_func();
+    _ftbuf(iVar2,pFVar4 + 1);
+    FUN_831222bc();
+    uVar1 = (ulonglong)uVar5;
+  }
+  else {
+    piVar3 = _errno();
+    *piVar3 = 0x16;
+    _invalid_parameter(0xffffffff82261390,0xffffffff822615bc,0xffffffff822615d0,0x36,0);
+    uVar1 = 0xffffffffffffffff;
+  }
+  iVar2 = __restgprlr_29(uVar1);
+  return iVar2;
 }
 
 

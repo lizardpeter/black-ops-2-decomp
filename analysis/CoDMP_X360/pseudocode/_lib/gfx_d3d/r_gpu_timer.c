@@ -57,26 +57,76 @@ double _R_GPU_ConvertTimeToMsec__YAMI_Z(uint param_1)
 }
 
 
-// 82CC6858  R_GPU_CalcDerivedTimers  (line unknown)
+// 82CC6858  ?R_GPU_CalcDerivedTimers@@YAXPAUGPUTimerFrame@@@Z  (line unknown)
+// global DAT_853773f0 853773f0 HighGlobal int (4)
+// global DAT_8537c6a4 register:000000f4 HighGlobal int (4)
 
-/* void __cdecl R_GPU_CalcDerivedTimers(struct GPUTimerFrame *) */
-
-void R_GPU_CalcDerivedTimers(GPUTimerFrame *param_1)
+void _R_GPU_CalcDerivedTimers__YAXPAUGPUTimerFrame___Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_24(param_1);
+  int iVar1;
+  int iVar2;
+  uint uVar3;
+  uint uVar4;
+  uint *puVar5;
+  int iVar6;
+  longlong lVar7;
+  
+  iVar2 = __savegprlr_24();
+  iVar1 = DAT_853773f0;
+  uVar3 = 0xffffffff;
+  uVar4 = 0;
+  puVar5 = (uint *)(iVar2 + 0x10);
+  lVar7 = 0x29;
+  do {
+    if (*(char *)((int)puVar5 + 0x11) != '\0') {
+      if (*puVar5 < uVar3) {
+        uVar3 = *puVar5;
+      }
+      if (uVar4 < puVar5[1] + *puVar5) {
+        uVar4 = puVar5[1] + *puVar5;
+      }
+    }
+    puVar5 = puVar5 + 8;
+    lVar7 = lVar7 + -1;
+  } while (lVar7 != 0);
+  DAT_8537c6a4 = uVar4 - uVar3;
+  iVar6 = *(int *)(iVar2 + 0x154) + *(int *)(iVar2 + 0x134) + *(int *)(iVar2 + 0x114) +
+          *(int *)(iVar2 + 0xf4);
+  *(uint *)(iVar2 + 4) = uVar3;
+  *(int *)(iVar2 + 8) = DAT_8537c6a4;
+  *(undefined4 *)(iVar2 + 0x50) = *(undefined4 *)(iVar2 + 0xb0);
+  *(undefined4 *)(iVar2 + 0x170) = *(undefined4 *)(iVar2 + 0x230);
+  *(undefined4 *)(iVar2 + 0x390) = *(undefined4 *)(iVar2 + 0x3b0);
+  *(int *)(iVar2 + 0x54) = *(int *)(iVar2 + 0xb4) + *(int *)(iVar2 + 0xd4) + iVar6;
+  *(int *)(iVar2 + 0x74) = *(int *)(iVar2 + 0xb4) + *(int *)(iVar2 + 0xd4);
+  *(int *)(iVar2 + 0x94) = iVar6;
+  *(int *)(iVar2 + 0x174) =
+       *(int *)(iVar2 + 0x414) + *(int *)(iVar2 + 0x354) + *(int *)(iVar2 + 0x314) +
+       *(int *)(iVar2 + 0x2f4) + *(int *)(iVar2 + 0x2d4) + *(int *)(iVar2 + 0x294) +
+       *(int *)(iVar2 + 0x274) + *(int *)(iVar2 + 0x254) + *(int *)(iVar2 + 0x234) +
+       *(int *)(iVar2 + 0x1d4) + *(int *)(iVar2 + 0x194);
+  *(undefined4 *)(iVar2 + 0x394) = *(undefined4 *)(iVar2 + 0x3b4);
+  if (iVar1 == 1) {
+    *(undefined1 *)(iVar2 + 0x501) = 0;
+    *(undefined1 *)(iVar2 + 0x481) = 0;
+    *(undefined1 *)(iVar2 + 0x4e1) = 0;
+    *(undefined4 *)(iVar2 + 0x510) = *(undefined4 *)(iVar2 + 0x470);
+    *(int *)(iVar2 + 0x514) =
+         *(int *)(iVar2 + 0x4f4) + *(int *)(iVar2 + 0x4d4) + *(int *)(iVar2 + 0x474);
+    *(undefined1 *)(iVar2 + 0x521) = 1;
+  }
+  __restgprlr_24();
+  return;
 }
 
 
-// 82CC69C8  R_GPU_CalcTimers  (line unknown)
+// 82CC69C8  ?R_GPU_CalcTimers@@YAXPAUGPUTimerFrame@@@Z  (line unknown)
 // global DAT_853773ec 853773ec HighGlobal longlong * (4)
 // global DAT_8537deb8 8537deb8 HighGlobal int (4)
 // global usecPerRawTimerTick 843dead0 HighGlobal double (8)
 
-/* void __cdecl R_GPU_CalcTimers(struct GPUTimerFrame *) */
-
-void R_GPU_CalcTimers(GPUTimerFrame *param_1)
+void _R_GPU_CalcTimers__YAXPAUGPUTimerFrame___Z(void)
 
 {
   longlong *plVar1;
@@ -97,7 +147,7 @@ void R_GPU_CalcTimers(GPUTimerFrame *param_1)
   double dVar15;
   int iStack_8c;
   
-  iVar2 = __savegprlr_16(param_1);
+  iVar2 = __savegprlr_16();
   uVar11 = 0xffffffffffffffff;
   uVar9 = 0;
   piVar10 = &DAT_8537c600;
@@ -164,15 +214,55 @@ void R_GPU_CalcTimers(GPUTimerFrame *param_1)
 }
 
 
-// 82CC6B68  R_GPU_FreeInterveningTimeStamps  (line unknown)
+// 82CC6B68  ?R_GPU_FreeInterveningTimeStamps@@YAXHH@Z  (line unknown)
+// global DAT_853773ec 853773ec HighGlobal int (4)
 
-/* void __cdecl R_GPU_FreeInterveningTimeStamps(int,int) */
-
-void R_GPU_FreeInterveningTimeStamps(int param_1,int param_2)
+void _R_GPU_FreeInterveningTimeStamps__YAXHH_Z(undefined8 param_1,int param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_22(param_1,param_2);
+  int iVar1;
+  undefined8 in_r0;
+  uint uVar2;
+  char cVar3;
+  int iVar4;
+  int iVar5;
+  longlong lVar6;
+  int *piVar7;
+  
+  uVar2 = __savegprlr_22();
+  iVar4 = DAT_853773ec;
+  if (param_2 < (int)uVar2) {
+    param_2 = param_2 + 0x40;
+  }
+  while (uVar2 = uVar2 + 1, (int)uVar2 < param_2) {
+    lVar6 = 0x29;
+    piVar7 = (int *)(&DAT_853627d4 +
+                    (uVar2 + (((int)uVar2 >> 6) + (uint)((int)uVar2 < 0 && (uVar2 & 0x3f) != 0) &
+                             0x3ffffff) * -0x40) * 0x530);
+    do {
+      if ((piVar7[1] != 0) &&
+         (cVar3 = Assert_MyHandler(0xffffffff822392b0,0x1ea,0,0xffffffff822392f0,0xffffffff8225c6da)
+         , iVar4 = DAT_853773ec, cVar3 == '\0')) {
+        trapWord(0x1f,in_r0,0x16);
+      }
+      iVar5 = iVar4;
+      iVar1 = *piVar7;
+      if (*piVar7 != 0) {
+        do {
+          iVar4 = iVar1;
+          iVar1 = *(int *)(iVar4 + 0x10);
+          *(int *)(iVar4 + 0x10) = iVar5;
+          iVar5 = iVar4;
+        } while (iVar1 != 0);
+        DAT_853773ec = iVar4;
+        *piVar7 = 0;
+      }
+      lVar6 = lVar6 + -1;
+      piVar7 = piVar7 + 8;
+    } while (lVar6 != 0);
+  }
+  __restgprlr_22();
+  return;
 }
 
 
@@ -199,7 +289,7 @@ void _R_GPU_EndFrameCallback__YAXK_Z(void)
   iVar3 = iVar2;
   do {
     iVar4 = iVar4 + 0x20;
-    *(undefined4 *)(iVar3 + -0x7ac9d83c) = 0;
+    *(undefined4 *)((int)&DAT_853627c4 + iVar3) = 0;
     iVar3 = iVar4 + iVar2;
     lVar5 = lVar5 + -1;
   } while (lVar5 != 0);
@@ -208,12 +298,146 @@ void _R_GPU_EndFrameCallback__YAXK_Z(void)
 
 
 // 82CC6CC0  ?R_GPU_InitTimers@@YAXXZ  (line unknown)
+// global DAT_853773ec register:0000005c HighGlobal undefined * (4)
+// global DAT_8537debc 8537debc HighGlobal char (1)
+// global DAT_853627ac register:0000003c HighGlobal char * (4)
+// global DAT_853627a8 853627a8 HighGlobal char * (4)
+// global DAT_853773b0 register:0000001c HighGlobal Font_s * (4)
+// global DAT_853773b4 unique:0004d300 HighGlobal float (4)
+// global DAT_853773d8 853773d8 HighGlobal undefined4 (4)
+// global DAT_853773b8 unique:0008d200 HighGlobal float (4)
+// global DAT_853773dc 853773dc HighGlobal undefined4 (4)
+// global DAT_853773c4 853773c4 HighGlobal undefined * (4)
+// global DAT_853773e4 853773e4 HighGlobal undefined4 (4)
+// global DAT_853773e0 853773e0 HighGlobal undefined4 (4)
+// global DAT_853773c8 853773c8 HighGlobal undefined4 (4)
+// global DAT_853773cc 853773cc HighGlobal char * (4)
+// global DAT_853773d0 853773d0 HighGlobal undefined * * (4)
+// global DAT_853773d4 853773d4 HighGlobal undefined1 * (4)
+// global DAT_853773e8 853773e8 HighGlobal undefined4 (4)
+// global r_gpuTimers register:0000001c HighGlobal dvar_t * (4)
 
 void _R_GPU_InitTimers__YAXXZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  undefined1 uVar1;
+  char cVar2;
+  undefined *puVar3;
+  char *pcVar4;
+  int iVar5;
+  int iVar6;
+  longlong lVar7;
+  undefined4 *puVar8;
+  undefined4 *puVar9;
+  int iVar10;
+  undefined *puVar11;
+  undefined4 *puVar12;
+  undefined1 *puVar13;
+  char *pcVar14;
+  longlong lVar15;
+  
   __savegprlr_27();
+  _R_Perf_InitTimerFrameHistory__YAXPAUPerfTimerFrameHistory__I_Z(0xffffffff853773f8,0x40);
+  iVar5 = 0;
+  lVar7 = 0x40;
+  puVar8 = &DAT_853627c8;
+  do {
+    *(undefined1 *)(puVar8 + -3) = 0;
+    iVar10 = 0;
+    lVar15 = 0x29;
+    puVar12 = puVar8;
+    do {
+      iVar6 = iVar5 + iVar10;
+      puVar12[-2] = 0;
+      puVar12[-1] = 0;
+      *puVar12 = 0;
+      *(undefined1 *)(puVar12 + 2) = 0;
+      puVar9 = puVar12 + -2;
+      *(undefined1 *)((int)puVar12 + 9) = 0;
+      puVar12[1] = 0;
+      iVar10 = iVar10 + 1;
+      puVar12 = puVar12 + 8;
+      (&DAT_85377408)[iVar6] = puVar9;
+      lVar15 = lVar15 + -1;
+    } while (lVar15 != 0);
+    lVar7 = lVar7 + -1;
+    puVar8 = puVar8 + 0x14c;
+    iVar5 = iVar5 + 0x52;
+  } while (lVar7 != 0);
+  lVar7 = 0x100;
+  puVar3 = &DAT_8537c6a8;
+  puVar11 = (undefined *)0x0;
+  do {
+    DAT_853773ec = puVar3;
+    *(undefined **)(DAT_853773ec + 0x10) = puVar11;
+    lVar7 = lVar7 + -1;
+    puVar3 = DAT_853773ec + 0x18;
+    puVar11 = DAT_853773ec;
+  } while (lVar7 != 0);
+  if (DAT_8537debc == '\0') {
+    puVar13 = (undefined1 *)0x82ec3414;
+    lVar7 = 0x29;
+    do {
+      uVar1 = puVar13[7];
+      puVar13[7] = puVar13[6];
+      puVar13[6] = puVar13[5];
+      puVar13[5] = puVar13[4];
+      puVar13 = puVar13 + 4;
+      *puVar13 = uVar1;
+      lVar7 = lVar7 + -1;
+    } while (lVar7 != 0);
+    DAT_8537debc = '\x01';
+  }
+  DAT_853627ac = (char *)0x0;
+  pcVar4 = (char *)0x0;
+  DAT_853627a8 = (char *)0x0;
+  lVar7 = 0x29;
+  iVar5 = 0;
+  do {
+    pcVar14 = *(char **)((int)&g_gpuTimerNames + iVar5);
+    do {
+      cVar2 = *pcVar14;
+      pcVar14 = pcVar14 + 1;
+    } while (cVar2 != '\0');
+    if ((int)DAT_853627ac < (int)(pcVar14 + (-1 - (int)*(char **)((int)&g_gpuTimerNames + iVar5))))
+    {
+      DAT_853627ac = pcVar14 + (-1 - (int)*(char **)((int)&g_gpuTimerNames + iVar5));
+    }
+    pcVar14 = *(char **)((int)&g_gpuTimerSimpleNames + iVar5);
+    do {
+      cVar2 = *pcVar14;
+      pcVar14 = pcVar14 + 1;
+    } while (cVar2 != '\0');
+    pcVar14 = pcVar14 + (-1 - (int)*(char **)((int)&g_gpuTimerSimpleNames + iVar5));
+    if ((int)pcVar4 < (int)pcVar14) {
+      DAT_853627a8 = pcVar14;
+      pcVar4 = pcVar14;
+    }
+    iVar5 = iVar5 + 4;
+    lVar7 = lVar7 + -1;
+  } while (lVar7 != 0);
+  pcVar4 = (char *)_R_GetFontPathFromName__YAPBDPBD_Z(0xffffffff8202abf0);
+  DAT_853773b0 = R_RegisterFont(pcVar4,3);
+  iVar5 = _R_TextWidth__YAHW4LocalClientNum_t__PBDHPAUFont_s___Z
+                    (0xffffffffffffffff,0xffffffff8217e77c,1,DAT_853773b0);
+  DAT_853773b4 = (float)(longlong)iVar5;
+  iVar5 = _R_TextHeight__YAHPAUFont_s___Z(DAT_853773b0);
+  DAT_853773d8 = 0x41f00000;
+  DAT_853773b8 = (float)(longlong)iVar5;
+  DAT_853773dc = 0x41855555;
+  DAT_853773c4 = _R_GPU_ConvertTimeToMsec__YAMI_Z;
+  DAT_853773e4 = 1;
+  DAT_853773e0 = 0x44200000;
+  DAT_853773c8 = 0x29;
+  DAT_853773cc = DAT_853627ac;
+  DAT_853773d0 = &g_gpuTimerNames;
+  DAT_853773d4 = &DAT_82ec3418;
+  DAT_853773e8 = 0;
+  r_gpuTimers = (dvar_t *)
+                __Dvar_RegisterEnum__YAPBUdvar_t__PBDQAPBDHI0_Z
+                          (0xffffffff8223930c,0xffffffff82ec34bc,0,0,0xffffffff82239318);
+  __restgprlr_27();
+  return;
 }
 
 
@@ -239,15 +463,15 @@ void _R_GPU_BeginFrame__YAXXZ(void)
   }
   else {
     iVar2 = DAT_82ec359c * 0x530;
-    *(int *)(iVar2 + -0x7ac9d850) = DAT_8537dea8;
-    if ((*(char *)(iVar2 + -0x7ac9d844) != '\0') &&
+    *(int *)(&DAT_853627b0 + iVar2) = DAT_8537dea8;
+    if (((&DAT_853627bc)[iVar2] != '\0') &&
        (cVar1 = Assert_MyHandler(0xffffffff822392b0,0x29e,0,0xffffffff82239334,0xffffffff8225c6da),
        cVar1 == '\0')) {
       trapWord(0x1f,in_r0,0x16);
     }
     DAT_8537dea8 = DAT_8537dea8 + 1;
-    *(undefined1 *)(iVar2 + -0x7ac9d844) = 1;
-    puVar3 = (undefined4 *)(iVar2 + -0x7ac9d844);
+    (&DAT_853627bc)[iVar2] = 1;
+    puVar3 = (undefined4 *)(&DAT_853627bc + iVar2);
     lVar4 = 0x29;
     do {
       *(undefined1 *)((int)puVar3 + 0x15) = 0;
@@ -266,50 +490,202 @@ void _R_GPU_BeginFrame__YAXXZ(void)
 
 
 // 82CC7078  ?R_GPU_EndFrame@@YAXXZ  (line unknown)
+// global DAT_853773f0 853773f0 HighGlobal int (4)
+// global DAT_8537deb4 8537deb4 HighGlobal int (4)
+// global DAT_82ec359c 82ec359c HighGlobal int (4)
+// global DAT_85097190 85097190 HighGlobal undefined4 (4)
 
 void _R_GPU_EndFrame__YAXXZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  undefined8 in_r0;
+  char cVar1;
+  int iVar2;
+  uint uVar3;
+  
   __savegprlr_28();
+  if (DAT_853773f0 != 0) {
+    if ((DAT_8537deb4 != 0) &&
+       (cVar1 = Assert_MyHandler(0xffffffff822392b0,0x2ba,0,0xffffffff82239368,0xffffffff8225c6da),
+       cVar1 == '\0')) {
+      trapWord(0x1f,in_r0,0x16);
+    }
+    iVar2 = DAT_82ec359c * 0x530;
+    if (((&DAT_853627bc)[iVar2] == '\0') &&
+       (cVar1 = Assert_MyHandler(0xffffffff822392b0,700,0,0xffffffff82239350,0xffffffff8225c6da),
+       cVar1 == '\0')) {
+      trapWord(0x1f,in_r0,0x16);
+    }
+    uVar3 = DAT_82ec359c + 1;
+    (&DAT_853627bc)[iVar2] = 0;
+    DAT_82ec359c = uVar3 + (((int)uVar3 >> 6) + (uint)((int)uVar3 < 0 && (uVar3 & 0x3f) != 0)) *
+                           -0x40;
+    D3DDevice_InsertCallback(DAT_85097190,0,0xffffffff82cc6c60,0);
+  }
+  __restgprlr_28();
+  return;
 }
 
 
 // 82CC7180  ?R_GPU_BeginTimer@@YAXW4GPUTimerId@@@Z  (line unknown)
+// global DAT_853773f0 853773f0 HighGlobal int (4)
+// global DAT_82ec359c 82ec359c HighGlobal int (4)
+// global DAT_8537deb4 8537deb4 HighGlobal undefined * (4)
+// global DAT_853773ec 853773ec HighGlobal int (4)
+// global DAT_85097190 85097190 HighGlobal undefined4 (4)
 
 void _R_GPU_BeginTimer__YAXW4GPUTimerId___Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_26();
+  undefined8 in_r0;
+  uint uVar1;
+  char cVar2;
+  int iVar3;
+  int iVar4;
+  undefined *puVar5;
+  
+  uVar1 = __savegprlr_26();
+  if (DAT_853773f0 != 0) {
+    iVar3 = DAT_82ec359c * 0x530;
+    if (((&DAT_853627bc)[iVar3] == '\0') &&
+       (cVar2 = Assert_MyHandler(0xffffffff822392b0,0x2d5,0,0xffffffff82239350,0xffffffff8225c6da),
+       cVar2 == '\0')) {
+      trapWord(0x1f,in_r0,0x16);
+    }
+    if ((((int)uVar1 < 0) || (0x28 < uVar1)) &&
+       (cVar2 = Assert_MyHandler(0xffffffff822392b0,0x2d6,0,0xffffffff82239398,0xffffffff8225c6da),
+       cVar2 == '\0')) {
+      trapWord(0x1f,in_r0,0x16);
+    }
+    iVar3 = uVar1 * 0x20 + iVar3;
+    puVar5 = &DAT_853627b0 + iVar3 + 0x10;
+    if (DAT_8537deb4 != (undefined *)0x0) {
+      if ((DAT_8537deb4 == puVar5) &&
+         (cVar2 = Assert_MyHandler(0xffffffff822392b0,0x2db,0,0xffffffff8223937c,0xffffffff8225c6da)
+         , cVar2 == '\0')) {
+        trapWord(0x1f,in_r0,0x16);
+      }
+      DAT_8537deb4[0x10] = 1;
+    }
+    *(undefined **)(&DAT_853627b0 + iVar3 + 0x18) = DAT_8537deb4;
+    iVar4 = DAT_853773ec;
+    (&DAT_853627b0)[iVar3 + 0x20] = 0;
+    (&DAT_853627b0)[iVar3 + 0x21] = 1;
+    (&DAT_853627b0)[iVar3 + 0x23] = 0;
+    DAT_8537deb4 = puVar5;
+    if ((iVar4 == 0) &&
+       (cVar2 = Assert_MyHandler(0xffffffff822392b0,0xf6,0,0xffffffff822392d8,0xffffffff8225c6da),
+       iVar4 = DAT_853773ec, cVar2 == '\0')) {
+      trapWord(0x1f,in_r0,0x16);
+    }
+    DAT_853773ec = *(int *)(iVar4 + 0x10);
+    *(undefined4 *)(iVar4 + 0x10) = 0;
+    *(undefined4 *)(iVar4 + 0x10) = *(undefined4 *)(&DAT_853627b0 + iVar3 + 0x24);
+    *(int *)(&DAT_853627b0 + iVar3 + 0x24) = iVar4;
+    *(int *)(&DAT_853627b0 + iVar3 + 0x28) = iVar4;
+    D3DDevice_InsertCallback(DAT_85097190,0,0xffffffff82cc67c0,iVar4);
+  }
+  __restgprlr_26();
+  return;
 }
 
 
 // 82CC7338  ?R_GPU_EndTimer@@YAXXZ  (line unknown)
+// global DAT_853773f0 853773f0 HighGlobal int (4)
+// global DAT_8537deb4 8537deb4 HighGlobal int (4)
+// global DAT_85097190 85097190 HighGlobal undefined4 (4)
 
 void _R_GPU_EndTimer__YAXXZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  undefined4 uVar1;
+  undefined8 in_r0;
+  char cVar2;
+  
   __savegprlr_29();
+  if (DAT_853773f0 != 0) {
+    if ((DAT_8537deb4 == 0) &&
+       (cVar2 = Assert_MyHandler(0xffffffff822392b0,0x2ff,0,0xffffffff82239428,0xffffffff8225c6da),
+       cVar2 == '\0')) {
+      trapWord(0x1f,in_r0,0x16);
+    }
+    if ((*(int *)(DAT_8537deb4 + 0x18) != *(int *)(DAT_8537deb4 + 0x14)) &&
+       (cVar2 = Assert_MyHandler(0xffffffff822392b0,0x300,0,0xffffffff822393e0,0xffffffff8225c6da),
+       cVar2 == '\0')) {
+      trapWord(0x1f,in_r0,0x16);
+    }
+    uVar1 = *(undefined4 *)(DAT_8537deb4 + 0x18);
+    *(undefined4 *)(DAT_8537deb4 + 0x18) = 0;
+    D3DDevice_InsertCallback(DAT_85097190,0,0xffffffff82cc67f8,uVar1);
+    DAT_8537deb4 = *(int *)(DAT_8537deb4 + 8);
+  }
+  __restgprlr_29();
+  return;
 }
 
 
 // 82CC7420  ?R_GPU_DrawTimers@@YAXXZ  (line unknown)
+// global DAT_853773f0 853773f0 HighGlobal int (4)
+// global DAT_8537deb0 8537deb0 HighGlobal int (4)
+// global DAT_8537deac 8537deac HighGlobal int (4)
+// global DAT_853773f8 853773f8 HighGlobal int (4)
+// global DAT_853773bc unique:0005c200 HighGlobal PerfTimerDisplayMode * (4)
+// global DAT_853773c0 unique:0005c200 HighGlobal PerfTimerDisplayType * (4)
+// global DAT_853773cc 853773cc HighGlobal undefined4 (4)
+// global DAT_853627a8 853627a8 HighGlobal undefined4 (4)
+// global DAT_853773d0 register:0000005c HighGlobal undefined * * (4)
+// global DAT_853627ac 853627ac HighGlobal undefined4 (4)
 
 void _R_GPU_DrawTimers__YAXXZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  bool bVar1;
+  undefined4 uVar2;
+  int iVar3;
+  int iVar4;
+  int iVar5;
+  
   __savegprlr_29();
+  if (DAT_853773f0 != 0) {
+    PIXBeginNamedEvent_Copy_NoVarArgs(0xffffffffffffffff,0xffffffff8223943c);
+    _PROFC_BeginEntry__YAXXZ();
+    iVar4 = DAT_8537deb0;
+    _R_GPU_FreeInterveningTimeStamps__YAXHH_Z(DAT_8537deac,DAT_8537deb0);
+    DAT_8537deac = iVar4;
+    iVar5 = iVar4 * 0x530;
+    _R_GPU_CalcTimers__YAXPAUGPUTimerFrame___Z(&DAT_853627b0 + iVar5);
+    _R_GPU_CalcDerivedTimers__YAXPAUGPUTimerFrame___Z(&DAT_853627b0 + iVar5);
+    iVar3 = DAT_853773f0;
+    DAT_853773f8 = iVar4;
+    uVar2 = *(undefined4 *)(&DAT_853627b8 + iVar5);
+    bVar1 = DAT_853773f0 != 0xd;
+    *(undefined4 *)(&DAT_85377400 + iVar4 * 0x148) = *(undefined4 *)(&DAT_853627b4 + iVar5);
+    DAT_853773bc = (&s_gpuPerfMode)[iVar3];
+    DAT_853773c0 = (&s_gpuPerfType)[iVar3];
+    *(undefined4 *)(&DAT_85377404 + DAT_853773f8 * 0x148) = uVar2;
+    if (bVar1) {
+      if (iVar3 == 1) {
+        DAT_853773cc = DAT_853627a8;
+        DAT_853773d0 = &g_gpuTimerSimpleNames;
+      }
+      else {
+        DAT_853773cc = DAT_853627ac;
+        DAT_853773d0 = &g_gpuTimerNames;
+      }
+      _R_Perf_DrawTimers__YAXPAUPerfTimerFrameHistory__PAUPerfTimerStyle___Z
+                (0xffffffff853773f8,0xffffffff853773b0);
+    }
+    _PROFC_EndEntry__YAXXZ();
+    PIXEndNamedEvent();
+  }
+  __restgprlr_29();
+  return;
 }
 
 
-// 82CC7540  R_GPU_GetTimerAverage  (line unknown)
+// 82CC7540  ?R_GPU_GetTimerAverage@@YAMW4GPUTimerId@@@Z  (line unknown)
 
-/* float __cdecl R_GPU_GetTimerAverage(enum GPUTimerId) */
-
-float R_GPU_GetTimerAverage(GPUTimerId param_1)
+double _R_GPU_GetTimerAverage__YAMW4GPUTimerId___Z(undefined8 param_1)
 
 {
   float local_10;
@@ -317,6 +693,6 @@ float R_GPU_GetTimerAverage(GPUTimerId param_1)
   
   _R_Perf_GetTimerAverageAndMaxMs__YAXPAUPerfTimerFrameHistory__PAUPerfTimerStyle__IPAM2_Z
             (0xffffffff853773f8,0xffffffff853773b0,param_1,&local_10,auStack_c);
-  return local_10;
+  return (double)local_10;
 }
 

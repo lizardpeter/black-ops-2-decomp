@@ -14,6 +14,27 @@
   83151BD4  7D8803A6             mtspr LR,r12
   83151BD8  4E800020             blr
 
+; 83152988  FUN_83152988  (line unknown)
+  83152988  FBE1FFF8             std r31,-0x8(r1)
+  8315298C  3BECAF20             subi r31,r12,0x50e0
+  83152990  815F50F4             lwz r10,0x50f4(r31)
+  83152994  2F0A0002             cmpwi cr6,r10,0x2
+  83152998  409A002C             bne cr6,0x831529c4
+  8315299C  3D20834F             lis r9,-0x7cb1
+  831529A0  39090B9C             addi r8,r9,0xb9c
+LAB_831529a4:
+  831529A4  7CC000A6             mfmsr r6
+  831529A8  7DA10164             mtmsrd r13,1
+  831529AC  7CE04028             lwarx r7,0,r8
+  831529B0  38E7FFFF             subi r7,r7,0x1
+  831529B4  7CE0412D             stwcx. r7,0,r8
+  831529B8  7CC10164             mtmsrd r6,1
+  831529BC  4082FFE8             bne 0x831529a4
+  831529C0  7CE83B78             or r8,r7,r7
+LAB_831529c4:
+  831529C4  EBE1FFF8             ld r31,-0x8(r1)
+  831529C8  4E800020             blr
+
 ; 831529CC  FUN_831529cc  (line unknown)
   831529CC  7D8802A6             mfspr r12,LR
   831529D0  9181FFF8             stw r12,-0x8(r1)
@@ -24,6 +45,31 @@
   831529E4  8181FFF8             lwz r12,-0x8(r1)
   831529E8  7D8803A6             mtspr LR,r12
   831529EC  4E800020             blr
+
+; 83153534  FUN_83153534  (line unknown)
+  83153534  FBE1FFF8             std r31,-0x8(r1)
+  83153538  3FE0FFFF             lis r31,-0x1
+  8315353C  63FF6F10             ori r31,r31,0x6f10
+  83153540  7FECFA14             add r31,r12,r31
+  83153544  3D400000             lis r10,0x0
+  83153548  614A9104             ori r10,r10,0x9104
+  8315354C  7D5F502E             lwzx r10,r31,r10
+  83153550  2F0A0002             cmpwi cr6,r10,0x2
+  83153554  409A002C             bne cr6,0x83153580
+  83153558  3D20834F             lis r9,-0x7cb1
+  8315355C  39090B9C             addi r8,r9,0xb9c
+LAB_83153560:
+  83153560  7CC000A6             mfmsr r6
+  83153564  7DA10164             mtmsrd r13,1
+  83153568  7CE04028             lwarx r7,0,r8
+  8315356C  38E7FFFF             subi r7,r7,0x1
+  83153570  7CE0412D             stwcx. r7,0,r8
+  83153574  7CC10164             mtmsrd r6,1
+  83153578  4082FFE8             bne 0x83153560
+  8315357C  7CE83B78             or r8,r7,r7
+LAB_83153580:
+  83153580  EBE1FFF8             ld r31,-0x8(r1)
+  83153584  4E800020             blr
 
 ; 83153588  FUN_83153588  (line unknown)
   83153588  7D8802A6             mfspr r12,LR

@@ -102,64 +102,61 @@ int _UI_GetMapCount__YAHXZ(void)
 }
 
 
-// 828E2CF8  UI_FeederItemText_Maps  (line unknown)
-// global DAT_847af848 847af848 HighGlobal Material * (4)
+// 828E2CF8  ?UI_FeederItemText_Maps@@YAPBDW4ControllerIndex_t@@PAUitemDef_s@@HHPAPAUMaterial@@@Z  (line unknown)
+// global DAT_847af848 847af848 HighGlobal undefined4 (4)
 // global DAT_847b8e64 847b8e64 HighGlobal int (4)
 
-/* char const * __cdecl UI_FeederItemText_Maps(enum ControllerIndex_t,struct itemDef_s
-   *,int,int,struct Material * *) */
-
-char * UI_FeederItemText_Maps
-                 (ControllerIndex_t param_1,itemDef_s *param_2,int param_3,int param_4,
-                 Material **param_5)
+undefined8
+_UI_FeederItemText_Maps__YAPBDW4ControllerIndex_t__PAUitemDef_s__HHPAPAUMaterial___Z
+          (undefined4 param_1,undefined4 param_2,int param_3,uint param_4,undefined4 *param_5)
 
 {
-  int iVar1;
   int iVar2;
-  uint uVar3;
-  char *pcVar4;
+  int iVar3;
+  uint uVar4;
   char cVar5;
-  ControllerIndex_t CStack00000014;
-  itemDef_s *piStack0000001c;
+  undefined8 uVar1;
+  undefined4 uStack00000014;
+  undefined4 uStack0000001c;
   int iStack00000024;
   uint uStack0000002c;
-  Material **ppMStack00000034;
+  undefined4 *puStack00000034;
   
-  CStack00000014 = param_1;
-  piStack0000001c = param_2;
+  uStack00000014 = param_1;
+  uStack0000001c = param_2;
   iStack00000024 = param_3;
   uStack0000002c = param_4;
-  ppMStack00000034 = param_5;
-  iVar1 = _Com_ControllerIndex_GetUIContextIndex__YA_AW4UIContextIndex_t__W4ControllerIndex_t___Z
+  puStack00000034 = param_5;
+  iVar2 = _Com_ControllerIndex_GetUIContextIndex__YA_AW4UIContextIndex_t__W4ControllerIndex_t___Z
                     (param_1);
-  iVar2 = _Item_GetListBoxDef__YAPAUlistBoxDef_s__PAUitemDef_s___Z(piStack0000001c);
+  iVar3 = _Item_GetListBoxDef__YAPAUlistBoxDef_s__PAUitemDef_s___Z(uStack0000001c);
   if (uStack0000002c == 0) {
-    *ppMStack00000034 = DAT_847af848;
-    pcVar4 = "";
+    *puStack00000034 = DAT_847af848;
+    uVar1 = 0xffffffff8200143a;
   }
   else if (uStack0000002c == 1) {
-    uVar3 = _UI_GetMapIdForNum__YAHH_Z(iStack00000024);
+    uVar4 = _UI_GetMapIdForNum__YAHH_Z(iStack00000024);
     if ((iStack00000024 < 0) || (DAT_847b8e64 <= iStack00000024)) {
-      pcVar4 = "";
+      uVar1 = 0xffffffff8200143a;
     }
     else {
-      _va__YAPADPBDZZ(0xffffffff820ca658,(ulonglong)uVar3 * 0x70 + -0x7b847194);
-      pcVar4 = (char *)_UI_SafeTranslateString__YAPBDPBD_Z();
+      _va__YAPADPBDZZ(0xffffffff820ca658,(ulonglong)uVar4 * 0x70 + -0x7b847194);
+      uVar1 = _UI_SafeTranslateString__YAPBDPBD_Z();
     }
   }
   else if (uStack0000002c < 3) {
-    if (*(int *)(iVar2 + iVar1 * 4) == iStack00000024) {
-      cVar5 = _Window_HasFocus__YA_NW4UIContextIndex_t__PBUwindowDef_t___Z(iVar1,piStack0000001c);
+    if (*(int *)(iVar3 + iVar2 * 4) == iStack00000024) {
+      cVar5 = _Window_HasFocus__YA_NW4UIContextIndex_t__PBUwindowDef_t___Z(iVar2,uStack0000001c);
       if (cVar5 != '\0') {
-        _UI_FeederSetConfirmButtonMaterialHandle__YAXPAPAUMaterial___Z(ppMStack00000034);
+        _UI_FeederSetConfirmButtonMaterialHandle__YAXPAPAUMaterial___Z(puStack00000034);
       }
     }
-    pcVar4 = "";
+    uVar1 = 0xffffffff8200143a;
   }
   else {
-    pcVar4 = "";
+    uVar1 = 0xffffffff8200143a;
   }
-  return pcVar4;
+  return uVar1;
 }
 
 

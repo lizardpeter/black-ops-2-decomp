@@ -215,6 +215,18 @@ void FUN_8312d9bc(void)
 }
 
 
+// 8312FD4C  FUN_8312fd4c  (line unknown)
+
+void FUN_8312fd4c(void)
+
+{
+  int in_r12;
+  
+  _unlock_file(*(FILE **)(in_r12 + 0x14));
+  return;
+}
+
+
 // 8312FE9C  FUN_8312fe9c  (line unknown)
 
 void FUN_8312fe9c(void)

@@ -2,10 +2,38 @@
 
 // 82B7C650  ?copy_data_to_output@XCOMPRESS@@YAXPAUt_decoder_context@1@JPBE@Z  (line unknown)
 
-void _copy_data_to_output_XCOMPRESS__YAXPAUt_decoder_context_1_JPBE_Z(void)
+void _copy_data_to_output_XCOMPRESS__YAXPAUt_decoder_context_1_JPBE_Z
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  bool bVar1;
+  int iVar2;
+  int iVar3;
+  
+  iVar2 = __savegprlr_28();
+  iVar3 = *(int *)(iVar2 + 0x2b0c);
+  if (iVar3 == 0) goto LAB_82b7c6ec;
+  if ((*(int *)(iVar2 + 0x2ebc) == 0) || (bVar1 = true, 0x7fff < *(uint *)(iVar2 + 0x2ec4))) {
+    bVar1 = false;
+  }
+  if (*(char *)(iVar2 + 0x2fe4) == '\0') {
+LAB_82b7c6b0:
+    XMemCpy(iVar3);
+  }
+  else {
+    if (bVar1) {
+      iVar3 = *(int *)(iVar2 + 0x2fe8);
+      goto LAB_82b7c6b0;
+    }
+    XMemCpyStreaming_WriteCombined(iVar3,param_3,param_2);
+  }
+  if ((bVar1) &&
+     (_decoder_translate_e8_XCOMPRESS__YAXPAUt_decoder_context_1_PAEJ_Z(iVar2,iVar3,param_2),
+     *(char *)(iVar2 + 0x2fe4) != '\0')) {
+    XMemCpyStreaming_WriteCombined(*(undefined4 *)(iVar2 + 0x2b0c),iVar3,param_2);
+  }
+LAB_82b7c6ec:
+  __restgprlr_28();
+  return;
 }
 

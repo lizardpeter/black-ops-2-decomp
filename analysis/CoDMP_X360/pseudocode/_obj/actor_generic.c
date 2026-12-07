@@ -11,21 +11,75 @@ void _Actor_Generic_Finish__YIXPAUactor_t__W4ai_state_t___Z(void)
 
 // 82807208  ?Actor_Generic_Suspend@@YIXPAUactor_t@@W4ai_state_t@@@Z  (line unknown)
 
-void _Actor_Generic_Suspend__YIXPAUactor_t__W4ai_state_t___Z(void)
+void _Actor_Generic_Suspend__YIXPAUactor_t__W4ai_state_t___Z(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  int iVar1;
+  undefined8 in_r0;
+  int iVar2;
+  char cVar3;
+  
+  iVar2 = __savegprlr_27();
+  PIXBeginNamedEvent_Copy_NoVarArgs(0xffffffffffffffff,0xffffffff82118288);
+  _PROFC_BeginEntry__YAXXZ();
+  if ((5 < *(uint *)(iVar2 + 0x40)) &&
+     (cVar3 = Assert_MyHandler(0xffffffff82118260,0x1e,0,0xffffffff821143c8,0xffffffff82114490,
+                               *(uint *)(iVar2 + 0x40),6), cVar3 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  iVar1 = *(int *)((*(int *)(iVar2 + 0x40) + 4) * 4 + iVar2);
+  if (((iVar1 < 1) || (0xb < iVar1)) &&
+     (cVar3 = Assert_MyHandler(0xffffffff82118260,0x1f,0,0xffffffff821181e8,0xffffffff82114394),
+     cVar3 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if ((*(int *)((&AIFuncTable)[*(int *)(iVar2 + 0xc)] +
+               *(int *)((*(int *)(iVar2 + 0x40) + 4) * 4 + iVar2) * 0x20 + 4) == 0) &&
+     (cVar3 = Assert_MyHandler(0xffffffff82118260,0x20,0,0xffffffff82118190,0xffffffff82114394),
+     cVar3 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  (**(code **)((&AIFuncTable)[*(int *)(iVar2 + 0xc)] +
+              *(int *)((*(int *)(iVar2 + 0x40) + 4) * 4 + iVar2) * 0x20 + 4))(iVar2,param_2);
+  _PROFC_EndEntry__YAXXZ();
+  PIXEndNamedEvent();
+  __restgprlr_27();
+  return;
 }
 
 
 // 82807378  ?Actor_Generic_Resume@@YI_NPAUactor_t@@W4ai_state_t@@@Z  (line unknown)
 
-void _Actor_Generic_Resume__YI_NPAUactor_t__W4ai_state_t___Z(void)
+void _Actor_Generic_Resume__YI_NPAUactor_t__W4ai_state_t___Z(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  int iVar1;
+  undefined8 in_r0;
+  int iVar2;
+  char cVar3;
+  
+  iVar2 = __savegprlr_27();
+  if ((4 < *(uint *)(iVar2 + 0x40)) &&
+     (cVar3 = Assert_MyHandler(0xffffffff82118260,0x2f,0,0xffffffff821182f0,0xffffffff821183b8,
+                               *(uint *)(iVar2 + 0x40),5), cVar3 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  iVar1 = *(int *)((*(int *)(iVar2 + 0x40) + 4) * 4 + iVar2);
+  if (((iVar1 < 1) || (0xb < iVar1)) &&
+     (cVar3 = Assert_MyHandler(0xffffffff82118260,0x30,0,0xffffffff821181e8,0xffffffff82114394),
+     cVar3 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if ((*(int *)((&AIFuncTable)[*(int *)(iVar2 + 0xc)] +
+               *(int *)((*(int *)(iVar2 + 0x40) + 4) * 4 + iVar2) * 0x20) == 0) &&
+     (cVar3 = Assert_MyHandler(0xffffffff82118260,0x31,0,0xffffffff82118298,0xffffffff82114394),
+     cVar3 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  (**(code **)((&AIFuncTable)[*(int *)(iVar2 + 0xc)] +
+              *(int *)((*(int *)(iVar2 + 0x40) + 4) * 4 + iVar2) * 0x20))(iVar2,param_2);
+  __restgprlr_27();
+  return;
 }
 
 

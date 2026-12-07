@@ -3,6 +3,38 @@
 ; 82AD5148  ?REGRESSION_CreateFeatureVector@Gesture@@YAHIPAPAUtagClassificationFeatureVector@1@@Z  (line unknown)
   82AD5148  7D8802A6             mfspr r12,LR
   82AD514C  4822B8ED             bl 0x82d00a38
+  82AD5150  9421FF80             stwu r1,-0x80(r1)
+  82AD5154  7C7D1B78             or r29,r3,r3
+  82AD5158  7C9C2378             or r28,r4,r4
+  82AD515C  2B040000             cmplwi cr6,r4,0x0
+  82AD5160  419A0058             beq cr6,0x82ad51b8
+  82AD5164  2B030000             cmplwi cr6,r3,0x0
+  82AD5168  419A0050             beq cr6,0x82ad51b8
+  82AD516C  39630002             addi r11,r3,0x2
+  82AD5170  3C80209C             lis r4,0x209c
+  82AD5174  557E103A             rlwinm r30,r11,0x2,0x0,0x1d
+  82AD5178  7FC3F378             or r3,r30,r30
+  82AD517C  4BC018D5             bl 0x826d6a50
+  82AD5180  7C7F1B79             or. r31,r3,r3
+  82AD5184  4082000C             bne 0x82ad5190
+  82AD5188  38600003             li r3,0x3
+  82AD518C  48000030             b 0x82ad51bc
+LAB_82ad5190:
+  82AD5190  7FC5F378             or r5,r30,r30
+  82AD5194  38800000             li r4,0x0
+  82AD5198  7FE3FB78             or r3,r31,r31
+  82AD519C  4822C3E5             bl 0x82d01580
+  82AD51A0  397F0008             addi r11,r31,0x8
+  82AD51A4  93BF0000             stw r29,0x0(r31)
+  82AD51A8  38600000             li r3,0x0
+  82AD51AC  917F0004             stw r11,0x4(r31)
+  82AD51B0  93FC0000             stw r31,0x0(r28)
+  82AD51B4  48000008             b 0x82ad51bc
+LAB_82ad51b8:
+  82AD51B8  38600002             li r3,0x2
+LAB_82ad51bc:
+  82AD51BC  38210080             addi r1,r1,0x80
+  82AD51C0  4822B8C8             b 0x82d00a88
 
 ; 82AD51C8  ?REGRESSION_DestroyFeatureVector@Gesture@@YAHPAPAUtagClassificationFeatureVector@1@@Z  (line unknown)
   82AD51C8  7D8802A6             mfspr r12,LR

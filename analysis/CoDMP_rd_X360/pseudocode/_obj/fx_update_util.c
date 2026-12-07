@@ -825,31 +825,122 @@ _FX_CullSphere__YA_NPBUFxCamera__IABTvec3_t__M_Z
 
 
 // 8263DDD0  ?FX_CullBox@@YA_NPBUFxCamera@@IABTvec3_t@@1@Z  (line unknown)
+// global uRam8484a1bc 8484a1bc HighGlobal uint (4)
+// global uRam8484a1b8 8484a1b8 HighGlobal uint (4)
+// global uRam8484a1b4 8484a1b4 HighGlobal uint (4)
+// global _g_keepXYZ 8484a1b0 HighGlobal uint (4)
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Removing unreachable block (ram,0x8263e2d4) */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* WARNING: Restarted to delay deadcode elimination for space: stack */
 
-void _FX_CullBox__YA_NPBUFxCamera__IABTvec3_t__1_Z
-               (undefined4 param_1,undefined4 param_2,int param_3,undefined4 param_4)
+undefined8
+_FX_CullBox__YA_NPBUFxCamera__IABTvec3_t__1_Z(int param_1,uint param_2,int param_3,uint param_4)
 
 {
-  undefined1 in_vs32 [16];
-  undefined1 in_vs40 [16];
-  undefined4 uStack00000014;
-  undefined4 uStack0000001c;
+  undefined1 (*pauVar1) [16];
+  undefined1 auVar2 [16];
+  undefined1 auVar3 [16];
+  undefined1 auVar4 [16];
+  undefined1 auVar5 [16];
+  undefined1 auVar6 [16];
+  undefined8 in_r0;
+  char cVar7;
+  undefined1 auVar8 [16];
+  undefined1 auVar9 [16];
+  uint uVar10;
+  uint uVar11;
+  uint uVar12;
+  uint uVar13;
+  int iStack00000014;
+  uint uStack0000001c;
   int iStack00000024;
-  undefined4 uStack0000002c;
+  uint uStack0000002c;
+  uint local_3a0;
+  undefined4 local_340;
+  undefined4 uStack_33c;
+  undefined4 uStack_338;
+  undefined4 uStack_334;
+  uint local_260;
+  uint uStack_25c;
+  uint uStack_258;
+  uint uStack_254;
+  uint local_250;
+  uint uStack_24c;
+  uint uStack_248;
+  uint uStack_244;
+  float local_90;
+  undefined1 local_20 [16];
   
+  iStack00000014 = param_1;
+  uStack0000001c = param_2;
+  iStack00000024 = param_3;
+  uStack0000002c = param_4;
   if (param_3 == 0) {
-    uStack00000014 = param_1;
-    uStack0000001c = param_2;
-    iStack00000024 = param_3;
-    uStack0000002c = param_4;
-                    /* WARNING: Subroutine does not return */
     _XMAssert__YAXPBD0I_Z(0xffffffff8200d9d8,0xffffffff8200d9e0,0x10f5);
   }
-  altv300_21(in_vs32,in_vs40);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  if (uStack0000002c == 0) {
+    _XMAssert__YAXPBD0I_Z(0xffffffff8200d9d8,0xffffffff8200d9e0,0x10f5);
+  }
+  auVar9._0_8_ = 0;
+  auVar9._8_8_ = (ulonglong)uStack0000002c & 0xf;
+  auVar9 = *(undefined1 (*) [16])(uStack0000002c & 0xfffffff0) << auVar9 * (undefined1  [16])0x8;
+  local_260 = auVar9._0_4_;
+  uStack_25c = auVar9._4_4_;
+  uStack_258 = auVar9._8_4_;
+  uStack_254 = auVar9._12_4_;
+  auVar8._0_8_ = 0;
+  auVar8._8_8_ = (ulonglong)uStack0000002c + 0x10 & 0xf;
+  auVar9 = *(undefined1 (*) [16])((uint)((ulonglong)uStack0000002c + 0x10) & 0xfffffff0) >>
+           ((undefined1  [16])0x10 - auVar8) * (undefined1  [16])0x8;
+  local_250 = auVar9._0_4_;
+  uStack_24c = auVar9._4_4_;
+  uStack_248 = auVar9._8_4_;
+  uStack_244 = auVar9._12_4_;
+  uVar13 = (uStack_254 | uStack_244) & uRam8484a1bc;
+  uVar12 = (uStack_258 | uStack_248) & uRam8484a1b8;
+  uVar11 = (uStack_25c | uStack_24c) & uRam8484a1b4;
+  uVar10 = (local_260 | local_250) & _g_keepXYZ;
+  auVar3._0_12_ = ZEXT812(0) << 0x20;
+  auVar3._12_4_ = 0x3f800000;
+  auVar2._0_4_ = local_340;
+  auVar2._4_4_ = uStack_33c;
+  auVar2._8_4_ = uStack_338;
+  auVar2._12_4_ = uStack_334;
+  auVar9 = vectorSubtractFloatingPoint(auVar2,auVar3);
+  auVar5._0_12_ = ZEXT812(0) << 0x20;
+  auVar5._12_4_ = 0x3f800000;
+  auVar4._0_4_ = uVar10;
+  auVar4._4_4_ = uVar11;
+  auVar4._8_4_ = uVar12;
+  auVar4._12_4_ = uVar13;
+  vectorSubtractFloatingPoint(auVar4,auVar5);
+  if (((iStack00000014 + 0x10U & 0xf) != 0) &&
+     (cVar7 = Assert_MyHandler(0xffffffff82060ff0,0x1ff,0,0xffffffff820613f8,0xffffffff8200143a),
+     cVar7 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  local_3a0 = 0;
+  while( true ) {
+    if (uStack0000001c <= local_3a0) {
+      return 0;
+    }
+    pauVar1 = (undefined1 (*) [16])(iStack00000014 + 0x10 + local_3a0 * 0x10 & 0xfffffff0);
+    auVar8 = vectorCompareGreaterThanFloatingPoint(*pauVar1,ZEXT816(0) << 0x40);
+    auVar6._0_4_ = uVar10;
+    auVar6._4_4_ = uVar11;
+    auVar6._8_4_ = uVar12;
+    auVar6._12_4_ = uVar13;
+    auVar8 = vectorConditionalSelect(auVar9,auVar6,auVar8);
+    vectorDotProduct4FloatingPoint(*pauVar1,auVar8);
+    if (&stack0x00000000 == (undefined1 *)0xa0) {
+      _XMAssert__YAXPBD0I_Z(0xffffffff82010de0,0xffffffff8200d9e0,0x1972);
+    }
+    local_90 = (float)(SUB164(local_20 >> ZEXT116(0x60),8) | SUB164(local_20 >> ZEXT116(0x60),0));
+    if (local_90 < 0.0) break;
+    local_3a0 = local_3a0 + 1;
+  }
+  return 1;
 }
 
 

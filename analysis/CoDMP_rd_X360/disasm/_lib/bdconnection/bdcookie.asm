@@ -274,7 +274,7 @@ LAB_833eab70:
   833EAB7C  7D8803A6             mtspr LR,r12
   833EAB80  4E800020             blr
 
-; 833EAB88  deserialize  (line unknown)
+; 833EAB88  ?deserialize@bdCookie@@QAA_NQBEIAAI@Z  (line unknown)
   833EAB88  7D8802A6             mfspr r12,LR
   833EAB8C  9181FFF8             stw r12,-0x8(r1)
   833EAB90  9421FE60             stwu r1,-0x1a0(r1)

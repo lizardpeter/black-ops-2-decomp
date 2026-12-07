@@ -20,6 +20,21 @@
   82D0DE60  7D630734             extsh r3,r11
   82D0DE64  4E800020             blr
 
+; 82D0DE68  _add_exp  (line unknown)
+  82D0DE68  D8210010             stfd f1,0x10(r1)
+  82D0DE6C  A1610010             lhz r11,0x10(r1)
+  82D0DE70  D821FFF0             stfd f1,-0x10(r1)
+  82D0DE74  A141FFF0             lhz r10,-0x10(r1)
+  82D0DE78  D821FFF0             stfd f1,-0x10(r1)
+  82D0DE7C  556BE57E             rlwinm r11,r11,0x1c,0x15,0x1f
+  82D0DE80  7D6B2214             add r11,r11,r4
+  82D0DE84  714A800F             andi. r10,r10,0x800f
+  82D0DE88  556B2036             rlwinm r11,r11,0x4,0x0,0x1b
+  82D0DE8C  7D6B5378             or r11,r11,r10
+  82D0DE90  B161FFF0             sth r11,-0x10(r1)
+  82D0DE94  C821FFF0             lfd f1,-0x10(r1)
+  82D0DE98  4E800020             blr
+
 ; 82D0DEA0  _sptype  (line unknown)
   82D0DEA0  3D607FF0             lis r11,0x7ff0
   82D0DEA4  D8210010             stfd f1,0x10(r1)

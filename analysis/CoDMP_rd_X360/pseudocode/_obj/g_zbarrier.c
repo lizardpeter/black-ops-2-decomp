@@ -84,42 +84,39 @@ void _ZBarrier_SetPieceState__YAXPAUgentity_t__HHM_Z
 }
 
 
-// 8264DE80  ZBarrier_PumpAnimation  (line unknown)
+// 8264DE80  ?ZBarrier_PumpAnimation@@YAXPAUgentity_t@@H@Z  (line unknown)
 // global DAT_84021f98 84021f98 HighGlobal int (4)
 
-/* void __cdecl ZBarrier_PumpAnimation(struct gentity_t *,int) */
-
-void ZBarrier_PumpAnimation(gentity_t *param_1,int param_2)
+void _ZBarrier_PumpAnimation__YAXPAUgentity_t__H_Z(int param_1,int param_2)
 
 {
-  gentity_t gVar1;
+  byte bVar1;
   float fVar2;
   int iVar3;
   float fVar4;
   float fVar5;
   undefined4 uVar6;
   int iVar7;
-  gentity_t *pgStack00000014;
+  int iStack00000014;
   int iStack0000001c;
   undefined4 local_54;
-  gentity_t gStack_11;
+  undefined1 uStack_11;
   
   iVar3 = *(int *)(param_1 + param_2 * 8 + 0x230);
-  gVar1 = param_1[param_2 * 8 + 0x22d];
-  pgStack00000014 = param_1;
+  bVar1 = *(byte *)(param_1 + param_2 * 8 + 0x22d);
+  iStack00000014 = param_1;
   iStack0000001c = param_2;
   uVar6 = _XAnimGetAnims__YAPAUXAnim_s__PBUXAnimTree_s___Z
                     (*(undefined4 *)
                       (*(int *)(&DAT_8402b3f0 + *(int *)(param_1 + 0x54) * 4) + 0x20 + param_2 * 4))
   ;
   local_54 = 1;
-  if (((byte)pgStack00000014[iStack0000001c * 2 + 0x58] & 4) != 0) {
+  if ((*(byte *)(iStack00000014 + 0x58 + iStack0000001c * 2) & 4) != 0) {
     local_54 = 2;
   }
   iVar7 = _XAnimGetLengthMsec__YAHPBUXAnim_s__I_Z(uVar6,local_54);
   fVar4 = (float)(longlong)(DAT_84021f98 - iVar3) /
-          (float)(longlong)
-                 (int)((float)(longlong)iVar7 * (((float)(byte)gVar1 / 255.0) * 1.9 + 0.1));
+          (float)(longlong)(int)((float)(longlong)iVar7 * (((float)bVar1 / 255.0) * 1.9 + 0.1));
   fVar2 = 1.0;
   if (*(float *)(&__real_3f800000bf800000 +
                 ((uint)(byte)((fVar4 - 1.0 < 0.0) << 2) | (uint)NAN(fVar4 - 1.0) << 2)) < 0.0) {
@@ -130,40 +127,51 @@ void ZBarrier_PumpAnimation(gentity_t *param_1,int param_2)
                 ((uint)(byte)((0.0 - fVar4 < 0.0) << 2) | (uint)NAN(0.0 - fVar4) << 2)) < 0.0) {
     fVar5 = fVar2;
   }
-  gStack_11 = SUB81((longlong)(fVar5 * 255.0),0);
-  pgStack00000014[iStack0000001c * 2 + 0x59] = gStack_11;
-  if (pgStack00000014[iStack0000001c * 2 + 0x59] == (gentity_t)0xff) {
+  uStack_11 = (undefined1)(longlong)(fVar5 * 255.0);
+  *(undefined1 *)(iStack00000014 + iStack0000001c * 2 + 0x59) = uStack_11;
+  if (*(char *)(iStack00000014 + iStack0000001c * 2 + 0x59) == -1) {
     _ZBarrier_SetPieceState__YAXPAUgentity_t__HHM_Z
-              (0x3ff0000000000000,pgStack00000014,iStack0000001c,
-               pgStack00000014[iStack0000001c * 8 + 0x22e]);
+              (0x3ff0000000000000,iStack00000014,iStack0000001c,
+               *(undefined1 *)(iStack00000014 + iStack0000001c * 8 + 0x22e));
   }
   return;
 }
 
 
 // 8264E118  ?ZBarrier_Think@@YAXPAUgentity_t@@@Z  (line unknown)
+// global DAT_84021f98 84021f98 HighGlobal int (4)
 
 /* WARNING: Removing unreachable block (ram,0x8264e138) */
 
-void _ZBarrier_Think__YAXPAUgentity_t___Z(undefined4 param_1)
+void _ZBarrier_Think__YAXPAUgentity_t___Z(int param_1)
 
 {
-  undefined4 uStack00000014;
+  char cVar1;
+  int iVar2;
+  int iStack00000014;
+  int local_18;
   
-  uStack00000014 = param_1;
+  iStack00000014 = param_1;
   PIXBeginNamedEvent_Copy_NoVarArgs(0xffffffffffffffff,0xffffffff82062914);
-                    /* WARNING: Subroutine does not return */
   _PROFC_BeginEntry__YAXXZ();
+  iVar2 = *(int *)(*(int *)(&DAT_8402b3f0 + *(int *)(iStack00000014 + 0x54) * 4) + 4);
+  for (local_18 = 0; local_18 < *(int *)(iVar2 + 0x34); local_18 = local_18 + 1) {
+    cVar1 = *(char *)(iStack00000014 + 0x22c + local_18 * 8);
+    if ((cVar1 == '\x01') || (cVar1 == '\x03')) {
+      _ZBarrier_PumpAnimation__YAXPAUgentity_t__H_Z(iStack00000014,local_18);
+    }
+  }
+  *(int *)(iStack00000014 + 0x1a4) = DAT_84021f98 + 0x32;
+  _PROFC_EndEntry__YAXXZ();
+  PIXEndNamedEvent();
+  return;
 }
 
 
-// 8264E240  G_ZBarrier_FinishSpawningAll  (line unknown)
+// 8264E240  ?G_ZBarrier_FinishSpawningAll@@YAXXZ  (line unknown)
 // global DAT_8402180c 8402180c HighGlobal int (4)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* void __cdecl G_ZBarrier_FinishSpawningAll(void) */
-
-void G_ZBarrier_FinishSpawningAll(void)
+void _G_ZBarrier_FinishSpawningAll__YAXXZ(void)
 
 {
   undefined8 in_r0;

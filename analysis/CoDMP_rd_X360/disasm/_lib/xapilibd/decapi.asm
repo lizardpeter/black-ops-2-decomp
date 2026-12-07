@@ -25,6 +25,50 @@
 ; 83068848  ?LZX_Decode@XCOMPRESS@@YAHPAUt_decoder_context@1@JPAEJ1JPAJ@Z  (line unknown)
   83068848  7D8802A6             mfspr r12,LR
   8306884C  480B9185             bl 0x831219d0
+  83068850  9421FF70             stwu r1,-0x90(r1)
+  83068854  7C7F1B78             or r31,r3,r3
+  83068858  7C9B2378             or r27,r4,r4
+  8306885C  7CBE2B78             or r30,r5,r5
+  83068860  7CDD3378             or r29,r6,r6
+  83068864  7CFA3B78             or r26,r7,r7
+  83068868  7D3C4B78             or r28,r9,r9
+  8306886C  7DAD6B78             or r13,r13,r13
+  83068870  7D7EEA14             add r11,r30,r29
+  83068874  935F2B0C             stw r26,0x2b0c(r31)
+  83068878  93DF2B04             stw r30,0x2b04(r31)
+  8306887C  7F43D378             or r3,r26,r26
+  83068880  396B0004             addi r11,r11,0x4
+  83068884  917F2B08             stw r11,0x2b08(r31)
+  83068888  4840AD41             bl 0x834735c8
+  8306888C  546B056C             rlwinm r11,r3,0x0,0x15,0x16
+  83068890  7FE3FB78             or r3,r31,r31
+  83068894  314BFFFF             subic r10,r11,0x1
+  83068898  7D6A5910             subfe r11,r10,r11
+  8306889C  997F2FE4             stb r11,0x2fe4(r31)
+  830688A0  48000A69             bl 0x83069308
+  830688A4  7F64DB78             or r4,r27,r27
+  830688A8  7FE3FB78             or r3,r31,r31
+  830688AC  4800075D             bl 0x83069008
+  830688B0  817F2EC4             lwz r11,0x2ec4(r31)
+  830688B4  2C030000             cmpwi r3,0x0
+  830688B8  396B0001             addi r11,r11,0x1
+  830688BC  917F2EC4             stw r11,0x2ec4(r31)
+  830688C0  40800018             bge 0x830688d8
+  830688C4  39600000             li r11,0x0
+  830688C8  917C0000             stw r11,0x0(r28)
+  830688CC  7DCE7378             or r14,r14,r14
+  830688D0  38600001             li r3,0x1
+  830688D4  4800001C             b 0x830688f0
+LAB_830688d8:
+  830688D8  907C0000             stw r3,0x0(r28)
+  830688DC  817F2B10             lwz r11,0x2b10(r31)
+  830688E0  7D6B1A14             add r11,r11,r3
+  830688E4  917F2B10             stw r11,0x2b10(r31)
+  830688E8  7DCE7378             or r14,r14,r14
+  830688EC  38600000             li r3,0x0
+LAB_830688f0:
+  830688F0  38210090             addi r1,r1,0x90
+  830688F4  480B912C             b 0x83121a20
 
 ; 830688F8  ?build_global_tables@XCOMPRESS@@YAXPAUt_decoder_context@1@@Z  (line unknown)
   830688F8  7D8802A6             mfspr r12,LR

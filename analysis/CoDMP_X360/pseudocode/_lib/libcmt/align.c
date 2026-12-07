@@ -5,8 +5,46 @@
 void * _aligned_offset_malloc(size_t _Size,size_t _Alignment,size_t _Offset)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28(_Size,_Alignment,_Offset);
+  ulonglong uVar1;
+  int *piVar3;
+  longlong lVar2;
+  void *pvVar4;
+  ulonglong uVar5;
+  ulonglong uVar6;
+  ulonglong uVar7;
+  
+  uVar5 = (ulonglong)(int)_Offset;
+  uVar6 = (ulonglong)(int)_Alignment;
+  uVar1 = __savegprlr_28(_Size);
+  if (((uVar6 - 1 & uVar6) == 0) &&
+     (((uVar5 & 0xffffffff) == 0 || ((uVar5 & 0xffffffff) < (uVar1 & 0xffffffff))))) {
+    if ((uVar6 & 0xffffffff) < 5) {
+      uVar6 = 4;
+    }
+    lVar2 = (-uVar5 & 3) + (uVar6 - 1) + 4;
+    uVar7 = lVar2 + uVar1;
+    if ((uVar7 & 0xffffffff) < (uVar1 & 0xffffffff)) {
+      piVar3 = _errno();
+      lVar2 = 0;
+      *piVar3 = 0xc;
+      goto LAB_82d094fc;
+    }
+    pvVar4 = malloc((size_t)uVar7);
+    if ((longlong)(int)pvVar4 != 0) {
+      lVar2 = ((int)pvVar4 + lVar2 + uVar5 & ~(uVar6 - 1)) - uVar5;
+      *(void **)(((int)lVar2 - (int)(-uVar5 & 3)) + -4) = pvVar4;
+      goto LAB_82d094fc;
+    }
+  }
+  else {
+    piVar3 = _errno();
+    *piVar3 = 0x16;
+    _invalid_parameter_noinfo();
+  }
+  lVar2 = 0;
+LAB_82d094fc:
+  pvVar4 = (void *)__restgprlr_28(lVar2);
+  return pvVar4;
 }
 
 
@@ -56,5 +94,118 @@ void * _aligned_malloc(size_t _Size,size_t _Alignment)
     _invalid_parameter_noinfo();
   }
   return (void *)0x0;
+}
+
+
+// 82D095C8  _aligned_offset_realloc  (line unknown)
+
+void * _aligned_offset_realloc(void *_Memory,size_t _NewSize,size_t _Alignment,size_t _Offset)
+
+{
+  int iVar1;
+  ulonglong uVar2;
+  bool bVar3;
+  ulonglong uVar4;
+  void *pvVar5;
+  int *piVar6;
+  size_t sVar7;
+  size_t _NewSize_00;
+  void *pvVar8;
+  ulonglong uVar9;
+  ulonglong uVar10;
+  ulonglong uVar11;
+  longlong lVar12;
+  ulonglong uVar13;
+  ulonglong uVar14;
+  
+  uVar10 = (ulonglong)(int)_Offset;
+  uVar11 = (ulonglong)(int)_Alignment;
+  uVar9 = (ulonglong)(int)_NewSize;
+  uVar4 = __savegprlr_21(_Memory);
+  bVar3 = false;
+  if ((uVar4 & 0xffffffff) == 0) {
+    pvVar5 = _aligned_offset_malloc((size_t)uVar9,(size_t)uVar11,(size_t)uVar10);
+    uVar4 = (ulonglong)(int)pvVar5;
+    goto LAB_82d09784;
+  }
+  if ((uVar9 & 0xffffffff) == 0) {
+    free(*(void **)(((uint)uVar4 & 0xfffffffc) - 4));
+  }
+  else {
+    if (((uVar11 - 1 & uVar11) == 0) &&
+       (((uVar10 & 0xffffffff) == 0 || ((uVar10 & 0xffffffff) < (uVar9 & 0xffffffff))))) {
+      pvVar5 = *(void **)(((uint)uVar4 & 0xfffffffc) - 4);
+      uVar14 = ZEXT48(pvVar5);
+      if ((uVar11 & 0xffffffff) < 5) {
+        uVar11 = 4;
+      }
+      uVar11 = uVar11 - 1;
+      uVar2 = -uVar10 & 3;
+      lVar12 = uVar4 - uVar14;
+      sVar7 = _msize(pvVar5);
+      uVar13 = (longlong)(int)sVar7 + (uVar14 - uVar4);
+      sVar7 = (size_t)uVar13;
+      if ((uVar9 & 0xffffffff) < (uVar13 & 0xffffffff)) {
+        sVar7 = (size_t)uVar9;
+      }
+      uVar13 = uVar2 + uVar9 + uVar11 + 4;
+      if ((uVar13 & 0xffffffff) < (uVar9 & 0xffffffff)) {
+        piVar6 = _errno();
+        uVar4 = 0;
+        *piVar6 = 0xc;
+        goto LAB_82d09784;
+      }
+      _NewSize_00 = (size_t)uVar13;
+      if ((uVar2 + uVar14 + uVar11 + 4 & 0xffffffff) < (uVar4 & 0xffffffff)) {
+LAB_82d096d0:
+        pvVar8 = malloc(_NewSize_00);
+        uVar9 = (ulonglong)(int)pvVar8;
+        if (uVar9 == 0) goto LAB_82d09618;
+        bVar3 = true;
+        pvVar8 = pvVar5;
+      }
+      else {
+        piVar6 = _errno();
+        iVar1 = *piVar6;
+        pvVar8 = _expand(pvVar5,_NewSize_00);
+        uVar9 = (ulonglong)(int)pvVar8;
+        if (uVar9 == 0) {
+          piVar6 = _errno();
+          *piVar6 = iVar1;
+          goto LAB_82d096d0;
+        }
+      }
+      if (((uVar9 & 0xffffffff) != (uVar4 - lVar12 & 0xffffffff)) ||
+         ((uVar2 + uVar4 + uVar10 & ~uVar11) != 0)) {
+        uVar4 = (uVar9 + uVar2 + uVar11 + uVar10 + 4 & ~uVar11) - uVar10;
+        memmove((void *)uVar4,(void *)((int)lVar12 + (int)pvVar8),sVar7);
+        if (bVar3) {
+          free(pvVar8);
+        }
+        *(int *)((int)(void *)uVar4 + (-4 - (int)uVar2)) = (int)uVar9;
+      }
+      goto LAB_82d09784;
+    }
+    piVar6 = _errno();
+    *piVar6 = 0x16;
+    _invalid_parameter_noinfo();
+  }
+LAB_82d09618:
+  uVar4 = 0;
+LAB_82d09784:
+  pvVar5 = (void *)__restgprlr_21(uVar4);
+  return pvVar5;
+}
+
+
+// 82D09790  _aligned_realloc  (line unknown)
+
+void * _aligned_realloc(void *_Memory,size_t _NewSize,size_t _Alignment)
+
+{
+  void *pvVar1;
+  
+  pvVar1 = _aligned_offset_realloc(_Memory,_NewSize,_Alignment,0);
+  return pvVar1;
 }
 

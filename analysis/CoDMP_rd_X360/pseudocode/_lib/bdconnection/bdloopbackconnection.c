@@ -263,11 +263,20 @@ int * __4__bdReference_VbdMessage____QAAABV0_ABV0__Z(int *param_1,int *param_2)
 
 // 833DC818  ??A?$bdFastArray@PAVbdConnectionListener@@@@QAAAAPAVbdConnectionListener@@I@Z  (line unknown)
 
-void __A__bdFastArray_PAVbdConnectionListener____QAAAAPAVbdConnectionListener__I_Z(void)
+void __A__bdFastArray_PAVbdConnectionListener____QAAAAPAVbdConnectionListener__I_Z
+               (undefined8 param_1,uint param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  uint *puVar2;
+  undefined8 uVar1;
+  
+  puVar2 = (uint *)__savegprlr_28();
+  uVar1 = _rangeCheck___bdFastArray_PAVbdConnectionListener____QBA_NI_Z(puVar2,param_2);
+  _bdHandleAssert__YAX_NQBD11I1ZZ
+            (uVar1,0xffffffff82139684,0xffffffff822714c8,0xffffffff822e2dac,0x50,0xffffffff8227152c)
+  ;
+  __restgprlr_28((ulonglong)*puVar2 + ((ulonglong)param_2 & 0x3fffffff) * 4);
+  return;
 }
 
 
@@ -327,8 +336,17 @@ void _enqueue___bdQueue_V__bdReference_VbdMessage______QAAXABV__bdReference_VbdM
 void _dequeue___bdQueue_V__bdReference_VbdMessage______QAAXXZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  undefined4 uVar2;
+  longlong lVar1;
+  
+  uVar2 = __savegprlr_28();
+  lVar1 = _getSize___bdQueue_V__bdReference_VbdMessage______QBAIXZ(uVar2);
+  _bdHandleAssert__YAX_NQBD11I1ZZ
+            (-(lVar1 != 0) & 1,0xffffffff822894b0,0xffffffff822894c0,0xffffffff822e2de4,0x14,
+             0xffffffff82289528);
+  _removeHead___bdLinkedList_V__bdReference_VbdMessage______QAAXXZ(uVar2);
+  __restgprlr_28();
+  return;
 }
 
 
@@ -337,8 +355,18 @@ void _dequeue___bdQueue_V__bdReference_VbdMessage______QAAXXZ(void)
 void _peek___bdQueue_V__bdReference_VbdMessage______QAAAAV__bdReference_VbdMessage____XZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  undefined4 uVar2;
+  longlong lVar1;
+  
+  uVar2 = __savegprlr_28();
+  lVar1 = _getSize___bdQueue_V__bdReference_VbdMessage______QBAIXZ(uVar2);
+  _bdHandleAssert__YAX_NQBD11I1ZZ
+            (-(lVar1 != 0) & 1,0xffffffff822894b0,0xffffffff822894c0,0xffffffff822e2e1c,0x1b,
+             0xffffffff82289588);
+  _getHead___bdLinkedList_V__bdReference_VbdMessage______QAAAAV__bdReference_VbdMessage____XZ(uVar2)
+  ;
+  __restgprlr_28();
+  return;
 }
 
 
@@ -413,22 +441,19 @@ void _clear___bdLinkedList_V__bdReference_VbdMessage______QAAXXZ(int *param_1)
 }
 
 
-// 833DCB40  getHead  (line unknown)
+// 833DCB40  ?getHead@?$bdLinkedList@V?$bdReference@VbdMessage@@@@@@QAAAAV?$bdReference@VbdMessage@@@@XZ  (line unknown)
 
-/* public: class bdReference<class bdMessage> & __cdecl bdLinkedList<class bdReference<class
-   bdMessage> >::getHead(void) */
-
-bdReference<bdMessage> * __thiscall
-bdLinkedList<bdReference<bdMessage>_>::getHead(bdLinkedList<bdReference<bdMessage>_> *this)
+int _getHead___bdLinkedList_V__bdReference_VbdMessage______QAAAAV__bdReference_VbdMessage____XZ
+              (int *param_1)
 
 {
-  bdLinkedList<bdReference<bdMessage>_> *pbStack00000014;
+  int *piStack00000014;
   
-  pbStack00000014 = this;
+  piStack00000014 = param_1;
   _bdHandleAssert__YAX_NQBD11I1ZZ
-            (*(int *)this != 0,0xffffffff82284b98,0xffffffff82284bac,0xffffffff822e2e50,0x37,
+            (*param_1 != 0,0xffffffff82284b98,0xffffffff82284bac,0xffffffff822e2e50,0x37,
              0xffffffff82284c28);
-  return *(bdReference<bdMessage> **)pbStack00000014;
+  return *piStack00000014;
 }
 
 

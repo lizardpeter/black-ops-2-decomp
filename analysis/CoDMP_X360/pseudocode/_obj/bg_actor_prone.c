@@ -29,17 +29,15 @@ undefined8 _BG_ActorIsProne__YAHPAUactor_prone_info_s__H_Z(char *param_1,int par
 }
 
 
-// 82978F98  BG_GetActorProneFraction  (line unknown)
+// 82978F98  ?BG_GetActorProneFraction@@YAMPAUactor_prone_info_s@@H@Z  (line unknown)
 
-/* float __cdecl BG_GetActorProneFraction(struct actor_prone_info_s *,int) */
-
-float BG_GetActorProneFraction(actor_prone_info_s *param_1,int param_2)
+double _BG_GetActorProneFraction__YAMPAUactor_prone_info_s__H_Z(int param_1,int param_2)
 
 {
   int iVar1;
   int iVar2;
   
-  if (param_1[2] != (actor_prone_info_s)0x0) {
+  if (*(char *)(param_1 + 2) != '\0') {
     iVar1 = *(int *)(param_1 + 8);
     if (iVar1 == 0) {
       return 1.0;
@@ -50,12 +48,12 @@ float BG_GetActorProneFraction(actor_prone_info_s *param_1,int param_2)
         *(undefined4 *)(param_1 + 8) = 0;
         return 1.0;
       }
-      return (float)(longlong)(param_2 - iVar2) / (float)(longlong)iVar1;
+      return (double)((float)(longlong)(param_2 - iVar2) / (float)(longlong)iVar1);
     }
     if (param_2 <= iVar2 - iVar1) {
-      return 1.0 - (float)(longlong)(param_2 - iVar2) / (float)(longlong)-iVar1;
+      return (double)(1.0 - (float)(longlong)(param_2 - iVar2) / (float)(longlong)-iVar1);
     }
-    param_1[2] = (actor_prone_info_s)0x0;
+    *(undefined1 *)(param_1 + 2) = 0;
   }
   return 0.0;
 }

@@ -1038,6 +1038,98 @@ LAB_83181ae4:
   83181AF0  388000FF             li r4,0xff
   83181AF4  8061008C             lwz r3,0x8c(r1)
   83181AF8  4BF9F319             bl 0x83120e10
+  83181AFC  80A10050             lwz r5,0x50(r1)
+  83181B00  8081008C             lwz r4,0x8c(r1)
+  83181B04  80610084             lwz r3,0x84(r1)
+  83181B08  4BFFFCD9             bl 0x831817e0
+  83181B0C  90610058             stw r3,0x58(r1)
+  83181B10  80610084             lwz r3,0x84(r1)
+  83181B14  4BFFFCBD             bl 0x831817d0
+  83181B18  90610060             stw r3,0x60(r1)
+  83181B1C  81410058             lwz r10,0x58(r1)
+  83181B20  812A0000             lwz r9,0x0(r10)
+  83181B24  81010060             lwz r8,0x60(r1)
+  83181B28  7F094040             cmplw cr6,r9,r8
+  83181B2C  419A0034             beq cr6,0x83181b60
+  83181B30  3CE08227             lis r7,-0x7dd9
+  83181B34  38C7DBF0             subi r6,r7,0x2410
+  83181B38  3CA08227             lis r5,-0x7dd9
+  83181B3C  38A5DB08             subi r5,r5,0x24f8
+  83181B40  38800149             li r4,0x149
+  83181B44  3C608227             lis r3,-0x7dd9
+  83181B48  3863D9C4             subi r3,r3,0x263c
+  83181B4C  4BFDB185             bl 0x8315ccd0
+  83181B50  546B063E             rlwinm r11,r3,0x0,0x18,0x1f
+  83181B54  2F0B0000             cmpwi cr6,r11,0x0
+  83181B58  419A0008             beq cr6,0x83181b60
+  83181B5C  0FE00016             twi r0,0x16
+LAB_83181b60:
+  83181B60  80A1005C             lwz r5,0x5c(r1)
+  83181B64  80810060             lwz r4,0x60(r1)
+  83181B68  81410058             lwz r10,0x58(r1)
+  83181B6C  386A0004             addi r3,r10,0x4
+  83181B70  4BFDE249             bl 0x8315fdb8
+  83181B74  98610054             stb r3,0x54(r1)
+  83181B78  89210054             lbz r9,0x54(r1)
+  83181B7C  2F090000             cmpwi cr6,r9,0x0
+  83181B80  409A0034             bne cr6,0x83181bb4
+  83181B84  3D008227             lis r8,-0x7dd9
+  83181B88  38C8DB90             subi r6,r8,0x2470
+  83181B8C  3CE08210             lis r7,-0x7df0
+  83181B90  38A7F470             subi r5,r7,0xb90
+  83181B94  3880014C             li r4,0x14c
+  83181B98  3C608227             lis r3,-0x7dd9
+  83181B9C  3863D9C4             subi r3,r3,0x263c
+  83181BA0  4BFDB131             bl 0x8315ccd0
+  83181BA4  546B063E             rlwinm r11,r3,0x0,0x18,0x1f
+  83181BA8  2F0B0000             cmpwi cr6,r11,0x0
+  83181BAC  419A0008             beq cr6,0x83181bb4
+  83181BB0  0FE00016             twi r0,0x16
+LAB_83181bb4:
+  83181BB4  81410084             lwz r10,0x84(r1)
+  83181BB8  386A0014             addi r3,r10,0x14
+  83181BBC  4BFDE35D             bl 0x8315ff18
+  83181BC0  81210084             lwz r9,0x84(r1)
+  83181BC4  81010084             lwz r8,0x84(r1)
+  83181BC8  80E90014             lwz r7,0x14(r9)
+  83181BCC  80C80010             lwz r6,0x10(r8)
+  83181BD0  7F073000             cmpw cr6,r7,r6
+  83181BD4  40990034             ble cr6,0x83181c08
+  83181BD8  3CA08227             lis r5,-0x7dd9
+  83181BDC  38C5DAF8             subi r6,r5,0x2508
+  83181BE0  3C808227             lis r4,-0x7dd9
+  83181BE4  38A4DAB0             subi r5,r4,0x2550
+  83181BE8  3880014E             li r4,0x14e
+  83181BEC  3C608227             lis r3,-0x7dd9
+  83181BF0  3863D9C4             subi r3,r3,0x263c
+  83181BF4  4BFDB0DD             bl 0x8315ccd0
+  83181BF8  546B063E             rlwinm r11,r3,0x0,0x18,0x1f
+  83181BFC  2F0B0000             cmpwi cr6,r11,0x0
+  83181C00  419A0008             beq cr6,0x83181c08
+  83181C04  0FE00016             twi r0,0x16
+LAB_83181c08:
+  83181C08  81410084             lwz r10,0x84(r1)
+  83181C0C  812A0014             lwz r9,0x14(r10)
+  83181C10  2F090000             cmpwi cr6,r9,0x0
+  83181C14  40980034             bge cr6,0x83181c48
+  83181C18  3D008227             lis r8,-0x7dd9
+  83181C1C  38C8DAF8             subi r6,r8,0x2508
+  83181C20  3CE08227             lis r7,-0x7dd9
+  83181C24  38A7DB60             subi r5,r7,0x24a0
+  83181C28  3880014F             li r4,0x14f
+  83181C2C  3C608227             lis r3,-0x7dd9
+  83181C30  3863D9C4             subi r3,r3,0x263c
+  83181C34  4BFDB09D             bl 0x8315ccd0
+  83181C38  546B063E             rlwinm r11,r3,0x0,0x18,0x1f
+  83181C3C  2F0B0000             cmpwi cr6,r11,0x0
+  83181C40  419A0008             beq cr6,0x83181c48
+  83181C44  0FE00016             twi r0,0x16
+LAB_83181c48:
+  83181C48  4BFDE291             bl 0x8315fed8
+  83181C4C  38210070             addi r1,r1,0x70
+  83181C50  8181FFF8             lwz r12,-0x8(r1)
+  83181C54  7D8803A6             mtspr LR,r12
+  83181C58  4E800020             blr
 
 ; 83181C60  ?validate_slot@phys_slot_pool@@QAAXPAX@Z  (line unknown)
   83181C60  7D8802A6             mfspr r12,LR

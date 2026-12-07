@@ -2,50 +2,135 @@
 
 // 82D7CCC0  vp8_encode_intra  (line unknown)
 
-void vp8_encode_intra(void)
+void vp8_encode_intra(undefined8 param_1,longlong param_2,int param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
+  int iVar1;
+  longlong lVar2;
+  longlong lVar3;
+  
   __savegprlr_28();
+  if (param_3 != 0) {
+    iVar1 = (int)param_2;
+    **(undefined4 **)(iVar1 + 0x1d28) = 0;
+    *(undefined4 *)(*(int *)(iVar1 + 0x1d28) + 4) = 0;
+    *(undefined4 *)(*(int *)(iVar1 + 0x1d28) + 8) = 0;
+    vp8_encode_intra16x16mby(0);
+    vp8_get_mb_ss_c(param_2);
+    __restgprlr_28();
+    return;
+  }
+  lVar2 = param_2 + 0x1798;
+  lVar3 = 0;
+  do {
+    lVar2 = lVar2 + 0x34;
+    *(undefined4 *)lVar2 = 0;
+    vp8_encode_intra4x4block(0,param_2,lVar3);
+    lVar3 = lVar3 + 1;
+  } while ((int)lVar3 < 0x10);
+  vp8_get_mb_ss_c(param_2);
+  __restgprlr_28();
+  return;
 }
 
 
 // 82D7CD48  vp8_encode_intra4x4block  (line unknown)
 
-void vp8_encode_intra4x4block(void)
+void vp8_encode_intra4x4block(undefined8 param_1,longlong param_2,longlong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
+  int iVar1;
+  longlong lVar2;
+  longlong lVar3;
+  
   __savegprlr_28();
+  lVar3 = param_3 * 0x34 + param_2;
+  lVar2 = lVar3 + 0x179c;
+  iVar1 = (int)lVar3;
+  vp8_intra4x4_predict(lVar2,*(undefined4 *)(iVar1 + 0x17cc),*(undefined4 *)(iVar1 + 0x17a4));
+  vp8_subtract_b_c(lVar3 + 0x744,lVar2,0x10);
+  (**(code **)((int)param_2 + 0x90a0))
+            (*(undefined4 *)(iVar1 + 0x744),*(undefined4 *)(iVar1 + 0x748),0x20);
+  (**(code **)((int)param_2 + 0x90ac))(lVar3 + 0x744,lVar2);
+  vp8_inverse_transform_b(0,lVar2,0x20);
+  vp8_recon_b_c(*(undefined4 *)(iVar1 + 0x17a4),*(undefined4 *)(iVar1 + 0x17a8),
+                (ulonglong)**(uint **)(iVar1 + 0x17bc) + (ulonglong)*(uint *)(iVar1 + 0x17c0),
+                *(undefined4 *)(iVar1 + 0x17c4));
+  __restgprlr_28();
+  return;
 }
 
 
 // 82D7CE00  vp8_encode_intra4x4mby  (line unknown)
 
-void vp8_encode_intra4x4mby(void)
+void vp8_encode_intra4x4mby(undefined8 param_1,longlong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined8 uVar1;
+  longlong lVar2;
+  
+  uVar1 = __savegprlr_29();
+  vp8_intra_prediction_down_copy(param_2 + 0xca0);
+  lVar2 = 0;
+  do {
+    vp8_encode_intra4x4block(uVar1,param_2,lVar2);
+    lVar2 = lVar2 + 1;
+  } while ((int)lVar2 < 0x10);
+  __restgprlr_29();
+  return;
 }
 
 
 // 82D7CE48  vp8_encode_intra16x16mby  (line unknown)
 
-void vp8_encode_intra16x16mby(void)
+void vp8_encode_intra16x16mby(undefined8 param_1,longlong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  int iVar1;
+  undefined8 uVar2;
+  longlong lVar3;
+  
+  uVar2 = __savegprlr_29();
+  lVar3 = param_2 + 0xca0;
+  vp8_build_intra_predictors_mby(lVar3);
+  iVar1 = (int)param_2;
+  vp8_subtract_mby_c(param_2,**(undefined4 **)(iVar1 + 0x768),param_2 + 0xfc0,
+                     *(undefined4 *)(iVar1 + 0x770));
+  vp8_transform_intra_mby(param_2);
+  vp8_quantize_mby_c(param_2);
+  if (*(int *)(iVar1 + 0x9098) != 0) {
+    vp8_optimize_mby(param_2,uVar2);
+  }
+  vp8_inverse_transform_mby(0,lVar3);
+  vp8_recon_mby_c(0,lVar3);
+  __restgprlr_29();
+  return;
 }
 
 
 // 82D7CED0  vp8_encode_intra16x16mbuv  (line unknown)
 
-void vp8_encode_intra16x16mbuv(void)
+void vp8_encode_intra16x16mbuv(undefined8 param_1,longlong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  int iVar1;
+  undefined8 uVar2;
+  longlong lVar3;
+  
+  uVar2 = __savegprlr_29();
+  lVar3 = param_2 + 0xca0;
+  vp8_build_intra_predictors_mbuv(lVar3);
+  iVar1 = (int)param_2;
+  vp8_subtract_mbuv_c(param_2,*(undefined4 *)(iVar1 + 0xc74),*(undefined4 *)(iVar1 + 0xc78),
+                      param_2 + 0xfc0,*(undefined4 *)(iVar1 + 0xc6c));
+  vp8_transform_mbuv(param_2);
+  vp8_quantize_mbuv_c(param_2);
+  if (*(int *)(iVar1 + 0x9098) != 0) {
+    vp8_optimize_mbuv(param_2,uVar2);
+  }
+  vp8_inverse_transform_mbuv(0,lVar3);
+  vp8_recon_intra_mbuv(0,lVar3);
+  __restgprlr_29();
+  return;
 }
 

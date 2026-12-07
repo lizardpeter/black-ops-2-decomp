@@ -42,18 +42,17 @@ bool _createThread_bdPlatformThread__SA_NP6AKPAX_Z0AAPAXHI0_Z
 }
 
 
-// 82D2E7A0  startThread  (line unknown)
+// 82D2E7A0  ?startThread@bdPlatformThread@@SA_NAAPAXPAXI@Z  (line unknown)
 
-/* public: static bool __cdecl bdPlatformThread::startThread(void * &,void *,unsigned int) */
-
-bool bdPlatformThread::startThread(void **param_1,void *param_2,uint param_3)
+bool _startThread_bdPlatformThread__SA_NAAPAXPAXI_Z
+               (undefined4 *param_1,undefined8 param_2,int param_3)
 
 {
   DWORD DVar1;
   
-  DVar1 = ResumeThread(*param_1);
+  DVar1 = ResumeThread((HANDLE)*param_1);
   if (DVar1 == 0xffffffff) {
-    SetThreadPriority(*param_1,param_3);
+    SetThreadPriority((HANDLE)*param_1,param_3);
   }
   return DVar1 != 0xffffffff;
 }

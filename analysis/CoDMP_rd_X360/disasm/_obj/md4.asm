@@ -173,6 +173,10 @@ LAB_82ac8724:
   82AC8764  38800000             li r4,0x0
   82AC8768  8061008C             lwz r3,0x8c(r1)
   82AC876C  486586A5             bl 0x83120e10
+  82AC8770  38210070             addi r1,r1,0x70
+  82AC8774  8181FFF8             lwz r12,-0x8(r1)
+  82AC8778  7D8803A6             mtspr LR,r12
+  82AC877C  4E800020             blr
 
 ; 82AC8780  ?MD4Transform@@YAXQAKQAE@Z  (line unknown)
   82AC8780  7D8802A6             mfspr r12,LR

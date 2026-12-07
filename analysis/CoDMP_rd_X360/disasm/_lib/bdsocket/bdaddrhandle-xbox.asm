@@ -74,7 +74,7 @@
   8320206C  B0E80018             sth r7,0x18(r8)
   83202070  4E800020             blr
 
-; 83202078  bdAddrHandle  (line unknown)
+; 83202078  ??0bdAddrHandle@@IAA@V?$bdReference@VbdCommonAddr@@@@ABUXNKID@@@Z  (line unknown)
   83202078  7D8802A6             mfspr r12,LR
   8320207C  9181FFF8             stw r12,-0x8(r1)
   83202080  FBE1FFF0             std r31,-0x10(r1)
@@ -111,6 +111,91 @@
 ; 832020F8  ?print@bdAddrHandle@@QAAXXZ  (line unknown)
   832020F8  7D8802A6             mfspr r12,LR
   832020FC  4BF1F8E1             bl 0x831219dc
+  83202100  9421FEF0             stwu r1,-0x110(r1)
+  83202104  90610124             stw r3,0x124(r1)
+  83202108  3BE100B0             addi r31,r1,0xb0
+  8320210C  386100E0             addi r3,r1,0xe0
+  83202110  80810124             lwz r4,0x124(r1)
+  83202114  4BFFFE95             bl 0x83201fa8
+  83202118  4BF9D3E1             bl 0x8319f4f8
+  8320211C  7FE4FB78             or r4,r31,r31
+  83202120  38A0000F             li r5,0xf
+  83202124  4BF9CECD             bl 0x8319eff0
+  83202128  386100E0             addi r3,r1,0xe0
+  8320212C  4BFB1D4D             bl 0x831b3e78
+  83202130  386100E8             addi r3,r1,0xe8
+  83202134  81610124             lwz r11,0x124(r1)
+  83202138  388B0008             addi r4,r11,0x8
+  8320213C  481EE4A5             bl 0x833f05e0
+  83202140  4BF993A9             bl 0x8319b4e8
+  83202144  4BF98C85             bl 0x8319adc8
+  83202148  39410080             addi r10,r1,0x80
+  8320214C  7D495378             or r9,r10,r10
+  83202150  38A00024             li r5,0x24
+  83202154  7C641B78             or r4,r3,r3
+  83202158  7D234B78             or r3,r9,r9
+  8320215C  4BF1E395             bl 0x831204f0
+  83202160  386100E8             addi r3,r1,0xe8
+  83202164  4B3CDBED             bl 0x825cfd50
+  83202168  89010083             lbz r8,0x83(r1)
+  8320216C  88E10082             lbz r7,0x82(r1)
+  83202170  88C10081             lbz r6,0x81(r1)
+  83202174  88A10080             lbz r5,0x80(r1)
+  83202178  3C808229             lis r4,-0x7dd7
+  8320217C  38845234             addi r4,r4,0x5234
+  83202180  386100D0             addi r3,r1,0xd0
+  83202184  4BF1ED2D             bl 0x83120eb0
+  83202188  89010087             lbz r8,0x87(r1)
+  8320218C  88E10086             lbz r7,0x86(r1)
+  83202190  88C10085             lbz r6,0x85(r1)
+  83202194  88A10084             lbz r5,0x84(r1)
+  83202198  3C608229             lis r3,-0x7dd7
+  8320219C  38835240             addi r4,r3,0x5240
+  832021A0  386100C0             addi r3,r1,0xc0
+  832021A4  4BF1ED0D             bl 0x83120eb0
+  832021A8  81610124             lwz r11,0x124(r1)
+  832021AC  386B0008             addi r3,r11,0x8
+  832021B0  481EE469             bl 0x833f0618
+  832021B4  89430003             lbz r10,0x3(r3)
+  832021B8  7D5F5378             or r31,r10,r10
+  832021BC  81210124             lwz r9,0x124(r1)
+  832021C0  38690008             addi r3,r9,0x8
+  832021C4  481EE455             bl 0x833f0618
+  832021C8  89030002             lbz r8,0x2(r3)
+  832021CC  7D1E4378             or r30,r8,r8
+  832021D0  80E10124             lwz r7,0x124(r1)
+  832021D4  38670008             addi r3,r7,0x8
+  832021D8  481EE441             bl 0x833f0618
+  832021DC  88C30001             lbz r6,0x1(r3)
+  832021E0  7CDD3378             or r29,r6,r6
+  832021E4  80A10124             lwz r5,0x124(r1)
+  832021E8  38650008             addi r3,r5,0x8
+  832021EC  481EE42D             bl 0x833f0618
+  832021F0  88830000             lbz r4,0x0(r3)
+  832021F4  90810064             stw r4,0x64(r1)
+  832021F8  386100C0             addi r3,r1,0xc0
+  832021FC  9061005C             stw r3,0x5c(r1)
+  83202200  396100D0             addi r11,r1,0xd0
+  83202204  91610054             stw r11,0x54(r1)
+  83202208  394100B0             addi r10,r1,0xb0
+  8320220C  3D208229             lis r9,-0x7dd7
+  83202210  3929524C             addi r9,r9,0x524c
+  83202214  39000040             li r8,0x40
+  83202218  3CE08229             lis r7,-0x7dd7
+  8320221C  38E7527C             addi r7,r7,0x527c
+  83202220  3CC08229             lis r6,-0x7dd7
+  83202224  38C65290             addi r6,r6,0x5290
+  83202228  3CA08229             lis r5,-0x7dd7
+  8320222C  38A552C4             addi r5,r5,0x52c4
+  83202230  3C808229             lis r4,-0x7dd7
+  83202234  388452DC             addi r4,r4,0x52dc
+  83202238  38600000             li r3,0x0
+  8320223C  93A1006C             stw r29,0x6c(r1)
+  83202240  93C10074             stw r30,0x74(r1)
+  83202244  93E1007C             stw r31,0x7c(r1)
+  83202248  4BFF99D1             bl 0x831fbc18
+  8320224C  38210110             addi r1,r1,0x110
+  83202250  4BF1F7DC             b 0x83121a2c
 
 ; 83202258  `scalar_deleting_destructor'  (line unknown)
   83202258  7D8802A6             mfspr r12,LR

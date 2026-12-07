@@ -315,7 +315,7 @@ LAB_832f7a04:
   832F7A14  7D8803A6             mtspr LR,r12
   832F7A18  4E800020             blr
 
-; 832F7A20  R_CopyWindStateToBackEnd  (line unknown)
+; 832F7A20  ?R_CopyWindStateToBackEnd@@YAXXZ  (line unknown)
   832F7A20  7D8802A6             mfspr r12,LR
   832F7A24  9181FFF8             stw r12,-0x8(r1)
   832F7A28  9421FF50             stwu r1,-0xb0(r1)

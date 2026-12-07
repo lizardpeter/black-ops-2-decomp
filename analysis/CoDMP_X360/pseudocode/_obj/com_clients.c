@@ -68,8 +68,28 @@ void Com_LocalClients_AssignUIContextsForFrontEnd(void)
 void _Com_LocalClient_GetUIContextIndex__YA_AW4UIContextIndex_t__W4LocalClientNum_t___Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  undefined8 in_r0;
+  uint uVar1;
+  char cVar2;
+  
+  uVar1 = __savegprlr_27();
+  if ((3 < uVar1) &&
+     (cVar2 = Assert_MyHandler(0xffffffff8209db64,0xbf,0,0xffffffff82000f40,0xffffffff82000f70,uVar1
+                               ,4), cVar2 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if ((&DAT_83cc4764)[uVar1 * 5] != uVar1) {
+    cVar2 = Assert_MyHandler(0xffffffff8209db64,0xc0,0,0xffffffff8209db20,0xffffffff8225c6da);
+    if (cVar2 == '\0') {
+      trapWord(0x1f,in_r0,0x16);
+    }
+  }
+  if ((&DAT_83cc4764)[uVar1 * 5] != uVar1) {
+    __restgprlr_27(0xffffffffffffffff);
+    return;
+  }
+  __restgprlr_27((&DAT_83cc476c)[uVar1 * 5]);
+  return;
 }
 
 
@@ -78,8 +98,28 @@ void _Com_LocalClient_GetUIContextIndex__YA_AW4UIContextIndex_t__W4LocalClientNu
 void _Com_LocalClient_GetControllerIndex__YA_AW4ControllerIndex_t__W4LocalClientNum_t___Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  undefined8 in_r0;
+  uint uVar1;
+  char cVar2;
+  
+  uVar1 = __savegprlr_27();
+  if ((3 < uVar1) &&
+     (cVar2 = Assert_MyHandler(0xffffffff8209db64,0xca,0,0xffffffff82000f40,0xffffffff82000f70,uVar1
+                               ,4), cVar2 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if ((&DAT_83cc4764)[uVar1 * 5] != uVar1) {
+    cVar2 = Assert_MyHandler(0xffffffff8209db64,0xcb,0,0xffffffff8209db20,0xffffffff8225c6da);
+    if (cVar2 == '\0') {
+      trapWord(0x1f,in_r0,0x16);
+    }
+  }
+  if ((&DAT_83cc4764)[uVar1 * 5] != uVar1) {
+    __restgprlr_27(0xffffffffffffffff);
+    return;
+  }
+  __restgprlr_27((&DAT_83cc4768)[uVar1 * 5]);
+  return;
 }
 
 
@@ -88,8 +128,28 @@ void _Com_LocalClient_GetControllerIndex__YA_AW4ControllerIndex_t__W4LocalClient
 void _Com_LocalClient_GetNetworkID__YA_AW4netsrc_t__W4LocalClientNum_t___Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  undefined8 in_r0;
+  uint uVar1;
+  char cVar2;
+  
+  uVar1 = __savegprlr_27();
+  if ((3 < uVar1) &&
+     (cVar2 = Assert_MyHandler(0xffffffff8209db64,0xd4,0,0xffffffff82000f40,0xffffffff82000f70,uVar1
+                               ,4), cVar2 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if ((&DAT_83cc4764)[uVar1 * 5] != uVar1) {
+    cVar2 = Assert_MyHandler(0xffffffff8209db64,0xd5,0,0xffffffff8209db20,0xffffffff8225c6da);
+    if (cVar2 == '\0') {
+      trapWord(0x1f,in_r0,0x16);
+    }
+  }
+  if ((&DAT_83cc4764)[uVar1 * 5] != uVar1) {
+    __restgprlr_27(5);
+    return;
+  }
+  __restgprlr_27((&DAT_83cc4770)[uVar1 * 5]);
+  return;
 }
 
 
@@ -222,12 +282,54 @@ uint _Com_LocalClient_IsBeingUsed__YA_NW4LocalClientNum_t___Z(uint param_1)
 
 
 // 825E84D0  ?Com_LocalClient_SetBeingUsed@@YAXW4LocalClientNum_t@@_N@Z  (line unknown)
+// global LUI_luaVM 84d40800 HighGlobal lua_State * (4)
 
-void _Com_LocalClient_SetBeingUsed__YAXW4LocalClientNum_t___N_Z(void)
+void _Com_LocalClient_SetBeingUsed__YAXW4LocalClientNum_t___N_Z
+               (undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  lua_State *plVar1;
+  ClientGameState *pCVar2;
+  undefined8 in_r0;
+  uint uVar5;
+  char cVar6;
+  undefined8 uVar3;
+  undefined8 uVar4;
+  undefined8 uVar7;
+  
+  uVar5 = __savegprlr_29();
+  if (uVar5 != 0xffffffff) {
+    if ((3 < uVar5) &&
+       (cVar6 = Assert_MyHandler(0xffffffff8209db64,0x153,0,0xffffffff82000f40,0xffffffff82000f70,
+                                 uVar5,4), cVar6 == '\0')) {
+      trapWord(0x1f,in_r0,0x16);
+    }
+    uVar3 = _Com_LocalClient_GetControllerIndex__YA_AW4ControllerIndex_t__W4LocalClientNum_t___Z
+                      (uVar5);
+    pCVar2 = (&clientGameStates)[uVar5 * 5];
+    if ((param_2 & 0xff) == 0) {
+      if (((uint)pCVar2 & 1) == 0) goto LAB_825e85e4;
+      (&clientGameStates)[uVar5 * 5] = (ClientGameState *)((uint)pCVar2 & 0xfffffffe);
+      plVar1 = LUI::LUI_luaVM;
+      uVar4 = _LUI_CoD_GetRootNameForController_LUI__YAPBDW4ControllerIndex_t___Z(uVar3);
+      uVar7 = 0xffffffff8209dbf8;
+    }
+    else {
+      if (((uint)pCVar2 & 1) != 0) goto LAB_825e85e4;
+      (&clientGameStates)[uVar5 * 5] = (ClientGameState *)((uint)pCVar2 | 1);
+      plVar1 = LUI::LUI_luaVM;
+      uVar4 = _LUI_CoD_GetRootNameForController_LUI__YAPBDW4ControllerIndex_t___Z();
+      uVar7 = 0xffffffff8209dc10;
+    }
+    cVar6 = _LUI_BeginEvent_LUI__YA_NPBD0PAUlua_State___Z(uVar4,uVar7,plVar1);
+    if (cVar6 != '\0') {
+      _LUI_SetTableInt_LUI__YAXPBDHPAUlua_State___Z(0xffffffff82009bfc,uVar3,LUI::LUI_luaVM);
+      _LUI_EndEvent_LUI__YAXPAUlua_State___Z(LUI::LUI_luaVM);
+    }
+  }
+LAB_825e85e4:
+  __restgprlr_29();
+  return;
 }
 
 
@@ -236,8 +338,34 @@ void _Com_LocalClient_SetBeingUsed__YAXW4LocalClientNum_t___N_Z(void)
 void _Com_LocalClients_NoneBeingUsed__YA_NXZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  undefined8 in_r0;
+  char cVar1;
+  uint uVar2;
+  uint uVar3;
+  
   __savegprlr_27();
+  uVar3 = 0;
+  while( true ) {
+    if (uVar3 == 0xffffffff) {
+      uVar2 = 0;
+    }
+    else {
+      if ((3 < uVar3) &&
+         (cVar1 = Assert_MyHandler(0xffffffff8209db64,0x12a,0,0xffffffff82000f40,0xffffffff82000f70,
+                                   uVar3,4), cVar1 == '\0')) {
+        trapWord(0x1f,in_r0,0x16);
+      }
+      uVar2 = (uint)(&clientGameStates)[uVar3 * 5] & 1;
+    }
+    if (uVar2 != 0) break;
+    uVar3 = uVar3 + 1;
+    if (3 < (int)uVar3) {
+      __restgprlr_27(1);
+      return;
+    }
+  }
+  __restgprlr_27(0);
+  return;
 }
 
 
@@ -246,8 +374,34 @@ void _Com_LocalClients_NoneBeingUsed__YA_NXZ(void)
 void _Com_LocalClients_GetUsedControllerCount__YAHXZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  undefined8 in_r0;
+  char cVar1;
+  uint uVar2;
+  longlong lVar3;
+  uint uVar4;
+  
   __savegprlr_26();
+  lVar3 = 0;
+  uVar4 = 0;
+  do {
+    if (uVar4 == 0xffffffff) {
+      uVar2 = 0;
+    }
+    else {
+      if ((3 < uVar4) &&
+         (cVar1 = Assert_MyHandler(0xffffffff8209db64,0x12a,0,0xffffffff82000f40,0xffffffff82000f70,
+                                   uVar4,4), cVar1 == '\0')) {
+        trapWord(0x1f,in_r0,0x16);
+      }
+      uVar2 = (uint)(&clientGameStates)[uVar4 * 5] & 1;
+    }
+    if (uVar2 != 0) {
+      lVar3 = lVar3 + 1;
+    }
+    uVar4 = uVar4 + 1;
+  } while ((int)uVar4 < 4);
+  __restgprlr_26(lVar3);
+  return;
 }
 
 
@@ -256,8 +410,36 @@ void _Com_LocalClients_GetUsedControllerCount__YAHXZ(void)
 void _Com_ControllerIndexFromCompressedUsedClientIndex__YA_AW4ControllerIndex_t__H_Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined8 in_r0;
+  undefined8 uVar1;
+  char cVar3;
+  undefined8 uVar2;
+  longlong lVar4;
+  int iVar5;
+  
+  uVar1 = __savegprlr_29();
+  iVar5 = 0;
+  lVar4 = 0;
+  do {
+    cVar3 = _Com_LocalClient_IsBeingUsed__YA_NW4LocalClientNum_t___Z(lVar4);
+    if (cVar3 != '\0') {
+      if (iVar5 == (int)uVar1) {
+        _Com_LocalClient_GetControllerIndex__YA_AW4ControllerIndex_t__W4LocalClientNum_t___Z(lVar4);
+        __restgprlr_29();
+        return;
+      }
+      iVar5 = iVar5 + 1;
+    }
+    lVar4 = lVar4 + 1;
+  } while ((int)lVar4 < 4);
+  uVar2 = _Com_LocalClients_GetUsedControllerCount__YAHXZ();
+  uVar1 = _va__YAPADPBDZZ(0xffffffff8209dc28,uVar1,uVar2);
+  cVar3 = Assert_MyHandler(0xffffffff8209db64,0x1ae,0,0xffffffff8225c6da,uVar1);
+  if (cVar3 == '\0') {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  __restgprlr_29(0);
+  return;
 }
 
 
@@ -441,11 +623,9 @@ void _Com_GetPrimaryClientNetID__YA_AW4netsrc_t__XZ(void)
 }
 
 
-// 825E8C58  Com_LocalClient_LastInput_Set  (line unknown)
+// 825E8C58  ?Com_LocalClient_LastInput_Set@@YAXW4LocalClientNum_t@@W4LastInput_t@@@Z  (line unknown)
 
-/* void __cdecl Com_LocalClient_LastInput_Set(enum LocalClientNum_t,enum LastInput_t) */
-
-void Com_LocalClient_LastInput_Set(LocalClientNum_t param_1,LastInput_t param_2)
+void _Com_LocalClient_LastInput_Set__YAXW4LocalClientNum_t__W4LastInput_t___Z(void)
 
 {
   return;
@@ -462,12 +642,83 @@ undefined8 _Com_LocalClient_LastInput_Get__YA_AW4LastInput_t__W4LocalClientNum_t
 
 
 // 825E8C68  ?SwapClients@@YAXW4LocalClientNum_t@@0@Z  (line unknown)
+// global clientConnections 831052dc HighGlobal clientConnection_t * (4)
+// ptradd PTRADD 831052dc -1 1
+// ptradd PTRADD 831052dc -1 1
+// ptradd PTRADD 831052dc -1 1
+// ptradd PTRADD 831052dc -1 1
 
-void _SwapClients__YAXW4LocalClientNum_t__0_Z(void)
+void _SwapClients__YAXW4LocalClientNum_t__0_Z(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_26();
+  int iVar1;
+  int iVar2;
+  ulonglong uVar3;
+  void *_Dst;
+  char cVar4;
+  longlong lVar5;
+  longlong lVar6;
+  longlong lVar7;
+  undefined4 *puVar8;
+  longlong lVar9;
+  longlong lVar10;
+  undefined1 auStack_4c0 [12];
+  undefined4 auStack_4b4 [9];
+  undefined1 auStack_490 [1168];
+  
+  uVar3 = __savegprlr_26();
+  __0LargeLocal__QAA_H_Z(auStack_4c0,0x358a8);
+  _Dst = (void *)_GetBuf_LargeLocal__QAAPAXXZ(auStack_4c0);
+  iVar1 = (int)uVar3;
+  memcpy(auStack_490,&clientUIActives + iVar1 * 0x116,0x458);
+  iVar2 = (int)param_2;
+  memcpy(&clientUIActives + iVar1 * 0x116,&clientUIActives + iVar2 * 0x116,0x458);
+  memcpy(&clientUIActives + iVar2 * 0x116,auStack_490,0x458);
+  lVar6 = (uVar3 + (uVar3 & 0x3fffffff) * 4 & 0x3fffffff) * 4;
+  puVar8 = auStack_4b4;
+  lVar7 = lVar6 + -0x7c33b8a4;
+  lVar9 = 5;
+  do {
+    lVar7 = lVar7 + 4;
+    puVar8 = puVar8 + 1;
+    *puVar8 = *(undefined4 *)lVar7;
+    lVar9 = lVar9 + -1;
+  } while (lVar9 != 0);
+  lVar9 = lVar6 + -0x7c33b8a4;
+  lVar5 = (param_2 + (param_2 & 0x3fffffff) * 4 & 0x3fffffff) * 4;
+  lVar10 = 5;
+  lVar7 = lVar5 + -0x7c33b8a4;
+  do {
+    lVar7 = lVar7 + 4;
+    lVar9 = lVar9 + 4;
+    *(undefined4 *)lVar9 = *(undefined4 *)lVar7;
+    lVar10 = lVar10 + -1;
+  } while (lVar10 != 0);
+  lVar7 = lVar5 + -0x7c33b8a4;
+  puVar8 = auStack_4b4;
+  lVar9 = 5;
+  do {
+    puVar8 = puVar8 + 1;
+    lVar7 = lVar7 + 4;
+    *(undefined4 *)lVar7 = *puVar8;
+    lVar9 = lVar9 + -1;
+  } while (lVar9 != 0);
+  *(int *)((int)&DAT_83cc4764 + (int)lVar6) = iVar1;
+  *(int *)((int)&DAT_83cc4764 + (int)lVar5) = iVar2;
+  cVar4 = _Com_LocalClient_IsPrimary__YA_NW4LocalClientNum_t___Z(uVar3);
+  if ((cVar4 != '\0') ||
+     (cVar4 = _Com_LocalClient_IsPrimary__YA_NW4LocalClientNum_t___Z(param_2), param_2 = uVar3,
+     cVar4 != '\0')) {
+    _Com_LocalClient_SetPrimary__YAXW4LocalClientNum_t___N_Z(param_2,1);
+  }
+  if (clientConnections != (clientConnection_t *)0x0) {
+    memcpy(_Dst,clientConnections + iVar1 * 0x358a8,0x358a8);
+    memcpy(clientConnections + iVar1 * 0x358a8,clientConnections + iVar2 * 0x358a8,0x358a8);
+    memcpy(clientConnections + iVar2 * 0x358a8,_Dst,0x358a8);
+  }
+  __1LargeLocal__QAA_XZ(auStack_4c0);
+  __restgprlr_26();
+  return;
 }
 
 
@@ -476,8 +727,78 @@ void _SwapClients__YAXW4LocalClientNum_t__0_Z(void)
 void _Com_LocalClients_CompressClients__YAXXZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  undefined8 in_r0;
+  char cVar1;
+  longlong lVar2;
+  longlong lVar3;
+  int *piVar4;
+  int *piVar5;
+  longlong lVar6;
+  longlong lVar7;
+  longlong lVar8;
+  longlong lVar9;
+  int iVar10;
+  
   __savegprlr_25();
+  lVar8 = 0;
+  lVar6 = 0;
+  do {
+    cVar1 = _Com_LocalClient_IsBeingUsed__YA_NW4LocalClientNum_t___Z(lVar8);
+    lVar7 = lVar8;
+    if (cVar1 == '\0') {
+      lVar9 = lVar8 + 1;
+      iVar10 = (int)lVar9;
+      while (lVar7 = lVar6, iVar10 < 4) {
+        cVar1 = _Com_LocalClient_IsBeingUsed__YA_NW4LocalClientNum_t___Z(lVar9);
+        if (cVar1 != '\0') {
+          _SwapClients__YAXW4LocalClientNum_t__0_Z(lVar8,lVar9);
+          lVar7 = lVar8;
+          break;
+        }
+        lVar9 = lVar9 + 1;
+        iVar10 = (int)lVar9;
+      }
+    }
+    lVar8 = lVar8 + 1;
+    lVar6 = lVar7;
+    if (3 < (int)lVar8) {
+      lVar7 = lVar7 + 1;
+      if (0 < lVar7) {
+        piVar5 = &DAT_83cc4768;
+        lVar6 = 0;
+        do {
+          cVar1 = _Com_LocalClient_IsBeingUsed__YA_NW4LocalClientNum_t___Z(lVar6);
+          if ((cVar1 == '\0') &&
+             (cVar1 = Assert_MyHandler(0xffffffff8209db64,0x86,0,0xffffffff8209dd2c,
+                                       0xffffffff8225c6da), cVar1 == '\0')) {
+            trapWord(0x1f,in_r0,0x16);
+          }
+          lVar8 = lVar6 + 1;
+          if ((int)lVar8 < (int)lVar7) {
+            lVar2 = lVar7 - lVar8;
+            lVar9 = lVar6;
+            lVar3 = lVar8;
+            piVar4 = piVar5;
+            do {
+              piVar4 = piVar4 + 5;
+              if (*piVar4 < *piVar5) {
+                lVar9 = lVar3;
+              }
+              lVar3 = lVar3 + 1;
+              lVar2 = lVar2 + -1;
+            } while (lVar2 != 0);
+            if ((int)lVar9 != (int)lVar6) {
+              _SwapClients__YAXW4LocalClientNum_t__0_Z(lVar6);
+            }
+          }
+          piVar5 = piVar5 + 5;
+          lVar6 = lVar8;
+        } while ((int)lVar8 < (int)lVar7);
+      }
+      __restgprlr_25();
+      return;
+    }
+  } while( true );
 }
 
 
@@ -486,7 +807,40 @@ void _Com_LocalClients_CompressClients__YAXXZ(void)
 void _Com_LocalClients_GetFirstActive__YA_AW4LocalClientNum_t__XZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  undefined8 in_r0;
+  char cVar1;
+  int iVar2;
+  int *piVar3;
+  ulonglong uVar4;
+  
   __savegprlr_26();
+  uVar4 = 0;
+  do {
+    if ((3 < (uVar4 & 0xffffffff)) &&
+       (cVar1 = Assert_MyHandler(0xffffffff8209db64,0x1cf,0,0xffffffff8208ad34,0xffffffff8208ad60,
+                                 uVar4,4), cVar1 == '\0')) {
+      trapWord(0x1f,in_r0,0x16);
+    }
+    iVar2 = 0;
+    piVar3 = &DAT_83cc4768;
+    do {
+      if (*piVar3 == (int)uVar4) {
+        iVar2 = (&DAT_83cc4764)[iVar2 * 5];
+        if ((iVar2 != -1) &&
+           (cVar1 = _CL_LocalClient_IsActive__YA_NW4LocalClientNum_t___Z(iVar2), cVar1 != '\0')) {
+          __restgprlr_26(iVar2);
+          return;
+        }
+        break;
+      }
+      piVar3 = piVar3 + 5;
+      iVar2 = iVar2 + 1;
+    } while ((int)piVar3 < -0x7c33b848);
+    uVar4 = uVar4 + 1;
+    if (3 < (int)uVar4) {
+      __restgprlr_26(0xffffffffffffffff);
+      return;
+    }
+  } while( true );
 }
 

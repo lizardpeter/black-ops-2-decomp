@@ -68,22 +68,45 @@ void _setAlignedReallocateFunc_bdMemory__SAXQ6APAXPAXII_Z_Z
 
 
 // 82C10AA0  ?allocate@bdMemory@@SAPAXI@Z  (line unknown)
+// global m_allocateFunc 84f16540 HighGlobal _func_void_ptr_uint * (4)
 
 void _allocate_bdMemory__SAPAXI_Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  uint uVar1;
+  void *pvVar2;
+  
+  uVar1 = __savegprlr_28();
+  pvVar2 = (void *)0x0;
+  if (bdMemory::m_allocateFunc != (_func_void_ptr_uint *)0x0) {
+    bdMutex::lock(&g_MemoryThreadLock);
+    pvVar2 = (*bdMemory::m_allocateFunc)(uVar1);
+    bdMutex::unlock(&g_MemoryThreadLock);
+    if (pvVar2 == (void *)0x0) {
+      DebugBreak();
+    }
+  }
+  __restgprlr_28(pvVar2);
+  return;
 }
 
 
 // 82C10B08  ?deallocate@bdMemory@@SAXPAX@Z  (line unknown)
+// global m_deallocateFunc 84f16544 HighGlobal _func_void_void_ptr * (4)
 
 void _deallocate_bdMemory__SAXPAX_Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  void *pvVar1;
+  
+  pvVar1 = (void *)__savegprlr_29();
+  if (bdMemory::m_deallocateFunc != (_func_void_void_ptr *)0x0) {
+    bdMutex::lock(&g_MemoryThreadLock);
+    (*bdMemory::m_deallocateFunc)(pvVar1);
+    bdMutex::unlock(&g_MemoryThreadLock);
+  }
+  __restgprlr_29();
+  return;
 }
 
 

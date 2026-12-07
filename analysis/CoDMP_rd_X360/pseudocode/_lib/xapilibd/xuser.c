@@ -147,31 +147,89 @@ void XUserGetSigninState(void)
 
 // 8304EFE0  XUserAreUsersFriends  (line unknown)
 
-void XUserAreUsersFriends(void)
+void XUserAreUsersFriends
+               (undefined8 param_1,ulonglong param_2,ulonglong param_3,undefined8 param_4,
+               ulonglong param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_26();
+  ulonglong uVar1;
+  
+  uVar1 = __savegprlr_26();
+  if ((3 < (uVar1 & 0xffffffff)) && ((uVar1 & 0xffffffff) != 0xff)) {
+    RtlRip(0xffffffff8221a254,0xffffffff8221a1f8,0);
+  }
+  if (((param_2 & 0xffffffff) == 0) || ((param_3 & 0xffffffff) == 0)) {
+    RtlRip(0xffffffff8221a254,0xffffffff8221a1d0,0);
+  }
+  if ((param_5 & 0xffffffff) != 0) {
+    RtlRip(0xffffffff8221a254,0xffffffff8221a1b8,0);
+  }
+  XamUserAreUsersFriends(uVar1,param_2,param_3,param_4,param_5);
+  __restgprlr_26();
+  return;
 }
 
 
 // 8304F090  XUserCheckPrivilege  (line unknown)
 
-void XUserCheckPrivilege(void)
+void XUserCheckPrivilege(undefined8 param_1,undefined8 param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  ulonglong uVar1;
+  uint uVar3;
+  int iVar4;
+  undefined8 uVar2;
+  ulonglong uVar5;
+  
+  uVar1 = __savegprlr_28();
+  if ((3 < (uVar1 & 0xffffffff)) && ((uVar1 & 0xffffffff) != 0xff)) {
+    RtlRip(0xffffffff8221a280,0xffffffff8221a1f8,0);
+  }
+  if ((param_3 & 0xffffffff) == 0) {
+    RtlRip(0xffffffff8221a280,0xffffffff8221a26c,0);
+  }
+  uVar3 = XamGetSystemVersion();
+  if (uVar3 < 0x20096b00) {
+    if ((uVar1 & 0xffffffff) == 0xff) {
+      uVar5 = 0;
+      do {
+        iVar4 = XamUserGetSigninState(uVar5);
+        if (iVar4 == 1) goto LAB_8304f130;
+        uVar5 = uVar5 + 1;
+      } while ((uVar5 & 0xffffffff) < 4);
+    }
+    else {
+      iVar4 = XamUserGetSigninState(uVar1);
+      if (iVar4 == 1) {
+LAB_8304f130:
+        uVar2 = 0x4dd;
+        *(undefined4 *)param_3 = 0;
+        goto LAB_8304f160;
+      }
+    }
+  }
+  uVar2 = XamUserCheckPrivilege(uVar1,param_2,param_3);
+LAB_8304f160:
+  __restgprlr_28(uVar2);
+  return;
 }
 
 
 // 8304F168  XUserAwardGamerPicture  (line unknown)
 
-void XUserAwardGamerPicture(void)
+void XUserAwardGamerPicture
+               (undefined8 param_1,ulonglong param_2,ulonglong param_3,undefined8 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined8 uVar1;
+  
+  uVar1 = __savegprlr_29();
+  if ((param_3 & 0xffffffff) != 0) {
+    RtlRip(0xffffffff8221a29c,0xffffffff8221a2b4,0);
+  }
+  XamWriteGamerTile(uVar1,0,param_2 | 0x20000,param_2 | 0x10000,1,param_4);
+  __restgprlr_29();
+  return;
 }
 
 

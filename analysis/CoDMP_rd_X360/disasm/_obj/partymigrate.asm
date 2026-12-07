@@ -2552,7 +2552,7 @@ LAB_82532278:
   825322EC  EBE1FFF0             ld r31,-0x10(r1)
   825322F0  4E800020             blr
 
-; 825322F8  PartyMigrate_HandleTestPacket  (line unknown)
+; 825322F8  ?PartyMigrate_HandleTestPacket@@YAXW4ControllerIndex_t@@Unetadr_t@@PAUmsg_t@@@Z  (line unknown)
   825322F8  7D8802A6             mfspr r12,LR
   825322FC  9181FFF8             stw r12,-0x8(r1)
   82532300  9421FF90             stwu r1,-0x70(r1)
@@ -2710,7 +2710,7 @@ LAB_82532530:
   8253253C  7D8803A6             mtspr LR,r12
   82532540  4E800020             blr
 
-; 82532548  sendTestPacketAck  (line unknown)
+; 82532548  ?sendTestPacketAck@@YAXW4ControllerIndex_t@@Unetadr_t@@HH@Z  (line unknown)
   82532548  7D8802A6             mfspr r12,LR
   8253254C  9181FFF8             stw r12,-0x8(r1)
   82532550  9421FF20             stwu r1,-0xe0(r1)
@@ -2726,8 +2726,63 @@ LAB_82532530:
   82532578  38800000             li r4,0x0
   8253257C  38610091             addi r3,r1,0x91
   82532580  48BEE891             bl 0x83120e10
+  82532584  38A00020             li r5,0x20
+  82532588  38810090             addi r4,r1,0x90
+  8253258C  38610050             addi r3,r1,0x50
+  82532590  4833B1E1             bl 0x8286d770
+  82532594  3D408203             lis r10,-0x7dfd
+  82532598  388A47A4             addi r4,r10,0x47a4
+  8253259C  38610050             addi r3,r1,0x50
+  825325A0  4833C901             bl 0x8286eea0
+  825325A4  38610050             addi r3,r1,0x50
+  825325A8  48340B61             bl 0x82873108
+  825325AC  80810124             lwz r4,0x124(r1)
+  825325B0  38610050             addi r3,r1,0x50
+  825325B4  4833BE6D             bl 0x8286e420
+  825325B8  8081011C             lwz r4,0x11c(r1)
+  825325BC  38610050             addi r3,r1,0x50
+  825325C0  483410D9             bl 0x82873698
+  825325C4  81210064             lwz r9,0x64(r1)
+  825325C8  912100C4             stw r9,0xc4(r1)
+  825325CC  81010058             lwz r8,0x58(r1)
+  825325D0  910100C8             stw r8,0xc8(r1)
+  825325D4  38E100B0             addi r7,r1,0xb0
+  825325D8  38C10100             addi r6,r1,0x100
+  825325DC  38A7FFFC             subi r5,r7,0x4
+  825325E0  90A100CC             stw r5,0xcc(r1)
+  825325E4  3886FFFC             subi r4,r6,0x4
+  825325E8  908100D0             stw r4,0xd0(r1)
+  825325EC  38600005             li r3,0x5
+  825325F0  906100D4             stw r3,0xd4(r1)
+  825325F4  816100D4             lwz r11,0xd4(r1)
+  825325F8  7D6903A6             mtspr CTR,r11
+LAB_825325fc:
+  825325FC  814100CC             lwz r10,0xcc(r1)
+  82532600  392A0004             addi r9,r10,0x4
+  82532604  912100CC             stw r9,0xcc(r1)
+  82532608  810100D0             lwz r8,0xd0(r1)
+  8253260C  38E80004             addi r7,r8,0x4
+  82532610  90E100D0             stw r7,0xd0(r1)
+  82532614  80C100D0             lwz r6,0xd0(r1)
+  82532618  80A60000             lwz r5,0x0(r6)
+  8253261C  808100CC             lwz r4,0xcc(r1)
+  82532620  90A40000             stw r5,0x0(r4)
+  82532624  4200FFD8             bdnz 0x825325fc
+  82532628  806100F4             lwz r3,0xf4(r1)
+  8253262C  48309375             bl 0x8283b9a0
+  82532630  E88100B0             ld r4,0xb0(r1)
+  82532634  E8A100B8             ld r5,0xb8(r1)
+  82532638  816100C0             lwz r11,0xc0(r1)
+  8253263C  796607C6             rldicr r6,r11,0x20,0x1f
+  82532640  80E100C8             lwz r7,0xc8(r1)
+  82532644  810100C4             lwz r8,0xc4(r1)
+  82532648  4834A4F9             bl 0x8287cb40
+  8253264C  382100E0             addi r1,r1,0xe0
+  82532650  8181FFF8             lwz r12,-0x8(r1)
+  82532654  7D8803A6             mtspr LR,r12
+  82532658  4E800020             blr
 
-; 82532660  handleTestPacketAck  (line unknown)
+; 82532660  ?handleTestPacketAck@@YAXW4ControllerIndex_t@@Unetadr_t@@PAUmsg_t@@H@Z  (line unknown)
   82532660  7D8802A6             mfspr r12,LR
   82532664  9181FFF8             stw r12,-0x8(r1)
   82532668  9421FF80             stwu r1,-0x80(r1)
@@ -3789,7 +3844,7 @@ LAB_825335c8:
   825335D4  7D8803A6             mtspr LR,r12
   825335D8  4E800020             blr
 
-; 825335E0  PartyMigrate_ClientFrame  (line unknown)
+; 825335E0  ?PartyMigrate_ClientFrame@@YAXW4ControllerIndex_t@@PAUPartyData_s@@@Z  (line unknown)
   825335E0  7D8802A6             mfspr r12,LR
   825335E4  9181FFF8             stw r12,-0x8(r1)
   825335E8  FBE1FFF0             std r31,-0x10(r1)
@@ -4269,7 +4324,7 @@ LAB_82533cb4:
   82533CC4  EBE1FFF0             ld r31,-0x10(r1)
   82533CC8  4E800020             blr
 
-; 82533CD0  sendHostAnnounceToParty  (line unknown)
+; 82533CD0  ?sendHostAnnounceToParty@@YAXPAUPartyData_s@@W4ControllerIndex_t@@@Z  (line unknown)
   82533CD0  7D8802A6             mfspr r12,LR
   82533CD4  9181FFF8             stw r12,-0x8(r1)
   82533CD8  9421FF70             stwu r1,-0x90(r1)
@@ -4381,7 +4436,7 @@ LAB_82533e5c:
   82533E64  7D8803A6             mtspr LR,r12
   82533E68  4E800020             blr
 
-; 82533E70  quitOrBecomeHost  (line unknown)
+; 82533E70  ?quitOrBecomeHost@@YAXPAUPartyData_s@@W4ControllerIndex_t@@@Z  (line unknown)
   82533E70  7D8802A6             mfspr r12,LR
   82533E74  9181FFF8             stw r12,-0x8(r1)
   82533E78  9421FFA0             stwu r1,-0x60(r1)
@@ -4579,7 +4634,7 @@ LAB_82534124:
   8253412C  7D8803A6             mtspr LR,r12
   82534130  4E800020             blr
 
-; 82534138  PartyMigrate_HostRead  (line unknown)
+; 82534138  ?PartyMigrate_HostRead@@YAXPAUPartyData_s@@W4ControllerIndex_t@@PAUmsg_t@@Unetadr_t@@@Z  (line unknown)
   82534138  7D8802A6             mfspr r12,LR
   8253413C  9181FFF8             stw r12,-0x8(r1)
   82534140  9421FFA0             stwu r1,-0x60(r1)
@@ -5545,7 +5600,7 @@ LAB_82534f34:
   82534F3C  7D8803A6             mtspr LR,r12
   82534F40  4E800020             blr
 
-; 82534F48  PartyMigrate_IsDebugEnabled  (line unknown)
+; 82534F48  ?PartyMigrate_IsDebugEnabled@@YA_NXZ  (line unknown)
   82534F48  7D8802A6             mfspr r12,LR
   82534F4C  9181FFF8             stw r12,-0x8(r1)
   82534F50  9421FFA0             stwu r1,-0x60(r1)
@@ -5876,7 +5931,7 @@ LAB_825353fc:
   82535404  7D8803A6             mtspr LR,r12
   82535408  4E800020             blr
 
-; 82535410  PartyMigrate_GetDebugInfoAsString  (line unknown)
+; 82535410  ?PartyMigrate_GetDebugInfoAsString@@YAPBDPAUPartyData_s@@@Z  (line unknown)
   82535410  7D8802A6             mfspr r12,LR
   82535414  9181FFF8             stw r12,-0x8(r1)
   82535418  FBE1FFF0             std r31,-0x10(r1)
@@ -6107,7 +6162,7 @@ LAB_82535728:
   8253574C  F92A01D8             std r9,0x1d8(r10)
   82535750  4E800020             blr
 
-; 82535758  PartyMigrate_GetPingsAsString  (line unknown)
+; 82535758  ?PartyMigrate_GetPingsAsString@@YAHPADH@Z  (line unknown)
   82535758  7D8802A6             mfspr r12,LR
   8253575C  9181FFF8             stw r12,-0x8(r1)
   82535760  FBE1FFF0             std r31,-0x10(r1)

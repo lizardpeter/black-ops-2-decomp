@@ -3,3 +3,67 @@
 ; 8303FB48  ?TrainEDRAM@D3D@@YAHPAVCDevice@1@KH@Z  (line unknown)
   8303FB48  7D8802A6             mfspr r12,LR
   8303FB4C  480E1E8D             bl 0x831219d8
+  8303FB50  9421F770             stwu r1,-0x890(r1)
+  8303FB54  7C7F1B78             or r31,r3,r3
+  8303FB58  7C9E2378             or r30,r4,r4
+  8303FB5C  7CBD2B78             or r29,r5,r5
+  8303FB60  7DAD6B78             or r13,r13,r13
+  8303FB64  484343A5             bl 0x83473f08
+  8303FB68  3F808200             lis r28,-0x7e00
+  8303FB6C  807C0ABC             lwz r3,0xabc(r28)
+  8303FB70  48433759             bl 0x834732c8
+  8303FB74  2F1D0000             cmpwi cr6,r29,0x0
+  8303FB78  419A000C             beq cr6,0x8303fb84
+  8303FB7C  38600000             li r3,0x0
+  8303FB80  48434379             bl 0x83473ef8
+LAB_8303fb84:
+  8303FB84  39600000             li r11,0x0
+  8303FB88  39000800             li r8,0x800
+  8303FB8C  91610054             stw r11,0x54(r1)
+  8303FB90  38E10060             addi r7,r1,0x60
+  8303FB94  91610050             stw r11,0x50(r1)
+  8303FB98  38C10054             addi r6,r1,0x54
+  8303FB9C  38A01000             li r5,0x1000
+  8303FBA0  38810050             addi r4,r1,0x50
+  8303FBA4  7FC3F378             or r3,r30,r30
+  8303FBA8  48434341             bl 0x83473ee8
+  8303FBAC  2C030000             cmpwi r3,0x0
+  8303FBB0  41820078             beq 0x8303fc28
+  8303FBB4  2F1D0000             cmpwi cr6,r29,0x0
+  8303FBB8  409A000C             bne cr6,0x8303fbc4
+  8303FBBC  7FE3FB78             or r3,r31,r31
+  8303FBC0  4BFA99C9             bl 0x82fe9588
+LAB_8303fbc4:
+  8303FBC4  38801000             li r4,0x1000
+  8303FBC8  7FE3FB78             or r3,r31,r31
+  8303FBCC  4BFA979D             bl 0x82fe9368
+  8303FBD0  39630004             addi r11,r3,0x4
+  8303FBD4  39000800             li r8,0x800
+  8303FBD8  91610050             stw r11,0x50(r1)
+  8303FBDC  38E10060             addi r7,r1,0x60
+  8303FBE0  38C10054             addi r6,r1,0x54
+  8303FBE4  38A01000             li r5,0x1000
+  8303FBE8  38810050             addi r4,r1,0x50
+  8303FBEC  7FC3F378             or r3,r30,r30
+  8303FBF0  484342F9             bl 0x83473ee8
+  8303FBF4  81610050             lwz r11,0x50(r1)
+  8303FBF8  7C7D1B78             or r29,r3,r3
+  8303FBFC  388BFFFC             subi r4,r11,0x4
+  8303FC00  7FE3FB78             or r3,r31,r31
+  8303FC04  90810050             stw r4,0x50(r1)
+  8303FC08  4BFA5C51             bl 0x82fe5858
+  8303FC0C  7FE3FB78             or r3,r31,r31
+  8303FC10  80810050             lwz r4,0x50(r1)
+  8303FC14  4BFA57DD             bl 0x82fe53f0
+  8303FC18  7FE3FB78             or r3,r31,r31
+  8303FC1C  4BFA996D             bl 0x82fe9588
+  8303FC20  2F1D0000             cmpwi cr6,r29,0x0
+  8303FC24  409AFFA0             bne cr6,0x8303fbc4
+LAB_8303fc28:
+  8303FC28  807C0ABC             lwz r3,0xabc(r28)
+  8303FC2C  4843368D             bl 0x834732b8
+  8303FC30  484342A9             bl 0x83473ed8
+  8303FC34  7DCE7378             or r14,r14,r14
+  8303FC38  38600001             li r3,0x1
+  8303FC3C  38210890             addi r1,r1,0x890
+  8303FC40  480E1DE8             b 0x83121a28

@@ -3,3 +3,24 @@
 ; 82B68358  DuplicateHandle  (line unknown)
   82B68358  7D8802A6             mfspr r12,LR
   82B6835C  481986E1             bl 0x82d00a3c
+  82B68360  9421FF90             stwu r1,-0x70(r1)
+  82B68364  7C9F2378             or r31,r4,r4
+  82B68368  7CDE3378             or r30,r6,r6
+  82B6836C  7D3D4B78             or r29,r9,r9
+  82B68370  7DAD6B78             or r13,r13,r13
+  82B68374  7FA5EB78             or r5,r29,r29
+  82B68378  7FC4F378             or r4,r30,r30
+  82B6837C  7FE3FB78             or r3,r31,r31
+  82B68380  481D44E1             bl 0x82d3c860
+  82B68384  2C030000             cmpwi r3,0x0
+  82B68388  41800010             blt 0x82b68398
+  82B6838C  7DCE7378             or r14,r14,r14
+  82B68390  38600001             li r3,0x1
+  82B68394  48000010             b 0x82b683a4
+LAB_82b68398:
+  82B68398  48009501             bl 0x82b71898
+  82B6839C  7DCE7378             or r14,r14,r14
+  82B683A0  38600000             li r3,0x0
+LAB_82b683a4:
+  82B683A4  38210070             addi r1,r1,0x70
+  82B683A8  481986E4             b 0x82d00a8c

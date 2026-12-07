@@ -3335,7 +3335,7 @@ LAB_82c6bb64:
   82C6BB6C  7D8803A6             mtspr LR,r12
   82C6BB70  4E800020             blr
 
-; 82C6BB78  LiveGroups_Update  (line unknown)
+; 82C6BB78  ?LiveGroups_Update@@YAXW4ControllerIndex_t@@@Z  (line unknown)
   82C6BB78  7D8802A6             mfspr r12,LR
   82C6BB7C  9181FFF8             stw r12,-0x8(r1)
   82C6BB80  9421FFA0             stwu r1,-0x60(r1)

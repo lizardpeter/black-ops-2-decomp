@@ -3,6 +3,96 @@
 ; 8312FBF0  clearerr_s  (line unknown)
   8312FBF0  7D8802A6             mfspr r12,LR
   8312FBF4  4BFF1DE9             bl 0x831219dc
+  8312FBF8  3BE1FF80             subi r31,r1,0x80
+  8312FBFC  9421FF80             stwu r1,-0x80(r1)
+  8312FC00  907F0094             stw r3,0x94(r31)
+  8312FC04  817F0094             lwz r11,0x94(r31)
+  8312FC08  7D6A0034             cntlzw r10,r11
+  8312FC0C  5549DFFE             rlwinm r9,r10,0x1b,0x1f,0x1f
+  8312FC10  69280001             xori r8,r9,0x1
+  8312FC14  911F0050             stw r8,0x50(r31)
+  8312FC18  80FF0050             lwz r7,0x50(r31)
+  8312FC1C  2F070000             cmpwi cr6,r7,0x0
+  8312FC20  409A0030             bne cr6,0x8312fc50
+  8312FC24  3CC08226             lis r6,-0x7dda
+  8312FC28  38E61F6C             addi r7,r6,0x1f6c
+  8312FC2C  38C00000             li r6,0x0
+  8312FC30  38A00025             li r5,0x25
+  8312FC34  3C808226             lis r4,-0x7dda
+  8312FC38  38843BF0             addi r4,r4,0x3bf0
+  8312FC3C  38600002             li r3,0x2
+  8312FC40  4BFFF8C1             bl 0x8312f500
+  8312FC44  2F030001             cmpwi cr6,r3,0x1
+  8312FC48  409A0008             bne cr6,0x8312fc50
+  8312FC4C  0FE00016             twi r0,0x16
+LAB_8312fc50:
+  8312FC50  807F0050             lwz r3,0x50(r31)
+  8312FC54  2F030000             cmpwi cr6,r3,0x0
+  8312FC58  409A003C             bne cr6,0x8312fc94
+  8312FC5C  480069AD             bl 0x83136608
+  8312FC60  39600016             li r11,0x16
+  8312FC64  91630000             stw r11,0x0(r3)
+  8312FC68  38E00000             li r7,0x0
+  8312FC6C  38C00025             li r6,0x25
+  8312FC70  3D408226             lis r10,-0x7dda
+  8312FC74  38AA3BF0             addi r5,r10,0x3bf0
+  8312FC78  3D208226             lis r9,-0x7dda
+  8312FC7C  38893BD8             addi r4,r9,0x3bd8
+  8312FC80  3D008226             lis r8,-0x7dda
+  8312FC84  38681F6C             addi r3,r8,0x1f6c
+  8312FC88  48010ED1             bl 0x83140b58
+  8312FC8C  38600016             li r3,0x16
+  8312FC90  480000B4             b 0x8312fd44
+LAB_8312fc94:
+  8312FC94  807F0094             lwz r3,0x94(r31)
+  8312FC98  4BFF5E71             bl 0x83125b08
+  8312FC9C  7D084378             or r8,r8,r8
+  8312FCA0  80FF0094             lwz r7,0x94(r31)
+  8312FCA4  80C7000C             lwz r6,0xc(r7)
+  8312FCA8  54C50732             rlwinm r5,r6,0x0,0x1c,0x19
+  8312FCAC  809F0094             lwz r4,0x94(r31)
+  8312FCB0  90A4000C             stw r5,0xc(r4)
+  8312FCB4  807F0094             lwz r3,0x94(r31)
+  8312FCB8  48017871             bl 0x83147528
+  8312FCBC  2F03FFFF             cmpwi cr6,r3,-0x1
+  8312FCC0  419A004C             beq cr6,0x8312fd0c
+  8312FCC4  807F0094             lwz r3,0x94(r31)
+  8312FCC8  48017861             bl 0x83147528
+  8312FCCC  2F03FFFE             cmpwi cr6,r3,-0x2
+  8312FCD0  419A003C             beq cr6,0x8312fd0c
+  8312FCD4  807F0094             lwz r3,0x94(r31)
+  8312FCD8  48017851             bl 0x83147528
+  8312FCDC  7C632E70             srawi r3,r3,0x5
+  8312FCE0  547E103A             rlwinm r30,r3,0x2,0x0,0x1d
+  8312FCE4  3D6085B0             lis r11,-0x7a50
+  8312FCE8  3BABE2A0             subi r29,r11,0x1d60
+  8312FCEC  807F0094             lwz r3,0x94(r31)
+  8312FCF0  48017839             bl 0x83147528
+  8312FCF4  546A06FE             rlwinm r10,r3,0x0,0x1b,0x1f
+  8312FCF8  1D2A0048             mulli r9,r10,0x48
+  8312FCFC  7D1DF02E             lwzx r8,r29,r30
+  8312FD00  7CE84A14             add r7,r8,r9
+  8312FD04  90FF0054             stw r7,0x54(r31)
+  8312FD08  48000010             b 0x8312fd18
+LAB_8312fd0c:
+  8312FD0C  3CC0834F             lis r6,-0x7cb1
+  8312FD10  38A60638             addi r5,r6,0x638
+  8312FD14  90BF0054             stw r5,0x54(r31)
+LAB_8312fd18:
+  8312FD18  809F0054             lwz r4,0x54(r31)
+  8312FD1C  88640004             lbz r3,0x4(r4)
+  8312FD20  7C6B0774             extsb r11,r3
+  8312FD24  556A07FA             rlwinm r10,r11,0x0,0x1f,0x1d
+  8312FD28  813F0054             lwz r9,0x54(r31)
+  8312FD2C  7D480774             extsb r8,r10
+  8312FD30  99090004             stb r8,0x4(r9)
+  8312FD34  7D084378             or r8,r8,r8
+  8312FD38  399F0080             addi r12,r31,0x80
+  8312FD3C  48000011             bl 0x8312fd4c
+  8312FD40  38600000             li r3,0x0
+LAB_8312fd44:
+  8312FD44  383F0080             addi r1,r31,0x80
+  8312FD48  4BFF1CE4             b 0x83121a2c
 
 ; 8312FD80  clearerr  (line unknown)
   8312FD80  7D8802A6             mfspr r12,LR

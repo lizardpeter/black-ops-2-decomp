@@ -328,11 +328,9 @@ undefined8 _Actor_Ambush_IsCurrentAmbushNodeValid__YA_NPAUactor_t___Z(void)
 }
 
 
-// 82B93828  Actor_Ambush_CheckPathToNode  (line unknown)
+// 82B93828  ?Actor_Ambush_CheckPathToNode@@YIHPAUactor_t@@PAUpathnode_t@@@Z  (line unknown)
 
-/* int __fastcall Actor_Ambush_CheckPathToNode(struct actor_t *,struct pathnode_t *) */
-
-int Actor_Ambush_CheckPathToNode(actor_t *param_1,pathnode_t *param_2)
+undefined8 _Actor_Ambush_CheckPathToNode__YIHPAUactor_t__PAUpathnode_t___Z(void)
 
 {
   return 1;

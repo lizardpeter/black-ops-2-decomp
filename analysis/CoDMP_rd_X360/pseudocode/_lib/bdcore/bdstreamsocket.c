@@ -204,13 +204,11 @@ void _close_bdStreamSocket__QAAXXZ(undefined4 *param_1)
 }
 
 
-// 833ED940  getHandle  (line unknown)
+// 833ED940  ?getHandle@bdStreamSocket@@QAAHXZ  (line unknown)
 
-/* public: int __cdecl bdStreamSocket::getHandle(void) */
-
-int __thiscall bdStreamSocket::getHandle(bdStreamSocket *this)
+undefined4 _getHandle_bdStreamSocket__QAAHXZ(undefined4 *param_1)
 
 {
-  return *(int *)this;
+  return *param_1;
 }
 

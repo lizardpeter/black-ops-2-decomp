@@ -599,7 +599,7 @@ LAB_82cb3f8c:
   82CB3F94  7D8803A6             mtspr LR,r12
   82CB3F98  4E800020             blr
 
-; 82CB3FA0  Live_GetConnectedPlayerList  (line unknown)
+; 82CB3FA0  ?Live_GetConnectedPlayerList@@YAHPBUSessionData@@PA_K@Z  (line unknown)
   82CB3FA0  90610014             stw r3,0x14(r1)
   82CB3FA4  9081001C             stw r4,0x1c(r1)
   82CB3FA8  39600000             li r11,0x0

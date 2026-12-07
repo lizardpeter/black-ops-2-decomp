@@ -20,35 +20,297 @@ keyBoardUtitlity _UI_IsKeyboardActive__YA_NXZ(void)
 }
 
 
-// 8265ED60  UI_SetActiveKeyboardType  (line unknown)
+// 8265ED60  ?UI_SetActiveKeyboardType@@YAXH@Z  (line unknown)
+// global DAT_8417778c 8417778c HighGlobal int (4)
+// global uiKeyboard 84177788 HighGlobal keyBoardUtitlity (1)
 
-/* void __cdecl UI_SetActiveKeyboardType(int) */
-
-void UI_SetActiveKeyboardType(int param_1)
+void _UI_SetActiveKeyboardType__YAXH_Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28(param_1);
+  undefined8 in_r0;
+  undefined4 uVar1;
+  char cVar2;
+  
+  uVar1 = __savegprlr_28();
+  if (DAT_8417778c != 0) {
+    cVar2 = Assert_MyHandler(0xffffffff820c3224,0x67,0,0xffffffff820c31f4,0xffffffff8225c6da);
+    if (cVar2 == '\0') {
+      trapWord(0x1f,in_r0,0x16);
+    }
+  }
+  if (uiKeyboard != (keyBoardUtitlity)0x0) {
+    cVar2 = Assert_MyHandler(0xffffffff820c3224,0x68,0,0xffffffff820c31d0,0xffffffff8225c6da);
+    if (cVar2 == '\0') {
+      trapWord(0x1f,in_r0,0x16);
+    }
+  }
+  uiKeyboard = (keyBoardUtitlity)0x1;
+  DAT_8417778c = uVar1;
+  __restgprlr_28();
+  return;
 }
 
 
 // 8265EE10  ?UI_Keyboard_New_f@@YAXXZ  (line unknown)
+// global ui_email_address 83044a40 HighGlobal dvar_t * (4)
 
 void _UI_Keyboard_New_f__YAXXZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  char cVar1;
+  undefined8 uVar2;
+  int iVar4;
+  char *pcVar5;
+  undefined8 uVar3;
+  int iVar6;
+  char *pcVar7;
+  LPCSTR lpMultiByteStr;
+  int iVar8;
+  undefined8 uVar9;
+  LPCSTR pCVar10;
+  bool bVar11;
+  bool bVar12;
+  char local_d0 [208];
+  
   __savegprlr_23();
+  bVar12 = false;
+  bVar11 = false;
+  uVar2 = _Cmd_LocalControllerIndex__YA_AW4ControllerIndex_t__XZ();
+  iVar4 = _Cmd_Argc__YAHXZ();
+  if (((iVar4 != 2) && (iVar4 = _Cmd_Argc__YAHXZ(), iVar4 != 5)) &&
+     (iVar4 = _Cmd_Argc__YAHXZ(), iVar4 != 6)) {
+    _Com_Printf__YAXHPBDZZ(10,0xffffffff820c3338);
+    __restgprlr_23();
+    return;
+  }
+  pcVar5 = (char *)_Cmd_Argv__YAPBDH_Z(1);
+  iVar4 = atoi(pcVar5);
+  if ((iVar4 < 1) || (0x11 < iVar4)) {
+    _Com_Printf__YAXHPBDZZ(10,0xffffffff820c3248,iVar4);
+    __restgprlr_23();
+    return;
+  }
+  if (iVar4 == 1) {
+    uVar3 = _Demo_GetKeyboardTitle__YAPBDXZ();
+    pcVar5 = (char *)_Demo_GetKeyboardDefaultText__YAPBDXZ();
+    iVar6 = _Demo_GetKeyboardTextSize__YAHXZ();
+  }
+  else if (iVar4 == 2) {
+    uVar3 = _UI_SafeTranslateString__YAPBDPBD_Z(0xffffffff820c3318);
+    pcVar5 = (char *)_Dvar_GetString__YAPBDPBUdvar_t___Z(ui_email_address);
+    iVar6 = 0x40;
+  }
+  else if (iVar4 == 3) {
+    uVar3 = _UI_SafeTranslateString__YAPBDPBD_Z(0xffffffff820c32fc);
+    pcVar5 = "";
+    iVar6 = 0x10;
+  }
+  else if (iVar4 == 0x11) {
+    uVar3 = _UI_SafeTranslateString__YAPBDPBD_Z(0xffffffff820c32e4);
+    pcVar5 = "";
+    iVar6 = 0x10;
+  }
+  else if (iVar4 == 4) {
+    uVar3 = _UI_SafeTranslateString__YAPBDPBD_Z(0xffffffff820c32cc);
+    pcVar5 = "";
+    iVar6 = 0x10;
+  }
+  else if (iVar4 == 5) {
+    uVar3 = _UI_SafeTranslateString__YAPBDPBD_Z(0xffffffff820c32b4);
+    pcVar5 = "";
+    iVar6 = 0x19;
+  }
+  else if (iVar4 == 6) {
+    bVar12 = true;
+    uVar3 = _UI_SafeTranslateString__YAPBDPBD_Z(0xffffffff820c329c);
+    pcVar5 = "";
+    iVar6 = 0x28;
+  }
+  else if (iVar4 == 0xf) {
+    uVar3 = _UI_SafeTranslateString__YAPBDPBD_Z(0xffffffff820c3284);
+    pcVar5 = "";
+    iVar6 = 0x80;
+  }
+  else if (iVar4 == 0x10) {
+    bVar12 = true;
+    uVar3 = _UI_SafeTranslateString__YAPBDPBD_Z(0xffffffff820c326c);
+    pcVar5 = "";
+    iVar6 = 0x80;
+  }
+  else if (((iVar4 == 9) || (iVar4 == 10)) || (iVar4 == 0xc)) {
+    uVar3 = _Cmd_Argv__YAPBDH_Z(2);
+    uVar9 = _Cmd_Argv__YAPBDH_Z(3);
+    iVar6 = _I_stricmp__YAHPBD0_Z(uVar9,0xffffffff820c3268);
+    if (iVar6 == 0) {
+      pcVar5 = "";
+    }
+    else {
+      pcVar5 = (char *)_Cmd_Argv__YAPBDH_Z(3);
+    }
+    pcVar7 = (char *)_Cmd_Argv__YAPBDH_Z(4);
+    iVar6 = atoi(pcVar7);
+    pcVar7 = (char *)_Cmd_Argv__YAPBDH_Z(5);
+    iVar8 = atoi(pcVar7);
+    bVar12 = iVar8 != 0;
+  }
+  else if (iVar4 == 0xb) {
+    uVar3 = _Cmd_Argv__YAPBDH_Z(2);
+    uVar9 = _Cmd_Argv__YAPBDH_Z(3);
+    iVar6 = _I_stricmp__YAHPBD0_Z(uVar9,0xffffffff820c3268);
+    if (iVar6 == 0) {
+      pcVar5 = "";
+    }
+    else {
+      pcVar5 = (char *)_Cmd_Argv__YAPBDH_Z(3);
+    }
+    pcVar7 = (char *)_Cmd_Argv__YAPBDH_Z(4);
+    iVar6 = atoi(pcVar7);
+    bVar11 = true;
+  }
+  else if (iVar4 == 0xe) {
+    uVar3 = _UI_SafeTranslateString__YAPBDPBD_Z(0xffffffff820c1e28);
+    pcVar5 = Clan_GetName((ControllerIndex_t)uVar2);
+    iVar6 = 5;
+  }
+  else {
+    uVar3 = _Cmd_Argv__YAPBDH_Z(2);
+    pcVar5 = (char *)_Cmd_Argv__YAPBDH_Z(3);
+    pcVar7 = (char *)_Cmd_Argv__YAPBDH_Z(4);
+    iVar6 = atoi(pcVar7);
+  }
+  lpMultiByteStr =
+       (LPCSTR)_SEH_LocalizeTextMessage__YAPBDPBD0W4msgLocErrType_t___Z(uVar3,0xffffffff820c1e00,0);
+  pCVar10 = lpMultiByteStr;
+  do {
+    cVar1 = *pCVar10;
+    pCVar10 = pCVar10 + 1;
+  } while (cVar1 != '\0');
+  uVar3 = 0xffffffff84baa9e8;
+  MultiByteToWideChar(0xfde9,0,lpMultiByteStr,(int)(pCVar10 + (-1 - (int)lpMultiByteStr)),
+                      (LPWSTR)&guideKeyboardTitle,0x80);
+  *(undefined2 *)((int)&guideKeyboardTitle + (int)(pCVar10 + (-1 - (int)lpMultiByteStr)) * 2) = 0;
+  _I_strncpyz__YAXPADPBDH_Z(0xffffffff84baa928,pcVar5,0x80);
+  iVar8 = _I_strncpyz__YAXPADPBDH_Z(local_d0,pcVar5,0x80);
+  pcVar5 = local_d0;
+  do {
+    cVar1 = *pcVar5;
+    pcVar5 = pcVar5 + 1;
+  } while (cVar1 != '\0');
+  pcVar5 = pcVar5 + (-1 - (int)local_d0);
+  if (pcVar5 != (char *)0x0) {
+    iVar8 = MultiByteToWideChar(0xfde9,0,local_d0,(int)pcVar5,(LPWSTR)&DAT_84177790,0x100);
+  }
+  *(undefined2 *)(&DAT_84177790 + (int)pcVar5 * 2) = 0;
+  if (bVar11) {
+    uVar9 = 0x20;
+  }
+  else if (bVar12) {
+    uVar9 = 0x80;
+  }
+  else if (iVar4 == 2) {
+    uVar9 = 2;
+  }
+  else {
+    iVar8 = _Language_IsAsian__YAHXZ(iVar8);
+    if (iVar8 == 0) {
+      uVar9 = 1;
+    }
+    else {
+      uVar9 = 0x40;
+      uVar3 = 0;
+    }
+  }
+  iVar6 = XShowKeyboardUI(uVar2,uVar9,0xffffffff84177790,uVar3,0,0xffffffff84baa820,iVar6,
+                          0xffffffff84baaae4);
+  if (iVar6 == 0x3e5) {
+    _UI_SetActiveKeyboardType__YAXH_Z(iVar4);
+    __restgprlr_23();
+    return;
+  }
+  _Com_Printf__YAXHPBDZZ(10,0xffffffff820c1ddc);
+  __restgprlr_23();
+  return;
 }
 
 
 // 8265F2E0  ?UI_Keyboard_ParseEmail@@YAHPBD@Z  (line unknown)
+// global PTR_s_()<>@,;:\"[]_82d87cd4 82d87cd4 HighGlobal undefined * (4)
 
 void _UI_Keyboard_ParseEmail__YAHPBD_Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  bool bVar1;
+  char *pcVar2;
+  char *pcVar3;
+  int iVar4;
+  char cVar5;
+  longlong lVar6;
+  char *pcVar7;
+  
+  pcVar2 = (char *)__savegprlr_28();
+  lVar6 = 0;
+  pcVar7 = pcVar2;
+  if (*pcVar2 != '\0') {
+    do {
+      cVar5 = *pcVar7;
+      if ((cVar5 == '\"') && (((pcVar7 == pcVar2 || (pcVar7[-1] == '.')) || (pcVar7[-1] == '\"'))))
+      {
+        pcVar7 = pcVar7 + 1;
+        cVar5 = *pcVar7;
+        while ((cVar5 != '\0' && (cVar5 != '\"'))) {
+          if (cVar5 == '\\') {
+            pcVar7 = pcVar7 + 1;
+            cVar5 = *pcVar7;
+            if (cVar5 != ' ') goto LAB_8265f368;
+          }
+          else {
+LAB_8265f368:
+            if ((cVar5 < ' ') || ('~' < cVar5)) goto LAB_8265f478;
+          }
+          pcVar7 = pcVar7 + 1;
+          cVar5 = *pcVar7;
+        }
+        pcVar7 = pcVar7 + 1;
+        if (cVar5 == '\0') goto LAB_8265f478;
+        if (*pcVar7 == '@') break;
+        bVar1 = *pcVar7 == '.';
+      }
+      else {
+        if (cVar5 == '@') break;
+        iVar4 = (int)cVar5;
+        if ((iVar4 < 0x21) || (0x7e < iVar4)) goto LAB_8265f478;
+        pcVar3 = strchr(PTR_s___<>_________82d87cd4,iVar4);
+        bVar1 = pcVar3 == (char *)0x0;
+      }
+      if (!bVar1) goto LAB_8265f478;
+      pcVar7 = pcVar7 + 1;
+    } while (*pcVar7 != '\0');
+    if ((pcVar7 != pcVar2) && (pcVar7[-1] != '.')) {
+      pcVar7 = pcVar7 + 1;
+      cVar5 = *pcVar7;
+      pcVar2 = pcVar7;
+      if (cVar5 != '\0') {
+        do {
+          iVar4 = (int)cVar5;
+          if (iVar4 == 0x2e) {
+            if ((pcVar2 == pcVar7) || (pcVar2[-1] == '.')) break;
+            lVar6 = lVar6 + 1;
+          }
+          if (((iVar4 < 0x21) || (0x7e < iVar4)) ||
+             (pcVar3 = strchr(PTR_s___<>_________82d87cd4,iVar4), pcVar3 != (char *)0x0)) break;
+          pcVar2 = pcVar2 + 1;
+          cVar5 = *pcVar2;
+          if (cVar5 == '\0') {
+            __restgprlr_28((longlong)((int)lVar6 >> 0x1f) + (ulonglong)(lVar6 != 0));
+            return;
+          }
+        } while( true );
+      }
+    }
+  }
+LAB_8265f478:
+  __restgprlr_28(0);
+  return;
 }
 
 
@@ -99,12 +361,179 @@ void _UI_Keyboard_EmailEntry_f__YAXXZ(void)
 
 
 // 8265F590  ?UI_KeyboardComplete@@YAXW4LocalClientNum_t@@@Z  (line unknown)
+// global DAT_84baaafc 84baaafc HighGlobal int (4)
+// global DAT_8417778c 8417778c HighGlobal int (4)
+// global lui_enabled 8428fb08 HighGlobal dvar_t * (4)
+// global LUI_luaVM 84d40800 HighGlobal lua_State * (4)
+// global uiKeyboard 84177788 HighGlobal keyBoardUtitlity (1)
 
 void _UI_KeyboardComplete__YAXW4LocalClientNum_t___Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_25();
+  bool bVar1;
+  int iVar2;
+  lua_State *plVar3;
+  undefined8 uVar4;
+  undefined8 uVar5;
+  int iVar7;
+  char cVar8;
+  char cVar9;
+  undefined8 uVar6;
+  char cVar10;
+  char *pcVar11;
+  undefined8 uVar12;
+  CHAR local_140 [320];
+  
+  uVar4 = __savegprlr_25();
+  uVar12 = 0xffffffff8225c6da;
+  cVar10 = '\0';
+  uVar5 = _Com_LocalClient_GetControllerIndex__YA_AW4ControllerIndex_t__W4LocalClientNum_t___Z();
+  if (DAT_84baaafc != 0) {
+    if (DAT_84baaafc != 0x4c7) {
+      _Com_PrintError__YAXHPBDZZ(10,0xffffffff820c33f8);
+    }
+    goto LAB_8265f9d8;
+  }
+  WideCharToMultiByte(0xfde9,0,(LPCWSTR)&guideKeyboard_Buffer,-1,local_140,0x100,(LPCSTR)0x0,
+                      (LPBOOL)0x0);
+  _Com_Printf__YAXHPBDZZ(10,0xffffffff82009ccc,local_140);
+  iVar2 = DAT_8417778c;
+  switch(DAT_8417778c) {
+  case 6:
+  case 9:
+  case 0xf:
+  case 0x10:
+    bVar1 = true;
+    break;
+  default:
+    bVar1 = false;
+  }
+  if (bVar1) {
+    _Com_Printf__YAXHPBDZZ(10,0xffffffff820c3434);
+  }
+  else if (DAT_8417778c == 2) {
+    iVar7 = _UI_Keyboard_ParseEmail__YAHPBD_Z(local_140);
+    if (iVar7 == 0) {
+      uVar12 = 0xffffffff820c3420;
+      goto LAB_8265f8d8;
+    }
+  }
+  else if (DAT_8417778c == 0xb) {
+    pcVar11 = local_140;
+    do {
+      cVar8 = *pcVar11;
+      pcVar11 = pcVar11 + 1;
+    } while (cVar8 != '\0');
+    if ((int)pcVar11 - (int)local_140 != 6) {
+      uVar12 = 0xffffffff820c340c;
+      goto LAB_8265f8d8;
+    }
+  }
+  else if (DAT_8417778c == 10) {
+    pcVar11 = local_140;
+    do {
+      cVar8 = *pcVar11;
+      pcVar11 = pcVar11 + 1;
+    } while (cVar8 != '\0');
+    if (((int)pcVar11 - (int)local_140 == 1) ||
+       (cVar8 = _UI_VerifyStringWithAccents__YA_NPBD_Z(local_140), cVar8 == '\0')) {
+LAB_8265f744:
+      uVar12 = 0xffffffff82038020;
+      goto LAB_8265f8d8;
+    }
+  }
+  else if (DAT_8417778c == 0xc) {
+    pcVar11 = local_140;
+    do {
+      cVar8 = *pcVar11;
+      pcVar11 = pcVar11 + 1;
+    } while (cVar8 != '\0');
+    if (((int)pcVar11 - (int)local_140 == 1) ||
+       (cVar9 = _UI_VerifyStringAccountName__YA_NPBD_Z(local_140), cVar8 = cVar10, cVar9 == '\0')) {
+      cVar8 = '\x01';
+      uVar12 = 0xffffffff82038020;
+      cVar10 = cVar8;
+    }
+LAB_8265f8ac:
+    if (cVar8 == '\0') {
+      uVar6 = _Com_LocalClient_GetControllerIndex__YA_AW4ControllerIndex_t__W4LocalClientNum_t___Z
+                        (uVar4);
+      cVar8 = _isBadWord__YA_NW4ControllerIndex_t__PBD_Z(uVar6,local_140);
+      if (cVar8 != '\0') {
+        uVar12 = 0xffffffff82037fd0;
+        goto LAB_8265f8d8;
+      }
+    }
+  }
+  else {
+    if (DAT_8417778c == 9) {
+      pcVar11 = local_140;
+      do {
+        cVar8 = *pcVar11;
+        pcVar11 = pcVar11 + 1;
+      } while (cVar8 != '\0');
+      if ((int)pcVar11 - (int)local_140 == 1) goto LAB_8265f744;
+      cVar8 = _UI_VerifyStringPassword__YA_NPBD_Z(local_140);
+      if (cVar8 != '\0') goto LAB_8265f8dc;
+      uVar12 = 0xffffffff82038020;
+    }
+    else {
+      cVar8 = _UI_VerifyString__YA_NPBDPB_W_Z(local_140,0xffffffff84baa820);
+      if (cVar8 != '\0') {
+        switch(iVar2) {
+        case 1:
+          cVar8 = _Demo_ShouldIgnoreBadWordCheck__YA_NXZ();
+          if (cVar8 == '\0') goto switchD_8265f844_caseD_2;
+        case 3:
+        case 5:
+        case 6:
+        case 0xf:
+        case 0x10:
+        case 0x11:
+          cVar8 = '\x01';
+          break;
+        default:
+switchD_8265f844_caseD_2:
+          cVar8 = '\0';
+        }
+        goto LAB_8265f8ac;
+      }
+      uVar12 = 0xffffffff82038020;
+    }
+LAB_8265f8d8:
+    cVar10 = '\x01';
+  }
+LAB_8265f8dc:
+  if ((cVar10 == '\0') || (DAT_8417778c == 1)) {
+    if (DAT_8417778c == 1) {
+      _Demo_KeyboardComplete__YAXW4LocalClientNum_t__PAD_NPBD_Z(uVar4,local_140,cVar10,uVar12);
+    }
+    else if (DAT_8417778c == 4) {
+      _League_TeamNameEntered__YAXW4ControllerIndex_t__PBD_Z(uVar5,local_140);
+    }
+    cVar10 = _Dvar_GetBool__YA_NPBUdvar_t___Z(lui_enabled);
+    if (cVar10 != '\0') {
+      _Com_LocalClient_GetControllerIndex__YA_AW4ControllerIndex_t__W4LocalClientNum_t___Z(uVar4);
+      plVar3 = LUI::LUI_luaVM;
+      uVar4 = _LUI_CoD_GetRootNameForController_LUI__YAPBDW4ControllerIndex_t___Z();
+      cVar10 = _LUI_BeginEvent_LUI__YA_NPBD0PAUlua_State___Z(uVar4,0xffffffff82037fbc,plVar3);
+      if (cVar10 != '\0') {
+        _LUI_SetTableInt_LUI__YAXPBDHPAUlua_State___Z(0xffffffff8201f310,iVar2,LUI::LUI_luaVM);
+        _LUI_SetTableString_LUI__YAXPBD0PAUlua_State___Z
+                  (0xffffffff82037fb4,local_140,LUI::LUI_luaVM);
+        _LUI_EndEvent_LUI__YAXPAUlua_State___Z(LUI::LUI_luaVM);
+      }
+    }
+  }
+  else {
+    _Com_SetErrorMessage__YAXPBD_Z(uVar12);
+    _UI_OpenErrorPopup__YAXW4LocalClientNum_t___Z(uVar4);
+  }
+LAB_8265f9d8:
+  DAT_8417778c = 0;
+  uiKeyboard = (keyBoardUtitlity)0x0;
+  __restgprlr_25();
+  return;
 }
 
 

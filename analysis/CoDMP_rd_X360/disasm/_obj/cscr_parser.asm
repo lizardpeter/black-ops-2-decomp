@@ -302,7 +302,7 @@ LAB_82b31924:
   82B3192C  7D8803A6             mtspr LR,r12
   82B31930  4E800020             blr
 
-; 82B31938  Scr_GetSourceBuffer  (line unknown)
+; 82B31938  ?Scr_GetSourceBuffer@@YAIW4scriptInstance_t@@PAE@Z  (line unknown)
   82B31938  7D8802A6             mfspr r12,LR
   82B3193C  9181FFF8             stw r12,-0x8(r1)
   82B31940  9421FFA0             stwu r1,-0x60(r1)

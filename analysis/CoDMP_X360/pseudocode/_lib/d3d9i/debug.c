@@ -61,18 +61,129 @@ void _Out_Hang_D3D__QAAXPBDZZ
 void _HangStateDump_D3D__YAXPAVHang_1__Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_23();
+  char cVar1;
+  bool bVar2;
+  int iVar5;
+  ulonglong uVar3;
+  undefined8 uVar4;
+  ulonglong uVar6;
+  char *pcVar7;
+  longlong lVar8;
+  ulonglong uVar9;
+  undefined **ppuVar10;
+  undefined4 *puVar11;
+  uint *puVar12;
+  char local_120 [288];
+  
+  iVar5 = __savegprlr_23();
+  uVar3 = (**(code **)(iVar5 + 4))(0x5d0);
+  bVar2 = false;
+  _Out_Hang_D3D__QAAXPBDZZ(iVar5,0xffffffff821e5328,0xffffffff821e533c,uVar3);
+  lVar8 = 0xb;
+  ppuVar10 = &PTR_s_TC_82eb32f4;
+  do {
+    if ((ZEXT48(ppuVar10[-1]) & uVar3) != 0) {
+      if (bVar2) {
+        _Out_Hang_D3D__QAAXPBDZZ(iVar5,0xffffffff820cb150);
+      }
+      _Out_Hang_D3D__QAAXPBDZZ(iVar5,*ppuVar10);
+      bVar2 = true;
+    }
+    lVar8 = lVar8 + -1;
+    ppuVar10 = ppuVar10 + 2;
+  } while (lVar8 != 0);
+  if (!bVar2) {
+    _Out_Hang_D3D__QAAXPBDZZ(iVar5,0xffffffff821e5314);
+  }
+  _Out_Hang_D3D__QAAXPBDZZ(iVar5,0xffffffff82107080);
+  (**(code **)(iVar5 + 8))(0xf11,0);
+  Sleep(1);
+  uVar4 = (**(code **)(iVar5 + 4))(0xf12);
+  _Out_Hang_D3D__QAAXPBDZZ(iVar5,0xffffffff821e5300,0xffffffff821e52ec,uVar4);
+  lVar8 = 0x1e;
+  puVar11 = (undefined4 *)0x82eb3344;
+  do {
+    uVar4 = (**(code **)(iVar5 + 4))(puVar11[1]);
+    puVar11 = puVar11 + 2;
+    _Out_Hang_D3D__QAAXPBDZZ(iVar5,0xffffffff821e5300,*puVar11,uVar4);
+    lVar8 = lVar8 + -1;
+  } while (lVar8 != 0);
+  puVar12 = &DAT_82eb3448;
+  lVar8 = 5;
+  do {
+    _Out_Hang_D3D__QAAXPBDZZ(iVar5,0xffffffff82020d58);
+    uVar3 = 0;
+    if (*puVar12 != 0) {
+      do {
+        RtlSprintf(local_120,0xffffffff821e52d8,puVar12[1],uVar3);
+        uVar9 = uVar3 + 8;
+        while( true ) {
+          uVar6 = (ulonglong)*puVar12;
+          if ((uVar9 & 0xffffffff) < (ulonglong)*puVar12) {
+            uVar6 = uVar9;
+          }
+          if ((uVar6 & 0xffffffff) <= (uVar3 & 0xffffffff)) break;
+          (**(code **)(iVar5 + 8))(puVar12[-4],(int)uVar3 << (puVar12[-1] & 0x3f) | puVar12[-2]);
+          Sleep(1);
+          uVar4 = (**(code **)(iVar5 + 4))(puVar12[-3]);
+          pcVar7 = local_120;
+          do {
+            cVar1 = *pcVar7;
+            pcVar7 = pcVar7 + 1;
+          } while (cVar1 != '\0');
+          RtlSprintf(pcVar7 + (int)(local_120 + (-1 - (int)local_120)),0xffffffff821e52e4,uVar4);
+          uVar3 = uVar3 + 1;
+        }
+        _Out_Hang_D3D__QAAXPBDZZ(iVar5,0xffffffff82009ccc,local_120);
+        uVar3 = uVar9;
+      } while ((uVar9 & 0xffffffff) < (ulonglong)*puVar12);
+    }
+    lVar8 = lVar8 + -1;
+    puVar12 = puVar12 + 6;
+  } while (lVar8 != 0);
+  __restgprlr_23();
+  return;
 }
 
 
 // 82B56308  ?HangTextureDump@D3D@@YAXP6AKK@ZP6AXKK@ZKKKPATGPUTEXTURE_FETCH_CONSTANT@@@Z  (line unknown)
 
-void _HangTextureDump_D3D__YAXP6AKK_ZP6AXKK_ZKKKPATGPUTEXTURE_FETCH_CONSTANT___Z(void)
+void _HangTextureDump_D3D__YAXP6AKK_ZP6AXKK_ZKKKPATGPUTEXTURE_FETCH_CONSTANT___Z
+               (undefined8 param_1,code *param_2,longlong param_3,ulonglong param_4,
+               ulonglong param_5,longlong param_6)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_24();
+  code *pcVar3;
+  ulonglong uVar1;
+  ulonglong uVar2;
+  undefined4 uVar4;
+  longlong lVar5;
+  longlong lVar6;
+  longlong lVar7;
+  
+  pcVar3 = (code *)__savegprlr_24();
+  uVar1 = (*pcVar3)(0xc30);
+  uVar2 = (*pcVar3)(0xd05);
+  (*param_2)(0xd05,(((uVar1 & 0xffffffff) >> 0x10 & 7) - param_3 & 7) << 0x14 |
+                   uVar2 & 0xffffffffff8fffff);
+  if ((param_4 & 0xffffffff) <= (param_5 & 0xffffffff)) {
+    lVar6 = (param_4 + 0xc00) * 6;
+    lVar5 = (param_5 - param_4) + 1;
+    do {
+      lVar7 = 6;
+      do {
+        uVar4 = (*pcVar3)(lVar6);
+        *(undefined4 *)param_6 = uVar4;
+        lVar7 = lVar7 + -1;
+        param_6 = param_6 + 4;
+      } while (lVar7 != 0);
+      lVar5 = lVar5 + -1;
+      lVar6 = lVar6 + 6;
+    } while (lVar5 != 0);
+  }
+  (*param_2)(0xd05,uVar2);
+  __restgprlr_24();
+  return;
 }
 
 
@@ -91,42 +202,405 @@ void _CrashDump_D3D__YAXPAVCDevice_1__Z(int param_1)
 
 // 82B56430  ?HangCommandBufferDump@D3D@@YAXPAVHang@1@KH@Z  (line unknown)
 
-void _HangCommandBufferDump_D3D__YAXPAVHang_1_KH_Z(void)
+void _HangCommandBufferDump_D3D__YAXPAVHang_1_KH_Z(undefined8 param_1,ulonglong param_2,int param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_25();
+  uint *puVar1;
+  int iVar2;
+  undefined8 uVar3;
+  undefined8 uVar4;
+  undefined4 *puVar5;
+  ulonglong uVar6;
+  int iVar7;
+  uint uVar8;
+  uint *puVar9;
+  
+  uVar3 = __savegprlr_25();
+  uVar6 = 0;
+  iVar2 = (int)param_2;
+  if ((((param_2 & 1) == 0) || ((param_2 & 2) != 0)) || ((param_2 & 0xfffffffc) == 0)) {
+    if ((((param_2 & 2) != 0) && ((param_2 & 1) == 0)) && ((param_2 & 0xfffffffc) != 0)) {
+      _Out_Hang_D3D__QAAXPBDZZ(uVar3,0xffffffff821e56b8,param_2 - 2);
+      _Out_Hang_D3D__QAAXPBDZZ(uVar3,0xffffffff821e5668,*(undefined4 *)(iVar2 + 0x7a));
+      uVar8 = 0;
+      if (*(int *)(iVar2 + 0x7a) != 0) {
+        iVar7 = 0;
+        do {
+          puVar5 = (undefined4 *)(iVar7 + *(int *)(iVar2 + 0x82));
+          _Out_Hang_D3D__QAAXPBDZZ(uVar3,0xffffffff821e5624,*puVar5,puVar5[1]);
+          uVar8 = uVar8 + 1;
+          iVar7 = iVar7 + 8;
+        } while (uVar8 < *(uint *)(iVar2 + 0x7a));
+      }
+      goto LAB_82b56544;
+    }
+    uVar4 = 0xffffffff821e5598;
+  }
+  else {
+    param_2 = (ulonglong)*(uint *)(iVar2 + -1);
+    if (param_2 == 0) {
+      _Out_Hang_D3D__QAAXPBDZZ(uVar3,0xffffffff821e57d8);
+      uVar6 = param_2;
+      goto LAB_82b56544;
+    }
+    uVar4 = 0xffffffff821e5748;
+  }
+  _Out_Hang_D3D__QAAXPBDZZ(uVar3,uVar4,param_2);
+  uVar6 = param_2;
+LAB_82b56544:
+  if ((param_3 == 0) && ((uVar6 & 0xffffffff) != 0)) {
+    iVar2 = (int)uVar6;
+    if (*(int *)(iVar2 + 0x98) == 0) {
+      _Out_Hang_D3D__QAAXPBDZZ
+                (uVar3,0xffffffff821e5518,*(undefined4 *)(iVar2 + 0xac),
+                 *(undefined4 *)(iVar2 + 0xa4));
+    }
+    _Out_Hang_D3D__QAAXPBDZZ(uVar3,0xffffffff821e5490);
+    for (puVar1 = *(uint **)(iVar2 + 0x74); puVar1 != (uint *)0x0; puVar1 = (uint *)*puVar1) {
+      uVar8 = 0;
+      puVar9 = puVar1;
+      if (puVar1[1] != 0) {
+        do {
+          _Out_Hang_D3D__QAAXPBDZZ(uVar3,0xffffffff821e5478,puVar9[3],puVar9[2] & 0xffffff);
+          uVar8 = uVar8 + 1;
+          puVar9 = puVar9 + 2;
+        } while (uVar8 < puVar1[1]);
+      }
+    }
+    if (*(int *)(iVar2 + 0x98) == 0) {
+      _Out_Hang_D3D__QAAXPBDZZ(uVar3,0xffffffff821e53e8);
+      _Out_Hang_D3D__QAAXPBDZZ(uVar3,0xffffffff821e5358);
+    }
+  }
+  __restgprlr_25();
+  return;
 }
 
 
-// 82B56620  HangRecognizer  (line unknown)
+// 82B56620  ?HangRecognizer@D3D@@YAXPAUD3DDevice@@P6AXPBD@ZP6AKK@ZP6AXKK@Z@Z  (line unknown)
+// global _DAT_0000015c 0000015c HighGlobal undefined2 (2)
 
-/* void __cdecl D3D::HangRecognizer(struct D3DDevice *,void (__cdecl*)(char const *),unsigned long
-   (__cdecl*)(unsigned long),void (__cdecl*)(unsigned long,unsigned long)) */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void D3D::HangRecognizer(D3DDevice *param_1,_func_void_char_ptr *param_2,_func_ulong_ulong *param_3,
-                        _func_void_ulong_ulong *param_4)
+void _HangRecognizer_D3D__YAXPAUD3DDevice__P6AXPBD_ZP6AKK_ZP6AXKK_Z_Z
+               (undefined8 param_1,undefined4 param_2,ulonglong param_3,ulonglong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_14(param_1,param_2,param_3,param_4);
+  bool bVar1;
+  byte bVar2;
+  byte bVar3;
+  bool bVar4;
+  bool bVar5;
+  int iVar10;
+  uint uVar11;
+  int iVar12;
+  ulonglong uVar6;
+  ulonglong uVar7;
+  undefined8 uVar8;
+  ulonglong uVar9;
+  uint uVar13;
+  int iVar14;
+  byte *pbVar15;
+  int iVar16;
+  byte *pbVar17;
+  byte *pbVar18;
+  undefined8 uVar19;
+  code *pcVar20;
+  int iVar21;
+  int iVar22;
+  code *pcVar23;
+  int iVar24;
+  undefined4 local_18c0;
+  code *local_18bc;
+  code *local_18b8;
+  uint local_18b0 [4];
+  byte local_18a0 [4];
+  uint local_189c [5];
+  byte abStack_1888 [6280];
+  
+  iVar10 = __savegprlr_14();
+  uVar19 = 1;
+  if (((param_3 & 0xffffffff) == 0) || ((param_4 & 0xffffffff) == 0)) {
+    param_3 = 0xffffffff82b55f70;
+    param_4 = 0xffffffff82b55fb0;
+    uVar19 = 0;
+  }
+  pcVar23 = (code *)param_3;
+  uVar11 = (*pcVar23)(0x5d0);
+  (*pcVar23)(0xf26);
+  iVar12 = (*pcVar23)(0x1c0);
+  uVar6 = (*pcVar23)(0x57b);
+  uVar7 = (*pcVar23)(0x57c);
+  uVar8 = (*pcVar23)(0x57d);
+  uVar9 = (*pcVar23)(0x57a);
+  pcVar20 = (code *)param_4;
+  (*pcVar20)(0xc80,0xc);
+  uVar13 = (*pcVar23)(0xc81);
+  local_18b0[0] = (*pcVar23)(0xc81);
+  local_18b0[1] = (*pcVar23)(0xc81);
+  local_18b0[2] = (*pcVar23)(0xc81);
+  local_18b0[3] = (*pcVar23)(0xc81);
+  local_18c0 = param_2;
+  local_18bc = pcVar23;
+  local_18b8 = pcVar20;
+  if (iVar10 != 0) {
+    _Out_Hang_D3D__QAAXPBDZZ(&local_18c0,0xffffffff821e6900);
+    _Out_Hang_D3D__QAAXPBDZZ
+              (&local_18c0,0xffffffff821e68d4,0x527f,0,0xffffffff8204004c,_DAT_0000015c,
+               *(undefined4 *)(iVar10 + 0x425c));
+    _Out_Hang_D3D__QAAXPBDZZ
+              (&local_18c0,0xffffffff821e68a4,iVar10,*(undefined4 *)(iVar10 + 0x2b10),
+               *(undefined4 *)(iVar10 + 0x2b14));
+    _Out_Hang_D3D__QAAXPBDZZ
+              (&local_18c0,0xffffffff821e6880,*(undefined4 *)(iVar10 + 0x2b1c),
+               **(undefined4 **)(iVar10 + 0x2b10));
+  }
+  if (((uVar11 == 0x80050110) && ((uVar7 & 0xffffffff) != 0xbadf00d)) && (iVar12 != 0)) {
+    _Out_Hang_D3D__QAAXPBDZZ(&local_18c0,0xffffffff821e67e0,uVar7,uVar8);
+    goto LAB_82b56ed8;
+  }
+  uVar7 = uVar9 & 0xf8000000;
+  if (uVar7 == 0x8000000) {
+    if ((iVar10 != 0) && (*(int *)(iVar10 + 0x5fb0) != 0)) {
+      _Out_Hang_D3D__QAAXPBDZZ
+                (&local_18c0,0xffffffff821e6730,
+                 *(undefined8 *)
+                  (((uint)((uVar9 & 0xffffffff) << 4) & 0x3f0) + *(int *)(iVar10 + 0x5fb0) + 8));
+      goto LAB_82b56ed8;
+    }
+    uVar19 = 0xffffffff821e6690;
+    goto LAB_82b56ed0;
+  }
+  if (uVar7 == 0x10000000) {
+    if (iVar10 == 0) goto LAB_82b56ed8;
+    uVar19 = 0xffffffff821e65e8;
+LAB_82b56898:
+    uVar6 = uVar9 & 0xffffffff0000003f | 0xd1230000;
+  }
+  else {
+    if (uVar7 == 0x18000000) {
+      if (iVar10 == 0) goto LAB_82b56ed8;
+      uVar19 = 0xffffffff821e6568;
+      goto LAB_82b56898;
+    }
+    if ((uVar9 & 0xc0000000) == 0x80000000) {
+      _Out_Hang_D3D__QAAXPBDZZ(&local_18c0,0xffffffff821e64d0,(uVar9 & 0x3fffffff) << 2);
+      uVar19 = 0xffffffff821e6468;
+LAB_82b56ed0:
+      _Out_Hang_D3D__QAAXPBDZZ(&local_18c0,uVar19);
+      goto LAB_82b56ed8;
+    }
+    if ((uVar9 & 0xc0000000) != 0xc0000000) {
+      _HangStateDump_D3D__YAXPAVHang_1__Z(&local_18c0);
+      bVar1 = (uVar11 & 0x7ffbf0e0) == 0x4010000;
+      if (bVar1) {
+        _Out_Hang_D3D__QAAXPBDZZ(&local_18c0,0xffffffff821e6358);
+        _Out_Hang_D3D__QAAXPBDZZ(&local_18c0,0xffffffff821e62c0);
+      }
+      if ((((uVar13 & 0x20) != 0) && ((uVar13 & 0x7c0) == 0)) &&
+         ((*(uint *)((int)local_18b0 + (uVar13 >> 0xb & 0xc)) & 0x7f00000) == 0x200000)) {
+        _Out_Hang_D3D__QAAXPBDZZ(&local_18c0,0xffffffff821e6238);
+        _Out_Hang_D3D__QAAXPBDZZ(&local_18c0,0xffffffff821e6188);
+        bVar1 = true;
+      }
+      if ((uVar11 & 0x7ffbf0e0) == 0) {
+        _Out_Hang_D3D__QAAXPBDZZ(&local_18c0,0xffffffff821e60f8);
+        _Out_Hang_D3D__QAAXPBDZZ(&local_18c0,0xffffffff821e6060);
+        _Out_Hang_D3D__QAAXPBDZZ(&local_18c0,0xffffffff821e602c);
+        bVar1 = true;
+      }
+      if ((uVar11 & 0x400020) == 0x400020) {
+        bVar1 = false;
+        _Out_Hang_D3D__QAAXPBDZZ(&local_18c0,0xffffffff821e5fe0);
+        _Out_Hang_D3D__QAAXPBDZZ(&local_18c0,0xffffffff821e5fa4);
+        _Out_Hang_D3D__QAAXPBDZZ(&local_18c0,0xffffffff821e5f84);
+        iVar10 = 0;
+        pbVar15 = local_18a0;
+        do {
+          if (!bVar1) {
+            _Out_Hang_D3D__QAAXPBDZZ(&local_18c0,0xffffffff82010588);
+          }
+          _HangTextureDump_D3D__YAXP6AKK_ZP6AXKK_ZKKKPATGPUTEXTURE_FETCH_CONSTANT___Z
+                    (param_3,param_4,iVar10,0,0x1f,pbVar15);
+          iVar21 = 0;
+          iVar12 = iVar10 * 0x20;
+          do {
+            if (iVar10 < 1) {
+LAB_82b56ae0:
+              iVar24 = iVar12 + iVar21;
+              uVar11 = local_189c[iVar24 * 6] & 0x3f;
+              iVar14 = *(int *)(local_18a0 + iVar24 * 0x18);
+              uVar13 = local_189c[iVar24 * 6 + 4] >> 9 & 3;
+              if (((local_189c[iVar24 * 6] & 0x400) != 0) && (uVar13 != 1)) {
+                _Out_Hang_D3D__QAAXPBDZZ(&local_18c0,0xffffffff821e5dd0,iVar21,iVar10);
+                bVar1 = true;
+              }
+              if ((-(iVar14 >> 0x1f) != 0) && (uVar13 == 0)) {
+                _Out_Hang_D3D__QAAXPBDZZ(&local_18c0,0xffffffff821e5e20,iVar21,iVar10);
+                bVar1 = true;
+              }
+              if ((uVar11 < 2) && (uVar13 != -(iVar14 >> 0x1f))) {
+                _Out_Hang_D3D__QAAXPBDZZ(&local_18c0,0xffffffff821e5e78,iVar21,iVar10);
+                bVar1 = true;
+              }
+              if ((((uVar11 == 0xd) || (uVar11 == 0x15)) || (uVar11 == 0x39)) || (0x3d < uVar11)) {
+                _Out_Hang_D3D__QAAXPBDZZ(&local_18c0,0xffffffff821e5ef0,iVar21,iVar10);
+                bVar1 = true;
+              }
+              if ((uVar13 == 0) &&
+                 ((((uVar11 == 0xb || (uVar11 == 0xc)) || ((uVar11 == 0x27 || (uVar11 == 0x28)))) ||
+                  ((0x2a < uVar11 && (uVar11 < 0x31)))))) {
+                _Out_Hang_D3D__QAAXPBDZZ(&local_18c0,0xffffffff821e5f30,iVar21,iVar10,uVar11);
+                bVar1 = true;
+              }
+            }
+            else {
+              iVar14 = (iVar12 + iVar21) * 0x18;
+              pbVar17 = local_18a0 + iVar14;
+              pbVar18 = local_18a0 + (iVar12 + iVar21 + -0x20) * 0x18;
+              do {
+                bVar2 = *pbVar17;
+                bVar3 = *pbVar18;
+                if ((ulonglong)bVar2 - (ulonglong)bVar3 != 0) break;
+                pbVar17 = pbVar17 + 1;
+                pbVar18 = pbVar18 + 1;
+              } while (pbVar17 != abStack_1888 + iVar14);
+              if ((int)((ulonglong)bVar2 - (ulonglong)bVar3) != 0) goto LAB_82b56ae0;
+            }
+            iVar21 = iVar21 + 1;
+          } while (iVar21 < 0x1a);
+          iVar10 = iVar10 + 1;
+          pbVar15 = pbVar15 + 0x300;
+        } while (iVar10 < 8);
+        _Out_Hang_D3D__QAAXPBDZZ(&local_18c0,0xffffffff821e5d40);
+        bVar1 = false;
+        bVar4 = false;
+        bVar5 = false;
+        iVar10 = 0;
+        iVar12 = 0;
+        do {
+          iVar21 = 0;
+          do {
+            if (iVar10 < 1) {
+LAB_82b56cb4:
+              iVar14 = iVar10;
+              if (iVar12 < 0x100) {
+                do {
+                  iVar24 = iVar21 + 1;
+                  if (iVar14 != iVar10) {
+                    iVar24 = 0;
+                  }
+                  if (iVar24 < 0x1a) {
+                    iVar22 = iVar14 * 0x20;
+                    do {
+                      if (iVar14 < 1) {
+LAB_82b56d34:
+                        iVar16 = iVar21 + iVar12;
+                        uVar11 = local_189c[iVar16 * 6] >> 0xc;
+                        if (uVar11 == local_189c[(iVar22 + iVar24) * 6] >> 0xc) {
+                          uVar13 = local_189c[iVar16 * 6 + 4] >> 0xc;
+                          if (uVar13 != local_189c[(iVar22 + iVar24) * 6 + 4] >> 0xc) {
+                            if (uVar11 == 0) {
+                              bVar1 = true;
+                            }
+                            else if ((uVar13 == 0) ||
+                                    (local_189c[(iVar22 + iVar24) * 6 + 4] >> 0xc == 0)) {
+                              bVar4 = true;
+                            }
+                            else {
+                              bVar5 = true;
+                            }
+                            _Out_Hang_D3D__QAAXPBDZZ
+                                      (&local_18c0,0xffffffff821e5c90,iVar21,iVar10,uVar11,uVar13,
+                                       local_189c[iVar16 * 6 + 3] >> 2 & 0xf,
+                                       local_189c[iVar16 * 6 + 3] >> 6 & 0xf);
+                          }
+                        }
+                      }
+                      else {
+                        iVar16 = (iVar22 + iVar24) * 0x18;
+                        pbVar18 = local_18a0 + iVar16;
+                        pbVar15 = local_18a0 + (iVar22 + iVar24 + -0x20) * 0x18;
+                        do {
+                          bVar2 = *pbVar18;
+                          bVar3 = *pbVar15;
+                          if ((ulonglong)bVar2 - (ulonglong)bVar3 != 0) break;
+                          pbVar18 = pbVar18 + 1;
+                          pbVar15 = pbVar15 + 1;
+                        } while (pbVar18 != abStack_1888 + iVar16);
+                        if ((int)((ulonglong)bVar2 - (ulonglong)bVar3) != 0) goto LAB_82b56d34;
+                      }
+                      iVar24 = iVar24 + 1;
+                    } while (iVar24 < 0x1a);
+                  }
+                  iVar14 = iVar14 + 1;
+                } while (iVar14 < 8);
+              }
+            }
+            else {
+              iVar14 = (iVar21 + iVar12) * 0x18;
+              pbVar18 = local_18a0 + iVar14;
+              pbVar15 = local_18a0 + (iVar21 + iVar12 + -0x20) * 0x18;
+              do {
+                bVar2 = *pbVar18;
+                bVar3 = *pbVar15;
+                if ((ulonglong)bVar2 - (ulonglong)bVar3 != 0) break;
+                pbVar18 = pbVar18 + 1;
+                pbVar15 = pbVar15 + 1;
+              } while (pbVar18 != abStack_1888 + iVar14);
+              if ((int)((ulonglong)bVar2 - (ulonglong)bVar3) != 0) goto LAB_82b56cb4;
+            }
+            iVar21 = iVar21 + 1;
+          } while (iVar21 < 0x1a);
+          iVar12 = iVar12 + 0x20;
+          iVar10 = iVar10 + 1;
+        } while (iVar12 < 0x100);
+        if (bVar1) {
+          _Out_Hang_D3D__QAAXPBDZZ(&local_18c0,0xffffffff821e5be8);
+          _Out_Hang_D3D__QAAXPBDZZ(&local_18c0,0xffffffff821e5b30);
+        }
+        if (bVar4) {
+          _Out_Hang_D3D__QAAXPBDZZ(&local_18c0,0xffffffff821e5a90);
+          _Out_Hang_D3D__QAAXPBDZZ(&local_18c0,0xffffffff821e5a08);
+        }
+        if (bVar5) {
+          _Out_Hang_D3D__QAAXPBDZZ(&local_18c0,0xffffffff821e5970);
+        }
+        bVar1 = true;
+      }
+      if ((uVar6 & 0xffffffff) != 0) {
+        _HangCommandBufferDump_D3D__YAXPAVHang_1_KH_Z(&local_18c0,uVar6,uVar19);
+      }
+      if (bVar1) {
+        uVar19 = 0xffffffff821e58e0;
+      }
+      else {
+        uVar19 = 0xffffffff821e5850;
+      }
+      goto LAB_82b56ed0;
+    }
+    uVar6 = (uVar9 & 0x3fffffff) << 2;
+    uVar19 = 0xffffffff821e63e0;
+  }
+  _Out_Hang_D3D__QAAXPBDZZ(&local_18c0,uVar19,uVar6);
+LAB_82b56ed8:
+  __restgprlr_14();
+  return;
 }
 
 
-// 82B56EE8  DebugGpuDeadlock  (line unknown)
+// 82B56EE8  ?DebugGpuDeadlock@D3D@@YAHPAVCDevice@1@@Z  (line unknown)
 // global D3D__SkipCrashDump 84f03380 HighGlobal int (4)
 
-/* int __cdecl D3D::DebugGpuDeadlock(class D3D::CDevice *) */
-
-int D3D::DebugGpuDeadlock(CDevice *param_1)
+bool _DebugGpuDeadlock_D3D__YAHPAVCDevice_1__Z(int param_1)
 
 {
   bool bVar1;
   undefined8 in_r0;
   
   DbgPrint(0xffffffff821e6b58);
-  HangRecognizer((D3DDevice *)param_1,*(_func_void_char_ptr **)(param_1 + 0x3608),
-                 (_func_ulong_ulong *)0x0,(_func_void_ulong_ulong *)0x0);
+  _HangRecognizer_D3D__YAXPAUD3DDevice__P6AXPBD_ZP6AKK_ZP6AXKK_Z_Z
+            (param_1,*(undefined4 *)(param_1 + 0x3608),0,0);
   if (*(int *)(param_1 + 0x3608) == 0) {
     DbgPrint(0xffffffff821e6ac8);
     DbgPrint(0xffffffff821e69d0);
@@ -137,6 +611,6 @@ int D3D::DebugGpuDeadlock(CDevice *param_1)
   if (bVar1) {
     _CrashDump_D3D__YAXPAVCDevice_1__Z(param_1);
   }
-  return (int)bVar1;
+  return bVar1;
 }
 

@@ -53,11 +53,22 @@ bdYouTubeRegistrationResult::_scalar_deleting_destructor_
 
 // 82C34F00  ?deserialize@bdYouTubeRegistrationResult@@UAA_NV?$bdReference@VbdByteBuffer@@@@@Z  (line unknown)
 
-void _deserialize_bdYouTubeRegistrationResult__UAA_NV__bdReference_VbdByteBuffer_____Z(void)
+void _deserialize_bdYouTubeRegistrationResult__UAA_NV__bdReference_VbdByteBuffer_____Z
+               (undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  int iVar2;
+  ulonglong uVar1;
+  undefined4 local_30 [12];
+  
+  iVar2 = __savegprlr_28();
+  uVar1 = _readUInt32_bdByteBuffer__QAA_NAAI_Z(*(undefined4 *)param_2,local_30);
+  if ((uVar1 & 0xff) != 0) {
+    *(undefined4 *)(iVar2 + 4) = local_30[0];
+  }
+  __1__bdReference_VbdByteBuffer____QAA_XZ(param_2);
+  __restgprlr_28(uVar1);
+  return;
 }
 
 

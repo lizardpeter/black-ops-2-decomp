@@ -51,8 +51,59 @@ LAB_824661a8:
 ; 824661D0  ?DynEnt_GetId@@YAGPBUDynEntityDef@@W4DynEntityDrawType@@@Z  (line unknown)
   824661D0  7D8802A6             mfspr r12,LR
   824661D4  4889A869             bl 0x82d00a3c
+  824661D8  9421FF90             stwu r1,-0x70(r1)
+  824661DC  3D608205             lis r11,-0x7dfb
+  824661E0  7C7E1B78             or r30,r3,r3
+  824661E4  7C9F2378             or r31,r4,r4
+  824661E8  2B030000             cmplwi cr6,r3,0x0
+  824661EC  3BAB4F04             addi r29,r11,0x4f04
+  824661F0  409A0034             bne cr6,0x82466224
+  824661F4  3D608226             lis r11,-0x7dda
+  824661F8  3D408205             lis r10,-0x7dfb
+  824661FC  38EBC6DA             subi r7,r11,0x3926
+  82466200  38CA48B8             addi r6,r10,0x48b8
+  82466204  7FA3EB78             or r3,r29,r29
+  82466208  38A00000             li r5,0x0
+  8246620C  38800596             li r4,0x596
+  82466210  4822A269             bl 0x82690478
+  82466214  5469063E             rlwinm r9,r3,0x0,0x18,0x1f
+  82466218  2B090000             cmplwi cr6,r9,0x0
+  8246621C  409A0008             bne cr6,0x82466224
+  82466220  0FE00016             twi r0,0x16
+LAB_82466224:
+  82466224  3D6083C6             lis r11,-0x7c3a
+  82466228  57EA103A             rlwinm r10,r31,0x2,0x0,0x1d
+  8246622C  396B2B00             addi r11,r11,0x2b00
+  82466230  57E9083C             rlwinm r9,r31,0x1,0x0,0x1e
+  82466234  390B0108             addi r8,r11,0x108
+  82466238  38E00054             li r7,0x54
+  8246623C  38CB00FE             addi r6,r11,0xfe
+  82466240  7CAA402E             lwzx r5,r10,r8
+  82466244  7C85F050             subf r4,r5,r30
+  82466248  7D29322E             lhzx r9,r9,r6
+  8246624C  7C643BD6             divw r3,r4,r7
+  82466250  547F043E             rlwinm r31,r3,0x0,0x10,0x1f
+  82466254  7FE8FB78             or r8,r31,r31
+  82466258  7F1F4840             cmplw cr6,r31,r9
+  8246625C  41980034             blt cr6,0x82466290
+  82466260  3D608205             lis r11,-0x7dfb
+  82466264  3D408205             lis r10,-0x7dfb
+  82466268  38EB3EA0             addi r7,r11,0x3ea0
+  8246626C  38CA3E48             addi r6,r10,0x3e48
+  82466270  7FA3EB78             or r3,r29,r29
+  82466274  38A00001             li r5,0x1
+  82466278  3880059A             li r4,0x59a
+  8246627C  4822A1FD             bl 0x82690478
+  82466280  5469063E             rlwinm r9,r3,0x0,0x18,0x1f
+  82466284  2B090000             cmplwi cr6,r9,0x0
+  82466288  409A0008             bne cr6,0x82466290
+  8246628C  0FE00016             twi r0,0x16
+LAB_82466290:
+  82466290  7FE3FB78             or r3,r31,r31
+  82466294  38210070             addi r1,r1,0x70
+  82466298  4889A7F4             b 0x82d00a8c
 
-; 824662A0  DynEnt_GetAbsId  (line unknown)
+; 824662A0  ?DynEnt_GetAbsId@@YAGPBUDynEntityDef@@@Z  (line unknown)
   824662A0  7D8802A6             mfspr r12,LR
   824662A4  9181FFF8             stw r12,-0x8(r1)
   824662A8  FBC1FFE8             std r30,-0x18(r1)
@@ -125,14 +176,129 @@ LAB_82466354:
 ; 82466398  ?DynEnt_GetClientPose@@YAPAUDynEntityPose@@GW4DynEntityDrawType@@@Z  (line unknown)
   82466398  7D8802A6             mfspr r12,LR
   8246639C  4889A6A1             bl 0x82d00a3c
+  824663A0  9421FF90             stwu r1,-0x70(r1)
+  824663A4  3D6083C6             lis r11,-0x7c3a
+  824663A8  548A083C             rlwinm r10,r4,0x1,0x0,0x1e
+  824663AC  3BAB2B00             addi r29,r11,0x2b00
+  824663B0  547F043E             rlwinm r31,r3,0x0,0x10,0x1f
+  824663B4  393D00FE             addi r9,r29,0xfe
+  824663B8  7C9E2378             or r30,r4,r4
+  824663BC  7D2A4A2E             lhzx r9,r10,r9
+  824663C0  7F1F4840             cmplw cr6,r31,r9
+  824663C4  4198003C             blt cr6,0x82466400
+  824663C8  3D008205             lis r8,-0x7dfb
+  824663CC  3D608205             lis r11,-0x7dfb
+  824663D0  3D408205             lis r10,-0x7dfb
+  824663D4  38684F04             addi r3,r8,0x4f04
+  824663D8  38EB3EA0             addi r7,r11,0x3ea0
+  824663DC  38CA3E48             addi r6,r10,0x3e48
+  824663E0  7FE8FB78             or r8,r31,r31
+  824663E4  38A00000             li r5,0x0
+  824663E8  388005F0             li r4,0x5f0
+  824663EC  4822A08D             bl 0x82690478
+  824663F0  5467063E             rlwinm r7,r3,0x0,0x18,0x1f
+  824663F4  2B070000             cmplwi cr6,r7,0x0
+  824663F8  409A0008             bne cr6,0x82466400
+  824663FC  0FE00016             twi r0,0x16
+LAB_82466400:
+  82466400  57CA103A             rlwinm r10,r30,0x2,0x0,0x1d
+  82466404  393D0110             addi r9,r29,0x110
+  82466408  57EB2834             rlwinm r11,r31,0x5,0x0,0x1a
+  8246640C  7D4A482E             lwzx r10,r10,r9
+  82466410  7C6A5A14             add r3,r10,r11
+  82466414  38210070             addi r1,r1,0x70
+  82466418  4889A674             b 0x82d00a8c
 
 ; 82466420  ?DynEnt_GetServerEntity@@YAPAUDynEntityServer@@GW4DynEntityDrawType@@@Z  (line unknown)
   82466420  7D8802A6             mfspr r12,LR
   82466424  4889A619             bl 0x82d00a3c
+  82466428  9421FF90             stwu r1,-0x70(r1)
+  8246642C  3D6083C6             lis r11,-0x7c3a
+  82466430  548A083C             rlwinm r10,r4,0x1,0x0,0x1e
+  82466434  3BAB2B00             addi r29,r11,0x2b00
+  82466438  547F043E             rlwinm r31,r3,0x0,0x10,0x1f
+  8246643C  393D0102             addi r9,r29,0x102
+  82466440  7C9E2378             or r30,r4,r4
+  82466444  7D2A4A2E             lhzx r9,r10,r9
+  82466448  7F1F4840             cmplw cr6,r31,r9
+  8246644C  4198003C             blt cr6,0x82466488
+  82466450  3D008205             lis r8,-0x7dfb
+  82466454  3D608205             lis r11,-0x7dfb
+  82466458  3D408205             lis r10,-0x7dfb
+  8246645C  38684F04             addi r3,r8,0x4f04
+  82466460  38EB5018             addi r7,r11,0x5018
+  82466464  38CA4FC0             addi r6,r10,0x4fc0
+  82466468  7FE8FB78             or r8,r31,r31
+  8246646C  38A00000             li r5,0x0
+  82466470  388005F9             li r4,0x5f9
+  82466474  4822A005             bl 0x82690478
+  82466478  5467063E             rlwinm r7,r3,0x0,0x18,0x1f
+  8246647C  2B070000             cmplwi cr6,r7,0x0
+  82466480  409A0008             bne cr6,0x82466488
+  82466484  0FE00016             twi r0,0x16
+LAB_82466488:
+  82466488  57CA103A             rlwinm r10,r30,0x2,0x0,0x1d
+  8246648C  393D0120             addi r9,r29,0x120
+  82466490  57EB1838             rlwinm r11,r31,0x3,0x0,0x1c
+  82466494  7D4A482E             lwzx r10,r10,r9
+  82466498  7C6A5A14             add r3,r10,r11
+  8246649C  38210070             addi r1,r1,0x70
+  824664A0  4889A5EC             b 0x82d00a8c
 
 ; 824664A8  ?DynEnt_GetClientIdDrawType@@YAXGPAGPAW4DynEntityDrawType@@@Z  (line unknown)
   824664A8  7D8802A6             mfspr r12,LR
   824664AC  4889A591             bl 0x82d00a3c
+  824664B0  9421FF90             stwu r1,-0x70(r1)
+  824664B4  3D4083C6             lis r10,-0x7c3a
+  824664B8  546B043E             rlwinm r11,r3,0x0,0x10,0x1f
+  824664BC  394A2B00             addi r10,r10,0x2b00
+  824664C0  7C9E2378             or r30,r4,r4
+  824664C4  7CBD2B78             or r29,r5,r5
+  824664C8  A12A00FC             lhz r9,0xfc(r10)
+  824664CC  39090100             addi r8,r9,0x100
+  824664D0  7F0B4000             cmpw cr6,r11,r8
+  824664D4  40980018             bge cr6,0x824664ec
+  824664D8  39600000             li r11,0x0
+  824664DC  B0640000             sth r3,0x0(r4)
+  824664E0  91650000             stw r11,0x0(r5)
+  824664E4  38210070             addi r1,r1,0x70
+  824664E8  4889A5A4             b 0x82d00a8c
+LAB_824664ec:
+  824664EC  7CE95850             subf r7,r9,r11
+  824664F0  812A0118             lwz r9,0x118(r10)
+  824664F4  5568103A             rlwinm r8,r11,0x2,0x0,0x1d
+  824664F8  814A011C             lwz r10,0x11c(r10)
+  824664FC  3CC70001             addis r6,r7,0x1
+  82466500  7CAB4214             add r5,r11,r8
+  82466504  38C6FF00             subi r6,r6,0x100
+  82466508  54A8103A             rlwinm r8,r5,0x2,0x0,0x1d
+  8246650C  54DF043E             rlwinm r31,r6,0x0,0x10,0x1f
+  82466510  7C884A14             add r4,r8,r9
+  82466514  57EB13BA             rlwinm r11,r31,0x2,0xe,0x1d
+  82466518  7C7F5A14             add r3,r31,r11
+  8246651C  546B103A             rlwinm r11,r3,0x2,0x0,0x1d
+  82466520  7D6B5214             add r11,r11,r10
+  82466524  7F045840             cmplw cr6,r4,r11
+  82466528  419A0038             beq cr6,0x82466560
+  8246652C  3D608226             lis r11,-0x7dda
+  82466530  3D408205             lis r10,-0x7dfb
+  82466534  3D208205             lis r9,-0x7dfb
+  82466538  38EBC6DA             subi r7,r11,0x3926
+  8246653C  38CA5078             addi r6,r10,0x5078
+  82466540  38694F04             addi r3,r9,0x4f04
+  82466544  38A00000             li r5,0x0
+  82466548  3880060F             li r4,0x60f
+  8246654C  48229F2D             bl 0x82690478
+  82466550  5468063E             rlwinm r8,r3,0x0,0x18,0x1f
+  82466554  2B080000             cmplwi cr6,r8,0x0
+  82466558  409A0008             bne cr6,0x82466560
+  8246655C  0FE00016             twi r0,0x16
+LAB_82466560:
+  82466560  39600001             li r11,0x1
+  82466564  B3FE0000             sth r31,0x0(r30)
+  82466568  917D0000             stw r11,0x0(r29)
+  8246656C  38210070             addi r1,r1,0x70
+  82466570  4889A51C             b 0x82d00a8c
 
 ; 82466578  ?DynEnt_GetClientEntity@@YAPAUDynEntityClient@@G@Z  (line unknown)
   82466578  7D8802A6             mfspr r12,LR

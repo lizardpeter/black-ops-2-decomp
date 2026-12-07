@@ -3,3 +3,58 @@
 ; 822AF670  mp_lcm  (line unknown)
   822AF670  7D8802A6             mfspr r12,LR
   822AF674  48A513C5             bl 0x82d00a38
+  822AF678  9421FF40             stwu r1,-0xc0(r1)
+  822AF67C  7C7E1B78             or r30,r3,r3
+  822AF680  7C9D2378             or r29,r4,r4
+  822AF684  7CBC2B78             or r28,r5,r5
+  822AF688  38A00000             li r5,0x0
+  822AF68C  38810070             addi r4,r1,0x70
+  822AF690  38610080             addi r3,r1,0x80
+  822AF694  480026BD             bl 0x822b1d50
+  822AF698  2F030000             cmpwi cr6,r3,0x0
+  822AF69C  409A00A0             bne cr6,0x822af73c
+  822AF6A0  38A10080             addi r5,r1,0x80
+  822AF6A4  7FA4EB78             or r4,r29,r29
+  822AF6A8  7FC3F378             or r3,r30,r30
+  822AF6AC  4800069D             bl 0x822afd48
+  822AF6B0  7C7F1B78             or r31,r3,r3
+  822AF6B4  2F030000             cmpwi cr6,r3,0x0
+  822AF6B8  409A0070             bne cr6,0x822af728
+  822AF6BC  7FA4EB78             or r4,r29,r29
+  822AF6C0  7FC3F378             or r3,r30,r30
+  822AF6C4  48001F8D             bl 0x822b1650
+  822AF6C8  2F03FFFF             cmpwi cr6,r3,-0x1
+  822AF6CC  38C00000             li r6,0x0
+  822AF6D0  38A10070             addi r5,r1,0x70
+  822AF6D4  38810080             addi r4,r1,0x80
+  822AF6D8  409A0020             bne cr6,0x822af6f8
+  822AF6DC  7FC3F378             or r3,r30,r30
+  822AF6E0  48001161             bl 0x822b0840
+  822AF6E4  7C7F1B78             or r31,r3,r3
+  822AF6E8  2F030000             cmpwi cr6,r3,0x0
+  822AF6EC  409A003C             bne cr6,0x822af728
+  822AF6F0  7FA3EB78             or r3,r29,r29
+  822AF6F4  4800001C             b 0x822af710
+LAB_822af6f8:
+  822AF6F8  7FA3EB78             or r3,r29,r29
+  822AF6FC  48001145             bl 0x822b0840
+  822AF700  7C7F1B78             or r31,r3,r3
+  822AF704  2F030000             cmpwi cr6,r3,0x0
+  822AF708  409A0020             bne cr6,0x822af728
+  822AF70C  7FC3F378             or r3,r30,r30
+LAB_822af710:
+  822AF710  7F85E378             or r5,r28,r28
+  822AF714  38810070             addi r4,r1,0x70
+  822AF718  48001841             bl 0x822b0f58
+  822AF71C  39600000             li r11,0x0
+  822AF720  7C7F1B78             or r31,r3,r3
+  822AF724  917C0008             stw r11,0x8(r28)
+LAB_822af728:
+  822AF728  38A00000             li r5,0x0
+  822AF72C  38810070             addi r4,r1,0x70
+  822AF730  38610080             addi r3,r1,0x80
+  822AF734  4800271D             bl 0x822b1e50
+  822AF738  7FE3FB78             or r3,r31,r31
+LAB_822af73c:
+  822AF73C  382100C0             addi r1,r1,0xc0
+  822AF740  48A51348             b 0x82d00a88

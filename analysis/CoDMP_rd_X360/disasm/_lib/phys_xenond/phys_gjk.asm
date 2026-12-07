@@ -62,7 +62,7 @@ LAB_831855ec:
   83185664  7D8803A6             mtspr LR,r12
   83185668  4E800020             blr
 
-; 83185670  set_simplex  (line unknown)
+; 83185670  ?set_simplex@@YAXPBVphys_gjk_geom@@0PAVphys_gjk_cache_info@@ABVphys_vec3@@2PBV3@3H@Z  (line unknown)
   83185670  7D8802A6             mfspr r12,LR
   83185674  9181FFF8             stw r12,-0x8(r1)
   83185678  9421FFA0             stwu r1,-0x60(r1)
@@ -4178,6 +4178,57 @@ LAB_831892dc:
 ; 83189330  ?gjk_cache_update_colliding@phys_gjk_info@@QAAXPBVphys_gjk_input@@@Z  (line unknown)
   83189330  7D8802A6             mfspr r12,LR
   83189334  4BF986A5             bl 0x831219d8
+  83189338  9421FF50             stwu r1,-0xb0(r1)
+  8318933C  906100C4             stw r3,0xc4(r1)
+  83189340  908100CC             stw r4,0xcc(r1)
+  83189344  816100CC             lwz r11,0xcc(r1)
+  83189348  814B0038             lwz r10,0x38(r11)
+  8318934C  2B0A0000             cmplwi cr6,r10,0x0
+  83189350  419A00A8             beq cr6,0x831893f8
+  83189354  812100CC             lwz r9,0xcc(r1)
+  83189358  80690038             lwz r3,0x38(r9)
+  8318935C  4BFFFEBD             bl 0x83189218
+  83189360  810100C4             lwz r8,0xc4(r1)
+  83189364  38A80080             addi r5,r8,0x80
+  83189368  80E100CC             lwz r7,0xcc(r1)
+  8318936C  80870030             lwz r4,0x30(r7)
+  83189370  38610050             addi r3,r1,0x50
+  83189374  4B236345             bl 0x823bf6b8
+  83189378  7C641B78             or r4,r3,r3
+  8318937C  80C100CC             lwz r6,0xcc(r1)
+  83189380  80660038             lwz r3,0x38(r6)
+  83189384  4BFFFF6D             bl 0x831892f0
+  83189388  80A100C4             lwz r5,0xc4(r1)
+  8318938C  83E501FC             lwz r31,0x1fc(r5)
+  83189390  808100C4             lwz r4,0xc4(r1)
+  83189394  3BC401A0             addi r30,r4,0x1a0
+  83189398  806100C4             lwz r3,0xc4(r1)
+  8318939C  3BA30160             addi r29,r3,0x160
+  831893A0  816100C4             lwz r11,0xc4(r1)
+  831893A4  38AB0080             addi r5,r11,0x80
+  831893A8  808100C4             lwz r4,0xc4(r1)
+  831893AC  38610060             addi r3,r1,0x60
+  831893B0  4B2365E1             bl 0x823bf990
+  831893B4  7C7C1B78             or r28,r3,r3
+  831893B8  38610070             addi r3,r1,0x70
+  831893BC  814100C4             lwz r10,0xc4(r1)
+  831893C0  388A0080             addi r4,r10,0x80
+  831893C4  4B907EFD             bl 0x82a912c0
+  831893C8  7C661B78             or r6,r3,r3
+  831893CC  812100CC             lwz r9,0xcc(r1)
+  831893D0  80A90038             lwz r5,0x38(r9)
+  831893D4  810100CC             lwz r8,0xcc(r1)
+  831893D8  8088002C             lwz r4,0x2c(r8)
+  831893DC  80E100CC             lwz r7,0xcc(r1)
+  831893E0  80670028             lwz r3,0x28(r7)
+  831893E4  7F87E378             or r7,r28,r28
+  831893E8  7FA8EB78             or r8,r29,r29
+  831893EC  7FC9F378             or r9,r30,r30
+  831893F0  7FEAFB78             or r10,r31,r31
+  831893F4  4BFFC27D             bl 0x83185670
+LAB_831893f8:
+  831893F8  382100B0             addi r1,r1,0xb0
+  831893FC  4BF9862C             b 0x83121a28
 
 ; 83189400  ?gjk_cache_update_test_only_valid@phys_gjk_info@@QAAXPBVphys_gjk_input@@@Z  (line unknown)
   83189400  7D8802A6             mfspr r12,LR

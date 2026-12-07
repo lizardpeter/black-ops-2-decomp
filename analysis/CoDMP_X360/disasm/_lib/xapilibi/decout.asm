@@ -3,3 +3,51 @@
 ; 82B7C650  ?copy_data_to_output@XCOMPRESS@@YAXPAUt_decoder_context@1@JPBE@Z  (line unknown)
   82B7C650  7D8802A6             mfspr r12,LR
   82B7C654  481843E5             bl 0x82d00a38
+  82B7C658  9421FF80             stwu r1,-0x80(r1)
+  82B7C65C  83E32B0C             lwz r31,0x2b0c(r3)
+  82B7C660  7C9D2378             or r29,r4,r4
+  82B7C664  7C7E1B78             or r30,r3,r3
+  82B7C668  7CA42B78             or r4,r5,r5
+  82B7C66C  2B1F0000             cmplwi cr6,r31,0x0
+  82B7C670  419A007C             beq cr6,0x82b7c6ec
+  82B7C674  81632EBC             lwz r11,0x2ebc(r3)
+  82B7C678  2B0B0000             cmplwi cr6,r11,0x0
+  82B7C67C  419A0014             beq cr6,0x82b7c690
+  82B7C680  81632EC4             lwz r11,0x2ec4(r3)
+  82B7C684  3B800001             li r28,0x1
+  82B7C688  2B0B8000             cmplwi cr6,r11,0x8000
+  82B7C68C  41980008             blt cr6,0x82b7c694
+LAB_82b7c690:
+  82B7C690  3B800000             li r28,0x0
+LAB_82b7c694:
+  82B7C694  897E2FE4             lbz r11,0x2fe4(r30)
+  82B7C698  7FA5EB78             or r5,r29,r29
+  82B7C69C  280B0000             cmplwi r11,0x0
+  82B7C6A0  41820010             beq 0x82b7c6b0
+  82B7C6A4  2F1C0000             cmpwi cr6,r28,0x0
+  82B7C6A8  419A004C             beq cr6,0x82b7c6f4
+  82B7C6AC  83FE2FE8             lwz r31,0x2fe8(r30)
+LAB_82b7c6b0:
+  82B7C6B0  7FE3FB78             or r3,r31,r31
+  82B7C6B4  4BFE93CD             bl 0x82b65a80
+LAB_82b7c6b8:
+  82B7C6B8  2F1C0000             cmpwi cr6,r28,0x0
+  82B7C6BC  419A0030             beq cr6,0x82b7c6ec
+  82B7C6C0  7FA5EB78             or r5,r29,r29
+  82B7C6C4  7FE4FB78             or r4,r31,r31
+  82B7C6C8  7FC3F378             or r3,r30,r30
+  82B7C6CC  4BFFE8DD             bl 0x82b7afa8
+  82B7C6D0  897E2FE4             lbz r11,0x2fe4(r30)
+  82B7C6D4  280B0000             cmplwi r11,0x0
+  82B7C6D8  41820014             beq 0x82b7c6ec
+  82B7C6DC  7FA5EB78             or r5,r29,r29
+  82B7C6E0  807E2B0C             lwz r3,0x2b0c(r30)
+  82B7C6E4  7FE4FB78             or r4,r31,r31
+  82B7C6E8  4BFE91F9             bl 0x82b658e0
+LAB_82b7c6ec:
+  82B7C6EC  38210080             addi r1,r1,0x80
+  82B7C6F0  48184398             b 0x82d00a88
+LAB_82b7c6f4:
+  82B7C6F4  7FE3FB78             or r3,r31,r31
+  82B7C6F8  4BFE91E9             bl 0x82b658e0
+  82B7C6FC  4BFFFFBC             b 0x82b7c6b8

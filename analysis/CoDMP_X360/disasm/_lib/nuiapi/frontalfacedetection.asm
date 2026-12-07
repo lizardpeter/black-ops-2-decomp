@@ -3,18 +3,148 @@
 ; 82AC4108  ?DetectBestFace@FrontalFaceDetection@FaceCore@@UAAJPBMKHHUtagSIZE@@1MPAUtagRECT@@@Z  (line unknown)
   82AC4108  7D8802A6             mfspr r12,LR
   82AC410C  4823C931             bl 0x82d00a3c
+  82AC4110  DBE1FFD8             stfd f31,-0x28(r1)
+  82AC4114  9421FF80             stwu r1,-0x80(r1)
+  82AC4118  39660001             addi r11,r6,0x1
+  82AC411C  90830014             stw r4,0x14(r3)
+  82AC4120  39470001             addi r10,r7,0x1
+  82AC4124  F90100B8             std r8,0xb8(r1)
+  82AC4128  9163000C             stw r11,0xc(r3)
+  82AC412C  7C7F1B78             or r31,r3,r3
+  82AC4130  91430010             stw r10,0x10(r3)
+  82AC4134  3BC3000C             addi r30,r3,0xc
+  82AC4138  F92100C0             std r9,0xc0(r1)
+  82AC413C  FFE00890             fmr f31,f1
+  82AC4140  80A100C4             lwz r5,0xc4(r1)
+  82AC4144  808100C0             lwz r4,0xc0(r1)
+  82AC4148  80630018             lwz r3,0x18(r3)
+  82AC414C  48006CBD             bl 0x82acae08
+  82AC4150  7C7D1B78             or r29,r3,r3
+  82AC4154  80A100BC             lwz r5,0xbc(r1)
+  82AC4158  808100B8             lwz r4,0xb8(r1)
+  82AC415C  807F0018             lwz r3,0x18(r31)
+  82AC4160  48006C69             bl 0x82acadc8
+  82AC4164  7C661B78             or r6,r3,r3
+  82AC4168  807F0018             lwz r3,0x18(r31)
+  82AC416C  7FC4F378             or r4,r30,r30
+  82AC4170  FC20F890             fmr f1,f31
+  82AC4174  7FA7EB78             or r7,r29,r29
+  82AC4178  39000001             li r8,0x1
+  82AC417C  48006D1D             bl 0x82acae98
+  82AC4180  2C030000             cmpwi r3,0x0
+  82AC4184  4180001C             blt 0x82ac41a0
+  82AC4188  39600001             li r11,0x1
+  82AC418C  807F0018             lwz r3,0x18(r31)
+  82AC4190  38A10050             addi r5,r1,0x50
+  82AC4194  808100D4             lwz r4,0xd4(r1)
+  82AC4198  91610050             stw r11,0x50(r1)
+  82AC419C  48007485             bl 0x82acb620
+LAB_82ac41a0:
+  82AC41A0  38210080             addi r1,r1,0x80
+  82AC41A4  CBE1FFD8             lfd f31,-0x28(r1)
+  82AC41A8  4823C8E4             b 0x82d00a8c
 
 ; 82AC41B0  ?DetectFaces@FrontalFaceDetection@FaceCore@@UAAJPBMKHHUtagSIZE@@1MPAUtagRECT@@PAK@Z  (line unknown)
   82AC41B0  7D8802A6             mfspr r12,LR
   82AC41B4  4823C889             bl 0x82d00a3c
+  82AC41B8  DBE1FFD8             stfd f31,-0x28(r1)
+  82AC41BC  9421FF80             stwu r1,-0x80(r1)
+  82AC41C0  39660001             addi r11,r6,0x1
+  82AC41C4  90830014             stw r4,0x14(r3)
+  82AC41C8  39470001             addi r10,r7,0x1
+  82AC41CC  F90100B8             std r8,0xb8(r1)
+  82AC41D0  9163000C             stw r11,0xc(r3)
+  82AC41D4  7C7F1B78             or r31,r3,r3
+  82AC41D8  91430010             stw r10,0x10(r3)
+  82AC41DC  3BC3000C             addi r30,r3,0xc
+  82AC41E0  F92100C0             std r9,0xc0(r1)
+  82AC41E4  FFE00890             fmr f31,f1
+  82AC41E8  80A100C4             lwz r5,0xc4(r1)
+  82AC41EC  808100C0             lwz r4,0xc0(r1)
+  82AC41F0  80630018             lwz r3,0x18(r3)
+  82AC41F4  48006C15             bl 0x82acae08
+  82AC41F8  7C7D1B78             or r29,r3,r3
+  82AC41FC  80A100BC             lwz r5,0xbc(r1)
+  82AC4200  808100B8             lwz r4,0xb8(r1)
+  82AC4204  807F0018             lwz r3,0x18(r31)
+  82AC4208  48006BC1             bl 0x82acadc8
+  82AC420C  7C661B78             or r6,r3,r3
+  82AC4210  807F0018             lwz r3,0x18(r31)
+  82AC4214  7FC4F378             or r4,r30,r30
+  82AC4218  FC20F890             fmr f1,f31
+  82AC421C  7FA7EB78             or r7,r29,r29
+  82AC4220  39000000             li r8,0x0
+  82AC4224  48006C75             bl 0x82acae98
+  82AC4228  2C030000             cmpwi r3,0x0
+  82AC422C  41800014             blt 0x82ac4240
+  82AC4230  80A100DC             lwz r5,0xdc(r1)
+  82AC4234  808100D4             lwz r4,0xd4(r1)
+  82AC4238  807F0018             lwz r3,0x18(r31)
+  82AC423C  480073E5             bl 0x82acb620
+LAB_82ac4240:
+  82AC4240  38210080             addi r1,r1,0x80
+  82AC4244  CBE1FFD8             lfd f31,-0x28(r1)
+  82AC4248  4823C844             b 0x82d00a8c
 
-; 82AC4250  XMemDelete<FaceCore::FrontalDetector::DETECTOR>  (line unknown)
+; 82AC4250  ??$XMemDelete@VDETECTOR@FrontalDetector@FaceCore@@@FaceCommon@@YAXAAPAVDETECTOR@FrontalDetector@FaceCore@@K@Z  (line unknown)
   82AC4250  7D8802A6             mfspr r12,LR
   82AC4254  4823C7E1             bl 0x82d00a34
+  82AC4258  9421FF80             stwu r1,-0x80(r1)
+  82AC425C  7C7C1B78             or r28,r3,r3
+  82AC4260  80630000             lwz r3,0x0(r3)
+  82AC4264  7C9B2378             or r27,r4,r4
+  82AC4268  2B030000             cmplwi cr6,r3,0x0
+  82AC426C  419A004C             beq cr6,0x82ac42b8
+  82AC4270  4BC133C1             bl 0x826d7630
+  82AC4274  39600208             li r11,0x208
+  82AC4278  3BE00000             li r31,0x0
+  82AC427C  7FA35B97             divwu. r29,r3,r11
+  82AC4280  41820024             beq 0x82ac42a4
+  82AC4284  3BC00000             li r30,0x0
+LAB_82ac4288:
+  82AC4288  817C0000             lwz r11,0x0(r28)
+  82AC428C  7C6BF214             add r3,r11,r30
+  82AC4290  48006C01             bl 0x82acae90
+  82AC4294  3BFF0001             addi r31,r31,0x1
+  82AC4298  3BDE0208             addi r30,r30,0x208
+  82AC429C  7F1FE840             cmplw cr6,r31,r29
+  82AC42A0  4198FFE8             blt cr6,0x82ac4288
+LAB_82ac42a4:
+  82AC42A4  7F64DB78             or r4,r27,r27
+  82AC42A8  807C0000             lwz r3,0x0(r28)
+  82AC42AC  4BC134D5             bl 0x826d7780
+  82AC42B0  39600000             li r11,0x0
+  82AC42B4  917C0000             stw r11,0x0(r28)
+LAB_82ac42b8:
+  82AC42B8  38210080             addi r1,r1,0x80
+  82AC42BC  4823C7C8             b 0x82d00a84
 
 ; 82AC42C0  ??$XMemNew@VDETECTOR@FrontalDetector@FaceCore@@@FaceCommon@@YAPAVDETECTOR@FrontalDetector@FaceCore@@KI@Z  (line unknown)
   82AC42C0  7D8802A6             mfspr r12,LR
   82AC42C4  4823C779             bl 0x82d00a3c
+  82AC42C8  9421FF90             stwu r1,-0x70(r1)
+  82AC42CC  7C9E2378             or r30,r4,r4
+  82AC42D0  7C641B78             or r4,r3,r3
+  82AC42D4  1C7E0208             mulli r3,r30,0x208
+  82AC42D8  4BC12779             bl 0x826d6a50
+  82AC42DC  7C7D1B79             or. r29,r3,r3
+  82AC42E0  4182002C             beq 0x82ac430c
+  82AC42E4  2B1E0000             cmplwi cr6,r30,0x0
+  82AC42E8  419A0024             beq cr6,0x82ac430c
+  82AC42EC  7FBFEB78             or r31,r29,r29
+LAB_82ac42f0:
+  82AC42F0  2B1F0000             cmplwi cr6,r31,0x0
+  82AC42F4  419A000C             beq cr6,0x82ac4300
+  82AC42F8  7FE3FB78             or r3,r31,r31
+  82AC42FC  48006B55             bl 0x82acae50
+LAB_82ac4300:
+  82AC4300  37DEFFFF             subic. r30,r30,0x1
+  82AC4304  3BFF0208             addi r31,r31,0x208
+  82AC4308  4082FFE8             bne 0x82ac42f0
+LAB_82ac430c:
+  82AC430C  7FA3EB78             or r3,r29,r29
+  82AC4310  38210070             addi r1,r1,0x70
+  82AC4314  4823C778             b 0x82d00a8c
 
 ; 82AC4318  ??$XMemNew@VFrontalFaceDetection@FaceCore@@@FaceCommon@@YAPAVFrontalFaceDetection@FaceCore@@KI@Z  (line unknown)
   82AC4318  7D8802A6             mfspr r12,LR
@@ -54,7 +184,7 @@ LAB_82ac4388:
   82AC4394  EBE1FFF0             ld r31,-0x10(r1)
   82AC4398  4E800020             blr
 
-; 82AC43A0  Initialize  (line unknown)
+; 82AC43A0  ?Initialize@FrontalFaceDetection@FaceCore@@QAAJXZ  (line unknown)
   82AC43A0  7D8802A6             mfspr r12,LR
   82AC43A4  9181FFF8             stw r12,-0x8(r1)
   82AC43A8  FBE1FFF0             std r31,-0x10(r1)
@@ -87,8 +217,38 @@ LAB_82ac43f4:
 ; 82AC4408  ?CreateFrontalFaceDetector@FaceCore@@YAJKPAPAVIFaceDetector@1@@Z  (line unknown)
   82AC4408  7D8802A6             mfspr r12,LR
   82AC440C  4823C631             bl 0x82d00a3c
+  82AC4410  9421FF90             stwu r1,-0x70(r1)
+  82AC4414  546B801E             rlwinm r11,r3,0x10,0x0,0xf
+  82AC4418  7C9D2378             or r29,r4,r4
+  82AC441C  657E2000             oris r30,r11,0x2000
+  82AC4420  38800001             li r4,0x1
+  82AC4424  7FC3F378             or r3,r30,r30
+  82AC4428  4BFFFEF1             bl 0x82ac4318
+  82AC442C  7C7F1B79             or. r31,r3,r3
+  82AC4430  40820010             bne 0x82ac4440
+  82AC4434  3FC08007             lis r30,-0x7ff9
+  82AC4438  63DE000E             ori r30,r30,0xe
+  82AC443C  48000034             b 0x82ac4470
+LAB_82ac4440:
+  82AC4440  93DF0008             stw r30,0x8(r31)
+  82AC4444  7FE3FB78             or r3,r31,r31
+  82AC4448  4BFFFF59             bl 0x82ac43a0
+  82AC444C  7C7E1B79             or. r30,r3,r3
+  82AC4450  4180000C             blt 0x82ac445c
+  82AC4454  93FD0000             stw r31,0x0(r29)
+  82AC4458  48000018             b 0x82ac4470
+LAB_82ac445c:
+  82AC445C  817F0000             lwz r11,0x0(r31)
+  82AC4460  7FE3FB78             or r3,r31,r31
+  82AC4464  816B0008             lwz r11,0x8(r11)
+  82AC4468  7D6903A6             mtspr CTR,r11
+  82AC446C  4E800421             bctrl
+LAB_82ac4470:
+  82AC4470  7FC3F378             or r3,r30,r30
+  82AC4474  38210070             addi r1,r1,0x70
+  82AC4478  4823C614             b 0x82d00a8c
 
-; 82AC4480  `scalar_deleting_destructor'  (line unknown)
+; 82AC4480  ??_GFrontalFaceDetection@FaceCore@@QAAPAXI@Z  (line unknown)
   82AC4480  7D8802A6             mfspr r12,LR
   82AC4484  9181FFF8             stw r12,-0x8(r1)
   82AC4488  FBC1FFE8             std r30,-0x18(r1)
@@ -118,6 +278,36 @@ LAB_82ac44c4:
 ; 82AC44E0  ??$XMemDelete@VFrontalFaceDetection@FaceCore@@@FaceCommon@@YAXAAPAVFrontalFaceDetection@FaceCore@@K@Z  (line unknown)
   82AC44E0  7D8802A6             mfspr r12,LR
   82AC44E4  4823C551             bl 0x82d00a34
+  82AC44E8  9421FF80             stwu r1,-0x80(r1)
+  82AC44EC  7C7C1B78             or r28,r3,r3
+  82AC44F0  80630000             lwz r3,0x0(r3)
+  82AC44F4  7C9B2378             or r27,r4,r4
+  82AC44F8  2B030000             cmplwi cr6,r3,0x0
+  82AC44FC  419A0050             beq cr6,0x82ac454c
+  82AC4500  4BC13131             bl 0x826d7630
+  82AC4504  3960001C             li r11,0x1c
+  82AC4508  3BE00000             li r31,0x0
+  82AC450C  7FA35B97             divwu. r29,r3,r11
+  82AC4510  41820028             beq 0x82ac4538
+  82AC4514  3BC00000             li r30,0x0
+LAB_82ac4518:
+  82AC4518  817C0000             lwz r11,0x0(r28)
+  82AC451C  38800000             li r4,0x0
+  82AC4520  7C6BF214             add r3,r11,r30
+  82AC4524  4BFFFF5D             bl 0x82ac4480
+  82AC4528  3BFF0001             addi r31,r31,0x1
+  82AC452C  3BDE001C             addi r30,r30,0x1c
+  82AC4530  7F1FE840             cmplw cr6,r31,r29
+  82AC4534  4198FFE4             blt cr6,0x82ac4518
+LAB_82ac4538:
+  82AC4538  7F64DB78             or r4,r27,r27
+  82AC453C  807C0000             lwz r3,0x0(r28)
+  82AC4540  4BC13241             bl 0x826d7780
+  82AC4544  39600000             li r11,0x0
+  82AC4548  917C0000             stw r11,0x0(r28)
+LAB_82ac454c:
+  82AC454C  38210080             addi r1,r1,0x80
+  82AC4550  4823C534             b 0x82d00a84
 
 ; 82AC4558  ?Release@FrontalFaceDetection@FaceCore@@UAAXXZ  (line unknown)
   82AC4558  7D8802A6             mfspr r12,LR
@@ -138,11 +328,15 @@ LAB_82ac44c4:
   82D36B74  3D4084EF             lis r10,-0x7b11
   82D36B78  396BD1C0             subi r11,r11,0x2e40
   82D36B7C  394A7AE0             addi r10,r10,0x7ae0
-  82D36B80  13E058C7             vcmpequd v31,v0,v11
+  82D36B80  13E058C7             lvx128 vr63,0,r11
+  82D36B84  13E051C7             stvx128 vr63,0,r10
+  82D36B88  4E800020             blr
 
 ; 82D36B90  ??__EvecNegate0@FrontalDetector@FaceCore@@YAXXZ  (line unknown)
   82D36B90  3D60821B             lis r11,-0x7de5
   82D36B94  3D4084EF             lis r10,-0x7b11
   82D36B98  396BD1D0             subi r11,r11,0x2e30
   82D36B9C  394A7AF0             addi r10,r10,0x7af0
-  82D36BA0  13E058C7             vcmpequd v31,v0,v11
+  82D36BA0  13E058C7             lvx128 vr63,0,r11
+  82D36BA4  13E051C7             stvx128 vr63,0,r10
+  82D36BA8  4E800020             blr

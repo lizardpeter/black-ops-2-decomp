@@ -3,21 +3,84 @@
 // 82453C70  ?dwLobbyGetSubscriptionFromDW@@YAPAUTaskRecord@@W4ControllerIndex_t@@QAUdwLobbyGetSubscriptionFromDWTask@@@Z  (line unknown)
 
 void _dwLobbyGetSubscriptionFromDW__YAPAUTaskRecord__W4ControllerIndex_t__QAUdwLobbyGetSubscriptionFromDWTask___Z
-               (void)
+               (undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined4 uVar1;
+  undefined8 in_r0;
+  ulonglong uVar2;
+  char cVar6;
+  ulonglong uVar3;
+  undefined8 uVar4;
+  undefined4 *puVar5;
+  undefined1 auStack_30 [48];
+  
+  uVar2 = __savegprlr_29();
+  if (((param_2 & 0xffffffff) == 0) &&
+     (cVar6 = Assert_MyHandler(0xffffffff8204f8ac,0x16,0,0xffffffff8204f8a0,0xffffffff8225c6da),
+     cVar6 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if ((3 < (uVar2 & 0xffffffff)) &&
+     (cVar6 = Assert_MyHandler(0xffffffff8204f8ac,0x17,0,0xffffffff82032d90,0xffffffff8204f858,uVar2
+                               ,4), cVar6 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  uVar3 = _dwGetSubscription__YAPAVbdSubscription__W4ControllerIndex_t___Z(uVar2);
+  uVar4 = 0;
+  if (((uVar3 & 0xffffffff) != 0) && ((param_2 & 0xffffffff) != 0)) {
+    puVar5 = (undefined4 *)
+             _getSubscriptionForUsers_bdSubscription__QAA_AV__bdReference_VbdRemoteTask____QB_KIIPAVbdSubscriptionInfo__W4bdSubscriptionFilter___Z
+                       (auStack_30,uVar3,param_2,*(undefined4 *)((int)param_2 + 0x28),2,param_2 + 8,
+                        0);
+    uVar1 = *puVar5;
+    __1__bdReference_VbdRemoteTask____QAA_XZ(auStack_30);
+    uVar4 = _TaskManager2_SetupRemoteTask__YAPAUTaskRecord__PBUTaskDefinition__W4ControllerIndex_t__PAVbdRemoteTask__PAX_Z
+                      (0xffffffff8204f818,uVar2,uVar1,param_2);
+  }
+  __restgprlr_29(uVar4);
+  return;
 }
 
 
 // 82453D70  ?dwLobbyRefreshDWSubscription@@YAPAUTaskRecord@@W4ControllerIndex_t@@QAUdwLobbyRefreshDWSubscriptionTask@@@Z  (line unknown)
 
 void _dwLobbyRefreshDWSubscription__YAPAUTaskRecord__W4ControllerIndex_t__QAUdwLobbyRefreshDWSubscriptionTask___Z
-               (void)
+               (undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined4 uVar1;
+  undefined8 in_r0;
+  ulonglong uVar2;
+  char cVar6;
+  int iVar4;
+  undefined8 uVar3;
+  undefined4 *puVar5;
+  undefined1 auStack_30 [48];
+  
+  uVar2 = __savegprlr_29();
+  if (((param_2 & 0xffffffff) == 0) &&
+     (cVar6 = Assert_MyHandler(0xffffffff8204f8ac,0x2a,0,0xffffffff8204f8a0,0xffffffff8225c6da),
+     cVar6 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if ((3 < (uVar2 & 0xffffffff)) &&
+     (cVar6 = Assert_MyHandler(0xffffffff8204f8ac,0x2b,0,0xffffffff82032d90,0xffffffff8204f858,uVar2
+                               ,4), cVar6 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  iVar4 = _dwGetSubscription__YAPAVbdSubscription__W4ControllerIndex_t___Z(uVar2);
+  uVar3 = 0;
+  if ((iVar4 != 0) && ((param_2 & 0xffffffff) != 0)) {
+    puVar5 = (undefined4 *)
+             _refreshSubscriptionXBL_bdSubscription__QAA_AV__bdReference_VbdRemoteTask____XZ
+                       (auStack_30);
+    uVar1 = *puVar5;
+    __1__bdReference_VbdRemoteTask____QAA_XZ(auStack_30);
+    uVar3 = _TaskManager2_SetupRemoteTask__YAPAUTaskRecord__PBUTaskDefinition__W4ControllerIndex_t__PAVbdRemoteTask__PAX_Z
+                      (0xffffffff8204f838,uVar2,uVar1,0);
+  }
+  __restgprlr_29(uVar3);
+  return;
 }
 

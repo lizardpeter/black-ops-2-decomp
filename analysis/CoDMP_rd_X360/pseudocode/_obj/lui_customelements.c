@@ -2076,8 +2076,6 @@ undefined8 _LUI_LuaCall_LUIElement_SetupSunFlare_LUI__YAHPAUlua_State___Z(int pa
 // global frontEndDataOut 85866200 HighGlobal GfxBackEndData * (4)
 // global DAT_834de640 834de640 HighGlobal float (4)
 
-/* WARNING: Control flow encountered bad instruction data */
-
 void _LUIElement_SunFlareLayout_LUI__YAXW4LocalClientNum_t__PAULUIElement_1_1HHPAUlua_State___Z
                (undefined4 param_1,int param_2,undefined4 param_3,undefined4 param_4,
                undefined4 param_5,undefined4 param_6)
@@ -2100,6 +2098,8 @@ void _LUIElement_SunFlareLayout_LUI__YAXW4LocalClientNum_t__PAULUIElement_1_1HHP
   undefined1 auStack_88 [12];
   int local_7c;
   char local_78;
+  undefined1 local_70 [16];
+  float local_60;
   float local_20;
   longlong local_18;
   longlong local_10;
@@ -2124,10 +2124,19 @@ void _LUIElement_SunFlareLayout_LUI__YAXW4LocalClientNum_t__PAULUIElement_1_1HHP
   _Vec3Scale__YAXABTvec3_t__MAAT1__Z(0x40c3880000000000,ZEXT48(frontEndDataOut) + 0xf1184);
   cVar4 = _WorldPosToNormalizedScreenPos_LUI__YA_NW4LocalClientNum_t__ABTvec3_t__AATvec2_t___Z
                     (uStack00000014,auStack_88,&local_98);
-  if ((((cVar4 != '\0') && (0.0 <= local_98)) && (local_98 <= 1.0)) &&
-     ((0.0 <= fStack_94 && (fStack_94 <= 1.0)))) {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+  if ((cVar4 != '\0') && (0.0 <= local_98)) {
+    if (local_98 <= 1.0) {
+      if (0.0 <= fStack_94) {
+        if (fStack_94 <= 1.0) {
+          _CG_LocationalTrace__YAXPAUtrace_t__ABTvec3_t__1HH_NPAUcol_context_t___Z
+                    (local_70,local_7c + 0x4d8b8,auStack_88,*(undefined4 *)(local_7c + 0x48248),
+                     0x280e003,0,0);
+          if (local_60 == 1.0) {
+            local_90 = '\x01';
+          }
+        }
+      }
+    }
   }
   iVar3 = _LUIElement_ChooseDeltaTime_LUI__YAHPAULUIElement_1_HH_Z
                     (iStack0000001c,uStack0000002c,uStack00000034);
@@ -7000,7 +7009,9 @@ void _LUIElement_AltitudeValueLayout_LUI__YAXW4LocalClientNum_t__PAULUIElement_1
   undefined4 uStack0000002c;
   undefined4 uStack00000034;
   undefined4 uStack0000003c;
-  undefined1 auStack_2f [47];
+  undefined1 local_30;
+  undefined1 auStack_2f [23];
+  longlong local_18;
   
   uStack00000014 = param_1;
   iStack0000001c = param_2;
@@ -7015,8 +7026,18 @@ void _LUIElement_AltitudeValueLayout_LUI__YAXW4LocalClientNum_t__PAULUIElement_1
      cVar2 == '\0')) {
     trapWord(0x1f,in_r0,0x16);
   }
-                    /* WARNING: Subroutine does not return */
+  local_30 = 0;
   memset(auStack_2f,0,0xf);
+  iVar1 = (int)(*(float *)(iVar1 + 0x170) / 12.0);
+  local_18 = (longlong)iVar1;
+  _Com_sprintf__YAHPADHPBDZZ
+            (&local_30,0x10,0xffffffff8219a4ec,iVar1 + *(short *)(iStack0000001c + 0xba));
+  _LUI_LUIElement_SetText_LUI__YAHPAULUIElement_1_PBDPAUlua_State___Z
+            (iStack0000001c,&local_30,uStack0000003c);
+  _LUIElement_DefaultLayout_LUI__YAXW4LocalClientNum_t__PAULUIElement_1_1HHPAUlua_State___Z
+            (uStack00000014,iStack0000001c,uStack00000024,uStack0000002c,uStack00000034,
+             uStack0000003c);
+  return;
 }
 
 
@@ -7222,24 +7243,66 @@ undefined8 _LUI_LuaCall_LUIElement_SetupAmmoTicks_LUI__YAHPAUlua_State___Z(int p
 /* WARNING: Removing unreachable block (ram,0x82f44738) */
 
 void _LUIElement_AmmoTicksRender_LUI__YAXW4LocalClientNum_t__PAULUIElement_1_1MPAUlua_State___Z
-               (double param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
-               undefined8 param_5,undefined4 param_6)
+               (double param_1,undefined4 param_2,int param_3,undefined4 param_4,undefined8 param_5,
+               undefined4 param_6)
 
 {
+  short sVar1;
+  uint uVar2;
+  float fVar3;
+  bool bVar4;
+  int iVar5;
   undefined4 uStack00000014;
-  undefined4 uStack0000001c;
+  int iStack0000001c;
   undefined4 uStack00000024;
   float fStack0000002c;
   undefined4 uStack00000034;
+  float local_50;
+  int local_28;
+  int local_10;
   
   fStack0000002c = (float)param_1;
   uStack00000014 = param_2;
-  uStack0000001c = param_3;
+  iStack0000001c = param_3;
   uStack00000024 = param_4;
   uStack00000034 = param_6;
   PIXBeginNamedEvent_Copy_NoVarArgs(0xffffffffffffffff,0xffffffff8219a58c);
-                    /* WARNING: Subroutine does not return */
   _PROFC_BeginEntry__YAXXZ();
+  iVar5 = _CG_GetLocalClientGlobals__YAPAUcg_t__W4LocalClientNum_t___Z(uStack00000014);
+  uVar2 = *(uint *)(iVar5 + 0x48260);
+  if ((uVar2 == 0) || ((uVar2 & 0xff) == 0)) {
+    bVar4 = true;
+  }
+  else {
+    bVar4 = false;
+  }
+  if (bVar4) {
+    _PROFC_EndEntry__YAXXZ();
+    PIXEndNamedEvent();
+  }
+  else {
+    local_10 = _BG_GetAmmoInClip__YAHPBUplayerState_s__TWeapon___Z(iVar5 + 0x480a8,uVar2);
+    iVar5 = _BG_GetClipSize__YAHTWeapon___Z(uVar2);
+    fVar3 = *(float *)(iStack0000001c + 0x2c) - *(float *)(iStack0000001c + 0x24);
+    local_50 = *(float *)(iStack0000001c + 0x24);
+    sVar1 = *(short *)(iStack0000001c + 0xb8);
+    if (*(short *)(iStack0000001c + 0xba) != 0) {
+      local_10 = iVar5;
+    }
+    for (local_28 = 0; local_28 < local_10; local_28 = local_28 + 1) {
+      _LUI_CustomDrawRect_LUI__YAXPAULUIElement_1_0MMMMMMMMPAUMaterial__PAUlua_State___Z
+                ((double)local_50,(double)*(float *)(iStack0000001c + 0x28),
+                 (double)(local_50 + fVar3),(double)*(float *)(iStack0000001c + 0x30),
+                 (double)*(float *)(iStack0000001c + 0x48),(double)*(float *)(iStack0000001c + 0x4c)
+                 ,(double)*(float *)(iStack0000001c + 0x50),
+                 (double)(*(float *)(iStack0000001c + 0x54) * fStack0000002c),iStack0000001c,
+                 uStack00000024);
+      local_50 = local_50 - (fVar3 + (float)(longlong)(int)sVar1);
+    }
+    _PROFC_EndEntry__YAXXZ();
+    PIXEndNamedEvent();
+  }
+  return;
 }
 
 
@@ -8056,15 +8119,29 @@ void _LUIElement_RenderHighlightReelInformation_LUI__YAXW4LocalClientNum_t__PAUL
 
 
 // 82F4C400  ?LUI_LuaCall_LUIElement_SetupEliteLegal@LUI@@YAHPAUlua_State@@@Z  (line unknown)
+// global ui_scrollOverrideLanguage 847a635c HighGlobal dvar_t * (4)
+// global _g_ScrollData 85626310 HighGlobal int (4)
+// global DAT_85626314 85626314 HighGlobal undefined4 (4)
+// global g_scrollingText_Hi_Y 85626a24 HighGlobal int (4)
+// global g_scrollingText_MaxLines 85626a20 HighGlobal int (4)
 
-void _LUI_LuaCall_LUIElement_SetupEliteLegal_LUI__YAHPAUlua_State___Z(int param_1)
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+undefined8 _LUI_LuaCall_LUIElement_SetupEliteLegal_LUI__YAHPAUlua_State___Z(int param_1)
 
 {
+  void *pvVar1;
+  int iVar2;
   int iStack00000014;
+  int local_a0;
+  undefined1 local_90;
   undefined1 auStack_8f [95];
-  undefined4 local_30;
+  int local_30;
+  int local_2c;
+  int local_28;
   undefined4 local_24;
   int local_1c;
+  int local_18;
   
   local_1c = *(int *)(param_1 + 0x24) - *(int *)(param_1 + 0x28) >> 3;
   iStack00000014 = param_1;
@@ -8074,8 +8151,46 @@ void _LUI_LuaCall_LUIElement_SetupEliteLegal_LUI__YAHPAUlua_State___Z(int param_
   local_30 = _LUI_ToElement_LUI__YAPAULUIElement_1_PAUlua_State__H_Z(iStack00000014,1);
   XMemSet(0xffffffff85626318,0,0x708);
   local_24 = 0x60;
-                    /* WARNING: Subroutine does not return */
-  memset(auStack_8f,0,0x5f);
+  local_90 = 0;
+  pvVar1 = memset(auStack_8f,0,0x5f);
+  local_28 = _SEH_GetCurrentLanguage__YAHXZ(pvVar1);
+  local_2c = _Dvar_GetInt__YAHPBUdvar_t___Z(ui_scrollOverrideLanguage);
+  if (-1 < local_2c) {
+    local_28 = local_2c;
+  }
+  local_18 = local_28 + -1;
+  switch(local_18) {
+  case 0:
+  case 1:
+    local_a0 = _SEH_GetLanguageName__YAPBDH_Z(1);
+    break;
+  case 2:
+  case 4:
+  case 8:
+  case 0xd:
+    local_a0 = _SEH_GetLanguageName__YAPBDH_Z(local_28);
+    break;
+  default:
+    local_a0 = _SEH_GetLanguageName__YAPBDH_Z(0);
+    break;
+  case 5:
+  case 0xe:
+    local_a0 = _SEH_GetLanguageName__YAPBDH_Z(6);
+  }
+  if (local_a0 != 0) {
+    _Com_sprintf__YAHPADHPBDZZ(&local_90,0x60,0xffffffff8219acd0,local_a0);
+    _StringTable_GetAsset__YAXPBDPAPBUStringTable___Z(&local_90,0xffffffff85626310);
+    iVar2 = _StringTable_RowCount__YAHPBUStringTable___Z(_g_ScrollData);
+    if ((_g_ScrollData != 0) && (0 < iVar2)) {
+      DAT_85626314 = 0;
+      g_scrollingText_Hi_Y = 0x1ae;
+      g_scrollingText_MaxLines = 0;
+      *(code **)(local_30 + 0xe0) =
+           _LUIElement_RenderScrollingText_LUI__YAXW4LocalClientNum_t__PAULUIElement_1_1MPAUlua_State___Z
+      ;
+    }
+  }
+  return 0;
 }
 
 
@@ -8570,11 +8685,25 @@ void _LUIElement_RenderScrollingTextHelper_LUI__YAX_NHHPAULUIElement_1_AAH222_Z
 
 
 // 82F4DA88  ?LUI_LuaCall_LUIElement_SetupLiveStreamLegal@LUI@@YAHPAUlua_State@@@Z  (line unknown)
+// global webm_httpAuthMode 84a0fce8 HighGlobal dvar_t * (4)
+// global ui_scrollOverrideLanguage 847a635c HighGlobal dvar_t * (4)
+// global _g_ScrollData 85626310 HighGlobal int (4)
+// global DAT_85626314 85626314 HighGlobal undefined4 (4)
+// global g_scrollingText_Hi_Y 85626a24 HighGlobal int (4)
+// global g_scrollingText_MaxLines 85626a20 HighGlobal int (4)
 
-void _LUI_LuaCall_LUIElement_SetupLiveStreamLegal_LUI__YAHPAUlua_State___Z(int param_1)
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+undefined8 _LUI_LuaCall_LUIElement_SetupLiveStreamLegal_LUI__YAHPAUlua_State___Z(int param_1)
 
 {
+  int iVar2;
+  undefined4 uVar3;
+  int iVar4;
+  undefined8 uVar1;
   int iStack00000014;
+  char *local_90;
+  undefined1 local_70;
   undefined1 auStack_6f [95];
   int local_10;
   
@@ -8583,10 +8712,45 @@ void _LUI_LuaCall_LUIElement_SetupLiveStreamLegal_LUI__YAHPAUlua_State___Z(int p
   if (local_10 != 1) {
     _luaL_error__YAHPAUlua_State__PBDZZ(param_1,0xffffffff82002b2c,0xffffffff82192a28);
   }
-  _LUI_ToElement_LUI__YAPAULUIElement_1_PAUlua_State__H_Z(iStack00000014,1);
+  iVar2 = _LUI_ToElement_LUI__YAPAULUIElement_1_PAUlua_State__H_Z(iStack00000014,1);
   XMemSet(0xffffffff85626318,0,0x708);
-                    /* WARNING: Subroutine does not return */
+  local_70 = 0;
   memset(auStack_6f,0,0x5f);
+  local_90 = (char *)0x0;
+  uVar3 = _Dvar_GetString__YAPBDPBUdvar_t___Z(webm_httpAuthMode);
+  iVar4 = _I_stricmp__YAHPBD0_Z(uVar3,0xffffffff8209cae8);
+  if (iVar4 == 0) {
+    local_90 = "mp/liveStreamLegal/youtube";
+  }
+  else {
+    iVar4 = _I_stricmp__YAHPBD0_Z(uVar3,0xffffffff820f0110);
+    if (iVar4 == 0) {
+      local_90 = "mp/liveStreamLegal/twitch";
+    }
+  }
+  if (local_90 != (char *)0x0) {
+    iVar4 = _Dvar_GetInt__YAHPBUdvar_t___Z(ui_scrollOverrideLanguage);
+    if (iVar4 < 0) {
+      _SEH_GetCurrentLanguage__YAHXZ();
+      uVar1 = _SEH_GetLanguageName__YAPBDH_Z();
+      _Com_sprintf__YAHPADHPBDZZ(&local_70,0x60,0xffffffff8219acf4,local_90,uVar1);
+    }
+    else {
+      uVar1 = _SEH_GetLanguageName__YAPBDH_Z(iVar4);
+      _Com_sprintf__YAHPADHPBDZZ(&local_70,0x60,0xffffffff8219acf4,local_90,uVar1);
+    }
+    _StringTable_GetAsset__YAXPBDPAPBUStringTable___Z(&local_70,0xffffffff85626310);
+    iVar4 = _StringTable_RowCount__YAHPBUStringTable___Z(_g_ScrollData);
+    if ((_g_ScrollData != 0) && (0 < iVar4)) {
+      DAT_85626314 = 0;
+      g_scrollingText_Hi_Y = 0x1ae;
+      g_scrollingText_MaxLines = 0;
+      *(code **)(iVar2 + 0xe0) =
+           _LUIElement_RenderScrollingText_LUI__YAXW4LocalClientNum_t__PAULUIElement_1_1MPAUlua_State___Z
+      ;
+    }
+  }
+  return 0;
 }
 
 

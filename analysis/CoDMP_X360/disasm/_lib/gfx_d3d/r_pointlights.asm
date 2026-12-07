@@ -103,8 +103,130 @@ LAB_82ceb698:
 ; 82CEB6A8  ?GatherIncidentEnergyInSpaceForLightFromDir@@YAXABTvec3_t@@0QAT1@@Z  (line unknown)
   82CEB6A8  7D8802A6             mfspr r12,LR
   82CEB6AC  4801538D             bl 0x82d00a38
+  82CEB6B0  3D40853B             lis r10,-0x7ac5
+  82CEB6B4  3960000E             li r11,0xe
+  82CEB6B8  394A53B0             addi r10,r10,0x53b0
+  82CEB6BC  3BAA000C             addi r29,r10,0xc
+  82CEB6C0  390A0008             addi r8,r10,0x8
+  82CEB6C4  38EA0018             addi r7,r10,0x18
+  82CEB6C8  7D6903A6             mtspr CTR,r11
+  82CEB6CC  38CA0014             addi r6,r10,0x14
+  82CEB6D0  3BEA0004             addi r31,r10,0x4
+  82CEB6D4  3B8A0010             addi r28,r10,0x10
+  82CEB6D8  7FC55050             subf r30,r5,r10
+  82CEB6DC  392A0004             addi r9,r10,0x4
+  82CEB6E0  7D45E850             subf r10,r5,r29
+  82CEB6E4  3FA08200             lis r29,-0x7e00
+  82CEB6E8  39650014             addi r11,r5,0x14
+  82CEB6EC  7D054050             subf r8,r5,r8
+  82CEB6F0  7CE53850             subf r7,r5,r7
+  82CEB6F4  7CC53050             subf r6,r5,r6
+  82CEB6F8  7FE5F850             subf r31,r5,r31
+  82CEB6FC  C1BD1090             lfs f13,0x1090(r29)
+  82CEB700  7CA5E050             subf r5,r5,r28
+LAB_82ceb704:
+  82CEB704  C0090000             lfs f0,0x0(r9)
+  82CEB708  C1840004             lfs f12,0x4(r4)
+  82CEB70C  ED600332             fmuls f11,f0,f12
+  82CEB710  C1490004             lfs f10,0x4(r9)
+  82CEB714  C1240008             lfs f9,0x8(r4)
+  82CEB718  C109FFFC             lfs f8,-0x4(r9)
+  82CEB71C  C0E40000             lfs f7,0x0(r4)
+  82CEB720  ECCA5A7A             fmadds f6,f10,f9,f11
+  82CEB724  EC0831FA             fmadds f0,f8,f7,f6
+  82CEB728  FF006800             fcmpu cr6,f0,f13
+  82CEB72C  40990034             ble cr6,0x82ceb760
+  82CEB730  C1830000             lfs f12,0x0(r3)
+  82CEB734  C16BFFEC             lfs f11,-0x14(r11)
+  82CEB738  ED4C583A             fmadds f10,f12,f0,f11
+  82CEB73C  D14BFFEC             stfs f10,-0x14(r11)
+  82CEB740  C1230004             lfs f9,0x4(r3)
+  82CEB744  C10BFFF0             lfs f8,-0x10(r11)
+  82CEB748  ECE9403A             fmadds f7,f9,f0,f8
+  82CEB74C  D0EBFFF0             stfs f7,-0x10(r11)
+  82CEB750  C0C30008             lfs f6,0x8(r3)
+  82CEB754  C0ABFFF4             lfs f5,-0xc(r11)
+  82CEB758  EC86283A             fmadds f4,f6,f0,f5
+  82CEB75C  D08BFFF4             stfs f4,-0xc(r11)
+LAB_82ceb760:
+  82CEB760  C0090008             lfs f0,0x8(r9)
+  82CEB764  C1840000             lfs f12,0x0(r4)
+  82CEB768  ED600332             fmuls f11,f0,f12
+  82CEB76C  7D4BF42E             lfsx f10,r11,r30
+  82CEB770  C1240008             lfs f9,0x8(r4)
+  82CEB774  C109000C             lfs f8,0xc(r9)
+  82CEB778  C0E40004             lfs f7,0x4(r4)
+  82CEB77C  ECCA5A7A             fmadds f6,f10,f9,f11
+  82CEB780  EC0831FA             fmadds f0,f8,f7,f6
+  82CEB784  FF006800             fcmpu cr6,f0,f13
+  82CEB788  40990034             ble cr6,0x82ceb7bc
+  82CEB78C  C1830000             lfs f12,0x0(r3)
+  82CEB790  C16BFFF8             lfs f11,-0x8(r11)
+  82CEB794  ED4C583A             fmadds f10,f12,f0,f11
+  82CEB798  D14BFFF8             stfs f10,-0x8(r11)
+  82CEB79C  C1030004             lfs f8,0x4(r3)
+  82CEB7A0  C12BFFFC             lfs f9,-0x4(r11)
+  82CEB7A4  ECE8483A             fmadds f7,f8,f0,f9
+  82CEB7A8  D0EBFFFC             stfs f7,-0x4(r11)
+  82CEB7AC  C0C30008             lfs f6,0x8(r3)
+  82CEB7B0  C0AB0000             lfs f5,0x0(r11)
+  82CEB7B4  EC86283A             fmadds f4,f6,f0,f5
+  82CEB7B8  D08B0000             stfs f4,0x0(r11)
+LAB_82ceb7bc:
+  82CEB7BC  7C0BFC2E             lfsx f0,r11,r31
+  82CEB7C0  C1840000             lfs f12,0x0(r4)
+  82CEB7C4  ED600332             fmuls f11,f0,f12
+  82CEB7C8  7D4B442E             lfsx f10,r11,r8
+  82CEB7CC  C1240004             lfs f9,0x4(r4)
+  82CEB7D0  7D0B542E             lfsx f8,r11,r10
+  82CEB7D4  C0E40008             lfs f7,0x8(r4)
+  82CEB7D8  ECCA5A7A             fmadds f6,f10,f9,f11
+  82CEB7DC  EC0831FA             fmadds f0,f8,f7,f6
+  82CEB7E0  FF006800             fcmpu cr6,f0,f13
+  82CEB7E4  40990034             ble cr6,0x82ceb818
+  82CEB7E8  C1830000             lfs f12,0x0(r3)
+  82CEB7EC  C16B0004             lfs f11,0x4(r11)
+  82CEB7F0  ED4C583A             fmadds f10,f12,f0,f11
+  82CEB7F4  D14B0004             stfs f10,0x4(r11)
+  82CEB7F8  C10B0008             lfs f8,0x8(r11)
+  82CEB7FC  C1230004             lfs f9,0x4(r3)
+  82CEB800  ECE9403A             fmadds f7,f9,f0,f8
+  82CEB804  D0EB0008             stfs f7,0x8(r11)
+  82CEB808  C0C30008             lfs f6,0x8(r3)
+  82CEB80C  C0AB000C             lfs f5,0xc(r11)
+  82CEB810  EC86283A             fmadds f4,f6,f0,f5
+  82CEB814  D08B000C             stfs f4,0xc(r11)
+LAB_82ceb818:
+  82CEB818  7C0B3C2E             lfsx f0,r11,r7
+  82CEB81C  C1840008             lfs f12,0x8(r4)
+  82CEB820  ED600332             fmuls f11,f0,f12
+  82CEB824  7D4B342E             lfsx f10,r11,r6
+  82CEB828  C1240004             lfs f9,0x4(r4)
+  82CEB82C  7D0B2C2E             lfsx f8,r11,r5
+  82CEB830  C0E40000             lfs f7,0x0(r4)
+  82CEB834  ECCA5A7A             fmadds f6,f10,f9,f11
+  82CEB838  EC0831FA             fmadds f0,f8,f7,f6
+  82CEB83C  FF006800             fcmpu cr6,f0,f13
+  82CEB840  40990034             ble cr6,0x82ceb874
+  82CEB844  C1830000             lfs f12,0x0(r3)
+  82CEB848  C16B0010             lfs f11,0x10(r11)
+  82CEB84C  ED4C583A             fmadds f10,f12,f0,f11
+  82CEB850  D14B0010             stfs f10,0x10(r11)
+  82CEB854  C1230004             lfs f9,0x4(r3)
+  82CEB858  C10B0014             lfs f8,0x14(r11)
+  82CEB85C  ECE9403A             fmadds f7,f9,f0,f8
+  82CEB860  D0EB0014             stfs f7,0x14(r11)
+  82CEB864  C0C30008             lfs f6,0x8(r3)
+  82CEB868  C0AB0018             lfs f5,0x18(r11)
+  82CEB86C  EC86283A             fmadds f4,f6,f0,f5
+  82CEB870  D08B0018             stfs f4,0x18(r11)
+LAB_82ceb874:
+  82CEB874  39290030             addi r9,r9,0x30
+  82CEB878  396B0030             addi r11,r11,0x30
+  82CEB87C  4200FE88             bdnz 0x82ceb704
+  82CEB880  48015208             b 0x82d00a88
 
-; 82CEB888  AddLightGridLightingForDir  (line unknown)
+; 82CEB888  ?AddLightGridLightingForDir@@YAXQATvec3_t@@PAUGfxDecodedLightGridColors@@@Z  (line unknown)
   82CEB888  39200007             li r9,0x7
   82CEB88C  3964FFF8             subi r11,r4,0x8
   82CEB890  3943FFFC             subi r10,r3,0x4
@@ -212,6 +334,115 @@ LAB_82ceb898:
 ; 82CEBA20  ?EvaluateHeroLightForGrid@@YA_NPBUGfxHeroLight@@PBTvec3_t@@AAT2@2@Z  (line unknown)
   82CEBA20  7D8802A6             mfspr r12,LR
   82CEBA24  48015015             bl 0x82d00a38
+  82CEBA28  9421FF80             stwu r1,-0x80(r1)
+  82CEBA2C  7C7F1B78             or r31,r3,r3
+  82CEBA30  7C9E2378             or r30,r4,r4
+  82CEBA34  7CBD2B78             or r29,r5,r5
+  82CEBA38  7CDC3378             or r28,r6,r6
+  82CEBA3C  2B040000             cmplwi cr6,r4,0x0
+  82CEBA40  409A0038             bne cr6,0x82ceba78
+  82CEBA44  3D608226             lis r11,-0x7dda
+  82CEBA48  3D40820A             lis r10,-0x7df6
+  82CEBA4C  3D208224             lis r9,-0x7ddc
+  82CEBA50  38EBC6DA             subi r7,r11,0x3926
+  82CEBA54  38CAC344             subi r6,r10,0x3cbc
+  82CEBA58  38693534             addi r3,r9,0x3534
+  82CEBA5C  38A00000             li r5,0x0
+  82CEBA60  38800054             li r4,0x54
+  82CEBA64  4B9A4A15             bl 0x82690478
+  82CEBA68  5468063E             rlwinm r8,r3,0x0,0x18,0x1f
+  82CEBA6C  2B080000             cmplwi cr6,r8,0x0
+  82CEBA70  409A0008             bne cr6,0x82ceba78
+  82CEBA74  0FE00016             twi r0,0x16
+LAB_82ceba78:
+  82CEBA78  C1BE0004             lfs f13,0x4(r30)
+  82CEBA7C  897F0000             lbz r11,0x0(r31)
+  82CEBA80  C01F0020             lfs f0,0x20(r31)
+  82CEBA84  ED806828             fsubs f12,f0,f13
+  82CEBA88  C15E0008             lfs f10,0x8(r30)
+  82CEBA8C  C17F0024             lfs f11,0x24(r31)
+  82CEBA90  2B0B0005             cmplwi cr6,r11,0x5
+  82CEBA94  ED6B5028             fsubs f11,f11,f10
+  82CEBA98  C11E0000             lfs f8,0x0(r30)
+  82CEBA9C  C13F001C             lfs f9,0x1c(r31)
+  82CEBAA0  EDA94028             fsubs f13,f9,f8
+  82CEBAA4  C11F0028             lfs f8,0x28(r31)
+  82CEBAA8  ECEC0332             fmuls f7,f12,f12
+  82CEBAAC  ECCB3AFA             fmadds f6,f11,f11,f7
+  82CEBAB0  ED4D337A             fmadds f10,f13,f13,f6
+  82CEBAB4  419A001C             beq cr6,0x82cebad0
+  82CEBAB8  3D608201             lis r11,-0x7dff
+  82CEBABC  C01F002C             lfs f0,0x2c(r31)
+  82CEBAC0  C92BE2D0             lfd f9,-0x1d30(r11)
+  82CEBAC4  FF004800             fcmpu cr6,f0,f9
+  82CEBAC8  40990008             ble cr6,0x82cebad0
+  82CEBACC  ED080024             fdivs f8,f8,f0
+LAB_82cebad0:
+  82CEBAD0  EC080232             fmuls f0,f8,f8
+  82CEBAD4  FF0A0000             fcmpu cr6,f10,f0
+  82CEBAD8  40990010             ble cr6,0x82cebae8
+LAB_82cebadc:
+  82CEBADC  38600000             li r3,0x0
+  82CEBAE0  38210080             addi r1,r1,0x80
+  82CEBAE4  48014FA4             b 0x82d00a88
+LAB_82cebae8:
+  82CEBAE8  ED20502C             fsqrts f9,f10
+  82CEBAEC  3D608200             lis r11,-0x7e00
+  82CEBAF0  C00B287C             lfs f0,0x287c(r11)
+  82CEBAF4  FF090000             fcmpu cr6,f9,f0
+  82CEBAF8  4198FFE4             blt cr6,0x82cebadc
+  82CEBAFC  3D608200             lis r11,-0x7e00
+  82CEBB00  C00B0F30             lfs f0,0xf30(r11)
+  82CEBB04  ECE04824             fdivs f7,f0,f9
+  82CEBB08  FD400090             fmr f10,f0
+  82CEBB0C  EDAD01F2             fmuls f13,f13,f7
+  82CEBB10  D1BD0000             stfs f13,0x0(r29)
+  82CEBB14  ED8C01F2             fmuls f12,f12,f7
+  82CEBB18  D19D0004             stfs f12,0x4(r29)
+  82CEBB1C  ED6B01F2             fmuls f11,f11,f7
+  82CEBB20  D17D0008             stfs f11,0x8(r29)
+  82CEBB24  895F0000             lbz r10,0x0(r31)
+  82CEBB28  2B0A0005             cmplwi cr6,r10,0x5
+  82CEBB2C  419A0044             beq cr6,0x82cebb70
+  82CEBB30  C0FF0014             lfs f7,0x14(r31)
+  82CEBB34  ECC70332             fmuls f6,f7,f12
+  82CEBB38  C0BF0018             lfs f5,0x18(r31)
+  82CEBB3C  C09F0010             lfs f4,0x10(r31)
+  82CEBB40  C07F002C             lfs f3,0x2c(r31)
+  82CEBB44  EC4532FA             fmadds f2,f5,f11,f6
+  82CEBB48  EDA4137A             fmadds f13,f4,f13,f2
+  82CEBB4C  FF0D1800             fcmpu cr6,f13,f3
+  82CEBB50  4099FF8C             ble cr6,0x82cebadc
+  82CEBB54  C19F0030             lfs f12,0x30(r31)
+  82CEBB58  FF0D6000             fcmpu cr6,f13,f12
+  82CEBB5C  40980014             bge cr6,0x82cebb70
+  82CEBB60  ED4D1828             fsubs f10,f13,f3
+  82CEBB64  ECEC1828             fsubs f7,f12,f3
+  82CEBB68  FD601890             fmr f11,f3
+  82CEBB6C  ED4A3824             fdivs f10,f10,f7
+LAB_82cebb70:
+  82CEBB70  ED894024             fdivs f12,f9,f8
+  82CEBB74  3D608200             lis r11,-0x7e00
+  82CEBB78  C17F0004             lfs f11,0x4(r31)
+  82CEBB7C  38600001             li r3,0x1
+  82CEBB80  C1AB1090             lfs f13,0x1090(r11)
+  82CEBB84  ED2C0028             fsubs f9,f12,f0
+  82CEBB88  FD006050             fneg f8,f12
+  82CEBB8C  FCE9602E             fsel f7,f9,f0,f12
+  82CEBB90  FCC83B6E             fsel f6,f8,f13,f7
+  82CEBB94  ECA03028             fsubs f5,f0,f6
+  82CEBB98  EC850172             fmuls f4,f5,f5
+  82CEBB9C  EC6402B2             fmuls f3,f4,f10
+  82CEBBA0  EC4B00F2             fmuls f2,f11,f3
+  82CEBBA4  D05C0000             stfs f2,0x0(r28)
+  82CEBBA8  C03F0008             lfs f1,0x8(r31)
+  82CEBBAC  EC0100F2             fmuls f0,f1,f3
+  82CEBBB0  D01C0004             stfs f0,0x4(r28)
+  82CEBBB4  C1BF000C             lfs f13,0xc(r31)
+  82CEBBB8  ED8D00F2             fmuls f12,f13,f3
+  82CEBBBC  D19C0008             stfs f12,0x8(r28)
+  82CEBBC0  38210080             addi r1,r1,0x80
+  82CEBBC4  48014EC4             b 0x82d00a88
 
 ; 82CEBBC8  ?R_AdjustLightColorSamples@@YAXPAUGfxDecodedLightGridColors@@@Z  (line unknown)
   82CEBBC8  7D8802A6             mfspr r12,LR
@@ -338,7 +569,7 @@ LAB_82cebd40:
 ; 82CEBDA0  ?R_ResetHeroLights@@YAXXZ  (line unknown)
   82CEBDA0  4E800020             blr
 
-; 82CEBDA8  R_AddHeroOnlyLightsToGridColors  (line unknown)
+; 82CEBDA8  ?R_AddHeroOnlyLightsToGridColors@@YAXPAUGfxDecodedLightGridColors@@PBTvec3_t@@@Z  (line unknown)
   82CEBDA8  7D8802A6             mfspr r12,LR
   82CEBDAC  48014C59             bl 0x82d00a04
   82CEBDB0  DBE1FF68             stfd f31,-0x98(r1)

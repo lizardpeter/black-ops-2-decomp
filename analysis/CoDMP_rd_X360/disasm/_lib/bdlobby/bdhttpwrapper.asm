@@ -46,6 +46,97 @@
 ; 831F55C0  ?run@bdHTTPWrapper@@UAAIPAX@Z  (line unknown)
   831F55C0  7D8802A6             mfspr r12,LR
   831F55C4  4BF2C415             bl 0x831219d8
+  831F55C8  9421FF80             stwu r1,-0x80(r1)
+  831F55CC  90610094             stw r3,0x94(r1)
+  831F55D0  9081009C             stw r4,0x9c(r1)
+LAB_831f55d4:
+  831F55D4  81610094             lwz r11,0x94(r1)
+  831F55D8  806B0014             lwz r3,0x14(r11)
+  831F55DC  481F967D             bl 0x833eec58
+  831F55E0  81410094             lwz r10,0x94(r1)
+  831F55E4  386A0028             addi r3,r10,0x28
+  831F55E8  4BFCD9A1             bl 0x831c2f88
+  831F55EC  2F030001             cmpwi cr6,r3,0x1
+  831F55F0  409A0110             bne cr6,0x831f5700
+  831F55F4  3D208229             lis r9,-0x7dd7
+  831F55F8  39090E78             addi r8,r9,0xe78
+  831F55FC  38E0002D             li r7,0x2d
+  831F5600  3CC08229             lis r6,-0x7dd7
+  831F5604  38C60E84             addi r6,r6,0xe84
+  831F5608  3CA08229             lis r5,-0x7dd7
+  831F560C  38A50E98             addi r5,r5,0xe98
+  831F5610  3C808229             lis r4,-0x7dd7
+  831F5614  38840ED8             addi r4,r4,0xed8
+  831F5618  80610094             lwz r3,0x94(r1)
+  831F561C  8163001C             lwz r11,0x1c(r3)
+  831F5620  394BFFFF             subi r10,r11,0x1
+  831F5624  7D490034             cntlzw r9,r10
+  831F5628  5523DFFE             rlwinm r3,r9,0x1b,0x1f,0x1f
+  831F562C  48006045             bl 0x831fb670
+  831F5630  81010094             lwz r8,0x94(r1)
+  831F5634  38680028             addi r3,r8,0x28
+  831F5638  4BFCB7E9             bl 0x831c0e20
+  831F563C  80E10094             lwz r7,0x94(r1)
+  831F5640  38670028             addi r3,r7,0x28
+  831F5644  4BFCD99D             bl 0x831c2fe0
+  831F5648  5466063E             rlwinm r6,r3,0x0,0x18,0x1f
+  831F564C  2F060000             cmpwi cr6,r6,0x0
+  831F5650  419A0014             beq cr6,0x831f5664
+  831F5654  80A10094             lwz r5,0x94(r1)
+  831F5658  38800003             li r4,0x3
+  831F565C  9085001C             stw r4,0x1c(r5)
+  831F5660  48000094             b 0x831f56f4
+LAB_831f5664:
+  831F5664  80610094             lwz r3,0x94(r1)
+  831F5668  38630028             addi r3,r3,0x28
+  831F566C  4BFCD91D             bl 0x831c2f88
+  831F5670  90610050             stw r3,0x50(r1)
+  831F5674  81610050             lwz r11,0x50(r1)
+  831F5678  2F0B0002             cmpwi cr6,r11,0x2
+  831F567C  419A0008             beq cr6,0x831f5684
+  831F5680  48000014             b 0x831f5694
+LAB_831f5684:
+  831F5684  81410094             lwz r10,0x94(r1)
+  831F5688  39200002             li r9,0x2
+  831F568C  912A001C             stw r9,0x1c(r10)
+  831F5690  48000064             b 0x831f56f4
+LAB_831f5694:
+  831F5694  3D008229             lis r8,-0x7dd7
+  831F5698  3BE80EF0             addi r31,r8,0xef0
+  831F569C  3CE08229             lis r7,-0x7dd7
+  831F56A0  3BC70EFC             addi r30,r7,0xefc
+  831F56A4  3CC08229             lis r6,-0x7dd7
+  831F56A8  3BA60F10             addi r29,r6,0xf10
+  831F56AC  3CA08229             lis r5,-0x7dd7
+  831F56B0  3B850F50             addi r28,r5,0xf50
+  831F56B4  80810094             lwz r4,0x94(r1)
+  831F56B8  38640028             addi r3,r4,0x28
+  831F56BC  4BFCD8CD             bl 0x831c2f88
+  831F56C0  3863FFFF             subi r3,r3,0x1
+  831F56C4  7C6B0034             cntlzw r11,r3
+  831F56C8  556ADFFE             rlwinm r10,r11,0x1b,0x1f,0x1f
+  831F56CC  69430001             xori r3,r10,0x1
+  831F56D0  7F84E378             or r4,r28,r28
+  831F56D4  7FA5EB78             or r5,r29,r29
+  831F56D8  7FC6F378             or r6,r30,r30
+  831F56DC  38E00040             li r7,0x40
+  831F56E0  7FE8FB78             or r8,r31,r31
+  831F56E4  48005F8D             bl 0x831fb670
+  831F56E8  81210094             lwz r9,0x94(r1)
+  831F56EC  39000003             li r8,0x3
+  831F56F0  9109001C             stw r8,0x1c(r9)
+LAB_831f56f4:
+  831F56F4  80E10094             lwz r7,0x94(r1)
+  831F56F8  38C00000             li r6,0x0
+  831F56FC  90C70020             stw r6,0x20(r7)
+LAB_831f5700:
+  831F5700  80A10094             lwz r5,0x94(r1)
+  831F5704  8885000C             lbz r4,0xc(r5)
+  831F5708  2F040000             cmpwi cr6,r4,0x0
+  831F570C  419AFEC8             beq cr6,0x831f55d4
+  831F5710  38600000             li r3,0x0
+  831F5714  38210080             addi r1,r1,0x80
+  831F5718  4BF2C310             b 0x83121a28
 
 ; 831F5720  ?_startDownload@bdHTTPWrapper@@IAA?AW4bdStatus@bdHTTPWrapperBase@@QBDQAXIPAVbdDownloadInterceptor@@_KII@Z  (line unknown)
   831F5720  7D8802A6             mfspr r12,LR

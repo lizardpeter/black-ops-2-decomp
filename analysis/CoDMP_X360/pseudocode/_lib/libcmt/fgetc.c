@@ -5,7 +5,66 @@
 int fgetc(FILE *_File)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29(_File);
+  FILE *_File_00;
+  int *piVar2;
+  ulonglong uVar1;
+  uint uVar3;
+  int iVar4;
+  undefined *puVar5;
+  undefined *puVar6;
+  longlong lVar7;
+  FILE *pFStack00000014;
+  uint local_30;
+  
+  _File_00 = (FILE *)__savegprlr_29(_File);
+  iVar4 = 0;
+  local_30 = 0;
+  pFStack00000014 = _File_00;
+  if (_File_00 == (FILE *)0x0) {
+    piVar2 = _errno();
+    *piVar2 = 0x16;
+    _invalid_parameter_noinfo();
+    uVar1 = 0xffffffffffffffff;
+    goto LAB_82d07864;
+  }
+  _lock_file(_File_00);
+  if ((_File_00->_flag & 0x40U) == 0) {
+    uVar3 = _fileno(_File_00);
+    if ((uVar3 == 0xffffffff) || (uVar3 == 0xfffffffe)) {
+      puVar5 = &__badioinfo;
+    }
+    else {
+      puVar5 = (undefined *)((&__pioinfo)[(int)uVar3 >> 5] + (uVar3 & 0x1f) * 0x48);
+    }
+    puVar6 = &__badioinfo;
+    if ((puVar5[0x28] & 0xfe) == 0) {
+      if ((uVar3 != 0xffffffff) && (uVar3 != 0xfffffffe)) {
+        puVar6 = (undefined *)((&__pioinfo)[(int)uVar3 >> 5] + (uVar3 & 0x1f) * 0x48);
+      }
+      if ((puVar6[0x28] & 1) == 0) goto LAB_82d0781c;
+    }
+    piVar2 = _errno();
+    *piVar2 = 0x16;
+    _invalid_parameter_noinfo();
+    iVar4 = -1;
+    local_30 = 0xffffffff;
+  }
+LAB_82d0781c:
+  if (iVar4 == 0) {
+    lVar7 = (ulonglong)(uint)_File_00->_cnt - 1;
+    _File_00->_cnt = (int)lVar7;
+    if (lVar7 < 0) {
+      local_30 = _filbuf(_File_00);
+    }
+    else {
+      local_30 = (uint)(byte)*_File_00->_ptr;
+      _File_00->_ptr = _File_00->_ptr + 1;
+    }
+  }
+  FUN_82d0788c();
+  uVar1 = (ulonglong)local_30;
+LAB_82d07864:
+  iVar4 = __restgprlr_29(uVar1);
+  return iVar4;
 }
 

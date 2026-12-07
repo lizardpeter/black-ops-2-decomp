@@ -239,20 +239,19 @@ void _Flame_Phys_Spawn_Items__YAX_NHPAUflameChunk_s___Z(char param_1,int param_2
 }
 
 
-// 82AF49C0  Flame_Class_Chunk_Age  (line unknown)
-// global sv_flameChunksUsed 84bbdb68 HighGlobal flameChunk_s * (4)
+// 82AF49C0  ?Flame_Class_Chunk_Age@@YAX_NHW4LocalClientNum_t@@@Z  (line unknown)
 // global flameChunksUsed 84bbdb60 HighGlobal flameChunk_s * (4)
+// global sv_flameChunksUsed 84bbdb68 HighGlobal flameChunk_s * (4)
 
-/* void __cdecl Flame_Class_Chunk_Age(bool,int,enum LocalClientNum_t) */
-
-void Flame_Class_Chunk_Age(bool param_1,int param_2,LocalClientNum_t param_3)
+void _Flame_Class_Chunk_Age__YAX_NHW4LocalClientNum_t___Z
+               (char param_1,int param_2,undefined4 param_3)
 
 {
   int iVar1;
   flameChunk_s *pfVar2;
   char cStack00000017;
   int iStack0000001c;
-  LocalClientNum_t LStack00000024;
+  undefined4 uStack00000024;
   flameChunk_s *local_70;
   int local_6c;
   undefined1 auStack_60 [52];
@@ -266,21 +265,21 @@ void Flame_Class_Chunk_Age(bool param_1,int param_2,LocalClientNum_t param_3)
   
   cStack00000017 = param_1;
   iStack0000001c = param_2;
-  LStack00000024 = param_3;
+  uStack00000024 = param_3;
   local_2c = param_2;
-  if (param_1) {
-    local_70 = sv_flameChunksUsed;
+  if (param_1 == '\0') {
+    local_70 = flameChunksUsed;
     pfVar2 = local_70;
   }
   else {
-    local_70 = flameChunksUsed;
+    local_70 = sv_flameChunksUsed;
     pfVar2 = local_70;
   }
   do {
     while( true ) {
       local_70 = pfVar2;
       if (local_70 == (flameChunk_s *)0x0) {
-        _Flame_Phys_Update_Items__YAX_NW4LocalClientNum_t___Z(cStack00000017,LStack00000024);
+        _Flame_Phys_Update_Items__YAX_NW4LocalClientNum_t___Z(cStack00000017,uStack00000024);
         return;
       }
       pfVar2 = *(flameChunk_s **)(local_70 + 0x4c);

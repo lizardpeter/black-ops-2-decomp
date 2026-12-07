@@ -73,14 +73,12 @@ void _Demo_PrintProfileData__YAXXZ(void)
 }
 
 
-// 82D277D0  Demo_DrawDebugInformation  (line unknown)
+// 82D277D0  ?Demo_DrawDebugInformation@@YAXW4LocalClientNum_t@@@Z  (line unknown)
 // global demo_drawdebuginformation 84855190 HighGlobal dvar_t * (4)
 // global DAT_853a6800 853a6800 HighGlobal int (4)
 // global DAT_85390690 85390690 HighGlobal int (4)
 
-/* void __cdecl Demo_DrawDebugInformation(enum LocalClientNum_t) */
-
-void Demo_DrawDebugInformation(LocalClientNum_t param_1)
+void _Demo_DrawDebugInformation__YAXW4LocalClientNum_t___Z(undefined4 param_1)
 
 {
   char cVar4;
@@ -88,7 +86,7 @@ void Demo_DrawDebugInformation(LocalClientNum_t param_1)
   uint uVar3;
   undefined8 uVar1;
   double dVar5;
-  LocalClientNum_t LStack00000014;
+  undefined4 uStack00000014;
   int local_ac;
   undefined1 auStack_98 [8];
   float fStack_90;
@@ -114,13 +112,13 @@ void Demo_DrawDebugInformation(LocalClientNum_t param_1)
   local_8c = 512.0;
   local_ac = 0;
   local_88 = -1;
-  LStack00000014 = param_1;
+  uStack00000014 = param_1;
   cVar4 = _Demo_IsPlaying__YA_NXZ();
   if ((cVar4 != '\0') &&
-     (cVar4 = _CL_LocalClient_IsCUIFlagSet__YA_NW4LocalClientNum_t__H_Z(LStack00000014,0x20),
+     (cVar4 = _CL_LocalClient_IsCUIFlagSet__YA_NW4LocalClientNum_t__H_Z(uStack00000014,0x20),
      cVar4 != '\0')) {
     iVar2 = _Dvar_GetInt__YAHPBUdvar_t___Z(demo_drawdebuginformation);
-    uVar3 = _CG_GetLocalClientGlobals__YAPAUcg_t__W4LocalClientNum_t___Z(LStack00000014);
+    uVar3 = _CG_GetLocalClientGlobals__YAPAUcg_t__W4LocalClientNum_t___Z(uStack00000014);
     cVar4 = _Demo_IsAnyFreeMoveCamera__YA_NXZ();
     if (cVar4 == '\0') {
       _Vec3Copy__YAXABTvec3_t__AAT1__Z((ulonglong)uVar3 + 0x4d8b8,auStack_80);
@@ -132,7 +130,7 @@ void Demo_DrawDebugInformation(LocalClientNum_t param_1)
       while (local_ac < DAT_85390690) {
         local_88 = local_88 + 1;
         if (*(ushort *)(&DAT_85350768 + local_88 * 0xf8) < 0x8000) {
-          uVar3 = _CG_GetEntity__YAPAUcentity_t__W4LocalClientNum_t__H_Z(LStack00000014,local_88);
+          uVar3 = _CG_GetEntity__YAPAUcentity_t__W4LocalClientNum_t__H_Z(uStack00000014,local_88);
           _Vec3Copy__YAXABTvec3_t__AAT1__Z((ulonglong)uVar3 + 0x2c,auStack_98);
           _Vec3Sub__YAXABTvec3_t__0AAT1__Z(auStack_98,auStack_80,auStack_48);
           dVar5 = (double)_Vec3Length__YAMABTvec3_t___Z(auStack_48);
@@ -162,7 +160,7 @@ void Demo_DrawDebugInformation(LocalClientNum_t param_1)
     }
     if (iVar2 == 2) {
       for (local_88 = 0x400; local_88 < 0x700; local_88 = local_88 + 1) {
-        uVar3 = _CG_GetEntity__YAPAUcentity_t__W4LocalClientNum_t__H_Z(LStack00000014,local_88);
+        uVar3 = _CG_GetEntity__YAPAUcentity_t__W4LocalClientNum_t__H_Z(uStack00000014,local_88);
         _Vec3Copy__YAXABTvec3_t__AAT1__Z((ulonglong)uVar3 + 0x2c,auStack_98);
         _Vec3Sub__YAXABTvec3_t__0AAT1__Z(auStack_98,auStack_80,auStack_38);
         dVar5 = (double)_Vec3Length__YAMABTvec3_t___Z(auStack_38);
@@ -182,7 +180,7 @@ void Demo_DrawDebugInformation(LocalClientNum_t param_1)
       local_5c = 0.5;
       local_74 = 0.5;
       local_60 = 20.0;
-      local_70 = _ScrPlace_GetView__YAPBUScreenPlacement__W4LocalClientNum_t___Z(LStack00000014);
+      local_70 = _ScrPlace_GetView__YAPBUScreenPlacement__W4LocalClientNum_t___Z(uStack00000014);
       local_58 = _UI_GetFontHandle__YAPAUFont_s__PBUScreenPlacement__HM_Z
                            (0x3fd8000000000000,local_70,3);
       _CL_DrawText__YAXPBUScreenPlacement__PBDHPAUFont_s__MMHHMMABTvec4_t__H_Z

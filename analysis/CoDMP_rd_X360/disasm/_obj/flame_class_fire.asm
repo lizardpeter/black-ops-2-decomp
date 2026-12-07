@@ -212,7 +212,7 @@ LAB_82af6344:
   82AF634C  7D8803A6             mtspr LR,r12
   82AF6350  4E800020             blr
 
-; 82AF6358  Flame_Class_Fire_Age  (line unknown)
+; 82AF6358  ?Flame_Class_Fire_Age@@YAX_NHW4LocalClientNum_t@@@Z  (line unknown)
   82AF6358  7D8802A6             mfspr r12,LR
   82AF635C  9181FFF8             stw r12,-0x8(r1)
   82AF6360  9421FF90             stwu r1,-0x70(r1)

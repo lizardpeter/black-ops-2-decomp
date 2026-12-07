@@ -701,6 +701,91 @@
   829C5C40  38800000             li r4,0x0
   829C5C44  3861006D             addi r3,r1,0x6d
   829C5C48  4875B1C9             bl 0x83120e10
+  829C5C4C  38600080             li r3,0x80
+  829C5C50  90610050             stw r3,0x50(r1)
+  829C5C54  38810050             addi r4,r1,0x50
+  829C5C58  38610060             addi r3,r1,0x60
+  829C5C5C  48AADF7D             bl 0x83473bd8
+  829C5C60  3D608471             lis r11,-0x7b8f
+  829C5C64  806B5248             lwz r3,0x5248(r11)
+  829C5C68  4BFAE2E9             bl 0x82973f50
+  829C5C6C  90610110             stw r3,0x110(r1)
+  829C5C70  81410110             lwz r10,0x110(r1)
+  829C5C74  91410114             stw r10,0x114(r1)
+LAB_829c5c78:
+  829C5C78  81210110             lwz r9,0x110(r1)
+  829C5C7C  89090000             lbz r8,0x0(r9)
+  829C5C80  2B080000             cmplwi cr6,r8,0x0
+  829C5C84  80E10110             lwz r7,0x110(r1)
+  829C5C88  38C70001             addi r6,r7,0x1
+  829C5C8C  90C10110             stw r6,0x110(r1)
+  829C5C90  409AFFE8             bne cr6,0x829c5c78
+  829C5C94  80A10110             lwz r5,0x110(r1)
+  829C5C98  80810114             lwz r4,0x114(r1)
+  829C5C9C  7C642850             subf r3,r4,r5
+  829C5CA0  3963FFFF             subi r11,r3,0x1
+  829C5CA4  556A003E             rlwinm r10,r11,0x0,0x0,0x1f
+  829C5CA8  91410118             stw r10,0x118(r1)
+  829C5CAC  81210118             lwz r9,0x118(r1)
+  829C5CB0  2B090000             cmplwi cr6,r9,0x0
+  829C5CB4  419A00B0             beq cr6,0x829c5d64
+  829C5CB8  390100E0             addi r8,r1,0xe0
+  829C5CBC  9101011C             stw r8,0x11c(r1)
+  829C5CC0  80E1011C             lwz r7,0x11c(r1)
+  829C5CC4  3CC08200             lis r6,-0x7e00
+  829C5CC8  88A6143A             lbz r5,0x143a(r6)
+  829C5CCC  98A70000             stb r5,0x0(r7)
+  829C5CD0  38A00025             li r5,0x25
+  829C5CD4  38800000             li r4,0x0
+  829C5CD8  386100E1             addi r3,r1,0xe1
+  829C5CDC  4875B135             bl 0x83120e10
+  829C5CE0  38600000             li r3,0x0
+  829C5CE4  4B983FB5             bl 0x82349c98
+  829C5CE8  90610108             stw r3,0x108(r1)
+  829C5CEC  80810108             lwz r4,0x108(r1)
+  829C5CF0  2B040000             cmplwi cr6,r4,0x0
+  829C5CF4  419A0020             beq cr6,0x829c5d14
+  829C5CF8  38E00001             li r7,0x1
+  829C5CFC  38C00026             li r6,0x26
+  829C5D00  38A100E0             addi r5,r1,0xe0
+  829C5D04  80610108             lwz r3,0x108(r1)
+  829C5D08  80830000             lwz r4,0x0(r3)
+  829C5D0C  38600000             li r3,0x0
+  829C5D10  4BB34F39             bl 0x824fac48
+LAB_829c5d14:
+  829C5D14  3D608402             lis r11,-0x7bfe
+  829C5D18  806B16F8             lwz r3,0x16f8(r11)
+  829C5D1C  4BFAE235             bl 0x82973f50
+  829C5D20  38800000             li r4,0x0
+  829C5D24  4BF25CED             bl 0x828eba10
+  829C5D28  7C7F1B78             or r31,r3,r3
+  829C5D2C  3D408471             lis r10,-0x7b8f
+  829C5D30  806A5248             lwz r3,0x5248(r10)
+  829C5D34  4BFAE21D             bl 0x82973f50
+  829C5D38  4BF25AB1             bl 0x828eb7e8
+  829C5D3C  7C681B78             or r8,r3,r3
+  829C5D40  38E100E0             addi r7,r1,0xe0
+  829C5D44  38C10060             addi r6,r1,0x60
+  829C5D48  3D20820F             lis r9,-0x7df1
+  829C5D4C  38A90028             addi r5,r9,0x28
+  829C5D50  8081014C             lwz r4,0x14c(r1)
+  829C5D54  80610144             lwz r3,0x144(r1)
+  829C5D58  7FE9FB78             or r9,r31,r31
+  829C5D5C  4BFD7FE5             bl 0x8299dd40
+  829C5D60  4800001C             b 0x829c5d7c
+LAB_829c5d64:
+  829C5D64  38C10060             addi r6,r1,0x60
+  829C5D68  3D008200             lis r8,-0x7e00
+  829C5D6C  38A82B2C             addi r5,r8,0x2b2c
+  829C5D70  8081014C             lwz r4,0x14c(r1)
+  829C5D74  80610144             lwz r3,0x144(r1)
+  829C5D78  4BFD7FC9             bl 0x8299dd40
+LAB_829c5d7c:
+  829C5D7C  38210130             addi r1,r1,0x130
+  829C5D80  8181FFF8             lwz r12,-0x8(r1)
+  829C5D84  7D8803A6             mtspr LR,r12
+  829C5D88  EBE1FFF0             ld r31,-0x10(r1)
+  829C5D8C  4E800020             blr
 
 ; 829C5D90  ?WebMRTEnc_HTTPStreamerThread@@YAXI@Z  (line unknown)
   829C5D90  7D8802A6             mfspr r12,LR

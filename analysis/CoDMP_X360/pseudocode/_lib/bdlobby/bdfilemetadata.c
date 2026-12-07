@@ -27,15 +27,32 @@ void __unwind_79671(void)
 }
 
 
-// 82C2D080  resetArrays  (line unknown)
+// 82C2D080  ?resetArrays@bdFileMetaData@@AAAXXZ  (line unknown)
 
-/* private: void __cdecl bdFileMetaData::resetArrays(void) */
-
-void __thiscall bdFileMetaData::resetArrays(bdFileMetaData *this)
+void _resetArrays_bdFileMetaData__AAAXXZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29(this);
+  int iVar1;
+  void *pvVar2;
+  uint uVar3;
+  int iVar4;
+  
+  iVar1 = __savegprlr_29();
+  memset((void *)(iVar1 + 0x6a),0,0x80);
+  memset((void *)(iVar1 + 0xea),0,0x180);
+  memset((void *)(iVar1 + 0x28),0,0x40);
+  pvVar2 = memset((void *)(iVar1 + 0x270),0,0x200);
+  uVar3 = 0;
+  if (*(int *)(iVar1 + 0x26c) != 0) {
+    iVar4 = iVar1 + 0x478;
+    do {
+      pvVar2 = (void *)_set_bdTag__QAAX_K0_Z(iVar4,0,0);
+      uVar3 = uVar3 + 1;
+      iVar4 = iVar4 + 0x18;
+    } while (uVar3 < *(uint *)(iVar1 + 0x26c));
+  }
+  __restgprlr_29(pvVar2);
+  return;
 }
 
 
@@ -53,8 +70,26 @@ undefined8 _sizeOf_bdFileMetaData__UAAIXZ(void)
 void __0bdFileMetaData__QAA_XZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined4 *puVar1;
+  
+  puVar1 = (undefined4 *)__savegprlr_29();
+  __0bdTaskResult__QAA_XZ();
+  *(undefined8 *)(puVar1 + 2) = 0;
+  *puVar1 = &bdFileMetaData::_vftable_;
+  puVar1[4] = 0;
+  puVar1[5] = 0;
+  puVar1[6] = 0;
+  *(undefined8 *)(puVar1 + 8) = 0;
+  *(undefined2 *)(puVar1 + 0x1a) = 0;
+  puVar1[0x9b] = 0;
+  puVar1[0x11c] = 0;
+  puVar1[0x11d] = 0;
+  ___L_YAXPAXIHP6AX0_Z1_Z(puVar1 + 0x11e,0x18,0x3c,0xffffffff82c2ce08,0xffffffff82c2ce50);
+  puVar1[0x286] = 0;
+  *(undefined8 *)(puVar1 + 0x288) = 0;
+  _resetArrays_bdFileMetaData__AAAXXZ(puVar1);
+  __restgprlr_29(puVar1);
+  return;
 }
 
 
@@ -97,36 +132,215 @@ void * __thiscall bdFileMetaData::_scalar_deleting_destructor_(bdFileMetaData *t
 }
 
 
-// 82C2D260  reset  (line unknown)
+// 82C2D260  ?reset@bdFileMetaData@@QAAXXZ  (line unknown)
 
-/* public: void __cdecl bdFileMetaData::reset(void) */
-
-void __thiscall bdFileMetaData::reset(bdFileMetaData *this)
+void _reset_bdFileMetaData__QAAXXZ(int param_1)
 
 {
-  *(undefined8 *)(this + 8) = 0;
-  *(undefined2 *)(this + 0x68) = 0;
-  *(undefined4 *)(this + 0x10) = 0;
-  *(undefined4 *)(this + 0x14) = 0;
-  *(undefined4 *)(this + 0x18) = 0;
-  *(undefined8 *)(this + 0x20) = 0;
-  *(undefined4 *)(this + 0x26c) = 0;
-  *(undefined4 *)(this + 0x470) = 0;
-  *(undefined4 *)(this + 0x474) = 0;
-  *(undefined4 *)(this + 0xa18) = 0;
-  *(undefined8 *)(this + 0xa20) = 0;
-  resetArrays(this);
+  *(undefined8 *)(param_1 + 8) = 0;
+  *(undefined2 *)(param_1 + 0x68) = 0;
+  *(undefined4 *)(param_1 + 0x10) = 0;
+  *(undefined4 *)(param_1 + 0x14) = 0;
+  *(undefined4 *)(param_1 + 0x18) = 0;
+  *(undefined8 *)(param_1 + 0x20) = 0;
+  *(undefined4 *)(param_1 + 0x26c) = 0;
+  *(undefined4 *)(param_1 + 0x470) = 0;
+  *(undefined4 *)(param_1 + 0x474) = 0;
+  *(undefined4 *)(param_1 + 0xa18) = 0;
+  *(undefined8 *)(param_1 + 0xa20) = 0;
+  _resetArrays_bdFileMetaData__AAAXXZ();
   return;
 }
 
 
 // 82C2D2A0  ?deserialize@bdFileMetaData@@UAA_NV?$bdReference@VbdByteBuffer@@@@@Z  (line unknown)
 
-void _deserialize_bdFileMetaData__UAA_NV__bdReference_VbdByteBuffer_____Z(void)
+void _deserialize_bdFileMetaData__UAA_NV__bdReference_VbdByteBuffer_____Z
+               (undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_17();
+  uint uVar1;
+  bool bVar2;
+  int iVar3;
+  char cVar4;
+  uint *puVar5;
+  longlong lVar6;
+  uint *puVar7;
+  uint *puVar8;
+  uint uVar9;
+  undefined8 uVar10;
+  int *piVar11;
+  char in_RESERVE;
+  undefined1 local_90 [144];
+  
+  iVar3 = __savegprlr_17();
+  puVar5 = (uint *)param_2;
+  uVar10 = 0;
+  *(undefined8 *)(iVar3 + 8) = 0;
+  *(undefined2 *)(iVar3 + 0x68) = 0;
+  *(undefined4 *)(iVar3 + 0x10) = 0;
+  *(undefined4 *)(iVar3 + 0x14) = 0;
+  *(undefined4 *)(iVar3 + 0x18) = 0;
+  puVar8 = (uint *)(iVar3 + 0x26c);
+  *(undefined8 *)(iVar3 + 0x20) = 0;
+  *(undefined4 *)(iVar3 + 0x26c) = 0;
+  *(undefined4 *)(iVar3 + 0x470) = 0;
+  *(undefined4 *)(iVar3 + 0x474) = 0;
+  *(undefined4 *)(iVar3 + 0xa18) = 0;
+  *(undefined8 *)(iVar3 + 0xa20) = 0;
+  _resetArrays_bdFileMetaData__AAAXXZ();
+  cVar4 = _readUInt64_bdByteBuffer__QAA_NAA_K_Z(*puVar5,iVar3 + 8);
+  if (cVar4 == '\0') {
+LAB_82c2d354:
+    bVar2 = false;
+  }
+  else {
+    cVar4 = _readUInt32_bdByteBuffer__QAA_NAAI_Z(*puVar5,iVar3 + 0x10);
+    bVar2 = true;
+    if (cVar4 == '\0') goto LAB_82c2d354;
+  }
+  if (bVar2) {
+    cVar4 = _readUInt32_bdByteBuffer__QAA_NAAI_Z(*puVar5,iVar3 + 0x14);
+    bVar2 = true;
+    if (cVar4 == '\0') goto LAB_82c2d378;
+  }
+  else {
+LAB_82c2d378:
+    bVar2 = false;
+  }
+  if (bVar2) {
+    cVar4 = _readUInt32_bdByteBuffer__QAA_NAAI_Z(*puVar5,iVar3 + 0x18);
+    bVar2 = true;
+    if (cVar4 == '\0') goto LAB_82c2d39c;
+  }
+  else {
+LAB_82c2d39c:
+    bVar2 = false;
+  }
+  if (bVar2) {
+    cVar4 = _readUInt64_bdByteBuffer__QAA_NAA_K_Z(*puVar5,iVar3 + 0x20);
+    bVar2 = true;
+    if (cVar4 == '\0') goto LAB_82c2d3c0;
+  }
+  else {
+LAB_82c2d3c0:
+    bVar2 = false;
+  }
+  if (bVar2) {
+    cVar4 = _readString_bdByteBuffer__QAA_NQADI_Z(*puVar5,iVar3 + 0x28,0x40);
+    bVar2 = true;
+    if (cVar4 == '\0') goto LAB_82c2d3e8;
+  }
+  else {
+LAB_82c2d3e8:
+    bVar2 = false;
+  }
+  if (bVar2) {
+    cVar4 = _readUInt16_bdByteBuffer__QAA_NAAG_Z(*puVar5,iVar3 + 0x68);
+    bVar2 = true;
+    if (cVar4 == '\0') goto LAB_82c2d40c;
+  }
+  else {
+LAB_82c2d40c:
+    bVar2 = false;
+  }
+  if (bVar2) {
+    cVar4 = _readString_bdByteBuffer__QAA_NQADI_Z(*puVar5,iVar3 + 0x6a,0x80);
+    bVar2 = true;
+    if (cVar4 == '\0') goto LAB_82c2d434;
+  }
+  else {
+LAB_82c2d434:
+    bVar2 = false;
+  }
+  if (bVar2) {
+    cVar4 = _readString_bdByteBuffer__QAA_NQADI_Z(*puVar5,iVar3 + 0xea,0x180);
+    bVar2 = true;
+    if (cVar4 == '\0') goto LAB_82c2d45c;
+  }
+  else {
+LAB_82c2d45c:
+    bVar2 = false;
+  }
+  if (bVar2) {
+    cVar4 = _readUInt16_bdByteBuffer__QAA_NAAG_Z(*puVar5,iVar3 + 0x26a);
+    bVar2 = true;
+    if (cVar4 == '\0') goto LAB_82c2d480;
+  }
+  else {
+LAB_82c2d480:
+    bVar2 = false;
+  }
+  *(undefined4 *)(iVar3 + 0x470) = 0x200;
+  if (bVar2) {
+    cVar4 = _readBlob_bdByteBuffer__QAA_NQAEAAI_Z
+                      (*puVar5,iVar3 + 0x270,(undefined4 *)(iVar3 + 0x470));
+    bVar2 = true;
+    if (cVar4 == '\0') goto LAB_82c2d4b0;
+  }
+  else {
+LAB_82c2d4b0:
+    bVar2 = false;
+  }
+  if (bVar2) {
+    cVar4 = _readUInt32_bdByteBuffer__QAA_NAAI_Z(*puVar5,iVar3 + 0x474);
+    bVar2 = true;
+    if (cVar4 == '\0') goto LAB_82c2d4d4;
+  }
+  else {
+LAB_82c2d4d4:
+    bVar2 = false;
+  }
+  if (bVar2) {
+    cVar4 = _readArrayStart_bdByteBuffer__QAA_NEAAI_Z(*puVar5,10,puVar8);
+    bVar2 = true;
+    if (cVar4 == '\0') goto LAB_82c2d4fc;
+  }
+  else {
+LAB_82c2d4fc:
+    bVar2 = false;
+  }
+  if (*puVar8 != 0) {
+    *puVar8 = *puVar8 >> 1;
+  }
+  uVar9 = 0;
+  if (*puVar8 != 0) {
+    piVar11 = (int *)(iVar3 + 0x478);
+    do {
+      if (!bVar2) break;
+      if ((ulonglong)*puVar5 != 0) {
+        lVar6 = (ulonglong)*puVar5 + 4;
+        bVar2 = false;
+        do {
+          puVar7 = (uint *)lVar6;
+          if (in_RESERVE != '\0') {
+            uVar1 = storeWordConditionalIndexed((ulonglong)*puVar7 + 1,0,lVar6);
+            *puVar7 = uVar1;
+            bVar2 = true;
+          }
+        } while (!bVar2);
+      }
+      cVar4 = (**(code **)(*piVar11 + 4))(piVar11,local_90);
+      uVar9 = uVar9 + 1;
+      bVar2 = cVar4 != '\0';
+      piVar11 = piVar11 + 6;
+    } while (uVar9 < *puVar8);
+  }
+  _readArrayEnd_bdByteBuffer__QAAXXZ(*puVar5);
+  if (bVar2) {
+    cVar4 = _readUInt32_bdByteBuffer__QAA_NAAI_Z(*puVar5,iVar3 + 0xa18);
+    bVar2 = true;
+    if (cVar4 != '\0') goto LAB_82c2d5cc;
+  }
+  bVar2 = false;
+LAB_82c2d5cc:
+  if ((bVar2) &&
+     (cVar4 = _readUInt64_bdByteBuffer__QAA_NAA_K_Z(*puVar5,iVar3 + 0xa20), cVar4 != '\0')) {
+    uVar10 = 1;
+  }
+  __1__bdReference_VbdByteBuffer____QAA_XZ(param_2);
+  __restgprlr_17(uVar10);
+  return;
 }
 
 

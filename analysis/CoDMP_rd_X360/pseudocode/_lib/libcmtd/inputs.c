@@ -24,9 +24,11 @@ int _input_s_l(FILE *_File,uchar *param_2,_locale_t _Locale,va_list _ArgList)
   byte *pbStack0000001c;
   _locale_t plStack00000024;
   va_list pcStack0000002c;
+  byte local_27e;
   int local_27c;
   int local_278;
   int local_274;
+  byte local_270;
   char local_26f;
   undefined1 *local_26c;
   va_list local_268;
@@ -47,7 +49,8 @@ int _input_s_l(FILE *_File,uchar *param_2,_locale_t _Locale,va_list _ArgList)
   byte local_210;
   int local_20c;
   wchar_t *local_208;
-  undefined1 local_204;
+  byte local_204;
+  byte local_203;
   undefined1 *local_200 [4];
   undefined1 auStack_1f0 [350];
   char local_92;
@@ -175,6 +178,7 @@ LAB_83142e9c:
           local_26c = (undefined1 *)0x0;
           local_250 = (undefined1 *)0x0;
           local_244 = 0;
+          local_27e = 0;
           bVar1 = false;
           local_26f = '\0';
           local_263 = '\0';
@@ -628,10 +632,45 @@ LAB_831443ac:
             local_24c = pbVar11;
             if (*pbVar11 == 0x5e) {
               local_24c = pbStack0000001c + 2;
+              local_27e = 0xff;
             }
             pbStack0000001c = pbVar11;
-                    /* WARNING: Subroutine does not return */
             memset(local_238,0,0x20);
+            if ((local_240 == 0x7b) && (*local_24c == 0x5d)) {
+              local_204 = 0x5d;
+              local_238[0xb] = 0x20;
+              local_24c = local_24c + 1;
+            }
+            while (*local_24c != 0x5d) {
+              local_203 = *local_24c;
+              pbVar11 = local_24c + 1;
+              if (((local_203 == 0x2d) && (local_204 != 0)) && (*pbVar11 != 0x5d)) {
+                bVar3 = *pbVar11;
+                local_24c = local_24c + 2;
+                local_270 = bVar3;
+                if (bVar3 <= local_204) {
+                  local_270 = local_204;
+                  local_204 = bVar3;
+                }
+                for (local_203 = local_204; local_203 < local_270; local_203 = local_203 + 1) {
+                  local_238[(int)(uint)local_203 >> 3] =
+                       local_238[(int)(uint)local_203 >> 3] | (byte)(1 << (local_203 & 7));
+                }
+                local_238[(int)(uint)local_270 >> 3] =
+                     local_238[(int)(uint)local_270 >> 3] | (byte)(1 << (local_270 & 7));
+                local_204 = 0;
+              }
+              else {
+                local_238[(int)(uint)local_203 >> 3] =
+                     local_238[(int)(uint)local_203 >> 3] | (byte)(1 << (local_203 & 7));
+                local_24c = pbVar11;
+                local_204 = local_203;
+              }
+            }
+            if (*local_24c == 0) goto LAB_83144af0;
+            if (local_240 == 0x7b) {
+              pbStack0000001c = local_24c;
+            }
           }
           local_23c = local_208;
           local_278 = local_278 + -1;
@@ -649,8 +688,8 @@ LAB_831443ac:
                 (((local_240 != 0x73 ||
                   (((8 < (int)local_78 && ((int)local_78 < 0xe)) || (local_78 == 0x20)))) &&
                  ((local_240 != 0x7b ||
-                  (((int)(char)local_238[(int)local_78 >> 3] & 1 << (local_78 & 7)) == 0))))))))
-            break;
+                  (((int)(char)(local_238[(int)local_78 >> 3] ^ local_27e) & 1 << (local_78 & 7)) ==
+                   0)))))))) break;
             if (local_26f == '\0') {
               if (local_26c == (undefined1 *)0x0) {
                 local_244 = 1;
@@ -697,7 +736,6 @@ LAB_83143afc:
                 else {
                   local_2c = local_250 + -1;
                 }
-                    /* WARNING: Subroutine does not return */
                 memset((undefined1 *)((int)local_23c + 1),0xfe,(size_t)local_2c);
               }
             }
@@ -711,7 +749,6 @@ LAB_83143afc:
                 else {
                   local_30 = local_250 + -1;
                 }
-                    /* WARNING: Subroutine does not return */
                 memset(local_23c + 1,0xfe,(int)local_30 << 1);
               }
             }
@@ -731,7 +768,6 @@ LAB_83143afc:
                 else {
                   local_24 = local_250 + -(int)((int)local_208 + (1 - (int)local_23c));
                 }
-                    /* WARNING: Subroutine does not return */
                 memset((undefined1 *)((int)local_208 + 1),0xfe,(size_t)local_24);
               }
             }
@@ -747,7 +783,6 @@ LAB_83143afc:
                 else {
                   local_28 = local_250 + -(((int)local_208 - (int)local_23c >> 1) + 1);
                 }
-                    /* WARNING: Subroutine does not return */
                 memset(local_23c + ((int)local_208 - (int)local_23c >> 1) + 1,0xfe,
                        (int)local_28 << 1);
               }

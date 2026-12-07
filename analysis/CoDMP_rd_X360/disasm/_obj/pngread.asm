@@ -1956,6 +1956,28 @@ LAB_827eb934:
   827EB9B0  38800000             li r4,0x0
   827EB9B4  806105D4             lwz r3,0x5d4(r1)
   827EB9B8  48935459             bl 0x83120e10
+  827EB9BC  808105D4             lwz r4,0x5d4(r1)
+  827EB9C0  80610054             lwz r3,0x54(r1)
+  827EB9C4  90640544             stw r3,0x544(r4)
+  827EB9C8  816105D4             lwz r11,0x5d4(r1)
+  827EB9CC  814105A0             lwz r10,0x5a0(r1)
+  827EB9D0  914B0548             stw r10,0x548(r11)
+  827EB9D4  812105D4             lwz r9,0x5d4(r1)
+  827EB9D8  81010050             lwz r8,0x50(r1)
+  827EB9DC  9109054C             stw r8,0x54c(r9)
+  827EB9E0  80E105D4             lwz r7,0x5d4(r1)
+  827EB9E4  80C10058             lwz r6,0x58(r1)
+  827EB9E8  90C70760             stw r6,0x760(r7)
+  827EB9EC  80A105D4             lwz r5,0x5d4(r1)
+  827EB9F0  90A105A8             stw r5,0x5a8(r1)
+  827EB9F4  806105A8             lwz r3,0x5a8(r1)
+  827EB9F8  38810060             addi r4,r1,0x60
+  827EB9FC  38A00540             li r5,0x540
+  827EBA00  48934AF1             bl 0x831204f0
+  827EBA04  382105C0             addi r1,r1,0x5c0
+  827EBA08  8181FFF8             lwz r12,-0x8(r1)
+  827EBA0C  7D8803A6             mtspr LR,r12
+  827EBA10  4E800020             blr
 
 ; 827EBA18  png_set_read_status_fn  (line unknown)
   827EBA18  90610014             stw r3,0x14(r1)

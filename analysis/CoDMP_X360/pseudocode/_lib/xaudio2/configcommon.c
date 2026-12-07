@@ -90,27 +90,23 @@ LAB_82bc48c8:
 }
 
 
-// 82BC48F8  prvVersionFromFormatTag  (line unknown)
+// 82BC48F8  ?prvVersionFromFormatTag@xWMA@@YAKG@Z  (line unknown)
 
-/* unsigned long __cdecl xWMA::prvVersionFromFormatTag(unsigned short) */
-
-ulong xWMA::prvVersionFromFormatTag(ushort param_1)
+undefined8 _prvVersionFromFormatTag_xWMA__YAKG_Z(uint param_1)
 
 {
-  uint uVar1;
-  
-  uVar1 = (uint)param_1;
-  if (7 < uVar1 - 0x160) {
+  param_1 = param_1 & 0xffff;
+  if (7 < param_1 - 0x160) {
     return 0;
   }
-  if (uVar1 == 0x161) {
+  if (param_1 == 0x161) {
     return 2;
   }
-  if (((uVar1 != 0x162) && (uVar1 != 0x163)) && (uVar1 != 0x164)) {
-    if (uVar1 == 0x165) {
+  if (((param_1 != 0x162) && (param_1 != 0x163)) && (param_1 != 0x164)) {
+    if (param_1 == 0x165) {
       return 2;
     }
-    if ((uVar1 != 0x166) && (uVar1 == 0x160)) {
+    if ((param_1 != 0x166) && (param_1 == 0x160)) {
       return 1;
     }
   }
@@ -118,11 +114,9 @@ ulong xWMA::prvVersionFromFormatTag(ushort param_1)
 }
 
 
-// 82BC4950  prvIsElementaryStream  (line unknown)
+// 82BC4950  ?prvIsElementaryStream@xWMA@@YAJG@Z  (line unknown)
 
-/* long __cdecl xWMA::prvIsElementaryStream(unsigned short) */
-
-long xWMA::prvIsElementaryStream(ushort param_1)
+undefined8 _prvIsElementaryStream_xWMA__YAJG_Z(short param_1)
 
 {
   if (((param_1 != 0x165) && (param_1 != 0x166)) && (param_1 != 0x167)) {

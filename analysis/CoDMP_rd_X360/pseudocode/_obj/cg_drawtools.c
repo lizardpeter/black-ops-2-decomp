@@ -998,23 +998,21 @@ void _CG_NorthDirectionChanged__YAXW4LocalClientNum_t___Z(undefined4 param_1)
 }
 
 
-// 823AC048  CG_UpdateCompassOrientation  (line unknown)
+// 823AC048  ?CG_UpdateCompassOrientation@@YAXW4LocalClientNum_t@@@Z  (line unknown)
 
-/* void __cdecl CG_UpdateCompassOrientation(enum LocalClientNum_t) */
-
-void CG_UpdateCompassOrientation(LocalClientNum_t param_1)
+void _CG_UpdateCompassOrientation__YAXW4LocalClientNum_t___Z(undefined4 param_1)
 
 {
   float fVar1;
   float fVar2;
   int iVar3;
   double dVar4;
-  LocalClientNum_t LStack00000014;
+  undefined4 uStack00000014;
   int local_60;
   int local_50;
   float local_48;
   
-  LStack00000014 = param_1;
+  uStack00000014 = param_1;
   iVar3 = _CG_GetLocalClientGlobals__YAPAUcg_t__W4LocalClientNum_t___Z(param_1);
   dVar4 = (double)_AngleNormalize360__YAMM_Z
                             ((double)(*(float *)(iVar3 + 0x64924) - *(float *)(iVar3 + 0x69868)));

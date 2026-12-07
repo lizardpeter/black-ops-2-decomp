@@ -151,17 +151,16 @@ void _R_SetWindShaderConstants__YAXPAUGfxCmdBufInput___Z(int param_1)
 }
 
 
-// 832F7A20  R_CopyWindStateToBackEnd  (line unknown)
+// 832F7A20  ?R_CopyWindStateToBackEnd@@YAXXZ  (line unknown)
 // global frontEndDataOut 85866200 HighGlobal GfxBackEndData * (4)
 // ptradd PTRADD 85866200 1081216 1
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* void __cdecl R_CopyWindStateToBackEnd(void) */
-
-void R_CopyWindStateToBackEnd(void)
+void * _R_CopyWindStateToBackEnd__YAXXZ(void)
 
 {
-  memcpy(frontEndDataOut + 0x107f80,&DAT_85aa7100,0x110);
-  return;
+  void *pvVar1;
+  
+  pvVar1 = memcpy(frontEndDataOut + 0x107f80,&DAT_85aa7100,0x110);
+  return pvVar1;
 }
 

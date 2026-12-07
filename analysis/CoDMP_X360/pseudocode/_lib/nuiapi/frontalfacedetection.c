@@ -2,45 +2,144 @@
 
 // 82AC4108  ?DetectBestFace@FrontalFaceDetection@FaceCore@@UAAJPBMKHHUtagSIZE@@1MPAUtagRECT@@@Z  (line unknown)
 
-void _DetectBestFace_FrontalFaceDetection_FaceCore__UAAJPBMKHHUtagSIZE__1MPAUtagRECT___Z(void)
+void _DetectBestFace_FrontalFaceDetection_FaceCore__UAAJPBMKHHUtagSIZE__1MPAUtagRECT___Z
+               (undefined8 param_1,undefined4 param_2,undefined8 param_3,int param_4,int param_5,
+               undefined8 param_6,undefined8 param_7)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  int iVar1;
+  int iVar2;
+  undefined8 extraout_f1;
+  undefined8 uVar3;
+  undefined4 uStack00000038;
+  undefined4 uStack0000003c;
+  undefined4 uStack00000040;
+  undefined4 uStack00000044;
+  undefined4 in_stack_00000054;
+  undefined4 local_30 [12];
+  
+  iVar1 = __savegprlr_29();
+  *(undefined4 *)(iVar1 + 0x14) = param_2;
+  *(int *)(iVar1 + 0xc) = param_4 + 1;
+  *(int *)(iVar1 + 0x10) = param_5 + 1;
+  uStack00000044 = (undefined4)param_7;
+  uStack00000040 = (undefined4)((ulonglong)param_7 >> 0x20);
+  uVar3 = extraout_f1;
+  _GetMinLargerScale_DETECTOR_FrontalDetector_FaceCore__QAAKKK_Z
+            (*(undefined4 *)(iVar1 + 0x18),uStack00000040,uStack00000044);
+  uStack0000003c = (undefined4)param_6;
+  uStack00000038 = (undefined4)((ulonglong)param_6 >> 0x20);
+  _GetMaxSmallerScale_DETECTOR_FrontalDetector_FaceCore__QAAKKK_Z
+            (*(undefined4 *)(iVar1 + 0x18),uStack00000038,uStack0000003c);
+  iVar2 = _DetectObject_DETECTOR_FrontalDetector_FaceCore__QAAJPAVIN_IMAGE_23_MKK_N_Z
+                    (uVar3,*(undefined4 *)(iVar1 + 0x18),iVar1 + 0xc);
+  if (-1 < iVar2) {
+    local_30[0] = 1;
+    _GetDetectedObjects_DETECTOR_FrontalDetector_FaceCore__QAAJPAUtagRECT__PAK_Z
+              (*(undefined4 *)(iVar1 + 0x18),in_stack_00000054,local_30);
+  }
+  __restgprlr_29();
+  return;
 }
 
 
 // 82AC41B0  ?DetectFaces@FrontalFaceDetection@FaceCore@@UAAJPBMKHHUtagSIZE@@1MPAUtagRECT@@PAK@Z  (line unknown)
 
-void _DetectFaces_FrontalFaceDetection_FaceCore__UAAJPBMKHHUtagSIZE__1MPAUtagRECT__PAK_Z(void)
+void _DetectFaces_FrontalFaceDetection_FaceCore__UAAJPBMKHHUtagSIZE__1MPAUtagRECT__PAK_Z
+               (undefined8 param_1,undefined4 param_2,undefined8 param_3,int param_4,int param_5,
+               ulonglong param_6,ulonglong param_7)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  int iVar1;
+  int iVar2;
+  undefined8 extraout_f1;
+  undefined8 uVar3;
+  undefined4 uStack00000038;
+  undefined4 uStack00000040;
+  undefined4 in_stack_00000054;
+  undefined4 in_stack_0000005c;
+  
+  iVar1 = __savegprlr_29();
+  *(undefined4 *)(iVar1 + 0x14) = param_2;
+  *(int *)(iVar1 + 0xc) = param_4 + 1;
+  *(int *)(iVar1 + 0x10) = param_5 + 1;
+  uStack00000040 = (undefined4)(param_7 >> 0x20);
+  uVar3 = extraout_f1;
+  _GetMinLargerScale_DETECTOR_FrontalDetector_FaceCore__QAAKKK_Z
+            (*(undefined4 *)(iVar1 + 0x18),uStack00000040,param_7 & 0xffffffff);
+  uStack00000038 = (undefined4)(param_6 >> 0x20);
+  _GetMaxSmallerScale_DETECTOR_FrontalDetector_FaceCore__QAAKKK_Z
+            (*(undefined4 *)(iVar1 + 0x18),uStack00000038,param_6 & 0xffffffff);
+  iVar2 = _DetectObject_DETECTOR_FrontalDetector_FaceCore__QAAJPAVIN_IMAGE_23_MKK_N_Z
+                    (uVar3,*(undefined4 *)(iVar1 + 0x18),iVar1 + 0xc);
+  if (-1 < iVar2) {
+    _GetDetectedObjects_DETECTOR_FrontalDetector_FaceCore__QAAJPAUtagRECT__PAK_Z
+              (*(undefined4 *)(iVar1 + 0x18),in_stack_00000054,in_stack_0000005c);
+  }
+  __restgprlr_29();
+  return;
 }
 
 
-// 82AC4250  XMemDelete<FaceCore::FrontalDetector::DETECTOR>  (line unknown)
+// 82AC4250  ??$XMemDelete@VDETECTOR@FrontalDetector@FaceCore@@@FaceCommon@@YAXAAPAVDETECTOR@FrontalDetector@FaceCore@@K@Z  (line unknown)
 
-/* void __cdecl FaceCommon::XMemDelete<class FaceCore::FrontalDetector::DETECTOR>(class
-   FaceCore::FrontalDetector::DETECTOR * &,unsigned long) */
-
-void FaceCommon::XMemDelete<FaceCore::FrontalDetector::DETECTOR>(DETECTOR **param_1,ulong param_2)
+void ___XMemDelete_VDETECTOR_FrontalDetector_FaceCore___FaceCommon__YAXAAPAVDETECTOR_FrontalDetector_FaceCore__K_Z
+               (undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27(param_1,param_2);
+  uint *puVar2;
+  ulonglong uVar1;
+  longlong lVar3;
+  ulonglong uVar4;
+  
+  puVar2 = (uint *)__savegprlr_27();
+  if (*puVar2 != 0) {
+    uVar1 = XMemSize();
+    uVar4 = 0;
+    uVar1 = (uVar1 & 0xffffffff) / 0x208;
+    if ((int)uVar1 != 0) {
+      lVar3 = 0;
+      do {
+        __1DETECTOR_FrontalDetector_FaceCore__QAA_XZ((ulonglong)*puVar2 + lVar3);
+        uVar4 = uVar4 + 1;
+        lVar3 = lVar3 + 0x208;
+      } while ((uVar4 & 0xffffffff) < uVar1);
+    }
+    XMemFree(*puVar2,param_2);
+    *puVar2 = 0;
+  }
+  __restgprlr_27();
+  return;
 }
 
 
 // 82AC42C0  ??$XMemNew@VDETECTOR@FrontalDetector@FaceCore@@@FaceCommon@@YAPAVDETECTOR@FrontalDetector@FaceCore@@KI@Z  (line unknown)
 
 void ___XMemNew_VDETECTOR_FrontalDetector_FaceCore___FaceCommon__YAPAVDETECTOR_FrontalDetector_FaceCore__KI_Z
-               (void)
+               (undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  ulonglong uVar1;
+  undefined8 uVar2;
+  ulonglong uVar3;
+  ulonglong uVar4;
+  
+  uVar2 = __savegprlr_29();
+  uVar3 = XMemAlloc(param_2 * 0x208,uVar2);
+  if (uVar3 != 0) {
+    uVar4 = uVar3;
+    uVar1 = param_2 & 0xffffffff;
+    while (uVar1 != 0) {
+      if ((uVar4 & 0xffffffff) != 0) {
+        __0DETECTOR_FrontalDetector_FaceCore__QAA_XZ(uVar4);
+      }
+      uVar4 = uVar4 + 0x208;
+      param_2 = param_2 - 1;
+      uVar1 = param_2;
+    }
+  }
+  __restgprlr_29(uVar3);
+  return;
 }
 
 
@@ -74,27 +173,24 @@ void ___XMemNew_VFrontalFaceDetection_FaceCore___FaceCommon__YAPAVFrontalFaceDet
 }
 
 
-// 82AC43A0  Initialize  (line unknown)
+// 82AC43A0  ?Initialize@FrontalFaceDetection@FaceCore@@QAAJXZ  (line unknown)
 
-/* public: long __cdecl FaceCore::FrontalFaceDetection::Initialize(void) */
-
-long __thiscall FaceCore::FrontalFaceDetection::Initialize(FrontalFaceDetection *this)
+ulonglong _Initialize_FrontalFaceDetection_FaceCore__QAAJXZ(int param_1)
 
 {
-  DETECTOR *this_00;
-  bool bVar2;
-  uint uVar1;
+  int iVar2;
+  ulonglong uVar1;
+  char cVar3;
   
-  this_00 = (DETECTOR *)
-            ___XMemNew_VDETECTOR_FrontalDetector_FaceCore___FaceCommon__YAPAVDETECTOR_FrontalDetector_FaceCore__KI_Z
-                      (*(undefined4 *)(this + 8),1);
-  *(DETECTOR **)(this + 0x18) = this_00;
-  if (this_00 == (DETECTOR *)0x0) {
-    uVar1 = 0x8007000e;
+  iVar2 = ___XMemNew_VDETECTOR_FrontalDetector_FaceCore___FaceCommon__YAPAVDETECTOR_FrontalDetector_FaceCore__KI_Z
+                    (*(undefined4 *)(param_1 + 8),1);
+  *(int *)(param_1 + 0x18) = iVar2;
+  if (iVar2 == 0) {
+    uVar1 = 0xffffffff8007000e;
   }
   else {
-    bVar2 = FrontalDetector::DETECTOR::Init(this_00);
-    uVar1 = -(uint)!bVar2 & 0x8007000e;
+    cVar3 = _Init_DETECTOR_FrontalDetector_FaceCore__QAA_NXZ();
+    uVar1 = -(ulonglong)(cVar3 == '\0') & 0xffffffff8007000e;
   }
   return uVar1;
 }
@@ -102,42 +198,81 @@ long __thiscall FaceCore::FrontalFaceDetection::Initialize(FrontalFaceDetection 
 
 // 82AC4408  ?CreateFrontalFaceDetector@FaceCore@@YAJKPAPAVIFaceDetector@1@@Z  (line unknown)
 
-void _CreateFrontalFaceDetector_FaceCore__YAJKPAPAVIFaceDetector_1__Z(void)
+void _CreateFrontalFaceDetector_FaceCore__YAJKPAPAVIFaceDetector_1__Z
+               (undefined8 param_1,undefined4 *param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  int iVar1;
+  int *piVar2;
+  uint uVar4;
+  longlong lVar3;
+  
+  iVar1 = __savegprlr_29();
+  uVar4 = iVar1 << 0x10 | 0x20000000;
+  piVar2 = (int *)___XMemNew_VFrontalFaceDetection_FaceCore___FaceCommon__YAPAVFrontalFaceDetection_FaceCore__KI_Z
+                            (uVar4,1);
+  if (piVar2 == (int *)0x0) {
+    lVar3 = -0x7ff8fff2;
+  }
+  else {
+    piVar2[2] = uVar4;
+    lVar3 = _Initialize_FrontalFaceDetection_FaceCore__QAAJXZ(piVar2);
+    if (lVar3 < 0) {
+      (**(code **)(*piVar2 + 8))(piVar2);
+    }
+    else {
+      *param_2 = piVar2;
+    }
+  }
+  __restgprlr_29(lVar3);
+  return;
 }
 
 
-// 82AC4480  `scalar_deleting_destructor'  (line unknown)
+// 82AC4480  ??_GFrontalFaceDetection@FaceCore@@QAAPAXI@Z  (line unknown)
 
-/* public: void * __cdecl FaceCore::FrontalFaceDetection::`scalar deleting destructor'(unsigned int)
-    */
-
-void * __thiscall
-FaceCore::FrontalFaceDetection::_scalar_deleting_destructor_
-          (FrontalFaceDetection *this,uint param_1)
+undefined4 * ___GFrontalFaceDetection_FaceCore__QAAPAXI_Z(undefined4 *param_1,ulonglong param_2)
 
 {
-  *(undefined ***)this = &_vftable_;
-  FaceCommon::XMemDelete<FaceCore::FrontalDetector::DETECTOR>
-            ((DETECTOR **)(this + 0x18),*(ulong *)(this + 8));
-  if ((param_1 & 1) != 0) {
-    ::operator_delete(this);
+  *param_1 = &FaceCore::FrontalFaceDetection::_vftable_;
+  ___XMemDelete_VDETECTOR_FrontalDetector_FaceCore___FaceCommon__YAXAAPAVDETECTOR_FrontalDetector_FaceCore__K_Z
+            (param_1 + 6,param_1[2]);
+  if ((param_2 & 1) != 0) {
+    operator_delete(param_1);
   }
-  return this;
+  return param_1;
 }
 
 
 // 82AC44E0  ??$XMemDelete@VFrontalFaceDetection@FaceCore@@@FaceCommon@@YAXAAPAVFrontalFaceDetection@FaceCore@@K@Z  (line unknown)
 
 void ___XMemDelete_VFrontalFaceDetection_FaceCore___FaceCommon__YAXAAPAVFrontalFaceDetection_FaceCore__K_Z
-               (void)
+               (undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  uint *puVar2;
+  ulonglong uVar1;
+  longlong lVar3;
+  ulonglong uVar4;
+  
+  puVar2 = (uint *)__savegprlr_27();
+  if (*puVar2 != 0) {
+    uVar1 = XMemSize();
+    uVar4 = 0;
+    uVar1 = (uVar1 & 0xffffffff) / 0x1c;
+    if ((int)uVar1 != 0) {
+      lVar3 = 0;
+      do {
+        ___GFrontalFaceDetection_FaceCore__QAAPAXI_Z((ulonglong)*puVar2 + lVar3,0);
+        uVar4 = uVar4 + 1;
+        lVar3 = lVar3 + 0x1c;
+      } while ((uVar4 & 0xffffffff) < uVar1);
+    }
+    XMemFree(*puVar2,param_2);
+    *puVar2 = 0;
+  }
+  __restgprlr_27();
+  return;
 }
 
 
@@ -156,33 +291,39 @@ void _Release_FrontalFaceDetection_FaceCore__UAAXXZ(int param_1)
 
 
 // 82D36B70  ??__EvecHigh32Mask@FrontalDetector@FaceCore@@YAXXZ  (line unknown)
+// global _DAT_84ef7ae0 84ef7ae0 HighGlobal undefined4 (4)
+// global uRam84ef7ae4 84ef7ae4 HighGlobal undefined4 (4)
+// global uRam84ef7ae8 84ef7ae8 HighGlobal undefined4 (4)
+// global uRam84ef7aec 84ef7aec HighGlobal undefined4 (4)
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void ____EvecHigh32Mask_FrontalDetector_FaceCore__YAXXZ(void)
 
 {
-  undefined1 in_vs32 [16];
-  undefined1 in_vs43 [16];
-  
-  altv207_13(in_vs32,in_vs43);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  _DAT_84ef7ae0 = 0xffffffff;
+  uRam84ef7ae4 = 0;
+  uRam84ef7ae8 = 0;
+  uRam84ef7aec = 0;
+  return;
 }
 
 
 // 82D36B90  ??__EvecNegate0@FrontalDetector@FaceCore@@YAXXZ  (line unknown)
+// global _DAT_84ef7af0 84ef7af0 HighGlobal undefined4 (4)
+// global uRam84ef7af4 84ef7af4 HighGlobal undefined4 (4)
+// global uRam84ef7af8 84ef7af8 HighGlobal undefined4 (4)
+// global uRam84ef7afc 84ef7afc HighGlobal undefined4 (4)
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void ____EvecNegate0_FrontalDetector_FaceCore__YAXXZ(void)
 
 {
-  undefined1 in_vs32 [16];
-  undefined1 in_vs43 [16];
-  
-  altv207_13(in_vs32,in_vs43);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  _DAT_84ef7af0 = 0x80000000;
+  uRam84ef7af4 = 0;
+  uRam84ef7af8 = 0;
+  uRam84ef7afc = 0;
+  return;
 }
 

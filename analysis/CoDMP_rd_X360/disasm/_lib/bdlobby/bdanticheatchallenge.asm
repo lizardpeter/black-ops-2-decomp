@@ -325,6 +325,33 @@ LAB_831f708c:
 ; 831F70C8  ??A?$bdArray@VbdAntiCheatChallengeParam@@@@QAAAAVbdAntiCheatChallengeParam@@I@Z  (line unknown)
   831F70C8  7D8802A6             mfspr r12,LR
   831F70CC  4BF2A90D             bl 0x831219d8
+  831F70D0  9421FF80             stwu r1,-0x80(r1)
+  831F70D4  90610094             stw r3,0x94(r1)
+  831F70D8  9081009C             stw r4,0x9c(r1)
+  831F70DC  3D608214             lis r11,-0x7dec
+  831F70E0  3BEB9704             subi r31,r11,0x68fc
+  831F70E4  3D408214             lis r10,-0x7dec
+  831F70E8  3BCA96CC             subi r30,r10,0x6934
+  831F70EC  3D208214             lis r9,-0x7dec
+  831F70F0  3BA99694             subi r29,r9,0x696c
+  831F70F4  3D008214             lis r8,-0x7dec
+  831F70F8  3B889684             subi r28,r8,0x697c
+  831F70FC  8081009C             lwz r4,0x9c(r1)
+  831F7100  80610094             lwz r3,0x94(r1)
+  831F7104  480002D5             bl 0x831f73d8
+  831F7108  7F84E378             or r4,r28,r28
+  831F710C  7FA5EB78             or r5,r29,r29
+  831F7110  7FC6F378             or r6,r30,r30
+  831F7114  38E00068             li r7,0x68
+  831F7118  7FE8FB78             or r8,r31,r31
+  831F711C  48004555             bl 0x831fb670
+  831F7120  80E1009C             lwz r7,0x9c(r1)
+  831F7124  1CC7000C             mulli r6,r7,0xc
+  831F7128  80A10094             lwz r5,0x94(r1)
+  831F712C  80850000             lwz r4,0x0(r5)
+  831F7130  7C643214             add r3,r4,r6
+  831F7134  38210080             addi r1,r1,0x80
+  831F7138  4BF2A8F0             b 0x83121a28
 
 ; 831F7140  ?ensureCapacity@?$bdArray@VbdAntiCheatChallengeParam@@@@QAAXI@Z  (line unknown)
   831F7140  7D8802A6             mfspr r12,LR

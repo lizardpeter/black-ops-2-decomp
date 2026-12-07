@@ -57,48 +57,140 @@ void _Actor_BigDog_Exposed_Suspend__YIXPAUactor_t__W4ai_state_t___Z
 
 
 // 82B990F0  ?Actor_BigDog_Exposed_Think@@YI?AW4actor_think_result_t@@PAUactor_t@@@Z  (line unknown)
+// global DAT_84021f98 84021f98 HighGlobal undefined4 (4)
 
 /* WARNING: Removing unreachable block (ram,0x82b99110) */
 
-void _Actor_BigDog_Exposed_Think__YI_AW4actor_think_result_t__PAUactor_t___Z(undefined4 param_1)
+undefined4 _Actor_BigDog_Exposed_Think__YI_AW4actor_think_result_t__PAUactor_t___Z(int param_1)
 
 {
-  undefined4 uStack00000014;
+  undefined8 in_r0;
+  char cVar2;
+  uint uVar1;
+  double dVar3;
+  int iStack00000014;
+  uint local_38;
+  undefined1 auStack_30 [13];
+  char local_23;
+  undefined4 local_20;
+  undefined4 local_1c;
+  uint local_18;
   
-  uStack00000014 = param_1;
+  iStack00000014 = param_1;
   PIXBeginNamedEvent_Copy_NoVarArgs(0xffffffffffffffff,0xffffffff82120dc8);
-                    /* WARNING: Subroutine does not return */
+  local_1c = 0;
   _PROFC_BeginEntry__YAXXZ();
+  if ((iStack00000014 == 0) &&
+     (cVar2 = Assert_MyHandler(0xffffffff82120d90,0x79,0,0xffffffff8202968c,0xffffffff8200143a),
+     cVar2 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if ((*(int *)(iStack00000014 + 8) == 0) &&
+     (cVar2 = Assert_MyHandler(0xffffffff82120d90,0x7a,0,0xffffffff82093d98,0xffffffff8200143a),
+     cVar2 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  local_38 = 0;
+  *(char **)(iStack00000014 + 0x26b0) = "exposed";
+  _Actor_PreThink__YIXPAUactor_t___Z(iStack00000014);
+  if (*(int *)(iStack00000014 + 0x28 + *(int *)(iStack00000014 + 0x40) * 4) == 0x66) {
+    cVar2 = _Actor_HasPath__YI_NPAUactor_t___Z(iStack00000014);
+    if (cVar2 == '\0') {
+      *(undefined4 *)(iStack00000014 + 0x9bc) = DAT_84021f98;
+      _Actor_SetSubState__YIXPAUactor_t__W4ai_substate_t___Z(iStack00000014,100);
+    }
+    else {
+      _Actor_SetOrientMode__YIXPAUactor_t__W4ai_orient_mode_t___Z(iStack00000014,4);
+      _Actor_MoveAlongPathWithTeam__YAXPAUactor_t__W4AI_MOVE_MODE___N2_Z(iStack00000014,3,0,1);
+    }
+  }
+  if (*(int *)(iStack00000014 + 0x28 + *(int *)(iStack00000014 + 0x40) * 4) == 100) {
+    local_23 = _Actor_KnowAboutEnemy__YI_NPAUactor_t___Z(iStack00000014);
+    if (local_23 == '\0') {
+      *(undefined1 *)(iStack00000014 + 0x9d8) = 0;
+    }
+    _Actor_UpdateGoalPos__YIXPAUactor_t___Z(iStack00000014);
+    uVar1 = _Actor_GetTargetEntity__YIPAUgentity_t__PAUactor_t___Z(iStack00000014);
+    if (uVar1 != 0) {
+      _Actor_PointAtGoal__YI_NABTvec3_t__PBUactor_goal_s___Z
+                ((ulonglong)uVar1 + 0x134,iStack00000014 + 0xb34);
+      _Vec3Sub__YAXABTvec3_t__0AAT1__Z
+                ((ulonglong)uVar1 + 0x134,(ulonglong)*(uint *)(iStack00000014 + 4) + 0x134,
+                 auStack_30);
+      dVar3 = (double)_Vec2LengthSq__YAMABTvec2_t___Z(auStack_30);
+      local_18 = (uint)(dVar3 < (double)(*(float *)(iStack00000014 + 0x9d0) *
+                                        *(float *)(iStack00000014 + 0x9d0)));
+      local_38 = local_18;
+    }
+    _Actor_OrientPitchToGround__YAXPAUgentity_t__H_Z(*(undefined4 *)(iStack00000014 + 4),1);
+    _Actor_FindPathToGoal__YIXPAUactor_t___Z(iStack00000014);
+    cVar2 = _Actor_HasPath__YI_NPAUactor_t___Z(iStack00000014);
+    if ((((cVar2 == '\0') && (*(int *)(*(int *)(iStack00000014 + 8) + 100) != 0)) && (uVar1 != 0))
+       && (*(char *)(iStack00000014 + 0xa19) != '\0')) {
+      _Actor_NodeClaimRevoked__YIXPAUactor_t__H_Z(iStack00000014,15000);
+    }
+    if ((local_38 == 0) ||
+       (cVar2 = _Actor_CanSeeEnemy__YI_NPAUactor_t___Z(iStack00000014), cVar2 == '\0')) {
+      if ((uVar1 == 0) ||
+         ((cVar2 = _Actor_CanSeeEnemy__YI_NPAUactor_t___Z(iStack00000014), cVar2 == '\0' ||
+          (*(int *)(iStack00000014 + 0xad4) < 1)))) {
+        cVar2 = _Actor_HasPath__YI_NPAUactor_t___Z(iStack00000014);
+        if (cVar2 == '\0') {
+          if (uVar1 == 0) {
+            _Actor_AnimStop__YIXPAUactor_t__PAUscr_animscript_t___Z
+                      (iStack00000014,
+                       ZEXT48((&g_animScriptTable)[*(int *)(iStack00000014 + 0xc)]) + 0xcc);
+          }
+          else {
+            _Actor_BigDog_Attack__YAXPAUactor_t___Z(iStack00000014);
+          }
+        }
+        else {
+          _Actor_SetOrientMode__YIXPAUactor_t__W4ai_orient_mode_t___Z(iStack00000014,2);
+          _Actor_MoveAlongPathWithTeam__YAXPAUactor_t__W4AI_MOVE_MODE___N2_Z(iStack00000014,3,0,0);
+        }
+      }
+      else {
+        _Actor_BigDog_Attack__YAXPAUactor_t___Z(iStack00000014);
+      }
+    }
+    else {
+      _Actor_BigDog_Attack__YAXPAUactor_t___Z(iStack00000014);
+    }
+  }
+  _Actor_PostThink__YIXPAUactor_t___Z(iStack00000014);
+  local_20 = 0;
+  _PROFC_EndEntry__YAXXZ();
+  PIXEndNamedEvent();
+  return local_20;
 }
 
 
-// 82B994E0  Actor_BigDog_Attack  (line unknown)
+// 82B994E0  ?Actor_BigDog_Attack@@YAXPAUactor_t@@@Z  (line unknown)
 
-/* void __cdecl Actor_BigDog_Attack(struct actor_t *) */
-
-void Actor_BigDog_Attack(actor_t *param_1)
+void _Actor_BigDog_Attack__YAXPAUactor_t___Z(int param_1)
 
 {
   undefined8 in_r0;
   char cVar2;
   int iVar1;
-  actor_t *paStack00000014;
+  int iStack00000014;
   
-  paStack00000014 = param_1;
-  if ((param_1 == (actor_t *)0x0) &&
+  iStack00000014 = param_1;
+  if ((param_1 == 0) &&
      (cVar2 = Assert_MyHandler(0xffffffff82120d90,0x52,0,0xffffffff8202968c,0xffffffff8200143a),
      cVar2 == '\0')) {
     trapWord(0x1f,in_r0,0x16);
   }
-  if ((*(int *)(paStack00000014 + 8) == 0) &&
+  if ((*(int *)(iStack00000014 + 8) == 0) &&
      (cVar2 = Assert_MyHandler(0xffffffff82120d90,0x53,0,0xffffffff82093d98,0xffffffff8200143a),
      cVar2 == '\0')) {
     trapWord(0x1f,in_r0,0x16);
   }
-  iVar1 = _isDefined_EntHandle__QBAHXZ((ulonglong)*(uint *)(paStack00000014 + 8) + 0x3c);
+  iVar1 = _isDefined_EntHandle__QBAHXZ((ulonglong)*(uint *)(iStack00000014 + 8) + 0x3c);
   if (iVar1 != 0) {
     _Actor_SetAnimScript__YIXPAUactor_t__PAUscr_animscript_t__EW4ai_animmode_t__W4scriptAnimAIFunctionTypes_t___Z
-              (paStack00000014,(&g_animScriptTable)[*(int *)(paStack00000014 + 0xc)],0,1,0);
+              (iStack00000014,(&g_animScriptTable)[*(int *)(iStack00000014 + 0xc)],0,1,0);
   }
   return;
 }

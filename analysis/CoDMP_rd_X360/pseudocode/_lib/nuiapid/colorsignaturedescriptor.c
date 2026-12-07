@@ -32,45 +32,67 @@ void _Process_MaskLabeler_Identity__QAAXHH_Z(int *param_1,int param_2,int param_
 
 // 82F79598  ?WriteDataToXssBuffer@ClothesColorFeature@Identity@@QBAXPAEK@Z  (line unknown)
 
-/* WARNING: Control flow encountered bad instruction data */
-
 void _WriteDataToXssBuffer_ClothesColorFeature_Identity__QBAXPAEK_Z
-               (undefined8 param_1,undefined8 param_2,uint param_3)
+               (uint param_1,uint param_2,uint param_3)
 
 {
+  undefined4 *puVar1;
+  undefined4 *puVar2;
   undefined8 in_r0;
-  undefined1 in_vs32 [16];
-  undefined1 in_vs63 [16];
+  undefined4 uVar3;
+  undefined4 uVar4;
+  undefined4 uVar5;
   
   if (param_3 < 0x590) {
     trapWord(0x1f,in_r0,0x19);
   }
-  altv207_13(in_vs32,in_vs63);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  puVar1 = (undefined4 *)(param_1 & 0xfffffff0);
+  uVar3 = puVar1[1];
+  uVar4 = puVar1[2];
+  uVar5 = puVar1[3];
+  puVar2 = (undefined4 *)(param_2 & 0xfffffff0);
+  *puVar2 = *puVar1;
+  puVar2[1] = uVar3;
+  puVar2[2] = uVar4;
+  puVar2[3] = uVar5;
+  *(uint *)(param_2 + 0x58c) = (uint)*(byte *)(param_1 + 0x588);
+  *(undefined4 *)(param_2 + 0x588) = *(undefined4 *)(param_1 + 0x58c);
+  XMemCpy(param_2 + 0x10,param_1 + 0x10,700);
+  XMemCpy(param_2 + 0x2cc,param_1 + 0x2cc,700);
+  return;
 }
 
 
 // 82F79610  ?ReadDataFromXssBuffer@ClothesColorFeature@Identity@@QAAXPBEK@Z  (line unknown)
 
-/* WARNING: Control flow encountered bad instruction data */
-
 void _ReadDataFromXssBuffer_ClothesColorFeature_Identity__QAAXPBEK_Z
-               (int param_1,int param_2,uint param_3)
+               (uint param_1,uint param_2,uint param_3)
 
 {
+  undefined4 *puVar1;
+  undefined4 *puVar2;
   undefined8 in_r0;
-  undefined1 in_vs32 [16];
-  undefined1 in_vs62 [16];
+  undefined4 uVar3;
+  undefined4 uVar4;
+  undefined4 uVar5;
   
   if (param_3 < 0x590) {
     trapWord(0x1f,in_r0,0x19);
   }
   *(undefined4 *)(param_1 + 0x58c) = *(undefined4 *)(param_2 + 0x588);
   *(char *)(param_1 + 0x588) = '\x01' - (*(int *)(param_2 + 0x58c) == 0);
-  altv207_13(in_vs32,in_vs62);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  puVar1 = (undefined4 *)(param_2 & 0xfffffff0);
+  uVar3 = puVar1[1];
+  uVar4 = puVar1[2];
+  uVar5 = puVar1[3];
+  puVar2 = (undefined4 *)(param_1 & 0xfffffff0);
+  *puVar2 = *puVar1;
+  puVar2[1] = uVar3;
+  puVar2[2] = uVar4;
+  puVar2[3] = uVar5;
+  XMemCpy(param_1 + 0x10,param_2 + 0x10,700);
+  XMemCpy(param_1 + 0x2cc,param_2 + 0x2cc,700);
+  return;
 }
 
 
@@ -108,19 +130,46 @@ void _SetDefaultConfig_ColorDescriptor_Identity__YAXPAUNUIP_IDENTITY_COLOR_DESCR
                (void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_25();
+  undefined8 in_r0;
+  longlong lVar1;
+  int iVar2;
+  undefined4 local_d0 [4];
+  char acStack_c0 [192];
+  
+  lVar1 = __savegprlr_25();
+  local_d0[0] = 0x78;
+  memset(acStack_c0,0,0x78);
+  XNuiIdentityUpdateData(2,0x101,0xffffffff8219fb1c,0xf,acStack_c0,local_d0);
+  iVar2 = sscanf_s(acStack_c0,"%f,%f,%f,%f,%f,%f",lVar1,lVar1 + 4,lVar1 + 8,lVar1 + 0xc,lVar1 + 0x10
+                   ,lVar1 + 0x14);
+  if ((iVar2 != 6) &&
+     (iVar2 = sscanf_s("0.45,0.80,0.4,0.80,0.75,1.65","%f,%f,%f,%f,%f,%f",lVar1,lVar1 + 4,lVar1 + 8,
+                       lVar1 + 0xc,lVar1 + 0x10,lVar1 + 0x14), iVar2 != 6)) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  XNuiIdentityUpdateData(2,0x101,0xffffffff8219fae8,0x11,acStack_c0,local_d0);
+  iVar2 = sscanf_s(acStack_c0,"%d,%d,%d",lVar1 + 0x18,lVar1 + 0x1c,lVar1 + 0x20);
+  if (iVar2 != 3) {
+    iVar2 = sscanf_s("0,1,1","%d,%d,%d",lVar1 + 0x18,lVar1 + 0x1c,lVar1 + 0x20);
+    if (iVar2 != 3) {
+      trapWord(0x1f,in_r0,0x19);
+    }
+  }
+  __restgprlr_25();
+  return;
 }
 
 
 // 82F79810  ?SetNullConfig@ColorDescriptor@Identity@@YAXPAUNUIP_IDENTITY_COLOR_DESCRIPTOR_CONFIG@2@@Z  (line unknown)
 
-void _SetNullConfig_ColorDescriptor_Identity__YAXPAUNUIP_IDENTITY_COLOR_DESCRIPTOR_CONFIG_2__Z
-               (void *param_1)
+void * _SetNullConfig_ColorDescriptor_Identity__YAXPAUNUIP_IDENTITY_COLOR_DESCRIPTOR_CONFIG_2__Z
+                 (void *param_1)
 
 {
-                    /* WARNING: Subroutine does not return */
-  memset(param_1,0,0x24);
+  void *pvVar1;
+  
+  pvVar1 = memset(param_1,0,0x24);
+  return pvVar1;
 }
 
 
@@ -134,22 +183,36 @@ longlong _GetConfig_ColorDescriptor_Identity__YAPBUNUIP_IDENTITY_COLOR_DESCRIPTO
 }
 
 
-// 82F79838  CopyFrom<Identity::SampleCQueue<20,Identity::ClothesColorFeature>_>  (line unknown)
+// 82F79838  ??$CopyFrom@U?$SampleCQueue@$0BE@UClothesColorFeature@Identity@@@Identity@@@?$SampleCData@$09UClothesColorFeature@Identity@@@Identity@@QAAXABU?$SampleCQueue@$0BE@UClothesColorFeature@Identity@@@1@IPAH@Z  (line unknown)
 
-/* public: void __cdecl Identity::SampleCData<10,struct
-   Identity::ClothesColorFeature>::CopyFrom<struct Identity::SampleCQueue<20,struct
-   Identity::ClothesColorFeature> >(struct Identity::SampleCQueue<20,struct
-   Identity::ClothesColorFeature> const &,unsigned int,int *) */
-
-void __thiscall
-Identity::SampleCData<10,Identity::ClothesColorFeature>::
-CopyFrom<Identity::SampleCQueue<20,Identity::ClothesColorFeature>_>
-          (SampleCData<10,Identity::ClothesColorFeature> *this,
-          SampleCQueue<20,Identity::ClothesColorFeature> *param_1,uint param_2,int *param_3)
+void ___CopyFrom_U__SampleCQueue__0BE_UClothesColorFeature_Identity___Identity_____SampleCData__09UClothesColorFeature_Identity___Identity__QAAXABU__SampleCQueue__0BE_UClothesColorFeature_Identity___1_IPAH_Z
+               (undefined8 param_1,int param_2,ulonglong param_3,longlong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28(this,param_1,param_2,param_3);
+  undefined8 in_r0;
+  void *pvVar1;
+  void *_Dst;
+  
+  pvVar1 = (void *)__savegprlr_28();
+  if (0x14 < (param_3 & 0xffffffff)) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  if (10 < (param_3 & 0xffffffff)) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  *(int *)((int)pvVar1 + 0x37a0) = (int)param_3;
+  if ((param_3 & 0xffffffff) != 0) {
+    param_4 = param_4 + -4;
+    _Dst = pvVar1;
+    do {
+      param_4 = param_4 + 4;
+      pvVar1 = memcpy(_Dst,(void *)(*(int *)param_4 * 0x590 + param_2),0x590);
+      param_3 = param_3 - 1;
+      _Dst = (void *)((int)_Dst + 0x590);
+    } while (param_3 != 0);
+  }
+  __restgprlr_28(pvVar1);
+  return;
 }
 
 
@@ -169,11 +232,44 @@ undefined1 XGBitsPerPixelFromGpuFormat(uint param_1)
 
 // 82F798D0  ?CheckBounds@Identity@@YA_NPBU_XGTEXTURE_DESC@@PAU_D3DRECT@@JPAK@Z  (line unknown)
 
-void _CheckBounds_Identity__YA_NPBU_XGTEXTURE_DESC__PAU_D3DRECT__JPAK_Z(void)
+void _CheckBounds_Identity__YA_NPBU_XGTEXTURE_DESC__PAU_D3DRECT__JPAK_Z
+               (undefined8 param_1,uint *param_2,int param_3,uint *param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  uint uVar1;
+  int iVar2;
+  uint uVar3;
+  
+  iVar2 = __savegprlr_28();
+  uVar1 = *param_2;
+  uVar3 = -((uint)(param_2[1] < param_2[3]) - ((int)param_2[1] >> 0x1f)) - ((int)param_2[3] >> 0x1f)
+          & -((uint)(uVar1 < param_2[2]) - ((int)uVar1 >> 0x1f)) - ((int)param_2[2] >> 0x1f) & 1;
+  if ((int)uVar1 < param_3) {
+    *param_4 = *param_4 | 0x80;
+    if ((int)*param_2 < 0) {
+      uVar3 = 0;
+      *param_2 = 0;
+    }
+  }
+  if ((int)param_2[1] < 0) {
+    uVar3 = 0;
+    *param_4 = *param_4 | 0x200;
+    param_2[1] = 0;
+  }
+  if (*(int *)(iVar2 + 4) - param_3 < (int)param_2[2]) {
+    *param_4 = *param_4 | 0x100;
+    if ((int)*(uint *)(iVar2 + 4) < (int)param_2[2]) {
+      param_2[2] = *(uint *)(iVar2 + 4);
+      uVar3 = 0;
+    }
+  }
+  if ((int)*(uint *)(iVar2 + 8) <= (int)param_2[3]) {
+    param_2[3] = *(uint *)(iVar2 + 8);
+    uVar3 = 0;
+    *param_4 = *param_4 | 0x400;
+  }
+  __restgprlr_28(uVar3);
+  return;
 }
 
 
@@ -343,85 +439,399 @@ void ___ScanXRGBRect_UHistogramHelper_AdaptiveHSVColorFeatureWrapper___Identity_
 
 // 82F79C78  ?BodyRectangle@Identity@@YA_NPBU_D3DPOINT@@PBU_XGTEXTURE_DESC@@PAU_D3DRECT@@PAK@Z  (line unknown)
 
-void _BodyRectangle_Identity__YA_NPBU_D3DPOINT__PBU_XGTEXTURE_DESC__PAU_D3DRECT__PAK_Z(void)
+void _BodyRectangle_Identity__YA_NPBU_D3DPOINT__PBU_XGTEXTURE_DESC__PAU_D3DRECT__PAK_Z
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  float fVar1;
+  int *piVar2;
+  int iVar3;
+  int *piVar4;
+  
+  piVar2 = (int *)__savegprlr_28();
+  fVar1 = SQRT((float)(longlong)(piVar2[0x10] - piVar2[8]) *
+               (float)(longlong)(piVar2[0x10] - piVar2[8]) +
+               (float)(longlong)((piVar2[0x11] - piVar2[9]) * (piVar2[0x11] - piVar2[9]))) * 0.8;
+  piVar4 = (int *)param_3;
+  *piVar4 = (int)((float)(longlong)(piVar2[4] + piVar2[2] + *piVar2) * 0.33333334 - fVar1 * 0.5);
+  piVar4[1] = piVar2[5];
+  piVar4[2] = (int)(fVar1 + 0.5) + *piVar4;
+  piVar4[3] = piVar2[1];
+  iVar3 = _GetQualityConfig_Identity__YAPBUNUIP_IDENTITY_QUALITY_FLAG_CONFIG_1_XZ();
+  _CheckBounds_Identity__YA_NPBU_XGTEXTURE_DESC__PAU_D3DRECT__JPAK_Z
+            (param_2,param_3,*(undefined4 *)(iVar3 + 0x20),param_4);
+  __restgprlr_28();
+  return;
 }
 
 
 // 82F79D80  ?WriteDataToXssBuffer@TrackedColorSignatureDescriptor@Identity@@QBAJPAEK@Z  (line unknown)
 
-void _WriteDataToXssBuffer_TrackedColorSignatureDescriptor_Identity__QBAJPAEK_Z(void)
+void _WriteDataToXssBuffer_TrackedColorSignatureDescriptor_Identity__QBAJPAEK_Z
+               (undefined8 param_1,longlong param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  int iVar2;
+  undefined8 uVar1;
+  uint uVar3;
+  
+  iVar2 = __savegprlr_28();
+  if ((param_3 & 0xffffffff) < (ulonglong)(uint)(*(int *)(iVar2 + 0x6f40) * 0x590)) {
+    uVar1 = 0xffffffff80070057;
+  }
+  else {
+    uVar3 = 0;
+    if (*(int *)(iVar2 + 0x6f40) != 0) {
+      do {
+        _WriteDataToXssBuffer_ClothesColorFeature_Identity__QBAXPAEK_Z
+                  (((*(int *)(iVar2 + 0x6f50) + uVar3) % 0x14) * 0x590 + iVar2,param_2,param_3);
+        uVar3 = uVar3 + 1;
+        param_2 = param_2 + 0x590;
+        param_3 = param_3 - 0x590;
+      } while (uVar3 < *(uint *)(iVar2 + 0x6f40));
+    }
+    uVar1 = 0;
+  }
+  __restgprlr_28(uVar1);
+  return;
 }
 
 
 // 82F79E10  ?ReadDataFromXssBuffer@TrackedColorSignatureDescriptor@Identity@@QAAJPBEK@Z  (line unknown)
 
-void _ReadDataFromXssBuffer_TrackedColorSignatureDescriptor_Identity__QAAJPBEK_Z(void)
+void _ReadDataFromXssBuffer_TrackedColorSignatureDescriptor_Identity__QAAJPBEK_Z
+               (undefined8 param_1,longlong param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  ulonglong uVar1;
+  int iVar3;
+  undefined8 uVar2;
+  undefined1 auStack_5b0 [1456];
+  
+  iVar3 = __savegprlr_29();
+  if (param_3 == ((param_3 & 0xffffffff) / 0x590) * 0x590) {
+    *(undefined4 *)(iVar3 + 0x6f50) = 0;
+    *(undefined4 *)(iVar3 + 0x6f40) = 0;
+    XMemSet(iVar3,0,0x6f40);
+    uVar1 = param_3 & 0xffffffff;
+    while (uVar1 != 0) {
+      _ReadDataFromXssBuffer_ClothesColorFeature_Identity__QAAXPBEK_Z(auStack_5b0,param_2,param_3);
+      _Add___SampleCQueue__0BE_UClothesColorFeature_Identity___Identity__QAA_NABUClothesColorFeature_2__Z
+                (iVar3,auStack_5b0);
+      param_2 = param_2 + 0x590;
+      param_3 = param_3 - 0x590;
+      uVar1 = param_3;
+    }
+    uVar2 = 0;
+  }
+  else {
+    uVar2 = 0xffffffff80070057;
+  }
+  __restgprlr_29(uVar2);
+  return;
 }
 
 
 // 82F79EA0  ?FindClosest@EnrolledColorSignatureDescriptor@Identity@@QBAHU__vector4@@@Z  (line unknown)
 
-/* WARNING: Control flow encountered bad instruction data */
-
-undefined8 _FindClosest_EnrolledColorSignatureDescriptor_Identity__QBAHU__vector4___Z(int param_1)
+ulonglong _FindClosest_EnrolledColorSignatureDescriptor_Identity__QBAHU__vector4___Z(uint param_1)
 
 {
-  if (*(int *)(param_1 + 0x37a0) == 0) {
-    return 0xffffffffffffffff;
+  float fVar1;
+  undefined1 auVar2 [16];
+  uint *puVar3;
+  ulonglong uVar4;
+  ulonglong uVar5;
+  undefined1 in_vs33 [16];
+  undefined1 auVar6 [16];
+  undefined1 auVar7 [16];
+  undefined1 auVar8 [16];
+  undefined1 auVar9 [16];
+  undefined1 auVar10 [16];
+  undefined1 auVar11 [16];
+  undefined4 local_10;
+  
+  puVar3 = (uint *)(param_1 + 0x37a0);
+  uVar4 = 0xffffffffffffffff;
+  uVar5 = 0;
+  fVar1 = 1e+06;
+  if (*puVar3 == 0) {
+    return uVar4;
   }
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  auVar7 = ZEXT416(1);
+  auVar2 = ZEXT416(0);
+  auVar7 = vectorConvertFromSignedFixedPointWord
+                     (auVar7 | auVar7 << 0x20 | auVar7 << 0x40 | auVar7 << 0x60,1);
+  do {
+    auVar10 = vectorSubtractFloatingPoint(*(undefined1 (*) [16])(param_1 & 0xfffffff0),in_vs33);
+    auVar11 = vectorDotProduct3FloatingPoint(auVar10,auVar10);
+    auVar10 = vectorReciprocalSquareRootEstimateFloatingPoint(auVar11);
+    auVar9 = vectorMultiplyFloatingPoint(auVar11,auVar7);
+    auVar6 = vectorCompareEqualToFloatingPoint
+                       (auVar11,auVar2 | auVar2 << 0x20 | auVar2 << 0x40 | auVar2 << 0x60);
+    auVar8 = vectorMultiplyFloatingPoint(auVar10,auVar10);
+    auVar8 = vectorNegativeMultiplySubtractFloatingPoint(auVar9,auVar8,auVar7);
+    auVar10 = vectorMultiplyAddFloatingPoint(auVar10,auVar8,auVar10);
+    auVar10 = vectorMultiplyFloatingPoint(auVar11,auVar10);
+    auVar10 = vectorConditionalSelect(auVar10,auVar11,auVar6);
+    local_10 = auVar10._0_4_;
+    if (local_10 < fVar1) {
+      uVar4 = uVar5;
+      fVar1 = local_10;
+    }
+    uVar5 = uVar5 + 1;
+    param_1 = param_1 + 0x590;
+  } while ((uVar5 & 0xffffffff) < (ulonglong)*puVar3);
+  return uVar4;
 }
 
 
 // 82F79F30  ??R?$SampleCDataDistFun@$0BE@UClothesColorFeature@Identity@@@Identity@@QBAMHH@Z  (line unknown)
 
-/* WARNING: Control flow encountered bad instruction data */
-
-void __R__SampleCDataDistFun__0BE_UClothesColorFeature_Identity___Identity__QBAMHH_Z
-               (undefined8 param_1,uint param_2,uint param_3)
+double __R__SampleCDataDistFun__0BE_UClothesColorFeature_Identity___Identity__QBAMHH_Z
+                 (int *param_1,uint param_2,uint param_3)
 
 {
   undefined8 in_r0;
+  undefined1 auVar1 [16];
+  undefined1 auVar2 [16];
+  undefined1 auVar3 [16];
+  undefined1 auVar4 [16];
+  undefined1 auVar5 [16];
+  undefined1 auVar6 [16];
+  undefined4 local_10;
   
   if ((0x13 < param_2) || (0x13 < param_3)) {
     trapWord(0x1f,in_r0,0x19);
   }
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  auVar5 = ZEXT416(1);
+  auVar1 = ZEXT416(0);
+  auVar2 = vectorConvertFromSignedFixedPointWord
+                     (auVar5 | auVar5 << 0x20 | auVar5 << 0x40 | auVar5 << 0x60,1);
+  auVar5 = vectorSubtractFloatingPoint
+                     (*(undefined1 (*) [16])(param_2 * 0x590 + *param_1 & 0xfffffff0),
+                      *(undefined1 (*) [16])(param_3 * 0x590 + *param_1 & 0xfffffff0));
+  auVar6 = vectorDotProduct3FloatingPoint(auVar5,auVar5);
+  auVar5 = vectorReciprocalSquareRootEstimateFloatingPoint(auVar6);
+  auVar4 = vectorMultiplyFloatingPoint(auVar6,auVar2);
+  auVar1 = vectorCompareEqualToFloatingPoint
+                     (auVar6,auVar1 | auVar1 << 0x20 | auVar1 << 0x40 | auVar1 << 0x60);
+  auVar3 = vectorMultiplyFloatingPoint(auVar5,auVar5);
+  auVar2 = vectorNegativeMultiplySubtractFloatingPoint(auVar4,auVar3,auVar2);
+  auVar5 = vectorMultiplyAddFloatingPoint(auVar5,auVar2,auVar5);
+  auVar5 = vectorMultiplyFloatingPoint(auVar6,auVar5);
+  auVar5 = vectorConditionalSelect(auVar5,auVar6,auVar1);
+  local_10 = auVar5._0_4_;
+  return (double)local_10;
 }
 
 
 // 82F79FA0  ?Compute@AdaptiveHSVColorFeatureWrapper@@SAJPBU_XGTEXTURE_DESC@@QBEPBU_D3DRECT@@PAM1H@Z  (line unknown)
 
-void _Compute_AdaptiveHSVColorFeatureWrapper__SAJPBU_XGTEXTURE_DESC__QBEPBU_D3DRECT__PAM1H_Z(void)
+void _Compute_AdaptiveHSVColorFeatureWrapper__SAJPBU_XGTEXTURE_DESC__QBEPBU_D3DRECT__PAM1H_Z
+               (undefined8 param_1,ulonglong param_2,ulonglong param_3,ulonglong param_4,
+               undefined8 param_5,undefined8 param_6)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_26();
+  ulonglong uVar1;
+  undefined8 uVar2;
+  int *piVar3;
+  longlong lVar4;
+  longlong *plVar5;
+  longlong lVar6;
+  longlong lStack_5c8;
+  undefined1 local_5c0 [1400];
+  longlong local_48;
+  
+  uVar1 = __savegprlr_26();
+  if (((((uVar1 & 0xffffffff) == 0) || ((param_2 & 0xffffffff) == 0)) ||
+      ((param_3 & 0xffffffff) == 0)) ||
+     ((((param_4 & 0xffffffff) == 0 || (piVar3 = (int *)param_3, piVar3[2] <= *piVar3)) ||
+      (piVar3[3] <= piVar3[1])))) {
+    uVar2 = 0xffffffff80070057;
+  }
+  else {
+    local_48 = 0;
+    XMemSet(local_5c0,0,0x578);
+    ___ScanXRGBRect_UHistogramHelper_AdaptiveHSVColorFeatureWrapper___Identity__YAXPBU_XGTEXTURE_DESC__QBEQBU_D3DRECT__1HAAUHistogramHelper_AdaptiveHSVColorFeatureWrapper___Z
+              (uVar1,param_2,param_3,param_5,param_6,local_5c0);
+    if (local_48 == 0) {
+      uVar2 = 0xffffffff80004005;
+    }
+    else {
+      plVar5 = &lStack_5c8;
+      lVar4 = param_4 - 4;
+      lVar6 = 0xaf;
+      do {
+        plVar5 = plVar5 + 1;
+        lVar4 = lVar4 + 4;
+        *(float *)lVar4 = (float)((double)*plVar5 * (1.0 / (double)local_48));
+        lVar6 = lVar6 + -1;
+      } while (lVar6 != 0);
+      uVar2 = 0;
+    }
+  }
+  __restgprlr_26(uVar2);
+  return;
 }
 
 
 // 82F7A0A8  ?Compare@TrackedColorSignatureDescriptor@Identity@@QBAXPBUEnrolledColorSignatureDescriptor@2@PAW4IdentityDescriptorMatchResult@2@PAM12@Z  (line unknown)
+// global g_pIdentityData 8563648c HighGlobal IdentityRuntimeState * (4)
+// global g_pDebugCallback 85636490 HighGlobal IDebugCallback * (4)
+// ptradd PTRADD 8563648c 586216 1
+// ptradd PTRADD 8563648c 586232 1
+// ptradd PTRADD 8563648c 586236 1
 
 void _Compare_TrackedColorSignatureDescriptor_Identity__QBAXPBUEnrolledColorSignatureDescriptor_2_PAW4IdentityDescriptorMatchResult_2_PAM12_Z
-               (void)
+               (undefined8 param_1,undefined8 param_2,ulonglong param_3,float *param_4,
+               ulonglong param_5,float *param_6)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_25();
+  float fVar1;
+  float fVar2;
+  float fVar3;
+  uint uVar4;
+  IdentityRuntimeState *pIVar5;
+  undefined8 in_r0;
+  int iVar6;
+  undefined4 *puVar7;
+  undefined4 *puVar8;
+  IdentityRuntimeState *pIVar9;
+  float *pfVar10;
+  undefined4 uVar11;
+  int iVar12;
+  longlong lVar13;
+  double dVar14;
+  undefined1 auVar15 [16];
+  undefined1 auVar16 [16];
+  undefined1 auVar17 [16];
+  undefined1 auVar18 [16];
+  undefined1 auVar19 [16];
+  undefined1 auVar20 [16];
+  float local_60;
+  
+  iVar6 = __savegprlr_25();
+  if (((param_3 & 0xffffffff) == 0) || ((param_5 & 0xffffffff) == 0)) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  dVar14 = -1.0;
+  *param_4 = -1.0;
+  *param_6 = -1.0;
+  puVar7 = (undefined4 *)param_3;
+  *puVar7 = 4;
+  puVar8 = (undefined4 *)param_5;
+  *puVar8 = 4;
+  if ((*(int *)(iVar6 + 0x6f40) != 0) && (*(int *)((int)param_2 + 0x37a0) != 0)) {
+    iVar12 = (((*(int *)(iVar6 + 0x6f50) + *(int *)(iVar6 + 0x6f40)) - 1U) % 0x14) * 0x590;
+    auVar20 = *(undefined1 (*) [16])(iVar12 + iVar6 & 0xfffffff0);
+    iVar12 = iVar12 + iVar6;
+    iVar6 = _FindClosest_EnrolledColorSignatureDescriptor_Identity__QBAHU__vector4___Z
+                      (0xbff0000000000000,param_2);
+    pIVar5 = Identity::g_pIdentityData;
+    fVar1 = *(float *)(iVar12 + 0x58c);
+    uVar4 = iVar6 * 0x590 + (int)param_2;
+    fVar2 = *(float *)(uVar4 + 0x58c);
+    fVar3 = fVar2;
+    if (fVar2 < fVar1) {
+      fVar3 = fVar1;
+    }
+    if (fVar2 <= fVar1) {
+      fVar1 = fVar2;
+    }
+    auVar15 = ZEXT416(1);
+    auVar18 = vectorSubtractFloatingPoint(*(undefined1 (*) [16])(uVar4 & 0xfffffff0),auVar20);
+    auVar20 = ZEXT416(0);
+    dVar14 = (double)(fVar3 / fVar1);
+    auVar16 = vectorConvertFromSignedFixedPointWord
+                        (auVar15 | auVar15 << 0x20 | auVar15 << 0x40 | auVar15 << 0x60,1);
+    pIVar9 = Identity::g_pIdentityData + 0x8f1e8;
+    auVar19 = vectorDotProduct3FloatingPoint(auVar18,auVar18);
+    auVar15 = vectorReciprocalSquareRootEstimateFloatingPoint(auVar19);
+    auVar17 = vectorMultiplyFloatingPoint(auVar19,auVar16);
+    auVar18 = vectorCompareEqualToFloatingPoint
+                        (auVar19,auVar20 | auVar20 << 0x20 | auVar20 << 0x40 | auVar20 << 0x60);
+    auVar20 = vectorMultiplyFloatingPoint(auVar15,auVar15);
+    auVar20 = vectorNegativeMultiplySubtractFloatingPoint(auVar17,auVar20,auVar16);
+    auVar20 = vectorMultiplyAddFloatingPoint(auVar15,auVar20,auVar15);
+    auVar20 = vectorMultiplyFloatingPoint(auVar19,auVar20);
+    auVar20 = vectorConditionalSelect(auVar20,auVar19,auVar18);
+    local_60 = auVar20._0_4_;
+    if ((local_60 <= *(float *)(Identity::g_pIdentityData + 0x8f1f8)) &&
+       (dVar14 <= (double)*(float *)(Identity::g_pIdentityData + 0x8f1fc))) {
+      pfVar10 = (float *)(iVar12 + 0x10);
+      fVar1 = 0.0;
+      iVar6 = (uVar4 + 0x10) - (int)pfVar10;
+      lVar13 = 0xaf;
+      fVar2 = fVar1;
+      do {
+        fVar3 = *(float *)(iVar6 + (int)pfVar10);
+        if (*pfVar10 <= fVar3) {
+          fVar3 = *pfVar10;
+        }
+        fVar2 = fVar3 + fVar2;
+        pfVar10 = pfVar10 + 1;
+        lVar13 = lVar13 + -1;
+      } while (lVar13 != 0);
+      fVar2 = 1.0 - fVar2;
+      *param_4 = fVar2;
+      if (0.0 <= fVar2) {
+        if (*(float *)pIVar9 < fVar2) {
+          uVar11 = 2;
+          if (fVar2 < *(float *)(pIVar5 + 0x8f1ec)) {
+            uVar11 = 1;
+          }
+        }
+        else {
+          uVar11 = 0;
+        }
+      }
+      else {
+        uVar11 = 4;
+      }
+      *puVar7 = uVar11;
+      if ((*(char *)(uVar4 + 0x588) == '\0') || (*(char *)(iVar12 + 0x588) == '\0')) {
+        *puVar8 = 4;
+      }
+      else {
+        pfVar10 = (float *)(iVar12 + 0x2cc);
+        iVar6 = (uVar4 + 0x2cc) - (int)pfVar10;
+        lVar13 = 0xaf;
+        do {
+          fVar2 = *(float *)(iVar6 + (int)pfVar10);
+          if (*pfVar10 <= fVar2) {
+            fVar2 = *pfVar10;
+          }
+          fVar1 = fVar2 + fVar1;
+          pfVar10 = pfVar10 + 1;
+          lVar13 = lVar13 + -1;
+        } while (lVar13 != 0);
+        fVar1 = 1.0 - fVar1;
+        *param_6 = fVar1;
+        if (0.0 <= fVar1) {
+          if (*(float *)(pIVar5 + 0x8f1f0) < fVar1) {
+            uVar11 = 2;
+            if (fVar1 < *(float *)(pIVar5 + 0x8f1f4)) {
+              uVar11 = 1;
+            }
+          }
+          else {
+            uVar11 = 0;
+          }
+        }
+        else {
+          uVar11 = 4;
+        }
+        *puVar8 = uVar11;
+      }
+    }
+  }
+  if (Identity::g_pDebugCallback != (IDebugCallback *)0x0) {
+    (**(code **)(*(int *)Identity::g_pDebugCallback + 0x10))
+              (dVar14,(double)*param_4,(double)*param_6,Identity::g_pDebugCallback,*puVar7,*puVar8);
+  }
+  __restgprlr_25();
+  return;
 }
 
 
@@ -792,13 +1202,64 @@ LAB_82f7a954:
 
 
 // 82F7A9C8  ?ComputeEnrolledDescriptor@TrackedColorSignatureDescriptor@Identity@@QBAXPAUEnrolledColorSignatureDescriptor@2@@Z  (line unknown)
+// global g_pIdentityData 8563648c HighGlobal IdentityRuntimeState * (4)
+// ptradd PTRADD 8563648c 587444 1
 
 void _ComputeEnrolledDescriptor_TrackedColorSignatureDescriptor_Identity__QBAXPAUEnrolledColorSignatureDescriptor_2__Z
-               (void)
+               (undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  uint uVar1;
+  undefined8 in_r0;
+  int iVar2;
+  int iVar3;
+  ulonglong uVar4;
+  int *piVar5;
+  longlong lVar6;
+  ulonglong uVar7;
+  int local_80 [4];
+  undefined1 auStack_70 [28];
+  int iStack_54;
+  undefined1 local_50 [80];
+  
+  iVar2 = __savegprlr_28();
+  uVar1 = *(uint *)(iVar2 + 0x6f40);
+  uVar4 = (ulonglong)uVar1;
+  if (uVar4 < 0xb) {
+    iVar3 = 0;
+    if (0 < (int)uVar1) {
+      piVar5 = &iStack_54;
+      uVar7 = uVar4;
+      do {
+        piVar5 = piVar5 + 1;
+        *piVar5 = iVar3;
+        iVar3 = iVar3 + 1;
+        uVar7 = uVar7 - 1;
+      } while (uVar7 != 0);
+    }
+  }
+  else {
+    lVar6 = (longlong)(int)(uVar1 * 4 + 9) * (longlong)(int)uVar1;
+    __0ScratchBuffer_Identity__QAA_I_Z(local_80,lVar6);
+    iVar3 = local_80[0];
+    if (local_80[0] == 0) {
+      trapWord(0x1f,in_r0,0x19);
+      DbgPrint(0xffffffff8219fb30);
+      goto LAB_82f7aab0;
+    }
+    __0MostSpreadSampleSelector_Identity__QAA_KPAXK_Z
+              (auStack_70,*(undefined4 *)(iVar2 + 0x6f40),local_80[0],lVar6);
+    local_80[0] = iVar2;
+    ___Select_U__SampleCDataDistFun__0BE_UClothesColorFeature_Identity___Identity___MostSpreadSampleSelector_Identity__QAAXHHABU__SampleCDataDistFun__0BE_UClothesColorFeature_Identity___1_PAH_Z
+              (auStack_70,*(undefined4 *)(iVar2 + 0x6f40),10,local_80,local_50);
+    uVar4 = 10;
+    RtlFreeHeap(*(undefined4 *)(Identity::g_pIdentityData + 0x8f6b4),0,iVar3);
+  }
+  ___CopyFrom_U__SampleCQueue__0BE_UClothesColorFeature_Identity___Identity_____SampleCData__09UClothesColorFeature_Identity___Identity__QAAXABU__SampleCQueue__0BE_UClothesColorFeature_Identity___1_IPAH_Z
+            (param_2,iVar2,uVar4,local_50);
+LAB_82f7aab0:
+  __restgprlr_28();
+  return;
 }
 
 
@@ -819,51 +1280,565 @@ void _AugmentEnrolledDescriptor_TrackedColorSignatureDescriptor_Identity__QBAXPA
 
 // 82F7AAD0  ?ScanParallelogram@?$LegAreaScanner@UMaskLabeler@Identity@@@Identity@@AAA_NMMMMM@Z  (line unknown)
 
-void _ScanParallelogram___LegAreaScanner_UMaskLabeler_Identity___Identity__AAA_NMMMMM_Z(void)
+void _ScanParallelogram___LegAreaScanner_UMaskLabeler_Identity___Identity__AAA_NMMMMM_Z
+               (undefined8 param_1,double param_2,double param_3,double param_4,double param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
+  ushort uVar1;
+  uint uVar2;
+  int iVar3;
+  float fVar4;
+  uint uVar5;
+  bool bVar6;
+  undefined8 in_r0;
+  int iVar8;
+  undefined8 uVar7;
+  ushort uVar9;
+  int iVar10;
+  int iVar11;
+  ushort uVar12;
+  ushort uVar13;
+  ushort uVar14;
+  int iVar16;
+  ushort uVar17;
+  longlong lVar15;
+  int iVar18;
+  int iVar19;
+  longlong lVar20;
+  longlong lVar21;
+  ulonglong uVar22;
+  double extraout_f1;
+  longlong lVar23;
+  double dVar24;
+  double dVar25;
+  double dVar26;
+  double dVar27;
+  
   __savegprlr_24();
+  iVar8 = __savefpr_26();
+  lVar23 = (longlong)param_3;
+  uVar22 = (ulonglong)param_5;
+  if (((int)(longlong)extraout_f1 < 0) ||
+     (bVar6 = true, *(int *)(*(int *)(iVar8 + 8) + 4) <= (int)(longlong)extraout_f1)) {
+    bVar6 = false;
+  }
+  if (bVar6) {
+    iVar16 = (int)(longlong)param_2;
+    if ((iVar16 < 0) || (bVar6 = true, *(int *)(*(int *)(iVar8 + 8) + 4) <= iVar16)) {
+      bVar6 = false;
+    }
+    if (bVar6) {
+      iVar18 = (int)lVar23;
+      lVar20 = (longlong)iVar18;
+      if ((lVar20 < 0) || (bVar6 = true, *(int *)(*(int *)(iVar8 + 8) + 8) <= iVar18)) {
+        bVar6 = false;
+      }
+      if ((bVar6) && (lVar23 + 10 < (longlong)uVar22)) {
+        iVar11 = *(int *)(iVar8 + 8);
+        uVar2 = *(uint *)(iVar11 + 8);
+        dVar25 = (double)(float)((double)(float)(param_4 - param_2) /
+                                (double)(float)(param_5 - param_3));
+        if ((longlong)(int)uVar2 <= (longlong)uVar22) {
+          uVar22 = (ulonglong)uVar2 - 1 & 0xffffffff;
+          if ((longlong)uVar22 <= lVar23 + 10) goto LAB_82f7ab58;
+          param_4 = (double)(float)((double)(float)(param_5 - param_3) * dVar25 + param_2);
+        }
+        iVar3 = *(int *)(iVar8 + 0xc);
+        uVar5 = *(uint *)(iVar11 + 0x10) & 0x3f;
+        if ((0x3f < uVar5) || ((&g_XGTextureFormatBitsPerPixel)[uVar5] == '\0')) {
+          trapWord(0x1f,in_r0,0x16);
+        }
+        fVar4 = (float)(param_3 + param_5) * 0.5;
+        dVar24 = (double)fVar4;
+        iVar10 = (int)(longlong)((float)(param_2 + param_4) * 0.5);
+        uVar1 = *(ushort *)
+                 ((uint)((byte)(&g_XGTextureFormatBitsPerPixel)[uVar5] >> 3) * iVar16 +
+                  *(int *)(iVar11 + 0x14) * iVar18 + iVar3);
+        if ((iVar10 < 0) || (bVar6 = true, *(int *)(iVar11 + 4) <= iVar10)) {
+          bVar6 = false;
+        }
+        iVar16 = (int)(longlong)fVar4;
+        if (bVar6) {
+          if ((iVar16 < 0) || (bVar6 = true, (int)uVar2 <= iVar16)) {
+            bVar6 = false;
+          }
+          if (!bVar6) goto LAB_82f7ad00;
+          uVar5 = *(uint *)(iVar11 + 0x10) & 0x3f;
+          if ((0x3f < uVar5) || ((&g_XGTextureFormatBitsPerPixel)[uVar5] == '\0')) {
+            trapWord(0x1f,in_r0,0x16);
+          }
+          uVar17 = *(ushort *)
+                    ((uint)((byte)(&g_XGTextureFormatBitsPerPixel)[uVar5] >> 3) * iVar10 +
+                     *(int *)(iVar11 + 0x14) * iVar16 + iVar3);
+        }
+        else {
+LAB_82f7ad00:
+          uVar17 = 0;
+        }
+        iVar10 = (int)(longlong)param_4;
+        if ((iVar10 < 0) || (bVar6 = true, *(int *)(iVar11 + 4) <= iVar10)) {
+          bVar6 = false;
+        }
+        iVar19 = (int)uVar22;
+        if (bVar6) {
+          if ((iVar19 < 0) || (bVar6 = true, (int)uVar2 <= iVar19)) {
+            bVar6 = false;
+          }
+          if (!bVar6) goto LAB_82f7ad8c;
+          uVar2 = *(uint *)(iVar11 + 0x10) & 0x3f;
+          if ((0x3f < uVar2) || ((&g_XGTextureFormatBitsPerPixel)[uVar2] == '\0')) {
+            trapWord(0x1f,in_r0,0x16);
+          }
+          uVar9 = *(ushort *)
+                   ((uint)((byte)(&g_XGTextureFormatBitsPerPixel)[uVar2] >> 3) * iVar10 +
+                    *(int *)(iVar11 + 0x14) * iVar19 + iVar3);
+        }
+        else {
+LAB_82f7ad8c:
+          uVar9 = 0;
+        }
+        iVar11 = (uint)(uVar9 != 0) + (uint)(uVar17 != 0) +
+                 ((uint)uVar1 - ((uVar1 - 1) + (uint)(uVar1 == 0)));
+        if (1 < iVar11) {
+          if (iVar11 == 2) {
+            uVar12 = uVar1;
+            if (uVar1 <= uVar17) {
+              uVar12 = uVar17;
+            }
+            uVar13 = uVar9;
+            if ((uVar9 < uVar12) && (uVar13 = uVar17, uVar17 < uVar1)) {
+              uVar13 = uVar1;
+            }
+            *(ushort *)(iVar8 + 0x16) = uVar13;
+            *(ushort *)(iVar8 + 0x14) = (uVar9 - uVar13) + uVar17 + uVar1;
+            if (uVar1 == 0) {
+              lVar20 = (longlong)iVar19;
+              if (lVar23 <= lVar20) {
+                dVar24 = 1.0;
+                do {
+                  _ScanLine___LegAreaScanner_UMaskLabeler_Identity___Identity__AAAXHM_J00_Z
+                            ((double)(float)((double)(float)(param_5 - param_3) * dVar25 + param_2),
+                             iVar8,lVar20);
+                  lVar20 = lVar20 + -1;
+                  param_5 = (double)(float)(param_5 - dVar24);
+                } while (lVar23 <= (int)lVar20);
+              }
+            }
+            else if ((longlong)iVar18 <= (longlong)uVar22) {
+              dVar26 = 1.0;
+              dVar24 = param_3;
+              do {
+                _ScanLine___LegAreaScanner_UMaskLabeler_Identity___Identity__AAAXHM_J00_Z
+                          ((double)(float)((double)(float)(param_3 - dVar24) * dVar25 + param_2),
+                           iVar8,lVar20);
+                lVar20 = lVar20 + 1;
+                param_3 = (double)(float)(param_3 + dVar26);
+              } while ((longlong)(int)lVar20 <= (longlong)uVar22);
+            }
+          }
+          else {
+            uVar12 = uVar1;
+            if (uVar17 <= uVar1) {
+              uVar12 = uVar17;
+            }
+            uVar13 = uVar9;
+            if ((uVar12 < uVar9) && (uVar13 = uVar17, uVar1 < uVar17)) {
+              uVar13 = uVar1;
+            }
+            *(ushort *)(iVar8 + 0x14) = uVar13;
+            uVar12 = uVar1;
+            if (uVar1 <= uVar17) {
+              uVar12 = uVar17;
+            }
+            uVar14 = uVar9;
+            if ((uVar9 < uVar12) && (uVar14 = uVar17, uVar17 < uVar1)) {
+              uVar14 = uVar1;
+            }
+            uVar17 = ((uVar9 - uVar14) - uVar13) + uVar17 + uVar1;
+            *(ushort *)(iVar8 + 0x16) = uVar17 + 10;
+            *(ushort *)(iVar8 + 0x14) = uVar17 - 10;
+            if (uVar17 == uVar1) {
+              if ((longlong)iVar18 <= (longlong)uVar22) {
+                dVar26 = 1.0;
+                dVar24 = param_3;
+                do {
+                  _ScanLine___LegAreaScanner_UMaskLabeler_Identity___Identity__AAAXHM_J00_Z
+                            ((double)(float)((double)(float)(param_3 - dVar24) * dVar25 + param_2),
+                             iVar8,lVar20);
+                  lVar20 = lVar20 + 1;
+                  param_3 = (double)(float)(param_3 + dVar26);
+                } while ((longlong)(int)lVar20 <= (longlong)uVar22);
+              }
+            }
+            else if (uVar17 == uVar9) {
+              lVar20 = (longlong)iVar19;
+              if (lVar23 <= lVar20) {
+                dVar24 = 1.0;
+                do {
+                  _ScanLine___LegAreaScanner_UMaskLabeler_Identity___Identity__AAAXHM_J00_Z
+                            ((double)(float)((double)(float)(param_5 - param_3) * dVar25 + param_2),
+                             iVar8,lVar20);
+                  lVar20 = lVar20 + -1;
+                  param_5 = (double)(float)(param_5 - dVar24);
+                } while (lVar23 <= (int)lVar20);
+              }
+            }
+            else {
+              dVar27 = 1.0;
+              lVar20 = (longlong)iVar16;
+              dVar26 = dVar24;
+              lVar21 = lVar20;
+              lVar15 = lVar20;
+              while (lVar15 <= (longlong)uVar22) {
+                _ScanLine___LegAreaScanner_UMaskLabeler_Identity___Identity__AAAXHM_J00_Z
+                          ((double)(float)((double)(float)(dVar24 - param_3) * dVar25 + param_2),
+                           iVar8,lVar21);
+                lVar21 = lVar21 + 1;
+                dVar24 = (double)(float)(dVar24 - dVar27);
+                lVar15 = (longlong)(int)lVar21;
+              }
+              dVar26 = dVar26 - dVar27;
+              while( true ) {
+                dVar26 = (double)(float)dVar26;
+                lVar20 = lVar20 + -1;
+                if ((int)lVar20 < lVar23) break;
+                _ScanLine___LegAreaScanner_UMaskLabeler_Identity___Identity__AAAXHM_J00_Z
+                          ((double)(float)((double)(float)(dVar26 - param_3) * dVar25 + param_2),
+                           iVar8,lVar20);
+                dVar26 = dVar26 - dVar27;
+              }
+            }
+          }
+          uVar7 = 1;
+          goto LAB_82f7b0b8;
+        }
+      }
+    }
+  }
+LAB_82f7ab58:
+  uVar7 = 0;
+LAB_82f7b0b8:
+  __restfpr_26(uVar7);
+  __restgprlr_24();
+  return;
 }
 
 
 // 82F7B0C8  ?Scan@?$LegAreaScanner@UMaskLabeler@Identity@@@Identity@@QAA_NPBUDepthImagePoint@2@PAU_D3DRECT@@@Z  (line unknown)
 
 void _Scan___LegAreaScanner_UMaskLabeler_Identity___Identity__QAA_NPBUDepthImagePoint_2_PAU_D3DRECT___Z
-               (void)
+               (undefined8 param_1,int *param_2,int *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  int iVar1;
+  int iVar2;
+  float fVar3;
+  int iVar5;
+  undefined8 uVar4;
+  char cVar6;
+  int iVar7;
+  int iVar8;
+  int iVar9;
+  int iVar10;
+  
+  iVar5 = __savegprlr_29();
+  fVar3 = (float)(longlong)(param_2[0x30] - param_2[0x24]) * 0.5;
+  *(float *)(iVar5 + 0x18) = fVar3;
+  if (fVar3 <= 5.0) {
+    uVar4 = 0;
+  }
+  else {
+    iVar10 = param_2[0x24];
+    iVar1 = param_2[0x27];
+    iVar7 = iVar10;
+    if (iVar1 <= iVar10) {
+      iVar7 = iVar1;
+    }
+    iVar9 = param_2[0x30];
+    iVar2 = param_2[0x33];
+    iVar8 = iVar9;
+    if (iVar2 <= iVar9) {
+      iVar8 = iVar2;
+    }
+    if (iVar7 < iVar8) {
+      iVar9 = iVar10;
+      if (iVar1 <= iVar10) {
+        iVar9 = iVar1;
+      }
+    }
+    else if (iVar2 <= iVar9) {
+      iVar9 = iVar2;
+    }
+    *param_3 = (int)(-(*(float *)(iVar5 + 0x10) * *(float *)(iVar5 + 0x18) - (float)(longlong)iVar9)
+                    + 0.5);
+    iVar10 = param_2[0x27];
+    iVar1 = param_2[0x24];
+    iVar7 = iVar1;
+    if (iVar1 <= iVar10) {
+      iVar7 = iVar10;
+    }
+    iVar9 = param_2[0x30];
+    iVar2 = param_2[0x33];
+    iVar8 = iVar9;
+    if (iVar9 <= iVar2) {
+      iVar8 = iVar2;
+    }
+    if (iVar8 < iVar7) {
+      iVar9 = iVar1;
+      if (iVar1 <= iVar10) {
+        iVar9 = iVar10;
+      }
+    }
+    else if (iVar9 <= iVar2) {
+      iVar9 = iVar2;
+    }
+    param_3[2] = (int)(*(float *)(iVar5 + 0x10) * *(float *)(iVar5 + 0x18) + (float)(longlong)iVar9
+                      + 0.5);
+    iVar10 = param_2[0x25];
+    if (param_2[0x31] <= param_2[0x25]) {
+      iVar10 = param_2[0x31];
+    }
+    param_3[1] = iVar10;
+    iVar10 = param_2[0x34];
+    if (param_2[0x34] < param_2[0x28]) {
+      iVar10 = param_2[0x28];
+    }
+    param_3[3] = iVar10;
+    if (*param_3 < 0) {
+      *param_3 = 0;
+    }
+    iVar10 = *(int *)(*(int *)(iVar5 + 8) + 4);
+    if (iVar10 <= *param_3) {
+      *param_3 = iVar10 + -1;
+    }
+    if (param_3[2] < 0) {
+      param_3[2] = 0;
+    }
+    iVar10 = *(int *)(*(int *)(iVar5 + 8) + 4);
+    if (iVar10 <= param_3[2]) {
+      param_3[2] = iVar10 + -1;
+    }
+    if (param_3[1] < 0) {
+      param_3[1] = 0;
+    }
+    iVar10 = *(int *)(*(int *)(iVar5 + 8) + 8);
+    if (iVar10 <= param_3[1]) {
+      param_3[1] = iVar10 + -1;
+    }
+    if (param_3[3] < 0) {
+      param_3[3] = 0;
+    }
+    iVar10 = *(int *)(*(int *)(iVar5 + 8) + 8);
+    if (iVar10 <= param_3[3]) {
+      param_3[3] = iVar10 + -1;
+    }
+    cVar6 = _ScanParallelogram___LegAreaScanner_UMaskLabeler_Identity___Identity__AAA_NMMMMM_Z
+                      ((double)(longlong)*param_2,(double)(longlong)param_2[0x24],
+                       (double)(longlong)param_2[0x25],(double)(longlong)param_2[0x27],
+                       (double)(longlong)param_2[0x28],iVar5);
+    if (cVar6 != '\0') {
+      cVar6 = _ScanParallelogram___LegAreaScanner_UMaskLabeler_Identity___Identity__AAA_NMMMMM_Z
+                        ((double)(longlong)*param_2,(double)(longlong)param_2[0x30],
+                         (double)(longlong)param_2[0x31],(double)(longlong)param_2[0x33],
+                         (double)(longlong)param_2[0x34],iVar5);
+      uVar4 = 1;
+      if (cVar6 != '\0') goto LAB_82f7b41c;
+    }
+    uVar4 = 0;
+  }
+LAB_82f7b41c:
+  __restgprlr_29(uVar4);
+  return;
 }
 
 
 // 82F7B428  ??$ComputeLegColorSignature@VAdaptiveHSVColorFeatureWrapper@@@Identity@@YA_NPBUDepthImagePoint@0@PBU_XGTEXTURE_DESC@@PBEPBU_NUI_IMAGE_VIEW_AREA@@1PBGPAU_D3DRECT@@PAM@Z  (line unknown)
+// global g_pIdentityData 8563648c HighGlobal IdentityRuntimeState * (4)
+// ptradd PTRADD 8563648c 587444 1
+// ptradd PTRADD 8563648c 587444 1
 
 void ___ComputeLegColorSignature_VAdaptiveHSVColorFeatureWrapper___Identity__YA_NPBUDepthImagePoint_0_PBU_XGTEXTURE_DESC__PBEPBU_NUI_IMAGE_VIEW_AREA__1PBGPAU_D3DRECT__PAM_Z
-               (void)
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+               undefined4 param_5,undefined4 param_6,undefined8 param_7,undefined8 param_8)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_23();
+  int iVar2;
+  char cVar3;
+  ulonglong uVar1;
+  uint *puVar4;
+  uint uVar5;
+  uint uVar6;
+  int iVar7;
+  void *local_b0 [2];
+  int local_a8;
+  void *local_a4;
+  undefined4 local_a0;
+  uint local_90;
+  uint local_8c;
+  uint local_88;
+  uint local_84;
+  undefined4 local_80;
+  undefined4 local_7c;
+  undefined4 local_78;
+  undefined4 local_74;
+  int *local_70;
+  undefined4 local_6c;
+  undefined4 local_68;
+  undefined4 local_64;
+  undefined4 local_60;
+  undefined4 local_58;
+  
+  iVar2 = __savegprlr_23();
+  __0ScratchBuffer_Identity__QAA_I_Z(local_b0,0x4b000);
+  memset(local_b0[0],0,0x4b000);
+  iVar7 = (int)param_2;
+  local_a4 = local_b0[0];
+  local_70 = &local_a8;
+  local_6c = (undefined4)param_4;
+  local_a0 = 2;
+  local_60 = 0x3fc00000;
+  local_58 = 0;
+  local_a8 = iVar7;
+  local_68 = param_5;
+  local_64 = param_6;
+  cVar3 = _Scan___LegAreaScanner_UMaskLabeler_Identity___Identity__QAA_NPBUDepthImagePoint_2_PAU_D3DRECT___Z
+                    (&local_70,iVar2,&local_80);
+  if (cVar3 == '\0') {
+    if (local_b0[0] != (void *)0x0) {
+      RtlFreeHeap(*(undefined4 *)(Identity::g_pIdentityData + 0x8f6b4),0,local_b0[0]);
+    }
+    uVar1 = 0;
+  }
+  else {
+    _GetColorPixelCoordinatesFromDepthPixel_Identity__YAJW4_NUI_IMAGE_RESOLUTION__PBU_NUI_IMAGE_VIEW_AREA__JJGPAJ2_Z
+              (2,param_4,local_80,local_7c,*(undefined2 *)(iVar2 + 0x14),&local_90,&local_8c);
+    _GetColorPixelCoordinatesFromDepthPixel_Identity__YAJW4_NUI_IMAGE_RESOLUTION__PBU_NUI_IMAGE_VIEW_AREA__JJGPAJ2_Z
+              (2,param_4,local_78,local_74,*(undefined2 *)(iVar2 + 0x14),&local_88,&local_84);
+    uVar5 = *(uint *)(iVar7 + 4);
+    if ((int)(-(uint)((ulonglong)local_90 < 0xffffffff80000000) & local_90) < (int)uVar5) {
+      uVar5 = -(uint)((ulonglong)local_90 < 0xffffffff80000000) & local_90;
+    }
+    puVar4 = (uint *)param_7;
+    *puVar4 = uVar5;
+    uVar5 = *(uint *)(iVar7 + 8);
+    if ((int)(-(uint)((ulonglong)local_8c < 0xffffffff80000000) & local_8c) < (int)uVar5) {
+      uVar5 = -(uint)((ulonglong)local_8c < 0xffffffff80000000) & local_8c;
+    }
+    puVar4[1] = uVar5;
+    uVar5 = local_90;
+    if ((int)local_90 <= (int)local_88) {
+      uVar5 = local_88;
+    }
+    uVar6 = *(uint *)(iVar7 + 4);
+    if (((int)uVar5 < (int)uVar6) && (uVar6 = local_90, (int)local_90 <= (int)local_88)) {
+      uVar6 = local_88;
+    }
+    puVar4[2] = uVar6;
+    uVar5 = local_8c;
+    if ((int)local_8c <= (int)local_84) {
+      uVar5 = local_84;
+    }
+    uVar6 = *(uint *)(iVar7 + 8);
+    if (((int)uVar5 < (int)*(uint *)(iVar7 + 8)) &&
+       (uVar6 = local_8c, (int)local_8c <= (int)local_84)) {
+      uVar6 = local_84;
+    }
+    puVar4[3] = uVar6;
+    uVar1 = _Compute_AdaptiveHSVColorFeatureWrapper__SAJPBU_XGTEXTURE_DESC__QBEPBU_D3DRECT__PAM1H_Z
+                      (param_2,param_3,param_7,param_8,local_b0[0],*(undefined4 *)(iVar7 + 4));
+    uVar1 = (uVar1 & 0xffffffff) >> 0x1f ^ 1;
+    if (local_b0[0] != (void *)0x0) {
+      RtlFreeHeap(*(undefined4 *)(Identity::g_pIdentityData + 0x8f6b4),0,local_b0[0]);
+    }
+  }
+  __restgprlr_23(uVar1);
+  return;
 }
 
 
 // 82F7B698  ?IdentityComputeColorSignature@Identity@@YAJPBU_NUI_SKELETON_DATA@@PBU_NUI_IMAGE_FRAME@@PBE1PBGMPAUClothesColorFeature@1@PAK@Z  (line unknown)
-
-/* WARNING: Control flow encountered bad instruction data */
+// global g_pIdentityData 8563648c HighGlobal IdentityRuntimeState * (4)
+// ptradd PTRADD 8563648c 587140 1
+// ptradd PTRADD 8563648c 587156 1
 
 void _IdentityComputeColorSignature_Identity__YAJPBU_NUI_SKELETON_DATA__PBU_NUI_IMAGE_FRAME__PBE1PBGMPAUClothesColorFeature_1_PAK_Z
-               (undefined8 param_1,int param_2,undefined8 param_3,int param_4)
+               (undefined8 param_1,longlong param_2,undefined8 param_3,int param_4,
+               undefined8 param_5,undefined8 param_6,longlong param_7,undefined8 param_8)
 
 {
+  uint uVar1;
+  int iVar3;
+  char cVar4;
+  undefined8 uVar2;
+  undefined1 uVar5;
+  longlong lVar6;
+  undefined1 *puVar7;
+  undefined4 *puVar8;
+  double extraout_f1;
+  double dVar9;
+  undefined4 uVar10;
+  undefined4 uVar11;
+  undefined4 uVar12;
+  undefined4 uVar13;
+  DWORD local_2a0;
+  IdentityRuntimeState *local_29c;
+  undefined1 auStack_290 [16];
   undefined1 auStack_280 [64];
-  undefined1 auStack_240 [576];
+  undefined1 auStack_240 [64];
+  undefined1 auStack_200 [160];
+  undefined1 local_160 [4];
+  undefined4 local_15c [87];
   
-  __savegprlr_21();
-  XGGetTextureDesc(*(undefined4 *)(param_2 + 0x14),0,auStack_280);
+  iVar3 = __savegprlr_21();
+  dVar9 = extraout_f1;
+  XGGetTextureDesc(*(undefined4 *)((int)param_2 + 0x14),0,auStack_280);
   XGGetTextureDesc(*(undefined4 *)(param_4 + 0x14),0,auStack_240);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  puVar8 = local_15c;
+  puVar7 = auStack_200;
+  lVar6 = 0x14;
+  do {
+    _NuiTransformSkeletonToDepthImage__YAXU__vector4__PAJ1PAG_Z(puVar8 + -1,puVar8,puVar8 + 1);
+    _GetColorPixelCoordinatesFromDepthPixel_Identity__YAJW4_NUI_IMAGE_RESOLUTION__PBU_NUI_IMAGE_VIEW_AREA__JJGPAJ2_Z
+              (*(undefined4 *)((int)param_2 + 0x10),param_2 + 0x1c,puVar8[-1],*puVar8,
+               *(undefined2 *)(puVar8 + 1),puVar7,puVar7 + 4);
+    lVar6 = lVar6 + -1;
+    puVar7 = puVar7 + 8;
+    puVar8 = puVar8 + 3;
+  } while (lVar6 != 0);
+  local_29c = Identity::g_pIdentityData + 0x8f584;
+  local_2a0 = GetTickCount();
+  cVar4 = _BodyRectangle_Identity__YA_NPBU_D3DPOINT__PBU_XGTEXTURE_DESC__PAU_D3DRECT__PAK_Z
+                    (auStack_200,auStack_280,auStack_290,param_8);
+  if (cVar4 == '\0') {
+    __1AutoPerfMeasure_Identity__QAA_XZ(&local_2a0);
+    uVar2 = 0xffffffff80004005;
+  }
+  else {
+    _Compute_AdaptiveHSVColorFeatureWrapper__SAJPBU_XGTEXTURE_DESC__QBEPBU_D3DRECT__PAM1H_Z
+              (auStack_280,param_3,auStack_290,param_7 + 0x10,0,0);
+    __1AutoPerfMeasure_Identity__QAA_XZ(&local_2a0);
+    local_29c = Identity::g_pIdentityData + 0x8f594;
+    local_2a0 = GetTickCount();
+    uVar5 = ___ComputeLegColorSignature_VAdaptiveHSVColorFeatureWrapper___Identity__YA_NPBUDepthImagePoint_0_PBU_XGTEXTURE_DESC__PBEPBU_NUI_IMAGE_VIEW_AREA__1PBGPAU_D3DRECT__PAM_Z
+                      (local_160,auStack_280,param_3,param_2 + 0x1c,auStack_240,param_5,auStack_290,
+                       param_7 + 0x2cc);
+    uVar1 = (uint)param_7;
+    *(undefined1 *)(uVar1 + 0x588) = uVar5;
+    __1AutoPerfMeasure_Identity__QAA_XZ(&local_2a0);
+    uVar2 = 0;
+    puVar8 = (undefined4 *)(iVar3 + 0x40U & 0xfffffff0);
+    uVar10 = *puVar8;
+    uVar11 = puVar8[1];
+    uVar12 = puVar8[2];
+    uVar13 = puVar8[3];
+    *(float *)(uVar1 + 0x58c) = (float)dVar9;
+    puVar8 = (undefined4 *)(uVar1 & 0xfffffff0);
+    *puVar8 = uVar10;
+    puVar8[1] = uVar11;
+    puVar8[2] = uVar12;
+    puVar8[3] = uVar13;
+  }
+  __restgprlr_21(uVar2);
+  return;
 }
 

@@ -3,6 +3,42 @@
 ; 82BDDB48  si_arrays_init  (line unknown)
   82BDDB48  7D8802A6             mfspr r12,LR
   82BDDB4C  48122EF1             bl 0x82d00a3c
+  82BDDB50  DBC1FFD0             stfd f30,-0x30(r1)
+  82BDDB54  DBE1FFD8             stfd f31,-0x28(r1)
+  82BDDB58  9421FF70             stwu r1,-0x90(r1)
+  82BDDB5C  3D6084F1             lis r11,-0x7b0f
+  82BDDB60  3D4084F1             lis r10,-0x7b0f
+  82BDDB64  3BABE840             subi r29,r11,0x17c0
+  82BDDB68  39600001             li r11,0x1
+  82BDDB6C  7FBFEB78             or r31,r29,r29
+  82BDDB70  3BC00000             li r30,0x0
+  82BDDB74  916AED40             stw r11,-0x12c0(r10)
+  82BDDB78  3D608221             lis r11,-0x7ddf
+  82BDDB7C  3D408203             lis r10,-0x7dfd
+  82BDDB80  CBCBD4D8             lfd f30,-0x2b28(r11)
+  82BDDB84  CBEA9318             lfd f31,-0x6ce8(r10)
+LAB_82bddb88:
+  82BDDB88  7FCB07B4             extsw r11,r30
+  82BDDB8C  F9610050             std r11,0x50(r1)
+  82BDDB90  C8010050             lfd f0,0x50(r1)
+  82BDDB94  FC00069C             fcfid f0,f0
+  82BDDB98  FC00F82A             fadd f0,f0,f31
+  82BDDB9C  FC0007B2             fmul f0,f0,f30
+  82BDDBA0  FC200018             frsp f1,f0
+  82BDDBA4  4812400D             bl 0x82d01bb0
+  82BDDBA8  FC000818             frsp f0,f1
+  82BDDBAC  D01F0000             stfs f0,0x0(r31)
+  82BDDBB0  3BFF0004             addi r31,r31,0x4
+  82BDDBB4  397D0500             addi r11,r29,0x500
+  82BDDBB8  3BDE0001             addi r30,r30,0x1
+  82BDDBBC  7F1F5800             cmpw cr6,r31,r11
+  82BDDBC0  4198FFC8             blt cr6,0x82bddb88
+  82BDDBC4  480038C5             bl 0x82be1488
+  82BDDBC8  48002EB9             bl 0x82be0a80
+  82BDDBCC  38210090             addi r1,r1,0x90
+  82BDDBD0  CBC1FFD0             lfd f30,-0x30(r1)
+  82BDDBD4  CBE1FFD8             lfd f31,-0x28(r1)
+  82BDDBD8  48122EB4             b 0x82d00a8c
 
 ; 82BDDBE0  si_encode_init  (line unknown)
   82BDDBE0  3D6084F1             lis r11,-0x7b0f

@@ -3,6 +3,29 @@
 ; 82C13FC0  ?bdAlignedOffsetMalloc@@YAPAXIII@Z  (line unknown)
   82C13FC0  7D8802A6             mfspr r12,LR
   82C13FC4  480ECA79             bl 0x82d00a3c
+  82C13FC8  9421FF90             stwu r1,-0x70(r1)
+  82C13FCC  3BA4FFFF             subi r29,r4,0x1
+  82C13FD0  7CBE2B78             or r30,r5,r5
+  82C13FD4  7FAB2039             and. r11,r29,r4
+  82C13FD8  4182000C             beq 0x82c13fe4
+LAB_82c13fdc:
+  82C13FDC  38600000             li r3,0x0
+  82C13FE0  48000030             b 0x82c14010
+LAB_82c13fe4:
+  82C13FE4  7D64F214             add r11,r4,r30
+  82C13FE8  3BEB0004             addi r31,r11,0x4
+  82C13FEC  7C7F1A14             add r3,r31,r3
+  82C13FF0  480F0C31             bl 0x82d04c20
+  82C13FF4  28030000             cmplwi r3,0x0
+  82C13FF8  4182FFE4             beq 0x82c13fdc
+  82C13FFC  7D63FA14             add r11,r3,r31
+  82C14000  7D6BE878             andc r11,r11,r29
+  82C14004  7D7E5850             subf r11,r30,r11
+  82C14008  906BFFFC             stw r3,-0x4(r11)
+  82C1400C  7D635B78             or r3,r11,r11
+LAB_82c14010:
+  82C14010  38210070             addi r1,r1,0x70
+  82C14014  480ECA78             b 0x82d00a8c
 
 ; 82C14018  ?bdAlignedOffsetFree@@YAXPAX@Z  (line unknown)
   82C14018  8063FFFC             lwz r3,-0x4(r3)
@@ -11,3 +34,25 @@
 ; 82C14020  ?bdAlignedOffsetRealloc@@YAPAXPAXIIII@Z  (line unknown)
   82C14020  7D8802A6             mfspr r12,LR
   82C14024  480ECA15             bl 0x82d00a38
+  82C14028  9421FF80             stwu r1,-0x80(r1)
+  82C1402C  7CBF2B78             or r31,r5,r5
+  82C14030  7C7D1B78             or r29,r3,r3
+  82C14034  7C9E2378             or r30,r4,r4
+  82C14038  7CE53B78             or r5,r7,r7
+  82C1403C  7CC43378             or r4,r6,r6
+  82C14040  7FE3FB78             or r3,r31,r31
+  82C14044  4BFFFF7D             bl 0x82c13fc0
+  82C14048  7C7C1B78             or r28,r3,r3
+  82C1404C  7F1FF040             cmplw cr6,r31,r30
+  82C14050  7FE5FB78             or r5,r31,r31
+  82C14054  41980008             blt cr6,0x82c1405c
+  82C14058  7FC5F378             or r5,r30,r30
+LAB_82c1405c:
+  82C1405C  7FA4EB78             or r4,r29,r29
+  82C14060  7F83E378             or r3,r28,r28
+  82C14064  480ECD6D             bl 0x82d00dd0
+  82C14068  807DFFFC             lwz r3,-0x4(r29)
+  82C1406C  480F0C7D             bl 0x82d04ce8
+  82C14070  7F83E378             or r3,r28,r28
+  82C14074  38210080             addi r1,r1,0x80
+  82C14078  480ECA10             b 0x82d00a88

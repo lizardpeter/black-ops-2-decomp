@@ -131,15 +131,13 @@ ulonglong __ObdSequenceNumber__QBA_NABV0__Z(uint *param_1,uint *param_2)
 }
 
 
-// 82D2DCA8  operator<  (line unknown)
+// 82D2DCA8  ??MbdSequenceNumber@@QBA_NABV0@@Z  (line unknown)
 
-/* public: bool __cdecl bdSequenceNumber::operator<(class bdSequenceNumber const &)const  */
-
-bool __thiscall bdSequenceNumber::operator<(bdSequenceNumber *this,bdSequenceNumber *param_1)
+ulonglong __MbdSequenceNumber__QBA_NABV0__Z(uint *param_1,uint *param_2)
 
 {
-  return (bool)((char)((~(ulonglong)(*(uint *)param_1 ^ *(uint *)this) & 0xffffffff) >> 0x1f) +
-                (*(uint *)param_1 <= *(uint *)this) & 1);
+  return ((~(ulonglong)(*param_2 ^ *param_1) & 0xffffffff) >> 0x1f) +
+         (ulonglong)(*param_2 <= *param_1) & 1;
 }
 
 
@@ -152,14 +150,12 @@ uint __NbdSequenceNumber__QBA_NABV0__Z(uint *param_1,uint *param_2)
 }
 
 
-// 82D2DCE8  operator==  (line unknown)
+// 82D2DCE8  ??8bdSequenceNumber@@QBA_NABV0@@Z  (line unknown)
 
-/* public: bool __cdecl bdSequenceNumber::operator==(class bdSequenceNumber const &)const  */
-
-bool __thiscall bdSequenceNumber::operator==(bdSequenceNumber *this,bdSequenceNumber *param_1)
+bool __8bdSequenceNumber__QBA_NABV0__Z(int *param_1,int *param_2)
 
 {
-  return *(int *)param_1 == *(int *)this;
+  return *param_2 == *param_1;
 }
 
 

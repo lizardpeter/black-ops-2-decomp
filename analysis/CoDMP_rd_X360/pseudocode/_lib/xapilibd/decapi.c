@@ -15,11 +15,33 @@ void _LZX_DecodeNewGroup_XCOMPRESS__YAXPAUt_decoder_context_1__Z(int param_1)
 
 // 83068848  ?LZX_Decode@XCOMPRESS@@YAHPAUt_decoder_context@1@JPAEJ1JPAJ@Z  (line unknown)
 
-void _LZX_Decode_XCOMPRESS__YAHPAUt_decoder_context_1_JPAEJ1JPAJ_Z(void)
+void _LZX_Decode_XCOMPRESS__YAHPAUt_decoder_context_1_JPAEJ1JPAJ_Z
+               (undefined8 param_1,undefined8 param_2,int param_3,int param_4,undefined8 param_5,
+               undefined8 param_6,int *param_7)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_26();
+  int iVar2;
+  ulonglong uVar1;
+  int iVar3;
+  
+  iVar2 = __savegprlr_26();
+  *(int *)(iVar2 + 0x2b0c) = (int)param_5;
+  *(int *)(iVar2 + 0x2b04) = param_3;
+  *(int *)(iVar2 + 0x2b08) = param_3 + param_4 + 4;
+  uVar1 = MmQueryAddressProtect(param_5);
+  *(char *)(iVar2 + 0x2fe4) = -(((uVar1 & 0x600) == 0) + -1);
+  _init_decoder_input_XCOMPRESS__YAXPAUt_decoder_context_1__Z(iVar2);
+  iVar3 = _decode_data_XCOMPRESS__YAJPAUt_decoder_context_1_J_Z(iVar2,param_2);
+  *(int *)(iVar2 + 0x2ec4) = *(int *)(iVar2 + 0x2ec4) + 1;
+  if (-1 < iVar3) {
+    *param_7 = iVar3;
+    *(int *)(iVar2 + 0x2b10) = *(int *)(iVar2 + 0x2b10) + iVar3;
+  }
+  else {
+    *param_7 = 0;
+  }
+  __restgprlr_26(-1 >= iVar3);
+  return;
 }
 
 

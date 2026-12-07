@@ -2,11 +2,54 @@
 
 // 825EA778  ?Com_FactionLookup@@YAPBDPBDH@Z  (line unknown)
 
-void _Com_FactionLookup__YAPBDPBDH_Z(void)
+void _Com_FactionLookup__YAPBDPBDH_Z(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined8 in_r0;
+  undefined8 uVar1;
+  char *pcVar2;
+  char cVar5;
+  int iVar3;
+  char *pcVar4;
+  char *pcVar6;
+  StringTable *local_30 [12];
+  
+  uVar1 = __savegprlr_29();
+  pcVar2 = (char *)_UI_GetMapTableName__YAPBDXZ();
+  StringTable_GetAsset(pcVar2,local_30);
+  if ((local_30[0] == (StringTable *)0x0) &&
+     (cVar5 = Assert_MyHandler(0xffffffff8209e10c,0x15,0,0xffffffff82052ffc,0xffffffff8225c6da),
+     cVar5 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  iVar3 = _Com_GametypeSettings_GetUInt__YAIW4GameTypeSettingsType___Z(4);
+  if (iVar3 < 3) {
+    pcVar2 = (char *)_StringTable_Lookup__YAPBDPBUStringTable__HPBDH_Z(local_30[0],0,uVar1,param_2);
+    if ((pcVar2 == (char *)0x0) || (*pcVar2 == '\0')) {
+      pcVar2 = (char *)_StringTable_Lookup__YAPBDPBUStringTable__HPBDH_Z
+                                 (local_30[0],0,0xffffffff82005b3c,param_2);
+    }
+  }
+  else {
+    if ((int)param_2 != 1) {
+      __restgprlr_29(0);
+      return;
+    }
+    pcVar2 = "multiteam";
+  }
+  pcVar4 = (char *)_StringTable_Lookup__YAPBDPBUStringTable__HPBDH_Z(local_30[0],0,uVar1,0x10);
+  pcVar6 = pcVar4;
+  if (pcVar4 != (char *)0x0) {
+    do {
+      cVar5 = *pcVar6;
+      pcVar6 = pcVar6 + 1;
+    } while (cVar5 != '\0');
+    if ((int)pcVar6 - (int)pcVar4 != 1) {
+      pcVar2 = (char *)_va__YAPADPBDZZ(0xffffffff820177dc,pcVar2);
+    }
+  }
+  __restgprlr_29(pcVar2);
+  return;
 }
 
 
@@ -69,26 +112,25 @@ _Com_FactionFastFileAxis__YA_NPBDPADH_Z(undefined8 param_1,undefined1 *param_2,u
 }
 
 
-// 825EA9A0  Com_FactionFastFileAllies  (line unknown)
+// 825EA9A0  ?Com_FactionFastFileAllies@@YA_NPBDPADH@Z  (line unknown)
 
-/* bool __cdecl Com_FactionFastFileAllies(char const *,char *,int) */
-
-bool Com_FactionFastFileAllies(char *param_1,char *param_2,int param_3)
+undefined8
+_Com_FactionFastFileAllies__YA_NPBDPADH_Z(undefined8 param_1,undefined1 *param_2,undefined8 param_3)
 
 {
   ulonglong uVar1;
-  int iVar2;
-  bool bVar3;
+  int iVar3;
+  undefined8 uVar2;
   
   uVar1 = _Com_FactionLookup__YAPBDPBDH_Z(param_1,1);
   if (((uVar1 & 0xffffffff) == 0) ||
-     (iVar2 = _Com_sprintf__YAHPADHPBDZZ(param_2,param_3,0xffffffff8209e140,uVar1), iVar2 < 1)) {
-    bVar3 = false;
-    *param_2 = '\0';
+     (iVar3 = _Com_sprintf__YAHPADHPBDZZ(param_2,param_3,0xffffffff8209e140,uVar1), iVar3 < 1)) {
+    uVar2 = 0;
+    *param_2 = 0;
   }
   else {
-    bVar3 = true;
+    uVar2 = 1;
   }
-  return bVar3;
+  return uVar2;
 }
 

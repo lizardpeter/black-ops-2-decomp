@@ -75,7 +75,7 @@ va	type	value
 82001674	TerminatedCString	aim_automelee_move_limit_angle
 82001698	TerminatedCString	The arccos of the angle which the player needs to be moving twords the target for the charge to happen
 82001700	TerminatedCString	aim_automelee_move_limit_range
-82001720	TerminatedCString	The range above which the player needs to be moving forward above the limit value for the charge to work
+82001720	string	The range above which the player needs to be moving forward above the limit value for the charge to work
 82001790	TerminatedCString	aim_automelee_move_limit
 820017B0	TerminatedCString	Speed at which player needs to be moving forward to activate the charge
 820017F8	TerminatedCString	aim_automelee_range
@@ -129,7 +129,7 @@ va	type	value
 82001FA8	TerminatedCString	aim_linkto_autorecenter_delay
 82001FC8	TerminatedCString	The auto recenter delay used when the player is linked
 82002004	TerminatedCString	The auto recenter rate used when the player is linked
-8200203C	TerminatedCString	aim_linkto_autorecenter_rate
+8200203C	string	aim_linkto_autorecenter_rate
 82002060	TerminatedCString	aim_turnrate_yaw_ads
 82002078	TerminatedCString	The horizontal turn rate for aim assist when aiming down the sight
 820020C0	TerminatedCString	The horizontal turn rate for aim assist when firing from the hip
@@ -196,7 +196,7 @@ va	type	value
 82002814	TerminatedCString	Target slowdown pitch scale = %f 
 82002838	TerminatedCString	(!isWeaponNone( aaGlob->ps.weapon ))
 82002860	TerminatedCString	(yawScale)
-8200286C	TerminatedCString	(pitchScale)
+8200286C	string	(pitchScale)
 82002880	TerminatedCString	(controllerIndex!=INVALID_CONTROLLER_PORT)
 820028AC	TerminatedCString	Target Yaw = %f, Current Yaw = %f 
 820028D0	TerminatedCString	Target Pit = %f, Current Pit = %f 
@@ -213,7 +213,7 @@ va	type	value
 82002974	TerminatedCString	c:\\t6\\code\\src\\universal\\../qcommon/bitarray.h
 820029A4	TerminatedCString	(aaGlob->autoAimActive)
 820029C0	TerminatedCString	(arcLength > 0.0f)
-820029DC	string	(aaGlob->autoMeleeState == AIM_MELEE_STATE_UPDATING)
+820029DC	TerminatedCString	(aaGlob->autoMeleeState == AIM_MELEE_STATE_UPDATING)
 82002A70	TerminatedCString	(!IS_NAN((tr->trDelta)[0]) && !IS_NAN((tr->trDelta)[1]) && !IS_NAN((tr->trDelta)[2]))
 82002AC8	TerminatedCString	(!IS_NAN((tr->trBase)[0]) && !IS_NAN((tr->trBase)[1]) && !IS_NAN((tr->trBase)[2]))
 82002B1C	TerminatedCString	((tr->trType < NUM_TRTYPES))
@@ -312,7 +312,7 @@ va	type	value
 82003ADC	TerminatedCString	((subState < def->states[state].size))
 82003B04	TerminatedCString	(subState) = %i
 82003B14	TerminatedCString	((state < def->size))
-82003B2C	TerminatedCString	(state) = %i
+82003B2C	string	(state) = %i
 82003B40	TerminatedCString	(bgs)
 82003B48	TerminatedCString	BG_AnimStateDef_GetCurrentAnimTime: XAnimHasTime() failed for the animIndex %d in aiType '%s', state '%s', subState #%d 
 82003BC4	TerminatedCString	((subStateIndex < def->states[stateIndex].size))
@@ -463,7 +463,6 @@ va	type	value
 82004684	TerminatedCString	worldModelAddOffsetYaw
 8200469C	TerminatedCString	worldModelAddOffsetRoll
 820046B4	TerminatedCString	hideTags
-820046C0	TerminatedCString	camo
 820046C8	TerminatedCString	disableBaseWeaponAttachment
 820046E4	TerminatedCString	disableBaseWeaponClip
 820046FC	TerminatedCString	overrideBaseWeaponAttachmentOffsets
@@ -695,7 +694,6 @@ va	type	value
 82005CCC	TerminatedCString	c:\\t6\\code\\src\\bgame\\bg_scriptmoveranim.cpp
 82005CF8	TerminatedCString	(*bgs->scriptmoveranim_tree_count<16)
 82005D20	TerminatedCString	Error -  different numbers of script mover animtrees registered on client and server. server <%u> client <%u>. 
-82005D90	TerminatedCString	none
 82005D98	TerminatedCString	Error - different numbers of script mover animtrees registered on client and server: 
 82005DF0	TerminatedCString	(flags & (1 << 0))
 82005E08	TerminatedCString	Unrecognized animtree '%s'. You may need to call ScriptModelsUseAnimTree()
@@ -765,7 +763,7 @@ va	type	value
 82006808	TerminatedCString	lowAmmoWarningColor2, but when no ammo to reload with.
 82006840	TerminatedCString	lowAmmoWarningNoReloadColor2
 82006860	TerminatedCString	Like lowAmmoWarningColor1, but when no ammo to reload with.
-8200689C	TerminatedCString	lowAmmoWarningNoReloadColor1
+8200689C	string	lowAmmoWarningNoReloadColor1
 820068C4	TerminatedCString	Color 2 of 2 to oscilate between
 820068E8	TerminatedCString	lowAmmoWarningColor2
 82006900	TerminatedCString	lowAmmoWarningColor1
@@ -824,8 +822,8 @@ va	type	value
 820070E0	TerminatedCString	(cent->linkInfo->linkEnt >= 0 && cent->linkInfo->linkEnt < ((1<<10) + 768))
 8200712C	TerminatedCString	
 82007140	TerminatedCString	XAnimCreateAnims
-82007154	TerminatedCString	multiplayer
-82007160	TerminatedCString	zombie_player
+82007154	string	multiplayer
+82007160	string	zombie_player
 82007184	TerminatedCString	c:\\t6\\code\\src\\cgame\\../universal/q_shared.h
 820071B4	TerminatedCString	((int) dest == src)
 820071E4	TerminatedCString	(val)
@@ -840,7 +838,7 @@ va	type	value
 82007294	TerminatedCString	(&in1 != &out)
 820072A4	TerminatedCString	c:\\t6\\code\\src\\client_mp\\../client/client.h
 820072D0	TerminatedCString	((localClientNum >= 0 && localClientNum < 4))
-82007300	TerminatedCString	(localClientNum) = %i
+82007300	string	(localClientNum) = %i
 82007320	TerminatedCString	(!IS_NAN((cgameGlob->cameraData.lastViewAngles)[0]) && !IS_NAN((cgameGlob->cameraData.lastViewAngles)[1]) && !IS_NAN((cgameGlob->cameraData.lastViewAngles)[2]))
 820073C8	TerminatedCString	(!IS_NAN((cgameGlob->cameraData.lastViewOrg)[0]) && !IS_NAN((cgameGlob->cameraData.lastViewOrg)[1]) && !IS_NAN((cgameGlob->cameraData.lastViewOrg)[2]))
 82007460	TerminatedCString	c:\\t6\\code\\src\\cgame\\cg_camera.cpp
@@ -867,7 +865,7 @@ va	type	value
 82007844	TerminatedCString	(unsigned)(scriptExtraCam->curCameraIndex) < (unsigned)(4)
 82007880	TerminatedCString	scriptExtraCam->curCameraIndex doesn't index MAX_NUM_SCRIPT_EXTRA_CAMS  %i not in [0, %i)
 820078DC	TerminatedCString	(CG_ScriptedExtraCamActive( localClientNum ))
-82007918	string	?fff(CG_ScrCamActive( localClientNum ))
+8200791C	TerminatedCString	(CG_ScrCamActive( localClientNum ))
 82007968	TerminatedCString	CalcRemoteEyesViewValues(): Couldn't find tag '%s' in dobj for ent #%i. 
 820079B8	TerminatedCString	CalcRemoteEyesViewValues(): Couldn't find const string for tagname '%s'. 
 82007A08	TerminatedCString	CalcRemoteEyesViewValues(): Couldn't get configString for remoteEyesTagname. 
@@ -1141,7 +1139,7 @@ va	type	value
 82009F68	TerminatedCString	tag_inhand
 82009F74	TerminatedCString	tag_weapon_right
 82009F88	TerminatedCString	tag_weapon_left
-82009FD4	string	? =qc:\\t6\\code\\src\\bgame\\../universal/com_math.h
+82009FD8	TerminatedCString	c:\\t6\\code\\src\\bgame\\../universal/com_math.h
 8200A008	TerminatedCString	(!IS_NAN(mat->transWeight))
 8200A028	TerminatedCString	(!IS_NAN((mat->quat)[0]) && !IS_NAN((mat->quat)[1]) && !IS_NAN((mat->quat)[2]) && !IS_NAN((mat->quat)[3]))
 8200A094	TerminatedCString	(clients[localClientNum].alwaysFalse == 0)
@@ -1242,7 +1240,6 @@ va	type	value
 8200A8C8	TerminatedCString	textureusage_%s.csv
 8200A8DC	TerminatedCString	CG_OutputPathNodeTextureUsage
 8200A8FC	TerminatedCString	ufo
-8200A900	TerminatedCString	god
 8200A904	TerminatedCString	setviewpos %.1f %.1f %.1f 
 8200A920	TerminatedCString	setviewpos %.1f %.1f %.1f %d 
 8200AA08	TerminatedCString	(numBones <= DOBJ_MAX_PARTS)
@@ -1600,7 +1597,7 @@ va	type	value
 8200CF58	TerminatedCString	c:\\t6\\code\\src\\cgame\\../gfx_d3d/r_material.h
 8200CFB0	TerminatedCString	((align & ((1 << 2) | (2 << 2) | (3 << 2))) == (1 << 2) || (align & ((1 << 2) | (2 << 2) | (3 << 2))) == (2 << 2) || (align & ((1 << 2) | (2 << 2) | (3 << 2))) == (3 << 2))
 8200D060	TerminatedCString	((align & ((1 << 0) | (2 << 0) | (3 << 0))) == (1 << 0) || (align & ((1 << 0) | (2 << 0) | (3 << 0))) == (2 << 0) || (align & ((1 << 0) | (2 << 0) | (3 << 0))) == (3 << 0))
-8200D110	TerminatedCString	c:\\t6\\code\\src\\cgame\\cg_drawtools.cpp
+8200D110	string	c:\\t6\\code\\src\\cgame\\cg_drawtools.cpp
 8200D140	TerminatedCString	%s_scrambled
 8200D188	TerminatedCString	c:\\t6\\code\\src\\bgame\\../bgame/bg_public.h
 8200D1B8	TerminatedCString	(numModelMasks < (sizeof( modelMasks ) / (sizeof( modelMasks[0] ) * (sizeof( modelMasks ) != 4 || sizeof( modelMasks[0] ) <= 4))))
@@ -1948,7 +1945,6 @@ va	type	value
 82010550	TerminatedCString	LOADING... %s 
 82010564	TerminatedCString	%s%s
 8201056C	TerminatedCString	CGAME_WAITINGFORSERVERLOAD
-82010588	TerminatedCString	.
 8201058C	TerminatedCString	..
 82010590	TerminatedCString	...
 820105B0	TerminatedCString	Laser Beam Alpha.
@@ -2027,7 +2023,7 @@ va	type	value
 82010F64	TerminatedCString	((min <= result && result <= max))
 82010F88	TerminatedCString	(result) = %i
 82010F98	TerminatedCString	(min <= max)
-82010FA8	TerminatedCString	(result) = %g
+82010FA8	string	(result) = %g
 82010FC0	TerminatedCString	(!IS_NAN((pTr->trDelta)[0]) && !IS_NAN((pTr->trDelta)[1]) && !IS_NAN((pTr->trDelta)[2]))
 8201101C	TerminatedCString	Could not find script '%s' 
 82011038	TerminatedCString	Exceeded max footstep events per frame - dropping footstep event. 
@@ -2159,7 +2155,7 @@ va	type	value
 82012564	TerminatedCString	cg_rangeFinderDefaultColor
 82012590	TerminatedCString	cg_killcamdebug
 820125A0	TerminatedCString	cg_microwaveTurretKillCamBackOffset
-820125C8	TerminatedCString	Move the killcam to the back of the microwave turret by this much.
+820125C8	string	Move the killcam to the back of the microwave turret by this much.
 82012610	TerminatedCString	cg_microwaveTurretKillCamHeightIncrease
 82012638	TerminatedCString	Killcam distance above the microwave turret.
 82012668	TerminatedCString	cg_microwaveTurretKillCamFov
@@ -2908,7 +2904,6 @@ va	type	value
 82018D18	TerminatedCString	ui_mp/hud_%s_splitscreen.txt
 82018D38	TerminatedCString	ui_mp/hud_zombies_splitscreen.txt
 82018D5C	TerminatedCString	vote string
-82018D68	TerminatedCString	main
 82018D70	TerminatedCString	clientscripts/mp/
 82018D84	TerminatedCString	CodeCallback_PrecacheGameType
 82018DA4	TerminatedCString	CodeCallback_StartGameType
@@ -3051,7 +3046,6 @@ va	type	value
 82019B64	TerminatedCString	((bgs_t*)bgs) = %p
 82019B78	TerminatedCString	(com_sv_running)
 82019B8C	TerminatedCString	Client/Server game mismatch: %s/%s
-82019BB0	TerminatedCString	cod
 82019BB4	TerminatedCString	killiconmelee
 82019BC4	TerminatedCString	killiconfalling
 82019BD4	TerminatedCString	killiconcrush
@@ -3657,7 +3651,7 @@ va	type	value
 8201DEE4	TerminatedCString	getvelocity
 8201DEF0	TerminatedCString	getspeed
 8201DEFC	TerminatedCString	istouching
-8201DF08	TerminatedCString	attach
+8201DF08	string	attach
 8201DF10	TerminatedCString	settargethighlight
 8201DF24	TerminatedCString	setscale
 8201DF30	TerminatedCString	setmodel
@@ -3698,7 +3692,7 @@ va	type	value
 8201E1C8	TerminatedCString	isplayingloopsound
 8201E1DC	TerminatedCString	earthquake
 8201E1E8	TerminatedCString	forcedelete
-8201E1F4	TerminatedCString	delete
+8201E1F4	string	delete
 8201E1FC	TerminatedCString	demoisdollycamera
 8201E210	TerminatedCString	demoiseditcamera
 8201E224	TerminatedCString	demoismoviecamera
@@ -3893,8 +3887,7 @@ va	type	value
 8201EE78	TerminatedCString	max
 8201EE7C	TerminatedCString	min
 8201EE80	TerminatedCString	istring
-8201EE88	TerminatedCString	float
-8201EE90	TerminatedCString	int
+8201EE88	string	float
 8201EE94	TerminatedCString	atan
 8201EE9C	TerminatedCString	acos
 8201EEA4	TerminatedCString	asin
@@ -3944,7 +3937,7 @@ va	type	value
 8201F138	TerminatedCString	debugbreak
 8201F144	TerminatedCString	assertmsg
 8201F150	TerminatedCString	assert
-8201F158	TerminatedCString	print3d
+8201F159	string	rint3d
 8201F160	TerminatedCString	print
 8201F168	TerminatedCString	enemylightfxtag
 8201F178	TerminatedCString	enemylightfxname
@@ -4070,8 +4063,8 @@ va	type	value
 820214E4	TerminatedCString	cannot cast %s to int
 820214FC	TerminatedCString	cannot cast %s to float
 82021514	TerminatedCString	cannot cast %s to istring
-82021530	TerminatedCString	script_origin
-82021540	TerminatedCString	script_model
+82021530	string	script_origin
+82021540	string	script_model
 82021550	TerminatedCString	IsAlive called on the wrong kind of entity
 8202157C	TerminatedCString	(pSelf)
 82021584	TerminatedCString	IsAlive param isn't an entity.
@@ -4139,18 +4132,16 @@ va	type	value
 82021F78	TerminatedCString	(!IS_NAN((hitp)[0]) && !IS_NAN((hitp)[1]) && !IS_NAN((hitp)[2]))
 82021FBC	TerminatedCString	CScr_TracePoint
 82021FCC	TerminatedCString	Valid openfile modes are 'write', 'read', and 'append' 
-82022004	TerminatedCString	append
-8202200C	TerminatedCString	write
+82022004	string	append
+8202200C	string	write
 82022014	TerminatedCString	CScr_OpenFile
 82022024	TerminatedCString	%s/%s
 8202202C	TerminatedCString	scriptdata
-82022038	TerminatedCString	read
 82022040	TerminatedCString	OpenFile failed.  %i files already open 
 8202206C	TerminatedCString	CloseFile failed, invalid file number %i 
 82022098	TerminatedCString	CloseFile failed, file number %i was not open 
 820220C8	TerminatedCString	(!((g_cs_file != 0) && (g_cs_file_buffer != 0)))
 820220FC	TerminatedCString	FPrintln failed, invalid file number %i 
-82022128	TerminatedCString	,
 8202212C	TerminatedCString	FPrintln failed, file number %i was not open for writing 
 82022168	TerminatedCString	freadln failed, file number %i was not open for reading 
 820221A4	TerminatedCString	freadln failed, invalid file number %i 
@@ -4288,10 +4279,10 @@ va	type	value
 82023B3C	TerminatedCString	node_pathnode
 82023B4C	TerminatedCString	script_label
 82023B5C	TerminatedCString	random
-82023B68	TerminatedCString	*** Sound random warning : script_origin needs to be replaced with a script_struct 
+82023B68	string	*** Sound random warning : script_origin needs to be replaced with a script_struct 
 82023BBC	TerminatedCString	looper
 82023BC8	TerminatedCString	*** Sound looper warning : script_origin needs to be replaced with a script_struct 
-82023C1C	TerminatedCString	script_brushmodel
+82023C1C	string	script_brushmodel
 82023C30	TerminatedCString	spawnflags
 82023C3C	TerminatedCString	pl#
 82023C40	TerminatedCString	light
@@ -4317,8 +4308,6 @@ va	type	value
 82024130	TerminatedCString	playLoopedFx called with repeat < 0.001 seconds
 82024160	TerminatedCString	playLoopedFx called with (0 0 0) forward direction
 82024194	TerminatedCString	playLoopedFx called with (0 0 0) up direction
-820241D0	TerminatedCString	axis
-820241D8	TerminatedCString	free
 820241E0	TerminatedCString	CScr_BulletTrace
 820241F4	TerminatedCString	(CG_FakeEntInUse( localClientNum, entref.entnum - (1<<10) ))
 82024234	TerminatedCString	(fcent)
@@ -4368,8 +4357,8 @@ va	type	value
 820245FC	TerminatedCString	setrenderinthirdpersonspectate
 8202461C	TerminatedCString	getowner
 82024628	TerminatedCString	getinkillcam
-82024638	TerminatedCString	gettagangles
-82024648	TerminatedCString	gettagorigin
+82024638	string	gettagangles
+82024648	string	gettagorigin
 82024658	TerminatedCString	physicsexplosioncylinder
 82024674	TerminatedCString	hasdlcavailable
 82024684	TerminatedCString	enabledarkness
@@ -4458,8 +4447,8 @@ va	type	value
 82024CF0	TerminatedCString	playerbeingspectated
 82024D08	TerminatedCString	isspectating
 82024D18	TerminatedCString	getgametypesetting
-82024D2C	TerminatedCString	isdemoplaying
-82024D3C	TerminatedCString	getgridfrompos
+82024D2C	string	isdemoplaying
+82024D3C	string	getgridfrompos
 82024D4C	TerminatedCString	target
 82024D54	TerminatedCString	health
 82025240	TerminatedCString	c:\\t6\\code\\src\\cgame_mp\\cg_scr_main_mp.cpp
@@ -4816,18 +4805,18 @@ va	type	value
 82028C00	TerminatedCString	width
 82028C08	TerminatedCString	force
 82028C10	TerminatedCString	(num_undertow_volumes < (32))
-82028C30	TerminatedCString	undertow_volume
+82028C30	string	undertow_volume
 82028C40	TerminatedCString	airlock
 82028C48	TerminatedCString	gravity
 82028C50	TerminatedCString	script_string
-82028C60	TerminatedCString	info_volume
-82028C6C	TerminatedCString	occlusion_override
+82028C60	string	info_volume
+82028C6C	string	occlusion_override
 82028C80	TerminatedCString	(modelString[0] == '*')
-82028C98	TerminatedCString	heli_height_lock
-82028CAC	TerminatedCString	trigger_once
-82028CBC	TerminatedCString	trigger_box
-82028CC8	TerminatedCString	trigger_radius
-82028CD8	TerminatedCString	trigger_multiple
+82028C98	string	heli_height_lock
+82028CAC	string	trigger_once
+82028CBC	string	trigger_box
+82028CC8	string	trigger_radius
+82028CD8	string	trigger_multiple
 82028CEC	TerminatedCString	clientside
 82028CF8	TerminatedCString	destructibledef
 82028D08	TerminatedCString	CG_CallSpawn: NULL classname 
@@ -5076,7 +5065,7 @@ va	type	value
 8202B0F0	TerminatedCString	knife_mp
 8202B0FC	TerminatedCString	camo_knife
 8202B108	TerminatedCString	emblem_clear
-8202B118	TerminatedCString	reticle
+8202B118	string	reticle
 8202B120	TerminatedCString	longbreath
 8202B12C	TerminatedCString	combo_down
 8202B138	TerminatedCString	holo
@@ -5496,10 +5485,10 @@ va	type	value
 8202ED18	TerminatedCString	mc/glass_clear_mp
 8202ED2C	TerminatedCString	mc/glass_clear_mp_model
 8202ED44	TerminatedCString	nt_2020_house_02_balcony
-8202ED60	TerminatedCString	mp_nuketown_2020
+8202ED60	string	mp_nuketown_2020
 8202ED78	TerminatedCString	(I_fabs( rgp.world->worldFogVolumePlanes[76].plane.w - 299.0f ) < 1.0f)
 8202EDC4	TerminatedCString	(rgp.world->worldFogVolumePlaneCount == 78)
-8202EDF0	TerminatedCString	mp_drone
+8202EDF0	string	mp_drone
 8202EDFC	TerminatedCString	mp/smodelLodFixups.csv
 8202EE14	TerminatedCString	(index != 1)
 8202EE24	TerminatedCString	MAX_GAMESTATE_CHARS exceeded
@@ -5606,8 +5595,6 @@ va	type	value
 8202FF0C	TerminatedCString	(iconWidth > 0)
 8202FF1C	TerminatedCString	(str)
 8202FF24	TerminatedCString	(strlen( colorCoded ) > 0)
-8202FF40	TerminatedCString	^2
-8202FF44	TerminatedCString	^7
 8202FF48	TerminatedCString	(matchTextLen)
 8202FF58	TerminatedCString	(matchToText)
 8202FF68	TerminatedCString	(query)
@@ -5682,7 +5669,6 @@ va	type	value
 82030C08	TerminatedCString	(victimName != 0)
 82030C1C	TerminatedCString	(attackerName != 0)
 82030C30	TerminatedCString	%i matches (too many to show here, press shift+tilde to open full console)
-82030C7C	TerminatedCString	0
 82030C80	TerminatedCString	%s.%s.%d: %s> 
 82030C90	TerminatedCString	(Sys_IsMainThread() || Sys_IsRenderThread())
 82030CD0	TerminatedCString	(Sys_IsServerThread())
@@ -5797,12 +5783,10 @@ va	type	value
 82031874	TerminatedCString	^BXENONButtonX^
 82031884	TerminatedCString	^BXENONButtonB^
 82031894	TerminatedCString	^BXENONButtonA^
-820318A4	TerminatedCString	_
 820318A8	TerminatedCString	-
 820318AC	TerminatedCString	(
 820318B0	TerminatedCString	'
 820318B4	TerminatedCString	"
-820318B8	TerminatedCString	&
 820318BC	TerminatedCString	togglescores
 820318CC	TerminatedCString	inventory
 820318D8	TerminatedCString	pause
@@ -6177,7 +6161,7 @@ va	type	value
 820330AC	TerminatedCString	(oldestPacket >= 0)
 820330C0	TerminatedCString	EXE_HOSTUNREACH
 820330D0	TerminatedCString	getchallenge
-820330E0	TerminatedCString	connect 
+820330E0	string	connect 
 820330EC	TerminatedCString	Sending xnaddr %s to host 
 82033108	TerminatedCString	xnaddr
 82033110	TerminatedCString	migrating
@@ -6459,7 +6443,7 @@ va	type	value
 82034CF0	TerminatedCString	PerLocalClient
 82034D10	TerminatedCString	EXE_ERR_CLIENT_CMD_BUFFER_OVERFLOW
 82034D34	TerminatedCString	EXE_ERR_CLIENT_CMD_OVERFLOW
-82034D50	TerminatedCString	demigod
+82034D50	string	demigod
 82034D58	TerminatedCString	XBOXLIVE_NOGUESTACCOUNTS
 82034D74	TerminatedCString	CL_Disconnect was called, calling Party_StopParty 
 82034DA8	TerminatedCString	c:\\t6\\code\\src\\client_mp\\cl_main_mp.cpp
@@ -6618,10 +6602,10 @@ va	type	value
 82035D40	TerminatedCString	(value1 != 0)
 82035D50	TerminatedCString	(stringTable)
 82035D60	TerminatedCString	c:\\t6\\code\\src\\client_mp\\cl_milestone.cpp
-82035D8C	TerminatedCString	gamemode
-82035D98	TerminatedCString	attachment
-82035DA4	TerminatedCString	group
-82035DAC	TerminatedCString	global
+82035D8C	string	gamemode
+82035D98	string	attachment
+82035DA4	string	group
+82035DAC	string	global
 82035DB4	TerminatedCString	(statsType != 0)
 82035DC8	TerminatedCString	X
 82035DCC	TerminatedCString	gametype %s not found for challenge %d
@@ -6653,7 +6637,6 @@ va	type	value
 820363A8	TerminatedCString	(challengeRow)
 820363B8	TerminatedCString	lifetime_
 820363C4	TerminatedCString	yes
-820363C8	TerminatedCString	true
 820363D0	TerminatedCString	items
 820363D8	TerminatedCString	(!( exceptionString[ 0 ] && inclusionString[ 0 ] ))
 82036410	TerminatedCString	(!I_stricmp( CL_GetChallengeRowData( ca, MILESTONE_COLUMN_STATNAME ), CL_GetChallengeRowData( cb, MILESTONE_COLUMN_STATNAME ) ))
@@ -6970,9 +6953,8 @@ va	type	value
 820393D8	TerminatedCString	ddl
 820393DC	TerminatedCString	ldrboards
 820393E8	TerminatedCString	fromscript
-820393F4	TerminatedCString	live
 820393FC	TerminatedCString	playerweap
-82039408	TerminatedCString	client
+82039408	string	client
 82039410	TerminatedCString	perf
 82039418	TerminatedCString	tl
 8203941C	TerminatedCString	fx
@@ -7167,7 +7149,7 @@ va	type	value
 8203A8C4	TerminatedCString	default_splitscreen.cfg
 8203A8DC	TerminatedCString	%s: Party %i SessionMode %s GameMode %s 
 8203A908	TerminatedCString	PartyClient_SwitchLobbiesIfNeeded
-8203A92C	TerminatedCString	private
+8203A92C	string	private
 8203A934	TerminatedCString	public
 8203A93C	TerminatedCString	popup_league_givenprobation
 8203A958	TerminatedCString	popup_public_givenprobation
@@ -8505,7 +8487,7 @@ va	type	value
 820477D8	TerminatedCString	((g_loadingZoneCount >= 1 && g_loadingZoneCount <= PROGRESSBAR_MAX_FF_COUNT))
 82047828	TerminatedCString	(g_loadingZoneCount) = %i
 82047844	TerminatedCString	c:\\t6\\code\\src\\database\\db_file_load.cpp
-82047870	TerminatedCString	.clump
+82047870	string	.clump
 82047878	TerminatedCString	((levelZoneCount >= 0 && levelZoneCount <= PROGRESSBAR_MAX_FF_COUNT))
 820478C0	TerminatedCString	(levelZoneCount) = %i
 820478D8	TerminatedCString	(unsigned)(g_loadProgressIndex) < (unsigned)((sizeof( g_totalSize ) / (sizeof( g_totalSize[0] ) * (sizeof( g_totalSize ) != 4 || sizeof( g_totalSize[0] ) <= 4))))
@@ -9375,7 +9357,7 @@ va	type	value
 8204FF94	TerminatedCString	BD_GMSG_CATEGORY_MEMBERSHIPS_LIMIT
 8204FFB8	TerminatedCString	BD_GMSG_INVALID_CATEGORY_ID
 8204FFD4	TerminatedCString	BD_CONNECTION_COUNTER_ERROR
-8204FFF0	TerminatedCString	BD_COMMERCE_INVALID_CURRENCY_TYPE
+8204FFF0	string	BD_COMMERCE_INVALID_CURRENCY_TYPE
 82050014	TerminatedCString	BD_COMMERCE_TRANSACTION_ALREADY_APPLIED
 8205003C	TerminatedCString	BD_COMMERCE_RECEIPT_USED
 82050058	TerminatedCString	BD_COMMERCE_INVALID_RECEIPT
@@ -12821,7 +12803,7 @@ va	type	value
 82071C20	TerminatedCString	(ent->s.eType == ET_MISSILE)
 82071C40	TerminatedCString	((destabilizationCurvatureMax < 1000000000.0f && destabilizationCurvatureMax >= 0.0f))
 82071C98	TerminatedCString	(destabilizationCurvatureMax) = %g
-82071CBC	string	Nnk(attrGlob
+82071CC0	TerminatedCString	attrGlob
 82071CCC	TerminatedCString	Ran out of attractor/repulsors.  Max allowed: %i
 82071D00	TerminatedCString	maxDist must be greater than zero
 82071D24	TerminatedCString	Invalid attractor or repulsor
@@ -13141,7 +13123,7 @@ va	type	value
 82074C60	TerminatedCString	getattachmodelname
 82074C74	TerminatedCString	getattachsize
 82074C84	TerminatedCString	detachall
-82074C90	TerminatedCString	detach
+82074C90	string	detach
 82074C98	TerminatedCString	reloadonwiiumote
 82074CAC	TerminatedCString	reloadonnunchuk
 82074CBC	TerminatedCString	allowcamerarotation
@@ -13264,7 +13246,6 @@ va	type	value
 82075478	TerminatedCString	linelist
 82075484	TerminatedCString	setprintchannel
 82075494	TerminatedCString	createprintchannel
-820754A8	TerminatedCString	rpc
 820754AC	TerminatedCString	throw
 82077258	TerminatedCString	c:\\t6\\code\\src\\game\\../clientscript/scr_variable.h
 8207728C	TerminatedCString	(IsValid( &gScrVarGlob[inst].objectVariableValue[parentId] ))
@@ -13748,8 +13729,8 @@ va	type	value
 8207A81C	TerminatedCString	setvisibletoplayer
 8207A830	TerminatedCString	getammocount
 8207A840	TerminatedCString	clearstowedweapon
-8207A854	TerminatedCString	getstowedweapon
-8207A864	TerminatedCString	setstowedweapon
+8207A854	string	getstowedweapon
+8207A864	string	setstowedweapon
 8207A874	TerminatedCString	getutc
 8207A87C	TerminatedCString	codesetworldclientfield
 8207A894	TerminatedCString	codesetplayerstateclientfield
@@ -14038,8 +14019,8 @@ va	type	value
 8207BEE0	TerminatedCString	spawnvehicle
 8207BEF0	TerminatedCString	spawntimedfx
 8207BF00	TerminatedCString	spawncollision
-8207BF10	TerminatedCString	findanimbyname
-8207BF20	TerminatedCString	getatrloaded
+8207BF10	string	findanimbyname
+8207BF20	string	getatrloaded
 8207BF54	TerminatedCString	g_scr_data
 8207BF60	TerminatedCString	scr_const
 8207BF6C	TerminatedCString	Could not find label '%s' in script '%s'
@@ -14310,7 +14291,7 @@ va	type	value
 8207EA5C	TerminatedCString	cg_drawSpectatorMessages
 8207EA78	TerminatedCString	round_end_killcam
 8207EA8C	TerminatedCString	final_killcam
-8207EA9C	TerminatedCString	pregame
+8207EA9C	string	pregame
 8207EAA4	TerminatedCString	hud_hardcore
 8207EAB4	TerminatedCString	enable_popups
 8207EAC4	TerminatedCString	ammocounterhide
@@ -14556,15 +14537,15 @@ va	type	value
 82081568	TerminatedCString	trigger_damage
 82081578	TerminatedCString	trigger_radius_use
 8208158C	TerminatedCString	trigger_box_use
-8208159C	TerminatedCString	info_notnull_big
-820815B0	TerminatedCString	info_notnull
+8208159C	string	info_notnull_big
+820815B0	string	info_notnull
 820815C0	TerminatedCString	script_vehicle
 820815D0	TerminatedCString	misc_turret
 820815DC	TerminatedCString	trigger_ik_playerclip_terrain
 820815FC	TerminatedCString	trigger_lookat
 8208160C	TerminatedCString	trigger_hurt
 8208161C	TerminatedCString	trigger_disk
-8208162C	TerminatedCString	trigger_use_touch
+8208162C	string	trigger_use_touch
 82081640	TerminatedCString	trigger_use
 8208164C	TerminatedCString	lerp_to_darker
 8208165C	TerminatedCString	lerp_to_lighter
@@ -14608,10 +14589,9 @@ va	type	value
 82081DC8	TerminatedCString	guid
 82081DD0	TerminatedCString	(iDestID < 64)
 82081DE0	TerminatedCString	(destructibleName)
-82081DF4	TerminatedCString	glass
-82081DFC	TerminatedCString	rope
-82081E04	TerminatedCString	info_vehicle_node_rotate
-82081E20	TerminatedCString	info_vehicle_node
+82081DF4	string	glass
+82081E04	string	info_vehicle_node_rotate
+82081E20	string	info_vehicle_node
 82081E34	TerminatedCString	node_
 82081E3C	TerminatedCString	dyn_
 82081E44	TerminatedCString	G_CallSpawn: NULL classname 
@@ -14629,7 +14609,7 @@ va	type	value
 82081FC4	TerminatedCString	(player->client->ps.clientNum < 18)
 82081FE8	TerminatedCString	c:\\t6\\code\\src\\game_mp\\g_spawnsystem_mp.cpp
 82082014	TerminatedCString	mpspawninfluencers
-82082028	TerminatedCString	spawninfluencerid %d presetid %d entitynum %d originx %f originy %f originz %f quatx %f quaty %f quatz %f quatw %f length %f teammask %d
+82082028	string	spawninfluencerid %d presetid %d entitynum %d originx %f originy %f originz %f quatx %f quaty %f quatz %f quatw %f length %f teammask %d
 820820B8	TerminatedCString	spawnpointid %d originx %f originy %f originz %f yaw %f baseweightfree %f baseweightaxis %f baseweightallies %f
 82082128	TerminatedCString	mpspawnpoints
 82082138	TerminatedCString	(clientNum >= 0 && clientNum < level.maxclients)
@@ -14820,7 +14800,6 @@ va	type	value
 82084454	TerminatedCString	(spCount > 0)
 82084464	TerminatedCString	Unknown spawn debug data type
 82084484	TerminatedCString	ForcedBadspawn
-82084494	TerminatedCString	(null)
 8208449C	TerminatedCString	team4
 820844A4	TerminatedCString	team3
 820844AC	TerminatedCString	allies
@@ -14944,7 +14923,7 @@ va	type	value
 820856C0	TerminatedCString	(occEntNum == ((1<<10)-1) || ( occEntNum >= 0 && occEntNum < (1<<10) ))
 82085708	TerminatedCString	WARNING: vehicle model '%s' is missing '%s' 
 82085738	TerminatedCString	WARNING: vehicle '%s' is missing a required tag! switching to default vehicle model and info. 
-82085798	string	?}w!((info->type == VEH_WHEELS_4) || (info->type == VEH_TANK))
+8208579C	TerminatedCString	((info->type == VEH_WHEELS_4) || (info->type == VEH_TANK))
 820857D8	TerminatedCString	(phys)
 820857E0	TerminatedCString	(collmap->geoms)
 820857F4	TerminatedCString	((collmap != 0))
@@ -17401,7 +17380,6 @@ va	type	value
 82098B48	TerminatedCString	Unsupported data order 
 82098B60	TerminatedCString	Unsupported elf class 
 82098B78	TerminatedCString	Not a valid ELF file. 
-82098B90	TerminatedCString	ELF
 82098B98	TerminatedCString	c:\\t6\\code\\src\\mipster\\mipster_core.cpp
 82098BC0	TerminatedCString	(poolSize >= (int)sizeof( MipsterState ))
 82098BEC	TerminatedCString	Initialized with %dbyte heap 
@@ -17519,7 +17497,7 @@ va	type	value
 82099360	TerminatedCString	Unimplemented syscall %u 
 820993F4	TerminatedCString	Potential overflow in png_zalloc()
 82099418	TerminatedCString	Ignoring invalid time value
-82099434	TerminatedCString	1.5.12
+82099435	string	.5.12
 8209943C	TerminatedCString	Invalid IHDR data
 82099450	TerminatedCString	Invalid filter method in IHDR
 82099470	TerminatedCString	Unknown filter method in IHDR
@@ -18192,8 +18170,6 @@ va	type	value
 8209FF5C	TerminatedCString	file error
 8209FF68	TerminatedCString	stream error
 8209FF78	TerminatedCString	data error
-8209FF84	TerminatedCString	
-820A01AC	TerminatedCString	
 820A01B0	TerminatedCString	
 820A01B4	TerminatedCString	LiveAllocator
 820A01C4	TerminatedCString	programmatic capture error: %s 
@@ -18452,8 +18428,8 @@ va	type	value
 820A1D58	TerminatedCString	Usage: writeconfig <filename> 
 820A1D78	TerminatedCString	Usage: writekeyconfig <filename> 
 820A1D9C	TerminatedCString	Usage: writedefaults <filename> 
-820A1DC0	TerminatedCString	main_text
-820A1DCC	TerminatedCString	main_lockout
+820A1DC0	string	main_text
+820A1DCC	string	main_lockout
 820A1DDC	TerminatedCString	gump_flushed
 820A1DEC	TerminatedCString	gump_loaded
 820A1DF8	TerminatedCString	send gump_flushed notify to script 
@@ -18852,9 +18828,9 @@ va	type	value
 820A4764	TerminatedCString	scr_debugger
 820A4774	TerminatedCString	scr_memorytree
 820A4784	TerminatedCString	xenon_remote
-820A4794	TerminatedCString	(agp memory)
-820A47A4	TerminatedCString	(hunk memory)
-820A47B4	TerminatedCString	internal
+820A4794	string	(agp memory)
+820A47A4	string	(hunk memory)
+820A47B4	string	internal
 820A47C0	TerminatedCString	(g_physicalMemInfoCount < 1500)
 820A47E0	TerminatedCString	  %-20s%-5.2f %-5.2f  
 820A47F8	TerminatedCString	 All Memory
@@ -18884,7 +18860,7 @@ va	type	value
 820A4978	TerminatedCString	%s, %s, %i, %i, %s, %s 
 820A4990	TerminatedCString	(mem_track->size[TRACK_LOCATION_MRAM] >= 0 || mem_track->size[TRACK_LOCATION_LRAM] >= 0)
 820A49EC	TerminatedCString	(len == len2)
-820A49FC	TerminatedCString	virtual alloc
+820A49FC	string	virtual alloc
 820A4A10	TerminatedCString	((len2 <= (sizeof( sorted_mem_track ) / (sizeof( sorted_mem_track[0] ) * (sizeof( sorted_mem_track ) != 4 || sizeof( sorted_mem_track[0] ) <= 4)))))
 820A4AA8	TerminatedCString	(len2) = %i
 820A4AB4	TerminatedCString	(!migrationGlob.buffer)
@@ -18974,7 +18950,7 @@ va	type	value
 820A55AC	TerminatedCString	entityStateFields[0].bits == MSG_FIELD_ETYPE
 820A55DC	TerminatedCString	(strcmp( entityStateFields[0].name, "eType" ) == 0)
 820A5610	TerminatedCString	strcmp( entityStateFields[0].name, "eType" ) == 0
-820A5644	TerminatedCString	eType
+820A5644	string	eType
 820A564C	TerminatedCString	(number < (1u << 10))
 820A5664	TerminatedCString	(sizeof( bitFieldsChanged ) * 8 >= (uint)totalFields)
 820A569C	TerminatedCString	to[inuse].type == HE_TYPE_FREE
@@ -21319,7 +21295,7 @@ va	type	value
 820BFF6C	TerminatedCString	  * %18u - Player state objectives (%i%%) 
 820BFF98	TerminatedCString	  * %18u - Player state ammo clips (%i%%) 
 820BFFC4	TerminatedCString	  * %18u - Player state ammo pools (%i%%) 
-820BFFF0	TerminatedCString	  * %18u - Player state weapons (%i%%) 
+820BFFF0	string	  * %18u - Player state weapons (%i%%) 
 820C0018	TerminatedCString	  * %18u - Player state stats (%i%%) 
 820C0040	TerminatedCString	  * %18u - Player state field deltas (%i%%) 
 820C0070	TerminatedCString	%18u - Player states (%i%%) 
@@ -21482,7 +21458,6 @@ va	type	value
 820C12C8	TerminatedCString	films
 820C12D0	TerminatedCString	friends
 820C12D8	TerminatedCString	otherplayer
-820C12E4	TerminatedCString	self
 820C12EC	TerminatedCString	user
 820C12F4	TerminatedCString	pooled
 820C12FC	TerminatedCString	film
@@ -22879,13 +22854,11 @@ va	type	value
 820CB804	TerminatedCString	Unknown line format in the public symbols section
 820CB838	TerminatedCString	Couldn't parse file name in the static symbols section
 820CB870	TerminatedCString	Unknown line format in the static symbols section
-820CB8A4	TerminatedCString	 Static symbols 
+820CB8A4	string	 Static symbols 
 820CB8B8	TerminatedCString	%x:%x %s %x
 820CB8C4	TerminatedCString	Publics by Value
 820CB8D8	TerminatedCString	%x:%x %xH %s %s
 820CB8E8	TerminatedCString	 Preferred load address is %x  
-820CB908	TerminatedCString	.exe
-820CB910	TerminatedCString	.dll
 820CB920	TerminatedCString	%s\\*.map
 820CB92C	TerminatedCString	D:
 820CB930	TerminatedCString	%s:    
@@ -22904,6 +22877,7 @@ va	type	value
 820CBB2C	TerminatedCString	Plat:              %s 
 820CBB44	TerminatedCString	Message:           %s 
 820CBB5C	TerminatedCString	Assert Expression: %s 
+820CBB90	string	BBOX000B
 820CBF10	TerminatedCString	c:\\t6\\code\\src\\universal\\blackbox.cpp
 820CBF38	TerminatedCString	(s_throttledTypeCount < 128)
 820CBF58	TerminatedCString	connections
@@ -22950,7 +22924,6 @@ va	type	value
 820CC460	TerminatedCString	Blackbox format string '%s' does not contain the proper sequence of key and value pairs: %s 
 820CC4C0	TerminatedCString	:   ,
 820CC4C8	TerminatedCString	(dmap != 0)
-820CC4D4	TerminatedCString	NULL
 820CC4F0	TerminatedCString	CCS: Cleared 
 820CC500	TerminatedCString	EXE_CONFIGSTRINGMISMATCH
 820CC520	TerminatedCString	Our config string checksum %i doesn't match the server's checksum %i 
@@ -23579,7 +23552,7 @@ va	type	value
 820CFF90	TerminatedCString	IsItemLockedForAll() = %i 
 820CFFAC	TerminatedCString	IsClanTagFeatureLocked() = %i 
 820CFFCC	TerminatedCString	GetClanTagFeatureCost() = %i 
-820CFFEC	TerminatedCString	GetClanTagFeatureName() = %s 
+820CFFEC	string	GetClanTagFeatureName() = %s 
 820D000C	TerminatedCString	IsClanTagFeaturePurchased() = %i 
 820D0030	TerminatedCString	GetClanTagFeaturePlevel() = %i 
 820D0050	TerminatedCString	IsItemDualWieldLocked() = %i 
@@ -23920,7 +23893,7 @@ va	type	value
 820D2F18	TerminatedCString	mp/statsmilestones4.csv
 820D2F30	TerminatedCString	mp/statsmilestones3.csv
 820D2F48	TerminatedCString	mp/statsmilestones2.csv
-820D2F60	TerminatedCString	mp/statsmilestones1.csv
+820D2F60	string	mp/statsmilestones1.csv
 820D2F78	TerminatedCString	mp/statstable.csv
 820D2FA0	TerminatedCString	Com_HashLowerString - %s contains an uppercase character
 820D2FDC	TerminatedCString	(!I_isupper( letter ))
@@ -24306,7 +24279,7 @@ va	type	value
 820D7500	TerminatedCString	player_AimBlend_Head
 820D7518	TerminatedCString	3rd person player view aim blend - head
 820D7540	TerminatedCString	player_AimBlend_Back_Up
-820D7558	TerminatedCString	3rd person player view aim blend - upper back
+820D7558	string	3rd person player view aim blend - upper back
 820D758C	TerminatedCString	3rd person player view aim blend - mid back
 820D75B8	TerminatedCString	player_AimBlend_Back_Mid
 820D75D4	TerminatedCString	3rd person player view aim blend - lower back
@@ -25681,7 +25654,6 @@ va	type	value
 820E3BA4	TerminatedCString	ProfForceCamera
 820E3BB4	TerminatedCString	%s %.1f %.1f %.1f %.1f %.1f
 820E3BD0	TerminatedCString	wrong map: %s
-820E3BE0	TerminatedCString	OK
 820E3BE4	TerminatedCString	getviewpos
 820E3BF0	string	(stack_top < PROFC_MAX_STACK_SIZE)
 820E3C14	TerminatedCString	(cpu < MAX_PROCESSORS)
@@ -25772,8 +25744,6 @@ va	type	value
 820E441C	TerminatedCString	&=
 820E4420	TerminatedCString	/=
 820E4424	TerminatedCString	*=
-820E4428	TerminatedCString	-=
-820E442C	TerminatedCString	+=
 820E4430	TerminatedCString	g_parse
 820E4438	TerminatedCString	Com_BeginParseSession: session overflow trying to parse %s 
 820E4478	TerminatedCString	Already parsing: 
@@ -25885,7 +25855,6 @@ va	type	value
 820E58D0	TerminatedCString	noImpact
 820E58DC	TerminatedCString	slick
 820E58E4	TerminatedCString	areaLight
-820E58F0	TerminatedCString	caulk
 820E58F8	TerminatedCString	lightPortal
 820E5904	TerminatedCString	physicsGeom
 820E5910	TerminatedCString	onlyCastShadow
@@ -25941,9 +25910,8 @@ va	type	value
 820E5E94	TerminatedCString	c:\\t6\\code\\src\\WebM\\url_load.cpp
 820E5EB8	TerminatedCString	Url_Load
 820E5EC8	TerminatedCString	UrlLoad: Download bandwidth measured to %g MBit/Sec using url '%s' 
-820E5F34	TerminatedCString	A_VORBIS
-820E5F40	TerminatedCString	V_VP8
-820E5F48	TerminatedCString	A_PCM/INT/BIG
+820E5F34	string	A_VORBIS
+820E5F48	string	A_PCM/INT/BIG
 820E5F5C	TerminatedCString	c:\\t6\\code\\src\\WebM\\vp8dec_webm.cpp
 820E5F80	TerminatedCString	(channelCount == 2)
 820E5F94	TerminatedCString	(p)
@@ -26115,7 +26083,7 @@ va	type	value
 820E75C4	TerminatedCString	GET
 820E75D0	TerminatedCString	WebMEncode-twitch: failed to connect to stream put server, '%s' 
 820E7614	TerminatedCString	webm_enc
-820E7620	TerminatedCString	video_capture
+820E7620	string	video_capture
 820E7630	TerminatedCString	streaming
 820E763C	TerminatedCString	WebMEncode: Failed to authenticate. 
 820E7664	TerminatedCString	WebMEncode: Starting to live network stream. 
@@ -26248,7 +26216,7 @@ va	type	value
 820EA218	TerminatedCString	YouTube_category
 820EA22C	TerminatedCString	Games
 820EA234	TerminatedCString	YouTube_listing
-820EA244	TerminatedCString	unlisted
+820EA244	string	unlisted
 820EA250	TerminatedCString	youtube listing mode for the stream, unlisted, public or private
 820EA294	TerminatedCString	YouTube_stateChange
 820EA2A8	TerminatedCString	ready=live
@@ -26317,11 +26285,10 @@ va	type	value
 820EAA68	TerminatedCString	oauth_token=%s
 820EAA78	TerminatedCString	oauth_nonce=%s
 820EAA88	TerminatedCString	oauth_timestamp=%lld
-820EAAA0	TerminatedCString	oauth_version=1.0
-820EAAB4	TerminatedCString	oauth_signature_method=HMAC-SHA1
+820EAAA0	string	oauth_version=1.0
+820EAAB4	string	oauth_signature_method=HMAC-SHA1
 820EAAD8	TerminatedCString	Authorization: Bearer %s  
-820EAAF4	TerminatedCString	OAuth2
-820EAAFC	TerminatedCString	OAuth1
+820EAAF5	string	Auth2
 820EAB04	TerminatedCString	yt$identityVerified
 820EAB18	TerminatedCString	entry
 820EAB20	TerminatedCString	ConnectionFailed
@@ -26380,7 +26347,7 @@ va	type	value
 820EBE14	TerminatedCString	yt$statistics
 820EBE24	TerminatedCString	currentViewers
 820EBE34	TerminatedCString	%s?v=2&inline=true&alt=json
-820EBE50	TerminatedCString	http://gdata.youtube.com/schemas/2007#live.event
+820EBE50	string	http://gdata.youtube.com/schemas/2007#live.event
 820EBE84	TerminatedCString	rel
 820EBE88	TerminatedCString	href
 820EBE90	TerminatedCString	%s/feeds/api/videos/%s?v=2&alt=json
@@ -26787,7 +26754,7 @@ va	type	value
 820EFF80	TerminatedCString	(stick & 0x40000000)
 820EFF98	TerminatedCString	((rumble >= 0.0f) || (rumble <= 1.0f))
 820EFFC0	TerminatedCString	((unsigned)stickIndex < 4)
-820EFFE0	TerminatedCString	(( stickDir == GPAD_STICK_POS ) || ( stickDir == GPAD_STICK_NEG ))
+820EFFE0	string	(( stickDir == GPAD_STICK_POS ) || ( stickDir == GPAD_STICK_NEG ))
 820F0024	TerminatedCString	(( portIndex >= 0 ) && ( portIndex < 4 ))
 820F00E2	string	5566778899
 820F00FA	string	aAbBcCdDeEfFgGhHiIjJkKlLmMnNoOpPqQrRsStTuUvVwWxXyYzZ
@@ -27289,7 +27256,7 @@ va	type	value
 820F6D80	TerminatedCString	(query_flags != 0)
 820F6D94	TerminatedCString	(query_contents != 0)
 820F6DAC	TerminatedCString	(::aabb_is_valid(query_aabb_min,query_aabb_max))
-820F6DE4	TerminatedCString	c:\\t6\\code\\src\\physics\\phys_gjk_collision_detection.cpp
+820F6DE4	string	c:\\t6\\code\\src\\physics\\phys_gjk_collision_detection.cpp
 820F6E1C	TerminatedCString	(ent_info->get_ent())
 820F6E34	TerminatedCString	(ent_info->is_dent())
 820F6E4C	TerminatedCString	(gto.m_gi->m_ent_info->is_dent())
@@ -27313,7 +27280,7 @@ va	type	value
 820F7038	TerminatedCString	phys_transient_allocator out of memory.
 820F7060	TerminatedCString	(gjk_capsule->m_geom_radius > 0.0f)
 820F7084	TerminatedCString	(gi->m_query_visitor_count != query_visitor_count)
-820F70B8	TerminatedCString	(cur_set >= 0 && cur_set < 15)
+820F70B8	string	(cur_set >= 0 && cur_set < 15)
 820F70DC	TerminatedCString	(ent_info->is_gent())
 820F70F4	TerminatedCString	(ent_info->is_cent())
 820F710C	TerminatedCString	(ent_info->is_glass())
@@ -28673,7 +28640,7 @@ va	type	value
 82102854	TerminatedCString	<debug expression>
 82102868	TerminatedCString	!gScrVarPub[inst].error_message
 82102888	TerminatedCString	(!gScrVarPub[inst].error_message)
-821028AC	TerminatedCString	<locals>
+821028AC	string	<locals>
 821028B8	TerminatedCString	(g_debugExprHead)
 821028CC	TerminatedCString	g_debugExprHead
 821028DC	TerminatedCString	(!gScrCompilePub[inst].loadedscripts)
@@ -28749,7 +28716,7 @@ va	type	value
 821030C4	TerminatedCString	external
 821030D0	TerminatedCString	small anim tree
 821030E0	TerminatedCString	anim tree
-821030EC	TerminatedCString	vector
+821030EC	string	vector
 821030F4	TerminatedCString	thread
 821030FC	TerminatedCString	mt_type_names
 8210310C	TerminatedCString	gScrMemTreeServerHead
@@ -29083,7 +29050,7 @@ va	type	value
 82104BA4	TerminatedCString	script_owner
 82104BB4	TerminatedCString	scalebuoyancy
 82104BC4	TerminatedCString	savegamenocommit
-82104BD8	TerminatedCString	savegame
+82104BD8	string	savegame
 82104BE4	TerminatedCString	safetochangescript
 82104BF8	TerminatedCString	ropesetparam
 82104C08	TerminatedCString	ropesetflag
@@ -29557,8 +29524,7 @@ va	type	value
 82106C94	TerminatedCString	addaieventlistener
 82106CA8	TerminatedCString	activator
 82106CB4	TerminatedCString	activatecrosshair
-82106CC8	TerminatedCString	abs
-82106CCC	TerminatedCString	__name
+82106CCC	string	__name
 82106CF0	TerminatedCString	(No callstack - likely a gameside call directly into script) 
 82106D30	TerminatedCString	ERROR!  Unimplemented %s script function called! 
 82106D64	TerminatedCString	(exported[j].param_count==0)
@@ -37294,7 +37260,7 @@ va	type	value
 8215D660	TerminatedCString	(i+1 < 16)
 8215D66C	TerminatedCString	Player animation index %i out of 0 to %i range
 8215D69C	TerminatedCString	none,
-8215D6A4	TerminatedCString	MINUS
+8215D6A4	string	MINUS
 8215D6AC	TerminatedCString	BG_ParseConditionBits: unexpected end of condition
 8215D6E0	TerminatedCString	BG_ParseConditionBits: unexpected '%s'
 8215D708	TerminatedCString	AND
@@ -37574,7 +37540,7 @@ va	type	value
 8215FF78	TerminatedCString	BG_EmblemsClearBackgroundNew
 8215FF98	TerminatedCString	DDL: Error could not purchase emblem background %d 
 8215FFCC	TerminatedCString	BG_EmblemsPurchaseBackground
-8215FFEC	TerminatedCString	emblem background %d costs %d and you only have %d 
+8215FFEC	string	emblem background %d costs %d and you only have %d 
 82160020	TerminatedCString	emblem background %d is already purchased. 
 8216004C	TerminatedCString	emblem background %d is locked and cannot be purchased. 
 82160088	TerminatedCString	exec mp/default_emblems.cfg
@@ -38876,7 +38842,7 @@ va	type	value
 8216C434	TerminatedCString	bonuscard_perk_3_greed
 8216C44C	TerminatedCString	bonuscard_perk_2_greed
 8216C464	TerminatedCString	bonuscard_perk_1_greed
-8216C47C	TerminatedCString	bonuscard_secondary_gunfighter
+8216C47C	string	bonuscard_secondary_gunfighter
 8216C49C	TerminatedCString	bonuscard_primary_gunfighter
 8216C4BC	TerminatedCString	killstreak4
 8216C4C8	TerminatedCString	bonuscard3
@@ -40197,10 +40163,10 @@ va	type	value
 821750A8	TerminatedCString	type doesn't index ARRAY_COUNT( szWeapInventoryTypeNames )  %i not in [0, %i)
 821750F8	TerminatedCString	Player anim type array size exceeded
 82175120	TerminatedCString	BG_LoadPlayerAnimTypes
-82175138	TerminatedCString	revivee
-82175140	TerminatedCString	sniper
-82175148	TerminatedCString	briefcase
-82175154	TerminatedCString	rearclipsniper
+82175138	string	revivee
+82175140	string	sniper
+82175148	string	briefcase
+82175154	string	rearclipsniper
 82175164	TerminatedCString	mp/playeranimtypes.txt
 8217517C	TerminatedCString	BG_RegisterSurfaceTypeSounds
 8217519C	TerminatedCString	Exceeded MAX_SURFACE_TYPE_SOUND_LISTS (%d)
@@ -41136,7 +41102,7 @@ va	type	value
 8217A248	TerminatedCString	removeWeak
 8217A254	TerminatedCString	cleanCoroutine
 8217A264	TerminatedCString	finalizeUserdataGcMM
-8217A27C	TerminatedCString	finalizeUserdataNoMM
+8217A27C	string	finalizeUserdataNoMM
 8217A294	TerminatedCString	removeString
 8217A2A4	TerminatedCString	getn
 8217A2AC	TerminatedCString	maxn
@@ -41221,7 +41187,7 @@ va	type	value
 8217A5B8	TerminatedCString	getname
 8217A5C0	TerminatedCString	yield
 8217A5C8	TerminatedCString	wrap
-8217A5D0	TerminatedCString	running
+8217A5D0	string	running
 8217A5D8	TerminatedCString	resume
 8217A5E0	TerminatedCString	create
 8217A5E8	TerminatedCString	loadstring
@@ -41267,7 +41233,6 @@ va	type	value
 8217A7A0	TerminatedCString	return
 8217A7A8	TerminatedCString	repeat
 8217A7B0	TerminatedCString	or
-8217A7B4	TerminatedCString	nil
 8217A7B8	TerminatedCString	in
 8217A7BC	TerminatedCString	for
 8217A7C0	TerminatedCString	elseif
@@ -41296,7 +41261,7 @@ va	type	value
 8217B7EC	TerminatedCString	"]
 8217B7F0	TerminatedCString	(*stripped)
 8217B900	TerminatedCString	luaopen_
-8217B948	TerminatedCString	Lua Function
+8217B934	string	aAcCdDlLpPsSuUwWxXzZLua Function
 8217B958	TerminatedCString	Library Function
 8217B96C	TerminatedCString	C Function
 8217BBC0	TerminatedCString	GAME:\\%s
@@ -41328,7 +41293,7 @@ va	type	value
 8217BD70	TerminatedCString	__add
 8217BD78	TerminatedCString	__eq
 8217BD80	TerminatedCString	field
-8217BD88	TerminatedCString	method
+8217BD88	string	method
 8217BD90	TerminatedCString	upvalue
 8217BD98	TerminatedCString	(anonymous)
 8217BDA4	TerminatedCString	=[C]
@@ -41368,7 +41333,7 @@ va	type	value
 8217C3B8	TerminatedCString	HavokScriptVM:        %s 
 8217C3F4	TerminatedCString	@%s
 8217C3F8	TerminatedCString	%s/%s.hks
-8217C404	TerminatedCString	User allocator failed; disconnecting clients.
+8217C404	string	User allocator failed; disconnecting clients.
 8217C434	TerminatedCString	%u,%u,%s,%u,%s 
 8217C448	TerminatedCString	Function or expression requires too many registers (too complex).
 8217C48C	TerminatedCString	%0.8g
@@ -41708,7 +41673,6 @@ va	type	value
 8217EB4C	TerminatedCString	Error saving %s, it has a 'false' __persist value.
 8217EB80	TerminatedCString	__persist
 8217EB8C	TerminatedCString	0x%x,0x%x,0x%x,0x%x
-8217EBA0	TerminatedCString	    
 8217EBA8	TerminatedCString	Error parsing file
 8217EBBC	TerminatedCString	File was saved with version %d, but the runtime version is %d
 8217EC00	TerminatedCString	File header is not valid. Tag is %c%c%c%c when it should be "KORE"
@@ -44001,14 +43965,14 @@ va	type	value
 821E6AC8	TerminatedCString	 Breaking into the debugger.  The GPU is hung and can't be recovered without doing a cold boot.  We will now enable 'D3D__NullHardware' 
 821E6B58	TerminatedCString	+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ 
 821E6BA8	TerminatedCString	xboxkrnl.exe
-821E89D0	TerminatedCString	{EndCapture}
-821E89E0	TerminatedCString	{BeginCapture}
+821E89D0	string	{EndCapture}
+821E89E0	string	{BeginCapture}
 821E89F0	TerminatedCString	{EndCaptureFileCreation}
 821E8A0C	TerminatedCString	{BeginCaptureFileCreation}
-821E8A28	TerminatedCString	{LimitCaptureSize}
-821E8A3C	TerminatedCString	{Version}
+821E8A28	string	{LimitCaptureSize}
+821E8A3C	string	{Version}
 821E8A48	string	{Disconnect}
-821E8A58	TerminatedCString	{Connect}
+821E8A58	string	{Connect}
 821E8B20	TerminatedCString	PIX!{CaptureEnded}
 821E8B34	TerminatedCString	%d%s
 821E8B3C	TerminatedCString	xbmovie
@@ -44441,7 +44405,6 @@ va	type	value
 82211488	TerminatedCString	******************************************** 
 822114B8	TerminatedCString	%u Bytes leaked in %u allocation(s) 
 82212E38	string	Content-Length: 
-82212E4C	TerminatedCString	HTTP
 82212EC0	TerminatedCString	GET %s HTTP/1.1  Host: %s  X-TransactionID: %I64u    
 82212EF8	TerminatedCString	GET %s HTTP/1.1  Host: %s  Range: bytes=%I32u-  X-TransactionID: %I64u    
 82212F48	TerminatedCString	GET %s HTTP/1.1  Host: %s  Range: bytes=%I32u-%I32u  X-TransactionID: %I64u    
@@ -45787,7 +45750,7 @@ va	type	value
 8222332C	TerminatedCString	RB_StandardRenderCommands
 82223348	TerminatedCString	CMDBUF_LIT_SONAR
 8222335C	TerminatedCString	wait CMDBUF_LIT_SONAR
-82223374	TerminatedCString	sonar
+82223374	string	sonar
 8222337C	TerminatedCString	wait %s
 82223384	TerminatedCString	draw waypoints
 822233A8	TerminatedCString	((showOverlay == GFX_SM_OVERLAY_SUN || showOverlay == GFX_SM_OVERLAY_SPOT))
@@ -47296,7 +47259,7 @@ va	type	value
 82234E38	TerminatedCString	(imageList)
 82234E44	TerminatedCString	(usage)
 82234E4C	TerminatedCString	(category != IMG_CATEGORY_UNKNOWN)
-82234E70	TerminatedCString	$dof_scene_fp16
+82234E70	string	$dof_scene_fp16
 82234E80	TerminatedCString	(image->semantic == TS_2D)
 82234EA0	TerminatedCString	(desc.Depth == static_cast< uint >( image->depth ) || (image->mapType != MAPTYPE_3D))
 82234EF8	TerminatedCString	(desc.Height == static_cast< uint >( image->height ))
@@ -47396,8 +47359,8 @@ va	type	value
 82235D84	TerminatedCString	Wrote %s 
 82235D90	TerminatedCString	ScreenShot: Couldn't create a file 
 82235DB4	TerminatedCString	screenshots/%s.%s
-82235DC8	TerminatedCString	silent
-82235DD0	TerminatedCString	levelshot
+82235DC8	string	silent
+82235DD0	string	levelshot
 82235DDC	TerminatedCString	jpg
 82235DE0	TerminatedCString	tga
 82235EA4	TerminatedCString	(device)
@@ -48207,7 +48170,7 @@ va	type	value
 8223FE70	TerminatedCString	(dvar_integer >= R_LIGHT_OVERRIDE_INTENSITY_1 && dvar_integer <= R_LIGHT_OVERRIDE_INTENSITY_31)
 8223FED0	TerminatedCString	c:\\t6\\code\\src\\gfx_d3d\\r_state.cpp (%i) context.state->prim.device->GpuBeginVertexShaderConstantF4( 32, &constantData, 4 ) failed: %s 
 8223FF58	TerminatedCString	(unsigned)(reflectionProbeIndex) < (unsigned)(g_worldDraw->reflectionProbeCount)
-8223FFB0	TerminatedCString	reflectionProbeIndex doesn't index g_worldDraw->reflectionProbeCount  %i not in [0, %i)
+8223FFB0	string	reflectionProbeIndex doesn't index g_worldDraw->reflectionProbeCount  %i not in [0, %i)
 82240008	TerminatedCString	(g_worldDraw)
 82240018	TerminatedCString	(state->depthRangeType) != (depthRangeType)
 82240044	TerminatedCString	state->depthRangeType != depthRangeType  %i, %i
@@ -48962,7 +48925,7 @@ va	type	value
 82249270	unicode	R6009 - not enough space for environment 
 822492C8	unicode	R6008 - not enough space for arguments 
 82249318	unicode	R6002 - floating point support not loaded 
-822495CF	string	\\SunMonTueWedThuFriSat
+822495D1	string	unMonTueWedThuFriSat
 822495E8	string	JanFebMarAprMayJunJulAugSepOctNovDec
 82249610	TerminatedCString	_nextafter
 8224961C	TerminatedCString	_logb
@@ -49306,7 +49269,7 @@ va	type	value
 822528A4	TerminatedCString	rsa_encrypt_key %s
 822529D8	TerminatedCString	c:\\t6\\code\\libs\\libtomcrypt-1.17\\src\\misc\\crypt\\crypt_register_hash.c
 82252A20	TerminatedCString	hash != NULL
-82252A30	TerminatedCString	abcdbcdecdefdefgefghfghighijhijkijkljklmklmnlmnomnopnopq
+82252A30	string	abcdbcdecdefdefgefghfghighijhijkijkljklmklmnlmnomnopnopq
 82252A70	TerminatedCString	sha256
 8225AD08	TerminatedCString	c:\\t6\\code\\libs\\libtomcrypt-1.17\\src\\hashes\\sha2\\sha256.c
 8225AD44	TerminatedCString	md != NULL
@@ -49378,7 +49341,7 @@ va	type	value
 8225B5E4	TerminatedCString	c:\\t6\\code\\libs\\libtomcrypt-1.17\\src\\ciphers\\blowfish.c
 8225B668	TerminatedCString	c:\\t6\\code\\libs\\libtomcrypt-1.17\\src\\modes\\cbc\\cbc_encrypt.c
 8225B6A8	TerminatedCString	c:\\t6\\code\\libs\\libtomcrypt-1.17\\src\\modes\\cbc\\cbc_decrypt.c
-8225B6E8	TerminatedCString	ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/
+8225B6E8	string	ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/
 8225B730	TerminatedCString	c:\\t6\\code\\libs\\libtomcrypt-1.17\\src\\misc\\base64\\base64_encode.c
 8225B774	TerminatedCString	outlen != NULL
 8225B784	TerminatedCString	c:\\t6\\code\\libs\\libtomcrypt-1.17\\src\\mac\\hmac\\hmac_done.c
@@ -49441,7 +49404,7 @@ va	type	value
 8225C434	TerminatedCString	mask != NULL
 8225C448	TerminatedCString	c:\\t6\\code\\libs\\libtomcrypt-1.17\\src\\pk\\asn1\\der\\utctime\\der_length_utctime.c
 8225C498	TerminatedCString	utctime != NULL
-8225C4A8	TerminatedCString	0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz+/
+8225C4A8	string	0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz+/
 8225C4EC	TerminatedCString	yarrow
 8225C4F4	TerminatedCString	c:\\t6\\code\\libs\\libtomcrypt-1.17\\src\\prngs\\yarrow.c
 8225C528	TerminatedCString	prng != NULL
@@ -49458,8 +49421,6 @@ va	type	value
 8225C7E0	TerminatedCString	msg != NULL
 8225C7F0	TerminatedCString	c:\\t6\\code\\libs\\libtomcrypt-1.17\\src\\pk\\pkcs1\\pkcs_1_oaep_encode.c
 8225C834	TerminatedCString	0123456789
-826AA91F	string	pHeal
-828AB237	string	pHEXT
 82D76E50	string	MP_ORIGINAL_MAPS
 82D76EE0	string	MENU_DLC0_MAPS
 82D76F70	string	MENU_DLCZM0_MAPS

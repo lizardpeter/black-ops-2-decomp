@@ -3,412 +3,530 @@
 ; 83446CC0  ??__Eg_fltMin@@YAXXZ  (line unknown)
   83446CC0  3D60820E             lis r11,-0x7df2
   83446CC4  394BC540             subi r10,r11,0x3ac0
-  83446CC8  13E050C7             vcmpequd v31,v0,v10
+  83446CC8  13E050C7             lvx128 vr63,0,r10
   83446CCC  3D208485             lis r9,-0x7b7b
   83446CD0  39099F20             subi r8,r9,0x60e0
+  83446CD4  13E041C7             stvx128 vr63,0,r8
+  83446CD8  4E800020             blr
 
 ; 83446CE0  ??__Eg_negativeZero@@YAXXZ  (line unknown)
   83446CE0  3D60820E             lis r11,-0x7df2
   83446CE4  394BC660             subi r10,r11,0x39a0
-  83446CE8  13E050C7             vcmpequd v31,v0,v10
+  83446CE8  13E050C7             lvx128 vr63,0,r10
   83446CEC  3D208485             lis r9,-0x7b7b
   83446CF0  3909A140             subi r8,r9,0x5ec0
+  83446CF4  13E041C7             stvx128 vr63,0,r8
+  83446CF8  4E800020             blr
 
 ; 83446D00  ??__Eg_negativeOne@@YAXXZ  (line unknown)
   83446D00  3D60820E             lis r11,-0x7df2
   83446D04  394BC670             subi r10,r11,0x3990
-  83446D08  13E050C7             vcmpequd v31,v0,v10
+  83446D08  13E050C7             lvx128 vr63,0,r10
   83446D0C  3D208485             lis r9,-0x7b7b
   83446D10  3909A070             subi r8,r9,0x5f90
+  83446D14  13E041C7             stvx128 vr63,0,r8
+  83446D18  4E800020             blr
 
 ; 83446D20  ??__Eg_inc@@YAXXZ  (line unknown)
   83446D20  3D60820E             lis r11,-0x7df2
   83446D24  394BC680             subi r10,r11,0x3980
-  83446D28  13E050C7             vcmpequd v31,v0,v10
+  83446D28  13E050C7             lvx128 vr63,0,r10
   83446D2C  3D208485             lis r9,-0x7b7b
   83446D30  3909A0B0             subi r8,r9,0x5f50
+  83446D34  13E041C7             stvx128 vr63,0,r8
+  83446D38  4E800020             blr
 
 ; 83446D40  ??__Eg_NANW@@YAXXZ  (line unknown)
   83446D40  3D60820E             lis r11,-0x7df2
   83446D44  394BC690             subi r10,r11,0x3970
-  83446D48  13E050C7             vcmpequd v31,v0,v10
+  83446D48  13E050C7             lvx128 vr63,0,r10
   83446D4C  3D208485             lis r9,-0x7b7b
   83446D50  3909A000             subi r8,r9,0x6000
+  83446D54  13E041C7             stvx128 vr63,0,r8
+  83446D58  4E800020             blr
 
 ; 83446D60  ??__Eg_swizzleXYZW@@YAXXZ  (line unknown)
   83446D60  3D60820E             lis r11,-0x7df2
   83446D64  394BC6A0             subi r10,r11,0x3960
-  83446D68  13E050C7             vcmpequd v31,v0,v10
+  83446D68  13E050C7             lvx128 vr63,0,r10
   83446D6C  3D208485             lis r9,-0x7b7b
   83446D70  39099F10             subi r8,r9,0x60f0
+  83446D74  13E041C7             stvx128 vr63,0,r8
+  83446D78  4E800020             blr
 
 ; 83446D80  ??__Eg_swizzleYXZW@@YAXXZ  (line unknown)
   83446D80  3D60820E             lis r11,-0x7df2
   83446D84  394BC6B0             subi r10,r11,0x3950
-  83446D88  13E050C7             vcmpequd v31,v0,v10
+  83446D88  13E050C7             lvx128 vr63,0,r10
   83446D8C  3D208485             lis r9,-0x7b7b
   83446D90  39099F90             subi r8,r9,0x6070
+  83446D94  13E041C7             stvx128 vr63,0,r8
+  83446D98  4E800020             blr
 
 ; 83446DA0  ??__Eg_swizzleXZYW@@YAXXZ  (line unknown)
   83446DA0  3D60820E             lis r11,-0x7df2
   83446DA4  394BC6C0             subi r10,r11,0x3940
-  83446DA8  13E050C7             vcmpequd v31,v0,v10
+  83446DA8  13E050C7             lvx128 vr63,0,r10
   83446DAC  3D208485             lis r9,-0x7b7b
   83446DB0  3909A040             subi r8,r9,0x5fc0
+  83446DB4  13E041C7             stvx128 vr63,0,r8
+  83446DB8  4E800020             blr
 
 ; 83446DC0  ??__Eg_swizzleYXWZ@@YAXXZ  (line unknown)
   83446DC0  3D60820E             lis r11,-0x7df2
   83446DC4  394BC6D0             subi r10,r11,0x3930
-  83446DC8  13E050C7             vcmpequd v31,v0,v10
+  83446DC8  13E050C7             lvx128 vr63,0,r10
   83446DCC  3D208485             lis r9,-0x7b7b
   83446DD0  39099ED0             subi r8,r9,0x6130
+  83446DD4  13E041C7             stvx128 vr63,0,r8
+  83446DD8  4E800020             blr
 
 ; 83446DE0  ??__Eg_swizzleXAZC@@YAXXZ  (line unknown)
   83446DE0  3D60820E             lis r11,-0x7df2
   83446DE4  394BC6E0             subi r10,r11,0x3920
-  83446DE8  13E050C7             vcmpequd v31,v0,v10
+  83446DE8  13E050C7             lvx128 vr63,0,r10
   83446DEC  3D208485             lis r9,-0x7b7b
   83446DF0  3909A210             subi r8,r9,0x5df0
+  83446DF4  13E041C7             stvx128 vr63,0,r8
+  83446DF8  4E800020             blr
 
 ; 83446E00  ??__Eg_swizzleYBWD@@YAXXZ  (line unknown)
   83446E00  3D60820E             lis r11,-0x7df2
   83446E04  394BC6F0             subi r10,r11,0x3910
-  83446E08  13E050C7             vcmpequd v31,v0,v10
+  83446E08  13E050C7             lvx128 vr63,0,r10
   83446E0C  3D208485             lis r9,-0x7b7b
   83446E10  3909A030             subi r8,r9,0x5fd0
+  83446E14  13E041C7             stvx128 vr63,0,r8
+  83446E18  4E800020             blr
 
 ; 83446E20  ??__Eg_swizzleXYAB@@YAXXZ  (line unknown)
   83446E20  3D60820E             lis r11,-0x7df2
   83446E24  394BC700             subi r10,r11,0x3900
-  83446E28  13E050C7             vcmpequd v31,v0,v10
+  83446E28  13E050C7             lvx128 vr63,0,r10
   83446E2C  3D208485             lis r9,-0x7b7b
   83446E30  39099FB0             subi r8,r9,0x6050
+  83446E34  13E041C7             stvx128 vr63,0,r8
+  83446E38  4E800020             blr
 
 ; 83446E40  ??__Eg_swizzleZWCD@@YAXXZ  (line unknown)
   83446E40  3D60820E             lis r11,-0x7df2
   83446E44  394BC710             subi r10,r11,0x38f0
-  83446E48  13E050C7             vcmpequd v31,v0,v10
+  83446E48  13E050C7             lvx128 vr63,0,r10
   83446E4C  3D208485             lis r9,-0x7b7b
   83446E50  3909A050             subi r8,r9,0x5fb0
+  83446E54  13E041C7             stvx128 vr63,0,r8
+  83446E58  4E800020             blr
 
 ; 83446E60  ??__Eg_swizzleXYZA@@YAXXZ  (line unknown)
   83446E60  3D60820E             lis r11,-0x7df2
   83446E64  394BC720             subi r10,r11,0x38e0
-  83446E68  13E050C7             vcmpequd v31,v0,v10
+  83446E68  13E050C7             lvx128 vr63,0,r10
   83446E6C  3D208485             lis r9,-0x7b7b
   83446E70  3909A010             subi r8,r9,0x5ff0
+  83446E74  13E041C7             stvx128 vr63,0,r8
+  83446E78  4E800020             blr
 
 ; 83446E80  ??__Eg_swizzleXYZD@@YAXXZ  (line unknown)
   83446E80  3D60820E             lis r11,-0x7df2
   83446E84  394BC730             subi r10,r11,0x38d0
-  83446E88  13E050C7             vcmpequd v31,v0,v10
+  83446E88  13E050C7             lvx128 vr63,0,r10
   83446E8C  3D208485             lis r9,-0x7b7b
   83446E90  39099F80             subi r8,r9,0x6080
+  83446E94  13E041C7             stvx128 vr63,0,r8
+  83446E98  4E800020             blr
 
 ; 83446EA0  ??__Eg_swizzleAYZW@@YAXXZ  (line unknown)
   83446EA0  3D60820E             lis r11,-0x7df2
   83446EA4  394BC740             subi r10,r11,0x38c0
-  83446EA8  13E050C7             vcmpequd v31,v0,v10
+  83446EA8  13E050C7             lvx128 vr63,0,r10
   83446EAC  3D208485             lis r9,-0x7b7b
   83446EB0  39099EB0             subi r8,r9,0x6150
+  83446EB4  13E041C7             stvx128 vr63,0,r8
+  83446EB8  4E800020             blr
 
 ; 83446EC0  ??__Eg_swizzleYZXW@@YAXXZ  (line unknown)
   83446EC0  3D60820E             lis r11,-0x7df2
   83446EC4  394BC750             subi r10,r11,0x38b0
-  83446EC8  13E050C7             vcmpequd v31,v0,v10
+  83446EC8  13E050C7             lvx128 vr63,0,r10
   83446ECC  3D208485             lis r9,-0x7b7b
   83446ED0  3909A0E0             subi r8,r9,0x5f20
+  83446ED4  13E041C7             stvx128 vr63,0,r8
+  83446ED8  4E800020             blr
 
 ; 83446EE0  ??__Eg_swizzleZXYW@@YAXXZ  (line unknown)
   83446EE0  3D60820E             lis r11,-0x7df2
   83446EE4  394BC760             subi r10,r11,0x38a0
-  83446EE8  13E050C7             vcmpequd v31,v0,v10
+  83446EE8  13E050C7             lvx128 vr63,0,r10
   83446EEC  3D208485             lis r9,-0x7b7b
   83446EF0  39099FE0             subi r8,r9,0x6020
+  83446EF4  13E041C7             stvx128 vr63,0,r8
+  83446EF8  4E800020             blr
 
 ; 83446F00  ??__Eg_swizzleWABW@@YAXXZ  (line unknown)
   83446F00  3D60820E             lis r11,-0x7df2
   83446F04  394BC770             subi r10,r11,0x3890
-  83446F08  13E050C7             vcmpequd v31,v0,v10
+  83446F08  13E050C7             lvx128 vr63,0,r10
   83446F0C  3D208485             lis r9,-0x7b7b
   83446F10  3909A1A0             subi r8,r9,0x5e60
+  83446F14  13E041C7             stvx128 vr63,0,r8
+  83446F18  4E800020             blr
 
 ; 83446F20  ??__Eg_swizzleZWAW@@YAXXZ  (line unknown)
   83446F20  3D60820E             lis r11,-0x7df2
   83446F24  394BC780             subi r10,r11,0x3880
-  83446F28  13E050C7             vcmpequd v31,v0,v10
+  83446F28  13E050C7             lvx128 vr63,0,r10
   83446F2C  3D208485             lis r9,-0x7b7b
   83446F30  3909A1D0             subi r8,r9,0x5e30
+  83446F34  13E041C7             stvx128 vr63,0,r8
+  83446F38  4E800020             blr
 
 ; 83446F40  ??__Eg_swizzleYZWA@@YAXXZ  (line unknown)
   83446F40  3D60820E             lis r11,-0x7df2
   83446F44  394BC790             subi r10,r11,0x3870
-  83446F48  13E050C7             vcmpequd v31,v0,v10
+  83446F48  13E050C7             lvx128 vr63,0,r10
   83446F4C  3D208485             lis r9,-0x7b7b
   83446F50  39099EE0             subi r8,r9,0x6120
+  83446F54  13E041C7             stvx128 vr63,0,r8
+  83446F58  4E800020             blr
 
 ; 83446F60  ??__Eg_swizzleXXXX@@YAXXZ  (line unknown)
   83446F60  3D60820E             lis r11,-0x7df2
   83446F64  394BC7A0             subi r10,r11,0x3860
-  83446F68  13E050C7             vcmpequd v31,v0,v10
+  83446F68  13E050C7             lvx128 vr63,0,r10
   83446F6C  3D208485             lis r9,-0x7b7b
   83446F70  39099FD0             subi r8,r9,0x6030
+  83446F74  13E041C7             stvx128 vr63,0,r8
+  83446F78  4E800020             blr
 
 ; 83446F80  ??__Eg_swizzleYYYY@@YAXXZ  (line unknown)
   83446F80  3D60820E             lis r11,-0x7df2
   83446F84  394BC7B0             subi r10,r11,0x3850
-  83446F88  13E050C7             vcmpequd v31,v0,v10
+  83446F88  13E050C7             lvx128 vr63,0,r10
   83446F8C  3D208485             lis r9,-0x7b7b
   83446F90  39099F70             subi r8,r9,0x6090
+  83446F94  13E041C7             stvx128 vr63,0,r8
+  83446F98  4E800020             blr
 
 ; 83446FA0  ??__Eg_swizzleZZZZ@@YAXXZ  (line unknown)
   83446FA0  3D60820E             lis r11,-0x7df2
   83446FA4  394BC7C0             subi r10,r11,0x3840
-  83446FA8  13E050C7             vcmpequd v31,v0,v10
+  83446FA8  13E050C7             lvx128 vr63,0,r10
   83446FAC  3D208485             lis r9,-0x7b7b
   83446FB0  3909A0F0             subi r8,r9,0x5f10
+  83446FB4  13E041C7             stvx128 vr63,0,r8
+  83446FB8  4E800020             blr
 
 ; 83446FC0  ??__Eg_swizzleWWWW@@YAXXZ  (line unknown)
   83446FC0  3D60820E             lis r11,-0x7df2
   83446FC4  394BC7D0             subi r10,r11,0x3830
-  83446FC8  13E050C7             vcmpequd v31,v0,v10
+  83446FC8  13E050C7             lvx128 vr63,0,r10
   83446FCC  3D208485             lis r9,-0x7b7b
   83446FD0  39099F60             subi r8,r9,0x60a0
+  83446FD4  13E041C7             stvx128 vr63,0,r8
+  83446FD8  4E800020             blr
 
 ; 83446FE0  ??__Eg_swizzleXYZZ@@YAXXZ  (line unknown)
   83446FE0  3D60820E             lis r11,-0x7df2
   83446FE4  394BC7E0             subi r10,r11,0x3820
-  83446FE8  13E050C7             vcmpequd v31,v0,v10
+  83446FE8  13E050C7             lvx128 vr63,0,r10
   83446FEC  3D208485             lis r9,-0x7b7b
   83446FF0  39099EA0             subi r8,r9,0x6160
+  83446FF4  13E041C7             stvx128 vr63,0,r8
+  83446FF8  4E800020             blr
 
 ; 83447000  ??__Eg_selectX@@YAXXZ  (line unknown)
   83447000  3D60820E             lis r11,-0x7df2
   83447004  394BC7F0             subi r10,r11,0x3810
-  83447008  13E050C7             vcmpequd v31,v0,v10
+  83447008  13E050C7             lvx128 vr63,0,r10
   8344700C  3D208485             lis r9,-0x7b7b
   83447010  3909A020             subi r8,r9,0x5fe0
+  83447014  13E041C7             stvx128 vr63,0,r8
+  83447018  4E800020             blr
 
 ; 83447020  ??__Eg_selectY@@YAXXZ  (line unknown)
   83447020  3D60820E             lis r11,-0x7df2
   83447024  394BC800             subi r10,r11,0x3800
-  83447028  13E050C7             vcmpequd v31,v0,v10
+  83447028  13E050C7             lvx128 vr63,0,r10
   8344702C  3D208485             lis r9,-0x7b7b
   83447030  3909A150             subi r8,r9,0x5eb0
+  83447034  13E041C7             stvx128 vr63,0,r8
+  83447038  4E800020             blr
 
 ; 83447040  ??__Eg_selectZ@@YAXXZ  (line unknown)
   83447040  3D60820E             lis r11,-0x7df2
   83447044  394BC810             subi r10,r11,0x37f0
-  83447048  13E050C7             vcmpequd v31,v0,v10
+  83447048  13E050C7             lvx128 vr63,0,r10
   8344704C  3D208485             lis r9,-0x7b7b
   83447050  3909A110             subi r8,r9,0x5ef0
+  83447054  13E041C7             stvx128 vr63,0,r8
+  83447058  4E800020             blr
 
 ; 83447060  ??__Eg_selectW@@YAXXZ  (line unknown)
   83447060  3D60820E             lis r11,-0x7df2
   83447064  394BC820             subi r10,r11,0x37e0
-  83447068  13E050C7             vcmpequd v31,v0,v10
+  83447068  13E050C7             lvx128 vr63,0,r10
   8344706C  3D208485             lis r9,-0x7b7b
   83447070  3909A1F0             subi r8,r9,0x5e10
+  83447074  13E041C7             stvx128 vr63,0,r8
+  83447078  4E800020             blr
 
 ; 83447080  ??__Eg_keepYZW@@YAXXZ  (line unknown)
   83447080  3D60820E             lis r11,-0x7df2
   83447084  394BC830             subi r10,r11,0x37d0
-  83447088  13E050C7             vcmpequd v31,v0,v10
+  83447088  13E050C7             lvx128 vr63,0,r10
   8344708C  3D208485             lis r9,-0x7b7b
   83447090  3909A220             subi r8,r9,0x5de0
+  83447094  13E041C7             stvx128 vr63,0,r8
+  83447098  4E800020             blr
 
 ; 834470A0  ??__Eg_keepXZW@@YAXXZ  (line unknown)
   834470A0  3D60820E             lis r11,-0x7df2
   834470A4  394BC840             subi r10,r11,0x37c0
-  834470A8  13E050C7             vcmpequd v31,v0,v10
+  834470A8  13E050C7             lvx128 vr63,0,r10
   834470AC  3D208485             lis r9,-0x7b7b
   834470B0  39099FF0             subi r8,r9,0x6010
+  834470B4  13E041C7             stvx128 vr63,0,r8
+  834470B8  4E800020             blr
 
 ; 834470C0  ??__Eg_keepXYW@@YAXXZ  (line unknown)
   834470C0  3D60820E             lis r11,-0x7df2
   834470C4  394BC850             subi r10,r11,0x37b0
-  834470C8  13E050C7             vcmpequd v31,v0,v10
+  834470C8  13E050C7             lvx128 vr63,0,r10
   834470CC  3D208485             lis r9,-0x7b7b
   834470D0  3909A230             subi r8,r9,0x5dd0
+  834470D4  13E041C7             stvx128 vr63,0,r8
+  834470D8  4E800020             blr
 
 ; 834470E0  ??__Eg_keepXYZ@@YAXXZ  (line unknown)
   834470E0  3D60820E             lis r11,-0x7df2
   834470E4  394BC860             subi r10,r11,0x37a0
-  834470E8  13E050C7             vcmpequd v31,v0,v10
+  834470E8  13E050C7             lvx128 vr63,0,r10
   834470EC  3D208485             lis r9,-0x7b7b
   834470F0  3909A1B0             subi r8,r9,0x5e50
+  834470F4  13E041C7             stvx128 vr63,0,r8
+  834470F8  4E800020             blr
 
 ; 83447100  ??__Eg_keepXY@@YAXXZ  (line unknown)
   83447100  3D60820E             lis r11,-0x7df2
   83447104  394BC870             subi r10,r11,0x3790
-  83447108  13E050C7             vcmpequd v31,v0,v10
+  83447108  13E050C7             lvx128 vr63,0,r10
   8344710C  3D208485             lis r9,-0x7b7b
   83447110  3909A130             subi r8,r9,0x5ed0
+  83447114  13E041C7             stvx128 vr63,0,r8
+  83447118  4E800020             blr
 
 ; 83447120  ??__Eg_keepZW@@YAXXZ  (line unknown)
   83447120  3D60820E             lis r11,-0x7df2
   83447124  394BC880             subi r10,r11,0x3780
-  83447128  13E050C7             vcmpequd v31,v0,v10
+  83447128  13E050C7             lvx128 vr63,0,r10
   8344712C  3D208485             lis r9,-0x7b7b
   83447130  39099E90             subi r8,r9,0x6170
+  83447134  13E041C7             stvx128 vr63,0,r8
+  83447138  4E800020             blr
 
 ; 83447140  ??__Eg_keepXZ@@YAXXZ  (line unknown)
   83447140  3D60820E             lis r11,-0x7df2
   83447144  394BC890             subi r10,r11,0x3770
-  83447148  13E050C7             vcmpequd v31,v0,v10
+  83447148  13E050C7             lvx128 vr63,0,r10
   8344714C  3D208485             lis r9,-0x7b7b
   83447150  3909A1E0             subi r8,r9,0x5e20
+  83447154  13E041C7             stvx128 vr63,0,r8
+  83447158  4E800020             blr
 
 ; 83447160  ??__Eg_keepX@@YAXXZ  (line unknown)
   83447160  3D60820E             lis r11,-0x7df2
   83447164  394BC8A0             subi r10,r11,0x3760
-  83447168  13E050C7             vcmpequd v31,v0,v10
+  83447168  13E050C7             lvx128 vr63,0,r10
   8344716C  3D208485             lis r9,-0x7b7b
   83447170  3909A160             subi r8,r9,0x5ea0
+  83447174  13E041C7             stvx128 vr63,0,r8
+  83447178  4E800020             blr
 
 ; 83447180  ??__Eg_keepY@@YAXXZ  (line unknown)
   83447180  3D60820E             lis r11,-0x7df2
   83447184  394BC8B0             subi r10,r11,0x3750
-  83447188  13E050C7             vcmpequd v31,v0,v10
+  83447188  13E050C7             lvx128 vr63,0,r10
   8344718C  3D208485             lis r9,-0x7b7b
   83447190  3909A170             subi r8,r9,0x5e90
+  83447194  13E041C7             stvx128 vr63,0,r8
+  83447198  4E800020             blr
 
 ; 834471A0  ??__Eg_keepZ@@YAXXZ  (line unknown)
   834471A0  3D60820E             lis r11,-0x7df2
   834471A4  394BC8C0             subi r10,r11,0x3740
-  834471A8  13E050C7             vcmpequd v31,v0,v10
+  834471A8  13E050C7             lvx128 vr63,0,r10
   834471AC  3D208485             lis r9,-0x7b7b
   834471B0  3909A080             subi r8,r9,0x5f80
+  834471B4  13E041C7             stvx128 vr63,0,r8
+  834471B8  4E800020             blr
 
 ; 834471C0  ??__Eg_keepW@@YAXXZ  (line unknown)
   834471C0  3D60820E             lis r11,-0x7df2
   834471C4  394BC8D0             subi r10,r11,0x3730
-  834471C8  13E050C7             vcmpequd v31,v0,v10
+  834471C8  13E050C7             lvx128 vr63,0,r10
   834471CC  3D208485             lis r9,-0x7b7b
   834471D0  3909A200             subi r8,r9,0x5e00
+  834471D4  13E041C7             stvx128 vr63,0,r8
+  834471D8  4E800020             blr
 
 ; 834471E0  ??__Eg_packedMaskQuat@@YAXXZ  (line unknown)
   834471E0  3D60820E             lis r11,-0x7df2
   834471E4  394BC8E0             subi r10,r11,0x3720
-  834471E8  13E050C7             vcmpequd v31,v0,v10
+  834471E8  13E050C7             lvx128 vr63,0,r10
   834471EC  3D208485             lis r9,-0x7b7b
   834471F0  3909A0C0             subi r8,r9,0x5f40
+  834471F4  13E041C7             stvx128 vr63,0,r8
+  834471F8  4E800020             blr
 
 ; 83447200  ??__Eg_unpackSignBitQuat@@YAXXZ  (line unknown)
   83447200  3D60820E             lis r11,-0x7df2
   83447204  394BC8F0             subi r10,r11,0x3710
-  83447208  13E050C7             vcmpequd v31,v0,v10
+  83447208  13E050C7             lvx128 vr63,0,r10
   8344720C  3D208485             lis r9,-0x7b7b
   83447210  39099FA0             subi r8,r9,0x6060
+  83447214  13E041C7             stvx128 vr63,0,r8
+  83447218  4E800020             blr
 
 ; 83447220  ??__Eg_unpackAndQuat@@YAXXZ  (line unknown)
   83447220  3D60820E             lis r11,-0x7df2
   83447224  394BC920             subi r10,r11,0x36e0
-  83447228  13E050C7             vcmpequd v31,v0,v10
+  83447228  13E050C7             lvx128 vr63,0,r10
   8344722C  3D208485             lis r9,-0x7b7b
   83447230  39099F40             subi r8,r9,0x60c0
+  83447234  13E041C7             stvx128 vr63,0,r8
+  83447238  4E800020             blr
 
 ; 83447240  ??__Eg_packMantissa@@YAXXZ  (line unknown)
   83447240  3D60820E             lis r11,-0x7df2
   83447244  394BC930             subi r10,r11,0x36d0
-  83447248  13E050C7             vcmpequd v31,v0,v10
+  83447248  13E050C7             lvx128 vr63,0,r10
   8344724C  3D208485             lis r9,-0x7b7b
   83447250  39099EF0             subi r8,r9,0x6110
+  83447254  13E041C7             stvx128 vr63,0,r8
+  83447258  4E800020             blr
 
 ; 83447260  ??__Eg_packedMaskSimpleQuat@@YAXXZ  (line unknown)
   83447260  3D60820E             lis r11,-0x7df2
   83447264  394BC940             subi r10,r11,0x36c0
-  83447268  13E050C7             vcmpequd v31,v0,v10
+  83447268  13E050C7             lvx128 vr63,0,r10
   8344726C  3D208485             lis r9,-0x7b7b
   83447270  39099F30             subi r8,r9,0x60d0
+  83447274  13E041C7             stvx128 vr63,0,r8
+  83447278  4E800020             blr
 
 ; 83447280  ??__Eg_unpackSignBitSimpleQuat@@YAXXZ  (line unknown)
   83447280  3D60820E             lis r11,-0x7df2
   83447284  394BC950             subi r10,r11,0x36b0
-  83447288  13E050C7             vcmpequd v31,v0,v10
+  83447288  13E050C7             lvx128 vr63,0,r10
   8344728C  3D208485             lis r9,-0x7b7b
   83447290  3909A0A0             subi r8,r9,0x5f60
+  83447294  13E041C7             stvx128 vr63,0,r8
+  83447298  4E800020             blr
 
 ; 834472A0  ??__Eg_unpackAndSimpleQuat@@YAXXZ  (line unknown)
   834472A0  3D60820E             lis r11,-0x7df2
   834472A4  394BC980             subi r10,r11,0x3680
-  834472A8  13E050C7             vcmpequd v31,v0,v10
+  834472A8  13E050C7             lvx128 vr63,0,r10
   834472AC  3D208485             lis r9,-0x7b7b
   834472B0  3909A1C0             subi r8,r9,0x5e40
+  834472B4  13E041C7             stvx128 vr63,0,r8
+  834472B8  4E800020             blr
 
 ; 834472C0  ??__Eg_unpackQuatRotateMask@@YAXXZ  (line unknown)
   834472C0  3D60820E             lis r11,-0x7df2
   834472C4  394BC990             subi r10,r11,0x3670
-  834472C8  13E050C7             vcmpequd v31,v0,v10
+  834472C8  13E050C7             lvx128 vr63,0,r10
   834472CC  3D208485             lis r9,-0x7b7b
   834472D0  39099FC0             subi r8,r9,0x6040
+  834472D4  13E041C7             stvx128 vr63,0,r8
+  834472D8  4E800020             blr
 
 ; 834472E0  ??__Eg_unpackQuatSignBit@@YAXXZ  (line unknown)
   834472E0  3D60820E             lis r11,-0x7df2
   834472E4  394BC9A0             subi r10,r11,0x3660
-  834472E8  13E050C7             vcmpequd v31,v0,v10
+  834472E8  13E050C7             lvx128 vr63,0,r10
   834472EC  3D208485             lis r9,-0x7b7b
   834472F0  3909A0D0             subi r8,r9,0x5f30
+  834472F4  13E041C7             stvx128 vr63,0,r8
+  834472F8  4E800020             blr
 
 ; 83447300  ??__Eg_unpackSimpleQuatRotateMask@@YAXXZ  (line unknown)
   83447300  3D60820E             lis r11,-0x7df2
   83447304  394BC9B0             subi r10,r11,0x3650
-  83447308  13E050C7             vcmpequd v31,v0,v10
+  83447308  13E050C7             lvx128 vr63,0,r10
   8344730C  3D208485             lis r9,-0x7b7b
   83447310  3909A100             subi r8,r9,0x5f00
+  83447314  13E041C7             stvx128 vr63,0,r8
+  83447318  4E800020             blr
 
 ; 83447320  ??__Eg_unpackQuatRotatePerm@@YAXXZ  (line unknown)
   83447320  3D60820E             lis r11,-0x7df2
   83447324  394BC9C0             subi r10,r11,0x3640
-  83447328  13E050C7             vcmpequd v31,v0,v10
+  83447328  13E050C7             lvx128 vr63,0,r10
   8344732C  3D208485             lis r9,-0x7b7b
   83447330  3909A090             subi r8,r9,0x5f70
+  83447334  13E041C7             stvx128 vr63,0,r8
+  83447338  4E800020             blr
 
 ; 83447340  ??__Eg_unpackQuatRotateAdd@@YAXXZ  (line unknown)
   83447340  3D60820E             lis r11,-0x7df2
   83447344  394BC9D0             subi r10,r11,0x3630
-  83447348  13E050C7             vcmpequd v31,v0,v10
+  83447348  13E050C7             lvx128 vr63,0,r10
   8344734C  3D208485             lis r9,-0x7b7b
   83447350  39099F50             subi r8,r9,0x60b0
+  83447354  13E041C7             stvx128 vr63,0,r8
+  83447358  4E800020             blr
 
 ; 83447360  ??__Eg_unpackSimpleQuatRotatePerm@@YAXXZ  (line unknown)
   83447360  3D60820E             lis r11,-0x7df2
   83447364  394BC9E0             subi r10,r11,0x3620
-  83447368  13E050C7             vcmpequd v31,v0,v10
+  83447368  13E050C7             lvx128 vr63,0,r10
   8344736C  3D208485             lis r9,-0x7b7b
   83447370  39099EC0             subi r8,r9,0x6140
+  83447374  13E041C7             stvx128 vr63,0,r8
+  83447378  4E800020             blr
 
 ; 83447380  ??__Eg_unpackSimpleQuatRotateAdd@@YAXXZ  (line unknown)
   83447380  3D60820E             lis r11,-0x7df2
   83447384  394BC9F0             subi r10,r11,0x3610
-  83447388  13E050C7             vcmpequd v31,v0,v10
+  83447388  13E050C7             lvx128 vr63,0,r10
   8344738C  3D208485             lis r9,-0x7b7b
   83447390  39099F00             subi r8,r9,0x6100
+  83447394  13E041C7             stvx128 vr63,0,r8
+  83447398  4E800020             blr
 
 ; 834473A0  ??__Eg_unpackShiftQuat@@YAXXZ  (line unknown)
   834473A0  3D60820E             lis r11,-0x7df2
   834473A4  394BCA00             subi r10,r11,0x3600
-  834473A8  13E050C7             vcmpequd v31,v0,v10
+  834473A8  13E050C7             lvx128 vr63,0,r10
   834473AC  3D208485             lis r9,-0x7b7b
   834473B0  3909A190             subi r8,r9,0x5e70
+  834473B4  13E041C7             stvx128 vr63,0,r8
+  834473B8  4E800020             blr
 
 ; 834473C0  ??__Eg_unpackSignShiftQuat@@YAXXZ  (line unknown)
   834473C0  3D60820E             lis r11,-0x7df2
   834473C4  394BCA10             subi r10,r11,0x35f0
-  834473C8  13E050C7             vcmpequd v31,v0,v10
+  834473C8  13E050C7             lvx128 vr63,0,r10
   834473CC  3D208485             lis r9,-0x7b7b
   834473D0  3909A120             subi r8,r9,0x5ee0
+  834473D4  13E041C7             stvx128 vr63,0,r8
+  834473D8  4E800020             blr
 
 ; 834473E0  ??__Eg_unpackShiftSimpleQuat@@YAXXZ  (line unknown)
   834473E0  3D60820E             lis r11,-0x7df2
   834473E4  394BCA20             subi r10,r11,0x35e0
-  834473E8  13E050C7             vcmpequd v31,v0,v10
+  834473E8  13E050C7             lvx128 vr63,0,r10
   834473EC  3D208485             lis r9,-0x7b7b
   834473F0  3909A180             subi r8,r9,0x5e80
+  834473F4  13E041C7             stvx128 vr63,0,r8
+  834473F8  4E800020             blr
 
 ; 83447400  ??__ENATIVE_VERTEX_PERM@@YAXXZ  (line unknown)
   83447400  3D60820E             lis r11,-0x7df2
   83447404  394BCA70             subi r10,r11,0x3590
-  83447408  13E050C7             vcmpequd v31,v0,v10
+  83447408  13E050C7             lvx128 vr63,0,r10
   8344740C  3D208485             lis r9,-0x7b7b
   83447410  3909A060             subi r8,r9,0x5fa0
+  83447414  13E041C7             stvx128 vr63,0,r8
+  83447418  4E800020             blr

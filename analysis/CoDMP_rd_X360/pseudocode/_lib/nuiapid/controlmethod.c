@@ -55,39 +55,34 @@ _GetControlParameters_ControlMethod_TrueColor__QAAJAAM00_Z
 }
 
 
-// 82F8CAE0  UpdateControllerState  (line unknown)
+// 82F8CAE0  ?UpdateControllerState@ControlMethod@TrueColor@@QAAJM@Z  (line unknown)
 
-/* public: long __cdecl TrueColor::ControlMethod::UpdateControllerState(float) */
-
-long __thiscall TrueColor::ControlMethod::UpdateControllerState(ControlMethod *this,float param_1)
+undefined8 _UpdateControllerState_ControlMethod_TrueColor__QAAJM_Z(double param_1,int param_2)
 
 {
-  *(float *)(this + 4) = param_1;
+  *(float *)(param_2 + 4) = (float)param_1;
   return 0;
 }
 
 
-// 82F8CAF0  GetAlpha  (line unknown)
+// 82F8CAF0  ?GetAlpha@ControlMethod@TrueColor@@AAAJMMAAM@Z  (line unknown)
 
-/* private: long __cdecl TrueColor::ControlMethod::GetAlpha(float,float,float &) */
-
-long __thiscall
-TrueColor::ControlMethod::GetAlpha(ControlMethod *this,float param_1,float param_2,float *param_3)
+undefined8 _GetAlpha_ControlMethod_TrueColor__AAAJMMAAM_Z(double param_1,double param_2)
 
 {
-  long lVar1;
+  undefined8 uVar1;
   float *in_r6;
   double dVar2;
   
   if ((param_1 <= 0.0) || (param_2 <= 0.0)) {
-    lVar1 = -0x7ff8ffa9;
+    uVar1 = 0xffffffff80070057;
   }
   else {
-    dVar2 = exp(-(double)(param_1 / param_2));
+    dVar2 = exp(-(double)(float)(param_1 / param_2));
     *in_r6 = (float)dVar2;
-    lVar1 = 0;
+    uVar1 = 0;
   }
-  return lVar1;
+  return uVar1;
 }
 
 
@@ -108,63 +103,60 @@ TrueColor::ControlMethod::_scalar_deleting_destructor_(ControlMethod *this,uint 
 }
 
 
-// 82F8CBA0  Initialize  (line unknown)
+// 82F8CBA0  ?Initialize@ControlMethod@TrueColor@@QAAJMMM@Z  (line unknown)
 
-/* public: long __cdecl TrueColor::ControlMethod::Initialize(float,float,float) */
-
-long __thiscall
-TrueColor::ControlMethod::Initialize(ControlMethod *this,float param_1,float param_2,float param_3)
+undefined8
+_Initialize_ControlMethod_TrueColor__QAAJMMM_Z
+          (double param_1,double param_2,double param_3,int param_4)
 
 {
   if (((0.0 <= param_1) && (0.0 < param_2)) && (0.0 < param_3)) {
-    *(float *)(this + 4) = param_1;
-    *(float *)(this + 8) = param_2;
-    *(float *)(this + 0xc) = param_3;
+    *(float *)(param_4 + 4) = (float)param_1;
+    *(float *)(param_4 + 8) = (float)param_2;
+    *(float *)(param_4 + 0xc) = (float)param_3;
     return 0;
   }
-  return -0x7ff8ffa9;
+  return 0xffffffff80070057;
 }
 
 
-// 82F8CBE8  GetControllerOutput  (line unknown)
+// 82F8CBE8  ?GetControllerOutput@ControlMethod@TrueColor@@QAAJMMAAM@Z  (line unknown)
 
-/* public: long __cdecl TrueColor::ControlMethod::GetControllerOutput(float,float,float &) */
-
-long __thiscall
-TrueColor::ControlMethod::GetControllerOutput
-          (ControlMethod *this,float param_1,float param_2,float *param_3)
+undefined8
+_GetControllerOutput_ControlMethod_TrueColor__QAAJMMAAM_Z
+          (double param_1,double param_2,int param_3,undefined8 param_4,undefined8 param_5,
+          float *param_6)
 
 {
   float fVar1;
-  long lVar2;
-  float *in_r6;
-  double dVar3;
-  double dVar4;
-  float local_30;
+  undefined8 uVar2;
+  int iVar3;
+  float local_30 [6];
   
-  dVar4 = (double)param_2;
-  dVar3 = (double)param_1;
-  if (0.0 < dVar4) {
-    if ((*(float *)(this + 8) <= 0.0) || (*(float *)(this + 0xc) <= 0.0)) {
-      lVar2 = -0x7fff0001;
+  if (0.0 < param_2) {
+    if ((*(float *)(param_3 + 8) <= 0.0) || (*(float *)(param_3 + 0xc) <= 0.0)) {
+      uVar2 = 0xffffffff8000ffff;
     }
     else {
-      lVar2 = GetAlpha(this,param_2,*(float *)(this + 0xc),param_3);
-      if (lVar2 < 0) {
-        lVar2 = GetAlpha(this,(float)dVar4,*(float *)(this + 0xc),param_3);
+      iVar3 = _GetAlpha_ControlMethod_TrueColor__AAAJMMAAM_Z
+                        (param_2,param_3,param_4,param_5,local_30);
+      if (iVar3 < 0) {
+        uVar2 = _GetAlpha_ControlMethod_TrueColor__AAAJMMAAM_Z
+                          (param_2,(double)*(float *)(param_3 + 0xc),param_3,param_4,param_5,
+                           local_30);
       }
       else {
-        lVar2 = 0;
-        fVar1 = (float)((double)(1.0 - local_30) * dVar3 + (double)(*(float *)(this + 4) * local_30)
-                       );
-        *in_r6 = fVar1;
-        *(float *)(this + 0x10) = fVar1;
+        uVar2 = 0;
+        fVar1 = (float)((double)(1.0 - local_30[0]) * param_1 +
+                       (double)(*(float *)(param_3 + 4) * local_30[0]));
+        *param_6 = fVar1;
+        *(float *)(param_3 + 0x10) = fVar1;
       }
     }
   }
   else {
-    lVar2 = -0x7ff8ffa9;
+    uVar2 = 0xffffffff80070057;
   }
-  return lVar2;
+  return uVar2;
 }
 

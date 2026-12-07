@@ -99,6 +99,24 @@
   8283DECC  7D8803A6             mtspr LR,r12
   8283DED0  4E800020             blr
 
+; 8283DED8  FS_FileOpenReadText  (line unknown)
+  8283DED8  7D8802A6             mfspr r12,LR
+  8283DEDC  9181FFF8             stw r12,-0x8(r1)
+  8283DEE0  9421FFA0             stwu r1,-0x60(r1)
+  8283DEE4  90610074             stw r3,0x74(r1)
+  8283DEE8  38600000             li r3,0x0
+  8283DEEC  48003C8D             bl 0x82841b78
+  8283DEF0  80610074             lwz r3,0x74(r1)
+  8283DEF4  480003CD             bl 0x8283e2c0
+  8283DEF8  90610050             stw r3,0x50(r1)
+  8283DEFC  38600000             li r3,0x0
+  8283DF00  48003E11             bl 0x82841d10
+  8283DF04  80610050             lwz r3,0x50(r1)
+  8283DF08  38210060             addi r1,r1,0x60
+  8283DF0C  8181FFF8             lwz r12,-0x8(r1)
+  8283DF10  7D8803A6             mtspr LR,r12
+  8283DF14  4E800020             blr
+
 ; 8283DF18  FS_FileOpenWriteBinary  (line unknown)
   8283DF18  7D8802A6             mfspr r12,LR
   8283DF1C  9181FFF8             stw r12,-0x8(r1)
@@ -360,7 +378,7 @@ LAB_8283e2a8:
   8283E2B4  7D8803A6             mtspr LR,r12
   8283E2B8  4E800020             blr
 
-; 8283E2C0  FileWrapper_OpenReadText  (line unknown)
+; 8283E2C0  ?FileWrapper_OpenReadText@@YAPAXPBD@Z  (line unknown)
   8283E2C0  7D8802A6             mfspr r12,LR
   8283E2C4  9181FFF8             stw r12,-0x8(r1)
   8283E2C8  9421FFA0             stwu r1,-0x60(r1)

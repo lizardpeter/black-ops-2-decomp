@@ -2589,19 +2589,17 @@ bool _Session_SearchInProgress__YA_NXZ(void)
 }
 
 
-// 82C7D5C0  Session_DeletePresenceSessionInGraveYard  (line unknown)
+// 82C7D5C0  ?Session_DeletePresenceSessionInGraveYard@@YAXW4ControllerIndex_t@@@Z  (line unknown)
 // global tu9_deletePresenceSessionInGraveYardFix 8519969c HighGlobal dvar_t * (4)
 
-/* void __cdecl Session_DeletePresenceSessionInGraveYard(enum ControllerIndex_t) */
-
-void Session_DeletePresenceSessionInGraveYard(ControllerIndex_t param_1)
+void _Session_DeletePresenceSessionInGraveYard__YAXW4ControllerIndex_t___Z(undefined4 param_1)
 
 {
   char cVar1;
-  ControllerIndex_t CStack00000014;
+  undefined4 uStack00000014;
   int local_c;
   
-  CStack00000014 = param_1;
+  uStack00000014 = param_1;
   for (local_c = 0; local_c < 6; local_c = local_c + 1) {
     if (((*(char *)(&sessionGraveYardGlobal + local_c * 0x1c6) != '\0') &&
         (((cVar1 = _Dvar_GetBool__YA_NPBUdvar_t___Z(tu9_deletePresenceSessionInGraveYardFix),
@@ -2747,15 +2745,74 @@ _Session_IsSessionTaskInProgress__YA_NPAUSessionData__PBUTaskDefinition__PAPAUTa
 
 /* WARNING: Removing unreachable block (ram,0x82c7da00) */
 
-void _Session_SessionTasksInProgress__YA_NPAUSessionData___Z(undefined4 param_1)
+undefined1 _Session_SessionTasksInProgress__YA_NPAUSessionData___Z(SessionData *param_1)
 
 {
-  undefined4 uStack00000014;
+  char cVar1;
+  undefined1 uVar2;
+  SessionData *pSStack00000014;
   
-  uStack00000014 = param_1;
+  pSStack00000014 = param_1;
   PIXBeginNamedEvent_Copy_NoVarArgs(0xffffffffffffffff,0xffffffff82145de8);
-                    /* WARNING: Subroutine does not return */
   _PROFC_BeginEntry__YAXXZ();
+  cVar1 = _Session_IsSessionTaskInProgress__YA_NPAUSessionData__PBUTaskDefinition__PAPAUTaskRecord___Z
+                    (pSStack00000014,0xffffffff82146540,0);
+  if (cVar1 == '\0') {
+    cVar1 = _Session_IsSessionTaskInProgress__YA_NPAUSessionData__PBUTaskDefinition__PAPAUTaskRecord___Z
+                      (pSStack00000014,0xffffffff82146580,0);
+    if (cVar1 == '\0') {
+      if ((pSStack00000014 == &g_serverSession) &&
+         (cVar1 = _Session_IsSessionTaskInProgress__YA_NPBUTaskDefinition___Z(0xffffffff82146600),
+         cVar1 != '\0')) {
+        _PROFC_EndEntry__YAXXZ();
+        PIXEndNamedEvent();
+        uVar2 = 1;
+      }
+      else {
+        cVar1 = _Session_IsSessionTaskInProgress__YA_NPAUSessionData__PBUTaskDefinition__PAPAUTaskRecord___Z
+                          (pSStack00000014,0xffffffff82146560,0);
+        if (cVar1 == '\0') {
+          cVar1 = _Session_IsSessionTaskInProgress__YA_NPAUSessionData__PBUTaskDefinition__PAPAUTaskRecord___Z
+                            (pSStack00000014,0xffffffff8213a600,0);
+          if (cVar1 == '\0') {
+            if ((pSStack00000014 == &g_serverSession) &&
+               (cVar1 = _Session_IsSessionTaskInProgress__YA_NPBUTaskDefinition___Z
+                                  (0xffffffff821465a0), cVar1 != '\0')) {
+              _PROFC_EndEntry__YAXXZ();
+              PIXEndNamedEvent();
+              uVar2 = 1;
+            }
+            else {
+              _PROFC_EndEntry__YAXXZ();
+              PIXEndNamedEvent();
+              uVar2 = 0;
+            }
+          }
+          else {
+            _PROFC_EndEntry__YAXXZ();
+            PIXEndNamedEvent();
+            uVar2 = 1;
+          }
+        }
+        else {
+          _PROFC_EndEntry__YAXXZ();
+          PIXEndNamedEvent();
+          uVar2 = 1;
+        }
+      }
+    }
+    else {
+      _PROFC_EndEntry__YAXXZ();
+      PIXEndNamedEvent();
+      uVar2 = 1;
+    }
+  }
+  else {
+    _PROFC_EndEntry__YAXXZ();
+    PIXEndNamedEvent();
+    uVar2 = 1;
+  }
+  return uVar2;
 }
 
 
@@ -2843,15 +2900,57 @@ void _Session_EndOngoingSessionTasksForLeave__YAXPAUSessionData___K_Z
 
 /* WARNING: Removing unreachable block (ram,0x82c7de20) */
 
-void _Session_CancelIndividualSessionTasks__YAXPAUSessionData___Z(undefined4 param_1)
+void _Session_CancelIndividualSessionTasks__YAXPAUSessionData___Z(SessionData *param_1)
 
 {
-  undefined4 uStack00000014;
+  int iVar1;
+  char cVar2;
+  SessionData *pSStack00000014;
   
-  uStack00000014 = param_1;
+  pSStack00000014 = param_1;
   PIXBeginNamedEvent_Copy_NoVarArgs(0xffffffffffffffff,0xffffffff82145e50);
-                    /* WARNING: Subroutine does not return */
   _PROFC_BeginEntry__YAXXZ();
+  do {
+    iVar1 = _TaskManager2_TaskGetInProgressCallBackSkipCallbacks__YAPAUTaskRecord__PBUTaskDefinition___Z
+                      (0xffffffff82146560);
+    if ((iVar1 != 0) && (*(undefined1 **)(iVar1 + 0x54) != (undefined1 *)0x0)) {
+      **(undefined1 **)(iVar1 + 0x54) = 0;
+      _TaskManager2_SkipCallbacksForTaskAfterComplete__YAXPAUTaskRecord___Z(iVar1);
+    }
+  } while (iVar1 != 0);
+  do {
+    iVar1 = _TaskManager2_TaskGetInProgressCallBackSkipCallbacks__YAPAUTaskRecord__PBUTaskDefinition___Z
+                      (0xffffffff8213a600);
+    if ((iVar1 != 0) && (*(undefined1 **)(iVar1 + 0x54) != (undefined1 *)0x0)) {
+      **(undefined1 **)(iVar1 + 0x54) = 0;
+      _TaskManager2_SkipCallbacksForTaskAfterComplete__YAXPAUTaskRecord___Z(iVar1);
+    }
+  } while (iVar1 != 0);
+  if ((pSStack00000014 == &g_serverSession) &&
+     (cVar2 = _Session_IsSessionTaskInProgress__YA_NPBUTaskDefinition___Z(0xffffffff821465a0),
+     cVar2 != '\0')) {
+    _TaskManager2_SkipCallbacksForTasksAfterComplete__YAXPBUTaskDefinition___Z(0xffffffff821465a0);
+  }
+  do {
+    iVar1 = _TaskManager2_TaskGetInProgressCallBackSkipCallbacks__YAPAUTaskRecord__PBUTaskDefinition___Z
+                      (0xffffffff82146540);
+    if ((iVar1 != 0) && (*(int *)(iVar1 + 0x54) != 0)) {
+      *(undefined1 *)(*(int *)(iVar1 + 0x54) + 1) = 0;
+      _TaskManager2_SkipCallbacksForTaskAfterComplete__YAXPAUTaskRecord___Z(iVar1);
+    }
+  } while (iVar1 != 0);
+  cVar2 = _Session_IsSessionTaskInProgress__YA_NPBUTaskDefinition___Z(0xffffffff82146580);
+  if (cVar2 != '\0') {
+    _TaskManager2_SkipCallbacksForTasksAfterComplete__YAXPBUTaskDefinition___Z(0xffffffff82146580);
+  }
+  if ((pSStack00000014 == &g_serverSession) &&
+     (cVar2 = _Session_IsSessionTaskInProgress__YA_NPBUTaskDefinition___Z(0xffffffff82146600),
+     cVar2 != '\0')) {
+    _TaskManager2_SkipCallbacksForTasksAfterComplete__YAXPBUTaskDefinition___Z(0xffffffff82146600);
+  }
+  _PROFC_EndEntry__YAXXZ();
+  PIXEndNamedEvent();
+  return;
 }
 
 
@@ -2866,24 +2965,58 @@ void _Session_CancelSessionTasks__YAXPAUSessionData___Z(undefined4 param_1)
   
   uStack00000014 = param_1;
   PIXBeginNamedEvent_Copy_NoVarArgs(0xffffffffffffffff,0xffffffff82145e78);
-                    /* WARNING: Subroutine does not return */
   _PROFC_BeginEntry__YAXXZ();
+  _Session_CancelIndividualSessionTasks__YAXPAUSessionData___Z(uStack00000014);
+  _Live_Base_Pump__YAXXZ();
+  _PROFC_EndEntry__YAXXZ();
+  PIXEndNamedEvent();
+  return;
 }
 
 
 // 82C7E088  ?Session_WaitOnSessionTasks@@YAXPAUSessionData@@@Z  (line unknown)
+// global long_blocking_call 843a3b90 HighGlobal dvar_t * (4)
 
 /* WARNING: Removing unreachable block (ram,0x82c7e0a8) */
 
 void _Session_WaitOnSessionTasks__YAXPAUSessionData___Z(undefined4 param_1)
 
 {
+  bool bVar1;
+  int iVar2;
+  char cVar4;
+  int iVar3;
   undefined4 uStack00000014;
+  int local_14;
   
   uStack00000014 = param_1;
   PIXBeginNamedEvent_Copy_NoVarArgs(0xffffffffffffffff,0xffffffff82145e94);
-                    /* WARNING: Subroutine does not return */
   _PROFC_BeginEntry__YAXXZ();
+  bVar1 = false;
+  iVar2 = _Sys_Milliseconds__YAHXZ();
+  while (cVar4 = _Session_SessionTasksInProgress__YA_NPAUSessionData___Z(uStack00000014),
+        cVar4 != '\0') {
+    _Live_Base_Pump__YAXXZ();
+    for (local_14 = 0; local_14 < 4; local_14 = local_14 + 1) {
+      _TaskManager2_ProcessTasks__YAXW4ControllerIndex_t___Z(local_14);
+    }
+    iVar3 = _Sys_Milliseconds__YAHXZ();
+    if ((5000 < iVar3 - iVar2) && (!bVar1)) {
+      _R_EnableRemoteScreenUpdateInGame__YAX_N_Z(1);
+      _R_BeginRemoteScreenUpdate__YAXXZ();
+      bVar1 = true;
+      _Dvar_SetBool__YAXPBUdvar_t___N_Z(long_blocking_call,1);
+    }
+    _Sys_Sleep__YAXH_Z(1);
+  }
+  _Dvar_SetBool__YAXPBUdvar_t___N_Z(long_blocking_call,0);
+  if (bVar1) {
+    _R_EndRemoteScreenUpdate__YAXXZ();
+    _R_EnableRemoteScreenUpdateInGame__YAX_N_Z(0);
+  }
+  _PROFC_EndEntry__YAXXZ();
+  PIXEndNamedEvent();
+  return;
 }
 
 
@@ -3022,8 +3155,11 @@ void _Live_CheckOngoingSessionTasks__YAXXZ(void)
 
 {
   PIXBeginNamedEvent_Copy_NoVarArgs(0xffffffffffffffff,0xffffffff82145eb0);
-                    /* WARNING: Subroutine does not return */
   _PROFC_BeginEntry__YAXXZ();
+  _Session_ManageGraveYard__YAXXZ();
+  _PROFC_EndEntry__YAXXZ();
+  PIXEndNamedEvent();
+  return;
 }
 
 
@@ -3299,27 +3435,25 @@ void _BB_DWSessionSearchResult__YAXW4ControllerIndex_t__PAVMatchMakingInfo___Z
 }
 
 
-// 82C7EDC0  BB_QoSInfo  (line unknown)
+// 82C7EDC0  ?BB_QoSInfo@@YAXW4ControllerIndex_t@@PAUPartyInfo@@@Z  (line unknown)
 // global DAT_851996bc 851996bc HighGlobal undefined4 (4)
 
-/* void __cdecl BB_QoSInfo(enum ControllerIndex_t,struct PartyInfo *) */
-
-void BB_QoSInfo(ControllerIndex_t param_1,PartyInfo *param_2)
+void _BB_QoSInfo__YAXW4ControllerIndex_t__PAUPartyInfo___Z(undefined4 param_1,int param_2)
 
 {
   undefined4 uVar1;
-  ControllerIndex_t CStack00000014;
-  PartyInfo *pPStack0000001c;
+  undefined4 uStack00000014;
+  int iStack0000001c;
   undefined8 local_18;
   
-  CStack00000014 = param_1;
-  pPStack0000001c = param_2;
+  uStack00000014 = param_1;
+  iStack0000001c = param_2;
   XMemCpy(&local_18,param_2 + 4,8);
-  uVar1 = *(undefined4 *)(pPStack0000001c + 0x10);
-  _PartyInfo_GetFlag__YA_NPAUPartyInfo__H_Z(pPStack0000001c,4);
+  uVar1 = *(undefined4 *)(iStack0000001c + 0x10);
+  _PartyInfo_GetFlag__YA_NPAUPartyInfo__H_Z(iStack0000001c,4);
   _BB_Print__YAXW4ControllerIndex_t__PBD1ZZ
-            (CStack00000014,0xffffffff821463b8,0xffffffff821463c8,DAT_851996bc,local_18,uVar1,
-             *(undefined4 *)(pPStack0000001c + 0x54),*(undefined4 *)(pPStack0000001c + 0x58));
+            (uStack00000014,0xffffffff821463b8,0xffffffff821463c8,DAT_851996bc,local_18,uVar1,
+             *(undefined4 *)(iStack0000001c + 0x54),*(undefined4 *)(iStack0000001c + 0x58));
   return;
 }
 

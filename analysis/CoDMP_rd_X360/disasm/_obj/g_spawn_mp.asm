@@ -4316,7 +4316,7 @@ LAB_82718470:
   8271847C  7D8803A6             mtspr LR,r12
   82718480  4E800020             blr
 
-; 82718488  G_LoadStructs  (line unknown)
+; 82718488  ?G_LoadStructs@@YAXXZ  (line unknown)
   82718488  7D8802A6             mfspr r12,LR
   8271848C  9181FFF8             stw r12,-0x8(r1)
   82718490  9421FF80             stwu r1,-0x80(r1)

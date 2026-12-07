@@ -3,3 +3,47 @@
 ; 822B9238  cbc_setiv  (line unknown)
   822B9238  7D8802A6             mfspr r12,LR
   822B923C  48A477F9             bl 0x82d00a34
+  822B9240  9421FF80             stwu r1,-0x80(r1)
+  822B9244  3D608226             lis r11,-0x7dda
+  822B9248  3D408226             lis r10,-0x7dda
+  822B924C  7C7F1B78             or r31,r3,r3
+  822B9250  7C9B2378             or r27,r4,r4
+  822B9254  7CBC2B78             or r28,r5,r5
+  822B9258  2B030000             cmplwi cr6,r3,0x0
+  822B925C  3BCBB894             subi r30,r11,0x476c
+  822B9260  3BAAC7A4             subi r29,r10,0x385c
+  822B9264  409A0024             bne cr6,0x822b9288
+  822B9268  48A4A611             bl 0x82d03878
+  822B926C  3D608226             lis r11,-0x7dda
+  822B9270  7FC4F378             or r4,r30,r30
+  822B9274  38ABB358             subi r5,r11,0x4ca8
+  822B9278  7FA7EB78             or r7,r29,r29
+  822B927C  38630040             addi r3,r3,0x40
+  822B9280  38C0001E             li r6,0x1e
+  822B9284  48A4B7DD             bl 0x82d04a60
+LAB_822b9288:
+  822B9288  2B1C0000             cmplwi cr6,r28,0x0
+  822B928C  409A0024             bne cr6,0x822b92b0
+  822B9290  48A4A5E9             bl 0x82d03878
+  822B9294  3D608226             lis r11,-0x7dda
+  822B9298  7FC4F378             or r4,r30,r30
+  822B929C  38ABB5CC             subi r5,r11,0x4a34
+  822B92A0  7FA7EB78             or r7,r29,r29
+  822B92A4  38630040             addi r3,r3,0x40
+  822B92A8  38C0001F             li r6,0x1f
+  822B92AC  48A4B7B5             bl 0x82d04a60
+LAB_822b92b0:
+  822B92B0  817C0004             lwz r11,0x4(r28)
+  822B92B4  7F1B5840             cmplw cr6,r27,r11
+  822B92B8  419A0010             beq cr6,0x822b92c8
+  822B92BC  38600010             li r3,0x10
+  822B92C0  38210080             addi r1,r1,0x80
+  822B92C4  48A477C0             b 0x82d00a84
+LAB_822b92c8:
+  822B92C8  7F65DB78             or r5,r27,r27
+  822B92CC  7FE4FB78             or r4,r31,r31
+  822B92D0  387C0008             addi r3,r28,0x8
+  822B92D4  48A47AFD             bl 0x82d00dd0
+  822B92D8  38600000             li r3,0x0
+  822B92DC  38210080             addi r1,r1,0x80
+  822B92E0  48A477A4             b 0x82d00a84

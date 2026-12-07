@@ -1038,7 +1038,7 @@ LAB_8236050c:
   82360514  7D8803A6             mtspr LR,r12
   82360518  4E800020             blr
 
-; 82360520  CG_UpdateEntityLink  (line unknown)
+; 82360520  ?CG_UpdateEntityLink@@YAXW4LocalClientNum_t@@PAUcentity_t@@@Z  (line unknown)
   82360520  7D8802A6             mfspr r12,LR
   82360524  9181FFF8             stw r12,-0x8(r1)
   82360528  9421FF90             stwu r1,-0x70(r1)

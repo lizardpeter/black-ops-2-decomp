@@ -3,3 +3,60 @@
 ; 82D179F8  _rmtmp  (line unknown)
   82D179F8  7D8802A6             mfspr r12,LR
   82D179FC  4BFE903D             bl 0x82d00a38
+  82D17A00  3BE1FF80             subi r31,r1,0x80
+  82D17A04  9421FF80             stwu r1,-0x80(r1)
+  82D17A08  3B800000             li r28,0x0
+  82D17A0C  38600001             li r3,0x1
+  82D17A10  939F0054             stw r28,0x54(r31)
+  82D17A14  4BFFBC1D             bl 0x82d13630
+  82D17A18  7D084378             or r8,r8,r8
+  82D17A1C  3D60853C             lis r11,-0x7ac4
+  82D17A20  3D40853C             lis r10,-0x7ac4
+  82D17A24  3BCBA050             subi r30,r11,0x5fb0
+  82D17A28  394AA054             subi r10,r10,0x5fac
+LAB_82d17a2c:
+  82D17A2C  939F0050             stw r28,0x50(r31)
+  82D17A30  816A0000             lwz r11,0x0(r10)
+  82D17A34  7F1C5800             cmpw cr6,r28,r11
+  82D17A38  40980084             bge cr6,0x82d17abc
+  82D17A3C  817E0000             lwz r11,0x0(r30)
+  82D17A40  579D103A             rlwinm r29,r28,0x2,0x0,0x1d
+  82D17A44  7D3D582E             lwzx r9,r29,r11
+  82D17A48  2B090000             cmplwi cr6,r9,0x0
+  82D17A4C  419A0064             beq cr6,0x82d17ab0
+  82D17A50  5524003E             rlwinm r4,r9,0x0,0x0,0x1f
+  82D17A54  8164000C             lwz r11,0xc(r4)
+  82D17A58  716B0083             andi. r11,r11,0x83
+  82D17A5C  2C0B0000             cmpwi r11,0x0
+  82D17A60  41820050             beq 0x82d17ab0
+  82D17A64  7F83E378             or r3,r28,r28
+  82D17A68  4BFEBFF9             bl 0x82d03a60
+  82D17A6C  7D084378             or r8,r8,r8
+  82D17A70  817E0000             lwz r11,0x0(r30)
+  82D17A74  7C7D582E             lwzx r3,r29,r11
+  82D17A78  8163000C             lwz r11,0xc(r3)
+  82D17A7C  716B0083             andi. r11,r11,0x83
+  82D17A80  2C0B0000             cmpwi r11,0x0
+  82D17A84  41820020             beq 0x82d17aa4
+  82D17A88  8163001C             lwz r11,0x1c(r3)
+  82D17A8C  2B0B0000             cmplwi cr6,r11,0x0
+  82D17A90  419A0014             beq cr6,0x82d17aa4
+  82D17A94  4BFEE3C5             bl 0x82d05e58
+  82D17A98  817F0054             lwz r11,0x54(r31)
+  82D17A9C  396B0001             addi r11,r11,0x1
+  82D17AA0  917F0054             stw r11,0x54(r31)
+LAB_82d17aa4:
+  82D17AA4  7D084378             or r8,r8,r8
+  82D17AA8  399F0080             addi r12,r31,0x80
+  82D17AAC  48000079             bl 0x82d17b24
+LAB_82d17ab0:
+  82D17AB0  7D084378             or r8,r8,r8
+  82D17AB4  3B9C0001             addi r28,r28,0x1
+  82D17AB8  4BFFFF74             b 0x82d17a2c
+LAB_82d17abc:
+  82D17ABC  7D084378             or r8,r8,r8
+  82D17AC0  399F0080             addi r12,r31,0x80
+  82D17AC4  48000011             bl 0x82d17ad4
+  82D17AC8  807F0054             lwz r3,0x54(r31)
+  82D17ACC  383F0080             addi r1,r31,0x80
+  82D17AD0  4BFE8FB8             b 0x82d00a88

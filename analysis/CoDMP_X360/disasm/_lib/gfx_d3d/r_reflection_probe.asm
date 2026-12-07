@@ -3,3 +3,38 @@
 ; 82CBF730  ?R_GetReflectionProbePosition@@YAXIAATvec3_t@@@Z  (line unknown)
   82CBF730  7D8802A6             mfspr r12,LR
   82CBF734  48041309             bl 0x82d00a3c
+  82CBF738  9421FF90             stwu r1,-0x70(r1)
+  82CBF73C  3D608535             lis r11,-0x7acb
+  82CBF740  7C7E1B78             or r30,r3,r3
+  82CBF744  3BABADF8             subi r29,r11,0x5208
+  82CBF748  7C9F2378             or r31,r4,r4
+  82CBF74C  817D018C             lwz r11,0x18c(r29)
+  82CBF750  7F035840             cmplw cr6,r3,r11
+  82CBF754  41980038             blt cr6,0x82cbf78c
+  82CBF758  3D608226             lis r11,-0x7dda
+  82CBF75C  3D408224             lis r10,-0x7ddc
+  82CBF760  3D208224             lis r9,-0x7ddc
+  82CBF764  38EBC6DA             subi r7,r11,0x3926
+  82CBF768  38CA8B50             subi r6,r10,0x74b0
+  82CBF76C  38698B20             subi r3,r9,0x74e0
+  82CBF770  38A00000             li r5,0x0
+  82CBF774  3880001E             li r4,0x1e
+  82CBF778  4B9D0D01             bl 0x82690478
+  82CBF77C  5468063E             rlwinm r8,r3,0x0,0x18,0x1f
+  82CBF780  2B080000             cmplwi cr6,r8,0x0
+  82CBF784  409A0008             bne cr6,0x82cbf78c
+  82CBF788  0FE00016             twi r0,0x16
+LAB_82cbf78c:
+  82CBF78C  57CA103A             rlwinm r10,r30,0x2,0x0,0x1d
+  82CBF790  817D0190             lwz r11,0x190(r29)
+  82CBF794  7D5E5214             add r10,r30,r10
+  82CBF798  554A2036             rlwinm r10,r10,0x4,0x0,0x1b
+  82CBF79C  7D6A5A14             add r11,r10,r11
+  82CBF7A0  C00B0000             lfs f0,0x0(r11)
+  82CBF7A4  D01F0000             stfs f0,0x0(r31)
+  82CBF7A8  C1AB0004             lfs f13,0x4(r11)
+  82CBF7AC  D1BF0004             stfs f13,0x4(r31)
+  82CBF7B0  C18B0008             lfs f12,0x8(r11)
+  82CBF7B4  D19F0008             stfs f12,0x8(r31)
+  82CBF7B8  38210070             addi r1,r1,0x70
+  82CBF7BC  480412D0             b 0x82d00a8c

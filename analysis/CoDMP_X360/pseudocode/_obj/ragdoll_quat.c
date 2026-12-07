@@ -2,11 +2,40 @@
 
 // 8277B870  ?Ragdoll_QuatMul@@YAXABTvec4_t@@0AAT1@@Z  (line unknown)
 
-void _Ragdoll_QuatMul__YAXABTvec4_t__0AAT1__Z(void)
+void _Ragdoll_QuatMul__YAXABTvec4_t__0AAT1__Z
+               (undefined8 param_1,ulonglong param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  float fVar1;
+  float fVar2;
+  float *pfVar3;
+  undefined8 in_r0;
+  ulonglong uVar4;
+  char cVar6;
+  float *pfVar5;
+  float *pfVar7;
+  
+  uVar4 = __savegprlr_29();
+  if ((((uVar4 & 0xffffffff) == (param_3 & 0xffffffff)) ||
+      ((param_2 & 0xffffffff) == (param_3 & 0xffffffff))) &&
+     (cVar6 = Assert_MyHandler(0xffffffff820f9ff8,0x15,0,0xffffffff820fa020,0xffffffff8225c6da),
+     cVar6 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  pfVar3 = (float *)param_2;
+  fVar1 = pfVar3[3];
+  pfVar5 = (float *)uVar4;
+  fVar2 = pfVar5[3];
+  pfVar7 = (float *)param_3;
+  *pfVar7 = -(pfVar3[1] * pfVar5[2] - (*pfVar3 * fVar2 + pfVar3[2] * pfVar5[1] + *pfVar5 * fVar1));
+  pfVar7[1] = -(pfVar3[2] * *pfVar5 - (pfVar3[1] * fVar2 + pfVar5[2] * *pfVar3 + pfVar5[1] * fVar1))
+  ;
+  pfVar7[2] = -(pfVar5[1] * *pfVar3 - (pfVar3[1] * *pfVar5 + pfVar3[2] * fVar2 + pfVar5[2] * fVar1))
+  ;
+  pfVar7[3] = -(pfVar3[2] * pfVar5[2] -
+               -(pfVar5[1] * pfVar3[1] - (fVar1 * fVar2 - *pfVar5 * *pfVar3)));
+  __restgprlr_29();
+  return;
 }
 
 
@@ -72,11 +101,9 @@ void _Ragdoll_QuatPointRotate__YAXABTvec3_t__ABTvec4_t__AAT1__Z
 }
 
 
-// 8277BB50  Ragdoll_Mat33ToQuat  (line unknown)
+// 8277BB50  ?Ragdoll_Mat33ToQuat@@YAXQBTvec3_t@@AATvec4_t@@@Z  (line unknown)
 
-/* void __cdecl Ragdoll_Mat33ToQuat(union vec3_t const * const,union vec4_t &) */
-
-void Ragdoll_Mat33ToQuat(vec3_t *param_1,vec4_t *param_2)
+void _Ragdoll_Mat33ToQuat__YAXQBTvec3_t__AATvec4_t___Z(float *param_1,float *param_2)
 
 {
   float fVar1;
@@ -85,46 +112,46 @@ void Ragdoll_Mat33ToQuat(vec3_t *param_1,vec4_t *param_2)
   float fVar4;
   float fVar5;
   
-  fVar1 = *(float *)(param_1 + 0x10);
-  fVar2 = *(float *)param_1;
-  fVar3 = *(float *)(param_1 + 0x20);
+  fVar1 = param_1[4];
+  fVar2 = *param_1;
+  fVar3 = param_1[8];
   fVar4 = fVar2 + fVar1 + fVar3 + 1.0;
   if (1e-06 < fVar4) {
     fVar1 = 0.5 / SQRT(fVar4);
-    *(float *)param_2 = (*(float *)(param_1 + 0x1c) - *(float *)(param_1 + 0x14)) * fVar1;
-    *(float *)(param_2 + 4) = (*(float *)(param_1 + 8) - *(float *)(param_1 + 0x18)) * fVar1;
-    *(float *)(param_2 + 8) = (*(float *)(param_1 + 0xc) - *(float *)(param_1 + 4)) * fVar1;
-    *(float *)(param_2 + 0xc) = 0.25 / fVar1;
+    *param_2 = (param_1[7] - param_1[5]) * fVar1;
+    param_2[1] = (param_1[2] - param_1[6]) * fVar1;
+    param_2[2] = (param_1[3] - param_1[1]) * fVar1;
+    param_2[3] = 0.25 / fVar1;
     return;
   }
   if ((fVar1 < fVar2) && (fVar3 < fVar2)) {
     fVar1 = SQRT(((fVar2 + 1.0) - fVar1) - fVar3) * 2.0;
-    *(float *)param_2 = fVar1 * 0.25;
+    *param_2 = fVar1 * 0.25;
     fVar1 = 1.0 / fVar1;
-    *(float *)(param_2 + 4) = (*(float *)(param_1 + 0xc) + *(float *)(param_1 + 4)) * fVar1;
-    *(float *)(param_2 + 8) = (*(float *)(param_1 + 0x18) + *(float *)(param_1 + 8)) * fVar1;
-    *(float *)(param_2 + 0xc) = (*(float *)(param_1 + 0x14) - *(float *)(param_1 + 0x1c)) * fVar1;
+    param_2[1] = (param_1[3] + param_1[1]) * fVar1;
+    param_2[2] = (param_1[6] + param_1[2]) * fVar1;
+    param_2[3] = (param_1[5] - param_1[7]) * fVar1;
     return;
   }
   if (fVar3 < fVar1) {
-    fVar4 = *(float *)(param_1 + 0xc);
-    fVar5 = *(float *)(param_1 + 4);
+    fVar4 = param_1[3];
+    fVar5 = param_1[1];
     fVar2 = SQRT(((fVar1 + 1.0) - fVar2) - fVar3) * 2.0;
     fVar1 = 1.0 / fVar2;
-    *(float *)(param_2 + 4) = fVar2 * 0.25;
-    *(float *)param_2 = (fVar4 + fVar5) * fVar1;
-    *(float *)(param_2 + 8) = (*(float *)(param_1 + 0x1c) + *(float *)(param_1 + 0x14)) * fVar1;
-    *(float *)(param_2 + 0xc) = (*(float *)(param_1 + 8) - *(float *)(param_1 + 0x18)) * fVar1;
+    param_2[1] = fVar2 * 0.25;
+    *param_2 = (fVar4 + fVar5) * fVar1;
+    param_2[2] = (param_1[7] + param_1[5]) * fVar1;
+    param_2[3] = (param_1[2] - param_1[6]) * fVar1;
     return;
   }
   fVar4 = SQRT(((fVar3 + 1.0) - fVar2) - fVar1) * 2.0;
   fVar3 = 1.0 / fVar4;
-  *(float *)param_2 = (*(float *)(param_1 + 0x18) + *(float *)(param_1 + 8)) * fVar3;
-  fVar1 = *(float *)(param_1 + 0x14);
-  fVar2 = *(float *)(param_1 + 0x1c);
-  *(float *)(param_2 + 8) = fVar4 * 0.25;
-  *(float *)(param_2 + 4) = (fVar2 + fVar1) * fVar3;
-  *(float *)(param_2 + 0xc) = (*(float *)(param_1 + 4) - *(float *)(param_1 + 0xc)) * fVar3;
+  *param_2 = (param_1[6] + param_1[2]) * fVar3;
+  fVar1 = param_1[5];
+  fVar2 = param_1[7];
+  param_2[2] = fVar4 * 0.25;
+  param_2[1] = (fVar2 + fVar1) * fVar3;
+  param_2[3] = (param_1[1] - param_1[3]) * fVar3;
   return;
 }
 

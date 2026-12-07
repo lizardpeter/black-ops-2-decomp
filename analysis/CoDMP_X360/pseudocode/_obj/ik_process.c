@@ -5,20 +5,166 @@
 void _IK_GenerateIKXformMatrices__YAXPAUIKState___Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_18();
+  float fVar1;
+  float fVar2;
+  float fVar3;
+  float fVar4;
+  float fVar5;
+  float fVar6;
+  float fVar7;
+  float fVar8;
+  float fVar9;
+  float fVar10;
+  float fVar11;
+  float fVar12;
+  undefined4 *puVar13;
+  undefined8 in_r0;
+  int iVar14;
+  char cVar15;
+  ulonglong uVar16;
+  longlong lVar17;
+  float *pfVar18;
+  int iVar19;
+  float *pfVar20;
+  float *pfVar21;
+  float *pfVar22;
+  float *pfVar23;
+  double dVar24;
+  double dVar25;
+  double dVar26;
+  undefined1 local_110 [16];
+  undefined4 local_100;
+  undefined4 uStack_fc;
+  undefined4 uStack_f8;
+  undefined4 uStack_f4;
+  undefined4 local_f0;
+  undefined4 uStack_ec;
+  undefined4 uStack_e8;
+  undefined4 uStack_e4;
+  undefined4 local_e0;
+  undefined4 uStack_dc;
+  undefined4 uStack_d8;
+  undefined4 uStack_d4;
+  float afStack_d0 [52];
+  
+  iVar14 = __savegprlr_18();
+  dVar24 = (double)_IKImport_GetMaxLayerLerp__YAMPAUIKState___Z();
+  PIXBeginNamedEvent_Copy_NoVarArgs(0xffffffffffffffff,0xffffffff820fc29c);
+  _PROFC_BeginEntry__YAXXZ();
+  dVar25 = 1.0;
+  dVar26 = 0.0;
+  iVar19 = 0;
+  pfVar20 = *(float **)(iVar14 + 0x338);
+  pfVar18 = *(float **)(iVar14 + 0x330);
+  pfVar23 = *(float **)(iVar14 + 0x334);
+  pfVar22 = pfVar20 + 0xe;
+  pfVar21 = pfVar18 + 0xe;
+  do {
+    uVar16 = (ulonglong)*(byte *)(iVar14 + 0x24 + iVar19);
+    lVar17 = uVar16 - 0xa1;
+    if ((lVar17 - ((uVar16 - 0xa2) + (ulonglong)(lVar17 == 0)) & 0xff) == 0) {
+      _ikMatrixIdentity44__YAXQATvec4_t___Z(pfVar20);
+    }
+    else {
+      if ((pfVar18 == afStack_d0) &&
+         (cVar15 = Assert_MyHandler(0xffffffff820fac30,0xa3,0,0xffffffff820d2638,0xffffffff8225c6da)
+         , cVar15 == '\0')) {
+        trapWord(0x1f,in_r0,0x16);
+      }
+      fVar1 = pfVar21[-0xd];
+      fVar2 = pfVar21[-0xc];
+      fVar3 = *pfVar18;
+      fVar4 = pfVar21[-9];
+      fVar5 = pfVar21[-8];
+      fVar6 = pfVar21[-10];
+      fVar7 = pfVar21[-6];
+      fVar8 = pfVar21[-5];
+      fVar9 = pfVar21[-4];
+      *pfVar20 = *pfVar23 * fVar3 + pfVar23[2] * fVar2 + pfVar23[1] * fVar1;
+      pfVar22[-0xd] = *pfVar23 * fVar6 + pfVar23[2] * fVar5 + pfVar23[1] * fVar4;
+      fVar10 = pfVar23[2];
+      fVar11 = *pfVar23;
+      fVar12 = pfVar23[1];
+      pfVar22[-0xb] = (float)dVar26;
+      pfVar22[-0xc] = fVar11 * fVar7 + fVar10 * fVar9 + fVar12 * fVar8;
+      pfVar22[-10] = pfVar23[4] * fVar3 + pfVar23[6] * fVar2 + pfVar23[5] * fVar1;
+      pfVar22[-9] = pfVar23[4] * fVar6 + pfVar23[6] * fVar5 + pfVar23[5] * fVar4;
+      fVar10 = pfVar23[6];
+      fVar11 = pfVar23[4];
+      fVar12 = pfVar23[5];
+      pfVar22[-7] = (float)dVar26;
+      pfVar22[-8] = fVar11 * fVar7 + fVar10 * fVar9 + fVar12 * fVar8;
+      pfVar22[-6] = pfVar23[8] * fVar3 + pfVar23[10] * fVar2 + pfVar23[9] * fVar1;
+      pfVar22[-5] = pfVar23[8] * fVar6 + pfVar23[10] * fVar5 + pfVar23[9] * fVar4;
+      fVar1 = pfVar23[10];
+      fVar2 = pfVar23[8];
+      fVar3 = pfVar23[9];
+      pfVar22[-3] = (float)dVar26;
+      pfVar22[-4] = fVar2 * fVar7 + fVar1 * fVar9 + fVar3 * fVar8;
+      pfVar22[-2] = pfVar23[0xc] - pfVar21[-2];
+      pfVar22[-1] = pfVar23[0xd] - pfVar21[-1];
+      *pfVar22 = pfVar23[0xe] - *pfVar21;
+      pfVar22[1] = (float)dVar25;
+      if (dVar24 < dVar25) {
+        puVar13 = (undefined4 *)((uint)(pfVar22 + -10) & 0xfffffff0);
+        local_100 = *puVar13;
+        uStack_fc = puVar13[1];
+        uStack_f8 = puVar13[2];
+        uStack_f4 = puVar13[3];
+        puVar13 = (undefined4 *)((uint)(pfVar22 + -6) & 0xfffffff0);
+        local_f0 = *puVar13;
+        uStack_ec = puVar13[1];
+        uStack_e8 = puVar13[2];
+        uStack_e4 = puVar13[3];
+        puVar13 = (undefined4 *)((uint)(pfVar22 + -2) & 0xfffffff0);
+        local_e0 = *puVar13;
+        uStack_dc = puVar13[1];
+        uStack_d8 = puVar13[2];
+        uStack_d4 = puVar13[3];
+        _ikMatrixLerp44__YAXQATvec4_t__0M0_Z(dVar24,0xffffffff820fbb60,local_110);
+      }
+      _ikNormalizedMatrixAssert_func__YAXQATvec4_t___Z(pfVar20);
+    }
+    iVar19 = iVar19 + 1;
+    pfVar20 = pfVar20 + 0x10;
+    pfVar22 = pfVar22 + 0x10;
+    pfVar18 = pfVar18 + 0x10;
+    pfVar21 = pfVar21 + 0x10;
+    pfVar23 = pfVar23 + 0x10;
+  } while (iVar19 < 0x18);
+  _PROFC_EndEntry__YAXXZ();
+  PIXEndNamedEvent();
+  __restgprlr_18();
+  return;
 }
 
 
-// 82791F60  IK_HasAnimatedBones  (line unknown)
+// 82791F60  ?IK_HasAnimatedBones@@YA_NPAUIKState@@@Z  (line unknown)
 
-/* bool __cdecl IK_HasAnimatedBones(struct IKState *) */
-
-bool IK_HasAnimatedBones(IKState *param_1)
+void _IK_HasAnimatedBones__YA_NPAUIKState___Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29(param_1);
+  int iVar1;
+  char cVar2;
+  ulonglong uVar3;
+  longlong lVar4;
+  int iVar5;
+  
+  iVar1 = __savegprlr_29();
+  iVar5 = 1;
+  while( true ) {
+    uVar3 = (ulonglong)*(byte *)(iVar1 + 0x24 + iVar5);
+    lVar4 = uVar3 - 0xa1;
+    if (((lVar4 - ((uVar3 - 0xa2) + (ulonglong)(lVar4 == 0)) & 0xff) != 0) &&
+       (cVar2 = _IK_IsCalcBone__YA_NPAUIKState__H_Z(iVar1,iVar5), cVar2 != '\0')) break;
+    iVar5 = iVar5 + 1;
+    if (0x17 < iVar5) {
+      __restgprlr_29(0);
+      return;
+    }
+  }
+  __restgprlr_29(1);
+  return;
 }
 
 
@@ -27,7 +173,64 @@ bool IK_HasAnimatedBones(IKState *param_1)
 void _IK_Process__YAXPAUIKState___Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined8 in_r0;
+  IKState *pIVar1;
+  char cVar3;
+  int iVar2;
+  undefined1 auStack_1e20 [1536];
+  undefined1 auStack_1820 [1536];
+  undefined1 auStack_1220 [1536];
+  undefined1 auStack_c20 [1536];
+  undefined1 auStack_620 [1568];
+  
+  pIVar1 = (IKState *)__savegprlr_29();
+  PIXBeginNamedEvent_Copy_NoVarArgs(0xffffffffffffffff,0xffffffff820fc2f8);
+  _PROFC_BeginEntry__YAXXZ();
+  if ((*(int *)(pIVar1 + 0x334) != 0) &&
+     (cVar3 = Assert_MyHandler(0xffffffff820fc2b8,0x75,0,0xffffffff820fc2dc,0xffffffff8225c6da),
+     cVar3 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  *(undefined1 **)(pIVar1 + 0x334) = auStack_c20;
+  *(undefined1 **)(pIVar1 + 0x330) = auStack_1820;
+  *(undefined1 **)(pIVar1 + 0x338) = auStack_1220;
+  *(undefined1 **)(pIVar1 + 0x33c) = auStack_1e20;
+  *(undefined1 **)(pIVar1 + 0x340) = auStack_620;
+  *(undefined4 *)(pIVar1 + 0x344) = 1;
+  XMemSet(auStack_1e20,0,0x600);
+  *(undefined4 *)(pIVar1 + 0x344) = 0;
+  XMemSet(*(undefined4 *)(pIVar1 + 0x340),0,0x600);
+  cVar3 = _IK_HasAnimatedBones__YA_NPAUIKState___Z(pIVar1);
+  if (cVar3 != '\0') {
+    *(undefined4 *)(pIVar1 + 0x168) = 0;
+    PIXBeginNamedEvent_Copy_NoVarArgs(0xffffffffffffffff,0xffffffff820fc280);
+    _PROFC_BeginEntry__YAXXZ();
+    IKImport_GetBoneMatrixArray(pIVar1);
+    _PROFC_EndEntry__YAXXZ();
+    PIXEndNamedEvent();
+    XMemCpy(*(undefined4 *)(pIVar1 + 0x334),*(undefined4 *)(pIVar1 + 0x330),0x600);
+    if (*(int *)(pIVar1 + 0xdc) == 0) {
+      _IK_GetJointVars__YAXPAUIKState___Z(pIVar1);
+    }
+    _IKImport_Profiler__YAXPAUIKState___Z(pIVar1);
+    _IK_ProcessLayers__YAXPAUIKState___Z(pIVar1);
+    if (pIVar1[0x548] != (IKState)0x0) {
+      _IK_GenerateIKXformMatrices__YAXPAUIKState___Z(pIVar1);
+    }
+    _IKImport_ApplyIKToSkeleton__YAXPAUIKState___Z(pIVar1);
+    iVar2 = _IKImport_GetVar_IK_Debug__YAHXZ();
+    if (iVar2 == 2) {
+      _IKImport_DrawDebugSkeleton__YAXPAUIKState___Z(pIVar1);
+    }
+  }
+  *(undefined4 *)(pIVar1 + 0x334) = 0;
+  *(undefined4 *)(pIVar1 + 0x330) = 0;
+  *(undefined4 *)(pIVar1 + 0x338) = 0;
+  *(undefined4 *)(pIVar1 + 0x33c) = 0;
+  *(undefined4 *)(pIVar1 + 0x340) = 0;
+  _PROFC_EndEntry__YAXXZ();
+  PIXEndNamedEvent();
+  __restgprlr_29();
+  return;
 }
 

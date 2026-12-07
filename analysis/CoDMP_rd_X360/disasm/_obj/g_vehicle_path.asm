@@ -416,7 +416,7 @@ LAB_827582ec:
   827582F8  7D8803A6             mtspr LR,r12
   827582FC  4E800020             blr
 
-; 82758300  VP_InitAIPaths  (line unknown)
+; 82758300  ?VP_InitAIPaths@@YAXXZ  (line unknown)
   82758300  39600000             li r11,0x0
   82758304  9161FFF0             stw r11,-0x10(r1)
   82758308  48000010             b 0x82758318
@@ -816,7 +816,7 @@ LAB_8275888c:
   827588AC  7D8803A6             mtspr LR,r12
   827588B0  4E800020             blr
 
-; 827588B8  VP_DrawAIPath  (line unknown)
+; 827588B8  ?VP_DrawAIPath@@YAXABTvec3_t@@ABUvehicle_pathpos_t@@@Z  (line unknown)
   827588B8  7D8802A6             mfspr r12,LR
   827588BC  9181FFF8             stw r12,-0x8(r1)
   827588C0  9421FFA0             stwu r1,-0x60(r1)
@@ -844,7 +844,7 @@ LAB_8275890c:
   82758914  7D8803A6             mtspr LR,r12
   82758918  4E800020             blr
 
-; 82758920  VP_InitCustomPaths  (line unknown)
+; 82758920  ?VP_InitCustomPaths@@YAXXZ  (line unknown)
   82758920  39600000             li r11,0x0
   82758924  9161FFF0             stw r11,-0x10(r1)
   82758928  48000010             b 0x82758938
@@ -1739,7 +1739,7 @@ LAB_82759610:
   8275961C  EBE1FFF0             ld r31,-0x10(r1)
   82759620  4E800020             blr
 
-; 82759628  VP_DrawCustomPath  (line unknown)
+; 82759628  ?VP_DrawCustomPath@@YAXPAUvehicle_custom_path_t@@@Z  (line unknown)
   82759628  7D8802A6             mfspr r12,LR
   8275962C  9181FFF8             stw r12,-0x8(r1)
   82759630  9421FF90             stwu r1,-0x70(r1)
@@ -4708,7 +4708,7 @@ LAB_8275c240:
   8275C24C  7D8803A6             mtspr LR,r12
   8275C250  4E800020             blr
 
-; 8275C258  G_InitVehiclePaths  (line unknown)
+; 8275C258  ?G_InitVehiclePaths@@YAXXZ  (line unknown)
   8275C258  7D8802A6             mfspr r12,LR
   8275C25C  9181FFF8             stw r12,-0x8(r1)
   8275C260  9421FFA0             stwu r1,-0x60(r1)

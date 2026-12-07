@@ -10,11 +10,9 @@ void __0bdYouTube__QAA_QAVbdRemoteTaskManager___Z(undefined4 *param_1,undefined4
 }
 
 
-// 82C28B70  ~bdYouTube  (line unknown)
+// 82C28B70  ??1bdYouTube@@QAA@XZ  (line unknown)
 
-/* public: __cdecl bdYouTube::~bdYouTube(void) */
-
-void __thiscall bdYouTube::~bdYouTube(bdYouTube *this)
+void __1bdYouTube__QAA_XZ(void)
 
 {
   return;
@@ -24,11 +22,50 @@ void __thiscall bdYouTube::~bdYouTube(bdYouTube *this)
 // 82C28B80  ?startAccountRegistration@bdYouTube@@QAA?AV?$bdReference@VbdRemoteTask@@@@QAVbdYouTubeAuthorizationCode@@@Z  (line unknown)
 
 void _startAccountRegistration_bdYouTube__QAA_AV__bdReference_VbdRemoteTask____QAVbdYouTubeAuthorizationCode___Z
-               (void)
+               (undefined8 param_1,undefined4 *param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  bool bVar1;
+  uint uVar2;
+  undefined4 *puVar4;
+  ulonglong uVar3;
+  int iVar5;
+  uint *puVar6;
+  char in_RESERVE;
+  byte bVar7;
+  undefined1 local_40 [64];
+  
+  puVar4 = (undefined4 *)__savegprlr_27();
+  uVar3 = _allocate_bdMemory__SAPAXI_Z(0x2c);
+  bVar1 = (uVar3 & 0xffffffff) == 0;
+  bVar7 = bVar1 << 1;
+  if (bVar1) {
+    uVar3 = 0;
+  }
+  else {
+    uVar3 = __0bdTaskByteBuffer__QAA_I_N_Z(uVar3,0x40,1);
+  }
+  if ((uVar3 & 0xffffffff) != 0) {
+    do {
+      puVar6 = (uint *)(uVar3 + 4);
+      if (in_RESERVE != '\0') {
+        uVar2 = storeWordConditionalIndexed((ulonglong)*puVar6 + 1,0,uVar3 + 4);
+        *puVar6 = uVar2;
+        bVar7 = 2;
+      }
+    } while (!(bool)(bVar7 >> 1 & 1));
+  }
+  *puVar4 = 0;
+  _initTaskBuffer_bdRemoteTaskManager__SAXAAV__bdReference_VbdTaskByteBuffer____EE_Z
+            (local_40,0x21,1);
+  iVar5 = _startTask_bdRemoteTaskManager__QAA_AW4bdLobbyErrorCode__AAV__bdReference_VbdRemoteTask____AAV__bdReference_VbdTaskByteBuffer_____Z
+                    (*param_2,puVar4,local_40);
+  if (iVar5 == 0) {
+    _setTaskResult_bdRemoteTask__QAAXPAVbdTaskResult__I_Z(*puVar4,param_3,1);
+  }
+  __1__bdReference_VbdTaskByteBuffer____QAA_XZ(local_40);
+  __restgprlr_27(puVar4);
+  return;
 }
 
 
@@ -71,16 +108,53 @@ void __unwind_72633(void)
 }
 
 
-// 82C28CF0  isRegistered  (line unknown)
+// 82C28CF0  ?isRegistered@bdYouTube@@QAA?AV?$bdReference@VbdRemoteTask@@@@QAVbdBoolResult@@@Z  (line unknown)
 
-/* public: class bdReference<class bdRemoteTask> __cdecl bdYouTube::isRegistered(class bdBoolResult
-   * const) */
-
-void __thiscall bdYouTube::isRegistered(bdYouTube *this,bdBoolResult *param_1)
+void _isRegistered_bdYouTube__QAA_AV__bdReference_VbdRemoteTask____QAVbdBoolResult___Z
+               (undefined8 param_1,undefined4 *param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27(this,param_1);
+  bool bVar1;
+  uint uVar2;
+  undefined4 *puVar4;
+  ulonglong uVar3;
+  int iVar5;
+  uint *puVar6;
+  char in_RESERVE;
+  byte bVar7;
+  undefined1 local_40 [64];
+  
+  puVar4 = (undefined4 *)__savegprlr_27();
+  uVar3 = _allocate_bdMemory__SAPAXI_Z(0x2c);
+  bVar1 = (uVar3 & 0xffffffff) == 0;
+  bVar7 = bVar1 << 1;
+  if (bVar1) {
+    uVar3 = 0;
+  }
+  else {
+    uVar3 = __0bdTaskByteBuffer__QAA_I_N_Z(uVar3,0x40,1);
+  }
+  if ((uVar3 & 0xffffffff) != 0) {
+    do {
+      puVar6 = (uint *)(uVar3 + 4);
+      if (in_RESERVE != '\0') {
+        uVar2 = storeWordConditionalIndexed((ulonglong)*puVar6 + 1,0,uVar3 + 4);
+        *puVar6 = uVar2;
+        bVar7 = 2;
+      }
+    } while (!(bool)(bVar7 >> 1 & 1));
+  }
+  *puVar4 = 0;
+  _initTaskBuffer_bdRemoteTaskManager__SAXAAV__bdReference_VbdTaskByteBuffer____EE_Z
+            (local_40,0x21,2);
+  iVar5 = _startTask_bdRemoteTaskManager__QAA_AW4bdLobbyErrorCode__AAV__bdReference_VbdRemoteTask____AAV__bdReference_VbdTaskByteBuffer_____Z
+                    (*param_2,puVar4,local_40);
+  if (iVar5 == 0) {
+    _setTaskResult_bdRemoteTask__QAAXPAVbdTaskResult__I_Z(*puVar4,param_3,1);
+  }
+  __1__bdReference_VbdTaskByteBuffer____QAA_XZ(local_40);
+  __restgprlr_27(puVar4);
+  return;
 }
 
 
@@ -123,15 +197,49 @@ void __unwind_72701(void)
 }
 
 
-// 82C28E60  unregister  (line unknown)
+// 82C28E60  ?unregister@bdYouTube@@QAA?AV?$bdReference@VbdRemoteTask@@@@XZ  (line unknown)
 
-/* public: class bdReference<class bdRemoteTask> __cdecl bdYouTube::unregister(void) */
-
-void __thiscall bdYouTube::unregister(bdYouTube *this)
+void _unregister_bdYouTube__QAA_AV__bdReference_VbdRemoteTask____XZ
+               (undefined8 param_1,undefined4 *param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28(this);
+  bool bVar1;
+  uint uVar2;
+  undefined4 *puVar4;
+  ulonglong uVar3;
+  uint *puVar5;
+  char in_RESERVE;
+  byte bVar6;
+  undefined1 local_40 [64];
+  
+  puVar4 = (undefined4 *)__savegprlr_28();
+  uVar3 = _allocate_bdMemory__SAPAXI_Z(0x2c);
+  bVar1 = (uVar3 & 0xffffffff) == 0;
+  bVar6 = bVar1 << 1;
+  if (bVar1) {
+    uVar3 = 0;
+  }
+  else {
+    uVar3 = __0bdTaskByteBuffer__QAA_I_N_Z(uVar3,0x40,1);
+  }
+  if ((uVar3 & 0xffffffff) != 0) {
+    do {
+      puVar5 = (uint *)(uVar3 + 4);
+      if (in_RESERVE != '\0') {
+        uVar2 = storeWordConditionalIndexed((ulonglong)*puVar5 + 1,0,uVar3 + 4);
+        *puVar5 = uVar2;
+        bVar6 = 2;
+      }
+    } while (!(bool)(bVar6 >> 1 & 1));
+  }
+  *puVar4 = 0;
+  _initTaskBuffer_bdRemoteTaskManager__SAXAAV__bdReference_VbdTaskByteBuffer____EE_Z
+            (local_40,0x21,3);
+  _startTask_bdRemoteTaskManager__QAA_AW4bdLobbyErrorCode__AAV__bdReference_VbdRemoteTask____AAV__bdReference_VbdTaskByteBuffer_____Z
+            (*param_2,puVar4,local_40);
+  __1__bdReference_VbdTaskByteBuffer____QAA_XZ(local_40);
+  __restgprlr_28(puVar4);
+  return;
 }
 
 
@@ -174,17 +282,133 @@ void __unwind_72766(void)
 }
 
 
-// 82C28FB0  uploadVideo  (line unknown)
+// 82C28FB0  ?uploadVideo@bdYouTube@@QAA?AV?$bdReference@VbdRemoteTask@@@@_K_NIQBQBD@Z  (line unknown)
 
-/* public: class bdReference<class bdRemoteTask> __cdecl bdYouTube::uploadVideo(unsigned
-   __int64,bool,unsigned int,char const * const * const) */
-
-void __thiscall
-bdYouTube::uploadVideo(bdYouTube *this,__uint64 param_1,bool param_2,uint param_3,char **param_4)
+void _uploadVideo_bdYouTube__QAA_AV__bdReference_VbdRemoteTask_____K_NIQBQBD_Z
+               (undefined8 param_1,undefined4 *param_2,undefined8 param_3,undefined8 param_4,
+               undefined8 param_5,longlong param_6)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_20(this,param_1,param_2,param_3,param_4);
+  bool bVar1;
+  uint uVar2;
+  bool bVar3;
+  undefined4 *puVar5;
+  ulonglong uVar4;
+  char cVar6;
+  undefined4 uVar7;
+  int iVar8;
+  longlong lVar9;
+  longlong lVar10;
+  uint *puVar11;
+  longlong lVar12;
+  longlong lVar13;
+  char in_RESERVE;
+  byte bVar14;
+  longlong lVar15;
+  undefined1 local_80 [128];
+  
+  iVar8 = (int)param_5;
+  uVar7 = (undefined4)((ulonglong)param_5 >> 0x20);
+  puVar5 = (undefined4 *)__savegprlr_20();
+  lVar13 = CONCAT44(uVar7,iVar8);
+  lVar12 = 0x50;
+  bVar3 = true;
+  if (iVar8 != 0) {
+    lVar15 = CONCAT44(uVar7,iVar8);
+    lVar9 = param_6;
+    do {
+      if ((!bVar3) || (bVar3 = true, *(int *)lVar9 == 0)) {
+        bVar3 = false;
+      }
+      lVar9 = lVar9 + 4;
+      lVar15 = lVar15 + -1;
+    } while (lVar15 != 0);
+    lVar15 = param_6;
+    lVar9 = lVar13;
+    if (iVar8 != 0) {
+      do {
+        if (*(int *)lVar15 == 0) {
+          lVar10 = 0;
+        }
+        else {
+          lVar10 = _bdStrnlen__YAIQBDI_Z(*(int *)lVar15,0x19);
+          lVar10 = lVar10 + 2;
+        }
+        lVar9 = lVar9 + -1;
+        lVar12 = lVar10 + lVar12;
+        lVar15 = lVar15 + 4;
+      } while (lVar9 != 0);
+    }
+  }
+  uVar4 = _allocate_bdMemory__SAPAXI_Z(0x2c);
+  bVar1 = (uVar4 & 0xffffffff) == 0;
+  bVar14 = bVar1 << 1;
+  if (bVar1) {
+    uVar4 = 0;
+  }
+  else {
+    uVar4 = __0bdTaskByteBuffer__QAA_I_N_Z(uVar4,lVar12,1);
+  }
+  if ((uVar4 & 0xffffffff) != 0) {
+    do {
+      puVar11 = (uint *)(uVar4 + 4);
+      if (in_RESERVE != '\0') {
+        uVar2 = storeWordConditionalIndexed((ulonglong)*puVar11 + 1,0,uVar4 + 4);
+        *puVar11 = uVar2;
+        bVar14 = 2;
+      }
+    } while (!(bool)(bVar14 >> 1 & 1));
+  }
+  *puVar5 = 0;
+  _initTaskBuffer_bdRemoteTaskManager__SAXAAV__bdReference_VbdTaskByteBuffer____EE_Z
+            (local_80,0x21,4);
+  if (bVar3) {
+    cVar6 = _writeUInt64_bdByteBuffer__QAA_N_K_Z(uVar4 & 0xffffffff,param_3);
+    bVar3 = true;
+    if (cVar6 == '\0') goto LAB_82c290f4;
+  }
+  else {
+LAB_82c290f4:
+    bVar3 = false;
+  }
+  if (bVar3) {
+    cVar6 = _writeBool_bdByteBuffer__QAA_N_N_Z(uVar4 & 0xffffffff,param_4);
+    bVar3 = true;
+    if (cVar6 == '\0') goto LAB_82c29118;
+  }
+  else {
+LAB_82c29118:
+    bVar3 = false;
+  }
+  if (bVar3) {
+    cVar6 = _writeUInt32_bdByteBuffer__QAA_NI_Z(uVar4 & 0xffffffff,lVar13);
+    bVar3 = true;
+    if (cVar6 != '\0') goto LAB_82c29140;
+  }
+  bVar3 = false;
+LAB_82c29140:
+  if (iVar8 != 0) {
+    do {
+      if (bVar3) {
+        cVar6 = _writeString_bdByteBuffer__QAA_NQBDI_Z((int)uVar4,*(undefined4 *)param_6,0x19);
+        bVar3 = true;
+        if (cVar6 == '\0') goto LAB_82c29174;
+      }
+      else {
+LAB_82c29174:
+        bVar3 = false;
+      }
+      lVar13 = lVar13 + -1;
+      param_6 = param_6 + 4;
+    } while (lVar13 != 0);
+  }
+  if (bVar3) {
+    _startTask_bdRemoteTaskManager__QAA_AW4bdLobbyErrorCode__AAV__bdReference_VbdRemoteTask____AAV__bdReference_VbdTaskByteBuffer_____Z
+              (*param_2,puVar5,local_80);
+  }
+  __1__bdReference_VbdTaskByteBuffer____QAA_XZ(local_80);
+  __restgprlr_20(puVar5);
+  return;
 }
 
 
@@ -227,16 +451,53 @@ void __unwind_72841(void)
 }
 
 
-// 82C29250  getUserToken  (line unknown)
+// 82C29250  ?getUserToken@bdYouTube@@QAA?AV?$bdReference@VbdRemoteTask@@@@PAVbdYouTubeUserToken@@@Z  (line unknown)
 
-/* public: class bdReference<class bdRemoteTask> __cdecl bdYouTube::getUserToken(class
-   bdYouTubeUserToken *) */
-
-void __thiscall bdYouTube::getUserToken(bdYouTube *this,bdYouTubeUserToken *param_1)
+void _getUserToken_bdYouTube__QAA_AV__bdReference_VbdRemoteTask____PAVbdYouTubeUserToken___Z
+               (undefined8 param_1,undefined4 *param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27(this,param_1);
+  bool bVar1;
+  uint uVar2;
+  undefined4 *puVar4;
+  ulonglong uVar3;
+  int iVar5;
+  uint *puVar6;
+  char in_RESERVE;
+  byte bVar7;
+  undefined1 local_40 [64];
+  
+  puVar4 = (undefined4 *)__savegprlr_27();
+  uVar3 = _allocate_bdMemory__SAPAXI_Z(0x2c);
+  bVar1 = (uVar3 & 0xffffffff) == 0;
+  bVar7 = bVar1 << 1;
+  if (bVar1) {
+    uVar3 = 0;
+  }
+  else {
+    uVar3 = __0bdTaskByteBuffer__QAA_I_N_Z(uVar3,0x40,1);
+  }
+  if ((uVar3 & 0xffffffff) != 0) {
+    do {
+      puVar6 = (uint *)(uVar3 + 4);
+      if (in_RESERVE != '\0') {
+        uVar2 = storeWordConditionalIndexed((ulonglong)*puVar6 + 1,0,uVar3 + 4);
+        *puVar6 = uVar2;
+        bVar7 = 2;
+      }
+    } while (!(bool)(bVar7 >> 1 & 1));
+  }
+  *puVar4 = 0;
+  _initTaskBuffer_bdRemoteTaskManager__SAXAAV__bdReference_VbdTaskByteBuffer____EE_Z
+            (local_40,0x21,6);
+  iVar5 = _startTask_bdRemoteTaskManager__QAA_AW4bdLobbyErrorCode__AAV__bdReference_VbdRemoteTask____AAV__bdReference_VbdTaskByteBuffer_____Z
+                    (*param_2,puVar4,local_40);
+  if (iVar5 == 0) {
+    _setTaskResult_bdRemoteTask__QAAXPAVbdTaskResult__I_Z(*puVar4,param_3,1);
+  }
+  __1__bdReference_VbdTaskByteBuffer____QAA_XZ(local_40);
+  __restgprlr_27(puVar4);
+  return;
 }
 
 

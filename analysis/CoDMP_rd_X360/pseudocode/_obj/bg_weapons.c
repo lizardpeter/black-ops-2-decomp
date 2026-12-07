@@ -6539,8 +6539,8 @@ void _PM_Weapon_AddFiringAimSpreadScale__YAXPAUplayerState_s___Z(int param_1)
 
 // 82E1B9C0  ?PM_WeaponAllowPlant@@YA_NPAUpmove_t@@TWeapon@@_N@Z  (line unknown)
 // global DAT_834da7d0 834da7d0 HighGlobal float (4)
-
-/* WARNING: Control flow encountered bad instruction data */
+// global bg_disableWeaponPlantingInWater 8545fef8 HighGlobal dvar_t * (4)
+// global bg_plantInWaterDepth 8545ff8c HighGlobal dvar_t * (4)
 
 undefined8
 _PM_WeaponAllowPlant__YA_NPAUpmove_t__TWeapon___N_Z(int *param_1,undefined4 param_2,char param_3)
@@ -6549,76 +6549,115 @@ _PM_WeaponAllowPlant__YA_NPAUpmove_t__TWeapon___N_Z(int *param_1,undefined4 para
   int iVar1;
   int iVar2;
   char cVar3;
+  double dVar4;
   int *piStack00000014;
   undefined4 uStack0000001c;
   char cStack00000027;
-  undefined1 auStack_a8 [32];
-  undefined1 auStack_88 [16];
+  undefined1 local_f0 [16];
+  float local_e0;
+  uint local_dc;
+  uint local_d8;
+  short local_d0;
+  uint local_b0;
+  undefined1 auStack_a8 [16];
+  undefined1 auStack_98 [16];
+  undefined1 auStack_88 [8];
+  float afStack_80 [2];
   undefined1 auStack_78 [8];
   float afStack_70 [2];
   undefined1 auStack_68 [8];
-  float afStack_60 [12];
+  float fStack_60;
+  float local_5c [11];
   longlong local_30;
   float *local_28;
   longlong local_20;
   longlong local_18;
   float *local_10;
+  float *local_c;
   
   iVar1 = *param_1;
   piStack00000014 = param_1;
   uStack0000001c = param_2;
   cStack00000027 = param_3;
   iVar2 = _BG_GetWeaponDef__YAPBUWeaponDef__TWeapon___Z(param_2);
-  if ((*(int *)(iVar2 + 0x1c) != 1) || (*(char *)(iVar2 + 0x738) == '\0')) {
-    return 1;
-  }
-  if (0 < *(int *)(iVar2 + 0x6c8)) {
-    return 1;
-  }
-  if (*(int *)(iVar1 + 0xa4) == 0x3ff) {
-    if (cStack00000027 == '\0') {
-      _PM_StartWeaponAnim__YAXPAUplayerState_s__HH_Z(iVar1,0x1a,0);
+  if ((*(int *)(iVar2 + 0x1c) == 1) && (*(char *)(iVar2 + 0x738) != '\0')) {
+    if (0 < *(int *)(iVar2 + 0x6c8)) {
+      return 1;
     }
-    return 0;
-  }
-  if ((*(uint *)(iVar1 + 0xfc) & 0x4000) != 0) {
-    return 0;
-  }
-  if ((*(int *)(iVar2 + 0x6a4) != 0) &&
-     (cVar3 = _PM_AllowTacticalInsertion__YA_NPAUpmove_t__PBUplayerState_s___Z
-                        (piStack00000014,iVar1), cVar3 == '\0')) {
-    if (cStack00000027 == '\0') {
-      _PM_StartWeaponAnim__YAXPAUplayerState_s__HH_Z(iVar1,0x1a,0);
+    if (*(int *)(iVar1 + 0xa4) == 0x3ff) {
+      if (cStack00000027 == '\0') {
+        _PM_StartWeaponAnim__YAXPAUplayerState_s__HH_Z(iVar1,0x1a,0);
+      }
+      return 0;
     }
-    return 0;
+    if ((*(uint *)(iVar1 + 0xfc) & 0x4000) != 0) {
+      return 0;
+    }
+    if ((*(int *)(iVar2 + 0x6a4) != 0) &&
+       (cVar3 = _PM_AllowTacticalInsertion__YA_NPAUpmove_t__PBUplayerState_s___Z
+                          (piStack00000014,iVar1), cVar3 == '\0')) {
+      if (cStack00000027 == '\0') {
+        _PM_StartWeaponAnim__YAXPAUplayerState_s__HH_Z(iVar1,0x1a,0);
+      }
+      return 0;
+    }
+    _AngleVectors__YAXABTvec3_t__PAT1_11_Z(iVar1 + 0x1f8,auStack_a8,0,0);
+    local_30 = (longlong)*(int *)(iVar2 + 0x6c4);
+    _Vec3Scale__YAXABTvec3_t__MAAT1__Z((double)local_30,auStack_a8);
+    local_28 = &fStack_60;
+    local_20 = (longlong)*(int *)(iVar2 + 0x6c8);
+    fStack_60 = fStack_60 + (float)local_20;
+    if (*(int *)(iVar2 + 0x6d0) != 0) {
+      _Vec2NormalizeFast__YAXAATvec2_t___Z(auStack_a8);
+      local_18 = (longlong)*(int *)(iVar2 + 0x6d0);
+      _Vec2Mad__YAXABTvec2_t__M0AAT1__Z((double)local_18,auStack_68,iVar2,auStack_a8,auStack_68);
+    }
+    _Vec3Normalize__YAMAATvec3_t___Z(auStack_68);
+    _Vec3Copy__YAXABTvec3_t__AAT1__Z(iVar1 + 0x28,auStack_78);
+    local_10 = afStack_70;
+    afStack_70[0] = afStack_70[0] + *(float *)(iVar1 + 0x208);
+    _AddLeanToPosition__YAXAATvec3_t__MMMM_Z
+              ((double)*(float *)(iVar1 + 0x1fc),(double)*(float *)(iVar1 + 0x90),0x4030000000000000
+               ,0x4034000000000000,auStack_78);
+    _Vec3Mad__YAXABTvec3_t__M0AAT1__Z
+              ((double)DAT_834da7d0,auStack_78,0xffffffff834e0000,auStack_68,auStack_88);
+    _DrawPlantDebug__YAXAATvec3_t__0_Z(auStack_78,auStack_88);
+    cVar3 = _Com_SessionMode_IsZombiesGame__YA_NXZ();
+    if (cVar3 != '\0') {
+      return 1;
+    }
+    _PM_trace__YAXPAUpmove_t__PAUtrace_t__ABTvec3_t__222HH_Z
+              (piStack00000014,local_f0,auStack_78,0xffffffff820dc518,0xffffffff820dc518,auStack_88,
+               0x3ff,0x800a31);
+    if (((local_d0 != 0x3ff) && (local_d0 != 0x3fe)) && ((local_d8 & 0x200) != 0)) {
+      return 0;
+    }
+    local_b0 = local_dc;
+    if ((local_dc & 0x3f00000) == 0x1400000) {
+      cVar3 = _Dvar_GetBool__YA_NPBUdvar_t___Z(bg_disableWeaponPlantingInWater);
+      if ((cVar3 != '\0') && ((local_d8 & 0x10000) == 0)) {
+        _Trace_CalcEndpos__YAXABTvec3_t__0MAAT1__Z
+                  ((double)local_e0,auStack_78,auStack_88,cVar3,auStack_98);
+        _Vec3Copy__YAXABTvec3_t__AAT1__Z(auStack_98,auStack_78);
+        _Vec3Copy__YAXABTvec3_t__AAT1__Z(auStack_78,auStack_88);
+        local_c = afStack_80;
+        dVar4 = (double)_Dvar_GetFloat__YAMPBUdvar_t___Z(bg_plantInWaterDepth);
+        *local_c = (float)((double)*local_c - dVar4);
+        local_5c[0] = 1.0;
+        local_b0 = _CM_TracePointDown__YAHABTvec3_t__0HHAAT1_PAMPAT1__Z
+                             (auStack_78,auStack_88,0x811,0x3f00000,auStack_98,local_5c,0);
+        if ((local_5c[0] == 1.0) && ((local_b0 & 0x3f00000) == 0)) {
+          if ((cStack00000027 == '\0') &&
+             (cVar3 = _PM_Weapon_IsHoldingGrenade__YA_NPAUpmove_t___Z(piStack00000014),
+             cVar3 == '\0')) {
+            _PM_StartWeaponAnim__YAXPAUplayerState_s__HH_Z(iVar1,0x1a,0);
+          }
+          return 0;
+        }
+      }
+    }
   }
-  _AngleVectors__YAXABTvec3_t__PAT1_11_Z(iVar1 + 0x1f8,auStack_a8,0,0);
-  local_30 = (longlong)*(int *)(iVar2 + 0x6c4);
-  _Vec3Scale__YAXABTvec3_t__MAAT1__Z((double)local_30,auStack_a8);
-  local_28 = afStack_60;
-  local_20 = (longlong)*(int *)(iVar2 + 0x6c8);
-  afStack_60[0] = afStack_60[0] + (float)local_20;
-  if (*(int *)(iVar2 + 0x6d0) != 0) {
-    _Vec2NormalizeFast__YAXAATvec2_t___Z(auStack_a8);
-    local_18 = (longlong)*(int *)(iVar2 + 0x6d0);
-    _Vec2Mad__YAXABTvec2_t__M0AAT1__Z((double)local_18,auStack_68,iVar2,auStack_a8,auStack_68);
-  }
-  _Vec3Normalize__YAMAATvec3_t___Z(auStack_68);
-  _Vec3Copy__YAXABTvec3_t__AAT1__Z(iVar1 + 0x28,auStack_78);
-  local_10 = afStack_70;
-  afStack_70[0] = afStack_70[0] + *(float *)(iVar1 + 0x208);
-  _AddLeanToPosition__YAXAATvec3_t__MMMM_Z
-            ((double)*(float *)(iVar1 + 0x1fc),(double)*(float *)(iVar1 + 0x90),0x4030000000000000,
-             0x4034000000000000,auStack_78);
-  _Vec3Mad__YAXABTvec3_t__M0AAT1__Z
-            ((double)DAT_834da7d0,auStack_78,0xffffffff834e0000,auStack_68,auStack_88);
-  _DrawPlantDebug__YAXAATvec3_t__0_Z(auStack_78,auStack_88);
-  cVar3 = _Com_SessionMode_IsZombiesGame__YA_NXZ();
-  if (cVar3 != '\0') {
-    return 1;
-  }
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  return 1;
 }
 
 
@@ -6698,14 +6737,62 @@ undefined8 _PM_Weapon_IsHoldingGrenade__YA_NPAUpmove_t___Z(int *param_1)
 
 
 // 82E1BFF0  ?PM_AllowTacticalInsertion@@YA_NPAUpmove_t@@PBUplayerState_s@@@Z  (line unknown)
+// global tu6_player_jump_blocks_tac_insert 8545fe84 HighGlobal dvar_t * (4)
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Restarted to delay deadcode elimination for space: stack */
 
-void _PM_AllowTacticalInsertion__YA_NPAUpmove_t__PBUplayerState_s___Z(void)
+bool _PM_AllowTacticalInsertion__YA_NPAUpmove_t__PBUplayerState_s___Z
+               (undefined4 param_1,int param_2)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  char cVar1;
+  bool bVar2;
+  undefined4 uStack00000014;
+  int iStack0000001c;
+  undefined4 local_60;
+  undefined4 uStack_5c;
+  undefined4 uStack_58;
+  undefined4 uStack_54;
+  float local_50;
+  char local_36;
+  char local_35;
+  
+  local_60 = 0;
+  uStack_5c = 0;
+  uStack_58 = 0;
+  uStack_54 = 0;
+  if ((*(ulonglong *)(param_2 + 0x10) & 0x2000000) == 0) {
+    if (*(int *)(param_2 + 0xa4) == 0x3fe) {
+      uStack00000014 = param_1;
+      iStack0000001c = param_2;
+      cVar1 = _Dvar_GetBool__YA_NPBUdvar_t___Z(tu6_player_jump_blocks_tac_insert);
+      if (cVar1 == '\0') {
+        if ((*(uint *)(iStack0000001c + 0xc) & 0xa0000c) != 0) {
+          return false;
+        }
+      }
+      else if ((*(uint *)(iStack0000001c + 0xc) & 0xa0400c) != 0) {
+        return false;
+      }
+      _PM_playerTrace__YAXPAUpmove_t__PAUtrace_t__ABTvec3_t__222HH_Z
+                (uStack00000014,&local_60,iStack0000001c + 0x28,0xffffffff8217a234,
+                 0xffffffff8217a240,iStack0000001c + 0x28,*(undefined4 *)(iStack0000001c + 0x1a0),
+                 0x810011);
+      if ((local_35 == '\0') && (local_36 == '\0')) {
+        bVar2 = 1.0 <= local_50;
+      }
+      else {
+        bVar2 = false;
+      }
+    }
+    else {
+      bVar2 = false;
+    }
+  }
+  else {
+    bVar2 = false;
+  }
+  return bVar2;
 }
 
 

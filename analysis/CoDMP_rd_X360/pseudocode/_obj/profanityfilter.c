@@ -25,11 +25,9 @@ undefined8 _isBadWordFromList__YA_NPBD_Z(undefined4 param_1)
 }
 
 
-// 8253F090  clearGoodWords  (line unknown)
+// 8253F090  ?clearGoodWords@@YAXPAD@Z  (line unknown)
 
-/* void __cdecl clearGoodWords(char *) */
-
-void clearGoodWords(char *param_1)
+void _clearGoodWords__YAXPAD_Z(char *param_1)
 
 {
   char cVar1;
@@ -76,11 +74,104 @@ void clearGoodWords(char *param_1)
 
 // 8253F1A0  ?isBadWord@@YA_NW4ControllerIndex_t@@PBD@Z  (line unknown)
 
-void _isBadWord__YA_NW4ControllerIndex_t__PBD_Z(void)
+void _isBadWord__YA_NW4ControllerIndex_t__PBD_Z(undefined8 param_1,char *param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
+  char cVar1;
+  undefined8 uVar2;
+  int iVar3;
+  undefined1 auStack_698 [24];
+  WCHAR aWStack_680 [512];
+  short local_280;
+  WCHAR *local_27e;
+  char acStack_270 [512];
+  undefined1 *local_70;
+  char *local_6c;
+  char *local_68;
+  char *local_64;
+  char *local_60;
+  char *local_5c;
+  char *local_58;
+  char local_54;
+  char *local_50;
+  char *local_4c;
+  int local_48;
+  char *local_44;
+  char *local_40;
+  char *local_3c;
+  char *local_38;
+  char *local_34;
+  char *local_30;
+  
   __savegprlr_29();
+  local_6c = param_2;
+  do {
+    cVar1 = *local_6c;
+    local_6c = local_6c + 1;
+  } while (cVar1 != '\0');
+  local_64 = local_6c + (-1 - (int)param_2);
+  local_68 = param_2;
+  if (local_64 < (char *)0x200) {
+    local_58 = acStack_270;
+    local_60 = param_2;
+    local_5c = local_58;
+    do {
+      local_54 = *local_60;
+      *local_5c = local_54;
+      local_60 = local_60 + 1;
+      local_5c = local_5c + 1;
+    } while (local_54 != '\0');
+    _clearGoodWords__YAXPAD_Z(acStack_270);
+    XMemSet(aWStack_680,0,0x400);
+    local_4c = acStack_270;
+    local_50 = local_4c;
+    do {
+      cVar1 = *local_50;
+      local_50 = local_50 + 1;
+    } while (cVar1 != '\0');
+    local_48 = ((int)local_50 - (int)local_4c) + -1;
+    local_40 = acStack_270;
+    local_44 = local_40;
+    do {
+      cVar1 = *local_44;
+      local_44 = local_44 + 1;
+    } while (cVar1 != '\0');
+    local_3c = local_44 + (-1 - (int)local_40);
+    MultiByteToWideChar(0xfde9,0,acStack_270,(int)local_3c,aWStack_680,
+                        ((int)local_50 - (int)local_4c) * 2);
+    local_27e = aWStack_680;
+    local_34 = acStack_270;
+    local_38 = local_34;
+    do {
+      cVar1 = *local_38;
+      local_38 = local_38 + 1;
+    } while (cVar1 != '\0');
+    local_30 = local_38 + (-1 - (int)local_34);
+    local_280 = (short)local_30 + 1;
+    local_70 = auStack_698;
+    XGetLocale();
+    uVar2 = _GetLocaleString__YAPBDK_Z();
+    iVar3 = XStringVerify(0,uVar2,1,&local_280,10,auStack_698,0);
+    if (iVar3 == 0) {
+      if (**(int **)(local_70 + 2) != 0) {
+        uVar2 = _va__YAPADPBDZZ(0xffffffff820487f0,acStack_270);
+        _Com_Printf__YAXHPBDZZ(10,uVar2);
+        uVar2 = 1;
+        goto LAB_8253f43c;
+      }
+    }
+    else {
+      uVar2 = _va__YAPADPBDZZ(0xffffffff82048808,acStack_270);
+      _Com_Printf__YAXHPBDZZ(10,uVar2);
+    }
+    uVar2 = 0;
+  }
+  else {
+    uVar2 = 0;
+  }
+LAB_8253f43c:
+  __restgprlr_29(uVar2);
+  return;
 }
 
 

@@ -105,14 +105,12 @@ void __1bdMessage__UAA_XZ(undefined4 *param_1)
 }
 
 
-// 833E3438  getType  (line unknown)
+// 833E3438  ?getType@bdMessage@@QBAEXZ  (line unknown)
 
-/* public: unsigned char __cdecl bdMessage::getType(void)const  */
-
-uchar __thiscall bdMessage::getType(bdMessage *this)
+undefined1 _getType_bdMessage__QBAEXZ(int param_1)
 
 {
-  return (uchar)this[8];
+  return *(undefined1 *)(param_1 + 8);
 }
 
 

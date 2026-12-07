@@ -2,21 +2,80 @@
 
 // 8304B408  XGSetVertexBufferHeader  (line unknown)
 
-void XGSetVertexBufferHeader(void)
+void XGSetVertexBufferHeader
+               (undefined8 param_1,ulonglong param_2,undefined8 param_3,ulonglong param_4,
+               ulonglong param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  uint uVar1;
+  void *pvVar2;
+  uint *_Dst;
+  
+  uVar1 = __savegprlr_28();
+  if ((param_5 & 0xffffffff) == 0) {
+    _DXGRIP_XGRAPHICS__YAXPADZZ(0xffffffff821e79e0,0xffffffff8221971c);
+  }
+  if (0x3ffffff < uVar1) {
+    _DXGRIP_XGRAPHICS__YAXPADZZ(0xffffffff822196e4);
+  }
+  if (uVar1 == 0) {
+    _DXGRIP_XGRAPHICS__YAXPADZZ(0xffffffff822196a8);
+  }
+  if ((param_4 & 3) != 0) {
+    _DXGRIP_XGRAPHICS__YAXPADZZ(0xffffffff82219658,4);
+  }
+  _Dst = (uint *)param_5;
+  pvVar2 = memset(_Dst,0,0x20);
+  *_Dst = 1;
+  if ((param_2 & 4) != 0) {
+    *_Dst = 0x200001;
+  }
+  if ((param_2 & 0x200) != 0) {
+    *_Dst = *_Dst | 0x400000;
+  }
+  _Dst[1] = 1;
+  _Dst[5] = 0xffff0000;
+  _Dst[6] = (uint)param_4 | 3;
+  _Dst[7] = uVar1 & 0x3fffffc | _Dst[7] & 0x8000000 | 0x10000002;
+  __restgprlr_28(pvVar2);
+  return;
 }
 
 
 // 8304B508  XGSetIndexBufferHeader  (line unknown)
 
-void XGSetIndexBufferHeader(void)
+void XGSetIndexBufferHeader
+               (undefined8 param_1,ulonglong param_2,ulonglong param_3,undefined8 param_4,
+               uint param_5,ulonglong param_6)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  uint uVar1;
+  void *pvVar2;
+  uint *_Dst;
+  
+  uVar1 = __savegprlr_27();
+  if ((param_6 & 0xffffffff) == 0) {
+    _DXGRIP_XGRAPHICS__YAXPADZZ(0xffffffff821e79e0,0xffffffff8221972c);
+  }
+  if ((param_3 & 0xfffffff8) != 0) {
+    _DXGRIP_XGRAPHICS__YAXPADZZ(0xffffffff82201900);
+  }
+  _Dst = (uint *)param_6;
+  pvVar2 = memset(_Dst,0,0x20);
+  _Dst[7] = uVar1;
+  _Dst[1] = 1;
+  *_Dst = 2;
+  if ((param_2 & 4) != 0) {
+    *_Dst = 0x200002;
+  }
+  if ((param_2 & 0x200) != 0) {
+    *_Dst = *_Dst | 0x400000;
+  }
+  _Dst[6] = param_5;
+  _Dst[5] = 0xffff0000;
+  *_Dst = (uint)((param_3 & 0xffffffff) << 0x1d) | *_Dst;
+  __restgprlr_27(pvVar2);
+  return;
 }
 
 
@@ -205,51 +264,87 @@ LAB_8304b9b4:
 
 // 8304BA08  XGSetTextureHeader  (line unknown)
 
-void XGSetTextureHeader(void)
+void XGSetTextureHeader(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+                       undefined8 param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_24();
+  undefined8 uVar1;
+  
+  uVar1 = __savegprlr_24();
+  uVar1 = _SetBaseTextureHeader_XGRAPHICS__YAIIIIIKW4_D3DFORMAT__W4MIPPACKINGTYPE_D3D__HHIIIW4_D3DRESOURCETYPE__PAUD3DBaseTexture__PAI4_Z
+                    (uVar1,param_2,1,param_3,param_4,param_5,2,0);
+  __restgprlr_24(uVar1);
+  return;
 }
 
 
 // 8304BAA8  XGSetTextureHeaderEx  (line unknown)
 
-void XGSetTextureHeaderEx(void)
+void XGSetTextureHeaderEx
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+               undefined8 param_5,undefined8 param_6,ulonglong param_7)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_24();
+  undefined8 uVar1;
+  
+  uVar1 = __savegprlr_24();
+  uVar1 = _SetBaseTextureHeader_XGRAPHICS__YAIIIIIKW4_D3DFORMAT__W4MIPPACKINGTYPE_D3D__HHIIIW4_D3DRESOURCETYPE__PAUD3DBaseTexture__PAI4_Z
+                    (uVar1,param_2,1,param_3,param_4,param_5,~param_7 & 1,
+                     (param_7 & 0xffffffff) >> 1 & 1);
+  __restgprlr_24(uVar1);
+  return;
 }
 
 
 // 8304BB50  XGSetLineTextureHeader  (line unknown)
 
-void XGSetLineTextureHeader(void)
+void XGSetLineTextureHeader
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_25();
+  undefined8 uVar1;
+  
+  uVar1 = __savegprlr_25();
+  uVar1 = _SetBaseTextureHeader_XGRAPHICS__YAIIIIIKW4_D3DFORMAT__W4MIPPACKINGTYPE_D3D__HHIIIW4_D3DRESOURCETYPE__PAUD3DBaseTexture__PAI4_Z
+                    (uVar1,1,1,param_2,param_3,param_4,0,0);
+  __restgprlr_25(uVar1);
+  return;
 }
 
 
 // 8304BBE8  XGSetLineTextureHeaderEx  (line unknown)
 
-void XGSetLineTextureHeaderEx(void)
+void XGSetLineTextureHeaderEx
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+               undefined8 param_5,ulonglong param_6)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_24();
+  undefined8 uVar1;
+  
+  uVar1 = __savegprlr_24();
+  if ((param_6 & 0xfffffffc) != 0) {
+    _DXGRIP_XGRAPHICS__YAXPADZZ(0xffffffff82219978);
+  }
+  uVar1 = _SetBaseTextureHeader_XGRAPHICS__YAIIIIIKW4_D3DFORMAT__W4MIPPACKINGTYPE_D3D__HHIIIW4_D3DRESOURCETYPE__PAUD3DBaseTexture__PAI4_Z
+                    (uVar1,1,1,param_2,param_3,param_4,0,(param_6 & 0xffffffff) >> 1 & 1);
+  __restgprlr_24(uVar1);
+  return;
 }
 
 
 // 8304BC98  XGSetCubeTextureHeader  (line unknown)
 
-void XGSetCubeTextureHeader(void)
+void XGSetCubeTextureHeader
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_25();
+  undefined8 uVar1;
+  
+  uVar1 = __savegprlr_25();
+  uVar1 = _SetBaseTextureHeader_XGRAPHICS__YAIIIIIKW4_D3DFORMAT__W4MIPPACKINGTYPE_D3D__HHIIIW4_D3DRESOURCETYPE__PAUD3DBaseTexture__PAI4_Z
+                    (uVar1,uVar1,6,param_2,param_3,param_4,2,0);
+  __restgprlr_25(uVar1);
+  return;
 }
 
 
@@ -273,31 +368,78 @@ void XGSetArrayTextureHeaderEx
 
 // 8304BDD8  XGSetVolumeTextureHeader  (line unknown)
 
-void XGSetVolumeTextureHeader(void)
+void XGSetVolumeTextureHeader
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+               undefined8 param_5,undefined8 param_6)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_25();
+  undefined8 uVar1;
+  
+  uVar1 = __savegprlr_25();
+  uVar1 = _SetBaseTextureHeader_XGRAPHICS__YAIIIIIKW4_D3DFORMAT__W4MIPPACKINGTYPE_D3D__HHIIIW4_D3DRESOURCETYPE__PAUD3DBaseTexture__PAI4_Z
+                    (uVar1,param_2,param_3,param_4,param_5,param_6,2,0);
+  __restgprlr_25(uVar1);
+  return;
 }
 
 
 // 8304BE78  XGSetVolumeTextureHeaderEx  (line unknown)
 
-void XGSetVolumeTextureHeaderEx(void)
+void XGSetVolumeTextureHeaderEx
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+               undefined8 param_5,undefined8 param_6,undefined8 param_7,ulonglong param_8)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_23();
+  undefined8 uVar1;
+  
+  uVar1 = __savegprlr_23();
+  uVar1 = _SetBaseTextureHeader_XGRAPHICS__YAIIIIIKW4_D3DFORMAT__W4MIPPACKINGTYPE_D3D__HHIIIW4_D3DRESOURCETYPE__PAUD3DBaseTexture__PAI4_Z
+                    (uVar1,param_2,param_3,param_4,param_5,param_6,~param_8 & 1,
+                     (param_8 & 0xffffffff) >> 1 & 1);
+  __restgprlr_23(uVar1);
+  return;
 }
 
 
 // 8304BF20  XGOffsetBaseTextureAddress  (line unknown)
 
-void XGOffsetBaseTextureAddress(void)
+void XGOffsetBaseTextureAddress(undefined8 param_1,ulonglong param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  int iVar1;
+  int iVar2;
+  uint uVar3;
+  
+  iVar1 = __savegprlr_28();
+  if (iVar1 == 0) {
+    _DXGRIP_XGRAPHICS__YAXPADZZ(0xffffffff821e79e0,0xffffffff822194b4);
+  }
+  iVar2 = D3DResource_GetType(iVar1);
+  if ((((iVar2 != 3) && (iVar2 = D3DResource_GetType(iVar1), iVar2 != 0x12)) &&
+      (iVar2 = D3DResource_GetType(iVar1), iVar2 != 0x13)) &&
+     ((iVar2 = D3DResource_GetType(iVar1), iVar2 != 0x11 &&
+      (iVar2 = D3DResource_GetType(iVar1), iVar2 != 0x14)))) {
+    _DXGRIP_XGRAPHICS__YAXPADZZ(0xffffffff821e79e0,0xffffffff82219aa0);
+  }
+  if ((param_2 & 0xfff) != 0) {
+    _DXGRIP_XGRAPHICS__YAXPADZZ(0xffffffff82219a48,0x1000);
+  }
+  uVar3 = D3DBaseTexture_GetLevelCount(iVar1);
+  if ((1 < uVar3) && ((param_3 & 0xfff) != 0)) {
+    _DXGRIP_XGRAPHICS__YAXPADZZ(0xffffffff822199f0,0x1000);
+  }
+  *(uint *)(iVar1 + 0x20) =
+       *(uint *)(iVar1 + 0x20) & 0xfff |
+       (*(uint *)(iVar1 + 0x20) & 0xfffff000) + (int)param_2 & 0xfffff000;
+  uVar3 = D3DBaseTexture_GetLevelCount(iVar1);
+  if (1 < uVar3) {
+    *(uint *)(iVar1 + 0x30) =
+         *(uint *)(iVar1 + 0x30) & 0xfff |
+         (*(uint *)(iVar1 + 0x30) & 0xfffff000) + (int)param_3 & 0xfffff000;
+  }
+  _PIXReportNewTextureInternal__YAJPAUD3DBaseTexture__HH_Z(iVar1,0,1);
+  __restgprlr_28();
+  return;
 }
 
 

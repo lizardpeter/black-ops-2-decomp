@@ -90,3 +90,47 @@ LAB_82817bd4:
   82817BF8  908100FC             stw r4,0xfc(r1)
   82817BFC  90A10104             stw r5,0x104(r1)
   82817C00  90C1010C             stw r6,0x10c(r1)
+  82817C04  1BE00774             vspltisw128 vr63,0x0
+  82817C08  396100C0             addi r11,r1,0xc0
+  82817C0C  13E059C7             stvx128 vr63,0,r11
+  82817C10  394100C0             addi r10,r1,0xc0
+  82817C14  13C050C7             lvx128 vr62,0,r10
+  82817C18  39210050             addi r9,r1,0x50
+  82817C1C  13C049C7             stvx128 vr62,0,r9
+  82817C20  38A100A0             addi r5,r1,0xa0
+  82817C24  810100F4             lwz r8,0xf4(r1)
+  82817C28  3888000C             addi r4,r8,0xc
+  82817C2C  806100FC             lwz r3,0xfc(r1)
+  82817C30  4BB31FE9             bl 0x82349c18
+  82817C34  38A100B0             addi r5,r1,0xb0
+  82817C38  80E100F4             lwz r7,0xf4(r1)
+  82817C3C  38870018             addi r4,r7,0x18
+  82817C40  386100A0             addi r3,r1,0xa0
+  82817C44  4BB57785             bl 0x8236f3c8
+  82817C48  38A100A0             addi r5,r1,0xa0
+  82817C4C  80C100F4             lwz r6,0xf4(r1)
+  82817C50  3886000C             addi r4,r6,0xc
+  82817C54  80610104             lwz r3,0x104(r1)
+  82817C58  4BB31FC1             bl 0x82349c18
+  82817C5C  38A10090             addi r5,r1,0x90
+  82817C60  808100F4             lwz r4,0xf4(r1)
+  82817C64  38840018             addi r4,r4,0x18
+  82817C68  386100A0             addi r3,r1,0xa0
+  82817C6C  4BB5775D             bl 0x8236f3c8
+  82817C70  3C608200             lis r3,-0x7e00
+  82817C74  C0032170             lfs f0,0x2170(r3)
+  82817C78  D0010060             stfs f0,0x60(r1)
+  82817C7C  80E1010C             lwz r7,0x10c(r1)
+  82817C80  38C10090             addi r6,r1,0x90
+  82817C84  38A100B0             addi r5,r1,0xb0
+  82817C88  38810050             addi r4,r1,0x50
+  82817C8C  816100F4             lwz r11,0xf4(r1)
+  82817C90  806B0004             lwz r3,0x4(r11)
+  82817C94  4820B3D5             bl 0x82a23068
+  82817C98  7C6A0034             cntlzw r10,r3
+  82817C9C  7D490034             cntlzw r9,r10
+  82817CA0  5523DFFE             rlwinm r3,r9,0x1b,0x1f,0x1f
+  82817CA4  382100E0             addi r1,r1,0xe0
+  82817CA8  8181FFF8             lwz r12,-0x8(r1)
+  82817CAC  7D8803A6             mtspr LR,r12
+  82817CB0  4E800020             blr

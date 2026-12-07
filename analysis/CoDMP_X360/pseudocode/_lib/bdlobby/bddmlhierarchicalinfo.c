@@ -55,11 +55,73 @@ bdDMLHierarchicalInfo::_scalar_deleting_destructor_(bdDMLHierarchicalInfo *this,
 
 // 82C2D6F8  ?deserialize@bdDMLHierarchicalInfo@@UAA_NV?$bdReference@VbdByteBuffer@@@@@Z  (line unknown)
 
-void _deserialize_bdDMLHierarchicalInfo__UAA_NV__bdReference_VbdByteBuffer_____Z(void)
+void _deserialize_bdDMLHierarchicalInfo__UAA_NV__bdReference_VbdByteBuffer_____Z
+               (undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  uint uVar1;
+  bool bVar2;
+  longlong lVar3;
+  char cVar4;
+  uint *puVar5;
+  longlong lVar6;
+  uint *puVar8;
+  undefined8 uVar7;
+  char in_RESERVE;
+  byte in_cr0;
+  undefined1 local_30 [48];
+  
+  lVar3 = __savegprlr_29();
+  puVar5 = (uint *)param_2;
+  if ((ulonglong)*puVar5 != 0) {
+    lVar6 = (ulonglong)*puVar5 + 4;
+    do {
+      puVar8 = (uint *)lVar6;
+      if (in_RESERVE != '\0') {
+        uVar1 = storeWordConditionalIndexed((ulonglong)*puVar8 + 1,0,lVar6);
+        *puVar8 = uVar1;
+        in_cr0 = 2;
+      }
+    } while (!(bool)(in_cr0 >> 1 & 1));
+  }
+  cVar4 = _deserialize_bdDMLInfo__UAA_NV__bdReference_VbdByteBuffer_____Z(lVar3,local_30);
+  if (cVar4 == '\0') {
+LAB_82c2d770:
+    bVar2 = false;
+  }
+  else {
+    cVar4 = _readUInt32_bdByteBuffer__QAA_NAAI_Z(*puVar5,lVar3 + 0x114);
+    bVar2 = true;
+    if (cVar4 == '\0') goto LAB_82c2d770;
+  }
+  if (bVar2) {
+    cVar4 = _readUInt32_bdByteBuffer__QAA_NAAI_Z(*puVar5,lVar3 + 0x118);
+    bVar2 = true;
+    if (cVar4 == '\0') goto LAB_82c2d794;
+  }
+  else {
+LAB_82c2d794:
+    bVar2 = false;
+  }
+  if (bVar2) {
+    cVar4 = _readUInt32_bdByteBuffer__QAA_NAAI_Z(*puVar5,lVar3 + 0x11c);
+    bVar2 = true;
+    if (cVar4 == '\0') goto LAB_82c2d7b8;
+  }
+  else {
+LAB_82c2d7b8:
+    bVar2 = false;
+  }
+  if (bVar2) {
+    cVar4 = _readUInt32_bdByteBuffer__QAA_NAAI_Z(*puVar5,lVar3 + 0x120);
+    uVar7 = 1;
+    if (cVar4 != '\0') goto LAB_82c2d7e0;
+  }
+  uVar7 = 0;
+LAB_82c2d7e0:
+  __1__bdReference_VbdByteBuffer____QAA_XZ(param_2);
+  __restgprlr_29(uVar7);
+  return;
 }
 
 

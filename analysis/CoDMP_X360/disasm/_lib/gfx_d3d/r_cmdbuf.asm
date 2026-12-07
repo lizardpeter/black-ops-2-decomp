@@ -72,6 +72,87 @@ LAB_82ce6804:
 ; 82CE6868  ?R_ShutdownCmdBuf@@YAXPAUGfxCmdBuf@@@Z  (line unknown)
   82CE6868  7D8802A6             mfspr r12,LR
   82CE686C  4801A1C1             bl 0x82d00a2c
+  82CE6870  9421FF70             stwu r1,-0x90(r1)
+  82CE6874  3D608509             lis r11,-0x7af7
+  82CE6878  A1430004             lhz r10,0x4(r3)
+  82CE687C  7C7B1B78             or r27,r3,r3
+  82CE6880  3B2B7188             addi r25,r11,0x7188
+  82CE6884  A1630006             lhz r11,0x6(r3)
+  82CE6888  1D4A0044             mulli r10,r10,0x44
+  82CE688C  7D2A5A14             add r9,r10,r11
+  82CE6890  39190014             addi r8,r25,0x14
+  82CE6894  552B103A             rlwinm r11,r9,0x2,0x0,0x1d
+  82CE6898  7CEB402E             lwzx r7,r11,r8
+  82CE689C  2F070000             cmpwi cr6,r7,0x0
+  82CE68A0  419A00F4             beq cr6,0x82ce6994
+  82CE68A4  3959009C             addi r10,r25,0x9c
+  82CE68A8  7F4B502E             lwzx r26,r11,r10
+  82CE68AC  2B1A0000             cmplwi cr6,r26,0x0
+  82CE68B0  409A0038             bne cr6,0x82ce68e8
+  82CE68B4  3D608226             lis r11,-0x7dda
+  82CE68B8  3D408223             lis r10,-0x7ddd
+  82CE68BC  3D208224             lis r9,-0x7ddc
+  82CE68C0  38EBC6DA             subi r7,r11,0x3926
+  82CE68C4  38CA5EA4             addi r6,r10,0x5ea4
+  82CE68C8  38692374             addi r3,r9,0x2374
+  82CE68CC  38A00000             li r5,0x0
+  82CE68D0  38800031             li r4,0x31
+  82CE68D4  4B9A9BA5             bl 0x82690478
+  82CE68D8  5468063E             rlwinm r8,r3,0x0,0x18,0x1f
+  82CE68DC  2B080000             cmplwi cr6,r8,0x0
+  82CE68E0  409A0008             bne cr6,0x82ce68e8
+  82CE68E4  0FE00016             twi r0,0x16
+LAB_82ce68e8:
+  82CE68E8  4BF9CA59             bl 0x82c83340
+  82CE68EC  7F43D378             or r3,r26,r26
+  82CE68F0  4BE4B591             bl 0x82b31e80
+  82CE68F4  3F80841E             lis r28,-0x7be2
+LAB_82ce68f8:
+  82CE68F8  7F43D378             or r3,r26,r26
+  82CE68FC  4BE4A1B5             bl 0x82b30ab0
+  82CE6900  7C7E1B78             or r30,r3,r3
+  82CE6904  2F030000             cmpwi cr6,r3,0x0
+  82CE6908  41980014             blt cr6,0x82ce691c
+  82CE690C  817CE410             lwz r11,-0x1bf0(r28)
+  82CE6910  2F0B0000             cmpwi cr6,r11,0x0
+  82CE6914  409AFFE4             bne cr6,0x82ce68f8
+  82CE6918  48000044             b 0x82ce695c
+LAB_82ce691c:
+  82CE691C  3D608224             lis r11,-0x7ddc
+  82CE6920  3FE08509             lis r31,-0x7af7
+  82CE6924  3BAB2398             addi r29,r11,0x2398
+LAB_82ce6928:
+  82CE6928  817F7180             lwz r11,0x7180(r31)
+  82CE692C  7FC3F378             or r3,r30,r30
+  82CE6930  396B0001             addi r11,r11,0x1
+  82CE6934  917F7180             stw r11,0x7180(r31)
+  82CE6938  4BF726F9             bl 0x82c59030
+  82CE693C  7C661B78             or r6,r3,r3
+  82CE6940  7FA4EB78             or r4,r29,r29
+  82CE6944  38A0004B             li r5,0x4b
+  82CE6948  38600000             li r3,0x0
+  82CE694C  4B90F3F5             bl 0x825f5d40
+  82CE6950  817CE410             lwz r11,-0x1bf0(r28)
+  82CE6954  2F0B0000             cmpwi cr6,r11,0x0
+  82CE6958  409AFFD0             bne cr6,0x82ce6928
+LAB_82ce695c:
+  82CE695C  7F43D378             or r3,r26,r26
+  82CE6960  4BE4B569             bl 0x82b31ec8
+  82CE6964  4BF9C9F5             bl 0x82c83358
+  82CE6968  A0FB0004             lhz r7,0x4(r27)
+  82CE696C  A15B0006             lhz r10,0x6(r27)
+  82CE6970  39390014             addi r9,r25,0x14
+  82CE6974  1D670044             mulli r11,r7,0x44
+  82CE6978  7CCB5214             add r6,r11,r10
+  82CE697C  39000000             li r8,0x0
+  82CE6980  54C5103A             rlwinm r5,r6,0x2,0x0,0x1d
+  82CE6984  38800000             li r4,0x0
+  82CE6988  38600000             li r3,0x0
+  82CE698C  7D05492E             stwx r8,r5,r9
+  82CE6990  4BF9CBC1             bl 0x82c83550
+LAB_82ce6994:
+  82CE6994  38210090             addi r1,r1,0x90
+  82CE6998  4801A0E4             b 0x82d00a7c
 
 ; 82CE69A0  ?R_InitContext@@YAXPBUGfxBackEndData@@PAUGfxCmdBuf@@@Z  (line unknown)
   82CE69A0  3D608509             lis r11,-0x7af7

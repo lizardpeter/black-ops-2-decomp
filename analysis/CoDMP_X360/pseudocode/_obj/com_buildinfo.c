@@ -24,41 +24,32 @@ undefined4 _Com_GetBuildNumber__YAHXZ(void)
 }
 
 
-// 825E7CA0  Com_GetBuildMachine  (line unknown)
+// 825E7CA0  ?Com_GetBuildMachine@@YAPBDXZ  (line unknown)
 // global BUILD_MACHINE 82d75f34 HighGlobal undefined * (4)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* char const * __cdecl Com_GetBuildMachine(void) */
-
-char * Com_GetBuildMachine(void)
+undefined * _Com_GetBuildMachine__YAPBDXZ(void)
 
 {
   return BUILD_MACHINE;
 }
 
 
-// 825E7CB0  Com_GetBuildTime  (line unknown)
+// 825E7CB0  ?Com_GetBuildTime@@YAPBDXZ  (line unknown)
 // global BUILD_TIME 82d75f38 HighGlobal undefined * (4)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* char const * __cdecl Com_GetBuildTime(void) */
-
-char * Com_GetBuildTime(void)
+undefined * _Com_GetBuildTime__YAPBDXZ(void)
 
 {
   return BUILD_TIME;
 }
 
 
-// 825E7CC0  Com_GetBuildDisplayName  (line unknown)
+// 825E7CC0  ?Com_GetBuildDisplayName@@YAPBDXZ  (line unknown)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* char const * __cdecl Com_GetBuildDisplayName(void) */
-
-char * Com_GetBuildDisplayName(void)
+undefined8 _Com_GetBuildDisplayName__YAPBDXZ(void)
 
 {
-  return "Call of Duty Multiplayer - Release";
+  return 0xffffffff8209daac;
 }
 
 
@@ -71,39 +62,30 @@ undefined8 _Com_GetBuildName__YAPBDXZ(void)
 }
 
 
-// 825E7CE0  Com_GetBuildBaseName  (line unknown)
+// 825E7CE0  ?Com_GetBuildBaseName@@YAPBDXZ  (line unknown)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* char const * __cdecl Com_GetBuildBaseName(void) */
-
-char * Com_GetBuildBaseName(void)
+undefined8 _Com_GetBuildBaseName__YAPBDXZ(void)
 
 {
-  return "COD_T6";
+  return 0xffffffff8209dadc;
 }
 
 
-// 825E7CF0  Com_GetBuildConfig  (line unknown)
+// 825E7CF0  ?Com_GetBuildConfig@@YAPBDXZ  (line unknown)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* char const * __cdecl Com_GetBuildConfig(void) */
-
-char * Com_GetBuildConfig(void)
+undefined8 _Com_GetBuildConfig__YAPBDXZ(void)
 
 {
-  return "Release";
+  return 0xffffffff8209dae4;
 }
 
 
-// 825E7D00  Com_GetBuildMode  (line unknown)
+// 825E7D00  ?Com_GetBuildMode@@YAPBDXZ  (line unknown)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* char const * __cdecl Com_GetBuildMode(void) */
-
-char * Com_GetBuildMode(void)
+undefined8 _Com_GetBuildMode__YAPBDXZ(void)
 
 {
-  return "Multiplayer";
+  return 0xffffffff8209daec;
 }
 
 
@@ -117,12 +99,47 @@ undefined4 _Com_GetChangelist__YAHXZ(void)
 
 
 // 825E7D20  ?ParseBuildInfo@@YAXXZ  (line unknown)
+// global DAT_83cc46dc 83cc46dc HighGlobal char (1)
+// global DAT_83cc46d8 83cc46d8 HighGlobal int (4)
+// global DAT_83cc4658 83cc4658 HighGlobal char (1)
+// global DAT_83cc46d7 83cc46d7 HighGlobal undefined1 (1)
 
 void _ParseBuildInfo__YAXXZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  int iVar1;
+  FILE *_File;
+  char *pcVar2;
+  char acStack_120 [288];
+  
+  iVar1 = __savegprlr_29();
+  if (DAT_83cc46dc == '\0') {
+    DAT_83cc46dc = '\x01';
+    DAT_83cc46d8 = 0;
+    DAT_83cc4658[0] = 'u';
+    DAT_83cc4658[1] = 'n';
+    DAT_83cc4658[2] = 'k';
+    DAT_83cc4658[3] = 'n';
+    DAT_83cc4658[4] = 'o';
+    DAT_83cc4658[5] = 'w';
+    DAT_83cc4658[6] = 'n';
+    DAT_83cc4658[7] = '\0';
+    _File = fopen("d:\\.buildinfo","rt");
+    iVar1 = 0;
+    if (_File != (FILE *)0x0) {
+      fgets(acStack_120,0x100,_File);
+      pcVar2 = strrchr(acStack_120,0x2c);
+      if (pcVar2 != (char *)0x0) {
+        *pcVar2 = '\0';
+        strncpy(DAT_83cc4658,acStack_120,0x7f);
+        DAT_83cc46d7 = 0;
+        DAT_83cc46d8 = atoi(pcVar2 + 1);
+      }
+      iVar1 = fclose(_File);
+    }
+  }
+  __restgprlr_29(iVar1);
+  return;
 }
 
 

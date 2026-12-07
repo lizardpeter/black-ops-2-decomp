@@ -9,7 +9,7 @@
   82B81244  90E30010             stw r7,0x10(r3)
   82B81248  4E800020             blr
 
-; 82B81250  SeekTo  (line unknown)
+; 82B81250  ?SeekTo@CBaseEndianBuffer@@QAAJK@Z  (line unknown)
   82B81250  81630008             lwz r11,0x8(r3)
   82B81254  7F045840             cmplw cr6,r4,r11
   82B81258  40990010             ble cr6,0x82b81268
@@ -139,7 +139,7 @@ LAB_82b813fc:
   82B8140C  EBE1FFF0             ld r31,-0x10(r1)
   82B81410  4E800020             blr
 
-; 82B81418  WriteWords  (line unknown)
+; 82B81418  ?WriteWords@CBaseEndianBuffer@@QAAJPAGK@Z  (line unknown)
   82B81418  81430008             lwz r10,0x8(r3)
   82B8141C  54A9083C             rlwinm r9,r5,0x1,0x0,0x1e
   82B81420  8163000C             lwz r11,0xc(r3)
@@ -178,7 +178,7 @@ LAB_82b81490:
   82B81490  38600000             li r3,0x0
   82B81494  4E800020             blr
 
-; 82B81498  WriteDwords  (line unknown)
+; 82B81498  ?WriteDwords@CBaseEndianBuffer@@QAAJPAKK@Z  (line unknown)
   82B81498  81430008             lwz r10,0x8(r3)
   82B8149C  54A9103A             rlwinm r9,r5,0x2,0x0,0x1d
   82B814A0  8163000C             lwz r11,0xc(r3)
@@ -219,7 +219,7 @@ LAB_82b81518:
   82B81518  38600000             li r3,0x0
   82B8151C  4E800020             blr
 
-; 82B81520  WriteQwords  (line unknown)
+; 82B81520  ?WriteQwords@CBaseEndianBuffer@@QAAJPA_KK@Z  (line unknown)
   82B81520  81430008             lwz r10,0x8(r3)
   82B81524  54A91838             rlwinm r9,r5,0x3,0x0,0x1c
   82B81528  8163000C             lwz r11,0xc(r3)
@@ -269,7 +269,7 @@ LAB_82b815c4:
   82B815C4  38600000             li r3,0x0
   82B815C8  4E800020             blr
 
-; 82B815D0  AppendBytes  (line unknown)
+; 82B815D0  ?AppendBytes@CBaseEndianBuffer@@QAAJK@Z  (line unknown)
   82B815D0  81230008             lwz r9,0x8(r3)
   82B815D4  7C6B1B78             or r11,r3,r3
   82B815D8  8143000C             lwz r10,0xc(r3)
@@ -285,7 +285,7 @@ LAB_82b815f4:
   82B815FC  914B000C             stw r10,0xc(r11)
   82B81600  4E800020             blr
 
-; 82B81608  GetByte  (line unknown)
+; 82B81608  ?GetByte@CBaseEndianBuffer@@QAAJPAE@Z  (line unknown)
   82B81608  7D8802A6             mfspr r12,LR
   82B8160C  9181FFF8             stw r12,-0x8(r1)
   82B81610  FBE1FFF0             std r31,-0x10(r1)

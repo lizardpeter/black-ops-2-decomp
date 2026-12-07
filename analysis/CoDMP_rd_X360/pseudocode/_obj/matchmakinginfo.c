@@ -386,25 +386,22 @@ undefined8 _sizeOf_MatchMakingInfo__UAAIXZ(void)
 }
 
 
-// 825DA1E0  doUpdate  (line unknown)
+// 825DA1E0  ?doUpdate@MatchMakingInfo@@QAA_NHII@Z  (line unknown)
 // global DAT_83dc5c10 register:0000002c HighGlobal uint (4)
 
-/* public: bool __cdecl MatchMakingInfo::doUpdate(int,unsigned int,unsigned int) */
-
-bool __thiscall
-MatchMakingInfo::doUpdate(MatchMakingInfo *this,int param_1,uint param_2,uint param_3)
+bool _doUpdate_MatchMakingInfo__QAA_NHII_Z(int param_1,int param_2,uint param_3,uint param_4)
 
 {
-  bool local_10;
+  undefined1 local_10;
   
   local_10 = false;
-  if (*(int *)(this + 0x174) != 0) {
-    DAT_83dc5c10 = DAT_83dc5c10 + param_1;
-    local_10 = param_3 <= DAT_83dc5c10;
+  if (*(int *)(param_1 + 0x174) != 0) {
+    DAT_83dc5c10 = DAT_83dc5c10 + param_2;
+    local_10 = param_4 <= DAT_83dc5c10;
     if (local_10) {
       DAT_83dc5c10 = 0;
     }
-    if ((param_2 <= DAT_83dc5c10) && (*(int *)(this + 0x170) != 0)) {
+    if ((param_3 <= DAT_83dc5c10) && (*(int *)(param_1 + 0x170) != 0)) {
       DAT_83dc5c10 = 0;
       local_10 = true;
     }

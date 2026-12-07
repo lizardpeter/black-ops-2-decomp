@@ -25,6 +25,81 @@ LAB_825f7724:
   825F7738  90C10070             stw r6,0x70(r1)
 LAB_825f773c:
   825F773C  4839A385             bl 0x82991ac0
+  825F7740  80A10094             lwz r5,0x94(r1)
+  825F7744  80850370             lwz r4,0x370(r5)
+  825F7748  80640834             lwz r3,0x834(r4)
+  825F774C  90610054             stw r3,0x54(r1)
+  825F7750  48000010             b 0x825f7760
+LAB_825f7754:
+  825F7754  81610054             lwz r11,0x54(r1)
+  825F7758  394B0001             addi r10,r11,0x1
+  825F775C  91410054             stw r10,0x54(r1)
+LAB_825f7760:
+  825F7760  81210094             lwz r9,0x94(r1)
+  825F7764  81090370             lwz r8,0x370(r9)
+  825F7768  80E80838             lwz r7,0x838(r8)
+  825F776C  80C10054             lwz r6,0x54(r1)
+  825F7770  7F063800             cmpw cr6,r6,r7
+  825F7774  419A00CC             beq cr6,0x825f7840
+  825F7778  80A10054             lwz r5,0x54(r1)
+  825F777C  54A4067E             rlwinm r4,r5,0x0,0x19,0x1f
+  825F7780  9081005C             stw r4,0x5c(r1)
+  825F7784  80610094             lwz r3,0x94(r1)
+  825F7788  8161005C             lwz r11,0x5c(r1)
+  825F778C  556A2036             rlwinm r10,r11,0x4,0x0,0x1b
+  825F7790  81230364             lwz r9,0x364(r3)
+  825F7794  7D095214             add r8,r9,r10
+  825F7798  91010060             stw r8,0x60(r1)
+  825F779C  80E10094             lwz r7,0x94(r1)
+  825F77A0  80C70360             lwz r6,0x360(r7)
+  825F77A4  80A1005C             lwz r5,0x5c(r1)
+  825F77A8  7C8628AE             lbzx r4,r6,r5
+  825F77AC  98810058             stb r4,0x58(r1)
+  825F77B0  88610058             lbz r3,0x58(r1)
+  825F77B4  2F030000             cmpwi cr6,r3,0x0
+  825F77B8  409A0048             bne cr6,0x825f7800
+  825F77BC  81610094             lwz r11,0x94(r1)
+  825F77C0  894B02D6             lbz r10,0x2d6(r11)
+  825F77C4  91410068             stw r10,0x68(r1)
+  825F77C8  388003FE             li r4,0x3fe
+  825F77CC  80610068             lwz r3,0x68(r1)
+  825F77D0  4BE64CE9             bl 0x8245c4b8
+  825F77D4  90610064             stw r3,0x64(r1)
+  825F77D8  39200000             li r9,0x0
+  825F77DC  39000000             li r8,0x0
+  825F77E0  80E10060             lwz r7,0x60(r1)
+  825F77E4  80C10064             lwz r6,0x64(r1)
+  825F77E8  3CA08200             lis r5,-0x7e00
+  825F77EC  C0252170             lfs f1,0x2170(r5)
+  825F77F0  38800000             li r4,0x0
+  825F77F4  80610060             lwz r3,0x60(r1)
+  825F77F8  8063000C             lwz r3,0xc(r3)
+  825F77FC  486347E5             bl 0x82c2bfe0
+LAB_825f7800:
+  825F7800  7C2004AC             sync 0x1
+  825F7804  81610094             lwz r11,0x94(r1)
+  825F7808  814B0370             lwz r10,0x370(r11)
+  825F780C  392A0834             addi r9,r10,0x834
+  825F7810  9121006C             stw r9,0x6c(r1)
+  825F7814  8101006C             lwz r8,0x6c(r1)
+LAB_825f7818:
+  825F7818  7CC000A6             mfmsr r6
+  825F781C  7DA10164             mtmsrd r13,1
+  825F7820  7CE04028             lwarx r7,0,r8
+  825F7824  38E70001             addi r7,r7,0x1
+  825F7828  7CE0412D             stwcx. r7,0,r8
+  825F782C  7CC10164             mtmsrd r6,1
+  825F7830  4082FFE8             bne 0x825f7818
+  825F7834  7CE53B78             or r5,r7,r7
+  825F7838  90A10074             stw r5,0x74(r1)
+  825F783C  4BFFFF18             b 0x825f7754
+LAB_825f7840:
+  825F7840  4839A341             bl 0x82991b80
+  825F7844  48A5670D             bl 0x8304df50
+  825F7848  38210080             addi r1,r1,0x80
+  825F784C  8181FFF8             lwz r12,-0x8(r1)
+  825F7850  7D8803A6             mtspr LR,r12
+  825F7854  4E800020             blr
 
 ; 825F7858  ?FxAction_AllocPPUAction@@YAPATFxPPUAction@@PBUFxSystem@@EPAH@Z  (line unknown)
   825F7858  7D8802A6             mfspr r12,LR

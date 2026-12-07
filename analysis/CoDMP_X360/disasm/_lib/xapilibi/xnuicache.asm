@@ -35,10 +35,67 @@
 ; 82B6FC38  XNuiCacheBiometricRetrieve  (line unknown)
   82B6FC38  7D8802A6             mfspr r12,LR
   82B6FC3C  48190DF9             bl 0x82d00a34
+  82B6FC40  9421FF60             stwu r1,-0xa0(r1)
+  82B6FC44  7C7F1B78             or r31,r3,r3
+  82B6FC48  7C9E2378             or r30,r4,r4
+  82B6FC4C  7CBD2B78             or r29,r5,r5
+  82B6FC50  7CDC3378             or r28,r6,r6
+  82B6FC54  7CFB3B78             or r27,r7,r7
+  82B6FC58  7DAD6B78             or r13,r13,r13
+  82B6FC5C  39410050             addi r10,r1,0x50
+  82B6FC60  39600000             li r11,0x0
+  82B6FC64  7BC90020             rldicl r9,r30,0x0,0x20
+  82B6FC68  3C800002             lis r4,0x2
+  82B6FC6C  38E00018             li r7,0x18
+  82B6FC70  F96A0000             std r11,0x0(r10)
+  82B6FC74  38C10050             addi r6,r1,0x50
+  82B6FC78  F96A0008             std r11,0x8(r10)
+  82B6FC7C  7F65DB78             or r5,r27,r27
+  82B6FC80  F96A0010             std r11,0x10(r10)
+  82B6FC84  FBE10050             std r31,0x50(r1)
+  82B6FC88  6084A008             ori r4,r4,0xa008
+  82B6FC8C  F9210058             std r9,0x58(r1)
+  82B6FC90  386000FE             li r3,0xfe
+  82B6FC94  93A10060             stw r29,0x60(r1)
+  82B6FC98  93810064             stw r28,0x64(r1)
+  82B6FC9C  481CBEF5             bl 0x82d3bb90
+  82B6FCA0  7C7F1B78             or r31,r3,r3
+  82B6FCA4  7DCE7378             or r14,r14,r14
+  82B6FCA8  7FE3FB78             or r3,r31,r31
+  82B6FCAC  382100A0             addi r1,r1,0xa0
+  82B6FCB0  48190DD4             b 0x82d00a84
 
 ; 82B6FCB8  XNuiCacheBiometricStore  (line unknown)
   82B6FCB8  7D8802A6             mfspr r12,LR
   82B6FCBC  48190D79             bl 0x82d00a34
+  82B6FCC0  9421FF60             stwu r1,-0xa0(r1)
+  82B6FCC4  7C7F1B78             or r31,r3,r3
+  82B6FCC8  7C9E2378             or r30,r4,r4
+  82B6FCCC  7CBD2B78             or r29,r5,r5
+  82B6FCD0  7CDC3378             or r28,r6,r6
+  82B6FCD4  7CFB3B78             or r27,r7,r7
+  82B6FCD8  7DAD6B78             or r13,r13,r13
+  82B6FCDC  39410050             addi r10,r1,0x50
+  82B6FCE0  39600000             li r11,0x0
+  82B6FCE4  3C800002             lis r4,0x2
+  82B6FCE8  38E00018             li r7,0x18
+  82B6FCEC  38C10050             addi r6,r1,0x50
+  82B6FCF0  F96A0000             std r11,0x0(r10)
+  82B6FCF4  7F65DB78             or r5,r27,r27
+  82B6FCF8  F96A0008             std r11,0x8(r10)
+  82B6FCFC  6084A007             ori r4,r4,0xa007
+  82B6FD00  F96A0010             std r11,0x10(r10)
+  82B6FD04  FBE10050             std r31,0x50(r1)
+  82B6FD08  386000FE             li r3,0xfe
+  82B6FD0C  FBC10058             std r30,0x58(r1)
+  82B6FD10  93A10060             stw r29,0x60(r1)
+  82B6FD14  93810064             stw r28,0x64(r1)
+  82B6FD18  481CBE79             bl 0x82d3bb90
+  82B6FD1C  7C7F1B78             or r31,r3,r3
+  82B6FD20  7DCE7378             or r14,r14,r14
+  82B6FD24  7FE3FB78             or r3,r31,r31
+  82B6FD28  382100A0             addi r1,r1,0xa0
+  82B6FD2C  48190D58             b 0x82d00a84
 
 ; 82B6FD30  XNuiCacheSessionInvalidate  (line unknown)
   82B6FD30  7D8802A6             mfspr r12,LR
@@ -75,7 +132,64 @@
 ; 82B6FDA8  XNuiCacheSessionRetrieve  (line unknown)
   82B6FDA8  7D8802A6             mfspr r12,LR
   82B6FDAC  48190C89             bl 0x82d00a34
+  82B6FDB0  9421FF60             stwu r1,-0xa0(r1)
+  82B6FDB4  7C7F1B78             or r31,r3,r3
+  82B6FDB8  7C9E2378             or r30,r4,r4
+  82B6FDBC  7CBD2B78             or r29,r5,r5
+  82B6FDC0  7CDC3378             or r28,r6,r6
+  82B6FDC4  7CFB3B78             or r27,r7,r7
+  82B6FDC8  7DAD6B78             or r13,r13,r13
+  82B6FDCC  39410050             addi r10,r1,0x50
+  82B6FDD0  39600000             li r11,0x0
+  82B6FDD4  7BC90020             rldicl r9,r30,0x0,0x20
+  82B6FDD8  3C800002             lis r4,0x2
+  82B6FDDC  38E00018             li r7,0x18
+  82B6FDE0  F96A0000             std r11,0x0(r10)
+  82B6FDE4  38C10050             addi r6,r1,0x50
+  82B6FDE8  F96A0008             std r11,0x8(r10)
+  82B6FDEC  7F65DB78             or r5,r27,r27
+  82B6FDF0  F96A0010             std r11,0x10(r10)
+  82B6FDF4  93E10050             stw r31,0x50(r1)
+  82B6FDF8  6084A005             ori r4,r4,0xa005
+  82B6FDFC  F9210058             std r9,0x58(r1)
+  82B6FE00  386000FE             li r3,0xfe
+  82B6FE04  93A10060             stw r29,0x60(r1)
+  82B6FE08  93810064             stw r28,0x64(r1)
+  82B6FE0C  481CBD85             bl 0x82d3bb90
+  82B6FE10  7C7F1B78             or r31,r3,r3
+  82B6FE14  7DCE7378             or r14,r14,r14
+  82B6FE18  7FE3FB78             or r3,r31,r31
+  82B6FE1C  382100A0             addi r1,r1,0xa0
+  82B6FE20  48190C64             b 0x82d00a84
 
 ; 82B6FE28  XNuiCacheSessionStore  (line unknown)
   82B6FE28  7D8802A6             mfspr r12,LR
   82B6FE2C  48190C09             bl 0x82d00a34
+  82B6FE30  9421FF60             stwu r1,-0xa0(r1)
+  82B6FE34  7C7F1B78             or r31,r3,r3
+  82B6FE38  7C9E2378             or r30,r4,r4
+  82B6FE3C  7CBD2B78             or r29,r5,r5
+  82B6FE40  7CDC3378             or r28,r6,r6
+  82B6FE44  7CFB3B78             or r27,r7,r7
+  82B6FE48  7DAD6B78             or r13,r13,r13
+  82B6FE4C  39410050             addi r10,r1,0x50
+  82B6FE50  39600000             li r11,0x0
+  82B6FE54  3C800002             lis r4,0x2
+  82B6FE58  38E00018             li r7,0x18
+  82B6FE5C  38C10050             addi r6,r1,0x50
+  82B6FE60  F96A0000             std r11,0x0(r10)
+  82B6FE64  7F65DB78             or r5,r27,r27
+  82B6FE68  F96A0008             std r11,0x8(r10)
+  82B6FE6C  6084A004             ori r4,r4,0xa004
+  82B6FE70  F96A0010             std r11,0x10(r10)
+  82B6FE74  93E10050             stw r31,0x50(r1)
+  82B6FE78  386000FE             li r3,0xfe
+  82B6FE7C  FBC10058             std r30,0x58(r1)
+  82B6FE80  93A10060             stw r29,0x60(r1)
+  82B6FE84  93810064             stw r28,0x64(r1)
+  82B6FE88  481CBD09             bl 0x82d3bb90
+  82B6FE8C  7C7F1B78             or r31,r3,r3
+  82B6FE90  7DCE7378             or r14,r14,r14
+  82B6FE94  7FE3FB78             or r3,r31,r31
+  82B6FE98  382100A0             addi r1,r1,0xa0
+  82B6FE9C  48190BE8             b 0x82d00a84

@@ -32,32 +32,147 @@ void _BG_ScriptMoverAnim_ResetAnimTrees__YAXXZ(void)
 
 
 // 822C7678  ?BG_ScriptMoverAnim_UseAnimTree@@YAXUscr_animtree_t@@@Z  (line unknown)
+// global g_scriptmoveranim_tree_count 82ed03ac HighGlobal uint (4)
+// global cg_scriptmoveranim_tree_count 82ed03b0 HighGlobal uint (4)
 
 void _BG_ScriptMoverAnim_UseAnimTree__YAXUscr_animtree_t___Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_24();
+  int *piVar1;
+  undefined4 uVar2;
+  undefined4 uVar3;
+  undefined8 in_r0;
+  undefined4 *puVar5;
+  bool bVar7;
+  char cVar8;
+  undefined8 uVar4;
+  int iVar6;
+  int iVar9;
+  int *in_r13;
+  int iVar10;
+  uint uVar12;
+  ulonglong uVar11;
+  uint uVar13;
+  
+  puVar5 = (undefined4 *)__savegprlr_24();
+  bVar7 = Com_SessionMode_IsZombiesGame();
+  if (bVar7) {
+    iVar6 = *in_r13;
+    if ((0xf < **(uint **)(*(int *)(iVar6 + 0x3a70) + 0xc)) &&
+       (cVar8 = Assert_MyHandler(0xffffffff82005ccc,0x32,0,0xffffffff82005cf8,0xffffffff8225c6da),
+       cVar8 == '\0')) {
+      trapWord(0x1f,in_r0,0x16);
+    }
+    iVar9 = *(int *)(iVar6 + 0x3a70);
+    uVar12 = 0;
+    uVar13 = 0;
+    if (**(int **)(iVar9 + 0xc) != 0) {
+      iVar10 = 0;
+      do {
+        uVar4 = _I_stricmp__YAHPBD0_Z(*puVar5,**(undefined4 **)(*(int *)(iVar9 + 8) + iVar10));
+        if ((int)uVar4 == 0) {
+          _Com_Printf__YAXHPBDZZ(uVar4,0xffffffff82005ca0,*puVar5);
+        }
+        iVar9 = *(int *)(iVar6 + 0x3a70);
+        uVar12 = uVar12 + 1;
+        iVar10 = iVar10 + 4;
+        uVar13 = **(uint **)(iVar9 + 0xc);
+      } while (uVar12 < uVar13);
+    }
+    *(undefined4 **)(*(int *)(iVar9 + 8) + uVar13 * 4) = puVar5;
+    piVar1 = *(int **)(*(int *)(iVar6 + 0x3a70) + 0xc);
+    *piVar1 = *piVar1 + 1;
+    if ((uVar13 < g_scriptmoveranim_tree_count) && (uVar13 < cg_scriptmoveranim_tree_count)) {
+      uVar2 = *(undefined4 *)(&g_scriptmoveranim_trees)[uVar13];
+      uVar3 = *(undefined4 *)(&cg_scriptmoveranim_trees)[uVar13];
+      iVar6 = _I_strcmp__YAHPBD0_Z(uVar2,uVar3);
+      if (iVar6 != 0) {
+        _Com_Printf__YAXHPBDZZ(0,0xffffffff82005c60);
+        uVar11 = 0;
+        iVar6 = 0;
+        do {
+          _Com_Printf__YAXHPBDZZ
+                    (0,0xffffffff82005c40,uVar11,
+                     **(undefined4 **)((int)&g_scriptmoveranim_trees + iVar6),
+                     **(undefined4 **)((int)&cg_scriptmoveranim_trees + iVar6));
+          uVar11 = uVar11 + 1;
+          iVar6 = iVar6 + 4;
+        } while ((uVar11 & 0xffffffff) <= (ulonglong)uVar13);
+        _Com_Error__YAXW4errorParm_t__PBDZZ(1,0xffffffff82005be8,uVar2,uVar3);
+      }
+    }
+  }
+  __restgprlr_24();
+  return;
 }
 
 
-// 822C7838  BG_ScriptMoverAnim_FindAnimTree  (line unknown)
+// 822C7838  ?BG_ScriptMoverAnim_FindAnimTree@@YAHPAUXAnimTree_s@@@Z  (line unknown)
+// global g_scriptmoveranim_tree_count 82ed03ac HighGlobal uint (4)
+// global cg_scriptmoveranim_tree_count 82ed03b0 HighGlobal uint (4)
 
-/* int __cdecl BG_ScriptMoverAnim_FindAnimTree(struct XAnimTree_s *) */
-
-int BG_ScriptMoverAnim_FindAnimTree(XAnimTree_s *param_1)
+void _BG_ScriptMoverAnim_FindAnimTree__YAHPAUXAnimTree_s___Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_22(param_1);
+  int *piVar2;
+  ulonglong uVar1;
+  ulonglong uVar3;
+  ulonglong uVar4;
+  undefined8 in_r13;
+  int *piVar5;
+  int iVar6;
+  ulonglong uVar7;
+  
+  piVar2 = (int *)__savegprlr_22();
+  piVar5 = (int *)in_r13;
+  if ((ulonglong)g_scriptmoveranim_tree_count != (ulonglong)cg_scriptmoveranim_tree_count) {
+    uVar1 = (ulonglong)g_scriptmoveranim_tree_count;
+    if ((int)g_scriptmoveranim_tree_count < (int)cg_scriptmoveranim_tree_count) {
+      uVar1 = (ulonglong)cg_scriptmoveranim_tree_count;
+    }
+    _Com_Printf__YAXHPBDZZ(0,0xffffffff82005d98);
+    piVar5 = (int *)in_r13;
+    uVar7 = 0;
+    if (uVar1 != 0) {
+      iVar6 = 0;
+      do {
+        uVar4 = 0xffffffff82005d90;
+        if ((uVar7 & 0xffffffff) < (ulonglong)cg_scriptmoveranim_tree_count) {
+          uVar4 = (ulonglong)**(uint **)((int)&cg_scriptmoveranim_trees + iVar6);
+        }
+        uVar3 = 0xffffffff82005d90;
+        if ((uVar7 & 0xffffffff) < (ulonglong)g_scriptmoveranim_tree_count) {
+          uVar3 = (ulonglong)**(uint **)((int)&g_scriptmoveranim_trees + iVar6);
+        }
+        _Com_Printf__YAXHPBDZZ(0,0xffffffff82005c40,uVar7,uVar3,uVar4);
+        piVar5 = (int *)in_r13;
+        uVar7 = uVar7 + 1;
+        iVar6 = iVar6 + 4;
+      } while ((uVar7 & 0xffffffff) < uVar1);
+    }
+    _Com_Error__YAXW4errorParm_t__PBDZZ
+              (1,0xffffffff82005d20,g_scriptmoveranim_tree_count,cg_scriptmoveranim_tree_count);
+  }
+  uVar1 = 0;
+  uVar7 = (ulonglong)**(uint **)(*(int *)(*piVar5 + 0x3a70) + 0xc);
+  if (uVar7 != 0) {
+    iVar6 = 0;
+    do {
+      if (*piVar2 == *(int *)(iVar6 + *(int *)(*(int *)(*piVar5 + 0x3a70) + 8))) goto LAB_822c796c;
+      uVar1 = uVar1 + 1;
+      iVar6 = iVar6 + 4;
+    } while ((uVar1 & 0xffffffff) < uVar7);
+  }
+  uVar1 = 0xffffffffffffffff;
+LAB_822c796c:
+  __restgprlr_22(uVar1);
+  return;
 }
 
 
-// 822C7978  BG_ScriptMoverAnim_ClearServerEntity  (line unknown)
+// 822C7978  ?BG_ScriptMoverAnim_ClearServerEntity@@YAXPAUgentity_t@@@Z  (line unknown)
 
-/* void __cdecl BG_ScriptMoverAnim_ClearServerEntity(struct gentity_t *) */
-
-void BG_ScriptMoverAnim_ClearServerEntity(gentity_t *param_1)
+void _BG_ScriptMoverAnim_ClearServerEntity__YAXPAUgentity_t___Z(int param_1)
 
 {
   bool bVar1;
@@ -65,12 +180,12 @@ void BG_ScriptMoverAnim_ClearServerEntity(gentity_t *param_1)
   bVar1 = Com_SessionMode_IsZombiesGame();
   if (bVar1) {
     if (*(short *)(param_1 + 0xd8) == 6) {
-      param_1[0x91] = (gentity_t)0x0;
+      *(undefined1 *)(param_1 + 0x91) = 0;
       *(undefined2 *)(param_1 + 0x92) = 0;
       return;
     }
     if (*(short *)(param_1 + 0xd8) == 0xe) {
-      param_1[0x93] = (gentity_t)0x0;
+      *(undefined1 *)(param_1 + 0x93) = 0;
       *(undefined2 *)(param_1 + 0x94) = 0;
     }
   }
@@ -80,21 +195,146 @@ void BG_ScriptMoverAnim_ClearServerEntity(gentity_t *param_1)
 
 // 822C7A00  ?BG_ScriptMoverAnim_SetupServerEntity@@YAXPAUgentity_t@@PAUXAnimTree_s@@Uscr_anim_s@@I@Z  (line unknown)
 
-void _BG_ScriptMoverAnim_SetupServerEntity__YAXPAUgentity_t__PAUXAnimTree_s__Uscr_anim_s__I_Z(void)
+void _BG_ScriptMoverAnim_SetupServerEntity__YAXPAUgentity_t__PAUXAnimTree_s__Uscr_anim_s__I_Z
+               (undefined8 param_1,ulonglong param_2,undefined4 param_3,ulonglong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_26();
+  undefined8 in_r0;
+  int iVar1;
+  bool bVar3;
+  char cVar4;
+  int iVar2;
+  undefined2 uVar5;
+  
+  uVar5 = (undefined2)((uint)param_3 >> 0x10);
+  iVar1 = __savegprlr_26();
+  bVar3 = Com_SessionMode_IsZombiesGame();
+  if ((bVar3) && ((*(short *)(iVar1 + 0xd8) == 6 || (*(short *)(iVar1 + 0xd8) == 0xe)))) {
+    if ((param_2 & 0xffffffff) == 0) {
+      cVar4 = Assert_MyHandler(0xffffffff82005ccc,0x89,0,0xffffffff82005e64,0xffffffff8225c6da);
+      if (cVar4 == '\0') {
+        trapWord(0x1f,in_r0,0x16);
+      }
+    }
+    iVar2 = _BG_ScriptMoverAnim_FindAnimTree__YAHPAUXAnimTree_s___Z(param_2);
+    if (iVar2 == -1) {
+      if ((*(int *)param_2 == 0) &&
+         (cVar4 = Assert_MyHandler(0xffffffff82005ccc,0x8e,0,0xffffffff82005e54,0xffffffff8225c6da),
+         cVar4 == '\0')) {
+        trapWord(0x1f,in_r0,0x16);
+      }
+      _Com_Error__YAXW4errorParm_t__PBDZZ(1,0xffffffff82005e08,*(undefined4 *)*(int *)param_2);
+    }
+    if (((param_4 & 1) == 0) &&
+       (cVar4 = Assert_MyHandler(0xffffffff82005ccc,0x92,0,0xffffffff82005df0,0xffffffff8225c6da),
+       cVar4 == '\0')) {
+      trapWord(0x1f,in_r0,0x16);
+    }
+    cVar4 = (char)iVar2 + '\x01';
+    if (*(short *)(iVar1 + 0xd8) == 6) {
+      *(char *)(iVar1 + 0x91) = cVar4;
+      *(undefined2 *)(iVar1 + 0x92) = uVar5;
+      __restgprlr_26();
+      return;
+    }
+    *(char *)(iVar1 + 0x93) = cVar4;
+    *(undefined2 *)(iVar1 + 0x94) = uVar5;
+  }
+  __restgprlr_26();
+  return;
 }
 
 
 // 822C7B58  ?BG_ScriptMoverAnim_UpdateClientAnimation@@YAXW4LocalClientNum_t@@PAUcentity_t@@@Z  (line unknown)
 
-void _BG_ScriptMoverAnim_UpdateClientAnimation__YAXW4LocalClientNum_t__PAUcentity_t___Z(void)
+void _BG_ScriptMoverAnim_UpdateClientAnimation__YAXW4LocalClientNum_t__PAUcentity_t___Z
+               (undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  byte bVar1;
+  short sVar2;
+  int iVar3;
+  undefined4 uVar4;
+  int iVar5;
+  undefined8 in_r0;
+  undefined8 uVar6;
+  bool bVar11;
+  char cVar12;
+  int iVar8;
+  ulonglong uVar7;
+  DObj *pDVar9;
+  int iVar10;
+  int *in_r13;
+  
+  uVar6 = __savegprlr_27();
+  bVar11 = Com_SessionMode_IsZombiesGame();
+  if (bVar11) {
+    if (((param_2 & 0xffffffff) == 0) &&
+       (cVar12 = Assert_MyHandler(0xffffffff82005ccc,0xaa,0,0xffffffff82002610,0xffffffff8225c6da),
+       cVar12 == '\0')) {
+      trapWord(0x1f,in_r0,0x16);
+    }
+    iVar5 = (int)param_2;
+    if (((*(uint *)(iVar5 + 0x36c) & 0x40000000) == 0) &&
+       (cVar12 = Assert_MyHandler(0xffffffff82005ccc,0xab,0,0xffffffff82005e6c,0xffffffff8225c6da),
+       cVar12 == '\0')) {
+      trapWord(0x1f,in_r0,0x16);
+    }
+    sVar2 = *(short *)(iVar5 + 0x2a8);
+    if (((sVar2 == 6) || (sVar2 == 0xe)) && ((*(int *)(iVar5 + 600) != 0xffffff || (sVar2 == 0xe))))
+    {
+      iVar8 = _CG_GetLocalClientStaticGlobals__YAPAUcgs_t__W4LocalClientNum_t___Z(uVar6);
+      if (*(short *)(iVar5 + 0x2a8) == 0xe) {
+        uVar4 = *(undefined4 *)((*(int *)(iVar5 + 0x270) + 0xb3) * 4 + iVar8);
+      }
+      else {
+        uVar4 = *(undefined4 *)((*(short *)(iVar5 + 0x2ac) + 0xb3) * 4 + iVar8);
+      }
+      uVar7 = _CG_PreProcess_GetDObj__YAPAUDObj__W4LocalClientNum_t__HHPAUXModel__1_Z
+                        (uVar6,*(int *)(iVar5 + 0x1d0),*(short *)(iVar5 + 0x2a8),uVar4,0);
+      if ((uVar7 & 0xffffffff) != 0) {
+        if (*(short *)(iVar5 + 0x2a8) == 0xe) {
+          sVar2 = *(short *)(iVar5 + 0x264);
+          bVar1 = *(byte *)(iVar5 + 0x263);
+        }
+        else {
+          sVar2 = *(short *)(iVar5 + 0x262);
+          bVar1 = *(byte *)(iVar5 + 0x261);
+        }
+        if ((bVar1 == 0) && (sVar2 == 0)) {
+          if (*(int *)(iVar5 + 0x2e0) != 0) {
+            *(undefined4 *)(iVar5 + 0x2e0) = 0;
+            _DObjSetTree__YAXPAUDObj__PAUXAnimTree_s___Z(uVar7,0);
+            __restgprlr_27();
+            return;
+          }
+        }
+        else {
+          iVar8 = *(int *)(*(int *)(*(int *)(*in_r13 + 0x3a70) + 8) + (uint)bVar1 * 4 + -4);
+          if (iVar8 != 0) {
+            pDVar9 = Com_GetClientDObj(*(int *)(iVar5 + 0x1d0),(uint)*(byte *)(iVar5 + 4));
+            if (pDVar9 != (DObj *)0x0) {
+              iVar3 = *(int *)(iVar5 + 0x2e0);
+              if (iVar3 != 0) {
+                iVar10 = _XAnimGetInfoIndex__YAIPBUXAnimTree_s__I_Z(iVar3,sVar2);
+                if (iVar10 != 0) goto LAB_822c7da8;
+                _XAnimFreeTree__YAXPAUXAnimTree_s__P6AXPAXH_Z_Z(iVar3,0xffffffff827b1b20);
+              }
+              uVar6 = _XAnimCreateTree__YAPAUXAnimTree_s__PAUXAnim_s__P6APAXH_Z_Z
+                                (iVar8,0xffffffff82302f38);
+              *(int *)(iVar5 + 0x2e0) = (int)uVar6;
+              _DObjSetTree__YAXPAUDObj__PAUXAnimTree_s___Z(pDVar9,uVar6);
+              _XAnimSetCompleteGoalWeight__YAHPAUDObj__IMMMIIHH_Z
+                        (0x3ff0000000000000,0x3fc99999a0000000,pDVar9,sVar2);
+            }
+          }
+        }
+      }
+    }
+  }
+LAB_822c7da8:
+  __restgprlr_27();
+  return;
 }
 
 

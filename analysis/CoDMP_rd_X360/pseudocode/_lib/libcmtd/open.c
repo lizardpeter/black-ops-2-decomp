@@ -74,12 +74,287 @@ errno_t _sopen_helper(char *_Filename,int _OFlag,int _ShFlag,int _PMode,int *_PF
 
 
 // 83154A58  _tsopen_nolock  (line unknown)
+// global _umaskval 8565857c HighGlobal uint (4)
 
-void _tsopen_nolock(void)
+void _tsopen_nolock(undefined8 param_1,uint *param_2,LPCSTR param_3,uint param_4,int param_5,
+                   uint param_6)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined8 in_r0;
+  undefined4 *puVar1;
+  errno_t _ExpressionError;
+  ulong *puVar2;
+  int iVar3;
+  int *piVar4;
+  uint uVar5;
+  ulong uVar6;
+  HANDLE pvVar7;
+  byte local_80;
+  uint local_7c;
+  int local_74;
+  uint local_6c;
+  uint local_68;
+  HANDLE local_64;
+  DWORD local_60;
+  char local_5c [4];
+  int local_58;
+  long local_54;
+  int local_50;
+  int local_4c;
+  int local_48;
+  uint local_40;
+  uint local_3c;
+  undefined4 local_38;
+  int local_34;
+  undefined4 local_30;
+  uint local_2c;
+  undefined4 local_28;
+  
+  puVar1 = (undefined4 *)__savegprlr_29();
+  local_58 = 0;
+  local_74 = 0;
+  local_80 = 0;
+  _ExpressionError = _get_fmode(&local_58);
+  _invoke_watson_if_error
+            (_ExpressionError,L"_get_fmode(&fmode)",(wchar_t *)((int)L"_tsopen_nolock" + 1),
+             L"e:\\bt\\278379\\core\\public\\xbox\\xdk\\df-src\\crt\\open.c",0xd2,0);
+  if ((param_4 & 0x8000) == 0) {
+    local_80 = 0x80;
+  }
+  local_40 = param_4 & 3;
+  local_3c = local_40;
+  if (local_40 == 0) {
+    local_7c = 0x80000000;
+  }
+  else if (local_40 == 1) {
+    local_7c = 0x40000000;
+  }
+  else if (local_40 < 3) {
+    local_7c = 0xc0000000;
+  }
+  else {
+    puVar2 = __doserrno();
+    *puVar2 = 0;
+    *param_2 = 0xffffffff;
+    local_38 = 0;
+    local_50 = 0;
+    iVar3 = _CrtDbgReportW(2,0xffffffff82269fe0,0xeb,0,0xffffffff8226a118);
+    if (iVar3 == 1) {
+      trapWord(0x1f,in_r0,0x16);
+    }
+    if (local_50 == 0) {
+      piVar4 = _errno();
+      *piVar4 = 0x16;
+      _invalid_parameter(0xffffffff8226a118,0xffffffff8226a178,0xffffffff82269fe0,0xeb,0);
+      local_74 = 0x16;
+      goto LAB_8315568c;
+    }
+  }
+  local_34 = param_5;
+  if (param_5 < 0x31) {
+    if (param_5 == 0x30) {
+      local_6c = 2;
+    }
+    else if (param_5 == 0x10) {
+      local_6c = 0;
+    }
+    else {
+      if (param_5 != 0x20) goto LAB_83154cc0;
+      local_6c = 1;
+    }
+  }
+  else if (param_5 == 0x40) {
+    local_6c = 3;
+  }
+  else if (param_5 == 0x80) {
+    local_6c = (uint)(local_7c == 0x80000000);
+  }
+  else {
+LAB_83154cc0:
+    puVar2 = __doserrno();
+    *puVar2 = 0;
+    *param_2 = 0xffffffff;
+    local_30 = 0;
+    local_4c = 0;
+    iVar3 = _CrtDbgReportW(2,0xffffffff82269fe0,0x10e,0,0xffffffff8226a0d8);
+    if (iVar3 == 1) {
+      trapWord(0x1f,in_r0,0x16);
+    }
+    if (local_4c == 0) {
+      piVar4 = _errno();
+      *piVar4 = 0x16;
+      _invalid_parameter(0xffffffff8226a0d8,0xffffffff8226a178,0xffffffff82269fe0,0x10e,0);
+      local_74 = 0x16;
+      goto LAB_8315568c;
+    }
+  }
+  local_2c = param_4 & 0x700;
+  if (local_2c < 0x401) {
+    if (local_2c == 0x400) {
+LAB_83154e04:
+      local_60 = 3;
+    }
+    else if (local_2c < 0x201) {
+      if (local_2c == 0x200) goto LAB_83154e28;
+      if (local_2c == 0) goto LAB_83154e04;
+      if (local_2c != 0x100) goto LAB_83154e40;
+      local_60 = 4;
+    }
+    else if (local_2c == 0x300) {
+      local_60 = 2;
+    }
+    else {
+LAB_83154e40:
+      puVar2 = __doserrno();
+      *puVar2 = 0;
+      *param_2 = 0xffffffff;
+      local_28 = 0;
+      local_48 = 0;
+      iVar3 = _CrtDbgReportW(2,0xffffffff82269fe0,0x130,0,0xffffffff8226a118);
+      if (iVar3 == 1) {
+        trapWord(0x1f,in_r0,0x16);
+      }
+      if (local_48 == 0) {
+        piVar4 = _errno();
+        *piVar4 = 0x16;
+        _invalid_parameter(0xffffffff8226a118,0xffffffff8226a178,0xffffffff82269fe0,0x130,0);
+        local_74 = 0x16;
+        goto LAB_8315568c;
+      }
+    }
+  }
+  else {
+    if (local_2c != 0x500) {
+      if (local_2c == 0x600) {
+LAB_83154e28:
+        local_60 = 5;
+        goto LAB_83154ef4;
+      }
+      if (local_2c != 0x700) goto LAB_83154e40;
+    }
+    local_60 = 1;
+  }
+LAB_83154ef4:
+  local_68 = 0x80;
+  if (((param_4 & 0x100) != 0) && ((param_6 & ~_umaskval & 0x80) == 0)) {
+    local_68 = 1;
+  }
+  if ((param_4 & 0x40) != 0) {
+    local_68 = local_68 | 0x4000000;
+    local_7c = local_7c | 0x10000;
+    local_6c = local_6c | 4;
+  }
+  if ((param_4 & 0x1000) != 0) {
+    local_68 = local_68 | 0x100;
+  }
+  if ((param_4 & 0x20) == 0) {
+    if ((param_4 & 0x10) != 0) {
+      local_68 = local_68 | 0x10000000;
+    }
+  }
+  else {
+    local_68 = local_68 | 0x8000000;
+  }
+  uVar5 = _alloc_osfhnd();
+  *param_2 = uVar5;
+  if (*param_2 == 0xffffffff) {
+    puVar2 = __doserrno();
+    *puVar2 = 0;
+    *param_2 = 0xffffffff;
+    piVar4 = _errno();
+    *piVar4 = 0x18;
+    piVar4 = _errno();
+    local_74 = *piVar4;
+    goto LAB_8315568c;
+  }
+  *puVar1 = 1;
+  local_64 = CreateFileA(param_3,local_7c,local_6c,(LPSECURITY_ATTRIBUTES)0x0,local_60,local_68,
+                         (HANDLE)0x0);
+  if (local_64 == (HANDLE)0xffffffff) {
+    if (((local_7c & 0xc0000000) != 0xc0000000) || ((param_4 & 1) == 0)) {
+      *(byte *)((&__pioinfo)[(int)*param_2 >> 5] + (*param_2 & 0x1f) * 0x48 + 4) =
+           *(byte *)((&__pioinfo)[(int)*param_2 >> 5] + (*param_2 & 0x1f) * 0x48 + 4) & 0xfe;
+      uVar6 = GetLastError();
+      _dosmaperr(uVar6);
+      piVar4 = _errno();
+      local_74 = *piVar4;
+      goto LAB_8315568c;
+    }
+    local_7c = local_7c & 0x7fffffff;
+    local_64 = CreateFileA(param_3,local_7c,local_6c,(LPSECURITY_ATTRIBUTES)0x0,local_60,local_68,
+                           (HANDLE)0x0);
+    if (local_64 == (HANDLE)0xffffffff) {
+      *(byte *)((&__pioinfo)[(int)*param_2 >> 5] + (*param_2 & 0x1f) * 0x48 + 4) =
+           *(byte *)((&__pioinfo)[(int)*param_2 >> 5] + (*param_2 & 0x1f) * 0x48 + 4) & 0xfe;
+      uVar6 = GetLastError();
+      _dosmaperr(uVar6);
+      piVar4 = _errno();
+      local_74 = *piVar4;
+      goto LAB_8315568c;
+    }
+  }
+  _set_osfhnd(*param_2,(intptr_t)local_64);
+  *(byte *)((&__pioinfo)[(int)*param_2 >> 5] + (*param_2 & 0x1f) * 0x48 + 4) = local_80 | 1;
+  *(byte *)((&__pioinfo)[(int)*param_2 >> 5] + (*param_2 & 0x1f) * 0x48 + 0x28) =
+       *(byte *)((&__pioinfo)[(int)*param_2 >> 5] + (*param_2 & 0x1f) * 0x48 + 0x28) & 1;
+  if ((((int)(char)(local_80 | 1) & 0x80U) != 0) && ((param_4 & 2) != 0)) {
+    local_54 = _lseek_nolock(*param_2,-1,2);
+    if (local_54 == -1) {
+      puVar2 = __doserrno();
+      if (*puVar2 != 0x83) {
+        _close_nolock(*param_2);
+        piVar4 = _errno();
+        local_74 = *piVar4;
+        goto LAB_8315568c;
+      }
+    }
+    else {
+      local_5c[0] = '\0';
+      iVar3 = _read_nolock(*param_2,local_5c,1);
+      if (((iVar3 == 0) && (local_5c[0] == '\x1a')) &&
+         (iVar3 = _chsize_nolock(*param_2,(longlong)local_54), iVar3 == -1)) {
+        _close_nolock(*param_2);
+        piVar4 = _errno();
+        local_74 = *piVar4;
+        goto LAB_8315568c;
+      }
+      local_54 = _lseek_nolock(*param_2,0,0);
+      if (local_54 == -1) {
+        _close_nolock(*param_2);
+        piVar4 = _errno();
+        local_74 = *piVar4;
+        goto LAB_8315568c;
+      }
+    }
+  }
+  *(byte *)((&__pioinfo)[(int)*param_2 >> 5] + (*param_2 & 0x1f) * 0x48 + 0x28) =
+       *(byte *)((&__pioinfo)[(int)*param_2 >> 5] + (*param_2 & 0x1f) * 0x48 + 0x28) & 1;
+  *(byte *)((&__pioinfo)[(int)*param_2 >> 5] + (*param_2 & 0x1f) * 0x48 + 0x28) =
+       *(byte *)((&__pioinfo)[(int)*param_2 >> 5] + (*param_2 & 0x1f) * 0x48 + 0x28) & 0xfe;
+  if ((param_4 & 8) != 0) {
+    *(byte *)((&__pioinfo)[(int)*param_2 >> 5] + (*param_2 & 0x1f) * 0x48 + 4) =
+         *(byte *)((&__pioinfo)[(int)*param_2 >> 5] + (*param_2 & 0x1f) * 0x48 + 4) | 0x20;
+  }
+  if (((local_7c & 0xc0000000) == 0xc0000000) && ((param_4 & 1) != 0)) {
+    CloseHandle(local_64);
+    pvVar7 = CreateFileA(param_3,local_7c & 0x7fffffff,local_6c,(LPSECURITY_ATTRIBUTES)0x0,3,
+                         local_68,(HANDLE)0x0);
+    if (pvVar7 == (HANDLE)0xffffffff) {
+      uVar6 = GetLastError();
+      _dosmaperr(uVar6);
+      *(byte *)((&__pioinfo)[(int)*param_2 >> 5] + (*param_2 & 0x1f) * 0x48 + 4) =
+           *(byte *)((&__pioinfo)[(int)*param_2 >> 5] + (*param_2 & 0x1f) * 0x48 + 4) & 0xfe;
+      _free_osfhnd(*param_2);
+      piVar4 = _errno();
+      local_74 = *piVar4;
+    }
+    else {
+      *(HANDLE *)((&__pioinfo)[(int)*param_2 >> 5] + (*param_2 & 0x1f) * 0x48) = pvVar7;
+    }
+  }
+LAB_8315568c:
+  __restgprlr_29(local_74);
+  return;
 }
 
 

@@ -3,3 +3,51 @@
 ; 82D11888  _fltin2  (line unknown)
   82D11888  7D8802A6             mfspr r12,LR
   82D1188C  4BFEF1A9             bl 0x82d00a34
+  82D11890  9421FF60             stwu r1,-0xa0(r1)
+  82D11894  7CAA2B78             or r10,r5,r5
+  82D11898  7C7D1B78             or r29,r3,r3
+  82D1189C  7C9C2378             or r28,r4,r4
+  82D118A0  7C852378             or r5,r4,r4
+  82D118A4  3B600000             li r27,0x0
+  82D118A8  39200000             li r9,0x0
+  82D118AC  39000000             li r8,0x0
+  82D118B0  38E00000             li r7,0x0
+  82D118B4  38C00000             li r6,0x0
+  82D118B8  38810050             addi r4,r1,0x50
+  82D118BC  38610060             addi r3,r1,0x60
+  82D118C0  7F7EDB78             or r30,r27,r27
+  82D118C4  480000B5             bl 0x82d11978
+  82D118C8  7C7F1B78             or r31,r3,r3
+  82D118CC  546B077B             rlwinm. r11,r3,0x0,0x1d,0x1d
+  82D118D0  41820014             beq 0x82d118e4
+  82D118D4  3BC00200             li r30,0x200
+  82D118D8  93610058             stw r27,0x58(r1)
+  82D118DC  9361005C             stw r27,0x5c(r1)
+  82D118E0  48000038             b 0x82d11918
+LAB_82d118e4:
+  82D118E4  38810058             addi r4,r1,0x58
+  82D118E8  38610060             addi r3,r1,0x60
+  82D118EC  4800877D             bl 0x82d1a068
+  82D118F0  57EB07BD             rlwinm. r11,r31,0x0,0x1e,0x1e
+  82D118F4  4082000C             bne 0x82d11900
+  82D118F8  2F030001             cmpwi cr6,r3,0x1
+  82D118FC  409A0008             bne cr6,0x82d11904
+LAB_82d11900:
+  82D11900  3BC00080             li r30,0x80
+LAB_82d11904:
+  82D11904  57EB07FF             rlwinm. r11,r31,0x0,0x1f,0x1f
+  82D11908  4082000C             bne 0x82d11914
+  82D1190C  2F030002             cmpwi cr6,r3,0x2
+  82D11910  409A0008             bne cr6,0x82d11918
+LAB_82d11914:
+  82D11914  63DE0100             ori r30,r30,0x100
+LAB_82d11918:
+  82D11918  81610050             lwz r11,0x50(r1)
+  82D1191C  7FA3EB78             or r3,r29,r29
+  82D11920  E9410058             ld r10,0x58(r1)
+  82D11924  7D7C5850             subf r11,r28,r11
+  82D11928  93DD0000             stw r30,0x0(r29)
+  82D1192C  917D0004             stw r11,0x4(r29)
+  82D11930  F95D0010             std r10,0x10(r29)
+  82D11934  382100A0             addi r1,r1,0xa0
+  82D11938  4BFEF14C             b 0x82d00a84

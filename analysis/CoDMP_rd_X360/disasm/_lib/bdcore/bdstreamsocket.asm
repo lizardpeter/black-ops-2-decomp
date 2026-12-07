@@ -251,7 +251,7 @@ LAB_833ed92c:
   833ED934  7D8803A6             mtspr LR,r12
   833ED938  4E800020             blr
 
-; 833ED940  getHandle  (line unknown)
+; 833ED940  ?getHandle@bdStreamSocket@@QAAHXZ  (line unknown)
   833ED940  90610014             stw r3,0x14(r1)
   833ED944  81610014             lwz r11,0x14(r1)
   833ED948  806B0000             lwz r3,0x0(r11)

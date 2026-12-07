@@ -120,41 +120,41 @@ LAB_82d7083c:
     local_18 = (uint)(((longlong)(int)local_2c * (longlong)(int)uVar4 & 0xffffffffU) / 8);
   }
   uVar5 = (local_18 + uStack00000034) - 1 & ~(uStack00000034 - 1);
-  if (param_1 != (uint *)0x0) {
-                    /* WARNING: Subroutine does not return */
+  if (param_1 == (uint *)0x0) {
+    puStack00000014 = (uint *)WebM_calloc(1,0x50);
+    if (puStack00000014 == (uint *)0x0) goto LAB_82d70a8c;
+    puStack00000014[0x13] = 1;
+  }
+  else {
     memset(param_1,0,0x50);
   }
-  puStack00000014 = (uint *)WebM_calloc(1,0x50);
-  if (puStack00000014 != (uint *)0x0) {
-    puStack00000014[0x13] = 1;
-    puStack00000014[0x11] = uStack0000003c;
-    if (uStack0000003c == 0) {
-      if ((uStack0000001c & 0x100) == 0) {
-        local_14 = uVar3 * uVar5;
-      }
-      else {
-        local_14 = (int)(((longlong)(int)(uVar3 * uVar4) * (longlong)(int)local_2c & 0xffffffffU) /
-                        8);
-      }
-      uVar1 = WebM_malloc(local_14);
-      puStack00000014[0x11] = uVar1;
-      puStack00000014[0x12] = 1;
+  puStack00000014[0x11] = uStack0000003c;
+  if (uStack0000003c == 0) {
+    if ((uStack0000001c & 0x100) == 0) {
+      local_14 = uVar3 * uVar5;
     }
-    if (puStack00000014[0x11] != 0) {
-      *puStack00000014 = uStack0000001c;
-      puStack00000014[1] = uVar4;
-      puStack00000014[2] = uVar3;
-      puStack00000014[5] = local_40;
-      puStack00000014[6] = local_28;
-      puStack00000014[0xf] = local_2c;
-      puStack00000014[0xe] = uVar5;
-      puStack00000014[0xb] = uVar5;
-      puStack00000014[0xd] = uVar5 >> local_40;
-      puStack00000014[0xc] = uVar5 >> local_40;
-      iVar2 = vpx_img_set_rect(puStack00000014,0,0,iStack00000024,iStack0000002c);
-      if (iVar2 == 0) {
-        return puStack00000014;
-      }
+    else {
+      local_14 = (int)(((longlong)(int)(uVar3 * uVar4) * (longlong)(int)local_2c & 0xffffffffU) / 8)
+      ;
+    }
+    uVar1 = WebM_malloc(local_14);
+    puStack00000014[0x11] = uVar1;
+    puStack00000014[0x12] = 1;
+  }
+  if (puStack00000014[0x11] != 0) {
+    *puStack00000014 = uStack0000001c;
+    puStack00000014[1] = uVar4;
+    puStack00000014[2] = uVar3;
+    puStack00000014[5] = local_40;
+    puStack00000014[6] = local_28;
+    puStack00000014[0xf] = local_2c;
+    puStack00000014[0xe] = uVar5;
+    puStack00000014[0xb] = uVar5;
+    puStack00000014[0xd] = uVar5 >> local_40;
+    puStack00000014[0xc] = uVar5 >> local_40;
+    iVar2 = vpx_img_set_rect(puStack00000014,0,0,iStack00000024,iStack0000002c);
+    if (iVar2 == 0) {
+      return puStack00000014;
     }
   }
 LAB_82d70a8c:

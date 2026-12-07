@@ -48,11 +48,21 @@ void XShowGamerCardUI(undefined8 param_1,undefined8 param_2)
 
 // 83051620  XShowMarketplaceUI  (line unknown)
 
-void XShowMarketplaceUI(void)
+void XShowMarketplaceUI(undefined8 param_1,ulonglong param_2,undefined8 param_3,undefined8 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  ulonglong uVar1;
+  
+  uVar1 = __savegprlr_27();
+  if (5 < (param_2 & 0xffffffff)) {
+    RtlRip(0xffffffff8221b070,0xffffffff8221b03c,0);
+  }
+  if (3 < (uVar1 & 0xffffffff)) {
+    RtlRip(0xffffffff8221b070,0xffffffff8221b01c,0);
+  }
+  XamShowMarketplaceUI(uVar1,param_2,param_3,0xffffffffffffffff,param_4,0);
+  __restgprlr_27();
+  return;
 }
 
 

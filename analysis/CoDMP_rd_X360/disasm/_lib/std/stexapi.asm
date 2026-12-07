@@ -3,6 +3,57 @@
 ; 82FD5C10  ?STEXCreateSkeletalTracker@STEXEMPLAR@@YAJPAUD3DDevice@@KPBDIIIIIIPAPAUSTEXSkeletalTracker@1@@Z  (line unknown)
   82FD5C10  7D8802A6             mfspr r12,LR
   82FD5C14  4814BDB1             bl 0x831219c4
+  82FD5C18  9421FF50             stwu r1,-0xb0(r1)
+  82FD5C1C  7C7E1B78             or r30,r3,r3
+  82FD5C20  7C9D2378             or r29,r4,r4
+  82FD5C24  3C80249C             lis r4,0x249c
+  82FD5C28  38600090             li r3,0x90
+  82FD5C2C  7CBC2B78             or r28,r5,r5
+  82FD5C30  7CDB3378             or r27,r6,r6
+  82FD5C34  7CFA3B78             or r26,r7,r7
+  82FD5C38  7D194378             or r25,r8,r8
+  82FD5C3C  7D384B78             or r24,r9,r9
+  82FD5C40  7D575378             or r23,r10,r10
+  82FD5C44  4B9B90DD             bl 0x8298ed20
+  82FD5C48  2B030000             cmplwi cr6,r3,0x0
+  82FD5C4C  419A006C             beq cr6,0x82fd5cb8
+  82FD5C50  39630010             addi r11,r3,0x10
+  82FD5C54  557F0036             rlwinm r31,r11,0x0,0x0,0x1b
+  82FD5C58  907FFFFC             stw r3,-0x4(r31)
+  82FD5C5C  7FE3FB78             or r3,r31,r31
+  82FD5C60  48000369             bl 0x82fd5fc8
+  82FD5C64  81610104             lwz r11,0x104(r1)
+  82FD5C68  7F0AC378             or r10,r24,r24
+  82FD5C6C  92E10054             stw r23,0x54(r1)
+  82FD5C70  7F29CB78             or r9,r25,r25
+  82FD5C74  7F48D378             or r8,r26,r26
+  82FD5C78  7F67DB78             or r7,r27,r27
+  82FD5C7C  7F86E378             or r6,r28,r28
+  82FD5C80  9161005C             stw r11,0x5c(r1)
+  82FD5C84  7FA5EB78             or r5,r29,r29
+  82FD5C88  7FC4F378             or r4,r30,r30
+  82FD5C8C  7FE3FB78             or r3,r31,r31
+  82FD5C90  480008E1             bl 0x82fd6570
+  82FD5C94  7C7E1B78             or r30,r3,r3
+  82FD5C98  2F030000             cmpwi cr6,r3,0x0
+  82FD5C9C  4098002C             bge cr6,0x82fd5cc8
+  82FD5CA0  3C80249C             lis r4,0x249c
+  82FD5CA4  807FFFFC             lwz r3,-0x4(r31)
+  82FD5CA8  4B9BA131             bl 0x8298fdd8
+  82FD5CAC  7FC3F378             or r3,r30,r30
+  82FD5CB0  382100B0             addi r1,r1,0xb0
+  82FD5CB4  4814BD60             b 0x83121a14
+LAB_82fd5cb8:
+  82FD5CB8  3C608007             lis r3,-0x7ff9
+  82FD5CBC  6063000E             ori r3,r3,0xe
+  82FD5CC0  382100B0             addi r1,r1,0xb0
+  82FD5CC4  4814BD50             b 0x83121a14
+LAB_82fd5cc8:
+  82FD5CC8  8161010C             lwz r11,0x10c(r1)
+  82FD5CCC  38600000             li r3,0x0
+  82FD5CD0  93EB0000             stw r31,0x0(r11)
+  82FD5CD4  382100B0             addi r1,r1,0xb0
+  82FD5CD8  4814BD3C             b 0x83121a14
 
 ; 82FD5CE0  ?STEXSkeletalTracker_Release@STEXEMPLAR@@YAKPAUSTEXSkeletalTracker@1@@Z  (line unknown)
   82FD5CE0  7D8802A6             mfspr r12,LR
@@ -41,8 +92,34 @@ LAB_82fd5d3c:
 ; 82FD5D58  ?STEXSkeletalTracker_Process@STEXEMPLAR@@YAXPAUSTEXSkeletalTracker@1@PAPAUD3DCommandBuffer@@PAUD3DTexture@@2II2@Z  (line unknown)
   82FD5D58  7D8802A6             mfspr r12,LR
   82FD5D5C  4814BC71             bl 0x831219cc
+  82FD5D60  9421FF70             stwu r1,-0x90(r1)
+  82FD5D64  7C7F1B78             or r31,r3,r3
+  82FD5D68  7C9E2378             or r30,r4,r4
+  82FD5D6C  7CBD2B78             or r29,r5,r5
+  82FD5D70  7CDC3378             or r28,r6,r6
+  82FD5D74  7CFB3B78             or r27,r7,r7
+  82FD5D78  7D1A4378             or r26,r8,r8
+  82FD5D7C  7D394B78             or r25,r9,r9
+  82FD5D80  2B030000             cmplwi cr6,r3,0x0
+  82FD5D84  409A0018             bne cr6,0x82fd5d9c
+  82FD5D88  3D60821F             lis r11,-0x7de1
+  82FD5D8C  3D40821E             lis r10,-0x7de2
+  82FD5D90  388B3330             addi r4,r11,0x3330
+  82FD5D94  386A79E0             addi r3,r10,0x79e0
+  82FD5D98  4BFEDA21             bl 0x82fc37b8
+LAB_82fd5d9c:
+  82FD5D9C  7F29CB78             or r9,r25,r25
+  82FD5DA0  7F48D378             or r8,r26,r26
+  82FD5DA4  7F67DB78             or r7,r27,r27
+  82FD5DA8  7F86E378             or r6,r28,r28
+  82FD5DAC  7FA5EB78             or r5,r29,r29
+  82FD5DB0  7FC4F378             or r4,r30,r30
+  82FD5DB4  7FE3FB78             or r3,r31,r31
+  82FD5DB8  48000431             bl 0x82fd61e8
+  82FD5DBC  38210090             addi r1,r1,0x90
+  82FD5DC0  4814BC5C             b 0x83121a1c
 
-; 82FD5DC8  STEXSkeletalTracker_BeginBodyPartExtraction  (line unknown)
+; 82FD5DC8  ?STEXSkeletalTracker_BeginBodyPartExtraction@STEXEMPLAR@@YAXPAUSTEXSkeletalTracker@1@I@Z  (line unknown)
   82FD5DC8  7D8802A6             mfspr r12,LR
   82FD5DCC  9181FFF8             stw r12,-0x8(r1)
   82FD5DD0  FBC1FFE8             std r30,-0x18(r1)
@@ -90,9 +167,27 @@ LAB_82fd5e58:
   82FD5E6C  EBE1FFF0             ld r31,-0x10(r1)
   82FD5E70  4E800020             blr
 
-; 82FD5E78  STEXSkeletalTracker_ExtractBodyPart  (line unknown)
+; 82FD5E78  ?STEXSkeletalTracker_ExtractBodyPart@STEXEMPLAR@@YAXPAUSTEXSkeletalTracker@1@W4STEXCentroidType@1@PAU_XMFLOAT4@@@Z  (line unknown)
   82FD5E78  7D8802A6             mfspr r12,LR
   82FD5E7C  4814BB61             bl 0x831219dc
+  82FD5E80  9421FF90             stwu r1,-0x70(r1)
+  82FD5E84  7C7F1B78             or r31,r3,r3
+  82FD5E88  7C9E2378             or r30,r4,r4
+  82FD5E8C  7CBD2B78             or r29,r5,r5
+  82FD5E90  2B030000             cmplwi cr6,r3,0x0
+  82FD5E94  409A0018             bne cr6,0x82fd5eac
+  82FD5E98  3D60821F             lis r11,-0x7de1
+  82FD5E9C  3D40821E             lis r10,-0x7de2
+  82FD5EA0  388B3330             addi r4,r11,0x3330
+  82FD5EA4  386A79E0             addi r3,r10,0x79e0
+  82FD5EA8  4BFED911             bl 0x82fc37b8
+LAB_82fd5eac:
+  82FD5EAC  7FA5EB78             or r5,r29,r29
+  82FD5EB0  7FC4F378             or r4,r30,r30
+  82FD5EB4  7FE3FB78             or r3,r31,r31
+  82FD5EB8  48000141             bl 0x82fd5ff8
+  82FD5EBC  38210070             addi r1,r1,0x70
+  82FD5EC0  4814BB6C             b 0x83121a2c
 
 ; 82FD5EC8  ?STEXSkeletalTracker_CommitProcessingState@STEXEMPLAR@@YAXPAUSTEXSkeletalTracker@1@PAUSTPipelineProcessingState@@@Z  (line unknown)
   82FD5EC8  7D8802A6             mfspr r12,LR
@@ -120,11 +215,29 @@ LAB_82fd5f00:
   82FD5F1C  EBE1FFF0             ld r31,-0x10(r1)
   82FD5F20  4E800020             blr
 
-; 82FD5F28  STEXSkeletalTracker_GetLastFrameCentroids  (line unknown)
+; 82FD5F28  ?STEXSkeletalTracker_GetLastFrameCentroids@STEXEMPLAR@@YAXPAUSTEXSkeletalTracker@1@IPAU_XMFLOAT4@@@Z  (line unknown)
   82FD5F28  7D8802A6             mfspr r12,LR
   82FD5F2C  4814BAB1             bl 0x831219dc
+  82FD5F30  9421FF90             stwu r1,-0x70(r1)
+  82FD5F34  7C7F1B78             or r31,r3,r3
+  82FD5F38  7C9E2378             or r30,r4,r4
+  82FD5F3C  7CBD2B78             or r29,r5,r5
+  82FD5F40  2B030000             cmplwi cr6,r3,0x0
+  82FD5F44  409A0018             bne cr6,0x82fd5f5c
+  82FD5F48  3D60821F             lis r11,-0x7de1
+  82FD5F4C  3D40821E             lis r10,-0x7de2
+  82FD5F50  388B3330             addi r4,r11,0x3330
+  82FD5F54  386A79E0             addi r3,r10,0x79e0
+  82FD5F58  4BFED861             bl 0x82fc37b8
+LAB_82fd5f5c:
+  82FD5F5C  7FA5EB78             or r5,r29,r29
+  82FD5F60  7FC4F378             or r4,r30,r30
+  82FD5F64  7FE3FB78             or r3,r31,r31
+  82FD5F68  48000099             bl 0x82fd6000
+  82FD5F6C  38210070             addi r1,r1,0x70
+  82FD5F70  4814BABC             b 0x83121a2c
 
-; 82FD5F78  STEXSkeletalTracker_Reset  (line unknown)
+; 82FD5F78  ?STEXSkeletalTracker_Reset@STEXEMPLAR@@YAXPAUSTEXSkeletalTracker@1@@Z  (line unknown)
   82FD5F78  7D8802A6             mfspr r12,LR
   82FD5F7C  9181FFF8             stw r12,-0x8(r1)
   82FD5F80  FBE1FFF0             std r31,-0x10(r1)

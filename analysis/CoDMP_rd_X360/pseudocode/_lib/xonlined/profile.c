@@ -2,20 +2,71 @@
 
 // 8306EA58  XUserReadProfileSettings  (line unknown)
 
-void XUserReadProfileSettings(void)
+void XUserReadProfileSettings
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+               undefined8 param_5,undefined8 param_6)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_24();
+  undefined8 uVar1;
+  longlong lVar2;
+  
+  uVar1 = __savegprlr_24();
+  lVar2 = XVerifySameFamily(uVar1);
+  if (lVar2 == 0) {
+    lVar2 = XamUserReadProfileSettings(uVar1,param_2,0,0,param_3,param_4,param_5,param_6);
+  }
+  __restgprlr_24(lVar2);
+  return;
 }
 
 
 // 8306EAD0  XUserWriteProfileSettings  (line unknown)
 
-void XUserWriteProfileSettings(void)
+void XUserWriteProfileSettings
+               (undefined8 param_1,ulonglong param_2,ulonglong param_3,undefined8 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_23();
+  undefined8 uVar1;
+  int iVar2;
+  bool bVar3;
+  ulonglong uVar4;
+  int *piVar5;
+  ulonglong uVar6;
+  longlong lVar7;
+  undefined1 auStack_60 [96];
+  
+  uVar1 = __savegprlr_23();
+  if ((param_3 & 0xffffffff) == 0) {
+    RtlRip(0xffffffff8221fdb0,0xffffffff8221fda4,0);
+  }
+  iVar2 = XamUserGetXUID(uVar1,3,auStack_60);
+  if (iVar2 < 0) {
+    RtlRip(0,0xffffffff821f1ed4,0xffffffff8221fd74);
+  }
+  if ((param_2 & 0xffffffff) != 0) {
+    lVar7 = param_3 + 0x10;
+    uVar6 = param_2;
+    do {
+      bVar3 = false;
+      uVar4 = 0;
+      piVar5 = &DAT_8221fd54;
+      do {
+        if (*piVar5 == *(int *)lVar7) {
+          bVar3 = true;
+          break;
+        }
+        uVar4 = uVar4 + 4;
+        piVar5 = piVar5 + 1;
+      } while ((uVar4 & 0xffffffff) < 0xc);
+      if (!bVar3) {
+        RtlRip(0xffffffff8221fdb0,0xffffffff8221fd60,0);
+      }
+      uVar6 = uVar6 - 1;
+      lVar7 = lVar7 + 0x28;
+    } while (uVar6 != 0);
+  }
+  uVar1 = XamUserWriteProfileSettings(0,uVar1,param_2,param_3,param_4);
+  __restgprlr_23(uVar1);
+  return;
 }
 

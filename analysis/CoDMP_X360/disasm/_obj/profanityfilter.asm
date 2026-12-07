@@ -41,6 +41,57 @@ LAB_824154c4:
 ; 824154D8  ?clearGoodWords@@YAXPAD@Z  (line unknown)
   824154D8  7D8802A6             mfspr r12,LR
   824154DC  488EB555             bl 0x82d00a30
+  824154E0  9421FF70             stwu r1,-0x90(r1)
+  824154E4  3D608204             lis r11,-0x7dfc
+  824154E8  7C7B1B78             or r27,r3,r3
+  824154EC  38810050             addi r4,r1,0x50
+  824154F0  386B6DC0             addi r3,r11,0x6dc0
+  824154F4  482A06BD             bl 0x826b5bb0
+  824154F8  80610050             lwz r3,0x50(r1)
+  824154FC  482A0355             bl 0x826b5850
+  82415500  7C7A1B78             or r26,r3,r3
+  82415504  3B800000             li r28,0x0
+  82415508  2F030000             cmpwi cr6,r3,0x0
+  8241550C  40990084             ble cr6,0x82415590
+LAB_82415510:
+  82415510  38A00000             li r5,0x0
+  82415514  80610050             lwz r3,0x50(r1)
+  82415518  7F84E378             or r4,r28,r28
+  8241551C  4829FF55             bl 0x826b5470
+  82415520  7C7E1B78             or r30,r3,r3
+  82415524  7C6B1B78             or r11,r3,r3
+LAB_82415528:
+  82415528  894B0000             lbz r10,0x0(r11)
+  8241552C  396B0001             addi r11,r11,0x1
+  82415530  2B0A0000             cmplwi cr6,r10,0x0
+  82415534  409AFFF4             bne cr6,0x82415528
+  82415538  7D7E5850             subf r11,r30,r11
+  8241553C  7FC4F378             or r4,r30,r30
+  82415540  396BFFFF             subi r11,r11,0x1
+  82415544  7F63DB78             or r3,r27,r27
+  82415548  557D003E             rlwinm r29,r11,0x0,0x0,0x1f
+  8241554C  482C93A5             bl 0x826de8f0
+  82415550  7C7F1B78             or r31,r3,r3
+  82415554  2B030000             cmplwi cr6,r3,0x0
+  82415558  419A002C             beq cr6,0x82415584
+LAB_8241555c:
+  8241555C  7FA5EB78             or r5,r29,r29
+  82415560  3880002E             li r4,0x2e
+  82415564  7FE3FB78             or r3,r31,r31
+  82415568  4874FF41             bl 0x82b654a8
+  8241556C  7FC4F378             or r4,r30,r30
+  82415570  7C7FEA14             add r3,r31,r29
+  82415574  482C937D             bl 0x826de8f0
+  82415578  7C7F1B78             or r31,r3,r3
+  8241557C  2B030000             cmplwi cr6,r3,0x0
+  82415580  409AFFDC             bne cr6,0x8241555c
+LAB_82415584:
+  82415584  3B9C0001             addi r28,r28,0x1
+  82415588  7F1CD000             cmpw cr6,r28,r26
+  8241558C  4198FF84             blt cr6,0x82415510
+LAB_82415590:
+  82415590  38210090             addi r1,r1,0x90
+  82415594  488EB4EC             b 0x82d00a80
 
 ; 82415598  ?isBadWord@@YA_NW4ControllerIndex_t@@PBD@Z  (line unknown)
   82415598  7D8802A6             mfspr r12,LR

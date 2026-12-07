@@ -33,6 +33,79 @@
 ; 8307E560  Siren7_EncodeFrame  (line unknown)
   8307E560  7D8802A6             mfspr r12,LR
   8307E564  480A3479             bl 0x831219dc
+  8307E568  E981F000             ld r12,-0x1000(r1)
+  8307E56C  9421E190             stwu r1,-0x1e70(r1)
+  8307E570  7C7E1B78             or r30,r3,r3
+  8307E574  7CAA2B78             or r10,r5,r5
+  8307E578  7CDD3378             or r29,r6,r6
+  8307E57C  2B040001             cmplwi cr6,r4,0x1
+  8307E580  41980028             blt cr6,0x8307e5a8
+  8307E584  419A001C             beq cr6,0x8307e5a0
+  8307E588  2B040003             cmplwi cr6,r4,0x3
+  8307E58C  4198000C             blt cr6,0x8307e598
+  8307E590  38600003             li r3,0x3
+  8307E594  480000D0             b 0x8307e664
+LAB_8307e598:
+  8307E598  3BE07D00             li r31,0x7d00
+  8307E59C  48000010             b 0x8307e5ac
+LAB_8307e5a0:
+  8307E5A0  3BE05DC0             li r31,0x5dc0
+  8307E5A4  48000008             b 0x8307e5ac
+LAB_8307e5a8:
+  8307E5A8  3BE03E80             li r31,0x3e80
+LAB_8307e5ac:
+  8307E5AC  39210050             addi r9,r1,0x50
+  8307E5B0  39600003             li r11,0x3
+  8307E5B4  5529073F             rlwinm. r9,r9,0x0,0x1c,0x1f
+  8307E5B8  41820008             beq 0x8307e5c0
+  8307E5BC  91600000             stw r11,0x0(0)
+LAB_8307e5c0:
+  8307E5C0  5549073F             rlwinm. r9,r10,0x0,0x1c,0x1f
+  8307E5C4  41820008             beq 0x8307e5cc
+  8307E5C8  91600000             stw r11,0x0(0)
+LAB_8307e5cc:
+  8307E5CC  39200014             li r9,0x14
+  8307E5D0  39610070             addi r11,r1,0x70
+  8307E5D4  7D2903A6             mtspr CTR,r9
+  8307E5D8  39200010             li r9,0x10
+LAB_8307e5dc:
+  8307E5DC  13E050C7             lvx128 vr63,0,r10
+  8307E5E0  3900FFE0             li r8,-0x20
+  8307E5E4  13CA48C7             lvx128 vr62,r10,r9
+  8307E5E8  38E0FFF0             li r7,-0x10
+  8307E5EC  1BA0FFA5             vupkhsb128 vr61,vr63
+  8307E5F0  394A0020             addi r10,r10,0x20
+  8307E5F4  1B80F7A5             vupkhsb128 vr60,vr62
+  8307E5F8  1BE0FFE5             vupklsb128 vr63,vr63
+  8307E5FC  1BC0F7E5             vupklsb128 vr62,vr62
+  8307E600  1BA0EAB5             vcsxwfp128 vr61,vr61,0x0
+  8307E604  1B80E2B5             vcsxwfp128 vr60,vr60,0x0
+  8307E608  1BE0FAB5             vcsxwfp128 vr63,vr63,0x0
+  8307E60C  1BC0F2B5             vcsxwfp128 vr62,vr62,0x0
+  8307E610  13AB41C7             stvx128 vr61,r11,r8
+  8307E614  138059C7             stvx128 vr60,0,r11
+  8307E618  13EB39C7             stvx128 vr63,r11,r7
+  8307E61C  13CB49C7             stvx128 vr62,r11,r9
+  8307E620  396B0040             addi r11,r11,0x40
+  8307E624  4200FFB8             bdnz 0x8307e5dc
+  8307E628  39010550             addi r8,r1,0x550
+  8307E62C  38E00140             li r7,0x140
+  8307E630  7FC6F378             or r6,r30,r30
+  8307E634  38A10050             addi r5,r1,0x50
+  8307E638  38810A50             addi r4,r1,0xa50
+  8307E63C  38611450             addi r3,r1,0x1450
+  8307E640  48000289             bl 0x8307e8c8
+  8307E644  2C030000             cmpwi r3,0x0
+  8307E648  4082001C             bne 0x8307e664
+  8307E64C  7FA7EB78             or r7,r29,r29
+  8307E650  38C10550             addi r6,r1,0x550
+  8307E654  7FE5FB78             or r5,r31,r31
+  8307E658  38800001             li r4,0x1
+  8307E65C  387E0280             addi r3,r30,0x280
+  8307E660  48000CF9             bl 0x8307f358
+LAB_8307e664:
+  8307E664  38211E70             addi r1,r1,0x1e70
+  8307E668  480A33C4             b 0x83121a2c
 
 ; 8307E670  Siren7_DecodeFrame  (line unknown)
   8307E670  7D8802A6             mfspr r12,LR
@@ -88,9 +161,26 @@ LAB_8307e720:
   8307E720  39200014             li r9,0x14
   8307E724  39610080             addi r11,r1,0x80
   8307E728  7D2903A6             mtspr CTR,r9
+LAB_8307e72c:
   8307E72C  3920FFE0             li r9,-0x20
-  8307E730  13E058C7             vcmpequd v31,v0,v11
+  8307E730  13E058C7             lvx128 vr63,0,r11
   8307E734  3900FFD0             li r8,-0x30
+  8307E738  1BE0FA35             vcfpsxws128 vr63,vr63,0x0
+  8307E73C  38E0FFF0             li r7,-0x10
+  8307E740  38C00010             li r6,0x10
+  8307E744  13CB48C7             lvx128 vr62,r11,r9
+  8307E748  13AB40C7             lvx128 vr61,r11,r8
+  8307E74C  1BC0F235             vcfpsxws128 vr62,vr62,0x0
+  8307E750  138B38C7             lvx128 vr60,r11,r7
+  8307E754  1BA0EA35             vcfpsxws128 vr61,vr61,0x0
+  8307E758  1B80E235             vcfpsxws128 vr60,vr60,0x0
+  8307E75C  396B0040             addi r11,r11,0x40
+  8307E760  17DDF2A5             vpkswss128 vr62,vr61,vr62
+  8307E764  17FCFAA5             vpkswss128 vr63,vr60,vr63
+  8307E768  13C051C7             stvx128 vr62,0,r10
+  8307E76C  13EA31C7             stvx128 vr63,r10,r6
+  8307E770  394A0020             addi r10,r10,0x20
+  8307E774  4200FFB8             bdnz 0x8307e72c
 LAB_8307e778:
   8307E778  38211E70             addi r1,r1,0x1e70
   8307E77C  8181FFF8             lwz r12,-0x8(r1)

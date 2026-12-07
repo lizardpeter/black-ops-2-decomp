@@ -2,32 +2,112 @@
 
 // 830F3908  ?GetAdpcmDecodeFunction@@YAP6AKPAEK0KG@ZII@Z  (line unknown)
 
-void _GetAdpcmDecodeFunction__YAP6AKPAEK0KG_ZII_Z(void)
+void _GetAdpcmDecodeFunction__YAP6AKPAEK0KG_ZII_Z(undefined8 param_1,ulonglong param_2)
 
 {
+  undefined *puVar1;
+  int iVar2;
+  int iVar3;
+  undefined1 auStack_40 [64];
+  
+  iVar2 = __savegprlr_28();
+  __0OAPipelineScopeTrace__QAA_IPBDI0PBXPBJ_Z
+            (auStack_40,0x20,0xffffffff82241510,0x75,0xffffffff8224156c,0,0);
+  if ((param_2 & 0xffffffff) == 8) {
+    iVar3 = 0;
+  }
+  else if ((param_2 & 0xffffffff) == 0x10) {
+    iVar3 = 1;
+  }
+  else {
+    if ((param_2 & 0xffffffff) != 0x20) {
                     /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+      _OAPipelineTrace__YAXIPBDI00ZZ
+                (1,0xffffffff82241510,0x7d,0xffffffff8224156c,0xffffffff822414cc);
+    }
+    iVar3 = 2;
+  }
+  if ((iVar2 != 1) && (iVar2 != 2)) {
+                    /* WARNING: Subroutine does not return */
+    _OAPipelineTrace__YAXIPBDI00ZZ(1,0xffffffff82241510,0x82,0xffffffff8224156c,0xffffffff822414f0);
+  }
+  puVar1 = (&PTR____adpcmDecode_Mono_C__YAKPAEK0KG_Z_834ef894)[iVar2 * 3 + iVar3 + -3];
+  __1OAPipelineScopeTrace__QAA_XZ(auStack_40);
+  __restgprlr_28(puVar1);
+  return;
 }
 
 
-// 830F3A20  PcmFramesFromAdpcmBlockSize  (line unknown)
+// 830F3A20  ?PcmFramesFromAdpcmBlockSize@@YAGGG@Z  (line unknown)
 
-/* unsigned short __cdecl PcmFramesFromAdpcmBlockSize(unsigned short,unsigned short) */
-
-ushort PcmFramesFromAdpcmBlockSize(ushort param_1,ushort param_2)
+void _PcmFramesFromAdpcmBlockSize__YAGGG_Z(undefined8 param_1,ulonglong param_2)
 
 {
+  ulonglong uVar1;
+  ulonglong uVar2;
+  undefined1 auStack_40 [64];
+  
+  uVar2 = __savegprlr_28();
+  __0OAPipelineScopeTrace__QAA_IPBDI0PBXPBJ_Z
+            (auStack_40,0x20,0xffffffff82241510,0x262,0xffffffff822415b8,0,0);
+  uVar1 = param_2 & 0xffff;
+  if ((uVar1 != 1) && (uVar1 != 2)) {
                     /* WARNING: Subroutine does not return */
-  __savegprlr_28(param_1,param_2);
+    _OAPipelineTrace__YAXIPBDI00ZZ
+              (0xffffffffc0000000,0xffffffff82241510,0x263,0xffffffff822415b8,0xffffffff82002b2c,
+               0xffffffff82241584);
+  }
+  if ((int)(((uint)param_2 & 0xffff) * 8 - (uint)uVar1) <= (int)((uint)uVar2 & 0xffff)) {
+    __1OAPipelineScopeTrace__QAA_XZ(auStack_40);
+    trapWord(6,uVar1,0);
+    trapWord(5,uVar1 & ~((uVar2 & 0xffff) * 4 - 1),0xffff);
+    __restgprlr_28((longlong)(int)((uint)((int)(uVar2 & 0xffff) * 2) / (uint)uVar1) + 0xfff4U &
+                   0xffff);
+    return;
+  }
+  __1OAPipelineScopeTrace__QAA_XZ(auStack_40);
+  __restgprlr_28(0);
+  return;
 }
 
 
 // 830F3B00  ?GetAdpcmBlocksRequired@@YAIGGIPAI@Z  (line unknown)
 
-void _GetAdpcmBlocksRequired__YAIGGIPAI_Z(void)
+void _GetAdpcmBlocksRequired__YAIGGIPAI_Z
+               (undefined8 param_1,undefined8 param_2,longlong param_3,ulonglong param_4)
 
 {
+  undefined8 uVar1;
+  ulonglong uVar2;
+  ulonglong uVar3;
+  int iVar4;
+  undefined1 auStack_50 [80];
+  
+  uVar1 = __savegprlr_26();
+  __0OAPipelineScopeTrace__QAA_IPBDI0PBXPBJ_Z
+            (auStack_50,0x20,0xffffffff82241510,0x28d,0xffffffff82241614,0,0);
+  uVar2 = _PcmFramesFromAdpcmBlockSize__YAGGG_Z(uVar1,param_2);
+  uVar2 = uVar2 & 0xffff;
+  if (uVar2 == 0) {
                     /* WARNING: Subroutine does not return */
-  __savegprlr_26();
+    _OAPipelineTrace__YAXIPBDI00ZZ
+              (0xffffffffc0000000,0xffffffff82241510,0x290,0xffffffff82241614,0xffffffff82002b2c,
+               0xffffffff822415fc);
+  }
+  uVar3 = ((uVar2 + param_3) - 1 & 0xffffffff) / uVar2;
+  trapWord(6,uVar2,0);
+  iVar4 = (int)uVar3;
+  if (((int)param_3 == 0) != (iVar4 == 0)) {
+                    /* WARNING: Subroutine does not return */
+    _OAPipelineTrace__YAXIPBDI00ZZ
+              (0xffffffffc0000000,0xffffffff82241510,0x293,0xffffffff82241614,0xffffffff82002b2c,
+               0xffffffff822415d4);
+  }
+  if ((param_4 & 0xffffffff) != 0) {
+    *(int *)param_4 = iVar4 * (int)uVar2 - (int)param_3;
+  }
+  __1OAPipelineScopeTrace__QAA_XZ(auStack_50);
+  __restgprlr_26(uVar3);
+  return;
 }
 

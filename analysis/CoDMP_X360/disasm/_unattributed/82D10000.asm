@@ -11,6 +11,19 @@
   82D13334  7D8803A6             mtspr LR,r12
   82D13338  4E800020             blr
 
+; 82D13600  FUN_82d13600  (line unknown)
+  82D13600  FBC1FFF8             std r30,-0x8(r1)
+  82D13604  7D8802A6             mfspr r12,LR
+  82D13608  9181FFF0             stw r12,-0x10(r1)
+  82D1360C  9421FFA0             stwu r1,-0x60(r1)
+  82D13610  807E0050             lwz r3,0x50(r30)
+  82D13614  4802802D             bl 0x82d3b640
+  82D13618  80210000             lwz r1,0x0(r1)
+  82D1361C  EBC1FFF8             ld r30,-0x8(r1)
+  82D13620  8181FFF0             lwz r12,-0x10(r1)
+  82D13624  7D8803A6             mtspr LR,r12
+  82D13628  4E800020             blr
+
 ; 82D14504  FUN_82d14504  (line unknown)
   82D14504  7D8802A6             mfspr r12,LR
   82D14508  9181FFF8             stw r12,-0x8(r1)
@@ -44,6 +57,89 @@
   82D14BA0  7D8803A6             mtspr LR,r12
   82D14BA4  4E800020             blr
 
+; 82D15A28  FUN_82d15a28  (line unknown)
+  82D15A28  FBE1FFF8             std r31,-0x8(r1)
+  82D15A2C  3BECFF60             subi r31,r12,0xa0
+  82D15A30  FB81FFF0             std r28,-0x10(r1)
+  82D15A34  7D8802A6             mfspr r12,LR
+  82D15A38  9181FFE8             stw r12,-0x18(r1)
+  82D15A3C  9421FF90             stwu r1,-0x70(r1)
+  82D15A40  2F1C0000             cmpwi cr6,r28,0x0
+  82D15A44  419A000C             beq cr6,0x82d15a50
+  82D15A48  38600000             li r3,0x0
+  82D15A4C  4BFFD965             bl 0x82d133b0
+LAB_82d15a50:
+  82D15A50  80210000             lwz r1,0x0(r1)
+  82D15A54  EBE1FFF8             ld r31,-0x8(r1)
+  82D15A58  EB81FFF0             ld r28,-0x10(r1)
+  82D15A5C  8181FFE8             lwz r12,-0x18(r1)
+  82D15A60  7D8803A6             mtspr LR,r12
+  82D15A64  4E800020             blr
+
+; 82D16418  FUN_82d16418  (line unknown)
+  82D16418  FBE1FFF8             std r31,-0x8(r1)
+  82D1641C  3BECFF60             subi r31,r12,0xa0
+  82D16420  FBC1FFF0             std r30,-0x10(r1)
+  82D16424  7D8802A6             mfspr r12,LR
+  82D16428  9181FFE8             stw r12,-0x18(r1)
+  82D1642C  9421FF90             stwu r1,-0x70(r1)
+  82D16430  7FC3F378             or r3,r30,r30
+  82D16434  480052F5             bl 0x82d1b728
+  82D16438  80210000             lwz r1,0x0(r1)
+  82D1643C  EBE1FFF8             ld r31,-0x8(r1)
+  82D16440  EBC1FFF0             ld r30,-0x10(r1)
+  82D16444  8181FFE8             lwz r12,-0x18(r1)
+  82D16448  7D8803A6             mtspr LR,r12
+  82D1644C  4E800020             blr
+
+; 82D167DC  FUN_82d167dc  (line unknown)
+  82D167DC  FBE1FFF8             std r31,-0x8(r1)
+  82D167E0  3BECFF60             subi r31,r12,0xa0
+  82D167E4  FBC1FFF0             std r30,-0x10(r1)
+  82D167E8  7D8802A6             mfspr r12,LR
+  82D167EC  9181FFE8             stw r12,-0x18(r1)
+  82D167F0  9421FF90             stwu r1,-0x70(r1)
+  82D167F4  7FC3F378             or r3,r30,r30
+  82D167F8  48004F31             bl 0x82d1b728
+  82D167FC  80210000             lwz r1,0x0(r1)
+  82D16800  EBE1FFF8             ld r31,-0x8(r1)
+  82D16804  EBC1FFF0             ld r30,-0x10(r1)
+  82D16808  8181FFE8             lwz r12,-0x18(r1)
+  82D1680C  7D8803A6             mtspr LR,r12
+  82D16810  4E800020             blr
+
+; 82D16958  FUN_82d16958  (line unknown)
+  82D16958  FBE1FFF8             std r31,-0x8(r1)
+  82D1695C  3BECFF70             subi r31,r12,0x90
+  82D16960  FB61FFF0             std r27,-0x10(r1)
+  82D16964  7D8802A6             mfspr r12,LR
+  82D16968  9181FFE8             stw r12,-0x18(r1)
+  82D1696C  9421FF90             stwu r1,-0x70(r1)
+  82D16970  7F63DB78             or r3,r27,r27
+  82D16974  48004DB5             bl 0x82d1b728
+  82D16978  80210000             lwz r1,0x0(r1)
+  82D1697C  EBE1FFF8             ld r31,-0x8(r1)
+  82D16980  EB61FFF0             ld r27,-0x10(r1)
+  82D16984  8181FFE8             lwz r12,-0x18(r1)
+  82D16988  7D8803A6             mtspr LR,r12
+  82D1698C  4E800020             blr
+
+; 82D16C10  FUN_82d16c10  (line unknown)
+  82D16C10  FBE1FFF8             std r31,-0x8(r1)
+  82D16C14  3BECFF70             subi r31,r12,0x90
+  82D16C18  FBC1FFF0             std r30,-0x10(r1)
+  82D16C1C  7D8802A6             mfspr r12,LR
+  82D16C20  9181FFE8             stw r12,-0x18(r1)
+  82D16C24  9421FF90             stwu r1,-0x70(r1)
+  82D16C28  7FC3F378             or r3,r30,r30
+  82D16C2C  48004AFD             bl 0x82d1b728
+  82D16C30  80210000             lwz r1,0x0(r1)
+  82D16C34  EBE1FFF8             ld r31,-0x8(r1)
+  82D16C38  EBC1FFF0             ld r30,-0x10(r1)
+  82D16C3C  8181FFE8             lwz r12,-0x18(r1)
+  82D16C40  7D8803A6             mtspr LR,r12
+  82D16C44  4E800020             blr
+
 ; 82D17084  FUN_82d17084  (line unknown)
   82D17084  7D8802A6             mfspr r12,LR
   82D17088  9181FFF8             stw r12,-0x8(r1)
@@ -55,6 +151,22 @@
   82D170A0  7D8803A6             mtspr LR,r12
   82D170A4  4E800020             blr
 
+; 82D1745C  FUN_82d1745c  (line unknown)
+  82D1745C  FBE1FFF8             std r31,-0x8(r1)
+  82D17460  3BECFF60             subi r31,r12,0xa0
+  82D17464  FBC1FFF0             std r30,-0x10(r1)
+  82D17468  7D8802A6             mfspr r12,LR
+  82D1746C  9181FFE8             stw r12,-0x18(r1)
+  82D17470  9421FF90             stwu r1,-0x70(r1)
+  82D17474  7FC3F378             or r3,r30,r30
+  82D17478  480042B1             bl 0x82d1b728
+  82D1747C  80210000             lwz r1,0x0(r1)
+  82D17480  EBE1FFF8             ld r31,-0x8(r1)
+  82D17484  EBC1FFF0             ld r30,-0x10(r1)
+  82D17488  8181FFE8             lwz r12,-0x18(r1)
+  82D1748C  7D8803A6             mtspr LR,r12
+  82D17490  4E800020             blr
+
 ; 82D17AD4  FUN_82d17ad4  (line unknown)
   82D17AD4  7D8802A6             mfspr r12,LR
   82D17AD8  9181FFF8             stw r12,-0x8(r1)
@@ -65,6 +177,32 @@
   82D17AEC  8181FFF8             lwz r12,-0x8(r1)
   82D17AF0  7D8803A6             mtspr LR,r12
   82D17AF4  4E800020             blr
+
+; 82D17B24  FUN_82d17b24  (line unknown)
+  82D17B24  FBE1FFF8             std r31,-0x8(r1)
+  82D17B28  3BECFF80             subi r31,r12,0x80
+  82D17B2C  FBC1FFF0             std r30,-0x10(r1)
+  82D17B30  FB81FFE8             std r28,-0x18(r1)
+  82D17B34  7D8802A6             mfspr r12,LR
+  82D17B38  9181FFE0             stw r12,-0x20(r1)
+  82D17B3C  9421FF90             stwu r1,-0x70(r1)
+  82D17B40  817E0000             lwz r11,0x0(r30)
+  82D17B44  578A103A             rlwinm r10,r28,0x2,0x0,0x1d
+  82D17B48  7F83E378             or r3,r28,r28
+  82D17B4C  7C8A582E             lwzx r4,r10,r11
+  82D17B50  4BFEBFA1             bl 0x82d03af0
+  82D17B54  3D40853C             lis r10,-0x7ac4
+  82D17B58  839F0050             lwz r28,0x50(r31)
+  82D17B5C  3D60853C             lis r11,-0x7ac4
+  82D17B60  3BCAA050             subi r30,r10,0x5fb0
+  82D17B64  394BA054             subi r10,r11,0x5fac
+  82D17B68  80210000             lwz r1,0x0(r1)
+  82D17B6C  EBE1FFF8             ld r31,-0x8(r1)
+  82D17B70  EBC1FFF0             ld r30,-0x10(r1)
+  82D17B74  EB81FFE8             ld r28,-0x18(r1)
+  82D17B78  8181FFE0             lwz r12,-0x20(r1)
+  82D17B7C  7D8803A6             mtspr LR,r12
+  82D17B80  4E800020             blr
 
 ; 82D1828C  FUN_82d1828c  (line unknown)
   82D1828C  FBE1FFF8             std r31,-0x8(r1)
@@ -133,6 +271,22 @@ LAB_82d18a74:
   82D18A9C  8181FFF8             lwz r12,-0x8(r1)
   82D18AA0  7D8803A6             mtspr LR,r12
   82D18AA4  4E800020             blr
+
+; 82D19E08  FUN_82d19e08  (line unknown)
+  82D19E08  FBE1FFF8             std r31,-0x8(r1)
+  82D19E0C  3BECFF60             subi r31,r12,0xa0
+  82D19E10  FBC1FFF0             std r30,-0x10(r1)
+  82D19E14  7D8802A6             mfspr r12,LR
+  82D19E18  9181FFE8             stw r12,-0x18(r1)
+  82D19E1C  9421FF90             stwu r1,-0x70(r1)
+  82D19E20  7FC3F378             or r3,r30,r30
+  82D19E24  48001905             bl 0x82d1b728
+  82D19E28  80210000             lwz r1,0x0(r1)
+  82D19E2C  EBE1FFF8             ld r31,-0x8(r1)
+  82D19E30  EBC1FFF0             ld r30,-0x10(r1)
+  82D19E34  8181FFE8             lwz r12,-0x18(r1)
+  82D19E38  7D8803A6             mtspr LR,r12
+  82D19E3C  4E800020             blr
 
 ; 82D1B6F0  FUN_82d1b6f0  (line unknown)
   82D1B6F0  7D8802A6             mfspr r12,LR

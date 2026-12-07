@@ -21,6 +21,27 @@ LAB_82b6b954:
   82B6B968  7D8803A6             mtspr LR,r12
   82B6B96C  4E800020             blr
 
+; 82B6BC28  FUN_82b6bc28  (line unknown)
+  82B6BC28  FBE1FFF8             std r31,-0x8(r1)
+  82B6BC2C  3BECFF60             subi r31,r12,0xa0
+  82B6BC30  FBC1FFF0             std r30,-0x10(r1)
+  82B6BC34  FB41FFE8             std r26,-0x18(r1)
+  82B6BC38  7D8802A6             mfspr r12,LR
+  82B6BC3C  9181FFE0             stw r12,-0x20(r1)
+  82B6BC40  9421FF90             stwu r1,-0x70(r1)
+  82B6BC44  2B1A0000             cmplwi cr6,r26,0x0
+  82B6BC48  419A000C             beq cr6,0x82b6bc54
+  82B6BC4C  807E0580             lwz r3,0x580(r30)
+  82B6BC50  481CF9F1             bl 0x82d3b640
+LAB_82b6bc54:
+  82B6BC54  80210000             lwz r1,0x0(r1)
+  82B6BC58  EBE1FFF8             ld r31,-0x8(r1)
+  82B6BC5C  EBC1FFF0             ld r30,-0x10(r1)
+  82B6BC60  EB41FFE8             ld r26,-0x18(r1)
+  82B6BC64  8181FFE0             lwz r12,-0x20(r1)
+  82B6BC68  7D8803A6             mtspr LR,r12
+  82B6BC6C  4E800020             blr
+
 ; 82B6C490  FUN_82b6c490  (line unknown)
   82B6C490  FBE1FFF8             std r31,-0x8(r1)
   82B6C494  3BECFEC0             subi r31,r12,0x140
@@ -28,7 +49,6 @@ LAB_82b6b954:
   82B6C49C  7D8802A6             mfspr r12,LR
   82B6C4A0  9181FFE8             stw r12,-0x18(r1)
   82B6C4A4  9421FF90             stwu r1,-0x70(r1)
-LAB_82b6c4a8:
   82B6C4A8  817F0060             lwz r11,0x60(r31)
   82B6C4AC  2B0B0000             cmplwi cr6,r11,0x0
   82B6C4B0  419A000C             beq cr6,0x82b6c4bc

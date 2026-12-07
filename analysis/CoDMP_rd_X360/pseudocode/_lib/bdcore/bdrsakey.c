@@ -225,27 +225,96 @@ bool _importKey_bdRSAKey__QAA_NPBEK_Z(int *param_1,undefined4 param_2,undefined4
 }
 
 
-// 833EDF20  encrypt  (line unknown)
+// 833EDF20  ?encrypt@bdRSAKey@@QAA_NPBEABKPAEAAK@Z  (line unknown)
 
-/* public: bool __cdecl bdRSAKey::encrypt(unsigned char const *,unsigned long const &,unsigned char
-   *,unsigned long &) */
-
-bool __thiscall
-bdRSAKey::encrypt(bdRSAKey *this,uchar *param_1,ulong *param_2,uchar *param_3,ulong *param_4)
+void _encrypt_bdRSAKey__QAA_NPBEABKPAEAAK_Z
+               (undefined8 param_1,undefined4 param_2,uint *param_3,undefined4 param_4,
+               undefined4 param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28(this,param_1,param_2,param_3,param_4);
+  int *piVar3;
+  int iVar4;
+  undefined4 uVar5;
+  longlong lVar1;
+  undefined8 uVar2;
+  undefined1 local_1230;
+  undefined1 auStack_1220 [4580];
+  undefined4 local_3c;
+  undefined4 local_38;
+  int local_34;
+  
+  piVar3 = (int *)__savegprlr_28();
+  if (0x56 < *param_3) {
+    _bdLogMessage__YAXW4bdLogMessageType__QBD111I1ZZ
+              (1,0xffffffff822e6f10,0xffffffff822e6f08,0xffffffff822e6ed4,0xffffffff822e6ec0,0xa4,
+               0xffffffff822e6e98);
+  }
+  if (*piVar3 == 1) {
+    local_34 = 0;
+    iVar4 = register_hash(0xffffffff8229c160);
+    if (iVar4 == -1) {
+      printf("Error registering sha1");
+      local_1230 = 1;
+    }
+    else {
+      local_38 = find_hash(0xffffffff822e6f30);
+      local_1230 = _getStatePRNG_bdRSAKey__AAA_NAATPrng_state___Z(piVar3,auStack_1220);
+      uVar5 = find_prng(0xffffffff822e6f38);
+      local_3c = uVar5;
+      lVar1 = _bdStrlen__YAIQBD_Z(0xffffffff822e6f40);
+      local_34 = rsa_encrypt_key_ex(param_2,*param_3,param_4,param_5,0xffffffff822e6f4c,lVar1 + 1,
+                                    auStack_1220,uVar5);
+      if (local_34 != 0) {
+        uVar2 = error_to_string(local_34);
+        printf("rsa_encrypt_key %s",uVar2);
+        local_1230 = 0;
+      }
+    }
+  }
+  else {
+    _bdLogMessage__YAXW4bdLogMessageType__QBD111I1ZZ
+              (1,0xffffffff822e6fe4,0xffffffff822e6fdc,0xffffffff822e6fa8,0xffffffff822e6f94,0xca,
+               0xffffffff822e6f6c);
+    local_1230 = 0;
+  }
+  __restgprlr_28(local_1230);
+  return;
 }
 
 
 // 833EE0E0  ?decrypt@bdRSAKey@@QAA_NPBEABKPAEAAK@Z  (line unknown)
 
-void _decrypt_bdRSAKey__QAA_NPBEABKPAEAAK_Z(void)
+void _decrypt_bdRSAKey__QAA_NPBEABKPAEAAK_Z
+               (undefined8 param_1,undefined4 param_2,undefined4 *param_3,undefined4 param_4,
+               undefined4 param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
+  int iVar3;
+  undefined4 uVar4;
+  longlong lVar1;
+  undefined8 uVar2;
+  bool local_24;
+  
   __savegprlr_29();
+  iVar3 = register_hash(0xffffffff8229c160);
+  if (iVar3 == -1) {
+    printf("Error registering sha1");
+    local_24 = true;
+  }
+  else {
+    memcpy(&ltc_mp,&ltm_desc,0xc4);
+    uVar4 = find_hash(0xffffffff822e7004);
+    lVar1 = _bdStrlen__YAIQBD_Z(0xffffffff822e700c);
+    iVar3 = rsa_decrypt_key_ex(param_2,*param_3,param_4,param_5,0xffffffff822e7018,lVar1 + 1,uVar4,2
+                              );
+    if (iVar3 != 0) {
+      uVar2 = error_to_string(iVar3);
+      printf("rsa_decrypt_key %s",uVar2);
+    }
+    local_24 = iVar3 == 0;
+  }
+  __restgprlr_29(local_24);
+  return;
 }
 
 

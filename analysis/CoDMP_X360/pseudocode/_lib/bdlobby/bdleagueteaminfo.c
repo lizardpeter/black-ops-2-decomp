@@ -54,11 +54,48 @@ bdLeagueTeamInfo::_scalar_deleting_destructor_(bdLeagueTeamInfo *this,uint param
 
 // 82C2C348  ?deserialize@bdLeagueTeamInfo@@UAA_NV?$bdReference@VbdByteBuffer@@@@@Z  (line unknown)
 
-void _deserialize_bdLeagueTeamInfo__UAA_NV__bdReference_VbdByteBuffer_____Z(void)
+void _deserialize_bdLeagueTeamInfo__UAA_NV__bdReference_VbdByteBuffer_____Z
+               (undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  bool bVar1;
+  int iVar2;
+  char cVar3;
+  undefined4 *puVar4;
+  undefined8 uVar5;
+  
+  iVar2 = __savegprlr_28();
+  puVar4 = (undefined4 *)param_2;
+  *(undefined4 *)(iVar2 + 0x458) = 0x400;
+  cVar3 = _readUInt64_bdByteBuffer__QAA_NAA_K_Z(*puVar4,iVar2 + 8);
+  if (cVar3 == '\0') {
+LAB_82c2c3a0:
+    bVar1 = false;
+  }
+  else {
+    cVar3 = _readString_bdByteBuffer__QAA_NQADI_Z(*puVar4,iVar2 + 0x14,0x41);
+    bVar1 = true;
+    if (cVar3 == '\0') goto LAB_82c2c3a0;
+  }
+  if (bVar1) {
+    cVar3 = _readBlob_bdByteBuffer__QAA_NQAEAAI_Z(*puVar4,iVar2 + 0x55,iVar2 + 0x458);
+    bVar1 = true;
+    if (cVar3 == '\0') goto LAB_82c2c3c8;
+  }
+  else {
+LAB_82c2c3c8:
+    bVar1 = false;
+  }
+  if (bVar1) {
+    cVar3 = _readUInt32_bdByteBuffer__QAA_NAAI_Z(*puVar4,iVar2 + 0x10);
+    uVar5 = 1;
+    if (cVar3 != '\0') goto LAB_82c2c3f0;
+  }
+  uVar5 = 0;
+LAB_82c2c3f0:
+  __1__bdReference_VbdByteBuffer____QAA_XZ(param_2);
+  __restgprlr_28(uVar5);
+  return;
 }
 
 

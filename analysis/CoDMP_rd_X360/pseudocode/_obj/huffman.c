@@ -280,26 +280,25 @@ void _Huff_transmit__YAXPAUhuff_t__HPAE_Z(int param_1,int param_2,undefined4 par
 }
 
 
-// 82869878  Huff_offsetTransmit  (line unknown)
+// 82869878  ?Huff_offsetTransmit@@YAXPAUhuff_t@@HPAEPAH@Z  (line unknown)
 
-/* void __cdecl Huff_offsetTransmit(struct huff_t *,int,unsigned char *,int *) */
-
-void Huff_offsetTransmit(huff_t *param_1,int param_2,uchar *param_3,int *param_4)
+void _Huff_offsetTransmit__YAXPAUhuff_t__HPAEPAH_Z
+               (int param_1,int param_2,undefined4 param_3,undefined4 *param_4)
 
 {
   int *in_r13;
-  huff_t *phStack00000014;
+  int iStack00000014;
   int iStack0000001c;
-  uchar *puStack00000024;
-  int *piStack0000002c;
+  undefined4 uStack00000024;
+  undefined4 *puStack0000002c;
   
-  *(int *)(*in_r13 + 0x4c) = *param_4;
-  phStack00000014 = param_1;
+  *(undefined4 *)(*in_r13 + 0x4c) = *param_4;
+  iStack00000014 = param_1;
   iStack0000001c = param_2;
-  puStack00000024 = param_3;
-  piStack0000002c = param_4;
-  _huffman_send__YAXPAUnodetype__0PAE_Z(*(undefined4 *)(param_1 + param_2 * 4 + 0xc),0,param_3);
-  *piStack0000002c = *(int *)(*in_r13 + 0x4c);
+  uStack00000024 = param_3;
+  puStack0000002c = param_4;
+  _huffman_send__YAXPAUnodetype__0PAE_Z(*(undefined4 *)(param_1 + 0xc + param_2 * 4),0,param_3);
+  *puStack0000002c = *(undefined4 *)(*in_r13 + 0x4c);
   return;
 }
 

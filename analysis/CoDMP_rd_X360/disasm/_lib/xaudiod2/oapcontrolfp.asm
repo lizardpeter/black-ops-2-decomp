@@ -4,7 +4,7 @@
   830F0678  38600000             li r3,0x0
   830F067C  4E800020             blr
 
-; 830F0680  AssertIsRoundToNearestFPMode  (line unknown)
+; 830F0680  ?AssertIsRoundToNearestFPMode@OAPIPELINE@@YAXXZ  (line unknown)
   830F0680  4E800020             blr
 
 ; 830F0688  ?GetOptimalControlFPFunction@OAPIPELINE@@YAP6AIIH@ZXZ  (line unknown)

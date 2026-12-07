@@ -205,6 +205,102 @@ LAB_8335a520:
   8335A534  90C10060             stw r6,0x60(r1)
 LAB_8335a538:
   8335A538  4B637589             bl 0x82991ac0
+  8335A53C  38A00000             li r5,0x0
+  8335A540  90A10054             stw r5,0x54(r1)
+  8335A544  38600030             li r3,0x30
+  8335A548  4B64BE89             bl 0x829a63d0
+  8335A54C  4B6DEC05             bl 0x82a39150
+  8335A550  3C8085AF             lis r4,-0x7a51
+  8335A554  9064779C             stw r3,0x779c(r4)
+  8335A558  3C6085AF             lis r3,-0x7a51
+  8335A55C  81637788             lwz r11,0x7788(r3)
+  8335A560  3D4085AF             lis r10,-0x7a51
+  8335A564  812A778C             lwz r9,0x778c(r10)
+  8335A568  7F0B4800             cmpw cr6,r11,r9
+  8335A56C  409A0028             bne cr6,0x8335a594
+  8335A570  3D0085AF             lis r8,-0x7a51
+  8335A574  80E8779C             lwz r7,0x779c(r8)
+  8335A578  3CC085AF             lis r6,-0x7a51
+  8335A57C  90E677A0             stw r7,0x77a0(r6)
+  8335A580  38600030             li r3,0x30
+  8335A584  4B64BECD             bl 0x829a6450
+  8335A588  4B6375F9             bl 0x82991b80
+  8335A58C  4BCF39C5             bl 0x8304df50
+  8335A590  48000108             b 0x8335a698
+LAB_8335a594:
+  8335A594  3CA085AF             lis r5,-0x7a51
+  8335A598  8085778C             lwz r4,0x778c(r5)
+  8335A59C  1C640014             mulli r3,r4,0x14
+  8335A5A0  3D6085AF             lis r11,-0x7a51
+  8335A5A4  394B4F80             addi r10,r11,0x4f80
+  8335A5A8  7D2A1A14             add r9,r10,r3
+  8335A5AC  91210054             stw r9,0x54(r1)
+  8335A5B0  3D0085AF             lis r8,-0x7a51
+  8335A5B4  80E8778C             lwz r7,0x778c(r8)
+  8335A5B8  38C70001             addi r6,r7,0x1
+  8335A5BC  38A00200             li r5,0x200
+  8335A5C0  7C862BD6             divw r4,r6,r5
+  8335A5C4  5483482C             rlwinm r3,r4,0x9,0x0,0x16
+  8335A5C8  7D633050             subf r11,r3,r6
+  8335A5CC  3D4085AF             lis r10,-0x7a51
+  8335A5D0  916A778C             stw r11,0x778c(r10)
+  8335A5D4  3D2085AF             lis r9,-0x7a51
+  8335A5D8  8109778C             lwz r8,0x778c(r9)
+  8335A5DC  3CE085AF             lis r7,-0x7a51
+  8335A5E0  80C77788             lwz r6,0x7788(r7)
+  8335A5E4  7CA83050             subf r5,r8,r6
+  8335A5E8  7CA40034             cntlzw r4,r5
+  8335A5EC  5483DFFE             rlwinm r3,r4,0x1b,0x1f,0x1f
+  8335A5F0  546B063E             rlwinm r11,r3,0x0,0x18,0x1f
+  8335A5F4  99610058             stb r11,0x58(r1)
+  8335A5F8  88E10058             lbz r7,0x58(r1)
+  8335A5FC  81410054             lwz r10,0x54(r1)
+  8335A600  80CA0010             lwz r6,0x10(r10)
+  8335A604  81210054             lwz r9,0x54(r1)
+  8335A608  80A9000C             lwz r5,0xc(r9)
+  8335A60C  81010054             lwz r8,0x54(r1)
+  8335A610  80880004             lwz r4,0x4(r8)
+  8335A614  80610054             lwz r3,0x54(r1)
+  8335A618  80630008             lwz r3,0x8(r3)
+  8335A61C  4800061D             bl 0x8335ac38
+  8335A620  89610058             lbz r11,0x58(r1)
+  8335A624  2F0B0000             cmpwi cr6,r11,0x0
+  8335A628  419A0008             beq cr6,0x8335a630
+  8335A62C  48000008             b 0x8335a634
+LAB_8335a630:
+  8335A630  4BFFFF64             b 0x8335a594
+LAB_8335a634:
+  8335A634  81410054             lwz r10,0x54(r1)
+  8335A638  2B0A0000             cmplwi cr6,r10,0x0
+  8335A63C  419A0040             beq cr6,0x8335a67c
+  8335A640  3D20857E             lis r9,-0x7a82
+  8335A644  3909D408             subi r8,r9,0x2bf8
+  8335A648  80E80008             lwz r7,0x8(r8)
+  8335A64C  90E1005C             stw r7,0x5c(r1)
+  8335A650  8061005C             lwz r3,0x5c(r1)
+  8335A654  4BC8E9E5             bl 0x82fe9038
+  8335A658  3CC085AF             lis r6,-0x7a51
+  8335A65C  90667784             stw r3,0x7784(r6)
+  8335A660  3CA085AF             lis r5,-0x7a51
+  8335A664  38800001             li r4,0x1
+  8335A668  98857794             stb r4,0x7794(r5)
+  8335A66C  80610054             lwz r3,0x54(r1)
+  8335A670  81630000             lwz r11,0x0(r3)
+  8335A674  3D4085AF             lis r10,-0x7a51
+  8335A678  916A7798             stw r11,0x7798(r10)
+LAB_8335a67c:
+  8335A67C  4B6DEAD5             bl 0x82a39150
+  8335A680  3D2085AF             lis r9,-0x7a51
+  8335A684  906977A0             stw r3,0x77a0(r9)
+  8335A688  38600030             li r3,0x30
+  8335A68C  4B64BDC5             bl 0x829a6450
+  8335A690  4B6374F1             bl 0x82991b80
+  8335A694  4BCF38BD             bl 0x8304df50
+LAB_8335a698:
+  8335A698  38210070             addi r1,r1,0x70
+  8335A69C  8181FFF8             lwz r12,-0x8(r1)
+  8335A6A0  7D8803A6             mtspr LR,r12
+  8335A6A4  4E800020             blr
 
 ; 8335A6A8  ?RB_TransferInit@@YAXXZ  (line unknown)
   8335A6A8  7D8802A6             mfspr r12,LR

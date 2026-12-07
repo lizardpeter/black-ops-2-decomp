@@ -431,7 +431,7 @@ LAB_8280ef9c:
   8280EFA4  7D8803A6             mtspr LR,r12
   8280EFA8  4E800020             blr
 
-; 8280EFB0  Rope_InitRopes  (line unknown)
+; 8280EFB0  ?Rope_InitRopes@@YAXXZ  (line unknown)
   8280EFB0  3D6084BB             lis r11,-0x7b45
   8280EFB4  39400000             li r10,0x0
   8280EFB8  914BF290             stw r10,-0xd70(r11)

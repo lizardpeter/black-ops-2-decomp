@@ -24,6 +24,54 @@ undefined4 png_get_rowbytes(int param_1,int param_2)
 }
 
 
+// 825C4878  png_get_rows  (line unknown)
+
+undefined4 png_get_rows(int param_1,int param_2)
+
+{
+  if ((param_1 != 0) && (param_2 != 0)) {
+    return *(undefined4 *)(param_2 + 0xe8);
+  }
+  return 0;
+}
+
+
+// 825C4898  png_get_image_width  (line unknown)
+
+undefined4 png_get_image_width(int param_1,undefined4 *param_2)
+
+{
+  if ((param_1 != 0) && (param_2 != (undefined4 *)0x0)) {
+    return *param_2;
+  }
+  return 0;
+}
+
+
+// 825C48B8  png_get_image_height  (line unknown)
+
+undefined4 png_get_image_height(int param_1,int param_2)
+
+{
+  if ((param_1 != 0) && (param_2 != 0)) {
+    return *(undefined4 *)(param_2 + 4);
+  }
+  return 0;
+}
+
+
+// 825C48D8  png_get_channels  (line unknown)
+
+undefined1 png_get_channels(int param_1,int param_2)
+
+{
+  if ((param_1 != 0) && (param_2 != 0)) {
+    return *(undefined1 *)(param_2 + 0x1d);
+  }
+  return 0;
+}
+
+
 // 825C48F8  png_get_sBIT  (line unknown)
 
 undefined8 png_get_sBIT(int param_1,int param_2,int *param_3)

@@ -9,61 +9,53 @@ undefined8 _getConnectionID_bdRemoteTaskManager__QBA_KXZ(int param_1)
 }
 
 
-// 82C26828  getIterator  (line unknown)
+// 82C26828  ?getIterator@?$bdHashMap@_KV?$bdReference@VbdRemoteTask@@@@VbdHashingClass@@@@QBAPAXXZ  (line unknown)
 
-/* public: void * __cdecl bdHashMap<unsigned __int64,class bdReference<class bdRemoteTask>,class
-   bdHashingClass>::getIterator(void)const  */
-
-void * __thiscall
-bdHashMap<unsigned___int64,bdReference<bdRemoteTask>,bdHashingClass>::getIterator
-          (bdHashMap<unsigned___int64,bdReference<bdRemoteTask>,bdHashingClass> *this)
+undefined4
+_getIterator___bdHashMap__KV__bdReference_VbdRemoteTask____VbdHashingClass____QBAPAXXZ(int *param_1)
 
 {
   uint uVar1;
   int iVar2;
   
-  if (*(int *)this == 0) {
-    return (void *)0x0;
+  if (*param_1 == 0) {
+    return 0;
   }
   uVar1 = 0;
-  if (*(uint *)(this + 4) != 0) {
+  if (param_1[1] != 0) {
     iVar2 = 0;
     do {
-      if (*(int *)(iVar2 + *(int *)(this + 0x10)) != 0) break;
+      if (*(int *)(iVar2 + param_1[4]) != 0) break;
       uVar1 = uVar1 + 1;
       iVar2 = iVar2 + 4;
-    } while (uVar1 < *(uint *)(this + 4));
+    } while (uVar1 < (uint)param_1[1]);
   }
-  return *(void **)(uVar1 * 4 + *(int *)(this + 0x10));
+  return *(undefined4 *)(uVar1 * 4 + param_1[4]);
 }
 
 
-// 82C26880  getIterator  (line unknown)
+// 82C26880  ?getIterator@?$bdHashMap@_KV?$bdReference@VbdByteBuffer@@@@VbdHashingClass@@@@QBAPAXXZ  (line unknown)
 
-/* public: void * __cdecl bdHashMap<unsigned __int64,class bdReference<class bdByteBuffer>,class
-   bdHashingClass>::getIterator(void)const  */
-
-void * __thiscall
-bdHashMap<unsigned___int64,bdReference<bdByteBuffer>,bdHashingClass>::getIterator
-          (bdHashMap<unsigned___int64,bdReference<bdByteBuffer>,bdHashingClass> *this)
+undefined4
+_getIterator___bdHashMap__KV__bdReference_VbdByteBuffer____VbdHashingClass____QBAPAXXZ(int *param_1)
 
 {
   uint uVar1;
   int iVar2;
   
-  if (*(int *)this == 0) {
-    return (void *)0x0;
+  if (*param_1 == 0) {
+    return 0;
   }
   uVar1 = 0;
-  if (*(uint *)(this + 4) != 0) {
+  if (param_1[1] != 0) {
     iVar2 = 0;
     do {
-      if (*(int *)(iVar2 + *(int *)(this + 0x10)) != 0) break;
+      if (*(int *)(iVar2 + param_1[4]) != 0) break;
       uVar1 = uVar1 + 1;
       iVar2 = iVar2 + 4;
-    } while (uVar1 < *(uint *)(this + 4));
+    } while (uVar1 < (uint)param_1[1]);
   }
-  return *(void **)(uVar1 * 4 + *(int *)(this + 0x10));
+  return *(undefined4 *)(uVar1 * 4 + param_1[4]);
 }
 
 
@@ -85,58 +77,118 @@ void _initTaskBuffer_bdRemoteTaskManager__SAXAAV__bdReference_VbdTaskByteBuffer_
 // 82C26930  ?put@?$bdHashMap@_KV?$bdReference@VbdRemoteTask@@@@VbdHashingClass@@@@QAA_NAB_KABV?$bdReference@VbdRemoteTask@@@@@Z  (line unknown)
 
 void _put___bdHashMap__KV__bdReference_VbdRemoteTask____VbdHashingClass____QAA_NAB_KABV__bdReference_VbdRemoteTask_____Z
-               (void)
-
-{
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
-}
-
-
-// 82C26A68  next  (line unknown)
-
-/* public: void __cdecl bdHashMap<unsigned __int64,class bdReference<class bdRemoteTask>,class
-   bdHashingClass>::next(void * &)const  */
-
-void __thiscall
-bdHashMap<unsigned___int64,bdReference<bdRemoteTask>,bdHashingClass>::next
-          (bdHashMap<unsigned___int64,bdReference<bdRemoteTask>,bdHashingClass> *this,void **param_1
-          )
+               (undefined8 param_1,longlong *param_2,uint *param_3)
 
 {
   uint uVar1;
-  int iVar2;
-  uint uVar3;
-  void *pvVar4;
-  longlong lVar5;
+  uint uVar2;
+  bool bVar3;
+  int *piVar5;
+  uint *puVar6;
+  undefined8 uVar4;
+  int iVar7;
+  uint *puVar8;
+  ulonglong uVar9;
+  ulonglong uVar10;
+  char in_RESERVE;
+  longlong lVar11;
   
-  pvVar4 = *(void **)((int)*param_1 + 0x10);
-  if (pvVar4 == (void *)0x0) {
-    iVar2 = 0;
-    lVar5 = 8;
-    uVar3 = 0;
+  piVar5 = (int *)__savegprlr_27();
+  uVar10 = 0;
+  iVar7 = 0;
+  lVar11 = 8;
+  do {
+    uVar10 = (ulonglong)*(byte *)(iVar7 + (int)param_2) + uVar10 * 0x1f;
+    iVar7 = iVar7 + 1;
+    lVar11 = lVar11 + -1;
+  } while (lVar11 != 0);
+  uVar9 = (ulonglong)(uint)piVar5[1] - 1 & uVar10;
+  iVar7 = *(int *)((int)((uVar9 & 0xffffffff) << 2) + piVar5[4]);
+  if (iVar7 != 0) {
     do {
-      uVar3 = (uint)*(byte *)((int)*param_1 + iVar2 + 8) + uVar3 * 0x1f;
-      iVar2 = iVar2 + 1;
-      lVar5 = lVar5 + -1;
-    } while (lVar5 != 0);
-    uVar1 = *(uint *)(this + 4);
-    uVar3 = (uVar1 - 1 & uVar3) + 1;
-    if (uVar3 < uVar1) {
-      iVar2 = uVar3 * 4;
+      if (*param_2 == *(longlong *)(iVar7 + 8)) {
+        uVar4 = 0;
+        goto LAB_82c26a5c;
+      }
+      iVar7 = *(int *)(iVar7 + 0x10);
+    } while (iVar7 != 0);
+  }
+  if ((uint)piVar5[3] < *piVar5 + 1U) {
+    _resize___bdHashMap__KV__bdReference_VbdRemoteTask____VbdHashingClass____IAAXI_Z
+              (piVar5,piVar5[1] << 1);
+    uVar9 = (ulonglong)(uint)piVar5[1] - 1 & uVar10;
+  }
+  *piVar5 = *piVar5 + 1;
+  puVar6 = (uint *)_allocate_bdMemory__SAPAXI_Z(0x18);
+  if (puVar6 == (uint *)0x0) {
+    puVar6 = (uint *)0x0;
+  }
+  else {
+    uVar1 = *param_3;
+    uVar2 = *(uint *)((int)((uVar9 & 0xffffffff) << 2) + piVar5[4]);
+    *puVar6 = uVar1;
+    if ((ulonglong)uVar1 != 0) {
+      lVar11 = (ulonglong)uVar1 + 4;
+      bVar3 = false;
       do {
-        if (*(int *)(iVar2 + *(int *)(this + 0x10)) != 0) {
-          pvVar4 = *(void **)(uVar3 * 4 + *(int *)(this + 0x10));
+        puVar8 = (uint *)lVar11;
+        if (in_RESERVE != '\0') {
+          uVar1 = storeWordConditionalIndexed((ulonglong)*puVar8 + 1,0,lVar11);
+          *puVar8 = uVar1;
+          bVar3 = true;
+        }
+      } while (!bVar3);
+    }
+    lVar11 = *param_2;
+    puVar6[4] = uVar2;
+    *(longlong *)(puVar6 + 2) = lVar11;
+  }
+  uVar4 = 1;
+  *(uint **)((int)((uVar9 & 0xffffffff) << 2) + piVar5[4]) = puVar6;
+LAB_82c26a5c:
+  __restgprlr_27(uVar4);
+  return;
+}
+
+
+// 82C26A68  ?next@?$bdHashMap@_KV?$bdReference@VbdRemoteTask@@@@VbdHashingClass@@@@QBAXAAPAX@Z  (line unknown)
+
+void _next___bdHashMap__KV__bdReference_VbdRemoteTask____VbdHashingClass____QBAXAAPAX_Z
+               (int param_1,int *param_2)
+
+{
+  uint uVar1;
+  uint uVar2;
+  int iVar3;
+  longlong lVar4;
+  
+  iVar3 = *(int *)(*param_2 + 0x10);
+  if (iVar3 == 0) {
+    iVar3 = 0;
+    lVar4 = 8;
+    uVar2 = 0;
+    do {
+      uVar2 = (uint)*(byte *)(*param_2 + 8 + iVar3) + uVar2 * 0x1f;
+      iVar3 = iVar3 + 1;
+      lVar4 = lVar4 + -1;
+    } while (lVar4 != 0);
+    uVar1 = *(uint *)(param_1 + 4);
+    uVar2 = (uVar1 - 1 & uVar2) + 1;
+    if (uVar2 < uVar1) {
+      iVar3 = uVar2 * 4;
+      do {
+        if (*(int *)(iVar3 + *(int *)(param_1 + 0x10)) != 0) {
+          iVar3 = *(int *)(uVar2 * 4 + *(int *)(param_1 + 0x10));
           goto LAB_82c26adc;
         }
-        uVar3 = uVar3 + 1;
-        iVar2 = iVar2 + 4;
-      } while (uVar3 < uVar1);
+        uVar2 = uVar2 + 1;
+        iVar3 = iVar3 + 4;
+      } while (uVar2 < uVar1);
     }
-    pvVar4 = (void *)0x0;
+    iVar3 = 0;
   }
 LAB_82c26adc:
-  *param_1 = pvVar4;
+  *param_2 = iVar3;
   return;
 }
 
@@ -144,58 +196,118 @@ LAB_82c26adc:
 // 82C26AF0  ?put@?$bdHashMap@_KV?$bdReference@VbdByteBuffer@@@@VbdHashingClass@@@@QAA_NAB_KABV?$bdReference@VbdByteBuffer@@@@@Z  (line unknown)
 
 void _put___bdHashMap__KV__bdReference_VbdByteBuffer____VbdHashingClass____QAA_NAB_KABV__bdReference_VbdByteBuffer_____Z
-               (void)
-
-{
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
-}
-
-
-// 82C26C28  next  (line unknown)
-
-/* public: void __cdecl bdHashMap<unsigned __int64,class bdReference<class bdByteBuffer>,class
-   bdHashingClass>::next(void * &)const  */
-
-void __thiscall
-bdHashMap<unsigned___int64,bdReference<bdByteBuffer>,bdHashingClass>::next
-          (bdHashMap<unsigned___int64,bdReference<bdByteBuffer>,bdHashingClass> *this,void **param_1
-          )
+               (undefined8 param_1,longlong *param_2,uint *param_3)
 
 {
   uint uVar1;
-  int iVar2;
-  uint uVar3;
-  void *pvVar4;
-  longlong lVar5;
+  uint uVar2;
+  bool bVar3;
+  int *piVar5;
+  uint *puVar6;
+  undefined8 uVar4;
+  int iVar7;
+  uint *puVar8;
+  ulonglong uVar9;
+  ulonglong uVar10;
+  char in_RESERVE;
+  longlong lVar11;
   
-  pvVar4 = *(void **)((int)*param_1 + 0x10);
-  if (pvVar4 == (void *)0x0) {
-    iVar2 = 0;
-    lVar5 = 8;
-    uVar3 = 0;
+  piVar5 = (int *)__savegprlr_27();
+  uVar10 = 0;
+  iVar7 = 0;
+  lVar11 = 8;
+  do {
+    uVar10 = (ulonglong)*(byte *)(iVar7 + (int)param_2) + uVar10 * 0x1f;
+    iVar7 = iVar7 + 1;
+    lVar11 = lVar11 + -1;
+  } while (lVar11 != 0);
+  uVar9 = (ulonglong)(uint)piVar5[1] - 1 & uVar10;
+  iVar7 = *(int *)((int)((uVar9 & 0xffffffff) << 2) + piVar5[4]);
+  if (iVar7 != 0) {
     do {
-      uVar3 = (uint)*(byte *)((int)*param_1 + iVar2 + 8) + uVar3 * 0x1f;
-      iVar2 = iVar2 + 1;
-      lVar5 = lVar5 + -1;
-    } while (lVar5 != 0);
-    uVar1 = *(uint *)(this + 4);
-    uVar3 = (uVar1 - 1 & uVar3) + 1;
-    if (uVar3 < uVar1) {
-      iVar2 = uVar3 * 4;
+      if (*param_2 == *(longlong *)(iVar7 + 8)) {
+        uVar4 = 0;
+        goto LAB_82c26c1c;
+      }
+      iVar7 = *(int *)(iVar7 + 0x10);
+    } while (iVar7 != 0);
+  }
+  if ((uint)piVar5[3] < *piVar5 + 1U) {
+    _resize___bdHashMap__KV__bdReference_VbdByteBuffer____VbdHashingClass____IAAXI_Z
+              (piVar5,piVar5[1] << 1);
+    uVar9 = (ulonglong)(uint)piVar5[1] - 1 & uVar10;
+  }
+  *piVar5 = *piVar5 + 1;
+  puVar6 = (uint *)_allocate_bdMemory__SAPAXI_Z(0x18);
+  if (puVar6 == (uint *)0x0) {
+    puVar6 = (uint *)0x0;
+  }
+  else {
+    uVar1 = *param_3;
+    uVar2 = *(uint *)((int)((uVar9 & 0xffffffff) << 2) + piVar5[4]);
+    *puVar6 = uVar1;
+    if ((ulonglong)uVar1 != 0) {
+      lVar11 = (ulonglong)uVar1 + 4;
+      bVar3 = false;
       do {
-        if (*(int *)(iVar2 + *(int *)(this + 0x10)) != 0) {
-          pvVar4 = *(void **)(uVar3 * 4 + *(int *)(this + 0x10));
+        puVar8 = (uint *)lVar11;
+        if (in_RESERVE != '\0') {
+          uVar1 = storeWordConditionalIndexed((ulonglong)*puVar8 + 1,0,lVar11);
+          *puVar8 = uVar1;
+          bVar3 = true;
+        }
+      } while (!bVar3);
+    }
+    lVar11 = *param_2;
+    puVar6[4] = uVar2;
+    *(longlong *)(puVar6 + 2) = lVar11;
+  }
+  uVar4 = 1;
+  *(uint **)((int)((uVar9 & 0xffffffff) << 2) + piVar5[4]) = puVar6;
+LAB_82c26c1c:
+  __restgprlr_27(uVar4);
+  return;
+}
+
+
+// 82C26C28  ?next@?$bdHashMap@_KV?$bdReference@VbdByteBuffer@@@@VbdHashingClass@@@@QBAXAAPAX@Z  (line unknown)
+
+void _next___bdHashMap__KV__bdReference_VbdByteBuffer____VbdHashingClass____QBAXAAPAX_Z
+               (int param_1,int *param_2)
+
+{
+  uint uVar1;
+  uint uVar2;
+  int iVar3;
+  longlong lVar4;
+  
+  iVar3 = *(int *)(*param_2 + 0x10);
+  if (iVar3 == 0) {
+    iVar3 = 0;
+    lVar4 = 8;
+    uVar2 = 0;
+    do {
+      uVar2 = (uint)*(byte *)(*param_2 + 8 + iVar3) + uVar2 * 0x1f;
+      iVar3 = iVar3 + 1;
+      lVar4 = lVar4 + -1;
+    } while (lVar4 != 0);
+    uVar1 = *(uint *)(param_1 + 4);
+    uVar2 = (uVar1 - 1 & uVar2) + 1;
+    if (uVar2 < uVar1) {
+      iVar3 = uVar2 * 4;
+      do {
+        if (*(int *)(iVar3 + *(int *)(param_1 + 0x10)) != 0) {
+          iVar3 = *(int *)(uVar2 * 4 + *(int *)(param_1 + 0x10));
           goto LAB_82c26c9c;
         }
-        uVar3 = uVar3 + 1;
-        iVar2 = iVar2 + 4;
-      } while (uVar3 < uVar1);
+        uVar2 = uVar2 + 1;
+        iVar3 = iVar3 + 4;
+      } while (uVar2 < uVar1);
     }
-    pvVar4 = (void *)0x0;
+    iVar3 = 0;
   }
 LAB_82c26c9c:
-  *param_1 = pvVar4;
+  *param_2 = iVar3;
   return;
 }
 
@@ -203,11 +315,66 @@ LAB_82c26c9c:
 // 82C26CB0  ?insertAfter@?$bdLinkedList@V?$bdReference@VbdRemoteTask@@@@@@QAAXQAXABV?$bdReference@VbdRemoteTask@@@@@Z  (line unknown)
 
 void _insertAfter___bdLinkedList_V__bdReference_VbdRemoteTask______QAAXQAXABV__bdReference_VbdRemoteTask_____Z
-               (void)
+               (undefined8 param_1,ulonglong param_2,uint *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  uint uVar1;
+  uint uVar2;
+  bool bVar3;
+  undefined4 *puVar4;
+  uint *puVar5;
+  longlong lVar6;
+  uint *puVar7;
+  char in_RESERVE;
+  
+  puVar4 = (undefined4 *)__savegprlr_29();
+  puVar5 = (uint *)_allocate_bdMemory__SAPAXI_Z(0xc);
+  if (puVar5 == (uint *)0x0) {
+    puVar5 = (uint *)0x0;
+  }
+  else {
+    uVar1 = *param_3;
+    *puVar5 = uVar1;
+    if ((ulonglong)uVar1 != 0) {
+      lVar6 = (ulonglong)uVar1 + 4;
+      bVar3 = false;
+      do {
+        puVar7 = (uint *)lVar6;
+        if (in_RESERVE != '\0') {
+          uVar1 = storeWordConditionalIndexed((ulonglong)*puVar7 + 1,0,lVar6);
+          *puVar7 = uVar1;
+          bVar3 = true;
+        }
+      } while (!bVar3);
+    }
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    puVar5[1] = 0;
+    puVar5[2] = puVar4[1];
+    if (puVar4[1] == 0) {
+      *puVar4 = puVar5;
+    }
+    else {
+      *(uint **)(puVar4[1] + 4) = puVar5;
+    }
+    puVar4[1] = puVar5;
+  }
+  else {
+    uVar2 = (uint)param_2;
+    uVar1 = *(uint *)(uVar2 + 4);
+    puVar5[2] = uVar2;
+    puVar5[1] = uVar1;
+    if (*(int *)(uVar2 + 4) == 0) {
+      puVar4[1] = puVar5;
+    }
+    else {
+      *(uint **)(*(int *)(uVar2 + 4) + 8) = puVar5;
+    }
+    *(uint **)(uVar2 + 4) = puVar5;
+  }
+  puVar4[2] = puVar4[2] + 1;
+  __restgprlr_29();
+  return;
 }
 
 
@@ -216,8 +383,32 @@ void _insertAfter___bdLinkedList_V__bdReference_VbdRemoteTask______QAAXQAXABV__b
 void _clear___bdHashMap__KV__bdReference_VbdRemoteTask____VbdHashingClass____QAAXXZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_26();
+  int iVar1;
+  int iVar2;
+  undefined4 *puVar3;
+  uint uVar4;
+  int iVar5;
+  
+  puVar3 = (undefined4 *)__savegprlr_26();
+  uVar4 = 0;
+  if (puVar3[1] != 0) {
+    iVar5 = 0;
+    do {
+      iVar2 = *(int *)(puVar3[4] + iVar5);
+      while (iVar2 != 0) {
+        iVar1 = *(int *)(iVar2 + 0x10);
+        __1__bdReference_VbdRemoteTask____QAA_XZ(iVar2);
+        _deallocate_bdMemory__SAXPAX_Z(iVar2);
+        iVar2 = iVar1;
+      }
+      uVar4 = uVar4 + 1;
+      *(undefined4 *)(puVar3[4] + iVar5) = 0;
+      iVar5 = iVar5 + 4;
+    } while (uVar4 < (uint)puVar3[1]);
+  }
+  *puVar3 = 0;
+  __restgprlr_26();
+  return;
 }
 
 
@@ -254,55 +445,14 @@ int _getIterator___bdHashMap__KV__bdReference_VbdRemoteTask____VbdHashingClass__
 }
 
 
-// 82C26E80  createMap  (line unknown)
+// 82C26E80  ?createMap@?$bdHashMap@_KV?$bdReference@VbdRemoteTask@@@@VbdHashingClass@@@@IAAXIM@Z  (line unknown)
 
-/* protected: void __cdecl bdHashMap<unsigned __int64,class bdReference<class bdRemoteTask>,class
-   bdHashingClass>::createMap(unsigned int,float) */
-
-void __thiscall
-bdHashMap<unsigned___int64,bdReference<bdRemoteTask>,bdHashingClass>::createMap
-          (bdHashMap<unsigned___int64,bdReference<bdRemoteTask>,bdHashingClass> *this,uint param_1,
-          float param_2)
+void * _createMap___bdHashMap__KV__bdReference_VbdRemoteTask____VbdHashingClass____IAAXIM_Z
+                 (double param_1,undefined4 *param_2,undefined8 param_3)
 
 {
   ulonglong uVar1;
-  void *_Dst;
-  double dVar2;
-  
-  dVar2 = (double)param_2;
-  if ((dVar2 <= 0.0) || (1.0 < dVar2)) {
-    *(undefined4 *)(this + 8) = 0x3f400000;
-  }
-  *(undefined4 *)this = 0;
-  uVar1 = _nextPowerOf2_bdBitOperations__SAII_Z(param_1);
-  *(int *)(this + 4) = (int)uVar1;
-  *(float *)(this + 8) = (float)dVar2;
-  *(int *)(this + 0xc) = (int)(longlong)((double)(uVar1 & 0xffffffff) * dVar2);
-  _Dst = (void *)_allocate_bdMemory__SAPAXI_Z((uVar1 & 0x3fffffff) << 2);
-  *(void **)(this + 0x10) = _Dst;
-                    /* WARNING: Subroutine does not return */
-  memset(_Dst,0,*(int *)(this + 4) << 2);
-}
-
-
-// 82C26F38  ?resize@?$bdHashMap@_KV?$bdReference@VbdRemoteTask@@@@VbdHashingClass@@@@IAAXI@Z  (line unknown)
-
-void _resize___bdHashMap__KV__bdReference_VbdRemoteTask____VbdHashingClass____IAAXI_Z(void)
-
-{
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_26();
-}
-
-
-// 82C27018  ?createMap@?$bdHashMap@_KV?$bdReference@VbdByteBuffer@@@@VbdHashingClass@@@@IAAXIM@Z  (line unknown)
-
-void _createMap___bdHashMap__KV__bdReference_VbdByteBuffer____VbdHashingClass____IAAXIM_Z
-               (double param_1,undefined4 *param_2,undefined8 param_3)
-
-{
-  ulonglong uVar1;
-  void *_Dst;
+  void *pvVar2;
   
   if ((param_1 <= 0.0) || (1.0 < param_1)) {
     param_2[2] = 0x3f400000;
@@ -312,20 +462,126 @@ void _createMap___bdHashMap__KV__bdReference_VbdByteBuffer____VbdHashingClass___
   param_2[1] = (int)uVar1;
   param_2[2] = (float)param_1;
   param_2[3] = (int)(longlong)((double)(uVar1 & 0xffffffff) * param_1);
-  _Dst = (void *)_allocate_bdMemory__SAPAXI_Z((uVar1 & 0x3fffffff) << 2);
-  param_2[4] = _Dst;
-                    /* WARNING: Subroutine does not return */
-  memset(_Dst,0,param_2[1] << 2);
+  pvVar2 = (void *)_allocate_bdMemory__SAPAXI_Z((uVar1 & 0x3fffffff) << 2);
+  param_2[4] = pvVar2;
+  pvVar2 = memset(pvVar2,0,param_2[1] << 2);
+  return pvVar2;
+}
+
+
+// 82C26F38  ?resize@?$bdHashMap@_KV?$bdReference@VbdRemoteTask@@@@VbdHashingClass@@@@IAAXI@Z  (line unknown)
+
+void _resize___bdHashMap__KV__bdReference_VbdRemoteTask____VbdHashingClass____IAAXI_Z
+               (undefined8 param_1,undefined8 param_2)
+
+{
+  int *piVar1;
+  int iVar2;
+  int iVar3;
+  undefined4 *puVar5;
+  ulonglong uVar4;
+  void *_Dst;
+  int *piVar6;
+  ulonglong uVar7;
+  
+  puVar5 = (undefined4 *)__savegprlr_26();
+  piVar1 = (int *)puVar5[4];
+  uVar7 = (ulonglong)(uint)puVar5[1];
+  uVar4 = _nextPowerOf2_bdBitOperations__SAII_Z(param_2);
+  if ((ulonglong)(uint)puVar5[1] < (uVar4 & 0xffffffff)) {
+    puVar5[1] = (int)uVar4;
+    puVar5[3] = (int)(longlong)((float)puVar5[2] * (float)(uVar4 & 0xffffffff));
+    _Dst = (void *)_allocate_bdMemory__SAPAXI_Z((uVar4 & 0x3fffffff) << 2);
+    puVar5[4] = _Dst;
+    *puVar5 = 0;
+    memset(_Dst,0,puVar5[1] << 2);
+    piVar6 = piVar1;
+    for (; uVar7 != 0; uVar7 = uVar7 - 1) {
+      iVar3 = *piVar6;
+      while (iVar3 != 0) {
+        _put___bdHashMap__KV__bdReference_VbdRemoteTask____VbdHashingClass____QAA_NAB_KABV__bdReference_VbdRemoteTask_____Z
+                  (puVar5,iVar3 + 8,iVar3);
+        iVar2 = *(int *)(iVar3 + 0x10);
+        __1__bdReference_VbdRemoteTask____QAA_XZ(iVar3);
+        _deallocate_bdMemory__SAXPAX_Z(iVar3);
+        iVar3 = iVar2;
+      }
+      piVar6 = piVar6 + 1;
+    }
+    _deallocate_bdMemory__SAXPAX_Z(piVar1);
+  }
+  __restgprlr_26();
+  return;
+}
+
+
+// 82C27018  ?createMap@?$bdHashMap@_KV?$bdReference@VbdByteBuffer@@@@VbdHashingClass@@@@IAAXIM@Z  (line unknown)
+
+void * _createMap___bdHashMap__KV__bdReference_VbdByteBuffer____VbdHashingClass____IAAXIM_Z
+                 (double param_1,undefined4 *param_2,undefined8 param_3)
+
+{
+  ulonglong uVar1;
+  void *pvVar2;
+  
+  if ((param_1 <= 0.0) || (1.0 < param_1)) {
+    param_2[2] = 0x3f400000;
+  }
+  *param_2 = 0;
+  uVar1 = _nextPowerOf2_bdBitOperations__SAII_Z(param_3);
+  param_2[1] = (int)uVar1;
+  param_2[2] = (float)param_1;
+  param_2[3] = (int)(longlong)((double)(uVar1 & 0xffffffff) * param_1);
+  pvVar2 = (void *)_allocate_bdMemory__SAPAXI_Z((uVar1 & 0x3fffffff) << 2);
+  param_2[4] = pvVar2;
+  pvVar2 = memset(pvVar2,0,param_2[1] << 2);
+  return pvVar2;
 }
 
 
 // 82C270D0  ?resize@?$bdHashMap@_KV?$bdReference@VbdByteBuffer@@@@VbdHashingClass@@@@IAAXI@Z  (line unknown)
 
-void _resize___bdHashMap__KV__bdReference_VbdByteBuffer____VbdHashingClass____IAAXI_Z(void)
+void _resize___bdHashMap__KV__bdReference_VbdByteBuffer____VbdHashingClass____IAAXI_Z
+               (undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_26();
+  int *piVar1;
+  int iVar2;
+  int iVar3;
+  undefined4 *puVar5;
+  ulonglong uVar4;
+  void *_Dst;
+  int *piVar6;
+  ulonglong uVar7;
+  
+  puVar5 = (undefined4 *)__savegprlr_26();
+  piVar1 = (int *)puVar5[4];
+  uVar7 = (ulonglong)(uint)puVar5[1];
+  uVar4 = _nextPowerOf2_bdBitOperations__SAII_Z(param_2);
+  if ((ulonglong)(uint)puVar5[1] < (uVar4 & 0xffffffff)) {
+    puVar5[1] = (int)uVar4;
+    puVar5[3] = (int)(longlong)((float)puVar5[2] * (float)(uVar4 & 0xffffffff));
+    _Dst = (void *)_allocate_bdMemory__SAPAXI_Z((uVar4 & 0x3fffffff) << 2);
+    puVar5[4] = _Dst;
+    *puVar5 = 0;
+    memset(_Dst,0,puVar5[1] << 2);
+    piVar6 = piVar1;
+    for (; uVar7 != 0; uVar7 = uVar7 - 1) {
+      iVar3 = *piVar6;
+      while (iVar3 != 0) {
+        _put___bdHashMap__KV__bdReference_VbdByteBuffer____VbdHashingClass____QAA_NAB_KABV__bdReference_VbdByteBuffer_____Z
+                  (puVar5,iVar3 + 8,iVar3);
+        iVar2 = *(int *)(iVar3 + 0x10);
+        __1__bdReference_VbdByteBuffer____QAA_XZ(iVar3);
+        _deallocate_bdMemory__SAXPAX_Z(iVar3);
+        iVar3 = iVar2;
+      }
+      piVar6 = piVar6 + 1;
+    }
+    _deallocate_bdMemory__SAXPAX_Z(piVar1);
+  }
+  __restgprlr_26();
+  return;
 }
 
 
@@ -393,20 +649,40 @@ _remove___bdHashMap__KV__bdReference_VbdRemoteTask____VbdHashingClass____QAA_NAB
 void _clear___bdHashMap__KV__bdReference_VbdByteBuffer____VbdHashingClass____QAAXXZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_26();
+  int iVar1;
+  int iVar2;
+  undefined4 *puVar3;
+  uint uVar4;
+  int iVar5;
+  
+  puVar3 = (undefined4 *)__savegprlr_26();
+  uVar4 = 0;
+  if (puVar3[1] != 0) {
+    iVar5 = 0;
+    do {
+      iVar2 = *(int *)(puVar3[4] + iVar5);
+      while (iVar2 != 0) {
+        iVar1 = *(int *)(iVar2 + 0x10);
+        __1__bdReference_VbdByteBuffer____QAA_XZ(iVar2);
+        _deallocate_bdMemory__SAXPAX_Z(iVar2);
+        iVar2 = iVar1;
+      }
+      uVar4 = uVar4 + 1;
+      *(undefined4 *)(puVar3[4] + iVar5) = 0;
+      iVar5 = iVar5 + 4;
+    } while (uVar4 < (uint)puVar3[1]);
+  }
+  *puVar3 = 0;
+  __restgprlr_26();
+  return;
 }
 
 
-// 82C27348  remove  (line unknown)
+// 82C27348  ?remove@?$bdHashMap@_KV?$bdReference@VbdByteBuffer@@@@VbdHashingClass@@@@QAA_NAB_KAAV?$bdReference@VbdByteBuffer@@@@@Z  (line unknown)
 
-/* public: bool __cdecl bdHashMap<unsigned __int64,class bdReference<class bdByteBuffer>,class
-   bdHashingClass>::remove(unsigned __int64 const &,class bdReference<class bdByteBuffer> &) */
-
-bool __thiscall
-bdHashMap<unsigned___int64,bdReference<bdByteBuffer>,bdHashingClass>::remove
-          (bdHashMap<unsigned___int64,bdReference<bdByteBuffer>,bdHashingClass> *this,
-          __uint64 *param_1,bdReference<bdByteBuffer> *param_2)
+undefined8
+_remove___bdHashMap__KV__bdReference_VbdByteBuffer____VbdHashingClass____QAA_NAB_KAAV__bdReference_VbdByteBuffer_____Z
+          (int *param_1,longlong *param_2,undefined8 param_3)
 
 {
   int iVar1;
@@ -420,34 +696,34 @@ bdHashMap<unsigned___int64,bdReference<bdByteBuffer>,bdHashingClass>::remove
   iVar3 = 0;
   lVar6 = 8;
   do {
-    uVar4 = (uint)*(byte *)(iVar3 + (int)param_1) + uVar4 * 0x1f;
+    uVar4 = (uint)*(byte *)(iVar3 + (int)param_2) + uVar4 * 0x1f;
     iVar3 = iVar3 + 1;
     lVar6 = lVar6 + -1;
   } while (lVar6 != 0);
-  iVar1 = (*(int *)(this + 4) - 1U & uVar4) * 4;
-  iVar3 = *(int *)(iVar1 + *(int *)(this + 0x10));
+  iVar1 = (param_1[1] - 1U & uVar4) * 4;
+  iVar3 = *(int *)(iVar1 + param_1[4]);
   if (iVar3 != 0) {
     iVar2 = 0;
     do {
       iVar5 = iVar3;
-      if (*param_1 == *(__uint64 *)(iVar5 + 8)) {
+      if (*param_2 == *(longlong *)(iVar5 + 8)) {
         if (iVar2 == 0) {
-          *(undefined4 *)(iVar1 + *(int *)(this + 0x10)) = *(undefined4 *)(iVar5 + 0x10);
+          *(undefined4 *)(iVar1 + param_1[4]) = *(undefined4 *)(iVar5 + 0x10);
         }
         else {
           *(undefined4 *)(iVar2 + 0x10) = *(undefined4 *)(iVar5 + 0x10);
         }
-        __4__bdReference_VbdByteBuffer____QAAABV0_ABV0__Z(param_2,iVar5);
+        __4__bdReference_VbdByteBuffer____QAAABV0_ABV0__Z(param_3,iVar5);
         __1__bdReference_VbdByteBuffer____QAA_XZ(iVar5);
         _deallocate_bdMemory__SAXPAX_Z(iVar5);
-        *(int *)this = *(int *)this + -1;
-        return true;
+        *param_1 = *param_1 + -1;
+        return 1;
       }
       iVar3 = *(int *)(iVar5 + 0x10);
       iVar2 = iVar5;
     } while (*(int *)(iVar5 + 0x10) != 0);
   }
-  return false;
+  return 0;
 }
 
 
@@ -456,55 +732,120 @@ bdHashMap<unsigned___int64,bdReference<bdByteBuffer>,bdHashingClass>::remove
 void _clear___bdLinkedList_V__bdReference_VbdRemoteTask______QAAXXZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  int iVar1;
+  int iVar2;
+  int *piVar3;
+  
+  piVar3 = (int *)__savegprlr_29();
+  while( true ) {
+    if (*piVar3 == 0) break;
+    iVar1 = *piVar3;
+    iVar2 = *(int *)(iVar1 + 4);
+    if (iVar1 != 0) {
+      __1__bdReference_VbdRemoteTask____QAA_XZ(iVar1);
+      _deallocate_bdMemory__SAXPAX_Z(iVar1);
+    }
+    *piVar3 = iVar2;
+  }
+  piVar3[1] = 0;
+  piVar3[2] = 0;
+  __restgprlr_29();
+  return;
 }
 
 
-// 82C27488  removeAt  (line unknown)
+// 82C27488  ?removeAt@?$bdLinkedList@V?$bdReference@VbdRemoteTask@@@@@@QAAXAAPAX@Z  (line unknown)
 
-/* public: void __cdecl bdLinkedList<class bdReference<class bdRemoteTask> >::removeAt(void * &) */
-
-void __thiscall
-bdLinkedList<bdReference<bdRemoteTask>_>::removeAt
-          (bdLinkedList<bdReference<bdRemoteTask>_> *this,void **param_1)
+void _removeAt___bdLinkedList_V__bdReference_VbdRemoteTask______QAAXAAPAX_Z
+               (int *param_1,int *param_2)
 
 {
-  void *pvVar1;
+  int iVar1;
   
-  pvVar1 = *param_1;
-  if (pvVar1 != (void *)0x0) {
-    *param_1 = *(void **)((int)pvVar1 + 4);
-    if (pvVar1 == *(void **)this) {
-      *(undefined4 *)this = *(undefined4 *)((int)*(void **)this + 4);
+  iVar1 = *param_2;
+  if (iVar1 != 0) {
+    *param_2 = *(int *)(iVar1 + 4);
+    if (iVar1 == *param_1) {
+      *param_1 = *(int *)(*param_1 + 4);
     }
     else {
-      *(undefined4 *)(*(int *)((int)pvVar1 + 8) + 4) = *(undefined4 *)((int)pvVar1 + 4);
+      *(undefined4 *)(*(int *)(iVar1 + 8) + 4) = *(undefined4 *)(iVar1 + 4);
     }
-    if (pvVar1 == *(void **)(this + 4)) {
-      *(undefined4 *)(this + 4) = *(undefined4 *)((int)pvVar1 + 8);
+    if (iVar1 == param_1[1]) {
+      param_1[1] = *(int *)(iVar1 + 8);
     }
     else {
-      *(undefined4 *)(*(int *)((int)pvVar1 + 4) + 8) = *(undefined4 *)((int)pvVar1 + 8);
+      *(undefined4 *)(*(int *)(iVar1 + 4) + 8) = *(undefined4 *)(iVar1 + 8);
     }
-    __1__bdReference_VbdRemoteTask____QAA_XZ(pvVar1);
-    _deallocate_bdMemory__SAXPAX_Z(pvVar1);
-    *(int *)(this + 8) = *(int *)(this + 8) + -1;
+    __1__bdReference_VbdRemoteTask____QAA_XZ(iVar1);
+    _deallocate_bdMemory__SAXPAX_Z(iVar1);
+    param_1[2] = param_1[2] + -1;
   }
   return;
 }
 
 
-// 82C27538  sendTask  (line unknown)
+// 82C27538  ?sendTask@bdRemoteTaskManager@@IAA?AW4bdLobbyErrorCode@@V?$bdReference@VbdRemoteTask@@@@AAV?$bdReference@VbdTaskByteBuffer@@@@@Z  (line unknown)
 
-/* protected: enum bdLobbyErrorCode __cdecl bdRemoteTaskManager::sendTask(class bdReference<class
-   bdRemoteTask>,class bdReference<class bdTaskByteBuffer> &) */
-
-bdLobbyErrorCode __thiscall bdRemoteTaskManager::sendTask(void)
+void _sendTask_bdRemoteTaskManager__IAA_AW4bdLobbyErrorCode__V__bdReference_VbdRemoteTask____AAV__bdReference_VbdTaskByteBuffer_____Z
+               (undefined8 param_1,undefined8 param_2,uint *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_25();
+  undefined1 uVar1;
+  int *piVar2;
+  int iVar3;
+  uint uVar4;
+  bool bVar5;
+  int iVar7;
+  char cVar8;
+  undefined8 uVar6;
+  int *piVar9;
+  longlong lVar10;
+  uint *puVar11;
+  undefined8 uVar12;
+  char in_RESERVE;
+  undefined1 local_50 [80];
+  
+  iVar7 = __savegprlr_25();
+  piVar9 = (int *)param_2;
+  uVar12 = 0;
+  cVar8 = _writeNoType_bdByteBuffer__QAA_NXZ(*param_3);
+  bVar5 = cVar8 == '\0';
+  if (!bVar5) {
+    piVar2 = *(int **)(iVar7 + 0x44);
+    if ((ulonglong)*param_3 != 0) {
+      lVar10 = (ulonglong)*param_3 + 4;
+      do {
+        puVar11 = (uint *)lVar10;
+        if (in_RESERVE != '\0') {
+          uVar4 = storeWordConditionalIndexed((ulonglong)*puVar11 + 1,0,lVar10);
+          *puVar11 = uVar4;
+          bVar5 = true;
+        }
+      } while (!bVar5);
+    }
+    iVar3 = *piVar2;
+    uVar1 = *(undefined1 *)(iVar7 + 0x48);
+    uVar6 = _getDataSize_bdByteBuffer__QBAIXZ(*param_3);
+    cVar8 = (**(code **)(iVar3 + 4))(piVar2,local_50,uVar6,uVar1);
+    bVar5 = true;
+    if (cVar8 != '\0') goto LAB_82c275e4;
+  }
+  bVar5 = false;
+LAB_82c275e4:
+  if (bVar5) {
+    _insertAfter___bdLinkedList_V__bdReference_VbdRemoteTask______QAAXQAXABV__bdReference_VbdRemoteTask_____Z
+              (iVar7 + 8,*(undefined4 *)(iVar7 + 0xc),param_2);
+    (**(code **)(*(int *)*piVar9 + 0xc))(0);
+  }
+  else {
+    uVar12 = 3;
+    *(undefined4 *)(*piVar9 + 0x14) = 3;
+    *(undefined4 *)(*piVar9 + 0x38) = 3;
+  }
+  __1__bdReference_VbdRemoteTask____QAA_XZ(param_2);
+  __restgprlr_25(uVar12);
+  return;
 }
 
 
@@ -532,16 +873,71 @@ void __unwind_77716(void)
 }
 
 
-// 82C276A0  handleAsyncResult  (line unknown)
+// 82C276A0  ?handleAsyncResult@bdRemoteTaskManager@@IAAXV?$bdReference@VbdByteBuffer@@@@@Z  (line unknown)
+// global iRam00000000 00000000 HighGlobal int (4)
 
-/* protected: void __cdecl bdRemoteTaskManager::handleAsyncResult(class bdReference<class
-   bdByteBuffer>) */
-
-void __thiscall bdRemoteTaskManager::handleAsyncResult(void)
+void _handleAsyncResult_bdRemoteTaskManager__IAAXV__bdReference_VbdByteBuffer_____Z
+               (undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  bool bVar1;
+  uint uVar2;
+  int iVar4;
+  char cVar6;
+  longlong lVar3;
+  int iVar5;
+  ulonglong uVar7;
+  uint *puVar8;
+  char in_RESERVE;
+  byte bVar9;
+  undefined1 local_40 [4];
+  undefined1 local_3c [4];
+  undefined1 local_38 [56];
+  
+  iVar4 = __savegprlr_27();
+  cVar6 = _readUInt64_bdByteBuffer__QAA_NAA_K_Z(*(uint *)param_2,local_38);
+  if (cVar6 != '\0') {
+    lVar3 = _getIterator___bdHashMap__KV__bdReference_VbdRemoteTask____VbdHashingClass____QBAPAXAB_K_Z
+                      (iVar4 + 0x14,local_38);
+    bVar1 = lVar3 == 0;
+    if (!bVar1) {
+      __4__bdReference_VbdRemoteTask____QAAABV0_ABV0__Z(local_40);
+    }
+    bVar9 = bVar1 << 1;
+    if (bVar1) {
+      if (*(int *)(iVar4 + 0x10) != 0) {
+        _put___bdHashMap__KV__bdReference_VbdByteBuffer____VbdHashingClass____QAA_NAB_KABV__bdReference_VbdByteBuffer_____Z
+                  (iVar4 + 0x2c,local_38,param_2);
+      }
+    }
+    else {
+      iVar5 = (**(code **)(iRam00000000 + 4))(0);
+      if (iVar5 == 1) {
+        uVar7 = (ulonglong)*(uint *)param_2;
+        if (uVar7 != 0) {
+          lVar3 = uVar7 + 4;
+          do {
+            puVar8 = (uint *)lVar3;
+            if (in_RESERVE != '\0') {
+              uVar2 = storeWordConditionalIndexed((ulonglong)*puVar8 + 1,0,lVar3);
+              *puVar8 = uVar2;
+              bVar9 = 2;
+            }
+          } while (!(bool)(bVar9 >> 1 & 1));
+        }
+        (**(code **)(iRam00000000 + 8))(0,local_3c);
+        iVar5 = (**(code **)(iRam00000000 + 4))(0);
+        if (iVar5 != 1) {
+          _remove___bdHashMap__KV__bdReference_VbdRemoteTask____VbdHashingClass____QAA_NAB_K_Z
+                    (iVar4 + 0x14,local_38);
+        }
+      }
+    }
+  }
+  __1__bdReference_VbdRemoteTask____QAA_XZ(local_40);
+  __1__bdReference_VbdByteBuffer____QAA_XZ(param_2);
+  __restgprlr_27();
+  return;
 }
 
 
@@ -579,8 +975,25 @@ bdLinkedList<bdReference<bdRemoteTask>_>::~bdLinkedList<bdReference<bdRemoteTask
           (bdLinkedList<bdReference<bdRemoteTask>_> *this)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29(this);
+  int iVar1;
+  int iVar2;
+  int *piVar3;
+  
+  piVar3 = (int *)__savegprlr_29(this);
+  while( true ) {
+    if (*piVar3 == 0) break;
+    iVar1 = *piVar3;
+    iVar2 = *(int *)(iVar1 + 4);
+    if (iVar1 != 0) {
+      __1__bdReference_VbdRemoteTask____QAA_XZ(iVar1);
+      _deallocate_bdMemory__SAXPAX_Z(iVar1);
+    }
+    *piVar3 = iVar2;
+  }
+  piVar3[1] = 0;
+  piVar3[2] = 0;
+  __restgprlr_29();
+  return;
 }
 
 
@@ -595,16 +1008,48 @@ void __1__bdHashMap__KV__bdReference_VbdByteBuffer____VbdHashingClass____QAA_XZ(
 }
 
 
-// 82C27880  bdRemoteTaskManager  (line unknown)
+// 82C27880  ??0bdRemoteTaskManager@@QAA@V?$bdReference@VbdLobbyConnection@@@@_N@Z  (line unknown)
 
-/* public: __cdecl bdRemoteTaskManager::bdRemoteTaskManager(class bdReference<class
-   bdLobbyConnection>,bool) */
-
-void __thiscall bdRemoteTaskManager::bdRemoteTaskManager(void)
+void __0bdRemoteTaskManager__QAA_V__bdReference_VbdLobbyConnection_____N_Z
+               (undefined8 param_1,undefined8 param_2,undefined1 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  uint uVar1;
+  undefined4 *puVar2;
+  longlong lVar3;
+  uint *puVar4;
+  char in_RESERVE;
+  byte in_cr0;
+  undefined8 uVar5;
+  
+  puVar2 = (undefined4 *)__savegprlr_27();
+  *puVar2 = &bdRemoteTaskManager::_vftable_;
+  puVar2[2] = 0;
+  puVar2[3] = 0;
+  puVar2[4] = 0;
+  uVar5 = 0x3fe8000000000000;
+  _createMap___bdHashMap__KV__bdReference_VbdRemoteTask____VbdHashingClass____IAAXIM_Z
+            (0x3fe8000000000000,puVar2 + 5,4);
+  _createMap___bdHashMap__KV__bdReference_VbdByteBuffer____VbdHashingClass____IAAXIM_Z
+            (uVar5,puVar2 + 0xb,4);
+  uVar1 = *(uint *)param_2;
+  puVar2[0x11] = uVar1;
+  if ((ulonglong)uVar1 != 0) {
+    lVar3 = (ulonglong)uVar1 + 4;
+    do {
+      puVar4 = (uint *)lVar3;
+      if (in_RESERVE != '\0') {
+        uVar1 = storeWordConditionalIndexed((ulonglong)*puVar4 + 1,0,lVar3);
+        *puVar4 = uVar1;
+        in_cr0 = 2;
+      }
+    } while (!(bool)(in_cr0 >> 1 & 1));
+  }
+  *(undefined1 *)(puVar2 + 0x12) = param_3;
+  *(undefined8 *)(puVar2 + 0x14) = 0;
+  __1__bdReference_VbdLobbyConnection____QAA_XZ(param_2);
+  __restgprlr_27(puVar2);
+  return;
 }
 
 
@@ -651,8 +1096,28 @@ void __unwind_77904(void)
 void __1bdRemoteTaskManager__UAA_XZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined4 *puVar1;
+  undefined4 *puVar2;
+  undefined1 local_30 [48];
+  
+  puVar1 = (undefined4 *)__savegprlr_29();
+  *puVar1 = &bdRemoteTaskManager::_vftable_;
+  if (puVar1[4] != 0) {
+    puVar2 = puVar1 + 2;
+    do {
+      *(undefined4 *)(*(int *)*puVar2 + 0x38) = 5;
+      *(undefined4 *)(*(int *)*puVar2 + 0x14) = 3;
+      _removeAt___bdLinkedList_V__bdReference_VbdRemoteTask______QAAXAAPAX_Z(puVar2,local_30);
+    } while (puVar1[4] != 0);
+  }
+  __1__bdReference_VbdLobbyConnection____QAA_XZ(puVar1 + 0x11);
+  _clear___bdHashMap__KV__bdReference_VbdByteBuffer____VbdHashingClass____QAAXXZ(puVar1 + 0xb);
+  _deallocate_bdMemory__SAXPAX_Z(puVar1[0xf]);
+  _clear___bdHashMap__KV__bdReference_VbdRemoteTask____VbdHashingClass____QAAXXZ(puVar1 + 5);
+  _deallocate_bdMemory__SAXPAX_Z(puVar1[9]);
+  _clear___bdLinkedList_V__bdReference_VbdRemoteTask______QAAXXZ(puVar1 + 2);
+  __restgprlr_29();
+  return;
 }
 
 
@@ -710,11 +1175,44 @@ void __unwind_77970(void)
 // 82C27B40  ?startTask@bdRemoteTaskManager@@QAA?AW4bdLobbyErrorCode@@AAV?$bdReference@VbdRemoteTask@@@@AAV?$bdReference@VbdTaskByteBuffer@@@@@Z  (line unknown)
 
 void _startTask_bdRemoteTaskManager__QAA_AW4bdLobbyErrorCode__AAV__bdReference_VbdRemoteTask____AAV__bdReference_VbdTaskByteBuffer_____Z
-               (void)
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  uint uVar1;
+  undefined8 uVar2;
+  int iVar4;
+  undefined8 uVar3;
+  longlong lVar5;
+  uint *puVar6;
+  char in_RESERVE;
+  byte bVar7;
+  undefined1 local_30 [48];
+  
+  uVar2 = __savegprlr_28();
+  iVar4 = _allocate_bdMemory__SAPAXI_Z(0x40);
+  bVar7 = (iVar4 == 0) << 1;
+  if (iVar4 == 0) {
+    uVar3 = 0;
+  }
+  else {
+    uVar3 = __0bdRemoteTask__QAA_XZ();
+  }
+  __4__bdReference_VbdRemoteTask____QAAXPAVbdRemoteTask___Z(param_2,uVar3);
+  if ((ulonglong)*(uint *)param_2 != 0) {
+    lVar5 = (ulonglong)*(uint *)param_2 + 4;
+    do {
+      puVar6 = (uint *)lVar5;
+      if (in_RESERVE != '\0') {
+        uVar1 = storeWordConditionalIndexed((ulonglong)*puVar6 + 1,0,lVar5);
+        *puVar6 = uVar1;
+        bVar7 = 2;
+      }
+    } while (!(bool)(bVar7 >> 1 & 1));
+  }
+  _sendTask_bdRemoteTaskManager__IAA_AW4bdLobbyErrorCode__V__bdReference_VbdRemoteTask____AAV__bdReference_VbdTaskByteBuffer_____Z
+            (uVar2,local_30,param_3);
+  __restgprlr_28();
+  return;
 }
 
 
@@ -732,11 +1230,89 @@ void __unwind_78064(void)
 
 // 82C27C00  ?handleLSGTaskReply@bdRemoteTaskManager@@IAAXV?$bdReference@VbdByteBuffer@@@@@Z  (line unknown)
 
-void _handleLSGTaskReply_bdRemoteTaskManager__IAAXV__bdReference_VbdByteBuffer_____Z(void)
+/* WARNING: Removing unreachable block (ram,0x82c27d60) */
+/* WARNING: Removing unreachable block (ram,0x82c27d64) */
+/* WARNING: Removing unreachable block (ram,0x82c27d74) */
+/* WARNING: Removing unreachable block (ram,0x82c27d78) */
+
+void _handleLSGTaskReply_bdRemoteTaskManager__IAAXV__bdReference_VbdByteBuffer_____Z
+               (undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_26();
+  int *piVar1;
+  uint uVar2;
+  int iVar3;
+  int iVar4;
+  char cVar5;
+  uint *puVar6;
+  ulonglong uVar7;
+  longlong lVar8;
+  char in_RESERVE;
+  byte in_cr0;
+  undefined1 local_50 [4];
+  undefined1 local_4c [4];
+  undefined1 local_48 [72];
+  
+  iVar3 = __savegprlr_26();
+  if (*(int *)(iVar3 + 0x10) != 0) {
+    piVar1 = (int *)**(uint **)(iVar3 + 8);
+    uVar7 = ZEXT48(piVar1);
+    if (uVar7 != 0) {
+      do {
+        puVar6 = (uint *)(uVar7 + 4);
+        if (in_RESERVE != '\0') {
+          uVar2 = storeWordConditionalIndexed((ulonglong)*puVar6 + 1,0,uVar7 + 4);
+          *puVar6 = uVar2;
+          in_cr0 = 2;
+        }
+      } while (!(bool)(in_cr0 >> 1 & 1));
+    }
+    if (uVar7 != 0) {
+      do {
+        puVar6 = (uint *)(uVar7 + 4);
+        if (in_RESERVE != '\0') {
+          uVar2 = storeWordConditionalIndexed((ulonglong)*puVar6 + 1,0,uVar7 + 4);
+          *puVar6 = uVar2;
+          in_cr0 = 2;
+        }
+      } while (!(bool)(in_cr0 >> 1 & 1));
+    }
+    __1__bdReference_VbdRemoteTask____QAA_XZ(local_48);
+    if ((uVar7 != 0) && (iVar4 = (**(code **)(*piVar1 + 4))(uVar7), iVar4 == 1)) {
+      if ((ulonglong)*(uint *)param_2 != 0) {
+        lVar8 = (ulonglong)*(uint *)param_2 + 4;
+        do {
+          puVar6 = (uint *)lVar8;
+          if (in_RESERVE != '\0') {
+            uVar2 = storeWordConditionalIndexed((ulonglong)*puVar6 + 1,0,lVar8);
+            *puVar6 = uVar2;
+            in_cr0 = 2;
+          }
+        } while (!(bool)(in_cr0 >> 1 & 1));
+      }
+      _handleTaskReply_bdRemoteTask__QAAXV__bdReference_VbdByteBuffer_____Z(uVar7,local_48);
+      iVar4 = (**(code **)(*piVar1 + 4))(uVar7);
+      if (iVar4 == 1) {
+        _getTransactionID_bdRemoteTask__QBA_KXZ(uVar7);
+        cVar5 = _remove___bdHashMap__KV__bdReference_VbdByteBuffer____VbdHashingClass____QAA_NAB_KAAV__bdReference_VbdByteBuffer_____Z
+                          (iVar3 + 0x2c,local_48,local_50);
+        if (cVar5 == '\0') {
+          _getTransactionID_bdRemoteTask__QBA_KXZ(uVar7);
+          _put___bdHashMap__KV__bdReference_VbdRemoteTask____VbdHashingClass____QAA_NAB_KABV__bdReference_VbdRemoteTask_____Z
+                    (iVar3 + 0x14,local_48,local_4c);
+        }
+        else {
+          (**(code **)(*piVar1 + 8))(uVar7,local_48);
+        }
+        __1__bdReference_VbdByteBuffer____QAA_XZ(local_50);
+      }
+    }
+    _removeAt___bdLinkedList_V__bdReference_VbdRemoteTask______QAAXAAPAX_Z(iVar3 + 8,local_48);
+    __1__bdReference_VbdRemoteTask____QAA_XZ(local_4c);
+  }
+  __1__bdReference_VbdByteBuffer____QAA_XZ(param_2);
+  __restgprlr_26();
+  return;
 }
 
 
@@ -778,11 +1354,65 @@ void __unwind_78175(void)
 
 // 82C27E70  ?handleTaskReply@bdRemoteTaskManager@@IAAXV?$bdReference@VbdByteBuffer@@@@@Z  (line unknown)
 
-void _handleTaskReply_bdRemoteTaskManager__IAAXV__bdReference_VbdByteBuffer_____Z(void)
+void _handleTaskReply_bdRemoteTaskManager__IAAXV__bdReference_VbdByteBuffer_____Z
+               (undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  int *piVar1;
+  uint uVar2;
+  bool bVar3;
+  int iVar4;
+  int iVar5;
+  char cVar6;
+  uint *puVar9;
+  ulonglong uVar7;
+  longlong lVar8;
+  ulonglong uVar10;
+  char in_RESERVE;
+  byte in_cr0;
+  undefined1 local_40 [4];
+  undefined1 local_3c [4];
+  undefined1 local_38 [56];
+  
+  iVar4 = __savegprlr_28();
+  if (*(int *)(iVar4 + 0x10) != 0) {
+    piVar1 = (int *)**(uint **)(iVar4 + 8);
+    uVar10 = ZEXT48(piVar1);
+    if (uVar10 != 0) {
+      do {
+        puVar9 = (uint *)(uVar10 + 4);
+        if (in_RESERVE != '\0') {
+          uVar2 = storeWordConditionalIndexed((ulonglong)*puVar9 + 1,0,uVar10 + 4);
+          *puVar9 = uVar2;
+          in_cr0 = 2;
+        }
+      } while (!(bool)(in_cr0 >> 1 & 1));
+    }
+    if ((piVar1 != (int *)0x0) && (iVar5 = (**(code **)(*piVar1 + 4))(uVar10), iVar5 == 1)) {
+      cVar6 = ___read__K_bdByteBuffer__QAA_NAA_K_Z(*(uint *)param_2,local_38);
+      bVar3 = cVar6 == '\0';
+      if (!bVar3) {
+        uVar7 = (ulonglong)*(uint *)param_2;
+        if (uVar7 != 0) {
+          lVar8 = uVar7 + 4;
+          do {
+            puVar9 = (uint *)lVar8;
+            if (in_RESERVE != '\0') {
+              uVar2 = storeWordConditionalIndexed((ulonglong)*puVar9 + 1,0,lVar8);
+              *puVar9 = uVar2;
+              bVar3 = true;
+            }
+          } while (!bVar3);
+        }
+        _stop_bdRemoteTask__IAAXV__bdReference_VbdByteBuffer_____K_Z(uVar10,local_40,0);
+      }
+    }
+    _removeAt___bdLinkedList_V__bdReference_VbdRemoteTask______QAAXAAPAX_Z(iVar4 + 8,local_40);
+    __1__bdReference_VbdRemoteTask____QAA_XZ(local_3c);
+  }
+  __1__bdReference_VbdByteBuffer____QAA_XZ(param_2);
+  __restgprlr_28();
+  return;
 }
 
 
@@ -815,8 +1445,49 @@ void __unwind_78337(void)
 void _cleanUpAsyncState_bdRemoteTaskManager__IAAXXZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined4 *puVar1;
+  undefined4 *puVar2;
+  int iVar3;
+  int iVar4;
+  int *piVar5;
+  undefined4 *local_30 [12];
+  
+  iVar3 = __savegprlr_29();
+  piVar5 = (int *)(iVar3 + 0x14);
+  local_30[0] = (undefined4 *)
+                _getIterator___bdHashMap__KV__bdReference_VbdRemoteTask____VbdHashingClass____QBAPAXXZ
+                          (piVar5);
+  puVar1 = local_30[0];
+  while (puVar1 != (undefined4 *)0x0) {
+    iVar4 = (**(code **)(*(int *)*puVar1 + 4))();
+    if (iVar4 == 1) {
+      _next___bdHashMap__KV__bdReference_VbdRemoteTask____VbdHashingClass____QBAXAAPAX_Z
+                (piVar5,local_30);
+      puVar1 = local_30[0];
+    }
+    else {
+      local_30[0] = puVar1;
+      _next___bdHashMap__KV__bdReference_VbdRemoteTask____VbdHashingClass____QBAXAAPAX_Z
+                (piVar5,local_30);
+      puVar2 = local_30[0];
+      _remove___bdHashMap__KV__bdReference_VbdRemoteTask____VbdHashingClass____QAA_NAB_K_Z
+                (piVar5,puVar1 + 2);
+      puVar1 = puVar2;
+    }
+  }
+  if (((*(int *)(iVar3 + 0x10) == 0) && (*piVar5 == 0)) &&
+     (iVar4 = iVar3 + 0x2c, 0 < *(int *)(iVar3 + 0x2c))) {
+    local_30[0] = (undefined4 *)
+                  _getIterator___bdHashMap__KV__bdReference_VbdByteBuffer____VbdHashingClass____QBAPAXXZ
+                            (iVar4);
+    while (local_30[0] != (undefined4 *)0x0) {
+      _next___bdHashMap__KV__bdReference_VbdByteBuffer____VbdHashingClass____QBAXAAPAX_Z
+                (iVar4,local_30);
+    }
+    _clear___bdHashMap__KV__bdReference_VbdByteBuffer____VbdHashingClass____QAAXXZ(iVar4);
+  }
+  __restgprlr_29();
+  return;
 }
 
 

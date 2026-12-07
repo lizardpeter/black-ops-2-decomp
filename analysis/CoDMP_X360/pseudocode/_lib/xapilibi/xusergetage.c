@@ -2,10 +2,14 @@
 
 // 82B6F288  XUserGetAgeGroup  (line unknown)
 
-void XUserGetAgeGroup(void)
+void XUserGetAgeGroup(undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined8 uVar1;
+  
+  uVar1 = __savegprlr_29();
+  uVar1 = XamUserGetAgeGroup(uVar1,param_2,param_3);
+  __restgprlr_29(uVar1);
+  return;
 }
 

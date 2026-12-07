@@ -3,3 +3,20 @@
 ; 82B722D8  XapiFormatObjectAttributes  (line unknown)
   82B722D8  7D8802A6             mfspr r12,LR
   82B722DC  4818E761             bl 0x82d00a3c
+  82B722E0  9421FF90             stwu r1,-0x70(r1)
+  82B722E4  7C7F1B78             or r31,r3,r3
+  82B722E8  7C9E2378             or r30,r4,r4
+  82B722EC  7CBD2B78             or r29,r5,r5
+  82B722F0  7DAD6B78             or r13,r13,r13
+  82B722F4  7FA4EB78             or r4,r29,r29
+  82B722F8  7FC3F378             or r3,r30,r30
+  82B722FC  481CA435             bl 0x82d3c730
+  82B72300  3960FFFC             li r11,-0x4
+  82B72304  39400080             li r10,0x80
+  82B72308  93DF0004             stw r30,0x4(r31)
+  82B7230C  917F0000             stw r11,0x0(r31)
+  82B72310  915F0008             stw r10,0x8(r31)
+  82B72314  7DCE7378             or r14,r14,r14
+  82B72318  7FE3FB78             or r3,r31,r31
+  82B7231C  38210070             addi r1,r1,0x70
+  82B72320  4818E76C             b 0x82d00a8c

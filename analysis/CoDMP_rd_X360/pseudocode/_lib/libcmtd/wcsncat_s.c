@@ -42,128 +42,124 @@ errno_t wcsncat_s(wchar_t *_Dst,rsize_t _SizeInWords,wchar_t *_Src,rsize_t _MaxC
       trapWord(0x1f,in_r0,0x16);
     }
     if (bVar2) {
-      if ((rStack0000002c == 0) || (pwStack00000024 != (wchar_t *)0x0)) {
-        local_3c = rStack0000001c;
-        for (local_40 = pwStack00000014; (local_3c != 0 && (*local_40 != L'\0'));
-            local_40 = local_40 + 1) {
-          local_3c = local_3c - 1;
-        }
-        if (local_3c == 0) {
-          *pwStack00000014 = L'\0';
-          if (((rStack0000001c != 0xffffffff) && (rStack0000001c != 0x7fffffff)) &&
-             (1 < rStack0000001c)) {
-            if (__crtDebugFillThreshold < rStack0000001c - 1) {
-              local_20 = __crtDebugFillThreshold;
-            }
-            else {
-              local_20 = rStack0000001c - 1;
-            }
-                    /* WARNING: Subroutine does not return */
-            memset(pwStack00000014 + 1,0xfe,local_20 << 1);
-          }
-          iVar4 = _CrtDbgReportW(2,0xffffffff82268a70,0x29,0,0xffffffff82266280);
-          if (iVar4 == 1) {
-            trapWord(0x1f,in_r0,0x16);
-          }
-          piVar5 = _errno();
-          *piVar5 = 0x16;
-          _invalid_parameter(0xffffffff82266280,0xffffffff82268a58,0xffffffff82268a70,0x29,0);
-          eVar3 = 0x16;
-        }
-        else {
-          if (rStack0000002c == 0xffffffff) {
-            do {
-              *local_40 = *pwStack00000024;
-              wVar1 = *local_40;
-              local_40 = local_40 + 1;
-              pwStack00000024 = pwStack00000024 + 1;
-              if (wVar1 == L'\0') break;
-              local_3c = local_3c - 1;
-            } while (local_3c != 0);
-          }
-          else {
-            iVar4 = _CrtGetCheckCount();
-            if (((iVar4 != 0) && (local_3c <= rStack0000002c)) &&
-               (iVar4 = _CrtDbgReportW(2,0xffffffff82268a70,0x34,0,0xffffffff82263928), iVar4 == 1))
-            {
-              trapWord(0x1f,in_r0,0x16);
-            }
-            for (; rStack0000002c != 0; rStack0000002c = rStack0000002c - 1) {
-              *local_40 = *pwStack00000024;
-              wVar1 = *local_40;
-              local_40 = local_40 + 1;
-              pwStack00000024 = pwStack00000024 + 1;
-              if ((wVar1 == L'\0') || (local_3c = local_3c - 1, local_3c == 0)) break;
-            }
-            if (rStack0000002c == 0) {
-              *local_40 = L'\0';
-            }
-          }
-          if (local_3c == 0) {
-            if (rStack0000002c == 0xffffffff) {
-              pwStack00000014[rStack0000001c - 1] = L'\0';
-              eVar3 = 0x50;
-            }
-            else {
-              *pwStack00000014 = L'\0';
-              if (((rStack0000001c != 0xffffffff) && (rStack0000001c != 0x7fffffff)) &&
-                 (1 < rStack0000001c)) {
-                if (__crtDebugFillThreshold < rStack0000001c - 1) {
-                  local_18 = __crtDebugFillThreshold;
-                }
-                else {
-                  local_18 = rStack0000001c - 1;
-                }
-                    /* WARNING: Subroutine does not return */
-                memset(pwStack00000014 + 1,0xfe,local_18 << 1);
-              }
-              iVar4 = _CrtDbgReportW(2,0xffffffff82268a70,0x48,0,0xffffffff822638ec);
-              if (iVar4 == 1) {
-                trapWord(0x1f,in_r0,0x16);
-              }
-              piVar5 = _errno();
-              *piVar5 = 0x22;
-              _invalid_parameter(0xffffffff822638ec,0xffffffff82268a58,0xffffffff82268a70,0x48,0);
-              eVar3 = 0x22;
-            }
-          }
-          else {
-            if (((rStack0000001c != 0xffffffff) && (rStack0000001c != 0x7fffffff)) &&
-               ((rStack0000001c - local_3c) + 1 < rStack0000001c)) {
-              if (__crtDebugFillThreshold < local_3c - 1) {
-                local_10 = __crtDebugFillThreshold;
-              }
-              else {
-                local_10 = local_3c - 1;
-              }
-                    /* WARNING: Subroutine does not return */
-              memset(pwStack00000014 + (rStack0000001c - local_3c) + 1,0xfe,local_10 << 1);
-            }
-            eVar3 = 0;
-          }
-        }
-      }
-      else {
+      if ((rStack0000002c != 0) && (pwStack00000024 == (wchar_t *)0x0)) {
         *pwStack00000014 = L'\0';
-        if (((rStack0000001c != 0xffffffff) && (rStack0000001c != 0x7fffffff)) &&
-           (1 < rStack0000001c)) {
+        if ((rStack0000001c != 0xffffffff) &&
+           ((rStack0000001c != 0x7fffffff && (1 < rStack0000001c)))) {
           if (__crtDebugFillThreshold < rStack0000001c - 1) {
             local_24 = __crtDebugFillThreshold;
           }
           else {
             local_24 = rStack0000001c - 1;
           }
-                    /* WARNING: Subroutine does not return */
           memset(pwStack00000014 + 1,0xfe,local_24 << 1);
         }
-        iVar4 = _CrtDbgReportW(2,0xffffffff82268a70,0x1b,0,0xffffffff82263950);
+        bVar2 = pwStack00000024 == (wchar_t *)0x0;
+        if ((bVar2) &&
+           (iVar4 = _CrtDbgReportW(2,0xffffffff82268a70,0x1b,0,0xffffffff82263950), iVar4 == 1)) {
+          trapWord(0x1f,in_r0,0x16);
+        }
+        if (bVar2) {
+          piVar5 = _errno();
+          *piVar5 = 0x16;
+          _invalid_parameter(0xffffffff82263950,0xffffffff82268a58,0xffffffff82268a70,0x1b,0);
+          return 0x16;
+        }
+      }
+      local_3c = rStack0000001c;
+      for (local_40 = pwStack00000014; (local_3c != 0 && (*local_40 != L'\0'));
+          local_40 = local_40 + 1) {
+        local_3c = local_3c - 1;
+      }
+      if (local_3c == 0) {
+        *pwStack00000014 = L'\0';
+        if (((rStack0000001c != 0xffffffff) && (rStack0000001c != 0x7fffffff)) &&
+           (1 < rStack0000001c)) {
+          if (__crtDebugFillThreshold < rStack0000001c - 1) {
+            local_20 = __crtDebugFillThreshold;
+          }
+          else {
+            local_20 = rStack0000001c - 1;
+          }
+          memset(pwStack00000014 + 1,0xfe,local_20 << 1);
+        }
+        iVar4 = _CrtDbgReportW(2,0xffffffff82268a70,0x29,0,0xffffffff82266280);
         if (iVar4 == 1) {
           trapWord(0x1f,in_r0,0x16);
         }
         piVar5 = _errno();
         *piVar5 = 0x16;
-        _invalid_parameter(0xffffffff82263950,0xffffffff82268a58,0xffffffff82268a70,0x1b,0);
+        _invalid_parameter(0xffffffff82266280,0xffffffff82268a58,0xffffffff82268a70,0x29,0);
         eVar3 = 0x16;
+      }
+      else {
+        if (rStack0000002c == 0xffffffff) {
+          do {
+            *local_40 = *pwStack00000024;
+            wVar1 = *local_40;
+            local_40 = local_40 + 1;
+            pwStack00000024 = pwStack00000024 + 1;
+            if (wVar1 == L'\0') break;
+            local_3c = local_3c - 1;
+          } while (local_3c != 0);
+        }
+        else {
+          iVar4 = _CrtGetCheckCount();
+          if (((iVar4 != 0) && (local_3c <= rStack0000002c)) &&
+             (iVar4 = _CrtDbgReportW(2,0xffffffff82268a70,0x34,0,0xffffffff82263928), iVar4 == 1)) {
+            trapWord(0x1f,in_r0,0x16);
+          }
+          for (; rStack0000002c != 0; rStack0000002c = rStack0000002c - 1) {
+            *local_40 = *pwStack00000024;
+            wVar1 = *local_40;
+            local_40 = local_40 + 1;
+            pwStack00000024 = pwStack00000024 + 1;
+            if ((wVar1 == L'\0') || (local_3c = local_3c - 1, local_3c == 0)) break;
+          }
+          if (rStack0000002c == 0) {
+            *local_40 = L'\0';
+          }
+        }
+        if (local_3c == 0) {
+          if (rStack0000002c == 0xffffffff) {
+            pwStack00000014[rStack0000001c - 1] = L'\0';
+            eVar3 = 0x50;
+          }
+          else {
+            *pwStack00000014 = L'\0';
+            if (((rStack0000001c != 0xffffffff) && (rStack0000001c != 0x7fffffff)) &&
+               (1 < rStack0000001c)) {
+              if (__crtDebugFillThreshold < rStack0000001c - 1) {
+                local_18 = __crtDebugFillThreshold;
+              }
+              else {
+                local_18 = rStack0000001c - 1;
+              }
+              memset(pwStack00000014 + 1,0xfe,local_18 << 1);
+            }
+            iVar4 = _CrtDbgReportW(2,0xffffffff82268a70,0x48,0,0xffffffff822638ec);
+            if (iVar4 == 1) {
+              trapWord(0x1f,in_r0,0x16);
+            }
+            piVar5 = _errno();
+            *piVar5 = 0x22;
+            _invalid_parameter(0xffffffff822638ec,0xffffffff82268a58,0xffffffff82268a70,0x48,0);
+            eVar3 = 0x22;
+          }
+        }
+        else {
+          if (((rStack0000001c != 0xffffffff) && (rStack0000001c != 0x7fffffff)) &&
+             ((rStack0000001c - local_3c) + 1 < rStack0000001c)) {
+            if (__crtDebugFillThreshold < local_3c - 1) {
+              local_10 = __crtDebugFillThreshold;
+            }
+            else {
+              local_10 = local_3c - 1;
+            }
+            memset(pwStack00000014 + (rStack0000001c - local_3c) + 1,0xfe,local_10 << 1);
+          }
+          eVar3 = 0;
+        }
       }
     }
     else {

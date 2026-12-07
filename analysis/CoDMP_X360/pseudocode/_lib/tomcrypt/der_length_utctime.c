@@ -2,10 +2,29 @@
 
 // 822AF000  der_length_utctime  (line unknown)
 
-void der_length_utctime(void)
+void der_length_utctime(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  int iVar1;
+  FILE *pFVar2;
+  undefined4 uVar3;
+  
+  iVar1 = __savegprlr_28();
+  if ((param_2 & 0xffffffff) == 0) {
+    pFVar2 = __iob_func();
+    fprintf(pFVar2 + 2,"LTC_ARGCHK \'%s\' failure on line %d of file %s\n",0xffffffff8225b774,0x1c,
+            0xffffffff8225c448);
+  }
+  if (iVar1 == 0) {
+    pFVar2 = __iob_func();
+    fprintf(pFVar2 + 2,"LTC_ARGCHK \'%s\' failure on line %d of file %s\n",0xffffffff8225c498,0x1d,
+            0xffffffff8225c448);
+  }
+  if ((*(int *)(iVar1 + 0x1c) != 0) || (uVar3 = 0xf, *(int *)(iVar1 + 0x20) != 0)) {
+    uVar3 = 0x13;
+  }
+  *(undefined4 *)param_2 = uVar3;
+  __restgprlr_28(0);
+  return;
 }
 

@@ -66,7 +66,7 @@ LAB_823c4280:
   823C428C  EBE1FFF0             ld r31,-0x10(r1)
   823C4290  4E800020             blr
 
-; 823C4298  CL_CreateDevGui  (line unknown)
+; 823C4298  ?CL_CreateDevGui@@YAXXZ  (line unknown)
   823C4298  3D40830A             lis r10,-0x7cf6
   823C429C  39600001             li r11,0x1
   823C42A0  996AFA38             stb r11,-0x5c8(r10)

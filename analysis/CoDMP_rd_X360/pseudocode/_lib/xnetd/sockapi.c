@@ -2,11 +2,37 @@
 
 // 8306C1F8  ?NetDll_WSAStartup_Override@@YAHW4_XNCALLER_TYPE@@GPAUWSAData@@@Z  (line unknown)
 
-void _NetDll_WSAStartup_Override__YAHW4_XNCALLER_TYPE__GPAUWSAData___Z(void)
+void _NetDll_WSAStartup_Override__YAHW4_XNCALLER_TYPE__GPAUWSAData___Z
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined8 uVar1;
+  uint uVar3;
+  int iVar4;
+  ulonglong uVar2;
+  uint local_30;
+  undefined4 local_2c [11];
+  
+  uVar1 = __savegprlr_29();
+  local_30 = 0;
+  uVar3 = XamGetSystemVersion();
+  if ((uVar3 < 0x200a3200) || (iVar4 = XexGetModuleHandle(0xffffffff8219e4e4,local_2c), iVar4 < 0))
+  {
+    uVar2 = (ulonglong)local_30;
+  }
+  else {
+    uVar2 = XexGetProcedureAddress(local_2c[0],0x24,&local_30);
+    uVar2 = ((uVar2 & 0xffffffff) >> 0x1f) - 1 & (ulonglong)local_30;
+    local_30 = (uint)uVar2;
+  }
+  if (uVar2 == 0) {
+    NetDll_WSAStartup(uVar1,param_2,param_3);
+  }
+  else {
+    (*(code *)uVar2)();
+  }
+  __restgprlr_29();
+  return;
 }
 
 
@@ -242,8 +268,31 @@ int shutdown(SOCKET s,int how)
 int ioctlsocket(SOCKET s,long cmd,u_long *argp)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29(s,cmd,argp);
+  undefined8 uVar1;
+  undefined8 uVar2;
+  int iVar3;
+  longlong lVar4;
+  ulonglong uVar5;
+  CHAR aCStack_120 [288];
+  
+  uVar5 = (ulonglong)(int)argp;
+  lVar4 = (longlong)cmd;
+  uVar1 = __savegprlr_29(s,lVar4);
+  if ((uVar5 & 0xffffffff) == 0) {
+    OutputDebugStringA("[SOCK] ioctlsocket: Invalid parameters, expecting (argp != 0)\n");
+    RtlRip(0,0,0xffffffff8221f6c8);
+  }
+  uVar1 = NetDll_ioctlsocket(1,uVar1,lVar4,uVar5);
+  if ((int)uVar1 == -1) {
+    uVar2 = NetDll_WSAGetLastError();
+    iVar3 = (int)uVar2;
+    if (((iVar3 != 0x3e5) && (iVar3 != 0x3e4)) && (iVar3 != 0x2733)) {
+      wsprintfA(aCStack_120,"[SOCK] Warning: ioctlsocket failed: %d\n",uVar2);
+      OutputDebugStringA(aCStack_120);
+    }
+  }
+  iVar3 = __restgprlr_29(uVar1);
+  return iVar3;
 }
 
 
@@ -252,8 +301,37 @@ int ioctlsocket(SOCKET s,long cmd,u_long *argp)
 int setsockopt(SOCKET s,int level,int optname,char *optval,int optlen)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27(s,level,optname,optval,optlen);
+  undefined8 uVar1;
+  undefined8 uVar2;
+  int iVar3;
+  longlong lVar4;
+  longlong lVar5;
+  ulonglong uVar6;
+  longlong lVar7;
+  CHAR aCStack_130 [304];
+  
+  lVar7 = (longlong)optlen;
+  uVar6 = (ulonglong)(int)optval;
+  lVar5 = (longlong)optname;
+  lVar4 = (longlong)level;
+  uVar1 = __savegprlr_27(s,lVar4,lVar5);
+  if (((uVar6 & 0xffffffff) == 0) || ((int)lVar7 < 1)) {
+    OutputDebugStringA(
+                      "[SOCK] setsockopt: Invalid parameters, expecting ( optval != 0 && optlen > 0 )\n"
+                      );
+    RtlRip(0,0,0xffffffff8221f758);
+  }
+  uVar1 = NetDll_setsockopt(1,uVar1,lVar4,lVar5,uVar6,lVar7);
+  if ((int)uVar1 == -1) {
+    uVar2 = NetDll_WSAGetLastError();
+    iVar3 = (int)uVar2;
+    if (((iVar3 != 0x3e5) && (iVar3 != 0x3e4)) && (iVar3 != 0x2733)) {
+      wsprintfA(aCStack_130,"[SOCK] Warning: setsockopt failed: %d\n",uVar2);
+      OutputDebugStringA(aCStack_130);
+    }
+  }
+  iVar3 = __restgprlr_27(uVar1);
+  return iVar3;
 }
 
 
@@ -262,8 +340,34 @@ int setsockopt(SOCKET s,int level,int optname,char *optval,int optlen)
 int bind(SOCKET s,sockaddr *addr,int namelen)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29(s,addr,namelen);
+  undefined8 uVar1;
+  undefined8 uVar2;
+  int iVar3;
+  ulonglong uVar4;
+  ulonglong uVar5;
+  CHAR aCStack_120 [288];
+  
+  uVar5 = (ulonglong)namelen;
+  uVar4 = (ulonglong)(int)addr;
+  uVar1 = __savegprlr_29(s);
+  if (((((uVar4 & 0xffffffff) == 0) || ((uVar5 & 0xffffffff) < 0x10)) || (*(short *)uVar4 != 2)) ||
+     (*(int *)((short *)uVar4 + 2) != 0)) {
+    OutputDebugStringA(
+                      "[SOCK] bind: Invalid parameters, expecting ( name != 0 && namelen >= sizeof(SOCKADDR_IN) && name->sa_family == 2 && ((SOCKADDR_IN*) name)->sin_addr.S_un.S_addr == 0 )\n"
+                      );
+    RtlRip(0,0,0xffffffff8221f7f4);
+  }
+  uVar1 = NetDll_bind(1,uVar1,uVar4,uVar5);
+  if ((int)uVar1 == -1) {
+    uVar2 = NetDll_WSAGetLastError();
+    iVar3 = (int)uVar2;
+    if (((iVar3 != 0x3e5) && (iVar3 != 0x3e4)) && (iVar3 != 0x2733)) {
+      wsprintfA(aCStack_120,"[SOCK] Warning: bind failed: %d\n",uVar2);
+      OutputDebugStringA(aCStack_120);
+    }
+  }
+  iVar3 = __restgprlr_29(uVar1);
+  return iVar3;
 }
 
 
@@ -272,8 +376,33 @@ int bind(SOCKET s,sockaddr *addr,int namelen)
 int connect(SOCKET s,sockaddr *name,int namelen)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29(s,name,namelen);
+  undefined8 uVar1;
+  undefined8 uVar2;
+  int iVar3;
+  ulonglong uVar4;
+  ulonglong uVar5;
+  CHAR aCStack_120 [288];
+  
+  uVar5 = (ulonglong)namelen;
+  uVar4 = (ulonglong)(int)name;
+  uVar1 = __savegprlr_29(s);
+  if ((((uVar4 & 0xffffffff) == 0) || ((uVar5 & 0xffffffff) < 0x10)) || (*(short *)uVar4 != 2)) {
+    OutputDebugStringA(
+                      "[SOCK] connect: Invalid parameters, expecting ( name != 0 && namelen >= sizeof(SOCKADDR_IN) && name->sa_family == 2 )\n"
+                      );
+    RtlRip(0,0,0xffffffff8221f8e4);
+  }
+  uVar1 = NetDll_connect(1,uVar1,uVar4,uVar5);
+  if ((int)uVar1 == -1) {
+    uVar2 = NetDll_WSAGetLastError();
+    iVar3 = (int)uVar2;
+    if (((iVar3 != 0x3e5) && (iVar3 != 0x3e4)) && (iVar3 != 0x2733)) {
+      wsprintfA(aCStack_120,"[SOCK] Warning: connect failed: %d\n",uVar2);
+      OutputDebugStringA(aCStack_120);
+    }
+  }
+  iVar3 = __restgprlr_29(uVar1);
+  return iVar3;
 }
 
 
@@ -305,8 +434,34 @@ int listen(SOCKET s,int backlog)
 SOCKET accept(SOCKET s,sockaddr *addr,int *addrlen)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29(s,addr,addrlen);
+  undefined8 uVar1;
+  undefined8 uVar2;
+  int iVar3;
+  SOCKET SVar4;
+  ulonglong uVar5;
+  ulonglong uVar6;
+  CHAR aCStack_120 [288];
+  
+  uVar6 = (ulonglong)(int)addrlen;
+  uVar5 = (ulonglong)(int)addr;
+  uVar1 = __savegprlr_29(s);
+  if (((uVar5 & 0xffffffff) != 0) && (((uVar6 & 0xffffffff) == 0 || (*(uint *)uVar6 < 0x10)))) {
+    OutputDebugStringA(
+                      "[SOCK] accept: Invalid parameters, expecting ( addr == 0 || addrlen != 0 && *addrlen >= sizeof(SOCKADDR_IN) )\n"
+                      );
+    RtlRip(0,0,0xffffffff8221f9c8);
+  }
+  uVar1 = NetDll_accept(1,uVar1,uVar5,uVar6);
+  if ((int)uVar1 == -1) {
+    uVar2 = NetDll_WSAGetLastError();
+    iVar3 = (int)uVar2;
+    if (((iVar3 != 0x3e5) && (iVar3 != 0x3e4)) && (iVar3 != 0x2733)) {
+      wsprintfA(aCStack_120,"[SOCK] Warning: accept failed: %d\n",uVar2);
+      OutputDebugStringA(aCStack_120);
+    }
+  }
+  SVar4 = __restgprlr_29(uVar1);
+  return SVar4;
 }
 
 
@@ -338,8 +493,36 @@ int select(int nfds,fd_set *readfds,fd_set *writefds,fd_set *exceptfds,timeval *
 int recv(SOCKET s,char *buf,int len,int flags)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28(s,buf,len,flags);
+  undefined8 uVar1;
+  undefined8 uVar2;
+  int iVar3;
+  ulonglong uVar4;
+  longlong lVar5;
+  longlong lVar6;
+  CHAR aCStack_130 [304];
+  
+  lVar6 = (longlong)flags;
+  lVar5 = (longlong)len;
+  uVar4 = (ulonglong)(int)buf;
+  uVar1 = __savegprlr_28(s);
+  if (((((int)lVar5 < 1) || ((uVar4 & 0xffffffff) == 0)) && ((int)lVar5 != 0)) || ((int)lVar6 != 0))
+  {
+    OutputDebugStringA(
+                      "[SOCK] recv: Invalid parameters, expecting ( (len > 0 && buf != 0 || len == 0) && flags == 0 )\n"
+                      );
+    RtlRip(0,0,0xffffffff8221faa8);
+  }
+  uVar1 = NetDll_recv(1,uVar1,uVar4,lVar5,lVar6);
+  if ((int)uVar1 == -1) {
+    uVar2 = NetDll_WSAGetLastError();
+    iVar3 = (int)uVar2;
+    if (((iVar3 != 0x3e5) && (iVar3 != 0x3e4)) && (iVar3 != 0x2733)) {
+      wsprintfA(aCStack_130,"[SOCK] Warning: recv failed: %d\n",uVar2);
+      OutputDebugStringA(aCStack_130);
+    }
+  }
+  iVar3 = __restgprlr_28(uVar1);
+  return iVar3;
 }
 
 
@@ -348,8 +531,40 @@ int recv(SOCKET s,char *buf,int len,int flags)
 int recvfrom(SOCKET s,char *buf,int len,int flags,sockaddr *from,int *fromlen)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_26(s,buf,len,flags,from,fromlen);
+  undefined8 uVar1;
+  undefined8 uVar2;
+  int iVar3;
+  ulonglong uVar4;
+  longlong lVar5;
+  longlong lVar6;
+  ulonglong uVar7;
+  ulonglong uVar8;
+  CHAR aCStack_140 [320];
+  
+  uVar8 = (ulonglong)(int)fromlen;
+  uVar7 = (ulonglong)(int)from;
+  lVar6 = (longlong)flags;
+  lVar5 = (longlong)len;
+  uVar4 = (ulonglong)(int)buf;
+  uVar1 = __savegprlr_26(s,uVar4,lVar5,lVar6);
+  if (((((int)lVar5 < 1) || ((uVar4 & 0xffffffff) == 0)) && ((int)lVar5 != 0)) ||
+     (((uVar7 & 0xffffffff) != 0 && (((uVar8 & 0xffffffff) == 0 || (*(uint *)uVar8 < 0x10)))))) {
+    OutputDebugStringA(
+                      "[SOCK] recvfrom: Invalid parameters, expecting ( (len > 0 && buf != 0 || len == 0) && ( from == 0 || fromlen != 0 && *fromlen >= sizeof(SOCKADDR_IN) ) )\n"
+                      );
+    RtlRip(0,0,0xffffffff8221fb50);
+  }
+  uVar1 = NetDll_recvfrom(1,uVar1,uVar4,lVar5,lVar6,uVar7,uVar8);
+  if ((int)uVar1 == -1) {
+    uVar2 = NetDll_WSAGetLastError();
+    iVar3 = (int)uVar2;
+    if (((iVar3 != 0x3e5) && (iVar3 != 0x3e4)) && (iVar3 != 0x2733)) {
+      wsprintfA(aCStack_140,"[SOCK] Warning: recvfrom failed: %d\n",uVar2);
+      OutputDebugStringA(aCStack_140);
+    }
+  }
+  iVar3 = __restgprlr_26(uVar1);
+  return iVar3;
 }
 
 
@@ -358,8 +573,36 @@ int recvfrom(SOCKET s,char *buf,int len,int flags,sockaddr *from,int *fromlen)
 int send(SOCKET s,char *buf,int len,int flags)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28(s,buf,len,flags);
+  undefined8 uVar1;
+  undefined8 uVar2;
+  int iVar3;
+  ulonglong uVar4;
+  longlong lVar5;
+  longlong lVar6;
+  CHAR aCStack_130 [304];
+  
+  lVar6 = (longlong)flags;
+  lVar5 = (longlong)len;
+  uVar4 = (ulonglong)(int)buf;
+  uVar1 = __savegprlr_28(s);
+  if (((((int)lVar5 < 1) || ((uVar4 & 0xffffffff) == 0)) && ((int)lVar5 != 0)) || ((int)lVar6 != 0))
+  {
+    OutputDebugStringA(
+                      "[SOCK] send: Invalid parameters, expecting ( (len > 0 && buf != 0 || len == 0) && flags == 0 )\n"
+                      );
+    RtlRip(0,0,0xffffffff8221fc38);
+  }
+  uVar1 = NetDll_send(1,uVar1,uVar4,lVar5,lVar6);
+  if ((int)uVar1 == -1) {
+    uVar2 = NetDll_WSAGetLastError();
+    iVar3 = (int)uVar2;
+    if (((iVar3 != 0x3e5) && (iVar3 != 0x3e4)) && (iVar3 != 0x2733)) {
+      wsprintfA(aCStack_130,"[SOCK] Warning: send failed: %d\n",uVar2);
+      OutputDebugStringA(aCStack_130);
+    }
+  }
+  iVar3 = __restgprlr_28(uVar1);
+  return iVar3;
 }
 
 
@@ -368,7 +611,38 @@ int send(SOCKET s,char *buf,int len,int flags)
 int sendto(SOCKET s,char *buf,int len,int flags,sockaddr *to,int tolen)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_26(s,buf,len,flags,to,tolen);
+  undefined8 uVar1;
+  undefined8 uVar2;
+  int iVar3;
+  ulonglong uVar4;
+  longlong lVar5;
+  longlong lVar6;
+  longlong lVar7;
+  longlong lVar8;
+  CHAR aCStack_140 [320];
+  
+  lVar8 = (longlong)tolen;
+  lVar7 = (longlong)(int)to;
+  lVar6 = (longlong)flags;
+  lVar5 = (longlong)len;
+  uVar4 = (ulonglong)(int)buf;
+  uVar1 = __savegprlr_26(s,uVar4,lVar5,lVar6,lVar7,lVar8);
+  if ((((int)lVar5 < 1) || ((uVar4 & 0xffffffff) == 0)) && ((int)lVar5 != 0)) {
+    OutputDebugStringA(
+                      "[SOCK] sendto: Invalid parameters, expecting (len > 0 && buf != 0 || len == 0)\n"
+                      );
+    RtlRip(0,0,0xffffffff8221fcdc);
+  }
+  uVar1 = NetDll_sendto(1,uVar1,uVar4,lVar5,lVar6,lVar7,lVar8);
+  if ((int)uVar1 == -1) {
+    uVar2 = NetDll_WSAGetLastError();
+    iVar3 = (int)uVar2;
+    if (((iVar3 != 0x3e5) && (iVar3 != 0x3e4)) && ((iVar3 != 0x274c && (iVar3 != 0x2733)))) {
+      wsprintfA(aCStack_140,"[SOCK] Warning: sendto failed: %d\n",uVar2);
+      OutputDebugStringA(aCStack_140);
+    }
+  }
+  iVar3 = __restgprlr_26(uVar1);
+  return iVar3;
 }
 

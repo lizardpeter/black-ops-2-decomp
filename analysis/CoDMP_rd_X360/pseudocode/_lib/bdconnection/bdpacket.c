@@ -174,11 +174,281 @@ uint _serialize_bdPacket__QAAIPAEI_Z(int param_1,uint param_2,uint param_3)
 
 // 833E84A0  ?deserialize@bdPacket@@QAA_NPBEI@Z  (line unknown)
 
-void _deserialize_bdPacket__QAA_NPBEI_Z(void)
+void _deserialize_bdPacket__QAA_NPBEI_Z(undefined8 param_1,int param_2,uint param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_26();
+  ushort uVar1;
+  uint uVar2;
+  uint uVar4;
+  char cVar6;
+  int iVar5;
+  undefined8 uVar3;
+  int iVar7;
+  char local_ec;
+  uint local_e8 [3];
+  ushort local_dc [2];
+  int local_d8;
+  uint local_d4;
+  uint local_d0;
+  int local_cc;
+  undefined1 auStack_c8 [4];
+  undefined1 auStack_c4 [4];
+  int local_c0;
+  int local_bc;
+  int local_b8;
+  int local_b4;
+  int local_b0;
+  int local_ac;
+  int local_a8;
+  int local_a4;
+  int local_a0;
+  int local_9c;
+  int local_98;
+  undefined1 auStack_94 [4];
+  undefined1 *local_90;
+  undefined4 local_8c;
+  undefined4 local_88;
+  undefined4 local_84;
+  int local_80;
+  undefined4 local_7c;
+  undefined4 local_78;
+  undefined4 local_74;
+  undefined4 local_70;
+  undefined4 local_6c;
+  undefined4 local_68;
+  undefined4 local_64;
+  undefined4 local_60;
+  undefined4 local_5c;
+  undefined4 local_58;
+  undefined4 local_54;
+  undefined4 local_50;
+  int *local_4c;
+  undefined4 local_48;
+  
+  uVar4 = __savegprlr_26();
+  if ((param_2 == 0) || (param_3 < 7)) {
+    local_8c = 0;
+  }
+  else {
+    local_8c = 1;
+  }
+  local_dc[0] = 0;
+  local_e8[0] = 0;
+  if (((char)local_8c == '\0') ||
+     (cVar6 = ___removeBasicType_G_bdBytePacker__SA_NPBXIIAAIAAG_Z
+                        (param_2,param_3,0,local_e8,local_dc), cVar6 == '\0')) {
+    local_88 = 0;
+  }
+  else {
+    local_88 = 1;
+  }
+  local_d4 = param_2 + local_e8[0];
+  iVar7 = local_d4 + local_dc[0];
+  local_d8 = param_3 - (local_dc[0] + local_e8[0]);
+  local_e8[2] = 0;
+  local_e8[0] = 0;
+  if (((char)local_88 == '\0') ||
+     (cVar6 = ___removeBasicType_I_bdBytePacker__SA_NPBXIIAAI1_Z
+                        (local_d4,local_dc[0],0,local_e8,(ulonglong)uVar4 + 0x14), cVar6 == '\0')) {
+    local_84 = 0;
+  }
+  else {
+    local_84 = 1;
+  }
+  local_ec = (char)local_84;
+  local_e8[1] = 100;
+  local_d0 = 0;
+  do {
+    if (((local_dc[0] <= local_e8[0]) || (local_ec == '\0')) || (99 < local_d0)) {
+      __restgprlr_26(local_ec);
+      return;
+    }
+    local_cc = _getType_bdChunk__SA_AW4bdChunkTypes__QBEI_Z
+                         ((ulonglong)local_d4 + (ulonglong)local_e8[0],
+                          (ulonglong)local_dc[0] - (ulonglong)local_e8[0]);
+    __0__bdReference_VbdChunk____QAA_XZ(auStack_c8);
+    local_80 = local_cc + -1;
+    switch(local_80) {
+    case 0:
+      local_e8[0] = local_e8[0] + 1;
+      break;
+    case 1:
+      local_c0 = __2bdDataChunk__SAPAXI_Z(0x18);
+      if (local_c0 == 0) {
+        local_7c = 0;
+      }
+      else {
+        local_7c = __0bdDataChunk__QAA_XZ(local_c0);
+      }
+      __4__bdReference_VbdChunk____QAAXPAVbdChunk___Z(auStack_c8,local_7c);
+      break;
+    case 2:
+      local_b0 = __2bdInitChunk__SAPAXI_Z(0x28);
+      if (local_b0 == 0) {
+        local_6c = 0;
+      }
+      else {
+        local_6c = __0bdInitChunk__QAA_XZ(local_b0);
+      }
+      __4__bdReference_VbdChunk____QAAXPAVbdChunk___Z(auStack_c8,local_6c);
+      break;
+    case 3:
+      local_ac = __2bdInitAckChunk__SAPAXI_Z(0x28);
+      if (local_ac == 0) {
+        local_68 = 0;
+      }
+      else {
+        local_68 = __0bdInitAckChunk__QAA_XZ(local_ac);
+      }
+      __4__bdReference_VbdChunk____QAAXPAVbdChunk___Z(auStack_c8,local_68);
+      break;
+    case 4:
+      local_bc = __2bdSAckChunk__SAPAXI_Z(0x28);
+      if (local_bc == 0) {
+        local_78 = 0;
+      }
+      else {
+        local_78 = __0bdSAckChunk__QAA_XZ(local_bc);
+      }
+      __4__bdReference_VbdChunk____QAAXPAVbdChunk___Z(auStack_c8,local_78);
+      break;
+    case 5:
+      local_b8 = __2bdHeartbeatChunk__SAPAXI_Z(0x14);
+      if (local_b8 == 0) {
+        local_74 = 0;
+      }
+      else {
+        local_74 = __0bdHeartbeatChunk__QAA_XZ(local_b8);
+      }
+      __4__bdReference_VbdChunk____QAAXPAVbdChunk___Z(auStack_c8,local_74);
+      break;
+    case 6:
+      local_b4 = __2bdHeartbeatAckChunk__SAPAXI_Z(0x14);
+      if (local_b4 == 0) {
+        local_70 = 0;
+      }
+      else {
+        local_70 = __0bdHeartbeatAckChunk__QAA_XZ(local_b4);
+      }
+      __4__bdReference_VbdChunk____QAAXPAVbdChunk___Z(auStack_c8,local_70);
+      break;
+    case 7:
+      _bdLogMessage__YAXW4bdLogMessageType__QBD111I1ZZ
+                (1,0xffffffff822e6538,0xffffffff822e6524,0xffffffff822e64ec,0xffffffff822e64d4,200,
+                 0xffffffff822e64b4);
+      break;
+    case 8:
+      local_a0 = __2bdShutdownChunk__SAPAXI_Z(0x14);
+      if (local_a0 == 0) {
+        local_5c = 0;
+      }
+      else {
+        local_5c = __0bdShutdownChunk__QAA_XZ(local_a0);
+      }
+      __4__bdReference_VbdChunk____QAAXPAVbdChunk___Z(auStack_c8,local_5c);
+      break;
+    case 9:
+      local_9c = __2bdShutdownAckChunk__SAPAXI_Z(0x14);
+      if (local_9c == 0) {
+        local_58 = 0;
+      }
+      else {
+        local_58 = __0bdShutdownAckChunk__QAA_XZ(local_9c);
+      }
+      __4__bdReference_VbdChunk____QAAXPAVbdChunk___Z(auStack_c8,local_58);
+      break;
+    case 10:
+      local_98 = __2bdShutdownCompleteChunk__SAPAXI_Z(0x14);
+      if (local_98 == 0) {
+        local_54 = 0;
+      }
+      else {
+        local_54 = __0bdShutdownCompleteChunk__QAA_XZ(local_98);
+      }
+      __4__bdReference_VbdChunk____QAAXPAVbdChunk___Z(auStack_c8,local_54);
+      break;
+    case 0xb:
+      _bdLogMessage__YAXW4bdLogMessageType__QBD111I1ZZ
+                (1,0xffffffff822e64ac,0xffffffff822e6498,0xffffffff822e6460,0xffffffff822e6448,0xbe,
+                 0xffffffff822e6428);
+      break;
+    case 0xc:
+      local_a8 = __2bdCookieEchoChunk__SAPAXI_Z(0x1c);
+      if (local_a8 == 0) {
+        local_64 = 0;
+      }
+      else {
+        local_64 = __0bdCookieEchoChunk__QAA_XZ(local_a8);
+      }
+      __4__bdReference_VbdChunk____QAAXPAVbdChunk___Z(auStack_c8,local_64);
+      break;
+    case 0xd:
+      local_a4 = __2bdCookieAckChunk__SAPAXI_Z(0x14);
+      if (local_a4 == 0) {
+        local_60 = 0;
+      }
+      else {
+        local_60 = __0bdCookieAckChunk__QAA_XZ(local_a4);
+      }
+      __4__bdReference_VbdChunk____QAAXPAVbdChunk___Z(auStack_c8,local_60);
+      break;
+    default:
+      local_ec = '\0';
+      _bdLogMessage__YAXW4bdLogMessageType__QBD111I1ZZ
+                (1,0xffffffff822e65b8,0xffffffff822e65a4,0xffffffff822e656c,0xffffffff822e6554,0xd6,
+                 0xffffffff822e6540);
+    }
+    iVar5 = __B__bdReference_VbdChunk____QAAPAVbdChunk__XZ(auStack_c8);
+    if ((iVar5 != 0) && (local_ec != '\0')) {
+      if (local_cc == 2) {
+        local_90 = auStack_94;
+        ____0VbdChunk_____bdReference_VbdChunk____QAA_AAV0__Z(local_90,auStack_c8);
+        uVar3 = ___reference_cast_VbdDataChunk__VbdChunk____YAPAVbdDataChunk__V__bdReference_VbdChunk_____Z
+                          ();
+        __0__bdReference_VbdDataChunk____QAA_PAVbdDataChunk___Z(auStack_c4,uVar3);
+        uVar2 = local_d4;
+        iVar5 = local_d8;
+        uVar1 = local_dc[0];
+        if (local_ec == '\0') {
+LAB_833e8aec:
+          local_50 = 0;
+        }
+        else {
+          uVar3 = __C__bdReference_VbdDataChunk____QBAPAVbdDataChunk__XZ(auStack_c4);
+          cVar6 = _deserialize_bdDataChunk__IAA_NQBEIAAI0I1_Z
+                            (uVar3,uVar2,uVar1,local_e8,iVar7,iVar5,local_e8 + 2);
+          if (cVar6 == '\0') goto LAB_833e8aec;
+          local_50 = 1;
+        }
+        local_ec = (char)local_50;
+        __1__bdReference_VbdDataChunk____QAA_XZ(auStack_c4);
+      }
+      else {
+        if (local_ec == '\0') {
+LAB_833e8b60:
+          local_48 = 0;
+        }
+        else {
+          local_4c = (int *)__C__bdReference_VbdChunk____QAAPAVbdChunk__XZ(auStack_c8);
+          cVar6 = (**(code **)(*local_4c + 0xc))(local_4c,local_d4,local_dc[0],local_e8);
+          if (cVar6 == '\0') goto LAB_833e8b60;
+          local_48 = 1;
+        }
+        local_ec = (char)local_48;
+      }
+      if (local_ec == '\0') {
+        _bdLogMessage__YAXW4bdLogMessageType__QBD111I1ZZ
+                  (1,0xffffffff822e6644,0xffffffff822e6630,0xffffffff822e65f8,0xffffffff822e65e0,
+                   0xec,0xffffffff822e65c0);
+      }
+      else {
+        _addTail___bdLinkedList_V__bdReference_VbdChunk______QAAXABV__bdReference_VbdChunk_____Z
+                  ((ulonglong)uVar4 + 4,auStack_c8);
+      }
+    }
+    local_d0 = local_d0 + 1;
+    __1__bdReference_VbdChunk____QAA_XZ(auStack_c8);
+  } while( true );
 }
 
 
@@ -193,11 +463,33 @@ undefined4 _getVerificationTag_bdPacket__QBAIXZ(int param_1)
 
 // 833E8C00  ?addChunk@bdPacket@@QAA_NV?$bdReference@VbdChunk@@@@@Z  (line unknown)
 
-void _addChunk_bdPacket__QAA_NV__bdReference_VbdChunk_____Z(void)
+void _addChunk_bdPacket__QAA_NV__bdReference_VbdChunk_____Z(undefined8 param_1,undefined4 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  bool bVar1;
+  int iVar3;
+  undefined8 uVar2;
+  int *piVar4;
+  int iVar5;
+  uint uVar6;
+  
+  iVar3 = __savegprlr_28();
+  uVar2 = _notNull___bdReference_VbdChunk____QBA_NXZ(param_2);
+  _bdHandleAssert__YAX_NQBD11I1ZZ
+            (uVar2,0xffffffff822e66b4,0xffffffff822e667c,0xffffffff822e6668,0xfd,0xffffffff822e664c)
+  ;
+  piVar4 = (int *)__C__bdReference_VbdChunk____QAAPAVbdChunk__XZ(param_2);
+  iVar5 = (**(code **)(*piVar4 + 0x10))(piVar4);
+  uVar6 = *(int *)(iVar3 + 0x1c) + iVar5;
+  bVar1 = uVar6 <= *(uint *)(iVar3 + 0x18);
+  if (bVar1) {
+    _addTail___bdLinkedList_V__bdReference_VbdChunk______QAAXABV__bdReference_VbdChunk_____Z
+              (iVar3 + 4,param_2);
+    *(uint *)(iVar3 + 0x1c) = uVar6;
+  }
+  __1__bdReference_VbdChunk____QAA_XZ(param_2);
+  __restgprlr_28(bVar1);
+  return;
 }
 
 
@@ -346,25 +638,21 @@ int _getHead___bdLinkedList_V__bdReference_VbdChunk______QAAAAV__bdReference_Vbd
 }
 
 
-// 833E8FC0  addTail  (line unknown)
+// 833E8FC0  ?addTail@?$bdLinkedList@V?$bdReference@VbdChunk@@@@@@QAAXABV?$bdReference@VbdChunk@@@@@Z  (line unknown)
 
-/* public: void __cdecl bdLinkedList<class bdReference<class bdChunk> >::addTail(class
-   bdReference<class bdChunk> const &) */
-
-void __thiscall
-bdLinkedList<bdReference<bdChunk>_>::addTail
-          (bdLinkedList<bdReference<bdChunk>_> *this,bdReference<bdChunk> *param_1)
+void _addTail___bdLinkedList_V__bdReference_VbdChunk______QAAXABV__bdReference_VbdChunk_____Z
+               (undefined4 param_1,undefined4 param_2)
 
 {
-  void *pvVar1;
-  bdLinkedList<bdReference<bdChunk>_> *pbStack00000014;
-  bdReference<bdChunk> *pbStack0000001c;
+  undefined4 uVar1;
+  undefined4 uStack00000014;
+  undefined4 uStack0000001c;
   
-  pbStack00000014 = this;
-  pbStack0000001c = param_1;
-  pvVar1 = getTailPosition(this);
+  uStack00000014 = param_1;
+  uStack0000001c = param_2;
+  uVar1 = _getTailPosition___bdLinkedList_V__bdReference_VbdChunk______QBAPAXXZ(param_1);
   _insertAfter___bdLinkedList_V__bdReference_VbdChunk______QAAXQAXABV__bdReference_VbdChunk_____Z
-            (pbStack00000014,pvVar1,pbStack0000001c);
+            (uStack00000014,uVar1,uStack0000001c);
   return;
 }
 
@@ -408,14 +696,12 @@ int _forward___bdLinkedList_V__bdReference_VbdChunk______QAAAAV__bdReference_Vbd
 }
 
 
-// 833E9078  notNull  (line unknown)
+// 833E9078  ?notNull@?$bdReference@VbdChunk@@@@QBA_NXZ  (line unknown)
 
-/* public: bool __cdecl bdReference<class bdChunk>::notNull(void)const  */
-
-bool __thiscall bdReference<bdChunk>::notNull(bdReference<bdChunk> *this)
+bool _notNull___bdReference_VbdChunk____QBA_NXZ(int *param_1)
 
 {
-  return *(int *)this != 0;
+  return *param_1 != 0;
 }
 
 
@@ -428,14 +714,12 @@ undefined4 __C__bdReference_VbdChunk____QBAPAVbdChunk__XZ(undefined4 *param_1)
 }
 
 
-// 833E90A8  operator->  (line unknown)
+// 833E90A8  ??C?$bdReference@VbdDataChunk@@@@QBAPAVbdDataChunk@@XZ  (line unknown)
 
-/* public: class bdDataChunk * __cdecl bdReference<class bdDataChunk>::operator->(void)const  */
-
-bdDataChunk * __thiscall bdReference<bdDataChunk>::operator->(bdReference<bdDataChunk> *this)
+undefined4 __C__bdReference_VbdDataChunk____QBAPAVbdDataChunk__XZ(undefined4 *param_1)
 
 {
-  return *(bdDataChunk **)this;
+  return *param_1;
 }
 
 
@@ -461,16 +745,12 @@ void _clear___bdLinkedList_V__bdReference_VbdChunk______QAAXXZ(int *param_1)
 }
 
 
-// 833E9160  getTailPosition  (line unknown)
+// 833E9160  ?getTailPosition@?$bdLinkedList@V?$bdReference@VbdChunk@@@@@@QBAPAXXZ  (line unknown)
 
-/* public: void * __cdecl bdLinkedList<class bdReference<class bdChunk>
-   >::getTailPosition(void)const  */
-
-void * __thiscall
-bdLinkedList<bdReference<bdChunk>_>::getTailPosition(bdLinkedList<bdReference<bdChunk>_> *this)
+undefined4 _getTailPosition___bdLinkedList_V__bdReference_VbdChunk______QBAPAXXZ(int param_1)
 
 {
-  return *(void **)(this + 4);
+  return *(undefined4 *)(param_1 + 4);
 }
 
 

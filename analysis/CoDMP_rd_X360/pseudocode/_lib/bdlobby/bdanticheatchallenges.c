@@ -263,11 +263,20 @@ void __1__bdArray_VbdAntiCheatChallenge____QAA_XZ(undefined4 param_1)
 
 // 831DA858  ??A?$bdArray@VbdAntiCheatChallenge@@@@QAAAAVbdAntiCheatChallenge@@I@Z  (line unknown)
 
-void __A__bdArray_VbdAntiCheatChallenge____QAAAAVbdAntiCheatChallenge__I_Z(void)
+void __A__bdArray_VbdAntiCheatChallenge____QAAAAVbdAntiCheatChallenge__I_Z
+               (undefined8 param_1,uint param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  uint *puVar2;
+  undefined8 uVar1;
+  
+  puVar2 = (uint *)__savegprlr_28();
+  uVar1 = _rangeCheck___bdArray_VbdAntiCheatChallenge____QBA_NI_Z(puVar2,param_2);
+  _bdHandleAssert__YAX_NQBD11I1ZZ
+            (uVar1,0xffffffff82139684,0xffffffff82139694,0xffffffff82286cb8,0x68,0xffffffff82139704)
+  ;
+  __restgprlr_28((ulonglong)*puVar2 + (ulonglong)param_2 * 0x28);
+  return;
 }
 
 
@@ -298,15 +307,12 @@ void _clear___bdArray_VbdAntiCheatChallenge____QAAXXZ(undefined4 *param_1)
 }
 
 
-// 831DA948  rangeCheck  (line unknown)
+// 831DA948  ?rangeCheck@?$bdArray@VbdAntiCheatChallenge@@@@QBA_NI@Z  (line unknown)
 
-/* public: bool __cdecl bdArray<class bdAntiCheatChallenge>::rangeCheck(unsigned int)const  */
-
-bool __thiscall
-bdArray<bdAntiCheatChallenge>::rangeCheck(bdArray<bdAntiCheatChallenge> *this,uint param_1)
+byte _rangeCheck___bdArray_VbdAntiCheatChallenge____QBA_NI_Z(int param_1,uint param_2)
 
 {
-  return (bool)(-(param_1 < *(uint *)(this + 8)) & 1);
+  return -(param_2 < *(uint *)(param_1 + 8)) & 1;
 }
 
 

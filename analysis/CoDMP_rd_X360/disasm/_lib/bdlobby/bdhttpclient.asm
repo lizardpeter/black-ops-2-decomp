@@ -104,7 +104,7 @@ LAB_831c0e0c:
   831C0E14  7D8803A6             mtspr LR,r12
   831C0E18  4E800020             blr
 
-; 831C0E20  performOperation  (line unknown)
+; 831C0E20  ?performOperation@bdHTTPClient@@QAAXXZ  (line unknown)
   831C0E20  7D8802A6             mfspr r12,LR
   831C0E24  9181FFF8             stw r12,-0x8(r1)
   831C0E28  FBC1FFE8             std r30,-0x18(r1)
@@ -339,7 +339,7 @@ LAB_831c117c:
   831C118C  EBE1FFF0             ld r31,-0x10(r1)
   831C1190  4E800020             blr
 
-; 831C1198  performOperation  (line unknown)
+; 831C1198  ?performOperation@bdHTTPClient@@IAA_NAAVbdStreamSocket@@@Z  (line unknown)
   831C1198  7D8802A6             mfspr r12,LR
   831C119C  9181FFF8             stw r12,-0x8(r1)
   831C11A0  9421FF90             stwu r1,-0x70(r1)
@@ -1799,7 +1799,7 @@ LAB_831c26b4:
   831C26BC  7D8803A6             mtspr LR,r12
   831C26C0  4E800020             blr
 
-; 831C26C8  recvResponseHeader  (line unknown)
+; 831C26C8  ?recvResponseHeader@bdHTTPClient@@IAA_NAAVbdStreamSocket@@AAI@Z  (line unknown)
   831C26C8  7D8802A6             mfspr r12,LR
   831C26CC  9181FFF8             stw r12,-0x8(r1)
   831C26D0  9421FF80             stwu r1,-0x80(r1)
@@ -2032,7 +2032,7 @@ LAB_831c2a1c:
   831C2A24  7D8803A6             mtspr LR,r12
   831C2A28  4E800020             blr
 
-; 831C2A30  recvResponsePayload  (line unknown)
+; 831C2A30  ?recvResponsePayload@bdHTTPClient@@IAA_NAAVbdStreamSocket@@I@Z  (line unknown)
   831C2A30  7D8802A6             mfspr r12,LR
   831C2A34  9181FFF8             stw r12,-0x8(r1)
   831C2A38  FBE1FFF0             std r31,-0x10(r1)
@@ -2241,7 +2241,7 @@ LAB_831c2d28:
   831C2D34  EBE1FFF0             ld r31,-0x10(r1)
   831C2D38  4E800020             blr
 
-; 831C2D40  readUntilStr  (line unknown)
+; 831C2D40  ?readUntilStr@bdHTTPClient@@IAA?AW4bdSocketStatusCode@@AAVbdStreamSocket@@PBDPADIAAIAAH@Z  (line unknown)
   831C2D40  7D8802A6             mfspr r12,LR
   831C2D44  9181FFF8             stw r12,-0x8(r1)
   831C2D48  9421FF90             stwu r1,-0x70(r1)
@@ -2439,7 +2439,7 @@ LAB_831c2f74:
   831C3000  D00B0648             stfs f0,0x648(r11)
   831C3004  4E800020             blr
 
-; 831C3008  getOperation  (line unknown)
+; 831C3008  ?getOperation@bdHTTPClient@@QBA?AW4BD_HTTP_OPERATION@1@XZ  (line unknown)
   831C3008  90610014             stw r3,0x14(r1)
   831C300C  81610014             lwz r11,0x14(r1)
   831C3010  806B00A0             lwz r3,0xa0(r11)
@@ -2537,7 +2537,7 @@ LAB_831c2f74:
   831C3148  806B065C             lwz r3,0x65c(r11)
   831C314C  4E800020             blr
 
-; 831C3150  getExpectedContentSize  (line unknown)
+; 831C3150  ?getExpectedContentSize@bdHTTPClient@@QBA_KXZ  (line unknown)
   831C3150  90610014             stw r3,0x14(r1)
   831C3154  81610014             lwz r11,0x14(r1)
   831C3158  E86B0638             ld r3,0x638(r11)

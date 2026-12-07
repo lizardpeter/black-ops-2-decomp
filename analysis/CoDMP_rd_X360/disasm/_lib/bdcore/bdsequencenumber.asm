@@ -396,7 +396,7 @@ LAB_833f1004:
   833F1008  54A3063E             rlwinm r3,r5,0x0,0x18,0x1f
   833F100C  4E800020             blr
 
-; 833F1010  operator<=  (line unknown)
+; 833F1010  ??NbdSequenceNumber@@QBA_NABV0@@Z  (line unknown)
   833F1010  90610014             stw r3,0x14(r1)
   833F1014  9081001C             stw r4,0x1c(r1)
   833F1018  81610014             lwz r11,0x14(r1)
@@ -449,7 +449,7 @@ LAB_833f1084:
   833F10B4  54A3063E             rlwinm r3,r5,0x0,0x18,0x1f
   833F10B8  4E800020             blr
 
-; 833F10C0  operator!=  (line unknown)
+; 833F10C0  ??9bdSequenceNumber@@QBA_NABV0@@Z  (line unknown)
   833F10C0  90610014             stw r3,0x14(r1)
   833F10C4  9081001C             stw r4,0x1c(r1)
   833F10C8  81610014             lwz r11,0x14(r1)

@@ -324,15 +324,12 @@ LAB_82836884:
 }
 
 
-// 828368A0  Cbuf_SV_Execute  (line unknown)
+// 828368A0  ?Cbuf_SV_Execute@@YAXXZ  (line unknown)
 // global DAT_8429ff64 8429ff64 HighGlobal void * (4)
 // global DAT_8429ff6c 8429ff6c HighGlobal size_t (4)
 // global com_inServerFrame 84733e14 HighGlobal int (4)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* void __cdecl Cbuf_SV_Execute(void) */
-
-void Cbuf_SV_Execute(void)
+void _Cbuf_SV_Execute__YAXXZ(void)
 
 {
   void *_Dst;
@@ -553,18 +550,31 @@ void _Cbuf_ExecuteBufferUI__YAXW4LocalClientNum_t__W4ControllerIndex_t__PAUitemD
 
 /* WARNING: Removing unreachable block (ram,0x82836ee4) */
 
-void _Cbuf_Execute__YAXW4LocalClientNum_t__W4ControllerIndex_t___Z
-               (undefined4 param_1,undefined4 param_2)
+void _Cbuf_Execute__YAXW4LocalClientNum_t__W4ControllerIndex_t___Z(int param_1,undefined4 param_2)
 
 {
-  undefined4 uStack00000014;
+  undefined8 in_r0;
+  char cVar1;
+  int iStack00000014;
   undefined4 uStack0000001c;
   
-  uStack00000014 = param_1;
+  iStack00000014 = param_1;
   uStack0000001c = param_2;
   PIXBeginNamedEvent_Copy_NoVarArgs(0xffffffffffffffff,0xffffffff820a3348);
-                    /* WARNING: Subroutine does not return */
   _PROFC_BeginEntry__YAXXZ();
+  if ((*(char *)((int)&cmd_insideCBufExecute + iStack00000014) != '\0') &&
+     (cVar1 = Assert_MyHandler(0xffffffff820a3220,0x294,0,0xffffffff820a32f4,0xffffffff82002b2c,
+                               0xffffffff820a3320), cVar1 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  *(undefined1 *)((int)&cmd_insideCBufExecute + iStack00000014) = 1;
+  _Cbuf_ExecuteInternal__YAXW4LocalClientNum_t__W4ControllerIndex_t___Z
+            (iStack00000014,uStack0000001c);
+  *(undefined1 *)((int)&cmd_insideCBufExecute + iStack00000014) = 0;
+  _Cbuf_SV_Execute__YAXXZ();
+  _PROFC_EndEntry__YAXXZ();
+  PIXEndNamedEvent();
+  return;
 }
 
 
@@ -1062,11 +1072,56 @@ void _Cmd_EmitString__YAXPBDPAUCmdArgs___Z(char *param_1,int param_2)
 
 // 82838000  ?Cmd_EvaluateExpression@@YAXPAPBDPAUCmdArgs@@@Z  (line unknown)
 
-void _Cmd_EvaluateExpression__YAXPAPBDPAUCmdArgs___Z(void)
+void _Cmd_EvaluateExpression__YAXPAPBDPAUCmdArgs___Z(undefined8 param_1,int param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined8 in_r0;
+  int *piVar3;
+  char cVar4;
+  undefined8 uVar1;
+  undefined8 uVar2;
+  char *local_c60;
+  undefined1 auStack_c50 [3092];
+  int local_3c;
+  char local_38;
+  int local_34;
+  int local_30;
+  int local_2c;
+  
+  piVar3 = (int *)__savegprlr_29();
+  if ((piVar3 == (int *)0x0) &&
+     (cVar4 = Assert_MyHandler(0xffffffff820a3220,0x3ef,0,0xffffffff820a3460,0xffffffff8200143a),
+     cVar4 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if ((*piVar3 == 0) &&
+     (cVar4 = Assert_MyHandler(0xffffffff820a3220,0x3f0,0,0xffffffff820a3480,0xffffffff8200143a),
+     cVar4 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  uVar1 = _Cmd_ItemDef__YAPAUitemDef_s__XZ();
+  uVar2 = _Cmd_LocalClientNum__YA_AW4LocalClientNum_t__XZ();
+  for (local_c60 = (char *)_GetExpressionResultStringCompile__YAPBDW4LocalClientNum_t__PAUitemDef_s__PAPBDPAXH_Z
+                                     (uVar2,uVar1,piVar3,auStack_c50,0xc00); *local_c60 != '\0';
+      local_c60 = local_c60 + 1) {
+    local_38 = *local_c60;
+    *(char *)(param_2 + 0xc4 + *(int *)(param_2 + 0x28e8)) = local_38;
+    local_3c = *(int *)(param_2 + 0x28e8) + 1;
+    local_30 = local_3c;
+    if (0x1ffd < local_3c) {
+      local_30 = 0x1ffe;
+    }
+    *(int *)(param_2 + 0x28e8) = local_30;
+  }
+  *(undefined1 *)(param_2 + 0xc4 + *(int *)(param_2 + 0x28e8)) = 0;
+  local_34 = *(int *)(param_2 + 0x28e8) + 1;
+  local_2c = local_34;
+  if (0x1ffd < local_34) {
+    local_2c = 0x1ffe;
+  }
+  *(int *)(param_2 + 0x28e8) = local_2c;
+  __restgprlr_29();
+  return;
 }
 
 

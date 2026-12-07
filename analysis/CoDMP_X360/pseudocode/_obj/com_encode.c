@@ -2,11 +2,69 @@
 
 // 82694FE8  ?Com_EncodeYEnc@@YAHPAEHPADH@Z  (line unknown)
 
-void _Com_EncodeYEnc__YAHPAEHPADH_Z(void)
+void _Com_EncodeYEnc__YAHPAEHPADH_Z(undefined8 param_1,int param_2,undefined1 *param_3,int param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_19();
+  undefined8 in_r0;
+  int iVar1;
+  char cVar2;
+  char cVar3;
+  bool bVar4;
+  int iVar5;
+  int iVar6;
+  int iVar7;
+  
+  iVar1 = __savegprlr_19();
+  iVar7 = 0;
+  iVar5 = 0;
+  if (0 < param_2) {
+    iVar6 = 1;
+    do {
+      cVar3 = *(char *)(iVar5 + iVar1) + '*';
+      if ((((((cVar3 == '\0') || (cVar3 == '=')) || (cVar3 == '\n')) ||
+           ((cVar3 == '\r' || (cVar3 == '\x7f')))) ||
+          (((cVar3 == '\\' || ((cVar3 == '%' || (cVar3 == -0x6e)))) || (cVar3 == '\"')))) ||
+         (bVar4 = false, cVar3 == ';')) {
+        bVar4 = true;
+      }
+      if (bVar4) {
+        cVar3 = *(char *)(iVar5 + iVar1) + 'j';
+        if (iVar6 == param_4) goto LAB_826951bc;
+        param_3[iVar7] = 0x3d;
+        iVar6 = iVar6 + 1;
+        iVar7 = iVar7 + 1;
+      }
+      if (iVar6 == param_4) {
+LAB_826951bc:
+        *param_3 = 0;
+        __restgprlr_19(0);
+        return;
+      }
+      if (((((cVar3 == '\0') || (cVar3 == '=')) || (cVar3 == '\n')) ||
+          (((cVar3 == '\r' || (cVar3 == '\x7f')) ||
+           ((cVar3 == '\\' || ((cVar3 == '%' || (cVar3 == -0x6e)))))))) ||
+         ((cVar3 == '\"' || (bVar4 = false, cVar3 == ';')))) {
+        bVar4 = true;
+      }
+      if ((bVar4) &&
+         (cVar2 = Assert_MyHandler(0xffffffff820cca54,0x31,0,0xffffffff820cca3c,0xffffffff8225c6da),
+         cVar2 == '\0')) {
+        trapWord(0x1f,in_r0,0x16);
+      }
+      iVar5 = iVar5 + 1;
+      param_3[iVar7] = cVar3;
+      iVar7 = iVar7 + 1;
+      iVar6 = iVar6 + 1;
+    } while (iVar5 < param_2);
+  }
+  if ((param_4 <= iVar7) &&
+     (cVar3 = Assert_MyHandler(0xffffffff820cca54,0x36,0,0xffffffff820cca2c,0xffffffff8225c6da),
+     cVar3 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  param_3[iVar7] = 0;
+  __restgprlr_19(iVar7);
+  return;
 }
 
 

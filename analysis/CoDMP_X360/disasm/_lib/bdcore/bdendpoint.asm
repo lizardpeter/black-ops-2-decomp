@@ -3,3 +3,38 @@
 ; 82D2DA60  ??8bdEndpoint@@QBA_NABV0@@Z  (line unknown)
   82D2DA60  7D8802A6             mfspr r12,LR
   82D2DA64  4BFD2FD5             bl 0x82d00a38
+  82D2DA68  9421FF80             stwu r1,-0x80(r1)
+  82D2DA6C  83E30000             lwz r31,0x0(r3)
+  82D2DA70  7C7E1B78             or r30,r3,r3
+  82D2DA74  7C9D2378             or r29,r4,r4
+  82D2DA78  39600000             li r11,0x0
+  82D2DA7C  2B1F0000             cmplwi cr6,r31,0x0
+  82D2DA80  419A0048             beq cr6,0x82d2dac8
+  82D2DA84  80640000             lwz r3,0x0(r4)
+  82D2DA88  2B030000             cmplwi cr6,r3,0x0
+  82D2DA8C  419A004C             beq cr6,0x82d2dad8
+  82D2DA90  4BEE3431             bl 0x82c10ec0
+  82D2DA94  7C7C1B78             or r28,r3,r3
+  82D2DA98  7FE3FB78             or r3,r31,r31
+  82D2DA9C  4BEE3425             bl 0x82c10ec0
+  82D2DAA0  7F03E040             cmplw cr6,r3,r28
+  82D2DAA4  409A0018             bne cr6,0x82d2dabc
+  82D2DAA8  E97E0004             ld r11,0x4(r30)
+  82D2DAAC  E95D0004             ld r10,0x4(r29)
+  82D2DAB0  7F2B5040             cmpld cr6,r11,r10
+  82D2DAB4  39600001             li r11,0x1
+  82D2DAB8  419A0008             beq cr6,0x82d2dac0
+LAB_82d2dabc:
+  82D2DABC  39600000             li r11,0x0
+LAB_82d2dac0:
+  82D2DAC0  556B063E             rlwinm r11,r11,0x0,0x18,0x1f
+  82D2DAC4  48000014             b 0x82d2dad8
+LAB_82d2dac8:
+  82D2DAC8  815D0000             lwz r10,0x0(r29)
+  82D2DACC  2B0A0000             cmplwi cr6,r10,0x0
+  82D2DAD0  409A0008             bne cr6,0x82d2dad8
+  82D2DAD4  39600001             li r11,0x1
+LAB_82d2dad8:
+  82D2DAD8  7D635B78             or r3,r11,r11
+  82D2DADC  38210080             addi r1,r1,0x80
+  82D2DAE0  4BFD2FA8             b 0x82d00a88

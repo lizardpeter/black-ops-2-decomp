@@ -20,12 +20,45 @@ uint _Cmd_LocalControllerIndex__YA_AW4ControllerIndex_t__XZ(void)
 
 
 // 823B5398  ?CL_Live_StartParty@@YAXXZ  (line unknown)
+// global ui_mapname 84177894 HighGlobal dvar_t * (4)
+// global ui_gametype 84177990 HighGlobal dvar_t * (4)
+// global DAT_84a58dc0 84a58dc0 HighGlobal int (4)
 
 void _CL_Live_StartParty__YAXXZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  undefined8 in_r0;
+  undefined8 uVar1;
+  char cVar4;
+  int iVar3;
+  undefined8 uVar2;
+  
   __savegprlr_29();
+  _Dvar_GetString__YAPBDPBUdvar_t___Z(ui_mapname);
+  _Party_SetDisplayMapName__YAXPBD_Z();
+  _Dvar_GetString__YAPBDPBUdvar_t___Z(ui_gametype);
+  _Party_SetDisplayGameType__YAXPBD_Z();
+  uVar1 = _Cmd_LocalControllerIndex__YA_AW4ControllerIndex_t__XZ();
+  _Party_StopParty__YAXPAUPartyData_s___N_Z(0xffffffff83140690,0);
+  _Party_Sleep__YAXPAUPartyData_s__W4ControllerIndex_t___Z(0xffffffff83140690,uVar1);
+  _Session_WaitOnSessionTasks__YAXPAUSessionData___Z(0xffffffff84a55c00);
+  _Voice_ClearRemoteTalkers__YAXPAUSessionData___Z(0xffffffff84a55c00);
+  _Session_DeleteSession__YAXPAUSessionData___Z(0xffffffff84a58db0);
+  _Live_CleanUpQoSProbes__YAXW4ControllerIndex_t___Z(uVar1);
+  _Session_CleanUpSearches__YAXW4ControllerIndex_t___Z(uVar1);
+  _Party_Awake__YAXPAUPartyData_s__W4ControllerIndex_t___Z(0xffffffff83140690,uVar1);
+  _Com_Printf__YAXHPBDZZ(0x19,0xffffffff8202e304);
+  if ((DAT_84a58dc0 != 0) &&
+     (cVar4 = Assert_MyHandler(0xffffffff8202e2b0,0x29,0,0xffffffff8202e2dc,0xffffffff8225c6da),
+     cVar4 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  iVar3 = Playlist_GetCurrentId();
+  uVar2 = _Live_CurrentDesiredLobbyMapPackFlags__YAHH_Z(iVar3);
+  _Party_SetMapPackFlags__YAXPAUPartyData_s__H_Z(0xffffffff83140690,uVar2);
+  _CL_StartSessionSearch__YAXW4ControllerIndex_t___Z(uVar1);
+  __restgprlr_29();
+  return;
 }
 
 

@@ -23,13 +23,152 @@ undefined8 sha1_init(undefined8 *param_1)
 }
 
 
-// 822A76B0  sha1_done  (line unknown)
+// 822A7568  sha1_process  (line unknown)
 
-void sha1_done(void)
+void sha1_process(undefined8 param_1,ulonglong param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  uint uVar1;
+  longlong *plVar3;
+  FILE *pFVar4;
+  undefined8 uVar2;
+  int iVar5;
+  ulonglong uVar6;
+  
+  plVar3 = (longlong *)__savegprlr_27();
+  if (plVar3 == (longlong *)0x0) {
+    pFVar4 = __iob_func();
+    fprintf(pFVar4 + 2,"LTC_ARGCHK \'%s\' failure on line %d of file %s\n",0xffffffff8225ad44,0xb9,
+            0xffffffff8225b52c);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    pFVar4 = __iob_func();
+    fprintf(pFVar4 + 2,"LTC_ARGCHK \'%s\' failure on line %d of file %s\n",0xffffffff8225ad50,0xb9,
+            0xffffffff8225b52c);
+  }
+  if (0x40 < *(uint *)((int)plVar3 + 0x1c)) {
+    __restgprlr_27(0x10);
+    return;
+  }
+joined_r0x822a75fc:
+  if ((param_3 & 0xffffffff) == 0) {
+    uVar2 = 0;
+  }
+  else {
+    uVar1 = *(uint *)((int)plVar3 + 0x1c);
+    if (((ulonglong)uVar1 != 0) || ((param_3 & 0xffffffff) < 0x40)) goto LAB_822a7638;
+    uVar2 = _sha1_compress__YAHPATHash_state__PAE_Z(plVar3,param_2);
+    if ((int)uVar2 == 0) {
+      param_2 = param_2 + 0x40;
+      param_3 = param_3 - 0x40;
+      goto LAB_822a7690;
+    }
+  }
+  goto LAB_822a76a8;
+LAB_822a7638:
+  uVar6 = 0x40 - (ulonglong)uVar1;
+  if ((param_3 & 0xffffffff) < (uVar6 & 0xffffffff)) {
+    uVar6 = param_3;
+  }
+  memcpy((void *)((int)plVar3 + uVar1 + 0x20),(void *)param_2,(size_t)uVar6);
+  param_2 = uVar6 + param_2;
+  iVar5 = (size_t)uVar6 + *(int *)((int)plVar3 + 0x1c);
+  param_3 = param_3 - uVar6;
+  *(int *)((int)plVar3 + 0x1c) = iVar5;
+  if (iVar5 == 0x40) {
+    uVar2 = _sha1_compress__YAHPATHash_state__PAE_Z(plVar3,plVar3 + 4);
+    if ((int)uVar2 != 0) {
+LAB_822a76a8:
+      __restgprlr_27(uVar2);
+      return;
+    }
+    *(undefined4 *)((int)plVar3 + 0x1c) = 0;
+LAB_822a7690:
+    *plVar3 = *plVar3 + 0x200;
+  }
+  goto joined_r0x822a75fc;
+}
+
+
+// 822A76B0  sha1_done  (line unknown)
+
+void sha1_done(undefined8 param_1,ulonglong param_2)
+
+{
+  int iVar1;
+  longlong *plVar2;
+  FILE *pFVar3;
+  undefined1 *puVar4;
+  uint uVar5;
+  
+  plVar2 = (longlong *)__savegprlr_28();
+  if (plVar2 == (longlong *)0x0) {
+    pFVar3 = __iob_func();
+    fprintf(pFVar3 + 2,"LTC_ARGCHK \'%s\' failure on line %d of file %s\n",0xffffffff8225ad44,0xc5,
+            0xffffffff8225b52c);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    pFVar3 = __iob_func();
+    fprintf(pFVar3 + 2,"LTC_ARGCHK \'%s\' failure on line %d of file %s\n",0xffffffff8225ad5c,0xc6,
+            0xffffffff8225b52c);
+  }
+  uVar5 = *(uint *)((int)plVar2 + 0x1c);
+  if (0x3f < uVar5) {
+    __restgprlr_28(0x10);
+    return;
+  }
+  *plVar2 = ((ulonglong)uVar5 & 0x1fffffff) * 8 + *plVar2;
+  ((undefined1 *)(uVar5 + (int)plVar2))[0x20] = 0x80;
+  uVar5 = *(int *)((int)plVar2 + 0x1c) + 1;
+  *(uint *)((int)plVar2 + 0x1c) = uVar5;
+  if (0x38 < uVar5) {
+    while (uVar5 < 0x40) {
+      ((undefined1 *)((int)plVar2 + *(int *)((int)plVar2 + 0x1c)))[0x20] = 0;
+      iVar1 = *(int *)((int)plVar2 + 0x1c);
+      *(int *)((int)plVar2 + 0x1c) = iVar1 + 1;
+      uVar5 = iVar1 + 1;
+    }
+    _sha1_compress__YAHPATHash_state__PAE_Z(plVar2,plVar2 + 4);
+    *(undefined4 *)((int)plVar2 + 0x1c) = 0;
+  }
+  uVar5 = *(uint *)((int)plVar2 + 0x1c);
+  while (uVar5 < 0x38) {
+    ((undefined1 *)((int)plVar2 + *(int *)((int)plVar2 + 0x1c)))[0x20] = 0;
+    uVar5 = *(int *)((int)plVar2 + 0x1c) + 1;
+    *(uint *)((int)plVar2 + 0x1c) = uVar5;
+  }
+  *(undefined1 *)(plVar2 + 0xb) = *(undefined1 *)plVar2;
+  *(undefined1 *)((int)plVar2 + 0x59) = *(undefined1 *)((int)plVar2 + 1);
+  *(undefined1 *)((int)plVar2 + 0x5a) = *(undefined1 *)((int)plVar2 + 2);
+  *(undefined1 *)((int)plVar2 + 0x5b) = *(undefined1 *)((int)plVar2 + 3);
+  *(undefined1 *)((int)plVar2 + 0x5c) = *(undefined1 *)((int)plVar2 + 4);
+  *(undefined1 *)((int)plVar2 + 0x5d) = *(undefined1 *)((int)plVar2 + 5);
+  *(undefined1 *)((int)plVar2 + 0x5e) = *(undefined1 *)((int)plVar2 + 6);
+  *(char *)((int)plVar2 + 0x5f) = (char)*plVar2;
+  _sha1_compress__YAHPATHash_state__PAE_Z(plVar2,plVar2 + 4);
+  puVar4 = (undefined1 *)param_2;
+  *puVar4 = *(undefined1 *)(plVar2 + 1);
+  puVar4[1] = *(undefined1 *)((int)plVar2 + 9);
+  puVar4[2] = *(undefined1 *)((int)plVar2 + 10);
+  puVar4[3] = (char)*(undefined4 *)(plVar2 + 1);
+  puVar4[4] = *(undefined1 *)((int)plVar2 + 0xc);
+  puVar4[5] = *(undefined1 *)((int)plVar2 + 0xd);
+  puVar4[6] = *(undefined1 *)((int)plVar2 + 0xe);
+  puVar4[7] = (char)*(undefined4 *)((int)plVar2 + 0xc);
+  puVar4[8] = *(undefined1 *)(plVar2 + 2);
+  puVar4[9] = *(undefined1 *)((int)plVar2 + 0x11);
+  puVar4[10] = *(undefined1 *)((int)plVar2 + 0x12);
+  puVar4[0xb] = (char)*(undefined4 *)(plVar2 + 2);
+  puVar4[0xc] = *(undefined1 *)((int)plVar2 + 0x14);
+  puVar4[0xd] = *(undefined1 *)((int)plVar2 + 0x15);
+  puVar4[0xe] = *(undefined1 *)((int)plVar2 + 0x16);
+  puVar4[0xf] = (char)*(undefined4 *)((int)plVar2 + 0x14);
+  puVar4[0x10] = *(undefined1 *)(plVar2 + 3);
+  puVar4[0x11] = *(undefined1 *)((int)plVar2 + 0x19);
+  puVar4[0x12] = *(undefined1 *)((int)plVar2 + 0x1a);
+  puVar4[0x13] = (char)*(undefined4 *)(plVar2 + 3);
+  __restgprlr_28(0);
+  return;
 }
 
 
@@ -38,7 +177,60 @@ void sha1_done(void)
 void sha1_test(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  char cVar1;
+  byte bVar2;
+  byte bVar3;
+  char *pcVar4;
+  undefined **ppuVar5;
+  char *pcVar6;
+  byte *pbVar7;
+  undefined **ppuVar8;
+  byte local_e0 [20];
+  byte abStack_cc [12];
+  undefined8 local_c0;
+  undefined4 local_b8;
+  undefined4 local_b4;
+  undefined4 local_b0;
+  undefined4 local_ac;
+  undefined4 local_a8;
+  undefined4 local_a4;
+  
   __savegprlr_24();
+  ppuVar8 = &PTR_s_abc_8225b560;
+  do {
+    pcVar4 = *ppuVar8;
+    local_b8 = 0x67452301;
+    local_b4 = 0xefcdab89;
+    local_b0 = 0x98badcfe;
+    local_ac = 0x10325476;
+    local_a8 = 0xc3d2e1f0;
+    local_a4 = 0;
+    local_c0 = 0;
+    pcVar6 = pcVar4;
+    do {
+      cVar1 = *pcVar6;
+      pcVar6 = pcVar6 + 1;
+    } while (cVar1 != '\0');
+    sha1_process(&local_c0,pcVar4,pcVar6 + (-1 - (int)pcVar4));
+    sha1_done(&local_c0,local_e0);
+    pbVar7 = local_e0;
+    ppuVar5 = ppuVar8 + 1;
+    do {
+      bVar2 = *pbVar7;
+      bVar3 = *(byte *)ppuVar5;
+      if ((ulonglong)bVar2 - (ulonglong)bVar3 != 0) break;
+      pbVar7 = pbVar7 + 1;
+      ppuVar5 = (undefined **)((int)ppuVar5 + 1);
+    } while (pbVar7 != abStack_cc);
+    if ((int)((ulonglong)bVar2 - (ulonglong)bVar3) != 0) {
+      __restgprlr_24(5);
+      return;
+    }
+    ppuVar8 = ppuVar8 + 6;
+    if (-0x7dda4a71 < (int)ppuVar8) {
+      __restgprlr_24(0);
+      return;
+    }
+  } while( true );
 }
 

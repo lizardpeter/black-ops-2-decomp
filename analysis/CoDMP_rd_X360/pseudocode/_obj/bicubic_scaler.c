@@ -34,12 +34,16 @@ longlong gcd(longlong param_1,longlong param_2)
 
 
 // 82D9B9B0  bicubic_coefficient_init  (line unknown)
+// global DAT_834d7018 834d7018 HighGlobal undefined4 (4)
 
-void bicubic_coefficient_init(void)
+void * bicubic_coefficient_init(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  memset(&g_b_scaler,0,0x40);
+  void *pvVar1;
+  
+  pvVar1 = memset(&g_b_scaler,0,0x40);
+  DAT_834d7018 = 0;
+  return pvVar1;
 }
 
 
@@ -52,7 +56,7 @@ void bicubic_coefficient_init(void)
 // global DAT_85afd410 85afd410 HighGlobal undefined4 (4)
 // global DAT_85afd414 85afd414 HighGlobal undefined4 (4)
 
-void bicubic_coefficient_destroy(void)
+void * bicubic_coefficient_destroy(void *param_1)
 
 {
   if (DAT_834d7018 == 0) {
@@ -62,10 +66,9 @@ void bicubic_coefficient_destroy(void)
     WebM_free(DAT_85afd40c);
     WebM_free(DAT_85afd410);
     WebM_free(DAT_85afd414);
-                    /* WARNING: Subroutine does not return */
-    memset(&g_b_scaler,0,0x40);
+    param_1 = memset(&g_b_scaler,0,0x40);
   }
-  return;
+  return param_1;
 }
 
 
@@ -406,12 +409,106 @@ undefined2 c3_fixed(int param_1)
 
 
 // 82D9C140  bicubic_scale  (line unknown)
+// global DAT_85afd410 85afd410 HighGlobal int (4)
+// global DAT_85afd40c 85afd40c HighGlobal int (4)
+// global DAT_85afd400 85afd400 HighGlobal short * (4)
+// global DAT_85afd404 85afd404 HighGlobal short * (4)
+// global DAT_85afd418 85afd418 HighGlobal byte * (4)
+// global DAT_85afd3f8 85afd3f8 HighGlobal uint (4)
+// global DAT_85afd3f4 85afd3f4 HighGlobal uint (4)
 
-void bicubic_scale(void)
+void bicubic_scale(undefined8 param_1,int param_2,int param_3,undefined8 param_4,ulonglong param_5,
+                  uint param_6,int param_7,longlong param_8)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_14();
+  short sVar1;
+  short *psVar2;
+  short *psVar3;
+  int iVar4;
+  int iVar5;
+  byte *pbVar6;
+  longlong lVar7;
+  undefined4 uVar8;
+  int iVar9;
+  byte *pbVar11;
+  ulonglong uVar10;
+  ulonglong uVar12;
+  int iVar13;
+  short *psVar14;
+  ulonglong uVar15;
+  short *psVar16;
+  byte bVar17;
+  byte *pbVar18;
+  longlong lVar19;
+  uint local_b0;
+  
+  iVar9 = (int)param_4;
+  uVar8 = (undefined4)((ulonglong)param_4 >> 0x20);
+  lVar7 = __savegprlr_14();
+  iVar5 = DAT_85afd410;
+  iVar4 = DAT_85afd40c;
+  psVar3 = DAT_85afd400;
+  uVar15 = 0;
+  local_b0 = (uint)param_5;
+  psVar14 = DAT_85afd404;
+  if (0 < (int)local_b0) {
+    do {
+      pbVar6 = DAT_85afd418;
+      pbVar11 = (byte *)(*psVar14 * param_3 + param_7);
+      pbVar18 = pbVar11;
+      if ((((int)uVar15 != 0) && ((int)*psVar14 < param_2 + -2)) &&
+         (iVar13 = 0, pbVar18 = pbVar6, 0 < (int)lVar7)) {
+        psVar16 = (short *)((int)uVar15 * 8 + iVar5);
+        lVar19 = lVar7;
+        do {
+          pbVar6[iVar13] =
+               (byte)((int)((uint)pbVar11[iVar13 + param_3] * (int)psVar16[1] +
+                            (uint)pbVar11[iVar13 - param_3] * (int)psVar16[3] +
+                            (uint)pbVar11[iVar13 + param_3 * 2] * (int)*psVar16 +
+                           (uint)pbVar11[iVar13] * (int)psVar16[2]) >> 0xc);
+          iVar13 = iVar13 + 1;
+          lVar19 = lVar19 + -1;
+        } while (lVar19 != 0);
+      }
+      uVar15 = uVar15 + 1;
+      uVar12 = 0;
+      iVar13 = 0;
+      uVar15 = (ulonglong)(DAT_85afd3f8 >> 0x1f) -
+               (((uVar15 & 0xffffffff) >> 0x1f) + (ulonglong)(uVar15 < DAT_85afd3f8)) & uVar15;
+      if (0 < iVar9) {
+        lVar19 = CONCAT44(uVar8,iVar9);
+        psVar16 = psVar3;
+        do {
+          sVar1 = *psVar16;
+          uVar10 = uVar12 + 1;
+          psVar2 = (short *)((int)uVar12 * 8 + iVar4);
+          uVar12 = (ulonglong)(DAT_85afd3f4 >> 0x1f) -
+                   (((uVar10 & 0xffffffff) >> 0x1f) + (ulonglong)(uVar10 < DAT_85afd3f4)) & uVar10;
+          bVar17 = (byte)((int)((uint)pbVar18[sVar1 + 1] * (int)psVar2[2] +
+                                (uint)pbVar18[sVar1 + 2] * (int)psVar2[3] +
+                                (uint)pbVar18[sVar1 + -1] * (int)*psVar2 +
+                               (int)psVar2[1] * (uint)pbVar18[sVar1]) >> 0xc);
+          if ((int)lVar7 <= sVar1 + 2) {
+            bVar17 = pbVar18[sVar1];
+          }
+          if (sVar1 == 0) {
+            bVar17 = *pbVar18;
+          }
+          psVar16 = psVar16 + 1;
+          *(byte *)(iVar13 + (int)param_8) = bVar17;
+          iVar13 = iVar13 + 1;
+          lVar19 = lVar19 + -1;
+        } while (lVar19 != 0);
+        param_5 = (ulonglong)local_b0;
+      }
+      param_5 = param_5 - 1;
+      local_b0 = (uint)param_5;
+      param_8 = param_8 + (ulonglong)param_6;
+      psVar14 = psVar14 + 1;
+    } while (param_5 != 0);
+  }
+  __restgprlr_14(0);
+  return;
 }
 
 
@@ -430,10 +527,30 @@ void bicubic_scale_frame_reset(void)
 
 // 82D9C390  bicubic_scale_frame  (line unknown)
 
-void bicubic_scale_frame(void)
+void bicubic_scale_frame(undefined8 param_1,int *param_2,ulonglong param_3,ulonglong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  undefined4 *puVar1;
+  int iVar2;
+  int iVar3;
+  longlong lVar4;
+  longlong lVar5;
+  
+  puVar1 = (undefined4 *)__savegprlr_28();
+  iVar2 = (int)param_3;
+  iVar3 = (int)param_4;
+  param_2[1] = iVar3;
+  *param_2 = iVar2;
+  lVar5 = (longlong)(iVar2 >> 1) + (ulonglong)(iVar2 < 0 && (param_3 & 1) != 0);
+  param_2[2] = iVar2;
+  param_2[3] = (int)lVar5;
+  lVar4 = (longlong)(iVar3 >> 1) + (ulonglong)(iVar3 < 0 && (param_4 & 1) != 0);
+  param_2[5] = (int)lVar5;
+  param_2[4] = (int)lVar4;
+  bicubic_scale(*puVar1,puVar1[1],puVar1[2],param_3,param_4,param_3,puVar1[6],param_2[6]);
+  bicubic_scale(puVar1[3],puVar1[4],puVar1[5],lVar5,lVar4,param_2[5],puVar1[7],param_2[7]);
+  bicubic_scale(puVar1[3],puVar1[4],puVar1[5],lVar5,lVar4,param_2[5],puVar1[8],param_2[8]);
+  __restgprlr_28();
+  return;
 }
 

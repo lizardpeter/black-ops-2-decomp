@@ -11,20 +11,37 @@ void _OnBufferEnd_sd_xa2_callback__UAAXPAX_Z(void)
 }
 
 
-// 82C1D148  SD_XmpInit  (line unknown)
+// 82C1D148  ?SD_XmpInit@@YAXXZ  (line unknown)
+// global DAT_85062c08 register:0000001c HighGlobal int (4)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* void __cdecl SD_XmpInit(void) */
-
-void SD_XmpInit(void)
+void _SD_XmpInit__YAXXZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  undefined8 in_r0;
+  int iVar1;
+  char cVar2;
+  
   __savegprlr_29();
+  iVar1 = XMPTitleHasPlaybackControl(0xffffffff85062c04);
+  if (iVar1 < 0) {
+    cVar2 = Assert_MyHandler(0xffffffff821336f0,0x39,0,0xffffffff821336d8,0xffffffff8200143a);
+    if (cVar2 == '\0') {
+      trapWord(0x1f,in_r0,0x16);
+    }
+  }
+  DAT_85062c08 = XNotifyCreateListener(0x20);
+  if (DAT_85062c08 == -1) {
+    cVar2 = Assert_MyHandler(0xffffffff821336f0,0x3c,0,0xffffffff821336b0,0xffffffff8200143a);
+    if (cVar2 == '\0') {
+      trapWord(0x1f,in_r0,0x16);
+    }
+  }
+  __restgprlr_29();
+  return;
 }
 
 
-// 82C1D200  SD_XmpNotifyPump  (line unknown)
+// 82C1D200  ?SD_XmpNotifyPump@@YAXXZ  (line unknown)
 // global DAT_85062c08 85062c08 HighGlobal undefined4 (4)
 // global DAT_85062c04 unique:1000008e HighGlobal uint (4)
 // global DAT_84eb1630 unique:10000194 HighGlobal int (4)
@@ -32,10 +49,7 @@ void SD_XmpInit(void)
 // global DAT_85062c00 unique:10000198 HighGlobal char (1)
 // global DAT_84eb162c 84eb162c HighGlobal int (4)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* void __cdecl SD_XmpNotifyPump(void) */
-
-void SD_XmpNotifyPump(void)
+void _SD_XmpNotifyPump__YAXXZ(void)
 
 {
   int iVar1;
@@ -69,33 +83,143 @@ void SD_XmpNotifyPump(void)
 
 
 // 82C1D330  ?SD_OutputInit@@YAX_N@Z  (line unknown)
+// global DAT_85059b78 85059b78 HighGlobal int * (4)
+// global DAT_85059b7c 85059b7c HighGlobal undefined4 (4)
+// global DAT_85059b80 85059b80 HighGlobal undefined4 (4)
+// global DAT_84f78b8c 84f78b8c HighGlobal undefined4 (4)
+// global DAT_85059b8c 85059b8c HighGlobal undefined4 (4)
+// global DAT_85059b88 85059b88 HighGlobal int (4)
 
 void _SD_OutputInit__YAX_N_Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  undefined8 in_r0;
+  char cVar2;
+  int iVar1;
+  undefined2 local_60;
+  undefined2 local_5e;
+  undefined4 local_5c;
+  undefined4 local_58;
+  undefined2 local_54;
+  undefined2 local_52;
+  undefined2 local_50;
+  
+  cVar2 = __savegprlr_27();
+  DAT_85059b78 = (int *)0x0;
+  DAT_85059b7c = 0;
+  DAT_85059b80 = 0;
+  XMemSet(0xffffffff85059c00,0,0x9000);
+  if (cVar2 == '\0') {
+    _Sys_CreateEvent__YAXHHPAPAX_Z(0,0,0xffffffff85059b88);
+  }
+  DAT_84f78b8c = 0;
+  DAT_85059b8c = 0;
+  if (DAT_85059b88 == 0) {
+    cVar2 = Assert_MyHandler(0xffffffff821336f0,0x7a,0,0xffffffff82133718,0xffffffff8200143a);
+    if (cVar2 == '\0') {
+      trapWord(0x1f,in_r0,0x16);
+    }
+  }
+  iVar1 = XAudio2Create(0xffffffff85059b78,0,0x18);
+  if ((iVar1 < 0) &&
+     (cVar2 = Assert_MyHandler(0xffffffff821336f0,0x94,0,0xffffffff821336d8,0xffffffff8200143a),
+     cVar2 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  iVar1 = (**(code **)(*DAT_85059b78 + 0x28))(DAT_85059b78,0xffffffff85059b7c,6,48000,0,0,0);
+  if ((iVar1 < 0) &&
+     (cVar2 = Assert_MyHandler(0xffffffff821336f0,0xa3,0,0xffffffff821336d8,0xffffffff8200143a),
+     cVar2 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  local_5c = 48000;
+  local_60 = 3;
+  local_58 = 0x119400;
+  local_5e = 6;
+  local_54 = 0x18;
+  local_52 = 0x20;
+  local_50 = 0;
+  iVar1 = (**(code **)(*DAT_85059b78 + 0x20))
+                    (0x3ff0000000000000,DAT_85059b78,0xffffffff85059b80,&local_60,6,
+                     *(code **)(*DAT_85059b78 + 0x20),0xffffffff85059b84,0,0);
+  if ((iVar1 < 0) &&
+     (cVar2 = Assert_MyHandler(0xffffffff821336f0,0xb7,0,0xffffffff821336d8,0xffffffff8200143a),
+     cVar2 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  _SD_XmpInit__YAXXZ();
+  __restgprlr_27();
+  return;
 }
 
 
 // 82C1D588  ?SD_OutputSubmitBuffer@@YAXPBM@Z  (line unknown)
+// global DAT_85059b80 85059b80 HighGlobal int * (4)
+// global DAT_85059b8c 85059b8c HighGlobal uint (4)
+// global DAT_85059b5c register:0000005c HighGlobal int (4)
 
 void _SD_OutputSubmitBuffer__YAXPBM_Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  undefined8 in_r0;
+  undefined4 uVar1;
+  char cVar3;
+  int iVar2;
+  undefined4 local_50;
+  undefined4 local_4c;
+  undefined4 local_48;
+  undefined4 local_44;
+  undefined4 local_40;
+  undefined4 local_3c;
+  undefined4 local_38;
+  undefined4 local_34;
+  undefined4 local_30;
+  
+  uVar1 = __savegprlr_28();
+  PIXBeginNamedEvent_Copy_NoVarArgs(0xaaaaff,0xffffffff82133750);
+  _SD_XmpNotifyPump__YAXXZ();
+  if ((DAT_85059b80 == (int *)0x0) &&
+     (cVar3 = Assert_MyHandler(0xffffffff821336f0,0xe5,0,0xffffffff82133738,0xffffffff8200143a),
+     cVar3 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  local_50 = 0;
+  local_4c = 0x1800;
+  local_44 = 0;
+  local_40 = 0;
+  local_3c = 0;
+  local_38 = 0;
+  local_34 = 0;
+  local_30 = 0;
+  local_48 = uVar1;
+  iVar2 = (**(code **)(*DAT_85059b80 + 0x54))(DAT_85059b80,&local_50,0);
+  if ((iVar2 < 0) &&
+     (cVar3 = Assert_MyHandler(0xffffffff821336f0,0xf3,0,0xffffffff821336d8,0xffffffff8200143a),
+     cVar3 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  iVar2 = (**(code **)(*DAT_85059b80 + 0x4c))(DAT_85059b80,0,0);
+  if ((iVar2 < 0) &&
+     (cVar3 = Assert_MyHandler(0xffffffff821336f0,0xf6,0,0xffffffff821336d8,0xffffffff8200143a),
+     cVar3 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  _Sys_InterlockedIncrement__YAHPCJ_Z(0xffffffff85059b8c);
+  if (DAT_85059b8c < 2) {
+    DAT_85059b5c = DAT_85059b5c + 1;
+  }
+  PIXEndNamedEvent();
+  __restgprlr_28();
+  return;
 }
 
 
-// 82C1D730  SD_OutputShutdown  (line unknown)
+// 82C1D730  ?SD_OutputShutdown@@YAX_N@Z  (line unknown)
 // global DAT_85059b80 85059b80 HighGlobal int * (4)
 // global DAT_85059b7c 85059b7c HighGlobal int * (4)
 // global DAT_85059b78 85059b78 HighGlobal int * (4)
 
-/* void __cdecl SD_OutputShutdown(bool) */
-
-void SD_OutputShutdown(bool param_1)
+void _SD_OutputShutdown__YAX_N_Z(void)
 
 {
   if (DAT_85059b80 != (int *)0x0) {
@@ -114,12 +238,9 @@ void SD_OutputShutdown(bool param_1)
 }
 
 
-// 82C1D7F8  SD_OutputWaitForBuffer  (line unknown)
+// 82C1D7F8  ?SD_OutputWaitForBuffer@@YAXXZ  (line unknown)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* void __cdecl SD_OutputWaitForBuffer(void) */
-
-void SD_OutputWaitForBuffer(void)
+void _SD_OutputWaitForBuffer__YAXXZ(void)
 
 {
   _Sys_WaitForSingleObject__YAXPAPAX_Z(0xffffffff85059b88);
@@ -127,12 +248,9 @@ void SD_OutputWaitForBuffer(void)
 }
 
 
-// 82C1D810  SD_OutputForceWakeup  (line unknown)
+// 82C1D810  ?SD_OutputForceWakeup@@YAXXZ  (line unknown)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* void __cdecl SD_OutputForceWakeup(void) */
-
-void SD_OutputForceWakeup(void)
+void _SD_OutputForceWakeup__YAXXZ(void)
 
 {
   _Sys_SetEvent__YAXPAPAX_Z(0xffffffff85059b88);
@@ -140,32 +258,26 @@ void SD_OutputForceWakeup(void)
 }
 
 
-// 82C1D828  SD_OutputReadyForData  (line unknown)
+// 82C1D828  ?SD_OutputReadyForData@@YA_NXZ  (line unknown)
 // global DAT_85059b8c 85059b8c HighGlobal uint (4)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* bool __cdecl SD_OutputReadyForData(void) */
-
-bool SD_OutputReadyForData(void)
+byte _SD_OutputReadyForData__YA_NXZ(void)
 
 {
-  return (bool)(-(DAT_85059b8c < 6) & 1);
+  return -(DAT_85059b8c < 6) & 1;
 }
 
 
-// 82C1D850  SD_OutputGetBuffer  (line unknown)
+// 82C1D850  ?SD_OutputGetBuffer@@YAPAMXZ  (line unknown)
 // global DAT_84f78b8c 84f78b8c HighGlobal uint (4)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* float * __cdecl SD_OutputGetBuffer(void) */
-
-float * SD_OutputGetBuffer(void)
+longlong _SD_OutputGetBuffer__YAPAMXZ(void)
 
 {
   ulonglong uVar1;
   
   uVar1 = (ulonglong)DAT_84f78b8c - (((ulonglong)DAT_84f78b8c / 6) * 6 & 0xfffffffe);
-  return (float *)((int)((uVar1 + (uVar1 & 0x7fffffff) * 2 & 0xffffffff) << 0xb) + -0x7afa6400);
+  return (uVar1 + (uVar1 & 0x7fffffff) * 2 & 0x1fffff) * 0x800 + -0x7afa6400;
 }
 
 
@@ -191,26 +303,24 @@ ulonglong _Sys_InterlockedDecrement__YAHPCJ_Z(uint *param_1)
 }
 
 
-// 82C1D8D0  Sys_InterlockedIncrement  (line unknown)
+// 82C1D8D0  ?Sys_InterlockedIncrement@@YAHPCJ@Z  (line unknown)
 
-/* int __cdecl Sys_InterlockedIncrement(long volatile *) */
-
-int Sys_InterlockedIncrement(long *param_1)
+ulonglong _Sys_InterlockedIncrement__YAHPCJ_Z(uint *param_1)
 
 {
   uint uVar1;
-  long lVar2;
+  uint uVar2;
   char in_RESERVE;
   byte in_cr0;
   
   do {
     uVar1 = *param_1;
     if (in_RESERVE != '\0') {
-      lVar2 = storeWordConditionalIndexed((ulonglong)uVar1 + 1,0,ZEXT48(param_1));
-      *param_1 = lVar2;
+      uVar2 = storeWordConditionalIndexed((ulonglong)uVar1 + 1,0,ZEXT48(param_1));
+      *param_1 = uVar2;
       in_cr0 = 2;
     }
   } while (!(bool)(in_cr0 >> 1 & 1));
-  return (int)((ulonglong)uVar1 + 1);
+  return (ulonglong)uVar1 + 1 & 0xffffffff;
 }
 

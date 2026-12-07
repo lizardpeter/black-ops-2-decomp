@@ -36,15 +36,71 @@ void __1__bdReference_VbdMessage____QAA_XZ(uint *param_1)
 }
 
 
-// 82D21FF0  process  (line unknown)
+// 82D21FF0  ?process@bdDispatcher@@QAAXV?$bdReference@VbdConnection@@@@@Z  (line unknown)
 
-/* public: void __cdecl bdDispatcher::process(class bdReference<class bdConnection>) */
+/* WARNING: Removing unreachable block (ram,0x82d2206c) */
+/* WARNING: Removing unreachable block (ram,0x82d22070) */
+/* WARNING: Removing unreachable block (ram,0x82d22080) */
+/* WARNING: Removing unreachable block (ram,0x82d22084) */
 
-void __thiscall bdDispatcher::process(void)
+void _process_bdDispatcher__QAAXV__bdReference_VbdConnection_____Z
+               (undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  int *piVar1;
+  bool bVar2;
+  int *piVar3;
+  char cVar4;
+  uint *puVar5;
+  longlong lVar6;
+  uint *puVar7;
+  int iVar8;
+  uint uVar9;
+  char in_RESERVE;
+  code *pcVar10;
+  undefined1 local_50 [4];
+  undefined1 local_4c [4];
+  undefined1 local_48 [8];
+  undefined1 auStack_40 [64];
+  
+  piVar3 = (int *)__savegprlr_27();
+  puVar5 = (uint *)param_2;
+  piVar1 = (int *)*puVar5;
+  pcVar10 = *(code **)(*piVar1 + 0xc);
+  do {
+    cVar4 = (*pcVar10)(piVar1,local_50);
+    if (cVar4 == '\0') {
+      __1__bdReference_VbdMessage____QAA_XZ(local_50);
+      __1__bdReference_VbdConnection____QAA_XZ(param_2);
+      __restgprlr_27();
+      return;
+    }
+    bVar2 = false;
+    if ((ulonglong)*puVar5 != 0) {
+      lVar6 = (ulonglong)*puVar5 + 4;
+      do {
+        puVar7 = (uint *)lVar6;
+        if (in_RESERVE != '\0') {
+          uVar9 = storeWordConditionalIndexed((ulonglong)*puVar7 + 1,0,lVar6);
+          *puVar7 = uVar9;
+          bVar2 = true;
+        }
+      } while (!bVar2);
+    }
+    __0bdReceivedMessage__QAA_V__bdReference_VbdMessage____V__bdReference_VbdConnection_____Z
+              (auStack_40,local_48,local_4c);
+    uVar9 = 0;
+    iVar8 = 0;
+    do {
+      if ((uint)piVar3[2] <= uVar9) break;
+      cVar4 = (**(code **)(**(int **)(iVar8 + *piVar3) + 4))(*(int **)(iVar8 + *piVar3),auStack_40);
+      uVar9 = uVar9 + 1;
+      iVar8 = iVar8 + 4;
+    } while (cVar4 == '\0');
+    __1bdReceivedMessage__QAA_XZ(auStack_40);
+    piVar1 = (int *)*puVar5;
+    pcVar10 = *(code **)(*piVar1 + 0xc);
+  } while( true );
 }
 
 
@@ -84,31 +140,27 @@ void __unwind_72216(void)
 }
 
 
-// 82D22198  reset  (line unknown)
+// 82D22198  ?reset@bdDispatcher@@QAAXXZ  (line unknown)
 
-/* public: void __cdecl bdDispatcher::reset(void) */
-
-void __thiscall bdDispatcher::reset(bdDispatcher *this)
+void _reset_bdDispatcher__QAAXXZ(undefined4 *param_1)
 
 {
-  _deallocate_bdMemory__SAXPAX_Z(*(undefined4 *)this);
-  *(undefined4 *)this = 0;
-  *(undefined4 *)(this + 8) = 0;
-  *(undefined4 *)(this + 4) = 0;
+  _deallocate_bdMemory__SAXPAX_Z(*param_1);
+  *param_1 = 0;
+  param_1[2] = 0;
+  param_1[1] = 0;
   return;
 }
 
 
-// 82D221D8  bdDispatcher  (line unknown)
+// 82D221D8  ??0bdDispatcher@@QAA@XZ  (line unknown)
 
-/* public: __cdecl bdDispatcher::bdDispatcher(void) */
-
-void __thiscall bdDispatcher::bdDispatcher(bdDispatcher *this)
+void __0bdDispatcher__QAA_XZ(undefined4 *param_1)
 
 {
-  *(undefined4 *)this = 0;
-  *(undefined4 *)(this + 4) = 0;
-  *(undefined4 *)(this + 8) = 0;
+  *param_1 = 0;
+  param_1[1] = 0;
+  param_1[2] = 0;
   return;
 }
 

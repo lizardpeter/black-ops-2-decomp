@@ -496,11 +496,11 @@ LAB_82c1af50:
 }
 
 
-// 82C1AFB8  SD_StreamBufferPreload  (line unknown)
+// 82C1AFB8  ?SD_StreamBufferPreload@@YAXPBDIIIH@Z  (line unknown)
 
-/* void __cdecl SD_StreamBufferPreload(char const *,unsigned int,unsigned int,unsigned int,int) */
-
-void SD_StreamBufferPreload(char *param_1,uint param_2,uint param_3,uint param_4,int param_5)
+void _SD_StreamBufferPreload__YAXPBDIIIH_Z
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
+               undefined4 param_5)
 
 {
   uint local_10;
@@ -513,11 +513,11 @@ void SD_StreamBufferPreload(char *param_1,uint param_2,uint param_3,uint param_4
     if (*(int *)(&DAT_85063968 + local_10 * 0x14) == 0) break;
     local_10 = local_10 + 1;
   }
-  *(char **)(&DAT_85063968 + local_10 * 0x14) = param_1;
-  *(uint *)(&DAT_85063978 + local_10 * 0x14) = param_2;
-  *(uint *)(&DAT_85063970 + local_10 * 0x14) = param_3;
-  *(uint *)(&DAT_85063974 + local_10 * 0x14) = param_4;
-  *(int *)(&DAT_8506396c + local_10 * 0x14) = param_5;
+  *(undefined4 *)(&DAT_85063968 + local_10 * 0x14) = param_1;
+  *(undefined4 *)(&DAT_85063978 + local_10 * 0x14) = param_2;
+  *(undefined4 *)(&DAT_85063970 + local_10 * 0x14) = param_3;
+  *(undefined4 *)(&DAT_85063974 + local_10 * 0x14) = param_4;
+  *(undefined4 *)(&DAT_8506396c + local_10 * 0x14) = param_5;
   return;
 }
 

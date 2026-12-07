@@ -176,62 +176,1862 @@ void _yy_flush_buffer__YAXPAUyy_buffer_state___Z(undefined4 *param_1)
 
 // 827DF108  ?yy_create_buffer@@YAPAUyy_buffer_state@@PAU_iobuf@@H@Z  (line unknown)
 
-void _yy_create_buffer__YAPAUyy_buffer_state__PAU_iobuf__H_Z(void)
+void _yy_create_buffer__YAPAUyy_buffer_state__PAU_iobuf__H_Z(undefined8 param_1,int param_2)
 
 {
+  undefined4 uVar1;
+  undefined4 *puVar2;
+  FILE *pFVar3;
+  void *pvVar4;
+  undefined4 uVar5;
+  
+  uVar1 = __savegprlr_29();
+  puVar2 = malloc(0x28);
+  if (puVar2 == (undefined4 *)0x0) {
+    pFVar3 = __iob_func();
+    fprintf(pFVar3 + 2,"%s\n",0xffffffff82112038);
                     /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+    exit(2);
+  }
+  puVar2[3] = param_2;
+  pvVar4 = malloc(param_2 + 2);
+  puVar2[1] = pvVar4;
+  if (pvVar4 == (void *)0x0) {
+    pFVar3 = __iob_func();
+    fprintf(pFVar3 + 2,"%s\n",0xffffffff82112038);
+                    /* WARNING: Subroutine does not return */
+    exit(2);
+  }
+  uVar5 = 1;
+  puVar2[5] = 1;
+  _yy_flush_buffer__YAXPAUyy_buffer_state___Z(puVar2);
+  *puVar2 = uVar1;
+  puVar2[8] = uVar5;
+  puVar2[6] = 0;
+  __restgprlr_29();
+  return;
 }
 
 
 // 827DF1B8  ?yyrestart@@YAXPAU_iobuf@@@Z  (line unknown)
+// global DAT_8484510c 8484510c HighGlobal int (4)
+// global yyin 84845118 HighGlobal _iobuf * (4)
+// global yytext unique:0005b800 HighGlobal char * (4)
+// global DAT_848450ec unique:0005b800 HighGlobal undefined4 (4)
+// global DAT_848410c8 unique:00052b00 HighGlobal char (1)
+// global DAT_84845110 unique:100000b9 HighGlobal char * (4)
 
 void _yyrestart__YAXPAU_iobuf___Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined4 uVar1;
+  undefined4 *puVar2;
+  
+  uVar1 = __savegprlr_29();
+  if (DAT_8484510c == 0) {
+    DAT_8484510c = _yy_create_buffer__YAPAUyy_buffer_state__PAU_iobuf__H_Z(yyin,0x4000);
+  }
+  puVar2 = (undefined4 *)_yy_flush_buffer__YAXPAUyy_buffer_state___Z();
+  *puVar2 = uVar1;
+  puVar2[8] = 1;
+  puVar2[6] = 0;
+  yytext = (char *)puVar2[2];
+  DAT_848450ec = puVar2[4];
+  yyin = (_iobuf *)*puVar2;
+  DAT_848410c8 = *yytext;
+  DAT_84845110 = yytext;
+  __restgprlr_29();
+  return;
 }
 
 
 // 827DF238  ?yy_get_next_buffer@@YAHXZ  (line unknown)
+// global DAT_8484510c 8484510c HighGlobal int (4)
+// global DAT_84845110 84845110 HighGlobal uint (4)
+// global DAT_848450ec 848450ec HighGlobal uint (4)
+// global yytext 848410d0 HighGlobal char * (4)
+// global DAT_848450e8 unique:10000348 HighGlobal undefined4 (4)
+// global yyin 84845118 HighGlobal _iobuf * (4)
 
 void _yy_get_next_buffer__YAHXZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  void *_Memory;
+  FILE *pFVar1;
+  void *pvVar2;
+  longlong lVar3;
+  ulonglong uVar4;
+  longlong lVar5;
+  ulonglong uVar6;
+  int iVar7;
+  longlong lVar8;
+  undefined8 uVar9;
+  int iVar10;
+  longlong lVar11;
+  
   __savegprlr_26();
+  iVar10 = DAT_8484510c;
+  uVar4 = (ulonglong)DAT_84845110;
+  if (((ulonglong)*(uint *)(DAT_8484510c + 4) + (ulonglong)DAT_848450ec + 1 & 0xffffffff) < uVar4) {
+    pFVar1 = __iob_func();
+    fprintf(pFVar1 + 2,"%s\n",0xffffffff82112090);
+                    /* WARNING: Subroutine does not return */
+    exit(2);
+  }
+  if (*(int *)(DAT_8484510c + 0x20) == 0) {
+    __restgprlr_26((DAT_84845110 - (int)yytext != 1) + '\x01');
+    return;
+  }
+  lVar8 = (uVar4 - ZEXT48(yytext)) + -1;
+  if (0 < lVar8) {
+    lVar5 = ZEXT48(yytext) - 1;
+    lVar3 = (ulonglong)*(uint *)(DAT_8484510c + 4) - 1;
+    lVar11 = lVar8;
+    do {
+      lVar5 = lVar5 + 1;
+      lVar3 = lVar3 + 1;
+      *(undefined1 *)lVar3 = *(undefined1 *)lVar5;
+      lVar11 = lVar11 + -1;
+    } while (lVar11 != 0);
+  }
+  if (*(int *)(iVar10 + 0x24) == 2) {
+    iVar7 = 0;
+    *(undefined4 *)(iVar10 + 0x10) = 0;
+    DAT_848450ec = 0;
+  }
+  else {
+    uVar6 = (ulonglong)*(uint *)(iVar10 + 0xc);
+    lVar5 = uVar6 - lVar8;
+    while (lVar5 = lVar5 + -1, lVar5 < 1) {
+      _Memory = *(void **)(iVar10 + 4);
+      if (*(int *)(iVar10 + 0x14) == 0) {
+        *(undefined4 *)(iVar10 + 4) = 0;
+LAB_827df3d8:
+        pFVar1 = __iob_func();
+        fprintf(pFVar1 + 2,"%s\n",0xffffffff82112064);
+                    /* WARNING: Subroutine does not return */
+        exit(2);
+      }
+      iVar7 = (int)(uVar6 << 1);
+      if (iVar7 < 1) {
+        *(uint *)(iVar10 + 0xc) = ((uint)uVar6 >> 3) + (uint)uVar6;
+      }
+      else {
+        *(int *)(iVar10 + 0xc) = iVar7;
+      }
+      pvVar2 = realloc(_Memory,*(int *)(iVar10 + 0xc) + 2);
+      *(void **)(iVar10 + 4) = pvVar2;
+      if (pvVar2 == (void *)0x0) goto LAB_827df3d8;
+      uVar6 = (ulonglong)*(uint *)(iVar10 + 0xc);
+      uVar4 = (longlong)(int)pvVar2 + (uVar4 - ZEXT48(_Memory));
+      DAT_84845110 = (uint)uVar4;
+      lVar5 = uVar6 - lVar8;
+    }
+    if (0x2000 < (int)lVar5) {
+      lVar5 = 0x2000;
+    }
+    iVar7 = _Scr_ScanFile__YAHW4scriptInstance_t__PADH_Z
+                      (DAT_848450e8,lVar8 + (ulonglong)*(uint *)(iVar10 + 4),lVar5);
+    iVar10 = DAT_8484510c;
+    DAT_848450ec = iVar7;
+    *(int *)(DAT_8484510c + 0x10) = iVar7;
+    if (iVar7 != 0) {
+      uVar9 = 0;
+      goto LAB_827df410;
+    }
+  }
+  if ((int)lVar8 == 0) {
+    uVar9 = 1;
+    _yyrestart__YAXPAU_iobuf___Z(yyin);
+    iVar10 = DAT_8484510c;
+    iVar7 = DAT_848450ec;
+  }
+  else {
+    uVar9 = 2;
+    *(undefined4 *)(iVar10 + 0x24) = 2;
+  }
+LAB_827df410:
+  iVar7 = iVar7 + (int)lVar8;
+  DAT_848450ec = iVar7;
+  *(undefined1 *)(iVar7 + *(int *)(iVar10 + 4)) = 0;
+  *(undefined1 *)(iVar7 + *(int *)(iVar10 + 4) + 1) = 0;
+  yytext = *(char **)(iVar10 + 4);
+  __restgprlr_26(uVar9);
+  return;
 }
 
 
 // 827DF440  ?yylex@@YAHXZ  (line unknown)
+// global DAT_8484510c 8484510c HighGlobal undefined4 * (4)
+// global DAT_82db94d8 82db94d8 HighGlobal int (4)
+// global DAT_84845114 84845114 HighGlobal uint (4)
+// global yyin 84845118 HighGlobal _iobuf * (4)
+// global yyout 8484511c HighGlobal _iobuf * (4)
+// global DAT_84845110 unique:0005b800 HighGlobal byte * (4)
+// global DAT_848450ec unique:0005b800 HighGlobal int (4)
+// global DAT_848410c8 unique:00052b00 HighGlobal byte (1)
+// global DAT_84845108 84845108 HighGlobal uint (4)
+// global DAT_848410cc unique:1000225e HighGlobal byte * (4)
+// global yyleng register:0000004c HighGlobal int (4)
+// global yytext unique:10001f52 HighGlobal char * (4)
+// global DAT_848450f8 848450f8 HighGlobal int (4)
+// global _DAT_848450e0 848450e0 HighGlobal int (4)
+// global DAT_848410d4 848410d4 HighGlobal int (4)
+// global _yylval register:0000001c HighGlobal undefined4 (4)
+// global DAT_848450e8 848450e8 HighGlobal undefined4 (4)
+// global DAT_84845104 84845104 HighGlobal undefined4 (4)
+// ptradd PTRADD 8484510c 2 4
+// ptradd PTRADD 8484510c 4 4
+// ptradd PTRADD 8484510c 1 4
+// ptradd PTRADD 848410d0 -1 1
+// ptradd PTRADD 848410d0 -1 1
+// ptradd PTRADD 848410d0 1 1
+// ptradd PTRADD 848410d0 2 1
+// ptradd PTRADD 848410d0 2 1
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void _yylex__YAHXZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  int iVar1;
+  _iobuf *p_Var2;
+  ulonglong uVar3;
+  FILE *pFVar4;
+  uint uVar5;
+  ulonglong uVar6;
+  short sVar7;
+  byte *pbVar8;
+  longlong lVar9;
+  int iVar10;
+  byte *pbVar11;
+  byte *pbVar12;
+  byte *pbVar13;
+  undefined4 *puVar14;
+  ulonglong uVar15;
+  
   __savegprlr_17();
+  puVar14 = DAT_8484510c;
+  if (DAT_82db94d8 != 0) {
+    DAT_82db94d8 = 0;
+    if (DAT_84845114 == 0) {
+      DAT_84845114 = 1;
+    }
+    uVar3 = ZEXT48(yyin);
+    if (uVar3 == 0) {
+      yyin = __iob_func();
+      uVar3 = (ulonglong)(int)yyin;
+    }
+    if (yyout == (_iobuf *)0x0) {
+      pFVar4 = __iob_func();
+      yyout = pFVar4 + 1;
+      uVar3 = ZEXT48(yyin);
+    }
+    if (DAT_8484510c == (undefined4 *)0x0) {
+      DAT_8484510c = (undefined4 *)
+                     _yy_create_buffer__YAPAUyy_buffer_state__PAU_iobuf__H_Z(uVar3,0x4000);
+    }
+    DAT_84845110 = (byte *)DAT_8484510c[2];
+    DAT_848450ec = DAT_8484510c[4];
+    yyin = (_iobuf *)*DAT_8484510c;
+    DAT_848410c8 = *DAT_84845110;
+    puVar14 = DAT_8484510c;
+  }
+LAB_827df524:
+  uVar3 = (ulonglong)DAT_84845114;
+  *DAT_84845110 = DAT_848410c8;
+  pbVar11 = DAT_84845110;
+  pbVar13 = DAT_84845110;
+LAB_827df538:
+  uVar6 = (ulonglong)DAT_84845108;
+  uVar15 = uVar3;
+  do {
+    lVar9 = (uVar15 & 0x7fffffff) << 1;
+    uVar3 = (ulonglong)*(uint *)(&DAT_82110f90 + (uint)*pbVar13 * 4) & 0xff;
+    if (*(short *)(&DAT_82110d98 + (int)lVar9) != 0) {
+      uVar6 = uVar15;
+      DAT_84845108 = (uint)uVar15;
+      DAT_848410cc = pbVar13;
+    }
+    iVar10 = (int)(((longlong)*(short *)(&DAT_82111480 + (int)lVar9) + uVar3 & 0x7fffffff) << 1);
+    if ((int)*(short *)(&DAT_82111c50 + iVar10) != (uint)uVar15) {
+      do {
+        sVar7 = *(short *)(&DAT_82111688 + (int)lVar9);
+        if (0xf8 < sVar7) {
+          uVar3 = (ulonglong)*(uint *)(&DAT_82111390 + (int)(uVar3 << 2)) & 0xff;
+        }
+        lVar9 = ((longlong)sVar7 & 0x7fffffffU) << 1;
+        iVar10 = (int)(((longlong)*(short *)(&DAT_82111480 + (int)lVar9) + uVar3 & 0x7fffffff) << 1)
+        ;
+      } while (*(short *)(&DAT_82111c50 + iVar10) != sVar7);
+    }
+    pbVar13 = pbVar13 + 1;
+    uVar15 = (ulonglong)*(short *)(&DAT_82111890 + iVar10);
+    pbVar12 = pbVar11;
+  } while (*(short *)(&DAT_82111480 + (int)((uVar15 & 0xffffffff) << 1)) != 0x1a2);
+LAB_827df618:
+  uVar15 = uVar15 & 0xffffffff;
+  pbVar11 = DAT_848410cc;
+LAB_827df61c:
+  sVar7 = *(short *)(&DAT_82110d98 + (int)(uVar15 << 1));
+  if (sVar7 == 0) {
+    sVar7 = *(short *)(&DAT_82110d98 + (int)((uVar6 & 0xffffffff) << 1));
+    pbVar13 = pbVar11;
+  }
+  iVar10 = (int)sVar7;
+  yyleng = (int)pbVar13 - (int)pbVar12;
+  DAT_848410c8 = *pbVar13;
+  yytext = (char *)pbVar12;
+  *pbVar13 = 0;
+  pbVar8 = pbVar13;
+  do {
+    iVar1 = DAT_848450f8;
+    pbVar11 = DAT_848410cc;
+    DAT_84845110 = pbVar8;
+    switch(iVar10) {
+    case 0:
+      goto switchD_827df684_caseD_0;
+    case 1:
+    case 3:
+    case 4:
+    case 5:
+      _DAT_848450e0 = DAT_848450f8;
+      DAT_848410d4 = DAT_848450f8;
+      DAT_848450f8 = DAT_848450f8 + yyleng;
+      goto LAB_827df524;
+    case 2:
+      DAT_84845114 = 3;
+      _DAT_848450e0 = DAT_848450f8;
+      DAT_848410d4 = DAT_848450f8;
+      DAT_848450f8 = DAT_848450f8 + yyleng;
+      goto LAB_827df524;
+    case 6:
+      DAT_848410d4 = DAT_848450f8;
+      DAT_84845114 = 5;
+      _DAT_848450e0 = DAT_848410d4;
+      DAT_848450f8 = DAT_848450f8 + yyleng;
+      goto LAB_827df524;
+    case 7:
+      _DAT_848450e0 = DAT_848450f8;
+      DAT_848410d4 = DAT_848450f8;
+      DAT_848450f8 = DAT_848450f8 + yyleng;
+      lVar9 = _StringValue__YAHPADH_Z(yytext + 1,yyleng + -2);
+      __restgprlr_17((-(ulonglong)(lVar9 != 0) & 2) + 0x101);
+      return;
+    case 8:
+      _DAT_848450e0 = DAT_848450f8;
+      DAT_848410d4 = DAT_848450f8;
+      DAT_848450f8 = DAT_848450f8 + yyleng;
+      lVar9 = _StringValue__YAHPADH_Z(yytext + 2,yyleng + -3);
+      __restgprlr_17((-(ulonglong)(lVar9 != 0) & 3) + 0x101);
+      return;
+    case 9:
+      _DAT_848450e0 = DAT_848450f8;
+      DAT_848410d4 = DAT_848450f8;
+      DAT_848450f8 = DAT_848450f8 + yyleng;
+      lVar9 = _Com_HashString__YAHPBDH_Z(yytext + 2,yyleng + -3);
+      _yylval = (undefined4)lVar9;
+      __restgprlr_17((-(ulonglong)(lVar9 != 0) & 4) + 0x101);
+      return;
+    case 10:
+      _DAT_848450e0 = DAT_848450f8;
+      DAT_848410d4 = DAT_848450f8;
+      DAT_848450f8 = DAT_848450f8 + yyleng;
+      __restgprlr_17(0x106);
+      return;
+    case 0xb:
+      _DAT_848450e0 = DAT_848450f8;
+      DAT_848410d4 = DAT_848450f8;
+      DAT_848450f8 = DAT_848450f8 + yyleng;
+      __restgprlr_17(0x107);
+      return;
+    case 0xc:
+      _DAT_848450e0 = DAT_848450f8;
+      DAT_848410d4 = DAT_848450f8;
+      DAT_848450f8 = DAT_848450f8 + yyleng;
+      __restgprlr_17(0x108);
+      return;
+    case 0xd:
+      _DAT_848450e0 = DAT_848450f8;
+      DAT_848410d4 = DAT_848450f8;
+      DAT_848450f8 = DAT_848450f8 + yyleng;
+      __restgprlr_17(0x109);
+      return;
+    case 0xe:
+      _DAT_848450e0 = DAT_848450f8;
+      DAT_848410d4 = DAT_848450f8;
+      DAT_848450f8 = DAT_848450f8 + yyleng;
+      __restgprlr_17(0x10a);
+      return;
+    case 0xf:
+      _DAT_848450e0 = DAT_848450f8;
+      DAT_848410d4 = DAT_848450f8;
+      DAT_848450f8 = DAT_848450f8 + yyleng;
+      __restgprlr_17(0x10b);
+      return;
+    case 0x10:
+      _DAT_848450e0 = DAT_848450f8;
+      DAT_848410d4 = DAT_848450f8;
+      DAT_848450f8 = DAT_848450f8 + yyleng;
+      __restgprlr_17(0x10c);
+      return;
+    case 0x11:
+      _DAT_848450e0 = DAT_848450f8;
+      DAT_848410d4 = DAT_848450f8;
+      DAT_848450f8 = DAT_848450f8 + yyleng;
+      __restgprlr_17(0x10d);
+      return;
+    case 0x12:
+      _DAT_848450e0 = DAT_848450f8;
+      DAT_848410d4 = DAT_848450f8;
+      DAT_848450f8 = DAT_848450f8 + yyleng;
+      __restgprlr_17(0x10e);
+      return;
+    case 0x13:
+      _DAT_848450e0 = DAT_848450f8;
+      DAT_848410d4 = DAT_848450f8;
+      DAT_848450f8 = DAT_848450f8 + yyleng;
+      __restgprlr_17(0x10f);
+      return;
+    case 0x14:
+      _DAT_848450e0 = DAT_848450f8;
+      DAT_848410d4 = DAT_848450f8;
+      DAT_848450f8 = DAT_848450f8 + yyleng;
+      __restgprlr_17(0x110);
+      return;
+    case 0x15:
+      _DAT_848450e0 = DAT_848450f8;
+      DAT_848410d4 = DAT_848450f8;
+      DAT_848450f8 = DAT_848450f8 + yyleng;
+      __restgprlr_17(0x111);
+      return;
+    case 0x16:
+      _DAT_848450e0 = DAT_848450f8;
+      DAT_848410d4 = DAT_848450f8;
+      DAT_848450f8 = DAT_848450f8 + yyleng;
+      __restgprlr_17(0x112);
+      return;
+    case 0x17:
+      _DAT_848450e0 = DAT_848450f8;
+      DAT_848410d4 = DAT_848450f8;
+      DAT_848450f8 = DAT_848450f8 + yyleng;
+      __restgprlr_17(0x113);
+      return;
+    case 0x18:
+      _DAT_848450e0 = DAT_848450f8;
+      DAT_848410d4 = DAT_848450f8;
+      DAT_848450f8 = DAT_848450f8 + yyleng;
+      __restgprlr_17(0x114);
+      return;
+    case 0x19:
+      _DAT_848450e0 = DAT_848450f8;
+      DAT_848410d4 = DAT_848450f8;
+      DAT_848450f8 = DAT_848450f8 + yyleng;
+      __restgprlr_17(0x115);
+      return;
+    case 0x1a:
+      _DAT_848450e0 = DAT_848450f8;
+      DAT_848410d4 = DAT_848450f8;
+      DAT_848450f8 = DAT_848450f8 + yyleng;
+      __restgprlr_17(0x116);
+      return;
+    case 0x1b:
+      _DAT_848450e0 = DAT_848450f8;
+      DAT_848410d4 = DAT_848450f8;
+      DAT_848450f8 = DAT_848450f8 + yyleng;
+      __restgprlr_17(0x117);
+      return;
+    case 0x1c:
+      _DAT_848450e0 = DAT_848450f8;
+      DAT_848410d4 = DAT_848450f8;
+      DAT_848450f8 = DAT_848450f8 + yyleng;
+      __restgprlr_17(0x118);
+      return;
+    case 0x1d:
+      _DAT_848450e0 = DAT_848450f8;
+      DAT_848410d4 = DAT_848450f8;
+      DAT_848450f8 = DAT_848450f8 + yyleng;
+      __restgprlr_17(0x119);
+      return;
+    case 0x1e:
+      _DAT_848450e0 = DAT_848450f8;
+      DAT_848410d4 = DAT_848450f8;
+      DAT_848450f8 = DAT_848450f8 + yyleng;
+      __restgprlr_17(0x11a);
+      return;
+    case 0x1f:
+      _DAT_848450e0 = DAT_848450f8;
+      DAT_848410d4 = DAT_848450f8;
+      DAT_848450f8 = DAT_848450f8 + yyleng;
+      __restgprlr_17(0x11b);
+      return;
+    case 0x20:
+      _DAT_848450e0 = DAT_848450f8;
+      DAT_848410d4 = DAT_848450f8;
+      DAT_848450f8 = DAT_848450f8 + yyleng;
+      __restgprlr_17(0x11c);
+      return;
+    case 0x21:
+      _DAT_848450e0 = DAT_848450f8;
+      DAT_848410d4 = DAT_848450f8;
+      DAT_848450f8 = DAT_848450f8 + yyleng;
+      __restgprlr_17(0x11d);
+      return;
+    case 0x22:
+      _DAT_848450e0 = DAT_848450f8;
+      DAT_848410d4 = DAT_848450f8;
+      DAT_848450f8 = DAT_848450f8 + yyleng;
+      __restgprlr_17(0x11e);
+      return;
+    case 0x23:
+      _DAT_848450e0 = DAT_848450f8;
+      DAT_848410d4 = DAT_848450f8;
+      DAT_848450f8 = DAT_848450f8 + yyleng;
+      __restgprlr_17(0x11f);
+      return;
+    case 0x24:
+      _DAT_848450e0 = DAT_848450f8;
+      DAT_848410d4 = DAT_848450f8;
+      DAT_848450f8 = DAT_848450f8 + yyleng;
+      sscanf(yytext,"%d",0xffffffff848450dc);
+      __restgprlr_17(0x120);
+      return;
+    case 0x25:
+      _DAT_848450e0 = DAT_848450f8;
+      DAT_848410d4 = DAT_848450f8;
+      DAT_848450f8 = DAT_848450f8 + yyleng;
+      sscanf(yytext,"%f",0xffffffff848450dc);
+      __restgprlr_17(0x121);
+      return;
+    case 0x26:
+      _DAT_848450e0 = DAT_848450f8;
+      DAT_848410d4 = DAT_848450f8;
+      DAT_848450f8 = DAT_848450f8 + yyleng;
+      __restgprlr_17(0x123);
+      return;
+    case 0x27:
+      _DAT_848450e0 = DAT_848450f8;
+      DAT_848410d4 = DAT_848450f8;
+      DAT_848450f8 = DAT_848450f8 + yyleng;
+      __restgprlr_17(0x122);
+      return;
+    case 0x28:
+      _DAT_848450e0 = DAT_848450f8;
+      DAT_848410d4 = DAT_848450f8;
+      DAT_848450f8 = DAT_848450f8 + yyleng;
+      __restgprlr_17(0x127);
+      return;
+    case 0x29:
+      _DAT_848450e0 = DAT_848450f8;
+      DAT_848410d4 = DAT_848450f8;
+      DAT_848450f8 = DAT_848450f8 + yyleng;
+      __restgprlr_17(0x124);
+      return;
+    case 0x2a:
+      _DAT_848450e0 = DAT_848450f8;
+      DAT_848410d4 = DAT_848450f8;
+      DAT_848450f8 = DAT_848450f8 + yyleng;
+      __restgprlr_17(0x126);
+      return;
+    case 0x2b:
+      _DAT_848450e0 = DAT_848450f8;
+      DAT_848410d4 = DAT_848450f8;
+      DAT_848450f8 = DAT_848450f8 + yyleng;
+      __restgprlr_17(0x125);
+      return;
+    case 0x2c:
+      _DAT_848450e0 = DAT_848450f8;
+      DAT_848410d4 = DAT_848450f8;
+      DAT_848450f8 = DAT_848450f8 + yyleng;
+      __restgprlr_17(0x128);
+      return;
+    case 0x2d:
+      _DAT_848450e0 = DAT_848450f8;
+      DAT_848410d4 = DAT_848450f8;
+      DAT_848450f8 = DAT_848450f8 + yyleng;
+      __restgprlr_17(0x129);
+      return;
+    case 0x2e:
+      _DAT_848450e0 = DAT_848450f8;
+      DAT_848410d4 = DAT_848450f8;
+      DAT_848450f8 = DAT_848450f8 + yyleng;
+      __restgprlr_17(0x12a);
+      return;
+    case 0x2f:
+      _DAT_848450e0 = DAT_848450f8;
+      DAT_848410d4 = DAT_848450f8;
+      DAT_848450f8 = DAT_848450f8 + yyleng;
+      __restgprlr_17(299);
+      return;
+    case 0x30:
+      _DAT_848450e0 = DAT_848450f8;
+      DAT_848410d4 = DAT_848450f8;
+      DAT_848450f8 = DAT_848450f8 + yyleng;
+      __restgprlr_17(300);
+      return;
+    case 0x31:
+      _DAT_848450e0 = DAT_848450f8;
+      DAT_848410d4 = DAT_848450f8;
+      DAT_848450f8 = DAT_848450f8 + yyleng;
+      __restgprlr_17(0x12d);
+      return;
+    case 0x32:
+      _DAT_848450e0 = DAT_848450f8;
+      DAT_848410d4 = DAT_848450f8;
+      DAT_848450f8 = DAT_848450f8 + yyleng;
+      __restgprlr_17(0x12e);
+      return;
+    case 0x33:
+      _DAT_848450e0 = DAT_848450f8;
+      DAT_848410d4 = DAT_848450f8;
+      DAT_848450f8 = DAT_848450f8 + yyleng;
+      __restgprlr_17(0x12f);
+      return;
+    case 0x34:
+      _DAT_848450e0 = DAT_848450f8;
+      DAT_848410d4 = DAT_848450f8;
+      DAT_848450f8 = DAT_848450f8 + yyleng;
+      __restgprlr_17(0x130);
+      return;
+    case 0x35:
+      _DAT_848450e0 = DAT_848450f8;
+      DAT_848410d4 = DAT_848450f8;
+      DAT_848450f8 = DAT_848450f8 + yyleng;
+      __restgprlr_17(0x131);
+      return;
+    case 0x36:
+      _DAT_848450e0 = DAT_848450f8;
+      DAT_848410d4 = DAT_848450f8;
+      DAT_848450f8 = DAT_848450f8 + yyleng;
+      __restgprlr_17(0x132);
+      return;
+    case 0x37:
+      _DAT_848450e0 = DAT_848450f8;
+      DAT_848410d4 = DAT_848450f8;
+      DAT_848450f8 = DAT_848450f8 + yyleng;
+      __restgprlr_17(0x133);
+      return;
+    case 0x38:
+      _DAT_848450e0 = DAT_848450f8;
+      DAT_848410d4 = DAT_848450f8;
+      DAT_848450f8 = DAT_848450f8 + yyleng;
+      __restgprlr_17(0x134);
+      return;
+    case 0x39:
+      _DAT_848450e0 = DAT_848450f8;
+      DAT_848410d4 = DAT_848450f8;
+      DAT_848450f8 = DAT_848450f8 + yyleng;
+      __restgprlr_17(0x135);
+      return;
+    case 0x3a:
+      _DAT_848450e0 = DAT_848450f8;
+      DAT_848410d4 = DAT_848450f8;
+      DAT_848450f8 = DAT_848450f8 + yyleng;
+      __restgprlr_17(0x136);
+      return;
+    case 0x3b:
+      _DAT_848450e0 = DAT_848450f8;
+      DAT_848410d4 = DAT_848450f8;
+      DAT_848450f8 = DAT_848450f8 + yyleng;
+      __restgprlr_17(0x137);
+      return;
+    case 0x3c:
+      _DAT_848450e0 = DAT_848450f8;
+      DAT_848410d4 = DAT_848450f8;
+      DAT_848450f8 = DAT_848450f8 + yyleng;
+      __restgprlr_17(0x138);
+      return;
+    case 0x3d:
+      _DAT_848450e0 = DAT_848450f8;
+      DAT_848410d4 = DAT_848450f8;
+      DAT_848450f8 = DAT_848450f8 + yyleng;
+      __restgprlr_17(0x139);
+      return;
+    case 0x3e:
+      _DAT_848450e0 = DAT_848450f8;
+      DAT_848410d4 = DAT_848450f8;
+      DAT_848450f8 = DAT_848450f8 + yyleng;
+      __restgprlr_17(0x13a);
+      return;
+    case 0x3f:
+      _DAT_848450e0 = DAT_848450f8;
+      DAT_848410d4 = DAT_848450f8;
+      DAT_848450f8 = DAT_848450f8 + yyleng;
+      __restgprlr_17(0x13b);
+      return;
+    case 0x40:
+      _DAT_848450e0 = DAT_848450f8;
+      DAT_848410d4 = DAT_848450f8;
+      DAT_848450f8 = DAT_848450f8 + yyleng;
+      __restgprlr_17(0x13c);
+      return;
+    case 0x41:
+      _DAT_848450e0 = DAT_848450f8;
+      DAT_848410d4 = DAT_848450f8;
+      DAT_848450f8 = DAT_848450f8 + yyleng;
+      __restgprlr_17(0x13d);
+      return;
+    case 0x42:
+      _DAT_848450e0 = DAT_848450f8;
+      DAT_848410d4 = DAT_848450f8;
+      DAT_848450f8 = DAT_848450f8 + yyleng;
+      __restgprlr_17(0x13e);
+      return;
+    case 0x43:
+      _DAT_848450e0 = DAT_848450f8;
+      DAT_848410d4 = DAT_848450f8;
+      DAT_848450f8 = DAT_848450f8 + yyleng;
+      __restgprlr_17(0x13f);
+      return;
+    case 0x44:
+      _DAT_848450e0 = DAT_848450f8;
+      DAT_848410d4 = DAT_848450f8;
+      DAT_848450f8 = DAT_848450f8 + yyleng;
+      __restgprlr_17(0x140);
+      return;
+    case 0x45:
+      _DAT_848450e0 = DAT_848450f8;
+      DAT_848410d4 = DAT_848450f8;
+      DAT_848450f8 = DAT_848450f8 + yyleng;
+      __restgprlr_17(0x141);
+      return;
+    case 0x46:
+      _DAT_848450e0 = DAT_848450f8;
+      DAT_848410d4 = DAT_848450f8;
+      DAT_848450f8 = DAT_848450f8 + yyleng;
+      __restgprlr_17(0x142);
+      return;
+    case 0x47:
+      _DAT_848450e0 = DAT_848450f8;
+      DAT_848410d4 = DAT_848450f8;
+      DAT_848450f8 = DAT_848450f8 + yyleng;
+      __restgprlr_17(0x143);
+      return;
+    case 0x48:
+      _DAT_848450e0 = DAT_848450f8;
+      DAT_848410d4 = DAT_848450f8;
+      DAT_848450f8 = DAT_848450f8 + yyleng;
+      __restgprlr_17(0x144);
+      return;
+    case 0x49:
+      _DAT_848450e0 = DAT_848450f8;
+      DAT_848410d4 = DAT_848450f8;
+      DAT_848450f8 = DAT_848450f8 + yyleng;
+      __restgprlr_17(0x146);
+      return;
+    case 0x4a:
+      _DAT_848450e0 = DAT_848450f8;
+      DAT_848410d4 = DAT_848450f8;
+      DAT_848450f8 = DAT_848450f8 + yyleng;
+      __restgprlr_17(0x147);
+      return;
+    case 0x4b:
+      _DAT_848450e0 = DAT_848450f8;
+      DAT_848410d4 = DAT_848450f8;
+      DAT_848450f8 = DAT_848450f8 + yyleng;
+      __restgprlr_17(0x148);
+      return;
+    case 0x4c:
+      _DAT_848450e0 = DAT_848450f8;
+      DAT_848410d4 = DAT_848450f8;
+      DAT_848450f8 = DAT_848450f8 + yyleng;
+      __restgprlr_17(0x149);
+      return;
+    case 0x4d:
+      _DAT_848450e0 = DAT_848450f8;
+      DAT_848410d4 = DAT_848450f8;
+      DAT_848450f8 = DAT_848450f8 + yyleng;
+      __restgprlr_17(0x14a);
+      return;
+    case 0x4e:
+      _DAT_848450e0 = DAT_848450f8;
+      DAT_848410d4 = DAT_848450f8;
+      DAT_848450f8 = DAT_848450f8 + yyleng;
+      __restgprlr_17(0x14b);
+      return;
+    case 0x4f:
+      _DAT_848450e0 = DAT_848450f8;
+      DAT_848410d4 = DAT_848450f8;
+      DAT_848450f8 = DAT_848450f8 + yyleng;
+      __restgprlr_17(0x14c);
+      return;
+    case 0x50:
+      _DAT_848450e0 = DAT_848450f8;
+      DAT_848410d4 = DAT_848450f8;
+      DAT_848450f8 = DAT_848450f8 + yyleng;
+      __restgprlr_17(0x14d);
+      return;
+    case 0x51:
+      _DAT_848450e0 = DAT_848450f8;
+      DAT_848410d4 = DAT_848450f8;
+      DAT_848450f8 = DAT_848450f8 + yyleng;
+      __restgprlr_17(0x14e);
+      return;
+    case 0x52:
+      _DAT_848450e0 = DAT_848450f8;
+      DAT_848410d4 = DAT_848450f8;
+      DAT_848450f8 = DAT_848450f8 + yyleng;
+      __restgprlr_17(0x14f);
+      return;
+    case 0x53:
+      _DAT_848450e0 = DAT_848450f8;
+      DAT_848410d4 = DAT_848450f8;
+      DAT_848450f8 = DAT_848450f8 + yyleng;
+      __restgprlr_17(0x150);
+      return;
+    case 0x54:
+      _DAT_848450e0 = DAT_848450f8;
+      DAT_848410d4 = DAT_848450f8;
+      DAT_848450f8 = DAT_848450f8 + yyleng;
+      __restgprlr_17(0x151);
+      return;
+    case 0x55:
+      _DAT_848450e0 = DAT_848450f8;
+      DAT_848410d4 = DAT_848450f8;
+      DAT_848450f8 = DAT_848450f8 + yyleng;
+      __restgprlr_17(0x152);
+      return;
+    case 0x56:
+      _DAT_848450e0 = DAT_848450f8;
+      DAT_848410d4 = DAT_848450f8;
+      DAT_848450f8 = DAT_848450f8 + yyleng;
+      __restgprlr_17(0x153);
+      return;
+    case 0x57:
+      _DAT_848450e0 = DAT_848450f8;
+      DAT_848410d4 = DAT_848450f8;
+      DAT_848450f8 = DAT_848450f8 + yyleng;
+      __restgprlr_17(0x154);
+      return;
+    case 0x58:
+      _DAT_848450e0 = DAT_848450f8;
+      DAT_848410d4 = DAT_848450f8;
+      DAT_848450f8 = DAT_848450f8 + yyleng;
+      __restgprlr_17(0x155);
+      return;
+    case 0x59:
+      _DAT_848450e0 = DAT_848450f8;
+      DAT_848410d4 = DAT_848450f8;
+      DAT_848450f8 = DAT_848450f8 + yyleng;
+      __restgprlr_17(0x156);
+      return;
+    case 0x5a:
+      _DAT_848450e0 = DAT_848450f8;
+      DAT_848410d4 = DAT_848450f8;
+      DAT_848450f8 = DAT_848450f8 + yyleng;
+      _yylval = SL_GetStringOfSize(yytext,0,yyleng + 1,0xe);
+      __restgprlr_17(0x102);
+      return;
+    case 0x5b:
+      _DAT_848450e0 = DAT_848450f8;
+      DAT_848410d4 = DAT_848450f8;
+      DAT_848450f8 = DAT_848450f8 + yyleng;
+      _yylval = SL_GetStringOfSize(yytext,0,yyleng + 1,0xe);
+      __restgprlr_17(0x145);
+      return;
+    case 0x5c:
+      DAT_848410d4 = DAT_848450f8;
+      _DAT_848450e0 = DAT_848450f8;
+      DAT_848450f8 = DAT_848450f8 + yyleng;
+      CompileError(DAT_848450e8,iVar1,0xffffffff821120fc,yytext);
+      __restgprlr_17(0x101);
+      return;
+    case 0x5d:
+      _DAT_848450e0 = DAT_848450f8;
+      DAT_848410d4 = DAT_848450f8;
+      DAT_848450f8 = DAT_848450f8 + yyleng;
+      fwrite(yytext,yyleng,1,yyout);
+      puVar14 = DAT_8484510c;
+      goto LAB_827df524;
+    case 0x5e:
+      iVar10 = -1 - (int)yytext;
+      *pbVar13 = DAT_848410c8;
+      p_Var2 = yyin;
+      if (puVar14[9] == 0) {
+        DAT_848450ec = puVar14[4];
+        puVar14[9] = 1;
+        *puVar14 = p_Var2;
+      }
+      pbVar11 = (byte *)yytext;
+      if (pbVar8 <= (byte *)(puVar14[1] + DAT_848450ec)) {
+        pbVar13 = (byte *)(yytext + (int)(pbVar13 + iVar10));
+        DAT_84845110 = pbVar13;
+        uVar15 = _yy_get_previous_state__YAHXZ();
+        uVar3 = _yy_try_NUL_trans__YAHH_Z();
+        if ((int)uVar3 == 0) {
+          uVar6 = (ulonglong)DAT_84845108;
+          pbVar12 = pbVar11;
+          goto LAB_827df618;
+        }
+        pbVar13 = pbVar13 + 1;
+        goto LAB_827df538;
+      }
+      uVar5 = _yy_get_next_buffer__YAHXZ();
+      puVar14 = DAT_8484510c;
+      pbVar11 = (byte *)yytext;
+      if (uVar5 == 0) {
+        pbVar13 = (byte *)(yytext + (int)(pbVar13 + iVar10));
+        DAT_84845110 = pbVar13;
+        uVar3 = _yy_get_previous_state__YAHXZ();
+        puVar14 = DAT_8484510c;
+        goto LAB_827df538;
+      }
+      if (uVar5 != 1) {
+        if (2 < uVar5) goto LAB_827df524;
+        pbVar13 = (byte *)(DAT_8484510c[1] + DAT_848450ec);
+        DAT_84845110 = pbVar13;
+        uVar15 = _yy_get_previous_state__YAHXZ();
+        uVar6 = (ulonglong)DAT_84845108;
+        pbVar12 = (byte *)yytext;
+        goto LAB_827df618;
+      }
+      uVar5 = DAT_84845114 - 1;
+      DAT_84845104 = 0;
+      iVar10 = ((int)uVar5 >> 1) + (uint)((int)uVar5 < 0 && (uVar5 & 1) != 0) + 0x5f;
+      pbVar8 = (byte *)yytext;
+      break;
+    case 0x5f:
+    case 0x60:
+    case 0x61:
+      __restgprlr_17(0);
+      return;
+    default:
+      pFVar4 = __iob_func();
+      fprintf(pFVar4 + 2,"%s\n",0xffffffff821120c8);
+                    /* WARNING: Subroutine does not return */
+      exit(2);
+    }
+  } while( true );
+switchD_827df684_caseD_0:
+  uVar6 = (ulonglong)DAT_84845108;
+  uVar15 = CONCAT44(DAT_84845108,DAT_84845108);
+  *pbVar13 = DAT_848410c8;
+  pbVar13 = pbVar11;
+  goto LAB_827df61c;
 }
 
 
 // 827E0830  ?yyparse@@YAHXZ  (line unknown)
+// global yychar 848450fc HighGlobal int (4)
+// global yynerrs 84845100 HighGlobal int (4)
+// global DAT_848450e8 848450e8 HighGlobal int (4)
+// global DAT_848410d4 848410d4 HighGlobal undefined4 (4)
+// global _yylval 848450dc HighGlobal undefined8 (8)
+// global DAT_848450f4 register:0000001c HighGlobal undefined4 (4)
+// global DAT_848410c9 848410c9 HighGlobal undefined1 (1)
+// global DAT_848450f0 848450f0 HighGlobal undefined4 (4)
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void _yyparse__YAHXZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  short sVar1;
+  undefined4 uVar2;
+  undefined4 uVar3;
+  undefined4 uVar4;
+  int iVar5;
+  undefined4 uVar6;
+  undefined8 uVar7;
+  undefined8 uVar8;
+  undefined8 uVar9;
+  undefined4 uVar10;
+  int iVar11;
+  longlong lVar12;
+  longlong lVar13;
+  ulonglong uVar14;
+  longlong lVar15;
+  int iVar16;
+  ulonglong uVar17;
+  longlong lVar18;
+  ulonglong uVar19;
+  int iVar20;
+  ulonglong uVar21;
+  ulonglong uVar22;
+  longlong lVar23;
+  undefined4 *puVar24;
+  longlong lVar25;
+  longlong lVar26;
+  ulonglong local_880;
+  
+  uVar22 = ZEXT48(&stack0x00000000);
   __savegprlr_14();
+  lVar25 = uVar22 - 0x8e0;
+  *(BADSPACEBASE **)(int)lVar25 = register0x0000000c;
+  iVar16 = 0;
+  local_880 = local_880 & 0xffffffff00000000;
+  yychar = -2;
+  uVar21 = uVar22 - 0x872;
+  yynerrs = 0;
+  uVar19 = uVar22 - 0x870;
+  lVar18 = uVar22 - 0x6e0;
+  uVar17 = 200;
+  lVar23 = uVar22 - 0x6e0;
+  uVar22 = 0;
+LAB_827e08ac:
+  do {
+    iVar11 = (int)lVar18;
+    iVar20 = (int)uVar19;
+    uVar14 = (uVar17 & 0x7fffffff) * 2;
+    uVar21 = uVar21 + 2;
+    *(undefined2 *)uVar21 = (short)uVar22;
+    if (((uVar14 + uVar19) - 2 & 0xffffffff) <= (uVar21 & 0xffffffff)) {
+      uVar21 = (longlong)((int)(undefined2 *)uVar21 - iVar20 >> 1) + 1;
+      if (9999 < (int)uVar17) {
+        if (yychar == 0) {
+          CompileError(DAT_848450e8,DAT_848410d4,0xffffffff82112018);
+          __restgprlr_14(2);
+          return;
+        }
+        if (yychar != 0x101) {
+          CompileError(DAT_848450e8,DAT_848410d4,"bad syntax");
+        }
+        __restgprlr_14(2);
+        return;
+      }
+      if (10000 < (int)uVar14) {
+        uVar14 = ZEXT48(&DAT_00002710);
+      }
+      lVar12 = (uVar14 & 0x7fffffff) * 2;
+      uVar17 = (uVar14 & 0x7fffffff) * -2 & 0xfffffff0;
+      _RtlCheckStack12();
+      lVar13 = (uVar21 & 0x7fffffff) << 1;
+      lVar23 = lVar25 + uVar17;
+      *(undefined4 *)lVar23 = *(undefined4 *)lVar25;
+      uVar19 = lVar23 + 0x60;
+      if (0 < (int)lVar13) {
+        uVar17 = uVar19;
+        lVar25 = lVar13;
+        do {
+          *(undefined1 *)uVar17 = ((undefined1 *)uVar17)[iVar20 - (int)uVar19];
+          uVar17 = uVar17 + 1;
+          lVar25 = lVar25 + -1;
+        } while (lVar25 != 0);
+      }
+      uVar17 = (uVar14 & 0x1fffffff) * -8 & 0xfffffff0;
+      _RtlCheckStack12();
+      lVar15 = (uVar21 & 0x1fffffff) * 8;
+      lVar25 = lVar23 + uVar17;
+      *(undefined4 *)lVar25 = *(undefined4 *)lVar23;
+      lVar18 = lVar25 + 0x60;
+      if (0 < (int)lVar15) {
+        lVar23 = lVar18;
+        lVar26 = lVar15;
+        do {
+          *(undefined1 *)lVar23 = ((undefined1 *)lVar23)[iVar11 - (int)lVar18];
+          lVar23 = lVar23 + 1;
+          lVar26 = lVar26 + -1;
+        } while (lVar26 != 0);
+      }
+      uVar21 = (lVar13 + uVar19) - 2;
+      lVar23 = lVar15 + lVar18 + -8;
+      uVar17 = uVar14;
+      if (((lVar12 + uVar19) - 2 & 0xffffffff) <= (uVar21 & 0xffffffff)) goto LAB_827e24c8;
+    }
+    iVar11 = (int)((uVar22 & 0xffffffff) << 1);
+    sVar1 = *(short *)((int)&DAT_8210f470 + iVar11);
+    if (sVar1 == -0x8000) {
+LAB_827e0cd8:
+      uVar14 = (ulonglong)*(short *)(&DAT_8210f228 + iVar11);
+      if (*(short *)(&DAT_8210f228 + iVar11) == 0) {
+LAB_827e0cec:
+        if (iVar16 == 0) {
+          yynerrs = yynerrs + 1;
+          if (yychar == 0) {
+            CompileError(DAT_848450e8,DAT_848410d4,0xffffffff82112018);
+          }
+          else if (yychar != 0x101) {
+            CompileError(DAT_848450e8,DAT_848410d4,"bad syntax");
+          }
+        }
+        else if (iVar16 == 3) {
+          if (yychar == 0) {
+LAB_827e24c8:
+            __restgprlr_14(1);
+            return;
+          }
+          yychar = -2;
+        }
+        iVar16 = 3;
+        do {
+          sVar1 = *(short *)((int)&DAT_8210f470 + (int)((uVar22 & 0xffffffff) << 1));
+          if (((sVar1 != -0x8000) && (uVar22 = (longlong)sVar1 + 1, -1 < (longlong)uVar22)) &&
+             (((int)uVar22 < 0x5b6 &&
+              (iVar11 = (int)((uVar22 & 0xffffffff) << 1), *(short *)(&DAT_82110228 + iVar11) == 1))
+             )) {
+            sVar1 = *(short *)(&DAT_8210f6b8 + iVar11);
+            if (sVar1 < 0) {
+              if (sVar1 != -0x8000) goto code_r0x827e0dac;
+            }
+            else if (sVar1 != 0) {
+              if (sVar1 == 0x105) goto LAB_827e24bc;
+              lVar23 = lVar23 + 8;
+              *(undefined8 *)lVar23 = _yylval;
+              uVar22 = (longlong)sVar1;
+              goto LAB_827e08ac;
+            }
+          }
+          if ((uVar21 & 0xffffffff) == (uVar19 & 0xffffffff)) goto LAB_827e24c8;
+          uVar21 = uVar21 - 2;
+          lVar23 = lVar23 + -8;
+          uVar22 = (ulonglong)*(short *)uVar21;
+        } while( true );
+      }
+      goto LAB_827e0a3c;
+    }
+    if (yychar == -2) {
+      yychar = _yylex__YAHXZ();
+    }
+    if (yychar < 1) {
+      lVar12 = 0;
+      yychar = 0;
+    }
+    else if ((uint)yychar < 0x158) {
+      lVar12 = (longlong)(char)(&DAT_8210eeb0)[yychar];
+    }
+    else {
+      lVar12 = 0x76;
+    }
+    uVar14 = sVar1 + lVar12;
+    if ((((longlong)uVar14 < 0) || (0x5b5 < (int)uVar14)) ||
+       (iVar20 = (int)((uVar14 & 0xffffffff) << 1),
+       (int)*(short *)(&DAT_82110228 + iVar20) != (int)lVar12)) goto LAB_827e0cd8;
+    sVar1 = *(short *)(&DAT_8210f6b8 + iVar20);
+    uVar14 = (ulonglong)sVar1;
+    if (sVar1 < 0) {
+      if (sVar1 == -0x8000) goto LAB_827e0cec;
+      uVar14 = -uVar14;
+      goto LAB_827e0a3c;
+    }
+    if (sVar1 == 0) goto LAB_827e0cec;
+    if (sVar1 == 0x105) {
+LAB_827e24bc:
+      __restgprlr_14(0);
+      return;
+    }
+    if (yychar != 0) {
+      yychar = -2;
+    }
+    lVar23 = lVar23 + 8;
+    *(undefined8 *)lVar23 = _yylval;
+    uVar22 = uVar14;
+    if (iVar16 != 0) {
+      iVar16 = iVar16 + -1;
+    }
+  } while( true );
+code_r0x827e0dac:
+  uVar14 = -(longlong)sVar1;
+LAB_827e0a3c:
+  iVar11 = (int)((uVar14 & 0xffffffff) << 1);
+  uVar22 = (ulonglong)*(short *)(&DAT_8210f118 + iVar11);
+  puVar24 = (undefined4 *)lVar23;
+  if (0 < *(short *)(&DAT_8210f118 + iVar11)) {
+    local_880 = *(ulonglong *)((int)puVar24 + (8 - (int)((uVar22 & 0xffffffff) << 3)));
+  }
+  iVar20 = (int)lVar25;
+  switch((int)uVar14 + -1) {
+  case 0:
+    DAT_848450f4 = _node2___YA_ATsval_u__W4scriptInstance_t__T1_1_Z
+                             (DAT_848450e8,puVar24[-2],*puVar24);
+    goto switchD_827e0a84_caseD_5d;
+  case 1:
+    DAT_848450f4 = _node1__YA_ATsval_u__W4scriptInstance_t__ET1__Z(DAT_848450e8,0x45,*puVar24);
+    goto switchD_827e0a84_caseD_5d;
+  case 2:
+  case 3:
+    DAT_848450f4 = _node1__YA_ATsval_u__W4scriptInstance_t__ET1__Z(DAT_848450e8,0x58,*puVar24);
+    goto switchD_827e0a84_caseD_5d;
+  case 4:
+    uVar9 = _node_pos__YA_ATsval_u__I_Z(puVar24[1]);
+    uVar10 = _node2__YA_ATsval_u__W4scriptInstance_t__ET1_1_Z(DAT_848450e8,8,*puVar24,uVar9);
+    break;
+  case 5:
+    uVar9 = _node_pos__YA_ATsval_u__I_Z(puVar24[-1]);
+    uVar8 = _node_pos__YA_ATsval_u__I_Z(puVar24[1]);
+    uVar7 = _node_pos__YA_ATsval_u__I_Z(puVar24[-3]);
+    uVar10 = _node5__YA_ATsval_u__W4scriptInstance_t__ET1_1111_Z
+                       (DAT_848450e8,0x33,puVar24[-4],*puVar24,uVar7,uVar8,uVar9);
+    local_880 = (ulonglong)(uint)puVar24[-1];
+    break;
+  case 6:
+    uVar9 = _node_pos__YA_ATsval_u__I_Z(puVar24[-1]);
+    uVar8 = _node_pos__YA_ATsval_u__I_Z(puVar24[1]);
+    uVar7 = _node_pos__YA_ATsval_u__I_Z(puVar24[-3]);
+    uVar10 = _node5__YA_ATsval_u__W4scriptInstance_t__ET1_1111_Z
+                       (DAT_848450e8,0x34,puVar24[-4],*puVar24,uVar7,uVar8,uVar9);
+    local_880 = (ulonglong)(uint)puVar24[-1];
+    break;
+  case 7:
+    uVar9 = _node_pos__YA_ATsval_u__I_Z(puVar24[-1]);
+    uVar8 = _node1___YA_ATsval_u__W4scriptInstance_t__H_Z(DAT_848450e8,0x43);
+    uVar10 = _node4__YA_ATsval_u__W4scriptInstance_t__ET1_111_Z
+                       (DAT_848450e8,0x35,puVar24[-4],*puVar24,uVar8,uVar9);
+    local_880 = (ulonglong)(uint)puVar24[-1];
+    break;
+  case 8:
+    uVar9 = _node_pos__YA_ATsval_u__I_Z(puVar24[-1]);
+    uVar8 = _node1___YA_ATsval_u__W4scriptInstance_t__H_Z(DAT_848450e8,0x44);
+    uVar10 = _node4__YA_ATsval_u__W4scriptInstance_t__ET1_111_Z
+                       (DAT_848450e8,0x35,puVar24[-4],*puVar24,uVar8,uVar9);
+    local_880 = (ulonglong)(uint)puVar24[-1];
+    break;
+  case 9:
+    uVar9 = _node_pos__YA_ATsval_u__I_Z(puVar24[-1]);
+    uVar8 = _node1___YA_ATsval_u__W4scriptInstance_t__H_Z(DAT_848450e8,0x45);
+    uVar10 = _node4__YA_ATsval_u__W4scriptInstance_t__ET1_111_Z
+                       (DAT_848450e8,0x35,puVar24[-4],*puVar24,uVar8,uVar9);
+    local_880 = (ulonglong)(uint)puVar24[-1];
+    break;
+  case 10:
+    uVar9 = _node_pos__YA_ATsval_u__I_Z(puVar24[-1]);
+    uVar8 = _node1___YA_ATsval_u__W4scriptInstance_t__H_Z(DAT_848450e8,0x46);
+    uVar10 = _node4__YA_ATsval_u__W4scriptInstance_t__ET1_111_Z
+                       (DAT_848450e8,0x35,puVar24[-4],*puVar24,uVar8,uVar9);
+    local_880 = (ulonglong)(uint)puVar24[-1];
+    break;
+  case 0xb:
+    uVar9 = _node_pos__YA_ATsval_u__I_Z(puVar24[-1]);
+    uVar8 = _node1___YA_ATsval_u__W4scriptInstance_t__H_Z(DAT_848450e8,0x47);
+    uVar10 = _node4__YA_ATsval_u__W4scriptInstance_t__ET1_111_Z
+                       (DAT_848450e8,0x35,puVar24[-4],*puVar24,uVar8,uVar9);
+    local_880 = (ulonglong)(uint)puVar24[-1];
+    break;
+  case 0xc:
+    uVar9 = _node_pos__YA_ATsval_u__I_Z(puVar24[-1]);
+    uVar8 = _node1___YA_ATsval_u__W4scriptInstance_t__H_Z(DAT_848450e8,0x48);
+    uVar10 = _node4__YA_ATsval_u__W4scriptInstance_t__ET1_111_Z
+                       (DAT_848450e8,0x35,puVar24[-4],*puVar24,uVar8,uVar9);
+    local_880 = (ulonglong)(uint)puVar24[-1];
+    break;
+  case 0xd:
+    uVar9 = _node_pos__YA_ATsval_u__I_Z(puVar24[-1]);
+    uVar8 = _node1___YA_ATsval_u__W4scriptInstance_t__H_Z(DAT_848450e8,0x49);
+    uVar10 = _node4__YA_ATsval_u__W4scriptInstance_t__ET1_111_Z
+                       (DAT_848450e8,0x35,puVar24[-4],*puVar24,uVar8,uVar9);
+    local_880 = (ulonglong)(uint)puVar24[-1];
+    break;
+  case 0xe:
+    uVar9 = _node_pos__YA_ATsval_u__I_Z(puVar24[-1]);
+    uVar8 = _node1___YA_ATsval_u__W4scriptInstance_t__H_Z(DAT_848450e8,0x4a);
+    uVar10 = _node4__YA_ATsval_u__W4scriptInstance_t__ET1_111_Z
+                       (DAT_848450e8,0x35,puVar24[-4],*puVar24,uVar8,uVar9);
+    local_880 = (ulonglong)(uint)puVar24[-1];
+    break;
+  case 0xf:
+    uVar9 = _node_pos__YA_ATsval_u__I_Z(puVar24[-1]);
+    uVar8 = _node1___YA_ATsval_u__W4scriptInstance_t__H_Z(DAT_848450e8,0x4b);
+    uVar10 = _node4__YA_ATsval_u__W4scriptInstance_t__ET1_111_Z
+                       (DAT_848450e8,0x35,puVar24[-4],*puVar24,uVar8,uVar9);
+    local_880 = (ulonglong)(uint)puVar24[-1];
+    break;
+  case 0x10:
+    uVar9 = _node_pos__YA_ATsval_u__I_Z(puVar24[-1]);
+    uVar8 = _node1___YA_ATsval_u__W4scriptInstance_t__H_Z(DAT_848450e8,0x4c);
+    uVar10 = _node4__YA_ATsval_u__W4scriptInstance_t__ET1_111_Z
+                       (DAT_848450e8,0x35,puVar24[-4],*puVar24,uVar8,uVar9);
+    local_880 = (ulonglong)(uint)puVar24[-1];
+    break;
+  case 0x11:
+    uVar9 = _node_pos__YA_ATsval_u__I_Z(puVar24[-1]);
+    uVar8 = _node1___YA_ATsval_u__W4scriptInstance_t__H_Z(DAT_848450e8,0x4d);
+    uVar10 = _node4__YA_ATsval_u__W4scriptInstance_t__ET1_111_Z
+                       (DAT_848450e8,0x35,puVar24[-4],*puVar24,uVar8,uVar9);
+    local_880 = (ulonglong)(uint)puVar24[-1];
+    break;
+  case 0x12:
+    uVar9 = _node_pos__YA_ATsval_u__I_Z(puVar24[-1]);
+    uVar8 = _node1___YA_ATsval_u__W4scriptInstance_t__H_Z(DAT_848450e8,0x4e);
+    uVar10 = _node4__YA_ATsval_u__W4scriptInstance_t__ET1_111_Z
+                       (DAT_848450e8,0x35,puVar24[-4],*puVar24,uVar8,uVar9);
+    local_880 = (ulonglong)(uint)puVar24[-1];
+    break;
+  case 0x13:
+    uVar9 = _node_pos__YA_ATsval_u__I_Z(puVar24[-1]);
+    uVar8 = _node1___YA_ATsval_u__W4scriptInstance_t__H_Z(DAT_848450e8,0x4f);
+    uVar10 = _node4__YA_ATsval_u__W4scriptInstance_t__ET1_111_Z
+                       (DAT_848450e8,0x35,puVar24[-4],*puVar24,uVar8,uVar9);
+    local_880 = (ulonglong)(uint)puVar24[-1];
+    break;
+  case 0x14:
+    uVar9 = _node_pos__YA_ATsval_u__I_Z(puVar24[-1]);
+    uVar8 = _node1___YA_ATsval_u__W4scriptInstance_t__H_Z(DAT_848450e8,0x50);
+    uVar10 = _node4__YA_ATsval_u__W4scriptInstance_t__ET1_111_Z
+                       (DAT_848450e8,0x35,puVar24[-4],*puVar24,uVar8,uVar9);
+    local_880 = (ulonglong)(uint)puVar24[-1];
+    break;
+  case 0x15:
+    uVar9 = _node_pos__YA_ATsval_u__I_Z(puVar24[-1]);
+    uVar8 = _node1___YA_ATsval_u__W4scriptInstance_t__H_Z(DAT_848450e8,0x51);
+    uVar10 = _node4__YA_ATsval_u__W4scriptInstance_t__ET1_111_Z
+                       (DAT_848450e8,0x35,puVar24[-4],*puVar24,uVar8,uVar9);
+    local_880 = (ulonglong)(uint)puVar24[-1];
+    break;
+  case 0x16:
+    uVar9 = _node_pos__YA_ATsval_u__I_Z(puVar24[-1]);
+    uVar8 = _node1___YA_ATsval_u__W4scriptInstance_t__H_Z(DAT_848450e8,0x52);
+    uVar10 = _node4__YA_ATsval_u__W4scriptInstance_t__ET1_111_Z
+                       (DAT_848450e8,0x35,puVar24[-4],*puVar24,uVar8,uVar9);
+    local_880 = (ulonglong)(uint)puVar24[-1];
+    break;
+  case 0x17:
+    uVar9 = _node_pos__YA_ATsval_u__I_Z(puVar24[1]);
+    uVar10 = _node2__YA_ATsval_u__W4scriptInstance_t__ET1_1_Z(DAT_848450e8,0x36,*puVar24,uVar9);
+    break;
+  case 0x18:
+    uVar9 = _node_pos__YA_ATsval_u__I_Z(puVar24[1]);
+    uVar10 = _node2__YA_ATsval_u__W4scriptInstance_t__ET1_1_Z(DAT_848450e8,0x37,*puVar24,uVar9);
+    break;
+  case 0x19:
+    uVar10 = _node1__YA_ATsval_u__W4scriptInstance_t__ET1__Z(DAT_848450e8,0x45,*puVar24);
+    break;
+  case 0x1a:
+  case 0x5e:
+  case 0x69:
+  case 0x72:
+    uVar10 = _node0__YA_ATsval_u__W4scriptInstance_t__E_Z(DAT_848450e8,0);
+    break;
+  case 0x1b:
+  case 0x1c:
+    uVar10 = SL_ConvertToLowercase(*puVar24,DAT_848410c9,0xe);
+    *puVar24 = uVar10;
+    break;
+  case 0x1d:
+    uVar10 = SL_ConvertToLowercase(*puVar24,DAT_848410c9,0xe);
+    *puVar24 = uVar10;
+    uVar9 = _node_pos__YA_ATsval_u__I_Z(puVar24[-3]);
+    uVar10 = _node3__YA_ATsval_u__W4scriptInstance_t__ET1_11_Z
+                       (DAT_848450e8,0x17,puVar24[-4],*puVar24,uVar9);
+    *(int *)(&DAT_8456ed4c + DAT_848450e8 * 0x34) =
+         *(int *)(&DAT_8456ed4c + DAT_848450e8 * 0x34) + 1;
+    break;
+  case 0x1e:
+    uVar10 = SL_ConvertToLowercase(*puVar24,DAT_848410c9,0xe);
+    *puVar24 = uVar10;
+    uVar9 = _node_pos__YA_ATsval_u__I_Z(puVar24[1]);
+    uVar10 = _node2__YA_ATsval_u__W4scriptInstance_t__ET1_1_Z(DAT_848450e8,0x16,*puVar24,uVar9);
+    break;
+  case 0x1f:
+    uVar10 = SL_ConvertToLowercase(*puVar24,DAT_848410c9,0xe);
+    *puVar24 = uVar10;
+    uVar9 = _node_pos__YA_ATsval_u__I_Z(puVar24[-3]);
+    uVar10 = _node3__YA_ATsval_u__W4scriptInstance_t__ET1_11_Z
+                       (DAT_848450e8,0x17,puVar24[-4],*puVar24,uVar9);
+    local_880 = (ulonglong)(uint)puVar24[-1];
+    *(int *)(&DAT_8456ed4c + DAT_848450e8 * 0x34) =
+         *(int *)(&DAT_8456ed4c + DAT_848450e8 * 0x34) + 1;
+    break;
+  case 0x20:
+    uVar10 = SL_ConvertToLowercase(*puVar24,DAT_848410c9,0xe);
+    *puVar24 = uVar10;
+    uVar9 = _node_pos__YA_ATsval_u__I_Z(puVar24[-1]);
+    uVar10 = _node2__YA_ATsval_u__W4scriptInstance_t__ET1_1_Z(DAT_848450e8,0x16,*puVar24,uVar9);
+    break;
+  case 0x21:
+  case 0x37:
+    uVar9 = _node_pos__YA_ATsval_u__I_Z(puVar24[1]);
+    uVar10 = _node2__YA_ATsval_u__W4scriptInstance_t__ET1_1_Z(DAT_848450e8,0x14,*puVar24,uVar9);
+    break;
+  case 0x22:
+    uVar9 = _node_pos__YA_ATsval_u__I_Z(puVar24[-3]);
+    uVar10 = _node2__YA_ATsval_u__W4scriptInstance_t__ET1_1_Z(DAT_848450e8,0x18,puVar24[-4],uVar9);
+    break;
+  case 0x23:
+    uVar9 = _node_pos__YA_ATsval_u__I_Z(puVar24[1]);
+    uVar10 = _node2__YA_ATsval_u__W4scriptInstance_t__ET1_1_Z(DAT_848450e8,0x1c,*puVar24,uVar9);
+    break;
+  case 0x24:
+    uVar9 = _node_pos__YA_ATsval_u__I_Z(puVar24[1]);
+    uVar8 = _node_pos__YA_ATsval_u__I_Z(puVar24[-1]);
+    uVar10 = _node3__YA_ATsval_u__W4scriptInstance_t__ET1_11_Z
+                       (DAT_848450e8,0x20,*puVar24,uVar8,uVar9);
+    local_880 = (ulonglong)(uint)puVar24[1];
+    break;
+  case 0x25:
+    uVar9 = _node_pos__YA_ATsval_u__I_Z(puVar24[-3]);
+    uVar10 = _node3__YA_ATsval_u__W4scriptInstance_t__ET1_11_Z
+                       (DAT_848450e8,0x19,puVar24[-6],puVar24[-2],uVar9);
+    local_880 = (ulonglong)(uint)puVar24[-3];
+    break;
+  case 0x26:
+    uVar9 = _node_pos__YA_ATsval_u__I_Z(puVar24[-3]);
+    uVar8 = _node_pos__YA_ATsval_u__I_Z(puVar24[-7]);
+    uVar10 = _node5__YA_ATsval_u__W4scriptInstance_t__ET1_1111_Z
+                       (DAT_848450e8,0x1a,puVar24[-8],puVar24[-6],puVar24[-2],uVar8,uVar9);
+    local_880 = (ulonglong)(uint)puVar24[-3];
+    break;
+  case 0x27:
+    uVar9 = _node_pos__YA_ATsval_u__I_Z(puVar24[-3]);
+    uVar10 = _node2__YA_ATsval_u__W4scriptInstance_t__ET1_1_Z(DAT_848450e8,0x32,puVar24[-2],uVar9);
+    break;
+  case 0x28:
+  case 0x2e:
+    uVar9 = _node_pos__YA_ATsval_u__I_Z(puVar24[1]);
+    uVar10 = _node2__YA_ATsval_u__W4scriptInstance_t__ET1_1_Z(DAT_848450e8,9,*puVar24,uVar9);
+    break;
+  case 0x29:
+    uVar9 = _node_pos__YA_ATsval_u__I_Z(puVar24[1]);
+    uVar10 = _node2__YA_ATsval_u__W4scriptInstance_t__ET1_1_Z(DAT_848450e8,10,*puVar24,uVar9);
+    break;
+  case 0x2a:
+    uVar9 = _node_pos__YA_ATsval_u__I_Z(puVar24[-1]);
+    uVar10 = _node2__YA_ATsval_u__W4scriptInstance_t__ET1_1_Z(DAT_848450e8,0xb,*puVar24,uVar9);
+    break;
+  case 0x2b:
+    uVar9 = _node_pos__YA_ATsval_u__I_Z(puVar24[-1]);
+    uVar10 = _node2__YA_ATsval_u__W4scriptInstance_t__ET1_1_Z(DAT_848450e8,0xc,*puVar24,uVar9);
+    break;
+  case 0x2c:
+    uVar9 = _node_pos__YA_ATsval_u__I_Z(puVar24[1]);
+    uVar10 = _node2__YA_ATsval_u__W4scriptInstance_t__ET1_1_Z(DAT_848450e8,0xd,*puVar24,uVar9);
+    break;
+  case 0x2d:
+    uVar9 = _node_pos__YA_ATsval_u__I_Z(puVar24[1]);
+    uVar10 = _node2__YA_ATsval_u__W4scriptInstance_t__ET1_1_Z(DAT_848450e8,0xe,*puVar24,uVar9);
+    break;
+  case 0x2f:
+    uVar10 = _node1__YA_ATsval_u__W4scriptInstance_t__ET1__Z(DAT_848450e8,0x15,*puVar24);
+    break;
+  case 0x30:
+    uVar9 = _node_pos__YA_ATsval_u__I_Z(puVar24[1]);
+    uVar10 = _node2__YA_ATsval_u__W4scriptInstance_t__ET1_1_Z(DAT_848450e8,0x13,*puVar24,uVar9);
+    break;
+  case 0x31:
+    uVar9 = _node_pos__YA_ATsval_u__I_Z(puVar24[1]);
+    uVar10 = _node1__YA_ATsval_u__W4scriptInstance_t__ET1__Z(DAT_848450e8,0x23,uVar9);
+    break;
+  case 0x32:
+    uVar9 = _node_pos__YA_ATsval_u__I_Z(puVar24[1]);
+    uVar10 = _node1__YA_ATsval_u__W4scriptInstance_t__ET1__Z(DAT_848450e8,0x24,uVar9);
+    break;
+  case 0x33:
+    uVar9 = _node_pos__YA_ATsval_u__I_Z(puVar24[1]);
+    uVar10 = _node1__YA_ATsval_u__W4scriptInstance_t__ET1__Z(DAT_848450e8,0x26,uVar9);
+    break;
+  case 0x34:
+    uVar9 = _node_pos__YA_ATsval_u__I_Z(puVar24[1]);
+    uVar10 = _node1__YA_ATsval_u__W4scriptInstance_t__ET1__Z(DAT_848450e8,0x27,uVar9);
+    break;
+  case 0x35:
+    uVar9 = _node_pos__YA_ATsval_u__I_Z(puVar24[1]);
+    uVar10 = _node1__YA_ATsval_u__W4scriptInstance_t__ET1__Z(DAT_848450e8,0x28,uVar9);
+    break;
+  case 0x36:
+    uVar9 = _node_pos__YA_ATsval_u__I_Z(puVar24[-1]);
+    uVar10 = _node2__YA_ATsval_u__W4scriptInstance_t__ET1_1_Z(DAT_848450e8,0x38,puVar24[-2],uVar9);
+    local_880 = (ulonglong)(uint)puVar24[1];
+    break;
+  case 0x38:
+    uVar9 = _node_pos__YA_ATsval_u__I_Z(puVar24[-1]);
+    uVar10 = _node1__YA_ATsval_u__W4scriptInstance_t__ET1__Z(DAT_848450e8,0x46,uVar9);
+    break;
+  case 0x39:
+    uVar10 = SL_ConvertToLowercase(*puVar24,DAT_848410c9,0xe);
+    *puVar24 = uVar10;
+    uVar9 = _node_pos__YA_ATsval_u__I_Z(puVar24[1]);
+    uVar10 = _node2__YA_ATsval_u__W4scriptInstance_t__ET1_1_Z(DAT_848450e8,0x47,*puVar24,uVar9);
+    break;
+  case 0x3a:
+    uVar10 = SL_ConvertToLowercase(puVar24[-4],DAT_848410c9,0xe);
+    puVar24[-4] = uVar10;
+    uVar10 = SL_ConvertToLowercase(*puVar24,DAT_848410c9,0xe);
+    *puVar24 = uVar10;
+    uVar9 = _node_pos__YA_ATsval_u__I_Z(puVar24[-3]);
+    uVar10 = _node3__YA_ATsval_u__W4scriptInstance_t__ET1_11_Z
+                       (DAT_848450e8,0x48,*puVar24,puVar24[-4],uVar9);
+    break;
+  case 0x3b:
+    uVar9 = _node_pos__YA_ATsval_u__I_Z(puVar24[1]);
+    uVar10 = _node1__YA_ATsval_u__W4scriptInstance_t__ET1__Z(DAT_848450e8,0x4d,uVar9);
+    break;
+  case 0x3c:
+    uVar9 = _node_pos__YA_ATsval_u__I_Z(puVar24[1]);
+    uVar10 = _node1__YA_ATsval_u__W4scriptInstance_t__ET1__Z(DAT_848450e8,0x4e,uVar9);
+    break;
+  case 0x3d:
+    uVar9 = _node_pos__YA_ATsval_u__I_Z(puVar24[1]);
+    uVar10 = _node1__YA_ATsval_u__W4scriptInstance_t__ET1__Z(DAT_848450e8,0x4f,uVar9);
+    break;
+  case 0x3e:
+    uVar9 = _node_pos__YA_ATsval_u__I_Z(puVar24[-5]);
+    uVar10 = _node3__YA_ATsval_u__W4scriptInstance_t__ET1_11_Z
+                       (DAT_848450e8,0x50,puVar24[-8],puVar24[-2],uVar9);
+    break;
+  case 0x3f:
+    uVar10 = SL_ConvertToLowercase(*puVar24,DAT_848410c9,0xe);
+    *puVar24 = uVar10;
+    uVar9 = _node_pos__YA_ATsval_u__I_Z(puVar24[-3]);
+    uVar10 = _node3__YA_ATsval_u__W4scriptInstance_t__ET1_11_Z
+                       (DAT_848450e8,0x11,puVar24[-4],*puVar24,uVar9);
+    local_880 = (ulonglong)(uint)puVar24[1];
+    break;
+  case 0x40:
+    uVar9 = _node_pos__YA_ATsval_u__I_Z(puVar24[-1]);
+    uVar8 = _node_pos__YA_ATsval_u__I_Z(puVar24[-5]);
+    uVar10 = _node4__YA_ATsval_u__W4scriptInstance_t__ET1_111_Z
+                       (DAT_848450e8,0xf,puVar24[-6],puVar24[-2],uVar8,uVar9);
+    local_880 = (ulonglong)(uint)puVar24[-3];
+    break;
+  case 0x41:
+    uVar10 = SL_ConvertToLowercase(*puVar24,DAT_848410c9,0xe);
+    *puVar24 = uVar10;
+    uVar9 = _node_pos__YA_ATsval_u__I_Z(puVar24[1]);
+    uVar10 = _node2__YA_ATsval_u__W4scriptInstance_t__ET1_1_Z(DAT_848450e8,5,*puVar24,uVar9);
+    break;
+  case 0x42:
+    uVar10 = SL_ConvertToLowercase(*puVar24,DAT_848410c9,0xe);
+    *puVar24 = uVar10;
+    uVar9 = _node_pos__YA_ATsval_u__I_Z(puVar24[-1]);
+    uVar10 = _node2__YA_ATsval_u__W4scriptInstance_t__ET1_1_Z(DAT_848450e8,0x55,*puVar24,uVar9);
+    break;
+  case 0x43:
+    uVar9 = _node_pos__YA_ATsval_u__I_Z(puVar24[-3]);
+    uVar10 = _node2__YA_ATsval_u__W4scriptInstance_t__ET1_1_Z(DAT_848450e8,0x39,puVar24[-4],uVar9);
+    local_880 = (ulonglong)(uint)puVar24[1];
+    break;
+  case 0x44:
+    uVar9 = _node_pos__YA_ATsval_u__I_Z(puVar24[1]);
+    uVar8 = _node_pos__YA_ATsval_u__I_Z(puVar24[-1]);
+    uVar10 = _node4__YA_ATsval_u__W4scriptInstance_t__ET1_111_Z
+                       (DAT_848450e8,2,puVar24[-4],*puVar24,uVar8,uVar9);
+    break;
+  case 0x45:
+    uVar9 = _node_pos__YA_ATsval_u__I_Z(puVar24[-1]);
+    uVar10 = _node2__YA_ATsval_u__W4scriptInstance_t__ET1_1_Z(DAT_848450e8,0x1d,*puVar24,uVar9);
+    break;
+  case 0x46:
+    uVar9 = _node_pos__YA_ATsval_u__I_Z(puVar24[1]);
+    uVar10 = _node1__YA_ATsval_u__W4scriptInstance_t__ET1__Z(DAT_848450e8,0x1e,uVar9);
+    break;
+  case 0x47:
+    uVar9 = _node_pos__YA_ATsval_u__I_Z(puVar24[-1]);
+    uVar8 = _node_pos__YA_ATsval_u__I_Z(puVar24[1]);
+    uVar10 = _node3__YA_ATsval_u__W4scriptInstance_t__ET1_11_Z
+                       (DAT_848450e8,0x1f,*puVar24,uVar8,uVar9);
+    break;
+  case 0x48:
+    uVar9 = _node_pos__YA_ATsval_u__I_Z(puVar24[-1]);
+    uVar10 = _node2__YA_ATsval_u__W4scriptInstance_t__ET1_1_Z(DAT_848450e8,0x2d,puVar24[-2],uVar9);
+    break;
+  case 0x49:
+    uVar9 = _node_pos__YA_ATsval_u__I_Z(puVar24[-1]);
+    uVar10 = _node2__YA_ATsval_u__W4scriptInstance_t__ET1_1_Z(DAT_848450e8,0x2e,puVar24[-2],uVar9);
+    break;
+  case 0x4a:
+    uVar9 = _node_pos__YA_ATsval_u__I_Z(puVar24[-1]);
+    uVar8 = _node1___YA_ATsval_u__W4scriptInstance_t__H_Z(DAT_848450e8,0x43);
+    uVar10 = _node4__YA_ATsval_u__W4scriptInstance_t__ET1_111_Z
+                       (DAT_848450e8,0x2f,puVar24[-4],*puVar24,uVar8,uVar9);
+    break;
+  case 0x4b:
+    uVar9 = _node_pos__YA_ATsval_u__I_Z(puVar24[-1]);
+    uVar8 = _node1___YA_ATsval_u__W4scriptInstance_t__H_Z(DAT_848450e8,0x44);
+    uVar10 = _node4__YA_ATsval_u__W4scriptInstance_t__ET1_111_Z
+                       (DAT_848450e8,0x2f,puVar24[-4],*puVar24,uVar8,uVar9);
+    break;
+  case 0x4c:
+    uVar9 = _node_pos__YA_ATsval_u__I_Z(puVar24[-1]);
+    uVar8 = _node1___YA_ATsval_u__W4scriptInstance_t__H_Z(DAT_848450e8,0x45);
+    uVar10 = _node4__YA_ATsval_u__W4scriptInstance_t__ET1_111_Z
+                       (DAT_848450e8,0x2f,puVar24[-4],*puVar24,uVar8,uVar9);
+    break;
+  case 0x4d:
+    uVar9 = _node_pos__YA_ATsval_u__I_Z(puVar24[-1]);
+    uVar8 = _node1___YA_ATsval_u__W4scriptInstance_t__H_Z(DAT_848450e8,0x4c);
+    uVar10 = _node4__YA_ATsval_u__W4scriptInstance_t__ET1_111_Z
+                       (DAT_848450e8,0x2f,puVar24[-4],*puVar24,uVar8,uVar9);
+    break;
+  case 0x4e:
+    uVar9 = _node_pos__YA_ATsval_u__I_Z(puVar24[-1]);
+    uVar8 = _node1___YA_ATsval_u__W4scriptInstance_t__H_Z(DAT_848450e8,0x4d);
+    uVar10 = _node4__YA_ATsval_u__W4scriptInstance_t__ET1_111_Z
+                       (DAT_848450e8,0x2f,puVar24[-4],*puVar24,uVar8,uVar9);
+    break;
+  case 0x4f:
+    uVar9 = _node_pos__YA_ATsval_u__I_Z(puVar24[-1]);
+    uVar8 = _node1___YA_ATsval_u__W4scriptInstance_t__H_Z(DAT_848450e8,0x4e);
+    uVar10 = _node4__YA_ATsval_u__W4scriptInstance_t__ET1_111_Z
+                       (DAT_848450e8,0x2f,puVar24[-4],*puVar24,uVar8,uVar9);
+    break;
+  case 0x50:
+    uVar9 = _node_pos__YA_ATsval_u__I_Z(puVar24[-1]);
+    uVar8 = _node1___YA_ATsval_u__W4scriptInstance_t__H_Z(DAT_848450e8,0x4f);
+    uVar10 = _node4__YA_ATsval_u__W4scriptInstance_t__ET1_111_Z
+                       (DAT_848450e8,0x2f,puVar24[-4],*puVar24,uVar8,uVar9);
+    break;
+  case 0x51:
+    uVar9 = _node_pos__YA_ATsval_u__I_Z(puVar24[-1]);
+    uVar8 = _node1___YA_ATsval_u__W4scriptInstance_t__H_Z(DAT_848450e8,0x50);
+    uVar10 = _node4__YA_ATsval_u__W4scriptInstance_t__ET1_111_Z
+                       (DAT_848450e8,0x2f,puVar24[-4],*puVar24,uVar8,uVar9);
+    break;
+  case 0x52:
+    uVar9 = _node_pos__YA_ATsval_u__I_Z(puVar24[-1]);
+    uVar8 = _node1___YA_ATsval_u__W4scriptInstance_t__H_Z(DAT_848450e8,0x51);
+    uVar10 = _node4__YA_ATsval_u__W4scriptInstance_t__ET1_111_Z
+                       (DAT_848450e8,0x2f,puVar24[-4],*puVar24,uVar8,uVar9);
+    break;
+  case 0x53:
+    uVar9 = _node_pos__YA_ATsval_u__I_Z(puVar24[-1]);
+    uVar8 = _node1___YA_ATsval_u__W4scriptInstance_t__H_Z(DAT_848450e8,0x52);
+    uVar10 = _node4__YA_ATsval_u__W4scriptInstance_t__ET1_111_Z
+                       (DAT_848450e8,0x2f,puVar24[-4],*puVar24,uVar8,uVar9);
+    break;
+  case 0x54:
+    uVar9 = _node_pos__YA_ATsval_u__I_Z(puVar24[-5]);
+    uVar8 = _node_pos__YA_ATsval_u__I_Z(puVar24[-7]);
+    uVar10 = _node4__YA_ATsval_u__W4scriptInstance_t__ET1_111_Z
+                       (DAT_848450e8,0x3b,puVar24[-8],puVar24[-2],uVar8,uVar9);
+    break;
+  case 0x55:
+    uVar9 = _node_pos__YA_ATsval_u__I_Z(puVar24[-5]);
+    uVar8 = _node_pos__YA_ATsval_u__I_Z(puVar24[-7]);
+    uVar10 = _node4__YA_ATsval_u__W4scriptInstance_t__ET1_111_Z
+                       (DAT_848450e8,0x3c,puVar24[-8],puVar24[-2],uVar8,uVar9);
+    break;
+  case 0x56:
+    uVar9 = _node_pos__YA_ATsval_u__I_Z(puVar24[1]);
+    uVar10 = _node1__YA_ATsval_u__W4scriptInstance_t__ET1__Z(DAT_848450e8,0x3d,uVar9);
+    break;
+  case 0x57:
+    uVar9 = _node_pos__YA_ATsval_u__I_Z(puVar24[-5]);
+    uVar8 = _node_pos__YA_ATsval_u__I_Z(puVar24[-7]);
+    uVar10 = _node4__YA_ATsval_u__W4scriptInstance_t__ET1_111_Z
+                       (DAT_848450e8,0x3e,puVar24[-8],puVar24[-2],uVar8,uVar9);
+    break;
+  case 0x58:
+    uVar9 = _node_pos__YA_ATsval_u__I_Z(puVar24[-1]);
+    uVar8 = _node_pos__YA_ATsval_u__I_Z(puVar24[-7]);
+    uVar10 = _node4__YA_ATsval_u__W4scriptInstance_t__ET1_111_Z
+                       (DAT_848450e8,0x3f,puVar24[-8],puVar24[-2],uVar8,uVar9);
+    break;
+  case 0x59:
+    uVar9 = _node_pos__YA_ATsval_u__I_Z(puVar24[1]);
+    uVar10 = _node1__YA_ATsval_u__W4scriptInstance_t__ET1__Z(DAT_848450e8,0x43,uVar9);
+    break;
+  case 0x5a:
+    uVar9 = _node_pos__YA_ATsval_u__I_Z(puVar24[1]);
+    uVar10 = _node1__YA_ATsval_u__W4scriptInstance_t__ET1__Z(DAT_848450e8,0x44,uVar9);
+    break;
+  case 0x5b:
+    uVar9 = _node_pos__YA_ATsval_u__I_Z(puVar24[1]);
+    uVar10 = _node1__YA_ATsval_u__W4scriptInstance_t__ET1__Z(DAT_848450e8,0x51,uVar9);
+    break;
+  case 0x5c:
+    uVar10 = _node1__YA_ATsval_u__W4scriptInstance_t__ET1__Z(DAT_848450e8,0x1b,*puVar24);
+    break;
+  default:
+    goto switchD_827e0a84_caseD_5d;
+  case 0x61:
+    uVar9 = _node_pos__YA_ATsval_u__I_Z(puVar24[1]);
+    uVar8 = _node_pos__YA_ATsval_u__I_Z(puVar24[-3]);
+    uVar10 = _node3__YA_ATsval_u__W4scriptInstance_t__ET1_11_Z
+                       (DAT_848450e8,0x30,puVar24[-2],uVar8,uVar9);
+    break;
+  case 0x62:
+    uVar9 = _node_pos__YA_ATsval_u__I_Z(puVar24[-3]);
+    uVar10 = _node4__YA_ATsval_u__W4scriptInstance_t__ET1_111_Z
+                       (DAT_848450e8,0x29,puVar24[-4],*puVar24,uVar9,DAT_848450f0);
+    break;
+  case 99:
+    uVar9 = _node_pos__YA_ATsval_u__I_Z(puVar24[-1]);
+    uVar8 = _node_pos__YA_ATsval_u__I_Z(puVar24[-7]);
+    iVar5 = DAT_848450e8;
+    uVar10 = *puVar24;
+    uVar2 = puVar24[-4];
+    uVar3 = puVar24[-8];
+    *(undefined4 *)(iVar20 + 0x54) = DAT_848450f0;
+    uVar10 = _node7__YA_ATsval_u__W4scriptInstance_t__ET1_111111_Z
+                       (iVar5,0x2a,uVar3,uVar2,uVar10,uVar8,uVar9);
+    break;
+  case 100:
+    uVar9 = _node_pos__YA_ATsval_u__I_Z(puVar24[-3]);
+    uVar8 = _node_pos__YA_ATsval_u__I_Z(puVar24[-0xb]);
+    iVar5 = DAT_848450e8;
+    uVar10 = puVar24[-2];
+    uVar2 = puVar24[-6];
+    uVar3 = puVar24[-0xc];
+    *(undefined4 *)(iVar20 + 0x54) = DAT_848450f0;
+    uVar10 = _node7__YA_ATsval_u__W4scriptInstance_t__ET1_111111_Z
+                       (iVar5,0x2a,uVar3,uVar2,uVar10,uVar8,uVar9);
+    break;
+  case 0x65:
+    uVar9 = _node_pos__YA_ATsval_u__I_Z(puVar24[-7]);
+    uVar8 = _node_pos__YA_ATsval_u__I_Z(puVar24[-3]);
+    uVar10 = _node5__YA_ATsval_u__W4scriptInstance_t__ET1_1111_Z
+                       (DAT_848450e8,0x2b,puVar24[-4],*puVar24,uVar8,uVar9,DAT_848450f0);
+    break;
+  case 0x66:
+    uVar9 = _node_pos__YA_ATsval_u__I_Z(puVar24[-0xd]);
+    uVar8 = _node_pos__YA_ATsval_u__I_Z(puVar24[-7]);
+    uVar6 = DAT_848450f0;
+    iVar5 = DAT_848450e8;
+    uVar10 = *puVar24;
+    uVar2 = puVar24[-4];
+    uVar3 = puVar24[-8];
+    uVar4 = puVar24[-10];
+    *(undefined4 *)(iVar20 + 0x54) = DAT_848450f0;
+    *(undefined4 *)(iVar20 + 0x5c) = uVar6;
+    uVar10 = _node8__YA_ATsval_u__W4scriptInstance_t__ET1_1111111_Z
+                       (iVar5,0x2c,uVar4,uVar3,uVar2,uVar10,uVar8,uVar9);
+    break;
+  case 0x67:
+    uVar9 = _node_pos__YA_ATsval_u__I_Z(puVar24[-7]);
+    uVar10 = _node3__YA_ATsval_u__W4scriptInstance_t__ET1_11_Z
+                       (DAT_848450e8,0x40,puVar24[-8],puVar24[-2],uVar9);
+    break;
+  case 0x68:
+    uVar9 = _node_pos__YA_ATsval_u__I_Z(puVar24[-3]);
+    uVar10 = _node3__YA_ATsval_u__W4scriptInstance_t__ET1_11_Z
+                       (DAT_848450e8,0x31,puVar24[-2],uVar9,DAT_848450f0);
+    break;
+  case 0x6a:
+    uVar9 = _node_pos__YA_ATsval_u__I_Z(puVar24[-3]);
+    uVar10 = _node3__YA_ATsval_u__W4scriptInstance_t__ET1_11_Z
+                       (DAT_848450e8,0x41,puVar24[-2],uVar9,DAT_848450f0);
+    break;
+  case 0x6b:
+    uVar9 = _node_pos__YA_ATsval_u__I_Z(puVar24[-1]);
+    uVar10 = _node2__YA_ATsval_u__W4scriptInstance_t__ET1_1_Z(DAT_848450e8,0x42,uVar9,DAT_848450f0);
+    break;
+  case 0x6d:
+  case 0x81:
+    uVar10 = _append_node__YA_ATsval_u__W4scriptInstance_t__T1_1_Z
+                       (DAT_848450e8,puVar24[-2],*puVar24);
+    break;
+  case 0x6e:
+  case 0x76:
+  case 0x82:
+  case 0x85:
+    uVar9 = _node0__YA_ATsval_u__W4scriptInstance_t__E_Z(DAT_848450e8,0);
+    uVar10 = _linked_list_end__YA_ATsval_u__W4scriptInstance_t__T1__Z(DAT_848450e8,uVar9);
+    break;
+  case 0x6f:
+  case 0x7b:
+    uVar9 = _node_pos__YA_ATsval_u__I_Z(puVar24[1]);
+    uVar9 = _node2___YA_ATsval_u__W4scriptInstance_t__T1_1_Z(DAT_848450e8,*puVar24,uVar9);
+    uVar10 = _prepend_node__YA_ATsval_u__W4scriptInstance_t__T1_1_Z(DAT_848450e8,uVar9,puVar24[-4]);
+    break;
+  case 0x70:
+  case 0x7c:
+    uVar9 = _node0__YA_ATsval_u__W4scriptInstance_t__E_Z(DAT_848450e8,0);
+    uVar8 = _node_pos__YA_ATsval_u__I_Z(puVar24[1]);
+    uVar8 = _node2___YA_ATsval_u__W4scriptInstance_t__T1_1_Z(DAT_848450e8,*puVar24,uVar8);
+    uVar10 = _prepend_node__YA_ATsval_u__W4scriptInstance_t__T1_1_Z(DAT_848450e8,uVar8,uVar9);
+    break;
+  case 0x73:
+  case 0x77:
+    uVar10 = SL_ConvertToLowercase(*puVar24,DAT_848410c9,0xe);
+    *puVar24 = uVar10;
+  case 0x79:
+    uVar9 = _node_pos__YA_ATsval_u__I_Z(puVar24[1]);
+    uVar9 = _node2___YA_ATsval_u__W4scriptInstance_t__T1_1_Z(DAT_848450e8,*puVar24,uVar9);
+    uVar10 = _append_node__YA_ATsval_u__W4scriptInstance_t__T1_1_Z(DAT_848450e8,puVar24[-4],uVar9);
+    break;
+  case 0x74:
+    uVar10 = SL_ConvertToLowercase(*puVar24,DAT_848410c9,0xe);
+    *puVar24 = uVar10;
+  case 0x78:
+  case 0x7a:
+    uVar9 = _node_pos__YA_ATsval_u__I_Z(puVar24[1]);
+    uVar9 = _node2___YA_ATsval_u__W4scriptInstance_t__T1_1_Z(DAT_848450e8,*puVar24,uVar9);
+    uVar8 = _node0__YA_ATsval_u__W4scriptInstance_t__E_Z(DAT_848450e8,0);
+    uVar8 = _linked_list_end__YA_ATsval_u__W4scriptInstance_t__T1__Z(DAT_848450e8,uVar8);
+    uVar10 = _append_node__YA_ATsval_u__W4scriptInstance_t__T1_1_Z(DAT_848450e8,uVar8,uVar9);
+    break;
+  case 0x7d:
+    uVar10 = SL_ConvertToLowercase(puVar24[-0xc],DAT_848410c9,0xe);
+    puVar24[-0xc] = uVar10;
+    uVar9 = _node_pos__YA_ATsval_u__I_Z(puVar24[1]);
+    uVar8 = _node_pos__YA_ATsval_u__I_Z(puVar24[-0xb]);
+    uVar10 = _node6__YA_ATsval_u__W4scriptInstance_t__ET1_11111_Z
+                       (DAT_848450e8,0x49,puVar24[-0xc],puVar24[-8],puVar24[-2],uVar8,uVar9,
+                        DAT_848450f0);
+    break;
+  case 0x7e:
+    uVar9 = _node_pos__YA_ATsval_u__I_Z(puVar24[-3]);
+    uVar8 = _node_pos__YA_ATsval_u__I_Z(puVar24[-7]);
+    uVar10 = _node3__YA_ATsval_u__W4scriptInstance_t__ET1_11_Z
+                       (DAT_848450e8,0x4c,puVar24[-4],uVar8,uVar9);
+    break;
+  case 0x7f:
+    uVar9 = _node_pos__YA_ATsval_u__I_Z(puVar24[1]);
+    uVar10 = _node1__YA_ATsval_u__W4scriptInstance_t__ET1__Z(DAT_848450e8,0x4a,uVar9);
+    break;
+  case 0x80:
+    uVar9 = _node_pos__YA_ATsval_u__I_Z(puVar24[1]);
+    uVar10 = _node1__YA_ATsval_u__W4scriptInstance_t__ET1__Z(DAT_848450e8,0x4b,uVar9);
+    break;
+  case 0x83:
+    uVar9 = _node_pos__YA_ATsval_u__I_Z(puVar24[-1]);
+    uVar10 = _node2__YA_ATsval_u__W4scriptInstance_t__ET1_1_Z(DAT_848450e8,0x5b,*puVar24,uVar9);
+    *(int *)(&DAT_8456ed4c + DAT_848450e8 * 0x34) =
+         *(int *)(&DAT_8456ed4c + DAT_848450e8 * 0x34) + 1;
+    break;
+  case 0x84:
+    uVar10 = _append_node__YA_ATsval_u__W4scriptInstance_t__T1_1_Z
+                       (DAT_848450e8,puVar24[-4],puVar24[-2]);
+  }
+  local_880 = CONCAT44(uVar10,local_880._4_4_);
+switchD_827e0a84_caseD_5d:
+  lVar12 = lVar23 + (uVar22 & 0x1fffffff) * -8;
+  uVar21 = uVar21 + (uVar22 & 0x7fffffff) * -2;
+  lVar23 = lVar12 + 8;
+  *(ulonglong *)((int)lVar12 + 8) = local_880;
+  iVar11 = (*(short *)(" !\"#$%&\'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXY" +
+                      iVar11 + 0x3a) + -0x5a) * 2;
+  uVar22 = (longlong)*(short *)(&DAT_8210f67c + iVar11) + (longlong)*(short *)uVar21;
+  if ((((longlong)uVar22 < 0) || (0x5b5 < (int)uVar22)) ||
+     (iVar20 = (int)((uVar22 & 0xffffffff) << 1),
+     *(short *)(&DAT_82110228 + iVar20) != *(short *)uVar21)) {
+    uVar22 = (longlong)*(short *)(&DAT_8210f434 + iVar11);
+  }
+  else {
+    uVar22 = (longlong)*(short *)(&DAT_8210f6b8 + iVar20);
+  }
+  goto LAB_827e08ac;
 }
 
 
-// 827E24D8  ScriptParse  (line unknown)
+// 827E24D8  ?ScriptParse@@YAXW4scriptInstance_t@@PATsval_u@@E@Z  (line unknown)
+// global DAT_848450e8 register:0000001c HighGlobal undefined4 (4)
+// global DAT_848410d4 848410d4 HighGlobal undefined4 (4)
+// global DAT_848450f8 848450f8 HighGlobal undefined4 (4)
+// global DAT_848450f0 848450f0 HighGlobal undefined4 (4)
+// global DAT_82db94d8 82db94d8 HighGlobal undefined4 (4)
+// global DAT_848410c9 unique:100000f4 HighGlobal undefined1 (1)
+// global DAT_848450f4 848450f4 HighGlobal undefined4 (4)
 
-/* void __cdecl ScriptParse(enum scriptInstance_t,union sval_u *,unsigned char) */
-
-void ScriptParse(scriptInstance_t param_1,sval_u *param_2,uchar param_3)
+void _ScriptParse__YAXW4scriptInstance_t__PATsval_u__E_Z
+               (undefined8 param_1,undefined4 *param_2,undefined1 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29(param_1,param_2,param_3);
+  undefined4 *puVar1;
+  undefined4 local_50;
+  undefined *local_4c;
+  undefined4 local_44;
+  undefined4 local_3c;
+  undefined4 local_38;
+  undefined4 local_30;
+  
+  DAT_848450e8 = __savegprlr_29();
+  puVar1 = &DAT_848450f4;
+  local_3c = 0;
+  local_44 = 0x4000;
+  local_4c = &DAT_848410d8;
+  DAT_848410d4 = 0;
+  DAT_848450f8 = 0xffffffff;
+  DAT_848450f0 = 0;
+  DAT_82db94d8 = 1;
+  DAT_848410c9 = param_3;
+  _yy_flush_buffer__YAXPAUyy_buffer_state___Z(&local_50);
+  local_50 = 0;
+  local_38 = 0;
+  puVar1[6] = &local_50;
+  local_30 = 1;
+  puVar1[8] = 3;
+  _yyparse__YAHXZ();
+  *param_2 = DAT_848450f4;
+  __restgprlr_29();
+  return;
 }
 

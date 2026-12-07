@@ -248,6 +248,20 @@ LAB_8312cdb4:
   8312D9E4  7D8803A6             mtspr LR,r12
   8312D9E8  4E800020             blr
 
+; 8312FD4C  FUN_8312fd4c  (line unknown)
+  8312FD4C  FBE1FFF8             std r31,-0x8(r1)
+  8312FD50  3BECFF80             subi r31,r12,0x80
+  8312FD54  7D8802A6             mfspr r12,LR
+  8312FD58  9181FFF0             stw r12,-0x10(r1)
+  8312FD5C  9421FFA0             stwu r1,-0x60(r1)
+  8312FD60  807F0094             lwz r3,0x94(r31)
+  8312FD64  4BFF5E95             bl 0x83125bf8
+  8312FD68  80210000             lwz r1,0x0(r1)
+  8312FD6C  EBE1FFF8             ld r31,-0x8(r1)
+  8312FD70  8181FFF0             lwz r12,-0x10(r1)
+  8312FD74  7D8803A6             mtspr LR,r12
+  8312FD78  4E800020             blr
+
 ; 8312FE9C  FUN_8312fe9c  (line unknown)
   8312FE9C  FBE1FFF8             std r31,-0x8(r1)
   8312FEA0  3BECFF90             subi r31,r12,0x70

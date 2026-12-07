@@ -2,88 +2,142 @@
 
 // 82AC4588  ?DetectBestFace@MultiPoseFaceDetection@FaceCore@@UAAJPBMKHHUtagSIZE@@1MPAUtagRECT@@@Z  (line unknown)
 
-void _DetectBestFace_MultiPoseFaceDetection_FaceCore__UAAJPBMKHHUtagSIZE__1MPAUtagRECT___Z(void)
+void _DetectBestFace_MultiPoseFaceDetection_FaceCore__UAAJPBMKHHUtagSIZE__1MPAUtagRECT___Z
+               (undefined8 param_1,undefined4 param_2,undefined8 param_3,int param_4,int param_5,
+               undefined8 param_6,undefined8 param_7)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  int iVar1;
+  int iVar2;
+  undefined8 extraout_f1;
+  undefined8 uVar3;
+  undefined4 uStack00000038;
+  undefined4 uStack0000003c;
+  undefined4 uStack00000040;
+  undefined4 uStack00000044;
+  undefined4 in_stack_00000054;
+  undefined4 local_30 [12];
+  
+  iVar1 = __savegprlr_29();
+  *(undefined4 *)(iVar1 + 0x10) = param_2;
+  *(int *)(iVar1 + 8) = param_4 + 1;
+  *(int *)(iVar1 + 0xc) = param_5 + 1;
+  uStack00000044 = (undefined4)param_7;
+  uStack00000040 = (undefined4)((ulonglong)param_7 >> 0x20);
+  uVar3 = extraout_f1;
+  _GetMinLargerScale_DETECTOR_MultiPoseDetector_FaceCore__QAAKKK_Z
+            (*(undefined4 *)(iVar1 + 0x14),uStack00000040,uStack00000044);
+  uStack0000003c = (undefined4)param_6;
+  uStack00000038 = (undefined4)((ulonglong)param_6 >> 0x20);
+  _GetMaxSmallerScale_DETECTOR_MultiPoseDetector_FaceCore__QAAKKK_Z
+            (*(undefined4 *)(iVar1 + 0x14),uStack00000038,uStack0000003c);
+  iVar2 = _DetectObject_DETECTOR_MultiPoseDetector_FaceCore__QAAJPAVIN_IMAGE_23_MKK_N_Z
+                    (uVar3,*(undefined4 *)(iVar1 + 0x14),iVar1 + 8);
+  if (-1 < iVar2) {
+    local_30[0] = 1;
+    _GetDetectedObjects_DETECTOR_MultiPoseDetector_FaceCore__QAAJPAUtagRECT__PAK_Z
+              (*(undefined4 *)(iVar1 + 0x14),in_stack_00000054,local_30);
+  }
+  __restgprlr_29();
+  return;
 }
 
 
 // 82AC4630  ?DetectFaces@MultiPoseFaceDetection@FaceCore@@UAAJPBMKHHUtagSIZE@@1MPAUtagRECT@@PAK@Z  (line unknown)
 
-void _DetectFaces_MultiPoseFaceDetection_FaceCore__UAAJPBMKHHUtagSIZE__1MPAUtagRECT__PAK_Z(void)
+void _DetectFaces_MultiPoseFaceDetection_FaceCore__UAAJPBMKHHUtagSIZE__1MPAUtagRECT__PAK_Z
+               (undefined8 param_1,undefined4 param_2,undefined8 param_3,int param_4,int param_5,
+               ulonglong param_6,ulonglong param_7)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  int iVar1;
+  int iVar2;
+  undefined8 extraout_f1;
+  undefined8 uVar3;
+  undefined4 uStack00000038;
+  undefined4 uStack00000040;
+  undefined4 in_stack_00000054;
+  undefined4 in_stack_0000005c;
+  
+  iVar1 = __savegprlr_29();
+  *(undefined4 *)(iVar1 + 0x10) = param_2;
+  *(int *)(iVar1 + 8) = param_4 + 1;
+  *(int *)(iVar1 + 0xc) = param_5 + 1;
+  uStack00000040 = (undefined4)(param_7 >> 0x20);
+  uVar3 = extraout_f1;
+  _GetMinLargerScale_DETECTOR_MultiPoseDetector_FaceCore__QAAKKK_Z
+            (*(undefined4 *)(iVar1 + 0x14),uStack00000040,param_7 & 0xffffffff);
+  uStack00000038 = (undefined4)(param_6 >> 0x20);
+  _GetMaxSmallerScale_DETECTOR_MultiPoseDetector_FaceCore__QAAKKK_Z
+            (*(undefined4 *)(iVar1 + 0x14),uStack00000038,param_6 & 0xffffffff);
+  iVar2 = _DetectObject_DETECTOR_MultiPoseDetector_FaceCore__QAAJPAVIN_IMAGE_23_MKK_N_Z
+                    (uVar3,*(undefined4 *)(iVar1 + 0x14),iVar1 + 8);
+  if (-1 < iVar2) {
+    _GetDetectedObjects_DETECTOR_MultiPoseDetector_FaceCore__QAAJPAUtagRECT__PAK_Z
+              (*(undefined4 *)(iVar1 + 0x14),in_stack_00000054,in_stack_0000005c);
+  }
+  __restgprlr_29();
+  return;
 }
 
 
-// 82AC46D0  Initialize  (line unknown)
+// 82AC46D0  ?Initialize@MultiPoseFaceDetection@FaceCore@@QAAJPBD@Z  (line unknown)
 // global g_PrivateHeap 84ef7b00 HighGlobal void * (4)
 
-/* public: long __cdecl FaceCore::MultiPoseFaceDetection::Initialize(char const *) */
-
-long __thiscall
-FaceCore::MultiPoseFaceDetection::Initialize(MultiPoseFaceDetection *this,char *param_1)
+undefined8 _Initialize_MultiPoseFaceDetection_FaceCore__QAAJPBD_Z(int param_1,undefined8 param_2)
 
 {
-  DETECTOR *pDVar1;
-  long lVar2;
+  int iVar2;
+  undefined8 uVar1;
   
-  pDVar1 = (DETECTOR *)RtlAllocateHeap(MultiPoseDetector::g_PrivateHeap,0,0x950);
-  if (pDVar1 == (DETECTOR *)0x0) {
-    pDVar1 = (DETECTOR *)0x0;
+  iVar2 = RtlAllocateHeap(FaceCore::MultiPoseDetector::g_PrivateHeap,0,0x950);
+  if (iVar2 == 0) {
+    iVar2 = 0;
   }
   else {
-    pDVar1 = (DETECTOR *)MultiPoseDetector::DETECTOR::DETECTOR(pDVar1);
+    iVar2 = __0DETECTOR_MultiPoseDetector_FaceCore__QAA_XZ();
   }
-  *(DETECTOR **)(this + 0x14) = pDVar1;
-  if (pDVar1 == (DETECTOR *)0x0) {
-    lVar2 = -0x7ff8fff2;
+  *(int *)(param_1 + 0x14) = iVar2;
+  if (iVar2 == 0) {
+    uVar1 = 0xffffffff8007000e;
   }
   else {
-    lVar2 = MultiPoseDetector::DETECTOR::Init(pDVar1);
-    if (-1 < lVar2) {
-      lVar2 = MultiPoseDetector::DETECTOR::Load(*(DETECTOR **)(this + 0x14),param_1);
+    uVar1 = _Init_DETECTOR_MultiPoseDetector_FaceCore__QAAJXZ();
+    if (-1 < (int)uVar1) {
+      uVar1 = _Load_DETECTOR_MultiPoseDetector_FaceCore__QAAJPBD_Z
+                        (*(undefined4 *)(param_1 + 0x14),param_2);
     }
   }
-  return lVar2;
+  return uVar1;
 }
 
 
-// 82AC4760  XMemNew<FaceCore::MultiPoseFaceDetection>  (line unknown)
+// 82AC4760  ??$XMemNew@VMultiPoseFaceDetection@FaceCore@@@FaceCommon@@YAPAVMultiPoseFaceDetection@FaceCore@@KI@Z  (line unknown)
 
-/* class FaceCore::MultiPoseFaceDetection * __cdecl FaceCommon::XMemNew<class
-   FaceCore::MultiPoseFaceDetection>(unsigned long,unsigned int) */
-
-MultiPoseFaceDetection *
-FaceCommon::XMemNew<FaceCore::MultiPoseFaceDetection>(ulong param_1,uint param_2)
+void ___XMemNew_VMultiPoseFaceDetection_FaceCore___FaceCommon__YAPAVMultiPoseFaceDetection_FaceCore__KI_Z
+               (undefined8 param_1,ulonglong param_2)
 
 {
-  MultiPoseFaceDetection *pMVar1;
-  MultiPoseFaceDetection *pMVar2;
-  longlong lVar3;
+  int iVar1;
+  undefined4 *puVar2;
   
-  lVar3 = (longlong)(int)param_2;
-  pMVar1 = (MultiPoseFaceDetection *)XMemAlloc(lVar3 * 0x18,param_1);
-  if ((pMVar1 != (MultiPoseFaceDetection *)0x0) && (param_2 != 0)) {
-    pMVar2 = pMVar1 + 0x10;
+  iVar1 = XMemAlloc(param_2 * 0x18,param_1);
+  if ((iVar1 != 0) && ((param_2 & 0xffffffff) != 0)) {
+    puVar2 = (undefined4 *)(iVar1 + 0x10);
     do {
-      if (pMVar2 != (MultiPoseFaceDetection *)0x10) {
-        *(undefined ***)(pMVar2 + -0x10) = &FaceCore::MultiPoseFaceDetection::_vftable_;
-        *(undefined4 *)(pMVar2 + -8) = 0;
-        *(undefined4 *)(pMVar2 + -4) = 0;
-        *(undefined4 *)pMVar2 = 0;
-        *(undefined4 *)(pMVar2 + 4) = 0;
-        *(undefined4 *)(pMVar2 + -0xc) = 1;
+      if (puVar2 != (undefined4 *)0x10) {
+        puVar2[-4] = &FaceCore::MultiPoseFaceDetection::_vftable_;
+        puVar2[-2] = 0;
+        puVar2[-1] = 0;
+        *puVar2 = 0;
+        puVar2[1] = 0;
+        puVar2[-3] = 1;
       }
-      pMVar2 = pMVar2 + 0x18;
-      lVar3 = lVar3 + -1;
-    } while (lVar3 != 0);
+      puVar2 = puVar2 + 6;
+      param_2 = param_2 - 1;
+    } while (param_2 != 0);
   }
-  return pMVar1;
+  return;
 }
 
 
@@ -132,65 +186,163 @@ ulonglong ___GMultiPoseFaceDetection_FaceCore__QAAPAXI_Z(ulonglong param_1,ulong
 // 82AC48F8  ??$XMemDelete@VMultiPoseFaceDetection@FaceCore@@@FaceCommon@@YAXAAPAVMultiPoseFaceDetection@FaceCore@@K@Z  (line unknown)
 
 void ___XMemDelete_VMultiPoseFaceDetection_FaceCore___FaceCommon__YAXAAPAVMultiPoseFaceDetection_FaceCore__K_Z
-               (void)
+               (undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  uint *puVar2;
+  ulonglong uVar1;
+  longlong lVar3;
+  ulonglong uVar4;
+  
+  puVar2 = (uint *)__savegprlr_27();
+  if (*puVar2 != 0) {
+    uVar1 = XMemSize();
+    uVar4 = 0;
+    uVar1 = (uVar1 & 0xffffffff) / 0x18;
+    if ((int)uVar1 != 0) {
+      lVar3 = 0;
+      do {
+        ___GMultiPoseFaceDetection_FaceCore__QAAPAXI_Z((ulonglong)*puVar2 + lVar3,0);
+        uVar4 = uVar4 + 1;
+        lVar3 = lVar3 + 0x18;
+      } while ((uVar4 & 0xffffffff) < uVar1);
+    }
+    XMemFree(*puVar2,param_2);
+    *puVar2 = 0;
+  }
+  __restgprlr_27();
+  return;
 }
 
 
 // 82AC4970  ?Release@MultiPoseFaceDetection@FaceCore@@UAAXXZ  (line unknown)
+// global g_XMemAttribute 84ef7b08 HighGlobal ulong (4)
+// global g_PrivateHeap 84ef7b00 HighGlobal void * (4)
+// global g_HeapBuffer 84ef7b04 HighGlobal void * (4)
 
 void _Release_MultiPoseFaceDetection_FaceCore__UAAXXZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined4 local_30 [12];
+  
+  local_30[0] = __savegprlr_29();
+  ___XMemDelete_VMultiPoseFaceDetection_FaceCore___FaceCommon__YAXAAPAVMultiPoseFaceDetection_FaceCore__K_Z
+            (local_30,FaceCore::MultiPoseDetector::g_XMemAttribute);
+  RtlDestroyHeap(FaceCore::MultiPoseDetector::g_PrivateHeap);
+  XMemFree(FaceCore::MultiPoseDetector::g_HeapBuffer,FaceCore::MultiPoseDetector::g_XMemAttribute);
+  FaceCore::MultiPoseDetector::g_PrivateHeap = (void *)0x0;
+  FaceCore::MultiPoseDetector::g_HeapBuffer = (void *)0x0;
+  __restgprlr_29();
+  return;
 }
 
 
-// 82AC49C8  CreateMultiPoseFaceDetector  (line unknown)
+// 82AC49C8  ?CreateMultiPoseFaceDetector@FaceCore@@YAJKPBDPAPAVIFaceDetector@1@@Z  (line unknown)
+// global g_PrivateHeap 84ef7b00 HighGlobal void * (4)
+// global g_XMemAttribute register:00000024 HighGlobal ulong (4)
+// global g_HeapBuffer register:0000001c HighGlobal void * (4)
 
-/* long __cdecl FaceCore::CreateMultiPoseFaceDetector(unsigned long,char const *,class
-   FaceCore::IFaceDetector * *) */
-
-long FaceCore::CreateMultiPoseFaceDetector(ulong param_1,char *param_2,IFaceDetector **param_3)
+void _CreateMultiPoseFaceDetector_FaceCore__YAJKPBDPAPAVIFaceDetector_1__Z
+               (undefined8 param_1,char *param_2,undefined4 *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_24(param_1,param_2,param_3);
+  int iVar4;
+  longlong lVar1;
+  ulonglong uVar2;
+  longlong lVar3;
+  errno_t eVar5;
+  undefined4 uVar6;
+  undefined4 local_160 [4];
+  char acStack_150 [336];
+  
+  iVar4 = __savegprlr_24();
+  if (FaceCore::MultiPoseDetector::g_PrivateHeap == (void *)0x0) {
+    FaceCore::MultiPoseDetector::g_XMemAttribute = iVar4 << 0x10 | 0x20000000;
+    uVar2 = XMemAlloc(0x1d8000);
+    FaceCore::MultiPoseDetector::g_HeapBuffer = (void *)uVar2;
+    if (((uVar2 & 0xffffffff) == 0) ||
+       (FaceCore::MultiPoseDetector::g_PrivateHeap =
+             (void *)_CreateFixSizeHeap_FaceCore__YAPAXPAXK_Z(uVar2,0x1d8000), lVar1 = 0,
+       FaceCore::MultiPoseDetector::g_PrivateHeap == (void *)0x0)) {
+      lVar1 = -0x7ff8fff2;
+    }
+    local_160[0] = 0;
+    if (-1 < (int)lVar1) {
+      lVar3 = ___XMemNew_VMultiPoseFaceDetection_FaceCore___FaceCommon__YAPAVMultiPoseFaceDetection_FaceCore__KI_Z
+                        (FaceCore::MultiPoseDetector::g_XMemAttribute,1);
+      uVar6 = (undefined4)lVar3;
+      if (lVar3 == 0) {
+        lVar1 = -0x7ff8fff2;
+      }
+      local_160[0] = uVar6;
+      if (-1 < (int)lVar1) {
+        eVar5 = strcpy_s(acStack_150,0x104,param_2);
+        if ((eVar5 != 0) ||
+           (eVar5 = strcat_s(acStack_150,0x104,"detector_pruned_rot_9.bin.be"), eVar5 != 0)) {
+          lVar1 = -0x7fffbffb;
+        }
+        if ((-1 < (int)lVar1) &&
+           (lVar1 = _Initialize_MultiPoseFaceDetection_FaceCore__QAAJPBD_Z(lVar3,acStack_150),
+           -1 < lVar1)) {
+          *param_3 = uVar6;
+          goto LAB_82ac4b1c;
+        }
+      }
+    }
+    ___XMemDelete_VMultiPoseFaceDetection_FaceCore___FaceCommon__YAXAAPAVMultiPoseFaceDetection_FaceCore__K_Z
+              (local_160,FaceCore::MultiPoseDetector::g_XMemAttribute);
+    if (FaceCore::MultiPoseDetector::g_PrivateHeap != (void *)0x0) {
+      RtlDestroyHeap();
+      FaceCore::MultiPoseDetector::g_PrivateHeap = (void *)0x0;
+    }
+    if (FaceCore::MultiPoseDetector::g_HeapBuffer != (void *)0x0) {
+      XMemFree(FaceCore::MultiPoseDetector::g_HeapBuffer,
+               FaceCore::MultiPoseDetector::g_XMemAttribute);
+    }
+  }
+  else {
+    lVar1 = -0x7ff8fb21;
+  }
+LAB_82ac4b1c:
+  __restgprlr_24(lVar1);
+  return;
 }
 
 
 // 82D36BB0  ??__EvecHigh32Mask@MultiPoseDetector@FaceCore@@YAXXZ  (line unknown)
+// global _DAT_84ef7b10 84ef7b10 HighGlobal undefined4 (4)
+// global uRam84ef7b14 84ef7b14 HighGlobal undefined4 (4)
+// global uRam84ef7b18 84ef7b18 HighGlobal undefined4 (4)
+// global uRam84ef7b1c 84ef7b1c HighGlobal undefined4 (4)
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void ____EvecHigh32Mask_MultiPoseDetector_FaceCore__YAXXZ(void)
 
 {
-  undefined1 in_vs32 [16];
-  undefined1 in_vs43 [16];
-  
-  altv207_13(in_vs32,in_vs43);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  _DAT_84ef7b10 = 0xffffffff;
+  uRam84ef7b14 = 0;
+  uRam84ef7b18 = 0;
+  uRam84ef7b1c = 0;
+  return;
 }
 
 
 // 82D36BD0  ??__EvecNegate0@MultiPoseDetector@FaceCore@@YAXXZ  (line unknown)
+// global _DAT_84ef7b20 84ef7b20 HighGlobal undefined4 (4)
+// global uRam84ef7b24 84ef7b24 HighGlobal undefined4 (4)
+// global uRam84ef7b28 84ef7b28 HighGlobal undefined4 (4)
+// global uRam84ef7b2c 84ef7b2c HighGlobal undefined4 (4)
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void ____EvecNegate0_MultiPoseDetector_FaceCore__YAXXZ(void)
 
 {
-  undefined1 in_vs32 [16];
-  undefined1 in_vs43 [16];
-  
-  altv207_13(in_vs32,in_vs43);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  _DAT_84ef7b20 = 0x80000000;
+  uRam84ef7b24 = 0;
+  uRam84ef7b28 = 0;
+  uRam84ef7b2c = 0;
+  return;
 }
 

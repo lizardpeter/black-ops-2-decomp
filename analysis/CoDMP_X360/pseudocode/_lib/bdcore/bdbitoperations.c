@@ -25,30 +25,27 @@ ulonglong _nextPowerOf2_bdBitOperations__SAII_Z(ulonglong param_1)
 }
 
 
-// 82C13F68  highBitNumber  (line unknown)
+// 82C13F68  ?highBitNumber@bdBitOperations@@SAII@Z  (line unknown)
 
-/* public: static unsigned int __cdecl bdBitOperations::highBitNumber(unsigned int) */
-
-uint bdBitOperations::highBitNumber(uint param_1)
+uint _highBitNumber_bdBitOperations__SAII_Z(uint param_1)
 
 {
   uint uVar1;
-  uint uVar2;
   
   uVar1 = -(uint)((param_1 & 0xffff0000) != 0) & 0x10;
-  uVar2 = param_1 >> uVar1;
-  if ((uVar2 & 0xff00) != 0) {
+  param_1 = param_1 >> uVar1;
+  if ((param_1 & 0xff00) != 0) {
     uVar1 = uVar1 | 8;
-    uVar2 = uVar2 >> 8;
+    param_1 = param_1 >> 8;
   }
-  if ((uVar2 & 0xf0) != 0) {
+  if ((param_1 & 0xf0) != 0) {
     uVar1 = uVar1 | 4;
-    uVar2 = uVar2 >> 4;
+    param_1 = param_1 >> 4;
   }
-  if ((uVar2 & 0xc) != 0) {
+  if ((param_1 & 0xc) != 0) {
     uVar1 = uVar1 | 2;
-    uVar2 = uVar2 >> 2;
+    param_1 = param_1 >> 2;
   }
-  return uVar2 >> 1 | uVar1;
+  return param_1 >> 1 | uVar1;
 }
 

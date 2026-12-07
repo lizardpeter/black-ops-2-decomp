@@ -2,11 +2,30 @@
 
 // 82B6C800  XContentCreateEx  (line unknown)
 
-void XContentCreateEx(void)
+void XContentCreateEx(undefined8 param_1,undefined8 param_2,ulonglong param_3,ulonglong param_4,
+                     undefined8 param_5,undefined8 param_6,undefined8 param_7,undefined8 param_8)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_24();
+  uint uVar1;
+  undefined8 uVar2;
+  
+  uVar2 = __savegprlr_24();
+  if (((param_3 & 0xffffffff) != 0) && (*(int *)param_3 != 0)) {
+    if ((param_4 & 0x90) != 0x90) {
+      uVar1 = ((int *)param_3)[1];
+      if ((uVar1 == 1) && ((param_4 & 0x80) == 0)) {
+        param_4 = param_4 | 0x10;
+      }
+      if (((uVar1 & 0xffffff00) == 0) || ((param_4 & 0xf) == 3)) {
+        uVar2 = XamContentCreateEx(uVar2,param_2,param_3,param_4,param_5,param_6,param_7,param_8);
+        goto LAB_82b6c8c0;
+      }
+    }
+  }
+  uVar2 = 0x57;
+LAB_82b6c8c0:
+  __restgprlr_24(uVar2);
+  return;
 }
 
 
@@ -24,11 +43,17 @@ undefined8 XContentClose(undefined8 param_1,undefined8 param_2)
 
 // 82B6C918  XContentCreateEnumerator  (line unknown)
 
-void XContentCreateEnumerator(void)
+void XContentCreateEnumerator
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+               undefined8 param_5,undefined8 param_6,undefined8 param_7)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_25();
+  undefined8 uVar1;
+  
+  uVar1 = __savegprlr_25();
+  uVar1 = XamContentCreateEnumerator(uVar1,param_2,param_3,param_4,param_5,param_6,param_7);
+  __restgprlr_25(uVar1);
+  return;
 }
 
 
@@ -58,10 +83,15 @@ undefined8 XContentGetDeviceData(undefined8 param_1,undefined8 param_2)
 
 // 82B6CA18  XContentCreate  (line unknown)
 
-void XContentCreate(void)
+void XContentCreate(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+                   undefined8 param_5,undefined8 param_6)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_25();
+  undefined8 uVar1;
+  
+  uVar1 = __savegprlr_25();
+  uVar1 = XContentCreateEx(uVar1,param_2,param_3,param_4,param_5,param_6,0,0);
+  __restgprlr_25(uVar1);
+  return;
 }
 

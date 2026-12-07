@@ -43,6 +43,155 @@ bool JBpDbgAllPacketsAreAccountedFor(int param_1)
 }
 
 
+// 83079FE0  JBpGetTimestamp  (line unknown)
+
+void JBpGetTimestamp(undefined8 param_1,ulonglong param_2,longlong *param_3)
+
+{
+  ushort uVar1;
+  ushort uVar2;
+  ulonglong uVar3;
+  undefined8 in_r0;
+  int iVar4;
+  ulonglong uVar5;
+  ulonglong uVar6;
+  longlong lVar7;
+  int iVar8;
+  undefined8 uVar9;
+  
+  iVar4 = __savegprlr_29();
+  uVar5 = *(ulonglong *)(iVar4 + 0x10);
+  uVar1 = *(ushort *)(iVar4 + 0x46);
+  uVar2 = *(ushort *)(iVar4 + 0x20);
+  *param_3 = 0;
+  uVar5 = (uVar5 / 0x14 & 0xffff) + (ulonglong)uVar2 & 0xffff;
+  uVar5 = uVar5 + (ulonglong)(uint)((int)uVar5 >> 0xb) * -0x800 & 0xffff;
+  uVar3 = uVar5 + 0x800 & 0xffff;
+  uVar6 = uVar3 - uVar1;
+  lVar7 = uVar3 + uVar1;
+  uVar3 = uVar6 + ((longlong)((int)uVar6 >> 0xb) +
+                   (ulonglong)((int)uVar6 < 0 && (uVar6 & 0x7ff) != 0) & 0x1fffff) * -0x800 & 0xffff
+  ;
+  uVar6 = lVar7 + (ulonglong)(uint)((int)lVar7 >> 0xb) * -0x800 & 0xffff;
+  if ((ulonglong)*(ushort *)(iVar4 + 0x44) != (*(ulonglong *)(iVar4 + 0x28) / 0x14 & 0xffff)) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  param_2 = param_2 & 0xffff;
+  if (uVar3 < uVar6) {
+    if ((uVar3 <= param_2) && (param_2 <= uVar6)) {
+LAB_8307a10c:
+      if (uVar5 <= param_2) goto LAB_8307a114;
+LAB_8307a0ec:
+      uVar9 = 1;
+LAB_8307a0f0:
+      *(undefined4 *)(iVar4 + 0x178) = 0;
+      goto LAB_8307a0f4;
+    }
+  }
+  else if ((uVar3 <= param_2) || (param_2 <= uVar6)) {
+    if (uVar5 < uVar6) {
+      if ((param_2 < uVar5) || (uVar6 < param_2)) goto LAB_8307a0ec;
+    }
+    else if (uVar3 <= param_2) goto LAB_8307a10c;
+LAB_8307a114:
+    uVar9 = 0;
+    uVar5 = (param_2 - uVar5) + 0x800;
+    iVar8 = (int)uVar5;
+    *param_3 = (longlong)
+               (int)((iVar8 + ((iVar8 >> 0xb) + (uint)(iVar8 < 0 && (uVar5 & 0x7ff) != 0)) * -0x800
+                     & 0xffff) * 0x14) + *(longlong *)(iVar4 + 0x10);
+    goto LAB_8307a0f0;
+  }
+  uVar9 = 2;
+  *(int *)(iVar4 + 0x178) = *(int *)(iVar4 + 0x178) + 1;
+LAB_8307a0f4:
+  __restgprlr_29(uVar9);
+  return;
+}
+
+
+// 8307A150  JBpQueueInUsePacket  (line unknown)
+
+void JBpQueueInUsePacket(undefined8 param_1,int *param_2)
+
+{
+  undefined8 in_r0;
+  int iVar1;
+  int iVar2;
+  int iVar3;
+  ulonglong uVar4;
+  int *piVar5;
+  int *piVar6;
+  ulonglong uVar7;
+  int *piVar8;
+  int *piVar9;
+  undefined8 uVar10;
+  
+  iVar1 = __savegprlr_28();
+  iVar3 = *param_2;
+  uVar10 = 0;
+  iVar2 = JBpDbgAllPacketsAreAccountedFor(iVar1);
+  if (iVar2 != 0) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  piVar6 = (int *)(iVar1 + 0x188);
+  if (*(int **)(iVar1 + 0x188) == (int *)0x0) {
+LAB_8307a1dc:
+    param_2[1] = 0;
+    if (*(int *)(iVar1 + 0x18c) == 0) {
+      *piVar6 = (int)param_2;
+    }
+    else {
+      *(int **)(*(int *)(iVar1 + 0x18c) + 4) = param_2;
+    }
+LAB_8307a1f8:
+    *(int **)(iVar1 + 0x18c) = param_2;
+  }
+  else {
+    uVar4 = *(ulonglong *)(iVar3 + 0x18);
+    piVar9 = *(int **)(iVar1 + 0x188);
+    piVar5 = (int *)0x0;
+    do {
+      piVar8 = piVar9;
+      uVar7 = *(ulonglong *)(*piVar8 + 0x18);
+      piVar9 = piVar8;
+      if (uVar4 < uVar7) break;
+      piVar9 = (int *)piVar8[1];
+      piVar5 = piVar8;
+    } while (piVar9 != (int *)0x0);
+    if (piVar9 == (int *)0x0) {
+      if ((piVar5 == (int *)0x0) || (*(ulonglong *)(*piVar5 + 0x18) != uVar4)) goto LAB_8307a1dc;
+    }
+    else if (uVar7 != uVar4) {
+      if (*piVar8 != *piVar9) {
+        trapWord(0x1f,in_r0,0x19);
+      }
+      if (piVar5 != (int *)0x0) {
+        if (*(int **)(iVar1 + 0x18c) == piVar5) {
+          trapWord(0x1f,in_r0,0x19);
+        }
+        param_2[1] = piVar5[1];
+        piVar5[1] = (int)param_2;
+        goto LAB_8307a264;
+      }
+      param_2[1] = *piVar6;
+      *piVar6 = (int)param_2;
+      if (*(int *)(iVar1 + 0x18c) != 0) goto LAB_8307a264;
+      goto LAB_8307a1f8;
+    }
+    uVar10 = 0xffffffff80004005;
+  }
+LAB_8307a264:
+  iVar3 = JBpDbgAllPacketsAreAccountedFor(iVar1);
+  if (((iVar3 == 0) || ((int)uVar10 < 0)) &&
+     ((iVar3 = JBpDbgAllPacketsAreAccountedFor(iVar1), iVar3 != 0 || (-1 < (int)uVar10)))) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  __restgprlr_28(uVar10);
+  return;
+}
+
+
 // 8307A2A8  JBpIsTimestampInList  (line unknown)
 
 undefined8 JBpIsTimestampInList(int param_1,ulonglong param_2)
@@ -129,13 +278,148 @@ void JBpReset(int param_1,uint param_2)
 }
 
 
-// 8307A6D8  JBpSubmitCodecPacket  (line unknown)
+// 8307A470  JBpRecomputeParameters  (line unknown)
 
-void JBpSubmitCodecPacket(void)
+void JBpRecomputeParameters(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  int *piVar1;
+  undefined8 in_r0;
+  int iVar2;
+  int iVar3;
+  int iVar4;
+  ulonglong uVar5;
+  int *piVar6;
+  double dVar7;
+  double dVar8;
+  double dVar9;
+  
+  iVar2 = __savegprlr_26();
+  dVar9 = 1.0;
+  uVar5 = (ulonglong)*(ushort *)(iVar2 + 0x44) - (ulonglong)*(ushort *)(iVar2 + 0x48);
+  dVar8 = dVar9;
+  if ((double)*(uint *)(iVar2 + 0x138) / (double)*(uint *)(iVar2 + 0x130) < 1.0) {
+    dVar8 = (double)*(uint *)(iVar2 + 0x138) / (double)*(uint *)(iVar2 + 0x130);
+  }
+  if (0x18 < (uVar5 & 0xffffffff)) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  iVar3 = JBpDbgAllPacketsAreAccountedFor(iVar2);
+  if (iVar3 == 0) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  dVar7 = *(double *)(iVar2 + 0x120) * (double)*(uint *)(iVar2 + 0x130);
+  if (dVar9 <= dVar7) {
+    dVar7 = dVar9;
+  }
+  *(double *)(iVar2 + 0x128) = dVar7;
+  iVar3 = (int)((uVar5 + 10 & 0x1fffffff) << 3);
+  *(double *)(iVar3 + iVar2) = (dVar9 - dVar7) * *(double *)(iVar3 + iVar2) + dVar7 * dVar8;
+  dVar8 = *(double *)(iVar2 + 0x118);
+  *(undefined4 *)(iVar2 + 0x130) = 0;
+  *(undefined4 *)(iVar2 + 0x138) = 0;
+  dVar9 = *(double *)(iVar3 + iVar2);
+  if (dVar8 <= dVar9) {
+    if ((((uVar5 + 1 & 0xffffffff) < 0x19) &&
+        (ABS(*(double *)((int)((uVar5 + 0xb & 0xffffffff) << 3) + iVar2) - dVar8) <
+         ABS(dVar9 - dVar8))) && (*(longlong *)(iVar2 + 0x10) != 0)) {
+      uVar5 = *(longlong *)(iVar2 + 0x28) + 0x14;
+      *(longlong *)(iVar2 + 0x10) = *(longlong *)(iVar2 + 0x10) + -0x14;
+      *(ulonglong *)(iVar2 + 0x28) = uVar5;
+      *(short *)(iVar2 + 0x44) = (short)(uVar5 / 0x14);
+    }
+  }
+  else if (((uVar5 & 0xffffffff) != 0) &&
+          (ABS(*(double *)((int)((uVar5 + 9 & 0xffffffff) << 3) + iVar2) - dVar8) <
+           ABS(dVar9 - dVar8))) {
+    piVar1 = *(int **)(iVar2 + 0x188);
+    piVar6 = (int *)(iVar2 + 0x188);
+    uVar5 = *(longlong *)(iVar2 + 0x28) - 0x14;
+    *(ulonglong *)(iVar2 + 0x28) = uVar5;
+    *(short *)(iVar2 + 0x44) = (short)(uVar5 / 0x14);
+    if (piVar1 != (int *)0x0) {
+      iVar3 = *piVar1;
+      uVar5 = *(ulonglong *)(iVar3 + 0x18);
+      *(longlong *)(iVar2 + 0x10) = *(longlong *)(iVar2 + 0x10) + 0x14;
+      iVar4 = PacketQueueLength(piVar6);
+      if ((iVar4 != 0) && (uVar5 < *(ulonglong *)(iVar2 + 0x10))) {
+        iVar4 = JBpIsTimestampInList(iVar2,uVar5 + 0x14);
+        if (iVar4 == 0) {
+          *(longlong *)(iVar3 + 0x18) = *(longlong *)(iVar3 + 0x18) + 0x14;
+        }
+        else {
+          iVar3 = *piVar6;
+          if (iVar3 != 0) {
+            if (iVar3 == *(int *)(iVar2 + 0x18c)) {
+              *(undefined4 *)(iVar2 + 0x18c) = 0;
+            }
+            *piVar6 = *(int *)(iVar3 + 4);
+            *(undefined4 *)(iVar3 + 4) = 0;
+          }
+          piVar1[1] = 0;
+          if (*(int *)(iVar2 + 0x184) == 0) {
+            *(int **)(iVar2 + 0x180) = piVar1;
+          }
+          else {
+            *(int **)(*(int *)(iVar2 + 0x184) + 4) = piVar1;
+          }
+          *(int **)(iVar2 + 0x184) = piVar1;
+        }
+      }
+    }
+  }
+  iVar2 = JBpDbgAllPacketsAreAccountedFor(iVar2);
+  if (iVar2 == 0) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  __restgprlr_26();
+  return;
+}
+
+
+// 8307A6D8  JBpSubmitCodecPacket  (line unknown)
+
+void JBpSubmitCodecPacket(undefined8 param_1,int *param_2)
+
+{
+  undefined8 in_r0;
+  int iVar2;
+  int iVar3;
+  longlong lVar1;
+  int iVar4;
+  
+  iVar2 = __savegprlr_28();
+  iVar4 = *param_2;
+  if (*(int *)(iVar4 + 4) != 0x2a) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  iVar3 = JBpDbgAllPacketsAreAccountedFor(iVar2);
+  if (iVar3 != 0) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  *(int *)(iVar4 + 8) = *(int *)(iVar4 + 8) + 2;
+  *(int *)(iVar4 + 0xc) = *(int *)(iVar4 + 0xc) + -2;
+  lVar1 = CodecSubmit(*(undefined4 *)(iVar2 + 0x19c),2,iVar4);
+  if (lVar1 < 0) {
+    *(int *)(iVar4 + 8) = *(int *)(iVar4 + 8) + -2;
+    *(int *)(iVar4 + 0xc) = *(int *)(iVar4 + 0xc) + 2;
+  }
+  else {
+    param_2[1] = 0;
+    if (*(int *)(iVar2 + 0x194) == 0) {
+      *(int **)(iVar2 + 400) = param_2;
+    }
+    else {
+      *(int **)(*(int *)(iVar2 + 0x194) + 4) = param_2;
+    }
+    *(int **)(iVar2 + 0x194) = param_2;
+    iVar4 = JBpDbgAllPacketsAreAccountedFor(iVar2);
+    if (iVar4 == 0) {
+      trapWord(0x1f,in_r0,0x19);
+    }
+  }
+  __restgprlr_28(lVar1);
+  return;
 }
 
 
@@ -169,8 +453,239 @@ void JitterBufDestroy(undefined4 *param_1)
 void JitterBufProcess(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  int *piVar1;
+  int iVar2;
+  undefined8 in_r0;
+  int iVar3;
+  int iVar4;
+  longlong lVar5;
+  int *piVar6;
+  
+  iVar3 = __savegprlr_27();
+  lVar5 = -0x7fffbffb;
+  iVar4 = JBpDbgAllPacketsAreAccountedFor(iVar3);
+  if (iVar4 == 0) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  iVar4 = JBpIsHWMReached(iVar3);
+  if (iVar4 == 0) {
+LAB_8307a9e0:
+    *(undefined8 *)(iVar3 + 0x38) = 0;
+  }
+  else {
+    piVar1 = *(int **)(iVar3 + 0x188);
+    piVar6 = (int *)(iVar3 + 0x188);
+    if (piVar1 == (int *)0x0) {
+      *(undefined4 *)(iVar3 + 0x4c) = 0;
+      goto LAB_8307a9e0;
+    }
+    iVar4 = *piVar1;
+    if (*(longlong *)(iVar4 + 0x18) == *(longlong *)(iVar3 + 0x10)) {
+      iVar2 = *piVar6;
+      if (iVar2 != 0) {
+        if (iVar2 == *(int *)(iVar3 + 0x18c)) {
+          *(undefined4 *)(iVar3 + 0x18c) = 0;
+        }
+        *piVar6 = *(int *)(iVar2 + 4);
+        *(undefined4 *)(iVar2 + 4) = 0;
+      }
+      if (*(int *)(iVar4 + 0xc) != 0x2a) {
+        trapWord(0x1f,in_r0,0x19);
+      }
+      memcpy((void *)(iVar3 + 0x148),*(void **)(iVar4 + 8),*(size_t *)(iVar4 + 0xc));
+      *(undefined4 *)(iVar3 + 0x174) = 1;
+      lVar5 = JBpSubmitCodecPacket(iVar3,piVar1);
+      if (lVar5 < 0) {
+        piVar1[1] = *piVar6;
+        *piVar6 = (int)piVar1;
+        if (*(int *)(iVar3 + 0x18c) == 0) {
+          *(int **)(iVar3 + 0x18c) = piVar1;
+        }
+      }
+      else {
+        *(longlong *)(iVar3 + 0x38) = *(longlong *)(iVar3 + 0x38) + 0x14;
+      }
+    }
+    else {
+      *(int *)(iVar3 + 0x13c) = *(int *)(iVar3 + 0x13c) + 1;
+      if (*(int *)(iVar3 + 0x174) == 0) {
+        lVar5 = 0;
+      }
+      else {
+        piVar1 = *(int **)(iVar3 + 0x180);
+        piVar6 = (int *)(iVar3 + 0x180);
+        if (piVar1 == (int *)0x0) goto LAB_8307aa14;
+        if (piVar1 == *(int **)(iVar3 + 0x184)) {
+          *(undefined4 *)(iVar3 + 0x184) = 0;
+        }
+        *piVar6 = piVar1[1];
+        piVar1[1] = 0;
+        memcpy(*(void **)(*piVar1 + 8),(void *)(iVar3 + 0x148),0x2a);
+        *(undefined4 *)(*piVar1 + 4) = 0x2a;
+        lVar5 = JBpSubmitCodecPacket(iVar3,piVar1);
+        if (lVar5 < 0) {
+          *(undefined4 *)(*piVar1 + 4) = 0;
+          piVar1[1] = *piVar6;
+          *piVar6 = (int)piVar1;
+          if (*(int *)(iVar3 + 0x184) == 0) {
+            *(int **)(iVar3 + 0x184) = piVar1;
+          }
+        }
+        else {
+          *(undefined4 *)(iVar3 + 0x174) = 0;
+        }
+      }
+    }
+  }
+  if (-1 < (int)lVar5) {
+    *(longlong *)(iVar3 + 0x10) = *(longlong *)(iVar3 + 0x10) + 0x14;
+    *(int *)(iVar3 + 0x140) = *(int *)(iVar3 + 0x140) + 1;
+  }
+LAB_8307aa14:
+  if (0 < *(longlong *)(iVar3 + 0x38)) {
+    *(longlong *)(iVar3 + 0x38) = *(longlong *)(iVar3 + 0x38) + -0x14;
+  }
+  iVar4 = JBpDbgAllPacketsAreAccountedFor(iVar3);
+  if (iVar4 == 0) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  piVar6 = (int *)(iVar3 + 400);
+  piVar1 = *(int **)(iVar3 + 400);
+  while ((piVar1 != (int *)0x0 && (*(int *)*piVar1 != 0x103))) {
+    iVar4 = *piVar6;
+    if (iVar4 != 0) {
+      if (iVar4 == *(int *)(iVar3 + 0x194)) {
+        *(undefined4 *)(iVar3 + 0x194) = 0;
+      }
+      *piVar6 = *(int *)(iVar4 + 4);
+      *(undefined4 *)(iVar4 + 4) = 0;
+    }
+    if (*(int *)(*piVar1 + 4) == 0) {
+      trapWord(0x1f,in_r0,0x19);
+    }
+    *(int *)(*piVar1 + 8) = *(int *)(*piVar1 + 8) + -2;
+    *(int *)(*piVar1 + 0xc) = *(int *)(*piVar1 + 0xc) + 2;
+    *(undefined4 *)(*piVar1 + 4) = 0;
+    XMemSet(*(undefined4 *)(*piVar1 + 8),0,*(undefined4 *)(*piVar1 + 0xc));
+    piVar1[1] = 0;
+    if (*(int *)(iVar3 + 0x184) == 0) {
+      *(int **)(iVar3 + 0x180) = piVar1;
+    }
+    else {
+      *(int **)(*(int *)(iVar3 + 0x184) + 4) = piVar1;
+    }
+    *(int **)(iVar3 + 0x184) = piVar1;
+    piVar1 = (int *)*piVar6;
+  }
+  iVar3 = JBpDbgAllPacketsAreAccountedFor(iVar3);
+  if (iVar3 == 0) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  __restgprlr_27(0);
+  return;
+}
+
+
+// 8307AB28  JitterBufSubmitPacket  (line unknown)
+
+void JitterBufSubmitPacket(undefined8 param_1,ushort *param_2,ulonglong param_3)
+
+{
+  ushort uVar1;
+  int *piVar2;
+  byte bVar3;
+  ushort uVar4;
+  undefined8 in_r0;
+  int iVar5;
+  int iVar6;
+  DWORD DVar7;
+  uint uVar8;
+  longlong lVar9;
+  undefined8 local_50 [10];
+  
+  iVar5 = __savegprlr_24();
+  uVar1 = *param_2;
+  lVar9 = 0;
+  uVar4 = uVar1 >> 1 & 0x7ff;
+  bVar3 = (byte)(uVar1 >> 0xc);
+  iVar6 = JBpDbgAllPacketsAreAccountedFor(iVar5);
+  if (iVar6 == 0) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  if (*(int *)(iVar5 + 0x4c) == 0) {
+    DVar7 = GetTickCount();
+    *(byte *)(iVar5 + 0x134) = bVar3;
+    *(ushort *)(iVar5 + 0x20) = uVar4;
+    *(ulonglong *)(iVar5 + 0x18) = (ulonglong)DVar7;
+    *(undefined8 *)(iVar5 + 0x10) = 0;
+    *(undefined4 *)(iVar5 + 0x4c) = 1;
+  }
+  if (uVar1 >> 0xc != (ushort)*(byte *)(iVar5 + 0x134)) {
+    JBpRecomputeParameters(iVar5);
+    *(byte *)(iVar5 + 0x134) = bVar3;
+  }
+  uVar8 = JBpGetTimestamp(iVar5,uVar4,local_50);
+  *(int *)(iVar5 + 0x130) = *(int *)(iVar5 + 0x130) + 1;
+  if (uVar8 == 0) {
+LAB_8307ac38:
+    piVar2 = *(int **)(iVar5 + 0x180);
+    if (piVar2 == (int *)0x0) {
+      RtlDebugWarning(0xffffffff8222066c,0xffffffff82220fdc);
+      lVar9 = 1;
+      goto LAB_8307ad48;
+    }
+    if (piVar2 == *(int **)(iVar5 + 0x184)) {
+      *(undefined4 *)(iVar5 + 0x184) = 0;
+    }
+    *(int *)(iVar5 + 0x180) = piVar2[1];
+    piVar2[1] = 0;
+    if ((param_3 & 0xffffffff) != (ulonglong)*(uint *)(*piVar2 + 0xc)) {
+      trapWord(0x1f,in_r0,0x19);
+    }
+    *(undefined8 *)(*piVar2 + 0x18) = local_50[0];
+    memcpy(*(void **)(*piVar2 + 8),param_2,(size_t)param_3);
+    *(size_t *)(*piVar2 + 4) = (size_t)param_3;
+    lVar9 = JBpQueueInUsePacket(iVar5,piVar2);
+    if (lVar9 < 0) {
+      piVar2[1] = 0;
+      if (*(int *)(iVar5 + 0x184) == 0) {
+        *(int *)(iVar5 + 0x180) = (int)piVar2;
+      }
+      else {
+        *(int **)(*(int *)(iVar5 + 0x184) + 4) = piVar2;
+      }
+      *(int **)(iVar5 + 0x184) = piVar2;
+      *(int *)(iVar5 + 0x130) = *(int *)(iVar5 + 0x130) + -1;
+LAB_8307ad30:
+      lVar9 = 1;
+    }
+  }
+  else if (uVar8 == 1) {
+    RtlDebugWarning(0xffffffff8222066c,0xffffffff82220ff8);
+    lVar9 = 1;
+    if (uVar1 >> 0xc == (ushort)*(byte *)(iVar5 + 0x134)) {
+      *(int *)(iVar5 + 0x138) = *(int *)(iVar5 + 0x138) + 1;
+    }
+  }
+  else if (uVar8 < 3) {
+    if (*(uint *)(iVar5 + 0x17c) < *(uint *)(iVar5 + 0x178)) {
+      JBpReset(iVar5,uVar4);
+      iVar6 = JBpGetTimestamp(iVar5,uVar4,local_50);
+      if (iVar6 != 0) {
+        trapWord(0x1f,in_r0,0x19);
+      }
+      goto LAB_8307ac38;
+    }
+    RtlDebugWarning(0xffffffff8222066c,0xffffffff82221010);
+    goto LAB_8307ad30;
+  }
+  iVar5 = JBpDbgAllPacketsAreAccountedFor(iVar5);
+  if (iVar5 == 0) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+LAB_8307ad48:
+  __restgprlr_24(lVar9);
+  return;
 }
 
 
@@ -238,10 +753,88 @@ void JitterBufReset(int param_1)
 
 // 8307AE60  JitterBufCreate  (line unknown)
 
-void JitterBufCreate(void)
+void JitterBufCreate(undefined8 param_1,undefined4 *param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  undefined8 in_r0;
+  int iVar1;
+  int *piVar2;
+  uint uVar3;
+  int *piVar4;
+  int iVar5;
+  longlong lVar6;
+  
+  iVar1 = __savegprlr_28();
+  piVar2 = (int *)XMemAlloc(0x1a0,0x618a8013);
+  if (piVar2 == (int *)0x0) {
+LAB_8307ae94:
+    lVar6 = -0x7ff8fff2;
+  }
+  else {
+    piVar2[0x67] = iVar1;
+    piVar2[0x10] = 0;
+    piVar2[0xc] = 0;
+    piVar2[0xd] = 0xf0;
+    piVar2[10] = 0;
+    piVar2[0xb] = 0xf0;
+    piVar2[0x48] = 0x3f45d867;
+    piVar2[0x49] = -0x3c131d5b;
+    piVar2[2] = 0x1c;
+    piVar2[0x46] = 0x3f747ae1;
+    piVar2[0x47] = 0x47ae147b;
+    *(undefined2 *)(piVar2 + 0x11) = 0xc;
+    *(undefined2 *)(piVar2 + 0x12) = 4;
+    piVar4 = piVar2 + 0x12;
+    *(undefined2 *)((int)piVar2 + 0x46) = 0x1c;
+    lVar6 = 0x19;
+    piVar2[0x5f] = 10;
+    piVar2[0x51] = 1;
+    do {
+      piVar4 = piVar4 + 2;
+      *(undefined8 *)piVar4 = *(undefined8 *)(piVar2 + 0x46);
+      lVar6 = lVar6 + -1;
+    } while (lVar6 != 0);
+    if (*(int *)(*(int *)(iVar1 + 0x18) + 0x18) != 0x28) {
+      trapWord(0x1f,in_r0,0x19);
+    }
+    lVar6 = PacketBufferCreate((ulonglong)*(uint *)(*(int *)(iVar1 + 0x18) + 0x18) + 2,0x20,
+                               piVar2[2],0,piVar2);
+    if (-1 < lVar6) {
+      iVar1 = XMemAlloc(piVar2[2] << 3,0x618a0003);
+      piVar2[1] = iVar1;
+      if (iVar1 != 0) {
+        uVar3 = 0;
+        if (piVar2[2] != 0) {
+          iVar1 = 0;
+          do {
+            *(uint *)(iVar1 + piVar2[1]) = *(int *)(*piVar2 + 8) * uVar3 + *(int *)(*piVar2 + 4);
+            iVar5 = iVar1 + piVar2[1];
+            *(undefined4 *)(iVar5 + 4) = 0;
+            if (piVar2[0x61] == 0) {
+              piVar2[0x60] = iVar5;
+            }
+            else {
+              *(int *)(piVar2[0x61] + 4) = iVar5;
+            }
+            uVar3 = uVar3 + 1;
+            piVar2[0x61] = iVar5;
+            iVar1 = iVar1 + 8;
+          } while (uVar3 < (uint)piVar2[2]);
+        }
+        iVar1 = JBpDbgAllPacketsAreAccountedFor(piVar2);
+        if (iVar1 == 0) {
+          trapWord(0x1f,in_r0,0x19);
+        }
+        goto LAB_8307aea8;
+      }
+      goto LAB_8307ae94;
+    }
+  }
+  JitterBufDestroy(piVar2);
+  piVar2 = (int *)0x0;
+LAB_8307aea8:
+  *param_2 = piVar2;
+  __restgprlr_28(lVar6);
+  return;
 }
 

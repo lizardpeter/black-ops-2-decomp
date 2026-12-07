@@ -75,18 +75,14 @@ void _set_wheel_state_accelerating_rigid_body_constraint_wheel__QAAXMM_Z
 }
 
 
-// 8317C618  get_wheel_state_accelerating  (line unknown)
+// 8317C618  ?get_wheel_state_accelerating@rigid_body_constraint_wheel@@QAAXAAM0@Z  (line unknown)
 
-/* public: void __cdecl rigid_body_constraint_wheel::get_wheel_state_accelerating(float &,float &)
-    */
-
-void __thiscall
-rigid_body_constraint_wheel::get_wheel_state_accelerating
-          (rigid_body_constraint_wheel *this,float *param_1,float *param_2)
+void _get_wheel_state_accelerating_rigid_body_constraint_wheel__QAAXAAM0_Z
+               (int param_1,undefined4 *param_2,undefined4 *param_3)
 
 {
-  *param_1 = *(float *)(this + 0x8c);
-  *param_2 = *(float *)(this + 0x90);
+  *param_2 = *(undefined4 *)(param_1 + 0x8c);
+  *param_3 = *(undefined4 *)(param_1 + 0x90);
   return;
 }
 
@@ -102,43 +98,38 @@ void _set_wheel_state_braking_rigid_body_constraint_wheel__QAAXM_Z(double param_
 }
 
 
-// 8317C670  get_wheel_collide_segment  (line unknown)
+// 8317C670  ?get_wheel_collide_segment@rigid_body_constraint_wheel@@QBAXABVphys_mat44@@QAVphys_vec3@@1@Z  (line unknown)
 
-/* public: void __cdecl rigid_body_constraint_wheel::get_wheel_collide_segment(class phys_mat44
-   const &,class phys_vec3 * const,class phys_vec3 * const)const  */
-
-void __thiscall
-rigid_body_constraint_wheel::get_wheel_collide_segment
-          (rigid_body_constraint_wheel *this,phys_mat44 *param_1,phys_vec3 *param_2,
-          phys_vec3 *param_3)
+void _get_wheel_collide_segment_rigid_body_constraint_wheel__QBAXABVphys_mat44__QAVphys_vec3__1_Z
+               (int param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
   undefined8 uVar1;
-  rigid_body_constraint_wheel *prStack00000014;
-  phys_mat44 *ppStack0000001c;
-  phys_vec3 *ppStack00000024;
-  phys_vec3 *ppStack0000002c;
+  int iStack00000014;
+  undefined4 uStack0000001c;
+  undefined4 uStack00000024;
+  undefined4 uStack0000002c;
   undefined1 auStack_60 [16];
   undefined1 auStack_50 [16];
   undefined1 auStack_40 [16];
   undefined1 auStack_30 [16];
   undefined1 auStack_20 [32];
   
-  prStack00000014 = this;
-  ppStack0000001c = param_1;
-  ppStack00000024 = param_2;
-  ppStack0000002c = param_3;
-  _PHYS_ASSERT_ALIGNED__YAXPBVphys_vec3___Z(param_2);
-  _PHYS_ASSERT_ALIGNED__YAXPBVphys_vec3___Z(ppStack0000002c);
+  iStack00000014 = param_1;
+  uStack0000001c = param_2;
+  uStack00000024 = param_3;
+  uStack0000002c = param_4;
+  _PHYS_ASSERT_ALIGNED__YAXPBVphys_vec3___Z(param_3);
+  _PHYS_ASSERT_ALIGNED__YAXPBVphys_vec3___Z(uStack0000002c);
   _phys_full_multiply__YA_BVphys_vec3__ABVphys_mat44__ABV1__Z
-            (auStack_20,ppStack0000001c,prStack00000014 + 0x30);
+            (auStack_20,uStack0000001c,iStack00000014 + 0x30);
   _phys_multiply__YA_BVphys_vec3__ABVphys_mat44__ABV1__Z
-            (auStack_60,ppStack0000001c,prStack00000014 + 0x40);
-  __D_YA_AVphys_vec3__MABV0__Z((double)*(float *)(prStack00000014 + 0x60),auStack_30);
+            (auStack_60,uStack0000001c,iStack00000014 + 0x40);
+  __D_YA_AVphys_vec3__MABV0__Z((double)*(float *)(iStack00000014 + 0x60),auStack_30);
   uVar1 = __G_YA_AVphys_vec3__ABV0_0_Z(auStack_50,auStack_20,auStack_30);
-  __4phys_vec3__QAAAAV0_ABV0__Z(ppStack00000024,uVar1);
+  __4phys_vec3__QAAAAV0_ABV0__Z(uStack00000024,uVar1);
   uVar1 = __H_YA_AVphys_vec3__ABV0_0_Z(auStack_40,auStack_20,auStack_30);
-  __4phys_vec3__QAAAAV0_ABV0__Z(ppStack0000002c,uVar1);
+  __4phys_vec3__QAAAAV0_ABV0__Z(uStack0000002c,uVar1);
   return;
 }
 
@@ -216,11 +207,215 @@ _get_hitn_abs_rigid_body_constraint_wheel__QBA_BVphys_vec3__XZ(undefined4 param_
 
 // 8317C848  ?setup_constraint@rigid_body_constraint_wheel@@QAAXPAVpulse_sum_constraint_solver@@M@Z  (line unknown)
 
-void _setup_constraint_rigid_body_constraint_wheel__QAAXPAVpulse_sum_constraint_solver__M_Z(void)
+void _setup_constraint_rigid_body_constraint_wheel__QAAXPAVpulse_sum_constraint_solver__M_Z
+               (undefined8 param_1,undefined4 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  float fVar1;
+  undefined4 *puVar4;
+  int iVar5;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  undefined4 uVar6;
+  double extraout_f1;
+  double dVar7;
+  double dVar8;
+  undefined1 auStack_2a0 [16];
+  undefined1 auStack_290 [16];
+  undefined1 auStack_280 [16];
+  undefined1 auStack_270 [16];
+  undefined1 auStack_260 [16];
+  undefined1 auStack_250 [16];
+  undefined1 auStack_240 [16];
+  undefined1 auStack_230 [16];
+  undefined1 auStack_220 [16];
+  undefined1 auStack_210 [16];
+  undefined1 auStack_200 [16];
+  undefined1 auStack_1f0 [16];
+  undefined1 auStack_1e0 [16];
+  undefined1 auStack_1d0 [16];
+  undefined1 auStack_1c0 [16];
+  undefined1 auStack_1b0 [16];
+  undefined1 auStack_1a0 [16];
+  undefined1 auStack_190 [16];
+  float local_180;
+  undefined1 auStack_170 [16];
+  float local_160;
+  undefined1 auStack_150 [16];
+  undefined1 auStack_140 [64];
+  undefined1 auStack_100 [16];
+  undefined1 auStack_f0 [16];
+  undefined1 auStack_e0 [16];
+  undefined1 auStack_d0 [16];
+  float local_c0;
+  undefined4 local_bc;
+  undefined1 auStack_b0 [16];
+  undefined1 auStack_a0 [16];
+  float local_90;
+  undefined1 auStack_80 [16];
+  undefined4 local_70;
+  undefined1 auStack_60 [16];
+  float local_50;
+  float local_4c;
+  float local_48;
+  uint local_44;
+  
+  puVar4 = (undefined4 *)__savegprlr_27();
+  fVar1 = (float)extraout_f1;
+  puVar4[0x27] = 0;
+  puVar4[0x31] = 0;
+  puVar4[0x32] = 0;
+  puVar4[0x33] = 0;
+  _set_wheel_flag_rigid_body_constraint_wheel__AAAXW4internal_wheel_flags_e_1_I_Z(puVar4,4,0);
+  iVar5 = _get_wheel_flag_rigid_body_constraint_wheel__ABA_BIW4internal_wheel_flags_e_1__Z(puVar4,1)
+  ;
+  if (iVar5 != 0) {
+    _multiply_rbint__SA_BVphys_vec3__QAVrigid_body__ABV2__Z(auStack_a0,*puVar4,puVar4 + 0x10);
+    uVar2 = __D_YA_AVphys_vec3__MABV0__Z((double)(float)puVar4[0x18],auStack_2a0);
+    uVar3 = _multiply_rbint__SA_BVphys_vec3__QAVrigid_body__ABV2__Z
+                      (auStack_290,*puVar4,puVar4 + 0xc);
+    __H_YA_AVphys_vec3__ABV0_0_Z(auStack_f0,uVar3,uVar2);
+    _multiply_rbint__SA_BVphys_vec3__QAVrigid_body__ABV2__Z(auStack_100,puVar4[1],puVar4 + 4);
+    uVar2 = _add_pos_rbint__SA_BVphys_vec3__QAVrigid_body__ABV2__Z
+                      (auStack_280,puVar4[1],auStack_100);
+    uVar3 = _add_pos_rbint__SA_BVphys_vec3__QAVrigid_body__ABV2__Z(auStack_270,*puVar4,auStack_f0);
+    uVar2 = __G_YA_AVphys_vec3__ABV0_0_Z(auStack_260,uVar3,uVar2);
+    dVar7 = (double)_phys_dot__YA_BMABVphys_vec3__0_Z(uVar2,auStack_a0);
+    local_c0 = (float)dVar7;
+    dVar7 = (double)_get_std_active_limit_distance_eps_pulse_sum_normal__SA_BMXZ();
+    local_44 = (uint)((float)((double)(float)puVar4[0x1e] - dVar7) <= local_c0);
+    _set_wheel_flag_rigid_body_constraint_wheel__AAAXW4internal_wheel_flags_e_1_I_Z
+              (puVar4,2,local_44);
+    uVar2 = _add_pos_rbint__SA_BVphys_vec3__QAVrigid_body__ABV2__Z
+                      (auStack_250,puVar4[1],auStack_100);
+    uVar3 = _add_pos_rbint__SA_BVphys_vec3__QAVrigid_body__ABV2__Z(auStack_240,*puVar4,auStack_f0);
+    __G_YA_AVphys_vec3__ABV0_0_Z(auStack_150,uVar3,uVar2);
+    iVar5 = _get_wheel_flag_rigid_body_constraint_wheel__ABA_BIW4internal_wheel_flags_e_1__Z
+                      (puVar4,2);
+    if (iVar5 != 0) {
+      uVar2 = _multiply_rbint__SA_BVphys_vec3__QAVrigid_body__ABV2__Z
+                        (auStack_230,puVar4[1],puVar4 + 8);
+      __Gphys_vec3__QBA_AV0_XZ(auStack_80,uVar2);
+      local_70 = _create_pulse_sum_normal_pulse_sum_constraint_solver__QAAPAVpulse_sum_normal__XZ
+                           (param_2);
+      uVar6 = puVar4[1];
+      uVar2 = __D_YA_AVphys_vec3__MABV0__Z
+                        ((double)(float)puVar4[0x1e],auStack_220,puVar4,auStack_a0);
+      uVar2 = __G_YA_AVphys_vec3__ABV0_0_Z(auStack_210,auStack_f0,uVar2);
+      _set_pulse_sum_normal__QAAXQAVrigid_body__ABVphys_vec3__011QAVpulse_sum_cache__1_Z
+                (local_70,*puVar4,uVar2,uVar6,auStack_100,auStack_80,puVar4 + 0x2d,
+                 0xffffffff85659dd0);
+      _set_pulse_sum_limits_negative_pulse_sum_normal__QAAXXZ(local_70);
+      uVar2 = _get_std_max_penalty_restitution_vel_pulse_sum_normal__SA_BMXZ();
+      _setup_vel_uni_standard_pulse_sum_normal__QAAXMM_Z((double)fVar1,uVar2,local_70);
+    }
+    uVar2 = _multiply_rbint__SA_BVphys_vec3__QAVrigid_body__ABV2__Z
+                      (auStack_200,puVar4[1],puVar4 + 8);
+    __Gphys_vec3__QBA_AV0_XZ(auStack_e0,uVar2);
+    iVar5 = _get_wheel_flag_rigid_body_constraint_wheel__QBA_BIW4wheel_flags_e_1__Z(puVar4,0x80);
+    if (iVar5 != 0) {
+      uVar2 = _multiply_rbint__SA_BVphys_vec3__QAVrigid_body__ABV2__Z
+                        (auStack_1f0,*puVar4,puVar4 + 0x10);
+      __4phys_vec3__QAAAAV0_ABV0__Z(auStack_e0,uVar2);
+    }
+    dVar7 = (double)_phys_dot__YA_BMABVphys_vec3__0_Z(auStack_150,auStack_e0);
+    local_160 = (float)dVar7;
+    uVar2 = __D_YA_AVphys_vec3__MABV0__Z((double)local_160,auStack_1e0);
+    __Zphys_vec3__QAAAAV0_ABV0__Z(auStack_f0,uVar2);
+    uVar2 = __D_YA_AVphys_vec3__MABV0__Z((double)local_160,auStack_1d0);
+    __Zphys_vec3__QAAAAV0_ABV0__Z(auStack_100,uVar2);
+    __D_YA_AVphys_vec3__MABV0__Z(-(double)(float)puVar4[0x1f],auStack_d0,puVar4,auStack_a0);
+    local_bc = _create_pulse_sum_wheel_pulse_sum_constraint_solver__QAAPAVpulse_sum_wheel__XZ
+                         (param_2);
+    _set_pulse_sum_wheel__QAAXXZ(local_bc);
+    uVar6 = _get_suspension_pulse_sum_wheel__QAAPAVpulse_sum_normal__XZ(local_bc);
+    puVar4[0x31] = uVar6;
+    _set_pulse_sum_normal__QAAXQAVrigid_body__ABVphys_vec3__011QAVpulse_sum_cache__1_Z
+              (puVar4[0x31],*puVar4,auStack_f0,puVar4[1],auStack_100,auStack_e0,puVar4 + 0x2e,
+               auStack_d0);
+    _set_pulse_sum_limits_negative_pulse_sum_normal__QAAXXZ(puVar4[0x31]);
+    _pulse_sum_calc_spring_params__YAXMMMPAM0_Z
+              ((double)(float)puVar4[0x1c],(double)(float)puVar4[0x1d],(double)fVar1);
+    _setup_vel_custom_pulse_sum_normal__QAAXMMM_Z
+              ((double)local_180,(double)local_90,(double)fVar1,puVar4[0x31]);
+    _multiply_rbint__SA_BVphys_vec3__QAVrigid_body__ABV2__Z(auStack_b0,*puVar4,puVar4 + 0x14);
+    __0phys_mat44__QAA_XZ(auStack_140);
+    _make_rotate__YAXPAVphys_mat44__ABVphys_vec3__1_Z(auStack_140,auStack_a0,auStack_e0);
+    _phys_multiply__YA_BVphys_vec3__ABVphys_mat44__ABV1__Z(auStack_170,auStack_140,auStack_b0);
+    uVar6 = _create_pulse_sum_wheel_side_pulse_sum_constraint_solver__QAAPAVpulse_sum_normal__PAVpulse_sum_wheel___Z
+                      (param_2,local_bc);
+    puVar4[0x32] = uVar6;
+    _set_pulse_sum_normal__QAAXQAVrigid_body__ABVphys_vec3__011QAVpulse_sum_cache__1_Z
+              (puVar4[0x32],*puVar4,auStack_f0,puVar4[1],auStack_100,auStack_170,puVar4 + 0x2f,
+               auStack_d0);
+    _setup_vel_simple_pulse_sum_normal__QAAXXZ(puVar4[0x32]);
+    uVar2 = _phys_cross__YA_AVphys_vec3__ABV1_0_Z(auStack_1c0,auStack_170,auStack_e0);
+    __Gphys_vec3__QBA_AV0_XZ(auStack_60,uVar2);
+    uVar2 = _get_relative_velocity_pulse_sum_normal__QAA_BVphys_vec3__XZ(auStack_1b0,puVar4[0x31]);
+    dVar7 = (double)_phys_dot__YA_BMABVphys_vec3__0_Z(uVar2,auStack_60);
+    puVar4[0x26] = (float)(dVar7 / (double)(float)puVar4[0x18]);
+    if (((puVar4[0x2b] == 0) && ((float)puVar4[0x24] < 0.0001)) ||
+       ((puVar4[0x2b] == 1 && ((float)puVar4[0x25] < 0.0001)))) {
+      _set_pulse_sum_limits_parent_ratio_pulse_sum_normal__QAAXMQAV1__Z
+                ((double)(float)puVar4[0x1a],puVar4[0x32]);
+    }
+    else {
+      _set_pulse_sum_limits_unbounded_pulse_sum_normal__QAAXXZ(puVar4[0x32]);
+      uVar6 = _create_pulse_sum_wheel_fwd_pulse_sum_constraint_solver__QAAPAVpulse_sum_normal__PAVpulse_sum_wheel___Z
+                        (param_2,local_bc);
+      puVar4[0x33] = uVar6;
+      uVar2 = __D_YA_AVphys_vec3__MABV0__Z
+                        (-(double)(float)puVar4[0x20],auStack_1a0,puVar4,auStack_a0);
+      _set_pulse_sum_normal__QAAXQAVrigid_body__ABVphys_vec3__011QAVpulse_sum_cache__1_Z
+                (puVar4[0x33],*puVar4,auStack_f0,puVar4[1],auStack_100,auStack_60,puVar4 + 0x30,
+                 uVar2);
+      iVar5 = _get_wheel_flag_rigid_body_constraint_wheel__QBA_BIW4wheel_flags_e_1__Z(puVar4,0x80);
+      if (iVar5 == 0) {
+        if (puVar4[0x2b] == 0) {
+          local_48 = (float)puVar4[0x22] * (float)puVar4[0x24];
+          local_50 = (float)puVar4[0x21] * (float)puVar4[0x23];
+          dVar8 = (double)(fVar1 * local_48);
+          dVar7 = (double)_phys_sqr__YA_BMM_Z((double)(float)puVar4[0x18]);
+          local_4c = (float)(dVar8 / dVar7);
+          if (local_4c <= 1e-06) {
+            local_4c = 1e-05;
+          }
+          _setup_vel_custom_right_side_pulse_sum_normal__QAAXMM_Z
+                    ((double)((float)puVar4[0x18] * local_50),(double)(1.0 / local_4c),puVar4[0x33])
+          ;
+          if (local_50 <= 0.0001) {
+            if (-0.0001 <= local_50) {
+              _set_pulse_sum_limits_unbounded_pulse_sum_normal__QAAXXZ(puVar4[0x33]);
+            }
+            else {
+              _set_pulse_sum_limits_negative_pulse_sum_normal__QAAXXZ(puVar4[0x33]);
+            }
+          }
+          else {
+            _set_pulse_sum_limits_positive_pulse_sum_normal__QAAXXZ(puVar4[0x33]);
+          }
+        }
+        else {
+          _setup_vel_simple_pulse_sum_normal__QAAXXZ(puVar4[0x33]);
+          _set_pulse_sum_limits_cone_pulse_sum_normal__QAAXM_Z
+                    ((double)(fVar1 * (float)puVar4[0x25]),puVar4[0x33]);
+        }
+      }
+      else {
+        _setup_vel_simple_pulse_sum_normal__QAAXXZ(puVar4[0x33]);
+        _set_pulse_sum_limits_unbounded_pulse_sum_normal__QAAXXZ(puVar4[0x33]);
+      }
+      _set_side_fwd_ratios_pulse_sum_wheel__QAAXMMM_Z
+                ((double)(float)puVar4[0x1a],(double)(float)puVar4[0x19],(double)(float)puVar4[0x1b]
+                 ,local_bc);
+      uVar2 = _get_relative_velocity_change_dir_pulse_sum_normal__QAA_BVphys_vec3__XZ
+                        (auStack_190,puVar4[0x33]);
+      dVar7 = (double)_phys_dot__YA_BMABVphys_vec3__0_Z(uVar2,auStack_60);
+      puVar4[0x27] = (float)dVar7;
+    }
+  }
+  __restgprlr_27();
+  return;
 }
 
 
@@ -433,16 +628,13 @@ void _set_wheel_flag_rigid_body_constraint_wheel__AAAXW4internal_wheel_flags_e_1
 }
 
 
-// 8317D4D8  get_wheel_flag  (line unknown)
+// 8317D4D8  ?get_wheel_flag@rigid_body_constraint_wheel@@QBA?BIW4wheel_flags_e@1@@Z  (line unknown)
 
-/* public: unsigned int const __cdecl rigid_body_constraint_wheel::get_wheel_flag(enum
-   rigid_body_constraint_wheel::wheel_flags_e)const  */
-
-uint __thiscall
-rigid_body_constraint_wheel::get_wheel_flag(rigid_body_constraint_wheel *this,wheel_flags_e param_1)
+uint _get_wheel_flag_rigid_body_constraint_wheel__QBA_BIW4wheel_flags_e_1__Z
+               (int param_1,uint param_2)
 
 {
-  return *(wheel_flags_e *)(this + 0xb0) & param_1;
+  return *(uint *)(param_1 + 0xb0) & param_2;
 }
 
 
@@ -498,16 +690,14 @@ void _setup_vel_uni_standard_pulse_sum_normal__QAAXMM_Z(double param_1,double pa
 }
 
 
-// 8317D688  setup_vel_simple  (line unknown)
+// 8317D688  ?setup_vel_simple@pulse_sum_normal@@QAAXXZ  (line unknown)
 
-/* public: void __cdecl pulse_sum_normal::setup_vel_simple(void) */
-
-void __thiscall pulse_sum_normal::setup_vel_simple(pulse_sum_normal *this)
+void _setup_vel_simple_pulse_sum_normal__QAAXXZ(int param_1)
 
 {
-  *(undefined4 *)(this + 0x6c) = 0;
-  *(undefined4 *)(this + 0x70) = 0;
-  *(undefined4 *)(this + 0x74) = 0;
+  *(undefined4 *)(param_1 + 0x6c) = 0;
+  *(undefined4 *)(param_1 + 0x70) = 0;
+  *(undefined4 *)(param_1 + 0x74) = 0;
   return;
 }
 
@@ -539,28 +729,24 @@ void _setup_vel_custom_pulse_sum_normal__QAAXMMM_Z
 }
 
 
-// 8317D750  set_pulse_sum_limits_cone  (line unknown)
+// 8317D750  ?set_pulse_sum_limits_cone@pulse_sum_normal@@QAAXM@Z  (line unknown)
 
-/* public: void __cdecl pulse_sum_normal::set_pulse_sum_limits_cone(float) */
-
-void __thiscall pulse_sum_normal::set_pulse_sum_limits_cone(pulse_sum_normal *this,float param_1)
+void _set_pulse_sum_limits_cone_pulse_sum_normal__QAAXM_Z(double param_1,int param_2)
 
 {
-  *(float *)(this + 0x60) = -param_1;
-  *(float *)(this + 100) = param_1;
+  *(float *)(param_2 + 0x60) = -(float)param_1;
+  *(float *)(param_2 + 100) = (float)param_1;
   return;
 }
 
 
-// 8317D778  set_pulse_sum_limits_positive  (line unknown)
+// 8317D778  ?set_pulse_sum_limits_positive@pulse_sum_normal@@QAAXXZ  (line unknown)
 
-/* public: void __cdecl pulse_sum_normal::set_pulse_sum_limits_positive(void) */
-
-void __thiscall pulse_sum_normal::set_pulse_sum_limits_positive(pulse_sum_normal *this)
+void _set_pulse_sum_limits_positive_pulse_sum_normal__QAAXXZ(int param_1)
 
 {
-  *(undefined4 *)(this + 0x60) = 0;
-  *(undefined4 *)(this + 100) = 0x4b189680;
+  *(undefined4 *)(param_1 + 0x60) = 0;
+  *(undefined4 *)(param_1 + 100) = 0x4b189680;
   return;
 }
 
@@ -617,37 +803,31 @@ void _set_flag_pulse_sum_normal__AAAXI_N_Z(int param_1,uint param_2,char param_3
 }
 
 
-// 8317D908  get_std_active_limit_distance_eps  (line unknown)
+// 8317D908  ?get_std_active_limit_distance_eps@pulse_sum_normal@@SA?BMXZ  (line unknown)
 
-/* public: static float const __cdecl pulse_sum_normal::get_std_active_limit_distance_eps(void) */
-
-float pulse_sum_normal::get_std_active_limit_distance_eps(void)
+undefined8 _get_std_active_limit_distance_eps_pulse_sum_normal__SA_BMXZ(void)
 
 {
-  return 3.4;
+  return 0x400b333340000000;
 }
 
 
-// 8317D918  get_std_max_penalty_restitution_vel  (line unknown)
+// 8317D918  ?get_std_max_penalty_restitution_vel@pulse_sum_normal@@SA?BMXZ  (line unknown)
 
-/* public: static float const __cdecl pulse_sum_normal::get_std_max_penalty_restitution_vel(void) */
-
-float pulse_sum_normal::get_std_max_penalty_restitution_vel(void)
+undefined8 _get_std_max_penalty_restitution_vel_pulse_sum_normal__SA_BMXZ(void)
 
 {
-  return 170.0;
+  return 0x4065400000000000;
 }
 
 
-// 8317D928  set  (line unknown)
+// 8317D928  ?set@pulse_sum_wheel@@QAAXXZ  (line unknown)
 
-/* public: void __cdecl pulse_sum_wheel::set(void) */
-
-void __thiscall pulse_sum_wheel::set(pulse_sum_wheel *this)
+void _set_pulse_sum_wheel__QAAXXZ(int param_1)
 
 {
-  *(undefined4 *)(this + 0xb0) = 0;
-  *(undefined4 *)(this + 0xb4) = 0;
+  *(undefined4 *)(param_1 + 0xb0) = 0;
+  *(undefined4 *)(param_1 + 0xb4) = 0;
   return;
 }
 
@@ -684,14 +864,12 @@ LAB_8317d9b4:
 }
 
 
-// 8317D9F0  get_suspension  (line unknown)
+// 8317D9F0  ?get_suspension@pulse_sum_wheel@@QAAPAVpulse_sum_normal@@XZ  (line unknown)
 
-/* public: class pulse_sum_normal * __cdecl pulse_sum_wheel::get_suspension(void) */
-
-pulse_sum_normal * __thiscall pulse_sum_wheel::get_suspension(pulse_sum_wheel *this)
+longlong _get_suspension_pulse_sum_wheel__QAAPAVpulse_sum_normal__XZ(uint param_1)
 
 {
-  return (pulse_sum_normal *)(this + 0x10);
+  return (ulonglong)param_1 + 0x10;
 }
 
 
@@ -782,15 +960,12 @@ _create_pulse_sum_wheel_side_pulse_sum_constraint_solver__QAAPAVpulse_sum_normal
 }
 
 
-// 8317DBA0  create_pulse_sum_wheel_fwd  (line unknown)
+// 8317DBA0  ?create_pulse_sum_wheel_fwd@pulse_sum_constraint_solver@@QAAPAVpulse_sum_normal@@PAVpulse_sum_wheel@@@Z  (line unknown)
 // global SOLVER_MEMORY_ALLOCATOR_ERROR_MSG 834f0fb8 HighGlobal undefined * (4)
 
-/* public: class pulse_sum_normal * __cdecl
-   pulse_sum_constraint_solver::create_pulse_sum_wheel_fwd(class pulse_sum_wheel *) */
-
-pulse_sum_normal * __thiscall
-pulse_sum_constraint_solver::create_pulse_sum_wheel_fwd
-          (pulse_sum_constraint_solver *this,pulse_sum_wheel *param_1)
+undefined4
+_create_pulse_sum_wheel_fwd_pulse_sum_constraint_solver__QAAPAVpulse_sum_normal__PAVpulse_sum_wheel___Z
+          (uint param_1,int param_2)
 
 {
   undefined *puVar1;
@@ -798,26 +973,26 @@ pulse_sum_constraint_solver::create_pulse_sum_wheel_fwd
   char cVar4;
   undefined8 uVar2;
   int iVar3;
-  pulse_sum_constraint_solver *ppStack00000014;
-  pulse_sum_wheel *ppStack0000001c;
+  uint uStack00000014;
+  int iStack0000001c;
   undefined4 local_1c;
   undefined4 local_18;
   undefined4 local_14;
   
-  ppStack00000014 = this;
-  ppStack0000001c = param_1;
-  if ((*(int *)(param_1 + 0xb0) == 0) &&
-     (cVar4 = __tlAssert__YA_NPBDH00_Z
-                        (0xffffffff8226d718,0xc4,0xffffffff8226d768,0xffffffff8200143a),
-     cVar4 != '\0')) {
-    trapWord(0x1f,in_r0,0x16);
+  uStack00000014 = param_1;
+  iStack0000001c = param_2;
+  if (*(int *)(param_2 + 0xb0) == 0) {
+    cVar4 = __tlAssert__YA_NPBDH00_Z(0xffffffff8226d718,0xc4,0xffffffff8226d768,0xffffffff8200143a);
+    if (cVar4 != '\0') {
+      trapWord(0x1f,in_r0,0x16);
+    }
   }
   puVar1 = SOLVER_MEMORY_ALLOCATOR_ERROR_MSG;
   local_1c = 4;
   local_18 = 0x10;
   uVar2 = ___tl_max_IH__YAIABIABH_Z(&local_18,&local_1c);
   uVar2 = _allocate_phys_transient_allocator__QAAPAXHHHPBD_Z
-                    (ZEXT48(ppStack00000014) + 0x20,0xa0,uVar2,0,puVar1);
+                    ((ulonglong)uStack00000014 + 0x20,0xa0,uVar2,0,puVar1);
   iVar3 = __2_YAPAXIPAX_Z(0xa0,uVar2);
   if (iVar3 == 0) {
     local_14 = 0;
@@ -825,8 +1000,8 @@ pulse_sum_constraint_solver::create_pulse_sum_wheel_fwd
   else {
     local_14 = __0pulse_sum_normal__QAA_XZ(iVar3);
   }
-  *(undefined4 *)(ppStack0000001c + 0xb4) = local_14;
-  return *(pulse_sum_normal **)(ppStack0000001c + 0xb4);
+  *(undefined4 *)(iStack0000001c + 0xb4) = local_14;
+  return *(undefined4 *)(iStack0000001c + 0xb4);
 }
 
 

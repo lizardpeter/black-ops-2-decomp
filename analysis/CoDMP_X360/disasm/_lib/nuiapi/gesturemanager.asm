@@ -25,6 +25,32 @@ LAB_82abe6f0:
 ; 82ABE708  ?Read@MemoryReader@Gesture@@UAAKPAXKK@Z  (line unknown)
   82ABE708  7D8802A6             mfspr r12,LR
   82ABE70C  48242331             bl 0x82d00a3c
+  82ABE710  9421FF90             stwu r1,-0x70(r1)
+  82ABE714  7C7F1B78             or r31,r3,r3
+  82ABE718  7C832378             or r3,r4,r4
+  82ABE71C  0CC50000             twllei r5,0x0
+  82ABE720  817F000C             lwz r11,0xc(r31)
+  82ABE724  7FAB2B96             divwu r29,r11,r5
+  82ABE728  7F1D3040             cmplw cr6,r29,r6
+  82ABE72C  41980008             blt cr6,0x82abe734
+  82ABE730  7CDD3378             or r29,r6,r6
+LAB_82abe734:
+  82ABE734  2B1D0000             cmplwi cr6,r29,0x0
+  82ABE738  419A002C             beq cr6,0x82abe764
+  82ABE73C  7FDD29D6             mullw r30,r29,r5
+  82ABE740  809F0008             lwz r4,0x8(r31)
+  82ABE744  7FC5F378             or r5,r30,r30
+  82ABE748  48242689             bl 0x82d00dd0
+  82ABE74C  817F0008             lwz r11,0x8(r31)
+  82ABE750  815F000C             lwz r10,0xc(r31)
+  82ABE754  7D6BF214             add r11,r11,r30
+  82ABE758  7D3E5050             subf r9,r30,r10
+  82ABE75C  917F0008             stw r11,0x8(r31)
+  82ABE760  913F000C             stw r9,0xc(r31)
+LAB_82abe764:
+  82ABE764  7FA3EB78             or r3,r29,r29
+  82ABE768  38210070             addi r1,r1,0x70
+  82ABE76C  48242320             b 0x82d00a8c
 
 ; 82ABE770  ?ReadInplace@MemoryReader@Gesture@@UAAPBXKK@Z  (line unknown)
   82ABE770  8123000C             lwz r9,0xc(r3)
@@ -55,7 +81,7 @@ LAB_82abe78c:
   82ABE7CC  912B000C             stw r9,0xc(r11)
   82ABE7D0  4E800020             blr
 
-; 82ABE7D8  SetActiveTrackingIDs  (line unknown)
+; 82ABE7D8  ?SetActiveTrackingIDs@GestureManager@Gesture@@QAAXQAI@Z  (line unknown)
   82ABE7D8  FBE1FFF8             std r31,-0x8(r1)
   82ABE7DC  81430018             lwz r10,0x18(r3)
   82ABE7E0  7C8B2378             or r11,r4,r4
@@ -120,17 +146,195 @@ LAB_82abe8ac:
   82ABE8AC  EBE1FFF8             ld r31,-0x8(r1)
   82ABE8B0  4E800020             blr
 
-; 82ABE8B8  GetFrame  (line unknown)
+; 82ABE8B8  ?GetFrame@GestureManager@Gesture@@QAAHPBU_NUI_SKELETON_FRAME@@KPAXK@Z  (line unknown)
   82ABE8B8  7D8802A6             mfspr r12,LR
   82ABE8BC  48242175             bl 0x82d00a30
+  82ABE8C0  9421F4A0             stwu r1,-0xb60(r1)
+  82ABE8C4  81630018             lwz r11,0x18(r3)
+  82ABE8C8  7C7F1B78             or r31,r3,r3
+  82ABE8CC  7C9A2378             or r26,r4,r4
+  82ABE8D0  2F0B0000             cmpwi cr6,r11,0x0
+  82ABE8D4  409A0010             bne cr6,0x82abe8e4
+LAB_82abe8d8:
+  82ABE8D8  38600000             li r3,0x0
+  82ABE8DC  38210B60             addi r1,r1,0xb60
+  82ABE8E0  482421A0             b 0x82d00a80
+LAB_82abe8e4:
+  82ABE8E4  817F001C             lwz r11,0x1c(r31)
+  82ABE8E8  7F075840             cmplw cr6,r7,r11
+  82ABE8EC  409AFFEC             bne cr6,0x82abe8d8
+  82ABE8F0  817F0008             lwz r11,0x8(r31)
+  82ABE8F4  7F055840             cmplw cr6,r5,r11
+  82ABE8F8  409AFFE0             bne cr6,0x82abe8d8
+  82ABE8FC  817F0020             lwz r11,0x20(r31)
+  82ABE900  39410054             addi r10,r1,0x54
+  82ABE904  3BC00000             li r30,0x0
+  82ABE908  90C10058             stw r6,0x58(r1)
+  82ABE90C  7D2B3214             add r9,r11,r6
+  82ABE910  93C10050             stw r30,0x50(r1)
+  82ABE914  7FDBF378             or r27,r30,r30
+  82ABE918  2B1A0000             cmplwi cr6,r26,0x0
+  82ABE91C  9121005C             stw r9,0x5c(r1)
+  82ABE920  93CA0000             stw r30,0x0(r10)
+  82ABE924  419A0134             beq cr6,0x82abea58
+  82ABE928  817F0024             lwz r11,0x24(r31)
+  82ABE92C  7FC5F378             or r5,r30,r30
+  82ABE930  2F0B0000             cmpwi cr6,r11,0x0
+  82ABE934  419A000C             beq cr6,0x82abe940
+  82ABE938  38A00001             li r5,0x1
+  82ABE93C  93DF0024             stw r30,0x24(r31)
+LAB_82abe940:
+  82ABE940  38810070             addi r4,r1,0x70
+  82ABE944  7F43D378             or r3,r26,r26
+  82ABE948  480065E9             bl 0x82ac4f30
+  82ABE94C  38610070             addi r3,r1,0x70
+  82ABE950  809F0028             lwz r4,0x28(r31)
+  82ABE954  4800638D             bl 0x82ac4ce0
+  82ABE958  817F002C             lwz r11,0x2c(r31)
+  82ABE95C  80A10964             lwz r5,0x964(r1)
+  82ABE960  3B410070             addi r26,r1,0x70
+  82ABE964  80C107A4             lwz r6,0x7a4(r1)
+  82ABE968  2B0B0000             cmplwi cr6,r11,0x0
+  82ABE96C  80E105E4             lwz r7,0x5e4(r1)
+  82ABE970  81010424             lwz r8,0x424(r1)
+  82ABE974  81210264             lwz r9,0x264(r1)
+  82ABE978  814100A4             lwz r10,0xa4(r1)
+  82ABE97C  419A0064             beq cr6,0x82abe9e0
+  82ABE980  7F0A5840             cmplw cr6,r10,r11
+  82ABE984  409A000C             bne cr6,0x82abe990
+  82ABE988  388100A0             addi r4,r1,0xa0
+  82ABE98C  90810050             stw r4,0x50(r1)
+LAB_82abe990:
+  82ABE990  7F095840             cmplw cr6,r9,r11
+  82ABE994  409A000C             bne cr6,0x82abe9a0
+  82ABE998  38810260             addi r4,r1,0x260
+  82ABE99C  90810050             stw r4,0x50(r1)
+LAB_82abe9a0:
+  82ABE9A0  7F085840             cmplw cr6,r8,r11
+  82ABE9A4  409A000C             bne cr6,0x82abe9b0
+  82ABE9A8  38810420             addi r4,r1,0x420
+  82ABE9AC  90810050             stw r4,0x50(r1)
+LAB_82abe9b0:
+  82ABE9B0  7F075840             cmplw cr6,r7,r11
+  82ABE9B4  409A000C             bne cr6,0x82abe9c0
+  82ABE9B8  388105E0             addi r4,r1,0x5e0
+  82ABE9BC  90810050             stw r4,0x50(r1)
+LAB_82abe9c0:
+  82ABE9C0  7F065840             cmplw cr6,r6,r11
+  82ABE9C4  409A000C             bne cr6,0x82abe9d0
+  82ABE9C8  388107A0             addi r4,r1,0x7a0
+  82ABE9CC  90810050             stw r4,0x50(r1)
+LAB_82abe9d0:
+  82ABE9D0  7F055840             cmplw cr6,r5,r11
+  82ABE9D4  409A000C             bne cr6,0x82abe9e0
+  82ABE9D8  39610960             addi r11,r1,0x960
+  82ABE9DC  91610050             stw r11,0x50(r1)
+LAB_82abe9e0:
+  82ABE9E0  817F0030             lwz r11,0x30(r31)
+  82ABE9E4  2B0B0000             cmplwi cr6,r11,0x0
+  82ABE9E8  419A0064             beq cr6,0x82abea4c
+  82ABE9EC  7F0A5840             cmplw cr6,r10,r11
+  82ABE9F0  409A000C             bne cr6,0x82abe9fc
+  82ABE9F4  394100A0             addi r10,r1,0xa0
+  82ABE9F8  91410054             stw r10,0x54(r1)
+LAB_82abe9fc:
+  82ABE9FC  7F095840             cmplw cr6,r9,r11
+  82ABEA00  409A000C             bne cr6,0x82abea0c
+  82ABEA04  39410260             addi r10,r1,0x260
+  82ABEA08  91410054             stw r10,0x54(r1)
+LAB_82abea0c:
+  82ABEA0C  7F085840             cmplw cr6,r8,r11
+  82ABEA10  409A000C             bne cr6,0x82abea1c
+  82ABEA14  39410420             addi r10,r1,0x420
+  82ABEA18  91410054             stw r10,0x54(r1)
+LAB_82abea1c:
+  82ABEA1C  7F075840             cmplw cr6,r7,r11
+  82ABEA20  409A000C             bne cr6,0x82abea2c
+  82ABEA24  394105E0             addi r10,r1,0x5e0
+  82ABEA28  91410054             stw r10,0x54(r1)
+LAB_82abea2c:
+  82ABEA2C  7F065840             cmplw cr6,r6,r11
+  82ABEA30  409A000C             bne cr6,0x82abea3c
+  82ABEA34  394107A0             addi r10,r1,0x7a0
+  82ABEA38  91410054             stw r10,0x54(r1)
+LAB_82abea3c:
+  82ABEA3C  7F055840             cmplw cr6,r5,r11
+  82ABEA40  409A000C             bne cr6,0x82abea4c
+  82ABEA44  39610960             addi r11,r1,0x960
+  82ABEA48  91610054             stw r11,0x54(r1)
+LAB_82abea4c:
+  82ABEA4C  48000395             bl 0x82abede0
+  82ABEA50  8161007C             lwz r11,0x7c(r1)
+  82ABEA54  557BEFFE             rlwinm r27,r11,0x1d,0x1f,0x1f
+LAB_82abea58:
+  82ABEA58  39610064             addi r11,r1,0x64
+  82ABEA5C  815F000C             lwz r10,0xc(r31)
+  82ABEA60  93C10060             stw r30,0x60(r1)
+  82ABEA64  7FDDF378             or r29,r30,r30
+  82ABEA68  2B0A0000             cmplwi cr6,r10,0x0
+  82ABEA6C  93CB0000             stw r30,0x0(r11)
+  82ABEA70  409900BC             ble cr6,0x82abeb2c
+LAB_82abea74:
+  82ABEA74  817F0014             lwz r11,0x14(r31)
+  82ABEA78  3B810060             addi r28,r1,0x60
+  82ABEA7C  7D6BF02E             lwzx r11,r11,r30
+  82ABEA80  814B0008             lwz r10,0x8(r11)
+  82ABEA84  2F0A0000             cmpwi cr6,r10,0x0
+  82ABEA88  419A004C             beq cr6,0x82abead4
+  82ABEA8C  814B0000             lwz r10,0x0(r11)
+  82ABEA90  7F64DB78             or r4,r27,r27
+  82ABEA94  806B0004             lwz r3,0x4(r11)
+  82ABEA98  812A0014             lwz r9,0x14(r10)
+  82ABEA9C  7D2903A6             mtspr CTR,r9
+  82ABEAA0  4E800421             bctrl
+  82ABEAA4  2F030000             cmpwi cr6,r3,0x0
+  82ABEAA8  419A0008             beq cr6,0x82abeab0
+  82ABEAAC  3B810050             addi r28,r1,0x50
+LAB_82abeab0:
+  82ABEAB0  817F0014             lwz r11,0x14(r31)
+  82ABEAB4  7D4BF02E             lwzx r10,r11,r30
+  82ABEAB8  806A0000             lwz r3,0x0(r10)
+  82ABEABC  81230020             lwz r9,0x20(r3)
+  82ABEAC0  2F090000             cmpwi cr6,r9,0x0
+  82ABEAC4  409A0010             bne cr6,0x82abead4
+  82ABEAC8  7F45D378             or r5,r26,r26
+  82ABEACC  38810050             addi r4,r1,0x50
+  82ABEAD0  48000361             bl 0x82abee30
+LAB_82abead4:
+  82ABEAD4  817F0014             lwz r11,0x14(r31)
+  82ABEAD8  38A10058             addi r5,r1,0x58
+  82ABEADC  7F84E378             or r4,r28,r28
+  82ABEAE0  7C6BF02E             lwzx r3,r11,r30
+  82ABEAE4  4800610D             bl 0x82ac4bf0
+  82ABEAE8  815F0014             lwz r10,0x14(r31)
+  82ABEAEC  7D2AF02E             lwzx r9,r10,r30
+  82ABEAF0  81090000             lwz r8,0x0(r9)
+  82ABEAF4  80E80018             lwz r7,0x18(r8)
+  82ABEAF8  7CE903A6             mtspr CTR,r7
+  82ABEAFC  4E800421             bctrl
+  82ABEB00  80C10058             lwz r6,0x58(r1)
+  82ABEB04  3BBD0001             addi r29,r29,0x1
+  82ABEB08  80A1005C             lwz r5,0x5c(r1)
+  82ABEB0C  3BDE0004             addi r30,r30,0x4
+  82ABEB10  809F000C             lwz r4,0xc(r31)
+  82ABEB14  7D633214             add r11,r3,r6
+  82ABEB18  7D451A14             add r10,r5,r3
+  82ABEB1C  91610058             stw r11,0x58(r1)
+  82ABEB20  7F1D2040             cmplw cr6,r29,r4
+  82ABEB24  9141005C             stw r10,0x5c(r1)
+  82ABEB28  4198FF4C             blt cr6,0x82abea74
+LAB_82abeb2c:
+  82ABEB2C  38600001             li r3,0x1
+  82ABEB30  38210B60             addi r1,r1,0xb60
+  82ABEB34  48241F4C             b 0x82d00a80
 
-; 82ABEB38  GestureManager_SetActiveTrackingIDs  (line unknown)
+; 82ABEB38  ?GestureManager_SetActiveTrackingIDs@Gesture@@YAXQAI@Z  (line unknown)
   82ABEB38  3D6084EF             lis r11,-0x7b11
   82ABEB3C  7C641B78             or r4,r3,r3
   82ABEB40  806B7AB0             lwz r3,0x7ab0(r11)
   82ABEB44  4BFFFC94             b 0x82abe7d8
 
-; 82ABEB48  GestureManager_GetFrame  (line unknown)
+; 82ABEB48  ?GestureManager_GetFrame@Gesture@@YAHPBU_NUI_SKELETON_FRAME@@KPAXK@Z  (line unknown)
   82ABEB48  3D6084EF             lis r11,-0x7b11
   82ABEB4C  7CC73378             or r7,r6,r6
   82ABEB50  7CA62B78             or r6,r5,r5
@@ -139,7 +343,7 @@ LAB_82abe8ac:
   82ABEB5C  806B7AB0             lwz r3,0x7ab0(r11)
   82ABEB60  4BFFFD58             b 0x82abe8b8
 
-; 82ABEB68  GestureManager_ResetTiltCorrection  (line unknown)
+; 82ABEB68  ?GestureManager_ResetTiltCorrection@Gesture@@YAXXZ  (line unknown)
   82ABEB68  3D6084EF             lis r11,-0x7b11
   82ABEB6C  39400001             li r10,0x1
   82ABEB70  816B7AB0             lwz r11,0x7ab0(r11)
@@ -171,6 +375,54 @@ LAB_82abebb8:
 ; 82ABEBD0  ?Destroy@GestureManager@Gesture@@IAAXXZ  (line unknown)
   82ABEBD0  7D8802A6             mfspr r12,LR
   82ABEBD4  48241E61             bl 0x82d00a34
+  82ABEBD8  9421FF80             stwu r1,-0x80(r1)
+  82ABEBDC  7C7F1B78             or r31,r3,r3
+  82ABEBE0  80630010             lwz r3,0x10(r3)
+  82ABEBE4  3B600000             li r27,0x0
+  82ABEBE8  2B030000             cmplwi cr6,r3,0x0
+  82ABEBEC  419A0010             beq cr6,0x82abebfc
+  82ABEBF0  3C80209C             lis r4,0x209c
+  82ABEBF4  4BC18B8D             bl 0x826d7780
+  82ABEBF8  937F0010             stw r27,0x10(r31)
+LAB_82abebfc:
+  82ABEBFC  817F0014             lwz r11,0x14(r31)
+  82ABEC00  2B0B0000             cmplwi cr6,r11,0x0
+  82ABEC04  419A0068             beq cr6,0x82abec6c
+  82ABEC08  817F000C             lwz r11,0xc(r31)
+  82ABEC0C  7F7CDB78             or r28,r27,r27
+  82ABEC10  2B0B0000             cmplwi cr6,r11,0x0
+  82ABEC14  40990040             ble cr6,0x82abec54
+  82ABEC18  7F7EDB78             or r30,r27,r27
+LAB_82abec1c:
+  82ABEC1C  817F0014             lwz r11,0x14(r31)
+  82ABEC20  7FABF02E             lwzx r29,r11,r30
+  82ABEC24  2B1D0000             cmplwi cr6,r29,0x0
+  82ABEC28  419A0018             beq cr6,0x82abec40
+  82ABEC2C  7FA3EB78             or r3,r29,r29
+  82ABEC30  48005F89             bl 0x82ac4bb8
+  82ABEC34  3C80209C             lis r4,0x209c
+  82ABEC38  7FA3EB78             or r3,r29,r29
+  82ABEC3C  4BC18B45             bl 0x826d7780
+LAB_82abec40:
+  82ABEC40  817F000C             lwz r11,0xc(r31)
+  82ABEC44  3B9C0001             addi r28,r28,0x1
+  82ABEC48  3BDE0004             addi r30,r30,0x4
+  82ABEC4C  7F1C5840             cmplw cr6,r28,r11
+  82ABEC50  4198FFCC             blt cr6,0x82abec1c
+LAB_82abec54:
+  82ABEC54  807F0014             lwz r3,0x14(r31)
+  82ABEC58  2B030000             cmplwi cr6,r3,0x0
+  82ABEC5C  419A000C             beq cr6,0x82abec68
+  82ABEC60  3C80209C             lis r4,0x209c
+  82ABEC64  4BC18B1D             bl 0x826d7780
+LAB_82abec68:
+  82ABEC68  937F0014             stw r27,0x14(r31)
+LAB_82abec6c:
+  82ABEC6C  937F0018             stw r27,0x18(r31)
+  82ABEC70  937F001C             stw r27,0x1c(r31)
+  82ABEC74  937F0020             stw r27,0x20(r31)
+  82ABEC78  38210080             addi r1,r1,0x80
+  82ABEC7C  48241E08             b 0x82d00a84
 
 ; 82ABEC80  ?GestureManager_Uninitialize@Gesture@@YAXXZ  (line unknown)
   82ABEC80  7D8802A6             mfspr r12,LR

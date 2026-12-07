@@ -75,12 +75,46 @@ undefined8 _WebM_camera_IsEnabled__YA_NXZ(void)
 
 
 // 827074B0  ?WebM_camera_Shutdown@@YAXXZ  (line unknown)
+// global DAT_843e1218 843e1218 HighGlobal int (4)
+// global DAT_843e123c 843e123c HighGlobal undefined4 (4)
+// global DAT_843e1230 843e1230 HighGlobal char (1)
+// global DAT_843e1220 843e1220 HighGlobal int (4)
 
 void _WebM_camera_Shutdown__YAXXZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  int iVar1;
+  int iVar2;
+  int iVar3;
+  
   __savegprlr_26();
+  _Sys_LockWrite__YAXPAUFastCriticalSection___Z(0xffffffff843e1228);
+  iVar3 = 0;
+  iVar1 = DAT_843e1218;
+  iVar2 = DAT_843e1218;
+  do {
+    if (*(int *)(iVar1 + 0x25800) == 0x3e5) {
+      do {
+        Sleep(100);
+        iVar2 = DAT_843e1218;
+      } while (*(int *)(iVar3 + 0x25800 + DAT_843e1218) == 0x3e5);
+    }
+    iVar3 = iVar3 + 0x25880;
+    iVar1 = iVar3 + iVar2;
+  } while (iVar3 < 0x4b100);
+  DAT_843e1218 = 0;
+  DAT_843e123c = 0;
+  if (DAT_843e1230 != '\0') {
+    if (DAT_843e1220 != 0) {
+      XCloseHandle();
+      DAT_843e1220 = 0;
+    }
+    NuiShutdown();
+    DAT_843e1230 = '\0';
+  }
+  _Sys_UnlockWrite__YAXPAUFastCriticalSection___Z(0xffffffff843e1228);
+  __restgprlr_26();
+  return;
 }
 
 
@@ -95,41 +129,258 @@ void _WebM_camera_Disable__YAXXZ(void)
 }
 
 
-// 827075B0  WebM_cameraGetYUV_kinect  (line unknown)
+// 827075B0  ?WebM_cameraGetYUV_kinect@@YA_NPAE00HHH@Z  (line unknown)
+// global DAT_843e1220 843e1220 HighGlobal int (4)
 
-/* bool __cdecl WebM_cameraGetYUV_kinect(unsigned char *,unsigned char *,unsigned char
-   *,int,int,int) */
-
-bool WebM_cameraGetYUV_kinect
-               (uchar *param_1,uchar *param_2,uchar *param_3,int param_4,int param_5,int param_6)
+void _WebM_cameraGetYUV_kinect__YA_NPAE00HHH_Z
+               (undefined8 param_1,longlong param_2,longlong param_3,longlong param_4,
+               longlong param_5,longlong param_6)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_25(param_1,param_2,param_3,param_4,param_5,param_6);
+  longlong lVar1;
+  undefined *puVar2;
+  longlong lVar3;
+  longlong lVar4;
+  ulonglong uVar5;
+  undefined1 *puVar6;
+  int iVar7;
+  longlong lVar8;
+  longlong lVar9;
+  int local_50 [2];
+  uint local_48;
+  int local_44;
+  
+  lVar1 = __savegprlr_25();
+  if (DAT_843e1220 != 0) {
+    puVar2 = (undefined *)NuiImageStreamGetNextFrame(DAT_843e1220,0,local_50);
+    if (puVar2 == (undefined *)0x0) {
+      D3DTexture_LockRect(*(undefined4 *)(local_50[0] + 0x14),0,&local_48,0,0);
+      lVar4 = 0;
+      lVar3 = 0xf0;
+      do {
+        iVar7 = 0;
+        lVar8 = 0;
+        lVar9 = 0x140;
+        do {
+          uVar5 = lVar4 + lVar8;
+          lVar8 = lVar8 + 2;
+          *(undefined1 *)((int)lVar1 + iVar7) =
+               *(undefined1 *)((int)((uVar5 & 0xffffffff) << 1) + local_44 + 1);
+          iVar7 = iVar7 + 1;
+          lVar9 = lVar9 + -1;
+        } while (lVar9 != 0);
+        lVar3 = lVar3 + -1;
+        lVar4 = lVar4 + (ulonglong)local_48;
+        lVar1 = lVar1 + param_4;
+      } while (lVar3 != 0);
+      lVar3 = 0;
+      lVar1 = 0x78;
+      do {
+        iVar7 = 0;
+        lVar4 = 0;
+        lVar8 = 0xa0;
+        do {
+          uVar5 = lVar3 + lVar4;
+          lVar4 = lVar4 + 2;
+          puVar6 = (undefined1 *)((int)((uVar5 & 0xffffffff) << 2) + local_44);
+          *(undefined1 *)((int)param_2 + iVar7) = *puVar6;
+          *(undefined1 *)((int)param_3 + iVar7) = puVar6[2];
+          iVar7 = iVar7 + 1;
+          lVar8 = lVar8 + -1;
+        } while (lVar8 != 0);
+        lVar1 = lVar1 + -1;
+        param_2 = param_2 + param_5;
+        lVar3 = lVar3 + (ulonglong)local_48;
+        param_3 = param_3 + param_6;
+      } while (lVar1 != 0);
+      D3DTexture_UnlockRect(*(undefined4 *)(local_50[0] + 0x14),0);
+      NuiImageStreamReleaseFrame(DAT_843e1220,local_50[0]);
+      __restgprlr_25(1);
+      return;
+    }
+    if ((puVar2 == &DAT_83010001) || (puVar2 == (undefined *)0x8000000a)) {
+      __restgprlr_25(1);
+      return;
+    }
+  }
+  __restgprlr_25(0);
+  return;
 }
 
 
-// 82707728  WebM_cameraGetYUV_xcam  (line unknown)
+// 82707728  ?WebM_cameraGetYUV_xcam@@YA_NPAE00HHH@Z  (line unknown)
+// global DAT_843e1218 843e1218 HighGlobal int (4)
+// global DAT_843e1224 843e1224 HighGlobal int (4)
+// global DAT_843e1240 843e1240 HighGlobal char (1)
+// global DAT_843e121c 843e121c HighGlobal int * (4)
+// global DAT_843e1214 843e1214 HighGlobal int (4)
 
-/* bool __cdecl WebM_cameraGetYUV_xcam(unsigned char *,unsigned char *,unsigned char *,int,int,int)
-    */
-
-bool WebM_cameraGetYUV_xcam
-               (uchar *param_1,uchar *param_2,uchar *param_3,int param_4,int param_5,int param_6)
+void _WebM_cameraGetYUV_xcam__YA_NPAE00HHH_Z
+               (undefined8 param_1,longlong param_2,longlong param_3,longlong param_4,
+               longlong param_5,longlong param_6)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_18(param_1,param_2,param_3,param_4,param_5,param_6);
+  longlong lVar1;
+  int iVar2;
+  int iVar3;
+  uint uVar4;
+  int iVar5;
+  int iVar6;
+  longlong lVar7;
+  undefined4 local_80;
+  int local_7c;
+  
+  lVar1 = __savegprlr_18();
+  iVar2 = XCamGetStatus();
+  if (iVar2 == 2) {
+    iVar2 = DAT_843e1218;
+    iVar5 = DAT_843e1224;
+    iVar6 = DAT_843e1224;
+    if (DAT_843e1240 == '\0') {
+      iVar2 = (**(code **)(*DAT_843e121c + 8))(DAT_843e121c,0x14000f0,0x1e,0);
+      if (iVar2 == 0) {
+        DAT_843e1240 = '\x01';
+      }
+    }
+    else {
+      do {
+        iVar3 = iVar6 * 0x25880 + iVar2;
+        if ((*(char *)(iVar3 + 0x2581c) == '\0') && (iVar3 != DAT_843e1214)) {
+          local_80 = 0x280;
+          local_7c = iVar3;
+          iVar3 = (**(code **)(*DAT_843e121c + 0xc))
+                            (DAT_843e121c,&local_80,iVar5 * 0x25880 + iVar2 + 0x25800);
+          iVar5 = DAT_843e1224;
+          iVar2 = DAT_843e1218;
+          if (iVar3 != 0x3e5) break;
+          *(undefined1 *)(iVar6 * 0x25880 + DAT_843e1218 + 0x2581c) = 1;
+        }
+        uVar4 = iVar6 + 1;
+        iVar6 = uVar4 + (((int)uVar4 >> 1) + (uint)((int)uVar4 < 0 && (uVar4 & 1) != 0) & 0x7fffffff
+                        ) * -2;
+      } while (iVar6 != iVar5);
+      iVar2 = iVar5 * 0x25880 + iVar2;
+      if ((*(char *)(iVar2 + 0x2581c) != '\0') && (*(int *)(iVar2 + 0x25800) != 0x3e5)) {
+        uVar4 = iVar5 + 1;
+        DAT_843e1214 = iVar2;
+        *(undefined1 *)(iVar2 + 0x2581c) = 0;
+        DAT_843e1224 = uVar4 + (((int)uVar4 >> 1) + (uint)((int)uVar4 < 0 && (uVar4 & 1) != 0)) * -2
+        ;
+      }
+    }
+    if (DAT_843e1214 != 0) {
+      iVar2 = 0;
+      do {
+        iVar5 = 0;
+        lVar7 = 0x140;
+        do {
+          *(undefined1 *)((int)lVar1 + iVar5) = *(undefined1 *)((iVar2 + iVar5) * 2 + DAT_843e1214);
+          iVar5 = iVar5 + 1;
+          lVar7 = lVar7 + -1;
+        } while (lVar7 != 0);
+        iVar2 = iVar2 + 0x140;
+        lVar1 = lVar1 + param_4;
+      } while (iVar2 < 0x12c00);
+      iVar2 = 0;
+      do {
+        iVar5 = 0;
+        lVar1 = 0xa0;
+        do {
+          iVar6 = (iVar2 + iVar5) * 4 + DAT_843e1214;
+          *(undefined1 *)((int)param_2 + iVar5) = *(undefined1 *)(iVar6 + 1);
+          *(undefined1 *)((int)param_3 + iVar5) = *(undefined1 *)(iVar6 + 3);
+          iVar5 = iVar5 + 1;
+          lVar1 = lVar1 + -1;
+        } while (lVar1 != 0);
+        iVar2 = iVar2 + 0x140;
+        param_2 = param_2 + param_5;
+        param_3 = param_3 + param_6;
+      } while (iVar2 < 0x9600);
+      __restgprlr_18(1);
+      return;
+    }
+  }
+  else {
+    DAT_843e1214 = 0;
+  }
+  __restgprlr_18(0);
+  return;
 }
 
 
 // 82707978  ?WebM_camera_Frame@@YAXXZ  (line unknown)
+// global DAT_843e123c 843e123c HighGlobal int (4)
+// global DAT_843e1230 843e1230 HighGlobal char (1)
+// global DAT_843e1220 843e1220 HighGlobal int (4)
+// global DAT_843e1231 843e1231 HighGlobal char (1)
 
 void _WebM_camera_Frame__YAXXZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  uint uVar1;
+  uint uVar2;
+  uint *puVar3;
+  int iVar4;
+  int iVar5;
+  char cVar6;
+  char cVar7;
+  int iVar8;
+  ulonglong uVar9;
+  int local_40;
+  uint local_3c;
+  
   __savegprlr_26();
+  cVar6 = _Sys_TryLockWrite__YA_NPAUFastCriticalSection___Z(0xffffffff843e1228);
+  iVar4 = DAT_843e123c;
+  if (cVar6 != '\0') {
+    if (DAT_843e123c != 0) {
+      puVar3 = (uint *)(DAT_843e123c + 0x1c);
+      uVar1 = *(uint *)(DAT_843e123c + 0x24);
+      uVar2 = *(uint *)(DAT_843e123c + 0x28);
+      *(uint *)(DAT_843e123c + 0x20) = *(uint *)(DAT_843e123c + 0x20) & 0xffffff00 | 2;
+      *(uint *)(iVar4 + 0x1c) = *puVar3 & 0x7ffffffc | 2;
+      *(uint *)(iVar4 + 0x28) = uVar2 & 0xffffe001 | 0x248;
+      *(uint *)(iVar4 + 0x24) = uVar1 & 0xfc000000 | 0x1de1df;
+      *(undefined2 *)(iVar4 + 0x3c) = 0x1e0;
+      *(undefined2 *)(iVar4 + 0x3e) = 0xf0;
+      D3DTexture_LockRect(iVar4,0,&local_40,0,0);
+      iVar5 = local_40;
+      cVar7 = '\0';
+      uVar9 = (ulonglong)local_3c;
+      cVar6 = _WebM_camera_Available__YA_NXZ();
+      if (cVar6 != '\0') {
+        if ((DAT_843e1230 != '\0') && (DAT_843e1220 != 0)) {
+          cVar7 = _WebM_cameraGetYUV_kinect__YA_NPAE00HHH_Z
+                            (uVar9,uVar9 + 0x140,(longlong)(iVar5 * 0xf0 >> 1) + uVar9 + 0x140,iVar5
+                             ,iVar5,iVar5);
+        }
+        if (cVar7 == '\0') {
+          cVar7 = _WebM_cameraGetYUV_xcam__YA_NPAE00HHH_Z
+                            (uVar9,uVar9 + 0x140,(longlong)(iVar5 * 0xf0 >> 1) + uVar9 + 0x140,iVar5
+                             ,iVar5,iVar5);
+        }
+      }
+      if ((cVar7 == '\0') || (DAT_843e1231 != '\0')) {
+        DAT_843e1231 = '\0';
+        iVar8 = 0;
+        do {
+          XMemSet((longlong)iVar8 * (longlong)local_40 + uVar9,0x10,0x140);
+          iVar8 = iVar8 + 1;
+        } while (iVar8 < 0xf0);
+        iVar8 = 0;
+        do {
+          XMemSet((longlong)iVar8 * (longlong)local_40 + uVar9 + 0x140,0x80,0xa0);
+          XMemSet((longlong)iVar8 * (longlong)local_40 +
+                  (longlong)(iVar5 * 0xf0 >> 1) + uVar9 + 0x140,0x80,0xa0);
+          iVar8 = iVar8 + 1;
+        } while (iVar8 < 0x78);
+      }
+      D3DTexture_UnlockRect(iVar4,0);
+    }
+    _Sys_UnlockWrite__YAXPAUFastCriticalSection___Z(0xffffffff843e1228);
+  }
+  __restgprlr_26();
+  return;
 }
 
 
@@ -155,11 +406,61 @@ void _WebM_camera_Init__YAXXZ(void)
 
 
 // 82707C00  ?WebM_camera_Enable@@YA_NPBD@Z  (line unknown)
+// global DAT_843e1218 843e1218 HighGlobal int (4)
+// global webm_camera_enableKinect 843e1234 HighGlobal dvar_t * (4)
+// global webm_camera_zoom 843e1238 HighGlobal dvar_t * (4)
+// global DAT_843e1220 843e1220 HighGlobal undefined4 (4)
+// global DAT_843e1230 843e1230 HighGlobal undefined1 (1)
+// global DAT_843e1231 843e1231 HighGlobal undefined1 (1)
+// global DAT_843e123c unique:1000021e HighGlobal int (4)
 
 void _WebM_camera_Enable__YA_NPBD_Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  undefined8 uVar1;
+  char cVar5;
+  int iVar3;
+  ulonglong uVar2;
+  int iVar4;
+  uint local_40 [16];
+  
+  uVar1 = __savegprlr_28();
+  cVar5 = _WebM_camera_Available__YA_NXZ();
+  if ((((cVar5 != '\0') &&
+       (iVar3 = _Material_RegisterHandle__YAPAUMaterial__PBDH_NH_Z(uVar1,3,1,0xffffffffffffffff),
+       iVar3 != 0)) && (iVar3 = *(int *)(*(int *)(iVar3 + 0x58) + 0xc), iVar3 != 0)) &&
+     (*(short *)(iVar3 + 0x3c) != 1)) {
+    _Sys_LockWrite__YAXPAUFastCriticalSection___Z(0xffffffff843e1228);
+    _PMem_BeginAlloc__YAXPBDIW4EMemTrack___Z(0xffffffff820e9cd0,0,0xc);
+    if (DAT_843e1218 == 0) {
+      uVar2 = __PMem_Alloc__YAPAXIIIIW4EMemTrack__PBDH_Z
+                        (0x4b100,0x80,4,0,0xc,0xffffffff820e9d48,0x4f);
+      DAT_843e1218 = (int)uVar2;
+      if ((uVar2 & 0xffffffff) != 0) {
+        XMemSet(uVar2,0,0x4b100);
+      }
+    }
+    cVar5 = _Dvar_GetBool__YA_NPBUdvar_t___Z(webm_camera_enableKinect);
+    if ((cVar5 != '\0') &&
+       (iVar4 = NuiInitialize(0xffffffffc0000002,0xffffffffffffffff), -1 < iVar4)) {
+      cVar5 = _Dvar_GetBool__YA_NPBUdvar_t___Z(webm_camera_zoom);
+      local_40[1] = 0;
+      local_40[0] = (uint)(cVar5 != '\0');
+      local_40[2] = 0;
+      NuiCameraSetColorImageViewArea(local_40);
+      DAT_843e1220 = 0;
+      DAT_843e1230 = 1;
+      NuiImageStreamOpen(2,2,0,1,0,0xffffffff843e1220);
+    }
+    DAT_843e1231 = 1;
+    DAT_843e123c = iVar3;
+    _PMem_EndAlloc__YAXPBDI_Z(0xffffffff820e9cd0,0);
+    _Sys_UnlockWrite__YAXPAUFastCriticalSection___Z(0xffffffff843e1228);
+    _WebM_camera_Frame__YAXXZ();
+    __restgprlr_28(1);
+    return;
+  }
+  __restgprlr_28(0);
+  return;
 }
 

@@ -511,15 +511,28 @@ undefined8 _Actor_Exposed_StartReacquireMove__YI_NPAUactor_t___Z(int param_1)
 
 /* WARNING: Removing unreachable block (ram,0x82ba23b8) */
 
-void _Actor_Exposed_FlashBanged__YIXPAUactor_t___Z(undefined4 param_1)
+void _Actor_Exposed_FlashBanged__YIXPAUactor_t___Z(int param_1)
 
 {
-  undefined4 uStack00000014;
+  undefined8 in_r0;
+  char cVar1;
+  int iStack00000014;
   
-  uStack00000014 = param_1;
+  iStack00000014 = param_1;
   PIXBeginNamedEvent_Copy_NoVarArgs(0xffffffffffffffff,0xffffffff82121ca0);
-                    /* WARNING: Subroutine does not return */
   _PROFC_BeginEntry__YAXXZ();
+  if ((*(int *)(iStack00000014 + 0xb08) == 0) &&
+     (cVar1 = Assert_MyHandler(0xffffffff82121c20,0x3df,0,0xffffffff82121c84,0xffffffff8200143a),
+     cVar1 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  _Actor_SetAnimScript__YIXPAUactor_t__PAUscr_animscript_t__EW4ai_animmode_t__W4scriptAnimAIFunctionTypes_t___Z
+            (iStack00000014,ZEXT48((&g_animScriptTable)[*(int *)(iStack00000014 + 0xc)]) + 0xe4,0,4,
+             0);
+  _Actor_SetOrientMode__YIXPAUactor_t__W4ai_orient_mode_t___Z(iStack00000014,1);
+  _PROFC_EndEntry__YAXXZ();
+  PIXEndNamedEvent();
+  return;
 }
 
 
@@ -1016,18 +1029,81 @@ void _Actor_Exposed_MoveToGoal_Move__YIXPAUactor_t___Z(int param_1)
 
 
 // 82BA3428  ?Actor_Exposed_NonCombat_Think@@YIXPAUactor_t@@@Z  (line unknown)
+// global ai_moveOrientMode 840216a0 HighGlobal dvar_t * (4)
 
+/* WARNING: Removing unreachable block (ram,0x82ba35e8) */
 /* WARNING: Removing unreachable block (ram,0x82ba3448) */
 
-void _Actor_Exposed_NonCombat_Think__YIXPAUactor_t___Z(undefined4 param_1)
+void _Actor_Exposed_NonCombat_Think__YIXPAUactor_t___Z(int param_1)
 
 {
-  undefined4 uStack00000014;
+  char cVar4;
+  int iVar2;
+  int iVar3;
+  undefined8 uVar1;
+  int iStack00000014;
+  undefined1 auStack_28 [12];
+  int local_1c;
+  int local_18;
+  undefined4 local_14;
   
-  uStack00000014 = param_1;
+  iStack00000014 = param_1;
   PIXBeginNamedEvent_Copy_NoVarArgs(0xffffffffffffffff,0xffffffff82121d9c);
-                    /* WARNING: Subroutine does not return */
+  local_14 = 0;
   _PROFC_BeginEntry__YAXXZ();
+  iVar3 = *(int *)(*(int *)(iStack00000014 + 8) + 100);
+  _Actor_FindPathToGoal__YIXPAUactor_t___Z(iStack00000014);
+  cVar4 = _Actor_HasPath__YI_NPAUactor_t___Z(iStack00000014);
+  if (cVar4 == '\0') {
+    *(char **)(iStack00000014 + 0x26b0) = "noncombat_stop";
+    cVar4 = _Actor_IsAtGoal__YI_NPAUactor_t___Z(iStack00000014);
+    if (cVar4 == '\0') {
+      _Actor_Exposed_NonCombat_Anim__YIXPAUactor_t___Z(iStack00000014);
+    }
+    else if ((iVar3 == 0) ||
+            (iVar3 = _Path_NodeAnglesValid__YAHPBUpathnode_t___Z(iVar3), iVar3 == 0)) {
+      _Actor_Exposed_CheckLockGoal__YAXPAUactor_t___Z(iStack00000014);
+      _Actor_Exposed_NonCombat_Anim__YIXPAUactor_t___Z(iStack00000014);
+    }
+    else {
+      uVar1 = _Actor_GetStopAnim__YIPAUscr_animscript_t__PAUactor_t___Z(iStack00000014);
+      _Actor_AnimStop__YIXPAUactor_t__PAUscr_animscript_t___Z(iStack00000014,uVar1);
+      _Actor_SetOrientMode__YIXPAUactor_t__W4ai_orient_mode_t___Z(iStack00000014,6);
+    }
+  }
+  else {
+    *(char **)(iStack00000014 + 0x26b0) = "noncombat_move";
+    _Vec3Sub__YAXABTvec3_t__0AAT1__Z
+              ((ulonglong)*(uint *)(iStack00000014 + 4) + 0x134,iStack00000014 + 0x8d0,auStack_28);
+    _Actor_MoveAlongPathWithTeam__YAXPAUactor_t__W4AI_MOVE_MODE___N2_Z
+              (iStack00000014,0xffffffffffffffff,1,1);
+    local_1c = _Dvar_GetInt__YAHPBUdvar_t___Z(ai_moveOrientMode);
+    local_18 = local_1c;
+    if (local_1c == 0) {
+      if ((((iVar3 == 0) || (iVar2 = _Path_NodeAnglesValid__YAHPBUpathnode_t___Z(iVar3), iVar2 == 0)
+           ) || (cVar4 = _Actor_Exposed_IsShortMove__YI_NPAUactor_t___Z(iStack00000014),
+                cVar4 == '\0')) || (*(int *)(iStack00000014 + 0x2b0) != 0)) {
+        local_18 = 2;
+      }
+      else {
+        local_18 = 6;
+      }
+    }
+    cVar4 = _Actor_IsAtGoal__YI_NPAUactor_t___Z(iStack00000014);
+    if (cVar4 == '\0') {
+      _Actor_SetOrientMode__YIXPAUactor_t__W4ai_orient_mode_t___Z(iStack00000014,local_18);
+    }
+    else if ((iVar3 == 0) ||
+            (iVar3 = _Path_NodeAnglesValid__YAHPBUpathnode_t___Z(iVar3), iVar3 == 0)) {
+      _Actor_SetOrientMode__YIXPAUactor_t__W4ai_orient_mode_t___Z(iStack00000014,4);
+    }
+    else {
+      _Actor_SetOrientMode__YIXPAUactor_t__W4ai_orient_mode_t___Z(iStack00000014,local_18);
+    }
+  }
+  _PROFC_EndEntry__YAXXZ();
+  PIXEndNamedEvent();
+  return;
 }
 
 

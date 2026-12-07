@@ -70,6 +70,34 @@ LAB_82c309a8:
 ; 82C309D0  ?deserialize@bdGroupCount@@UAA_NV?$bdReference@VbdByteBuffer@@@@@Z  (line unknown)
   82C309D0  7D8802A6             mfspr r12,LR
   82C309D4  480D0069             bl 0x82d00a3c
+  82C309D8  3BE1FF90             subi r31,r1,0x70
+  82C309DC  9421FF90             stwu r1,-0x70(r1)
+  82C309E0  7C7E1B78             or r30,r3,r3
+  82C309E4  909F008C             stw r4,0x8c(r31)
+  82C309E8  7C9D2378             or r29,r4,r4
+  82C309EC  38830004             addi r4,r3,0x4
+  82C309F0  807D0000             lwz r3,0x0(r29)
+  82C309F4  4BFE17CD             bl 0x82c121c0
+  82C309F8  546B063E             rlwinm r11,r3,0x0,0x18,0x1f
+  82C309FC  314BFFFF             subic r10,r11,0x1
+  82C30A00  7D6A5910             subfe r11,r10,r11
+  82C30A04  556B063F             rlwinm. r11,r11,0x0,0x18,0x1f
+  82C30A08  4182001C             beq 0x82c30a24
+  82C30A0C  389E0008             addi r4,r30,0x8
+  82C30A10  807D0000             lwz r3,0x0(r29)
+  82C30A14  4BFE17AD             bl 0x82c121c0
+  82C30A18  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  82C30A1C  39600001             li r11,0x1
+  82C30A20  40820008             bne 0x82c30a28
+LAB_82c30a24:
+  82C30A24  39600000             li r11,0x0
+LAB_82c30a28:
+  82C30A28  557E063E             rlwinm r30,r11,0x0,0x18,0x1f
+  82C30A2C  7FA3EB78             or r3,r29,r29
+  82C30A30  4B825C19             bl 0x82456648
+  82C30A34  7FC3F378             or r3,r30,r30
+  82C30A38  383F0070             addi r1,r31,0x70
+  82C30A3C  480D0050             b 0x82d00a8c
 
 ; 82C30A40  __unwind$71115  (line unknown)
   82C30A40  3BECFF90             subi r31,r12,0x70

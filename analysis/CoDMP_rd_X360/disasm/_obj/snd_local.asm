@@ -3050,7 +3050,7 @@ LAB_82c27d5c:
   82C27D6C  7D8803A6             mtspr LR,r12
   82C27D70  4E800020             blr
 
-; 82C27D78  SNDL_GetPlaybackTime  (line unknown)
+; 82C27D78  ?SNDL_GetPlaybackTime@@YAHH@Z  (line unknown)
   82C27D78  7D8802A6             mfspr r12,LR
   82C27D7C  9181FFF8             stw r12,-0x8(r1)
   82C27D80  9421FF90             stwu r1,-0x70(r1)

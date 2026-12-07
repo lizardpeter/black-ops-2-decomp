@@ -88,3 +88,78 @@ LAB_82d741d8:
 ; 82D74230  setup_macroblock  (line unknown)
   82D74230  7D8802A6             mfspr r12,LR
   82D74234  483AD795             bl 0x831219c8
+  82D74238  9421FF60             stwu r1,-0xa0(r1)
+  82D7423C  7C7E1B78             or r30,r3,r3
+  82D74240  7C9A2378             or r26,r4,r4
+  82D74244  2F040001             cmpwi cr6,r4,0x1
+  82D74248  409A0014             bne cr6,0x82d7425c
+  82D7424C  3B831064             addi r28,r3,0x1064
+  82D74250  3B231068             addi r25,r3,0x1068
+  82D74254  3B03106C             addi r24,r3,0x106c
+  82D74258  48000010             b 0x82d74268
+LAB_82d7425c:
+  82D7425C  3B9E1028             addi r28,r30,0x1028
+  82D74260  3B3E102C             addi r25,r30,0x102c
+  82D74264  3B1E1030             addi r24,r30,0x1030
+LAB_82d74268:
+  82D74268  3BE00000             li r31,0x0
+  82D7426C  3BBE0AFC             addi r29,r30,0xafc
+LAB_82d74270:
+  82D74270  809E1054             lwz r4,0x1054(r30)
+  82D74274  7FEA1670             srawi r10,r31,0x2
+  82D74278  57EB07BE             rlwinm r11,r31,0x0,0x1e,0x1f
+  82D7427C  7D4A21D6             mullw r10,r10,r4
+  82D74280  7D2A5A14             add r9,r10,r11
+  82D74284  7C862378             or r6,r4,r4
+  82D74288  7F48D378             or r8,r26,r26
+  82D7428C  5527103A             rlwinm r7,r9,0x2,0x0,0x1d
+  82D74290  7F85E378             or r5,r28,r28
+  82D74294  7FA3EB78             or r3,r29,r29
+  82D74298  48000089             bl 0x82d74320
+  82D7429C  3BFF0001             addi r31,r31,0x1
+  82D742A0  3BBD0034             addi r29,r29,0x34
+  82D742A4  2F1F0010             cmpwi cr6,r31,0x10
+  82D742A8  4198FFC8             blt cr6,0x82d74270
+  82D742AC  3BE00010             li r31,0x10
+  82D742B0  3BBE0F0C             addi r29,r30,0xf0c
+LAB_82d742b4:
+  82D742B4  397FFFF0             subi r11,r31,0x10
+  82D742B8  809E1060             lwz r4,0x1060(r30)
+  82D742BC  57FB07FE             rlwinm r27,r31,0x0,0x1f,0x1f
+  82D742C0  7D7C0E70             srawi r28,r11,0x1
+  82D742C4  7C862378             or r6,r4,r4
+  82D742C8  7D64E1D6             mullw r11,r4,r28
+  82D742CC  7D4BDA14             add r10,r11,r27
+  82D742D0  7F48D378             or r8,r26,r26
+  82D742D4  5547103A             rlwinm r7,r10,0x2,0x0,0x1d
+  82D742D8  7F25CB78             or r5,r25,r25
+  82D742DC  387DFF30             subi r3,r29,0xd0
+  82D742E0  48000041             bl 0x82d74320
+  82D742E4  809E1060             lwz r4,0x1060(r30)
+  82D742E8  7F48D378             or r8,r26,r26
+  82D742EC  7D64E1D6             mullw r11,r4,r28
+  82D742F0  7D2BDA14             add r9,r11,r27
+  82D742F4  7F05C378             or r5,r24,r24
+  82D742F8  7FA3EB78             or r3,r29,r29
+  82D742FC  7C862378             or r6,r4,r4
+  82D74300  5527103A             rlwinm r7,r9,0x2,0x0,0x1d
+  82D74304  4800001D             bl 0x82d74320
+  82D74308  3BFF0001             addi r31,r31,0x1
+  82D7430C  3BBD0034             addi r29,r29,0x34
+  82D74310  2F1F0014             cmpwi cr6,r31,0x14
+  82D74314  4198FFA0             blt cr6,0x82d742b4
+  82D74318  382100A0             addi r1,r1,0xa0
+  82D7431C  483AD6FC             b 0x83121a18
+
+; 82D74320  setup_block  (line unknown)
+  82D74320  2F080001             cmpwi cr6,r8,0x1
+  82D74324  409A0014             bne cr6,0x82d74338
+  82D74328  90C30028             stw r6,0x28(r3)
+  82D7432C  90E30024             stw r7,0x24(r3)
+  82D74330  90A30020             stw r5,0x20(r3)
+  82D74334  4E800020             blr
+LAB_82d74338:
+  82D74338  90C3001C             stw r6,0x1c(r3)
+  82D7433C  90E30018             stw r7,0x18(r3)
+  82D74340  90A30014             stw r5,0x14(r3)
+  82D74344  4E800020             blr

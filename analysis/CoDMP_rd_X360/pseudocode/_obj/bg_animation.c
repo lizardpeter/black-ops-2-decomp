@@ -146,12 +146,83 @@ undefined * _BG_GetPlayerAnimScriptFileName__YAPBDXZ(void)
 
 
 // 82DA7D00  ?BG_AnimationIndexForString@@YAHPBD@Z  (line unknown)
+// global DAT_85440d38 85440d38 HighGlobal int (4)
+// global DAT_8543d79c 8543d79c HighGlobal uint * (4)
 
 void _BG_AnimationIndexForString__YAHPBD_Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined4 uVar1;
+  undefined8 in_r0;
+  char cVar7;
+  int iVar4;
+  int iVar5;
+  ulonglong uVar2;
+  int iVar6;
+  undefined8 uVar3;
+  undefined8 in_r13;
+  int *piVar8;
+  uint local_50;
+  int local_4c;
+  int local_48;
+  char *local_3c;
+  char *local_38;
+  
+  local_3c = (char *)__savegprlr_29();
+  _BG_CheckThread__YAXXZ();
+  if ((*(int *)(*(int *)in_r13 + 0x3a70) == 0) &&
+     (cVar7 = Assert_MyHandler(0xffffffff8216c068,0x2cf,0,0xffffffff82003d04,0xffffffff8200143a),
+     cVar7 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  piVar8 = (int *)in_r13;
+  if (DAT_85440d38 == 0) {
+    iVar4 = _BG_StringHashValue__YAJPBD_Z(local_3c);
+    iVar6 = **(int **)(*piVar8 + 0x3a70);
+    local_4c = iVar6;
+    for (local_50 = 0; local_50 < *(uint *)(iVar6 + 0x1e000); local_50 = local_50 + 1) {
+      if ((iVar4 == *(int *)(local_4c + 0x58)) &&
+         (iVar5 = _I_stricmp__YAHPBD0_Z(local_3c,local_4c), iVar5 == 0)) {
+        uVar2 = (ulonglong)local_50;
+        goto LAB_82da7f94;
+      }
+      local_4c = local_4c + 0x78;
+    }
+    _BG_AnimParseError__YAXPBDZZ(0xffffffff8216c02c,local_3c);
+    uVar2 = 0xffffffffffffffff;
+  }
+  else {
+    iVar6 = _BG_StringHashValue__YAJPBD_Z(local_3c);
+    local_50 = 0;
+    local_48 = DAT_85440d38;
+    while( true ) {
+      if (*DAT_8543d79c <= local_50) break;
+      if ((iVar6 == *(int *)(local_48 + 4)) &&
+         (iVar4 = _I_stricmp__YAHPBD0_Z(local_3c,local_48 + 8), iVar4 == 0)) {
+        uVar2 = (ulonglong)local_50;
+        goto LAB_82da7f94;
+      }
+      local_50 = local_50 + 1;
+      local_48 = local_48 + 0x48;
+    }
+    iVar4 = DAT_85440d38 + *DAT_8543d79c * 0x48;
+    uVar1 = *(undefined4 *)(*(int *)(*(int *)in_r13 + 0x3a70) + 0x1c);
+    uVar3 = _BG_GetMultiplayerAnimTreeFileName__YAPBDXZ();
+    _Scr_FindAnim__YAXW4scriptInstance_t__PBD1PAUscr_anim_s__H_Z(0,uVar3,local_3c,iVar4,uVar1);
+    local_38 = (char *)(iVar4 + 8);
+    do {
+      cVar7 = *local_3c;
+      *local_38 = cVar7;
+      local_3c = local_3c + 1;
+      local_38 = local_38 + 1;
+    } while (cVar7 != '\0');
+    *(int *)(iVar4 + 4) = iVar6;
+    *DAT_8543d79c = *DAT_8543d79c + 1;
+    uVar2 = (ulonglong)*DAT_8543d79c - 1;
+  }
+LAB_82da7f94:
+  __restgprlr_29(uVar2);
+  return;
 }
 
 
@@ -1498,11 +1569,20 @@ void _BG_GetCurrentPlayerAnimType__YAPBDPAUplayerState_s___Z(undefined4 param_1)
 
 // 82DAB760  ?BG_PlayAnimName@@YAHPAUplayerState_s@@PADW4animBodyPart_t@@HHH@Z  (line unknown)
 
-void _BG_PlayAnimName__YAHPAUplayerState_s__PADW4animBodyPart_t__HHH_Z(void)
+void _BG_PlayAnimName__YAHPAUplayerState_s__PADW4animBodyPart_t__HHH_Z
+               (undefined8 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
+               undefined4 param_5,undefined4 param_6)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  undefined4 uVar2;
+  undefined8 uVar1;
+  
+  uVar2 = __savegprlr_28();
+  uVar1 = _BG_AnimationIndexForString__YAHPBD_Z(param_2);
+  _BG_PlayAnim__YAHPAUplayerState_s__HW4animBodyPart_t__HHHH_Z
+            (uVar2,uVar1,param_3,0,param_4,param_5,param_6);
+  __restgprlr_28();
+  return;
 }
 
 
@@ -5910,8 +5990,37 @@ undefined8 _BG_ParseConditions__YAHPAPBDPAUanimScriptItem_t___Z(undefined4 param
 void _BG_FindAnims__YAXXZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  undefined4 uVar1;
+  uint uVar2;
+  undefined8 in_r0;
+  char cVar4;
+  undefined8 uVar3;
+  int *in_r13;
+  
   __savegprlr_29();
+  _BG_CheckThread__YAXXZ();
+  if ((*(int *)(*in_r13 + 0x3a70) == 0) &&
+     (cVar4 = Assert_MyHandler(0xffffffff8216c068,0x15e0,0,0xffffffff82003d04,0xffffffff8200143a),
+     cVar4 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  uVar1 = *(undefined4 *)(*(int *)(*in_r13 + 0x3a70) + 0x1c);
+  uVar2 = **(uint **)(*in_r13 + 0x3a70);
+  uVar3 = _BG_GetMultiplayerAnimTreeFileName__YAPBDXZ();
+  _Scr_FindAnim__YAXW4scriptInstance_t__PBD1PAUscr_anim_s__H_Z
+            (0,uVar3,0xffffffff82018d9c,(ulonglong)uVar2 + 0x92f88,uVar1);
+  uVar1 = *(undefined4 *)(*(int *)(*in_r13 + 0x3a70) + 0x1c);
+  uVar2 = **(uint **)(*in_r13 + 0x3a70);
+  uVar3 = _BG_GetMultiplayerAnimTreeFileName__YAPBDXZ();
+  _Scr_FindAnim__YAXW4scriptInstance_t__PBD1PAUscr_anim_s__H_Z
+            (0,uVar3,0xffffffff8216c9d8,(ulonglong)uVar2 + 0x92f8c,uVar1);
+  uVar1 = *(undefined4 *)(*(int *)(*in_r13 + 0x3a70) + 0x1c);
+  uVar2 = **(uint **)(*in_r13 + 0x3a70);
+  uVar3 = _BG_GetMultiplayerAnimTreeFileName__YAPBDXZ();
+  _Scr_FindAnim__YAXW4scriptInstance_t__PBD1PAUscr_anim_s__H_Z
+            (0,uVar3,0xffffffff8216c9e0,(ulonglong)uVar2 + 0x92f90,uVar1);
+  __restgprlr_29();
+  return;
 }
 
 

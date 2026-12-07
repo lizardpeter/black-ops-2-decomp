@@ -2,10 +2,88 @@
 
 // 8306FE90  XTitleServerCreateEnumerator  (line unknown)
 
-void XTitleServerCreateEnumerator(void)
+void XTitleServerCreateEnumerator
+               (undefined8 param_1,ulonglong param_2,ulonglong param_3,ulonglong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_25();
+  char cVar1;
+  HANDLE pvVar2;
+  char *_Src;
+  int iVar3;
+  undefined8 uVar4;
+  char *pcVar5;
+  longlong lVar6;
+  void *_Dst;
+  HANDLE local_50;
+  int local_4c [19];
+  
+  _Src = (char *)__savegprlr_25();
+  local_4c[0] = 0;
+  local_50 = (HANDLE)0x0;
+  pcVar5 = _Src;
+  if (_Src == (char *)0x0) {
+    pcVar5 = (char *)0x0;
+LAB_8306fefc:
+    if ((param_2 & 0xffffffff) == 0) {
+      uVar4 = 0xffffffff82220468;
+      goto LAB_8306ff44;
+    }
+    if ((param_2 & 0xffffffff) < 0x3e9) {
+      if ((param_4 & 0xffffffff) != 0) {
+        lVar6 = XamCreateEnumeratorHandle
+                          (0xffffffffffffffff,0xfc,0x58039,0x5803a,0xd4,param_2,0,&local_50);
+        if ((lVar6 == 0) &&
+           (lVar6 = XamGetPrivateEnumStructureFromHandle(local_50,local_4c), iVar3 = local_4c[0],
+           lVar6 == 0)) {
+          if ((param_3 & 0xffffffff) != 0) {
+            *(int *)param_3 = (int)param_2 * 0xd0;
+          }
+          _Dst = (void *)(local_4c[0] + 0x18);
+          if (pcVar5 != (char *)0x0) {
+            memcpy(_Dst,_Src,(size_t)pcVar5);
+          }
+          pcVar5[(int)_Dst] = '\0';
+          *(undefined4 *)(iVar3 + 0xe0) = 0;
+          lVar6 = param_2 * 0xd7 + 8;
+          *(int *)(iVar3 + 0xe4) = (int)lVar6;
+          iVar3 = XamAlloc(0x18000000,lVar6,iVar3 + 0xe8);
+          pvVar2 = local_50;
+          if (iVar3 < 0) {
+            lVar6 = 8;
+          }
+          else {
+            lVar6 = 0;
+            local_50 = (HANDLE)0x0;
+            *(undefined4 *)param_4 = pvVar2;
+          }
+        }
+        goto LAB_83070010;
+      }
+      uVar4 = 0xffffffff822203ec;
+      goto LAB_8306ff44;
+    }
+    RtlDebugWarning(0xffffffff82220284,0xffffffff82220418,1000);
+  }
+  else {
+    do {
+      cVar1 = *pcVar5;
+      pcVar5 = pcVar5 + 1;
+    } while (cVar1 != '\0');
+    pcVar5 = pcVar5 + (-1 - (int)_Src);
+    if (pcVar5 < (char *)0xc8) goto LAB_8306fefc;
+    uVar4 = 0xffffffff82220490;
+LAB_8306ff44:
+    RtlDebugWarning(0xffffffff82220284,uVar4);
+  }
+  lVar6 = 0x57;
+LAB_83070010:
+  if (local_50 != (HANDLE)0x0) {
+    CloseHandle(local_50);
+  }
+  if (local_4c[0] != 0) {
+    ObDereferenceObject();
+  }
+  __restgprlr_25(lVar6);
+  return;
 }
 

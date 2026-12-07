@@ -60,6 +60,88 @@ LAB_83050ba0:
 ; 83050BB8  MoveFileWithProgressA  (line unknown)
   83050BB8  7D8802A6             mfspr r12,LR
   83050BBC  480D0E15             bl 0x831219d0
+  83050BC0  9421FF30             stwu r1,-0xd0(r1)
+  83050BC4  7C9E2378             or r30,r4,r4
+  83050BC8  7C7F1B78             or r31,r3,r3
+  83050BCC  7C641B78             or r4,r3,r3
+  83050BD0  38610058             addi r3,r1,0x58
+  83050BD4  7CBB2B78             or r27,r5,r5
+  83050BD8  7CDA3378             or r26,r6,r6
+  83050BDC  7CFD3B78             or r29,r7,r7
+  83050BE0  48423349             bl 0x83473f28
+  83050BE4  39600040             li r11,0x40
+  83050BE8  39410058             addi r10,r1,0x58
+  83050BEC  3B80FFFD             li r28,-0x3
+  83050BF0  91610070             stw r11,0x70(r1)
+  83050BF4  9141006C             stw r10,0x6c(r1)
+  83050BF8  39004020             li r8,0x4020
+  83050BFC  93810068             stw r28,0x68(r1)
+  83050C00  38E00007             li r7,0x7
+  83050C04  38C10060             addi r6,r1,0x60
+  83050C08  38A10068             addi r5,r1,0x68
+  83050C0C  3C800011             lis r4,0x11
+  83050C10  38610050             addi r3,r1,0x50
+  83050C14  48423425             bl 0x83474038
+  83050C18  2C030000             cmpwi r3,0x0
+  83050C1C  418000C8             blt 0x83050ce4
+  83050C20  57AB07FE             rlwinm r11,r29,0x0,0x1f,0x1f
+  83050C24  93810084             stw r28,0x84(r1)
+  83050C28  7FC4F378             or r4,r30,r30
+  83050C2C  99610080             stb r11,0x80(r1)
+  83050C30  38610088             addi r3,r1,0x88
+  83050C34  484232F5             bl 0x83473f28
+  83050C38  38E0000A             li r7,0xa
+  83050C3C  38C00010             li r6,0x10
+  83050C40  80610050             lwz r3,0x50(r1)
+  83050C44  38A10080             addi r5,r1,0x80
+  83050C48  38810060             addi r4,r1,0x60
+  83050C4C  484233AD             bl 0x83473ff8
+  83050C50  7C7C1B78             or r28,r3,r3
+  83050C54  80610050             lwz r3,0x50(r1)
+  83050C58  48422801             bl 0x83473458
+  83050C5C  2F1C0000             cmpwi cr6,r28,0x0
+  83050C60  4198000C             blt cr6,0x83050c6c
+  83050C64  38600001             li r3,0x1
+  83050C68  48000084             b 0x83050cec
+LAB_83050c6c:
+  83050C6C  3D60C000             lis r11,-0x4000
+  83050C70  616B00D4             ori r11,r11,0xd4
+  83050C74  7F1C5800             cmpw cr6,r28,r11
+  83050C78  409A0068             bne cr6,0x83050ce0
+  83050C7C  57AB07BD             rlwinm. r11,r29,0x0,0x1e,0x1e
+  83050C80  41820060             beq 0x83050ce0
+  83050C84  89610080             lbz r11,0x80(r1)
+  83050C88  39000004             li r8,0x4
+  83050C8C  38E00000             li r7,0x0
+  83050C90  7D6B0034             cntlzw r11,r11
+  83050C94  7F46D378             or r6,r26,r26
+  83050C98  7F65DB78             or r5,r27,r27
+  83050C9C  5168DFFE             rlwimi r8,r11,0x1b,0x1f,0x1f
+  83050CA0  7FC4F378             or r4,r30,r30
+  83050CA4  7FE3FB78             or r3,r31,r31
+  83050CA8  4BFFFAB1             bl 0x83050758
+  83050CAC  7C7E1B79             or. r30,r3,r3
+  83050CB0  41820028             beq 0x83050cd8
+  83050CB4  7FE3FB78             or r3,r31,r31
+  83050CB8  48000051             bl 0x83050d08
+  83050CBC  2C030000             cmpwi r3,0x0
+  83050CC0  40820018             bne 0x83050cd8
+  83050CC4  38800080             li r4,0x80
+  83050CC8  7FE3FB78             or r3,r31,r31
+  83050CCC  4800DD05             bl 0x8305e9d0
+  83050CD0  7FE3FB78             or r3,r31,r31
+  83050CD4  48000035             bl 0x83050d08
+LAB_83050cd8:
+  83050CD8  7FC3F378             or r3,r30,r30
+  83050CDC  48000010             b 0x83050cec
+LAB_83050ce0:
+  83050CE0  7F83E378             or r3,r28,r28
+LAB_83050ce4:
+  83050CE4  4800D9C5             bl 0x8305e6a8
+  83050CE8  38600000             li r3,0x0
+LAB_83050cec:
+  83050CEC  382100D0             addi r1,r1,0xd0
+  83050CF0  480D0D30             b 0x83121a20
 
 ; 83050CF8  MoveFileExA  (line unknown)
   83050CF8  7CA72B78             or r7,r5,r5

@@ -651,33 +651,30 @@ void _XModelDrawSurf_EncodeIndex__YAXPATGfxDrawSurf__I_Z(ulonglong *param_1,uint
 }
 
 
-// 832BD148  R_ShaderConstantSet_CopyToFrontEndDataOut  (line unknown)
+// 832BD148  ?R_ShaderConstantSet_CopyToFrontEndDataOut@@YAIPBUShaderConstantSet@@@Z  (line unknown)
 
-/* unsigned int __cdecl R_ShaderConstantSet_CopyToFrontEndDataOut(struct ShaderConstantSet const *)
-    */
-
-uint R_ShaderConstantSet_CopyToFrontEndDataOut(ShaderConstantSet *param_1)
+void _R_ShaderConstantSet_CopyToFrontEndDataOut__YAIPBUShaderConstantSet___Z(int param_1)
 
 {
   undefined8 in_r0;
-  char cVar2;
-  uint uVar1;
-  ShaderConstantSet *pSStack00000014;
+  char cVar1;
+  int iStack00000014;
   
-  pSStack00000014 = param_1;
-  if ((param_1 == (ShaderConstantSet *)0x0) &&
-     (cVar2 = Assert_MyHandler(0xffffffff822ba3a4,0x186,0,0xffffffff822ba7d0,0xffffffff8200143a),
-     cVar2 == '\0')) {
+  iStack00000014 = param_1;
+  if (param_1 == 0) {
+    cVar1 = Assert_MyHandler(0xffffffff822ba3a4,0x186,0,0xffffffff822ba7d0,0xffffffff8200143a);
+    if (cVar1 == '\0') {
+      trapWord(0x1f,in_r0,0x16);
+    }
+  }
+  cVar1 = _R_ShaderConstantSetIsUsed__YA_NPBUShaderConstantSet___Z(iStack00000014);
+  if ((cVar1 == '\0') &&
+     (cVar1 = Assert_MyHandler(0xffffffff822ba3a4,0x187,0,0xffffffff822ba7ac,0xffffffff8200143a),
+     cVar1 == '\0')) {
     trapWord(0x1f,in_r0,0x16);
   }
-  cVar2 = _R_ShaderConstantSetIsUsed__YA_NPBUShaderConstantSet___Z(pSStack00000014);
-  if ((cVar2 == '\0') &&
-     (cVar2 = Assert_MyHandler(0xffffffff822ba3a4,0x187,0,0xffffffff822ba7ac,0xffffffff8200143a),
-     cVar2 == '\0')) {
-    trapWord(0x1f,in_r0,0x16);
-  }
-  uVar1 = _CopyShaderConstantSetToBackendData__YAIPBUShaderConstantSet___Z(pSStack00000014);
-  return uVar1;
+  _CopyShaderConstantSetToBackendData__YAIPBUShaderConstantSet___Z(iStack00000014);
+  return;
 }
 
 

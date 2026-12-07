@@ -20,3 +20,30 @@
   83071610  7D8803A6             mtspr LR,r12
   83071614  EBE1FFF0             ld r31,-0x10(r1)
   83071618  4E800020             blr
+
+; 83071620  _XUserGetAccountInfoCheck  (line unknown)
+  83071620  7D8802A6             mfspr r12,LR
+  83071624  9181FFF8             stw r12,-0x8(r1)
+  83071628  FBE1FFF0             std r31,-0x10(r1)
+  8307162C  9421FF90             stwu r1,-0x70(r1)
+  83071630  7C7F1B78             or r31,r3,r3
+  83071634  7DAD6B78             or r13,r13,r13
+  83071638  39600000             li r11,0x0
+  8307163C  38A10050             addi r5,r1,0x50
+  83071640  91610050             stw r11,0x50(r1)
+  83071644  388000DD             li r4,0xdd
+  83071648  7FE3FB78             or r3,r31,r31
+  8307164C  4840227D             bl 0x834738c8
+  83071650  81410050             lwz r10,0x50(r1)
+  83071654  3D608007             lis r11,-0x7ff9
+  83071658  314AFFFF             subic r10,r10,0x1
+  8307165C  616B0005             ori r11,r11,0x5
+  83071660  7D4A5110             subfe r10,r10,r10
+  83071664  7D5F5838             and r31,r10,r11
+  83071668  7DCE7378             or r14,r14,r14
+  8307166C  7FE3FB78             or r3,r31,r31
+  83071670  38210070             addi r1,r1,0x70
+  83071674  8181FFF8             lwz r12,-0x8(r1)
+  83071678  7D8803A6             mtspr LR,r12
+  8307167C  EBE1FFF0             ld r31,-0x10(r1)
+  83071680  4E800020             blr

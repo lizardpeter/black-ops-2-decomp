@@ -67,8 +67,46 @@ LAB_825a9438:
 ; 825A9448  ?League_Friends_GetInfo@@YAPBULeagueFriendInfo@@W4ControllerIndex_t@@H@Z  (line unknown)
   825A9448  7D8802A6             mfspr r12,LR
   825A944C  487575F1             bl 0x82d00a3c
+  825A9450  9421FF90             stwu r1,-0x70(r1)
+  825A9454  3D6083C4             lis r11,-0x7c3c
+  825A9458  1FA307D8             mulli r29,r3,0x7d8
+  825A945C  3BCB14F0             addi r30,r11,0x14f0
+  825A9460  7C9F2378             or r31,r4,r4
+  825A9464  7D3DF02E             lwzx r9,r29,r30
+  825A9468  7F044840             cmplw cr6,r4,r9
+  825A946C  4198003C             blt cr6,0x825a94a8
+  825A9470  3D008209             lis r8,-0x7df7
+  825A9474  3D608209             lis r11,-0x7df7
+  825A9478  3D408209             lis r10,-0x7df7
+  825A947C  38684C3C             addi r3,r8,0x4c3c
+  825A9480  7C882378             or r8,r4,r4
+  825A9484  38EB4CC0             addi r7,r11,0x4cc0
+  825A9488  38CA4C68             addi r6,r10,0x4c68
+  825A948C  38A00000             li r5,0x0
+  825A9490  38800068             li r4,0x68
+  825A9494  480E6FE5             bl 0x82690478
+  825A9498  5467063E             rlwinm r7,r3,0x0,0x18,0x1f
+  825A949C  2B070000             cmplwi cr6,r7,0x0
+  825A94A0  409A0008             bne cr6,0x825a94a8
+  825A94A4  0FE00016             twi r0,0x16
+LAB_825a94a8:
+  825A94A8  7D7DF02E             lwzx r11,r29,r30
+  825A94AC  7F1F5800             cmpw cr6,r31,r11
+  825A94B0  40980024             bge cr6,0x825a94d4
+  825A94B4  57EB103A             rlwinm r11,r31,0x2,0x0,0x1d
+  825A94B8  395E0008             addi r10,r30,0x8
+  825A94BC  7D7F5A14             add r11,r31,r11
+  825A94C0  556B1838             rlwinm r11,r11,0x3,0x0,0x1c
+  825A94C4  7D6BEA14             add r11,r11,r29
+  825A94C8  7C6B5214             add r3,r11,r10
+  825A94CC  38210070             addi r1,r1,0x70
+  825A94D0  487575BC             b 0x82d00a8c
+LAB_825a94d4:
+  825A94D4  38600000             li r3,0x0
+  825A94D8  38210070             addi r1,r1,0x70
+  825A94DC  487575B0             b 0x82d00a8c
 
-; 825A94E0  League_Friends_Clear  (line unknown)
+; 825A94E0  ?League_Friends_Clear@@YAXW4ControllerIndex_t@@@Z  (line unknown)
   825A94E0  3D6083C4             lis r11,-0x7c3c
   825A94E4  1D2307D8             mulli r9,r3,0x7d8
   825A94E8  396B14F0             addi r11,r11,0x14f0
@@ -81,14 +119,143 @@ LAB_825a9438:
 ; 825A9500  ?League_Friends_NeedFriends@@YA_NW4ControllerIndex_t@@@Z  (line unknown)
   825A9500  7D8802A6             mfspr r12,LR
   825A9504  48757539             bl 0x82d00a3c
+  825A9508  9421FF90             stwu r1,-0x70(r1)
+  825A950C  3D6083C4             lis r11,-0x7c3c
+  825A9510  1FC307D8             mulli r30,r3,0x7d8
+  825A9514  396B14F0             addi r11,r11,0x14f0
+  825A9518  3BEB0004             addi r31,r11,0x4
+  825A951C  7D5EF82E             lwzx r10,r30,r31
+  825A9520  2F0A0000             cmpwi cr6,r10,0x0
+  825A9524  419A0044             beq cr6,0x825a9568
+  825A9528  3D6083BE             lis r11,-0x7c42
+  825A952C  806B5554             lwz r3,0x5554(r11)
+  825A9530  4811A6C1             bl 0x826c3bf0
+  825A9534  3D200000             lis r9,0x0
+  825A9538  7D5EF82E             lwzx r10,r30,r31
+  825A953C  6128EA60             ori r8,r9,0xea60
+  825A9540  7D6341D6             mullw r11,r3,r8
+  825A9544  7FAB5214             add r29,r11,r10
+  825A9548  4818BDD1             bl 0x82735318
+  825A954C  7F1D1800             cmpw cr6,r29,r3
+  825A9550  41980018             blt cr6,0x825a9568
+  825A9554  4818BDC5             bl 0x82735318
+  825A9558  7D7EF82E             lwzx r11,r30,r31
+  825A955C  7F035800             cmpw cr6,r3,r11
+  825A9560  39600000             li r11,0x0
+  825A9564  40980008             bge cr6,0x825a956c
+LAB_825a9568:
+  825A9568  39600001             li r11,0x1
+LAB_825a956c:
+  825A956C  5563063E             rlwinm r3,r11,0x0,0x18,0x1f
+  825A9570  38210070             addi r1,r1,0x70
+  825A9574  48757518             b 0x82d00a8c
 
 ; 825A9578  ?League_Friends_TeamMemberInfoDownloaded@@YAXW4ControllerIndex_t@@PBULeagueTeamsData@@@Z  (line unknown)
   825A9578  7D8802A6             mfspr r12,LR
   825A957C  487574A5             bl 0x82d00a20
+  825A9580  9421FF50             stwu r1,-0xb0(r1)
+  825A9584  81640004             lwz r11,0x4(r4)
+  825A9588  3D4083C4             lis r10,-0x7c3c
+  825A958C  7C781B78             or r24,r3,r3
+  825A9590  2F0B0000             cmpwi cr6,r11,0x0
+  825A9594  3AEA14F0             addi r23,r10,0x14f0
+  825A9598  409900DC             ble cr6,0x825a9674
+  825A959C  7D765B78             or r22,r11,r11
+  825A95A0  3D608200             lis r11,-0x7e00
+  825A95A4  3B645C68             addi r27,r4,0x5c68
+  825A95A8  3B2B2960             addi r25,r11,0x2960
+LAB_825a95ac:
+  825A95AC  817B0000             lwz r11,0x0(r27)
+  825A95B0  3B400000             li r26,0x0
+  825A95B4  2B0B0000             cmplwi cr6,r11,0x0
+  825A95B8  409900B0             ble cr6,0x825a9668
+  825A95BC  1D7807D8             mulli r11,r24,0x7d8
+  825A95C0  3BBB0088             addi r29,r27,0x88
+  825A95C4  7FEBBA14             add r31,r11,r23
+  825A95C8  3B9B0008             addi r28,r27,0x8
+LAB_825a95cc:
+  825A95CC  7F03C378             or r3,r24,r24
+  825A95D0  EBDC0000             ld r30,0x0(r28)
+  825A95D4  482C7B05             bl 0x828710d8
+  825A95D8  7F3E1840             cmpld cr6,r30,r3
+  825A95DC  419A0074             beq cr6,0x825a9650
+  825A95E0  817F0000             lwz r11,0x0(r31)
+  825A95E4  2B0B0032             cmplwi cr6,r11,0x32
+  825A95E8  419A0068             beq cr6,0x825a9650
+  825A95EC  39200000             li r9,0x0
+  825A95F0  2F0B0000             cmpwi cr6,r11,0x0
+  825A95F4  40990028             ble cr6,0x825a961c
+  825A95F8  395F0008             addi r10,r31,0x8
+LAB_825a95fc:
+  825A95FC  E90A0000             ld r8,0x0(r10)
+  825A9600  7F28F040             cmpld cr6,r8,r30
+  825A9604  419A004C             beq cr6,0x825a9650
+  825A9608  811F0000             lwz r8,0x0(r31)
+  825A960C  39290001             addi r9,r9,0x1
+  825A9610  394A0028             addi r10,r10,0x28
+  825A9614  7F094000             cmpw cr6,r9,r8
+  825A9618  4198FFE4             blt cr6,0x825a95fc
+LAB_825a961c:
+  825A961C  556A103A             rlwinm r10,r11,0x2,0x0,0x1d
+  825A9620  392B0001             addi r9,r11,0x1
+  825A9624  7D0B5214             add r8,r11,r10
+  825A9628  913F0000             stw r9,0x0(r31)
+  825A962C  7F25CB78             or r5,r25,r25
+  825A9630  550B1838             rlwinm r11,r8,0x3,0x0,0x1c
+  825A9634  7FA6EB78             or r6,r29,r29
+  825A9638  7D6BFA14             add r11,r11,r31
+  825A963C  38800020             li r4,0x20
+  825A9640  394B0008             addi r10,r11,0x8
+  825A9644  386A0008             addi r3,r10,0x8
+  825A9648  FBCB0008             std r30,0x8(r11)
+  825A964C  481358ED             bl 0x826def38
+LAB_825a9650:
+  825A9650  817B0000             lwz r11,0x0(r27)
+  825A9654  3B5A0001             addi r26,r26,0x1
+  825A9658  3B9C0008             addi r28,r28,0x8
+  825A965C  3BBD0041             addi r29,r29,0x41
+  825A9660  7F1A5840             cmplw cr6,r26,r11
+  825A9664  4198FF68             blt cr6,0x825a95cc
+LAB_825a9668:
+  825A9668  36D6FFFF             subic. r22,r22,0x1
+  825A966C  3B7B04A8             addi r27,r27,0x4a8
+  825A9670  4082FF3C             bne 0x825a95ac
+LAB_825a9674:
+  825A9674  4818BCA5             bl 0x82735318
+  825A9678  1D7807D8             mulli r11,r24,0x7d8
+  825A967C  39570004             addi r10,r23,0x4
+  825A9680  7C6B512E             stwx r3,r11,r10
+  825A9684  382100B0             addi r1,r1,0xb0
+  825A9688  487573E8             b 0x82d00a70
 
-; 825A9690  League_Friends_GetFriendInfoById  (line unknown)
+; 825A9690  ?League_Friends_GetFriendInfoById@@YA_NW4ControllerIndex_t@@_KPAUPlayerIdentityData@@@Z  (line unknown)
   825A9690  7D8802A6             mfspr r12,LR
   825A9694  487573A9             bl 0x82d00a3c
+  825A9698  9421FF80             stwu r1,-0x80(r1)
+  825A969C  7CBD2B78             or r29,r5,r5
+  825A96A0  38A10050             addi r5,r1,0x50
+  825A96A4  7C7F1B78             or r31,r3,r3
+  825A96A8  7C9E2378             or r30,r4,r4
+  825A96AC  4BFFFD35             bl 0x825a93e0
+  825A96B0  546B063E             rlwinm r11,r3,0x0,0x18,0x1f
+  825A96B4  2B0B0000             cmplwi cr6,r11,0x0
+  825A96B8  419A0030             beq cr6,0x825a96e8
+  825A96BC  7FE3FB78             or r3,r31,r31
+  825A96C0  80810050             lwz r4,0x50(r1)
+  825A96C4  4BFFFD85             bl 0x825a9448
+  825A96C8  FBDD0000             std r30,0x0(r29)
+  825A96CC  2B030000             cmplwi cr6,r3,0x0
+  825A96D0  419A000C             beq cr6,0x825a96dc
+  825A96D4  39630008             addi r11,r3,0x8
+  825A96D8  917D0008             stw r11,0x8(r29)
+LAB_825a96dc:
+  825A96DC  38600001             li r3,0x1
+  825A96E0  38210080             addi r1,r1,0x80
+  825A96E4  487573A8             b 0x82d00a8c
+LAB_825a96e8:
+  825A96E8  38600000             li r3,0x0
+  825A96EC  38210080             addi r1,r1,0x80
+  825A96F0  4875739C             b 0x82d00a8c
 
 ; 82D30F78  ??__Es_leagueFriendsInfo@@YAXXZ  (line unknown)
   82D30F78  3D0083C4             lis r8,-0x7c3c

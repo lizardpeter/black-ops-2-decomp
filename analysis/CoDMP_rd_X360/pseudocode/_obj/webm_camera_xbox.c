@@ -169,7 +169,7 @@ _WebM_cameraGetYUV_kinect__YA_NPAE00HHH_Z
   undefined4 local_40;
   undefined4 local_3c;
   int local_38;
-  undefined *local_34;
+  int local_34;
   int local_30;
   int local_2c;
   int local_28;
@@ -188,8 +188,8 @@ _WebM_cameraGetYUV_kinect__YA_NPAE00HHH_Z
     iStack0000002c = param_4;
     iStack00000034 = param_5;
     iStack0000003c = param_6;
-    local_34 = (undefined *)NuiImageStreamGetNextFrame(DAT_84a0feb0,0,&local_30);
-    if (local_34 == (undefined *)0x0) {
+    local_34 = NuiImageStreamGetNextFrame(DAT_84a0feb0,0,&local_30);
+    if (local_34 == 0) {
       local_1c = *(undefined4 *)(local_30 + 0x14);
       D3DTexture_LockRect(local_1c,0,&local_50,0,0);
       local_38 = local_4c;
@@ -216,7 +216,7 @@ _WebM_cameraGetYUV_kinect__YA_NPAE00HHH_Z
       NuiImageStreamReleaseFrame(DAT_84a0feb0,local_30);
       uVar1 = 1;
     }
-    else if ((local_34 == &UNK_83010001) || (local_34 == (undefined *)0x8000000a)) {
+    else if ((local_34 == -0x7cfeffff) || (local_34 == -0x7ffffff6)) {
       uVar1 = 1;
     }
     else {

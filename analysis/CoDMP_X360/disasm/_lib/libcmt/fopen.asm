@@ -3,6 +3,75 @@
 ; 82D06248  _fsopen  (line unknown)
   82D06248  7D8802A6             mfspr r12,LR
   82D0624C  4BFFA7E5             bl 0x82d00a30
+  82D06250  3BE1FF60             subi r31,r1,0xa0
+  82D06254  9421FF60             stwu r1,-0xa0(r1)
+  82D06258  7C7E1B78             or r30,r3,r3
+  82D0625C  7C9D2378             or r29,r4,r4
+  82D06260  7CBB2B78             or r27,r5,r5
+  82D06264  3163FFFF             subic r11,r3,0x1
+  82D06268  3B400000             li r26,0x0
+  82D0626C  7D6B1911             subfe. r11,r11,r3
+  82D06270  935F0050             stw r26,0x50(r31)
+  82D06274  4082001C             bne 0x82d06290
+LAB_82d06278:
+  82D06278  48004401             bl 0x82d0a678
+  82D0627C  39600016             li r11,0x16
+  82D06280  91630000             stw r11,0x0(r3)
+  82D06284  48008C1D             bl 0x82d0eea0
+  82D06288  38600000             li r3,0x0
+  82D0628C  480000B8             b 0x82d06344
+LAB_82d06290:
+  82D06290  317DFFFF             subic r11,r29,0x1
+  82D06294  7D6BE911             subfe. r11,r11,r29
+  82D06298  4182FFE0             beq 0x82d06278
+  82D0629C  897D0000             lbz r11,0x0(r29)
+  82D062A0  314BFFFF             subic r10,r11,0x1
+  82D062A4  7D6A5911             subfe. r11,r10,r11
+  82D062A8  4182FFD0             beq 0x82d06278
+  82D062AC  48010C4D             bl 0x82d16ef8
+  82D062B0  7C7C1B79             or. r28,r3,r3
+  82D062B4  939F0054             stw r28,0x54(r31)
+  82D062B8  4082001C             bne 0x82d062d4
+  82D062BC  480043BD             bl 0x82d0a678
+  82D062C0  7C6B1B78             or r11,r3,r3
+  82D062C4  39400018             li r10,0x18
+  82D062C8  38600000             li r3,0x0
+  82D062CC  914B0000             stw r10,0x0(r11)
+  82D062D0  48000074             b 0x82d06344
+LAB_82d062d4:
+  82D062D4  60000000             ori r0,r0,0x0
+  82D062D8  7D084378             or r8,r8,r8
+  82D062DC  897E0000             lbz r11,0x0(r30)
+  82D062E0  280B0000             cmplwi r11,0x0
+  82D062E4  40820030             bne 0x82d06314
+  82D062E8  48004391             bl 0x82d0a678
+  82D062EC  7C6B1B78             or r11,r3,r3
+  82D062F0  3D4082D0             lis r10,-0x7d30
+  82D062F4  39200016             li r9,0x16
+  82D062F8  387F00A0             addi r3,r31,0xa0
+  82D062FC  388A6340             addi r4,r10,0x6340
+  82D06300  912B0000             stw r9,0x0(r11)
+  82D06304  935F0058             stw r26,0x58(r31)
+  82D06308  48005EB9             bl 0x82d0c1c0
+  82D0630C  7D084378             or r8,r8,r8
+  82D06310  48000030             b 0x82d06340
+LAB_82d06314:
+  82D06314  7F86E378             or r6,r28,r28
+  82D06318  7F65DB78             or r5,r27,r27
+  82D0631C  7FA4EB78             or r4,r29,r29
+  82D06320  7FC3F378             or r3,r30,r30
+  82D06324  4801098D             bl 0x82d16cb0
+  82D06328  907F0050             stw r3,0x50(r31)
+  82D0632C  7D084378             or r8,r8,r8
+  82D06330  399F00A0             addi r12,r31,0xa0
+  82D06334  48000039             bl 0x82d0636c
+  82D06338  807F0050             lwz r3,0x50(r31)
+  82D0633C  48000008             b 0x82d06344
+LAB_82d06340:
+  82D06340  807F0058             lwz r3,0x58(r31)
+LAB_82d06344:
+  82D06344  383F00A0             addi r1,r31,0xa0
+  82D06348  4BFFA738             b 0x82d00a80
 
 ; 82D063A8  fopen  (line unknown)
   82D063A8  38A00040             li r5,0x40

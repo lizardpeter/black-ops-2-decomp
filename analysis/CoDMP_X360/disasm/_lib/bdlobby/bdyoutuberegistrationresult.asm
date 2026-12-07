@@ -57,6 +57,25 @@ LAB_82c34edc:
 ; 82C34F00  ?deserialize@bdYouTubeRegistrationResult@@UAA_NV?$bdReference@VbdByteBuffer@@@@@Z  (line unknown)
   82C34F00  7D8802A6             mfspr r12,LR
   82C34F04  480CBB35             bl 0x82d00a38
+  82C34F08  3BE1FF80             subi r31,r1,0x80
+  82C34F0C  9421FF80             stwu r1,-0x80(r1)
+  82C34F10  7C7C1B78             or r28,r3,r3
+  82C34F14  909F009C             stw r4,0x9c(r31)
+  82C34F18  7C9E2378             or r30,r4,r4
+  82C34F1C  389F0050             addi r4,r31,0x50
+  82C34F20  807E0000             lwz r3,0x0(r30)
+  82C34F24  4BFDD29D             bl 0x82c121c0
+  82C34F28  7C7D1B78             or r29,r3,r3
+  82C34F2C  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  82C34F30  4182000C             beq 0x82c34f3c
+  82C34F34  817F0050             lwz r11,0x50(r31)
+  82C34F38  917C0004             stw r11,0x4(r28)
+LAB_82c34f3c:
+  82C34F3C  7FC3F378             or r3,r30,r30
+  82C34F40  4B821709             bl 0x82456648
+  82C34F44  7FA3EB78             or r3,r29,r29
+  82C34F48  383F0080             addi r1,r31,0x80
+  82C34F4C  480CBB3C             b 0x82d00a88
 
 ; 82C34F50  __unwind$71419  (line unknown)
   82C34F50  3BECFF80             subi r31,r12,0x80

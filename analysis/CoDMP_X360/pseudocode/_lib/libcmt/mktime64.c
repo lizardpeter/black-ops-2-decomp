@@ -2,11 +2,96 @@
 
 // 82D043F0  _make__time64_t  (line unknown)
 
-void _make__time64_t(void)
+void _make__time64_t(undefined8 param_1,int param_2)
 
 {
+  uint uVar1;
+  int *piVar3;
+  errno_t eVar4;
+  int iVar5;
+  ulonglong uVar2;
+  longlong lVar6;
+  longlong lVar7;
+  long local_60;
+  long local_5c;
+  ulonglong local_58;
+  tm atStack_50 [2];
+  
+  piVar3 = (int *)__savegprlr_28();
+  local_5c = 0;
+  local_60 = 0;
+  if (piVar3 == (int *)0x0) {
+    piVar3 = _errno();
+    *piVar3 = 0x16;
+    _invalid_parameter_noinfo();
+  }
+  else {
+    local_58 = (ulonglong)piVar3[5];
+    if ((0x44 < (longlong)local_58) && ((longlong)local_58 < 0x44e)) {
+      uVar1 = piVar3[4];
+      if (((int)uVar1 < 0) || (0xb < (int)uVar1)) {
+        lVar6 = (ulonglong)uVar1 + (longlong)((int)uVar1 / 0xc) * -0xc;
+        local_58 = (longlong)((int)uVar1 / 0xc) + local_58;
+        iVar5 = (int)lVar6;
+        piVar3[4] = iVar5;
+        if (lVar6 < 0) {
+          local_58 = local_58 - 1;
+          piVar3[4] = iVar5 + 0xc;
+        }
+        if (((longlong)local_58 < 0x45) || (0x44d < (longlong)local_58)) goto LAB_82d0465c;
+      }
+      lVar6 = (longlong)*(int *)(&_days + piVar3[4] * 4);
+      if ((((local_58 ==
+             (((longlong)local_58 >> 2) + (ulonglong)((longlong)local_58 < 0 && (local_58 & 3) != 0)
+             ) * 4) && ((longlong)local_58 % 100 != 0)) || ((longlong)(local_58 + 0x76c) % 400 == 0)
+          ) && (1 < piVar3[4])) {
+        lVar6 = lVar6 + 1;
+      }
+      lVar7 = local_58 - 1;
+      local_58 = (longlong)*piVar3 +
+                 ((longlong)piVar3[1] +
+                 ((longlong)piVar3[2] +
+                 ((((longlong)(local_58 + 299) / 400 + (longlong)piVar3[3]) - lVar7 / 100) +
+                  ((longlong)(((ulonglong)(lVar7 >> 1) >> 0x3e) + lVar7) >> 2) + local_58 * 0x16d +
+                  lVar6 + -0x63df) * 0x18) * 0x3c) * 0x3c;
+      if (param_2 == 0) {
+        iVar5 = _gmtime64_s(atStack_50,(__time64_t *)&local_58);
+LAB_82d0463c:
+        if (iVar5 != 0) goto LAB_82d0465c;
+      }
+      else {
+        __tzset();
+        eVar4 = _get_dstbias(&local_5c);
+        if (eVar4 != 0) {
                     /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+          _invoke_watson((wchar_t *)0x0,(wchar_t *)0x0,(wchar_t *)0x0,0,0);
+        }
+        eVar4 = _get_timezone(&local_60);
+        if (eVar4 != 0) {
+                    /* WARNING: Subroutine does not return */
+          _invoke_watson((wchar_t *)0x0,(wchar_t *)0x0,(wchar_t *)0x0,0,0);
+        }
+        local_58 = (longlong)local_60 + local_58;
+        eVar4 = _localtime64_s(atStack_50,(__time64_t *)&local_58);
+        if (eVar4 != 0) goto LAB_82d0465c;
+        if ((0 < piVar3[8]) || ((piVar3[8] < 0 && (0 < atStack_50[0].tm_isdst)))) {
+          local_58 = (longlong)local_5c + local_58;
+          iVar5 = _localtime64_s(atStack_50,(__time64_t *)&local_58);
+          goto LAB_82d0463c;
+        }
+      }
+      memcpy(piVar3,atStack_50,0x24);
+      uVar2 = local_58;
+      goto LAB_82d04670;
+    }
+LAB_82d0465c:
+    piVar3 = _errno();
+    *piVar3 = 0x16;
+  }
+  uVar2 = 0xffffffffffffffff;
+LAB_82d04670:
+  __restgprlr_28(uVar2);
+  return;
 }
 
 

@@ -100,6 +100,35 @@ LAB_83058ab0:
 ; 83058AC0  XContentCreateEnumerator  (line unknown)
   83058AC0  7D8802A6             mfspr r12,LR
   83058AC4  480C8F09             bl 0x831219cc
+  83058AC8  9421FF70             stwu r1,-0x90(r1)
+  83058ACC  3D8083F0             lis r12,-0x7c10
+  83058AD0  7C7E1B78             or r30,r3,r3
+  83058AD4  618C0008             ori r12,r12,0x8
+  83058AD8  7C9D2378             or r29,r4,r4
+  83058ADC  7CBC2B78             or r28,r5,r5
+  83058AE0  7CDF3378             or r31,r6,r6
+  83058AE4  7CFB3B78             or r27,r7,r7
+  83058AE8  7D1A4378             or r26,r8,r8
+  83058AEC  7D394B78             or r25,r9,r9
+  83058AF0  7CCB6039             and. r11,r6,r12
+  83058AF4  4182001C             beq 0x83058b10
+  83058AF8  3D608222             lis r11,-0x7dde
+  83058AFC  3D408222             lis r10,-0x7dde
+  83058B00  388BC3E4             subi r4,r11,0x3c1c
+  83058B04  386AC470             subi r3,r10,0x3b90
+  83058B08  38A00000             li r5,0x0
+  83058B0C  4841A96D             bl 0x83473478
+LAB_83058b10:
+  83058B10  7F29CB78             or r9,r25,r25
+  83058B14  7F48D378             or r8,r26,r26
+  83058B18  7F67DB78             or r7,r27,r27
+  83058B1C  7FE6FB78             or r6,r31,r31
+  83058B20  7F85E378             or r5,r28,r28
+  83058B24  7FA4EB78             or r4,r29,r29
+  83058B28  7FC3F378             or r3,r30,r30
+  83058B2C  4841AE9D             bl 0x834739c8
+  83058B30  38210090             addi r1,r1,0x90
+  83058B34  480C8EE8             b 0x83121a1c
 
 ; 83058B38  XContentGetDeviceState  (line unknown)
   83058B38  4841AEA0             b 0x834739d8

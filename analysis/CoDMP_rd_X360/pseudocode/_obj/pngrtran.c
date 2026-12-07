@@ -352,10 +352,27 @@ void png_set_quantize(int param_1,byte *param_2,uint param_3,uint param_4,int pa
   undefined4 *local_b0;
   undefined4 local_ac;
   size_t local_a8;
-  undefined4 local_a0;
-  undefined4 local_9c;
+  int local_a4;
+  int local_a0;
+  int local_9c;
   void *local_98;
-  undefined4 local_94;
+  int local_94;
+  int local_90;
+  uint local_8c;
+  int local_88;
+  int local_84;
+  int local_80;
+  int local_7c;
+  uint local_78;
+  int local_74;
+  uint local_70;
+  int local_6c;
+  int local_68;
+  int local_64;
+  int local_60;
+  int local_5c;
+  uint local_58;
+  int local_54;
   byte *local_50;
   byte *local_4c;
   byte *local_48;
@@ -366,6 +383,11 @@ void png_set_quantize(int param_1,byte *param_2,uint param_3,uint param_4,int pa
   byte *local_34;
   byte *local_30;
   byte *local_2c;
+  int local_28;
+  int local_24;
+  int local_20;
+  int local_1c;
+  int local_18;
   
   if (param_1 != 0) {
     *(uint *)(param_1 + 0x574) = *(uint *)(param_1 + 0x574) | 0x40;
@@ -626,8 +648,63 @@ void png_set_quantize(int param_1,byte *param_2,uint param_3,uint param_4,int pa
       uVar9 = png_calloc(iStack00000014,0x8000);
       *(undefined4 *)(iStack00000014 + 0x6f0) = uVar9;
       local_98 = (void *)png_malloc(iStack00000014,local_a8);
-                    /* WARNING: Subroutine does not return */
       memset(local_98,0xff,local_a8);
+      for (local_a4 = 0; local_a4 < (int)uStack00000024; local_a4 = local_a4 + 1) {
+        local_7c = (int)(uint)pbStack0000001c[local_a4 * 3] >> 3;
+        local_84 = (int)(uint)pbStack0000001c[local_a4 * 3 + 1] >> 3;
+        local_88 = (int)(uint)pbStack0000001c[local_a4 * 3 + 2] >> 3;
+        for (local_90 = 0; local_90 < local_9c; local_90 = local_90 + 1) {
+          if (local_7c < local_90) {
+            local_28 = local_90 - local_7c;
+          }
+          else {
+            local_28 = local_7c - local_90;
+          }
+          local_74 = local_28;
+          local_78 = local_90 << 10;
+          for (local_80 = 0; local_80 < local_a0; local_80 = local_80 + 1) {
+            if (local_84 < local_80) {
+              local_24 = local_80 - local_84;
+            }
+            else {
+              local_24 = local_84 - local_80;
+            }
+            local_64 = local_24;
+            local_68 = local_28 + local_24;
+            if (local_24 < local_28) {
+              local_20 = local_28;
+            }
+            else {
+              local_20 = local_24;
+            }
+            local_6c = local_20;
+            local_70 = local_78 | local_80 << 5;
+            for (local_8c = 0; (int)local_8c < local_94; local_8c = local_8c + 1) {
+              local_58 = local_70 | local_8c;
+              if (local_88 < (int)local_8c) {
+                local_1c = local_8c - local_88;
+              }
+              else {
+                local_1c = local_88 - local_8c;
+              }
+              local_60 = local_1c;
+              if (local_1c < local_20) {
+                local_18 = local_20;
+              }
+              else {
+                local_18 = local_1c;
+              }
+              local_5c = local_18;
+              local_54 = local_18 + local_68 + local_1c;
+              if (local_54 < (int)(uint)*(byte *)((int)local_98 + local_58)) {
+                *(char *)((int)local_98 + local_58) = (char)local_54;
+                *(char *)(*(int *)(iStack00000014 + 0x6f0) + local_58) = (char)local_a4;
+              }
+            }
+          }
+        }
+      }
+      png_free(iStack00000014,local_98);
     }
   }
   return;

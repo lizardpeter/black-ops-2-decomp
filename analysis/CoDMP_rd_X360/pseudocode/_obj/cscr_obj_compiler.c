@@ -696,29 +696,27 @@ void _Scr_LinkError__YAXPADH0_Z(undefined4 param_1,undefined4 param_2,undefined4
 }
 
 
-// 82B2BA80  ReportObjLinkError  (line unknown)
+// 82B2BA80  ?ReportObjLinkError@@YAXW4scriptInstance_t@@PAUGSC_OBJ@@PAUobjFileInfo_t@@PAUGSC_IMPORT_ITEM@@PADH@Z  (line unknown)
 
-/* void __cdecl ReportObjLinkError(enum scriptInstance_t,struct GSC_OBJ *,struct objFileInfo_t
-   *,struct GSC_IMPORT_ITEM *,char *,int) */
-
-void ReportObjLinkError(scriptInstance_t param_1,GSC_OBJ *param_2,objFileInfo_t *param_3,
-                       GSC_IMPORT_ITEM *param_4,char *param_5,int param_6)
+void _ReportObjLinkError__YAXW4scriptInstance_t__PAUGSC_OBJ__PAUobjFileInfo_t__PAUGSC_IMPORT_ITEM__PADH_Z
+               (undefined4 param_1,uint param_2,uint param_3,ushort *param_4,undefined4 param_5,
+               undefined4 param_6)
 
 {
   char cVar1;
   char *pcVar2;
   undefined8 uVar3;
-  scriptInstance_t sStack00000014;
-  GSC_OBJ *pGStack0000001c;
-  objFileInfo_t *poStack00000024;
-  GSC_IMPORT_ITEM *pGStack0000002c;
-  char *pcStack00000034;
-  int iStack0000003c;
+  undefined4 uStack00000014;
+  uint uStack0000001c;
+  uint uStack00000024;
+  ushort *puStack0000002c;
+  undefined4 uStack00000034;
+  undefined4 uStack0000003c;
   char local_460 [1024];
   char acStack_60 [32];
-  GSC_OBJ *local_40;
+  uint local_40;
   int local_3c;
-  GSC_IMPORT_ITEM *local_38;
+  uint *local_38;
   uint local_34;
   char *local_30;
   char *local_2c;
@@ -728,21 +726,19 @@ void ReportObjLinkError(scriptInstance_t param_1,GSC_OBJ *param_2,objFileInfo_t 
   char local_1c;
   char *local_18;
   
-  sStack00000014 = param_1;
-  pGStack0000001c = param_2;
-  poStack00000024 = param_3;
-  pGStack0000002c = param_4;
-  pcStack00000034 = param_5;
-  iStack0000003c = param_6;
+  uStack00000014 = param_1;
+  uStack0000001c = param_2;
+  uStack00000024 = param_3;
+  puStack0000002c = param_4;
+  uStack00000034 = param_5;
+  uStack0000003c = param_6;
   local_40 = param_2;
   _LoadScriptGDB__YAXW4scriptInstance_t__PAUobjFileInfo_t___Z(param_1,param_3);
   local_460[0] = '\0';
-  local_38 = pGStack0000002c + 8;
-  for (local_3c = 0; local_3c < (int)(uint)*(ushort *)(pGStack0000002c + 4); local_3c = local_3c + 1
-      ) {
+  local_38 = (uint *)(puStack0000002c + 4);
+  for (local_3c = 0; local_3c < (int)(uint)puStack0000002c[2]; local_3c = local_3c + 1) {
     local_34 = _Scr_FindLineNum__YAHW4scriptInstance_t__PAUobjFileInfo_t__PAE_Z
-                         (sStack00000014,poStack00000024,
-                          ZEXT48(local_40) + (ulonglong)*(uint *)local_38);
+                         (uStack00000014,uStack00000024,(ulonglong)local_40 + (ulonglong)*local_38);
     sprintf(acStack_60,"%d",(ulonglong)local_34 + 1);
     local_2c = acStack_60;
     pcVar2 = local_460;
@@ -756,7 +752,7 @@ void ReportObjLinkError(scriptInstance_t param_1,GSC_OBJ *param_2,objFileInfo_t 
       local_30 = local_30 + 1;
       local_2c = local_2c + 1;
     } while (cVar1 != '\0');
-    if (local_3c + 1 < (int)(uint)*(ushort *)(pGStack0000002c + 4)) {
+    if (local_3c + 1 < (int)(uint)puStack0000002c[2]) {
       local_20 = ",";
       pcVar2 = local_460;
       do {
@@ -770,22 +766,21 @@ void ReportObjLinkError(scriptInstance_t param_1,GSC_OBJ *param_2,objFileInfo_t 
         local_20 = local_20 + 1;
       } while (local_1c != '\0');
     }
-    local_38 = local_38 + 4;
+    local_38 = local_38 + 1;
     local_28 = 0;
   }
-  if (*(ushort *)(pGStack0000002c + 4) < 2) {
+  if (puStack0000002c[2] < 2) {
     local_18 = "line";
   }
   else {
     local_18 = "lines";
   }
-  uVar3 = _va__YAPADPBDZZ(0xffffffff82111df8,
-                          ZEXT48(local_40) + (ulonglong)*(ushort *)pGStack0000002c,
-                          pGStack0000002c[6],
-                          ZEXT48(local_40) + (ulonglong)*(ushort *)(pGStack0000001c + 0x30),local_18
-                          ,local_460);
-  _Scr_LinkError__YAXPADH0_Z(pcStack00000034,iStack0000003c,uVar3);
-  _FreeScriptGDB__YAXPAUdebugFileInfo_t___Z(ZEXT48(poStack00000024) + 8);
+  uVar3 = _va__YAPADPBDZZ(0xffffffff82111df8,(ulonglong)local_40 + (ulonglong)*puStack0000002c,
+                          *(undefined1 *)(puStack0000002c + 3),
+                          (ulonglong)local_40 + (ulonglong)*(ushort *)(uStack0000001c + 0x30),
+                          local_18,local_460);
+  _Scr_LinkError__YAXPADH0_Z(uStack00000034,uStack0000003c,uVar3);
+  _FreeScriptGDB__YAXPAUdebugFileInfo_t___Z((ulonglong)uStack00000024 + 8);
   return;
 }
 
@@ -866,20 +861,188 @@ _GscBuiltinProfileData__YAPAXW4scriptInstance_t__PBDP6AXUscr_entref_t___Z_Z
 
 // 82B2BEA8  ?GscObjResolve@@YAHW4scriptInstance_t@@PAUGSC_OBJ@@PAUobjFileInfo_t@@@Z  (line unknown)
 
-void _GscObjResolve__YAHW4scriptInstance_t__PAUGSC_OBJ__PAUobjFileInfo_t___Z
-               (undefined4 param_1,undefined4 param_2,undefined4 param_3)
+undefined8
+_GscObjResolve__YAHW4scriptInstance_t__PAUGSC_OBJ__PAUobjFileInfo_t___Z
+          (undefined4 param_1,int param_2,undefined4 param_3)
 
 {
+  char cVar1;
+  bool bVar2;
+  undefined8 uVar3;
+  undefined4 uVar4;
   undefined4 uStack00000014;
-  undefined4 uStack0000001c;
+  int iStack0000001c;
   undefined4 uStack00000024;
-  undefined1 auStack_15f [351];
+  uint local_180;
+  ushort *local_174;
+  int local_170;
+  uint local_16c;
+  undefined1 local_160;
+  undefined1 auStack_15f [255];
+  char local_60;
+  int local_5c;
+  int local_58;
+  int local_54;
+  int local_50;
+  char local_4c;
+  char *local_48;
+  int local_44;
+  ushort *local_40;
+  char *local_3c;
+  int local_38;
+  ushort *local_34;
+  uint local_30;
+  char *local_2c;
+  char *local_28;
+  char *local_24;
+  char *local_20;
+  char *local_1c;
+  char *local_18;
   
+  bVar2 = false;
+  local_170 = 0;
+  local_160 = 0;
   uStack00000014 = param_1;
-  uStack0000001c = param_2;
+  iStack0000001c = param_2;
   uStack00000024 = param_3;
-                    /* WARNING: Subroutine does not return */
   memset(auStack_15f,0,0xff);
+  local_174 = (ushort *)(param_2 + *(int *)(iStack0000001c + 0x20));
+  local_180 = 0;
+  do {
+    if (*(ushort *)(iStack0000001c + 0x36) <= local_180) {
+      if (bVar2) {
+        _Com_Error__YAXW4errorParm_t__PBDZZ(0,0xffffffff82111e44,local_170,&local_160);
+      }
+      return 0;
+    }
+    local_4c = '\0';
+    local_50 = param_2 + (uint)*local_174;
+    local_60 = '\0';
+    local_30 = (*(byte *)((int)local_174 + 7) & 0xf) - 1;
+    if (local_30 < 5) {
+      if (local_30 == 0) {
+        local_60 = '\x01';
+      }
+      else if (local_30 != 1) {
+        if (local_30 == 2) {
+          local_4c = _Scr_ResolveScriptFunction__YA_NW4scriptInstance_t__PAUGSC_OBJ__PAUGSC_IMPORT_ITEM__E_N_Z
+                               (uStack00000014,iStack0000001c,local_174,0x32,0);
+        }
+        else if (local_30 == 3) {
+          local_3c = (char *)(param_2 + (uint)local_174[1]);
+          local_20 = local_3c;
+          do {
+            cVar1 = *local_20;
+            local_20 = local_20 + 1;
+          } while (cVar1 != '\0');
+          local_18 = local_20 + (-1 - (int)local_3c);
+          local_1c = local_3c;
+          if ((local_18 == (char *)0x0) &&
+             (local_38 = _GetMethod__YAP6AXUscr_entref_t___ZW4scriptInstance_t__PAPBDPAH33_Z
+                                   (uStack00000014,&local_50,&local_58,&local_5c,&local_54),
+             local_38 != 0)) {
+            if ((local_58 == 1) && ((*(byte *)((int)local_174 + 7) & 0x10) == 0)) {
+              _Scr_LinkError__YAXPADH0_Z(&local_160,0x100,0xffffffff82111eb8);
+              _ReportObjLinkError__YAXW4scriptInstance_t__PAUGSC_OBJ__PAUobjFileInfo_t__PAUGSC_IMPORT_ITEM__PADH_Z
+                        (uStack00000014,iStack0000001c,uStack00000024,local_174,&local_160,0x100);
+              local_170 = local_170 + 1;
+              bVar2 = true;
+              local_4c = '\x01';
+            }
+            else {
+              if (local_54 < (int)(uint)*(byte *)(local_174 + 3)) {
+                uVar3 = _va__YAPADPBDZZ(0xffffffff82111e7c,local_50,*(undefined1 *)(local_174 + 3),
+                                        param_2 + (uint)*(ushort *)(iStack0000001c + 0x30));
+                _Scr_LinkError__YAXPADH0_Z(&local_160,0x100,uVar3);
+                local_170 = local_170 + 1;
+              }
+              if (local_5c <= (int)(uint)*(byte *)(local_174 + 3)) {
+                local_34 = local_174 + 4;
+                for (local_16c = 0; local_16c < local_174[2]; local_16c = local_16c + 1) {
+                  *(undefined1 *)(param_2 + *(int *)local_34) = 0x2a;
+                  *(undefined1 *)(param_2 + *(int *)local_34 + 1) = *(undefined1 *)(local_174 + 3);
+                  uVar4 = _GscBuiltinProfileData__YAPAXW4scriptInstance_t__PBDP6AXUscr_entref_t___Z_Z
+                                    (uStack00000014,local_50,local_38);
+                  *(undefined4 *)(param_2 + (*(int *)local_34 + 5U & 0xfffffffc)) = uVar4;
+                  local_34 = local_34 + 2;
+                }
+                local_4c = '\x01';
+              }
+            }
+          }
+          else {
+            local_4c = _Scr_ResolveScriptFunction__YA_NW4scriptInstance_t__PAUGSC_OBJ__PAUGSC_IMPORT_ITEM__E_N_Z
+                                 (uStack00000014,iStack0000001c,local_174,0x30,0);
+          }
+        }
+        else {
+          local_4c = _Scr_ResolveScriptFunction__YA_NW4scriptInstance_t__PAUGSC_OBJ__PAUGSC_IMPORT_ITEM__E_N_Z
+                               (uStack00000014,iStack0000001c,local_174,0x34,0);
+        }
+        goto LAB_82b2c484;
+      }
+      local_48 = (char *)(param_2 + (uint)local_174[1]);
+      local_2c = local_48;
+      do {
+        cVar1 = *local_2c;
+        local_2c = local_2c + 1;
+      } while (cVar1 != '\0');
+      local_24 = local_2c + (-1 - (int)local_48);
+      local_28 = local_48;
+      if ((local_24 == (char *)0x0) &&
+         (local_44 = _GetFunction__YAP6AXXZW4scriptInstance_t__PAPBDPAH22_Z
+                               (uStack00000014,&local_50,&local_58,&local_5c,&local_54),
+         local_44 != 0)) {
+        if ((local_58 == 1) && ((*(byte *)((int)local_174 + 7) & 0x10) == 0)) {
+          _Scr_LinkError__YAXPADH0_Z(&local_160,0x100,0xffffffff82111eb8);
+          _ReportObjLinkError__YAXW4scriptInstance_t__PAUGSC_OBJ__PAUobjFileInfo_t__PAUGSC_IMPORT_ITEM__PADH_Z
+                    (uStack00000014,iStack0000001c,uStack00000024,local_174,&local_160,0x100);
+          local_170 = local_170 + 1;
+          bVar2 = true;
+          local_4c = '\x01';
+        }
+        else {
+          if (local_54 < (int)(uint)*(byte *)(local_174 + 3)) {
+            uVar3 = _va__YAPADPBDZZ(0xffffffff82111e7c,local_50,*(undefined1 *)(local_174 + 3),
+                                    param_2 + (uint)*(ushort *)(iStack0000001c + 0x30));
+            _Scr_LinkError__YAXPADH0_Z(&local_160,0x100,uVar3);
+            local_170 = local_170 + 1;
+          }
+          if (local_5c <= (int)(uint)*(byte *)(local_174 + 3)) {
+            local_40 = local_174 + 4;
+            for (local_16c = 0; local_16c < local_174[2]; local_16c = local_16c + 1) {
+              if (local_60 == '\0') {
+                *(undefined1 *)(param_2 + *(int *)local_40) = 0x29;
+                *(undefined1 *)(param_2 + *(int *)local_40 + 1) = *(undefined1 *)(local_174 + 3);
+                uVar4 = _GscBuiltinProfileData__YAPAXW4scriptInstance_t__PBDP6AXXZ_Z
+                                  (uStack00000014,local_50,local_44);
+                *(undefined4 *)(param_2 + (*(int *)local_40 + 5U & 0xfffffffc)) = uVar4;
+              }
+              else {
+                *(int *)(param_2 + (*(int *)local_40 + 4U & 0xfffffffc)) = local_44;
+              }
+              local_40 = local_40 + 2;
+            }
+            local_4c = '\x01';
+          }
+        }
+      }
+      else {
+        local_4c = _Scr_ResolveScriptFunction__YA_NW4scriptInstance_t__PAUGSC_OBJ__PAUGSC_IMPORT_ITEM__E_N_Z
+                             (uStack00000014,iStack0000001c,local_174,0x2e,local_60);
+      }
+    }
+LAB_82b2c484:
+    if (local_4c == '\0') {
+      _Scr_LinkError__YAXPADH0_Z(&local_160,0x100,0xffffffff82111e60);
+      _ReportObjLinkError__YAXW4scriptInstance_t__PAUGSC_OBJ__PAUobjFileInfo_t__PAUGSC_IMPORT_ITEM__PADH_Z
+                (uStack00000014,iStack0000001c,uStack00000024,local_174,&local_160,0x100);
+      bVar2 = true;
+      local_170 = local_170 + 1;
+    }
+    local_174 = local_174 + (uint)local_174[2] * 2 + 4;
+    local_180 = local_180 + 1;
+  } while( true );
 }
 
 

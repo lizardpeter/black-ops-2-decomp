@@ -59,25 +59,92 @@ void _Invalidate_CBuffer_LEAPCORE__QAAXI_Z(int param_1,ulonglong param_2)
 }
 
 
-// 830D9EB0  MergeBuffers  (line unknown)
+// 830D9EB0  ?MergeBuffers@CBufferManager@LEAPCORE@@QAAXXZ  (line unknown)
 
-/* public: void __cdecl LEAPCORE::CBufferManager::MergeBuffers(void) */
-
-void __thiscall LEAPCORE::CBufferManager::MergeBuffers(CBufferManager *this)
+void _MergeBuffers_CBufferManager_LEAPCORE__QAAXXZ(void)
 
 {
+  int iVar1;
+  undefined4 uVar2;
+  uint uVar3;
+  undefined4 *puVar4;
+  int iVar5;
+  undefined4 *puVar6;
+  undefined1 auStack_50 [80];
+  
+  iVar1 = __savegprlr_27();
+  __0LEAPScopeTrace__QAA_IPBDI0PBXPBJ_Z
+            (auStack_50,0x20,0xffffffff8223cee0,0xfb,0xffffffff8223cf34,iVar1,0);
+  if (*(int *)(iVar1 + 0x22c) == 0) {
                     /* WARNING: Subroutine does not return */
-  __savegprlr_27(this);
+    _LEAPTrace__YAXIPBDI00ZZ
+              (0xffffffffc0000000,0xffffffff8223cee0,0xfc,0xffffffff8223cf34,0xffffffff82002b2c,
+               0xffffffff8223cec0);
+  }
+  iVar5 = *(int *)(iVar1 + 0x210);
+  uVar3 = 0;
+  puVar4 = (undefined4 *)(iVar1 + 0x20);
+  do {
+    puVar6 = (undefined4 *)*puVar4;
+    while (puVar6 != (undefined4 *)0x0) {
+      if (puVar6 == (undefined4 *)0x0) {
+        uVar2 = 0;
+      }
+      else {
+        uVar2 = *puVar6;
+        puVar6 = (undefined4 *)puVar6[1];
+      }
+      _Merge_CBuffer_LEAPCORE__QAAXI_Z(uVar2,*(undefined4 *)(iVar1 + 0x22c));
+      iVar5 = iVar5 + -1;
+    }
+    if (iVar5 == 0) break;
+    uVar3 = uVar3 + 1;
+    puVar4 = puVar4 + 10;
+  } while (uVar3 < 0xd);
+  __1LEAPScopeTrace__QAA_XZ(auStack_50);
+  __restgprlr_27();
+  return;
 }
 
 
 // 830D9F90  ?GetBufferByID@CBufferManager@LEAPCORE@@QAAPAVCBuffer@2@H@Z  (line unknown)
 
-void _GetBufferByID_CBufferManager_LEAPCORE__QAAPAVCBuffer_2_H_Z(void)
+void _GetBufferByID_CBufferManager_LEAPCORE__QAAPAVCBuffer_2_H_Z(undefined8 param_1,int param_2)
 
 {
+  int iVar1;
+  int *piVar2;
+  undefined1 auStack_40 [64];
+  
+  iVar1 = __savegprlr_28();
+  __0LEAPScopeTrace__QAA_IPBDI0PBXPBJ_Z
+            (auStack_40,0x20,0xffffffff8223cee0,0x11d,0xffffffff8223cf94,iVar1,0);
+  piVar2 = *(int **)((param_2 % 0xd) * 0x28 + iVar1 + 0x20);
+  while( true ) {
+    if (piVar2 == (int *)0x0) {
                     /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+      _LEAPTrace__YAXIPBDI00ZZ
+                (0xffffffffc0000000,0xffffffff8223cee0,299,0xffffffff8223cf94,0xffffffff82002b2c,
+                 0xffffffff8223cf5c);
+    }
+    if (piVar2 == (int *)0x0) {
+      iVar1 = 0;
+    }
+    else {
+      iVar1 = *piVar2;
+      piVar2 = (int *)piVar2[1];
+    }
+    if (iVar1 == 0) break;
+    if (*(int *)(iVar1 + 0xd0) == param_2) {
+      __1LEAPScopeTrace__QAA_XZ(auStack_40);
+      __restgprlr_28(iVar1);
+      return;
+    }
+  }
+                    /* WARNING: Subroutine does not return */
+  _LEAPTrace__YAXIPBDI00ZZ
+            (0xffffffffc0000000,0xffffffff8223cee0,0x124,0xffffffff8223cf94,0xffffffff82002b2c,
+             0xffffffff82200fbc);
 }
 
 
@@ -116,18 +183,56 @@ _RemoveHead___CPointerList_VCBuffer_LEAPCORE___00_0PPPPPPPP__0A___QAAPAVCBuffer_
 }
 
 
-// 830DA128  RemoveAt  (line unknown)
+// 830DA128  ?RemoveAt@?$CPointerList@VCBuffer@LEAPCORE@@$00$0PPPPPPPP@$0A@@@QAAPAVCBuffer@LEAPCORE@@PAX@Z  (line unknown)
 
-/* public: class LEAPCORE::CBuffer * __cdecl CPointerList<class
-   LEAPCORE::CBuffer,1,4294967295,0>::RemoveAt(void *) */
-
-CBuffer * __thiscall
-CPointerList<LEAPCORE::CBuffer,1,4294967295,0>::RemoveAt
-          (CPointerList<LEAPCORE::CBuffer,1,4294967295,0> *this,void *param_1)
+void _RemoveAt___CPointerList_VCBuffer_LEAPCORE___00_0PPPPPPPP__0A___QAAPAVCBuffer_LEAPCORE__PAX_Z
+               (undefined8 param_1,ulonglong param_2)
 
 {
+  undefined4 uVar1;
+  undefined4 *puVar2;
+  undefined4 *puVar3;
+  
+  puVar2 = (undefined4 *)__savegprlr_29();
+  _AssertInvariants___CPointerList_VCBuffer_LEAPCORE___00_0PPPPPPPP__0A___ABAXXZ();
+  if ((param_2 & 0xffffffff) == 0) {
                     /* WARNING: Subroutine does not return */
-  __savegprlr_29(this,param_1);
+    _LEAPTrace__YAXIPBDI00ZZ
+              (0xffffffffc0000000,0xffffffff822328c0,0x161,0xffffffff8223cfbc,0xffffffff82002b2c,
+               0xffffffff82222868);
+  }
+  puVar3 = (undefined4 *)param_2;
+  uVar1 = *puVar3;
+  if ((param_2 & 0xffffffff) == (ulonglong)(uint)puVar2[6]) {
+    puVar2[6] = puVar3[1];
+  }
+  else {
+    if (puVar3[2] == 0) {
+                    /* WARNING: Subroutine does not return */
+      _LEAPTrace__YAXIPBDI00ZZ
+                (0xffffffffc0000000,0xffffffff822328c0,0x16d,0xffffffff8223cfbc,0xffffffff82002b2c,
+                 0xffffffff8222280c);
+    }
+    *(undefined4 *)(puVar3[2] + 4) = puVar3[1];
+  }
+  if ((param_2 & 0xffffffff) == (ulonglong)(uint)puVar2[7]) {
+    puVar2[7] = puVar3[2];
+  }
+  else {
+    if (puVar3[1] == 0) {
+                    /* WARNING: Subroutine does not return */
+      _LEAPTrace__YAXIPBDI00ZZ
+                (0xffffffffc0000000,0xffffffff822328c0,0x177,0xffffffff8223cfbc,0xffffffff82002b2c,
+                 0xffffffff822227fc);
+    }
+    *(undefined4 *)(puVar3[1] + 8) = puVar3[2];
+  }
+  puVar3[1] = *puVar2;
+  *puVar2 = puVar3;
+  puVar2[8] = puVar2[8] + -1;
+  _AssertInvariants___CPointerList_VCBuffer_LEAPCORE___00_0PPPPPPPP__0A___ABAXXZ(puVar2);
+  __restgprlr_29(uVar1);
+  return;
 }
 
 
@@ -154,122 +259,323 @@ void _RemoveAll___CPointerList_VCBuffer_LEAPCORE___00_0PPPPPPPP__0A___QAAXXZ(int
 }
 
 
-// 830DA2C8  DestroyBuffer  (line unknown)
+// 830DA2C8  ?DestroyBuffer@CBufferManager@LEAPCORE@@QAAXH@Z  (line unknown)
 
-/* public: void __cdecl LEAPCORE::CBufferManager::DestroyBuffer(int) */
-
-void __thiscall LEAPCORE::CBufferManager::DestroyBuffer(CBufferManager *this,int param_1)
+void _DestroyBuffer_CBufferManager_LEAPCORE__QAAXH_Z(undefined8 param_1,longlong param_2)
 
 {
+  longlong lVar1;
+  longlong lVar2;
+  int *piVar3;
+  int *piVar4;
+  int iVar5;
+  undefined1 auStack_50 [80];
+  
+  lVar1 = __savegprlr_27();
+  __0LEAPScopeTrace__QAA_IPBDI0PBXPBJ_Z
+            (auStack_50,0x20,0xffffffff8223cee0,0x87,0xffffffff8223cffc,lVar1,0);
+  lVar2 = (param_2 + (longlong)((int)param_2 / 0xd) * -0xd) * 0x28 + lVar1;
+  piVar3 = *(int **)((int)lVar2 + 0x20);
+  while( true ) {
+    piVar4 = piVar3;
+    if (piVar4 == (int *)0x0) {
                     /* WARNING: Subroutine does not return */
-  __savegprlr_27(this,param_1);
+      _LEAPTrace__YAXIPBDI00ZZ
+                (0xffffffffc0000000,0xffffffff8223cee0,0x9c,0xffffffff8223cffc,0xffffffff82002b2c,
+                 0xffffffff8223cf5c);
+    }
+    if (piVar4 == (int *)0x0) {
+      iVar5 = 0;
+      piVar3 = piVar4;
+    }
+    else {
+      iVar5 = *piVar4;
+      piVar3 = (int *)piVar4[1];
+    }
+    if (iVar5 == 0) break;
+    if (*(int *)(iVar5 + 0xd0) == (int)param_2) {
+      _RemoveAt___CPointerList_VCBuffer_LEAPCORE___00_0PPPPPPPP__0A___QAAPAVCBuffer_LEAPCORE__PAX_Z
+                (lVar2 + 8,piVar4);
+      _MarkDestroyed_CBuffer_LEAPCORE__QAAXXZ(iVar5);
+      *(int *)((int)lVar1 + 0x210) = *(int *)((int)lVar1 + 0x210) + -1;
+      __1LEAPScopeTrace__QAA_XZ(auStack_50);
+      __restgprlr_27();
+      return;
+    }
+  }
+                    /* WARNING: Subroutine does not return */
+  _LEAPTrace__YAXIPBDI00ZZ
+            (0xffffffffc0000000,0xffffffff8223cee0,0x90,0xffffffff8223cffc,0xffffffff82002b2c,
+             0xffffffff82200fbc);
 }
 
 
 // 830DA3E8  ??3@YAXPAX@Z  (line unknown)
+// global DAT_8564c540 register:0000004c HighGlobal int (4)
+// global DAT_8564c58c register:0000005c HighGlobal int (4)
+// global g_DebugTicksPerMs 8564c5b8 HighGlobal __uint64 (8)
 
 void __3_YAXPAX_Z(void)
 
 {
-  int *piVar1;
-  int *piVar2;
-  int iVar3;
-  int iVar4;
+  uint uVar1;
   void *_Dst;
+  void *_Dst_00;
+  int iVar2;
+  int iVar3;
+  ulonglong uVar4;
+  longlong lVar5;
+  int iVar8;
+  ulonglong uVar6;
+  undefined8 uVar7;
+  longlong lVar9;
+  longlong lVar10;
+  undefined4 uVar11;
+  ulonglong uVar12;
+  ulonglong uVar13;
+  ulonglong uVar14;
+  longlong lVar15;
+  undefined8 uVar16;
+  double dVar17;
+  double dVar18;
+  LARGE_INTEGER local_180;
+  LARGE_INTEGER local_178;
+  undefined1 auStack_170 [368];
   
-  iVar3 = __savegprlr_21();
-  if (iVar3 == 0) {
+  uVar4 = __savegprlr_21();
+  if ((uVar4 & 0xffffffff) == 0) {
                     /* WARNING: Subroutine does not return */
     _LEAPTrace__YAXIPBDI00ZZ
               (0xffffffffc0000000,0xffffffff82227d70,0x37a,0xffffffff822231cc,0xffffffff82002b2c,
                0xffffffff822231dc);
   }
-  _Dst = (void *)(iVar3 - *(int *)(iVar3 + -4));
-  iVar4 = _FindBlockSize_CMemoryHelper__AAAIPAX_Z(0xffffffff8564c530,_Dst);
-  if (iVar4 == 0) {
+  uVar1 = *(uint *)((int)uVar4 + -8);
+  lVar15 = uVar4 - *(uint *)((int)uVar4 + -4);
+  lVar5 = _FindBlockSize_CMemoryHelper__AAAIPAX_Z(0xffffffff8564c530,lVar15);
+  if (lVar5 == 0) {
                     /* WARNING: Subroutine does not return */
     _LEAPTrace__YAXIPBDI00ZZ
               (0xffffffffc0000000,0xffffffff82227d70,0x385,0xffffffff822231cc,0xffffffff82002b2c,
                0xffffffff822231c0);
   }
-  piVar1 = (int *)(iVar3 + 3U & 0xfffffffc);
-  piVar2 = (int *)(iVar4 + (int)_Dst & 0xfffffffc);
-  if ((piVar1 < piVar2) && ((*piVar1 == -0x21522ff3 || (piVar2[-1] == -0x21522ff3)))) {
+  uVar13 = uVar4 + 3 & 0xfffffffc;
+  uVar14 = lVar5 + lVar15 & 0xfffffffc;
+  _Dst = (void *)uVar14;
+  if ((uVar13 < uVar14) &&
+     ((*(int *)uVar13 == -0x21522ff3 || (*(int *)((int)_Dst + -4) == -0x21522ff3)))) {
                     /* WARNING: Subroutine does not return */
-    _LEAPTrace__YAXIPBDI00ZZ(1,0xffffffff82227d70,0x390,0xffffffff822231cc,0xffffffff822231a4,iVar3)
+    _LEAPTrace__YAXIPBDI00ZZ(1,0xffffffff82227d70,0x390,0xffffffff822231cc,0xffffffff822231a4,uVar4)
     ;
   }
+  _Dst_00 = (void *)lVar15;
+  memset(_Dst_00,0x11,(int)(int *)uVar13 - (int)_Dst_00);
+  iVar2 = (int)lVar5;
+  memset(_Dst,0x11,(iVar2 - (int)_Dst) + (int)_Dst_00);
+  if (uVar13 < uVar14) {
+    lVar9 = uVar13 - 4;
+    for (lVar10 = (((uVar14 - uVar13) - 1 & 0xffffffff) >> 2) + 1; lVar10 != 0; lVar10 = lVar10 + -1
+        ) {
+      lVar9 = lVar9 + 4;
+      *(undefined4 *)lVar9 = 0xdeadd00d;
+    }
+  }
+  uVar12 = 0;
+  uVar11 = 0;
+  iVar8 = _ThreadRecord_CMemoryHelper__ABAPAUAllocationRecord_1_XZ(0xffffffff8564c530);
+  uVar13 = 0;
+  uVar14 = 0;
+  if (iVar8 != 0) {
+    uVar12 = (ulonglong)*(uint *)(iVar8 + 0xc);
+    uVar11 = *(undefined4 *)(iVar8 + 0x10);
+    uVar13 = (ulonglong)*(uint *)(iVar8 + 0x14);
+    uVar14 = (ulonglong)*(uint *)(iVar8 + 8);
+    if ((ulonglong)*(uint *)(iVar8 + 8) == 0) {
+      uVar12 = 0xffffffff8200566c;
+      uVar13 = uVar12;
+      uVar14 = uVar12;
+    }
+  }
+  QueryPerformanceCounter(&local_178);
+  RtlEnterCriticalSection(0xffffffff8564c598);
+  _Free_CMemoryPool__QAAXPAX_Z(0xffffffff8564c530,lVar15);
+  RtlLeaveCriticalSection(0xffffffff8564c598);
+  iVar3 = (uVar1 & 0x1fff) * 4;
+  DAT_8564c540 = DAT_8564c540 - iVar2;
+  *(int *)(&DAT_8564c544 + iVar3) = *(int *)(&DAT_8564c544 + iVar3) - iVar2;
+  DAT_8564c58c = DAT_8564c58c + -1;
+  if ((iVar8 != 0) && (uVar6 = _LEAPTracesEnabled__YAIXZ(), (uVar6 & 0x140) != 0)) {
+    uVar16 = 0x100;
+    QueryPerformanceCounter(&local_180);
+    dVar17 = (double)__u64tod((longlong)local_180 - (longlong)local_178);
+    dVar18 = (double)(float)dVar17;
+    dVar17 = (double)__u64tod(g_DebugTicksPerMs);
+    dVar17 = (double)(float)(dVar18 / (double)(float)dVar17);
+    lVar5 = _StringCbPrintfA__YAJPADIPBDZZ
+                      (auStack_170,0x100,0xffffffff82223144,uVar14,lVar5 + -8,uVar4,uVar1 & 0x1fff);
+    if (lVar5 < 0) {
+      uVar16 = _LEAPErrorDescription__YAPBDJ_Z(lVar5);
+      uVar7 = _LEAPErrorName__YAPBDJ_Z(lVar5);
                     /* WARNING: Subroutine does not return */
-  memset(_Dst,0x11,(int)piVar1 - (int)_Dst);
+      _LEAPTrace__YAXIPBDI00ZZ
+                (0xffffffff80000000,0xffffffff82227d70,0x3c9,0xffffffff822231cc,0xffffffff82223088,
+                 uVar7,uVar16);
+    }
+    if (2.0 < dVar17) {
+      _StringCbCatA__YAJPADIPBD_Z(auStack_170,0x100,0xffffffff82222d2c);
+      uVar16 = 0x140;
+    }
+                    /* WARNING: Subroutine does not return */
+    _LEAPTrace__YAXIPBDI00ZZ(dVar17,uVar16,uVar12,uVar11,uVar13,auStack_170,dVar17);
+  }
+  __restgprlr_21();
+  return;
 }
 
 
-// 830DA720  ResetAllBuffers  (line unknown)
+// 830DA720  ?ResetAllBuffers@CBufferManager@LEAPCORE@@QAAJXZ  (line unknown)
 
-/* public: long __cdecl LEAPCORE::CBufferManager::ResetAllBuffers(void) */
-
-long __thiscall LEAPCORE::CBufferManager::ResetAllBuffers(CBufferManager *this)
+void _ResetAllBuffers_CBufferManager_LEAPCORE__QAAJXZ(void)
 
 {
+  uint uVar1;
+  int iVar2;
+  undefined4 uVar3;
+  int iVar4;
+  uint uVar5;
+  undefined4 *puVar6;
+  undefined4 *puVar7;
+  int local_70 [4];
+  undefined1 auStack_60 [96];
+  
+  iVar2 = __savegprlr_24();
+  local_70[0] = 0;
+  __0LEAPScopeTrace__QAA_IPBDI0PBXPBJ_Z
+            (auStack_60,0x20,0xffffffff8223cee0,0xae,0xffffffff8223d130,iVar2,local_70);
+  if (*(int *)(iVar2 + 0x22c) == 0) {
                     /* WARNING: Subroutine does not return */
-  __savegprlr_24(this);
+    _LEAPTrace__YAXIPBDI00ZZ
+              (0xffffffffc0000000,0xffffffff8223cee0,0xaf,0xffffffff8223d130,0xffffffff82002b2c,
+               0xffffffff8223cec0);
+  }
+  iVar4 = *(int *)(iVar2 + 0x210);
+  uVar5 = 0;
+  puVar6 = (undefined4 *)(iVar2 + 0x20);
+  do {
+    puVar7 = (undefined4 *)*puVar6;
+    while (puVar7 != (undefined4 *)0x0) {
+      if (puVar7 == (undefined4 *)0x0) {
+        uVar3 = 0;
+      }
+      else {
+        uVar3 = *puVar7;
+        puVar7 = (undefined4 *)puVar7[1];
+      }
+      _Invalidate_CBuffer_LEAPCORE__QAAXI_Z(uVar3,*(undefined4 *)(iVar2 + 0x22c));
+      iVar4 = iVar4 + -1;
+    }
+    if (iVar4 == 0) break;
+    uVar5 = uVar5 + 1;
+    puVar6 = puVar6 + 10;
+  } while (uVar5 < 0xd);
+  uVar5 = *(uint *)(iVar2 + 0x21c);
+  uVar1 = *(uint *)(iVar2 + 0x228);
+  if (-1 < local_70[0]) {
+    if (uVar5 == *(uint *)(iVar2 + 0x218)) {
+      if ((local_70[0] < 0) || (uVar1 <= *(uint *)(iVar2 + 0x224))) goto LAB_830da9a4;
+      if (*(int *)(iVar2 + 0x220) != 0) {
+        ___Delete_E_CMemoryHelper__QAAXW4MemType_0_QAEPBD2I2_Z
+                  (0xffffffff8564c530,1,*(int *)(iVar2 + 0x220),0xffffffff8223d088,
+                   0xffffffff8223cee0,0xe2,0xffffffff8223d130);
+        *(undefined4 *)(iVar2 + 0x220) = 0;
+      }
+      iVar4 = _New_CMemoryHelper__AAAPAXIIIIPBDI00_Z
+                        (0xffffffff8564c530,(longlong)(int)uVar1 * (longlong)*(int *)(iVar2 + 0x22c)
+                         ,0x20970006,0x20,1,0xffffffff8223cee0,0xe3,0xffffffff8223d130);
+      *(int *)(iVar2 + 0x220) = iVar4;
+      if (iVar4 != 0) {
+        local_70[0] = 0;
+                    /* WARNING: Subroutine does not return */
+        _LEAPTrace__YAXIPBDI00ZZ
+                  (8,0xffffffff8223cee0,0xe8,0xffffffff8223d130,0xffffffff8223d028,
+                   *(undefined4 *)(iVar2 + 0x224),uVar1,*(undefined4 *)(iVar2 + 0x22c));
+      }
+    }
+    else {
+      if (uVar5 <= *(uint *)(iVar2 + 0x218)) {
+                    /* WARNING: Subroutine does not return */
+        _LEAPTrace__YAXIPBDI00ZZ
+                  (0xffffffffc0000000,0xffffffff8223cee0,0xce,0xffffffff8223d130,0xffffffff82002b2c,
+                   0xffffffff8223d104);
+      }
+      if (*(int *)(iVar2 + 0x214) != 0) {
+        ___Delete_E_CMemoryHelper__QAAXW4MemType_0_QAEPBD2I2_Z
+                  (0xffffffff8564c530,1,*(int *)(iVar2 + 0x214),0xffffffff8223d0f4,
+                   0xffffffff8223cee0,0xd4,0xffffffff8223d130);
+        *(undefined4 *)(iVar2 + 0x214) = 0;
+      }
+      iVar4 = _New_CMemoryHelper__AAAPAXIIIIPBDI00_Z
+                        (0xffffffff8564c530,(longlong)(int)uVar5 * (longlong)*(int *)(iVar2 + 0x22c)
+                         ,0x20970006,0x20,1,0xffffffff8223cee0,0xd5,0xffffffff8223d130);
+      *(int *)(iVar2 + 0x214) = iVar4;
+      if (iVar4 != 0) {
+        local_70[0] = 0;
+                    /* WARNING: Subroutine does not return */
+        _LEAPTrace__YAXIPBDI00ZZ
+                  (8,0xffffffff8223cee0,0xda,0xffffffff8223d130,0xffffffff8223d098,
+                   *(undefined4 *)(iVar2 + 0x218),uVar5,*(undefined4 *)(iVar2 + 0x22c));
+      }
+    }
+    local_70[0] = -0x7ff8fff2;
+  }
+LAB_830da9a4:
+  iVar2 = local_70[0];
+  __1LEAPScopeTrace__QAA_XZ(auStack_60);
+  __restgprlr_24(iVar2);
+  return;
 }
 
 
-// 830DA9D0  AcquireNode  (line unknown)
+// 830DA9D0  ?AcquireNode@?$CPointerList@VCBuffer@LEAPCORE@@$00$0PPPPPPPP@$0A@@@AAAPAUNode@1@XZ  (line unknown)
 
 /* WARNING: Removing unreachable block (ram,0x830daaa8) */
-/* private: struct CPointerList<class LEAPCORE::CBuffer,1,4294967295,0>::Node * __cdecl
-   CPointerList<class LEAPCORE::CBuffer,1,4294967295,0>::AcquireNode(void) */
 
-Node * __thiscall
-CPointerList<LEAPCORE::CBuffer,1,4294967295,0>::AcquireNode
-          (CPointerList<LEAPCORE::CBuffer,1,4294967295,0> *this)
+int _AcquireNode___CPointerList_VCBuffer_LEAPCORE___00_0PPPPPPPP__0A___AAAPAUNode_1_XZ(int *param_1)
 
 {
   bool bVar1;
   int iVar2;
-  undefined4 *puVar3;
-  Node *pNVar4;
+  int *piVar3;
   
   bVar1 = false;
-  if ((*(uint *)(this + 0x24) < *(uint *)(this + 0x20)) &&
-     (iVar2 = KeGetCurrentProcessType(), iVar2 != 2)) {
+  if (((uint)param_1[9] < (uint)param_1[8]) && (iVar2 = KeGetCurrentProcessType(), iVar2 != 2)) {
     bVar1 = true;
   }
-  if (((*(int *)this == 0) || (bVar1)) &&
-     (puVar3 = (undefined4 *)
-               _New_CMemoryHelper__AAAPAXIIIIPBDI00_Z
-                         (0xffffffff8564c530,0x10,0x20970006,0,1,0xffffffff822328c0,0xe1,
-                          0xffffffff8223d160), puVar3 != (undefined4 *)0x0)) {
-    puVar3[2] = *(undefined4 *)this;
-    *(undefined4 **)this = puVar3 + 1;
-    *puVar3 = *(undefined4 *)(this + 4);
-    *(undefined4 **)(this + 4) = puVar3;
-    *(int *)(this + 0x24) = *(int *)(this + 0x24) + 1;
+  if (((*param_1 == 0) || (bVar1)) &&
+     (piVar3 = (int *)_New_CMemoryHelper__AAAPAXIIIIPBDI00_Z
+                                (0xffffffff8564c530,0x10,0x20970006,0,1,0xffffffff822328c0,0xe1,
+                                 0xffffffff8223d160), piVar3 != (int *)0x0)) {
+    piVar3[2] = *param_1;
+    *param_1 = (int)(piVar3 + 1);
+    *piVar3 = param_1[1];
+    param_1[1] = (int)piVar3;
+    param_1[9] = param_1[9] + 1;
   }
-  pNVar4 = *(Node **)this;
-  if (pNVar4 == (Node *)0x0) {
-    pNVar4 = (Node *)0x0;
+  iVar2 = *param_1;
+  if (iVar2 == 0) {
+    iVar2 = 0;
   }
   else {
-    *(undefined4 *)this = *(undefined4 *)(pNVar4 + 4);
+    *param_1 = *(int *)(iVar2 + 4);
   }
-  return pNVar4;
+  return iVar2;
 }
 
 
-// 830DAAF0  Delete<CPointerList<LEAPCORE::CBuffer,1,4294967295,0>::NodeBlock>  (line unknown)
+// 830DAAF0  ??$Delete@UNodeBlock@?$CPointerList@VCBuffer@LEAPCORE@@$00$0PPPPPPPP@$0A@@@@CMemoryHelper@@QAAXW4MemType@0@QAUNodeBlock@?$CPointerList@VCBuffer@LEAPCORE@@$00$0PPPPPPPP@$0A@@@PBD2I2@Z  (line unknown)
 
-/* public: void __cdecl CMemoryHelper::Delete<struct CPointerList<class
-   LEAPCORE::CBuffer,1,4294967295,0>::NodeBlock>(enum CMemoryHelper::MemType,struct
-   CPointerList<class LEAPCORE::CBuffer,1,4294967295,0>::NodeBlock * const,char const *,char const
-   *,unsigned int,char const *) */
-
-void __thiscall
-CMemoryHelper::Delete<CPointerList<LEAPCORE::CBuffer,1,4294967295,0>::NodeBlock>
-          (CMemoryHelper *this,MemType param_1,NodeBlock *param_2,char *param_3,char *param_4,
-          uint param_5,char *param_6)
+void ___Delete_UNodeBlock___CPointerList_VCBuffer_LEAPCORE___00_0PPPPPPPP__0A____CMemoryHelper__QAAXW4MemType_0_QAUNodeBlock___CPointerList_VCBuffer_LEAPCORE___00_0PPPPPPPP__0A___PBD2I2_Z
+               (undefined8 param_1,int param_2,ulonglong param_3,ulonglong param_4,ulonglong param_5
+               ,ulonglong param_6,ulonglong param_7)
 
 {
   undefined4 uVar1;
@@ -278,39 +584,29 @@ CMemoryHelper::Delete<CPointerList<LEAPCORE::CBuffer,1,4294967295,0>::NodeBlock>
   undefined4 uVar4;
   undefined8 uVar5;
   int iVar6;
-  ulonglong uVar7;
-  ulonglong uVar8;
-  ulonglong uVar9;
-  ulonglong uVar10;
-  ulonglong uVar11;
   
-  uVar11 = (ulonglong)(int)param_6;
-  uVar10 = (ulonglong)(int)param_5;
-  uVar9 = (ulonglong)(int)param_4;
-  uVar8 = (ulonglong)(int)param_3;
-  uVar7 = (ulonglong)(int)param_2;
-  uVar5 = __savegprlr_22(this);
+  uVar5 = __savegprlr_22();
   _CheckInitialized_CMemoryHelper__ABAXXZ();
-  if ((param_1 != 0) && (param_1 != 1)) {
+  if ((param_2 != 0) && (param_2 != 1)) {
                     /* WARNING: Subroutine does not return */
     _LEAPTrace__YAXIPBDI00ZZ
               (0xffffffffc0000000,0xffffffff82227d70,0x31c,0xffffffff82223214,0xffffffff82002b2c,
                0xffffffff8222322c);
   }
-  if ((((uVar7 & 0xffffffff) != 0) &&
-      ((((uVar8 & 0xffffffff) != 0 && ((uVar9 & 0xffffffff) != 0)) && ((uVar10 & 0xffffffff) != 0)))
-      ) && ((uVar11 & 0xffffffff) != 0)) {
+  if ((((param_3 & 0xffffffff) != 0) &&
+      ((((param_4 & 0xffffffff) != 0 && ((param_5 & 0xffffffff) != 0)) &&
+       ((param_6 & 0xffffffff) != 0)))) && ((param_7 & 0xffffffff) != 0)) {
     iVar6 = _ObtainThreadRecord_CMemoryHelper__AAAPAUAllocationRecord_1_XZ(uVar5);
     if (iVar6 != 0) {
       uVar1 = *(undefined4 *)(iVar6 + 8);
       uVar2 = *(undefined4 *)(iVar6 + 0xc);
       uVar3 = *(undefined4 *)(iVar6 + 0x10);
       uVar4 = *(undefined4 *)(iVar6 + 0x14);
-      *(int *)(iVar6 + 8) = (int)uVar8;
-      *(int *)(iVar6 + 0xc) = (int)uVar9;
-      *(int *)(iVar6 + 0x10) = (int)uVar10;
-      *(int *)(iVar6 + 0x14) = (int)uVar11;
-      ::__3_YAXPAX_Z(uVar7);
+      *(int *)(iVar6 + 8) = (int)param_4;
+      *(int *)(iVar6 + 0xc) = (int)param_5;
+      *(int *)(iVar6 + 0x10) = (int)param_6;
+      *(int *)(iVar6 + 0x14) = (int)param_7;
+      __3_YAXPAX_Z(param_3);
       *(undefined4 *)(iVar6 + 8) = uVar1;
       *(undefined4 *)(iVar6 + 0xc) = uVar2;
       *(undefined4 *)(iVar6 + 0x10) = uVar3;
@@ -331,19 +627,60 @@ CMemoryHelper::Delete<CPointerList<LEAPCORE::CBuffer,1,4294967295,0>::NodeBlock>
 void __1__CPointerList_VCBuffer_LEAPCORE___00_0PPPPPPPP__0A___QAA_XZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_25();
+  int *piVar1;
+  int iVar2;
+  int iVar3;
+  
+  iVar3 = __savegprlr_25();
+  _RemoveAll___CPointerList_VCBuffer_LEAPCORE___00_0PPPPPPPP__0A___QAAXXZ();
+  if (*(int *)(iVar3 + 4) != 0) {
+    do {
+      piVar1 = *(int **)(iVar3 + 4);
+      iVar2 = *piVar1;
+      if ((piVar1 != (int *)(iVar3 + 8)) && (piVar1 != (int *)0x0)) {
+        ___Delete_UNodeBlock___CPointerList_VCBuffer_LEAPCORE___00_0PPPPPPPP__0A____CMemoryHelper__QAAXW4MemType_0_QAUNodeBlock___CPointerList_VCBuffer_LEAPCORE___00_0PPPPPPPP__0A___PBD2I2_Z
+                  (0xffffffff8564c530,1,piVar1,0xffffffff822233b4,0xffffffff822328c0,0x129,
+                   0xffffffff8223d1a8);
+        *(undefined4 *)(iVar3 + 4) = 0;
+      }
+      *(int *)(iVar3 + 4) = iVar2;
+    } while (iVar2 != 0);
+  }
+  __restgprlr_25();
+  return;
 }
 
 
 // 830DACA0  ?AddTail@?$CPointerList@VCBuffer@LEAPCORE@@$00$0PPPPPPPP@$0A@@@QAAPAXPAVCBuffer@LEAPCORE@@@Z  (line unknown)
 
 void _AddTail___CPointerList_VCBuffer_LEAPCORE___00_0PPPPPPPP__0A___QAAPAXPAVCBuffer_LEAPCORE___Z
-               (void)
+               (undefined8 param_1,undefined4 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  int iVar1;
+  undefined4 *puVar2;
+  
+  iVar1 = __savegprlr_29();
+  _AssertInvariants___CPointerList_VCBuffer_LEAPCORE___00_0PPPPPPPP__0A___ABAXXZ();
+  puVar2 = (undefined4 *)
+           _AcquireNode___CPointerList_VCBuffer_LEAPCORE___00_0PPPPPPPP__0A___AAAPAUNode_1_XZ(iVar1)
+  ;
+  if (puVar2 != (undefined4 *)0x0) {
+    *puVar2 = param_2;
+    puVar2[1] = 0;
+    puVar2[2] = *(undefined4 *)(iVar1 + 0x1c);
+    if (*(int *)(iVar1 + 0x1c) == 0) {
+      *(undefined4 **)(iVar1 + 0x18) = puVar2;
+    }
+    else {
+      *(undefined4 **)(*(int *)(iVar1 + 0x1c) + 4) = puVar2;
+    }
+    *(undefined4 **)(iVar1 + 0x1c) = puVar2;
+    *(int *)(iVar1 + 0x20) = *(int *)(iVar1 + 0x20) + 1;
+  }
+  _AssertInvariants___CPointerList_VCBuffer_LEAPCORE___00_0PPPPPPPP__0A___ABAXXZ(iVar1);
+  __restgprlr_29(puVar2);
+  return;
 }
 
 
@@ -476,17 +813,73 @@ void __1CBufferManager_LEAPCORE__QAA_XZ(void)
 }
 
 
-// 830DAF98  CreateBuffer  (line unknown)
+// 830DAF98  ?CreateBuffer@CBufferManager@LEAPCORE@@QAAJPBUtWAVEFORMATEX@@HPAH@Z  (line unknown)
 
-/* public: long __cdecl LEAPCORE::CBufferManager::CreateBuffer(struct tWAVEFORMATEX const *,int,int
-   *) */
-
-long __thiscall
-LEAPCORE::CBufferManager::CreateBuffer
-          (CBufferManager *this,tWAVEFORMATEX *param_1,int param_2,int *param_3)
+void _CreateBuffer_CBufferManager_LEAPCORE__QAAJPBUtWAVEFORMATEX__HPAH_Z
+               (undefined8 param_1,ulonglong param_2,undefined8 param_3,ulonglong param_4)
 
 {
+  uint uVar1;
+  uint *puVar2;
+  int iVar3;
+  ulonglong uVar4;
+  ulonglong uVar5;
+  uint local_70;
+  int local_6c;
+  ulonglong local_68;
+  undefined1 auStack_60 [96];
+  
+  puVar2 = (uint *)__savegprlr_25();
+  local_70 = 0;
+  __0LEAPScopeTrace__QAA_IPBDI0PBXPBJ_Z
+            (auStack_60,0x20,0xffffffff8223cee0,0x54,0xffffffff8223d2d0,puVar2,&local_70);
+  if ((param_2 & 0xffffffff) == 0) {
                     /* WARNING: Subroutine does not return */
-  __savegprlr_25(this,param_1,param_2,param_3);
+    _LEAPTrace__YAXIPBDI00ZZ
+              (0xffffffffc0000000,0xffffffff8223cee0,0x55,0xffffffff8223d2d0,0xffffffff82002b2c,
+               0xffffffff822326f8);
+  }
+  if ((param_4 & 0xffffffff) == 0) {
+                    /* WARNING: Subroutine does not return */
+    _LEAPTrace__YAXIPBDI00ZZ
+              (0xffffffffc0000000,0xffffffff8223cee0,0x56,0xffffffff8223d2d0,0xffffffff82002b2c,
+               0xffffffff822326d0);
+  }
+  uVar1 = *puVar2;
+  uVar4 = (ulonglong)puVar2[1];
+  uVar5 = (ulonglong)*(uint *)((int)param_2 + 4) * (ulonglong)uVar1;
+  trapDoubleWordImmediate(6,uVar4,0);
+  if (uVar5 - (uVar5 / uVar4) * uVar4 != 0) {
+    local_68 = (longlong)*(int *)((int)param_2 + 4) * (longlong)(int)uVar1 & 0xffffffff;
+                    /* WARNING: Subroutine does not return */
+    _LEAPTrace__YAXIPBDI00ZZ(1,0xffffffff8223cee0,0x5a,0xffffffff8223d2d0,0xffffffff8223d268);
+  }
+  uVar5 = (ulonglong)local_70;
+  local_6c = 0;
+  if (-1 < (int)local_70) {
+    uVar5 = _Create_CBuffer_LEAPCORE__SAJPBUtWAVEFORMATEX__IIIHPAPAV12__Z
+                      (param_2,(ulonglong)uVar1,uVar4,puVar2[0x8b],param_3,&local_6c);
+    local_70 = (uint)uVar5;
+    if (-1 < (longlong)uVar5) {
+      iVar3 = _AddTail___CPointerList_VCBuffer_LEAPCORE___00_0PPPPPPPP__0A___QAAPAXPAVCBuffer_LEAPCORE___Z
+                        (puVar2 + (*(int *)(local_6c + 0xd0) % 0xd) * 10 + 2);
+      if (iVar3 == 0) {
+        local_70 = 0x8007000e;
+        _MarkDestroyed_CBuffer_LEAPCORE__QAAXXZ(local_6c);
+        uVar5 = (ulonglong)local_70;
+        if ((int)local_70 < 0) goto LAB_830db1a4;
+      }
+      else {
+        uVar5 = 0;
+        local_70 = 0;
+      }
+      *(undefined4 *)param_4 = *(undefined4 *)(local_6c + 0xd0);
+      puVar2[0x84] = puVar2[0x84] + 1;
+    }
+  }
+LAB_830db1a4:
+  __1LEAPScopeTrace__QAA_XZ(auStack_60);
+  __restgprlr_25(uVar5);
+  return;
 }
 

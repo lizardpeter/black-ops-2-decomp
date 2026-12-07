@@ -5,7 +5,99 @@
 wint_t _fputwc_nolock(wchar_t _Ch,FILE *_File)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27(_Ch,_File);
+  ulonglong uVar1;
+  FILE *pFVar2;
+  int iVar3;
+  uint uVar4;
+  errno_t eVar5;
+  wint_t wVar6;
+  ulonglong uVar7;
+  undefined *puVar9;
+  undefined *puVar10;
+  longlong lVar8;
+  wchar_t _WCh;
+  int local_40;
+  char local_3c [60];
+  
+  uVar7 = (ulonglong)(int)_File;
+  uVar1 = __savegprlr_27(_Ch);
+  pFVar2 = __iob_func();
+  _WCh = (wchar_t)uVar1;
+  if (((uVar7 & 0xffffffff) == ((longlong)(int)pFVar2 + 0x20U & 0xffffffff)) ||
+     (pFVar2 = __iob_func(), (uVar7 & 0xffffffff) == ((longlong)(int)pFVar2 + 0x40U & 0xffffffff)))
+  {
+    local_40 = (uint)(ushort)_WCh << 0x10;
+    OutputDebugStringW((LPCWSTR)&local_40);
+  }
+  else {
+    pFVar2 = (FILE *)uVar7;
+    if ((pFVar2->_flag & 0x40U) == 0) {
+      iVar3 = _fileno(pFVar2);
+      puVar10 = &__badioinfo;
+      puVar9 = puVar10;
+      if ((iVar3 != -1) && (iVar3 = _fileno(pFVar2), iVar3 != -2)) {
+        iVar3 = _fileno(pFVar2);
+        uVar4 = _fileno(pFVar2);
+        puVar9 = (undefined *)((uVar4 & 0x1f) * 0x48 + (&__pioinfo)[iVar3 >> 5]);
+      }
+      if ((puVar9[0x28] & 0xfe) != 4) {
+        iVar3 = _fileno(pFVar2);
+        puVar9 = puVar10;
+        if ((iVar3 != -1) && (iVar3 = _fileno(pFVar2), iVar3 != -2)) {
+          iVar3 = _fileno(pFVar2);
+          uVar4 = _fileno(pFVar2);
+          puVar9 = (undefined *)((uVar4 & 0x1f) * 0x48 + (&__pioinfo)[iVar3 >> 5]);
+        }
+        if ((puVar9[0x28] & 0xfe) != 2) {
+          iVar3 = _fileno(pFVar2);
+          if ((iVar3 != -1) && (iVar3 = _fileno(pFVar2), iVar3 != -2)) {
+            iVar3 = _fileno(pFVar2);
+            uVar4 = _fileno(pFVar2);
+            puVar10 = (undefined *)((uVar4 & 0x1f) * 0x48 + (&__pioinfo)[iVar3 >> 5]);
+          }
+          if ((puVar10[4] & 0x80) != 0) {
+            eVar5 = wctomb_s(&local_40,local_3c,5,_WCh);
+            if (eVar5 == 0) {
+              iVar3 = 0;
+              if (0 < local_40) {
+                do {
+                  lVar8 = (ulonglong)(uint)pFVar2->_cnt - 1;
+                  pFVar2->_cnt = (int)lVar8;
+                  if (lVar8 < 0) {
+                    uVar4 = _flsbuf((int)local_3c[iVar3],pFVar2);
+                  }
+                  else {
+                    *pFVar2->_ptr = local_3c[iVar3];
+                    uVar4 = (uint)(byte)*pFVar2->_ptr;
+                    pFVar2->_ptr = pFVar2->_ptr + 1;
+                  }
+                  if (uVar4 == 0xffffffff) goto LAB_82d1b2b8;
+                  iVar3 = iVar3 + 1;
+                } while (iVar3 < local_40);
+              }
+            }
+            else {
+LAB_82d1b2b8:
+              uVar1 = 0xffffffffffffffff;
+            }
+            goto LAB_82d1b380;
+          }
+        }
+      }
+    }
+    lVar8 = (ulonglong)(uint)pFVar2->_cnt - 2;
+    pFVar2->_cnt = (int)lVar8;
+    if (lVar8 < 0) {
+      uVar4 = _flswbuf((uint)uVar1 & 0xffff,pFVar2);
+      uVar1 = (ulonglong)uVar4 & 0xffff;
+    }
+    else {
+      *(wchar_t *)pFVar2->_ptr = _WCh;
+      pFVar2->_ptr = pFVar2->_ptr + 2;
+    }
+  }
+LAB_82d1b380:
+  wVar6 = __restgprlr_27(uVar1);
+  return wVar6;
 }
 

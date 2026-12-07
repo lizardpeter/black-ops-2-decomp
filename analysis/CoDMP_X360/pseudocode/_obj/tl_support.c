@@ -91,12 +91,10 @@ void _TL_CriticalError__YAXPBD_Z(undefined8 param_1)
 }
 
 
-// 826258A8  Sys_SetupTLCallbacks  (line unknown)
+// 826258A8  ?Sys_SetupTLCallbacks@@YAXH@Z  (line unknown)
 // global DAT_8408d790 register:0000001c HighGlobal undefined4 (4)
 
-/* void __cdecl Sys_SetupTLCallbacks(int) */
-
-void Sys_SetupTLCallbacks(int param_1)
+void _Sys_SetupTLCallbacks__YAXH_Z(undefined8 param_1)
 
 {
   code *local_30;
@@ -118,7 +116,7 @@ void Sys_SetupTLCallbacks(int param_1)
   local_1c = _TL_MemAlloc__YAPAXIII_Z;
   local_18 = _TL_MemRealloc__YAPAXPAXIII_Z;
   local_14 = _TL_MemFree__YAXPAX_Z;
-  tlSetSystemCallbacks((tlSystemCallbacks *)&local_30);
+  _tlSetSystemCallbacks__YAXPBUtlSystemCallbacks___Z(&local_30);
   return;
 }
 

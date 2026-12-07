@@ -62,20 +62,32 @@ undefined8 _Live_GetMapCount__YAHXZ(void)
 
 // 82895348  ?Live_UserSetContext@@YAXW4ControllerIndex_t@@KK@Z  (line unknown)
 
-void _Live_UserSetContext__YAXW4ControllerIndex_t__KK_Z(void)
+void _Live_UserSetContext__YAXW4ControllerIndex_t__KK_Z(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined8 uVar1;
+  char cVar2;
+  longlong lVar3;
+  
+  uVar1 = __savegprlr_29();
+  lVar3 = 0;
+  do {
+    _Com_ControllerIndex_GetLocalClientNum__YA_AW4LocalClientNum_t__W4ControllerIndex_t___Z(lVar3);
+    cVar2 = _Com_LocalClient_IsBeingUsed__YA_NW4LocalClientNum_t___Z();
+    if (cVar2 != '\0') {
+      XUserSetContext(lVar3,uVar1,param_2);
+    }
+    lVar3 = lVar3 + 1;
+  } while ((int)lVar3 < 4);
+  __restgprlr_29();
+  return;
 }
 
 
-// 828953A0  Live_Disconnected  (line unknown)
+// 828953A0  ?Live_Disconnected@@YAXW4ControllerIndex_t@@@Z  (line unknown)
 // global xblive_loggedin 849277b0 HighGlobal dvar_t * (4)
 
-/* void __cdecl Live_Disconnected(enum ControllerIndex_t) */
-
-void Live_Disconnected(ControllerIndex_t param_1)
+void _Live_Disconnected__YAXW4ControllerIndex_t___Z(undefined8 param_1)
 
 {
   char cVar1;
@@ -94,12 +106,10 @@ void Live_Disconnected(ControllerIndex_t param_1)
 }
 
 
-// 82895420  Live_NotPlaying  (line unknown)
+// 82895420  ?Live_NotPlaying@@YAXW4ControllerIndex_t@@@Z  (line unknown)
 // global xblive_loggedin 849277b0 HighGlobal dvar_t * (4)
 
-/* void __cdecl Live_NotPlaying(enum ControllerIndex_t) */
-
-void Live_NotPlaying(ControllerIndex_t param_1)
+void _Live_NotPlaying__YAXW4ControllerIndex_t___Z(undefined8 param_1)
 
 {
   char cVar1;
@@ -113,15 +123,54 @@ void Live_NotPlaying(ControllerIndex_t param_1)
 }
 
 
-// 82895488  Live_SetLobbyPresence  (line unknown)
+// 82895488  ?Live_SetLobbyPresence@@YAXW4ControllerIndex_t@@@Z  (line unknown)
+// global xblive_loggedin 849277b0 HighGlobal dvar_t * (4)
 
-/* void __cdecl Live_SetLobbyPresence(enum ControllerIndex_t) */
-
-void Live_SetLobbyPresence(ControllerIndex_t param_1)
+void _Live_SetLobbyPresence__YAXW4ControllerIndex_t___Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29(param_1);
+  undefined8 in_r0;
+  undefined8 uVar1;
+  char cVar4;
+  int iVar3;
+  ulonglong uVar2;
+  undefined8 uVar5;
+  
+  uVar1 = __savegprlr_29();
+  cVar4 = _Dvar_GetBool__YA_NPBUdvar_t___Z(xblive_loggedin);
+  if (cVar4 != '\0') {
+    if (((int)uVar1 < 0) || (3 < (int)uVar1)) {
+      cVar4 = Assert_MyHandler(0xffffffff82136f40,0x154,0,0xffffffff82090354,0xffffffff82090390,
+                               uVar1);
+      if (cVar4 == '\0') {
+        trapWord(0x1f,in_r0,0x16);
+      }
+    }
+    iVar3 = XUserGetSigninState(uVar1);
+    if ((iVar3 == 0) &&
+       (cVar4 = Assert_MyHandler(0xffffffff82136f40,0x155,0,0xffffffff82137200,0xffffffff82090390,
+                                 uVar1), cVar4 == '\0')) {
+      trapWord(0x1f,in_r0,0x16);
+    }
+    _Com_Printf__YAXHPBDZZ(0x23,0xffffffff821371d4);
+    cVar4 = _Com_GameMode_IsMode__YA_NW4eGameModes___Z(5);
+    if (cVar4 == '\0') {
+      uVar2 = _Live_SetContextExNonBlocking__YAKW4ControllerIndex_t__KK_Z(uVar1,0x8001,3);
+      uVar5 = 3;
+    }
+    else {
+      uVar2 = _Live_SetContextExNonBlocking__YAKW4ControllerIndex_t__KK_Z(uVar1,0x8001,7);
+      uVar5 = 7;
+    }
+    _LivePresence_SetField__YAXW4ControllerIndex_t__W4dwPresenceField_e__I_Z(uVar1,1,uVar5);
+    if (((uVar2 & 0xffffffff) != 0) &&
+       (cVar4 = Assert_MyHandler(0xffffffff82136f40,0x168,0,0xffffffff821371c4,0xffffffff820d1f08,
+                                 uVar2), cVar4 == '\0')) {
+      trapWord(0x1f,in_r0,0x16);
+    }
+  }
+  __restgprlr_29();
+  return;
 }
 
 
@@ -185,12 +234,10 @@ ulonglong _Live_GetGameModeContextForPlaylist__YAHW4ControllerIndex_t__H_Z
 }
 
 
-// 82895788  Live_SetPlaylistNum  (line unknown)
+// 82895788  ?Live_SetPlaylistNum@@YAXW4ControllerIndex_t@@H@Z  (line unknown)
 // global xblive_loggedin 849277b0 HighGlobal dvar_t * (4)
 
-/* void __cdecl Live_SetPlaylistNum(enum ControllerIndex_t,int) */
-
-void Live_SetPlaylistNum(ControllerIndex_t param_1,int param_2)
+void _Live_SetPlaylistNum__YAXW4ControllerIndex_t__H_Z(undefined8 param_1,ulonglong param_2)
 
 {
   char cVar2;
@@ -212,50 +259,211 @@ void Live_SetPlaylistNum(ControllerIndex_t param_1,int param_2)
     uVar3 = _Live_GetGameModeContextForPlaylist__YAHW4ControllerIndex_t__H_Z(param_1,param_2);
     _LivePresence_SetField__YAXW4ControllerIndex_t__W4dwPresenceField_e__I_Z(param_1,4,uVar3);
   }
-  Live_SetDWPlaylistNum(param_1,param_2);
+  _Live_SetDWPlaylistNum__YAXW4ControllerIndex_t__H_Z(param_1,param_2);
   return;
 }
 
 
 // 82895890  ?Live_SetGametype@@YAXW4ControllerIndex_t@@PBD@Z  (line unknown)
+// global xblive_loggedin 849277b0 HighGlobal dvar_t * (4)
 
-void _Live_SetGametype__YAXW4ControllerIndex_t__PBD_Z(void)
+void _Live_SetGametype__YAXW4ControllerIndex_t__PBD_Z(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  undefined8 uVar1;
+  char cVar3;
+  int iVar2;
+  undefined *puVar4;
+  int iVar5;
+  uint uVar6;
+  
+  uVar1 = __savegprlr_27();
+  cVar3 = _Dvar_GetBool__YA_NPBUdvar_t___Z(xblive_loggedin);
+  if (cVar3 != '\0') {
+    uVar6 = 0;
+    puVar4 = &DAT_82136480;
+    iVar5 = 0;
+    do {
+      iVar2 = _I_strcmp__YAHPBD0_Z(param_2,puVar4);
+      if (iVar2 == 0) {
+        _Live_UserSetContext__YAXW4ControllerIndex_t__KK_Z
+                  (3,*(undefined4 *)((int)&DAT_821364a0 + iVar5));
+        _LivePresence_SetField__YAXW4ControllerIndex_t__W4dwPresenceField_e__I_Z
+                  (uVar1,5,uVar6 & 0xff);
+        __restgprlr_27();
+        return;
+      }
+      uVar6 = uVar6 + 1;
+      iVar5 = uVar6 * 0x44;
+      puVar4 = &DAT_82136480 + iVar5;
+    } while ((&DAT_82136480)[iVar5] != '\0');
+    _Com_PrintWarning__YAXHPBDZZ(10,0xffffffff8213735c,param_2);
+  }
+  __restgprlr_27();
+  return;
 }
 
 
 // 82895940  ?Live_SetZmLocationContext@@YAXW4ControllerIndex_t@@PBD@Z  (line unknown)
+// global xblive_loggedin 849277b0 HighGlobal dvar_t * (4)
 
-void _Live_SetZmLocationContext__YAXW4ControllerIndex_t__PBD_Z(void)
+void _Live_SetZmLocationContext__YAXW4ControllerIndex_t__PBD_Z
+               (undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  undefined8 uVar1;
+  char cVar3;
+  int iVar2;
+  char *pcVar4;
+  int iVar5;
+  uint uVar6;
+  
+  uVar1 = __savegprlr_27();
+  cVar3 = _Dvar_GetBool__YA_NPBUdvar_t___Z(xblive_loggedin);
+  if (cVar3 != '\0') {
+    uVar6 = 0;
+    pcVar4 = "transit";
+    iVar5 = 0;
+    do {
+      iVar2 = _I_strcmp__YAHPBD0_Z(param_2,pcVar4);
+      if (iVar2 == 0) {
+        _Live_UserSetContext__YAXW4ControllerIndex_t__KK_Z
+                  (7,*(undefined4 *)((int)&DAT_82136b00 + iVar5));
+        _LivePresence_SetField__YAXW4ControllerIndex_t__W4dwPresenceField_e__I_Z
+                  (uVar1,7,uVar6 & 0xff);
+        __restgprlr_27();
+        return;
+      }
+      uVar6 = uVar6 + 1;
+      iVar5 = uVar6 * 0x44;
+      pcVar4 = "transit" + iVar5;
+    } while ("transit"[iVar5] != '\0');
+    _Com_PrintWarning__YAXHPBDZZ(10,0xffffffff8213738c,param_2);
+  }
+  __restgprlr_27();
+  return;
 }
 
 
-// 828959F0  Live_SetMapContext  (line unknown)
+// 828959F0  ?Live_SetMapContext@@YAXH@Z  (line unknown)
+// global xblive_loggedin 849277b0 HighGlobal dvar_t * (4)
+// global ui_gametype 84177990 HighGlobal dvar_t * (4)
 
-/* void __cdecl Live_SetMapContext(int) */
-
-void Live_SetMapContext(int param_1)
+void _Live_SetMapContext__YAXH_Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27(param_1);
+  undefined4 uVar1;
+  uint uVar3;
+  char cVar5;
+  bool bVar6;
+  undefined8 uVar2;
+  int iVar4;
+  uint uVar7;
+  longlong lVar8;
+  
+  uVar3 = __savegprlr_27();
+  cVar5 = _Dvar_GetBool__YA_NPBUdvar_t___Z(xblive_loggedin);
+  if (cVar5 != '\0') {
+    uVar1 = *(undefined4 *)(&DAT_82135870 + uVar3 * 0x4c);
+    uVar7 = *(uint *)(&DAT_82135874 + uVar3 * 0x4c);
+    bVar6 = Com_SessionMode_IsZombiesGame();
+    if (bVar6) {
+      uVar2 = _Dvar_GetString__YAPBDPBUdvar_t___Z(ui_gametype);
+      iVar4 = _I_stricmp__YAHPBD0_Z(0xffffffff82000cd8,uVar2);
+      if (iVar4 == 0) {
+        uVar7 = 6;
+      }
+    }
+    lVar8 = 0;
+    do {
+      XUserSetContext(lVar8,0x8001,5);
+      _LivePresence_SetField__YAXW4ControllerIndex_t__W4dwPresenceField_e__I_Z(lVar8,1,5);
+      lVar8 = lVar8 + 1;
+    } while ((int)lVar8 < 4);
+    lVar8 = 0;
+    do {
+      cVar5 = _Com_LocalClient_IsBeingUsed__YA_NW4LocalClientNum_t___Z(lVar8);
+      if (cVar5 != '\0') {
+        _Com_LocalClient_GetControllerIndex__YA_AW4ControllerIndex_t__W4LocalClientNum_t___Z(lVar8);
+        _Live_UserSetContext__YAXW4ControllerIndex_t__KK_Z(0,uVar1);
+        _Com_LocalClient_GetControllerIndex__YA_AW4ControllerIndex_t__W4LocalClientNum_t___Z(lVar8);
+        _Live_UserSetContext__YAXW4ControllerIndex_t__KK_Z(0x8001,uVar7);
+        uVar2 = _Com_LocalClient_GetControllerIndex__YA_AW4ControllerIndex_t__W4LocalClientNum_t___Z
+                          (lVar8);
+        _LivePresence_SetField__YAXW4ControllerIndex_t__W4dwPresenceField_e__I_Z
+                  (uVar2,6,uVar3 & 0xff);
+        uVar2 = _Com_LocalClient_GetControllerIndex__YA_AW4ControllerIndex_t__W4LocalClientNum_t___Z
+                          (lVar8);
+        _LivePresence_SetField__YAXW4ControllerIndex_t__W4dwPresenceField_e__I_Z
+                  (uVar2,1,uVar7 & 0xff);
+      }
+      lVar8 = lVar8 + 1;
+    } while ((int)lVar8 < 4);
+  }
+  __restgprlr_27();
+  return;
 }
 
 
 // 82895B20  ?Live_SetCurrentMapname@@YAXPBD@Z  (line unknown)
+// global xblive_loggedin 849277b0 HighGlobal dvar_t * (4)
 
 void _Live_SetCurrentMapname__YAXPBD_Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  char *_Str1;
+  char cVar4;
+  int iVar2;
+  undefined8 uVar1;
+  int iVar3;
+  bool bVar5;
+  char *pcVar6;
+  longlong lVar7;
+  
+  _Str1 = (char *)__savegprlr_29();
+  cVar4 = _Dvar_GetBool__YA_NPBUdvar_t___Z(xblive_loggedin);
+  if (cVar4 != '\0') {
+    if ((*_Str1 != '\0') && (iVar2 = stricmp(_Str1,"frontend"), iVar2 == 0)) {
+      lVar7 = 0;
+      do {
+        XUserSetContext(lVar7,0x8001,5);
+        _LivePresence_SetField__YAXW4ControllerIndex_t__W4dwPresenceField_e__I_Z(lVar7,1,5);
+        lVar7 = lVar7 + 1;
+      } while ((int)lVar7 < 4);
+      lVar7 = 0;
+      do {
+        cVar4 = _Com_LocalClient_IsBeingUsed__YA_NW4LocalClientNum_t___Z(lVar7);
+        if (cVar4 != '\0') {
+          _Com_LocalClient_GetControllerIndex__YA_AW4ControllerIndex_t__W4LocalClientNum_t___Z
+                    (lVar7);
+          _Live_UserSetContext__YAXW4ControllerIndex_t__KK_Z(0x8001,0);
+          uVar1 = _Com_LocalClient_GetControllerIndex__YA_AW4ControllerIndex_t__W4LocalClientNum_t___Z
+                            (lVar7);
+          _LivePresence_SetField__YAXW4ControllerIndex_t__W4dwPresenceField_e__I_Z(uVar1,1,0);
+        }
+        lVar7 = lVar7 + 1;
+      } while ((int)lVar7 < 4);
+      __restgprlr_29();
+      return;
+    }
+    iVar2 = 0;
+    pcVar6 = "unknown_mp";
+    do {
+      iVar3 = _I_stricmp__YAHPBD0_Z(_Str1,pcVar6);
+      if (iVar3 == 0) {
+        _Live_SetMapContext__YAXH_Z(iVar2);
+        __restgprlr_29();
+        return;
+      }
+      iVar2 = iVar2 + 1;
+      pcVar6 = "unknown_mp" + iVar2 * 0x4c;
+    } while ("unknown_mp"[iVar2 * 0x4c] != '\0');
+    _Com_Printf__YAXHPBDZZ(0x23,0xffffffff821373c0,_Str1);
+    bVar5 = Com_SessionMode_IsZombiesGame();
+    _Live_SetMapContext__YAXH_Z(bVar5);
+  }
+  __restgprlr_29();
+  return;
 }
 
 
@@ -264,8 +472,25 @@ void _Live_SetCurrentMapname__YAXPBD_Z(void)
 void _Live_SetTeamSizeRange__YAXH_Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  ulonglong uVar1;
+  char cVar2;
+  longlong lVar3;
+  
+  uVar1 = __savegprlr_29();
+  lVar3 = 0;
+  do {
+    cVar2 = _Live_IsSignedIn__YA_NW4ControllerIndex_t___Z(lVar3);
+    if (cVar2 != '\0') {
+      _Com_Printf__YAXHPBDZZ(0x23,0xffffffff8213740c,0,uVar1,lVar3);
+      _LivePresence_SetField__YAXW4ControllerIndex_t__W4dwPresenceField_e__I_Z(lVar3,0xb,0);
+      _LivePresence_SetField__YAXW4ControllerIndex_t__W4dwPresenceField_e__I_Z
+                (lVar3,0xc,uVar1 & 0xff);
+    }
+    lVar3 = lVar3 + 1;
+  } while ((int)lVar3 < 4);
+  _Live_SetDWTeamSizeRange__YAXH_Z(uVar1);
+  __restgprlr_29();
+  return;
 }
 
 
@@ -274,8 +499,25 @@ void _Live_SetTeamSizeRange__YAXH_Z(void)
 void _Live_GetMapIndex__YAHPBD_Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  char *_Str1;
+  int iVar1;
+  char *_Str2;
+  int iVar2;
+  
+  _Str1 = (char *)__savegprlr_29();
+  _Str2 = "unknown_mp";
+  iVar2 = 0;
+  do {
+    iVar1 = stricmp(_Str1,_Str2);
+    if (iVar1 == 0) {
+      __restgprlr_29(iVar2);
+      return;
+    }
+    iVar2 = iVar2 + 1;
+    _Str2 = "unknown_mp" + iVar2 * 0x4c;
+  } while ("unknown_mp"[iVar2 * 0x4c] != '\0');
+  __restgprlr_29(0xffffffffffffffff);
+  return;
 }
 
 
@@ -299,15 +541,61 @@ undefined4 _Live_GetMapSource__YAHH_Z(ulonglong param_1)
 }
 
 
-// 82895E00  Live_SetPartyState  (line unknown)
+// 82895E00  ?Live_SetPartyState@@YAXH@Z  (line unknown)
 
-/* void __cdecl Live_SetPartyState(int) */
-
-void Live_SetPartyState(int param_1)
+void _Live_SetPartyState__YAXH_Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29(param_1);
+  char cVar1;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  uint uVar4;
+  longlong lVar5;
+  longlong lVar6;
+  uint in_stack_00000014;
+  
+  in_stack_00000014 = __savegprlr_29();
+  if (in_stack_00000014 == 1) {
+    uVar3 = 0xffffffff82137514;
+  }
+  else {
+    uVar3 = 0xffffffff8203f3cc;
+  }
+  _Com_Printf__YAXHPBDZZ(0x23,0xffffffff821374f8,uVar3);
+  lVar5 = 0;
+  do {
+    cVar1 = _Com_LocalClient_IsBeingUsed__YA_NW4LocalClientNum_t___Z(lVar5);
+    if (cVar1 == '\0') {
+      uVar3 = _Com_LocalClient_GetControllerIndex__YA_AW4ControllerIndex_t__W4LocalClientNum_t___Z
+                        (lVar5);
+      XUserSetContext(uVar3,0x8001,5);
+      uVar3 = _Com_LocalClient_GetControllerIndex__YA_AW4ControllerIndex_t__W4LocalClientNum_t___Z
+                        (lVar5);
+      uVar2 = 1;
+      uVar4 = 5;
+    }
+    else {
+      _Com_LocalClient_GetControllerIndex__YA_AW4ControllerIndex_t__W4LocalClientNum_t___Z(lVar5);
+      lVar6 = 0;
+      do {
+        _Com_ControllerIndex_GetLocalClientNum__YA_AW4LocalClientNum_t__W4ControllerIndex_t___Z
+                  (lVar6);
+        cVar1 = _Com_LocalClient_IsBeingUsed__YA_NW4LocalClientNum_t___Z();
+        if (cVar1 != '\0') {
+          XUserSetProperty(lVar6,0x1000000f,4,&stack0x00000014);
+        }
+        lVar6 = lVar6 + 1;
+      } while ((int)lVar6 < 4);
+      uVar4 = in_stack_00000014 & 0xff;
+      uVar3 = _Com_LocalClient_GetControllerIndex__YA_AW4ControllerIndex_t__W4LocalClientNum_t___Z
+                        (lVar5);
+      uVar2 = 0xd;
+    }
+    _LivePresence_SetField__YAXW4ControllerIndex_t__W4dwPresenceField_e__I_Z(uVar3,uVar2,uVar4);
+    lVar5 = lVar5 + 1;
+  } while ((int)lVar5 < 4);
+  __restgprlr_29();
+  return;
 }
 
 
@@ -409,12 +697,10 @@ void _Live_SetTheaterPlayingPresence__YAXW4ControllerIndex_t___Z(undefined8 para
 }
 
 
-// 82896128  Live_PresenceUpdate  (line unknown)
+// 82896128  ?Live_PresenceUpdate@@YAXW4ControllerIndex_t@@@Z  (line unknown)
 // global DAT_84a55254 84a55254 HighGlobal int (4)
 
-/* void __cdecl Live_PresenceUpdate(enum ControllerIndex_t) */
-
-void Live_PresenceUpdate(ControllerIndex_t param_1)
+void _Live_PresenceUpdate__YAXW4ControllerIndex_t___Z(undefined8 param_1)
 
 {
   int iVar1;

@@ -46,23 +46,20 @@ undefined4 _getNext_bdLinkable__QBAPAV1_XZ(int param_1)
 }
 
 
-// 82C38160  find  (line unknown)
+// 82C38160  ?find@bdLinkable@@SA_NQBV1@0@Z  (line unknown)
 
-/* public: static bool __cdecl bdLinkable::find(class bdLinkable const * const,class bdLinkable
-   const * const) */
-
-bool bdLinkable::find(bdLinkable *param_1,bdLinkable *param_2)
+bool _find_bdLinkable__SA_NQBV1_0_Z(int param_1,int param_2)
 
 {
   bool bVar1;
   
   bVar1 = false;
   do {
-    if (param_1 == (bdLinkable *)0x0) {
+    if (param_1 == 0) {
       return bVar1;
     }
     bVar1 = param_2 == param_1;
-    param_1 = *(bdLinkable **)(param_1 + 8);
+    param_1 = *(int *)(param_1 + 8);
   } while (!bVar1);
   return bVar1;
 }

@@ -1175,25 +1175,22 @@ void _ActorScr_GetLookaheadNextNodePos__YAXPAUactor_t__PBUactor_fields_s___Z
 }
 
 
-// 82BA5A78  Cmd_AI_f  (line unknown)
+// 82BA5A78  ?Cmd_AI_f@@YAXXZ  (line unknown)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* void __cdecl Cmd_AI_f(void) */
-
-void Cmd_AI_f(void)
+void _Cmd_AI_f__YAXXZ(void)
 
 {
   undefined8 in_r0;
   int iVar1;
   int iVar2;
   char cVar3;
-  actor_fields_s *local_22c;
-  char acStack_220 [256];
+  undefined *local_22c;
+  undefined1 auStack_220 [256];
   char cStack_120;
   char acStack_11f [255];
-  actor_fields_s *local_20;
+  undefined **local_20;
   char *local_1c;
-  int local_18;
+  undefined4 local_18;
   
   local_18 = 0;
   iVar1 = _SV_Cmd_Argc__YAHXZ();
@@ -1201,37 +1198,43 @@ void Cmd_AI_f(void)
     _Cmd_AI_PrintUsage__YAXXZ();
   }
   else {
-    _SV_Cmd_ArgvBuffer__YAXHPADH_Z(2,acStack_220,0x100);
-    iVar2 = _I_stricmp__YAHPBD0_Z(acStack_220,0xffffffff8212313c);
+    _SV_Cmd_ArgvBuffer__YAXHPADH_Z(2,auStack_220,0x100);
+    iVar2 = _I_stricmp__YAHPBD0_Z(auStack_220,0xffffffff8212313c);
     if (iVar2 == 0) {
-      local_22c = (actor_fields_s *)&DAT_82121dd0;
-      local_20 = (actor_fields_s *)0x0;
+      local_22c = &DAT_82121dd0;
+      local_20 = (undefined **)0x0;
     }
     else {
-      iVar2 = _I_stricmp__YAHPBD0_Z(acStack_220,0xffffffff8201ec58);
+      iVar2 = _I_stricmp__YAHPBD0_Z(auStack_220,0xffffffff8201ec58);
       if (iVar2 == 0) {
-        local_22c = (actor_fields_s *)&DAT_82121dec;
-        local_20 = (actor_fields_s *)0x0;
+        local_22c = &DAT_82121dec;
+        local_20 = (undefined **)0x0;
       }
       else {
-        local_20 = (actor_fields_s *)&PTR_s_type_82121e08;
-        local_22c = FindFieldForName((actor_fields_s *)&PTR_s_type_82121e08,acStack_220);
-        if (local_22c == (actor_fields_s *)0x0) {
-          local_20 = (actor_fields_s *)&PTR_s_threatbias_82122aa0;
-          local_22c = FindFieldForName((actor_fields_s *)&PTR_s_threatbias_82122aa0,acStack_220);
-          if (local_22c == (actor_fields_s *)0x0) {
-            local_20 = (actor_fields_s *)&PTR_s_health_82122c10;
-            local_22c = FindFieldForName((actor_fields_s *)&PTR_s_health_82122c10,acStack_220);
-            if (local_22c == (actor_fields_s *)0x0) {
+        local_20 = &PTR_s_type_82121e08;
+        local_22c = (undefined *)
+                    _FindFieldForName__YAPBUactor_fields_s__QBU1_PBD_Z
+                              (&PTR_s_type_82121e08,auStack_220);
+        if (local_22c == (undefined *)0x0) {
+          local_20 = &PTR_s_threatbias_82122aa0;
+          local_22c = (undefined *)
+                      _FindFieldForName__YAPBUactor_fields_s__QBU1_PBD_Z
+                                (&PTR_s_threatbias_82122aa0,auStack_220);
+          if (local_22c == (undefined *)0x0) {
+            local_20 = &PTR_s_health_82122c10;
+            local_22c = (undefined *)
+                        _FindFieldForName__YAPBUactor_fields_s__QBU1_PBD_Z
+                                  (&PTR_s_health_82122c10,auStack_220);
+            if (local_22c == (undefined *)0x0) {
               _Cmd_AI_PrintUsage__YAXXZ();
-              _Com_PrintError__YAXHPBDZZ(0,0xffffffff82123118,acStack_220);
+              _Com_PrintError__YAXHPBDZZ(0,0xffffffff82123118,auStack_220);
               return;
             }
           }
         }
       }
     }
-    if ((local_22c == (actor_fields_s *)0x0) &&
+    if ((local_22c == (undefined *)0x0) &&
        (cVar3 = Assert_MyHandler(0xffffffff82122d20,0x69a,0,0xffffffff8202123c,0xffffffff8200143a),
        cVar3 == '\0')) {
       trapWord(0x1f,in_r0,0x16);
@@ -1267,39 +1270,36 @@ void Cmd_AI_f(void)
       }
     }
     else {
-      Cmd_AI_EntityNumber(iVar1,local_20,local_22c,local_1c,local_18);
+      _Cmd_AI_EntityNumber__YAXHQBUactor_fields_s__PBU1_PBDH_Z
+                (iVar1,local_20,local_22c,local_1c,local_18);
     }
   }
   return;
 }
 
 
-// 82BA5D28  FindFieldForName  (line unknown)
+// 82BA5D28  ?FindFieldForName@@YAPBUactor_fields_s@@QBU1@PBD@Z  (line unknown)
 
-/* struct actor_fields_s const * __cdecl FindFieldForName(struct actor_fields_s const * const,char
-   const *) */
-
-actor_fields_s * FindFieldForName(actor_fields_s *param_1,char *param_2)
+int _FindFieldForName__YAPBUactor_fields_s__QBU1_PBD_Z(int param_1,undefined4 param_2)
 
 {
   int iVar1;
-  actor_fields_s *paStack00000014;
-  char *pcStack0000001c;
+  int iStack00000014;
+  undefined4 uStack0000001c;
   int local_10;
   
   local_10 = 0;
-  paStack00000014 = param_1;
-  pcStack0000001c = param_2;
+  iStack00000014 = param_1;
+  uStack0000001c = param_2;
   while( true ) {
-    if (*(int *)(paStack00000014 + local_10 * 0x1c) == 0) {
-      return (actor_fields_s *)0x0;
+    if (*(int *)(iStack00000014 + local_10 * 0x1c) == 0) {
+      return 0;
     }
-    iVar1 = _I_stricmp__YAHPBD0_Z
-                      (pcStack0000001c,*(undefined4 *)(paStack00000014 + local_10 * 0x1c));
+    iVar1 = _I_stricmp__YAHPBD0_Z(uStack0000001c,*(undefined4 *)(iStack00000014 + local_10 * 0x1c));
     if (iVar1 == 0) break;
     local_10 = local_10 + 1;
   }
-  return paStack00000014 + local_10 * 0x1c;
+  return iStack00000014 + local_10 * 0x1c;
 }
 
 
@@ -1402,27 +1402,24 @@ switchD_82ba5eb4_caseD_4:
 }
 
 
-// 82BA6060  Cmd_AI_EntityNumber  (line unknown)
+// 82BA6060  ?Cmd_AI_EntityNumber@@YAXHQBUactor_fields_s@@PBU1@PBDH@Z  (line unknown)
 // global DAT_84021804 84021804 HighGlobal int (4)
 
-/* void __cdecl Cmd_AI_EntityNumber(int,struct actor_fields_s const * const,struct actor_fields_s
-   const *,char const *,int) */
-
-void Cmd_AI_EntityNumber(int param_1,actor_fields_s *param_2,actor_fields_s *param_3,char *param_4,
-                        int param_5)
+void _Cmd_AI_EntityNumber__YAXHQBUactor_fields_s__PBU1_PBDH_Z
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,char *param_4,int param_5)
 
 {
   int iVar1;
-  int iStack00000014;
-  actor_fields_s *paStack0000001c;
-  actor_fields_s *paStack00000024;
+  undefined4 uStack00000014;
+  undefined4 uStack0000001c;
+  undefined4 uStack00000024;
   char *pcStack0000002c;
   int iStack00000034;
   undefined4 local_c;
   
-  iStack00000014 = param_1;
-  paStack0000001c = param_2;
-  paStack00000024 = param_3;
+  uStack00000014 = param_1;
+  uStack0000001c = param_2;
+  uStack00000024 = param_3;
   pcStack0000002c = param_4;
   iStack00000034 = param_5;
   iVar1 = atoi(param_4);
@@ -1437,8 +1434,8 @@ void Cmd_AI_EntityNumber(int param_1,actor_fields_s *param_2,actor_fields_s *par
     }
     else {
       _Cmd_AI_Dispatch__YAXHPAUactor_t__QBUactor_fields_s__PBU2__Z
-                (iStack00000014,*(undefined4 *)(DAT_84021804 + iVar1 * 0x31c + 0x158),
-                 paStack0000001c,paStack00000024);
+                (uStack00000014,*(undefined4 *)(DAT_84021804 + iVar1 * 0x31c + 0x158),uStack0000001c
+                 ,uStack00000024);
     }
   }
   else {
@@ -1446,7 +1443,7 @@ void Cmd_AI_EntityNumber(int param_1,actor_fields_s *param_2,actor_fields_s *par
         local_c = _Actor_NextActor__YIPAUactor_t__PAU1_H_Z(local_c,0xffffffffffffffff)) {
       if (**(int **)(local_c + 4) != iVar1) {
         _Cmd_AI_Dispatch__YAXHPAUactor_t__QBUactor_fields_s__PBU2__Z
-                  (iStack00000014,local_c,paStack0000001c,paStack00000024);
+                  (uStack00000014,local_c,uStack0000001c,uStack00000024);
       }
     }
   }

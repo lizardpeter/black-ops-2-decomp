@@ -2,10 +2,33 @@
 
 // 822AD508  der_decode_boolean  (line unknown)
 
-void der_decode_boolean(void)
+void der_decode_boolean(undefined8 param_1,ulonglong param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  char cVar1;
+  char *pcVar2;
+  FILE *pFVar3;
+  
+  pcVar2 = (char *)__savegprlr_27();
+  if (pcVar2 == (char *)0x0) {
+    pFVar3 = __iob_func();
+    fprintf(pFVar3 + 2,"LTC_ARGCHK \'%s\' failure on line %d of file %s\n",0xffffffff8225ad50,0x1f,
+            0xffffffff8225bf68);
+  }
+  if ((param_3 & 0xffffffff) == 0) {
+    pFVar3 = __iob_func();
+    fprintf(pFVar3 + 2,"LTC_ARGCHK \'%s\' failure on line %d of file %s\n",0xffffffff8225ad5c,0x20,
+            0xffffffff8225bf68);
+  }
+  if ((((param_2 & 0xffffffff) == 3) && (*pcVar2 == '\x01')) && (pcVar2[1] == '\x01')) {
+    cVar1 = pcVar2[2];
+    if ((cVar1 == '\0') || (cVar1 == -1)) {
+      *(uint *)param_3 = (uint)(cVar1 == -1);
+      __restgprlr_27(0);
+      return;
+    }
+  }
+  __restgprlr_27(0x10);
+  return;
 }
 

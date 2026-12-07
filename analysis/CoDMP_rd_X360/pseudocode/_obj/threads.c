@@ -604,9 +604,25 @@ void _Sys_RenderCompleted__YAXXZ(void)
 void _Sys_FrontEndSleep__YAXXZ(void)
 
 {
+  undefined8 in_r0;
+  int iVar1;
+  char cVar2;
+  
   PIXBeginNamedEvent_Copy_NoVarArgs(0xffffffffffffffff,0xffffffff820bbf54);
-                    /* WARNING: Subroutine does not return */
   _PROFC_BeginEntry__YAXXZ();
+  iVar1 = _Sys_WaitForSingleObjectTimeout__YAHPAPAXI_Z(0xffffffff846bb96c,0);
+  if ((iVar1 == 0) &&
+     (cVar2 = Assert_MyHandler(0xffffffff820bbd10,0x679,0,0xffffffff820bbf14,0xffffffff8200143a),
+     cVar2 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  _Sys_WaitForSingleObject__YAXPAPAX_Z(0xffffffff846bba8c);
+  _Sys_ResetEvent__YAXPAPAX_Z(0xffffffff846bb96c);
+  _Sys_SetEvent__YAXPAPAX_Z(0xffffffff846bb974);
+  _Sys_WaitForSingleObject__YAXPAPAX_Z(0xffffffff846bbb1c);
+  _PROFC_EndEntry__YAXXZ();
+  PIXEndNamedEvent();
+  return;
 }
 
 
@@ -734,13 +750,10 @@ void _Sys_GumpPrint__YAXPBDZZ
 }
 
 
-// 82894468  Sys_IsDBPrintingSuppressed  (line unknown)
+// 82894468  ?Sys_IsDBPrintingSuppressed@@YAHXZ  (line unknown)
 // global g_supress_db_prints 846bbb74 HighGlobal int (4)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* int __cdecl Sys_IsDBPrintingSuppressed(void) */
-
-int Sys_IsDBPrintingSuppressed(void)
+int _Sys_IsDBPrintingSuppressed__YAHXZ(void)
 
 {
   return g_supress_db_prints;
@@ -944,9 +957,29 @@ undefined4 _Sys_IsDatabaseReady__YAHXZ(void)
 void _Sys_SyncDatabase__YAXXZ(void)
 
 {
+  int iVar1;
+  undefined1 auStack_20 [12];
+  undefined4 local_14;
+  
   PIXBeginNamedEvent_Copy_NoVarArgs(0xffffffffffffffff,0xffffffff820bc01c);
-                    /* WARNING: Subroutine does not return */
+  local_14 = 0;
   _PROFC_BeginEntry__YAXXZ();
+  iVar1 = _Sys_IsDatabaseReady__YAHXZ();
+  if (iVar1 == 0) {
+    __0ScopedOwnership__QAA__N_Z(auStack_20,1);
+    while (iVar1 = _Sys_WaitForSingleObjectTimeout__YAHPAPAXI_Z(0xffffffff846bba98,1000), iVar1 == 0
+          ) {
+      _R_Cinematic_ForceRelinquishIO__YAXXZ();
+    }
+    __1ScopedOwnership__QAA_XZ(auStack_20);
+    _PROFC_EndEntry__YAXXZ();
+    PIXEndNamedEvent();
+  }
+  else {
+    _PROFC_EndEntry__YAXXZ();
+    PIXEndNamedEvent();
+  }
+  return;
 }
 
 
@@ -995,12 +1028,9 @@ undefined4 _Sys_IsDatabaseReady2__YAHXZ(void)
 }
 
 
-// 82894908  Sys_WakeDatabase2  (line unknown)
+// 82894908  ?Sys_WakeDatabase2@@YAXXZ  (line unknown)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* void __cdecl Sys_WakeDatabase2(void) */
-
-void Sys_WakeDatabase2(void)
+void _Sys_WakeDatabase2__YAXXZ(void)
 
 {
   _Sys_ResetEvent__YAXPAPAX_Z(0xffffffff846bbb28);
@@ -1443,12 +1473,9 @@ bool _Sys_IsMixThread__YA_NXZ(void)
 }
 
 
-// 828952C8  Sys_SetServerAllowNetworkEvent  (line unknown)
+// 828952C8  ?Sys_SetServerAllowNetworkEvent@@YAXXZ  (line unknown)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* void __cdecl Sys_SetServerAllowNetworkEvent(void) */
-
-void Sys_SetServerAllowNetworkEvent(void)
+void _Sys_SetServerAllowNetworkEvent__YAXXZ(void)
 
 {
   _Sys_SetEvent__YAXPAPAX_Z(0xffffffff846bb97c);
@@ -1532,18 +1559,27 @@ bool _Sys_HaveSuspendedNetworkCompleteThread__YAHXZ(void)
 void _Sys_WaitAllowServerNetworkLoop__YAXXZ(void)
 
 {
+  undefined8 in_r0;
+  char cVar1;
+  
   PIXBeginNamedEvent_Copy_NoVarArgs(0xffffffffffffffff,0xffffffff820bc1d4);
-                    /* WARNING: Subroutine does not return */
   _PROFC_BeginEntry__YAXXZ();
+  cVar1 = _Sys_IsServerThread__YA_NXZ();
+  if ((cVar1 == '\0') &&
+     (cVar1 = Assert_MyHandler(0xffffffff820bbd10,0xb0b,0,0xffffffff82031ba8,0xffffffff8200143a),
+     cVar1 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  _Sys_WaitForSingleObject__YAXPAPAX_Z(0xffffffff846bb97c);
+  _PROFC_EndEntry__YAXXZ();
+  PIXEndNamedEvent();
+  return;
 }
 
 
-// 82895538  Sys_WaitServerNetworkCompleted  (line unknown)
+// 82895538  ?Sys_WaitServerNetworkCompleted@@YAXXZ  (line unknown)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* void __cdecl Sys_WaitServerNetworkCompleted(void) */
-
-void Sys_WaitServerNetworkCompleted(void)
+void _Sys_WaitServerNetworkCompleted__YAXXZ(void)
 
 {
   undefined8 in_r0;

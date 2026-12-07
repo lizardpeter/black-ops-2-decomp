@@ -503,11 +503,148 @@ void _setup_hinge_rigid_body_constraint_ragdoll__QAAXPAVpulse_sum_constraint_sol
 
 // 8318A008  ?setup_constraint@rigid_body_constraint_ragdoll@@QAAXPAVpulse_sum_constraint_solver@@M@Z  (line unknown)
 
-void _setup_constraint_rigid_body_constraint_ragdoll__QAAXPAVpulse_sum_constraint_solver__M_Z(void)
+void _setup_constraint_rigid_body_constraint_ragdoll__QAAXPAVpulse_sum_constraint_solver__M_Z
+               (undefined8 param_1,undefined4 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined4 uVar1;
+  float fVar2;
+  undefined4 *puVar5;
+  undefined8 uVar3;
+  undefined8 uVar4;
+  int iVar6;
+  double extraout_f1;
+  double dVar7;
+  undefined8 uVar8;
+  undefined8 uVar9;
+  undefined1 auStack_1f0 [16];
+  undefined1 auStack_1e0 [16];
+  undefined1 auStack_1d0 [16];
+  undefined1 auStack_1c0 [16];
+  undefined1 auStack_1b0 [16];
+  undefined1 auStack_1a0 [16];
+  undefined1 auStack_190 [16];
+  undefined1 auStack_180 [16];
+  undefined1 auStack_170 [16];
+  undefined1 auStack_160 [16];
+  undefined1 auStack_150 [16];
+  undefined1 auStack_140 [16];
+  undefined1 auStack_130 [16];
+  float local_120;
+  undefined4 local_11c;
+  undefined1 auStack_110 [16];
+  float local_100;
+  undefined1 auStack_f0 [64];
+  int local_b0;
+  undefined4 *local_ac;
+  float local_a8;
+  undefined1 auStack_a0 [16];
+  undefined1 auStack_90 [16];
+  undefined4 local_80;
+  undefined1 auStack_70 [16];
+  float local_60;
+  undefined1 auStack_50 [80];
+  
+  puVar5 = (undefined4 *)__savegprlr_29();
+  fVar2 = (float)extraout_f1;
+  uVar9 = 0;
+  uVar8 = 0;
+  dVar7 = (double)fVar2;
+  uVar3 = _multiply_rbint__SA_BVphys_vec3__QAVrigid_body__ABV2__Z(auStack_1f0,puVar5[1],puVar5 + 8);
+  uVar1 = puVar5[1];
+  uVar4 = _multiply_rbint__SA_BVphys_vec3__QAVrigid_body__ABV2__Z(auStack_1e0,*puVar5,puVar5 + 4);
+  _create_point_pulse_sum_constraint_solver__QAAXQAVrigid_body__ABVphys_vec3__01QAVpulse_sum_cache__M_NMM_Z
+            (dVar7,uVar8,uVar9,param_2,*puVar5,uVar4,uVar1,uVar3,puVar5 + 0xd);
+  _multiply_rbint__SA_BVphys_vec3__QAVrigid_body__ABV2__Z(auStack_140,*puVar5,puVar5 + 0x18);
+  _multiply_rbint__SA_BVphys_vec3__QAVrigid_body__ABV2__Z(auStack_130,puVar5[1],puVar5 + 0x1c);
+  iVar6 = _get_flag_rigid_body_constraint_ragdoll__QBA_BII_Z(puVar5,0x40);
+  if (iVar6 != 0) {
+    uVar3 = _get_a_vel_rigid_body__QBAABVphys_vec3__XZ(*puVar5);
+    uVar4 = _get_a_vel_rigid_body__QBAABVphys_vec3__XZ(puVar5[1]);
+    __G_YA_AVphys_vec3__ABV0_0_Z(auStack_110,uVar4,uVar3);
+    dVar7 = (double)_Abs__YAMABVphys_vec3___Z(auStack_110);
+    local_120 = (float)dVar7;
+    if (local_120 <= 0.0001) {
+      __4phys_vec3__QAAAAV0_ABV0__Z(auStack_110,auStack_130);
+    }
+    else {
+      ___0phys_vec3__QAAAAV0_M_Z((double)local_120,auStack_110);
+    }
+    local_11c = _create_pulse_sum_angular_pulse_sum_constraint_solver__QAAPAVpulse_sum_angular__QAVrigid_body__ABVphys_vec3__011QAVpulse_sum_cache___Z
+                          (param_2,*puVar5,0xffffffff8565a270,puVar5[1],0xffffffff8565a270,
+                           auStack_110,puVar5 + 0x10);
+    iVar6 = _get_flag_rigid_body_constraint_ragdoll__QBA_BII_Z(puVar5,0x200);
+    if (iVar6 == 0) {
+      _setup_vel_simple_pulse_sum_angular__QAAXXZ(local_11c);
+      _set_pulse_sum_limits_cone_pulse_sum_angular__QAAXM_Z
+                ((double)(fVar2 * (float)puVar5[0x45]),local_11c);
+    }
+    else {
+      _pulse_sum_calc_damp_params__YAXMMPAM_Z((double)(float)puVar5[0x45],(double)fVar2);
+      _setup_vel_custom_right_side_pulse_sum_angular__QAAXMM_Z(0,(double)local_100,local_11c);
+      _set_pulse_sum_limits_unbounded_pulse_sum_angular__QAAXXZ(local_11c);
+    }
+  }
+  iVar6 = _get_flag_rigid_body_constraint_ragdoll__QBA_BII_Z(puVar5,4);
+  if (iVar6 != 0) {
+    dVar7 = (double)fVar2;
+    uVar3 = _multiply_rbint__SA_BVphys_vec3__QAVrigid_body__ABV2__Z
+                      (auStack_1d0,*puVar5,puVar5 + 0x24);
+    uVar4 = _multiply_rbint__SA_BVphys_vec3__QAVrigid_body__ABV2__Z
+                      (auStack_1c0,*puVar5,puVar5 + 0x20);
+    _create_hinge_pulse_sum_constraint_solver__QAAXQAVrigid_body__ABVphys_vec3__0111QAVpulse_sum_cache__M_Z
+              (dVar7,param_2,*puVar5,auStack_140,puVar5[1],auStack_130,uVar4,uVar3,puVar5 + 0x11);
+    dVar7 = (double)fVar2;
+    uVar3 = _multiply_rbint__SA_BVphys_vec3__QAVrigid_body__ABV2__Z
+                      (auStack_1b0,*puVar5,puVar5 + 0x28);
+    _setup_hinge_rigid_body_constraint_ragdoll__QAAXPAVpulse_sum_constraint_solver__ABVphys_vec3__1M_Z
+              (dVar7,puVar5,param_2,uVar3,auStack_130);
+  }
+  iVar6 = _get_flag_rigid_body_constraint_ragdoll__QBA_BII_Z(puVar5,8);
+  if (iVar6 != 0) {
+    iVar6 = _get_flag_rigid_body_constraint_ragdoll__QBA_BII_Z(puVar5,0x100);
+    if (iVar6 == 0) {
+      for (local_b0 = 0; local_b0 < (int)puVar5[0x44]; local_b0 = local_b0 + 1) {
+        local_ac = puVar5 + local_b0 * 8 + 0x34;
+        _multiply_rbint__SA_BVphys_vec3__QAVrigid_body__ABV2__Z(auStack_a0,*puVar5,local_ac);
+        dVar7 = (double)_phys_dot__YA_BMABVphys_vec3__0_Z(auStack_130,auStack_a0);
+        local_a8 = (float)dVar7;
+        if (local_a8 <= (float)local_ac[6]) {
+          uVar3 = __D_YA_AVphys_vec3__MABV0__Z((double)local_a8,auStack_1a0);
+          __G_YA_AVphys_vec3__ABV0_0_Z(auStack_70,auStack_130,uVar3);
+          dVar7 = (double)_Abs__YAMABVphys_vec3___Z(auStack_70);
+          local_60 = (float)dVar7;
+          if (0.0001 <= local_60) {
+            uVar3 = __D_YA_AVphys_vec3__MABV0__Z
+                              ((double)(float)local_ac[4],auStack_190,0xffffffff82000000,auStack_a0)
+            ;
+            uVar4 = __D_YA_AVphys_vec3__MABV0__Z
+                              ((double)((float)local_ac[5] / local_60),auStack_180);
+            __H_YA_AVphys_vec3__ABV0_0_Z(auStack_50,uVar4,uVar3);
+            _phys_cross__YA_AVphys_vec3__ABV1_0_Z(auStack_170,auStack_50,auStack_a0);
+            __D_YA_AVphys_vec3__MABV0__Z((double)(1.0 / (float)local_ac[5]),auStack_90);
+            _PHYS_ASSERT_UNIT__YAXABVphys_vec3___Z(auStack_90);
+            local_80 = _create_pulse_sum_angular_pulse_sum_constraint_solver__QAAPAVpulse_sum_angular__QAVrigid_body__ABVphys_vec3__011QAVpulse_sum_cache___Z
+                                 (param_2,*puVar5,auStack_50,puVar5[1],auStack_130,auStack_90,
+                                  puVar5 + local_b0 + 0x15);
+            _set_pulse_sum_limits_negative_pulse_sum_angular__QAAXXZ(local_80);
+            uVar3 = _get_std_max_penalty_restitution_vel_pulse_sum_angular__SA_BMXZ();
+            _setup_vel_uni_standard_pulse_sum_angular__QAAXMM_Z((double)fVar2,uVar3,local_80);
+          }
+        }
+      }
+    }
+    __0phys_mat44__QAA_XZ(auStack_f0);
+    _make_rotate__YAXPAVphys_mat44__ABVphys_vec3__1_Z(auStack_f0,auStack_140,auStack_130);
+    dVar7 = (double)fVar2;
+    uVar3 = _multiply_rbint__SA_BVphys_vec3__QAVrigid_body__ABV2__Z
+                      (auStack_160,*puVar5,puVar5 + 0x28);
+    uVar3 = _phys_multiply__YA_BVphys_vec3__ABVphys_mat44__ABV1__Z(auStack_150,auStack_f0,uVar3);
+    _setup_hinge_rigid_body_constraint_ragdoll__QAAXPAVpulse_sum_constraint_solver__ABVphys_vec3__1M_Z
+              (dVar7,puVar5,param_2,uVar3,auStack_130);
+  }
+  __restgprlr_29();
+  return;
 }
 
 
@@ -544,18 +681,16 @@ void _set_flag_rigid_body_constraint_ragdoll__QAAXI_N_Z(int param_1,uint param_2
 }
 
 
-// 8318A5C0  setup_vel_custom_right_side  (line unknown)
+// 8318A5C0  ?setup_vel_custom_right_side@pulse_sum_angular@@QAAXMM@Z  (line unknown)
 
-/* public: void __cdecl pulse_sum_angular::setup_vel_custom_right_side(float,float) */
-
-void __thiscall
-pulse_sum_angular::setup_vel_custom_right_side(pulse_sum_angular *this,float param_1,float param_2)
+void _setup_vel_custom_right_side_pulse_sum_angular__QAAXMM_Z
+               (double param_1,double param_2,int param_3)
 
 {
-  *(float *)(this + 0x6c) = param_1;
-  *(undefined4 *)(this + 0x70) = 0;
-  *(float *)(this + 0x74) = param_2;
-  *(float *)(this + 0x78) = *(float *)(this + 0x78) + param_2;
+  *(float *)(param_3 + 0x6c) = (float)param_1;
+  *(undefined4 *)(param_3 + 0x70) = 0;
+  *(float *)(param_3 + 0x74) = (float)param_2;
+  *(float *)(param_3 + 0x78) = *(float *)(param_3 + 0x78) + (float)param_2;
   return;
 }
 

@@ -15,6 +15,29 @@
 ; 82C37FD8  ?getElapsedTime@bdPlatformTiming@@SAM_K0@Z  (line unknown)
   82C37FD8  7D8802A6             mfspr r12,LR
   82C37FDC  480C8A5D             bl 0x82d00a38
+  82C37FE0  9421FF80             stwu r1,-0x80(r1)
+  82C37FE4  3FE084F1             lis r31,-0x7b0f
+  82C37FE8  3D6084F1             lis r11,-0x7b0f
+  82C37FEC  7C7D1B78             or r29,r3,r3
+  82C37FF0  3BCB6590             addi r30,r11,0x6590
+  82C37FF4  7C9C2378             or r28,r4,r4
+  82C37FF8  897F6598             lbz r11,0x6598(r31)
+  82C37FFC  280B0000             cmplwi r11,0x0
+  82C38000  40820014             bne 0x82c38014
+  82C38004  7FC3F378             or r3,r30,r30
+  82C38008  4BF372C1             bl 0x82b6f2c8
+  82C3800C  39600001             li r11,0x1
+  82C38010  997F6598             stb r11,0x6598(r31)
+LAB_82c38014:
+  82C38014  7C7DE050             subf r3,r29,r28
+  82C38018  480CA369             bl 0x82d02380
+  82C3801C  C81E0000             lfd f0,0x0(r30)
+  82C38020  FC00069C             fcfid f0,f0
+  82C38024  FDA00818             frsp f13,f1
+  82C38028  FC000018             frsp f0,f0
+  82C3802C  EC2D0024             fdivs f1,f13,f0
+  82C38030  38210080             addi r1,r1,0x80
+  82C38034  480C8A54             b 0x82d00a88
 
 ; 82C38038  sleep  (line unknown)
   82C38038  4BF2E010             b 0x82b66048

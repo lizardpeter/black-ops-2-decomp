@@ -398,7 +398,7 @@ LAB_82646f14:
   82646F1C  7D8803A6             mtspr LR,r12
   82646F20  4E800020             blr
 
-; 82646F28  Init  (line unknown)
+; 82646F28  ?Init@SentientHandle@@SAXXZ  (line unknown)
   82646F28  7D8802A6             mfspr r12,LR
   82646F2C  9181FFF8             stw r12,-0x8(r1)
   82646F30  9421FFA0             stwu r1,-0x60(r1)

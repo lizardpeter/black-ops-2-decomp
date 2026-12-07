@@ -52,11 +52,25 @@ LAB_8305ec00:
   8305EC24  806ADD50             lwz r3,-0x22b0(r10)
   8305EC28  480098E8             b 0x83068510
 
+; 8305EC30  RtlpPageHeapDestroyHeap  (line unknown)
+  8305EC30  48009610             b 0x83068240
+
 ; 8305EC38  RtlpPageHeapAllocateHeap  (line unknown)
   8305EC38  48009350             b 0x83067f88
 
 ; 8305EC40  RtlpPageHeapReAllocateHeap  (line unknown)
   8305EC40  48009988             b 0x830685c8
+
+; 8305EC48  RtlpPageHeapFreeHeap  (line unknown)
+  8305EC48  7D8802A6             mfspr r12,LR
+  8305EC4C  9181FFF8             stw r12,-0x8(r1)
+  8305EC50  9421FFA0             stwu r1,-0x60(r1)
+  8305EC54  4800964D             bl 0x830682a0
+  8305EC58  5463063E             rlwinm r3,r3,0x0,0x18,0x1f
+  8305EC5C  38210060             addi r1,r1,0x60
+  8305EC60  8181FFF8             lwz r12,-0x8(r1)
+  8305EC64  7D8803A6             mtspr LR,r12
+  8305EC68  4E800020             blr
 
 ; 8305EC70  RtlpPageHeapSizeHeap  (line unknown)
   8305EC70  48009330             b 0x83067fa0
@@ -79,3 +93,14 @@ LAB_8305ec00:
   8305ECB0  EBC1FFE8             ld r30,-0x18(r1)
   8305ECB4  EBE1FFF0             ld r31,-0x10(r1)
   8305ECB8  4E800020             blr
+
+; 8305ECC0  RtlpPageHeapValidateHeap  (line unknown)
+  8305ECC0  7D8802A6             mfspr r12,LR
+  8305ECC4  9181FFF8             stw r12,-0x8(r1)
+  8305ECC8  9421FFA0             stwu r1,-0x60(r1)
+  8305ECCC  4800960D             bl 0x830682d8
+  8305ECD0  5463063E             rlwinm r3,r3,0x0,0x18,0x1f
+  8305ECD4  38210060             addi r1,r1,0x60
+  8305ECD8  8181FFF8             lwz r12,-0x8(r1)
+  8305ECDC  7D8803A6             mtspr LR,r12
+  8305ECE0  4E800020             blr

@@ -53,15 +53,123 @@ int _Ragdoll_BodyPrevBoneOrientations__YAPAUBoneOrientation__PAURagdollBody___Z(
 }
 
 
-// 8277B5D0  Ragdoll_DoControllers  (line unknown)
+// 8277B5D0  ?Ragdoll_DoControllers@@YAXPBUcpose_t@@PBUDObj@@QAH@Z  (line unknown)
 
-/* void __cdecl Ragdoll_DoControllers(struct cpose_t const *,struct DObj const *,int * const) */
-
-void Ragdoll_DoControllers(cpose_t *param_1,DObj *param_2,int *param_3)
+void _Ragdoll_DoControllers__YAXPBUcpose_t__PBUDObj__QAH_Z
+               (undefined8 param_1,ulonglong param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_23(param_1,param_2,param_3);
+  byte bVar1;
+  float fVar2;
+  float fVar3;
+  float fVar4;
+  float fVar5;
+  int iVar6;
+  int iVar7;
+  float *pfVar8;
+  int iVar9;
+  undefined8 in_r0;
+  int iVar10;
+  char cVar12;
+  undefined4 *puVar11;
+  int iVar13;
+  byte *pbVar14;
+  undefined4 *puVar15;
+  float *pfVar16;
+  double dVar17;
+  double dVar18;
+  double dVar19;
+  double dVar20;
+  
+  iVar10 = __savegprlr_23();
+  if (iVar10 == 0) {
+    cVar12 = Assert_MyHandler(0xffffffff820f9fc8,0x3b,0,0xffffffff8200e034,0xffffffff8225c6da);
+    if (cVar12 == '\0') {
+      trapWord(0x1f,in_r0,0x16);
+    }
+  }
+  if (((param_2 & 0xffffffff) == 0) &&
+     (cVar12 = Assert_MyHandler(0xffffffff820f9fc8,0x3c,0,0xffffffff8200aa28,0xffffffff8225c6da),
+     cVar12 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if ((*(char *)(iVar10 + 5) != '\0') &&
+     ((*(int *)(iVar10 + 8) != 0 || (*(int *)(iVar10 + 0x14) != 0)))) {
+    iVar6 = *(int *)(iVar10 + 8);
+    if (*(int *)(iVar10 + 0x14) != 0) {
+      iVar6 = *(int *)(iVar10 + 0x14);
+    }
+    cVar12 = _Ragdoll_BodyPoseValid__YA_NPAURagdollBody___Z(iVar6);
+    if ((cVar12 != '\0') &&
+       (iVar10 = _DObjGetRotTransArray__YAPAUDObjAnimMat__PBUDObj___Z(param_2), iVar10 != 0)) {
+      puVar11 = (undefined4 *)
+                _Ragdoll_BodyBoneOrientations__YAPAUBoneOrientation__PAURagdollBody___Z(iVar6);
+      iVar13 = 0;
+      if (0 < *(int *)(iVar6 + 0x38)) {
+        pbVar14 = (byte *)(iVar6 + 0x40);
+        puVar15 = puVar11 + 6;
+        do {
+          bVar1 = *pbVar14;
+          cVar12 = _DObjSetSkelRotTransIndex__YA_NPBUDObj__QBHH_Z(param_2,param_3,(uint)bVar1);
+          if (cVar12 != '\0') {
+            iVar9 = (uint)bVar1 * 0x20;
+            iVar7 = iVar9 + iVar10;
+            *(undefined4 *)(iVar7 + 0x10) = *puVar11;
+            *(undefined4 *)(iVar7 + 0x14) = puVar15[-5];
+            *(undefined4 *)(iVar7 + 0x18) = puVar15[-4];
+            *(undefined4 *)(iVar9 + iVar10) = puVar15[-2];
+            *(undefined4 *)(iVar7 + 4) = puVar15[-1];
+            *(undefined4 *)(iVar7 + 8) = *puVar15;
+            *(undefined4 *)(iVar7 + 0xc) = puVar15[1];
+            _NormalizeQuatTrans__YAXPAUDObjAnimMat___Z();
+          }
+          iVar13 = iVar13 + 1;
+          pbVar14 = pbVar14 + 0x1c;
+          puVar11 = puVar11 + 8;
+          puVar15 = puVar15 + 8;
+        } while (iVar13 < *(int *)(iVar6 + 0x38));
+      }
+      iVar13 = 0;
+      if (0 < *(int *)(iVar6 + 0x1c4)) {
+        pbVar14 = (byte *)(iVar6 + 0x1cc);
+        pfVar16 = (float *)(puVar11 + 6);
+        dVar18 = 1.0;
+        dVar20 = 2.0;
+        dVar19 = 0.0010000000474974513;
+        do {
+          bVar1 = *pbVar14;
+          cVar12 = _DObjSetSkelRotTransIndex__YA_NPBUDObj__QBHH_Z(param_2,param_3,bVar1);
+          if (cVar12 != '\0') {
+            pfVar8 = (float *)((uint)bVar1 * 0x20 + iVar10);
+            pfVar8[4] = pfVar16[-6];
+            pfVar8[5] = pfVar16[-5];
+            pfVar8[6] = pfVar16[-4];
+            fVar2 = pfVar16[-2];
+            *pfVar8 = fVar2;
+            fVar3 = pfVar16[-1];
+            pfVar8[1] = fVar3;
+            fVar4 = *pfVar16;
+            pfVar8[2] = fVar4;
+            fVar5 = pfVar16[1];
+            dVar17 = (double)(fVar5 * fVar5 + fVar4 * fVar4 + fVar2 * fVar2 + fVar3 * fVar3);
+            pfVar8[3] = fVar5;
+            if (dVar17 <= dVar19) {
+              pfVar8[3] = (float)dVar18;
+              pfVar8[7] = (float)dVar20;
+            }
+            else {
+              pfVar8[7] = (float)(dVar20 / dVar17);
+            }
+          }
+          iVar13 = iVar13 + 1;
+          pbVar14 = pbVar14 + 8;
+          pfVar16 = pfVar16 + 8;
+        } while (iVar13 < *(int *)(iVar6 + 0x1c4));
+      }
+    }
+  }
+  __restgprlr_23();
+  return;
 }
 
 

@@ -2,11 +2,33 @@
 
 // 82F97958  ?RANDOM_FOREST_Create@Gesture@@YAHUtagRandomForestSetting@1@PAUtagRandomForest@1@@Z  (line unknown)
 
-void _RANDOM_FOREST_Create_Gesture__YAHUtagRandomForestSetting_1_PAUtagRandomForest_1__Z(void)
+void _RANDOM_FOREST_Create_Gesture__YAHUtagRandomForestSetting_1_PAUtagRandomForest_1__Z
+               (undefined8 param_1,undefined8 param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined8 uVar1;
+  int *_Dst;
+  float fVar2;
+  int iStack00000010;
+  uint uStack00000014;
+  
+  fVar2 = (float)((ulonglong)param_2 >> 0x20);
+  uVar1 = __savegprlr_29();
+  if (((((param_3 & 0xffffffff) == 0) || (1.0 < fVar2)) || (fVar2 <= 0.0)) ||
+     ((iStack00000010 = (int)((ulonglong)uVar1 >> 0x20), iStack00000010 == 0 ||
+      (uStack00000014 = (uint)uVar1, 100 < uStack00000014)))) {
+    uVar1 = 2;
+  }
+  else {
+    _Dst = (int *)param_3;
+    memset(_Dst,0,0x18);
+    *_Dst = iStack00000010;
+    uVar1 = 0;
+    _Dst[1] = uStack00000014;
+    _Dst[2] = (int)fVar2;
+  }
+  __restgprlr_29(uVar1);
+  return;
 }
 
 
@@ -34,32 +56,162 @@ undefined8 _RANDOM_FOREST_ReleaseNode_Gesture__YAHPAPAXPAX_Z(int *param_1)
 // 82F97A40  ?RANDOM_FOREST_LoadRandomForestNode@Gesture@@YAHPAVStreamReader@1@PAPAUtagRandomForestNode@1@@Z  (line unknown)
 
 void _RANDOM_FOREST_LoadRandomForestNode_Gesture__YAHPAVStreamReader_1_PAPAUtagRandomForestNode_1__Z
-               (void)
+               (undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined4 *puVar2;
+  uint *puVar3;
+  undefined8 uVar1;
+  
+  puVar2 = (undefined4 *)__savegprlr_29();
+  if ((puVar2 == (undefined4 *)0x0) || ((param_2 & 0xffffffff) == 0)) {
+    uVar1 = 2;
+  }
+  else {
+    puVar3 = (uint *)XMemAlloc(0x10,0x209c0000);
+    if (puVar3 == (uint *)0x0) {
+      uVar1 = 3;
+    }
+    else {
+      *puVar3 = 0;
+      puVar3[1] = 0;
+      puVar3[2] = 0;
+      puVar3[3] = 0;
+      (**(code **)*puVar2)(puVar2,puVar3,0x10,1);
+      uVar1 = 0;
+      *puVar3 = (uint)(byte)*puVar3 << 0x18 | (uint)*(byte *)((int)puVar3 + 2) << 0x10 |
+                (uint)*(byte *)((int)puVar3 + 1) << 8 | (uint)*(byte *)puVar3;
+      puVar3[1] = (uint)*(byte *)((int)puVar3 + 7) << 0x18 |
+                  (uint)*(byte *)((int)puVar3 + 6) << 0x10 | (uint)*(byte *)((int)puVar3 + 5) << 8 |
+                  (uint)*(byte *)(puVar3 + 1);
+      puVar3[2] = (uint)*(byte *)((int)puVar3 + 0xb) << 0x18 |
+                  (uint)*(byte *)((int)puVar3 + 10) << 0x10 | (uint)*(byte *)((int)puVar3 + 9) << 8
+                  | (uint)*(byte *)(puVar3 + 2);
+      puVar3[3] = (uint)*(byte *)((int)puVar3 + 0xf) << 0x18 |
+                  (uint)*(byte *)((int)puVar3 + 0xe) << 0x10 |
+                  (uint)*(byte *)((int)puVar3 + 0xd) << 8 | (uint)*(byte *)(puVar3 + 3);
+      *(undefined4 *)param_2 = puVar3;
+    }
+  }
+  __restgprlr_29(uVar1);
+  return;
 }
 
 
 // 82F97AF8  ?RANDOM_FOREST_LoadDecisionTree@Gesture@@YAHPAVStreamReader@1@PAUtagBinaryTreeNode@1@W4tagBinaryTreeNodeType@1@PAUtagBinaryTree@1@@Z  (line unknown)
 
 void _RANDOM_FOREST_LoadDecisionTree_Gesture__YAHPAVStreamReader_1_PAUtagBinaryTreeNode_1_W4tagBinaryTreeNodeType_1_PAUtagBinaryTree_1__Z
-               (void)
+               (undefined8 param_1,ulonglong param_2,undefined8 param_3,ulonglong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_24();
+  undefined4 *puVar2;
+  undefined8 uVar1;
+  undefined4 uVar3;
+  undefined4 local_70 [4];
+  uint local_60;
+  uint local_5c;
+  uint local_58;
+  uint local_54;
+  uint local_50;
+  
+  puVar2 = (undefined4 *)__savegprlr_24();
+  uVar3 = 0;
+  local_70[0] = 0;
+  if ((puVar2 == (undefined4 *)0x0) || ((param_4 & 0xffffffff) == 0)) {
+    uVar1 = 2;
+  }
+  else {
+    (**(code **)*puVar2)(puVar2,&local_60,0x14,1);
+    local_60 = local_60 << 0x18 |
+               (local_60 & 0xff00) << 8 | local_60 >> 8 & 0xff00 | local_60 >> 0x18;
+    local_5c = local_5c << 0x18 |
+               (local_5c & 0xff00) << 8 | local_5c >> 8 & 0xff00 | local_5c >> 0x18;
+    local_58 = local_58 << 0x18 |
+               (local_58 & 0xff00) << 8 | local_58 >> 8 & 0xff00 | local_58 >> 0x18;
+    local_54 = local_54 << 0x18 |
+               (local_54 & 0xff00) << 8 | local_54 >> 8 & 0xff00 | local_54 >> 0x18;
+    local_50 = local_50 << 0x18 |
+               (local_50 & 0xff00) << 8 | local_50 >> 8 & 0xff00 | local_50 >> 0x18;
+    _RANDOM_FOREST_LoadRandomForestNode_Gesture__YAHPAVStreamReader_1_PAPAUtagRandomForestNode_1__Z
+              (puVar2,local_70);
+    if ((param_2 & 0xffffffff) == 0) {
+      _BINARY_TREE_Create_Gesture__YAHPAUtagBinaryTree_1_PAX_Z(param_4,local_70[0]);
+      uVar3 = *(undefined4 *)((int)param_4 + 4);
+    }
+    else {
+      _BINARY_TREE_Add_Gesture__YAHPAUtagBinaryTree_1_PAUtagBinaryTreeNode_1_W4tagBinaryTreeNodeType_1_PAX_Z
+                (param_4,param_2,param_3,local_70[0]);
+      if ((int)param_3 == 0) {
+        uVar3 = *(undefined4 *)((int)param_2 + 0xc);
+      }
+      else if ((int)param_3 == 1) {
+        uVar3 = *(undefined4 *)((int)param_2 + 0x10);
+      }
+    }
+    if (local_54 != 0) {
+      _RANDOM_FOREST_LoadDecisionTree_Gesture__YAHPAVStreamReader_1_PAUtagBinaryTreeNode_1_W4tagBinaryTreeNodeType_1_PAUtagBinaryTree_1__Z
+                (puVar2,uVar3,0,param_4);
+    }
+    if (local_50 != 0) {
+      _RANDOM_FOREST_LoadDecisionTree_Gesture__YAHPAVStreamReader_1_PAUtagBinaryTreeNode_1_W4tagBinaryTreeNodeType_1_PAUtagBinaryTree_1__Z
+                (puVar2,uVar3,1,param_4);
+    }
+    uVar1 = 0;
+  }
+  __restgprlr_24(uVar1);
+  return;
 }
 
 
 // 82F97C68  ?RANDOM_FOREST_Load@Gesture@@YAHPAVStreamReader@1@PAUtagRandomForest@1@@Z  (line unknown)
 
-void _RANDOM_FOREST_Load_Gesture__YAHPAVStreamReader_1_PAUtagRandomForest_1__Z(void)
+void _RANDOM_FOREST_Load_Gesture__YAHPAVStreamReader_1_PAUtagRandomForest_1__Z
+               (undefined8 param_1,longlong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  undefined4 *puVar2;
+  undefined8 uVar1;
+  uint *_Dst;
+  undefined4 *puVar3;
+  uint uVar4;
+  uint uVar5;
+  
+  puVar2 = (undefined4 *)__savegprlr_27();
+  if (puVar2 == (undefined4 *)0x0) {
+    uVar1 = 1;
+  }
+  else {
+    _Dst = (uint *)param_2;
+    memset(_Dst,0,0x18);
+    (**(code **)*puVar2)(puVar2,param_2,0xc,1);
+    uVar4 = (uint)(byte)*_Dst << 0x18 | (uint)*(byte *)((int)_Dst + 2) << 0x10 |
+            (uint)*(byte *)((int)_Dst + 1) << 8 | (uint)*(byte *)_Dst;
+    uVar5 = 0;
+    *_Dst = uVar4;
+    _Dst[1] = (uint)*(byte *)((int)_Dst + 7) << 0x18 | (uint)*(byte *)((int)_Dst + 6) << 0x10 |
+              (uint)*(byte *)((int)_Dst + 5) << 8 | (uint)*(byte *)(_Dst + 1);
+    _Dst[2] = (uint)*(byte *)((int)_Dst + 0xb) << 0x18 | (uint)*(byte *)((int)_Dst + 10) << 0x10 |
+              (uint)*(byte *)((int)_Dst + 9) << 8 | (uint)*(byte *)(_Dst + 2);
+    if (uVar4 != 0) {
+      do {
+        puVar3 = (undefined4 *)XMemAlloc(8,0x209c0000);
+        if (puVar3 == (undefined4 *)0x0) {
+          uVar1 = 3;
+          goto LAB_82f97d3c;
+        }
+        *puVar3 = 0;
+        puVar3[1] = 0;
+        _RANDOM_FOREST_LoadDecisionTree_Gesture__YAHPAVStreamReader_1_PAUtagBinaryTreeNode_1_W4tagBinaryTreeNodeType_1_PAUtagBinaryTree_1__Z
+                  (puVar2,0,2,puVar3);
+        _DLL_Append_Gesture__YAHPAUtagDll_1_PAX_Z(param_2 + 0xc,puVar3);
+        uVar5 = uVar5 + 1;
+      } while (uVar5 < *_Dst);
+    }
+    uVar1 = 0;
+  }
+LAB_82f97d3c:
+  __restgprlr_27(uVar1);
+  return;
 }
 
 
@@ -99,19 +251,77 @@ _RANDOM_FOREST_TestViaDecisionTreeR_Gesture__YAHPAUtagBinaryTree_1_PAUtagClassif
 void _RANDOM_FOREST_Destroy_Gesture__YAHPAUtagRandomForest_1__Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  int *piVar1;
+  int iVar2;
+  void *_Dst;
+  undefined8 uVar3;
+  
+  _Dst = (void *)__savegprlr_29();
+  if (_Dst == (void *)0x0) {
+    uVar3 = 2;
+  }
+  else {
+    for (piVar1 = *(int **)((int)_Dst + 0x10); piVar1 != (int *)0x0; piVar1 = (int *)piVar1[2]) {
+      iVar2 = *piVar1;
+      _BINARY_TREE_Walk_Gesture__YAHPAUtagBinaryTree_1_W4tagBinaryTreeTraversalOrder_1_P6AHPAPAXPAX_Z3_Z
+                (iVar2,0,0xffffffff82f979e8,0);
+      _BINARY_TREE_Destroy_Gesture__YAHPAUtagBinaryTree_1__Z(iVar2);
+      if (iVar2 != 0) {
+        XMemFree(iVar2,0x209c0000);
+      }
+    }
+    _DLL_Destroy_Gesture__YAHPAUtagDll_1__Z((int)_Dst + 0xc);
+    memset(_Dst,0,0x18);
+    uVar3 = 0;
+  }
+  __restgprlr_29(uVar3);
+  return;
 }
 
 
 // 82F97E70  ?RANDOM_FOREST_TestViaCommitteeR@Gesture@@YAHUtagRandomForest@1@PAUtagClassificationFeatureVector@1@PAM2@Z  (line unknown)
 
 void _RANDOM_FOREST_TestViaCommitteeR_Gesture__YAHUtagRandomForest_1_PAUtagClassificationFeatureVector_1_PAM2_Z
-               (void)
+               (undefined8 param_1,ulonglong param_2,undefined8 param_3,undefined8 param_4,
+               float *param_5,longlong param_6)
 
 {
-                    /* WARNING: Subroutine does not return */
+  undefined8 uVar1;
+  undefined4 uVar2;
+  int iVar3;
+  undefined4 *puVar4;
+  double dVar5;
+  int iStack0000001c;
+  undefined8 local_30;
+  
+  iVar3 = (int)param_4;
+  uVar2 = (undefined4)((ulonglong)param_4 >> 0x20);
+  puVar4 = (undefined4 *)((ulonglong)param_3 >> 0x20);
   __savegprlr_29();
+  dVar5 = 0.0;
+  local_30 = (ulonglong)local_30._4_4_;
+  if (((iVar3 == 0) || (param_5 == (float *)0x0)) ||
+     (iStack0000001c = (int)param_2, iStack0000001c == 0)) {
+    uVar1 = 2;
+  }
+  else {
+    if (puVar4 != (undefined4 *)0x0) {
+      param_6 = param_6 + -4;
+      do {
+        _RANDOM_FOREST_TestViaDecisionTreeR_Gesture__YAHPAUtagBinaryTree_1_PAUtagClassificationFeatureVector_1_PAM_Z
+                  (*puVar4,CONCAT44(uVar2,iVar3),&local_30);
+        puVar4 = (undefined4 *)puVar4[2];
+        param_6 = param_6 + 4;
+        *(float *)param_6 = local_30._0_4_;
+        dVar5 = (double)(float)(dVar5 + (double)local_30._0_4_);
+      } while (puVar4 != (undefined4 *)0x0);
+    }
+    local_30 = param_2 & 0xffffffff;
+    uVar1 = 0;
+    *param_5 = (float)(dVar5 / (double)local_30);
+  }
+  __restgprlr_29(uVar1);
+  return;
 }
 
 

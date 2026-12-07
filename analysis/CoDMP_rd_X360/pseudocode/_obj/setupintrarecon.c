@@ -2,13 +2,30 @@
 
 // 82D772A0  vp8_setup_intra_recon  (line unknown)
 
-void vp8_setup_intra_recon(int *param_1)
+ulonglong vp8_setup_intra_recon(int *param_1)
 
 {
+  void *pvVar2;
+  ulonglong uVar1;
   int *piStack00000014;
+  int local_10;
   
   piStack00000014 = param_1;
-                    /* WARNING: Subroutine does not return */
   memset((void *)((param_1[6] + -1) - param_1[2]),0x7f,*param_1 + 5);
+  for (local_10 = 0; local_10 < piStack00000014[1]; local_10 = local_10 + 1) {
+    *(undefined1 *)(piStack00000014[6] + piStack00000014[2] * local_10 + -1) = 0x81;
+  }
+  memset((void *)((piStack00000014[7] + -1) - piStack00000014[5]),0x7f,piStack00000014[3] + 5);
+  for (local_10 = 0; local_10 < piStack00000014[4]; local_10 = local_10 + 1) {
+    *(undefined1 *)(piStack00000014[7] + piStack00000014[5] * local_10 + -1) = 0x81;
+  }
+  pvVar2 = memset((void *)((piStack00000014[8] + -1) - piStack00000014[5]),0x7f,
+                  piStack00000014[3] + 5);
+  uVar1 = (ulonglong)(int)pvVar2;
+  for (local_10 = 0; local_10 < piStack00000014[4]; local_10 = local_10 + 1) {
+    uVar1 = (ulonglong)(uint)piStack00000014[5];
+    *(undefined1 *)(piStack00000014[8] + piStack00000014[5] * local_10 + -1) = 0x81;
+  }
+  return uVar1;
 }
 

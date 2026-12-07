@@ -47,8 +47,89 @@ LAB_82bc1f1c:
 ; 82BC1F38  ?prvDecodeRunLevel@xWMA@@YAHPAUCAudioObjectDecoder@1@PAUPerChannelInfo@1@JJ@Z  (line unknown)
   82BC1F38  7D8802A6             mfspr r12,LR
   82BC1F3C  4813EAF5             bl 0x82d00a30
+  82BC1F40  9421FF70             stwu r1,-0x90(r1)
+  82BC1F44  3B400000             li r26,0x0
+  82BC1F48  83E30000             lwz r31,0x0(r3)
+  82BC1F4C  3946FFFF             subi r10,r6,0x1
+  82BC1F50  83840000             lwz r28,0x0(r4)
+  82BC1F54  7C7D1B78             or r29,r3,r3
+  82BC1F58  7C9B2378             or r27,r4,r4
+  82BC1F5C  7CDE3378             or r30,r6,r6
+  82BC1F60  7F43D378             or r3,r26,r26
+  82BC1F64  7F4BD378             or r11,r26,r26
+  82BC1F68  2B0A0001             cmplwi cr6,r10,0x1
+  82BC1F6C  40990014             ble cr6,0x82bc1f80
+LAB_82bc1f70:
+  82BC1F70  396B0001             addi r11,r11,0x1
+  82BC1F74  7D495C30             srw r9,r10,r11
+  82BC1F78  2B090001             cmplwi cr6,r9,0x1
+  82BC1F7C  4199FFF4             bgt cr6,0x82bc1f70
+LAB_82bc1f80:
+  82BC1F80  396B0001             addi r11,r11,0x1
+  82BC1F84  B17D0138             sth r11,0x138(r29)
+  82BC1F88  A13F00CA             lhz r9,0xca(r31)
+  82BC1F8C  7D280734             extsh r8,r9
+  82BC1F90  7F08F000             cmpw cr6,r8,r30
+  82BC1F94  4098008C             bge cr6,0x82bc2020
+LAB_82bc1f98:
+  82BC1F98  7F64DB78             or r4,r27,r27
+  82BC1F9C  7FA3EB78             or r3,r29,r29
+  82BC1FA0  48002CB1             bl 0x82bc4c50
+  82BC1FA4  2F030000             cmpwi cr6,r3,0x0
+  82BC1FA8  419800B8             blt cr6,0x82bc2060
+  82BC1FAC  815F0018             lwz r10,0x18(r31)
+  82BC1FB0  813F0014             lwz r9,0x14(r31)
+  82BC1FB4  817F0010             lwz r11,0x10(r31)
+  82BC1FB8  7D285278             xor r8,r9,r10
+  82BC1FBC  7CEA4050             subf r7,r10,r8
+  82BC1FC0  90FF0014             stw r7,0x14(r31)
+  82BC1FC4  A0DF00CA             lhz r6,0xca(r31)
+  82BC1FC8  7CCA0734             extsh r10,r6
+  82BC1FCC  7CAA5A14             add r5,r10,r11
+  82BC1FD0  7F05F000             cmpw cr6,r5,r30
+  82BC1FD4  40980064             bge cr6,0x82bc2038
+  82BC1FD8  54CA043E             rlwinm r10,r6,0x0,0x10,0x1f
+  82BC1FDC  7D2A5A14             add r9,r10,r11
+  82BC1FE0  7D280734             extsh r8,r9
+  82BC1FE4  5505103A             rlwinm r5,r8,0x2,0x0,0x1d
+  82BC1FE8  B11F00CA             sth r8,0xca(r31)
+  82BC1FEC  80DF0014             lwz r6,0x14(r31)
+  82BC1FF0  7D074378             or r7,r8,r8
+  82BC1FF4  7CC5E12E             stwx r6,r5,r28
+  82BC1FF8  A09F00CA             lhz r4,0xca(r31)
+  82BC1FFC  7C8B0734             extsh r11,r4
+  82BC2000  396B0001             addi r11,r11,0x1
+  82BC2004  7D6A0734             extsh r10,r11
+  82BC2008  B15F00CA             sth r10,0xca(r31)
+  82BC200C  935D0038             stw r26,0x38(r29)
+  82BC2010  A13F00CA             lhz r9,0xca(r31)
+  82BC2014  7D280734             extsh r8,r9
+  82BC2018  7F08F000             cmpw cr6,r8,r30
+  82BC201C  4198FF7C             blt cr6,0x82bc1f98
+LAB_82bc2020:
+  82BC2020  817F0014             lwz r11,0x14(r31)
+  82BC2024  2F0B0000             cmpwi cr6,r11,0x0
+  82BC2028  419A0020             beq cr6,0x82bc2048
+  82BC202C  B3DB01EA             sth r30,0x1ea(r27)
+  82BC2030  38210090             addi r1,r1,0x90
+  82BC2034  4813EA4C             b 0x82d00a80
+LAB_82bc2038:
+  82BC2038  3C608004             lis r3,-0x7ffc
+  82BC203C  60630002             ori r3,r3,0x2
+  82BC2040  38210090             addi r1,r1,0x90
+  82BC2044  4813EA3C             b 0x82d00a80
+LAB_82bc2048:
+  82BC2048  A17F00CA             lhz r11,0xca(r31)
+  82BC204C  815F0010             lwz r10,0x10(r31)
+  82BC2050  7D2A5850             subf r9,r10,r11
+  82BC2054  3D090001             addis r8,r9,0x1
+  82BC2058  3908FFFF             subi r8,r8,0x1
+  82BC205C  B11B01EA             sth r8,0x1ea(r27)
+LAB_82bc2060:
+  82BC2060  38210090             addi r1,r1,0x90
+  82BC2064  4813EA1C             b 0x82d00a80
 
-; 82BC2068  prvSetDecTable  (line unknown)
+; 82BC2068  ?prvSetDecTable@xWMA@@YAXPAUCAudioObjectDecoder@1@PAUPerChannelInfo@1@F@Z  (line unknown)
   82BC2068  81630000             lwz r11,0x0(r3)
   82BC206C  816B0120             lwz r11,0x120(r11)
   82BC2070  2F0B0003             cmpwi cr6,r11,0x3
@@ -147,6 +228,219 @@ LAB_82bc219c:
 ; 82BC21D0  ?prvDecodeSubFrameHeaderNoiseSub@xWMA@@YAHPAUCAudioObjectDecoder@1@@Z  (line unknown)
   82BC21D0  7D8802A6             mfspr r12,LR
   82BC21D4  4813E855             bl 0x82d00a28
+  82BC21D8  9421FF50             stwu r1,-0xb0(r1)
+  82BC21DC  81630028             lwz r11,0x28(r3)
+  82BC21E0  3B000000             li r24,0x0
+  82BC21E4  83630000             lwz r27,0x0(r3)
+  82BC21E8  7C7F1B78             or r31,r3,r3
+  82BC21EC  7F03C378             or r3,r24,r24
+  82BC21F0  2F0B0006             cmpwi cr6,r11,0x6
+  82BC21F4  419A0014             beq cr6,0x82bc2208
+  82BC21F8  2F0B0007             cmpwi cr6,r11,0x7
+  82BC21FC  419A0194             beq cr6,0x82bc2390
+  82BC2200  382100B0             addi r1,r1,0xb0
+  82BC2204  4813E874             b 0x82d00a78
+LAB_82bc2208:
+  82BC2208  A17F0096             lhz r11,0x96(r31)
+  82BC220C  A15B0022             lhz r10,0x22(r27)
+  82BC2210  7D690734             extsh r9,r11
+  82BC2214  7F095000             cmpw cr6,r9,r10
+  82BC2218  40980168             bge cr6,0x82bc2380
+  82BC221C  3B3F00E0             addi r25,r31,0xe0
+LAB_82bc2220:
+  82BC2220  A17F0096             lhz r11,0x96(r31)
+  82BC2224  7F23CB78             or r3,r25,r25
+  82BC2228  813B0130             lwz r9,0x130(r27)
+  82BC222C  7D680734             extsh r8,r11
+  82BC2230  80FB0190             lwz r7,0x190(r27)
+  82BC2234  815B0140             lwz r10,0x140(r27)
+  82BC2238  1D6806F0             mulli r11,r8,0x6f0
+  82BC223C  7C874850             subf r4,r7,r9
+  82BC2240  7F8B5214             add r28,r11,r10
+  82BC2244  480028AD             bl 0x82bc4af0
+  82BC2248  2F030000             cmpwi cr6,r3,0x0
+  82BC224C  41980294             blt cr6,0x82bc24e0
+  82BC2250  817C0028             lwz r11,0x28(r28)
+  82BC2254  2F0B0000             cmpwi cr6,r11,0x0
+  82BC2258  419A00F0             beq cr6,0x82bc2348
+  82BC225C  835C000C             lwz r26,0xc(r28)
+  82BC2260  9B1A0000             stb r24,0x0(r26)
+  82BC2264  817B0194             lwz r11,0x194(r27)
+  82BC2268  815B0108             lwz r10,0x108(r27)
+  82BC226C  7D2A5850             subf r9,r10,r11
+  82BC2270  913C0024             stw r9,0x24(r28)
+LAB_82bc2274:
+  82BC2274  A17F0098             lhz r11,0x98(r31)
+  82BC2278  813B0134             lwz r9,0x134(r27)
+  82BC227C  7D680734             extsh r8,r11
+  82BC2280  817B0194             lwz r11,0x194(r27)
+  82BC2284  550A103A             rlwinm r10,r8,0x2,0x0,0x1d
+  82BC2288  7D7D5B78             or r29,r11,r11
+  82BC228C  7D2A4A14             add r9,r10,r9
+  82BC2290  81490000             lwz r10,0x0(r9)
+  82BC2294  7F0B5000             cmpw cr6,r11,r10
+  82BC2298  41990008             bgt cr6,0x82bc22a0
+  82BC229C  7D5D5378             or r29,r10,r10
+LAB_82bc22a0:
+  82BC22A0  817B010C             lwz r11,0x10c(r27)
+  82BC22A4  7F1D5800             cmpw cr6,r29,r11
+  82BC22A8  4098008C             bge cr6,0x82bc2334
+  82BC22AC  81490004             lwz r10,0x4(r9)
+  82BC22B0  7D7E5B78             or r30,r11,r11
+  82BC22B4  7F0B5000             cmpw cr6,r11,r10
+  82BC22B8  41980008             blt cr6,0x82bc22c0
+  82BC22BC  7D5E5378             or r30,r10,r10
+LAB_82bc22c0:
+  82BC22C0  38A10050             addi r5,r1,0x50
+  82BC22C4  38800001             li r4,0x1
+  82BC22C8  7F23CB78             or r3,r25,r25
+  82BC22CC  4BFF8A25             bl 0x82bbacf0
+  82BC22D0  2F030000             cmpwi cr6,r3,0x0
+  82BC22D4  4198020C             blt cr6,0x82bc24e0
+  82BC22D8  A17F0098             lhz r11,0x98(r31)
+  82BC22DC  81410050             lwz r10,0x50(r1)
+  82BC22E0  7D690734             extsh r9,r11
+  82BC22E4  7D49D1AE             stbx r10,r9,r26
+  82BC22E8  A0FF0098             lhz r7,0x98(r31)
+  82BC22EC  7CE60734             extsh r6,r7
+  82BC22F0  7CA6D0AE             lbzx r5,r6,r26
+  82BC22F4  2B050000             cmplwi cr6,r5,0x0
+  82BC22F8  419A0014             beq cr6,0x82bc230c
+  82BC22FC  897A0000             lbz r11,0x0(r26)
+  82BC2300  396B0001             addi r11,r11,0x1
+  82BC2304  997A0000             stb r11,0x0(r26)
+  82BC2308  48000014             b 0x82bc231c
+LAB_82bc230c:
+  82BC230C  817C0024             lwz r11,0x24(r28)
+  82BC2310  7D7D5850             subf r11,r29,r11
+  82BC2314  7D4BF214             add r10,r11,r30
+  82BC2318  915C0024             stw r10,0x24(r28)
+LAB_82bc231c:
+  82BC231C  A17F0098             lhz r11,0x98(r31)
+  82BC2320  7D6B0734             extsh r11,r11
+  82BC2324  394B0001             addi r10,r11,0x1
+  82BC2328  7D490734             extsh r9,r10
+  82BC232C  B13F0098             sth r9,0x98(r31)
+  82BC2330  4BFFFF44             b 0x82bc2274
+LAB_82bc2334:
+  82BC2334  817B0130             lwz r11,0x130(r27)
+  82BC2338  7F085800             cmpw cr6,r8,r11
+  82BC233C  40980010             bge cr6,0x82bc234c
+  82BC2340  7F08D1AE             stbx r24,r8,r26
+  82BC2344  48000008             b 0x82bc234c
+LAB_82bc2348:
+  82BC2348  931C0024             stw r24,0x24(r28)
+LAB_82bc234c:
+  82BC234C  817B0190             lwz r11,0x190(r27)
+  82BC2350  7D6A0734             extsh r10,r11
+  82BC2354  B15F0098             sth r10,0x98(r31)
+  82BC2358  A13F0096             lhz r9,0x96(r31)
+  82BC235C  7D2B0734             extsh r11,r9
+  82BC2360  390B0001             addi r8,r11,0x1
+  82BC2364  7D070734             extsh r7,r8
+  82BC2368  54E5043E             rlwinm r5,r7,0x0,0x10,0x1f
+  82BC236C  B0FF0096             sth r7,0x96(r31)
+  82BC2370  A0DB0022             lhz r6,0x22(r27)
+  82BC2374  7CA40734             extsh r4,r5
+  82BC2378  7F043000             cmpw cr6,r4,r6
+  82BC237C  4198FEA4             blt cr6,0x82bc2220
+LAB_82bc2380:
+  82BC2380  39600007             li r11,0x7
+  82BC2384  917F0028             stw r11,0x28(r31)
+  82BC2388  B31F0096             sth r24,0x96(r31)
+  82BC238C  B31F0098             sth r24,0x98(r31)
+LAB_82bc2390:
+  82BC2390  A17F0096             lhz r11,0x96(r31)
+  82BC2394  A15B0022             lhz r10,0x22(r27)
+  82BC2398  7D690734             extsh r9,r11
+  82BC239C  7F095000             cmpw cr6,r9,r10
+  82BC23A0  40980140             bge cr6,0x82bc24e0
+  82BC23A4  3D60821F             lis r11,-0x7de1
+  82BC23A8  3B4B3BC8             addi r26,r11,0x3bc8
+LAB_82bc23ac:
+  82BC23AC  A17F0096             lhz r11,0x96(r31)
+  82BC23B0  815B0140             lwz r10,0x140(r27)
+  82BC23B4  7D690734             extsh r9,r11
+  82BC23B8  1D6906F0             mulli r11,r9,0x6f0
+  82BC23BC  7D6B5214             add r11,r11,r10
+  82BC23C0  810B0028             lwz r8,0x28(r11)
+  82BC23C4  2F080000             cmpwi cr6,r8,0x0
+  82BC23C8  419A00EC             beq cr6,0x82bc24b4
+  82BC23CC  83AB000C             lwz r29,0xc(r11)
+  82BC23D0  83CB0014             lwz r30,0x14(r11)
+  82BC23D4  897D0000             lbz r11,0x0(r29)
+  82BC23D8  2B0B0000             cmplwi cr6,r11,0x0
+  82BC23DC  419A00D8             beq cr6,0x82bc24b4
+  82BC23E0  A17F0098             lhz r11,0x98(r31)
+  82BC23E4  2B0B0000             cmplwi cr6,r11,0x0
+  82BC23E8  409A0034             bne cr6,0x82bc241c
+  82BC23EC  38A10050             addi r5,r1,0x50
+  82BC23F0  38800007             li r4,0x7
+  82BC23F4  387F00E0             addi r3,r31,0xe0
+  82BC23F8  4BFF88F9             bl 0x82bbacf0
+  82BC23FC  2F030000             cmpwi cr6,r3,0x0
+  82BC2400  419800E0             blt cr6,0x82bc24e0
+  82BC2404  81610050             lwz r11,0x50(r1)
+  82BC2408  394BFFED             subi r10,r11,0x13
+  82BC240C  915E0000             stw r10,0x0(r30)
+  82BC2410  A17F0098             lhz r11,0x98(r31)
+  82BC2414  390B0001             addi r8,r11,0x1
+  82BC2418  B11F0098             sth r8,0x98(r31)
+LAB_82bc241c:
+  82BC241C  A17F0098             lhz r11,0x98(r31)
+  82BC2420  895D0000             lbz r10,0x0(r29)
+  82BC2424  7D690734             extsh r9,r11
+  82BC2428  7F095000             cmpw cr6,r9,r10
+  82BC242C  40980088             bge cr6,0x82bc24b4
+  82BC2430  3B9F00E0             addi r28,r31,0xe0
+LAB_82bc2434:
+  82BC2434  7F43D378             or r3,r26,r26
+  82BC2438  38E00000             li r7,0x0
+  82BC243C  38C10058             addi r6,r1,0x58
+  82BC2440  38A10054             addi r5,r1,0x54
+  82BC2444  7F84E378             or r4,r28,r28
+  82BC2448  48002F19             bl 0x82bc5360
+  82BC244C  2F030000             cmpwi cr6,r3,0x0
+  82BC2450  41980090             blt cr6,0x82bc24e0
+  82BC2454  7F83E378             or r3,r28,r28
+  82BC2458  80810054             lwz r4,0x54(r1)
+  82BC245C  4BFF8A05             bl 0x82bbae60
+  82BC2460  2F030000             cmpwi cr6,r3,0x0
+  82BC2464  4198007C             blt cr6,0x82bc24e0
+  82BC2468  A17F0098             lhz r11,0x98(r31)
+  82BC246C  81210058             lwz r9,0x58(r1)
+  82BC2470  7D6A0734             extsh r10,r11
+  82BC2474  554B103A             rlwinm r11,r10,0x2,0x0,0x1d
+  82BC2478  7D6BF214             add r11,r11,r30
+  82BC247C  814BFFFC             lwz r10,-0x4(r11)
+  82BC2480  7D4A4A14             add r10,r10,r9
+  82BC2484  392AFFEE             subi r9,r10,0x12
+  82BC2488  912B0000             stw r9,0x0(r11)
+  82BC248C  A11F0098             lhz r8,0x98(r31)
+  82BC2490  7D0B0734             extsh r11,r8
+  82BC2494  38EB0001             addi r7,r11,0x1
+  82BC2498  7CE60734             extsh r6,r7
+  82BC249C  54C4043E             rlwinm r4,r6,0x0,0x10,0x1f
+  82BC24A0  B0DF0098             sth r6,0x98(r31)
+  82BC24A4  88BD0000             lbz r5,0x0(r29)
+  82BC24A8  7C8B0734             extsh r11,r4
+  82BC24AC  7F0B2800             cmpw cr6,r11,r5
+  82BC24B0  4198FF84             blt cr6,0x82bc2434
+LAB_82bc24b4:
+  82BC24B4  B31F0098             sth r24,0x98(r31)
+  82BC24B8  A17F0096             lhz r11,0x96(r31)
+  82BC24BC  7D6B0734             extsh r11,r11
+  82BC24C0  394B0001             addi r10,r11,0x1
+  82BC24C4  7D490734             extsh r9,r10
+  82BC24C8  B13F0096             sth r9,0x96(r31)
+  82BC24CC  5527043E             rlwinm r7,r9,0x0,0x10,0x1f
+  82BC24D0  7CE60734             extsh r6,r7
+  82BC24D4  A11B0022             lhz r8,0x22(r27)
+  82BC24D8  7F064000             cmpw cr6,r6,r8
+  82BC24DC  4198FED0             blt cr6,0x82bc23ac
+LAB_82bc24e0:
+  82BC24E0  382100B0             addi r1,r1,0xb0
+  82BC24E4  4813E594             b 0x82d00a78
 
 ; 82BC24E8  ?prvDecodeCoefficientMono@xWMA@@YAHPAUCAudioObjectDecoder@1@PAUPerChannelInfo@1@@Z  (line unknown)
   82BC24E8  7D8802A6             mfspr r12,LR
@@ -188,3 +482,77 @@ LAB_82bc2550:
 ; 82BC2568  ?prvDecodeCoefficientStereo@xWMA@@YAHPAUCAudioObjectDecoder@1@PAUPerChannelInfo@1@@Z  (line unknown)
   82BC2568  7D8802A6             mfspr r12,LR
   82BC256C  4813E4C5             bl 0x82d00a30
+  82BC2570  9421FF70             stwu r1,-0x90(r1)
+  82BC2574  83A30000             lwz r29,0x0(r3)
+  82BC2578  3B400000             li r26,0x0
+  82BC257C  A1630096             lhz r11,0x96(r3)
+  82BC2580  7C7F1B78             or r31,r3,r3
+  82BC2584  7F43D378             or r3,r26,r26
+  82BC2588  7D6A0734             extsh r10,r11
+  82BC258C  A13D0244             lhz r9,0x244(r29)
+  82BC2590  7D280734             extsh r8,r9
+  82BC2594  7F0A4000             cmpw cr6,r10,r8
+  82BC2598  409800E0             bge cr6,0x82bc2678
+LAB_82bc259c:
+  82BC259C  A17F0096             lhz r11,0x96(r31)
+  82BC25A0  7F5BD378             or r27,r26,r26
+  82BC25A4  813D0248             lwz r9,0x248(r29)
+  82BC25A8  7D680734             extsh r8,r11
+  82BC25AC  815D0140             lwz r10,0x140(r29)
+  82BC25B0  839F0000             lwz r28,0x0(r31)
+  82BC25B4  5507083C             rlwinm r7,r8,0x1,0x0,0x1e
+  82BC25B8  7CC74A2E             lhzx r6,r7,r9
+  82BC25BC  7CC50734             extsh r5,r6
+  82BC25C0  1D6506F0             mulli r11,r5,0x6f0
+  82BC25C4  7FCB5214             add r30,r11,r10
+  82BC25C8  809E0028             lwz r4,0x28(r30)
+  82BC25CC  2F040000             cmpwi cr6,r4,0x0
+  82BC25D0  419A0044             beq cr6,0x82bc2614
+  82BC25D4  38A00000             li r5,0x0
+  82BC25D8  80DE0024             lwz r6,0x24(r30)
+  82BC25DC  7FC4F378             or r4,r30,r30
+  82BC25E0  7FE3FB78             or r3,r31,r31
+  82BC25E4  4BFFF955             bl 0x82bc1f38
+  82BC25E8  7C7B1B78             or r27,r3,r3
+  82BC25EC  2F030000             cmpwi cr6,r3,0x0
+  82BC25F0  41980084             blt cr6,0x82bc2674
+  82BC25F4  A17E01EA             lhz r11,0x1ea(r30)
+  82BC25F8  A15C02DA             lhz r10,0x2da(r28)
+  82BC25FC  7D695B78             or r9,r11,r11
+  82BC2600  7D485378             or r8,r10,r10
+  82BC2604  7F0A5840             cmplw cr6,r10,r11
+  82BC2608  40990008             ble cr6,0x82bc2610
+  82BC260C  7D4B5378             or r11,r10,r10
+LAB_82bc2610:
+  82BC2610  B17C02DA             sth r11,0x2da(r28)
+LAB_82bc2614:
+  82BC2614  2F1B0000             cmpwi cr6,r27,0x0
+  82BC2618  4198005C             blt cr6,0x82bc2674
+  82BC261C  817D003C             lwz r11,0x3c(r29)
+  82BC2620  2F0B0001             cmpwi cr6,r11,0x1
+  82BC2624  409A0018             bne cr6,0x82bc263c
+  82BC2628  815F0108             lwz r10,0x108(r31)
+  82BC262C  397F00E0             addi r11,r31,0xe0
+  82BC2630  5549077E             rlwinm r9,r10,0x0,0x1d,0x1f
+  82BC2634  7D095050             subf r8,r9,r10
+  82BC2638  911F0108             stw r8,0x108(r31)
+LAB_82bc263c:
+  82BC263C  B35D00CA             sth r26,0xca(r29)
+  82BC2640  7FE3FB78             or r3,r31,r31
+  82BC2644  4BFD9DD5             bl 0x82b9c418
+  82BC2648  A17F0096             lhz r11,0x96(r31)
+  82BC264C  7D6B0734             extsh r11,r11
+  82BC2650  394B0001             addi r10,r11,0x1
+  82BC2654  7D490734             extsh r9,r10
+  82BC2658  5527043E             rlwinm r7,r9,0x0,0x10,0x1f
+  82BC265C  B13F0096             sth r9,0x96(r31)
+  82BC2660  A11D0244             lhz r8,0x244(r29)
+  82BC2664  7D050734             extsh r5,r8
+  82BC2668  7CE60734             extsh r6,r7
+  82BC266C  7F062800             cmpw cr6,r6,r5
+  82BC2670  4198FF2C             blt cr6,0x82bc259c
+LAB_82bc2674:
+  82BC2674  7F63DB78             or r3,r27,r27
+LAB_82bc2678:
+  82BC2678  38210090             addi r1,r1,0x90
+  82BC267C  4813E404             b 0x82d00a80

@@ -35,11 +35,21 @@ LAB_82d1eed0:
   82D1EED4  38800000             li r4,0x0
   82D1EED8  60A5D000             ori r5,r5,0xd000
   82D1EEDC  4BFE26A5             bl 0x82d01580
+  82D1EEE0  38610050             addi r3,r1,0x50
+  82D1EEE4  4801D56D             bl 0x82d3c450
+  82D1EEE8  7C7F1B79             or. r31,r3,r3
+  82D1EEEC  40800014             bge 0x82d1ef00
 LAB_82d1eef0:
   82D1EEF0  80610058             lwz r3,0x58(r1)
   82D1EEF4  2B030000             cmplwi cr6,r3,0x0
   82D1EEF8  419A0024             beq cr6,0x82d1ef1c
   82D1EEFC  48000018             b 0x82d1ef14
+LAB_82d1ef00:
+  82D1EF00  3D600015             lis r11,0x15
+  82D1EF04  616B8401             ori r11,r11,0x8401
+  82D1EF08  7F1F5800             cmpw cr6,r31,r11
+  82D1EF0C  409A0010             bne cr6,0x82d1ef1c
+  82D1EF10  80610058             lwz r3,0x58(r1)
 LAB_82d1ef14:
   82D1EF14  3C8060A5             lis r4,0x60a5
   82D1EF18  4B9B8869             bl 0x826d7780

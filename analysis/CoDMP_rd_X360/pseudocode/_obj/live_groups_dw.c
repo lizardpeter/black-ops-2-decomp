@@ -1607,25 +1607,23 @@ void _LiveGroups_RegisterPlayer__YAXW4ControllerIndex_t___Z(uint param_1)
 }
 
 
-// 82C6BB78  LiveGroups_Update  (line unknown)
+// 82C6BB78  ?LiveGroups_Update@@YAXW4ControllerIndex_t@@@Z  (line unknown)
 
-/* void __cdecl LiveGroups_Update(enum ControllerIndex_t) */
-
-void LiveGroups_Update(ControllerIndex_t param_1)
+void _LiveGroups_Update__YAXW4ControllerIndex_t___Z(uint param_1)
 
 {
   undefined8 in_r0;
   char cVar1;
-  ControllerIndex_t CStack00000014;
+  uint uStack00000014;
   
-  CStack00000014 = param_1;
+  uStack00000014 = param_1;
   if ((3 < param_1) &&
      (cVar1 = Assert_MyHandler(0xffffffff82140f68,0x304,0,0xffffffff82033de0,0xffffffff82052db0,
                                param_1,4), cVar1 == '\0')) {
     trapWord(0x1f,in_r0,0x16);
   }
-  _LiveGroups_SetGroups__YAXW4ControllerIndex_t___Z(CStack00000014);
-  _LiveGroups_GetCounts__YAXW4ControllerIndex_t___Z(CStack00000014);
+  _LiveGroups_SetGroups__YAXW4ControllerIndex_t___Z(uStack00000014);
+  _LiveGroups_GetCounts__YAXW4ControllerIndex_t___Z(uStack00000014);
   return;
 }
 

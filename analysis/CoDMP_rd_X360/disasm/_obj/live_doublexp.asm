@@ -155,7 +155,7 @@ LAB_827a3ad8:
   827A3AF0  806A02DC             lwz r3,0x2dc(r10)
   827A3AF4  4E800020             blr
 
-; 827A3AF8  Live_DoubleXPGetServerGunGroupMask  (line unknown)
+; 827A3AF8  ?Live_DoubleXPGetServerGunGroupMask@@YAIXZ  (line unknown)
   827A3AF8  3D60841F             lis r11,-0x7be1
   827A3AFC  394BAE60             subi r10,r11,0x51a0
   827A3B00  806A02E0             lwz r3,0x2e0(r10)

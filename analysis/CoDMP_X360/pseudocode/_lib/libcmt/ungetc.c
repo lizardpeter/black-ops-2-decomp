@@ -61,3 +61,37 @@ LAB_82d08f0c:
   return -1;
 }
 
+
+// 82D08FD8  ungetc  (line unknown)
+
+int ungetc(int _Ch,FILE *_File)
+
+{
+  int iVar2;
+  int *piVar3;
+  ulonglong uVar1;
+  uint uVar4;
+  longlong lVar5;
+  FILE *_File_00;
+  FILE *pFStack0000001c;
+  
+  lVar5 = (longlong)(int)_File;
+  iVar2 = __savegprlr_29(_Ch);
+  _File_00 = (FILE *)lVar5;
+  pFStack0000001c = _File_00;
+  if (lVar5 == 0) {
+    piVar3 = _errno();
+    *piVar3 = 0x16;
+    _invalid_parameter_noinfo();
+    uVar1 = 0xffffffffffffffff;
+  }
+  else {
+    _lock_file(_File_00);
+    uVar4 = _ungetc_nolock(iVar2,_File_00);
+    FUN_82d0906c();
+    uVar1 = (ulonglong)uVar4;
+  }
+  iVar2 = __restgprlr_29(uVar1);
+  return iVar2;
+}
+

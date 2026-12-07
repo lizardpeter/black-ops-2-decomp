@@ -21,14 +21,12 @@ undefined1 _IsMaxGain_RecipeTable_TrueColor__QBA_NXZ(int param_1)
 }
 
 
-// 82AC9860  IsMinGain  (line unknown)
+// 82AC9860  ?IsMinGain@RecipeTable@TrueColor@@QBA_NXZ  (line unknown)
 
-/* public: bool __cdecl TrueColor::RecipeTable::IsMinGain(void)const  */
-
-bool __thiscall TrueColor::RecipeTable::IsMinGain(RecipeTable *this)
+undefined1 _IsMinGain_RecipeTable_TrueColor__QBA_NXZ(int param_1)
 
 {
-  return (bool)this[9];
+  return *(undefined1 *)(param_1 + 9);
 }
 
 
@@ -130,26 +128,131 @@ void _SetPowerlineFrequency_RecipeTable_TrueColor__QAAXI_Z(int param_1,undefined
 
 // 82AC9A70  ?Create@RecipeTable@TrueColor@@SAJPAPAV12@W4_NUIP_CAMERA_OWNER@@@Z  (line unknown)
 
-void _Create_RecipeTable_TrueColor__SAJPAPAV12_W4_NUIP_CAMERA_OWNER___Z(void)
+void _Create_RecipeTable_TrueColor__SAJPAPAV12_W4_NUIP_CAMERA_OWNER___Z
+               (undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  int *piVar2;
+  undefined8 uVar1;
+  int iVar3;
+  
+  piVar2 = (int *)__savegprlr_29();
+  if (piVar2 == (int *)0x0) {
+    uVar1 = 0xffffffff80004003;
+  }
+  else {
+    iVar3 = XMemAlloc(0xb0,0x209c0000);
+    if (iVar3 == 0) {
+      iVar3 = 0;
+    }
+    else {
+      iVar3 = __0RecipeTable_TrueColor__AAA_XZ();
+    }
+    if (iVar3 == 0) {
+      uVar1 = 0xffffffff8007000e;
+    }
+    else {
+      *(int *)(iVar3 + 0xc) = (int)param_2;
+      _SetOwner_ExposureRecipe_TrueColor__QAAXW4_NUIP_CAMERA_OWNER___Z(iVar3 + 0x98,param_2);
+      uVar1 = 0;
+      *piVar2 = iVar3;
+    }
+  }
+  __restgprlr_29(uVar1);
+  return;
 }
 
 
-// 82AC9AF8  GetRecipe  (line unknown)
+// 82AC9AF8  ?GetRecipe@RecipeTable@TrueColor@@QAAJMPAM000@Z  (line unknown)
 
-/* public: long __cdecl TrueColor::RecipeTable::GetRecipe(float,float *,float *,float *,float *) */
-
-long __thiscall
-TrueColor::RecipeTable::GetRecipe
-          (RecipeTable *this,float param_1,float *param_2,float *param_3,float *param_4,
-          float *param_5)
+void _GetRecipe_RecipeTable_TrueColor__QAAJMPAM000_Z
+               (undefined8 param_1,undefined8 param_2,float *param_3,float *param_4,float *param_5,
+               ulonglong param_6)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_24((double)param_1,this,param_2,param_3,param_4,param_5);
+  float fVar1;
+  float fVar2;
+  int iVar3;
+  int iVar4;
+  float *pfVar5;
+  uint uVar6;
+  undefined8 uVar7;
+  double dVar8;
+  double extraout_f1;
+  double dVar9;
+  double dVar10;
+  double dVar11;
+  double dVar12;
+  
+  iVar3 = __savegprlr_24();
+  uVar7 = 0;
+  if ((((param_3 == (float *)0x0) || (param_4 == (float *)0x0)) || (param_5 == (float *)0x0)) ||
+     ((param_6 & 0xffffffff) == 0)) {
+    uVar7 = 0xffffffff80070057;
+  }
+  else {
+    *(undefined1 *)(iVar3 + 8) = 0;
+    *(undefined1 *)(iVar3 + 9) = 0;
+    iVar4 = *(int *)(iVar3 + 0xc) * 0x30;
+    if ((*(int *)(&DAT_84ef4e00 + iVar4) != 2) && (*(int *)(&DAT_84ef4e00 + iVar4) != 0)) {
+      *(undefined4 *)(&DAT_84ef4e00 + iVar4) = 1;
+    }
+    dVar10 = extraout_f1;
+    dVar11 = extraout_f1;
+    if (*(int *)(iVar3 + 0x1c) == 0) {
+      _UpdateRecipeInfo_RecipeTable_TrueColor__AAAXXZ(iVar3);
+    }
+    if (*(int *)(iVar3 + 0xc) == 1) {
+      fVar1 = 6.0;
+    }
+    else {
+      fVar1 = *(float *)(&DAT_84ef4de4 + *(int *)(iVar3 + 0xc) * 0x30);
+    }
+    dVar12 = 1.0;
+    dVar9 = pow(2.0,(double)(fVar1 - 1.0));
+    fVar1 = *(float *)(&DAT_84ef4dec + *(int *)(iVar3 + 0xc) * 0x30);
+    dVar8 = (double)fVar1;
+    uVar6 = 0;
+    if (*(int *)(iVar3 + 0x1c) != 0) {
+      pfVar5 = (float *)(iVar3 + 0x20);
+      do {
+        if (dVar11 < (double)*pfVar5) {
+          *param_5 = *(float *)((uVar6 + 3) * 0xc + iVar3);
+          fVar2 = *(float *)(uVar6 * 0xc + iVar3 + 0x28);
+          *param_4 = fVar2;
+          if (((*(int *)(iVar3 + 0xc) != 1) && (dVar8 < (double)fVar2)) && (0.0 < dVar8)) {
+            *param_5 = (float)(dVar12 / dVar8);
+            *param_4 = fVar1;
+            *(undefined4 *)(&DAT_84ef4e00 + *(int *)(iVar3 + 0xc) * 0x30) = 3;
+          }
+          fVar1 = *(float *)(iVar3 + 0x18) / (float)((double)*param_4 * dVar11);
+          *param_3 = fVar1;
+          if ((float)dVar9 <= fVar1) {
+            *param_3 = (float)dVar9;
+            if (uVar6 == 0) {
+              *(undefined1 *)(iVar3 + 8) = 1;
+              *(undefined4 *)(&DAT_84ef4e00 + *(int *)(iVar3 + 0xc) * 0x30) = 3;
+            }
+            dVar10 = (double)(*(float *)(iVar3 + 0x18) / (*param_3 * *param_4));
+          }
+          break;
+        }
+        uVar6 = uVar6 + 1;
+        pfVar5 = pfVar5 + 3;
+      } while (uVar6 < *(uint *)(iVar3 + 0x1c));
+    }
+    if (uVar6 == *(uint *)(iVar3 + 0x1c)) {
+      *param_3 = (float)dVar12;
+      *param_5 = 30.0;
+      *param_4 = *(float *)(iVar3 + 0x18) / (float)((double)*param_3 * dVar11);
+      *(undefined1 *)(iVar3 + 9) = 1;
+      *(undefined4 *)(&DAT_84ef4e00 + *(int *)(iVar3 + 0xc) * 0x30) = 3;
+      dVar10 = (double)(*(float *)(iVar3 + 0x18) / (*param_3 * *param_4));
+    }
+    *(float *)param_6 = (float)dVar10;
+  }
+  __restgprlr_24(uVar7);
+  return;
 }
 
 
@@ -172,10 +275,40 @@ TrueColor::RecipeTable::_scalar_deleting_destructor_(RecipeTable *this,uint para
 
 // 82AC9DA8  ?GetRecipe@RecipeTable@TrueColor@@QAAJMPAPAVExposureRecipe@2@@Z  (line unknown)
 
-void _GetRecipe_RecipeTable_TrueColor__QAAJMPAPAVExposureRecipe_2__Z(void)
+void _GetRecipe_RecipeTable_TrueColor__QAAJMPAPAVExposureRecipe_2__Z
+               (undefined8 param_1,undefined8 param_2,int *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  int iVar2;
+  longlong lVar1;
+  int iVar3;
+  double dVar4;
+  float local_40;
+  float local_3c;
+  float local_38;
+  float local_34 [13];
+  
+  iVar2 = __savegprlr_28();
+  dVar4 = 0.0;
+  local_38 = 0.0;
+  local_3c = 0.0;
+  local_40 = 0.0;
+  local_34[0] = 0.0;
+  lVar1 = _GetRecipe_RecipeTable_TrueColor__QAAJMPAM000_Z
+                    (iVar2,param_2,&local_38,&local_3c,&local_40,local_34);
+  if (-1 < lVar1) {
+    iVar3 = iVar2 + 0x98;
+    _SetFramesPerSec_ExposureRecipe_TrueColor__QAAXM_Z((double)local_40,iVar3);
+    _SetIntegrationTime_ExposureRecipe_TrueColor__QAAXM_Z((double)local_3c,iVar3);
+    _SetGlobalGain_ExposureRecipe_TrueColor__QAAXM_Z((double)local_38,iVar3);
+    _SetLux_ExposureRecipe_TrueColor__QAAXM_Z((double)local_34[0],iVar3);
+    if (*(int *)(iVar2 + 0x1c) != 0) {
+      dVar4 = (double)*(float *)(*(int *)(iVar2 + 0x1c) * 0xc + iVar2 + 0x1c);
+    }
+    _SetMinIntegrationTime_ExposureRecipe_TrueColor__QAAXM_Z(dVar4,iVar3);
+    *param_3 = iVar3;
+  }
+  __restgprlr_28(lVar1);
+  return;
 }
 

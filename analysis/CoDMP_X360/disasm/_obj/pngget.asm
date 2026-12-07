@@ -23,6 +23,50 @@ LAB_825c4870:
   825C4870  38600000             li r3,0x0
   825C4874  4E800020             blr
 
+; 825C4878  png_get_rows  (line unknown)
+  825C4878  2B030000             cmplwi cr6,r3,0x0
+  825C487C  419A0014             beq cr6,0x825c4890
+  825C4880  2B040000             cmplwi cr6,r4,0x0
+  825C4884  419A000C             beq cr6,0x825c4890
+  825C4888  806400E8             lwz r3,0xe8(r4)
+  825C488C  4E800020             blr
+LAB_825c4890:
+  825C4890  38600000             li r3,0x0
+  825C4894  4E800020             blr
+
+; 825C4898  png_get_image_width  (line unknown)
+  825C4898  2B030000             cmplwi cr6,r3,0x0
+  825C489C  419A0014             beq cr6,0x825c48b0
+  825C48A0  2B040000             cmplwi cr6,r4,0x0
+  825C48A4  419A000C             beq cr6,0x825c48b0
+  825C48A8  80640000             lwz r3,0x0(r4)
+  825C48AC  4E800020             blr
+LAB_825c48b0:
+  825C48B0  38600000             li r3,0x0
+  825C48B4  4E800020             blr
+
+; 825C48B8  png_get_image_height  (line unknown)
+  825C48B8  2B030000             cmplwi cr6,r3,0x0
+  825C48BC  419A0014             beq cr6,0x825c48d0
+  825C48C0  2B040000             cmplwi cr6,r4,0x0
+  825C48C4  419A000C             beq cr6,0x825c48d0
+  825C48C8  80640004             lwz r3,0x4(r4)
+  825C48CC  4E800020             blr
+LAB_825c48d0:
+  825C48D0  38600000             li r3,0x0
+  825C48D4  4E800020             blr
+
+; 825C48D8  png_get_channels  (line unknown)
+  825C48D8  2B030000             cmplwi cr6,r3,0x0
+  825C48DC  419A0014             beq cr6,0x825c48f0
+  825C48E0  2B040000             cmplwi cr6,r4,0x0
+  825C48E4  419A000C             beq cr6,0x825c48f0
+  825C48E8  8864001D             lbz r3,0x1d(r4)
+  825C48EC  4E800020             blr
+LAB_825c48f0:
+  825C48F0  38600000             li r3,0x0
+  825C48F4  4E800020             blr
+
 ; 825C48F8  png_get_sBIT  (line unknown)
   825C48F8  2B030000             cmplwi cr6,r3,0x0
   825C48FC  419A0034             beq cr6,0x825c4930

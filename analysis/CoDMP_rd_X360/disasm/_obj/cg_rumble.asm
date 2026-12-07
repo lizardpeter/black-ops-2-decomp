@@ -2428,7 +2428,7 @@ LAB_82413e98:
   82413EC0  7D8803A6             mtspr LR,r12
   82413EC4  4E800020             blr
 
-; 82413EC8  CG_SetRumbleReceiver  (line unknown)
+; 82413EC8  ?CG_SetRumbleReceiver@@YAXW4LocalClientNum_t@@HABTvec3_t@@@Z  (line unknown)
   82413EC8  90610014             stw r3,0x14(r1)
   82413ECC  9081001C             stw r4,0x1c(r1)
   82413ED0  90A10024             stw r5,0x24(r1)

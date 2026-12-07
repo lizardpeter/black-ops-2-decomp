@@ -40,6 +40,93 @@ LAB_82b55c8c:
 ; 82B55CA8  ?ConfigureForOnePassZPass@D3D@@YAXPAVCDevice@1@HKKK@Z  (line unknown)
   82B55CA8  7D8802A6             mfspr r12,LR
   82B55CAC  481AAD8D             bl 0x82d00a38
+  82B55CB0  9421FF80             stwu r1,-0x80(r1)
+  82B55CB4  7C7F1B78             or r31,r3,r3
+  82B55CB8  7C9C2378             or r28,r4,r4
+  82B55CBC  7CBE2B78             or r30,r5,r5
+  82B55CC0  7CDD3378             or r29,r6,r6
+  82B55CC4  7DAD6B78             or r13,r13,r13
+  82B55CC8  897F2B3F             lbz r11,0x2b3f(r31)
+  82B55CCC  2F1C0000             cmpwi cr6,r28,0x0
+  82B55CD0  616B0020             ori r11,r11,0x20
+  82B55CD4  997F2B3F             stb r11,0x2b3f(r31)
+  82B55CD8  419A000C             beq cr6,0x82b55ce4
+  82B55CDC  616B0010             ori r11,r11,0x10
+  82B55CE0  997F2B3F             stb r11,0x2b3f(r31)
+LAB_82b55ce4:
+  82B55CE4  A17F2880             lhz r11,0x2880(r31)
+  82B55CE8  556B07BF             rlwinm. r11,r11,0x0,0x1e,0x1f
+  82B55CEC  4082000C             bne 0x82b55cf8
+  82B55CF0  38800010             li r4,0x10
+  82B55CF4  48000010             b 0x82b55d04
+LAB_82b55cf8:
+  82B55CF8  2B0B0001             cmplwi cr6,r11,0x1
+  82B55CFC  38800008             li r4,0x8
+  82B55D00  409A0010             bne cr6,0x82b55d10
+LAB_82b55d04:
+  82B55D04  39600020             li r11,0x20
+  82B55D08  38600050             li r3,0x50
+  82B55D0C  4800000C             b 0x82b55d18
+LAB_82b55d10:
+  82B55D10  39600010             li r11,0x10
+  82B55D14  38600028             li r3,0x28
+LAB_82b55d18:
+  82B55D18  7D4BEA14             add r10,r11,r29
+  82B55D1C  392BFFFF             subi r9,r11,0x1
+  82B55D20  394AFFFF             subi r10,r10,0x1
+  82B55D24  2B1E0000             cmplwi cr6,r30,0x0
+  82B55D28  7D454878             andc r5,r10,r9
+  82B55D2C  0CCB0000             twllei r11,0x0
+  82B55D30  7CC55B96             divwu r6,r5,r11
+  82B55D34  419A0038             beq cr6,0x82b55d6c
+  82B55D38  393F34AC             addi r9,r31,0x34ac
+  82B55D3C  7FC903A6             mtspr CTR,r30
+  82B55D40  395F3434             addi r10,r31,0x3434
+LAB_82b55d44:
+  82B55D44  80EA0004             lwz r7,0x4(r10)
+  82B55D48  0CCB0000             twllei r11,0x0
+  82B55D4C  850A0008             lwzu r8,0x8(r10)
+  82B55D50  0CC40000             twllei r4,0x0
+  82B55D54  7CE75B96             divwu r7,r7,r11
+  82B55D58  7D082396             divwu r8,r8,r4
+  82B55D5C  7D0831D6             mullw r8,r8,r6
+  82B55D60  7D083A14             add r8,r8,r7
+  82B55D64  95090004             stwu r8,0x4(r9)
+  82B55D68  4200FFDC             bdnz 0x82b55d44
+LAB_82b55d6c:
+  82B55D6C  815F2880             lwz r10,0x2880(r31)
+  82B55D70  7D63EA14             add r11,r3,r29
+  82B55D74  90BF34EC             stw r5,0x34ec(r31)
+  82B55D78  0CC30000             twllei r3,0x0
+  82B55D7C  50AA901A             rlwimi r10,r5,0x12,0x0,0xd
+  82B55D80  396BFFFF             subi r11,r11,0x1
+  82B55D84  915F2880             stw r10,0x2880(r31)
+  82B55D88  E95F0010             ld r10,0x10(r31)
+  82B55D8C  7D6B1B96             divwu r11,r11,r3
+  82B55D90  614A0100             ori r10,r10,0x100
+  82B55D94  7D6B19D6             mullw r11,r11,r3
+  82B55D98  F95F0010             std r10,0x10(r31)
+  82B55D9C  895F2B3F             lbz r10,0x2b3f(r31)
+  82B55DA0  917F34F0             stw r11,0x34f0(r31)
+  82B55DA4  554A06B5             rlwinm. r10,r10,0x0,0x1a,0x1a
+  82B55DA8  40820028             bne 0x82b55dd0
+  82B55DAC  817F2FFC             lwz r11,0x2ffc(r31)
+  82B55DB0  3D400004             lis r10,0x4
+  82B55DB4  556B031C             rlwinm r11,r11,0x0,0xc,0xe
+  82B55DB8  7F0B5040             cmplw cr6,r11,r10
+  82B55DBC  409A0014             bne cr6,0x82b55dd0
+  82B55DC0  E97F0028             ld r11,0x28(r31)
+  82B55DC4  3980FEFF             li r12,-0x101
+  82B55DC8  7D6B6038             and r11,r11,r12
+  82B55DCC  4800000C             b 0x82b55dd8
+LAB_82b55dd0:
+  82B55DD0  E97F0028             ld r11,0x28(r31)
+  82B55DD4  616B0100             ori r11,r11,0x100
+LAB_82b55dd8:
+  82B55DD8  F97F0028             std r11,0x28(r31)
+  82B55DDC  7DCE7378             or r14,r14,r14
+  82B55DE0  38210080             addi r1,r1,0x80
+  82B55DE4  481AACA4             b 0x82d00a88
 
 ; 82B55DE8  D3DDevice_SetPredication  (line unknown)
   82B55DE8  7D8802A6             mfspr r12,LR

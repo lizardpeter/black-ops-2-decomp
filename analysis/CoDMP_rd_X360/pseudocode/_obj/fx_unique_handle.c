@@ -360,22 +360,20 @@ void _UniqueHandleReleaseHandle__YAXPBUFxSystem__I_Z(int param_1,uint param_2)
 }
 
 
-// 82632080  UniqueHandleRelease  (line unknown)
+// 82632080  ?UniqueHandleRelease@@YAXPBUFxSystem@@PAUFxEffect@@@Z  (line unknown)
 
-/* void __cdecl UniqueHandleRelease(struct FxSystem const *,struct FxEffect *) */
-
-void UniqueHandleRelease(FxSystem *param_1,FxEffect *param_2)
+void _UniqueHandleRelease__YAXPBUFxSystem__PAUFxEffect___Z(undefined4 param_1,int param_2)
 
 {
   int iVar1;
-  FxSystem *pFStack00000014;
-  FxEffect *pFStack0000001c;
+  undefined4 uStack00000014;
+  int iStack0000001c;
   
   iVar1 = *(int *)(param_2 + 0xd4);
   if (iVar1 != 0) {
     *(undefined4 *)(param_2 + 0xd4) = 0;
-    pFStack00000014 = param_1;
-    pFStack0000001c = param_2;
+    uStack00000014 = param_1;
+    iStack0000001c = param_2;
     _UniqueHandleReleaseHandle__YAXPBUFxSystem__I_Z(param_1,iVar1);
   }
   return;

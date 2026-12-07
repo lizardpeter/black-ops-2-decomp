@@ -70,32 +70,123 @@ undefined8 _CalcOutputFrames_CXAPOBase__UAAII_Z(undefined8 param_1,undefined8 pa
 
 
 // 82B93480  ??3@YAXPAX@Z  (line unknown)
+// global DAT_84f03878 register:0000004c HighGlobal int (4)
 
 void __3_YAXPAX_Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  uint uVar1;
+  int *piVar2;
+  int iVar3;
+  int iVar4;
+  
+  iVar3 = __savegprlr_27();
+  uVar1 = *(uint *)(iVar3 + -8);
+  iVar3 = iVar3 - *(int *)(iVar3 + -4);
+  iVar4 = *(int *)(*(int *)(iVar3 + -8) + 4) + -8;
+  RtlEnterCriticalSection(0xffffffff84f038bc);
+  piVar2 = *(int **)(iVar3 + -8);
+  trapWord(6,(ulonglong)(uint)piVar2[1],0);
+  piVar2[2] = 1 << ((uint)((iVar3 + -8) - *piVar2) / (uint)piVar2[1] & 0x3f) ^ piVar2[2];
+  RtlLeaveCriticalSection(0xffffffff84f038bc);
+  iVar3 = (uVar1 & 0x1fff) * 4;
+  DAT_84f03878 = DAT_84f03878 - iVar4;
+  *(int *)(&DAT_84f0387c + iVar3) = *(int *)(&DAT_84f0387c + iVar3) - iVar4;
+  __restgprlr_27();
+  return;
 }
 
 
 // 82B93518  ?LockForProcess@CAudioClip@LEAPFX@@UAAJIPBUXAPO_LOCKFORPROCESS_BUFFER_PARAMETERS@@I0@Z  (line unknown)
 
-void _LockForProcess_CAudioClip_LEAPFX__UAAJIPBUXAPO_LOCKFORPROCESS_BUFFER_PARAMETERS__I0_Z(void)
+void _LockForProcess_CAudioClip_LEAPFX__UAAJIPBUXAPO_LOCKFORPROCESS_BUFFER_PARAMETERS__I0_Z
+               (undefined8 param_1,undefined8 param_2,int *param_3,undefined8 param_4,int *param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_26();
+  short sVar1;
+  int iVar4;
+  longlong lVar2;
+  undefined4 uVar5;
+  short sVar6;
+  undefined8 uVar3;
+  short sVar7;
+  
+  iVar4 = __savegprlr_26();
+  *(undefined4 *)(iVar4 + 0x20) = 0;
+  sVar1 = *(short *)(*param_5 + 0xe);
+  lVar2 = _LockForProcess_CXAPOBase__UAAJIPBUXAPO_LOCKFORPROCESS_BUFFER_PARAMETERS__I0_Z(iVar4,1);
+  if (-1 < lVar2) {
+    *(uint *)(iVar4 + 0x28) = (uint)*(ushort *)(*param_3 + 2);
+    sVar7 = sVar1;
+    if (*(short *)*param_5 == -2) {
+      sVar7 = ((short *)*param_5)[9];
+    }
+    uVar5 = _GetOptimalControlFPFunction_OAPIPELINE__YAP6AIIH_ZXZ();
+    *(undefined4 *)(iVar4 + 0x24) = uVar5;
+    sVar6 = _TagFromWaveFormat_XAudio2WaveHelp__YAGPBUtWAVEFORMATEX___Z(*param_5);
+    if (sVar6 == 1) {
+      if (sVar1 == 0x20) {
+        if (sVar7 == 0x20) {
+          uVar3 = 6;
+        }
+        else if (sVar7 == 0x18) {
+          uVar3 = 5;
+        }
+        else {
+          uVar3 = 3;
+        }
+      }
+      else if (sVar1 == 0x18) {
+        if (sVar7 == 0x18) {
+          uVar3 = 4;
+        }
+        else {
+          uVar3 = 2;
+        }
+      }
+      else if (sVar1 == 0x10) {
+        uVar3 = 1;
+      }
+      else {
+        uVar3 = 0;
+      }
+    }
+    else {
+      uVar3 = 7;
+    }
+    uVar5 = _GetOptimalClipFunction_OAPIPELINE__YAP6AXPIAXPIBMI_ZW4EAudioFormat_1__Z(uVar3);
+    *(undefined4 *)(iVar4 + 0x20) = uVar5;
+  }
+  __restgprlr_26(lVar2);
+  return;
 }
 
 
 // 82B93618  ?Process@CAudioClip@LEAPFX@@UAAXIPBUXAPO_PROCESS_BUFFER_PARAMETERS@@IPAU3@H@Z  (line unknown)
 
-void _Process_CAudioClip_LEAPFX__UAAXIPBUXAPO_PROCESS_BUFFER_PARAMETERS__IPAU3_H_Z(void)
+void _Process_CAudioClip_LEAPFX__UAAXIPBUXAPO_PROCESS_BUFFER_PARAMETERS__IPAU3_H_Z
+               (undefined8 param_1,undefined8 param_2,undefined4 *param_3,undefined8 param_4,
+               undefined4 *param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_26();
+  undefined4 uVar1;
+  undefined4 uVar2;
+  int iVar4;
+  undefined8 uVar3;
+  
+  iVar4 = __savegprlr_26();
+  if (param_3[1] == 1) {
+    uVar1 = *param_3;
+    uVar2 = *param_5;
+    uVar3 = (**(code **)(iVar4 + 0x24))(0xffffffffffffffff,1);
+    (**(code **)(iVar4 + 0x20))
+              (uVar2,uVar1,(longlong)(int)param_3[2] * (longlong)*(int *)(iVar4 + 0x28));
+    (**(code **)(iVar4 + 0x24))(uVar3,1);
+  }
+  param_5[2] = param_3[2];
+  param_5[1] = param_3[1];
+  __restgprlr_26();
+  return;
 }
 
 
@@ -116,12 +207,30 @@ void * __thiscall LEAPFX::CAudioClip::_scalar_deleting_destructor_(CAudioClip *t
 
 
 // 82D38130  ??__E?sm_RegistrationProperties@CAudioClip@LEAPFX@@1UXAPO_REGISTRATION_PROPERTIES@@B@@YAXXZ  (line unknown)
+// global DAT_82ebc508 82ebc508 HighGlobal undefined4 (4)
+// global DAT_82ebc510 82ebc510 HighGlobal undefined4 (4)
+// global DAT_82ebc50c 82ebc50c HighGlobal undefined4 (4)
+// global DAT_82ebc514 82ebc514 HighGlobal undefined4 (4)
+// global DAT_82ebc518 82ebc518 HighGlobal undefined4 (4)
+// global DAT_82ebc51c 82ebc51c HighGlobal undefined4 (4)
+// global DAT_82ebc520 82ebc520 HighGlobal undefined4 (4)
 
-void ____E_sm_RegistrationProperties_CAudioClip_LEAPFX__1UXAPO_REGISTRATION_PROPERTIES__B__YAXXZ
-               (void)
+void * ____E_sm_RegistrationProperties_CAudioClip_LEAPFX__1UXAPO_REGISTRATION_PROPERTIES__B__YAXXZ
+                 (void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  void *pvVar1;
+  
   memset(&DAT_82ebc112,0,0x1f6);
+  memcpy(&DAT_82ebc308,L"Copyright (c) Microsoft Corporation",0x48);
+  pvVar1 = memset(&DAT_82ebc350,0,0x1b8);
+  DAT_82ebc508 = 0xb;
+  DAT_82ebc510 = 0;
+  DAT_82ebc50c = 1;
+  DAT_82ebc514 = 1;
+  DAT_82ebc518 = 1;
+  DAT_82ebc51c = 1;
+  DAT_82ebc520 = 1;
+  return pvVar1;
 }
 

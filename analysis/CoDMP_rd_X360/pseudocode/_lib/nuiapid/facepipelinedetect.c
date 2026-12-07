@@ -100,33 +100,39 @@ undefined8 _Init_FacePipelineDetect_Identity__QAAJXZ(undefined4 *param_1)
 
 
 // 8346AD48  ??__EvecHigh32Mask@Identity@@YAXXZ  (line unknown)
+// global _DAT_8563a440 8563a440 HighGlobal undefined4 (4)
+// global uRam8563a444 8563a444 HighGlobal undefined4 (4)
+// global uRam8563a448 8563a448 HighGlobal undefined4 (4)
+// global uRam8563a44c 8563a44c HighGlobal undefined4 (4)
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void ____EvecHigh32Mask_Identity__YAXXZ(void)
 
 {
-  undefined1 in_vs32 [16];
-  undefined1 in_vs43 [16];
-  
-  altv207_13(in_vs32,in_vs43);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  _DAT_8563a440 = 0xffffffff;
+  uRam8563a444 = 0;
+  uRam8563a448 = 0;
+  uRam8563a44c = 0;
+  return;
 }
 
 
 // 8346AD68  ??__EvecNegate0@Identity@@YAXXZ  (line unknown)
+// global _DAT_8563a450 8563a450 HighGlobal undefined4 (4)
+// global uRam8563a454 8563a454 HighGlobal undefined4 (4)
+// global uRam8563a458 8563a458 HighGlobal undefined4 (4)
+// global uRam8563a45c 8563a45c HighGlobal undefined4 (4)
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void ____EvecNegate0_Identity__YAXXZ(void)
 
 {
-  undefined1 in_vs32 [16];
-  undefined1 in_vs43 [16];
-  
-  altv207_13(in_vs32,in_vs43);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  _DAT_8563a450 = 0x80000000;
+  uRam8563a454 = 0;
+  uRam8563a458 = 0;
+  uRam8563a45c = 0;
+  return;
 }
 

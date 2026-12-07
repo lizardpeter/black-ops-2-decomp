@@ -2,11 +2,46 @@
 
 // 824513C8  ?dwRecordEventMixed@@YAPAVbdRemoteTask@@W4ControllerIndex_t@@W4RecordEventType@@_NPAEH@Z  (line unknown)
 
-void _dwRecordEventMixed__YAPAVbdRemoteTask__W4ControllerIndex_t__W4RecordEventType___NPAEH_Z(void)
+void _dwRecordEventMixed__YAPAVbdRemoteTask__W4ControllerIndex_t__W4RecordEventType___NPAEH_Z
+               (undefined8 param_1,undefined4 param_2,undefined1 param_3,undefined4 param_4,
+               undefined4 param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  undefined4 uVar1;
+  undefined8 uVar2;
+  ulonglong uVar3;
+  undefined4 *puVar4;
+  undefined1 auStack_70 [16];
+  undefined1 auStack_60 [16];
+  undefined1 auStack_50 [4];
+  undefined1 local_4c;
+  undefined4 local_48;
+  undefined4 local_44;
+  undefined4 local_40;
+  
+  uVar2 = __savegprlr_27();
+  __0bdEventInfo__QAA_XZ(auStack_50);
+  __0bdEventLogID__QAA_XZ(auStack_60);
+  uVar3 = _dwGetEventLog__YAPAVbdEventLog__W4ControllerIndex_t___Z(uVar2);
+  if ((uVar3 & 0xffffffff) == 0) {
+    __1bdEventLogID__UAA_XZ(auStack_60);
+    __1bdEventInfo__UAA_XZ(auStack_50);
+    __restgprlr_27(0);
+    return;
+  }
+  local_4c = param_3;
+  local_48 = param_2;
+  local_44 = param_5;
+  local_40 = param_4;
+  puVar4 = (undefined4 *)
+           _recordEventsMixed_bdEventLog__QAA_AV__bdReference_VbdRemoteTask____QBVbdEventInfo__IQAVbdEventLogID___Z
+                     (auStack_70,uVar3,auStack_50,1,0);
+  uVar1 = *puVar4;
+  __1__bdReference_VbdRemoteTask____QAA_XZ(auStack_70);
+  __1bdEventLogID__UAA_XZ(auStack_60);
+  __1bdEventInfo__UAA_XZ(auStack_50);
+  __restgprlr_27(uVar1);
+  return;
 }
 
 

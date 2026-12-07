@@ -122,7 +122,6 @@ errno_t _mbstowcs_s_l(size_t *_PtNumOfCharConverted,wchar_t *_DstBuf,size_t _Siz
       else {
         local_20 = sStack00000024 - 1;
       }
-                    /* WARNING: Subroutine does not return */
       memset(pwStack0000001c + 1,0xfe,local_20 << 1);
     }
     if (psStack00000014 != (size_t *)0x0) {
@@ -160,7 +159,6 @@ errno_t _mbstowcs_s_l(size_t *_PtNumOfCharConverted,wchar_t *_DstBuf,size_t _Siz
           else {
             local_18 = sStack00000024 - 1;
           }
-                    /* WARNING: Subroutine does not return */
           memset(pwStack0000001c + 1,0xfe,local_18 << 1);
         }
         piVar4 = _errno();
@@ -180,7 +178,6 @@ errno_t _mbstowcs_s_l(size_t *_PtNumOfCharConverted,wchar_t *_DstBuf,size_t _Siz
                 else {
                   local_14 = sStack00000024 - 1;
                 }
-                    /* WARNING: Subroutine does not return */
                 memset(pwStack0000001c + 1,0xfe,local_14 << 1);
               }
               local_28 = (uint)(local_34 <= sStack00000024);

@@ -50,6 +50,18 @@ void RtlpPageHeapCreateHeap(void)
 }
 
 
+// 8305EC48  RtlpPageHeapFreeHeap  (line unknown)
+
+undefined1 RtlpPageHeapFreeHeap(void)
+
+{
+  undefined1 uVar1;
+  
+  uVar1 = _Free_PageHeap__QBA_NPAX_Z();
+  return uVar1;
+}
+
+
 // 8305EC78  RtlpPageHeapSetAttributesOnHeapAlloc  (line unknown)
 
 void RtlpPageHeapSetAttributesOnHeapAlloc(undefined8 param_1,undefined8 param_2)
@@ -60,5 +72,17 @@ void RtlpPageHeapSetAttributesOnHeapAlloc(undefined8 param_1,undefined8 param_2)
   uVar1 = _Get_PageHeap__SAPAV1_PAX_Z();
   _SetAttributes_PageHeap__QBAXPAXK_Z(uVar1,param_1,param_2);
   return;
+}
+
+
+// 8305ECC0  RtlpPageHeapValidateHeap  (line unknown)
+
+undefined1 RtlpPageHeapValidateHeap(void)
+
+{
+  undefined1 uVar1;
+  
+  uVar1 = _Validate_PageHeap__QBA_NPAX_Z();
+  return uVar1;
 }
 

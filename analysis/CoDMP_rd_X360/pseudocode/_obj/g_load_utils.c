@@ -262,23 +262,20 @@ void _G_NewString__YAIPBD_Z(char *param_1)
 }
 
 
-// 826A42D0  vtos  (line unknown)
+// 826A42D0  ?vtos@@YAPADABTvec3_t@@@Z  (line unknown)
 // global DAT_83ea4b00 83ea4b00 HighGlobal uint (4)
 
-/* char * __cdecl vtos(union vec3_t const &) */
-
-char * vtos(vec3_t *param_1)
+int _vtos__YAPADABTvec3_t___Z(float *param_1)
 
 {
-  char *pcVar1;
-  vec3_t *pvStack00000014;
+  int iVar1;
+  float *pfStack00000014;
   
-  pcVar1 = (char *)(DAT_83ea4b00 * 0x20 + -0x7c15b600);
+  iVar1 = DAT_83ea4b00 * 0x20 + -0x7c15b600;
   DAT_83ea4b00 = DAT_83ea4b00 + 1 & 7;
-  pvStack00000014 = param_1;
+  pfStack00000014 = param_1;
   _Com_sprintf__YAHPADHPBDZZ
-            (pcVar1,0x20,0xffffffff8206fafc,(int)*(float *)param_1,(int)*(float *)(param_1 + 4),
-             (int)*(float *)(param_1 + 8));
-  return pcVar1;
+            (iVar1,0x20,0xffffffff8206fafc,(int)*param_1,(int)param_1[1],(int)param_1[2]);
+  return iVar1;
 }
 

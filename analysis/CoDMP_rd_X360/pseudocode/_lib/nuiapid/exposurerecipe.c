@@ -114,20 +114,147 @@ void _SetOwner_ExposureRecipe_TrueColor__QAAXW4_NUIP_CAMERA_OWNER___Z
 
 // 82F83740  ?InitExposureRecipeFromCamera@ExposureRecipe@TrueColor@@QAAJPAW4RecipeAction@2@@Z  (line unknown)
 
-void _InitExposureRecipeFromCamera_ExposureRecipe_TrueColor__QAAJPAW4RecipeAction_2__Z(void)
+/* WARNING: Type propagation algorithm not settling */
+
+void _InitExposureRecipeFromCamera_ExposureRecipe_TrueColor__QAAJPAW4RecipeAction_2__Z
+               (undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  undefined4 uVar1;
+  undefined8 in_r0;
+  undefined4 *puVar2;
+  longlong lVar3;
+  double dVar4;
+  double dVar5;
+  double dVar6;
+  float local_40;
+  float local_3c [15];
+  
+  puVar2 = (undefined4 *)__savegprlr_28();
+  if ((param_2 & 0xffffffff) == 0) {
+    lVar3 = -0x7ff8ffa9;
+  }
+  else {
+    uVar1 = *puVar2;
+    dVar6 = 0.0;
+    local_40 = 0.0;
+    local_3c[0] = 0.0;
+    local_3c[1] = 0.0;
+    local_3c[2] = 0.0;
+    lVar3 = _NuipCameraSynchronizePropertyChangesBegin__YAJW4_NUI_CAMERA_TYPE__W4_NUIP_CAMERA_OWNER___Z
+                      (0,uVar1);
+    if ((-1 < lVar3) && (lVar3 = NuipCameraGetPropertyF(0,*puVar2,0,&local_40), -1 < lVar3)) {
+      dVar5 = (double)(float)puVar2[5];
+      dVar4 = (double)(local_40 * 0.001);
+      local_40 = local_40 * 0.001;
+      if (dVar4 < dVar5) {
+        dVar4 = dVar5;
+        local_40 = (float)puVar2[5];
+      }
+      if (dVar4 <= dVar6) {
+        trapWord(0x1f,in_r0,0x19);
+      }
+      lVar3 = NuipCameraGetPropertyF(0,*puVar2,7,local_3c);
+      if (((-1 < lVar3) && (lVar3 = NuipCameraGetPropertyF(0,*puVar2,6,local_3c + 1), -1 < lVar3))
+         && (lVar3 = NuipCameraGetPropertyF(0,*puVar2,8,local_3c + 2), -1 < lVar3)) {
+        puVar2[4] = local_40;
+        dVar6 = pow(2.0,(double)local_3c[0]);
+        puVar2[2] = (float)dVar6;
+        puVar2[3] = 0x41f00000;
+        *(undefined4 *)param_2 = 0;
+      }
+    }
+    _NuipCameraSynchronizePropertyChangesEnd__YAJW4_NUI_CAMERA_TYPE__W4_NUIP_CAMERA_OWNER___Z
+              (0,uVar1);
+  }
+  __restgprlr_28(lVar3);
+  return;
 }
 
 
 // 82F83890  ?SetExposureRecipeToCamera@ExposureRecipe@TrueColor@@QAAJMMMPAW4RecipeAction@2@@Z  (line unknown)
 
-void _SetExposureRecipeToCamera_ExposureRecipe_TrueColor__QAAJMMMPAW4RecipeAction_2__Z(void)
+void _SetExposureRecipeToCamera_ExposureRecipe_TrueColor__QAAJMMMPAW4RecipeAction_2__Z
+               (undefined8 param_1,double param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
+  int iVar1;
+  int *piVar3;
+  longlong lVar2;
+  undefined8 in_r7;
+  int iVar4;
+  double _X;
+  double dVar5;
+  double dVar6;
+  double dVar7;
+  double dVar8;
+  double dVar9;
+  double dVar10;
+  double dVar11;
+  double dVar12;
+  
   __savegprlr_28();
+  piVar3 = (int *)__savefpr_28();
+  dVar8 = (double)(float)(param_2 * 1000.0);
+  if ((*piVar3 != 1) && ((double)*(float *)(&DAT_8563632c + *piVar3 * 0x30) < param_2)) {
+    dVar8 = (double)(float)((double)*(float *)(&DAT_8563632c + *piVar3 * 0x30) * 1000.0);
+  }
+  dVar5 = log10(_X);
+  dVar12 = (double)(float)dVar5;
+  dVar6 = log10(2.0);
+  iVar1 = *piVar3;
+  iVar4 = iVar1 * 0x30;
+  dVar5 = (double)(float)(dVar12 / (double)(float)dVar6);
+  if ((double)*(float *)(&DAT_85636324 + iVar4) < (double)(float)(dVar12 / (double)(float)dVar6)) {
+    dVar5 = (double)*(float *)(&DAT_85636324 + iVar4);
+  }
+  if (dVar5 < (double)*(float *)(&DAT_85636328 + iVar4)) {
+    dVar5 = (double)*(float *)(&DAT_85636328 + iVar4);
+  }
+  dVar9 = (double)(float)((double)*(float *)(&DAT_85636320 + iVar4) + dVar5);
+  dVar12 = 6.0;
+  dVar11 = (double)(float)((double)*(float *)(&DAT_8563631c + iVar4) + dVar5);
+  dVar6 = dVar12;
+  if (dVar9 < 6.0) {
+    dVar6 = dVar9;
+  }
+  dVar7 = -6.0;
+  dVar10 = dVar7;
+  if ((-6.0 < dVar6) && (dVar10 = dVar9, 6.0 <= dVar9)) {
+    dVar10 = dVar12;
+  }
+  dVar6 = dVar12;
+  if (dVar11 < 6.0) {
+    dVar6 = dVar11;
+  }
+  dVar9 = dVar7;
+  if ((-6.0 < dVar6) && (dVar9 = dVar11, 6.0 <= dVar11)) {
+    dVar9 = dVar12;
+  }
+  dVar6 = dVar12;
+  if (dVar5 < 6.0) {
+    dVar6 = dVar5;
+  }
+  if ((-6.0 < dVar6) && (dVar7 = dVar5, 6.0 <= dVar5)) {
+    dVar7 = dVar12;
+  }
+  lVar2 = _NuipCameraSynchronizePropertyChangesBegin__YAJW4_NUI_CAMERA_TYPE__W4_NUIP_CAMERA_OWNER___Z
+                    (0,iVar1);
+  if (((lVar2 < 0) ||
+      (lVar2 = _NuipCameraSetExposureTime__YAJW4_NUIP_CAMERA_OWNER__M_Z(dVar8,*piVar3), lVar2 < 0))
+     || (lVar2 = _NuipCameraSetGains__YAJW4_NUIP_CAMERA_OWNER__MMM_Z(dVar9,dVar7,dVar10,*piVar3),
+        lVar2 < 0)) {
+    _NuipCameraSynchronizePropertyChangesEnd__YAJW4_NUI_CAMERA_TYPE__W4_NUIP_CAMERA_OWNER___Z
+              (0,iVar1);
+  }
+  else {
+    _NuipCameraSynchronizePropertyChangesEnd__YAJW4_NUI_CAMERA_TYPE__W4_NUIP_CAMERA_OWNER___Z
+              (0,iVar1);
+    lVar2 = _InitExposureRecipeFromCamera_ExposureRecipe_TrueColor__QAAJPAW4RecipeAction_2__Z
+                      (piVar3,in_r7);
+  }
+  __restfpr_28(lVar2);
+  __restgprlr_28();
+  return;
 }
 

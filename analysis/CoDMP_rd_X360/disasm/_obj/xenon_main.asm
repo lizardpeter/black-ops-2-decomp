@@ -429,7 +429,7 @@ LAB_82a30528:
 ; 82A30538  ?Sys_LoadingKeepAlive@@YAXXZ  (line unknown)
   82A30538  4E800020             blr
 
-; 82A30540  Sys_GetEvent  (line unknown)
+; 82A30540  ?Sys_GetEvent@@YA?AUsysEvent_t@@XZ  (line unknown)
   82A30540  7D8802A6             mfspr r12,LR
   82A30544  9181FFF8             stw r12,-0x8(r1)
   82A30548  9421FF70             stwu r1,-0x90(r1)
@@ -1462,3 +1462,37 @@ LAB_82a31254:
   82A31410  38800000             li r4,0x0
   82A31414  38610051             addi r3,r1,0x51
   82A31418  486EF9F9             bl 0x83120e10
+  82A3141C  38600014             li r3,0x14
+  82A31420  48A41EE9             bl 0x83473308
+  82A31424  5467043E             rlwinm r7,r3,0x0,0x10,0x1f
+  82A31428  90E10070             stw r7,0x70(r1)
+  82A3142C  38A10070             addi r5,r1,0x70
+  82A31430  38810050             addi r4,r1,0x50
+  82A31434  38600014             li r3,0x14
+  82A31438  48A41EC1             bl 0x834732f8
+  82A3143C  38610050             addi r3,r1,0x50
+  82A31440  4BF6B2D9             bl 0x8299c718
+  82A31444  80C1009C             lwz r6,0x9c(r1)
+  82A31448  F8660000             std r3,0x0(r6)
+  82A3144C  38A00000             li r5,0x0
+  82A31450  98A10060             stb r5,0x60(r1)
+  82A31454  38A0000C             li r5,0xc
+  82A31458  38800000             li r4,0x0
+  82A3145C  38610061             addi r3,r1,0x61
+  82A31460  486EF9B1             bl 0x83120e10
+  82A31464  38810060             addi r4,r1,0x60
+  82A31468  38600000             li r3,0x0
+  82A3146C  48A41E7D             bl 0x834732e8
+  82A31470  38610060             addi r3,r1,0x60
+  82A31474  4BF6B2A5             bl 0x8299c718
+  82A31478  808100A4             lwz r4,0xa4(r1)
+  82A3147C  F8640000             std r3,0x0(r4)
+  82A31480  3C608200             lis r3,-0x7e00
+  82A31484  81630C38             lwz r11,0xc38(r3)
+  82A31488  A14B0004             lhz r10,0x4(r11)
+  82A3148C  812100AC             lwz r9,0xac(r1)
+  82A31490  91490000             stw r10,0x0(r9)
+  82A31494  38210080             addi r1,r1,0x80
+  82A31498  8181FFF8             lwz r12,-0x8(r1)
+  82A3149C  7D8803A6             mtspr LR,r12
+  82A314A0  4E800020             blr

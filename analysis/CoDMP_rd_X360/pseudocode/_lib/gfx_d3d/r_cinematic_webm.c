@@ -827,14 +827,11 @@ undefined8 _R_Cinematic_GetWebmFunctions__YAPAUMoviePlayerFunctions__XZ(void)
 }
 
 
-// 833972F8  R_Cinematic_WebmGetTextureBytesUsed  (line unknown)
+// 833972F8  ?R_Cinematic_WebmGetTextureBytesUsed@@YAHXZ  (line unknown)
 // global DAT_85afc7a0 85afc7a0 HighGlobal int (4)
 // global PTR_?GetMaxTextureBytesNeeded@WebmMoviePlayer@@YAIXZ_834f553c 834f553c HighGlobal undefined * (4)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* int __cdecl R_Cinematic_WebmGetTextureBytesUsed(void) */
-
-int R_Cinematic_WebmGetTextureBytesUsed(void)
+undefined4 _R_Cinematic_WebmGetTextureBytesUsed__YAHXZ(void)
 
 {
   undefined4 local_10;

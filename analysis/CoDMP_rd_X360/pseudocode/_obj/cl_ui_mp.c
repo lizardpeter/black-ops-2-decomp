@@ -44,11 +44,9 @@ bool _CL_AllowPopup__YA_NW4LocalClientNum_t___Z(undefined4 param_1)
 }
 
 
-// 824FA298  LAN_ResetPings  (line unknown)
+// 824FA298  ?LAN_ResetPings@@YAXH@Z  (line unknown)
 
-/* void __cdecl LAN_ResetPings(int) */
-
-void LAN_ResetPings(int param_1)
+void _LAN_ResetPings__YAXH_Z(int param_1)
 
 {
   undefined *local_10;

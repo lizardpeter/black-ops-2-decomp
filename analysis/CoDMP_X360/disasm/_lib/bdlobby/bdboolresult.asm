@@ -54,6 +54,22 @@ LAB_82c2c9f0:
 ; 82C2CA18  ?deserialize@bdBoolResult@@UAA_NV?$bdReference@VbdByteBuffer@@@@@Z  (line unknown)
   82C2CA18  7D8802A6             mfspr r12,LR
   82C2CA1C  480D4021             bl 0x82d00a3c
+  82C2CA20  3BE1FF90             subi r31,r1,0x70
+  82C2CA24  9421FF90             stwu r1,-0x70(r1)
+  82C2CA28  7C9E2378             or r30,r4,r4
+  82C2CA2C  909F008C             stw r4,0x8c(r31)
+  82C2CA30  38830004             addi r4,r3,0x4
+  82C2CA34  807E0000             lwz r3,0x0(r30)
+  82C2CA38  4BFE4DF9             bl 0x82c11830
+  82C2CA3C  546B063E             rlwinm r11,r3,0x0,0x18,0x1f
+  82C2CA40  314BFFFF             subic r10,r11,0x1
+  82C2CA44  7D6A5910             subfe r11,r10,r11
+  82C2CA48  557D063E             rlwinm r29,r11,0x0,0x18,0x1f
+  82C2CA4C  7FC3F378             or r3,r30,r30
+  82C2CA50  4B829BF9             bl 0x82456648
+  82C2CA54  7FA3EB78             or r3,r29,r29
+  82C2CA58  383F0070             addi r1,r31,0x70
+  82C2CA5C  480D4030             b 0x82d00a8c
 
 ; 82C2CA60  __unwind$71108  (line unknown)
   82C2CA60  3BECFF90             subi r31,r12,0x70

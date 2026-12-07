@@ -3,3 +3,33 @@
 ; 822AF9B0  mp_sub  (line unknown)
   822AF9B0  7D8802A6             mfspr r12,LR
   822AF9B4  48A51089             bl 0x82d00a3c
+  822AF9B8  9421FF90             stwu r1,-0x70(r1)
+  822AF9BC  83A30008             lwz r29,0x8(r3)
+  822AF9C0  7C7F1B78             or r31,r3,r3
+  822AF9C4  81640008             lwz r11,0x8(r4)
+  822AF9C8  7C9E2378             or r30,r4,r4
+  822AF9CC  7F1D5800             cmpw cr6,r29,r11
+  822AF9D0  419A0014             beq cr6,0x822af9e4
+  822AF9D4  93A50008             stw r29,0x8(r5)
+  822AF9D8  48001CF9             bl 0x822b16d0
+  822AF9DC  38210070             addi r1,r1,0x70
+  822AF9E0  48A510AC             b 0x82d00a8c
+LAB_822af9e4:
+  822AF9E4  48001C6D             bl 0x822b1650
+  822AF9E8  2F03FFFF             cmpwi cr6,r3,-0x1
+  822AF9EC  419A001C             beq cr6,0x822afa08
+  822AF9F0  93A50008             stw r29,0x8(r5)
+  822AF9F4  7FC4F378             or r4,r30,r30
+  822AF9F8  7FE3FB78             or r3,r31,r31
+  822AF9FC  48001E6D             bl 0x822b1868
+  822AFA00  38210070             addi r1,r1,0x70
+  822AFA04  48A51088             b 0x82d00a8c
+LAB_822afa08:
+  822AFA08  7FAB0034             cntlzw r11,r29
+  822AFA0C  7FE4FB78             or r4,r31,r31
+  822AFA10  556ADFFE             rlwinm r10,r11,0x1b,0x1f,0x1f
+  822AFA14  7FC3F378             or r3,r30,r30
+  822AFA18  91450008             stw r10,0x8(r5)
+  822AFA1C  48001E4D             bl 0x822b1868
+  822AFA20  38210070             addi r1,r1,0x70
+  822AFA24  48A51068             b 0x82d00a8c

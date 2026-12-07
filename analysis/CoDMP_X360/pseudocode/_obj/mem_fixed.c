@@ -2,11 +2,61 @@
 
 // 826D2990  ?Hunk_FixedInit@@YAPAUHunkUser@@PAXHW4HU_ALLOCATION_SCHEME@@K0PBDH@Z  (line unknown)
 
-void _Hunk_FixedInit__YAPAUHunkUser__PAXHW4HU_ALLOCATION_SCHEME__K0PBDH_Z(void)
+void _Hunk_FixedInit__YAPAUHunkUser__PAXHW4HU_ALLOCATION_SCHEME__K0PBDH_Z
+               (undefined8 param_1,ulonglong param_2,undefined4 param_3,ulonglong param_4,
+               uint *param_5,undefined4 param_6,undefined4 param_7)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_23();
+  undefined8 in_r0;
+  undefined4 *puVar1;
+  char cVar2;
+  longlong lVar3;
+  uint uVar4;
+  int *piVar5;
+  
+  puVar1 = (undefined4 *)__savegprlr_23();
+  if (((param_4 & 2) == 0) &&
+     (cVar2 = Assert_MyHandler(0xffffffff820e24d4,0x1e,0,0xffffffff820e235c,0xffffffff8225c6da),
+     cVar2 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if (((param_2 & 0xffffffff) < 0x29) &&
+     (cVar2 = Assert_MyHandler(0xffffffff820e24d4,0x1f,0,0xffffffff820e249c,0xffffffff8225c6da),
+     cVar2 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  uVar4 = *param_5;
+  if ((uVar4 != (uVar4 - 1 & uVar4)) &&
+     (cVar2 = Assert_MyHandler(0xffffffff820e24d4,0x20,0,0xffffffff820e2448,0xffffffff8225c6da),
+     cVar2 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  puVar1[2] = param_6;
+  *puVar1 = param_3;
+  puVar1[1] = (int)param_4;
+  puVar1[3] = param_7;
+  puVar1[4] = (int)param_2;
+  uVar4 = *param_5;
+  if ((int)uVar4 < 4) {
+    uVar4 = 4;
+  }
+  puVar1[5] = uVar4;
+  piVar5 = puVar1 + 9;
+  puVar1[6] = piVar5;
+  lVar3 = (param_2 - 0x24 & 0xffffffff) / (ulonglong)(uVar4 + 4) - 1;
+  if (0 < lVar3) {
+    do {
+      *piVar5 = (int)piVar5 + puVar1[5];
+      lVar3 = lVar3 + -1;
+    } while (lVar3 != 0);
+  }
+  *piVar5 = 0;
+  if ((param_4 & 0x10) != 0) {
+    puVar1[7] = 0;
+    puVar1[8] = 0;
+  }
+  __restgprlr_23(puVar1);
+  return;
 }
 
 

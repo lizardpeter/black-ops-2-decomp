@@ -2,11 +2,18 @@
 
 // 82C29D98  ??0bdFileData@@QAA@PAXI@Z  (line unknown)
 
-void __0bdFileData__QAA_PAXI_Z(void)
+void __0bdFileData__QAA_PAXI_Z(undefined8 param_1,undefined4 param_2,undefined4 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined4 *puVar1;
+  
+  puVar1 = (undefined4 *)__savegprlr_29();
+  __0bdTaskResult__QAA_XZ();
+  puVar1[1] = param_2;
+  puVar1[2] = param_3;
+  *puVar1 = &bdFileData::_vftable_;
+  __restgprlr_29(puVar1);
+  return;
 }
 
 
@@ -48,11 +55,19 @@ void * __thiscall bdFileData::_scalar_deleting_destructor_(bdFileData *this,uint
 
 // 82C29E50  ?deserialize@bdFileData@@UAA_NV?$bdReference@VbdByteBuffer@@@@@Z  (line unknown)
 
-void _deserialize_bdFileData__UAA_NV__bdReference_VbdByteBuffer_____Z(void)
+void _deserialize_bdFileData__UAA_NV__bdReference_VbdByteBuffer_____Z
+               (undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  int iVar2;
+  undefined8 uVar1;
+  
+  iVar2 = __savegprlr_29();
+  uVar1 = _readBlob_bdByteBuffer__QAA_NQAEAAI_Z
+                    (*(undefined4 *)param_2,*(undefined4 *)(iVar2 + 4),iVar2 + 8);
+  __1__bdReference_VbdByteBuffer____QAA_XZ(param_2);
+  __restgprlr_29(uVar1);
+  return;
 }
 
 

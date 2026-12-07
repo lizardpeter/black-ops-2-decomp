@@ -626,7 +626,7 @@ LAB_8296f7dc:
   8296F7E4  7D8803A6             mtspr LR,r12
   8296F7E8  4E800020             blr
 
-; 8296F7F0  SetCurveBSpline  (line unknown)
+; 8296F7F0  ?SetCurveBSpline@cCurveManager@@SAXH@Z  (line unknown)
   8296F7F0  7D8802A6             mfspr r12,LR
   8296F7F4  9181FFF8             stw r12,-0x8(r1)
   8296F7F8  9421FFA0             stwu r1,-0x60(r1)

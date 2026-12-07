@@ -21,8 +21,41 @@ HANDLE CreateSemaphoreA(LPSECURITY_ATTRIBUTES lpSemaphoreAttributes,LONG lInitia
                        LONG lMaximumCount,LPCSTR lpName)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29(lpSemaphoreAttributes,lInitialCount,lMaximumCount,lpName);
+  undefined8 uVar1;
+  int iVar2;
+  DWORD dwErrCode;
+  HANDLE pvVar3;
+  longlong lVar4;
+  longlong lVar5;
+  ulonglong uVar6;
+  undefined4 local_40 [2];
+  undefined1 auStack_38 [8];
+  undefined1 auStack_30 [48];
+  
+  uVar6 = (ulonglong)(int)lpName;
+  lVar5 = (longlong)lMaximumCount;
+  lVar4 = (longlong)lInitialCount;
+  __savegprlr_29(lpSemaphoreAttributes,lVar4,lVar5);
+  if ((uVar6 & 0xffffffff) == 0) {
+    uVar1 = 0;
+  }
+  else {
+    uVar1 = XapiFormatObjectAttributes(auStack_30,auStack_38,uVar6);
+  }
+  iVar2 = NtCreateSemaphore(local_40,uVar1,lVar4,lVar5);
+  if (iVar2 < 0) {
+    XapiSetLastNTError();
+    local_40[0] = 0;
+  }
+  else {
+    dwErrCode = 0xb7;
+    if (iVar2 != 0x40000000) {
+      dwErrCode = 0;
+    }
+    SetLastError(dwErrCode);
+  }
+  pvVar3 = (HANDLE)__restgprlr_29(local_40[0]);
+  return pvVar3;
 }
 
 
@@ -31,7 +64,20 @@ HANDLE CreateSemaphoreA(LPSECURITY_ATTRIBUTES lpSemaphoreAttributes,LONG lInitia
 BOOL ReleaseSemaphore(HANDLE hSemaphore,LONG lReleaseCount,LPLONG lpPreviousCount)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29(hSemaphore,lReleaseCount,lpPreviousCount);
+  undefined8 uVar1;
+  int iVar2;
+  BOOL BVar3;
+  longlong lVar4;
+  longlong lVar5;
+  
+  lVar5 = (longlong)(int)lpPreviousCount;
+  lVar4 = (longlong)lReleaseCount;
+  uVar1 = __savegprlr_29(hSemaphore,lVar4,lVar5);
+  iVar2 = NtReleaseSemaphore(uVar1,lVar4,lVar5);
+  if (iVar2 < 0) {
+    XapiSetLastNTError();
+  }
+  BVar3 = __restgprlr_29(iVar2 >= 0);
+  return BVar3;
 }
 

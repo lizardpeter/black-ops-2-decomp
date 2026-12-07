@@ -50,21 +50,20 @@ char _appendBuffer_bdBytePacker__SA_NPAXIIAAIQBXI_Z
 }
 
 
-// 831A2420  appendEncodedUInt16  (line unknown)
+// 831A2420  ?appendEncodedUInt16@bdBytePacker@@SA_NPAXIIAAIG@Z  (line unknown)
 
-/* public: static bool __cdecl bdBytePacker::appendEncodedUInt16(void *,unsigned int,unsigned
-   int,unsigned int &,unsigned short) */
-
-bool bdBytePacker::appendEncodedUInt16
-               (void *param_1,uint param_2,uint param_3,uint *param_4,ushort param_5)
+ulonglong _appendEncodedUInt16_bdBytePacker__SA_NPAXIIAAIG_Z
+                    (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 *param_4,
+                    ushort param_5)
 
 {
-  char cVar1;
-  undefined1 uVar2;
-  void *pvStack00000014;
-  uint uStack0000001c;
-  uint uStack00000024;
-  uint *puStack0000002c;
+  byte bVar1;
+  char cVar3;
+  ulonglong uVar2;
+  undefined4 uStack00000014;
+  undefined4 uStack0000001c;
+  undefined4 uStack00000024;
+  undefined4 *puStack0000002c;
   ushort uStack00000036;
   byte local_20;
   undefined1 local_1f;
@@ -72,7 +71,7 @@ bool bdBytePacker::appendEncodedUInt16
   undefined1 local_1d;
   uint local_1c;
   
-  pvStack00000014 = param_1;
+  uStack00000014 = param_1;
   uStack0000001c = param_2;
   uStack00000024 = param_3;
   puStack0000002c = param_4;
@@ -89,21 +88,22 @@ bool bdBytePacker::appendEncodedUInt16
     local_1e = 1;
     local_20 = (byte)(uStack00000036 >> 8) | 0x80;
     local_1f = (undefined1)uStack00000036;
-    cVar1 = ___appendBasicType_E_bdBytePacker__SA_NPAXIIAAIABE_Z
-                      (pvStack00000014,uStack0000001c,uStack00000024,puStack0000002c,&local_20);
-    local_1e = cVar1 != '\0';
+    cVar3 = ___appendBasicType_E_bdBytePacker__SA_NPAXIIAAIABE_Z
+                      (uStack00000014,uStack0000001c,uStack00000024,puStack0000002c,&local_20);
+    local_1e = cVar3 != '\0';
     local_1c = (uint)(byte)local_1e;
     if (((bool)local_1e) &&
-       (cVar1 = ___appendBasicType_E_bdBytePacker__SA_NPAXIIAAIABE_Z
-                          (pvStack00000014,uStack0000001c,*puStack0000002c,puStack0000002c,&local_1f
-                          ), cVar1 != '\0')) {
-      uVar2 = 1;
+       (cVar3 = ___appendBasicType_E_bdBytePacker__SA_NPAXIIAAIABE_Z
+                          (uStack00000014,uStack0000001c,*puStack0000002c,puStack0000002c,&local_1f)
+       , cVar3 != '\0')) {
+      bVar1 = 1;
     }
     else {
-      uVar2 = 0;
+      bVar1 = 0;
     }
+    uVar2 = (ulonglong)bVar1;
   }
-  return (bool)uVar2;
+  return uVar2;
 }
 
 

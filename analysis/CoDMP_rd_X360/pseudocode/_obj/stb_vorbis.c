@@ -1190,13 +1190,14 @@ vorbis_decode_packet_rest
       }
       for (local_b0c = 0; (int)local_b0c < *(int *)(iStack00000014 + 4); local_b0c = local_b0c + 1)
       {
-        if (aiStack_6f0[local_b0c] != 0) {
-                    /* WARNING: Subroutine does not return */
+        if (aiStack_6f0[local_b0c] == 0) {
+          do_floor(iStack00000014,local_6fc,local_b0c,local_700,
+                   *(undefined4 *)(iStack00000014 + 0x330 + local_b0c * 4),
+                   *(undefined4 *)(iStack00000014 + 0x3f4 + local_b0c * 4),0);
+        }
+        else {
           memset(*(void **)(iStack00000014 + 0x330 + local_b0c * 4),0,local_6f4 << 2);
         }
-        do_floor(iStack00000014,local_6fc,local_b0c,local_700,
-                 *(undefined4 *)(iStack00000014 + 0x330 + local_b0c * 4),
-                 *(undefined4 *)(iStack00000014 + 0x3f4 + local_b0c * 4),0);
       }
       for (local_b0c = 0; (int)local_b0c < *(int *)(iStack00000014 + 4); local_b0c = local_b0c + 1)
       {
@@ -1566,268 +1567,277 @@ int predict_point(int param_1,int param_2,int param_3,int param_4,int param_5)
 
 // 829B0CF8  decode_residue  (line unknown)
 
-void decode_residue(int param_1,int param_2,uint param_3,int param_4,int param_5,int param_6)
+int * decode_residue(int *param_1,int param_2,int *param_3,int *param_4,int param_5,int param_6)
 
 {
   short sVar1;
-  undefined4 uVar2;
+  int iVar2;
   int iVar3;
   int *piVar4;
-  int iVar5;
+  int *piVar5;
   int iVar6;
-  uint uVar7;
-  int *piVar8;
-  uint uVar9;
-  int iStack00000014;
+  int iVar7;
+  uint uVar8;
+  int *piVar9;
+  uint uVar10;
+  int *piStack00000014;
   int iStack0000001c;
-  uint uStack00000024;
-  int iStack0000002c;
+  int *piStack00000024;
+  int *piStack0000002c;
   int iStack00000034;
   int iStack0000003c;
   undefined1 *local_160 [20];
   undefined1 local_110 [8];
-  int local_108;
+  int *local_108;
   int local_ec;
-  uint local_e8;
-  int local_e0;
+  int *local_e8;
+  int *local_e0;
   int local_dc;
   undefined1 local_d4 [4];
   undefined1 local_d0 [4];
-  int local_cc;
+  int *local_cc;
   undefined1 local_ac [4];
   undefined1 local_a8 [4];
   int local_a4;
   undefined1 local_84 [4];
   undefined1 local_80 [4];
   int local_7c;
-  int local_60;
+  int *local_60;
   int local_5c;
-  int local_58;
+  int *local_58;
   undefined1 *local_24;
   
-  piVar8 = (int *)(*(int *)(param_1 + 0x19c) + param_5 * 0x18);
-  sVar1 = *(short *)(param_1 + 0x11c + param_5 * 2);
-  iVar3 = *(int *)(*(int *)(param_1 + 0x8c) + (uint)*(byte *)((int)piVar8 + 0xd) * 0x830);
-  uVar7 = (uint)(piVar8[1] - *piVar8) / (uint)piVar8[2];
-  trapWord(6,(ulonglong)(uint)piVar8[2],0);
-  uVar2 = *(undefined4 *)(param_1 + 0x6c);
-  iStack00000014 = param_1;
+  piVar9 = (int *)(param_1[0x67] + param_5 * 0x18);
+  sVar1 = *(short *)((int)param_1 + param_5 * 2 + 0x11c);
+  iVar3 = *(int *)(param_1[0x23] + (uint)*(byte *)((int)piVar9 + 0xd) * 0x830);
+  uVar8 = (uint)(piVar9[1] - *piVar9) / (uint)piVar9[2];
+  trapWord(6,(ulonglong)(uint)piVar9[2],0);
+  iVar2 = param_1[0x1b];
+  piStack00000014 = param_1;
   iStack0000001c = param_2;
-  uStack00000024 = param_3;
-  iStack0000002c = param_4;
+  piStack00000024 = param_3;
+  piStack0000002c = param_4;
   iStack00000034 = param_5;
   iStack0000003c = param_6;
   local_160[0] = (undefined1 *)register0x0000000c;
-  if (*(int *)(param_1 + 0x60) == 0) {
-    uVar9 = -(*(int *)(param_1 + 4) * (uVar7 * 4 + 4)) & 0xfffffff0;
+  if (param_1[0x18] == 0) {
+    uVar10 = -(param_1[1] * (uVar8 * 4 + 4)) & 0xfffffff0;
     _RtlCheckStack12();
-    *(undefined1 **)((int)local_160 + uVar9) = local_160[0];
-    local_24 = local_110 + uVar9;
+    *(undefined1 **)((int)local_160 + uVar10) = local_160[0];
+    local_24 = local_110 + uVar10;
   }
   else {
     local_24 = (undefined1 *)
-               setup_temp_malloc(param_1,(longlong)*(int *)(param_1 + 4) *
-                                         (longlong)(int)(uVar7 * 4 + 4));
+               setup_temp_malloc(param_1,(longlong)param_1[1] * (longlong)(int)(uVar8 * 4 + 4));
   }
-  piVar4 = (int *)make_block_array(local_24,*(undefined4 *)(iStack00000014 + 4),uVar7 << 2);
-  for (local_108 = 0; local_108 < (int)uStack00000024; local_108 = local_108 + 1) {
-    if (*(char *)(iStack0000003c + local_108) == '\0') {
-                    /* WARNING: Subroutine does not return */
-      memset(*(void **)(iStack0000001c + local_108 * 4),0,iStack0000002c << 2);
+  piVar4 = (int *)make_block_array(local_24,piStack00000014[1],uVar8 << 2);
+  local_60 = piVar4;
+  for (local_108 = (int *)0x0; (int)local_108 < (int)piStack00000024;
+      local_108 = (int *)((int)local_108 + 1)) {
+    local_60 = local_108;
+    if (*(char *)(iStack0000003c + (int)local_108) == '\0') {
+      local_60 = memset(*(void **)(iStack0000001c + (int)local_108 * 4),0,(int)piStack0000002c << 2)
+      ;
     }
   }
-  if ((sVar1 == 2) && (uStack00000024 != 1)) {
-    for (local_e8 = 0;
-        ((int)local_e8 < (int)uStack00000024 && (*(char *)(iStack0000003c + local_e8) != '\0'));
-        local_e8 = local_e8 + 1) {
+  if ((sVar1 == 2) && (piStack00000024 != (int *)0x1)) {
+    piVar5 = piStack0000002c;
+    for (local_e8 = (int *)0x0;
+        ((int)local_e8 < (int)piStack00000024 &&
+        (piVar5 = (int *)(uint)*(byte *)(iStack0000003c + (int)local_e8),
+        *(byte *)(iStack0000003c + (int)local_e8) != 0)); local_e8 = (int *)((int)local_e8 + 1)) {
     }
-    if (local_e8 != uStack00000024) {
+    if (local_e8 != piStack00000024) {
       for (local_ec = 0; local_ec < 8; local_ec = local_ec + 1) {
-        local_e0 = 0;
+        local_e0 = (int *)0x0;
         local_dc = 0;
-        if (uStack00000024 == 2) {
-          while (local_e0 < (int)uVar7) {
+        piVar5 = piStack00000024;
+        if (piStack00000024 == (int *)0x2) {
+          while ((int)local_e0 < (int)uVar8) {
             if (local_ec == 0) {
-              iVar6 = *(int *)(iStack00000014 + 0x8c) + (uint)*(byte *)((int)piVar8 + 0xd) * 0x830;
-              if ((*(int *)(iStack00000014 + 0x584) < 10) &&
-                 (*(int *)(iStack00000014 + 0x584) < 0x19)) {
-                if (*(int *)(iStack00000014 + 0x584) == 0) {
-                  *(undefined4 *)(iStack00000014 + 0x580) = 0;
+              iVar7 = piStack00000014[0x23] + (uint)*(byte *)((int)piVar9 + 0xd) * 0x830;
+              if ((piStack00000014[0x161] < 10) && (piStack00000014[0x161] < 0x19)) {
+                if (piStack00000014[0x161] == 0) {
+                  piStack00000014[0x160] = 0;
                 }
                 do {
-                  if (((*(int *)(iStack00000014 + 0x578) != 0) &&
-                      (*(char *)(iStack00000014 + 0x570) == '\0')) ||
-                     (iVar5 = get8_packet_raw(iStack00000014), iVar5 == -1)) break;
-                  *(int *)(iStack00000014 + 0x580) =
-                       *(int *)(iStack00000014 + 0x580) +
-                       (iVar5 << (*(uint *)(iStack00000014 + 0x584) & 0x3f));
-                  *(int *)(iStack00000014 + 0x584) = *(int *)(iStack00000014 + 0x584) + 8;
-                } while (*(int *)(iStack00000014 + 0x584) < 0x19);
+                  if (((piStack00000014[0x15e] != 0) && (*(char *)(piStack00000014 + 0x15c) == '\0')
+                      ) || (iVar6 = get8_packet_raw(piStack00000014), iVar6 == -1)) break;
+                  piStack00000014[0x160] =
+                       piStack00000014[0x160] + (iVar6 << (piStack00000014[0x161] & 0x3fU));
+                  piStack00000014[0x161] = piStack00000014[0x161] + 8;
+                } while (piStack00000014[0x161] < 0x19);
               }
-              local_cc = (int)*(short *)(iVar6 + 0x24 +
-                                        (*(uint *)(iStack00000014 + 0x580) & 0x3ff) * 2);
-              if (local_cc < 0) {
-                local_cc = codebook_decode_scalar_raw(iStack00000014,iVar6);
+              local_cc = (int *)(int)*(short *)(iVar7 + 0x24 + (piStack00000014[0x160] & 0x3ffU) * 2
+                                               );
+              if ((int)local_cc < 0) {
+                local_cc = (int *)codebook_decode_scalar_raw(piStack00000014,iVar7);
+                piVar5 = local_cc;
               }
               else {
-                uVar9 = (uint)*(byte *)(*(int *)(iVar6 + 8) + local_cc);
-                *(uint *)(iStack00000014 + 0x580) =
-                     *(uint *)(iStack00000014 + 0x580) >> (uVar9 & 0x3f);
-                *(uint *)(iStack00000014 + 0x584) = *(int *)(iStack00000014 + 0x584) - uVar9;
-                if (*(int *)(iStack00000014 + 0x584) < 0) {
-                  *(undefined4 *)(iStack00000014 + 0x584) = 0;
-                  local_cc = -1;
+                uVar10 = (uint)*(byte *)(*(int *)(iVar7 + 8) + (int)local_cc);
+                piStack00000014[0x160] = (uint)piStack00000014[0x160] >> (uVar10 & 0x3f);
+                piStack00000014[0x161] = piStack00000014[0x161] - uVar10;
+                piVar5 = piStack00000014;
+                if (piStack00000014[0x161] < 0) {
+                  piStack00000014[0x161] = 0;
+                  local_cc = (int *)0xffffffff;
                 }
               }
-              if (*(char *)(iVar6 + 0x17) != '\0') {
-                local_cc = *(int *)(*(int *)(iVar6 + 0x828) + local_cc * 4);
+              if (*(char *)(iVar7 + 0x17) != '\0') {
+                piVar5 = (int *)((int)local_cc * 4);
+                local_cc = *(int **)(*(int *)(iVar7 + 0x828) + (int)piVar5);
               }
-              if (local_cc == -1) goto LAB_829b1e90;
-              *(undefined4 *)(*piVar4 + local_dc * 4) = *(undefined4 *)(piVar8[4] + local_cc * 4);
+              if (local_cc == (int *)0xffffffff) goto LAB_829b1e90;
+              *(undefined4 *)(*piVar4 + local_dc * 4) =
+                   *(undefined4 *)(piVar9[4] + (int)local_cc * 4);
             }
-            local_108 = 0;
-            for (; (local_108 < iVar3 && (local_e0 < (int)uVar7)); local_e0 = local_e0 + 1) {
-              iVar6 = (int)*(short *)(piVar8[5] +
-                                      (uint)*(byte *)(*(int *)(*piVar4 + local_dc * 4) + local_108)
-                                      * 0x10 + local_ec * 2);
-              if ((-1 < iVar6) &&
-                 (iVar6 = codebook_decode_deinterleave_repeat_2
-                                    (iStack00000014,*(int *)(iStack00000014 + 0x8c) + iVar6 * 0x830,
-                                     iStack0000001c,local_d4,local_d0,iStack0000002c,piVar8[2]),
-                 iVar6 == 0)) goto LAB_829b1e90;
-              local_108 = local_108 + 1;
+            local_108 = (int *)0x0;
+            for (; ((int)local_108 < iVar3 && ((int)local_e0 < (int)uVar8));
+                local_e0 = (int *)((int)local_e0 + 1)) {
+              iVar7 = (int)*(short *)(piVar9[5] +
+                                      (uint)*(byte *)(*(int *)(*piVar4 + local_dc * 4) +
+                                                     (int)local_108) * 0x10 + local_ec * 2);
+              if ((-1 < iVar7) &&
+                 (iVar7 = codebook_decode_deinterleave_repeat_2
+                                    (piStack00000014,piStack00000014[0x23] + iVar7 * 0x830,
+                                     iStack0000001c,local_d4,local_d0,piStack0000002c,piVar9[2]),
+                 piVar5 = (int *)0x0, iVar7 == 0)) goto LAB_829b1e90;
+              local_108 = (int *)((int)local_108 + 1);
             }
             local_dc = local_dc + 1;
+            piVar5 = local_108;
           }
         }
-        else if (uStack00000024 == 1) {
-          while (local_e0 < (int)uVar7) {
+        else if (piStack00000024 == (int *)0x1) {
+          while (piVar5 = local_e0, (int)local_e0 < (int)uVar8) {
             if (local_ec == 0) {
-              iVar6 = *(int *)(iStack00000014 + 0x8c) + (uint)*(byte *)((int)piVar8 + 0xd) * 0x830;
-              if ((*(int *)(iStack00000014 + 0x584) < 10) &&
-                 (*(int *)(iStack00000014 + 0x584) < 0x19)) {
-                if (*(int *)(iStack00000014 + 0x584) == 0) {
-                  *(undefined4 *)(iStack00000014 + 0x580) = 0;
+              iVar7 = piStack00000014[0x23] + (uint)*(byte *)((int)piVar9 + 0xd) * 0x830;
+              if ((piStack00000014[0x161] < 10) && (piStack00000014[0x161] < 0x19)) {
+                if (piStack00000014[0x161] == 0) {
+                  piStack00000014[0x160] = 0;
                 }
                 do {
-                  if (((*(int *)(iStack00000014 + 0x578) != 0) &&
-                      (*(char *)(iStack00000014 + 0x570) == '\0')) ||
-                     (iVar5 = get8_packet_raw(iStack00000014), iVar5 == -1)) break;
-                  *(int *)(iStack00000014 + 0x580) =
-                       *(int *)(iStack00000014 + 0x580) +
-                       (iVar5 << (*(uint *)(iStack00000014 + 0x584) & 0x3f));
-                  *(int *)(iStack00000014 + 0x584) = *(int *)(iStack00000014 + 0x584) + 8;
-                } while (*(int *)(iStack00000014 + 0x584) < 0x19);
+                  if (((piStack00000014[0x15e] != 0) && (*(char *)(piStack00000014 + 0x15c) == '\0')
+                      ) || (iVar6 = get8_packet_raw(piStack00000014), iVar6 == -1)) break;
+                  piStack00000014[0x160] =
+                       piStack00000014[0x160] + (iVar6 << (piStack00000014[0x161] & 0x3fU));
+                  piStack00000014[0x161] = piStack00000014[0x161] + 8;
+                } while (piStack00000014[0x161] < 0x19);
               }
-              local_a4 = (int)*(short *)(iVar6 + 0x24 +
-                                        (*(uint *)(iStack00000014 + 0x580) & 0x3ff) * 2);
+              local_a4 = (int)*(short *)(iVar7 + 0x24 + (piStack00000014[0x160] & 0x3ffU) * 2);
               if (local_a4 < 0) {
-                local_a4 = codebook_decode_scalar_raw(iStack00000014,iVar6);
+                local_a4 = codebook_decode_scalar_raw(piStack00000014,iVar7);
               }
               else {
-                uVar9 = (uint)*(byte *)(*(int *)(iVar6 + 8) + local_a4);
-                *(uint *)(iStack00000014 + 0x580) =
-                     *(uint *)(iStack00000014 + 0x580) >> (uVar9 & 0x3f);
-                *(uint *)(iStack00000014 + 0x584) = *(int *)(iStack00000014 + 0x584) - uVar9;
-                if (*(int *)(iStack00000014 + 0x584) < 0) {
-                  *(undefined4 *)(iStack00000014 + 0x584) = 0;
+                uVar10 = (uint)*(byte *)(*(int *)(iVar7 + 8) + local_a4);
+                piStack00000014[0x160] = (uint)piStack00000014[0x160] >> (uVar10 & 0x3f);
+                piStack00000014[0x161] = piStack00000014[0x161] - uVar10;
+                if (piStack00000014[0x161] < 0) {
+                  piStack00000014[0x161] = 0;
                   local_a4 = -1;
                 }
               }
-              if (*(char *)(iVar6 + 0x17) != '\0') {
-                local_a4 = *(int *)(*(int *)(iVar6 + 0x828) + local_a4 * 4);
+              if (*(char *)(iVar7 + 0x17) != '\0') {
+                local_a4 = *(int *)(*(int *)(iVar7 + 0x828) + local_a4 * 4);
               }
-              if (local_a4 == -1) goto LAB_829b1e90;
-              *(undefined4 *)(*piVar4 + local_dc * 4) = *(undefined4 *)(piVar8[4] + local_a4 * 4);
+              if (local_a4 == -1) {
+                piVar5 = (int *)0xffffffff;
+                goto LAB_829b1e90;
+              }
+              *(undefined4 *)(*piVar4 + local_dc * 4) = *(undefined4 *)(piVar9[4] + local_a4 * 4);
             }
-            local_108 = 0;
-            for (; (local_108 < iVar3 && (local_e0 < (int)uVar7)); local_e0 = local_e0 + 1) {
-              iVar6 = (int)*(short *)(piVar8[5] +
-                                      (uint)*(byte *)(*(int *)(*piVar4 + local_dc * 4) + local_108)
-                                      * 0x10 + local_ec * 2);
-              if ((-1 < iVar6) &&
-                 (iVar6 = codebook_decode_deinterleave_repeat
-                                    (iStack00000014,*(int *)(iStack00000014 + 0x8c) + iVar6 * 0x830,
-                                     iStack0000001c,uStack00000024,local_ac,local_a8,iStack0000002c,
-                                     piVar8[2]), iVar6 == 0)) goto LAB_829b1e90;
-              local_108 = local_108 + 1;
+            local_108 = (int *)0x0;
+            for (; ((int)local_108 < iVar3 && ((int)local_e0 < (int)uVar8));
+                local_e0 = (int *)((int)local_e0 + 1)) {
+              iVar7 = (int)*(short *)(piVar9[5] +
+                                      (uint)*(byte *)(*(int *)(*piVar4 + local_dc * 4) +
+                                                     (int)local_108) * 0x10 + local_ec * 2);
+              if ((-1 < iVar7) &&
+                 (iVar7 = codebook_decode_deinterleave_repeat
+                                    (piStack00000014,piStack00000014[0x23] + iVar7 * 0x830,
+                                     iStack0000001c,piStack00000024,local_ac,local_a8,
+                                     piStack0000002c,piVar9[2]), piVar5 = (int *)0x0, iVar7 == 0))
+              goto LAB_829b1e90;
+              local_108 = (int *)((int)local_108 + 1);
             }
             local_dc = local_dc + 1;
           }
         }
         else {
-          while (local_e0 < (int)uVar7) {
-            uVar9 = *piVar8 + local_e0 * piVar8[2];
-            trapWord(6,(ulonglong)uStack00000024,0);
-            trapWord(5,(ulonglong)uStack00000024 &
-                       ~((((ulonglong)uVar9 & 0x7fffffff) << 1 | (ulonglong)(uVar9 >> 0x1f)) - 1),
+          while ((int)local_e0 < (int)uVar8) {
+            uVar10 = *piVar9 + (int)local_e0 * piVar9[2];
+            trapWord(6,ZEXT48(piStack00000024),0);
+            trapWord(5,ZEXT48(piStack00000024) &
+                       ~((((ulonglong)uVar10 & 0x7fffffff) << 1 | (ulonglong)(uVar10 >> 0x1f)) - 1),
                      0xffff);
-            trapWord(6,(ulonglong)uStack00000024,0);
-            trapWord(5,(ulonglong)uStack00000024 &
-                       ~((((ulonglong)uVar9 & 0x7fffffff) << 1 | (ulonglong)(uVar9 >> 0x1f)) - 1),
+            piVar5 = (int *)(((int)uVar10 / (int)piStack00000024) * (int)piStack00000024);
+            trapWord(6,ZEXT48(piStack00000024),0);
+            trapWord(5,ZEXT48(piStack00000024) &
+                       ~((((ulonglong)uVar10 & 0x7fffffff) << 1 | (ulonglong)(uVar10 >> 0x1f)) - 1),
                      0xffff);
             if (local_ec == 0) {
-              iVar6 = *(int *)(iStack00000014 + 0x8c) + (uint)*(byte *)((int)piVar8 + 0xd) * 0x830;
-              if ((*(int *)(iStack00000014 + 0x584) < 10) &&
-                 (*(int *)(iStack00000014 + 0x584) < 0x19)) {
-                if (*(int *)(iStack00000014 + 0x584) == 0) {
-                  *(undefined4 *)(iStack00000014 + 0x580) = 0;
+              iVar7 = piStack00000014[0x23] + (uint)*(byte *)((int)piVar9 + 0xd) * 0x830;
+              if ((piStack00000014[0x161] < 10) && (piStack00000014[0x161] < 0x19)) {
+                if (piStack00000014[0x161] == 0) {
+                  piStack00000014[0x160] = 0;
                 }
                 do {
-                  if (((*(int *)(iStack00000014 + 0x578) != 0) &&
-                      (*(char *)(iStack00000014 + 0x570) == '\0')) ||
-                     (iVar5 = get8_packet_raw(iStack00000014), iVar5 == -1)) break;
-                  *(int *)(iStack00000014 + 0x580) =
-                       *(int *)(iStack00000014 + 0x580) +
-                       (iVar5 << (*(uint *)(iStack00000014 + 0x584) & 0x3f));
-                  *(int *)(iStack00000014 + 0x584) = *(int *)(iStack00000014 + 0x584) + 8;
-                } while (*(int *)(iStack00000014 + 0x584) < 0x19);
+                  if (((piStack00000014[0x15e] != 0) && (*(char *)(piStack00000014 + 0x15c) == '\0')
+                      ) || (iVar6 = get8_packet_raw(piStack00000014), iVar6 == -1)) break;
+                  piStack00000014[0x160] =
+                       piStack00000014[0x160] + (iVar6 << (piStack00000014[0x161] & 0x3fU));
+                  piStack00000014[0x161] = piStack00000014[0x161] + 8;
+                } while (piStack00000014[0x161] < 0x19);
               }
-              local_7c = (int)*(short *)(iVar6 + 0x24 +
-                                        (*(uint *)(iStack00000014 + 0x580) & 0x3ff) * 2);
+              local_7c = (int)*(short *)(iVar7 + 0x24 + (piStack00000014[0x160] & 0x3ffU) * 2);
               if (local_7c < 0) {
-                local_7c = codebook_decode_scalar_raw(iStack00000014,iVar6);
+                local_7c = codebook_decode_scalar_raw(piStack00000014,iVar7);
               }
               else {
-                uVar9 = (uint)*(byte *)(*(int *)(iVar6 + 8) + local_7c);
-                *(uint *)(iStack00000014 + 0x580) =
-                     *(uint *)(iStack00000014 + 0x580) >> (uVar9 & 0x3f);
-                *(uint *)(iStack00000014 + 0x584) = *(int *)(iStack00000014 + 0x584) - uVar9;
-                if (*(int *)(iStack00000014 + 0x584) < 0) {
-                  *(undefined4 *)(iStack00000014 + 0x584) = 0;
+                uVar10 = (uint)*(byte *)(*(int *)(iVar7 + 8) + local_7c);
+                piStack00000014[0x160] = (uint)piStack00000014[0x160] >> (uVar10 & 0x3f);
+                piStack00000014[0x161] = piStack00000014[0x161] - uVar10;
+                if (piStack00000014[0x161] < 0) {
+                  piStack00000014[0x161] = 0;
                   local_7c = -1;
                 }
               }
-              if (*(char *)(iVar6 + 0x17) != '\0') {
-                local_7c = *(int *)(*(int *)(iVar6 + 0x828) + local_7c * 4);
+              piVar5 = (int *)(uint)*(byte *)(iVar7 + 0x17);
+              if (*(byte *)(iVar7 + 0x17) != 0) {
+                local_7c = *(int *)(*(int *)(iVar7 + 0x828) + local_7c * 4);
               }
               if (local_7c == -1) goto LAB_829b1e90;
-              *(undefined4 *)(*piVar4 + local_dc * 4) = *(undefined4 *)(piVar8[4] + local_7c * 4);
+              piVar5 = (int *)(local_7c * 4);
+              *(undefined4 *)(*piVar4 + local_dc * 4) = *(undefined4 *)(piVar9[4] + (int)piVar5);
             }
-            local_108 = 0;
-            for (; (local_108 < iVar3 && (local_e0 < (int)uVar7)); local_e0 = local_e0 + 1) {
-              iVar6 = (int)*(short *)(piVar8[5] +
-                                      (uint)*(byte *)(*(int *)(*piVar4 + local_dc * 4) + local_108)
-                                      * 0x10 + local_ec * 2);
-              if (iVar6 < 0) {
-                uVar9 = *piVar8 + local_e0 * piVar8[2] + piVar8[2];
-                trapWord(6,(ulonglong)uStack00000024,0);
-                trapWord(5,(ulonglong)uStack00000024 &
-                           ~((((ulonglong)uVar9 & 0x7fffffff) << 1 | (ulonglong)(uVar9 >> 0x1f)) - 1
-                            ),0xffff);
-                trapWord(6,(ulonglong)uStack00000024,0);
-                trapWord(5,(ulonglong)uStack00000024 &
-                           ~((((ulonglong)uVar9 & 0x7fffffff) << 1 | (ulonglong)(uVar9 >> 0x1f)) - 1
-                            ),0xffff);
+            local_108 = (int *)0x0;
+            for (; ((int)local_108 < iVar3 && ((int)local_e0 < (int)uVar8));
+                local_e0 = (int *)((int)local_e0 + 1)) {
+              iVar7 = (int)*(short *)(piVar9[5] +
+                                      (uint)*(byte *)(*(int *)(*piVar4 + local_dc * 4) +
+                                                     (int)local_108) * 0x10 + local_ec * 2);
+              if (iVar7 < 0) {
+                uVar10 = *piVar9 + (int)local_e0 * piVar9[2] + piVar9[2];
+                trapWord(6,ZEXT48(piStack00000024),0);
+                trapWord(5,ZEXT48(piStack00000024) &
+                           ~((((ulonglong)uVar10 & 0x7fffffff) << 1 | (ulonglong)(uVar10 >> 0x1f)) -
+                            1),0xffff);
+                trapWord(6,ZEXT48(piStack00000024),0);
+                trapWord(5,ZEXT48(piStack00000024) &
+                           ~((((ulonglong)uVar10 & 0x7fffffff) << 1 | (ulonglong)(uVar10 >> 0x1f)) -
+                            1),0xffff);
               }
               else {
-                iVar6 = codebook_decode_deinterleave_repeat
-                                  (iStack00000014,*(int *)(iStack00000014 + 0x8c) + iVar6 * 0x830,
-                                   iStack0000001c,uStack00000024,local_84,local_80,iStack0000002c,
-                                   piVar8[2]);
-                if (iVar6 == 0) goto LAB_829b1e90;
+                iVar7 = codebook_decode_deinterleave_repeat
+                                  (piStack00000014,piStack00000014[0x23] + iVar7 * 0x830,
+                                   iStack0000001c,piStack00000024,local_84,local_80,piStack0000002c,
+                                   piVar9[2]);
+                piVar5 = (int *)0x0;
+                if (iVar7 == 0) goto LAB_829b1e90;
               }
-              local_108 = local_108 + 1;
+              local_108 = (int *)((int)local_108 + 1);
+              piVar5 = local_108;
             }
             local_dc = local_dc + 1;
           }
@@ -1836,76 +1846,77 @@ void decode_residue(int param_1,int param_2,uint param_3,int param_4,int param_5
     }
   }
   else {
-    for (local_ec = 0; local_ec < 8; local_ec = local_ec + 1) {
-      local_60 = 0;
+    for (local_ec = 0; piVar5 = local_60, local_ec < 8; local_ec = local_ec + 1) {
+      local_60 = (int *)0x0;
       local_5c = 0;
-      while (local_60 < (int)uVar7) {
+      while ((int)local_60 < (int)uVar8) {
         if (local_ec == 0) {
-          for (local_e8 = 0; (int)local_e8 < (int)uStack00000024; local_e8 = local_e8 + 1) {
-            if (*(char *)(iStack0000003c + local_e8) == '\0') {
-              iVar6 = *(int *)(iStack00000014 + 0x8c) + (uint)*(byte *)((int)piVar8 + 0xd) * 0x830;
-              if ((*(int *)(iStack00000014 + 0x584) < 10) &&
-                 (*(int *)(iStack00000014 + 0x584) < 0x19)) {
-                if (*(int *)(iStack00000014 + 0x584) == 0) {
-                  *(undefined4 *)(iStack00000014 + 0x580) = 0;
+          for (local_e8 = (int *)0x0; (int)local_e8 < (int)piStack00000024;
+              local_e8 = (int *)((int)local_e8 + 1)) {
+            if (*(char *)(iStack0000003c + (int)local_e8) == '\0') {
+              iVar7 = piStack00000014[0x23] + (uint)*(byte *)((int)piVar9 + 0xd) * 0x830;
+              if ((piStack00000014[0x161] < 10) && (piStack00000014[0x161] < 0x19)) {
+                if (piStack00000014[0x161] == 0) {
+                  piStack00000014[0x160] = 0;
                 }
                 do {
-                  if (((*(int *)(iStack00000014 + 0x578) != 0) &&
-                      (*(char *)(iStack00000014 + 0x570) == '\0')) ||
-                     (iVar5 = get8_packet_raw(iStack00000014), iVar5 == -1)) break;
-                  *(int *)(iStack00000014 + 0x580) =
-                       *(int *)(iStack00000014 + 0x580) +
-                       (iVar5 << (*(uint *)(iStack00000014 + 0x584) & 0x3f));
-                  *(int *)(iStack00000014 + 0x584) = *(int *)(iStack00000014 + 0x584) + 8;
-                } while (*(int *)(iStack00000014 + 0x584) < 0x19);
+                  if (((piStack00000014[0x15e] != 0) && (*(char *)(piStack00000014 + 0x15c) == '\0')
+                      ) || (iVar6 = get8_packet_raw(piStack00000014), iVar6 == -1)) break;
+                  piStack00000014[0x160] =
+                       piStack00000014[0x160] + (iVar6 << (piStack00000014[0x161] & 0x3fU));
+                  piStack00000014[0x161] = piStack00000014[0x161] + 8;
+                } while (piStack00000014[0x161] < 0x19);
               }
-              local_58 = (int)*(short *)(iVar6 + 0x24 +
-                                        (*(uint *)(iStack00000014 + 0x580) & 0x3ff) * 2);
-              if (local_58 < 0) {
-                local_58 = codebook_decode_scalar_raw(iStack00000014,iVar6);
+              local_58 = (int *)(int)*(short *)(iVar7 + 0x24 + (piStack00000014[0x160] & 0x3ffU) * 2
+                                               );
+              if ((int)local_58 < 0) {
+                local_58 = (int *)codebook_decode_scalar_raw(piStack00000014,iVar7);
+                piVar5 = local_58;
               }
               else {
-                uVar9 = (uint)*(byte *)(*(int *)(iVar6 + 8) + local_58);
-                *(uint *)(iStack00000014 + 0x580) =
-                     *(uint *)(iStack00000014 + 0x580) >> (uVar9 & 0x3f);
-                *(uint *)(iStack00000014 + 0x584) = *(int *)(iStack00000014 + 0x584) - uVar9;
-                if (*(int *)(iStack00000014 + 0x584) < 0) {
-                  *(undefined4 *)(iStack00000014 + 0x584) = 0;
-                  local_58 = -1;
+                uVar10 = (uint)*(byte *)(*(int *)(iVar7 + 8) + (int)local_58);
+                piStack00000014[0x160] = (uint)piStack00000014[0x160] >> (uVar10 & 0x3f);
+                piStack00000014[0x161] = piStack00000014[0x161] - uVar10;
+                piVar5 = piStack00000014;
+                if (piStack00000014[0x161] < 0) {
+                  piStack00000014[0x161] = 0;
+                  piVar5 = (int *)0xffffffff;
+                  local_58 = (int *)0xffffffff;
                 }
               }
-              if (*(char *)(iVar6 + 0x17) != '\0') {
-                local_58 = *(int *)(*(int *)(iVar6 + 0x828) + local_58 * 4);
+              if (*(char *)(iVar7 + 0x17) != '\0') {
+                local_58 = *(int **)(*(int *)(iVar7 + 0x828) + (int)local_58 * 4);
               }
-              if (local_58 == -1) goto LAB_829b1e90;
-              *(undefined4 *)(piVar4[local_e8] + local_5c * 4) =
-                   *(undefined4 *)(piVar8[4] + local_58 * 4);
+              if (local_58 == (int *)0xffffffff) goto LAB_829b1e90;
+              *(undefined4 *)(piVar4[(int)local_e8] + local_5c * 4) =
+                   *(undefined4 *)(piVar9[4] + (int)local_58 * 4);
             }
           }
         }
-        local_108 = 0;
-        for (; (local_108 < iVar3 && (local_60 < (int)uVar7)); local_60 = local_60 + 1) {
-          for (local_e8 = 0; (int)local_e8 < (int)uStack00000024; local_e8 = local_e8 + 1) {
-            if (((*(char *)(iStack0000003c + local_e8) == '\0') &&
-                (iVar6 = (int)*(short *)(piVar8[5] +
-                                         (uint)*(byte *)(*(int *)(piVar4[local_e8] + local_5c * 4) +
-                                                        local_108) * 0x10 + local_ec * 2),
-                -1 < iVar6)) &&
-               (iVar6 = residue_decode(iStack00000014,
-                                       *(int *)(iStack00000014 + 0x8c) + iVar6 * 0x830,
-                                       *(undefined4 *)(iStack0000001c + local_e8 * 4),
-                                       *piVar8 + local_60 * piVar8[2],piVar8[2],sVar1), iVar6 == 0))
-            goto LAB_829b1e90;
+        local_108 = (int *)0x0;
+        for (; ((int)local_108 < iVar3 && ((int)local_60 < (int)uVar8));
+            local_60 = (int *)((int)local_60 + 1)) {
+          for (local_e8 = (int *)0x0; (int)local_e8 < (int)piStack00000024;
+              local_e8 = (int *)((int)local_e8 + 1)) {
+            if (((*(char *)(iStack0000003c + (int)local_e8) == '\0') &&
+                (iVar7 = (int)*(short *)(piVar9[5] +
+                                         (uint)*(byte *)(*(int *)(piVar4[(int)local_e8] +
+                                                                 local_5c * 4) + (int)local_108) *
+                                         0x10 + local_ec * 2), -1 < iVar7)) &&
+               (iVar7 = residue_decode(piStack00000014,piStack00000014[0x23] + iVar7 * 0x830,
+                                       *(undefined4 *)(iStack0000001c + (int)local_e8 * 4),
+                                       *piVar9 + (int)local_60 * piVar9[2],piVar9[2],sVar1),
+               piVar5 = (int *)0x0, iVar7 == 0)) goto LAB_829b1e90;
           }
-          local_108 = local_108 + 1;
+          local_108 = (int *)((int)local_108 + 1);
         }
         local_5c = local_5c + 1;
       }
     }
   }
 LAB_829b1e90:
-  *(undefined4 *)(iStack00000014 + 0x6c) = uVar2;
-  return;
+  piStack00000014[0x1b] = iVar2;
+  return piVar5;
 }
 
 
@@ -3548,144 +3559,970 @@ void * stb_vorbis_open_pushdata
 undefined8 start_decoder(int *param_1)
 
 {
-  int iVar2;
-  undefined8 uVar1;
-  char cVar4;
-  uint uVar3;
-  byte bVar5;
-  undefined1 uVar6;
+  byte bVar1;
+  int iVar4;
+  undefined8 uVar2;
+  char cVar9;
+  uint uVar5;
+  byte bVar10;
+  undefined1 uVar11;
+  byte bVar12;
+  undefined2 uVar7;
+  short sVar8;
+  undefined4 uVar6;
+  longlong lVar3;
+  double dVar13;
   int *piStack00000014;
   int local_528;
+  int local_524;
+  uint local_520;
+  uint local_518;
   undefined1 auStack_514 [8];
   uint local_50c;
   uint local_508;
+  int local_504;
+  int local_500;
+  void *local_4fc;
+  int local_4f8;
+  int local_4f4;
+  int *local_4f0;
+  int local_4ec;
+  int local_4e8;
+  size_t local_4e4;
+  int local_4e0;
+  int local_4dc;
+  uint local_4d8;
+  int local_4d4;
+  int local_4d0;
+  uint local_4cc;
+  int local_4c8;
+  uint local_4c4;
+  uint local_4c0;
+  int local_4bc;
+  int local_4b8;
+  undefined1 *local_4b4;
+  undefined2 auStack_4b0 [500];
+  uint local_c8;
+  byte *local_c4;
+  uint local_c0;
+  undefined1 local_bc [4];
+  undefined1 local_b8 [8];
+  byte abStack_b0 [64];
+  undefined4 *local_70;
+  char local_6c;
+  char local_6b;
+  uint local_68;
+  int local_64;
+  int local_60;
+  ushort *local_5c;
+  undefined1 *local_58;
+  int local_54;
+  uint local_50;
+  uint local_4c;
+  int local_48;
+  uint local_44;
+  uint local_40;
+  int *local_3c;
+  undefined4 local_38;
+  void *local_34;
+  int local_30;
+  int local_2c;
+  uint local_28;
+  longlong local_20;
+  longlong local_18;
   
+  bVar1 = 0;
+  local_524 = 0;
   piStack00000014 = param_1;
-  iVar2 = start_page(param_1);
-  if (iVar2 == 0) {
-    uVar1 = 0;
+  iVar4 = start_page(param_1);
+  if (iVar4 == 0) {
+    uVar2 = 0;
   }
   else if ((*(byte *)((int)piStack00000014 + 0x56f) & 2) == 0) {
-    uVar1 = error(piStack00000014,0x22);
+    uVar2 = error(piStack00000014,0x22);
   }
   else if ((*(byte *)((int)piStack00000014 + 0x56f) & 4) == 0) {
     if ((*(byte *)((int)piStack00000014 + 0x56f) & 1) == 0) {
       if (*(char *)((int)piStack00000014 + 0x31) == '\0') {
         if (piStack00000014[0x11b] != 1) {
-          uVar1 = error(piStack00000014,0x22);
-          return uVar1;
+          uVar2 = error(piStack00000014,0x22);
+          return uVar2;
         }
         if (*(char *)(piStack00000014 + 0x11c) != '\x1e') {
-          uVar1 = error(piStack00000014,0x22);
-          return uVar1;
+          uVar2 = error(piStack00000014,0x22);
+          return uVar2;
         }
       }
-      cVar4 = get8(piStack00000014);
-      if (cVar4 == '\x01') {
-        iVar2 = getn(piStack00000014,auStack_514,6);
-        if (iVar2 == 0) {
-          uVar1 = error(piStack00000014,10);
+      cVar9 = get8(piStack00000014);
+      if (cVar9 == '\x01') {
+        iVar4 = getn(piStack00000014,auStack_514,6);
+        if (iVar4 == 0) {
+          uVar2 = error(piStack00000014,10);
         }
         else {
-          iVar2 = vorbis_validate(auStack_514);
-          if (iVar2 == 0) {
-            uVar1 = error(piStack00000014,0x22);
+          iVar4 = vorbis_validate(auStack_514);
+          if (iVar4 == 0) {
+            uVar2 = error(piStack00000014,0x22);
           }
           else {
-            iVar2 = get32(piStack00000014);
-            if (iVar2 == 0) {
-              uVar3 = get8(piStack00000014);
-              piStack00000014[1] = uVar3 & 0xff;
+            iVar4 = get32(piStack00000014);
+            if (iVar4 == 0) {
+              uVar5 = get8(piStack00000014);
+              piStack00000014[1] = uVar5 & 0xff;
               if (piStack00000014[1] == 0) {
-                uVar1 = error(piStack00000014,0x22);
+                uVar2 = error(piStack00000014,0x22);
               }
               else if (piStack00000014[1] < 0x11) {
-                iVar2 = get32(piStack00000014);
-                *piStack00000014 = iVar2;
+                iVar4 = get32(piStack00000014);
+                *piStack00000014 = iVar4;
                 if (*piStack00000014 == 0) {
-                  uVar1 = error(piStack00000014,0x22);
+                  uVar2 = error(piStack00000014,0x22);
                 }
                 else {
                   get32(piStack00000014);
                   get32(piStack00000014);
                   get32(piStack00000014);
-                  bVar5 = get8(piStack00000014);
-                  local_508 = bVar5 & 0xf;
-                  local_50c = (int)(uint)bVar5 >> 4;
+                  bVar10 = get8(piStack00000014);
+                  local_508 = bVar10 & 0xf;
+                  local_50c = (int)(uint)bVar10 >> 4;
                   piStack00000014[0x20] = 1 << local_508;
                   piStack00000014[0x21] = 1 << local_50c;
                   if ((local_508 < 6) || (0xd < local_508)) {
-                    uVar1 = error(piStack00000014,0x14);
+                    uVar2 = error(piStack00000014,0x14);
                   }
                   else if ((local_50c < 6) || (0xd < local_50c)) {
-                    uVar1 = error(piStack00000014,0x14);
+                    uVar2 = error(piStack00000014,0x14);
                   }
                   else if (local_50c < local_508) {
-                    uVar1 = error(piStack00000014,0x14);
+                    uVar2 = error(piStack00000014,0x14);
                   }
                   else {
-                    bVar5 = get8(piStack00000014);
-                    if ((bVar5 & 1) == 0) {
-                      uVar1 = error(piStack00000014,0x22);
+                    bVar10 = get8(piStack00000014);
+                    if ((bVar10 & 1) == 0) {
+                      uVar2 = error(piStack00000014,0x22);
                     }
                     else {
-                      iVar2 = start_page(piStack00000014);
-                      if (iVar2 == 0) {
-                        uVar1 = 0;
+                      iVar4 = start_page(piStack00000014);
+                      if (iVar4 == 0) {
+                        uVar2 = 0;
                       }
                       else {
-                        iVar2 = start_packet(piStack00000014);
-                        if (iVar2 == 0) {
-                          uVar1 = 0;
+                        iVar4 = start_packet(piStack00000014);
+                        if (iVar4 == 0) {
+                          uVar2 = 0;
                         }
                         else {
                           do {
-                            iVar2 = next_segment(piStack00000014);
-                            skip(piStack00000014,iVar2);
+                            iVar4 = next_segment(piStack00000014);
+                            skip(piStack00000014,iVar4);
                             *(undefined1 *)(piStack00000014 + 0x15c) = 0;
-                          } while (iVar2 != 0);
-                          iVar2 = start_packet(piStack00000014);
-                          if (iVar2 == 0) {
-                            uVar1 = 0;
+                          } while (iVar4 != 0);
+                          iVar4 = start_packet(piStack00000014);
+                          if (iVar4 == 0) {
+                            uVar2 = 0;
                           }
                           else if ((*(char *)(piStack00000014 + 0xc) == '\0') ||
-                                  (iVar2 = is_whole_packet_present(piStack00000014,1), iVar2 != 0))
+                                  (iVar4 = is_whole_packet_present(piStack00000014,1), iVar4 != 0))
                           {
                             crc32_init();
-                            iVar2 = get8_packet(piStack00000014);
-                            if (iVar2 == 5) {
+                            iVar4 = get8_packet(piStack00000014);
+                            if (iVar4 == 5) {
                               for (local_528 = 0; local_528 < 6; local_528 = local_528 + 1) {
-                                uVar6 = get8_packet(piStack00000014);
-                                auStack_514[local_528] = uVar6;
+                                uVar11 = get8_packet(piStack00000014);
+                                auStack_514[local_528] = uVar11;
                               }
-                              iVar2 = vorbis_validate(auStack_514);
-                              if (iVar2 == 0) {
-                                uVar1 = error(piStack00000014,0x14);
+                              iVar4 = vorbis_validate(auStack_514);
+                              if (iVar4 == 0) {
+                                uVar2 = error(piStack00000014,0x14);
                               }
                               else {
-                                iVar2 = get_bits(piStack00000014,8);
-                                piStack00000014[0x22] = iVar2 + 1;
-                                iVar2 = setup_malloc(piStack00000014,
+                                iVar4 = get_bits(piStack00000014,8);
+                                piStack00000014[0x22] = iVar4 + 1;
+                                iVar4 = setup_malloc(piStack00000014,
                                                      (ulonglong)(uint)piStack00000014[0x22] * 0x830)
                                 ;
-                                piStack00000014[0x23] = iVar2;
-                                if (piStack00000014[0x23] != 0) {
-                    /* WARNING: Subroutine does not return */
+                                piStack00000014[0x23] = iVar4;
+                                if (piStack00000014[0x23] == 0) {
+                                  uVar2 = error(piStack00000014,3);
+                                }
+                                else {
                                   memset((void *)piStack00000014[0x23],0,
                                          piStack00000014[0x22] * 0x830);
+                                  for (local_528 = 0; local_528 < piStack00000014[0x22];
+                                      local_528 = local_528 + 1) {
+                                    local_4f8 = 0;
+                                    local_4f0 = (int *)(piStack00000014[0x23] + local_528 * 0x830);
+                                    cVar9 = get_bits(piStack00000014,8);
+                                    if (cVar9 != 'B') {
+                                      uVar2 = error(piStack00000014,0x14);
+                                      return uVar2;
+                                    }
+                                    cVar9 = get_bits(piStack00000014,8);
+                                    if (cVar9 != 'C') {
+                                      uVar2 = error(piStack00000014,0x14);
+                                      return uVar2;
+                                    }
+                                    cVar9 = get_bits(piStack00000014,8);
+                                    if (cVar9 != 'V') {
+                                      uVar2 = error(piStack00000014,0x14);
+                                      return uVar2;
+                                    }
+                                    bVar10 = get_bits(piStack00000014,8);
+                                    iVar4 = get_bits(piStack00000014,8);
+                                    *local_4f0 = iVar4 * 0x100 + (uint)bVar10;
+                                    bVar10 = get_bits(piStack00000014,8);
+                                    bVar12 = get_bits(piStack00000014,8);
+                                    iVar4 = get_bits(piStack00000014,8);
+                                    local_4f0[1] = iVar4 * 0x10000 + (uint)bVar12 * 0x100 +
+                                                   (uint)bVar10;
+                                    local_4f4 = get_bits(piStack00000014,1);
+                                    if (local_4f4 == 0) {
+                                      local_38 = get_bits(piStack00000014,1);
+                                    }
+                                    else {
+                                      local_38 = 0;
+                                    }
+                                    *(char *)((int)local_4f0 + 0x17) = (char)local_38;
+                                    if (*(char *)((int)local_4f0 + 0x17) == '\0') {
+                                      local_4fc = (void *)setup_malloc(piStack00000014,local_4f0[1])
+                                      ;
+                                      local_4f0[2] = (int)local_4fc;
+                                      local_34 = local_4fc;
+                                    }
+                                    else {
+                                      local_4fc = (void *)setup_temp_malloc(piStack00000014,
+                                                                            local_4f0[1]);
+                                    }
+                                    if (local_4fc == (void *)0x0) {
+                                      uVar2 = error(piStack00000014,3);
+                                      return uVar2;
+                                    }
+                                    if (local_4f4 == 0) {
+                                      for (local_518 = 0; (int)local_518 < local_4f0[1];
+                                          local_518 = local_518 + 1) {
+                                        if (*(char *)((int)local_4f0 + 0x17) == '\0') {
+                                          local_30 = 1;
+                                        }
+                                        else {
+                                          local_30 = get_bits(piStack00000014,1);
+                                        }
+                                        local_4dc = local_30;
+                                        if (local_30 == 0) {
+                                          *(undefined1 *)((int)local_4fc + local_518) = 0xff;
+                                        }
+                                        else {
+                                          cVar9 = get_bits(piStack00000014,5);
+                                          *(char *)((int)local_4fc + local_518) = cVar9 + '\x01';
+                                          local_4f8 = local_4f8 + 1;
+                                        }
+                                      }
+                                    }
+                                    else {
+                                      local_4ec = 0;
+                                      local_4e8 = get_bits(piStack00000014,5);
+                                      for (; local_4e8 = local_4e8 + 1, local_4ec < local_4f0[1];
+                                          local_4ec = local_4ec + local_4e4) {
+                                        local_4e0 = local_4f0[1] - local_4ec;
+                                        uVar2 = ilog(local_4e0);
+                                        local_4e4 = get_bits(piStack00000014,uVar2);
+                                        if (local_4f0[1] < (int)(local_4ec + local_4e4)) {
+                                          uVar2 = error(piStack00000014,0x14);
+                                          return uVar2;
+                                        }
+                                        memset((void *)((int)local_4fc + local_4ec),local_4e8,
+                                               local_4e4);
+                                      }
+                                    }
+                                    if ((*(char *)((int)local_4f0 + 0x17) != '\0') &&
+                                       (local_4f0[1] >> 2 <= local_4f8)) {
+                                      if (piStack00000014[4] < local_4f0[1]) {
+                                        piStack00000014[4] = local_4f0[1];
+                                      }
+                                      iVar4 = setup_malloc(piStack00000014,local_4f0[1]);
+                                      local_4f0[2] = iVar4;
+                                      memcpy((void *)local_4f0[2],local_4fc,local_4f0[1]);
+                                      setup_temp_free(piStack00000014,local_4fc,local_4f0[1]);
+                                      local_4fc = (void *)local_4f0[2];
+                                      *(undefined1 *)((int)local_4f0 + 0x17) = 0;
+                                    }
+                                    if (*(char *)((int)local_4f0 + 0x17) == '\0') {
+                                      local_504 = 0;
+                                      for (local_518 = 0; (int)local_518 < local_4f0[1];
+                                          local_518 = local_518 + 1) {
+                                        if ((10 < *(byte *)((int)local_4fc + local_518)) &&
+                                           (*(char *)((int)local_4fc + local_518) != -1)) {
+                                          local_504 = local_504 + 1;
+                                        }
+                                      }
+                                    }
+                                    else {
+                                      local_504 = local_4f8;
+                                    }
+                                    local_4f0[0x20b] = local_504;
+                                    local_500 = 0;
+                                    if (*(char *)((int)local_4f0 + 0x17) == '\0') {
+                                      iVar4 = setup_malloc(piStack00000014,local_4f0[1] << 2);
+                                      local_4f0[8] = iVar4;
+                                      if (local_4f0[8] == 0) {
+                                        uVar2 = error(piStack00000014,3);
+                                        return uVar2;
+                                      }
+                                    }
+                                    else {
+                                      if (local_4f0[0x20b] != 0) {
+                                        iVar4 = setup_malloc(piStack00000014,local_4f0[0x20b]);
+                                        local_4f0[2] = iVar4;
+                                        if (local_4f0[2] == 0) {
+                                          uVar2 = error(piStack00000014,3);
+                                          return uVar2;
+                                        }
+                                        iVar4 = setup_temp_malloc(piStack00000014,
+                                                                  local_4f0[0x20b] << 2);
+                                        local_4f0[8] = iVar4;
+                                        if (local_4f0[8] == 0) {
+                                          uVar2 = error(piStack00000014,3);
+                                          return uVar2;
+                                        }
+                                        local_500 = setup_temp_malloc(piStack00000014,
+                                                                      local_4f0[0x20b] << 2);
+                                        if (local_500 == 0) {
+                                          uVar2 = error(piStack00000014,3);
+                                          return uVar2;
+                                        }
+                                      }
+                                      local_4d8 = local_4f0[1] + local_4f0[0x20b] * 8;
+                                      if ((uint)piStack00000014[4] < local_4d8) {
+                                        piStack00000014[4] = local_4d8;
+                                      }
+                                    }
+                                    iVar4 = compute_codewords(local_4f0,local_4fc,local_4f0[1],
+                                                              local_500);
+                                    if (iVar4 == 0) {
+                                      if (*(char *)((int)local_4f0 + 0x17) != '\0') {
+                                        setup_temp_free(piStack00000014,local_500,0);
+                                      }
+                                      uVar2 = error(piStack00000014,0x14);
+                                      return uVar2;
+                                    }
+                                    if (local_4f0[0x20b] != 0) {
+                                      iVar4 = setup_malloc(piStack00000014,
+                                                           ((ulonglong)(uint)local_4f0[0x20b] + 1 &
+                                                           0x3fffffff) << 2);
+                                      local_4f0[0x209] = iVar4;
+                                      iVar4 = setup_malloc(piStack00000014,
+                                                           ((ulonglong)(uint)local_4f0[0x20b] + 1 &
+                                                           0x3fffffff) << 2);
+                                      local_4f0[0x20a] = iVar4;
+                                      if (local_4f0[0x20a] != 0) {
+                                        local_4f0[0x20a] = local_4f0[0x20a] + 4;
+                                        *(undefined4 *)(local_4f0[0x20a] + -4) = 0xffffffff;
+                                      }
+                                      compute_sorted_huffman(local_4f0,local_4fc,local_500);
+                                    }
+                                    if (*(char *)((int)local_4f0 + 0x17) != '\0') {
+                                      setup_temp_free(piStack00000014,local_500,
+                                                      local_4f0[0x20b] << 2);
+                                      setup_temp_free(piStack00000014,local_4f0[8],
+                                                      local_4f0[0x20b] << 2);
+                                      setup_temp_free(piStack00000014,local_4fc,local_4f0[1]);
+                                      local_4f0[8] = 0;
+                                    }
+                                    compute_accelerated_huffman(local_4f0);
+                                    uVar11 = get_bits(piStack00000014,4);
+                                    *(undefined1 *)((int)local_4f0 + 0x15) = uVar11;
+                                    if (2 < *(byte *)((int)local_4f0 + 0x15)) {
+                                      uVar2 = error(piStack00000014,0x14);
+                                      return uVar2;
+                                    }
+                                    if (*(char *)((int)local_4f0 + 0x15) != '\0') {
+                                      get_bits(piStack00000014,0x20);
+                                      dVar13 = (double)float32_unpack();
+                                      local_4f0[3] = (int)(float)dVar13;
+                                      get_bits(piStack00000014,0x20);
+                                      dVar13 = (double)float32_unpack();
+                                      local_4f0[4] = (int)(float)dVar13;
+                                      cVar9 = get_bits(piStack00000014,4);
+                                      *(char *)(local_4f0 + 5) = cVar9 + '\x01';
+                                      uVar11 = get_bits(piStack00000014,1);
+                                      *(undefined1 *)((int)local_4f0 + 0x16) = uVar11;
+                                      if (*(char *)((int)local_4f0 + 0x15) == '\x01') {
+                                        iVar4 = lookup1_values(local_4f0[1],*local_4f0);
+                                        local_4f0[6] = iVar4;
+                                      }
+                                      else {
+                                        local_4f0[6] = local_4f0[1] * *local_4f0;
+                                      }
+                                      local_4d4 = setup_temp_malloc(piStack00000014,
+                                                                    local_4f0[6] << 1);
+                                      if (local_4d4 == 0) {
+                                        uVar2 = error(piStack00000014,3);
+                                        return uVar2;
+                                      }
+                                      for (local_518 = 0; (int)local_518 < local_4f0[6];
+                                          local_518 = local_518 + 1) {
+                                        local_4d0 = get_bits(piStack00000014,
+                                                             *(undefined1 *)(local_4f0 + 5));
+                                        if (local_4d0 == -1) {
+                                          setup_temp_free(piStack00000014,local_4d4,
+                                                          local_4f0[6] << 1);
+                                          uVar2 = error(piStack00000014,0x14);
+                                          return uVar2;
+                                        }
+                                        *(short *)(local_4d4 + local_518 * 2) = (short)local_4d0;
+                                      }
+                                      if (*(char *)((int)local_4f0 + 0x15) == '\x01') {
+                                        local_4cc = (uint)*(byte *)((int)local_4f0 + 0x17);
+                                        if (local_4cc == 0) {
+                                          iVar4 = setup_malloc(piStack00000014,
+                                                               (longlong)(local_4f0[1] << 2) *
+                                                               (longlong)*local_4f0);
+                                          local_4f0[7] = iVar4;
+                                        }
+                                        else {
+                                          if (local_4f0[0x20b] == 0) goto LAB_829b78e4;
+                                          iVar4 = setup_malloc(piStack00000014,
+                                                               (longlong)(local_4f0[0x20b] << 2) *
+                                                               (longlong)*local_4f0);
+                                          local_4f0[7] = iVar4;
+                                        }
+                                        if (local_4f0[7] == 0) {
+                                          setup_temp_free(piStack00000014,local_4d4,
+                                                          local_4f0[6] << 1);
+                                          uVar2 = error(piStack00000014,3);
+                                          return uVar2;
+                                        }
+                                        if (local_4cc == 0) {
+                                          local_2c = local_4f0[1];
+                                        }
+                                        else {
+                                          local_2c = local_4f0[0x20b];
+                                        }
+                                        local_4c8 = local_2c;
+                                        for (local_518 = 0; (int)local_518 < local_2c;
+                                            local_518 = local_518 + 1) {
+                                          if (local_4cc == 0) {
+                                            local_28 = local_518;
+                                          }
+                                          else {
+                                            local_28 = *(uint *)(local_4f0[0x20a] + local_518 * 4);
+                                          }
+                                          local_4c0 = local_28;
+                                          local_4c4 = 1;
+                                          for (local_520 = 0; (int)local_520 < *local_4f0;
+                                              local_520 = local_520 + 1) {
+                                            trapWord(6,(ulonglong)local_4c4,0);
+                                            trapWord(5,(ulonglong)local_4c4 &
+                                                       ~((((ulonglong)local_28 & 0x7fffffff) << 1 |
+                                                         (ulonglong)(local_28 >> 0x1f)) - 1),0xffff)
+                                            ;
+                                            uVar5 = local_4f0[6];
+                                            trapWord(6,(ulonglong)uVar5,0);
+                                            local_4bc = (int)local_28 / (int)local_4c4 -
+                                                        ((uint)((int)local_28 / (int)local_4c4) /
+                                                        uVar5) * uVar5;
+                                            local_20 = (longlong)
+                                                       (int)(uint)*(ushort *)
+                                                                   (local_4d4 + local_4bc * 2);
+                                            *(float *)(local_4f0[7] +
+                                                      (local_518 * *local_4f0 + local_520) * 4) =
+                                                 (float)local_20 * (float)local_4f0[4] +
+                                                 (float)local_4f0[3];
+                                            local_4c4 = local_4c4 * local_4f0[6];
+                                          }
+                                        }
+                                        setup_temp_free(piStack00000014,local_4d4,local_4f0[6] << 1)
+                                        ;
+                                        *(undefined1 *)((int)local_4f0 + 0x15) = 2;
+                                      }
+                                      else {
+                                        iVar4 = setup_malloc(piStack00000014,local_4f0[6] << 2);
+                                        local_4f0[7] = iVar4;
+                                        for (local_518 = 0; (int)local_518 < local_4f0[6];
+                                            local_518 = local_518 + 1) {
+                                          local_18 = (longlong)
+                                                     (int)(uint)*(ushort *)
+                                                                 (local_4d4 + local_518 * 2);
+                                          *(float *)(local_4f0[7] + local_518 * 4) =
+                                               (float)local_18 * (float)local_4f0[4] +
+                                               (float)local_4f0[3];
+                                        }
+                                        setup_temp_free(piStack00000014,local_4d4,local_4f0[6] << 1)
+                                        ;
+                                      }
+LAB_829b78e4:
+                                      if ((*(char *)((int)local_4f0 + 0x15) == '\x02') &&
+                                         (*(char *)((int)local_4f0 + 0x16) != '\0')) {
+                                        for (local_518 = 1; (int)local_518 < local_4f0[6];
+                                            local_518 = local_518 + 1) {
+                                          *(undefined4 *)(local_4f0[7] + local_518 * 4) =
+                                               *(undefined4 *)(local_4f0[7] + (local_518 + -1) * 4);
+                                        }
+                                        *(undefined1 *)((int)local_4f0 + 0x16) = 0;
+                                      }
+                                    }
+                                  }
+                                  cVar9 = get_bits(piStack00000014,6);
+                                  for (local_528 = 0; local_528 < (int)(uint)(byte)(cVar9 + 1);
+                                      local_528 = local_528 + 1) {
+                                    local_4b8 = get_bits(piStack00000014,0x10);
+                                    if (local_4b8 != 0) {
+                                      uVar2 = error(piStack00000014,0x14);
+                                      return uVar2;
+                                    }
+                                    local_4b8 = 0;
+                                  }
+                                  iVar4 = get_bits(piStack00000014,6);
+                                  piStack00000014[0x24] = iVar4 + 1;
+                                  iVar4 = setup_malloc(piStack00000014,
+                                                       (ulonglong)(uint)piStack00000014[0x24] *
+                                                       0x63c);
+                                  piStack00000014[0x45] = iVar4;
+                                  for (local_528 = 0; local_528 < piStack00000014[0x24];
+                                      local_528 = local_528 + 1) {
+                                    uVar7 = get_bits(piStack00000014,0x10);
+                                    *(undefined2 *)((int)piStack00000014 + local_528 * 2 + 0x94) =
+                                         uVar7;
+                                    if (1 < *(ushort *)((int)piStack00000014 + local_528 * 2 + 0x94)
+                                       ) {
+                                      uVar2 = error(piStack00000014,0x14);
+                                      return uVar2;
+                                    }
+                                    if (*(short *)((int)piStack00000014 + local_528 * 2 + 0x94) == 0
+                                       ) {
+                                      local_4b4 = (undefined1 *)
+                                                  (piStack00000014[0x45] + local_528 * 0x63c);
+                                      uVar11 = get_bits(piStack00000014,8);
+                                      *local_4b4 = uVar11;
+                                      uVar7 = get_bits(piStack00000014,0x10);
+                                      *(undefined2 *)(local_4b4 + 2) = uVar7;
+                                      uVar7 = get_bits(piStack00000014,0x10);
+                                      *(undefined2 *)(local_4b4 + 4) = uVar7;
+                                      uVar11 = get_bits(piStack00000014,6);
+                                      local_4b4[6] = uVar11;
+                                      uVar11 = get_bits(piStack00000014,8);
+                                      local_4b4[7] = uVar11;
+                                      cVar9 = get_bits(piStack00000014,4);
+                                      local_4b4[8] = cVar9 + '\x01';
+                                      for (local_518 = 0;
+                                          (int)local_518 < (int)(uint)(byte)local_4b4[8];
+                                          local_518 = local_518 + 1) {
+                                        uVar11 = get_bits(piStack00000014,8);
+                                        local_4b4[local_518 + 9] = uVar11;
+                                      }
+                                      uVar2 = error(piStack00000014,4);
+                                      return uVar2;
+                                    }
+                                    local_c4 = (byte *)(piStack00000014[0x45] + local_528 * 0x63c);
+                                    local_c8 = 0xffffffff;
+                                    bVar10 = get_bits(piStack00000014,5);
+                                    *local_c4 = bVar10;
+                                    for (local_518 = 0; (int)local_518 < (int)(uint)*local_c4;
+                                        local_518 = local_518 + 1) {
+                                      bVar10 = get_bits(piStack00000014,4);
+                                      local_c4[local_518 + 1] = bVar10;
+                                      if ((int)local_c8 < (int)(uint)local_c4[local_518 + 1]) {
+                                        local_c8 = (uint)local_c4[local_518 + 1];
+                                      }
+                                    }
+                                    for (local_518 = 0; (int)local_518 <= (int)local_c8;
+                                        local_518 = local_518 + 1) {
+                                      cVar9 = get_bits(piStack00000014,3);
+                                      local_c4[local_518 + 0x21] = cVar9 + 1;
+                                      bVar10 = get_bits(piStack00000014,2);
+                                      local_c4[local_518 + 0x31] = bVar10;
+                                      if (local_c4[local_518 + 0x31] != 0) {
+                                        bVar10 = get_bits(piStack00000014,8);
+                                        local_c4[local_518 + 0x41] = bVar10;
+                                        if (piStack00000014[0x22] <=
+                                            (int)(uint)local_c4[local_518 + 0x41]) {
+                                          uVar2 = error(piStack00000014,0x14);
+                                          return uVar2;
+                                        }
+                                      }
+                                      for (local_520 = 0;
+                                          (int)local_520 < 1 << (local_c4[local_518 + 0x31] & 0x3f);
+                                          local_520 = local_520 + 1) {
+                                        sVar8 = get_bits(piStack00000014,8);
+                                        *(short *)(local_c4 +
+                                                  local_520 * 2 + local_518 * 0x10 + 0x52) =
+                                             sVar8 + -1;
+                                        if (piStack00000014[0x22] <=
+                                            (int)*(short *)(local_c4 +
+                                                           local_520 * 2 + local_518 * 0x10 + 0x52))
+                                        {
+                                          uVar2 = error(piStack00000014,0x14);
+                                          return uVar2;
+                                        }
+                                      }
+                                    }
+                                    cVar9 = get_bits(piStack00000014,2);
+                                    local_c4[0x634] = cVar9 + 1;
+                                    bVar10 = get_bits(piStack00000014,4);
+                                    local_c4[0x635] = bVar10;
+                                    local_c4[0x152] = 0;
+                                    local_c4[0x153] = 0;
+                                    *(short *)(local_c4 + 0x154) =
+                                         (short)(1 << (local_c4[0x635] & 0x3f));
+                                    local_c4[0x638] = 0;
+                                    local_c4[0x639] = 0;
+                                    local_c4[0x63a] = 0;
+                                    local_c4[0x63b] = 2;
+                                    for (local_518 = 0; (int)local_518 < (int)(uint)*local_c4;
+                                        local_518 = local_518 + 1) {
+                                      local_c0 = (uint)local_c4[local_518 + 1];
+                                      for (local_520 = 0;
+                                          (int)local_520 < (int)(uint)local_c4[local_c0 + 0x21];
+                                          local_520 = local_520 + 1) {
+                                        uVar7 = get_bits(piStack00000014,local_c4[0x635]);
+                                        *(undefined2 *)
+                                         (local_c4 + *(int *)(local_c4 + 0x638) * 2 + 0x152) = uVar7
+                                        ;
+                                        *(int *)(local_c4 + 0x638) = *(int *)(local_c4 + 0x638) + 1;
+                                      }
+                                    }
+                                    for (local_518 = 0; (int)local_518 < *(int *)(local_c4 + 0x638);
+                                        local_518 = local_518 + 1) {
+                                      auStack_4b0[local_518 * 2] =
+                                           *(undefined2 *)(local_c4 + local_518 * 2 + 0x152);
+                                      auStack_4b0[local_518 * 2 + 1] = (short)local_518;
+                                    }
+                                    qsort(auStack_4b0,*(size_t *)(local_c4 + 0x638),4,point_compare)
+                                    ;
+                                    for (local_518 = 0; (int)local_518 < *(int *)(local_c4 + 0x638);
+                                        local_518 = local_518 + 1) {
+                                      local_c4[local_518 + 0x346] =
+                                           (byte)auStack_4b0[local_518 * 2 + 1];
+                                    }
+                                    for (local_518 = 2; (int)local_518 < *(int *)(local_c4 + 0x638);
+                                        local_518 = local_518 + 1) {
+                                      neighbors(local_c4 + 0x152,local_518,local_b8,local_bc);
+                                      local_c4[local_518 * 2 + 0x440] = (byte)local_b8._0_4_;
+                                      local_c4[local_518 * 2 + 0x441] = local_bc[3];
+                                    }
+                                    if (local_524 < *(int *)(local_c4 + 0x638)) {
+                                      local_524 = *(int *)(local_c4 + 0x638);
+                                    }
+                                  }
+                                  iVar4 = get_bits(piStack00000014,6);
+                                  piStack00000014[0x46] = iVar4 + 1;
+                                  iVar4 = setup_malloc(piStack00000014,
+                                                       (ulonglong)(uint)piStack00000014[0x46] * 0x18
+                                                      );
+                                  piStack00000014[0x67] = iVar4;
+                                  for (local_528 = 0; local_528 < piStack00000014[0x46];
+                                      local_528 = local_528 + 1) {
+                                    local_70 = (undefined4 *)
+                                               (piStack00000014[0x67] + local_528 * 0x18);
+                                    uVar7 = get_bits(piStack00000014,0x10);
+                                    *(undefined2 *)((int)piStack00000014 + local_528 * 2 + 0x11c) =
+                                         uVar7;
+                                    if (2 < *(ushort *)
+                                             ((int)piStack00000014 + local_528 * 2 + 0x11c)) {
+                                      uVar2 = error(piStack00000014,0x14);
+                                      return uVar2;
+                                    }
+                                    uVar6 = get_bits(piStack00000014,0x18);
+                                    *local_70 = uVar6;
+                                    uVar6 = get_bits(piStack00000014,0x18);
+                                    local_70[1] = uVar6;
+                                    iVar4 = get_bits(piStack00000014,0x18);
+                                    local_70[2] = iVar4 + 1;
+                                    cVar9 = get_bits(piStack00000014,6);
+                                    *(char *)(local_70 + 3) = cVar9 + '\x01';
+                                    uVar11 = get_bits(piStack00000014,8);
+                                    *(undefined1 *)((int)local_70 + 0xd) = uVar11;
+                                    for (local_518 = 0;
+                                        (int)local_518 < (int)(uint)*(byte *)(local_70 + 3);
+                                        local_518 = local_518 + 1) {
+                                      local_6b = '\0';
+                                      local_6c = get_bits(piStack00000014,3);
+                                      iVar4 = get_bits(piStack00000014,1);
+                                      if (iVar4 != 0) {
+                                        local_6b = get_bits(piStack00000014,5);
+                                      }
+                                      abStack_b0[local_518] = local_6b * '\b' + local_6c;
+                                    }
+                                    uVar6 = setup_malloc(piStack00000014,
+                                                         (ulonglong)*(byte *)(local_70 + 3) << 4);
+                                    local_70[5] = uVar6;
+                                    for (local_518 = 0;
+                                        (int)local_518 < (int)(uint)*(byte *)(local_70 + 3);
+                                        local_518 = local_518 + 1) {
+                                      for (local_520 = 0; (int)local_520 < 8;
+                                          local_520 = local_520 + 1) {
+                                        if (((uint)abStack_b0[local_518] & 1 << (local_520 & 0x3f))
+                                            == 0) {
+                                          *(undefined2 *)
+                                           (local_70[5] + local_518 * 0x10 + local_520 * 2) = 0xffff
+                                          ;
+                                        }
+                                        else {
+                                          uVar7 = get_bits(piStack00000014,8);
+                                          *(undefined2 *)
+                                           (local_70[5] + local_518 * 0x10 + local_520 * 2) = uVar7;
+                                          if (piStack00000014[0x22] <=
+                                              (int)*(short *)(local_70[5] + local_518 * 0x10 +
+                                                             local_520 * 2)) {
+                                            uVar2 = error(piStack00000014,0x14);
+                                            return uVar2;
+                                          }
+                                        }
+                                      }
+                                    }
+                                    uVar6 = setup_malloc(piStack00000014,
+                                                         *(int *)(piStack00000014[0x23] +
+                                                                  (uint)*(byte *)((int)local_70 +
+                                                                                 0xd) * 0x830 + 4)
+                                                         << 2);
+                                    local_70[4] = uVar6;
+                                    if (local_70[4] == 0) {
+                                      uVar2 = error(piStack00000014,3);
+                                      return uVar2;
+                                    }
+                                    memset((void *)local_70[4],0,
+                                           *(int *)(piStack00000014[0x23] +
+                                                    (uint)*(byte *)((int)local_70 + 0xd) * 0x830 + 4
+                                                   ) << 2);
+                                    for (local_518 = 0;
+                                        (int)local_518 <
+                                        *(int *)(piStack00000014[0x23] +
+                                                 (uint)*(byte *)((int)local_70 + 0xd) * 0x830 + 4);
+                                        local_518 = local_518 + 1) {
+                                      local_64 = *(int *)(piStack00000014[0x23] +
+                                                         (uint)*(byte *)((int)local_70 + 0xd) *
+                                                         0x830);
+                                      local_68 = local_518;
+                                      uVar6 = setup_malloc(piStack00000014,local_64);
+                                      *(undefined4 *)(local_70[4] + local_518 * 4) = uVar6;
+                                      local_520 = local_64;
+                                      while (local_520 = local_520 + -1, -1 < (int)local_520) {
+                                        bVar10 = *(byte *)(local_70 + 3);
+                                        trapWord(6,(ulonglong)bVar10,0);
+                                        trapWord(5,(ulonglong)bVar10 &
+                                                   ~((((ulonglong)local_68 & 0x7fffffff) << 1 |
+                                                     (ulonglong)(local_68 >> 0x1f)) - 1),0xffff);
+                                        *(byte *)(*(int *)(local_70[4] + local_518 * 4) + local_520)
+                                             = (char)local_68 -
+                                               (char)((int)local_68 / (int)(uint)bVar10) * bVar10;
+                                        bVar10 = *(byte *)(local_70 + 3);
+                                        trapWord(6,(ulonglong)bVar10,0);
+                                        trapWord(5,(ulonglong)bVar10 &
+                                                   ~((((ulonglong)local_68 & 0x7fffffff) << 1 |
+                                                     (ulonglong)(local_68 >> 0x1f)) - 1),0xffff);
+                                        local_68 = (int)local_68 / (int)(uint)bVar10;
+                                      }
+                                    }
+                                  }
+                                  iVar4 = get_bits(piStack00000014,6);
+                                  piStack00000014[0x68] = iVar4 + 1;
+                                  iVar4 = setup_malloc(piStack00000014,
+                                                       (ulonglong)(uint)piStack00000014[0x68] * 0x28
+                                                      );
+                                  piStack00000014[0x69] = iVar4;
+                                  for (local_528 = 0; local_528 < piStack00000014[0x68];
+                                      local_528 = local_528 + 1) {
+                                    local_5c = (ushort *)(piStack00000014[0x69] + local_528 * 0x28);
+                                    local_60 = get_bits(piStack00000014,0x10);
+                                    if (local_60 != 0) {
+                                      uVar2 = error(piStack00000014,0x14);
+                                      return uVar2;
+                                    }
+                                    uVar6 = setup_malloc(piStack00000014,
+                                                         (ulonglong)(uint)piStack00000014[1] * 3);
+                                    *(undefined4 *)(local_5c + 2) = uVar6;
+                                    iVar4 = get_bits(piStack00000014,1);
+                                    if (iVar4 == 0) {
+                                      *(undefined1 *)(local_5c + 4) = 1;
+                                    }
+                                    else {
+                                      uVar11 = get_bits(piStack00000014,4);
+                                      *(undefined1 *)(local_5c + 4) = uVar11;
+                                    }
+                                    if (bVar1 < *(byte *)(local_5c + 4)) {
+                                      bVar1 = *(byte *)(local_5c + 4);
+                                    }
+                                    iVar4 = get_bits(piStack00000014,1);
+                                    if (iVar4 == 0) {
+                                      *local_5c = 0;
+                                    }
+                                    else {
+                                      sVar8 = get_bits(piStack00000014,8);
+                                      *local_5c = sVar8 + 1;
+                                      for (local_520 = 0; (int)local_520 < (int)(uint)*local_5c;
+                                          local_520 = local_520 + 1) {
+                                        lVar3 = ilog(piStack00000014[1]);
+                                        uVar11 = get_bits(piStack00000014,lVar3 + -1);
+                                        *(undefined1 *)(*(int *)(local_5c + 2) + local_520 * 3) =
+                                             uVar11;
+                                        lVar3 = ilog(piStack00000014[1]);
+                                        uVar11 = get_bits(piStack00000014,lVar3 + -1);
+                                        *(undefined1 *)(*(int *)(local_5c + 2) + local_520 * 3 + 1)
+                                             = uVar11;
+                                        if (piStack00000014[1] <=
+                                            (int)(uint)*(byte *)(*(int *)(local_5c + 2) +
+                                                                local_520 * 3)) {
+                                          uVar2 = error(piStack00000014,0x14);
+                                          return uVar2;
+                                        }
+                                        if (piStack00000014[1] <=
+                                            (int)(uint)*(byte *)(*(int *)(local_5c + 2) +
+                                                                 local_520 * 3 + 1)) {
+                                          uVar2 = error(piStack00000014,0x14);
+                                          return uVar2;
+                                        }
+                                        if (*(char *)(*(int *)(local_5c + 2) + local_520 * 3) ==
+                                            *(char *)(*(int *)(local_5c + 2) + local_520 * 3 + 1)) {
+                                          uVar2 = error(piStack00000014,0x14);
+                                          return uVar2;
+                                        }
+                                      }
+                                    }
+                                    iVar4 = get_bits(piStack00000014,2);
+                                    if (iVar4 != 0) {
+                                      uVar2 = error(piStack00000014,0x14);
+                                      return uVar2;
+                                    }
+                                    if (*(byte *)(local_5c + 4) < 2) {
+                                      for (local_518 = 0; (int)local_518 < piStack00000014[1];
+                                          local_518 = local_518 + 1) {
+                                        *(undefined1 *)(*(int *)(local_5c + 2) + local_518 * 3 + 2)
+                                             = 0;
+                                      }
+                                    }
+                                    else {
+                                      for (local_518 = 0; (int)local_518 < piStack00000014[1];
+                                          local_518 = local_518 + 1) {
+                                        uVar11 = get_bits(piStack00000014,4);
+                                        *(undefined1 *)(*(int *)(local_5c + 2) + local_518 * 3 + 2)
+                                             = uVar11;
+                                        if (*(byte *)(local_5c + 4) <=
+                                            *(byte *)(*(int *)(local_5c + 2) + local_518 * 3 + 2)) {
+                                          uVar2 = error(piStack00000014,0x14);
+                                          return uVar2;
+                                        }
+                                      }
+                                    }
+                                    for (local_518 = 0;
+                                        (int)local_518 < (int)(uint)*(byte *)(local_5c + 4);
+                                        local_518 = local_518 + 1) {
+                                      get_bits(piStack00000014,8);
+                                      uVar11 = get_bits(piStack00000014,8);
+                                      *(undefined1 *)((int)local_5c + local_518 + 9) = uVar11;
+                                      uVar11 = get_bits(piStack00000014,8);
+                                      *(undefined1 *)((int)local_5c + local_518 + 0x18) = uVar11;
+                                      if (piStack00000014[0x24] <=
+                                          (int)(uint)*(byte *)((int)local_5c + local_518 + 9)) {
+                                        uVar2 = error(piStack00000014,0x14);
+                                        return uVar2;
+                                      }
+                                      if (piStack00000014[0x46] <=
+                                          (int)(uint)*(byte *)((int)local_5c + local_518 + 0x18)) {
+                                        uVar2 = error(piStack00000014,0x14);
+                                        return uVar2;
+                                      }
+                                    }
+                                  }
+                                  iVar4 = get_bits(piStack00000014,6);
+                                  piStack00000014[0x6a] = iVar4 + 1;
+                                  for (local_528 = 0; local_528 < piStack00000014[0x6a];
+                                      local_528 = local_528 + 1) {
+                                    local_58 = (undefined1 *)
+                                               ((int)piStack00000014 + local_528 * 6 + 0x1ac);
+                                    uVar11 = get_bits(piStack00000014,1);
+                                    *local_58 = uVar11;
+                                    uVar7 = get_bits(piStack00000014,0x10);
+                                    *(undefined2 *)(local_58 + 2) = uVar7;
+                                    uVar7 = get_bits(piStack00000014,0x10);
+                                    *(undefined2 *)(local_58 + 4) = uVar7;
+                                    uVar11 = get_bits(piStack00000014,8);
+                                    local_58[1] = uVar11;
+                                    if (*(short *)(local_58 + 2) != 0) {
+                                      uVar2 = error(piStack00000014,0x14);
+                                      return uVar2;
+                                    }
+                                    if (*(short *)(local_58 + 4) != 0) {
+                                      uVar2 = error(piStack00000014,0x14);
+                                      return uVar2;
+                                    }
+                                    if (piStack00000014[0x68] <= (int)(uint)(byte)local_58[1]) {
+                                      uVar2 = error(piStack00000014,0x14);
+                                      return uVar2;
+                                    }
+                                  }
+                                  flush_packet(piStack00000014);
+                                  piStack00000014[0xfc] = 0;
+                                  for (local_528 = 0; local_528 < piStack00000014[1];
+                                      local_528 = local_528 + 1) {
+                                    iVar4 = setup_malloc(piStack00000014,piStack00000014[0x21] << 2)
+                                    ;
+                                    piStack00000014[local_528 + 0xcc] = iVar4;
+                                    iVar4 = setup_malloc(piStack00000014,
+                                                         (((ulonglong)(uint)piStack00000014[0x21] &
+                                                          0x3fffffff) << 2) / 2);
+                                    piStack00000014[local_528 + 0xec] = iVar4;
+                                    iVar4 = setup_malloc(piStack00000014,local_524 << 1);
+                                    piStack00000014[local_528 + 0xfd] = iVar4;
+                                  }
+                                  iVar4 = init_blocksize(piStack00000014,0,piStack00000014[0x20]);
+                                  if (iVar4 == 0) {
+                                    uVar2 = 0;
+                                  }
+                                  else {
+                                    iVar4 = init_blocksize(piStack00000014,1,piStack00000014[0x21]);
+                                    if (iVar4 == 0) {
+                                      uVar2 = 0;
+                                    }
+                                    else {
+                                      piStack00000014[0x1e] = piStack00000014[0x20];
+                                      piStack00000014[0x1f] = piStack00000014[0x21];
+                                      local_4c = (piStack00000014[0x21] & 0x3fffffffU) << 1;
+                                      local_50 = 0;
+                                      for (local_54 = 0; local_54 < piStack00000014[0x46];
+                                          local_54 = local_54 + 1) {
+                                        local_3c = (int *)(piStack00000014[0x67] + local_54 * 0x18);
+                                        local_40 = local_3c[1] - *local_3c;
+                                        local_44 = local_40 / (uint)local_3c[2];
+                                        trapWord(6,(ulonglong)(uint)local_3c[2],0);
+                                        if ((int)local_50 < (int)local_44) {
+                                          local_50 = local_44;
+                                        }
+                                      }
+                                      local_48 = piStack00000014[1] * (local_50 * 4 + 4);
+                                      piStack00000014[3] = local_48;
+                                      if ((uint)piStack00000014[3] < local_4c) {
+                                        piStack00000014[3] = local_4c;
+                                      }
+                                      *(undefined1 *)((int)piStack00000014 + 0x571) = 1;
+                                      if (piStack00000014[0x18] != 0) {
+                                        if (piStack00000014[0x1b] != piStack00000014[0x19]) {
+                                          _wassert(
+                                                  L"f->temp_offset == f->alloc.alloc_buffer_length_in_bytes"
+                                                  ,L"D:\\t6\\code\\src\\WebM\\stb_vorbis.c",0xf0c);
+                                        }
+                                        if ((uint)piStack00000014[0x1b] <
+                                            (uint)(piStack00000014[0x1a] + 0x5fc +
+                                                  piStack00000014[3])) {
+                                          uVar2 = error(piStack00000014,3);
+                                          return uVar2;
+                                        }
+                                      }
+                                      iVar4 = stb_vorbis_get_file_offset(piStack00000014);
+                                      piStack00000014[0xd] = iVar4;
+                                      uVar2 = 1;
+                                    }
+                                  }
                                 }
-                                uVar1 = error(piStack00000014,3);
                               }
                             }
                             else {
-                              uVar1 = error(piStack00000014,0x14);
+                              uVar2 = error(piStack00000014,0x14);
                             }
                           }
                           else {
                             if (piStack00000014[0x1d] == 0x15) {
                               piStack00000014[0x1d] = 0x14;
                             }
-                            uVar1 = 0;
+                            uVar2 = 0;
                           }
                         }
                       }
@@ -3694,27 +4531,27 @@ undefined8 start_decoder(int *param_1)
                 }
               }
               else {
-                uVar1 = error(piStack00000014,5);
+                uVar2 = error(piStack00000014,5);
               }
             }
             else {
-              uVar1 = error(piStack00000014,0x22);
+              uVar2 = error(piStack00000014,0x22);
             }
           }
         }
       }
       else {
-        uVar1 = error(piStack00000014,0x22);
+        uVar2 = error(piStack00000014,0x22);
       }
     }
     else {
-      uVar1 = error(piStack00000014,0x22);
+      uVar2 = error(piStack00000014,0x22);
     }
   }
   else {
-    uVar1 = error(piStack00000014,0x22);
+    uVar2 = error(piStack00000014,0x22);
   }
-  return uVar1;
+  return uVar2;
 }
 
 
@@ -3751,6 +4588,28 @@ int setup_malloc(int param_1,int param_2)
 }
 
 
+// 829B8ED0  setup_temp_free  (line unknown)
+
+void setup_temp_free(int param_1,undefined4 param_2,int param_3)
+
+{
+  int iStack00000014;
+  undefined4 uStack0000001c;
+  int iStack00000024;
+  
+  if (*(int *)(param_1 + 0x60) == 0) {
+    iStack00000014 = param_1;
+    uStack0000001c = param_2;
+    iStack00000024 = param_3;
+    WebM_free(param_2);
+  }
+  else {
+    *(uint *)(param_1 + 0x6c) = *(int *)(param_1 + 0x6c) + (param_3 + 3U & 0xfffffffc);
+  }
+  return;
+}
+
+
 // 829B8F38  crc32_init  (line unknown)
 
 void crc32_init(void)
@@ -3778,6 +4637,119 @@ void crc32_init(void)
 }
 
 
+// 829B8FF0  float32_unpack  (line unknown)
+
+double float32_unpack(uint param_1)
+
+{
+  float fVar1;
+  uint _Y;
+  double dVar2;
+  uint uStack00000014;
+  
+  _Y = param_1 & 0x1fffff;
+  if ((param_1 & 0x80000000) == 0) {
+    fVar1 = (float)_Y;
+    _Y = param_1;
+  }
+  else {
+    fVar1 = -(float)_Y;
+  }
+  uStack00000014 = param_1;
+  dVar2 = ldexp((double)fVar1,_Y);
+  return (double)(float)dVar2;
+}
+
+
+// 829B90A0  compute_codewords  (line unknown)
+
+void compute_codewords(undefined8 param_1,int param_2,int param_3,undefined4 param_4)
+
+{
+  undefined1 uVar1;
+  int iVar2;
+  int iVar4;
+  undefined8 uVar3;
+  longlong lVar5;
+  int local_f0;
+  int local_ec;
+  undefined8 uStack_e8;
+  int aiStack_e0 [32];
+  int local_60;
+  int local_5c;
+  uint local_58;
+  uint local_54;
+  undefined8 *local_50;
+  undefined8 local_48;
+  undefined4 local_40;
+  undefined4 local_3c;
+  int local_38;
+  
+  iVar4 = __savegprlr_28();
+  local_60 = 0;
+  local_50 = &uStack_e8;
+  local_48 = 0;
+  local_40 = 0x10;
+  lVar5 = 0x10;
+  do {
+    local_50 = local_50 + 1;
+    *local_50 = 0;
+    lVar5 = lVar5 + -1;
+  } while (lVar5 != 0);
+  for (local_ec = 0; (local_ec < param_3 && (*(char *)(param_2 + local_ec) == -1));
+      local_ec = local_ec + 1) {
+  }
+  if (local_ec == param_3) {
+    if (*(int *)(iVar4 + 0x82c) != 0) {
+      _wassert(L"c->sorted_entries == 0",L"D:\\t6\\code\\src\\WebM\\stb_vorbis.c",0x2d4);
+    }
+    uVar3 = 1;
+  }
+  else {
+    local_3c = 0;
+    add_entry(iVar4,0,local_ec,0,*(undefined1 *)(param_2 + local_ec),param_4);
+    local_60 = local_60 + 1;
+    for (local_f0 = 1; local_f0 <= (int)(uint)*(byte *)(param_2 + local_ec); local_f0 = local_f0 + 1
+        ) {
+      aiStack_e0[local_f0] = 1 << (0x20U - local_f0 & 0x3f);
+    }
+    while (iVar2 = local_60, local_f0 = local_ec + 1, local_f0 < param_3) {
+      local_54 = (uint)*(byte *)(param_2 + local_f0);
+      local_ec = local_f0;
+      if (local_54 != 0xff) {
+        for (; (0 < (int)local_54 && (aiStack_e0[local_54] == 0)); local_54 = local_54 - 1) {
+        }
+        if (local_54 == 0) {
+          _wassert(L"0",L"D:\\t6\\code\\src\\WebM\\stb_vorbis.c",0x2e9);
+          uVar3 = 0;
+          goto LAB_829b93e8;
+        }
+        local_5c = aiStack_e0[local_54];
+        aiStack_e0[local_54] = 0;
+        local_38 = local_60;
+        uVar1 = *(undefined1 *)(param_2 + local_f0);
+        uVar3 = bit_reverse(local_5c);
+        add_entry(iVar4,uVar3,local_f0,iVar2,uVar1,param_4);
+        local_60 = local_60 + 1;
+        if (local_54 != *(byte *)(param_2 + local_f0)) {
+          for (local_58 = (uint)*(byte *)(param_2 + local_f0); (int)local_54 < (int)local_58;
+              local_58 = local_58 - 1) {
+            if (aiStack_e0[local_58] != 0) {
+              _wassert(L"available[y] == 0",L"D:\\t6\\code\\src\\WebM\\stb_vorbis.c",0x2f0);
+            }
+            aiStack_e0[local_58] = local_5c + (1 << (0x20 - local_58 & 0x3f));
+          }
+        }
+      }
+    }
+    uVar3 = 1;
+  }
+LAB_829b93e8:
+  __restgprlr_28(uVar3);
+  return;
+}
+
+
 // 829B93F0  add_entry  (line unknown)
 
 void add_entry(int param_1,undefined4 param_2,int param_3,int param_4,undefined1 param_5,int param_6
@@ -3791,6 +4763,137 @@ void add_entry(int param_1,undefined4 param_2,int param_3,int param_4,undefined1
     *(undefined4 *)(*(int *)(param_1 + 0x20) + param_4 * 4) = param_2;
     *(undefined1 *)(*(int *)(param_1 + 8) + param_4) = param_5;
     *(int *)(param_6 + param_4 * 4) = param_3;
+  }
+  return;
+}
+
+
+// 829B9480  compute_accelerated_huffman  (line unknown)
+
+void compute_accelerated_huffman(int param_1)
+
+{
+  int iStack00000014;
+  undefined4 local_20;
+  undefined4 local_1c;
+  undefined4 local_18;
+  undefined4 local_14;
+  undefined4 local_10;
+  
+  for (local_20 = 0; local_20 < 0x400; local_20 = local_20 + 1) {
+    *(undefined2 *)(param_1 + 0x24 + local_20 * 2) = 0xffff;
+  }
+  if (*(char *)(param_1 + 0x17) == '\0') {
+    local_14 = *(int *)(param_1 + 4);
+  }
+  else {
+    local_14 = *(int *)(param_1 + 0x82c);
+  }
+  local_1c = local_14;
+  if (0x7fff < local_14) {
+    local_1c = 0x7fff;
+  }
+  iStack00000014 = param_1;
+  for (local_20 = 0; local_20 < local_1c; local_20 = local_20 + 1) {
+    if (*(byte *)(*(int *)(iStack00000014 + 8) + local_20) < 0xb) {
+      if (*(char *)(iStack00000014 + 0x17) == '\0') {
+        local_10 = *(uint *)(*(int *)(iStack00000014 + 0x20) + local_20 * 4);
+      }
+      else {
+        local_10 = bit_reverse(*(undefined4 *)(*(int *)(iStack00000014 + 0x824) + local_20 * 4));
+      }
+      for (local_18 = local_10; local_18 < 0x400;
+          local_18 = local_18 + (1 << (*(byte *)(*(int *)(iStack00000014 + 8) + local_20) & 0x3f)))
+      {
+        *(short *)(iStack00000014 + 0x24 + local_18 * 2) = (short)local_20;
+      }
+    }
+  }
+  return;
+}
+
+
+// 829B9610  compute_sorted_huffman  (line unknown)
+
+void compute_sorted_huffman(int param_1,int param_2,int param_3)
+
+{
+  undefined1 uVar1;
+  int iVar2;
+  undefined4 uVar3;
+  uint uVar4;
+  int iStack00000014;
+  int iStack0000001c;
+  int iStack00000024;
+  int local_30;
+  int local_28;
+  int local_20;
+  int local_1c;
+  int local_10;
+  
+  iStack00000014 = param_1;
+  iStack0000001c = param_2;
+  iStack00000024 = param_3;
+  if (*(char *)(param_1 + 0x17) == '\0') {
+    local_28 = 0;
+    for (local_30 = 0; local_30 < *(int *)(iStack00000014 + 4); local_30 = local_30 + 1) {
+      iVar2 = include_in_sort(iStack00000014,*(undefined1 *)(iStack0000001c + local_30));
+      if (iVar2 != 0) {
+        uVar3 = bit_reverse(*(undefined4 *)(*(int *)(iStack00000014 + 0x20) + local_30 * 4));
+        *(undefined4 *)(*(int *)(iStack00000014 + 0x824) + local_28 * 4) = uVar3;
+        local_28 = local_28 + 1;
+      }
+    }
+    if (local_28 != *(int *)(iStack00000014 + 0x82c)) {
+      _wassert(L"k == c->sorted_entries",L"D:\\t6\\code\\src\\WebM\\stb_vorbis.c",0x32d);
+    }
+  }
+  else {
+    for (local_30 = 0; local_30 < *(int *)(iStack00000014 + 0x82c); local_30 = local_30 + 1) {
+      uVar3 = bit_reverse(*(undefined4 *)(*(int *)(iStack00000014 + 0x20) + local_30 * 4));
+      *(undefined4 *)(*(int *)(iStack00000014 + 0x824) + local_30 * 4) = uVar3;
+    }
+  }
+  qsort(*(void **)(iStack00000014 + 0x824),*(size_t *)(iStack00000014 + 0x82c),4,uint32_compare);
+  *(undefined4 *)(*(int *)(iStack00000014 + 0x824) + *(int *)(iStack00000014 + 0x82c) * 4) =
+       0xffffffff;
+  if (*(char *)(iStack00000014 + 0x17) == '\0') {
+    local_10 = *(int *)(iStack00000014 + 4);
+  }
+  else {
+    local_10 = *(int *)(iStack00000014 + 0x82c);
+  }
+  for (local_30 = 0; local_30 < local_10; local_30 = local_30 + 1) {
+    if (*(char *)(iStack00000014 + 0x17) == '\0') {
+      uVar1 = *(undefined1 *)(iStack0000001c + local_30);
+    }
+    else {
+      uVar1 = *(undefined1 *)(iStack0000001c + *(int *)(iStack00000024 + local_30 * 4));
+    }
+    iVar2 = include_in_sort(iStack00000014,uVar1);
+    if (iVar2 != 0) {
+      uVar4 = bit_reverse(*(undefined4 *)(*(int *)(iStack00000014 + 0x20) + local_30 * 4));
+      local_20 = 0;
+      iVar2 = *(int *)(iStack00000014 + 0x82c);
+      while (local_1c = iVar2, 1 < local_1c) {
+        iVar2 = local_1c >> 1;
+        if (*(uint *)(*(int *)(iStack00000014 + 0x824) + (local_20 + iVar2) * 4) <= uVar4) {
+          local_20 = local_20 + iVar2;
+          iVar2 = local_1c - iVar2;
+        }
+      }
+      if (*(uint *)(*(int *)(iStack00000014 + 0x824) + local_20 * 4) != uVar4) {
+        _wassert(L"c->sorted_codewords[x] == code",L"D:\\t6\\code\\src\\WebM\\stb_vorbis.c",0x34b);
+      }
+      if (*(char *)(iStack00000014 + 0x17) == '\0') {
+        *(int *)(*(int *)(iStack00000014 + 0x828) + local_20 * 4) = local_30;
+      }
+      else {
+        *(undefined4 *)(*(int *)(iStack00000014 + 0x828) + local_20 * 4) =
+             *(undefined4 *)(iStack00000024 + local_30 * 4);
+        *(undefined1 *)(*(int *)(iStack00000014 + 8) + local_20) = uVar1;
+      }
+    }
   }
   return;
 }
@@ -3810,6 +4913,38 @@ uint uint32_compare(uint *param_1,uint *param_2)
     local_8 = -(uint)(*param_2 < *param_1) & 1;
   }
   return local_8;
+}
+
+
+// 829B9A00  include_in_sort  (line unknown)
+
+undefined8 include_in_sort(int param_1,byte param_2)
+
+{
+  undefined8 uVar1;
+  int iStack00000014;
+  byte bStack0000001f;
+  
+  if (*(char *)(param_1 + 0x17) == '\0') {
+    if (param_2 == 0xff) {
+      uVar1 = 0;
+    }
+    else if (param_2 < 0xb) {
+      uVar1 = 0;
+    }
+    else {
+      uVar1 = 1;
+    }
+  }
+  else {
+    if (param_2 == 0xff) {
+      iStack00000014 = param_1;
+      bStack0000001f = param_2;
+      _wassert(L"len != NO_CODE",L"D:\\t6\\code\\src\\WebM\\stb_vorbis.c",0x319);
+    }
+    uVar1 = 1;
+  }
+  return uVar1;
 }
 
 
@@ -4028,6 +5163,33 @@ void compute_bitreverse(int param_1,int param_2)
 }
 
 
+// 829BA3E0  neighbors  (line unknown)
+
+void neighbors(int param_1,int param_2,int *param_3,int *param_4)
+
+{
+  undefined4 local_10;
+  undefined4 local_c;
+  undefined4 local_8;
+  
+  local_8 = 0xffffffff;
+  local_10 = 0x10000;
+  for (local_c = 0; local_c < param_2; local_c = local_c + 1) {
+    if (((int)local_8 < (int)(uint)*(ushort *)(param_1 + local_c * 2)) &&
+       (*(ushort *)(param_1 + local_c * 2) < *(ushort *)(param_1 + param_2 * 2))) {
+      *param_3 = local_c;
+      local_8 = (uint)*(ushort *)(param_1 + local_c * 2);
+    }
+    if ((*(ushort *)(param_1 + local_c * 2) < local_10) &&
+       (*(ushort *)(param_1 + param_2 * 2) < *(ushort *)(param_1 + local_c * 2))) {
+      *param_4 = local_c;
+      local_10 = (uint)*(ushort *)(param_1 + local_c * 2);
+    }
+  }
+  return;
+}
+
+
 // 829BA4F8  skip  (line unknown)
 
 int skip(int param_1,int param_2)
@@ -4055,16 +5217,28 @@ int skip(int param_1,int param_2)
 
 // 829BA598  vorbis_init  (line unknown)
 
-void vorbis_init(void *param_1,undefined4 param_2)
+void vorbis_init(void *param_1,undefined8 *param_2)
 
 {
   void *pvStack00000014;
-  undefined4 uStack0000001c;
+  undefined8 *puStack0000001c;
   
   pvStack00000014 = param_1;
-  uStack0000001c = param_2;
-                    /* WARNING: Subroutine does not return */
+  puStack0000001c = param_2;
   memset(param_1,0,0x5fc);
+  if (puStack0000001c != (undefined8 *)0x0) {
+    *(undefined8 *)((int)pvStack00000014 + 0x60) = *puStack0000001c;
+    *(uint *)((int)pvStack00000014 + 100) = *(int *)((int)pvStack00000014 + 100) + 3U & 0xfffffffc;
+    *(undefined4 *)((int)pvStack00000014 + 0x6c) = *(undefined4 *)((int)pvStack00000014 + 100);
+  }
+  *(undefined4 *)((int)pvStack00000014 + 0x70) = 0;
+  *(undefined4 *)((int)pvStack00000014 + 0x74) = 0;
+  *(undefined4 *)((int)pvStack00000014 + 0x20) = 0;
+  *(undefined4 *)((int)pvStack00000014 + 0x8c) = 0;
+  *(undefined4 *)((int)pvStack00000014 + 0x59c) = 0xffffffff;
+  *(undefined4 *)((int)pvStack00000014 + 0x1c) = 0;
+  *(undefined4 *)((int)pvStack00000014 + 0x14) = 0;
+  return;
 }
 
 
@@ -5114,53 +6288,57 @@ int stb_vorbis_get_frame_short(int param_1,undefined4 param_2,undefined4 param_3
 
 // 829BC338  convert_samples_short  (line unknown)
 
-void convert_samples_short
-               (int param_1,int param_2,uint param_3,int param_4,int param_5,undefined4 param_6,
-               int param_7)
+ulonglong convert_samples_short
+                    (uint param_1,int param_2,uint param_3,uint param_4,int param_5,
+                    undefined4 param_6,int param_7)
 
 {
-  int iStack00000014;
+  ulonglong uVar1;
+  void *pvVar2;
+  uint uStack00000014;
   int iStack0000001c;
   uint uStack00000024;
-  int iStack0000002c;
+  uint uStack0000002c;
   int iStack00000034;
   undefined4 uStack0000003c;
   int iStack00000044;
-  int local_20;
-  int local_18;
+  uint local_20;
+  uint local_18;
   
-  iStack00000014 = param_1;
+  uStack00000014 = param_1;
   iStack0000001c = param_2;
   uStack00000024 = param_3;
-  iStack0000002c = param_4;
+  uStack0000002c = param_4;
   iStack00000034 = param_5;
   uStack0000003c = param_6;
   iStack00000044 = param_7;
-  if (((param_1 == param_4) || (2 < param_1)) || (6 < param_4)) {
+  if (((param_1 == param_4) || (2 < (int)param_1)) || (6 < (int)param_4)) {
     local_18 = param_4;
-    if (param_1 < param_4) {
+    if ((int)param_1 < (int)param_4) {
       local_18 = param_1;
     }
-    for (local_20 = 0; local_20 < local_18; local_20 = local_20 + 1) {
+    for (local_20 = 0; uVar1 = (ulonglong)local_20, (int)local_20 < (int)local_18;
+        local_20 = local_20 + 1) {
       copy_samples((ulonglong)*(uint *)(iStack0000001c + local_20 * 4) +
                    ((ulonglong)uStack00000024 & 0x7fffffff) * 2,
                    *(undefined4 *)(iStack00000034 + local_20 * 4),iStack00000044);
     }
-    if (local_20 < iStack00000014) {
-                    /* WARNING: Subroutine does not return */
-      memset((void *)(*(int *)(iStack0000001c + local_20 * 4) + uStack00000024 * 2),0,
-             iStack00000044 << 1);
+    for (; (int)local_20 < (int)uStack00000014; local_20 = local_20 + 1) {
+      pvVar2 = memset((void *)(*(int *)(iStack0000001c + local_20 * 4) + uStack00000024 * 2),0,
+                      iStack00000044 << 1);
+      uVar1 = (ulonglong)(int)pvVar2;
     }
   }
   else {
-    for (local_20 = 0; local_20 < iStack00000014; local_20 = local_20 + 1) {
-      compute_samples(*(undefined4 *)(iStack00000014 * 8 + -0x7cb3352c + local_20 * 4),
+    for (local_20 = 0; uVar1 = (ulonglong)uStack00000014, (int)local_20 < (int)uStack00000014;
+        local_20 = local_20 + 1) {
+      compute_samples(*(undefined4 *)(uStack00000014 * 8 + -0x7cb3352c + local_20 * 4),
                       (ulonglong)*(uint *)(iStack0000001c + local_20 * 4) +
-                      ((ulonglong)uStack00000024 & 0x7fffffff) * 2,iStack0000002c,iStack00000034,
+                      ((ulonglong)uStack00000024 & 0x7fffffff) * 2,uStack0000002c,iStack00000034,
                       uStack0000003c,iStack00000044);
     }
   }
-  return;
+  return uVar1;
 }
 
 
@@ -5772,7 +6950,7 @@ int stb_vorbis_get_samples_float(int param_1,int param_2,int param_3,int param_4
   if (param_2 < local_1c) {
     local_1c = param_2;
   }
-  do {
+  while( true ) {
     if (iStack0000002c <= local_20) {
       return local_20;
     }
@@ -5786,18 +6964,18 @@ int stb_vorbis_get_samples_float(int param_1,int param_2,int param_3,int param_4
                (void *)(iStack00000014 + 0x330 + *(int *)(iStack00000014 + 0x5f0) * 4),local_10 << 2
               );
       }
-      if (local_14 < iStack0000001c) {
-                    /* WARNING: Subroutine does not return */
+      for (; local_14 < iStack0000001c; local_14 = local_14 + 1) {
         memset((void *)(*(int *)(iStack00000024 + local_14 * 4) + local_20 * 4),0,local_10 << 2);
       }
     }
     local_20 = local_20 + local_10;
     *(int *)(iStack00000014 + 0x5f0) = *(int *)(iStack00000014 + 0x5f0) + local_10;
-    if (local_20 == iStack0000002c) {
+    if (local_20 == iStack0000002c) break;
+    iVar1 = stb_vorbis_get_frame_float(iStack00000014,0,auStack_18);
+    if (iVar1 == 0) {
       return local_20;
     }
-    iVar1 = stb_vorbis_get_frame_float(iStack00000014,0,auStack_18);
-  } while (iVar1 != 0);
+  }
   return local_20;
 }
 

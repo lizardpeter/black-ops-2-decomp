@@ -2,10 +2,29 @@
 
 // 833D7B08  _RTC_CheckStackVarsWorker  (line unknown)
 
-void _RTC_CheckStackVarsWorker(void)
+void _RTC_CheckStackVarsWorker(undefined8 param_1,int *param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_26();
+  int iVar1;
+  int iVar2;
+  int iVar3;
+  int iVar4;
+  
+  iVar2 = __savegprlr_26();
+  iVar3 = 0;
+  if (0 < *param_2) {
+    iVar4 = 0;
+    do {
+      iVar1 = *(int *)(param_2[1] + iVar4);
+      if ((*(undefined1 **)(iVar1 + iVar2 + -4) != &DAT_cccccccc) ||
+         (*(undefined1 **)(((int *)(param_2[1] + iVar4))[1] + iVar1 + iVar2) != &DAT_cccccccc)) {
+        __RTC_StackFailure__YAXPAXPBD_Z(param_3,*(undefined4 *)(param_2[1] + iVar4 + 8));
+      }
+      iVar3 = iVar3 + 1;
+      iVar4 = iVar4 + 0xc;
+    } while (iVar3 < *param_2);
+  }
+  __restgprlr_26();
+  return;
 }
 

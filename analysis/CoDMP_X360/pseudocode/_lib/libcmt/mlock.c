@@ -43,11 +43,39 @@ void __crtInitCritSecAndSpinCount(void)
 
 // 82D13468  _mtinitlocks  (line unknown)
 
-void _mtinitlocks(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+int _mtinitlocks(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  int iVar2;
+  undefined8 uVar1;
+  int iVar3;
+  undefined *puVar4;
+  undefined4 *puVar5;
+  
   __savegprlr_28();
+  puVar5 = &DAT_82ec7160;
+  puVar4 = &DAT_853b63c8;
+  iVar3 = 0;
+  do {
+    if (puVar5[1] == 1) {
+      *puVar5 = puVar4;
+      iVar2 = __crtInitCritSecAndSpinCount(puVar4,4000);
+      puVar4 = puVar4 + 0x1c;
+      if (iVar2 == 0) {
+        uVar1 = 0;
+        (&DAT_82ec7160)[iVar3 * 2] = 0;
+        goto LAB_82d134cc;
+      }
+    }
+    puVar5 = puVar5 + 2;
+    iVar3 = iVar3 + 1;
+  } while ((int)puVar5 < -0x7d138d80);
+  uVar1 = 1;
+LAB_82d134cc:
+  iVar3 = __restgprlr_28(uVar1);
+  return iVar3;
 }
 
 
@@ -56,8 +84,54 @@ void _mtinitlocks(void)
 int _mtinitlocknum(int _LockNum)
 
 {
+  int iVar1;
+  HANDLE pvVar2;
+  void *_Memory;
+  int *piVar3;
+  int iVar4;
+  undefined4 local_30;
+  
+  iVar1 = __savegprlr_28(_LockNum);
+  local_30 = 1;
+  pvVar2 = GetProcessHeap();
+  if (pvVar2 == (HANDLE)0x0) {
+    _FF_MSGBANNER();
+    _NMSG_WRITE(0x1e);
                     /* WARNING: Subroutine does not return */
-  __savegprlr_28(_LockNum);
+    __crtExitProcess(0xff);
+  }
+  if ((&DAT_82ec7160)[iVar1 * 2] == 0) {
+    _Memory = malloc(0x1c);
+    if (_Memory == (void *)0x0) {
+      piVar3 = _errno();
+      local_30 = 0;
+      *piVar3 = 0xc;
+    }
+    else {
+      _lock(10);
+      if ((&DAT_82ec7160)[iVar1 * 2] == 0) {
+        iVar4 = __crtInitCritSecAndSpinCount(_Memory,4000);
+        if (iVar4 == 0) {
+          free(_Memory);
+          piVar3 = _errno();
+          *piVar3 = 0xc;
+          local_30 = 0;
+        }
+        else {
+          (&DAT_82ec7160)[iVar1 * 2] = _Memory;
+        }
+      }
+      else {
+        free(_Memory);
+      }
+      FUN_82d13600();
+    }
+  }
+  else {
+    local_30 = 1;
+  }
+  iVar1 = __restgprlr_28(local_30);
+  return iVar1;
 }
 
 

@@ -607,12 +607,10 @@ void _CL_FreePerLocalClientMemory__YAX_N_Z(undefined1 param_1)
 }
 
 
-// 824E58E0  CL_UpdateRealTime  (line unknown)
+// 824E58E0  ?CL_UpdateRealTime@@YAXH@Z  (line unknown)
 // global DAT_836d68c0 836d68c0 HighGlobal int (4)
 
-/* void __cdecl CL_UpdateRealTime(int) */
-
-void CL_UpdateRealTime(int param_1)
+void _CL_UpdateRealTime__YAXH_Z(int param_1)
 
 {
   DAT_836d68c0 = DAT_836d68c0 + param_1;

@@ -2,84 +2,152 @@
 
 // 830694A8  ?decode_uncompressed_block@XCOMPRESS@@YAHPAUt_decoder_context@1@JH@Z  (line unknown)
 
-/* WARNING: Control flow encountered bad instruction data */
-
 void _decode_uncompressed_block_XCOMPRESS__YAHPAUt_decoder_context_1_JH_Z
                (undefined8 param_1,longlong param_2,ulonglong param_3)
 
 {
   uint uVar1;
-  uint *puVar2;
-  longlong lVar3;
-  longlong lVar4;
-  ulonglong uVar5;
-  ulonglong uVar6;
-  longlong lVar7;
-  ulonglong uVar8;
-  ulonglong uVar9;
-  uint uVar10;
+  undefined1 auVar2 [16];
+  undefined1 auVar3 [16];
+  ulonglong uVar4;
+  undefined1 auVar5 [16];
+  undefined1 auVar6 [16];
+  undefined1 auVar7 [16];
+  undefined1 auVar8 [16];
+  uint uVar9;
+  uint *puVar10;
   ulonglong uVar11;
-  undefined1 in_vs32 [16];
-  undefined1 in_vs40 [16];
-  undefined1 in_vs62 [16];
-  undefined1 auVar12 [16];
+  ulonglong uVar12;
+  longlong lVar13;
+  longlong lVar14;
+  longlong lVar15;
+  ulonglong uVar16;
+  ulonglong uVar17;
+  ulonglong uVar18;
+  ulonglong uVar19;
+  ulonglong uVar20;
+  undefined1 auVar21 [16];
+  undefined1 auVar22 [16];
+  undefined1 auVar23 [16];
+  undefined1 auVar24 [16];
   
-  puVar2 = (uint *)__savegprlr_20();
-  uVar10 = puVar2[0xac1];
-  uVar9 = (ulonglong)uVar10;
-  lVar4 = param_2 + param_3;
-  uVar5 = (ulonglong)*puVar2;
-  uVar1 = puVar2[1];
-  uVar11 = puVar2[0xac2] - uVar9;
-  if ((int)param_3 < (int)(puVar2[0xac2] - uVar9)) {
+  puVar10 = (uint *)__savegprlr_20();
+  uVar19 = (ulonglong)puVar10[0xac1];
+  lVar15 = param_2 + param_3;
+  uVar16 = (ulonglong)*puVar10;
+  uVar1 = puVar10[1];
+  uVar11 = puVar10[0xac2] - uVar19;
+  if ((int)param_3 < (int)(puVar10[0xac2] - uVar19)) {
     uVar11 = param_3;
   }
-  uVar8 = uVar5 + param_2;
-  uVar6 = uVar8 + uVar11;
-  if (((uVar8 & 0xffffffff) < uVar9) || ((uVar9 + 0x40 & 0xffffffff) <= (uVar8 & 0xffffffff))) {
-    if ((uVar8 & 0xffffffff) < ((uVar11 & 0xffffffc0) + uVar8 & 0xffffffff)) {
-      dataCacheBlockTouch(uVar9 + 0x80);
-      dataCacheBlockTouch(uVar8 + 0x80);
-      auVar12 = altv300_23(in_vs40,in_vs62);
-      altv300_21(in_vs32,auVar12);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-      halt_baddata();
+  uVar18 = uVar16 + param_2;
+  uVar17 = uVar18 + uVar11;
+  uVar20 = uVar18;
+  if (((uVar18 & 0xffffffff) < uVar19) || ((uVar19 + 0x40 & 0xffffffff) <= (uVar18 & 0xffffffff))) {
+    uVar12 = (uVar11 & 0xffffffc0) + uVar18;
+    uVar11 = (uVar11 & 0xfffffff0) + uVar18;
+    if ((uVar18 & 0xffffffff) < (uVar12 & 0xffffffff)) {
+      lVar13 = (((uVar12 - uVar18) - 1 & 0xffffffff) >> 6) + 1;
+      do {
+        dataCacheBlockTouch(uVar19 + 0x80);
+        dataCacheBlockTouch(uVar20 + 0x80);
+        auVar22._0_8_ = 0;
+        auVar22._8_8_ = uVar19 + 0x10 & 0xf;
+        auVar24._0_8_ = 0;
+        auVar24._8_8_ = uVar19 & 0xf;
+        auVar23 = *(undefined1 (*) [16])((uint)uVar19 & 0xfffffff0) <<
+                  auVar24 * (undefined1  [16])0x8 |
+                  *(undefined1 (*) [16])((uint)(uVar19 + 0x10) & 0xfffffff0) >>
+                  ((undefined1  [16])0x10 - auVar22) * (undefined1  [16])0x8;
+        auVar5._0_8_ = 0;
+        auVar5._8_8_ = uVar19 + 0x20 & 0xf;
+        auVar21._0_8_ = 0;
+        auVar21._8_8_ = uVar19 + 0x10 & 0xf;
+        auVar22 = *(undefined1 (*) [16])((uint)(uVar19 + 0x10) & 0xfffffff0) <<
+                  auVar21 * (undefined1  [16])0x8 |
+                  *(undefined1 (*) [16])((uint)(uVar19 + 0x20) & 0xfffffff0) >>
+                  ((undefined1  [16])0x10 - auVar5) * (undefined1  [16])0x8;
+        auVar6._0_8_ = 0;
+        auVar6._8_8_ = uVar19 + 0x30 & 0xf;
+        auVar2._0_8_ = 0;
+        auVar2._8_8_ = uVar19 + 0x20 & 0xf;
+        auVar21 = *(undefined1 (*) [16])((uint)(uVar19 + 0x20) & 0xfffffff0) <<
+                  auVar2 * (undefined1  [16])0x8 |
+                  *(undefined1 (*) [16])((uint)(uVar19 + 0x30) & 0xfffffff0) >>
+                  ((undefined1  [16])0x10 - auVar6) * (undefined1  [16])0x8;
+        uVar4 = uVar19 + 0x40;
+        auVar7._0_8_ = 0;
+        auVar7._8_8_ = uVar4 & 0xf;
+        uVar12 = uVar19 + 0x30;
+        auVar3._0_8_ = 0;
+        auVar3._8_8_ = uVar12 & 0xf;
+        uVar19 = uVar19 + 0x40;
+        storeVectorLeftIndexed(auVar23,uVar20);
+        auVar24 = *(undefined1 (*) [16])((uint)uVar12 & 0xfffffff0) <<
+                  auVar3 * (undefined1  [16])0x8 |
+                  *(undefined1 (*) [16])((uint)uVar4 & 0xfffffff0) >>
+                  ((undefined1  [16])0x10 - auVar7) * (undefined1  [16])0x8;
+        storeVectorRightIndexed(auVar23,uVar20 + 0x10);
+        storeVectorLeftIndexed(auVar22,uVar20 + 0x10);
+        storeVectorRightIndexed(auVar22,uVar20 + 0x20);
+        storeVectorLeftIndexed(auVar21,uVar20 + 0x20);
+        storeVectorRightIndexed(auVar21,uVar20 + 0x30);
+        storeVectorLeftIndexed(auVar24,uVar20 + 0x30);
+        storeVectorRightIndexed(auVar24,uVar20 + 0x40);
+        uVar20 = uVar20 + 0x40;
+        lVar13 = lVar13 + -1;
+      } while (lVar13 != 0);
     }
-  }
-  else if ((uVar8 & 0xffffffff) < (uVar9 + 0x10 & 0xffffffff)) goto LAB_83069608;
-  if ((uVar8 & 0xffffffff) < ((uVar11 & 0xfffffff0) + uVar8 & 0xffffffff)) {
-    altv300_21(in_vs32,in_vs62);
-    altv300_23(in_vs40,in_vs62);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
-  }
-LAB_83069608:
-  uVar11 = uVar8;
-  if ((uVar8 & 0xffffffff) < (uVar6 & 0xffffffff)) {
-    lVar7 = uVar6 - uVar8;
-    _blkmov(uVar8,uVar9,lVar7);
-    uVar10 = (int)lVar7 + uVar10;
-    uVar11 = lVar7 + uVar8;
-  }
-  lVar7 = (uVar11 - uVar8) + param_2;
-  if ((uVar6 & 0xffffffff) == (lVar4 + uVar5 & 0xffffffff)) {
-    puVar2[0xac1] = uVar10;
-    lVar3 = 0x101;
-    if ((int)lVar4 < 0x102) {
-      lVar3 = lVar4;
-    }
-    uVar5 = param_2 + (ulonglong)uVar1 + uVar5;
-    uVar11 = (lVar3 - param_2) + uVar5;
-    if ((uVar5 & 0xffffffff) < (uVar11 & 0xffffffff)) {
-      _blkmov(uVar5,uVar5 - uVar1,uVar11 - uVar5);
-    }
-    lVar4 = lVar7 - lVar4;
-    puVar2[0xbae] = puVar2[2] & (uint)lVar7;
   }
   else {
-    lVar4 = -1;
+    if ((uVar18 & 0xffffffff) < (uVar19 + 0x10 & 0xffffffff)) goto LAB_83069608;
+    uVar11 = (uVar11 & 0xfffffff0) + uVar18;
   }
-  __restgprlr_20(lVar4);
+  if ((uVar20 & 0xffffffff) < (uVar11 & 0xffffffff)) {
+    lVar13 = (((uVar11 - uVar20) - 1 & 0xffffffff) >> 4) + 1;
+    do {
+      uVar9 = (uint)uVar19;
+      auVar23._0_8_ = 0;
+      auVar23._8_8_ = uVar19 & 0xf;
+      uVar11 = uVar19 + 0x10;
+      auVar8._0_8_ = 0;
+      auVar8._8_8_ = uVar11 & 0xf;
+      uVar19 = uVar19 + 0x10;
+      auVar24 = *(undefined1 (*) [16])(uVar9 & 0xfffffff0) << auVar23 * (undefined1  [16])0x8 |
+                *(undefined1 (*) [16])((uint)uVar11 & 0xfffffff0) >>
+                ((undefined1  [16])0x10 - auVar8) * (undefined1  [16])0x8;
+      storeVectorLeftIndexed(auVar24,uVar20);
+      storeVectorRightIndexed(auVar24,uVar20 + 0x10);
+      uVar20 = uVar20 + 0x10;
+      lVar13 = lVar13 + -1;
+    } while (lVar13 != 0);
+  }
+LAB_83069608:
+  if ((uVar20 & 0xffffffff) < (uVar17 & 0xffffffff)) {
+    lVar13 = uVar17 - uVar20;
+    _blkmov(uVar20,uVar19,lVar13);
+    uVar19 = lVar13 + uVar19;
+    uVar20 = lVar13 + uVar20;
+  }
+  lVar13 = (uVar20 - uVar18) + param_2;
+  if ((uVar17 & 0xffffffff) == (lVar15 + uVar16 & 0xffffffff)) {
+    puVar10[0xac1] = (uint)uVar19;
+    lVar14 = 0x101;
+    if ((int)lVar15 < 0x102) {
+      lVar14 = lVar15;
+    }
+    uVar16 = param_2 + (ulonglong)uVar1 + uVar16;
+    uVar11 = (lVar14 - param_2) + uVar16;
+    if ((uVar16 & 0xffffffff) < (uVar11 & 0xffffffff)) {
+      _blkmov(uVar16,uVar16 - uVar1,uVar11 - uVar16);
+    }
+    lVar15 = lVar13 - lVar15;
+    puVar10[0xbae] = puVar10[2] & (uint)lVar13;
+  }
+  else {
+    lVar15 = -1;
+  }
+  __restgprlr_20(lVar15);
   return;
 }
 

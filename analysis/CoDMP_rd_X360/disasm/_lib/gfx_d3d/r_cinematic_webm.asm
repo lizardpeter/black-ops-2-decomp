@@ -1748,7 +1748,7 @@ LAB_83397204:
   833972EC  386B5500             addi r3,r11,0x5500
   833972F0  4E800020             blr
 
-; 833972F8  R_Cinematic_WebmGetTextureBytesUsed  (line unknown)
+; 833972F8  ?R_Cinematic_WebmGetTextureBytesUsed@@YAHXZ  (line unknown)
   833972F8  7D8802A6             mfspr r12,LR
   833972FC  9181FFF8             stw r12,-0x8(r1)
   83397300  9421FFA0             stwu r1,-0x60(r1)

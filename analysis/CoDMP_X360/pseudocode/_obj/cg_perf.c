@@ -160,25 +160,140 @@ longlong _JobsSortRequeues__YAHPBX0_Z(undefined4 *param_1,undefined4 *param_2)
 }
 
 
-// 82337AE0  CG_PerfDrawJobs  (line unknown)
+// 82337AE0  ?CG_PerfDrawJobs@@YAXPBUScreenPlacement@@@Z  (line unknown)
+// global cg_drawJobsPerf 82f9f444 HighGlobal dvar_t * (4)
+// global DAT_83045608 83045608 HighGlobal uint (4)
 
-/* void __cdecl CG_PerfDrawJobs(struct ScreenPlacement const *) */
-
-void CG_PerfDrawJobs(ScreenPlacement *param_1)
+void _CG_PerfDrawJobs__YAXPBUScreenPlacement___Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_19(param_1);
+  float fVar1;
+  undefined8 uVar2;
+  int iVar3;
+  ulonglong uVar4;
+  ulonglong uVar5;
+  int *piVar6;
+  undefined4 *puVar7;
+  double dVar8;
+  double dVar9;
+  double dVar10;
+  double dVar11;
+  double dVar12;
+  undefined8 uVar13;
+  double dVar14;
+  float local_260;
+  code *local_25c;
+  code *local_258;
+  code *local_254;
+  undefined4 local_248;
+  int iStack_244;
+  int local_240 [144];
+  
+  __savegprlr_19();
+  uVar2 = __savefpr_25();
+  iVar3 = _Dvar_GetInt__YAHPBUdvar_t___Z(cg_drawJobsPerf);
+  if (0 < iVar3) {
+    puVar7 = &DAT_83045f10;
+    uVar4 = (ulonglong)DAT_83045608;
+    if (uVar4 != 0) {
+      piVar6 = &iStack_244;
+      do {
+        piVar6 = piVar6 + 1;
+        *piVar6 = (int)puVar7;
+        puVar7 = puVar7 + 0x2f;
+        uVar4 = uVar4 - 1;
+      } while (uVar4 != 0);
+    }
+    local_25c = _JobsSortAvg__YAHPBX0_Z;
+    local_258 = _JobsSortCalls__YAHPBX0_Z;
+    local_254 = _JobsSortRequeues__YAHPBX0_Z;
+    local_260 = 0.0;
+    iVar3 = _Dvar_GetInt__YAHPBUdvar_t___Z(cg_drawJobsPerf);
+    qsort(local_240,DAT_83045608,4,(_PtFuncCompare *)(&local_260)[iVar3]);
+    fVar1 = 110.0;
+    dVar8 = 12.0;
+    uVar13 = 0x402c000000000000;
+    dVar10 = 210.0;
+    dVar11 = 170.0;
+    dVar9 = 250.0;
+    dVar12 = 0.0;
+    uVar4 = 0;
+    piVar6 = local_240;
+    do {
+      dVar14 = (double)fVar1;
+      uVar5 = (ulonglong)DAT_83045608;
+      if (uVar5 <= (uVar4 & 0xffffffff)) goto LAB_82337d34;
+      local_260 = (float)dVar12;
+      local_25c = (code *)(float)dVar11;
+      local_258 = (code *)(float)dVar10;
+      local_254 = (code *)(float)dVar9;
+      local_248 = 0;
+      _CG_DrawStringExt__YAXPBUScreenPlacement__MMPBDABTvec4_t__HHMH_Z
+                ((double)(float)dVar12,dVar14,uVar13,uVar2);
+      _va__YAPADPBDZZ(0xffffffff8201b454,(double)*(float *)(*piVar6 + 0xb8));
+      _CG_DrawStringExt__YAXPBUScreenPlacement__MMPBDABTvec4_t__HHMH_Z
+                ((double)(float)local_25c,dVar14,uVar13,uVar2);
+      _va__YAPADPBDZZ(0xffffffff8201b450,*(undefined2 *)(*(int *)*piVar6 + 0x20));
+      _CG_DrawStringExt__YAXPBUScreenPlacement__MMPBDABTvec4_t__HHMH_Z
+                ((double)(float)local_258,dVar14,uVar13,uVar2);
+      if (*(ushort *)(*(int *)*piVar6 + 0x22) < 1000) {
+        _va__YAPADPBDZZ(0xffffffff8201b450);
+      }
+      _CG_DrawStringExt__YAXPBUScreenPlacement__MMPBDABTvec4_t__HHMH_Z
+                ((double)(float)local_254,dVar14,uVar13,uVar2);
+      uVar4 = uVar4 + 1;
+      fVar1 = (float)(dVar14 + dVar8);
+      piVar6 = piVar6 + 1;
+    } while ((uVar4 & 0xffffffff) < 10);
+    uVar5 = (ulonglong)DAT_83045608;
+LAB_82337d34:
+    if (uVar5 != 0) {
+      piVar6 = (int *)0x83045e54;
+      do {
+        *(undefined2 *)(piVar6[0x2f] + 0x20) = 0;
+        piVar6 = piVar6 + 0x2f;
+        *(undefined2 *)(*piVar6 + 0x22) = 0;
+        uVar5 = uVar5 - 1;
+      } while (uVar5 != 0);
+    }
+  }
+  __restfpr_25();
+  __restgprlr_19();
+  return;
 }
 
 
 // 82337D68  ??0CG_PrefUpdateJob@@QAA@PBDPAUjqModule@@ZZ  (line unknown)
 
-void __0CG_PrefUpdateJob__QAA_PBDPAUjqModule__ZZ(void)
+void __0CG_PrefUpdateJob__QAA_PBDPAUjqModule__ZZ(undefined8 param_1,int param_2,int param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_26();
+  undefined1 *puVar1;
+  undefined8 in_r0;
+  int *piVar2;
+  char cVar3;
+  
+  piVar2 = (int *)__savegprlr_26();
+  piVar2[0x2c] = 0;
+  piVar2[0x2d] = 0;
+  XMemSet(piVar2 + 0xc,0,0x80);
+  piVar2[0xb] = param_2;
+  piVar2[10] = 0;
+  *piVar2 = param_3;
+  puVar1 = &stack0x00000028;
+  while (param_3 != 0) {
+    if ((9 < piVar2[10]) &&
+       (cVar3 = Assert_MyHandler(0xffffffff8201b410,0x87,0,0xffffffff8201b434,0xffffffff8225c6da),
+       cVar3 == '\0')) {
+      trapWord(0x1f,in_r0,0x16);
+    }
+    piVar2[piVar2[10]] = param_3;
+    piVar2[10] = piVar2[10] + 1;
+    param_3 = *(int *)(puVar1 + 4);
+    puVar1 = puVar1 + 8;
+  }
+  __restgprlr_26(piVar2);
+  return;
 }
 
 
@@ -237,12 +352,188 @@ double _Update_CG_PrefUpdateJob__QAAMXZ(undefined4 *param_1)
 
 
 // 82337FB0  ?CG_PerfUpdate@@YAXXZ  (line unknown)
+// global DAT_8304aa24 8304aa24 HighGlobal uint (4)
+// global gRunFrameTicks 84115a88 HighGlobal __uint64 (8)
+// global msecPerRawTimerTick 843deac8 HighGlobal double (8)
+// global gLastScrExecuteTime 8483c830 HighGlobal int * (4)
+// global DAT_84819904 84819904 HighGlobal undefined4 (4)
+// global gLastScrOpcodesRetired 8481990c HighGlobal int * (4)
+// global gLastScrThreadCount 8482289c HighGlobal int * (4)
+// global DAT_8481991c 8481991c HighGlobal undefined4 (4)
+// global DAT_84838334 84838334 HighGlobal undefined4 (4)
+// global rb_execCmdsMS 853608c4 HighGlobal int (4)
+// global rb_swapMS 853608c8 HighGlobal int (4)
+// global DAT_8304aa20 8304aa20 HighGlobal uint (4)
+// global DAT_8304aa18 8304aa18 HighGlobal float (4)
+// global DAT_8304aa1c 8304aa1c HighGlobal uint (4)
+// global DAT_8304a9f0 unique:0008d200 HighGlobal float (4)
+// global DAT_8304a9f4 8304a9f4 HighGlobal uint (4)
+// global DAT_8304a9c8 unique:0008d200 HighGlobal float (4)
+// global DAT_8304a9cc 8304a9cc HighGlobal undefined4 (4)
+// global jqWorkers 84f15ccc HighGlobal jqWorker * (4)
+// global DAT_8304a940 8304a940 HighGlobal LARGE_INTEGER (8)
+// global DAT_830455d8 unique:0008d200 HighGlobal float (4)
+// global DAT_830455dc unique:0008d200 HighGlobal float (4)
+// global DAT_830455e0 unique:0008d200 HighGlobal float (4)
+// global DAT_830455e4 unique:0008d200 HighGlobal float (4)
+// global DAT_830455e8 unique:0008d200 HighGlobal float (4)
+// global DAT_830455ec unique:0008d200 HighGlobal float (4)
+// global DAT_830455f0 unique:0008d200 HighGlobal float (4)
+// global DAT_830455f4 unique:0008d200 HighGlobal float (4)
+// global DAT_830455f8 unique:0008d200 HighGlobal float (4)
+// global DAT_830455fc unique:0008d200 HighGlobal float (4)
+// global DAT_83045600 unique:0008d200 HighGlobal float (4)
+// global DAT_83045604 unique:0008d200 HighGlobal float (4)
+// global cg_drawJobsPerf 82f9f444 HighGlobal dvar_t * (4)
+// global DAT_83045608 83045608 HighGlobal uint (4)
+// global NumModules 84f15d00 HighGlobal uint (4)
+// ptradd PTRADD 84f15ccc 248 1
+// ptradd PTRADD 84f15ccc 376 1
 
 void _CG_PerfUpdate__YAXXZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  float fVar1;
+  float fVar2;
+  jqWorker *pjVar3;
+  longlong lVar4;
+  undefined8 uVar5;
+  int iVar6;
+  ulonglong uVar7;
+  ulonglong uVar8;
+  ulonglong uVar9;
+  uint uVar10;
+  LARGE_INTEGER LVar11;
+  uint uVar12;
+  double dVar13;
+  double dVar14;
+  double dVar15;
+  undefined4 uStack_b8;
+  undefined4 local_80;
+  undefined4 local_7c;
+  LARGE_INTEGER local_78 [15];
+  
   __savegprlr_22();
+  _CG_PerfInit__YAXXZ();
+  lVar4 = _Sys_Milliseconds__YAHXZ();
+  uVar7 = (ulonglong)DAT_8304aa24;
+  DAT_8304aa24 = (uint)lVar4;
+  _UpdateData__YAXPAUCG_PerfData__H_Z(0xffffffff83044d14,lVar4 - uVar7);
+  dVar13 = (double)__u64tod(gRunFrameTicks);
+  local_78[0] = (LARGE_INTEGER)(longlong)(int)(dVar13 * msecPerRawTimerTick);
+  _UpdateData__YAXPAUCG_PerfData__H_Z(0xffffffff83044f94,(int)(dVar13 * msecPerRawTimerTick));
+  _UpdateData__YAXPAUCG_PerfData__H_Z(0xffffffff83044db4,gLastScrExecuteTime);
+  _UpdateData__YAXPAUCG_PerfData__H_Z(0xffffffff83044ef4,DAT_84819904);
+  _UpdateData__YAXPAUCG_PerfData__H_Z(0xffffffff83045034,gLastScrOpcodesRetired);
+  _UpdateData__YAXPAUCG_PerfData__H_Z(0xffffffff830450d4,gLastScrThreadCount);
+  _UpdateData__YAXPAUCG_PerfData__H_Z(0xffffffff83045174,DAT_8481991c);
+  _UpdateData__YAXPAUCG_PerfData__H_Z(0xffffffff83045214,DAT_84838334);
+  _UpdateData__YAXPAUCG_PerfData__H_Z(0xffffffff830452b4,rb_execCmdsMS);
+  _UpdateData__YAXPAUCG_PerfData__H_Z(0xffffffff83045354,rb_swapMS);
+  uVar5 = _Stream_GetAndClearStreamPerfData__YAHPAH00_Z(0xffffffff830455d4,&local_80,&local_7c);
+  if ((int)uVar5 != 0) {
+    _UpdateData__YAXPAUCG_PerfData__H_Z(0xffffffff830453f4,uVar5);
+    _UpdateData__YAXPAUCG_PerfData__H_Z(0xffffffff83045494,local_80);
+    _UpdateData__YAXPAUCG_PerfData__H_Z(0xffffffff83045534,local_7c);
+  }
+  dVar13 = 0.0;
+  if ((DAT_8304aa20 & 1) == 0) {
+    DAT_8304aa20 = DAT_8304aa20 | 1;
+    DAT_8304aa18 = 0.0;
+    DAT_8304aa1c = 0;
+    XMemSet(0xffffffff8304a9f8,0,0x20);
+  }
+  if ((DAT_8304aa20 & 2) == 0) {
+    DAT_8304aa20 = DAT_8304aa20 | 2;
+    DAT_8304a9f0 = (float)dVar13;
+    DAT_8304a9f4 = 0;
+    XMemSet(0xffffffff8304a9d0,0,0x20);
+  }
+  if ((DAT_8304aa20 & 4) == 0) {
+    DAT_8304aa20 = DAT_8304aa20 | 4;
+    DAT_8304a9c8 = (float)dVar13;
+    DAT_8304a9cc = 0;
+    XMemSet(0xffffffff8304a948,0,0x80);
+  }
+  QueryPerformanceCounter(local_78);
+  pjVar3 = jqWorkers;
+  LVar11 = local_78[0];
+  if (jqWorkers != (jqWorker *)0x0) {
+    dVar13 = (double)__u64tod((longlong)local_78[0] - (longlong)DAT_8304a940);
+    dVar14 = (double)(float)dVar13;
+    dVar13 = (double)__u64tod(*(undefined8 *)(pjVar3 + 0xf8));
+    dVar15 = 100.0;
+    fVar1 = (float)((double)((float)dVar13 * 100.0) / dVar14);
+    DAT_8304aa18 = (fVar1 - (float)(&DAT_8304a9f8)[DAT_8304aa1c]) + DAT_8304aa18;
+    (&DAT_8304a9f8)[DAT_8304aa1c] = fVar1;
+    uVar7 = (ulonglong)DAT_8304aa1c + 1;
+    DAT_8304aa1c = -((int)((uVar7 & 0xffffffff) >> 0x1f) + (uint)(uVar7 < 8)) & (uint)uVar7;
+    dVar13 = (double)__u64tod(*(undefined8 *)(pjVar3 + 0x178));
+    fVar2 = DAT_8304aa18;
+    fVar1 = (float)((double)(float)((double)(float)dVar13 * dVar15) / dVar14);
+    DAT_8304a9f0 = (fVar1 - (float)(&DAT_8304a9d0)[DAT_8304a9f4]) + DAT_8304a9f0;
+    (&DAT_8304a9d0)[DAT_8304a9f4] = fVar1;
+    uVar8 = (ulonglong)DAT_8304a9f4;
+    uVar9 = uVar8 + 1;
+    uVar7 = (uVar9 & 0xffffffff) >> 0x1f;
+    lVar4 = -(uVar7 + (uVar9 < 8));
+    DAT_8304a9f4 = (uint)lVar4 & (uint)uVar9;
+    PIXAddNamedCounter(CONCAT44((DAT_8304a9f0 + fVar2) * 0.125 * 0.5,uStack_b8),0xffffffff8201b488,
+                       lVar4,uVar7,uVar8 - 7);
+    *(undefined8 *)(jqWorkers + 0xf8) = 0;
+    DAT_8304a940 = LVar11;
+    *(undefined8 *)(jqWorkers + 0x178) = 0;
+  }
+  dVar13 = (double)__u64tod(gRunFrameTicks);
+  PIXAddNamedCounter(CONCAT44((float)(dVar13 * msecPerRawTimerTick),uStack_b8),0xffffffff8201b480);
+  dVar13 = (double)_Update_CG_PrefUpdateJob__QAAMXZ(0xffffffff83045d90);
+  DAT_830455d8 = (float)dVar13;
+  dVar13 = (double)_Update_CG_PrefUpdateJob__QAAMXZ(0xffffffff8304a880);
+  DAT_830455dc = (float)dVar13;
+  dVar13 = (double)_Update_CG_PrefUpdateJob__QAAMXZ(0xffffffff83045cd0);
+  DAT_830455e0 = (float)dVar13;
+  dVar13 = (double)_Update_CG_PrefUpdateJob__QAAMXZ(0xffffffff83045610);
+  DAT_830455e4 = (float)dVar13;
+  dVar13 = (double)_Update_CG_PrefUpdateJob__QAAMXZ(0xffffffff830456d0);
+  DAT_830455e8 = (float)dVar13;
+  dVar13 = (double)_Update_CG_PrefUpdateJob__QAAMXZ(0xffffffff83045790);
+  DAT_830455ec = (float)dVar13;
+  dVar13 = (double)_Update_CG_PrefUpdateJob__QAAMXZ(0xffffffff83045850);
+  DAT_830455f0 = (float)dVar13;
+  dVar13 = (double)_Update_CG_PrefUpdateJob__QAAMXZ(0xffffffff83045910);
+  DAT_830455f4 = (float)dVar13;
+  dVar13 = (double)_Update_CG_PrefUpdateJob__QAAMXZ(0xffffffff830459d0);
+  DAT_830455f8 = (float)dVar13;
+  dVar13 = (double)_Update_CG_PrefUpdateJob__QAAMXZ(0xffffffff83045a90);
+  DAT_830455fc = (float)dVar13;
+  dVar13 = (double)_Update_CG_PrefUpdateJob__QAAMXZ(0xffffffff83045b50);
+  DAT_83045600 = (float)dVar13;
+  dVar13 = (double)_Update_CG_PrefUpdateJob__QAAMXZ(0xffffffff83045e50);
+  DAT_83045604 = (float)dVar13;
+  _Update_CG_PrefUpdateJob__QAAMXZ(0xffffffff83045c10);
+  iVar6 = _Dvar_GetInt__YAHPBUdvar_t___Z(cg_drawJobsPerf);
+  if (0 < iVar6) {
+    lVar4 = -0x7cfba0f0;
+    if (DAT_83045608 < jqModule::NumModules) {
+      do {
+        _AddModule_CG_PrefUpdateJob__QAAXPAUjqModule___Z
+                  (&DAT_83045f10 + DAT_83045608 * 0x2f,(&jqModule::AllModules)[DAT_83045608]);
+        uVar10 = DAT_83045608 + 1;
+        uVar12 = DAT_83045608 + 1;
+        DAT_83045608 = uVar10;
+      } while (uVar12 < jqModule::NumModules);
+    }
+    uVar12 = 0;
+    if (DAT_83045608 != 0) {
+      do {
+        _Update_CG_PrefUpdateJob__QAAMXZ(lVar4);
+        uVar12 = uVar12 + 1;
+        lVar4 = lVar4 + 0xbc;
+      } while (uVar12 < DAT_83045608);
+    }
+  }
+  __restgprlr_22();
+  return;
 }
 
 
@@ -435,8 +726,24 @@ void ____Er_stream_update__YAXXZ(void)
 void ____EallJobs__YAXXZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  longlong lVar1;
+  undefined4 *puVar2;
+  double dVar3;
+  
   __savegprlr_29();
+  lVar1 = 99;
+  puVar2 = &DAT_83045fc4;
+  dVar3 = 0.0;
+  do {
+    puVar2[-1] = (float)dVar3;
+    *puVar2 = 0;
+    XMemSet(puVar2 + -0x21,0,0x80);
+    puVar2[-0x23] = 0;
+    lVar1 = lVar1 + -1;
+    puVar2 = puVar2 + 0x2f;
+  } while (-1 < lVar1);
+  __restgprlr_29();
+  return;
 }
 
 

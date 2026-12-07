@@ -2612,7 +2612,7 @@ LAB_82cc4f1c:
   82CC4F24  7D8803A6             mtspr LR,r12
   82CC4F28  4E800020             blr
 
-; 82CC4F30  Defrag  (line unknown)
+; 82CC4F30  ?Defrag@BufferAllocator@@QBAHP6AXPAX@ZH@Z  (line unknown)
   82CC4F30  7D8802A6             mfspr r12,LR
   82CC4F34  9181FFF8             stw r12,-0x8(r1)
   82CC4F38  9421FFA0             stwu r1,-0x60(r1)

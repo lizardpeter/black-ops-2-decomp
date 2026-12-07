@@ -136,7 +136,7 @@ LAB_82787658:
   82787674  7D8803A6             mtspr LR,r12
   82787678  4E800020             blr
 
-; 82787680  SaveMemory_GetHeader  (line unknown)
+; 82787680  ?SaveMemory_GetHeader@@YAPBUSaveHeader@@PAUSaveGame@@@Z  (line unknown)
   82787680  7D8802A6             mfspr r12,LR
   82787684  9181FFF8             stw r12,-0x8(r1)
   82787688  9421FFA0             stwu r1,-0x60(r1)
@@ -277,7 +277,7 @@ LAB_8278784c:
   8278787C  7D8803A6             mtspr LR,r12
   82787880  4E800020             blr
 
-; 82787888  SaveMemory_CreateHeaderInternal  (line unknown)
+; 82787888  ?SaveMemory_CreateHeaderInternal@@YAXPBD00H_N1W4SaveType@@HPAUSaveHeader@@PAUMemoryFile@@@Z  (line unknown)
   82787888  7D8802A6             mfspr r12,LR
   8278788C  9181FFF8             stw r12,-0x8(r1)
   82787890  FBE1FFF0             std r31,-0x10(r1)

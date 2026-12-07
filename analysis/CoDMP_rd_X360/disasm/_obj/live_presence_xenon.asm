@@ -1421,7 +1421,7 @@ LAB_82c78d8c:
   82C78E10  7D8803A6             mtspr LR,r12
   82C78E14  4E800020             blr
 
-; 82C78E18  Live_SetDeaths  (line unknown)
+; 82C78E18  ?Live_SetDeaths@@YAXH@Z  (line unknown)
   82C78E18  90610014             stw r3,0x14(r1)
   82C78E1C  4E800020             blr
 
@@ -1469,7 +1469,7 @@ LAB_82c78eb4:
   82C78EBC  7D8803A6             mtspr LR,r12
   82C78EC0  4E800020             blr
 
-; 82C78EC8  Live_PresenceUpdate  (line unknown)
+; 82C78EC8  ?Live_PresenceUpdate@@YAXW4ControllerIndex_t@@@Z  (line unknown)
   82C78EC8  7D8802A6             mfspr r12,LR
   82C78ECC  9181FFF8             stw r12,-0x8(r1)
   82C78ED0  9421FFA0             stwu r1,-0x60(r1)
@@ -1495,6 +1495,6 @@ LAB_82c78f10:
   82C78F18  7D8803A6             mtspr LR,r12
   82C78F1C  4E800020             blr
 
-; 82C78F20  Live_SetScore  (line unknown)
+; 82C78F20  ?Live_SetScore@@YAXH@Z  (line unknown)
   82C78F20  90610014             stw r3,0x14(r1)
   82C78F24  4E800020             blr

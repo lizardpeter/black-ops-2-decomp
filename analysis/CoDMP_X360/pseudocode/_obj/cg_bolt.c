@@ -22,8 +22,30 @@ void _MemFile_WriteInt__YAXPAUMemoryFile__H_Z(int param_1,undefined8 param_2)
 void _CG_InitBolt__YAXW4LocalClientNum_t___Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_26();
+  int iVar1;
+  ulonglong uVar2;
+  int iVar3;
+  longlong lVar4;
+  
+  uVar2 = __savegprlr_26();
+  lVar4 = 0;
+  do {
+    iVar3 = _CG_Spawn__YAPAUcentity_t__W4LocalClientNum_t___Z(uVar2);
+    iVar1 = (int)(((uVar2 + (uVar2 & 0x3fffffff) * 4 & 0x7fffffff) * 2 + lVar4 & 0x3fffffff) << 2);
+    *(int *)((int)&g_BoltEnt + iVar1) = iVar3;
+    if (iVar3 != 0) {
+      *(undefined2 *)(iVar3 + 0x2a8) = 6;
+      *(undefined2 *)(*(int *)((int)&g_BoltEnt + iVar1) + 0x236) = 0x3ff;
+      *(uint *)(*(int *)((int)&g_BoltEnt + iVar1) + 0x154) =
+           *(uint *)(*(int *)((int)&g_BoltEnt + iVar1) + 0x154) | 0x20;
+      *(uint *)(*(int *)((int)&g_BoltEnt + iVar1) + 0x1d4) =
+           *(uint *)(*(int *)((int)&g_BoltEnt + iVar1) + 0x1d4) | 0x20;
+    }
+    lVar4 = lVar4 + 1;
+  } while ((int)lVar4 < 10);
+  *(undefined4 *)((int)&g_BoltIndex + (int)((uVar2 & 0xffffffff) << 2)) = 0;
+  __restgprlr_26();
+  return;
 }
 
 
@@ -32,8 +54,29 @@ void _CG_InitBolt__YAXW4LocalClientNum_t___Z(void)
 void _CG_UpdateBolt__YAXW4LocalClientNum_t___Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_25();
+  centity_t **ppcVar1;
+  int iVar2;
+  int iVar3;
+  int iVar4;
+  
+  iVar2 = __savegprlr_25();
+  iVar4 = 0;
+  do {
+    ppcVar1 = (&g_BoltEnt)[iVar2 * 10 + iVar4];
+    if (((ppcVar1 != (centity_t **)0x0) && (*(short *)((int)ppcVar1 + 0x236) != 0x3fe)) &&
+       (ppcVar1[0xbb] != (centity_t *)0x0)) {
+      iVar3 = _CG_GetEntity__YAPAUcentity_t__W4LocalClientNum_t__H_Z
+                        (iVar2,*(undefined4 *)(ppcVar1[0xbb] + 0x30));
+      if ((*(uint *)(iVar3 + 0x36c) & 0x40000000) == 0) {
+        *(undefined2 *)((int)ppcVar1 + 0x236) = 0x3ff;
+        ppcVar1[0x8e] = (centity_t *)0xffffffff;
+        ppcVar1[0x75] = (centity_t *)((uint)ppcVar1[0x75] | 0x20);
+      }
+    }
+    iVar4 = iVar4 + 1;
+  } while (iVar4 < 10);
+  __restgprlr_25();
+  return;
 }
 
 

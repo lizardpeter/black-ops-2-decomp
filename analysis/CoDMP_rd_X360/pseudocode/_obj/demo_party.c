@@ -559,12 +559,65 @@ undefined8 _Demo_IsWatchingWithParty__YA_NXZ(void)
 
 
 // 82D0F3C0  ?Demo_WriteHeartbeat@@YAXW4LocalClientNum_t@@PAUPartyData_s@@PAUmsg_t@@@Z  (line unknown)
+// global demo_pause 853a942c HighGlobal dvar_t * (4)
+// global demo_client 853a94fc HighGlobal dvar_t * (4)
+// global DAT_853a6800 853a6800 HighGlobal int (4)
+// global DAT_8532105c 8532105c HighGlobal undefined4 (4)
 
-void _Demo_WriteHeartbeat__YAXW4LocalClientNum_t__PAUPartyData_s__PAUmsg_t___Z(void)
+void _Demo_WriteHeartbeat__YAXW4LocalClientNum_t__PAUPartyData_s__PAUmsg_t___Z
+               (undefined8 param_1,int param_2,undefined4 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  undefined4 uVar2;
+  int iVar3;
+  char cVar5;
+  undefined4 uVar4;
+  char cVar6;
+  undefined8 uVar1;
+  double dVar7;
+  undefined4 local_5c;
+  undefined4 local_58;
+  undefined4 local_54;
+  undefined4 local_50;
+  
+  uVar2 = __savegprlr_27();
+  iVar3 = _CL_GetLocalClientGlobals__YAPAUclientActive_t__W4LocalClientNum_t___Z(uVar2);
+  cVar5 = _Dvar_GetBool__YA_NPBUdvar_t___Z(demo_pause);
+  uVar2 = *(undefined4 *)(iVar3 + 0x58);
+  dVar7 = (double)_Demo_GetTimeScale__YAMXZ();
+  uVar4 = _Dvar_GetInt__YAHPBUdvar_t___Z(demo_client);
+  cVar6 = _Demo_IsPlaybackInited__YA_NXZ();
+  if (cVar6 == '\0') {
+    local_50 = 0;
+    local_54 = 0xffffffff;
+    local_5c = 0;
+    local_58 = 0;
+  }
+  else {
+    local_50 = *(undefined4 *)(DAT_853a6800 + 0x63498);
+    local_54 = *(undefined4 *)(DAT_853a6800 + 0x634a8);
+    local_5c = *(undefined4 *)(DAT_853a6800 + 0x634ac);
+    local_58 = DAT_8532105c;
+  }
+  uVar1 = _va__YAPADPBDZZ(0xffffffff8215f430,*(undefined4 *)(param_2 + 0x95dc));
+  _MSG_WriteString__YAXPAUmsg_t__PBD_Z(param_3,uVar1);
+  if (cVar5 == '\0') {
+    _MSG_WriteBit0__YAXPAUmsg_t___Z(param_3);
+  }
+  else {
+    _MSG_WriteBit1__YAXPAUmsg_t___Z(param_3);
+  }
+  _MSG_WriteLong__YAXPAUmsg_t__H_Z(param_3,uVar2);
+  _MSG_WriteLong__YAXPAUmsg_t__H_Z(param_3,(int)(dVar7 * 1000.0));
+  _MSG_WriteByte__YAXPAUmsg_t__H_Z(param_3,uVar4);
+  _MSG_WriteLong__YAXPAUmsg_t__H_Z(param_3,local_50);
+  _MSG_WriteLong__YAXPAUmsg_t__H_Z(param_3,local_54);
+  _MSG_WriteLong__YAXPAUmsg_t__H_Z(param_3,local_5c);
+  _MSG_WriteLong__YAXPAUmsg_t__H_Z(param_3,local_58);
+  uVar1 = _Demo_GetTimeScale__YAMXZ();
+  _Demo_Printf__YAXHPBDZZ(0x2000,0xffffffff8215f3fc,cVar5,uVar2,uVar1,uVar4,local_50,local_54);
+  __restgprlr_27();
+  return;
 }
 
 

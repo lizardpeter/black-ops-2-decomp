@@ -42,7 +42,7 @@ LAB_82f82644:
   82F82654  EBE1FFF0             ld r31,-0x10(r1)
   82F82658  4E800020             blr
 
-; 82F82660  FitnessUnInitialize  (line unknown)
+; 82F82660  ?FitnessUnInitialize@Xam@Fitness@Nui@@SAJXZ  (line unknown)
   82F82660  7D8802A6             mfspr r12,LR
   82F82664  9181FFF8             stw r12,-0x8(r1)
   82F82668  FBE1FFF0             std r31,-0x10(r1)

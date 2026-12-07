@@ -3,40 +3,653 @@
 ; 82597418  ?LiveFacebook_Platform_GetCapabilitiesSuccess@@YA_NPAUTaskRecord@@@Z  (line unknown)
   82597418  7D8802A6             mfspr r12,LR
   8259741C  48769615             bl 0x82d00a30
+  82597420  9421FF70             stwu r1,-0x90(r1)
+  82597424  3BA30030             addi r29,r3,0x30
+  82597428  7C7B1B78             or r27,r3,r3
+  8259742C  38A00000             li r5,0x0
+  82597430  38810050             addi r4,r1,0x50
+  82597434  7FA3EB78             or r3,r29,r29
+  82597438  485CFE41             bl 0x82b67278
+  8259743C  7C7E1B78             or r30,r3,r3
+  82597440  2B0303E4             cmplwi cr6,r3,0x3e4
+  82597444  409A0010             bne cr6,0x82597454
+  82597448  38600000             li r3,0x0
+  8259744C  38210090             addi r1,r1,0x90
+  82597450  48769630             b 0x82d00a80
+LAB_82597454:
+  82597454  3D6083BC             lis r11,-0x7c44
+  82597458  815B000C             lwz r10,0xc(r27)
+  8259745C  2B1E0000             cmplwi cr6,r30,0x0
+  82597460  396BCBD8             subi r11,r11,0x3428
+  82597464  1D4A1024             mulli r10,r10,0x1024
+  82597468  396B1018             addi r11,r11,0x1018
+  8259746C  7FEA5A14             add r31,r10,r11
+  82597470  409A00B8             bne cr6,0x82597528
+  82597474  3D608209             lis r11,-0x7df7
+  82597478  80BF0000             lwz r5,0x0(r31)
+  8259747C  3860000A             li r3,0xa
+  82597480  388B12D4             addi r4,r11,0x12d4
+  82597484  4805E465             bl 0x825f58e8
+  82597488  3D408204             lis r10,-0x7dfc
+  8259748C  3D608209             lis r11,-0x7df7
+  82597490  3BAA07D4             addi r29,r10,0x7d4
+  82597494  3BCB12D0             addi r30,r11,0x12d0
+  82597498  815F0000             lwz r10,0x0(r31)
+  8259749C  554907FE             rlwinm r9,r10,0x0,0x1f,0x1f
+  825974A0  554807BC             rlwinm r8,r10,0x0,0x1e,0x1e
+  825974A4  30E9FFFF             subic r7,r9,0x1
+  825974A8  7F874910             subfe r28,r7,r9
+  825974AC  30C8FFFF             subic r6,r8,0x1
+  825974B0  5785063E             rlwinm r5,r28,0x0,0x18,0x1f
+  825974B4  7F464110             subfe r26,r6,r8
+  825974B8  2B050000             cmplwi cr6,r5,0x0
+  825974BC  7FC5F378             or r5,r30,r30
+  825974C0  409A0008             bne cr6,0x825974c8
+  825974C4  7FA5EB78             or r5,r29,r29
+LAB_825974c8:
+  825974C8  3D608209             lis r11,-0x7df7
+  825974CC  3860000A             li r3,0xa
+  825974D0  388B12B0             addi r4,r11,0x12b0
+  825974D4  4805E415             bl 0x825f58e8
+  825974D8  574A063E             rlwinm r10,r26,0x0,0x18,0x1f
+  825974DC  7FC5F378             or r5,r30,r30
+  825974E0  2B0A0000             cmplwi cr6,r10,0x0
+  825974E4  409A0008             bne cr6,0x825974ec
+  825974E8  7FA5EB78             or r5,r29,r29
+LAB_825974ec:
+  825974EC  3D608209             lis r11,-0x7df7
+  825974F0  3860000A             li r3,0xa
+  825974F4  388B1290             addi r4,r11,0x1290
+  825974F8  4805E3F1             bl 0x825f58e8
+  825974FC  817F0004             lwz r11,0x4(r31)
+  82597500  2B0B0000             cmplwi cr6,r11,0x0
+  82597504  419A0060             beq cr6,0x82597564
+  82597508  7F45D378             or r5,r26,r26
+  8259750C  807B000C             lwz r3,0xc(r27)
+  82597510  7F84E378             or r4,r28,r28
+  82597514  7D6903A6             mtspr CTR,r11
+  82597518  4E800421             bctrl
+  8259751C  38600001             li r3,0x1
+  82597520  38210090             addi r1,r1,0x90
+  82597524  4876955C             b 0x82d00a80
+LAB_82597528:
+  82597528  7FA3EB78             or r3,r29,r29
+  8259752C  485CFCE5             bl 0x82b67210
+  82597530  3D608209             lis r11,-0x7df7
+  82597534  7C671B78             or r7,r3,r3
+  82597538  80BB000C             lwz r5,0xc(r27)
+  8259753C  388B1250             addi r4,r11,0x1250
+  82597540  7FC6F378             or r6,r30,r30
+  82597544  3860000A             li r3,0xa
+  82597548  480631D9             bl 0x825fa720
+  8259754C  817F0008             lwz r11,0x8(r31)
+  82597550  2B0B0000             cmplwi cr6,r11,0x0
+  82597554  419A0010             beq cr6,0x82597564
+  82597558  807B000C             lwz r3,0xc(r27)
+  8259755C  7D6903A6             mtspr CTR,r11
+  82597560  4E800421             bctrl
+LAB_82597564:
+  82597564  38600001             li r3,0x1
+  82597568  38210090             addi r1,r1,0x90
+  8259756C  48769514             b 0x82d00a80
 
 ; 82597570  ?LiveFacebook_Platform_GetCapabilitiesFailure@@YA_NPAUTaskRecord@@@Z  (line unknown)
   82597570  7D8802A6             mfspr r12,LR
   82597574  487694C9             bl 0x82d00a3c
+  82597578  9421FF80             stwu r1,-0x80(r1)
+  8259757C  3BC30030             addi r30,r3,0x30
+  82597580  7C7F1B78             or r31,r3,r3
+  82597584  7FC3F378             or r3,r30,r30
+  82597588  38A00000             li r5,0x0
+  8259758C  38810050             addi r4,r1,0x50
+  82597590  485CFCE9             bl 0x82b67278
+  82597594  7C7D1B78             or r29,r3,r3
+  82597598  7FC3F378             or r3,r30,r30
+  8259759C  485CFC75             bl 0x82b67210
+  825975A0  3D608209             lis r11,-0x7df7
+  825975A4  7C671B78             or r7,r3,r3
+  825975A8  80BF000C             lwz r5,0xc(r31)
+  825975AC  388B12F8             addi r4,r11,0x12f8
+  825975B0  7FA6EB78             or r6,r29,r29
+  825975B4  3860000A             li r3,0xa
+  825975B8  48063169             bl 0x825fa720
+  825975BC  3D4083BC             lis r10,-0x7c44
+  825975C0  807F000C             lwz r3,0xc(r31)
+  825975C4  396ACBD8             subi r11,r10,0x3428
+  825975C8  1D431024             mulli r10,r3,0x1024
+  825975CC  396B1018             addi r11,r11,0x1018
+  825975D0  7D6A5A14             add r11,r10,r11
+  825975D4  816B0008             lwz r11,0x8(r11)
+  825975D8  2B0B0000             cmplwi cr6,r11,0x0
+  825975DC  419A000C             beq cr6,0x825975e8
+  825975E0  7D6903A6             mtspr CTR,r11
+  825975E4  4E800421             bctrl
+LAB_825975e8:
+  825975E8  38600001             li r3,0x1
+  825975EC  38210080             addi r1,r1,0x80
+  825975F0  4876949C             b 0x82d00a8c
 
 ; 825975F8  ?LiveFacebook_Platform_GetCapabilites@@YA_NW4ControllerIndex_t@@P6AX0_N1@ZP6AX0@Z@Z  (line unknown)
   825975F8  7D8802A6             mfspr r12,LR
   825975FC  48769439             bl 0x82d00a34
+  82597600  9421FF80             stwu r1,-0x80(r1)
+  82597604  3D608209             lis r11,-0x7df7
+  82597608  7C9C2378             or r28,r4,r4
+  8259760C  3BCB11F0             addi r30,r11,0x11f0
+  82597610  7C7F1B78             or r31,r3,r3
+  82597614  7C641B78             or r4,r3,r3
+  82597618  7FC3F378             or r3,r30,r30
+  8259761C  7CBB2B78             or r27,r5,r5
+  82597620  48122201             bl 0x826b9820
+  82597624  2B030000             cmplwi cr6,r3,0x0
+  82597628  409A006C             bne cr6,0x82597694
+  8259762C  3D4083BC             lis r10,-0x7c44
+  82597630  1D7F1024             mulli r11,r31,0x1024
+  82597634  394ACBD8             subi r10,r10,0x3428
+  82597638  7FE4FB78             or r4,r31,r31
+  8259763C  394A1018             addi r10,r10,0x1018
+  82597640  7FC3F378             or r3,r30,r30
+  82597644  38C00000             li r6,0x0
+  82597648  38A00000             li r5,0x0
+  8259764C  7FEB5214             add r31,r11,r10
+  82597650  48121D71             bl 0x826b93c0
+  82597654  7C7E1B78             or r30,r3,r3
+  82597658  7FE3FB78             or r3,r31,r31
+  8259765C  389E0030             addi r4,r30,0x30
+  82597660  486790D9             bl 0x82c10738
+  82597664  7C7D1B78             or r29,r3,r3
+  82597668  2B030000             cmplwi cr6,r3,0x0
+  8259766C  419A0034             beq cr6,0x825976a0
+  82597670  2B0303E5             cmplwi cr6,r3,0x3e5
+  82597674  419A002C             beq cr6,0x825976a0
+  82597678  7FC3F378             or r3,r30,r30
+  8259767C  4811F41D             bl 0x826b6a98
+  82597680  3D608209             lis r11,-0x7df7
+  82597684  7FA5EB78             or r5,r29,r29
+  82597688  388B1338             addi r4,r11,0x1338
+  8259768C  3860000A             li r3,0xa
+  82597690  48063091             bl 0x825fa720
+LAB_82597694:
+  82597694  38600000             li r3,0x0
+  82597698  38210080             addi r1,r1,0x80
+  8259769C  487693E8             b 0x82d00a84
+LAB_825976a0:
+  825976A0  939F0004             stw r28,0x4(r31)
+  825976A4  7FC3F378             or r3,r30,r30
+  825976A8  937F0008             stw r27,0x8(r31)
+  825976AC  48122A95             bl 0x826ba140
+  825976B0  38600001             li r3,0x1
+  825976B4  38210080             addi r1,r1,0x80
+  825976B8  487693CC             b 0x82d00a84
 
 ; 825976C0  ?LiveFacebook_Platform_GetCachedAuthTokenSuccess@@YA_NPAUTaskRecord@@@Z  (line unknown)
   825976C0  7D8802A6             mfspr r12,LR
   825976C4  48769375             bl 0x82d00a38
+  825976C8  9421FB70             stwu r1,-0x490(r1)
+  825976CC  3BA30030             addi r29,r3,0x30
+  825976D0  7C7C1B78             or r28,r3,r3
+  825976D4  38A00000             li r5,0x0
+  825976D8  38810050             addi r4,r1,0x50
+  825976DC  7FA3EB78             or r3,r29,r29
+  825976E0  485CFB99             bl 0x82b67278
+  825976E4  7C7F1B78             or r31,r3,r3
+  825976E8  2B0303E4             cmplwi cr6,r3,0x3e4
+  825976EC  409A0010             bne cr6,0x825976fc
+  825976F0  38600000             li r3,0x0
+  825976F4  38210490             addi r1,r1,0x490
+  825976F8  48769390             b 0x82d00a88
+LAB_825976fc:
+  825976FC  3D6083BC             lis r11,-0x7c44
+  82597700  815C000C             lwz r10,0xc(r28)
+  82597704  2B1F0000             cmplwi cr6,r31,0x0
+  82597708  396BCBD8             subi r11,r11,0x3428
+  8259770C  1D4A1024             mulli r10,r10,0x1024
+  82597710  396B080C             addi r11,r11,0x80c
+  82597714  7FCA5A14             add r30,r10,r11
+  82597718  409A0088             bne cr6,0x825977a0
+  8259771C  3D608209             lis r11,-0x7df7
+  82597720  80BE0800             lwz r5,0x800(r30)
+  82597724  3860000A             li r3,0xa
+  82597728  388B13AC             addi r4,r11,0x13ac
+  8259772C  4805E1BD             bl 0x825f58e8
+  82597730  80FE0804             lwz r7,0x804(r30)
+  82597734  2B070000             cmplwi cr6,r7,0x0
+  82597738  419A00A4             beq cr6,0x825977dc
+  8259773C  39400400             li r10,0x400
+  82597740  39600000             li r11,0x0
+  82597744  7FC9F378             or r9,r30,r30
+  82597748  3900003F             li r8,0x3f
+  8259774C  7D4903A6             mtspr CTR,r10
+LAB_82597750:
+  82597750  A1490000             lhz r10,0x0(r9)
+  82597754  5546002E             rlwinm r6,r10,0x0,0x0,0x17
+  82597758  2B060000             cmplwi cr6,r6,0x0
+  8259775C  419A0010             beq cr6,0x8259776c
+  82597760  39410060             addi r10,r1,0x60
+  82597764  7D0B51AE             stbx r8,r11,r10
+  82597768  4800000C             b 0x82597774
+LAB_8259776c:
+  8259776C  38C10060             addi r6,r1,0x60
+  82597770  7D4B31AE             stbx r10,r11,r6
+LAB_82597774:
+  82597774  396B0001             addi r11,r11,0x1
+  82597778  39290002             addi r9,r9,0x2
+  8259777C  4200FFD4             bdnz 0x82597750
+  82597780  38810060             addi r4,r1,0x60
+  82597784  80BE0800             lwz r5,0x800(r30)
+  82597788  807C000C             lwz r3,0xc(r28)
+  8259778C  7CE903A6             mtspr CTR,r7
+  82597790  4E800421             bctrl
+  82597794  38600001             li r3,0x1
+  82597798  38210490             addi r1,r1,0x490
+  8259779C  487692EC             b 0x82d00a88
+LAB_825977a0:
+  825977A0  7FA3EB78             or r3,r29,r29
+  825977A4  485CFA6D             bl 0x82b67210
+  825977A8  3D608209             lis r11,-0x7df7
+  825977AC  7C671B78             or r7,r3,r3
+  825977B0  80BC000C             lwz r5,0xc(r28)
+  825977B4  388B1368             addi r4,r11,0x1368
+  825977B8  7FE6FB78             or r6,r31,r31
+  825977BC  3860000A             li r3,0xa
+  825977C0  48062F61             bl 0x825fa720
+  825977C4  817E0808             lwz r11,0x808(r30)
+  825977C8  2B0B0000             cmplwi cr6,r11,0x0
+  825977CC  419A0010             beq cr6,0x825977dc
+  825977D0  807C000C             lwz r3,0xc(r28)
+  825977D4  7D6903A6             mtspr CTR,r11
+  825977D8  4E800421             bctrl
+LAB_825977dc:
+  825977DC  38600001             li r3,0x1
+  825977E0  38210490             addi r1,r1,0x490
+  825977E4  487692A4             b 0x82d00a88
 
 ; 825977E8  ?LiveFacebook_Platform_GetCachedAuthTokenFailure@@YA_NPAUTaskRecord@@@Z  (line unknown)
   825977E8  7D8802A6             mfspr r12,LR
   825977EC  48769251             bl 0x82d00a3c
+  825977F0  9421FF80             stwu r1,-0x80(r1)
+  825977F4  3BC30030             addi r30,r3,0x30
+  825977F8  7C7D1B78             or r29,r3,r3
+  825977FC  7FC3F378             or r3,r30,r30
+  82597800  38A00000             li r5,0x0
+  82597804  38810050             addi r4,r1,0x50
+  82597808  485CFA71             bl 0x82b67278
+  8259780C  7C7F1B78             or r31,r3,r3
+  82597810  7FC3F378             or r3,r30,r30
+  82597814  485CF9FD             bl 0x82b67210
+  82597818  3D608209             lis r11,-0x7df7
+  8259781C  7C671B78             or r7,r3,r3
+  82597820  80BD000C             lwz r5,0xc(r29)
+  82597824  388B1368             addi r4,r11,0x1368
+  82597828  7FE6FB78             or r6,r31,r31
+  8259782C  3860000A             li r3,0xa
+  82597830  48062EF1             bl 0x825fa720
+  82597834  3D4083BC             lis r10,-0x7c44
+  82597838  813D000C             lwz r9,0xc(r29)
+  8259783C  2B1F007A             cmplwi cr6,r31,0x7a
+  82597840  396ACBD8             subi r11,r10,0x3428
+  82597844  1D491024             mulli r10,r9,0x1024
+  82597848  396B080C             addi r11,r11,0x80c
+  8259784C  7FCA5A14             add r30,r10,r11
+  82597850  41990064             bgt cr6,0x825978b4
+  82597854  419A0040             beq cr6,0x82597894
+  82597858  2B1F0005             cmplwi cr6,r31,0x5
+  8259785C  419A002C             beq cr6,0x82597888
+  82597860  2B1F003A             cmplwi cr6,r31,0x3a
+  82597864  419A0018             beq cr6,0x8259787c
+  82597868  2B1F0057             cmplwi cr6,r31,0x57
+  8259786C  409A0058             bne cr6,0x825978c4
+  82597870  3D608209             lis r11,-0x7df7
+  82597874  388B1588             addi r4,r11,0x1588
+  82597878  4800006C             b 0x825978e4
+LAB_8259787c:
+  8259787C  3D608209             lis r11,-0x7df7
+  82597880  388B1538             addi r4,r11,0x1538
+  82597884  48000060             b 0x825978e4
+LAB_82597888:
+  82597888  3D608209             lis r11,-0x7df7
+  8259788C  388B14D0             addi r4,r11,0x14d0
+  82597890  48000054             b 0x825978e4
+LAB_82597894:
+  82597894  3D608209             lis r11,-0x7df7
+  82597898  80BE0800             lwz r5,0x800(r30)
+  8259789C  3860000A             li r3,0xa
+  825978A0  388B1488             addi r4,r11,0x1488
+  825978A4  4805E045             bl 0x825f58e8
+  825978A8  7FC3F378             or r3,r30,r30
+  825978AC  4876CA4D             bl 0x82d042f8
+  825978B0  4800003C             b 0x825978ec
+LAB_825978b4:
+  825978B4  2B1F04C7             cmplwi cr6,r31,0x4c7
+  825978B8  419A0024             beq cr6,0x825978dc
+  825978BC  2B1F04CA             cmplwi cr6,r31,0x4ca
+  825978C0  419A0010             beq cr6,0x825978d0
+LAB_825978c4:
+  825978C4  3D608209             lis r11,-0x7df7
+  825978C8  388B1464             addi r4,r11,0x1464
+  825978CC  48000018             b 0x825978e4
+LAB_825978d0:
+  825978D0  3D608209             lis r11,-0x7df7
+  825978D4  388B1420             addi r4,r11,0x1420
+  825978D8  4800000C             b 0x825978e4
+LAB_825978dc:
+  825978DC  3D608209             lis r11,-0x7df7
+  825978E0  388B13D8             addi r4,r11,0x13d8
+LAB_825978e4:
+  825978E4  3860000A             li r3,0xa
+  825978E8  4805E001             bl 0x825f58e8
+LAB_825978ec:
+  825978EC  817E0808             lwz r11,0x808(r30)
+  825978F0  2B0B0000             cmplwi cr6,r11,0x0
+  825978F4  419A0010             beq cr6,0x82597904
+  825978F8  807D000C             lwz r3,0xc(r29)
+  825978FC  7D6903A6             mtspr CTR,r11
+  82597900  4E800421             bctrl
+LAB_82597904:
+  82597904  38600001             li r3,0x1
+  82597908  38210080             addi r1,r1,0x80
+  8259790C  48769180             b 0x82d00a8c
 
 ; 82597910  ?LiveFacebook_Platform_GetCachedAuthToken@@YA_NW4ControllerIndex_t@@P6AX0PBDH@ZP6AX0@Z@Z  (line unknown)
   82597910  7D8802A6             mfspr r12,LR
   82597914  4876911D             bl 0x82d00a30
+  82597918  9421FF70             stwu r1,-0x90(r1)
+  8259791C  3D4083BC             lis r10,-0x7c44
+  82597920  1D631024             mulli r11,r3,0x1024
+  82597924  394ACBD8             subi r10,r10,0x3428
+  82597928  39000800             li r8,0x800
+  8259792C  392A080C             addi r9,r10,0x80c
+  82597930  3D408209             lis r10,-0x7df7
+  82597934  7FCB4A14             add r30,r11,r9
+  82597938  3BAA1210             addi r29,r10,0x1210
+  8259793C  7C9A2378             or r26,r4,r4
+  82597940  7C7F1B78             or r31,r3,r3
+  82597944  7C641B78             or r4,r3,r3
+  82597948  911E0800             stw r8,0x800(r30)
+  8259794C  7FA3EB78             or r3,r29,r29
+  82597950  7CBB2B78             or r27,r5,r5
+  82597954  3B9E0800             addi r28,r30,0x800
+  82597958  48121EC9             bl 0x826b9820
+  8259795C  2B030000             cmplwi cr6,r3,0x0
+  82597960  419A0010             beq cr6,0x82597970
+  82597964  38600000             li r3,0x0
+  82597968  38210090             addi r1,r1,0x90
+  8259796C  48769114             b 0x82d00a80
+LAB_82597970:
+  82597970  7FA3EB78             or r3,r29,r29
+  82597974  38C00000             li r6,0x0
+  82597978  38A00000             li r5,0x0
+  8259797C  7FE4FB78             or r4,r31,r31
+  82597980  48121A41             bl 0x826b93c0
+  82597984  3D608209             lis r11,-0x7df7
+  82597988  7C7D1B78             or r29,r3,r3
+  8259798C  39030030             addi r8,r3,0x30
+  82597990  38AB15F0             addi r5,r11,0x15f0
+  82597994  7F87E378             or r7,r28,r28
+  82597998  7FC6F378             or r6,r30,r30
+  8259799C  38800002             li r4,0x2
+  825979A0  7FE3FB78             or r3,r31,r31
+  825979A4  4867900D             bl 0x82c109b0
+  825979A8  7C651B78             or r5,r3,r3
+  825979AC  2B030000             cmplwi cr6,r3,0x0
+  825979B0  419A0044             beq cr6,0x825979f4
+  825979B4  2B0303E5             cmplwi cr6,r3,0x3e5
+  825979B8  419A003C             beq cr6,0x825979f4
+  825979BC  3D608209             lis r11,-0x7df7
+  825979C0  3860000A             li r3,0xa
+  825979C4  388B15C4             addi r4,r11,0x15c4
+  825979C8  48062D59             bl 0x825fa720
+  825979CC  7FA3EB78             or r3,r29,r29
+  825979D0  4811F0C9             bl 0x826b6a98
+  825979D4  2B1B0000             cmplwi cr6,r27,0x0
+  825979D8  419A002C             beq cr6,0x82597a04
+  825979DC  7FE3FB78             or r3,r31,r31
+  825979E0  7F6903A6             mtspr CTR,r27
+  825979E4  4E800421             bctrl
+  825979E8  38600001             li r3,0x1
+  825979EC  38210090             addi r1,r1,0x90
+  825979F0  48769090             b 0x82d00a80
+LAB_825979f4:
+  825979F4  935E0804             stw r26,0x804(r30)
+  825979F8  7FA3EB78             or r3,r29,r29
+  825979FC  937E0808             stw r27,0x808(r30)
+  82597A00  48122741             bl 0x826ba140
+LAB_82597a04:
+  82597A04  38600001             li r3,0x1
+  82597A08  38210090             addi r1,r1,0x90
+  82597A0C  48769074             b 0x82d00a80
 
 ; 82597A10  ?LiveFacebook_Platform_GetNewAuthTokenSuccess@@YA_NPAUTaskRecord@@@Z  (line unknown)
   82597A10  7D8802A6             mfspr r12,LR
   82597A14  48769025             bl 0x82d00a38
+  82597A18  9421FB70             stwu r1,-0x490(r1)
+  82597A1C  3BC30030             addi r30,r3,0x30
+  82597A20  7C7C1B78             or r28,r3,r3
+  82597A24  38A00000             li r5,0x0
+  82597A28  38810050             addi r4,r1,0x50
+  82597A2C  7FC3F378             or r3,r30,r30
+  82597A30  485CF849             bl 0x82b67278
+  82597A34  7C7F1B78             or r31,r3,r3
+  82597A38  2B0303E4             cmplwi cr6,r3,0x3e4
+  82597A3C  409A0010             bne cr6,0x82597a4c
+  82597A40  38600000             li r3,0x0
+  82597A44  38210490             addi r1,r1,0x490
+  82597A48  48769040             b 0x82d00a88
+LAB_82597a4c:
+  82597A4C  815C000C             lwz r10,0xc(r28)
+  82597A50  3D2083BC             lis r9,-0x7c44
+  82597A54  2B1F0000             cmplwi cr6,r31,0x0
+  82597A58  3969CBD8             subi r11,r9,0x3428
+  82597A5C  1D4A1024             mulli r10,r10,0x1024
+  82597A60  7FAA5A14             add r29,r10,r11
+  82597A64  409A0088             bne cr6,0x82597aec
+  82597A68  3D608209             lis r11,-0x7df7
+  82597A6C  80BD0800             lwz r5,0x800(r29)
+  82597A70  3860000A             li r3,0xa
+  82597A74  388B13AC             addi r4,r11,0x13ac
+  82597A78  4805DE71             bl 0x825f58e8
+  82597A7C  80FD0804             lwz r7,0x804(r29)
+  82597A80  2B070000             cmplwi cr6,r7,0x0
+  82597A84  419A00A4             beq cr6,0x82597b28
+  82597A88  39400400             li r10,0x400
+  82597A8C  39600000             li r11,0x0
+  82597A90  7FA9EB78             or r9,r29,r29
+  82597A94  3900003F             li r8,0x3f
+  82597A98  7D4903A6             mtspr CTR,r10
+LAB_82597a9c:
+  82597A9C  A1490000             lhz r10,0x0(r9)
+  82597AA0  5546002E             rlwinm r6,r10,0x0,0x0,0x17
+  82597AA4  2B060000             cmplwi cr6,r6,0x0
+  82597AA8  419A0010             beq cr6,0x82597ab8
+  82597AAC  39410060             addi r10,r1,0x60
+  82597AB0  7D0B51AE             stbx r8,r11,r10
+  82597AB4  4800000C             b 0x82597ac0
+LAB_82597ab8:
+  82597AB8  38C10060             addi r6,r1,0x60
+  82597ABC  7D4B31AE             stbx r10,r11,r6
+LAB_82597ac0:
+  82597AC0  396B0001             addi r11,r11,0x1
+  82597AC4  39290002             addi r9,r9,0x2
+  82597AC8  4200FFD4             bdnz 0x82597a9c
+  82597ACC  38810060             addi r4,r1,0x60
+  82597AD0  80BD0800             lwz r5,0x800(r29)
+  82597AD4  807C000C             lwz r3,0xc(r28)
+  82597AD8  7CE903A6             mtspr CTR,r7
+  82597ADC  4E800421             bctrl
+  82597AE0  38600001             li r3,0x1
+  82597AE4  38210490             addi r1,r1,0x490
+  82597AE8  48768FA0             b 0x82d00a88
+LAB_82597aec:
+  82597AEC  7FC3F378             or r3,r30,r30
+  82597AF0  485CF721             bl 0x82b67210
+  82597AF4  3D608209             lis r11,-0x7df7
+  82597AF8  7C671B78             or r7,r3,r3
+  82597AFC  80BC000C             lwz r5,0xc(r28)
+  82597B00  388B1610             addi r4,r11,0x1610
+  82597B04  7FE6FB78             or r6,r31,r31
+  82597B08  3860000A             li r3,0xa
+  82597B0C  48062C15             bl 0x825fa720
+  82597B10  817D0808             lwz r11,0x808(r29)
+  82597B14  2B0B0000             cmplwi cr6,r11,0x0
+  82597B18  419A0010             beq cr6,0x82597b28
+  82597B1C  807C000C             lwz r3,0xc(r28)
+  82597B20  7D6903A6             mtspr CTR,r11
+  82597B24  4E800421             bctrl
+LAB_82597b28:
+  82597B28  38600001             li r3,0x1
+  82597B2C  38210490             addi r1,r1,0x490
+  82597B30  48768F58             b 0x82d00a88
 
 ; 82597B38  ?LiveFacebook_Platform_GetNewAuthTokenFailure@@YA_NPAUTaskRecord@@@Z  (line unknown)
   82597B38  7D8802A6             mfspr r12,LR
   82597B3C  48768F01             bl 0x82d00a3c
+  82597B40  9421FF80             stwu r1,-0x80(r1)
+  82597B44  3BC30030             addi r30,r3,0x30
+  82597B48  7C7D1B78             or r29,r3,r3
+  82597B4C  7FC3F378             or r3,r30,r30
+  82597B50  38A00000             li r5,0x0
+  82597B54  38810050             addi r4,r1,0x50
+  82597B58  485CF721             bl 0x82b67278
+  82597B5C  7C7F1B78             or r31,r3,r3
+  82597B60  7FC3F378             or r3,r30,r30
+  82597B64  485CF6AD             bl 0x82b67210
+  82597B68  3D608209             lis r11,-0x7df7
+  82597B6C  7C671B78             or r7,r3,r3
+  82597B70  80BD000C             lwz r5,0xc(r29)
+  82597B74  388B1610             addi r4,r11,0x1610
+  82597B78  7FE6FB78             or r6,r31,r31
+  82597B7C  3860000A             li r3,0xa
+  82597B80  48062BA1             bl 0x825fa720
+  82597B84  3D4083BC             lis r10,-0x7c44
+  82597B88  813D000C             lwz r9,0xc(r29)
+  82597B8C  2B1F007A             cmplwi cr6,r31,0x7a
+  82597B90  396ACBD8             subi r11,r10,0x3428
+  82597B94  1D491024             mulli r10,r9,0x1024
+  82597B98  7FCA5A14             add r30,r10,r11
+  82597B9C  41990064             bgt cr6,0x82597c00
+  82597BA0  419A0040             beq cr6,0x82597be0
+  82597BA4  2B1F0005             cmplwi cr6,r31,0x5
+  82597BA8  419A002C             beq cr6,0x82597bd4
+  82597BAC  2B1F003A             cmplwi cr6,r31,0x3a
+  82597BB0  419A0018             beq cr6,0x82597bc8
+  82597BB4  2B1F0057             cmplwi cr6,r31,0x57
+  82597BB8  409A0058             bne cr6,0x82597c10
+  82597BBC  3D608209             lis r11,-0x7df7
+  82597BC0  388B1588             addi r4,r11,0x1588
+  82597BC4  4800006C             b 0x82597c30
+LAB_82597bc8:
+  82597BC8  3D608209             lis r11,-0x7df7
+  82597BCC  388B1538             addi r4,r11,0x1538
+  82597BD0  48000060             b 0x82597c30
+LAB_82597bd4:
+  82597BD4  3D608209             lis r11,-0x7df7
+  82597BD8  388B14D0             addi r4,r11,0x14d0
+  82597BDC  48000054             b 0x82597c30
+LAB_82597be0:
+  82597BE0  3D608209             lis r11,-0x7df7
+  82597BE4  80BE0800             lwz r5,0x800(r30)
+  82597BE8  3860000A             li r3,0xa
+  82597BEC  388B1488             addi r4,r11,0x1488
+  82597BF0  4805DCF9             bl 0x825f58e8
+  82597BF4  7FC3F378             or r3,r30,r30
+  82597BF8  4876C701             bl 0x82d042f8
+  82597BFC  4800003C             b 0x82597c38
+LAB_82597c00:
+  82597C00  2B1F04C7             cmplwi cr6,r31,0x4c7
+  82597C04  419A0024             beq cr6,0x82597c28
+  82597C08  2B1F04CA             cmplwi cr6,r31,0x4ca
+  82597C0C  419A0010             beq cr6,0x82597c1c
+LAB_82597c10:
+  82597C10  3D608209             lis r11,-0x7df7
+  82597C14  388B1464             addi r4,r11,0x1464
+  82597C18  48000018             b 0x82597c30
+LAB_82597c1c:
+  82597C1C  3D608209             lis r11,-0x7df7
+  82597C20  388B1420             addi r4,r11,0x1420
+  82597C24  4800000C             b 0x82597c30
+LAB_82597c28:
+  82597C28  3D608209             lis r11,-0x7df7
+  82597C2C  388B13D8             addi r4,r11,0x13d8
+LAB_82597c30:
+  82597C30  3860000A             li r3,0xa
+  82597C34  4805DCB5             bl 0x825f58e8
+LAB_82597c38:
+  82597C38  817E0808             lwz r11,0x808(r30)
+  82597C3C  2B0B0000             cmplwi cr6,r11,0x0
+  82597C40  419A0010             beq cr6,0x82597c50
+  82597C44  807D000C             lwz r3,0xc(r29)
+  82597C48  7D6903A6             mtspr CTR,r11
+  82597C4C  4E800421             bctrl
+LAB_82597c50:
+  82597C50  38600001             li r3,0x1
+  82597C54  38210080             addi r1,r1,0x80
+  82597C58  48768E34             b 0x82d00a8c
 
 ; 82597C60  ?LiveFacebook_Platform_GetNewAuthToken@@YA_NW4ControllerIndex_t@@P6AX0PBDH@ZP6AX0@Z@Z  (line unknown)
   82597C60  7D8802A6             mfspr r12,LR
   82597C64  48768DCD             bl 0x82d00a30
+  82597C68  9421FF70             stwu r1,-0x90(r1)
+  82597C6C  3D6083BC             lis r11,-0x7c44
+  82597C70  1D431024             mulli r10,r3,0x1024
+  82597C74  396BCBD8             subi r11,r11,0x3428
+  82597C78  39200800             li r9,0x800
+  82597C7C  7FCA5A14             add r30,r10,r11
+  82597C80  3D608209             lis r11,-0x7df7
+  82597C84  7C9A2378             or r26,r4,r4
+  82597C88  3BAB1230             addi r29,r11,0x1230
+  82597C8C  7C7F1B78             or r31,r3,r3
+  82597C90  913E0800             stw r9,0x800(r30)
+  82597C94  7C641B78             or r4,r3,r3
+  82597C98  7FA3EB78             or r3,r29,r29
+  82597C9C  7CBB2B78             or r27,r5,r5
+  82597CA0  3B9E0800             addi r28,r30,0x800
+  82597CA4  48121B7D             bl 0x826b9820
+  82597CA8  2B030000             cmplwi cr6,r3,0x0
+  82597CAC  409A007C             bne cr6,0x82597d28
+  82597CB0  7FA3EB78             or r3,r29,r29
+  82597CB4  38C00000             li r6,0x0
+  82597CB8  38A00000             li r5,0x0
+  82597CBC  7FE4FB78             or r4,r31,r31
+  82597CC0  48121701             bl 0x826b93c0
+  82597CC4  3D608209             lis r11,-0x7df7
+  82597CC8  7C7D1B78             or r29,r3,r3
+  82597CCC  39030030             addi r8,r3,0x30
+  82597CD0  38AB15F0             addi r5,r11,0x15f0
+  82597CD4  7F87E378             or r7,r28,r28
+  82597CD8  7FC6F378             or r6,r30,r30
+  82597CDC  38800002             li r4,0x2
+  82597CE0  7FE3FB78             or r3,r31,r31
+  82597CE4  48678D15             bl 0x82c109f8
+  82597CE8  7C651B78             or r5,r3,r3
+  82597CEC  2B030000             cmplwi cr6,r3,0x0
+  82597CF0  419A0044             beq cr6,0x82597d34
+  82597CF4  2B0303E5             cmplwi cr6,r3,0x3e5
+  82597CF8  419A003C             beq cr6,0x82597d34
+  82597CFC  3D608209             lis r11,-0x7df7
+  82597D00  3860000A             li r3,0xa
+  82597D04  388B15C4             addi r4,r11,0x15c4
+  82597D08  48062A19             bl 0x825fa720
+  82597D0C  7FA3EB78             or r3,r29,r29
+  82597D10  4811ED89             bl 0x826b6a98
+  82597D14  2B1B0000             cmplwi cr6,r27,0x0
+  82597D18  419A0010             beq cr6,0x82597d28
+  82597D1C  7FE3FB78             or r3,r31,r31
+  82597D20  7F6903A6             mtspr CTR,r27
+  82597D24  4E800421             bctrl
+LAB_82597d28:
+  82597D28  38600000             li r3,0x0
+  82597D2C  38210090             addi r1,r1,0x90
+  82597D30  48768D50             b 0x82d00a80
+LAB_82597d34:
+  82597D34  935E0804             stw r26,0x804(r30)
+  82597D38  7FA3EB78             or r3,r29,r29
+  82597D3C  937E0808             stw r27,0x808(r30)
+  82597D40  48122401             bl 0x826ba140
+  82597D44  38600001             li r3,0x1
+  82597D48  38210090             addi r1,r1,0x90
+  82597D4C  48768D34             b 0x82d00a80
 
-; 82597D50  LiveFacebook_Platform_Init  (line unknown)
+; 82597D50  ?LiveFacebook_Platform_Init@@YAXXZ  (line unknown)
   82597D50  4E800020             blr
 
 ; 82D30CE8  ??__ETRACKINST_s_fbPlatformTasks@@YAXXZ  (line unknown)

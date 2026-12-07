@@ -55,16 +55,21 @@ undefined8 _Update_uHttp_Request__QAA_NXZ(undefined4 *param_1)
 {
   char cVar1;
   bool bVar2;
+  char *pcVar3;
+  char *pcVar4;
+  char *pcVar5;
+  char *pcVar6;
   undefined4 *puStack00000014;
   char *local_28;
+  int local_20;
   
+  pcVar5 = (char *)((int)param_1 + 0x2803);
   if ((((*(char *)(param_1 + 1) == 'G') && (*(char *)((int)param_1 + 5) == 'E')) &&
       (*(char *)((int)param_1 + 6) == 'T')) &&
      ((*(char *)((int)param_1 + 7) == ' ' && (*(char *)(param_1 + 2) == '/')))) {
     bVar2 = false;
     *param_1 = param_1 + 2;
-    for (local_28 = (char *)*param_1; local_28 < (char *)((int)param_1 + 0x2803);
-        local_28 = local_28 + 1) {
+    for (local_28 = (char *)*param_1; local_28 < pcVar5; local_28 = local_28 + 1) {
       cVar1 = *local_28;
       if (cVar1 == '\0') {
         return 0;
@@ -78,15 +83,51 @@ undefined8 _Update_uHttp_Request__QAA_NXZ(undefined4 *param_1)
     }
     if (bVar2) {
       do {
-        if ((char *)((int)param_1 + 0x2803) <= local_28) {
-LAB_829bdb94:
+        if (pcVar5 <= local_28) {
+LAB_829bdb68:
+          if ((*local_28 == '\n') || (*local_28 == '\r')) {
+            local_28 = local_28 + 1;
+          }
           puStack00000014 = param_1;
-                    /* WARNING: Subroutine does not return */
           memset(param_1 + 0xa01,0,0xa0);
+          local_20 = 0;
+          while( true ) {
+            pcVar3 = local_28;
+            if (0x13 < local_20) {
+              return 0;
+            }
+            for (; (((local_28 < pcVar5 && (cVar1 = *local_28, cVar1 != '\0')) && (cVar1 != ':')) &&
+                   ((cVar1 != '\n' && (cVar1 != '\r')))); local_28 = local_28 + 1) {
+            }
+            if ((local_28 == pcVar3) || (pcVar5 <= local_28)) break;
+            *local_28 = '\0';
+            while ((local_28 = local_28 + 1, pcVar4 = local_28, local_28 < pcVar5 &&
+                   ((cVar1 = *local_28, cVar1 == '\t' || (cVar1 == ' '))))) {
+              if (cVar1 == '\0') {
+                return 0;
+              }
+            }
+            for (; ((local_28 < pcVar5 && (cVar1 = *local_28, cVar1 != '\n')) && (cVar1 != '\r'));
+                local_28 = local_28 + 1) {
+              if (cVar1 == '\0') {
+                return 0;
+              }
+            }
+            *local_28 = '\0';
+            pcVar6 = local_28 + 1;
+            if ((*pcVar6 == '\n') || (*pcVar6 == '\r')) {
+              pcVar6 = local_28 + 2;
+            }
+            local_28 = pcVar6;
+            puStack00000014[local_20 * 2 + 0xa01] = pcVar3;
+            puStack00000014[local_20 * 2 + 0xa02] = pcVar4;
+            local_20 = local_20 + 1;
+          }
+          return 1;
         }
         cVar1 = *local_28;
         local_28 = local_28 + 1;
-        if ((cVar1 == '\n') || (cVar1 == '\r')) goto LAB_829bdb94;
+        if ((cVar1 == '\n') || (cVar1 == '\r')) goto LAB_829bdb68;
       } while (cVar1 != '\0');
     }
   }
@@ -124,16 +165,16 @@ undefined8 _GetNextRequest_uHttp_Server__QAAHPAUuHttp_Data___Z(SOCKET *param_1,v
     while (!bVar1) {
       if (0x27ff - local_30 < 1) {
         closesocket(*(SOCKET *)((int)pvStack0000001c + 0x28a4));
-                    /* WARNING: Subroutine does not return */
         memset(pvStack0000001c,0,0x28a4);
+        return 0xffffffffffffffff;
       }
       iVar4 = _recv_uHttp_Socket__QAAHPAXH_Z
                         ((int)pvStack0000001c + 0x28a4,(int)pvStack0000001c + local_30 + 4,
                          0x27ff - local_30);
       if (iVar4 < 0) {
         closesocket(*(SOCKET *)((int)pvStack0000001c + 0x28a4));
-                    /* WARNING: Subroutine does not return */
         memset(pvStack0000001c,0,0x28a4);
+        return 0xffffffffffffffff;
       }
       local_24 = 0;
       local_20 = '\0';
@@ -156,10 +197,12 @@ undefined8 _GetNextRequest_uHttp_Server__QAAHPAUuHttp_Data___Z(SOCKET *param_1,v
     cVar5 = _Update_uHttp_Request__QAA_NXZ(pvStack0000001c);
     if (cVar5 == '\0') {
       closesocket(*(SOCKET *)((int)pvStack0000001c + 0x28a4));
-                    /* WARNING: Subroutine does not return */
       memset(pvStack0000001c,0,0x28a4);
+      uVar2 = 0xffffffffffffffff;
     }
-    uVar2 = 0;
+    else {
+      uVar2 = 0;
+    }
   }
   return uVar2;
 }

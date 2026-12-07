@@ -29,6 +29,29 @@
 ; 82D2CD50  ?connect@bdStreamSocket@@QBA?AW4bdSocketStatusCode@@VbdAddr@@@Z  (line unknown)
   82D2CD50  7D8802A6             mfspr r12,LR
   82D2CD54  4BFD3CE5             bl 0x82d00a38
+  82D2CD58  3BE1FF80             subi r31,r1,0x80
+  82D2CD5C  9421FF80             stwu r1,-0x80(r1)
+  82D2CD60  7C7D1B78             or r29,r3,r3
+  82D2CD64  909F009C             stw r4,0x9c(r31)
+  82D2CD68  7C9E2378             or r30,r4,r4
+  82D2CD6C  7C832378             or r3,r4,r4
+  82D2CD70  4BEE5F49             bl 0x82c12cb8
+  82D2CD74  7C641B78             or r4,r3,r3
+  82D2CD78  387F0050             addi r3,r31,0x50
+  82D2CD7C  4BEE5DED             bl 0x82c12b68
+  82D2CD80  7C7C1B78             or r28,r3,r3
+  82D2CD84  7FC3F378             or r3,r30,r30
+  82D2CD88  4BEE5F41             bl 0x82c12cc8
+  82D2CD8C  7C651B78             or r5,r3,r3
+  82D2CD90  809C0000             lwz r4,0x0(r28)
+  82D2CD94  807D0000             lwz r3,0x0(r29)
+  82D2CD98  48001389             bl 0x82d2e120
+  82D2CD9C  7C7D1B78             or r29,r3,r3
+  82D2CDA0  7FC3F378             or r3,r30,r30
+  82D2CDA4  4BEE5D0D             bl 0x82c12ab0
+  82D2CDA8  7FA3EB78             or r3,r29,r29
+  82D2CDAC  383F0080             addi r1,r31,0x80
+  82D2CDB0  4BFD3CD8             b 0x82d00a88
 
 ; 82D2CDB4  __unwind$68615  (line unknown)
   82D2CDB4  3BECFF80             subi r31,r12,0x80
@@ -42,7 +65,7 @@
   82D2CDD4  7D8803A6             mtspr LR,r12
   82D2CDD8  4E800020             blr
 
-; 82D2CDE0  isWritable  (line unknown)
+; 82D2CDE0  ?isWritable@bdStreamSocket@@QBA_NAAW4bdSocketStatusCode@@@Z  (line unknown)
   82D2CDE0  39600001             li r11,0x1
   82D2CDE4  91640000             stw r11,0x0(r4)
   82D2CDE8  80630000             lwz r3,0x0(r3)
@@ -72,6 +95,6 @@
   82D2CE30  EBE1FFF0             ld r31,-0x10(r1)
   82D2CE34  4E800020             blr
 
-; 82D2CE38  getHandle  (line unknown)
+; 82D2CE38  ?getHandle@bdStreamSocket@@QAAHXZ  (line unknown)
   82D2CE38  80630000             lwz r3,0x0(r3)
   82D2CE3C  4E800020             blr

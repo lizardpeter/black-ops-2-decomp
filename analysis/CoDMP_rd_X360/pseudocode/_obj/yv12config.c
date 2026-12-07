@@ -5,15 +5,19 @@
 undefined8 vp8_yv12_de_alloc_frame_buffer(void *param_1)
 
 {
+  undefined8 uVar1;
   void *pvStack00000014;
   
-  if (param_1 != (void *)0x0) {
+  if (param_1 == (void *)0x0) {
+    uVar1 = 0xffffffffffffffff;
+  }
+  else {
     pvStack00000014 = param_1;
     WebM_free(*(undefined4 *)((int)param_1 + 0x24));
-                    /* WARNING: Subroutine does not return */
     memset(pvStack00000014,0,0x3c);
+    uVar1 = 0;
   }
-  return 0xffffffffffffffff;
+  return uVar1;
 }
 
 

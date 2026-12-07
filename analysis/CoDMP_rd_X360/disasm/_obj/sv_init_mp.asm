@@ -730,7 +730,7 @@ LAB_828a8884:
   828A88BC  7D8803A6             mtspr LR,r12
   828A88C0  4E800020             blr
 
-; 828A88C8  SV_BoundMaxClients  (line unknown)
+; 828A88C8  ?SV_BoundMaxClients@@YAXH@Z  (line unknown)
   828A88C8  7D8802A6             mfspr r12,LR
   828A88CC  9181FFF8             stw r12,-0x8(r1)
   828A88D0  9421FFA0             stwu r1,-0x60(r1)
@@ -754,7 +754,7 @@ LAB_828a890c:
   828A8914  7D8803A6             mtspr LR,r12
   828A8918  4E800020             blr
 
-; 828A8920  SV_SetXUIDConfigStrings  (line unknown)
+; 828A8920  ?SV_SetXUIDConfigStrings@@YAXXZ  (line unknown)
   828A8920  7D8802A6             mfspr r12,LR
   828A8924  9181FFF8             stw r12,-0x8(r1)
   828A8928  FBE1FFF0             std r31,-0x10(r1)
@@ -959,7 +959,7 @@ LAB_828a8c10:
   828A8C1C  EBE1FFF0             ld r31,-0x10(r1)
   828A8C20  4E800020             blr
 
-; 828A8C28  SV_Startup  (line unknown)
+; 828A8C28  ?SV_Startup@@YAXW4ControllerIndex_t@@@Z  (line unknown)
   828A8C28  7D8802A6             mfspr r12,LR
   828A8C2C  9181FFF8             stw r12,-0x8(r1)
   828A8C30  9421FFA0             stwu r1,-0x60(r1)
@@ -1108,7 +1108,7 @@ LAB_828a8e0c:
   828A8E40  7D8803A6             mtspr LR,r12
   828A8E44  4E800020             blr
 
-; 828A8E48  SV_InitArchivedSnapshot  (line unknown)
+; 828A8E48  ?SV_InitArchivedSnapshot@@YAXXZ  (line unknown)
   828A8E48  3D608471             lis r11,-0x7b8f
   828A8E4C  394B5280             addi r10,r11,0x5280
   828A8E50  39200000             li r9,0x0
@@ -1180,7 +1180,7 @@ LAB_828a8e0c:
   828A8F4C  7D8803A6             mtspr LR,r12
   828A8F50  4E800020             blr
 
-; 828A8F58  SV_SpawnServer  (line unknown)
+; 828A8F58  ?SV_SpawnServer@@YAXW4ControllerIndex_t@@PBDHH@Z  (line unknown)
   828A8F58  7D8802A6             mfspr r12,LR
   828A8F5C  9181FFF8             stw r12,-0x8(r1)
   828A8F60  FBC1FFE8             std r30,-0x18(r1)

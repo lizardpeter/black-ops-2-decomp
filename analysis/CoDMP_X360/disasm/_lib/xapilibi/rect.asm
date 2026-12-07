@@ -108,3 +108,56 @@ LAB_82b702a4:
 ; 82B70370  IntersectRect  (line unknown)
   82B70370  7D8802A6             mfspr r12,LR
   82B70374  481906C9             bl 0x82d00a3c
+  82B70378  9421FF90             stwu r1,-0x70(r1)
+  82B7037C  7C7F1B78             or r31,r3,r3
+  82B70380  7C9E2378             or r30,r4,r4
+  82B70384  7CBD2B78             or r29,r5,r5
+  82B70388  7DAD6B78             or r13,r13,r13
+  82B7038C  817E0000             lwz r11,0x0(r30)
+  82B70390  815D0000             lwz r10,0x0(r29)
+  82B70394  7D695B78             or r9,r11,r11
+  82B70398  7F0B5000             cmpw cr6,r11,r10
+  82B7039C  41990008             bgt cr6,0x82b703a4
+  82B703A0  7D495378             or r9,r10,r10
+LAB_82b703a4:
+  82B703A4  913F0000             stw r9,0x0(r31)
+  82B703A8  817E0008             lwz r11,0x8(r30)
+  82B703AC  815D0008             lwz r10,0x8(r29)
+  82B703B0  7F0B5000             cmpw cr6,r11,r10
+  82B703B4  41980008             blt cr6,0x82b703bc
+  82B703B8  7D4B5378             or r11,r10,r10
+LAB_82b703bc:
+  82B703BC  917F0008             stw r11,0x8(r31)
+  82B703C0  7F095800             cmpw cr6,r9,r11
+  82B703C4  4098004C             bge cr6,0x82b70410
+  82B703C8  817E0004             lwz r11,0x4(r30)
+  82B703CC  815D0004             lwz r10,0x4(r29)
+  82B703D0  7D695B78             or r9,r11,r11
+  82B703D4  7F0B5000             cmpw cr6,r11,r10
+  82B703D8  41990008             bgt cr6,0x82b703e0
+  82B703DC  7D495378             or r9,r10,r10
+LAB_82b703e0:
+  82B703E0  913F0004             stw r9,0x4(r31)
+  82B703E4  817D000C             lwz r11,0xc(r29)
+  82B703E8  815E000C             lwz r10,0xc(r30)
+  82B703EC  7F0A5800             cmpw cr6,r10,r11
+  82B703F0  40980008             bge cr6,0x82b703f8
+  82B703F4  7D4B5378             or r11,r10,r10
+LAB_82b703f8:
+  82B703F8  917F000C             stw r11,0xc(r31)
+  82B703FC  7F095800             cmpw cr6,r9,r11
+  82B70400  40980010             bge cr6,0x82b70410
+  82B70404  7DCE7378             or r14,r14,r14
+  82B70408  38600001             li r3,0x1
+  82B7040C  48000020             b 0x82b7042c
+LAB_82b70410:
+  82B70410  39600000             li r11,0x0
+  82B70414  917F0000             stw r11,0x0(r31)
+  82B70418  917F0004             stw r11,0x4(r31)
+  82B7041C  917F0008             stw r11,0x8(r31)
+  82B70420  917F000C             stw r11,0xc(r31)
+  82B70424  7DCE7378             or r14,r14,r14
+  82B70428  38600000             li r3,0x0
+LAB_82b7042c:
+  82B7042C  38210070             addi r1,r1,0x70
+  82B70430  4819065C             b 0x82d00a8c

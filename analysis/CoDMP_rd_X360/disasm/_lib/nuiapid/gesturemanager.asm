@@ -46,6 +46,32 @@ LAB_82f819b8:
 ; 82F819D0  ?Read@MemoryReader@Gesture@@UAAKPAXKK@Z  (line unknown)
   82F819D0  7D8802A6             mfspr r12,LR
   82F819D4  481A0009             bl 0x831219dc
+  82F819D8  9421FF90             stwu r1,-0x70(r1)
+  82F819DC  7C7F1B78             or r31,r3,r3
+  82F819E0  7C832378             or r3,r4,r4
+  82F819E4  0CC50000             twllei r5,0x0
+  82F819E8  817F000C             lwz r11,0xc(r31)
+  82F819EC  7FAB2B96             divwu r29,r11,r5
+  82F819F0  7F1D3040             cmplw cr6,r29,r6
+  82F819F4  41980008             blt cr6,0x82f819fc
+  82F819F8  7CDD3378             or r29,r6,r6
+LAB_82f819fc:
+  82F819FC  2B1D0000             cmplwi cr6,r29,0x0
+  82F81A00  419A002C             beq cr6,0x82f81a2c
+  82F81A04  7FDD29D6             mullw r30,r29,r5
+  82F81A08  809F0008             lwz r4,0x8(r31)
+  82F81A0C  7FC5F378             or r5,r30,r30
+  82F81A10  4819EAE1             bl 0x831204f0
+  82F81A14  817F0008             lwz r11,0x8(r31)
+  82F81A18  815F000C             lwz r10,0xc(r31)
+  82F81A1C  7D6BF214             add r11,r11,r30
+  82F81A20  7D3E5050             subf r9,r30,r10
+  82F81A24  917F0008             stw r11,0x8(r31)
+  82F81A28  913F000C             stw r9,0xc(r31)
+LAB_82f81a2c:
+  82F81A2C  7FA3EB78             or r3,r29,r29
+  82F81A30  38210070             addi r1,r1,0x70
+  82F81A34  4819FFF8             b 0x83121a2c
 
 ; 82F81A38  ?ReadInplace@MemoryReader@Gesture@@UAAPBXKK@Z  (line unknown)
   82F81A38  8123000C             lwz r9,0xc(r3)
@@ -76,7 +102,7 @@ LAB_82f81a54:
   82F81A94  912B000C             stw r9,0xc(r11)
   82F81A98  4E800020             blr
 
-; 82F81AA0  SetActiveTrackingIDs  (line unknown)
+; 82F81AA0  ?SetActiveTrackingIDs@GestureManager@Gesture@@QAAXQAI@Z  (line unknown)
   82F81AA0  FBE1FFF8             std r31,-0x8(r1)
   82F81AA4  81430018             lwz r10,0x18(r3)
   82F81AA8  7C8B2378             or r11,r4,r4
@@ -141,7 +167,7 @@ LAB_82f81b74:
   82F81B74  EBE1FFF8             ld r31,-0x8(r1)
   82F81B78  4E800020             blr
 
-; 82F81B80  GetFrame  (line unknown)
+; 82F81B80  ?GetFrame@GestureManager@Gesture@@QAAHPBU_NUI_SKELETON_FRAME@@KPAXK@Z  (line unknown)
   82F81B80  7D8802A6             mfspr r12,LR
   82F81B84  4819FE29             bl 0x831219ac
   82F81B88  9421F220             stwu r1,-0xde0(r1)
@@ -381,7 +407,7 @@ LAB_82f81ed0:
   82F81ED4  38210DE0             addi r1,r1,0xde0
   82F81ED8  4819FB24             b 0x831219fc
 
-; 82F81EE0  GestureManager_SetActiveTrackingIDs  (line unknown)
+; 82F81EE0  ?GestureManager_SetActiveTrackingIDs@Gesture@@YAXQAI@Z  (line unknown)
   82F81EE0  3D608564             lis r11,-0x7a9c
   82F81EE4  7C641B78             or r4,r3,r3
   82F81EE8  816B94C8             lwz r11,-0x6b38(r11)
@@ -392,7 +418,7 @@ LAB_82f81ef8:
   82F81EF8  7D635B78             or r3,r11,r11
   82F81EFC  4BFFFBA4             b 0x82f81aa0
 
-; 82F81F00  GestureManager_GetFrame  (line unknown)
+; 82F81F00  ?GestureManager_GetFrame@Gesture@@YAHPBU_NUI_SKELETON_FRAME@@KPAXK@Z  (line unknown)
   82F81F00  3D608564             lis r11,-0x7a9c
   82F81F04  7CC73378             or r7,r6,r6
   82F81F08  816B94C8             lwz r11,-0x6b38(r11)
@@ -442,6 +468,54 @@ LAB_82f81f88:
 ; 82F81FA0  ?Destroy@GestureManager@Gesture@@IAAXXZ  (line unknown)
   82F81FA0  7D8802A6             mfspr r12,LR
   82F81FA4  4819FA31             bl 0x831219d4
+  82F81FA8  9421FF80             stwu r1,-0x80(r1)
+  82F81FAC  7C7F1B78             or r31,r3,r3
+  82F81FB0  80630010             lwz r3,0x10(r3)
+  82F81FB4  3B600000             li r27,0x0
+  82F81FB8  2B030000             cmplwi cr6,r3,0x0
+  82F81FBC  419A0010             beq cr6,0x82f81fcc
+  82F81FC0  3C80209C             lis r4,0x209c
+  82F81FC4  4BA0DE15             bl 0x8298fdd8
+  82F81FC8  937F0010             stw r27,0x10(r31)
+LAB_82f81fcc:
+  82F81FCC  817F0014             lwz r11,0x14(r31)
+  82F81FD0  2B0B0000             cmplwi cr6,r11,0x0
+  82F81FD4  419A0068             beq cr6,0x82f8203c
+  82F81FD8  817F000C             lwz r11,0xc(r31)
+  82F81FDC  7F7CDB78             or r28,r27,r27
+  82F81FE0  2B0B0000             cmplwi cr6,r11,0x0
+  82F81FE4  40990040             ble cr6,0x82f82024
+  82F81FE8  7F7EDB78             or r30,r27,r27
+LAB_82f81fec:
+  82F81FEC  817F0014             lwz r11,0x14(r31)
+  82F81FF0  7FABF02E             lwzx r29,r11,r30
+  82F81FF4  2B1D0000             cmplwi cr6,r29,0x0
+  82F81FF8  419A0018             beq cr6,0x82f82010
+  82F81FFC  7FA3EB78             or r3,r29,r29
+  82F82000  480087E9             bl 0x82f8a7e8
+  82F82004  3C80209C             lis r4,0x209c
+  82F82008  7FA3EB78             or r3,r29,r29
+  82F8200C  4BA0DDCD             bl 0x8298fdd8
+LAB_82f82010:
+  82F82010  817F000C             lwz r11,0xc(r31)
+  82F82014  3B9C0001             addi r28,r28,0x1
+  82F82018  3BDE0004             addi r30,r30,0x4
+  82F8201C  7F1C5840             cmplw cr6,r28,r11
+  82F82020  4198FFCC             blt cr6,0x82f81fec
+LAB_82f82024:
+  82F82024  807F0014             lwz r3,0x14(r31)
+  82F82028  2B030000             cmplwi cr6,r3,0x0
+  82F8202C  419A000C             beq cr6,0x82f82038
+  82F82030  3C80209C             lis r4,0x209c
+  82F82034  4BA0DDA5             bl 0x8298fdd8
+LAB_82f82038:
+  82F82038  937F0014             stw r27,0x14(r31)
+LAB_82f8203c:
+  82F8203C  937F0018             stw r27,0x18(r31)
+  82F82040  937F001C             stw r27,0x1c(r31)
+  82F82044  937F0020             stw r27,0x20(r31)
+  82F82048  38210080             addi r1,r1,0x80
+  82F8204C  4819F9D8             b 0x83121a24
 
 ; 82F82050  ?GestureManager_Uninitialize@Gesture@@YAXXZ  (line unknown)
   82F82050  7D8802A6             mfspr r12,LR

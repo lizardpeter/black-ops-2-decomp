@@ -3,3 +3,34 @@
 ; 82B7A800  XapiThreadStartup  (line unknown)
   82B7A800  7D8802A6             mfspr r12,LR
   82B7A804  48186239             bl 0x82d00a3c
+  82B7A808  3BE1FF80             subi r31,r1,0x80
+  82B7A80C  9421FF80             stwu r1,-0x80(r1)
+  82B7A810  7C7E1B78             or r30,r3,r3
+  82B7A814  7C9D2378             or r29,r4,r4
+  82B7A818  7DAD6B78             or r13,r13,r13
+  82B7A81C  39600000             li r11,0x0
+  82B7A820  917F0050             stw r11,0x50(r31)
+  82B7A824  7D084378             or r8,r8,r8
+  82B7A828  7D084378             or r8,r8,r8
+  82B7A82C  38600001             li r3,0x1
+  82B7A830  4BFFF259             bl 0x82b79a88
+  82B7A834  7FA3EB78             or r3,r29,r29
+  82B7A838  7FC903A6             mtspr CTR,r30
+  82B7A83C  4E800421             bctrl
+  82B7A840  907F0050             stw r3,0x50(r31)
+  82B7A844  38600000             li r3,0x0
+  82B7A848  4BFFF241             bl 0x82b79a88
+  82B7A84C  7D084378             or r8,r8,r8
+  82B7A850  7D084378             or r8,r8,r8
+  82B7A854  7D084378             or r8,r8,r8
+  82B7A858  807F0050             lwz r3,0x50(r31)
+  82B7A85C  481C2375             bl 0x82d3cbd0
+  82B7A860  7D8802A6             mfspr r12,LR
+  82B7A864  9181FFF8             stw r12,-0x8(r1)
+  82B7A868  9421FFA0             stwu r1,-0x60(r1)
+  82B7A86C  4BFEDF0D             bl 0x82b68778
+  82B7A870  7D084378             or r8,r8,r8
+  82B7A874  80210000             lwz r1,0x0(r1)
+  82B7A878  8181FFF8             lwz r12,-0x8(r1)
+  82B7A87C  7D8803A6             mtspr LR,r12
+  82B7A880  4E800020             blr

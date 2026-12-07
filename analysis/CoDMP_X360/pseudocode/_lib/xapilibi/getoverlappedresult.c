@@ -2,10 +2,45 @@
 
 // 82B70438  GetOverlappedResult  (line unknown)
 
-void GetOverlappedResult(void)
+BOOL GetOverlappedResult(HANDLE hFile,LPOVERLAPPED lpOverlapped,LPDWORD lpNumberOfBytesTransferred,
+                        BOOL bWait)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  HANDLE pvVar2;
+  HANDLE hHandle;
+  DWORD DVar3;
+  undefined8 uVar1;
+  BOOL BVar4;
+  
+  pvVar2 = (HANDLE)__savegprlr_28(hFile);
+  if (lpOverlapped->Internal == 0x103) {
+    if (bWait == 0) {
+      DVar3 = 0x102;
+    }
+    else {
+      hHandle = lpOverlapped->hEvent;
+      if (lpOverlapped->hEvent == (HANDLE)0x0) {
+        hHandle = pvVar2;
+      }
+      DVar3 = WaitForSingleObject(hHandle,0xffffffff);
+    }
+    if (DVar3 == 0x102) {
+      SetLastError(0x3e4);
+    }
+    else if (DVar3 == 0) goto LAB_82b704a8;
+  }
+  else {
+LAB_82b704a8:
+    *lpNumberOfBytesTransferred = lpOverlapped->InternalHigh;
+    if (-1 < (int)lpOverlapped->Internal) {
+      uVar1 = 1;
+      goto LAB_82b704d4;
+    }
+    RtlSetLastNTError();
+  }
+  uVar1 = 0;
+LAB_82b704d4:
+  BVar4 = __restgprlr_28(uVar1);
+  return BVar4;
 }
 

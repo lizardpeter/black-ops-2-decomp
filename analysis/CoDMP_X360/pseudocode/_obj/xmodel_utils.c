@@ -19,11 +19,57 @@ undefined4 _XModelGetName__YAPBDPBUXModel___Z(undefined4 *param_1)
 
 // 8272B978  ?XModelGetSurfaces@@YAHPBUXModel@@PAPAUXSurface@@H@Z  (line unknown)
 
-void _XModelGetSurfaces__YAHPBUXModel__PAPAUXSurface__H_Z(void)
+void _XModelGetSurfaces__YAHPBUXModel__PAPAUXSurface__H_Z
+               (undefined8 param_1,ulonglong param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  int iVar1;
+  undefined8 in_r0;
+  int iVar2;
+  char cVar3;
+  
+  iVar2 = __savegprlr_27();
+  if (iVar2 == 0) {
+    cVar3 = Assert_MyHandler(0xffffffff820ef0d8,0x58,0,0xffffffff8202cd00,0xffffffff8225c6da);
+    if (cVar3 == '\0') {
+      trapWord(0x1f,in_r0,0x16);
+    }
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    cVar3 = Assert_MyHandler(0xffffffff820ef0d8,0x59,0,0xffffffff820ef234,0xffffffff8225c6da);
+    if (cVar3 == '\0') {
+      trapWord(0x1f,in_r0,0x16);
+    }
+  }
+  if (((int)param_3 < 0) &&
+     (cVar3 = Assert_MyHandler(0xffffffff820ef0d8,0x5a,0,0xffffffff820ef224,0xffffffff8225c6da),
+     cVar3 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if ((3 < (param_3 & 0xffffffff)) &&
+     (cVar3 = Assert_MyHandler(0xffffffff820ef0d8,0x5c,0,0xffffffff820ef1c4,0xffffffff820ef1f0,
+                               param_3,4), cVar3 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if (*(byte *)(iVar2 + 6) != 0) {
+    iVar1 = (int)param_3 * 0x1c + iVar2;
+    if (((ushort)*(byte *)(iVar2 + 6) <= *(ushort *)(iVar1 + 0x2e)) &&
+       (cVar3 = Assert_MyHandler(0xffffffff820ef0d8,0x61,0,0xffffffff820ef13c,0xffffffff820ef180),
+       cVar3 == '\0')) {
+      trapWord(0x1f,in_r0,0x16);
+    }
+    if (((uint)*(byte *)(iVar2 + 6) <
+         (uint)*(ushort *)(iVar1 + 0x2c) + (uint)*(ushort *)(iVar1 + 0x2e)) &&
+       (cVar3 = Assert_MyHandler(0xffffffff820ef0d8,0x62,0,0xffffffff820ef100,0xffffffff8225c6da),
+       cVar3 == '\0')) {
+      trapWord(0x1f,in_r0,0x16);
+    }
+    *(int *)param_2 = (uint)*(ushort *)(iVar1 + 0x2e) * 0x90 + *(int *)(iVar2 + 0x20);
+    __restgprlr_27(*(undefined2 *)(iVar1 + 0x2c));
+    return;
+  }
+  __restgprlr_27(0);
+  return;
 }
 
 
@@ -53,42 +99,91 @@ void _XModelGetBulletMeshTriangleCount__YAXPBUXModel__AAH_Z(int param_1,int *par
 
 // 8272BBB8  ?XModelGetLodInfo@@YAPBUXModelLodInfo@@PBUXModel@@H@Z  (line unknown)
 
-void _XModelGetLodInfo__YAPBUXModelLodInfo__PBUXModel__H_Z(void)
+void _XModelGetLodInfo__YAPBUXModelLodInfo__PBUXModel__H_Z(undefined8 param_1,longlong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  undefined8 in_r0;
+  ulonglong uVar1;
+  char cVar2;
+  
+  uVar1 = __savegprlr_28();
+  if ((uVar1 & 0xffffffff) == 0) {
+    cVar2 = Assert_MyHandler(0xffffffff820ef0d8,0xa5,0,0xffffffff8202cd00,0xffffffff8225c6da);
+    if (cVar2 == '\0') {
+      trapWord(0x1f,in_r0,0x16);
+    }
+  }
+  if ((int)param_2 < 0) {
+    cVar2 = Assert_MyHandler(0xffffffff820ef0d8,0xa6,0,0xffffffff820ef240,0xffffffff8225c6da);
+    if (cVar2 == '\0') {
+      trapWord(0x1f,in_r0,0x16);
+    }
+  }
+  __restgprlr_28(param_2 * 0x1c + uVar1 + 0x28);
+  return;
 }
 
 
 // 8272BC58  ?XModelGetSurfCount@@YAIPBUXModel@@H@Z  (line unknown)
 
-void _XModelGetSurfCount__YAIPBUXModel__H_Z(void)
+void _XModelGetSurfCount__YAIPBUXModel__H_Z(undefined8 param_1,int param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  undefined8 in_r0;
+  int iVar1;
+  char cVar2;
+  
+  iVar1 = __savegprlr_28();
+  if (iVar1 == 0) {
+    cVar2 = Assert_MyHandler(0xffffffff820ef0d8,0xd8,0,0xffffffff8202cd00,0xffffffff8225c6da);
+    if (cVar2 == '\0') {
+      trapWord(0x1f,in_r0,0x16);
+    }
+  }
+  if (param_2 < 0) {
+    cVar2 = Assert_MyHandler(0xffffffff820ef0d8,0xd9,0,0xffffffff820ef240,0xffffffff8225c6da);
+    if (cVar2 == '\0') {
+      trapWord(0x1f,in_r0,0x16);
+    }
+  }
+  __restgprlr_28(*(undefined2 *)(param_2 * 0x1c + iVar1 + 0x2c));
+  return;
 }
 
 
 // 8272BCF8  ?XModelGetSkins@@YAPAPAUMaterial@@PBUXModel@@H@Z  (line unknown)
 
-void _XModelGetSkins__YAPAPAUMaterial__PBUXModel__H_Z(void)
+void _XModelGetSkins__YAPAPAUMaterial__PBUXModel__H_Z(undefined8 param_1,int param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  undefined8 in_r0;
+  int iVar1;
+  char cVar2;
+  
+  iVar1 = __savegprlr_28();
+  if (iVar1 == 0) {
+    cVar2 = Assert_MyHandler(0xffffffff820ef0d8,0xf7,0,0xffffffff8202cd00,0xffffffff8225c6da);
+    if (cVar2 == '\0') {
+      trapWord(0x1f,in_r0,0x16);
+    }
+  }
+  if ((param_2 < 0) &&
+     (cVar2 = Assert_MyHandler(0xffffffff820ef0d8,0xf8,0,0xffffffff820ef240,0xffffffff8225c6da),
+     cVar2 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  __restgprlr_28((ulonglong)*(ushort *)(param_2 * 0x1c + iVar1 + 0x2e) * 4 +
+                 (ulonglong)*(uint *)(iVar1 + 0x24));
+  return;
 }
 
 
-// 8272BDA8  XModelGetLodRampType  (line unknown)
+// 8272BDA8  ?XModelGetLodRampType@@YA?AW4XModelLodRampType@@PBUXModel@@@Z  (line unknown)
 
-/* enum XModelLodRampType __cdecl XModelGetLodRampType(struct XModel const *) */
-
-XModelLodRampType XModelGetLodRampType(XModel *param_1)
+undefined1 _XModelGetLodRampType__YA_AW4XModelLodRampType__PBUXModel___Z(int param_1)
 
 {
-  return (XModelLodRampType)(byte)param_1[7];
+  return *(undefined1 *)(param_1 + 7);
 }
 
 
@@ -158,21 +253,86 @@ undefined1 _XModelNumBones__YAHPBUXModel___Z(int param_1)
 
 // 8272BEA8  ?XModelGetBoneIndex@@YAHPBUXModel@@IIPAE@Z  (line unknown)
 
-void _XModelGetBoneIndex__YAHPBUXModel__IIPAE_Z(void)
+void _XModelGetBoneIndex__YAHPBUXModel__IIPAE_Z
+               (undefined8 param_1,ulonglong param_2,longlong param_3,ulonglong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_25();
+  undefined8 in_r0;
+  int iVar1;
+  char cVar2;
+  ushort *puVar3;
+  ulonglong uVar4;
+  ulonglong uVar5;
+  
+  iVar1 = __savegprlr_25();
+  if (((param_4 & 0xffffffff) == 0) &&
+     (cVar2 = Assert_MyHandler(0xffffffff820ef0d8,0x14d,0,0xffffffff820733a4,0xffffffff8225c6da),
+     cVar2 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  uVar5 = (ulonglong)*(byte *)(iVar1 + 4);
+  puVar3 = *(ushort **)(iVar1 + 8);
+  if ((0x9f < uVar5) &&
+     (cVar2 = Assert_MyHandler(0xffffffff820ef0d8,0x156,0,0xffffffff820ef270,0xffffffff8225c6da),
+     cVar2 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  uVar4 = 0;
+  if (uVar5 != 0) {
+    do {
+      if ((param_2 & 0xffffffff) == (ulonglong)*puVar3) {
+        uVar4 = uVar4 + param_3;
+        *(undefined1 *)param_4 = (char)uVar4;
+        if (((uVar4 & 0xff) != (uVar4 & 0xffffffff)) &&
+           (cVar2 = Assert_MyHandler(0xffffffff820ef0d8,0x15d,0,0xffffffff820ef24c,
+                                     0xffffffff8225c6da), cVar2 == '\0')) {
+          trapWord(0x1f,in_r0,0x16);
+        }
+        __restgprlr_25(1);
+        return;
+      }
+      uVar4 = uVar4 + 1;
+      puVar3 = puVar3 + 1;
+    } while ((uVar4 & 0xffffffff) < uVar5);
+  }
+  __restgprlr_25(0);
+  return;
 }
 
 
 // 8272BFC8  ?XModelGetParentBoneName@@YAHPBUXModel@@I@Z  (line unknown)
 
-void _XModelGetParentBoneName__YAHPBUXModel__I_Z(void)
+void _XModelGetParentBoneName__YAHPBUXModel__I_Z(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  ushort *puVar1;
+  undefined8 in_r0;
+  int iVar2;
+  char cVar3;
+  uint uVar4;
+  ushort *puVar5;
+  uint uVar6;
+  
+  iVar2 = __savegprlr_28();
+  uVar6 = (uint)*(byte *)(iVar2 + 4);
+  puVar1 = *(ushort **)(iVar2 + 8);
+  if ((0x9f < uVar6) &&
+     (cVar3 = Assert_MyHandler(0xffffffff820ef0d8,0x178,0,0xffffffff820ef270,0xffffffff8225c6da),
+     cVar3 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if ((*(int *)(iVar2 + 0xc) != 0) && (uVar4 = 0, puVar5 = puVar1, uVar6 != 0)) {
+    do {
+      if ((param_2 & 0xffffffff) == (ulonglong)*puVar5) {
+        __restgprlr_28(puVar1[*(byte *)(*(int *)(iVar2 + 0xc) + uVar4)]);
+        return;
+      }
+      uVar4 = uVar4 + 1;
+      puVar5 = puVar5 + 1;
+    } while (uVar4 < uVar6);
+  }
+  __restgprlr_28(0);
+  return;
 }
 
 
@@ -190,8 +350,65 @@ undefined4 _XModelGetBasePose__YAPBUDObjAnimMat__PBUXModel___Z(int param_1)
 void _XModelGetLodForDist_Internal__YAHPBUXModel__M_Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_21();
+  float fVar1;
+  short sVar2;
+  undefined8 in_r0;
+  uint *puVar4;
+  char cVar5;
+  undefined8 uVar3;
+  ulonglong uVar6;
+  float *pfVar7;
+  float *pfVar8;
+  longlong lVar9;
+  double extraout_f1;
+  double dVar10;
+  double dVar11;
+  double dVar12;
+  
+  puVar4 = (uint *)__savegprlr_21();
+  sVar2 = *(short *)(puVar4 + 0x31);
+  dVar10 = extraout_f1;
+  if ((((uint)(float)extraout_f1 & 0x7f800000) == 0x7f800000) &&
+     (cVar5 = Assert_MyHandler(0xffffffff820ef0d8,0x1ae,0,0xffffffff820664fc,0xffffffff8225c6da),
+     cVar5 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  lVar9 = 0;
+  if (0 < sVar2) {
+    pfVar8 = (float *)&DAT_8443bbb8;
+    dVar11 = 0.0;
+    pfVar7 = (float *)(puVar4 + 10);
+    do {
+      if (*(char *)(pfVar8 + -1) == '\0') {
+        fVar1 = *pfVar7;
+      }
+      else {
+        fVar1 = *pfVar8;
+      }
+      dVar12 = (double)fVar1;
+      if (((uint)fVar1 & 0x7f800000) == 0x7f800000) {
+        uVar6 = (ulonglong)*puVar4;
+        if ((ulonglong)*puVar4 == 0) {
+          uVar6 = 0xffffffff8225c6da;
+        }
+        uVar3 = _va__YAPADPBDZZ(0xffffffff820ef28c,uVar6,lVar9,sVar2);
+        cVar5 = Assert_MyHandler(0xffffffff820ef0d8,0x1b5,0,0xffffffff820ef2a8,0xffffffff82002960,
+                                 uVar3);
+        if (cVar5 == '\0') {
+          trapWord(0x1f,in_r0,0x16);
+        }
+      }
+      if ((dVar12 == dVar11) || (dVar10 < dVar12)) {
+        __restgprlr_21(lVar9);
+        return;
+      }
+      lVar9 = lVar9 + 1;
+      pfVar7 = pfVar7 + 7;
+      pfVar8 = pfVar8 + 2;
+    } while ((int)lVar9 < (int)sVar2);
+  }
+  __restgprlr_21(0xffffffffffffffff);
+  return;
 }
 
 
@@ -340,11 +557,33 @@ undefined4 _XModelGetCollmap__YAPAUPhysGeomList__PBUXModel__H_Z(int param_1,int 
 
 // 8272C580  ?XModelGetCollmapForBoneIndex@@YAPAUPhysGeomList@@PBUXModel@@H@Z  (line unknown)
 
-void _XModelGetCollmapForBoneIndex__YAPAUPhysGeomList__PBUXModel__H_Z(void)
+void _XModelGetCollmapForBoneIndex__YAPAUPhysGeomList__PBUXModel__H_Z
+               (undefined8 param_1,int param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  byte bVar1;
+  undefined8 in_r0;
+  int iVar2;
+  char cVar3;
+  
+  iVar2 = __savegprlr_28();
+  if ((iVar2 == 0) &&
+     (cVar3 = Assert_MyHandler(0xffffffff820ef0d8,0x24a,0,0xffffffff8202cd00,0xffffffff8225c6da),
+     cVar3 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if (((param_2 < 0) || ((int)(uint)*(byte *)(iVar2 + 4) <= param_2)) &&
+     (cVar3 = Assert_MyHandler(0xffffffff820ef0d8,0x24b,0,0xffffffff820ef2dc,0xffffffff8225c6da),
+     cVar3 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  bVar1 = *(byte *)(*(int *)(iVar2 + 0xa4) + param_2 * 0x2c + 0x28);
+  if (*(byte *)(iVar2 + 0xd8) <= bVar1) {
+    __restgprlr_28(0);
+    return;
+  }
+  __restgprlr_28(*(undefined4 *)(*(int *)(iVar2 + 0xdc) + (uint)bVar1 * 4));
+  return;
 }
 
 

@@ -76,14 +76,13 @@ longlong _CG_CompassGetFakeFireForLocalClient__YAPAUCompassFakeFire__W4LocalClie
 }
 
 
-// 823782B8  CG_CompassGetTurretForLocalClient  (line unknown)
+// 823782B8  ?CG_CompassGetTurretForLocalClient@@YAPAUCompassTurrets@@W4LocalClientNum_t@@@Z  (line unknown)
 
-/* struct CompassTurrets * __cdecl CG_CompassGetTurretForLocalClient(enum LocalClientNum_t) */
-
-CompassTurrets * CG_CompassGetTurretForLocalClient(LocalClientNum_t param_1)
+longlong _CG_CompassGetTurretForLocalClient__YAPAUCompassTurrets__W4LocalClientNum_t___Z
+                   (uint param_1)
 
 {
-  return (CompassTurrets *)(&DAT_835409d0 + param_1 * 0x480);
+  return (ulonglong)param_1 * 0x480 + -0x7cabf630;
 }
 
 
@@ -96,37 +95,33 @@ longlong _CG_CompassGetDogsForLocalClient__YAPAUCompassDogs__W4LocalClientNum_t_
 }
 
 
-// 823782F8  CG_CompassGetZombiesForLocalClient  (line unknown)
+// 823782F8  ?CG_CompassGetZombiesForLocalClient@@YAPAUCompassZombie@@W4LocalClientNum_t@@@Z  (line unknown)
 
-/* struct CompassZombie * __cdecl CG_CompassGetZombiesForLocalClient(enum LocalClientNum_t) */
-
-CompassZombie * CG_CompassGetZombiesForLocalClient(LocalClientNum_t param_1)
+longlong _CG_CompassGetZombiesForLocalClient__YAPAUCompassZombie__W4LocalClientNum_t___Z
+                   (uint param_1)
 
 {
-  return (CompassZombie *)(&DAT_83548550 + param_1 * 0x400);
+  return ((ulonglong)param_1 & 0x3fffff) * 0x400 + -0x7cab7ab0;
 }
 
 
-// 82378318  CG_CompassGetGuidedMissilesForLocalClient  (line unknown)
+// 82378318  ?CG_CompassGetGuidedMissilesForLocalClient@@YAPAUCompassGuidedMissile@@W4LocalClientNum_t@@@Z  (line unknown)
 
-/* struct CompassGuidedMissile * __cdecl CG_CompassGetGuidedMissilesForLocalClient(enum
-   LocalClientNum_t) */
-
-CompassGuidedMissile * CG_CompassGetGuidedMissilesForLocalClient(LocalClientNum_t param_1)
+longlong _CG_CompassGetGuidedMissilesForLocalClient__YAPAUCompassGuidedMissile__W4LocalClientNum_t___Z
+                   (uint param_1)
 
 {
-  return (CompassGuidedMissile *)(&DAT_83547c50 + param_1 * 0x240);
+  return (ulonglong)param_1 * 0x240 + -0x7cab83b0;
 }
 
 
-// 82378338  CG_CompassGetArtilleryForLocalClient  (line unknown)
+// 82378338  ?CG_CompassGetArtilleryForLocalClient@@YAPAUCompassArtillery@@W4LocalClientNum_t@@@Z  (line unknown)
 
-/* struct CompassArtillery * __cdecl CG_CompassGetArtilleryForLocalClient(enum LocalClientNum_t) */
-
-CompassArtillery * CG_CompassGetArtilleryForLocalClient(LocalClientNum_t param_1)
+longlong _CG_CompassGetArtilleryForLocalClient__YAPAUCompassArtillery__W4LocalClientNum_t___Z
+                   (uint param_1)
 
 {
-  return (CompassArtillery *)(&DAT_835407f0 + param_1 * 0x78);
+  return (ulonglong)param_1 * 0x78 + -0x7cabf810;
 }
 
 
@@ -1944,40 +1939,37 @@ void _CG_CompassAddVehicleWeaponPingInfo__YAXW4LocalClientNum_t__PBUcentity_t__A
 }
 
 
-// 8237C9F0  CG_CompassAddFakeFirePingInfo  (line unknown)
+// 8237C9F0  ?CG_CompassAddFakeFirePingInfo@@YAXW4LocalClientNum_t@@HHABTvec3_t@@1H@Z  (line unknown)
 
-/* void __cdecl CG_CompassAddFakeFirePingInfo(enum LocalClientNum_t,int,int,union vec3_t const
-   &,union vec3_t const &,int) */
-
-void CG_CompassAddFakeFirePingInfo
-               (LocalClientNum_t param_1,int param_2,int param_3,vec3_t *param_4,vec3_t *param_5,
-               int param_6)
+void _CG_CompassAddFakeFirePingInfo__YAXW4LocalClientNum_t__HHABTvec3_t__1H_Z
+               (undefined4 param_1,uint param_2,undefined4 param_3,undefined4 *param_4,
+               undefined4 param_5,int param_6)
 
 {
   undefined8 in_r0;
   char cVar2;
-  CompassFakeFire *pCVar1;
-  LocalClientNum_t LStack00000014;
+  undefined4 *puVar1;
+  undefined4 uStack00000014;
   uint uStack0000001c;
-  int iStack00000024;
-  vec3_t *pvStack0000002c;
-  vec3_t *pvStack00000034;
+  undefined4 uStack00000024;
+  undefined4 *puStack0000002c;
+  undefined4 uStack00000034;
   int iStack0000003c;
   undefined1 auStack_38 [4];
   undefined4 uStack_34;
   int local_2c;
-  CompassFakeFire local_28;
+  char local_28;
   int local_24;
   int local_20;
   int local_1c;
   uint local_18;
   undefined4 local_14;
   
-  LStack00000014 = param_1;
+  uStack00000014 = param_1;
   uStack0000001c = param_2;
-  iStack00000024 = param_3;
-  pvStack0000002c = param_4;
-  pvStack00000034 = param_5;
+  uStack00000024 = param_3;
+  puStack0000002c = param_4;
+  uStack00000034 = param_5;
   iStack0000003c = param_6;
   local_20 = _CG_GetLocalClientGlobals__YAPAUcg_t__W4LocalClientNum_t___Z(param_1);
   if ((0x11 < uStack0000001c) &&
@@ -2009,44 +2001,46 @@ void CG_CompassAddFakeFirePingInfo
     else {
       local_14 = 1;
     }
-    local_28 = SUB41(local_14,0);
-    if (((local_28 == (CompassFakeFire)0x0) ||
-        (cVar2 = _IsHardcoreMode__YA_NW4LocalClientNum_t___Z(LStack00000014), cVar2 == '\0')) ||
+    local_28 = (char)local_14;
+    if (((local_28 == '\0') ||
+        (cVar2 = _IsHardcoreMode__YA_NW4LocalClientNum_t___Z(uStack00000014), cVar2 == '\0')) ||
        ((*(int *)(local_20 + 0x48550) != 0 || (*(int *)(local_20 + 0x48554) != 0)))) {
-      pCVar1 = CG_FindFakeFireActor(LStack00000014,local_18,iStack00000024);
-      *(int *)(pCVar1 + 0xc) = iStack00000024;
-      *(int *)(pCVar1 + 0x10) = *(int *)(local_20 + 0x4808c) + iStack0000003c;
-      pCVar1[0x14] = local_28;
-      *(undefined4 *)pCVar1 = *(undefined4 *)pvStack0000002c;
-      *(undefined4 *)(pCVar1 + 4) = *(undefined4 *)(pvStack0000002c + 4);
-      _vectoangles__YAXABTvec3_t__AAT1__Z(pvStack00000034,auStack_38);
-      *(undefined4 *)(pCVar1 + 8) = uStack_34;
-      pCVar1[0x15] = (CompassFakeFire)(*(int *)(local_20 + 0x48554) != 0);
+      puVar1 = (undefined4 *)
+               _CG_FindFakeFireActor__YAPAUCompassFakeFire__W4LocalClientNum_t__HH_Z
+                         (uStack00000014,local_18,uStack00000024);
+      puVar1[3] = uStack00000024;
+      puVar1[4] = *(int *)(local_20 + 0x4808c) + iStack0000003c;
+      *(char *)(puVar1 + 5) = local_28;
+      *puVar1 = *puStack0000002c;
+      puVar1[1] = puStack0000002c[1];
+      _vectoangles__YAXABTvec3_t__AAT1__Z(uStack00000034,auStack_38);
+      puVar1[2] = uStack_34;
+      *(bool *)((int)puVar1 + 0x15) = *(int *)(local_20 + 0x48554) != 0;
     }
   }
   return;
 }
 
 
-// 8237CCF8  CG_FindFakeFireActor  (line unknown)
+// 8237CCF8  ?CG_FindFakeFireActor@@YAPAUCompassFakeFire@@W4LocalClientNum_t@@HH@Z  (line unknown)
 
-/* struct CompassFakeFire * __cdecl CG_FindFakeFireActor(enum LocalClientNum_t,int,int) */
-
-CompassFakeFire * CG_FindFakeFireActor(LocalClientNum_t param_1,int param_2,int param_3)
+undefined *
+_CG_FindFakeFireActor__YAPAUCompassFakeFire__W4LocalClientNum_t__HH_Z
+          (int param_1,int param_2,int param_3)
 
 {
   int local_10;
   int local_c;
-  CompassFakeFire *local_8;
+  undefined *local_8;
   int local_4;
   
   local_c = 0;
   local_10 = 0x7fffffff;
-  local_8 = (CompassFakeFire *)(&DAT_83544650 + param_2 * 0xc0 + param_1 * 0xd80);
+  local_8 = &DAT_83544650 + param_2 * 0xc0 + param_1 * 0xd80;
   local_4 = 0;
   while( true ) {
     if (7 < local_4) {
-      return (CompassFakeFire *)(&DAT_83544650 + local_c * 0x18 + param_2 * 0xc0 + param_1 * 0xd80);
+      return &DAT_83544650 + local_c * 0x18 + param_2 * 0xc0 + param_1 * 0xd80;
     }
     if (*(int *)(local_8 + 0xc) == param_3) break;
     if (*(int *)(local_8 + 0x10) < local_10) {
@@ -2659,34 +2653,32 @@ void _CG_UpdateCompassObituary__YAXW4LocalClientNum_t__H_Z(int param_1,int param
 }
 
 
-// 8237E680  GetCompassPingMaterialForClient  (line unknown)
-// global DAT_8366be30 8366be30 HighGlobal Material * (4)
-// global DAT_8366be4c 8366be4c HighGlobal Material * (4)
+// 8237E680  ?GetCompassPingMaterialForClient@@YAPAUMaterial@@W4LocalClientNum_t@@PBUclientInfo_t@@@Z  (line unknown)
+// global DAT_8366be30 8366be30 HighGlobal undefined4 (4)
+// global DAT_8366be4c 8366be4c HighGlobal undefined4 (4)
 
-/* struct Material * __cdecl GetCompassPingMaterialForClient(enum LocalClientNum_t,struct
-   clientInfo_t const *) */
-
-Material * GetCompassPingMaterialForClient(LocalClientNum_t param_1,clientInfo_t *param_2)
+undefined4
+_GetCompassPingMaterialForClient__YAPAUMaterial__W4LocalClientNum_t__PBUclientInfo_t___Z
+          (undefined4 param_1,int param_2)
 
 {
+  undefined4 uVar1;
   char cVar3;
-  int iVar1;
-  Material *pMVar2;
-  LocalClientNum_t LStack00000014;
-  clientInfo_t *pcStack0000001c;
+  int iVar2;
+  undefined4 uStack00000014;
+  int iStack0000001c;
   
-  LStack00000014 = param_1;
-  pcStack0000001c = param_2;
+  uStack00000014 = param_1;
+  iStack0000001c = param_2;
   cVar3 = _Com_GameMode_IsMode__YA_NW4eGameModes___Z(3);
-  pMVar2 = DAT_8366be30;
-  if ((((cVar3 != '\0') && (pcStack0000001c != (clientInfo_t *)0x0)) &&
-      (0 < *(int *)(pcStack0000001c + 0x94))) &&
-     (iVar1 = _CG_GetPlaceWithTiesForScore__YAHW4LocalClientNum_t__H_Z
-                        (LStack00000014,*(undefined4 *)(pcStack0000001c + 0x94)),
-     pMVar2 = DAT_8366be30, iVar1 == 1)) {
-    pMVar2 = DAT_8366be4c;
+  uVar1 = DAT_8366be30;
+  if ((((cVar3 != '\0') && (iStack0000001c != 0)) && (0 < *(int *)(iStack0000001c + 0x94))) &&
+     (iVar2 = _CG_GetPlaceWithTiesForScore__YAHW4LocalClientNum_t__H_Z
+                        (uStack00000014,*(undefined4 *)(iStack0000001c + 0x94)),
+     uVar1 = DAT_8366be30, iVar2 == 1)) {
+    uVar1 = DAT_8366be4c;
   }
-  return pMVar2;
+  return uVar1;
 }
 
 
@@ -2719,23 +2711,21 @@ _GetCompassFiringMaterialForClient__YAPAUMaterial__W4LocalClientNum_t__PBUclient
 }
 
 
-// 8237E790  CG_GetTurretCompassMaterial  (line unknown)
-// global DAT_8366bea0 8366bea0 HighGlobal Material * (4)
-// global DAT_8366bea4 8366bea4 HighGlobal Material * (4)
+// 8237E790  ?CG_GetTurretCompassMaterial@@YAPAUMaterial@@PAUcentity_t@@_N1@Z  (line unknown)
+// global DAT_8366bea0 8366bea0 HighGlobal undefined4 (4)
+// global DAT_8366bea4 8366bea4 HighGlobal undefined4 (4)
 
-/* struct Material * __cdecl CG_GetTurretCompassMaterial(struct centity_t *,bool,bool) */
-
-Material * CG_GetTurretCompassMaterial(centity_t *param_1,bool param_2,bool param_3)
+undefined4 _CG_GetTurretCompassMaterial__YAPAUMaterial__PAUcentity_t___N1_Z(int param_1)
 
 {
-  Material *pMVar1;
+  undefined4 uVar1;
   
-  pMVar1 = DAT_8366bea0;
+  uVar1 = DAT_8366bea0;
   if (((*(uint *)(param_1 + 0x240) & 1) == 0) &&
-     (pMVar1 = DAT_8366bea4, (*(uint *)(param_1 + 0x240) & 0x80) == 0)) {
-    pMVar1 = (Material *)0x0;
+     (uVar1 = DAT_8366bea4, (*(uint *)(param_1 + 0x240) & 0x80) == 0)) {
+    uVar1 = 0;
   }
-  return pMVar1;
+  return uVar1;
 }
 
 

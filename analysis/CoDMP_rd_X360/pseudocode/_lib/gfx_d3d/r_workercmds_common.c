@@ -31,80 +31,185 @@ void _R_ProcessCmd_UpdateFxNonDependent__YAXPAUFxCmd___Z(undefined4 param_1)
 
 
 // 832BB6A8  ?R_DrawEffects@@YAXPAUFxCmd@@I@Z  (line unknown)
+// global __security_cookie 834f0250 HighGlobal uintptr_t (4)
+// global frontEndDataOut 85866200 HighGlobal GfxBackEndData * (4)
 
+/* WARNING: Removing unreachable block (ram,0x832bb870) */
+/* WARNING: Removing unreachable block (ram,0x832bb7c8) */
+/* WARNING: Removing unreachable block (ram,0x832bb720) */
 /* WARNING: Removing unreachable block (ram,0x832bb6d8) */
+/* WARNING: Removing unreachable block (ram,0x832bb764) */
+/* WARNING: Removing unreachable block (ram,0x832bb80c) */
+/* WARNING: Removing unreachable block (ram,0x832bb8b4) */
 
-void _R_DrawEffects__YAXPAUFxCmd__I_Z(undefined4 param_1,undefined4 param_2)
+void _R_DrawEffects__YAXPAUFxCmd__I_Z(undefined4 *param_1,undefined4 param_2)
 
 {
-  undefined4 uStack00000014;
+  undefined4 uVar1;
+  undefined4 *puStack00000014;
   undefined4 uStack0000001c;
+  undefined1 auStack_b0 [117];
+  undefined1 local_3b;
+  undefined4 local_34;
+  uintptr_t local_2c;
+  undefined4 local_28;
+  undefined4 local_24;
+  undefined4 local_20;
+  undefined4 local_1c;
+  undefined4 local_18;
+  undefined4 local_14;
+  undefined4 local_10;
   
-  uStack00000014 = param_1;
+  local_2c = __security_cookie;
+  puStack00000014 = param_1;
   uStack0000001c = param_2;
   PIXBeginNamedEvent_Copy_NoVarArgs(0xffffffffffffffff,0xffffffff822ba220);
-                    /* WARNING: Subroutine does not return */
+  local_28 = 0;
   _PROFC_BeginEntry__YAXXZ();
+  PIXBeginNamedEvent_Copy_NoVarArgs(0xffffffffffffffff,0xffffffff820dcd24);
+  local_24 = 0;
+  PIXBeginNamedEvent_Copy_NoVarArgs(0xffffffffffffffff,0xffffffff822a6df0);
+  local_20 = 0;
+  _PROFC_BeginEntry__YAXH_Z(0x13);
+  _Sys_AssistAndWaitWorkerCmdInternal__YAXPAUjqWorkerCmd___Z(0xffffffff834f1fd0);
+  _PROFC_EndEntry__YAXXZ();
+  PIXEndNamedEvent();
+  PIXEndNamedEvent();
+  PIXBeginNamedEvent_Copy_NoVarArgs(0xffffffffffffffff,0xffffffff820dcd08);
+  local_1c = 0;
+  PIXBeginNamedEvent_Copy_NoVarArgs(0xffffffffffffffff,0xffffffff822a6d54);
+  local_18 = 0;
+  _PROFC_BeginEntry__YAXH_Z(0x13);
+  _Sys_AssistAndWaitWorkerCmdInternal__YAXPAUjqWorkerCmd___Z(0xffffffff834f2010);
+  _PROFC_EndEntry__YAXXZ();
+  PIXEndNamedEvent();
+  PIXEndNamedEvent();
+  PIXBeginNamedEvent_Copy_NoVarArgs(0xffffffffffffffff,0xffffffff822ba208);
+  local_14 = 0;
+  PIXBeginNamedEvent_Copy_NoVarArgs(0xffffffffffffffff,0xffffffff822a6dd0);
+  local_10 = 0;
+  _PROFC_BeginEntry__YAXH_Z(0x13);
+  _Sys_AssistAndWaitWorkerCmdInternal__YAXPAUjqWorkerCmd___Z(0xffffffff834f1ff0);
+  _PROFC_EndEntry__YAXXZ();
+  PIXEndNamedEvent();
+  PIXEndNamedEvent();
+  _FX_WaitForFxSpawnWorkers__YAXW4LocalClientNum_t___Z(puStack00000014[6]);
+  _FX_SortEffectsForDraw__YAXPAUFxSystem___Z(*puStack00000014);
+  uVar1 = _FX_InitSmpDrawBuffer__YAPAUFxSmpDrawBuffer__I_Z(uStack0000001c);
+  _FX_FillGenerateVertsCmd__YAXW4LocalClientNum_t__PAUFxGenerateVertsCmd___Z
+            (puStack00000014[6],auStack_b0);
+  local_3b = *(undefined1 *)(puStack00000014 + 7);
+  local_34 = uVar1;
+  _FX_LaunchElemSetupWorkers__YAXPAUFxGenerateVertsCmd___Z(auStack_b0);
+  _Sys_AddWorkerCmdToConditionalQueueInternal__YAXPAUjqWorkerCmd__PAXPAUjqConditionalQueue__PAUWorkerCmdConditional___Z
+            (0xffffffff834f2060,auStack_b0,ZEXT48(frontEndDataOut) + 0xf0010,0);
+  _PROFC_EndEntry__YAXXZ();
+  PIXEndNamedEvent();
+  __security_check_cookie(local_2c);
+  return;
 }
 
 
 // 832BB9A0  ?R_ProcessCmd_FxPostUpdate@@YAXPAUFxCmd@@@Z  (line unknown)
 
+/* WARNING: Removing unreachable block (ram,0x832bbad4) */
+/* WARNING: Removing unreachable block (ram,0x832bba20) */
 /* WARNING: Removing unreachable block (ram,0x832bb9c0) */
+/* WARNING: Removing unreachable block (ram,0x832bba64) */
+/* WARNING: Removing unreachable block (ram,0x832bbb18) */
 
-void _R_ProcessCmd_FxPostUpdate__YAXPAUFxCmd___Z(undefined4 param_1)
+void _R_ProcessCmd_FxPostUpdate__YAXPAUFxCmd___Z(undefined4 *param_1)
 
 {
-  undefined4 uStack00000014;
+  undefined4 *puStack00000014;
   
-  uStack00000014 = param_1;
+  puStack00000014 = param_1;
   PIXBeginNamedEvent_Copy_NoVarArgs(0xffffffffffffffff,0xffffffff822ba25c);
-                    /* WARNING: Subroutine does not return */
   _PROFC_BeginEntry__YAXXZ();
-}
-
-
-// 832BBBA0  R_UpdateSpotLightEffect  (line unknown)
-
-/* WARNING: Removing unreachable block (ram,0x832bbbc0) */
-/* void __cdecl R_UpdateSpotLightEffect(struct FxCmd *) */
-
-void R_UpdateSpotLightEffect(FxCmd *param_1)
-
-{
-  FxCmd *pFStack00000014;
-  
-  pFStack00000014 = param_1;
-  PIXBeginNamedEvent_Copy_NoVarArgs(0xffffffffffffffff,0xffffffff822ba278);
-  _Sys_AddWorkerCmdInternal__YAXPAUjqWorkerCmd__PAXPAUWorkerCmdConditional___Z
-            (0xffffffff834f2110,pFStack00000014,0);
+  _CG_AddSceneTracerBeams__YAXW4LocalClientNum_t___Z(puStack00000014[6]);
+  _CG_GenerateSceneVerts__YAXW4LocalClientNum_t___Z(puStack00000014[6]);
+  PIXBeginNamedEvent_Copy_NoVarArgs(0xffffffffffffffff,0xffffffff822ba248);
+  PIXBeginNamedEvent_Copy_NoVarArgs(0xffffffffffffffff,0xffffffff822a6d9c);
+  _PROFC_BeginEntry__YAXH_Z(0x13);
+  _Sys_AssistAndWaitWorkerCmdInternal__YAXPAUjqWorkerCmd___Z(0xffffffff834f1f80);
+  _PROFC_EndEntry__YAXXZ();
+  PIXEndNamedEvent();
+  PIXEndNamedEvent();
+  _FX_ProcessActionsPPU__YAXPAUFxSystem___Z(*puStack00000014);
+  PIXBeginNamedEvent_Copy_NoVarArgs(0xffffffffffffffff,0xffffffff822ba230);
+  PIXBeginNamedEvent_Copy_NoVarArgs(0xffffffffffffffff,0xffffffff8205b454);
+  _PROFC_BeginEntry__YAXH_Z(0x13);
+  _Sys_AssistAndWaitWorkerCmdInternal__YAXPAUjqWorkerCmd___Z(0xffffffff834b07f0);
+  _PROFC_EndEntry__YAXXZ();
+  PIXEndNamedEvent();
+  PIXEndNamedEvent();
+  _FX_EndUpdate__YAXW4LocalClientNum_t___Z(puStack00000014[6]);
+  _R_DrawEffects__YAXPAUFxCmd__I_Z(puStack00000014,0);
+  _PROFC_EndEntry__YAXXZ();
   PIXEndNamedEvent();
   return;
 }
 
 
-// 832BBC20  R_UpdateNonDependentEffects  (line unknown)
+// 832BBBA0  ?R_UpdateSpotLightEffect@@YAXPAUFxCmd@@@Z  (line unknown)
 
-/* WARNING: Removing unreachable block (ram,0x832bbc40) */
-/* void __cdecl R_UpdateNonDependentEffects(struct FxCmd *) */
+/* WARNING: Removing unreachable block (ram,0x832bbbc0) */
 
-void R_UpdateNonDependentEffects(FxCmd *param_1)
+void _R_UpdateSpotLightEffect__YAXPAUFxCmd___Z(undefined4 param_1)
 
 {
-  FxCmd *pFStack00000014;
+  undefined4 uStack00000014;
   
-  pFStack00000014 = param_1;
-  PIXBeginNamedEvent_Copy_NoVarArgs(0xffffffffffffffff,0xffffffff822ba290);
-                    /* WARNING: Subroutine does not return */
-  _PROFC_BeginEntry__YAXXZ();
+  uStack00000014 = param_1;
+  PIXBeginNamedEvent_Copy_NoVarArgs(0xffffffffffffffff,0xffffffff822ba278);
+  _Sys_AddWorkerCmdInternal__YAXPAUjqWorkerCmd__PAXPAUWorkerCmdConditional___Z
+            (0xffffffff834f2110,uStack00000014,0);
+  PIXEndNamedEvent();
+  return;
 }
 
 
-// 832BBD78  R_GetFXUpdateBatchSize  (line unknown)
+// 832BBC20  ?R_UpdateNonDependentEffects@@YAXPAUFxCmd@@@Z  (line unknown)
 
-/* int __cdecl R_GetFXUpdateBatchSize(int,int) */
+/* WARNING: Removing unreachable block (ram,0x832bbc40) */
 
-int R_GetFXUpdateBatchSize(int param_1,int param_2)
+void _R_UpdateNonDependentEffects__YAXPAUFxCmd___Z(int *param_1)
+
+{
+  int iVar1;
+  int iVar2;
+  int *piStack00000014;
+  int local_18;
+  int local_c;
+  
+  piStack00000014 = param_1;
+  PIXBeginNamedEvent_Copy_NoVarArgs(0xffffffffffffffff,0xffffffff822ba290);
+  _PROFC_BeginEntry__YAXXZ();
+  piStack00000014[4] = 0;
+  piStack00000014[5] = 0;
+  local_18 = *(int *)(*(int *)(*piStack00000014 + 0x370) + 0x18);
+  iVar1 = *(int *)(*(int *)(*piStack00000014 + 0x370) + 0x1c);
+  iVar2 = _R_GetFXUpdateBatchSize__YAHHH_Z(local_18,iVar1);
+  while (local_18 < iVar1) {
+    piStack00000014[4] = local_18;
+    local_18 = local_18 + iVar2;
+    local_c = iVar1;
+    if (local_18 <= iVar1) {
+      local_c = local_18;
+    }
+    piStack00000014[5] = local_c;
+    _Sys_AddWorkerCmdInternal__YAXPAUjqWorkerCmd__PAXPAUWorkerCmdConditional___Z
+              (0xffffffff834f1f80,piStack00000014,0);
+  }
+  _PROFC_EndEntry__YAXXZ();
+  PIXEndNamedEvent();
+  return;
+}
+
+
+// 832BBD78  ?R_GetFXUpdateBatchSize@@YAHHH@Z  (line unknown)
+
+undefined8 _R_GetFXUpdateBatchSize__YAHHH_Z(void)
 
 {
   return 0x80;
@@ -115,32 +220,75 @@ int R_GetFXUpdateBatchSize(int param_1,int param_2)
 
 /* WARNING: Removing unreachable block (ram,0x832bbda8) */
 
-void _R_UpdateRemainingEffects__YAXPAUFxCmd___Z(undefined4 param_1)
+void _R_UpdateRemainingEffects__YAXPAUFxCmd___Z(int *param_1)
 
 {
-  undefined4 uStack00000014;
+  int iVar1;
+  int iVar2;
+  int *piStack00000014;
+  int local_18;
+  int local_c;
   
-  uStack00000014 = param_1;
+  piStack00000014 = param_1;
   PIXBeginNamedEvent_Copy_NoVarArgs(0xffffffffffffffff,0xffffffff822ba2ac);
-                    /* WARNING: Subroutine does not return */
   _PROFC_BeginEntry__YAXXZ();
+  piStack00000014[4] = 0;
+  piStack00000014[5] = 0;
+  local_18 = *(int *)(*(int *)(*piStack00000014 + 0x370) + 0x18);
+  iVar1 = *(int *)(*(int *)(*piStack00000014 + 0x370) + 0x1c);
+  iVar2 = _R_GetFXUpdateBatchSize__YAHHH_Z(local_18,iVar1);
+  while (local_18 < iVar1) {
+    piStack00000014[4] = local_18;
+    local_18 = local_18 + iVar2;
+    local_c = iVar1;
+    if (local_18 <= iVar1) {
+      local_c = local_18;
+    }
+    piStack00000014[5] = local_c;
+    _Sys_AddWorkerCmdInternal__YAXPAUjqWorkerCmd__PAXPAUWorkerCmdConditional___Z
+              (0xffffffff834f1fb0,piStack00000014,0);
+  }
+  _PROFC_EndEntry__YAXXZ();
+  PIXEndNamedEvent();
+  return;
 }
 
 
-// 832BBEE0  R_UpdateNonSpriteEffects  (line unknown)
+// 832BBEE0  ?R_UpdateNonSpriteEffects@@YAXPAUFxCmd@@@Z  (line unknown)
 
 /* WARNING: Removing unreachable block (ram,0x832bbf00) */
-/* void __cdecl R_UpdateNonSpriteEffects(struct FxCmd *) */
 
-void R_UpdateNonSpriteEffects(FxCmd *param_1)
+void _R_UpdateNonSpriteEffects__YAXPAUFxCmd___Z(int *param_1)
 
 {
-  FxCmd *pFStack00000014;
+  int iVar1;
+  int iVar2;
+  int *piStack00000014;
+  int local_18;
+  int local_c;
   
-  pFStack00000014 = param_1;
+  piStack00000014 = param_1;
   PIXBeginNamedEvent_Copy_NoVarArgs(0xffffffffffffffff,0xffffffff822ba2c8);
-                    /* WARNING: Subroutine does not return */
   _PROFC_BeginEntry__YAXXZ();
+  piStack00000014[4] = 0;
+  piStack00000014[5] = 0;
+  local_18 = *(int *)(*(int *)(*piStack00000014 + 0x370) + 0x18);
+  iVar1 = *(int *)(*(int *)(*piStack00000014 + 0x370) + 0x1c);
+  iVar2 = _R_GetFXUpdateBatchSize__YAHHH_Z(local_18,iVar1);
+  while (local_18 < iVar1) {
+    piStack00000014[4] = local_18;
+    local_18 = local_18 + iVar2;
+    local_c = iVar1;
+    if (local_18 <= iVar1) {
+      local_c = local_18;
+    }
+    piStack00000014[5] = local_c;
+    _Sys_AddWorkerCmdInternal__YAXPAUjqWorkerCmd__PAXPAUWorkerCmdConditional___Z
+              (0xffffffff834f1fd0,piStack00000014,0);
+  }
+  _PROFC_EndEntry__YAXXZ();
+  PIXEndNamedEvent();
+  return;
 }
 
 
@@ -158,40 +306,38 @@ void _R_ProcessCmd_DrawNonSprite__YAXPAUFxCmd___Z(int param_1)
 }
 
 
-// 832BC070  R_UpdatePortalledEffects  (line unknown)
+// 832BC070  ?R_UpdatePortalledEffects@@YAXPAUFxCmd@@@Z  (line unknown)
 
-/* void __cdecl R_UpdatePortalledEffects(struct FxCmd *) */
-
-void R_UpdatePortalledEffects(FxCmd *param_1)
+void _R_UpdatePortalledEffects__YAXPAUFxCmd___Z(int *param_1)
 
 {
   int iVar1;
   int iVar2;
-  FxCmd *pFStack00000014;
+  int *piStack00000014;
   int local_18;
   int local_10;
   
-  *(undefined4 *)(param_1 + 0x10) = 0;
-  *(undefined4 *)(param_1 + 0x14) = 0;
-  local_18 = *(int *)(*(int *)(*(int *)param_1 + 0x370) + 0x18);
-  iVar1 = *(int *)(*(int *)(*(int *)param_1 + 0x370) + 0x1c);
-  pFStack00000014 = param_1;
-  iVar2 = R_GetFXUpdateBatchSize(local_18,iVar1);
+  param_1[4] = 0;
+  param_1[5] = 0;
+  local_18 = *(int *)(*(int *)(*param_1 + 0x370) + 0x18);
+  iVar1 = *(int *)(*(int *)(*param_1 + 0x370) + 0x1c);
+  piStack00000014 = param_1;
+  iVar2 = _R_GetFXUpdateBatchSize__YAHHH_Z(local_18,iVar1);
   while (local_18 < iVar1) {
-    *(int *)(pFStack00000014 + 0x10) = local_18;
+    piStack00000014[4] = local_18;
     local_18 = local_18 + iVar2;
     local_10 = iVar1;
     if (local_18 <= iVar1) {
       local_10 = local_18;
     }
-    *(int *)(pFStack00000014 + 0x14) = local_10;
+    piStack00000014[5] = local_10;
     _Sys_AddWorkerCmdInternal__YAXPAUjqWorkerCmd__PAXPAUWorkerCmdConditional___Z
-              (0xffffffff834f2010,pFStack00000014,0);
+              (0xffffffff834f2010,piStack00000014,0);
   }
   _Sys_AddWorkerCmdInternal__YAXPAUjqWorkerCmd__PAXPAUWorkerCmdConditional___Z
-            (0xffffffff834f2040,pFStack00000014,0);
+            (0xffffffff834f2040,piStack00000014,0);
   _Sys_AddWorkerCmdInternal__YAXPAUjqWorkerCmd__PAXPAUWorkerCmdConditional___Z
-            (0xffffffff834f1ff0,pFStack00000014,0);
+            (0xffffffff834f1ff0,piStack00000014,0);
   return;
 }
 
@@ -224,13 +370,10 @@ void _R_SkinGfxEntityDelayed__YAXPAUGfxSceneEntity___Z(undefined4 param_1)
 }
 
 
-// 832BC210  R_SkelGfxModelInit  (line unknown)
+// 832BC210  ?R_SkelGfxModelInit@@YAXXZ  (line unknown)
 // global DAT_857dd12c 857dd12c HighGlobal undefined4 (4)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* void __cdecl R_SkelGfxModelInit(void) */
-
-void R_SkelGfxModelInit(void)
+void _R_SkelGfxModelInit__YAXXZ(void)
 
 {
   DAT_857dd12c = 0;

@@ -41,11 +41,64 @@ void vp8_loop_filter_horizontal_edge_c
 
 // 82D73958  vp8_filter_mask  (line unknown)
 
-void vp8_filter_mask(void)
+void vp8_filter_mask(undefined8 param_1,ulonglong param_2,ulonglong param_3,ulonglong param_4,
+                    ulonglong param_5,ulonglong param_6,ulonglong param_7,ulonglong param_8)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  ulonglong uVar1;
+  ulonglong uVar2;
+  uint uVar3;
+  uint uVar4;
+  ulonglong uVar5;
+  ulonglong uVar6;
+  ulonglong uVar7;
+  ulonglong uVar8;
+  ulonglong uVar9;
+  ulonglong uVar10;
+  ulonglong uVar11;
+  byte in_stack_00000057;
+  byte in_stack_0000005f;
+  
+  uVar1 = __savegprlr_27();
+  uVar1 = uVar1 & 0xff;
+  uVar2 = (param_3 & 0xff) - (param_4 & 0xff);
+  param_5 = param_5 & 0xff;
+  uVar10 = (ulonglong)((int)uVar2 >> 0x1f);
+  uVar5 = (param_4 & 0xff) - param_5;
+  uVar10 = (uVar2 ^ uVar10) - uVar10;
+  uVar2 = param_5 - (param_6 & 0xff);
+  param_8 = param_8 & 0xff;
+  uVar8 = (ulonglong)((int)uVar5 >> 0x1f);
+  uVar8 = (uVar5 ^ uVar8) - uVar8;
+  uVar5 = param_8 - (param_7 & 0xff);
+  param_2 = param_2 & 0xff;
+  uVar9 = in_stack_00000057 - param_8;
+  uVar6 = (ulonglong)((int)uVar2 >> 0x1f);
+  uVar6 = (uVar2 ^ uVar6) - uVar6;
+  uVar2 = (ulonglong)in_stack_0000005f - (ulonglong)in_stack_00000057;
+  uVar11 = (ulonglong)((int)uVar5 >> 0x1f);
+  uVar11 = (uVar5 ^ uVar11) - uVar11;
+  uVar3 = (int)param_5 - (int)param_8;
+  uVar7 = (ulonglong)((int)uVar9 >> 0x1f);
+  uVar7 = (uVar9 ^ uVar7) - uVar7;
+  uVar5 = (ulonglong)((int)uVar2 >> 0x1f);
+  uVar5 = (uVar2 ^ uVar5) - uVar5;
+  uVar4 = (int)uVar3 >> 0x1f;
+  uVar9 = (param_6 & 0xff) - (param_7 & 0xff);
+  uVar4 = (uVar3 ^ uVar4) - uVar4;
+  uVar2 = (ulonglong)((int)uVar9 >> 0x1f);
+  uVar9 = (longlong)((int)uVar4 >> 1) + (ulonglong)((int)uVar4 < 0 && (uVar4 & 1) != 0) +
+          ((uVar9 ^ uVar2) - uVar2 & 0x7fffffff) * 2;
+  uVar2 = (~(uVar9 ^ param_2) & 0xffffffff) >> 0x1f;
+  __restgprlr_27(~(-((char)uVar2 + (uVar9 <= param_2) & 1U) |
+                  -((char)((~uVar5 & 0xffffffff) >> 0x1f) + (uVar5 <= uVar1) & 1U) |
+                  -((char)((~uVar7 & 0xffffffff) >> 0x1f) + (uVar7 <= uVar1) & 1U) |
+                  -((char)((~uVar11 & 0xffffffff) >> 0x1f) + (uVar11 <= uVar1) & 1U) |
+                  -((char)((~uVar6 & 0xffffffff) >> 0x1f) + (uVar6 <= uVar1) & 1U) |
+                  -((char)((~uVar8 & 0xffffffff) >> 0x1f) + (uVar8 <= uVar1) & 1U) |
+                  -((char)((~uVar10 & 0xffffffff) >> 0x1f) + (uVar10 <= uVar1) & 1U)),uVar2,
+                 ~(uVar9 ^ param_2),param_2 - uVar9);
+  return;
 }
 
 
@@ -260,10 +313,33 @@ void vp8_mbfilter(undefined8 param_1,byte param_2,byte *param_3,byte *param_4,by
 
 // 82D74020  vp8_mbloop_filter_vertical_edge_c  (line unknown)
 
-void vp8_mbloop_filter_vertical_edge_c(void)
+void vp8_mbloop_filter_vertical_edge_c
+               (undefined8 param_1,longlong param_2,undefined1 *param_3,undefined1 *param_4,
+               undefined1 *param_5,ulonglong param_6)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_19();
+  int iVar1;
+  longlong lVar2;
+  undefined8 uVar3;
+  undefined8 uVar4;
+  int iVar5;
+  
+  lVar2 = __savegprlr_19();
+  iVar5 = 0;
+  lVar2 = lVar2 + 2;
+  do {
+    iVar1 = (int)lVar2;
+    uVar3 = vp8_filter_mask(*param_4,*param_3,*(undefined1 *)(iVar1 + -6),
+                            *(undefined1 *)(iVar1 + -5),*(undefined1 *)(iVar1 + -4),
+                            *(undefined1 *)(iVar1 + -3),*(undefined1 *)(iVar1 + -2),
+                            *(undefined1 *)(iVar1 + -1));
+    uVar4 = vp8_hevmask(*param_5,*(undefined1 *)(iVar1 + -4),*(undefined1 *)(iVar1 + -3),
+                        *(undefined1 *)(iVar1 + -2),*(undefined1 *)(iVar1 + -1));
+    vp8_mbfilter(uVar3,uVar4,lVar2 + -5,lVar2 + -4,lVar2 + -3,lVar2 + -2,lVar2 + -1,lVar2);
+    iVar5 = iVar5 + 1;
+    lVar2 = lVar2 + param_2;
+  } while (iVar5 < (int)((param_6 & 0xffffffff) << 3));
+  __restgprlr_19();
+  return;
 }
 

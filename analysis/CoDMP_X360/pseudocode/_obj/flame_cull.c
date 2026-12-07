@@ -2,11 +2,73 @@
 
 // 82795C88  ?Flame_Cull_Stream_Chunks@@YAX_NPAUflameStream_s@@@Z  (line unknown)
 
-void _Flame_Cull_Stream_Chunks__YAX_NPAUflameStream_s___Z(void)
+void _Flame_Cull_Stream_Chunks__YAX_NPAUflameStream_s___Z(undefined8 param_1,int param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
+  float *pfVar1;
+  int iVar2;
+  float fVar3;
+  float fVar4;
+  float fVar5;
+  float fVar6;
+  float fVar7;
+  undefined8 uVar8;
+  float *pfVar9;
+  double dVar10;
+  
   __savegprlr_28();
+  uVar8 = __savefpr_28();
+  pfVar9 = *(float **)(param_2 + 0x68);
+  if (pfVar9 != (float *)0x0) {
+    dVar10 = 1000.0;
+    do {
+      pfVar1 = (float *)pfVar9[0x15];
+      if (pfVar1 != (float *)0x0) {
+        iVar2 = *(int *)(param_2 + 100);
+        fVar3 = (float)(longlong)((int)pfVar9[0xf] - (int)pfVar9[0x10]);
+        if (((float)((double)*(float *)(iVar2 + 0x98) * dVar10) <= fVar3) &&
+           (fVar3 <= (float)((double)*(float *)(iVar2 + 0x9c) * dVar10))) {
+          fVar3 = (float)(longlong)((int)pfVar9[0x11] - (int)pfVar9[0xf]);
+          fVar4 = (float)(longlong)((int)pfVar1[0x11] - (int)pfVar1[0xf]);
+          fVar6 = *(float *)(iVar2 + 0x94) * pfVar9[0xd];
+          fVar6 = fVar6 * fVar6;
+          fVar5 = (pfVar9[7] * fVar3 + pfVar9[1]) - (pfVar1[7] * fVar4 + pfVar1[1]);
+          fVar7 = (pfVar9[8] * fVar3 + pfVar9[2]) - (pfVar1[8] * fVar4 + pfVar1[2]);
+          fVar3 = (pfVar9[6] * fVar3 + *pfVar9) - (pfVar1[6] * fVar4 + *pfVar1);
+          if (fVar3 * fVar3 + fVar7 * fVar7 + fVar5 * fVar5 < fVar6) {
+            fVar3 = pfVar9[1] - pfVar1[1];
+            fVar5 = pfVar9[2] - pfVar1[2];
+            fVar4 = *pfVar9 - *pfVar1;
+            if (fVar4 * fVar4 + fVar5 * fVar5 + fVar3 * fVar3 < fVar6) {
+              if (pfVar1[0xd] <= pfVar9[0xd]) {
+                if ((pfVar1[0x1b] != 0.0) && (pfVar9[0x1b] == 0.0)) {
+                  pfVar9[0x1b] = pfVar1[0x1b];
+                }
+                if ((pfVar1[0x1a] != 0.0) && (pfVar9[0x1a] == 0.0)) {
+                  pfVar9[0x1a] = pfVar1[0x1a];
+                }
+                _Flame_Class_Chunk_Free__YAX_NPAUflameChunk_s___Z(uVar8,pfVar1);
+                pfVar1 = (float *)pfVar9[0x15];
+              }
+              else {
+                if ((pfVar9[0x1b] != 0.0) && (pfVar1[0x1b] == 0.0)) {
+                  pfVar1[0x1b] = pfVar9[0x1b];
+                }
+                if ((pfVar9[0x1a] != 0.0) && (pfVar1[0x1a] == 0.0)) {
+                  pfVar1[0x1a] = pfVar9[0x1a];
+                }
+                _Flame_Class_Chunk_Free__YAX_NPAUflameChunk_s___Z(uVar8,pfVar9);
+              }
+            }
+          }
+        }
+      }
+      pfVar9 = pfVar1;
+    } while (pfVar9 != (float *)0x0);
+  }
+  __restfpr_28();
+  __restgprlr_28();
+  return;
 }
 
 

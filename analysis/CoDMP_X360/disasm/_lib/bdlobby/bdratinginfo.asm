@@ -20,7 +20,7 @@
   82C288C0  EBE1FFF0             ld r31,-0x10(r1)
   82C288C4  4E800020             blr
 
-; 82C288C8  ~bdRatingInfo  (line unknown)
+; 82C288C8  ??1bdRatingInfo@@UAA@XZ  (line unknown)
   82C288C8  3D608221             lis r11,-0x7ddf
   82C288CC  396B58F0             addi r11,r11,0x58f0
   82C288D0  91630000             stw r11,0x0(r3)
@@ -164,6 +164,42 @@ LAB_82c28a94:
 ; 82C28AB8  ?deserialize@bdCategorizedRatingInfo@@UAA_NV?$bdReference@VbdByteBuffer@@@@@Z  (line unknown)
   82C28AB8  7D8802A6             mfspr r12,LR
   82C28ABC  480D7F81             bl 0x82d00a3c
+  82C28AC0  3BE1FF90             subi r31,r1,0x70
+  82C28AC4  9421FF90             stwu r1,-0x70(r1)
+  82C28AC8  7C7E1B78             or r30,r3,r3
+  82C28ACC  909F008C             stw r4,0x8c(r31)
+  82C28AD0  7C9D2378             or r29,r4,r4
+  82C28AD4  38830008             addi r4,r3,0x8
+  82C28AD8  807D0000             lwz r3,0x0(r29)
+  82C28ADC  4BFE97B5             bl 0x82c12290
+  82C28AE0  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  82C28AE4  4182001C             beq 0x82c28b00
+  82C28AE8  389E0010             addi r4,r30,0x10
+  82C28AEC  807D0000             lwz r3,0x0(r29)
+  82C28AF0  4BFE9BA9             bl 0x82c12698
+  82C28AF4  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  82C28AF8  39600001             li r11,0x1
+  82C28AFC  40820008             bne 0x82c28b04
+LAB_82c28b00:
+  82C28B00  39600000             li r11,0x0
+LAB_82c28b04:
+  82C28B04  556B063F             rlwinm. r11,r11,0x0,0x18,0x1f
+  82C28B08  4182001C             beq 0x82c28b24
+  82C28B0C  389E0018             addi r4,r30,0x18
+  82C28B10  807D0000             lwz r3,0x0(r29)
+  82C28B14  4BFE95DD             bl 0x82c120f0
+  82C28B18  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  82C28B1C  39600001             li r11,0x1
+  82C28B20  40820008             bne 0x82c28b28
+LAB_82c28b24:
+  82C28B24  39600000             li r11,0x0
+LAB_82c28b28:
+  82C28B28  557E063E             rlwinm r30,r11,0x0,0x18,0x1f
+  82C28B2C  7FA3EB78             or r3,r29,r29
+  82C28B30  4B82DB19             bl 0x82456648
+  82C28B34  7FC3F378             or r3,r30,r30
+  82C28B38  383F0070             addi r1,r31,0x70
+  82C28B3C  480D7F50             b 0x82d00a8c
 
 ; 82C28B40  __unwind$71627  (line unknown)
   82C28B40  3BECFF90             subi r31,r12,0x70

@@ -2,20 +2,75 @@
 
 // 82451260  ?dwPresenceSet@@YAPAUTaskRecord@@W4ControllerIndex_t@@QAUdwPresenceSetTask@@@Z  (line unknown)
 
-void _dwPresenceSet__YAPAUTaskRecord__W4ControllerIndex_t__QAUdwPresenceSetTask___Z(void)
+void _dwPresenceSet__YAPAUTaskRecord__W4ControllerIndex_t__QAUdwPresenceSetTask___Z
+               (undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined4 uVar1;
+  undefined8 in_r0;
+  undefined8 uVar2;
+  char cVar6;
+  ulonglong uVar3;
+  undefined8 uVar4;
+  undefined4 *puVar5;
+  undefined1 auStack_30 [48];
+  
+  uVar2 = __savegprlr_29();
+  if (((param_2 & 0xffffffff) == 0) &&
+     (cVar6 = Assert_MyHandler(0xffffffff8204e948,0x10,0,0xffffffff8204e96c,0xffffffff8225c6da),
+     cVar6 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  uVar3 = _dwGetPresenceService__YAPAVbdRichPresenceService__W4ControllerIndex_t___Z(uVar2);
+  uVar4 = 0;
+  if (((uVar3 & 0xffffffff) != 0) && ((param_2 & 0xffffffff) != 0)) {
+    puVar5 = (undefined4 *)
+             _setInfo_bdRichPresenceService__QAA_AV__bdReference_VbdRemoteTask____QAVbdRichPresenceInfo___Z
+                       (auStack_30,uVar3,param_2);
+    uVar1 = *puVar5;
+    __1__bdReference_VbdRemoteTask____QAA_XZ(auStack_30);
+    uVar4 = _TaskManager2_SetupRemoteTask__YAPAUTaskRecord__PBUTaskDefinition__W4ControllerIndex_t__PAVbdRemoteTask__PAX_Z
+                      (0xffffffff8204e908,uVar2,uVar1,param_2);
+  }
+  __restgprlr_29(uVar4);
+  return;
 }
 
 
 // 82451310  ?dwPresenceGet@@YAPAUTaskRecord@@W4ControllerIndex_t@@QAUdwPresenceGetTask@@@Z  (line unknown)
 
-void _dwPresenceGet__YAPAUTaskRecord__W4ControllerIndex_t__QAUdwPresenceGetTask___Z(void)
+void _dwPresenceGet__YAPAUTaskRecord__W4ControllerIndex_t__QAUdwPresenceGetTask___Z
+               (undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined4 uVar1;
+  undefined8 in_r0;
+  undefined8 uVar2;
+  char cVar6;
+  ulonglong uVar3;
+  undefined8 uVar4;
+  undefined4 *puVar5;
+  undefined1 auStack_30 [48];
+  
+  uVar2 = __savegprlr_29();
+  if (((param_2 & 0xffffffff) == 0) &&
+     (cVar6 = Assert_MyHandler(0xffffffff8204e948,0x1f,0,0xffffffff8204e96c,0xffffffff8225c6da),
+     cVar6 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  uVar3 = _dwGetPresenceService__YAPAVbdRichPresenceService__W4ControllerIndex_t___Z(uVar2);
+  uVar4 = 0;
+  if (((uVar3 & 0xffffffff) != 0) && ((param_2 & 0xffffffff) != 0)) {
+    puVar5 = (undefined4 *)param_2;
+    puVar5 = (undefined4 *)
+             _getInfo_bdRichPresenceService__QAA_AV__bdReference_VbdRemoteTask____QA_KPAVbdRichPresenceInfo__H_Z
+                       (auStack_30,uVar3,*puVar5,puVar5[2],puVar5[1]);
+    uVar1 = *puVar5;
+    __1__bdReference_VbdRemoteTask____QAA_XZ(auStack_30);
+    uVar4 = _TaskManager2_SetupRemoteTask__YAPAUTaskRecord__PBUTaskDefinition__W4ControllerIndex_t__PAVbdRemoteTask__PAX_Z
+                      (0xffffffff8204e928,uVar2,uVar1,param_2);
+  }
+  __restgprlr_29(uVar4);
+  return;
 }
 

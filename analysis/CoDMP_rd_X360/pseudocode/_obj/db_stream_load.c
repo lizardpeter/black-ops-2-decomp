@@ -42,8 +42,9 @@ undefined1 _Load_Stream__YA_N_NPBXH_Z(byte param_1,StreamDelayInfo *param_2,size
       goto LAB_825b78fc;
     }
     if (g_streamPosIndex == 2) {
-                    /* WARNING: Subroutine does not return */
       memset(pSStack0000001c,0,sStack00000024);
+      local_20 = 0;
+      goto LAB_825b78fc;
     }
     if ((g_streamPosIndex == 3) || (g_streamPosIndex == 4)) {
       if ((0xfff < g_streamDelayIndex) &&

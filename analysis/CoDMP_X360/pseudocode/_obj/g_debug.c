@@ -12,6 +12,8 @@ void _G_DebugLine__YAXABTvec3_t__0ABTvec4_t__H_Z
 
 
 // 824CB2D0  G_DebugLineWithDuration  (line unknown)
+// global DAT_830a8978 830a8978 HighGlobal int (4)
+// global DAT_830a97a0 830a97a0 HighGlobal undefined4 (4)
 
 /* void __cdecl G_DebugLineWithDuration(union vec3_t const &,union vec3_t const &,union vec4_t const
    &,int,int) */
@@ -20,8 +22,35 @@ void G_DebugLineWithDuration
                (vec3_t *param_1,vec3_t *param_2,vec4_t *param_3,int param_4,int param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_25(param_1,param_2,param_3,param_4,param_5);
+  int iVar1;
+  undefined8 uVar2;
+  char cVar3;
+  longlong lVar4;
+  longlong lVar5;
+  longlong lVar6;
+  longlong lVar7;
+  undefined8 uVar8;
+  int *in_r13;
+  
+  lVar7 = (longlong)param_5;
+  lVar6 = (longlong)param_4;
+  lVar5 = (longlong)(int)param_3;
+  lVar4 = (longlong)(int)param_2;
+  uVar2 = __savegprlr_25(param_1,lVar4,lVar5,lVar6,lVar7);
+  if ((DAT_830a8978 != 0) && (cVar3 = _CreateDebugLinesIfNeeded__YA_NXZ(), cVar3 != '\0')) {
+    uVar8 = 0xffffffff830a97f4;
+    iVar1 = *(int *)(*in_r13 + 0x10);
+    if (iVar1 == 0) {
+      uVar8 = 0xffffffff830a97d4;
+    }
+    _AddDebugLineInternal__YAXABTvec3_t__0ABTvec4_t__HHPAUclientDebugLineInfo_t___Z
+              (uVar2,lVar4,lVar5,lVar6,lVar7,uVar8);
+    if (iVar1 != 0) {
+      DAT_830a97a0 = 1;
+    }
+  }
+  __restgprlr_25();
+  return;
 }
 
 
@@ -39,33 +68,112 @@ void G_DebugStar(vec3_t *param_1,vec4_t *param_2,int param_3)
 }
 
 
-// 824CB2E0  G_DebugStarWithText  (line unknown)
+// 824CB2E0  ?G_DebugStarWithText@@YAXABTvec3_t@@ABTvec4_t@@1PBDM@Z  (line unknown)
 
-/* void __cdecl G_DebugStarWithText(union vec3_t const &,union vec4_t const &,union vec4_t const
-   &,char const *,float) */
-
-void G_DebugStarWithText(vec3_t *param_1,vec4_t *param_2,vec4_t *param_3,char *param_4,float param_5
-                        )
+void _G_DebugStarWithText__YAXABTvec3_t__ABTvec4_t__1PBDM_Z
+               (double param_1,vec3_t *param_2,vec4_t *param_3,vec4_t *param_4,char *param_5,
+               int param_6)
 
 {
-  int in_r7;
-  
-  CL_AddDebugStarWithText(param_1,param_2,param_3,param_4,param_5,in_r7);
+  CL_AddDebugStarWithText(param_2,param_3,param_4,param_5,(float)param_1,param_6);
   return;
 }
 
 
 // 824CB2E8  ?G_DebugBox@@YAXABTvec3_t@@00MABTvec4_t@@HH@Z  (line unknown)
 
-void _G_DebugBox__YAXABTvec3_t__00MABTvec4_t__HH_Z(void)
+void _G_DebugBox__YAXABTvec3_t__00MABTvec4_t__HH_Z
+               (undefined8 param_1,float *param_2,float *param_3,undefined8 param_4,vec4_t *param_5,
+               int param_6,int param_7)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_26();
+  float fVar1;
+  float fVar2;
+  float fVar3;
+  float fVar4;
+  float fVar5;
+  int *piVar6;
+  bool bVar7;
+  float *pfVar8;
+  ulonglong uVar9;
+  float *pfVar10;
+  float *pfVar11;
+  int *piVar12;
+  longlong lVar13;
+  double extraout_f1;
+  double dVar14;
+  double _X;
+  double dVar15;
+  float fStack_b4;
+  vec3_t local_b0 [176];
+  
+  pfVar8 = (float *)__savegprlr_26();
+  _X = (double)(float)(extraout_f1 * 0.01745329238474369);
+  dVar14 = sin(_X);
+  dVar15 = (double)(float)dVar14;
+  dVar14 = cos(_X);
+  fVar1 = *pfVar8;
+  pfVar11 = &fStack_b4;
+  fVar2 = pfVar8[1];
+  pfVar10 = &fStack_b4;
+  fVar3 = pfVar8[2];
+  uVar9 = 0;
+  bVar7 = false;
+  lVar13 = 8;
+  do {
+    if (bVar7) {
+      fVar4 = *param_3;
+    }
+    else {
+      fVar4 = *param_2;
+    }
+    pfVar10[1] = fVar4;
+    if ((uVar9 & 2) == 0) {
+      fVar4 = param_2[1];
+    }
+    else {
+      fVar4 = param_3[1];
+    }
+    pfVar10[2] = fVar4;
+    if ((uVar9 & 4) == 0) {
+      fVar4 = param_2[2];
+    }
+    else {
+      fVar4 = param_3[2];
+    }
+    pfVar10 = pfVar10 + 3;
+    *pfVar10 = fVar4;
+    uVar9 = uVar9 + 1;
+    bVar7 = (bool)(bVar7 ^ 1);
+    fVar5 = pfVar11[1];
+    fVar4 = (float)((double)fVar5 * (double)(float)dVar14 -
+                   (double)(float)((double)pfVar11[2] * dVar15));
+    pfVar11[1] = fVar4;
+    pfVar11[2] = (float)((double)fVar5 * dVar15 +
+                        (double)(float)((double)pfVar11[2] * (double)(float)dVar14));
+    pfVar11[1] = fVar4 + fVar1;
+    pfVar11[2] = pfVar11[2] + fVar2;
+    pfVar8 = pfVar11 + 3;
+    pfVar11 = pfVar11 + 3;
+    *pfVar11 = *pfVar8 + fVar3;
+    lVar13 = lVar13 + -1;
+  } while (lVar13 != 0);
+  lVar13 = 0xc;
+  piVar12 = (int *)&UNK_82068a2c;
+  do {
+    piVar6 = piVar12 + 1;
+    piVar12 = piVar12 + 2;
+    CL_AddDebugLine(local_b0 + *piVar6 * 0xc,local_b0 + *piVar12 * 0xc,param_5,param_6,param_7);
+    lVar13 = lVar13 + -1;
+  } while (lVar13 != 0);
+  __restgprlr_26();
+  return;
 }
 
 
 // 824CB460  G_DebugSphere  (line unknown)
+// global DAT_830a8978 830a8978 HighGlobal int (4)
+// global DAT_830a97a0 830a97a0 HighGlobal undefined4 (4)
 
 /* void __cdecl G_DebugSphere(union vec3_t const &,float,union vec4_t const &,int,int,int) */
 
@@ -73,58 +181,325 @@ void G_DebugSphere(vec3_t *param_1,float param_2,vec4_t *param_3,int param_4,int
                   )
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_26((double)param_2,param_1,param_3,param_4,param_5,param_6);
+  int iVar1;
+  undefined4 *puVar2;
+  char cVar3;
+  undefined4 in_r8;
+  int *piVar4;
+  undefined4 *puVar5;
+  int *in_r13;
+  double extraout_f1;
+  double dVar6;
+  
+  puVar2 = (undefined4 *)__savegprlr_26((double)param_2,param_1,param_3);
+  if ((DAT_830a8978 != 0) &&
+     (dVar6 = extraout_f1, cVar3 = _CreateDebugSpheresIfNeeded__YA_NXZ(), cVar3 != '\0')) {
+    iVar1 = *(int *)(*in_r13 + 0x10);
+    piVar4 = &DAT_830a9824;
+    if (iVar1 == 0) {
+      piVar4 = &DAT_830a9804;
+    }
+    if (piVar4[1] + 1 <= *piVar4) {
+      puVar5 = (undefined4 *)(piVar4[1] * 0x28 + piVar4[2]);
+      *puVar5 = *puVar2;
+      puVar5[1] = puVar2[1];
+      puVar5[2] = puVar2[2];
+      puVar5[3] = (float)dVar6;
+      puVar5[5] = *(undefined4 *)param_4;
+      puVar5[6] = *(undefined4 *)(param_4 + 4);
+      puVar5[7] = *(undefined4 *)(param_4 + 8);
+      puVar5[8] = *(undefined4 *)(param_4 + 0xc);
+      puVar5[9] = param_6;
+      puVar5[4] = param_5;
+      *(undefined4 *)(piVar4[3] + piVar4[1] * 4) = in_r8;
+      piVar4[1] = piVar4[1] + 1;
+    }
+    if (iVar1 != 0) {
+      DAT_830a97a0 = 1;
+    }
+  }
+  __restgprlr_26();
+  return;
 }
 
 
 // 824CB468  ?G_DebugCircleEx@@YAXABTvec3_t@@M0ABTvec4_t@@HH@Z  (line unknown)
 
-void _G_DebugCircleEx__YAXABTvec3_t__M0ABTvec4_t__HH_Z(void)
+void _G_DebugCircleEx__YAXABTvec3_t__M0ABTvec4_t__HH_Z
+               (undefined8 param_1,undefined8 param_2,float *param_3,vec4_t *param_4,int param_5,
+               int param_6)
 
 {
-                    /* WARNING: Subroutine does not return */
+  float fVar1;
+  float fVar2;
+  float fVar3;
+  float *pfVar4;
+  float *pfVar5;
+  uint uVar6;
+  vec3_t *pvVar7;
+  float *pfVar8;
+  double extraout_f1;
+  double dVar9;
+  double _X;
+  double dVar10;
+  double dVar11;
+  double dVar12;
+  double dVar13;
+  double dVar14;
+  double dVar15;
+  undefined8 local_160;
+  float local_158;
+  float local_150;
+  float local_14c;
+  float local_148;
+  float local_140;
+  float local_13c;
+  float local_138;
+  float fStack_134;
+  vec3_t local_130 [304];
+  
   __savegprlr_26();
+  pfVar5 = (float *)__savefpr_26();
+  local_14c = param_3[1];
+  local_150 = *param_3;
+  fVar1 = param_3[2];
+  fVar2 = SQRT(fVar1 * fVar1 + local_150 * local_150 + local_14c * local_14c);
+  local_148 = 1.0;
+  if (-fVar2 < 0.0) {
+    local_148 = fVar2;
+  }
+  local_148 = 1.0 / local_148;
+  local_150 = local_150 * local_148;
+  local_14c = local_148 * local_14c;
+  local_148 = local_148 * fVar1;
+  dVar15 = extraout_f1;
+  _PerpendicularVector__YAXABTvec3_t__AAT1__Z(&local_150,&local_140);
+  _Vec3Cross__YAXABTvec3_t__0AAT1__Z(&local_150,&local_140,&local_160);
+  uVar6 = 0;
+  pfVar8 = &fStack_134;
+  dVar14 = 0.39269909262657166;
+  dVar13 = (double)local_158;
+  dVar12 = (double)local_160._4_4_;
+  dVar11 = (double)local_160._0_4_;
+  do {
+    local_160 = (ulonglong)uVar6;
+    _X = (double)(float)((double)local_160 * dVar14);
+    dVar9 = sin(_X);
+    dVar10 = (double)(float)((double)(float)dVar9 * dVar15);
+    dVar9 = cos(_X);
+    fVar1 = (float)(dVar11 * dVar10 + (double)*pfVar5);
+    fVar2 = pfVar5[1];
+    fVar3 = pfVar5[2];
+    pfVar8[1] = fVar1;
+    uVar6 = uVar6 + 1;
+    pfVar8[2] = (float)(dVar12 * dVar10 + (double)fVar2);
+    pfVar8[3] = (float)(dVar13 * dVar10 + (double)fVar3);
+    fVar2 = (float)((double)(float)dVar9 * dVar15);
+    pfVar8[1] = local_140 * fVar2 + fVar1;
+    pfVar8[2] = local_13c * fVar2 + pfVar8[2];
+    pfVar4 = pfVar8 + 3;
+    pfVar8 = pfVar8 + 3;
+    *pfVar8 = local_138 * fVar2 + *pfVar4;
+  } while (uVar6 < 0x10);
+  uVar6 = 0;
+  pvVar7 = local_130;
+  do {
+    uVar6 = uVar6 + 1;
+    CL_AddDebugLine(pvVar7,local_130 + ((uVar6 & 0xf) + (uVar6 & 0xf) * 2) * 4,param_4,param_5,
+                    param_6);
+    pvVar7 = pvVar7 + 0xc;
+  } while (uVar6 < 0x10);
+  __restfpr_26();
+  __restgprlr_26();
+  return;
 }
 
 
 // 824CB610  ?G_DebugArc@@YAXABTvec3_t@@MMMABTvec4_t@@HH@Z  (line unknown)
 
-void _G_DebugArc__YAXABTvec3_t__MMMABTvec4_t__HH_Z(void)
+void _G_DebugArc__YAXABTvec3_t__MMMABTvec4_t__HH_Z(undefined8 param_1,double param_2,double param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
+  float fVar1;
+  float fVar2;
+  float *pfVar3;
+  vec3_t *pvVar4;
+  vec4_t *in_r7;
+  int in_r8;
+  int in_r9;
+  float *pfVar5;
+  uint uVar7;
+  longlong lVar6;
+  double extraout_f1;
+  double dVar8;
+  double dVar9;
+  double _X;
+  double dVar10;
+  double dVar11;
+  double dVar12;
+  float fStack_134;
+  vec3_t local_130 [304];
+  
   __savegprlr_26();
+  pfVar3 = (float *)__savefpr_26();
+  dVar12 = (double)((float)(param_3 - param_2) * 0.06666667);
+  if (dVar12 < 0.0) {
+    param_2 = (double)(float)(param_2 - 360.0);
+    dVar12 = (double)((float)(param_3 - param_2) * 0.06666667);
+  }
+  uVar7 = 0;
+  pfVar5 = &fStack_134;
+  dVar10 = 0.01745329238474369;
+  dVar11 = extraout_f1;
+  do {
+    _X = (double)(float)((double)(float)((double)uVar7 * dVar12 + param_2) * dVar10);
+    dVar8 = sin(_X);
+    dVar9 = (double)(float)dVar8;
+    dVar8 = cos(_X);
+    fVar1 = *pfVar3;
+    uVar7 = uVar7 + 1;
+    fVar2 = pfVar3[2];
+    pfVar5[2] = (float)(dVar9 * dVar11 + (double)pfVar3[1]);
+    pfVar5[1] = (float)((double)(float)dVar8 * dVar11 + (double)fVar1);
+    pfVar5 = pfVar5 + 3;
+    *pfVar5 = fVar2;
+  } while (uVar7 < 0x10);
+  lVar6 = 0xf;
+  pvVar4 = local_130;
+  do {
+    CL_AddDebugLine(pvVar4,pvVar4 + 0xc,in_r7,in_r8,in_r9);
+    lVar6 = lVar6 + -1;
+    pvVar4 = pvVar4 + 0xc;
+  } while (lVar6 != 0);
+  __restfpr_26();
+  __restgprlr_26();
+  return;
 }
 
 
 // 824CB720  ?DrawBrushPoly@@YAXHPATvec3_t@@ABTvec4_t@@@Z  (line unknown)
+// global DAT_8384aa7c 8384aa7c HighGlobal int (4)
+// global DAT_8384aa80 8384aa80 HighGlobal int (4)
 
-void _DrawBrushPoly__YAXHPATvec3_t__ABTvec4_t___Z(void)
+void _DrawBrushPoly__YAXHPATvec3_t__ABTvec4_t___Z
+               (undefined8 param_1,longlong param_2,vec4_t *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  longlong lVar1;
+  longlong lVar2;
+  undefined4 local_50;
+  undefined4 local_4c;
+  undefined4 local_48;
+  undefined4 local_40;
+  undefined4 local_3c;
+  undefined4 local_38;
+  
+  lVar2 = __savegprlr_27();
+  _MatrixTransformVector43__YAXABTvec3_t__QBT1_AAT1__Z(param_2,0xffffffff8384aa84,&local_40);
+  lVar2 = lVar2 + -1;
+  lVar1 = param_2;
+  if (0 < lVar2) {
+    do {
+      _MatrixTransformVector43__YAXABTvec3_t__QBT1_AAT1__Z(lVar1 + 0xc,0xffffffff8384aa84,&local_50)
+      ;
+      CL_AddDebugLine((vec3_t *)&local_40,(vec3_t *)&local_50,param_3,DAT_8384aa7c,DAT_8384aa80);
+      lVar2 = lVar2 + -1;
+      local_40 = local_50;
+      local_3c = local_4c;
+      local_38 = local_48;
+      lVar1 = lVar1 + 0xc;
+    } while (lVar2 != 0);
+  }
+  _MatrixTransformVector43__YAXABTvec3_t__QBT1_AAT1__Z(param_2,0xffffffff8384aa84,&local_50);
+  CL_AddDebugLine((vec3_t *)&local_40,(vec3_t *)&local_50,param_3,DAT_8384aa7c,DAT_8384aa80);
+  __restgprlr_27();
+  return;
 }
 
 
 // 824CB7D8  ?G_DebugDrawBrush_r@@YAXPAUcLeafBrushNode_s@@ABTvec4_t@@@Z  (line unknown)
+// global DAT_83c62b44 83c62b44 HighGlobal uint (4)
 
-void _G_DebugDrawBrush_r__YAXPAUcLeafBrushNode_s__ABTvec4_t___Z(void)
+void _G_DebugDrawBrush_r__YAXPAUcLeafBrushNode_s__ABTvec4_t___Z
+               (undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  undefined8 in_r0;
+  int iVar1;
+  char cVar2;
+  ushort *puVar3;
+  int iVar4;
+  
+  iVar1 = __savegprlr_27();
+  while( true ) {
+    if ((iVar1 == 0) &&
+       (cVar2 = Assert_MyHandler(0xffffffff82068a90,0x146,0,0xffffffff82061038,0xffffffff8225c6da),
+       cVar2 == '\0')) {
+      trapWord(0x1f,in_r0,0x16);
+    }
+    if (0 < *(short *)(iVar1 + 2)) break;
+    iVar1 = iVar1 + 0x14;
+  }
+  iVar4 = 0;
+  if (0 < *(short *)(iVar1 + 2)) {
+    puVar3 = (ushort *)(*(int *)(iVar1 + 8) + -2);
+    do {
+      puVar3 = puVar3 + 1;
+      _CM_ShowSingleBrushCollision__YAXPBUcbrush_t__ABTvec4_t__P6AXHPATvec3_t__1_Z_Z
+                ((ulonglong)*puVar3 * 0x60 + (ulonglong)DAT_83c62b44,param_2,0xffffffff824cb720);
+      iVar4 = iVar4 + 1;
+    } while (iVar4 < *(short *)(iVar1 + 2));
+  }
+  __restgprlr_27();
+  return;
 }
 
 
 // 824CB8B0  ?G_DebugDrawBrushModel@@YAXPAUgentity_t@@ABTvec4_t@@HH@Z  (line unknown)
+// global DAT_8384aa7c unique:1000018c HighGlobal undefined4 (4)
+// global DAT_8384aa80 unique:10000190 HighGlobal undefined4 (4)
+// global DAT_8384aaa8 unique:00054600 HighGlobal undefined4 (4)
+// global DAT_8384aaac unique:00054600 HighGlobal undefined4 (4)
+// global DAT_8384aab0 unique:00054600 HighGlobal undefined4 (4)
+// global DAT_83c62b24 83c62b24 HighGlobal uint (4)
 
-void _G_DebugDrawBrushModel__YAXPAUgentity_t__ABTvec4_t__HH_Z(void)
+void _G_DebugDrawBrushModel__YAXPAUgentity_t__ABTvec4_t__HH_Z
+               (undefined8 param_1,undefined8 param_2,undefined4 param_3,undefined4 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_24();
+  short sVar1;
+  undefined8 in_r0;
+  int iVar2;
+  char cVar3;
+  
+  iVar2 = __savegprlr_24();
+  if (iVar2 == 0) {
+    cVar3 = Assert_MyHandler(0xffffffff82068a90,0x160,0,0xffffffff82068ab8,0xffffffff8225c6da);
+    if (cVar3 == '\0') {
+      trapWord(0x1f,in_r0,0x16);
+    }
+  }
+  sVar1 = *(short *)(iVar2 + 0xdc);
+  if (sVar1 != 0) {
+    DAT_8384aa7c = param_3;
+    DAT_8384aa80 = param_4;
+    _AnglesToAxis__YAXABTvec3_t__QAT1__Z(iVar2 + 0x140,0xffffffff8384aa84);
+    DAT_8384aaa8 = *(undefined4 *)(iVar2 + 0x134);
+    DAT_8384aaac = *(undefined4 *)(iVar2 + 0x138);
+    DAT_8384aab0 = *(undefined4 *)(iVar2 + 0x13c);
+    iVar2 = _CM_ClipHandleToModel__YAPAUcmodel_t__I_Z(sVar1);
+    if ((iVar2 == 0) &&
+       (cVar3 = Assert_MyHandler(0xffffffff82068a90,0x16e,0,0xffffffff82068ab0,0xffffffff8225c6da),
+       cVar3 == '\0')) {
+      trapWord(0x1f,in_r0,0x16);
+    }
+    _G_DebugDrawBrush_r__YAXPAUcLeafBrushNode_s__ABTvec4_t___Z
+              (((ulonglong)*(uint *)(iVar2 + 0x44) +
+                ((ulonglong)*(uint *)(iVar2 + 0x44) & 0x3fffffff) * 4 & 0x3fffffff) * 4 +
+               (ulonglong)DAT_83c62b24,param_2);
+  }
+  __restgprlr_24();
+  return;
 }
 
 

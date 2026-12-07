@@ -15,81 +15,316 @@ void _G_RunZBarrier__YAXPAUgentity_t___Z(int param_1)
 
 // 8249A328  ?ZBarrier_SetCollisionState@@YAXPAUgentity_t@@H_N@Z  (line unknown)
 
-void _ZBarrier_SetCollisionState__YAXPAUgentity_t__H_N_Z(void)
+void _ZBarrier_SetCollisionState__YAXPAUgentity_t__H_N_Z
+               (undefined8 param_1,ulonglong param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  undefined2 uVar1;
+  uint uVar2;
+  uint uVar3;
+  undefined4 *puVar5;
+  ulonglong uVar4;
+  int iVar6;
+  byte local_50 [16];
+  uint auStack_40 [16];
+  
+  puVar5 = (undefined4 *)__savegprlr_28();
+  uVar1 = **(undefined2 **)((int)&board_collision_tags + (int)((param_2 & 0xffffffff) << 2));
+  uVar4 = _Com_GetServerDObj__YAPAUDObj__H_Z(*puVar5);
+  if ((uVar4 & 0xffffffff) != 0) {
+    local_50[0] = 0xfe;
+    iVar6 = _DObjGetBoneIndex__YAHPBUDObj__IPAEH_Z(uVar4,uVar1,local_50,0xffffffffffffffff);
+    if (iVar6 != 0) {
+      _G_EntityStateGetPartBits__YAXPBUgentity_t__QAI_Z(puVar5,auStack_40);
+      uVar2 = 0x80000000 >> (local_50[0] & 0x1f);
+      if ((param_3 & 0xff) == 0) {
+        uVar3 = local_50[0] >> 3 & 0x1ffffffc;
+        *(uint *)((int)auStack_40 + uVar3) = uVar2 | *(uint *)((int)auStack_40 + uVar3);
+      }
+      else {
+        uVar3 = local_50[0] >> 3 & 0x1ffffffc;
+        *(uint *)((int)auStack_40 + uVar3) = *(uint *)((int)auStack_40 + uVar3) & ~uVar2;
+      }
+      _DObjSetHidePartBits__YAXPAUDObj__QBI_Z(uVar4,auStack_40);
+      _G_EntityStateSetPartBits__YAXPAUgentity_t__QBI_Z(puVar5,auStack_40);
+    }
+  }
+  __restgprlr_28();
+  return;
 }
 
 
 // 8249A3F8  ?ZBarrier_SetPieceState@@YAXPAUgentity_t@@HHM@Z  (line unknown)
+// global DAT_839f3c98 839f3c98 HighGlobal undefined4 (4)
 
-void _ZBarrier_SetPieceState__YAXPAUgentity_t__HHM_Z(void)
+void _ZBarrier_SetPieceState__YAXPAUgentity_t__HHM_Z
+               (undefined8 param_1,ulonglong param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_25();
+  byte bVar1;
+  int iVar2;
+  undefined8 in_r0;
+  int iVar3;
+  char cVar4;
+  undefined8 uVar5;
+  int iVar6;
+  double extraout_f1;
+  double dVar7;
+  double dVar8;
+  
+  iVar3 = __savegprlr_25();
+  dVar7 = extraout_f1;
+  if (*(short *)(iVar3 + 0xd8) != 0x14) {
+    cVar4 = Assert_MyHandler(0xffffffff8205eab8,0x12,0,0xffffffff8205ea98,0xffffffff8225c6da);
+    if (cVar4 == '\0') {
+      trapWord(0x1f,in_r0,0x16);
+    }
+  }
+  dVar8 = 0.10000000149011612;
+  if (((dVar7 < 0.10000000149011612) || (2.0 < dVar7)) &&
+     (cVar4 = Assert_MyHandler(0xffffffff8205eab8,0x13,0,0xffffffff8205ea74,0xffffffff8225c6da),
+     cVar4 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  iVar6 = (int)param_2;
+  iVar2 = (&DAT_839fd0f0)[*(int *)(iVar3 + 0x54)];
+  if (((iVar6 < 0) || (*(int *)(*(int *)(iVar2 + 4) + 0x34) <= iVar6)) &&
+     (cVar4 = Assert_MyHandler(0xffffffff8205eab8,0x17,0,0xffffffff8205ea20,0xffffffff8225c6da),
+     cVar4 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  iVar6 = iVar6 * 8 + iVar3;
+  *(char *)(iVar6 + 0x22c) = (char)param_3;
+  dVar7 = floor((double)((float)(dVar7 - dVar8) * 0.5263158 * 255.0 + 0.5));
+  *(char *)(iVar6 + 0x22d) = (char)(int)dVar7;
+  *(undefined4 *)((int)((param_2 + 0x46 & 0xffffffff) << 3) + iVar3) = DAT_839f3c98;
+  if (4 < (param_3 & 0xffffffff)) goto LAB_8249a690;
+  if ((int)param_3 == 0) {
+LAB_8249a5dc:
+    iVar2 = (int)((param_2 + 0x2c & 0xffffffff) << 1);
+    uVar5 = 1;
+    bVar1 = *(byte *)(iVar2 + iVar3);
+    *(undefined1 *)((int)((param_2 & 0xffffffff) << 1) + iVar3 + 0x59) = 0xff;
+    *(byte *)(iVar2 + iVar3) = bVar1 | 4;
+  }
+  else {
+    if (param_3 == 1) {
+      iVar2 = (int)((param_2 + 0x2c & 0xffffffff) << 1);
+      *(undefined1 *)(iVar6 + 0x22e) = 2;
+      bVar1 = *(byte *)(iVar2 + iVar3);
+      *(undefined1 *)((int)((param_2 & 0xffffffff) << 1) + iVar3 + 0x59) = 0;
+      *(byte *)(iVar2 + iVar3) = bVar1 & 0xfb;
+    }
+    else {
+      if (param_3 != 2) {
+        if (param_3 == 3) {
+          *(undefined1 *)(iVar6 + 0x22e) = 0;
+          iVar6 = (int)((param_2 + 0x2c & 0x7fffffff) << 1);
+          bVar1 = *(byte *)(iVar6 + iVar3);
+          *(byte *)(iVar6 + iVar3) = bVar1 | 4;
+          *(undefined1 *)((int)((param_2 & 0xffffffff) << 1) + iVar3 + 0x59) = 0;
+          if (*(int *)(*(int *)(iVar2 + 4) + 0x38) != 0) {
+            *(byte *)(iVar6 + iVar3) = bVar1 & 0xf7 | 4;
+            __restgprlr_25();
+            return;
+          }
+          goto LAB_8249a690;
+        }
+        goto LAB_8249a5dc;
+      }
+      *(undefined1 *)((int)((param_2 & 0xffffffff) << 1) + iVar3 + 0x59) = 0xff;
+      iVar6 = (int)((param_2 + 0x2c & 0x7fffffff) << 1);
+      bVar1 = *(byte *)(iVar6 + iVar3);
+      *(byte *)(iVar6 + iVar3) = bVar1 & 0xfb;
+      if (*(int *)(*(int *)(iVar2 + 4) + 0x38) != 0) {
+        *(byte *)(iVar6 + iVar3) = bVar1 & 0xfb | 8;
+      }
+    }
+    uVar5 = 0;
+  }
+  _ZBarrier_SetCollisionState__YAXPAUgentity_t__H_N_Z(iVar3,param_2,uVar5);
+LAB_8249a690:
+  __restgprlr_25();
+  return;
 }
 
 
 // 8249A6A0  ?ZBarrier_Think@@YAXPAUgentity_t@@@Z  (line unknown)
+// global DAT_839f3c98 839f3c98 HighGlobal int (4)
 
 void _ZBarrier_Think__YAXPAUgentity_t___Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  int iVar1;
+  int iVar2;
+  int iVar4;
+  undefined8 uVar3;
+  int iVar5;
+  undefined8 uVar6;
+  longlong lVar7;
+  int iVar8;
+  char *pcVar9;
+  int *piVar10;
+  double dVar11;
+  double dVar12;
+  double dVar13;
+  double dVar14;
+  double dVar15;
+  double dVar16;
+  double dVar17;
+  double dVar18;
+  double dVar19;
+  char cStack_91;
+  
   __savegprlr_24();
+  iVar4 = __savefpr_25();
+  PIXBeginNamedEvent_Copy_NoVarArgs(0xffffffffffffffff,0xffffffff8205eae0);
+  _PROFC_BeginEntry__YAXXZ();
+  lVar7 = 0;
+  iVar1 = *(int *)((&DAT_839fd0f0)[*(int *)(iVar4 + 0x54)] + 4);
+  if (0 < *(int *)(iVar1 + 0x34)) {
+    dVar13 = 255.0;
+    dVar14 = 0.0;
+    iVar8 = 0x20;
+    dVar18 = 1.0;
+    pcVar9 = (char *)(iVar4 + 0x59);
+    dVar15 = 0.10000000149011612;
+    piVar10 = (int *)(iVar4 + 0x230);
+    dVar16 = 1.899999976158142;
+    dVar17 = 0.003921568859368563;
+    do {
+      if ((*(char *)(piVar10 + -1) == '\x01') || (*(char *)(piVar10 + -1) == '\x03')) {
+        iVar2 = *piVar10;
+        dVar19 = (double)(float)((double)(float)((double)*(byte *)((int)piVar10 + -3) * dVar17) *
+                                 dVar16 + dVar15);
+        uVar3 = _XAnimGetAnims__YAPAUXAnim_s__PBUXAnimTree_s___Z
+                          (*(undefined4 *)((&DAT_839fd0f0)[*(int *)(iVar4 + 0x54)] + iVar8));
+        uVar6 = 1;
+        if ((pcVar9[-1] & 4U) != 0) {
+          uVar6 = 2;
+        }
+        iVar5 = _XAnimGetLengthMsec__YAHPBUXAnim_s__I_Z(uVar3,uVar6);
+        dVar11 = (double)(float)((double)(longlong)(DAT_839f3c98 - iVar2) /
+                                (double)(longlong)(int)((double)(longlong)iVar5 * dVar19));
+        dVar19 = dVar18;
+        if ((float)(dVar11 - dVar18) < 0.0) {
+          dVar19 = dVar11;
+        }
+        dVar12 = dVar14;
+        if (-dVar11 < 0.0) {
+          dVar12 = dVar19;
+        }
+        cStack_91 = (char)(longlong)(dVar12 * dVar13);
+        *pcVar9 = cStack_91;
+        if (cStack_91 == -1) {
+          _ZBarrier_SetPieceState__YAXPAUgentity_t__HHM_Z
+                    (dVar18,iVar4,lVar7,*(undefined1 *)((int)piVar10 + -2));
+        }
+      }
+      lVar7 = lVar7 + 1;
+      iVar8 = iVar8 + 4;
+      pcVar9 = pcVar9 + 2;
+      piVar10 = piVar10 + 2;
+    } while ((int)lVar7 < *(int *)(iVar1 + 0x34));
+  }
+  *(int *)(iVar4 + 0x1a4) = DAT_839f3c98 + 0x32;
+  _PROFC_EndEntry__YAXXZ();
+  PIXEndNamedEvent();
+  __restfpr_25();
+  __restgprlr_24();
+  return;
 }
 
 
-// 8249A880  G_ZBarrier_FinishSpawningAll  (line unknown)
+// 8249A880  ?G_ZBarrier_FinishSpawningAll@@YAXXZ  (line unknown)
+// global DAT_839f350c 839f350c HighGlobal int (4)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* void __cdecl G_ZBarrier_FinishSpawningAll(void) */
-
-void G_ZBarrier_FinishSpawningAll(void)
+void _G_ZBarrier_FinishSpawningAll__YAXXZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  byte bVar1;
+  undefined8 in_r0;
+  longlong lVar2;
+  int iVar3;
+  char cVar5;
+  byte *pbVar4;
+  int iVar6;
+  short *psVar7;
+  undefined8 uVar8;
+  
   __savegprlr_23();
+  iVar6 = 0;
+  if (0 < DAT_839f350c) {
+    psVar7 = &DAT_8387c198;
+    uVar8 = 0x3ff0000000000000;
+    do {
+      if ((*(char *)((int)psVar7 + 0x23) != '\0') && (*psVar7 == 0x14)) {
+        lVar2 = _SL_ConvertToString__YAPBDI_Z(psVar7[0x4f]);
+        _I_strlwr__YAPADPAD_Z();
+        iVar3 = _I_strncmp__YAHPBD0H_Z(lVar2,0xffffffff82023a44,9);
+        if ((iVar3 != 0) &&
+           (cVar5 = Assert_MyHandler(0xffffffff8205eab8,0x94,0,0xffffffff8205eaf0,0xffffffff8225c6da
+                                    ), cVar5 == '\0')) {
+          trapWord(0x1f,in_r0,0x16);
+        }
+        pbVar4 = (byte *)Hunk_FindDataForFile(3,lVar2 + 9);
+        if ((pbVar4 == (byte *)0x0) &&
+           (cVar5 = Assert_MyHandler(0xffffffff8205eab8,0x98,0,0xffffffff82023a70,0xffffffff8225c6da
+                                    ), cVar5 == '\0')) {
+          trapWord(0x1f,in_r0,0x16);
+        }
+        bVar1 = *pbVar4;
+        lVar2 = 0;
+        *(uint *)(psVar7 + -0x42) = (uint)bVar1;
+        if (0 < *(int *)(*(int *)((&DAT_839fd0f0)[bVar1] + 4) + 0x34)) {
+          do {
+            _ZBarrier_SetPieceState__YAXPAUgentity_t__HHM_Z(uVar8,psVar7 + -0x6c,lVar2,0);
+            lVar2 = lVar2 + 1;
+          } while ((int)lVar2 <
+                   *(int *)(*(int *)((&DAT_839fd0f0)[*(int *)(psVar7 + -0x42)] + 4) + 0x34));
+        }
+      }
+      iVar6 = iVar6 + 1;
+      psVar7 = psVar7 + 0x18e;
+    } while (iVar6 < DAT_839f350c);
+  }
+  __restgprlr_23();
+  return;
 }
 
 
-// 8249AA18  SP_ZBarrier  (line unknown)
+// 8249AA18  ?SP_ZBarrier@@YAHPAUgentity_t@@PAUSpawnVar@@@Z  (line unknown)
 // global DAT_839f3c98 839f3c98 HighGlobal int (4)
 
-/* int __cdecl SP_ZBarrier(struct gentity_t *,struct SpawnVar *) */
-
-int SP_ZBarrier(gentity_t *param_1,SpawnVar *param_2)
+undefined8 _SP_ZBarrier__YAHPAUgentity_t__PAUSpawnVar___Z(int param_1)
 
 {
   int iVar1;
   undefined8 in_r0;
-  longlong lVar2;
-  char cVar3;
+  char cVar2;
+  int iVar3;
   short sVar4;
   
   iVar1 = DAT_839f3c98;
-  lVar2 = (longlong)(int)param_1;
-  sVar4 = (short)(*(int *)(param_1 + 0x304) + 1);
-  param_1[0x172] = (gentity_t)0x20;
+  iVar3 = *(int *)(param_1 + 0x304) + 1;
+  sVar4 = (short)iVar3;
+  *(undefined1 *)(param_1 + 0x172) = 0x20;
   *(uint *)(param_1 + 0x188) = *(uint *)(param_1 + 0x188) | 0x1000;
   *(undefined2 *)(param_1 + 0xd8) = 0x14;
   *(int *)(param_1 + 0x1a4) = iVar1 + 0x32;
   *(short *)(param_1 + 0x78) = sVar4;
-  if ((int)sVar4 != *(int *)(param_1 + 0x304) + 1) {
-    cVar3 = Assert_MyHandler(0xffffffff8205e9f0,0x141,0,0xffffffff820071b4,0xffffffff8225c6da);
-    if (cVar3 == '\0') {
+  if (sVar4 != iVar3) {
+    cVar2 = Assert_MyHandler(0xffffffff8205e9f0,0x141,0,0xffffffff820071b4,0xffffffff8225c6da);
+    if (cVar2 == '\0') {
       trapWord(0x1f,in_r0,0x16);
     }
   }
-  _G_SetOrigin__YAXPAUgentity_t__ABTvec3_t___Z(lVar2,lVar2 + 0x134);
-  _G_SetAngle__YAXPAUgentity_t__ABTvec3_t___Z(lVar2,lVar2 + 0x140);
-  _G_DObjUpdate__YAXPAUgentity_t___Z(lVar2);
-  _SV_LinkEntity__YAXPAUgentity_t___Z(lVar2);
+  _G_SetOrigin__YAXPAUgentity_t__ABTvec3_t___Z(param_1,param_1 + 0x134);
+  _G_SetAngle__YAXPAUgentity_t__ABTvec3_t___Z(param_1,param_1 + 0x140);
+  _G_DObjUpdate__YAXPAUgentity_t___Z(param_1);
+  _SV_LinkEntity__YAXPAUgentity_t___Z(param_1);
   _SL_AddRefToString__YAXI_Z(*(undefined2 *)(param_1 + 0x176));
-  XMemSet(lVar2 + 0x22c,0,0x30);
+  XMemSet(param_1 + 0x22c,0,0x30);
   return 1;
 }
 

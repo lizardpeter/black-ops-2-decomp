@@ -3,34 +3,111 @@
 // 82454620  ?dwTwitchIsRegistered@@YAPAUTaskRecord@@W4ControllerIndex_t@@QAUdwTwitchIsRegisteredTask@@@Z  (line unknown)
 
 void _dwTwitchIsRegistered__YAPAUTaskRecord__W4ControllerIndex_t__QAUdwTwitchIsRegisteredTask___Z
-               (void)
+               (undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined4 uVar1;
+  undefined8 in_r0;
+  undefined8 uVar2;
+  char cVar6;
+  ulonglong uVar3;
+  undefined8 uVar4;
+  undefined4 *puVar5;
+  undefined1 auStack_30 [48];
+  
+  uVar2 = __savegprlr_29();
+  if (((param_2 & 0xffffffff) == 0) &&
+     (cVar6 = Assert_MyHandler(0xffffffff8204fbb8,0x12,0,0xffffffff8204fbd8,0xffffffff8225c6da),
+     cVar6 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  uVar3 = _dwGetTwitchService__YAPAVbdTwitch__W4ControllerIndex_t___Z(uVar2);
+  uVar4 = 0;
+  if (((uVar3 & 0xffffffff) != 0) && ((param_2 & 0xffffffff) != 0)) {
+    puVar5 = (undefined4 *)
+             _isLinked_bdTwitch__QAA_AV__bdReference_VbdRemoteTask____PAVbdBoolResult___Z
+                       (auStack_30,uVar3,param_2);
+    uVar1 = *puVar5;
+    __1__bdReference_VbdRemoteTask____QAA_XZ(auStack_30);
+    uVar4 = _TaskManager2_SetupRemoteTask__YAPAUTaskRecord__PBUTaskDefinition__W4ControllerIndex_t__PAVbdRemoteTask__PAX_Z
+                      (0xffffffff8204fb38,uVar2,uVar1,param_2);
+  }
+  __restgprlr_29(uVar4);
+  return;
 }
 
 
 // 824546D0  ?dwTwitchGetAccount@@YAPAUTaskRecord@@W4ControllerIndex_t@@QAUdwTwitchGetAccountTask@@@Z  (line unknown)
 
-void _dwTwitchGetAccount__YAPAUTaskRecord__W4ControllerIndex_t__QAUdwTwitchGetAccountTask___Z(void)
+void _dwTwitchGetAccount__YAPAUTaskRecord__W4ControllerIndex_t__QAUdwTwitchGetAccountTask___Z
+               (undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined4 uVar1;
+  undefined8 in_r0;
+  undefined8 uVar2;
+  char cVar6;
+  ulonglong uVar3;
+  undefined8 uVar4;
+  undefined4 *puVar5;
+  undefined1 auStack_30 [48];
+  
+  uVar2 = __savegprlr_29();
+  if (((param_2 & 0xffffffff) == 0) &&
+     (cVar6 = Assert_MyHandler(0xffffffff8204fbb8,0x21,0,0xffffffff8204fbd8,0xffffffff8225c6da),
+     cVar6 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  uVar3 = _dwGetTwitchService__YAPAVbdTwitch__W4ControllerIndex_t___Z(uVar2);
+  uVar4 = 0;
+  if (((uVar3 & 0xffffffff) != 0) && ((param_2 & 0xffffffff) != 0)) {
+    puVar5 = (undefined4 *)
+             _getUserInfo_bdTwitch__QAA_AV__bdReference_VbdRemoteTask____PAVbdTwitchUserInfo___Z
+                       (auStack_30,uVar3,*(undefined4 *)param_2);
+    uVar1 = *puVar5;
+    __1__bdReference_VbdRemoteTask____QAA_XZ(auStack_30);
+    uVar4 = _TaskManager2_SetupRemoteTask__YAPAUTaskRecord__PBUTaskDefinition__W4ControllerIndex_t__PAVbdRemoteTask__PAX_Z
+                      (0xffffffff8204fb58,uVar2,uVar1,param_2);
+  }
+  __restgprlr_29(uVar4);
+  return;
 }
 
 
-// 82454780  dwTwitchRegisterAccount  (line unknown)
+// 82454780  ?dwTwitchRegisterAccount@@YAPAUTaskRecord@@W4ControllerIndex_t@@QAUdwTwitchRegisterTask@@@Z  (line unknown)
 
-/* struct TaskRecord * __cdecl dwTwitchRegisterAccount(enum ControllerIndex_t,struct
-   dwTwitchRegisterTask * const) */
-
-TaskRecord * dwTwitchRegisterAccount(ControllerIndex_t param_1,dwTwitchRegisterTask *param_2)
+void _dwTwitchRegisterAccount__YAPAUTaskRecord__W4ControllerIndex_t__QAUdwTwitchRegisterTask___Z
+               (undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29(param_1,param_2);
+  undefined4 uVar1;
+  undefined8 in_r0;
+  undefined8 uVar2;
+  char cVar6;
+  ulonglong uVar3;
+  undefined8 uVar4;
+  undefined4 *puVar5;
+  undefined1 auStack_30 [48];
+  
+  uVar2 = __savegprlr_29();
+  if (((param_2 & 0xffffffff) == 0) &&
+     (cVar6 = Assert_MyHandler(0xffffffff8204fbb8,0x30,0,0xffffffff8204fbd8,0xffffffff8225c6da),
+     cVar6 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  uVar3 = _dwGetTwitchService__YAPAVbdTwitch__W4ControllerIndex_t___Z(uVar2);
+  uVar4 = 0;
+  if (((uVar3 & 0xffffffff) != 0) && ((param_2 & 0xffffffff) != 0)) {
+    puVar5 = (undefined4 *)
+             _linkAccount_bdTwitch__QAA_AV__bdReference_VbdRemoteTask____PBD_Z
+                       (auStack_30,uVar3,param_2 + 0x100);
+    uVar1 = *puVar5;
+    __1__bdReference_VbdRemoteTask____QAA_XZ(auStack_30);
+    uVar4 = _TaskManager2_SetupRemoteTask__YAPAUTaskRecord__PBUTaskDefinition__W4ControllerIndex_t__PAVbdRemoteTask__PAX_Z
+                      (0xffffffff8204fb78,uVar2,uVar1,param_2);
+  }
+  __restgprlr_29(uVar4);
+  return;
 }
 
 

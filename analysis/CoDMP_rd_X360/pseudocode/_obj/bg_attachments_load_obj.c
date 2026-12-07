@@ -310,38 +310,36 @@ undefined4 _BG_LoadDefaultWeaponAttachment__YAPAUWeaponAttachment__XZ(void)
 }
 
 
-// 82351260  BG_AttachmentUpdateField  (line unknown)
+// 82351260  ?BG_AttachmentUpdateField@@YA_NPBD0@Z  (line unknown)
 
-/* bool __cdecl BG_AttachmentUpdateField(char const *,char const *) */
-
-bool BG_AttachmentUpdateField(char *param_1,char *param_2)
+undefined8 _BG_AttachmentUpdateField__YA_NPBD0_Z(undefined4 param_1,undefined4 param_2)
 
 {
-  int iVar1;
-  bool bVar2;
-  char *pcStack00000014;
-  char *pcStack0000001c;
+  int iVar2;
+  undefined8 uVar1;
+  undefined4 uStack00000014;
+  undefined4 uStack0000001c;
   
-  pcStack00000014 = param_1;
-  pcStack0000001c = param_2;
-  iVar1 = _DB_FindXAssetHeader__YA_ATXAssetHeader__W4XAssetType__PBD_NH_Z
+  uStack00000014 = param_1;
+  uStack0000001c = param_2;
+  iVar2 = _DB_FindXAssetHeader__YA_ATXAssetHeader__W4XAssetType__PBD_NH_Z
                     (0x1e,param_1,0,0xffffffffffffffff);
-  if (iVar1 == 0) {
-    bVar2 = false;
+  if (iVar2 == 0) {
+    uVar1 = 0;
   }
   else {
-    iVar1 = _ParseConfigStringToStruct__YAHPAEPBUcspField_t__HPBDHP6AH02HH_ZP6AX02_Z_Z
-                      (iVar1,0xffffffff834a7428,0x4c,pcStack0000001c,0x19,0xffffffff82350d58,
+    iVar2 = _ParseConfigStringToStruct__YAHPAEPBUcspField_t__HPBDHP6AH02HH_ZP6AX02_Z_Z
+                      (iVar2,0xffffffff834a7428,0x4c,uStack0000001c,0x19,0xffffffff82350d58,
                        0xffffffff82350d28);
-    if (iVar1 == 0) {
-      bVar2 = false;
+    if (iVar2 == 0) {
+      uVar1 = 0;
     }
     else {
       _CG_WeaponMyChanges__YAXXZ();
-      bVar2 = true;
+      uVar1 = 1;
     }
   }
-  return bVar2;
+  return uVar1;
 }
 
 

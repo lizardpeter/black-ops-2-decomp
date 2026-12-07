@@ -58,6 +58,54 @@ LAB_82c2f11c:
 ; 82C2F140  ?deserialize@bdTeamInfo@@UAA_NV?$bdReference@VbdByteBuffer@@@@@Z  (line unknown)
   82C2F140  7D8802A6             mfspr r12,LR
   82C2F144  480D18F9             bl 0x82d00a3c
+  82C2F148  3BE1FF90             subi r31,r1,0x70
+  82C2F14C  9421FF90             stwu r1,-0x70(r1)
+  82C2F150  7C7E1B78             or r30,r3,r3
+  82C2F154  909F008C             stw r4,0x8c(r31)
+  82C2F158  7C9D2378             or r29,r4,r4
+  82C2F15C  38830008             addi r4,r3,0x8
+  82C2F160  807D0000             lwz r3,0x0(r29)
+  82C2F164  4BFE312D             bl 0x82c12290
+  82C2F168  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  82C2F16C  41820020             beq 0x82c2f18c
+  82C2F170  38A00040             li r5,0x40
+  82C2F174  807D0000             lwz r3,0x0(r29)
+  82C2F178  389E0018             addi r4,r30,0x18
+  82C2F17C  4BFE272D             bl 0x82c118a8
+  82C2F180  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  82C2F184  39600001             li r11,0x1
+  82C2F188  40820008             bne 0x82c2f190
+LAB_82c2f18c:
+  82C2F18C  39600000             li r11,0x0
+LAB_82c2f190:
+  82C2F190  556B063F             rlwinm. r11,r11,0x0,0x18,0x1f
+  82C2F194  4182001C             beq 0x82c2f1b0
+  82C2F198  389E0010             addi r4,r30,0x10
+  82C2F19C  807D0000             lwz r3,0x0(r29)
+  82C2F1A0  4BFE30F1             bl 0x82c12290
+  82C2F1A4  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  82C2F1A8  39600001             li r11,0x1
+  82C2F1AC  40820008             bne 0x82c2f1b4
+LAB_82c2f1b0:
+  82C2F1B0  39600000             li r11,0x0
+LAB_82c2f1b4:
+  82C2F1B4  556B063F             rlwinm. r11,r11,0x0,0x18,0x1f
+  82C2F1B8  4182001C             beq 0x82c2f1d4
+  82C2F1BC  389E0058             addi r4,r30,0x58
+  82C2F1C0  807D0000             lwz r3,0x0(r29)
+  82C2F1C4  4BFE34D5             bl 0x82c12698
+  82C2F1C8  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  82C2F1CC  39600001             li r11,0x1
+  82C2F1D0  40820008             bne 0x82c2f1d8
+LAB_82c2f1d4:
+  82C2F1D4  39600000             li r11,0x0
+LAB_82c2f1d8:
+  82C2F1D8  557E063E             rlwinm r30,r11,0x0,0x18,0x1f
+  82C2F1DC  7FA3EB78             or r3,r29,r29
+  82C2F1E0  4B827469             bl 0x82456648
+  82C2F1E4  7FC3F378             or r3,r30,r30
+  82C2F1E8  383F0070             addi r1,r31,0x70
+  82C2F1EC  480D18A0             b 0x82d00a8c
 
 ; 82C2F1F0  __unwind$71426  (line unknown)
   82C2F1F0  3BECFF90             subi r31,r12,0x70

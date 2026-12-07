@@ -11,11 +11,9 @@ void __0bdTitleUtilities__QAA_QAVbdRemoteTaskManager___Z(undefined4 *param_1,und
 }
 
 
-// 82C22E88  ~bdTitleUtilities  (line unknown)
+// 82C22E88  ??1bdTitleUtilities@@QAA@XZ  (line unknown)
 
-/* public: __cdecl bdTitleUtilities::~bdTitleUtilities(void) */
-
-void __thiscall bdTitleUtilities::~bdTitleUtilities(bdTitleUtilities *this)
+void __1bdTitleUtilities__QAA_XZ(void)
 
 {
   return;
@@ -34,11 +32,51 @@ void _setEventLog_bdTitleUtilities__QAAXPAVbdEventLog___Z(int param_1,undefined4
 
 // 82C22EA0  ?getServerTime@bdTitleUtilities@@QAA?AV?$bdReference@VbdRemoteTask@@@@PAVbdTimeStamp@@@Z  (line unknown)
 
-void _getServerTime_bdTitleUtilities__QAA_AV__bdReference_VbdRemoteTask____PAVbdTimeStamp___Z(void)
+void _getServerTime_bdTitleUtilities__QAA_AV__bdReference_VbdRemoteTask____PAVbdTimeStamp___Z
+               (undefined8 param_1,undefined4 *param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  bool bVar1;
+  uint uVar2;
+  undefined4 *puVar4;
+  ulonglong uVar3;
+  int iVar5;
+  uint *puVar6;
+  char in_RESERVE;
+  byte bVar7;
+  undefined1 local_40 [64];
+  
+  puVar4 = (undefined4 *)__savegprlr_27();
+  *puVar4 = 0;
+  uVar3 = _allocate_bdMemory__SAPAXI_Z(0x2c);
+  bVar1 = (uVar3 & 0xffffffff) == 0;
+  bVar7 = bVar1 << 1;
+  if (bVar1) {
+    uVar3 = 0;
+  }
+  else {
+    uVar3 = __0bdTaskByteBuffer__QAA_I_N_Z(uVar3,0x40,1);
+  }
+  if ((uVar3 & 0xffffffff) != 0) {
+    do {
+      puVar6 = (uint *)(uVar3 + 4);
+      if (in_RESERVE != '\0') {
+        uVar2 = storeWordConditionalIndexed((ulonglong)*puVar6 + 1,0,uVar3 + 4);
+        *puVar6 = uVar2;
+        bVar7 = 2;
+      }
+    } while (!(bool)(bVar7 >> 1 & 1));
+  }
+  _initTaskBuffer_bdRemoteTaskManager__SAXAAV__bdReference_VbdTaskByteBuffer____EE_Z(local_40,0xc,6)
+  ;
+  iVar5 = _startTask_bdRemoteTaskManager__QAA_AW4bdLobbyErrorCode__AAV__bdReference_VbdRemoteTask____AAV__bdReference_VbdTaskByteBuffer_____Z
+                    (*param_2,puVar4,local_40);
+  if (iVar5 == 0) {
+    _setTaskResult_bdRemoteTask__QAAXPAVbdTaskResult__I_Z(*puVar4,param_3,1);
+  }
+  __1__bdReference_VbdTaskByteBuffer____QAA_XZ(local_40);
+  __restgprlr_27(puVar4);
+  return;
 }
 
 
@@ -81,18 +119,76 @@ void __unwind_73196(void)
 }
 
 
-// 82C23010  getUserNames  (line unknown)
+// 82C23010  ?getUserNames@bdTitleUtilities@@QAA?AV?$bdReference@VbdRemoteTask@@@@QA_KIQAVbdUserInfo@@@Z  (line unknown)
 
-/* public: class bdReference<class bdRemoteTask> __cdecl bdTitleUtilities::getUserNames(unsigned
-   __int64 * const,unsigned int,class bdUserInfo * const) */
-
-void __thiscall
-bdTitleUtilities::getUserNames
-          (bdTitleUtilities *this,__uint64 *param_1,uint param_2,bdUserInfo *param_3)
+void _getUserNames_bdTitleUtilities__QAA_AV__bdReference_VbdRemoteTask____QA_KIQAVbdUserInfo___Z
+               (undefined8 param_1,undefined4 *param_2,longlong param_3,ulonglong param_4,
+               undefined8 param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_24(this,param_1,param_2,param_3);
+  bool bVar1;
+  uint uVar2;
+  ulonglong uVar3;
+  undefined4 *puVar5;
+  ulonglong uVar4;
+  char cVar7;
+  int iVar6;
+  uint *puVar8;
+  ulonglong uVar9;
+  char in_RESERVE;
+  byte bVar10;
+  undefined1 local_60 [96];
+  
+  puVar5 = (undefined4 *)__savegprlr_24();
+  uVar4 = _allocate_bdMemory__SAPAXI_Z(0x2c);
+  bVar1 = (uVar4 & 0xffffffff) == 0;
+  bVar10 = bVar1 << 1;
+  if (bVar1) {
+    uVar4 = 0;
+  }
+  else {
+    uVar4 = __0bdTaskByteBuffer__QAA_I_N_Z(uVar4,param_4 * 9 + 0x40,1);
+  }
+  if ((uVar4 & 0xffffffff) != 0) {
+    do {
+      puVar8 = (uint *)(uVar4 + 4);
+      if (in_RESERVE != '\0') {
+        uVar2 = storeWordConditionalIndexed((ulonglong)*puVar8 + 1,0,uVar4 + 4);
+        *puVar8 = uVar2;
+        bVar10 = 2;
+      }
+    } while (!(bool)(bVar10 >> 1 & 1));
+  }
+  *puVar5 = 0;
+  _initTaskBuffer_bdRemoteTaskManager__SAXAAV__bdReference_VbdTaskByteBuffer____EE_Z(local_60,0xc,9)
+  ;
+  bVar1 = true;
+  uVar9 = param_4;
+  uVar3 = param_4 & 0xffffffff;
+  do {
+    if (uVar3 == 0) {
+      if ((bVar1) &&
+         (iVar6 = _startTask_bdRemoteTaskManager__QAA_AW4bdLobbyErrorCode__AAV__bdReference_VbdRemoteTask____AAV__bdReference_VbdTaskByteBuffer_____Z
+                            (*param_2,puVar5,local_60), iVar6 == 0)) {
+        _setTaskResult_bdRemoteTask__QAAXPAVbdTaskResult__I_Z(*puVar5,param_5,param_4);
+      }
+      __1__bdReference_VbdTaskByteBuffer____QAA_XZ(local_60);
+      __restgprlr_24(puVar5);
+      return;
+    }
+    if (bVar1) {
+      cVar7 = _writeUInt64_bdByteBuffer__QAA_N_K_Z((int)uVar4,*(undefined8 *)param_3);
+      bVar1 = true;
+      if (cVar7 == '\0') goto LAB_82c230e8;
+    }
+    else {
+LAB_82c230e8:
+      bVar1 = false;
+    }
+    uVar9 = uVar9 - 1;
+    param_3 = param_3 + 8;
+    uVar3 = uVar9;
+  } while( true );
 }
 
 

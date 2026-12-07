@@ -11665,6 +11665,47 @@ LAB_827b9e64:
 ; 827BA088  ?League_FetchLbData_f@@YAXXZ  (line unknown)
   827BA088  7D8802A6             mfspr r12,LR
   827BA08C  4896794D             bl 0x831219d8
+  827BA090  9421FF30             stwu r1,-0xd0(r1)
+  827BA094  39600000             li r11,0x0
+  827BA098  F9610050             std r11,0x50(r1)
+  827BA09C  39400000             li r10,0x0
+  827BA0A0  91410058             stw r10,0x58(r1)
+  827BA0A4  4BBC59ED             bl 0x8237fa90
+  827BA0A8  2F030004             cmpwi cr6,r3,0x4
+  827BA0AC  409A0014             bne cr6,0x827ba0c0
+  827BA0B0  38600003             li r3,0x3
+  827BA0B4  4BBC5A6D             bl 0x8237fb20
+  827BA0B8  481E2661             bl 0x8299c718
+  827BA0BC  F8610050             std r3,0x50(r1)
+LAB_827ba0c0:
+  827BA0C0  4BBC59D1             bl 0x8237fa90
+  827BA0C4  2F030004             cmpwi cr6,r3,0x4
+  827BA0C8  40990014             ble cr6,0x827ba0dc
+  827BA0CC  38600004             li r3,0x4
+  827BA0D0  4BBC5A51             bl 0x8237fb20
+  827BA0D4  489679AD             bl 0x83121a80
+  827BA0D8  90610058             stw r3,0x58(r1)
+LAB_827ba0dc:
+  827BA0DC  38600001             li r3,0x1
+  827BA0E0  4BBC5A41             bl 0x8237fb20
+  827BA0E4  481E2635             bl 0x8299c718
+  827BA0E8  F8610060             std r3,0x60(r1)
+  827BA0EC  38600002             li r3,0x2
+  827BA0F0  4BBC5A31             bl 0x8237fb20
+  827BA0F4  4896798D             bl 0x83121a80
+  827BA0F8  9061005C             stw r3,0x5c(r1)
+  827BA0FC  83E10058             lwz r31,0x58(r1)
+  827BA100  83C1005C             lwz r30,0x5c(r1)
+  827BA104  EBA10060             ld r29,0x60(r1)
+  827BA108  EB810050             ld r28,0x50(r1)
+  827BA10C  4BCFDBBD             bl 0x824b7cc8
+  827BA110  7F84E378             or r4,r28,r28
+  827BA114  7FA5EB78             or r5,r29,r29
+  827BA118  7FC6F378             or r6,r30,r30
+  827BA11C  7FE7FB78             or r7,r31,r31
+  827BA120  4BFFDEA9             bl 0x827b7fc8
+  827BA124  382100D0             addi r1,r1,0xd0
+  827BA128  48967900             b 0x83121a28
 
 ; 827BA130  ?League_Status_f@@YAXXZ  (line unknown)
   827BA130  7D8802A6             mfspr r12,LR

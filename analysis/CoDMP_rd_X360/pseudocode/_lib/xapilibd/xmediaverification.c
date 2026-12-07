@@ -35,17 +35,42 @@ ulonglong XSecurityCreateProcess(ulonglong param_1)
 
 // 83058EF8  XSecurityVerify  (line unknown)
 
-void XSecurityVerify(void)
+void XSecurityVerify(undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined8 uVar1;
+  HMODULE hModule;
+  ulonglong uVar2;
+  FARPROC pFVar3;
+  int iVar4;
+  
+  uVar1 = __savegprlr_29();
+  if (((int)uVar1 < 1) && ((int)uVar1 != -1)) {
+    uVar1 = 0x100;
+  }
+  hModule = GetModuleHandleA("xam.xex");
+  if (hModule == (HMODULE)0x0) {
+    uVar2 = GetLastError();
+  }
+  else {
+    pFVar3 = GetProcAddress(hModule,(LPCSTR)0x9bd);
+    if (pFVar3 == (FARPROC)0x0) {
+      uVar2 = GetLastError();
+      uVar2 = -(ulonglong)(uVar2 != 0x7f) & uVar2;
+    }
+    else {
+      iVar4 = (*pFVar3)(uVar1,param_2,param_3);
+      uVar2 = (ulonglong)iVar4;
+    }
+  }
+  __restgprlr_29(uVar2);
+  return;
 }
 
 
 // 83058F88  XSecurityGetFailureInfo  (line unknown)
 
-ulonglong XSecurityGetFailureInfo(ulonglong param_1)
+ulonglong XSecurityGetFailureInfo(void *param_1)
 
 {
   HMODULE hModule;
@@ -62,9 +87,9 @@ ulonglong XSecurityGetFailureInfo(ulonglong param_1)
     if (pFVar2 == (FARPROC)0x0) {
       uVar1 = GetLastError();
       if ((uVar1 & 0xffffffff) == 0x7f) {
-        if ((param_1 & 0xffffffff) != 0) {
-                    /* WARNING: Subroutine does not return */
-          memset((void *)param_1,0,0x18);
+        if (param_1 != (void *)0x0) {
+          memset(param_1,0,0x18);
+          *(undefined4 *)((int)param_1 + 0x14) = 1;
         }
         uVar1 = 0;
       }

@@ -4236,13 +4236,98 @@ void _CG_OffsetVehicleView__YAXW4LocalClientNum_t__W4CameraMode___Z(int param_1,
 
 // 8236C8F0  ?ThirdPersonViewTrace@@YAMPAUcg_t@@ABTvec3_t@@1HAAT2@_N3@Z  (line unknown)
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Restarted to delay deadcode elimination for space: stack */
 
-void _ThirdPersonViewTrace__YAMPAUcg_t__ABTvec3_t__1HAAT2__N3_Z(void)
+double _ThirdPersonViewTrace__YAMPAUcg_t__ABTvec3_t__1HAAT2__N3_Z
+                 (int param_1,undefined4 param_2,undefined4 *param_3,undefined4 param_4,
+                 undefined4 *param_5,char param_6,char param_7)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  double dVar1;
+  int iStack00000014;
+  undefined4 uStack0000001c;
+  undefined4 *puStack00000024;
+  undefined4 uStack0000002c;
+  undefined4 *puStack00000034;
+  char cStack0000003f;
+  char cStack00000047;
+  undefined4 local_c0;
+  undefined4 uStack_bc;
+  undefined4 uStack_b8;
+  undefined4 uStack_b4;
+  float local_b0;
+  char local_95;
+  undefined1 auStack_80 [8];
+  float afStack_78 [2];
+  undefined1 auStack_70 [40];
+  int local_48;
+  undefined1 auStack_40 [40];
+  float *local_18;
+  
+  local_c0 = 0;
+  uStack_bc = 0;
+  uStack_b8 = 0;
+  uStack_b4 = 0;
+  if (*(int *)(param_1 + 0x481f4) == 0x3ff) {
+    if ((*(uint *)(param_1 + 0x481a4) & 0x4000) == 0) {
+      local_48 = *(int *)(param_1 + 0x48248);
+    }
+    else {
+      local_48 = (int)*(short *)(param_1 + 0x4851c);
+    }
+  }
+  else {
+    local_48 = *(int *)(param_1 + 0x481f4);
+  }
+  iStack00000014 = param_1;
+  uStack0000001c = param_2;
+  puStack00000024 = param_3;
+  uStack0000002c = param_4;
+  puStack00000034 = param_5;
+  cStack0000003f = param_6;
+  cStack00000047 = param_7;
+  __0col_context_t__QAA_XZ(auStack_70);
+  _CG_TraceCapsule__YAXPAUtrace_t__ABTvec3_t__111HHAAUcol_context_t___Z
+            (&local_c0,uStack0000001c,0xffffffff82007f2c,0xffffffff82007f38,puStack00000024,local_48
+             ,uStack0000002c,auStack_70);
+  if ((cStack00000047 == '\0') && (local_95 != '\0')) {
+    _Vec3Sub__YAXABTvec3_t__0AAT1__Z(puStack00000024,uStack0000001c,auStack_40);
+    _Vec3NormalizeFast__YAXAATvec3_t___Z(auStack_40);
+    _Vec3Add__YAXABTvec3_t__0AAT1__Z(uStack0000001c,auStack_40,puStack00000034);
+    dVar1 = 0.0;
+  }
+  else if (local_b0 == 1.0) {
+    *puStack00000034 = *puStack00000024;
+    puStack00000034[1] = puStack00000024[1];
+    puStack00000034[2] = puStack00000024[2];
+    dVar1 = (double)local_b0;
+  }
+  else {
+    _ThirdPerson_TraceCalcEndpos__YAXABTvec3_t__0MAAT1__Z
+              ((double)local_b0,uStack0000001c,puStack00000024);
+    if (cStack0000003f == '\0') {
+      _Vec3Copy__YAXABTvec3_t__AAT1__Z(auStack_80,puStack00000034);
+      dVar1 = (double)local_b0;
+    }
+    else {
+      local_18 = afStack_78;
+      afStack_78[0] = afStack_78[0] + (1.0 - local_b0) * 32.0;
+      if ((*(uint *)(iStack00000014 + 0x481a4) & 0x4000) == 0) {
+        _CG_TraceCapsule__YAXPAUtrace_t__ABTvec3_t__111HHAAUcol_context_t___Z
+                  (&local_c0,uStack0000001c,0xffffffff82007f2c,0xffffffff82007f38,auStack_80,
+                   *(undefined4 *)(iStack00000014 + 0x48248),uStack0000002c,auStack_70);
+      }
+      else {
+        _CG_TraceCapsule__YAXPAUtrace_t__ABTvec3_t__111HHAAUcol_context_t___Z
+                  (&local_c0,uStack0000001c,0xffffffff82007f2c,0xffffffff82007f38,auStack_80,
+                   *(undefined2 *)(iStack00000014 + 0x4851c),uStack0000002c,auStack_70);
+      }
+      _ThirdPerson_TraceCalcEndpos__YAXABTvec3_t__0MAAT1__Z
+                ((double)local_b0,uStack0000001c,auStack_80);
+      dVar1 = (double)local_b0;
+    }
+  }
+  return dVar1;
 }
 
 
@@ -4711,18 +4796,17 @@ double _CG_ScriptedExtraCamFov__YAMW4LocalClientNum_t___Z(undefined4 param_1)
 }
 
 
-// 8236DB60  CG_ExtraCam_GetViewOrigin  (line unknown)
+// 8236DB60  ?CG_ExtraCam_GetViewOrigin@@YAXW4LocalClientNum_t@@PAUExtraCamLodInfo@@@Z  (line unknown)
 // global r_missile_cam_debug_display 857e5b70 HighGlobal dvar_t * (4)
 
-/* void __cdecl CG_ExtraCam_GetViewOrigin(enum LocalClientNum_t,struct ExtraCamLodInfo *) */
-
-void CG_ExtraCam_GetViewOrigin(LocalClientNum_t param_1,ExtraCamLodInfo *param_2)
+void _CG_ExtraCam_GetViewOrigin__YAXW4LocalClientNum_t__PAUExtraCamLodInfo___Z
+               (undefined4 param_1,int param_2)
 
 {
   char cVar2;
   int iVar1;
-  LocalClientNum_t LStack00000014;
-  ExtraCamLodInfo *pEStack0000001c;
+  undefined4 uStack00000014;
+  int iStack0000001c;
   uint local_60;
   undefined4 auStack_50 [12];
   char local_20;
@@ -4733,13 +4817,13 @@ void CG_ExtraCam_GetViewOrigin(LocalClientNum_t param_1,ExtraCamLodInfo *param_2
   undefined4 *local_c;
   
   local_60 = 1;
-  LStack00000014 = param_1;
-  pEStack0000001c = param_2;
+  uStack00000014 = param_1;
+  iStack0000001c = param_2;
   cVar2 = _CG_MissileViewActive__YA_NW4LocalClientNum_t___Z(param_1);
   if (cVar2 == '\0') {
-    cVar2 = _CG_SpikeCameraViewActive__YA_NW4LocalClientNum_t___Z(LStack00000014);
+    cVar2 = _CG_SpikeCameraViewActive__YA_NW4LocalClientNum_t___Z(uStack00000014);
     if (cVar2 == '\0') {
-      cVar2 = _CG_ScriptedExtraCamActive__YA_NW4LocalClientNum_t___Z(LStack00000014);
+      cVar2 = _CG_ScriptedExtraCamActive__YA_NW4LocalClientNum_t___Z(uStack00000014);
       if (cVar2 == '\0') {
         iVar1 = _Dvar_GetInt__YAHPBUdvar_t___Z(r_missile_cam_debug_display);
         if (iVar1 == 3) {
@@ -4751,7 +4835,7 @@ void CG_ExtraCam_GetViewOrigin(LocalClientNum_t param_1,ExtraCamLodInfo *param_2
       }
       else {
         local_60 = 0;
-        local_18 = _CG_GetLocalClientGlobals__YAPAUcg_t__W4LocalClientNum_t___Z(LStack00000014);
+        local_18 = _CG_GetLocalClientGlobals__YAPAUcg_t__W4LocalClientNum_t___Z(uStack00000014);
         local_18 = local_18 + 0x649cc;
         local_20 = _InScriptExtraCamDebugMode3__YA_NXZ();
         local_1c = 1;
@@ -4769,15 +4853,15 @@ void CG_ExtraCam_GetViewOrigin(LocalClientNum_t param_1,ExtraCamLodInfo *param_2
       }
     }
     else {
-      _CG_GetExtraCamOrigin__YAXW4LocalClientNum_t__AATvec3_t___Z(LStack00000014,auStack_50);
+      _CG_GetExtraCamOrigin__YAXW4LocalClientNum_t__AATvec3_t___Z(uStack00000014,auStack_50);
     }
   }
   else {
-    _CG_GetMissileViewOrigin__YAXW4LocalClientNum_t__AATvec3_t___Z(LStack00000014,auStack_50);
+    _CG_GetMissileViewOrigin__YAXW4LocalClientNum_t__AATvec3_t___Z(uStack00000014,auStack_50);
   }
   if (local_60 != 0) {
-    XMemCpy(pEStack0000001c,auStack_50,0x30);
-    *(uint *)(pEStack0000001c + 0x30) = local_60;
+    XMemCpy(iStack0000001c,auStack_50,0x30);
+    *(uint *)(iStack0000001c + 0x30) = local_60;
   }
   return;
 }
@@ -5031,114 +5115,102 @@ undefined4 _CG_IsUsingMultiExtraCam__YA_NW4LocalClientNum_t___Z(undefined4 param
 }
 
 
-// 8236E480  CG_ExtraCam_DrawPlayer3rdPerson  (line unknown)
+// 8236E480  ?CG_ExtraCam_DrawPlayer3rdPerson@@YA_NW4LocalClientNum_t@@@Z  (line unknown)
 
-/* bool __cdecl CG_ExtraCam_DrawPlayer3rdPerson(enum LocalClientNum_t) */
-
-bool CG_ExtraCam_DrawPlayer3rdPerson(LocalClientNum_t param_1)
+undefined8 _CG_ExtraCam_DrawPlayer3rdPerson__YA_NW4LocalClientNum_t___Z(void)
 
 {
-  return true;
+  return 1;
 }
 
 
-// 8236E490  ExtraCamClientStateRestore  (line unknown)
+// 8236E490  ??0ExtraCamClientStateRestore@@QAA@W4LocalClientNum_t@@@Z  (line unknown)
 
-/* public: __cdecl ExtraCamClientStateRestore::ExtraCamClientStateRestore(enum LocalClientNum_t) */
-
-ExtraCamClientStateRestore * __thiscall
-ExtraCamClientStateRestore::ExtraCamClientStateRestore
-          (ExtraCamClientStateRestore *this,LocalClientNum_t param_1)
+int __0ExtraCamClientStateRestore__QAA_W4LocalClientNum_t___Z(int param_1,undefined4 param_2)
 
 {
   int iVar1;
-  ExtraCamClientStateRestore *pEStack00000014;
-  LocalClientNum_t LStack0000001c;
+  int iStack00000014;
+  undefined4 uStack0000001c;
   
-  *(LocalClientNum_t *)(this + 0x39c) = param_1;
-  pEStack00000014 = this;
-  LStack0000001c = param_1;
+  *(undefined4 *)(param_1 + 0x39c) = param_2;
+  iStack00000014 = param_1;
+  uStack0000001c = param_2;
   iVar1 = _CG_GetLocalClientGlobals__YAPAUcg_t__W4LocalClientNum_t___Z
-                    (*(undefined4 *)(this + 0x39c));
-  *(undefined4 *)(pEStack00000014 + 0x360) = *(undefined4 *)(iVar1 + 0x4d8b8);
-  *(undefined4 *)(pEStack00000014 + 0x364) = *(undefined4 *)(iVar1 + 0x4d8bc);
-  *(undefined4 *)(pEStack00000014 + 0x368) = *(undefined4 *)(iVar1 + 0x4d8c0);
-  *(undefined4 *)(pEStack00000014 + 0x36c) = *(undefined4 *)(iVar1 + 0x64920);
-  *(undefined4 *)(pEStack00000014 + 0x370) = *(undefined4 *)(iVar1 + 0x64924);
-  *(undefined4 *)(pEStack00000014 + 0x374) = *(undefined4 *)(iVar1 + 0x64928);
-  _AxisCopy__YAXQBTvec3_t__QAT1__Z(iVar1 + 0x4d8c8,pEStack00000014 + 0x378);
+                    (*(undefined4 *)(param_1 + 0x39c));
+  *(undefined4 *)(iStack00000014 + 0x360) = *(undefined4 *)(iVar1 + 0x4d8b8);
+  *(undefined4 *)(iStack00000014 + 0x364) = *(undefined4 *)(iVar1 + 0x4d8bc);
+  *(undefined4 *)(iStack00000014 + 0x368) = *(undefined4 *)(iVar1 + 0x4d8c0);
+  *(undefined4 *)(iStack00000014 + 0x36c) = *(undefined4 *)(iVar1 + 0x64920);
+  *(undefined4 *)(iStack00000014 + 0x370) = *(undefined4 *)(iVar1 + 0x64924);
+  *(undefined4 *)(iStack00000014 + 0x374) = *(undefined4 *)(iVar1 + 0x64928);
+  _AxisCopy__YAXQBTvec3_t__QAT1__Z(iVar1 + 0x4d8c8,iStack00000014 + 0x378);
   _R_ExtraCam_SaveDpvsData__YAIW4LocalClientNum_t__PAEI_Z
-            (*(undefined4 *)(pEStack00000014 + 0x39c),pEStack00000014,0x360);
-  return pEStack00000014;
+            (*(undefined4 *)(iStack00000014 + 0x39c),iStack00000014,0x360);
+  return iStack00000014;
 }
 
 
-// 8236E5C8  ~ExtraCamClientStateRestore  (line unknown)
+// 8236E5C8  ??1ExtraCamClientStateRestore@@QAA@XZ  (line unknown)
 
-/* public: __cdecl ExtraCamClientStateRestore::~ExtraCamClientStateRestore(void) */
-
-void __thiscall
-ExtraCamClientStateRestore::~ExtraCamClientStateRestore(ExtraCamClientStateRestore *this)
+void __1ExtraCamClientStateRestore__QAA_XZ(int param_1)
 
 {
   int iVar1;
-  ExtraCamClientStateRestore *pEStack00000014;
+  int iStack00000014;
   
-  pEStack00000014 = this;
+  iStack00000014 = param_1;
   iVar1 = _CG_GetLocalClientGlobals__YAPAUcg_t__W4LocalClientNum_t___Z
-                    (*(undefined4 *)(this + 0x39c));
-  *(undefined4 *)(iVar1 + 0x4d8b8) = *(undefined4 *)(pEStack00000014 + 0x360);
-  *(undefined4 *)(iVar1 + 0x4d8bc) = *(undefined4 *)(pEStack00000014 + 0x364);
-  *(undefined4 *)(iVar1 + 0x4d8c0) = *(undefined4 *)(pEStack00000014 + 0x368);
-  *(undefined4 *)(iVar1 + 0x64920) = *(undefined4 *)(pEStack00000014 + 0x36c);
-  *(undefined4 *)(iVar1 + 0x64924) = *(undefined4 *)(pEStack00000014 + 0x370);
-  *(undefined4 *)(iVar1 + 0x64928) = *(undefined4 *)(pEStack00000014 + 0x374);
-  _AxisCopy__YAXQBTvec3_t__QAT1__Z(pEStack00000014 + 0x378,iVar1 + 0x4d8c8);
-  R_ExtraCam_RestoreDpvsData
-            (*(LocalClientNum_t *)(pEStack00000014 + 0x39c),(uchar *)pEStack00000014);
+                    (*(undefined4 *)(param_1 + 0x39c));
+  *(undefined4 *)(iVar1 + 0x4d8b8) = *(undefined4 *)(iStack00000014 + 0x360);
+  *(undefined4 *)(iVar1 + 0x4d8bc) = *(undefined4 *)(iStack00000014 + 0x364);
+  *(undefined4 *)(iVar1 + 0x4d8c0) = *(undefined4 *)(iStack00000014 + 0x368);
+  *(undefined4 *)(iVar1 + 0x64920) = *(undefined4 *)(iStack00000014 + 0x36c);
+  *(undefined4 *)(iVar1 + 0x64924) = *(undefined4 *)(iStack00000014 + 0x370);
+  *(undefined4 *)(iVar1 + 0x64928) = *(undefined4 *)(iStack00000014 + 0x374);
+  _AxisCopy__YAXQBTvec3_t__QAT1__Z(iStack00000014 + 0x378,iVar1 + 0x4d8c8);
+  _R_ExtraCam_RestoreDpvsData__YAXW4LocalClientNum_t__PAE_Z
+            (*(undefined4 *)(iStack00000014 + 0x39c),iStack00000014);
   return;
 }
 
 
-// 8236E6E8  CG_GetClientExtraCamParms  (line unknown)
+// 8236E6E8  ?CG_GetClientExtraCamParms@@YAXW4LocalClientNum_t@@PAUGfxExtraCamParms@@@Z  (line unknown)
 
-/* void __cdecl CG_GetClientExtraCamParms(enum LocalClientNum_t,struct GfxExtraCamParms *) */
-
-void CG_GetClientExtraCamParms(LocalClientNum_t param_1,GfxExtraCamParms *param_2)
+void _CG_GetClientExtraCamParms__YAXW4LocalClientNum_t__PAUGfxExtraCamParms___Z
+               (undefined4 param_1,undefined4 *param_2)
 
 {
   int iVar1;
-  LocalClientNum_t LStack00000014;
-  GfxExtraCamParms *pGStack0000001c;
+  undefined4 uStack00000014;
+  undefined4 *puStack0000001c;
   
-  LStack00000014 = param_1;
-  pGStack0000001c = param_2;
+  uStack00000014 = param_1;
+  puStack0000001c = param_2;
   iVar1 = _CG_GetExtraCamMode__YA_AW4CameraMode__W4LocalClientNum_t___Z(param_1);
   if (iVar1 == 8) {
-    iVar1 = _CG_GetLocalClientGlobals__YAPAUcg_t__W4LocalClientNum_t___Z(LStack00000014);
-    *(uint *)(pGStack0000001c + 4) = ((uint)LZCOUNT((uint)*(byte *)(iVar1 + 0x64a50)) >> 5 ^ 1) + 1;
-    *(undefined4 *)pGStack0000001c = *(undefined4 *)(iVar1 + 0x64a4c);
+    iVar1 = _CG_GetLocalClientGlobals__YAPAUcg_t__W4LocalClientNum_t___Z(uStack00000014);
+    puStack0000001c[1] = ((uint)LZCOUNT((uint)*(byte *)(iVar1 + 0x64a50)) >> 5 ^ 1) + 1;
+    *puStack0000001c = *(undefined4 *)(iVar1 + 0x64a4c);
   }
   else {
-    *(undefined4 *)(pGStack0000001c + 4) = 1;
+    puStack0000001c[1] = 1;
   }
   return;
 }
 
 
-// 8236E780  CG_CaptureCameraOffset  (line unknown)
+// 8236E780  ?CG_CaptureCameraOffset@@YAXW4LocalClientNum_t@@@Z  (line unknown)
 // global cg_captureCameraEnable 835d59a8 HighGlobal dvar_t * (4)
 // global cg_captureCameraPositionOffset 835d59d0 HighGlobal dvar_t * (4)
 // global cg_captureCameraRotationOffset 835d5a08 HighGlobal dvar_t * (4)
 
-/* void __cdecl CG_CaptureCameraOffset(enum LocalClientNum_t) */
-
-void CG_CaptureCameraOffset(LocalClientNum_t param_1)
+void _CG_CaptureCameraOffset__YAXW4LocalClientNum_t___Z(undefined4 param_1)
 
 {
   undefined4 uVar1;
   char cVar2;
-  LocalClientNum_t LStack00000014;
+  undefined4 uStack00000014;
   undefined1 auStack_98 [4];
   undefined4 local_94;
   undefined4 local_90;
@@ -5148,10 +5220,10 @@ void CG_CaptureCameraOffset(LocalClientNum_t param_1)
   undefined1 auStack_18 [12];
   uint local_c;
   
-  LStack00000014 = param_1;
+  uStack00000014 = param_1;
   cVar2 = _Dvar_GetBool__YA_NPBUdvar_t___Z(cg_captureCameraEnable);
   if (cVar2 != '\0') {
-    local_c = _CG_GetLocalClientGlobals__YAPAUcg_t__W4LocalClientNum_t___Z(LStack00000014);
+    local_c = _CG_GetLocalClientGlobals__YAPAUcg_t__W4LocalClientNum_t___Z(uStack00000014);
     _Dvar_GetVec3__YAXPBUdvar_t__AATvec3_t___Z(cg_captureCameraPositionOffset,auStack_18);
     _MatrixTransformVector__YAXABTvec3_t__QBT1_AAT1__Z
               (auStack_18,(ulonglong)local_c + 0x4d8c8,auStack_58);

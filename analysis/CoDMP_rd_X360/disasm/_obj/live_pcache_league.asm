@@ -473,7 +473,7 @@ LAB_827bf1a4:
   827BF1CC  38600001             li r3,0x1
   827BF1D0  4E800020             blr
 
-; 827BF1D8  PCache_BatchUpdateLeagueTeamInfo  (line unknown)
+; 827BF1D8  ?PCache_BatchUpdateLeagueTeamInfo@@YAXW4ControllerIndex_t@@PAUPCacheLeagueTeamInfo@@HHH@Z  (line unknown)
   827BF1D8  7D8802A6             mfspr r12,LR
   827BF1DC  9181FFF8             stw r12,-0x8(r1)
   827BF1E0  9421FEE0             stwu r1,-0x120(r1)

@@ -59,12 +59,10 @@ void _SV_ConnectionLog_Upload__YAXXZ(void)
 }
 
 
-// 82631E78  SV_ConnectionLog_NewClient  (line unknown)
+// 82631E78  ?SV_ConnectionLog_NewClient@@YAPAUClientRecord@@H@Z  (line unknown)
 // global DAT_840cdc48 840cdc48 HighGlobal int (4)
 
-/* struct ClientRecord * __cdecl SV_ConnectionLog_NewClient(int) */
-
-ClientRecord * SV_ConnectionLog_NewClient(int param_1)
+undefined * _SV_ConnectionLog_NewClient__YAPAUClientRecord__H_Z(uint param_1)
 
 {
   bool bVar1;
@@ -74,7 +72,7 @@ ClientRecord * SV_ConnectionLog_NewClient(int param_1)
   char cVar4;
   undefined8 uVar5;
   
-  if ((0x11 < (uint)param_1) &&
+  if ((0x11 < param_1) &&
      (cVar4 = Assert_MyHandler(0xffffffff820b8e70,0x7b,0,0xffffffff8200317c,0xffffffff820031a4,
                                param_1,0x12), cVar4 == '\0')) {
     trapWord(0x1f,in_r0,0x16);
@@ -83,25 +81,69 @@ ClientRecord * SV_ConnectionLog_NewClient(int param_1)
   bVar1 = DAT_840cdc48 == 0x80;
   *(undefined4 *)(&DAT_840d1460 + param_1 * 4) = 0;
   if (bVar1) {
-    return (ClientRecord *)0x0;
+    return (undefined *)0x0;
   }
   iVar2 = iVar3 * 0x10;
   DAT_840cdc48 = iVar3 + 1;
-  *(ClientRecord **)(&DAT_840d1460 + param_1 * 4) = (ClientRecord *)(&DAT_840cdc58 + iVar2);
-  uVar5 = *(undefined8 *)(&DAT_831408d0 + param_1 * 0x148);
+  *(undefined **)(&DAT_840d1460 + param_1 * 4) = &DAT_840cdc58 + iVar2;
+  uVar5 = (&DAT_831408d0)[param_1 * 0x29];
   *(undefined4 *)(&DAT_840cdc60 + iVar2) = *(undefined4 *)(&DAT_8314094c + param_1 * 0x148);
   *(undefined8 *)(&DAT_840cdc58 + iVar2) = uVar5;
-  return (ClientRecord *)(&DAT_840cdc58 + iVar2);
+  return &DAT_840cdc58 + iVar2;
 }
 
 
 // 82631F60  ?SV_ConnectionLog_NewSample@@YAHH_KHHHH@Z  (line unknown)
+// global DAT_840cdc4c 840cdc4c HighGlobal int (4)
+// global sv_connectionLogSamplesPerSecond 840d145c HighGlobal dvar_t * (4)
 
-void _SV_ConnectionLog_NewSample__YAHH_KHHHH_Z(void)
+void _SV_ConnectionLog_NewSample__YAHH_KHHHH_Z
+               (undefined8 param_1,longlong param_2,undefined2 param_3,undefined2 param_4,
+               undefined2 param_5,undefined1 param_6)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_24();
+  int iVar1;
+  undefined8 in_r0;
+  uint uVar2;
+  char cVar6;
+  uint uVar3;
+  longlong *plVar4;
+  undefined4 uVar5;
+  int iVar7;
+  double dVar8;
+  
+  uVar2 = __savegprlr_24();
+  if ((0x11 < uVar2) &&
+     (cVar6 = Assert_MyHandler(0xffffffff820b8e70,0xa4,0,0xffffffff8200317c,0xffffffff820031a4,uVar2
+                               ,0x12), cVar6 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if ((DAT_840cdc4c < 0x400) &&
+     (dVar8 = (double)_Dvar_GetFloat__YAMPBUdvar_t___Z(sv_connectionLogSamplesPerSecond),
+     dVar8 != 0.0)) {
+    uVar3 = rand();
+    if ((int)(uVar3 & 0x7fff) <= 0x8000 / (int)(20.0 / dVar8)) {
+      plVar4 = *(longlong **)(&DAT_840d1460 + uVar2 * 4);
+      if (((plVar4 != (longlong *)0x0) && (*plVar4 == param_2)) ||
+         (plVar4 = (longlong *)_SV_ConnectionLog_NewClient__YAPAUClientRecord__H_Z(uVar2),
+         plVar4 != (longlong *)0x0)) {
+        iVar1 = DAT_840cdc4c;
+        iVar7 = DAT_840cdc4c * 0xc;
+        DAT_840cdc4c = DAT_840cdc4c + 1;
+        uVar5 = _Sys_Milliseconds__YAHXZ();
+        *(undefined4 *)(&DAT_840ce458 + iVar7) = uVar5;
+        *(undefined2 *)(&DAT_840ce45c + iVar7) = param_3;
+        *(undefined2 *)(&DAT_840ce45e + iVar7) = param_4;
+        *(undefined2 *)(&DAT_840ce460 + iVar7) = param_5;
+        (&DAT_840ce462)[iVar7] = param_6;
+        (&DAT_840ce463)[iVar7] = (char)((int)(plVar4 + 0xf7e6475) >> 4);
+        __restgprlr_24(iVar1);
+        return;
+      }
+    }
+  }
+  __restgprlr_24(0xffffffffffffffff);
+  return;
 }
 
 

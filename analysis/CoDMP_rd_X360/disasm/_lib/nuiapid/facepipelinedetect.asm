@@ -88,11 +88,15 @@ LAB_82f9145c:
   8346AD4C  3D408564             lis r10,-0x7a9c
   8346AD50  396B4B30             addi r11,r11,0x4b30
   8346AD54  394AA440             subi r10,r10,0x5bc0
-  8346AD58  13E058C7             vcmpequd v31,v0,v11
+  8346AD58  13E058C7             lvx128 vr63,0,r11
+  8346AD5C  13E051C7             stvx128 vr63,0,r10
+  8346AD60  4E800020             blr
 
 ; 8346AD68  ??__EvecNegate0@Identity@@YAXXZ  (line unknown)
   8346AD68  3D60821E             lis r11,-0x7de2
   8346AD6C  3D408564             lis r10,-0x7a9c
   8346AD70  396B4B40             addi r11,r11,0x4b40
   8346AD74  394AA450             subi r10,r10,0x5bb0
-  8346AD78  13E058C7             vcmpequd v31,v0,v11
+  8346AD78  13E058C7             lvx128 vr63,0,r11
+  8346AD7C  13E051C7             stvx128 vr63,0,r10
+  8346AD80  4E800020             blr

@@ -2,7 +2,7 @@
 
 // 831F9FE8  ?start@bdNetImpl@@QAA_NABVbdNetStartParams@@@Z  (line unknown)
 
-void _start_bdNetImpl__QAA_NABVbdNetStartParams___Z(int param_1,undefined4 param_2)
+undefined8 _start_bdNetImpl__QAA_NABVbdNetStartParams___Z(int param_1,undefined4 param_2)
 
 {
   int iVar1;
@@ -38,8 +38,10 @@ void _start_bdNetImpl__QAA_NABVbdNetStartParams___Z(int param_1,undefined4 param
   *(undefined4 *)(iStack00000014 + 0x98) = local_10;
   *(undefined4 *)(iStack00000014 + 0x9c) = 1;
   _lock_bdMutex__QAAXXZ(iStack00000014 + 0x1a4);
-                    /* WARNING: Subroutine does not return */
   memset((void *)(iStack00000014 + 0xa0),0,0x100);
+  *(undefined4 *)(iStack00000014 + 0x1a0) = 0;
+  _unlock_bdMutex__QAAXXZ(iStack00000014 + 0x1a4);
+  return 1;
 }
 
 
@@ -167,8 +169,11 @@ void _stop_bdNetImpl__QAAXXZ(int param_1)
     *(undefined4 *)(iStack00000014 + 0xc) = 0;
   }
   _lock_bdMutex__QAAXXZ(iStack00000014 + 0x1a4);
-                    /* WARNING: Subroutine does not return */
   memset((void *)(iStack00000014 + 0xa0),0,0x100);
+  *(undefined4 *)(iStack00000014 + 0x1a0) = 0;
+  _unlock_bdMutex__QAAXXZ(iStack00000014 + 0x1a4);
+  *(undefined4 *)(iStack00000014 + 0x9c) = 0;
+  return;
 }
 
 
@@ -332,13 +337,12 @@ LAB_831fa7c8:
 
 // 831FA878  ?unregisterSecureAddr@bdNetImpl@@QAAXABUin_addr@@@Z  (line unknown)
 
-/* WARNING: Removing unreachable block (ram,0x831fa9fc) */
-/* WARNING: Removing unreachable block (ram,0x831faa18) */
-
 void _unregisterSecureAddr_bdNetImpl__QAAXABUin_addr___Z(int param_1,int *param_2)
 
 {
-  short sVar1;
+  bool bVar1;
+  int iVar2;
+  short sVar3;
   int iStack00000014;
   int *piStack0000001c;
   uint local_1c;
@@ -346,25 +350,32 @@ void _unregisterSecureAddr_bdNetImpl__QAAXABUin_addr___Z(int param_1,int *param_
   iStack00000014 = param_1;
   piStack0000001c = param_2;
   _lock_bdMutex__QAAXXZ(param_1 + 0x1a4);
+  bVar1 = false;
   local_1c = 0;
   do {
     if (*(uint *)(iStack00000014 + 0x1a0) <= local_1c) {
-LAB_831faa50:
+LAB_831fa9f0:
+      if ((bVar1) && (iVar2 = XNetUnregisterInAddr(*piStack0000001c), iVar2 != 0)) {
+        _bdLogMessage__YAXW4bdLogMessageType__QBD111I1ZZ
+                  (1,0xffffffff822928c0,0xffffffff822928b4,0xffffffff82292888,0xffffffff82292868,
+                   0x107,0xffffffff82292834,iVar2);
+      }
       _unlock_bdMutex__QAAXXZ(iStack00000014 + 0x1a4);
       return;
     }
     if (*(int *)(iStack00000014 + 0xa0 + local_1c * 8) == *piStack0000001c) {
-      sVar1 = *(short *)(iStack00000014 + local_1c * 8 + 0xa4) + -1;
-      *(short *)(iStack00000014 + local_1c * 8 + 0xa4) = sVar1;
-      if ((sVar1 < 1) && (*(char *)(iStack00000014 + local_1c * 8 + 0xa6) == '\0')) {
+      sVar3 = *(short *)(iStack00000014 + local_1c * 8 + 0xa4) + -1;
+      *(short *)(iStack00000014 + local_1c * 8 + 0xa4) = sVar3;
+      if ((sVar3 < 1) && (*(char *)(iStack00000014 + local_1c * 8 + 0xa6) == '\0')) {
+        bVar1 = true;
         if (local_1c != *(int *)(iStack00000014 + 0x1a0) - 1U) {
           *(undefined8 *)(iStack00000014 + 0xa0 + local_1c * 8) =
                *(undefined8 *)(iStack00000014 + 0xa0 + (*(int *)(iStack00000014 + 0x1a0) + -1) * 8);
         }
-                    /* WARNING: Subroutine does not return */
         memset((void *)(iStack00000014 + 0xa0 + (*(int *)(iStack00000014 + 0x1a0) + -1) * 8),0,8);
+        *(int *)(iStack00000014 + 0x1a0) = *(int *)(iStack00000014 + 0x1a0) + -1;
       }
-      goto LAB_831faa50;
+      goto LAB_831fa9f0;
     }
     local_1c = local_1c + 1;
   } while( true );
@@ -597,11 +608,19 @@ void __4__bdArray_VbdInetAddr____QAAXABV0__Z(uint *param_1,uint *param_2)
 
 // 831FAFE0  ??A?$bdArray@VbdInetAddr@@@@QBAABVbdInetAddr@@I@Z  (line unknown)
 
-void __A__bdArray_VbdInetAddr____QBAABVbdInetAddr__I_Z(void)
+void __A__bdArray_VbdInetAddr____QBAABVbdInetAddr__I_Z(undefined8 param_1,uint param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  uint *puVar2;
+  undefined8 uVar1;
+  
+  puVar2 = (uint *)__savegprlr_28();
+  uVar1 = _rangeCheck___bdArray_VbdInetAddr____QBA_NI_Z(puVar2,param_2);
+  _bdHandleAssert__YAX_NQBD11I1ZZ
+            (uVar1,0xffffffff82139684,0xffffffff82139694,0xffffffff822928cc,0x70,0xffffffff82139704)
+  ;
+  __restgprlr_28((ulonglong)*puVar2 + ((ulonglong)param_2 & 0x3fffffff) * 4);
+  return;
 }
 
 
@@ -787,14 +806,12 @@ void __3bdInetAddr__SAXPAX_Z(undefined4 param_1)
 }
 
 
-// 831FB430  rangeCheck  (line unknown)
+// 831FB430  ?rangeCheck@?$bdArray@VbdInetAddr@@@@QBA_NI@Z  (line unknown)
 
-/* public: bool __cdecl bdArray<class bdInetAddr>::rangeCheck(unsigned int)const  */
-
-bool __thiscall bdArray<bdInetAddr>::rangeCheck(bdArray<bdInetAddr> *this,uint param_1)
+byte _rangeCheck___bdArray_VbdInetAddr____QBA_NI_Z(int param_1,uint param_2)
 
 {
-  return (bool)(-(param_1 < *(uint *)(this + 8)) & 1);
+  return -(param_2 < *(uint *)(param_1 + 8)) & 1;
 }
 
 

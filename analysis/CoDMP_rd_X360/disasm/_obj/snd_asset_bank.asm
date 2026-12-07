@@ -968,7 +968,7 @@ LAB_82c09f4c:
   82C09F74  EBE1FFF0             ld r31,-0x10(r1)
   82C09F78  4E800020             blr
 
-; 82C09F80  SND_AssetBankGetChannelCount  (line unknown)
+; 82C09F80  ?SND_AssetBankGetChannelCount@@YAIPBUSndAssetBankEntry@@@Z  (line unknown)
   82C09F80  90610014             stw r3,0x14(r1)
   82C09F84  81610014             lwz r11,0x14(r1)
   82C09F88  886B0011             lbz r3,0x11(r11)
@@ -980,7 +980,7 @@ LAB_82c09f4c:
   82C09F98  886B0013             lbz r3,0x13(r11)
   82C09F9C  4E800020             blr
 
-; 82C09FA0  SND_AssetBankGetLooping  (line unknown)
+; 82C09FA0  ?SND_AssetBankGetLooping@@YA_NPBUSndAssetBankEntry@@@Z  (line unknown)
   82C09FA0  90610014             stw r3,0x14(r1)
   82C09FA4  81610014             lwz r11,0x14(r1)
   82C09FA8  894B0012             lbz r10,0x12(r11)

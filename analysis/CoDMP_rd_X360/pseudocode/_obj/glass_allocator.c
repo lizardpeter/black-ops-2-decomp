@@ -1164,32 +1164,29 @@ void _Merge_BufferAllocator__AAAXPAVMemory_1_0_Z(int param_1,uint *param_2,uint 
 }
 
 
-// 82CC4F30  Defrag  (line unknown)
+// 82CC4F30  ?Defrag@BufferAllocator@@QBAHP6AXPAX@ZH@Z  (line unknown)
 
-/* public: int __cdecl BufferAllocator::Defrag(void (__cdecl*)(void *),int)const  */
-
-int __thiscall
-BufferAllocator::Defrag(BufferAllocator *this,_func_void_void_ptr *param_1,int param_2)
+int _Defrag_BufferAllocator__QBAHP6AXPAX_ZH_Z(int param_1,code *param_2,int param_3)
 
 {
   undefined8 in_r0;
   char cVar1;
-  BufferAllocator *pBStack00000014;
-  _func_void_void_ptr *p_Stack0000001c;
+  int iStack00000014;
+  code *pcStack0000001c;
   int iStack00000024;
   int local_10;
   
-  iStack00000024 = param_2;
-  if (*(int *)(this + 8) != *(int *)(this + 0xc)) {
-    pBStack00000014 = this;
-    p_Stack0000001c = param_1;
-    for (local_10 = *(int *)(*(int *)(this + 8) + 8);
-        ((0 < iStack00000024 && (local_10 != 0)) && (local_10 != *(int *)(pBStack00000014 + 0xc)));
+  iStack00000024 = param_3;
+  if (*(int *)(param_1 + 8) != *(int *)(param_1 + 0xc)) {
+    iStack00000014 = param_1;
+    pcStack0000001c = param_2;
+    for (local_10 = *(int *)(*(int *)(param_1 + 8) + 8);
+        ((0 < iStack00000024 && (local_10 != 0)) && (local_10 != *(int *)(iStack00000014 + 0xc)));
         local_10 = *(int *)(local_10 + 8)) {
       if (*(int *)(local_10 + 0x10) != 0) {
         return iStack00000024;
       }
-      (*p_Stack0000001c)(*(void **)(local_10 + 4));
+      (*pcStack0000001c)(*(undefined4 *)(local_10 + 4));
       if ((*(int *)(local_10 + 0x10) != 0) &&
          (cVar1 = Assert_MyHandler(0xffffffff82156ff4,0x343,0,0xffffffff821570a8,0xffffffff8200143a)
          , cVar1 == '\0')) {

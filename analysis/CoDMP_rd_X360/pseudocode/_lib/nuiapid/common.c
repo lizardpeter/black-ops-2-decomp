@@ -2,11 +2,27 @@
 
 // 82F72780  ?EtxLog_NuiApi_NuiTrueColorV1@@YAJPAU_ETX_PRODUCER@@IEIIMME@Z  (line unknown)
 
-void _EtxLog_NuiApi_NuiTrueColorV1__YAJPAU_ETX_PRODUCER__IEIIMME_Z(void)
+void _EtxLog_NuiApi_NuiTrueColorV1__YAJPAU_ETX_PRODUCER__IEIIMME_Z
+               (undefined8 param_1,undefined8 param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_26();
+  undefined8 in_r0;
+  int iVar2;
+  undefined8 uVar1;
+  
+  iVar2 = __savegprlr_26();
+  if ((*(uint *)(iVar2 + 4) & 0x20000) != 0) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  if ((*(ulonglong *)(iVar2 + 8) & 0x40) == 0) {
+    uVar1 = 0x40050002;
+  }
+  else {
+    uVar1 = XamGetCurrentTitleId();
+    uVar1 = EtxProducerLog(iVar2,6,0x40,0x1e,uVar1,0x20527f00,param_2,param_3 & 0xff);
+  }
+  __restgprlr_26(uVar1);
+  return;
 }
 
 
@@ -46,30 +62,69 @@ void _WriteOn_EtxLog_TrueColor__SAXI_Z(undefined8 param_1)
 
 // 82F728E8  ?WriteCalibrated@EtxLog@TrueColor@@SAXIIMM_N@Z  (line unknown)
 
-void _WriteCalibrated_EtxLog_TrueColor__SAXIIMM_N_Z(void)
+void _WriteCalibrated_EtxLog_TrueColor__SAXIIMM_N_Z
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+               undefined8 param_5,undefined8 param_6,undefined8 param_7,undefined8 param_8,
+               undefined8 param_9)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined8 uVar1;
+  undefined4 *puVar2;
+  undefined8 extraout_f1;
+  undefined8 uVar3;
+  
+  uVar1 = __savegprlr_29();
+  uVar3 = extraout_f1;
+  puVar2 = (undefined4 *)_GetInstance_EtxLog_TrueColor__CAAAV12_XZ();
+  _EtxLog_NuiApi_NuiTrueColorV1__YAJPAU_ETX_PRODUCER__IEIIMME_Z
+            (uVar3,param_2,0xffffffff8562a238,*puVar2,1,uVar1,param_4,param_8,param_9,param_7);
+  __restgprlr_29();
+  return;
 }
 
 
 // 82F72950  ?WriteReachSteadyState@EtxLog@TrueColor@@SAXIIMM_N@Z  (line unknown)
 
-void _WriteReachSteadyState_EtxLog_TrueColor__SAXIIMM_N_Z(void)
+void _WriteReachSteadyState_EtxLog_TrueColor__SAXIIMM_N_Z
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+               undefined8 param_5,undefined8 param_6,undefined8 param_7,undefined8 param_8,
+               undefined8 param_9)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined8 uVar1;
+  undefined4 *puVar2;
+  undefined8 extraout_f1;
+  undefined8 uVar3;
+  
+  uVar1 = __savegprlr_29();
+  uVar3 = extraout_f1;
+  puVar2 = (undefined4 *)_GetInstance_EtxLog_TrueColor__CAAAV12_XZ();
+  _EtxLog_NuiApi_NuiTrueColorV1__YAJPAU_ETX_PRODUCER__IEIIMME_Z
+            (uVar3,param_2,0xffffffff8562a238,*puVar2,2,uVar1,param_4,param_8,param_9,param_7);
+  __restgprlr_29();
+  return;
 }
 
 
 // 82F729B8  ?WriteOff@EtxLog@TrueColor@@SAXIIMM_N@Z  (line unknown)
 
-void _WriteOff_EtxLog_TrueColor__SAXIIMM_N_Z(void)
+void _WriteOff_EtxLog_TrueColor__SAXIIMM_N_Z
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+               undefined8 param_5,undefined8 param_6,undefined8 param_7,undefined8 param_8,
+               undefined8 param_9)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined8 uVar1;
+  undefined4 *puVar2;
+  undefined8 extraout_f1;
+  undefined8 uVar3;
+  
+  uVar1 = __savegprlr_29();
+  uVar3 = extraout_f1;
+  puVar2 = (undefined4 *)_GetInstance_EtxLog_TrueColor__CAAAV12_XZ();
+  _EtxLog_NuiApi_NuiTrueColorV1__YAJPAU_ETX_PRODUCER__IEIIMME_Z
+            (uVar3,param_2,0xffffffff8562a238,*puVar2,3,uVar1,param_4,param_8,param_9,param_7);
+  __restgprlr_29();
+  return;
 }
 

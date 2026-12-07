@@ -31,7 +31,7 @@ LAB_82aaf8cc:
   82AAF8DC  EBE1FFF0             ld r31,-0x10(r1)
   82AAF8E0  4E800020             blr
 
-; 82AAF8E8  NuipTrueColorSetFlickerRate  (line unknown)
+; 82AAF8E8  ?NuipTrueColorSetFlickerRate@TrueColor@@YAXW4_NUIP_CAMERA_OWNER@@J@Z  (line unknown)
   82AAF8E8  3D6084EF             lis r11,-0x7b11
   82AAF8EC  2F040000             cmpwi cr6,r4,0x0
   82AAF8F0  396B4DD8             addi r11,r11,0x4dd8
@@ -118,7 +118,7 @@ LAB_82aaf9cc:
 LAB_82aafa18:
   82AAFA18  48010CC0             b 0x82ac06d8
 
-; 82AAFA20  NuipTrueColorGetStatus  (line unknown)
+; 82AAFA20  ?NuipTrueColorGetStatus@TrueColor@@YAJW4_NUIP_CAMERA_OWNER@@PAW4_NUI_CAMERA_PROPERTY_AE_FACEBASED_STATUS_VALUES@@@Z  (line unknown)
   82AAFA20  2B040000             cmplwi cr6,r4,0x0
   82AAFA24  409A0010             bne cr6,0x82aafa34
   82AAFA28  3C608007             lis r3,-0x7ff9
@@ -186,7 +186,7 @@ LAB_82aafb00:
   82AAFB08  7D8803A6             mtspr LR,r12
   82AAFB0C  4E800020             blr
 
-; 82AAFB10  NuipTrueColorComputeYPreGammaForIdentity  (line unknown)
+; 82AAFB10  ?NuipTrueColorComputeYPreGammaForIdentity@TrueColor@@YAJW4_NUIP_CAMERA_OWNER@@PBEIIIPBU_D3DRECT@@PAE@Z  (line unknown)
   82AAFB10  3D6084EF             lis r11,-0x7b11
   82AAFB14  1D430030             mulli r10,r3,0x30
   82AAFB18  396B4DD8             addi r11,r11,0x4dd8
@@ -200,7 +200,7 @@ LAB_82aafb00:
 LAB_82aafb38:
   82AAFB38  4800FF08             b 0x82abfa40
 
-; 82AAFB40  NuipTrueColorEvaluateLuminance  (line unknown)
+; 82AAFB40  ?NuipTrueColorEvaluateLuminance@TrueColor@@YAJW4_NUIP_CAMERA_OWNER@@MMPAW4NUIP_TRUECOLOR_EXPOSURE_VALUE@1@@Z  (line unknown)
   82AAFB40  3D6084EF             lis r11,-0x7b11
   82AAFB44  1D430030             mulli r10,r3,0x30
   82AAFB48  396B4DD8             addi r11,r11,0x4dd8
@@ -214,7 +214,7 @@ LAB_82aafb38:
 LAB_82aafb68:
   82AAFB68  4800F970             b 0x82abf4d8
 
-; 82AAFB70  NuipTrueColorUpdateControl  (line unknown)
+; 82AAFB70  ?NuipTrueColorUpdateControl@TrueColor@@YAJW4_NUIP_CAMERA_OWNER@@@Z  (line unknown)
   82AAFB70  3D6084EF             lis r11,-0x7b11
   82AAFB74  1D430030             mulli r10,r3,0x30
   82AAFB78  396B4DD8             addi r11,r11,0x4dd8
@@ -261,6 +261,41 @@ LAB_82aafbf4:
 ; 82AAFC08  ?NuipTrueColorEstimateLux@TrueColor@@YAJW4_NUIP_CAMERA_OWNER@@PBEPBMJJPBU_D3DRECT@@MPAM_N@Z  (line unknown)
   82AAFC08  7D8802A6             mfspr r12,LR
   82AAFC0C  48250E31             bl 0x82d00a3c
+  82AAFC10  9421FF50             stwu r1,-0xb0(r1)
+  82AAFC14  3D6084EF             lis r11,-0x7b11
+  82AAFC18  81280000             lwz r9,0x0(r8)
+  82AAFC1C  3BE10080             addi r31,r1,0x80
+  82AAFC20  83C80004             lwz r30,0x4(r8)
+  82AAFC24  396B4DD8             addi r11,r11,0x4dd8
+  82AAFC28  83A80008             lwz r29,0x8(r8)
+  82AAFC2C  1C630030             mulli r3,r3,0x30
+  82AAFC30  8108000C             lwz r8,0xc(r8)
+  82AAFC34  913F0000             stw r9,0x0(r31)
+  82AAFC38  93DF0004             stw r30,0x4(r31)
+  82AAFC3C  93BF0008             stw r29,0x8(r31)
+  82AAFC40  911F000C             stw r8,0xc(r31)
+  82AAFC44  396B002C             addi r11,r11,0x2c
+  82AAFC48  3D208200             lis r9,-0x7e00
+  82AAFC4C  7C63582E             lwzx r3,r3,r11
+  82AAFC50  C0091090             lfs f0,0x1090(r9)
+  82AAFC54  D0010070             stfs f0,0x70(r1)
+  82AAFC58  2B030000             cmplwi cr6,r3,0x0
+  82AAFC5C  409A0010             bne cr6,0x82aafc6c
+  82AAFC60  3C608301             lis r3,-0x7cff
+  82AAFC64  60630005             ori r3,r3,0x5
+  82AAFC68  48000024             b 0x82aafc8c
+LAB_82aafc6c:
+  82AAFC6C  89610107             lbz r11,0x107(r1)
+  82AAFC70  3BE10070             addi r31,r1,0x70
+  82AAFC74  7CC83378             or r8,r6,r6
+  82AAFC78  9141005C             stw r10,0x5c(r1)
+  82AAFC7C  39210080             addi r9,r1,0x80
+  82AAFC80  93E10054             stw r31,0x54(r1)
+  82AAFC84  99610067             stb r11,0x67(r1)
+  82AAFC88  4800F789             bl 0x82abf410
+LAB_82aafc8c:
+  82AAFC8C  382100B0             addi r1,r1,0xb0
+  82AAFC90  48250DFC             b 0x82d00a8c
 
 ; 82AAFC98  ?NuipTrueColorGetSettings@TrueColor@@YAJW4_NUIP_CAMERA_OWNER@@PAM11111@Z  (line unknown)
   82AAFC98  7D8802A6             mfspr r12,LR
@@ -321,7 +356,7 @@ LAB_82aafd58:
   82AAFD58  38600000             li r3,0x0
   82AAFD5C  4E800020             blr
 
-; 82AAFD60  NuipTrueColorIsMinGain  (line unknown)
+; 82AAFD60  ?NuipTrueColorIsMinGain@TrueColor@@YA_NW4_NUIP_CAMERA_OWNER@@@Z  (line unknown)
   82AAFD60  3D6084EF             lis r11,-0x7b11
   82AAFD64  1D430030             mulli r10,r3,0x30
   82AAFD68  396B4DD8             addi r11,r11,0x4dd8
@@ -334,7 +369,7 @@ LAB_82aafd80:
   82AAFD80  38600000             li r3,0x0
   82AAFD84  4E800020             blr
 
-; 82AAFD88  NuipTrueColorSetPlayer  (line unknown)
+; 82AAFD88  ?NuipTrueColorSetPlayer@TrueColor@@YAXW4_NUIP_CAMERA_OWNER@@K@Z  (line unknown)
   82AAFD88  3D6084EF             lis r11,-0x7b11
   82AAFD8C  1D430030             mulli r10,r3,0x30
   82AAFD90  396B4DD8             addi r11,r11,0x4dd8
@@ -342,7 +377,7 @@ LAB_82aafd80:
   82AAFD98  7C8A592E             stwx r4,r10,r11
   82AAFD9C  4E800020             blr
 
-; 82AAFDA0  NuipTrueColorGetPlayer  (line unknown)
+; 82AAFDA0  ?NuipTrueColorGetPlayer@TrueColor@@YAXW4_NUIP_CAMERA_OWNER@@PAK@Z  (line unknown)
   82AAFDA0  3D6084EF             lis r11,-0x7b11
   82AAFDA4  1D430030             mulli r10,r3,0x30
   82AAFDA8  396B4DD8             addi r11,r11,0x4dd8
@@ -417,6 +452,46 @@ LAB_82aafe5c:
 ; 82AAFE98  ?NuipGetTrueColorInfo@TrueColor@@YAJW4_NUIP_CAMERA_OWNER@@KPAXKPAK@Z  (line unknown)
   82AAFE98  7D8802A6             mfspr r12,LR
   82AAFE9C  48250B95             bl 0x82d00a30
+  82AAFEA0  9421FF70             stwu r1,-0x90(r1)
+  82AAFEA4  3FE084EF             lis r31,-0x7b11
+  82AAFEA8  7C7E1B78             or r30,r3,r3
+  82AAFEAC  7C9D2378             or r29,r4,r4
+  82AAFEB0  7CBC2B78             or r28,r5,r5
+  82AAFEB4  7CDB3378             or r27,r6,r6
+  82AAFEB8  817F4DD4             lwz r11,0x4dd4(r31)
+  82AAFEBC  7CFA3B78             or r26,r7,r7
+  82AAFEC0  2B0B0000             cmplwi cr6,r11,0x0
+  82AAFEC4  409A0034             bne cr6,0x82aafef8
+  82AAFEC8  3D608219             lis r11,-0x7de7
+  82AAFECC  386BAF94             subi r3,r11,0x506c
+  82AAFED0  480B71C9             bl 0x82b67098
+  82AAFED4  28030000             cmplwi r3,0x0
+  82AAFED8  41820014             beq 0x82aafeec
+  82AAFEDC  388008DF             li r4,0x8df
+  82AAFEE0  480B7021             bl 0x82b66f00
+  82AAFEE4  907F4DD4             stw r3,0x4dd4(r31)
+  82AAFEE8  48000008             b 0x82aafef0
+LAB_82aafeec:
+  82AAFEEC  807F4DD4             lwz r3,0x4dd4(r31)
+LAB_82aafef0:
+  82AAFEF0  2B030000             cmplwi cr6,r3,0x0
+  82AAFEF4  419A0028             beq cr6,0x82aaff1c
+LAB_82aafef8:
+  82AAFEF8  817F4DD4             lwz r11,0x4dd4(r31)
+  82AAFEFC  7F47D378             or r7,r26,r26
+  82AAFF00  7F66DB78             or r6,r27,r27
+  82AAFF04  7F85E378             or r5,r28,r28
+  82AAFF08  7FA4EB78             or r4,r29,r29
+  82AAFF0C  7FC3F378             or r3,r30,r30
+  82AAFF10  7D6903A6             mtspr CTR,r11
+  82AAFF14  4E800421             bctrl
+  82AAFF18  4800000C             b 0x82aaff24
+LAB_82aaff1c:
+  82AAFF1C  3C608000             lis r3,-0x8000
+  82AAFF20  60634001             ori r3,r3,0x4001
+LAB_82aaff24:
+  82AAFF24  38210090             addi r1,r1,0x90
+  82AAFF28  48250B58             b 0x82d00a80
 
 ; 82AAFF30  ??0NUIP_TRUECOLOR_STATE@TrueColor@@QAA@XZ  (line unknown)
   82AAFF30  39400002             li r10,0x2

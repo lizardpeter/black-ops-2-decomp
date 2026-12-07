@@ -122,29 +122,28 @@ undefined4 _G_GetClientArchiveTime__YAHW4ClientNum_t___Z(uint param_1)
 }
 
 
-// 826A4650  G_SetClientArchiveTime  (line unknown)
-// global DAT_84021848 84021848 HighGlobal ClientNum_t (4)
+// 826A4650  ?G_SetClientArchiveTime@@YAXW4ClientNum_t@@H@Z  (line unknown)
+// global DAT_84021848 84021848 HighGlobal uint (4)
 // global _level 84021800 HighGlobal int (4)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
-/* void __cdecl G_SetClientArchiveTime(enum ClientNum_t,int) */
 
-void G_SetClientArchiveTime(ClientNum_t param_1,int param_2)
+void _G_SetClientArchiveTime__YAXW4ClientNum_t__H_Z(uint param_1,undefined4 param_2)
 
 {
   undefined8 in_r0;
   char cVar1;
-  ClientNum_t CStack00000014;
-  int iStack0000001c;
+  uint uStack00000014;
+  undefined4 uStack0000001c;
   
-  CStack00000014 = param_1;
-  iStack0000001c = param_2;
+  uStack00000014 = param_1;
+  uStack0000001c = param_2;
   if ((DAT_84021848 <= param_1) &&
      (cVar1 = Assert_MyHandler(0xffffffff8206fd90,0x337,0,0xffffffff820623d8,0xffffffff82062410,
                                param_1,DAT_84021848), cVar1 == '\0')) {
     trapWord(0x1f,in_r0,0x16);
   }
-  *(int *)(_level + CStack00000014 * 0x57f8 + 0x5420) = iStack0000001c;
+  *(undefined4 *)(_level + uStack00000014 * 0x57f8 + 0x5420) = uStack0000001c;
   return;
 }
 

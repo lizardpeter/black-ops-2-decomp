@@ -85,51 +85,44 @@ undefined4 _R_GetKerningAmount__YAHPAUFont_s__HH_Z(int param_1,uint param_2,uint
 }
 
 
-// 82C64638  R_FontGetRandomLetter  (line unknown)
+// 82C64638  ?R_FontGetRandomLetter@@YA?BIPAUFont_s@@H@Z  (line unknown)
 
-/* unsigned int const __cdecl R_FontGetRandomLetter(struct Font_s *,int) */
-
-uint R_FontGetRandomLetter(Font_s *param_1,int param_2)
+char _R_FontGetRandomLetter__YA_BIPAUFont_s__H_Z(undefined8 param_1,undefined4 param_2)
 
 {
   ulonglong uVar1;
   ulonglong uVar2;
-  int iStack0000001c;
+  undefined4 uStack0000001c;
   
-  iStack0000001c = param_2;
+  uStack0000001c = param_2;
   uVar2 = _RandWithSeed__YAHPAH_Z(&stack0x0000001c);
   uVar1 = (uVar2 & 0xffffffff) * 0x8421085;
-  return (uint)"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz1234567890"
-               [(int)uVar2 +
-                ((uint)((int)((uVar2 - (uVar1 >> 0x20) & 0xffffffff) >> 1) + (int)(uVar1 >> 0x20))
-                >> 5) * -0x3e];
+  return "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz1234567890"
+         [(int)uVar2 +
+          ((uint)((int)((uVar2 - (uVar1 >> 0x20) & 0xffffffff) >> 1) + (int)(uVar1 >> 0x20)) >> 5) *
+          -0x3e];
 }
 
 
-// 82C64698  R_FontGetRandomNumberCharacter  (line unknown)
+// 82C64698  ?R_FontGetRandomNumberCharacter@@YA?BIPAUFont_s@@H@Z  (line unknown)
 
-/* unsigned int const __cdecl R_FontGetRandomNumberCharacter(struct Font_s *,int) */
-
-uint R_FontGetRandomNumberCharacter(Font_s *param_1,int param_2)
+char _R_FontGetRandomNumberCharacter__YA_BIPAUFont_s__H_Z(undefined8 param_1,undefined4 param_2)
 
 {
   ulonglong uVar1;
   ulonglong uVar2;
-  int iStack0000001c;
+  undefined4 uStack0000001c;
   
-  iStack0000001c = param_2;
+  uStack0000001c = param_2;
   uVar2 = _RandWithSeed__YAHPAH_Z(&stack0x0000001c);
   uVar1 = (uVar2 & 0xffffffff) / 9;
-  return (uint)"023456789"[(int)uVar2 - ((int)uVar1 + (int)(uVar1 << 3))];
+  return "023456789"[(int)uVar2 - ((int)uVar1 + (int)(uVar1 << 3))];
 }
 
 
-// 82C646F0  TRACK_r_font  (line unknown)
+// 82C646F0  ?TRACK_r_font@@YAXXZ  (line unknown)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* void __cdecl TRACK_r_font(void) */
-
-void TRACK_r_font(void)
+void _TRACK_r_font__YAXXZ(void)
 
 {
   return;
@@ -157,8 +150,27 @@ Font_s * R_RegisterFont(char *param_1,int param_2)
 void _R_NormalizedTextScale__YAMPAUFont_s__M_Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined8 in_r0;
+  int iVar1;
+  char cVar2;
+  double extraout_f1;
+  double dVar3;
+  
+  iVar1 = __savegprlr_29();
+  dVar3 = extraout_f1;
+  if (iVar1 == 0) {
+    cVar2 = Assert_MyHandler(0xffffffff82223794,0xca,0,0xffffffff82223838,0xffffffff8225c6da);
+    if (cVar2 == '\0') {
+      trapWord(0x1f,in_r0,0x16);
+    }
+  }
+  if ((*(int *)(iVar1 + 4) < 1) &&
+     (cVar2 = Assert_MyHandler(0xffffffff82223794,0xcb,0,0xffffffff82223820,0xffffffff8225c6da),
+     cVar2 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  __restgprlr_29((double)((float)(dVar3 * 48.0) / (float)(longlong)*(int *)(iVar1 + 4)));
+  return;
 }
 
 
@@ -204,11 +216,94 @@ void _GetButtonProperties__YAXW4LocalClientNum_t__PBDPAUFont_s__PAH3_Z
 
 // 82C648E0  ?R_TextWidth@@YAHW4LocalClientNum_t@@PBDHPAUFont_s@@@Z  (line unknown)
 
-void _R_TextWidth__YAHW4LocalClientNum_t__PBDHPAUFont_s___Z(void)
+void _R_TextWidth__YAHW4LocalClientNum_t__PBDHPAUFont_s___Z
+               (undefined8 param_1,ulonglong param_2,int param_3,ulonglong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_25();
+  char cVar1;
+  undefined8 in_r0;
+  undefined8 uVar2;
+  char cVar5;
+  ulonglong uVar3;
+  int iVar4;
+  int iVar6;
+  longlong lVar7;
+  longlong lVar8;
+  char *in_stack_0000001c;
+  uint local_50;
+  int local_4c [19];
+  
+  uVar2 = __savegprlr_25();
+  in_stack_0000001c = (char *)param_2;
+  if (((param_2 & 0xffffffff) == 0) &&
+     (cVar5 = Assert_MyHandler(0xffffffff82223794,0xf7,0,0xffffffff8200a59c,0xffffffff8225c6da),
+     cVar5 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if (((param_4 & 0xffffffff) == 0) &&
+     (cVar5 = Assert_MyHandler(0xffffffff82223794,0xf8,0,0xffffffff82223838,0xffffffff8225c6da),
+     cVar5 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  lVar8 = 0;
+  lVar7 = 0;
+  if (param_3 < 1) {
+    param_3 = 0x7fffffff;
+  }
+  iVar6 = 0;
+  cVar5 = *in_stack_0000001c;
+  do {
+    if ((cVar5 == '\0') || (param_3 <= iVar6)) {
+      __restgprlr_25(lVar7);
+      return;
+    }
+    uVar3 = _SEH_ReadCharFromString__YAIPAPBD_Z(&stack0x0000001c);
+    if (((uVar3 & 0xffffffff) != 0x15) && ((uVar3 & 0xffffffff) != 0x14)) {
+      if (((uVar3 & 0xffffffff) == 0xd) || ((uVar3 & 0xffffffff) == 10)) {
+        lVar8 = 0;
+      }
+      else if ((uVar3 & 0xffffffff) == 0x5e) {
+        if (((in_stack_0000001c == (char *)0x0) || (cVar5 = *in_stack_0000001c, cVar5 == '^')) ||
+           (((cVar5 < '0' || ('9' < cVar5)) && ((cVar5 == '^' || (cVar5 != 'F')))))) {
+          cVar5 = *in_stack_0000001c;
+          if ((cVar5 == 'C') &&
+             ((((in_stack_0000001c + 1 != (char *)0x0 &&
+                (cVar1 = in_stack_0000001c[1], cVar1 != '^')) && ('/' < cVar1)) && (cVar1 < ':'))))
+          {
+            in_stack_0000001c = in_stack_0000001c + 2;
+          }
+          else if (cVar5 == 'L') {
+            in_stack_0000001c = in_stack_0000001c + 1;
+          }
+          else {
+            if (cVar5 != 'B') goto LAB_82c64ad0;
+            local_4c[0] = 0;
+            local_50 = 0;
+            _GetButtonProperties__YAXW4LocalClientNum_t__PBDPAUFont_s__PAH3_Z
+                      (uVar2,in_stack_0000001c,param_4,local_4c,&local_50);
+            lVar8 = (ulonglong)local_50 + lVar8;
+            in_stack_0000001c = in_stack_0000001c + local_4c[0];
+            if ((int)lVar7 < (int)lVar8) {
+              lVar7 = lVar8;
+            }
+          }
+        }
+        else {
+          in_stack_0000001c = in_stack_0000001c + 1;
+        }
+      }
+      else {
+LAB_82c64ad0:
+        iVar4 = _R_GetCharacterGlyph__YAPBUGlyph__PAUFont_s__I_Z(param_4,uVar3);
+        lVar8 = (ulonglong)*(byte *)(iVar4 + 4) + lVar8;
+        if ((int)lVar7 < (int)lVar8) {
+          lVar7 = lVar8;
+        }
+        iVar6 = iVar6 + 1;
+      }
+    }
+    cVar5 = *in_stack_0000001c;
+  } while( true );
 }
 
 
@@ -231,20 +326,190 @@ undefined4 _R_TextHeight__YAHPAUFont_s___Z(int param_1)
 
 // 82C64B80  ?R_TextLineWrapPosition@@YAPBDPBDHHPAUFont_s@@M@Z  (line unknown)
 
-void _R_TextLineWrapPosition__YAPBDPBDHHPAUFont_s__M_Z(void)
+void _R_TextLineWrapPosition__YAPBDPBDHHPAUFont_s__M_Z
+               (undefined8 param_1,int param_2,int param_3,ulonglong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_24();
+  bool bVar1;
+  undefined8 in_r0;
+  char *pcVar3;
+  char cVar6;
+  ulonglong uVar2;
+  int iVar4;
+  char *pcVar5;
+  uint uVar7;
+  char *pcVar8;
+  char *pcVar9;
+  int iVar10;
+  double extraout_f1;
+  double dVar11;
+  char *local_80 [2];
+  longlong local_78;
+  longlong local_70;
+  longlong local_68;
+  longlong local_60;
+  
+  pcVar3 = (char *)__savegprlr_24();
+  dVar11 = extraout_f1;
+  if ((pcVar3 == (char *)0x0) &&
+     (cVar6 = Assert_MyHandler(0xffffffff82223794,400,0,0xffffffff8200a59c,0xffffffff8225c6da),
+     cVar6 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  iVar10 = 0;
+  if (param_2 < 1) {
+    param_2 = 0x7fffffff;
+  }
+  pcVar8 = (char *)0x0;
+  cVar6 = *pcVar3;
+  local_80[0] = pcVar3;
+  pcVar5 = (char *)0x0;
+  while (pcVar9 = local_80[0], cVar6 != '\0') {
+    uVar2 = _SEH_ReadCharFromString__YAIPAPBD_Z(local_80);
+    if ((uVar2 & 0xffffffff) == 0xd) {
+      iVar10 = 0;
+    }
+    else {
+      if ((uVar2 & 0xffffffff) == 10) {
+        __restgprlr_24(local_80[0]);
+        return;
+      }
+      if ((uVar2 & 0xffffffff) == 0x5e) {
+        if (((local_80[0] == (char *)0x0) || (cVar6 = *local_80[0], cVar6 == '^')) ||
+           (((cVar6 < '0' || ('9' < cVar6)) && ((cVar6 == '^' || (cVar6 != 'F')))))) {
+          if ((*local_80[0] != 'H') && (*local_80[0] != 'I')) goto LAB_82c64cf4;
+          if ((param_4 & 0xffffffff) != 0) {
+            uVar7 = (local_80[0][1] + -0x10) * *(int *)((int)param_4 + 4) + 0x10;
+            iVar10 = ((int)uVar7 >> 5) + (uint)((int)uVar7 < 0 && (uVar7 & 0x1f) != 0) + iVar10;
+          }
+          if (pcVar9 != pcVar3) {
+            pcVar8 = pcVar9;
+          }
+          local_80[0] = local_80[0] + local_80[0][3] + 4;
+        }
+        else {
+          local_80[0] = local_80[0] + 1;
+        }
+      }
+      else {
+LAB_82c64cf4:
+        if ((param_4 & 0xffffffff) != 0) {
+          iVar4 = _R_GetCharacterGlyph__YAPBUGlyph__PAUFont_s__I_Z(param_4,uVar2);
+          iVar10 = (uint)*(byte *)(iVar4 + 4) + iVar10;
+        }
+        if (pcVar9 != pcVar3) {
+          if ((uVar2 & 0xffffffff) < 0x100) {
+            iVar4 = isspace((int)uVar2);
+            bVar1 = true;
+            if (iVar4 == 0) goto LAB_82c64d3c;
+          }
+          else {
+LAB_82c64d3c:
+            bVar1 = false;
+          }
+          if (bVar1) {
+            pcVar8 = pcVar9;
+          }
+        }
+      }
+      if (pcVar8 != (char *)0x0) {
+        local_78 = (longlong)param_3;
+        local_70 = (longlong)iVar10;
+        if ((float)local_78 < (float)((double)local_70 * dVar11)) {
+          __restgprlr_24(pcVar8);
+          return;
+        }
+      }
+      if (param_2 < (int)local_80[0] - (int)pcVar3) goto LAB_82c64e14;
+      local_60 = (longlong)param_3;
+      local_68 = (longlong)iVar10;
+      if ((float)local_60 < (float)((double)local_68 * dVar11)) goto LAB_82c64e20;
+    }
+    pcVar5 = pcVar9;
+    cVar6 = *local_80[0];
+  }
+  pcVar9 = pcVar5;
+  pcVar5 = local_80[0];
+  if ((int)local_80[0] - (int)pcVar3 == param_2) {
+LAB_82c64e14:
+    pcVar5 = pcVar8;
+    if (pcVar8 == (char *)0x0) {
+LAB_82c64e20:
+      __restgprlr_24(pcVar9);
+      return;
+    }
+  }
+  __restgprlr_24(pcVar5);
+  return;
 }
 
 
 // 82C64E30  ?R_ConsoleTextWidth@@YAHPBDHHHPAUFont_s@@@Z  (line unknown)
 
-void _R_ConsoleTextWidth__YAHPBDHHHPAUFont_s___Z(void)
+void _R_ConsoleTextWidth__YAHPBDHHHPAUFont_s___Z
+               (undefined8 param_1,longlong param_2,ulonglong param_3,int param_4,undefined8 param_5
+               )
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_26();
+  uint uVar1;
+  uint uVar2;
+  int iVar3;
+  undefined8 in_r0;
+  longlong lVar4;
+  char cVar7;
+  ulonglong uVar5;
+  int iVar6;
+  ulonglong uVar8;
+  char *pcVar9;
+  uint uVar10;
+  longlong lVar11;
+  ulonglong uVar12;
+  uint local_40 [16];
+  
+  lVar4 = __savegprlr_26();
+  uVar12 = param_2 - 1;
+  uVar1 = (uint)uVar12;
+  if (((uVar1 & (uint)param_2) != 0) &&
+     (cVar7 = Assert_MyHandler(0xffffffff82223794,0x1df,0,0xffffffff82223840,0xffffffff8225c6da),
+     cVar7 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  uVar10 = (uint)param_3;
+  uVar2 = uVar10 + param_4;
+  lVar11 = 0;
+  do {
+    if (uVar10 == (uVar2 & uVar1)) {
+      __restgprlr_26(lVar11);
+      return;
+    }
+    iVar3 = (int)param_3;
+    iVar6 = (int)lVar4;
+    uVar5 = _SEH_DecodeLetter__YAIEEEPAH_Z
+                      (*(undefined1 *)(iVar3 + iVar6),*(undefined1 *)((iVar3 + 1U & uVar1) + iVar6),
+                       *(undefined1 *)((iVar3 + 2U & uVar1) + iVar6),local_40);
+    param_3 = local_40[0] + param_3 & uVar12;
+    if ((uVar5 & 0xffffffff) == 0x5e) {
+      uVar8 = param_3 + lVar4;
+      pcVar9 = (char *)uVar8;
+      if (((((uVar8 == 0) || (cVar7 = *pcVar9, cVar7 == '^')) || (cVar7 < '0')) || ('9' < cVar7)) &&
+         ((((uVar8 & 0xffffffff) == 0 || (*pcVar9 == '^')) || (*pcVar9 != 'F')))) {
+        if ((*pcVar9 != 'H') && (*pcVar9 != 'I')) goto LAB_82c64f90;
+        uVar10 = (*(char *)(((int)param_3 + 1U & uVar1) + iVar6) + -0x10) *
+                 *(int *)((int)param_5 + 4) + 0x10;
+        param_3 = (longlong)*(char *)((int)param_3 + iVar6 + 3) + param_3 + 4 & uVar12;
+        uVar5 = (longlong)((int)uVar10 >> 5) + (ulonglong)((int)uVar10 < 0 && (uVar10 & 0x1f) != 0);
+        goto LAB_82c64f9c;
+      }
+      param_3 = param_3 + 1 & uVar12;
+    }
+    else {
+LAB_82c64f90:
+      iVar6 = _R_GetCharacterGlyph__YAPBUGlyph__PAUFont_s__I_Z(param_5,uVar5);
+      uVar5 = (ulonglong)*(byte *)(iVar6 + 4);
+LAB_82c64f9c:
+      lVar11 = uVar5 + lVar11;
+    }
+    uVar10 = (uint)param_3;
+  } while( true );
 }
 

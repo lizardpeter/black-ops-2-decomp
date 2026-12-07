@@ -2,32 +2,234 @@
 
 // 82AC1818  ?NuiWaveTransformWorldToStdScreen@@YAXU__vector4@@PAH1@Z  (line unknown)
 
-/* WARNING: Control flow encountered bad instruction data */
-
-void _NuiWaveTransformWorldToStdScreen__YAXU__vector4__PAH1_Z(void)
+void _NuiWaveTransformWorldToStdScreen__YAXU__vector4__PAH1_Z(int *param_1,int *param_2)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  float in_vr1_32_0;
+  float in_vr1_32_1;
+  float in_vr1_32_2;
+  
+  if (in_vr1_32_2 != 0.0) {
+    *param_1 = (int)(in_vr1_32_0 * 285.6296 * (1.0 / in_vr1_32_2) + 160.0);
+    *param_2 = (int)-(in_vr1_32_1 * 285.6296 * (1.0 / in_vr1_32_2) - 120.0);
+    return;
+  }
+  *param_1 = 0;
+  *param_2 = 0;
+  return;
 }
 
 
 // 82AC1898  ?NuiSkeletonScore@@YAXPBU_NUI_SKELETON_DATA@@U__vector4@@PAU_NUI_SKELETON_SCORE@@@Z  (line unknown)
+// global ___vmx@0000000000000000bf80000000000000 8218b500 HighGlobal undefined1[16] (16)
 
-void _NuiSkeletonScore__YAXPBU_NUI_SKELETON_DATA__U__vector4__PAU_NUI_SKELETON_SCORE___Z(void)
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* WARNING: Restarted to delay deadcode elimination for space: stack */
+
+void _NuiSkeletonScore__YAXPBU_NUI_SKELETON_DATA__U__vector4__PAU_NUI_SKELETON_SCORE___Z
+               (undefined8 param_1,longlong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  float fVar1;
+  int *piVar2;
+  int *_Dst;
+  int *piVar3;
+  uint uVar4;
+  longlong lVar5;
+  double dVar6;
+  double dVar7;
+  double dVar8;
+  undefined1 in_vs33 [16];
+  undefined1 auVar9 [16];
+  undefined1 auVar10 [16];
+  undefined1 auVar11 [16];
+  undefined1 auVar12 [16];
+  undefined1 auVar13 [16];
+  undefined1 auVar14 [16];
+  int local_70 [4];
+  undefined1 local_60 [16];
+  float local_50;
+  
+  piVar2 = (int *)__savegprlr_28();
+  _Dst = (int *)param_2;
+  memset(_Dst,0,0x3c);
+  *_Dst = *piVar2;
+  _Dst[1] = *piVar2;
+  if (*piVar2 == 2) {
+    uVar4 = 0;
+    piVar3 = &DAT_82eb1914;
+    lVar5 = 0xb;
+    do {
+      if (piVar2[*piVar3 + 0x58] != 2) {
+        uVar4 = uVar4 + 1;
+      }
+      piVar3 = piVar3 + 1;
+      lVar5 = lVar5 + -1;
+    } while (lVar5 != 0);
+    _Dst[3] = 0;
+    local_70[0] = 0;
+    _Dst[2] = (int)(float)uVar4;
+    param_2 = param_2 + 0xc;
+    _NuiWaveTransformWorldToStdScreen__YAXU__vector4__PAH1_Z(local_70,local_60);
+    fVar1 = (float)(longlong)(0xa0 - local_70[0]) * 0.00625;
+    _Dst[4] = (int)fVar1;
+    _Dst[5] = (uint)(0.7 <= ABS(fVar1));
+    _Dst[6] = piVar2[6];
+    dVar7 = 1.0;
+    _Dst[7] = (uint)((float)piVar2[6] <= 1.0);
+    auVar11 = ZEXT416(1);
+    auVar9 = ZEXT416(0);
+    auVar10 = vectorConvertFromSignedFixedPointWord
+                        (auVar11 | auVar11 << 0x20 | auVar11 << 0x40 | auVar11 << 0x60,1);
+    dVar8 = 0.0;
+    auVar13 = vectorSubtractFloatingPoint
+                        (*(undefined1 (*) [16])((uint)(piVar2 + 0x28) & 0xfffffff0),
+                         *(undefined1 (*) [16])((uint)(piVar2 + 0x18) & 0xfffffff0));
+    auVar11 = vectorMultiplyFloatingPoint
+                        ((in_vs33 >> ZEXT116(0x40)) << 0x60 |
+                         (in_vs33 >> ZEXT116(0x20) & (undefined1  [16])0xffffffff) << 0x40 |
+                         (in_vs33 >> ZEXT116(0x60)) << 0x20 |
+                         in_vs33 >> ZEXT116(0) & (undefined1  [16])0xffffffff,
+                         (auVar13 >> ZEXT116(0x20)) << 0x60 |
+                         (auVar13 >> ZEXT116(0x60) & (undefined1  [16])0xffffffff) << 0x40 |
+                         (auVar13 >> ZEXT116(0x40)) << 0x20 |
+                         auVar13 >> ZEXT116(0) & (undefined1  [16])0xffffffff);
+    vectorNegativeMultiplySubtractFloatingPoint
+              ((in_vs33 >> ZEXT116(0x20)) << 0x60 |
+               (in_vs33 >> ZEXT116(0x60) & (undefined1  [16])0xffffffff) << 0x40 |
+               (in_vs33 >> ZEXT116(0x40)) << 0x20 |
+               in_vs33 >> ZEXT116(0) & (undefined1  [16])0xffffffff,
+               (auVar13 >> ZEXT116(0x40)) << 0x60 |
+               (auVar13 >> ZEXT116(0x20) & (undefined1  [16])0xffffffff) << 0x40 |
+               (auVar13 >> ZEXT116(0x60)) << 0x20 |
+               auVar13 >> ZEXT116(0) & (undefined1  [16])0xffffffff,auVar11);
+    auVar14 = vectorDotProduct3FloatingPoint(local_60,local_60);
+    auVar11 = vectorReciprocalSquareRootEstimateFloatingPoint(auVar14);
+    auVar12 = vectorMultiplyFloatingPoint(auVar14,auVar10);
+    auVar9 = vectorCompareEqualToFloatingPoint
+                       (auVar14,auVar9 | auVar9 << 0x20 | auVar9 << 0x40 | auVar9 << 0x60);
+    auVar13 = vectorMultiplyFloatingPoint(auVar11,auVar11);
+    auVar10 = vectorNegativeMultiplySubtractFloatingPoint(auVar12,auVar13,auVar10);
+    auVar11 = vectorMultiplyAddFloatingPoint(auVar11,auVar10,auVar11);
+    auVar11 = vectorMultiplyFloatingPoint(local_60,auVar11);
+    auVar11 = vectorConditionalSelect(auVar11,auVar14,auVar9);
+    auVar11 = vectorDotProduct3FloatingPoint(auVar11,___vmx_0000000000000000bf80000000000000);
+    local_50 = auVar11._0_4_;
+    dVar6 = (double)local_50;
+    if (((dVar6 < -1.0) || (dVar6 <= 1.0)) && (dVar7 = dVar6, dVar6 < -1.0)) {
+      dVar7 = -1.0;
+    }
+    dVar7 = acos(dVar7);
+    _Dst[10] = (int)(float)dVar8;
+    _Dst[9] = 0;
+    uVar4 = 0;
+    _Dst[0xb] = 0;
+    _Dst[8] = (int)((float)dVar7 * 57.295776);
+    do {
+      if (*(int *)param_2 == 1) {
+        _Dst[1] = 1;
+        break;
+      }
+      uVar4 = uVar4 + 1;
+      param_2 = param_2 + 8;
+    } while (uVar4 < 5);
+  }
+  __restgprlr_28();
+  return;
 }
 
 
 // 82AC1B18  ?NuiSkeletonScoreUpdate@@YAJPBU_NUI_SKELETON_FRAME@@PAU_NUI_SKELETON_FRAME_SCORES@@@Z  (line unknown)
 
-void _NuiSkeletonScoreUpdate__YAJPBU_NUI_SKELETON_FRAME__PAU_NUI_SKELETON_FRAME_SCORES___Z(void)
+void _NuiSkeletonScoreUpdate__YAJPBU_NUI_SKELETON_FRAME__PAU_NUI_SKELETON_FRAME_SCORES___Z
+               (undefined8 param_1,longlong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_21();
+  int iVar1;
+  void *_Dst;
+  int iVar2;
+  uint uVar3;
+  longlong lVar4;
+  ulonglong uVar5;
+  uint *puVar6;
+  uint uVar7;
+  ulonglong uVar8;
+  uint *puVar9;
+  int *piVar10;
+  uint local_70 [28];
+  
+  iVar1 = __savegprlr_21();
+  local_70[0] = 0xffffffff;
+  local_70[1] = 0xffffffff;
+  uVar5 = 0;
+  local_70[2] = 0xffffffff;
+  iVar2 = 0;
+  local_70[3] = 0xffffffff;
+  uVar3 = 0;
+  puVar6 = local_70 + 1;
+  piVar10 = (int *)(iVar1 + 0x30);
+  do {
+    if (*piVar10 == 2) {
+      uVar7 = 0;
+      lVar4 = param_2 + 0x30;
+      do {
+        if (piVar10[1] == *(int *)lVar4) {
+          local_70[uVar7] = uVar3;
+          break;
+        }
+        uVar7 = uVar7 + 1;
+        lVar4 = lVar4 + 0x3c;
+      } while (uVar7 < 2);
+      if (uVar7 == 2) {
+        puVar6 = puVar6 + 1;
+        *puVar6 = uVar3;
+        iVar2 = iVar2 + 1;
+      }
+      uVar5 = uVar5 + 1;
+    }
+    uVar3 = uVar3 + 1;
+    piVar10 = piVar10 + 0x70;
+    if (5 < uVar3) {
+      _Dst = (void *)param_2;
+      if ((((uVar5 & 0xffffffff) == 1) && (iVar2 == 0)) && (local_70[0] == 0xffffffff)) {
+        memcpy(_Dst,(void *)((int)_Dst + 0x3c),0x3c);
+        memset((void *)((int)_Dst + 0x3c),0,0x3c);
+        local_70[0] = local_70[1];
+      }
+      if ((uVar5 & 0xffffffff) != 0) {
+        puVar9 = local_70;
+        puVar6 = local_70 + 1;
+        param_2 = param_2 + 0x30;
+        uVar8 = uVar5;
+        do {
+          uVar3 = *puVar9;
+          if (uVar3 == 0xffffffff) {
+            puVar6 = puVar6 + 1;
+            *puVar9 = *puVar6;
+          }
+          uVar7 = (uint)(uVar3 == 0xffffffff);
+          uVar3 = *puVar9;
+          piVar10 = (int *)param_2;
+          iVar2 = uVar3 * 0x1c0 + iVar1;
+          if ((*piVar10 != 0) && (*(int *)(iVar2 + 0x34) != *piVar10)) {
+            memset(piVar10 + -0xc,0,0x3c);
+            uVar7 = 1;
+          }
+          _NuiSkeletonScore__YAXPBU_NUI_SKELETON_DATA__U__vector4__PAU_NUI_SKELETON_SCORE___Z
+                    (iVar2 + 0x30,param_2 + -0x30);
+          iVar2 = *(int *)(iVar2 + 0x34);
+          piVar10[1] = uVar3;
+          uVar8 = uVar8 - 1;
+          piVar10[2] = uVar7;
+          puVar9 = puVar9 + 1;
+          *piVar10 = iVar2;
+          param_2 = param_2 + 0x3c;
+        } while (uVar8 != 0);
+      }
+      *(int *)((int)_Dst + 0x168) = (int)uVar5;
+      __restgprlr_21(0);
+      return;
+    }
+  } while( true );
 }
 

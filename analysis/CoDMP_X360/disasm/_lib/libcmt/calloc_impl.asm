@@ -3,3 +3,57 @@
 ; 82D17680  _calloc_impl  (line unknown)
   82D17680  7D8802A6             mfspr r12,LR
   82D17684  4BFE93B5             bl 0x82d00a38
+  82D17688  9421FF80             stwu r1,-0x80(r1)
+  82D1768C  7CBC2B78             or r28,r5,r5
+  82D17690  3BC0F000             li r30,-0x1000
+  82D17694  2B030000             cmplwi cr6,r3,0x0
+  82D17698  419A002C             beq cr6,0x82d176c4
+  82D1769C  7D7E1B96             divwu r11,r30,r3
+  82D176A0  0CC30000             twllei r3,0x0
+  82D176A4  7F0B2040             cmplw cr6,r11,r4
+  82D176A8  4098001C             bge cr6,0x82d176c4
+  82D176AC  4BFF2FCD             bl 0x82d0a678
+  82D176B0  7C6B1B78             or r11,r3,r3
+  82D176B4  3940000C             li r10,0xc
+  82D176B8  38600000             li r3,0x0
+  82D176BC  914B0000             stw r10,0x0(r11)
+  82D176C0  4800007C             b 0x82d1773c
+LAB_82d176c4:
+  82D176C4  7FE321D7             mullw. r31,r3,r4
+  82D176C8  40820008             bne 0x82d176d0
+  82D176CC  3BE00001             li r31,0x1
+LAB_82d176d0:
+  82D176D0  3FA0853B             lis r29,-0x7ac5
+LAB_82d176d4:
+  82D176D4  38600000             li r3,0x0
+  82D176D8  7F1FF040             cmplw cr6,r31,r30
+  82D176DC  4199001C             bgt cr6,0x82d176f8
+  82D176E0  4BE5ACD9             bl 0x82b723b8
+  82D176E4  38800008             li r4,0x8
+  82D176E8  7FE5FB78             or r5,r31,r31
+  82D176EC  4BE5398D             bl 0x82b6b078
+  82D176F0  28030000             cmplwi r3,0x0
+  82D176F4  40820048             bne 0x82d1773c
+LAB_82d176f8:
+  82D176F8  817D661C             lwz r11,0x661c(r29)
+  82D176FC  2F0B0000             cmpwi cr6,r11,0x0
+  82D17700  419A002C             beq cr6,0x82d1772c
+  82D17704  7FE3FB78             or r3,r31,r31
+  82D17708  4BFFE371             bl 0x82d15a78
+  82D1770C  2C030000             cmpwi r3,0x0
+  82D17710  4082FFC4             bne 0x82d176d4
+  82D17714  2B1C0000             cmplwi cr6,r28,0x0
+  82D17718  419A000C             beq cr6,0x82d17724
+  82D1771C  3960000C             li r11,0xc
+  82D17720  917C0000             stw r11,0x0(r28)
+LAB_82d17724:
+  82D17724  38600000             li r3,0x0
+  82D17728  48000014             b 0x82d1773c
+LAB_82d1772c:
+  82D1772C  2B1C0000             cmplwi cr6,r28,0x0
+  82D17730  419A000C             beq cr6,0x82d1773c
+  82D17734  3960000C             li r11,0xc
+  82D17738  917C0000             stw r11,0x0(r28)
+LAB_82d1773c:
+  82D1773C  38210080             addi r1,r1,0x80
+  82D17740  4BFE9348             b 0x82d00a88

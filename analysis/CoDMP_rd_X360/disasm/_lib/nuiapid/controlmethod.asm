@@ -50,12 +50,12 @@ LAB_82f8ca90:
   82F8CAD4  D0060000             stfs f0,0x0(r6)
   82F8CAD8  4E800020             blr
 
-; 82F8CAE0  UpdateControllerState  (line unknown)
+; 82F8CAE0  ?UpdateControllerState@ControlMethod@TrueColor@@QAAJM@Z  (line unknown)
   82F8CAE0  D0230004             stfs f1,0x4(r3)
   82F8CAE4  38600000             li r3,0x0
   82F8CAE8  4E800020             blr
 
-; 82F8CAF0  GetAlpha  (line unknown)
+; 82F8CAF0  ?GetAlpha@ControlMethod@TrueColor@@AAAJMMAAM@Z  (line unknown)
   82F8CAF0  7D8802A6             mfspr r12,LR
   82F8CAF4  9181FFF8             stw r12,-0x8(r1)
   82F8CAF8  FBE1FFF0             std r31,-0x10(r1)
@@ -105,7 +105,7 @@ LAB_82f8cb84:
   82F8CB94  EBE1FFF0             ld r31,-0x10(r1)
   82F8CB98  4E800020             blr
 
-; 82F8CBA0  Initialize  (line unknown)
+; 82F8CBA0  ?Initialize@ControlMethod@TrueColor@@QAAJMMM@Z  (line unknown)
   82F8CBA0  3D408200             lis r10,-0x7e00
   82F8CBA4  7C6B1B78             or r11,r3,r3
   82F8CBA8  C00A2174             lfs f0,0x2174(r10)
@@ -126,7 +126,7 @@ LAB_82f8cbc0:
   82F8CBDC  D06B000C             stfs f3,0xc(r11)
   82F8CBE0  4E800020             blr
 
-; 82F8CBE8  GetControllerOutput  (line unknown)
+; 82F8CBE8  ?GetControllerOutput@ControlMethod@TrueColor@@QAAJMMAAM@Z  (line unknown)
   82F8CBE8  7D8802A6             mfspr r12,LR
   82F8CBEC  9181FFF8             stw r12,-0x8(r1)
   82F8CBF0  FBC1FFE8             std r30,-0x18(r1)

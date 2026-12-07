@@ -23,30 +23,23 @@ void _IsPlayerSeatedProposal_ST__YAHI_Z(undefined8 param_1)
 }
 
 
-// 82FA5F28  GetDownsampledLinearBGRMap  (line unknown)
+// 82FA5F28  ?GetDownsampledLinearBGRMap@ST@@YAPAUD3DTexture@@XZ  (line unknown)
 // global g_pPipeline 8563f1cc HighGlobal Pipeline * (4)
 
-/* struct D3DTexture * __cdecl ST::GetDownsampledLinearBGRMap(void) */
-
-D3DTexture * ST::GetDownsampledLinearBGRMap(void)
+void _GetDownsampledLinearBGRMap_ST__YAPAUD3DTexture__XZ(void)
 
 {
-  D3DTexture *pDVar1;
-  
-  pDVar1 = Pipeline::GetDownsampledLinearBGRMap(g_pPipeline);
-  return pDVar1;
+  _GetDownsampledLinearBGRMap_Pipeline_ST__QAAPAUD3DTexture__XZ(ST::g_pPipeline);
+  return;
 }
 
 
 // 82FA5F38  ?GetFloorPlane@ST@@YA?AU__vector4@@XZ  (line unknown)
 
-/* WARNING: Control flow encountered bad instruction data */
-
 void _GetFloorPlane_ST__YA_AU__vector4__XZ(void)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  return;
 }
 
 
@@ -74,41 +67,37 @@ double _EstimatePlayerArea_ST__YAMI_Z(int param_1)
 }
 
 
-// 82FA5FA0  GetLastFrameCentroids  (line unknown)
+// 82FA5FA0  ?GetLastFrameCentroids@ST@@YAXIPAU_XMFLOAT4@@@Z  (line unknown)
 // global g_pPipeline 8563f1cc HighGlobal Pipeline * (4)
 
-/* void __cdecl ST::GetLastFrameCentroids(unsigned int,struct _XMFLOAT4 *) */
-
-void ST::GetLastFrameCentroids(uint param_1,_XMFLOAT4 *param_2)
+void _GetLastFrameCentroids_ST__YAXIPAU_XMFLOAT4___Z(undefined8 param_1,undefined8 param_2)
 
 {
-  Pipeline::GetLastFrameCentroids(g_pPipeline,param_1,param_2);
+  _GetLastFrameCentroids_Pipeline_ST__QAAXIPAU_XMFLOAT4___Z(ST::g_pPipeline,param_1,param_2);
   return;
 }
 
 
-// 82FA5FB8  BeginBodyPartExtraction  (line unknown)
+// 82FA5FB8  ?BeginBodyPartExtraction@ST@@YAXI@Z  (line unknown)
 // global g_pPipeline 8563f1cc HighGlobal Pipeline * (4)
 
-/* void __cdecl ST::BeginBodyPartExtraction(unsigned int) */
-
-void ST::BeginBodyPartExtraction(uint param_1)
+void _BeginBodyPartExtraction_ST__YAXI_Z(undefined8 param_1)
 
 {
-  Pipeline::BeginBodyPartExtraction(g_pPipeline,param_1);
+  _BeginBodyPartExtraction_Pipeline_ST__QAAXI_Z(ST::g_pPipeline,param_1);
   return;
 }
 
 
-// 82FA5FC8  ExtractBodyPart  (line unknown)
+// 82FA5FC8  ?ExtractBodyPart@ST@@YAXW4STEXCentroidType@STEXEMPLAR@@PAU_XMFLOAT4@@@Z  (line unknown)
 // global g_pPipeline 8563f1cc HighGlobal Pipeline * (4)
 
-/* void __cdecl ST::ExtractBodyPart(enum STEXEMPLAR::STEXCentroidType,struct _XMFLOAT4 *) */
-
-void ST::ExtractBodyPart(STEXCentroidType param_1,_XMFLOAT4 *param_2)
+void _ExtractBodyPart_ST__YAXW4STEXCentroidType_STEXEMPLAR__PAU_XMFLOAT4___Z
+               (undefined8 param_1,undefined8 param_2)
 
 {
-  Pipeline::ExtractBodyPart(g_pPipeline,param_1,param_2);
+  _ExtractBodyPart_Pipeline_ST__QAAXW4STEXCentroidType_STEXEMPLAR__PAU_XMFLOAT4___Z
+            (ST::g_pPipeline,param_1,param_2);
   return;
 }
 
@@ -146,27 +135,22 @@ void _GetHeadProposals_ST__YAPAUSTHeadProposal__XZ(void)
 }
 
 
-// 82FA6010  SetPlayerScale  (line unknown)
+// 82FA6010  ?SetPlayerScale@ST@@YAXIIM@Z  (line unknown)
 // global g_pPipeline 8563f1cc HighGlobal Pipeline * (4)
 
-/* void __cdecl ST::SetPlayerScale(unsigned int,unsigned int,float) */
-
-void ST::SetPlayerScale(uint param_1,uint param_2,float param_3)
+void _SetPlayerScale_ST__YAXIIM_Z(undefined8 param_1,undefined8 param_2)
 
 {
-  Pipeline::SetPlayerScale(g_pPipeline,param_1,param_2,param_3);
+  _SetPlayerScale_Pipeline_ST__QAAXIIM_Z(ST::g_pPipeline,param_1,param_2);
   return;
 }
 
 
-// 82FA6028  ST_Uninitialize  (line unknown)
+// 82FA6028  ?ST_Uninitialize@@YAXXZ  (line unknown)
 // global g_pPipeline 8563f1cc HighGlobal Pipeline * (4)
 // global g_pDebugCallback 8563f1d0 HighGlobal IDebugCallback * (4)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* void __cdecl ST_Uninitialize(void) */
-
-void ST_Uninitialize(void)
+void _ST_Uninitialize__YAXXZ(void)
 
 {
   Pipeline *pPVar1;
@@ -218,13 +202,35 @@ _ST_TrackSkeleton_PreProcessing__YAKPAG0PAI0PAUST_UPFILTER_SEGDEPTH_LINE_TEXTURE
 
 
 // 82FA6170  ?ST_TrackSkeleton_PostProcessing@@YAKPAUSTPipelineProcessingState@@PAUD3DTexture@@1QAUSTHeadProposal@@PAU_ST_SKELETON_DATA@@PAU__vector4@@@Z  (line unknown)
+// global g_pPipeline 8563f1cc HighGlobal Pipeline * (4)
 
 void _ST_TrackSkeleton_PostProcessing__YAKPAUSTPipelineProcessingState__PAUD3DTexture__1QAUSTHeadProposal__PAU_ST_SKELETON_DATA__PAU__vector4___Z
-               (void)
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,ulonglong param_4,
+               ulonglong param_5,ulonglong param_6)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_24();
+  undefined8 in_r0;
+  undefined8 uVar1;
+  int iVar2;
+  
+  uVar1 = __savegprlr_24();
+  if ((((param_5 & 0xffffffff) != 0) && ((param_6 & 0xffffffff) != 0)) &&
+     (ST::g_pPipeline != (Pipeline *)0x0)) {
+    iVar2 = _IsSeated_Pipeline_ST__QAAHXZ();
+    if (((iVar2 != 0) && ((param_4 & 0xffffffff) == 0)) &&
+       (iVar2 = _CrtDbgReportW(2,0xffffffff821e6a00,0x13d,0,0xffffffff821e6a80), iVar2 == 1)) {
+      trapWord(0x1f,in_r0,0x16);
+    }
+    iVar2 = _IsSeated_Pipeline_ST__QAAHXZ(ST::g_pPipeline);
+    if ((iVar2 == 0) || ((param_4 & 0xffffffff) != 0)) {
+      _TrackSkeleton_PostProcessing_Pipeline_ST__QAAKPAUSTPipelineProcessingState__PAUD3DTexture__1QAUSTHeadProposal__KPAU_ST_SKELETON_DATA__PAU_XCAMERA_SKELETON__PAU__vector4___Z
+                (ST::g_pPipeline,uVar1,param_2,param_3,param_4,2,param_5,0);
+      __restgprlr_24(0);
+      return;
+    }
+  }
+  __restgprlr_24(0x57);
+  return;
 }
 
 
@@ -246,13 +252,11 @@ _ST_TrackSkeleton_CommitProcessingState__YAKPAUSTPipelineProcessingState___Z(und
 
 // 82FA62B0  ?ST_PlayerSearch@@YAKPAGPAU__vector4@@1MMIPAUSTIsland@@@Z  (line unknown)
 
-/* WARNING: Control flow encountered bad instruction data */
-
 void _ST_PlayerSearch__YAKPAGPAU__vector4__1MMIPAUSTIsland___Z(void)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  _PlayerSearch_ST__YAKPAGU__vector4__PAU2_MMIPAUSTIsland___Z();
+  return;
 }
 
 
@@ -266,27 +270,41 @@ undefined8 NuiMetaCpuEvent(void)
 
 
 // 82FA62F0  ?STFloor_ProcessFrame@@YAKPAG0PAU__vector4@@0@Z  (line unknown)
+// global g_pFloorProcessing 8563f1d4 HighGlobal DepthInterpreter * (4)
+// global g_pDebugCallback 8563f1d0 HighGlobal IDebugCallback * (4)
 
-void _STFloor_ProcessFrame__YAKPAG0PAU__vector4__0_Z(void)
+void _STFloor_ProcessFrame__YAKPAG0PAU__vector4__0_Z
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_25();
+  undefined8 uVar1;
+  
+  uVar1 = __savegprlr_25();
+  if (ST::g_pFloorProcessing == (DepthInterpreter *)0x0) {
+    __restgprlr_25(0x57);
+    return;
+  }
+  if (ST::g_pDebugCallback != (IDebugCallback *)0x0) {
+    (**(code **)(*(int *)ST::g_pDebugCallback + 4))(ST::g_pDebugCallback,0);
+  }
+  _ProcessFloor_DepthInterpreter_ST__QAAXPBGPAGPAU__vector4__1_Z
+            (ST::g_pFloorProcessing,uVar1,param_2,param_3,param_4);
+  if (ST::g_pDebugCallback != (IDebugCallback *)0x0) {
+    (**(code **)(*(int *)ST::g_pDebugCallback + 8))(ST::g_pDebugCallback,0);
+  }
+  __restgprlr_25(0);
+  return;
 }
 
 
-// 82FA6398  ST_SetTrackingMode  (line unknown)
+// 82FA6398  ?ST_SetTrackingMode@@YAKW4ST_TRACKING_MODE@@@Z  (line unknown)
 // global g_pPipeline 8563f1cc HighGlobal Pipeline * (4)
 
-/* unsigned long __cdecl ST_SetTrackingMode(enum ST_TRACKING_MODE) */
-
-ulong ST_SetTrackingMode(ST_TRACKING_MODE param_1)
+void _ST_SetTrackingMode__YAKW4ST_TRACKING_MODE___Z(undefined8 param_1)
 
 {
-  ulong uVar1;
-  
-  uVar1 = _SetTrackingMode_Pipeline_ST__QAAKW4ST_TRACKING_MODE___Z(ST::g_pPipeline,param_1);
-  return uVar1;
+  _SetTrackingMode_Pipeline_ST__QAAKW4ST_TRACKING_MODE___Z(ST::g_pPipeline,param_1);
+  return;
 }
 
 
@@ -301,12 +319,9 @@ void _ST_IsSeated__YAHXZ(void)
 }
 
 
-// 82FA63B8  ST_SeatedTrackingSupported  (line unknown)
+// 82FA63B8  ?ST_SeatedTrackingSupported@@YAHXZ  (line unknown)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* int __cdecl ST_SeatedTrackingSupported(void) */
-
-int ST_SeatedTrackingSupported(void)
+undefined8 _ST_SeatedTrackingSupported__YAHXZ(void)
 
 {
   return 1;
@@ -320,29 +335,189 @@ int ST_SeatedTrackingSupported(void)
 void * ST_XMemAllocPhysical(ulong param_1,ulong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28(param_1,param_2);
+  uint uVar1;
+  uint uVar2;
+  undefined8 in_r0;
+  ulonglong uVar3;
+  int iVar4;
+  uint uVar5;
+  int iVar6;
+  void *pvVar7;
+  char *pcVar8;
+  ulonglong uVar9;
+  undefined4 uStack0000001c;
+  char acStack_130 [304];
+  
+  uVar9 = (ulonglong)(int)param_2;
+  __savegprlr_28(param_1);
+  uStack0000001c = (undefined4)uVar9;
+  uVar3 = XMemAlloc();
+  if ((uVar3 & 0xffffffff) == 0) goto LAB_82fa65a4;
+  if (((uVar9 & 0x80000000) != 0x80000000) &&
+     (iVar4 = _CrtDbgReportW(2,0xffffffff821e6a00,0x213,0,0xffffffff821e6d20), iVar4 == 1)) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if ((uVar3 & 0xffffffff) < 0xa0000000) {
+    RtlRip(0,0,0xffffffff821e6ce0);
+  }
+  uVar5 = MmQueryAddressProtect(uVar3);
+  if ((0x9fffffff < (uVar3 & 0xffffffff)) && ((uVar3 & 0xffffffff) < 0xc0000000)) {
+    uVar5 = uVar5 | 0x20000000;
+  }
+  uVar2 = (uint)((uVar9 & 0xffffffff) >> 0x1a) & 0xc;
+  uVar1 = *(uint *)(&DAT_834defbc + uVar2);
+  if (uStack0000001c._1_1_ == -0x42) {
+    if ((((uVar9 & 0xffffffff) >> 0x1c & 3) != 0) &&
+       (iVar4 = _CrtDbgReportW(2,0xffffffff821e6a00,0x238,0,0xffffffff821e6c48), iVar4 == 1)) {
+      trapWord(0x1f,in_r0,0x16);
+    }
+    if (uVar5 != 0x20000004) {
+      pcVar8 = "XMemAlloc didn\'t honor eXALLOCAllocatorId_NuiApi_LargePageReadWrite correctly";
+LAB_82fa6520:
+      RtlRip(0,0,pcVar8);
+    }
+  }
+  else if ((uVar1 != uVar5) && (((uVar1 & 0x20000000) != 0 || (uVar1 != (uVar5 & 0xdfffffff))))) {
+    sprintf_s(acStack_130,0x100,"XMemAlloc didn\'t honor %s correctly",
+              (ulonglong)*(uint *)((int)&PTR_s_XALLOC_MEMPROTECT_WRITECOMBINE_L_834defac + uVar2));
+    pcVar8 = acStack_130;
+    goto LAB_82fa6520;
+  }
+  uVar9 = (uVar9 & 0xffffffff) >> 0x18 & 0xf;
+  iVar4 = (int)uVar9;
+  if (uVar9 == 0) {
+    iVar4 = 0xc;
+  }
+  else if (((0xf < uVar9) || (uVar9 < 2)) &&
+          (iVar6 = _CrtDbgReportW(2,0xffffffff821e6a00,0x255,0,0xffffffff821e6b20), iVar6 == 1)) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if (((ulonglong)(uint)(1 << iVar4) - 1 & uVar3 & 0xffffffff) != 0) {
+    RtlRip(0,0,0xffffffff821e6ae8);
+  }
+LAB_82fa65a4:
+  pvVar7 = (void *)__restgprlr_28(uVar3);
+  return pvVar7;
 }
 
 
 // 82FA65B0  ?InitInternal@ST@@YAKPAUSTInitParams@@@Z  (line unknown)
+// global g_pPipeline 8563f1cc HighGlobal Pipeline * (4)
+// global g_pDebugCallback unique:0005b800 HighGlobal IDebugCallback * (4)
 
 void _InitInternal_ST__YAKPAUSTInitParams___Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  uint *puVar1;
+  int iVar2;
+  ulonglong uVar3;
+  ulonglong uVar4;
+  
+  puVar1 = (uint *)__savegprlr_27();
+  uVar3 = 0;
+  uVar4 = ZEXT48(ST::g_pPipeline);
+  if (uVar4 == 0) {
+    if (puVar1 == (uint *)0x0) {
+      uVar3 = 0x57;
+    }
+    else {
+      if ((*puVar1 == 0) || (3 < *puVar1)) goto LAB_82fa6688;
+      ST::g_pDebugCallback = (IDebugCallback *)puVar1[3];
+      iVar2 = _STAlloc_ST__YAPAXI_Z(0x2a260);
+      if (iVar2 == 0) {
+        uVar4 = 0;
+        uVar3 = 0xe;
+        ST::g_pPipeline = (Pipeline *)0x0;
+      }
+      else {
+        uVar4 = __0Pipeline_ST__QAA_XZ();
+        ST::g_pPipeline = (Pipeline *)uVar4;
+        if ((uVar4 & 0xffffffff) == 0) {
+          uVar3 = 0xe;
+        }
+        else {
+          uVar3 = _Init_Pipeline_ST__QAAKPAUSTInitParams___Z(uVar4,puVar1);
+          if ((uVar3 & 0xffffffff) == 0) goto LAB_82fa6688;
+          uVar4 = ZEXT48(ST::g_pPipeline);
+        }
+      }
+    }
+  }
+  else {
+    uVar3 = 0x4df;
+  }
+  if ((uVar4 & 0xffffffff) != 0) {
+    __1Pipeline_ST__QAA_XZ(uVar4);
+    _STFree_ST__YAXPAX_Z(uVar4);
+  }
+  ST::g_pPipeline = (Pipeline *)0x0;
+LAB_82fa6688:
+  if (ST::g_pDebugCallback != (IDebugCallback *)0x0) {
+    (**(code **)(*(int *)ST::g_pDebugCallback + 0xc))(ST::g_pDebugCallback,0);
+  }
+  __restgprlr_27(uVar3);
+  return;
 }
 
 
 // 82FA66B8  ST_Initialize  (line unknown)
+// global g_pPipeline 8563f1cc HighGlobal Pipeline * (4)
+// global g_pDebugCallback unique:0005b800 HighGlobal IDebugCallback * (4)
 
 /* unsigned long __cdecl ST_Initialize(struct STInitParams *) */
 
 ulong ST_Initialize(STInitParams *param_1)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27(param_1);
+  uint *puVar1;
+  int iVar2;
+  ulong uVar3;
+  ulonglong uVar4;
+  ulonglong uVar5;
+  
+  puVar1 = (uint *)__savegprlr_27(param_1);
+  uVar4 = 0;
+  uVar5 = ZEXT48(ST::g_pPipeline);
+  if (uVar5 == 0) {
+    if (puVar1 == (uint *)0x0) {
+      uVar4 = 0x57;
+    }
+    else {
+      if ((*puVar1 == 0) || (3 < *puVar1)) goto LAB_82fa6688;
+      ST::g_pDebugCallback = (IDebugCallback *)puVar1[3];
+      iVar2 = _STAlloc_ST__YAPAXI_Z(0x2a260);
+      if (iVar2 == 0) {
+        uVar5 = 0;
+        uVar4 = 0xe;
+        ST::g_pPipeline = (Pipeline *)0x0;
+      }
+      else {
+        uVar5 = __0Pipeline_ST__QAA_XZ();
+        ST::g_pPipeline = (Pipeline *)uVar5;
+        if ((uVar5 & 0xffffffff) == 0) {
+          uVar4 = 0xe;
+        }
+        else {
+          uVar4 = _Init_Pipeline_ST__QAAKPAUSTInitParams___Z(uVar5,puVar1);
+          if ((uVar4 & 0xffffffff) == 0) goto LAB_82fa6688;
+          uVar5 = ZEXT48(ST::g_pPipeline);
+        }
+      }
+    }
+  }
+  else {
+    uVar4 = 0x4df;
+  }
+  if ((uVar5 & 0xffffffff) != 0) {
+    __1Pipeline_ST__QAA_XZ(uVar5);
+    _STFree_ST__YAXPAX_Z(uVar5);
+  }
+  ST::g_pPipeline = (Pipeline *)0x0;
+LAB_82fa6688:
+  if (ST::g_pDebugCallback != (IDebugCallback *)0x0) {
+    (**(code **)(*(int *)ST::g_pDebugCallback + 0xc))(ST::g_pDebugCallback,0);
+  }
+  uVar3 = __restgprlr_27(uVar4);
+  return uVar3;
 }
 

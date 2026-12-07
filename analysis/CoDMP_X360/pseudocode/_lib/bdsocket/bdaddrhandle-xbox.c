@@ -10,15 +10,23 @@ void __8bdAddrHandle__QBA_NABV0__Z(longlong param_1,longlong param_2)
 }
 
 
-// 82C386E8  getRealAddr  (line unknown)
+// 82C386E8  ?getRealAddr@bdAddrHandle@@QBA?BVbdAddr@@XZ  (line unknown)
 
-/* public: class bdAddr const __cdecl bdAddrHandle::getRealAddr(void)const  */
-
-void __thiscall bdAddrHandle::getRealAddr(bdAddrHandle *this)
+void _getRealAddr_bdAddrHandle__QBA_BVbdAddr__XZ(undefined8 param_1,int param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29(this);
+  undefined8 uVar1;
+  bdInetAddr abStack_30 [4];
+  undefined4 local_2c;
+  
+  uVar1 = __savegprlr_29();
+  local_2c = 0;
+  __0bdInetAddr__QAA_I_Z(abStack_30,*(undefined4 *)(param_2 + 0x14));
+  __0bdAddr__QAA_ABVbdInetAddr__G_Z(uVar1,abStack_30,*(undefined2 *)(param_2 + 0x18));
+  local_2c = 1;
+  bdInetAddr::~bdInetAddr(abStack_30);
+  __restgprlr_29(uVar1);
+  return;
 }
 
 

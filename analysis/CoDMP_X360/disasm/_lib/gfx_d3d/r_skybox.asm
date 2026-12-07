@@ -71,7 +71,7 @@ LAB_82ccf294:
   82CCF2A8  EBE1FFF0             ld r31,-0x10(r1)
   82CCF2AC  4E800020             blr
 
-; 82CCF2B0  R_MapGetSkyboxModel  (line unknown)
+; 82CCF2B0  ?R_MapGetSkyboxModel@@YAPAUXModel@@XZ  (line unknown)
   82CCF2B0  3D60853A             lis r11,-0x7ac6
   82CCF2B4  806B9988             lwz r3,-0x6678(r11)
   82CCF2B8  4E800020             blr

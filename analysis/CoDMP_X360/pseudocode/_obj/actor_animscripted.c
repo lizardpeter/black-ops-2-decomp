@@ -45,15 +45,65 @@ void _Actor_ScriptedAnim_Finish__YIXPAUactor_t__W4ai_state_t___Z(int param_1)
 }
 
 
-// 82490120  Actor_ScriptedAnim_Think  (line unknown)
+// 82490120  ?Actor_ScriptedAnim_Think@@YI?AW4actor_think_result_t@@PAUactor_t@@@Z  (line unknown)
 
-/* enum actor_think_result_t __fastcall Actor_ScriptedAnim_Think(struct actor_t *) */
-
-actor_think_result_t Actor_ScriptedAnim_Think(actor_t *param_1)
+undefined8 _Actor_ScriptedAnim_Think__YI_AW4actor_think_result_t__PAUactor_t___Z(uint *param_1)
 
 {
-                    /* WARNING: Subroutine does not return */
+  uint uVar1;
+  undefined8 in_r0;
+  int iVar2;
+  char cVar3;
+  
   PIXBeginNamedEvent_Copy_NoVarArgs(0xffffffffffffffff,0xffffffff8205d8fc);
+  _PROFC_BeginEntry__YAXXZ();
+  param_1[0x9ac] = (uint)"animscripted";
+  if (*(char *)(param_1 + 0xb7) == '\0') {
+    _Actor_ClearKeepClaimedNode__YIXPAUactor_t___Z(param_1);
+    _Sentient_ClaimNode__YIXPAUsentient_t__PAUpathnode_t___Z(param_1[2],0);
+  }
+  _Actor_ClearPath__YIXPAUactor_t___Z(param_1);
+  _Actor_AnimScripted__YIXPAUactor_t___Z(param_1);
+  *param_1 = *param_1 & 0xefffffff;
+  iVar2 = _Actor_IsAnimScriptAlive__YI_BHPAUactor_t___Z(param_1);
+  if (iVar2 == 0) {
+    if ((((param_1[param_1[0x34] + 0x2e] != 9) && (param_1[param_1[0x34] + 0x2e] != 6)) &&
+        (param_1[param_1[0x10] + 4] != 6)) &&
+       (cVar3 = Assert_MyHandler(0xffffffff8205d7f0,0x5d,0,0xffffffff8205d820,0xffffffff8225c6da),
+       cVar3 == '\0')) {
+      trapWord(0x1f,in_r0,0x16);
+    }
+    if (param_1[param_1[0x34] + 0x2e] != 9) goto LAB_82490230;
+  }
+  else {
+    uVar1 = param_1[1];
+    if ((uVar1 == 0) &&
+       (cVar3 = Assert_MyHandler(0xffffffff8205d7f0,100,0,0xffffffff820030e0,0xffffffff8225c6da),
+       cVar3 == '\0')) {
+      trapWord(0x1f,in_r0,0x16);
+    }
+    _G_Animscripted_Think__YAXPAUgentity_t___Z(uVar1);
+    if (*(int *)(uVar1 + 0x230) != 0) {
+      _Actor_PreThink__YIXPAUactor_t___Z(param_1);
+      _Actor_SetDesiredAngles__YIXPAUai_orient_t__MM_Z
+                ((double)*(float *)(uVar1 + 0x140),(double)*(float *)(uVar1 + 0x144),param_1 + 0x6d)
+      ;
+      param_1[0x6e7] = 0;
+      param_1[0x6e8] = 0;
+      param_1[0x6e9] = 0;
+      param_1[0x6ef] = 0;
+      param_1[0x6f0] = 0;
+      param_1[0x6f1] = 0;
+      _PROFC_EndEntry__YAXXZ();
+      PIXEndNamedEvent();
+      return 0;
+    }
+  }
+  _Actor_PopState__YIXPAUactor_t___Z(param_1);
+LAB_82490230:
+  _PROFC_EndEntry__YAXXZ();
+  PIXEndNamedEvent();
+  return 1;
 }
 
 
@@ -73,7 +123,50 @@ undefined8 _Actor_CustomAnim_Start__YI_NPAUactor_t__W4ai_state_t___Z(int param_1
 void _Actor_CustomAnim_Think__YI_AW4actor_think_result_t__PAUactor_t___Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  undefined8 in_r0;
+  int iVar1;
+  char cVar3;
+  int iVar2;
+  
+  iVar1 = __savegprlr_28();
+  PIXBeginNamedEvent_Copy_NoVarArgs(0xffffffffffffffff,0xffffffff8205d970);
+  _PROFC_BeginEntry__YAXXZ();
+  if ((*(int *)(iVar1 + 0x510) == 0) &&
+     (cVar3 = Assert_MyHandler(0xffffffff8205d7f0,0x97,0,0xffffffff8205d948,0xffffffff8225c6da),
+     cVar3 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  *(char **)(iVar1 + 0x26b0) = "animcustom";
+  if (*(char *)(iVar1 + 0x2dc) == '\0') {
+    _Actor_ClearKeepClaimedNode__YIXPAUactor_t___Z(iVar1);
+    _Sentient_ClaimNode__YIXPAUsentient_t__PAUpathnode_t___Z(*(undefined4 *)(iVar1 + 8),0);
+  }
+  _Actor_ClearPath__YIXPAUactor_t___Z(iVar1);
+  _Actor_AnimSpecific__YIXPAUactor_t__PAUscr_animscript_t__W4ai_animmode_t___N_Z
+            (iVar1,iVar1 + 0x510,4,1);
+  iVar2 = _Actor_IsAnimScriptAlive__YI_BHPAUactor_t___Z(iVar1);
+  if (iVar2 == 0) {
+    _Actor_PopState__YIXPAUactor_t___Z(iVar1);
+    _PROFC_EndEntry__YAXXZ();
+    PIXEndNamedEvent();
+    __restgprlr_28(1);
+    return;
+  }
+  if ((*(int *)(iVar1 + 4) == 0) &&
+     (cVar3 = Assert_MyHandler(0xffffffff8205d7f0,0xaa,0,0xffffffff820030e0,0xffffffff8225c6da),
+     cVar3 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  _Actor_PreThink__YIXPAUactor_t___Z(iVar1);
+  if ((*(int *)(iVar1 + 0x528) == 0) &&
+     (cVar3 = Assert_MyHandler(0xffffffff8205d7f0,0xae,0,0xffffffff8205d910,0xffffffff8225c6da),
+     cVar3 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  _Actor_UpdateOriginAndAngles__YIXPAUactor_t___Z(iVar1);
+  _PROFC_EndEntry__YAXXZ();
+  PIXEndNamedEvent();
+  __restgprlr_28(0);
+  return;
 }
 

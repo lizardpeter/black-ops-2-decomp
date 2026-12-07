@@ -36,6 +36,21 @@ int * vpx_internal_error(int *param_1,int param_2,char *param_3,undefined8 param
 }
 
 
+// 826FEF98  vp8dx_initialize  (line unknown)
+// global DAT_843e1210 843e1210 HighGlobal int (4)
+
+void vp8dx_initialize(void)
+
+{
+  if (DAT_843e1210 == 0) {
+    vp8_initialize_common();
+    vp8_scale_machine_specific_config();
+    DAT_843e1210 = 1;
+  }
+  return;
+}
+
+
 // 826FEFE0  vp8dx_remove_decompressor  (line unknown)
 
 void vp8dx_remove_decompressor(int param_1)
@@ -197,12 +212,131 @@ undefined8 swap_frame_buffers(int param_1)
 
 
 // 826FF328  vp8dx_receive_compressed_data  (line unknown)
+// global vp8_yv12_extend_frame_borders_ptr 853b97c0 HighGlobal undefined * (4)
 
-void vp8dx_receive_compressed_data(void)
+void vp8dx_receive_compressed_data
+               (undefined8 param_1,ulonglong param_2,ulonglong param_3,undefined8 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  int iVar2;
+  int iVar3;
+  undefined8 uVar1;
+  undefined4 *puVar4;
+  int *piVar5;
+  
+  iVar2 = __savegprlr_27();
+  puVar4 = (undefined4 *)(iVar2 + 0x1110);
+  if (iVar2 == 0) goto LAB_826ff4fc;
+  *puVar4 = 0;
+  iVar3 = (int)param_2;
+  if (*(int *)(iVar2 + 0x6504) == 0) {
+LAB_826ff400:
+    *(int *)(iVar2 + 0x62e4) = (int)param_3;
+    *(int *)(iVar2 + 0x62e8) = iVar3;
+  }
+  else {
+    if (((param_3 & 0xffffffff) != 0) || ((param_2 & 0xffffffff) != 0)) {
+      *(int *)((*(int *)(iVar2 + 0x6334) + 0x18bb) * 4 + iVar2) = (int)param_3;
+      *(int *)((*(int *)(iVar2 + 0x6334) + 0x18c4) * 4 + iVar2) = iVar3;
+      *(int *)(iVar2 + 0x62e8) = *(int *)(iVar2 + 0x62e8) + iVar3;
+      iVar3 = *(int *)(iVar2 + 0x6334) + 1;
+      *(int *)(iVar2 + 0x6334) = iVar3;
+      if ((1 << (*(uint *)(iVar2 + 0x6280) & 0x3f)) + 1 < iVar3) {
+        *(uint *)(iVar2 + 0x6280) = *(uint *)(iVar2 + 0x6280) + 1;
+      }
+      if (3 < *(int *)(iVar2 + 0x6280)) {
+        *puVar4 = 5;
+        *(undefined4 *)(iVar2 + 0x1168) = 0;
+        __restgprlr_27(0xffffffffffffffff);
+        return;
+      }
+      goto LAB_826ff44c;
+    }
+    if (*(int *)(iVar2 + 0x6504) == 0) goto LAB_826ff400;
+  }
+  if (*(int *)(iVar2 + 0x62e8) == 0) {
+    (puVar4 + *(int *)(iVar2 + 0x47d0) * 0xf)[0xd7c] = 1;
+    if (*(int *)(iVar2 + 0x6500) == 0) {
+      *(undefined4 *)(iVar2 + 0x4820) = 0;
+      *(undefined4 *)(iVar2 + 0x6334) = 0;
+      if (*(int *)(iVar2 + 0x6504) != 0) {
+        *(undefined4 *)(iVar2 + 0x6280) = 0;
+      }
+LAB_826ff44c:
+      __restgprlr_27(0);
+      return;
+    }
+  }
+  iVar3 = 0;
+  piVar5 = (int *)(iVar2 + 0x47bc);
+  do {
+    if (*piVar5 == 0) break;
+    iVar3 = iVar3 + 1;
+    piVar5 = piVar5 + 1;
+  } while (iVar3 < 4);
+  puVar4[iVar3 + 0xdab] = 1;
+  *(int *)(iVar2 + 0x47cc) = iVar3;
+  iVar3 = setjmp(iVar2 + 0x1170);
+  if (iVar3 != 0) {
+    *(undefined4 *)(iVar2 + 0x1168) = 0;
+    *(undefined4 *)(iVar2 + 0x6334) = 0;
+    if (*(int *)(iVar2 + 0x6504) != 0) {
+      *(undefined4 *)(iVar2 + 0x6280) = 0;
+    }
+    (puVar4 + *(int *)(iVar2 + 0x47d0) * 0xf)[0xd7c] = 1;
+    if (0 < (int)puVar4[*(int *)(iVar2 + 0x47cc) + 0xdab]) {
+      iVar2 = *(int *)(iVar2 + 0x47cc) + 0xdab;
+      puVar4[iVar2] = puVar4[iVar2] + -1;
+    }
+LAB_826ff4fc:
+    __restgprlr_27(0xffffffffffffffff);
+    return;
+  }
+  *(undefined4 *)(iVar2 + 0x1168) = 1;
+  uVar1 = vp8_decode_frame(iVar2);
+  if ((int)uVar1 < 0) {
+    *(undefined4 *)(iVar2 + 0x1110) = 1;
+    *(undefined4 *)(iVar2 + 0x1168) = 0;
+    if (0 < (int)puVar4[*(int *)(iVar2 + 0x47cc) + 0xdab]) {
+      iVar2 = *(int *)(iVar2 + 0x47cc) + 0xdab;
+      puVar4[iVar2] = puVar4[iVar2] + -1;
+      __restgprlr_27();
+      return;
+    }
+  }
+  else {
+    if ((*(int *)(iVar2 + 0x6338) == 0) || (*(int *)(iVar2 + 0x6280) == 0)) {
+      iVar3 = swap_frame_buffers(puVar4);
+      if (iVar3 != 0) goto LAB_826ff594;
+      if (*(int *)(iVar2 + 0x55a0) != 0) {
+        vp8_loop_filter_frame(puVar4,iVar2);
+      }
+      (*vp8_yv12_extend_frame_borders_ptr)(*(undefined4 *)(iVar2 + 0x46c8));
+    }
+    else {
+      iVar3 = swap_frame_buffers(puVar4);
+      if (iVar3 != 0) {
+LAB_826ff594:
+        *(undefined4 *)(iVar2 + 0x1110) = 1;
+        *(undefined4 *)(iVar2 + 0x1168) = 0;
+        __restgprlr_27(0xffffffffffffffff);
+        return;
+      }
+    }
+    if (*(int *)(iVar2 + 0x4820) != 0) {
+      *(int *)(iVar2 + 0x626c) = *(int *)(iVar2 + 0x626c) + 1;
+    }
+    *(undefined4 *)(iVar2 + 0x63a0) = 0;
+    *(undefined8 *)(iVar2 + 0x6398) = param_4;
+    *(undefined4 *)(iVar2 + 0x6334) = 0;
+    if (*(int *)(iVar2 + 0x6504) != 0) {
+      *(undefined4 *)(iVar2 + 0x6280) = 0;
+    }
+    *(undefined4 *)(iVar2 + 0x62e8) = 0;
+    *(undefined4 *)(iVar2 + 0x1168) = 0;
+  }
+  __restgprlr_27(uVar1);
+  return;
 }
 
 
@@ -233,12 +367,51 @@ vp8dx_get_raw_frame(int param_1,undefined4 *param_2,undefined8 *param_3,undefine
 
 
 // 826FF6E0  vp8dx_create_decompressor  (line unknown)
+// global DAT_843e1210 843e1210 HighGlobal int (4)
 
 void vp8dx_create_decompressor(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  int iVar1;
+  int iVar2;
+  void *_Dst;
+  int iVar3;
+  
+  iVar2 = __savegprlr_27();
+  _Dst = (void *)WebM_memalign(0x20,0x6520);
+  if (_Dst != (void *)0x0) {
+    memset(_Dst,0,0x6520);
+    iVar3 = setjmp((int)_Dst + 0x1170);
+    iVar1 = DAT_843e1210;
+    if (iVar3 == 0) {
+      *(undefined4 *)((int)_Dst + 0x1168) = 1;
+      if (iVar1 == 0) {
+        vp8_initialize_common();
+        vp8_scale_machine_specific_config();
+        DAT_843e1210 = 1;
+      }
+      vp8_create_common((int)_Dst + 0x1110);
+      vp8_dmachine_specific_config(_Dst);
+      *(undefined4 *)((int)_Dst + 0x626c) = 0;
+      *(undefined4 *)((int)_Dst + 0x63a0) = 1;
+      *(undefined4 *)((int)_Dst + 0x633c) = *(undefined4 *)(iVar2 + 0x10);
+      vp8_decoder_create_threads(_Dst);
+      vp8cx_init_de_quantizer(_Dst);
+      vp8_loop_filter_init((int)_Dst + 0x1110);
+      *(undefined4 *)((int)_Dst + 0x1168) = 0;
+      *(undefined4 *)((int)_Dst + 0x64fc) = 0;
+      *(undefined4 *)((int)_Dst + 0x6500) = 0;
+      *(undefined4 *)((int)_Dst + 0x6508) = 0;
+      *(undefined4 *)((int)_Dst + 0x6504) = *(undefined4 *)(iVar2 + 0x18);
+      *(undefined4 *)((int)_Dst + 0x650c) = 0;
+      __restgprlr_27(_Dst);
+      return;
+    }
+    *(undefined4 *)((int)_Dst + 0x1168) = 0;
+    vp8dx_remove_decompressor();
+  }
+  __restgprlr_27(0);
+  return;
 }
 
 

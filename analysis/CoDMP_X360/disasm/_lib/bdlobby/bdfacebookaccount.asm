@@ -19,7 +19,7 @@
   82C2FFFC  EBE1FFF0             ld r31,-0x10(r1)
   82C30000  4E800020             blr
 
-; 82C30008  ~bdFacebookAccount  (line unknown)
+; 82C30008  ??1bdFacebookAccount@@UAA@XZ  (line unknown)
   82C30008  3D608221             lis r11,-0x7ddf
   82C3000C  396B7088             addi r11,r11,0x7088
   82C30010  91630000             stw r11,0x0(r3)
@@ -57,6 +57,35 @@ LAB_82c3005c:
 ; 82C30080  ?deserialize@bdFacebookAccount@@UAA_NV?$bdReference@VbdByteBuffer@@@@@Z  (line unknown)
   82C30080  7D8802A6             mfspr r12,LR
   82C30084  480D09B9             bl 0x82d00a3c
+  82C30088  3BE1FF90             subi r31,r1,0x70
+  82C3008C  9421FF90             stwu r1,-0x70(r1)
+  82C30090  7C7E1B78             or r30,r3,r3
+  82C30094  909F008C             stw r4,0x8c(r31)
+  82C30098  7C9D2378             or r29,r4,r4
+  82C3009C  38830008             addi r4,r3,0x8
+  82C300A0  807D0000             lwz r3,0x0(r29)
+  82C300A4  4BFE21ED             bl 0x82c12290
+  82C300A8  546B063E             rlwinm r11,r3,0x0,0x18,0x1f
+  82C300AC  314BFFFF             subic r10,r11,0x1
+  82C300B0  7D6A5910             subfe r11,r10,r11
+  82C300B4  556B063F             rlwinm. r11,r11,0x0,0x18,0x1f
+  82C300B8  41820020             beq 0x82c300d8
+  82C300BC  38A00080             li r5,0x80
+  82C300C0  807D0000             lwz r3,0x0(r29)
+  82C300C4  389E0010             addi r4,r30,0x10
+  82C300C8  4BFE17E1             bl 0x82c118a8
+  82C300CC  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  82C300D0  39600001             li r11,0x1
+  82C300D4  40820008             bne 0x82c300dc
+LAB_82c300d8:
+  82C300D8  39600000             li r11,0x0
+LAB_82c300dc:
+  82C300DC  557E063E             rlwinm r30,r11,0x0,0x18,0x1f
+  82C300E0  7FA3EB78             or r3,r29,r29
+  82C300E4  4B826565             bl 0x82456648
+  82C300E8  7FC3F378             or r3,r30,r30
+  82C300EC  383F0070             addi r1,r31,0x70
+  82C300F0  480D099C             b 0x82d00a8c
 
 ; 82C300F4  __unwind$71421  (line unknown)
   82C300F4  3BECFF90             subi r31,r12,0x70

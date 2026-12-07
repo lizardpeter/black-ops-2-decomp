@@ -26,40 +26,57 @@ LAB_824661a8:
 
 // 824661D0  ?DynEnt_GetId@@YAGPBUDynEntityDef@@W4DynEntityDrawType@@@Z  (line unknown)
 
-void _DynEnt_GetId__YAGPBUDynEntityDef__W4DynEntityDrawType___Z(void)
-
-{
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
-}
-
-
-// 824662A0  DynEnt_GetAbsId  (line unknown)
-// global DAT_83c62c08 83c62c08 HighGlobal int (4)
-
-/* unsigned short __cdecl DynEnt_GetAbsId(struct DynEntityDef const *) */
-
-ushort DynEnt_GetAbsId(DynEntityDef *param_1)
+void _DynEnt_GetId__YAGPBUDynEntityDef__W4DynEntityDrawType___Z
+               (undefined8 param_1,ulonglong param_2)
 
 {
   uint uVar1;
-  uint uVar2;
   undefined8 in_r0;
+  int iVar2;
   char cVar3;
   
-  if ((param_1 == (DynEntityDef *)0x0) &&
-     (cVar3 = Assert_MyHandler(0xffffffff82054f04,0x5a3,0,0xffffffff820548b8,0xffffffff8225c6da),
+  iVar2 = __savegprlr_29();
+  if ((iVar2 == 0) &&
+     (cVar3 = Assert_MyHandler(0xffffffff82054f04,0x596,0,0xffffffff820548b8,0xffffffff8225c6da),
      cVar3 == '\0')) {
     trapWord(0x1f,in_r0,0x16);
   }
-  uVar1 = ((int)param_1 - DAT_83c62c08) / 0x54;
-  uVar2 = uVar1 & 0xffff;
-  if ((0xfff < uVar2) &&
-     (cVar3 = Assert_MyHandler(0xffffffff82054f04,0x5a7,1,0xffffffff82054f58,0xffffffff82054f84,
-                               uVar2,0x1000), cVar3 == '\0')) {
+  uVar1 = (iVar2 - *(int *)((int)&DAT_83c62c08 + (int)((param_2 & 0xffffffff) << 2))) / 0x54 &
+          0xffff;
+  if (*(ushort *)((int)&DAT_83c62bfe + (int)((param_2 & 0xffffffff) << 1)) <= uVar1) {
+    cVar3 = Assert_MyHandler(0xffffffff82054f04,0x59a,1,0xffffffff82053e48,0xffffffff82053ea0,uVar1)
+    ;
+    if (cVar3 == '\0') {
+      trapWord(0x1f,in_r0,0x16);
+    }
+  }
+  __restgprlr_29(uVar1);
+  return;
+}
+
+
+// 824662A0  ?DynEnt_GetAbsId@@YAGPBUDynEntityDef@@@Z  (line unknown)
+// global DAT_83c62c08 83c62c08 HighGlobal int (4)
+
+uint _DynEnt_GetAbsId__YAGPBUDynEntityDef___Z(int param_1)
+
+{
+  uint uVar1;
+  undefined8 in_r0;
+  char cVar2;
+  
+  if ((param_1 == 0) &&
+     (cVar2 = Assert_MyHandler(0xffffffff82054f04,0x5a3,0,0xffffffff820548b8,0xffffffff8225c6da),
+     cVar2 == '\0')) {
     trapWord(0x1f,in_r0,0x16);
   }
-  return (ushort)uVar1;
+  uVar1 = (param_1 - DAT_83c62c08) / 0x54 & 0xffff;
+  if ((0xfff < uVar1) &&
+     (cVar2 = Assert_MyHandler(0xffffffff82054f04,0x5a7,1,0xffffffff82054f58,0xffffffff82054f84,
+                               uVar1,0x1000), cVar2 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  return uVar1;
 }
 
 
@@ -84,31 +101,83 @@ undefined4 _DynEnt_GetClientModelPoseList__YAPAUDynEntityPose__XZ(void)
 
 // 82466398  ?DynEnt_GetClientPose@@YAPAUDynEntityPose@@GW4DynEntityDrawType@@@Z  (line unknown)
 
-void _DynEnt_GetClientPose__YAPAUDynEntityPose__GW4DynEntityDrawType___Z(void)
+void _DynEnt_GetClientPose__YAPAUDynEntityPose__GW4DynEntityDrawType___Z
+               (undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined8 in_r0;
+  ushort uVar1;
+  char cVar2;
+  
+  uVar1 = __savegprlr_29();
+  if ((*(ushort *)((int)&DAT_83c62bfe + (int)((param_2 & 0xffffffff) << 1)) <= uVar1) &&
+     (cVar2 = Assert_MyHandler(0xffffffff82054f04,0x5f0,0,0xffffffff82053e48,0xffffffff82053ea0,
+                               uVar1), cVar2 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  __restgprlr_29((ulonglong)*(uint *)((int)&DAT_83c62c10 + (int)((param_2 & 0xffffffff) << 2)) +
+                 (ulonglong)uVar1 * 0x20);
+  return;
 }
 
 
 // 82466420  ?DynEnt_GetServerEntity@@YAPAUDynEntityServer@@GW4DynEntityDrawType@@@Z  (line unknown)
 
-void _DynEnt_GetServerEntity__YAPAUDynEntityServer__GW4DynEntityDrawType___Z(void)
+void _DynEnt_GetServerEntity__YAPAUDynEntityServer__GW4DynEntityDrawType___Z
+               (undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined8 in_r0;
+  ushort uVar1;
+  char cVar2;
+  
+  uVar1 = __savegprlr_29();
+  if ((*(ushort *)(&DAT_83c62c02 + (int)((param_2 & 0xffffffff) << 1)) <= uVar1) &&
+     (cVar2 = Assert_MyHandler(0xffffffff82054f04,0x5f9,0,0xffffffff82054fc0,0xffffffff82055018,
+                               uVar1), cVar2 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  __restgprlr_29((ulonglong)*(uint *)(&DAT_83c62c20 + (int)((param_2 & 0xffffffff) << 2)) +
+                 (ulonglong)uVar1 * 8);
+  return;
 }
 
 
 // 824664A8  ?DynEnt_GetClientIdDrawType@@YAXGPAGPAW4DynEntityDrawType@@@Z  (line unknown)
+// global DAT_83c62bfc 83c62bfc HighGlobal ushort (2)
+// global DAT_83c62c18 83c62c18 HighGlobal int (4)
+// global DAT_83c62c1c 83c62c1c HighGlobal int (4)
 
-void _DynEnt_GetClientIdDrawType__YAXGPAGPAW4DynEntityDrawType___Z(void)
+void _DynEnt_GetClientIdDrawType__YAXGPAGPAW4DynEntityDrawType___Z
+               (undefined8 param_1,ushort *param_2,undefined4 *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  uint uVar1;
+  undefined8 in_r0;
+  ushort uVar2;
+  char cVar3;
+  uint uVar4;
+  
+  uVar2 = __savegprlr_29();
+  uVar1 = (uint)uVar2;
+  if (uVar1 < DAT_83c62bfc + 0x100) {
+    *param_2 = uVar2;
+    *param_3 = 0;
+    __restgprlr_29();
+    return;
+  }
+  uVar4 = (uVar1 - DAT_83c62bfc) + 0xff00;
+  if ((uVar1 + (uint)uVar2 * 4) * 4 + DAT_83c62c18 !=
+      ((uVar4 & 0xffff) + (uVar4 & 0xffff) * 4) * 4 + DAT_83c62c1c) {
+    cVar3 = Assert_MyHandler(0xffffffff82054f04,0x60f,0,0xffffffff82055078,0xffffffff8225c6da);
+    if (cVar3 == '\0') {
+      trapWord(0x1f,in_r0,0x16);
+    }
+  }
+  *param_2 = (ushort)uVar4;
+  *param_3 = 1;
+  __restgprlr_29();
+  return;
 }
 
 

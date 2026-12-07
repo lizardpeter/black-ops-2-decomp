@@ -57,15 +57,12 @@ void _FX_SpriteAdd__YAXPAUFxSprite___Z(undefined8 *param_1)
 }
 
 
-// 82622690  FX_SpriteGetInfo  (line unknown)
+// 82622690  ?FX_SpriteGetInfo@@YAPAUFxSpriteInfo@@XZ  (line unknown)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* struct FxSpriteInfo * __cdecl FX_SpriteGetInfo(void) */
-
-FxSpriteInfo * FX_SpriteGetInfo(void)
+undefined8 _FX_SpriteGetInfo__YAPAUFxSpriteInfo__XZ(void)
 
 {
-  return (FxSpriteInfo *)&DAT_83e5bc80;
+  return 0xffffffff83e5bc80;
 }
 
 
@@ -425,37 +422,107 @@ void ___FX_GenerateSpriteCodeMeshVertsFixedWorldSize__00__YAXPAUMaterial__ABTvec
 
 // 82622EB8  ??$FX_BuildSpriteCodeMeshVerts@$0A@@@YAXPAUMaterial@@ABTvec3_t@@MQBEH@Z  (line unknown)
 
-void ___FX_BuildSpriteCodeMeshVerts__0A___YAXPAUMaterial__ABTvec3_t__MQBEH_Z(void)
+void ___FX_BuildSpriteCodeMeshVerts__0A___YAXPAUMaterial__ABTvec3_t__MQBEH_Z
+               (undefined8 param_1,undefined4 param_2,undefined8 param_3,undefined4 param_4,
+               uint param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
+  float fVar1;
+  undefined4 uVar3;
+  longlong lVar2;
+  double extraout_f1;
+  undefined8 uVar4;
+  undefined8 uVar5;
+  undefined8 uVar6;
+  double dVar7;
+  undefined8 uVar8;
+  undefined1 auStack_80 [16];
+  undefined1 auStack_70 [8];
+  float afStack_68 [2];
+  undefined1 auStack_60 [12];
+  float *local_54;
+  
   __savegprlr_28();
+  uVar3 = __savefpr_28();
+  fVar1 = (float)extraout_f1;
+  _Vec3Copy__YAXABTvec3_t__AAT1__Z(param_2,auStack_70);
+  if ((param_5 & 1) != 0) {
+    local_54 = afStack_68;
+    afStack_68[0] = afStack_68[0] + fVar1;
+  }
+  dVar7 = (double)fVar1;
+  _R_GetLocalClientNum__YA_AW4LocalClientNum_t__XZ();
+  lVar2 = _CG_GetLocalClientGlobals__YAPAUcg_t__W4LocalClientNum_t___Z();
+  _Vec3Scale__YAXABTvec3_t__MAAT1__Z(dVar7,lVar2 + 0x4d8d4,0x40000,auStack_60);
+  dVar7 = (double)fVar1;
+  _R_GetLocalClientNum__YA_AW4LocalClientNum_t__XZ();
+  lVar2 = _CG_GetLocalClientGlobals__YAPAUcg_t__W4LocalClientNum_t___Z();
+  _Vec3Scale__YAXABTvec3_t__MAAT1__Z(dVar7,lVar2 + 0x4d8e0);
+  uVar8 = 0x3ff0000000000000;
+  uVar6 = 0x3ff0000000000000;
+  uVar5 = 0;
+  uVar4 = 0;
+  _R_GetLocalClientNum__YA_AW4LocalClientNum_t__XZ();
+  lVar2 = _CG_GetLocalClientGlobals__YAPAUcg_t__W4LocalClientNum_t___Z();
+  _FX_BuildQuadStampCodeMeshVerts__YAXPAUMaterial__ABTvec3_t__111QBEMMMM_Z
+            (uVar4,uVar5,uVar6,uVar8,uVar3,lVar2 + 0x4d8c8,auStack_70,auStack_60,auStack_80,param_4)
+  ;
+  __restfpr_28();
+  __restgprlr_28();
+  return;
 }
 
 
 // 82622FF0  ?FX_BuildQuadStampCodeMeshVerts@@YAXPAUMaterial@@ABTvec3_t@@111QBEMMMM@Z  (line unknown)
+// global uRam8484a1bc 8484a1bc HighGlobal uint (4)
+// global uRam8484a1b8 8484a1b8 HighGlobal uint (4)
+// global uRam8484a1b4 8484a1b4 HighGlobal uint (4)
+// global _g_keepXYZ 8484a1b0 HighGlobal uint (4)
+// global _g_packMul101010 820dca30 HighGlobal undefined1[16] (16)
+// global _g_packAdd 820dca40 HighGlobal undefined1[16] (16)
+// global _g_swizzleXAZC 8484a210 HighGlobal undefined4 (4)
+// global uRam8484a214 8484a214 HighGlobal undefined4 (4)
+// global uRam8484a218 8484a218 HighGlobal undefined4 (4)
+// global uRam8484a21c 8484a21c HighGlobal undefined4 (4)
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Removing unreachable block (ram,0x826234ac) */
+/* WARNING: Removing unreachable block (ram,0x8262378c) */
 /* WARNING: Heritage AFTER dead removal. Example location: s0xfffff734 : 0x82623110 */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Restarted to delay deadcode elimination for space: stack */
 
 void _FX_BuildQuadStampCodeMeshVerts__YAXPAUMaterial__ABTvec3_t__111QBEMMMM_Z
                (double param_1,double param_2,double param_3,double param_4,undefined4 param_5,
-               int param_6,undefined4 param_7,undefined4 param_8,undefined4 param_9,
-               undefined4 param_10)
+               uint param_6,undefined4 param_7,uint param_8,undefined4 param_9,undefined4 param_10)
 
 {
+  undefined1 auVar1 [16];
+  undefined1 auVar2 [16];
+  undefined1 auVar3 [16];
+  undefined1 auVar4 [16];
+  undefined1 auVar5 [16];
+  undefined1 auVar6 [16];
+  undefined1 auVar7 [16];
+  undefined1 auVar8 [16];
+  undefined1 auVar9 [16];
+  undefined1 auVar10 [16];
+  undefined1 auVar11 [16];
+  undefined1 auVar12 [16];
+  undefined1 auVar13 [16];
+  undefined1 auVar14 [16];
+  undefined1 auVar15 [16];
+  undefined1 auVar16 [16];
+  undefined1 auVar17 [16];
   undefined8 in_r0;
-  char cVar1;
-  double dVar2;
-  undefined8 uVar3;
-  undefined8 uVar4;
-  undefined1 in_vs32 [16];
-  undefined1 in_vs41 [16];
+  char cVar18;
+  double dVar19;
+  undefined8 uVar20;
+  undefined8 uVar21;
+  undefined1 auVar22 [16];
   undefined4 uStack00000014;
-  int iStack0000001c;
+  uint uStack0000001c;
   undefined4 uStack00000024;
-  undefined4 uStack0000002c;
+  uint uStack0000002c;
   undefined4 uStack00000034;
   undefined4 uStack0000003c;
   float fStack00000044;
@@ -467,9 +534,82 @@ void _FX_BuildQuadStampCodeMeshVerts__YAXPAUMaterial__ABTvec3_t__111QBEMMMM_Z
   undefined1 auStack_8d8 [12];
   short local_8cc;
   short local_8ca;
-  undefined1 auStack_8c8 [4];
-  short *local_8c4 [3];
-  undefined1 auStack_8b8 [2180];
+  undefined4 local_8c8;
+  short *local_8c4;
+  int local_8c0;
+  undefined1 auStack_8b8 [12];
+  undefined4 local_8ac;
+  uint local_8a8;
+  uint local_8a4;
+  uint local_840;
+  uint uStack_83c;
+  uint uStack_838;
+  uint uStack_834;
+  uint local_830;
+  uint uStack_82c;
+  uint uStack_828;
+  uint uStack_824;
+  uint local_790;
+  uint uStack_78c;
+  uint uStack_788;
+  uint uStack_784;
+  undefined1 local_730 [16];
+  uint local_710;
+  uint local_690;
+  uint uStack_68c;
+  uint uStack_688;
+  uint uStack_684;
+  uint local_680;
+  uint uStack_67c;
+  uint uStack_678;
+  uint uStack_674;
+  uint local_5e0;
+  uint uStack_5dc;
+  uint uStack_5d8;
+  uint uStack_5d4;
+  undefined4 local_580;
+  undefined4 uStack_57c;
+  undefined4 uStack_578;
+  undefined4 uStack_574;
+  undefined1 local_560 [16];
+  undefined4 local_550;
+  undefined4 uStack_54c;
+  undefined4 uStack_548;
+  undefined4 uStack_544;
+  undefined4 local_540;
+  undefined4 uStack_53c;
+  undefined4 uStack_538;
+  undefined4 uStack_534;
+  undefined1 local_500 [16];
+  undefined1 local_4a0 [16];
+  undefined1 local_450 [16];
+  float local_400;
+  float local_3fc;
+  uint local_3f8;
+  undefined4 local_3c0;
+  undefined4 uStack_3bc;
+  undefined4 uStack_3b8;
+  undefined4 uStack_3b4;
+  undefined1 local_360 [16];
+  undefined1 local_310 [16];
+  float local_2c0;
+  float local_2bc;
+  uint local_2b8;
+  undefined1 local_220 [16];
+  undefined1 local_1d0 [16];
+  undefined1 local_1a0 [16];
+  undefined4 local_190;
+  undefined4 uStack_18c;
+  undefined4 uStack_188;
+  undefined4 uStack_184;
+  float local_180;
+  float local_17c;
+  uint local_178;
+  undefined1 local_e0 [16];
+  undefined1 local_90 [16];
+  float local_40;
+  float local_3c;
+  uint local_38;
   short *local_34;
   short *local_30;
   short *local_2c;
@@ -482,53 +622,295 @@ void _FX_BuildQuadStampCodeMeshVerts__YAXPAUMaterial__ABTvec3_t__111QBEMMMM_Z
   fStack00000054 = (float)param_3;
   fStack0000005c = (float)param_4;
   uStack00000014 = param_5;
-  iStack0000001c = param_6;
+  uStack0000001c = param_6;
   uStack00000024 = param_7;
   uStack0000002c = param_8;
   uStack00000034 = param_9;
   uStack0000003c = param_10;
-  cVar1 = _R_ReserveCodeMeshVerts__YA_NHPAG_Z(4,local_8dc);
-  if (cVar1 != '\0') {
-    cVar1 = _R_ReserveCodeMeshIndices__YA_NHPAPAUr_double_index_t___Z(6,local_8c4);
-    if (cVar1 != '\0') {
-      _Vec3Cross__YAXABTvec3_t__0AAT1__Z(iStack0000001c,uStack0000002c,auStack_8b8);
-      dVar2 = (double)_Vec3Dot__YAMABTvec3_t__0_Z(uStack00000034,auStack_8b8);
-      if (dVar2 <= 0.0) {
-        uVar4 = 0;
-        uVar3 = _Vec3Dot__YAMABTvec3_t__0_Z(uStack00000034,auStack_8b8);
-        cVar1 = Assert_MyHandler(0xffffffff8205de64,0xe5,0,0xffffffff8205df70,0xffffffff8205df98,
-                                 uVar3,uVar4);
-        if (cVar1 == '\0') {
-          trapWord(0x1f,in_r0,0x16);
-        }
+  cVar18 = _R_ReserveCodeMeshVerts__YA_NHPAG_Z(4,local_8dc);
+  if ((cVar18 != '\0') &&
+     (cVar18 = _R_ReserveCodeMeshIndices__YA_NHPAPAUr_double_index_t___Z(6,&local_8c4),
+     cVar18 != '\0')) {
+    _Vec3Cross__YAXABTvec3_t__0AAT1__Z(uStack0000001c,uStack0000002c,auStack_8b8);
+    dVar19 = (double)_Vec3Dot__YAMABTvec3_t__0_Z(uStack00000034,auStack_8b8);
+    if (dVar19 <= 0.0) {
+      uVar21 = 0;
+      uVar20 = _Vec3Dot__YAMABTvec3_t__0_Z(uStack00000034,auStack_8b8);
+      cVar18 = Assert_MyHandler(0xffffffff8205de64,0xe5,0,0xffffffff8205df70,0xffffffff8205df98,
+                                uVar20,uVar21);
+      if (cVar18 == '\0') {
+        trapWord(0x1f,in_r0,0x16);
       }
-      local_30 = &local_8cc;
-      local_34 = local_8c4[0];
-      *local_8c4[0] = local_8cc;
-      local_8c4[0][1] = local_8ca;
-      local_2c = local_8c4[0] + 2;
-      local_28 = &local_8cc;
-      *local_2c = local_8cc;
-      local_8c4[0][3] = local_8ca;
-      local_24 = local_8c4[0] + 4;
-      local_20 = &local_8cc;
-      *local_24 = local_8cc;
-      local_8c4[0][5] = local_8ca;
-      local_8cc = local_8dc[0] + 1;
-      local_8ca = local_8dc[0] + 2;
-      _R_AddCodeMeshDrawSurf__YAXPAUMaterial__PAUr_double_index_t__IIIPBDI_N_Z
-                (uStack00000014,local_8c4[0],6,0,0,0xffffffff8200143a,0x18,0);
-      _Vec3Add__YAXABTvec3_t__0AAT1__Z(uStack0000002c,uStack00000034,auStack_8e8);
-      _Vec3Sub__YAXABTvec3_t__0AAT1__Z(uStack0000002c,uStack00000034,auStack_8d8);
-      _Byte4CopyRgbaToVertexColor__YAXQBEQAE_Z(uStack0000003c,auStack_8c8);
-      if (iStack0000001c == 0) {
-                    /* WARNING: Subroutine does not return */
-        _XMAssert__YAXPBD0I_Z(0xffffffff8200d9d8,0xffffffff8200d9e0,0x10f5);
-      }
-      altv300_21(in_vs32,in_vs41);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-      halt_baddata();
     }
+    local_30 = &local_8cc;
+    local_34 = local_8c4;
+    *local_8c4 = local_8cc;
+    local_8c4[1] = local_8ca;
+    local_2c = local_8c4 + 2;
+    local_28 = &local_8cc;
+    *local_2c = local_8cc;
+    local_8c4[3] = local_8ca;
+    local_24 = local_8c4 + 4;
+    local_20 = &local_8cc;
+    *local_24 = local_8cc;
+    local_8c4[5] = local_8ca;
+    local_8cc = local_8dc[0] + 1;
+    local_8ca = local_8dc[0] + 2;
+    _R_AddCodeMeshDrawSurf__YAXPAUMaterial__PAUr_double_index_t__IIIPBDI_N_Z
+              (uStack00000014,local_8c4,6,0,0,0xffffffff8200143a,0x18,0);
+    _Vec3Add__YAXABTvec3_t__0AAT1__Z(uStack0000002c,uStack00000034,auStack_8e8);
+    _Vec3Sub__YAXABTvec3_t__0AAT1__Z(uStack0000002c,uStack00000034,auStack_8d8);
+    _Byte4CopyRgbaToVertexColor__YAXQBEQAE_Z(uStack0000003c,&local_8c8);
+    if (uStack0000001c == 0) {
+      _XMAssert__YAXPBD0I_Z(0xffffffff8200d9d8,0xffffffff8200d9e0,0x10f5);
+    }
+    auVar22._0_8_ = 0;
+    auVar22._8_8_ = (ulonglong)uStack0000001c & 0xf;
+    auVar22 = *(undefined1 (*) [16])(uStack0000001c & 0xfffffff0) << auVar22 * (undefined1  [16])0x8
+    ;
+    local_840 = auVar22._0_4_;
+    uStack_83c = auVar22._4_4_;
+    uStack_838 = auVar22._8_4_;
+    uStack_834 = auVar22._12_4_;
+    auVar2._0_8_ = 0;
+    auVar2._8_8_ = (ulonglong)uStack0000001c + 0x10 & 0xf;
+    auVar22 = *(undefined1 (*) [16])((uint)((ulonglong)uStack0000001c + 0x10) & 0xfffffff0) >>
+              ((undefined1  [16])0x10 - auVar2) * (undefined1  [16])0x8;
+    local_830 = auVar22._0_4_;
+    uStack_82c = auVar22._4_4_;
+    uStack_828 = auVar22._8_4_;
+    uStack_824 = auVar22._12_4_;
+    auVar6._0_8_ = 0xffffffffffffffff;
+    auVar6._8_4_ = 0xffffffff;
+    auVar6._12_4_ = 0xffffffff;
+    auVar7._0_8_ = 0xffffffffffffffff;
+    auVar7._8_4_ = 0xffffffff;
+    auVar7._12_4_ = 0xffffffff;
+    auVar22 = vectorShiftLeftIntegerWord(auVar7,auVar6);
+    local_790 = auVar22._0_4_;
+    uStack_78c = auVar22._4_4_;
+    uStack_788 = auVar22._8_4_;
+    uStack_784 = auVar22._12_4_;
+    uStack_784 = (uStack_834 | uStack_824) & uRam8484a1bc ^ uStack_784;
+    uStack_788 = (uStack_838 | uStack_828) & uRam8484a1b8 ^ uStack_788;
+    uStack_78c = (uStack_83c | uStack_82c) & uRam8484a1b4 ^ uStack_78c;
+    local_790 = (local_840 | local_830) & _g_keepXYZ ^ local_790;
+    auVar8._0_4_ = local_790;
+    auVar8._4_4_ = uStack_78c;
+    auVar8._8_4_ = uStack_788;
+    auVar8._12_4_ = uStack_784;
+    auVar22 = vectorMultiplyAddFloatingPoint(auVar8,_g_packMul101010,_g_packAdd);
+    auVar17._0_4_ = local_790;
+    auVar17._4_4_ = uStack_78c;
+    auVar17._8_4_ = uStack_788;
+    auVar17._12_4_ = uStack_784;
+    auVar22 = vectorPackD3D(auVar17,auVar22,9,3);
+    local_730 = auVar22;
+    if (&stack0x00000000 == (undefined1 *)0x880) {
+      _XMAssert__YAXPBD0I_Z(0xffffffff82010de0,0xffffffff8200d9e0,0x1972);
+    }
+    local_710 = SUB164(auVar22 >> ZEXT116(0x60),8) | SUB164(auVar22 >> ZEXT116(0x60),0);
+    local_8a4 = local_710;
+    local_8a8 = local_710;
+    if (uStack0000002c == 0) {
+      _XMAssert__YAXPBD0I_Z(0xffffffff8200d9d8,0xffffffff8200d9e0,0x10f5);
+    }
+    auVar1._0_8_ = 0;
+    auVar1._8_8_ = (ulonglong)uStack0000002c & 0xf;
+    auVar22 = *(undefined1 (*) [16])(uStack0000002c & 0xfffffff0) << auVar1 * (undefined1  [16])0x8;
+    local_690 = auVar22._0_4_;
+    uStack_68c = auVar22._4_4_;
+    uStack_688 = auVar22._8_4_;
+    uStack_684 = auVar22._12_4_;
+    auVar3._0_8_ = 0;
+    auVar3._8_8_ = (ulonglong)uStack0000002c + 0x10 & 0xf;
+    auVar22 = *(undefined1 (*) [16])((uint)((ulonglong)uStack0000002c + 0x10) & 0xfffffff0) >>
+              ((undefined1  [16])0x10 - auVar3) * (undefined1  [16])0x8;
+    local_680 = auVar22._0_4_;
+    uStack_67c = auVar22._4_4_;
+    uStack_678 = auVar22._8_4_;
+    uStack_674 = auVar22._12_4_;
+    auVar10._0_8_ = 0xffffffffffffffff;
+    auVar10._8_4_ = 0xffffffff;
+    auVar10._12_4_ = 0xffffffff;
+    auVar11._0_8_ = 0xffffffffffffffff;
+    auVar11._8_4_ = 0xffffffff;
+    auVar11._12_4_ = 0xffffffff;
+    auVar22 = vectorShiftLeftIntegerWord(auVar11,auVar10);
+    local_5e0 = auVar22._0_4_;
+    uStack_5dc = auVar22._4_4_;
+    uStack_5d8 = auVar22._8_4_;
+    uStack_5d4 = auVar22._12_4_;
+    uStack_5d4 = (uStack_684 | uStack_674) & uRam8484a1bc ^ uStack_5d4;
+    uStack_5d8 = (uStack_688 | uStack_678) & uRam8484a1b8 ^ uStack_5d8;
+    uStack_5dc = (uStack_68c | uStack_67c) & uRam8484a1b4 ^ uStack_5dc;
+    local_5e0 = (local_690 | local_680) & _g_keepXYZ ^ local_5e0;
+    auVar12._0_4_ = local_5e0;
+    auVar12._4_4_ = uStack_5dc;
+    auVar12._8_4_ = uStack_5d8;
+    auVar12._12_4_ = uStack_5d4;
+    auVar22 = vectorMultiplyAddFloatingPoint(auVar12,_g_packMul101010,_g_packAdd);
+    auVar9._0_4_ = local_5e0;
+    auVar9._4_4_ = uStack_5dc;
+    auVar9._8_4_ = uStack_5d8;
+    auVar9._12_4_ = uStack_5d4;
+    auVar22 = vectorPackD3D(auVar9,auVar22,9,3);
+    local_580 = auVar22._0_4_;
+    uStack_57c = auVar22._4_4_;
+    uStack_578 = auVar22._8_4_;
+    uStack_574 = auVar22._12_4_;
+    local_540 = local_580;
+    uStack_53c = uStack_57c;
+    uStack_538 = uStack_578;
+    uStack_534 = uStack_574;
+    if (&stack0x00000000 == (undefined1 *)0x6d0) {
+      _XMAssert__YAXPBD0I_Z(0xffffffff82010de0,0xffffffff8200d9e0,0x1972);
+    }
+    auVar4._0_4_ = local_540;
+    auVar4._4_4_ = uStack_53c;
+    auVar4._8_4_ = uStack_538;
+    auVar4._12_4_ = uStack_534;
+    auVar4 = auVar4 >> ZEXT116(0x60);
+    local_560 = auVar4 & (undefined1  [16])0xffffffff | auVar4 << 0x20 |
+                (auVar4 & (undefined1  [16])0xffffffff) << 0x40 | auVar4 << 0x60;
+    uStack_54c = local_560._4_4_;
+    uStack_548 = local_560._8_4_;
+    uStack_544 = local_560._12_4_;
+    local_8ac = local_550;
+    local_8c0 = _R_GetCodeMeshVerts__YAPAUGfxPackedVertex__G_Z(local_8dc[0]);
+    _Vec3Add__YAXABTvec3_t__0AAT1__Z(uStack00000024,auStack_8e8,local_8c0);
+    *(undefined4 *)(local_8c0 + 0xc) = 0x3f800000;
+    *(uint *)(local_8c0 + 0x18) = local_8a8;
+    *(undefined4 *)(local_8c0 + 0x10) = local_8c8;
+    local_3f8 = local_8c0 + 0x14;
+    local_3fc = fStack0000004c;
+    local_400 = fStack00000044;
+    auVar22 = (local_4a0 << ZEXT816(0) * (undefined1  [16])0x8) >> ZEXT116(0x60);
+    auVar2 = (local_450 << ZEXT816(0) * (undefined1  [16])0x8) >> ZEXT116(0x60);
+    auVar13._0_4_ = _g_swizzleXAZC;
+    auVar13._4_4_ = uRam8484a214;
+    auVar13._8_4_ = uRam8484a218;
+    auVar13._12_4_ = uRam8484a21c;
+    auVar22 = vectorPermute(auVar2 & (undefined1  [16])0xffffffff | auVar2 << 0x20 |
+                            (auVar2 & (undefined1  [16])0xffffffff) << 0x40 | auVar2 << 0x60,
+                            auVar22 & (undefined1  [16])0xffffffff | auVar22 << 0x20 |
+                            (auVar22 & (undefined1  [16])0xffffffff) << 0x40 | auVar22 << 0x60,
+                            auVar13);
+    auVar22 = vectorPackD3D(auVar22,auVar22,0xd,3);
+    local_500 = auVar22;
+    if (local_3f8 == 0) {
+      _XMAssert__YAXPBD0I_Z(0xffffffff82010de0,0xffffffff8200d9e0,0x1972);
+    }
+    if ((local_3f8 & 3) != 0) {
+      _XMAssert__YAXPBD0I_Z(0xffffffff8202e3ac,0xffffffff8200d9e0,0x1973);
+    }
+    auVar22 = auVar22 >> ZEXT116(0x60);
+    *(int *)(local_3f8 & 0xfffffffc) =
+         SUB164((auVar22 & (undefined1  [16])0xffffffff | auVar22 << 0x20 |
+                 (auVar22 & (undefined1  [16])0xffffffff) << 0x40 | auVar22 << 0x60) >>
+                (0xc - (uint)((byte)local_3f8 & 0xc)) * 8,0);
+    *(undefined4 *)(local_8c0 + 0x1c) = local_8ac;
+    _Vec3Sub__YAXABTvec3_t__0AAT1__Z(uStack00000024,auStack_8d8,local_8c0 + 0x20);
+    *(undefined4 *)(local_8c0 + 0x2c) = 0x3f800000;
+    *(uint *)(local_8c0 + 0x38) = local_8a8;
+    *(undefined4 *)(local_8c0 + 0x30) = local_8c8;
+    local_2b8 = local_8c0 + 0x34;
+    local_2bc = fStack0000004c;
+    local_2c0 = fStack00000054;
+    auVar22 = (local_360 << ZEXT816(0) * (undefined1  [16])0x8) >> ZEXT116(0x60);
+    auVar2 = (local_310 << ZEXT816(0) * (undefined1  [16])0x8) >> ZEXT116(0x60);
+    auVar14._0_4_ = _g_swizzleXAZC;
+    auVar14._4_4_ = uRam8484a214;
+    auVar14._8_4_ = uRam8484a218;
+    auVar14._12_4_ = uRam8484a21c;
+    auVar22 = vectorPermute(auVar2 & (undefined1  [16])0xffffffff | auVar2 << 0x20 |
+                            (auVar2 & (undefined1  [16])0xffffffff) << 0x40 | auVar2 << 0x60,
+                            auVar22 & (undefined1  [16])0xffffffff | auVar22 << 0x20 |
+                            (auVar22 & (undefined1  [16])0xffffffff) << 0x40 | auVar22 << 0x60,
+                            auVar14);
+    vectorPackD3D(auVar22,auVar22,0xd,3);
+    if (local_2b8 == 0) {
+      _XMAssert__YAXPBD0I_Z(0xffffffff82010de0,0xffffffff8200d9e0,0x1972);
+    }
+    if ((local_2b8 & 3) != 0) {
+      _XMAssert__YAXPBD0I_Z(0xffffffff8202e3ac,0xffffffff8200d9e0,0x1973);
+    }
+    auVar5._0_4_ = local_3c0;
+    auVar5._4_4_ = uStack_3bc;
+    auVar5._8_4_ = uStack_3b8;
+    auVar5._12_4_ = uStack_3b4;
+    auVar5 = auVar5 >> ZEXT116(0x60);
+    *(int *)(local_2b8 & 0xfffffffc) =
+         SUB164((auVar5 & (undefined1  [16])0xffffffff | auVar5 << 0x20 |
+                 (auVar5 & (undefined1  [16])0xffffffff) << 0x40 | auVar5 << 0x60) >>
+                (0xc - (uint)((byte)local_2b8 & 0xc)) * 8,0);
+    *(undefined4 *)(local_8c0 + 0x3c) = local_8ac;
+    _Vec3Sub__YAXABTvec3_t__0AAT1__Z(uStack00000024,auStack_8e8,local_8c0 + 0x40);
+    *(undefined4 *)(local_8c0 + 0x4c) = 0x3f800000;
+    *(uint *)(local_8c0 + 0x58) = local_8a8;
+    *(undefined4 *)(local_8c0 + 0x50) = local_8c8;
+    local_178 = local_8c0 + 0x54;
+    local_17c = fStack0000005c;
+    local_180 = fStack00000054;
+    auVar22 = (local_220 << ZEXT816(0) * (undefined1  [16])0x8) >> ZEXT116(0x60);
+    auVar2 = (local_1d0 << ZEXT816(0) * (undefined1  [16])0x8) >> ZEXT116(0x60);
+    auVar15._0_4_ = _g_swizzleXAZC;
+    auVar15._4_4_ = uRam8484a214;
+    auVar15._8_4_ = uRam8484a218;
+    auVar15._12_4_ = uRam8484a21c;
+    auVar22 = vectorPermute(auVar2 & (undefined1  [16])0xffffffff | auVar2 << 0x20 |
+                            (auVar2 & (undefined1  [16])0xffffffff) << 0x40 | auVar2 << 0x60,
+                            auVar22 & (undefined1  [16])0xffffffff | auVar22 << 0x20 |
+                            (auVar22 & (undefined1  [16])0xffffffff) << 0x40 | auVar22 << 0x60,
+                            auVar15);
+    auVar22 = vectorPackD3D(auVar22,auVar22,0xd,3);
+    if (local_178 == 0) {
+      _XMAssert__YAXPBD0I_Z(0xffffffff82010de0,0xffffffff8200d9e0,0x1972);
+    }
+    if ((local_178 & 3) != 0) {
+      _XMAssert__YAXPBD0I_Z(0xffffffff8202e3ac,0xffffffff8200d9e0,0x1973);
+    }
+    auVar22 = auVar22 >> ZEXT116(0x60);
+    local_1a0 = auVar22 & (undefined1  [16])0xffffffff | auVar22 << 0x20 |
+                (auVar22 & (undefined1  [16])0xffffffff) << 0x40 | auVar22 << 0x60;
+    local_190 = local_1a0._0_4_;
+    uStack_18c = local_1a0._4_4_;
+    uStack_188 = local_1a0._8_4_;
+    uStack_184 = local_1a0._12_4_;
+    *(int *)(local_178 & 0xfffffffc) =
+         SUB164(local_1a0 >> (0xc - (uint)((byte)local_178 & 0xc)) * 8,0);
+    *(undefined4 *)(local_8c0 + 0x5c) = local_8ac;
+    _Vec3Add__YAXABTvec3_t__0AAT1__Z(uStack00000024,auStack_8d8,local_8c0 + 0x60);
+    *(undefined4 *)(local_8c0 + 0x6c) = 0x3f800000;
+    *(uint *)(local_8c0 + 0x78) = local_8a8;
+    *(undefined4 *)(local_8c0 + 0x70) = local_8c8;
+    local_38 = local_8c0 + 0x74;
+    local_3c = fStack0000005c;
+    local_40 = fStack00000044;
+    auVar22 = (local_e0 << ZEXT816(0) * (undefined1  [16])0x8) >> ZEXT116(0x60);
+    auVar2 = (local_90 << ZEXT816(0) * (undefined1  [16])0x8) >> ZEXT116(0x60);
+    auVar16._0_4_ = _g_swizzleXAZC;
+    auVar16._4_4_ = uRam8484a214;
+    auVar16._8_4_ = uRam8484a218;
+    auVar16._12_4_ = uRam8484a21c;
+    auVar22 = vectorPermute(auVar2 & (undefined1  [16])0xffffffff | auVar2 << 0x20 |
+                            (auVar2 & (undefined1  [16])0xffffffff) << 0x40 | auVar2 << 0x60,
+                            auVar22 & (undefined1  [16])0xffffffff | auVar22 << 0x20 |
+                            (auVar22 & (undefined1  [16])0xffffffff) << 0x40 | auVar22 << 0x60,
+                            auVar16);
+    vectorPackD3D(auVar22,auVar22,0xd,3);
+    if (local_38 == 0) {
+      _XMAssert__YAXPBD0I_Z(0xffffffff82010de0,0xffffffff8200d9e0,0x1972);
+    }
+    if ((local_38 & 3) != 0) {
+      _XMAssert__YAXPBD0I_Z(0xffffffff8202e3ac,0xffffffff8200d9e0,0x1973);
+    }
+    auVar22 = auVar22 >> ZEXT116(0x60);
+    *(int *)(local_38 & 0xfffffffc) =
+         SUB164((auVar22 & (undefined1  [16])0xffffffff | auVar22 << 0x20 |
+                 (auVar22 & (undefined1  [16])0xffffffff) << 0x40 | auVar22 << 0x60) >>
+                (0xc - (uint)((byte)local_38 & 0xc)) * 8,0);
+    *(undefined4 *)(local_8c0 + 0x7c) = local_8ac;
   }
   return;
 }
@@ -536,11 +918,54 @@ void _FX_BuildQuadStampCodeMeshVerts__YAXPAUMaterial__ABTvec3_t__111QBEMMMM_Z
 
 // 82624110  ??$FX_BuildSpriteCodeMeshVerts@$00@@YAXPAUMaterial@@ABTvec3_t@@MQBEH@Z  (line unknown)
 
-void ___FX_BuildSpriteCodeMeshVerts__00__YAXPAUMaterial__ABTvec3_t__MQBEH_Z(void)
+void ___FX_BuildSpriteCodeMeshVerts__00__YAXPAUMaterial__ABTvec3_t__MQBEH_Z
+               (undefined8 param_1,undefined4 param_2,undefined8 param_3,undefined4 param_4,
+               uint param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
+  float fVar1;
+  undefined4 uVar3;
+  longlong lVar2;
+  double extraout_f1;
+  undefined8 uVar4;
+  undefined8 uVar5;
+  undefined8 uVar6;
+  double dVar7;
+  undefined8 uVar8;
+  undefined1 auStack_80 [16];
+  undefined1 auStack_70 [8];
+  float afStack_68 [2];
+  undefined1 auStack_60 [12];
+  float *local_54;
+  
   __savegprlr_28();
+  uVar3 = __savefpr_28();
+  fVar1 = (float)extraout_f1;
+  _Vec3Copy__YAXABTvec3_t__AAT1__Z(param_2,auStack_70);
+  if ((param_5 & 1) != 0) {
+    local_54 = afStack_68;
+    afStack_68[0] = afStack_68[0] + fVar1;
+  }
+  dVar7 = (double)fVar1;
+  _R_GetLocalClientNum__YA_AW4LocalClientNum_t__XZ();
+  lVar2 = _CG_GetLocalClientGlobals__YAPAUcg_t__W4LocalClientNum_t___Z();
+  _Vec3Scale__YAXABTvec3_t__MAAT1__Z(dVar7,lVar2 + 0x4d8d4,0x40000,auStack_60);
+  dVar7 = (double)fVar1;
+  _R_GetLocalClientNum__YA_AW4LocalClientNum_t__XZ();
+  lVar2 = _CG_GetLocalClientGlobals__YAPAUcg_t__W4LocalClientNum_t___Z();
+  _Vec3Scale__YAXABTvec3_t__MAAT1__Z(dVar7,lVar2 + 0x4d8e0);
+  uVar8 = 0x3ff0000000000000;
+  uVar6 = 0x3ff0000000000000;
+  uVar5 = 0;
+  uVar4 = 0;
+  _R_GetLocalClientNum__YA_AW4LocalClientNum_t__XZ();
+  lVar2 = _CG_GetLocalClientGlobals__YAPAUcg_t__W4LocalClientNum_t___Z();
+  _FX_BuildQuadStampCodeMeshVerts__YAXPAUMaterial__ABTvec3_t__111QBEMMMM_Z
+            (uVar4,uVar5,uVar6,uVar8,uVar3,lVar2 + 0x4d8c8,auStack_70,auStack_60,auStack_80,param_4)
+  ;
+  __restfpr_28();
+  __restgprlr_28();
+  return;
 }
 
 

@@ -113,6 +113,73 @@ LAB_82b7a034:
   82B7A0B8  38A00010             li r5,0x10
   82B7A0BC  38800000             li r4,0x0
   82B7A0C0  481874C1             bl 0x82d01580
+  82B7A0C4  89610054             lbz r11,0x54(r1)
+  82B7A0C8  89010057             lbz r8,0x57(r1)
+  82B7A0CC  38E10050             addi r7,r1,0x50
+  82B7A0D0  89410055             lbz r10,0x55(r1)
+  82B7A0D4  38C00004             li r6,0x4
+  82B7A0D8  89210056             lbz r9,0x56(r1)
+  82B7A0DC  38A10058             addi r5,r1,0x58
+  82B7A0E0  38800005             li r4,0x5
+  82B7A0E4  B17F0046             sth r11,0x46(r31)
+  82B7A0E8  38600003             li r3,0x3
+  82B7A0EC  B11F004C             sth r8,0x4c(r31)
+  82B7A0F0  7D0B4378             or r11,r8,r8
+  82B7A0F4  B15F004A             sth r10,0x4a(r31)
+  82B7A0F8  B13F0048             sth r9,0x48(r31)
+  82B7A0FC  481C17B5             bl 0x82d3b8b0
+  82B7A100  2C030000             cmpwi r3,0x0
+  82B7A104  4180FF1C             blt 0x82b7a020
+  82B7A108  387F0098             addi r3,r31,0x98
+  82B7A10C  38A00010             li r5,0x10
+  82B7A110  38800000             li r4,0x0
+  82B7A114  4818746D             bl 0x82d01580
+  82B7A118  89610058             lbz r11,0x58(r1)
+  82B7A11C  8901005B             lbz r8,0x5b(r1)
+  82B7A120  38E10050             addi r7,r1,0x50
+  82B7A124  89410059             lbz r10,0x59(r1)
+  82B7A128  38C00004             li r6,0x4
+  82B7A12C  8921005A             lbz r9,0x5a(r1)
+  82B7A130  38A10060             addi r5,r1,0x60
+  82B7A134  38800006             li r4,0x6
+  82B7A138  B17F009A             sth r11,0x9a(r31)
+  82B7A13C  38600003             li r3,0x3
+  82B7A140  B11F00A0             sth r8,0xa0(r31)
+  82B7A144  7D0B4378             or r11,r8,r8
+  82B7A148  B15F009E             sth r10,0x9e(r31)
+  82B7A14C  B13F009C             sth r9,0x9c(r31)
+  82B7A150  481C1761             bl 0x82d3b8b0
+  82B7A154  2C030000             cmpwi r3,0x0
+  82B7A158  4180FEC8             blt 0x82b7a020
+  82B7A15C  81610060             lwz r11,0x60(r1)
+  82B7A160  38E10050             addi r7,r1,0x50
+  82B7A164  38C00004             li r6,0x4
+  82B7A168  38A10064             addi r5,r1,0x64
+  82B7A16C  38800007             li r4,0x7
+  82B7A170  38600003             li r3,0x3
+  82B7A174  917F0054             stw r11,0x54(r31)
+  82B7A178  481C1739             bl 0x82d3b8b0
+  82B7A17C  2C030000             cmpwi r3,0x0
+  82B7A180  4180FEA0             blt 0x82b7a020
+  82B7A184  81610064             lwz r11,0x64(r1)
+  82B7A188  2B1E0000             cmplwi cr6,r30,0x0
+  82B7A18C  917F00A8             stw r11,0xa8(r31)
+  82B7A190  419A0034             beq cr6,0x82b7a1c4
+  82B7A194  38E10050             addi r7,r1,0x50
+  82B7A198  38C00004             li r6,0x4
+  82B7A19C  38A10068             addi r5,r1,0x68
+  82B7A1A0  3880000C             li r4,0xc
+  82B7A1A4  38600003             li r3,0x3
+  82B7A1A8  481C1709             bl 0x82d3b8b0
+  82B7A1AC  2C030000             cmpwi r3,0x0
+  82B7A1B0  4180FE70             blt 0x82b7a020
+  82B7A1B4  81610068             lwz r11,0x68(r1)
+  82B7A1B8  7D6B58F8             nor r11,r11,r11
+  82B7A1BC  556BFFFE             rlwinm r11,r11,0x1f,0x1f,0x1f
+  82B7A1C0  917E0000             stw r11,0x0(r30)
+LAB_82b7a1c4:
+  82B7A1C4  7DCE7378             or r14,r14,r14
+  82B7A1C8  38600000             li r3,0x0
 LAB_82b7a1cc:
   82B7A1CC  38210090             addi r1,r1,0x90
   82B7A1D0  8181FFF8             lwz r12,-0x8(r1)

@@ -49,21 +49,84 @@ longlong _PCache_GetLeagueTeamName__YAPBDW4ControllerIndex_t___K_Z
 
 // 825AAD98  ?PCache_SetLeagueTeamName@@YAXW4ControllerIndex_t@@_KPBD@Z  (line unknown)
 
-void _PCache_SetLeagueTeamName__YAXW4ControllerIndex_t___KPBD_Z(void)
+void _PCache_SetLeagueTeamName__YAXW4ControllerIndex_t___KPBD_Z
+               (undefined8 param_1,longlong param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined8 in_r0;
+  undefined8 uVar1;
+  ulonglong uVar2;
+  char cVar3;
+  
+  uVar1 = __savegprlr_29();
+  _PCache_Lock__YAXXZ();
+  if (param_2 != 0) {
+    uVar2 = _PCache_GetComponent__YAPAUPCacheComponent__W4ControllerIndex_t___KH_Z(uVar1,param_2,4);
+    if (((uVar2 & 0xffffffff) == 0) &&
+       (cVar3 = Assert_MyHandler(0xffffffff82095464,0x4d,0,0xffffffff82095490,0xffffffff8225c6da),
+       cVar3 == '\0')) {
+      trapWord(0x1f,in_r0,0x16);
+    }
+    cVar3 = _PCache_TouchComponent__YA_NPAUPCacheComponent___Z(uVar2);
+    if (cVar3 != '\0') {
+      _I_strncpyz__YAXPADPBDH_Z(uVar2 + 0x20,param_3,0x41);
+    }
+  }
+  _PCache_Unlock__YAXXZ();
+  __restgprlr_29();
+  return;
 }
 
 
 // 825AAE40  ?PCache_GetLeagueEmblem@@YAXPAUPCacheLeagueTeamInfo@@PAUCompositeEmblemLayer@@H@Z  (line unknown)
 
-void _PCache_GetLeagueEmblem__YAXPAUPCacheLeagueTeamInfo__PAUCompositeEmblemLayer__H_Z(void)
+void _PCache_GetLeagueEmblem__YAXPAUPCacheLeagueTeamInfo__PAUCompositeEmblemLayer__H_Z
+               (undefined8 param_1,ulonglong param_2,longlong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  undefined8 in_r0;
+  int iVar1;
+  char cVar2;
+  ulonglong uVar3;
+  longlong lVar4;
+  undefined1 auStack_40 [8];
+  undefined1 auStack_38 [56];
+  
+  iVar1 = __savegprlr_27();
+  if ((iVar1 == 0) &&
+     (cVar2 = Assert_MyHandler(0xffffffff82095464,0x5b,0,0xffffffff82095490,0xffffffff8225c6da),
+     cVar2 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if (((param_2 & 0xffffffff) == 0) &&
+     (cVar2 = Assert_MyHandler(0xffffffff82095464,0x5c,0,0xffffffff8202f2c4,0xffffffff8225c6da),
+     cVar2 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  cVar2 = _PCache_IsLocked__YA_NXZ();
+  if ((cVar2 == '\0') &&
+     (cVar2 = Assert_MyHandler(0xffffffff82095464,0x5e,0,0xffffffff820954d4,0xffffffff8225c6da),
+     cVar2 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  uVar3 = param_2;
+  lVar4 = param_3;
+  if (0 < (int)param_3) {
+    do {
+      _CL_CompositeClearLayer__YAXPAUCompositeEmblemLayer___Z(uVar3);
+      lVar4 = lVar4 + -1;
+      uVar3 = uVar3 + 0x2c;
+    } while (lVar4 != 0);
+  }
+  if ((*(uint *)(iVar1 + 0x18) & 2) != 0) {
+    _PCache_GetEmblemDDL__YAXPAUddlState_t__PAEPAUCompositeEmblemLayer__HPA_KPAF_Z
+              (0xffffffff83c50e5c,iVar1 + 0x68,param_2,param_3,auStack_38,auStack_40);
+    __restgprlr_27();
+    return;
+  }
+  _Com_PrintError__YAXHPBDZZ(0x1c,0xffffffff8209549c,*(undefined4 *)(iVar1 + 8));
+  __restgprlr_27();
+  return;
 }
 
 
@@ -78,36 +141,179 @@ undefined8 _PCache_GetLeagueTeamInfoFailed__YA_NPAUTaskRecord___Z(void)
 
 // 825AAF90  ?PCache_SetLeagueEmblem@@YAXW4ControllerIndex_t@@_KPAUCompositeEmblemLayer@@H@Z  (line unknown)
 
-void _PCache_SetLeagueEmblem__YAXW4ControllerIndex_t___KPAUCompositeEmblemLayer__H_Z(void)
+void _PCache_SetLeagueEmblem__YAXW4ControllerIndex_t___KPAUCompositeEmblemLayer__H_Z
+               (undefined8 param_1,longlong param_2,undefined8 param_3,undefined8 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_25();
+  undefined8 in_r0;
+  undefined8 uVar1;
+  char cVar5;
+  int iVar3;
+  undefined8 uVar2;
+  undefined4 uVar4;
+  undefined1 auStack_50 [80];
+  
+  uVar1 = __savegprlr_25();
+  cVar5 = _PCache_IsLocked__YA_NXZ();
+  if (cVar5 == '\0') {
+    cVar5 = Assert_MyHandler(0xffffffff82095464,0x73,0,0xffffffff820954d4,0xffffffff8225c6da);
+    if (cVar5 == '\0') {
+      trapWord(0x1f,in_r0,0x16);
+    }
+  }
+  if (param_2 != 0) {
+    iVar3 = _PCache_GetComponent__YAPAUPCacheComponent__W4ControllerIndex_t___KH_Z(uVar1,param_2,4);
+    if ((iVar3 == 0) &&
+       (cVar5 = Assert_MyHandler(0xffffffff82095464,0x79,0,0xffffffff82095490,0xffffffff8225c6da),
+       cVar5 == '\0')) {
+      trapWord(0x1f,in_r0,0x16);
+    }
+    cVar5 = _PCache_TouchComponent__YA_NPAUPCacheComponent___Z(iVar3);
+    if (cVar5 != '\0') {
+      *(undefined4 *)(iVar3 + 100) = 2;
+      _PCache_SetEmblemDDL__YAXPAUddlState_t__PAEPBUCompositeEmblemLayer__H_KF_Z
+                (0xffffffff83c50e5c,iVar3 + 0x68,param_3,param_4,0,0xffffffffffffffff);
+      uVar2 = _dwGetLeagueService__YAPAVbdLeague__W4ControllerIndex_t___Z(uVar1);
+      _setTeamIcon_bdLeague__QAA_AV__bdReference_VbdRemoteTask_____KPBEI_Z
+                (auStack_50,uVar2,param_2,iVar3 + 100,0x400);
+      __1__bdReference_VbdRemoteTask____QAA_XZ(auStack_50);
+      *(uint *)(iVar3 + 0x18) = *(uint *)(iVar3 + 0x18) | 2;
+      uVar4 = _PCache_Time__YAIXZ();
+      *(undefined4 *)(iVar3 + 0x10) = uVar4;
+      _PCache_GetComponent__YAPAUPCacheComponent__W4ControllerIndex_t___KH_Z(uVar1,param_2,2);
+      _PCache_InvalidateComponent__YAXPAUPCacheComponent___Z();
+    }
+  }
+  __restgprlr_25();
+  return;
 }
 
 
 // 825AB0E0  ?PCache_GetLeagueTeamInfoCompleted@@YA_NPAUTaskRecord@@@Z  (line unknown)
+// global g_leagueDDL 83c50e58 HighGlobal ddlDef_t * (4)
 
 void _PCache_GetLeagueTeamInfoCompleted__YA_NPAUTaskRecord___Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_25();
+  int iVar1;
+  int iVar2;
+  int iVar3;
+  uint uVar4;
+  uint uVar5;
+  undefined4 *puVar6;
+  
+  iVar1 = __savegprlr_25();
+  _PCache_Lock__YAXXZ();
+  uVar5 = 0;
+  iVar2 = _getNumResults_bdRemoteTask__QBAIXZ(*(undefined4 *)(iVar1 + 0x2c));
+  if (iVar2 != 0) {
+    puVar6 = &DAT_83c512d0;
+    do {
+      iVar2 = _PCache_GetComponent__YAPAUPCacheComponent__W4ControllerIndex_t___KH_Z
+                        (*(undefined4 *)(iVar1 + 0xc),*(undefined8 *)(puVar6 + -0x114),4);
+      if (iVar2 != 0) {
+        _I_strncpyz__YAXPADPBDH_Z(iVar2 + 0x20,puVar6 + -0x111,0x41);
+        XMemSet(iVar2 + 100,0,0x400);
+        XMemCpy(iVar2 + 100,(int)puVar6 + -0x403,*puVar6);
+        if ((*(int *)(iVar2 + 100) != 2) ||
+           (iVar3 = _DDL_AssociateBuffer__YAHPAEHPAUddlDef_t__PBD2_Z
+                              (iVar2 + 0x68,0x3fc,g_leagueDDL,0xffffffff82095450,0), iVar3 == 0)) {
+          _DDL_ResetAndAssociateBuffer__YAXPAEHPAUddlDef_t___Z(iVar2 + 0x68,0x3fc,g_leagueDDL);
+        }
+        *(uint *)(iVar2 + 0x18) = *(uint *)(iVar2 + 0x18) | 2;
+        _PCache_GetComponent__YAPAUPCacheComponent__W4ControllerIndex_t___KH_Z
+                  (*(undefined4 *)(iVar1 + 0xc),*(undefined8 *)(puVar6 + -0x114),2);
+        _PCache_InvalidateComponent__YAXPAUPCacheComponent___Z();
+      }
+      uVar5 = uVar5 + 1;
+      puVar6 = puVar6 + 0x118;
+      uVar4 = _getNumResults_bdRemoteTask__QBAIXZ(*(undefined4 *)(iVar1 + 0x2c));
+    } while (uVar5 < uVar4);
+  }
+  _PCache_Unlock__YAXXZ();
+  __restgprlr_25(1);
+  return;
 }
 
 
-// 825AB1F8  PCache_BatchUpdateLeagueTeamInfo  (line unknown)
+// 825AB1F8  ?PCache_BatchUpdateLeagueTeamInfo@@YAXW4ControllerIndex_t@@PAUPCacheLeagueTeamInfo@@HHH@Z  (line unknown)
 
-/* void __cdecl PCache_BatchUpdateLeagueTeamInfo(enum ControllerIndex_t,struct PCacheLeagueTeamInfo
-   *,int,int,int) */
-
-void PCache_BatchUpdateLeagueTeamInfo
-               (ControllerIndex_t param_1,PCacheLeagueTeamInfo *param_2,int param_3,int param_4,
-               int param_5)
+void _PCache_BatchUpdateLeagueTeamInfo__YAXW4ControllerIndex_t__PAUPCacheLeagueTeamInfo__HHH_Z
+               (undefined8 param_1,int param_2,int param_3,int param_4,int param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_18(param_1,param_2,param_3,param_4,param_5);
+  uint uVar1;
+  longlong *plVar2;
+  undefined8 in_r0;
+  ulonglong uVar3;
+  char cVar9;
+  int iVar7;
+  ulonglong uVar4;
+  undefined4 uVar8;
+  longlong lVar5;
+  undefined8 uVar6;
+  int iVar10;
+  longlong *plVar11;
+  longlong lVar12;
+  undefined1 auStack_110 [8];
+  longlong lStack_108;
+  undefined1 local_100 [256];
+  
+  uVar3 = __savegprlr_18();
+  if ((3 < (uVar3 & 0xffffffff)) &&
+     (cVar9 = Assert_MyHandler(0xffffffff82095464,0xbb,0,0xffffffff8208ad34,0xffffffff8208ad60,uVar3
+                               ,4), cVar9 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  iVar7 = _dwGetLobby__YAQAVbdLobbyService__W4ControllerIndex_t___Z(uVar3);
+  if (iVar7 != 0) {
+    iVar7 = _getStatus_bdLobbyService__QAA_AW4Status_bdLobbyConnection__XZ();
+    if (((iVar7 == 2) &&
+        (cVar9 = _TaskManager2_TaskIsInProgress__YA_NPBUTaskDefinition___Z(0xffffffff82095430),
+        cVar9 == '\0')) &&
+       (uVar4 = _dwGetLeagueService__YAPAVbdLeague__W4ControllerIndex_t___Z(uVar3),
+       (uVar4 & 0xffffffff) != 0)) {
+      _PCache_Lock__YAXXZ();
+      XMemSet(local_100,0,0x80);
+      lVar12 = 0;
+      iVar7 = 0;
+      if (0 < param_5) {
+        plVar11 = &lStack_108;
+        do {
+          if (0xf < (int)lVar12) break;
+          iVar10 = param_4 * param_5 + iVar7;
+          plVar2 = (longlong *)((iVar10 - (iVar10 / param_3) * param_3) * 0x468 + param_2);
+          if (((*(int *)(plVar2 + 1) == (int)uVar3) &&
+              (uVar1 = *(uint *)(plVar2 + 3), (uVar1 & 4) != 0)) && ((uVar1 & 1) == 0)) {
+            *(uint *)(plVar2 + 3) = uVar1 & 0xfffffffb;
+            uVar8 = _PCache_Time__YAIXZ();
+            *(undefined4 *)(plVar2 + 2) = uVar8;
+            if ((*plVar2 == 0) &&
+               (cVar9 = Assert_MyHandler(0xffffffff82095464,0xdf,0,0xffffffff820954e8,
+                                         0xffffffff8225c6da), cVar9 == '\0')) {
+              trapWord(0x1f,in_r0,0x16);
+            }
+            lVar12 = lVar12 + 1;
+            plVar11 = plVar11 + 1;
+            *plVar11 = *plVar2;
+          }
+          iVar7 = iVar7 + 1;
+        } while (iVar7 < param_5);
+        if (0 < (int)lVar12) {
+          lVar5 = _TaskManager2_CreateTask__YAPAUTaskRecord__PBUTaskDefinition__W4ControllerIndex_t__PAU1_H_Z
+                            (0xffffffff82095430,uVar3,0,0);
+          uVar6 = _getTeamInfos_bdLeague__QAA_AV__bdReference_VbdRemoteTask____PB_KPAVbdLeagueTeamInfo__I_Z
+                            (auStack_110,uVar4,local_100,0xffffffff83c50e78,lVar12);
+          __4__bdReference_VbdRemoteTask____QAAABV0_ABV0__Z(lVar5 + 0x2c,uVar6);
+          __1__bdReference_VbdRemoteTask____QAA_XZ(auStack_110);
+          _TaskManager2_StartTask__YAXPAUTaskRecord___Z(lVar5);
+        }
+      }
+      _PCache_Unlock__YAXXZ();
+    }
+  }
+  __restgprlr_18();
+  return;
 }
 
 

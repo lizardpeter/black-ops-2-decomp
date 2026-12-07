@@ -432,12 +432,9 @@ void _Memcard_SetSelectedDevice__YAXW4ControllerIndex_t__K_Z(int param_1,undefin
 }
 
 
-// 82A31FC8  Memcard_CheckOngoingTasks  (line unknown)
+// 82A31FC8  ?Memcard_CheckOngoingTasks@@YAXXZ  (line unknown)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* void __cdecl Memcard_CheckOngoingTasks(void) */
-
-void Memcard_CheckOngoingTasks(void)
+void _Memcard_CheckOngoingTasks__YAXXZ(void)
 
 {
   char cVar1;

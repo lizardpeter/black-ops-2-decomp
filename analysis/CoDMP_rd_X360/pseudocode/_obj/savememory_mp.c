@@ -114,24 +114,22 @@ void _SaveMemory_LoadRead__YAXPAXHPAUSaveGame___Z
 }
 
 
-// 82787680  SaveMemory_GetHeader  (line unknown)
+// 82787680  ?SaveMemory_GetHeader@@YAPBUSaveHeader@@PAUSaveGame@@@Z  (line unknown)
 
-/* struct SaveHeader const * __cdecl SaveMemory_GetHeader(struct SaveGame *) */
-
-SaveHeader * SaveMemory_GetHeader(SaveGame *param_1)
+int _SaveMemory_GetHeader__YAPBUSaveHeader__PAUSaveGame___Z(int param_1)
 
 {
   undefined8 in_r0;
   char cVar1;
-  SaveGame *pSStack00000014;
+  int iStack00000014;
   
-  pSStack00000014 = param_1;
-  if ((param_1 == (SaveGame *)0x0) &&
+  iStack00000014 = param_1;
+  if ((param_1 == 0) &&
      (cVar1 = Assert_MyHandler(0xffffffff82090cc0,0x5b,0,0xffffffff82078110,0xffffffff8200143a),
      cVar1 == '\0')) {
     trapWord(0x1f,in_r0,0x16);
   }
-  return (SaveHeader *)pSStack00000014;
+  return iStack00000014;
 }
 
 
@@ -199,16 +197,13 @@ void _SaveMemory_CalculateChecksum__YAHPAUSaveGame___Z(int param_1)
 }
 
 
-// 82787888  SaveMemory_CreateHeaderInternal  (line unknown)
+// 82787888  ?SaveMemory_CreateHeaderInternal@@YAXPBD00H_N1W4SaveType@@HPAUSaveHeader@@PAUMemoryFile@@@Z  (line unknown)
 // global sv_mapname 84715248 HighGlobal dvar_t * (4)
 // global sv_gametype 8471523c HighGlobal dvar_t * (4)
 
-/* void __cdecl SaveMemory_CreateHeaderInternal(char const *,char const *,char const
-   *,int,bool,bool,enum SaveType,int,struct SaveHeader *,struct MemoryFile *) */
-
-void SaveMemory_CreateHeaderInternal
-               (char *param_1,char *param_2,char *param_3,int param_4,bool param_5,bool param_6,
-               SaveType param_7,int param_8,SaveHeader *param_9,MemoryFile *param_10)
+void _SaveMemory_CreateHeaderInternal__YAXPBD00H_N1W4SaveType__HPAUSaveHeader__PAUMemoryFile___Z
+               (int param_1,int param_2,int param_3,undefined4 param_4,undefined1 param_5,
+               undefined1 param_6,undefined4 param_7,undefined4 param_8)
 
 {
   undefined8 in_r0;
@@ -216,40 +211,40 @@ void SaveMemory_CreateHeaderInternal
   undefined8 uVar1;
   undefined4 uVar2;
   undefined1 uVar4;
-  char *pcStack00000014;
-  char *pcStack0000001c;
-  char *pcStack00000024;
-  int iStack0000002c;
+  int iStack00000014;
+  int iStack0000001c;
+  int iStack00000024;
+  undefined4 uStack0000002c;
   undefined1 uStack00000037;
   undefined1 uStack0000003f;
-  SaveType SStack00000044;
-  int iStack0000004c;
+  undefined4 uStack00000044;
+  undefined4 uStack0000004c;
   undefined4 *in_stack_00000054;
   undefined4 *in_stack_0000005c;
   
-  pcStack00000014 = param_1;
-  pcStack0000001c = param_2;
-  pcStack00000024 = param_3;
-  iStack0000002c = param_4;
+  iStack00000014 = param_1;
+  iStack0000001c = param_2;
+  iStack00000024 = param_3;
+  uStack0000002c = param_4;
   uStack00000037 = param_5;
   uStack0000003f = param_6;
-  SStack00000044 = param_7;
-  iStack0000004c = param_8;
-  if (param_1 == (char *)0x0) {
+  uStack00000044 = param_7;
+  uStack0000004c = param_8;
+  if (param_1 == 0) {
     cVar3 = Assert_MyHandler(0xffffffff82090cc0,0x84,0,0xffffffff82090d34,0xffffffff8200143a);
     if (cVar3 == '\0') {
       trapWord(0x1f,in_r0,0x16);
     }
   }
   XMemSet(in_stack_00000054,0,0x480);
-  in_stack_00000054[0x10d] = SStack00000044;
+  in_stack_00000054[0x10d] = uStack00000044;
   *in_stack_00000054 = 0x431;
-  in_stack_00000054[3] = iStack0000004c;
+  in_stack_00000054[3] = uStack0000004c;
   uVar1 = _Dvar_GetString__YAPBDPBUdvar_t___Z(sv_mapname);
   _I_strncpyz__YAXPADPBDH_Z(in_stack_00000054 + 8,uVar1,0x100);
   uVar1 = _Com_GetBuildName__YAPBDXZ();
   _I_strncpyz__YAXPADPBDH_Z(in_stack_00000054 + 0x48,uVar1,0x80);
-  in_stack_00000054[1] = iStack0000002c;
+  in_stack_00000054[1] = uStack0000002c;
   uVar2 = _Com_BlockChecksumKey32__YAIPBXII_Z(*in_stack_0000005c,in_stack_0000005c[1],0);
   in_stack_00000054[2] = uVar2;
   _Scr_GetChecksum__YAXW4scriptInstance_t__QAH_Z(0,in_stack_00000054 + 5);
@@ -257,18 +252,18 @@ void SaveMemory_CreateHeaderInternal
   _I_strncpyz__YAXPADPBDH_Z(in_stack_00000054 + 0x68,uVar1,0x100);
   _I_strncpyz__YAXPADPBDH_Z(in_stack_00000054 + 0xa8,0xffffffff82090d30,0x10);
   in_stack_00000054[0xac] = 0x829;
-  if (pcStack00000024 == (char *)0x0) {
+  if (iStack00000024 == 0) {
     *(undefined1 *)(in_stack_00000054 + 0xad) = 0;
   }
   else {
-    _I_strncpyz__YAXPADPBDH_Z(in_stack_00000054 + 0xad,pcStack00000024,0x40);
+    _I_strncpyz__YAXPADPBDH_Z(in_stack_00000054 + 0xad,iStack00000024,0x40);
   }
-  _I_strncpyz__YAXPADPBDH_Z(in_stack_00000054 + 0xfd,pcStack00000014,0x40);
-  if (pcStack0000001c == (char *)0x0) {
+  _I_strncpyz__YAXPADPBDH_Z(in_stack_00000054 + 0xfd,iStack00000014,0x40);
+  if (iStack0000001c == 0) {
     *(undefined1 *)(in_stack_00000054 + 0xbd) = 0;
   }
   else {
-    _I_strncpyz__YAXPADPBDH_Z(in_stack_00000054 + 0xbd,pcStack0000001c,0x100);
+    _I_strncpyz__YAXPADPBDH_Z(in_stack_00000054 + 0xbd,iStack0000001c,0x100);
   }
   _Com_RealTime__YAHPAUqtime_s___N_Z(in_stack_00000054 + 0x10e,1);
   uVar2 = _MemFile_CopySegments__YAHPAUMemoryFile__HPAX_Z(in_stack_0000005c,0,0);

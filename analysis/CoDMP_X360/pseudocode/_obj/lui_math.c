@@ -78,21 +78,100 @@ void _LUI_Matrix_LoadIdentity_LUI__YAXAAY03Tvec4_t___Z(undefined4 *param_1)
 
 // 82A93FD8  ?LUI_Matrix_MultiplyVector@LUI@@YAXAAY03$$CBTvec4_t@@ABT2@AAT2@@Z  (line unknown)
 
-void _LUI_Matrix_MultiplyVector_LUI__YAXAAY03__CBTvec4_t__ABT2_AAT2__Z(void)
+void _LUI_Matrix_MultiplyVector_LUI__YAXAAY03__CBTvec4_t__ABT2_AAT2__Z
+               (undefined8 param_1,ulonglong param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  float *pfVar1;
+  undefined8 in_r0;
+  float *pfVar2;
+  char cVar3;
+  float *pfVar4;
+  
+  pfVar2 = (float *)__savegprlr_29();
+  if (((param_3 & 0xffffffff) == (param_2 & 0xffffffff)) &&
+     (cVar3 = Assert_MyHandler(0xffffffff82189194,0x2e,0,0xffffffff821891b4,0xffffffff8225c6da),
+     cVar3 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  pfVar1 = (float *)param_2;
+  pfVar4 = (float *)param_3;
+  *pfVar4 = *pfVar2 * *pfVar1 +
+            pfVar2[3] * pfVar1[3] + pfVar2[2] * pfVar1[2] + pfVar2[1] * pfVar1[1];
+  pfVar4[1] = pfVar2[7] * pfVar1[3] +
+              pfVar2[4] * *pfVar1 + pfVar2[6] * pfVar1[2] + pfVar2[5] * pfVar1[1];
+  pfVar4[2] = pfVar2[0xb] * pfVar1[3] +
+              pfVar2[8] * *pfVar1 + pfVar2[10] * pfVar1[2] + pfVar2[9] * pfVar1[1];
+  pfVar4[3] = pfVar2[0xf] * pfVar1[3] +
+              pfVar2[0xc] * *pfVar1 + pfVar2[0xe] * pfVar1[2] + pfVar2[0xd] * pfVar1[1];
+  __restgprlr_29();
+  return;
 }
 
 
 // 82A94108  ?LUI_Matrix_Multiply@LUI@@YAXAAY03$$CBTvec4_t@@0AAY03T2@@Z  (line unknown)
 
-void _LUI_Matrix_Multiply_LUI__YAXAAY03__CBTvec4_t__0AAY03T2__Z(void)
+void _LUI_Matrix_Multiply_LUI__YAXAAY03__CBTvec4_t__0AAY03T2__Z
+               (undefined8 param_1,ulonglong param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  float *pfVar1;
+  float *pfVar2;
+  undefined8 in_r0;
+  ulonglong uVar3;
+  char cVar4;
+  float *pfVar5;
+  
+  uVar3 = __savegprlr_27();
+  if ((param_3 & 0xffffffff) == (uVar3 & 0xffffffff)) {
+    cVar4 = Assert_MyHandler(0xffffffff82189194,0x37,0,0xffffffff821891dc,0xffffffff8225c6da);
+    if (cVar4 == '\0') {
+      trapWord(0x1f,in_r0,0x16);
+    }
+  }
+  if ((param_3 & 0xffffffff) == (param_2 & 0xffffffff)) {
+    cVar4 = Assert_MyHandler(0xffffffff82189194,0x38,0,0xffffffff821891c8,0xffffffff8225c6da);
+    if (cVar4 == '\0') {
+      trapWord(0x1f,in_r0,0x16);
+    }
+  }
+  pfVar1 = (float *)uVar3;
+  pfVar2 = (float *)param_2;
+  pfVar5 = (float *)param_3;
+  *pfVar5 = pfVar2[4] * pfVar1[1] +
+            pfVar1[2] * pfVar2[8] + *pfVar1 * *pfVar2 + pfVar1[3] * pfVar2[0xc];
+  pfVar5[1] = pfVar2[1] * *pfVar1 +
+              pfVar1[2] * pfVar2[9] + pfVar1[1] * pfVar2[5] + pfVar1[3] * pfVar2[0xd];
+  pfVar5[2] = pfVar2[6] * pfVar1[1] +
+              pfVar1[2] * pfVar2[10] + pfVar2[2] * *pfVar1 + pfVar1[3] * pfVar2[0xe];
+  pfVar5[3] = pfVar2[7] * pfVar1[1] +
+              *pfVar1 * pfVar2[3] + pfVar1[3] * pfVar2[0xf] + pfVar2[0xb] * pfVar1[2];
+  pfVar5[4] = pfVar1[6] * pfVar2[8] +
+              pfVar2[4] * pfVar1[5] + pfVar1[4] * *pfVar2 + pfVar1[7] * pfVar2[0xc];
+  pfVar5[5] = pfVar2[1] * pfVar1[4] +
+              pfVar2[5] * pfVar1[5] + pfVar1[6] * pfVar2[9] + pfVar1[7] * pfVar2[0xd];
+  pfVar5[6] = pfVar1[6] * pfVar2[10] +
+              pfVar2[2] * pfVar1[4] + pfVar2[6] * pfVar1[5] + pfVar1[7] * pfVar2[0xe];
+  pfVar5[7] = pfVar1[4] * pfVar2[3] +
+              pfVar1[6] * pfVar2[0xb] + pfVar2[7] * pfVar1[5] + pfVar1[7] * pfVar2[0xf];
+  pfVar5[8] = pfVar1[10] * pfVar2[8] +
+              pfVar2[4] * pfVar1[9] + pfVar1[0xb] * pfVar2[0xc] + pfVar1[8] * *pfVar2;
+  pfVar5[9] = pfVar2[1] * pfVar1[8] +
+              pfVar2[5] * pfVar1[9] + pfVar1[0xb] * pfVar2[0xd] + pfVar1[10] * pfVar2[9];
+  pfVar5[10] = pfVar1[10] * pfVar2[10] +
+               pfVar1[0xb] * pfVar2[0xe] + pfVar2[6] * pfVar1[9] + pfVar2[2] * pfVar1[8];
+  pfVar5[0xb] = pfVar1[8] * pfVar2[3] +
+                pfVar2[7] * pfVar1[9] + pfVar1[0xb] * pfVar2[0xf] + pfVar1[10] * pfVar2[0xb];
+  pfVar5[0xc] = pfVar1[0xc] * *pfVar2 +
+                pfVar1[0xd] * pfVar2[4] + pfVar1[0xf] * pfVar2[0xc] + pfVar1[0xe] * pfVar2[8];
+  pfVar5[0xd] = pfVar1[0xd] * pfVar2[5] +
+                pfVar1[0xe] * pfVar2[9] + pfVar1[0xf] * pfVar2[0xd] + pfVar1[0xc] * pfVar2[1];
+  pfVar5[0xe] = pfVar1[0xc] * pfVar2[2] +
+                pfVar1[0xf] * pfVar2[0xe] + pfVar1[0xe] * pfVar2[10] + pfVar1[0xd] * pfVar2[6];
+  pfVar5[0xf] = pfVar2[0xb] * pfVar1[0xe] +
+                pfVar2[7] * pfVar1[0xd] + pfVar1[0xf] * pfVar2[0xf] + pfVar1[0xc] * pfVar2[3];
+  __restgprlr_27();
+  return;
 }
 
 
@@ -316,17 +395,56 @@ void _LUI_Matrix_BuildTranslationMatrix_LUI__YAXMMMAAY03Tvec4_t___Z
 }
 
 
-// 82A949D0  LUI_Matrix_BuildRotationMatrix  (line unknown)
+// 82A949D0  ?LUI_Matrix_BuildRotationMatrix@LUI@@YAXMMMMAAY03Tvec4_t@@@Z  (line unknown)
 
-/* void __cdecl LUI::LUI_Matrix_BuildRotationMatrix(float,float,float,float,union vec4_t (&)[4]) */
-
-void __thiscall
-LUI::LUI_Matrix_BuildRotationMatrix
-          (LUI *this,float param_1,float param_2,float param_3,float param_4,vec4_t *param_5)
+void _LUI_Matrix_BuildRotationMatrix_LUI__YAXMMMMAAY03Tvec4_t___Z
+               (undefined8 param_1,double param_2,double param_3,double param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savefpr_26((double)param_1,(double)param_2,(double)param_3,(double)param_4,this,param_5);
+  float fVar1;
+  float *in_r7;
+  double dVar2;
+  double dVar3;
+  double dVar4;
+  double dVar5;
+  double dVar6;
+  
+  dVar2 = (double)__savefpr_26();
+  dVar5 = (double)(float)(dVar2 * 0.01745329238474369);
+  dVar2 = cos(dVar5);
+  dVar4 = (double)(float)dVar2;
+  dVar6 = 1.0;
+  dVar3 = (double)(float)(1.0 - dVar4);
+  dVar2 = sin(dVar5);
+  dVar2 = (double)(float)dVar2;
+  dVar5 = (double)(float)(param_4 * param_4 +
+                         (double)(float)(param_2 * param_2 + (double)(float)(param_3 * param_3)));
+  if (ABS((float)(dVar5 - dVar6)) < 0.001) {
+    dVar5 = (double)(float)(dVar6 / (double)(float)SQRT(dVar5));
+    param_2 = (double)(float)(dVar5 * param_2);
+    param_3 = (double)(float)(dVar5 * param_3);
+    param_4 = (double)(float)(dVar5 * param_4);
+  }
+  dVar5 = (double)(float)(dVar3 * param_2);
+  in_r7[0xf] = (float)dVar6;
+  in_r7[3] = 0.0;
+  in_r7[7] = 0.0;
+  in_r7[0xb] = 0.0;
+  in_r7[0xc] = 0.0;
+  in_r7[0xd] = 0.0;
+  in_r7[0xe] = 0.0;
+  fVar1 = (float)((double)(float)(dVar3 * param_3) * param_4);
+  *in_r7 = (float)(dVar5 * param_2 + dVar4);
+  in_r7[5] = (float)((double)(float)(dVar3 * param_3) * param_3 + dVar4);
+  in_r7[10] = (float)((double)(float)(dVar3 * param_4) * param_4 + dVar4);
+  in_r7[1] = (float)(dVar5 * param_3) - (float)(dVar2 * param_4);
+  in_r7[4] = (float)(dVar2 * param_4) + (float)(dVar5 * param_3);
+  in_r7[2] = (float)(dVar2 * param_3) + (float)(dVar5 * param_4);
+  in_r7[8] = (float)(dVar5 * param_4) - (float)(dVar2 * param_3);
+  in_r7[6] = fVar1 - (float)(dVar2 * param_2);
+  in_r7[9] = (float)(dVar2 * param_2) + fVar1;
+  __restfpr_26();
+  return;
 }
 
 
@@ -360,10 +478,33 @@ void _LUI_Matrix_BuildScaleMatrix_LUI__YAXMMMAAY03Tvec4_t___Z
 
 // 82A94B68  ?LUI_ApplyTransformsToPoint@LUI@@YAXAAM00@Z  (line unknown)
 
-void _LUI_ApplyTransformsToPoint_LUI__YAXAAM00_Z(void)
+void _LUI_ApplyTransformsToPoint_LUI__YAXAAM00_Z
+               (undefined8 param_1,undefined4 *param_2,undefined4 *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined4 *puVar1;
+  int iVar2;
+  undefined4 local_40;
+  undefined4 local_3c;
+  undefined4 local_38;
+  undefined4 local_34;
+  undefined4 local_30;
+  undefined4 local_2c;
+  undefined4 local_28;
+  
+  puVar1 = (undefined4 *)__savegprlr_29();
+  iVar2 = _LUI_GetCurrentMenuTransform_LUI__YAPAY03Tvec4_t__XZ();
+  if (iVar2 != 0) {
+    local_40 = *puVar1;
+    local_3c = *param_2;
+    local_38 = *param_3;
+    local_34 = 0x3f800000;
+    _LUI_Matrix_MultiplyVector_LUI__YAXAAY03__CBTvec4_t__ABT2_AAT2__Z(iVar2,&local_40,&local_30);
+    *puVar1 = local_30;
+    *param_2 = local_2c;
+    *param_3 = local_28;
+  }
+  __restgprlr_29();
+  return;
 }
 

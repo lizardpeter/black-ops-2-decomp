@@ -257,38 +257,34 @@ undefined8 _PCache_GetLeagueTeamInfoFailed__YA_NPAUTaskRecord___Z(void)
 }
 
 
-// 827BF1D8  PCache_BatchUpdateLeagueTeamInfo  (line unknown)
+// 827BF1D8  ?PCache_BatchUpdateLeagueTeamInfo@@YAXW4ControllerIndex_t@@PAUPCacheLeagueTeamInfo@@HHH@Z  (line unknown)
 
-/* void __cdecl PCache_BatchUpdateLeagueTeamInfo(enum ControllerIndex_t,struct PCacheLeagueTeamInfo
-   *,int,int,int) */
-
-void PCache_BatchUpdateLeagueTeamInfo
-               (ControllerIndex_t param_1,PCacheLeagueTeamInfo *param_2,int param_3,int param_4,
-               int param_5)
+void _PCache_BatchUpdateLeagueTeamInfo__YAXW4ControllerIndex_t__PAUPCacheLeagueTeamInfo__HHH_Z
+               (uint param_1,int param_2,uint param_3,int param_4,int param_5)
 
 {
   undefined8 in_r0;
   char cVar5;
   int iVar2;
-  PCacheLeagueTeamInfo *pPVar3;
+  longlong *plVar3;
   undefined4 uVar4;
   undefined8 uVar1;
   uint uVar6;
-  ControllerIndex_t CStack00000014;
-  PCacheLeagueTeamInfo *pPStack0000001c;
+  uint uStack00000014;
+  int iStack0000001c;
   uint uStack00000024;
   int iStack0000002c;
   int iStack00000034;
   int local_cc;
-  undefined8 auStack_c0 [16];
+  longlong alStack_c0 [16];
   int local_40;
   uint local_3c;
   int local_38;
   int local_30;
   undefined1 auStack_2c [44];
   
-  CStack00000014 = param_1;
-  pPStack0000001c = param_2;
+  uStack00000014 = param_1;
+  iStack0000001c = param_2;
   uStack00000024 = param_3;
   iStack0000002c = param_4;
   iStack00000034 = param_5;
@@ -297,15 +293,15 @@ void PCache_BatchUpdateLeagueTeamInfo
                                param_1,4), cVar5 == '\0')) {
     trapWord(0x1f,in_r0,0x16);
   }
-  local_38 = _dwGetLobby__YAQAVbdLobbyService__W4ControllerIndex_t___Z(CStack00000014);
+  local_38 = _dwGetLobby__YAQAVbdLobbyService__W4ControllerIndex_t___Z(uStack00000014);
   if ((((local_38 != 0) &&
        (iVar2 = _getStatus_bdLobbyService__QAA_AW4Status_bdLobbyConnection__XZ(local_38), iVar2 == 2
        )) && (cVar5 = _TaskManager2_TaskIsInProgress__YA_NPBUTaskDefinition___Z(0xffffffff82099d50),
              cVar5 == '\0')) &&
-     (local_30 = _dwGetLeagueService__YAPAVbdLeague__W4ControllerIndex_t___Z(CStack00000014),
+     (local_30 = _dwGetLeagueService__YAPAVbdLeague__W4ControllerIndex_t___Z(uStack00000014),
      local_30 != 0)) {
     _PCache_Lock__YAXXZ();
-    XMemSet(auStack_c0,0,0x80);
+    XMemSet(alStack_c0,0,0x80);
     local_40 = 0;
     local_cc = 0;
     while ((local_cc < iStack00000034 && (local_40 < 0x10))) {
@@ -313,28 +309,29 @@ void PCache_BatchUpdateLeagueTeamInfo
       trapWord(6,(ulonglong)uStack00000024,0);
       trapWord(5,(ulonglong)uStack00000024 &
                  ~((((ulonglong)uVar6 & 0x7fffffff) << 1 | (ulonglong)(uVar6 >> 0x1f)) - 1),0xffff);
-      pPVar3 = pPStack0000001c +
-               (uVar6 - ((int)uVar6 / (int)uStack00000024) * uStack00000024) * 0x468;
-      if ((*(ControllerIndex_t *)(pPVar3 + 8) == CStack00000014) &&
-         (((*(uint *)(pPVar3 + 0x18) & 4) != 0 && ((*(uint *)(pPVar3 + 0x18) & 1) == 0)))) {
-        *(uint *)(pPVar3 + 0x18) = *(uint *)(pPVar3 + 0x18) & 0xfffffffb;
+      plVar3 = (longlong *)
+               (iStack0000001c +
+               (uVar6 - ((int)uVar6 / (int)uStack00000024) * uStack00000024) * 0x468);
+      if ((*(uint *)(plVar3 + 1) == uStack00000014) &&
+         (((*(uint *)(plVar3 + 3) & 4) != 0 && ((*(uint *)(plVar3 + 3) & 1) == 0)))) {
+        *(uint *)(plVar3 + 3) = *(uint *)(plVar3 + 3) & 0xfffffffb;
         uVar4 = _PCache_Time__YAIXZ();
-        *(undefined4 *)(pPVar3 + 0x10) = uVar4;
-        if ((*(longlong *)pPVar3 == 0) &&
+        *(undefined4 *)(plVar3 + 2) = uVar4;
+        if ((*plVar3 == 0) &&
            (cVar5 = Assert_MyHandler(0xffffffff82099d84,0xdf,0,0xffffffff82099e08,0xffffffff8200143a
                                     ), cVar5 == '\0')) {
           trapWord(0x1f,in_r0,0x16);
         }
-        auStack_c0[local_40] = *(undefined8 *)pPVar3;
+        alStack_c0[local_40] = *plVar3;
         local_40 = local_40 + 1;
       }
       local_cc = local_cc + 1;
     }
     if (0 < local_40) {
       local_3c = _TaskManager2_CreateTask__YAPAUTaskRecord__PBUTaskDefinition__W4ControllerIndex_t__PAU1_H_Z
-                           (0xffffffff82099d50,CStack00000014,0,0);
+                           (0xffffffff82099d50,uStack00000014,0,0);
       uVar1 = _getTeamInfos_bdLeague__QAA_AV__bdReference_VbdRemoteTask____PB_KPAVbdLeagueTeamInfo__I_Z
-                        (auStack_2c,local_30,auStack_c0,0xffffffff8427f400,local_40);
+                        (auStack_2c,local_30,alStack_c0,0xffffffff8427f400,local_40);
       __4__bdReference_VbdRemoteTask____QAAABV0_ABV0__Z((ulonglong)local_3c + 0x2c,uVar1);
       __1__bdReference_VbdRemoteTask____QAA_XZ(auStack_2c);
       _TaskManager2_StartTask__YAXPAUTaskRecord___Z(local_3c);

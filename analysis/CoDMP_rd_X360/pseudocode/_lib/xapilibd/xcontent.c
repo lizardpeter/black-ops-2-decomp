@@ -54,11 +54,20 @@ void XContentClose(void)
 
 // 83058AC0  XContentCreateEnumerator  (line unknown)
 
-void XContentCreateEnumerator(void)
+void XContentCreateEnumerator
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,ulonglong param_4,
+               undefined8 param_5,undefined8 param_6,undefined8 param_7)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_25();
+  undefined8 uVar1;
+  
+  uVar1 = __savegprlr_25();
+  if ((param_4 & 0xffffffff83f00008) != 0) {
+    RtlRip(0xffffffff8221c470,0xffffffff8221c3e4,0);
+  }
+  XamContentCreateEnumerator(uVar1,param_2,param_3,param_4,param_5,param_6,param_7);
+  __restgprlr_25();
+  return;
 }
 
 

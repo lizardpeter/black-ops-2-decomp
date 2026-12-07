@@ -45,35 +45,31 @@ void _get_simplex__YAXPBVphys_gjk_geom__0PAVphys_gjk_cache_info__PAVphys_vec3__2
 }
 
 
-// 83185670  set_simplex  (line unknown)
+// 83185670  ?set_simplex@@YAXPBVphys_gjk_geom@@0PAVphys_gjk_cache_info@@ABVphys_vec3@@2PBV3@3H@Z  (line unknown)
 
-/* void __cdecl set_simplex(class phys_gjk_geom const *,class phys_gjk_geom const *,class
-   phys_gjk_cache_info *,class phys_vec3 const &,class phys_vec3 const &,class phys_vec3 const
-   *,class phys_vec3 const *,int) */
-
-void set_simplex(phys_gjk_geom *param_1,phys_gjk_geom *param_2,phys_gjk_cache_info *param_3,
-                phys_vec3 *param_4,phys_vec3 *param_5,phys_vec3 *param_6,phys_vec3 *param_7,
-                int param_8)
+void _set_simplex__YAXPBVphys_gjk_geom__0PAVphys_gjk_cache_info__ABVphys_vec3__2PBV3_3H_Z
+               (int *param_1,int *param_2,int param_3,undefined4 param_4,undefined4 param_5,
+               undefined4 param_6,undefined4 param_7,int param_8)
 
 {
   undefined8 in_r0;
   char cVar1;
-  phys_gjk_geom *ppStack00000014;
-  phys_gjk_geom *ppStack0000001c;
-  phys_gjk_cache_info *ppStack00000024;
-  phys_vec3 *ppStack0000002c;
-  phys_vec3 *ppStack00000034;
-  phys_vec3 *ppStack0000003c;
-  phys_vec3 *ppStack00000044;
+  int *piStack00000014;
+  int *piStack0000001c;
+  int iStack00000024;
+  undefined4 uStack0000002c;
+  undefined4 uStack00000034;
+  undefined4 uStack0000003c;
+  undefined4 uStack00000044;
   int iStack0000004c;
   
-  ppStack00000014 = param_1;
-  ppStack0000001c = param_2;
-  ppStack00000024 = param_3;
-  ppStack0000002c = param_4;
-  ppStack00000034 = param_5;
-  ppStack0000003c = param_6;
-  ppStack00000044 = param_7;
+  piStack00000014 = param_1;
+  piStack0000001c = param_2;
+  iStack00000024 = param_3;
+  uStack0000002c = param_4;
+  uStack00000034 = param_5;
+  uStack0000003c = param_6;
+  uStack00000044 = param_7;
   iStack0000004c = param_8;
   if ((param_8 < 1) || (0xf < param_8)) {
     cVar1 = __tlAssert__YA_NPBDH00_Z(0xffffffff8226e398,0x24,0xffffffff8226e3c8,0xffffffff8200143a);
@@ -81,12 +77,12 @@ void set_simplex(phys_gjk_geom *param_1,phys_gjk_geom *param_2,phys_gjk_cache_in
       trapWord(0x1f,in_r0,0x16);
     }
   }
-  _set_flag_phys_gjk_cache_info__QAAXI_N_Z(ppStack00000024,8,1);
-  (**(code **)(*(int *)ppStack00000014 + 8))
-            (ppStack00000014,ppStack0000003c,iStack0000004c,ppStack0000002c,ppStack00000024 + 0x10);
-  (**(code **)(*(int *)ppStack0000001c + 8))
-            (ppStack0000001c,ppStack00000044,iStack0000004c,ppStack00000034,ppStack00000024 + 0x40);
-  *(undefined4 *)(ppStack00000024 + 0x70) = *(undefined4 *)(&DAT_8226e358 + iStack0000004c * 4);
+  _set_flag_phys_gjk_cache_info__QAAXI_N_Z(iStack00000024,8,1);
+  (**(code **)(*piStack00000014 + 8))
+            (piStack00000014,uStack0000003c,iStack0000004c,uStack0000002c,iStack00000024 + 0x10);
+  (**(code **)(*piStack0000001c + 8))
+            (piStack0000001c,uStack00000044,iStack0000004c,uStack00000034,iStack00000024 + 0x40);
+  *(undefined4 *)(iStack00000024 + 0x70) = *(undefined4 *)(&DAT_8226e358 + iStack0000004c * 4);
   return;
 }
 
@@ -1943,11 +1939,35 @@ void _set_support_dir_phys_gjk_cache_info__QAAXABVphys_vec3___Z
 
 // 83189330  ?gjk_cache_update_colliding@phys_gjk_info@@QAAXPBVphys_gjk_input@@@Z  (line unknown)
 
-void _gjk_cache_update_colliding_phys_gjk_info__QAAXPBVphys_gjk_input___Z(void)
+void _gjk_cache_update_colliding_phys_gjk_info__QAAXPBVphys_gjk_input___Z
+               (undefined8 param_1,int param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  undefined4 uVar1;
+  int iVar4;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  undefined1 auStack_60 [16];
+  undefined1 auStack_50 [16];
+  undefined1 auStack_40 [64];
+  
+  iVar4 = __savegprlr_28();
+  if (*(int *)(param_2 + 0x38) != 0) {
+    _set_flag_was_touched_phys_gjk_cache_info__QAAXXZ(*(undefined4 *)(param_2 + 0x38));
+    uVar2 = _phys_multiply__YA_BVphys_vec3__ABVphys_mat44__ABV1__Z
+                      (auStack_60,*(undefined4 *)(param_2 + 0x30),iVar4 + 0x80);
+    _set_support_dir_phys_gjk_cache_info__QAAXABVphys_vec3___Z
+              (*(undefined4 *)(param_2 + 0x38),uVar2);
+    uVar1 = *(undefined4 *)(iVar4 + 0x1fc);
+    uVar2 = _phys_inv_multiply__YA_BVphys_vec3__ABVphys_mat44__ABV1__Z
+                      (auStack_50,iVar4,iVar4 + 0x80);
+    uVar3 = __Gphys_vec3__QBA_AV0_XZ(auStack_40,iVar4 + 0x80);
+    _set_simplex__YAXPBVphys_gjk_geom__0PAVphys_gjk_cache_info__ABVphys_vec3__2PBV3_3H_Z
+              (*(undefined4 *)(param_2 + 0x28),*(undefined4 *)(param_2 + 0x2c),
+               *(undefined4 *)(param_2 + 0x38),uVar3,uVar2,iVar4 + 0x160,iVar4 + 0x1a0,uVar1);
+  }
+  __restgprlr_28();
+  return;
 }
 
 

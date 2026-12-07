@@ -32,96 +32,125 @@ void _Short4LerpAsVec4__YAXQBF0MAATvec4_t___Z
 }
 
 
-// 827209D0  IsInfoAdditive  (line unknown)
+// 827209D0  ?IsInfoAdditive@@YA_NPBUXAnimInfo@@@Z  (line unknown)
 
-/* bool __cdecl IsInfoAdditive(struct XAnimInfo const *) */
-
-bool IsInfoAdditive(XAnimInfo *param_1)
+undefined8 _IsInfoAdditive__YA_NPBUXAnimInfo___Z(int param_1)
 
 {
   undefined8 in_r0;
   char cVar1;
-  bool bVar2;
+  undefined8 uVar2;
   
-  if ((param_1 == (XAnimInfo *)0x0) &&
+  if ((param_1 == 0) &&
      (cVar1 = Assert_MyHandler(0xffffffff820ee870,0xb9,0,0xffffffff82009514,0xffffffff8225c6da),
      cVar1 == '\0')) {
     trapWord(0x1f,in_r0,0x16);
   }
-  if ((*(short *)(param_1 + 0x12) != 0) || (bVar2 = true, (*(ushort *)(param_1 + 0x14) & 0x10) == 0)
-     ) {
-    bVar2 = false;
+  if ((*(short *)(param_1 + 0x12) != 0) || (uVar2 = 1, (*(ushort *)(param_1 + 0x14) & 0x10) == 0)) {
+    uVar2 = 0;
   }
-  return bVar2;
+  return uVar2;
 }
 
 
-// 82720A60  XAnimGetCalcBuffer  (line unknown)
+// 82720A60  ?XAnimGetCalcBuffer@@YAPAUDObjAnimMat@@PIAUXAnimCalcAnimInfo@@PIBUDObj@@PIAH@Z  (line unknown)
 
-/* struct DObjAnimMat * __cdecl XAnimGetCalcBuffer(struct XAnimCalcAnimInfo * __restrict,struct DObj
-   const * __restrict,int * __restrict) */
-
-DObjAnimMat * XAnimGetCalcBuffer(XAnimCalcAnimInfo *param_1,DObj *param_2,int *param_3)
+longlong _XAnimGetCalcBuffer__YAPAUDObjAnimMat__PIAUXAnimCalcAnimInfo__PIBUDObj__PIAH_Z
+                   (longlong param_1,int param_2,uint *param_3)
 
 {
-  int iVar1;
-  int iVar2;
+  uint uVar1;
+  uint uVar2;
   
-  iVar1 = *param_3;
-  iVar2 = (uint)(byte)param_2[10] + iVar1;
-  if (0x3c0 < iVar2) {
+  uVar1 = *param_3;
+  uVar2 = *(byte *)(param_2 + 10) + uVar1;
+  if (0x3c0 < (int)uVar2) {
     _Com_PrintWarning__YAXHPBDZZ(0x12,0xffffffff820ee8c0);
     _DObjDisplayAnim__YAXPBUDObj__PBD_Z(param_2,0xffffffff8225c6da);
-    return (DObjAnimMat *)0x0;
+    return 0;
   }
-  *param_3 = iVar2;
-  return (DObjAnimMat *)(param_1 + iVar1 * 0x20);
+  *param_3 = uVar2;
+  return ((ulonglong)uVar1 & 0x7ffffff) * 0x20 + param_1;
 }
 
 
-// 82720AE0  XAnim_CalcPosDeltaEntire  (line unknown)
+// 82720AE0  ?XAnim_CalcPosDeltaEntire@@YAXPBUXAnimDeltaPart@@AAU__vector4@@@Z  (line unknown)
+// global _g_keepXYZ 8421b7a0 HighGlobal undefined1[16] (16)
 
-/* WARNING: Control flow encountered bad instruction data */
-/* void __cdecl XAnim_CalcPosDeltaEntire(struct XAnimDeltaPart const *,struct __vector4 &) */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void XAnim_CalcPosDeltaEntire(XAnimDeltaPart *param_1,__vector4 *param_2)
+void _XAnim_CalcPosDeltaEntire__YAXPBUXAnimDeltaPart__AAU__vector4___Z
+               (undefined4 *param_1,uint param_2)
 
 {
   ushort *puVar1;
+  undefined1 auVar2 [32];
+  uint uVar3;
+  undefined4 *puVar4;
   undefined8 in_r0;
-  undefined1 in_vs32 [16];
-  undefined1 auVar2 [16];
-  undefined1 in_vs38 [16];
-  undefined1 in_vs39 [16];
-  undefined1 in_vs41 [16];
-  undefined1 in_vs42 [16];
-  undefined1 in_vs43 [16];
+  longlong lVar5;
+  ulonglong uVar6;
+  undefined1 auVar7 [16];
+  undefined1 auVar8 [16];
+  undefined1 auVar9 [16];
   
-  puVar1 = *(ushort **)param_1;
+  puVar1 = (ushort *)*param_1;
   if (puVar1 == (ushort *)0x0) {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+    puVar4 = (undefined4 *)(param_2 & 0xfffffff0);
+    *puVar4 = 0;
+    puVar4[1] = 0;
+    puVar4[2] = 0;
+    puVar4[3] = 0;
+    return;
   }
-  if ((ulonglong)*puVar1 == 0) {
-    altv300_21(in_vs32,in_vs43);
-    altv300_23(in_vs42,in_vs43);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+  uVar6 = (ulonglong)*puVar1;
+  if (uVar6 == 0) {
+    auVar9 = *(undefined1 (*) [16])((uint)(puVar1 + 2) & 0xfffffff0) <<
+             ((uint)(puVar1 + 2) & 0xf) * 8 |
+             *(undefined1 (*) [16])((uint)(puVar1 + 10) & 0xfffffff0) >>
+             (0x10 - ((uint)(puVar1 + 10) & 0xf)) * 8;
+    *(undefined1 (*) [16])(param_2 & 0xfffffff0) = auVar9;
+    *(undefined1 (*) [16])(param_2 & 0xfffffff0) = auVar9 & _g_keepXYZ;
+    return;
   }
-  auVar2 = ZEXT416(0);
-  auVar2 = auVar2 | auVar2 << 0x20 | auVar2 << 0x40 | auVar2 << 0x60;
-  if (*(char *)(puVar1 + 1) != '\0') {
-    altv207_13(in_vs41,in_vs38);
-    altv207_13(auVar2,in_vs41);
-    loadVectorForShiftLeft(in_r0,(ulonglong)*puVar1 * 3 + (ulonglong)*(uint *)(puVar1 + 0xe));
-    altv207_13(auVar2,in_vs42);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+  auVar9 = ZEXT416(0);
+  auVar9 = auVar9 | auVar9 << 0x20 | auVar9 << 0x40 | auVar9 << 0x60;
+  if (*(char *)(puVar1 + 1) == '\0') {
+    uVar6 = uVar6 * 6 + (ulonglong)*(uint *)(puVar1 + 0xe);
+    auVar8._0_8_ = 0;
+    auVar8._8_8_ = uVar6 + 8 & 0xf;
+    auVar8 = *(undefined1 (*) [16])((uint)(uVar6 + 8) & 0xfffffff0) >>
+             ((undefined1  [16])0x10 - auVar8) * (undefined1  [16])0x8;
+    auVar7._0_8_ = 0;
+    auVar7._8_8_ = uVar6 & 0xf;
+    auVar2._0_16_ = auVar8;
+    auVar2._16_16_ = auVar8;
+    auVar9 = vectorMergeHighHalfWord
+                       (auVar9,*(undefined1 (*) [16])((uint)uVar6 & 0xfffffff0) <<
+                               auVar7 * (undefined1  [16])0x8 | auVar2._8_16_);
+    auVar9 = vectorConvertFromUnsignedFixedPointWord(auVar9,0);
   }
-  altv300_23(in_vs39,in_vs41);
-  altv300_21(auVar2,in_vs41);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  else {
+    lVar5 = uVar6 * 3 + (ulonglong)*(uint *)(puVar1 + 0xe);
+    uVar3 = (uint)lVar5;
+    auVar7 = loadVectorForShiftLeft(in_r0,lVar5);
+    auVar7 = vectorPermute(*(undefined1 (*) [16])(uVar3 & 0xfffffff0),
+                           *(undefined1 (*) [16])(uVar3 + 7 & 0xfffffff0),auVar7);
+    auVar7 = vectorMergeHighByte(auVar9,auVar7);
+    auVar9 = vectorMergeHighHalfWord(auVar9,auVar7);
+    auVar9 = vectorConvertFromUnsignedFixedPointWord(auVar9,0);
+  }
+  auVar9 = vectorMultiplyAddFloatingPoint
+                     ((*(undefined1 (*) [16])((uint)(puVar1 + 8) & 0xfffffff0) <<
+                       ((uint)(puVar1 + 8) & 0xf) * 8 |
+                      *(undefined1 (*) [16])((uint)(puVar1 + 0x10) & 0xfffffff0) >>
+                      (0x10 - ((uint)(puVar1 + 0x10) & 0xf)) * 8) & _g_keepXYZ,auVar9 & _g_keepXYZ,
+                      (*(undefined1 (*) [16])((uint)(puVar1 + 2) & 0xfffffff0) <<
+                       ((uint)(puVar1 + 2) & 0xf) * 8 |
+                      *(undefined1 (*) [16])((uint)(puVar1 + 10) & 0xfffffff0) >>
+                      (0x10 - ((uint)(puVar1 + 10) & 0xf)) * 8) & _g_keepXYZ);
+  *(undefined1 (*) [16])(param_2 & 0xfffffff0) = auVar9;
+  return;
 }
 
 
@@ -145,234 +174,5894 @@ bool _testBit___bitarray__0KA___QBA_NI_Z(int param_1,uint param_2)
 
 // 82720C98  ??$XAnim_GetTimeIndex@E@@YAXPIBUXAnimTime@@PIBEHPIAHPIAM@Z  (line unknown)
 
-void ___XAnim_GetTimeIndex_E__YAXPIBUXAnimTime__PIBEHPIAHPIAM_Z(void)
+void ___XAnim_GetTimeIndex_E__YAXPIBUXAnimTime__PIBEHPIAHPIAM_Z
+               (undefined8 param_1,longlong param_2,ulonglong param_3,uint *param_4,float *param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_24();
+  byte bVar1;
+  byte bVar2;
+  float fVar3;
+  int iVar4;
+  byte *pbVar5;
+  uint uVar6;
+  undefined8 in_r0;
+  float *pfVar7;
+  char cVar8;
+  longlong lVar9;
+  ulonglong uVar10;
+  uint uVar11;
+  ulonglong uVar12;
+  double dVar13;
+  
+  pfVar7 = (float *)__savegprlr_24();
+  uVar11 = (uint)((float)(longlong)(int)param_3 * *pfVar7);
+  uVar12 = (ulonglong)uVar11;
+  iVar4 = (int)param_2;
+  dataCacheBlockTouch(uVar12 + param_2);
+  fVar3 = pfVar7[2];
+  if ((uint)fVar3 < (uint)*(byte *)(uVar11 + iVar4)) {
+    lVar9 = 0;
+    do {
+      uVar10 = uVar12 - 1;
+      uVar12 = (uVar10 + lVar9 & 0xffffffff) >> 1;
+      uVar6 = (uint)uVar12;
+      dataCacheBlockTouch(uVar12 + param_2);
+      uVar11 = (uint)uVar10;
+      if ((uint)*(byte *)((uint)uVar10 + iVar4) <= (uint)fVar3) break;
+    } while (((uint)fVar3 < (uint)*(byte *)(uVar6 + iVar4)) ||
+            (lVar9 = uVar12 + 1, uVar12 = uVar10, uVar11 = uVar6,
+            (uint)*(byte *)((int)lVar9 + iVar4) <= (uint)fVar3));
+  }
+  else if ((uint)*(byte *)(uVar11 + iVar4 + 1) <= (uint)fVar3) {
+    lVar9 = uVar12 + 1;
+    do {
+      uVar10 = param_3;
+      uVar11 = (uint)lVar9;
+      lVar9 = lVar9 + 1;
+      uVar12 = (uVar10 + lVar9 & 0xffffffff) >> 1;
+      dataCacheBlockTouch(uVar12 + param_2);
+      if ((uint)fVar3 < (uint)*(byte *)((int)lVar9 + iVar4)) break;
+      param_3 = uVar12;
+    } while (((uint)fVar3 < (uint)*(byte *)((uint)uVar12 + iVar4)) ||
+            (lVar9 = uVar12 + 1, param_3 = uVar10, uVar11 = (uint)uVar12,
+            (uint)*(byte *)((int)lVar9 + iVar4) <= (uint)fVar3));
+  }
+  pbVar5 = (byte *)(uVar11 + iVar4);
+  if (((uint)fVar3 < (uint)*(byte *)(uVar11 + iVar4)) &&
+     (cVar8 = Assert_MyHandler(0xffffffff820ee870,0x9c,0,0xffffffff820ee984,0xffffffff8225c6da),
+     cVar8 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if (((uint)pbVar5[1] <= (uint)fVar3) &&
+     (cVar8 = Assert_MyHandler(0xffffffff820ee870,0x9d,0,0xffffffff820ee960,0xffffffff8225c6da),
+     cVar8 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  bVar1 = *pbVar5;
+  fVar3 = pfVar7[1];
+  bVar2 = pbVar5[1];
+  *param_4 = uVar11;
+  fVar3 = (fVar3 - (float)bVar1) / (float)(longlong)(int)((uint)bVar2 - (uint)bVar1);
+  dVar13 = (double)fVar3;
+  *param_5 = fVar3;
+  if (((dVar13 < 0.0) || (1.0 < dVar13)) &&
+     (cVar8 = Assert_MyHandler(0xffffffff820ee870,0xa5,1,0xffffffff820ee8e4,0xffffffff820ee924,
+                               dVar13,0,0x3ff0000000000000), cVar8 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  __restgprlr_24();
+  return;
 }
 
 
 // 82720EE8  ??$XAnim_GetTimeIndex@G@@YAXPIBUXAnimTime@@PIBGHPIAHPIAM@Z  (line unknown)
 
-void ___XAnim_GetTimeIndex_G__YAXPIBUXAnimTime__PIBGHPIAHPIAM_Z(void)
+void ___XAnim_GetTimeIndex_G__YAXPIBUXAnimTime__PIBGHPIAHPIAM_Z
+               (undefined8 param_1,longlong param_2,ulonglong param_3,uint *param_4,float *param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_24();
+  ushort uVar1;
+  ushort uVar2;
+  float fVar3;
+  uint uVar4;
+  int iVar5;
+  undefined8 in_r0;
+  float *pfVar6;
+  char cVar7;
+  ulonglong uVar8;
+  longlong lVar9;
+  longlong lVar10;
+  ulonglong uVar11;
+  uint uVar12;
+  ushort *puVar13;
+  ulonglong uVar14;
+  double dVar15;
+  
+  pfVar6 = (float *)__savegprlr_24();
+  uVar12 = (uint)((float)(longlong)(int)param_3 * *pfVar6);
+  uVar14 = (ulonglong)uVar12;
+  lVar10 = ((ulonglong)uVar12 & 0x7fffffff) * 2 + param_2;
+  dataCacheBlockTouch(lVar10);
+  fVar3 = pfVar6[2];
+  puVar13 = (ushort *)lVar10;
+  iVar5 = (int)param_2;
+  if ((uint)fVar3 < (uint)*puVar13) {
+    lVar10 = 0;
+    do {
+      uVar11 = uVar14 - 1;
+      uVar14 = (uVar11 + lVar10 & 0xffffffff) >> 1;
+      uVar4 = (uint)uVar14;
+      lVar9 = uVar14 * 2 + param_2;
+      dataCacheBlockTouch(lVar9);
+      uVar12 = (uint)uVar11;
+      if ((uint)*(ushort *)((int)((uVar11 & 0xffffffff) << 1) + iVar5) <= (uint)fVar3) break;
+    } while (((uint)fVar3 < (uint)*(ushort *)lVar9) ||
+            (lVar10 = uVar14 + 1, uVar14 = uVar11, uVar12 = uVar4,
+            (uint)*(ushort *)((int)lVar10 * 2 + iVar5) <= (uint)fVar3));
+  }
+  else if ((uint)puVar13[1] <= (uint)fVar3) {
+    uVar14 = uVar14 + 1;
+    do {
+      uVar8 = param_3;
+      uVar12 = (uint)uVar14;
+      uVar14 = uVar14 + 1;
+      uVar11 = (uVar8 + uVar14 & 0xffffffff) >> 1;
+      lVar10 = uVar11 * 2 + param_2;
+      dataCacheBlockTouch(lVar10);
+      if ((uint)fVar3 < (uint)*(ushort *)((int)((uVar14 & 0xffffffff) << 1) + iVar5)) break;
+      param_3 = uVar11;
+    } while (((uint)fVar3 < (uint)*(ushort *)lVar10) ||
+            (uVar14 = uVar11 + 1, param_3 = uVar8, uVar12 = (uint)uVar11,
+            (uint)*(ushort *)((int)uVar14 * 2 + iVar5) <= (uint)fVar3));
+  }
+  puVar13 = (ushort *)(uVar12 * 2 + iVar5);
+  if (((uint)fVar3 < (uint)*puVar13) &&
+     (cVar7 = Assert_MyHandler(0xffffffff820ee870,0x9c,0,0xffffffff820ee984,0xffffffff8225c6da),
+     cVar7 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if (((uint)puVar13[1] <= (uint)fVar3) &&
+     (cVar7 = Assert_MyHandler(0xffffffff820ee870,0x9d,0,0xffffffff820ee960,0xffffffff8225c6da),
+     cVar7 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  uVar1 = *puVar13;
+  fVar3 = pfVar6[1];
+  uVar2 = puVar13[1];
+  *param_4 = uVar12;
+  fVar3 = (fVar3 - (float)uVar1) / (float)(longlong)(int)((uint)uVar2 - (uint)uVar1);
+  dVar15 = (double)fVar3;
+  *param_5 = fVar3;
+  if (((dVar15 < 0.0) || (1.0 < dVar15)) &&
+     (cVar7 = Assert_MyHandler(0xffffffff820ee870,0xa5,1,0xffffffff820ee8e4,0xffffffff820ee924,
+                               dVar15,0,0x3ff0000000000000), cVar7 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  __restgprlr_24();
+  return;
 }
 
 
 // 82721158  ??$XAnim_CalcRotDeltaDuring@E@@YAXPBUXAnimDeltaPart@@MHAATvec2_t@@@Z  (line unknown)
 
-void ___XAnim_CalcRotDeltaDuring_E__YAXPBUXAnimDeltaPart__MHAATvec2_t___Z(void)
+void ___XAnim_CalcRotDeltaDuring_E__YAXPBUXAnimDeltaPart__MHAATvec2_t___Z
+               (undefined8 param_1,undefined8 param_2,int param_3,float *param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  short *psVar1;
+  undefined8 in_r0;
+  int iVar3;
+  char cVar4;
+  longlong lVar2;
+  double extraout_f1;
+  double dVar5;
+  float local_50 [2];
+  ulonglong local_48;
+  float local_40;
+  float local_3c;
+  int local_38;
+  
+  iVar3 = __savegprlr_29();
+  dVar5 = extraout_f1;
+  if (((param_3 == 0) || (extraout_f1 == 1.0)) &&
+     (cVar4 = Assert_MyHandler(0xffffffff820ee870,0xa4b,0,0xffffffff820ee9a4,0xffffffff8225c6da),
+     cVar4 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  psVar1 = *(short **)(iVar3 + 4);
+  if (psVar1 != (short *)0x0) {
+    if (*psVar1 == 0) {
+      *param_4 = (float)(longlong)psVar1[2];
+      local_48 = (ulonglong)psVar1[3];
+      param_4[1] = (float)(longlong)local_48;
+      __restgprlr_29();
+      return;
+    }
+    local_40 = (float)dVar5;
+    local_3c = (float)((double)(longlong)param_3 * dVar5);
+    local_38 = (int)((double)(longlong)param_3 * dVar5);
+    local_48 = (ulonglong)local_38;
+    ___XAnim_GetTimeIndex_E__YAXPIBUXAnimTime__PIBEHPIAHPIAM_Z
+              (&local_40,psVar1 + 4,*psVar1,&local_48,local_50);
+    lVar2 = (local_48 >> 0x20 & 0x3fffffff) * 4 + (ulonglong)*(uint *)(psVar1 + 2);
+    _Short2LerpAsVec2__YAXQBF0MAATvec2_t___Z((double)local_50[0],lVar2,lVar2 + 4);
+    __restgprlr_29();
+    return;
+  }
+  *param_4 = 0.0;
+  param_4[1] = 32767.0;
+  __restgprlr_29();
+  return;
 }
 
 
-// 827212B8  XAnim_CalcPosDeltaDuring<unsigned_char>  (line unknown)
+// 827212B8  ??$XAnim_CalcPosDeltaDuring@E@@YAXPBUXAnimDeltaPart@@MHAAU__vector4@@@Z  (line unknown)
+// global _g_keepXYZ 8421b7a0 HighGlobal undefined1[16] (16)
 
-/* void __cdecl XAnim_CalcPosDeltaDuring<unsigned char>(struct XAnimDeltaPart const
-   *,float,int,struct __vector4 &) */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void XAnim_CalcPosDeltaDuring<unsigned_char>
-               (XAnimDeltaPart *param_1,float param_2,int param_3,__vector4 *param_4)
+void ___XAnim_CalcPosDeltaDuring_E__YAXPBUXAnimDeltaPart__MHAAU__vector4___Z
+               (undefined8 param_1,undefined8 param_2,int param_3,uint param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29((double)param_2,param_1,param_3,param_4);
+  short *psVar1;
+  undefined1 auVar2 [16];
+  undefined1 auVar3 [32];
+  undefined1 auVar4 [32];
+  uint uVar5;
+  uint uVar6;
+  undefined8 in_r0;
+  undefined4 *puVar7;
+  char cVar8;
+  ulonglong uVar9;
+  longlong lVar10;
+  ulonglong uVar11;
+  longlong lVar12;
+  ulonglong uVar13;
+  double extraout_f1;
+  double dVar14;
+  undefined1 auVar15 [16];
+  undefined1 auVar16 [16];
+  undefined1 auVar17 [16];
+  undefined1 auVar18 [16];
+  undefined1 auVar19 [16];
+  uint local_50;
+  undefined4 uStack_4c;
+  int local_48;
+  int iStack_44;
+  float local_40;
+  float local_3c;
+  int local_38;
+  
+  puVar7 = (undefined4 *)__savegprlr_29();
+  dVar14 = extraout_f1;
+  if (((param_3 == 0) || (extraout_f1 == 1.0)) &&
+     (cVar8 = Assert_MyHandler(0xffffffff820ee870,0xaa0,0,0xffffffff820ee9c4,0xffffffff8225c6da),
+     cVar8 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  psVar1 = (short *)*puVar7;
+  if (psVar1 != (short *)0x0) {
+    if (*psVar1 == 0) {
+      auVar19 = *(undefined1 (*) [16])((uint)(psVar1 + 2) & 0xfffffff0) <<
+                ((uint)(psVar1 + 2) & 0xf) * 8 |
+                *(undefined1 (*) [16])((uint)(psVar1 + 10) & 0xfffffff0) >>
+                (0x10 - ((uint)(psVar1 + 10) & 0xf)) * 8;
+      *(undefined1 (*) [16])(param_4 & 0xfffffff0) = auVar19;
+      *(undefined1 (*) [16])(param_4 & 0xfffffff0) = auVar19 & _g_keepXYZ;
+      __restgprlr_29();
+      return;
+    }
+    local_40 = (float)dVar14;
+    local_3c = (float)((double)(longlong)param_3 * dVar14);
+    iStack_44 = (int)((double)(longlong)param_3 * dVar14);
+    local_48 = iStack_44 >> 0x1f;
+    local_38 = iStack_44;
+    ___XAnim_GetTimeIndex_E__YAXPIBUXAnimTime__PIBEHPIAHPIAM_Z
+              (&local_40,psVar1 + 0x10,*psVar1,&local_50,&local_48);
+    auVar19 = ZEXT416(0);
+    auVar19 = auVar19 | auVar19 << 0x20 | auVar19 << 0x40 | auVar19 << 0x60;
+    uVar11 = (ulonglong)local_50 + 1;
+    uVar13 = (ulonglong)local_50 + ((ulonglong)local_50 & 0x7fffffff) * 2;
+    uVar11 = uVar11 + (uVar11 & 0x7fffffff) * 2;
+    uVar9 = (ulonglong)*(uint *)(psVar1 + 0xe);
+    if (*(char *)(psVar1 + 1) == '\0') {
+      uVar13 = (uVar13 & 0x7fffffff) * 2 + uVar9;
+      uVar9 = (uVar11 & 0x7fffffff) * 2 + uVar9;
+      auVar16._0_8_ = 0;
+      auVar16._8_8_ = uVar13 & 0xf;
+      auVar15._0_8_ = 0;
+      auVar15._8_8_ = uVar9 & 0xf;
+      auVar17._0_8_ = 0;
+      auVar17._8_8_ = uVar13 + 8 & 0xf;
+      auVar18 = *(undefined1 (*) [16])((uint)(uVar13 + 8) & 0xfffffff0) >>
+                ((undefined1  [16])0x10 - auVar17) * (undefined1  [16])0x8;
+      auVar2._0_8_ = 0;
+      auVar2._8_8_ = uVar9 + 8 & 0xf;
+      auVar17 = *(undefined1 (*) [16])((uint)(uVar9 + 8) & 0xfffffff0) >>
+                ((undefined1  [16])0x10 - auVar2) * (undefined1  [16])0x8;
+      auVar3._0_16_ = auVar18;
+      auVar3._16_16_ = auVar18;
+      auVar4._0_16_ = auVar17;
+      auVar4._16_16_ = auVar17;
+      auVar17 = vectorMergeHighHalfWord
+                          (auVar19,*(undefined1 (*) [16])((uint)uVar13 & 0xfffffff0) <<
+                                   auVar16 * (undefined1  [16])0x8 | auVar3._8_16_);
+      auVar16 = vectorMergeHighHalfWord
+                          (auVar19,*(undefined1 (*) [16])((uint)uVar9 & 0xfffffff0) <<
+                                   auVar15 * (undefined1  [16])0x8 | auVar4._8_16_);
+      auVar19 = vectorConvertFromUnsignedFixedPointWord(auVar17,0);
+      auVar16 = vectorConvertFromUnsignedFixedPointWord(auVar16,0);
+    }
+    else {
+      lVar12 = uVar13 + uVar9;
+      lVar10 = uVar11 + uVar9;
+      uVar5 = (uint)lVar12;
+      uVar6 = (uint)lVar10;
+      auVar16 = loadVectorForShiftLeft(in_r0,lVar12);
+      auVar15 = loadVectorForShiftLeft(in_r0,lVar10);
+      auVar16 = vectorPermute(*(undefined1 (*) [16])(uVar5 & 0xfffffff0),
+                              *(undefined1 (*) [16])(uVar5 + 7 & 0xfffffff0),auVar16);
+      auVar15 = vectorPermute(*(undefined1 (*) [16])(uVar6 & 0xfffffff0),
+                              *(undefined1 (*) [16])(uVar6 + 7 & 0xfffffff0),auVar15);
+      auVar16 = vectorMergeHighByte(auVar19,auVar16);
+      auVar15 = vectorMergeHighByte(auVar19,auVar15);
+      auVar16 = vectorMergeHighHalfWord(auVar19,auVar16);
+      auVar15 = vectorMergeHighHalfWord(auVar19,auVar15);
+      auVar19 = vectorConvertFromUnsignedFixedPointWord(auVar16,0);
+      auVar16 = vectorConvertFromUnsignedFixedPointWord(auVar15,0);
+    }
+    auVar15 = vectorSubtractFloatingPoint(auVar16 & _g_keepXYZ,auVar19 & _g_keepXYZ);
+    auVar18._0_4_ = local_50;
+    auVar18._4_4_ = uStack_4c;
+    auVar18._8_4_ = local_48;
+    auVar18._12_4_ = iStack_44;
+    auVar16 = (auVar18 << ((uint)&local_48 & 0xf) * 8) >> ZEXT116(0x60);
+    auVar19 = vectorMultiplyAddFloatingPoint
+                        (auVar16 & (undefined1  [16])0xffffffff | auVar16 << 0x20 |
+                         (auVar16 & (undefined1  [16])0xffffffff) << 0x40 | auVar16 << 0x60,auVar15,
+                         auVar19 & _g_keepXYZ);
+    auVar19 = vectorMultiplyAddFloatingPoint
+                        ((*(undefined1 (*) [16])((uint)(psVar1 + 8) & 0xfffffff0) <<
+                          ((uint)(psVar1 + 8) & 0xf) * 8 |
+                         *(undefined1 (*) [16])((uint)(psVar1 + 0x10) & 0xfffffff0) >>
+                         (0x10 - ((uint)(psVar1 + 0x10) & 0xf)) * 8) & _g_keepXYZ,auVar19,
+                         (*(undefined1 (*) [16])((uint)(psVar1 + 2) & 0xfffffff0) <<
+                          ((uint)(psVar1 + 2) & 0xf) * 8 |
+                         *(undefined1 (*) [16])((uint)(psVar1 + 10) & 0xfffffff0) >>
+                         (0x10 - ((uint)(psVar1 + 10) & 0xf)) * 8) & _g_keepXYZ);
+    *(undefined1 (*) [16])(param_4 & 0xfffffff0) = auVar19;
+    __restgprlr_29();
+    return;
+  }
+  puVar7 = (undefined4 *)(param_4 & 0xfffffff0);
+  *puVar7 = 0;
+  puVar7[1] = 0;
+  puVar7[2] = 0;
+  puVar7[3] = 0;
+  __restgprlr_29();
+  return;
 }
 
 
 // 82721500  ??$XAnim_CalcRotDeltaDuring@G@@YAXPBUXAnimDeltaPart@@MHAATvec2_t@@@Z  (line unknown)
 
-void ___XAnim_CalcRotDeltaDuring_G__YAXPBUXAnimDeltaPart__MHAATvec2_t___Z(void)
+void ___XAnim_CalcRotDeltaDuring_G__YAXPBUXAnimDeltaPart__MHAATvec2_t___Z
+               (undefined8 param_1,undefined8 param_2,int param_3,float *param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  short *psVar1;
+  undefined8 in_r0;
+  int iVar3;
+  char cVar4;
+  longlong lVar2;
+  double extraout_f1;
+  double dVar5;
+  float local_50 [2];
+  ulonglong local_48;
+  float local_40;
+  float local_3c;
+  int local_38;
+  
+  iVar3 = __savegprlr_29();
+  dVar5 = extraout_f1;
+  if (((param_3 == 0) || (extraout_f1 == 1.0)) &&
+     (cVar4 = Assert_MyHandler(0xffffffff820ee870,0xa4b,0,0xffffffff820ee9a4,0xffffffff8225c6da),
+     cVar4 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  psVar1 = *(short **)(iVar3 + 4);
+  if (psVar1 != (short *)0x0) {
+    if (*psVar1 == 0) {
+      *param_4 = (float)(longlong)psVar1[2];
+      local_48 = (ulonglong)psVar1[3];
+      param_4[1] = (float)(longlong)local_48;
+      __restgprlr_29();
+      return;
+    }
+    local_40 = (float)dVar5;
+    local_3c = (float)((double)(longlong)param_3 * dVar5);
+    local_38 = (int)((double)(longlong)param_3 * dVar5);
+    local_48 = (ulonglong)local_38;
+    ___XAnim_GetTimeIndex_G__YAXPIBUXAnimTime__PIBGHPIAHPIAM_Z
+              (&local_40,psVar1 + 4,*psVar1,&local_48,local_50);
+    lVar2 = (local_48 >> 0x20 & 0x3fffffff) * 4 + (ulonglong)*(uint *)(psVar1 + 2);
+    _Short2LerpAsVec2__YAXQBF0MAATvec2_t___Z((double)local_50[0],lVar2,lVar2 + 4);
+    __restgprlr_29();
+    return;
+  }
+  *param_4 = 0.0;
+  param_4[1] = 32767.0;
+  __restgprlr_29();
+  return;
 }
 
 
-// 82721660  XAnim_CalcPosDeltaDuring<unsigned_short>  (line unknown)
+// 82721660  ??$XAnim_CalcPosDeltaDuring@G@@YAXPBUXAnimDeltaPart@@MHAAU__vector4@@@Z  (line unknown)
+// global _g_keepXYZ 8421b7a0 HighGlobal undefined1[16] (16)
 
-/* void __cdecl XAnim_CalcPosDeltaDuring<unsigned short>(struct XAnimDeltaPart const
-   *,float,int,struct __vector4 &) */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void XAnim_CalcPosDeltaDuring<unsigned_short>
-               (XAnimDeltaPart *param_1,float param_2,int param_3,__vector4 *param_4)
+void ___XAnim_CalcPosDeltaDuring_G__YAXPBUXAnimDeltaPart__MHAAU__vector4___Z
+               (undefined8 param_1,undefined8 param_2,int param_3,uint param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29((double)param_2,param_1,param_3,param_4);
+  short *psVar1;
+  undefined1 auVar2 [16];
+  undefined1 auVar3 [32];
+  undefined1 auVar4 [32];
+  uint uVar5;
+  uint uVar6;
+  undefined8 in_r0;
+  undefined4 *puVar7;
+  char cVar8;
+  ulonglong uVar9;
+  longlong lVar10;
+  ulonglong uVar11;
+  longlong lVar12;
+  ulonglong uVar13;
+  double extraout_f1;
+  double dVar14;
+  undefined1 auVar15 [16];
+  undefined1 auVar16 [16];
+  undefined1 auVar17 [16];
+  undefined1 auVar18 [16];
+  undefined1 auVar19 [16];
+  uint local_50;
+  undefined4 uStack_4c;
+  int local_48;
+  int iStack_44;
+  float local_40;
+  float local_3c;
+  int local_38;
+  
+  puVar7 = (undefined4 *)__savegprlr_29();
+  dVar14 = extraout_f1;
+  if (((param_3 == 0) || (extraout_f1 == 1.0)) &&
+     (cVar8 = Assert_MyHandler(0xffffffff820ee870,0xaa0,0,0xffffffff820ee9c4,0xffffffff8225c6da),
+     cVar8 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  psVar1 = (short *)*puVar7;
+  if (psVar1 != (short *)0x0) {
+    if (*psVar1 == 0) {
+      auVar19 = *(undefined1 (*) [16])((uint)(psVar1 + 2) & 0xfffffff0) <<
+                ((uint)(psVar1 + 2) & 0xf) * 8 |
+                *(undefined1 (*) [16])((uint)(psVar1 + 10) & 0xfffffff0) >>
+                (0x10 - ((uint)(psVar1 + 10) & 0xf)) * 8;
+      *(undefined1 (*) [16])(param_4 & 0xfffffff0) = auVar19;
+      *(undefined1 (*) [16])(param_4 & 0xfffffff0) = auVar19 & _g_keepXYZ;
+      __restgprlr_29();
+      return;
+    }
+    local_40 = (float)dVar14;
+    local_3c = (float)((double)(longlong)param_3 * dVar14);
+    iStack_44 = (int)((double)(longlong)param_3 * dVar14);
+    local_48 = iStack_44 >> 0x1f;
+    local_38 = iStack_44;
+    ___XAnim_GetTimeIndex_G__YAXPIBUXAnimTime__PIBGHPIAHPIAM_Z
+              (&local_40,psVar1 + 0x10,*psVar1,&local_50,&local_48);
+    auVar19 = ZEXT416(0);
+    auVar19 = auVar19 | auVar19 << 0x20 | auVar19 << 0x40 | auVar19 << 0x60;
+    uVar11 = (ulonglong)local_50 + 1;
+    uVar13 = (ulonglong)local_50 + ((ulonglong)local_50 & 0x7fffffff) * 2;
+    uVar11 = uVar11 + (uVar11 & 0x7fffffff) * 2;
+    uVar9 = (ulonglong)*(uint *)(psVar1 + 0xe);
+    if (*(char *)(psVar1 + 1) == '\0') {
+      uVar13 = (uVar13 & 0x7fffffff) * 2 + uVar9;
+      uVar9 = (uVar11 & 0x7fffffff) * 2 + uVar9;
+      auVar16._0_8_ = 0;
+      auVar16._8_8_ = uVar13 & 0xf;
+      auVar15._0_8_ = 0;
+      auVar15._8_8_ = uVar9 & 0xf;
+      auVar17._0_8_ = 0;
+      auVar17._8_8_ = uVar13 + 8 & 0xf;
+      auVar18 = *(undefined1 (*) [16])((uint)(uVar13 + 8) & 0xfffffff0) >>
+                ((undefined1  [16])0x10 - auVar17) * (undefined1  [16])0x8;
+      auVar2._0_8_ = 0;
+      auVar2._8_8_ = uVar9 + 8 & 0xf;
+      auVar17 = *(undefined1 (*) [16])((uint)(uVar9 + 8) & 0xfffffff0) >>
+                ((undefined1  [16])0x10 - auVar2) * (undefined1  [16])0x8;
+      auVar3._0_16_ = auVar18;
+      auVar3._16_16_ = auVar18;
+      auVar4._0_16_ = auVar17;
+      auVar4._16_16_ = auVar17;
+      auVar17 = vectorMergeHighHalfWord
+                          (auVar19,*(undefined1 (*) [16])((uint)uVar13 & 0xfffffff0) <<
+                                   auVar16 * (undefined1  [16])0x8 | auVar3._8_16_);
+      auVar16 = vectorMergeHighHalfWord
+                          (auVar19,*(undefined1 (*) [16])((uint)uVar9 & 0xfffffff0) <<
+                                   auVar15 * (undefined1  [16])0x8 | auVar4._8_16_);
+      auVar19 = vectorConvertFromUnsignedFixedPointWord(auVar17,0);
+      auVar16 = vectorConvertFromUnsignedFixedPointWord(auVar16,0);
+    }
+    else {
+      lVar12 = uVar13 + uVar9;
+      lVar10 = uVar11 + uVar9;
+      uVar5 = (uint)lVar12;
+      uVar6 = (uint)lVar10;
+      auVar16 = loadVectorForShiftLeft(in_r0,lVar12);
+      auVar15 = loadVectorForShiftLeft(in_r0,lVar10);
+      auVar16 = vectorPermute(*(undefined1 (*) [16])(uVar5 & 0xfffffff0),
+                              *(undefined1 (*) [16])(uVar5 + 7 & 0xfffffff0),auVar16);
+      auVar15 = vectorPermute(*(undefined1 (*) [16])(uVar6 & 0xfffffff0),
+                              *(undefined1 (*) [16])(uVar6 + 7 & 0xfffffff0),auVar15);
+      auVar16 = vectorMergeHighByte(auVar19,auVar16);
+      auVar15 = vectorMergeHighByte(auVar19,auVar15);
+      auVar16 = vectorMergeHighHalfWord(auVar19,auVar16);
+      auVar15 = vectorMergeHighHalfWord(auVar19,auVar15);
+      auVar19 = vectorConvertFromUnsignedFixedPointWord(auVar16,0);
+      auVar16 = vectorConvertFromUnsignedFixedPointWord(auVar15,0);
+    }
+    auVar15 = vectorSubtractFloatingPoint(auVar16 & _g_keepXYZ,auVar19 & _g_keepXYZ);
+    auVar18._0_4_ = local_50;
+    auVar18._4_4_ = uStack_4c;
+    auVar18._8_4_ = local_48;
+    auVar18._12_4_ = iStack_44;
+    auVar16 = (auVar18 << ((uint)&local_48 & 0xf) * 8) >> ZEXT116(0x60);
+    auVar19 = vectorMultiplyAddFloatingPoint
+                        (auVar16 & (undefined1  [16])0xffffffff | auVar16 << 0x20 |
+                         (auVar16 & (undefined1  [16])0xffffffff) << 0x40 | auVar16 << 0x60,auVar15,
+                         auVar19 & _g_keepXYZ);
+    auVar19 = vectorMultiplyAddFloatingPoint
+                        ((*(undefined1 (*) [16])((uint)(psVar1 + 8) & 0xfffffff0) <<
+                          ((uint)(psVar1 + 8) & 0xf) * 8 |
+                         *(undefined1 (*) [16])((uint)(psVar1 + 0x10) & 0xfffffff0) >>
+                         (0x10 - ((uint)(psVar1 + 0x10) & 0xf)) * 8) & _g_keepXYZ,auVar19,
+                         (*(undefined1 (*) [16])((uint)(psVar1 + 2) & 0xfffffff0) <<
+                          ((uint)(psVar1 + 2) & 0xf) * 8 |
+                         *(undefined1 (*) [16])((uint)(psVar1 + 10) & 0xfffffff0) >>
+                         (0x10 - ((uint)(psVar1 + 10) & 0xf)) * 8) & _g_keepXYZ);
+    *(undefined1 (*) [16])(param_4 & 0xfffffff0) = auVar19;
+    __restgprlr_29();
+    return;
+  }
+  puVar7 = (undefined4 *)(param_4 & 0xfffffff0);
+  *puVar7 = 0;
+  puVar7[1] = 0;
+  puVar7[2] = 0;
+  puVar7[3] = 0;
+  __restgprlr_29();
+  return;
 }
 
 
 // 827218A8  ??$XAnim_CalcRotDelta3DDuring@E@@YAXPBUXAnimDeltaPart@@MHAATvec4_t@@@Z  (line unknown)
 
-void ___XAnim_CalcRotDelta3DDuring_E__YAXPBUXAnimDeltaPart__MHAATvec4_t___Z(void)
+void ___XAnim_CalcRotDelta3DDuring_E__YAXPBUXAnimDeltaPart__MHAATvec4_t___Z
+               (undefined8 param_1,undefined8 param_2,int param_3,float *param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  short *psVar1;
+  undefined8 in_r0;
+  int iVar3;
+  char cVar4;
+  longlong lVar2;
+  double extraout_f1;
+  double dVar5;
+  float local_50 [2];
+  ulonglong local_48;
+  float local_40;
+  float local_3c;
+  int local_38;
+  
+  iVar3 = __savegprlr_29();
+  dVar5 = extraout_f1;
+  if (((param_3 == 0) || (extraout_f1 == 1.0)) &&
+     (cVar4 = Assert_MyHandler(0xffffffff820ee870,0xa75,0,0xffffffff820ee9a4,0xffffffff8225c6da),
+     cVar4 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  psVar1 = *(short **)(iVar3 + 8);
+  if (psVar1 != (short *)0x0) {
+    if (*psVar1 == 0) {
+      *param_4 = (float)(longlong)psVar1[2];
+      param_4[1] = (float)(longlong)psVar1[3];
+      param_4[2] = (float)(longlong)psVar1[4];
+      local_48 = (ulonglong)psVar1[5];
+      param_4[3] = (float)(longlong)local_48;
+      __restgprlr_29();
+      return;
+    }
+    local_40 = (float)dVar5;
+    local_3c = (float)((double)(longlong)param_3 * dVar5);
+    local_38 = (int)((double)(longlong)param_3 * dVar5);
+    local_48 = (ulonglong)local_38;
+    ___XAnim_GetTimeIndex_E__YAXPIBUXAnimTime__PIBEHPIAHPIAM_Z
+              (&local_40,psVar1 + 4,*psVar1,&local_48,local_50);
+    lVar2 = (local_48 >> 0x20 & 0x1fffffff) * 8 + (ulonglong)*(uint *)(psVar1 + 2);
+    _Short4LerpAsVec4__YAXQBF0MAATvec4_t___Z((double)local_50[0],lVar2,lVar2 + 8);
+    __restgprlr_29();
+    return;
+  }
+  *param_4 = 0.0;
+  param_4[1] = 0.0;
+  param_4[2] = 0.0;
+  param_4[3] = 32767.0;
+  __restgprlr_29();
+  return;
 }
 
 
-// 82721A48  XAnim_CalcRotDelta3DDuring<unsigned_short>  (line unknown)
+// 82721A48  ??$XAnim_CalcRotDelta3DDuring@G@@YAXPBUXAnimDeltaPart@@MHAATvec4_t@@@Z  (line unknown)
 
-/* void __cdecl XAnim_CalcRotDelta3DDuring<unsigned short>(struct XAnimDeltaPart const
-   *,float,int,union vec4_t &) */
-
-void XAnim_CalcRotDelta3DDuring<unsigned_short>
-               (XAnimDeltaPart *param_1,float param_2,int param_3,vec4_t *param_4)
+void ___XAnim_CalcRotDelta3DDuring_G__YAXPBUXAnimDeltaPart__MHAATvec4_t___Z
+               (undefined8 param_1,undefined8 param_2,int param_3,float *param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29((double)param_2,param_1,param_3,param_4);
+  short *psVar1;
+  undefined8 in_r0;
+  int iVar3;
+  char cVar4;
+  longlong lVar2;
+  double extraout_f1;
+  double dVar5;
+  float local_50 [2];
+  ulonglong local_48;
+  float local_40;
+  float local_3c;
+  int local_38;
+  
+  iVar3 = __savegprlr_29();
+  dVar5 = extraout_f1;
+  if (((param_3 == 0) || (extraout_f1 == 1.0)) &&
+     (cVar4 = Assert_MyHandler(0xffffffff820ee870,0xa75,0,0xffffffff820ee9a4,0xffffffff8225c6da),
+     cVar4 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  psVar1 = *(short **)(iVar3 + 8);
+  if (psVar1 != (short *)0x0) {
+    if (*psVar1 == 0) {
+      *param_4 = (float)(longlong)psVar1[2];
+      param_4[1] = (float)(longlong)psVar1[3];
+      param_4[2] = (float)(longlong)psVar1[4];
+      local_48 = (ulonglong)psVar1[5];
+      param_4[3] = (float)(longlong)local_48;
+      __restgprlr_29();
+      return;
+    }
+    local_40 = (float)dVar5;
+    local_3c = (float)((double)(longlong)param_3 * dVar5);
+    local_38 = (int)((double)(longlong)param_3 * dVar5);
+    local_48 = (ulonglong)local_38;
+    ___XAnim_GetTimeIndex_G__YAXPIBUXAnimTime__PIBGHPIAHPIAM_Z
+              (&local_40,psVar1 + 4,*psVar1,&local_48,local_50);
+    lVar2 = (local_48 >> 0x20 & 0x1fffffff) * 8 + (ulonglong)*(uint *)(psVar1 + 2);
+    _Short4LerpAsVec4__YAXQBF0MAATvec4_t___Z((double)local_50[0],lVar2,lVar2 + 8);
+    __restgprlr_29();
+    return;
+  }
+  *param_4 = 0.0;
+  param_4[1] = 0.0;
+  param_4[2] = 0.0;
+  param_4[3] = 32767.0;
+  __restgprlr_29();
+  return;
 }
 
 
-// 82721BE8  XAnimClearRotTransArray  (line unknown)
+// 82721BE8  ?XAnimClearRotTransArray@@YAXPBUDObj@@PAUDObjAnimMat@@PAUXAnimCalcAnimInfo@@@Z  (line unknown)
 
-/* void __cdecl XAnimClearRotTransArray(struct DObj const *,struct DObjAnimMat *,struct
-   XAnimCalcAnimInfo *) */
-
-void XAnimClearRotTransArray(DObj *param_1,DObjAnimMat *param_2,XAnimCalcAnimInfo *param_3)
+void _XAnimClearRotTransArray__YAXPBUDObj__PAUDObjAnimMat__PAUXAnimCalcAnimInfo___Z
+               (undefined8 param_1,longlong param_2,longlong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28(param_1,param_2,param_3);
+  float *pfVar1;
+  int iVar2;
+  char cVar3;
+  longlong lVar4;
+  longlong lVar5;
+  longlong lVar6;
+  double dVar7;
+  
+  iVar2 = __savegprlr_28();
+  dataCacheBlockTouch(param_2);
+  lVar5 = 0;
+  if (*(char *)(iVar2 + 10) != '\0') {
+    lVar4 = param_2 + 0x20;
+    dVar7 = 0.0;
+    lVar6 = param_2 + 0x18;
+    do {
+      dataCacheBlockTouch(lVar4);
+      cVar3 = _testBit___bitarray__0KA___QBA_NI_Z(param_3 + 0x7814,lVar5);
+      if (cVar3 == '\0') {
+        pfVar1 = (float *)lVar6;
+        pfVar1[-6] = (float)dVar7;
+        pfVar1[-5] = (float)dVar7;
+        pfVar1[-4] = (float)dVar7;
+        pfVar1[-3] = (float)dVar7;
+        pfVar1[1] = (float)dVar7;
+        pfVar1[-2] = (float)dVar7;
+        pfVar1[-1] = (float)dVar7;
+        *pfVar1 = (float)dVar7;
+      }
+      lVar5 = lVar5 + 1;
+      lVar4 = lVar6 + 0x28;
+      lVar6 = lVar6 + 0x20;
+    } while ((int)lVar5 < (int)(uint)*(byte *)(iVar2 + 10));
+  }
+  __restgprlr_28();
+  return;
 }
 
 
 // 82721C88  ?XAnimCalcNonLoopEnd@@YAXPIBUXAnimParts@@PIBEMPIAUDObjAnimMat@@PIBV?$bitarray@$0KA@@@@Z  (line unknown)
+// global _g_unpackSimpleQuatRotatePerm 8421b4b0 HighGlobal undefined1[16] (16)
+// global _g_unpackQuatRotatePerm 8421b680 HighGlobal undefined1[16] (16)
+// global _g_unpackSimpleQuatRotateAdd 8421b4f0 HighGlobal undefined1[16] (16)
+// global _g_packMantissa 8421b4e0 HighGlobal undefined1[16] (16)
+// global _g_unpackShiftSimpleQuat 8421b770 HighGlobal undefined1[16] (16)
+// global _g_unpackQuatSignBit 8421b6c0 HighGlobal undefined1[16] (16)
+// global _g_unpackSignShiftQuat 8421b710 HighGlobal undefined1[16] (16)
+// global _g_packedMaskSimpleQuat 8421b520 HighGlobal undefined1[16] (16)
+// global _g_unpackSimpleQuatRotateMask 8421b6f0 HighGlobal undefined1[16] (16)
+// global _g_unpackSignBitSimpleQuat 8421b690 HighGlobal undefined1[16] (16)
+// global _g_unpackAndSimpleQuat 8421b7b0 HighGlobal undefined1[16] (16)
+// global _g_unpackAddSimpleQuat 820d49b0 HighGlobal undefined1[16] (16)
+// global _g_unpackMulSimpleQuat 820d49a0 HighGlobal undefined1[16] (16)
+// global _g_one 820d45b0 HighGlobal undefined1[16] (16)
+// global _DAT_820ee8b0 820ee8b0 HighGlobal undefined1[16] (16)
+// global _g_unpackQuatRotateAdd 8421b540 HighGlobal undefined1[16] (16)
+// global _g_unpackShiftQuat 8421b780 HighGlobal undefined1[16] (16)
+// global _g_packedMaskQuat 8421b6b0 HighGlobal undefined1[16] (16)
+// global _g_unpackQuatRotateMask 8421b5b0 HighGlobal undefined1[16] (16)
+// global _g_unpackSignBitQuat 8421b590 HighGlobal undefined1[16] (16)
+// global _g_unpackAndQuat 8421b530 HighGlobal undefined1[16] (16)
+// global _g_unpackAddQuat 820d4950 HighGlobal undefined1[16] (16)
+// global _g_unpackMulQuat 820d4940 HighGlobal undefined1[16] (16)
+// global _g_zero 820d4590 HighGlobal undefined1[16] (16)
+// global _shiftLeftOneBit 820ee7e0 HighGlobal undefined1[16] (16)
+// global _addVec 820ee7f0 HighGlobal undefined1[16] (16)
+// global _XYxW 820ee820 HighGlobal undefined1[16] (16)
+// global _XxZW 820ee830 HighGlobal undefined1[16] (16)
+// global _shiftRightSevenBits 820ee850 HighGlobal undefined1[16] (16)
+// global _shiftRightSixBits 820ee860 HighGlobal undefined1[16] (16)
+// global _andMask 820ee840 HighGlobal undefined1[16] (16)
+// global _signMask 820ee810 HighGlobal undefined1[16] (16)
+// global _fooMaskVec 820ee800 HighGlobal undefined1[16] (16)
+// global _subVec 820ee7d0 HighGlobal undefined1[16] (16)
+// global _mulVec 820ee7c0 HighGlobal undefined1[16] (16)
+// global _g_keepXYZ 8421b7a0 HighGlobal undefined1[16] (16)
 
-void _XAnimCalcNonLoopEnd__YAXPIBUXAnimParts__PIBEMPIAUDObjAnimMat__PIBV__bitarray__0KA____Z(void)
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void _XAnimCalcNonLoopEnd__YAXPIBUXAnimParts__PIBEMPIAUDObjAnimMat__PIBV__bitarray__0KA____Z
+               (undefined8 param_1,int param_2,undefined8 param_3,int param_4,undefined8 param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_14();
+  byte bVar1;
+  byte bVar2;
+  ushort uVar3;
+  float fVar4;
+  undefined1 auVar5 [16];
+  undefined1 auVar6 [16];
+  undefined1 auVar7 [16];
+  undefined1 auVar8 [16];
+  undefined1 auVar9 [16];
+  undefined1 auVar10 [16];
+  undefined1 auVar11 [16];
+  undefined1 auVar12 [16];
+  undefined1 auVar13 [32];
+  undefined1 auVar14 [32];
+  undefined1 auVar15 [32];
+  undefined1 auVar16 [32];
+  undefined1 auVar17 [32];
+  undefined1 auVar18 [32];
+  undefined1 auVar19 [32];
+  undefined1 auVar20 [32];
+  undefined1 auVar21 [32];
+  undefined1 auVar22 [32];
+  undefined1 auVar23 [32];
+  undefined1 auVar24 [32];
+  undefined1 auVar25 [32];
+  undefined1 auVar26 [32];
+  undefined1 auVar27 [32];
+  ushort uVar28;
+  undefined1 auVar29 [16];
+  undefined1 auVar30 [16];
+  undefined1 auVar31 [16];
+  undefined8 in_r0;
+  int iVar32;
+  char cVar33;
+  int iVar34;
+  ulonglong uVar35;
+  int iVar36;
+  longlong lVar37;
+  longlong lVar38;
+  uint uVar39;
+  ulonglong uVar40;
+  byte *pbVar41;
+  ulonglong uVar42;
+  ulonglong uVar43;
+  ulonglong uVar44;
+  ushort *puVar45;
+  ulonglong uVar46;
+  uint uVar47;
+  uint uVar48;
+  uint uVar51;
+  ulonglong uVar49;
+  ulonglong uVar50;
+  bool bVar52;
+  double extraout_f1;
+  double dVar53;
+  undefined1 auVar54 [16];
+  undefined1 auVar55 [16];
+  undefined1 auVar56 [16];
+  undefined1 auVar57 [16];
+  undefined1 auVar58 [16];
+  undefined1 auVar59 [16];
+  undefined1 auVar60 [16];
+  undefined1 auVar61 [16];
+  undefined1 auVar62 [16];
+  undefined1 auVar63 [16];
+  undefined1 auVar64 [16];
+  undefined1 auVar65 [16];
+  undefined1 auVar66 [16];
+  undefined1 auVar67 [16];
+  undefined1 auVar68 [16];
+  undefined4 in_stack_00000020;
+  undefined4 in_stack_00000028;
+  ushort *local_130;
+  uint local_124;
+  uint local_f8;
+  uint local_f0;
+  
+  iVar32 = __savegprlr_14();
+  fVar4 = (float)extraout_f1;
+  iVar34 = (int)param_5;
+  dVar53 = extraout_f1;
+  if ((*(char *)(iVar32 + 0x10) != '\0') &&
+     (cVar33 = Assert_MyHandler(0xffffffff820ee870,0x1b1,0,0xffffffff820ed994,0xffffffff8225c6da),
+     cVar33 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  local_124 = *(uint *)(iVar32 + 0x44);
+  bVar52 = 0xff < *(ushort *)(iVar32 + 0xe);
+  local_130 = *(ushort **)(iVar32 + 0x48);
+  local_f0 = *(uint *)(iVar32 + 0x4c);
+  uVar48 = *(uint *)(iVar32 + 0x54);
+  local_f8 = *(uint *)(iVar32 + 0x50);
+  uVar51 = (uint)*(byte *)(iVar32 + 0x18);
+  uVar40 = (ulonglong)*(uint *)(iVar32 + 0x58);
+  uVar39 = 0;
+  if (uVar51 != 0) {
+    do {
+      bVar1 = *(byte *)(uVar39 + param_2);
+      if ((0x9f < bVar1) &&
+         (cVar33 = Assert_MyHandler(0xffffffff820ee870,0x1c5,0,0xffffffff820eea24,0xffffffff820ee9e4
+                                    ,bVar1,0xa0), cVar33 == '\0')) {
+        trapWord(0x1f,in_r0,0x16);
+      }
+      cVar33 = _testBit___bitarray__0KA___QBA_NI_Z(param_5,bVar1);
+      if (cVar33 == '\0') {
+        iVar36 = (uint)bVar1 * 0x20 + param_4;
+        *(float *)(iVar36 + 0xc) = (float)((double)*(float *)(iVar36 + 0xc) + dVar53);
+      }
+      uVar39 = uVar39 + 1;
+    } while (uVar39 < uVar51);
+  }
+  uVar51 = *(byte *)(iVar32 + 0x19) + uVar51;
+  auVar68 = _g_unpackSimpleQuatRotatePerm;
+  auVar54 = _g_unpackQuatRotatePerm;
+  auVar67 = _g_unpackSimpleQuatRotateAdd;
+  auVar55 = _g_packMantissa;
+  if (uVar39 < uVar51) {
+    uVar46 = (ulonglong)local_f8;
+    do {
+      bVar1 = *(byte *)(uVar39 + param_2);
+      uVar47 = (uint)bVar1;
+      if ((0x9f < uVar47) &&
+         (cVar33 = Assert_MyHandler("c:\\t6\\code\\src\\xanim\\xanim_calc.cpp",0x1dc,0,
+                                    "(unsigned)(modelPartIndex) < (unsigned)(DOBJ_MAX_PARTS)",
+                                    "modelPartIndex doesn\'t index DOBJ_MAX_PARTS\n\t%i not in [0, %i)"
+                                    ,uVar47,0xa0), auVar68 = _g_unpackSimpleQuatRotatePerm,
+         auVar54 = _g_unpackQuatRotatePerm, auVar67 = _g_unpackSimpleQuatRotateAdd,
+         auVar55 = _g_packMantissa, cVar33 == '\0')) {
+        trapWord(0x1f,in_r0,0x16);
+      }
+      puVar45 = local_130 + 1;
+      uVar3 = *local_130;
+      uVar49 = (ulonglong)uVar3;
+      if (bVar52) {
+        if (uVar49 < 0x40) {
+          local_130 = puVar45 + uVar3 + 1;
+        }
+        else {
+          local_130 = puVar45 + ((uint)(uVar49 - 1 >> 8) & 0xffffff) + 2;
+        }
+      }
+      else {
+        local_124 = uVar3 + local_124 + 1;
+        local_130 = puVar45;
+      }
+      if ((0x9f < uVar47) &&
+         (cVar33 = Assert_MyHandler("c:\\t6\\code\\src\\universal\\../qcommon/bitarray.h",0x6d,0,
+                                    "(pos < BIT_COUNT)","%s","pos < BIT_COUNT"),
+         auVar68 = _g_unpackSimpleQuatRotatePerm, auVar54 = _g_unpackQuatRotatePerm,
+         auVar67 = _g_unpackSimpleQuatRotateAdd, auVar55 = _g_packMantissa, cVar33 == '\0')) {
+        trapWord(0x1f,in_r0,0x16);
+      }
+      if ((*(uint *)((bVar1 >> 3 & 0x1ffffffc) + iVar34) &
+          (uint)(&g_bitArrayMaskLookup)[bVar1 & 0x1f]) == 0) {
+        uVar42 = uVar49 * 2 + uVar46;
+        auVar58._0_8_ = 0;
+        auVar58._8_8_ = uVar42 & 0xf;
+        auVar66 = *(undefined1 (*) [16])((uint)uVar42 & 0xfffffff0) <<
+                  auVar58 * (undefined1  [16])0x8;
+        auVar58 = ZEXT416(0xffffffff);
+        auVar64 = auVar58 | auVar58 << 0x20 | auVar58 << 0x40 | auVar58 << 0x60;
+        auVar58 = auVar66 >> ZEXT116(0x60);
+        uVar47 = uVar47 * 0x20 + param_4;
+        auVar63 = vectorShiftRightWord
+                            (auVar58 & (undefined1  [16])0xffffffff | auVar58 << 0x20 |
+                             (auVar58 & (undefined1  [16])0xffffffff) << 0x40 | auVar58 << 0x60,
+                             _g_unpackShiftSimpleQuat);
+        auVar61 = vectorShiftLeftIntegerWord(auVar64,auVar64);
+        auVar57 = *(undefined1 (*) [16])(uVar47 & 0xfffffff0);
+        auVar58 = (auVar66 & _g_unpackQuatSignBit) >> ZEXT116(0x60);
+        auVar64._0_4_ = in_stack_00000020;
+        auVar64._4_4_ = fVar4;
+        auVar64._8_4_ = in_stack_00000028;
+        auVar64._12_4_ = param_4;
+        auVar59 = vectorShiftLeftIntegerWord(auVar63,_g_unpackSignShiftQuat);
+        auVar64 = (auVar64 << 0x20) >> ZEXT116(0x60);
+        auVar66 = vectorAddUnsignedWordSaturate(auVar63 & _g_packedMaskSimpleQuat,auVar55);
+        auVar63 = vectorPermute(auVar63 & _g_unpackSimpleQuatRotateMask,
+                                auVar63 & _g_unpackSimpleQuatRotateMask,auVar54);
+        auVar66 = vectorSubtractUnsignedWordSaturate(auVar66,auVar59 & _g_unpackSignBitSimpleQuat);
+        auVar63 = vectorAddUnsignedWordSaturate(auVar67,auVar63);
+        auVar66 = vectorAddFloatingPoint(auVar66 & _g_unpackAndSimpleQuat,_g_unpackAddSimpleQuat);
+        auVar59 = vectorMultiplyFloatingPoint(auVar66,_g_unpackMulSimpleQuat);
+        auVar66 = vectorDotProduct4FloatingPoint(auVar59,auVar59);
+        auVar66 = vectorReciprocalSquareRootEstimateFloatingPoint(auVar66);
+        auVar66 = vectorMultiplyFloatingPoint(auVar59,auVar66);
+        auVar66 = vectorMultiplyFloatingPoint
+                            (auVar66,auVar58 & (undefined1  [16])0xffffffff | auVar58 << 0x20 |
+                                     (auVar58 & (undefined1  [16])0xffffffff) << 0x40 |
+                                     auVar58 << 0x60 | _g_one);
+        auVar58 = vectorPermute(auVar66,auVar66,auVar68);
+        auVar63 = vectorPermute(auVar66,auVar58,auVar63);
+        auVar58 = vectorDotProduct4FloatingPoint(auVar63,auVar57);
+        auVar58 = vectorCompareGreaterThanFloatingPoint(_DAT_820ee8b0,auVar58);
+        auVar58 = vectorConditionalSelect(auVar63,auVar63 ^ auVar61,auVar58);
+        auVar58 = vectorMultiplyAddFloatingPoint
+                            (auVar64 & (undefined1  [16])0xffffffff | auVar64 << 0x20 |
+                             (auVar64 & (undefined1  [16])0xffffffff) << 0x40 | auVar64 << 0x60,
+                             auVar58,auVar57);
+        *(undefined1 (*) [16])(uVar47 & 0xfffffff0) = auVar58;
+      }
+      uVar39 = uVar39 + 1;
+      uVar46 = (uVar49 + 1) * 2 + uVar46;
+    } while (uVar39 < uVar51);
+    local_f8 = (uint)uVar46;
+  }
+  uVar51 = *(byte *)(iVar32 + 0x1a) + uVar51;
+  auVar58 = _g_unpackQuatRotateAdd;
+  if (uVar39 < uVar51) {
+    uVar46 = ZEXT48(local_130);
+    do {
+      bVar1 = *(byte *)(uVar39 + param_2);
+      if ((0x9f < bVar1) &&
+         (cVar33 = Assert_MyHandler("c:\\t6\\code\\src\\xanim\\xanim_calc.cpp",0x1f6,0,
+                                    "(unsigned)(modelPartIndex) < (unsigned)(DOBJ_MAX_PARTS)",
+                                    "modelPartIndex doesn\'t index DOBJ_MAX_PARTS\n\t%i not in [0, %i)"
+                                    ,bVar1,0xa0), auVar54 = _g_unpackQuatRotatePerm,
+         auVar58 = _g_unpackQuatRotateAdd, auVar55 = _g_packMantissa, cVar33 == '\0')) {
+        trapWord(0x1f,in_r0,0x16);
+      }
+      puVar45 = (ushort *)uVar46;
+      uVar49 = (ulonglong)*puVar45;
+      uVar46 = uVar46 + 2;
+      if (bVar52) {
+        if (uVar49 < 0x40) {
+          lVar37 = uVar49 + 1;
+        }
+        else {
+          lVar37 = ((uVar49 - 1 & 0xffffffff) >> 8) + 2;
+        }
+        uVar46 = lVar37 * 2 + uVar46;
+      }
+      else {
+        local_124 = *puVar45 + local_124 + 1;
+      }
+      if ((0x9f < bVar1) &&
+         (cVar33 = Assert_MyHandler("c:\\t6\\code\\src\\universal\\../qcommon/bitarray.h",0x6d,0,
+                                    "(pos < BIT_COUNT)","%s","pos < BIT_COUNT"),
+         auVar54 = _g_unpackQuatRotatePerm, auVar58 = _g_unpackQuatRotateAdd,
+         auVar55 = _g_packMantissa, cVar33 == '\0')) {
+        trapWord(0x1f,in_r0,0x16);
+      }
+      if ((*(uint *)((bVar1 >> 3 & 0x1ffffffc) + iVar34) &
+          (uint)(&g_bitArrayMaskLookup)[bVar1 & 0x1f]) == 0) {
+        auVar68 = ZEXT416(0xffffffff);
+        auVar64 = auVar68 | auVar68 << 0x20 | auVar68 << 0x40 | auVar68 << 0x60;
+        uVar47 = (uint)bVar1 * 0x20 + param_4;
+        uVar42 = uVar49 * 4 + uVar40;
+        auVar68._0_8_ = 0;
+        auVar68._8_8_ = uVar42 & 0xf;
+        auVar67 = *(undefined1 (*) [16])((uint)uVar42 & 0xfffffff0) <<
+                  auVar68 * (undefined1  [16])0x8;
+        auVar68 = auVar67 >> ZEXT116(0x60);
+        auVar59 = vectorShiftLeftIntegerWord(auVar64,auVar64);
+        auVar64 = vectorShiftRightWord
+                            (auVar68 & (undefined1  [16])0xffffffff | auVar68 << 0x20 |
+                             (auVar68 & (undefined1  [16])0xffffffff) << 0x40 | auVar68 << 0x60,
+                             _g_unpackShiftQuat);
+        auVar66 = *(undefined1 (*) [16])(uVar47 & 0xfffffff0);
+        auVar68 = (auVar67 & _g_unpackQuatSignBit) >> ZEXT116(0x60);
+        auVar67._0_4_ = in_stack_00000020;
+        auVar67._4_4_ = fVar4;
+        auVar67._8_4_ = in_stack_00000028;
+        auVar67._12_4_ = param_4;
+        auVar67 = (auVar67 << 0x20) >> ZEXT116(0x60);
+        auVar57 = vectorShiftLeftIntegerWord(auVar64,_g_unpackSignShiftQuat);
+        auVar63 = vectorAddUnsignedWordSaturate(auVar64 & _g_packedMaskQuat,auVar55);
+        auVar64 = vectorPermute(auVar64 & _g_unpackQuatRotateMask,auVar64 & _g_unpackQuatRotateMask,
+                                auVar54);
+        auVar63 = vectorSubtractUnsignedWordSaturate(auVar63,auVar57 & _g_unpackSignBitQuat);
+        auVar64 = vectorAddUnsignedWordSaturate(auVar58,auVar64);
+        auVar63 = vectorAddFloatingPoint(auVar63 & _g_unpackAndQuat,_g_unpackAddQuat);
+        auVar57 = vectorMultiplyFloatingPoint(auVar63,_g_unpackMulQuat);
+        auVar63 = vectorDotProduct4FloatingPoint(auVar57,auVar57);
+        auVar63 = vectorReciprocalSquareRootEstimateFloatingPoint(auVar63);
+        auVar63 = vectorMultiplyFloatingPoint(auVar57,auVar63);
+        auVar68 = vectorMultiplyFloatingPoint
+                            (auVar63,auVar68 & (undefined1  [16])0xffffffff | auVar68 << 0x20 |
+                                     (auVar68 & (undefined1  [16])0xffffffff) << 0x40 |
+                                     auVar68 << 0x60 | _g_one);
+        auVar64 = vectorPermute(auVar68,auVar68,auVar64);
+        auVar68 = vectorDotProduct4FloatingPoint(auVar64,auVar66);
+        auVar68 = vectorCompareGreaterThanFloatingPoint(_DAT_820ee8b0,auVar68);
+        auVar68 = vectorConditionalSelect(auVar64,auVar64 ^ auVar59,auVar68);
+        auVar68 = vectorMultiplyAddFloatingPoint
+                            (auVar67 & (undefined1  [16])0xffffffff | auVar67 << 0x20 |
+                             (auVar67 & (undefined1  [16])0xffffffff) << 0x40 | auVar67 << 0x60,
+                             auVar68,auVar66);
+        *(undefined1 (*) [16])(uVar47 & 0xfffffff0) = auVar68;
+      }
+      uVar39 = uVar39 + 1;
+      uVar40 = (uVar49 + 1) * 4 + uVar40;
+    } while (uVar39 < uVar51);
+    local_130 = (ushort *)uVar46;
+    auVar68 = _g_unpackSimpleQuatRotatePerm;
+    auVar67 = _g_unpackSimpleQuatRotateAdd;
+  }
+  uVar51 = *(byte *)(iVar32 + 0x1b) + uVar51;
+  auVar64 = _g_zero;
+  auVar63 = _shiftLeftOneBit;
+  auVar66 = _addVec;
+  auVar57 = _XYxW;
+  auVar59 = _XxZW;
+  auVar61 = _shiftRightSevenBits;
+  auVar56 = _shiftRightSixBits;
+  puVar45 = local_130;
+  for (; uVar39 < uVar51; uVar39 = uVar39 + 1) {
+    bVar1 = *(byte *)(uVar39 + param_2);
+    uVar47 = (uint)bVar1;
+    if ((0x9f < uVar47) &&
+       (cVar33 = Assert_MyHandler("c:\\t6\\code\\src\\xanim\\xanim_calc.cpp",0x210,0,
+                                  "(unsigned)(modelPartIndex) < (unsigned)(DOBJ_MAX_PARTS)",
+                                  "modelPartIndex doesn\'t index DOBJ_MAX_PARTS\n\t%i not in [0, %i)"
+                                  ,uVar47,0xa0), auVar64 = _g_zero, auVar66 = _addVec,
+       auVar63 = _shiftLeftOneBit, auVar57 = _XYxW, auVar59 = _XxZW, auVar56 = _shiftRightSixBits,
+       auVar61 = _shiftRightSevenBits, cVar33 == '\0')) {
+      trapWord(0x1f,in_r0,0x16);
+    }
+    local_130 = puVar45 + 1;
+    uVar3 = *puVar45;
+    uVar40 = (ulonglong)uVar3;
+    if (bVar52) {
+      if (uVar40 < 0x40) {
+        local_130 = local_130 + uVar3 + 1;
+      }
+      else {
+        local_130 = local_130 + ((uint)(uVar40 - 1 >> 8) & 0xffffff) + 2;
+      }
+    }
+    else {
+      local_124 = uVar3 + local_124 + 1;
+    }
+    if ((0x9f < uVar47) &&
+       (cVar33 = Assert_MyHandler("c:\\t6\\code\\src\\universal\\../qcommon/bitarray.h",0x6d,0,
+                                  "(pos < BIT_COUNT)","%s","pos < BIT_COUNT"), auVar64 = _g_zero,
+       auVar66 = _addVec, auVar63 = _shiftLeftOneBit, auVar57 = _XYxW, auVar59 = _XxZW,
+       auVar56 = _shiftRightSixBits, auVar61 = _shiftRightSevenBits, cVar33 == '\0')) {
+      trapWord(0x1f,in_r0,0x16);
+    }
+    if ((*(uint *)((bVar1 >> 3 & 0x1ffffffc) + iVar34) & (uint)(&g_bitArrayMaskLookup)[bVar1 & 0x1f]
+        ) == 0) {
+      auVar58 = vectorSubtractFloatingPoint(auVar64,_g_one);
+      uVar40 = uVar40 * 6 + (ulonglong)local_f8;
+      auVar68 = ZEXT416(1);
+      auVar67 = ZEXT416(0);
+      auVar55._0_8_ = 0;
+      auVar55._8_8_ = uVar40 + 8 & 0xf;
+      auVar65 = *(undefined1 (*) [16])((uint)(uVar40 + 8) & 0xfffffff0) >>
+                ((undefined1  [16])0x10 - auVar55) * (undefined1  [16])0x8;
+      auVar55 = vectorConvertFromSignedFixedPointWord
+                          (auVar68 | auVar68 << 0x20 | auVar68 << 0x40 | auVar68 << 0x60,1);
+      auVar54._0_8_ = 0;
+      auVar54._8_8_ = uVar40 & 0xf;
+      auVar13._0_16_ = auVar65;
+      auVar13._16_16_ = auVar65;
+      uVar28 = *(ushort *)uVar40 >> 0xd & 3;
+      auVar68 = *(undefined1 (*) [16])((uint)(ushort *)uVar40 & 0xfffffff0) <<
+                auVar54 * (undefined1  [16])0x8 | auVar13._8_16_;
+      auVar14._0_16_ = auVar68;
+      auVar14._16_16_ = auVar68;
+      auVar15._0_16_ = auVar68;
+      auVar15._16_16_ = auVar68;
+      auVar16._0_16_ = auVar68;
+      auVar16._16_16_ = auVar68;
+      auVar68 = vectorShiftRight(auVar14._1_16_,auVar61);
+      auVar54 = vectorShiftRight(auVar15._15_16_,auVar56);
+      auVar65 = vectorPermute(auVar16._2_16_ & _andMask,auVar68 & _andMask,auVar59);
+      auVar68 = (auVar54 & _signMask) >> ZEXT116(0x60);
+      auVar54 = vectorPermute(auVar65,auVar54 & _andMask,auVar57);
+      auVar68 = vectorCompareGreaterThanUnsignedWord
+                          (auVar68 & (undefined1  [16])0xffffffff | auVar68 << 0x20 |
+                           (auVar68 & (undefined1  [16])0xffffffff) << 0x40 | auVar68 << 0x60,
+                           auVar64);
+      auVar68 = vectorConditionalSelect(_g_one,auVar58,auVar68);
+      auVar58 = vectorAddUnsignedWordSaturate(auVar54,auVar66);
+      auVar54 = vectorShiftLeft(auVar54 & _fooMaskVec,auVar63);
+      auVar54 = vectorSubtractUnsignedWordSaturate(auVar58,auVar54);
+      auVar54 = vectorSubtractFloatingPoint(auVar54,_subVec);
+      auVar62 = vectorMultiplyFloatingPoint(auVar54,_mulVec);
+      auVar60 = vectorDotProduct4FloatingPoint(auVar62,auVar62);
+      auVar65 = vectorReciprocalSquareRootEstimateFloatingPoint(auVar60);
+      auVar58 = vectorMultiplyFloatingPoint(auVar60,auVar55);
+      auVar54 = vectorCompareEqualToFloatingPoint
+                          (auVar60,auVar67 | auVar67 << 0x20 | auVar67 << 0x40 | auVar67 << 0x60);
+      auVar67 = vectorMultiplyFloatingPoint(auVar65,auVar65);
+      auVar67 = vectorNegativeMultiplySubtractFloatingPoint(auVar58,auVar67,auVar55);
+      auVar67 = vectorMultiplyAddFloatingPoint(auVar65,auVar67,auVar65);
+      auVar67 = vectorMultiplyFloatingPoint(auVar62,auVar67);
+      auVar54 = vectorConditionalSelect(auVar67,auVar60,auVar54);
+      auVar68 = vectorMultiplyFloatingPoint(auVar68,auVar54);
+      if (uVar28 == 1) {
+        auVar19._0_16_ = auVar68;
+        auVar19._16_16_ = auVar68;
+        auVar68 = auVar19._4_16_;
+      }
+      else if (uVar28 == 2) {
+        auVar18._0_16_ = auVar68;
+        auVar18._16_16_ = auVar68;
+        auVar68 = auVar18._8_16_;
+      }
+      else if (uVar28 == 3) {
+        auVar17._0_16_ = auVar68;
+        auVar17._16_16_ = auVar68;
+        auVar68 = auVar17._12_16_;
+      }
+      auVar54 = ZEXT416(0xffffffff);
+      auVar54 = auVar54 | auVar54 << 0x20 | auVar54 << 0x40 | auVar54 << 0x60;
+      uVar47 = uVar47 * 0x20 + param_4;
+      auVar58 = vectorShiftLeftIntegerWord(auVar54,auVar54);
+      auVar55 = *(undefined1 (*) [16])(uVar47 & 0xfffffff0);
+      auVar67 = vectorDotProduct4FloatingPoint(auVar68,auVar55);
+      auVar65._0_4_ = in_stack_00000020;
+      auVar65._4_4_ = fVar4;
+      auVar65._8_4_ = in_stack_00000028;
+      auVar65._12_4_ = param_4;
+      auVar54 = (auVar65 << 0x20) >> ZEXT116(0x60);
+      auVar67 = vectorCompareGreaterThanFloatingPoint(_DAT_820ee8b0,auVar67);
+      auVar68 = vectorConditionalSelect(auVar68,auVar68 ^ auVar58,auVar67);
+      auVar68 = vectorMultiplyAddFloatingPoint
+                          (auVar54 & (undefined1  [16])0xffffffff | auVar54 << 0x20 |
+                           (auVar54 & (undefined1  [16])0xffffffff) << 0x40 | auVar54 << 0x60,
+                           auVar68,auVar55);
+      *(undefined1 (*) [16])(uVar47 & 0xfffffff0) = auVar68;
+    }
+    local_f8 = (uVar3 + 1) * 6 + local_f8;
+    auVar68 = _g_unpackSimpleQuatRotatePerm;
+    auVar54 = _g_unpackQuatRotatePerm;
+    auVar58 = _g_unpackQuatRotateAdd;
+    auVar67 = _g_unpackSimpleQuatRotateAdd;
+    auVar55 = _g_packMantissa;
+    puVar45 = local_130;
+  }
+  uVar51 = *(byte *)(iVar32 + 0x1c) + uVar51;
+  for (; uVar39 < uVar51; uVar39 = uVar39 + 1) {
+    bVar1 = *(byte *)(uVar39 + param_2);
+    uVar47 = (uint)bVar1;
+    if (0x9f < uVar47) {
+      cVar33 = Assert_MyHandler("c:\\t6\\code\\src\\xanim\\xanim_calc.cpp",0x226,0,
+                                "(unsigned)(modelPartIndex) < (unsigned)(DOBJ_MAX_PARTS)",
+                                "modelPartIndex doesn\'t index DOBJ_MAX_PARTS\n\t%i not in [0, %i)",
+                                uVar47,0xa0);
+      if (cVar33 == '\0') {
+        trapWord(0x1f,in_r0,0x16);
+      }
+      cVar33 = Assert_MyHandler("c:\\t6\\code\\src\\universal\\../qcommon/bitarray.h",0x6d,0,
+                                "(pos < BIT_COUNT)","%s","pos < BIT_COUNT");
+      auVar68 = _g_unpackSimpleQuatRotatePerm;
+      auVar54 = _g_unpackQuatRotatePerm;
+      auVar67 = _g_unpackSimpleQuatRotateAdd;
+      auVar55 = _g_packMantissa;
+      if (cVar33 == '\0') {
+        trapWord(0x1f,in_r0,0x16);
+      }
+    }
+    if ((*(uint *)((bVar1 >> 3 & 0x1ffffffc) + iVar34) &
+        (uint)(&g_bitArrayMaskLookup)[uVar47 & 0x1f]) == 0) {
+      auVar63 = *(undefined1 (*) [16])((uint)puVar45 & 0xfffffff0) << ((uint)puVar45 & 0xf) * 8;
+      auVar58 = auVar63 >> ZEXT116(0x60);
+      auVar64 = ZEXT416(0xffffffff);
+      auVar64 = auVar64 | auVar64 << 0x20 | auVar64 << 0x40 | auVar64 << 0x60;
+      auVar57 = vectorShiftRightWord
+                          (auVar58 & (undefined1  [16])0xffffffff | auVar58 << 0x20 |
+                           (auVar58 & (undefined1  [16])0xffffffff) << 0x40 | auVar58 << 0x60,
+                           _g_unpackShiftSimpleQuat);
+      auVar66 = vectorShiftLeftIntegerWord(auVar57,_g_unpackSignShiftQuat);
+      uVar47 = uVar47 * 0x20 + param_4;
+      auVar58 = vectorAddUnsignedWordSaturate(auVar57 & _g_packedMaskSimpleQuat,auVar55);
+      auVar59 = *(undefined1 (*) [16])(uVar47 & 0xfffffff0);
+      auVar61 = vectorShiftLeftIntegerWord(auVar64,auVar64);
+      auVar66 = vectorSubtractUnsignedWordSaturate(auVar58,auVar66 & _g_unpackSignBitSimpleQuat);
+      auVar58 = (auVar63 & _g_unpackQuatSignBit) >> ZEXT116(0x60);
+      auVar63._0_4_ = in_stack_00000020;
+      auVar63._4_4_ = fVar4;
+      auVar63._8_4_ = in_stack_00000028;
+      auVar63._12_4_ = param_4;
+      auVar57 = vectorPermute(auVar57 & _g_unpackSimpleQuatRotateMask,
+                              auVar57 & _g_unpackSimpleQuatRotateMask,auVar54);
+      auVar64 = (auVar63 << 0x20) >> ZEXT116(0x60);
+      auVar63 = vectorAddUnsignedWordSaturate(auVar67,auVar57);
+      auVar66 = vectorAddFloatingPoint(auVar66 & _g_unpackAndSimpleQuat,_g_unpackAddSimpleQuat);
+      auVar57 = vectorMultiplyFloatingPoint(auVar66,_g_unpackMulSimpleQuat);
+      auVar66 = vectorDotProduct4FloatingPoint(auVar57,auVar57);
+      auVar66 = vectorReciprocalSquareRootEstimateFloatingPoint(auVar66);
+      auVar66 = vectorMultiplyFloatingPoint(auVar57,auVar66);
+      auVar66 = vectorMultiplyFloatingPoint
+                          (auVar66,auVar58 & (undefined1  [16])0xffffffff | auVar58 << 0x20 |
+                                   (auVar58 & (undefined1  [16])0xffffffff) << 0x40 |
+                                   auVar58 << 0x60 | _g_one);
+      auVar58 = vectorPermute(auVar66,auVar66,auVar68);
+      auVar63 = vectorPermute(auVar66,auVar58,auVar63);
+      auVar58 = vectorDotProduct4FloatingPoint(auVar63,auVar59);
+      auVar58 = vectorCompareGreaterThanFloatingPoint(_DAT_820ee8b0,auVar58);
+      auVar58 = vectorConditionalSelect(auVar63,auVar63 ^ auVar61,auVar58);
+      auVar58 = vectorMultiplyAddFloatingPoint
+                          (auVar64 & (undefined1  [16])0xffffffff | auVar64 << 0x20 |
+                           (auVar64 & (undefined1  [16])0xffffffff) << 0x40 | auVar64 << 0x60,
+                           auVar58,auVar59);
+      *(undefined1 (*) [16])(uVar47 & 0xfffffff0) = auVar58;
+    }
+    puVar45 = puVar45 + 1;
+    auVar64 = _g_zero;
+    auVar66 = _addVec;
+    auVar63 = _shiftLeftOneBit;
+    auVar57 = _XYxW;
+    auVar59 = _XxZW;
+    auVar56 = _shiftRightSixBits;
+    auVar61 = _shiftRightSevenBits;
+    auVar58 = _g_unpackQuatRotateAdd;
+  }
+  uVar51 = *(byte *)(iVar32 + 0x1d) + uVar51;
+  if (uVar39 < uVar51) {
+    uVar40 = (ulonglong)local_f0;
+    do {
+      bVar1 = *(byte *)(uVar39 + param_2);
+      uVar47 = (uint)bVar1;
+      if (0x9f < uVar47) {
+        cVar33 = Assert_MyHandler("c:\\t6\\code\\src\\xanim\\xanim_calc.cpp",0x236,0,
+                                  "(unsigned)(modelPartIndex) < (unsigned)(DOBJ_MAX_PARTS)",
+                                  "modelPartIndex doesn\'t index DOBJ_MAX_PARTS\n\t%i not in [0, %i)"
+                                  ,uVar47,0xa0);
+        if (cVar33 == '\0') {
+          trapWord(0x1f,in_r0,0x16);
+        }
+        cVar33 = Assert_MyHandler("c:\\t6\\code\\src\\universal\\../qcommon/bitarray.h",0x6d,0,
+                                  "(pos < BIT_COUNT)","%s","pos < BIT_COUNT");
+        auVar54 = _g_unpackQuatRotatePerm;
+        auVar58 = _g_unpackQuatRotateAdd;
+        auVar55 = _g_packMantissa;
+        if (cVar33 == '\0') {
+          trapWord(0x1f,in_r0,0x16);
+        }
+      }
+      if ((*(uint *)((bVar1 >> 3 & 0x1ffffffc) + iVar34) &
+          (uint)(&g_bitArrayMaskLookup)[uVar47 & 0x1f]) == 0) {
+        auVar66._0_8_ = 0;
+        auVar66._8_8_ = uVar40 & 0xf;
+        auVar63 = *(undefined1 (*) [16])((uint)uVar40 & 0xfffffff0) <<
+                  auVar66 * (undefined1  [16])0x8;
+        auVar68 = auVar63 >> ZEXT116(0x60);
+        auVar57 = vectorShiftRightWord
+                            (auVar68 & (undefined1  [16])0xffffffff | auVar68 << 0x20 |
+                             (auVar68 & (undefined1  [16])0xffffffff) << 0x40 | auVar68 << 0x60,
+                             _g_unpackShiftQuat);
+        auVar64 = vectorShiftLeftIntegerWord(auVar57,_g_unpackSignShiftQuat);
+        uVar47 = uVar47 * 0x20 + param_4;
+        auVar67 = vectorAddUnsignedWordSaturate(auVar57 & _g_packedMaskQuat,auVar55);
+        auVar68 = ZEXT416(0xffffffff);
+        auVar59 = auVar68 | auVar68 << 0x20 | auVar68 << 0x40 | auVar68 << 0x60;
+        auVar66 = *(undefined1 (*) [16])(uVar47 & 0xfffffff0);
+        auVar68 = (auVar63 & _g_unpackQuatSignBit) >> ZEXT116(0x60);
+        auVar59 = vectorShiftLeftIntegerWord(auVar59,auVar59);
+        auVar63 = vectorSubtractUnsignedWordSaturate(auVar67,auVar64 & _g_unpackSignBitQuat);
+        auVar64 = vectorPermute(auVar57 & _g_unpackQuatRotateMask,auVar57 & _g_unpackQuatRotateMask,
+                                auVar54);
+        auVar57._0_4_ = in_stack_00000020;
+        auVar57._4_4_ = fVar4;
+        auVar57._8_4_ = in_stack_00000028;
+        auVar57._12_4_ = param_4;
+        auVar67 = (auVar57 << 0x20) >> ZEXT116(0x60);
+        auVar64 = vectorAddUnsignedWordSaturate(auVar58,auVar64);
+        auVar63 = vectorAddFloatingPoint(auVar63 & _g_unpackAndQuat,_g_unpackAddQuat);
+        auVar57 = vectorMultiplyFloatingPoint(auVar63,_g_unpackMulQuat);
+        auVar63 = vectorDotProduct4FloatingPoint(auVar57,auVar57);
+        auVar63 = vectorReciprocalSquareRootEstimateFloatingPoint(auVar63);
+        auVar63 = vectorMultiplyFloatingPoint(auVar57,auVar63);
+        auVar68 = vectorMultiplyFloatingPoint
+                            (auVar63,auVar68 & (undefined1  [16])0xffffffff | auVar68 << 0x20 |
+                                     (auVar68 & (undefined1  [16])0xffffffff) << 0x40 |
+                                     auVar68 << 0x60 | _g_one);
+        auVar64 = vectorPermute(auVar68,auVar68,auVar64);
+        auVar68 = vectorDotProduct4FloatingPoint(auVar64,auVar66);
+        auVar68 = vectorCompareGreaterThanFloatingPoint(_DAT_820ee8b0,auVar68);
+        auVar68 = vectorConditionalSelect(auVar64,auVar64 ^ auVar59,auVar68);
+        auVar68 = vectorMultiplyAddFloatingPoint
+                            (auVar67 & (undefined1  [16])0xffffffff | auVar67 << 0x20 |
+                             (auVar67 & (undefined1  [16])0xffffffff) << 0x40 | auVar67 << 0x60,
+                             auVar68,auVar66);
+        *(undefined1 (*) [16])(uVar47 & 0xfffffff0) = auVar68;
+      }
+      uVar39 = uVar39 + 1;
+      uVar40 = uVar40 + 4;
+    } while (uVar39 < uVar51);
+    local_f0 = (uint)uVar40;
+    auVar64 = _g_zero;
+    auVar66 = _addVec;
+    auVar63 = _shiftLeftOneBit;
+    auVar57 = _XYxW;
+    auVar59 = _XxZW;
+    auVar56 = _shiftRightSixBits;
+    auVar61 = _shiftRightSevenBits;
+  }
+  bVar1 = *(byte *)(iVar32 + 0x1e);
+  local_130 = puVar45;
+  for (; uVar39 < bVar1 + uVar51; uVar39 = uVar39 + 1) {
+    bVar2 = *(byte *)(uVar39 + param_2);
+    uVar47 = (uint)bVar2;
+    if (0x9f < uVar47) {
+      cVar33 = Assert_MyHandler("c:\\t6\\code\\src\\xanim\\xanim_calc.cpp",0x246,0,
+                                "(unsigned)(modelPartIndex) < (unsigned)(DOBJ_MAX_PARTS)",
+                                "modelPartIndex doesn\'t index DOBJ_MAX_PARTS\n\t%i not in [0, %i)",
+                                uVar47,0xa0);
+      if (cVar33 == '\0') {
+        trapWord(0x1f,in_r0,0x16);
+      }
+      cVar33 = Assert_MyHandler("c:\\t6\\code\\src\\universal\\../qcommon/bitarray.h",0x6d,0,
+                                "(pos < BIT_COUNT)","%s","pos < BIT_COUNT");
+      auVar64 = _g_zero;
+      auVar66 = _addVec;
+      auVar63 = _shiftLeftOneBit;
+      auVar57 = _XYxW;
+      auVar59 = _XxZW;
+      auVar56 = _shiftRightSixBits;
+      auVar61 = _shiftRightSevenBits;
+      if (cVar33 == '\0') {
+        trapWord(0x1f,in_r0,0x16);
+      }
+    }
+    if ((*(uint *)((bVar2 >> 3 & 0x1ffffffc) + iVar34) &
+        (uint)(&g_bitArrayMaskLookup)[uVar47 & 0x1f]) == 0) {
+      auVar67 = *(undefined1 (*) [16])((uint)(local_130 + 4) & 0xfffffff0) >>
+                (0x10 - ((uint)(local_130 + 4) & 0xf)) * 8;
+      auVar68 = ZEXT416(1);
+      auVar54 = ZEXT416(0);
+      auVar20._0_16_ = auVar67;
+      auVar20._16_16_ = auVar67;
+      auVar58 = vectorSubtractFloatingPoint(auVar64,_g_one);
+      auVar67 = *(undefined1 (*) [16])((uint)local_130 & 0xfffffff0) << ((uint)local_130 & 0xf) * 8
+                | auVar20._8_16_;
+      auVar55 = vectorConvertFromSignedFixedPointWord
+                          (auVar68 | auVar68 << 0x20 | auVar68 << 0x40 | auVar68 << 0x60,1);
+      auVar21._0_16_ = auVar67;
+      auVar21._16_16_ = auVar67;
+      uVar3 = *local_130 >> 0xd & 3;
+      auVar22._0_16_ = auVar67;
+      auVar22._16_16_ = auVar67;
+      auVar23._0_16_ = auVar67;
+      auVar23._16_16_ = auVar67;
+      auVar68 = vectorShiftRight(auVar21._1_16_,auVar61);
+      auVar67 = vectorShiftRight(auVar22._15_16_,auVar56);
+      auVar65 = vectorPermute(auVar23._2_16_ & _andMask,auVar68 & _andMask,auVar59);
+      auVar68 = (auVar67 & _signMask) >> ZEXT116(0x60);
+      auVar67 = vectorPermute(auVar65,auVar67 & _andMask,auVar57);
+      auVar68 = vectorCompareGreaterThanUnsignedWord
+                          (auVar68 & (undefined1  [16])0xffffffff | auVar68 << 0x20 |
+                           (auVar68 & (undefined1  [16])0xffffffff) << 0x40 | auVar68 << 0x60,
+                           auVar64);
+      auVar68 = vectorConditionalSelect(_g_one,auVar58,auVar68);
+      auVar58 = vectorAddUnsignedWordSaturate(auVar67,auVar66);
+      auVar67 = vectorShiftLeft(auVar67 & _fooMaskVec,auVar63);
+      auVar67 = vectorSubtractUnsignedWordSaturate(auVar58,auVar67);
+      auVar67 = vectorSubtractFloatingPoint(auVar67,_subVec);
+      auVar62 = vectorMultiplyFloatingPoint(auVar67,_mulVec);
+      auVar60 = vectorDotProduct4FloatingPoint(auVar62,auVar62);
+      auVar65 = vectorReciprocalSquareRootEstimateFloatingPoint(auVar60);
+      auVar67 = vectorMultiplyFloatingPoint(auVar60,auVar55);
+      auVar54 = vectorCompareEqualToFloatingPoint
+                          (auVar60,auVar54 | auVar54 << 0x20 | auVar54 << 0x40 | auVar54 << 0x60);
+      auVar58 = vectorMultiplyFloatingPoint(auVar65,auVar65);
+      auVar67 = vectorNegativeMultiplySubtractFloatingPoint(auVar67,auVar58,auVar55);
+      auVar67 = vectorMultiplyAddFloatingPoint(auVar65,auVar67,auVar65);
+      auVar67 = vectorMultiplyFloatingPoint(auVar62,auVar67);
+      auVar54 = vectorConditionalSelect(auVar67,auVar60,auVar54);
+      auVar68 = vectorMultiplyFloatingPoint(auVar68,auVar54);
+      if (uVar3 == 1) {
+        auVar26._0_16_ = auVar68;
+        auVar26._16_16_ = auVar68;
+        auVar68 = auVar26._4_16_;
+      }
+      else if (uVar3 == 2) {
+        auVar25._0_16_ = auVar68;
+        auVar25._16_16_ = auVar68;
+        auVar68 = auVar25._8_16_;
+      }
+      else if (uVar3 == 3) {
+        auVar24._0_16_ = auVar68;
+        auVar24._16_16_ = auVar68;
+        auVar68 = auVar24._12_16_;
+      }
+      auVar54 = ZEXT416(0xffffffff);
+      auVar54 = auVar54 | auVar54 << 0x20 | auVar54 << 0x40 | auVar54 << 0x60;
+      uVar47 = uVar47 * 0x20 + param_4;
+      auVar58 = vectorShiftLeftIntegerWord(auVar54,auVar54);
+      auVar55 = *(undefined1 (*) [16])(uVar47 & 0xfffffff0);
+      auVar67 = vectorDotProduct4FloatingPoint(auVar68,auVar55);
+      auVar60._0_4_ = in_stack_00000020;
+      auVar60._4_4_ = fVar4;
+      auVar60._8_4_ = in_stack_00000028;
+      auVar60._12_4_ = param_4;
+      auVar54 = (auVar60 << 0x20) >> ZEXT116(0x60);
+      auVar67 = vectorCompareGreaterThanFloatingPoint(_DAT_820ee8b0,auVar67);
+      auVar68 = vectorConditionalSelect(auVar68,auVar68 ^ auVar58,auVar67);
+      auVar68 = vectorMultiplyAddFloatingPoint
+                          (auVar54 & (undefined1  [16])0xffffffff | auVar54 << 0x20 |
+                           (auVar54 & (undefined1  [16])0xffffffff) << 0x40 | auVar54 << 0x60,
+                           auVar68,auVar55);
+      *(undefined1 (*) [16])(uVar47 & 0xfffffff0) = auVar68;
+    }
+    local_130 = local_130 + 3;
+  }
+  uVar46 = (ulonglong)*(byte *)(iVar32 + 0x1f);
+  uVar40 = 0;
+  if (uVar46 != 0) {
+    uVar49 = (ulonglong)local_124;
+    uVar42 = ZEXT48(local_130);
+    uVar44 = (ulonglong)local_f0;
+    uVar43 = (ulonglong)uVar48;
+    uVar40 = uVar46;
+    do {
+      pbVar41 = (byte *)uVar49;
+      uVar49 = uVar49 + 1;
+      bVar1 = *(byte *)((uint)*pbVar41 + param_2);
+      uVar48 = (uint)bVar1;
+      if ((0x9f < uVar48) &&
+         (cVar33 = Assert_MyHandler("c:\\t6\\code\\src\\xanim\\xanim_calc.cpp",0x2df,0,
+                                    "(unsigned)(modelPartIndex) < (unsigned)(DOBJ_MAX_PARTS)",
+                                    "modelPartIndex doesn\'t index DOBJ_MAX_PARTS\n\t%i not in [0, %i)"
+                                    ,uVar48,0xa0), cVar33 == '\0')) {
+        trapWord(0x1f,in_r0,0x16);
+      }
+      uVar50 = (ulonglong)*(ushort *)uVar42;
+      uVar42 = uVar42 + 2;
+      if (bVar52) {
+        if (uVar50 < 0x40) {
+          lVar37 = uVar50 + 1;
+        }
+        else {
+          lVar37 = ((uVar50 - 1 & 0xffffffff) >> 8) + 2;
+        }
+        uVar42 = lVar37 * 2 + uVar42;
+      }
+      else {
+        uVar49 = uVar50 + uVar49 + 1;
+      }
+      if ((0x9f < uVar48) &&
+         (cVar33 = Assert_MyHandler("c:\\t6\\code\\src\\universal\\../qcommon/bitarray.h",0x6d,0,
+                                    "(pos < BIT_COUNT)","%s","pos < BIT_COUNT"), cVar33 == '\0')) {
+        trapWord(0x1f,in_r0,0x16);
+      }
+      if ((*(uint *)((bVar1 >> 3 & 0x1ffffffc) + iVar34) &
+          (uint)(&g_bitArrayMaskLookup)[uVar48 & 0x1f]) == 0) {
+        auVar68 = ZEXT416(0);
+        auVar54 = auVar68 | auVar68 << 0x20 | auVar68 << 0x40 | auVar68 << 0x60;
+        auVar59._0_8_ = 0;
+        auVar59._8_8_ = uVar44 & 0xf;
+        auVar56._0_8_ = 0;
+        auVar56._8_8_ = uVar44 + 0x10 & 0xf;
+        lVar37 = uVar50 * 3 + uVar43;
+        auVar61._0_8_ = 0;
+        auVar61._8_8_ = uVar44 + 0xc & 0xf;
+        auVar62._0_8_ = 0;
+        auVar62._8_8_ = uVar44 + 0x1c & 0xf;
+        iVar36 = uVar48 * 0x20 + param_4;
+        uVar48 = (uint)lVar37;
+        auVar68 = loadVectorForShiftLeft(in_r0,lVar37);
+        auVar29._0_4_ = in_stack_00000020;
+        auVar29._4_4_ = fVar4;
+        auVar29._8_4_ = in_stack_00000028;
+        auVar29._12_4_ = param_4;
+        auVar67 = vectorPermute(*(undefined1 (*) [16])(uVar48 & 0xfffffff0),
+                                *(undefined1 (*) [16])(uVar48 + 7 & 0xfffffff0),auVar68);
+        auVar68 = (auVar29 << 0x20) >> ZEXT116(0x60);
+        auVar67 = vectorMergeHighByte(auVar54,auVar67);
+        auVar54 = vectorMergeHighHalfWord(auVar54,auVar67);
+        auVar54 = vectorConvertFromUnsignedFixedPointWord(auVar54,0);
+        auVar54 = vectorMultiplyAddFloatingPoint
+                            ((*(undefined1 (*) [16])((uint)(uVar44 + 0xc) & 0xfffffff0) <<
+                              auVar61 * (undefined1  [16])0x8 |
+                             *(undefined1 (*) [16])((uint)(uVar44 + 0x1c) & 0xfffffff0) >>
+                             ((undefined1  [16])0x10 - auVar62) * (undefined1  [16])0x8) &
+                             _g_keepXYZ,auVar54 & _g_keepXYZ,
+                             (*(undefined1 (*) [16])((uint)uVar44 & 0xfffffff0) <<
+                              auVar59 * (undefined1  [16])0x8 |
+                             *(undefined1 (*) [16])((uint)(uVar44 + 0x10) & 0xfffffff0) >>
+                             ((undefined1  [16])0x10 - auVar56) * (undefined1  [16])0x8) &
+                             _g_keepXYZ);
+        auVar68 = vectorMultiplyAddFloatingPoint
+                            (auVar68 & (undefined1  [16])0xffffffff | auVar68 << 0x20 |
+                             (auVar68 & (undefined1  [16])0xffffffff) << 0x40 | auVar68 << 0x60,
+                             auVar54,*(undefined1 (*) [16])(iVar36 + 0x10U & 0xfffffff0));
+        *(undefined1 (*) [16])(iVar36 + 0x10U & 0xfffffff0) = auVar68;
+        *(float *)(iVar36 + 0x1c) = (float)(dVar53 + (double)*(float *)(iVar36 + 0x1c));
+      }
+      uVar40 = uVar40 - 1;
+      uVar44 = uVar44 + 0x18;
+      uVar43 = (uVar50 + 1) * 3 + uVar43;
+    } while (uVar40 != 0);
+    local_f0 = (uint)uVar44;
+    local_130 = (ushort *)uVar42;
+    local_124 = (uint)uVar49;
+    uVar40 = uVar46;
+  }
+  uVar46 = *(byte *)(iVar32 + 0x20) + uVar46;
+  uVar49 = (ulonglong)local_124;
+  uVar42 = (ulonglong)local_f0;
+  if (uVar40 < uVar46) {
+    lVar37 = uVar46 - uVar40;
+    uVar43 = ZEXT48(local_130);
+    uVar44 = (ulonglong)local_f8;
+    uVar40 = lVar37 + uVar40;
+    do {
+      pbVar41 = (byte *)uVar49;
+      uVar49 = uVar49 + 1;
+      bVar1 = *(byte *)((uint)*pbVar41 + param_2);
+      uVar48 = (uint)bVar1;
+      if ((0x9f < uVar48) &&
+         (cVar33 = Assert_MyHandler("c:\\t6\\code\\src\\xanim\\xanim_calc.cpp",0x308,0,
+                                    "(unsigned)(modelPartIndex) < (unsigned)(DOBJ_MAX_PARTS)",
+                                    "modelPartIndex doesn\'t index DOBJ_MAX_PARTS\n\t%i not in [0, %i)"
+                                    ,uVar48,0xa0), cVar33 == '\0')) {
+        trapWord(0x1f,in_r0,0x16);
+      }
+      uVar50 = (ulonglong)*(ushort *)uVar43;
+      uVar43 = uVar43 + 2;
+      if (bVar52) {
+        if (uVar50 < 0x40) {
+          lVar38 = uVar50 + 1;
+        }
+        else {
+          lVar38 = ((uVar50 - 1 & 0xffffffff) >> 8) + 2;
+        }
+        uVar43 = lVar38 * 2 + uVar43;
+      }
+      else {
+        uVar49 = uVar50 + uVar49 + 1;
+      }
+      if ((0x9f < uVar48) &&
+         (cVar33 = Assert_MyHandler("c:\\t6\\code\\src\\universal\\../qcommon/bitarray.h",0x6d,0,
+                                    "(pos < BIT_COUNT)","%s","pos < BIT_COUNT"), cVar33 == '\0')) {
+        trapWord(0x1f,in_r0,0x16);
+      }
+      if ((*(uint *)((bVar1 >> 3 & 0x1ffffffc) + iVar34) &
+          (uint)(&g_bitArrayMaskLookup)[uVar48 & 0x1f]) == 0) {
+        auVar68 = ZEXT416(0);
+        auVar5._0_8_ = 0;
+        auVar5._8_8_ = uVar42 & 0xf;
+        auVar9._0_8_ = 0;
+        auVar9._8_8_ = uVar42 + 0x10 & 0xf;
+        uVar35 = uVar50 * 6 + uVar44;
+        auVar6._0_8_ = 0;
+        auVar6._8_8_ = uVar42 + 0xc & 0xf;
+        auVar10._0_8_ = 0;
+        auVar10._8_8_ = uVar42 + 0x1c & 0xf;
+        iVar36 = (uint)bVar1 * 0x20 + param_4;
+        auVar30._0_4_ = in_stack_00000020;
+        auVar30._4_4_ = fVar4;
+        auVar30._8_4_ = in_stack_00000028;
+        auVar30._12_4_ = param_4;
+        auVar11._0_8_ = 0;
+        auVar11._8_8_ = uVar35 + 8 & 0xf;
+        auVar54 = *(undefined1 (*) [16])((uint)(uVar35 + 8) & 0xfffffff0) >>
+                  ((undefined1  [16])0x10 - auVar11) * (undefined1  [16])0x8;
+        auVar7._0_8_ = 0;
+        auVar7._8_8_ = uVar35 & 0xf;
+        auVar27._0_16_ = auVar54;
+        auVar27._16_16_ = auVar54;
+        auVar54 = (auVar30 << 0x20) >> ZEXT116(0x60);
+        auVar68 = vectorMergeHighHalfWord
+                            (auVar68 | auVar68 << 0x20 | auVar68 << 0x40 | auVar68 << 0x60,
+                             *(undefined1 (*) [16])((uint)uVar35 & 0xfffffff0) <<
+                             auVar7 * (undefined1  [16])0x8 | auVar27._8_16_);
+        auVar68 = vectorConvertFromUnsignedFixedPointWord(auVar68,0);
+        auVar68 = vectorMultiplyAddFloatingPoint
+                            ((*(undefined1 (*) [16])((uint)(uVar42 + 0xc) & 0xfffffff0) <<
+                              auVar6 * (undefined1  [16])0x8 |
+                             *(undefined1 (*) [16])((uint)(uVar42 + 0x1c) & 0xfffffff0) >>
+                             ((undefined1  [16])0x10 - auVar10) * (undefined1  [16])0x8) &
+                             _g_keepXYZ,auVar68 & _g_keepXYZ,
+                             (*(undefined1 (*) [16])((uint)uVar42 & 0xfffffff0) <<
+                              auVar5 * (undefined1  [16])0x8 |
+                             *(undefined1 (*) [16])((uint)(uVar42 + 0x10) & 0xfffffff0) >>
+                             ((undefined1  [16])0x10 - auVar9) * (undefined1  [16])0x8) & _g_keepXYZ
+                            );
+        auVar68 = vectorMultiplyAddFloatingPoint
+                            (auVar54 & (undefined1  [16])0xffffffff | auVar54 << 0x20 |
+                             (auVar54 & (undefined1  [16])0xffffffff) << 0x40 | auVar54 << 0x60,
+                             auVar68,*(undefined1 (*) [16])(iVar36 + 0x10U & 0xfffffff0));
+        *(undefined1 (*) [16])(iVar36 + 0x10U & 0xfffffff0) = auVar68;
+        *(float *)(iVar36 + 0x1c) = (float)(dVar53 + (double)*(float *)(iVar36 + 0x1c));
+      }
+      lVar37 = lVar37 + -1;
+      uVar42 = uVar42 + 0x18;
+      uVar44 = (uVar50 + 1) * 6 + uVar44;
+    } while (lVar37 != 0);
+  }
+  uVar46 = *(byte *)(iVar32 + 0x21) + uVar46;
+  if ((uVar40 & 0xffffffff) < uVar46) {
+    lVar37 = uVar46 - uVar40;
+    uVar40 = lVar37 + uVar40;
+    do {
+      bVar1 = *(byte *)((uint)*(byte *)uVar49 + param_2);
+      uVar48 = (uint)bVar1;
+      if (0x9f < uVar48) {
+        cVar33 = Assert_MyHandler("c:\\t6\\code\\src\\xanim\\xanim_calc.cpp",0x329,0,
+                                  "(unsigned)(modelPartIndex) < (unsigned)(DOBJ_MAX_PARTS)",
+                                  "modelPartIndex doesn\'t index DOBJ_MAX_PARTS\n\t%i not in [0, %i)"
+                                  ,uVar48,0xa0);
+        if (cVar33 == '\0') {
+          trapWord(0x1f,in_r0,0x16);
+        }
+        cVar33 = Assert_MyHandler("c:\\t6\\code\\src\\universal\\../qcommon/bitarray.h",0x6d,0,
+                                  "(pos < BIT_COUNT)","%s","pos < BIT_COUNT");
+        if (cVar33 == '\0') {
+          trapWord(0x1f,in_r0,0x16);
+        }
+      }
+      if ((*(uint *)((bVar1 >> 3 & 0x1ffffffc) + iVar34) &
+          (uint)(&g_bitArrayMaskLookup)[uVar48 & 0x1f]) == 0) {
+        auVar8._0_8_ = 0;
+        auVar8._8_8_ = uVar42 & 0xf;
+        auVar12._0_8_ = 0;
+        auVar12._8_8_ = uVar42 + 0x10 & 0xf;
+        iVar36 = uVar48 * 0x20 + param_4;
+        auVar31._0_4_ = in_stack_00000020;
+        auVar31._4_4_ = fVar4;
+        auVar31._8_4_ = in_stack_00000028;
+        auVar31._12_4_ = param_4;
+        auVar68 = (auVar31 << 0x20) >> ZEXT116(0x60);
+        auVar68 = vectorMultiplyAddFloatingPoint
+                            (auVar68 & (undefined1  [16])0xffffffff | auVar68 << 0x20 |
+                             (auVar68 & (undefined1  [16])0xffffffff) << 0x40 | auVar68 << 0x60,
+                             (*(undefined1 (*) [16])((uint)uVar42 & 0xfffffff0) <<
+                              auVar8 * (undefined1  [16])0x8 |
+                             *(undefined1 (*) [16])((uint)(uVar42 + 0x10) & 0xfffffff0) >>
+                             ((undefined1  [16])0x10 - auVar12) * (undefined1  [16])0x8) &
+                             _g_keepXYZ,*(undefined1 (*) [16])(iVar36 + 0x10U & 0xfffffff0));
+        *(undefined1 (*) [16])(iVar36 + 0x10U & 0xfffffff0) = auVar68;
+        *(float *)(iVar36 + 0x1c) = (float)(dVar53 + (double)*(float *)(iVar36 + 0x1c));
+      }
+      lVar37 = lVar37 + -1;
+      uVar49 = uVar49 + 1;
+      uVar42 = uVar42 + 0xc;
+    } while (lVar37 != 0);
+  }
+  uVar46 = *(byte *)(iVar32 + 0x22) + uVar46;
+  if ((uVar40 & 0xffffffff) < uVar46) {
+    lVar37 = uVar46 - uVar40;
+    do {
+      bVar1 = *(byte *)((uint)*(byte *)uVar49 + param_2);
+      uVar48 = (uint)bVar1;
+      if (0x9f < uVar48) {
+        cVar33 = Assert_MyHandler("c:\\t6\\code\\src\\xanim\\xanim_calc.cpp",0x33d,0,
+                                  "(unsigned)(modelPartIndex) < (unsigned)(DOBJ_MAX_PARTS)",
+                                  "modelPartIndex doesn\'t index DOBJ_MAX_PARTS\n\t%i not in [0, %i)"
+                                  ,uVar48,0xa0);
+        if (cVar33 == '\0') {
+          trapWord(0x1f,in_r0,0x16);
+        }
+        cVar33 = Assert_MyHandler("c:\\t6\\code\\src\\universal\\../qcommon/bitarray.h",0x6d,0,
+                                  "(pos < BIT_COUNT)","%s","pos < BIT_COUNT");
+        if (cVar33 == '\0') {
+          trapWord(0x1f,in_r0,0x16);
+        }
+      }
+      if ((*(uint *)((bVar1 >> 3 & 0x1ffffffc) + iVar34) &
+          (uint)(&g_bitArrayMaskLookup)[uVar48 & 0x1f]) == 0) {
+        iVar32 = (uint)bVar1 * 0x20 + param_4;
+        *(float *)(iVar32 + 0x1c) = (float)(dVar53 + (double)*(float *)(iVar32 + 0x1c));
+      }
+      lVar37 = lVar37 + -1;
+      uVar49 = uVar49 + 1;
+    } while (lVar37 != 0);
+  }
+  __restgprlr_14();
+  return;
 }
 
 
-// 827232D8  XAnimScaleRotTransArray  (line unknown)
+// 827232D8  ?XAnimScaleRotTransArray@@YAXHPIBUXAnimCalcAnimInfo@@PIAUDObjAnimMat@@@Z  (line unknown)
 
-/* void __cdecl XAnimScaleRotTransArray(int,struct XAnimCalcAnimInfo const * __restrict,struct
-   DObjAnimMat * __restrict) */
-
-void XAnimScaleRotTransArray(int param_1,XAnimCalcAnimInfo *param_2,DObjAnimMat *param_3)
+void _XAnimScaleRotTransArray__YAXHPIBUXAnimCalcAnimInfo__PIAUDObjAnimMat___Z
+               (undefined8 param_1,longlong param_2,longlong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28(param_1,param_2,param_3);
+  float fVar1;
+  float *pfVar2;
+  int iVar3;
+  char cVar4;
+  longlong lVar5;
+  double dVar6;
+  double dVar7;
+  
+  iVar3 = __savegprlr_28();
+  lVar5 = 0;
+  if (0 < iVar3) {
+    param_3 = param_3 + 0x18;
+    dVar6 = 1.0;
+    dVar7 = 0.0;
+    do {
+      cVar4 = _testBit___bitarray__0KA___QBA_NI_Z(param_2 + 0x7814,lVar5);
+      if ((cVar4 == '\0') && (pfVar2 = (float *)param_3, (double)pfVar2[1] != dVar7)) {
+        fVar1 = (float)(dVar6 / (double)pfVar2[1]);
+        pfVar2[-6] = pfVar2[-6] * fVar1;
+        pfVar2[-5] = pfVar2[-5] * fVar1;
+        pfVar2[-4] = pfVar2[-4] * fVar1;
+        pfVar2[-3] = pfVar2[-3] * fVar1;
+        pfVar2[-2] = pfVar2[-2] * fVar1;
+        pfVar2[-1] = pfVar2[-1] * fVar1;
+        *pfVar2 = *pfVar2 * fVar1;
+      }
+      lVar5 = lVar5 + 1;
+      param_3 = param_3 + 0x20;
+    } while ((int)lVar5 < iVar3);
+  }
+  __restgprlr_28();
+  return;
 }
 
 
 // 827233B0  ?XAnimNormalizeRotScaleTransArray@@YAXHPIBUXAnimCalcAnimInfo@@MPIAUDObjAnimMat@@@Z  (line unknown)
 
-void _XAnimNormalizeRotScaleTransArray__YAXHPIBUXAnimCalcAnimInfo__MPIAUDObjAnimMat___Z(void)
+void _XAnimNormalizeRotScaleTransArray__YAXHPIBUXAnimCalcAnimInfo__MPIAUDObjAnimMat___Z
+               (undefined8 param_1,longlong param_2,undefined8 param_3,longlong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  float fVar1;
+  float *pfVar2;
+  int iVar3;
+  char cVar4;
+  longlong lVar5;
+  double extraout_f1;
+  double dVar6;
+  double dVar7;
+  double dVar8;
+  
+  iVar3 = __savegprlr_28();
+  lVar5 = 0;
+  if (0 < iVar3) {
+    param_4 = param_4 + 0x18;
+    dVar7 = 0.0;
+    dVar8 = extraout_f1;
+    do {
+      cVar4 = _testBit___bitarray__0KA___QBA_NI_Z(param_2 + 0x7814,lVar5);
+      if (cVar4 == '\0') {
+        pfVar2 = (float *)param_4;
+        if ((double)(pfVar2[-5] * pfVar2[-5] +
+                    pfVar2[-4] * pfVar2[-4] + pfVar2[-6] * pfVar2[-6] + pfVar2[-3] * pfVar2[-3]) !=
+            dVar7) {
+          dVar6 = (double)_I_rsqrt__YAMM_Z();
+          fVar1 = (float)(dVar6 * dVar8);
+          pfVar2[-6] = pfVar2[-6] * fVar1;
+          pfVar2[-5] = pfVar2[-5] * fVar1;
+          pfVar2[-4] = pfVar2[-4] * fVar1;
+          pfVar2[-3] = pfVar2[-3] * fVar1;
+        }
+        if ((double)pfVar2[1] != dVar7) {
+          fVar1 = (float)(dVar8 / (double)pfVar2[1]);
+          pfVar2[-2] = pfVar2[-2] * fVar1;
+          pfVar2[-1] = pfVar2[-1] * fVar1;
+          *pfVar2 = *pfVar2 * fVar1;
+          pfVar2[1] = (float)dVar8;
+        }
+      }
+      lVar5 = lVar5 + 1;
+      param_4 = param_4 + 0x20;
+    } while ((int)lVar5 < iVar3);
+  }
+  __restgprlr_28();
+  return;
 }
 
 
 // 827234B8  ?XAnimMadRotTransArray@@YAXHPIBUXAnimCalcAnimInfo@@MPIBUDObjAnimMat@@PIAU2@@Z  (line unknown)
 
-void _XAnimMadRotTransArray__YAXHPIBUXAnimCalcAnimInfo__MPIBUDObjAnimMat__PIAU2__Z(void)
+void _XAnimMadRotTransArray__YAXHPIBUXAnimCalcAnimInfo__MPIBUDObjAnimMat__PIAU2__Z
+               (undefined8 param_1,longlong param_2,undefined8 param_3,longlong param_4,
+               longlong param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
+  float fVar1;
+  float fVar2;
+  float fVar3;
+  float *pfVar4;
+  float *pfVar5;
+  int iVar6;
+  char cVar7;
+  longlong lVar8;
+  longlong lVar9;
+  longlong lVar10;
+  double dVar11;
+  double extraout_f1;
+  double dVar12;
+  double dVar13;
+  double dVar14;
+  double dVar15;
+  double dVar16;
+  double dVar17;
+  double dVar18;
+  double dVar19;
+  double dVar20;
+  
   __savegprlr_26();
+  iVar6 = __savefpr_26();
+  lVar8 = 0;
+  if (0 < iVar6) {
+    lVar9 = param_4 + 0xc;
+    lVar10 = param_5 + 0x18;
+    dVar16 = 0.0;
+    dVar15 = extraout_f1;
+    do {
+      cVar7 = _testBit___bitarray__0KA___QBA_NI_Z(param_2 + 0x7814,lVar8);
+      if (cVar7 == '\0') {
+        pfVar4 = (float *)lVar10;
+        pfVar5 = (float *)lVar9;
+        dVar11 = (double)pfVar5[-1];
+        dVar14 = (double)pfVar5[-2];
+        dVar13 = (double)*(float *)((int)pfVar4 + ((int)param_4 - (int)param_5) + -0x18);
+        dVar12 = (double)*pfVar5;
+        dVar17 = dVar12;
+        dVar18 = dVar11;
+        dVar19 = dVar14;
+        dVar20 = dVar13;
+        if ((double)(float)((double)pfVar4[-3] * dVar12 +
+                           (double)(float)((double)pfVar4[-6] * dVar13 +
+                                          (double)(float)((double)pfVar4[-5] * dVar14 +
+                                                         (double)(float)((double)pfVar4[-4] * dVar11
+                                                                        )))) < dVar16) {
+          dVar17 = -dVar12;
+          dVar18 = -dVar11;
+          dVar19 = -dVar14;
+          dVar20 = -dVar13;
+        }
+        if ((double)(float)(dVar11 * dVar11 +
+                           (double)(float)(dVar14 * dVar14 +
+                                          (double)(float)(dVar12 * dVar12 +
+                                                         (double)(float)(dVar13 * dVar13)))) !=
+            dVar16) {
+          dVar11 = (double)_I_rsqrt__YAMM_Z();
+          dVar11 = (double)(float)(dVar11 * dVar15);
+          pfVar4[-6] = (float)(dVar20 * dVar11 + (double)pfVar4[-6]);
+          pfVar4[-5] = (float)(dVar19 * dVar11 + (double)pfVar4[-5]);
+          pfVar4[-4] = (float)(dVar18 * dVar11 + (double)pfVar4[-4]);
+          pfVar4[-3] = (float)(dVar17 * dVar11 + (double)pfVar4[-3]);
+        }
+        if ((double)pfVar5[4] != dVar16) {
+          fVar1 = (float)(dVar15 / (double)pfVar5[4]);
+          fVar2 = pfVar5[2];
+          fVar3 = pfVar5[3];
+          pfVar4[-2] = pfVar5[1] * fVar1 + pfVar4[-2];
+          pfVar4[-1] = fVar2 * fVar1 + pfVar4[-1];
+          *pfVar4 = fVar3 * fVar1 + *pfVar4;
+          pfVar4[1] = (float)((double)pfVar4[1] + dVar15);
+        }
+      }
+      lVar8 = lVar8 + 1;
+      lVar9 = lVar9 + 0x20;
+      lVar10 = lVar10 + 0x20;
+    } while ((int)lVar8 < iVar6);
+  }
+  __restfpr_26();
+  __restgprlr_26();
+  return;
 }
 
 
 // 82723630  ?XAnimApplyAdditives@@YAXPIAUDObjAnimMat@@0MHPIAUXAnimCalcAnimInfo@@@Z  (line unknown)
 
-void _XAnimApplyAdditives__YAXPIAUDObjAnimMat__0MHPIAUXAnimCalcAnimInfo___Z(void)
+void _XAnimApplyAdditives__YAXPIAUDObjAnimMat__0MHPIAUXAnimCalcAnimInfo___Z
+               (undefined8 param_1,longlong param_2,undefined8 param_3,int param_4,longlong param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_26();
+  float fVar1;
+  float fVar2;
+  float *pfVar3;
+  int iVar4;
+  char cVar6;
+  float *pfVar5;
+  longlong lVar7;
+  float *pfVar8;
+  longlong lVar9;
+  double extraout_f1;
+  double dVar10;
+  double dVar11;
+  double dVar12;
+  double dVar13;
+  double dVar14;
+  float local_60;
+  float local_5c;
+  float local_58;
+  float local_54;
+  
+  iVar4 = __savegprlr_26();
+  lVar7 = 0;
+  if (0 < param_4) {
+    lVar9 = param_2 + 4;
+    pfVar8 = (float *)(iVar4 + 0x14);
+    dVar14 = 1.0;
+    dVar12 = 0.0;
+    dVar13 = extraout_f1;
+    do {
+      cVar6 = _testBit___bitarray__0KA___QBA_NI_Z(param_5 + 0x7814,lVar7);
+      if (cVar6 == '\0') {
+        pfVar3 = (float *)lVar9;
+        fVar2 = pfVar3[-1];
+        dVar11 = (double)(pfVar3[1] * pfVar3[1] +
+                         pfVar3[2] * pfVar3[2] + *pfVar3 * *pfVar3 + fVar2 * fVar2);
+        if (dVar11 != dVar12) {
+          dVar11 = (double)(float)SQRT(dVar11);
+          fVar1 = (float)(dVar14 / dVar11);
+          dVar10 = (double)(float)(dVar11 * dVar13);
+          dVar11 = (double)(fVar2 * fVar1);
+          pfVar5 = (float *)(lVar9 + -4);
+          *pfVar5 = fVar2 * fVar1;
+          *pfVar3 = *pfVar3 * fVar1;
+          pfVar3[1] = pfVar3[1] * fVar1;
+          fVar2 = (float)(dVar11 * dVar10);
+          pfVar3[2] = pfVar3[2] * fVar1;
+          *pfVar5 = fVar2;
+          *pfVar3 = (float)((double)*pfVar3 * dVar10);
+          pfVar3[1] = (float)((double)pfVar3[1] * dVar10);
+          pfVar3[2] = (float)((double)pfVar3[2] * dVar10 + (double)(float)(dVar14 - dVar10));
+          _QuatMultiply__YAXABTvec4_t__0AAT1__Z
+                    ((double)fVar2,dVar11,lVar9 + -4,pfVar8 + -5,&local_60);
+          pfVar8[-5] = local_60;
+          pfVar8[-4] = local_5c;
+          pfVar8[-3] = local_58;
+          pfVar8[-2] = local_54;
+        }
+        pfVar8[-1] = (float)((double)pfVar3[3] * dVar13 + (double)pfVar8[-1]);
+        fVar2 = pfVar3[5];
+        *pfVar8 = (float)((double)*(float *)(((int)param_2 - iVar4) + (int)pfVar8) * dVar13 +
+                         (double)*pfVar8);
+        pfVar8[1] = (float)((double)fVar2 * dVar13 + (double)pfVar8[1]);
+      }
+      lVar7 = lVar7 + 1;
+      lVar9 = lVar9 + 0x20;
+      pfVar8 = pfVar8 + 8;
+    } while ((int)lVar7 < param_4);
+  }
+  __restgprlr_26();
+  return;
 }
 
 
 // 827237B0  ?XAnim_CalcDeltaForTime@@YAXPBUXAnimParts@@MAATvec2_t@@AAU__vector4@@@Z  (line unknown)
 
-void _XAnim_CalcDeltaForTime__YAXPBUXAnimParts__MAATvec2_t__AAU__vector4___Z(void)
+void _XAnim_CalcDeltaForTime__YAXPBUXAnimParts__MAATvec2_t__AAU__vector4___Z
+               (undefined8 param_1,undefined8 param_2,float *param_3,undefined8 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  int iVar1;
+  bool bVar2;
+  undefined8 in_r0;
+  int iVar3;
+  char cVar4;
+  ushort *puVar5;
+  double extraout_f1;
+  double dVar6;
+  double dVar7;
+  double dVar8;
+  
+  iVar3 = __savegprlr_28();
+  dVar6 = 0.0;
+  dVar7 = 1.0;
+  dVar8 = extraout_f1;
+  if ((extraout_f1 < 0.0) || (1.0 < extraout_f1)) {
+    cVar4 = Assert_MyHandler(extraout_f1,0xffffffff820ee870,0xb54,0,0xffffffff820eea5c,
+                             0xffffffff820eea84,extraout_f1,0,0x3ff0000000000000);
+    if (cVar4 == '\0') {
+      trapWord(0x1f,in_r0,0x16);
+    }
+  }
+  iVar1 = *(int *)(iVar3 + 100);
+  if ((dVar8 == dVar7) || (bVar2 = false, *(ushort *)(iVar3 + 0xe) == 0)) {
+    bVar2 = true;
+  }
+  if (bVar2) {
+    puVar5 = *(ushort **)(iVar1 + 4);
+    if (puVar5 != (ushort *)0x0) {
+      if (*puVar5 == 0) {
+        puVar5 = puVar5 + 2;
+      }
+      else {
+        puVar5 = (ushort *)((uint)*puVar5 * 4 + *(int *)(puVar5 + 2));
+      }
+      *param_3 = (float)(longlong)(short)*puVar5;
+      param_3[1] = (float)(longlong)(short)puVar5[1];
+      _XAnim_CalcPosDeltaEntire__YAXPBUXAnimDeltaPart__AAU__vector4___Z(iVar1,param_4);
+      __restgprlr_28();
+      return;
+    }
+    *param_3 = (float)dVar6;
+    param_3[1] = 32767.0;
+    _XAnim_CalcPosDeltaEntire__YAXPBUXAnimDeltaPart__AAU__vector4___Z(iVar1,param_4);
+    __restgprlr_28();
+    return;
+  }
+  if (*(ushort *)(iVar3 + 0xe) < 0x100) {
+    ___XAnim_CalcRotDeltaDuring_E__YAXPBUXAnimDeltaPart__MHAATvec2_t___Z();
+    ___XAnim_CalcPosDeltaDuring_E__YAXPBUXAnimDeltaPart__MHAAU__vector4___Z(dVar8,iVar1);
+    __restgprlr_28();
+    return;
+  }
+  ___XAnim_CalcRotDeltaDuring_G__YAXPBUXAnimDeltaPart__MHAATvec2_t___Z(dVar8,iVar1);
+  ___XAnim_CalcPosDeltaDuring_G__YAXPBUXAnimDeltaPart__MHAAU__vector4___Z(dVar8,iVar1);
+  __restgprlr_28();
+  return;
 }
 
 
 // 827239A8  ?XAnim_CalcDelta3DForTime@@YAXPBUXAnimParts@@MAATvec4_t@@AAU__vector4@@@Z  (line unknown)
 
-void _XAnim_CalcDelta3DForTime__YAXPBUXAnimParts__MAATvec4_t__AAU__vector4___Z(void)
+void _XAnim_CalcDelta3DForTime__YAXPBUXAnimParts__MAATvec4_t__AAU__vector4___Z
+               (undefined8 param_1,undefined8 param_2,float *param_3,undefined8 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  int iVar1;
+  bool bVar2;
+  undefined8 in_r0;
+  int iVar3;
+  char cVar4;
+  ushort *puVar5;
+  double extraout_f1;
+  double dVar6;
+  double dVar7;
+  double dVar8;
+  
+  iVar3 = __savegprlr_28();
+  dVar7 = 0.0;
+  dVar6 = 1.0;
+  dVar8 = extraout_f1;
+  if ((extraout_f1 < 0.0) || (1.0 < extraout_f1)) {
+    cVar4 = Assert_MyHandler(extraout_f1,0xffffffff820ee870,0xb7e,0,0xffffffff820eea5c,
+                             0xffffffff820eea84,extraout_f1,0,0x3ff0000000000000);
+    if (cVar4 == '\0') {
+      trapWord(0x1f,in_r0,0x16);
+    }
+  }
+  iVar1 = *(int *)(iVar3 + 100);
+  if ((dVar8 == dVar6) || (bVar2 = false, *(ushort *)(iVar3 + 0xe) == 0)) {
+    bVar2 = true;
+  }
+  if (bVar2) {
+    puVar5 = *(ushort **)(iVar1 + 8);
+    if (puVar5 != (ushort *)0x0) {
+      if (*puVar5 == 0) {
+        puVar5 = puVar5 + 2;
+      }
+      else {
+        puVar5 = (ushort *)((uint)*puVar5 * 8 + *(int *)(puVar5 + 2));
+      }
+      *param_3 = (float)(longlong)(short)*puVar5;
+      param_3[1] = (float)(longlong)(short)puVar5[1];
+      param_3[2] = (float)(longlong)(short)puVar5[2];
+      param_3[3] = (float)(longlong)(short)puVar5[3];
+      _XAnim_CalcPosDeltaEntire__YAXPBUXAnimDeltaPart__AAU__vector4___Z(iVar1,param_4);
+      __restgprlr_28();
+      return;
+    }
+    *param_3 = (float)dVar7;
+    param_3[1] = (float)dVar7;
+    param_3[2] = (float)dVar7;
+    param_3[3] = 32767.0;
+    _XAnim_CalcPosDeltaEntire__YAXPBUXAnimDeltaPart__AAU__vector4___Z(iVar1,param_4);
+    __restgprlr_28();
+    return;
+  }
+  if (*(ushort *)(iVar3 + 0xe) < 0x100) {
+    ___XAnim_CalcRotDelta3DDuring_E__YAXPBUXAnimDeltaPart__MHAATvec4_t___Z();
+    ___XAnim_CalcPosDeltaDuring_E__YAXPBUXAnimDeltaPart__MHAAU__vector4___Z(dVar8,iVar1);
+    __restgprlr_28();
+    return;
+  }
+  ___XAnim_CalcRotDelta3DDuring_G__YAXPBUXAnimDeltaPart__MHAATvec4_t___Z(dVar8,iVar1);
+  ___XAnim_CalcPosDeltaDuring_G__YAXPBUXAnimDeltaPart__MHAAU__vector4___Z(dVar8,iVar1);
+  __restgprlr_28();
+  return;
 }
 
 
 // 82723BE0  ??$XAnimCalcParts@E@@YAXPIBUXAnimParts@@PIBEMMPIAUDObjAnimMat@@PIBV?$bitarray@$0KA@@@@Z  (line unknown)
+// global DAT_83b904a6 83b904a6 HighGlobal short (2)
+// global _g_one 820d45b0 HighGlobal undefined1[16] (16)
+// global _g_unpackShiftSimpleQuat 8421b770 HighGlobal undefined1[16] (16)
+// global _g_packedMaskSimpleQuat 8421b520 HighGlobal undefined1[16] (16)
+// global _g_unpackSimpleQuatRotateMask 8421b6f0 HighGlobal undefined1[16] (16)
+// global _g_packMantissa 8421b4e0 HighGlobal undefined1[16] (16)
+// global _g_unpackSignBitSimpleQuat 8421b690 HighGlobal undefined1[16] (16)
+// global _g_unpackAndSimpleQuat 8421b7b0 HighGlobal undefined1[16] (16)
+// global _g_unpackAddSimpleQuat 820d49b0 HighGlobal undefined1[16] (16)
+// global _g_unpackMulSimpleQuat 820d49a0 HighGlobal undefined1[16] (16)
+// global _g_unpackQuatRotatePerm 8421b680 HighGlobal undefined1[16] (16)
+// global _g_unpackSimpleQuatRotatePerm 8421b4b0 HighGlobal undefined1[16] (16)
+// global _g_unpackSimpleQuatRotateAdd 8421b4f0 HighGlobal undefined1[16] (16)
+// global _g_unpackShiftQuat 8421b780 HighGlobal undefined1[16] (16)
+// global _g_unpackQuatRotateMask 8421b5b0 HighGlobal undefined1[16] (16)
+// global _g_packedMaskQuat 8421b6b0 HighGlobal undefined1[16] (16)
+// global _g_unpackSignBitQuat 8421b590 HighGlobal undefined1[16] (16)
+// global _g_unpackAndQuat 8421b530 HighGlobal undefined1[16] (16)
+// global _g_unpackAddQuat 820d4950 HighGlobal undefined1[16] (16)
+// global _g_unpackMulQuat 820d4940 HighGlobal undefined1[16] (16)
+// global _g_unpackQuatRotateAdd 8421b540 HighGlobal undefined1[16] (16)
+// global _addVec 820ee7f0 HighGlobal undefined1[16] (16)
+// global _shiftLeftOneBit 820ee7e0 HighGlobal undefined1[16] (16)
+// global _XYxW 820ee820 HighGlobal undefined1[16] (16)
+// global _XxZW 820ee830 HighGlobal undefined1[16] (16)
+// global _shiftRightSixBits 820ee860 HighGlobal undefined1[16] (16)
+// global _shiftRightSevenBits 820ee850 HighGlobal undefined1[16] (16)
+// global _g_zero 820d4590 HighGlobal undefined1[16] (16)
+// global _andMask 820ee840 HighGlobal undefined1[16] (16)
+// global _signMask 820ee810 HighGlobal undefined1[16] (16)
+// global _fooMaskVec 820ee800 HighGlobal undefined1[16] (16)
+// global _subVec 820ee7d0 HighGlobal undefined1[16] (16)
+// global _mulVec 820ee7c0 HighGlobal undefined1[16] (16)
+// global _DAT_820ee8b0 820ee8b0 HighGlobal undefined1[16] (16)
+// global _g_swizzleXYZA 8421b600 HighGlobal undefined1[16] (16)
+// global _g_keepXYZ 8421b7a0 HighGlobal undefined1[16] (16)
 
-void ___XAnimCalcParts_E__YAXPIBUXAnimParts__PIBEMMPIAUDObjAnimMat__PIBV__bitarray__0KA____Z(void)
+/* WARNING: Removing unreachable block (ram,0x827259dc) */
+/* WARNING: Removing unreachable block (ram,0x82725a04) */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void ___XAnimCalcParts_E__YAXPIBUXAnimParts__PIBEMMPIAUDObjAnimMat__PIBV__bitarray__0KA____Z
+               (undefined8 param_1,double param_2,undefined8 param_3,int param_4,undefined8 param_5,
+               undefined8 param_6,int param_7,undefined8 param_8)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_14();
+  bool bVar1;
+  byte bVar2;
+  byte bVar3;
+  undefined1 auVar4 [16];
+  undefined1 auVar5 [16];
+  undefined1 auVar6 [16];
+  undefined1 auVar7 [32];
+  undefined1 auVar8 [32];
+  undefined1 auVar9 [32];
+  undefined1 auVar10 [32];
+  undefined1 auVar11 [32];
+  undefined1 auVar12 [32];
+  undefined1 auVar13 [32];
+  undefined1 auVar14 [32];
+  undefined1 auVar15 [32];
+  undefined1 auVar16 [32];
+  undefined1 auVar17 [32];
+  undefined1 auVar18 [32];
+  undefined1 auVar19 [32];
+  undefined1 auVar20 [32];
+  undefined1 auVar21 [32];
+  undefined1 auVar22 [32];
+  undefined1 auVar23 [32];
+  undefined1 auVar24 [32];
+  undefined1 auVar25 [32];
+  undefined1 auVar26 [32];
+  undefined1 auVar27 [32];
+  undefined1 auVar28 [32];
+  undefined1 auVar29 [32];
+  uint uVar30;
+  uint uVar31;
+  ushort uVar32;
+  undefined1 auVar33 [16];
+  undefined1 auVar34 [16];
+  undefined1 auVar35 [16];
+  char *pcVar36;
+  uint **ppuVar37;
+  char *pcVar38;
+  char *pcVar39;
+  char *pcVar40;
+  __vector4 *p_Var41;
+  undefined *puVar42;
+  undefined8 in_r0;
+  int iVar43;
+  char cVar44;
+  __vector4 *p_Var45;
+  __vector4 *p_Var46;
+  __vector4 *p_Var47;
+  int iVar48;
+  short *psVar50;
+  longlong lVar49;
+  ushort *puVar51;
+  undefined8 in_r13;
+  uint *puVar52;
+  byte *pbVar53;
+  ulonglong uVar54;
+  int iVar55;
+  ulonglong uVar56;
+  int iVar57;
+  uint uVar58;
+  uint uVar59;
+  ulonglong uVar60;
+  ulonglong uVar61;
+  uint uVar64;
+  ulonglong uVar62;
+  ulonglong uVar63;
+  byte *pbVar65;
+  longlong lVar66;
+  uint uVar67;
+  double extraout_f1;
+  double dVar68;
+  undefined1 auVar69 [16];
+  undefined1 auVar70 [16];
+  undefined1 auVar71 [16];
+  undefined1 auVar72 [16];
+  undefined1 auVar73 [16];
+  undefined1 auVar74 [16];
+  undefined1 auVar75 [16];
+  undefined1 auVar76 [16];
+  undefined1 auVar77 [16];
+  undefined1 auVar78 [16];
+  undefined1 auVar79 [16];
+  undefined1 auVar80 [16];
+  undefined1 auVar81 [16];
+  undefined1 auVar82 [16];
+  undefined1 auVar83 [16];
+  undefined1 auVar84 [16];
+  undefined1 auVar85 [16];
+  undefined1 auVar86 [16];
+  undefined1 auVar87 [16];
+  undefined1 auVar88 [16];
+  undefined1 auVar89 [16];
+  undefined1 auVar90 [16];
+  undefined1 auVar91 [16];
+  undefined1 in_stack_00000020 [12];
+  float in_stack_0000002c;
+  int in_stack_00000034;
+  int in_stack_0000003c;
+  uint local_150;
+  ushort *local_13c;
+  __vector4 *local_138;
+  byte *local_134;
+  uint **local_130;
+  char *local_12c;
+  char *local_128;
+  char *local_124;
+  char *local_120;
+  __vector4 *local_11c;
+  __vector4 *local_118;
+  __vector4 *local_114;
+  uint local_110;
+  int local_10c;
+  __vector4 *local_108;
+  uint local_104;
+  longlong local_100;
+  undefined *local_f8;
+  float local_f0;
+  float local_ec;
+  int local_e8;
+  __vector4 *local_e4;
+  __vector4 *local_e0;
+  __vector4 *local_dc;
+  __vector4 *local_d8;
+  __vector4 *local_d4;
+  __vector4 *local_d0;
+  __vector4 *local_cc;
+  __vector4 *local_c8;
+  __vector4 *local_c4;
+  __vector4 *local_c0;
+  __vector4 *local_bc;
+  __vector4 *local_b8;
+  __vector4 *local_b4;
+  __vector4 *local_b0;
+  
+  iVar43 = __savegprlr_14();
+  in_stack_0000002c = (float)param_2;
+  in_stack_0000003c = (int)param_8;
+  dVar68 = extraout_f1;
+  in_stack_00000034 = param_7;
+  if ((*(short *)(iVar43 + 0xe) == 0) &&
+     (cVar44 = Assert_MyHandler(0xffffffff820ee870,0x3f6,0,0xffffffff820eeb4c,0xffffffff8225c6da),
+     cVar44 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if ((dVar68 < 0.0) &&
+     (cVar44 = Assert_MyHandler(0xffffffff820ee870,0x3f7,0,0xffffffff8200b768,0xffffffff8225c6da),
+     cVar44 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if ((1.0 <= dVar68) &&
+     (cVar44 = Assert_MyHandler(0xffffffff820ee870,0x3f8,0,0xffffffff820ee0d0,0xffffffff8225c6da),
+     cVar44 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  puVar52 = (uint *)in_r13;
+  pbVar53 = *(byte **)(iVar43 + 0x44);
+  local_13c = *(ushort **)(iVar43 + 0x48);
+  local_110 = *(uint *)(iVar43 + 0x4c);
+  uVar67 = 0;
+  local_104 = *(uint *)(iVar43 + 0x54);
+  iVar55 = *(int *)(iVar43 + 0x50);
+  uVar64 = (uint)*(byte *)(iVar43 + 0x18);
+  psVar50 = *(short **)(iVar43 + 0x60);
+  uVar54 = (ulonglong)*(uint *)(iVar43 + 0x58);
+  local_150 = 0;
+  local_134 = pbVar53;
+  local_10c = iVar55;
+  if (uVar64 != 0) {
+    do {
+      bVar2 = *(byte *)(uVar67 + param_4);
+      if ((0x9f < bVar2) &&
+         (cVar44 = Assert_MyHandler(0xffffffff820ee870,0x415,0,0xffffffff820eea24,0xffffffff820ee9e4
+                                    ,bVar2,0xa0), cVar44 == '\0')) {
+        trapWord(0x1f,in_r0,0x16);
+      }
+      cVar44 = _testBit___bitarray__0KA___QBA_NI_Z(param_8,bVar2);
+      puVar52 = (uint *)in_r13;
+      if (cVar44 == '\0') {
+        iVar48 = (uint)bVar2 * 0x20 + param_7;
+        *(float *)(iVar48 + 0xc) = (float)((double)*(float *)(iVar48 + 0xc) + param_2);
+      }
+      uVar67 = uVar67 + 1;
+      local_150 = uVar67;
+    } while (uVar67 < uVar64);
+  }
+  local_f0 = (float)dVar68;
+  iVar48 = 0;
+  dVar68 = (double)*(ushort *)(iVar43 + 0xe) * dVar68;
+  local_ec = (float)dVar68;
+  local_e8 = (int)dVar68;
+  local_100 = (longlong)local_e8;
+  if (*(byte *)(iVar43 + 0x24) != 0) {
+    do {
+      if ((*psVar50 == DAT_83b904a6) &&
+         (iVar57 = (int)((double)*(float *)(psVar50 + 2) * (double)*(ushort *)(iVar43 + 0xe)),
+         local_100 = (longlong)iVar57, iVar57 + -1 == local_e8)) {
+        local_100 = (longlong)local_e8;
+        local_ec = (float)local_100;
+        break;
+      }
+      iVar48 = iVar48 + 1;
+      psVar50 = psVar50 + 4;
+    } while (iVar48 < (int)(uint)*(byte *)(iVar43 + 0x24));
+  }
+  uVar67 = *puVar52;
+  lVar66 = (ulonglong)uVar67 + 0x2070;
+  XMemSet(lVar66,0,0x19a0);
+  local_130 = &g_bitArrayMaskLookup;
+  local_124 = "c:\\t6\\code\\src\\universal\\../qcommon/bitarray.h";
+  local_120 = "(pos < BIT_COUNT)";
+  local_12c = "pos < BIT_COUNT";
+  local_128 = "%s";
+  uVar64 = *(byte *)(iVar43 + 0x19) + uVar64;
+  iVar48 = (int)lVar66;
+  pbVar65 = local_134;
+  iVar57 = local_10c;
+  if (local_150 < uVar64) {
+    uVar58 = local_150;
+    do {
+      bVar2 = *(byte *)(uVar58 + param_4);
+      uVar62 = (ulonglong)bVar2;
+      if ((0x9f < uVar62) &&
+         (cVar44 = Assert_MyHandler("c:\\t6\\code\\src\\xanim\\xanim_calc.cpp",0x452,0,
+                                    "(unsigned)(modelPartIndex) < (unsigned)(DOBJ_MAX_PARTS)",
+                                    "modelPartIndex doesn\'t index DOBJ_MAX_PARTS\n\t%i not in [0, %i)"
+                                    ,uVar62,0xa0), cVar44 == '\0')) {
+        trapWord(0x1f,in_r0,0x16);
+      }
+      uVar59 = (uint)*local_13c;
+      local_13c = local_13c + 1;
+      if ((0x9f < uVar62) &&
+         (cVar44 = Assert_MyHandler(0xffffffff82002974,0x6d,0,0xffffffff8200294c,0xffffffff82002960,
+                                    0xffffffff82002964), cVar44 == '\0')) {
+        trapWord(0x1f,in_r0,0x16);
+      }
+      bVar1 = (*(uint *)((bVar2 >> 3 & 0x1ffffffc) + in_stack_0000003c) &
+              *(uint *)((int)&g_bitArrayMaskLookup + (int)((uVar62 & 0x1f) << 2))) == 0;
+      if (bVar1) {
+        ___XAnim_GetTimeIndex_E__YAXPIBUXAnimTime__PIBEHPIAHPIAM_Z
+                  (&local_f0,pbVar53,uVar59,&local_138,(uVar62 + 0x5a0) * 4 + lVar66);
+      }
+      *(bool *)(iVar48 + 0x1900 + (uint)bVar2) = bVar1;
+      if (((bVar1) &&
+          (iVar57 = (int)local_138 * 2 + iVar55, *(int *)((uint)bVar2 * 4 + iVar48) = iVar57,
+          iVar57 == 0)) &&
+         (cVar44 = Assert_MyHandler("c:\\t6\\code\\src\\xanim\\xanim_calc.cpp",0x462,0,
+                                    0xffffffff820eeb24,0xffffffff8225c6da), cVar44 == '\0')) {
+        trapWord(0x1f,in_r0,0x16);
+      }
+      uVar58 = uVar58 + 1;
+      iVar55 = (uVar59 + 1) * 2 + iVar55;
+      pbVar65 = pbVar53 + uVar59 + 1;
+      iVar57 = iVar55;
+      pbVar53 = pbVar53 + uVar59 + 1;
+    } while (uVar58 < uVar64);
+  }
+  local_10c = iVar57;
+  local_134 = pbVar65;
+  local_b8 = &g_unpackSimpleQuatRotateAdd;
+  local_114 = &g_unpackQuatRotatePerm;
+  local_c0 = &g_unpackSimpleQuatRotatePerm;
+  local_b4 = &g_unpackMulSimpleQuat;
+  local_d4 = &g_unpackAddSimpleQuat;
+  local_f8 = &DAT_820ee8a0;
+  local_c4 = &g_unpackAndSimpleQuat;
+  local_11c = &g_packMantissa;
+  local_dc = &g_unpackSignBitSimpleQuat;
+  local_b0 = &g_packedMaskSimpleQuat;
+  local_cc = &g_unpackSimpleQuatRotateMask;
+  local_108 = &g_unpackSignShiftQuat;
+  local_bc = &g_unpackShiftSimpleQuat;
+  local_118 = &g_unpackQuatSignBit;
+  if (local_150 < uVar64) {
+    p_Var45 = &g_unpackQuatSignBit;
+    p_Var46 = &g_unpackSignShiftQuat;
+    uVar58 = local_150;
+    do {
+      bVar2 = *(byte *)(uVar58 + param_4);
+      if ((0x9f < bVar2) &&
+         (cVar44 = Assert_MyHandler("c:\\t6\\code\\src\\xanim\\xanim_calc.cpp",0x46b,0,
+                                    "(unsigned)(modelPartIndex) < (unsigned)(DOBJ_MAX_PARTS)",
+                                    "modelPartIndex doesn\'t index DOBJ_MAX_PARTS\n\t%i not in [0, %i)"
+                                    ,bVar2,0xa0), p_Var45 = local_118, p_Var46 = local_108,
+         cVar44 == '\0')) {
+        trapWord(0x1f,in_r0,0x16);
+      }
+      puVar42 = local_f8;
+      iVar55 = in_stack_00000034;
+      if (*(char *)(uVar67 + 0x3970 + (uint)bVar2) != '\0') {
+        uVar59 = *(uint *)((uint)bVar2 * 4 + iVar48);
+        uVar30 = (bVar2 + 0x28) * 0x10 + iVar48;
+        uVar31 = (bVar2 + 200) * 0x10 + iVar48;
+        auVar91._0_8_ = 0;
+        auVar91._8_8_ = (ulonglong)uVar59 & 0xf;
+        auVar88 = *(undefined1 (*) [16])(uVar59 & 0xfffffff0) << auVar91 * (undefined1  [16])0x8;
+        *(undefined1 (*) [16])(uVar30 & 0xfffffff0) = auVar88;
+        auVar83 = _g_one;
+        auVar91 = auVar88 >> ZEXT116(0x60);
+        auVar86 = auVar91 & (undefined1  [16])0xffffffff | auVar91 << 0x20 |
+                  (auVar91 & (undefined1  [16])0xffffffff) << 0x40 | auVar91 << 0x60;
+        auVar91 = *(undefined1 (*) [16])((uint)p_Var45 & 0xfffffff0);
+        *(undefined1 (*) [16])(uVar30 & 0xfffffff0) = auVar86;
+        auVar91 = (auVar88 & auVar91) >> ZEXT116(0x60);
+        auVar85 = vectorShiftRightWord(auVar86,_g_unpackShiftSimpleQuat);
+        *(undefined1 (*) [16])(uVar30 & 0xfffffff0) = auVar85;
+        auVar86 = auVar85 & _g_packedMaskSimpleQuat;
+        auVar88 = vectorShiftLeftIntegerWord
+                            (auVar85,*(undefined1 (*) [16])((uint)p_Var46 & 0xfffffff0));
+        auVar85 = auVar85 & _g_unpackSimpleQuatRotateMask;
+        *(undefined1 (*) [16])(uVar30 & 0xfffffff0) = auVar86;
+        auVar86 = vectorAddUnsignedWordSaturate(auVar86,_g_packMantissa);
+        auVar86 = vectorSubtractUnsignedWordSaturate(auVar86,auVar88 & _g_unpackSignBitSimpleQuat);
+        *(undefined1 (*) [16])(uVar30 & 0xfffffff0) = auVar86;
+        auVar86 = auVar86 & _g_unpackAndSimpleQuat;
+        *(undefined1 (*) [16])(uVar30 & 0xfffffff0) = auVar86;
+        auVar86 = vectorAddFloatingPoint(auVar86,_g_unpackAddSimpleQuat);
+        *(undefined1 (*) [16])(uVar30 & 0xfffffff0) = auVar86;
+        auVar88 = vectorMultiplyFloatingPoint(auVar86,_g_unpackMulSimpleQuat);
+        auVar86 = vectorDotProduct4FloatingPoint(auVar88,auVar88);
+        auVar86 = vectorReciprocalSquareRootEstimateFloatingPoint(auVar86);
+        auVar86 = vectorMultiplyFloatingPoint(auVar88,auVar86);
+        auVar86 = vectorMultiplyFloatingPoint
+                            (auVar86,auVar91 & (undefined1  [16])0xffffffff | auVar91 << 0x20 |
+                                     (auVar91 & (undefined1  [16])0xffffffff) << 0x40 |
+                                     auVar91 << 0x60 | auVar83);
+        *(undefined1 (*) [16])(uVar30 & 0xfffffff0) = auVar86;
+        auVar91 = vectorPermute(auVar85,auVar85,_g_unpackQuatRotatePerm);
+        auVar83 = vectorPermute(auVar86,auVar86,_g_unpackSimpleQuatRotatePerm);
+        auVar91 = vectorAddUnsignedWordSaturate(_g_unpackSimpleQuatRotateAdd,auVar91);
+        auVar91 = vectorPermute(auVar86,auVar83,auVar91);
+        *(undefined1 (*) [16])(uVar30 & 0xfffffff0) = auVar91;
+        uVar62 = (ulonglong)*(uint *)((uint)bVar2 * 4 + iVar48) + 2;
+        auVar83._0_8_ = 0;
+        auVar83._8_8_ = uVar62 & 0xf;
+        auVar88 = *(undefined1 (*) [16])((uint)uVar62 & 0xfffffff0) <<
+                  auVar83 * (undefined1  [16])0x8;
+        auVar91 = auVar88 >> ZEXT116(0x60);
+        auVar86 = auVar91 & (undefined1  [16])0xffffffff | auVar91 << 0x20 |
+                  (auVar91 & (undefined1  [16])0xffffffff) << 0x40 | auVar91 << 0x60;
+        *(undefined1 (*) [16])(uVar31 & 0xfffffff0) = auVar88;
+        auVar83 = _g_one;
+        auVar91 = *(undefined1 (*) [16])((uint)p_Var45 & 0xfffffff0);
+        *(undefined1 (*) [16])(uVar31 & 0xfffffff0) = auVar86;
+        auVar91 = (auVar88 & auVar91) >> ZEXT116(0x60);
+        auVar85 = vectorShiftRightWord(auVar86,_g_unpackShiftSimpleQuat);
+        *(undefined1 (*) [16])(uVar31 & 0xfffffff0) = auVar85;
+        auVar86 = auVar85 & _g_packedMaskSimpleQuat;
+        auVar88 = vectorShiftLeftIntegerWord
+                            (auVar85,*(undefined1 (*) [16])((uint)p_Var46 & 0xfffffff0));
+        auVar85 = auVar85 & _g_unpackSimpleQuatRotateMask;
+        *(undefined1 (*) [16])(uVar31 & 0xfffffff0) = auVar86;
+        auVar86 = vectorAddUnsignedWordSaturate(auVar86,_g_packMantissa);
+        auVar86 = vectorSubtractUnsignedWordSaturate(auVar86,auVar88 & _g_unpackSignBitSimpleQuat);
+        *(undefined1 (*) [16])(uVar31 & 0xfffffff0) = auVar86;
+        auVar86 = auVar86 & _g_unpackAndSimpleQuat;
+        *(undefined1 (*) [16])(uVar31 & 0xfffffff0) = auVar86;
+        auVar86 = vectorAddFloatingPoint(auVar86,_g_unpackAddSimpleQuat);
+        *(undefined1 (*) [16])(uVar31 & 0xfffffff0) = auVar86;
+        auVar88 = vectorMultiplyFloatingPoint(auVar86,_g_unpackMulSimpleQuat);
+        auVar86 = vectorDotProduct4FloatingPoint(auVar88,auVar88);
+        auVar86 = vectorReciprocalSquareRootEstimateFloatingPoint(auVar86);
+        auVar86 = vectorMultiplyFloatingPoint(auVar88,auVar86);
+        auVar86 = vectorMultiplyFloatingPoint
+                            (auVar86,auVar91 & (undefined1  [16])0xffffffff | auVar91 << 0x20 |
+                                     (auVar91 & (undefined1  [16])0xffffffff) << 0x40 |
+                                     auVar91 << 0x60 | auVar83);
+        *(undefined1 (*) [16])(uVar31 & 0xfffffff0) = auVar86;
+        auVar91 = vectorPermute(auVar85,auVar85,_g_unpackQuatRotatePerm);
+        auVar83 = vectorPermute(auVar86,auVar86,_g_unpackSimpleQuatRotatePerm);
+        auVar91 = vectorAddUnsignedWordSaturate(_g_unpackSimpleQuatRotateAdd,auVar91);
+        auVar91 = vectorPermute(auVar86,auVar83,auVar91);
+        *(undefined1 (*) [16])(uVar31 & 0xfffffff0) = auVar91;
+      }
+      uVar58 = uVar58 + 1;
+    } while (uVar58 < uVar64);
+    do {
+      bVar2 = *(byte *)(local_150 + param_4);
+      uVar62 = (ulonglong)bVar2;
+      if ((0x9f < uVar62) &&
+         (cVar44 = Assert_MyHandler("c:\\t6\\code\\src\\xanim\\xanim_calc.cpp",0x477,0,
+                                    "(unsigned)(modelPartIndex) < (unsigned)(DOBJ_MAX_PARTS)",
+                                    "modelPartIndex doesn\'t index DOBJ_MAX_PARTS\n\t%i not in [0, %i)"
+                                    ,uVar62,0xa0), cVar44 == '\0')) {
+        trapWord(0x1f,in_r0,0x16);
+      }
+      if (*(char *)(uVar67 + 0x3970 + (uint)bVar2) != '\0') {
+        auVar91 = ZEXT416(0xffffffff);
+        auVar91 = auVar91 | auVar91 << 0x20 | auVar91 << 0x40 | auVar91 << 0x60;
+        auVar89 = vectorShiftLeftIntegerWord(auVar91,auVar91);
+        auVar85 = *(undefined1 (*) [16])((bVar2 + 0x28) * 0x10 + iVar48 & 0xfffffff0);
+        auVar71 = vectorSubtractFloatingPoint
+                            (*(undefined1 (*) [16])((bVar2 + 200) * 0x10 + iVar48 & 0xfffffff0),
+                             auVar85);
+        auVar74 = *(undefined1 (*) [16])((uint)bVar2 * 0x20 + iVar55 & 0xfffffff0);
+        uVar62 = (uVar62 + 0x5a0) * 4 + lVar66;
+        auVar86._0_8_ = 0;
+        auVar86._8_8_ = uVar62 & 0xf;
+        auVar88._0_12_ = in_stack_00000020;
+        auVar88._12_4_ = in_stack_0000002c;
+        auVar91 = (*(undefined1 (*) [16])((uint)uVar62 & 0xfffffff0) <<
+                  auVar86 * (undefined1  [16])0x8) >> ZEXT116(0x60);
+        auVar83 = (auVar88 << ((uint)&stack0x0000002c & 0xf) * 8) >> ZEXT116(0x60);
+        auVar91 = vectorMultiplyAddFloatingPoint
+                            (auVar91 & (undefined1  [16])0xffffffff | auVar91 << 0x20 |
+                             (auVar91 & (undefined1  [16])0xffffffff) << 0x40 | auVar91 << 0x60,
+                             auVar71,auVar85);
+        auVar86 = vectorDotProduct4FloatingPoint(auVar91,auVar74);
+        auVar86 = vectorCompareGreaterThanFloatingPoint
+                            (*(undefined1 (*) [16])((uint)puVar42 & 0xfffffff0),auVar86);
+        auVar91 = vectorConditionalSelect(auVar91,auVar91 ^ auVar89,auVar86);
+        auVar91 = vectorMultiplyAddFloatingPoint
+                            (auVar83 & (undefined1  [16])0xffffffff | auVar83 << 0x20 |
+                             (auVar83 & (undefined1  [16])0xffffffff) << 0x40 | auVar83 << 0x60,
+                             auVar91,auVar74);
+        *(undefined1 (*) [16])((uint)bVar2 * 0x20 + iVar55 & 0xfffffff0) = auVar91;
+      }
+      local_150 = local_150 + 1;
+    } while (local_150 < uVar64);
+  }
+  pcVar40 = local_120;
+  pcVar39 = local_124;
+  pcVar38 = local_128;
+  pcVar36 = local_12c;
+  ppuVar37 = local_130;
+  uVar64 = *(byte *)(iVar43 + 0x1a) + uVar64;
+  if (local_150 < uVar64) {
+    uVar62 = ZEXT48(local_134);
+    uVar58 = local_150;
+    do {
+      bVar2 = *(byte *)(uVar58 + param_4);
+      uVar63 = (ulonglong)bVar2;
+      if ((0x9f < uVar63) &&
+         (cVar44 = Assert_MyHandler("c:\\t6\\code\\src\\xanim\\xanim_calc.cpp",0x48d,0,
+                                    "(unsigned)(modelPartIndex) < (unsigned)(DOBJ_MAX_PARTS)",
+                                    "modelPartIndex doesn\'t index DOBJ_MAX_PARTS\n\t%i not in [0, %i)"
+                                    ,uVar63,0xa0), cVar44 == '\0')) {
+        trapWord(0x1f,in_r0,0x16);
+      }
+      uVar60 = (ulonglong)*local_13c;
+      local_13c = local_13c + 1;
+      uVar56 = uVar60 + uVar62 + 1;
+      if ((0x9f < uVar63) &&
+         (cVar44 = Assert_MyHandler(pcVar39,0x6d,0,pcVar40,pcVar38,pcVar36), cVar44 == '\0')) {
+        trapWord(0x1f,in_r0,0x16);
+      }
+      bVar1 = (*(uint *)((bVar2 >> 3 & 0x1ffffffc) + in_stack_0000003c) &
+              *(uint *)((int)((uVar63 & 0x1f) << 2) + (int)ppuVar37)) == 0;
+      if (bVar1) {
+        ___XAnim_GetTimeIndex_E__YAXPIBUXAnimTime__PIBEHPIAHPIAM_Z
+                  (&local_f0,uVar62,uVar60,&local_138,(uVar63 + 0x5a0) * 4 + lVar66);
+      }
+      *(bool *)(iVar48 + 0x1900 + (uint)bVar2) = bVar1;
+      if (bVar1) {
+        lVar49 = (ZEXT48(local_138) & 0x3fffffff) * 4 + uVar54;
+        *(int *)((uint)bVar2 * 4 + iVar48) = (int)lVar49;
+        dataCacheBlockTouch(lVar49);
+      }
+      uVar58 = uVar58 + 1;
+      uVar54 = (uVar60 + 1) * 4 + uVar54;
+      uVar62 = uVar56;
+    } while (uVar58 < uVar64);
+    local_134 = (byte *)uVar56;
+  }
+  p_Var41 = local_108;
+  p_Var46 = local_114;
+  p_Var45 = local_11c;
+  local_138 = &g_unpackQuatRotateAdd;
+  local_e4 = &g_unpackAddQuat;
+  local_c8 = &g_unpackAndQuat;
+  local_d0 = &g_unpackSignBitQuat;
+  local_d8 = &g_packedMaskQuat;
+  local_100 = CONCAT44(&g_unpackQuatRotateMask,local_100._4_4_);
+  local_e0 = &g_unpackShiftQuat;
+  if (local_150 < uVar64) {
+    uVar58 = local_150;
+    p_Var47 = local_118;
+    do {
+      bVar2 = *(byte *)(uVar58 + param_4);
+      if ((0x9f < bVar2) &&
+         (cVar44 = Assert_MyHandler("c:\\t6\\code\\src\\xanim\\xanim_calc.cpp",0x4a6,0,
+                                    "(unsigned)(modelPartIndex) < (unsigned)(DOBJ_MAX_PARTS)",
+                                    "modelPartIndex doesn\'t index DOBJ_MAX_PARTS\n\t%i not in [0, %i)"
+                                    ,bVar2,0xa0), p_Var47 = local_118, cVar44 == '\0')) {
+        trapWord(0x1f,in_r0,0x16);
+      }
+      puVar42 = local_f8;
+      iVar55 = in_stack_00000034;
+      if (*(char *)(uVar67 + 0x3970 + (uint)bVar2) != '\0') {
+        uVar59 = *(uint *)((uint)bVar2 * 4 + iVar48);
+        uVar30 = (bVar2 + 0x28) * 0x10 + iVar48;
+        uVar31 = (bVar2 + 200) * 0x10 + iVar48;
+        auVar85._0_8_ = 0;
+        auVar85._8_8_ = (ulonglong)uVar59 & 0xf;
+        auVar88 = *(undefined1 (*) [16])(uVar59 & 0xfffffff0) << auVar85 * (undefined1  [16])0x8;
+        *(undefined1 (*) [16])(uVar30 & 0xfffffff0) = auVar88;
+        auVar83 = _g_one;
+        auVar91 = auVar88 >> ZEXT116(0x60);
+        auVar86 = auVar91 & (undefined1  [16])0xffffffff | auVar91 << 0x20 |
+                  (auVar91 & (undefined1  [16])0xffffffff) << 0x40 | auVar91 << 0x60;
+        auVar91 = *(undefined1 (*) [16])((uint)p_Var47 & 0xfffffff0);
+        *(undefined1 (*) [16])(uVar30 & 0xfffffff0) = auVar86;
+        auVar91 = (auVar88 & auVar91) >> ZEXT116(0x60);
+        auVar71 = vectorShiftRightWord(auVar86,_g_unpackShiftQuat);
+        *(undefined1 (*) [16])(uVar30 & 0xfffffff0) = auVar71;
+        auVar86 = _g_unpackQuatRotateMask;
+        auVar88 = auVar71 & _g_packedMaskQuat;
+        auVar85 = vectorShiftLeftIntegerWord
+                            (auVar71,*(undefined1 (*) [16])((uint)p_Var41 & 0xfffffff0));
+        *(undefined1 (*) [16])(uVar30 & 0xfffffff0) = auVar88;
+        auVar88 = vectorAddUnsignedWordSaturate
+                            (auVar88,*(undefined1 (*) [16])((uint)p_Var45 & 0xfffffff0));
+        auVar88 = vectorSubtractUnsignedWordSaturate(auVar88,auVar85 & _g_unpackSignBitQuat);
+        *(undefined1 (*) [16])(uVar30 & 0xfffffff0) = auVar88;
+        auVar88 = auVar88 & _g_unpackAndQuat;
+        *(undefined1 (*) [16])(uVar30 & 0xfffffff0) = auVar88;
+        auVar88 = vectorAddFloatingPoint(auVar88,_g_unpackAddQuat);
+        *(undefined1 (*) [16])(uVar30 & 0xfffffff0) = auVar88;
+        auVar85 = vectorMultiplyFloatingPoint(auVar88,_g_unpackMulQuat);
+        auVar88 = vectorDotProduct4FloatingPoint(auVar85,auVar85);
+        auVar88 = vectorReciprocalSquareRootEstimateFloatingPoint(auVar88);
+        auVar88 = vectorMultiplyFloatingPoint(auVar85,auVar88);
+        auVar83 = vectorMultiplyFloatingPoint
+                            (auVar88,auVar91 & (undefined1  [16])0xffffffff | auVar91 << 0x20 |
+                                     (auVar91 & (undefined1  [16])0xffffffff) << 0x40 |
+                                     auVar91 << 0x60 | auVar83);
+        *(undefined1 (*) [16])(uVar30 & 0xfffffff0) = auVar83;
+        auVar91 = vectorPermute(auVar71 & auVar86,auVar71 & auVar86,
+                                *(undefined1 (*) [16])((uint)p_Var46 & 0xfffffff0));
+        auVar91 = vectorAddUnsignedWordSaturate(_g_unpackQuatRotateAdd,auVar91);
+        auVar91 = vectorPermute(auVar83,auVar83,auVar91);
+        *(undefined1 (*) [16])(uVar30 & 0xfffffff0) = auVar91;
+        uVar54 = (ulonglong)*(uint *)((uint)bVar2 * 4 + iVar48) + 4;
+        auVar71._0_8_ = 0;
+        auVar71._8_8_ = uVar54 & 0xf;
+        auVar88 = *(undefined1 (*) [16])((uint)uVar54 & 0xfffffff0) <<
+                  auVar71 * (undefined1  [16])0x8;
+        auVar91 = auVar88 >> ZEXT116(0x60);
+        auVar86 = auVar91 & (undefined1  [16])0xffffffff | auVar91 << 0x20 |
+                  (auVar91 & (undefined1  [16])0xffffffff) << 0x40 | auVar91 << 0x60;
+        *(undefined1 (*) [16])(uVar31 & 0xfffffff0) = auVar88;
+        auVar83 = _g_one;
+        auVar91 = *(undefined1 (*) [16])((uint)p_Var47 & 0xfffffff0);
+        *(undefined1 (*) [16])(uVar31 & 0xfffffff0) = auVar86;
+        auVar91 = (auVar88 & auVar91) >> ZEXT116(0x60);
+        auVar85 = vectorShiftRightWord(auVar86,_g_unpackShiftQuat);
+        *(undefined1 (*) [16])(uVar31 & 0xfffffff0) = auVar85;
+        auVar86 = auVar85 & _g_packedMaskQuat;
+        auVar88 = vectorShiftLeftIntegerWord
+                            (auVar85,*(undefined1 (*) [16])((uint)p_Var41 & 0xfffffff0));
+        auVar85 = auVar85 & _g_unpackQuatRotateMask;
+        *(undefined1 (*) [16])(uVar31 & 0xfffffff0) = auVar86;
+        auVar86 = vectorAddUnsignedWordSaturate
+                            (auVar86,*(undefined1 (*) [16])((uint)p_Var45 & 0xfffffff0));
+        auVar86 = vectorSubtractUnsignedWordSaturate(auVar86,auVar88 & _g_unpackSignBitQuat);
+        *(undefined1 (*) [16])(uVar31 & 0xfffffff0) = auVar86;
+        auVar86 = auVar86 & _g_unpackAndQuat;
+        *(undefined1 (*) [16])(uVar31 & 0xfffffff0) = auVar86;
+        auVar86 = vectorAddFloatingPoint(auVar86,_g_unpackAddQuat);
+        *(undefined1 (*) [16])(uVar31 & 0xfffffff0) = auVar86;
+        auVar86 = vectorMultiplyFloatingPoint(auVar86,_g_unpackMulQuat);
+        auVar88 = vectorDotProduct4FloatingPoint(auVar86,auVar86);
+        auVar88 = vectorReciprocalSquareRootEstimateFloatingPoint(auVar88);
+        auVar86 = vectorMultiplyFloatingPoint(auVar86,auVar88);
+        auVar83 = vectorMultiplyFloatingPoint
+                            (auVar86,auVar91 & (undefined1  [16])0xffffffff | auVar91 << 0x20 |
+                                     (auVar91 & (undefined1  [16])0xffffffff) << 0x40 |
+                                     auVar91 << 0x60 | auVar83);
+        *(undefined1 (*) [16])(uVar31 & 0xfffffff0) = auVar83;
+        auVar91 = vectorPermute(auVar85,auVar85,*(undefined1 (*) [16])((uint)p_Var46 & 0xfffffff0));
+        auVar91 = vectorAddUnsignedWordSaturate(_g_unpackQuatRotateAdd,auVar91);
+        auVar91 = vectorPermute(auVar83,auVar83,auVar91);
+        *(undefined1 (*) [16])(uVar31 & 0xfffffff0) = auVar91;
+      }
+      uVar58 = uVar58 + 1;
+    } while (uVar58 < uVar64);
+    do {
+      bVar2 = *(byte *)(local_150 + param_4);
+      uVar54 = (ulonglong)bVar2;
+      if ((0x9f < uVar54) &&
+         (cVar44 = Assert_MyHandler("c:\\t6\\code\\src\\xanim\\xanim_calc.cpp",0x4b2,0,
+                                    "(unsigned)(modelPartIndex) < (unsigned)(DOBJ_MAX_PARTS)",
+                                    "modelPartIndex doesn\'t index DOBJ_MAX_PARTS\n\t%i not in [0, %i)"
+                                    ,uVar54,0xa0), cVar44 == '\0')) {
+        trapWord(0x1f,in_r0,0x16);
+      }
+      if (*(char *)(uVar67 + 0x3970 + (uint)bVar2) != '\0') {
+        auVar91 = ZEXT416(0xffffffff);
+        auVar91 = auVar91 | auVar91 << 0x20 | auVar91 << 0x40 | auVar91 << 0x60;
+        auVar71 = vectorShiftLeftIntegerWord(auVar91,auVar91);
+        auVar86 = *(undefined1 (*) [16])((bVar2 + 0x28) * 0x10 + iVar48 & 0xfffffff0);
+        auVar85 = vectorSubtractFloatingPoint
+                            (*(undefined1 (*) [16])((bVar2 + 200) * 0x10 + iVar48 & 0xfffffff0),
+                             auVar86);
+        auVar88 = *(undefined1 (*) [16])((uint)bVar2 * 0x20 + iVar55 & 0xfffffff0);
+        uVar54 = (uVar54 + 0x5a0) * 4 + lVar66;
+        auVar74._0_8_ = 0;
+        auVar74._8_8_ = uVar54 & 0xf;
+        auVar89._0_12_ = in_stack_00000020;
+        auVar89._12_4_ = in_stack_0000002c;
+        auVar91 = (*(undefined1 (*) [16])((uint)uVar54 & 0xfffffff0) <<
+                  auVar74 * (undefined1  [16])0x8) >> ZEXT116(0x60);
+        auVar83 = (auVar89 << ((uint)&stack0x0000002c & 0xf) * 8) >> ZEXT116(0x60);
+        auVar91 = vectorMultiplyAddFloatingPoint
+                            (auVar91 & (undefined1  [16])0xffffffff | auVar91 << 0x20 |
+                             (auVar91 & (undefined1  [16])0xffffffff) << 0x40 | auVar91 << 0x60,
+                             auVar85,auVar86);
+        auVar86 = vectorDotProduct4FloatingPoint(auVar91,auVar88);
+        auVar86 = vectorCompareGreaterThanFloatingPoint
+                            (*(undefined1 (*) [16])((uint)puVar42 & 0xfffffff0),auVar86);
+        auVar91 = vectorConditionalSelect(auVar91,auVar91 ^ auVar71,auVar86);
+        auVar91 = vectorMultiplyAddFloatingPoint
+                            (auVar83 & (undefined1  [16])0xffffffff | auVar83 << 0x20 |
+                             (auVar83 & (undefined1  [16])0xffffffff) << 0x40 | auVar83 << 0x60,
+                             auVar91,auVar88);
+        *(undefined1 (*) [16])((uint)bVar2 * 0x20 + iVar55 & 0xfffffff0) = auVar91;
+      }
+      local_150 = local_150 + 1;
+    } while (local_150 < uVar64);
+  }
+  pcVar40 = local_120;
+  pcVar39 = local_124;
+  pcVar38 = local_128;
+  pcVar36 = local_12c;
+  uVar64 = *(byte *)(iVar43 + 0x1b) + uVar64;
+  pbVar53 = local_134;
+  iVar55 = local_10c;
+  if (local_150 < uVar64) {
+    uVar58 = local_150;
+    iVar57 = local_10c;
+    pbVar65 = local_134;
+    do {
+      bVar2 = *(byte *)(uVar58 + param_4);
+      uVar54 = (ulonglong)bVar2;
+      if ((0x9f < uVar54) &&
+         (cVar44 = Assert_MyHandler("c:\\t6\\code\\src\\xanim\\xanim_calc.cpp",0x4c7,0,
+                                    "(unsigned)(modelPartIndex) < (unsigned)(DOBJ_MAX_PARTS)",
+                                    "modelPartIndex doesn\'t index DOBJ_MAX_PARTS\n\t%i not in [0, %i)"
+                                    ,uVar54,0xa0), cVar44 == '\0')) {
+        trapWord(0x1f,in_r0,0x16);
+      }
+      uVar59 = (uint)*local_13c;
+      local_13c = local_13c + 1;
+      if ((0x9f < uVar54) &&
+         (cVar44 = Assert_MyHandler(pcVar39,0x6d,0,pcVar40,pcVar38,pcVar36), cVar44 == '\0')) {
+        trapWord(0x1f,in_r0,0x16);
+      }
+      bVar1 = (*(uint *)((bVar2 >> 3 & 0x1ffffffc) + in_stack_0000003c) &
+              *(uint *)((int)((uVar54 & 0x1f) << 2) + (int)local_130)) == 0;
+      if (bVar1) {
+        ___XAnim_GetTimeIndex_E__YAXPIBUXAnimTime__PIBEHPIAHPIAM_Z
+                  (&local_f0,pbVar65,uVar59,&local_10c,(uVar54 + 0x5a0) * 4 + lVar66);
+        iVar57 = local_10c;
+      }
+      *(bool *)(iVar48 + 0x1900 + (uint)bVar2) = bVar1;
+      if (bVar1) {
+        *(int *)((uint)bVar2 * 4 + iVar48) = iVar57 * 6 + iVar55;
+      }
+      uVar58 = uVar58 + 1;
+      iVar55 = (uVar59 + 1) * 6 + iVar55;
+      pbVar53 = pbVar65 + uVar59 + 1;
+      pbVar65 = pbVar65 + uVar59 + 1;
+    } while (uVar58 < uVar64);
+  }
+  local_10c = iVar55;
+  local_134 = pbVar53;
+  if (local_150 < uVar64) {
+    auVar91 = _addVec;
+    auVar83 = _shiftLeftOneBit;
+    auVar86 = _XYxW;
+    auVar88 = _XxZW;
+    auVar85 = _shiftRightSixBits;
+    auVar71 = _shiftRightSevenBits;
+    auVar74 = _g_zero;
+    auVar89 = _g_one;
+    auVar84 = _andMask;
+    uVar58 = local_150;
+    do {
+      bVar2 = *(byte *)(uVar58 + param_4);
+      if ((0x9f < bVar2) &&
+         (cVar44 = Assert_MyHandler("c:\\t6\\code\\src\\xanim\\xanim_calc.cpp",0x4df,0,
+                                    "(unsigned)(modelPartIndex) < (unsigned)(DOBJ_MAX_PARTS)",
+                                    "modelPartIndex doesn\'t index DOBJ_MAX_PARTS\n\t%i not in [0, %i)"
+                                    ,bVar2,0xa0), auVar91 = _addVec, auVar83 = _shiftLeftOneBit,
+         auVar86 = _XYxW, auVar88 = _XxZW, auVar85 = _shiftRightSixBits,
+         auVar71 = _shiftRightSevenBits, auVar74 = _g_zero, auVar89 = _g_one, auVar84 = _andMask,
+         cVar44 == '\0')) {
+        trapWord(0x1f,in_r0,0x16);
+      }
+      auVar72 = _signMask;
+      auVar76 = _fooMaskVec;
+      auVar82 = _subVec;
+      auVar73 = _mulVec;
+      if (*(char *)(uVar67 + 0x3970 + (uint)bVar2) != '\0') {
+        auVar87 = vectorSubtractFloatingPoint(auVar74,auVar89);
+        auVar81 = ZEXT416(1);
+        auVar69 = ZEXT416(0);
+        auVar90 = auVar69 | auVar69 << 0x20 | auVar69 << 0x40 | auVar69 << 0x60;
+        puVar51 = *(ushort **)((uint)bVar2 * 4 + iVar48);
+        auVar69 = vectorConvertFromSignedFixedPointWord
+                            (auVar81 | auVar81 << 0x20 | auVar81 << 0x40 | auVar81 << 0x60,1);
+        auVar81 = *(undefined1 (*) [16])((uint)(puVar51 + 4) & 0xfffffff0) >>
+                  (0x10 - ((uint)(puVar51 + 4) & 0xf)) * 8;
+        auVar7._0_16_ = auVar81;
+        auVar7._16_16_ = auVar81;
+        uVar32 = *puVar51 >> 0xd & 3;
+        auVar81 = *(undefined1 (*) [16])((uint)puVar51 & 0xfffffff0) << ((uint)puVar51 & 0xf) * 8 |
+                  auVar7._8_16_;
+        auVar8._0_16_ = auVar81;
+        auVar8._16_16_ = auVar81;
+        auVar9._0_16_ = auVar81;
+        auVar9._16_16_ = auVar81;
+        auVar10._0_16_ = auVar81;
+        auVar10._16_16_ = auVar81;
+        auVar81 = vectorShiftRight(auVar8._1_16_,auVar71);
+        auVar70 = vectorShiftRight(auVar9._15_16_,auVar85);
+        auVar80 = vectorPermute(auVar10._2_16_ & auVar84,auVar81 & auVar84,auVar88);
+        auVar81 = (auVar70 & _signMask) >> ZEXT116(0x60);
+        auVar70 = vectorPermute(auVar80,auVar70 & auVar84,auVar86);
+        auVar81 = vectorCompareGreaterThanUnsignedWord
+                            (auVar81 & (undefined1  [16])0xffffffff | auVar81 << 0x20 |
+                             (auVar81 & (undefined1  [16])0xffffffff) << 0x40 | auVar81 << 0x60,
+                             auVar74);
+        auVar77 = vectorConditionalSelect(auVar89,auVar87,auVar81);
+        auVar80 = vectorAddUnsignedWordSaturate(auVar70,auVar91);
+        auVar81 = vectorShiftLeft(auVar70 & _fooMaskVec,auVar83);
+        auVar81 = vectorSubtractUnsignedWordSaturate(auVar80,auVar81);
+        auVar81 = vectorSubtractFloatingPoint(auVar81,_subVec);
+        auVar79 = vectorMultiplyFloatingPoint(auVar81,_mulVec);
+        auVar78 = vectorDotProduct4FloatingPoint(auVar79,auVar79);
+        auVar75 = vectorReciprocalSquareRootEstimateFloatingPoint(auVar78);
+        auVar81 = vectorMultiplyFloatingPoint(auVar78,auVar69);
+        auVar70 = vectorCompareEqualToFloatingPoint(auVar78,auVar90);
+        auVar80 = vectorMultiplyFloatingPoint(auVar75,auVar75);
+        auVar81 = vectorNegativeMultiplySubtractFloatingPoint(auVar81,auVar80,auVar69);
+        auVar81 = vectorMultiplyAddFloatingPoint(auVar75,auVar81,auVar75);
+        auVar81 = vectorMultiplyFloatingPoint(auVar79,auVar81);
+        auVar81 = vectorConditionalSelect(auVar81,auVar78,auVar70);
+        auVar81 = vectorMultiplyFloatingPoint(auVar77,auVar81);
+        if (uVar32 == 1) {
+          auVar13._0_16_ = auVar81;
+          auVar13._16_16_ = auVar81;
+          auVar81 = auVar13._4_16_;
+        }
+        else if (uVar32 == 2) {
+          auVar12._0_16_ = auVar81;
+          auVar12._16_16_ = auVar81;
+          auVar81 = auVar12._8_16_;
+        }
+        else if (uVar32 == 3) {
+          auVar11._0_16_ = auVar81;
+          auVar11._16_16_ = auVar81;
+          auVar81 = auVar11._12_16_;
+        }
+        *(undefined1 (*) [16])((bVar2 + 0x28) * 0x10 + iVar48 & 0xfffffff0) = auVar81;
+        iVar55 = *(int *)((uint)bVar2 * 4 + iVar48);
+        puVar51 = (ushort *)(iVar55 + 6);
+        uVar59 = iVar55 + 0xe;
+        auVar81 = *(undefined1 (*) [16])(uVar59 & 0xfffffff0) >> (0x10 - (uVar59 & 0xf)) * 8;
+        auVar14._0_16_ = auVar81;
+        auVar14._16_16_ = auVar81;
+        auVar81 = *(undefined1 (*) [16])((uint)puVar51 & 0xfffffff0) << ((uint)puVar51 & 0xf) * 8 |
+                  auVar14._8_16_;
+        auVar15._0_16_ = auVar81;
+        auVar15._16_16_ = auVar81;
+        auVar16._0_16_ = auVar81;
+        auVar16._16_16_ = auVar81;
+        auVar17._0_16_ = auVar81;
+        auVar17._16_16_ = auVar81;
+        uVar32 = *puVar51 >> 0xd & 3;
+        auVar81 = vectorShiftRight(auVar15._1_16_,auVar71);
+        auVar70 = vectorShiftRight(auVar16._15_16_,auVar85);
+        auVar81 = vectorPermute(auVar17._2_16_ & auVar84,auVar81 & auVar84,auVar88);
+        auVar72 = (auVar70 & auVar72) >> ZEXT116(0x60);
+        auVar81 = vectorPermute(auVar81,auVar70 & auVar84,auVar86);
+        auVar72 = vectorCompareGreaterThanUnsignedWord
+                            (auVar72 & (undefined1  [16])0xffffffff | auVar72 << 0x20 |
+                             (auVar72 & (undefined1  [16])0xffffffff) << 0x40 | auVar72 << 0x60,
+                             auVar74);
+        auVar72 = vectorConditionalSelect(auVar89,auVar87,auVar72);
+        auVar70 = vectorAddUnsignedWordSaturate(auVar81,auVar91);
+        auVar76 = vectorShiftLeft(auVar81 & auVar76,auVar83);
+        auVar76 = vectorSubtractUnsignedWordSaturate(auVar70,auVar76);
+        auVar82 = vectorSubtractFloatingPoint(auVar76,auVar82);
+        auVar80 = vectorMultiplyFloatingPoint(auVar82,auVar73);
+        auVar70 = vectorDotProduct4FloatingPoint(auVar80,auVar80);
+        auVar81 = vectorReciprocalSquareRootEstimateFloatingPoint(auVar70);
+        auVar73 = vectorMultiplyFloatingPoint(auVar70,auVar69);
+        auVar82 = vectorCompareEqualToFloatingPoint(auVar70,auVar90);
+        auVar76 = vectorMultiplyFloatingPoint(auVar81,auVar81);
+        auVar73 = vectorNegativeMultiplySubtractFloatingPoint(auVar73,auVar76,auVar69);
+        auVar73 = vectorMultiplyAddFloatingPoint(auVar81,auVar73,auVar81);
+        auVar73 = vectorMultiplyFloatingPoint(auVar80,auVar73);
+        auVar73 = vectorConditionalSelect(auVar73,auVar70,auVar82);
+        auVar73 = vectorMultiplyFloatingPoint(auVar72,auVar73);
+        if (uVar32 == 1) {
+          auVar20._0_16_ = auVar73;
+          auVar20._16_16_ = auVar73;
+          auVar73 = auVar20._4_16_;
+        }
+        else if (uVar32 == 2) {
+          auVar19._0_16_ = auVar73;
+          auVar19._16_16_ = auVar73;
+          auVar73 = auVar19._8_16_;
+        }
+        else if (uVar32 == 3) {
+          auVar18._0_16_ = auVar73;
+          auVar18._16_16_ = auVar73;
+          auVar73 = auVar18._12_16_;
+        }
+        *(undefined1 (*) [16])((bVar2 + 200) * 0x10 + iVar48 & 0xfffffff0) = auVar73;
+      }
+      uVar58 = uVar58 + 1;
+    } while (uVar58 < uVar64);
+    do {
+      bVar2 = *(byte *)(local_150 + param_4);
+      uVar54 = (ulonglong)bVar2;
+      if ((0x9f < uVar54) &&
+         (cVar44 = Assert_MyHandler("c:\\t6\\code\\src\\xanim\\xanim_calc.cpp",0x4eb,0,
+                                    "(unsigned)(modelPartIndex) < (unsigned)(DOBJ_MAX_PARTS)",
+                                    "modelPartIndex doesn\'t index DOBJ_MAX_PARTS\n\t%i not in [0, %i)"
+                                    ,uVar54,0xa0), cVar44 == '\0')) {
+        trapWord(0x1f,in_r0,0x16);
+      }
+      if (*(char *)(uVar67 + 0x3970 + (uint)bVar2) != '\0') {
+        auVar91 = ZEXT416(0xffffffff);
+        auVar91 = auVar91 | auVar91 << 0x20 | auVar91 << 0x40 | auVar91 << 0x60;
+        auVar71 = vectorShiftLeftIntegerWord(auVar91,auVar91);
+        auVar86 = *(undefined1 (*) [16])((bVar2 + 0x28) * 0x10 + iVar48 & 0xfffffff0);
+        uVar58 = (uint)bVar2 * 0x20 + in_stack_00000034;
+        auVar85 = vectorSubtractFloatingPoint
+                            (*(undefined1 (*) [16])((bVar2 + 200) * 0x10 + iVar48 & 0xfffffff0),
+                             auVar86);
+        uVar54 = (uVar54 + 0x5a0) * 4 + lVar66;
+        auVar84._0_8_ = 0;
+        auVar84._8_8_ = uVar54 & 0xf;
+        auVar88 = *(undefined1 (*) [16])(uVar58 & 0xfffffff0);
+        auVar91 = (*(undefined1 (*) [16])((uint)uVar54 & 0xfffffff0) <<
+                  auVar84 * (undefined1  [16])0x8) >> ZEXT116(0x60);
+        auVar73._0_12_ = in_stack_00000020;
+        auVar73._12_4_ = in_stack_0000002c;
+        auVar83 = (auVar73 << ((uint)&stack0x0000002c & 0xf) * 8) >> ZEXT116(0x60);
+        auVar91 = vectorMultiplyAddFloatingPoint
+                            (auVar91 & (undefined1  [16])0xffffffff | auVar91 << 0x20 |
+                             (auVar91 & (undefined1  [16])0xffffffff) << 0x40 | auVar91 << 0x60,
+                             auVar85,auVar86);
+        auVar86 = vectorDotProduct4FloatingPoint(auVar91,auVar88);
+        auVar86 = vectorCompareGreaterThanFloatingPoint
+                            (*(undefined1 (*) [16])((uint)local_f8 & 0xfffffff0),auVar86);
+        auVar91 = vectorConditionalSelect(auVar91,auVar91 ^ auVar71,auVar86);
+        auVar91 = vectorMultiplyAddFloatingPoint
+                            (auVar83 & (undefined1  [16])0xffffffff | auVar83 << 0x20 |
+                             (auVar83 & (undefined1  [16])0xffffffff) << 0x40 | auVar83 << 0x60,
+                             auVar91,auVar88);
+        *(undefined1 (*) [16])(uVar58 & 0xfffffff0) = auVar91;
+      }
+      local_150 = local_150 + 1;
+    } while (local_150 < uVar64);
+  }
+  p_Var46 = local_b8;
+  p_Var45 = local_c0;
+  uVar64 = *(byte *)(iVar43 + 0x1c) + uVar64;
+  auVar86 = *(undefined1 (*) [16])((uint)local_11c & 0xfffffff0);
+  auVar83 = *(undefined1 (*) [16])((uint)local_114 & 0xfffffff0);
+  auVar91 = _g_one;
+  if (local_150 < uVar64) {
+    auVar88 = *(undefined1 (*) [16])((uint)local_c0 & 0xfffffff0);
+    auVar85 = *(undefined1 (*) [16])((uint)local_b8 & 0xfffffff0);
+    do {
+      bVar2 = *(byte *)(local_150 + param_4);
+      uVar67 = (uint)bVar2;
+      if (0x9f < uVar67) {
+        cVar44 = Assert_MyHandler("c:\\t6\\code\\src\\xanim\\xanim_calc.cpp",0x4fa,0,
+                                  "(unsigned)(modelPartIndex) < (unsigned)(DOBJ_MAX_PARTS)",
+                                  "modelPartIndex doesn\'t index DOBJ_MAX_PARTS\n\t%i not in [0, %i)"
+                                  ,uVar67,0xa0);
+        if (cVar44 == '\0') {
+          trapWord(0x1f,in_r0,0x16);
+        }
+        cVar44 = Assert_MyHandler(local_124,0x6d,0,local_120,local_128,local_12c);
+        if (cVar44 == '\0') {
+          trapWord(0x1f,in_r0,0x16);
+        }
+        auVar85 = *(undefined1 (*) [16])((uint)p_Var46 & 0xfffffff0);
+        auVar88 = *(undefined1 (*) [16])((uint)p_Var45 & 0xfffffff0);
+        auVar83 = *(undefined1 (*) [16])((uint)local_114 & 0xfffffff0);
+        auVar86 = *(undefined1 (*) [16])((uint)local_11c & 0xfffffff0);
+        auVar91 = _g_one;
+      }
+      if ((*(uint *)((bVar2 >> 3 & 0x1ffffffc) + in_stack_0000003c) & (uint)local_130[bVar2 & 0x1f])
+          == 0) {
+        auVar89 = *(undefined1 (*) [16])((uint)local_13c & 0xfffffff0) <<
+                  ((uint)local_13c & 0xf) * 8;
+        auVar71 = auVar89 >> ZEXT116(0x60);
+        auVar74 = ZEXT416(0xffffffff);
+        auVar74 = auVar74 | auVar74 << 0x20 | auVar74 << 0x40 | auVar74 << 0x60;
+        auVar72 = vectorShiftRightWord
+                            (auVar71 & (undefined1  [16])0xffffffff | auVar71 << 0x20 |
+                             (auVar71 & (undefined1  [16])0xffffffff) << 0x40 | auVar71 << 0x60,
+                             *(undefined1 (*) [16])((uint)local_bc & 0xfffffff0));
+        auVar84 = vectorShiftLeftIntegerWord
+                            (auVar72,*(undefined1 (*) [16])((uint)local_108 & 0xfffffff0));
+        auVar76 = vectorShiftLeftIntegerWord(auVar74,auVar74);
+        uVar67 = uVar67 * 0x20 + in_stack_00000034;
+        auVar71 = vectorAddUnsignedWordSaturate
+                            (auVar72 & *(undefined1 (*) [16])((uint)local_b0 & 0xfffffff0),auVar86);
+        auVar72 = auVar72 & *(undefined1 (*) [16])((uint)local_cc & 0xfffffff0);
+        auVar73 = *(undefined1 (*) [16])(uVar67 & 0xfffffff0);
+        auVar84 = vectorSubtractUnsignedWordSaturate
+                            (auVar71,auVar84 & *(undefined1 (*) [16])((uint)local_dc & 0xfffffff0));
+        auVar71 = (auVar89 & *(undefined1 (*) [16])((uint)local_118 & 0xfffffff0)) >> ZEXT116(0x60);
+        auVar82._0_12_ = in_stack_00000020;
+        auVar82._12_4_ = in_stack_0000002c;
+        auVar89 = vectorPermute(auVar72,auVar72,auVar83);
+        auVar74 = (auVar82 << ((uint)&stack0x0000002c & 0xf) * 8) >> ZEXT116(0x60);
+        auVar89 = vectorAddUnsignedWordSaturate(auVar85,auVar89);
+        auVar84 = vectorAddFloatingPoint
+                            (auVar84 & *(undefined1 (*) [16])((uint)local_c4 & 0xfffffff0),
+                             *(undefined1 (*) [16])((uint)local_d4 & 0xfffffff0));
+        auVar82 = vectorMultiplyFloatingPoint
+                            (auVar84,*(undefined1 (*) [16])((uint)local_b4 & 0xfffffff0));
+        auVar84 = vectorDotProduct4FloatingPoint(auVar82,auVar82);
+        auVar84 = vectorReciprocalSquareRootEstimateFloatingPoint(auVar84);
+        auVar84 = vectorMultiplyFloatingPoint(auVar82,auVar84);
+        auVar84 = vectorMultiplyFloatingPoint
+                            (auVar84,auVar71 & (undefined1  [16])0xffffffff | auVar71 << 0x20 |
+                                     (auVar71 & (undefined1  [16])0xffffffff) << 0x40 |
+                                     auVar71 << 0x60 | auVar91);
+        auVar71 = vectorPermute(auVar84,auVar84,auVar88);
+        auVar89 = vectorPermute(auVar84,auVar71,auVar89);
+        auVar71 = vectorDotProduct4FloatingPoint(auVar89,auVar73);
+        auVar71 = vectorCompareGreaterThanFloatingPoint(_DAT_820ee8b0,auVar71);
+        auVar71 = vectorConditionalSelect(auVar89,auVar89 ^ auVar76,auVar71);
+        auVar71 = vectorMultiplyAddFloatingPoint
+                            (auVar74 & (undefined1  [16])0xffffffff | auVar74 << 0x20 |
+                             (auVar74 & (undefined1  [16])0xffffffff) << 0x40 | auVar74 << 0x60,
+                             auVar71,auVar73);
+        *(undefined1 (*) [16])(uVar67 & 0xfffffff0) = auVar71;
+      }
+      local_13c = local_13c + 1;
+      local_150 = local_150 + 1;
+    } while (local_150 < uVar64);
+  }
+  p_Var45 = local_e4;
+  uVar64 = *(byte *)(iVar43 + 0x1d) + uVar64;
+  if (local_150 < uVar64) {
+    uVar54 = (ulonglong)local_110;
+    auVar88 = *(undefined1 (*) [16])((uint)local_138 & 0xfffffff0);
+    do {
+      bVar2 = *(byte *)(local_150 + param_4);
+      uVar67 = (uint)bVar2;
+      if (0x9f < uVar67) {
+        cVar44 = Assert_MyHandler("c:\\t6\\code\\src\\xanim\\xanim_calc.cpp",0x50a,0,
+                                  "(unsigned)(modelPartIndex) < (unsigned)(DOBJ_MAX_PARTS)",
+                                  "modelPartIndex doesn\'t index DOBJ_MAX_PARTS\n\t%i not in [0, %i)"
+                                  ,uVar67,0xa0);
+        if (cVar44 == '\0') {
+          trapWord(0x1f,in_r0,0x16);
+        }
+        cVar44 = Assert_MyHandler(local_124,0x6d,0,local_120,local_128,local_12c);
+        if (cVar44 == '\0') {
+          trapWord(0x1f,in_r0,0x16);
+        }
+        auVar88 = *(undefined1 (*) [16])((uint)local_138 & 0xfffffff0);
+        auVar83 = *(undefined1 (*) [16])((uint)local_114 & 0xfffffff0);
+        auVar86 = *(undefined1 (*) [16])((uint)local_11c & 0xfffffff0);
+        auVar91 = _g_one;
+      }
+      if ((*(uint *)((bVar2 >> 3 & 0x1ffffffc) + in_stack_0000003c) & (uint)local_130[bVar2 & 0x1f])
+          == 0) {
+        auVar76._0_8_ = 0;
+        auVar76._8_8_ = uVar54 & 0xf;
+        auVar71 = *(undefined1 (*) [16])((uint)uVar54 & 0xfffffff0) <<
+                  auVar76 * (undefined1  [16])0x8;
+        auVar85 = auVar71 >> ZEXT116(0x60);
+        auVar74 = vectorShiftRightWord
+                            (auVar85 & (undefined1  [16])0xffffffff | auVar85 << 0x20 |
+                             (auVar85 & (undefined1  [16])0xffffffff) << 0x40 | auVar85 << 0x60,
+                             *(undefined1 (*) [16])((uint)local_e0 & 0xfffffff0));
+        auVar85 = ZEXT416(0xffffffff);
+        auVar73 = auVar85 | auVar85 << 0x20 | auVar85 << 0x40 | auVar85 << 0x60;
+        auVar89 = vectorShiftLeftIntegerWord
+                            (auVar74,*(undefined1 (*) [16])((uint)local_108 & 0xfffffff0));
+        uVar67 = uVar67 * 0x20 + in_stack_00000034;
+        auVar82 = auVar74 & *(undefined1 (*) [16])(local_100._0_4_ & 0xfffffff0);
+        auVar74 = vectorAddUnsignedWordSaturate
+                            (auVar74 & *(undefined1 (*) [16])((uint)local_d8 & 0xfffffff0),auVar86);
+        auVar85 = (auVar71 & *(undefined1 (*) [16])((uint)local_118 & 0xfffffff0)) >> ZEXT116(0x60);
+        auVar84 = *(undefined1 (*) [16])(uVar67 & 0xfffffff0);
+        auVar71 = vectorPermute(auVar82,auVar82,auVar83);
+        auVar82 = vectorShiftLeftIntegerWord(auVar73,auVar73);
+        auVar89 = vectorSubtractUnsignedWordSaturate
+                            (auVar74,auVar89 & *(undefined1 (*) [16])((uint)local_d0 & 0xfffffff0));
+        auVar72._0_12_ = in_stack_00000020;
+        auVar72._12_4_ = in_stack_0000002c;
+        auVar74 = vectorAddUnsignedWordSaturate(auVar88,auVar71);
+        auVar71 = (auVar72 << ((uint)&stack0x0000002c & 0xf) * 8) >> ZEXT116(0x60);
+        auVar89 = vectorAddFloatingPoint
+                            (auVar89 & *(undefined1 (*) [16])((uint)local_c8 & 0xfffffff0),
+                             *(undefined1 (*) [16])((uint)p_Var45 & 0xfffffff0));
+        auVar73 = vectorMultiplyFloatingPoint(auVar89,_g_unpackMulQuat);
+        auVar89 = vectorDotProduct4FloatingPoint(auVar73,auVar73);
+        auVar89 = vectorReciprocalSquareRootEstimateFloatingPoint(auVar89);
+        auVar89 = vectorMultiplyFloatingPoint(auVar73,auVar89);
+        auVar85 = vectorMultiplyFloatingPoint
+                            (auVar89,auVar85 & (undefined1  [16])0xffffffff | auVar85 << 0x20 |
+                                     (auVar85 & (undefined1  [16])0xffffffff) << 0x40 |
+                                     auVar85 << 0x60 | auVar91);
+        auVar74 = vectorPermute(auVar85,auVar85,auVar74);
+        auVar85 = vectorDotProduct4FloatingPoint(auVar74,auVar84);
+        auVar85 = vectorCompareGreaterThanFloatingPoint(_DAT_820ee8b0,auVar85);
+        auVar85 = vectorConditionalSelect(auVar74,auVar74 ^ auVar82,auVar85);
+        auVar85 = vectorMultiplyAddFloatingPoint
+                            (auVar71 & (undefined1  [16])0xffffffff | auVar71 << 0x20 |
+                             (auVar71 & (undefined1  [16])0xffffffff) << 0x40 | auVar71 << 0x60,
+                             auVar85,auVar84);
+        *(undefined1 (*) [16])(uVar67 & 0xfffffff0) = auVar85;
+      }
+      uVar54 = uVar54 + 4;
+      local_150 = local_150 + 1;
+    } while (local_150 < uVar64);
+    local_110 = (uint)uVar54;
+  }
+  bVar2 = *(byte *)(iVar43 + 0x1e);
+  auVar86 = _g_zero;
+  auVar88 = _shiftLeftOneBit;
+  auVar85 = _addVec;
+  auVar71 = _XYxW;
+  auVar74 = _XxZW;
+  auVar89 = _andMask;
+  auVar84 = _shiftRightSevenBits;
+  auVar73 = _shiftRightSixBits;
+  auVar83 = _g_swizzleXYZA;
+  iVar55 = in_stack_00000034;
+  pcVar36 = local_124;
+  for (; _g_swizzleXYZA = auVar83, in_stack_00000034 = iVar55, local_124 = pcVar36,
+      local_150 < bVar2 + uVar64; local_150 = local_150 + 1) {
+    bVar3 = *(byte *)(local_150 + param_4);
+    uVar67 = (uint)bVar3;
+    if (0x9f < uVar67) {
+      cVar44 = Assert_MyHandler("c:\\t6\\code\\src\\xanim\\xanim_calc.cpp",0x51a,0,
+                                "(unsigned)(modelPartIndex) < (unsigned)(DOBJ_MAX_PARTS)",
+                                "modelPartIndex doesn\'t index DOBJ_MAX_PARTS\n\t%i not in [0, %i)",
+                                uVar67,0xa0);
+      if (cVar44 == '\0') {
+        trapWord(0x1f,in_r0,0x16);
+      }
+      cVar44 = Assert_MyHandler(local_124,0x6d,0,local_120,local_128,local_12c);
+      auVar85 = _addVec;
+      auVar88 = _shiftLeftOneBit;
+      auVar71 = _XYxW;
+      auVar74 = _XxZW;
+      auVar73 = _shiftRightSixBits;
+      auVar84 = _shiftRightSevenBits;
+      auVar86 = _g_zero;
+      auVar89 = _andMask;
+      auVar91 = _g_one;
+      if (cVar44 == '\0') {
+        trapWord(0x1f,in_r0,0x16);
+      }
+    }
+    if ((*(uint *)((bVar3 >> 3 & 0x1ffffffc) + in_stack_0000003c) & (uint)local_130[bVar3 & 0x1f])
+        == 0) {
+      auVar83 = *(undefined1 (*) [16])((uint)(local_13c + 4) & 0xfffffff0) >>
+                (0x10 - ((uint)(local_13c + 4) & 0xf)) * 8;
+      auVar76 = vectorSubtractFloatingPoint(auVar86,auVar91);
+      auVar21._0_16_ = auVar83;
+      auVar21._16_16_ = auVar83;
+      auVar83 = ZEXT416(1);
+      auVar82 = ZEXT416(0);
+      auVar72 = *(undefined1 (*) [16])((uint)local_13c & 0xfffffff0) << ((uint)local_13c & 0xf) * 8
+                | auVar21._8_16_;
+      auVar81 = vectorConvertFromSignedFixedPointWord
+                          (auVar83 | auVar83 << 0x20 | auVar83 << 0x40 | auVar83 << 0x60,1);
+      uVar32 = *local_13c >> 0xd & 3;
+      auVar22._0_16_ = auVar72;
+      auVar22._16_16_ = auVar72;
+      auVar23._0_16_ = auVar72;
+      auVar23._16_16_ = auVar72;
+      auVar24._0_16_ = auVar72;
+      auVar24._16_16_ = auVar72;
+      auVar83 = vectorShiftRight(auVar22._1_16_,auVar84);
+      auVar72 = vectorShiftRight(auVar23._15_16_,auVar73);
+      auVar69 = vectorPermute(auVar24._2_16_ & auVar89,auVar83 & auVar89,auVar74);
+      auVar83 = (auVar72 & _signMask) >> ZEXT116(0x60);
+      auVar72 = vectorPermute(auVar69,auVar72 & auVar89,auVar71);
+      auVar83 = vectorCompareGreaterThanUnsignedWord
+                          (auVar83 & (undefined1  [16])0xffffffff | auVar83 << 0x20 |
+                           (auVar83 & (undefined1  [16])0xffffffff) << 0x40 | auVar83 << 0x60,
+                           auVar86);
+      auVar76 = vectorConditionalSelect(auVar91,auVar76,auVar83);
+      auVar69 = vectorAddUnsignedWordSaturate(auVar72,auVar85);
+      auVar83 = vectorShiftLeft(auVar72 & _fooMaskVec,auVar88);
+      auVar83 = vectorSubtractUnsignedWordSaturate(auVar69,auVar83);
+      auVar83 = vectorSubtractFloatingPoint(auVar83,_subVec);
+      auVar80 = vectorMultiplyFloatingPoint(auVar83,_mulVec);
+      auVar70 = vectorDotProduct4FloatingPoint(auVar80,auVar80);
+      auVar83 = vectorReciprocalSquareRootEstimateFloatingPoint(auVar70);
+      auVar72 = vectorMultiplyFloatingPoint(auVar70,auVar81);
+      auVar82 = vectorCompareEqualToFloatingPoint
+                          (auVar70,auVar82 | auVar82 << 0x20 | auVar82 << 0x40 | auVar82 << 0x60);
+      auVar69 = vectorMultiplyFloatingPoint(auVar83,auVar83);
+      auVar72 = vectorNegativeMultiplySubtractFloatingPoint(auVar72,auVar69,auVar81);
+      auVar83 = vectorMultiplyAddFloatingPoint(auVar83,auVar72,auVar83);
+      auVar83 = vectorMultiplyFloatingPoint(auVar80,auVar83);
+      auVar83 = vectorConditionalSelect(auVar83,auVar70,auVar82);
+      auVar83 = vectorMultiplyFloatingPoint(auVar76,auVar83);
+      if (uVar32 == 1) {
+        auVar27._0_16_ = auVar83;
+        auVar27._16_16_ = auVar83;
+        auVar83 = auVar27._4_16_;
+      }
+      else if (uVar32 == 2) {
+        auVar26._0_16_ = auVar83;
+        auVar26._16_16_ = auVar83;
+        auVar83 = auVar26._8_16_;
+      }
+      else if (uVar32 == 3) {
+        auVar25._0_16_ = auVar83;
+        auVar25._16_16_ = auVar83;
+        auVar83 = auVar25._12_16_;
+      }
+      auVar82 = ZEXT416(0xffffffff);
+      auVar82 = auVar82 | auVar82 << 0x20 | auVar82 << 0x40 | auVar82 << 0x60;
+      uVar67 = uVar67 * 0x20 + in_stack_00000034;
+      auVar69 = vectorShiftLeftIntegerWord(auVar82,auVar82);
+      auVar72 = *(undefined1 (*) [16])(uVar67 & 0xfffffff0);
+      auVar76 = vectorDotProduct4FloatingPoint(auVar83,auVar72);
+      auVar81._0_12_ = in_stack_00000020;
+      auVar81._12_4_ = in_stack_0000002c;
+      auVar82 = (auVar81 << ((uint)&stack0x0000002c & 0xf) * 8) >> ZEXT116(0x60);
+      auVar76 = vectorCompareGreaterThanFloatingPoint(_DAT_820ee8b0,auVar76);
+      auVar83 = vectorConditionalSelect(auVar83,auVar83 ^ auVar69,auVar76);
+      auVar83 = vectorMultiplyAddFloatingPoint
+                          (auVar82 & (undefined1  [16])0xffffffff | auVar82 << 0x20 |
+                           (auVar82 & (undefined1  [16])0xffffffff) << 0x40 | auVar82 << 0x60,
+                           auVar83,auVar72);
+      *(undefined1 (*) [16])(uVar67 & 0xfffffff0) = auVar83;
+    }
+    local_13c = local_13c + 3;
+    auVar83 = _g_swizzleXYZA;
+    iVar55 = in_stack_00000034;
+    pcVar36 = local_124;
+  }
+  uVar62 = (ulonglong)*(byte *)(iVar43 + 0x1f);
+  uVar54 = 0;
+  if (uVar62 != 0) {
+    uVar63 = ZEXT48(local_134);
+    uVar60 = (ulonglong)local_110;
+    uVar56 = (ulonglong)local_104;
+    uVar54 = uVar62;
+    do {
+      lVar66 = uVar63 + 1;
+      bVar2 = *(byte *)((uint)*(byte *)uVar63 + param_4);
+      uVar64 = (uint)bVar2;
+      if ((0x9f < uVar64) &&
+         (cVar44 = Assert_MyHandler("c:\\t6\\code\\src\\xanim\\xanim_calc.cpp",0x659,0,
+                                    "(unsigned)(modelPartIndex) < (unsigned)(DOBJ_MAX_PARTS)",
+                                    "modelPartIndex doesn\'t index DOBJ_MAX_PARTS\n\t%i not in [0, %i)"
+                                    ,uVar64,0xa0), auVar83 = _g_swizzleXYZA, auVar91 = _g_one,
+         cVar44 == '\0')) {
+        trapWord(0x1f,in_r0,0x16);
+      }
+      uVar61 = (ulonglong)*local_13c;
+      local_13c = local_13c + 1;
+      uVar63 = uVar61 + lVar66 + 1;
+      if ((0x9f < uVar64) &&
+         (cVar44 = Assert_MyHandler(pcVar36,0x6d,0,local_120,local_128,local_12c),
+         auVar83 = _g_swizzleXYZA, auVar91 = _g_one, cVar44 == '\0')) {
+        trapWord(0x1f,in_r0,0x16);
+      }
+      if ((*(uint *)((bVar2 >> 3 & 0x1ffffffc) + in_stack_0000003c) & (uint)local_130[uVar64 & 0x1f]
+          ) == 0) {
+        ___XAnim_GetTimeIndex_E__YAXPIBUXAnimTime__PIBEHPIAHPIAM_Z
+                  (&local_f0,lVar66,uVar61,&local_138,&local_104);
+        auVar83 = _g_swizzleXYZA;
+        auVar91 = _g_one;
+        auVar86 = ZEXT416(0);
+        auVar85 = auVar86 | auVar86 << 0x20 | auVar86 << 0x40 | auVar86 << 0x60;
+        auVar69._0_8_ = 0;
+        auVar69._8_8_ = uVar60 & 0xf;
+        lVar66 = ZEXT48(local_138) + (ZEXT48(local_138) & 0x7fffffff) * 2 + uVar56;
+        auVar80._0_8_ = 0;
+        auVar80._8_8_ = uVar60 + 0x10 & 0xf;
+        auVar78._0_4_ = local_110;
+        auVar78._4_4_ = local_10c;
+        auVar78._8_4_ = local_108;
+        auVar78._12_4_ = local_104;
+        auVar86 = (auVar78 << ((uint)&local_104 & 0xf) * 8) >> ZEXT116(0x60);
+        auVar75._0_8_ = 0;
+        auVar75._8_8_ = uVar60 + 0x1c & 0xf;
+        auVar89 = vectorPermute(*(undefined1 (*) [16])((uint)uVar60 & 0xfffffff0) <<
+                                auVar69 * (undefined1  [16])0x8 |
+                                *(undefined1 (*) [16])((uint)(uVar60 + 0x10) & 0xfffffff0) >>
+                                ((undefined1  [16])0x10 - auVar80) * (undefined1  [16])0x8,_g_one,
+                                _g_swizzleXYZA);
+        uVar67 = (uint)(lVar66 + 3);
+        auVar71 = loadVectorForShiftLeft(in_r0,lVar66);
+        uVar64 = uVar64 * 0x20 + iVar55 + 0x10;
+        auVar88 = loadVectorForShiftLeft(in_r0,lVar66 + 3);
+        auVar71 = vectorPermute(*(undefined1 (*) [16])((uint)lVar66 & 0xfffffff0),
+                                *(undefined1 (*) [16])((uint)lVar66 + 7 & 0xfffffff0),auVar71);
+        auVar70._0_8_ = 0;
+        auVar70._8_8_ = uVar60 + 0xc & 0xf;
+        auVar88 = vectorPermute(*(undefined1 (*) [16])(uVar67 & 0xfffffff0),
+                                *(undefined1 (*) [16])(uVar67 + 7 & 0xfffffff0),auVar88);
+        auVar77._0_12_ = in_stack_00000020;
+        auVar77._12_4_ = in_stack_0000002c;
+        auVar74 = vectorMergeHighByte(auVar85,auVar71);
+        auVar71 = vectorMergeHighByte(auVar85,auVar88);
+        auVar88 = (auVar77 << ((uint)&stack0x0000002c & 0xf) * 8) >> ZEXT116(0x60);
+        auVar74 = vectorMergeHighHalfWord(auVar85,auVar74);
+        auVar85 = vectorMergeHighHalfWord(auVar85,auVar71);
+        auVar71 = vectorConvertFromUnsignedFixedPointWord(auVar74,0);
+        auVar85 = vectorConvertFromUnsignedFixedPointWord(auVar85,0);
+        auVar85 = vectorSubtractFloatingPoint(auVar85 & _g_keepXYZ,auVar71 & _g_keepXYZ);
+        auVar86 = vectorMultiplyAddFloatingPoint
+                            (auVar86 & (undefined1  [16])0xffffffff | auVar86 << 0x20 |
+                             (auVar86 & (undefined1  [16])0xffffffff) << 0x40 | auVar86 << 0x60,
+                             auVar85,auVar71 & _g_keepXYZ);
+        auVar86 = vectorMultiplyAddFloatingPoint
+                            ((*(undefined1 (*) [16])((uint)(uVar60 + 0xc) & 0xfffffff0) <<
+                              auVar70 * (undefined1  [16])0x8 |
+                             *(undefined1 (*) [16])((uint)(uVar60 + 0x1c) & 0xfffffff0) >>
+                             ((undefined1  [16])0x10 - auVar75) * (undefined1  [16])0x8) &
+                             _g_keepXYZ,auVar86,auVar89);
+        auVar86 = vectorMultiplyAddFloatingPoint
+                            (auVar88 & (undefined1  [16])0xffffffff | auVar88 << 0x20 |
+                             (auVar88 & (undefined1  [16])0xffffffff) << 0x40 | auVar88 << 0x60,
+                             auVar86,*(undefined1 (*) [16])(uVar64 & 0xfffffff0));
+        *(undefined1 (*) [16])(uVar64 & 0xfffffff0) = auVar86;
+      }
+      uVar54 = uVar54 - 1;
+      uVar60 = uVar60 + 0x18;
+      uVar56 = (uVar61 + 1) * 3 + uVar56;
+    } while (uVar54 != 0);
+    local_110 = (uint)uVar60;
+    local_134 = (byte *)uVar63;
+    uVar54 = uVar62;
+  }
+  pcVar36 = local_124;
+  iVar55 = in_stack_00000034;
+  uVar62 = *(byte *)(iVar43 + 0x20) + uVar62;
+  if (uVar54 < uVar62) {
+    lVar66 = uVar62 - uVar54;
+    local_13c = local_13c + -1;
+    uVar54 = lVar66 + uVar54;
+    uVar63 = (ulonglong)local_110;
+    pbVar53 = local_134;
+    iVar48 = local_10c;
+    do {
+      pbVar65 = pbVar53 + 1;
+      bVar2 = *(byte *)((uint)*pbVar53 + param_4);
+      uVar64 = (uint)bVar2;
+      if ((0x9f < uVar64) &&
+         (cVar44 = Assert_MyHandler("c:\\t6\\code\\src\\xanim\\xanim_calc.cpp",0x67a,0,
+                                    "(unsigned)(modelPartIndex) < (unsigned)(DOBJ_MAX_PARTS)",
+                                    "modelPartIndex doesn\'t index DOBJ_MAX_PARTS\n\t%i not in [0, %i)"
+                                    ,uVar64,0xa0), auVar83 = _g_swizzleXYZA, auVar91 = _g_one,
+         cVar44 == '\0')) {
+        trapWord(0x1f,in_r0,0x16);
+      }
+      local_13c = local_13c + 1;
+      uVar67 = (uint)*local_13c;
+      pbVar53 = pbVar65 + uVar67 + 1;
+      if ((0x9f < uVar64) &&
+         (cVar44 = Assert_MyHandler(pcVar36,0x6d,0,local_120,local_128,local_12c),
+         auVar83 = _g_swizzleXYZA, auVar91 = _g_one, cVar44 == '\0')) {
+        trapWord(0x1f,in_r0,0x16);
+      }
+      if ((*(uint *)((bVar2 >> 3 & 0x1ffffffc) + in_stack_0000003c) & (uint)local_130[uVar64 & 0x1f]
+          ) == 0) {
+        ___XAnim_GetTimeIndex_E__YAXPIBUXAnimTime__PIBEHPIAHPIAM_Z
+                  (&local_f0,pbVar65,uVar67,&local_138,&local_104);
+        auVar83 = _g_swizzleXYZA;
+        auVar91 = _g_one;
+        auVar86 = ZEXT416(0);
+        auVar85 = auVar86 | auVar86 << 0x20 | auVar86 << 0x40 | auVar86 << 0x60;
+        auVar79._0_8_ = 0;
+        auVar79._8_8_ = uVar63 & 0xf;
+        auVar90._0_8_ = 0;
+        auVar90._8_8_ = uVar63 + 0x10 & 0xf;
+        uVar58 = (int)local_138 * 6 + iVar48;
+        auVar35._0_4_ = local_110;
+        auVar35._4_4_ = local_10c;
+        auVar35._8_4_ = local_108;
+        auVar35._12_4_ = local_104;
+        auVar86 = (auVar35 << ((uint)&local_104 & 0xf) * 8) >> ZEXT116(0x60);
+        auVar5._0_8_ = 0;
+        auVar5._8_8_ = uVar63 + 0x1c & 0xf;
+        auVar74 = vectorPermute(*(undefined1 (*) [16])((uint)uVar63 & 0xfffffff0) <<
+                                auVar79 * (undefined1  [16])0x8 |
+                                *(undefined1 (*) [16])((uint)(uVar63 + 0x10) & 0xfffffff0) >>
+                                ((undefined1  [16])0x10 - auVar90) * (undefined1  [16])0x8,_g_one,
+                                _g_swizzleXYZA);
+        auVar87._0_8_ = 0;
+        auVar87._8_8_ = uVar63 + 0xc & 0xf;
+        auVar71 = *(undefined1 (*) [16])(uVar58 + 8 & 0xfffffff0) >> (0x10 - (uVar58 + 8 & 0xf)) * 8
+        ;
+        auVar88 = *(undefined1 (*) [16])(uVar58 + 0xe & 0xfffffff0) >>
+                  (0x10 - (uVar58 + 0xe & 0xf)) * 8;
+        auVar28._0_16_ = auVar71;
+        auVar28._16_16_ = auVar71;
+        uVar64 = uVar64 * 0x20 + iVar55 + 0x10;
+        auVar29._0_16_ = auVar88;
+        auVar29._16_16_ = auVar88;
+        auVar33._0_12_ = in_stack_00000020;
+        auVar33._12_4_ = in_stack_0000002c;
+        auVar88 = (auVar33 << ((uint)&stack0x0000002c & 0xf) * 8) >> ZEXT116(0x60);
+        auVar71 = vectorMergeHighHalfWord
+                            (auVar85,*(undefined1 (*) [16])(uVar58 & 0xfffffff0) <<
+                                     (uVar58 & 0xf) * 8 | auVar28._8_16_);
+        auVar85 = vectorMergeHighHalfWord
+                            (auVar85,*(undefined1 (*) [16])(uVar58 + 6 & 0xfffffff0) <<
+                                     (uVar58 + 6 & 0xf) * 8 | auVar29._8_16_);
+        auVar71 = vectorConvertFromUnsignedFixedPointWord(auVar71,0);
+        auVar85 = vectorConvertFromUnsignedFixedPointWord(auVar85,0);
+        auVar85 = vectorSubtractFloatingPoint(auVar85 & _g_keepXYZ,auVar71 & _g_keepXYZ);
+        auVar86 = vectorMultiplyAddFloatingPoint
+                            (auVar86 & (undefined1  [16])0xffffffff | auVar86 << 0x20 |
+                             (auVar86 & (undefined1  [16])0xffffffff) << 0x40 | auVar86 << 0x60,
+                             auVar85,auVar71 & _g_keepXYZ);
+        auVar86 = vectorMultiplyAddFloatingPoint
+                            ((*(undefined1 (*) [16])((uint)(uVar63 + 0xc) & 0xfffffff0) <<
+                              auVar87 * (undefined1  [16])0x8 |
+                             *(undefined1 (*) [16])((uint)(uVar63 + 0x1c) & 0xfffffff0) >>
+                             ((undefined1  [16])0x10 - auVar5) * (undefined1  [16])0x8) & _g_keepXYZ
+                             ,auVar86,auVar74);
+        auVar86 = vectorMultiplyAddFloatingPoint
+                            (auVar88 & (undefined1  [16])0xffffffff | auVar88 << 0x20 |
+                             (auVar88 & (undefined1  [16])0xffffffff) << 0x40 | auVar88 << 0x60,
+                             auVar86,*(undefined1 (*) [16])(uVar64 & 0xfffffff0));
+        *(undefined1 (*) [16])(uVar64 & 0xfffffff0) = auVar86;
+      }
+      lVar66 = lVar66 + -1;
+      uVar63 = uVar63 + 0x18;
+      iVar48 = (uVar67 + 1) * 6 + iVar48;
+    } while (lVar66 != 0);
+    local_110 = (uint)uVar63;
+    local_134 = pbVar53;
+  }
+  pcVar40 = local_120;
+  pcVar39 = local_124;
+  pcVar38 = local_128;
+  pcVar36 = local_12c;
+  iVar55 = in_stack_00000034;
+  uVar62 = *(byte *)(iVar43 + 0x21) + uVar62;
+  pbVar53 = local_134;
+  if ((uVar54 & 0xffffffff) < uVar62) {
+    lVar66 = uVar62 - uVar54;
+    uVar63 = (ulonglong)local_110;
+    uVar54 = lVar66 + uVar54;
+    do {
+      bVar2 = *(byte *)((uint)*pbVar53 + param_4);
+      if (0x9f < bVar2) {
+        cVar44 = Assert_MyHandler("c:\\t6\\code\\src\\xanim\\xanim_calc.cpp",0x694,0,
+                                  "(unsigned)(modelPartIndex) < (unsigned)(DOBJ_MAX_PARTS)",
+                                  "modelPartIndex doesn\'t index DOBJ_MAX_PARTS\n\t%i not in [0, %i)"
+                                  ,bVar2,0xa0);
+        if (cVar44 == '\0') {
+          trapWord(0x1f,in_r0,0x16);
+        }
+        cVar44 = Assert_MyHandler(pcVar39,0x6d,0,pcVar40,pcVar38,pcVar36);
+        auVar83 = _g_swizzleXYZA;
+        auVar91 = _g_one;
+        if (cVar44 == '\0') {
+          trapWord(0x1f,in_r0,0x16);
+        }
+      }
+      if ((*(uint *)((bVar2 >> 3 & 0x1ffffffc) + in_stack_0000003c) & (uint)local_130[bVar2 & 0x1f])
+          == 0) {
+        auVar4._0_8_ = 0;
+        auVar4._8_8_ = uVar63 & 0xf;
+        auVar6._0_8_ = 0;
+        auVar6._8_8_ = uVar63 + 0x10 & 0xf;
+        uVar64 = (uint)bVar2 * 0x20 + iVar55 + 0x10;
+        auVar34._0_12_ = in_stack_00000020;
+        auVar34._12_4_ = in_stack_0000002c;
+        auVar88 = vectorPermute(*(undefined1 (*) [16])((uint)uVar63 & 0xfffffff0) <<
+                                auVar4 * (undefined1  [16])0x8 |
+                                *(undefined1 (*) [16])((uint)(uVar63 + 0x10) & 0xfffffff0) >>
+                                ((undefined1  [16])0x10 - auVar6) * (undefined1  [16])0x8,auVar91,
+                                auVar83);
+        auVar86 = (auVar34 << ((uint)&stack0x0000002c & 0xf) * 8) >> ZEXT116(0x60);
+        auVar86 = vectorMultiplyAddFloatingPoint
+                            (auVar86 & (undefined1  [16])0xffffffff | auVar86 << 0x20 |
+                             (auVar86 & (undefined1  [16])0xffffffff) << 0x40 | auVar86 << 0x60,
+                             auVar88,*(undefined1 (*) [16])(uVar64 & 0xfffffff0));
+        *(undefined1 (*) [16])(uVar64 & 0xfffffff0) = auVar86;
+      }
+      lVar66 = lVar66 + -1;
+      pbVar53 = pbVar53 + 1;
+      uVar63 = uVar63 + 0xc;
+    } while (lVar66 != 0);
+  }
+  ppuVar37 = local_130;
+  iVar48 = in_stack_0000003c;
+  uVar62 = *(byte *)(iVar43 + 0x22) + uVar62;
+  if ((uVar54 & 0xffffffff) < uVar62) {
+    lVar66 = uVar62 - uVar54;
+    do {
+      bVar2 = *(byte *)((uint)*pbVar53 + param_4);
+      uVar64 = (uint)bVar2;
+      if ((0x9f < bVar2) &&
+         (cVar44 = Assert_MyHandler("c:\\t6\\code\\src\\xanim\\xanim_calc.cpp",0x6a2,0,
+                                    0xffffffff820eeb00,pcVar38,0xffffffff820eeae0), cVar44 == '\0'))
+      {
+        trapWord(0x1f,in_r0,0x16);
+      }
+      if ((0x9f < uVar64) &&
+         (cVar44 = Assert_MyHandler(pcVar39,0x6d,0,pcVar40,pcVar38,pcVar36), cVar44 == '\0')) {
+        trapWord(0x1f,in_r0,0x16);
+      }
+      if ((*(uint *)((bVar2 >> 3 & 0x1ffffffc) + iVar48) & (uint)ppuVar37[uVar64 & 0x1f]) == 0) {
+        iVar43 = uVar64 * 0x20 + iVar55;
+        *(float *)(iVar43 + 0x1c) = (float)((double)*(float *)(iVar43 + 0x1c) + param_2);
+      }
+      lVar66 = lVar66 + -1;
+      pbVar53 = pbVar53 + 1;
+    } while (lVar66 != 0);
+  }
+  __restgprlr_14();
+  return;
 }
 
 
 // 82725AC0  ??$XAnimCalcParts@G@@YAXPIBUXAnimParts@@PIBEMMPIAUDObjAnimMat@@PIBV?$bitarray@$0KA@@@@Z  (line unknown)
+// global DAT_83b904a6 83b904a6 HighGlobal short (2)
+// global _g_one 820d45b0 HighGlobal undefined1[16] (16)
+// global _g_unpackShiftSimpleQuat 8421b770 HighGlobal undefined1[16] (16)
+// global _g_packedMaskSimpleQuat 8421b520 HighGlobal undefined1[16] (16)
+// global _g_unpackSignShiftQuat 8421b710 HighGlobal undefined1[16] (16)
+// global _g_unpackSimpleQuatRotateMask 8421b6f0 HighGlobal undefined1[16] (16)
+// global _g_packMantissa 8421b4e0 HighGlobal undefined1[16] (16)
+// global _g_unpackSignBitSimpleQuat 8421b690 HighGlobal undefined1[16] (16)
+// global _g_unpackAndSimpleQuat 8421b7b0 HighGlobal undefined1[16] (16)
+// global _g_unpackAddSimpleQuat 820d49b0 HighGlobal undefined1[16] (16)
+// global _g_unpackMulSimpleQuat 820d49a0 HighGlobal undefined1[16] (16)
+// global _g_unpackQuatRotatePerm 8421b680 HighGlobal undefined1[16] (16)
+// global _g_unpackSimpleQuatRotatePerm 8421b4b0 HighGlobal undefined1[16] (16)
+// global _g_unpackSimpleQuatRotateAdd 8421b4f0 HighGlobal undefined1[16] (16)
+// global _g_unpackShiftQuat 8421b780 HighGlobal undefined1[16] (16)
+// global _g_unpackQuatRotateMask 8421b5b0 HighGlobal undefined1[16] (16)
+// global _g_packedMaskQuat 8421b6b0 HighGlobal undefined1[16] (16)
+// global _g_unpackSignBitQuat 8421b590 HighGlobal undefined1[16] (16)
+// global _g_unpackAndQuat 8421b530 HighGlobal undefined1[16] (16)
+// global _g_unpackAddQuat 820d4950 HighGlobal undefined1[16] (16)
+// global _g_unpackMulQuat 820d4940 HighGlobal undefined1[16] (16)
+// global _g_unpackQuatRotateAdd 8421b540 HighGlobal undefined1[16] (16)
+// global _addVec 820ee7f0 HighGlobal undefined1[16] (16)
+// global _shiftLeftOneBit 820ee7e0 HighGlobal undefined1[16] (16)
+// global _XYxW 820ee820 HighGlobal undefined1[16] (16)
+// global _XxZW 820ee830 HighGlobal undefined1[16] (16)
+// global _shiftRightSixBits 820ee860 HighGlobal undefined1[16] (16)
+// global _shiftRightSevenBits 820ee850 HighGlobal undefined1[16] (16)
+// global _g_zero 820d4590 HighGlobal undefined1[16] (16)
+// global _andMask 820ee840 HighGlobal undefined1[16] (16)
+// global _signMask 820ee810 HighGlobal undefined1[16] (16)
+// global _fooMaskVec 820ee800 HighGlobal undefined1[16] (16)
+// global _subVec 820ee7d0 HighGlobal undefined1[16] (16)
+// global _mulVec 820ee7c0 HighGlobal undefined1[16] (16)
+// global _DAT_820ee8b0 820ee8b0 HighGlobal undefined1[16] (16)
+// global _g_swizzleXYZA 8421b600 HighGlobal undefined1[16] (16)
+// global _g_keepXYZ 8421b7a0 HighGlobal undefined1[16] (16)
 
-void ___XAnimCalcParts_G__YAXPIBUXAnimParts__PIBEMMPIAUDObjAnimMat__PIBV__bitarray__0KA____Z(void)
+/* WARNING: Removing unreachable block (ram,0x82727e2c) */
+/* WARNING: Removing unreachable block (ram,0x82727e54) */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void ___XAnimCalcParts_G__YAXPIBUXAnimParts__PIBEMMPIAUDObjAnimMat__PIBV__bitarray__0KA____Z
+               (undefined8 param_1,double param_2,undefined8 param_3,int param_4,undefined8 param_5,
+               undefined8 param_6,int param_7,undefined8 param_8)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_14();
+  int iVar1;
+  byte bVar2;
+  byte bVar3;
+  ushort uVar4;
+  uint uVar5;
+  int iVar6;
+  undefined1 auVar7 [16];
+  undefined1 auVar8 [16];
+  undefined1 auVar9 [16];
+  undefined1 auVar10 [16];
+  undefined1 auVar11 [16];
+  undefined1 auVar12 [16];
+  undefined1 auVar13 [16];
+  undefined1 auVar14 [32];
+  undefined1 auVar15 [32];
+  undefined1 auVar16 [32];
+  undefined1 auVar17 [32];
+  undefined1 auVar18 [32];
+  undefined1 auVar19 [32];
+  undefined1 auVar20 [32];
+  undefined1 auVar21 [32];
+  undefined1 auVar22 [32];
+  undefined1 auVar23 [32];
+  undefined1 auVar24 [32];
+  undefined1 auVar25 [32];
+  undefined1 auVar26 [32];
+  undefined1 auVar27 [32];
+  undefined1 auVar28 [32];
+  undefined1 auVar29 [32];
+  undefined1 auVar30 [32];
+  undefined1 auVar31 [32];
+  undefined1 auVar32 [32];
+  undefined1 auVar33 [32];
+  undefined1 auVar34 [32];
+  undefined1 auVar35 [32];
+  undefined1 auVar36 [32];
+  uint uVar37;
+  bool bVar38;
+  undefined1 auVar39 [16];
+  undefined1 auVar40 [16];
+  undefined1 auVar41 [16];
+  char *pcVar42;
+  char *pcVar43;
+  char *pcVar44;
+  uint **ppuVar45;
+  char *pcVar46;
+  char *pcVar47;
+  char *pcVar48;
+  char *pcVar49;
+  undefined8 in_r0;
+  int iVar50;
+  char cVar51;
+  __vector4 *p_Var52;
+  __vector4 *p_Var53;
+  int iVar54;
+  byte *pbVar55;
+  longlong lVar56;
+  short *psVar58;
+  longlong lVar57;
+  ushort *puVar59;
+  undefined8 in_r13;
+  uint *puVar60;
+  ulonglong uVar61;
+  ulonglong uVar62;
+  uint uVar63;
+  longlong lVar64;
+  longlong lVar65;
+  ulonglong uVar66;
+  ulonglong uVar67;
+  ulonglong uVar68;
+  ulonglong uVar69;
+  ulonglong uVar70;
+  uint uVar71;
+  undefined *puVar72;
+  ulonglong uVar73;
+  uint uVar75;
+  ulonglong uVar74;
+  uint uVar76;
+  double extraout_f1;
+  double dVar77;
+  undefined1 auVar78 [16];
+  undefined1 auVar79 [16];
+  undefined1 auVar80 [16];
+  undefined1 auVar81 [16];
+  undefined1 auVar82 [16];
+  undefined1 auVar83 [16];
+  undefined1 auVar84 [16];
+  undefined1 auVar85 [16];
+  undefined1 auVar86 [16];
+  undefined1 auVar87 [16];
+  undefined1 auVar88 [16];
+  undefined1 auVar89 [16];
+  undefined1 auVar90 [16];
+  undefined1 auVar91 [16];
+  undefined1 auVar92 [16];
+  undefined1 auVar93 [16];
+  undefined1 auVar94 [16];
+  undefined1 auVar95 [16];
+  undefined1 auVar96 [16];
+  undefined1 auVar97 [16];
+  undefined1 auVar98 [16];
+  undefined1 auVar99 [16];
+  undefined1 auVar100 [16];
+  undefined1 in_stack_00000020 [12];
+  float in_stack_0000002c;
+  int in_stack_00000034;
+  int in_stack_0000003c;
+  uint local_160;
+  uint local_154;
+  char *local_150;
+  __vector4 *local_14c;
+  char *local_148;
+  char *local_144;
+  ushort *local_140;
+  uint **local_13c;
+  char *local_138;
+  undefined *local_134;
+  char *local_130;
+  uint local_12c;
+  char *local_128;
+  uint local_124;
+  char *local_120;
+  __vector4 *local_11c;
+  byte *local_118;
+  __vector4 *local_114;
+  float local_110;
+  float local_10c;
+  int local_108;
+  uint local_104;
+  __vector4 *local_100;
+  __vector4 *local_fc;
+  longlong local_f8;
+  __vector4 *local_f0;
+  __vector4 *local_ec;
+  __vector4 *local_e8;
+  __vector4 *local_e4;
+  __vector4 *local_e0;
+  __vector4 *local_dc;
+  __vector4 *local_d8;
+  __vector4 *local_d4;
+  __vector4 *local_d0;
+  __vector4 *local_cc;
+  __vector4 *local_c8;
+  __vector4 *local_c4;
+  uint local_c0;
+  __vector4 *local_bc;
+  __vector4 *local_b8;
+  
+  iVar50 = __savegprlr_14();
+  in_stack_0000002c = (float)param_2;
+  in_stack_0000003c = (int)param_8;
+  local_150 = "c:\\t6\\code\\src\\xanim\\xanim_calc.cpp";
+  dVar77 = extraout_f1;
+  in_stack_00000034 = param_7;
+  if ((*(short *)(iVar50 + 0xe) == 0) &&
+     (cVar51 = Assert_MyHandler(0xffffffff820ee870,0x3f6,0,0xffffffff820eeb4c,0xffffffff8225c6da),
+     cVar51 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if ((dVar77 < 0.0) &&
+     (cVar51 = Assert_MyHandler(0xffffffff820ee870,0x3f7,0,0xffffffff8200b768,0xffffffff8225c6da),
+     cVar51 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if ((1.0 <= dVar77) &&
+     (cVar51 = Assert_MyHandler(0xffffffff820ee870,0x3f8,0,0xffffffff820ee0d0,0xffffffff8225c6da),
+     cVar51 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  puVar60 = (uint *)in_r13;
+  local_118 = *(byte **)(iVar50 + 0x44);
+  local_140 = *(ushort **)(iVar50 + 0x48);
+  uVar61 = ZEXT48(local_140);
+  local_104 = *(uint *)(iVar50 + 0x4c);
+  uVar76 = 0;
+  local_c0 = *(uint *)(iVar50 + 0x54);
+  local_154 = *(uint *)(iVar50 + 0x50);
+  local_114 = *(__vector4 **)(iVar50 + 0x58);
+  local_124 = *(uint *)(iVar50 + 0x5c);
+  uVar62 = (ulonglong)local_124;
+  uVar71 = (uint)*(byte *)(iVar50 + 0x18);
+  psVar58 = *(short **)(iVar50 + 0x60);
+  local_160 = 0;
+  local_144 = "(unsigned)(modelPartIndex) < (unsigned)(DOBJ_MAX_PARTS)";
+  local_148 = "modelPartIndex doesn\'t index DOBJ_MAX_PARTS\n\t%i not in [0, %i)";
+  if (uVar71 != 0) {
+    do {
+      bVar2 = *(byte *)(uVar76 + param_4);
+      if ((0x9f < bVar2) &&
+         (cVar51 = Assert_MyHandler(0xffffffff820ee870,0x415,0,0xffffffff820eea24,0xffffffff820ee9e4
+                                    ,bVar2,0xa0), cVar51 == '\0')) {
+        trapWord(0x1f,in_r0,0x16);
+      }
+      cVar51 = _testBit___bitarray__0KA___QBA_NI_Z(param_8,bVar2);
+      puVar60 = (uint *)in_r13;
+      if (cVar51 == '\0') {
+        iVar54 = (uint)bVar2 * 0x20 + param_7;
+        *(float *)(iVar54 + 0xc) = (float)((double)*(float *)(iVar54 + 0xc) + param_2);
+      }
+      uVar76 = uVar76 + 1;
+      local_160 = uVar76;
+    } while (uVar76 < uVar71);
+  }
+  local_110 = (float)dVar77;
+  iVar54 = 0;
+  dVar77 = (double)*(ushort *)(iVar50 + 0xe) * dVar77;
+  local_10c = (float)dVar77;
+  local_108 = (int)dVar77;
+  local_f8 = (longlong)local_108;
+  if (*(byte *)(iVar50 + 0x24) != 0) {
+    do {
+      if ((*psVar58 == DAT_83b904a6) &&
+         (iVar1 = (int)((double)*(ushort *)(iVar50 + 0xe) * (double)*(float *)(psVar58 + 2)),
+         local_f8 = (longlong)iVar1, iVar1 + -1 == local_108)) {
+        local_f8 = (longlong)local_108;
+        local_10c = (float)local_f8;
+        break;
+      }
+      iVar54 = iVar54 + 1;
+      psVar58 = psVar58 + 4;
+    } while (iVar54 < (int)(uint)*(byte *)(iVar50 + 0x24));
+  }
+  uVar76 = *puVar60;
+  lVar64 = (ulonglong)uVar76 + 0x2070;
+  XMemSet(lVar64,0,0x19a0);
+  local_13c = &g_bitArrayMaskLookup;
+  local_128 = "c:\\t6\\code\\src\\universal\\../qcommon/bitarray.h";
+  local_120 = "(pos < BIT_COUNT)";
+  local_130 = "pos < BIT_COUNT";
+  local_138 = "%s";
+  uVar71 = *(byte *)(iVar50 + 0x19) + uVar71;
+  iVar54 = (int)lVar64;
+  if (local_160 < uVar71) {
+    uVar63 = local_160;
+    do {
+      bVar2 = *(byte *)(uVar63 + param_4);
+      uVar67 = (ulonglong)bVar2;
+      if ((0x9f < uVar67) &&
+         (cVar51 = Assert_MyHandler(local_150,0x452,0,local_144,local_148,uVar67,0xa0),
+         cVar51 == '\0')) {
+        trapWord(0x1f,in_r0,0x16);
+      }
+      uVar4 = *(ushort *)uVar61;
+      uVar73 = (ulonglong)uVar4;
+      lVar57 = uVar61 + 2;
+      lVar65 = (uVar67 + 0x5a0) * 4 + lVar64;
+      if (uVar4 < 0x40) {
+        uVar61 = uVar73 * 2 + lVar57 + 2;
+        if ((0x9f < uVar67) &&
+           (cVar51 = Assert_MyHandler(0xffffffff82002974,0x6d,0,0xffffffff8200294c,
+                                      0xffffffff82002960,0xffffffff82002964), cVar51 == '\0')) {
+          trapWord(0x1f,in_r0,0x16);
+        }
+        if ((*(uint *)((bVar2 >> 3 & 0x1ffffffc) + in_stack_0000003c) &
+            *(uint *)((int)&g_bitArrayMaskLookup + (int)((uVar67 & 0x1f) << 2))) == 0) {
+          ___XAnim_GetTimeIndex_G__YAXPIBUXAnimTime__PIBGHPIAHPIAM_Z
+                    (&local_110,lVar57,uVar73,&local_14c,lVar65);
+LAB_82725f90:
+          bVar38 = true;
+        }
+        else {
+          bVar38 = false;
+        }
+      }
+      else {
+        lVar56 = (longlong)((int)(uVar4 - 1) >> 8);
+        uVar61 = (lVar56 + 2U & 0x7fffffff) * 2 + lVar57;
+        if ((0x9f < uVar67) &&
+           (cVar51 = Assert_MyHandler(0xffffffff82002974,0x6d,0,0xffffffff8200294c,
+                                      0xffffffff82002960,0xffffffff82002964), cVar51 == '\0')) {
+          trapWord(0x1f,in_r0,0x16);
+        }
+        if ((*(uint *)((bVar2 >> 3 & 0x1ffffffc) + in_stack_0000003c) &
+            *(uint *)((int)&g_bitArrayMaskLookup + (int)((uVar67 & 0x1f) << 2))) == 0) {
+          ___XAnim_GetTimeIndex_G__YAXPIBUXAnimTime__PIBGHPIAHPIAM_Z
+                    (&local_110,lVar57,lVar56 + 1,&local_134,&local_110);
+          uVar69 = ZEXT48(local_134);
+          uVar67 = uVar69 & 0xffffff;
+          puVar72 = (undefined *)((int)uVar67 * 0x100);
+          lVar57 = uVar73 + uVar67 * -0x100;
+          if (0x100 < (int)lVar57) {
+            lVar57 = 0x100;
+          }
+          local_134 = puVar72;
+          ___XAnim_GetTimeIndex_G__YAXPIBUXAnimTime__PIBGHPIAHPIAM_Z
+                    (&local_110,(uVar69 & 0x7fffff) * 0x200 + uVar62,lVar57,&local_14c,lVar65);
+          uVar62 = uVar73 * 2 + uVar62 + 2;
+          local_14c = (__vector4 *)(puVar72 + (int)local_14c);
+          goto LAB_82725f90;
+        }
+        bVar38 = false;
+        uVar62 = uVar73 * 2 + uVar62 + 2;
+      }
+      *(bool *)(iVar54 + 0x1900 + (uint)bVar2) = bVar38;
+      if (((bVar38) &&
+          (lVar57 = (ZEXT48(local_14c) & 0x7fffffff) * 2 + (ulonglong)local_154,
+          *(int *)((uint)bVar2 * 4 + iVar54) = (int)lVar57, lVar57 == 0)) &&
+         (cVar51 = Assert_MyHandler(local_150,0x462,0,0xffffffff820eeb24,0xffffffff8225c6da),
+         cVar51 == '\0')) {
+        trapWord(0x1f,in_r0,0x16);
+      }
+      uVar63 = uVar63 + 1;
+      local_154 = (uint)uVar4 * 2 + local_154 + 2;
+    } while (uVar63 < uVar71);
+    local_124 = (uint)uVar62;
+    local_140 = (ushort *)uVar61;
+  }
+  local_d4 = &g_unpackSimpleQuatRotateAdd;
+  local_14c = &g_unpackQuatRotatePerm;
+  local_b8 = &g_unpackSimpleQuatRotatePerm;
+  local_bc = &g_unpackMulSimpleQuat;
+  local_134 = &DAT_820ee8a0;
+  local_dc = &g_unpackAddSimpleQuat;
+  local_cc = &g_unpackAndSimpleQuat;
+  local_e4 = &g_unpackSignBitSimpleQuat;
+  local_c4 = &g_packedMaskSimpleQuat;
+  local_f0 = &g_unpackSimpleQuatRotateMask;
+  local_fc = &g_unpackSignShiftQuat;
+  local_c8 = &g_unpackShiftSimpleQuat;
+  local_11c = &g_unpackQuatSignBit;
+  if (local_160 < uVar71) {
+    p_Var52 = &g_unpackQuatSignBit;
+    uVar63 = local_160;
+    do {
+      bVar2 = *(byte *)(uVar63 + param_4);
+      if ((0x9f < bVar2) &&
+         (cVar51 = Assert_MyHandler(local_150,0x46b,0,local_144,local_148,bVar2,0xa0),
+         p_Var52 = local_11c, cVar51 == '\0')) {
+        trapWord(0x1f,in_r0,0x16);
+      }
+      puVar72 = local_134;
+      iVar1 = in_stack_00000034;
+      if (*(char *)(uVar76 + 0x3970 + (uint)bVar2) != '\0') {
+        uVar5 = *(uint *)((uint)bVar2 * 4 + iVar54);
+        uVar75 = (bVar2 + 0x28) * 0x10 + iVar54;
+        uVar37 = (bVar2 + 200) * 0x10 + iVar54;
+        auVar80._0_8_ = 0;
+        auVar80._8_8_ = (ulonglong)uVar5 & 0xf;
+        auVar98 = *(undefined1 (*) [16])(uVar5 & 0xfffffff0) << auVar80 * (undefined1  [16])0x8;
+        *(undefined1 (*) [16])(uVar75 & 0xfffffff0) = auVar98;
+        auVar93 = _g_one;
+        auVar80 = auVar98 >> ZEXT116(0x60);
+        auVar96 = auVar80 & (undefined1  [16])0xffffffff | auVar80 << 0x20 |
+                  (auVar80 & (undefined1  [16])0xffffffff) << 0x40 | auVar80 << 0x60;
+        auVar80 = (auVar98 & *(undefined1 (*) [16])((uint)p_Var52 & 0xfffffff0)) >> ZEXT116(0x60);
+        *(undefined1 (*) [16])(uVar75 & 0xfffffff0) = auVar96;
+        auVar95 = vectorShiftRightWord(auVar96,_g_unpackShiftSimpleQuat);
+        *(undefined1 (*) [16])(uVar75 & 0xfffffff0) = auVar95;
+        auVar96 = auVar95 & _g_packedMaskSimpleQuat;
+        auVar98 = vectorShiftLeftIntegerWord(auVar95,_g_unpackSignShiftQuat);
+        auVar95 = auVar95 & _g_unpackSimpleQuatRotateMask;
+        *(undefined1 (*) [16])(uVar75 & 0xfffffff0) = auVar96;
+        auVar96 = vectorAddUnsignedWordSaturate(auVar96,_g_packMantissa);
+        auVar96 = vectorSubtractUnsignedWordSaturate(auVar96,auVar98 & _g_unpackSignBitSimpleQuat);
+        *(undefined1 (*) [16])(uVar75 & 0xfffffff0) = auVar96;
+        auVar96 = auVar96 & _g_unpackAndSimpleQuat;
+        *(undefined1 (*) [16])(uVar75 & 0xfffffff0) = auVar96;
+        auVar96 = vectorAddFloatingPoint(auVar96,_g_unpackAddSimpleQuat);
+        *(undefined1 (*) [16])(uVar75 & 0xfffffff0) = auVar96;
+        auVar98 = vectorMultiplyFloatingPoint(auVar96,_g_unpackMulSimpleQuat);
+        auVar96 = vectorDotProduct4FloatingPoint(auVar98,auVar98);
+        auVar96 = vectorReciprocalSquareRootEstimateFloatingPoint(auVar96);
+        auVar96 = vectorMultiplyFloatingPoint(auVar98,auVar96);
+        auVar96 = vectorMultiplyFloatingPoint
+                            (auVar96,auVar80 & (undefined1  [16])0xffffffff | auVar80 << 0x20 |
+                                     (auVar80 & (undefined1  [16])0xffffffff) << 0x40 |
+                                     auVar80 << 0x60 | auVar93);
+        *(undefined1 (*) [16])(uVar75 & 0xfffffff0) = auVar96;
+        auVar80 = vectorPermute(auVar95,auVar95,_g_unpackQuatRotatePerm);
+        auVar93 = vectorPermute(auVar96,auVar96,_g_unpackSimpleQuatRotatePerm);
+        auVar80 = vectorAddUnsignedWordSaturate(_g_unpackSimpleQuatRotateAdd,auVar80);
+        auVar80 = vectorPermute(auVar96,auVar93,auVar80);
+        *(undefined1 (*) [16])(uVar75 & 0xfffffff0) = auVar80;
+        uVar61 = (ulonglong)*(uint *)((uint)bVar2 * 4 + iVar54) + 2;
+        auVar93._0_8_ = 0;
+        auVar93._8_8_ = uVar61 & 0xf;
+        auVar98 = *(undefined1 (*) [16])((uint)uVar61 & 0xfffffff0) <<
+                  auVar93 * (undefined1  [16])0x8;
+        auVar80 = auVar98 >> ZEXT116(0x60);
+        auVar96 = auVar80 & (undefined1  [16])0xffffffff | auVar80 << 0x20 |
+                  (auVar80 & (undefined1  [16])0xffffffff) << 0x40 | auVar80 << 0x60;
+        *(undefined1 (*) [16])(uVar37 & 0xfffffff0) = auVar98;
+        auVar93 = _g_one;
+        auVar80 = *(undefined1 (*) [16])((uint)p_Var52 & 0xfffffff0);
+        *(undefined1 (*) [16])(uVar37 & 0xfffffff0) = auVar96;
+        auVar80 = (auVar98 & auVar80) >> ZEXT116(0x60);
+        auVar95 = vectorShiftRightWord(auVar96,_g_unpackShiftSimpleQuat);
+        *(undefined1 (*) [16])(uVar37 & 0xfffffff0) = auVar95;
+        auVar96 = auVar95 & _g_packedMaskSimpleQuat;
+        auVar98 = vectorShiftLeftIntegerWord(auVar95,_g_unpackSignShiftQuat);
+        auVar95 = auVar95 & _g_unpackSimpleQuatRotateMask;
+        *(undefined1 (*) [16])(uVar37 & 0xfffffff0) = auVar96;
+        auVar96 = vectorAddUnsignedWordSaturate(auVar96,_g_packMantissa);
+        auVar96 = vectorSubtractUnsignedWordSaturate(auVar96,auVar98 & _g_unpackSignBitSimpleQuat);
+        *(undefined1 (*) [16])(uVar37 & 0xfffffff0) = auVar96;
+        auVar96 = auVar96 & _g_unpackAndSimpleQuat;
+        *(undefined1 (*) [16])(uVar37 & 0xfffffff0) = auVar96;
+        auVar96 = vectorAddFloatingPoint(auVar96,_g_unpackAddSimpleQuat);
+        *(undefined1 (*) [16])(uVar37 & 0xfffffff0) = auVar96;
+        auVar98 = vectorMultiplyFloatingPoint(auVar96,_g_unpackMulSimpleQuat);
+        auVar96 = vectorDotProduct4FloatingPoint(auVar98,auVar98);
+        auVar96 = vectorReciprocalSquareRootEstimateFloatingPoint(auVar96);
+        auVar96 = vectorMultiplyFloatingPoint(auVar98,auVar96);
+        auVar96 = vectorMultiplyFloatingPoint
+                            (auVar96,auVar80 & (undefined1  [16])0xffffffff | auVar80 << 0x20 |
+                                     (auVar80 & (undefined1  [16])0xffffffff) << 0x40 |
+                                     auVar80 << 0x60 | auVar93);
+        *(undefined1 (*) [16])(uVar37 & 0xfffffff0) = auVar96;
+        auVar80 = vectorPermute(auVar95,auVar95,_g_unpackQuatRotatePerm);
+        auVar93 = vectorPermute(auVar96,auVar96,_g_unpackSimpleQuatRotatePerm);
+        auVar80 = vectorAddUnsignedWordSaturate(_g_unpackSimpleQuatRotateAdd,auVar80);
+        auVar80 = vectorPermute(auVar96,auVar93,auVar80);
+        *(undefined1 (*) [16])(uVar37 & 0xfffffff0) = auVar80;
+      }
+      uVar63 = uVar63 + 1;
+    } while (uVar63 < uVar71);
+    do {
+      bVar2 = *(byte *)(local_160 + param_4);
+      uVar61 = (ulonglong)bVar2;
+      if ((0x9f < uVar61) &&
+         (cVar51 = Assert_MyHandler(local_150,0x477,0,local_144,local_148,uVar61,0xa0),
+         cVar51 == '\0')) {
+        trapWord(0x1f,in_r0,0x16);
+      }
+      if (*(char *)(uVar76 + 0x3970 + (uint)bVar2) != '\0') {
+        auVar80 = ZEXT416(0xffffffff);
+        auVar80 = auVar80 | auVar80 << 0x20 | auVar80 << 0x40 | auVar80 << 0x60;
+        auVar99 = vectorShiftLeftIntegerWord(auVar80,auVar80);
+        auVar95 = *(undefined1 (*) [16])((bVar2 + 0x28) * 0x10 + iVar54 & 0xfffffff0);
+        auVar84 = vectorSubtractFloatingPoint
+                            (*(undefined1 (*) [16])((bVar2 + 200) * 0x10 + iVar54 & 0xfffffff0),
+                             auVar95);
+        auVar83 = *(undefined1 (*) [16])((uint)bVar2 * 0x20 + iVar1 & 0xfffffff0);
+        uVar61 = (uVar61 + 0x5a0) * 4 + lVar64;
+        auVar96._0_8_ = 0;
+        auVar96._8_8_ = uVar61 & 0xf;
+        auVar98._0_12_ = in_stack_00000020;
+        auVar98._12_4_ = in_stack_0000002c;
+        auVar80 = (*(undefined1 (*) [16])((uint)uVar61 & 0xfffffff0) <<
+                  auVar96 * (undefined1  [16])0x8) >> ZEXT116(0x60);
+        auVar93 = (auVar98 << ((uint)&stack0x0000002c & 0xf) * 8) >> ZEXT116(0x60);
+        auVar80 = vectorMultiplyAddFloatingPoint
+                            (auVar80 & (undefined1  [16])0xffffffff | auVar80 << 0x20 |
+                             (auVar80 & (undefined1  [16])0xffffffff) << 0x40 | auVar80 << 0x60,
+                             auVar84,auVar95);
+        auVar96 = vectorDotProduct4FloatingPoint(auVar80,auVar83);
+        auVar96 = vectorCompareGreaterThanFloatingPoint
+                            (*(undefined1 (*) [16])((uint)puVar72 & 0xfffffff0),auVar96);
+        auVar80 = vectorConditionalSelect(auVar80,auVar80 ^ auVar99,auVar96);
+        auVar80 = vectorMultiplyAddFloatingPoint
+                            (auVar93 & (undefined1  [16])0xffffffff | auVar93 << 0x20 |
+                             (auVar93 & (undefined1  [16])0xffffffff) << 0x40 | auVar93 << 0x60,
+                             auVar80,auVar83);
+        *(undefined1 (*) [16])((uint)bVar2 * 0x20 + iVar1 & 0xfffffff0) = auVar80;
+      }
+      local_160 = local_160 + 1;
+    } while (local_160 < uVar71);
+  }
+  uVar71 = *(byte *)(iVar50 + 0x1a) + uVar71;
+  if (local_160 < uVar71) {
+    uVar63 = local_160;
+    do {
+      bVar2 = *(byte *)(uVar63 + param_4);
+      uVar61 = (ulonglong)bVar2;
+      if ((0x9f < uVar61) &&
+         (cVar51 = Assert_MyHandler(local_150,0x48d,0,local_144,local_148,uVar61,0xa0),
+         cVar51 == '\0')) {
+        trapWord(0x1f,in_r0,0x16);
+      }
+      lVar57 = (uVar61 + 0x5a0) * 4 + lVar64;
+      uVar4 = *local_140;
+      puVar59 = local_140 + 1;
+      if (uVar4 < 0x40) {
+        local_140 = puVar59 + uVar4 + 1;
+        if ((0x9f < uVar61) &&
+           (cVar51 = Assert_MyHandler(local_128,0x6d,0,local_120,local_138,local_130),
+           cVar51 == '\0')) {
+          trapWord(0x1f,in_r0,0x16);
+        }
+        if ((*(uint *)((bVar2 >> 3 & 0x1ffffffc) + in_stack_0000003c) &
+            *(uint *)((int)((uVar61 & 0x1f) << 2) + (int)local_13c)) == 0) {
+          ___XAnim_GetTimeIndex_G__YAXPIBUXAnimTime__PIBGHPIAHPIAM_Z
+                    (&local_110,puVar59,(ulonglong)uVar4,&local_100,lVar57);
+LAB_827265d4:
+          bVar38 = true;
+        }
+        else {
+          bVar38 = false;
+        }
+      }
+      else {
+        iVar1 = (int)(uVar4 - 1) >> 8;
+        local_140 = puVar59 + iVar1 + 2;
+        if ((0x9f < uVar61) &&
+           (cVar51 = Assert_MyHandler(local_128,0x6d,0,local_120,local_138,local_130),
+           cVar51 == '\0')) {
+          trapWord(0x1f,in_r0,0x16);
+        }
+        if ((*(uint *)((bVar2 >> 3 & 0x1ffffffc) + in_stack_0000003c) &
+            *(uint *)((int)((uVar61 & 0x1f) << 2) + (int)local_13c)) == 0) {
+          ___XAnim_GetTimeIndex_G__YAXPIBUXAnimTime__PIBGHPIAHPIAM_Z
+                    (&local_110,puVar59,iVar1 + 1,&local_12c,&local_110);
+          uVar5 = local_124;
+          uVar62 = (ulonglong)local_12c;
+          uVar61 = uVar62 & 0xffffff;
+          uVar75 = (int)uVar61 * 0x100;
+          lVar65 = (ulonglong)uVar4 + uVar61 * -0x100;
+          if (0x100 < (int)lVar65) {
+            lVar65 = 0x100;
+          }
+          local_12c = uVar75;
+          ___XAnim_GetTimeIndex_G__YAXPIBUXAnimTime__PIBGHPIAHPIAM_Z
+                    (&local_110,(uVar62 & 0x7fffff) * 0x200 + (ulonglong)local_124,lVar65,&local_100
+                     ,lVar57);
+          local_100 = local_100 + uVar75;
+          local_124 = (uVar4 + 1) * 2 + uVar5;
+          goto LAB_827265d4;
+        }
+        bVar38 = false;
+        local_124 = (uVar4 + 1) * 2 + local_124;
+      }
+      *(bool *)(iVar54 + 0x1900 + (uint)bVar2) = bVar38;
+      if (bVar38) {
+        lVar57 = (ZEXT48(local_100) & 0x3fffffff) * 4 + ZEXT48(local_114);
+        *(int *)((uint)bVar2 * 4 + iVar54) = (int)lVar57;
+        dataCacheBlockTouch(lVar57);
+      }
+      uVar63 = uVar63 + 1;
+      local_114 = (__vector4 *)((uVar4 + 1) * 4 + (int)local_114);
+    } while (uVar63 < uVar71);
+  }
+  p_Var52 = local_fc;
+  local_114 = &g_unpackQuatRotateAdd;
+  local_ec = &g_unpackMulQuat;
+  local_100 = &g_unpackAddQuat;
+  local_d0 = &g_unpackAndQuat;
+  local_d8 = &g_unpackSignBitQuat;
+  local_e0 = &g_packedMaskQuat;
+  local_f8 = CONCAT44(&g_unpackQuatRotateMask,local_f8._4_4_);
+  local_e8 = &g_unpackShiftQuat;
+  if (local_160 < uVar71) {
+    uVar63 = local_160;
+    p_Var53 = local_11c;
+    do {
+      bVar2 = *(byte *)(uVar63 + param_4);
+      if ((0x9f < bVar2) &&
+         (cVar51 = Assert_MyHandler(local_150,0x4a6,0,local_144,local_148,bVar2,0xa0),
+         p_Var53 = local_11c, cVar51 == '\0')) {
+        trapWord(0x1f,in_r0,0x16);
+      }
+      puVar72 = local_134;
+      iVar1 = in_stack_00000034;
+      if (*(char *)(uVar76 + 0x3970 + (uint)bVar2) != '\0') {
+        uVar5 = *(uint *)((uint)bVar2 * 4 + iVar54);
+        uVar75 = (bVar2 + 0x28) * 0x10 + iVar54;
+        uVar37 = (bVar2 + 200) * 0x10 + iVar54;
+        auVar95._0_8_ = 0;
+        auVar95._8_8_ = (ulonglong)uVar5 & 0xf;
+        auVar98 = *(undefined1 (*) [16])(uVar5 & 0xfffffff0) << auVar95 * (undefined1  [16])0x8;
+        *(undefined1 (*) [16])(uVar75 & 0xfffffff0) = auVar98;
+        auVar93 = _g_one;
+        auVar80 = auVar98 >> ZEXT116(0x60);
+        auVar96 = auVar80 & (undefined1  [16])0xffffffff | auVar80 << 0x20 |
+                  (auVar80 & (undefined1  [16])0xffffffff) << 0x40 | auVar80 << 0x60;
+        auVar80 = (auVar98 & *(undefined1 (*) [16])((uint)p_Var53 & 0xfffffff0)) >> ZEXT116(0x60);
+        *(undefined1 (*) [16])(uVar75 & 0xfffffff0) = auVar96;
+        auVar98 = vectorShiftRightWord(auVar96,_g_unpackShiftQuat);
+        *(undefined1 (*) [16])(uVar75 & 0xfffffff0) = auVar98;
+        auVar95 = auVar98 & _g_unpackQuatRotateMask;
+        auVar96 = auVar98 & _g_packedMaskQuat;
+        auVar83 = *(undefined1 (*) [16])((uint)p_Var52 & 0xfffffff0);
+        *(undefined1 (*) [16])(uVar75 & 0xfffffff0) = auVar96;
+        auVar98 = vectorShiftLeftIntegerWord(auVar98,auVar83);
+        auVar96 = vectorAddUnsignedWordSaturate(auVar96,_g_packMantissa);
+        auVar96 = vectorSubtractUnsignedWordSaturate(auVar96,auVar98 & _g_unpackSignBitQuat);
+        *(undefined1 (*) [16])(uVar75 & 0xfffffff0) = auVar96;
+        auVar96 = auVar96 & _g_unpackAndQuat;
+        *(undefined1 (*) [16])(uVar75 & 0xfffffff0) = auVar96;
+        auVar96 = vectorAddFloatingPoint(auVar96,_g_unpackAddQuat);
+        *(undefined1 (*) [16])(uVar75 & 0xfffffff0) = auVar96;
+        auVar98 = vectorMultiplyFloatingPoint(auVar96,_g_unpackMulQuat);
+        auVar96 = vectorDotProduct4FloatingPoint(auVar98,auVar98);
+        auVar96 = vectorReciprocalSquareRootEstimateFloatingPoint(auVar96);
+        auVar96 = vectorMultiplyFloatingPoint(auVar98,auVar96);
+        auVar93 = vectorMultiplyFloatingPoint
+                            (auVar96,auVar80 & (undefined1  [16])0xffffffff | auVar80 << 0x20 |
+                                     (auVar80 & (undefined1  [16])0xffffffff) << 0x40 |
+                                     auVar80 << 0x60 | auVar93);
+        *(undefined1 (*) [16])(uVar75 & 0xfffffff0) = auVar93;
+        auVar80 = vectorPermute(auVar95,auVar95,_g_unpackQuatRotatePerm);
+        auVar80 = vectorAddUnsignedWordSaturate(_g_unpackQuatRotateAdd,auVar80);
+        auVar80 = vectorPermute(auVar93,auVar93,auVar80);
+        *(undefined1 (*) [16])(uVar75 & 0xfffffff0) = auVar80;
+        uVar61 = (ulonglong)*(uint *)((uint)bVar2 * 4 + iVar54) + 4;
+        auVar83._0_8_ = 0;
+        auVar83._8_8_ = uVar61 & 0xf;
+        auVar98 = *(undefined1 (*) [16])((uint)uVar61 & 0xfffffff0) <<
+                  auVar83 * (undefined1  [16])0x8;
+        *(undefined1 (*) [16])(uVar37 & 0xfffffff0) = auVar98;
+        auVar93 = _g_one;
+        auVar80 = auVar98 >> ZEXT116(0x60);
+        auVar96 = auVar80 & (undefined1  [16])0xffffffff | auVar80 << 0x20 |
+                  (auVar80 & (undefined1  [16])0xffffffff) << 0x40 | auVar80 << 0x60;
+        auVar80 = (auVar98 & *(undefined1 (*) [16])((uint)p_Var53 & 0xfffffff0)) >> ZEXT116(0x60);
+        *(undefined1 (*) [16])(uVar37 & 0xfffffff0) = auVar96;
+        auVar95 = vectorShiftRightWord(auVar96,_g_unpackShiftQuat);
+        *(undefined1 (*) [16])(uVar37 & 0xfffffff0) = auVar95;
+        auVar96 = auVar95 & _g_packedMaskQuat;
+        auVar98 = vectorShiftLeftIntegerWord
+                            (auVar95,*(undefined1 (*) [16])((uint)p_Var52 & 0xfffffff0));
+        auVar95 = auVar95 & _g_unpackQuatRotateMask;
+        *(undefined1 (*) [16])(uVar37 & 0xfffffff0) = auVar96;
+        auVar96 = vectorAddUnsignedWordSaturate(auVar96,_g_packMantissa);
+        auVar96 = vectorSubtractUnsignedWordSaturate(auVar96,auVar98 & _g_unpackSignBitQuat);
+        *(undefined1 (*) [16])(uVar37 & 0xfffffff0) = auVar96;
+        auVar96 = auVar96 & _g_unpackAndQuat;
+        *(undefined1 (*) [16])(uVar37 & 0xfffffff0) = auVar96;
+        auVar96 = vectorAddFloatingPoint(auVar96,_g_unpackAddQuat);
+        *(undefined1 (*) [16])(uVar37 & 0xfffffff0) = auVar96;
+        auVar96 = vectorMultiplyFloatingPoint(auVar96,_g_unpackMulQuat);
+        auVar98 = vectorDotProduct4FloatingPoint(auVar96,auVar96);
+        auVar98 = vectorReciprocalSquareRootEstimateFloatingPoint(auVar98);
+        auVar96 = vectorMultiplyFloatingPoint(auVar96,auVar98);
+        auVar93 = vectorMultiplyFloatingPoint
+                            (auVar96,auVar80 & (undefined1  [16])0xffffffff | auVar80 << 0x20 |
+                                     (auVar80 & (undefined1  [16])0xffffffff) << 0x40 |
+                                     auVar80 << 0x60 | auVar93);
+        *(undefined1 (*) [16])(uVar37 & 0xfffffff0) = auVar93;
+        auVar80 = vectorPermute(auVar95,auVar95,_g_unpackQuatRotatePerm);
+        auVar80 = vectorAddUnsignedWordSaturate(_g_unpackQuatRotateAdd,auVar80);
+        auVar80 = vectorPermute(auVar93,auVar93,auVar80);
+        *(undefined1 (*) [16])(uVar37 & 0xfffffff0) = auVar80;
+      }
+      uVar63 = uVar63 + 1;
+    } while (uVar63 < uVar71);
+    do {
+      bVar2 = *(byte *)(local_160 + param_4);
+      uVar61 = (ulonglong)bVar2;
+      if ((0x9f < uVar61) &&
+         (cVar51 = Assert_MyHandler(local_150,0x4b2,0,local_144,local_148,uVar61,0xa0),
+         cVar51 == '\0')) {
+        trapWord(0x1f,in_r0,0x16);
+      }
+      if (*(char *)(uVar76 + 0x3970 + (uint)bVar2) != '\0') {
+        auVar80 = ZEXT416(0xffffffff);
+        auVar80 = auVar80 | auVar80 << 0x20 | auVar80 << 0x40 | auVar80 << 0x60;
+        auVar83 = vectorShiftLeftIntegerWord(auVar80,auVar80);
+        auVar96 = *(undefined1 (*) [16])((bVar2 + 0x28) * 0x10 + iVar54 & 0xfffffff0);
+        auVar95 = vectorSubtractFloatingPoint
+                            (*(undefined1 (*) [16])((bVar2 + 200) * 0x10 + iVar54 & 0xfffffff0),
+                             auVar96);
+        auVar98 = *(undefined1 (*) [16])((uint)bVar2 * 0x20 + iVar1 & 0xfffffff0);
+        uVar61 = (uVar61 + 0x5a0) * 4 + lVar64;
+        auVar84._0_8_ = 0;
+        auVar84._8_8_ = uVar61 & 0xf;
+        auVar99._0_12_ = in_stack_00000020;
+        auVar99._12_4_ = in_stack_0000002c;
+        auVar80 = (*(undefined1 (*) [16])((uint)uVar61 & 0xfffffff0) <<
+                  auVar84 * (undefined1  [16])0x8) >> ZEXT116(0x60);
+        auVar93 = (auVar99 << ((uint)&stack0x0000002c & 0xf) * 8) >> ZEXT116(0x60);
+        auVar80 = vectorMultiplyAddFloatingPoint
+                            (auVar80 & (undefined1  [16])0xffffffff | auVar80 << 0x20 |
+                             (auVar80 & (undefined1  [16])0xffffffff) << 0x40 | auVar80 << 0x60,
+                             auVar95,auVar96);
+        auVar96 = vectorDotProduct4FloatingPoint(auVar80,auVar98);
+        auVar96 = vectorCompareGreaterThanFloatingPoint
+                            (*(undefined1 (*) [16])((uint)puVar72 & 0xfffffff0),auVar96);
+        auVar80 = vectorConditionalSelect(auVar80,auVar80 ^ auVar83,auVar96);
+        auVar80 = vectorMultiplyAddFloatingPoint
+                            (auVar93 & (undefined1  [16])0xffffffff | auVar93 << 0x20 |
+                             (auVar93 & (undefined1  [16])0xffffffff) << 0x40 | auVar93 << 0x60,
+                             auVar80,auVar98);
+        *(undefined1 (*) [16])((uint)bVar2 * 0x20 + iVar1 & 0xfffffff0) = auVar80;
+      }
+      local_160 = local_160 + 1;
+    } while (local_160 < uVar71);
+  }
+  pcVar46 = local_120;
+  pcVar44 = local_128;
+  pcVar43 = local_130;
+  pcVar42 = local_138;
+  ppuVar45 = local_13c;
+  uVar71 = *(byte *)(iVar50 + 0x1b) + uVar71;
+  if (local_160 < uVar71) {
+    uVar73 = (ulonglong)local_154;
+    uVar62 = (ulonglong)local_124;
+    uVar61 = (ulonglong)local_154;
+    uVar67 = ZEXT48(local_140);
+    uVar63 = local_160;
+    do {
+      bVar2 = *(byte *)(uVar63 + param_4);
+      uVar69 = (ulonglong)bVar2;
+      if ((0x9f < uVar69) &&
+         (cVar51 = Assert_MyHandler(local_150,0x4c7,0,local_144,local_148,uVar69,0xa0),
+         cVar51 == '\0')) {
+        trapWord(0x1f,in_r0,0x16);
+      }
+      uVar4 = *(ushort *)uVar67;
+      uVar74 = (ulonglong)uVar4;
+      lVar57 = uVar67 + 2;
+      lVar65 = (uVar69 + 0x5a0) * 4 + lVar64;
+      if (uVar4 < 0x40) {
+        uVar67 = (uVar74 + 1) * 2 + lVar57;
+        if ((0x9f < uVar69) &&
+           (cVar51 = Assert_MyHandler(pcVar44,0x6d,0,pcVar46,pcVar42,pcVar43), cVar51 == '\0')) {
+          trapWord(0x1f,in_r0,0x16);
+        }
+        if ((*(uint *)((bVar2 >> 3 & 0x1ffffffc) + in_stack_0000003c) &
+            *(uint *)((int)((uVar69 & 0x1f) << 2) + (int)ppuVar45)) == 0) {
+          ___XAnim_GetTimeIndex_G__YAXPIBUXAnimTime__PIBGHPIAHPIAM_Z
+                    (&local_110,lVar57,uVar74,&local_154,lVar65);
+          uVar73 = (ulonglong)local_154;
+LAB_82726b8c:
+          bVar38 = true;
+        }
+        else {
+          bVar38 = false;
+        }
+      }
+      else {
+        lVar56 = (longlong)((int)(uVar4 - 1) >> 8);
+        uVar67 = (lVar56 + 2U & 0x7fffffff) * 2 + lVar57;
+        if ((0x9f < uVar69) &&
+           (cVar51 = Assert_MyHandler(pcVar44,0x6d,0,pcVar46,pcVar42,pcVar43), cVar51 == '\0')) {
+          trapWord(0x1f,in_r0,0x16);
+        }
+        if ((*(uint *)((bVar2 >> 3 & 0x1ffffffc) + in_stack_0000003c) &
+            *(uint *)((int)((uVar69 & 0x1f) << 2) + (int)ppuVar45)) == 0) {
+          ___XAnim_GetTimeIndex_G__YAXPIBUXAnimTime__PIBGHPIAHPIAM_Z
+                    (&local_110,lVar57,lVar56 + 1,&local_12c,&local_110);
+          uVar69 = (ulonglong)local_12c;
+          uVar73 = uVar69 & 0xffffff;
+          lVar56 = uVar73 * 0x100;
+          lVar57 = uVar74 + uVar73 * -0x100;
+          local_12c = (uint)lVar56;
+          if (0x100 < (int)lVar57) {
+            lVar57 = 0x100;
+          }
+          ___XAnim_GetTimeIndex_G__YAXPIBUXAnimTime__PIBGHPIAHPIAM_Z
+                    (&local_110,(uVar69 & 0x7fffff) * 0x200 + uVar62,lVar57,&local_154,lVar65);
+          uVar73 = lVar56 + (ulonglong)local_154;
+          local_154 = (uint)uVar73;
+          uVar62 = (uVar74 + 1) * 2 + uVar62;
+          goto LAB_82726b8c;
+        }
+        bVar38 = false;
+        uVar62 = (uVar74 + 1) * 2 + uVar62;
+      }
+      *(bool *)(iVar54 + 0x1900 + (uint)bVar2) = bVar38;
+      if (bVar38) {
+        *(int *)((uint)bVar2 * 4 + iVar54) =
+             (int)((uVar73 + (uVar73 & 0x7fffffff) * 2 & 0xffffffff) << 1) + (int)uVar61;
+      }
+      uVar63 = uVar63 + 1;
+      uVar61 = (uVar74 + 1) * 6 + uVar61;
+    } while (uVar63 < uVar71);
+    local_154 = (uint)uVar61;
+    local_124 = (uint)uVar62;
+    local_140 = (ushort *)uVar67;
+  }
+  if (local_160 < uVar71) {
+    auVar80 = _addVec;
+    auVar93 = _shiftLeftOneBit;
+    auVar96 = _XYxW;
+    auVar98 = _XxZW;
+    auVar95 = _shiftRightSixBits;
+    auVar83 = _shiftRightSevenBits;
+    auVar84 = _g_zero;
+    auVar99 = _g_one;
+    auVar94 = _andMask;
+    uVar63 = local_160;
+    do {
+      bVar2 = *(byte *)(uVar63 + param_4);
+      if ((0x9f < bVar2) &&
+         (cVar51 = Assert_MyHandler(local_150,0x4df,0,local_144,local_148,bVar2,0xa0),
+         auVar80 = _addVec, auVar93 = _shiftLeftOneBit, auVar96 = _XYxW, auVar98 = _XxZW,
+         auVar95 = _shiftRightSixBits, auVar83 = _shiftRightSevenBits, auVar84 = _g_zero,
+         auVar99 = _g_one, auVar94 = _andMask, cVar51 == '\0')) {
+        trapWord(0x1f,in_r0,0x16);
+      }
+      puVar72 = local_134;
+      iVar1 = in_stack_00000034;
+      auVar81 = _signMask;
+      auVar86 = _fooMaskVec;
+      auVar92 = _subVec;
+      auVar82 = _mulVec;
+      if (*(char *)(uVar76 + 0x3970 + (uint)bVar2) != '\0') {
+        auVar97 = vectorSubtractFloatingPoint(auVar84,auVar99);
+        auVar91 = ZEXT416(1);
+        auVar78 = ZEXT416(0);
+        auVar100 = auVar78 | auVar78 << 0x20 | auVar78 << 0x40 | auVar78 << 0x60;
+        puVar59 = *(ushort **)((uint)bVar2 * 4 + iVar54);
+        auVar78 = vectorConvertFromSignedFixedPointWord
+                            (auVar91 | auVar91 << 0x20 | auVar91 << 0x40 | auVar91 << 0x60,1);
+        auVar91 = *(undefined1 (*) [16])((uint)(puVar59 + 4) & 0xfffffff0) >>
+                  (0x10 - ((uint)(puVar59 + 4) & 0xf)) * 8;
+        auVar14._0_16_ = auVar91;
+        auVar14._16_16_ = auVar91;
+        uVar4 = *puVar59 >> 0xd & 3;
+        auVar91 = *(undefined1 (*) [16])((uint)puVar59 & 0xfffffff0) << ((uint)puVar59 & 0xf) * 8 |
+                  auVar14._8_16_;
+        auVar15._0_16_ = auVar91;
+        auVar15._16_16_ = auVar91;
+        auVar16._0_16_ = auVar91;
+        auVar16._16_16_ = auVar91;
+        auVar17._0_16_ = auVar91;
+        auVar17._16_16_ = auVar91;
+        auVar91 = vectorShiftRight(auVar15._1_16_,auVar83);
+        auVar79 = vectorShiftRight(auVar16._15_16_,auVar95);
+        auVar90 = vectorPermute(auVar17._2_16_ & auVar94,auVar91 & auVar94,auVar98);
+        auVar91 = (auVar79 & _signMask) >> ZEXT116(0x60);
+        auVar79 = vectorPermute(auVar90,auVar79 & auVar94,auVar96);
+        auVar91 = vectorCompareGreaterThanUnsignedWord
+                            (auVar91 & (undefined1  [16])0xffffffff | auVar91 << 0x20 |
+                             (auVar91 & (undefined1  [16])0xffffffff) << 0x40 | auVar91 << 0x60,
+                             auVar84);
+        auVar87 = vectorConditionalSelect(auVar99,auVar97,auVar91);
+        auVar90 = vectorAddUnsignedWordSaturate(auVar79,auVar80);
+        auVar91 = vectorShiftLeft(auVar79 & _fooMaskVec,auVar93);
+        auVar91 = vectorSubtractUnsignedWordSaturate(auVar90,auVar91);
+        auVar91 = vectorSubtractFloatingPoint(auVar91,_subVec);
+        auVar89 = vectorMultiplyFloatingPoint(auVar91,_mulVec);
+        auVar88 = vectorDotProduct4FloatingPoint(auVar89,auVar89);
+        auVar85 = vectorReciprocalSquareRootEstimateFloatingPoint(auVar88);
+        auVar91 = vectorMultiplyFloatingPoint(auVar88,auVar78);
+        auVar79 = vectorCompareEqualToFloatingPoint(auVar88,auVar100);
+        auVar90 = vectorMultiplyFloatingPoint(auVar85,auVar85);
+        auVar91 = vectorNegativeMultiplySubtractFloatingPoint(auVar91,auVar90,auVar78);
+        auVar91 = vectorMultiplyAddFloatingPoint(auVar85,auVar91,auVar85);
+        auVar91 = vectorMultiplyFloatingPoint(auVar89,auVar91);
+        auVar91 = vectorConditionalSelect(auVar91,auVar88,auVar79);
+        auVar91 = vectorMultiplyFloatingPoint(auVar87,auVar91);
+        if (uVar4 == 1) {
+          auVar20._0_16_ = auVar91;
+          auVar20._16_16_ = auVar91;
+          auVar91 = auVar20._4_16_;
+        }
+        else if (uVar4 == 2) {
+          auVar19._0_16_ = auVar91;
+          auVar19._16_16_ = auVar91;
+          auVar91 = auVar19._8_16_;
+        }
+        else if (uVar4 == 3) {
+          auVar18._0_16_ = auVar91;
+          auVar18._16_16_ = auVar91;
+          auVar91 = auVar18._12_16_;
+        }
+        *(undefined1 (*) [16])((bVar2 + 0x28) * 0x10 + iVar54 & 0xfffffff0) = auVar91;
+        iVar6 = *(int *)((uint)bVar2 * 4 + iVar54);
+        puVar59 = (ushort *)(iVar6 + 6);
+        uVar5 = iVar6 + 0xe;
+        auVar91 = *(undefined1 (*) [16])(uVar5 & 0xfffffff0) >> (0x10 - (uVar5 & 0xf)) * 8;
+        auVar21._0_16_ = auVar91;
+        auVar21._16_16_ = auVar91;
+        auVar91 = *(undefined1 (*) [16])((uint)puVar59 & 0xfffffff0) << ((uint)puVar59 & 0xf) * 8 |
+                  auVar21._8_16_;
+        auVar22._0_16_ = auVar91;
+        auVar22._16_16_ = auVar91;
+        uVar4 = *puVar59 >> 0xd & 3;
+        auVar23._0_16_ = auVar91;
+        auVar23._16_16_ = auVar91;
+        auVar24._0_16_ = auVar91;
+        auVar24._16_16_ = auVar91;
+        auVar91 = vectorShiftRight(auVar22._1_16_,auVar83);
+        auVar79 = vectorShiftRight(auVar23._15_16_,auVar95);
+        auVar91 = vectorPermute(auVar24._2_16_ & auVar94,auVar91 & auVar94,auVar98);
+        auVar81 = (auVar79 & auVar81) >> ZEXT116(0x60);
+        auVar91 = vectorPermute(auVar91,auVar79 & auVar94,auVar96);
+        auVar81 = vectorCompareGreaterThanUnsignedWord
+                            (auVar81 & (undefined1  [16])0xffffffff | auVar81 << 0x20 |
+                             (auVar81 & (undefined1  [16])0xffffffff) << 0x40 | auVar81 << 0x60,
+                             auVar84);
+        auVar81 = vectorConditionalSelect(auVar99,auVar97,auVar81);
+        auVar79 = vectorAddUnsignedWordSaturate(auVar91,auVar80);
+        auVar86 = vectorShiftLeft(auVar91 & auVar86,auVar93);
+        auVar86 = vectorSubtractUnsignedWordSaturate(auVar79,auVar86);
+        auVar92 = vectorSubtractFloatingPoint(auVar86,auVar92);
+        auVar90 = vectorMultiplyFloatingPoint(auVar92,auVar82);
+        auVar79 = vectorDotProduct4FloatingPoint(auVar90,auVar90);
+        auVar91 = vectorReciprocalSquareRootEstimateFloatingPoint(auVar79);
+        auVar82 = vectorMultiplyFloatingPoint(auVar79,auVar78);
+        auVar92 = vectorCompareEqualToFloatingPoint(auVar79,auVar100);
+        auVar86 = vectorMultiplyFloatingPoint(auVar91,auVar91);
+        auVar82 = vectorNegativeMultiplySubtractFloatingPoint(auVar82,auVar86,auVar78);
+        auVar82 = vectorMultiplyAddFloatingPoint(auVar91,auVar82,auVar91);
+        auVar82 = vectorMultiplyFloatingPoint(auVar90,auVar82);
+        auVar82 = vectorConditionalSelect(auVar82,auVar79,auVar92);
+        auVar82 = vectorMultiplyFloatingPoint(auVar81,auVar82);
+        if (uVar4 == 1) {
+          auVar27._0_16_ = auVar82;
+          auVar27._16_16_ = auVar82;
+          auVar82 = auVar27._4_16_;
+        }
+        else if (uVar4 == 2) {
+          auVar26._0_16_ = auVar82;
+          auVar26._16_16_ = auVar82;
+          auVar82 = auVar26._8_16_;
+        }
+        else if (uVar4 == 3) {
+          auVar25._0_16_ = auVar82;
+          auVar25._16_16_ = auVar82;
+          auVar82 = auVar25._12_16_;
+        }
+        *(undefined1 (*) [16])((bVar2 + 200) * 0x10 + iVar54 & 0xfffffff0) = auVar82;
+      }
+      uVar63 = uVar63 + 1;
+    } while (uVar63 < uVar71);
+    do {
+      bVar2 = *(byte *)(local_160 + param_4);
+      uVar61 = (ulonglong)bVar2;
+      if ((0x9f < uVar61) &&
+         (cVar51 = Assert_MyHandler(local_150,0x4eb,0,local_144,local_148,uVar61,0xa0),
+         cVar51 == '\0')) {
+        trapWord(0x1f,in_r0,0x16);
+      }
+      if (*(char *)(uVar76 + 0x3970 + (uint)bVar2) != '\0') {
+        auVar80 = ZEXT416(0xffffffff);
+        auVar80 = auVar80 | auVar80 << 0x20 | auVar80 << 0x40 | auVar80 << 0x60;
+        auVar83 = vectorShiftLeftIntegerWord(auVar80,auVar80);
+        auVar96 = *(undefined1 (*) [16])((bVar2 + 0x28) * 0x10 + iVar54 & 0xfffffff0);
+        auVar95 = vectorSubtractFloatingPoint
+                            (*(undefined1 (*) [16])((bVar2 + 200) * 0x10 + iVar54 & 0xfffffff0),
+                             auVar96);
+        auVar98 = *(undefined1 (*) [16])((uint)bVar2 * 0x20 + iVar1 & 0xfffffff0);
+        uVar61 = (uVar61 + 0x5a0) * 4 + lVar64;
+        auVar94._0_8_ = 0;
+        auVar94._8_8_ = uVar61 & 0xf;
+        auVar82._0_12_ = in_stack_00000020;
+        auVar82._12_4_ = in_stack_0000002c;
+        auVar80 = (*(undefined1 (*) [16])((uint)uVar61 & 0xfffffff0) <<
+                  auVar94 * (undefined1  [16])0x8) >> ZEXT116(0x60);
+        auVar93 = (auVar82 << ((uint)&stack0x0000002c & 0xf) * 8) >> ZEXT116(0x60);
+        auVar80 = vectorMultiplyAddFloatingPoint
+                            (auVar80 & (undefined1  [16])0xffffffff | auVar80 << 0x20 |
+                             (auVar80 & (undefined1  [16])0xffffffff) << 0x40 | auVar80 << 0x60,
+                             auVar95,auVar96);
+        auVar96 = vectorDotProduct4FloatingPoint(auVar80,auVar98);
+        auVar96 = vectorCompareGreaterThanFloatingPoint
+                            (*(undefined1 (*) [16])((uint)puVar72 & 0xfffffff0),auVar96);
+        auVar80 = vectorConditionalSelect(auVar80,auVar80 ^ auVar83,auVar96);
+        auVar80 = vectorMultiplyAddFloatingPoint
+                            (auVar93 & (undefined1  [16])0xffffffff | auVar93 << 0x20 |
+                             (auVar93 & (undefined1  [16])0xffffffff) << 0x40 | auVar93 << 0x60,
+                             auVar80,auVar98);
+        *(undefined1 (*) [16])((uint)bVar2 * 0x20 + iVar1 & 0xfffffff0) = auVar80;
+      }
+      local_160 = local_160 + 1;
+    } while (local_160 < uVar71);
+  }
+  p_Var53 = local_b8;
+  p_Var52 = local_d4;
+  uVar71 = *(byte *)(iVar50 + 0x1c) + uVar71;
+  auVar96 = *(undefined1 (*) [16])((uint)local_14c & 0xfffffff0);
+  auVar93 = _g_packMantissa;
+  auVar80 = _g_one;
+  puVar59 = local_140;
+  if (local_160 < uVar71) {
+    auVar98 = *(undefined1 (*) [16])((uint)local_b8 & 0xfffffff0);
+    auVar95 = *(undefined1 (*) [16])((uint)local_d4 & 0xfffffff0);
+    do {
+      bVar2 = *(byte *)(local_160 + param_4);
+      uVar76 = (uint)bVar2;
+      if (0x9f < uVar76) {
+        cVar51 = Assert_MyHandler(local_150,0x4fa,0,local_144,local_148,uVar76,0xa0);
+        if (cVar51 == '\0') {
+          trapWord(0x1f,in_r0,0x16);
+        }
+        cVar51 = Assert_MyHandler(local_128,0x6d,0,local_120,local_138,local_130);
+        if (cVar51 == '\0') {
+          trapWord(0x1f,in_r0,0x16);
+        }
+        auVar95 = *(undefined1 (*) [16])((uint)p_Var52 & 0xfffffff0);
+        auVar98 = *(undefined1 (*) [16])((uint)p_Var53 & 0xfffffff0);
+        auVar96 = *(undefined1 (*) [16])((uint)local_14c & 0xfffffff0);
+        auVar93 = _g_packMantissa;
+        auVar80 = _g_one;
+      }
+      if ((*(uint *)((bVar2 >> 3 & 0x1ffffffc) + in_stack_0000003c) & (uint)local_13c[bVar2 & 0x1f])
+          == 0) {
+        auVar99 = *(undefined1 (*) [16])((uint)puVar59 & 0xfffffff0) << ((uint)puVar59 & 0xf) * 8;
+        auVar83 = auVar99 >> ZEXT116(0x60);
+        auVar84 = ZEXT416(0xffffffff);
+        auVar84 = auVar84 | auVar84 << 0x20 | auVar84 << 0x40 | auVar84 << 0x60;
+        auVar81 = vectorShiftRightWord
+                            (auVar83 & (undefined1  [16])0xffffffff | auVar83 << 0x20 |
+                             (auVar83 & (undefined1  [16])0xffffffff) << 0x40 | auVar83 << 0x60,
+                             *(undefined1 (*) [16])((uint)local_c8 & 0xfffffff0));
+        auVar94 = vectorShiftLeftIntegerWord
+                            (auVar81,*(undefined1 (*) [16])((uint)local_fc & 0xfffffff0));
+        auVar86 = vectorShiftLeftIntegerWord(auVar84,auVar84);
+        uVar76 = uVar76 * 0x20 + in_stack_00000034;
+        auVar83 = vectorAddUnsignedWordSaturate
+                            (auVar81 & *(undefined1 (*) [16])((uint)local_c4 & 0xfffffff0),auVar93);
+        auVar81 = auVar81 & *(undefined1 (*) [16])((uint)local_f0 & 0xfffffff0);
+        auVar82 = *(undefined1 (*) [16])(uVar76 & 0xfffffff0);
+        auVar94 = vectorSubtractUnsignedWordSaturate
+                            (auVar83,auVar94 & *(undefined1 (*) [16])((uint)local_e4 & 0xfffffff0));
+        auVar83 = (auVar99 & *(undefined1 (*) [16])((uint)local_11c & 0xfffffff0)) >> ZEXT116(0x60);
+        auVar92._0_12_ = in_stack_00000020;
+        auVar92._12_4_ = in_stack_0000002c;
+        auVar99 = vectorPermute(auVar81,auVar81,auVar96);
+        auVar84 = (auVar92 << ((uint)&stack0x0000002c & 0xf) * 8) >> ZEXT116(0x60);
+        auVar99 = vectorAddUnsignedWordSaturate(auVar95,auVar99);
+        auVar94 = vectorAddFloatingPoint
+                            (auVar94 & *(undefined1 (*) [16])((uint)local_cc & 0xfffffff0),
+                             *(undefined1 (*) [16])((uint)local_dc & 0xfffffff0));
+        auVar92 = vectorMultiplyFloatingPoint
+                            (auVar94,*(undefined1 (*) [16])((uint)local_bc & 0xfffffff0));
+        auVar94 = vectorDotProduct4FloatingPoint(auVar92,auVar92);
+        auVar94 = vectorReciprocalSquareRootEstimateFloatingPoint(auVar94);
+        auVar94 = vectorMultiplyFloatingPoint(auVar92,auVar94);
+        auVar94 = vectorMultiplyFloatingPoint
+                            (auVar94,auVar83 & (undefined1  [16])0xffffffff | auVar83 << 0x20 |
+                                     (auVar83 & (undefined1  [16])0xffffffff) << 0x40 |
+                                     auVar83 << 0x60 | auVar80);
+        auVar83 = vectorPermute(auVar94,auVar94,auVar98);
+        auVar99 = vectorPermute(auVar94,auVar83,auVar99);
+        auVar83 = vectorDotProduct4FloatingPoint(auVar99,auVar82);
+        auVar83 = vectorCompareGreaterThanFloatingPoint(_DAT_820ee8b0,auVar83);
+        auVar83 = vectorConditionalSelect(auVar99,auVar99 ^ auVar86,auVar83);
+        auVar83 = vectorMultiplyAddFloatingPoint
+                            (auVar84 & (undefined1  [16])0xffffffff | auVar84 << 0x20 |
+                             (auVar84 & (undefined1  [16])0xffffffff) << 0x40 | auVar84 << 0x60,
+                             auVar83,auVar82);
+        *(undefined1 (*) [16])(uVar76 & 0xfffffff0) = auVar83;
+      }
+      puVar59 = puVar59 + 1;
+      local_160 = local_160 + 1;
+    } while (local_160 < uVar71);
+  }
+  local_140 = puVar59;
+  p_Var53 = local_ec;
+  p_Var52 = local_100;
+  uVar71 = *(byte *)(iVar50 + 0x1d) + uVar71;
+  if (local_160 < uVar71) {
+    uVar61 = (ulonglong)local_104;
+    auVar98 = *(undefined1 (*) [16])((uint)local_114 & 0xfffffff0);
+    do {
+      bVar2 = *(byte *)(local_160 + param_4);
+      uVar76 = (uint)bVar2;
+      if (0x9f < uVar76) {
+        cVar51 = Assert_MyHandler(local_150,0x50a,0,local_144,local_148,uVar76,0xa0);
+        if (cVar51 == '\0') {
+          trapWord(0x1f,in_r0,0x16);
+        }
+        cVar51 = Assert_MyHandler(local_128,0x6d,0,local_120,local_138,local_130);
+        if (cVar51 == '\0') {
+          trapWord(0x1f,in_r0,0x16);
+        }
+        auVar98 = *(undefined1 (*) [16])((uint)local_114 & 0xfffffff0);
+        auVar96 = *(undefined1 (*) [16])((uint)local_14c & 0xfffffff0);
+        auVar93 = _g_packMantissa;
+        auVar80 = _g_one;
+      }
+      if ((*(uint *)((bVar2 >> 3 & 0x1ffffffc) + in_stack_0000003c) & (uint)local_13c[bVar2 & 0x1f])
+          == 0) {
+        auVar86._0_8_ = 0;
+        auVar86._8_8_ = uVar61 & 0xf;
+        auVar83 = *(undefined1 (*) [16])((uint)uVar61 & 0xfffffff0) <<
+                  auVar86 * (undefined1  [16])0x8;
+        auVar95 = auVar83 >> ZEXT116(0x60);
+        auVar84 = vectorShiftRightWord
+                            (auVar95 & (undefined1  [16])0xffffffff | auVar95 << 0x20 |
+                             (auVar95 & (undefined1  [16])0xffffffff) << 0x40 | auVar95 << 0x60,
+                             *(undefined1 (*) [16])((uint)local_e8 & 0xfffffff0));
+        auVar95 = ZEXT416(0xffffffff);
+        auVar82 = auVar95 | auVar95 << 0x20 | auVar95 << 0x40 | auVar95 << 0x60;
+        auVar99 = vectorShiftLeftIntegerWord
+                            (auVar84,*(undefined1 (*) [16])((uint)local_fc & 0xfffffff0));
+        uVar76 = uVar76 * 0x20 + in_stack_00000034;
+        auVar92 = auVar84 & *(undefined1 (*) [16])(local_f8._0_4_ & 0xfffffff0);
+        auVar84 = vectorAddUnsignedWordSaturate
+                            (auVar84 & *(undefined1 (*) [16])((uint)local_e0 & 0xfffffff0),auVar93);
+        auVar95 = (auVar83 & *(undefined1 (*) [16])((uint)local_11c & 0xfffffff0)) >> ZEXT116(0x60);
+        auVar94 = *(undefined1 (*) [16])(uVar76 & 0xfffffff0);
+        auVar83 = vectorPermute(auVar92,auVar92,auVar96);
+        auVar92 = vectorShiftLeftIntegerWord(auVar82,auVar82);
+        auVar99 = vectorSubtractUnsignedWordSaturate
+                            (auVar84,auVar99 & *(undefined1 (*) [16])((uint)local_d8 & 0xfffffff0));
+        auVar81._0_12_ = in_stack_00000020;
+        auVar81._12_4_ = in_stack_0000002c;
+        auVar84 = vectorAddUnsignedWordSaturate(auVar98,auVar83);
+        auVar83 = (auVar81 << ((uint)&stack0x0000002c & 0xf) * 8) >> ZEXT116(0x60);
+        auVar99 = vectorAddFloatingPoint
+                            (auVar99 & *(undefined1 (*) [16])((uint)local_d0 & 0xfffffff0),
+                             *(undefined1 (*) [16])((uint)p_Var52 & 0xfffffff0));
+        auVar82 = vectorMultiplyFloatingPoint
+                            (auVar99,*(undefined1 (*) [16])((uint)p_Var53 & 0xfffffff0));
+        auVar99 = vectorDotProduct4FloatingPoint(auVar82,auVar82);
+        auVar99 = vectorReciprocalSquareRootEstimateFloatingPoint(auVar99);
+        auVar99 = vectorMultiplyFloatingPoint(auVar82,auVar99);
+        auVar95 = vectorMultiplyFloatingPoint
+                            (auVar99,auVar95 & (undefined1  [16])0xffffffff | auVar95 << 0x20 |
+                                     (auVar95 & (undefined1  [16])0xffffffff) << 0x40 |
+                                     auVar95 << 0x60 | auVar80);
+        auVar84 = vectorPermute(auVar95,auVar95,auVar84);
+        auVar95 = vectorDotProduct4FloatingPoint(auVar84,auVar94);
+        auVar95 = vectorCompareGreaterThanFloatingPoint(_DAT_820ee8b0,auVar95);
+        auVar95 = vectorConditionalSelect(auVar84,auVar84 ^ auVar92,auVar95);
+        auVar95 = vectorMultiplyAddFloatingPoint
+                            (auVar83 & (undefined1  [16])0xffffffff | auVar83 << 0x20 |
+                             (auVar83 & (undefined1  [16])0xffffffff) << 0x40 | auVar83 << 0x60,
+                             auVar95,auVar94);
+        *(undefined1 (*) [16])(uVar76 & 0xfffffff0) = auVar95;
+      }
+      uVar61 = uVar61 + 4;
+      local_160 = local_160 + 1;
+    } while (local_160 < uVar71);
+    local_104 = (uint)uVar61;
+  }
+  bVar2 = *(byte *)(iVar50 + 0x1e);
+  auVar93 = _g_zero;
+  auVar96 = _shiftLeftOneBit;
+  auVar98 = _addVec;
+  auVar95 = _XYxW;
+  auVar83 = _XxZW;
+  auVar84 = _andMask;
+  auVar99 = _shiftRightSevenBits;
+  auVar94 = _shiftRightSixBits;
+  auVar82 = _g_swizzleXYZA;
+  iVar54 = in_stack_00000034;
+  pcVar42 = local_128;
+  pcVar43 = local_120;
+  for (; _g_swizzleXYZA = auVar82, in_stack_00000034 = iVar54, local_128 = pcVar42,
+      local_120 = pcVar43, local_160 < bVar2 + uVar71; local_160 = local_160 + 1) {
+    bVar3 = *(byte *)(local_160 + param_4);
+    uVar76 = (uint)bVar3;
+    if (0x9f < uVar76) {
+      cVar51 = Assert_MyHandler(local_150,0x51a,0,local_144,local_148,uVar76,0xa0);
+      if (cVar51 == '\0') {
+        trapWord(0x1f,in_r0,0x16);
+      }
+      cVar51 = Assert_MyHandler(local_128,0x6d,0,local_120,local_138,local_130);
+      auVar98 = _addVec;
+      auVar96 = _shiftLeftOneBit;
+      auVar95 = _XYxW;
+      auVar83 = _XxZW;
+      auVar94 = _shiftRightSixBits;
+      auVar99 = _shiftRightSevenBits;
+      auVar93 = _g_zero;
+      auVar84 = _andMask;
+      auVar80 = _g_one;
+      if (cVar51 == '\0') {
+        trapWord(0x1f,in_r0,0x16);
+      }
+    }
+    if ((*(uint *)((bVar3 >> 3 & 0x1ffffffc) + in_stack_0000003c) & (uint)local_13c[bVar3 & 0x1f])
+        == 0) {
+      auVar82 = *(undefined1 (*) [16])((uint)(local_140 + 4) & 0xfffffff0) >>
+                (0x10 - ((uint)(local_140 + 4) & 0xf)) * 8;
+      auVar86 = vectorSubtractFloatingPoint(auVar93,auVar80);
+      auVar28._0_16_ = auVar82;
+      auVar28._16_16_ = auVar82;
+      auVar82 = ZEXT416(1);
+      auVar92 = ZEXT416(0);
+      auVar81 = *(undefined1 (*) [16])((uint)local_140 & 0xfffffff0) << ((uint)local_140 & 0xf) * 8
+                | auVar28._8_16_;
+      auVar91 = vectorConvertFromSignedFixedPointWord
+                          (auVar82 | auVar82 << 0x20 | auVar82 << 0x40 | auVar82 << 0x60,1);
+      uVar4 = *local_140 >> 0xd & 3;
+      auVar29._0_16_ = auVar81;
+      auVar29._16_16_ = auVar81;
+      auVar30._0_16_ = auVar81;
+      auVar30._16_16_ = auVar81;
+      auVar31._0_16_ = auVar81;
+      auVar31._16_16_ = auVar81;
+      auVar82 = vectorShiftRight(auVar29._1_16_,auVar99);
+      auVar81 = vectorShiftRight(auVar30._15_16_,auVar94);
+      auVar78 = vectorPermute(auVar31._2_16_ & auVar84,auVar82 & auVar84,auVar83);
+      auVar82 = (auVar81 & _signMask) >> ZEXT116(0x60);
+      auVar81 = vectorPermute(auVar78,auVar81 & auVar84,auVar95);
+      auVar82 = vectorCompareGreaterThanUnsignedWord
+                          (auVar82 & (undefined1  [16])0xffffffff | auVar82 << 0x20 |
+                           (auVar82 & (undefined1  [16])0xffffffff) << 0x40 | auVar82 << 0x60,
+                           auVar93);
+      auVar86 = vectorConditionalSelect(auVar80,auVar86,auVar82);
+      auVar78 = vectorAddUnsignedWordSaturate(auVar81,auVar98);
+      auVar82 = vectorShiftLeft(auVar81 & _fooMaskVec,auVar96);
+      auVar82 = vectorSubtractUnsignedWordSaturate(auVar78,auVar82);
+      auVar82 = vectorSubtractFloatingPoint(auVar82,_subVec);
+      auVar90 = vectorMultiplyFloatingPoint(auVar82,_mulVec);
+      auVar79 = vectorDotProduct4FloatingPoint(auVar90,auVar90);
+      auVar82 = vectorReciprocalSquareRootEstimateFloatingPoint(auVar79);
+      auVar81 = vectorMultiplyFloatingPoint(auVar79,auVar91);
+      auVar92 = vectorCompareEqualToFloatingPoint
+                          (auVar79,auVar92 | auVar92 << 0x20 | auVar92 << 0x40 | auVar92 << 0x60);
+      auVar78 = vectorMultiplyFloatingPoint(auVar82,auVar82);
+      auVar81 = vectorNegativeMultiplySubtractFloatingPoint(auVar81,auVar78,auVar91);
+      auVar82 = vectorMultiplyAddFloatingPoint(auVar82,auVar81,auVar82);
+      auVar82 = vectorMultiplyFloatingPoint(auVar90,auVar82);
+      auVar82 = vectorConditionalSelect(auVar82,auVar79,auVar92);
+      auVar82 = vectorMultiplyFloatingPoint(auVar86,auVar82);
+      if (uVar4 == 1) {
+        auVar34._0_16_ = auVar82;
+        auVar34._16_16_ = auVar82;
+        auVar82 = auVar34._4_16_;
+      }
+      else if (uVar4 == 2) {
+        auVar33._0_16_ = auVar82;
+        auVar33._16_16_ = auVar82;
+        auVar82 = auVar33._8_16_;
+      }
+      else if (uVar4 == 3) {
+        auVar32._0_16_ = auVar82;
+        auVar32._16_16_ = auVar82;
+        auVar82 = auVar32._12_16_;
+      }
+      auVar92 = ZEXT416(0xffffffff);
+      auVar92 = auVar92 | auVar92 << 0x20 | auVar92 << 0x40 | auVar92 << 0x60;
+      uVar76 = uVar76 * 0x20 + in_stack_00000034;
+      auVar78 = vectorShiftLeftIntegerWord(auVar92,auVar92);
+      auVar81 = *(undefined1 (*) [16])(uVar76 & 0xfffffff0);
+      auVar86 = vectorDotProduct4FloatingPoint(auVar82,auVar81);
+      auVar91._0_12_ = in_stack_00000020;
+      auVar91._12_4_ = in_stack_0000002c;
+      auVar92 = (auVar91 << ((uint)&stack0x0000002c & 0xf) * 8) >> ZEXT116(0x60);
+      auVar86 = vectorCompareGreaterThanFloatingPoint(_DAT_820ee8b0,auVar86);
+      auVar82 = vectorConditionalSelect(auVar82,auVar82 ^ auVar78,auVar86);
+      auVar82 = vectorMultiplyAddFloatingPoint
+                          (auVar92 & (undefined1  [16])0xffffffff | auVar92 << 0x20 |
+                           (auVar92 & (undefined1  [16])0xffffffff) << 0x40 | auVar92 << 0x60,
+                           auVar82,auVar81);
+      *(undefined1 (*) [16])(uVar76 & 0xfffffff0) = auVar82;
+    }
+    local_140 = local_140 + 3;
+    auVar82 = _g_swizzleXYZA;
+    iVar54 = in_stack_00000034;
+    pcVar42 = local_128;
+    pcVar43 = local_120;
+  }
+  uVar61 = 0;
+  uVar62 = (ulonglong)*(byte *)(iVar50 + 0x1f);
+  local_160 = 0;
+  if (uVar62 != 0) {
+    uVar66 = ZEXT48(local_14c);
+    uVar67 = ZEXT48(local_140);
+    uVar74 = (ulonglong)local_104;
+    uVar69 = (ulonglong)local_c0;
+    uVar73 = (ulonglong)local_124;
+    local_160 = (uint)*(byte *)(iVar50 + 0x1f);
+    uVar61 = uVar62;
+    do {
+      pbVar55 = local_118 + 1;
+      bVar2 = *(byte *)((uint)*local_118 + param_4);
+      uVar68 = (ulonglong)bVar2;
+      local_118 = pbVar55;
+      if ((0x9f < uVar68) &&
+         (cVar51 = Assert_MyHandler(local_150,0x659,0,local_144,local_148,uVar68,0xa0),
+         auVar82 = _g_swizzleXYZA, auVar80 = _g_one, cVar51 == '\0')) {
+        trapWord(0x1f,in_r0,0x16);
+      }
+      uVar4 = *(ushort *)uVar67;
+      uVar70 = (ulonglong)uVar4;
+      lVar64 = uVar67 + 2;
+      if (uVar4 < 0x40) {
+        uVar67 = (uVar70 + 1) * 2 + lVar64;
+        if ((0x9f < uVar68) &&
+           (cVar51 = Assert_MyHandler(pcVar42,0x6d,0,pcVar43,local_138,local_130),
+           auVar82 = _g_swizzleXYZA, auVar80 = _g_one, cVar51 == '\0')) {
+          trapWord(0x1f,in_r0,0x16);
+        }
+        if ((*(uint *)((bVar2 >> 3 & 0x1ffffffc) + in_stack_0000003c) &
+            *(uint *)((int)((uVar68 & 0x1f) << 2) + (int)local_13c)) == 0) {
+          ___XAnim_GetTimeIndex_G__YAXPIBUXAnimTime__PIBGHPIAHPIAM_Z
+                    (&local_110,lVar64,uVar70,&local_14c,&local_134);
+          uVar66 = ZEXT48(local_14c);
+LAB_82727860:
+          bVar38 = true;
+          auVar82 = _g_swizzleXYZA;
+          auVar80 = _g_one;
+        }
+        else {
+          bVar38 = false;
+        }
+      }
+      else {
+        lVar57 = (longlong)((int)(uVar4 - 1) >> 8);
+        uVar67 = (lVar57 + 2U & 0x7fffffff) * 2 + lVar64;
+        if ((0x9f < uVar68) &&
+           (cVar51 = Assert_MyHandler(pcVar42,0x6d,0,pcVar43,local_138,local_130),
+           auVar82 = _g_swizzleXYZA, auVar80 = _g_one, cVar51 == '\0')) {
+          trapWord(0x1f,in_r0,0x16);
+        }
+        if ((*(uint *)((bVar2 >> 3 & 0x1ffffffc) + in_stack_0000003c) &
+            *(uint *)((int)((uVar68 & 0x1f) << 2) + (int)local_13c)) == 0) {
+          ___XAnim_GetTimeIndex_G__YAXPIBUXAnimTime__PIBGHPIAHPIAM_Z
+                    (&local_110,lVar64,lVar57 + 1,&local_12c,&local_110);
+          uVar68 = (ulonglong)local_12c;
+          uVar66 = uVar68 & 0xffffff;
+          lVar57 = uVar66 * 0x100;
+          lVar64 = uVar70 + uVar66 * -0x100;
+          local_12c = (uint)lVar57;
+          if (0x100 < (int)lVar64) {
+            lVar64 = 0x100;
+          }
+          ___XAnim_GetTimeIndex_G__YAXPIBUXAnimTime__PIBGHPIAHPIAM_Z
+                    (&local_110,(uVar68 & 0x7fffff) * 0x200 + uVar73,lVar64,&local_14c,&local_134);
+          uVar66 = lVar57 + ZEXT48(local_14c);
+          local_14c = (__vector4 *)uVar66;
+          uVar73 = (uVar70 + 1) * 2 + uVar73;
+          goto LAB_82727860;
+        }
+        bVar38 = false;
+        uVar73 = (uVar70 + 1) * 2 + uVar73;
+      }
+      if (bVar38) {
+        auVar93 = ZEXT416(0);
+        auVar98 = auVar93 | auVar93 << 0x20 | auVar93 << 0x40 | auVar93 << 0x60;
+        auVar78._0_8_ = 0;
+        auVar78._8_8_ = uVar74 & 0xf;
+        lVar64 = uVar66 + (uVar66 & 0x7fffffff) * 2 + uVar69;
+        auVar90._0_8_ = 0;
+        auVar90._8_8_ = uVar74 + 0x10 & 0xf;
+        auVar88._0_4_ = local_140;
+        auVar88._4_4_ = local_13c;
+        auVar88._8_4_ = local_138;
+        auVar88._12_4_ = local_134;
+        auVar93 = (auVar88 << ((uint)&local_134 & 0xf) * 8) >> ZEXT116(0x60);
+        auVar85._0_8_ = 0;
+        auVar85._8_8_ = uVar74 + 0x1c & 0xf;
+        auVar84 = vectorPermute(*(undefined1 (*) [16])((uint)uVar74 & 0xfffffff0) <<
+                                auVar78 * (undefined1  [16])0x8 |
+                                *(undefined1 (*) [16])((uint)(uVar74 + 0x10) & 0xfffffff0) >>
+                                ((undefined1  [16])0x10 - auVar90) * (undefined1  [16])0x8,auVar80,
+                                auVar82);
+        uVar71 = (uint)(lVar64 + 3);
+        auVar95 = loadVectorForShiftLeft(in_r0,lVar64);
+        uVar76 = (uint)bVar2 * 0x20 + iVar54 + 0x10;
+        auVar96 = loadVectorForShiftLeft(in_r0,lVar64 + 3);
+        auVar95 = vectorPermute(*(undefined1 (*) [16])((uint)lVar64 & 0xfffffff0),
+                                *(undefined1 (*) [16])((uint)lVar64 + 7 & 0xfffffff0),auVar95);
+        auVar79._0_8_ = 0;
+        auVar79._8_8_ = uVar74 + 0xc & 0xf;
+        auVar96 = vectorPermute(*(undefined1 (*) [16])(uVar71 & 0xfffffff0),
+                                *(undefined1 (*) [16])(uVar71 + 7 & 0xfffffff0),auVar96);
+        auVar87._0_12_ = in_stack_00000020;
+        auVar87._12_4_ = in_stack_0000002c;
+        auVar83 = vectorMergeHighByte(auVar98,auVar95);
+        auVar95 = vectorMergeHighByte(auVar98,auVar96);
+        auVar96 = (auVar87 << ((uint)&stack0x0000002c & 0xf) * 8) >> ZEXT116(0x60);
+        auVar83 = vectorMergeHighHalfWord(auVar98,auVar83);
+        auVar98 = vectorMergeHighHalfWord(auVar98,auVar95);
+        auVar95 = vectorConvertFromUnsignedFixedPointWord(auVar83,0);
+        auVar98 = vectorConvertFromUnsignedFixedPointWord(auVar98,0);
+        auVar98 = vectorSubtractFloatingPoint(auVar98 & _g_keepXYZ,auVar95 & _g_keepXYZ);
+        auVar93 = vectorMultiplyAddFloatingPoint
+                            (auVar93 & (undefined1  [16])0xffffffff | auVar93 << 0x20 |
+                             (auVar93 & (undefined1  [16])0xffffffff) << 0x40 | auVar93 << 0x60,
+                             auVar98,auVar95 & _g_keepXYZ);
+        auVar93 = vectorMultiplyAddFloatingPoint
+                            ((*(undefined1 (*) [16])((uint)(uVar74 + 0xc) & 0xfffffff0) <<
+                              auVar79 * (undefined1  [16])0x8 |
+                             *(undefined1 (*) [16])((uint)(uVar74 + 0x1c) & 0xfffffff0) >>
+                             ((undefined1  [16])0x10 - auVar85) * (undefined1  [16])0x8) &
+                             _g_keepXYZ,auVar93,auVar84);
+        auVar93 = vectorMultiplyAddFloatingPoint
+                            (auVar96 & (undefined1  [16])0xffffffff | auVar96 << 0x20 |
+                             (auVar96 & (undefined1  [16])0xffffffff) << 0x40 | auVar96 << 0x60,
+                             auVar93,*(undefined1 (*) [16])(uVar76 & 0xfffffff0));
+        *(undefined1 (*) [16])(uVar76 & 0xfffffff0) = auVar93;
+      }
+      uVar61 = uVar61 - 1;
+      uVar74 = uVar74 + 0x18;
+      uVar69 = (uVar70 + 1) * 3 + uVar69;
+    } while (uVar61 != 0);
+    uVar61 = (ulonglong)local_160;
+    local_104 = (uint)uVar74;
+    local_124 = (uint)uVar73;
+    local_140 = (ushort *)uVar67;
+  }
+  pcVar43 = local_120;
+  pcVar42 = local_128;
+  iVar54 = in_stack_00000034;
+  uVar62 = *(byte *)(iVar50 + 0x20) + uVar62;
+  if (uVar61 < uVar62) {
+    lVar64 = uVar62 - uVar61;
+    uVar74 = (ulonglong)local_154;
+    local_160 = (int)lVar64 + (int)uVar61;
+    uVar61 = ZEXT48(local_140);
+    uVar69 = (ulonglong)local_104;
+    uVar73 = (ulonglong)local_154;
+    uVar67 = (ulonglong)local_124;
+    do {
+      pbVar55 = local_118 + 1;
+      bVar2 = *(byte *)((uint)*local_118 + param_4);
+      uVar66 = (ulonglong)bVar2;
+      local_118 = pbVar55;
+      if ((0x9f < uVar66) &&
+         (cVar51 = Assert_MyHandler(local_150,0x67a,0,local_144,local_148,uVar66,0xa0),
+         auVar82 = _g_swizzleXYZA, auVar80 = _g_one, cVar51 == '\0')) {
+        trapWord(0x1f,in_r0,0x16);
+      }
+      uVar4 = *(ushort *)uVar61;
+      uVar68 = (ulonglong)uVar4;
+      lVar57 = uVar61 + 2;
+      if (uVar4 < 0x40) {
+        uVar61 = (uVar68 + 1) * 2 + lVar57;
+        if ((0x9f < uVar66) &&
+           (cVar51 = Assert_MyHandler(pcVar42,0x6d,0,pcVar43,local_138,local_130),
+           auVar82 = _g_swizzleXYZA, auVar80 = _g_one, cVar51 == '\0')) {
+          trapWord(0x1f,in_r0,0x16);
+        }
+        if ((*(uint *)((bVar2 >> 3 & 0x1ffffffc) + in_stack_0000003c) &
+            *(uint *)((int)((uVar66 & 0x1f) << 2) + (int)local_13c)) == 0) {
+          ___XAnim_GetTimeIndex_G__YAXPIBUXAnimTime__PIBGHPIAHPIAM_Z
+                    (&local_110,lVar57,uVar68,&local_154,&local_134);
+          uVar74 = (ulonglong)local_154;
+LAB_82727bb0:
+          bVar38 = true;
+          auVar82 = _g_swizzleXYZA;
+          auVar80 = _g_one;
+        }
+        else {
+          bVar38 = false;
+        }
+      }
+      else {
+        lVar65 = (longlong)((int)(uVar4 - 1) >> 8);
+        uVar61 = (lVar65 + 2U & 0x7fffffff) * 2 + lVar57;
+        if ((0x9f < uVar66) &&
+           (cVar51 = Assert_MyHandler(pcVar42,0x6d,0,pcVar43,local_138,local_130),
+           auVar82 = _g_swizzleXYZA, auVar80 = _g_one, cVar51 == '\0')) {
+          trapWord(0x1f,in_r0,0x16);
+        }
+        if ((*(uint *)((bVar2 >> 3 & 0x1ffffffc) + in_stack_0000003c) &
+            *(uint *)((int)((uVar66 & 0x1f) << 2) + (int)local_13c)) == 0) {
+          ___XAnim_GetTimeIndex_G__YAXPIBUXAnimTime__PIBGHPIAHPIAM_Z
+                    (&local_110,lVar57,lVar65 + 1,&local_12c,&local_110);
+          uVar66 = (ulonglong)local_12c;
+          uVar74 = uVar66 & 0xffffff;
+          lVar65 = uVar74 * 0x100;
+          lVar57 = uVar68 + uVar74 * -0x100;
+          local_12c = (uint)lVar65;
+          if (0x100 < (int)lVar57) {
+            lVar57 = 0x100;
+          }
+          ___XAnim_GetTimeIndex_G__YAXPIBUXAnimTime__PIBGHPIAHPIAM_Z
+                    (&local_110,(uVar66 & 0x7fffff) * 0x200 + uVar67,lVar57,&local_154,&local_134);
+          uVar74 = lVar65 + (ulonglong)local_154;
+          local_154 = (uint)uVar74;
+          uVar67 = (uVar68 + 1) * 2 + uVar67;
+          goto LAB_82727bb0;
+        }
+        bVar38 = false;
+        uVar67 = (uVar68 + 1) * 2 + uVar67;
+      }
+      if (bVar38) {
+        auVar93 = ZEXT416(0);
+        auVar98 = auVar93 | auVar93 << 0x20 | auVar93 << 0x40 | auVar93 << 0x60;
+        auVar89._0_8_ = 0;
+        auVar89._8_8_ = uVar69 & 0xf;
+        auVar9._0_8_ = 0;
+        auVar9._8_8_ = uVar69 + 0x10 & 0xf;
+        uVar66 = (uVar74 + (uVar74 & 0x7fffffff) * 2 & 0x7fffffff) * 2 + uVar73;
+        auVar41._0_4_ = local_140;
+        auVar41._4_4_ = local_13c;
+        auVar41._8_4_ = local_138;
+        auVar41._12_4_ = local_134;
+        auVar93 = (auVar41 << ((uint)&local_134 & 0xf) * 8) >> ZEXT116(0x60);
+        auVar10._0_8_ = 0;
+        auVar10._8_8_ = uVar69 + 0x1c & 0xf;
+        auVar83 = vectorPermute(*(undefined1 (*) [16])((uint)uVar69 & 0xfffffff0) <<
+                                auVar89 * (undefined1  [16])0x8 |
+                                *(undefined1 (*) [16])((uint)(uVar69 + 0x10) & 0xfffffff0) >>
+                                ((undefined1  [16])0x10 - auVar9) * (undefined1  [16])0x8,auVar80,
+                                auVar82);
+        auVar97._0_8_ = 0;
+        auVar97._8_8_ = uVar69 + 0xc & 0xf;
+        auVar11._0_8_ = 0;
+        auVar11._8_8_ = uVar66 + 8 & 0xf;
+        auVar95 = *(undefined1 (*) [16])((uint)(uVar66 + 8) & 0xfffffff0) >>
+                  ((undefined1  [16])0x10 - auVar11) * (undefined1  [16])0x8;
+        auVar100._0_8_ = 0;
+        auVar100._8_8_ = uVar66 & 0xf;
+        auVar12._0_8_ = 0;
+        auVar12._8_8_ = uVar66 + 0xe & 0xf;
+        auVar96 = *(undefined1 (*) [16])((uint)(uVar66 + 0xe) & 0xfffffff0) >>
+                  ((undefined1  [16])0x10 - auVar12) * (undefined1  [16])0x8;
+        auVar35._0_16_ = auVar95;
+        auVar35._16_16_ = auVar95;
+        auVar7._0_8_ = 0;
+        auVar7._8_8_ = uVar66 + 6 & 0xf;
+        uVar71 = (uint)bVar2 * 0x20 + iVar54 + 0x10;
+        auVar36._0_16_ = auVar96;
+        auVar36._16_16_ = auVar96;
+        auVar39._0_12_ = in_stack_00000020;
+        auVar39._12_4_ = in_stack_0000002c;
+        auVar96 = (auVar39 << ((uint)&stack0x0000002c & 0xf) * 8) >> ZEXT116(0x60);
+        auVar95 = vectorMergeHighHalfWord
+                            (auVar98,*(undefined1 (*) [16])((uint)uVar66 & 0xfffffff0) <<
+                                     auVar100 * (undefined1  [16])0x8 | auVar35._8_16_);
+        auVar98 = vectorMergeHighHalfWord
+                            (auVar98,*(undefined1 (*) [16])((uint)(uVar66 + 6) & 0xfffffff0) <<
+                                     auVar7 * (undefined1  [16])0x8 | auVar36._8_16_);
+        auVar95 = vectorConvertFromUnsignedFixedPointWord(auVar95,0);
+        auVar98 = vectorConvertFromUnsignedFixedPointWord(auVar98,0);
+        auVar98 = vectorSubtractFloatingPoint(auVar98 & _g_keepXYZ,auVar95 & _g_keepXYZ);
+        auVar93 = vectorMultiplyAddFloatingPoint
+                            (auVar93 & (undefined1  [16])0xffffffff | auVar93 << 0x20 |
+                             (auVar93 & (undefined1  [16])0xffffffff) << 0x40 | auVar93 << 0x60,
+                             auVar98,auVar95 & _g_keepXYZ);
+        auVar93 = vectorMultiplyAddFloatingPoint
+                            ((*(undefined1 (*) [16])((uint)(uVar69 + 0xc) & 0xfffffff0) <<
+                              auVar97 * (undefined1  [16])0x8 |
+                             *(undefined1 (*) [16])((uint)(uVar69 + 0x1c) & 0xfffffff0) >>
+                             ((undefined1  [16])0x10 - auVar10) * (undefined1  [16])0x8) &
+                             _g_keepXYZ,auVar93,auVar83);
+        auVar93 = vectorMultiplyAddFloatingPoint
+                            (auVar96 & (undefined1  [16])0xffffffff | auVar96 << 0x20 |
+                             (auVar96 & (undefined1  [16])0xffffffff) << 0x40 | auVar96 << 0x60,
+                             auVar93,*(undefined1 (*) [16])(uVar71 & 0xfffffff0));
+        *(undefined1 (*) [16])(uVar71 & 0xfffffff0) = auVar93;
+      }
+      lVar64 = lVar64 + -1;
+      uVar69 = uVar69 + 0x18;
+      uVar73 = (uVar68 + 1) * 6 + uVar73;
+    } while (lVar64 != 0);
+    uVar61 = (ulonglong)local_160;
+    local_104 = (uint)uVar69;
+  }
+  pcVar49 = local_120;
+  pcVar48 = local_128;
+  pcVar47 = local_130;
+  pcVar46 = local_138;
+  ppuVar45 = local_13c;
+  pcVar44 = local_144;
+  pcVar43 = local_148;
+  pcVar42 = local_150;
+  iVar54 = in_stack_00000034;
+  uVar62 = *(byte *)(iVar50 + 0x21) + uVar62;
+  pbVar55 = local_118;
+  if (uVar61 < uVar62) {
+    uVar61 = (ulonglong)local_104;
+    lVar64 = uVar62 - local_160;
+    local_160 = (int)lVar64 + local_160;
+    do {
+      bVar2 = *(byte *)((uint)*pbVar55 + param_4);
+      if (0x9f < bVar2) {
+        cVar51 = Assert_MyHandler(pcVar42,0x694,0,pcVar44,pcVar43,bVar2,0xa0);
+        if (cVar51 == '\0') {
+          trapWord(0x1f,in_r0,0x16);
+        }
+        cVar51 = Assert_MyHandler(pcVar48,0x6d,0,pcVar49,pcVar46,pcVar47);
+        auVar82 = _g_swizzleXYZA;
+        auVar80 = _g_one;
+        if (cVar51 == '\0') {
+          trapWord(0x1f,in_r0,0x16);
+        }
+      }
+      if ((*(uint *)((bVar2 >> 3 & 0x1ffffffc) + in_stack_0000003c) & (uint)ppuVar45[bVar2 & 0x1f])
+          == 0) {
+        auVar8._0_8_ = 0;
+        auVar8._8_8_ = uVar61 & 0xf;
+        auVar13._0_8_ = 0;
+        auVar13._8_8_ = uVar61 + 0x10 & 0xf;
+        uVar71 = (uint)bVar2 * 0x20 + iVar54 + 0x10;
+        auVar40._0_12_ = in_stack_00000020;
+        auVar40._12_4_ = in_stack_0000002c;
+        auVar96 = vectorPermute(*(undefined1 (*) [16])((uint)uVar61 & 0xfffffff0) <<
+                                auVar8 * (undefined1  [16])0x8 |
+                                *(undefined1 (*) [16])((uint)(uVar61 + 0x10) & 0xfffffff0) >>
+                                ((undefined1  [16])0x10 - auVar13) * (undefined1  [16])0x8,auVar80,
+                                auVar82);
+        auVar93 = (auVar40 << ((uint)&stack0x0000002c & 0xf) * 8) >> ZEXT116(0x60);
+        auVar93 = vectorMultiplyAddFloatingPoint
+                            (auVar93 & (undefined1  [16])0xffffffff | auVar93 << 0x20 |
+                             (auVar93 & (undefined1  [16])0xffffffff) << 0x40 | auVar93 << 0x60,
+                             auVar96,*(undefined1 (*) [16])(uVar71 & 0xfffffff0));
+        *(undefined1 (*) [16])(uVar71 & 0xfffffff0) = auVar93;
+      }
+      lVar64 = lVar64 + -1;
+      pbVar55 = pbVar55 + 1;
+      uVar61 = uVar61 + 0xc;
+    } while (lVar64 != 0);
+  }
+  iVar1 = in_stack_0000003c;
+  uVar62 = *(byte *)(iVar50 + 0x22) + uVar62;
+  if (local_160 < uVar62) {
+    lVar64 = uVar62 - local_160;
+    do {
+      bVar2 = *(byte *)((uint)*pbVar55 + param_4);
+      uVar71 = (uint)bVar2;
+      if ((0x9f < bVar2) &&
+         (cVar51 = Assert_MyHandler(pcVar42,0x6a2,0,0xffffffff820eeb00,pcVar46,0xffffffff820eeae0),
+         cVar51 == '\0')) {
+        trapWord(0x1f,in_r0,0x16);
+      }
+      if ((0x9f < uVar71) &&
+         (cVar51 = Assert_MyHandler(pcVar48,0x6d,0,pcVar49,pcVar46,pcVar47), cVar51 == '\0')) {
+        trapWord(0x1f,in_r0,0x16);
+      }
+      if ((*(uint *)((bVar2 >> 3 & 0x1ffffffc) + iVar1) & (uint)ppuVar45[uVar71 & 0x1f]) == 0) {
+        iVar50 = uVar71 * 0x20 + iVar54;
+        *(float *)(iVar50 + 0x1c) = (float)((double)*(float *)(iVar50 + 0x1c) + param_2);
+      }
+      lVar64 = lVar64 + -1;
+      pbVar55 = pbVar55 + 1;
+    } while (lVar64 != 0);
+  }
+  __restgprlr_14();
+  return;
 }
 
 
-// 82727F10  XAnimCalcLeafInternal  (line unknown)
+// 82727F10  ?XAnimCalcLeafInternal@@YAXPIBUXAnimParts@@GMMPIAUDObjAnimMat@@AAV?$bitarray@$0KA@@@ABV3@@Z  (line unknown)
 
-/* void __cdecl XAnimCalcLeafInternal(struct XAnimParts const * __restrict,unsigned
-   short,float,float,struct DObjAnimMat * __restrict,class bitarray<160> &,class bitarray<160> const
-   &) */
-
-void XAnimCalcLeafInternal
-               (XAnimParts *param_1,ushort param_2,float param_3,float param_4,DObjAnimMat *param_5,
-               bitarray<160> *param_6,bitarray<160> *param_7)
+void _XAnimCalcLeafInternal__YAXPIBUXAnimParts__GMMPIAUDObjAnimMat__AAV__bitarray__0KA___ABV3__Z
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,ulonglong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_25((double)param_3,(double)param_4,param_1,param_2,param_5,param_6,param_7);
+  undefined8 in_r0;
+  int iVar2;
+  char cVar4;
+  uint *puVar3;
+  undefined8 uVar1;
+  uint *in_r8;
+  uint *in_r9;
+  double extraout_f1;
+  double dVar5;
+  double dVar6;
+  
+  iVar2 = __savegprlr_25();
+  dVar6 = extraout_f1;
+  if (((param_4 & 0xffff) == 0) &&
+     (cVar4 = Assert_MyHandler(0xffffffff820ee870,0x6c5,0,0xffffffff820eeb60,0xffffffff8225c6da),
+     cVar4 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  puVar3 = (uint *)_SL_ConvertToString__YAPBDI_Z(param_4 & 0xffff);
+  *in_r8 = *puVar3 & ~*in_r9 | *in_r8;
+  cVar4 = *(char *)(iVar2 + 0x10);
+  in_r8[1] = puVar3[1] & ~in_r9[1] | in_r8[1];
+  in_r8[2] = puVar3[2] & ~in_r9[2] | in_r8[2];
+  in_r8[3] = puVar3[3] & ~in_r9[3] | in_r8[3];
+  dVar5 = 1.0;
+  in_r8[4] = puVar3[4] & ~in_r9[4] | in_r8[4];
+  if (cVar4 == '\0') {
+    if (dVar6 <= 1.0) goto LAB_82728084;
+  }
+  else if (dVar6 < 1.0) goto LAB_82728084;
+  uVar1 = _va__YAPADPBDZZ(dVar6,0xffffffff820ee0b4,dVar6);
+  cVar4 = Assert_MyHandler(0xffffffff820ee870,0x6d1,0,0xffffffff820ee084,0xffffffff82002960,uVar1);
+  if (cVar4 == '\0') {
+    trapWord(0x1f,in_r0,0x16);
+  }
+LAB_82728084:
+  if ((dVar6 != dVar5) && (*(ushort *)(iVar2 + 0xe) != 0)) {
+    if (0xff < *(ushort *)(iVar2 + 0xe)) {
+      ___XAnimCalcParts_G__YAXPIBUXAnimParts__PIBEMMPIAUDObjAnimMat__PIBV__bitarray__0KA____Z
+                (dVar6,param_2,iVar2,(int)puVar3 + 0x15);
+      __restgprlr_25();
+      return;
+    }
+    ___XAnimCalcParts_E__YAXPIBUXAnimParts__PIBEMMPIAUDObjAnimMat__PIBV__bitarray__0KA____Z();
+    __restgprlr_25();
+    return;
+  }
+  if ((*(char *)(iVar2 + 0x10) != '\0') &&
+     (cVar4 = Assert_MyHandler(0xffffffff820ee870,0x6dc,0,0xffffffff820ed994,0xffffffff8225c6da),
+     cVar4 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  _XAnimCalcNonLoopEnd__YAXPIBUXAnimParts__PIBEMPIAUDObjAnimMat__PIBV__bitarray__0KA____Z
+            (param_2,iVar2,(int)puVar3 + 0x15);
+  __restgprlr_25();
+  return;
 }
 
 
 // 82728150  ?XAnimCalc@@YAXPIBUDObj@@PIAUXAnimInfo@@M_N2PIAUXAnimCalcAnimInfo@@HPIAUDObjAnimMat@@@Z  (line unknown)
 
-void _XAnimCalc__YAXPIBUDObj__PIAUXAnimInfo__M_N2PIAUXAnimCalcAnimInfo__HPIAUDObjAnimMat___Z(void)
+void _XAnimCalc__YAXPIBUDObj__PIAUXAnimInfo__M_N2PIAUXAnimCalcAnimInfo__HPIAUDObjAnimMat___Z
+               (undefined8 param_1,int param_2,undefined8 param_3,ulonglong param_4,
+               ulonglong param_5,longlong param_6,ulonglong param_7,ulonglong param_8)
 
 {
-                    /* WARNING: Subroutine does not return */
+  undefined2 uVar1;
+  int *piVar2;
+  bool bVar3;
+  bool bVar4;
+  bool bVar5;
+  undefined8 in_r0;
+  int *piVar6;
+  char cVar9;
+  int iVar7;
+  int iVar8;
+  ulonglong uVar10;
+  short sVar11;
+  undefined8 extraout_f1;
+  undefined8 uVar12;
+  double dVar13;
+  double dVar14;
+  double dVar15;
+  uint in_stack_00000044;
+  
   __savegprlr_17();
+  piVar6 = (int *)__savefpr_28();
+  in_stack_00000044 = (uint)param_7;
+  uVar12 = extraout_f1;
+  PIXBeginNamedEvent_Copy_NoVarArgs(0xffffffffffffffff,0xffffffff820eebbc);
+  _PROFC_BeginEntry__YAXXZ();
+  piVar2 = (int *)*piVar6;
+  if ((piVar2 == (int *)0x0) &&
+     (cVar9 = Assert_MyHandler(0xffffffff820ee870,0x83a,0,0xffffffff82005e64,0xffffffff8225c6da),
+     cVar9 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if ((*piVar2 == 0) &&
+     (cVar9 = Assert_MyHandler(0xffffffff820ee870,0x83b,0,0xffffffff82005e54,0xffffffff8225c6da),
+     cVar9 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if (*(short *)(param_2 + 0x12) == 0) {
+    sVar11 = *(short *)(param_2 + 0xc);
+    if (sVar11 != 0) {
+      dVar13 = 0.0;
+      do {
+        iVar7 = _GetAnimInfo__YAPAUXAnimInfo__H_Z(sVar11);
+        dVar14 = (double)*(float *)(iVar7 + 0x2c);
+        if (dVar14 != dVar13) {
+          cVar9 = _IsInfoAdditive__YA_NPBUXAnimInfo___Z(iVar7);
+          if ((cVar9 == '\0') && (sVar11 != 0)) {
+            sVar11 = *(short *)(iVar7 + 10);
+            bVar4 = false;
+            uVar10 = 0;
+            bVar5 = false;
+            goto joined_r0x82728344;
+          }
+          break;
+        }
+        sVar11 = *(short *)(iVar7 + 10);
+      } while (sVar11 != 0);
+    }
+    if ((param_4 & 0xff) != 0) {
+      _XAnimClearRotTransArray__YAXPBUDObj__PAUDObjAnimMat__PAUXAnimCalcAnimInfo___Z
+                (piVar6,param_8,param_6);
+    }
+  }
+  else {
+    if ((param_4 & 0xff) != 0) {
+      _XAnimClearRotTransArray__YAXPBUDObj__PAUDObjAnimMat__PAUXAnimCalcAnimInfo___Z
+                (piVar6,param_8,param_6);
+    }
+    iVar7 = *(int *)(param_2 + 0x14);
+    uVar1 = *(undefined2 *)(param_2 + 0x12);
+    if ((iVar7 == 0) &&
+       (cVar9 = Assert_MyHandler(0xffffffff820ee870,0x70c,0,0xffffffff820ed690,0xffffffff8225c6da),
+       cVar9 == '\0')) {
+      trapWord(0x1f,in_r0,0x16);
+    }
+    if (*(char *)(iVar7 + 0x13) != '\0') {
+      *(undefined1 *)((int)param_6 + 0x7828) = 1;
+    }
+    _XAnimCalcLeafInternal__YAXPIBUXAnimParts__GMMPIAUDObjAnimMat__AAV__bitarray__0KA___ABV3__Z
+              ((double)*(float *)(param_2 + 0x18),uVar12,iVar7,uVar1);
+  }
+LAB_82728690:
+  _PROFC_EndEntry__YAXXZ();
+  PIXEndNamedEvent();
+  __restfpr_28();
+  __restgprlr_17();
+  return;
+joined_r0x82728344:
+  if (sVar11 == 0) goto LAB_82728464;
+  iVar8 = _GetAnimInfo__YAPAUXAnimInfo__H_Z(sVar11);
+  dVar15 = (double)*(float *)(iVar8 + 0x2c);
+  if (dVar15 != dVar13) {
+    if ((*(short *)(iVar8 + 0x12) != 0) || (bVar3 = true, (*(ushort *)(iVar8 + 0x14) & 0x10) == 0))
+    {
+      bVar3 = false;
+    }
+    if (bVar3) goto LAB_82728464;
+    if (!bVar4) {
+      bVar4 = true;
+      uVar10 = param_8;
+      if ((param_4 & 0xff) == 0) {
+        uVar10 = _XAnimGetCalcBuffer__YAPAUDObjAnimMat__PIAUXAnimCalcAnimInfo__PIBUDObj__PIAH_Z
+                           (param_6,piVar6,&stack0x00000044);
+        if ((uVar10 & 0xffffffff) == 0) goto LAB_82728690;
+        param_7 = (ulonglong)in_stack_00000044;
+        bVar5 = true;
+      }
+      _XAnimCalc__YAXPIBUDObj__PIAUXAnimInfo__M_N2PIAUXAnimCalcAnimInfo__HPIAUDObjAnimMat___Z
+                (dVar14,piVar6,iVar7);
+    }
+    if (((uVar10 & 0xffffffff) == 0) &&
+       (cVar9 = Assert_MyHandler(0xffffffff820ee870,0x8dc,0,0xffffffff820eebac,0xffffffff8225c6da),
+       cVar9 == '\0')) {
+      trapWord(0x1f,in_r0,0x16);
+    }
+    _XAnimCalc__YAXPIBUDObj__PIAUXAnimInfo__M_N2PIAUXAnimCalcAnimInfo__HPIAUDObjAnimMat___Z
+              (dVar15,piVar6,iVar8);
+  }
+  sVar11 = *(short *)(iVar8 + 10);
+  goto joined_r0x82728344;
+LAB_82728464:
+  if (bVar4) {
+    if ((param_5 & 0xff) == 0) {
+      if (((param_4 & 0xff) == 0) &&
+         (cVar9 = Assert_MyHandler(0xffffffff820ee870,0x8e7,0,0xffffffff820eeb94,0xffffffff8225c6da)
+         , cVar9 == '\0')) {
+        trapWord(0x1f,in_r0,0x16);
+      }
+      _XAnimScaleRotTransArray__YAXHPIBUXAnimCalcAnimInfo__PIAUDObjAnimMat___Z
+                (*(undefined1 *)((int)piVar6 + 10),param_6,param_8);
+    }
+    else if ((param_4 & 0xff) == 0) {
+      _XAnimMadRotTransArray__YAXHPIBUXAnimCalcAnimInfo__MPIBUDObjAnimMat__PIAU2__Z
+                (uVar12,*(undefined1 *)((int)piVar6 + 10),param_6);
+    }
+    else {
+      _XAnimNormalizeRotScaleTransArray__YAXHPIBUXAnimCalcAnimInfo__MPIAUDObjAnimMat___Z();
+    }
+  }
+  else {
+    _XAnimCalc__YAXPIBUDObj__PIAUXAnimInfo__M_N2PIAUXAnimCalcAnimInfo__HPIAUDObjAnimMat___Z
+              (uVar12,piVar6,iVar7);
+  }
+  if (sVar11 != 0) {
+    if (!bVar5) {
+      uVar10 = (param_7 & 0x7ffffff) * 0x20 + param_6;
+      if (0x3c0 < (int)((uint)*(byte *)((int)piVar6 + 10) + (int)param_7)) {
+        _Com_PrintWarning__YAXHPBDZZ(0x12,0xffffffff820ee8c0);
+        _DObjDisplayAnim__YAXPBUDObj__PBD_Z(piVar6,0xffffffff8225c6da);
+        goto LAB_82728690;
+      }
+      if ((uVar10 & 0xffffffff) == 0) goto LAB_82728690;
+    }
+    bVar4 = false;
+    do {
+      iVar7 = _GetAnimInfo__YAPAUXAnimInfo__H_Z(sVar11);
+      if ((iVar7 == 0) &&
+         (cVar9 = Assert_MyHandler(0xffffffff820ee870,0xb9,0,0xffffffff82009514,0xffffffff8225c6da),
+         cVar9 == '\0')) {
+        trapWord(0x1f,in_r0,0x16);
+      }
+      if ((*(short *)(iVar7 + 0x12) != 0) || (bVar5 = true, (*(ushort *)(iVar7 + 0x14) & 0x10) == 0)
+         ) {
+        bVar5 = false;
+      }
+      if ((!bVar5) &&
+         (cVar9 = Assert_MyHandler(0xffffffff820ee870,0x92d,0,0xffffffff820eeb74,0xffffffff8225c6da)
+         , cVar9 == '\0')) {
+        trapWord(0x1f,in_r0,0x16);
+      }
+      if ((double)*(float *)(iVar7 + 0x2c) != dVar13) {
+        _XAnimCalc__YAXPIBUDObj__PIAUXAnimInfo__M_N2PIAUXAnimCalcAnimInfo__HPIAUDObjAnimMat___Z
+                  (piVar6,iVar7);
+        bVar4 = true;
+      }
+      sVar11 = *(short *)(iVar7 + 10);
+    } while (sVar11 != 0);
+    if (bVar4) {
+      _XAnimApplyAdditives__YAXPIAUDObjAnimMat__0MHPIAUXAnimCalcAnimInfo___Z(uVar12,param_8,uVar10);
+    }
+  }
+  goto LAB_82728690;
 }
 
 
 // 827286A8  ?DObjCalcAnim@@YAXPBUDObj@@QAH@Z  (line unknown)
 
-void _DObjCalcAnim__YAXPBUDObj__QAH_Z(void)
+void _DObjCalcAnim__YAXPBUDObj__QAH_Z(undefined8 param_1,longlong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
+  uint uVar1;
+  undefined1 auVar2 [16];
+  undefined1 auVar3 [32];
+  int iVar4;
+  bool bVar5;
+  undefined8 in_r0;
+  int *piVar7;
+  char cVar8;
+  undefined8 uVar6;
+  uint *puVar9;
+  longlong lVar10;
+  byte bVar11;
+  longlong lVar12;
+  int iVar13;
+  longlong lVar14;
+  int *piVar15;
+  uint *puVar16;
+  uint uVar17;
+  uint uVar18;
+  uint uVar19;
+  uint uVar20;
+  float *pfVar21;
+  uint uVar22;
+  longlong lVar23;
+  ulonglong uVar24;
+  float *pfVar25;
+  undefined4 *puVar26;
+  longlong lVar27;
+  double dVar28;
+  double dVar29;
+  undefined1 auVar30 [16];
+  undefined1 auVar31 [16];
+  
   __savegprlr_14();
+  lVar14 = -0x7980;
+  piVar7 = (int *)_RtlCheckStack12();
+  lVar14 = ZEXT48(&stack0x00000000) + lVar14;
+  iVar4 = (int)lVar14;
+  *(BADSPACEBASE **)iVar4 = register0x0000000c;
+  *(int **)(iVar4 + 0x7994) = piVar7;
+  lVar23 = 0;
+  *(undefined4 *)(iVar4 + 0x78a0) = 0;
+  *(undefined4 *)(iVar4 + 0x78a4) = 0;
+  *(undefined4 *)(iVar4 + 0x78a8) = 0;
+  *(undefined4 *)(iVar4 + 0x78ac) = 0;
+  *(undefined4 *)(iVar4 + 0x78b0) = 0;
+  *(undefined4 *)(iVar4 + 0x78b4) = 0;
+  *(undefined4 *)(iVar4 + 0x78b8) = 0;
+  *(undefined4 *)(iVar4 + 0x78bc) = 0;
+  *(undefined4 *)(iVar4 + 0x78c0) = 0;
+  *(undefined4 *)(iVar4 + 0x78c4) = 0;
+  *(char **)(iVar4 + 0x50) = "c:\\t6\\code\\src\\xanim\\xanim_calc.cpp";
+  *(char **)(iVar4 + 100) = "";
+  if (piVar7 == (int *)0x0) {
+    cVar8 = Assert_MyHandler(0xffffffff820ee870,0x989,0,0xffffffff8200aa28,0xffffffff8225c6da);
+    if (cVar8 == '\0') {
+      trapWord(0x1f,in_r0,0x16);
+    }
+  }
+  puVar16 = (uint *)(piVar7 + 5);
+  if ((puVar16 == (uint *)0x0) &&
+     (cVar8 = Assert_MyHandler(0xffffffff820ee870,0x98c,0,0xffffffff820ec3b0,0xffffffff8225c6da),
+     cVar8 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  lVar10 = lVar14 + 0x789c;
+  lVar12 = param_2 + -4;
+  lVar27 = 5;
+  do {
+    lVar12 = lVar12 + 4;
+    lVar10 = lVar10 + 4;
+    *(undefined4 *)lVar10 = *(undefined4 *)lVar12;
+    lVar27 = lVar27 + -1;
+  } while (lVar27 != 0);
+  iVar13 = 0;
+  lVar14 = lVar14 + 0x78a0;
+  uVar20 = *puVar16 | ~*(uint *)(iVar4 + 0x78a0);
+  uVar19 = ~*(uint *)(iVar4 + 0x78a4) | piVar7[6];
+  uVar22 = piVar7[9];
+  uVar18 = piVar7[7] | ~*(uint *)(iVar4 + 0x78a8);
+  uVar17 = piVar7[8] | ~*(uint *)(iVar4 + 0x78ac);
+  *(undefined1 *)(iVar4 + 0x78c8) = 0;
+  uVar22 = uVar22 | ~*(uint *)(iVar4 + 0x78b0);
+  *(uint *)(iVar4 + 0x78a0) = uVar20;
+  *(uint *)(iVar4 + 0x78a4) = uVar19;
+  *(uint *)(iVar4 + 0x78a8) = uVar18;
+  *(uint *)(iVar4 + 0x78ac) = uVar17;
+  *(uint *)(iVar4 + 0x78b0) = uVar22;
+  do {
+    if (*(int *)lVar14 != -1) {
+      bVar5 = false;
+      goto LAB_82728834;
+    }
+    iVar13 = iVar13 + 1;
+    lVar14 = lVar14 + 4;
+  } while (iVar13 < 5);
+  bVar5 = true;
+LAB_82728834:
+  if (!bVar5) {
+    uVar1 = piVar7[0x15];
+    lVar14 = 0;
+    if (*(char *)((int)piVar7 + 10) != '\0') {
+      puVar26 = (undefined4 *)(uVar1 + 8);
+      do {
+        cVar8 = _testBit___bitarray__0KA___QBA_NI_Z(puVar16,lVar14);
+        if (cVar8 != '\0') {
+          *(undefined4 *)(iVar4 + 0x5c) = puVar26[-2];
+          if ((*(uint *)(iVar4 + 0x5c) & 0x7f800000) == 0x7f800000) {
+LAB_827288e4:
+            cVar8 = Assert_MyHandler(0xffffffff820ee870,0x9ac,0,0xffffffff820eecd0,
+                                     0xffffffff8225c6da);
+            if (cVar8 == '\0') {
+              trapWord(0x1f,in_r0,0x16);
+            }
+          }
+          else {
+            *(undefined4 *)(iVar4 + 0x6c) = puVar26[-1];
+            if ((*(uint *)(iVar4 + 0x6c) & 0x7f800000) == 0x7f800000) goto LAB_827288e4;
+            *(undefined4 *)(iVar4 + 0x54) = *puVar26;
+            if ((*(uint *)(iVar4 + 0x54) & 0x7f800000) == 0x7f800000) goto LAB_827288e4;
+            *(undefined4 *)(iVar4 + 0x58) = puVar26[1];
+            if ((*(uint *)(iVar4 + 0x58) & 0x7f800000) == 0x7f800000) goto LAB_827288e4;
+          }
+          *(undefined4 *)(iVar4 + 0x60) = puVar26[2];
+          if ((*(uint *)(iVar4 + 0x60) & 0x7f800000) != 0x7f800000) {
+            *(undefined4 *)(iVar4 + 0x68) = puVar26[3];
+            if ((*(uint *)(iVar4 + 0x68) & 0x7f800000) != 0x7f800000) {
+              *(undefined4 *)(iVar4 + 0x70) = puVar26[4];
+              if ((*(uint *)(iVar4 + 0x70) & 0x7f800000) != 0x7f800000) goto LAB_8272897c;
+            }
+          }
+          cVar8 = Assert_MyHandler(0xffffffff820ee870,0x9ad,0,0xffffffff820eed50,0xffffffff8225c6da)
+          ;
+          if (cVar8 == '\0') {
+            trapWord(0x1f,in_r0,0x16);
+          }
+        }
+LAB_8272897c:
+        lVar14 = lVar14 + 1;
+        puVar26 = puVar26 + 8;
+      } while ((int)lVar14 < (int)(uint)*(byte *)((int)piVar7 + 10));
+    }
+    if (((uVar1 & 0xf) != 0) &&
+       (cVar8 = Assert_MyHandler(0xffffffff820ee870,0x9b3,0,0xffffffff820eeca0,0xffffffff8225c6da),
+       cVar8 == '\0')) {
+      trapWord(0x1f,in_r0,0x16);
+    }
+    puVar9 = (uint *)param_2;
+    *puVar16 = *puVar16 | *puVar9;
+    piVar7[6] = puVar9[1] | piVar7[6];
+    dVar28 = 1.0;
+    piVar7[7] = puVar9[2] | piVar7[7];
+    piVar7[8] = puVar9[3] | piVar7[8];
+    piVar7[9] = puVar9[4] | piVar7[9];
+    iVar13 = *piVar7;
+    *(uint *)(iVar4 + 0x78b4) = uVar20;
+    *(uint *)(iVar4 + 0x78b8) = uVar19;
+    *(uint *)(iVar4 + 0x78bc) = uVar18;
+    *(uint *)(iVar4 + 0x78c0) = uVar17;
+    *(uint *)(iVar4 + 0x78c4) = uVar22;
+    if ((iVar13 != 0) && (*(short *)(iVar13 + 4) != 0)) {
+      *(uint *)(iVar4 + 0x78c4) = uVar22 | 1;
+      uVar6 = _GetAnimInfo__YAPAUXAnimInfo__H_Z();
+      _XAnimCalc__YAXPIBUDObj__PIAUXAnimInfo__M_N2PIAUXAnimCalcAnimInfo__HPIAUDObjAnimMat___Z
+                (dVar28,piVar7,uVar6);
+    }
+    if (*(char *)(iVar4 + 0x78c8) == '\0') {
+      bVar11 = *(byte *)((int)piVar7 + 0x71) & 0xef;
+    }
+    else {
+      bVar11 = *(byte *)((int)piVar7 + 0x71) | 0x10;
+    }
+    *(byte *)((int)piVar7 + 0x71) = bVar11;
+    uVar22 = 0;
+    pfVar21 = (float *)piVar7[0x15];
+    piVar15 = (int *)piVar7[0x1e];
+    if (*(char *)((int)piVar7 + 9) != '\0') {
+      dVar29 = 0.0;
+      *(undefined4 **)(iVar4 + 0x98) = &__real_38000100;
+      *(char **)(iVar4 + 0x78) =
+           "(!IS_NAN((mat->quat)[0]) && !IS_NAN((mat->quat)[1]) && !IS_NAN((mat->quat)[2]) && !IS_NAN((mat->quat)[3]))"
+      ;
+      *(char **)(iVar4 + 0x6c) =
+           "((!IS_NAN((mat->quat)[0]) && !IS_NAN((mat->quat)[1]) && !IS_NAN((mat->quat)[2]) && !IS_NAN((mat->quat)[3])))"
+      ;
+      *(char **)(iVar4 + 0x70) = "(boneIndex < obj->numBones)";
+      do {
+        iVar13 = *piVar15;
+        uVar24 = (ulonglong)*(byte *)(iVar13 + 5);
+        if (*(byte *)(iVar13 + 5) != 0) {
+          pfVar25 = pfVar21 + 6;
+          do {
+            if ((0x9f < uVar22) &&
+               (cVar8 = Assert_MyHandler(0xffffffff82002974,0x6d,0,0xffffffff8200294c,
+                                         0xffffffff82002960,0xffffffff82002964), cVar8 == '\0')) {
+              trapWord(0x1f,in_r0,0x16);
+            }
+            uVar17 = uVar22 >> 3 & 0x1ffffffc;
+            if ((*(uint *)(uVar17 + iVar4 + 0x78a0) & (uint)(&g_bitArrayMaskLookup)[uVar22 & 0x1f])
+                == 0) {
+              *pfVar21 = (float)dVar29;
+              pfVar25[-5] = (float)dVar29;
+              pfVar25[-4] = (float)dVar29;
+              pfVar25[-3] = (float)dVar28;
+              pfVar25[-2] = (float)dVar29;
+              pfVar25[-1] = (float)dVar29;
+              *pfVar25 = (float)dVar29;
+              pfVar25[1] = (float)dVar29;
+            }
+            else {
+              if ((0x9f < uVar22) &&
+                 (cVar8 = Assert_MyHandler(0xffffffff82002974,0x6d,0,0xffffffff8200294c,
+                                           0xffffffff82002960,0xffffffff82002964), cVar8 == '\0')) {
+                trapWord(0x1f,in_r0,0x16);
+              }
+              if ((*(uint *)(uVar17 + (int)puVar16) & (uint)(&g_bitArrayMaskLookup)[uVar22 & 0x1f])
+                  != 0) {
+                if ((int)(uint)*(byte *)(*(int *)(iVar4 + 0x7994) + 10) <= (int)uVar22) {
+                  uVar6 = _va__YAPADPBDZZ(0xffffffff820eebc8,lVar23,*(undefined4 *)*piVar15);
+                  cVar8 = Assert_MyHandler(*(undefined4 *)(iVar4 + 0x50),0xa0d,0,
+                                           *(undefined4 *)(iVar4 + 0x70),0xffffffff82002960,uVar6);
+                  if (cVar8 == '\0') {
+                    trapWord(0x1f,in_r0,0x16);
+                  }
+                }
+                *(float *)(iVar4 + 0x68) = *pfVar21;
+                if ((*(uint *)(iVar4 + 0x68) & 0x7f800000) == 0x7f800000) {
+LAB_82728c9c:
+                  uVar6 = _va__YAPADPBDZZ(0xffffffff820eebc8,lVar23,*(undefined4 *)*piVar15);
+                  cVar8 = Assert_MyHandler(*(undefined4 *)(iVar4 + 0x50),0xa0e,0,
+                                           *(undefined4 *)(iVar4 + 0x6c),0xffffffff82002960,uVar6);
+                  if (cVar8 == '\0') {
+                    trapWord(0x1f,in_r0,0x16);
+                  }
+                }
+                else {
+                  *(float *)(iVar4 + 0x60) = pfVar25[-5];
+                  if ((*(uint *)(iVar4 + 0x60) & 0x7f800000) == 0x7f800000) goto LAB_82728c9c;
+                  *(float *)(iVar4 + 0x58) = pfVar25[-4];
+                  if ((*(uint *)(iVar4 + 0x58) & 0x7f800000) == 0x7f800000) goto LAB_82728c9c;
+                  *(float *)(iVar4 + 0x54) = pfVar25[-3];
+                  if ((*(uint *)(iVar4 + 0x54) & 0x7f800000) == 0x7f800000) goto LAB_82728c9c;
+                }
+                *(float *)(iVar4 + 0x5c) = pfVar25[-2];
+                if ((*(uint *)(iVar4 + 0x5c) & 0x7f800000) != 0x7f800000) {
+                  *(float *)(iVar4 + 0x7c) = pfVar25[-1];
+                  if ((*(uint *)(iVar4 + 0x7c) & 0x7f800000) != 0x7f800000) {
+                    *(float *)(iVar4 + 0x74) = *pfVar25;
+                    if ((*(uint *)(iVar4 + 0x74) & 0x7f800000) != 0x7f800000) goto LAB_82728d70;
+                  }
+                }
+                cVar8 = Assert_MyHandler(*(undefined4 *)(iVar4 + 0x50),0xa0f,0,0xffffffff820eebd8,
+                                         *(undefined4 *)(iVar4 + 100));
+                if (cVar8 == '\0') {
+                  trapWord(0x1f,in_r0,0x16);
+                }
+              }
+            }
+LAB_82728d70:
+            uVar24 = uVar24 - 1;
+            pfVar21 = pfVar21 + 8;
+            pfVar25 = pfVar25 + 8;
+            uVar22 = uVar22 + 1;
+          } while (uVar24 != 0);
+        }
+        uVar24 = (ulonglong)*(uint *)(iVar13 + 0x10);
+        lVar14 = (ulonglong)*(byte *)(iVar13 + 4) - (ulonglong)*(byte *)(iVar13 + 5);
+        if (lVar14 != 0) {
+          pfVar25 = pfVar21 + 6;
+          do {
+            if ((0x9f < uVar22) &&
+               (cVar8 = Assert_MyHandler(0xffffffff82002974,0x6d,0,0xffffffff8200294c,
+                                         0xffffffff82002960,0xffffffff82002964), cVar8 == '\0')) {
+              trapWord(0x1f,in_r0,0x16);
+            }
+            uVar17 = uVar22 >> 3 & 0x1ffffffc;
+            if ((*(uint *)(uVar17 + iVar4 + 0x78a0) & (uint)(&g_bitArrayMaskLookup)[uVar22 & 0x1f])
+                == 0) {
+              auVar30._0_8_ = 0;
+              auVar30._8_8_ = uVar24 & 0xf;
+              auVar31._0_8_ = 0;
+              auVar31._8_8_ = uVar24 + 8 & 0xf;
+              auVar31 = *(undefined1 (*) [16])((uint)(uVar24 + 8) & 0xfffffff0) >>
+                        ((undefined1  [16])0x10 - auVar31) * (undefined1  [16])0x8;
+              auVar2._0_8_ = 0;
+              auVar2._8_8_ = (ulonglong)*(uint *)(iVar4 + 0x98) & 0xf;
+              auVar3._0_16_ = auVar31;
+              auVar3._16_16_ = auVar31;
+              auVar2 = (*(undefined1 (*) [16])(*(uint *)(iVar4 + 0x98) & 0xfffffff0) <<
+                       auVar2 * (undefined1  [16])0x8) >> ZEXT116(0x60);
+              auVar30 = vectorUnpackHighSignedByte
+                                  (*(undefined1 (*) [16])((uint)uVar24 & 0xfffffff0) <<
+                                   auVar30 * (undefined1  [16])0x8 | auVar3._8_16_);
+              auVar30 = vectorConvertFromSignedFixedPointWord(auVar30,0);
+              auVar30 = vectorMultiplyFloatingPoint
+                                  (auVar2 & (undefined1  [16])0xffffffff | auVar2 << 0x20 |
+                                   (auVar2 & (undefined1  [16])0xffffffff) << 0x40 | auVar2 << 0x60,
+                                   auVar30);
+              *(undefined1 (*) [16])((uint)pfVar21 & 0xfffffff0) = auVar30;
+              pfVar25[-2] = (float)dVar29;
+              pfVar25[-1] = (float)dVar29;
+              *pfVar25 = (float)dVar29;
+              pfVar25[1] = (float)dVar29;
+            }
+            else {
+              if ((0x9f < uVar22) &&
+                 (cVar8 = Assert_MyHandler(0xffffffff82002974,0x6d,0,0xffffffff8200294c,
+                                           0xffffffff82002960,0xffffffff82002964), cVar8 == '\0')) {
+                trapWord(0x1f,in_r0,0x16);
+              }
+              if ((*(uint *)(uVar17 + (int)puVar16) & (uint)(&g_bitArrayMaskLookup)[uVar22 & 0x1f])
+                  != 0) {
+                *(float *)(iVar4 + 0x9c) = *pfVar21;
+                if ((*(uint *)(iVar4 + 0x9c) & 0x7f800000) == 0x7f800000) {
+LAB_82728e98:
+                  cVar8 = Assert_MyHandler(*(undefined4 *)(iVar4 + 0x50),0xa28,0,
+                                           *(undefined4 *)(iVar4 + 0x78),
+                                           *(undefined4 *)(iVar4 + 100));
+                  if (cVar8 == '\0') {
+                    trapWord(0x1f,in_r0,0x16);
+                  }
+                }
+                else {
+                  *(float *)(iVar4 + 0x84) = pfVar25[-5];
+                  if ((*(uint *)(iVar4 + 0x84) & 0x7f800000) == 0x7f800000) goto LAB_82728e98;
+                  *(float *)(iVar4 + 0x94) = pfVar25[-4];
+                  if ((*(uint *)(iVar4 + 0x94) & 0x7f800000) == 0x7f800000) goto LAB_82728e98;
+                  *(float *)(iVar4 + 0x8c) = pfVar25[-3];
+                  if ((*(uint *)(iVar4 + 0x8c) & 0x7f800000) == 0x7f800000) goto LAB_82728e98;
+                }
+                *(float *)(iVar4 + 0x80) = pfVar25[-2];
+                if ((*(uint *)(iVar4 + 0x80) & 0x7f800000) != 0x7f800000) {
+                  *(float *)(iVar4 + 0x88) = pfVar25[-1];
+                  if ((*(uint *)(iVar4 + 0x88) & 0x7f800000) != 0x7f800000) {
+                    *(float *)(iVar4 + 0x90) = *pfVar25;
+                    if ((*(uint *)(iVar4 + 0x90) & 0x7f800000) != 0x7f800000) goto LAB_82728f74;
+                  }
+                }
+                cVar8 = Assert_MyHandler(*(undefined4 *)(iVar4 + 0x50),0xa29,0,0xffffffff820eebd8,
+                                         *(undefined4 *)(iVar4 + 100));
+                if (cVar8 == '\0') {
+                  trapWord(0x1f,in_r0,0x16);
+                }
+              }
+            }
+LAB_82728f74:
+            lVar14 = lVar14 + -1;
+            pfVar21 = pfVar21 + 8;
+            pfVar25 = pfVar25 + 8;
+            uVar22 = uVar22 + 1;
+            uVar24 = uVar24 + 8;
+          } while (lVar14 != 0);
+        }
+        lVar23 = lVar23 + 1;
+        piVar15 = piVar15 + 1;
+      } while ((int)lVar23 < (int)(uint)*(byte *)(*(int *)(iVar4 + 0x7994) + 9));
+    }
+  }
+  __restgprlr_14();
+  return;
 }
 

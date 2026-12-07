@@ -10,18 +10,25 @@ void __0FacePipelineDetectParts_Identity__QAA_XZ(undefined4 *param_1)
 }
 
 
-// 82F915E8  DetectParts  (line unknown)
+// 82F915E8  ?DetectParts@FacePipelineDetectParts@Identity@@QAAJPBEHHPAVFace@2@@Z  (line unknown)
 
-/* public: long __cdecl Identity::FacePipelineDetectParts::DetectParts(unsigned char const
-   *,int,int,class Identity::Face *) */
-
-long __thiscall
-Identity::FacePipelineDetectParts::DetectParts
-          (FacePipelineDetectParts *this,uchar *param_1,int param_2,int param_3,Face *param_4)
+void _DetectParts_FacePipelineDetectParts_Identity__QAAJPBEHHPAVFace_2__Z
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+               undefined8 param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27(this,param_1,param_2,param_3,param_4);
+  undefined4 *puVar2;
+  undefined8 uVar1;
+  
+  puVar2 = (undefined4 *)__savegprlr_27();
+  PIXBeginNamedEvent_Copy_NoVarArgs(0,0xffffffff821e4b70);
+  uVar1 = (**(code **)(*(int *)*puVar2 + 4))((int *)*puVar2,param_2,param_3,param_4,param_5);
+  if ((int)uVar1 == 0) {
+    PIXEndNamedEvent();
+    uVar1 = 0;
+  }
+  __restgprlr_27(uVar1);
+  return;
 }
 
 

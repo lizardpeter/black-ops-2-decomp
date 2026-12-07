@@ -203,20 +203,18 @@ void _SetEntityLinkedFlag__YAXPAUgentity_t___Z(void)
 // 8277EBB8  ?EntUnlink_Internal@@YAXPAUgentity_t@@_N@Z  (line unknown)
 // global DAT_842910dc 842910dc HighGlobal int (4)
 
-/* WARNING: Control flow encountered bad instruction data */
-
-void _EntUnlink_Internal__YAXPAUgentity_t___N_Z(int param_1,char param_2)
+void _EntUnlink_Internal__YAXPAUgentity_t___N_Z(undefined4 *param_1,char param_2)
 
 {
   undefined8 in_r0;
   char cVar1;
-  int iStack00000014;
+  undefined4 *puStack00000014;
   char cStack0000001f;
   undefined1 auStack_180 [8];
   undefined4 uStack_178;
-  int local_174;
+  undefined4 *local_174;
   int local_170;
-  int local_16c;
+  undefined4 *local_16c;
   int *local_168;
   int local_164;
   undefined1 auStack_160 [48];
@@ -228,15 +226,19 @@ void _EntUnlink_Internal__YAXPAUgentity_t___N_Z(int param_1,char param_2)
   undefined4 uStack_dc;
   undefined4 uStack_d8;
   undefined4 uStack_d4;
-  undefined1 auStack_d0 [152];
+  undefined1 auStack_d0 [48];
+  undefined1 local_a0 [42];
+  char local_76;
+  char local_75;
+  undefined1 auStack_60 [40];
   undefined4 *local_38;
   undefined4 *local_34;
   undefined4 *local_30;
   undefined4 *local_2c;
   int local_10;
   
-  local_168 = *(int **)(param_1 + 0x2a4);
-  iStack00000014 = param_1;
+  local_168 = (int *)param_1[0xa9];
+  puStack00000014 = param_1;
   cStack0000001f = param_2;
   if ((local_168 == (int *)0x0) &&
      (cVar1 = Assert_MyHandler(0xffffffff820905b0,0x69,0,0xffffffff82090618,0xffffffff8200143a),
@@ -244,11 +246,11 @@ void _EntUnlink_Internal__YAXPAUgentity_t___N_Z(int param_1,char param_2)
     trapWord(0x1f,in_r0,0x16);
   }
   local_164 = 0;
-  if (*(short *)(iStack00000014 + 0xd8) == 0x10) {
-    local_164 = *(int *)(iStack00000014 + 0x230);
+  if (*(short *)(puStack00000014 + 0x36) == 0x10) {
+    local_164 = puStack00000014[0x8c];
   }
   if (local_164 != 0) {
-    _G_CalcTagParentRelAxis__YAXPAUgentity_t__QATvec3_t___Z(iStack00000014,auStack_d0);
+    _G_CalcTagParentRelAxis__YAXPAUgentity_t__QATvec3_t___Z(puStack00000014,auStack_d0);
     _MatrixTranspose__YAXQBTvec3_t__QAT1__Z(auStack_d0,auStack_160);
     _MatrixMultiply43__YAXQBTvec3_t__0QAT1__Z(local_164,auStack_d0,auStack_130);
     _AxisCopy__YAXQBTvec3_t__QAT1__Z(auStack_130,local_164);
@@ -268,78 +270,83 @@ void _EntUnlink_Internal__YAXPAUgentity_t___N_Z(int param_1,char param_2)
     _MatrixMultiply__YAXQBTvec3_t__0QAT1__Z(auStack_130,auStack_d0,auStack_100);
     _AxisToSignedAngles__YAXQBTvec3_t__AAT1__Z(auStack_100,local_164 + 0x48);
   }
-  *(uint *)(iStack00000014 + 4) = *(uint *)(iStack00000014 + 4) ^ 2;
-  _G_SetOrigin__YAXPAUgentity_t__ABTvec3_t___Z(iStack00000014,iStack00000014 + 0x134);
-  _G_SetAngle__YAXPAUgentity_t__ABTvec3_t___Z(iStack00000014,iStack00000014 + 0x140);
-  cVar1 = _Com_IsRagdollTrajectory__YA_NPBUtrajectory_t___Z(iStack00000014 + 0xc);
+  puStack00000014[1] = puStack00000014[1] ^ 2;
+  _G_SetOrigin__YAXPAUgentity_t__ABTvec3_t___Z(puStack00000014,puStack00000014 + 0x4d);
+  _G_SetAngle__YAXPAUgentity_t__ABTvec3_t___Z(puStack00000014,puStack00000014 + 0x50);
+  cVar1 = _Com_IsRagdollTrajectory__YA_NPBUtrajectory_t___Z(puStack00000014 + 3);
   if (cVar1 != '\0') {
-    *(undefined1 *)(iStack00000014 + 0xc) = 0xc;
+    *(undefined1 *)(puStack00000014 + 3) = 0xc;
   }
-  if (*(int *)(iStack00000014 + 0x154) != 0) {
-    _Vec3Copy__YAXABTvec3_t__AAT1__Z
-              ((ulonglong)*(uint *)(iStack00000014 + 0x154) + 0x1f8,auStack_180);
+  if (puStack00000014[0x55] != 0) {
+    _Vec3Copy__YAXABTvec3_t__AAT1__Z((ulonglong)(uint)puStack00000014[0x55] + 0x1f8,auStack_180);
     if (cStack0000001f == '\0') {
       uStack_178 = 0;
     }
-    _SetClientViewAngle__YAXPAUgentity_t__ABTvec3_t___Z(iStack00000014,auStack_180);
-    *(undefined4 *)(iStack00000014 + 0x140) = 0;
+    _SetClientViewAngle__YAXPAUgentity_t__ABTvec3_t___Z(puStack00000014,auStack_180);
+    puStack00000014[0x50] = 0;
   }
-  _ResetEntityLinkedFlag__YAXPAUgentity_t___Z(iStack00000014);
+  _ResetEntityLinkedFlag__YAXPAUgentity_t___Z(puStack00000014);
   local_170 = *local_168;
   if ((local_170 == 0) &&
      (cVar1 = Assert_MyHandler(0xffffffff820905b0,0xa8,0,0xffffffff8205048c,0xffffffff8200143a),
      cVar1 == '\0')) {
     trapWord(0x1f,in_r0,0x16);
   }
-  local_174 = 0;
-  local_16c = *(int *)(local_170 + 0x2a8);
-  while (local_16c != iStack00000014) {
-    if ((*(int *)(local_16c + 0x2a4) == 0) &&
+  local_174 = (undefined4 *)0x0;
+  local_16c = *(undefined4 **)(local_170 + 0x2a8);
+  while (local_16c != puStack00000014) {
+    if ((local_16c[0xa9] == 0) &&
        (cVar1 = Assert_MyHandler(0xffffffff820905b0,0xae,0,0xffffffff82090608,0xffffffff8200143a),
        cVar1 == '\0')) {
       trapWord(0x1f,in_r0,0x16);
     }
     local_174 = local_16c;
-    local_16c = *(int *)(*(int *)(local_16c + 0x2a4) + 4);
-    if ((local_16c == 0) &&
+    local_16c = *(undefined4 **)(local_16c[0xa9] + 4);
+    if ((local_16c == (undefined4 *)0x0) &&
        (cVar1 = Assert_MyHandler(0xffffffff820905b0,0xb1,0,0xffffffff82090600,0xffffffff8200143a),
        cVar1 == '\0')) {
       trapWord(0x1f,in_r0,0x16);
     }
   }
-  if (local_174 == 0) {
+  if (local_174 == (undefined4 *)0x0) {
     *(int *)(local_170 + 0x2a8) = local_168[1];
   }
   else {
-    *(int *)(*(int *)(local_174 + 0x2a4) + 4) = local_168[1];
+    *(int *)(local_174[0xa9] + 4) = local_168[1];
   }
-  *(undefined4 *)(iStack00000014 + 0x2a4) = 0;
-  if (*(int *)(iStack00000014 + 0x154) != 0) {
-    if ((*(uint *)(*(int *)(iStack00000014 + 0x154) + 0x484) & 4) != 0) {
-      _SetClientViewAngle__YAXPAUgentity_t__ABTvec3_t___Z(iStack00000014,iStack00000014 + 0x140);
-      *(uint *)(*(int *)(iStack00000014 + 0x154) + 0x484) =
-           *(uint *)(*(int *)(iStack00000014 + 0x154) + 0x484) & 0xfffffffb;
-      *(undefined2 *)(*(int *)(iStack00000014 + 0x154) + 0x474) = 0x3ff;
+  puStack00000014[0xa9] = 0;
+  if (puStack00000014[0x55] != 0) {
+    if ((*(uint *)(puStack00000014[0x55] + 0x484) & 4) != 0) {
+      _SetClientViewAngle__YAXPAUgentity_t__ABTvec3_t___Z(puStack00000014,puStack00000014 + 0x50);
+      *(uint *)(puStack00000014[0x55] + 0x484) =
+           *(uint *)(puStack00000014[0x55] + 0x484) & 0xfffffffb;
+      *(undefined2 *)(puStack00000014[0x55] + 0x474) = 0x3ff;
     }
     if (cStack0000001f == '\0') {
-      *(uint *)(*(int *)(iStack00000014 + 0x154) + 0x484) =
-           *(uint *)(*(int *)(iStack00000014 + 0x154) + 0x484) & 0xfffffff9;
+      *(uint *)(puStack00000014[0x55] + 0x484) =
+           *(uint *)(puStack00000014[0x55] + 0x484) & 0xfffffff9;
     }
-    local_10 = *(int *)(*(int *)(iStack00000014 + 0x154) + 4);
+    local_10 = *(int *)(puStack00000014[0x55] + 4);
     if (local_10 == 1) {
-      *(undefined4 *)(*(int *)(iStack00000014 + 0x154) + 4) = 0;
+      *(undefined4 *)(puStack00000014[0x55] + 4) = 0;
     }
     else if (local_10 == 0xb) {
-      *(undefined4 *)(*(int *)(iStack00000014 + 0x154) + 4) = 10;
+      *(undefined4 *)(puStack00000014[0x55] + 4) = 10;
     }
   }
-  _EntTagInfoChanged__YAXPAUgentity_t___Z(iStack00000014);
+  _EntTagInfoChanged__YAXPAUgentity_t___Z(puStack00000014);
   _Scr_SetString__YAXPAGI_Z(local_168 + 2,0);
   _MT_Free__YAXPAXH_Z(local_168,0x74);
-  if (((*(int *)(iStack00000014 + 0x154) != 0) && (cStack0000001f == '\0')) && (DAT_842910dc != 0))
-  {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+  if (((puStack00000014[0x55] != 0) && (cStack0000001f == '\0')) && (DAT_842910dc != 0)) {
+    __0col_context_t__QAA_XZ(auStack_60);
+    _G_TraceCapsule__YAXPAUtrace_t__ABTvec3_t__111HHAAUcol_context_t___Z
+              (local_a0,puStack00000014 + 0x4d,0xffffffff8217a234,0xffffffff8217a240,
+               puStack00000014 + 0x4d,*puStack00000014,0x2818011,auStack_60);
+    if ((local_75 != '\0') || (local_76 != '\0')) {
+      _Com_PrintWarning__YAXHPBDZZ
+                (1,0xffffffff820905d0,(double)(float)puStack00000014[0x4d],
+                 (double)(float)puStack00000014[0x4e],(double)(float)puStack00000014[0x4f]);
+    }
   }
   return;
 }
@@ -426,14 +433,12 @@ void _G_EntUnlink__YAXPAUgentity_t___Z(int param_1)
 }
 
 
-// 8277F348  G_EntIsLinked  (line unknown)
+// 8277F348  ?G_EntIsLinked@@YAHPAUgentity_t@@@Z  (line unknown)
 
-/* int __cdecl G_EntIsLinked(struct gentity_t *) */
-
-int G_EntIsLinked(gentity_t *param_1)
+undefined4 _G_EntIsLinked__YAHPAUgentity_t___Z(int param_1)
 
 {
-  int local_c;
+  undefined4 local_c;
   
   if ((*(int **)(param_1 + 0x2a4) == (int *)0x0) || (**(int **)(param_1 + 0x2a4) == 0)) {
     local_c = 0;

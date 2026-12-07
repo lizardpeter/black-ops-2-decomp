@@ -2,13 +2,14 @@
 
 // 82C15550  ??0bdSessionID@@QAA@XZ  (line unknown)
 
-void __0bdSessionID__QAA_XZ(undefined4 *param_1)
+undefined4 * __0bdSessionID__QAA_XZ(undefined4 *param_1)
 
 {
   __0bdTaskResult__QAA_XZ();
   *param_1 = &bdSessionID::_vftable_;
-                    /* WARNING: Subroutine does not return */
   memset(param_1 + 1,0,8);
+  memset(param_1 + 1,0,8);
+  return param_1;
 }
 
 
@@ -60,11 +61,19 @@ void * __thiscall bdSessionID::_scalar_deleting_destructor_(bdSessionID *this,ui
 
 // 82C15688  ?deserialize@bdSessionID@@UAA_NV?$bdReference@VbdByteBuffer@@@@@Z  (line unknown)
 
-void _deserialize_bdSessionID__UAA_NV__bdReference_VbdByteBuffer_____Z(void)
+void _deserialize_bdSessionID__UAA_NV__bdReference_VbdByteBuffer_____Z
+               (undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  longlong lVar1;
+  undefined8 uVar2;
+  undefined1 local_30 [48];
+  
+  lVar1 = __savegprlr_29();
+  uVar2 = _readBlob_bdByteBuffer__QAA_NQAEAAI_Z(*(undefined4 *)param_2,lVar1 + 4,local_30);
+  __1__bdReference_VbdByteBuffer____QAA_XZ(param_2);
+  __restgprlr_29(uVar2);
+  return;
 }
 
 

@@ -34,47 +34,45 @@ _WeaponAttachmentUnique_GetEffectOverrideFieldOffset__YAHW4eAttachmentOverrideEf
 }
 
 
-// 82351380  BG_AttachmentUniqueUpdateField  (line unknown)
+// 82351380  ?BG_AttachmentUniqueUpdateField@@YA_NPBD0@Z  (line unknown)
 
-/* bool __cdecl BG_AttachmentUniqueUpdateField(char const *,char const *) */
-
-bool BG_AttachmentUniqueUpdateField(char *param_1,char *param_2)
+undefined8 _BG_AttachmentUniqueUpdateField__YA_NPBD0_Z(undefined4 param_1,undefined4 param_2)
 
 {
   void *_Src;
-  int iVar1;
-  bool bVar2;
-  char *pcStack00000014;
-  char *pcStack0000001c;
+  int iVar2;
+  undefined8 uVar1;
+  undefined4 uStack00000014;
+  undefined4 uStack0000001c;
   undefined1 auStack_3b0 [840];
   undefined1 auStack_68 [84];
   void *local_14;
   
-  pcStack00000014 = param_1;
-  pcStack0000001c = param_2;
+  uStack00000014 = param_1;
+  uStack0000001c = param_2;
   _Src = (void *)_DB_FindXAssetHeader__YA_ATXAssetHeader__W4XAssetType__PBD_NH_Z
                            (0x1f,param_1,0,0xffffffffffffffff);
   if (_Src == (void *)0x0) {
-    bVar2 = false;
+    uVar1 = 0;
   }
   else {
     local_14 = _Src;
     memcpy(auStack_3b0,_Src,0x1a8);
     XMemCpy(auStack_68,*(undefined4 *)((int)_Src + 0xf8),0x54);
-    iVar1 = _ParseConfigStringToStruct__YAHPAEPBUcspField_t__HPBDHP6AH02HH_ZP6AX02_Z_Z
-                      (auStack_3b0,0xffffffff834a7800,0xcb,pcStack0000001c,0x16,0xffffffff823515a8,
+    iVar2 = _ParseConfigStringToStruct__YAHPAEPBUcspField_t__HPBDHP6AH02HH_ZP6AX02_Z_Z
+                      (auStack_3b0,0xffffffff834a7800,0xcb,uStack0000001c,0x16,0xffffffff823515a8,
                        0xffffffff82351468);
-    if (iVar1 == 0) {
-      bVar2 = false;
+    if (iVar2 == 0) {
+      uVar1 = 0;
     }
     else {
       memcpy(_Src,auStack_3b0,0x1a8);
       XMemCpy(*(undefined4 *)((int)_Src + 0xf8),auStack_68,0x54);
       _CG_WeaponMyChanges__YAXXZ();
-      bVar2 = true;
+      uVar1 = 1;
     }
   }
-  return bVar2;
+  return uVar1;
 }
 
 

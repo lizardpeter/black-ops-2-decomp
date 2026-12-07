@@ -2,10 +2,18 @@
 
 // 8320F700  crypt_argchk  (line unknown)
 
-void crypt_argchk(void)
+void crypt_argchk(undefined8 param_1,uint param_2,uint param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  uint uVar1;
+  FILE *pFVar2;
+  int iVar3;
+  
+  uVar1 = __savegprlr_28();
+  pFVar2 = __iob_func();
+  iVar3 = fprintf(pFVar2 + 2,"LTC_ARGCHK \'%s\' failure on line %d of file %s\n",(ulonglong)uVar1,
+                  (ulonglong)param_3,(ulonglong)param_2);
+  __restgprlr_28(iVar3);
+  return;
 }
 

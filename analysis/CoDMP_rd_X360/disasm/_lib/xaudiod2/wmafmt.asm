@@ -18,7 +18,7 @@
   830D9CA0  90640010             stw r3,0x10(r4)
   830D9CA4  4E800020             blr
 
-; 830D9CA8  PCMFormat2WMAFormat  (line unknown)
+; 830D9CA8  ?PCMFormat2WMAFormat@xWMA@@YAXPAU_PCMFormat@1@PAU_WMAFormat@1@@Z  (line unknown)
   830D9CA8  39400006             li r10,0x6
   830D9CAC  39200000             li r9,0x0
   830D9CB0  3964FFFC             subi r11,r4,0x4

@@ -12,6 +12,7 @@ errno_t wcscpy_s(wchar_t *_Dst,rsize_t _SizeInWords,wchar_t *_Src)
   int iVar3;
   int *piVar4;
   errno_t eVar5;
+  uint uVar6;
   wchar_t *pwStack00000014;
   rsize_t rStack0000001c;
   wchar_t *pwStack00000024;
@@ -45,65 +46,63 @@ errno_t wcscpy_s(wchar_t *_Dst,rsize_t _SizeInWords,wchar_t *_Src)
         else {
           local_18 = rStack0000001c - 1;
         }
-                    /* WARNING: Subroutine does not return */
         memset(pwStack00000014 + 1,0xfe,local_18 << 1);
       }
-      iVar3 = _CrtDbgReportW(2,0xffffffff82263990,0x13,0,0xffffffff82263950);
+      uVar6 = (uint)LZCOUNT(pwStack00000024) >> 5 ^ 1;
+      if ((uVar6 == 0) &&
+         (iVar3 = _CrtDbgReportW(2,0xffffffff82263990,0x13,0,0xffffffff82263950), iVar3 == 1)) {
+        trapWord(0x1f,in_r0,0x16);
+      }
+      if (uVar6 == 0) {
+        piVar4 = _errno();
+        *piVar4 = 0x16;
+        _invalid_parameter(0xffffffff82263950,0xffffffff82268b50,0xffffffff82263990,0x13,0);
+        return 0x16;
+      }
+    }
+    local_30 = pwStack00000014;
+    local_2c = rStack0000001c;
+    do {
+      *local_30 = *pwStack00000024;
+      wVar1 = *local_30;
+      local_30 = local_30 + 1;
+      pwStack00000024 = pwStack00000024 + 1;
+      if (wVar1 == L'\0') break;
+      local_2c = local_2c - 1;
+    } while (local_2c != 0);
+    if (local_2c == 0) {
+      *pwStack00000014 = L'\0';
+      if (((rStack0000001c != 0xffffffff) && (rStack0000001c != 0x7fffffff)) && (1 < rStack0000001c)
+         ) {
+        if (__crtDebugFillThreshold < rStack0000001c - 1) {
+          local_14 = __crtDebugFillThreshold;
+        }
+        else {
+          local_14 = rStack0000001c - 1;
+        }
+        memset(pwStack00000014 + 1,0xfe,local_14 << 1);
+      }
+      iVar3 = _CrtDbgReportW(2,0xffffffff82263990,0x1e,0,0xffffffff822638ec);
       if (iVar3 == 1) {
         trapWord(0x1f,in_r0,0x16);
       }
       piVar4 = _errno();
-      *piVar4 = 0x16;
-      _invalid_parameter(0xffffffff82263950,0xffffffff82268b50,0xffffffff82263990,0x13,0);
-      eVar5 = 0x16;
+      *piVar4 = 0x22;
+      _invalid_parameter(0xffffffff822638ec,0xffffffff82268b50,0xffffffff82263990,0x1e,0);
+      eVar5 = 0x22;
     }
     else {
-      local_30 = pwStack00000014;
-      local_2c = rStack0000001c;
-      do {
-        *local_30 = *pwStack00000024;
-        wVar1 = *local_30;
-        local_30 = local_30 + 1;
-        pwStack00000024 = pwStack00000024 + 1;
-        if (wVar1 == L'\0') break;
-        local_2c = local_2c - 1;
-      } while (local_2c != 0);
-      if (local_2c == 0) {
-        *pwStack00000014 = L'\0';
-        if (((rStack0000001c != 0xffffffff) && (rStack0000001c != 0x7fffffff)) &&
-           (1 < rStack0000001c)) {
-          if (__crtDebugFillThreshold < rStack0000001c - 1) {
-            local_14 = __crtDebugFillThreshold;
-          }
-          else {
-            local_14 = rStack0000001c - 1;
-          }
-                    /* WARNING: Subroutine does not return */
-          memset(pwStack00000014 + 1,0xfe,local_14 << 1);
+      if (((rStack0000001c != 0xffffffff) && (rStack0000001c != 0x7fffffff)) &&
+         ((rStack0000001c - local_2c) + 1 < rStack0000001c)) {
+        if (__crtDebugFillThreshold < local_2c - 1) {
+          local_c = __crtDebugFillThreshold;
         }
-        iVar3 = _CrtDbgReportW(2,0xffffffff82263990,0x1e,0,0xffffffff822638ec);
-        if (iVar3 == 1) {
-          trapWord(0x1f,in_r0,0x16);
+        else {
+          local_c = local_2c - 1;
         }
-        piVar4 = _errno();
-        *piVar4 = 0x22;
-        _invalid_parameter(0xffffffff822638ec,0xffffffff82268b50,0xffffffff82263990,0x1e,0);
-        eVar5 = 0x22;
+        memset(pwStack00000014 + (rStack0000001c - local_2c) + 1,0xfe,local_c << 1);
       }
-      else {
-        if (((rStack0000001c != 0xffffffff) && (rStack0000001c != 0x7fffffff)) &&
-           ((rStack0000001c - local_2c) + 1 < rStack0000001c)) {
-          if (__crtDebugFillThreshold < local_2c - 1) {
-            local_c = __crtDebugFillThreshold;
-          }
-          else {
-            local_c = local_2c - 1;
-          }
-                    /* WARNING: Subroutine does not return */
-          memset(pwStack00000014 + (rStack0000001c - local_2c) + 1,0xfe,local_c << 1);
-        }
-        eVar5 = 0;
-      }
+      eVar5 = 0;
     }
   }
   else {

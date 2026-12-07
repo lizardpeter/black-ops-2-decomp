@@ -54,11 +54,56 @@ bdSubscriptionInfo::_scalar_deleting_destructor_(bdSubscriptionInfo *this,uint p
 
 // 82C2F2E0  ?deserialize@bdSubscriptionInfo@@UAA_NV?$bdReference@VbdByteBuffer@@@@@Z  (line unknown)
 
-void _deserialize_bdSubscriptionInfo__UAA_NV__bdReference_VbdByteBuffer_____Z(void)
+void _deserialize_bdSubscriptionInfo__UAA_NV__bdReference_VbdByteBuffer_____Z
+               (undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  bool bVar1;
+  longlong lVar2;
+  char cVar3;
+  undefined4 *puVar4;
+  undefined8 uVar5;
+  
+  lVar2 = __savegprlr_29();
+  puVar4 = (undefined4 *)param_2;
+  cVar3 = _readUInt64_bdByteBuffer__QAA_NAA_K_Z(*puVar4,lVar2 + 8);
+  if (cVar3 == '\0') {
+LAB_82c2f328:
+    bVar1 = false;
+  }
+  else {
+    cVar3 = _readUInt32_bdByteBuffer__QAA_NAAI_Z(*puVar4,lVar2 + 0x10);
+    bVar1 = true;
+    if (cVar3 == '\0') goto LAB_82c2f328;
+  }
+  if (bVar1) {
+    cVar3 = _readUInt32_bdByteBuffer__QAA_NAAI_Z(*puVar4,lVar2 + 0x14);
+    bVar1 = true;
+    if (cVar3 == '\0') goto LAB_82c2f34c;
+  }
+  else {
+LAB_82c2f34c:
+    bVar1 = false;
+  }
+  if (bVar1) {
+    cVar3 = _readInt32_bdByteBuffer__QAA_NAAH_Z(*puVar4,lVar2 + 0x18);
+    bVar1 = true;
+    if (cVar3 == '\0') goto LAB_82c2f370;
+  }
+  else {
+LAB_82c2f370:
+    bVar1 = false;
+  }
+  if (bVar1) {
+    cVar3 = _readBool_bdByteBuffer__QAA_NAA_N_Z(*puVar4,lVar2 + 0x1c);
+    uVar5 = 1;
+    if (cVar3 != '\0') goto LAB_82c2f398;
+  }
+  uVar5 = 0;
+LAB_82c2f398:
+  __1__bdReference_VbdByteBuffer____QAA_XZ(param_2);
+  __restgprlr_29(uVar5);
+  return;
 }
 
 

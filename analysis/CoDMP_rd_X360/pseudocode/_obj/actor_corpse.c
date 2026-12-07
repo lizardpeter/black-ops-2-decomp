@@ -450,13 +450,124 @@ void _Actor_GetBodyPlantAngles__YAXHHABTvec3_t__MPAM11_Z
 
 // 82B9A2A0  ?Actor_SetBodyPlantAngle@@YAMHHABTvec3_t@@00PAM@Z  (line unknown)
 
-/* WARNING: Control flow encountered bad instruction data */
-
-void _Actor_SetBodyPlantAngle__YAMHHABTvec3_t__00PAM_Z(void)
+double _Actor_SetBodyPlantAngle__YAMHHABTvec3_t__00PAM_Z
+                 (int param_1,undefined4 param_2,int param_3,int param_4,undefined4 param_5,
+                 float *param_6)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  char cVar2;
+  int iVar1;
+  double dVar3;
+  int iStack00000014;
+  undefined4 uStack0000001c;
+  int iStack00000024;
+  int iStack0000002c;
+  undefined4 uStack00000034;
+  float *pfStack0000003c;
+  undefined4 local_120;
+  undefined4 local_11c;
+  undefined4 local_118;
+  undefined1 auStack_110 [12];
+  float local_104;
+  undefined1 auStack_100 [8];
+  float afStack_f8 [2];
+  undefined1 auStack_f0 [8];
+  float fStack_e8;
+  undefined4 local_e0;
+  undefined4 local_dc;
+  undefined4 local_d8;
+  undefined1 local_d0 [16];
+  float local_c0;
+  char local_a5;
+  float local_90;
+  float local_8c;
+  undefined1 auStack_88 [8];
+  float fStack_80;
+  undefined1 auStack_78 [8];
+  float fStack_70;
+  undefined1 auStack_60 [68];
+  float *local_1c;
+  float *local_18;
+  
+  local_104 = 30.0;
+  local_8c = 30.0;
+  local_90 = 4.1;
+  local_e0 = 0xc0800000;
+  local_dc = 0xc0800000;
+  local_d8 = 0;
+  local_120 = 0x40800000;
+  local_11c = 0x40800000;
+  local_118 = 0x41000000;
+  iStack00000014 = param_1;
+  uStack0000001c = param_2;
+  iStack00000024 = param_3;
+  iStack0000002c = param_4;
+  uStack00000034 = param_5;
+  pfStack0000003c = param_6;
+  __0col_context_t__QAA_XZ(auStack_60);
+  if (((&DAT_83eaa518)[iStack00000014 * 199] != 0) &&
+     (cVar2 = _G_IsSpeciesDog__YA_NH_Z(*(undefined4 *)((&DAT_83eaa518)[iStack00000014 * 199] + 0xc))
+     , cVar2 != '\0')) {
+    local_8c = 45.0;
+  }
+  _Vec3Copy__YAXABTvec3_t__AAT1__Z(iStack00000024,auStack_100);
+  local_1c = afStack_f8;
+  afStack_f8[0] = afStack_f8[0] + local_104;
+  _Vec3Mad__YAXABTvec3_t__M0AAT1__Z((double)(15.0 - local_90),auStack_100);
+  _G_TraceCapsule__YAXPAUtrace_t__ABTvec3_t__111HHAAUcol_context_t___Z
+            (local_d0,auStack_100,&local_e0,&local_120,auStack_88,iStack00000014,uStack0000001c,
+             auStack_60);
+  if (local_c0 != 0.0) {
+    _Trace_CalcEndpos__YAXABTvec3_t__0MAAT1__Z((double)local_c0,auStack_100,auStack_88);
+    _Vec3Copy__YAXABTvec3_t__AAT1__Z(auStack_100,auStack_88);
+    fStack_80 = *(float *)(iStack00000024 + 8) - local_8c;
+    _G_TraceCapsule__YAXPAUtrace_t__ABTvec3_t__111HHAAUcol_context_t___Z
+              (local_d0,auStack_100,&local_e0,&local_120,auStack_88,iStack00000014,uStack0000001c,
+               auStack_60);
+    if ((local_a5 != '\0') || (1.0 <= local_c0)) {
+      _Vec3Copy__YAXABTvec3_t__AAT1__Z(iStack0000002c,auStack_78);
+    }
+    else {
+      _Trace_CalcEndpos__YAXABTvec3_t__0MAAT1__Z
+                ((double)local_c0,auStack_100,auStack_88,0xffffffff82000000,auStack_78);
+    }
+    _Vec3Copy__YAXABTvec3_t__AAT1__Z(iStack00000024,auStack_100);
+    local_18 = afStack_f8;
+    afStack_f8[0] = afStack_f8[0] + local_104;
+    _Vec3Mad__YAXABTvec3_t__M0AAT1__Z(-(double)(15.0 - local_90),auStack_100);
+    _G_TraceCapsule__YAXPAUtrace_t__ABTvec3_t__111HHAAUcol_context_t___Z
+              (local_d0,auStack_100,&local_e0,&local_120,auStack_88,iStack00000014,uStack0000001c,
+               auStack_60);
+    if (local_c0 != 0.0) {
+      _Trace_CalcEndpos__YAXABTvec3_t__0MAAT1__Z((double)local_c0,auStack_100,auStack_88);
+      _Vec3Copy__YAXABTvec3_t__AAT1__Z(auStack_100,auStack_88);
+      fStack_80 = *(float *)(iStack00000024 + 8) - local_8c;
+      _G_TraceCapsule__YAXPAUtrace_t__ABTvec3_t__111HHAAUcol_context_t___Z
+                (local_d0,auStack_100,&local_e0,&local_120,auStack_88,iStack00000014,uStack0000001c,
+                 auStack_60);
+      if ((local_a5 != '\0') || (1.0 <= local_c0)) {
+        _Vec3Copy__YAXABTvec3_t__AAT1__Z(iStack0000002c,auStack_f0);
+      }
+      else {
+        _Trace_CalcEndpos__YAXABTvec3_t__0MAAT1__Z((double)local_c0,auStack_100,auStack_88);
+      }
+      iVar1 = _Vec3Compare__YAHABTvec3_t__0_Z(auStack_78,auStack_f0);
+      if (iVar1 == 0) {
+        _Vec3Sub__YAXABTvec3_t__0AAT1__Z(auStack_78,auStack_f0,auStack_110);
+        _vectopitch__YAMABTvec3_t___Z(auStack_110);
+        dVar3 = (double)_AngleNormalize180__YAMM_Z();
+        *pfStack0000003c = (float)dVar3;
+      }
+      else {
+        *pfStack0000003c = 0.0;
+      }
+      return (double)((*(float *)(iStack0000002c + 8) + fStack_70 + fStack_e8) / 3.0);
+    }
+    *pfStack0000003c = 0.0;
+    return (double)*(float *)(iStack0000002c + 8);
+  }
+  *pfStack0000003c = 0.0;
+  return (double)*(float *)(iStack0000002c + 8);
 }
 
 

@@ -48,11 +48,32 @@ Gesture::StreamReader::_scalar_deleting_destructor_(StreamReader *this,uint para
 
 // 82F819D0  ?Read@MemoryReader@Gesture@@UAAKPAXKK@Z  (line unknown)
 
-void _Read_MemoryReader_Gesture__UAAKPAXKK_Z(void)
+void _Read_MemoryReader_Gesture__UAAKPAXKK_Z
+               (undefined8 param_1,void *param_2,ulonglong param_3,undefined8 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  int iVar1;
+  undefined4 uVar2;
+  uint uVar3;
+  ulonglong uVar4;
+  size_t _Size;
+  
+  uVar3 = (uint)param_4;
+  uVar2 = (undefined4)((ulonglong)param_4 >> 0x20);
+  iVar1 = __savegprlr_29();
+  trapWord(6,param_3,0);
+  uVar4 = (ulonglong)*(uint *)(iVar1 + 0xc) / (param_3 & 0xffffffff);
+  if (uVar3 <= uVar4) {
+    uVar4 = CONCAT44(uVar2,uVar3);
+  }
+  if ((uVar4 & 0xffffffff) != 0) {
+    _Size = (int)uVar4 * (int)param_3;
+    memcpy(param_2,*(void **)(iVar1 + 8),_Size);
+    *(size_t *)(iVar1 + 8) = *(int *)(iVar1 + 8) + _Size;
+    *(size_t *)(iVar1 + 0xc) = *(int *)(iVar1 + 0xc) - _Size;
+  }
+  __restgprlr_29(uVar4);
+  return;
 }
 
 
@@ -92,42 +113,40 @@ undefined8 _Rewind_MemoryReader_Gesture__UAAHXZ(int param_1)
 }
 
 
-// 82F81AA0  SetActiveTrackingIDs  (line unknown)
+// 82F81AA0  ?SetActiveTrackingIDs@GestureManager@Gesture@@QAAXQAI@Z  (line unknown)
 
-/* public: void __cdecl Gesture::GestureManager::SetActiveTrackingIDs(unsigned int * const) */
-
-void __thiscall Gesture::GestureManager::SetActiveTrackingIDs(GestureManager *this,uint *param_1)
+void _SetActiveTrackingIDs_GestureManager_Gesture__QAAXQAI_Z(int param_1,int *param_2)
 
 {
   int iVar1;
   uint uVar2;
   int iVar3;
-  GestureManager *pGVar4;
+  int *piVar4;
   undefined4 uVar5;
   longlong lVar6;
   int local_10 [2];
   
-  if (*(int *)(this + 0x18) != 0) {
+  if (*(int *)(param_1 + 0x18) != 0) {
     local_10[0] = 0;
     lVar6 = 2;
-    iVar3 = (int)local_10 - (int)param_1;
+    iVar3 = (int)local_10 - (int)param_2;
     local_10[1] = 0;
-    pGVar4 = this + 0x28;
+    piVar4 = (int *)(param_1 + 0x28);
     do {
-      uVar2 = *param_1;
-      if (*(uint *)(pGVar4 + 4) != uVar2) {
-        *(undefined4 *)(iVar3 + (int)param_1) = 1;
+      iVar1 = *param_2;
+      if (piVar4[1] != iVar1) {
+        *(undefined4 *)(iVar3 + (int)param_2) = 1;
       }
-      pGVar4 = pGVar4 + 4;
-      *(uint *)pGVar4 = uVar2;
-      param_1 = param_1 + 1;
+      piVar4 = piVar4 + 1;
+      *piVar4 = iVar1;
+      param_2 = param_2 + 1;
       lVar6 = lVar6 + -1;
     } while (lVar6 != 0);
     uVar2 = 0;
-    if (*(int *)(this + 0xc) != 0) {
+    if (*(int *)(param_1 + 0xc) != 0) {
       iVar3 = 0;
       do {
-        iVar1 = *(int *)(*(int *)(this + 0x14) + iVar3);
+        iVar1 = *(int *)(*(int *)(param_1 + 0x14) + iVar3);
         if ((*(int *)(iVar1 + 0xc) != 0) || (uVar5 = 0, local_10[0] != 0)) {
           uVar5 = 1;
         }
@@ -138,136 +157,79 @@ void __thiscall Gesture::GestureManager::SetActiveTrackingIDs(GestureManager *th
         uVar2 = uVar2 + 1;
         *(undefined4 *)(iVar1 + 0x10) = uVar5;
         iVar3 = iVar3 + 4;
-      } while (uVar2 < *(uint *)(this + 0xc));
+      } while (uVar2 < *(uint *)(param_1 + 0xc));
     }
   }
   return;
 }
 
 
-// 82F81B80  GetFrame  (line unknown)
+// 82F81B80  ?GetFrame@GestureManager@Gesture@@QAAHPBU_NUI_SKELETON_FRAME@@KPAXK@Z  (line unknown)
 
-/* public: int __cdecl Gesture::GestureManager::GetFrame(struct _NUI_SKELETON_FRAME const *,unsigned
-   long,void *,unsigned long) */
-
-int __thiscall
-Gesture::GestureManager::GetFrame
-          (GestureManager *this,_NUI_SKELETON_FRAME *param_1,ulong param_2,void *param_3,
-          ulong param_4)
+void _GetFrame_GestureManager_Gesture__QAAHPBU_NUI_SKELETON_FRAME__KPAXK_Z
+               (undefined8 param_1,ulonglong param_2,ulonglong param_3,undefined8 param_4,
+               ulonglong param_5)
 
 {
   bool bVar1;
   uint uVar2;
-  TechDefine *pTVar3;
-  int *piVar4;
+  int *piVar3;
+  ulonglong uVar4;
   int iVar5;
   int iVar6;
-  ulonglong uVar7;
-  _LARGE_INTEGER *p_Var8;
-  ulonglong uVar9;
-  ulonglong uVar10;
-  undefined8 uVar11;
-  undefined8 uVar12;
-  uint uVar13;
-  _NUI_SKELETON_DATA **pp_Var14;
-  uint uVar15;
-  int iVar16;
-  longlong lVar17;
-  _NUI_SKELETON_DATA *local_d60;
-  undefined4 local_d5c;
-  void *local_d58;
-  int local_d54;
-  _NUI_SKELETON_DATA *local_d50;
-  undefined4 local_d4c;
-  _LARGE_INTEGER _Stack_d40;
+  undefined8 uVar7;
+  undefined8 uVar8;
+  uint uVar9;
+  longlong lVar10;
+  uint uVar11;
+  int iVar12;
+  longlong lVar13;
   uint local_d34;
-  _NUI_SKELETON_DATA a_Stack_d10 [4];
-  int local_d0c;
-  _NUI_SKELETON_DATA a_Stack_b50 [4];
-  int local_b4c;
-  _NUI_SKELETON_DATA a_Stack_990 [4];
-  int local_98c;
-  _NUI_SKELETON_DATA a_Stack_7d0 [4];
-  int local_7cc;
-  _NUI_SKELETON_DATA a_Stack_610 [4];
-  int local_60c;
-  _NUI_SKELETON_DATA a_Stack_450 [4];
-  int local_44c;
   wchar_t awStack_290 [328];
   
-  uVar10 = (ulonglong)(int)param_4;
-  uVar9 = (ulonglong)(int)param_2;
-  uVar7 = (ulonglong)(int)param_1;
-  iVar5 = __savegprlr_17(this);
-  p_Var8 = (_LARGE_INTEGER *)uVar7;
+  uVar4 = ZEXT48(&stack0x00000000);
+  iVar5 = __savegprlr_17();
   if (((*(int *)(iVar5 + 0x18) != 0) &&
-      ((uVar10 & 0xffffffff) == (ulonglong)*(uint *)(iVar5 + 0x1c))) &&
-     ((uVar9 & 0xffffffff) == (ulonglong)*(uint *)(iVar5 + 8))) {
-    lVar17 = 0;
-    local_d54 = *(int *)(iVar5 + 0x20) + (int)param_3;
-    local_d60 = (_NUI_SKELETON_DATA *)0x0;
-    uVar13 = 0;
-    local_d5c = 0;
-    local_d58 = param_3;
-    if ((uVar7 & 0xffffffff) != 0) {
+      ((param_5 & 0xffffffff) == (ulonglong)*(uint *)(iVar5 + 0x1c))) &&
+     ((param_3 & 0xffffffff) == (ulonglong)*(uint *)(iVar5 + 8))) {
+    lVar13 = 0;
+    uVar9 = 0;
+    if ((param_2 & 0xffffffff) != 0) {
       bVar1 = *(int *)(iVar5 + 0x24) != 0;
       if (bVar1) {
         *(undefined4 *)(iVar5 + 0x24) = 0;
       }
-      ApplyTiltCorrection((_NUI_SKELETON_FRAME *)&p_Var8->s,(_NUI_SKELETON_FRAME *)&_Stack_d40.s,
-                          (uint)bVar1);
+      _ApplyTiltCorrection_Gesture__YAXPBU_NUI_SKELETON_FRAME__PAU2_H_Z(param_2,uVar4 - 0xd40,bVar1)
+      ;
       _PreprocessSkeletonFrame_Gesture__YAXPAU_NUI_SKELETON_FRAME__K_Z
-                (&_Stack_d40,*(undefined4 *)(iVar5 + 0x28));
-      iVar16 = *(int *)(iVar5 + 0x2c);
-      p_Var8 = &_Stack_d40;
-      if (iVar16 != 0) {
-        if (local_d0c == iVar16) {
-          local_d60 = a_Stack_d10;
-        }
-        if (local_b4c == iVar16) {
-          local_d60 = a_Stack_b50;
-        }
-        if (local_98c == iVar16) {
-          local_d60 = a_Stack_990;
-        }
-        if (local_7cc == iVar16) {
-          local_d60 = a_Stack_7d0;
-        }
-        if (local_60c == iVar16) {
-          local_d60 = a_Stack_610;
-        }
-        if (local_44c == iVar16) {
-          local_d60 = a_Stack_450;
-        }
-      }
-      TechManager_ResetStaticUpdatedFlags();
-      uVar13 = local_d34 >> 3 & 1;
+                (uVar4 - 0xd40,*(undefined4 *)(iVar5 + 0x28));
+      param_2 = uVar4 - 0xd40;
+      _TechManager_ResetStaticUpdatedFlags_Gesture__YAXXZ();
+      uVar9 = local_d34 >> 3 & 1;
     }
     uVar2 = *(uint *)(iVar5 + 0x38);
-    uVar15 = 0;
-    local_d50 = (_NUI_SKELETON_DATA *)0x0;
-    *(uint *)(iVar5 + 0x38) = uVar13;
-    local_d4c = 0;
+    uVar11 = 0;
+    *(uint *)(iVar5 + 0x38) = uVar9;
     if (*(int *)(iVar5 + 0xc) != 0) {
-      iVar16 = 0;
+      iVar12 = 0;
       do {
-        pp_Var14 = &local_d50;
-        piVar4 = *(int **)(*(int *)(iVar5 + 0x14) + iVar16);
-        if (piVar4[2] != 0) {
-          iVar6 = (**(code **)(*piVar4 + 0x14))(piVar4[1],uVar13);
+        lVar10 = uVar4 - 0xd50;
+        piVar3 = *(int **)(*(int *)(iVar5 + 0x14) + iVar12);
+        if (piVar3[2] != 0) {
+          iVar6 = (**(code **)(*piVar3 + 0x14))(piVar3[1],uVar9);
           if (iVar6 == 0) {
-            if (uVar13 != uVar2) {
-              uVar11 = 0xffffffff821a0358;
-              uVar12 = 0xffffffff821a0350;
-              if (uVar13 == 0) {
-                uVar11 = 0xffffffff821a0350;
-                uVar12 = 0xffffffff821a0358;
+            if (uVar9 != uVar2) {
+              uVar7 = 0xffffffff821a0358;
+              uVar8 = 0xffffffff821a0350;
+              if (uVar9 == 0) {
+                uVar7 = 0xffffffff821a0350;
+                uVar8 = 0xffffffff821a0358;
               }
               swprintf(awStack_290,0x104,
                        L"The gesture %S expected %S skeletons but the input skeleton is %S\n",
-                       (ulonglong)*(uint *)(iVar5 + 0x10) + lVar17,uVar11,uVar12);
+                       (ulonglong)*(uint *)(iVar5 + 0x10) + lVar13,uVar7,uVar8);
               OutputDebugStringW(awStack_290);
-              if (uVar13 == 0) {
+              if (uVar9 == 0) {
                 OutputDebugStringW(
                                   L"If you want to force a standing skeleton to be treated as seated, please call NuiGestureSetPreprocessFlags(NUI_GESTURE_PREPROCESS_MAKE_SEATED)\n"
                                   );
@@ -275,75 +237,67 @@ Gesture::GestureManager::GetFrame
             }
           }
           else {
-            pp_Var14 = &local_d60;
+            lVar10 = uVar4 - 0xd60;
           }
-          pTVar3 = (TechDefine *)**(undefined4 **)(*(int *)(iVar5 + 0x14) + iVar16);
-          if (*(int *)(pTVar3 + 0x20) == 0) {
+          iVar6 = **(int **)(*(int *)(iVar5 + 0x14) + iVar12);
+          if (*(int *)(iVar6 + 0x20) == 0) {
             PIXBeginNamedEvent_Copy_VarArgs
-                      (0,0xffffffff821a0510,(ulonglong)*(uint *)(iVar5 + 0x10) + lVar17 + 0x204);
-            TechManager_StaticUpdate(pTVar3,&local_d60,p_Var8);
+                      (0,0xffffffff821a0510,(ulonglong)*(uint *)(iVar5 + 0x10) + lVar13 + 0x204);
+            _TechManager_StaticUpdate_Gesture__YAXPAUTechDefine_1_QAPBU_NUI_SKELETON_DATA__ABT_LARGE_INTEGER___Z
+                      (iVar6,uVar4 - 0xd60,param_2);
             PIXEndNamedEvent();
           }
         }
         PIXBeginNamedEvent_Copy_VarArgs
-                  (0,0xffffffff821a052c,(ulonglong)*(uint *)(iVar5 + 0x10) + lVar17);
-        CGestureTech::Run(*(CGestureTech **)(*(int *)(iVar5 + 0x14) + iVar16),pp_Var14,&local_d58);
+                  (0,0xffffffff821a052c,(ulonglong)*(uint *)(iVar5 + 0x10) + lVar13);
+        _Run_CGestureTech_Gesture__QAAXQAPBU_NUI_SKELETON_DATA__QAPAX_Z
+                  (*(undefined4 *)(*(int *)(iVar5 + 0x14) + iVar12),lVar10,uVar4 - 0xd58);
         PIXEndNamedEvent();
-        iVar6 = (**(code **)(**(int **)(*(int *)(iVar5 + 0x14) + iVar16) + 0x18))();
-        uVar15 = uVar15 + 1;
-        lVar17 = lVar17 + 0x308;
-        local_d58 = (void *)(iVar6 + (int)local_d58);
-        local_d54 = local_d54 + iVar6;
-        iVar16 = iVar16 + 4;
-      } while (uVar15 < *(uint *)(iVar5 + 0xc));
+        (**(code **)(**(int **)(*(int *)(iVar5 + 0x14) + iVar12) + 0x18))();
+        uVar11 = uVar11 + 1;
+        lVar13 = lVar13 + 0x308;
+        iVar12 = iVar12 + 4;
+      } while (uVar11 < *(uint *)(iVar5 + 0xc));
     }
-    iVar5 = __restgprlr_17(1);
-    return iVar5;
+    __restgprlr_17(1);
+    return;
   }
-  iVar5 = __restgprlr_17(0);
-  return iVar5;
-}
-
-
-// 82F81EE0  GestureManager_SetActiveTrackingIDs  (line unknown)
-// global g_pGestureManager 856394c8 HighGlobal GestureManager * (4)
-
-/* void __cdecl Gesture::GestureManager_SetActiveTrackingIDs(unsigned int * const) */
-
-void __thiscall Gesture::GestureManager_SetActiveTrackingIDs(Gesture *this,uint *param_1)
-
-{
-  undefined8 in_r0;
-  
-  if (g_pGestureManager == (GestureManager *)0x0) {
-    trapWord(0x1f,in_r0,0x19);
-  }
-  GestureManager::SetActiveTrackingIDs(g_pGestureManager,(uint *)this);
+  __restgprlr_17(0);
   return;
 }
 
 
-// 82F81F00  GestureManager_GetFrame  (line unknown)
+// 82F81EE0  ?GestureManager_SetActiveTrackingIDs@Gesture@@YAXQAI@Z  (line unknown)
 // global g_pGestureManager 856394c8 HighGlobal GestureManager * (4)
 
-/* int __cdecl Gesture::GestureManager_GetFrame(struct _NUI_SKELETON_FRAME const *,unsigned
-   long,void *,unsigned long) */
-
-int __thiscall
-Gesture::GestureManager_GetFrame
-          (Gesture *this,_NUI_SKELETON_FRAME *param_1,ulong param_2,void *param_3,ulong param_4)
+void _GestureManager_SetActiveTrackingIDs_Gesture__YAXQAI_Z(undefined8 param_1)
 
 {
   undefined8 in_r0;
-  int iVar1;
   
-  if (g_pGestureManager == (GestureManager *)0x0) {
+  if (Gesture::g_pGestureManager == (GestureManager *)0x0) {
     trapWord(0x1f,in_r0,0x19);
   }
-  iVar1 = GestureManager::GetFrame
-                    (g_pGestureManager,(_NUI_SKELETON_FRAME *)this,(ulong)param_1,(void *)param_2,
-                     (ulong)param_3);
-  return iVar1;
+  _SetActiveTrackingIDs_GestureManager_Gesture__QAAXQAI_Z(Gesture::g_pGestureManager,param_1);
+  return;
+}
+
+
+// 82F81F00  ?GestureManager_GetFrame@Gesture@@YAHPBU_NUI_SKELETON_FRAME@@KPAXK@Z  (line unknown)
+// global g_pGestureManager 856394c8 HighGlobal GestureManager * (4)
+
+void _GestureManager_GetFrame_Gesture__YAHPBU_NUI_SKELETON_FRAME__KPAXK_Z
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
+
+{
+  undefined8 in_r0;
+  
+  if (Gesture::g_pGestureManager == (GestureManager *)0x0) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  _GetFrame_GestureManager_Gesture__QAAHPBU_NUI_SKELETON_FRAME__KPAXK_Z
+            (Gesture::g_pGestureManager,param_1,param_2,param_3,param_4);
+  return;
 }
 
 
@@ -386,8 +340,40 @@ Gesture::MemoryReader::_scalar_deleting_destructor_(MemoryReader *this,uint para
 void _Destroy_GestureManager_Gesture__IAAXXZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  int iVar1;
+  int iVar2;
+  uint uVar3;
+  int iVar4;
+  
+  iVar2 = __savegprlr_27();
+  if (*(int *)(iVar2 + 0x10) != 0) {
+    XMemFree(*(int *)(iVar2 + 0x10),0x209c0000);
+    *(undefined4 *)(iVar2 + 0x10) = 0;
+  }
+  if (*(int *)(iVar2 + 0x14) != 0) {
+    uVar3 = 0;
+    if (*(int *)(iVar2 + 0xc) != 0) {
+      iVar4 = 0;
+      do {
+        iVar1 = *(int *)(*(int *)(iVar2 + 0x14) + iVar4);
+        if (iVar1 != 0) {
+          __1CGestureTech_Gesture__QAA_XZ(iVar1);
+          XMemFree(iVar1,0x209c0000);
+        }
+        uVar3 = uVar3 + 1;
+        iVar4 = iVar4 + 4;
+      } while (uVar3 < *(uint *)(iVar2 + 0xc));
+    }
+    if (*(int *)(iVar2 + 0x14) != 0) {
+      XMemFree(*(int *)(iVar2 + 0x14),0x209c0000);
+    }
+    *(undefined4 *)(iVar2 + 0x14) = 0;
+  }
+  *(undefined4 *)(iVar2 + 0x18) = 0;
+  *(undefined4 *)(iVar2 + 0x1c) = 0;
+  *(undefined4 *)(iVar2 + 0x20) = 0;
+  __restgprlr_27();
+  return;
 }
 
 

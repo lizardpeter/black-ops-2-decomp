@@ -56,7 +56,7 @@ gentity_t ** _VEH_GetVehicle__YAPAUgentity_t__H_Z(int param_1)
   }
   iVar4 = iStack00000014 * 0x31c;
   iVar1 = iStack00000014 * 199;
-  if (*(short *)(&DAT_83eaa536 + iVar4) != DAT_841be9e4) {
+  if ((&DAT_83eaa536)[iStack00000014 * 0x18e] != DAT_841be9e4) {
     uVar2 = _va__YAPADPBDZZ(0xffffffff8208a408,iStack00000014);
     _Scr_Error__YAXW4scriptInstance_t__PBD_N_Z(0,uVar2,0);
   }

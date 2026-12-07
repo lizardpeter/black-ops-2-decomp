@@ -818,40 +818,103 @@ undefined8 _LUI_LuaCall_LUIElement_SetupCompassUnderlay_LUI__YAHPAUlua_State___Z
 
 
 // 827CB830  ?LUIElement_CompassRenderUnderlay@LUI@@YAXW4LocalClientNum_t@@PAULUIElement@1@1MPAUlua_State@@@Z  (line unknown)
+// global createfx 843a5424 HighGlobal dvar_t * (4)
 
 /* WARNING: Removing unreachable block (ram,0x827cb864) */
 
 void _LUIElement_CompassRenderUnderlay_LUI__YAXW4LocalClientNum_t__PAULUIElement_1_1MPAUlua_State___Z
-               (double param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
-               undefined8 param_5,undefined4 param_6)
+               (double param_1,undefined4 param_2,int param_3,undefined4 param_4,undefined8 param_5,
+               undefined4 param_6)
 
 {
+  float fVar1;
+  short sVar2;
+  float fVar3;
+  undefined8 uVar4;
+  int iVar5;
+  char cVar6;
   undefined4 uStack00000014;
-  undefined4 uStack0000001c;
+  int iStack0000001c;
   undefined4 uStack00000024;
   float fStack0000002c;
   undefined4 uStack00000034;
   
   fStack0000002c = (float)param_1;
   uStack00000014 = param_2;
-  uStack0000001c = param_3;
+  iStack0000001c = param_3;
   uStack00000024 = param_4;
   uStack00000034 = param_6;
   PIXBeginNamedEvent_Copy_NoVarArgs(0xffffffffffffffff,0xffffffff8209d120);
-                    /* WARNING: Subroutine does not return */
   _PROFC_BeginEntry__YAXXZ();
+  uVar4 = _Dvar_GetString__YAPBDPBUdvar_t___Z(createfx);
+  iVar5 = _I_stricmp__YAHPBD0_Z(uVar4,0xffffffff8200143a);
+  if (iVar5 == 0) {
+    fVar3 = *(float *)(iStack0000001c + 0x2c) - *(float *)(iStack0000001c + 0x24);
+    fVar1 = *(float *)(iStack0000001c + 0x24);
+    sVar2 = *(short *)(iStack0000001c + 0xb8);
+    cVar6 = _LUIElement_Compass_ShouldBeVisible_LUI__YA_NW4LocalClientNum_t__W4CompassType___Z
+                      (uStack00000014,sVar2);
+    if (cVar6 == '\0') {
+      _PROFC_EndEntry__YAXXZ();
+      PIXEndNamedEvent();
+    }
+    else {
+      if (sVar2 == 0) {
+        _Material_RegisterHandle__YAPAUMaterial__PBDH_NH_Z
+                  (0xffffffff8209d104,7,1,0xffffffffffffffff);
+        _LUI_CustomDrawRect_LUI__YAXPAULUIElement_1_0MMMMMMMMPAUMaterial__PAUlua_State___Z
+                  ((double)fVar1,(double)*(float *)(iStack0000001c + 0x28),(double)(fVar1 + fVar3),
+                   (double)*(float *)(iStack0000001c + 0x30),
+                   (double)*(float *)(iStack0000001c + 0x48),
+                   (double)*(float *)(iStack0000001c + 0x4c),
+                   (double)*(float *)(iStack0000001c + 0x50),
+                   (double)(*(float *)(iStack0000001c + 0x54) * fStack0000002c),iStack0000001c,
+                   uStack00000024);
+        _LUIElement_Compass_Map_LUI__YAXW4LocalClientNum_t__W4CompassType__PAULUIElement_1_2MPAUlua_State___Z
+                  ((double)fStack0000002c,uStack00000014,0,iStack0000001c,uStack00000024);
+        _LUIElement_Compass_Objectives_LUI__YAXW4LocalClientNum_t__W4CompassType__PAULUIElement_1_2MPAUlua_State___N_Z
+                  ((double)fStack0000002c,uStack00000014,0,iStack0000001c,uStack00000024);
+        _LUIElement_Compass_FriendlyScrambler_LUI__YAXW4LocalClientNum_t__W4CompassType__PAULUIElement_1_2MPAUlua_State___Z
+                  ((double)fStack0000002c,uStack00000014,0,iStack0000001c,uStack00000024);
+        _LUI_Element_Compass_FriendlyRadar_LUI__YAXW4LocalClientNum_t__W4CompassType__PAULUIElement_1_2MPAUlua_State___Z
+                  ((double)fStack0000002c,uStack00000014,0,iStack0000001c,uStack00000024);
+        _Material_RegisterHandle__YAPAUMaterial__PBDH_NH_Z
+                  (0xffffffff8209d0f0,7,1,0xffffffffffffffff);
+        _LUI_CustomDrawRect_LUI__YAXPAULUIElement_1_0MMMMMMMMPAUMaterial__PAUlua_State___Z
+                  ((double)fVar1,(double)*(float *)(iStack0000001c + 0x28),(double)(fVar1 + fVar3),
+                   (double)*(float *)(iStack0000001c + 0x30),
+                   (double)*(float *)(iStack0000001c + 0x48),
+                   (double)*(float *)(iStack0000001c + 0x4c),
+                   (double)*(float *)(iStack0000001c + 0x50),
+                   (double)(*(float *)(iStack0000001c + 0x54) * fStack0000002c),iStack0000001c,
+                   uStack00000024);
+      }
+      else {
+        _LUIElement_Compass_Map_LUI__YAXW4LocalClientNum_t__W4CompassType__PAULUIElement_1_2MPAUlua_State___Z
+                  ((double)fStack0000002c,uStack00000014,sVar2,iStack0000001c,uStack00000024);
+        _LUIElement_Compass_FriendlyScrambler_LUI__YAXW4LocalClientNum_t__W4CompassType__PAULUIElement_1_2MPAUlua_State___Z
+                  ((double)fStack0000002c,uStack00000014,sVar2,iStack0000001c,uStack00000024);
+        _LUI_Element_Compass_FriendlyRadar_LUI__YAXW4LocalClientNum_t__W4CompassType__PAULUIElement_1_2MPAUlua_State___Z
+                  ((double)fStack0000002c,uStack00000014,sVar2,iStack0000001c,uStack00000024);
+      }
+      _PROFC_EndEntry__YAXXZ();
+      PIXEndNamedEvent();
+    }
+  }
+  else {
+    _PROFC_EndEntry__YAXXZ();
+    PIXEndNamedEvent();
+  }
+  return;
 }
 
 
-// 827CBB18  LUIElement_Compass_ShouldBeVisible  (line unknown)
+// 827CBB18  ?LUIElement_Compass_ShouldBeVisible@LUI@@YA_NW4LocalClientNum_t@@W4CompassType@@@Z  (line unknown)
 
-/* bool __cdecl LUI::LUIElement_Compass_ShouldBeVisible(enum LocalClientNum_t,enum CompassType) */
-
-bool __thiscall
-LUI::LUIElement_Compass_ShouldBeVisible(LUI *this,LocalClientNum_t param_1,CompassType param_2)
+undefined8 _LUIElement_Compass_ShouldBeVisible_LUI__YA_NW4LocalClientNum_t__W4CompassType___Z(void)
 
 {
-  return true;
+  return 1;
 }
 
 
@@ -1022,29 +1085,25 @@ void _LUIElement_Compass_Map_LUI__YAXW4LocalClientNum_t__W4CompassType__PAULUIEl
 }
 
 
-// 827CC1C8  LUIElement_Compass_FriendlyScrambler  (line unknown)
+// 827CC1C8  ?LUIElement_Compass_FriendlyScrambler@LUI@@YAXW4LocalClientNum_t@@W4CompassType@@PAULUIElement@1@2MPAUlua_State@@@Z  (line unknown)
 // global compassMaxRange 8354073c HighGlobal dvar_t * (4)
 // global cg_TeamColor_MyTeamAlt 8366c660 HighGlobal dvar_t * (4)
 
-/* void __cdecl LUI::LUIElement_Compass_FriendlyScrambler(enum LocalClientNum_t,enum
-   CompassType,struct LUI::LUIElement *,struct LUI::LUIElement *,float,struct lua_State *) */
-
-void __thiscall
-LUI::LUIElement_Compass_FriendlyScrambler
-          (LUI *this,LocalClientNum_t param_1,CompassType param_2,LUIElement *param_3,
-          LUIElement *param_4,float param_5,lua_State *param_6)
+void _LUIElement_Compass_FriendlyScrambler_LUI__YAXW4LocalClientNum_t__W4CompassType__PAULUIElement_1_2MPAUlua_State___Z
+               (double param_1,undefined4 param_2,undefined4 param_3,int param_4,undefined4 param_5,
+               undefined8 param_6,undefined4 param_7)
 
 {
   float fVar1;
   undefined8 in_r0;
   char cVar2;
   double dVar3;
-  LUI *pLStack00000014;
-  LocalClientNum_t LStack0000001c;
-  CompassType CStack00000024;
-  LUIElement *pLStack0000002c;
+  undefined4 uStack00000014;
+  undefined4 uStack0000001c;
+  int iStack00000024;
+  undefined4 uStack0000002c;
   float fStack00000034;
-  lua_State *plStack0000003c;
+  undefined4 uStack0000003c;
   float local_c0;
   float fStack_bc;
   float fStack_b8;
@@ -1070,7 +1129,7 @@ LUI::LUIElement_Compass_FriendlyScrambler
   float fStack_4c;
   float local_48;
   float local_44;
-  CompassType local_40;
+  int local_40;
   int local_3c;
   undefined1 auStack_38 [8];
   int local_30;
@@ -1082,13 +1141,13 @@ LUI::LUIElement_Compass_FriendlyScrambler
   undefined4 local_18;
   float *local_14;
   
-  pLStack00000014 = this;
-  LStack0000001c = param_1;
-  CStack00000024 = param_2;
-  pLStack0000002c = param_3;
-  fStack00000034 = param_5;
-  plStack0000003c = param_6;
-  local_58 = _CG_GetLocalClientGlobals__YAPAUcg_t__W4LocalClientNum_t___Z(this);
+  fStack00000034 = (float)param_1;
+  uStack00000014 = param_2;
+  uStack0000001c = param_3;
+  iStack00000024 = param_4;
+  uStack0000002c = param_5;
+  uStack0000003c = param_7;
+  local_58 = _CG_GetLocalClientGlobals__YAPAUcg_t__W4LocalClientNum_t___Z(param_2);
   if ((*(int *)(local_58 + 0x28) == 0) &&
      (cVar2 = Assert_MyHandler(0xffffffff8209d0a0,0x239,0,0xffffffff820034dc,0xffffffff8200143a),
      cVar2 == '\0')) {
@@ -1102,30 +1161,30 @@ LUI::LUIElement_Compass_FriendlyScrambler
   }
   local_3c = local_58 + 0x184228 + *(int *)(*(int *)(local_58 + 0x28) + 0x1b0) * 0x808;
   dVar3 = (double)_CG_FadeCompass__YAMW4LocalClientNum_t__HW4CompassType___Z
-                            (pLStack00000014,*(undefined4 *)(local_58 + 0x69898),LStack0000001c);
+                            (uStack00000014,*(undefined4 *)(local_58 + 0x69898),uStack0000001c);
   local_64 = (float)dVar3;
   dVar3 = (double)_LUI_FadeCompassIcons_LUI__YAMW4LocalClientNum_t__W4CompassType___N_Z
-                            (pLStack00000014,LStack0000001c,0);
+                            (uStack00000014,uStack0000001c,0);
   local_64 = (float)((double)local_64 * dVar3);
   if (local_64 != 0.0) {
-    local_40 = CStack00000024;
-    local_5c = *(float *)(CStack00000024 + 0x2c) - *(float *)(CStack00000024 + 0x24);
-    local_60 = *(float *)(CStack00000024 + 0x30) - *(float *)(CStack00000024 + 0x28);
-    local_88 = *(float *)(CStack00000024 + 0x24);
-    local_68 = *(float *)(CStack00000024 + 0x28);
+    local_40 = iStack00000024;
+    local_5c = *(float *)(iStack00000024 + 0x2c) - *(float *)(iStack00000024 + 0x24);
+    local_60 = *(float *)(iStack00000024 + 0x30) - *(float *)(iStack00000024 + 0x28);
+    local_88 = *(float *)(iStack00000024 + 0x24);
+    local_68 = *(float *)(iStack00000024 + 0x28);
     local_ac = local_88 + local_5c * 0.5;
     local_70 = local_68 + local_60 * 0.5;
-    uStack_94 = *(undefined4 *)(CStack00000024 + 0x54);
-    uStack_98 = *(undefined4 *)(CStack00000024 + 0x50);
-    uStack_9c = *(undefined4 *)(CStack00000024 + 0x4c);
-    local_24 = *(undefined4 *)(CStack00000024 + 0x48);
+    uStack_94 = *(undefined4 *)(iStack00000024 + 0x54);
+    uStack_98 = *(undefined4 *)(iStack00000024 + 0x50);
+    uStack_9c = *(undefined4 *)(iStack00000024 + 0x4c);
+    local_24 = *(undefined4 *)(iStack00000024 + 0x48);
     local_20 = uStack_9c;
     local_1c = uStack_98;
     local_18 = uStack_94;
     _Vec4Copy__YAXABTvec4_t__AAT1__Z(local_a0,&local_c0);
     _CG_CompassUpYawVector__YAXPBUcg_t__AATvec2_t___Z(local_58,auStack_38);
     local_6c = _LUI_IsShouldDrawShoutcasterSpecificCompassIcons_LUI__YA_NW4LocalClientNum_t__W4CompassType__PBUclientInfo_t___Z
-                         (pLStack00000014,LStack0000001c,local_3c);
+                         (uStack00000014,uStack0000001c,local_3c);
     dVar3 = (double)_Dvar_GetFloat__YAMPBUdvar_t___Z(compassMaxRange);
     local_44 = (float)dVar3;
     local_48 = local_60 / local_44;
@@ -1136,7 +1195,7 @@ LUI::LUIElement_Compass_FriendlyScrambler
       if (*(int *)(local_30 + 0xc) != 0) {
         _Vec4Copy__YAXABTvec4_t__AAT1__Z(local_a0,&local_c0);
         _LUI_WorldPosToCompass_LUI__YA_NW4CompassType__PBUcg_t__MMPBTvec2_t__ABT4_3PAT4_4_Z
-                  ((double)local_5c,(double)local_60,LStack0000001c,local_58,0x40000,local_58,
+                  ((double)local_5c,(double)local_60,uStack0000001c,local_58,0x40000,local_58,
                    auStack_38,local_58 + 0x4d8b8,local_30,&local_50);
         local_8c = local_50 + (local_ac - fVar1 * 0.5);
         local_90 = fStack_4c + (local_70 - local_b0 * 0.5);
@@ -1144,15 +1203,15 @@ LUI::LUIElement_Compass_FriendlyScrambler
           fStack_b4 = local_64;
         }
         cVar2 = _LUI_IsShoutcasterCompass_LUI__YA_NW4LocalClientNum_t__W4CompassType___Z
-                          (pLStack00000014,LStack0000001c);
+                          (uStack00000014,uStack0000001c);
         if (cVar2 == '\0') {
           local_14 = &fStack_b4;
-          dVar3 = (double)_CG_GetScramblerEnemyAlpha__YAMW4LocalClientNum_t___Z(pLStack00000014);
+          dVar3 = (double)_CG_GetScramblerEnemyAlpha__YAMW4LocalClientNum_t___Z(uStack00000014);
           *local_14 = *local_14 * (float)(1.0 - dVar3);
         }
         if (local_6c == '\0') {
           cVar2 = _LUIElement_Compass_ShouldUseColorBlindColors_LUI__YA_NW4LocalClientNum_t__W4CompassType___Z
-                            (pLStack00000014,LStack0000001c);
+                            (uStack00000014,uStack0000001c);
           if (cVar2 == '\0') {
             _Vec3Copy__YAXABTvec3_t__AAT1__Z(0xffffffff8209d06c,&local_c0);
           }
@@ -1170,8 +1229,8 @@ LUI::LUIElement_Compass_FriendlyScrambler
         _LUI_CustomDrawRect_LUI__YAXPAULUIElement_1_0MMMMMMMMPAUMaterial__PAUlua_State___Z
                   ((double)local_8c,(double)local_90,(double)(local_8c + fVar1),
                    (double)(local_90 + local_b0),(double)local_c0,(double)fStack_bc,
-                   (double)fStack_b8,(double)(fStack_b4 * fStack00000034),CStack00000024,
-                   pLStack0000002c);
+                   (double)fStack_b8,(double)(fStack_b4 * fStack00000034),iStack00000024,
+                   uStack0000002c);
       }
       local_30 = local_30 + 0x10;
     }
@@ -1306,18 +1365,14 @@ double _GetLocalRadarRadius_LUI__YAMM_Z(double param_1)
 }
 
 
-// 827CCB40  LUIElement_Compass_Objectives  (line unknown)
+// 827CCB40  ?LUIElement_Compass_Objectives@LUI@@YAXW4LocalClientNum_t@@W4CompassType@@PAULUIElement@1@2MPAUlua_State@@_N@Z  (line unknown)
 // global compassMaxRange 8354073c HighGlobal dvar_t * (4)
 // global compassObjectiveMaxRange 848be5d4 HighGlobal dvar_t * (4)
 // global compassObjectiveMinAlpha 84855324 HighGlobal dvar_t * (4)
 
-/* void __cdecl LUI::LUIElement_Compass_Objectives(enum LocalClientNum_t,enum CompassType,struct
-   LUI::LUIElement *,struct LUI::LUIElement *,float,struct lua_State *,bool) */
-
-void __thiscall
-LUI::LUIElement_Compass_Objectives
-          (LUI *this,LocalClientNum_t param_1,CompassType param_2,LUIElement *param_3,
-          LUIElement *param_4,float param_5,lua_State *param_6,bool param_7)
+void _LUIElement_Compass_Objectives_LUI__YAXW4LocalClientNum_t__W4CompassType__PAULUIElement_1_2MPAUlua_State___N_Z
+               (double param_1,int param_2,undefined4 param_3,undefined4 param_4,undefined4 param_5,
+               undefined8 param_6,undefined4 param_7,undefined1 param_8)
 
 {
   undefined8 in_r0;
@@ -1326,28 +1381,28 @@ LUI::LUIElement_Compass_Objectives
   int *piVar3;
   double dVar4;
   double dVar5;
-  LUI *pLStack00000014;
-  LocalClientNum_t LStack0000001c;
-  CompassType CStack00000024;
-  LUIElement *pLStack0000002c;
+  int iStack00000014;
+  undefined4 uStack0000001c;
+  undefined4 uStack00000024;
+  undefined4 uStack0000002c;
   float fStack00000034;
-  lua_State *plStack0000003c;
+  undefined4 uStack0000003c;
   undefined1 uStack00000047;
   undefined1 auStack_20 [8];
   int local_18;
   int local_14;
   uint local_10;
   
-  local_10 = (uint)((*(ulonglong *)(&DAT_847d3a30 + (int)this * 8) & 0x200000000000) != 0);
+  fStack00000034 = (float)param_1;
+  local_10 = (uint)((*(ulonglong *)(&DAT_847d3a30 + param_2 * 8) & 0x200000000000) != 0);
   if (local_10 != 0) {
-    pLStack00000014 = this;
-    LStack0000001c = param_1;
-    CStack00000024 = param_2;
-    pLStack0000002c = param_3;
-    fStack00000034 = param_5;
-    plStack0000003c = param_6;
-    uStack00000047 = param_7;
-    iVar1 = _CG_GetLocalClientGlobals__YAPAUcg_t__W4LocalClientNum_t___Z(this);
+    iStack00000014 = param_2;
+    uStack0000001c = param_3;
+    uStack00000024 = param_4;
+    uStack0000002c = param_5;
+    uStack0000003c = param_7;
+    uStack00000047 = param_8;
+    iVar1 = _CG_GetLocalClientGlobals__YAPAUcg_t__W4LocalClientNum_t___Z(param_2);
     if ((*(int *)(iVar1 + 0x28) == 0) &&
        (cVar2 = Assert_MyHandler(0xffffffff8209d0a0,0x65b,0,0xffffffff820034dc,0xffffffff8200143a),
        cVar2 == '\0')) {
@@ -1361,13 +1416,13 @@ LUI::LUIElement_Compass_Objectives
     }
     if (*(int *)(iVar1 + 0x184228 + *(int *)(*(int *)(iVar1 + 0x28) + 0x1b0) * 0x808) != 0) {
       dVar4 = (double)_CG_FadeCompass__YAMW4LocalClientNum_t__HW4CompassType___Z
-                                (pLStack00000014,*(undefined4 *)(iVar1 + 0x69898),LStack0000001c);
+                                (iStack00000014,*(undefined4 *)(iVar1 + 0x69898),uStack0000001c);
       dVar5 = (double)_LUI_FadeCompassIcons_LUI__YAMW4LocalClientNum_t__W4CompassType___N_Z
-                                (pLStack00000014,LStack0000001c,0);
+                                (iStack00000014,uStack0000001c,0);
       if ((float)((double)(float)dVar4 * dVar5) != 0.0) {
         _CG_CompassUpYawVector__YAXPBUcg_t__AATvec2_t___Z(iVar1,auStack_20);
         cVar2 = _LUI_IsShouldDrawShoutcasterSpecificCompassIcons_LUI__YA_NW4LocalClientNum_t__W4CompassType__PBUclientInfo_t___Z
-                          (pLStack00000014,LStack0000001c,
+                          (iStack00000014,uStack0000001c,
                            iVar1 + 0x184228 + *(int *)(*(int *)(iVar1 + 0x28) + 0x1b0) * 0x808);
         _Dvar_GetFloat__YAMPBUdvar_t___Z(compassMaxRange);
         _Dvar_GetFloat__YAMPBUdvar_t___Z(compassObjectiveMaxRange);
@@ -1376,16 +1431,16 @@ LUI::LUIElement_Compass_Objectives
           piVar3 = (int *)(*(int *)(iVar1 + 0x28) + 0x5fc + local_18 * 0x30);
           if (*piVar3 == 1) {
             _LUIElement_Compass_DrawObjective_LUI__YAXW4LocalClientNum_t__PAUcg_t__W4ObjectIconType__PAULUIElement_1_3MPAUlua_State__PBUobjective_t__W4CompassType___N7_Z
-                      ((double)fStack00000034,pLStack00000014,iVar1,cVar2 != '\0',CStack00000024,
-                       pLStack0000002c,1,plStack0000003c,piVar3);
+                      ((double)fStack00000034,iStack00000014,iVar1,cVar2 != '\0',uStack00000024,
+                       uStack0000002c,1,uStack0000003c,piVar3);
           }
         }
         for (local_14 = 0; local_14 < 0x20; local_14 = local_14 + 1) {
           piVar3 = (int *)(iVar1 + 0x68f90 + local_14 * 0x30);
           if (*piVar3 == 1) {
             _LUIElement_Compass_DrawObjective_LUI__YAXW4LocalClientNum_t__PAUcg_t__W4ObjectIconType__PAULUIElement_1_3MPAUlua_State__PBUobjective_t__W4CompassType___N7_Z
-                      ((double)fStack00000034,pLStack00000014,iVar1,cVar2 != '\0',CStack00000024,
-                       pLStack0000002c,uStack00000047,plStack0000003c,piVar3);
+                      ((double)fStack00000034,iStack00000014,iVar1,cVar2 != '\0',uStack00000024,
+                       uStack0000002c,uStack00000047,uStack0000003c,piVar3);
           }
         }
       }
@@ -1430,28 +1485,92 @@ undefined8 _LUI_LuaCall_LUIElement_SetupCompassItems_LUI__YAHPAUlua_State___Z(in
 
 
 // 827CD060  ?LUIElement_CompassRenderItems@LUI@@YAXW4LocalClientNum_t@@PAULUIElement@1@1MPAUlua_State@@@Z  (line unknown)
+// global createfx 843a5424 HighGlobal dvar_t * (4)
 
 /* WARNING: Removing unreachable block (ram,0x827cd094) */
 
 void _LUIElement_CompassRenderItems_LUI__YAXW4LocalClientNum_t__PAULUIElement_1_1MPAUlua_State___Z
-               (double param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
-               undefined8 param_5,undefined4 param_6)
+               (double param_1,undefined4 param_2,int param_3,undefined4 param_4,undefined8 param_5,
+               undefined4 param_6)
 
 {
+  short sVar1;
+  char cVar4;
+  undefined8 uVar2;
+  int iVar3;
   undefined4 uStack00000014;
-  undefined4 uStack0000001c;
+  int iStack0000001c;
   undefined4 uStack00000024;
   float fStack0000002c;
   undefined4 uStack00000034;
   
   fStack0000002c = (float)param_1;
   uStack00000014 = param_2;
-  uStack0000001c = param_3;
+  iStack0000001c = param_3;
   uStack00000024 = param_4;
   uStack00000034 = param_6;
   PIXBeginNamedEvent_Copy_NoVarArgs(0xffffffffffffffff,0xffffffff8209d19c);
-                    /* WARNING: Subroutine does not return */
   _PROFC_BeginEntry__YAXXZ();
+  sVar1 = *(short *)(iStack0000001c + 0xb8);
+  cVar4 = _LUIElement_Compass_ShouldBeVisible_LUI__YA_NW4LocalClientNum_t__W4CompassType___Z
+                    (uStack00000014,sVar1);
+  if (cVar4 == '\0') {
+    _PROFC_EndEntry__YAXXZ();
+    PIXEndNamedEvent();
+  }
+  else {
+    uVar2 = _Dvar_GetString__YAPBDPBUdvar_t___Z(createfx);
+    iVar3 = _I_stricmp__YAHPBD0_Z(uVar2,0xffffffff8200143a);
+    if (iVar3 == 0) {
+      _LUIElement_Compass_Dogs_LUI__YAXW4LocalClientNum_t__W4CompassType__PAULUIElement_1_2MPAUlua_State___Z
+                ((double)fStack0000002c,uStack00000014,sVar1,iStack0000001c,uStack00000024);
+      _LUIElement_Compass_Turrets_LUI__YAXW4LocalClientNum_t__W4CompassType__PAULUIElement_1_2MPAUlua_State___Z
+                ((double)fStack0000002c,uStack00000014,sVar1,iStack0000001c,uStack00000024);
+      _LUIElement_Compass_GuidedMissiles_LUI__YAXW4LocalClientNum_t__W4CompassType__PAULUIElement_1_2MPAUlua_State___Z
+                ((double)fStack0000002c,uStack00000014,sVar1,iStack0000001c,uStack00000024);
+      _LUIElement_Compass_Objectives_LUI__YAXW4LocalClientNum_t__W4CompassType__PAULUIElement_1_2MPAUlua_State___N_Z
+                ((double)fStack0000002c,uStack00000014,sVar1,iStack0000001c,uStack00000024);
+      _LUIElement_Compass_Friendlies_LUI__YAXW4LocalClientNum_t__W4CompassType__PAULUIElement_1_2MPAUlua_State___Z
+                ((double)fStack0000002c,uStack00000014,sVar1,iStack0000001c,uStack00000024);
+      _LUIElement_Compass_Enemies_LUI__YAXW4LocalClientNum_t__W4CompassType__PAULUIElement_1_2MPAUlua_State___Z
+                ((double)fStack0000002c,uStack00000014,sVar1,iStack0000001c,uStack00000024);
+      cVar4 = _Com_SessionMode_IsZombiesGame__YA_NXZ();
+      if (cVar4 != '\0') {
+        _LUIElement_Compass_Zombies_LUI__YAXW4LocalClientNum_t__W4CompassType__PAULUIElement_1_2MPAUlua_State___Z
+                  ((double)fStack0000002c,uStack00000014,sVar1,iStack0000001c,uStack00000024);
+      }
+      _LUIElement_Compass_FakeFire_LUI__YAXW4LocalClientNum_t__W4CompassType__PAULUIElement_1_2MPAUlua_State___Z
+                ((double)fStack0000002c,uStack00000014,sVar1,iStack0000001c,uStack00000024);
+      _LUIElement_Compass_Helicopters_LUI__YAXW4LocalClientNum_t__W4CompassType__PAULUIElement_1_2MPAUlua_State___Z
+                ((double)fStack0000002c,uStack00000014,sVar1,iStack0000001c,uStack00000024);
+      _LUIElement_Compass_Vehicles_LUI__YAXW4LocalClientNum_t__W4CompassType__PAULUIElement_1_2MPAUlua_State___Z
+                ((double)fStack0000002c,uStack00000014,sVar1,iStack0000001c,uStack00000024);
+      _LUIElement_Compass_Player_LUI__YAXW4LocalClientNum_t__W4CompassType__PAULUIElement_1_2MPAUlua_State___Z
+                ((double)fStack0000002c,uStack00000014,sVar1,iStack0000001c,uStack00000024);
+      _LUIElement_Compass_Artillery_LUI__YAXW4LocalClientNum_t__W4CompassType__PAULUIElement_1_2MPAUlua_State___Z
+                ((double)fStack0000002c,uStack00000014,sVar1,iStack0000001c,uStack00000024);
+      _LUIElement_Compass_Obituary_LUI__YAXW4LocalClientNum_t__W4CompassType__PAULUIElement_1_2MPAUlua_State___Z
+                ((double)fStack0000002c,uStack00000014,sVar1,iStack0000001c,uStack00000024);
+      _LUIElement_Compass_Flicker_LUI__YAXW4LocalClientNum_t__W4CompassType__PAULUIElement_1_2MPAUlua_State___Z
+                ((double)fStack0000002c,uStack00000014,sVar1,iStack0000001c,uStack00000024);
+      if (sVar1 == 0) {
+        _LUIElement_Compass_EMP_LUI__YAXW4LocalClientNum_t__W4CompassType__PAULUIElement_1_2MPAUlua_State___Z
+                  ((double)fStack0000002c,uStack00000014,0,iStack0000001c,uStack00000024,0,
+                   uStack00000034);
+      }
+      if (sVar1 == 1) {
+        _LUIElement_Compass_LocationSelector_LUI__YAXW4LocalClientNum_t__W4CompassType__PAULUIElement_1_2MPAUlua_State___Z
+                  ((double)fStack0000002c,uStack00000014,1,iStack0000001c,uStack00000024);
+      }
+      _PROFC_EndEntry__YAXXZ();
+      PIXEndNamedEvent();
+    }
+    else {
+      _PROFC_EndEntry__YAXXZ();
+      PIXEndNamedEvent();
+    }
+  }
+  return;
 }
 
 
@@ -1657,7 +1776,7 @@ void _LUIElement_Compass_Dogs_LUI__YAXW4LocalClientNum_t__W4CompassType__PAULUIE
 }
 
 
-// 827CDA00  LUIElement_Compass_Zombies  (line unknown)
+// 827CDA00  ?LUIElement_Compass_Zombies@LUI@@YAXW4LocalClientNum_t@@W4CompassType@@PAULUIElement@1@2MPAUlua_State@@@Z  (line unknown)
 // global compassClampIcons 83540728 HighGlobal dvar_t * (4)
 // global compassRotation 84855420 HighGlobal dvar_t * (4)
 // global compassFriendlyWidth 84859834 HighGlobal dvar_t * (4)
@@ -1665,13 +1784,9 @@ void _LUIElement_Compass_Dogs_LUI__YAXW4LocalClientNum_t__W4CompassType__PAULUIE
 // global cg_TeamColor_EnemyTeamAlt 835d792c HighGlobal dvar_t * (4)
 // global cg_TeamColor_MyTeamAlt 8366c660 HighGlobal dvar_t * (4)
 
-/* void __cdecl LUI::LUIElement_Compass_Zombies(enum LocalClientNum_t,enum CompassType,struct
-   LUI::LUIElement *,struct LUI::LUIElement *,float,struct lua_State *) */
-
-void __thiscall
-LUI::LUIElement_Compass_Zombies
-          (LUI *this,LocalClientNum_t param_1,CompassType param_2,LUIElement *param_3,
-          LUIElement *param_4,float param_5,lua_State *param_6)
+void _LUIElement_Compass_Zombies_LUI__YAXW4LocalClientNum_t__W4CompassType__PAULUIElement_1_2MPAUlua_State___Z
+               (double param_1,undefined4 param_2,int param_3,int param_4,undefined4 param_5,
+               undefined8 param_6,undefined4 param_7)
 
 {
   float fVar1;
@@ -1679,12 +1794,12 @@ LUI::LUIElement_Compass_Zombies
   char cVar2;
   double dVar3;
   double dVar4;
-  LUI *pLStack00000014;
-  LocalClientNum_t LStack0000001c;
-  CompassType CStack00000024;
-  LUIElement *pLStack0000002c;
+  undefined4 uStack00000014;
+  int iStack0000001c;
+  int iStack00000024;
+  undefined4 uStack0000002c;
   float fStack00000034;
-  lua_State *plStack0000003c;
+  undefined4 uStack0000003c;
   float local_e0;
   float fStack_dc;
   float fStack_d8;
@@ -1704,7 +1819,7 @@ LUI::LUIElement_Compass_Zombies
   float local_8c;
   char local_88;
   float local_84;
-  CompassZombie *local_80;
+  undefined4 *local_80;
   float local_7c;
   float local_78;
   float local_74;
@@ -1715,7 +1830,7 @@ LUI::LUIElement_Compass_Zombies
   float local_60;
   float fStack_5c;
   char local_58;
-  CompassType local_54;
+  int local_54;
   char local_50;
   undefined1 auStack_48 [8];
   int local_40;
@@ -1729,13 +1844,13 @@ LUI::LUIElement_Compass_Zombies
   undefined4 local_20;
   undefined4 local_1c;
   
-  pLStack00000014 = this;
-  LStack0000001c = param_1;
-  CStack00000024 = param_2;
-  pLStack0000002c = param_3;
-  fStack00000034 = param_5;
-  plStack0000003c = param_6;
-  local_64 = (int *)_CG_GetLocalClientGlobals__YAPAUcg_t__W4LocalClientNum_t___Z(this);
+  fStack00000034 = (float)param_1;
+  uStack00000014 = param_2;
+  iStack0000001c = param_3;
+  iStack00000024 = param_4;
+  uStack0000002c = param_5;
+  uStack0000003c = param_7;
+  local_64 = (int *)_CG_GetLocalClientGlobals__YAPAUcg_t__W4LocalClientNum_t___Z(param_2);
   if ((local_64[10] == 0) &&
      (cVar2 = Assert_MyHandler(0xffffffff8209d0a0,0x35c,0,0xffffffff820034dc,0xffffffff8200143a),
      cVar2 == '\0')) {
@@ -1753,29 +1868,29 @@ LUI::LUIElement_Compass_Zombies
   }
   if (local_2c != '\0') {
     dVar3 = (double)_CG_FadeCompass__YAMW4LocalClientNum_t__HW4CompassType___Z
-                              (pLStack00000014,local_64[0x1a626],LStack0000001c);
+                              (uStack00000014,local_64[0x1a626],iStack0000001c);
     local_78 = (float)dVar3;
     dVar3 = (double)_LUI_FadeCompassIcons_LUI__YAMW4LocalClientNum_t__W4CompassType___N_Z
-                              (pLStack00000014,LStack0000001c,0);
+                              (uStack00000014,iStack0000001c,0);
     local_78 = (float)((double)local_78 * dVar3);
     if (local_78 != 0.0) {
-      local_54 = CStack00000024;
-      local_70 = *(float *)(CStack00000024 + 0x2c) - *(float *)(CStack00000024 + 0x24);
-      local_74 = *(float *)(CStack00000024 + 0x30) - *(float *)(CStack00000024 + 0x28);
-      local_a8 = *(float *)(CStack00000024 + 0x24);
-      local_84 = *(float *)(CStack00000024 + 0x28);
+      local_54 = iStack00000024;
+      local_70 = *(float *)(iStack00000024 + 0x2c) - *(float *)(iStack00000024 + 0x24);
+      local_74 = *(float *)(iStack00000024 + 0x30) - *(float *)(iStack00000024 + 0x28);
+      local_a8 = *(float *)(iStack00000024 + 0x24);
+      local_84 = *(float *)(iStack00000024 + 0x28);
       local_c8 = local_a8 + local_70 * 0.5;
       local_8c = local_84 + local_74 * 0.5;
-      uStack_b4 = *(undefined4 *)(CStack00000024 + 0x54);
-      uStack_b8 = *(undefined4 *)(CStack00000024 + 0x50);
-      uStack_bc = *(undefined4 *)(CStack00000024 + 0x4c);
-      local_28 = *(undefined4 *)(CStack00000024 + 0x48);
+      uStack_b4 = *(undefined4 *)(iStack00000024 + 0x54);
+      uStack_b8 = *(undefined4 *)(iStack00000024 + 0x50);
+      uStack_bc = *(undefined4 *)(iStack00000024 + 0x4c);
+      local_28 = *(undefined4 *)(iStack00000024 + 0x48);
       local_24 = uStack_bc;
       local_20 = uStack_b8;
       local_1c = uStack_b4;
       _Vec4Copy__YAXABTvec4_t__AAT1__Z(local_c0,&local_e0);
       local_88 = _LUI_IsShouldDrawShoutcasterSpecificCompassIcons_LUI__YA_NW4LocalClientNum_t__W4CompassType__PBUclientInfo_t___Z
-                           (pLStack00000014,LStack0000001c,
+                           (uStack00000014,iStack0000001c,
                             local_64 + *(int *)(local_64[10] + 0x1b0) * 0x202 + 0x6108a);
       _CG_CompassUpYawVector__YAXPBUcg_t__AATvec2_t___Z(local_64,auStack_48);
       local_d0 = _Dvar_GetBool__YA_NPBUdvar_t___Z(compassClampIcons);
@@ -1784,9 +1899,11 @@ LUI::LUIElement_Compass_Zombies
       dVar4 = (double)_Dvar_GetFloat__YAMPBUdvar_t___Z(compassFriendlyHeight);
       fVar1 = (float)dVar3 + (float)dVar3 * 0.33;
       local_cc = (float)dVar4 + (float)dVar4 * 0.33;
-      local_80 = CG_CompassGetZombiesForLocalClient((LocalClientNum_t)pLStack00000014);
+      local_80 = (undefined4 *)
+                 _CG_CompassGetZombiesForLocalClient__YAPAUCompassZombie__W4LocalClientNum_t___Z
+                           (uStack00000014);
       local_68 = local_64[*local_64 * 0x202 + 0x61095];
-      if ((local_68 == *(int *)(local_80 + 0x14)) && (local_68 != 0)) {
+      if ((local_68 == local_80[5]) && (local_68 != 0)) {
         local_90 = '\x01';
       }
       else {
@@ -1794,35 +1911,32 @@ LUI::LUIElement_Compass_Zombies
       }
       for (local_40 = 0; local_40 < 0x20; local_40 = local_40 + 1) {
         _Vec4Copy__YAXABTvec4_t__AAT1__Z(local_c0,&local_e0);
-        local_6c = _CG_GetEntity__YAPAUcentity_t__W4LocalClientNum_t__H_Z
-                             (pLStack00000014,*(undefined4 *)local_80);
+        local_6c = _CG_GetEntity__YAPAUcentity_t__W4LocalClientNum_t__H_Z(uStack00000014,*local_80);
         if (*(short *)(local_6c + 0x2a8) == 0x10) {
-          if (local_64[0x12023] < *(int *)(local_80 + 4)) {
-            *(undefined4 *)(local_80 + 4) = 0;
+          if (local_64[0x12023] < (int)local_80[1]) {
+            local_80[1] = 0;
           }
-          if ((local_64[0x12023] + -0x5dc <= *(int *)(local_80 + 4)) &&
+          if ((local_64[0x12023] + -0x5dc <= (int)local_80[1]) &&
              ((local_50 = _LUI_WorldPosToCompass_LUI__YA_NW4CompassType__PBUcg_t__MMPBTvec2_t__ABT4_3PAT4_4_Z
-                                    ((double)local_70,(double)local_74,LStack0000001c,local_64,
-                                     &local_60,*(int *)(local_80 + 4),auStack_48,local_64 + 0x1362e,
-                                     local_80 + 8,0), local_50 == '\0' || (local_d0 != '\0')))) {
+                                    ((double)local_70,(double)local_74,iStack0000001c,local_64,
+                                     &local_60,local_80[1],auStack_48,local_64 + 0x1362e,
+                                     local_80 + 2,0), local_50 == '\0' || (local_d0 != '\0')))) {
             local_ac = local_60 + (local_c8 - fVar1 * 0.5);
             local_b0 = fStack_5c + (local_8c - local_cc * 0.5);
-            if ((LStack0000001c == 0) && (local_58 != '\0')) {
+            if ((iStack0000001c == 0) && (local_58 != '\0')) {
               dVar3 = (double)_AngleNormalize360__YAMM_Z
-                                        ((double)((float)local_64[0x19249] -
-                                                 *(float *)(local_80 + 0x10)));
+                                        ((double)((float)local_64[0x19249] - (float)local_80[4]));
             }
             else {
               dVar3 = (double)_AngleNormalize360__YAMM_Z
-                                        ((double)((float)local_64[0x1a61a] -
-                                                 *(float *)(local_80 + 0x10)));
+                                        ((double)((float)local_64[0x1a61a] - (float)local_80[4]));
             }
             local_7c = (float)dVar3;
             fStack_d4 = local_78;
             if (local_88 == '\0') {
               if (local_90 == '\0') {
                 cVar2 = _LUIElement_Compass_ShouldUseColorBlindColors_LUI__YA_NW4LocalClientNum_t__W4CompassType___Z
-                                  (pLStack00000014,LStack0000001c);
+                                  (uStack00000014,iStack0000001c);
                 if (cVar2 == '\0') {
                   _Vec3Copy__YAXABTvec3_t__AAT1__Z(0xffffffff8209d060,&local_e0);
                 }
@@ -1834,7 +1948,7 @@ LUI::LUIElement_Compass_Zombies
               }
               else {
                 cVar2 = _LUIElement_Compass_ShouldUseColorBlindColors_LUI__YA_NW4LocalClientNum_t__W4CompassType___Z
-                                  (pLStack00000014,LStack0000001c);
+                                  (uStack00000014,iStack0000001c);
                 if (cVar2 == '\0') {
                   _Vec3Copy__YAXABTvec3_t__AAT1__Z(0xffffffff8209d06c,&local_e0);
                 }
@@ -1847,8 +1961,7 @@ LUI::LUIElement_Compass_Zombies
             }
             else {
               local_3c = local_78;
-              _BG_FactionData_GetTeamColor__YAXW4team_t__AATvec4_t___Z
-                        (*(undefined4 *)(local_80 + 0x14),&local_e0);
+              _BG_FactionData_GetTeamColor__YAXW4team_t__AATvec4_t___Z(local_80[5],&local_e0);
               fStack_d4 = local_3c;
             }
             if (local_50 == '\0') {
@@ -1856,11 +1969,11 @@ LUI::LUIElement_Compass_Zombies
                         ((double)local_ac,(double)local_b0,(double)(local_ac + fVar1),
                          (double)(local_b0 + local_cc),(double)local_e0,(double)fStack_dc,
                          (double)fStack_d8,(double)(fStack_d4 * fStack00000034),
-                         (double)(local_7c * 0.017453292),CStack00000024,pLStack0000002c);
+                         (double)(local_7c * 0.017453292),iStack00000024,uStack0000002c);
             }
           }
         }
-        local_80 = local_80 + 0x20;
+        local_80 = local_80 + 8;
       }
     }
   }
@@ -1868,7 +1981,7 @@ LUI::LUIElement_Compass_Zombies
 }
 
 
-// 827CE0D8  LUIElement_Compass_Turrets  (line unknown)
+// 827CE0D8  ?LUIElement_Compass_Turrets@LUI@@YAXW4LocalClientNum_t@@W4CompassType@@PAULUIElement@1@2MPAUlua_State@@@Z  (line unknown)
 // global compassRotation 84855420 HighGlobal dvar_t * (4)
 // global compassSoundPingFadeTime 8354070c HighGlobal dvar_t * (4)
 // global cg_TeamColor_EnemyTeamAlt 835d792c HighGlobal dvar_t * (4)
@@ -1876,25 +1989,22 @@ LUI::LUIElement_Compass_Zombies
 
 /* WARNING: Heritage AFTER dead removal. Example location: s0xffffff1c : 0x827ce88c */
 /* WARNING: Restarted to delay deadcode elimination for space: stack */
-/* void __cdecl LUI::LUIElement_Compass_Turrets(enum LocalClientNum_t,enum CompassType,struct
-   LUI::LUIElement *,struct LUI::LUIElement *,float,struct lua_State *) */
 
-void __thiscall
-LUI::LUIElement_Compass_Turrets
-          (LUI *this,LocalClientNum_t param_1,CompassType param_2,LUIElement *param_3,
-          LUIElement *param_4,float param_5,lua_State *param_6)
+void _LUIElement_Compass_Turrets_LUI__YAXW4LocalClientNum_t__W4CompassType__PAULUIElement_1_2MPAUlua_State___Z
+               (double param_1,undefined4 param_2,int param_3,int param_4,undefined4 param_5,
+               undefined8 param_6,undefined4 param_7)
 
 {
   undefined8 in_r0;
   char cVar2;
   int iVar1;
   double dVar3;
-  LUI *pLStack00000014;
-  LocalClientNum_t LStack0000001c;
-  CompassType CStack00000024;
-  LUIElement *pLStack0000002c;
+  undefined4 uStack00000014;
+  int iStack0000001c;
+  int iStack00000024;
+  undefined4 uStack0000002c;
   float fStack00000034;
-  lua_State *plStack0000003c;
+  undefined4 uStack0000003c;
   float local_100 [4];
   float local_f0;
   float fStack_ec;
@@ -1911,7 +2021,7 @@ LUI::LUIElement_Compass_Turrets
   float local_bc;
   float local_b8;
   undefined1 auStack_b0 [16];
-  bool local_a0;
+  char local_a0;
   float local_9c;
   char local_98;
   float local_94;
@@ -1920,18 +2030,18 @@ LUI::LUIElement_Compass_Turrets
   float local_88;
   float local_84;
   float local_80;
-  centity_t *local_7c;
+  int local_7c;
   int local_78;
   float local_74;
-  Material *local_70;
+  undefined4 local_70;
   int *local_6c;
   float local_68;
   float fStack_64;
   char local_60;
-  CompassType local_5c;
+  int local_5c;
   int *local_58;
   char local_54;
-  CompassTurrets *local_50;
+  undefined4 *local_50;
   undefined1 auStack_48 [8];
   int local_40;
   float local_3c;
@@ -1943,13 +2053,13 @@ LUI::LUIElement_Compass_Turrets
   longlong local_20;
   float *local_18;
   
-  pLStack00000014 = this;
-  LStack0000001c = param_1;
-  CStack00000024 = param_2;
-  pLStack0000002c = param_3;
-  fStack00000034 = param_5;
-  plStack0000003c = param_6;
-  local_6c = (int *)_CG_GetLocalClientGlobals__YAPAUcg_t__W4LocalClientNum_t___Z(this);
+  fStack00000034 = (float)param_1;
+  uStack00000014 = param_2;
+  iStack0000001c = param_3;
+  iStack00000024 = param_4;
+  uStack0000002c = param_5;
+  uStack0000003c = param_7;
+  local_6c = (int *)_CG_GetLocalClientGlobals__YAPAUcg_t__W4LocalClientNum_t___Z(param_2);
   if ((local_6c[10] == 0) &&
      (cVar2 = Assert_MyHandler(0xffffffff8209d0a0,999,0,0xffffffff820034dc,0xffffffff8200143a),
      cVar2 == '\0')) {
@@ -1962,102 +2072,100 @@ LUI::LUIElement_Compass_Turrets
   }
   local_58 = local_6c + *(int *)(local_6c[10] + 0x1b0) * 0x202 + 0x6108a;
   dVar3 = (double)_CG_FadeCompass__YAMW4LocalClientNum_t__HW4CompassType___Z
-                            (pLStack00000014,local_6c[0x1a626],LStack0000001c);
+                            (uStack00000014,local_6c[0x1a626],iStack0000001c);
   local_88 = (float)dVar3;
   dVar3 = (double)_LUI_FadeCompassIcons_LUI__YAMW4LocalClientNum_t__W4CompassType___N_Z
-                            (pLStack00000014,LStack0000001c,0);
+                            (uStack00000014,iStack0000001c,0);
   local_88 = (float)((double)local_88 * dVar3);
   if (local_88 != 0.0) {
-    local_5c = CStack00000024;
-    local_80 = *(float *)(CStack00000024 + 0x2c) - *(float *)(CStack00000024 + 0x24);
-    local_84 = *(float *)(CStack00000024 + 0x30) - *(float *)(CStack00000024 + 0x28);
-    local_b8 = *(float *)(CStack00000024 + 0x24);
-    local_94 = *(float *)(CStack00000024 + 0x28);
+    local_5c = iStack00000024;
+    local_80 = *(float *)(iStack00000024 + 0x2c) - *(float *)(iStack00000024 + 0x24);
+    local_84 = *(float *)(iStack00000024 + 0x30) - *(float *)(iStack00000024 + 0x28);
+    local_b8 = *(float *)(iStack00000024 + 0x24);
+    local_94 = *(float *)(iStack00000024 + 0x28);
     local_d8 = local_b8 + local_80 * 0.5;
     local_9c = local_94 + local_84 * 0.5;
-    uStack_c4 = *(undefined4 *)(CStack00000024 + 0x54);
-    uStack_c8 = *(undefined4 *)(CStack00000024 + 0x50);
-    uStack_cc = *(undefined4 *)(CStack00000024 + 0x4c);
-    local_38 = *(undefined4 *)(CStack00000024 + 0x48);
+    uStack_c4 = *(undefined4 *)(iStack00000024 + 0x54);
+    uStack_c8 = *(undefined4 *)(iStack00000024 + 0x50);
+    uStack_cc = *(undefined4 *)(iStack00000024 + 0x4c);
+    local_38 = *(undefined4 *)(iStack00000024 + 0x48);
     local_34 = uStack_cc;
     local_30 = uStack_c8;
     local_2c = uStack_c4;
     _Vec4Copy__YAXABTvec4_t__AAT1__Z(local_d0,&local_f0);
     local_98 = _LUI_IsShouldDrawShoutcasterSpecificCompassIcons_LUI__YA_NW4LocalClientNum_t__W4CompassType__PBUclientInfo_t___Z
-                         (pLStack00000014,LStack0000001c,
+                         (uStack00000014,iStack0000001c,
                           local_6c + *(int *)(local_6c[10] + 0x1b0) * 0x202 + 0x6108a);
     _CG_CompassUpYawVector__YAXPBUcg_t__AATvec2_t___Z(local_6c,auStack_48);
     local_60 = _Dvar_GetBool__YA_NPBUdvar_t___Z(compassRotation);
     dVar3 = (double)_Dvar_GetFloat__YAMPBUdvar_t___Z(compassSoundPingFadeTime);
     local_74 = (float)dVar3;
     _LUI_CompassTurretWidthHeight_LUI__YAXW4LocalClientNum_t__PAM1_Z
-              (pLStack00000014,local_100,&local_dc);
+              (uStack00000014,local_100,&local_dc);
     local_100[0] = local_100[0] + local_100[0] * 0.33;
     local_dc = local_dc + local_dc * 0.33;
-    local_50 = CG_CompassGetTurretForLocalClient((LocalClientNum_t)pLStack00000014);
+    local_50 = (undefined4 *)
+               _CG_CompassGetTurretForLocalClient__YAPAUCompassTurrets__W4LocalClientNum_t___Z
+                         (uStack00000014);
     for (local_40 = 0; local_40 < 0x20; local_40 = local_40 + 1) {
       _Vec4Copy__YAXABTvec4_t__AAT1__Z(local_d0,&local_f0);
-      local_7c = (centity_t *)
-                 _CG_GetEntity__YAPAUcentity_t__W4LocalClientNum_t__H_Z
-                           (pLStack00000014,*(undefined4 *)local_50);
+      local_7c = _CG_GetEntity__YAPAUcentity_t__W4LocalClientNum_t__H_Z(uStack00000014,*local_50);
       if (*(short *)(local_7c + 0x2a8) == 0xb) {
-        if (local_6c[0x12023] < *(int *)(local_50 + 4)) {
-          *(undefined4 *)(local_50 + 4) = 0;
+        if (local_6c[0x12023] < (int)local_50[1]) {
+          local_50[1] = 0;
         }
-        if ((int)((ulonglong)(uint)local_6c[0x12023] - 0x5dc) <= *(int *)(local_50 + 4)) {
+        if ((int)((ulonglong)(uint)local_6c[0x12023] - 0x5dc) <= (int)local_50[1]) {
           local_54 = _LUI_WorldPosToCompass_LUI__YA_NW4CompassType__PBUcg_t__MMPBTvec2_t__ABT4_3PAT4_4_Z
-                               ((double)local_80,(double)local_84,LStack0000001c,local_6c,
-                                *(int *)(local_50 + 4),(ulonglong)(uint)local_6c[0x12023] - 0x5dc,
-                                auStack_48,local_6c + 0x1362e,local_50 + 0xc,0);
+                               ((double)local_80,(double)local_84,iStack0000001c,local_6c,
+                                local_50[1],(ulonglong)(uint)local_6c[0x12023] - 0x5dc,auStack_48,
+                                local_6c + 0x1362e,local_50 + 3,0);
           local_bc = local_68 + (local_d8 - local_100[0] * 0.5);
           local_c0 = fStack_64 + (local_9c - local_dc * 0.5);
-          if ((LStack0000001c == 0) && (local_60 != '\0')) {
+          if ((iStack0000001c == 0) && (local_60 != '\0')) {
             dVar3 = (double)_AngleNormalize360__YAMM_Z
-                                      ((double)((float)local_6c[0x19249] -
-                                               *(float *)(local_50 + 0x14)));
+                                      ((double)((float)local_6c[0x19249] - (float)local_50[5]));
           }
           else {
             dVar3 = (double)_AngleNormalize360__YAMM_Z
-                                      ((double)((float)local_6c[0x1a61a] -
-                                               *(float *)(local_50 + 0x14)));
+                                      ((double)((float)local_6c[0x1a61a] - (float)local_50[5]));
           }
           local_90 = (float)dVar3;
           if (local_88 < fStack_e4) {
             fStack_e4 = local_88;
           }
           local_78 = local_58[0xb];
-          local_a0 = false;
+          local_a0 = '\0';
           local_8c = '\0';
-          if ((local_78 == *(int *)(local_50 + 0x18)) && (*(int *)(local_50 + 0x18) != 0)) {
-            local_a0 = true;
+          if ((local_78 == local_50[6]) && (local_50[6] != 0)) {
+            local_a0 = '\x01';
           }
           else {
             local_8c = '\x01';
           }
-          local_e0 = *(int *)(local_50 + 0x1c) == *local_6c;
+          local_e0 = local_50[7] == *local_6c;
           if ((bool)local_e0) {
-            local_a0 = true;
+            local_a0 = '\x01';
           }
-          local_70 = CG_GetTurretCompassMaterial(local_7c,local_a0,(bool)local_50[0x21]);
+          local_70 = _CG_GetTurretCompassMaterial__YAPAUMaterial__PAUcentity_t___N1_Z
+                               (local_7c,local_a0,*(undefined1 *)((int)local_50 + 0x21));
           if (((local_54 == '\0') || (local_e0 != '\0')) && ((*(uint *)(local_7c + 0x240) & 8) == 0)
              ) {
             cVar2 = _LUI_IsShoutcasterCompass_LUI__YA_NW4LocalClientNum_t__W4CompassType___Z
-                              (pLStack00000014,LStack0000001c);
+                              (uStack00000014,iStack0000001c);
             if (cVar2 == '\0') {
               local_24 = &fStack_e4;
-              dVar3 = (double)_CG_GetScramblerEnemyAlpha__YAMW4LocalClientNum_t___Z(pLStack00000014)
-              ;
+              dVar3 = (double)_CG_GetScramblerEnemyAlpha__YAMW4LocalClientNum_t___Z(uStack00000014);
               *local_24 = *local_24 * (float)(1.0 - dVar3);
-              iVar1 = _CG_IsRadarJammed__YAHW4LocalClientNum_t___Z(pLStack00000014);
+              iVar1 = _CG_IsRadarJammed__YAHW4LocalClientNum_t___Z(uStack00000014);
               if (iVar1 != 0) {
                 fStack_e4 = 0.0;
               }
             }
             if (local_98 == '\0') {
-              if (local_a0 == false) {
+              if (local_a0 == '\0') {
                 if (local_8c == '\0') goto LAB_827ce3e0;
                 cVar2 = _LUIElement_Compass_ShouldUseColorBlindColors_LUI__YA_NW4LocalClientNum_t__W4CompassType___Z
-                                  (pLStack00000014,LStack0000001c);
+                                  (uStack00000014,iStack0000001c);
                 if (cVar2 == '\0') {
                   _Vec3Copy__YAXABTvec3_t__AAT1__Z(0xffffffff8209d060,&local_f0);
                 }
@@ -2068,8 +2176,8 @@ LUI::LUIElement_Compass_Turrets
                 }
                 if ((local_6c[0x12155] == 0) &&
                    (cVar2 = _LUI_IsShoutcasterCompass_LUI__YA_NW4LocalClientNum_t__W4CompassType___Z
-                                      (pLStack00000014,LStack0000001c), cVar2 == '\0')) {
-                  local_20 = (longlong)(local_6c[0x12023] - *(int *)(local_50 + 8));
+                                      (uStack00000014,iStack0000001c), cVar2 == '\0')) {
+                  local_20 = (longlong)(local_6c[0x12023] - local_50[2]);
                   fStack_e4 = local_88 - (float)local_20 / (local_74 * 1000.0);
                 }
                 else {
@@ -2078,7 +2186,7 @@ LUI::LUIElement_Compass_Turrets
               }
               else {
                 cVar2 = _LUIElement_Compass_ShouldUseColorBlindColors_LUI__YA_NW4LocalClientNum_t__W4CompassType___Z
-                                  (pLStack00000014,LStack0000001c);
+                                  (uStack00000014,iStack0000001c);
                 if (cVar2 == '\0') {
                   _Vec3Copy__YAXABTvec3_t__AAT1__Z(0xffffffff8209d06c,&local_f0);
                 }
@@ -2091,27 +2199,26 @@ LUI::LUIElement_Compass_Turrets
             }
             else {
               local_3c = fStack_e4;
-              _BG_FactionData_GetTeamColor__YAXW4team_t__AATvec4_t___Z
-                        (*(undefined4 *)(local_50 + 0x18),&local_f0);
+              _BG_FactionData_GetTeamColor__YAXW4team_t__AATvec4_t___Z(local_50[6],&local_f0);
               fStack_e4 = local_3c;
             }
             _LUI_CustomDrawRectRot_LUI__YAXPAULUIElement_1_0MMMMMMMMPAUMaterial__MPAUlua_State___Z
                       ((double)local_bc,(double)local_c0,(double)(local_bc + local_100[0]),
                        (double)(local_c0 + local_dc),(double)local_f0,(double)fStack_ec,
                        (double)fStack_e8,(double)(fStack_e4 * fStack00000034),
-                       (double)(local_90 * 0.017453292),CStack00000024,pLStack0000002c);
+                       (double)(local_90 * 0.017453292),iStack00000024,uStack0000002c);
           }
         }
       }
 LAB_827ce3e0:
-      local_50 = local_50 + 0x24;
+      local_50 = local_50 + 9;
     }
   }
   return;
 }
 
 
-// 827CE940  LUIElement_Compass_GuidedMissiles  (line unknown)
+// 827CE940  ?LUIElement_Compass_GuidedMissiles@LUI@@YAXW4LocalClientNum_t@@W4CompassType@@PAULUIElement@1@2MPAUlua_State@@@Z  (line unknown)
 // global compassRotation 84855420 HighGlobal dvar_t * (4)
 // global DAT_8366beb4 8366beb4 HighGlobal undefined4 (4)
 // global DAT_8366beb8 8366beb8 HighGlobal undefined4 (4)
@@ -2121,25 +2228,22 @@ LAB_827ce3e0:
 /* WARNING: Removing unreachable block (ram,0x827cef94) */
 /* WARNING: Heritage AFTER dead removal. Example location: s0xffffff2c : 0x827cf08c */
 /* WARNING: Restarted to delay deadcode elimination for space: stack */
-/* void __cdecl LUI::LUIElement_Compass_GuidedMissiles(enum LocalClientNum_t,enum CompassType,struct
-   LUI::LUIElement *,struct LUI::LUIElement *,float,struct lua_State *) */
 
-void __thiscall
-LUI::LUIElement_Compass_GuidedMissiles
-          (LUI *this,LocalClientNum_t param_1,CompassType param_2,LUIElement *param_3,
-          LUIElement *param_4,float param_5,lua_State *param_6)
+void _LUIElement_Compass_GuidedMissiles_LUI__YAXW4LocalClientNum_t__W4CompassType__PAULUIElement_1_2MPAUlua_State___Z
+               (double param_1,undefined4 param_2,int param_3,int param_4,undefined4 param_5,
+               undefined8 param_6,undefined4 param_7)
 
 {
   undefined8 in_r0;
   char cVar2;
   int iVar1;
   double dVar3;
-  LUI *pLStack00000014;
-  LocalClientNum_t LStack0000001c;
-  CompassType CStack00000024;
-  LUIElement *pLStack0000002c;
+  undefined4 uStack00000014;
+  int iStack0000001c;
+  int iStack00000024;
+  undefined4 uStack0000002c;
   float fStack00000034;
-  lua_State *plStack0000003c;
+  undefined4 uStack0000003c;
   float local_f0 [4];
   float local_e0;
   float fStack_dc;
@@ -2158,7 +2262,7 @@ LUI::LUIElement_Compass_GuidedMissiles
   undefined1 auStack_a0 [16];
   undefined1 local_90;
   float local_8c;
-  CompassGuidedMissile *local_88;
+  undefined4 *local_88;
   char local_84;
   float local_80;
   float local_7c;
@@ -2172,7 +2276,7 @@ LUI::LUIElement_Compass_GuidedMissiles
   float local_58;
   float fStack_54;
   char local_50;
-  CompassType local_4c;
+  int local_4c;
   int *local_48;
   undefined1 auStack_40 [8];
   undefined4 local_38;
@@ -2185,13 +2289,13 @@ LUI::LUIElement_Compass_GuidedMissiles
   float *local_18;
   float *local_14;
   
-  pLStack00000014 = this;
-  LStack0000001c = param_1;
-  CStack00000024 = param_2;
-  pLStack0000002c = param_3;
-  fStack00000034 = param_5;
-  plStack0000003c = param_6;
-  local_60 = (int *)_CG_GetLocalClientGlobals__YAPAUcg_t__W4LocalClientNum_t___Z(this);
+  fStack00000034 = (float)param_1;
+  uStack00000014 = param_2;
+  iStack0000001c = param_3;
+  iStack00000024 = param_4;
+  uStack0000002c = param_5;
+  uStack0000003c = param_7;
+  local_60 = (int *)_CG_GetLocalClientGlobals__YAPAUcg_t__W4LocalClientNum_t___Z(param_2);
   if ((local_60[10] == 0) &&
      (cVar2 = Assert_MyHandler(0xffffffff8209d0a0,0x490,0,0xffffffff820034dc,0xffffffff8200143a),
      cVar2 == '\0')) {
@@ -2204,79 +2308,78 @@ LUI::LUIElement_Compass_GuidedMissiles
   }
   local_48 = local_60 + *(int *)(local_60[10] + 0x1b0) * 0x202 + 0x6108a;
   dVar3 = (double)_CG_FadeCompass__YAMW4LocalClientNum_t__HW4CompassType___Z
-                            (pLStack00000014,local_60[0x1a626],LStack0000001c);
+                            (uStack00000014,local_60[0x1a626],iStack0000001c);
   local_74 = (float)dVar3;
   dVar3 = (double)_LUI_FadeCompassIcons_LUI__YAMW4LocalClientNum_t__W4CompassType___N_Z
-                            (pLStack00000014,LStack0000001c,0);
+                            (uStack00000014,iStack0000001c,0);
   local_74 = (float)((double)local_74 * dVar3);
   if (local_74 != 0.0) {
-    local_4c = CStack00000024;
-    local_6c = *(float *)(CStack00000024 + 0x2c) - *(float *)(CStack00000024 + 0x24);
-    local_70 = *(float *)(CStack00000024 + 0x30) - *(float *)(CStack00000024 + 0x28);
-    local_a8 = *(float *)(CStack00000024 + 0x24);
-    local_80 = *(float *)(CStack00000024 + 0x28);
+    local_4c = iStack00000024;
+    local_6c = *(float *)(iStack00000024 + 0x2c) - *(float *)(iStack00000024 + 0x24);
+    local_70 = *(float *)(iStack00000024 + 0x30) - *(float *)(iStack00000024 + 0x28);
+    local_a8 = *(float *)(iStack00000024 + 0x24);
+    local_80 = *(float *)(iStack00000024 + 0x28);
     local_c8 = local_a8 + local_6c * 0.5;
     local_8c = local_80 + local_70 * 0.5;
-    uStack_b4 = *(undefined4 *)(CStack00000024 + 0x54);
-    uStack_b8 = *(undefined4 *)(CStack00000024 + 0x50);
-    uStack_bc = *(undefined4 *)(CStack00000024 + 0x4c);
-    local_2c = *(undefined4 *)(CStack00000024 + 0x48);
+    uStack_b4 = *(undefined4 *)(iStack00000024 + 0x54);
+    uStack_b8 = *(undefined4 *)(iStack00000024 + 0x50);
+    uStack_bc = *(undefined4 *)(iStack00000024 + 0x4c);
+    local_2c = *(undefined4 *)(iStack00000024 + 0x48);
     local_28 = uStack_bc;
     local_24 = uStack_b8;
     local_20 = uStack_b4;
     _Vec4Copy__YAXABTvec4_t__AAT1__Z(local_c0,&local_e0);
     local_84 = _LUI_IsShouldDrawShoutcasterSpecificCompassIcons_LUI__YA_NW4LocalClientNum_t__W4CompassType__PBUclientInfo_t___Z
-                         (pLStack00000014,LStack0000001c,local_48);
+                         (uStack00000014,iStack0000001c,local_48);
     _CG_CompassUpYawVector__YAXPBUcg_t__AATvec2_t___Z(local_60,auStack_40);
     local_50 = _Dvar_GetBool__YA_NPBUdvar_t___Z(compassRotation);
-    local_88 = CG_CompassGetGuidedMissilesForLocalClient((LocalClientNum_t)pLStack00000014);
+    local_88 = (undefined4 *)
+               _CG_CompassGetGuidedMissilesForLocalClient__YAPAUCompassGuidedMissile__W4LocalClientNum_t___Z
+                         (uStack00000014);
     for (local_34 = 0; local_34 < 0x12; local_34 = local_34 + 1) {
       _Vec4Copy__YAXABTvec4_t__AAT1__Z(local_c0,&local_e0);
-      local_68 = _CG_GetEntity__YAPAUcentity_t__W4LocalClientNum_t__H_Z
-                           (pLStack00000014,*(undefined4 *)local_88);
+      local_68 = _CG_GetEntity__YAPAUcentity_t__W4LocalClientNum_t__H_Z(uStack00000014,*local_88);
       if (*(short *)(local_68 + 0x2a8) == 4) {
-        if (local_60[0x12023] < *(int *)(local_88 + 4)) {
-          *(undefined4 *)(local_88 + 4) = 0;
+        if (local_60[0x12023] < (int)local_88[1]) {
+          local_88[1] = 0;
         }
-        if (local_60[0x12023] + -0x5dc <= *(int *)(local_88 + 4)) {
-          if (local_88[0x14] == (CompassGuidedMissile)0x0) {
+        if (local_60[0x12023] + -0x5dc <= (int)local_88[1]) {
+          if (*(char *)(local_88 + 5) == '\0') {
             local_38 = DAT_8366beb4;
             _LUI_CompassGuidedHellfireMissileWidthHeight_LUI__YAXW4LocalClientNum_t__PAM1_Z
-                      (pLStack00000014,local_f0,&local_cc);
+                      (uStack00000014,local_f0,&local_cc);
           }
           else {
             local_38 = DAT_8366beb8;
             _LUI_CompassGuidedDroneMissileWidthHeight_LUI__YAXW4LocalClientNum_t__PAM1_Z
-                      (pLStack00000014,local_f0,&local_cc);
+                      (uStack00000014,local_f0,&local_cc);
           }
           local_f0[0] = local_f0[0] + local_f0[0] * 0.33;
           local_cc = local_cc + local_cc * 0.33;
           _LUI_WorldPosToCompass_LUI__YA_NW4CompassType__PBUcg_t__MMPBTvec2_t__ABT4_3PAT4_4_Z
-                    ((double)local_6c,(double)local_70,LStack0000001c,local_60,&local_58,
-                     0xffffffff82020000,auStack_40,local_60 + 0x1362e,local_88 + 8,0);
+                    ((double)local_6c,(double)local_70,iStack0000001c,local_60,&local_58,
+                     0xffffffff82020000,auStack_40,local_60 + 0x1362e,local_88 + 2,0);
           local_ac = local_58 + (local_c8 - local_f0[0] * 0.5);
           local_b0 = fStack_54 + (local_8c - local_cc * 0.5);
-          if ((LStack0000001c == 0) && (local_50 != '\0')) {
+          if ((iStack0000001c == 0) && (local_50 != '\0')) {
             dVar3 = (double)_AngleNormalize360__YAMM_Z
-                                      ((double)((float)local_60[0x19249] -
-                                               *(float *)(local_88 + 0x10)));
+                                      ((double)((float)local_60[0x19249] - (float)local_88[4]));
           }
           else {
             dVar3 = (double)_AngleNormalize360__YAMM_Z
-                                      ((double)((float)local_60[0x1a61a] -
-                                               *(float *)(local_88 + 0x10)));
+                                      ((double)((float)local_60[0x1a61a] - (float)local_88[4]));
           }
           local_7c = (float)dVar3;
           if (local_74 < fStack_d4) {
             fStack_d4 = local_74;
           }
           cVar2 = _LUI_IsShoutcasterCompass_LUI__YA_NW4LocalClientNum_t__W4CompassType___Z
-                            (pLStack00000014,LStack0000001c);
+                            (uStack00000014,iStack0000001c);
           if (cVar2 == '\0') {
             local_18 = &fStack_d4;
-            dVar3 = (double)_CG_GetScramblerEnemyAlpha__YAMW4LocalClientNum_t___Z(pLStack00000014);
+            dVar3 = (double)_CG_GetScramblerEnemyAlpha__YAMW4LocalClientNum_t___Z(uStack00000014);
             *local_18 = *local_18 * (float)(1.0 - dVar3);
-            iVar1 = _CG_IsRadarJammed__YAHW4LocalClientNum_t___Z(pLStack00000014);
+            iVar1 = _CG_IsRadarJammed__YAHW4LocalClientNum_t___Z(uStack00000014);
             if (iVar1 != 0) {
               fStack_d4 = 0.0;
             }
@@ -2284,16 +2387,16 @@ LUI::LUIElement_Compass_GuidedMissiles
           local_64 = local_48[0xb];
           local_d0 = 0;
           if (local_48[0xb] == 0) {
-            local_78 = *(int *)(local_88 + 0x1c) != *local_60;
+            local_78 = local_88[7] != *local_60;
           }
           else {
-            local_78 = *(int *)(local_88 + 0x18) != local_48[0xb];
+            local_78 = local_88[6] != local_48[0xb];
           }
           local_90 = local_78 == false;
           if (local_84 == '\0') {
             if ((bool)local_90) {
               cVar2 = _LUIElement_Compass_ShouldUseColorBlindColors_LUI__YA_NW4LocalClientNum_t__W4CompassType___Z
-                                (pLStack00000014,LStack0000001c);
+                                (uStack00000014,iStack0000001c);
               if (cVar2 == '\0') {
                 _Vec3Copy__YAXABTvec3_t__AAT1__Z(0xffffffff8209d06c,&local_e0);
               }
@@ -2304,7 +2407,7 @@ LUI::LUIElement_Compass_GuidedMissiles
               }
             }
             else if (local_78 == false) {
-              cVar2 = _IsHardcoreMode__YA_NW4LocalClientNum_t___Z(pLStack00000014);
+              cVar2 = _IsHardcoreMode__YA_NW4LocalClientNum_t___Z(uStack00000014);
               if (cVar2 != '\0') goto LAB_827cebd0;
               local_e0 = 1.0;
               fStack_dc = 1.0;
@@ -2312,7 +2415,7 @@ LUI::LUIElement_Compass_GuidedMissiles
             }
             else {
               cVar2 = _LUIElement_Compass_ShouldUseColorBlindColors_LUI__YA_NW4LocalClientNum_t__W4CompassType___Z
-                                (pLStack00000014,LStack0000001c);
+                                (uStack00000014,iStack0000001c);
               if (cVar2 == '\0') {
                 _Vec3Copy__YAXABTvec3_t__AAT1__Z(0xffffffff8209d060,&local_e0);
               }
@@ -2326,26 +2429,25 @@ LUI::LUIElement_Compass_GuidedMissiles
           }
           else {
             local_30 = fStack_d4;
-            _BG_FactionData_GetTeamColor__YAXW4team_t__AATvec4_t___Z
-                      (*(undefined4 *)(local_88 + 0x18),&local_e0);
+            _BG_FactionData_GetTeamColor__YAXW4team_t__AATvec4_t___Z(local_88[6],&local_e0);
             fStack_d4 = local_30;
           }
           _LUI_CustomDrawRectRot_LUI__YAXPAULUIElement_1_0MMMMMMMMPAUMaterial__MPAUlua_State___Z
                     ((double)local_ac,(double)local_b0,(double)(local_ac + local_f0[0]),
                      (double)(local_b0 + local_cc),(double)local_e0,(double)fStack_dc,
                      (double)fStack_d8,(double)(fStack_d4 * fStack00000034),
-                     (double)(local_7c * 0.017453292),CStack00000024,pLStack0000002c);
+                     (double)(local_7c * 0.017453292),iStack00000024,uStack0000002c);
         }
       }
 LAB_827cebd0:
-      local_88 = local_88 + 0x20;
+      local_88 = local_88 + 8;
     }
   }
   return;
 }
 
 
-// 827CF190  LUIElement_Compass_Friendlies  (line unknown)
+// 827CF190  ?LUIElement_Compass_Friendlies@LUI@@YAXW4LocalClientNum_t@@W4CompassType@@PAULUIElement@1@2MPAUlua_State@@@Z  (line unknown)
 // global compassObjectiveMinAlpha 84855324 HighGlobal dvar_t * (4)
 // global compassObjectiveMaxRange 848be5d4 HighGlobal dvar_t * (4)
 // global compassMaxRange 8354073c HighGlobal dvar_t * (4)
@@ -2363,32 +2465,27 @@ LAB_827cebd0:
 // global DAT_8366be54 8366be54 HighGlobal int (4)
 // global DAT_8366be20 8366be20 HighGlobal int (4)
 // global DAT_8366be2c 8366be2c HighGlobal int (4)
-// global DAT_8366be50 8366be50 HighGlobal IMAGE_DOS_HEADER * (4)
+// global DAT_8366be50 8366be50 HighGlobal undefined4 (4)
 
 /* WARNING: Restarted to delay deadcode elimination for space: stack */
-/* void __cdecl LUI::LUIElement_Compass_Friendlies(enum LocalClientNum_t,enum CompassType,struct
-   LUI::LUIElement *,struct LUI::LUIElement *,float,struct lua_State *) */
 
-void __thiscall
-LUI::LUIElement_Compass_Friendlies
-          (LUI *this,LocalClientNum_t param_1,CompassType param_2,LUIElement *param_3,
-          LUIElement *param_4,float param_5,lua_State *param_6)
+void _LUIElement_Compass_Friendlies_LUI__YAXW4LocalClientNum_t__W4CompassType__PAULUIElement_1_2MPAUlua_State___Z
+               (double param_1,undefined4 param_2,int param_3,int param_4,undefined4 param_5,
+               undefined8 param_6,undefined4 param_7)
 
 {
   float fVar1;
   undefined8 in_r0;
   char cVar2;
-  bool bVar3;
-  IMAGE_DOS_HEADER *pIVar4;
-  IMAGE_DOS_HEADER *pIVar5;
-  double dVar6;
-  LUI *pLStack00000014;
-  LocalClientNum_t LStack0000001c;
-  LUIElement *pLStack00000024;
-  LUIElement *pLStack0000002c;
+  double dVar3;
+  undefined4 uStack00000014;
+  int iStack0000001c;
+  int iStack00000024;
+  undefined4 uStack0000002c;
   float fStack00000034;
-  lua_State *plStack0000003c;
-  undefined1 local_150 [8];
+  undefined4 uStack0000003c;
+  float local_150;
+  float fStack_14c;
   float fStack_148;
   float fStack_144;
   char local_140;
@@ -2396,8 +2493,8 @@ LUI::LUIElement_Compass_Friendlies
   float local_138;
   float local_134;
   undefined1 local_130 [4];
-  byte abStack_12c [4];
-  word awStack_128 [2];
+  undefined4 uStack_12c;
+  undefined4 uStack_128;
   float fStack_124;
   float local_120;
   float local_11c;
@@ -2406,10 +2503,10 @@ LUI::LUIElement_Compass_Friendlies
   float local_110;
   float local_10c;
   float local_108;
-  CompassActor *local_104;
+  int *local_104;
   int local_100;
   float local_fc;
-  byte local_f8;
+  char local_f8;
   int local_f4;
   float local_f0;
   int local_ec;
@@ -2420,18 +2517,19 @@ LUI::LUIElement_Compass_Friendlies
   float local_d8;
   float local_d4;
   float local_d0;
-  IMAGE_DOS_HEADER *local_cc;
+  undefined4 local_cc;
   int local_c8;
   int local_c4;
   float local_c0;
   float fStack_bc;
-  undefined1 local_b0 [8];
+  float local_b0;
+  float fStack_ac;
   float fStack_a8;
   float fStack_a4;
   char local_a0;
   float local_9c;
   int local_98;
-  LUIElement *local_94;
+  int local_94;
   int *local_90;
   char local_8c;
   uint local_88;
@@ -2442,13 +2540,13 @@ LUI::LUIElement_Compass_Friendlies
   float local_68;
   float local_64;
   float local_60;
-  byte local_5c [4];
-  byte local_58 [4];
-  word local_54 [2];
+  undefined4 local_5c;
+  undefined4 local_58;
+  undefined4 local_54;
   float local_50;
   float local_4c;
   float local_48;
-  CompassActor *local_44;
+  float *local_44;
   float *local_40;
   float local_38;
   uint local_34;
@@ -2457,13 +2555,13 @@ LUI::LUIElement_Compass_Friendlies
   longlong local_20;
   longlong local_18;
   
-  pLStack00000014 = this;
-  LStack0000001c = param_1;
-  pLStack00000024 = (LUIElement *)param_2;
-  pLStack0000002c = param_3;
-  fStack00000034 = param_5;
-  plStack0000003c = param_6;
-  local_c8 = _CG_GetLocalClientGlobals__YAPAUcg_t__W4LocalClientNum_t___Z(this);
+  fStack00000034 = (float)param_1;
+  uStack00000014 = param_2;
+  iStack0000001c = param_3;
+  iStack00000024 = param_4;
+  uStack0000002c = param_5;
+  uStack0000003c = param_7;
+  local_c8 = _CG_GetLocalClientGlobals__YAPAUcg_t__W4LocalClientNum_t___Z(param_2);
   if (*(int *)(local_c8 + 0x28) != 0) {
     if ((0x11 < *(uint *)(*(int *)(local_c8 + 0x28) + 0x1b0)) &&
        (cVar2 = Assert_MyHandler(0xffffffff8209d0a0,0x820,0,0xffffffff82009cf8,0xffffffff82009d38,
@@ -2472,43 +2570,43 @@ LUI::LUIElement_Compass_Friendlies
       trapWord(0x1f,in_r0,0x16);
     }
     local_90 = (int *)(local_c8 + 0x184228 + *(int *)(*(int *)(local_c8 + 0x28) + 0x1b0) * 0x808);
-    dVar6 = (double)_CG_FadeCompass__YAMW4LocalClientNum_t__HW4CompassType___Z
-                              (pLStack00000014,*(undefined4 *)(local_c8 + 0x69898),LStack0000001c);
-    local_e0 = (float)dVar6;
-    dVar6 = (double)_LUI_FadeCompassIcons_LUI__YAMW4LocalClientNum_t__W4CompassType___N_Z
-                              (pLStack00000014,LStack0000001c,0);
-    local_e0 = (float)((double)local_e0 * dVar6);
+    dVar3 = (double)_CG_FadeCompass__YAMW4LocalClientNum_t__HW4CompassType___Z
+                              (uStack00000014,*(undefined4 *)(local_c8 + 0x69898),iStack0000001c);
+    local_e0 = (float)dVar3;
+    dVar3 = (double)_LUI_FadeCompassIcons_LUI__YAMW4LocalClientNum_t__W4CompassType___N_Z
+                              (uStack00000014,iStack0000001c,0);
+    local_e0 = (float)((double)local_e0 * dVar3);
     if ((((local_e0 != 0.0) && (*local_90 != 0)) && (local_90[0xb] != 9)) && (local_90[0xb] != 0)) {
-      local_94 = pLStack00000024;
-      local_d8 = *(float *)(pLStack00000024 + 0x2c) - *(float *)(pLStack00000024 + 0x24);
-      local_dc = *(float *)(pLStack00000024 + 0x30) - *(float *)(pLStack00000024 + 0x28);
-      local_114 = *(float *)(pLStack00000024 + 0x24);
-      local_f0 = *(float *)(pLStack00000024 + 0x28);
+      local_94 = iStack00000024;
+      local_d8 = *(float *)(iStack00000024 + 0x2c) - *(float *)(iStack00000024 + 0x24);
+      local_dc = *(float *)(iStack00000024 + 0x30) - *(float *)(iStack00000024 + 0x28);
+      local_114 = *(float *)(iStack00000024 + 0x24);
+      local_f0 = *(float *)(iStack00000024 + 0x28);
       local_138 = local_114 + local_d8 * 0.5;
       local_10c = local_f0 + local_dc * 0.5;
-      fStack_124 = *(float *)(pLStack00000024 + 0x54);
-      awStack_128 = *(word (*) [2])(pLStack00000024 + 0x50);
-      abStack_12c = *(byte (*) [4])(pLStack00000024 + 0x4c);
-      local_5c = *(byte (*) [4])(pLStack00000024 + 0x48);
-      local_58 = abStack_12c;
-      local_54 = awStack_128;
+      fStack_124 = *(float *)(iStack00000024 + 0x54);
+      uStack_128 = *(undefined4 *)(iStack00000024 + 0x50);
+      uStack_12c = *(undefined4 *)(iStack00000024 + 0x4c);
+      local_5c = *(undefined4 *)(iStack00000024 + 0x48);
+      local_58 = uStack_12c;
+      local_54 = uStack_128;
       local_50 = fStack_124;
-      _Vec4Copy__YAXABTvec4_t__AAT1__Z(local_130,local_150);
-      dVar6 = (double)_Dvar_GetFloat__YAMPBUdvar_t___Z(compassObjectiveMinAlpha);
-      local_110 = (float)dVar6;
-      dVar6 = (double)_Dvar_GetFloat__YAMPBUdvar_t___Z(compassObjectiveMaxRange);
-      local_108 = (float)dVar6;
-      dVar6 = (double)_Dvar_GetFloat__YAMPBUdvar_t___Z(compassMaxRange);
-      local_9c = (float)dVar6;
+      _Vec4Copy__YAXABTvec4_t__AAT1__Z(local_130,&local_150);
+      dVar3 = (double)_Dvar_GetFloat__YAMPBUdvar_t___Z(compassObjectiveMinAlpha);
+      local_110 = (float)dVar3;
+      dVar3 = (double)_Dvar_GetFloat__YAMPBUdvar_t___Z(compassObjectiveMaxRange);
+      local_108 = (float)dVar3;
+      dVar3 = (double)_Dvar_GetFloat__YAMPBUdvar_t___Z(compassMaxRange);
+      local_9c = (float)dVar3;
       local_140 = _Dvar_GetBool__YA_NPBUdvar_t___Z(compassClampIcons);
       local_a0 = _Dvar_GetBool__YA_NPBUdvar_t___Z(compassRotation);
-      dVar6 = (double)_Dvar_GetFloat__YAMPBUdvar_t___Z(compassSoundPingFadeTime);
-      local_d0 = (float)dVar6;
-      dVar6 = (double)_Dvar_GetFloat__YAMPBUdvar_t___Z(compassFriendlyWidth);
-      local_d4 = (float)dVar6;
-      dVar6 = (double)_Dvar_GetFloat__YAMPBUdvar_t___Z(compassFriendlyHeight);
+      dVar3 = (double)_Dvar_GetFloat__YAMPBUdvar_t___Z(compassSoundPingFadeTime);
+      local_d0 = (float)dVar3;
+      dVar3 = (double)_Dvar_GetFloat__YAMPBUdvar_t___Z(compassFriendlyWidth);
+      local_d4 = (float)dVar3;
+      dVar3 = (double)_Dvar_GetFloat__YAMPBUdvar_t___Z(compassFriendlyHeight);
       local_d4 = local_d4 + local_d4 * 0.33;
-      local_e4 = (float)dVar6 + (float)dVar6 * 0.33;
+      local_e4 = (float)dVar3 + (float)dVar3 * 0.33;
       _CG_CompassUpYawVector__YAXPBUcg_t__AATvec2_t___Z(local_c8,auStack_80);
       if (local_e0 < fStack_124) {
         fStack_124 = local_e0;
@@ -2516,35 +2614,32 @@ LUI::LUIElement_Compass_Friendlies
       if (local_e0 < fStack_144) {
         fStack_144 = local_e0;
       }
-      local_104 = (CompassActor *)
-                  _CG_CompassGetActorsForLocalClient__YAPAUCompassActor__W4LocalClientNum_t___Z
-                            (pLStack00000014);
+      local_104 = (int *)_CG_CompassGetActorsForLocalClient__YAPAUCompassActor__W4LocalClientNum_t___Z
+                                   (uStack00000014);
       for (local_78 = 0; local_78 < 0x12; local_78 = local_78 + 1) {
-        local_98 = *(int *)(local_104 + 0x28);
-        if (*(int *)(local_c8 + 0x4808c) < *(int *)local_104) {
-          *(int *)local_104 = 0;
+        local_98 = local_104[10];
+        if (*(int *)(local_c8 + 0x4808c) < *local_104) {
+          *local_104 = 0;
         }
-        if (((*(int *)local_104 != 0) &&
-            (*(int *)(local_c8 + 0x4808c) + -0x5dc <= *(int *)local_104)) &&
-           ((((byte)local_104[0x48] >> 4 & 1) == 0 &&
-            ((_Vec3Copy__YAXABTvec3_t__AAT1__Z(local_130,local_150),
+        if (((*local_104 != 0) && (*(int *)(local_c8 + 0x4808c) + -0x5dc <= *local_104)) &&
+           (((*(byte *)(local_104 + 0x12) >> 4 & 1) == 0 &&
+            ((_Vec3Copy__YAXABTvec3_t__AAT1__Z(local_130,&local_150),
              *(int *)(*(int *)(local_c8 + 0x28) + 0x1b0) != local_78 &&
-             (((byte)local_104[0x48] >> 5 & 1) == 0)))))) {
+             ((*(byte *)(local_104 + 0x12) >> 5 & 1) == 0)))))) {
           local_f4 = local_c8 + 0x184228 + local_78 * 0x808;
           local_f8 = _LUI_IsShouldDrawShoutcasterSpecificCompassIcons_LUI__YA_NW4LocalClientNum_t__W4CompassType__PBUclientInfo_t___Z
-                               (pLStack00000014,LStack0000001c,local_f4);
+                               (uStack00000014,iStack0000001c,local_f4);
           local_8c = _LUI_WorldPosToCompass_LUI__YA_NW4CompassType__PBUcg_t__MMPBTvec2_t__ABT4_3PAT4_4_Z
-                               ((double)local_d8,(double)local_dc,LStack0000001c,local_c8);
+                               ((double)local_d8,(double)local_dc,iStack0000001c,local_c8);
           if ((local_8c == '\0') || (local_140 != '\0')) {
-            local_4c = *(float *)(local_104 + 4);
-            if ((1.0 < ABS(local_4c)) || (local_48 = *(float *)(local_104 + 8), 1.0 < ABS(local_48))
-               ) {
+            local_4c = (float)local_104[1];
+            if ((1.0 < ABS(local_4c)) || (local_48 = (float)local_104[2], 1.0 < ABS(local_48))) {
               local_40 = (float *)(local_c8 + 0x4d8b8);
-              local_44 = local_104 + 4;
-              local_70 = *(float *)local_44 - *local_40;
-              fStack_6c = *(float *)(local_104 + 8) - *(float *)(local_c8 + 0x4d8bc);
-              dVar6 = (double)_Vec2Length__YAMABTvec2_t___Z(&local_70);
-              local_68 = (float)dVar6;
+              local_44 = (float *)(local_104 + 1);
+              local_70 = *local_44 - *local_40;
+              fStack_6c = (float)local_104[2] - *(float *)(local_c8 + 0x4d8bc);
+              dVar3 = (double)_Vec2Length__YAMABTvec2_t___Z(&local_70);
+              local_68 = (float)dVar3;
               if (local_68 <= local_108) {
                 fStack_144 = local_68;
                 if (local_68 < local_9c) {
@@ -2564,32 +2659,32 @@ LUI::LUIElement_Compass_Friendlies
             local_13c = local_e4;
             local_11c = local_c0 + (local_138 - local_d4 * 0.5);
             local_120 = fStack_bc + (local_10c - local_e4 * 0.5);
-            if ((LStack0000001c == 0) && (local_a0 != '\0')) {
-              dVar6 = (double)_AngleNormalize360__YAMM_Z
+            if ((iStack0000001c == 0) && (local_a0 != '\0')) {
+              dVar3 = (double)_AngleNormalize360__YAMM_Z
                                         ((double)(*(float *)(local_c8 + 0x64924) -
-                                                 *(float *)(local_104 + 0x1c)));
+                                                 (float)local_104[7]));
             }
             else {
-              dVar6 = (double)_AngleNormalize360__YAMM_Z
+              dVar3 = (double)_AngleNormalize360__YAMM_Z
                                         ((double)(*(float *)(local_c8 + 0x69868) -
-                                                 *(float *)(local_104 + 0x1c)));
+                                                 (float)local_104[7]));
             }
-            local_e8 = (float)dVar6;
+            local_e8 = (float)dVar3;
             local_88 = 0;
-            if (*(int *)(local_c8 + 0x4808c) < *(int *)(local_104 + 0x24)) {
-              local_c4 = (*(int *)(local_104 + 0x24) - *(int *)(local_c8 + 0x4808c)) % 500;
+            if (*(int *)(local_c8 + 0x4808c) < local_104[9]) {
+              local_c4 = (local_104[9] - *(int *)(local_c8 + 0x4808c)) % 500;
               local_34 = (uint)(0xf9 < local_c4);
               local_88 = local_34;
             }
             cVar2 = _LUI_IsShoutcasterCompass_LUI__YA_NW4LocalClientNum_t__W4CompassType___Z
-                              (pLStack00000014,LStack0000001c);
+                              (uStack00000014,iStack0000001c);
             if (cVar2 != '\0') {
-              local_98 = *(int *)(local_104 + 0x2c);
+              local_98 = local_104[0xb];
             }
             local_118 = _CG_IsClientInOurParty__YA_NW4LocalClientNum_t__W4ClientNum_t___Z
-                                  (pLStack00000014,local_78);
+                                  (uStack00000014,local_78);
             cVar2 = _LUIElement_Compass_ShouldUseColorBlindColors_LUI__YA_NW4LocalClientNum_t__W4CompassType___Z
-                              (pLStack00000014,LStack0000001c);
+                              (uStack00000014,iStack0000001c);
             if ((cVar2 != '\0') &&
                (cVar2 = _Dvar_GetBool__YA_NPBUdvar_t___Z(compassEnableColorBlindPlayerIcons),
                cVar2 != '\0')) {
@@ -2603,13 +2698,13 @@ LUI::LUIElement_Compass_Friendlies
                           (cg_TeamColor_MyTeamAlt_Party,local_130);
               }
               fStack_124 = local_64;
-              _Vec3Copy__YAXABTvec3_t__AAT1__Z(local_130,local_150);
+              _Vec3Copy__YAXABTvec3_t__AAT1__Z(local_130,&local_150);
             }
             local_ec = 0;
             local_134 = 0.0;
-            bVar3 = ShouldSetupCompassActorFiring
-                              ((LocalClientNum_t)pLStack00000014,LStack0000001c,local_104);
-            if (bVar3) {
+            cVar2 = _ShouldSetupCompassActorFiring_LUI__YA_NW4LocalClientNum_t__W4CompassType__PAUCompassActor___Z
+                              (uStack00000014,iStack0000001c,local_104);
+            if (cVar2 != '\0') {
               if (local_98 < *(int *)(local_c8 + 0x4808c)) {
                 local_30 = (longlong)(*(int *)(local_c8 + 0x4808c) - local_98);
                 local_134 = 1.0 - (float)local_30 / (local_d0 * 1000.0);
@@ -2617,9 +2712,9 @@ LUI::LUIElement_Compass_Friendlies
               else {
                 local_134 = 1.0;
               }
-              if (local_f8 == 0) {
+              if (local_f8 == '\0') {
                 cVar2 = _LUIElement_Compass_ShouldUseColorBlindColors_LUI__YA_NW4LocalClientNum_t__W4CompassType___Z
-                                  (pLStack00000014,LStack0000001c);
+                                  (uStack00000014,iStack0000001c);
                 if ((cVar2 == '\0') ||
                    (cVar2 = _Dvar_GetBool__YA_NPBUdvar_t___Z(compassEnableColorBlindPlayerIcons),
                    cVar2 == '\0')) {
@@ -2640,12 +2735,12 @@ LUI::LUIElement_Compass_Friendlies
             }
             local_100 = 0;
             local_fc = 0.0;
-            if (*(int *)(local_104 + 0x3c) != 0) {
-              local_28 = (longlong)*(int *)(local_104 + 0x3c);
+            if (local_104[0xf] != 0) {
+              local_28 = (longlong)local_104[0xf];
               local_20 = (longlong)*(int *)(local_c8 + 0x4808c);
               if ((float)local_20 <= (float)local_28 + local_d0 * 1000.0) {
-                if (*(int *)(local_104 + 0x3c) < *(int *)(local_c8 + 0x4808c)) {
-                  local_18 = (longlong)(*(int *)(local_c8 + 0x4808c) - *(int *)(local_104 + 0x3c));
+                if (local_104[0xf] < *(int *)(local_c8 + 0x4808c)) {
+                  local_18 = (longlong)(*(int *)(local_c8 + 0x4808c) - local_104[0xf]);
                   local_fc = 1.0 - (float)local_18 / (local_d0 * 1000.0);
                 }
                 else {
@@ -2659,7 +2754,7 @@ LUI::LUIElement_Compass_Friendlies
                 }
               }
             }
-            _Vec4Copy__YAXABTvec4_t__AAT1__Z(local_130,local_b0);
+            _Vec4Copy__YAXABTvec4_t__AAT1__Z(local_130,&local_b0);
             local_38 = fStack_a4;
             if (*(float *)(&__real_3f800000bf800000 +
                           ((uint)(byte)((local_e0 - fStack_a4 < 0.0) << 2) |
@@ -2676,102 +2771,79 @@ LUI::LUIElement_Compass_Friendlies
                           (uint)NAN(local_e0 - local_fc) << 2)) < 0.0) {
               local_fc = local_e0;
             }
-            if ((char)local_104[0x48] < '\0') {
+            if (*(char *)(local_104 + 0x12) < '\0') {
               local_88 = 2;
-              _Vec4Copy__YAXABTvec4_t__AAT1__Z(local_b0,local_150);
+              _Vec4Copy__YAXABTvec4_t__AAT1__Z(&local_b0,&local_150);
             }
-            pIVar4 = (IMAGE_DOS_HEADER *)(uint)local_f8;
-            if ((local_f8 == 0) &&
-               ((pIVar4 = (IMAGE_DOS_HEADER *)(uint)local_f8,
-                cVar2 = _LUIElement_Compass_ShouldUseColorBlindColors_LUI__YA_NW4LocalClientNum_t__W4CompassType___Z
-                                  (pLStack00000014,LStack0000001c), cVar2 == '\0' ||
+            if ((local_f8 == '\0') &&
+               ((cVar2 = _LUIElement_Compass_ShouldUseColorBlindColors_LUI__YA_NW4LocalClientNum_t__W4CompassType___Z
+                                   (uStack00000014,iStack0000001c), cVar2 == '\0' ||
                 (cVar2 = _Dvar_GetBool__YA_NPBUdvar_t___Z(compassEnableColorBlindPlayerIcons),
                 cVar2 == '\0')))) {
               if (local_118 == '\0') {
-                pIVar4 = (IMAGE_DOS_HEADER *)&DAT_8366ada4;
-                local_cc = (IMAGE_DOS_HEADER *)(&DAT_8366ada4)[local_88];
+                local_cc = (&DAT_8366ada4)[local_88];
               }
               else {
-                pIVar4 = (IMAGE_DOS_HEADER *)(local_88 * 4);
-                local_cc = *(IMAGE_DOS_HEADER **)(pIVar4[-0xf932a5].e_res2_10_ + 4);
+                local_cc = (&DAT_8366adb0)[local_88];
               }
             }
             else {
               local_cc = DAT_8366be50;
             }
             if (local_88 == 1) {
-              pIVar5 = (IMAGE_DOS_HEADER *)0x4;
               _LUI_CustomDrawRect_LUI__YAXPAULUIElement_1_0MMMMMMMMPAUMaterial__PAUlua_State___Z
                         ((double)local_11c,(double)local_120,(double)(local_11c + fVar1),
-                         (double)(local_120 + local_13c),(double)(float)local_150._0_4_,
-                         (double)(float)local_150._4_4_,(double)fStack_148,
-                         (double)(fStack_144 * fStack00000034),pLStack00000024,pLStack0000002c);
+                         (double)(local_120 + local_13c),(double)local_150,(double)fStack_14c,
+                         (double)fStack_148,(double)(fStack_144 * fStack00000034),iStack00000024,
+                         uStack0000002c);
             }
             else if (local_88 == 2) {
-              pIVar5 = local_cc;
               _LUI_CustomDrawRectRot_LUI__YAXPAULUIElement_1_0MMMMMMMMPAUMaterial__MPAUlua_State___Z
                         ((double)local_11c,(double)local_120,(double)(local_11c + fVar1),
-                         (double)(local_120 + local_13c),(double)(float)local_150._0_4_,
-                         (double)(float)local_150._4_4_,(double)fStack_148,
-                         (double)(fStack_144 * fStack00000034),
-                         (double)(*(float *)(local_c8 + 0x69868) * 0.017453292),pLStack00000024,
-                         pLStack0000002c);
+                         (double)(local_120 + local_13c),(double)local_150,(double)fStack_14c,
+                         (double)fStack_148,(double)(fStack_144 * fStack00000034),
+                         (double)(*(float *)(local_c8 + 0x69868) * 0.017453292),iStack00000024,
+                         uStack0000002c);
             }
             else {
-              if (local_ec == 0) {
-LAB_827cfffc:
-                pIVar5 = pIVar4;
-                if ((local_100 != 0) && (local_fc == 1.0)) goto LAB_827d001c;
-LAB_827d0028:
-                if (local_f8 != 0) {
+              if ((((local_ec == 0) || (local_134 != 1.0)) &&
+                  ((local_100 == 0 || (local_fc != 1.0)))) || (local_f8 != '\0')) {
+                if (local_f8 != '\0') {
                   local_60 = fStack_a4;
                   _BG_FactionData_GetTeamColor__YAXW4team_t__AATvec4_t___Z
-                            (*(undefined4 *)(local_f4 + 0x2c),local_b0);
+                            (*(undefined4 *)(local_f4 + 0x2c),&local_b0);
                   fStack_a4 = local_60;
                 }
-                pIVar5 = (IMAGE_DOS_HEADER *)local_b0;
                 _LUI_CustomDrawRectRot_LUI__YAXPAULUIElement_1_0MMMMMMMMPAUMaterial__MPAUlua_State___Z
                           ((double)local_11c,(double)local_120,(double)(local_11c + fVar1),
-                           (double)(local_120 + local_13c),(double)(float)local_b0._0_4_,
-                           (double)(float)local_b0._4_4_,(double)fStack_a8,
-                           (double)(fStack_a4 * fStack00000034),(double)(local_e8 * 0.017453292),
-                           pLStack00000024,pLStack0000002c);
-              }
-              else {
-                pIVar5 = &IMAGE_DOS_HEADER_82000000;
-                pIVar4 = &IMAGE_DOS_HEADER_82000000;
-                if (local_134 != 1.0) goto LAB_827cfffc;
-LAB_827d001c:
-                if (local_f8 != 0) goto LAB_827d0028;
+                           (double)(local_120 + local_13c),(double)local_b0,(double)fStack_ac,
+                           (double)fStack_a8,(double)(fStack_a4 * fStack00000034),
+                           (double)(local_e8 * 0.017453292),iStack00000024,uStack0000002c);
               }
               if (local_100 != 0) {
                 fStack_144 = local_fc;
-                pIVar5 = (IMAGE_DOS_HEADER *)local_150;
                 _LUI_CustomDrawRectRot_LUI__YAXPAULUIElement_1_0MMMMMMMMPAUMaterial__MPAUlua_State___Z
                           ((double)local_11c,(double)local_120,(double)(local_11c + fVar1),
-                           (double)(local_120 + local_13c),(double)(float)local_150._0_4_,
-                           (double)(float)local_150._4_4_,(double)fStack_148,
-                           (double)(local_fc * fStack00000034),(double)(local_e8 * 0.017453292),
-                           pLStack00000024,pLStack0000002c);
+                           (double)(local_120 + local_13c),(double)local_150,(double)fStack_14c,
+                           (double)fStack_148,(double)(local_fc * fStack00000034),
+                           (double)(local_e8 * 0.017453292),iStack00000024,uStack0000002c);
               }
               if (local_ec != 0) {
                 fStack_144 = local_134;
-                pIVar5 = (IMAGE_DOS_HEADER *)local_150;
                 _LUI_CustomDrawRectRot_LUI__YAXPAULUIElement_1_0MMMMMMMMPAUMaterial__MPAUlua_State___Z
                           ((double)local_11c,(double)local_120,(double)(local_11c + fVar1),
-                           (double)(local_120 + local_13c),(double)(float)local_150._0_4_,
-                           (double)(float)local_150._4_4_,(double)fStack_148,
-                           (double)(local_134 * fStack00000034),(double)(local_e8 * 0.017453292),
-                           pLStack00000024,pLStack0000002c);
+                           (double)(local_120 + local_13c),(double)local_150,(double)fStack_14c,
+                           (double)fStack_148,(double)(local_134 * fStack00000034),
+                           (double)(local_e8 * 0.017453292),iStack00000024,uStack0000002c);
               }
             }
-            DrawShoutcasterHighlighedPlayerInformation
-                      ((LocalClientNum_t)pLStack00000014,LStack0000001c,pLStack00000024,
-                       pLStack0000002c,local_78,local_11c,local_120,fVar1,local_13c,fStack00000034,
-                       (lua_State *)pIVar5);
+            _DrawShoutcasterHighlighedPlayerInformation_LUI__YAXW4LocalClientNum_t__W4CompassType__PAULUIElement_1_2HMMMMMPAUlua_State___Z
+                      ((double)local_11c,(double)local_120,(double)fVar1,(double)local_13c,
+                       (double)fStack00000034,uStack00000014,iStack0000001c,iStack00000024,
+                       uStack0000002c,local_78);
           }
         }
-        local_104 = local_104 + 0x54;
+        local_104 = local_104 + 0x15;
       }
     }
   }
@@ -2779,70 +2851,64 @@ LAB_827d001c:
 }
 
 
-// 827D0268  ShouldSetupCompassActorFiring  (line unknown)
+// 827D0268  ?ShouldSetupCompassActorFiring@LUI@@YA_NW4LocalClientNum_t@@W4CompassType@@PAUCompassActor@@@Z  (line unknown)
 // global compassSoundPingFadeTime 8354070c HighGlobal dvar_t * (4)
 
-/* bool __cdecl LUI::ShouldSetupCompassActorFiring(enum LocalClientNum_t,enum CompassType,struct
-   CompassActor *) */
-
-bool LUI::ShouldSetupCompassActorFiring
-               (LocalClientNum_t param_1,CompassType param_2,CompassActor *param_3)
+undefined8
+_ShouldSetupCompassActorFiring_LUI__YA_NW4LocalClientNum_t__W4CompassType__PAUCompassActor___Z
+          (undefined4 param_1,undefined4 param_2,int param_3)
 
 {
-  char cVar2;
-  bool bVar3;
-  int iVar1;
+  char cVar3;
+  undefined8 uVar1;
+  int iVar2;
   double dVar4;
-  LocalClientNum_t LStack00000014;
-  CompassType CStack0000001c;
-  CompassActor *pCStack00000024;
+  undefined4 uStack00000014;
+  undefined4 uStack0000001c;
+  int iStack00000024;
   int local_28;
   
   local_28 = *(int *)(param_3 + 0x28);
-  LStack00000014 = param_1;
-  CStack0000001c = param_2;
-  pCStack00000024 = param_3;
-  cVar2 = _LUI_IsShoutcasterCompass_LUI__YA_NW4LocalClientNum_t__W4CompassType___Z(param_1,param_2);
-  if (cVar2 != '\0') {
-    local_28 = *(int *)(pCStack00000024 + 0x2c);
+  uStack00000014 = param_1;
+  uStack0000001c = param_2;
+  iStack00000024 = param_3;
+  cVar3 = _LUI_IsShoutcasterCompass_LUI__YA_NW4LocalClientNum_t__W4CompassType___Z(param_1,param_2);
+  if (cVar3 != '\0') {
+    local_28 = *(int *)(iStack00000024 + 0x2c);
   }
   if (local_28 == 0) {
-    bVar3 = false;
+    uVar1 = 0;
   }
   else {
-    iVar1 = _CG_GetLocalClientGlobals__YAPAUcg_t__W4LocalClientNum_t___Z(LStack00000014);
+    iVar2 = _CG_GetLocalClientGlobals__YAPAUcg_t__W4LocalClientNum_t___Z(uStack00000014);
     dVar4 = (double)_Dvar_GetFloat__YAMPBUdvar_t___Z(compassSoundPingFadeTime);
-    if ((float)(longlong)*(int *)(iVar1 + 0x4808c) <=
+    if ((float)(longlong)*(int *)(iVar2 + 0x4808c) <=
         (float)(longlong)local_28 + (float)dVar4 * 1000.0) {
-      bVar3 = true;
+      uVar1 = 1;
     }
     else {
-      bVar3 = false;
+      uVar1 = 0;
     }
   }
-  return bVar3;
+  return uVar1;
 }
 
 
-// 827D0358  DrawShoutcasterHighlighedPlayerInformation  (line unknown)
+// 827D0358  ?DrawShoutcasterHighlighedPlayerInformation@LUI@@YAXW4LocalClientNum_t@@W4CompassType@@PAULUIElement@1@2HMMMMMPAUlua_State@@@Z  (line unknown)
 // global shoutcastHighlightedClient 835407ac HighGlobal dvar_t * (4)
 
-/* void __cdecl LUI::DrawShoutcasterHighlighedPlayerInformation(enum LocalClientNum_t,enum
-   CompassType,struct LUI::LUIElement *,struct LUI::LUIElement
-   *,int,float,float,float,float,float,struct lua_State *) */
-
-void LUI::DrawShoutcasterHighlighedPlayerInformation
-               (LocalClientNum_t param_1,CompassType param_2,LUIElement *param_3,LUIElement *param_4
-               ,int param_5,float param_6,float param_7,float param_8,float param_9,float param_10,
-               lua_State *param_11)
+void _DrawShoutcasterHighlighedPlayerInformation_LUI__YAXW4LocalClientNum_t__W4CompassType__PAULUIElement_1_2HMMMMMPAUlua_State___Z
+               (double param_1,double param_2,double param_3,double param_4,double param_5,
+               undefined4 param_6,undefined4 param_7,undefined4 param_8,undefined4 param_9,
+               int param_10)
 
 {
   char cVar2;
   int iVar1;
-  LocalClientNum_t LStack00000014;
-  CompassType CStack0000001c;
-  LUIElement *pLStack00000024;
-  LUIElement *pLStack0000002c;
+  undefined4 uStack00000014;
+  undefined4 uStack0000001c;
+  undefined4 uStack00000024;
+  undefined4 uStack0000002c;
   int iStack00000034;
   float fStack0000003c;
   float fStack00000044;
@@ -2851,17 +2917,17 @@ void LUI::DrawShoutcasterHighlighedPlayerInformation
   float fStack0000005c;
   undefined1 auStack_30 [48];
   
-  LStack00000014 = param_1;
-  CStack0000001c = param_2;
-  pLStack00000024 = param_3;
-  pLStack0000002c = param_4;
-  iStack00000034 = param_5;
-  fStack0000003c = param_6;
-  fStack00000044 = param_7;
-  fStack0000004c = param_8;
-  fStack00000054 = param_9;
-  fStack0000005c = param_10;
-  cVar2 = _LUI_IsShoutcasterCompass_LUI__YA_NW4LocalClientNum_t__W4CompassType___Z(param_1,param_2);
+  fStack0000003c = (float)param_1;
+  fStack00000044 = (float)param_2;
+  fStack0000004c = (float)param_3;
+  fStack00000054 = (float)param_4;
+  fStack0000005c = (float)param_5;
+  uStack00000014 = param_6;
+  uStack0000001c = param_7;
+  uStack00000024 = param_8;
+  uStack0000002c = param_9;
+  iStack00000034 = param_10;
+  cVar2 = _LUI_IsShoutcasterCompass_LUI__YA_NW4LocalClientNum_t__W4CompassType___Z(param_6,param_7);
   if ((cVar2 != '\0') &&
      (iVar1 = _Dvar_GetInt__YAHPBUdvar_t___Z(shoutcastHighlightedClient), iVar1 == iStack00000034))
   {
@@ -2869,19 +2935,19 @@ void LUI::DrawShoutcasterHighlighedPlayerInformation
               ((double)fStack0000003c,(double)fStack00000044,
                (double)(fStack0000003c + fStack0000004c),(double)(fStack00000044 + fStack00000054),
                0x3ff0000000000000,0x3ff0000000000000,0x3ff0000000000000,(double)fStack0000005c,
-               pLStack00000024,pLStack0000002c);
+               uStack00000024,uStack0000002c);
     _CL_GetClientName__YAHW4LocalClientNum_t__HPADH_N_Z
-              (LStack00000014,iStack00000034,auStack_30,0x26,1);
+              (uStack00000014,iStack00000034,auStack_30,0x26,1);
     _LUI_CustomDrawText_LUI__YAXW4LocalClientNum_t__PAULUIElement_1_1MMMMMMPBDPAUFont_s__MW4LUIAlignment_1_4PAUlua_State___Z
               ((double)(fStack0000003c + fStack0000004c),(double)(fStack00000044 + 2.5),
                0x3ff0000000000000,0x3ff0000000000000,0x3ff0000000000000,(double)fStack0000005c,
-               0x4034000000000000,LStack00000014,pLStack00000024,pLStack0000002c);
+               0x4034000000000000,uStack00000014,uStack00000024,uStack0000002c);
   }
   return;
 }
 
 
-// 827D04C8  LUIElement_Compass_Enemies  (line unknown)
+// 827D04C8  ?LUIElement_Compass_Enemies@LUI@@YAXW4LocalClientNum_t@@W4CompassType@@PAULUIElement@1@2MPAUlua_State@@@Z  (line unknown)
 // global compassSpectatorsSeeEnemies 8485550c HighGlobal dvar_t * (4)
 // global compassClampIcons 83540728 HighGlobal dvar_t * (4)
 // global compassRotation 84855420 HighGlobal dvar_t * (4)
@@ -2892,20 +2958,17 @@ void LUI::DrawShoutcasterHighlighedPlayerInformation
 // global compassFriendlyWidth 84859834 HighGlobal dvar_t * (4)
 // global compassFriendlyHeight 848550f0 HighGlobal dvar_t * (4)
 // global player_standingViewHeight 8545fd68 HighGlobal dvar_t * (4)
-// global DAT_8366be34 8366be34 HighGlobal Material * (4)
+// global DAT_8366be34 8366be34 HighGlobal undefined4 (4)
 // global compassEnableColorBlindPlayerIcons 835407dc HighGlobal dvar_t * (4)
-// global DAT_8366be50 8366be50 HighGlobal Material * (4)
+// global DAT_8366be50 8366be50 HighGlobal undefined4 (4)
 // global cg_TeamColor_EnemyTeamAlt 835d792c HighGlobal dvar_t * (4)
-// global DAT_8366be54 8366be54 HighGlobal Material * (4)
+// global DAT_8366be54 8366be54 HighGlobal undefined4 (4)
 
 /* WARNING: Restarted to delay deadcode elimination for space: stack */
-/* void __cdecl LUI::LUIElement_Compass_Enemies(enum LocalClientNum_t,enum CompassType,struct
-   LUI::LUIElement *,struct LUI::LUIElement *,float,struct lua_State *) */
 
-void __thiscall
-LUI::LUIElement_Compass_Enemies
-          (LUI *this,LocalClientNum_t param_1,CompassType param_2,LUIElement *param_3,
-          LUIElement *param_4,float param_5,lua_State *param_6)
+void _LUIElement_Compass_Enemies_LUI__YAXW4LocalClientNum_t__W4CompassType__PAULUIElement_1_2MPAUlua_State___Z
+               (double param_1,int param_2,int param_3,int param_4,undefined4 param_5,
+               undefined8 param_6,undefined4 param_7)
 
 {
   bool bVar1;
@@ -2916,15 +2979,14 @@ LUI::LUIElement_Compass_Enemies
   int iVar5;
   int iVar6;
   undefined8 uVar4;
-  lua_State *plVar8;
+  double dVar8;
   double dVar9;
-  double dVar10;
-  LUI *pLStack00000014;
-  LocalClientNum_t LStack0000001c;
-  LUIElement *pLStack00000024;
-  LUIElement *pLStack0000002c;
+  int iStack00000014;
+  int iStack0000001c;
+  int iStack00000024;
+  undefined4 uStack0000002c;
   float fStack00000034;
-  lua_State *plStack0000003c;
+  undefined4 uStack0000003c;
   float local_1d0;
   float fStack_1cc;
   float fStack_1c8;
@@ -2958,17 +3020,17 @@ LUI::LUIElement_Compass_Enemies
   char local_150;
   char local_14f;
   int local_14c;
-  LUIElement *local_148;
+  int local_148;
   int *local_144;
   char local_140;
   undefined1 auStack_138 [8];
   int local_130;
   float local_12c;
   float local_128;
-  lua_State *local_124;
+  int *local_124;
   int local_120;
   float local_11c;
-  Material *local_118;
+  undefined4 local_118;
   char local_114;
   char local_113;
   float local_110;
@@ -3013,13 +3075,13 @@ LUI::LUIElement_Compass_Enemies
   longlong local_30;
   longlong local_28;
   
-  pLStack00000014 = this;
-  LStack0000001c = param_1;
-  pLStack00000024 = (LUIElement *)param_2;
-  pLStack0000002c = param_3;
-  fStack00000034 = param_5;
-  plStack0000003c = param_6;
-  local_160 = _CG_GetLocalClientGlobals__YAPAUcg_t__W4LocalClientNum_t___Z(this);
+  fStack00000034 = (float)param_1;
+  iStack00000014 = param_2;
+  iStack0000001c = param_3;
+  iStack00000024 = param_4;
+  uStack0000002c = param_5;
+  uStack0000003c = param_7;
+  local_160 = _CG_GetLocalClientGlobals__YAPAUcg_t__W4LocalClientNum_t___Z(param_2);
   if ((*(int *)(local_160 + 0x28) == 0) &&
      (cVar7 = Assert_MyHandler(0xffffffff8209d0a0,0x965,0,0xffffffff820034dc,0xffffffff8200143a),
      cVar7 == '\0')) {
@@ -3032,54 +3094,54 @@ LUI::LUIElement_Compass_Enemies
     trapWord(0x1f,in_r0,0x16);
   }
   local_144 = (int *)(local_160 + 0x184228 + *(int *)(*(int *)(local_160 + 0x28) + 0x1b0) * 0x808);
-  dVar9 = (double)_CG_FadeCompass__YAMW4LocalClientNum_t__HW4CompassType___Z
-                            (pLStack00000014,*(undefined4 *)(local_160 + 0x69898),LStack0000001c);
-  local_178 = (float)dVar9;
-  dVar9 = (double)_LUI_FadeCompassIcons_LUI__YAMW4LocalClientNum_t__W4CompassType___N_Z
-                            (pLStack00000014,LStack0000001c,0);
-  local_178 = (float)((double)local_178 * dVar9);
+  dVar8 = (double)_CG_FadeCompass__YAMW4LocalClientNum_t__HW4CompassType___Z
+                            (iStack00000014,*(undefined4 *)(local_160 + 0x69898),iStack0000001c);
+  local_178 = (float)dVar8;
+  dVar8 = (double)_LUI_FadeCompassIcons_LUI__YAMW4LocalClientNum_t__W4CompassType___N_Z
+                            (iStack00000014,iStack0000001c,0);
+  local_178 = (float)((double)local_178 * dVar8);
   if (((local_178 != 0.0) && (*local_144 != 0)) && (local_144[0xb] != 9)) {
-    local_148 = pLStack00000024;
-    local_170 = *(float *)(pLStack00000024 + 0x2c) - *(float *)(pLStack00000024 + 0x24);
-    local_174 = *(float *)(pLStack00000024 + 0x30) - *(float *)(pLStack00000024 + 0x28);
-    local_198 = *(float *)(pLStack00000024 + 0x24);
-    local_184 = *(float *)(pLStack00000024 + 0x28);
+    local_148 = iStack00000024;
+    local_170 = *(float *)(iStack00000024 + 0x2c) - *(float *)(iStack00000024 + 0x24);
+    local_174 = *(float *)(iStack00000024 + 0x30) - *(float *)(iStack00000024 + 0x28);
+    local_198 = *(float *)(iStack00000024 + 0x24);
+    local_184 = *(float *)(iStack00000024 + 0x28);
     local_1b8 = local_198 + local_170 * 0.5;
     local_190 = local_184 + local_174 * 0.5;
-    uStack_1a4 = *(undefined4 *)(pLStack00000024 + 0x54);
-    uStack_1a8 = *(undefined4 *)(pLStack00000024 + 0x50);
-    uStack_1ac = *(undefined4 *)(pLStack00000024 + 0x4c);
-    local_1b0 = *(undefined4 *)(pLStack00000024 + 0x48);
+    uStack_1a4 = *(undefined4 *)(iStack00000024 + 0x54);
+    uStack_1a8 = *(undefined4 *)(iStack00000024 + 0x50);
+    uStack_1ac = *(undefined4 *)(iStack00000024 + 0x4c);
+    local_1b0 = *(undefined4 *)(iStack00000024 + 0x48);
     local_d8 = local_1b0;
     local_d4 = uStack_1ac;
     local_d0 = uStack_1a8;
     local_cc = uStack_1a4;
     _CG_CompassUpYawVector__YAXPBUcg_t__AATvec2_t___Z(local_160,auStack_138);
-    bVar1 = (*(ulonglong *)(&DAT_847d3a30 + (int)pLStack00000014 * 8) & 2) != 0;
+    bVar1 = (*(ulonglong *)(&DAT_847d3a30 + iStack00000014 * 8) & 2) != 0;
     local_b4 = (uint)bVar1;
     if (((*(uint *)(local_160 + 0x480c0) & 2) != 0) &&
        (cVar7 = _Dvar_GetBool__YA_NPBUdvar_t___Z(compassSpectatorsSeeEnemies), cVar7 != '\0')) {
       bVar1 = true;
     }
     local_14f = _LUI_IsShoutcasterCompass_LUI__YA_NW4LocalClientNum_t__W4CompassType___Z
-                          (pLStack00000014,LStack0000001c);
+                          (iStack00000014,iStack0000001c);
     local_1c0 = _Dvar_GetBool__YA_NPBUdvar_t___Z(compassClampIcons);
     local_150 = _Dvar_GetBool__YA_NPBUdvar_t___Z(compassRotation);
-    dVar9 = (double)_Dvar_GetFloat__YAMPBUdvar_t___Z(compassSoundPingFadeTime);
-    local_164 = (float)dVar9;
-    dVar9 = (double)_Dvar_GetFloat__YAMPBUdvar_t___Z(compassRadarPingFadeTime);
-    local_194 = (float)dVar9;
-    dVar9 = (double)_Dvar_GetFloat__YAMPBUdvar_t___Z(compassSatellitePingFadeTime);
-    local_16c = (float)dVar9;
-    dVar9 = (double)_Dvar_GetFloat__YAMPBUdvar_t___Z(compassSatelliteStaticImageFadeTime);
-    fVar2 = (float)dVar9;
-    dVar9 = (double)_Dvar_GetFloat__YAMPBUdvar_t___Z(compassFriendlyWidth);
-    local_168 = (float)dVar9;
-    dVar9 = (double)_Dvar_GetFloat__YAMPBUdvar_t___Z(compassFriendlyHeight);
+    dVar8 = (double)_Dvar_GetFloat__YAMPBUdvar_t___Z(compassSoundPingFadeTime);
+    local_164 = (float)dVar8;
+    dVar8 = (double)_Dvar_GetFloat__YAMPBUdvar_t___Z(compassRadarPingFadeTime);
+    local_194 = (float)dVar8;
+    dVar8 = (double)_Dvar_GetFloat__YAMPBUdvar_t___Z(compassSatellitePingFadeTime);
+    local_16c = (float)dVar8;
+    dVar8 = (double)_Dvar_GetFloat__YAMPBUdvar_t___Z(compassSatelliteStaticImageFadeTime);
+    fVar2 = (float)dVar8;
+    dVar8 = (double)_Dvar_GetFloat__YAMPBUdvar_t___Z(compassFriendlyWidth);
+    local_168 = (float)dVar8;
+    dVar8 = (double)_Dvar_GetFloat__YAMPBUdvar_t___Z(compassFriendlyHeight);
     local_168 = local_168 + local_168 * 0.33;
-    local_17c = (float)dVar9 + (float)dVar9 * 0.33;
+    local_17c = (float)dVar8 + (float)dVar8 * 0.33;
     local_18c = (int *)_CG_CompassGetActorsForLocalClient__YAPAUCompassActor__W4LocalClientNum_t___Z
-                                 (pLStack00000014);
+                                 (iStack00000014);
     for (local_130 = 0; fVar3 = local_168, local_130 < 0x12; local_130 = local_130 + 1) {
       local_108 = 0.0;
       local_128 = 0.0;
@@ -3092,18 +3154,18 @@ LUI::LUIElement_Compass_Enemies
         if (local_14f != '\0') {
           local_14c = local_18c[0xb];
         }
-        local_124 = (lua_State *)(local_160 + 0x184228 + local_130 * 0x808);
-        if (*(float *)local_124 != 0.0) {
-          iVar5 = _CG_GetEntity__YAPAUcentity_t__W4LocalClientNum_t__H_Z(pLStack00000014,local_130);
+        local_124 = (int *)(local_160 + 0x184228 + local_130 * 0x808);
+        if (*local_124 != 0) {
+          iVar5 = _CG_GetEntity__YAPAUcentity_t__W4LocalClientNum_t__H_Z(iStack00000014,local_130);
           local_120 = iVar5;
           iVar6 = _Dvar_GetInt__YAHPBUdvar_t___Z(player_standingViewHeight);
           local_b0 = (longlong)iVar6;
           if ((*(float *)(iVar5 + 0x68) <= *(float *)(local_120 + 0x34) + (float)local_b0) ||
-             (*(float *)(local_124 + 0x5f0) != 1.43353e-42)) {
+             (local_124[0x17c] != 0x3ff)) {
             local_113 = _CG_ClientHasPerk__YA_NW4LocalClientNum_t__W4ClientNum_t__I_Z
-                                  (pLStack00000014,*(float *)(local_124 + 8),0x3a);
+                                  (iStack00000014,local_124[2],0x3a);
             local_188 = _LUI_IsShouldDrawShoutcasterSpecificCompassIcons_LUI__YA_NW4LocalClientNum_t__W4CompassType__PBUclientInfo_t___Z
-                                  (pLStack00000014,LStack0000001c,local_124);
+                                  (iStack00000014,iStack0000001c,local_124);
             if ((bVar1) || ((local_113 != '\0' || (local_14f != '\0')))) {
               if (*(int *)(local_160 + 0x4808c) < *local_18c) {
                 *local_18c = 0;
@@ -3173,12 +3235,12 @@ LUI::LUIElement_Compass_Enemies
               _Vec4Copy__YAXABTvec4_t__AAT1__Z(&local_1b0,&local_1d0);
               if (((bVar1) || (local_113 != '\0')) || (local_14f != '\0')) {
                 local_140 = _LUI_WorldPosToCompass_LUI__YA_NW4CompassType__PBUcg_t__MMPBTvec2_t__ABT4_3PAT4_4_Z
-                                      ((double)local_170,(double)local_174,LStack0000001c,local_160)
+                                      ((double)local_170,(double)local_174,iStack0000001c,local_160)
                 ;
               }
               else {
                 local_140 = _LUI_WorldPosToCompass_LUI__YA_NW4CompassType__PBUcg_t__MMPBTvec2_t__ABT4_3PAT4_4_Z
-                                      ((double)local_170,(double)local_174,LStack0000001c,local_160)
+                                      ((double)local_170,(double)local_174,iStack0000001c,local_160)
                 ;
               }
               if ((local_140 == '\0') || (local_1c0 != '\0')) {
@@ -3187,14 +3249,13 @@ LUI::LUIElement_Compass_Enemies
                      (*(int *)(local_160 + 0x4808c) <= local_18c[0xd])) && (local_14f == '\0')))) {
                   local_100 = local_170 * 0.5;
                   fStack_fc = local_174 * 0.5;
-                  dVar9 = (double)_Vec2Length__YAMABTvec2_t___Z(&local_158);
-                  dVar10 = (double)_Vec2Length__YAMABTvec2_t___Z(&local_100);
-                  local_f8 = 1.0 - (float)(dVar9 / dVar10);
-                  dVar9 = (double)local_f8;
-                  uVar4 = _CG_GetClientNumForLocalClient__YAHW4LocalClientNum_t___Z(pLStack00000014)
-                  ;
+                  dVar8 = (double)_Vec2Length__YAMABTvec2_t___Z(&local_158);
+                  dVar9 = (double)_Vec2Length__YAMABTvec2_t___Z(&local_100);
+                  local_f8 = 1.0 - (float)(dVar8 / dVar9);
+                  dVar8 = (double)local_f8;
+                  uVar4 = _CG_GetClientNumForLocalClient__YAHW4LocalClientNum_t___Z(iStack00000014);
                   _CG_PlaySound__YAXW4LocalClientNum_t__HPBTvec3_t__H_NMI_Z
-                            (dVar9,pLStack00000014,uVar4,0,0,0);
+                            (dVar8,iStack00000014,uVar4,0,0,0);
                 }
                 local_19c = local_158 + (local_1b8 - fVar3 * 0.5);
                 local_1a0 = fStack_154 + (local_190 - local_1bc * 0.5);
@@ -3231,11 +3292,9 @@ LUI::LUIElement_Compass_Enemies
                 else {
                   local_11c = 1.0;
                 }
-                plVar8 = *(lua_State **)(local_160 + 0x4808c);
-                if (local_14c < (int)plVar8) {
+                if (local_14c < *(int *)(local_160 + 0x4808c)) {
                   if (local_14c != 0) {
-                    plVar8 = (lua_State *)(*(int *)(local_160 + 0x4808c) - local_14c);
-                    local_30 = (longlong)(int)plVar8;
+                    local_30 = (longlong)(*(int *)(local_160 + 0x4808c) - local_14c);
                     local_108 = 1.0 - (float)local_30 / (local_164 * 1000.0);
                   }
                 }
@@ -3243,44 +3302,40 @@ LUI::LUIElement_Compass_Enemies
                   local_108 = 1.0;
                 }
                 local_18c[0x14] = 0;
-                if (0.0 <= local_128) {
-                  local_18c[0x14] = (int)((float)local_18c[0x14] + local_128);
-                  plVar8 = *(lua_State **)(local_124 + 0x5f0);
-                  if ((plVar8 == (lua_State *)0x3ff) ||
-                     ((*(uint *)(local_120 + 0x1d8) & 0x10000000) != 0)) {
-                    local_118 = GetCompassPingMaterialForClient
-                                          ((LocalClientNum_t)pLStack00000014,
-                                           (clientInfo_t *)local_124);
-                    fStack_1c4 = local_128 * local_178;
-                    plVar8 = (lua_State *)&local_1d0;
-                    _LUI_CustomDrawRect_LUI__YAXPAULUIElement_1_0MMMMMMMMPAUMaterial__PAUlua_State___Z
-                              ((double)local_19c,(double)local_1a0,(double)(local_19c + fVar3),
-                               (double)(local_1a0 + local_1bc),(double)local_1d0,(double)fStack_1cc,
-                               (double)fStack_1c8,(double)(fStack_1c4 * fStack00000034),
-                               pLStack00000024,pLStack0000002c);
-                  }
+                if ((0.0 <= local_128) &&
+                   ((local_18c[0x14] = (int)((float)local_18c[0x14] + local_128),
+                    local_124[0x17c] == 0x3ff || ((*(uint *)(local_120 + 0x1d8) & 0x10000000) != 0))
+                   )) {
+                  local_118 = _GetCompassPingMaterialForClient__YAPAUMaterial__W4LocalClientNum_t__PBUclientInfo_t___Z
+                                        (iStack00000014,local_124);
+                  fStack_1c4 = local_128 * local_178;
+                  _LUI_CustomDrawRect_LUI__YAXPAULUIElement_1_0MMMMMMMMPAUMaterial__PAUlua_State___Z
+                            ((double)local_19c,(double)local_1a0,(double)(local_19c + fVar3),
+                             (double)(local_1a0 + local_1bc),(double)local_1d0,(double)fStack_1cc,
+                             (double)fStack_1c8,(double)(fStack_1c4 * fStack00000034),iStack00000024
+                             ,uStack0000002c);
                 }
                 if ((0.0 <= local_12c) &&
                    ((local_18c[0x14] = (int)((float)local_18c[0x14] + local_12c),
-                    *(float *)(local_124 + 0x5f0) == 1.43353e-42 ||
-                    (plVar8 = local_124, (*(uint *)(local_120 + 0x1d8) & 0x10000000) != 0)))) {
+                    local_124[0x17c] == 0x3ff || ((*(uint *)(local_120 + 0x1d8) & 0x10000000) != 0))
+                   )) {
                   _Vec4Copy__YAXABTvec4_t__AAT1__Z(&local_1d0,&local_f0);
-                  if ((LStack0000001c == 0) && (local_150 != '\0')) {
-                    dVar9 = (double)_AngleNormalize360__YAMM_Z
+                  if ((iStack0000001c == 0) && (local_150 != '\0')) {
+                    dVar8 = (double)_AngleNormalize360__YAMM_Z
                                               ((double)(*(float *)(local_160 + 0x64924) - local_110)
                                               );
                   }
                   else {
-                    dVar9 = (double)_AngleNormalize360__YAMM_Z
+                    dVar8 = (double)_AngleNormalize360__YAMM_Z
                                               ((double)(*(float *)(local_160 + 0x69868) - local_110)
                                               );
                   }
-                  local_180 = (float)dVar9;
+                  local_180 = (float)dVar8;
                   fStack_e4 = local_12c * local_178;
                   local_118 = DAT_8366be34;
                   if (local_188 == '\0') {
                     cVar7 = _LUIElement_Compass_ShouldUseColorBlindColors_LUI__YA_NW4LocalClientNum_t__W4CompassType___Z
-                                      (pLStack00000014,LStack0000001c);
+                                      (iStack00000014,iStack0000001c);
                     if ((cVar7 != '\0') &&
                        (cVar7 = _Dvar_GetBool__YA_NPBUdvar_t___Z(compassEnableColorBlindPlayerIcons)
                        , cVar7 != '\0')) {
@@ -3295,44 +3350,39 @@ LUI::LUIElement_Compass_Enemies
                     local_118 = DAT_8366be50;
                     local_e0 = fStack_e4;
                     _BG_FactionData_GetTeamColor__YAXW4team_t__AATvec4_t___Z
-                              (*(float *)(local_124 + 0x2c),&local_f0);
+                              (local_124[0xb],&local_f0);
                     fStack_e4 = local_e0;
                   }
-                  plVar8 = (lua_State *)&DAT_00000008;
                   _LUI_CustomDrawRectRot_LUI__YAXPAULUIElement_1_0MMMMMMMMPAUMaterial__MPAUlua_State___Z
                             ((double)local_19c,(double)local_1a0,(double)(local_19c + fVar3),
                              (double)(local_1a0 + local_1bc),(double)local_f0,(double)fStack_ec,
                              (double)fStack_e8,(double)(fStack_e4 * fStack00000034),
-                             (double)(local_180 * 0.017453292),pLStack00000024,pLStack0000002c);
+                             (double)(local_180 * 0.017453292),iStack00000024,uStack0000002c);
                 }
-                if (0.0 <= local_108) {
-                  local_18c[0x14] = (int)((float)local_18c[0x14] + local_108);
-                  plVar8 = *(lua_State **)(local_124 + 0x5f0);
-                  if (plVar8 == (lua_State *)0x3ff) {
-                    if (local_188 == '\0') {
-                      local_118 = (Material *)
-                                  _GetCompassFiringMaterialForClient__YAPAUMaterial__W4LocalClientNum_t__PBUclientInfo_t___Z
-                                            (pLStack00000014,local_124);
-                    }
-                    else {
-                      local_118 = DAT_8366be54;
-                    }
-                    fStack_1c4 = local_108 * local_178;
-                    plVar8 = (lua_State *)0xc;
-                    _LUI_CustomDrawRect_LUI__YAXPAULUIElement_1_0MMMMMMMMPAUMaterial__PAUlua_State___Z
-                              ((double)local_19c,(double)local_1a0,(double)(local_19c + fVar3),
-                               (double)(local_1a0 + local_1bc),(double)local_1d0,(double)fStack_1cc,
-                               (double)fStack_1c8,(double)(fStack_1c4 * fStack00000034),
-                               pLStack00000024,pLStack0000002c);
+                if ((0.0 <= local_108) &&
+                   (local_18c[0x14] = (int)((float)local_18c[0x14] + local_108),
+                   local_124[0x17c] == 0x3ff)) {
+                  if (local_188 == '\0') {
+                    local_118 = _GetCompassFiringMaterialForClient__YAPAUMaterial__W4LocalClientNum_t__PBUclientInfo_t___Z
+                                          (iStack00000014,local_124);
                   }
+                  else {
+                    local_118 = DAT_8366be54;
+                  }
+                  fStack_1c4 = local_108 * local_178;
+                  _LUI_CustomDrawRect_LUI__YAXPAULUIElement_1_0MMMMMMMMPAUMaterial__PAUlua_State___Z
+                            ((double)local_19c,(double)local_1a0,(double)(local_19c + fVar3),
+                             (double)(local_1a0 + local_1bc),(double)local_1d0,(double)fStack_1cc,
+                             (double)fStack_1c8,(double)(fStack_1c4 * fStack00000034),iStack00000024
+                             ,uStack0000002c);
                 }
-                DrawShoutcasterHighlighedPlayerInformation
-                          ((LocalClientNum_t)pLStack00000014,LStack0000001c,pLStack00000024,
-                           pLStack0000002c,local_130,local_19c,local_1a0,fVar3,local_1bc,
-                           fStack00000034,plVar8);
+                _DrawShoutcasterHighlighedPlayerInformation_LUI__YAXW4LocalClientNum_t__W4CompassType__PAULUIElement_1_2HMMMMMPAUlua_State___Z
+                          ((double)local_19c,(double)local_1a0,(double)fVar3,(double)local_1bc,
+                           (double)fStack00000034,iStack00000014,iStack0000001c,iStack00000024,
+                           uStack0000002c,local_130);
               }
               _LUI_WorldPosToCompass_LUI__YA_NW4CompassType__PBUcg_t__MMPBTvec2_t__ABT4_3PAT4_4_Z
-                        ((double)local_170,(double)local_174,LStack0000001c,local_160,0x4d8b8,
+                        ((double)local_170,(double)local_174,iStack0000001c,local_160,0x4d8b8,
                          0x40000,auStack_138,local_160 + 0x4d8b8,local_18c + 5,0);
               if ((local_140 == '\0') && (0.0 < fVar2)) {
                 local_19c = local_158 + (local_1b8 - fVar3 * 0.5);
@@ -3346,13 +3396,13 @@ LUI::LUIElement_Compass_Enemies
                 else {
                   local_11c = 1.0;
                 }
-                if ((0.0 <= local_11c) && (*(float *)(local_124 + 0x5f0) == 1.43353e-42)) {
+                if ((0.0 <= local_11c) && (local_124[0x17c] == 0x3ff)) {
                   fStack_1c4 = local_11c;
                   _LUI_CustomDrawRect_LUI__YAXPAULUIElement_1_0MMMMMMMMPAUMaterial__PAUlua_State___Z
                             ((double)local_19c,(double)local_1a0,(double)(local_19c + fVar3),
                              (double)(local_1a0 + local_1bc),(double)local_1d0,(double)fStack_1cc,
-                             (double)fStack_1c8,(double)(local_11c * fStack00000034),pLStack00000024
-                             ,pLStack0000002c);
+                             (double)fStack_1c8,(double)(local_11c * fStack00000034),iStack00000024,
+                             uStack0000002c);
                 }
               }
             }
@@ -3811,13 +3861,402 @@ LAB_827d2410:
 
 
 // 827D29F8  ?LUIElement_Compass_Vehicles@LUI@@YAXW4LocalClientNum_t@@W4CompassType@@PAULUIElement@1@2MPAUlua_State@@@Z  (line unknown)
+// global compassRotation 84855420 HighGlobal dvar_t * (4)
+// global compassForcePlayerIcon 835406d4 HighGlobal dvar_t * (4)
+// global com_maxclients 843a5434 HighGlobal dvar_t * (4)
+// global DAT_8366be10 8366be10 HighGlobal undefined4 (4)
+// global compassRadarPingFadeTime 835406e0 HighGlobal dvar_t * (4)
+// global cg_TeamColor_EnemyTeamAlt 835d792c HighGlobal dvar_t * (4)
+// global cg_TeamColor_MyTeamAlt 8366c660 HighGlobal dvar_t * (4)
+// global cg_TeamColor_Party 835d59dc HighGlobal dvar_t * (4)
+
+/* WARNING: Heritage AFTER dead removal. Example location: s0xfffffeac : 0x827d3234 */
+/* WARNING: Restarted to delay deadcode elimination for space: stack */
 
 void _LUIElement_Compass_Vehicles_LUI__YAXW4LocalClientNum_t__W4CompassType__PAULUIElement_1_2MPAUlua_State___Z
-               (void)
+               (undefined8 param_1,int param_2,int param_3,undefined4 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savefpr_26();
+  float fVar1;
+  float fVar2;
+  undefined8 in_r0;
+  undefined4 uVar3;
+  char cVar5;
+  int iVar4;
+  double extraout_f1;
+  double dVar6;
+  double dVar7;
+  double dVar8;
+  double dVar9;
+  double dVar10;
+  double dVar11;
+  double dVar12;
+  float local_170;
+  char local_16c;
+  float local_160;
+  float fStack_15c;
+  float fStack_158;
+  float fStack_154;
+  float local_150;
+  float local_14c;
+  undefined4 local_140;
+  undefined4 uStack_13c;
+  undefined4 uStack_138;
+  undefined4 uStack_134;
+  float local_130;
+  float local_12c;
+  char local_128;
+  float local_124;
+  undefined1 auStack_120 [16];
+  char local_110;
+  float local_10c;
+  char local_108;
+  float local_104;
+  int local_100;
+  float local_fc;
+  char local_f8;
+  float local_f4;
+  float local_f0;
+  float local_ec;
+  int local_e8;
+  int local_e4;
+  undefined4 local_e0;
+  int *local_dc;
+  char local_d8;
+  float local_d0;
+  float fStack_cc;
+  int *local_c8;
+  int local_c4;
+  int local_c0;
+  int *local_bc;
+  char local_b8;
+  char local_b7;
+  undefined1 auStack_b0 [8];
+  int local_a8;
+  ushort local_a4;
+  int *local_a0;
+  int local_9c;
+  int local_98;
+  float local_94;
+  float local_90;
+  float local_8c;
+  undefined4 local_88;
+  undefined4 local_84;
+  undefined4 local_80;
+  undefined4 local_7c;
+  float local_6c;
+  float *local_68;
+  longlong local_60;
+  float *local_58;
+  float *local_54;
+  
+  uVar3 = __savefpr_26();
+  local_dc = (int *)_CG_GetLocalClientGlobals__YAPAUcg_t__W4LocalClientNum_t___Z(uVar3);
+  if (local_dc[10] != 0) {
+    if ((0x11 < *(uint *)(local_dc[10] + 0x1b0)) &&
+       (cVar5 = Assert_MyHandler(0xffffffff8209d0a0,0xc55,0,0xffffffff82009cf8,0xffffffff82009d38,
+                                 *(undefined4 *)(local_dc[10] + 0x1b0),0x12), cVar5 == '\0')) {
+      trapWord(0x1f,in_r0,0x16);
+    }
+    local_bc = local_dc + *(int *)(local_dc[10] + 0x1b0) * 0x202 + 0x6108a;
+    dVar6 = (double)_CG_FadeCompass__YAMW4LocalClientNum_t__HW4CompassType___Z
+                              (uVar3,local_dc[0x1a626],param_2);
+    local_f4 = (float)dVar6;
+    dVar6 = (double)_LUI_FadeCompassIcons_LUI__YAMW4LocalClientNum_t__W4CompassType___N_Z
+                              (uVar3,param_2,0);
+    local_f4 = (float)((double)local_f4 * dVar6);
+    if (local_f4 != 0.0) {
+      local_ec = *(float *)(param_3 + 0x2c) - *(float *)(param_3 + 0x24);
+      local_f0 = *(float *)(param_3 + 0x30) - *(float *)(param_3 + 0x28);
+      local_124 = *(float *)(param_3 + 0x24);
+      local_104 = *(float *)(param_3 + 0x28);
+      local_14c = local_124 + local_ec * 0.5;
+      local_10c = local_104 + local_f0 * 0.5;
+      uStack_134 = *(undefined4 *)(param_3 + 0x54);
+      uStack_138 = *(undefined4 *)(param_3 + 0x50);
+      uStack_13c = *(undefined4 *)(param_3 + 0x4c);
+      local_140 = *(undefined4 *)(param_3 + 0x48);
+      local_c0 = param_3;
+      local_88 = local_140;
+      local_84 = uStack_13c;
+      local_80 = uStack_138;
+      local_7c = uStack_134;
+      _Vec4Copy__YAXABTvec4_t__AAT1__Z(&local_140,&local_160);
+      _CG_CompassUpYawVector__YAXPBUcg_t__AATvec2_t___Z(local_dc,auStack_b0);
+      local_d8 = _Dvar_GetBool__YA_NPBUdvar_t___Z(compassRotation);
+      local_108 = _LUI_IsShouldDrawShoutcasterSpecificCompassIcons_LUI__YA_NW4LocalClientNum_t__W4CompassType__PBUclientInfo_t___Z
+                            (uVar3,param_2,local_bc);
+      local_b7 = _Dvar_GetBool__YA_NPBUdvar_t___Z(compassForcePlayerIcon);
+      local_100 = _Dvar_GetInt__YAHPBUdvar_t___Z(com_maxclients);
+      _LUI_CompassVehicleWidthHeight_LUI__YAXW4LocalClientNum_t__PAM1_Z(uVar3,&local_170,&local_150)
+      ;
+      local_170 = local_170 + local_170 * 0.33;
+      local_150 = local_150 + local_150 * 0.33;
+      local_c8 = (int *)_CG_CompassGetVehiclesForLocalClient__YAPAUCompassVehicle__W4LocalClientNum_t___Z
+                                  (uVar3);
+      for (local_a8 = 0; local_a8 < 0x10; local_a8 = local_a8 + 1) {
+        local_e8 = _CG_GetEntity__YAPAUcentity_t__W4LocalClientNum_t__H_Z(uVar3,*local_c8);
+        if (((*(short *)(local_e8 + 0x2a8) == 0xe) || (*(short *)(local_e8 + 0x2a8) == 0xd)) ||
+           ((*(uint *)(local_e8 + 0x36c) >> 9 & 1) == 1)) {
+          if (local_dc[0x12023] < local_c8[1]) {
+            local_c8[1] = 0;
+          }
+          if (local_dc[0x12023] + -0x5dc <= local_c8[1]) {
+            local_c4 = _CG_Vehicle_GetVehicleDef__YAPBUVehicleDef__PBUcentity_t___Z(local_e8);
+            _Vec4Copy__YAXABTvec4_t__AAT1__Z(&local_140,&local_160);
+            local_b8 = _LUI_WorldPosToCompass_LUI__YA_NW4CompassType__PBUcg_t__MMPBTvec2_t__ABT4_3PAT4_4_Z
+                                 ((double)local_ec,(double)local_f0,param_2,local_dc);
+            local_12c = local_d0;
+            local_130 = fStack_cc;
+            dVar6 = (double)_Compass_VehicleIconSize_LUI__YAMPBUVehicleDef__M_Z
+                                      ((double)local_170,local_c4);
+            local_12c = local_12c + (local_14c - (float)(dVar6 * 0.5));
+            dVar6 = (double)_Compass_VehicleIconSize_LUI__YAMPBUVehicleDef__M_Z
+                                      ((double)local_150,local_c4);
+            local_130 = local_130 + (local_10c - (float)(dVar6 * 0.5));
+            if ((param_2 == 0) && (local_d8 != '\0')) {
+              dVar6 = (double)_AngleNormalize360__YAMM_Z
+                                        ((double)((float)local_dc[0x19249] - (float)local_c8[4]));
+            }
+            else {
+              dVar6 = (double)_AngleNormalize360__YAMM_Z
+                                        ((double)((float)local_dc[0x1a61a] - (float)local_c8[4]));
+            }
+            local_fc = (float)dVar6;
+            if (local_f4 < fStack_154) {
+              fStack_154 = local_f4;
+            }
+            local_e4 = local_bc[0xb];
+            local_110 = '\0';
+            local_f8 = '\0';
+            local_16c = '\0';
+            local_128 = '\0';
+            if ((*(short *)(local_e8 + 0x2a8) == 0xd) ||
+               ((*(uint *)(local_e8 + 0x36c) >> 9 & 1) == 1)) {
+              if ((*(int *)(local_e8 + 0x314) == 0) ||
+                 (*(char *)**(undefined4 **)(local_e8 + 0x314) == '\0')) break;
+              local_e0 = *(undefined4 *)(local_e8 + 0x314);
+              if ((local_c8[6] == local_e4) && ((local_c8[6] != 0 || (local_c8[7] == local_bc[2]))))
+              {
+                local_110 = '\x01';
+              }
+              else {
+                local_f8 = '\x01';
+              }
+            }
+            else {
+              local_e0 = *(undefined4 *)(local_c4 + 0x454);
+              for (local_a4 = 0; (int)(uint)local_a4 < local_100; local_a4 = local_a4 + 1) {
+                local_a0 = local_dc + (uint)local_a4 * 0x202 + 0x6108a;
+                if ((*local_a0 != 0) && (local_a0[0x17c] == *local_c8)) {
+                  if (*local_dc == local_a0[2]) {
+                    if (local_b7 != '\0') {
+                      local_e0 = DAT_8366be10;
+                    }
+                    local_16c = '\x01';
+                    break;
+                  }
+                  if ((local_a0[0xb] == local_e4) && (local_a0[0xb] != 0)) {
+                    if (local_b7 != '\0') {
+                      local_e0 = DAT_8366be10;
+                    }
+                    local_110 = '\x01';
+                    local_128 = _CG_IsClientInOurParty__YA_NW4LocalClientNum_t__W4ClientNum_t___Z
+                                          (uVar3,local_a0[2]);
+                    break;
+                  }
+                  cVar5 = _BG_HasPerk__YA_NPBUplayerState_s__I_Z(local_dc + 0x1202a,0x33);
+                  if ((cVar5 == '\0') || (local_b8 != '\0')) {
+                    if (local_f8 == '\0') {
+                      local_f8 = '\x01';
+                      local_9c = _CG_CompassGetActorsForLocalClient__YAPAUCompassActor__W4LocalClientNum_t___Z
+                                           (uVar3);
+                      local_9c = local_9c + local_a0[2] * 0x54;
+                      if ((local_9c == 0) &&
+                         (cVar5 = Assert_MyHandler(0xffffffff8209d0a0,0xcd7,0,0xffffffff820098f4,
+                                                   0xffffffff8200143a), cVar5 == '\0')) {
+                        trapWord(0x1f,in_r0,0x16);
+                      }
+                      fStack_154 = *(float *)(local_9c + 0x50);
+                    }
+                    else {
+                      local_98 = _CG_CompassGetActorsForLocalClient__YAPAUCompassActor__W4LocalClientNum_t___Z
+                                           (uVar3);
+                      local_98 = local_98 + local_a0[2] * 0x54;
+                      if ((local_98 == 0) &&
+                         (cVar5 = Assert_MyHandler(0xffffffff8209d0a0,0xcdd,0,0xffffffff820098f4,
+                                                   0xffffffff8200143a), cVar5 == '\0')) {
+                        trapWord(0x1f,in_r0,0x16);
+                      }
+                      local_68 = &fStack_154;
+                    }
+                  }
+                  else {
+                    local_f8 = '\x01';
+                  }
+                }
+              }
+              if ((local_110 == '\0') && (local_f8 == '\0')) {
+                if ((local_e4 == 0) && (*(short *)(local_c4 + 4) == 2)) {
+                  if (local_c8[7] == local_bc[2]) {
+                    local_110 = '\x01';
+                  }
+                  else {
+                    local_f8 = '\x01';
+                  }
+                }
+                else if ((local_c8[6] == local_e4) ||
+                        ((local_e4 == 0 && (local_c8[7] == local_bc[2])))) {
+                  local_110 = '\x01';
+                }
+                else {
+                  local_f8 = '\x01';
+                }
+              }
+              if (((local_f8 != '\0') && (*(int *)(local_c4 + 8) != 0)) &&
+                 (*(short *)(local_c4 + 4) != 2)) goto LAB_827d2cd0;
+              if (((local_f8 != '\0') && (*(short *)(local_c4 + 4) == 2)) &&
+                 ((*(int *)(local_e8 + 0x2f0) != 0 &&
+                  ((local_dc[0x12155] == 0 &&
+                   (cVar5 = _LUI_IsShoutcasterCompass_LUI__YA_NW4LocalClientNum_t__W4CompassType___Z
+                                      (uVar3,param_2), cVar5 == '\0')))))) {
+                local_60 = (longlong)
+                           (local_dc[0x12023] - *(int *)(*(int *)(local_e8 + 0x2f0) + 0x28));
+                local_90 = (float)local_60;
+                dVar6 = (double)_Dvar_GetFloat__YAMPBUdvar_t___Z(compassRadarPingFadeTime);
+                fVar1 = local_90 / (float)(dVar6 * 1000.0);
+                fVar2 = 1.0;
+                if (*(float *)(&__real_3f800000bf800000 +
+                              ((uint)(byte)((fVar1 - 1.0 < 0.0) << 2) | (uint)NAN(fVar1 - 1.0) << 2)
+                              ) < 0.0) {
+                  fVar2 = fVar1;
+                }
+                local_94 = 0.0;
+                if (*(float *)(&__real_3f800000bf800000 +
+                              ((uint)(byte)((0.0 - fVar1 < 0.0) << 2) | (uint)NAN(0.0 - fVar1) << 2)
+                              ) < 0.0) {
+                  local_94 = fVar2;
+                }
+                fStack_154 = fStack_154 * (1.0 - local_94) + local_94 * 0.0;
+                local_6c = fStack_154;
+              }
+            }
+            cVar5 = _LUI_IsShoutcasterCompass_LUI__YA_NW4LocalClientNum_t__W4CompassType___Z
+                              (uVar3,param_2);
+            if (cVar5 == '\0') {
+              local_58 = &fStack_154;
+              dVar6 = (double)_CG_GetScramblerEnemyAlpha__YAMW4LocalClientNum_t___Z(uVar3);
+              *local_58 = *local_58 * (float)(1.0 - dVar6);
+              iVar4 = _CG_IsRadarJammed__YAHW4LocalClientNum_t___Z(uVar3);
+              if (iVar4 != 0) {
+                fStack_154 = 0.0;
+              }
+            }
+            if (local_108 == '\0') {
+              if (((*(short *)(local_e8 + 0x2a8) == 0xd) &&
+                  ((*(uint *)(local_e8 + 0x36c) >> 9 & 1) == 1)) || (local_16c == '\0')) {
+                if (local_110 == '\0') {
+                  if (local_f8 == '\0') {
+                    cVar5 = _IsHardcoreMode__YA_NW4LocalClientNum_t___Z(uVar3);
+                    if (cVar5 != '\0') goto LAB_827d2cd0;
+                    local_160 = 1.0;
+                    fStack_15c = 1.0;
+                    fStack_158 = 1.0;
+                  }
+                  else {
+                    cVar5 = _LUIElement_Compass_ShouldUseColorBlindColors_LUI__YA_NW4LocalClientNum_t__W4CompassType___Z
+                                      (uVar3,param_2);
+                    if (cVar5 == '\0') {
+                      _Vec3Copy__YAXABTvec3_t__AAT1__Z(0xffffffff8209d060,&local_160);
+                    }
+                    else {
+                      _Dvar_GetUnpackedColor__YAXPBUdvar_t__AATvec4_t___Z
+                                (cg_TeamColor_EnemyTeamAlt,auStack_120);
+                      _Vec3Copy__YAXABTvec3_t__AAT1__Z(auStack_120,&local_160);
+                    }
+                    if (local_c8[6] == 8) {
+                      _Vec4Copy__YAXABTvec4_t__AAT1__Z(0xffffffff820eca30,&local_160);
+                    }
+                    local_54 = &fStack_154;
+                  }
+                }
+                else if (local_128 == '\0') {
+                  cVar5 = _LUIElement_Compass_ShouldUseColorBlindColors_LUI__YA_NW4LocalClientNum_t__W4CompassType___Z
+                                    (uVar3,param_2);
+                  if (cVar5 == '\0') {
+                    _Vec3Copy__YAXABTvec3_t__AAT1__Z(0xffffffff8209d06c,&local_160);
+                  }
+                  else {
+                    _Dvar_GetUnpackedColor__YAXPBUdvar_t__AATvec4_t___Z
+                              (cg_TeamColor_MyTeamAlt,auStack_120);
+                    _Vec3Copy__YAXABTvec3_t__AAT1__Z(auStack_120,&local_160);
+                  }
+                }
+                else {
+                  _Dvar_GetUnpackedColor__YAXPBUdvar_t__AATvec4_t___Z
+                            (cg_TeamColor_Party,auStack_120);
+                  _Vec3Copy__YAXABTvec3_t__AAT1__Z(auStack_120,&local_160);
+                }
+              }
+              else {
+                local_160 = 1.0;
+                fStack_15c = 1.0;
+                fStack_158 = 0.0;
+              }
+            }
+            else {
+              local_8c = fStack_154;
+              _BG_FactionData_GetTeamColor__YAXW4team_t__AATvec4_t___Z(local_c8[6],&local_160);
+              fStack_154 = local_8c;
+            }
+            dVar12 = (double)(local_fc * 0.017453292);
+            dVar11 = (double)(fStack_154 * (float)extraout_f1);
+            dVar10 = (double)fStack_158;
+            dVar9 = (double)fStack_15c;
+            dVar8 = (double)local_160;
+            dVar6 = (double)_Compass_VehicleIconSize_LUI__YAMPBUVehicleDef__M_Z
+                                      ((double)local_150,local_c4);
+            dVar7 = (double)(float)((double)local_130 + dVar6);
+            dVar6 = (double)_Compass_VehicleIconSize_LUI__YAMPBUVehicleDef__M_Z
+                                      ((double)local_170,local_c4);
+            _LUI_CustomDrawRectRot_LUI__YAXPAULUIElement_1_0MMMMMMMMPAUMaterial__MPAUlua_State___Z
+                      ((double)local_12c,(double)local_130,
+                       (double)(float)((double)local_12c + dVar6),dVar7,dVar8,dVar9,dVar10,dVar11,
+                       dVar12,param_3,param_4);
+            if (*(short *)(local_c4 + 4) == 2) {
+              if ((param_2 == 0) && (local_d8 != '\0')) {
+                dVar6 = (double)_AngleNormalize360__YAMM_Z
+                                          ((double)((float)local_dc[0x19249] - (float)local_c8[5]));
+              }
+              else {
+                dVar6 = (double)_AngleNormalize360__YAMM_Z
+                                          ((double)((float)local_dc[0x1a61a] - (float)local_c8[5]));
+              }
+              local_fc = (float)dVar6;
+              dVar12 = (double)(float)((double)local_fc * 0.01745329238474369);
+              dVar11 = (double)(fStack_154 * (float)extraout_f1);
+              dVar10 = (double)fStack_158;
+              dVar9 = (double)fStack_15c;
+              dVar8 = (double)local_160;
+              dVar6 = (double)_Compass_VehicleIconSize_LUI__YAMPBUVehicleDef__M_Z
+                                        ((double)local_150,(double)local_fc,local_c4);
+              dVar7 = (double)(float)((double)local_130 + dVar6);
+              dVar6 = (double)_Compass_VehicleIconSize_LUI__YAMPBUVehicleDef__M_Z
+                                        ((double)local_170,local_c4);
+              _LUI_CustomDrawRectRot_LUI__YAXPAULUIElement_1_0MMMMMMMMPAUMaterial__MPAUlua_State___Z
+                        ((double)local_12c,(double)local_130,
+                         (double)(float)((double)local_12c + dVar6),dVar7,dVar8,dVar9,dVar10,dVar11,
+                         dVar12,param_3,param_4);
+            }
+          }
+        }
+LAB_827d2cd0:
+        local_c8 = local_c8 + 8;
+      }
+    }
+  }
+  __restfpr_26();
+  return;
 }
 
 
@@ -3843,7 +4282,7 @@ double _Compass_VehicleIconSize_LUI__YAMPBUVehicleDef__M_Z(double param_1,int pa
 }
 
 
-// 827D39A8  LUIElement_Compass_Player  (line unknown)
+// 827D39A8  ?LUIElement_Compass_Player@LUI@@YAXW4LocalClientNum_t@@W4CompassType@@PAULUIElement@1@2MPAUlua_State@@@Z  (line unknown)
 // global compassRotation 84855420 HighGlobal dvar_t * (4)
 // global cg_hudMapPlayerWidth 835406e4 HighGlobal dvar_t * (4)
 // global cg_hudMapPlayerHeight 835407d4 HighGlobal dvar_t * (4)
@@ -3858,13 +4297,10 @@ double _Compass_VehicleIconSize_LUI__YAMPBUVehicleDef__M_Z(double param_1,int pa
 // global DAT_8366be54 8366be54 HighGlobal undefined4 (4)
 
 /* WARNING: Restarted to delay deadcode elimination for space: stack */
-/* void __cdecl LUI::LUIElement_Compass_Player(enum LocalClientNum_t,enum CompassType,struct
-   LUI::LUIElement *,struct LUI::LUIElement *,float,struct lua_State *) */
 
-void __thiscall
-LUI::LUIElement_Compass_Player
-          (LUI *this,LocalClientNum_t param_1,CompassType param_2,LUIElement *param_3,
-          LUIElement *param_4,float param_5,lua_State *param_6)
+void _LUIElement_Compass_Player_LUI__YAXW4LocalClientNum_t__W4CompassType__PAULUIElement_1_2MPAUlua_State___Z
+               (double param_1,undefined4 param_2,int param_3,int param_4,undefined4 param_5,
+               undefined8 param_6,undefined4 param_7)
 
 {
   float fVar1;
@@ -3874,16 +4310,14 @@ LUI::LUIElement_Compass_Player
   char cVar6;
   int iVar4;
   int iVar5;
-  bool bVar7;
-  CompassActor *pCVar8;
-  double dVar9;
-  double dVar10;
-  LUI *pLStack00000014;
-  LocalClientNum_t LStack0000001c;
-  CompassType CStack00000024;
-  LUIElement *pLStack0000002c;
+  double dVar7;
+  double dVar8;
+  undefined4 uStack00000014;
+  int iStack0000001c;
+  int iStack00000024;
+  undefined4 uStack0000002c;
   float fStack00000034;
-  lua_State *plStack0000003c;
+  undefined4 uStack0000003c;
   float local_11c;
   float local_100;
   float fStack_fc;
@@ -3909,7 +4343,7 @@ LUI::LUIElement_Compass_Player
   float fStack_ac;
   char local_a8;
   float local_a4;
-  CompassType local_a0;
+  int local_a0;
   undefined1 auStack_90 [40];
   undefined1 auStack_68 [8];
   float local_60;
@@ -3928,98 +4362,98 @@ LUI::LUIElement_Compass_Player
   longlong local_28;
   longlong local_20;
   
+  fStack00000034 = (float)param_1;
   local_a4 = 1.0;
-  pLStack00000014 = this;
-  LStack0000001c = param_1;
-  CStack00000024 = param_2;
-  pLStack0000002c = param_3;
-  fStack00000034 = param_5;
-  plStack0000003c = param_6;
-  local_b8 = _CG_GetLocalClientGlobals__YAPAUcg_t__W4LocalClientNum_t___Z(this);
-  local_a0 = CStack00000024;
-  local_c4 = *(float *)(CStack00000024 + 0x2c) - *(float *)(CStack00000024 + 0x24);
-  local_c8 = *(float *)(CStack00000024 + 0x30) - *(float *)(CStack00000024 + 0x28);
-  local_e4 = *(float *)(CStack00000024 + 0x24);
-  local_d4 = *(float *)(CStack00000024 + 0x28);
+  uStack00000014 = param_2;
+  iStack0000001c = param_3;
+  iStack00000024 = param_4;
+  uStack0000002c = param_5;
+  uStack0000003c = param_7;
+  local_b8 = _CG_GetLocalClientGlobals__YAPAUcg_t__W4LocalClientNum_t___Z(param_2);
+  local_a0 = iStack00000024;
+  local_c4 = *(float *)(iStack00000024 + 0x2c) - *(float *)(iStack00000024 + 0x24);
+  local_c8 = *(float *)(iStack00000024 + 0x30) - *(float *)(iStack00000024 + 0x28);
+  local_e4 = *(float *)(iStack00000024 + 0x24);
+  local_d4 = *(float *)(iStack00000024 + 0x28);
   local_b4 = _Dvar_GetBool__YA_NPBUdvar_t___Z(compassRotation);
-  dVar9 = (double)_Dvar_GetFloat__YAMPBUdvar_t___Z(cg_hudMapPlayerWidth);
-  dVar10 = (double)_Dvar_GetFloat__YAMPBUdvar_t___Z(cg_hudMapPlayerHeight);
-  fVar1 = (float)dVar9 + (float)dVar9 * 0.33;
-  fVar2 = (float)dVar10 + (float)dVar10 * 0.33;
+  dVar7 = (double)_Dvar_GetFloat__YAMPBUdvar_t___Z(cg_hudMapPlayerWidth);
+  dVar8 = (double)_Dvar_GetFloat__YAMPBUdvar_t___Z(cg_hudMapPlayerHeight);
+  fVar1 = (float)dVar7 + (float)dVar7 * 0.33;
+  fVar2 = (float)dVar8 + (float)dVar8 * 0.33;
   local_f0 = local_b8 + 0x480a8;
   local_dc = local_b8 + 0x184228 + *(int *)(local_b8 + 0x48248) * 0x808;
   local_a8 = _LUI_IsShoutcasterCompass_LUI__YA_NW4LocalClientNum_t__W4CompassType___Z
-                       (pLStack00000014,LStack0000001c);
+                       (uStack00000014,iStack0000001c);
   local_d8 = _LUI_IsShouldDrawShoutcasterSpecificCompassIcons_LUI__YA_NW4LocalClientNum_t__W4CompassType__PBUclientInfo_t___Z
-                       (pLStack00000014,LStack0000001c,local_dc);
+                       (uStack00000014,iStack0000001c,local_dc);
   if (((local_a8 == '\0') || (*(int *)(local_dc + 0x2c) != 9)) &&
      (((*(uint *)(local_f0 + 0xfc) & 0x4000) == 0 ||
       ((*(uint *)(local_f0 + 0x100) & 0x10000000) != 0)))) {
-    dVar9 = (double)_CG_FadeCompass__YAMW4LocalClientNum_t__HW4CompassType___Z
-                              (pLStack00000014,*(undefined4 *)(local_b8 + 0x69898),LStack0000001c);
-    local_a4 = (float)((double)local_a4 * dVar9);
-    dVar9 = (double)_LUI_FadeCompassIcons_LUI__YAMW4LocalClientNum_t__W4CompassType___N_Z
-                              (pLStack00000014,LStack0000001c,0);
-    local_a4 = (float)((double)local_a4 * dVar9);
+    dVar7 = (double)_CG_FadeCompass__YAMW4LocalClientNum_t__HW4CompassType___Z
+                              (uStack00000014,*(undefined4 *)(local_b8 + 0x69898),iStack0000001c);
+    local_a4 = (float)((double)local_a4 * dVar7);
+    dVar7 = (double)_LUI_FadeCompassIcons_LUI__YAMW4LocalClientNum_t__W4CompassType___N_Z
+                              (uStack00000014,iStack0000001c,0);
+    local_a4 = (float)((double)local_a4 * dVar7);
     if (local_a4 != 0.0) {
       fVar3 = local_e4 + local_c4 * 0.5;
       local_e0 = local_d4 + local_c8 * 0.5;
       _CG_CompassUpYawVector__YAXPBUcg_t__AATvec2_t___Z(local_b8,auStack_68);
-      if (LStack0000001c == 1) {
+      if (iStack0000001c == 1) {
         if ((((*(uint *)(local_b8 + 0x480c0) & 2) == 0) &&
             (cVar6 = _Demo_IsThirdPersonCamera__YA_NXZ(), cVar6 == '\0')) &&
            (cVar6 = _Demo_IsAnyFreeMoveCamera__YA_NXZ(), cVar6 == '\0')) {
           if ((*(uint *)(local_b8 + 0x4852c) & 4) == 0) {
             _LUI_WorldPosToCompass_LUI__YA_NW4CompassType__PBUcg_t__MMPBTvec2_t__ABT4_3PAT4_4_Z
-                      ((double)local_c4,(double)local_c8,LStack0000001c,local_b8,0x40000,local_b8,0,
+                      ((double)local_c4,(double)local_c8,iStack0000001c,local_b8,0x40000,local_b8,0,
                        local_b8 + 0x4d8b8,local_b8 + 0x4d8b8,0);
           }
           else {
             _LUI_WorldPosToCompass_LUI__YA_NW4CompassType__PBUcg_t__MMPBTvec2_t__ABT4_3PAT4_4_Z
-                      ((double)local_c4,(double)local_c8,LStack0000001c,local_b8,0x480d0,0x40000,0,
+                      ((double)local_c4,(double)local_c8,iStack0000001c,local_b8,0x480d0,0x40000,0,
                        local_b8 + 0x480d0,local_b8 + 0x480d0,0);
           }
         }
         else {
           _LUI_WorldPosToCompass_LUI__YA_NW4CompassType__PBUcg_t__MMPBTvec2_t__ABT4_3PAT4_4_Z
-                    ((double)local_c4,(double)local_c8,LStack0000001c,local_b8,0x480d0,0x40000,0,
+                    ((double)local_c4,(double)local_c8,iStack0000001c,local_b8,0x480d0,0x40000,0,
                      local_b8 + 0x480d0,local_b8 + 0x480d0,0);
         }
       }
       else {
-        if ((LStack0000001c != 0) &&
+        if ((iStack0000001c != 0) &&
            (cVar6 = Assert_MyHandler(0xffffffff8209d0a0,0xe41,0,0xffffffff82009720,
                                      0xffffffff8200143a), cVar6 == '\0')) {
           trapWord(0x1f,in_r0,0x16);
         }
-        dVar9 = (double)_CG_FadeCompass__YAMW4LocalClientNum_t__HW4CompassType___Z
-                                  (pLStack00000014,*(undefined4 *)(local_b8 + 0x69898),
-                                   LStack0000001c);
-        local_a4 = (float)dVar9;
+        dVar7 = (double)_CG_FadeCompass__YAMW4LocalClientNum_t__HW4CompassType___Z
+                                  (uStack00000014,*(undefined4 *)(local_b8 + 0x69898),iStack0000001c
+                                  );
+        local_a4 = (float)dVar7;
         if (local_a4 == 0.0) {
           return;
         }
         _LUI_WorldPosToCompass_LUI__YA_NW4CompassType__PBUcg_t__MMPBTvec2_t__ABT4_3PAT4_4_Z
-                  ((double)local_c4,(double)local_c8,LStack0000001c,local_b8,0x40000,local_b8,
+                  ((double)local_c4,(double)local_c8,iStack0000001c,local_b8,0x40000,local_b8,
                    auStack_68,local_b8 + 0x4d8b8,local_b8 + 0x480d0,0);
       }
       local_e8 = 0.0;
       local_ec = fStack_ac;
       if ((*(uint *)(local_b8 + 0x4852c) & 4) == 0) {
         if ((*(uint *)(local_b8 + 0x481a8) & 0x10000000) == 0) {
-          if ((LStack0000001c == 0) && (local_b4 != '\0')) {
+          if ((iStack0000001c == 0) && (local_b4 != '\0')) {
             local_cc = 0.0;
           }
           else {
-            dVar9 = (double)_AngleNormalize360__YAMM_Z
+            dVar7 = (double)_AngleNormalize360__YAMM_Z
                                       ((double)(*(float *)(local_b8 + 0x69868) -
                                                *(float *)(local_b8 + 0x64924)));
-            local_cc = (float)dVar9;
+            local_cc = (float)dVar7;
           }
         }
         else {
           local_57 = _LUI_WorldPosToCompass_LUI__YA_NW4CompassType__PBUcg_t__MMPBTvec2_t__ABT4_3PAT4_4_Z
-                               ((double)local_c4,(double)local_c8,LStack0000001c,local_b8,local_b8,
+                               ((double)local_c4,(double)local_c8,iStack0000001c,local_b8,local_b8,
                                 local_b0,auStack_68,local_b8 + 0x4d8b8,local_b8 + 0x480d0,0);
           if ((local_57 != '\0') &&
              (cVar6 = _Dvar_GetBool__YA_NPBUdvar_t___Z(compassClampIcons), cVar6 == '\0')) {
@@ -4027,28 +4461,28 @@ LUI::LUIElement_Compass_Player
           }
           local_e8 = 0.0;
           local_ec = 0.0;
-          if ((LStack0000001c == 0) && (local_b4 != '\0')) {
-            dVar9 = (double)_AngleNormalize360__YAMM_Z
+          if ((iStack0000001c == 0) && (local_b4 != '\0')) {
+            dVar7 = (double)_AngleNormalize360__YAMM_Z
                                       ((double)(*(float *)(local_b8 + 0x64924) -
                                                *(float *)(local_b8 + 0x4acc4)));
           }
           else {
-            dVar9 = (double)_AngleNormalize360__YAMM_Z
+            dVar7 = (double)_AngleNormalize360__YAMM_Z
                                       ((double)(*(float *)(local_b8 + 0x69868) -
                                                *(float *)(local_b8 + 0x4acc4)));
           }
-          local_cc = (float)dVar9;
+          local_cc = (float)dVar7;
         }
       }
       else {
         local_5c = _CG_GetEntity__YAPAUcentity_t__W4LocalClientNum_t__H_Z
-                             (pLStack00000014,*(undefined2 *)(local_f0 + 0x474));
+                             (uStack00000014,*(undefined2 *)(local_f0 + 0x474));
         local_60 = 0.0;
         if ((*(uint *)(local_5c + 0x36c) >> 0x1e & 1) == 1) {
           local_60 = *(float *)(local_5c + 0x3c);
         }
         local_58 = _LUI_WorldPosToCompass_LUI__YA_NW4CompassType__PBUcg_t__MMPBTvec2_t__ABT4_3PAT4_4_Z
-                             ((double)local_c4,(double)local_c8,LStack0000001c,local_b8,0x40000,
+                             ((double)local_c4,(double)local_c8,iStack0000001c,local_b8,0x40000,
                               local_b8,auStack_68,local_b8 + 0x4d8b8,local_b8 + 0x480d0,0);
         if ((local_58 != '\0') &&
            (cVar6 = _Dvar_GetBool__YA_NPBUdvar_t___Z(compassClampIcons), cVar6 == '\0')) {
@@ -4056,17 +4490,17 @@ LUI::LUIElement_Compass_Player
         }
         local_e8 = 0.0;
         local_ec = 0.0;
-        if ((LStack0000001c == 0) && (local_b4 != '\0')) {
-          dVar9 = (double)_AngleNormalize360__YAMM_Z
+        if ((iStack0000001c == 0) && (local_b4 != '\0')) {
+          dVar7 = (double)_AngleNormalize360__YAMM_Z
                                     ((double)((*(float *)(local_b8 + 0x64924) -
                                               *(float *)(local_b8 + 0x4acc4)) + local_60));
         }
         else {
-          dVar9 = (double)_AngleNormalize360__YAMM_Z
+          dVar7 = (double)_AngleNormalize360__YAMM_Z
                                     ((double)((*(float *)(local_b8 + 0x69868) -
                                               *(float *)(local_b8 + 0x64924)) + local_60));
         }
-        local_cc = (float)dVar9;
+        local_cc = (float)dVar7;
       }
       local_e8 = local_e8 + (fVar3 - fVar1 * 0.5);
       local_ec = local_ec + (local_e0 - fVar2 * 0.5);
@@ -4079,7 +4513,7 @@ LUI::LUIElement_Compass_Player
       local_34 = fStack_f4;
       if (local_d8 == '\0') {
         cVar6 = _LUIElement_Compass_ShouldUseColorBlindColors_LUI__YA_NW4LocalClientNum_t__W4CompassType___Z
-                          (pLStack00000014,LStack0000001c);
+                          (uStack00000014,iStack0000001c);
         if (cVar6 == '\0') {
           local_bc = DAT_8366be10;
         }
@@ -4098,13 +4532,13 @@ LUI::LUIElement_Compass_Player
         fStack_f4 = *(float *)(local_a0 + 0x54);
       }
       local_d0 = _CG_ClientHasPerk__YA_NW4LocalClientNum_t__W4ClientNum_t__I_Z
-                           (pLStack00000014,*(undefined4 *)(local_dc + 8),0x1b);
+                           (uStack00000014,*(undefined4 *)(local_dc + 8),0x1b);
       if (local_d0 != '\0') {
-        dVar9 = (double)_Dvar_GetFloat__YAMPBUdvar_t___Z(perk_gpsjammer_alpha);
+        dVar7 = (double)_Dvar_GetFloat__YAMPBUdvar_t___Z(perk_gpsjammer_alpha);
         iVar5 = local_b8;
-        local_54 = (float)dVar9;
+        local_54 = (float)dVar7;
         if ((*(uint *)(local_b8 + 0x481a8) & 0x1000) == 0) {
-          iVar4 = _CG_GetLocalClientGlobals__YAPAUcg_t__W4LocalClientNum_t___Z(pLStack00000014);
+          iVar4 = _CG_GetLocalClientGlobals__YAPAUcg_t__W4LocalClientNum_t___Z(uStack00000014);
           *(undefined4 *)(iVar4 + 0x69618) = *(undefined4 *)(iVar5 + 0x4808c);
         }
         else {
@@ -4124,7 +4558,7 @@ LUI::LUIElement_Compass_Player
                 ((double)local_e8,(double)local_ec,(double)(local_e8 + fVar1),
                  (double)(local_ec + fVar2),(double)local_100,(double)fStack_fc,(double)fStack_f8,
                  (double)(fStack_f4 * fStack00000034 * local_a4),(double)(local_cc * 0.017453292),
-                 CStack00000024,pLStack0000002c);
+                 iStack00000024,uStack0000002c);
       if (local_a8 != '\0') {
         iVar5 = _Dvar_GetInt__YAHPBUdvar_t___Z(shoutcastHighlightedClient);
         if (iVar5 == *(int *)(local_f0 + 0x1a0)) {
@@ -4133,23 +4567,23 @@ LUI::LUIElement_Compass_Player
                      (double)(local_ec + fVar2),(double)*(float *)(local_a0 + 0x48),
                      (double)*(float *)(local_a0 + 0x4c),(double)*(float *)(local_a0 + 0x50),
                      (double)(*(float *)(local_a0 + 0x54) * fStack00000034 * local_a4),
-                     CStack00000024,pLStack0000002c);
+                     iStack00000024,uStack0000002c);
         }
         _CL_GetClientName__YAHW4LocalClientNum_t__HPADH_N_Z
-                  (pLStack00000014,*(undefined4 *)(local_f0 + 0x1a0),auStack_90,0x26,1);
+                  (uStack00000014,*(undefined4 *)(local_f0 + 0x1a0),auStack_90,0x26,1);
         _LUI_CustomDrawText_LUI__YAXW4LocalClientNum_t__PAULUIElement_1_1MMMMMMPBDPAUFont_s__MW4LUIAlignment_1_4PAUlua_State___Z
                   ((double)(local_e8 + fVar1),(double)(local_ec + 2.5),0x3ff0000000000000,
                    0x3feae147a0000000,0,(double)(fStack00000034 * 1.0),0x4034000000000000,
-                   pLStack00000014,CStack00000024,pLStack0000002c);
+                   uStack00000014,iStack00000024,uStack0000002c);
         iVar5 = _CG_CompassGetActorsForLocalClient__YAPAUCompassActor__W4LocalClientNum_t___Z
-                          (pLStack00000014);
-        pCVar8 = (CompassActor *)(iVar5 + *(int *)(local_f0 + 0x1a0) * 0x54);
-        dVar9 = (double)_Dvar_GetFloat__YAMPBUdvar_t___Z(compassSoundPingFadeTime);
-        local_c0 = (float)dVar9;
-        local_48 = *(int *)(pCVar8 + 0x2c);
-        bVar7 = ShouldSetupCompassActorFiring
-                          ((LocalClientNum_t)pLStack00000014,LStack0000001c,pCVar8);
-        if (bVar7) {
+                          (uStack00000014);
+        iVar5 = iVar5 + *(int *)(local_f0 + 0x1a0) * 0x54;
+        dVar7 = (double)_Dvar_GetFloat__YAMPBUdvar_t___Z(compassSoundPingFadeTime);
+        local_c0 = (float)dVar7;
+        local_48 = *(int *)(iVar5 + 0x2c);
+        cVar6 = _ShouldSetupCompassActorFiring_LUI__YA_NW4LocalClientNum_t__W4CompassType__PAUCompassActor___Z
+                          (uStack00000014,iStack0000001c,iVar5);
+        if (cVar6 != '\0') {
           if (local_48 < *(int *)(local_b8 + 0x4808c)) {
             local_20 = (longlong)(*(int *)(local_b8 + 0x4808c) - local_48);
             local_11c = 1.0 - (float)local_20 / (local_c0 * 1000.0);
@@ -4168,7 +4602,7 @@ LUI::LUIElement_Compass_Player
                      (double)(local_ec + fVar2),(double)*(float *)(local_a0 + 0x48),
                      (double)*(float *)(local_a0 + 0x4c),(double)*(float *)(local_a0 + 0x50),
                      (double)(*(float *)(local_a0 + 0x54) * fStack00000034 * local_a4 * local_11c),
-                     (double)(local_cc * 0.017453292),CStack00000024,pLStack0000002c);
+                     (double)(local_cc * 0.017453292),iStack00000024,uStack0000002c);
         }
       }
     }
@@ -4284,7 +4718,7 @@ void _LUIElement_Compass_Obituary_LUI__YAXW4LocalClientNum_t__W4CompassType__PAU
 }
 
 
-// 827D4B40  LUIElement_Compass_Artillery  (line unknown)
+// 827D4B40  ?LUIElement_Compass_Artillery@LUI@@YAXW4LocalClientNum_t@@W4CompassType@@PAULUIElement@1@2MPAUlua_State@@@Z  (line unknown)
 // global compassFriendlyWidth 84859834 HighGlobal dvar_t * (4)
 // global compassFriendlyHeight 848550f0 HighGlobal dvar_t * (4)
 // global DAT_8366be8c 8366be8c HighGlobal undefined4 (4)
@@ -4294,13 +4728,10 @@ void _LUIElement_Compass_Obituary_LUI__YAXW4LocalClientNum_t__W4CompassType__PAU
 // global DAT_8366be9c 8366be9c HighGlobal undefined4 (4)
 
 /* WARNING: Restarted to delay deadcode elimination for space: stack */
-/* void __cdecl LUI::LUIElement_Compass_Artillery(enum LocalClientNum_t,enum CompassType,struct
-   LUI::LUIElement *,struct LUI::LUIElement *,float,struct lua_State *) */
 
-void __thiscall
-LUI::LUIElement_Compass_Artillery
-          (LUI *this,LocalClientNum_t param_1,CompassType param_2,LUIElement *param_3,
-          LUIElement *param_4,float param_5,lua_State *param_6)
+void _LUIElement_Compass_Artillery_LUI__YAXW4LocalClientNum_t__W4CompassType__PAULUIElement_1_2MPAUlua_State___Z
+               (double param_1,undefined4 param_2,undefined4 param_3,int param_4,undefined4 param_5,
+               undefined8 param_6,undefined4 param_7)
 
 {
   float fVar1;
@@ -4311,12 +4742,12 @@ LUI::LUIElement_Compass_Artillery
   int iVar4;
   undefined1 *puVar6;
   double dVar7;
-  LUI *pLStack00000014;
-  LocalClientNum_t LStack0000001c;
-  CompassType CStack00000024;
-  LUIElement *pLStack0000002c;
+  undefined4 uStack00000014;
+  undefined4 uStack0000001c;
+  int iStack00000024;
+  undefined4 uStack0000002c;
   float fStack00000034;
-  lua_State *plStack0000003c;
+  undefined4 uStack0000003c;
   int local_d0;
   float local_c0;
   float fStack_bc;
@@ -4341,9 +4772,9 @@ LUI::LUIElement_Compass_Artillery
   int local_70;
   float local_68;
   float fStack_64;
-  CompassArtillery *local_60;
+  int local_60;
   float local_5c;
-  CompassType local_58;
+  int local_58;
   undefined1 auStack_50 [8];
   undefined4 local_48;
   int local_44;
@@ -4352,28 +4783,28 @@ LUI::LUIElement_Compass_Artillery
   undefined4 local_38;
   undefined4 local_34;
   undefined4 local_30;
-  CompassArtillery *local_2c;
+  int local_2c;
   longlong local_20;
   longlong local_18;
   undefined4 local_10;
   
-  pLStack00000014 = this;
-  LStack0000001c = param_1;
-  CStack00000024 = param_2;
-  pLStack0000002c = param_3;
-  fStack00000034 = param_5;
-  plStack0000003c = param_6;
-  local_70 = _CG_GetLocalClientGlobals__YAPAUcg_t__W4LocalClientNum_t___Z(this);
+  fStack00000034 = (float)param_1;
+  uStack00000014 = param_2;
+  uStack0000001c = param_3;
+  iStack00000024 = param_4;
+  uStack0000002c = param_5;
+  uStack0000003c = param_7;
+  local_70 = _CG_GetLocalClientGlobals__YAPAUcg_t__W4LocalClientNum_t___Z(param_2);
   if ((*(int *)(local_70 + 0x28) == 0) &&
      (cVar5 = Assert_MyHandler(0xffffffff8209d0a0,0xf2f,0,0xffffffff820034dc,0xffffffff8200143a),
      cVar5 == '\0')) {
     trapWord(0x1f,in_r0,0x16);
   }
-  local_58 = CStack00000024;
-  local_78 = *(float *)(CStack00000024 + 0x2c) - *(float *)(CStack00000024 + 0x24);
-  local_7c = *(float *)(CStack00000024 + 0x30) - *(float *)(CStack00000024 + 0x28);
-  local_8c = *(float *)(CStack00000024 + 0x24);
-  local_84 = *(float *)(CStack00000024 + 0x28);
+  local_58 = iStack00000024;
+  local_78 = *(float *)(iStack00000024 + 0x2c) - *(float *)(iStack00000024 + 0x24);
+  local_7c = *(float *)(iStack00000024 + 0x30) - *(float *)(iStack00000024 + 0x28);
+  local_8c = *(float *)(iStack00000024 + 0x24);
+  local_84 = *(float *)(iStack00000024 + 0x28);
   fVar3 = local_8c + local_78 * 0.5;
   local_88 = local_84 + local_7c * 0.5;
   dVar7 = (double)_Dvar_GetFloat__YAMPBUdvar_t___Z(compassFriendlyWidth);
@@ -4415,7 +4846,8 @@ LUI::LUIElement_Compass_Artillery
         local_48 = DAT_8366be90;
       }
     }
-    local_60 = CG_CompassGetArtilleryForLocalClient((LocalClientNum_t)pLStack00000014);
+    local_60 = _CG_CompassGetArtilleryForLocalClient__YAPAUCompassArtillery__W4LocalClientNum_t___Z
+                         (uStack00000014);
     for (local_44 = 0; local_44 < 6; local_44 = local_44 + 1) {
       if ((*(int *)(local_60 + 0x10) != 0) &&
          (*(int *)(local_70 + 0x4808c) - *(int *)(local_60 + 0x10) <= local_d0)) {
@@ -4423,11 +4855,11 @@ LUI::LUIElement_Compass_Artillery
         local_18 = (longlong)local_d0;
         local_5c = fStack00000034 * (1.0 - (float)((double)local_20 / (double)local_18));
         cVar5 = _LUI_IsShoutcasterCompass_LUI__YA_NW4LocalClientNum_t__W4CompassType___Z
-                          (pLStack00000014,LStack0000001c);
+                          (uStack00000014,uStack0000001c);
         if (cVar5 == '\0') {
-          dVar7 = (double)_CG_GetScramblerEnemyAlpha__YAMW4LocalClientNum_t___Z(pLStack00000014);
+          dVar7 = (double)_CG_GetScramblerEnemyAlpha__YAMW4LocalClientNum_t___Z(uStack00000014);
           local_5c = local_5c * (float)(1.0 - dVar7);
-          iVar4 = _CG_IsRadarJammed__YAHW4LocalClientNum_t___Z(pLStack00000014);
+          iVar4 = _CG_IsRadarJammed__YAHW4LocalClientNum_t___Z(uStack00000014);
           if (iVar4 != 0) {
             local_5c = 0.0;
           }
@@ -4443,14 +4875,14 @@ LUI::LUIElement_Compass_Artillery
           uStack_a4 = *(undefined4 *)(local_60 + 0xc);
         }
         _LUI_WorldPosToCompass_LUI__YA_NW4CompassType__PBUcg_t__MMPBTvec2_t__ABT4_3PAT4_4_Z
-                  ((double)local_78,(double)local_7c,LStack0000001c,local_70,&local_68,puVar6,
+                  ((double)local_78,(double)local_7c,uStack0000001c,local_70,&local_68,puVar6,
                    auStack_50,local_70 + 0x4d8b8,local_a8,0);
         local_ac = local_68 + (fVar3 - fVar1 * 0.5);
         local_b0 = fStack_64 + (local_88 - fVar2 * 0.5);
         _LUI_CustomDrawRect_LUI__YAXPAULUIElement_1_0MMMMMMMMPAUMaterial__PAUlua_State___Z
                   ((double)local_ac,(double)local_b0,(double)(local_ac + fVar1),
                    (double)(local_b0 + fVar2),(double)local_c0,(double)fStack_bc,(double)fStack_b8,
-                   (double)fStack_b4,CStack00000024,pLStack0000002c);
+                   (double)fStack_b4,iStack00000024,uStack0000002c);
       }
       local_60 = local_60 + 0x14;
     }
@@ -4466,9 +4898,9 @@ LUI::LUIElement_Compass_Artillery
   local_80 = (char)local_10;
   if (local_80 != '\0') {
     _GetPositionFromPackedBits_LUI__YAXW4LocalClientNum_t__HHHAATvec2_t___Z
-              (pLStack00000014,8,0xff,*(undefined4 *)(local_90 + 0x5d8),local_a8);
+              (uStack00000014,8,0xff,*(undefined4 *)(local_90 + 0x5d8),local_a8);
     local_40 = _LUI_WorldPosToCompass_LUI__YA_NW4CompassType__PBUcg_t__MMPBTvec2_t__ABT4_3PAT4_4_Z
-                         ((double)local_78,(double)local_7c,LStack0000001c,local_70);
+                         ((double)local_78,(double)local_7c,uStack0000001c,local_70);
     local_48 = DAT_8366be9c;
     if ((*(uint *)(local_90 + 0x5d8) & 0x10000) == 0) {
       fStack_bc = 0.0;
@@ -4483,7 +4915,7 @@ LUI::LUIElement_Compass_Artillery
       _LUI_CustomDrawRect_LUI__YAXPAULUIElement_1_0MMMMMMMMPAUMaterial__PAUlua_State___Z
                 ((double)local_ac,(double)local_b0,(double)(local_ac + fVar1),
                  (double)(local_b0 + fVar2),(double)local_c0,(double)fStack_bc,0,(double)fStack_b4,
-                 CStack00000024,pLStack0000002c);
+                 iStack00000024,uStack0000002c);
     }
   }
   return;
@@ -4620,15 +5052,11 @@ void _LUIElement_Compass_EMP_LUI__YAXW4LocalClientNum_t__W4CompassType__PAULUIEl
 }
 
 
-// 827D5730  LUIElement_Compass_LocationSelector  (line unknown)
+// 827D5730  ?LUIElement_Compass_LocationSelector@LUI@@YAXW4LocalClientNum_t@@W4CompassType@@PAULUIElement@1@2MPAUlua_State@@@Z  (line unknown)
 
-/* void __cdecl LUI::LUIElement_Compass_LocationSelector(enum LocalClientNum_t,enum
-   CompassType,struct LUI::LUIElement *,struct LUI::LUIElement *,float,struct lua_State *) */
-
-void __thiscall
-LUI::LUIElement_Compass_LocationSelector
-          (LUI *this,LocalClientNum_t param_1,CompassType param_2,LUIElement *param_3,
-          LUIElement *param_4,float param_5,lua_State *param_6)
+void _LUIElement_Compass_LocationSelector_LUI__YAXW4LocalClientNum_t__W4CompassType__PAULUIElement_1_2MPAUlua_State___Z
+               (double param_1,int param_2,int param_3,int param_4,undefined4 param_5,
+               undefined8 param_6,undefined4 param_7)
 
 {
   undefined8 in_r0;
@@ -4636,12 +5064,12 @@ LUI::LUIElement_Compass_LocationSelector
   undefined1 *puVar2;
   undefined8 uVar1;
   int iVar3;
-  LUI *pLStack00000014;
-  LocalClientNum_t LStack0000001c;
-  CompassType CStack00000024;
-  LUIElement *pLStack0000002c;
+  int iStack00000014;
+  int iStack0000001c;
+  int iStack00000024;
+  undefined4 uStack0000002c;
   float fStack00000034;
-  lua_State *plStack0000003c;
+  undefined4 uStack0000003c;
   undefined1 auStack_8f0 [1024];
   float local_4f0;
   float local_4ec;
@@ -4672,7 +5100,7 @@ LUI::LUIElement_Compass_LocationSelector
   uint local_5c;
   undefined1 *local_58;
   undefined4 local_54;
-  CompassType local_50;
+  int local_50;
   int local_4c;
   undefined4 local_48;
   float local_44;
@@ -4683,19 +5111,19 @@ LUI::LUIElement_Compass_LocationSelector
   longlong local_28;
   longlong local_20;
   
+  fStack00000034 = (float)param_1;
   local_490 = 0.5;
-  pLStack00000014 = this;
-  LStack0000001c = param_1;
-  CStack00000024 = param_2;
-  pLStack0000002c = param_3;
-  fStack00000034 = param_5;
-  plStack0000003c = param_6;
-  if ((param_1 != 1) &&
+  iStack00000014 = param_2;
+  iStack0000001c = param_3;
+  iStack00000024 = param_4;
+  uStack0000002c = param_5;
+  uStack0000003c = param_7;
+  if ((param_3 != 1) &&
      (cVar4 = Assert_MyHandler(0xffffffff8209d0a0,0xfe3,0,0xffffffff82009610,0xffffffff8200143a),
      cVar4 == '\0')) {
     trapWord(0x1f,in_r0,0x16);
   }
-  local_64 = _CG_GetLocalClientGlobals__YAPAUcg_t__W4LocalClientNum_t___Z(pLStack00000014);
+  local_64 = _CG_GetLocalClientGlobals__YAPAUcg_t__W4LocalClientNum_t___Z(iStack00000014);
   if ((*(int *)(local_64 + 0x28) == 0) &&
      (cVar4 = Assert_MyHandler(0xffffffff8209d0a0,0xfe6,0,0xffffffff820034dc,0xffffffff8200143a),
      cVar4 == '\0')) {
@@ -4712,21 +5140,21 @@ LUI::LUIElement_Compass_LocationSelector
     trapWord(0x1f,in_r0,0x16);
   }
   if (((*(int *)(local_64 + 0x48558) != 0) &&
-      (local_38 = (uint)((*(ulonglong *)(&DAT_847d3a30 + (int)pLStack00000014 * 8) & 0x100000000) !=
-                        0), local_38 != 0)) &&
+      (local_38 = (uint)((*(ulonglong *)(&DAT_847d3a30 + iStack00000014 * 8) & 0x100000000) != 0),
+      local_38 != 0)) &&
      (cVar4 = _LUI_IsShoutcasterCompass_LUI__YA_NW4LocalClientNum_t__W4CompassType___Z
-                        (pLStack00000014,LStack0000001c), cVar4 == '\0')) {
-    local_50 = CStack00000024;
-    local_6c = *(float *)(CStack00000024 + 0x2c) - *(float *)(CStack00000024 + 0x24);
-    local_70 = *(float *)(CStack00000024 + 0x30) - *(float *)(CStack00000024 + 0x28);
-    local_49c = *(float *)(CStack00000024 + 0x24);
-    local_48c = *(float *)(CStack00000024 + 0x28);
+                        (iStack00000014,iStack0000001c), cVar4 == '\0')) {
+    local_50 = iStack00000024;
+    local_6c = *(float *)(iStack00000024 + 0x2c) - *(float *)(iStack00000024 + 0x24);
+    local_70 = *(float *)(iStack00000024 + 0x30) - *(float *)(iStack00000024 + 0x28);
+    local_49c = *(float *)(iStack00000024 + 0x24);
+    local_48c = *(float *)(iStack00000024 + 0x28);
     local_4e8 = local_49c + local_6c * 0.5;
     local_494 = local_48c + local_70 * 0.5;
-    fStack_4a4 = *(float *)(CStack00000024 + 0x54);
-    fStack_4a8 = *(float *)(CStack00000024 + 0x50);
-    fStack_4ac = *(float *)(CStack00000024 + 0x4c);
-    local_48 = *(undefined4 *)(CStack00000024 + 0x48);
+    fStack_4a4 = *(float *)(iStack00000024 + 0x54);
+    fStack_4a8 = *(float *)(iStack00000024 + 0x50);
+    fStack_4ac = *(float *)(iStack00000024 + 0x4c);
+    local_48 = *(undefined4 *)(iStack00000024 + 0x48);
     local_44 = fStack_4ac;
     local_40 = fStack_4a8;
     local_3c = fStack_4a4;
@@ -4742,7 +5170,7 @@ LUI::LUIElement_Compass_LocationSelector
     local_30 = (longlong)(*(int *)(local_64 + 0x48558) >> 4);
     local_480 = (float)local_30 / 15.0 + ((float)local_30 / 15.0) * 0.33;
     if (0.0 < local_480) {
-      cVar4 = _CL_LocalClient_IsSplitscreen__YA_NW4LocalClientNum_t___Z(pLStack00000014);
+      cVar4 = _CL_LocalClient_IsSplitscreen__YA_NW4LocalClientNum_t___Z(iStack00000014);
       if (cVar4 != '\0') {
         local_490 = 0.75;
       }
@@ -4757,12 +5185,12 @@ LUI::LUIElement_Compass_LocationSelector
             local_60 = local_60 + 1;
             _GetLocationSelectionPoints_LUI__YAXW4LocalClientNum_t__MMMMMTvec2_t__PAM2222_Z
                       ((double)local_49c,(double)local_48c,(double)local_6c,(double)local_70,
-                       (double)local_480,pLStack00000014);
+                       (double)local_480,iStack00000014);
             _LUI_CustomDrawRectRot_LUI__YAXPAULUIElement_1_0MMMMMMMMPAUMaterial__MPAUlua_State___Z
                       ((double)local_4b4,(double)local_4b8,(double)(local_4b4 + local_4f0),
                        (double)(local_4b8 + local_4ec),(double)local_4b0,(double)fStack_4ac,
                        (double)fStack_4a8,(double)(fStack_4a4 * fStack00000034),
-                       (double)(local_484 * 0.017453292),CStack00000024,pLStack0000002c);
+                       (double)(local_484 * 0.017453292),iStack00000024,uStack0000002c);
           }
         }
         if ((3 < local_60) &&
@@ -4784,33 +5212,33 @@ LUI::LUIElement_Compass_LocationSelector
         _UI_ReplaceConversions__YAXPBDPAUConversionArguments__PADH_Z
                   (local_58,&local_4e0,auStack_470,0x400);
         iVar3 = _UI_TextHeight__YAHPAUFont_s__M_Z
-                          ((double)local_490,*(undefined4 *)(CStack00000024 + 4));
+                          ((double)local_490,*(undefined4 *)(iStack00000024 + 4));
         local_28 = (longlong)iVar3;
         local_498 = (float)local_28;
         _LUI_CustomDrawText_LUI__YAXW4LocalClientNum_t__PAULUIElement_1_1MMMMMMPBDPAUFont_s__MW4LUIAlignment_1_4PAUlua_State___Z
                   ((double)local_4e8,(double)((local_48c + local_70) - local_498),(double)local_4b0,
                    (double)fStack_4ac,(double)fStack_4a8,(double)(fStack_4a4 * fStack00000034),
-                   (double)local_28,pLStack00000014,CStack00000024,pLStack0000002c);
+                   (double)local_28,iStack00000014,iStack00000024,uStack0000002c);
       }
       if (*(int *)(local_64 + 0x4855c) == 5) {
         iVar3 = _UI_TextHeight__YAHPAUFont_s__M_Z
-                          ((double)local_490,*(undefined4 *)(CStack00000024 + 4));
+                          ((double)local_490,*(undefined4 *)(iStack00000024 + 4));
         local_20 = (longlong)iVar3;
         local_498 = (float)local_20;
         local_58 = (undefined1 *)_UI_SafeTranslateString__YAPBDPBD_Z(0xffffffff8209d218);
         _LUI_CustomDrawText_LUI__YAXW4LocalClientNum_t__PAULUIElement_1_1MMMMMMPBDPAUFont_s__MW4LUIAlignment_1_4PAUlua_State___Z
                   ((double)local_4e8,(double)((local_48c + local_70) - local_498),(double)local_4b0,
                    (double)fStack_4ac,(double)fStack_4a8,(double)(fStack_4a4 * fStack00000034),
-                   (double)local_498,pLStack00000014,CStack00000024,pLStack0000002c);
+                   (double)local_498,iStack00000014,iStack00000024,uStack0000002c);
       }
       _GetLocationSelectionPoints_LUI__YAXW4LocalClientNum_t__MMMMMTvec2_t__PAM2222_Z
                 ((double)local_49c,(double)local_48c,(double)local_6c,(double)local_70,
-                 (double)local_480,pLStack00000014);
+                 (double)local_480,iStack00000014);
       _LUI_CustomDrawRectRot_LUI__YAXPAULUIElement_1_0MMMMMMMMPAUMaterial__MPAUlua_State___Z
                 ((double)local_4b4,(double)local_4b8,(double)(local_4b4 + local_4f0),
                  (double)(local_4b8 + local_4ec),(double)local_4b0,(double)fStack_4ac,
                  (double)fStack_4a8,(double)(fStack_4a4 * fStack00000034),
-                 (double)(local_484 * 0.017453292),CStack00000024,pLStack0000002c);
+                 (double)(local_484 * 0.017453292),iStack00000024,uStack0000002c);
     }
   }
   return;
@@ -4940,28 +5368,54 @@ undefined8 _LUI_LuaCall_LUIElement_SetupCompassOverlay_LUI__YAHPAUlua_State___Z(
 
 
 // 827D6820  ?LUIElement_CompassRenderOverlay@LUI@@YAXW4LocalClientNum_t@@PAULUIElement@1@1MPAUlua_State@@@Z  (line unknown)
+// global createfx 843a5424 HighGlobal dvar_t * (4)
 
 /* WARNING: Removing unreachable block (ram,0x827d6854) */
 
 void _LUIElement_CompassRenderOverlay_LUI__YAXW4LocalClientNum_t__PAULUIElement_1_1MPAUlua_State___Z
-               (double param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
-               undefined8 param_5,undefined4 param_6)
+               (double param_1,undefined4 param_2,int param_3,undefined4 param_4,undefined8 param_5,
+               undefined4 param_6)
 
 {
+  undefined2 uVar1;
+  char cVar4;
+  undefined8 uVar2;
+  int iVar3;
   undefined4 uStack00000014;
-  undefined4 uStack0000001c;
+  int iStack0000001c;
   undefined4 uStack00000024;
   float fStack0000002c;
   undefined4 uStack00000034;
   
   fStack0000002c = (float)param_1;
   uStack00000014 = param_2;
-  uStack0000001c = param_3;
+  iStack0000001c = param_3;
   uStack00000024 = param_4;
   uStack00000034 = param_6;
   PIXBeginNamedEvent_Copy_NoVarArgs(0xffffffffffffffff,0xffffffff8209d2e0);
-                    /* WARNING: Subroutine does not return */
   _PROFC_BeginEntry__YAXXZ();
+  uVar1 = *(undefined2 *)(iStack0000001c + 0xb8);
+  cVar4 = _LUIElement_Compass_ShouldBeVisible_LUI__YA_NW4LocalClientNum_t__W4CompassType___Z
+                    (uStack00000014,uVar1);
+  if (cVar4 == '\0') {
+    _PROFC_EndEntry__YAXXZ();
+    PIXEndNamedEvent();
+  }
+  else {
+    uVar2 = _Dvar_GetString__YAPBDPBUdvar_t___Z(createfx);
+    iVar3 = _I_stricmp__YAHPBD0_Z(uVar2,0xffffffff8200143a);
+    if (iVar3 == 0) {
+      _LUIElement_Compass_RadarEffects_LUI__YAXW4LocalClientNum_t__W4CompassType__PAULUIElement_1_2MPAUlua_State___Z
+                ((double)fStack0000002c,uStack00000014,uVar1,iStack0000001c,uStack00000024);
+      _PROFC_EndEntry__YAXXZ();
+      PIXEndNamedEvent();
+    }
+    else {
+      _PROFC_EndEntry__YAXXZ();
+      PIXEndNamedEvent();
+    }
+  }
+  return;
 }
 
 

@@ -85,13 +85,10 @@ undefined4 _Live_DoubleXPGetServerGroupMask__YAIXZ(void)
 }
 
 
-// 827A3AF8  Live_DoubleXPGetServerGunGroupMask  (line unknown)
-// global DAT_841eb140 841eb140 HighGlobal uint (4)
+// 827A3AF8  ?Live_DoubleXPGetServerGunGroupMask@@YAIXZ  (line unknown)
+// global DAT_841eb140 841eb140 HighGlobal undefined4 (4)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* unsigned int __cdecl Live_DoubleXPGetServerGunGroupMask(void) */
-
-uint Live_DoubleXPGetServerGunGroupMask(void)
+undefined4 _Live_DoubleXPGetServerGunGroupMask__YAIXZ(void)
 
 {
   return DAT_841eb140;

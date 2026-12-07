@@ -27,7 +27,6 @@ errno_t _wctomb_s_l(int *_SizeConverted,char *_MbCh,size_t _SizeInBytes,wchar_t 
     }
     if (0xff < (ushort)_WCh) {
       if ((_MbCh != (char *)0x0) && (_SizeInBytes != 0)) {
-                    /* WARNING: Subroutine does not return */
         memset(_MbCh,0,_SizeInBytes);
       }
       piVar1 = _errno();

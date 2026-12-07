@@ -90,12 +90,27 @@ void _PNG_ErrorCallback__YAXPAUpng_struct_def__PBD_Z(undefined8 param_1,char *pa
 
 
 // 825D1370  ?PNG_ReadDataCallback@@YAXPAUpng_struct_def@@PAEI@Z  (line unknown)
+// global DAT_83c61ed0 83c61ed0 HighGlobal uint (4)
+// global DAT_83c61eec 83c61eec HighGlobal uint (4)
+// global DAT_83c61ecc 83c61ecc HighGlobal uint (4)
 
-void _PNG_ReadDataCallback__YAXPAUpng_struct_def__PAEI_Z(void)
+void _PNG_ReadDataCallback__YAXPAUpng_struct_def__PAEI_Z
+               (undefined8 param_1,undefined8 param_2,longlong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
+  undefined8 in_r0;
+  char cVar1;
+  
   __savegprlr_29();
+  if (((ulonglong)DAT_83c61ed0 < ((ulonglong)DAT_83c61eec + param_3 & 0xffffffff)) &&
+     (cVar1 = Assert_MyHandler(0xffffffff8209b9ec,0x7c,0,0xffffffff8209ba28,0xffffffff8225c6da),
+     cVar1 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  XMemCpy(param_2,(ulonglong)DAT_83c61ecc + (ulonglong)DAT_83c61eec,param_3);
+  DAT_83c61eec = DAT_83c61eec + (int)param_3;
+  __restgprlr_29();
+  return;
 }
 
 
@@ -178,32 +193,209 @@ undefined8 _PNG_Startup__YA_NXZ(void)
 
 
 // 825D1650  ?PNG_Decompress@@YA_NPAUpngDecompressInfo_t@@@Z  (line unknown)
+// global DAT_83c61ecc unique:0005b800 HighGlobal undefined4 (4)
+// global DAT_83c61ed0 unique:0005b800 HighGlobal undefined4 (4)
+// global DAT_83c61ed8 unique:0005b800 HighGlobal undefined * (4)
+// global DAT_83c61edc unique:0005b800 HighGlobal undefined * (4)
+// global DAT_83c61ed4 unique:0005b800 HighGlobal undefined4 (4)
+// global DAT_83c61ee4 83c61ee4 HighGlobal int (4)
+// global DAT_83c61ee0 83c61ee0 HighGlobal undefined4 (4)
 
 void _PNG_Decompress__YA_NPAUpngDecompressInfo_t___Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_26();
+  undefined4 *puVar5;
+  char cVar6;
+  undefined8 uVar1;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  undefined1 uVar7;
+  undefined8 uVar4;
+  
+  puVar5 = (undefined4 *)__savegprlr_26();
+  _Com_Printf__YAXHPBDZZ(10,0xffffffff8209bc34);
+  DAT_83c61ecc = *puVar5;
+  DAT_83c61ed0 = puVar5[1];
+  DAT_83c61ed8 = (code *)puVar5[3];
+  DAT_83c61edc = (code *)puVar5[4];
+  DAT_83c61ed4 = puVar5[2];
+  cVar6 = _PNG_Startup__YA_NXZ();
+  if (cVar6 == '\0') {
+    _Com_PrintError__YAXHPBDZZ(10,0xffffffff8209bc18);
+    if (DAT_83c61edc != (code *)0x0) {
+      (*DAT_83c61edc)(DAT_83c61ed4);
+    }
+  }
+  else {
+    png_set_read_fn(DAT_83c61ee4,0,0xffffffff825d1370);
+    png_set_benign_errors(DAT_83c61ee4,1);
+    _Com_Printf__YAXHPBDZZ(10,0xffffffff8209bbfc);
+    png_read_png(DAT_83c61ee4,DAT_83c61ee0,0,0);
+    if (DAT_83c61ee4 != 0) {
+      _Com_Printf__YAXHPBDZZ(10,0xffffffff8209bbe0);
+      uVar1 = png_get_rows(DAT_83c61ee4,DAT_83c61ee0);
+      uVar2 = png_get_image_width(DAT_83c61ee4,DAT_83c61ee0);
+      uVar3 = png_get_image_height(DAT_83c61ee4,DAT_83c61ee0);
+      uVar7 = png_get_channels(DAT_83c61ee4,DAT_83c61ee0);
+      uVar4 = png_get_rowbytes(DAT_83c61ee4,DAT_83c61ee0);
+      _Com_Printf__YAXHPBDZZ(10,0xffffffff8209bbbc);
+      _Com_Printf__YAXHPBDZZ(10,0xffffffff8209bba8,uVar2);
+      _Com_Printf__YAXHPBDZZ(10,0xffffffff8209bb94,uVar3);
+      _Com_Printf__YAXHPBDZZ(10,0xffffffff8209bb80,uVar7);
+      _Com_Printf__YAXHPBDZZ(10,0xffffffff8209bb68,uVar4);
+      _Com_Printf__YAXHPBDZZ(10,0xffffffff8209bb48);
+      if (DAT_83c61ed8 != (code *)0x0) {
+        (*DAT_83c61ed8)(uVar2,uVar3,uVar7,uVar4,uVar1,DAT_83c61ed4);
+      }
+      _Com_Printf__YAXHPBDZZ(10,0xffffffff8209bb28);
+      _PNG_Shutdown__YAXXZ();
+      __restgprlr_26(1);
+      return;
+    }
+  }
+  __restgprlr_26(0);
+  return;
 }
 
 
 // 825D1868  ?PNG_Test_ReadFile@@YA_NPBD@Z  (line unknown)
+// global DAT_83c61ef8 register:0000001c HighGlobal DWORD (4)
+// global DAT_82d76988 register:0000001c HighGlobal undefined4 (4)
+// global DAT_83c61ef0 register:0000001c HighGlobal undefined4 (4)
 
 void _PNG_Test_ReadFile__YA_NPBD_Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined8 uVar1;
+  int iVar3;
+  LPCSTR lpFileName;
+  HANDLE hFile;
+  ulonglong uVar2;
+  undefined1 auStack_120 [288];
+  
+  uVar1 = __savegprlr_29();
+  XMemSet(auStack_120,0,0x100);
+  iVar3 = DmMapDevkitDrive();
+  if (iVar3 != 0) {
+    _Com_PrintError__YAXHPBDZZ(0,0xffffffff8209bcb8);
+    __restgprlr_29(0);
+    return;
+  }
+  _FS_BuildOSPath__YAXPBD00QAD_Z
+            (0xffffffff8209bca8,0xffffffff8209bcb0,0xffffffff8225c6da,auStack_120);
+  lpFileName = (LPCSTR)_va__YAPADPBDZZ(0xffffffff82010564,auStack_120,uVar1);
+  hFile = CreateFileA(lpFileName,0x80000000,0,(LPSECURITY_ATTRIBUTES)0x0,3,0,(HANDLE)0x0);
+  if (hFile == (HANDLE)0xffffffff) {
+    _Com_PrintError__YAXHPBDZZ(0,0xffffffff8209bc80);
+    __restgprlr_29(0);
+    return;
+  }
+  DAT_83c61ef8 = GetFileSize(hFile,(LPDWORD)0x0);
+  DAT_82d76988 = Hunk_SetMark();
+  uVar2 = _Hunk_Alloc__YAPAXHPBDH_Z(DAT_83c61ef8,0xffffffff8209bc78,0x27);
+  DAT_83c61ef0 = (undefined4)uVar2;
+  if ((uVar2 & 0xffffffff) == 0) {
+    _Com_PrintError__YAXHPBDZZ(uVar2,0xffffffff8209bc48);
+    DAT_82d76988 = 0xffffffff;
+    _FS_FCloseFile__YAXPAX_Z(hFile);
+    __restgprlr_29(0);
+    return;
+  }
+  _FS_Read__YAHPAXH0_Z(uVar2,DAT_83c61ef8,hFile);
+  _FS_FCloseFile__YAXPAX_Z(hFile);
+  __restgprlr_29(1);
+  return;
 }
 
 
 // 825D19B8  ?PNG_Test_GfxImageCallback@@YAXHHHHPAPAEPAX@Z  (line unknown)
+// global DAT_83c61ef4 register:0000001c HighGlobal undefined4 (4)
+// global DAT_83c61ec8 register:0000001c HighGlobal int (4)
 
-void _PNG_Test_GfxImageCallback__YAXHHHHPAPAEPAX_Z(void)
+void _PNG_Test_GfxImageCallback__YAXHHHHPAPAEPAX_Z
+               (undefined8 param_1,longlong param_2,int param_3,longlong param_4,longlong param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_22();
+  undefined1 *puVar1;
+  int iVar2;
+  undefined8 in_r0;
+  longlong lVar3;
+  int iVar4;
+  char cVar5;
+  longlong lVar6;
+  undefined1 *puVar7;
+  longlong lVar8;
+  longlong lVar9;
+  
+  lVar3 = __savegprlr_22();
+  DAT_83c61ef4 = _R_StreamAlloc_ReserveTempImage__YAHXZ();
+  _R_BeginRemoteScreenUpdate__YAXXZ();
+  while( true ) {
+    while( true ) {
+      while( true ) {
+        DAT_83c61ec8 = _R_StreamAlloc_SetupTempImage__YAPAUGfxImage__HW4_D3DFORMAT___NHHH_Z
+                                 (DAT_83c61ef4,0x18280186,1,lVar3,param_2,1);
+        if (DAT_83c61ec8 != 0) break;
+        _Com_PrintWarning__YAXHPBDZZ(10,0xffffffff8209bcdc);
+        Sys_Sleep(1);
+      }
+      _R_StreamAlloc_Lock__YAXXZ();
+      iVar4 = _R_StreamAlloc_GetTempImageState__YA_AW4GfxTempImageState__PAUGfxImage___Z
+                        (DAT_83c61ec8);
+      iVar2 = DAT_83c61ec8;
+      if (iVar4 != 0) break;
+      DAT_83c61ec8 = 0;
+      _R_StreamAlloc_Unlock__YAXXZ();
+      Sys_Sleep(1);
+    }
+    if (iVar4 == 2) break;
+    if ((iVar4 != 1) &&
+       (cVar5 = Assert_MyHandler(0xffffffff8209b9ec,0x1ab,0,0xffffffff8209bd00,0xffffffff8225c6da),
+       cVar5 == '\0')) {
+      trapWord(0x1f,in_r0,0x16);
+    }
+    _R_StreamAlloc_Unlock__YAXXZ();
+    Sys_Sleep(1);
+  }
+  if (0 < (int)param_2) {
+    lVar6 = 0;
+    do {
+      if (0 < (int)lVar3) {
+        lVar8 = lVar6 + (ulonglong)*(uint *)(iVar2 + 0x48) + -1;
+        puVar7 = (undefined1 *)(*(int *)param_5 + -1);
+        lVar9 = lVar3;
+        do {
+          iVar4 = (int)lVar8;
+          if (param_3 == 4) {
+            *(undefined1 *)(iVar4 + 1) = puVar7[4];
+            *(undefined1 *)(iVar4 + 2) = puVar7[1];
+            *(undefined1 *)(iVar4 + 3) = puVar7[2];
+            puVar1 = puVar7 + 3;
+            puVar7 = puVar7 + 4;
+            *(undefined1 *)(iVar4 + 4) = *puVar1;
+            lVar8 = lVar8 + 4;
+          }
+          else if (param_3 == 3) {
+            *(undefined1 *)(iVar4 + 1) = 0xff;
+            *(undefined1 *)(iVar4 + 2) = puVar7[1];
+            *(undefined1 *)(iVar4 + 3) = puVar7[2];
+            puVar7 = puVar7 + 3;
+            lVar8 = lVar8 + 4;
+            *(undefined1 *)lVar8 = *puVar7;
+          }
+          lVar9 = lVar9 + -1;
+        } while (lVar9 != 0);
+      }
+      param_2 = param_2 + -1;
+      param_5 = param_5 + 4;
+      lVar6 = lVar6 + param_4;
+    } while (param_2 != 0);
+  }
+  _R_StreamAlloc_AddTempImage__YAXPAUGfxImage___Z();
+  _R_StreamAlloc_Unlock__YAXXZ();
+  _R_EndRemoteScreenUpdate__YAXXZ();
+  __restgprlr_22();
+  return;
 }
 
 

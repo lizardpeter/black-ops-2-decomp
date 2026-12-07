@@ -37,11 +37,42 @@ void __1bdHashTiger192__UAA_XZ(undefined4 *param_1)
 
 // 833EE998  ?hash@bdHashTiger192@@UAA_NPBEIPAEAAI@Z  (line unknown)
 
-void _hash_bdHashTiger192__UAA_NPBEIPAEAAI_Z(void)
+void _hash_bdHashTiger192__UAA_NPBEIPAEAAI_Z
+               (undefined8 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
+               uint *param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
+  undefined8 uVar1;
+  int iVar2;
+  uint local_2c [11];
+  
   __savegprlr_28();
+  if (0x18 < *param_5) {
+    _bdLogMessage__YAXW4bdLogMessageType__QBD111I1ZZ
+              (1,0xffffffff822e77e4,0xffffffff822e77d4,0xffffffff822e779c,0xffffffff822e7784,0x21,
+               0xffffffff822e7728);
+  }
+  local_2c[0] = *param_5;
+  uVar1 = find_hash(0xffffffff822e77ec);
+  iVar2 = hash_memory(uVar1,param_2,param_3,param_4,local_2c);
+  if (iVar2 == 6) {
+    _bdLogMessage__YAXW4bdLogMessageType__QBD111I1ZZ
+              (2,0xffffffff822e7894,0xffffffff822e7884,0xffffffff822e784c,0xffffffff822e7834,0x29,
+               0xffffffff822e77f4);
+    uVar1 = 0;
+  }
+  else if (iVar2 == 0) {
+    *param_5 = local_2c[0];
+    uVar1 = 1;
+  }
+  else {
+    _bdLogMessage__YAXW4bdLogMessageType__QBD111I1ZZ
+              (2,0xffffffff822e7914,0xffffffff822e7904,0xffffffff822e78cc,0xffffffff822e78b4,0x2e,
+               0xffffffff822e789c);
+    uVar1 = 0;
+  }
+  __restgprlr_28(uVar1);
+  return;
 }
 
 

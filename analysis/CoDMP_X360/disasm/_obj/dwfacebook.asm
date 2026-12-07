@@ -42,10 +42,101 @@ LAB_8244f3dc:
 ; 8244F3F0  ?dwFacebookRegisterToken@@YAPAUTaskRecord@@W4ControllerIndex_t@@QAUdwFacebookRegisterTokenTask@@@Z  (line unknown)
   8244F3F0  7D8802A6             mfspr r12,LR
   8244F3F4  488B1649             bl 0x82d00a3c
+  8244F3F8  9421FF80             stwu r1,-0x80(r1)
+  8244F3FC  7C7E1B78             or r30,r3,r3
+  8244F400  7C9F2378             or r31,r4,r4
+  8244F404  2B040000             cmplwi cr6,r4,0x0
+  8244F408  409A0038             bne cr6,0x8244f440
+  8244F40C  3D608226             lis r11,-0x7dda
+  8244F410  3D408205             lis r10,-0x7dfb
+  8244F414  3D208205             lis r9,-0x7dfb
+  8244F418  38EBC6DA             subi r7,r11,0x3926
+  8244F41C  38CADFCC             subi r6,r10,0x2034
+  8244F420  3869DFA8             subi r3,r9,0x2058
+  8244F424  38A00000             li r5,0x0
+  8244F428  38800027             li r4,0x27
+  8244F42C  4824104D             bl 0x82690478
+  8244F430  5468063E             rlwinm r8,r3,0x0,0x18,0x1f
+  8244F434  2B080000             cmplwi cr6,r8,0x0
+  8244F438  409A0008             bne cr6,0x8244f440
+  8244F43C  0FE00016             twi r0,0x16
+LAB_8244f440:
+  8244F440  7FC3F378             or r3,r30,r30
+  8244F444  48006025             bl 0x82455468
+  8244F448  7C641B78             or r4,r3,r3
+  8244F44C  38600000             li r3,0x0
+  8244F450  2B040000             cmplwi cr6,r4,0x0
+  8244F454  419A0050             beq cr6,0x8244f4a4
+  8244F458  2B1F0000             cmplwi cr6,r31,0x0
+  8244F45C  419A0048             beq cr6,0x8244f4a4
+  8244F460  38610050             addi r3,r1,0x50
+  8244F464  813F0010             lwz r9,0x10(r31)
+  8244F468  811F000C             lwz r8,0xc(r31)
+  8244F46C  80FF0008             lwz r7,0x8(r31)
+  8244F470  80DF0004             lwz r6,0x4(r31)
+  8244F474  80BF0000             lwz r5,0x0(r31)
+  8244F478  487C4E59             bl 0x82c142d0
+  8244F47C  7C6B1B78             or r11,r3,r3
+  8244F480  38610050             addi r3,r1,0x50
+  8244F484  83AB0000             lwz r29,0x0(r11)
+  8244F488  4BFFFEE1             bl 0x8244f368
+  8244F48C  3D408205             lis r10,-0x7dfb
+  8244F490  7FE6FB78             or r6,r31,r31
+  8244F494  386ADF68             subi r3,r10,0x2098
+  8244F498  7FA5EB78             or r5,r29,r29
+  8244F49C  7FC4F378             or r4,r30,r30
+  8244F4A0  4826AFB9             bl 0x826ba458
+LAB_8244f4a4:
+  8244F4A4  38210080             addi r1,r1,0x80
+  8244F4A8  488B15E4             b 0x82d00a8c
 
-; 8244F4B0  dwFacebookGetAccount  (line unknown)
+; 8244F4B0  ?dwFacebookGetAccount@@YAPAUTaskRecord@@W4ControllerIndex_t@@QAUdwFacebookGetAccountTask@@@Z  (line unknown)
   8244F4B0  7D8802A6             mfspr r12,LR
   8244F4B4  488B1589             bl 0x82d00a3c
+  8244F4B8  9421FF80             stwu r1,-0x80(r1)
+  8244F4BC  7C7E1B78             or r30,r3,r3
+  8244F4C0  7C9F2378             or r31,r4,r4
+  8244F4C4  2B040000             cmplwi cr6,r4,0x0
+  8244F4C8  409A0038             bne cr6,0x8244f500
+  8244F4CC  3D608226             lis r11,-0x7dda
+  8244F4D0  3D408205             lis r10,-0x7dfb
+  8244F4D4  3D208205             lis r9,-0x7dfb
+  8244F4D8  38EBC6DA             subi r7,r11,0x3926
+  8244F4DC  38CADFCC             subi r6,r10,0x2034
+  8244F4E0  3869DFA8             subi r3,r9,0x2058
+  8244F4E4  38A00000             li r5,0x0
+  8244F4E8  38800036             li r4,0x36
+  8244F4EC  48240F8D             bl 0x82690478
+  8244F4F0  5468063E             rlwinm r8,r3,0x0,0x18,0x1f
+  8244F4F4  2B080000             cmplwi cr6,r8,0x0
+  8244F4F8  409A0008             bne cr6,0x8244f500
+  8244F4FC  0FE00016             twi r0,0x16
+LAB_8244f500:
+  8244F500  7FC3F378             or r3,r30,r30
+  8244F504  48005F65             bl 0x82455468
+  8244F508  7C641B78             or r4,r3,r3
+  8244F50C  38600000             li r3,0x0
+  8244F510  2B040000             cmplwi cr6,r4,0x0
+  8244F514  419A0044             beq cr6,0x8244f558
+  8244F518  2B1F0000             cmplwi cr6,r31,0x0
+  8244F51C  419A003C             beq cr6,0x8244f558
+  8244F520  38A00001             li r5,0x1
+  8244F524  80DF0000             lwz r6,0x0(r31)
+  8244F528  38610050             addi r3,r1,0x50
+  8244F52C  487C5135             bl 0x82c14660
+  8244F530  7C6B1B78             or r11,r3,r3
+  8244F534  38610050             addi r3,r1,0x50
+  8244F538  83AB0000             lwz r29,0x0(r11)
+  8244F53C  4BFFFE2D             bl 0x8244f368
+  8244F540  3D408205             lis r10,-0x7dfb
+  8244F544  7FE6FB78             or r6,r31,r31
+  8244F548  386ADE88             subi r3,r10,0x2178
+  8244F54C  7FA5EB78             or r5,r29,r29
+  8244F550  7FC4F378             or r4,r30,r30
+  8244F554  4826AF05             bl 0x826ba458
+LAB_8244f558:
+  8244F558  38210080             addi r1,r1,0x80
+  8244F55C  488B1530             b 0x82d00a8c
 
 ; 8244F560  ?dwFacebookUnregisterAccount@@YAPAUTaskRecord@@W4ControllerIndex_t@@@Z  (line unknown)
   8244F560  7D8802A6             mfspr r12,LR
@@ -79,6 +170,53 @@ LAB_8244f5bc:
   8244F5CC  EBE1FFF0             ld r31,-0x10(r1)
   8244F5D0  4E800020             blr
 
-; 8244F5D8  dwFacebookGetFriends  (line unknown)
+; 8244F5D8  ?dwFacebookGetFriends@@YAPAUTaskRecord@@W4ControllerIndex_t@@QAUdwFacebookFriendsTask@@@Z  (line unknown)
   8244F5D8  7D8802A6             mfspr r12,LR
   8244F5DC  488B1461             bl 0x82d00a3c
+  8244F5E0  9421FF80             stwu r1,-0x80(r1)
+  8244F5E4  7C7E1B78             or r30,r3,r3
+  8244F5E8  7C9F2378             or r31,r4,r4
+  8244F5EC  2B040000             cmplwi cr6,r4,0x0
+  8244F5F0  409A0038             bne cr6,0x8244f628
+  8244F5F4  3D608226             lis r11,-0x7dda
+  8244F5F8  3D408205             lis r10,-0x7dfb
+  8244F5FC  3D208205             lis r9,-0x7dfb
+  8244F600  38EBC6DA             subi r7,r11,0x3926
+  8244F604  38CADFCC             subi r6,r10,0x2034
+  8244F608  3869DFA8             subi r3,r9,0x2058
+  8244F60C  38A00000             li r5,0x0
+  8244F610  388000B7             li r4,0xb7
+  8244F614  48240E65             bl 0x82690478
+  8244F618  5468063E             rlwinm r8,r3,0x0,0x18,0x1f
+  8244F61C  2B080000             cmplwi cr6,r8,0x0
+  8244F620  409A0008             bne cr6,0x8244f628
+  8244F624  0FE00016             twi r0,0x16
+LAB_8244f628:
+  8244F628  7FC3F378             or r3,r30,r30
+  8244F62C  48005E3D             bl 0x82455468
+  8244F630  7C641B78             or r4,r3,r3
+  8244F634  38600000             li r3,0x0
+  8244F638  2B040000             cmplwi cr6,r4,0x0
+  8244F63C  419A0050             beq cr6,0x8244f68c
+  8244F640  2B1F0000             cmplwi cr6,r31,0x0
+  8244F644  419A0048             beq cr6,0x8244f68c
+  8244F648  38610050             addi r3,r1,0x50
+  8244F64C  813F0010             lwz r9,0x10(r31)
+  8244F650  811F000C             lwz r8,0xc(r31)
+  8244F654  80FF0008             lwz r7,0x8(r31)
+  8244F658  80DF0004             lwz r6,0x4(r31)
+  8244F65C  88BF0000             lbz r5,0x0(r31)
+  8244F660  487C5171             bl 0x82c147d0
+  8244F664  7C6B1B78             or r11,r3,r3
+  8244F668  38610050             addi r3,r1,0x50
+  8244F66C  83AB0000             lwz r29,0x0(r11)
+  8244F670  4BFFFCF9             bl 0x8244f368
+  8244F674  3D408205             lis r10,-0x7dfb
+  8244F678  7FE6FB78             or r6,r31,r31
+  8244F67C  386ADF48             subi r3,r10,0x20b8
+  8244F680  7FA5EB78             or r5,r29,r29
+  8244F684  7FC4F378             or r4,r30,r30
+  8244F688  4826ADD1             bl 0x826ba458
+LAB_8244f68c:
+  8244F68C  38210080             addi r1,r1,0x80
+  8244F690  488B13FC             b 0x82d00a8c

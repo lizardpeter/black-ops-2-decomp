@@ -74,7 +74,6 @@ undefined8 _xtow_s__YAHKPA_WIIH_Z(uint param_1,short *param_2,uint param_3,uint 
         else {
           local_18 = uStack00000024 - 1;
         }
-                    /* WARNING: Subroutine does not return */
         memset(psStack0000001c + 1,0xfe,local_18 << 1);
       }
       bVar7 = (iStack00000034 == 0 ^ 1) + 1 < uStack00000024;

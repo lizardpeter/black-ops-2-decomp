@@ -55,22 +55,66 @@ void _FS_CheckRemotePCShare__YAXXZ(void)
 
 
 // 82948608  ?FS_InitRemotePCPath_FromStoredUser@@YAXXZ  (line unknown)
+// global fs_remotePCName 8482a7b8 HighGlobal dvar_t * (4)
 
 void _FS_InitRemotePCPath_FromStoredUser__YAXXZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  undefined8 uVar1;
+  undefined1 auStack_230 [256];
+  int local_130;
+  undefined1 auStack_120 [288];
+  
   __savegprlr_29();
+  uVar1 = _Sys_DefaultInstallPath__YAPBDXZ();
+  _FS_BuildOSPath__YAXPBD00QAD_Z(uVar1,0xffffffff8200143a,0xffffffff820d99b8,auStack_120);
+  local_130 = FS_FileOpenReadText(auStack_120);
+  if (local_130 != 0) {
+    FS_FileRead(auStack_230,0x100,local_130);
+    _Dvar_SetFromString__YAXPBUdvar_t__PBD_Z(fs_remotePCName,auStack_230);
+    FS_FileClose(local_130);
+  }
+  __restgprlr_29();
+  return;
 }
 
 
 // 82948688  ?FS_InitRemotePCPath_StoreUser@@YAXXZ  (line unknown)
+// global fs_remotePCName 8482a7b8 HighGlobal dvar_t * (4)
 
 void _FS_InitRemotePCPath_StoreUser__YAXXZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  char cVar1;
+  undefined8 uVar2;
+  int iVar3;
+  int iVar4;
+  undefined1 auStack_130 [256];
+  char *local_30;
+  char *local_2c;
+  char *local_28;
+  int local_24;
+  
   __savegprlr_29();
+  uVar2 = _Sys_DefaultInstallPath__YAPBDXZ();
+  _FS_BuildOSPath__YAXPBD00QAD_Z(uVar2,0xffffffff8200143a,0xffffffff820d99b8,auStack_130);
+  iVar3 = FS_FileOpenWriteText(auStack_130);
+  if (iVar3 != 0) {
+    local_30 = (char *)_Dvar_GetString__YAPBDPBUdvar_t___Z(fs_remotePCName);
+    local_2c = local_30;
+    do {
+      cVar1 = *local_2c;
+      local_2c = local_2c + 1;
+    } while (cVar1 != '\0');
+    iVar4 = (int)local_2c - (int)local_30;
+    local_24 = iVar4 + -1;
+    local_28 = local_30;
+    uVar2 = _Dvar_GetString__YAPBDPBUdvar_t___Z(fs_remotePCName);
+    FS_FileWrite(uVar2,iVar4,iVar3);
+    FS_FileClose(iVar3);
+  }
+  __restgprlr_29();
+  return;
 }
 
 
@@ -121,8 +165,31 @@ undefined8 _FS_GetRemotePCPath__YAPBDPBD_Z(int param_1)
 void _FS_CopyFileToRemotePCShare__YAXPBD_Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined8 in_r0;
+  int iVar2;
+  char cVar4;
+  uint uVar3;
+  undefined8 uVar1;
+  CHAR aCStack_220 [256];
+  CHAR aCStack_120 [288];
+  
+  iVar2 = __savegprlr_29();
+  if ((iVar2 == 0) &&
+     (cVar4 = Assert_MyHandler(0xffffffff820d99d4,0x2f1,0,0xffffffff820223d4,0xffffffff8200143a),
+     cVar4 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  uVar3 = _FS_IsUsingRemotePCSharing__YA_NXZ();
+  if ((uVar3 & 0xff) != 0) {
+    uVar1 = _Sys_DefaultInstallPath__YAPBDXZ();
+    _FS_BuildOSPath__YAXPBD00QAD_Z(uVar1,0xffffffff8200143a,iVar2,aCStack_220);
+    uVar1 = _FS_GetRemotePCPath__YAPBDPBD_Z(0);
+    _FS_BuildOSPath__YAXPBD00QAD_Z(uVar1,0xffffffff8200143a,iVar2,aCStack_120);
+    _FS_CreatePath__YAHPAD_Z(aCStack_120);
+    uVar3 = CopyFileA(aCStack_220,aCStack_120,0);
+  }
+  __restgprlr_29(uVar3);
+  return;
 }
 
 
@@ -335,8 +402,36 @@ undefined8 _FS_WriteRemoteFile__YAHPBD0PBXH_Z(int param_1,char *param_2,int para
 void _FS_DeleteRemote__YAHPBD_Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined8 in_r0;
+  char *pcVar2;
+  char cVar4;
+  undefined8 uVar1;
+  int iVar3;
+  char acStack_120 [288];
+  
+  pcVar2 = (char *)__savegprlr_29();
+  _FS_CheckFileSystemStarted__YAXXZ();
+  if ((pcVar2 == (char *)0x0) &&
+     (cVar4 = Assert_MyHandler(0xffffffff820d99d4,0x392,0,0xffffffff820037e8,0xffffffff8200143a),
+     cVar4 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if (*pcVar2 == '\0') {
+    uVar1 = 0;
+  }
+  else {
+    uVar1 = _FS_GetRemotePCPath__YAPBDPBD_Z(0);
+    _FS_BuildOSPath__YAXPBD00QAD_Z(uVar1,0xffffffff8200143a,pcVar2,acStack_120);
+    iVar3 = remove(acStack_120);
+    if (iVar3 == -1) {
+      uVar1 = 0;
+    }
+    else {
+      uVar1 = 1;
+    }
+  }
+  __restgprlr_29(uVar1);
+  return;
 }
 
 
@@ -570,8 +665,22 @@ undefined8 _FS_CreatePath__YAHPAD_Z(char *param_1)
 void _FS_FileExists__YAHPBD_Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  bool bVar1;
+  undefined4 uVar3;
+  undefined8 uVar2;
+  undefined1 auStack_130 [256];
+  int local_30;
+  
+  uVar3 = __savegprlr_29();
+  uVar2 = _Sys_Cwd__YAPBDXZ();
+  _FS_BuildOSPath__YAXPBD00QAD_Z(uVar2,0xffffffff8200143a,uVar3,auStack_130);
+  local_30 = FS_FileOpenReadBinary(auStack_130);
+  bVar1 = local_30 != 0;
+  if (bVar1) {
+    FS_FileClose(local_30);
+  }
+  __restgprlr_29(bVar1);
+  return;
 }
 
 
@@ -628,8 +737,23 @@ void _FS_FCloseLogFile__YAXPAX_Z(int param_1)
 void _FS_FOpenFileWrite__YAPAXPBD_Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined4 uVar2;
+  undefined8 uVar1;
+  int iVar3;
+  undefined1 auStack_120 [288];
+  
+  uVar2 = __savegprlr_29();
+  uVar1 = _Sys_DefaultInstallPath__YAPBDXZ();
+  _FS_BuildOSPath__YAXPBD00QAD_Z(uVar1,0xffffffff8200143a,uVar2,auStack_120);
+  iVar3 = _FS_CreatePath__YAHPAD_Z(auStack_120);
+  if (iVar3 == 0) {
+    uVar1 = FS_FileOpenWriteBinary(auStack_120);
+  }
+  else {
+    uVar1 = 0;
+  }
+  __restgprlr_29(uVar1);
+  return;
 }
 
 
@@ -666,8 +790,30 @@ _FS_FOpenFileWriteToDir__YAPAXPBD00_Z(undefined4 param_1,undefined4 param_2,unde
 void _FS_FOpenTextFileWrite__YAPAXPBD_Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined4 uVar2;
+  char cVar4;
+  undefined8 uVar1;
+  int iVar3;
+  undefined1 auStack_120 [288];
+  
+  uVar2 = __savegprlr_29();
+  cVar4 = _FS_IsUsingRemotePCSharing__YA_NXZ();
+  if (cVar4 == '\0') {
+    uVar1 = _Sys_DefaultInstallPath__YAPBDXZ();
+    _FS_BuildOSPath__YAXPBD00QAD_Z(uVar1,0xffffffff8200143a,uVar2,auStack_120);
+    iVar3 = _FS_CreatePath__YAHPAD_Z(auStack_120);
+    if (iVar3 == 0) {
+      uVar1 = FS_FileOpenWriteText(auStack_120);
+    }
+    else {
+      uVar1 = 0;
+    }
+  }
+  else {
+    uVar1 = _FS_FOpenFileWriteRemote__YAPAXPBD0_Z(uVar2,0);
+  }
+  __restgprlr_29(uVar1);
+  return;
 }
 
 
@@ -722,11 +868,34 @@ void _FS_FOpenFileRead__YAHPBDPAPAX_Z(undefined4 param_1,undefined4 param_2)
 
 // 82949848  ?FS_FOpenFileReadForThread@@YAHPBDPAPAXW4FsThread@@@Z  (line unknown)
 
-void _FS_FOpenFileReadForThread__YAHPBDPAPAXW4FsThread___Z(void)
+void _FS_FOpenFileReadForThread__YAHPBDPAPAXW4FsThread___Z(undefined8 param_1,int *param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined8 in_r0;
+  undefined4 uVar2;
+  char cVar4;
+  undefined8 uVar1;
+  int iVar3;
+  undefined1 auStack_120 [288];
+  
+  uVar2 = __savegprlr_29();
+  if ((param_2 == (int *)0x0) &&
+     (cVar4 = Assert_MyHandler(0xffffffff820d99d4,0xaeb,0,0xffffffff820d99fc,0xffffffff8200143a),
+     cVar4 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  uVar1 = _Sys_DefaultInstallPath__YAPBDXZ();
+  _FS_BuildOSPath__YAXPBD00QAD_Z(uVar1,0xffffffff8200143a,uVar2,auStack_120);
+  iVar3 = FS_FileOpenReadBinary(auStack_120);
+  *param_2 = iVar3;
+  if (*param_2 == 0) {
+    uVar2 = 0xffffffff;
+  }
+  else {
+    uVar2 = _FS_filelength__YA_JPAX_Z(*param_2);
+  }
+  __restgprlr_29(uVar2);
+  return;
 }
 
 
@@ -800,8 +969,36 @@ undefined8 _FS_GetCurrentThread__YA_AW4FsThread__XZ(void)
 void _FS_Delete__YAHPBD_Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined8 in_r0;
+  char *pcVar2;
+  char cVar4;
+  undefined8 uVar1;
+  int iVar3;
+  char acStack_120 [288];
+  
+  pcVar2 = (char *)__savegprlr_29();
+  _FS_CheckFileSystemStarted__YAXXZ();
+  if ((pcVar2 == (char *)0x0) &&
+     (cVar4 = Assert_MyHandler(0xffffffff820d99d4,0xb5f,0,0xffffffff820037e8,0xffffffff8200143a),
+     cVar4 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if (*pcVar2 == '\0') {
+    uVar1 = 0;
+  }
+  else {
+    uVar1 = _Sys_DefaultInstallPath__YAPBDXZ();
+    _FS_BuildOSPath__YAXPBD00QAD_Z(uVar1,0xffffffff8200143a,pcVar2,acStack_120);
+    iVar3 = remove(acStack_120);
+    if (iVar3 == -1) {
+      uVar1 = 0;
+    }
+    else {
+      uVar1 = 1;
+    }
+  }
+  __restgprlr_29(uVar1);
+  return;
 }
 
 
@@ -1274,11 +1471,9 @@ void FS_FreeFileList(int param_1,undefined4 param_2)
 }
 
 
-// 8294A5E8  FS_ConvertPath  (line unknown)
+// 8294A5E8  ?FS_ConvertPath@@YAXPAD@Z  (line unknown)
 
-/* void __cdecl FS_ConvertPath(char *) */
-
-void FS_ConvertPath(char *param_1)
+void _FS_ConvertPath__YAXPAD_Z(char *param_1)
 
 {
   char *pcStack00000014;

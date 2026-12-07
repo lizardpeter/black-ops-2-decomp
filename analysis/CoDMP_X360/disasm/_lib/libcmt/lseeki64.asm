@@ -54,3 +54,85 @@ LAB_82d19ca0:
   82D19CAC  EBC1FFE8             ld r30,-0x18(r1)
   82D19CB0  EBE1FFF0             ld r31,-0x10(r1)
   82D19CB4  4E800020             blr
+
+; 82D19CC0  _lseeki64  (line unknown)
+  82D19CC0  7D8802A6             mfspr r12,LR
+  82D19CC4  4BFE6D65             bl 0x82d00a28
+  82D19CC8  3BE1FF60             subi r31,r1,0xa0
+  82D19CCC  9421FF60             stwu r1,-0xa0(r1)
+  82D19CD0  7C7E1B78             or r30,r3,r3
+  82D19CD4  907F00B4             stw r3,0xb4(r31)
+  82D19CD8  3B00FFFF             li r24,-0x1
+  82D19CDC  7C9A2378             or r26,r4,r4
+  82D19CE0  7CB92B78             or r25,r5,r5
+  82D19CE4  FB1F0050             std r24,0x50(r31)
+  82D19CE8  2F03FFFE             cmpwi cr6,r3,-0x2
+  82D19CEC  409A0028             bne cr6,0x82d19d14
+  82D19CF0  4BFF09C1             bl 0x82d0a6b0
+  82D19CF4  39600000             li r11,0x0
+  82D19CF8  91630000             stw r11,0x0(r3)
+  82D19CFC  4BFF097D             bl 0x82d0a678
+  82D19D00  7C6B1B78             or r11,r3,r3
+  82D19D04  39400009             li r10,0x9
+  82D19D08  3860FFFF             li r3,-0x1
+  82D19D0C  914B0000             stw r10,0x0(r11)
+  82D19D10  480000D0             b 0x82d19de0
+LAB_82d19d14:
+  82D19D14  2F1E0000             cmpwi cr6,r30,0x0
+  82D19D18  41980014             blt cr6,0x82d19d2c
+  82D19D1C  3D60853C             lis r11,-0x7ac4
+  82D19D20  816B9F24             lwz r11,-0x60dc(r11)
+  82D19D24  7F1E5840             cmplw cr6,r30,r11
+  82D19D28  41980028             blt cr6,0x82d19d50
+LAB_82d19d2c:
+  82D19D2C  4BFF0985             bl 0x82d0a6b0
+  82D19D30  39600000             li r11,0x0
+  82D19D34  91630000             stw r11,0x0(r3)
+  82D19D38  4BFF0941             bl 0x82d0a678
+  82D19D3C  39600009             li r11,0x9
+  82D19D40  91630000             stw r11,0x0(r3)
+  82D19D44  4BFF515D             bl 0x82d0eea0
+  82D19D48  3860FFFF             li r3,-0x1
+  82D19D4C  48000094             b 0x82d19de0
+LAB_82d19d50:
+  82D19D50  7FCB2E70             srawi r11,r30,0x5
+  82D19D54  3D40853C             lis r10,-0x7ac4
+  82D19D58  557B103A             rlwinm r27,r11,0x2,0x0,0x1d
+  82D19D5C  3B8A9F40             subi r28,r10,0x60c0
+  82D19D60  57CB06FE             rlwinm r11,r30,0x0,0x1b,0x1f
+  82D19D64  1FAB0048             mulli r29,r11,0x48
+  82D19D68  7D7BE02E             lwzx r11,r27,r28
+  82D19D6C  7D6BEA14             add r11,r11,r29
+  82D19D70  896B0004             lbz r11,0x4(r11)
+  82D19D74  556B07FF             rlwinm. r11,r11,0x0,0x1f,0x1f
+  82D19D78  4182FFB4             beq 0x82d19d2c
+  82D19D7C  7FC3F378             or r3,r30,r30
+  82D19D80  480018A9             bl 0x82d1b628
+  82D19D84  7D084378             or r8,r8,r8
+  82D19D88  7D7BE02E             lwzx r11,r27,r28
+  82D19D8C  7D6BEA14             add r11,r11,r29
+  82D19D90  896B0004             lbz r11,0x4(r11)
+  82D19D94  556B07FF             rlwinm. r11,r11,0x0,0x1f,0x1f
+  82D19D98  4182001C             beq 0x82d19db4
+  82D19D9C  7F25CB78             or r5,r25,r25
+  82D19DA0  7F44D378             or r4,r26,r26
+  82D19DA4  7FC3F378             or r3,r30,r30
+  82D19DA8  4BFFFE49             bl 0x82d19bf0
+  82D19DAC  F87F0050             std r3,0x50(r31)
+  82D19DB0  48000020             b 0x82d19dd0
+LAB_82d19db4:
+  82D19DB4  4BFF08C5             bl 0x82d0a678
+  82D19DB8  39600009             li r11,0x9
+  82D19DBC  91630000             stw r11,0x0(r3)
+  82D19DC0  4BFF08F1             bl 0x82d0a6b0
+  82D19DC4  39600000             li r11,0x0
+  82D19DC8  91630000             stw r11,0x0(r3)
+  82D19DCC  FB1F0050             std r24,0x50(r31)
+LAB_82d19dd0:
+  82D19DD0  7D084378             or r8,r8,r8
+  82D19DD4  399F00A0             addi r12,r31,0xa0
+  82D19DD8  48000031             bl 0x82d19e08
+  82D19DDC  E87F0050             ld r3,0x50(r31)
+LAB_82d19de0:
+  82D19DE0  383F00A0             addi r1,r31,0xa0
+  82D19DE4  4BFE6C94             b 0x82d00a78

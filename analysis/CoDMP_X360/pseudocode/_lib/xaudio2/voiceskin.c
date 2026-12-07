@@ -16,11 +16,18 @@ undefined8 _Start_CVoiceSkin_LEAPCORE__UAAJI_Z(int param_1,undefined8 param_2)
 
 // 82BA4C78  ?Stop@CVoiceSkin@LEAPCORE@@UAAJII@Z  (line unknown)
 
-void _Stop_CVoiceSkin_LEAPCORE__UAAJII_Z(void)
+void _Stop_CVoiceSkin_LEAPCORE__UAAJII_Z(undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  int iVar2;
+  undefined8 uVar1;
+  
+  iVar2 = __savegprlr_29();
+  (**(code **)(**(int **)(iVar2 + 0xc) + 8))();
+  uVar1 = _Stop_CBaseSkin_LEAPCORE__UAAJII_Z(iVar2 + 4,param_2,param_3);
+  (**(code **)(**(int **)(iVar2 + 0xc) + 0x14))(*(int **)(iVar2 + 0xc));
+  __restgprlr_29(uVar1);
+  return;
 }
 
 
@@ -46,31 +53,55 @@ void _GetEffectParameters_CVoiceSkin_LEAPCORE__UAAJIPAXI_Z(longlong param_1)
 
 // 82BA4CF0  ?EnableEffect@CVoiceSkin@LEAPCORE@@UAAJII@Z  (line unknown)
 
-void _EnableEffect_CVoiceSkin_LEAPCORE__UAAJII_Z(void)
+void _EnableEffect_CVoiceSkin_LEAPCORE__UAAJII_Z
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  int iVar2;
+  undefined8 uVar1;
+  
+  iVar2 = __savegprlr_29();
+  (**(code **)(**(int **)(iVar2 + 0xc) + 8))();
+  uVar1 = _EnableEffect_CBaseSkin_LEAPCORE__UAAJII_Z(iVar2 + 4,param_2,param_3);
+  (**(code **)(**(int **)(iVar2 + 0xc) + 0x14))(*(int **)(iVar2 + 0xc));
+  __restgprlr_29(uVar1);
+  return;
 }
 
 
 // 82BA4D58  ?DisableEffect@CVoiceSkin@LEAPCORE@@UAAJII@Z  (line unknown)
 
-void _DisableEffect_CVoiceSkin_LEAPCORE__UAAJII_Z(void)
+void _DisableEffect_CVoiceSkin_LEAPCORE__UAAJII_Z
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  int iVar2;
+  undefined8 uVar1;
+  
+  iVar2 = __savegprlr_29();
+  (**(code **)(**(int **)(iVar2 + 0xc) + 8))();
+  uVar1 = _DisableEffect_CBaseSkin_LEAPCORE__UAAJII_Z(iVar2 + 4,param_2,param_3);
+  (**(code **)(**(int **)(iVar2 + 0xc) + 0x14))(*(int **)(iVar2 + 0xc));
+  __restgprlr_29(uVar1);
+  return;
 }
 
 
 // 82BA4DC0  ?SetChainLength@CVoiceSkin@LEAPCORE@@UAAJII@Z  (line unknown)
 
-void _SetChainLength_CVoiceSkin_LEAPCORE__UAAJII_Z(void)
+void _SetChainLength_CVoiceSkin_LEAPCORE__UAAJII_Z
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  int iVar2;
+  undefined8 uVar1;
+  
+  iVar2 = __savegprlr_29();
+  (**(code **)(**(int **)(iVar2 + 0xc) + 8))();
+  uVar1 = _SetChainLength_CBaseSkin_LEAPCORE__UAAJII_Z(iVar2 + 4,param_2,param_3);
+  (**(code **)(**(int **)(iVar2 + 0xc) + 0x14))(*(int **)(iVar2 + 0xc));
+  __restgprlr_29(uVar1);
+  return;
 }
 
 
@@ -215,33 +246,50 @@ void * ___ECVoiceSkin_LEAPCORE__W3AAPAXI_Z(int param_1,uint param_2)
 
 
 // 82BA4FD0  ??3@YAXPAX@Z  (line unknown)
+// global DAT_84f03878 register:0000004c HighGlobal int (4)
 
 void __3_YAXPAX_Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  uint uVar1;
+  int *piVar2;
+  int iVar3;
+  int iVar4;
+  
+  iVar3 = __savegprlr_27();
+  uVar1 = *(uint *)(iVar3 + -8);
+  iVar3 = iVar3 - *(int *)(iVar3 + -4);
+  iVar4 = *(int *)(*(int *)(iVar3 + -8) + 4) + -8;
+  RtlEnterCriticalSection(0xffffffff84f038bc);
+  piVar2 = *(int **)(iVar3 + -8);
+  trapWord(6,(ulonglong)(uint)piVar2[1],0);
+  piVar2[2] = 1 << ((uint)((iVar3 + -8) - *piVar2) / (uint)piVar2[1] & 0x3f) ^ piVar2[2];
+  RtlLeaveCriticalSection(0xffffffff84f038bc);
+  iVar3 = (uVar1 & 0x1fff) * 4;
+  DAT_84f03878 = DAT_84f03878 - iVar4;
+  *(int *)(&DAT_84f0387c + iVar3) = *(int *)(&DAT_84f0387c + iVar3) - iVar4;
+  __restgprlr_27();
+  return;
 }
 
 
-// 82BA5068  CanExecuteNow  (line unknown)
+// 82BA5068  ?CanExecuteNow@CBaseSkin@LEAPCORE@@IBAHI@Z  (line unknown)
 
-/* protected: int __cdecl LEAPCORE::CBaseSkin::CanExecuteNow(unsigned int)const  */
-
-int __thiscall LEAPCORE::CBaseSkin::CanExecuteNow(CBaseSkin *this,uint param_1)
+undefined8 _CanExecuteNow_CBaseSkin_LEAPCORE__IBAHI_Z(int param_1,int param_2)
 
 {
-  int iVar1;
+  int iVar2;
+  undefined8 uVar1;
   
-  if (((param_1 == 0) || (param_1 == 0xfffffffe)) &&
-     ((*(CGraphManager **)(this + 0x14) == (CGraphManager *)0x0 ||
-      (iVar1 = CGraphManager::OnProcessingThread(*(CGraphManager **)(this + 0x14)), iVar1 != 0)))) {
-    iVar1 = 1;
+  if (((param_2 == 0) || (param_2 == -2)) &&
+     ((*(int *)(param_1 + 0x14) == 0 ||
+      (iVar2 = _OnProcessingThread_CGraphManager_LEAPCORE__QBAHXZ(), iVar2 != 0)))) {
+    uVar1 = 1;
   }
   else {
-    iVar1 = 0;
+    uVar1 = 0;
   }
-  return iVar1;
+  return uVar1;
 }
 
 
@@ -329,49 +377,201 @@ undefined8 _ExecuteCommand_CVoiceSkin_LEAPCORE__UAAJPAUCommand_2__Z(int param_1,
 }
 
 
-// 82BA5200  CVoiceSkin  (line unknown)
+// 82BA5200  ??0CVoiceSkin@LEAPCORE@@QAA@PAUIObjectStore@1@PAVCCommandManager@1@PAUILeapLock@@PAVCSWVoice@1@@Z  (line unknown)
 
-/* public: __cdecl LEAPCORE::CVoiceSkin::CVoiceSkin(struct LEAPCORE::IObjectStore *,class
-   LEAPCORE::CCommandManager *,struct ILeapLock *,class LEAPCORE::CSWVoice *) */
-
-void __thiscall
-LEAPCORE::CVoiceSkin::CVoiceSkin
-          (CVoiceSkin *this,IObjectStore *param_1,CCommandManager *param_2,ILeapLock *param_3,
-          CSWVoice *param_4)
+void __0CVoiceSkin_LEAPCORE__QAA_PAUIObjectStore_1_PAVCCommandManager_1_PAUILeapLock__PAVCSWVoice_1__Z
+               (void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29(this,param_1,param_2,param_3,param_4);
+  undefined4 *puVar1;
+  undefined4 in_r7;
+  
+  puVar1 = (undefined4 *)__savegprlr_29();
+  __0CBaseSkin_LEAPCORE__QAA_PAUIObjectStore_1_PAVCCommandManager_1_PAUILeapLock__PAVCBaseSWFilter_1__Z
+            (puVar1 + 1);
+  puVar1[0x25] = in_r7;
+  *puVar1 = &LEAPCORE::CVoiceSkin::_vftable__for__ILeapVoice__;
+  puVar1[1] = &LEAPCORE::CVoiceSkin::_vftable__for__LEAPCORE__CBaseSkin__;
+  memset(puVar1 + 7,0,0x3c);
+  memset(puVar1 + 0x16,0,0x3c);
+  puVar1[0x15] = puVar1 + 7;
+  puVar1[0x24] = puVar1 + 0x16;
+  __restgprlr_29(puVar1);
+  return;
 }
 
 
 // 82BA5278  ?SubmitPacket@CVoiceSkin@LEAPCORE@@UAAJPAULeapVoicePacket@@I@Z  (line unknown)
 
-void _SubmitPacket_CVoiceSkin_LEAPCORE__UAAJPAULeapVoicePacket__I_Z(void)
+void _SubmitPacket_CVoiceSkin_LEAPCORE__UAAJPAULeapVoicePacket__I_Z
+               (undefined8 param_1,undefined4 *param_2,longlong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_25();
+  bool bVar1;
+  int iVar2;
+  undefined4 *puVar3;
+  int iVar4;
+  uint *puVar5;
+  uint uVar6;
+  longlong lVar7;
+  uint uVar8;
+  
+  iVar2 = __savegprlr_25();
+  uVar6 = (uint)param_3;
+  if (uVar6 != 0xfffffffe) {
+    (**(code **)(**(int **)(iVar2 + 0xc) + 8))();
+  }
+  puVar5 = (uint *)0x0;
+  bVar1 = true;
+  if (*(int *)(iVar2 + 0x40) == 0) {
+    puVar3 = (undefined4 *)(iVar2 + 0x1c);
+    puVar5 = (uint *)(iVar2 + 0x44);
+  }
+  else if (*(int *)(iVar2 + 0x7c) == 0) {
+    puVar3 = (undefined4 *)(iVar2 + 0x58);
+    puVar5 = (uint *)(iVar2 + 0x80);
+  }
+  else {
+    KeGetCurrentProcessType();
+    puVar3 = (undefined4 *)_New_CMemoryHelper__AAAPAXIII_Z(0xffffffff84f03868,0x28,0x20970006,0);
+    bVar1 = false;
+  }
+  if (puVar3 == (undefined4 *)0x0) {
+    lVar7 = -0x7ff8fff2;
+  }
+  else {
+    *puVar3 = *param_2;
+    puVar3[1] = param_2[1];
+    puVar3[2] = param_2[2];
+    puVar3[3] = param_2[3];
+    puVar3[4] = param_2[4];
+    puVar3[5] = param_2[5];
+    puVar3[6] = param_2[6];
+    puVar3[7] = param_2[7];
+    puVar3[8] = param_2[8];
+    puVar3[9] = 0;
+    if (bVar1) {
+      puVar3[9] = 1;
+    }
+    uVar8 = iVar2 + 4;
+    iVar4 = _CanExecuteNow_CBaseSkin_LEAPCORE__IBAHI_Z(uVar8,param_3);
+    if (iVar4 == 0) {
+      if (bVar1) {
+        puVar5[3] = uVar8;
+        puVar5[1] = uVar6;
+        puVar5[2] = 6;
+        *puVar5 = (uint)(param_3 != 0);
+        lVar7 = _RegisterCommand_CCommandManager_LEAPCORE__QAAJPAUCommand_2__Z
+                          (*(undefined4 *)(iVar2 + 0x14),puVar5);
+      }
+      else {
+        puVar5 = (uint *)_New_CMemoryHelper__AAAPAXIII_Z(0xffffffff84f03868,0x14,0x20970006,0);
+        if (puVar5 == (uint *)0x0) {
+          lVar7 = -0x7ff8fff2;
+        }
+        else {
+          puVar5[1] = uVar6;
+          puVar5[3] = uVar8;
+          puVar5[2] = 7;
+          *puVar5 = (uint)(param_3 != 0);
+          puVar5[4] = (uint)puVar3;
+          lVar7 = _RegisterCommand_CCommandManager_LEAPCORE__QAAJPAUCommand_2__Z
+                            (*(undefined4 *)(iVar2 + 0x14),puVar5);
+          if (-1 < lVar7) goto LAB_82ba5454;
+          __3_YAXPAX_Z(puVar5);
+        }
+        __3_YAXPAX_Z(puVar3);
+      }
+    }
+    else {
+      lVar7 = _SubmitPacket_CSWVoice_LEAPCORE__QAAJPAULeapVoicePacket___Z
+                        (*(undefined4 *)(iVar2 + 0x94),puVar3);
+    }
+  }
+LAB_82ba5454:
+  if (uVar6 != 0xfffffffe) {
+    (**(code **)(**(int **)(iVar2 + 0xc) + 0x14))();
+  }
+  __restgprlr_25(lVar7);
+  return;
 }
 
 
 // 82BA5480  ?CancelAllPendingPackets@CVoiceSkin@LEAPCORE@@UAAJI@Z  (line unknown)
 
-void _CancelAllPendingPackets_CVoiceSkin_LEAPCORE__UAAJI_Z(void)
+void _CancelAllPendingPackets_CVoiceSkin_LEAPCORE__UAAJI_Z(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  int iVar1;
+  uint *puVar2;
+  longlong lVar3;
+  
+  iVar1 = __savegprlr_28();
+  (**(code **)(**(int **)(iVar1 + 0xc) + 8))();
+  lVar3 = 0;
+  if ((*(int *)(iVar1 + 0x18) == 0) && ((param_2 & 0xffffffff) == 0)) {
+    _CancelAllPendingPackets_CSWVoice_LEAPCORE__QAAXXZ(*(undefined4 *)(iVar1 + 0x94));
+  }
+  else {
+    puVar2 = (uint *)_New_CMemoryHelper__AAAPAXIII_Z(0xffffffff84f03868,0x10,0x20970006,0);
+    if (puVar2 == (uint *)0x0) {
+      lVar3 = -0x7ff8fff2;
+    }
+    else {
+      puVar2[1] = (uint)param_2;
+      puVar2[2] = 8;
+      *puVar2 = (uint)(param_2 != 0);
+      puVar2[3] = iVar1 + 4;
+      lVar3 = _RegisterCommand_CCommandManager_LEAPCORE__QAAJPAUCommand_2__Z
+                        (*(undefined4 *)(iVar1 + 0x14),puVar2);
+      if (lVar3 < 0) {
+        __3_YAXPAX_Z(puVar2);
+      }
+    }
+  }
+  (**(code **)(**(int **)(iVar1 + 0xc) + 0x14))();
+  __restgprlr_28(lVar3);
+  return;
 }
 
 
 // 82BA5558  ?BreakLoop@CVoiceSkin@LEAPCORE@@UAAJI@Z  (line unknown)
 
-void _BreakLoop_CVoiceSkin_LEAPCORE__UAAJI_Z(void)
+void _BreakLoop_CVoiceSkin_LEAPCORE__UAAJI_Z(undefined8 param_1,longlong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  int iVar1;
+  int iVar2;
+  uint *puVar3;
+  longlong lVar4;
+  
+  iVar1 = __savegprlr_27();
+  (**(code **)(**(int **)(iVar1 + 0xc) + 8))();
+  lVar4 = 0;
+  iVar2 = _CanExecuteNow_CBaseSkin_LEAPCORE__IBAHI_Z(iVar1 + 4U,param_2);
+  if (iVar2 == 0) {
+    puVar3 = (uint *)_New_CMemoryHelper__AAAPAXIII_Z(0xffffffff84f03868,0x10,0x20970006,0);
+    if (puVar3 == (uint *)0x0) {
+      lVar4 = -0x7ff8fff2;
+    }
+    else {
+      puVar3[1] = (uint)param_2;
+      puVar3[3] = iVar1 + 4U;
+      puVar3[2] = 9;
+      *puVar3 = (uint)(param_2 != 0);
+      lVar4 = _RegisterCommand_CCommandManager_LEAPCORE__QAAJPAUCommand_2__Z
+                        (*(undefined4 *)(iVar1 + 0x14),puVar3);
+      if (lVar4 < 0) {
+        __3_YAXPAX_Z(puVar3);
+      }
+    }
+  }
+  else {
+    _BreakLoop_CSWVoice_LEAPCORE__QAAXXZ(*(undefined4 *)(iVar1 + 0x94));
+  }
+  (**(code **)(**(int **)(iVar1 + 0xc) + 0x14))();
+  __restgprlr_27(lVar4);
+  return;
 }
 
 
@@ -380,67 +580,225 @@ void _BreakLoop_CVoiceSkin_LEAPCORE__UAAJI_Z(void)
 void _Discontinuity_CVoiceSkin_LEAPCORE__UAAJXZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  int iVar1;
+  undefined4 *puVar2;
+  longlong lVar3;
+  
+  iVar1 = __savegprlr_29();
+  (**(code **)(**(int **)(iVar1 + 0xc) + 8))();
+  lVar3 = 0;
+  if (*(int *)(iVar1 + 0x18) == 0) {
+    _Discontinuity_CSWVoice_LEAPCORE__QAAXXZ(*(undefined4 *)(iVar1 + 0x94));
+  }
+  else {
+    puVar2 = (undefined4 *)_New_CMemoryHelper__AAAPAXIII_Z(0xffffffff84f03868,0x10,0x20970006,0);
+    if (puVar2 == (undefined4 *)0x0) {
+      lVar3 = -0x7ff8fff2;
+    }
+    else {
+      *puVar2 = 0;
+      puVar2[1] = 0;
+      puVar2[2] = 10;
+      puVar2[3] = iVar1 + 4;
+      lVar3 = _RegisterCommand_CCommandManager_LEAPCORE__QAAJPAUCommand_2__Z
+                        (*(undefined4 *)(iVar1 + 0x14),puVar2);
+      if (lVar3 < 0) {
+        __3_YAXPAX_Z(puVar2);
+      }
+    }
+  }
+  (**(code **)(**(int **)(iVar1 + 0xc) + 0x14))();
+  __restgprlr_29(lVar3);
+  return;
 }
 
 
 // 82BA56F8  ?RedirectOutput@CVoiceSkin@LEAPCORE@@UAAJHI@Z  (line unknown)
 
-void _RedirectOutput_CVoiceSkin_LEAPCORE__UAAJHI_Z(void)
+void _RedirectOutput_CVoiceSkin_LEAPCORE__UAAJHI_Z
+               (undefined8 param_1,undefined8 param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  int iVar2;
+  longlong lVar1;
+  uint *puVar3;
+  
+  iVar2 = __savegprlr_28();
+  (**(code **)(**(int **)(iVar2 + 0xc) + 8))();
+  if ((*(int *)(iVar2 + 0x18) == 0) && ((param_3 & 0xffffffff) == 0)) {
+    lVar1 = _RedirectOutput_CSWVoice_LEAPCORE__QAAJH_Z(*(undefined4 *)(iVar2 + 0x94),param_2);
+  }
+  else {
+    puVar3 = (uint *)_New_CMemoryHelper__AAAPAXIII_Z(0xffffffff84f03868,0x14,0x20970006,0);
+    if (puVar3 == (uint *)0x0) {
+      lVar1 = -0x7ff8fff2;
+    }
+    else {
+      puVar3[1] = (uint)param_3;
+      puVar3[2] = 0xb;
+      *puVar3 = (uint)(param_3 != 0);
+      puVar3[3] = iVar2 + 4;
+      puVar3[4] = (uint)param_2;
+      lVar1 = _RegisterCommand_CCommandManager_LEAPCORE__QAAJPAUCommand_2__Z
+                        (*(undefined4 *)(iVar2 + 0x14),puVar3);
+      if (lVar1 < 0) {
+        __3_YAXPAX_Z(puVar3);
+      }
+    }
+  }
+  (**(code **)(**(int **)(iVar2 + 0xc) + 0x14))();
+  __restgprlr_28(lVar1);
+  return;
 }
 
 
 // 82BA57E0  ?SetInputSampleRate@CVoiceSkin@LEAPCORE@@UAAJI@Z  (line unknown)
 
-void _SetInputSampleRate_CVoiceSkin_LEAPCORE__UAAJI_Z(void)
+void _SetInputSampleRate_CVoiceSkin_LEAPCORE__UAAJI_Z(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  int iVar2;
+  longlong lVar1;
+  undefined4 *puVar3;
+  
+  iVar2 = __savegprlr_29();
+  (**(code **)(**(int **)(iVar2 + 0xc) + 8))();
+  if (*(int *)(iVar2 + 0x18) == 0) {
+    lVar1 = _SetInputSampleRate_CSWVoice_LEAPCORE__QAAJI_Z(*(undefined4 *)(iVar2 + 0x94),param_2);
+  }
+  else {
+    puVar3 = (undefined4 *)_New_CMemoryHelper__AAAPAXIII_Z(0xffffffff84f03868,0x14,0x20970006,0);
+    if (puVar3 == (undefined4 *)0x0) {
+      lVar1 = -0x7ff8fff2;
+    }
+    else {
+      *puVar3 = 0;
+      puVar3[1] = 0;
+      puVar3[2] = 0xc;
+      puVar3[3] = iVar2 + 4;
+      puVar3[4] = (int)param_2;
+      lVar1 = _RegisterCommand_CCommandManager_LEAPCORE__QAAJPAUCommand_2__Z
+                        (*(undefined4 *)(iVar2 + 0x14),puVar3);
+      if (lVar1 < 0) {
+        __3_YAXPAX_Z(puVar3);
+      }
+    }
+  }
+  (**(code **)(**(int **)(iVar2 + 0xc) + 0x14))();
+  __restgprlr_29(lVar1);
+  return;
 }
 
 
 // 82BA58B8  ?SubmitMessage@CVoiceSkin@LEAPCORE@@UAAJI@Z  (line unknown)
 
-void _SubmitMessage_CVoiceSkin_LEAPCORE__UAAJI_Z(void)
+void _SubmitMessage_CVoiceSkin_LEAPCORE__UAAJI_Z(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  int iVar2;
+  longlong lVar1;
+  undefined4 *puVar3;
+  
+  iVar2 = __savegprlr_29();
+  (**(code **)(**(int **)(iVar2 + 0xc) + 8))();
+  if (*(int *)(iVar2 + 0x18) == 0) {
+    lVar1 = _SubmitMessage_CSWVoice_LEAPCORE__QAAJI_Z(*(undefined4 *)(iVar2 + 0x94),param_2);
+  }
+  else {
+    puVar3 = (undefined4 *)_New_CMemoryHelper__AAAPAXIII_Z(0xffffffff84f03868,0x14,0x20970006,0);
+    if (puVar3 == (undefined4 *)0x0) {
+      lVar1 = -0x7ff8fff2;
+    }
+    else {
+      *puVar3 = 0;
+      puVar3[1] = 0;
+      puVar3[2] = 0xd;
+      puVar3[3] = iVar2 + 4;
+      puVar3[4] = (int)param_2;
+      lVar1 = _RegisterCommand_CCommandManager_LEAPCORE__QAAJPAUCommand_2__Z
+                        (*(undefined4 *)(iVar2 + 0x14),puVar3);
+      if (lVar1 < 0) {
+        __3_YAXPAX_Z(puVar3);
+      }
+    }
+  }
+  (**(code **)(**(int **)(iVar2 + 0xc) + 0x14))();
+  __restgprlr_29(lVar1);
+  return;
 }
 
 
 // 82BA5990  ??$CreateSkin@VCVoiceSkin@LEAPCORE@@VCSWVoice@2@@CBaseSkin@LEAPCORE@@SAJPAUIObjectStore@1@PAUILeapLock@@PAV01@PAVCSWVoice@1@PAVCCommandManager@1@IPAPAVCVoiceSkin@1@@Z  (line unknown)
 
 void ___CreateSkin_VCVoiceSkin_LEAPCORE__VCSWVoice_2__CBaseSkin_LEAPCORE__SAJPAUIObjectStore_1_PAUILeapLock__PAV01_PAVCSWVoice_1_PAVCCommandManager_1_IPAPAVCVoiceSkin_1__Z
-               (void)
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+               undefined8 param_5,undefined8 param_6,int *param_7)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_25();
+  undefined4 *puVar2;
+  ulonglong uVar1;
+  int iVar3;
+  int *piVar4;
+  longlong lVar5;
+  
+  puVar2 = (undefined4 *)__savegprlr_25();
+  uVar1 = _New_CMemoryHelper__AAAPAXIII_Z(0xffffffff84f03868,0x98,0x20970006,0);
+  if ((uVar1 & 0xffffffff) == 0) {
+    iVar3 = 0;
+  }
+  else {
+    iVar3 = __0CVoiceSkin_LEAPCORE__QAA_PAUIObjectStore_1_PAVCCommandManager_1_PAUILeapLock__PAVCSWVoice_1__Z
+                      (uVar1,puVar2,param_5,param_2,param_4);
+  }
+  if (iVar3 == 0) {
+    lVar5 = -0x7ff8fff2;
+  }
+  else {
+    piVar4 = (int *)(iVar3 + 4);
+    lVar5 = (**(code **)*puVar2)(puVar2,param_3,piVar4,param_6);
+    if (lVar5 < 0) {
+      (**(code **)(*piVar4 + 4))(piVar4,0);
+      __3_YAXPAX_Z();
+    }
+    else {
+      *param_7 = iVar3;
+    }
+  }
+  __restgprlr_25(lVar5);
+  return;
 }
 
 
-// 82BA5A70  Create  (line unknown)
+// 82BA5A70  ?Create@CVoiceSkin@LEAPCORE@@SAJPAUIObjectStore@2@PAVCBaseSkin@2@PAPAV12@PBUtWAVEFORMATEX@@IPAUIUnknown@@4HPAVCBufferManager@2@PAVCCommandManager@2@PAUILeapVoiceCallback@@PAUILeapLock@@I@Z  (line unknown)
 
-/* public: static long __cdecl LEAPCORE::CVoiceSkin::Create(struct LEAPCORE::IObjectStore *,class
-   LEAPCORE::CBaseSkin *,class LEAPCORE::CVoiceSkin * *,struct tWAVEFORMATEX const *,unsigned
-   int,struct IUnknown *,struct IUnknown *,int,class LEAPCORE::CBufferManager *,class
-   LEAPCORE::CCommandManager *,struct ILeapVoiceCallback *,struct ILeapLock *,unsigned int) */
-
-long LEAPCORE::CVoiceSkin::Create
-               (IObjectStore *param_1,CBaseSkin *param_2,CVoiceSkin **param_3,tWAVEFORMATEX *param_4
-               ,uint param_5,IUnknown *param_6,IUnknown *param_7,int param_8,CBufferManager *param_9
-               ,CCommandManager *param_10,ILeapVoiceCallback *param_11,ILeapLock *param_12,
-               uint param_13)
+void _Create_CVoiceSkin_LEAPCORE__SAJPAUIObjectStore_2_PAVCBaseSkin_2_PAPAV12_PBUtWAVEFORMATEX__IPAUIUnknown__4HPAVCBufferManager_2_PAVCCommandManager_2_PAUILeapVoiceCallback__PAUILeapLock__I_Z
+               (undefined8 param_1,undefined8 param_2,undefined4 *param_3,undefined8 param_4,
+               undefined8 param_5,undefined8 param_6,undefined8 param_7,undefined8 param_8)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28(param_1,param_2,param_3,param_4,param_5,param_6,param_7,param_8);
+  undefined8 uVar1;
+  longlong lVar2;
+  undefined4 in_stack_00000054;
+  undefined4 in_stack_0000005c;
+  undefined4 in_stack_00000064;
+  undefined4 in_stack_0000006c;
+  undefined4 in_stack_00000074;
+  undefined4 local_30;
+  undefined4 local_2c [11];
+  
+  uVar1 = __savegprlr_28();
+  local_30 = 0;
+  local_2c[0] = 0;
+  lVar2 = _CreateVoice_CSWVoice_LEAPCORE__SAJPBUtWAVEFORMATEX__IPAUIUnknown__1HPAVCBufferManager_2_PAPAV12__Z
+                    (param_4,param_5,param_6,param_7,param_8,in_stack_00000054,&local_30);
+  if ((-1 < lVar2) &&
+     (lVar2 = ___CreateSkin_VCVoiceSkin_LEAPCORE__VCSWVoice_2__CBaseSkin_LEAPCORE__SAJPAUIObjectStore_1_PAUILeapLock__PAV01_PAVCSWVoice_1_PAVCCommandManager_1_IPAPAVCVoiceSkin_1__Z
+                        (uVar1,in_stack_0000006c,param_2,local_30,in_stack_0000005c,
+                         in_stack_00000074,local_2c), -1 < lVar2)) {
+    _RegisterCallback_CSWVoice_LEAPCORE__QAAXPAUILeapVoiceCallback___Z(local_30,in_stack_00000064);
+    *param_3 = local_2c[0];
+  }
+  __restgprlr_28(lVar2);
+  return;
 }
 

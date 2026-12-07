@@ -38,31 +38,118 @@ void _RB_GetCoronaOrigin__YAXHAATvec3_t___Z(uint param_1,undefined4 *param_2)
 
 
 // 832C16E8  ?RB_DrawCoronas@@YAXW4LocalClientNum_t@@@Z  (line unknown)
+// global _gfxCfg 857e2800 HighGlobal uint (4)
+// global coronaTimeLastUpdated 85a93e30 HighGlobal int (4)
+// global DAT_85aeb728 85aeb728 HighGlobal int (4)
+// global DAT_85aa5710 85aa5710 HighGlobal int (4)
+// global DAT_857e264c 857e264c HighGlobal int (4)
+// global DAT_857e2630 857e2630 HighGlobal undefined4 (4)
 
 /* WARNING: Removing unreachable block (ram,0x832c1708) */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void _RB_DrawCoronas__YAXW4LocalClientNum_t___Z(undefined4 param_1)
+void _RB_DrawCoronas__YAXW4LocalClientNum_t___Z(uint param_1)
 
 {
-  undefined4 uStack00000014;
+  undefined8 in_r0;
+  char cVar2;
+  int iVar1;
+  CoronaState **ppCVar3;
+  char *pcVar4;
+  int iVar5;
+  uint uStack00000014;
+  int local_4c;
+  int local_40;
+  int local_34;
+  int local_2c;
+  int local_24;
+  int local_1c;
+  undefined4 local_10;
   
   uStack00000014 = param_1;
   PIXBeginNamedEvent_Copy_NoVarArgs(0xffffffffffffffff,0xffffffff822badc4);
-                    /* WARNING: Subroutine does not return */
   _PROFC_BeginEntry__YAXXZ();
+  if ((_gfxCfg <= uStack00000014) &&
+     (cVar2 = Assert_MyHandler(0xffffffff822bad24,0x1c8,0,0xffffffff822a39e0,0xffffffff822a3a20,
+                               uStack00000014,_gfxCfg), cVar2 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  iVar5 = uStack00000014 * 0x588;
+  ppCVar3 = &coronaState + uStack00000014 * 0x162;
+  if ((coronaTimeLastUpdated == 0) || (DAT_85aeb728 < coronaTimeLastUpdated)) {
+    local_4c = 10;
+  }
+  else {
+    local_4c = DAT_85aeb728 - coronaTimeLastUpdated;
+  }
+  coronaTimeLastUpdated = DAT_85aeb728;
+  if (DAT_85aa5710 != 0) {
+    _RB_EndTessSurface__YAXXZ();
+  }
+  if (*(uint *)(iVar5 + -0x7a56d7ec) < 0x10) {
+    for (local_40 = 0; local_40 < 0x10; local_40 = local_40 + 1) {
+      pcVar4 = (char *)(iVar5 + -0x7a56d528 + local_40 * 0x2c);
+      if ((*pcVar4 == '\0') &&
+         (iVar1 = _RB_FindBestCoronaToSpawn__YAPAUGfxLightCorona__PAUCoronaState___Z(ppCVar3),
+         iVar1 != 0)) {
+        *(int *)(iVar5 + -0x7a56d7ec) = *(int *)(iVar5 + -0x7a56d7ec) + 1;
+        _RB_SpawnCorona__YAXPAUCorona__PAUGfxLightCorona___Z(pcVar4,iVar1);
+      }
+    }
+  }
+  if (*(int *)(DAT_857e264c + 0x42c) == 0) {
+    local_10 = DAT_857e2630;
+  }
+  else {
+    local_10 = *(undefined4 *)(DAT_857e264c + 0x42c);
+  }
+  for (local_34 = 0; local_34 < 0x10; local_34 = local_34 + 1) {
+    _RB_DrawCorona__YAXPAUCorona__HPBUMaterial___Z
+              (iVar5 + -0x7a56d7e8 + local_34 * 0x2c,local_4c,local_10);
+  }
+  for (local_2c = 0; local_2c < 0x10; local_2c = local_2c + 1) {
+    _RB_DrawCorona__YAXPAUCorona__HPBUMaterial___Z
+              (iVar5 + -0x7a56d528 + local_2c * 0x2c,local_4c,local_10);
+  }
+  if (*ppCVar3 == (CoronaState *)0x10) {
+    for (local_24 = 0; local_24 < 0x10; local_24 = local_24 + 1) {
+      pcVar4 = (char *)(iVar5 + -0x7a56d7e8 + local_24 * 0x2c);
+      if ((*pcVar4 != '\0') && (*(float *)(pcVar4 + 0x10) <= 0.0)) {
+        _RB_UnspawnCorona__YAXPAUCorona___Z(pcVar4);
+        *ppCVar3 = *ppCVar3 + -1;
+        break;
+      }
+    }
+  }
+  for (local_1c = 0; local_1c < 0x10; local_1c = local_1c + 1) {
+    pcVar4 = (char *)(iVar5 + -0x7a56d528 + local_1c * 0x2c);
+    if (((*pcVar4 != '\0') && (200 < *(int *)(pcVar4 + 8))) && (*ppCVar3 < (CoronaState *)0x10)) {
+      if (pcVar4[0x18] == '\0') {
+        _RB_UnspawnCorona__YAXPAUCorona___Z(pcVar4);
+        *(int *)(iVar5 + -0x7a56d7ec) = *(int *)(iVar5 + -0x7a56d7ec) + -1;
+      }
+      else {
+        _RB_PromoteCorona__YAXPAUCoronaState__PAUCorona___Z(ppCVar3,pcVar4);
+        *(int *)(iVar5 + -0x7a56d7ec) = *(int *)(iVar5 + -0x7a56d7ec) + -1;
+        *ppCVar3 = *ppCVar3 + 1;
+      }
+    }
+  }
+  _PROFC_EndEntry__YAXXZ();
+  PIXEndNamedEvent();
+  return;
 }
 
 
-// 832C1B40  RB_FindBestCoronaToSpawn  (line unknown)
+// 832C1B40  ?RB_FindBestCoronaToSpawn@@YAPAUGfxLightCorona@@PAUCoronaState@@@Z  (line unknown)
 // global DAT_85a93e34 register:0000004c HighGlobal uint (4)
 // global DAT_857e264c 857e264c HighGlobal int (4)
 
-/* struct GfxLightCorona * __cdecl RB_FindBestCoronaToSpawn(struct CoronaState *) */
-
-GfxLightCorona * RB_FindBestCoronaToSpawn(CoronaState *param_1)
+int _RB_FindBestCoronaToSpawn__YAPAUGfxLightCorona__PAUCoronaState___Z(int param_1)
 
 {
-  GfxLightCorona *pGVar1;
+  int iVar1;
+  char *pcVar2;
   int local_1c;
   int local_14;
   
@@ -70,26 +157,26 @@ GfxLightCorona * RB_FindBestCoronaToSpawn(CoronaState *param_1)
   if (*(uint *)(DAT_857e264c + 0x10c) <= DAT_85a93e34) {
     DAT_85a93e34 = 0;
   }
-  pGVar1 = (GfxLightCorona *)(*(int *)(DAT_857e264c + 0x110) + DAT_85a93e34 * 0x20);
+  iVar1 = *(int *)(DAT_857e264c + 0x110) + DAT_85a93e34 * 0x20;
   local_1c = 0;
   while( true ) {
     if (0xf < local_1c) {
       local_14 = 0;
       while( true ) {
         if (0xf < local_14) {
-          return pGVar1;
+          return iVar1;
         }
-        if ((param_1[local_14 * 0x2c + 0x2c8] != (CoronaState)0x0) &&
-           (*(GfxLightCorona **)(param_1 + local_14 * 0x2c + 0x2c8 + 4) == pGVar1)) break;
+        pcVar2 = (char *)(param_1 + 0x2c8 + local_14 * 0x2c);
+        if ((*pcVar2 != '\0') && (*(int *)(pcVar2 + 4) == iVar1)) break;
         local_14 = local_14 + 1;
       }
-      return (GfxLightCorona *)0x0;
+      return 0;
     }
-    if ((param_1[local_1c * 0x2c + 8] != (CoronaState)0x0) &&
-       (*(GfxLightCorona **)(param_1 + local_1c * 0x2c + 8 + 4) == pGVar1)) break;
+    pcVar2 = (char *)(param_1 + 8 + local_1c * 0x2c);
+    if ((*pcVar2 != '\0') && (*(int *)(pcVar2 + 4) == iVar1)) break;
     local_1c = local_1c + 1;
   }
-  return (GfxLightCorona *)0x0;
+  return 0;
 }
 
 
@@ -202,46 +289,44 @@ void _RB_PromoteCorona__YAXPAUCoronaState__PAUCorona___Z(int param_1,undefined1 
 }
 
 
-// 832C1F60  RB_DrawCorona  (line unknown)
+// 832C1F60  ?RB_DrawCorona@@YAXPAUCorona@@HPBUMaterial@@@Z  (line unknown)
 // global DAT_85aa5710 85aa5710 HighGlobal int (4)
 
-/* void __cdecl RB_DrawCorona(struct Corona *,int,struct Material const *) */
-
-void RB_DrawCorona(Corona *param_1,int param_2,Material *param_3)
+void _RB_DrawCorona__YAXPAUCorona__HPBUMaterial___Z(char *param_1,int param_2,undefined4 param_3)
 
 {
   float fVar1;
   double dVar2;
   double dVar3;
   double dVar4;
-  Corona *pCStack00000014;
+  char *pcStack00000014;
   int iStack0000001c;
-  Material *pMStack00000024;
+  undefined4 uStack00000024;
   
-  if (*param_1 != (Corona)0x0) {
+  if (*param_1 != '\0') {
     *(int *)(param_1 + 8) = *(int *)(param_1 + 8) + param_2;
-    pCStack00000014 = param_1;
+    pcStack00000014 = param_1;
     iStack0000001c = param_2;
-    pMStack00000024 = param_3;
+    uStack00000024 = param_3;
     dVar2 = (double)_R_UpdateOverTime__YAMMMH_Z
                               ((double)*(float *)(param_1 + 0xc),(double)*(float *)(param_1 + 0x10),
                                param_1,param_1,param_2);
-    *(float *)(pCStack00000014 + 0xc) = (float)dVar2;
-    if (0.0 < *(float *)(pCStack00000014 + 0x10)) {
-      pCStack00000014[0x18] = (Corona)0x1;
+    *(float *)(pcStack00000014 + 0xc) = (float)dVar2;
+    if (0.0 < *(float *)(pcStack00000014 + 0x10)) {
+      pcStack00000014[0x18] = '\x01';
     }
     _RB_SetIdentity__YAXXZ();
-    RB_DrawCoronaQuerySprite(pCStack00000014);
-    fVar1 = *(float *)(pCStack00000014 + 0xc) * *(float *)(*(int *)(pCStack00000014 + 4) + 0x1c) *
+    _RB_DrawCoronaQuerySprite__YAXPAUCorona___Z(pcStack00000014);
+    fVar1 = *(float *)(pcStack00000014 + 0xc) * *(float *)(*(int *)(pcStack00000014 + 4) + 0x1c) *
             255.0;
-    dVar2 = floor((double)(*(float *)(*(int *)(pCStack00000014 + 4) + 0x18) * fVar1 + 0.5));
-    dVar3 = floor((double)(*(float *)(*(int *)(pCStack00000014 + 4) + 0x14) * fVar1 + 0.5));
-    dVar4 = floor((double)(*(float *)(*(int *)(pCStack00000014 + 4) + 0x10) * fVar1 + 0.5));
+    dVar2 = floor((double)(*(float *)(*(int *)(pcStack00000014 + 4) + 0x18) * fVar1 + 0.5));
+    dVar3 = floor((double)(*(float *)(*(int *)(pcStack00000014 + 4) + 0x14) * fVar1 + 0.5));
+    dVar4 = floor((double)(*(float *)(*(int *)(pcStack00000014 + 4) + 0x10) * fVar1 + 0.5));
     _RB_DrawCoronaSprite__YAXPAUCorona__PBUMaterial__TGfxColor__MH_Z
-              ((double)*(float *)(*(int *)(pCStack00000014 + 4) + 0xc),pCStack00000014,
-               pMStack00000024,
+              ((double)*(float *)(*(int *)(pcStack00000014 + 4) + 0xc),pcStack00000014,
+               uStack00000024,
                ((int)dVar4 & 0xffU) << 0x10 | ((int)dVar3 & 0xffU) << 8 | (int)dVar2 & 0xffU |
-               0xff000000,pCStack00000014,0);
+               0xff000000,pcStack00000014,0);
     if (DAT_85aa5710 != 0) {
       _RB_EndTessSurface__YAXXZ();
     }
@@ -500,16 +585,14 @@ materialCommands_t * _RB_SetTessQuad__YAPAUGfxVertex__TGfxColor___Z(undefined4 p
 }
 
 
-// 832C2C70  RB_DrawCoronaQuerySprite  (line unknown)
+// 832C2C70  ?RB_DrawCoronaQuerySprite@@YAXPAUCorona@@@Z  (line unknown)
 // global DAT_857e4864 857e4864 HighGlobal int (4)
 // global DAT_857e2838 857e2838 HighGlobal int (4)
 // global r_stencilDepthHack 857e5f78 HighGlobal dvar_t * (4)
 // global DAT_857e25ec 857e25ec HighGlobal undefined4 (4)
 // global DAT_857e25f0 857e25f0 HighGlobal undefined4 (4)
 
-/* void __cdecl RB_DrawCoronaQuerySprite(struct Corona *) */
-
-void RB_DrawCoronaQuerySprite(Corona *param_1)
+void _RB_DrawCoronaQuerySprite__YAXPAUCorona___Z(char *param_1)
 
 {
   float fVar1;
@@ -518,14 +601,14 @@ void RB_DrawCoronaQuerySprite(Corona *param_1)
   undefined8 in_r0;
   char cVar4;
   uint uVar5;
-  Corona *pCStack00000014;
+  char *pcStack00000014;
   float local_84;
   uint local_80;
   uint local_7c;
   
   if (DAT_857e4864 == 0) {
-    pCStack00000014 = param_1;
-    if (((param_1 == (Corona *)0x0) || (*param_1 == (Corona)0x0)) &&
+    pcStack00000014 = param_1;
+    if (((param_1 == (char *)0x0) || (*param_1 == '\0')) &&
        (cVar4 = Assert_MyHandler(0xffffffff822bad24,0xec,0,0xffffffff822bb034,0xffffffff8200143a),
        cVar4 == '\0')) {
       trapWord(0x1f,in_r0,0x16);
@@ -541,13 +624,16 @@ void RB_DrawCoronaQuerySprite(Corona *param_1)
                                  uVar5,2), cVar4 == '\0')) {
       trapWord(0x1f,in_r0,0x16);
     }
-    if ((*(int *)(pCStack00000014 + uVar5 * 4 + 0x1c) == 0) ||
-       (*(int *)(pCStack00000014 + uVar5 * 4 + 0x24) == 0)) {
-      *(undefined4 *)(pCStack00000014 + 0x10) = 0;
+    if ((*(int *)(pcStack00000014 + uVar5 * 4 + 0x1c) == 0) ||
+       (*(int *)(pcStack00000014 + uVar5 * 4 + 0x24) == 0)) {
+      pcStack00000014[0x10] = '\0';
+      pcStack00000014[0x11] = '\0';
+      pcStack00000014[0x12] = '\0';
+      pcStack00000014[0x13] = '\0';
     }
     else {
       bVar3 = false;
-      if (pCStack00000014[uVar5 + 0x19] == (Corona)0x0) {
+      if (pcStack00000014[uVar5 + 0x19] == '\0') {
         bVar3 = true;
         local_84 = 0.0;
       }
@@ -555,15 +641,15 @@ void RB_DrawCoronaQuerySprite(Corona *param_1)
         cVar4 = _Dvar_GetBool__YA_NPBUdvar_t___Z(r_stencilDepthHack);
         if (cVar4 == '\0') {
           local_7c = _RB_HW_ReadOcclusionQuery__YAIPAUD3DQuery___Z
-                               (*(undefined4 *)(pCStack00000014 + uVar5 * 4 + 0x1c));
+                               (*(undefined4 *)(pcStack00000014 + uVar5 * 4 + 0x1c));
           local_80 = _RB_HW_ReadOcclusionQuery__YAIPAUD3DQuery___Z
-                               (*(undefined4 *)(pCStack00000014 + uVar5 * 4 + 0x24));
+                               (*(undefined4 *)(pcStack00000014 + uVar5 * 4 + 0x24));
         }
         else {
           local_7c = _RB_HW_ReadOcclusionQueryZPass__YAIPAUD3DQuery___Z
-                               (*(undefined4 *)(pCStack00000014 + uVar5 * 4 + 0x1c));
+                               (*(undefined4 *)(pcStack00000014 + uVar5 * 4 + 0x1c));
           local_80 = _RB_HW_ReadOcclusionQueryZPass__YAIPAUD3DQuery___Z
-                               (*(undefined4 *)(pCStack00000014 + uVar5 * 4 + 0x24));
+                               (*(undefined4 *)(pcStack00000014 + uVar5 * 4 + 0x24));
         }
         if ((local_7c == 0xffffffff) || (local_80 == 0xffffffff)) {
           bVar3 = true;
@@ -591,25 +677,25 @@ void RB_DrawCoronaQuerySprite(Corona *param_1)
         }
       }
       if (!bVar3) {
-        *(float *)(pCStack00000014 + 0x10) = local_84;
+        *(float *)(pcStack00000014 + 0x10) = local_84;
       }
       _R_DepthHackSetStencil__YAXPAUGfxCmdBufState__W4GfxDepthHackDrawMode___Z(0xffffffff85aeb780,2)
       ;
       _R_DepthHackSetHiStencil__YAXPAUGfxCmdBufState___Z(0xffffffff85aeb780);
       _RB_HW_BeginOcclusionQuery__YAXPAUD3DQuery__PAX_Z
-                (*(undefined4 *)(pCStack00000014 + uVar5 * 4 + 0x1c),0);
+                (*(undefined4 *)(pcStack00000014 + uVar5 * 4 + 0x1c),0);
       _RB_DrawCoronaSprite__YAXPAUCorona__PBUMaterial__TGfxColor__MH_Z
-                (0x4014000000000000,pCStack00000014,DAT_857e25ec,0xff000000,0xffffffff857dd900,1);
-      D3DQuery_Issue(*(undefined4 *)(pCStack00000014 + uVar5 * 4 + 0x1c),1);
+                (0x4014000000000000,pcStack00000014,DAT_857e25ec,0xff000000,0xffffffff857dd900,1);
+      D3DQuery_Issue(*(undefined4 *)(pcStack00000014 + uVar5 * 4 + 0x1c),1);
       _R_DepthHackSetStencil__YAXPAUGfxCmdBufState__W4GfxDepthHackDrawMode___Z(0xffffffff85aeb780,0)
       ;
       _R_DepthHackSetHiStencil__YAXPAUGfxCmdBufState___Z(0xffffffff85aeb780);
       _RB_HW_BeginOcclusionQuery__YAXPAUD3DQuery__PAX_Z
-                (*(undefined4 *)(pCStack00000014 + uVar5 * 4 + 0x24),0);
+                (*(undefined4 *)(pcStack00000014 + uVar5 * 4 + 0x24),0);
       _RB_DrawCoronaSprite__YAXPAUCorona__PBUMaterial__TGfxColor__MH_Z
-                (0x4014000000000000,pCStack00000014,DAT_857e25f0,0xff000000);
-      D3DQuery_Issue(*(undefined4 *)(pCStack00000014 + uVar5 * 4 + 0x24),1);
-      pCStack00000014[uVar5 + 0x19] = (Corona)0x1;
+                (0x4014000000000000,pcStack00000014,DAT_857e25f0,0xff000000);
+      D3DQuery_Issue(*(undefined4 *)(pcStack00000014 + uVar5 * 4 + 0x24),1);
+      pcStack00000014[uVar5 + 0x19] = '\x01';
     }
   }
   return;

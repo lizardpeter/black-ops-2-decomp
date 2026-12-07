@@ -39,8 +39,41 @@ longlong _LiveYouTube_GetUserToken__YAPAVbdYouTubeUserToken__W4ControllerIndex_t
 void _LiveYouTube_GetAccount__YAPAUTaskRecord__W4ControllerIndex_t___Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  int iVar1;
+  undefined8 in_r0;
+  ulonglong uVar2;
+  char cVar5;
+  undefined8 uVar3;
+  int iVar4;
+  longlong lVar6;
+  
+  uVar2 = __savegprlr_28();
+  if ((3 < (uVar2 & 0xffffffff)) &&
+     (cVar5 = Assert_MyHandler(0xffffffff82097890,0x74,0,0xffffffff82032d90,0xffffffff8204f858,uVar2
+                               ,4), cVar5 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  cVar5 = _TaskManager2_TaskIsInProgressForController__YA_NPBUTaskDefinition__W4ControllerIndex_t___Z
+                    (0xffffffff820977f0,uVar2);
+  if (cVar5 != '\0') {
+    __restgprlr_28(0);
+    return;
+  }
+  iVar1 = (int)uVar2 * 0x18d8;
+  lVar6 = (uVar2 & 0x7ffffff) * 0x20 + -0x7c39e380;
+  uVar3 = _Live_GetXuid__YA_KW4ControllerIndex_t___Z(uVar2);
+  *(undefined8 *)(&DAT_83c5b908 + iVar1) = uVar3;
+  (&DAT_83c5d1d8)[iVar1] = 0;
+  uVar3 = _dwYouTubeIsRegistered__YAPAUTaskRecord__W4ControllerIndex_t__PAUdwYouTubeIsRegisteredTask_t___Z
+                    (uVar2,lVar6);
+  iVar4 = _TaskManager2_SetupNestedTask__YAPAUTaskRecord__PBUTaskDefinition__W4ControllerIndex_t__PAU1_PAX_Z
+                    (0xffffffff820977f0,uVar2,uVar3,lVar6);
+  if (iVar4 != 0) {
+    *(undefined4 *)(&DAT_83c5b910 + iVar1) = 1;
+    *(int *)(&DAT_83c5b918 + iVar1) = *(int *)(&DAT_83c5b918 + iVar1) + 1;
+  }
+  __restgprlr_28();
+  return;
 }
 
 
@@ -130,8 +163,34 @@ undefined8 _LiveYouTube_GetAccountFailure__YA_NPAUTaskRecord___Z(int param_1)
 void _LiveYouTube_GetUserTokenTask__YAPAUTaskRecord__W4ControllerIndex_t___Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  undefined8 in_r0;
+  uint uVar2;
+  char cVar4;
+  undefined8 uVar1;
+  int iVar3;
+  
+  uVar2 = __savegprlr_28();
+  if ((3 < uVar2) &&
+     (cVar4 = Assert_MyHandler(0xffffffff82097890,0xcc,0,0xffffffff82032d90,0xffffffff8204f858,uVar2
+                               ,4), cVar4 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  cVar4 = _TaskManager2_TaskIsInProgressForController__YA_NPBUTaskDefinition__W4ControllerIndex_t___Z
+                    (0xffffffff82097870,uVar2);
+  if (cVar4 != '\0') {
+    __restgprlr_28(0);
+    return;
+  }
+  *(undefined **)(&DAT_83c61c8c + uVar2 * 0x20) = &DAT_83c5bb48 + uVar2 * 0x18d8;
+  uVar1 = _dwYouTubeGetToken__YAPAUTaskRecord__W4ControllerIndex_t__PAUdwYouTubeGetTokenTask_t___Z
+                    (uVar2,&DAT_83c61c8c + uVar2 * 0x20);
+  iVar3 = _TaskManager2_SetupNestedTask__YAPAUTaskRecord__PBUTaskDefinition__W4ControllerIndex_t__PAU1_PAX_Z
+                    (0xffffffff82097870,uVar2,uVar1,&DAT_83c61c8c + uVar2 * 0x20);
+  if (iVar3 != 0) {
+    *(undefined4 *)(&DAT_83c5b910 + uVar2 * 0x18d8) = 3;
+  }
+  __restgprlr_28();
+  return;
 }
 
 
@@ -192,18 +251,109 @@ undefined8 _LiveYouTube_GetUserTokenFailure__YA_NPAUTaskRecord___Z(int param_1)
 void _LiveYouTube_RegisterAccount__YAPAUTaskRecord__W4ControllerIndex_t___Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  int iVar1;
+  undefined8 in_r0;
+  uint uVar4;
+  char cVar5;
+  longlong lVar2;
+  undefined8 uVar3;
+  
+  uVar4 = __savegprlr_27();
+  if ((3 < uVar4) &&
+     (cVar5 = Assert_MyHandler(0xffffffff82097890,0x10f,0,0xffffffff82032d90,0xffffffff8204f858,
+                               uVar4,4), cVar5 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  cVar5 = _TaskManager2_TaskIsInProgressForController__YA_NPBUTaskDefinition__W4ControllerIndex_t___Z
+                    (0xffffffff82097810,uVar4);
+  if (cVar5 == '\0') {
+    iVar1 = uVar4 * 0x18d8;
+    if (*(int *)(&DAT_83c5b910 + iVar1) != 6) {
+      cVar5 = Assert_MyHandler(0xffffffff82097890,0x118,0,0xffffffff82097a64,0xffffffff8225c6da);
+      if (cVar5 == '\0') {
+        trapWord(0x1f,in_r0,0x16);
+      }
+    }
+    if ((&DAT_83c5d1d8)[iVar1] != '\0') {
+      cVar5 = Assert_MyHandler(0xffffffff82097890,0x119,0,0xffffffff82097a44,0xffffffff8225c6da);
+      if (cVar5 == '\0') {
+        trapWord(0x1f,in_r0,0x16);
+      }
+    }
+    lVar2 = _Live_GetXuid__YA_KW4ControllerIndex_t___Z(uVar4);
+    if ((*(longlong *)(&DAT_83c5b908 + iVar1) != lVar2) &&
+       (cVar5 = Assert_MyHandler(0xffffffff82097890,0x11a,0,0xffffffff82097a0c,0xffffffff8225c6da),
+       cVar5 == '\0')) {
+      trapWord(0x1f,in_r0,0x16);
+    }
+    lVar2 = _Live_GetXuid__YA_KW4ControllerIndex_t___Z(uVar4);
+    if (((*(longlong *)(&DAT_83c5b908 + iVar1) == lVar2) && (*(int *)(&DAT_83c5b910 + iVar1) == 6))
+       && ((&DAT_83c5d1d8)[iVar1] == '\0')) {
+      *(undefined **)(&DAT_83c61c88 + uVar4 * 0x20) = &DAT_83c5b920 + iVar1;
+      uVar3 = _dwYouTubeRegisterAccount__YAPAUTaskRecord__W4ControllerIndex_t__PAUdwYouTubeRegistrationTask_t___Z
+                        (uVar4,&DAT_83c61c88 + uVar4 * 0x20);
+      _TaskManager2_SetupNestedTask__YAPAUTaskRecord__PBUTaskDefinition__W4ControllerIndex_t__PAU1_PAX_Z
+                (0xffffffff82097810,uVar4,uVar3,&DAT_83c61c88 + uVar4 * 0x20);
+      __restgprlr_27();
+      return;
+    }
+    _Com_PrintError__YAXHPBDZZ(0x1c,0xffffffff820979a8,uVar4);
+  }
+  __restgprlr_27(0);
+  return;
 }
 
 
 // 825B1000  ?LiveYouTube_RegisterAccountSuccess@@YA_NPAUTaskRecord@@@Z  (line unknown)
+// global lui_enabled 8428fb08 HighGlobal dvar_t * (4)
+// global LUI_luaVM 84d40800 HighGlobal lua_State * (4)
 
 void _LiveYouTube_RegisterAccountSuccess__YA_NPAUTaskRecord___Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  uint *puVar1;
+  lua_State *plVar2;
+  undefined8 in_r0;
+  int iVar4;
+  char cVar5;
+  undefined8 uVar3;
+  
+  iVar4 = __savegprlr_28();
+  if (((iVar4 == 0) || (*(int *)(iVar4 + 0x54) == 0)) &&
+     (cVar5 = Assert_MyHandler(0xffffffff82097890,0x130,0,0xffffffff8204f108,0xffffffff8225c6da),
+     cVar5 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if ((3 < *(uint *)(iVar4 + 0xc)) &&
+     (cVar5 = Assert_MyHandler(0xffffffff82097890,0x131,0,0xffffffff82096280,0xffffffff820962b8,
+                               *(uint *)(iVar4 + 0xc),4), cVar5 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if (*(int *)(iVar4 + 0x54) != 0) {
+    *(undefined4 *)(&DAT_83c5b910 + *(int *)(iVar4 + 0xc) * 0x18d8) = 5;
+    cVar5 = _Dvar_GetBool__YA_NPBUdvar_t___Z(lui_enabled);
+    if (cVar5 != '\0') {
+      puVar1 = *(uint **)(iVar4 + 0x54);
+      _Com_Printf__YAXHPBDZZ
+                (0x1c,0xffffffff82097ab0,*(undefined4 *)(iVar4 + 0xc),(ulonglong)*puVar1 + 4,
+                 (ulonglong)*puVar1 + 0x25);
+      plVar2 = LUI::LUI_luaVM;
+      uVar3 = _LUI_CoD_GetRootNameForController_LUI__YAPBDW4ControllerIndex_t___Z
+                        (*(undefined4 *)(iVar4 + 0xc));
+      cVar5 = _LUI_BeginEvent_LUI__YA_NPBD0PAUlua_State___Z(uVar3,0xffffffff82097a9c,plVar2);
+      if (cVar5 != '\0') {
+        _LUI_SetTableInt_LUI__YAXPBDHPAUlua_State___Z
+                  (0xffffffff82009bfc,*(undefined4 *)(iVar4 + 0xc),LUI::LUI_luaVM);
+        _LUI_SetTableString_LUI__YAXPBD0PAUlua_State___Z
+                  (0xffffffff82097a94,(ulonglong)*puVar1 + 4,LUI::LUI_luaVM);
+        _LUI_SetTableString_LUI__YAXPBD0PAUlua_State___Z
+                  (0xffffffff82097a90,(ulonglong)*puVar1 + 0x25,LUI::LUI_luaVM);
+        _LUI_EndEvent_LUI__YAXPAUlua_State___Z(LUI::LUI_luaVM);
+      }
+    }
+  }
+  __restgprlr_28(1);
+  return;
 }
 
 
@@ -234,12 +384,28 @@ undefined8 _LiveYouTube_RegisterAccountFailure__YA_NPAUTaskRecord___Z(int param_
 
 
 // 825B1260  ?LiveYouTube_Unregister_SetResult@@YAXW4ControllerIndex_t@@_N@Z  (line unknown)
+// global LUI_luaVM 84d40800 HighGlobal lua_State * (4)
 
-void _LiveYouTube_Unregister_SetResult__YAXW4ControllerIndex_t___N_Z(void)
+void _LiveYouTube_Unregister_SetResult__YAXW4ControllerIndex_t___N_Z
+               (undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  lua_State *plVar1;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  char cVar4;
+  
+  uVar2 = __savegprlr_28();
+  plVar1 = LUI::LUI_luaVM;
+  uVar3 = _LUI_CoD_GetRootNameForController_LUI__YAPBDW4ControllerIndex_t___Z();
+  cVar4 = _LUI_BeginEvent_LUI__YA_NPBD0PAUlua_State___Z(uVar3,0xffffffff82097b28,plVar1);
+  if (cVar4 != '\0') {
+    _LUI_SetTableInt_LUI__YAXPBDHPAUlua_State___Z(0xffffffff82009bfc,uVar2,LUI::LUI_luaVM);
+    _LUI_SetTableBool_LUI__YAXPBD_NPAUlua_State___Z(0xffffffff82034990,param_2,LUI::LUI_luaVM);
+    _LUI_EndEvent_LUI__YAXPAUlua_State___Z(LUI::LUI_luaVM);
+  }
+  __restgprlr_28();
+  return;
 }
 
 
@@ -299,12 +465,46 @@ undefined8 _LiveYouTube_UnregisterAccountFailure__YA_NPAUTaskRecord___Z(int para
 
 
 // 825B1490  ?LiveYouTube_UploadVideo@@YAPAUTaskRecord@@W4ControllerIndex_t@@_K@Z  (line unknown)
+// global ytForcePrivate 83c5b678 HighGlobal dvar_t * (4)
 
-void _LiveYouTube_UploadVideo__YAPAUTaskRecord__W4ControllerIndex_t___K_Z(void)
+void _LiveYouTube_UploadVideo__YAPAUTaskRecord__W4ControllerIndex_t___K_Z
+               (undefined8 param_1,longlong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  undefined8 in_r0;
+  uint uVar2;
+  char cVar3;
+  undefined1 uVar4;
+  undefined8 uVar1;
+  int iVar5;
+  
+  uVar2 = __savegprlr_28();
+  if ((3 < uVar2) &&
+     (cVar3 = Assert_MyHandler(0xffffffff82097890,0x1a6,0,0xffffffff82032d90,0xffffffff8204f858,
+                               uVar2,4), cVar3 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if ((param_2 == 0) &&
+     (cVar3 = Assert_MyHandler(0xffffffff82097890,0x1a7,0,0xffffffff82097bd8,0xffffffff8225c6da),
+     cVar3 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  cVar3 = _TaskManager2_TaskIsInProgressForController__YA_NPBUTaskDefinition__W4ControllerIndex_t___Z
+                    (0xffffffff82097850,uVar2);
+  if (cVar3 != '\0') {
+    __restgprlr_28(0);
+    return;
+  }
+  iVar5 = uVar2 * 0x20;
+  *(longlong *)(&DAT_83c61c70 + iVar5) = param_2;
+  uVar4 = _Dvar_GetBool__YA_NPBUdvar_t___Z(ytForcePrivate);
+  (&DAT_83c61c78)[iVar5] = uVar4;
+  uVar1 = _dwYouTubeUpload__YAPAUTaskRecord__W4ControllerIndex_t__PAUdwYouTubeUploadTask_t___Z
+                    (uVar2,&DAT_83c61c70 + iVar5);
+  _TaskManager2_SetupNestedTask__YAPAUTaskRecord__PBUTaskDefinition__W4ControllerIndex_t__PAU1_PAX_Z
+            (0xffffffff82097850,uVar2,uVar1,&DAT_83c61c70 + iVar5);
+  __restgprlr_28();
+  return;
 }
 
 
@@ -360,22 +560,20 @@ undefined8 _LiveYouTube_UploadFailure__YA_NPAUTaskRecord___Z(int param_1)
 }
 
 
-// 825B1750  LiveYouTube_GetStatus  (line unknown)
+// 825B1750  ?LiveYouTube_GetStatus@@YA?AW4youtubeStatus_e@@W4ControllerIndex_t@@@Z  (line unknown)
 
-/* enum youtubeStatus_e __cdecl LiveYouTube_GetStatus(enum ControllerIndex_t) */
-
-youtubeStatus_e LiveYouTube_GetStatus(ControllerIndex_t param_1)
+undefined4 _LiveYouTube_GetStatus__YA_AW4youtubeStatus_e__W4ControllerIndex_t___Z(ulonglong param_1)
 
 {
   undefined8 in_r0;
   char cVar1;
   
-  if ((3 < param_1) &&
+  if ((3 < (param_1 & 0xffffffff)) &&
      (cVar1 = Assert_MyHandler(0xffffffff82097890,0x1d6,0,0xffffffff82032d90,0xffffffff8204f858,
                                param_1,4), cVar1 == '\0')) {
     trapWord(0x1f,in_r0,0x16);
   }
-  return *(youtubeStatus_e *)(&DAT_83c5b910 + param_1 * 0x18d8);
+  return *(undefined4 *)(&DAT_83c5b910 + (int)param_1 * 0x18d8);
 }
 
 
@@ -482,22 +680,121 @@ void _LiveYouTube_Update__YAXW4ControllerIndex_t___Z(uint param_1)
 
 
 // 825B1A58  ?LiveYouTube_PrintError@@YAXW4ControllerIndex_t@@W4bdLobbyErrorCode@@@Z  (line unknown)
+// global LUI_luaVM 84d40800 HighGlobal lua_State * (4)
 
-void _LiveYouTube_PrintError__YAXW4ControllerIndex_t__W4bdLobbyErrorCode___Z(void)
+void _LiveYouTube_PrintError__YAXW4ControllerIndex_t__W4bdLobbyErrorCode___Z
+               (undefined8 param_1,int param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  lua_State *plVar1;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  undefined8 uVar4;
+  char cVar5;
+  
+  uVar2 = __savegprlr_28();
+  switch(param_2 + -0xce5) {
+  case 0:
+    _Com_PrintError__YAXHPBDZZ(0x1c,0xffffffff82097e44);
+    uVar3 = 0xffffffff82097e14;
+    break;
+  case 1:
+    _Com_PrintError__YAXHPBDZZ(0x1c,0xffffffff82097df0);
+    uVar3 = 0xffffffff82097e14;
+    break;
+  case 2:
+    _Com_PrintError__YAXHPBDZZ(0x1c,0xffffffff82097dcc);
+    uVar3 = 0xffffffff82097dac;
+    break;
+  case 3:
+    _Com_PrintError__YAXHPBDZZ(0x1c,0xffffffff82097e88);
+    uVar3 = 0xffffffff82097e64;
+    break;
+  default:
+    uVar3 = 0xffffffff82097e14;
+    break;
+  case 8:
+    _Com_PrintError__YAXHPBDZZ(0x1c,0xffffffff82096474);
+    uVar3 = 0xffffffff82097ea4;
+    break;
+  case 9:
+  case 0xc:
+    _Com_PrintError__YAXHPBDZZ(0x1c,0xffffffff82097d70);
+    uVar3 = 0xffffffff82097d44;
+  }
+  uVar3 = _UI_SafeTranslateString__YAPBDPBD_Z(uVar3);
+  plVar1 = LUI::LUI_luaVM;
+  uVar4 = _LUI_CoD_GetRootNameForController_LUI__YAPBDW4ControllerIndex_t___Z(uVar2);
+  cVar5 = _LUI_BeginEvent_LUI__YA_NPBD0PAUlua_State___Z(uVar4,0xffffffff82097d2c,plVar1);
+  if (cVar5 != '\0') {
+    _LUI_SetTableInt_LUI__YAXPBDHPAUlua_State___Z(0xffffffff82009bfc,uVar2,LUI::LUI_luaVM);
+    _LUI_SetTableString_LUI__YAXPBD0PAUlua_State___Z(0xffffffff82096414,uVar3,LUI::LUI_luaVM);
+    _LUI_EndEvent_LUI__YAXPAUlua_State___Z(LUI::LUI_luaVM);
+  }
+  __restgprlr_28();
+  return;
 }
 
 
 // 825B1BE0  ?LiveYouTube_AuthReceived@@YAXW4ControllerIndex_t@@W4bdLobbyErrorCode@@@Z  (line unknown)
+// global ytAuthCooloff 83c5b904 HighGlobal dvar_t * (4)
 
-void _LiveYouTube_AuthReceived__YAXW4ControllerIndex_t__W4bdLobbyErrorCode___Z(void)
+void _LiveYouTube_AuthReceived__YAXW4ControllerIndex_t__W4bdLobbyErrorCode___Z
+               (undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  bool bVar1;
+  int iVar2;
+  undefined8 in_r0;
+  ulonglong uVar3;
+  char cVar6;
+  longlong lVar4;
+  undefined4 uVar5;
+  undefined8 uVar7;
+  undefined4 uVar8;
+  
+  uVar3 = __savegprlr_28();
+  if ((3 < (uVar3 & 0xffffffff)) &&
+     (cVar6 = Assert_MyHandler(0xffffffff82097890,0x261,0,0xffffffff82032d90,0xffffffff8204f858,
+                               uVar3,4), cVar6 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  iVar2 = (int)uVar3 * 0x18d8;
+  lVar4 = _Live_GetXuid__YA_KW4ControllerIndex_t___Z(uVar3);
+  if (*(longlong *)(&DAT_83c5b908 + iVar2) != lVar4) {
+    _Com_PrintWarning__YAXHPBDZZ(0x1c,0xffffffff82097ed8,uVar3);
+    goto LAB_825b1d08;
+  }
+  bVar1 = (int)param_2 == 0;
+  if (bVar1) {
+    cVar6 = _Dvar_GetBool__YA_NPBUdvar_t___Z(ytAuthCooloff);
+    if (cVar6 == '\0') goto LAB_825b1c94;
+    uVar5 = _Sys_Milliseconds__YAHXZ();
+    uVar8 = 8;
+    *(undefined4 *)(&DAT_83c5b914 + iVar2) = uVar5;
+  }
+  else {
+LAB_825b1c94:
+    uVar8 = 2;
+  }
+  *(undefined4 *)(&DAT_83c5b910 + iVar2) = uVar8;
+  (&DAT_83c5d1d8)[iVar2] = bVar1;
+  *(undefined4 *)(&DAT_83c5b918 + iVar2) = 0;
+  if (bVar1) {
+    uVar7 = 0xffffffff82097f80;
+  }
+  else {
+    uVar7 = 0xffffffff82097f70;
+  }
+  _Com_Printf__YAXHPBDZZ(0x1c,0xffffffff82097f20,uVar7,uVar3);
+  if (!bVar1) {
+    _LiveYouTube_PrintError__YAXW4ControllerIndex_t__W4bdLobbyErrorCode___Z(uVar3,param_2);
+    __restgprlr_28();
+    return;
+  }
+LAB_825b1d08:
+  __restgprlr_28();
+  return;
 }
 
 
@@ -553,21 +850,60 @@ undefined8 _LiveYouTube_IsAccountRegistered__YA_NW4ControllerIndex_t___Z(uint pa
 
 // 825B1E58  ?LiveYouTube_GetStat@@YA_NW4ControllerIndex_t@@PBDQADH@Z  (line unknown)
 
-void _LiveYouTube_GetStat__YA_NW4ControllerIndex_t__PBDQADH_Z(void)
+void _LiveYouTube_GetStat__YA_NW4ControllerIndex_t__PBDQADH_Z
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  undefined8 uVar1;
+  ulonglong uVar2;
+  ddlState_t *pdVar3;
+  int iVar4;
+  undefined1 auStack_40 [64];
+  
+  uVar1 = __savegprlr_28();
+  uVar2 = _LiveStorage_GetStatsBufferWithCaller__YAPAEW4ControllerIndex_t__PBD1HW4statsLocation___N_Z
+                    (uVar1,0xffffffff82097890,0xffffffff82097f94,0x2a6,0,1);
+  if ((uVar2 & 0xffffffff) != 0) {
+    pdVar3 = LiveStats_GetRootDDLState();
+    iVar4 = _DDL_MoveTo__YAHPBUddlState_t__PAU1_HZZ(pdVar3,auStack_40,2,0xffffffff82097f8c,param_2);
+    if (iVar4 != 0) {
+      _DDL_LoadString__YA_NPAUddlState_t__PAEQADH_Z(auStack_40,uVar2,param_3,param_4);
+      __restgprlr_28();
+      return;
+    }
+  }
+  __restgprlr_28(0);
+  return;
 }
 
 
 // 825B1EE8  ?LiveYouTube_SetStat@@YAHW4ControllerIndex_t@@PBD1@Z  (line unknown)
 
-void _LiveYouTube_SetStat__YAHW4ControllerIndex_t__PBD1_Z(void)
+void _LiveYouTube_SetStat__YAHW4ControllerIndex_t__PBD1_Z
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined8 uVar1;
+  ulonglong uVar2;
+  ddlState_t *pdVar4;
+  int iVar5;
+  longlong lVar3;
+  undefined1 auStack_40 [64];
+  
+  uVar1 = __savegprlr_29();
+  uVar2 = _LiveStorage_GetStatsBufferWithCaller__YAPAEW4ControllerIndex_t__PBD1HW4statsLocation___N_Z
+                    (uVar1,0xffffffff82097890,0xffffffff82097fa8,0x2b3,0,1);
+  if ((uVar2 & 0xffffffff) != 0) {
+    pdVar4 = LiveStats_GetRootDDLState();
+    iVar5 = _DDL_MoveTo__YAHPBUddlState_t__PAU1_HZZ(pdVar4,auStack_40,2,0xffffffff82097f8c,param_2);
+    if (iVar5 != 0) {
+      lVar3 = _DDL_SetString__YAHPAUddlState_t__PBDPAE_Z(auStack_40,param_3,uVar2);
+      __restgprlr_29(lVar3 != 0);
+      return;
+    }
+  }
+  __restgprlr_29(0);
+  return;
 }
 
 
@@ -728,8 +1064,24 @@ void _LiveYouTube_RegisterAccountCmd__YAXXZ(void)
 void _LiveYouTube_CancelCmd__YAXXZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  undefined8 uVar1;
+  char cVar2;
+  
   __savegprlr_29();
+  uVar1 = _Cmd_LocalControllerIndex__YA_AW4ControllerIndex_t__XZ();
+  cVar2 = _TaskManager2_TaskIsInProgressForController__YA_NPBUTaskDefinition__W4ControllerIndex_t___Z
+                    (0xffffffff82097810,uVar1);
+  if (cVar2 != '\0') {
+    _TaskManager2_SkipCallbacksForTasksAfterComplete__YAXPBUTaskDefinition___Z(0xffffffff82097810);
+  }
+  cVar2 = _TaskManager2_TaskIsInProgressForController__YA_NPBUTaskDefinition__W4ControllerIndex_t___Z
+                    (0xffffffff82097870,uVar1);
+  if (cVar2 != '\0') {
+    _TaskManager2_SkipCallbacksForTasksAfterComplete__YAXPBUTaskDefinition___Z(0xffffffff82097870);
+  }
+  *(undefined4 *)(&DAT_83c5b910 + (int)uVar1 * 0x18d8) = 6;
+  __restgprlr_29();
+  return;
 }
 
 
@@ -768,8 +1120,38 @@ void _LiveYouTube_UploadCmd__YAXXZ(void)
 void _LiveYouTube_UnregisterAccount__YAPAUTaskRecord__W4ControllerIndex_t___Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined8 in_r0;
+  ulonglong uVar1;
+  char cVar3;
+  undefined8 uVar2;
+  
+  uVar1 = __savegprlr_29();
+  if ((3 < (uVar1 & 0xffffffff)) &&
+     (cVar3 = Assert_MyHandler(0xffffffff82097890,0x15b,0,0xffffffff82032d90,0xffffffff8204f858,
+                               uVar1,4), cVar3 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  cVar3 = _TaskManager2_TaskIsInProgressForController__YA_NPBUTaskDefinition__W4ControllerIndex_t___Z
+                    (0xffffffff82097830,uVar1);
+  if (cVar3 == '\0') {
+    cVar3 = _LiveYouTube_IsAccountRegistered__YA_NW4ControllerIndex_t___Z(uVar1);
+    if ((cVar3 == '\0') &&
+       (cVar3 = Assert_MyHandler(0xffffffff82097890,0x162,0,0xffffffff820980e0,0xffffffff8225c6da),
+       cVar3 == '\0')) {
+      trapWord(0x1f,in_r0,0x16);
+    }
+    cVar3 = _LiveYouTube_IsAccountRegistered__YA_NW4ControllerIndex_t___Z(uVar1);
+    if (cVar3 != '\0') {
+      uVar2 = _dwYouTubeUnregisterAccount__YAPAUTaskRecord__W4ControllerIndex_t___Z(uVar1);
+      _TaskManager2_SetupNestedTask__YAPAUTaskRecord__PBUTaskDefinition__W4ControllerIndex_t__PAU1_PAX_Z
+                (0xffffffff82097830,uVar1,uVar2,0);
+      __restgprlr_29();
+      return;
+    }
+    _Com_PrintError__YAXHPBDZZ(0x1c,0xffffffff82098088,uVar1);
+  }
+  __restgprlr_29(0);
+  return;
 }
 
 
@@ -784,15 +1166,12 @@ void _LiveYouTube_UnregisterCmd__YAXXZ(void)
 }
 
 
-// 825B24D0  LiveYouTube_Init  (line unknown)
+// 825B24D0  ?LiveYouTube_Init@@YAXXZ  (line unknown)
 // global ytForcePrivate register:0000001c HighGlobal dvar_t * (4)
 // global ytAuthCooloff register:0000001c HighGlobal dvar_t * (4)
 // global ytAuthCooloffTime register:0000001c HighGlobal dvar_t * (4)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* void __cdecl LiveYouTube_Init(void) */
-
-void LiveYouTube_Init(void)
+void _LiveYouTube_Init__YAXXZ(void)
 
 {
   longlong lVar1;

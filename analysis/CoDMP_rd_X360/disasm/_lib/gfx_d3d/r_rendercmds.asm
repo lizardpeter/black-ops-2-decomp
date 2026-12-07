@@ -1799,6 +1799,69 @@ LAB_832ad74c:
   832AD760  91410078             stw r10,0x78(r1)
 LAB_832ad764:
   832AD764  4B6E435D             bl 0x82991ac0
+  832AD768  480D7359             bl 0x83384ac0
+  832AD76C  38800002             li r4,0x2
+  832AD770  3D2085AF             lis r9,-0x7a51
+  832AD774  38699B30             subi r3,r9,0x64d0
+  832AD778  480B9DF9             bl 0x83367570
+  832AD77C  38800002             li r4,0x2
+  832AD780  3D00822D             lis r8,-0x7dd3
+  832AD784  E868B004             ld r3,-0x4ffc(r8)
+  832AD788  480BA069             bl 0x833677f0
+  832AD78C  3CE08200             lis r7,-0x7e00
+  832AD790  C0072174             lfs f0,0x2174(r7)
+  832AD794  D0010060             stfs f0,0x60(r1)
+  832AD798  3CC08200             lis r6,-0x7e00
+  832AD79C  C1A62174             lfs f13,0x2174(r6)
+  832AD7A0  D1A10064             stfs f13,0x64(r1)
+  832AD7A4  3CA08200             lis r5,-0x7e00
+  832AD7A8  C1852174             lfs f12,0x2174(r5)
+  832AD7AC  D1810068             stfs f12,0x68(r1)
+  832AD7B0  3C808200             lis r4,-0x7e00
+  832AD7B4  C1642170             lfs f11,0x2170(r4)
+  832AD7B8  D161006C             stfs f11,0x6c(r1)
+  832AD7BC  39000000             li r8,0x0
+  832AD7C0  38E00000             li r7,0x0
+  832AD7C4  3C608200             lis r3,-0x7e00
+  832AD7C8  C0232174             lfs f1,0x2174(r3)
+  832AD7CC  38A10060             addi r5,r1,0x60
+  832AD7D0  388000BF             li r4,0xbf
+  832AD7D4  3D6085AF             lis r11,-0x7a51
+  832AD7D8  386BB780             subi r3,r11,0x4880
+  832AD7DC  480BA515             bl 0x83367cf0
+  832AD7E0  3D40857E             lis r10,-0x7a82
+  832AD7E4  806A5AC8             lwz r3,0x5ac8(r10)
+  832AD7E8  4B6C57E1             bl 0x82972fc8
+  832AD7EC  5469063E             rlwinm r9,r3,0x0,0x18,0x1f
+  832AD7F0  2F090000             cmpwi cr6,r9,0x0
+  832AD7F4  419A0058             beq cr6,0x832ad84c
+  832AD7F8  3D00857E             lis r8,-0x7a82
+  832AD7FC  38E82818             addi r7,r8,0x2818
+  832AD800  88C7001C             lbz r6,0x1c(r7)
+  832AD804  98C10070             stb r6,0x70(r1)
+  832AD808  88A10070             lbz r5,0x70(r1)
+  832AD80C  2F050000             cmpwi cr6,r5,0x0
+  832AD810  419A003C             beq cr6,0x832ad84c
+  832AD814  3C8085AF             lis r4,-0x7a51
+  832AD818  38649B30             subi r3,r4,0x64d0
+  832AD81C  39630800             addi r11,r3,0x800
+  832AD820  394B0E58             addi r10,r11,0xe58
+  832AD824  392000E8             li r9,0xe8
+  832AD828  89010070             lbz r8,0x70(r1)
+  832AD82C  5507C00E             rlwinm r7,r8,0x18,0x0,0x7
+  832AD830  64E60080             oris r6,r7,0x80
+  832AD834  60C50062             ori r5,r6,0x62
+  832AD838  7CAA492E             stwx r5,r10,r9
+  832AD83C  3C80857E             lis r4,-0x7a82
+  832AD840  3864D900             subi r3,r4,0x2700
+  832AD844  80634E30             lwz r3,0x4e30(r3)
+  832AD848  48022CA1             bl 0x832d04e8
+LAB_832ad84c:
+  832AD84C  3D6085AF             lis r11,-0x7a51
+  832AD850  386BB780             subi r3,r11,0x4880
+  832AD854  480D6F4D             bl 0x833847a0
+  832AD858  4B6E4329             bl 0x82991b80
+  832AD85C  4BDA06F5             bl 0x8304df50
 LAB_832ad860:
   832AD860  80610074             lwz r3,0x74(r1)
   832AD864  4BE8E5B5             bl 0x8313be18
@@ -1844,7 +1907,7 @@ LAB_832ad8c8:
   832AD8F8  7D8803A6             mtspr LR,r12
   832AD8FC  4E800020             blr
 
-; 832AD900  R_BeginClientCmdList2D  (line unknown)
+; 832AD900  ?R_BeginClientCmdList2D@@YAXXZ  (line unknown)
   832AD900  3D608586             lis r11,-0x7a7a
   832AD904  814B6200             lwz r10,0x6200(r11)
   832AD908  3D20000F             lis r9,0xf
@@ -5491,7 +5554,7 @@ LAB_832b0ea0:
   832B0EBC  7D8803A6             mtspr LR,r12
   832B0EC0  4E800020             blr
 
-; 832B0EC8  R_AddCmdDrawConsoleTextTypewriterFXInternal  (line unknown)
+; 832B0EC8  ?R_AddCmdDrawConsoleTextTypewriterFXInternal@@YAXPBDHHHPAUFont_s@@MMMMABTvec4_t@@HHHHH@Z  (line unknown)
   832B0EC8  7D8802A6             mfspr r12,LR
   832B0ECC  9181FFF8             stw r12,-0x8(r1)
   832B0ED0  9421FF80             stwu r1,-0x80(r1)

@@ -656,11 +656,9 @@ void _RMsg_AckSequence__YAXPAUnetadr_t__E_Z(undefined8 *param_1,undefined1 param
 }
 
 
-// 829A5150  RMsg_MarkPacketReceived  (line unknown)
+// 829A5150  ?RMsg_MarkPacketReceived@@YAXPAUnetadr_t@@E@Z  (line unknown)
 
-/* void __cdecl RMsg_MarkPacketReceived(struct netadr_t *,unsigned char) */
-
-void RMsg_MarkPacketReceived(netadr_t *param_1,uchar param_2)
+void _RMsg_MarkPacketReceived__YAXPAUnetadr_t__E_Z(undefined1 *param_1,byte param_2)
 
 {
   undefined8 in_r0;
@@ -668,17 +666,17 @@ void RMsg_MarkPacketReceived(netadr_t *param_1,uchar param_2)
   int iVar3;
   char cVar4;
   undefined8 uVar1;
-  netadr_t *pnStack00000014;
+  undefined1 *puStack00000014;
   byte bStack0000001f;
   uint local_18;
   
-  pnStack00000014 = param_1;
+  puStack00000014 = param_1;
   bStack0000001f = param_2;
   iVar2 = _RMsg_FindSlotForAddr__YAHPAUnetadr_t___Z(param_1);
   if (iVar2 < 0) {
     _Com_PrintError__YAXHPBDZZ
-              (10,0xffffffff820edf50,bStack0000001f,*pnStack00000014,pnStack00000014[1],
-               pnStack00000014[2],pnStack00000014[3]);
+              (10,0xffffffff820edf50,bStack0000001f,*puStack00000014,puStack00000014[1],
+               puStack00000014[2],puStack00000014[3]);
   }
   else {
     iVar3 = _RMsg_FindMessageSlot__YAHHE_Z(iVar2,bStack0000001f);

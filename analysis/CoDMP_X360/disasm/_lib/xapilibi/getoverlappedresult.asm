@@ -3,3 +3,50 @@
 ; 82B70438  GetOverlappedResult  (line unknown)
   82B70438  7D8802A6             mfspr r12,LR
   82B7043C  481905FD             bl 0x82d00a38
+  82B70440  9421FF80             stwu r1,-0x80(r1)
+  82B70444  7C7D1B78             or r29,r3,r3
+  82B70448  7C9F2378             or r31,r4,r4
+  82B7044C  7CBC2B78             or r28,r5,r5
+  82B70450  7CDE3378             or r30,r6,r6
+  82B70454  7DAD6B78             or r13,r13,r13
+  82B70458  817F0000             lwz r11,0x0(r31)
+  82B7045C  2B0B0103             cmplwi cr6,r11,0x103
+  82B70460  409A0048             bne cr6,0x82b704a8
+  82B70464  2F1E0000             cmpwi cr6,r30,0x0
+  82B70468  419A0020             beq cr6,0x82b70488
+  82B7046C  807F0010             lwz r3,0x10(r31)
+  82B70470  2B030000             cmplwi cr6,r3,0x0
+  82B70474  409A0008             bne cr6,0x82b7047c
+  82B70478  7FA3EB78             or r3,r29,r29
+LAB_82b7047c:
+  82B7047C  3880FFFF             li r4,-0x1
+  82B70480  4BFF7E81             bl 0x82b68300
+  82B70484  48000008             b 0x82b7048c
+LAB_82b70488:
+  82B70488  38600102             li r3,0x102
+LAB_82b7048c:
+  82B7048C  2B030102             cmplwi cr6,r3,0x102
+  82B70490  409A0010             bne cr6,0x82b704a0
+  82B70494  386003E4             li r3,0x3e4
+  82B70498  48001519             bl 0x82b719b0
+  82B7049C  48000030             b 0x82b704cc
+LAB_82b704a0:
+  82B704A0  2B030000             cmplwi cr6,r3,0x0
+  82B704A4  409A0028             bne cr6,0x82b704cc
+LAB_82b704a8:
+  82B704A8  817F0004             lwz r11,0x4(r31)
+  82B704AC  917C0000             stw r11,0x0(r28)
+  82B704B0  807F0000             lwz r3,0x0(r31)
+  82B704B4  2F030000             cmpwi cr6,r3,0x0
+  82B704B8  41980010             blt cr6,0x82b704c8
+  82B704BC  7DCE7378             or r14,r14,r14
+  82B704C0  38600001             li r3,0x1
+  82B704C4  48000010             b 0x82b704d4
+LAB_82b704c8:
+  82B704C8  480013D1             bl 0x82b71898
+LAB_82b704cc:
+  82B704CC  7DCE7378             or r14,r14,r14
+  82B704D0  38600000             li r3,0x0
+LAB_82b704d4:
+  82B704D4  38210080             addi r1,r1,0x80
+  82B704D8  481905B0             b 0x82d00a88

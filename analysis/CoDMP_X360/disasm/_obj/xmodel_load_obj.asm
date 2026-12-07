@@ -3,6 +3,117 @@
 ; 8272B600  ?XModelGetStaticBounds@@YAHPBUXModel@@QBTvec3_t@@AAT2@2@Z  (line unknown)
   8272B600  7D8802A6             mfspr r12,LR
   8272B604  485D5425             bl 0x82d00a28
+  8272B608  9421FF40             stwu r1,-0xc0(r1)
+  8272B60C  8163009C             lwz r11,0x9c(r3)
+  8272B610  7C7A1B78             or r26,r3,r3
+  8272B614  7C992378             or r25,r4,r4
+  8272B618  2F0B0000             cmpwi cr6,r11,0x0
+  8272B61C  409A0050             bne cr6,0x8272b66c
+  8272B620  816300A0             lwz r11,0xa0(r3)
+  8272B624  2F0B0000             cmpwi cr6,r11,0x0
+  8272B628  419A0038             beq cr6,0x8272b660
+  8272B62C  3D608226             lis r11,-0x7dda
+  8272B630  3D40820F             lis r10,-0x7df1
+  8272B634  3D20820F             lis r9,-0x7df1
+  8272B638  38EBC6DA             subi r7,r11,0x3926
+  8272B63C  38CAF09C             subi r6,r10,0xf64
+  8272B640  3869F070             subi r3,r9,0xf90
+  8272B644  38A00000             li r5,0x0
+  8272B648  38800640             li r4,0x640
+  8272B64C  4BF64E2D             bl 0x82690478
+  8272B650  5468063E             rlwinm r8,r3,0x0,0x18,0x1f
+  8272B654  2B080000             cmplwi cr6,r8,0x0
+  8272B658  409A0008             bne cr6,0x8272b660
+  8272B65C  0FE00016             twi r0,0x16
+LAB_8272b660:
+  8272B660  38600000             li r3,0x0
+  8272B664  382100C0             addi r1,r1,0xc0
+  8272B668  485D5410             b 0x82d00a78
+LAB_8272b66c:
+  8272B66C  3D608201             lis r11,-0x7dff
+  8272B670  3D408201             lis r10,-0x7dff
+  8272B674  3B000000             li r24,0x0
+  8272B678  C00B8F94             lfs f0,-0x706c(r11)
+  8272B67C  C1AA87F4             lfs f13,-0x780c(r10)
+  8272B680  D0050000             stfs f0,0x0(r5)
+  8272B684  D0050004             stfs f0,0x4(r5)
+  8272B688  D0050008             stfs f0,0x8(r5)
+  8272B68C  D1A60000             stfs f13,0x0(r6)
+  8272B690  D1A60004             stfs f13,0x4(r6)
+  8272B694  D1A60008             stfs f13,0x8(r6)
+  8272B698  813A009C             lwz r9,0x9c(r26)
+  8272B69C  2F090000             cmpwi cr6,r9,0x0
+  8272B6A0  409900E0             ble cr6,0x8272b780
+  8272B6A4  39610060             addi r11,r1,0x60
+  8272B6A8  39410060             addi r10,r1,0x60
+  8272B6AC  7FAB2850             subf r29,r11,r5
+  8272B6B0  7F8A3050             subf r28,r10,r6
+  8272B6B4  3B600000             li r27,0x0
+LAB_8272b6b8:
+  8272B6B8  817A0098             lwz r11,0x98(r26)
+  8272B6BC  3BC00000             li r30,0x0
+  8272B6C0  7FFB5A14             add r31,r27,r11
+LAB_8272b6c4:
+  8272B6C4  57CB07FE             rlwinm r11,r30,0x0,0x1f,0x1f
+  8272B6C8  2F0B0000             cmpwi cr6,r11,0x0
+  8272B6CC  419A000C             beq cr6,0x8272b6d8
+  8272B6D0  C01F0000             lfs f0,0x0(r31)
+  8272B6D4  48000008             b 0x8272b6dc
+LAB_8272b6d8:
+  8272B6D8  C01F000C             lfs f0,0xc(r31)
+LAB_8272b6dc:
+  8272B6DC  57CB07BC             rlwinm r11,r30,0x0,0x1e,0x1e
+  8272B6E0  D0010050             stfs f0,0x50(r1)
+  8272B6E4  2F0B0000             cmpwi cr6,r11,0x0
+  8272B6E8  419A000C             beq cr6,0x8272b6f4
+  8272B6EC  C01F0004             lfs f0,0x4(r31)
+  8272B6F0  48000008             b 0x8272b6f8
+LAB_8272b6f4:
+  8272B6F4  C01F0010             lfs f0,0x10(r31)
+LAB_8272b6f8:
+  8272B6F8  57CB077A             rlwinm r11,r30,0x0,0x1d,0x1d
+  8272B6FC  D0010054             stfs f0,0x54(r1)
+  8272B700  2F0B0000             cmpwi cr6,r11,0x0
+  8272B704  419A000C             beq cr6,0x8272b710
+  8272B708  C01F0008             lfs f0,0x8(r31)
+  8272B70C  48000008             b 0x8272b714
+LAB_8272b710:
+  8272B710  C01F0014             lfs f0,0x14(r31)
+LAB_8272b714:
+  8272B714  D0010058             stfs f0,0x58(r1)
+  8272B718  38A10060             addi r5,r1,0x60
+  8272B71C  7F24CB78             or r4,r25,r25
+  8272B720  38610050             addi r3,r1,0x50
+  8272B724  4BBA4B2D             bl 0x822d0250
+  8272B728  39400003             li r10,0x3
+  8272B72C  39610060             addi r11,r1,0x60
+  8272B730  7D4903A6             mtspr CTR,r10
+LAB_8272b734:
+  8272B734  C00B0000             lfs f0,0x0(r11)
+  8272B738  7DBD5C2E             lfsx f13,r29,r11
+  8272B73C  FF0D0000             fcmpu cr6,f13,f0
+  8272B740  40990008             ble cr6,0x8272b748
+  8272B744  7C1D5D2E             stfsx f0,r29,r11
+LAB_8272b748:
+  8272B748  7DBC5C2E             lfsx f13,r28,r11
+  8272B74C  FF0D0000             fcmpu cr6,f13,f0
+  8272B750  40980008             bge cr6,0x8272b758
+  8272B754  7C1C5D2E             stfsx f0,r28,r11
+LAB_8272b758:
+  8272B758  396B0004             addi r11,r11,0x4
+  8272B75C  4200FFD8             bdnz 0x8272b734
+  8272B760  3BDE0001             addi r30,r30,0x1
+  8272B764  2F1E0008             cmpwi cr6,r30,0x8
+  8272B768  4198FF5C             blt cr6,0x8272b6c4
+  8272B76C  817A009C             lwz r11,0x9c(r26)
+  8272B770  3B180001             addi r24,r24,0x1
+  8272B774  3B7B0024             addi r27,r27,0x24
+  8272B778  7F185800             cmpw cr6,r24,r11
+  8272B77C  4198FF3C             blt cr6,0x8272b6b8
+LAB_8272b780:
+  8272B780  38600001             li r3,0x1
+  8272B784  382100C0             addi r1,r1,0xc0
+  8272B788  485D52F0             b 0x82d00a78
 
 ; 8272B790  ?XModelGetStaticBounds@@YAHPBUXModel@@AATvec3_t@@1@Z  (line unknown)
   8272B790  7D8802A6             mfspr r12,LR

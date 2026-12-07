@@ -2,21 +2,69 @@
 
 // 82468D38  ?MemFile_WriteCString@@YAXPAUMemoryFile@@PBD@Z  (line unknown)
 
-void _MemFile_WriteCString__YAXPAUMemoryFile__PBD_Z(void)
+void _MemFile_WriteCString__YAXPAUMemoryFile__PBD_Z(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined8 in_r0;
+  int iVar1;
+  char cVar2;
+  char *pcVar4;
+  ulonglong uVar3;
+  longlong lVar5;
+  
+  iVar1 = __savegprlr_29();
+  uVar3 = param_2;
+  if (((param_2 & 0xffffffff) == 0) &&
+     (cVar2 = Assert_MyHandler(0xffffffff82055470,0x96,0,0xffffffff8200ffb4,0xffffffff8225c6da),
+     cVar2 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  do {
+    pcVar4 = (char *)uVar3;
+    uVar3 = uVar3 + 1;
+  } while (*pcVar4 != '\0');
+  lVar5 = ((uVar3 - param_2) - 1 & 0xffffffff) + 1;
+  if (*(int *)(iVar1 + 0x10) + (int)lVar5 < 0x7ff8) {
+    XMemCpy(*(int *)(iVar1 + 0x10) + iVar1 + 0x30,param_2,lVar5);
+    *(int *)(iVar1 + 0x10) = (int)lVar5 + *(int *)(iVar1 + 0x10);
+    __restgprlr_29();
+    return;
+  }
+  _MemFile_WriteDataInternal__YAXPAUMemoryFile__HPBX_Z(iVar1,lVar5,param_2);
+  __restgprlr_29();
+  return;
 }
 
 
 // 82468E00  ?FX_EffectFromHandle@@YAPAUFxEffect@@PAUFxSystem@@G@Z  (line unknown)
 
-void _FX_EffectFromHandle__YAPAUFxEffect__PAUFxSystem__G_Z(void)
+void _FX_EffectFromHandle__YAPAUFxEffect__PAUFxSystem__G_Z(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  ulonglong uVar1;
+  undefined8 in_r0;
+  int iVar3;
+  char cVar4;
+  undefined8 uVar2;
+  
+  iVar3 = __savegprlr_29();
+  if ((iVar3 == 0) &&
+     (cVar4 = Assert_MyHandler(0xffffffff8205554c,0x1c6,0,0xffffffff82055540,0xffffffff8225c6da),
+     cVar4 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  uVar1 = param_2 & 0xffff;
+  if (uVar1 < 0x4400) {
+    if (uVar1 == (uVar1 / 0x11) * 0x11) goto LAB_82468ec8;
+  }
+  uVar2 = _va__YAPADPBDZZ(0xffffffff82055538,*(undefined4 *)(iVar3 + 0x2a0),uVar1);
+  cVar4 = Assert_MyHandler(0xffffffff8205554c,0x1c7,0,0xffffffff820554a8,0xffffffff82002960,uVar2);
+  if (cVar4 == '\0') {
+    trapWord(0x1f,in_r0,0x16);
+  }
+LAB_82468ec8:
+  __restgprlr_29((param_2 & 0xffff) * 0x10 + (ulonglong)*(uint *)(iVar3 + 0x2a0));
+  return;
 }
 
 

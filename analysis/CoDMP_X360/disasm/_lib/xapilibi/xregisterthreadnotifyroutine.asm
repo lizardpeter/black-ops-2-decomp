@@ -3,7 +3,64 @@
 ; 82B79A88  XapiCallThreadNotifyRoutines  (line unknown)
   82B79A88  7D8802A6             mfspr r12,LR
   82B79A8C  48186FAD             bl 0x82d00a38
+  82B79A90  9421FF80             stwu r1,-0x80(r1)
+  82B79A94  7C7C1B78             or r28,r3,r3
+  82B79A98  7DAD6B78             or r13,r13,r13
+  82B79A9C  3D6082EB             lis r11,-0x7d15
+  82B79AA0  3BAB4748             addi r29,r11,0x4748
+  82B79AA4  7FA3EB78             or r3,r29,r29
+  82B79AA8  481C1BA9             bl 0x82d3b650
+  82B79AAC  3D6082EB             lis r11,-0x7d15
+  82B79AB0  3BEB4764             addi r31,r11,0x4764
+  82B79AB4  816B4764             lwz r11,0x4764(r11)
+  82B79AB8  7F0BF840             cmplw cr6,r11,r31
+  82B79ABC  7D7E5B78             or r30,r11,r11
+  82B79AC0  419A0024             beq cr6,0x82b79ae4
+LAB_82b79ac4:
+  82B79AC4  7FCBF378             or r11,r30,r30
+  82B79AC8  83DE0000             lwz r30,0x0(r30)
+  82B79ACC  7F83E378             or r3,r28,r28
+  82B79AD0  816B0008             lwz r11,0x8(r11)
+  82B79AD4  7D6903A6             mtspr CTR,r11
+  82B79AD8  4E800421             bctrl
+  82B79ADC  7F1EF840             cmplw cr6,r30,r31
+  82B79AE0  409AFFE4             bne cr6,0x82b79ac4
+LAB_82b79ae4:
+  82B79AE4  7FA3EB78             or r3,r29,r29
+  82B79AE8  481C1B59             bl 0x82d3b640
+  82B79AEC  7DCE7378             or r14,r14,r14
+  82B79AF0  38210080             addi r1,r1,0x80
+  82B79AF4  48186F94             b 0x82d00a88
 
 ; 82B79AF8  XRegisterThreadNotifyRoutine  (line unknown)
   82B79AF8  7D8802A6             mfspr r12,LR
   82B79AFC  48186F41             bl 0x82d00a3c
+  82B79B00  9421FF90             stwu r1,-0x70(r1)
+  82B79B04  7C7F1B78             or r31,r3,r3
+  82B79B08  7C9D2378             or r29,r4,r4
+  82B79B0C  7DAD6B78             or r13,r13,r13
+  82B79B10  3D6082EB             lis r11,-0x7d15
+  82B79B14  3BCB4748             addi r30,r11,0x4748
+  82B79B18  7FC3F378             or r3,r30,r30
+  82B79B1C  481C1B35             bl 0x82d3b650
+  82B79B20  2F1D0000             cmpwi cr6,r29,0x0
+  82B79B24  419A0024             beq cr6,0x82b79b48
+  82B79B28  3D6082EB             lis r11,-0x7d15
+  82B79B2C  394B4764             addi r10,r11,0x4764
+  82B79B30  816A0004             lwz r11,0x4(r10)
+  82B79B34  915F0000             stw r10,0x0(r31)
+  82B79B38  917F0004             stw r11,0x4(r31)
+  82B79B3C  93EB0000             stw r31,0x0(r11)
+  82B79B40  93EA0004             stw r31,0x4(r10)
+  82B79B44  48000014             b 0x82b79b58
+LAB_82b79b48:
+  82B79B48  817F0000             lwz r11,0x0(r31)
+  82B79B4C  815F0004             lwz r10,0x4(r31)
+  82B79B50  916A0000             stw r11,0x0(r10)
+  82B79B54  914B0004             stw r10,0x4(r11)
+LAB_82b79b58:
+  82B79B58  7FC3F378             or r3,r30,r30
+  82B79B5C  481C1AE5             bl 0x82d3b640
+  82B79B60  7DCE7378             or r14,r14,r14
+  82B79B64  38210070             addi r1,r1,0x70
+  82B79B68  48186F24             b 0x82d00a8c

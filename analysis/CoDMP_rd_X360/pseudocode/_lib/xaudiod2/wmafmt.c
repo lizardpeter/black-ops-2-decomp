@@ -19,31 +19,30 @@ void _WMAFormat2PCMFormat_xWMA__YAXPAU_WMAFormat_1_PAU_PCMFormat_1__Z
 }
 
 
-// 830D9CA8  PCMFormat2WMAFormat  (line unknown)
+// 830D9CA8  ?PCMFormat2WMAFormat@xWMA@@YAXPAU_PCMFormat@1@PAU_WMAFormat@1@@Z  (line unknown)
 
-/* void __cdecl xWMA::PCMFormat2WMAFormat(struct xWMA::_PCMFormat *,struct xWMA::_WMAFormat *) */
-
-void xWMA::PCMFormat2WMAFormat(_PCMFormat *param_1,_WMAFormat *param_2)
+void _PCMFormat2WMAFormat_xWMA__YAXPAU_PCMFormat_1_PAU_WMAFormat_1__Z
+               (undefined4 *param_1,undefined2 *param_2)
 
 {
-  _WMAFormat *p_Var1;
+  undefined4 *puVar1;
   longlong lVar2;
   
-  p_Var1 = param_2 + -4;
+  puVar1 = (undefined4 *)(param_2 + -2);
   lVar2 = 6;
   do {
-    p_Var1 = p_Var1 + 4;
-    *(undefined4 *)p_Var1 = 0;
+    puVar1 = puVar1 + 1;
+    *puVar1 = 0;
     lVar2 = lVar2 + -1;
   } while (lVar2 != 0);
-  *(undefined2 *)param_2 = 0;
-  *(short *)(param_2 + 2) = (short)*(undefined4 *)(param_1 + 4);
-  *(undefined4 *)(param_2 + 4) = *(undefined4 *)param_1;
-  *(undefined4 *)(param_2 + 8) = 0;
-  *(undefined2 *)(param_2 + 0xc) = 0;
-  *(short *)(param_2 + 0xe) = (short)*(undefined4 *)(param_1 + 0xc);
-  *(undefined4 *)(param_2 + 0x10) = *(undefined4 *)(param_1 + 8);
-  *(undefined2 *)(param_2 + 0x14) = 0;
+  *param_2 = 0;
+  param_2[1] = (short)param_1[1];
+  *(undefined4 *)(param_2 + 2) = *param_1;
+  *(undefined4 *)(param_2 + 4) = 0;
+  param_2[6] = 0;
+  param_2[7] = (short)param_1[3];
+  *(undefined4 *)(param_2 + 8) = param_1[2];
+  param_2[10] = 0;
   return;
 }
 

@@ -3,3 +3,60 @@
 ; 82B668E8  WideCharToMultiByte  (line unknown)
   82B668E8  7D8802A6             mfspr r12,LR
   82B668EC  4819A145             bl 0x82d00a30
+  82B668F0  9421FF70             stwu r1,-0x90(r1)
+  82B668F4  7C7B1B78             or r27,r3,r3
+  82B668F8  7CBC2B78             or r28,r5,r5
+  82B668FC  7CDF3378             or r31,r6,r6
+  82B66900  7CFA3B78             or r26,r7,r7
+  82B66904  7D1D4378             or r29,r8,r8
+  82B66908  7D5E5378             or r30,r10,r10
+  82B6690C  7DAD6B78             or r13,r13,r13
+  82B66910  2B1E0000             cmplwi cr6,r30,0x0
+  82B66914  419A000C             beq cr6,0x82b66920
+  82B66918  39600000             li r11,0x0
+  82B6691C  917E0000             stw r11,0x0(r30)
+LAB_82b66920:
+  82B66920  2B1BFDE9             cmplwi cr6,r27,0xfde9
+  82B66924  409A0028             bne cr6,0x82b6694c
+  82B66928  7FA6EB78             or r6,r29,r29
+  82B6692C  7F45D378             or r5,r26,r26
+  82B66930  7FE4FB78             or r4,r31,r31
+  82B66934  7F83E378             or r3,r28,r28
+  82B66938  4800B0B1             bl 0x82b719e8
+  82B6693C  7C7F1B78             or r31,r3,r3
+LAB_82b66940:
+  82B66940  7DCE7378             or r14,r14,r14
+  82B66944  7FE3FB78             or r3,r31,r31
+  82B66948  48000068             b 0x82b669b0
+LAB_82b6694c:
+  82B6694C  2F1FFFFF             cmpwi cr6,r31,-0x1
+  82B66950  409A0010             bne cr6,0x82b66960
+  82B66954  7F83E378             or r3,r28,r28
+  82B66958  481A1CD9             bl 0x82d08630
+  82B6695C  3BE30001             addi r31,r3,0x1
+LAB_82b66960:
+  82B66960  2F1D0000             cmpwi cr6,r29,0x0
+  82B66964  419AFFDC             beq cr6,0x82b66940
+  82B66968  2F1F0000             cmpwi cr6,r31,0x0
+  82B6696C  41980034             blt cr6,0x82b669a0
+  82B66970  7F1DF800             cmpw cr6,r29,r31
+  82B66974  4198002C             blt cr6,0x82b669a0
+  82B66978  57E7083C             rlwinm r7,r31,0x1,0x0,0x1e
+  82B6697C  7F86E378             or r6,r28,r28
+  82B66980  38A00000             li r5,0x0
+  82B66984  7FA4EB78             or r4,r29,r29
+  82B66988  7F43D378             or r3,r26,r26
+  82B6698C  481D5E05             bl 0x82d3c790
+  82B66990  2C030000             cmpwi r3,0x0
+  82B66994  4080FFAC             bge 0x82b66940
+  82B66998  481D4E79             bl 0x82d3b810
+  82B6699C  48000008             b 0x82b669a4
+LAB_82b669a0:
+  82B669A0  3860007A             li r3,0x7a
+LAB_82b669a4:
+  82B669A4  4800B00D             bl 0x82b719b0
+  82B669A8  7DCE7378             or r14,r14,r14
+  82B669AC  38600000             li r3,0x0
+LAB_82b669b0:
+  82B669B0  38210090             addi r1,r1,0x90
+  82B669B4  4819A0CC             b 0x82d00a80

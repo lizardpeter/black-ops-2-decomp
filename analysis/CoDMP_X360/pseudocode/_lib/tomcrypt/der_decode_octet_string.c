@@ -2,10 +2,80 @@
 
 // 822ACFB8  der_decode_octet_string  (line unknown)
 
-void der_decode_octet_string(void)
+void der_decode_octet_string
+               (undefined8 param_1,ulonglong param_2,ulonglong param_3,ulonglong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_26();
+  byte bVar1;
+  int iVar2;
+  ulonglong uVar3;
+  FILE *pFVar4;
+  byte *pbVar5;
+  uint *puVar6;
+  uint uVar7;
+  longlong lVar8;
+  ulonglong uVar9;
+  ulonglong uVar10;
+  
+  uVar3 = __savegprlr_26();
+  if ((uVar3 & 0xffffffff) == 0) {
+    pFVar4 = __iob_func();
+    fprintf(pFVar4 + 2,"LTC_ARGCHK \'%s\' failure on line %d of file %s\n",0xffffffff8225ad50,0x22,
+            0xffffffff8225be10);
+  }
+  if ((param_3 & 0xffffffff) == 0) {
+    pFVar4 = __iob_func();
+    fprintf(pFVar4 + 2,"LTC_ARGCHK \'%s\' failure on line %d of file %s\n",0xffffffff8225ad5c,0x23,
+            0xffffffff8225be10);
+  }
+  if ((param_4 & 0xffffffff) == 0) {
+    pFVar4 = __iob_func();
+    fprintf(pFVar4 + 2,"LTC_ARGCHK \'%s\' failure on line %d of file %s\n",0xffffffff8225b774,0x24,
+            0xffffffff8225be10);
+  }
+  if ((1 < (param_2 & 0xffffffff)) && (pbVar5 = (byte *)uVar3, (*pbVar5 & 0x1f) == 4)) {
+    bVar1 = pbVar5[1];
+    if ((bVar1 & 0x80) == 0) {
+      uVar9 = (ulonglong)bVar1 & 0x7f;
+      lVar8 = 2;
+    }
+    else {
+      uVar10 = (ulonglong)bVar1 & 0x7f;
+      if ((((bVar1 & 0x7f) == 0) || (3 < uVar10)) || ((param_2 & 0xffffffff) < uVar10 + 1))
+      goto LAB_822ad064;
+      uVar9 = 0;
+      lVar8 = 2;
+      do {
+        iVar2 = (int)lVar8;
+        lVar8 = lVar8 + 1;
+        uVar9 = (ulonglong)pbVar5[iVar2] | (uVar9 & 0xffffff) << 8;
+        uVar10 = uVar10 - 1;
+      } while (uVar10 != 0);
+    }
+    puVar6 = (uint *)param_4;
+    if (*puVar6 < uVar9) {
+      *puVar6 = (uint)uVar9;
+      __restgprlr_26(6);
+      return;
+    }
+    if ((uVar9 + lVar8 & 0xffffffff) <= (param_2 & 0xffffffff)) {
+      uVar7 = 0;
+      if (uVar9 != 0) {
+        lVar8 = lVar8 + uVar3 + -1;
+        do {
+          lVar8 = lVar8 + 1;
+          *(undefined1 *)(uVar7 + (int)param_3) = *(undefined1 *)lVar8;
+          uVar7 = uVar7 + 1;
+          uVar9 = uVar9 - 1;
+        } while (uVar9 != 0);
+      }
+      *puVar6 = uVar7;
+      __restgprlr_26(0);
+      return;
+    }
+  }
+LAB_822ad064:
+  __restgprlr_26(7);
+  return;
 }
 

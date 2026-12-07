@@ -45,12 +45,11 @@ int pkcs_1_v1_5_encode(void *param_1,size_t param_2,int param_3,uint param_4,und
         _Dst = puStack00000044 + 2;
         iVar1 = uVar4 - sStack0000001c;
         _Size = iVar1 - 3;
-        if (iStack00000024 != 2) {
-                    /* WARNING: Subroutine does not return */
-          memset(_Dst,0xff,_Size);
-        }
-        uVar2 = (**(code **)(&DAT_8565c1bc + iStack0000003c * 0x28))(_Dst,_Size,uStack00000034);
-        if (uVar2 == _Size) {
+        if (iStack00000024 == 2) {
+          uVar2 = (**(code **)(&DAT_8565c1bc + iStack0000003c * 0x28))(_Dst,_Size,uStack00000034);
+          if (uVar2 != _Size) {
+            return 9;
+          }
           for (local_28 = 0; local_28 < _Size; local_28 = local_28 + 1) {
             while (_Dst[local_28] == '\0') {
               iVar3 = (**(code **)(&DAT_8565c1bc + iStack0000003c * 0x28))
@@ -60,16 +59,16 @@ int pkcs_1_v1_5_encode(void *param_1,size_t param_2,int param_3,uint param_4,und
               }
             }
           }
-          *puStack00000044 = 0;
-          puStack00000044[1] = (char)iStack00000024;
-          puStack00000044[iVar1 + -1] = 0;
-          memcpy(puStack00000044 + iVar1,pvStack00000014,sStack0000001c);
-          *puStack0000004c = uVar4;
-          local_20 = 0;
         }
         else {
-          local_20 = 9;
+          memset(_Dst,0xff,_Size);
         }
+        *puStack00000044 = 0;
+        puStack00000044[1] = (char)iStack00000024;
+        puStack00000044[iVar1 + -1] = 0;
+        memcpy(puStack00000044 + iVar1,pvStack00000014,sStack0000001c);
+        *puStack0000004c = uVar4;
+        local_20 = 0;
       }
     }
   }

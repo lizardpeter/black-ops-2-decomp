@@ -29,6 +29,40 @@
 ; 82C31450  ?deserialize@bdTwitterUserAttribute@@UAA_NV?$bdReference@VbdByteBuffer@@@@@Z  (line unknown)
   82C31450  7D8802A6             mfspr r12,LR
   82C31454  480CF5E5             bl 0x82d00a38
+  82C31458  3BE1FF80             subi r31,r1,0x80
+  82C3145C  9421FF80             stwu r1,-0x80(r1)
+  82C31460  7C7E1B78             or r30,r3,r3
+  82C31464  909F009C             stw r4,0x9c(r31)
+  82C31468  7C9D2378             or r29,r4,r4
+  82C3146C  3B830008             addi r28,r3,0x8
+  82C31470  38A00200             li r5,0x200
+  82C31474  38800000             li r4,0x0
+  82C31478  7F83E378             or r3,r28,r28
+  82C3147C  480D0105             bl 0x82d01580
+  82C31480  389E0004             addi r4,r30,0x4
+  82C31484  807D0000             lwz r3,0x0(r29)
+  82C31488  4BFE0D39             bl 0x82c121c0
+  82C3148C  546B063E             rlwinm r11,r3,0x0,0x18,0x1f
+  82C31490  314BFFFF             subic r10,r11,0x1
+  82C31494  7D6A5910             subfe r11,r10,r11
+  82C31498  556B063F             rlwinm. r11,r11,0x0,0x18,0x1f
+  82C3149C  41820020             beq 0x82c314bc
+  82C314A0  38A00200             li r5,0x200
+  82C314A4  807D0000             lwz r3,0x0(r29)
+  82C314A8  7F84E378             or r4,r28,r28
+  82C314AC  4BFE03FD             bl 0x82c118a8
+  82C314B0  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  82C314B4  39600001             li r11,0x1
+  82C314B8  40820008             bne 0x82c314c0
+LAB_82c314bc:
+  82C314BC  39600000             li r11,0x0
+LAB_82c314c0:
+  82C314C0  557E063E             rlwinm r30,r11,0x0,0x18,0x1f
+  82C314C4  7FA3EB78             or r3,r29,r29
+  82C314C8  4B825181             bl 0x82456648
+  82C314CC  7FC3F378             or r3,r30,r30
+  82C314D0  383F0080             addi r1,r31,0x80
+  82C314D4  480CF5B4             b 0x82d00a88
 
 ; 82C314D8  __unwind$71074  (line unknown)
   82C314D8  3BECFF80             subi r31,r12,0x80

@@ -883,29 +883,100 @@ void _Stream_Thread__YAXI_Z(int param_1)
 
 // 82884720  ?Stream_Update@@YA_NXZ  (line unknown)
 // global DAT_846b8d25 846b8d25 HighGlobal char (1)
+// global DAT_846b8d2c unique:0005b800 HighGlobal undefined4 (4)
+// global DAT_846b8d30 unique:0005b800 HighGlobal undefined4 (4)
+// global DAT_846b8d28 846b8d28 HighGlobal int (4)
 
 /* WARNING: Removing unreachable block (ram,0x82884754) */
 
-undefined8 _Stream_Update__YA_NXZ(void)
+undefined1 _Stream_Update__YA_NXZ(void)
 
 {
-  if (DAT_846b8d25 != '\0') {
-    PIXBeginNamedEvent_Copy_NoVarArgs(0xffffffffffffffff,0xffffffff820ae28c);
-                    /* WARNING: Subroutine does not return */
-    _PROFC_BeginEntry__YAXXZ();
+  undefined8 in_r0;
+  char cVar1;
+  int local_540 [4];
+  undefined4 auStack_530 [321];
+  int local_2c;
+  undefined4 local_28;
+  int local_24;
+  undefined4 *local_20;
+  undefined1 local_1c;
+  undefined1 local_1b;
+  undefined4 local_18;
+  
+  if (DAT_846b8d25 == '\0') {
+    local_1c = 0;
   }
-  return 0;
+  else {
+    PIXBeginNamedEvent_Copy_NoVarArgs(0xffffffffffffffff,0xffffffff820ae28c);
+    local_18 = 0;
+    _PROFC_BeginEntry__YAXXZ();
+    local_540[0] = 0;
+    local_2c = _Stream_GetNextStreamToLoad__YAPAUstreamInfo__PAUcallbackInfo__PAH_Z
+                         (auStack_530,local_540);
+    sync(1);
+    _Stream_ProcessOpenRequests__YAXPAUcallbackInfo__PAH_Z(auStack_530,local_540);
+    sync(1);
+    if (local_2c != 0) {
+      DAT_846b8d2c = *(undefined4 *)(&DAT_846b462c + *(int *)(local_2c + 4) * 0x120);
+      DAT_846b8d30 = *(undefined4 *)(local_2c + 0x2c);
+      cVar1 = _Stream_LoadFileSynchronously__YA_NPAUstreamInfo___Z(local_2c);
+      if (cVar1 == '\0') {
+        local_28 = _Stream_GetErrorInfo__YAHXZ();
+        DAT_846b8d2c = 0;
+        DAT_846b8d30 = 0;
+      }
+      else {
+        if ((*(int *)(local_2c + 0x28) == 0) &&
+           (cVar1 = Assert_MyHandler(0xffffffff820adb30,0x371,0,0xffffffff820ae23c,
+                                     0xffffffff820ae270,*(undefined4 *)(local_2c + 0x28)),
+           cVar1 == '\0')) {
+          trapWord(0x1f,in_r0,0x16);
+        }
+        if (*(int *)(local_2c + 0x28) == 3) {
+          local_28 = 3;
+        }
+        else if (*(int *)(local_2c + 0x10) == *(int *)(local_2c + 0xc)) {
+          local_28 = 7;
+        }
+        else {
+          local_28 = 6;
+        }
+      }
+      _Stream_RemoveFromQueue__YAXPAUstreamInfo__W4stream_status__PAUcallbackInfo__PAH_Z
+                (local_2c,local_28,auStack_530,local_540);
+      local_2c = 0;
+    }
+    for (local_24 = 0; local_24 < local_540[0]; local_24 = local_24 + 1) {
+      local_20 = auStack_530 + local_24 * 5;
+      (*(code *)*local_20)
+                (auStack_530[local_24 * 5 + 1],auStack_530[local_24 * 5 + 2],
+                 auStack_530[local_24 * 5 + 3],auStack_530[local_24 * 5 + 4]);
+    }
+    if (DAT_846b8d28 == 0) {
+      DAT_846b8d2c = 0;
+      DAT_846b8d30 = 0;
+      local_1c = 0;
+      _PROFC_EndEntry__YAXXZ();
+      PIXEndNamedEvent();
+    }
+    else {
+      local_1b = 1;
+      _PROFC_EndEntry__YAXXZ();
+      PIXEndNamedEvent();
+      local_1c = local_1b;
+    }
+  }
+  return local_1c;
 }
 
 
-// 828849B8  Stream_LoadFileSynchronously  (line unknown)
+// 828849B8  ?Stream_LoadFileSynchronously@@YA_NPAUstreamInfo@@@Z  (line unknown)
 // global g_streamFrameReadSum register:00000058 HighGlobal __int64 (8)
 // global g_streamFrameReads register:0000002c HighGlobal int (4)
 // global g_streamFrameReadBytes register:0000004c HighGlobal int (4)
 
-/* bool __cdecl Stream_LoadFileSynchronously(struct streamInfo *) */
-
-bool Stream_LoadFileSynchronously(streamInfo *param_1)
+undefined8 _Stream_LoadFileSynchronously__YA_NPAUstreamInfo___Z(undefined4 *param_1)
 
 {
   int iVar1;
@@ -913,57 +984,55 @@ bool Stream_LoadFileSynchronously(streamInfo *param_1)
   int iVar2;
   char cVar4;
   int iVar3;
-  streamInfo *psStack00000014;
+  undefined4 *puStack00000014;
   int local_2c;
   undefined1 local_18 [4];
   int iStack_14;
   
-  iVar3 = *(int *)(param_1 + 0xc);
-  psStack00000014 = param_1;
+  iVar3 = param_1[3];
+  puStack00000014 = param_1;
   iVar2 = _Sys_Milliseconds__YAHXZ();
-  if (psStack00000014[0x30] == (streamInfo)0x0) {
+  if (*(char *)(puStack00000014 + 0xc) == '\0') {
     local_2c = 0;
     if (iVar3 != 0) {
-      if ((*(int *)(psStack00000014 + 0x10) != 0) &&
+      if ((puStack00000014[4] != 0) &&
          (cVar4 = Assert_MyHandler(0xffffffff820adb30,0x285,0,0xffffffff820ae29c,0xffffffff820ae2b8,
-                                   *(undefined4 *)(psStack00000014 + 0x10)), cVar4 == '\0')) {
+                                   puStack00000014[4]), cVar4 == '\0')) {
         trapWord(0x1f,in_r0,0x16);
       }
-      iVar1 = *(int *)(psStack00000014 + 8);
-      if (*(int *)(&DAT_846b4630 + *(int *)(psStack00000014 + 4) * 0x120) != iVar1) {
+      iVar1 = puStack00000014[2];
+      if (*(int *)(&DAT_846b4630 + puStack00000014[1] * 0x120) != iVar1) {
         _Stream_SeekInternal__YAXPAX_K_Z
-                  (*(undefined4 *)(&DAT_846b4620 + *(int *)(psStack00000014 + 4) * 0x120),iVar1);
-        *(int *)(&DAT_846b4630 + *(int *)(psStack00000014 + 4) * 0x120) = iVar1;
+                  (*(undefined4 *)(&DAT_846b4620 + puStack00000014[1] * 0x120),iVar1);
+        *(int *)(&DAT_846b4630 + puStack00000014[1] * 0x120) = iVar1;
       }
       cVar4 = _Stream_ReadInternal__YA_NPAX_KPAE1PA_K_Z
-                        (*(undefined4 *)(&DAT_846b4620 + *(int *)(psStack00000014 + 4) * 0x120),
-                         iVar1,*(undefined4 *)(psStack00000014 + 0x14),iVar3,local_18);
+                        (*(undefined4 *)(&DAT_846b4620 + puStack00000014[1] * 0x120),iVar1,
+                         puStack00000014[5],iVar3,local_18);
       if (cVar4 == '\0') {
-        return false;
+        return 0;
       }
       local_2c = iStack_14;
-      *(int *)(&DAT_846b4630 + *(int *)(psStack00000014 + 4) * 0x120) =
-           *(int *)(&DAT_846b4630 + *(int *)(psStack00000014 + 4) * 0x120) + iStack_14;
+      *(int *)(&DAT_846b4630 + puStack00000014[1] * 0x120) =
+           *(int *)(&DAT_846b4630 + puStack00000014[1] * 0x120) + iStack_14;
     }
     iVar3 = _Sys_Milliseconds__YAHXZ();
     g_streamFrameReadSum = g_streamFrameReadSum + ((longlong)iVar3 - (longlong)iVar2);
-    *(undefined4 *)(psStack00000014 + 0x18) = 0;
-    if ((*(int *)(psStack00000014 + 0x10) != 0) &&
+    puStack00000014[6] = 0;
+    if ((puStack00000014[4] != 0) &&
        (cVar4 = Assert_MyHandler(0xffffffff820adb30,0x2a7,0,0xffffffff820ae29c,0xffffffff820ae2b8,
-                                 *(undefined4 *)(psStack00000014 + 0x10)), cVar4 == '\0')) {
+                                 puStack00000014[4]), cVar4 == '\0')) {
       trapWord(0x1f,in_r0,0x16);
     }
-    *(int *)(psStack00000014 + 0x10) = local_2c;
+    puStack00000014[4] = local_2c;
     g_streamFrameReads = g_streamFrameReads + 1;
     g_streamFrameReadBytes = g_streamFrameReadBytes + local_2c;
   }
   else {
-    (**(code **)(psStack00000014 + 0x20))
-              (*(undefined4 *)(psStack00000014 + 0x18),*(undefined4 *)(psStack00000014 + 0x24),
-               *(undefined4 *)psStack00000014);
-    *(undefined4 *)(psStack00000014 + 0x20) = 0;
+    (*(code *)puStack00000014[8])(puStack00000014[6],puStack00000014[9],*puStack00000014);
+    puStack00000014[8] = 0;
   }
-  return true;
+  return 1;
 }
 
 
@@ -1024,28 +1093,28 @@ void _Stream_ProcessOpenRequests__YAXPAUcallbackInfo__PAH_Z(undefined4 param_1,u
 }
 
 
-// 82884E60  Stream_GetNextStreamToLoad  (line unknown)
-// global DAT_846b8d28 846b8d28 HighGlobal streamInfo * (4)
-// ptradd PTRADD 846b8d28 40 1
-// ptradd PTRADD 846b8d28 40 1
-// ptradd PTRADD 846b8d28 20 1
-// ptradd PTRADD 846b8d28 4 1
-// ptradd PTRADD 846b8d28 40 1
+// 82884E60  ?Stream_GetNextStreamToLoad@@YAPAUstreamInfo@@PAUcallbackInfo@@PAH@Z  (line unknown)
+// global DAT_846b8d28 846b8d28 HighGlobal undefined4 * (4)
+// ptradd PTRADD 846b8d28 10 4
+// ptradd PTRADD 846b8d28 10 4
+// ptradd PTRADD 846b8d28 5 4
+// ptradd PTRADD 846b8d28 1 4
+// ptradd PTRADD 846b8d28 10 4
 
-/* struct streamInfo * __cdecl Stream_GetNextStreamToLoad(struct callbackInfo *,int *) */
-
-streamInfo * Stream_GetNextStreamToLoad(callbackInfo *param_1,int *param_2)
+undefined4 *
+_Stream_GetNextStreamToLoad__YAPAUstreamInfo__PAUcallbackInfo__PAH_Z
+          (undefined4 param_1,undefined4 param_2)
 
 {
+  undefined4 *puVar1;
   undefined8 in_r0;
   char cVar2;
-  streamInfo *psVar1;
-  callbackInfo *pcStack00000014;
-  int *piStack0000001c;
+  undefined4 uStack00000014;
+  undefined4 uStack0000001c;
   int local_1c;
   
-  pcStack00000014 = param_1;
-  piStack0000001c = param_2;
+  uStack00000014 = param_1;
+  uStack0000001c = param_2;
   for (local_1c = 0;
       ((local_1c < 7 &&
        (cVar2 = _Stream_GetNext_ShouldStopWaiting__YA_NH_Z(local_1c), cVar2 == '\0')) &&
@@ -1053,30 +1122,29 @@ streamInfo * Stream_GetNextStreamToLoad(callbackInfo *param_1,int *param_2)
     _Sys_Sleep__YAXH_Z(1);
   }
   _Sys_EnterCriticalSection__YAXW4CriticalSection___Z(0x44);
-  if (DAT_846b8d28 == (streamInfo *)0x0) {
+  if (DAT_846b8d28 == (undefined4 *)0x0) {
     _Sys_LeaveCriticalSection__YAXW4CriticalSection___Z(0x44);
-    psVar1 = (streamInfo *)0x0;
+    puVar1 = (undefined4 *)0x0;
   }
   else {
-    if ((DAT_846b8d28 == (streamInfo *)0x0) &&
+    if ((DAT_846b8d28 == (undefined4 *)0x0) &&
        (cVar2 = Assert_MyHandler(0xffffffff820adb30,0x33d,0,0xffffffff820adf60,0xffffffff8200143a),
        cVar2 == '\0')) {
       trapWord(0x1f,in_r0,0x16);
     }
-    if ((*(int *)(DAT_846b8d28 + 0x28) != 1) &&
+    if ((DAT_846b8d28[10] != 1) &&
        (cVar2 = Assert_MyHandler(0xffffffff820adb30,0x33f,0,0xffffffff820ae2f0,0xffffffff820ae324,
-                                 *(undefined4 *)(DAT_846b8d28 + 0x28)), cVar2 == '\0')) {
+                                 DAT_846b8d28[10]), cVar2 == '\0')) {
       trapWord(0x1f,in_r0,0x16);
     }
     _Com_Printf__YAXHPBDZZ
-              (0x30,0xffffffff820ae2d4,*(undefined4 *)DAT_846b8d28,
-               (ulonglong)*(uint *)(DAT_846b8d28 + 4) * 0x120 + -0x7b94bae0,
-               *(undefined4 *)(DAT_846b8d28 + 0x14));
-    *(undefined4 *)(DAT_846b8d28 + 0x28) = 2;
-    psVar1 = DAT_846b8d28;
+              (0x30,0xffffffff820ae2d4,*DAT_846b8d28,
+               (ulonglong)(uint)DAT_846b8d28[1] * 0x120 + -0x7b94bae0,DAT_846b8d28[5]);
+    DAT_846b8d28[10] = 2;
+    puVar1 = DAT_846b8d28;
     _Sys_LeaveCriticalSection__YAXW4CriticalSection___Z(0x44);
   }
-  return psVar1;
+  return puVar1;
 }
 
 

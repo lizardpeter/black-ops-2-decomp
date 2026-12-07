@@ -30,11 +30,82 @@ void png_safecat(int param_1,uint param_2,uint param_3,char *param_4)
 
 // 825C40C0  png_format_number  (line unknown)
 
-void png_format_number(void)
+void png_format_number(undefined8 param_1,longlong param_2,undefined8 param_3,ulonglong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  ulonglong uVar1;
+  longlong lVar2;
+  uint uVar3;
+  ulonglong uVar4;
+  ulonglong uVar5;
+  int iVar6;
+  undefined4 uVar7;
+  int iVar8;
+  bool bVar9;
+  int iVar10;
+  
+  iVar8 = (int)param_3;
+  uVar7 = (undefined4)((ulonglong)param_3 >> 0x20);
+  uVar4 = __savegprlr_27();
+  iVar10 = 0;
+  iVar6 = 1;
+  bVar9 = false;
+  uVar5 = param_2 - 1;
+  *(undefined1 *)uVar5 = 0;
+  if ((uVar4 & 0xffffffff) < (uVar5 & 0xffffffff)) {
+    do {
+      if (((param_4 & 0xffffffff) == 0) && (iVar6 <= iVar10)) break;
+      lVar2 = CONCAT44(uVar7,iVar8);
+      if ((lVar2 - 1U & 0xffffffff) < 5) {
+        uVar3 = (uint)param_4;
+        if ((int)(lVar2 - 1U) != 0) {
+          if (lVar2 != 2) {
+            if (lVar2 != 3) {
+              if (lVar2 != 4) {
+                iVar6 = 5;
+                if ((bVar9) || (param_4 != (((param_4 & 0xffffffff) / 10) * 10 & 0xfffffffe))) {
+                  bVar9 = true;
+                  uVar5 = uVar5 - 1;
+                  *(char *)uVar5 =
+                       "0123456789ABCDEF"[uVar3 + (int)((param_4 & 0xffffffff) / 10) * -10];
+                }
+                param_4 = (param_4 & 0xffffffff) / 10;
+                goto LAB_825c41d8;
+              }
+              iVar6 = 2;
+            }
+            param_4 = (param_4 & 0xffffffff) >> 4;
+            uVar5 = uVar5 - 1;
+            *(char *)uVar5 = "0123456789ABCDEF"[uVar3 & 0xf];
+            goto LAB_825c41d8;
+          }
+          iVar6 = 2;
+        }
+        uVar1 = param_4 & 0xffffffff;
+        param_4 = (param_4 & 0xffffffff) / 10;
+        uVar5 = uVar5 - 1;
+        *(char *)uVar5 = "0123456789ABCDEF"[uVar3 + (int)(uVar1 / 10) * -10];
+      }
+      else {
+        param_4 = 0;
+      }
+LAB_825c41d8:
+      iVar10 = iVar10 + 1;
+      if ((iVar8 == 5) && (iVar10 == 5)) {
+        if ((uVar5 & 0xffffffff) <= (uVar4 & 0xffffffff)) break;
+        if (bVar9) {
+          uVar5 = uVar5 - 1;
+          *(undefined1 *)uVar5 = 0x2e;
+        }
+        else if (param_4 == 0) {
+          uVar5 = uVar5 - 1;
+          *(undefined1 *)uVar5 = 0x30;
+        }
+      }
+    } while ((uVar4 & 0xffffffff) < (uVar5 & 0xffffffff));
+  }
+  __restgprlr_27();
+  return;
 }
 
 
@@ -56,11 +127,26 @@ void png_warning_parameter_unsigned(longlong param_1,uint param_2)
 
 // 825C4290  png_warning_parameter_signed  (line unknown)
 
-void png_warning_parameter_signed(void)
+void png_warning_parameter_signed
+               (undefined8 param_1,ulonglong param_2,undefined8 param_3,int param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  longlong lVar1;
+  undefined1 *puVar2;
+  undefined1 auStack_40 [24];
+  undefined1 auStack_28 [40];
+  
+  lVar1 = __savegprlr_29();
+  puVar2 = (undefined1 *)png_format_number(&stack0x00000000 + -0x40,&stack0x00000000 + -0x28);
+  if ((param_4 < 0) && (&stack0x00000000 + -0x40 < puVar2)) {
+    puVar2 = puVar2 + -1;
+    *puVar2 = 0x2d;
+  }
+  if ((0 < (int)param_2) && ((int)param_2 < 9)) {
+    png_safecat((param_2 & 0x7ffffff) * 0x20 + lVar1 + -0x20,0x20,0,puVar2);
+  }
+  __restgprlr_29();
+  return;
 }
 
 
@@ -318,6 +404,24 @@ void png_chunk_error(ulonglong param_1,undefined8 param_2)
   if ((param_1 & 0xffffffff) == 0) {
                     /* WARNING: Subroutine does not return */
     png_error();
+  }
+  png_format_buffer(param_1,auStack_70,param_2);
+                    /* WARNING: Subroutine does not return */
+  png_error(param_1,auStack_70);
+}
+
+
+// 825C47D0  png_chunk_benign_error  (line unknown)
+
+void png_chunk_benign_error(int param_1,undefined8 param_2)
+
+{
+  undefined1 auStack_70 [96];
+  
+  if ((*(uint *)(param_1 + 0x570) & 0x800000) != 0) {
+    png_format_buffer(param_1,auStack_70,param_2);
+    png_warning(param_1,auStack_70);
+    return;
   }
   png_format_buffer(param_1,auStack_70,param_2);
                     /* WARNING: Subroutine does not return */

@@ -26,35 +26,31 @@ void __1bdHMacSHA1__UAA_XZ(undefined4 *param_1)
 }
 
 
-// 82D2DDB0  process  (line unknown)
+// 82D2DDB0  ?process@bdHMacSHA1@@UAA_NQBEI@Z  (line unknown)
 
-/* public: virtual bool __cdecl bdHMacSHA1::process(unsigned char const * const,unsigned int) */
-
-bool __thiscall bdHMacSHA1::process(bdHMacSHA1 *this,uchar *param_1,uint param_2)
+undefined8 _process_bdHMacSHA1__UAA_NQBEI_Z(void)
 
 {
-  return true;
+  return 1;
 }
 
 
 // 82D2DDB8  ?getData@bdHMacSHA1@@UAA_NPAEAAI@Z  (line unknown)
 
-void _getData_bdHMacSHA1__UAA_NPAEAAI_Z(undefined8 param_1,void *param_2,size_t *param_3)
+undefined8 _getData_bdHMacSHA1__UAA_NPAEAAI_Z(undefined8 param_1,void *param_2,size_t *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
   memset(param_2,0,*param_3);
+  return 1;
 }
 
 
-// 82D2DDE8  bdHMacSHA1  (line unknown)
+// 82D2DDE8  ??0bdHMacSHA1@@QAA@QBEI@Z  (line unknown)
 
-/* public: __cdecl bdHMacSHA1::bdHMacSHA1(unsigned char const * const,unsigned int) */
-
-void __thiscall bdHMacSHA1::bdHMacSHA1(bdHMacSHA1 *this,uchar *param_1,uint param_2)
+void __0bdHMacSHA1__QAA_QBEI_Z(undefined4 *param_1)
 
 {
-  *(undefined ***)this = &_vftable_;
+  *param_1 = &bdHMacSHA1::_vftable_;
   return;
 }
 

@@ -157,15 +157,13 @@ undefined4 _SV_PacketAnalyze_IsPacketDataNetworkData__YA_NW4ClientNum_t___Z(void
 }
 
 
-// 828C2CD8  SV_PacketAnalyze_PacketIsNetworkBound  (line unknown)
+// 828C2CD8  ?SV_PacketAnalyze_PacketIsNetworkBound@@YAX_N@Z  (line unknown)
 // global g_networkBoundData 84770089 HighGlobal bool (1)
 
-/* void __cdecl SV_PacketAnalyze_PacketIsNetworkBound(bool) */
-
-void SV_PacketAnalyze_PacketIsNetworkBound(bool param_1)
+void _SV_PacketAnalyze_PacketIsNetworkBound__YAX_N_Z(undefined1 param_1)
 
 {
-  g_networkBoundData = param_1;
+  g_networkBoundData = (bool)param_1;
   return;
 }
 
@@ -375,18 +373,17 @@ void _SV_PacketAnalyze_DataIsUnknown__YAXW4ClientNum_t__PAUmsg_t___Z
 }
 
 
-// 828C3178  SV_PacketAnalyze_DataIsHeader  (line unknown)
+// 828C3178  ?SV_PacketAnalyze_DataIsHeader@@YAXW4ClientNum_t@@PAUmsg_t@@@Z  (line unknown)
 
-/* void __cdecl SV_PacketAnalyze_DataIsHeader(enum ClientNum_t,struct msg_t *) */
-
-void SV_PacketAnalyze_DataIsHeader(ClientNum_t param_1,msg_t *param_2)
+void _SV_PacketAnalyze_DataIsHeader__YAXW4ClientNum_t__PAUmsg_t___Z
+               (undefined4 param_1,undefined4 param_2)
 
 {
-  ClientNum_t CStack00000014;
-  msg_t *pmStack0000001c;
+  undefined4 uStack00000014;
+  undefined4 uStack0000001c;
   
-  CStack00000014 = param_1;
-  pmStack0000001c = param_2;
+  uStack00000014 = param_1;
+  uStack0000001c = param_2;
   _SV_PacketAnalyze_DataIsType__YAXW4ClientNum_t__PAUmsg_t__W4PacketModeList___Z(param_1,param_2,1);
   return;
 }
@@ -1080,12 +1077,151 @@ undefined * _SV_GetEntityTypeString__YAPBDH_Z(uint param_1)
 
 
 // 828C4058  ?SV_PacketAnalyze_AnalyzePacketData@@YAXW4ClientNum_t@@PBUmsg_t@@@Z  (line unknown)
+// global com_maxclients 843a5434 HighGlobal dvar_t * (4)
+// global sv_debugPacketContents 84733e1c HighGlobal dvar_t * (4)
+// global DAT_834c72e8 834c72e8 HighGlobal int (4)
+// global DAT_84715940 84715940 HighGlobal int (4)
+// global DAT_84770080 84770080 HighGlobal float (4)
 
-void _SV_PacketAnalyze_AnalyzePacketData__YAXW4ClientNum_t__PBUmsg_t___Z(void)
+void _SV_PacketAnalyze_AnalyzePacketData__YAXW4ClientNum_t__PBUmsg_t___Z
+               (undefined8 param_1,int param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined4 uVar1;
+  ulonglong in_r0;
+  uint uVar3;
+  uint uVar4;
+  undefined8 uVar2;
+  char cVar5;
+  char cVar6;
+  uint uVar7;
+  int iVar8;
+  double dVar9;
+  char *local_50;
+  int local_4c;
+  int local_44;
+  uint local_40;
+  int local_3c;
+  
+  uVar3 = __savegprlr_29();
+  uVar4 = _Dvar_GetInt__YAHPBUdvar_t___Z(com_maxclients);
+  if (uVar4 <= uVar3) {
+    uVar2 = _Dvar_GetInt__YAHPBUdvar_t___Z(com_maxclients);
+    cVar5 = Assert_MyHandler(0xffffffff820c63f0,0x2f3,0,0xffffffff82056ce0,0xffffffff82056d28,uVar3,
+                             uVar2);
+    if (cVar5 == '\0') {
+      trapWord(0x1f,in_r0,0x16);
+    }
+  }
+  cVar5 = _Dvar_GetBool__YA_NPBUdvar_t___Z(sv_debugPacketContents);
+  if ((cVar5 != '\0') ||
+     (((DAT_834c72e8 < *(int *)(param_2 + 0x14) &&
+       (*(int *)(DAT_84715940 + uVar3 * 0x4e180 + 0x2f9f0) < 999)) &&
+      (*(int *)(DAT_84715940 + uVar3 * 0x4e180) == 5)))) {
+    DAT_834c72e8 = *(int *)(param_2 + 0x14);
+    _Com_Printf__YAXHPBDZZ(0x1a,0xffffffff820c69cc,DAT_84715940 + uVar3 * 0x4e180 + 0x5590);
+    uVar4 = _MSG_GetUsedBitCount__YAHPBUmsg_t___Z(param_2);
+    for (local_4c = 0; local_4c < 0x14; local_4c = local_4c + 1) {
+      if ((*(int *)(&DAT_847922f0 + local_4c * 4 + uVar3 * 0x50) != 0) && (local_4c != 0x11)) {
+        uVar7 = *(int *)(&DAT_847922f0 + local_4c * 4 + uVar3 * 0x50) * 100;
+        trapWord(6,(ulonglong)uVar4,0);
+        trapWord(5,(ulonglong)uVar4 &
+                   ~((((ulonglong)uVar7 & 0x7fffffff) << 1 | (ulonglong)(uVar7 >> 0x1f)) - 1),0xffff
+                );
+        iVar8 = *(int *)(&DAT_847922f0 + local_4c * 4 + uVar3 * 0x50);
+        uVar1 = *(undefined4 *)(&DAT_847922f0 + local_4c * 4 + uVar3 * 0x50);
+        uVar2 = _SV_PacketAnalyze_GetPacketDataTypeName__YAPBDH_Z(local_4c);
+        _Com_Printf__YAXHPBDZZ
+                  (0x1a,0xffffffff820c69ac,uVar2,uVar1,iVar8 / 8,(int)uVar7 / (int)uVar4);
+      }
+    }
+    local_50 = "";
+    _Com_Printf__YAXHPBDZZ(0x1a,0xffffffff820c6948);
+    dVar9 = (double)DAT_84770080;
+    iVar8 = DAT_84715940 + uVar3 * 0x4e180;
+    uVar1 = *(undefined4 *)(param_2 + 0x14);
+    uVar2 = _Sys_Milliseconds__YAHXZ();
+    _Com_Printf__YAXHPBDZZ(0x1a,0xffffffff820c6908,uVar2,uVar1,iVar8 + 0x5590,dVar9);
+    for (local_40 = 0; (int)local_40 < 0x16; local_40 = local_40 + 1) {
+      if (0x11 < local_40) {
+LAB_828c44bc:
+        cVar6 = Assert_MyHandler(0xffffffff820c63f0,0x34b,0,0xffffffff8200143a,0xffffffff820c6810);
+        if (cVar6 == '\0') {
+          trapWord(0x1f,in_r0,0x16);
+        }
+        goto LAB_828c44f0;
+      }
+      in_r0 = ZEXT48((&switchD_828c4390::switchdataD_828c4394)[local_40]);
+      switch(local_40) {
+      case 0:
+        local_50 = "Entity deltas";
+        break;
+      case 1:
+        local_50 = "New entities";
+        break;
+      case 2:
+        local_50 = "Removed entities";
+        break;
+      default:
+        goto LAB_828c434c;
+      case 4:
+        local_50 = "Temp entity";
+        break;
+      case 6:
+        local_50 = "Client deltas";
+        break;
+      case 7:
+        local_50 = "New clients";
+        break;
+      case 8:
+        local_50 = "Removed clients";
+        break;
+      case 10:
+        local_50 = "Actor deltas";
+        break;
+      case 0xb:
+        local_50 = "New actors";
+        break;
+      case 0xc:
+        local_50 = "Removed actors";
+        break;
+      case 0xe:
+        local_50 = "Playerstate deltas";
+        break;
+      case 0xf:
+        local_50 = "Playerstate nodelta";
+        break;
+      case 0x10:
+        local_50 = "Server commands";
+        break;
+      case 0x11:
+        local_50 = "VOIP data";
+        goto LAB_828c44bc;
+      }
+LAB_828c44f0:
+      _Com_Printf__YAXHPBDZZ
+                (0x1a,0xffffffff820c6800,local_50,(&g_bitsSent)[uVar3 * 0x16 + local_40]);
+LAB_828c434c:
+    }
+    for (local_44 = 0; local_44 < 0x26; local_44 = local_44 + 1) {
+      uVar2 = _SV_GetEntityTypeString__YAPBDH_Z(local_44);
+      _Com_Printf__YAXHPBDZZ(0x1a,0xffffffff820c67cc,uVar2);
+      if (cVar5 != '\0') {
+        for (local_3c = 0; local_3c < 0xdf; local_3c = local_3c + 1) {
+          if ((&currentSnapshotNetworkEntityFieldsChanged)[local_44 * 0xdf + local_3c] !=
+              (uint *)0x0) {
+            _Com_Printf__YAXHPBDZZ
+                      (0x1a,0xffffffff820c67c4,local_3c,
+                       (&currentSnapshotNetworkEntityFieldsChanged)[local_44 * 0xdf + local_3c]);
+          }
+        }
+      }
+    }
+    _Com_Printf__YAXHPBDZZ(0x1a,0xffffffff820c6760);
+  }
+  XMemSet((ulonglong)uVar3 * 0x50 + -0x7b86dd10,0,0x50);
+  __restgprlr_29();
+  return;
 }
 
 
@@ -3285,40 +3421,31 @@ void _SV_PacketAnalyze_AddVOIPReadBits__YAXH_Z(int param_1)
 }
 
 
-// 828C9810  SV_PacketAnalyze_GetVOIPWrittenBits  (line unknown)
-// global DAT_84754d50 84754d50 HighGlobal int (4)
+// 828C9810  ?SV_PacketAnalyze_GetVOIPWrittenBits@@YAHXZ  (line unknown)
+// global DAT_84754d50 84754d50 HighGlobal undefined4 (4)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* int __cdecl SV_PacketAnalyze_GetVOIPWrittenBits(void) */
-
-int SV_PacketAnalyze_GetVOIPWrittenBits(void)
+undefined4 _SV_PacketAnalyze_GetVOIPWrittenBits__YAHXZ(void)
 
 {
   return DAT_84754d50;
 }
 
 
-// 828C9820  SV_PacketAnalyze_GetVOIPReadBits  (line unknown)
-// global DAT_84792234 84792234 HighGlobal int (4)
+// 828C9820  ?SV_PacketAnalyze_GetVOIPReadBits@@YAHXZ  (line unknown)
+// global DAT_84792234 84792234 HighGlobal undefined4 (4)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* int __cdecl SV_PacketAnalyze_GetVOIPReadBits(void) */
-
-int SV_PacketAnalyze_GetVOIPReadBits(void)
+undefined4 _SV_PacketAnalyze_GetVOIPReadBits__YAHXZ(void)
 
 {
   return DAT_84792234;
 }
 
 
-// 828C9830  SV_PacketAnalyze_ClearVoipBits  (line unknown)
+// 828C9830  ?SV_PacketAnalyze_ClearVoipBits@@YAXXZ  (line unknown)
 // global DAT_84754d50 84754d50 HighGlobal undefined4 (4)
 // global DAT_84792234 84792234 HighGlobal undefined4 (4)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* void __cdecl SV_PacketAnalyze_ClearVoipBits(void) */
-
-void SV_PacketAnalyze_ClearVoipBits(void)
+void _SV_PacketAnalyze_ClearVoipBits__YAXXZ(void)
 
 {
   DAT_84754d50 = 0;
@@ -3338,26 +3465,20 @@ void _SV_PacketAnalyze_AddDemoUploadBits__YAXH_Z(int param_1)
 }
 
 
-// 828C9870  SV_PacketAnalyze_GetDemoUploadBits  (line unknown)
-// global DAT_84792c54 84792c54 HighGlobal int (4)
+// 828C9870  ?SV_PacketAnalyze_GetDemoUploadBits@@YAHXZ  (line unknown)
+// global DAT_84792c54 84792c54 HighGlobal undefined4 (4)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* int __cdecl SV_PacketAnalyze_GetDemoUploadBits(void) */
-
-int SV_PacketAnalyze_GetDemoUploadBits(void)
+undefined4 _SV_PacketAnalyze_GetDemoUploadBits__YAHXZ(void)
 
 {
   return DAT_84792c54;
 }
 
 
-// 828C9880  SV_PacketAnalyze_ClearDemoUploadBits  (line unknown)
+// 828C9880  ?SV_PacketAnalyze_ClearDemoUploadBits@@YAXXZ  (line unknown)
 // global DAT_84792c54 84792c54 HighGlobal undefined4 (4)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* void __cdecl SV_PacketAnalyze_ClearDemoUploadBits(void) */
-
-void SV_PacketAnalyze_ClearDemoUploadBits(void)
+void _SV_PacketAnalyze_ClearDemoUploadBits__YAXXZ(void)
 
 {
   DAT_84792c54 = 0;
@@ -3365,11 +3486,9 @@ void SV_PacketAnalyze_ClearDemoUploadBits(void)
 }
 
 
-// 828C9890  SV_PacketAnalyze_AddClientUploadBits  (line unknown)
+// 828C9890  ?SV_PacketAnalyze_AddClientUploadBits@@YAXW4ClientNum_t@@H@Z  (line unknown)
 
-/* void __cdecl SV_PacketAnalyze_AddClientUploadBits(enum ClientNum_t,int) */
-
-void SV_PacketAnalyze_AddClientUploadBits(ClientNum_t param_1,int param_2)
+void _SV_PacketAnalyze_AddClientUploadBits__YAXW4ClientNum_t__H_Z(int param_1,int param_2)
 
 {
   *(int *)(&DAT_8477ea58 + param_1 * 4) = *(int *)(&DAT_8477ea58 + param_1 * 4) + param_2;
@@ -3377,23 +3496,18 @@ void SV_PacketAnalyze_AddClientUploadBits(ClientNum_t param_1,int param_2)
 }
 
 
-// 828C98D0  SV_PacketAnalyze_GetClientUploadBits  (line unknown)
+// 828C98D0  ?SV_PacketAnalyze_GetClientUploadBits@@YAHW4ClientNum_t@@@Z  (line unknown)
 
-/* int __cdecl SV_PacketAnalyze_GetClientUploadBits(enum ClientNum_t) */
-
-int SV_PacketAnalyze_GetClientUploadBits(ClientNum_t param_1)
+undefined4 _SV_PacketAnalyze_GetClientUploadBits__YAHW4ClientNum_t___Z(int param_1)
 
 {
-  return *(int *)(&DAT_8477ea58 + param_1 * 4);
+  return *(undefined4 *)(&DAT_8477ea58 + param_1 * 4);
 }
 
 
-// 828C98F0  SV_PacketAnalyze_ClearClientUploadBits  (line unknown)
+// 828C98F0  ?SV_PacketAnalyze_ClearClientUploadBits@@YAXXZ  (line unknown)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* void __cdecl SV_PacketAnalyze_ClearClientUploadBits(void) */
-
-void SV_PacketAnalyze_ClearClientUploadBits(void)
+void _SV_PacketAnalyze_ClearClientUploadBits__YAXXZ(void)
 
 {
   XMemSet(0xffffffff8477ea58,0,0x48);
@@ -3401,13 +3515,10 @@ void SV_PacketAnalyze_ClearClientUploadBits(void)
 }
 
 
-// 828C9920  SV_PacketAnalyze_GetUserHighlightTime  (line unknown)
+// 828C9920  ?SV_PacketAnalyze_GetUserHighlightTime@@YAHXZ  (line unknown)
 // global snapshotProfile_userHighlightTime 847928d4 HighGlobal int (4)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* int __cdecl SV_PacketAnalyze_GetUserHighlightTime(void) */
-
-int SV_PacketAnalyze_GetUserHighlightTime(void)
+int _SV_PacketAnalyze_GetUserHighlightTime__YAHXZ(void)
 
 {
   return snapshotProfile_userHighlightTime;

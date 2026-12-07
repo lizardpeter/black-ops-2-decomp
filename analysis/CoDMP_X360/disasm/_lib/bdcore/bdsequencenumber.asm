@@ -136,7 +136,7 @@ LAB_82d2dc24:
   82D2DCA0  556307FE             rlwinm r3,r11,0x0,0x1f,0x1f
   82D2DCA4  4E800020             blr
 
-; 82D2DCA8  operator<  (line unknown)
+; 82D2DCA8  ??MbdSequenceNumber@@QBA_NABV0@@Z  (line unknown)
   82D2DCA8  81630000             lwz r11,0x0(r3)
   82D2DCAC  81440000             lwz r10,0x0(r4)
   82D2DCB0  7D2A5810             subfc r9,r10,r11
@@ -156,7 +156,7 @@ LAB_82d2dc24:
   82D2DCE0  5563063E             rlwinm r3,r11,0x0,0x18,0x1f
   82D2DCE4  4E800020             blr
 
-; 82D2DCE8  operator==  (line unknown)
+; 82D2DCE8  ??8bdSequenceNumber@@QBA_NABV0@@Z  (line unknown)
   82D2DCE8  81630000             lwz r11,0x0(r3)
   82D2DCEC  81440000             lwz r10,0x0(r4)
   82D2DCF0  7D6B5050             subf r11,r11,r10

@@ -63,11 +63,9 @@ void _prvMCLMSPredictorPred_I32_C_xWMA__YAXPAUCAudioObject_1_PAUMCLMSPredictor_1
 }
 
 
-// 83115118  prvFreeLMSPredictor  (line unknown)
+// 83115118  ?prvFreeLMSPredictor@xWMA@@YAXPAULMSPredictor@1@@Z  (line unknown)
 
-/* void __cdecl xWMA::prvFreeLMSPredictor(struct xWMA::LMSPredictor *) */
-
-void xWMA::prvFreeLMSPredictor(LMSPredictor *param_1)
+void _prvFreeLMSPredictor_xWMA__YAXPAULMSPredictor_1__Z(void)
 
 {
   return;

@@ -17,43 +17,451 @@ void _setup_vel_custom_pulse_sum_angular__QAAXMMM_Z
 }
 
 
-// 82C0E3F0  mul_L  (line unknown)
+// 82C0E3F0  ?mul_L@rbint@@SA?BVphys_vec3@@PBVrigid_body@@ABV2@@Z  (line unknown)
 
-/* public: static class phys_vec3 const __cdecl rbint::mul_L(class rigid_body const *,class
-   phys_vec3 const &) */
-
-void rbint::mul_L(rigid_body *param_1,phys_vec3 *param_2)
+void _mul_L_rbint__SA_BVphys_vec3__PBVrigid_body__ABV2__Z
+               (undefined8 param_1,int param_2,float *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savefpr_27(param_1,param_2);
+  float fVar1;
+  float fVar2;
+  float fVar3;
+  float fVar4;
+  float fVar5;
+  float fVar6;
+  float fVar7;
+  float fVar8;
+  float fVar9;
+  float fVar10;
+  float fVar11;
+  float *pfVar12;
+  
+  pfVar12 = (float *)__savefpr_27();
+  fVar1 = param_3[1];
+  fVar2 = *(float *)(param_2 + 0x34);
+  fVar3 = param_3[2];
+  fVar4 = *param_3;
+  fVar5 = *(float *)(param_2 + 0x38);
+  fVar6 = *(float *)(param_2 + 0x44);
+  fVar7 = *(float *)(param_2 + 0x48);
+  fVar8 = *(float *)(param_2 + 0x54);
+  fVar9 = *(float *)(param_2 + 0x58);
+  fVar10 = (fVar5 * fVar3 + *(float *)(param_2 + 0x30) * fVar4 + fVar2 * fVar1) /
+           *(float *)(param_2 + 0x70);
+  fVar11 = (fVar4 * *(float *)(param_2 + 0x40) +
+           *(float *)(param_2 + 0x44) * fVar1 + *(float *)(param_2 + 0x48) * fVar3) /
+           *(float *)(param_2 + 0x74);
+  fVar1 = (fVar4 * *(float *)(param_2 + 0x50) +
+          *(float *)(param_2 + 0x54) * fVar1 + *(float *)(param_2 + 0x58) * fVar3) /
+          *(float *)(param_2 + 0x78);
+  *pfVar12 = *(float *)(param_2 + 0x30) * fVar10 + *(float *)(param_2 + 0x40) * fVar11 +
+             *(float *)(param_2 + 0x50) * fVar1;
+  pfVar12[1] = fVar2 * fVar10 + fVar6 * fVar11 + fVar8 * fVar1;
+  pfVar12[2] = fVar5 * fVar10 + fVar7 * fVar11 + fVar9 * fVar1;
+  __restfpr_27();
+  return;
 }
 
 
-// 82C0E4F0  setup_constraint  (line unknown)
+// 82C0E4F0  ?setup_constraint@rigid_body_constraint_custom_orientation@@QAAXPAVpulse_sum_constraint_solver@@M@Z  (line unknown)
+// global g_physics_system 84f15e74 HighGlobal physics_system * (4)
+// global DAT_82ec1900 82ec1900 HighGlobal float (4)
+// ptradd PTRADD 84f15e74 2480 1
+// ptradd PTRADD 84f15e74 2476 1
+// ptradd PTRADD 84f15e74 2476 1
 
-/* public: void __cdecl rigid_body_constraint_custom_orientation::setup_constraint(class
-   pulse_sum_constraint_solver *,float) */
+/* WARNING: Restarted to delay deadcode elimination for space: stack */
 
-void __thiscall
-rigid_body_constraint_custom_orientation::setup_constraint
-          (rigid_body_constraint_custom_orientation *this,pulse_sum_constraint_solver *param_1,
-          float param_2)
+void _setup_constraint_rigid_body_constraint_custom_orientation__QAAXPAVpulse_sum_constraint_solver__M_Z
+               (undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_26((double)param_2,this,param_1);
+  float fVar1;
+  int iVar2;
+  int iVar3;
+  int *piVar4;
+  int iVar5;
+  float *pfVar6;
+  int iVar7;
+  ulonglong uVar8;
+  physics_system *ppVar9;
+  undefined8 uVar10;
+  undefined8 uVar11;
+  double dVar12;
+  double extraout_f1;
+  double dVar13;
+  double dVar14;
+  double dVar15;
+  double dVar16;
+  double dVar17;
+  double dVar18;
+  float local_a0;
+  float local_9c;
+  float local_98;
+  float local_90;
+  float fStack_8c;
+  undefined8 local_88;
+  undefined8 local_80;
+  undefined8 local_78;
+  
+  __savegprlr_26();
+  piVar4 = (int *)__savefpr_26();
+  uVar8 = (ulonglong)(uint)piVar4[1];
+  iVar2 = *piVar4;
+  dVar18 = 0.0;
+  dVar15 = 1.0;
+  iVar7 = iVar2 + 0x30;
+  dVar16 = 10000000.0;
+  dVar17 = -10000000.0;
+  dVar14 = extraout_f1;
+  if (0.0 < (float)piVar4[9]) {
+    dVar13 = (double)((float)piVar4[9] * 10.0);
+    iVar5 = _create_pulse_sum_angular_pulse_sum_constraint_solver__QAAPAVpulse_sum_angular__QAVrigid_body__ABVphys_vec3__011QAVpulse_sum_cache___Z
+                      (param_2,iVar2,iVar2 + 0x50,uVar8,uVar8 + 0x50,iVar2 + 0x40,piVar4 + 3);
+    dVar13 = (double)(float)(dVar13 * dVar14);
+    *(float *)(iVar5 + 0x60) = (float)dVar17;
+    *(float *)(iVar5 + 100) = (float)dVar16;
+    *(float *)(iVar5 + 0x6c) = (float)dVar18;
+    *(float *)(iVar5 + 0x70) = (float)dVar18;
+    *(float *)(iVar5 + 0x74) = (float)(dVar15 / dVar13);
+    *(float *)(iVar5 + 0x78) = (float)(dVar15 / dVar13) + *(float *)(iVar5 + 0x78);
+    iVar5 = _create_pulse_sum_angular_pulse_sum_constraint_solver__QAAPAVpulse_sum_angular__QAVrigid_body__ABVphys_vec3__011QAVpulse_sum_cache___Z
+                      (param_2,*piVar4,iVar2 + 0x50,piVar4[1],uVar8 + 0x50,iVar7,piVar4 + 4);
+    *(float *)(iVar5 + 0x60) = (float)dVar17;
+    *(float *)(iVar5 + 100) = (float)dVar16;
+    *(float *)(iVar5 + 0x6c) = (float)dVar18;
+    *(float *)(iVar5 + 0x70) = (float)dVar18;
+    *(float *)(iVar5 + 0x74) = (float)(dVar15 / dVar13);
+    *(float *)(iVar5 + 0x78) = (float)(dVar15 / dVar13) + *(float *)(iVar5 + 0x78);
+  }
+  if ((dVar18 < (double)(float)piVar4[10]) && (dVar18 < (double)(float)piVar4[0xb])) {
+    iVar5 = *piVar4;
+    if ((*(uint *)(iVar5 + 0xfc) & 0x100) != 0) {
+      ppVar9 = *(physics_system **)(g_physics_system + 0x9b0);
+      dVar13 = dVar18;
+      if (g_physics_system + 0x9ac != ppVar9) {
+        do {
+          if (ppVar9 + 8 != (physics_system *)0x0) {
+            iVar3 = *(int *)(ppVar9 + 8);
+            if ((iVar3 == iVar5) && (pfVar6 = *(float **)(ppVar9 + 0x14), pfVar6 != (float *)0x0)) {
+              uVar11 = *(undefined8 *)(*(int *)(ppVar9 + 0xc) + 0x90);
+              uVar10 = *(undefined8 *)(*(int *)(ppVar9 + 0xc) + 0x98);
+              local_90 = (float)((ulonglong)*(undefined8 *)(iVar3 + 0x90) >> 0x20);
+              fStack_8c = (float)*(undefined8 *)(iVar3 + 0x90);
+              local_88._0_4_ = (float)((ulonglong)*(undefined8 *)(iVar3 + 0x98) >> 0x20);
+              local_80._0_4_ = (float)((ulonglong)uVar11 >> 0x20);
+              local_80._4_4_ = (float)uVar11;
+              local_78._0_4_ = (float)((ulonglong)uVar10 >> 0x20);
+              fVar1 = local_88._0_4_ - local_78._0_4_;
+              fStack_8c = fStack_8c - local_80._4_4_;
+              local_90 = local_90 - local_80._0_4_;
+              do {
+                dVar12 = ABS((double)(*pfVar6 * local_90 + pfVar6[2] * fVar1 + pfVar6[1] * fStack_8c
+                                     ));
+                if (dVar13 < dVar12) {
+                  dVar13 = dVar12;
+                }
+                pfVar6 = (float *)pfVar6[0xc];
+                local_88 = *(undefined8 *)(iVar3 + 0x98);
+                local_80 = uVar11;
+                local_78 = uVar10;
+              } while (pfVar6 != (float *)0x0);
+            }
+          }
+          ppVar9 = *(physics_system **)(ppVar9 + 4);
+        } while (g_physics_system + 0x9ac != ppVar9);
+      }
+      if ((double)DAT_82ec1900 < dVar13) {
+        dVar13 = (double)(float)(dVar13 / (double)(float)piVar4[0xb]);
+        if (dVar15 < dVar13) {
+          dVar13 = dVar15;
+        }
+        dVar13 = (double)((float)((double)(float)piVar4[10] * dVar13) * 1000.0);
+        iVar5 = _create_pulse_sum_angular_pulse_sum_constraint_solver__QAAPAVpulse_sum_angular__QAVrigid_body__ABVphys_vec3__011QAVpulse_sum_cache___Z
+                          (param_2,iVar5,iVar7,piVar4[1],uVar8 + 0x30,iVar2 + 0x50,piVar4 + 5);
+        *(float *)(iVar5 + 0x60) = (float)dVar17;
+        *(float *)(iVar5 + 100) = (float)dVar16;
+        *(float *)(iVar5 + 0x6c) = (float)dVar18;
+        *(float *)(iVar5 + 0x70) = (float)dVar18;
+        fVar1 = (float)(dVar15 / (double)(float)(dVar13 * dVar14));
+        *(float *)(iVar5 + 0x74) = fVar1;
+        *(float *)(iVar5 + 0x78) = fVar1 + *(float *)(iVar5 + 0x78);
+      }
+    }
+  }
+  if ((*(char *)(piVar4 + 8) != '\0') && (dVar18 < (double)(float)piVar4[0xc])) {
+    iVar5 = *piVar4;
+    dVar16 = ABS((double)*(float *)(iVar5 + 0x38));
+    dVar17 = ABS((double)*(float *)(iVar5 + 0x48));
+    if ((double)*(float *)(iVar5 + 0x58) < dVar18) {
+      dVar16 = dVar15;
+      dVar17 = dVar15;
+    }
+    local_80 = *(undefined8 *)(iVar5 + 0x80);
+    local_78 = *(undefined8 *)(iVar5 + 0x88);
+    dVar16 = (double)(float)((double)((float)((double)(float)piVar4[0xc] * dVar14) * 30.0) * dVar16)
+    ;
+    pfVar6 = (float *)_phys_Unitize__YA_AVphys_vec3__ABV1__Z(&local_90,&local_80);
+    local_98 = -pfVar6[2];
+    local_9c = -pfVar6[1];
+    local_a0 = -*pfVar6;
+    iVar5 = _create_pulse_sum_angular_pulse_sum_constraint_solver__QAAPAVpulse_sum_angular__QAVrigid_body__ABVphys_vec3__011QAVpulse_sum_cache___Z
+                      (param_2,*piVar4,iVar2 + 0x50,piVar4[1],&local_a0,iVar2 + 0x40,piVar4 + 6);
+    if (*(char *)((int)piVar4 + 0x21) == '\0') {
+      *(float *)(iVar5 + 0x60) = (float)-dVar16;
+      *(float *)(iVar5 + 100) = (float)dVar16;
+      dVar13 = dVar15;
+    }
+    else {
+      dVar13 = dVar18;
+      if (dVar18 <= (double)*(float *)(iVar2 + 0x38)) {
+        *(float *)(iVar5 + 0x60) = (float)dVar18;
+        *(float *)(iVar5 + 100) = (float)dVar16;
+      }
+      else {
+        *(float *)(iVar5 + 0x60) = (float)-dVar16;
+        *(float *)(iVar5 + 100) = (float)dVar18;
+      }
+    }
+    _setup_vel_custom_pulse_sum_angular__QAAXMMM_Z(dVar13,dVar18,dVar14);
+    dVar16 = (double)(float)((double)((float)((double)(float)piVar4[0xc] * dVar14) * 100.0) * dVar17
+                            );
+    iVar7 = _create_pulse_sum_angular_pulse_sum_constraint_solver__QAAPAVpulse_sum_angular__QAVrigid_body__ABVphys_vec3__011QAVpulse_sum_cache___Z
+                      (param_2,*piVar4,iVar2 + 0x50,piVar4[1],&local_a0,iVar7,piVar4 + 7);
+    if (*(char *)((int)piVar4 + 0x21) == '\0') {
+      *(float *)(iVar7 + 0x60) = (float)-dVar16;
+      *(float *)(iVar7 + 100) = (float)dVar16;
+    }
+    else {
+      dVar15 = dVar18;
+      if ((double)*(float *)(iVar2 + 0x48) <= dVar18) {
+        *(float *)(iVar7 + 0x60) = (float)dVar18;
+        *(float *)(iVar7 + 100) = (float)(dVar16 * 0.5);
+      }
+      else {
+        *(float *)(iVar7 + 0x60) = -(float)(dVar16 * 0.5);
+        *(float *)(iVar7 + 100) = (float)dVar18;
+      }
+    }
+    _setup_vel_custom_pulse_sum_angular__QAAXMMM_Z(dVar15,dVar18,dVar14);
+  }
+  __restfpr_26();
+  __restgprlr_26();
+  return;
 }
 
 
 // 82C0E930  ?setup_constraint@rigid_body_constraint_custom_path@@QAAXPAVpulse_sum_constraint_solver@@M@Z  (line unknown)
+// global SOLVER_MEMORY_ALLOCATOR_ERROR_MSG 82ec11e0 HighGlobal undefined * (4)
+// global DAT_82ec1910 82ec1910 HighGlobal float (4)
+// global DAT_82ec190c 82ec190c HighGlobal float (4)
+// global DAT_82ec1904 82ec1904 HighGlobal float (4)
+// global DAT_82ec1908 82ec1908 HighGlobal float (4)
+
+/* WARNING: Restarted to delay deadcode elimination for space: stack */
 
 void _setup_constraint_rigid_body_constraint_custom_path__QAAXPAVpulse_sum_constraint_solver__M_Z
-               (void)
+               (undefined8 param_1,longlong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
+  float fVar1;
+  float fVar2;
+  float fVar3;
+  float fVar4;
+  int iVar5;
+  undefined8 in_r0;
+  int *piVar6;
+  char cVar9;
+  int iVar7;
+  float *pfVar8;
+  undefined8 uVar10;
+  undefined8 uVar11;
+  double extraout_f1;
+  double dVar12;
+  double dVar13;
+  double dVar14;
+  double dVar15;
+  double dVar16;
+  double dVar17;
+  double dVar18;
+  double dVar19;
+  double dVar20;
+  float local_120;
+  float fStack_11c;
+  undefined8 local_118;
+  float local_110;
+  float local_10c;
+  float local_108;
+  float local_100;
+  float local_fc;
+  float local_f8;
+  float local_f0;
+  float local_ec;
+  float local_e8;
+  float local_e0;
+  float local_dc;
+  float local_d8;
+  float local_d0;
+  float local_cc;
+  float local_c8;
+  undefined8 local_c0;
+  undefined8 local_b8;
+  float local_b0;
+  float local_ac;
+  float local_a8;
+  float local_a0;
+  float local_9c;
+  float local_98;
+  
   __savegprlr_25();
+  piVar6 = (int *)__savefpr_23();
+  iVar7 = *piVar6;
+  fVar2 = (float)piVar6[0x15];
+  fVar3 = (float)piVar6[0x14];
+  fVar4 = (float)piVar6[0x16];
+  iVar5 = piVar6[1];
+  dVar16 = 0.0;
+  local_dc = *(float *)(iVar7 + 0x34) * fVar3 + *(float *)(iVar7 + 0x44) * fVar2 +
+             *(float *)(iVar7 + 0x54) * fVar4;
+  local_e0 = fVar3 * *(float *)(iVar7 + 0x30) + fVar2 * *(float *)(iVar7 + 0x40) +
+             *(float *)(iVar7 + 0x50) * fVar4;
+  local_d8 = *(float *)(iVar7 + 0x38) * fVar3 + *(float *)(iVar7 + 0x48) * fVar2 +
+             *(float *)(iVar7 + 0x58) * fVar4;
+  local_cc = *(float *)(iVar5 + 0x34) * 0.0 + *(float *)(iVar5 + 0x44) * 0.0 +
+             *(float *)(iVar5 + 0x54) * 0.0;
+  local_c8 = *(float *)(iVar5 + 0x38) * 0.0 + *(float *)(iVar5 + 0x48) * 0.0 +
+             *(float *)(iVar5 + 0x58) * 0.0;
+  local_d0 = *(float *)(iVar5 + 0x30) * 0.0 + *(float *)(iVar5 + 0x40) * 0.0 +
+             *(float *)(iVar5 + 0x50) * 0.0;
+  dVar20 = extraout_f1;
+  if ((piVar6[0x18] == 0) &&
+     (cVar9 = __tlAssert__YA_NPBDH00_Z
+                        (0xffffffff8221102c,0xc0,0xffffffff82211048,0xffffffff8225c6da),
+     cVar9 != '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  dVar19 = 1.0;
+  dVar13 = (double)(1.0 / *(float *)(*piVar6 + 0xf0));
+  dVar12 = (double)(float)((double)(float)((double)((float)piVar6[0x1a] * 50.0) * dVar13) * dVar20);
+  dVar13 = (double)(1.0 / ((float)(dVar13 * dVar20) * 12.0 + (float)(dVar12 * dVar20)));
+  dVar12 = (double)(float)((double)(float)(dVar12 * dVar13) * dVar20);
+  iVar7 = _allocate_phys_transient_allocator__QAAPAXHHHPBD_Z
+                    (param_2 + 0x20,0xa0,0x10,0,SOLVER_MEMORY_ALLOCATOR_ERROR_MSG);
+  _add___phys_link_list_Vpulse_sum_normal____QAAXPAVpulse_sum_normal___Z(param_2 + 0x48,iVar7);
+  _set_pulse_sum_normal__QAAXQAVrigid_body__ABVphys_vec3__011QAVpulse_sum_cache__1_Z
+            (iVar7,*piVar6,&local_e0,piVar6[1],&local_d0,0xffffffff82ec1920,piVar6 + 0x1b,
+             0xffffffff84f164a0);
+  _setup_vel_custom_pulse_sum_normal__QAAXMMM_Z(dVar12,dVar13,dVar20,iVar7);
+  dVar18 = -10000000.0;
+  dVar17 = 10000000.0;
+  *(undefined4 *)(iVar7 + 0x60) = 0xcb189680;
+  *(undefined4 *)(iVar7 + 100) = 0x4b189680;
+  iVar7 = _allocate_phys_transient_allocator__QAAPAXHHHPBD_Z
+                    (param_2 + 0x20,0xa0,0x10,0,SOLVER_MEMORY_ALLOCATOR_ERROR_MSG);
+  _add___phys_link_list_Vpulse_sum_normal____QAAXPAVpulse_sum_normal___Z(param_2 + 0x48,iVar7);
+  _set_pulse_sum_normal__QAAXQAVrigid_body__ABVphys_vec3__011QAVpulse_sum_cache__1_Z
+            (iVar7,*piVar6,&local_e0,piVar6[1],&local_d0,0xffffffff82ec1930,piVar6 + 0x1c,
+             0xffffffff84f164a0);
+  _setup_vel_custom_pulse_sum_normal__QAAXMMM_Z(dVar12,dVar13,dVar20,iVar7);
+  *(float *)(iVar7 + 0x60) = (float)dVar18;
+  *(float *)(iVar7 + 100) = (float)dVar17;
+  iVar7 = *piVar6;
+  uVar11 = *(undefined8 *)(iVar7 + 0x30);
+  iVar5 = piVar6[1];
+  uVar10 = *(undefined8 *)(iVar7 + 0x38);
+  local_b8._0_4_ = (float)((ulonglong)uVar10 >> 0x20);
+  local_c0._0_4_ = (float)((ulonglong)uVar11 >> 0x20);
+  local_c0._4_4_ = (float)uVar11;
+  local_120 = (float)((ulonglong)*(undefined8 *)(iVar5 + 0x40) >> 0x20);
+  fStack_11c = (float)*(undefined8 *)(iVar5 + 0x40);
+  local_118._0_4_ = (float)((ulonglong)*(undefined8 *)(iVar5 + 0x48) >> 0x20);
+  fVar2 = fStack_11c * local_c0._4_4_ +
+          local_120 * local_c0._0_4_ + local_118._0_4_ * local_b8._0_4_;
+  local_100 = local_c0._0_4_ - local_120 * fVar2;
+  local_f8 = local_b8._0_4_ - local_118._0_4_ * fVar2;
+  local_fc = local_c0._4_4_ - fStack_11c * fVar2;
+  dVar12 = (double)SQRT(local_fc * local_fc + local_100 * local_100 + local_f8 * local_f8);
+  dVar13 = 9.999999747378752e-05;
+  local_c0 = uVar11;
+  local_b8 = uVar10;
+  if ((9.999999747378752e-05 < dVar12) &&
+     (dVar16 <= (double)(*(float *)(iVar7 + 0x30) * *(float *)(iVar5 + 0x30) +
+                        *(float *)(iVar7 + 0x38) * *(float *)(iVar5 + 0x38) +
+                        *(float *)(iVar7 + 0x34) * *(float *)(iVar5 + 0x34)))) {
+    fVar2 = (float)(dVar19 / dVar12);
+    local_100 = fVar2 * local_100;
+    local_fc = local_fc * fVar2;
+    local_f8 = local_f8 * fVar2;
+    local_e8 = local_fc * local_120 - fStack_11c * local_100;
+    dVar15 = (double)local_e8;
+    local_f0 = local_f8 * fStack_11c - local_fc * local_118._0_4_;
+    dVar14 = (double)local_f0;
+    local_ec = local_118._0_4_ * local_100 - local_f8 * local_120;
+    dVar12 = (double)local_ec;
+    local_118 = *(undefined8 *)(iVar5 + 0x48);
+    pfVar8 = (float *)_mul_L_rbint__SA_BVphys_vec3__PBVrigid_body__ABV2__Z
+                                (&local_120,iVar7,&local_f0);
+    fVar2 = (float)((double)*pfVar8 * dVar14 +
+                   (double)(float)((double)pfVar8[2] * dVar15 +
+                                  (double)(float)((double)pfVar8[1] * dVar12)));
+    dVar14 = (double)(float)((double)(DAT_82ec1910 * fVar2) * dVar20);
+    dVar12 = (double)(float)(dVar19 / (double)(float)((double)(DAT_82ec190c * fVar2) * dVar20 +
+                                                     (double)(float)(dVar14 * dVar20)));
+    iVar7 = _create_pulse_sum_angular_pulse_sum_constraint_solver__QAAPAVpulse_sum_angular__QAVrigid_body__ABVphys_vec3__011QAVpulse_sum_cache___Z
+                      (param_2,iVar7,&local_c0,iVar5,&local_100,&local_f0,piVar6 + 0x1d);
+    _setup_vel_custom_pulse_sum_angular__QAAXMMM_Z
+              ((double)(float)((double)(float)(dVar14 * dVar12) * dVar20),dVar12,dVar20);
+    *(float *)(iVar7 + 0x60) = (float)dVar18;
+    *(float *)(iVar7 + 100) = (float)dVar17;
+  }
+  uVar10 = *(undefined8 *)(*piVar6 + 0x58);
+  uVar11 = *(undefined8 *)(*piVar6 + 0x50);
+  local_b0 = (float)dVar16;
+  local_ac = (float)dVar16;
+  local_a8 = (float)dVar19;
+  fStack_11c = (float)uVar11;
+  dVar12 = (double)fStack_11c;
+  local_120 = (float)((ulonglong)uVar11 >> 0x20);
+  dVar15 = (double)local_120;
+  local_118._0_4_ = (float)((ulonglong)uVar10 >> 0x20);
+  dVar14 = (double)local_118._0_4_;
+  dVar17 = (double)(float)((double)(float)(dVar12 + dVar15) * dVar16 + dVar14);
+  fVar3 = -(float)(dVar12 * dVar17);
+  fVar2 = (float)(dVar19 - (double)(float)(dVar14 * dVar17));
+  fVar4 = -(float)(dVar15 * dVar17);
+  dVar17 = (double)SQRT(fVar4 * fVar4 + fVar2 * fVar2 + fVar3 * fVar3);
+  local_118 = uVar10;
+  if (dVar13 <= dVar17) {
+    fVar1 = (float)(0.8660253882408142 / dVar17);
+    local_a0 = fVar4 * fVar1 + (float)(dVar15 * 0.5);
+    local_9c = fVar3 * fVar1 + (float)(dVar12 * 0.5);
+    local_98 = fVar2 * fVar1 + (float)(dVar14 * 0.5);
+    local_10c = (float)((double)local_98 * dVar15 - (double)(float)(dVar14 * (double)local_a0)) *
+                1.1547005;
+    local_108 = (float)(dVar12 * (double)local_a0 - (double)(float)((double)local_9c * dVar15)) *
+                1.1547005;
+    local_110 = (float)((double)local_9c * dVar14 - (double)(float)((double)local_98 * dVar12)) *
+                1.1547005;
+    _PHYS_ASSERT_UNIT__YAXABVphys_vec3___Z(&local_110);
+    iVar7 = *piVar6;
+    pfVar8 = (float *)_mul_L_rbint__SA_BVphys_vec3__PBVrigid_body__ABV2__Z
+                                (&local_120,iVar7,&local_110);
+    fVar2 = *pfVar8 * local_110 + pfVar8[2] * local_108 + pfVar8[1] * local_10c;
+    dVar12 = (double)(fVar2 * DAT_82ec1904);
+    dVar13 = (double)(float)((double)(fVar2 * DAT_82ec1908) * dVar20);
+    dVar17 = (double)(float)(dVar19 / (double)(float)(dVar12 * dVar20 +
+                                                     (double)(float)(dVar13 * dVar20)));
+    iVar7 = _create_pulse_sum_angular_pulse_sum_constraint_solver__QAAPAVpulse_sum_angular__QAVrigid_body__ABVphys_vec3__011QAVpulse_sum_cache___Z
+                      ((double)(float)(dVar13 * dVar20),dVar12,param_2,iVar7,&local_a0,piVar6[1],
+                       &local_b0,&local_110,piVar6 + 0x1e);
+    *(float *)(iVar7 + 0x60) = (float)dVar18;
+    *(float *)(iVar7 + 100) = (float)dVar16;
+    _setup_vel_custom_pulse_sum_angular__QAAXMMM_Z
+              ((double)(float)((double)(float)(dVar13 * dVar17) * dVar20),dVar17,dVar20);
+  }
+  __restfpr_23();
+  __restgprlr_25();
+  return;
 }
 
 

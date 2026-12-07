@@ -165,6 +165,7 @@ int _VCS_RunFrameFuncCallback__YAHPAUjqBatch___Z(undefined4 param_1)
 
 // 829ACD80  ?VCS_RunFrameFuncCallback_Implementation@@YAHPAUjqBatch@@PAX@Z  (line unknown)
 // global DAT_84a0f3ac 84a0f3ac HighGlobal uint (4)
+// global DAT_84a0f3a4 84a0f3a4 HighGlobal undefined4 (4)
 
 /* WARNING: Removing unreachable block (ram,0x829acdcc) */
 
@@ -174,47 +175,58 @@ _VCS_RunFrameFuncCallback_Implementation__YAHPAUjqBatch__PAX_Z
 
 {
   int iVar1;
+  int iVar2;
   undefined4 uStack00000014;
   undefined4 uStack0000001c;
   
   uStack00000014 = param_1;
   uStack0000001c = param_2;
   _Sys_EnterCriticalSection__YAXW4CriticalSection___Z(0x2b);
-  iVar1 = _Sys_Milliseconds__YAHXZ();
-  if ((uint)(iVar1 * 3) <= DAT_84a0f3ac) {
-    _Sys_LeaveCriticalSection__YAXW4CriticalSection___Z(0x2b);
-    return 0;
-  }
-  _Sys_Milliseconds__YAHXZ();
-  PIXBeginNamedEvent_Copy_NoVarArgs(0xffffffffffffffff,0xffffffff820ee734);
-                    /* WARNING: Subroutine does not return */
-  _PROFC_BeginEntry__YAXXZ();
+  do {
+    iVar1 = _Sys_Milliseconds__YAHXZ();
+    if ((uint)(iVar1 * 3) <= DAT_84a0f3ac) {
+LAB_829ace50:
+      _Sys_LeaveCriticalSection__YAXW4CriticalSection___Z(0x2b);
+      return 0;
+    }
+    iVar1 = _Sys_Milliseconds__YAHXZ();
+    PIXBeginNamedEvent_Copy_NoVarArgs(0xffffffffffffffff,0xffffffff820ee734);
+    _PROFC_BeginEntry__YAXXZ();
+    _VCS_RunFrame__YA_NPAUMachine___Z(DAT_84a0f3a4);
+    DAT_84a0f3ac = DAT_84a0f3ac + 0x32;
+    iVar2 = _Sys_Milliseconds__YAHXZ();
+    if (0x10 < iVar2 - iVar1) {
+      _PROFC_EndEntry__YAXXZ();
+      PIXEndNamedEvent();
+      goto LAB_829ace50;
+    }
+    _PROFC_EndEntry__YAXXZ();
+    PIXEndNamedEvent();
+  } while( true );
 }
 
 
-// 829ACE70  VCS_Frame  (line unknown)
+// 829ACE70  ?VCS_Frame@@YAXXZ  (line unknown)
 // global DAT_84a0f3a0 84a0f3a0 HighGlobal undefined4 (4)
-// global DAT_84a0f3a4 84a0f3a4 HighGlobal Machine * (4)
+// global DAT_84a0f3a4 84a0f3a4 HighGlobal int (4)
 // global DAT_84a0f3a8 84a0f3a8 HighGlobal int (4)
 // global DAT_84a0f3ac 84a0f3ac HighGlobal uint (4)
 
 /* WARNING: Removing unreachable block (ram,0x829ad0a4) */
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* void __cdecl VCS_Frame(void) */
 
-void VCS_Frame(void)
+void _VCS_Frame__YAXXZ(void)
 
 {
   undefined4 uVar1;
   int iVar2;
-  double dVar3;
+  int iVar3;
   uint local_30;
   uint local_20;
   
   uVar1 = DAT_84a0f3a0;
   local_30 = 0;
   _Sys_EnterCriticalSection__YAXW4CriticalSection___Z(0x2b);
-  if (DAT_84a0f3a4 != (Machine *)0x0) {
+  if (DAT_84a0f3a4 != 0) {
     iVar2 = _Key_IsDown__YAHW4LocalClientNum_t__H_Z(uVar1,0x14);
     if ((iVar2 != 0) || (iVar2 = _Key_IsDown__YAHW4LocalClientNum_t__H_Z(uVar1,0x1c), iVar2 != 0)) {
       local_30 = 1;
@@ -232,29 +244,38 @@ void VCS_Frame(void)
       local_30 = local_30 | 8;
     }
     iVar2 = _Key_IsDown__YAHW4LocalClientNum_t__H_Z(uVar1,1);
-    VCS_SetInput(DAT_84a0f3a4,0,local_30,iVar2 == 1);
-    dVar3 = (double)_CL_GamepadAxisValue__YAMW4LocalClientNum_t__H_Z(uVar1,0);
-    VCS_SetPaddle(DAT_84a0f3a4,0,(float)dVar3);
+    _VCS_SetInput__YAXPAUMachine__HH_N_Z(DAT_84a0f3a4,0,local_30,iVar2 == 1);
+    _CL_GamepadAxisValue__YAMW4LocalClientNum_t__H_Z(uVar1,0);
+    _VCS_SetPaddle__YAXPAUMachine__HM_Z(DAT_84a0f3a4,0);
     iVar2 = _Key_IsDown__YAHW4LocalClientNum_t__H_Z(uVar1,1);
-    VCS_SetInput(DAT_84a0f3a4,1,local_30,iVar2 == 1);
-    dVar3 = (double)_CL_GamepadAxisValue__YAMW4LocalClientNum_t__H_Z(uVar1,0);
-    VCS_SetPaddle(DAT_84a0f3a4,1,(float)dVar3);
+    _VCS_SetInput__YAXPAUMachine__HH_N_Z(DAT_84a0f3a4,1,local_30,iVar2 == 1);
+    _CL_GamepadAxisValue__YAMW4LocalClientNum_t__H_Z(uVar1,0);
+    _VCS_SetPaddle__YAXPAUMachine__HM_Z(DAT_84a0f3a4,1);
     iVar2 = _Key_IsDown__YAHW4LocalClientNum_t__H_Z(uVar1,0xe);
     if (iVar2 != 0) {
-      VCS_PressReset(DAT_84a0f3a4);
+      _VCS_PressReset__YAXPAUMachine___Z(DAT_84a0f3a4);
     }
     iVar2 = _Key_IsDown__YAHW4LocalClientNum_t__H_Z(uVar1,0xf);
     if (iVar2 != 0) {
-      VCS_PressSelect(DAT_84a0f3a4);
+      _VCS_PressSelect__YAXPAUMachine___Z(DAT_84a0f3a4);
     }
-    VCS_SetScreen(DAT_84a0f3a4,*(void **)(DAT_84a0f3a8 + 0x48),
-                  (uint)*(ushort *)(DAT_84a0f3a8 + 0x3c) << 2,200);
-    iVar2 = _Sys_Milliseconds__YAHXZ();
-    if (DAT_84a0f3ac < (uint)(iVar2 * 3)) {
-      _Sys_Milliseconds__YAHXZ();
+    _VCS_SetScreen__YAXPAUMachine__PAXHH_Z
+              (DAT_84a0f3a4,*(undefined4 *)(DAT_84a0f3a8 + 0x48),
+               (ulonglong)*(ushort *)(DAT_84a0f3a8 + 0x3c) << 2,200);
+    while (iVar2 = _Sys_Milliseconds__YAHXZ(), DAT_84a0f3ac < (uint)(iVar2 * 3)) {
+      iVar2 = _Sys_Milliseconds__YAHXZ();
       PIXBeginNamedEvent_Copy_NoVarArgs(0xffffffffffffffff,0xffffffff820ee734);
-                    /* WARNING: Subroutine does not return */
       _PROFC_BeginEntry__YAXXZ();
+      _VCS_RunFrame__YA_NPAUMachine___Z(DAT_84a0f3a4);
+      DAT_84a0f3ac = DAT_84a0f3ac + 0x32;
+      iVar3 = _Sys_Milliseconds__YAHXZ();
+      if (0x10 < iVar3 - iVar2) {
+        _PROFC_EndEntry__YAXXZ();
+        PIXEndNamedEvent();
+        break;
+      }
+      _PROFC_EndEntry__YAXXZ();
+      PIXEndNamedEvent();
     }
     for (local_20 = 0; (int)local_20 < *(int *)(DAT_84a0f3a8 + 0x38); local_20 = local_20 + 0x80) {
       dataCacheBlockFlush((ulonglong)local_20 + (ulonglong)*(uint *)(DAT_84a0f3a8 + 0x48));

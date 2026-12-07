@@ -263,52 +263,50 @@ ulonglong _Dvar_EnumToString__YAPBDPBUdvar_t___Z(int *param_1)
 }
 
 
-// 82970FA0  Dvar_IndexStringToEnumString  (line unknown)
+// 82970FA0  ?Dvar_IndexStringToEnumString@@YAPBDPBUdvar_t@@PBD@Z  (line unknown)
 
-/* char const * __cdecl Dvar_IndexStringToEnumString(struct dvar_t const *,char const *) */
-
-char * Dvar_IndexStringToEnumString(dvar_t *param_1,char *param_2)
+ulonglong _Dvar_IndexStringToEnumString__YAPBDPBUdvar_t__PBD_Z(int *param_1,char *param_2)
 
 {
   undefined8 in_r0;
   char cVar4;
-  int iVar1;
+  ulonglong uVar1;
   int iVar2;
-  char *pcVar3;
-  dvar_t *pdStack00000014;
+  int iVar3;
+  int *piStack00000014;
   char *pcStack0000001c;
   int local_20;
   char *local_14;
   
-  pdStack00000014 = param_1;
+  piStack00000014 = param_1;
   pcStack0000001c = param_2;
-  if ((param_1 == (dvar_t *)0x0) &&
+  if ((param_1 == (int *)0x0) &&
      (cVar4 = Assert_MyHandler(0xffffffff820dd060,0x18c,0,0xffffffff82031a64,0xffffffff8200143a),
      cVar4 == '\0')) {
     trapWord(0x1f,in_r0,0x16);
   }
-  if ((*(int *)pdStack00000014 == 0) &&
+  if ((*piStack00000014 == 0) &&
      (cVar4 = Assert_MyHandler(0xffffffff820dd060,0x18d,0,0xffffffff820dd1e8,0xffffffff8200143a),
      cVar4 == '\0')) {
     trapWord(0x1f,in_r0,0x16);
   }
-  if ((*(int *)(pdStack00000014 + 0x10) != 7) &&
+  if ((piStack00000014[4] != 7) &&
      (cVar4 = Assert_MyHandler(0xffffffff820dd060,0x18e,0,0xffffffff820dd1b0,0xffffffff820dd1d4,
-                               *(int *)pdStack00000014), cVar4 == '\0')) {
+                               *piStack00000014), cVar4 == '\0')) {
     trapWord(0x1f,in_r0,0x16);
   }
-  if ((*(int *)(pdStack00000014 + 0x4c) == 0) &&
+  if ((piStack00000014[0x13] == 0) &&
      (cVar4 = Assert_MyHandler(0xffffffff820dd060,399,0,0xffffffff820dd188,0xffffffff820dd1d4,
-                               *(int *)pdStack00000014), cVar4 == '\0')) {
+                               *piStack00000014), cVar4 == '\0')) {
     trapWord(0x1f,in_r0,0x16);
   }
   if ((pcStack0000001c == (char *)0x0) &&
      (cVar4 = Assert_MyHandler(0xffffffff820dd060,400,0,0xffffffff820dd1f8,0xffffffff820dd1d4,
-                               *(int *)pdStack00000014), cVar4 == '\0')) {
+                               *piStack00000014), cVar4 == '\0')) {
     trapWord(0x1f,in_r0,0x16);
   }
-  if (*(int *)(pdStack00000014 + 0x48) == 0) {
-    pcVar3 = "";
+  if (piStack00000014[0x12] == 0) {
+    uVar1 = 0xffffffff8200143a;
   }
   else {
     local_14 = pcStack0000001c;
@@ -316,22 +314,22 @@ char * Dvar_IndexStringToEnumString(dvar_t *param_1,char *param_2)
       cVar4 = *local_14;
       local_14 = local_14 + 1;
     } while (cVar4 != '\0');
-    iVar2 = -1 - (int)pcStack0000001c;
-    for (local_20 = 0; local_20 < (int)(local_14 + iVar2); local_20 = local_20 + 1) {
-      iVar1 = isdigit((int)pcStack0000001c[local_20]);
-      if (iVar1 == 0) {
-        return "";
+    iVar3 = -1 - (int)pcStack0000001c;
+    for (local_20 = 0; local_20 < (int)(local_14 + iVar3); local_20 = local_20 + 1) {
+      iVar2 = isdigit((int)pcStack0000001c[local_20]);
+      if (iVar2 == 0) {
+        return 0xffffffff8200143a;
       }
     }
-    iVar2 = atoi(pcStack0000001c);
-    if ((iVar2 < 0) || (*(int *)(pdStack00000014 + 0x48) <= iVar2)) {
-      pcVar3 = "";
+    iVar3 = atoi(pcStack0000001c);
+    if ((iVar3 < 0) || (piStack00000014[0x12] <= iVar3)) {
+      uVar1 = 0xffffffff8200143a;
     }
     else {
-      pcVar3 = *(char **)(*(int *)(pdStack00000014 + 0x4c) + iVar2 * 4);
+      uVar1 = (ulonglong)*(uint *)(piStack00000014[0x13] + iVar3 * 4);
     }
   }
-  return pcVar3;
+  return uVar1;
 }
 
 
@@ -9986,17 +9984,14 @@ LAB_829857ac:
 }
 
 
-// 829858A0  Dvar_DoModifiedCallbacks  (line unknown)
+// 829858A0  ?Dvar_DoModifiedCallbacks@@YAXXZ  (line unknown)
 // global DAT_84854d0d 84854d0d HighGlobal char (1)
 // global dvar_maxCallbackTimeMS 848552e4 HighGlobal dvar_t * (4)
 // global DAT_84855448 unique:00091e00 HighGlobal uint (4)
 // global DAT_8485544c 8485544c HighGlobal int (4)
 // global DAT_84855404 84855404 HighGlobal int (4)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* void __cdecl Dvar_DoModifiedCallbacks(void) */
-
-void Dvar_DoModifiedCallbacks(void)
+void _Dvar_DoModifiedCallbacks__YAXXZ(void)
 
 {
   undefined8 in_r0;

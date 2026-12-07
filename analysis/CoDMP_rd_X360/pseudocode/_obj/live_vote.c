@@ -673,7 +673,7 @@ undefined8 _LiveVote_Task_DownloadHistoryFailure__YA_NPAUTaskRecord___Z(int para
 }
 
 
-// 827C5AF8  LiveVote_Update  (line unknown)
+// 827C5AF8  ?LiveVote_Update@@YAXXZ  (line unknown)
 // global DAT_84286d50 84286d50 HighGlobal int (4)
 // global DAT_84286d54 84286d54 HighGlobal int (4)
 // global DAT_84288284 84288284 HighGlobal int (4)
@@ -686,10 +686,7 @@ undefined8 _LiveVote_Task_DownloadHistoryFailure__YA_NPAUTaskRecord___Z(int para
 // global DAT_84286d48 84286d48 HighGlobal int (4)
 // global DAT_84288290 84288290 HighGlobal int (4)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* void __cdecl LiveVote_Update(void) */
-
-void LiveVote_Update(void)
+void _LiveVote_Update__YAXXZ(void)
 
 {
   ulonglong uVar1;
@@ -979,8 +976,37 @@ void _LiveVote_SubmitLikeCmd__YAXXZ(void)
 void _LiveVote_SubmitCmd__YAXW4dwVote_e___Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined4 uVar3;
+  int iVar4;
+  undefined8 uVar1;
+  char *_Str;
+  undefined8 uVar2;
+  
+  uVar3 = __savegprlr_29();
+  iVar4 = _Cmd_Argc__YAHXZ();
+  if (iVar4 == 3) {
+    _Cmd_Argv__YAPBDH_Z(1);
+    uVar1 = _I_atoi64__YA_JPBD_Z();
+    _Str = (char *)_Cmd_Argv__YAPBDH_Z(2);
+    iVar4 = atoi(_Str);
+    if ((iVar4 < 0) || (5 < iVar4)) {
+      _Com_PrintError__YAXHPBDZZ(0x1c,0xffffffff8209bfb0,iVar4,0,5);
+      _Cmd_LocalControllerIndex__YA_AW4ControllerIndex_t__XZ();
+      _LiveVote_LUI_SubmitVoteFailure__YAXW4ControllerIndex_t___Z();
+    }
+    else {
+      uVar2 = _Cmd_LocalControllerIndex__YA_AW4ControllerIndex_t__XZ();
+      _LiveVote_Task_SubmitVote__YAPAUTaskRecord__W4ControllerIndex_t___KW4dwVoteCategory_e__W4dwVote_e___Z
+                (uVar2,uVar1,iVar4,uVar3);
+    }
+  }
+  else {
+    _Com_PrintError__YAXHPBDZZ(0x1c,0xffffffff8209c010);
+    _Cmd_LocalControllerIndex__YA_AW4ControllerIndex_t__XZ();
+    _LiveVote_LUI_SubmitVoteFailure__YAXW4ControllerIndex_t___Z();
+  }
+  __restgprlr_29();
+  return;
 }
 
 

@@ -17,36 +17,165 @@ undefined4 _Menu_GetCursorItem__YAHW4UIContextIndex_t__PAUmenuDef_t___Z(uint par
 }
 
 
-// 823E4690  LAN_GetServerAddressString  (line unknown)
+// 823E4690  ?LAN_GetServerAddressString@@YAXHHPADH@Z  (line unknown)
 
-/* void __cdecl LAN_GetServerAddressString(int,int,char *,int) */
-
-void LAN_GetServerAddressString(int param_1,int param_2,char *param_3,int param_4)
+void _LAN_GetServerAddressString__YAXHHPADH_Z
+               (undefined8 param_1,longlong param_2,undefined8 param_3,undefined8 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28(param_1,param_2,param_3,param_4);
+  int iVar2;
+  undefined8 uVar1;
+  undefined8 local_100 [2];
+  undefined1 auStack_f0 [32];
+  undefined1 auStack_d0 [32];
+  undefined1 auStack_b0 [48];
+  undefined1 auStack_80 [128];
+  
+  iVar2 = __savegprlr_28();
+  if (((iVar2 == 0) && (-1 < (int)param_2)) && ((int)param_2 < 0x10)) {
+    param_2 = param_2 * 0xd8;
+    _Int128ToString__YAXPAEPAD_Z(param_2 + -0x7cf57614,auStack_b0);
+    XMemCpy(local_100,param_2 + -0x7cf57604,8);
+    _Int64ToString__YAX_JPAD_Z(local_100[0],auStack_f0);
+    _XNAddrToString__YAXPBUXNADDR__PAD_Z(param_2 + -0x7cf57638,auStack_80);
+    iVar2 = (int)param_2;
+    _Int64ToString__YAX_JPAD_Z(*(undefined8 *)(&DAT_830a8a18 + iVar2),auStack_d0);
+    uVar1 = _va__YAPADPBDZZ(0xffffffff82037ef0,auStack_80,auStack_b0,auStack_f0,
+                            *(undefined4 *)(&DAT_830a8a04 + iVar2),
+                            *(undefined4 *)(&DAT_830a8a0c + iVar2),auStack_d0);
+    _I_strncpyz__YAXPADPBDH_Z(param_3,uVar1,param_4);
+    __restgprlr_28();
+    return;
+  }
+  *(undefined1 *)param_3 = 0;
+  __restgprlr_28();
+  return;
 }
 
 
-// 823E4770  CL_RaiseKeyboardEvent  (line unknown)
+// 823E4770  ?CL_RaiseKeyboardEvent@@YAXW4LocalClientNum_t@@PBD@Z  (line unknown)
 
-/* void __cdecl CL_RaiseKeyboardEvent(enum LocalClientNum_t,char const *) */
-
-void CL_RaiseKeyboardEvent(LocalClientNum_t param_1,char *param_2)
+void _CL_RaiseKeyboardEvent__YAXW4LocalClientNum_t__PBD_Z(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_25(param_1,param_2);
+  undefined8 in_r0;
+  undefined8 uVar1;
+  undefined8 uVar2;
+  char cVar6;
+  undefined8 uVar3;
+  int iVar4;
+  int iVar5;
+  
+  uVar1 = __savegprlr_25();
+  uVar2 = _Com_LocalClient_GetUIContextIndex__YA_AW4UIContextIndex_t__W4LocalClientNum_t___Z();
+  if ((int)uVar2 == -1) {
+    cVar6 = Assert_MyHandler(0xffffffff82037f3c,0x68,0,0xffffffff82037f14,0xffffffff8225c6da);
+    if (cVar6 == '\0') {
+      trapWord(0x1f,in_r0,0x16);
+    }
+  }
+  uVar3 = _UI_UIContext_GetInfo__YAPAUuiInfo_s__W4UIContextIndex_t___Z(uVar2);
+  iVar4 = _Menu_GetFocused__YAPAUmenuDef_t__PAUUiContext___Z();
+  if (iVar4 != 0) {
+    iVar5 = _Menu_GetCursorItem__YAHW4UIContextIndex_t__PAUmenuDef_t___Z(uVar2,iVar4);
+    iVar4 = *(int *)(iVar5 * 4 + *(int *)(iVar4 + 0x1a0));
+    if (iVar4 == 0) {
+      cVar6 = Assert_MyHandler(0xffffffff82037f3c,0x74,0,0xffffffff82037f04,0xffffffff8225c6da);
+      if (cVar6 == '\0') {
+        trapWord(0x1f,in_r0,0x16);
+      }
+    }
+    _Item_RunEventScript__YAXW4LocalClientNum_t__PAUUiContext__PAUitemDef_s__PBD_Z
+              (uVar1,uVar3,iVar4,param_2);
+  }
+  __restgprlr_25();
+  return;
 }
 
 
 // 823E4858  ?CL_XenonHudIsOffscreen@@YAXW4LocalClientNum_t@@@Z  (line unknown)
+// global isGuideKeyboardActive 84baac30 HighGlobal bool (1)
+// global DAT_84baaafc 84baaafc HighGlobal int (4)
+// global lui_enabled 8428fb08 HighGlobal dvar_t * (4)
+// global LUI_luaVM 84d40800 HighGlobal lua_State * (4)
+// global guideKeyboardDvar 84baaad4 HighGlobal dvar_t * (4)
 
 void _CL_XenonHudIsOffscreen__YAXW4LocalClientNum_t___Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  lua_State *plVar1;
+  undefined8 uVar2;
+  char cVar4;
+  undefined8 uVar3;
+  CHAR aCStack_130 [304];
+  
+  uVar2 = __savegprlr_27();
+  if (isGuideKeyboardActive != false) {
+    if (DAT_84baaafc == 0) {
+      WideCharToMultiByte(0xfde9,0,(LPCWSTR)&guideKeyboard_Buffer,-1,aCStack_130,0x100,(LPCSTR)0x0,
+                          (LPBOOL)0x0);
+      _Com_Printf__YAXHPBDZZ(10,0xffffffff82009ccc,aCStack_130);
+      cVar4 = _UI_VerifyString__YA_NPBDPB_W_Z(aCStack_130,0xffffffff84baa820);
+      if (cVar4 == '\0') {
+        _Com_SetErrorMessage__YAXPBD_Z(0xffffffff82038020);
+        _UI_OpenErrorPopup__YAXW4LocalClientNum_t___Z(uVar2);
+        isGuideKeyboardActive = false;
+        __restgprlr_27();
+        return;
+      }
+      uVar3 = _Com_LocalClient_GetControllerIndex__YA_AW4ControllerIndex_t__W4LocalClientNum_t___Z
+                        (uVar2);
+      cVar4 = _isBadWord__YA_NW4ControllerIndex_t__PBD_Z(uVar3,aCStack_130);
+      if (cVar4 != '\0') {
+        _Com_PrintError__YAXHPBDZZ(0x19,0xffffffff82037fe4);
+        _Com_SetErrorMessage__YAXPBD_Z(0xffffffff82037fd0);
+        _UI_OpenErrorPopup__YAXW4LocalClientNum_t___Z(uVar2);
+        isGuideKeyboardActive = false;
+        __restgprlr_27();
+        return;
+      }
+      cVar4 = _Dvar_GetBool__YA_NPBUdvar_t___Z(lui_enabled);
+      if (cVar4 != '\0') {
+        _Com_LocalClient_GetControllerIndex__YA_AW4ControllerIndex_t__W4LocalClientNum_t___Z(uVar2);
+        plVar1 = LUI::LUI_luaVM;
+        uVar3 = _LUI_CoD_GetRootNameForController_LUI__YAPBDW4ControllerIndex_t___Z();
+        cVar4 = _LUI_BeginEvent_LUI__YA_NPBD0PAUlua_State___Z(uVar3,0xffffffff82037fbc,plVar1);
+        if (cVar4 != '\0') {
+          _LUI_SetTableString_LUI__YAXPBD0PAUlua_State___Z
+                    (0xffffffff82037fb4,aCStack_130,LUI::LUI_luaVM);
+          _LUI_EndEvent_LUI__YAXPAUlua_State___Z(LUI::LUI_luaVM);
+        }
+      }
+      if (guideKeyboardDvar == (dvar_t *)0x0) {
+        _Com_PrintError__YAXHPBDZZ(0x19,0xffffffff82009ccc,0xffffffff82037f94);
+        isGuideKeyboardActive = false;
+        __restgprlr_27();
+        return;
+      }
+      _Dvar_SetString__YAXPBUdvar_t__PBD_Z(guideKeyboardDvar,aCStack_130);
+      _CL_RaiseKeyboardEvent__YAXW4LocalClientNum_t__PBD_Z(uVar2,0xffffffff82037f7c);
+      _Com_LocalClient_GetControllerIndex__YA_AW4ControllerIndex_t__W4LocalClientNum_t___Z(uVar2);
+      _GamerProfile_SaveChanges__YAXW4ControllerIndex_t___Z();
+      isGuideKeyboardActive = false;
+      __restgprlr_27();
+      return;
+    }
+    if (DAT_84baaafc == 0x4c7) {
+      cVar4 = _Dvar_GetBool__YA_NPBUdvar_t___Z(lui_enabled);
+      if (cVar4 != '\0') {
+        _Com_LocalClient_GetControllerIndex__YA_AW4ControllerIndex_t__W4LocalClientNum_t___Z(uVar2);
+        plVar1 = LUI::LUI_luaVM;
+        uVar3 = _LUI_CoD_GetRootNameForController_LUI__YAPBDW4ControllerIndex_t___Z();
+        cVar4 = _LUI_BeginEvent_LUI__YA_NPBD0PAUlua_State___Z(uVar3,0xffffffff82037fbc,plVar1);
+        if (cVar4 != '\0') {
+          _LUI_EndEvent_LUI__YAXPAUlua_State___Z(LUI::LUI_luaVM);
+        }
+      }
+      _CL_RaiseKeyboardEvent__YAXW4LocalClientNum_t__PBD_Z(uVar2,0xffffffff82037f68);
+    }
+    isGuideKeyboardActive = false;
+  }
+  __restgprlr_27();
+  return;
 }
 

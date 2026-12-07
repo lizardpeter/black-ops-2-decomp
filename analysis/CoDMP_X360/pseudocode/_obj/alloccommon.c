@@ -5,18 +5,145 @@
 void vp8_de_alloc_frame_buffers(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  int iVar1;
+  int iVar2;
+  longlong lVar3;
+  
+  iVar1 = __savegprlr_29();
+  iVar2 = iVar1 + 0x35bc;
+  lVar3 = 4;
+  do {
+    vp8_yv12_de_alloc_frame_buffer(iVar2);
+    lVar3 = lVar3 + -1;
+    iVar2 = iVar2 + 0x3c;
+  } while (lVar3 != 0);
+  vp8_yv12_de_alloc_frame_buffer(iVar1 + 0x36cc);
+  WebM_free(*(undefined4 *)(iVar1 + 0x44c4));
+  WebM_free(*(undefined4 *)(iVar1 + 0x375c));
+  WebM_free(*(undefined4 *)(iVar1 + 0x3764));
+  *(undefined4 *)(iVar1 + 0x44c4) = 0;
+  *(undefined4 *)(iVar1 + 0x375c) = 0;
+  *(undefined4 *)(iVar1 + 0x3764) = 0;
+  __restgprlr_29();
+  return;
 }
 
 
 // 82949F98  vp8_alloc_frame_buffers  (line unknown)
 
-void vp8_alloc_frame_buffers(void)
+void vp8_alloc_frame_buffers(undefined8 param_1,ulonglong param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_23();
+  uint uVar1;
+  int iVar2;
+  int iVar3;
+  int iVar4;
+  int iVar5;
+  undefined4 *puVar6;
+  int iVar7;
+  longlong lVar8;
+  void *_Dst;
+  ulonglong uVar9;
+  
+  iVar2 = __savegprlr_23();
+  vp8_de_alloc_frame_buffers();
+  if ((int)(param_2 & 0xf) != 0) {
+    param_2 = (param_2 - (param_2 & 0xf)) + 0x10;
+  }
+  if ((int)(param_3 & 0xf) != 0) {
+    param_3 = (param_3 - (param_3 & 0xf)) + 0x10;
+  }
+  iVar7 = iVar2 + 0x35bc;
+  iVar5 = 0;
+  puVar6 = (undefined4 *)(iVar2 + 0x36ac);
+  iVar4 = iVar7;
+  do {
+    *puVar6 = 0;
+    *(undefined4 *)(iVar4 + 0x38) = 0;
+    iVar3 = vp8_yv12_alloc_frame_buffer(iVar4,param_2,param_3,0x20);
+    if (iVar3 < 0) {
+      lVar8 = 4;
+      do {
+        vp8_yv12_de_alloc_frame_buffer(iVar7);
+        lVar8 = lVar8 + -1;
+        iVar7 = iVar7 + 0x3c;
+      } while (lVar8 != 0);
+      vp8_yv12_de_alloc_frame_buffer(iVar2 + 0x36cc);
+      WebM_free(*(undefined4 *)(iVar2 + 0x44c4));
+      WebM_free(*(undefined4 *)(iVar2 + 0x375c));
+      WebM_free(*(undefined4 *)(iVar2 + 0x3764));
+      *(undefined4 *)(iVar2 + 0x44c4) = 0;
+      *(undefined4 *)(iVar2 + 0x375c) = 0;
+      *(undefined4 *)(iVar2 + 0x3764) = 0;
+      __restgprlr_23(1);
+      return;
+    }
+    iVar5 = iVar5 + 1;
+    puVar6 = puVar6 + 1;
+    iVar4 = iVar4 + 0x3c;
+  } while (iVar5 < 4);
+  *(undefined4 *)(iVar2 + 0x36bc) = 0;
+  *(undefined4 *)(iVar2 + 0x36c0) = 1;
+  *(undefined4 *)(iVar2 + 0x36c4) = 2;
+  *(undefined4 *)(iVar2 + 0x36c8) = 3;
+  *(undefined4 *)(iVar2 + 0x36ac) = 1;
+  *(undefined4 *)(iVar2 + 14000) = 1;
+  *(undefined4 *)(iVar2 + 0x36b4) = 1;
+  *(undefined4 *)(iVar2 + 0x36b8) = 1;
+  iVar4 = vp8_yv12_alloc_frame_buffer(iVar2 + 0x36cc,param_2,param_3,0x20);
+  if (iVar4 < 0) {
+    lVar8 = 4;
+    do {
+      vp8_yv12_de_alloc_frame_buffer(iVar7);
+      lVar8 = lVar8 + -1;
+      iVar7 = iVar7 + 0x3c;
+    } while (lVar8 != 0);
+    vp8_yv12_de_alloc_frame_buffer(iVar2 + 0x36cc);
+    WebM_free(*(undefined4 *)(iVar2 + 0x44c4));
+    WebM_free(*(undefined4 *)(iVar2 + 0x375c));
+    WebM_free(*(undefined4 *)(iVar2 + 0x3764));
+    *(undefined4 *)(iVar2 + 0x44c4) = 0;
+    *(undefined4 *)(iVar2 + 0x375c) = 0;
+    *(undefined4 *)(iVar2 + 0x3764) = 0;
+    __restgprlr_23(1);
+    return;
+  }
+  iVar4 = (int)param_3 >> 4;
+  iVar7 = (int)param_2 >> 4;
+  *(int *)(iVar2 + 0x371c) = iVar4;
+  *(int *)(iVar2 + 0x3720) = iVar7;
+  *(int *)(iVar2 + 0x3724) = iVar7 + 1;
+  *(int *)(iVar2 + 0x3718) = iVar7 * iVar4;
+  iVar4 = WebM_calloc((longlong)(iVar4 + 1) * (longlong)(iVar7 + 1),0x54);
+  *(int *)(iVar2 + 0x375c) = iVar4;
+  if (iVar4 != 0) {
+    *(undefined4 *)(iVar2 + 0x3764) = 0;
+    *(undefined4 *)(iVar2 + 0x3768) = 0;
+    *(int *)(iVar2 + 0x3760) = (*(int *)(iVar2 + 0x3724) + 1) * 0x54 + iVar4;
+    iVar4 = WebM_calloc((ulonglong)*(uint *)(iVar2 + 0x3720) +
+                        ((ulonglong)*(uint *)(iVar2 + 0x3720) & 0x1fffffff) * 8,1);
+    *(int *)(iVar2 + 0x44c4) = iVar4;
+    if (iVar4 != 0) {
+      iVar4 = *(int *)(iVar2 + 0x3760);
+      uVar1 = *(uint *)(iVar2 + 0x371c);
+      uVar9 = (ulonglong)uVar1;
+      iVar7 = *(int *)(iVar2 + 0x3720) * 0x54;
+      memset((void *)(iVar4 + (*(int *)(iVar2 + 0x3720) + 2) * -0x54),0,iVar7 + 0x54);
+      if (0 < (int)uVar1) {
+        _Dst = (void *)(iVar4 + -0x54);
+        do {
+          memset(_Dst,0,0x54);
+          uVar9 = uVar9 - 1;
+          _Dst = (void *)((int)_Dst + iVar7);
+        } while (uVar9 != 0);
+      }
+      __restgprlr_23(0);
+      return;
+    }
+  }
+  vp8_de_alloc_frame_buffers(iVar2);
+  __restgprlr_23(1);
+  return;
 }
 
 

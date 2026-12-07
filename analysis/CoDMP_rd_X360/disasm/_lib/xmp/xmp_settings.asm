@@ -14,7 +14,7 @@ LAB_82fe4f18:
   82FE4F2C  3860065B             li r3,0x65b
   82FE4F30  4E800020             blr
 
-; 82FE4F38  XMPSetPlaybackController  (line unknown)
+; 82FE4F38  ?XMPSetPlaybackController@@YAKW4XMP_CLIENT@@W4XMP_SETPLAYBACKCONTROLLERREQUEST@@H@Z  (line unknown)
   82FE4F38  7D8802A6             mfspr r12,LR
   82FE4F3C  9181FFF8             stw r12,-0x8(r1)
   82FE4F40  9421FF90             stwu r1,-0x70(r1)

@@ -9,6 +9,46 @@
 ; 82455118  ?dwGetLobby@@YAQAVbdLobbyService@@W4ControllerIndex_t@@@Z  (line unknown)
   82455118  7D8802A6             mfspr r12,LR
   8245511C  488AB921             bl 0x82d00a3c
+  82455120  9421FF90             stwu r1,-0x70(r1)
+  82455124  3D608379             lis r11,-0x7c87
+  82455128  547E103A             rlwinm r30,r3,0x2,0x0,0x1d
+  8245512C  3BEB7C70             addi r31,r11,0x7c70
+  82455130  7C7D1B78             or r29,r3,r3
+  82455134  7D5EF82E             lwzx r10,r30,r31
+  82455138  2B0A0000             cmplwi cr6,r10,0x0
+  8245513C  409A0068             bne cr6,0x824551a4
+  82455140  38600160             li r3,0x160
+  82455144  487BB95D             bl 0x82c10aa0
+  82455148  2B030000             cmplwi cr6,r3,0x0
+  8245514C  419A000C             beq cr6,0x82455158
+  82455150  487C1C59             bl 0x82c16da8
+  82455154  48000008             b 0x8245515c
+LAB_82455158:
+  82455158  38600000             li r3,0x0
+LAB_8245515c:
+  8245515C  7C7EF92E             stwx r3,r30,r31
+  82455160  2B030000             cmplwi cr6,r3,0x0
+  82455164  409A0038             bne cr6,0x8245519c
+  82455168  3D608205             lis r11,-0x7dfb
+  8245516C  3D408226             lis r10,-0x7dda
+  82455170  3D208205             lis r9,-0x7dfb
+  82455174  38EB29B0             addi r7,r11,0x29b0
+  82455178  38CAC6DA             subi r6,r10,0x3926
+  8245517C  3869298C             addi r3,r9,0x298c
+  82455180  38A00000             li r5,0x0
+  82455184  3880007C             li r4,0x7c
+  82455188  4823B2F1             bl 0x82690478
+  8245518C  5468063E             rlwinm r8,r3,0x0,0x18,0x1f
+  82455190  2B080000             cmplwi cr6,r8,0x0
+  82455194  409A0008             bne cr6,0x8245519c
+  82455198  0FE00016             twi r0,0x16
+LAB_8245519c:
+  8245519C  7FA3EB78             or r3,r29,r29
+  824551A0  4BFFB989             bl 0x82450b28
+LAB_824551a4:
+  824551A4  7C7EF82E             lwzx r3,r30,r31
+  824551A8  38210070             addi r1,r1,0x70
+  824551AC  488AB8E0             b 0x82d00a8c
 
 ; 824551B0  ?dwGetConnectionID@@YA_NW4ControllerIndex_t@@AA_K@Z  (line unknown)
   824551B0  7D8802A6             mfspr r12,LR
@@ -98,7 +138,7 @@ LAB_824552cc:
   824552DC  EBE1FFF0             ld r31,-0x10(r1)
   824552E0  4E800020             blr
 
-; 824552E8  dwGetCounter  (line unknown)
+; 824552E8  ?dwGetCounter@@YAPAVbdCounter@@W4ControllerIndex_t@@@Z  (line unknown)
   824552E8  7D8802A6             mfspr r12,LR
   824552EC  9181FFF8             stw r12,-0x8(r1)
   824552F0  FBC1FFE8             std r30,-0x18(r1)
@@ -310,7 +350,7 @@ LAB_824555d0:
   824555DC  EBE1FFF0             ld r31,-0x10(r1)
   824555E0  4E800020             blr
 
-; 824555E8  dwGetPresenceService  (line unknown)
+; 824555E8  ?dwGetPresenceService@@YAPAVbdRichPresenceService@@W4ControllerIndex_t@@@Z  (line unknown)
   824555E8  7D8802A6             mfspr r12,LR
   824555EC  9181FFF8             stw r12,-0x8(r1)
   824555F0  FBE1FFF0             std r31,-0x10(r1)
@@ -378,7 +418,7 @@ LAB_824556c8:
   824556D4  7D8803A6             mtspr LR,r12
   824556D8  4E800020             blr
 
-; 824556E0  dwGetTagService  (line unknown)
+; 824556E0  ?dwGetTagService@@YAPAVbdTags@@W4ControllerIndex_t@@@Z  (line unknown)
   824556E0  7D8802A6             mfspr r12,LR
   824556E4  9181FFF8             stw r12,-0x8(r1)
   824556E8  FBE1FFF0             std r31,-0x10(r1)
@@ -525,7 +565,7 @@ LAB_824558d4:
   824558E4  EBE1FFF0             ld r31,-0x10(r1)
   824558E8  4E800020             blr
 
-; 824558F0  dwGetKeyArchive  (line unknown)
+; 824558F0  ?dwGetKeyArchive@@YAPAVbdKeyArchive@@W4ControllerIndex_t@@@Z  (line unknown)
   824558F0  7D8802A6             mfspr r12,LR
   824558F4  9181FFF8             stw r12,-0x8(r1)
   824558F8  FBE1FFF0             std r31,-0x10(r1)
@@ -770,6 +810,35 @@ LAB_82455ba4:
 ; 82455C38  ?bdStrlcpy@@YAIQADQBDI@Z  (line unknown)
   82455C38  7D8802A6             mfspr r12,LR
   82455C3C  488AAE01             bl 0x82d00a3c
+  82455C40  9421FF90             stwu r1,-0x70(r1)
+  82455C44  7C7D1B78             or r29,r3,r3
+  82455C48  7C8B2378             or r11,r4,r4
+LAB_82455c4c:
+  82455C4C  894B0000             lbz r10,0x0(r11)
+  82455C50  396B0001             addi r11,r11,0x1
+  82455C54  2B0A0000             cmplwi cr6,r10,0x0
+  82455C58  409AFFF4             bne cr6,0x82455c4c
+  82455C5C  7D645850             subf r11,r4,r11
+  82455C60  2B050000             cmplwi cr6,r5,0x0
+  82455C64  396BFFFF             subi r11,r11,0x1
+  82455C68  557F003E             rlwinm r31,r11,0x0,0x0,0x1f
+  82455C6C  419A0030             beq cr6,0x82455c9c
+  82455C70  2B1D0000             cmplwi cr6,r29,0x0
+  82455C74  419A0028             beq cr6,0x82455c9c
+  82455C78  3BC5FFFF             subi r30,r5,0x1
+  82455C7C  7F1FF040             cmplw cr6,r31,r30
+  82455C80  40980008             bge cr6,0x82455c88
+  82455C84  7FFEFB78             or r30,r31,r31
+LAB_82455c88:
+  82455C88  7FC5F378             or r5,r30,r30
+  82455C8C  7FA3EB78             or r3,r29,r29
+  82455C90  4870FDF1             bl 0x82b65a80
+  82455C94  39600000             li r11,0x0
+  82455C98  7D7EE9AE             stbx r11,r30,r29
+LAB_82455c9c:
+  82455C9C  7FE3FB78             or r3,r31,r31
+  82455CA0  38210070             addi r1,r1,0x70
+  82455CA4  488AADE8             b 0x82d00a8c
 
 ; 82455CA8  ?dwCloseRemoteTask@@YAXPAV?$bdReference@VbdRemoteTask@@@@@Z  (line unknown)
   82455CA8  2B030000             cmplwi cr6,r3,0x0
@@ -820,7 +889,7 @@ LAB_82455d3c:
   82455D4C  EBE1FFF0             ld r31,-0x10(r1)
   82455D50  4E800020             blr
 
-; 82455D58  dwGetLocalCommonAddr  (line unknown)
+; 82455D58  ?dwGetLocalCommonAddr@@YA?AV?$bdReference@VbdCommonAddr@@@@XZ  (line unknown)
   82455D58  7D8802A6             mfspr r12,LR
   82455D5C  9181FFF8             stw r12,-0x8(r1)
   82455D60  FBC1FFE8             std r30,-0x18(r1)

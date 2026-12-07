@@ -1869,14 +1869,13 @@ void _SND_SetEntContext__YAXTSndEntHandle__PBD1_Z
 }
 
 
-// 82C2F3E8  SND_SetEntContext  (line unknown)
+// 82C2F3E8  ?SND_SetEntContext@@YAXTSndEntHandle@@II@Z  (line unknown)
 
 /* WARNING: Removing unreachable block (ram,0x82c2f474) */
 /* WARNING: Removing unreachable block (ram,0x82c2f4a4) */
 /* WARNING: Removing unreachable block (ram,0x82c2f410) */
-/* void __cdecl SND_SetEntContext(union SndEntHandle,unsigned int,unsigned int) */
 
-void SND_SetEntContext(undefined4 param_1,undefined4 param_2,int param_3)
+void _SND_SetEntContext__YAXTSndEntHandle__II_Z(undefined4 param_1,undefined4 param_2,int param_3)
 
 {
   int iVar1;
@@ -2272,98 +2271,92 @@ void _SND_RemoveGlobals__YAXPAUSndDriverGlobals___Z(undefined4 param_1)
 }
 
 
-// 82C2FFF0  SND_Whizby  (line unknown)
+// 82C2FFF0  ?SND_Whizby@@YAXTSndEntHandle@@ABTvec3_t@@111PBD_N2@Z  (line unknown)
 
 /* WARNING: Removing unreachable block (ram,0x82c3002c) */
-/* void __cdecl SND_Whizby(union SndEntHandle,union vec3_t const &,union vec3_t const &,union vec3_t
-   const &,union vec3_t const &,char const *,bool,char const *) */
 
-void SND_Whizby(uint param_1,vec3_t *param_2,undefined4 param_3,vec3_t *param_4,vec3_t *param_5,
-               vec3_t *param_6,undefined1 param_7,char *param_8)
+void _SND_Whizby__YAXTSndEntHandle__ABTvec3_t__111PBD_N2_Z
+               (uint param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
+               undefined4 param_5,char *param_6,undefined1 param_7,char *param_8)
 
 {
-  vec3_t vVar1;
-  bool bVar2;
-  vec3_t *pvVar3;
+  char cVar1;
   uint uStack00000014;
-  vec3_t *pvStack0000001c;
+  undefined4 uStack0000001c;
   undefined4 uStack00000024;
-  vec3_t *pvStack0000002c;
-  vec3_t *pvStack00000034;
-  vec3_t *pvStack0000003c;
+  undefined4 uStack0000002c;
+  undefined4 uStack00000034;
+  char *pcStack0000003c;
   undefined1 uStack00000047;
   char *pcStack0000004c;
-  vec3_t avStack_f0 [12];
-  vec3_t *local_e4;
-  vec3_t avStack_d0 [128];
+  undefined1 auStack_f0 [12];
+  int local_e4;
+  char acStack_d0 [128];
   float local_50;
   int local_4c;
   undefined4 local_48;
-  vec3_t *local_44;
-  vec3_t *local_40;
-  vec3_t *local_3c;
-  vec3_t *local_38;
-  vec3_t *local_34;
-  vec3_t *local_30;
+  char *local_44;
+  char *local_40;
+  char *local_3c;
+  char *local_38;
+  char *local_34;
+  char *local_30;
   undefined1 local_2c;
-  vec3_t *local_28;
+  char *local_28;
   longlong local_20;
   int local_18;
   
   uStack00000014 = param_1;
-  pvStack0000001c = param_2;
+  uStack0000001c = param_2;
   uStack00000024 = param_3;
-  pvStack0000002c = param_4;
-  pvStack00000034 = param_5;
-  pvStack0000003c = param_6;
+  uStack0000002c = param_4;
+  uStack00000034 = param_5;
+  pcStack0000003c = param_6;
   uStack00000047 = param_7;
   pcStack0000004c = param_8;
   PIXBeginNamedEvent_Copy_NoVarArgs(0xffffffffffffffff,0xffffffff82135618);
   local_48 = 0;
-  pvVar3 = (vec3_t *)0x0;
   _PROFC_BeginEntry__YAXH_Z(9);
-  local_e4 = (vec3_t *)0x0;
-  if (pvStack0000003c != (vec3_t *)0x0) {
-    local_44 = pvStack0000003c;
-    local_40 = pvStack0000003c;
+  local_e4 = 0;
+  if (pcStack0000003c != (char *)0x0) {
+    local_44 = pcStack0000003c;
+    local_40 = pcStack0000003c;
     do {
-      vVar1 = *local_44;
-      pvVar3 = local_44 + 1;
-      local_44 = pvVar3;
-    } while (vVar1 != (vec3_t)0x0);
-    local_3c = pvVar3 + (-1 - (int)pvStack0000003c);
-    if (local_3c != (vec3_t *)0x0) {
-      local_e4 = (vec3_t *)SND_PickSoundAlias(pvStack0000003c,uStack00000014 >> 0x14,uStack00000014)
-      ;
-      local_38 = pvStack0000003c;
-      local_30 = avStack_d0;
+      cVar1 = *local_44;
+      local_44 = local_44 + 1;
+    } while (cVar1 != '\0');
+    local_3c = local_44 + (-1 - (int)pcStack0000003c);
+    if (local_3c != (char *)0x0) {
+      local_e4 = _SND_PickSoundAlias__YAPAUSndAlias__PBDHTSndEntHandle___Z
+                           (pcStack0000003c,uStack00000014 >> 0x14,uStack00000014);
+      local_38 = pcStack0000003c;
+      local_30 = acStack_d0;
       local_34 = local_30;
       do {
-        vVar1 = *local_38;
-        *local_34 = vVar1;
+        cVar1 = *local_38;
+        *local_34 = cVar1;
         local_38 = local_38 + 1;
-        pvVar3 = local_34 + 1;
-        local_34 = pvVar3;
-      } while (vVar1 != (vec3_t)0x0);
+        local_34 = local_34 + 1;
+      } while (cVar1 != '\0');
       local_2c = 0;
       goto LAB_82c3017c;
     }
   }
-  local_e4 = (vec3_t *)SND_PickSoundAlias(0xffffffff8201828c,uStack00000014 >> 0x14,uStack00000014);
-  local_28 = avStack_d0;
+  local_e4 = _SND_PickSoundAlias__YAPAUSndAlias__PBDHTSndEntHandle___Z
+                       (0xffffffff8201828c,uStack00000014 >> 0x14,uStack00000014);
+  local_28 = acStack_d0;
   memcpy(local_28,"prj_whizby",0xb);
 LAB_82c3017c:
   local_50 = 250.0;
-  if (local_e4 != (vec3_t *)0x0) {
+  if (local_e4 != 0) {
     local_20 = (longlong)(int)(uint)*(ushort *)(local_e4 + 0x46);
     local_50 = (float)local_20 * 2.0 - 10.0;
-    pvVar3 = local_e4;
   }
-  bVar2 = SND_WhizbyPath(pvStack0000001c,pvStack0000002c,pvStack00000034,local_50,pvVar3,avStack_f0)
-  ;
-  if (bVar2) {
+  cVar1 = _SND_WhizbyPath__YA_NABTvec3_t__00MAAT1_1_Z
+                    ((double)local_50,uStack0000001c,uStack0000002c,uStack00000034);
+  if (cVar1 != '\0') {
     _SND_Play__YAXPBDHMTSndEntHandle__PBTvec3_t__2_N_Z
-              (0x3ff0000000000000,avStack_d0,0,0xffffffff82000000,uStack00000014,avStack_f0,
+              (0x3ff0000000000000,acStack_d0,0,0xffffffff82000000,uStack00000014,auStack_f0,
                uStack00000024,0);
     if ((pcStack0000004c == (char *)0x0) || (*pcStack0000004c == '\0')) {
       local_18 = 0;
@@ -2374,7 +2367,7 @@ LAB_82c3017c:
     local_4c = local_18;
     if (local_18 != 0) {
       _SND_Play__YAXIHMTSndEntHandle__PBTvec3_t__1_N_Z
-                (0x3ff0000000000000,local_18,0,0xffffffff82000000,uStack00000014,avStack_f0,
+                (0x3ff0000000000000,local_18,0,0xffffffff82000000,uStack00000014,auStack_f0,
                  uStack00000024,0);
     }
   }
@@ -2384,14 +2377,14 @@ LAB_82c3017c:
 }
 
 
-// 82C302A0  SND_WhizbyPath  (line unknown)
+// 82C302A0  ?SND_WhizbyPath@@YA_NABTvec3_t@@00MAAT1@1@Z  (line unknown)
 
 /* WARNING: Removing unreachable block (ram,0x82c302d8) */
-/* bool __cdecl SND_WhizbyPath(union vec3_t const &,union vec3_t const &,union vec3_t const
-   &,float,union vec3_t &,union vec3_t &) */
 
-bool SND_WhizbyPath(vec3_t *param_1,vec3_t *param_2,vec3_t *param_3,float param_4,vec3_t *param_5,
-                   vec3_t *param_6)
+undefined1
+_SND_WhizbyPath__YA_NABTvec3_t__00MAAT1_1_Z
+          (double param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
+          undefined8 param_5,undefined4 param_6,undefined4 param_7)
 
 {
   float fVar1;
@@ -2399,11 +2392,12 @@ bool SND_WhizbyPath(vec3_t *param_1,vec3_t *param_2,vec3_t *param_3,float param_
   float fVar3;
   double dVar4;
   double dVar5;
-  vec3_t *pvStack00000014;
-  vec3_t *pvStack0000001c;
-  vec3_t *pvStack00000024;
+  undefined4 uStack00000014;
+  undefined4 uStack0000001c;
+  undefined4 uStack00000024;
   float fStack0000002c;
-  vec3_t *pvStack00000034;
+  undefined4 uStack00000034;
+  undefined4 uStack0000003c;
   undefined1 auStack_58 [12];
   float local_4c;
   undefined1 auStack_48 [12];
@@ -2417,25 +2411,26 @@ bool SND_WhizbyPath(vec3_t *param_1,vec3_t *param_2,vec3_t *param_3,float param_
   undefined1 auStack_28 [12];
   undefined4 local_1c;
   
-  pvStack00000014 = param_1;
-  pvStack0000001c = param_2;
-  pvStack00000024 = param_3;
-  fStack0000002c = param_4;
-  pvStack00000034 = param_6;
-  PIXBeginNamedEvent_Copy_NoVarArgs(0xffffffffffffffff,0xffffffff82135624,param_3,param_5);
+  fStack0000002c = (float)param_1;
+  uStack00000014 = param_2;
+  uStack0000001c = param_3;
+  uStack00000024 = param_4;
+  uStack00000034 = param_6;
+  uStack0000003c = param_7;
+  PIXBeginNamedEvent_Copy_NoVarArgs(0xffffffffffffffff,0xffffffff82135624);
   local_1c = 0;
   _PROFC_BeginEntry__YAXH_Z(9);
-  _Vec3Sub__YAXABTvec3_t__0AAT1__Z(pvStack00000014,pvStack0000001c,auStack_28);
+  _Vec3Sub__YAXABTvec3_t__0AAT1__Z(uStack00000014,uStack0000001c,auStack_28);
   dVar4 = (double)_Vec3LengthSq__YAMABTvec3_t___Z(auStack_28);
   fVar1 = (float)dVar4;
-  _Vec3Sub__YAXABTvec3_t__0AAT1__Z(pvStack0000001c,pvStack00000014,auStack_58);
-  _Vec3Sub__YAXABTvec3_t__0AAT1__Z(pvStack00000014,pvStack00000024,auStack_48);
+  _Vec3Sub__YAXABTvec3_t__0AAT1__Z(uStack0000001c,uStack00000014,auStack_58);
+  _Vec3Sub__YAXABTvec3_t__0AAT1__Z(uStack00000014,uStack00000024,auStack_48);
   dVar4 = (double)_Vec3Dot__YAMABTvec3_t__0_Z(auStack_58,auStack_48);
   local_4c = (float)(dVar4 * 2.0);
-  dVar4 = (double)_Vec3Dot__YAMABTvec3_t__0_Z(pvStack00000024,pvStack00000024);
-  dVar5 = (double)_Vec3Dot__YAMABTvec3_t__0_Z(pvStack00000014,pvStack00000014);
+  dVar4 = (double)_Vec3Dot__YAMABTvec3_t__0_Z(uStack00000024,uStack00000024);
+  dVar5 = (double)_Vec3Dot__YAMABTvec3_t__0_Z(uStack00000014,uStack00000014);
   dVar5 = (double)(float)(dVar4 + dVar5);
-  dVar4 = (double)_Vec3Dot__YAMABTvec3_t__0_Z(pvStack00000024,pvStack00000014);
+  dVar4 = (double)_Vec3Dot__YAMABTvec3_t__0_Z(uStack00000024,uStack00000014);
   local_34 = (float)(dVar5 - (double)(float)(dVar4 * 2.0)) - fStack0000002c * fStack0000002c;
   local_38 = local_4c * local_4c - fVar1 * 4.0 * local_34;
   if (0.0 < local_38) {
@@ -2471,15 +2466,15 @@ bool SND_WhizbyPath(vec3_t *param_1,vec3_t *param_2,vec3_t *param_3,float param_
     else {
       if (local_3c <= local_30) {
         _Vec3Lerp__YAXABTvec3_t__0MAAT1__Z
-                  ((double)local_3c,pvStack00000014,pvStack0000001c,0xffffffff82000000,
-                   pvStack00000034);
-        _Vec3Lerp__YAXABTvec3_t__0MAAT1__Z((double)local_30,pvStack00000014,pvStack0000001c);
+                  ((double)local_3c,uStack00000014,uStack0000001c,0xffffffff82000000,uStack00000034)
+        ;
+        _Vec3Lerp__YAXABTvec3_t__0MAAT1__Z((double)local_30,uStack00000014,uStack0000001c);
       }
       else {
         _Vec3Lerp__YAXABTvec3_t__0MAAT1__Z
-                  ((double)local_30,pvStack00000014,pvStack0000001c,0xffffffff82000000,
-                   pvStack00000034);
-        _Vec3Lerp__YAXABTvec3_t__0MAAT1__Z((double)local_3c,pvStack00000014,pvStack0000001c);
+                  ((double)local_30,uStack00000014,uStack0000001c,0xffffffff82000000,uStack00000034)
+        ;
+        _Vec3Lerp__YAXABTvec3_t__0MAAT1__Z((double)local_3c,uStack00000014,uStack0000001c);
       }
       local_2a = 1;
       _PROFC_EndEntry__YAXXZ();
@@ -2492,7 +2487,7 @@ bool SND_WhizbyPath(vec3_t *param_1,vec3_t *param_2,vec3_t *param_3,float param_
     _PROFC_EndEntry__YAXXZ();
     PIXEndNamedEvent();
   }
-  return (bool)local_2c;
+  return local_2c;
 }
 
 

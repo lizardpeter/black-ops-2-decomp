@@ -15,9 +15,12 @@
   82D9FB7C  38800000             li r4,0x0
   82D9FB80  80610074             lwz r3,0x74(r1)
   82D9FB84  4838128D             bl 0x83120e10
+  82D9FB88  4800000C             b 0x82d9fb94
 LAB_82d9fb8c:
   82D9FB8C  3860FFFF             li r3,-0x1
   82D9FB90  48000008             b 0x82d9fb98
+LAB_82d9fb94:
+  82D9FB94  38600000             li r3,0x0
 LAB_82d9fb98:
   82D9FB98  38210060             addi r1,r1,0x60
   82D9FB9C  8181FFF8             lwz r12,-0x8(r1)

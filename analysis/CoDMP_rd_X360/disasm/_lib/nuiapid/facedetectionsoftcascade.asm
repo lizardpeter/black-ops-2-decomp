@@ -23,6 +23,57 @@
 ; 82F95EE0  ?Detect@FaceDetectionSoftCascade@Identity@@UAAJPBEHHHHPAPAMPAUFaceRect@2@@Z  (line unknown)
   82F95EE0  7D8802A6             mfspr r12,LR
   82F95EE4  4818BAE1             bl 0x831219c4
+  82F95EE8  9421FF60             stwu r1,-0xa0(r1)
+  82F95EEC  3D60821E             lis r11,-0x7de2
+  82F95EF0  7C7F1B78             or r31,r3,r3
+  82F95EF4  7C9E2378             or r30,r4,r4
+  82F95EF8  38600000             li r3,0x0
+  82F95EFC  388B5828             addi r4,r11,0x5828
+  82F95F00  7CBD2B78             or r29,r5,r5
+  82F95F04  7CDC3378             or r28,r6,r6
+  82F95F08  7CF93B78             or r25,r7,r7
+  82F95F0C  7D184378             or r24,r8,r8
+  82F95F10  7D3A4B78             or r26,r9,r9
+  82F95F14  7D575378             or r23,r10,r10
+  82F95F18  480B7EA1             bl 0x8304ddb8
+  82F95F1C  3D60821E             lis r11,-0x7de2
+  82F95F20  38600000             li r3,0x0
+  82F95F24  388B5818             addi r4,r11,0x5818
+  82F95F28  480B7E91             bl 0x8304ddb8
+  82F95F2C  3B7F0004             addi r27,r31,0x4
+  82F95F30  7F86E378             or r6,r28,r28
+  82F95F34  7FA5EB78             or r5,r29,r29
+  82F95F38  7FC4F378             or r4,r30,r30
+  82F95F3C  7F63DB78             or r3,r27,r27
+  82F95F40  480063E9             bl 0x82f9c328
+  82F95F44  7C7E1B79             or. r30,r3,r3
+  82F95F48  4180004C             blt 0x82f95f94
+  82F95F4C  7F85E378             or r5,r28,r28
+  82F95F50  807F0018             lwz r3,0x18(r31)
+  82F95F54  7FA4EB78             or r4,r29,r29
+  82F95F58  48006FF9             bl 0x82f9cf50
+  82F95F5C  7F05C378             or r5,r24,r24
+  82F95F60  7F24CB78             or r4,r25,r25
+  82F95F64  7C7E1B78             or r30,r3,r3
+  82F95F68  807F0018             lwz r3,0x18(r31)
+  82F95F6C  48006FA5             bl 0x82f9cf10
+  82F95F70  7C661B78             or r6,r3,r3
+  82F95F74  7EE5BB78             or r5,r23,r23
+  82F95F78  807F0018             lwz r3,0x18(r31)
+  82F95F7C  7F64DB78             or r4,r27,r27
+  82F95F80  7FC7F378             or r7,r30,r30
+  82F95F84  480067F5             bl 0x82f9c778
+  82F95F88  817F0010             lwz r11,0x10(r31)
+  82F95F8C  7C7E1B78             or r30,r3,r3
+  82F95F90  48000008             b 0x82f95f98
+LAB_82f95f94:
+  82F95F94  39600000             li r11,0x0
+LAB_82f95f98:
+  82F95F98  917A0000             stw r11,0x0(r26)
+  82F95F9C  480B7FB5             bl 0x8304df50
+  82F95FA0  7FC3F378             or r3,r30,r30
+  82F95FA4  382100A0             addi r1,r1,0xa0
+  82F95FA8  4818BA6C             b 0x83121a14
 
 ; 82F95FB0  ?ReleaseIntegralImage@FaceDetectionSoftCascade@Identity@@UAAXPAM@Z  (line unknown)
   82F95FB0  81630010             lwz r11,0x10(r3)
@@ -195,11 +246,15 @@ LAB_82f961e0:
   8346ADE4  3D408564             lis r10,-0x7a9c
   8346ADE8  396B57E0             addi r11,r11,0x57e0
   8346ADEC  394AAB50             subi r10,r10,0x54b0
-  8346ADF0  13E058C7             vcmpequd v31,v0,v11
+  8346ADF0  13E058C7             lvx128 vr63,0,r11
+  8346ADF4  13E051C7             stvx128 vr63,0,r10
+  8346ADF8  4E800020             blr
 
 ; 8346AE00  ??__EvecNegate0@Identity@@YAXXZ  (line unknown)
   8346AE00  3D60821E             lis r11,-0x7de2
   8346AE04  3D408564             lis r10,-0x7a9c
   8346AE08  396B57F0             addi r11,r11,0x57f0
   8346AE0C  394AAB60             subi r10,r10,0x54a0
-  8346AE10  13E058C7             vcmpequd v31,v0,v11
+  8346AE10  13E058C7             lvx128 vr63,0,r11
+  8346AE14  13E051C7             stvx128 vr63,0,r10
+  8346AE18  4E800020             blr

@@ -5,7 +5,92 @@
 int _flswbuf(int _Ch,FILE *_File)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27(_Ch,_File);
+  uint uVar1;
+  char *_Buf;
+  ushort uVar7;
+  uint _FileHandle;
+  int *piVar3;
+  FILE *pFVar4;
+  int iVar5;
+  longlong lVar2;
+  int iVar6;
+  ulonglong uVar8;
+  undefined *puVar9;
+  longlong lVar10;
+  ushort local_40 [32];
+  FILE *_File_00;
+  
+  uVar8 = (ulonglong)(int)_File;
+  uVar7 = __savegprlr_27(_Ch);
+  _File_00 = (FILE *)uVar8;
+  _FileHandle = _fileno(_File_00);
+  uVar1 = _File_00->_flag;
+  if ((uVar1 & 0x82) == 0) {
+    piVar3 = _errno();
+    iVar6 = 9;
+LAB_82d1cbd8:
+    *piVar3 = iVar6;
+  }
+  else {
+    if ((uVar1 & 0x40) != 0) {
+      piVar3 = _errno();
+      iVar6 = 0x22;
+      goto LAB_82d1cbd8;
+    }
+    if ((uVar1 & 1) != 0) {
+      _File_00->_cnt = 0;
+      if ((uVar1 & 0x10) == 0) {
+        _File_00->_flag = uVar1 | 0x20;
+        uVar7 = 0xffff;
+        goto LAB_82d1cd80;
+      }
+      _File_00->_flag = uVar1 & 0xfffffffe;
+      _File_00->_ptr = _File_00->_base;
+    }
+    uVar1 = _File_00->_flag;
+    iVar6 = 0;
+    _File_00->_cnt = 0;
+    _File_00->_flag = uVar1 & 0xffffffef | 2;
+    if (((uVar1 & 0x10c) == 0) &&
+       (((pFVar4 = __iob_func(),
+         (uVar8 & 0xffffffff) != ((longlong)(int)pFVar4 + 0x20U & 0xffffffff) &&
+         (pFVar4 = __iob_func(),
+         (uVar8 & 0xffffffff) != ((longlong)(int)pFVar4 + 0x40U & 0xffffffff))) ||
+        (iVar5 = _isatty(_FileHandle), iVar5 == 0)))) {
+      _getbuf(_File_00);
+    }
+    if ((_File_00->_flag & 0x108U) == 0) {
+      lVar10 = 2;
+      local_40[0] = uVar7;
+      iVar6 = _write(_FileHandle,local_40,2);
+LAB_82d1cd74:
+      if (iVar6 == (int)lVar10) goto LAB_82d1cd80;
+    }
+    else {
+      _Buf = _File_00->_base;
+      lVar10 = ZEXT48(_File_00->_ptr) - ZEXT48(_Buf);
+      _File_00->_cnt = _File_00->_bufsiz + -2;
+      _File_00->_ptr = _Buf + 2;
+      if (0 < lVar10) {
+        iVar6 = _write(_FileHandle,_Buf,(uint)lVar10);
+LAB_82d1cd4c:
+        *(ushort *)_File_00->_base = uVar7;
+        goto LAB_82d1cd74;
+      }
+      if ((_FileHandle == 0xffffffff) || (_FileHandle == 0xfffffffe)) {
+        puVar9 = &__badioinfo;
+      }
+      else {
+        puVar9 = (undefined *)((&__pioinfo)[(int)_FileHandle >> 5] + (_FileHandle & 0x1f) * 0x48);
+      }
+      if (((puVar9[4] & 0x20) == 0) || (lVar2 = _lseeki64(_FileHandle,0,2), lVar2 != -1))
+      goto LAB_82d1cd4c;
+    }
+  }
+  uVar7 = 0xffff;
+  _File_00->_flag = _File_00->_flag | 0x20;
+LAB_82d1cd80:
+  iVar6 = __restgprlr_27(uVar7);
+  return iVar6;
 }
 

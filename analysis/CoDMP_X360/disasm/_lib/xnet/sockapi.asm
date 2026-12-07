@@ -3,6 +3,51 @@
 ; 82B7D4D0  ?NetDll_WSAStartup_Override@@YAHW4_XNCALLER_TYPE@@GPAUWSAData@@@Z  (line unknown)
   82B7D4D0  7D8802A6             mfspr r12,LR
   82B7D4D4  48183569             bl 0x82d00a3c
+  82B7D4D8  9421FF80             stwu r1,-0x80(r1)
+  82B7D4DC  39600000             li r11,0x0
+  82B7D4E0  7C7F1B78             or r31,r3,r3
+  82B7D4E4  91610050             stw r11,0x50(r1)
+  82B7D4E8  7C9E2378             or r30,r4,r4
+  82B7D4EC  7CBD2B78             or r29,r5,r5
+  82B7D4F0  481BE5B1             bl 0x82d3baa0
+  82B7D4F4  3D60200A             lis r11,0x200a
+  82B7D4F8  616B3200             ori r11,r11,0x3200
+  82B7D4FC  7F035840             cmplw cr6,r3,r11
+  82B7D500  41980044             blt cr6,0x82b7d544
+  82B7D504  3D608219             lis r11,-0x7de7
+  82B7D508  38810054             addi r4,r1,0x54
+  82B7D50C  386BAF94             subi r3,r11,0x506c
+  82B7D510  481BF001             bl 0x82d3c510
+  82B7D514  2C030000             cmpwi r3,0x0
+  82B7D518  4180002C             blt 0x82b7d544
+  82B7D51C  38A10050             addi r5,r1,0x50
+  82B7D520  80610054             lwz r3,0x54(r1)
+  82B7D524  38800024             li r4,0x24
+  82B7D528  481BEFD9             bl 0x82d3c500
+  82B7D52C  546B0FFE             rlwinm r11,r3,0x1,0x1f,0x1f
+  82B7D530  81410050             lwz r10,0x50(r1)
+  82B7D534  396BFFFF             subi r11,r11,0x1
+  82B7D538  7D6B5038             and r11,r11,r10
+  82B7D53C  91610050             stw r11,0x50(r1)
+  82B7D540  48000008             b 0x82b7d548
+LAB_82b7d544:
+  82B7D544  81610050             lwz r11,0x50(r1)
+LAB_82b7d548:
+  82B7D548  2B0B0000             cmplwi cr6,r11,0x0
+  82B7D54C  7FA5EB78             or r5,r29,r29
+  82B7D550  7FC4F378             or r4,r30,r30
+  82B7D554  7FE3FB78             or r3,r31,r31
+  82B7D558  419A0018             beq cr6,0x82b7d570
+  82B7D55C  3CC02052             lis r6,0x2052
+  82B7D560  7D6903A6             mtspr CTR,r11
+  82B7D564  60C67F00             ori r6,r6,0x7f00
+  82B7D568  4E800421             bctrl
+  82B7D56C  48000008             b 0x82b7d574
+LAB_82b7d570:
+  82B7D570  481BEB91             bl 0x82d3c100
+LAB_82b7d574:
+  82B7D574  38210080             addi r1,r1,0x80
+  82B7D578  48183514             b 0x82d00a8c
 
 ; 82B7D580  WSAStartup  (line unknown)
   82B7D580  7C852378             or r5,r4,r4
@@ -131,6 +176,9 @@
 
 ; 82B7D708  WSACloseEvent  (line unknown)
   82B7D708  481BEB28             b 0x82d3c230
+
+; 82B7D710  WSAResetEvent  (line unknown)
+  82B7D710  481BEB30             b 0x82d3c240
 
 ; 82B7D718  __WSAFDIsSet  (line unknown)
   82B7D718  481BEB38             b 0x82d3c250

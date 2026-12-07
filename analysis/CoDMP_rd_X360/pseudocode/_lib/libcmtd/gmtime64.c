@@ -5,28 +5,111 @@
 errno_t _gmtime64_s(tm *_Tm,__time64_t *_Time)
 
 {
+  bool bVar1;
+  bool bVar2;
   undefined8 in_r0;
-  int iVar1;
-  int *piVar2;
-  uint uVar3;
+  int iVar3;
+  int *piVar4;
+  errno_t eVar5;
+  uint uVar7;
+  longlong lVar6;
   tm *ptStack00000014;
   __time64_t *p_Stack0000001c;
+  undefined *local_30;
+  longlong local_28;
+  uint local_20;
   
-  uVar3 = (uint)LZCOUNT(_Tm) >> 5 ^ 1;
+  bVar2 = false;
+  uVar7 = (uint)LZCOUNT(_Tm) >> 5 ^ 1;
   ptStack00000014 = _Tm;
   p_Stack0000001c = _Time;
-  if ((uVar3 == 0) &&
-     (iVar1 = _CrtDbgReportW(2,0xffffffff82262210,0x36,0,0xffffffff82262280), iVar1 == 1)) {
+  if ((uVar7 == 0) &&
+     (iVar3 = _CrtDbgReportW(2,0xffffffff82262210,0x36,0,0xffffffff82262280), iVar3 == 1)) {
     trapWord(0x1f,in_r0,0x16);
   }
-  if (uVar3 == 0) {
-    piVar2 = _errno();
-    *piVar2 = 0x16;
+  if (uVar7 == 0) {
+    piVar4 = _errno();
+    *piVar4 = 0x16;
     _invalid_parameter(0xffffffff82262280,0xffffffff822621f4,0xffffffff82262210,0x36,0);
-    return 0x16;
+    eVar5 = 0x16;
   }
-                    /* WARNING: Subroutine does not return */
-  memset(ptStack00000014,0xff,0x24);
+  else {
+    memset(ptStack00000014,0xff,0x24);
+    bVar1 = p_Stack0000001c != (__time64_t *)0x0;
+    if ((!bVar1) &&
+       (iVar3 = _CrtDbgReportW(2,0xffffffff82262210,0x3a,0,0xffffffff822621d0), iVar3 == 1)) {
+      trapWord(0x1f,in_r0,0x16);
+    }
+    if (bVar1) {
+      lVar6 = *p_Stack0000001c;
+      if (lVar6 < -0xa8c0) {
+        piVar4 = _errno();
+        *piVar4 = 0x16;
+        eVar5 = 0x16;
+      }
+      else if (lVar6 < 0x7934126d0) {
+        iVar3 = (int)(lVar6 / 0x1e13380);
+        local_20 = iVar3 + 0x46;
+        lVar6 = lVar6 + (longlong)iVar3 * -0x1e13380 +
+                (longlong)
+                (((iVar3 + 0x45) / 4 - (iVar3 + 0x45) / 100) + (iVar3 + 0x171) / 400 + -0x11) *
+                -0x15180;
+        if (lVar6 < 0) {
+          local_28 = lVar6 + 0x1e13380;
+          local_20 = iVar3 + 0x45;
+          if (((local_20 == (int)local_20 / 4 << 2) &&
+              ((ulonglong)local_20 != (longlong)((int)local_20 / 100) * 100)) ||
+             ((ulonglong)local_20 + 0x76c ==
+              (longlong)((int)((ulonglong)local_20 + 0x76c) / 400) * 400)) {
+            local_28 = lVar6 + 0x1e28500;
+            bVar2 = true;
+          }
+        }
+        else {
+          local_28 = lVar6;
+          if (((local_20 == (int)local_20 / 4 << 2) &&
+              ((ulonglong)local_20 != (longlong)((int)local_20 / 100) * 100)) ||
+             ((ulonglong)local_20 + 0x76c ==
+              (longlong)((int)((ulonglong)local_20 + 0x76c) / 400) * 400)) {
+            bVar2 = true;
+          }
+        }
+        _Tm->tm_year = local_20;
+        _Tm->tm_yday = (int)(local_28 / 0x15180);
+        local_28 = local_28 + (longlong)_Tm->tm_yday * -0x15180;
+        if (bVar2) {
+          local_30 = &_lpdays;
+        }
+        else {
+          local_30 = &_days;
+        }
+        for (local_20 = 1; *(int *)(local_30 + local_20 * 4) < _Tm->tm_yday; local_20 = local_20 + 1
+            ) {
+        }
+        _Tm->tm_mon = local_20 + -1;
+        _Tm->tm_mday = _Tm->tm_yday - *(int *)(local_30 + (local_20 + -1) * 4);
+        _Tm->tm_wday = ((int)(*p_Stack0000001c / 0x15180) + 4) % 7;
+        _Tm->tm_hour = (int)(local_28 / 0xe10);
+        local_28 = local_28 + (longlong)_Tm->tm_hour * -0xe10;
+        _Tm->tm_min = (int)(local_28 / 0x3c);
+        _Tm->tm_sec = (int)local_28 + _Tm->tm_min * -0x3c;
+        _Tm->tm_isdst = 0;
+        eVar5 = 0;
+      }
+      else {
+        piVar4 = _errno();
+        *piVar4 = 0x16;
+        eVar5 = 0x16;
+      }
+    }
+    else {
+      piVar4 = _errno();
+      *piVar4 = 0x16;
+      _invalid_parameter(0xffffffff822621d0,0xffffffff822621f4,0xffffffff82262210,0x3a,0);
+      eVar5 = 0x16;
+    }
+  }
+  return eVar5;
 }
 
 

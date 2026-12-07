@@ -3,3 +3,40 @@
 ; 82B68128  RaiseException  (line unknown)
   82B68128  7D8802A6             mfspr r12,LR
   82B6812C  4819890D             bl 0x82d00a38
+  82B68130  9421FF30             stwu r1,-0xd0(r1)
+  82B68134  7C7D1B78             or r29,r3,r3
+  82B68138  7C9C2378             or r28,r4,r4
+  82B6813C  7CBF2B78             or r31,r5,r5
+  82B68140  7CDE3378             or r30,r6,r6
+  82B68144  7DAD6B78             or r13,r13,r13
+  82B68148  3D4082B7             lis r10,-0x7d49
+  82B6814C  93A10050             stw r29,0x50(r1)
+  82B68150  39600000             li r11,0x0
+  82B68154  578907FE             rlwinm r9,r28,0x0,0x1f,0x1f
+  82B68158  394A8128             subi r10,r10,0x7ed8
+  82B6815C  91610058             stw r11,0x58(r1)
+  82B68160  91210054             stw r9,0x54(r1)
+  82B68164  2B1E0000             cmplwi cr6,r30,0x0
+  82B68168  9141005C             stw r10,0x5c(r1)
+  82B6816C  419A0034             beq cr6,0x82b681a0
+  82B68170  7FEBFB78             or r11,r31,r31
+  82B68174  2B1F000F             cmplwi cr6,r31,0xf
+  82B68178  40990008             ble cr6,0x82b68180
+  82B6817C  3960000F             li r11,0xf
+LAB_82b68180:
+  82B68180  91610060             stw r11,0x60(r1)
+  82B68184  2B0B0000             cmplwi cr6,r11,0x0
+  82B68188  419A001C             beq cr6,0x82b681a4
+  82B6818C  7FC4F378             or r4,r30,r30
+  82B68190  38610064             addi r3,r1,0x64
+  82B68194  5565103A             rlwinm r5,r11,0x2,0x0,0x1d
+  82B68198  481990C1             bl 0x82d01258
+  82B6819C  48000008             b 0x82b681a4
+LAB_82b681a0:
+  82B681A0  91610060             stw r11,0x60(r1)
+LAB_82b681a4:
+  82B681A4  38610050             addi r3,r1,0x50
+  82B681A8  481D4629             bl 0x82d3c7d0
+  82B681AC  7DCE7378             or r14,r14,r14
+  82B681B0  382100D0             addi r1,r1,0xd0
+  82B681B4  481988D4             b 0x82d00a88

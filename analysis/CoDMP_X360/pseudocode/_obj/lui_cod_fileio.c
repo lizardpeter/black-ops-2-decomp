@@ -11,13 +11,10 @@ void _LUI_CoD_ResetChecksum__YAXXZ(void)
 }
 
 
-// 82A4CBB8  LUI_CoD_GetChecksum  (line unknown)
-// global DAT_84ee07d0 84ee07d0 HighGlobal uint (4)
+// 82A4CBB8  ?LUI_CoD_GetChecksum@@YAIXZ  (line unknown)
+// global DAT_84ee07d0 84ee07d0 HighGlobal undefined4 (4)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* unsigned int __cdecl LUI_CoD_GetChecksum(void) */
-
-uint LUI_CoD_GetChecksum(void)
+undefined4 _LUI_CoD_GetChecksum__YAIXZ(void)
 
 {
   return DAT_84ee07d0;
@@ -46,21 +43,99 @@ undefined8 _LUI_CoD_DoesChecksumMatch__YA_NI_Z(int param_1)
 
 
 // 82A4CC60  LUI_CoD_FFReader  (line unknown)
+// global lui_checksum_enabled 83cf334c HighGlobal dvar_t * (4)
+// global DAT_84ee07d0 register:0000001c HighGlobal undefined4 (4)
 
-void LUI_CoD_FFReader(void)
+void LUI_CoD_FFReader(undefined8 param_1,ulonglong param_2,int *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
+  int iVar1;
+  undefined4 uVar2;
+  int iVar3;
+  char cVar4;
+  
   __savegprlr_28();
+  if ((param_2 & 0xffffffff) != 0) {
+    iVar3 = (int)param_2;
+    iVar1 = *(int *)(iVar3 + 4);
+    *param_3 = iVar1;
+    if (iVar1 != 0) {
+      uVar2 = *(undefined4 *)(iVar3 + 8);
+      cVar4 = _Dvar_GetBool__YA_NPBUdvar_t___Z(lui_checksum_enabled);
+      if (cVar4 != '\0') {
+        DAT_84ee07d0 = _Com_BlockChecksumKey32__YAIPBXII_Z(uVar2,iVar1,DAT_84ee07d0);
+      }
+      __restgprlr_28(*(undefined4 *)(iVar3 + 8));
+      return;
+    }
+  }
+  __restgprlr_28(0);
+  return;
+}
+
+
+// 82A4CCD8  LUI_CoD_GetRawFile  (line unknown)
+
+void LUI_CoD_GetRawFile(void)
+
+{
+  char cVar1;
+  char *pcVar2;
+  int iVar3;
+  char *pcVar4;
+  int iVar5;
+  uint uVar6;
+  char local_430 [1072];
+  
+  pcVar2 = (char *)__savegprlr_28();
+  pcVar4 = pcVar2;
+  do {
+    cVar1 = *pcVar4;
+    pcVar4 = pcVar4 + 1;
+  } while (cVar1 != '\0');
+  iVar5 = (int)pcVar4 - (int)pcVar2;
+  uVar6 = 0;
+  if (iVar5 != 1) {
+    do {
+      pcVar4 = local_430 + uVar6;
+      iVar3 = tolower((int)pcVar4[(int)pcVar2 - (int)local_430]);
+      uVar6 = uVar6 + 1;
+      *pcVar4 = (char)iVar3;
+    } while (uVar6 < iVar5 - 1U);
+  }
+  local_430[iVar5 + -1] = '\0';
+  _DB_FindXAssetHeader__YA_ATXAssetHeader__W4XAssetType__PBD_NH_Z(0x2a,local_430,0,0);
+  __restgprlr_28();
+  return;
 }
 
 
 // 82A4CD68  LUI_CoD_DebugReader  (line unknown)
 
-void LUI_CoD_DebugReader(void)
+void LUI_CoD_DebugReader(undefined8 param_1,undefined4 *param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
+  undefined4 uVar1;
+  undefined4 uVar2;
+  ulonglong uVar3;
+  undefined8 uVar4;
+  char cVar5;
+  
   __savegprlr_27();
+  *(undefined4 *)param_3 = 4;
+  uVar3 = _LUI_CoD_GetDebugSymbolsZipFile_LUI__YAPAXXZ();
+  if ((uVar3 & 0xffffffff) != 0) {
+    uVar1 = *param_2;
+    uVar2 = param_2[1];
+    uVar4 = _LUI_CoD_GetDebugSymbolsZipFileSize_LUI__YAIXZ();
+    cVar5 = _Com_ExtractFileFromZipArchive__YA_NPBEIPBDPAEIPAI_Z
+                      (uVar3,uVar4,uVar2,uVar1,0x20000,param_3);
+    if (cVar5 != '\0') {
+      __restgprlr_27(*param_2);
+      return;
+    }
+  }
+  __restgprlr_27(0xffffffff82182a80);
+  return;
 }
 

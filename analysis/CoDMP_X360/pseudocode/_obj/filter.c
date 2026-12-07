@@ -2,20 +2,222 @@
 
 // 826F90C0  vp8_bilinear_predict4x4_c  (line unknown)
 
-void vp8_bilinear_predict4x4_c(void)
+void vp8_bilinear_predict4x4_c
+               (undefined8 param_1,longlong param_2,ulonglong param_3,int param_4,
+               undefined1 *param_5,int param_6)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_23();
+  byte bVar1;
+  byte bVar2;
+  byte bVar3;
+  byte bVar4;
+  short sVar5;
+  short sVar6;
+  byte *pbVar7;
+  int iVar8;
+  longlong lVar9;
+  undefined2 *puVar10;
+  short *psVar11;
+  longlong lVar12;
+  undefined2 uStack_272;
+  ushort local_270 [7];
+  ushort local_262;
+  ushort local_260;
+  ushort local_25e;
+  ushort local_25c;
+  ushort local_25a;
+  ushort local_258;
+  ushort local_256;
+  ushort local_254;
+  ushort local_252;
+  ushort local_250;
+  ushort local_24e;
+  ushort local_24c;
+  ushort local_24a;
+  
+  lVar9 = __savegprlr_23();
+  iVar8 = (int)((param_3 & 0xffffffff) << 2);
+  param_4 = param_4 * 4;
+  psVar11 = (short *)(&vp8_bilinear_filters + param_4);
+  lVar12 = 5;
+  sVar5 = *(short *)(&DAT_820e89d2 + iVar8);
+  sVar6 = *(short *)(&vp8_bilinear_filters + iVar8);
+  puVar10 = &uStack_272;
+  do {
+    pbVar7 = (byte *)lVar9;
+    bVar1 = pbVar7[1];
+    bVar2 = pbVar7[2];
+    bVar3 = pbVar7[3];
+    bVar4 = pbVar7[4];
+    puVar10[1] = (short)((int)((uint)*pbVar7 * (int)sVar6 + (int)sVar5 * (uint)bVar1 + 0x40) >> 7);
+    puVar10[2] = (short)((int)((uint)bVar2 * (int)sVar5 + (int)sVar6 * (uint)bVar1 + 0x40) >> 7);
+    puVar10[3] = (short)((int)((uint)bVar2 * (int)sVar6 + (uint)bVar3 * (int)sVar5 + 0x40) >> 7);
+    lVar9 = param_2 + lVar9;
+    puVar10 = puVar10 + 4;
+    *puVar10 = (short)((int)((uint)bVar4 * (int)sVar5 + (uint)bVar3 * (int)sVar6 + 0x40) >> 7);
+    lVar12 = lVar12 + -1;
+  } while (lVar12 != 0);
+  *param_5 = (char)((int)((uint)local_270[0] * (int)*psVar11 +
+                          (int)*(short *)(&DAT_820e89d2 + param_4) * (uint)local_270[4] + 0x40) >> 7
+                   );
+  param_5[1] = (char)((int)((uint)local_270[1] * (int)*psVar11 +
+                            (int)*(short *)(&DAT_820e89d2 + param_4) * (uint)local_270[5] + 0x40) >>
+                     7);
+  param_5[2] = (char)((int)((uint)local_270[2] * (int)*psVar11 +
+                            (int)*(short *)(&DAT_820e89d2 + param_4) * (uint)local_270[6] + 0x40) >>
+                     7);
+  param_5[3] = (char)((int)((uint)local_270[3] * (int)*psVar11 +
+                            (int)*(short *)(&DAT_820e89d2 + param_4) * (uint)local_262 + 0x40) >> 7)
+  ;
+  param_5[param_6] =
+       (char)((int)((int)*(short *)(&DAT_820e89d2 + param_4) * (uint)local_260 +
+                    (int)*psVar11 * (uint)local_270[4] + 0x40) >> 7);
+  param_5[param_6 + 1] =
+       (char)((int)((int)*(short *)(&DAT_820e89d2 + param_4) * (uint)local_25e +
+                    (int)*psVar11 * (uint)local_270[5] + 0x40) >> 7);
+  param_5[param_6 + 2] =
+       (char)((int)((int)*(short *)(&DAT_820e89d2 + param_4) * (uint)local_25c +
+                    (int)*psVar11 * (uint)local_270[6] + 0x40) >> 7);
+  param_5[param_6 + 3] =
+       (char)((int)((int)*(short *)(&DAT_820e89d2 + param_4) * (uint)local_25a +
+                    (int)*psVar11 * (uint)local_262 + 0x40) >> 7);
+  param_5 = param_5 + param_6 * 2;
+  *param_5 = (char)((int)((int)*(short *)(&DAT_820e89d2 + param_4) * (uint)local_258 +
+                          (int)*psVar11 * (uint)local_260 + 0x40) >> 7);
+  param_5[1] = (char)((int)((int)*(short *)(&DAT_820e89d2 + param_4) * (uint)local_256 +
+                            (int)*psVar11 * (uint)local_25e + 0x40) >> 7);
+  param_5[2] = (char)((int)((int)*(short *)(&DAT_820e89d2 + param_4) * (uint)local_254 +
+                            (int)*psVar11 * (uint)local_25c + 0x40) >> 7);
+  param_5[3] = (char)((int)((int)*(short *)(&DAT_820e89d2 + param_4) * (uint)local_252 +
+                            (int)*psVar11 * (uint)local_25a + 0x40) >> 7);
+  param_5 = param_5 + param_6;
+  *param_5 = (char)((int)((uint)local_250 * (int)*(short *)(&DAT_820e89d2 + param_4) +
+                          (int)*psVar11 * (uint)local_258 + 0x40) >> 7);
+  param_5[1] = (char)((int)((uint)local_24e * (int)*(short *)(&DAT_820e89d2 + param_4) +
+                            (int)*psVar11 * (uint)local_256 + 0x40) >> 7);
+  param_5[2] = (char)((int)((uint)local_24c * (int)*(short *)(&DAT_820e89d2 + param_4) +
+                            (int)*psVar11 * (uint)local_254 + 0x40) >> 7);
+  param_5[3] = (char)((int)((uint)local_24a * (int)*(short *)(&DAT_820e89d2 + param_4) +
+                            (int)*psVar11 * (uint)local_252 + 0x40) >> 7);
+  __restgprlr_23();
+  return;
 }
 
 
 // 826F94B8  vp8_bilinear_predict8x4_c  (line unknown)
 
-void vp8_bilinear_predict8x4_c(void)
+void vp8_bilinear_predict8x4_c
+               (undefined8 param_1,longlong param_2,ulonglong param_3,int param_4,longlong param_5,
+               longlong param_6)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_18();
+  byte bVar1;
+  byte bVar2;
+  byte bVar3;
+  byte bVar4;
+  byte bVar5;
+  byte bVar6;
+  byte bVar7;
+  byte bVar8;
+  short sVar9;
+  short sVar10;
+  ushort uVar11;
+  ushort uVar12;
+  ushort uVar13;
+  ushort uVar14;
+  ushort uVar15;
+  ushort uVar16;
+  ushort uVar17;
+  ushort uVar18;
+  ushort uVar19;
+  ushort uVar20;
+  byte *pbVar21;
+  undefined1 *puVar22;
+  longlong lVar23;
+  int iVar24;
+  int iVar25;
+  undefined2 *puVar26;
+  short *psVar27;
+  ushort *puVar28;
+  longlong lVar29;
+  undefined2 uStack_2a2;
+  ushort local_2a0 [336];
+  
+  lVar23 = __savegprlr_18();
+  iVar24 = (int)((param_3 & 0xffffffff) << 2);
+  param_4 = param_4 * 4;
+  psVar27 = (short *)(&vp8_bilinear_filters + param_4);
+  lVar29 = 5;
+  sVar9 = *(short *)(&DAT_820e89d2 + iVar24);
+  sVar10 = *(short *)(&vp8_bilinear_filters + iVar24);
+  puVar26 = &uStack_2a2;
+  do {
+    pbVar21 = (byte *)lVar23;
+    bVar1 = pbVar21[1];
+    bVar2 = pbVar21[2];
+    bVar3 = pbVar21[3];
+    bVar4 = pbVar21[4];
+    bVar5 = pbVar21[5];
+    bVar6 = pbVar21[6];
+    bVar7 = pbVar21[7];
+    bVar8 = pbVar21[8];
+    iVar24 = (int)sVar10;
+    iVar25 = (int)sVar9;
+    puVar26[1] = (short)((int)((uint)*pbVar21 * (int)sVar10 + (int)sVar9 * (uint)bVar1 + 0x40) >> 7)
+    ;
+    puVar26[3] = (short)((int)((uint)bVar2 * iVar24 + (uint)bVar3 * iVar25 + 0x40) >> 7);
+    puVar26[7] = (short)((int)((uint)bVar7 * (int)sVar9 + (uint)bVar6 * (int)sVar10 + 0x40) >> 7);
+    puVar26[2] = (short)((int)((uint)bVar2 * (int)sVar9 + (int)sVar10 * (uint)bVar1 + 0x40) >> 7);
+    puVar26[4] = (short)((int)((uint)bVar4 * iVar25 + (uint)bVar3 * iVar24 + 0x40) >> 7);
+    puVar26[5] = (short)((int)((uint)bVar5 * iVar25 + (uint)bVar4 * iVar24 + 0x40) >> 7);
+    puVar26[6] = (short)((int)((uint)bVar6 * iVar25 + (uint)bVar5 * iVar24 + 0x40) >> 7);
+    lVar23 = param_2 + lVar23;
+    puVar26 = puVar26 + 8;
+    *puVar26 = (short)((int)((uint)bVar8 * (int)sVar9 + (uint)bVar7 * (int)sVar10 + 0x40) >> 7);
+    lVar29 = lVar29 + -1;
+  } while (lVar29 != 0);
+  param_5 = param_5 + 2;
+  puVar28 = local_2a0 + 7;
+  lVar23 = 4;
+  do {
+    uVar11 = puVar28[-6];
+    uVar12 = puVar28[3];
+    uVar13 = puVar28[-4];
+    uVar14 = puVar28[4];
+    uVar15 = puVar28[2];
+    uVar16 = puVar28[-3];
+    uVar17 = puVar28[5];
+    uVar18 = puVar28[-2];
+    uVar19 = puVar28[6];
+    uVar20 = puVar28[-5];
+    puVar22 = (undefined1 *)param_5;
+    puVar22[-2] = (char)((int)((uint)puVar28[-7] * (int)*psVar27 +
+                               (uint)puVar28[1] * (int)*(short *)(&DAT_820e89d2 + param_4) + 0x40)
+                        >> 7);
+    puVar22[-1] = (char)((int)((uint)uVar11 * (int)*psVar27 +
+                               (uint)uVar15 * (int)*(short *)(&DAT_820e89d2 + param_4) + 0x40) >> 7)
+    ;
+    uVar11 = *puVar28;
+    *puVar22 = (char)((int)((uint)uVar20 * (int)*psVar27 +
+                            (uint)uVar12 * (int)*(short *)(&DAT_820e89d2 + param_4) + 0x40) >> 7);
+    uVar12 = puVar28[-1];
+    puVar22[1] = (char)((int)((uint)uVar13 * (int)*psVar27 +
+                              (uint)uVar14 * (int)*(short *)(&DAT_820e89d2 + param_4) + 0x40) >> 7);
+    puVar22[2] = (char)((int)((uint)uVar16 * (int)*psVar27 +
+                              (uint)uVar17 * (int)*(short *)(&DAT_820e89d2 + param_4) + 0x40) >> 7);
+    uVar13 = puVar28[7];
+    puVar28 = puVar28 + 8;
+    uVar14 = *puVar28;
+    puVar22[3] = (char)((int)((uint)uVar18 * (int)*psVar27 +
+                              (uint)uVar19 * (int)*(short *)(&DAT_820e89d2 + param_4) + 0x40) >> 7);
+    puVar22[4] = (char)((int)((uint)uVar12 * (int)*psVar27 +
+                              (uint)uVar13 * (int)*(short *)(&DAT_820e89d2 + param_4) + 0x40) >> 7);
+    puVar22[5] = (char)((int)((uint)uVar11 * (int)*psVar27 +
+                              (uint)uVar14 * (int)*(short *)(&DAT_820e89d2 + param_4) + 0x40) >> 7);
+    param_5 = param_5 + param_6;
+    lVar23 = lVar23 + -1;
+  } while (lVar23 != 0);
+  __restgprlr_18();
+  return;
 }
 

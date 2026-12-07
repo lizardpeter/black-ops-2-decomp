@@ -3,6 +3,19 @@
 ; 82C29D98  ??0bdFileData@@QAA@PAXI@Z  (line unknown)
   82C29D98  7D8802A6             mfspr r12,LR
   82C29D9C  480D6CA1             bl 0x82d00a3c
+  82C29DA0  9421FF90             stwu r1,-0x70(r1)
+  82C29DA4  7C7F1B78             or r31,r3,r3
+  82C29DA8  7C9E2378             or r30,r4,r4
+  82C29DAC  7CBD2B78             or r29,r5,r5
+  82C29DB0  4BFEA2D1             bl 0x82c14080
+  82C29DB4  3D608221             lis r11,-0x7ddf
+  82C29DB8  93DF0004             stw r30,0x4(r31)
+  82C29DBC  93BF0008             stw r29,0x8(r31)
+  82C29DC0  7FE3FB78             or r3,r31,r31
+  82C29DC4  396B5D50             addi r11,r11,0x5d50
+  82C29DC8  917F0000             stw r11,0x0(r31)
+  82C29DCC  38210070             addi r1,r1,0x70
+  82C29DD0  480D6CBC             b 0x82d00a8c
 
 ; 82C29DD8  ??1bdFileData@@UAA@XZ  (line unknown)
   82C29DD8  3D608221             lis r11,-0x7ddf
@@ -42,6 +55,21 @@ LAB_82c29e2c:
 ; 82C29E50  ?deserialize@bdFileData@@UAA_NV?$bdReference@VbdByteBuffer@@@@@Z  (line unknown)
   82C29E50  7D8802A6             mfspr r12,LR
   82C29E54  480D6BE9             bl 0x82d00a3c
+  82C29E58  3BE1FF90             subi r31,r1,0x70
+  82C29E5C  9421FF90             stwu r1,-0x70(r1)
+  82C29E60  7C6B1B78             or r11,r3,r3
+  82C29E64  909F008C             stw r4,0x8c(r31)
+  82C29E68  7C9E2378             or r30,r4,r4
+  82C29E6C  38A30008             addi r5,r3,0x8
+  82C29E70  80640000             lwz r3,0x0(r4)
+  82C29E74  808B0004             lwz r4,0x4(r11)
+  82C29E78  4BFE84E9             bl 0x82c12360
+  82C29E7C  7C7D1B78             or r29,r3,r3
+  82C29E80  7FC3F378             or r3,r30,r30
+  82C29E84  4B82C7C5             bl 0x82456648
+  82C29E88  7FA3EB78             or r3,r29,r29
+  82C29E8C  383F0070             addi r1,r31,0x70
+  82C29E90  480D6BFC             b 0x82d00a8c
 
 ; 82C29E94  __unwind$71118  (line unknown)
   82C29E94  3BECFF90             subi r31,r12,0x70

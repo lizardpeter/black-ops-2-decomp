@@ -23,33 +23,291 @@ undefined8 DelayLoad(undefined8 param_1,int *param_2)
 }
 
 
-// 82B6EC68  XContentCrossTitleLaunchImage  (line unknown)
+// 82B6EA60  EnsureAltTitleListLoaded  (line unknown)
+// global g_cAltTitleIds 82eb46ac HighGlobal uint (4)
+// global _DAT_00000193 00000193 HighGlobal int (4)
+// global g_rgAltTitleIds register:0000005c HighGlobal uint * (4)
 
-void XContentCrossTitleLaunchImage(void)
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+undefined8 EnsureAltTitleListLoaded(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  uint uVar1;
+  uint *puVar2;
+  
+  if (g_cAltTitleIds == 0xffffffff) {
+    g_cAltTitleIds = 0;
+    puVar2 = (uint *)RtlImageXexHeaderField(*(undefined4 *)(_DAT_00000193 + 0x58),0x407ff);
+    if (puVar2 == (uint *)0x0) {
+      return 0x65b;
+    }
+    uVar1 = *puVar2;
+    if ((uVar1 < 5) || ((uVar1 & 3) != 0)) {
+      return 0xd;
+    }
+    g_rgAltTitleIds = puVar2 + 1;
+    g_cAltTitleIds = uVar1 - 4 >> 2;
+  }
+  return 0;
+}
+
+
+// 82B6EB18  IsCurrentTitleId  (line unknown)
+
+undefined8 IsCurrentTitleId(int param_1)
+
+{
+  int iVar1;
+  undefined8 uVar2;
+  int local_20 [2];
+  
+  uVar2 = 0;
+  iVar1 = XamGetExecutionId(local_20);
+  if ((-1 < iVar1) && (*(int *)(local_20[0] + 0xc) == param_1)) {
+    uVar2 = 1;
+  }
+  return uVar2;
+}
+
+
+// 82B6EB80  IsAlternateTitleId  (line unknown)
+// global g_rgAltTitleIds 84f037b0 HighGlobal int * (4)
+// global g_cAltTitleIds 82eb46ac HighGlobal uint (4)
+
+undefined8 IsAlternateTitleId(int param_1)
+
+{
+  int iVar1;
+  int *piVar2;
+  uint uVar3;
+  
+  iVar1 = EnsureAltTitleListLoaded();
+  if ((iVar1 == 0) && (uVar3 = 0, piVar2 = g_rgAltTitleIds, g_cAltTitleIds != 0)) {
+    do {
+      if (*piVar2 == param_1) {
+        return 1;
+      }
+      uVar3 = uVar3 + 1;
+      piVar2 = piVar2 + 1;
+    } while (uVar3 < g_cAltTitleIds);
+  }
+  return 0;
+}
+
+
+// 82B6EC10  IsCurrentOrAlternateTitleId  (line unknown)
+
+longlong IsCurrentOrAlternateTitleId(undefined8 param_1)
+
+{
+  longlong lVar1;
+  
+  lVar1 = IsCurrentTitleId(param_1);
+  if (lVar1 == 0) {
+    lVar1 = IsAlternateTitleId(param_1);
+  }
+  return lVar1;
+}
+
+
+// 82B6EC68  XContentCrossTitleLaunchImage  (line unknown)
+// global g_pfnXamContentLaunchImageInternal 84f037a8 HighGlobal undefined * (4)
+
+void XContentCrossTitleLaunchImage(undefined8 param_1,ulonglong param_2,undefined8 param_3)
+
+{
+  undefined4 *puVar1;
+  ulonglong uVar2;
+  int iVar4;
+  longlong lVar3;
+  undefined8 local_240 [2];
+  undefined4 local_230;
+  undefined4 local_22c;
+  undefined1 auStack_228 [256];
+  undefined1 auStack_128 [48];
+  undefined8 local_f8;
+  undefined4 local_f0;
+  
+  uVar2 = __savegprlr_27();
+  local_240[0] = 0;
+  if ((param_2 & 0xffffffff) == 0) {
+    lVar3 = 0x57;
+  }
+  else {
+    puVar1 = (undefined4 *)param_2;
+    iVar4 = IsCurrentOrAlternateTitleId(puVar1[0x4d]);
+    if (iVar4 == 0) {
+      lVar3 = 5;
+    }
+    else {
+      lVar3 = DelayLoad(0x273,0xffffffff84f037a8);
+      if (lVar3 == 0) {
+        if ((uVar2 & 0xffffffff) < 4) {
+          iVar4 = XamUserGetXUID(uVar2,1,local_240);
+        }
+        else {
+          iVar4 = 0;
+        }
+        if (iVar4 < 0) {
+          lVar3 = 0x525;
+        }
+        else {
+          memset(&local_230,0,0x200);
+          local_230 = *puVar1;
+          local_22c = puVar1[1];
+          local_f0 = puVar1[0x4d];
+          local_f8 = local_240[0];
+          memcpy(auStack_228,puVar1 + 2,0x100);
+          memcpy(auStack_128,puVar1 + 0x42,0x2a);
+          lVar3 = (*g_pfnXamContentLaunchImageInternal)(&local_230,param_3);
+        }
+      }
+    }
+  }
+  __restgprlr_27(lVar3);
+  return;
 }
 
 
 // 82B6ED78  XContentCreateCrossTitleEnumerator  (line unknown)
+// global g_pfnXamContentAggregateCreateEnumerator 84f037a4 HighGlobal undefined * (4)
 
-void XContentCreateCrossTitleEnumerator(void)
+void XContentCreateCrossTitleEnumerator
+               (undefined8 param_1,undefined8 param_2,ulonglong param_3,ulonglong param_4,
+               ulonglong param_5,ulonglong param_6,undefined8 param_7)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_25();
+  ulonglong uVar1;
+  longlong lVar2;
+  int iVar3;
+  undefined8 local_50 [10];
+  
+  uVar1 = __savegprlr_25();
+  local_50[0] = 0xffffffffffffffff;
+  if ((((param_3 & 0xffffffff) == 3) || ((param_4 & 0xffffffff) != 0)) ||
+     ((param_5 & 0xffffffff) != 1)) {
+    lVar2 = 0x57;
+  }
+  else {
+    lVar2 = DelayLoad(0x279,0xffffffff84f037a4);
+    if (lVar2 == 0) {
+      if ((uVar1 & 0xffffffff) < 4) {
+        iVar3 = XamUserGetXUID(uVar1,1,local_50);
+      }
+      else {
+        iVar3 = 0;
+      }
+      if (iVar3 < 0) {
+        lVar2 = 0x525;
+      }
+      else {
+        lVar2 = (*g_pfnXamContentAggregateCreateEnumerator)(local_50[0],param_2,param_3,0,param_7);
+        if ((param_6 & 0xffffffff) != 0) {
+          *(undefined4 *)param_6 = 0x138;
+        }
+      }
+    }
+  }
+  __restgprlr_25(lVar2);
+  return;
 }
 
 
 // 82B6EE60  InitAsyncMessage  (line unknown)
 
-void InitAsyncMessage(void)
+void InitAsyncMessage(undefined8 param_1,longlong param_2,undefined4 *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  void *_Src;
+  longlong lVar1;
+  void *local_30 [12];
+  
+  _Src = (void *)__savegprlr_28();
+  lVar1 = XamAlloc(0x10000000,param_2 + 0x1c,local_30);
+  if (-1 < lVar1) {
+    memset(local_30[0],0,0x1c);
+    if (_Src != (void *)0x0) {
+      *(int *)((int)local_30[0] + 0xc) = (int)local_30[0] + 0x1c;
+      memcpy(*(void **)((int)local_30[0] + 0xc),_Src,(size_t)param_2);
+    }
+    *param_3 = local_30[0];
+  }
+  __restgprlr_28(lVar1);
+  return;
+}
+
+
+// 82B6EEE8  ScheduleSystemRequest  (line unknown)
+
+void ScheduleSystemRequest
+               (undefined8 param_1,ulonglong param_2,undefined8 param_3,undefined8 param_4)
+
+{
+  ulonglong uVar1;
+  undefined8 uVar2;
+  ulonglong uVar3;
+  int iVar5;
+  ulonglong uVar4;
+  undefined4 *puVar6;
+  int local_70;
+  undefined1 auStack_5c [8];
+  undefined4 local_54;
+  DWORD local_48;
+  
+  uVar1 = ZEXT48(&stack0x00000000);
+  uVar2 = __savegprlr_26();
+  memset(auStack_5c,0,0x18);
+  uVar3 = InitAsyncMessage(param_3,param_4,uVar1 - 0x70);
+  if (-1 < (longlong)uVar3) {
+    if ((param_2 & 0xffffffff) == 0) {
+      iVar5 = NtCreateEvent(uVar1 - 0x54,0,0,0);
+      if (iVar5 < 0) {
+        uVar3 = 0xffffffff8007000e;
+      }
+      else {
+        param_2 = uVar1 - 0x60;
+      }
+    }
+    if (-1 < (int)uVar3) {
+      puVar6 = (undefined4 *)param_2;
+      *(undefined4 **)(local_70 + 8) = puVar6;
+      if (puVar6[3] != 0) {
+        uVar4 = ObReferenceObjectByHandle(puVar6[3],0xe,(int *)(local_70 + 0x10));
+        if ((int)uVar4 < 0) {
+          uVar3 = uVar4 | 0x10000000;
+        }
+        else {
+          *(undefined4 *)(*(int *)(local_70 + 0x10) + 4) = 0;
+        }
+      }
+      if (-1 < (int)uVar3) {
+        puVar6[2] = local_70;
+        *puVar6 = 0x3e5;
+        uVar3 = XamTaskSchedule(uVar2,local_70,0,local_70 + 0x18);
+        if ((longlong)uVar3 < 0) {
+          puVar6[2] = 0;
+          if (*(int *)(local_70 + 0x10) != 0) {
+            ObDereferenceObject(*(int *)(local_70 + 0x10));
+          }
+        }
+        else if ((param_2 & 0xffffffff) == (uVar1 - 0x60 & 0xffffffff)) {
+          XamGetOverlappedResult(uVar1 - 0x60,0,1);
+          SetLastError(local_48);
+          NtClose(local_54);
+        }
+        if (-1 < (int)uVar3) goto LAB_82b6f058;
+      }
+      *puVar6 = 0x65b;
+      if (-1 < (int)uVar3) goto LAB_82b6f058;
+    }
+    if (*(int *)(local_70 + 0x18) == 0) {
+      XamFree(local_70);
+    }
+  }
+LAB_82b6f058:
+  __restgprlr_26(uVar3);
+  return;
 }
 
 
@@ -58,7 +316,100 @@ void InitAsyncMessage(void)
 void EnumerateCrossTitleContentTaskProc(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  int *piVar1;
+  undefined4 *puVar2;
+  int iVar4;
+  longlong lVar3;
+  int iVar5;
+  undefined4 local_260 [4];
+  undefined1 local_250 [8];
+  undefined4 *local_248;
+  undefined1 *puStack_244;
+  undefined4 local_240;
+  undefined4 uStack_23c;
+  longlong local_238;
+  undefined1 auStack_230 [320];
+  undefined4 local_f0;
+  
+  iVar4 = __savegprlr_28();
+  piVar1 = *(int **)(iVar4 + 0xc);
+  puVar2 = (undefined4 *)*piVar1;
+  _local_248 = CONCAT44(puVar2 + 6,auStack_230);
+  _local_240 = CONCAT44(0x200,puVar2[4]);
+  local_238 = ZEXT48(local_260) << 0x20;
+  do {
+    lVar3 = XMsgInProcessCall(*puVar2,puVar2[1],local_250,0);
+    if (lVar3 < 0) goto LAB_82b6f128;
+    iVar5 = IsCurrentOrAlternateTitleId(local_f0);
+  } while (iVar5 == 0);
+  memcpy((void *)piVar1[1],auStack_230,0x134);
+  *(undefined4 *)(piVar1[1] + 0x134) = local_f0;
+  if ((undefined4 *)piVar1[3] != (undefined4 *)0x0) {
+    *(undefined4 *)piVar1[3] = 1;
+  }
+LAB_82b6f128:
+  ObDereferenceObject(puVar2);
+  if (*(int *)(iVar4 + 8) != 0) {
+    XMsgCompleteIORequest(*(int *)(iVar4 + 8),(int)lVar3 >> 0x1f & 0x65b,lVar3,local_260[0]);
+  }
+  __restgprlr_28(lVar3);
+  return;
+}
+
+
+// 82B6F168  XEnumerateCrossTitle  (line unknown)
+
+void XEnumerateCrossTitle
+               (undefined8 param_1,ulonglong param_2,ulonglong param_3,undefined4 param_4,
+               ulonglong param_5)
+
+{
+  undefined8 uVar1;
+  longlong lVar2;
+  ulonglong uVar3;
+  DWORD DVar4;
+  int local_60 [4];
+  int local_50;
+  undefined4 local_4c;
+  undefined4 local_48;
+  undefined4 local_44;
+  int local_40;
+  
+  uVar1 = __savegprlr_27();
+  if ((((param_2 & 0xffffffff) != 0) && ((param_3 & 0xffffffff) == 0x138)) &&
+     (((param_5 & 0xffffffff) == 0 || (*(int *)((int)param_5 + 0x10) == 0)))) {
+    lVar2 = XamGetPrivateEnumStructureFromHandle(uVar1,local_60);
+    if (lVar2 != 0) goto LAB_82b6f278;
+    if (*(int *)(local_60[0] + 4) == 0x2000e) {
+      local_50 = local_60[0];
+      local_4c = (undefined4)param_2;
+      local_48 = 0x138;
+      local_44 = param_4;
+      local_40 = (int)param_5;
+      uVar3 = ScheduleSystemRequest(0xffffffff82b6f068,param_5,&local_50,0x14);
+      if ((longlong)uVar3 < 0) {
+        ObDereferenceObject(local_60[0]);
+      }
+      else {
+        if ((param_5 & 0xffffffff) == 0) {
+          DVar4 = GetLastError();
+          uVar3 = (ulonglong)(int)DVar4;
+          if ((int)DVar4 < 1) goto LAB_82b6f260;
+        }
+        else {
+          uVar3 = 0x3e5;
+        }
+        uVar3 = uVar3 & 0xffff | 0x80070000;
+      }
+LAB_82b6f260:
+      lVar2 = Win32FromHRESULT(uVar3);
+      goto LAB_82b6f278;
+    }
+    ObDereferenceObject();
+  }
+  lVar2 = 0x57;
+LAB_82b6f278:
+  __restgprlr_27(lVar2);
+  return;
 }
 

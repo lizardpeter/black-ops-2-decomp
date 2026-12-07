@@ -515,7 +515,7 @@ LAB_82869864:
   8286986C  7D8803A6             mtspr LR,r12
   82869870  4E800020             blr
 
-; 82869878  Huff_offsetTransmit  (line unknown)
+; 82869878  ?Huff_offsetTransmit@@YAXPAUhuff_t@@HPAEPAH@Z  (line unknown)
   82869878  7D8802A6             mfspr r12,LR
   8286987C  9181FFF8             stw r12,-0x8(r1)
   82869880  9421FFA0             stwu r1,-0x60(r1)

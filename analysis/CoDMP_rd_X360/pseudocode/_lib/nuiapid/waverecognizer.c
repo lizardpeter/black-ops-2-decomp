@@ -64,14 +64,128 @@ bool _NuiArmUpdateTimings__YAHPAU_NUI_WAVE_ARM_STATE_PRIVATE__M_Z(double param_1
 
 // 82F827C8  ?NuiArmStateSmoothHandTest@@YAHQAUNUI_WAVE_ARM_HISTORY_FRAME@@@Z  (line unknown)
 
-/* WARNING: Control flow encountered bad instruction data */
-
-undefined8 _NuiArmStateSmoothHandTest__YAHQAUNUI_WAVE_ARM_HISTORY_FRAME___Z(int param_1)
+undefined8 _NuiArmStateSmoothHandTest__YAHQAUNUI_WAVE_ARM_HISTORY_FRAME___Z(uint param_1)
 
 {
+  float fVar1;
+  float fVar2;
+  float fVar3;
+  float fVar4;
+  float fVar5;
+  undefined1 (*pauVar6) [16];
+  int iVar7;
+  uint uVar8;
+  undefined1 auVar9 [16];
+  undefined1 auVar10 [16];
+  undefined1 auVar11 [16];
+  undefined1 auVar12 [16];
+  undefined1 auVar13 [16];
+  undefined1 auVar14 [16];
+  undefined1 auVar15 [16];
+  undefined1 auVar16 [16];
+  undefined1 auVar17 [16];
+  undefined1 auVar18 [16];
+  undefined1 auVar19 [16];
+  undefined1 auVar20 [16];
+  undefined1 auVar21 [16];
+  undefined1 auVar22 [16];
+  undefined1 auVar23 [16];
+  undefined1 auVar24 [16];
+  float local_20;
+  float local_10;
+  
   if (*(int *)(param_1 + 0x10) != 0) {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+    auVar16 = ZEXT416(1);
+    uVar8 = param_1 + 0x40;
+    auVar19 = ZEXT416(0);
+    auVar23 = auVar19 | auVar19 << 0x20 | auVar19 << 0x40 | auVar19 << 0x60;
+    auVar9 = vectorConvertFromSignedFixedPointWord
+                       (auVar16 | auVar16 << 0x20 | auVar16 << 0x40 | auVar16 << 0x60,1);
+    auVar24 = *(undefined1 (*) [16])(param_1 + 0x20 & 0xfffffff0);
+    iVar7 = 1;
+    auVar16 = vectorSubtractFloatingPoint(auVar24,*(undefined1 (*) [16])(param_1 & 0xfffffff0));
+    auVar19 = vectorSubtractFloatingPoint(*(undefined1 (*) [16])(uVar8 & 0xfffffff0),auVar24);
+    fVar1 = 0.0;
+    auVar17 = vectorDotProduct3FloatingPoint(auVar16,auVar16);
+    auVar20 = vectorDotProduct3FloatingPoint(auVar19,auVar19);
+    auVar14 = vectorReciprocalSquareRootEstimateFloatingPoint(auVar17);
+    auVar15 = vectorReciprocalSquareRootEstimateFloatingPoint(auVar20);
+    auVar13 = vectorMultiplyFloatingPoint(auVar20,auVar9);
+    auVar12 = vectorMultiplyFloatingPoint(auVar17,auVar9);
+    auVar16 = vectorCompareEqualToFloatingPoint(auVar20,auVar23);
+    auVar10 = vectorCompareEqualToFloatingPoint(auVar17,auVar23);
+    auVar11 = vectorMultiplyFloatingPoint(auVar14,auVar14);
+    auVar19 = vectorMultiplyFloatingPoint(auVar15,auVar15);
+    auVar19 = vectorNegativeMultiplySubtractFloatingPoint(auVar13,auVar19,auVar9);
+    auVar11 = vectorNegativeMultiplySubtractFloatingPoint(auVar12,auVar11,auVar9);
+    auVar12 = vectorMultiplyAddFloatingPoint(auVar15,auVar19,auVar15);
+    auVar19 = vectorMultiplyAddFloatingPoint(auVar14,auVar11,auVar14);
+    auVar11 = vectorMultiplyFloatingPoint(auVar20,auVar12);
+    auVar19 = vectorMultiplyFloatingPoint(auVar17,auVar19);
+    auVar16 = vectorConditionalSelect(auVar11,auVar20,auVar16);
+    auVar19 = vectorConditionalSelect(auVar19,auVar17,auVar10);
+    local_20 = auVar16._0_4_;
+    local_10 = auVar19._0_4_;
+    auVar16 = *(undefined1 (*) [16])(param_1 & 0xfffffff0);
+    auVar19 = *(undefined1 (*) [16])(uVar8 & 0xfffffff0);
+    fVar3 = fVar1;
+    fVar4 = fVar1;
+    do {
+      fVar5 = local_20;
+      auVar10 = auVar19;
+      if (*(int *)(uVar8 - 0x10) == 0) {
+        return 0;
+      }
+      fVar2 = fVar1;
+      if ((0.001 <= fVar5) && (0.001 <= local_10)) {
+        auVar22 = vectorSubtractFloatingPoint(auVar16,auVar24);
+        auVar21 = vectorSubtractFloatingPoint(auVar24,auVar10);
+        auVar18 = vectorDotProduct3FloatingPoint(auVar22,auVar22);
+        auVar20 = vectorDotProduct3FloatingPoint(auVar21,auVar21);
+        auVar17 = vectorReciprocalSquareRootEstimateFloatingPoint(auVar18);
+        auVar15 = vectorReciprocalSquareRootEstimateFloatingPoint(auVar20);
+        auVar16 = vectorMultiplyFloatingPoint(auVar18,auVar9);
+        auVar13 = vectorMultiplyFloatingPoint(auVar20,auVar9);
+        auVar19 = vectorCompareEqualToFloatingPoint(auVar18,auVar23);
+        auVar11 = vectorCompareEqualToFloatingPoint(auVar20,auVar23);
+        auVar12 = vectorMultiplyFloatingPoint(auVar17,auVar17);
+        auVar14 = vectorMultiplyFloatingPoint(auVar15,auVar15);
+        auVar16 = vectorNegativeMultiplySubtractFloatingPoint(auVar16,auVar12,auVar9);
+        auVar12 = vectorNegativeMultiplySubtractFloatingPoint(auVar13,auVar14,auVar9);
+        auVar16 = vectorMultiplyAddFloatingPoint(auVar17,auVar16,auVar17);
+        auVar12 = vectorMultiplyAddFloatingPoint(auVar15,auVar12,auVar15);
+        auVar16 = vectorMultiplyFloatingPoint(auVar22,auVar16);
+        auVar12 = vectorMultiplyFloatingPoint(auVar21,auVar12);
+        auVar16 = vectorConditionalSelect(auVar16,auVar18,auVar19);
+        auVar19 = vectorConditionalSelect(auVar12,auVar20,auVar11);
+        auVar16 = vectorDotProduct3FloatingPoint(auVar19,auVar16);
+        local_10 = auVar16._0_4_;
+        fVar2 = local_10;
+      }
+      pauVar6 = (undefined1 (*) [16])(uVar8 & 0xfffffff0);
+      iVar7 = iVar7 + 1;
+      fVar4 = fVar5 + fVar4;
+      uVar8 = uVar8 + 0x20;
+      fVar3 = fVar2 + fVar3;
+      auVar16 = vectorSubtractFloatingPoint(*pauVar6,auVar10);
+      auVar13 = vectorDotProduct3FloatingPoint(auVar16,auVar16);
+      auVar12 = vectorReciprocalSquareRootEstimateFloatingPoint(auVar13);
+      auVar16 = vectorMultiplyFloatingPoint(auVar13,auVar9);
+      auVar19 = vectorCompareEqualToFloatingPoint(auVar13,auVar23);
+      auVar11 = vectorMultiplyFloatingPoint(auVar12,auVar12);
+      auVar16 = vectorNegativeMultiplySubtractFloatingPoint(auVar16,auVar11,auVar9);
+      auVar16 = vectorMultiplyAddFloatingPoint(auVar12,auVar16,auVar12);
+      auVar16 = vectorMultiplyFloatingPoint(auVar13,auVar16);
+      auVar16 = vectorConditionalSelect(auVar16,auVar13,auVar19);
+      local_20 = auVar16._0_4_;
+      auVar16 = auVar24;
+      auVar19 = *pauVar6;
+      auVar24 = auVar10;
+      local_10 = fVar5;
+    } while (iVar7 < 0xb);
+    if ((0.1 <= fVar3 * 0.1) && (0.007 <= fVar4 * 0.1)) {
+      return 1;
+    }
   }
   return 0;
 }
@@ -80,28 +194,116 @@ undefined8 _NuiArmStateSmoothHandTest__YAHQAUNUI_WAVE_ARM_HISTORY_FRAME___Z(int 
 // 82F829A0  ?NuiArmStateHistoryUpdate@@YAHPAU_NUI_WAVE_ARM_STATE_PRIVATE@@PBU_NUI_SKELETON_DATA@@W4_NUI_WAVE_ARM@@@Z  (line unknown)
 
 void _NuiArmStateHistoryUpdate__YAHPAU_NUI_WAVE_ARM_STATE_PRIVATE__PBU_NUI_SKELETON_DATA__W4_NUI_WAVE_ARM___Z
-               (void)
+               (undefined8 param_1,ulonglong param_2,int param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  int iVar1;
+  undefined4 *puVar2;
+  undefined4 *puVar3;
+  undefined8 in_r0;
+  int iVar4;
+  uint uVar5;
+  void *_Src;
+  undefined4 uVar6;
+  undefined4 uVar7;
+  undefined4 uVar8;
+  
+  iVar4 = __savegprlr_28();
+  if ((param_2 & 0xffffffff) == 0) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  _Src = (void *)(iVar4 + 0x50);
+  memmove((void *)(iVar4 + 0x70),_Src,0x160);
+  iVar1 = (int)param_2;
+  if (param_3 == 0) {
+    uVar5 = iVar1 + 0x90;
+  }
+  else {
+    uVar5 = iVar1 + 0xd0;
+  }
+  puVar2 = (undefined4 *)(uVar5 & 0xfffffff0);
+  uVar6 = puVar2[1];
+  uVar7 = puVar2[2];
+  uVar8 = puVar2[3];
+  puVar3 = (undefined4 *)((uint)_Src & 0xfffffff0);
+  *puVar3 = *puVar2;
+  puVar3[1] = uVar6;
+  puVar3[2] = uVar7;
+  puVar3[3] = uVar8;
+  if (param_3 == 0) {
+    iVar1 = *(int *)(iVar1 + 0x17c);
+  }
+  else {
+    iVar1 = *(int *)(iVar1 + 0x18c);
+  }
+  *(undefined4 *)(iVar4 + 0x60) = 1;
+  *(uint *)(iVar4 + 100) = (uint)(iVar1 != 0);
+  _NuiArmStateSmoothHandTest__YAHQAUNUI_WAVE_ARM_HISTORY_FRAME___Z(_Src);
+  __restgprlr_28();
+  return;
 }
 
 
 // 82F82A38  ?NuiArmUpdateMotion@@YAJPAU_NUI_WAVE_ARM_STATE_PRIVATE@@U__vector4@@W4_NUI_SKELETON_POSITION_TRACKING_STATE@@M@Z  (line unknown)
 
-/* WARNING: Control flow encountered bad instruction data */
-
-void _NuiArmUpdateMotion__YAJPAU_NUI_WAVE_ARM_STATE_PRIVATE__U__vector4__W4_NUI_SKELETON_POSITION_TRACKING_STATE__M_Z
-               (void)
+undefined8
+_NuiArmUpdateMotion__YAJPAU_NUI_WAVE_ARM_STATE_PRIVATE__U__vector4__W4_NUI_SKELETON_POSITION_TRACKING_STATE__M_Z
+          (double param_1,int param_2,int param_3)
 
 {
-  undefined1 in_vs35 [16];
-  undefined1 in_vs43 [16];
+  undefined4 uVar1;
+  int iVar2;
+  uint uVar3;
+  double dVar4;
+  undefined1 in_vs33 [16];
+  undefined1 auVar5 [16];
+  float local_20;
+  float fStack_1c;
   
-  altv207_13(in_vs35,in_vs43);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  auVar5 = vectorSubtractFloatingPoint
+                     (in_vs33,*(undefined1 (*) [16])(param_2 + 0x1d0U & 0xfffffff0));
+  dVar4 = 0.0;
+  local_20 = auVar5._0_4_;
+  fStack_1c = auVar5._4_4_;
+  if (ABS(fStack_1c) <= ABS(local_20)) {
+    dVar4 = (double)(local_20 / (float)(param_1 * 0.0010000000474974513));
+  }
+  if (param_3 == 0) {
+    dVar4 = (double)*(float *)(param_2 + 0x1e0);
+  }
+  if (dVar4 <= 0.0) {
+    if (0.0 <= dVar4) goto LAB_82f82ae8;
+    if (*(int *)(param_2 + 0x1ec) != 2) {
+      uVar1 = 2;
+      goto LAB_82f82ab4;
+    }
+LAB_82f82adc:
+    iVar2 = *(int *)(param_2 + 0x204) + 1;
+  }
+  else {
+    if (*(int *)(param_2 + 0x1ec) == 3) goto LAB_82f82adc;
+    uVar1 = 3;
+LAB_82f82ab4:
+    iVar2 = 1;
+    *(undefined4 *)(param_2 + 0x1ec) = uVar1;
+  }
+  *(int *)(param_2 + 0x204) = iVar2;
+LAB_82f82ae8:
+  if (0 < *(int *)(param_2 + 0x204)) {
+    if (*(int *)(param_2 + 0x204) == 3) {
+      param_2 = _NuiArmSetCommittedMotion__YAXPAU_NUI_WAVE_ARM_STATE_PRIVATE__W4_NUI_WAVE_DIRECTION___Z
+                          (param_2,*(undefined4 *)(param_2 + 0x1ec));
+    }
+    uVar3 = *(uint *)(param_2 + 0x204);
+    if (3 < uVar3) {
+      uVar3 = 3;
+    }
+    *(float *)(param_2 + 0x1e0) =
+         (float)((double)(1.0 / (float)uVar3) *
+                 (double)(float)(dVar4 - (double)*(float *)(param_2 + 0x1e0)) +
+                (double)*(float *)(param_2 + 0x1e0));
+  }
+  return 0;
 }
 
 
@@ -185,37 +387,298 @@ void _NuiArmConfirmPeakTiming__YAXPAU_NUI_WAVE_ARM_STATE_PRIVATE___Z(int param_1
 
 
 // 82F82D00  ?NuiArmCameraTiltMatrix@@YA?AU_XMMATRIX@@U__vector4@@@Z  (line unknown)
+// global ___vmx@000000003f8000000000000000000000 8219e650 HighGlobal undefined1[16] (16)
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void _NuiArmCameraTiltMatrix__YA_AU_XMMATRIX__U__vector4___Z(void)
+undefined8 _NuiArmCameraTiltMatrix__YA_AU_XMMATRIX__U__vector4___Z(undefined8 param_1)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  uint uVar1;
+  double dVar2;
+  undefined1 auVar3 [16];
+  undefined1 in_vs33 [16];
+  undefined1 auVar4 [16];
+  undefined1 auVar5 [16];
+  undefined1 auVar6 [16];
+  undefined1 auVar7 [16];
+  undefined1 auVar8 [16];
+  undefined1 auVar9 [16];
+  undefined4 local_30;
+  
+  auVar8 = vectorDotProduct4FloatingPoint(in_vs33,in_vs33);
+  auVar3 = ZEXT416(1);
+  auVar4 = ZEXT416(0);
+  auVar9 = auVar4 | auVar4 << 0x20 | auVar4 << 0x40 | auVar4 << 0x60;
+  auVar5 = vectorConvertFromSignedFixedPointWord
+                     (auVar3 | auVar3 << 0x20 | auVar3 << 0x40 | auVar3 << 0x60,1);
+  auVar3 = vectorReciprocalSquareRootEstimateFloatingPoint(auVar8);
+  auVar7 = vectorMultiplyFloatingPoint(auVar8,auVar5);
+  auVar4 = vectorCompareEqualToFloatingPoint(auVar8,auVar9);
+  auVar6 = vectorMultiplyFloatingPoint(auVar3,auVar3);
+  auVar5 = vectorNegativeMultiplySubtractFloatingPoint(auVar7,auVar6,auVar5);
+  auVar3 = vectorMultiplyAddFloatingPoint(auVar3,auVar5,auVar3);
+  auVar3 = vectorMultiplyFloatingPoint(in_vs33,auVar3);
+  auVar3 = vectorConditionalSelect(auVar3,auVar8,auVar4);
+  auVar4 = vectorMultiplyFloatingPoint
+                     ((auVar3 >> ZEXT116(0x40)) << 0x60 |
+                      (auVar3 >> ZEXT116(0x20) & (undefined1  [16])0xffffffff) << 0x40 |
+                      (auVar3 >> ZEXT116(0x60)) << 0x20 |
+                      auVar3 >> ZEXT116(0) & (undefined1  [16])0xffffffff,
+                      (___vmx_000000003f8000000000000000000000 >> ZEXT116(0x20)) << 0x60 |
+                      (___vmx_000000003f8000000000000000000000 >> ZEXT116(0x60) &
+                      (undefined1  [16])0xffffffff) << 0x40 |
+                      (___vmx_000000003f8000000000000000000000 >> ZEXT116(0x40)) << 0x20 |
+                      ___vmx_000000003f8000000000000000000000 >> ZEXT116(0) &
+                      (undefined1  [16])0xffffffff);
+  auVar4 = vectorNegativeMultiplySubtractFloatingPoint
+                     ((auVar3 >> ZEXT116(0x20)) << 0x60 |
+                      (auVar3 >> ZEXT116(0x60) & (undefined1  [16])0xffffffff) << 0x40 |
+                      (auVar3 >> ZEXT116(0x40)) << 0x20 |
+                      auVar3 >> ZEXT116(0) & (undefined1  [16])0xffffffff,
+                      (___vmx_000000003f8000000000000000000000 >> ZEXT116(0x40)) << 0x60 |
+                      (___vmx_000000003f8000000000000000000000 >> ZEXT116(0x20) &
+                      (undefined1  [16])0xffffffff) << 0x40 |
+                      (___vmx_000000003f8000000000000000000000 >> ZEXT116(0x60)) << 0x20 |
+                      ___vmx_000000003f8000000000000000000000 >> ZEXT116(0) &
+                      (undefined1  [16])0xffffffff,auVar4);
+  auVar4 = vectorCompareEqualToFloatingPoint(auVar4,auVar9);
+  if (auVar4 == ~ZEXT116(0)) {
+    auVar3 = vectorUnpackD3D(auVar9,4);
+    uVar1 = (uint)param_1;
+    *(undefined1 (*) [16])(uVar1 & 0xfffffff0) =
+         (auVar3 >> ZEXT116(0)) << 0x60 |
+         (auVar3 >> ZEXT116(0x20) & (undefined1  [16])0xffffffff) << 0x40 |
+         (auVar3 >> ZEXT116(0x20)) << 0x20 | auVar3 >> ZEXT116(0x20) & (undefined1  [16])0xffffffff;
+    *(undefined1 (*) [16])(uVar1 + 0x10 & 0xfffffff0) =
+         (auVar3 >> ZEXT116(0x20)) << 0x60 |
+         (auVar3 >> ZEXT116(0) & (undefined1  [16])0xffffffff) << 0x40 |
+         (auVar3 >> ZEXT116(0x20)) << 0x20 | auVar3 >> ZEXT116(0x20) & (undefined1  [16])0xffffffff;
+    *(undefined1 (*) [16])(uVar1 + 0x20 & 0xfffffff0) =
+         (auVar3 >> ZEXT116(0x20)) << 0x60 |
+         (auVar3 >> ZEXT116(0x20) & (undefined1  [16])0xffffffff) << 0x40 |
+         (auVar3 >> ZEXT116(0)) << 0x20 | auVar3 >> ZEXT116(0x20) & (undefined1  [16])0xffffffff;
+    *(undefined1 (*) [16])(uVar1 + 0x30 & 0xfffffff0) =
+         (auVar3 >> ZEXT116(0x20)) << 0x60 |
+         (auVar3 >> ZEXT116(0x20) & (undefined1  [16])0xffffffff) << 0x40 |
+         (auVar3 >> ZEXT116(0x20)) << 0x20 | auVar3 >> ZEXT116(0) & (undefined1  [16])0xffffffff;
+  }
+  else {
+    auVar3 = vectorDotProduct4FloatingPoint(___vmx_000000003f8000000000000000000000,auVar3);
+    local_30 = auVar3._0_4_;
+    dVar2 = acos((double)local_30);
+    _XMMatrixRotationAxis__YA_AU_XMMATRIX__U__vector4__M_Z((double)(float)dVar2,param_1);
+  }
+  return param_1;
 }
 
 
 // 82F82DF8  ?NuiArmCheckSkeletalPosition@@YAHPBU_NUI_SKELETON_DATA@@PBU_NUI_SKELETON_SCORE@@W4_NUI_WAVE_ARM@@U__vector4@@@Z  (line unknown)
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Restarted to delay deadcode elimination for space: stack */
 
-void _NuiArmCheckSkeletalPosition__YAHPBU_NUI_SKELETON_DATA__PBU_NUI_SKELETON_SCORE__W4_NUI_WAVE_ARM__U__vector4___Z
-               (void)
+int _NuiArmCheckSkeletalPosition__YAHPBU_NUI_SKELETON_DATA__PBU_NUI_SKELETON_SCORE__W4_NUI_WAVE_ARM__U__vector4___Z
+              (int param_1,int param_2,longlong param_3)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  undefined1 auVar1 [16];
+  uint uVar2;
+  uint uVar3;
+  uint uVar4;
+  int iVar5;
+  undefined1 auVar6 [16];
+  undefined1 auVar7 [16];
+  undefined1 auVar8 [16];
+  undefined1 auVar9 [16];
+  undefined1 auVar10 [16];
+  undefined1 auVar11 [16];
+  undefined1 local_b0 [24];
+  float fStack_98;
+  float fStack_8c;
+  float fStack_7c;
+  undefined1 local_70 [16];
+  undefined1 local_60 [16];
+  undefined1 local_50 [16];
+  undefined1 local_40 [16];
+  
+  auVar9 = ZEXT416(0);
+  local_b0._0_16_ = auVar9 | auVar9 << 0x20 | auVar9 << 0x40 | auVar9 << 0x60;
+  uVar2 = -(uint)(param_3 != 0) & 4;
+  uVar3 = -(uint)(param_3 != 0) & 4;
+  uVar4 = -(uint)(param_3 != 0) & 4;
+  iVar5 = param_1 + 0x20;
+  auVar9 = local_b0._0_16_;
+  if (*(int *)((uVar2 + 0x5f) * 4 + param_1) != 0) {
+    auVar9 = *(undefined1 (*) [16])((uVar2 + 7) * 0x10 + iVar5 & 0xfffffff0);
+  }
+  auVar11 = local_b0._0_16_;
+  if (*(int *)((uVar3 + 0x5d) * 4 + param_1) != 0) {
+    auVar11 = *(undefined1 (*) [16])((uVar3 + 5) * 0x10 + iVar5 & 0xfffffff0);
+  }
+  if (*(int *)((uVar4 + 0x5c) * 4 + param_1) != 0) {
+    auVar6._0_4_ = 0;
+    auVar6._4_12_ = *(undefined1 (*) [12])((uVar4 + 4) * 0x10 + iVar5 & 0xfffffff0);
+    local_b0._0_16_ = auVar6 << 0x20;
+  }
+  auVar10 = auVar9;
+  _NuiArmCameraTiltMatrix__YA_AU_XMMATRIX__U__vector4___Z(local_70);
+  auVar6 = auVar10 >> ZEXT116(0x20);
+  auVar7 = auVar11 >> ZEXT116(0x20);
+  auVar8 = auVar10 >> ZEXT116(0x40);
+  auVar1 = auVar11 >> ZEXT116(0x40);
+  auVar10 = auVar10 >> ZEXT116(0x60);
+  auVar11 = auVar11 >> ZEXT116(0x60);
+  auVar6 = vectorMultiplyAddFloatingPoint
+                     (local_50,auVar6 & (undefined1  [16])0xffffffff | auVar6 << 0x20 |
+                               (auVar6 & (undefined1  [16])0xffffffff) << 0x40 | auVar6 << 0x60,
+                      local_40);
+  auVar7 = vectorMultiplyAddFloatingPoint
+                     (local_50,auVar7 & (undefined1  [16])0xffffffff | auVar7 << 0x20 |
+                               (auVar7 & (undefined1  [16])0xffffffff) << 0x40 | auVar7 << 0x60,
+                      local_40);
+  auVar8 = vectorMultiplyAddFloatingPoint
+                     (auVar8 & (undefined1  [16])0xffffffff | auVar8 << 0x20 |
+                      (auVar8 & (undefined1  [16])0xffffffff) << 0x40 | auVar8 << 0x60,local_60,
+                      auVar6);
+  auVar6 = vectorMultiplyAddFloatingPoint
+                     (auVar1 & (undefined1  [16])0xffffffff | auVar1 << 0x20 |
+                      (auVar1 & (undefined1  [16])0xffffffff) << 0x40 | auVar1 << 0x60,local_60,
+                      auVar7);
+  auVar7 = vectorMultiplyAddFloatingPoint
+                     (auVar10 & (undefined1  [16])0xffffffff | auVar10 << 0x20 |
+                      (auVar10 & (undefined1  [16])0xffffffff) << 0x40 | auVar10 << 0x60,local_70,
+                      auVar8);
+  auVar11 = vectorMultiplyAddFloatingPoint
+                      (auVar11 & (undefined1  [16])0xffffffff | auVar11 << 0x20 |
+                       (auVar11 & (undefined1  [16])0xffffffff) << 0x40 | auVar11 << 0x60,local_70,
+                       auVar6);
+  fStack_8c = auVar7._4_4_;
+  fStack_7c = auVar11._4_4_;
+  fStack_98 = auVar9._8_4_;
+  if (((float)local_b0._8_4_ + 0.06 < fStack_98) || (iVar5 = 1, fStack_8c < fStack_7c)) {
+    iVar5 = 0;
+  }
+  if (((param_2 != 0) && (iVar5 != 0)) && (iVar5 = 1, 45.0 <= ABS(*(float *)(param_2 + 0x20)))) {
+    iVar5 = 0;
+  }
+  return iVar5;
 }
 
 
 // 82F82FD0  ?NuiArmStateUpdate@@YAJPAU_NUI_WAVE_ARM_STATE_PRIVATE@@PAU_NUI_SKELETON_DATA@@PAU_NUI_SKELETON_SCORE@@W4_NUI_WAVE_ARM@@U__vector4@@M@Z  (line unknown)
 
 void _NuiArmStateUpdate__YAJPAU_NUI_WAVE_ARM_STATE_PRIVATE__PAU_NUI_SKELETON_DATA__PAU_NUI_SKELETON_SCORE__W4_NUI_WAVE_ARM__U__vector4__M_Z
-               (void)
+               (undefined8 param_1,ulonglong param_2,undefined8 param_3,undefined8 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_26();
+  int iVar1;
+  undefined4 uVar2;
+  undefined4 *puVar3;
+  int iVar4;
+  int iVar5;
+  int iVar6;
+  int *piVar7;
+  int *piVar8;
+  undefined8 extraout_f1;
+  undefined8 uVar9;
+  undefined4 uVar10;
+  undefined4 uVar11;
+  undefined4 uVar12;
+  undefined4 uVar13;
+  
+  iVar4 = __savegprlr_26();
+  *(undefined4 *)(iVar4 + 0x3c) = 0;
+  if ((param_2 & 0xffffffff) == 0) {
+    *(undefined4 *)(iVar4 + 0x210) = 0;
+  }
+  else {
+    piVar7 = (int *)param_2;
+    if ((*piVar7 == 2) && (*(int *)(iVar4 + 0x210) == piVar7[1])) {
+      uVar9 = extraout_f1;
+      iVar5 = _NuiArmStateHistoryUpdate__YAHPAU_NUI_WAVE_ARM_STATE_PRIVATE__PBU_NUI_SKELETON_DATA__W4_NUI_WAVE_ARM___Z
+                        ();
+      if ((int)param_4 == 0) {
+        piVar8 = piVar7 + 0x24;
+      }
+      else {
+        piVar8 = piVar7 + 0x34;
+      }
+      puVar3 = (undefined4 *)((uint)piVar8 & 0xfffffff0);
+      uVar10 = *puVar3;
+      uVar11 = puVar3[1];
+      uVar12 = puVar3[2];
+      uVar13 = puVar3[3];
+      if ((int)param_4 == 0) {
+        iVar1 = piVar7[0x5f];
+      }
+      else {
+        iVar1 = piVar7[99];
+      }
+      if (*(int *)(iVar4 + 0x1ec) == 0) {
+        if (iVar1 == 0) goto LAB_82f831d0;
+        *(undefined4 *)(iVar4 + 0x1ec) = 1;
+      }
+      else {
+        _NuiArmUpdateMotion__YAJPAU_NUI_WAVE_ARM_STATE_PRIVATE__U__vector4__W4_NUI_SKELETON_POSITION_TRACKING_STATE__M_Z
+                  (uVar9,iVar4,iVar1);
+        iVar6 = _NuiArmUpdateTimings__YAHPAU_NUI_WAVE_ARM_STATE_PRIVATE__M_Z(iVar4);
+        if (((iVar6 != 0) && (iVar5 != 0)) &&
+           (iVar5 = _NuiArmCheckForPeak__YAHPAU_NUI_WAVE_ARM_STATE_PRIVATE___Z(iVar4), iVar5 != 0))
+        {
+          *(int *)(iVar4 + 0x200) = *(int *)(iVar4 + 0x200) + 1;
+          _NuiArmConfirmPeakTiming__YAXPAU_NUI_WAVE_ARM_STATE_PRIVATE___Z(iVar4);
+          iVar5 = _NuiArmCheckSkeletalPosition__YAHPBU_NUI_SKELETON_DATA__PBU_NUI_SKELETON_SCORE__W4_NUI_WAVE_ARM__U__vector4___Z
+                            (param_2,param_3,param_4);
+          if (iVar5 == 0) {
+            *(undefined4 *)(iVar4 + 0x1e0) = 0;
+            *(undefined4 *)(iVar4 + 0x1e4) = 1;
+            *(undefined4 *)(iVar4 + 0x1f0) = 0;
+            *(undefined4 *)(iVar4 + 0x200) = 0;
+            *(undefined4 *)(iVar4 + 500) = 0;
+            *(undefined4 *)(iVar4 + 0x1fc) = 0;
+          }
+          if (4.0 <= (float)(longlong)*(int *)(iVar4 + 0x200)) {
+            uVar2 = *(undefined4 *)(iVar4 + 0x1e4);
+            *(undefined4 *)(iVar4 + 0x20c) = 0;
+            *(undefined4 *)(iVar4 + 0x1e0) = 0;
+            *(undefined4 *)(iVar4 + 0x208) = 0;
+            *(undefined4 *)(iVar4 + 0x1f0) = 0;
+            *(undefined4 *)(iVar4 + 0x3c) = 1;
+            *(undefined4 *)(iVar4 + 500) = 0;
+            *(undefined4 *)(iVar4 + 0x1e4) = 1;
+            *(undefined4 *)(iVar4 + 0x1fc) = 0;
+            *(undefined4 *)(iVar4 + 0x200) = 0;
+            *(undefined4 *)(iVar4 + 0x40) = uVar2;
+          }
+        }
+      }
+      if (iVar1 != 0) {
+        puVar3 = (undefined4 *)(iVar4 + 0x1d0U & 0xfffffff0);
+        *puVar3 = uVar10;
+        puVar3[1] = uVar11;
+        puVar3[2] = uVar12;
+        puVar3[3] = uVar13;
+      }
+      goto LAB_82f831d0;
+    }
+    *(int *)(iVar4 + 0x210) = piVar7[1];
+  }
+  *(undefined4 *)(iVar4 + 0x200) = 0;
+  *(undefined4 *)(iVar4 + 0x204) = 0;
+  *(undefined4 *)(iVar4 + 0x1ec) = 0;
+  *(undefined4 *)(iVar4 + 0x1e4) = 1;
+  *(undefined4 *)(iVar4 + 0x208) = 1;
+  *(undefined4 *)(iVar4 + 0x1e0) = 0;
+  *(undefined4 *)(iVar4 + 0x1f0) = 0;
+  *(undefined4 *)(iVar4 + 500) = 0;
+  *(undefined4 *)(iVar4 + 0x1fc) = 0;
+  puVar3 = (undefined4 *)(iVar4 + 0x1d0U & 0xfffffff0);
+  *puVar3 = 0;
+  puVar3[1] = 0;
+  puVar3[2] = 0;
+  puVar3[3] = 0;
+LAB_82f831d0:
+  __restgprlr_26(0);
+  return;
 }
 

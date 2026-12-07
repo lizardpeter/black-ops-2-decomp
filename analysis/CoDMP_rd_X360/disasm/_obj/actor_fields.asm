@@ -2291,7 +2291,7 @@ LAB_82ba5a64:
   82BA5A6C  7D8803A6             mtspr LR,r12
   82BA5A70  4E800020             blr
 
-; 82BA5A78  Cmd_AI_f  (line unknown)
+; 82BA5A78  ?Cmd_AI_f@@YAXXZ  (line unknown)
   82BA5A78  7D8802A6             mfspr r12,LR
   82BA5A7C  9181FFF8             stw r12,-0x8(r1)
   82BA5A80  9421FD80             stwu r1,-0x280(r1)
@@ -2474,7 +2474,7 @@ LAB_82ba5d14:
   82BA5D1C  7D8803A6             mtspr LR,r12
   82BA5D20  4E800020             blr
 
-; 82BA5D28  FindFieldForName  (line unknown)
+; 82BA5D28  ?FindFieldForName@@YAPBUactor_fields_s@@QBU1@PBD@Z  (line unknown)
   82BA5D28  7D8802A6             mfspr r12,LR
   82BA5D2C  9181FFF8             stw r12,-0x8(r1)
   82BA5D30  9421FFA0             stwu r1,-0x60(r1)
@@ -2692,7 +2692,7 @@ LAB_82ba604c:
   82BA6054  7D8803A6             mtspr LR,r12
   82BA6058  4E800020             blr
 
-; 82BA6060  Cmd_AI_EntityNumber  (line unknown)
+; 82BA6060  ?Cmd_AI_EntityNumber@@YAXHQBUactor_fields_s@@PBU1@PBDH@Z  (line unknown)
   82BA6060  7D8802A6             mfspr r12,LR
   82BA6064  9181FFF8             stw r12,-0x8(r1)
   82BA6068  9421FFA0             stwu r1,-0x60(r1)

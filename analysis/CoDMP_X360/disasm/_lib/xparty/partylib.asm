@@ -42,6 +42,23 @@ LAB_82b6449c:
   82B644A0  60634001             ori r3,r3,0x4001
   82B644A4  4E800020             blr
 
+; 82B644A8  XPartySendGameInvites  (line unknown)
+  82B644A8  3D6084F0             lis r11,-0x7b10
+  82B644AC  7C862378             or r6,r4,r4
+  82B644B0  396B34B4             addi r11,r11,0x34b4
+  82B644B4  814B0004             lwz r10,0x4(r11)
+  82B644B8  2B0A0000             cmplwi cr6,r10,0x0
+  82B644BC  419A001C             beq cr6,0x82b644d8
+  82B644C0  554B003E             rlwinm r11,r10,0x0,0x0,0x1f
+  82B644C4  7C641B78             or r4,r3,r3
+  82B644C8  38A00000             li r5,0x0
+  82B644CC  38600001             li r3,0x1
+  82B644D0  7D6903A6             mtspr CTR,r11
+  82B644D4  4E800420             bctr
+LAB_82b644d8:
+  82B644D8  38600078             li r3,0x78
+  82B644DC  4E800020             blr
+
 ; 82B644E0  XShowPartyUI  (line unknown)
   82B644E0  3D6084F0             lis r11,-0x7b10
   82B644E4  396B34B4             addi r11,r11,0x34b4

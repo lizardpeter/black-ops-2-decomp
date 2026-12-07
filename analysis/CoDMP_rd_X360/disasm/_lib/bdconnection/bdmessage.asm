@@ -162,7 +162,7 @@ LAB_833e33c8:
   833E3430  7D8803A6             mtspr LR,r12
   833E3434  4E800020             blr
 
-; 833E3438  getType  (line unknown)
+; 833E3438  ?getType@bdMessage@@QBAEXZ  (line unknown)
   833E3438  90610014             stw r3,0x14(r1)
   833E343C  81610014             lwz r11,0x14(r1)
   833E3440  886B0008             lbz r3,0x8(r11)

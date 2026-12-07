@@ -38,12 +38,35 @@ bool _SV_MigrationIsWaitingForPlayers__YAHXZ(void)
 
 
 // 828B0970  ?SV_MigrationSave@@YAXXZ  (line unknown)
+// global DAT_847446b4 847446b4 HighGlobal undefined4 (4)
+// global sv_mapcrc 84733e18 HighGlobal dvar_t * (4)
 
 void _SV_MigrationSave__YAXXZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  undefined4 uVar1;
+  int iVar4;
+  undefined4 uVar5;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  
   __savegprlr_29();
+  iVar4 = _SaveMemory_GetSaveHandle__YAPAUSaveGame__W4SaveHandleType___Z(0);
+  uVar5 = _SaveMemory_GetMemoryFile__YAPAUMemoryFile__PAUSaveGame___Z(iVar4);
+  uVar2 = _Migration_GetBuffer__YAPAEXZ();
+  uVar3 = _Migration_GetBufferSize__YAHXZ();
+  _MemFile_InitForWriting__YAXPAUMemoryFile__HPAX_N2_Z(uVar5,uVar3,uVar2,0,1);
+  _G_SaveState__YAXPAUMemoryFile__HHH_Z(uVar5,0,0,1);
+  _MemFile_StartSegment__YAXPAUMemoryFile__H_Z(uVar5,0xffffffffffffffff);
+  uVar1 = DAT_847446b4;
+  uVar2 = _Dvar_GetInt__YAHPBUdvar_t___Z(sv_mapcrc);
+  _SaveMemory_CreateHeaderInternal__YAXPBD00H_N1W4SaveType__HPAUSaveHeader__PAUMemoryFile___Z
+            (0xffffffff820c2618,0xffffffff820c2618,0xffffffff8200143a,uVar2,0,0,0,uVar1);
+  uVar1 = *(undefined4 *)(iVar4 + 8);
+  uVar2 = _MemFile_GetUsedSize__YAHPAUMemoryFile___Z(uVar5);
+  _Com_Printf__YAXHPBDZZ(0x1a,0xffffffff820c25e8,uVar2,uVar1);
+  __restgprlr_29();
+  return;
 }
 
 
@@ -1231,19 +1254,18 @@ void _HandleMigrateToAckMsg__YAXW4ClientNum_t__PAUmsg_t___Z(int param_1,undefine
 }
 
 
-// 828B2FA8  SV_MigrationPacket  (line unknown)
+// 828B2FA8  ?SV_MigrationPacket@@YA_NPBDUnetadr_t@@PAUmsg_t@@@Z  (line unknown)
 // global DAT_84715940 84715940 HighGlobal int (4)
 
-/* bool __cdecl SV_MigrationPacket(char const *,struct netadr_t,struct msg_t *) */
-
-bool SV_MigrationPacket(undefined4 param_1,undefined8 param_2,undefined8 param_3,ulonglong param_4,
-                       undefined4 param_5)
+undefined8
+_SV_MigrationPacket__YA_NPBDUnetadr_t__PAUmsg_t___Z
+          (undefined4 param_1,undefined8 param_2,undefined8 param_3,ulonglong param_4,
+          undefined4 param_5)
 
 {
   undefined8 in_r0;
-  char cVar3;
+  char cVar2;
   int iVar1;
-  client_t *pcVar2;
   undefined4 uStack00000014;
   undefined1 uStack00000020;
   undefined1 uStack00000021;
@@ -1259,16 +1281,16 @@ bool SV_MigrationPacket(undefined4 param_1,undefined8 param_2,undefined8 param_3
   uStack00000028 = param_3;
   uStack00000030 = param_4;
   uStack0000003c = param_5;
-  cVar3 = _Sys_IsServerThread__YA_NXZ();
-  if ((cVar3 == '\0') &&
-     (cVar3 = Assert_MyHandler(0xffffffff820c2938,0x46a,0,0xffffffff82031ba8,0xffffffff8200143a),
-     cVar3 == '\0')) {
+  cVar2 = _Sys_IsServerThread__YA_NXZ();
+  if ((cVar2 == '\0') &&
+     (cVar2 = Assert_MyHandler(0xffffffff820c2938,0x46a,0,0xffffffff82031ba8,0xffffffff8200143a),
+     cVar2 == '\0')) {
     trapWord(0x1f,in_r0,0x16);
   }
   local_1c = 0;
   while( true ) {
     if (*(&PTR_s_mrate_820c25c0)[local_1c * 2] == '\0') {
-      return false;
+      return 0;
     }
     iVar1 = _I_stricmp__YAHPBD0_Z(uStack00000014,(&PTR_s_mrate_820c25c0)[local_1c * 2]);
     if (iVar1 == 0) break;
@@ -1276,22 +1298,22 @@ bool SV_MigrationPacket(undefined4 param_1,undefined8 param_2,undefined8 param_3
   }
   if (((&PTR__HandleRatingMsg__YAXW4ClientNum_t__PAUmsg_t___Z_820c25c4)[local_1c * 2] ==
        (undefined *)0x0) &&
-     (cVar3 = Assert_MyHandler(0xffffffff820c2938,0x471,0,0xffffffff82036d38,0xffffffff8200143a),
-     cVar3 == '\0')) {
+     (cVar2 = Assert_MyHandler(0xffffffff820c2938,0x471,0,0xffffffff82036d38,0xffffffff8200143a),
+     cVar2 == '\0')) {
     trapWord(0x1f,in_r0,0x16);
   }
-  pcVar2 = SV_FindClientByAddress
-                     (_uStack00000020,uStack00000028,uStack00000030 & 0xffffffff00000000,0);
-  if (pcVar2 == (client_t *)0x0) {
+  iVar1 = _SV_FindClientByAddress__YAPAUclient_t__Unetadr_t__H_Z
+                    (_uStack00000020,uStack00000028,uStack00000030 & 0xffffffff00000000,0);
+  if (iVar1 == 0) {
     _Com_Printf__YAXHPBDZZ
               (0x1a,0xffffffff820c2e60,uStack00000014,uStack00000020,uStack00000021,uStack00000022,
                uStack00000023);
   }
   else {
     (*(code *)(&PTR__HandleRatingMsg__YAXW4ClientNum_t__PAUmsg_t___Z_820c25c4)[local_1c * 2])
-              (((int)pcVar2 - DAT_84715940) / 0x4e180,uStack0000003c);
+              ((iVar1 - DAT_84715940) / 0x4e180,uStack0000003c);
   }
-  return true;
+  return 1;
 }
 
 

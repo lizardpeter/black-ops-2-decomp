@@ -2,11 +2,16 @@
 
 // 82B7ADE0  ?reset_decoder_trees@XCOMPRESS@@YAXPAUt_decoder_context@1@@Z  (line unknown)
 
-void _reset_decoder_trees_XCOMPRESS__YAXPAUt_decoder_context_1__Z(int param_1)
+void * _reset_decoder_trees_XCOMPRESS__YAXPAUt_decoder_context_1__Z(int param_1)
 
 {
-                    /* WARNING: Subroutine does not return */
+  void *pvVar1;
+  
   memset((void *)(param_1 + 0xa18),0,(*(byte *)(param_1 + 0x2eb5) + 0x20) * 8);
+  memset((void *)(param_1 + 0x2b14),0,(*(byte *)(param_1 + 0x2eb5) + 0x20) * 8);
+  memset((void *)(param_1 + 0xcb8),0,0xf9);
+  pvVar1 = memset((void *)(param_1 + 0x2db4),0,0xf9);
+  return pvVar1;
 }
 
 
@@ -32,10 +37,69 @@ void _decoder_misc_init_XCOMPRESS__YAXPAUt_decoder_context_1__Z(int param_1)
 
 // 82B7AE90  ?init_decompression_memory_context@XCOMPRESS@@YAXPAXPAKHIK@Z  (line unknown)
 
-void _init_decompression_memory_context_XCOMPRESS__YAXPAXPAKHIK_Z(void)
+void _init_decompression_memory_context_XCOMPRESS__YAXPAXPAKHIK_Z
+               (undefined8 param_1,int *param_2,ulonglong param_3,longlong param_4,ulonglong param_5
+               )
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_25();
+  byte bVar1;
+  int iVar2;
+  int *piVar3;
+  ulonglong uVar4;
+  uint uVar5;
+  int iVar6;
+  int iVar7;
+  
+  uVar4 = __savegprlr_25();
+  iVar2 = (int)param_3;
+  iVar6 = iVar2 + 0x105 + (int)param_4;
+  iVar7 = iVar6 + 0x3010;
+  if ((param_5 & 1) == 0) {
+    if ((param_5 & 0x80000000) != 0) {
+      iVar7 = iVar6 + 0xb010;
+    }
+  }
+  else {
+    iVar7 = iVar6 + 0xc81a;
+  }
+  *param_2 = iVar7 + 0x8000;
+  if ((uVar4 & 0xffffffff) != 0) {
+    piVar3 = (int *)(uVar4 + param_4);
+    _build_global_tables_XCOMPRESS__YAXPAUt_decoder_context_1__Z(uVar4 + param_4);
+    uVar5 = 4;
+    piVar3[1] = iVar2;
+    piVar3[0xbb6] = 0;
+    piVar3[2999] = 0;
+    piVar3[2] = iVar2 + -1;
+    piVar3[3000] = 0;
+    *(undefined1 *)((int)piVar3 + 0x2eb5) = 4;
+    do {
+      bVar1 = *(byte *)((int)piVar3 + *(byte *)((int)piVar3 + 0x2eb5) + 0x2ee4);
+      *(byte *)((int)piVar3 + 0x2eb5) = *(byte *)((int)piVar3 + 0x2eb5) + 1;
+      uVar5 = (1 << (bVar1 & 0x3f)) + uVar5;
+    } while ((ulonglong)uVar5 < (param_3 & 0xffffffff));
+    iVar6 = (int)(piVar3 + 0xc04) + iVar2 + 0x105;
+    *piVar3 = (int)(piVar3 + 0xc04);
+    piVar3[0xbfb] = 0;
+    piVar3[0xbfa] = iVar6;
+    iVar6 = iVar6 + 0x8000;
+    piVar3[0xbfc] = 0;
+    piVar3[0xbfd] = 0;
+    piVar3[0xbfe] = 0;
+    piVar3[0xbff] = 0;
+    piVar3[0xc00] = 0;
+    piVar3[0xc01] = 0;
+    piVar3[0xc02] = 0;
+    if ((param_5 & 1) == 0) {
+      if ((param_5 & 0x80000000) != 0) {
+        piVar3[0xc03] = iVar6;
+      }
+    }
+    else {
+      piVar3[0xbfd] = iVar6;
+    }
+  }
+  __restgprlr_25();
+  return;
 }
 

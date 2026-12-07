@@ -63,7 +63,7 @@ undefined8 _Live_FileShareSearch_IsTaskPermitted__YA_NXZ(void)
 }
 
 
-// 82887420  Live_FileshareSearch_ShouldSearch  (line unknown)
+// 82887420  ?Live_FileshareSearch_ShouldSearch@@YA_NPAUsearchContext_t@@@Z  (line unknown)
 // global DAT_849d7684 849d7684 HighGlobal int (4)
 // global DAT_849d7680 849d7680 HighGlobal int (4)
 // global DAT_849d768c 849d768c HighGlobal int (4)
@@ -72,88 +72,200 @@ undefined8 _Live_FileShareSearch_IsTaskPermitted__YA_NXZ(void)
 // global DAT_849d7c34 849d7c34 HighGlobal int (4)
 // global DAT_849d7c38 849d7c38 HighGlobal int (4)
 
-/* bool __cdecl Live_FileshareSearch_ShouldSearch(struct searchContext_t *) */
-
-bool Live_FileshareSearch_ShouldSearch(searchContext_t *param_1)
+undefined8 _Live_FileshareSearch_ShouldSearch__YA_NPAUsearchContext_t___Z(int *param_1)
 
 {
   int iVar1;
   int iVar2;
-  searchContext_t *psVar3;
+  longlong *plVar3;
   
-  if ((((DAT_849d7684 != *(int *)(param_1 + 4)) || (DAT_849d7680 != *(int *)param_1)) ||
-      (DAT_849d768c != *(int *)(param_1 + 0xc))) ||
-     (((DAT_849d7c3c != *(int *)(param_1 + 0x5bc) ||
-       (iVar1 = *(int *)(param_1 + 0x5b0), DAT_849d7c30 != iVar1)) ||
-      ((DAT_849d7c34 != *(int *)(param_1 + 0x5b4) || (DAT_849d7c38 != *(int *)(param_1 + 0x5b8))))))
-     ) {
-    return true;
+  if ((((DAT_849d7684 != param_1[1]) || (DAT_849d7680 != *param_1)) || (DAT_849d768c != param_1[3]))
+     || (((DAT_849d7c3c != param_1[0x16f] || (iVar1 = param_1[0x16c], DAT_849d7c30 != iVar1)) ||
+         ((DAT_849d7c34 != param_1[0x16d] || (DAT_849d7c38 != param_1[0x16e])))))) {
+    return 1;
   }
   iVar2 = 0;
   if (0 < iVar1) {
-    psVar3 = param_1 + 0x20;
+    plVar3 = (longlong *)(param_1 + 8);
     do {
-      if (*(longlong *)(psVar3 + ((int)&DAT_849d7678 - (int)param_1)) != *(longlong *)(psVar3 + -8))
-      {
-        return true;
+      if (*(longlong *)(((int)&DAT_849d7678 - (int)param_1) + (int)plVar3) != plVar3[-1]) {
+        return 1;
       }
-      if (*(longlong *)(psVar3 + ((int)&DAT_849d7680 - (int)param_1)) != *(longlong *)psVar3) {
-        return true;
+      if (*(longlong *)(((int)&DAT_849d7680 - (int)param_1) + (int)plVar3) != *plVar3) {
+        return 1;
       }
       iVar2 = iVar2 + 1;
-      psVar3 = psVar3 + 0x18;
+      plVar3 = plVar3 + 3;
     } while (iVar2 < iVar1);
   }
-  return false;
+  return 0;
 }
 
 
-// 828874F8  Live_FileshareSearch_InProgress  (line unknown)
-// global DAT_849d7c3c 849d7c3c HighGlobal ControllerIndex_t (4)
+// 828874F8  ?Live_FileshareSearch_InProgress@@YA_NXZ  (line unknown)
+// global DAT_849d7c3c 849d7c3c HighGlobal undefined4 (4)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* bool __cdecl Live_FileshareSearch_InProgress(void) */
-
-bool Live_FileshareSearch_InProgress(void)
+bool _Live_FileshareSearch_InProgress__YA_NXZ(void)
 
 {
-  bool bVar1;
-  char cVar2;
+  char cVar1;
+  bool bVar2;
   
-  bVar1 = LiveStorage_FileShare_IsPageLoading(DAT_849d7c3c);
-  if ((((bVar1) || (bVar1 = LiveStorage_FileShare_IsPerformingSearch(DAT_849d7c3c), bVar1)) ||
-      (bVar1 = LiveStorage_FileShare_IsReadingTopRated(DAT_849d7c3c), bVar1)) ||
-     ((bVar1 = LiveStorage_FileShare_IsReadingListing(DAT_849d7c3c), bVar1 ||
-      (cVar2 = _TaskManager2_TaskIsInProgressForController__YA_NPBUTaskDefinition__W4ControllerIndex_t___Z
-                         (0xffffffff82133490,DAT_849d7c3c), cVar2 != '\0')))) {
-    cVar2 = '\x01';
+  cVar1 = _LiveStorage_FileShare_IsPageLoading__YA_NW4ControllerIndex_t___Z(DAT_849d7c3c);
+  if ((((cVar1 == '\0') &&
+       (cVar1 = _LiveStorage_FileShare_IsPerformingSearch__YA_NW4ControllerIndex_t___Z(DAT_849d7c3c)
+       , cVar1 == '\0')) &&
+      (cVar1 = _LiveStorage_FileShare_IsReadingTopRated__YA_NW4ControllerIndex_t___Z(DAT_849d7c3c),
+      cVar1 == '\0')) &&
+     ((cVar1 = _LiveStorage_FileShare_IsReadingListing__YA_NW4ControllerIndex_t___Z(DAT_849d7c3c),
+      cVar1 == '\0' &&
+      (cVar1 = _TaskManager2_TaskIsInProgressForController__YA_NPBUTaskDefinition__W4ControllerIndex_t___Z
+                         (0xffffffff82133490,DAT_849d7c3c), cVar1 == '\0')))) {
+    cVar1 = _TaskManager2_TaskIsInProgressForController__YA_NPBUTaskDefinition__W4ControllerIndex_t___Z
+                      (0xffffffff821334b0,DAT_849d7c3c);
+    bVar2 = cVar1 != '\0';
   }
   else {
-    cVar2 = _TaskManager2_TaskIsInProgressForController__YA_NPBUTaskDefinition__W4ControllerIndex_t___Z
-                      (0xffffffff821334b0,DAT_849d7c3c);
-    cVar2 = '\x01' - (cVar2 == '\0');
+    bVar2 = true;
   }
-  return (bool)cVar2;
+  return bVar2;
 }
 
 
 // 828875C0  ?Live_FileshareSearch_GetCounts@@YA_NW4ControllerIndex_t@@PAIHPBUTaskDefinition@@@Z  (line unknown)
+// global DAT_849d7dd0 849d7dd0 HighGlobal uint (4)
 
-void _Live_FileshareSearch_GetCounts__YA_NW4ControllerIndex_t__PAIHPBUTaskDefinition___Z(void)
+void _Live_FileshareSearch_GetCounts__YA_NW4ControllerIndex_t__PAIHPBUTaskDefinition___Z
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  undefined8 in_r0;
+  ulonglong uVar1;
+  char cVar2;
+  ulonglong uVar3;
+  undefined8 *puVar4;
+  undefined8 *puVar5;
+  ulonglong uVar6;
+  undefined8 uStack_88;
+  undefined1 local_80 [128];
+  
+  uVar1 = __savegprlr_28();
+  if ((3 < (uVar1 & 0xffffffff)) &&
+     (cVar2 = Assert_MyHandler(0xffffffff82133500,0x123,0,0xffffffff82032d90,0xffffffff8204f858,
+                               uVar1,4), cVar2 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  uVar3 = (ulonglong)DAT_849d7dd0;
+  if (0 < (int)DAT_849d7dd0) {
+    puVar4 = &uStack_88;
+    puVar5 = (undefined8 *)&DAT_849d7c38;
+    uVar6 = uVar3;
+    do {
+      puVar5 = puVar5 + 2;
+      puVar4 = puVar4 + 1;
+      *puVar4 = *puVar5;
+      uVar6 = uVar6 - 1;
+    } while (uVar6 != 0);
+  }
+  uVar3 = _dwReadStatsForUsersFromLbs__YAPAUTaskRecord__W4ControllerIndex_t__PBIIPB_KIQAPAVbdStatsInfoEx__H_Z
+                    (uVar1,param_2,param_3,local_80,uVar3,0xffffffff849d6368,60000);
+  if ((uVar3 & 0xffffffff) != 0) {
+    _TaskManager2_CreateTask__YAPAUTaskRecord__PBUTaskDefinition__W4ControllerIndex_t__PAU1_H_Z
+              (param_4,uVar1,uVar3,0);
+    _TaskManager2_StartTask__YAXPAUTaskRecord___Z();
+    __restgprlr_28(1);
+    return;
+  }
+  _Com_PrintError__YAXHPBDZZ(0x1f,0xffffffff82132354,*(undefined4 *)((int)param_4 + 8));
+  __restgprlr_28(0);
+  return;
 }
 
 
 // 828876C0  ?Live_FileshareSearch_ReadVotesSuccess@@YA_NPAUTaskRecord@@@Z  (line unknown)
+// global DAT_849d7684 849d7684 HighGlobal int (4)
+// global DAT_849d7dd0 849d7dd0 HighGlobal int (4)
+// global DAT_849d7678 849d7678 HighGlobal char (1)
+// global DAT_849d7c3c 849d7c3c HighGlobal int (4)
+// global DAT_849de375 849de375 HighGlobal undefined1 (1)
+// global DAT_849d7680 849d7680 HighGlobal int (4)
+// global DAT_849d7c34 849d7c34 HighGlobal undefined4 (4)
+// global DAT_849d768c 849d768c HighGlobal undefined4 (4)
+// global DAT_849de370 849de370 HighGlobal undefined4 (4)
+// global DAT_849d7dd4 849d7dd4 HighGlobal undefined4 (4)
 
 void _Live_FileshareSearch_ReadVotesSuccess__YA_NPAUTaskRecord___Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_23();
+  bool bVar1;
+  int iVar2;
+  int iVar4;
+  undefined8 uVar3;
+  undefined8 uVar5;
+  int *piVar6;
+  int iVar7;
+  int iVar8;
+  longlong *plVar9;
+  undefined8 *puVar10;
+  undefined4 local_130;
+  undefined4 local_12c [3];
+  undefined1 auStack_120 [188];
+  undefined4 local_64;
+  undefined4 local_60;
+  
+  iVar2 = __savegprlr_23();
+  _Com_PrintWarning__YAXHPBDZZ(10,0xffffffff82133598);
+  iVar8 = 0;
+  iVar7 = DAT_849d7684 + -0x1194d800;
+  if (0 < DAT_849d7dd0) {
+    puVar10 = (undefined8 *)&DAT_849d7d80;
+    plVar9 = &DAT_849d7c48;
+    iVar4 = DAT_849d7dd0;
+    do {
+      piVar6 = &DAT_849d73fc;
+      do {
+        if (((*(longlong *)(piVar6 + 3) == *plVar9) && (*piVar6 == iVar7)) && (piVar6[1] == 0)) {
+          iVar4 = piVar6[5];
+          __0bdVoteRankStatsInfo__QAA_XZ(auStack_120);
+          local_60 = *(undefined4 *)(iVar4 + 0x70);
+          local_64 = *(undefined4 *)(iVar4 + 0x74);
+          local_130 = 0;
+          local_12c[0] = 0;
+          _dwVoteGetRatio__YA_NW4ControllerIndex_t__PAVbdVoteRankStatsInfo__PAI2_Z
+                    (*(undefined4 *)(iVar2 + 0xc),auStack_120,&local_130,local_12c);
+          *puVar10 = CONCAT44(local_130,local_12c[0]);
+          __1bdVoteRankStatsInfo__UAA_XZ(auStack_120);
+          iVar4 = DAT_849d7dd0;
+          break;
+        }
+        piVar6 = piVar6 + 8;
+      } while ((int)piVar6 < -0x7b628984);
+      iVar8 = iVar8 + 1;
+      plVar9 = plVar9 + 2;
+      puVar10 = puVar10 + 1;
+    } while (iVar8 < iVar4);
+  }
+  if ((DAT_849d7678 != '\0') || (bVar1 = false, DAT_849d7c3c == -1)) {
+    bVar1 = true;
+  }
+  if (bVar1) {
+    _Com_PrintWarning__YAXHPBDZZ(10,0xffffffff82133530);
+    DAT_849de375 = 1;
+    __restgprlr_23(1);
+    return;
+  }
+  uVar3 = 0;
+  uVar5 = 0;
+  if (DAT_849d7680 != 3) {
+    uVar3 = 0xffffffff849d7d30;
+    uVar5 = 0xffffffff849d7d80;
+  }
+  _UI_Codtv_PushDWContentToLUA__YAXW4ControllerIndex_t__HHPAVbdFileMetaData__HHPA_K2_Z
+            (DAT_849d7c3c,DAT_849d7c34,DAT_849d768c,0xffffffff849d7de0,DAT_849de370,DAT_849d7dd4,
+             uVar3,uVar5);
+  DAT_849de375 = 1;
+  __restgprlr_23(1);
+  return;
 }
 
 
@@ -512,15 +624,12 @@ void Live_FileshareSearch_LoadBookFromLBFailure(ControllerIndex_t param_1)
 }
 
 
-// 82887EB8  Live_FileshareSearch_LoadBookFromLB  (line unknown)
+// 82887EB8  ?Live_FileshareSearch_LoadBookFromLB@@YAXXZ  (line unknown)
 // global DAT_849d7c3c 849d7c3c HighGlobal undefined4 (4)
 // global DAT_849d7c38 849d7c38 HighGlobal undefined4 (4)
 // global DAT_849d768c 849d768c HighGlobal undefined4 (4)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* void __cdecl Live_FileshareSearch_LoadBookFromLB(void) */
-
-void Live_FileshareSearch_LoadBookFromLB(void)
+void _Live_FileshareSearch_LoadBookFromLB__YAXXZ(void)
 
 {
   _LiveStorage_FileShare_ReadTopRated__YAPAUTaskRecord__W4ControllerIndex_t__IHHPAVbdFileID__PAH2P6AX0_Z3_Z
@@ -578,16 +687,13 @@ void Live_FileshareSearch_LoadBookByTagFailure(ControllerIndex_t param_1)
 }
 
 
-// 82887F20  Live_FileshareSearch_LoadBookByTag  (line unknown)
+// 82887F20  ?Live_FileshareSearch_LoadBookByTag@@YAXXZ  (line unknown)
 // global DAT_849d7c30 849d7c30 HighGlobal undefined4 (4)
 // global DAT_849d7680 849d7680 HighGlobal undefined4 (4)
 // global DAT_849d768c 849d768c HighGlobal undefined4 (4)
 // global DAT_849d7c3c 849d7c3c HighGlobal undefined4 (4)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* void __cdecl Live_FileshareSearch_LoadBookByTag(void) */
-
-void Live_FileshareSearch_LoadBookByTag(void)
+void _Live_FileshareSearch_LoadBookByTag__YAXXZ(void)
 
 {
   undefined *local_40;
@@ -642,7 +748,7 @@ undefined8 _Live_FileshareSearch_GetTag__YA_NIPA_K_Z(ulonglong param_1,undefined
 }
 
 
-// 82888018  Live_FileshareSearch_LoadBookByXuidsSuccess  (line unknown)
+// 82888018  ?Live_FileshareSearch_LoadBookByXuidsSuccess@@YAXW4ControllerIndex_t@@@Z  (line unknown)
 // global DAT_849de370 849de370 HighGlobal int (4)
 // global DAT_849d7dd0 849d7dd0 HighGlobal uint (4)
 // global DAT_849d7dd4 849d7dd4 HighGlobal undefined4 (4)
@@ -650,9 +756,7 @@ undefined8 _Live_FileshareSearch_GetTag__YA_NIPA_K_Z(ulonglong param_1,undefined
 // global DAT_849d635c 849d635c HighGlobal char (1)
 // global DAT_849d6360 849d6360 HighGlobal undefined4 (4)
 
-/* void __cdecl Live_FileshareSearch_LoadBookByXuidsSuccess(enum ControllerIndex_t) */
-
-void Live_FileshareSearch_LoadBookByXuidsSuccess(ControllerIndex_t param_1)
+void _Live_FileshareSearch_LoadBookByXuidsSuccess__YAXW4ControllerIndex_t___Z(undefined8 param_1)
 
 {
   ulonglong uVar1;
@@ -713,30 +817,73 @@ void Live_FileshareSearch_LoadBookByXuidsFailure(ControllerIndex_t param_1)
 }
 
 
-// 828880E8  Live_FileshareSearch_LoadBookForFriends  (line unknown)
+// 828880E8  ?Live_FileshareSearch_LoadBookForFriends@@YAXXZ  (line unknown)
+// global DAT_849d7684 849d7684 HighGlobal undefined4 (4)
+// global DAT_849d768c 849d768c HighGlobal undefined4 (4)
+// global DAT_849d7c3c 849d7c3c HighGlobal undefined4 (4)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* void __cdecl Live_FileshareSearch_LoadBookForFriends(void) */
-
-void Live_FileshareSearch_LoadBookForFriends(void)
+void _Live_FileshareSearch_LoadBookForFriends__YAXXZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  int iVar1;
+  longlong lVar2;
+  longlong local_380 [2];
+  longlong alStack_370 [100];
+  uint local_50;
+  undefined4 local_4c;
+  undefined2 local_48;
+  undefined *local_44;
+  undefined4 *local_40;
+  undefined4 *local_3c;
+  undefined4 local_38;
+  undefined1 local_34;
+  undefined4 local_30;
+  code *local_2c;
+  code *local_28;
+  
   __savegprlr_29();
+  local_50 = 0;
+  local_30 = 0;
+  local_34 = 1;
+  local_44 = &DAT_849d7de0;
+  lVar2 = 0;
+  local_40 = &DAT_849de370;
+  local_3c = &DAT_849d7dd4;
+  local_4c = DAT_849d7684;
+  local_48 = (undefined2)DAT_849d768c;
+  iVar1 = _FriendsUnified_GetCount__YAHW4ControllerIndex_t___Z(DAT_849d7c3c);
+  if (0 < iVar1) {
+    do {
+      local_380[0] = 0;
+      _FriendsUnified_GetByIndex__YAXW4ControllerIndex_t__HAA_KPAPBD_Z
+                (DAT_849d7c3c,lVar2,local_380,0);
+      if ((local_380[0] != 0) && (local_50 < 100)) {
+        alStack_370[local_50] = local_380[0];
+        local_50 = local_50 + 1;
+      }
+      lVar2 = lVar2 + 1;
+      iVar1 = _FriendsUnified_GetCount__YAHW4ControllerIndex_t___Z(DAT_849d7c3c);
+    } while ((int)lVar2 < iVar1);
+  }
+  local_2c = _Live_FileshareSearch_LoadBookByXuidsSuccess__YAXW4ControllerIndex_t___Z;
+  local_28 = Live_FileshareSearch_LoadBookByXuidsFailure;
+  local_38 = 10;
+  _LiveStorage_FileShare_ReadListing__YAPAUTaskRecord__W4ControllerIndex_t__PAUfileshareListingInfo_t___Z
+            (DAT_849d7c3c,alStack_370);
+  __restgprlr_29();
+  return;
 }
 
 
-// 828881E0  Live_FileshareSearch_LoadBookForPrivateParty  (line unknown)
+// 828881E0  ?Live_FileshareSearch_LoadBookForPrivateParty@@YAX_N@Z  (line unknown)
 // global DAT_849de370 849de370 HighGlobal undefined4 (4)
 // global DAT_849d7dd4 849d7dd4 HighGlobal undefined4 (4)
 // global DAT_849d7dd0 849d7dd0 HighGlobal undefined4 (4)
-// global DAT_849d7c3c 849d7c3c HighGlobal ControllerIndex_t (4)
+// global DAT_849d7c3c 849d7c3c HighGlobal undefined4 (4)
 // global DAT_849d7684 849d7684 HighGlobal undefined4 (4)
 // global DAT_849d768c 849d768c HighGlobal undefined4 (4)
 
-/* void __cdecl Live_FileshareSearch_LoadBookForPrivateParty(bool) */
-
-void Live_FileshareSearch_LoadBookForPrivateParty(bool param_1)
+void _Live_FileshareSearch_LoadBookForPrivateParty__YAX_N_Z(char param_1)
 
 {
   char cVar1;
@@ -756,13 +903,13 @@ void Live_FileshareSearch_LoadBookForPrivateParty(bool param_1)
   code *local_2c;
   code *local_28;
   
-  if (((param_1) &&
+  if (((param_1 != '\0') &&
       (cVar1 = _Party_AreWeHost__YA_NPAUPartyData_s___Z(0xffffffff83134dc8), cVar1 == '\0')) ||
      (cVar1 = _Party_InParty__YA_NPAUPartyData_s___Z(0xffffffff83134dc8), cVar1 == '\0')) {
     DAT_849de370 = 0;
     DAT_849d7dd4 = 0;
     DAT_849d7dd0 = 0;
-    Live_FileshareSearch_LoadBookByXuidsSuccess(DAT_849d7c3c);
+    _Live_FileshareSearch_LoadBookByXuidsSuccess__YAXW4ControllerIndex_t___Z(DAT_849d7c3c);
   }
   local_44 = &DAT_849d7de0;
   local_40 = &DAT_849de370;
@@ -809,7 +956,7 @@ void Live_FileshareSearch_LoadBookForPrivateParty(bool param_1)
     puVar2 = puVar2 + 0xf6;
     lVar4 = lVar4 + -1;
   } while (lVar4 != 0);
-  local_2c = Live_FileshareSearch_LoadBookByXuidsSuccess;
+  local_2c = _Live_FileshareSearch_LoadBookByXuidsSuccess__YAXW4ControllerIndex_t___Z;
   local_28 = Live_FileshareSearch_LoadBookByXuidsFailure;
   local_38 = 10;
   _LiveStorage_FileShare_ReadListing__YAPAUTaskRecord__W4ControllerIndex_t__PAUfileshareListingInfo_t___Z
@@ -854,7 +1001,7 @@ void _Live_FileshareSearch_LoadBookForXuid__YAXXZ(void)
     local_38 = (undefined2)DAT_849d768c;
     local_3c = DAT_849d7684;
     local_40 = 1;
-    local_1c = Live_FileshareSearch_LoadBookByXuidsSuccess;
+    local_1c = _Live_FileshareSearch_LoadBookByXuidsSuccess__YAXW4ControllerIndex_t___Z;
     local_18 = Live_FileshareSearch_LoadBookByXuidsFailure;
     local_28 = 10;
     local_20 = uVar2;
@@ -865,16 +1012,13 @@ void _Live_FileshareSearch_LoadBookForXuid__YAXXZ(void)
 }
 
 
-// 82888498  Live_FileshareSearch_LoadBookForSelf  (line unknown)
+// 82888498  ?Live_FileshareSearch_LoadBookForSelf@@YAXXZ  (line unknown)
 // global fshRecentsXUID 849d57d0 HighGlobal dvar_t * (4)
 // global DAT_849d7684 849d7684 HighGlobal undefined4 (4)
 // global DAT_849d768c 849d768c HighGlobal undefined4 (4)
 // global DAT_849d7c3c 849d7c3c HighGlobal undefined4 (4)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* void __cdecl Live_FileshareSearch_LoadBookForSelf(void) */
-
-void Live_FileshareSearch_LoadBookForSelf(void)
+void _Live_FileshareSearch_LoadBookForSelf__YAXXZ(void)
 
 {
   char *pcVar1;
@@ -907,7 +1051,7 @@ void Live_FileshareSearch_LoadBookForSelf(void)
     local_370[0] = I_atoi64(pcVar1);
   }
   local_50 = 1;
-  local_2c = Live_FileshareSearch_LoadBookByXuidsSuccess;
+  local_2c = _Live_FileshareSearch_LoadBookByXuidsSuccess__YAXW4ControllerIndex_t___Z;
   local_28 = Live_FileshareSearch_LoadBookByXuidsFailure;
   local_38 = 10;
   _LiveStorage_FileShare_ReadListing__YAPAUTaskRecord__W4ControllerIndex_t__PAUfileshareListingInfo_t___Z
@@ -916,14 +1060,11 @@ void Live_FileshareSearch_LoadBookForSelf(void)
 }
 
 
-// 82888570  Live_FileshareSearch_LoadBook  (line unknown)
+// 82888570  ?Live_FileshareSearch_LoadBook@@YAXXZ  (line unknown)
 // global DAT_849d7c38 849d7c38 HighGlobal int (4)
 // global DAT_849d7688 849d7688 HighGlobal int (4)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* void __cdecl Live_FileshareSearch_LoadBook(void) */
-
-void Live_FileshareSearch_LoadBook(void)
+void _Live_FileshareSearch_LoadBook__YAXXZ(void)
 
 {
   char cVar1;
@@ -931,13 +1072,13 @@ void Live_FileshareSearch_LoadBook(void)
   cVar1 = _Live_FileShareSearch_IsTaskPermitted__YA_NXZ();
   if (cVar1 != '\0') {
     if (DAT_849d7c38 != 0) {
-      Live_FileshareSearch_LoadBookFromLB();
+      _Live_FileshareSearch_LoadBookFromLB__YAXXZ();
       return;
     }
     if (DAT_849d7688 - 1U < 6) {
       if (DAT_849d7688 != 2) {
         if (DAT_849d7688 == 3) {
-          Live_FileshareSearch_LoadBookForFriends();
+          _Live_FileshareSearch_LoadBookForFriends__YAXXZ();
           return;
         }
         if (DAT_849d7688 != 4) {
@@ -945,17 +1086,17 @@ void Live_FileshareSearch_LoadBook(void)
             return;
           }
           if (DAT_849d7688 != 1) {
-            Live_FileshareSearch_LoadBookForPrivateParty(true);
+            _Live_FileshareSearch_LoadBookForPrivateParty__YAX_N_Z(1);
             return;
           }
-          Live_FileshareSearch_LoadBookForSelf();
+          _Live_FileshareSearch_LoadBookForSelf__YAXXZ();
           return;
         }
       }
       _Live_FileshareSearch_LoadBookForXuid__YAXXZ();
       return;
     }
-    Live_FileshareSearch_LoadBookByTag();
+    _Live_FileshareSearch_LoadBookByTag__YAXXZ();
   }
   return;
 }
@@ -982,25 +1123,22 @@ void _Live_FileshareSearch_ClearContext__YAXXZ(void)
 }
 
 
-// 82888688  Live_FileshareSearch_Update  (line unknown)
-// global DAT_849d7c3c 849d7c3c HighGlobal ControllerIndex_t (4)
+// 82888688  ?Live_FileshareSearch_Update@@YAXW4ControllerIndex_t@@@Z  (line unknown)
+// global DAT_849d7c3c 849d7c3c HighGlobal int (4)
 // global DAT_849d7678 849d7678 HighGlobal char (1)
 // global DAT_849d7dd0 849d7dd0 HighGlobal undefined4 (4)
 // global DAT_849d7dd8 849d7dd8 HighGlobal char (1)
 // global DAT_849de370 849de370 HighGlobal undefined4 (4)
 // global DAT_849de374 849de374 HighGlobal char (1)
 
-/* void __cdecl Live_FileshareSearch_Update(enum ControllerIndex_t) */
-
-void Live_FileshareSearch_Update(ControllerIndex_t param_1)
+void _Live_FileshareSearch_Update__YAXW4ControllerIndex_t___Z(undefined8 param_1)
 
 {
-  bool bVar1;
-  char cVar2;
+  char cVar1;
   
-  bVar1 = Live_FileshareSearch_InProgress();
-  if (((!bVar1) && (DAT_849d7c3c == param_1)) &&
-     (cVar2 = _Live_Base_IsConnected__YA_NW4ControllerIndex_t___Z(param_1), cVar2 != '\0')) {
+  cVar1 = _Live_FileshareSearch_InProgress__YA_NXZ();
+  if (((cVar1 == '\0') && (DAT_849d7c3c == (int)param_1)) &&
+     (cVar1 = _Live_Base_IsConnected__YA_NW4ControllerIndex_t___Z(param_1), cVar1 != '\0')) {
     if (DAT_849d7678 != '\0') {
       DAT_849d7dd0 = 0;
       DAT_849d7dd8 = '\0';
@@ -1009,7 +1147,7 @@ void Live_FileshareSearch_Update(ControllerIndex_t param_1)
       DAT_849d7678 = '\0';
     }
     if (DAT_849d7dd8 == '\0') {
-      Live_FileshareSearch_LoadBook();
+      _Live_FileshareSearch_LoadBook__YAXXZ();
     }
     else if (DAT_849de374 == '\0') {
       _Live_FileshareSearch_LoadPage__YAXXZ();
@@ -1045,18 +1183,106 @@ void _Live_FileshareSearch_ClearCmd__YAXXZ(void)
 void __0search_t__QAA_XZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  longlong lVar1;
+  longlong lVar2;
+  longlong lVar3;
+  
+  lVar1 = __savegprlr_29();
+  lVar3 = 0x3b;
+  lVar2 = lVar1;
+  do {
+    lVar2 = lVar2 + 0x18;
+    __0bdTag__QAA_XZ(lVar2);
+    lVar3 = lVar3 + -1;
+  } while (-1 < lVar3);
+  lVar2 = lVar1 + 0x5c8;
+  lVar3 = 9;
+  do {
+    __0bdFileID__QAA_XZ(lVar2);
+    lVar3 = lVar3 + -1;
+    lVar2 = lVar2 + 0x10;
+  } while (-1 < lVar3);
+  lVar2 = lVar1 + 0x768;
+  lVar3 = 9;
+  do {
+    __0bdFileMetaData__QAA_XZ(lVar2);
+    lVar3 = lVar3 + -1;
+    lVar2 = lVar2 + 0xa28;
+  } while (-1 < lVar3);
+  __restgprlr_29(lVar1);
+  return;
 }
 
 
 // 82888800  ?Live_FileshareSearch_SetContext@@YAXPAUsearchContext_t@@@Z  (line unknown)
+// global DAT_849d7684 unique:0005b800 HighGlobal undefined4 (4)
+// global DAT_849d7680 unique:0005b800 HighGlobal int (4)
+// global DAT_849d768c unique:0005b800 HighGlobal undefined4 (4)
+// global DAT_849d7c3c unique:0005b800 HighGlobal undefined4 (4)
+// global DAT_849d7c30 unique:0005b800 HighGlobal undefined4 (4)
+// global DAT_849d7c34 unique:0005b800 HighGlobal undefined4 (4)
+// global DAT_849d7688 unique:0005b800 HighGlobal undefined4 (4)
+// global DAT_849d7c38 unique:0005b800 HighGlobal undefined4 (4)
+// global DAT_849d7678 849d7678 HighGlobal undefined1 (1)
+// global DAT_849de374 849de374 HighGlobal char (1)
+// global DAT_849de375 849de375 HighGlobal char (1)
+// global DAT_849de370 849de370 HighGlobal undefined4 (4)
+// global DAT_849d7dd4 849d7dd4 HighGlobal undefined4 (4)
 
 void _Live_FileshareSearch_SetContext__YAXPAUsearchContext_t___Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_25();
+  undefined4 *puVar1;
+  char cVar2;
+  undefined8 uVar3;
+  undefined8 uVar4;
+  longlong lVar5;
+  undefined8 *puVar6;
+  
+  puVar1 = (undefined4 *)__savegprlr_25();
+  cVar2 = _Live_FileshareSearch_ShouldSearch__YA_NPAUsearchContext_t___Z();
+  if (cVar2 != '\0') {
+    _Com_Printf__YAXHPBDZZ(10,0xffffffff821338b4);
+    DAT_849d7684 = puVar1[1];
+    DAT_849d7680 = *puVar1;
+    DAT_849d768c = puVar1[3];
+    DAT_849d7c3c = puVar1[0x16f];
+    DAT_849d7c30 = puVar1[0x16c];
+    DAT_849d7c34 = puVar1[0x16d];
+    DAT_849d7688 = puVar1[2];
+    DAT_849d7c38 = puVar1[0x16e];
+    _Com_Printf__YAXHPBDZZ(10,0xffffffff821338a4,puVar1[1]);
+    _Com_Printf__YAXHPBDZZ(10,0xffffffff82133894,*puVar1);
+    _Com_Printf__YAXHPBDZZ(10,0xffffffff82133880,puVar1[3]);
+    _Com_Printf__YAXHPBDZZ(10,0xffffffff82133874,puVar1[0x16c]);
+    lVar5 = 0;
+    if (0 < (int)puVar1[0x16c]) {
+      puVar6 = (undefined8 *)(puVar1 + 8);
+      do {
+        *(undefined8 *)(&DAT_849d7678 + ((int)puVar6 - (int)puVar1)) = puVar6[-1];
+        *(undefined8 *)((int)&DAT_849d7680 + ((int)puVar6 - (int)puVar1)) = *puVar6;
+        _Com_Printf__YAXHPBDZZ(10,0xffffffff8213385c,lVar5,puVar6[-1],*puVar6);
+        lVar5 = lVar5 + 1;
+        puVar6 = puVar6 + 3;
+      } while ((int)lVar5 < (int)puVar1[0x16c]);
+    }
+    DAT_849d7678 = 1;
+    __restgprlr_25();
+    return;
+  }
+  if ((DAT_849de374 != '\0') && (DAT_849de375 != '\0')) {
+    uVar3 = 0;
+    uVar4 = 0;
+    if (DAT_849d7680 != 3) {
+      uVar3 = 0xffffffff849d7d30;
+      uVar4 = 0xffffffff849d7d80;
+    }
+    _UI_Codtv_PushDWContentToLUA__YAXW4ControllerIndex_t__HHPAVbdFileMetaData__HHPA_K2_Z
+              (DAT_849d7c3c,DAT_849d7c34,DAT_849d768c,0xffffffff849d7de0,DAT_849de370,DAT_849d7dd4,
+               uVar3,uVar4);
+  }
+  __restgprlr_25();
+  return;
 }
 
 
@@ -1095,7 +1321,7 @@ void _Live_FileshareSearch_TestCmd__YAXXZ(void)
 }
 
 
-// 82888A30  Live_FileshareSearch_Init  (line unknown)
+// 82888A30  ?Live_FileshareSearch_Init@@YAXXZ  (line unknown)
 // global DAT_849d7c3c 849d7c3c HighGlobal undefined4 (4)
 // global DAT_849d7680 849d7680 HighGlobal undefined4 (4)
 // global DAT_849d7684 849d7684 HighGlobal undefined4 (4)
@@ -1103,10 +1329,7 @@ void _Live_FileshareSearch_TestCmd__YAXXZ(void)
 // global DAT_849d7c30 849d7c30 HighGlobal undefined4 (4)
 // global DAT_849d7678 849d7678 HighGlobal undefined1 (1)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* void __cdecl Live_FileshareSearch_Init(void) */
-
-void Live_FileshareSearch_Init(void)
+void _Live_FileshareSearch_Init__YAXXZ(void)
 
 {
   undefined4 *puVar1;

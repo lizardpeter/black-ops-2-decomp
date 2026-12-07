@@ -19,6 +19,12 @@
   82C14A3C  917F0114             stw r11,0x114(r31)
   82C14A40  917F0118             stw r11,0x118(r31)
   82C14A44  480ECB3D             bl 0x82d01580
+  82C14A48  7FE3FB78             or r3,r31,r31
+  82C14A4C  38210060             addi r1,r1,0x60
+  82C14A50  8181FFF8             lwz r12,-0x8(r1)
+  82C14A54  7D8803A6             mtspr LR,r12
+  82C14A58  EBE1FFF0             ld r31,-0x10(r1)
+  82C14A5C  4E800020             blr
 
 ; 82C14A60  ??1bdMatchMakingInfo@@UAA@XZ  (line unknown)
   82C14A60  3D608221             lis r11,-0x7ddf
@@ -83,6 +89,31 @@ LAB_82c14b14:
 ; 82C14B38  ?setHostAddr@bdMatchMakingInfo@@QAAXV?$bdReference@VbdCommonAddr@@@@@Z  (line unknown)
   82C14B38  7D8802A6             mfspr r12,LR
   82C14B3C  480EBF01             bl 0x82d00a3c
+  82C14B40  3BE1FF80             subi r31,r1,0x80
+  82C14B44  9421FF80             stwu r1,-0x80(r1)
+  82C14B48  7C7E1B78             or r30,r3,r3
+  82C14B4C  909F009C             stw r4,0x9c(r31)
+  82C14B50  7C9D2378             or r29,r4,r4
+  82C14B54  80640000             lwz r3,0x0(r4)
+  82C14B58  2B030000             cmplwi cr6,r3,0x0
+  82C14B5C  419A0018             beq cr6,0x82c14b74
+  82C14B60  389E000C             addi r4,r30,0xc
+  82C14B64  907F0050             stw r3,0x50(r31)
+  82C14B68  4BFFC6A1             bl 0x82c11208
+  82C14B6C  3960002A             li r11,0x2a
+  82C14B70  48000018             b 0x82c14b88
+LAB_82c14b74:
+  82C14B74  38A000FF             li r5,0xff
+  82C14B78  38800000             li r4,0x0
+  82C14B7C  387E000C             addi r3,r30,0xc
+  82C14B80  480ECA01             bl 0x82d01580
+  82C14B84  39600000             li r11,0x0
+LAB_82c14b88:
+  82C14B88  917E010C             stw r11,0x10c(r30)
+  82C14B8C  7FA3EB78             or r3,r29,r29
+  82C14B90  4B83B0D9             bl 0x8244fc68
+  82C14B94  383F0080             addi r1,r31,0x80
+  82C14B98  480EBEF4             b 0x82d00a8c
 
 ; 82C14B9C  __unwind$71773  (line unknown)
   82C14B9C  3BECFF80             subi r31,r12,0x80
@@ -96,9 +127,61 @@ LAB_82c14b14:
   82C14BBC  7D8803A6             mtspr LR,r12
   82C14BC0  4E800020             blr
 
-; 82C14BD0  getHostAddrAsCommonAddr  (line unknown)
+; 82C14BD0  ?getHostAddrAsCommonAddr@bdMatchMakingInfo@@QBA?AV?$bdReference@VbdCommonAddr@@@@V2@@Z  (line unknown)
   82C14BD0  7D8802A6             mfspr r12,LR
   82C14BD4  480EBE61             bl 0x82d00a34
+  82C14BD8  3BE1FF70             subi r31,r1,0x90
+  82C14BDC  9421FF70             stwu r1,-0x90(r1)
+  82C14BE0  7C7E1B78             or r30,r3,r3
+  82C14BE4  907F00A4             stw r3,0xa4(r31)
+  82C14BE8  7CBC2B78             or r28,r5,r5
+  82C14BEC  90BF00B4             stw r5,0xb4(r31)
+  82C14BF0  7C9B2378             or r27,r4,r4
+  82C14BF4  3BA00000             li r29,0x0
+  82C14BF8  93BF0050             stw r29,0x50(r31)
+  82C14BFC  93A30000             stw r29,0x0(r3)
+  82C14C00  8144010C             lwz r10,0x10c(r4)
+  82C14C04  39600001             li r11,0x1
+  82C14C08  2B0A002A             cmplwi cr6,r10,0x2a
+  82C14C0C  917F0050             stw r11,0x50(r31)
+  82C14C10  409A0070             bne cr6,0x82c14c80
+  82C14C14  3860003C             li r3,0x3c
+  82C14C18  4BFFBE89             bl 0x82c10aa0
+  82C14C1C  907F0054             stw r3,0x54(r31)
+  82C14C20  28030000             cmplwi r3,0x0
+  82C14C24  41820010             beq 0x82c14c34
+  82C14C28  4BFFC261             bl 0x82c10e88
+  82C14C2C  7C641B78             or r4,r3,r3
+  82C14C30  48000008             b 0x82c14c38
+LAB_82c14c34:
+  82C14C34  7FA4EB78             or r4,r29,r29
+LAB_82c14c38:
+  82C14C38  7FC3F378             or r3,r30,r30
+  82C14C3C  4BC847AD             bl 0x828993e8
+  82C14C40  817C0000             lwz r11,0x0(r28)
+  82C14C44  2B0B0000             cmplwi cr6,r11,0x0
+  82C14C48  917F0054             stw r11,0x54(r31)
+  82C14C4C  419A0024             beq cr6,0x82c14c70
+  82C14C50  396B0004             addi r11,r11,0x4
+LAB_82c14c54:
+  82C14C54  7D2000A6             mfmsr r9
+  82C14C58  7DA10164             mtmsrd r13,1
+  82C14C5C  7D405828             lwarx r10,0,r11
+  82C14C60  394A0001             addi r10,r10,0x1
+  82C14C64  7D40592D             stwcx. r10,0,r11
+  82C14C68  7D210164             mtmsrd r9,1
+  82C14C6C  4082FFE8             bne 0x82c14c54
+LAB_82c14c70:
+  82C14C70  38BB000C             addi r5,r27,0xc
+  82C14C74  807E0000             lwz r3,0x0(r30)
+  82C14C78  389F0054             addi r4,r31,0x54
+  82C14C7C  4BFFC6BD             bl 0x82c11338
+LAB_82c14c80:
+  82C14C80  7F83E378             or r3,r28,r28
+  82C14C84  4B83AFE5             bl 0x8244fc68
+  82C14C88  7FC3F378             or r3,r30,r30
+  82C14C8C  383F0090             addi r1,r31,0x90
+  82C14C90  480EBDF4             b 0x82d00a84
 
 ; 82C14C94  __unwind$71812  (line unknown)
   82C14C94  3BECFF70             subi r31,r12,0x90
@@ -146,6 +229,81 @@ LAB_82c14cec:
 ; 82C14D30  ?deserialize@bdMatchMakingInfo@@UAA_NV?$bdReference@VbdByteBuffer@@@@@Z  (line unknown)
   82C14D30  7D8802A6             mfspr r12,LR
   82C14D34  480EBD05             bl 0x82d00a38
+  82C14D38  3BE1FF70             subi r31,r1,0x90
+  82C14D3C  9421FF70             stwu r1,-0x90(r1)
+  82C14D40  7C7E1B78             or r30,r3,r3
+  82C14D44  909F00AC             stw r4,0xac(r31)
+  82C14D48  7C9D2378             or r29,r4,r4
+  82C14D4C  396000FF             li r11,0xff
+  82C14D50  80640000             lwz r3,0x0(r4)
+  82C14D54  38BF0050             addi r5,r31,0x50
+  82C14D58  917F0050             stw r11,0x50(r31)
+  82C14D5C  389E000C             addi r4,r30,0xc
+  82C14D60  4BFFD601             bl 0x82c12360
+  82C14D64  817F0050             lwz r11,0x50(r31)
+  82C14D68  39400008             li r10,0x8
+  82C14D6C  5469063F             rlwinm. r9,r3,0x0,0x18,0x1f
+  82C14D70  3B800000             li r28,0x0
+  82C14D74  915F0050             stw r10,0x50(r31)
+  82C14D78  917E010C             stw r11,0x10c(r30)
+  82C14D7C  41820020             beq 0x82c14d9c
+  82C14D80  38BF0050             addi r5,r31,0x50
+  82C14D84  807D0000             lwz r3,0x0(r29)
+  82C14D88  389E0004             addi r4,r30,0x4
+  82C14D8C  4BFFD5D5             bl 0x82c12360
+  82C14D90  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  82C14D94  39600001             li r11,0x1
+  82C14D98  40820008             bne 0x82c14da0
+LAB_82c14d9c:
+  82C14D9C  7F8BE378             or r11,r28,r28
+LAB_82c14da0:
+  82C14DA0  556B063F             rlwinm. r11,r11,0x0,0x18,0x1f
+  82C14DA4  939F0058             stw r28,0x58(r31)
+  82C14DA8  4182001C             beq 0x82c14dc4
+  82C14DAC  389F0058             addi r4,r31,0x58
+  82C14DB0  807D0000             lwz r3,0x0(r29)
+  82C14DB4  4BFFD40D             bl 0x82c121c0
+  82C14DB8  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  82C14DBC  39600001             li r11,0x1
+  82C14DC0  40820008             bne 0x82c14dc8
+LAB_82c14dc4:
+  82C14DC4  7F8BE378             or r11,r28,r28
+LAB_82c14dc8:
+  82C14DC8  815F0058             lwz r10,0x58(r31)
+  82C14DCC  556B063F             rlwinm. r11,r11,0x0,0x18,0x1f
+  82C14DD0  939F0054             stw r28,0x54(r31)
+  82C14DD4  915E0118             stw r10,0x118(r30)
+  82C14DD8  4182001C             beq 0x82c14df4
+  82C14DDC  389F0054             addi r4,r31,0x54
+  82C14DE0  807D0000             lwz r3,0x0(r29)
+  82C14DE4  4BFFD3DD             bl 0x82c121c0
+  82C14DE8  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  82C14DEC  39600001             li r11,0x1
+  82C14DF0  40820008             bne 0x82c14df8
+LAB_82c14df4:
+  82C14DF4  7F8BE378             or r11,r28,r28
+LAB_82c14df8:
+  82C14DF8  815F0054             lwz r10,0x54(r31)
+  82C14DFC  556B063F             rlwinm. r11,r11,0x0,0x18,0x1f
+  82C14E00  915E0110             stw r10,0x110(r30)
+  82C14E04  4182001C             beq 0x82c14e20
+  82C14E08  389F0054             addi r4,r31,0x54
+  82C14E0C  807D0000             lwz r3,0x0(r29)
+  82C14E10  4BFFD3B1             bl 0x82c121c0
+  82C14E14  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  82C14E18  39600001             li r11,0x1
+  82C14E1C  40820008             bne 0x82c14e24
+LAB_82c14e20:
+  82C14E20  7F8BE378             or r11,r28,r28
+LAB_82c14e24:
+  82C14E24  815F0054             lwz r10,0x54(r31)
+  82C14E28  557C063E             rlwinm r28,r11,0x0,0x18,0x1f
+  82C14E2C  915E0114             stw r10,0x114(r30)
+  82C14E30  7FA3EB78             or r3,r29,r29
+  82C14E34  4B841815             bl 0x82456648
+  82C14E38  7F83E378             or r3,r28,r28
+  82C14E3C  383F0090             addi r1,r31,0x90
+  82C14E40  480EBC48             b 0x82d00a88
 
 ; 82C14E44  __unwind$71886  (line unknown)
   82C14E44  3BECFF70             subi r31,r12,0x90

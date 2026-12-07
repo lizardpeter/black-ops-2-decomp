@@ -342,6 +342,24 @@ LAB_8279fd34:
   8279FDD0  38800000             li r4,0x0
   8279FDD4  38610051             addi r3,r1,0x51
   8279FDD8  48981039             bl 0x83120e10
+  8279FDDC  38801000             li r4,0x1000
+  8279FDE0  38610050             addi r3,r1,0x50
+  8279FDE4  485212AD             bl 0x82cc1090
+  8279FDE8  90611050             stw r3,0x1050(r1)
+  8279FDEC  81411050             lwz r10,0x1050(r1)
+  8279FDF0  2F0A0000             cmpwi cr6,r10,0x0
+  8279FDF4  40990018             ble cr6,0x8279fe0c
+  8279FDF8  38810050             addi r4,r1,0x50
+  8279FDFC  80611074             lwz r3,0x1074(r1)
+  8279FE00  4BFFFC81             bl 0x8279fa80
+  8279FE04  80611074             lwz r3,0x1074(r1)
+  8279FE08  4BFFFD49             bl 0x8279fb50
+LAB_8279fe0c:
+  8279FE0C  38600001             li r3,0x1
+  8279FE10  38211060             addi r1,r1,0x1060
+  8279FE14  8181FFF8             lwz r12,-0x8(r1)
+  8279FE18  7D8803A6             mtspr LR,r12
+  8279FE1C  4E800020             blr
 
 ; 8279FE20  ?LiveAntiCheat_RemoteConsoleDumpSGAddrCache@@YA_NW4ControllerIndex_t@@@Z  (line unknown)
   8279FE20  7D8802A6             mfspr r12,LR
@@ -355,6 +373,24 @@ LAB_8279fd34:
   8279FE40  38800000             li r4,0x0
   8279FE44  38610051             addi r3,r1,0x51
   8279FE48  48980FC9             bl 0x83120e10
+  8279FE4C  38801000             li r4,0x1000
+  8279FE50  38610050             addi r3,r1,0x50
+  8279FE54  4852228D             bl 0x82cc20e0
+  8279FE58  90611050             stw r3,0x1050(r1)
+  8279FE5C  81411050             lwz r10,0x1050(r1)
+  8279FE60  2F0A0000             cmpwi cr6,r10,0x0
+  8279FE64  40990018             ble cr6,0x8279fe7c
+  8279FE68  38810050             addi r4,r1,0x50
+  8279FE6C  80611074             lwz r3,0x1074(r1)
+  8279FE70  4BFFFC11             bl 0x8279fa80
+  8279FE74  80611074             lwz r3,0x1074(r1)
+  8279FE78  4BFFFCD9             bl 0x8279fb50
+LAB_8279fe7c:
+  8279FE7C  38600001             li r3,0x1
+  8279FE80  38211060             addi r1,r1,0x1060
+  8279FE84  8181FFF8             lwz r12,-0x8(r1)
+  8279FE88  7D8803A6             mtspr LR,r12
+  8279FE8C  4E800020             blr
 
 ; 8279FE90  ?LiveAntiCheat_GetLobbyPings@@YA_NW4ControllerIndex_t@@@Z  (line unknown)
   8279FE90  7D8802A6             mfspr r12,LR
@@ -367,6 +403,24 @@ LAB_8279fd34:
   8279FEAC  38800000             li r4,0x0
   8279FEB0  38610061             addi r3,r1,0x61
   8279FEB4  48980F5D             bl 0x83120e10
+  8279FEB8  38800800             li r4,0x800
+  8279FEBC  38610060             addi r3,r1,0x60
+  8279FEC0  4BD95899             bl 0x82535758
+  8279FEC4  90610050             stw r3,0x50(r1)
+  8279FEC8  81410050             lwz r10,0x50(r1)
+  8279FECC  2F0A0000             cmpwi cr6,r10,0x0
+  8279FED0  40990018             ble cr6,0x8279fee8
+  8279FED4  38810060             addi r4,r1,0x60
+  8279FED8  80610884             lwz r3,0x884(r1)
+  8279FEDC  4BFFFBA5             bl 0x8279fa80
+  8279FEE0  80610884             lwz r3,0x884(r1)
+  8279FEE4  4BFFFC6D             bl 0x8279fb50
+LAB_8279fee8:
+  8279FEE8  38600001             li r3,0x1
+  8279FEEC  38210870             addi r1,r1,0x870
+  8279FEF0  8181FFF8             lwz r12,-0x8(r1)
+  8279FEF4  7D8803A6             mtspr LR,r12
+  8279FEF8  4E800020             blr
 
 ; 8279FF00  ?LiveAntiCheat_JoinSession@@YA_NW4ControllerIndex_t@@@Z  (line unknown)
   8279FF00  7D8802A6             mfspr r12,LR
@@ -480,6 +534,19 @@ LAB_827a0030:
   827A0094  38800000             li r4,0x0
   827A0098  38610051             addi r3,r1,0x51
   827A009C  48980D75             bl 0x83120e10
+  827A00A0  38800800             li r4,0x800
+  827A00A4  38610050             addi r3,r1,0x50
+  827A00A8  481C89A1             bl 0x82968a48
+  827A00AC  38810050             addi r4,r1,0x50
+  827A00B0  80610874             lwz r3,0x874(r1)
+  827A00B4  4BFFF9CD             bl 0x8279fa80
+  827A00B8  80610874             lwz r3,0x874(r1)
+  827A00BC  4BFFFA95             bl 0x8279fb50
+  827A00C0  38600001             li r3,0x1
+  827A00C4  38210860             addi r1,r1,0x860
+  827A00C8  8181FFF8             lwz r12,-0x8(r1)
+  827A00CC  7D8803A6             mtspr LR,r12
+  827A00D0  4E800020             blr
 
 ; 827A00D8  ?LiveAntiCheat_RemoteConsolePeekParse@@YA_NW4ControllerIndex_t@@@Z  (line unknown)
   827A00D8  7D8802A6             mfspr r12,LR

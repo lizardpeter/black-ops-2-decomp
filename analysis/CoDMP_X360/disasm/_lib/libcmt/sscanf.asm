@@ -3,6 +3,59 @@
 ; 82D01A28  vscan_fn  (line unknown)
   82D01A28  7D8802A6             mfspr r12,LR
   82D01A2C  4BFFF009             bl 0x82d00a34
+  82D01A30  9421FF60             stwu r1,-0xa0(r1)
+  82D01A34  7C7D1B78             or r29,r3,r3
+  82D01A38  7C9F2378             or r31,r4,r4
+  82D01A3C  7CBE2B78             or r30,r5,r5
+  82D01A40  39600000             li r11,0x0
+  82D01A44  38A0001C             li r5,0x1c
+  82D01A48  38800000             li r4,0x0
+  82D01A4C  91610050             stw r11,0x50(r1)
+  82D01A50  38610054             addi r3,r1,0x54
+  82D01A54  7CDC3378             or r28,r6,r6
+  82D01A58  7CFB3B78             or r27,r7,r7
+  82D01A5C  4BFFFB25             bl 0x82d01580
+  82D01A60  2B1F0000             cmplwi cr6,r31,0x0
+  82D01A64  409A001C             bne cr6,0x82d01a80
+LAB_82d01a68:
+  82D01A68  48008C11             bl 0x82d0a678
+  82D01A6C  39600016             li r11,0x16
+  82D01A70  91630000             stw r11,0x0(r3)
+  82D01A74  4800D42D             bl 0x82d0eea0
+  82D01A78  3860FFFF             li r3,-0x1
+  82D01A7C  4800006C             b 0x82d01ae8
+LAB_82d01a80:
+  82D01A80  2B1E0000             cmplwi cr6,r30,0x0
+  82D01A84  419AFFE4             beq cr6,0x82d01a68
+  82D01A88  7FEBFB78             or r11,r31,r31
+LAB_82d01a8c:
+  82D01A8C  894B0000             lbz r10,0x0(r11)
+  82D01A90  396B0001             addi r11,r11,0x1
+  82D01A94  2B0A0000             cmplwi cr6,r10,0x0
+  82D01A98  409AFFF4             bne cr6,0x82d01a8c
+  82D01A9C  7D5F5850             subf r10,r31,r11
+  82D01AA0  93E10058             stw r31,0x58(r1)
+  82D01AA4  3D607FFF             lis r11,0x7fff
+  82D01AA8  93E10050             stw r31,0x50(r1)
+  82D01AAC  394AFFFF             subi r10,r10,0x1
+  82D01AB0  616BFFFF             ori r11,r11,0xffff
+  82D01AB4  39200049             li r9,0x49
+  82D01AB8  554A003E             rlwinm r10,r10,0x0,0x0,0x1f
+  82D01ABC  91610054             stw r11,0x54(r1)
+  82D01AC0  9121005C             stw r9,0x5c(r1)
+  82D01AC4  7F0A5840             cmplw cr6,r10,r11
+  82D01AC8  41990008             bgt cr6,0x82d01ad0
+  82D01ACC  91410054             stw r10,0x54(r1)
+LAB_82d01ad0:
+  82D01AD0  7F66DB78             or r6,r27,r27
+  82D01AD4  7FA903A6             mtspr CTR,r29
+  82D01AD8  7F85E378             or r5,r28,r28
+  82D01ADC  7FC4F378             or r4,r30,r30
+  82D01AE0  38610050             addi r3,r1,0x50
+  82D01AE4  4E800421             bctrl
+LAB_82d01ae8:
+  82D01AE8  382100A0             addi r1,r1,0xa0
+  82D01AEC  4BFFEF98             b 0x82d00a84
 
 ; 82D01AF0  sscanf  (line unknown)
   82D01AF0  7D8802A6             mfspr r12,LR

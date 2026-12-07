@@ -469,26 +469,23 @@ undefined4 * __AuJson__QBA_AU0_PBD_Z(undefined4 *param_1,int *param_2,byte *para
 }
 
 
-// 8279E240  operator++  (line unknown)
+// 8279E240  ??Earray_iter@uJson@@QAA?AU01@XZ  (line unknown)
 
-/* public: struct uJson::array_iter __cdecl uJson::array_iter::operator++(void) */
-
-array_iter * __thiscall uJson::array_iter::operator++(array_iter *this)
+undefined4 * __Earray_iter_uJson__QAA_AU01_XZ(undefined4 *param_1,undefined4 *param_2)
 
 {
-  undefined4 *in_r4;
-  array_iter *paStack00000014;
+  undefined4 *puStack00000014;
   undefined4 *puStack0000001c;
   
-  if ((*(char *)*in_r4 != '\x04') && (*(char *)*in_r4 != '\x01')) {
-    paStack00000014 = this;
-    puStack0000001c = in_r4;
-    _skip_uJson__AAAXXZ(in_r4);
-    *(undefined4 *)paStack00000014 = *puStack0000001c;
-    return paStack00000014;
+  if ((*(char *)*param_2 != '\x04') && (*(char *)*param_2 != '\x01')) {
+    puStack00000014 = param_1;
+    puStack0000001c = param_2;
+    _skip_uJson__AAAXXZ(param_2);
+    *puStack00000014 = *puStack0000001c;
+    return puStack00000014;
   }
-  *(undefined4 *)this = *in_r4;
-  return this;
+  *param_1 = *param_2;
+  return param_1;
 }
 
 

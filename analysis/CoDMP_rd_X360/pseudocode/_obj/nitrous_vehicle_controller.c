@@ -150,8 +150,7 @@ void _UpdateScriptVehicleControl_NitrousVehicleController__AAAXAAVNitrousVehicle
   local_7c = local_14c - pfStack00000014[0xd];
   local_80 = local_150 - *local_74;
   if ((local_140 * 0.05 * local_140 * 0.05 <=
-       local_80 * local_80 + local_7c * local_7c + local_78 * local_78) ||
-     (local_120 <= (float)0x3f733333)) {
+       local_80 * local_80 + local_7c * local_7c + local_78 * local_78) || (local_120 <= 0.95)) {
     local_34 = '\0';
   }
   else {

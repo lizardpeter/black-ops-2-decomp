@@ -147,21 +147,81 @@ bool _Com_GameMode_ReadModes__YA_NPAUmsg_t___Z(void)
 
 
 // 825EB368  ?ValidateGameModes@@YAXXZ  (line unknown)
+// global DAT_83ce6828 83ce6828 HighGlobal uint (4)
 
 void _ValidateGameModes__YAXXZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  undefined8 in_r0;
+  char cVar1;
+  bool bVar2;
+  
   __savegprlr_28();
+  if ((((DAT_83ce6828 >> 5 & 1) != 0) && ((DAT_83ce6828 >> 3 & 1) != 0)) &&
+     (cVar1 = Assert_MyHandler(0xffffffff8209e270,0x44,0,0xffffffff8209e370,0xffffffff8225c6da),
+     cVar1 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if ((((DAT_83ce6828 >> 5 & 1) != 0) &&
+      (cVar1 = _Com_SessionMode_IsOnlineGame__YA_NXZ(), cVar1 == '\0')) &&
+     (cVar1 = Assert_MyHandler(0xffffffff8209e270,0x4a,0,0xffffffff8209e34c,0xffffffff8225c6da),
+     cVar1 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if ((((DAT_83ce6828 >> 3 & 1) != 0) &&
+      (cVar1 = _Com_SessionMode_IsOnlineGame__YA_NXZ(), cVar1 == '\0')) &&
+     (cVar1 = Assert_MyHandler(0xffffffff8209e270,0x4e,0,0xffffffff8209e34c,0xffffffff8225c6da),
+     cVar1 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if (((DAT_83ce6828 >> 2 & 1) != 0) &&
+     (((cVar1 = _Com_SessionMode_IsPublicOnlineGame__YA_NXZ(), cVar1 != '\0' ||
+       (bVar2 = Com_SessionMode_IsPrivateOnlineGame(), bVar2)) &&
+      (cVar1 = Assert_MyHandler(0xffffffff8209e270,0x54,0,0xffffffff8209e2f8,0xffffffff8225c6da),
+      cVar1 == '\0')))) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  cVar1 = _Com_SessionMode_IsMode__YA_NW4eSessionModes___Z(1);
+  if (cVar1 != '\0') {
+    cVar1 = _Com_SessionMode_IsPublicOnlineGame__YA_NXZ();
+    if (cVar1 == '\0') {
+      bVar2 = Com_SessionMode_IsPrivateOnlineGame();
+      if (!bVar2) goto LAB_825eb528;
+    }
+    cVar1 = Assert_MyHandler(0xffffffff8209e270,0x57,0,0xffffffff8209e2f8,0xffffffff8225c6da);
+    if (cVar1 == '\0') {
+      trapWord(0x1f,in_r0,0x16);
+    }
+  }
+LAB_825eb528:
+  _ValidateSessionModes__YAXXZ();
+  __restgprlr_28();
+  return;
 }
 
 
 // 825EB538  ?Com_GameMode_SetMode@@YAXW4eGameModes@@_N@Z  (line unknown)
+// global DAT_83ce6824 83ce6824 HighGlobal char (1)
+// global DAT_83ce6828 unique:1000003e HighGlobal uint (4)
 
-void _Com_GameMode_SetMode__YAXW4eGameModes___N_Z(void)
+void _Com_GameMode_SetMode__YAXW4eGameModes___N_Z(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  uint uVar1;
+  
+  uVar1 = __savegprlr_29();
+  if (DAT_83ce6824 != '\0') {
+    _Com_Error__YAXW4errorParm_t__PBDZZ(0,0xffffffff8209e3b0);
+  }
+  _ValidateGameModes__YAXXZ();
+  uVar1 = 1 << (uVar1 & 0x3f);
+  if ((param_2 & 0xff) != 0) {
+    DAT_83ce6828 = uVar1 | DAT_83ce6828;
+    __restgprlr_29();
+    return;
+  }
+  DAT_83ce6828 = DAT_83ce6828 & ~uVar1;
+  __restgprlr_29();
+  return;
 }
 

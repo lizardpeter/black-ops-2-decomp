@@ -59,6 +59,32 @@ LAB_82c1a19c:
 ; 82C1A1C0  ?deserialize@bdMailBody@@UAA_NV?$bdReference@VbdByteBuffer@@@@@Z  (line unknown)
   82C1A1C0  7D8802A6             mfspr r12,LR
   82C1A1C4  480E6879             bl 0x82d00a3c
+  82C1A1C8  3BE1FF90             subi r31,r1,0x70
+  82C1A1CC  9421FF90             stwu r1,-0x70(r1)
+  82C1A1D0  7C7E1B78             or r30,r3,r3
+  82C1A1D4  909F008C             stw r4,0x8c(r31)
+  82C1A1D8  7C9D2378             or r29,r4,r4
+  82C1A1DC  38830010             addi r4,r3,0x10
+  82C1A1E0  807D0000             lwz r3,0x0(r29)
+  82C1A1E4  4BFF80AD             bl 0x82c12290
+  82C1A1E8  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  82C1A1EC  41820020             beq 0x82c1a20c
+  82C1A1F0  38BE0008             addi r5,r30,0x8
+  82C1A1F4  807D0000             lwz r3,0x0(r29)
+  82C1A1F8  809E0004             lwz r4,0x4(r30)
+  82C1A1FC  4BFF8165             bl 0x82c12360
+  82C1A200  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  82C1A204  39600001             li r11,0x1
+  82C1A208  40820008             bne 0x82c1a210
+LAB_82c1a20c:
+  82C1A20C  39600000             li r11,0x0
+LAB_82c1a210:
+  82C1A210  557E063E             rlwinm r30,r11,0x0,0x18,0x1f
+  82C1A214  7FA3EB78             or r3,r29,r29
+  82C1A218  4B83C431             bl 0x82456648
+  82C1A21C  7FC3F378             or r3,r30,r30
+  82C1A220  383F0070             addi r1,r31,0x70
+  82C1A224  480E6868             b 0x82d00a8c
 
 ; 82C1A228  __unwind$71121  (line unknown)
   82C1A228  3BECFF90             subi r31,r12,0x70

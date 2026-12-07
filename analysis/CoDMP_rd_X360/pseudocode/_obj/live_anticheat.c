@@ -800,12 +800,27 @@ undefined8 _LiveAntiCheat_AnswerChallengesFailure__YA_NPAUTaskRecord___Z(int par
 
 
 // 82C434D0  ?LiveAntiCheat_AnswerChallengesRetry@@YAXW4ControllerIndex_t@@@Z  (line unknown)
+// global challengeResponseResendInterval 850659cc HighGlobal dvar_t * (4)
+// global challengeResponseResendBackoffInterval 85065870 HighGlobal dvar_t * (4)
 
 void _LiveAntiCheat_AnswerChallengesRetry__YAXW4ControllerIndex_t___Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  int iVar1;
+  int iVar2;
+  int iVar3;
+  int iVar4;
+  
+  iVar1 = __savegprlr_29();
+  (&DAT_850659f4)[iVar1] = 1;
+  iVar2 = _Sys_Milliseconds__YAHXZ();
+  iVar3 = _Dvar_GetInt__YAHPBUdvar_t___Z(challengeResponseResendInterval);
+  iVar4 = _Dvar_GetInt__YAHPBUdvar_t___Z(challengeResponseResendBackoffInterval);
+  *(int *)(&DAT_850659e0 + iVar1 * 4) =
+       iVar2 + iVar3 * 1000 + *(int *)(&DAT_85065898 + iVar1 * 4) * iVar4 * 1000;
+  *(int *)(&DAT_85065898 + iVar1 * 4) = *(int *)(&DAT_85065898 + iVar1 * 4) + 1;
+  __restgprlr_29();
+  return;
 }
 
 
@@ -838,12 +853,51 @@ void _LiveAntiCheat_ResetChallengeResponse__YAXW4ControllerIndex_t___Z(int param
 
 
 // 82C436C8  ?LiveAntiCheat_OnChallengesReceived@@YAX_KV?$bdReference@VbdAntiCheatChallenges@@@@@Z  (line unknown)
+// global DAT_850664b8 850664b8 HighGlobal char (1)
 
-void _LiveAntiCheat_OnChallengesReceived__YAX_KV__bdReference_VbdAntiCheatChallenges_____Z(void)
+void _LiveAntiCheat_OnChallengesReceived__YAX_KV__bdReference_VbdAntiCheatChallenges_____Z
+               (undefined8 param_1,undefined4 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined8 in_r0;
+  longlong lVar1;
+  char cVar4;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  int local_60;
+  longlong local_58 [11];
+  
+  lVar1 = __savegprlr_29();
+  for (local_60 = 0; local_60 < 4; local_60 = local_60 + 1) {
+    local_58[0] = 0;
+    _Live_Base_UserGetXuid__YA_NW4ControllerIndex_t__PA_K_Z(local_60,local_58);
+    if (local_58[0] == lVar1) break;
+  }
+  if ((local_60 == 4) &&
+     (cVar4 = Assert_MyHandler(0xffffffff8213952c,0x4ab,0,0xffffffff82139a30,0xffffffff8200143a),
+     cVar4 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if (local_60 == 4) {
+    if (DAT_850664b8 == '\0') {
+      uVar2 = _Sys_Milliseconds__YAHXZ();
+      uVar3 = _Com_ControllerIndexes_GetPrimary__YA_AW4ControllerIndex_t__XZ();
+      _dwRecordEventFormat__YAPAVbdRemoteTask__W4ControllerIndex_t__W4RecordEventType__PBDZZ
+                (uVar3,0x1b8,0xffffffff82139a24,lVar1,uVar2);
+      DAT_850664b8 = '\x01';
+    }
+    __1__bdReference_VbdAntiCheatChallenges____QAA_XZ(param_2);
+  }
+  else {
+    _LiveAntiCheat_ResetChallengeResponse__YAXW4ControllerIndex_t___Z(local_60);
+    _Com_Printf__YAXHPBDZZ(0x1c,0xffffffff821399d8);
+    __4__bdReference_VbdAntiCheatChallenges____QAAABV0_ABV0__Z(&DAT_85065dd4 + local_60,param_2);
+    (&DAT_850658a8)[local_60] = 1;
+    *(int *)(&DAT_850659ac + local_60 * 4) = *(int *)(&DAT_850659ac + local_60 * 4) + 1;
+    __1__bdReference_VbdAntiCheatChallenges____QAA_XZ(param_2);
+  }
+  __restgprlr_29();
+  return;
 }
 
 
@@ -1471,32 +1525,29 @@ void _LiveAntiCheat_LanChallengeResponseClientGenerateKey__YAXXZ(void)
 }
 
 
-// 82C44A60  LiveAntiCheat_LanChallengeResponseClientReceivedChecksum  (line unknown)
+// 82C44A60  ?LiveAntiCheat_LanChallengeResponseClientReceivedChecksum@@YAXW4LocalClientNum_t@@_K@Z  (line unknown)
 // global lanChallengeResponse 850659a8 HighGlobal dvar_t * (4)
 // global com_sv_running 84323a08 HighGlobal dvar_t * (4)
 // global DAT_83777b70 83777b70 HighGlobal int (4)
 
-/* void __cdecl LiveAntiCheat_LanChallengeResponseClientReceivedChecksum(enum
-   LocalClientNum_t,unsigned __int64) */
-
-void LiveAntiCheat_LanChallengeResponseClientReceivedChecksum
-               (LocalClientNum_t param_1,__uint64 param_2)
+void _LiveAntiCheat_LanChallengeResponseClientReceivedChecksum__YAXW4LocalClientNum_t___K_Z
+               (undefined4 param_1,undefined8 param_2)
 
 {
   char cVar1;
-  LocalClientNum_t LStack00000014;
-  __uint64 _Stack00000018;
+  undefined4 uStack00000014;
+  undefined8 uStack00000018;
   
-  LStack00000014 = param_1;
-  _Stack00000018 = param_2;
+  uStack00000014 = param_1;
+  uStack00000018 = param_2;
   cVar1 = _Dvar_GetBool__YA_NPBUdvar_t___Z(lanChallengeResponse);
   if ((((cVar1 != '\0') &&
        (cVar1 = _Com_SessionMode_IsMode__YA_NW4eSessionModes___Z(1), cVar1 != '\0')) &&
       (cVar1 = _Dvar_GetBool__YA_NPBUdvar_t___Z(com_sv_running), cVar1 == '\0')) &&
      (DAT_83777b70 == 0)) {
-    _Com_Printf__YAXHPBDZZ(10,0xffffffff82139e30,_Stack00000018);
+    _Com_Printf__YAXHPBDZZ(10,0xffffffff82139e30,uStack00000018);
     _LiveAntiCheat_LanChallengeResponseClientCompareChecksum__YAXW4LocalClientNum_t___K_Z
-              (LStack00000014,_Stack00000018);
+              (uStack00000014,uStack00000018);
   }
   return;
 }
@@ -1583,35 +1634,34 @@ void _LiveAntiCheat_LanChallengeResponseHostSetKey__YAXW4ClientNum_t___K_Z
 }
 
 
-// 82C44CB8  LiveAntiCheat_LanChallengeResponseHostGetChecksum  (line unknown)
+// 82C44CB8  ?LiveAntiCheat_LanChallengeResponseHostGetChecksum@@YA_NW4ClientNum_t@@PA_K@Z  (line unknown)
 // global lanChallengeResponse 850659a8 HighGlobal dvar_t * (4)
 
-/* bool __cdecl LiveAntiCheat_LanChallengeResponseHostGetChecksum(enum ClientNum_t,unsigned __int64
-   *) */
-
-bool LiveAntiCheat_LanChallengeResponseHostGetChecksum(ClientNum_t param_1,__uint64 *param_2)
+undefined8
+_LiveAntiCheat_LanChallengeResponseHostGetChecksum__YA_NW4ClientNum_t__PA_K_Z
+          (int param_1,undefined8 *param_2)
 
 {
   char cVar1;
-  ClientNum_t CStack00000014;
-  __uint64 *p_Stack0000001c;
+  int iStack00000014;
+  undefined8 *puStack0000001c;
   
   *param_2 = (&DAT_85065c10)[param_1 * 3];
-  CStack00000014 = param_1;
-  p_Stack0000001c = param_2;
+  iStack00000014 = param_1;
+  puStack0000001c = param_2;
   cVar1 = _Dvar_GetBool__YA_NPBUdvar_t___Z(lanChallengeResponse);
   if ((cVar1 == '\0') ||
      (cVar1 = _Com_SessionMode_IsMode__YA_NW4eSessionModes___Z(1), cVar1 == '\0')) {
-    return true;
+    return 1;
   }
-  cVar1 = _Session_IsHost__YA_NPAUSessionData__W4ClientNum_t___Z(0xffffffff85198ed8,CStack00000014);
+  cVar1 = _Session_IsHost__YA_NPAUSessionData__W4ClientNum_t___Z(0xffffffff85198ed8,iStack00000014);
   if (cVar1 != '\0') {
-    return true;
+    return 1;
   }
   if ((&DAT_85065c10)[param_1 * 3] == 0) {
-    return false;
+    return 0;
   }
-  return true;
+  return 1;
 }
 
 
@@ -2058,11 +2108,9 @@ void _LiveAntiCheat_BanCheck_f__YAXXZ(void)
 }
 
 
-// 82C45A98  LiveAntiCheat_UpdateForController  (line unknown)
+// 82C45A98  ?LiveAntiCheat_UpdateForController@@YAXW4ControllerIndex_t@@@Z  (line unknown)
 
-/* void __cdecl LiveAntiCheat_UpdateForController(enum ControllerIndex_t) */
-
-void LiveAntiCheat_UpdateForController(ControllerIndex_t param_1)
+void _LiveAntiCheat_UpdateForController__YAXW4ControllerIndex_t___Z(void)
 
 {
   return;
@@ -2380,7 +2428,7 @@ void ____Fs_responses__YAXXZ(void)
 void ____Fs_featureBanInfo__YAXXZ(void)
 
 {
-  undefined *local_10;
+  undefined1 *local_10;
   int local_c;
   
   local_c = 0x38;

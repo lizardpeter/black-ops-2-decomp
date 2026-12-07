@@ -174,87 +174,1704 @@ void __savevmx(void)
 }
 
 
-// 82D028FC  __savevmx_107  (line unknown)
+// 82D027DC  __savevmx_71  (line unknown)
 
-/* WARNING: Control flow encountered bad instruction data */
+void __savevmx_71(void)
+
+{
+  undefined4 *puVar1;
+  int in_r12;
+  undefined4 in_register_00020270;
+  undefined4 in_register_00020274;
+  undefined4 in_register_00020278;
+  undefined4 in_vr71;
+  undefined4 in_register_00020280;
+  undefined4 in_register_00020284;
+  undefined4 in_register_00020288;
+  undefined4 in_vr72;
+  undefined4 in_register_00020290;
+  undefined4 in_register_00020294;
+  undefined4 in_register_00020298;
+  undefined4 in_vr73;
+  undefined4 in_register_000202a0;
+  undefined4 in_register_000202a4;
+  undefined4 in_register_000202a8;
+  undefined4 in_vr74;
+  undefined4 in_register_000202b0;
+  undefined4 in_register_000202b4;
+  undefined4 in_register_000202b8;
+  undefined4 in_vr75;
+  undefined4 in_register_000202c0;
+  undefined4 in_register_000202c4;
+  undefined4 in_register_000202c8;
+  undefined4 in_vr76;
+  undefined4 in_register_000202d0;
+  undefined4 in_register_000202d4;
+  undefined4 in_register_000202d8;
+  undefined4 in_vr77;
+  undefined4 in_register_000202e0;
+  undefined4 in_register_000202e4;
+  undefined4 in_register_000202e8;
+  undefined4 in_vr78;
+  undefined4 in_register_000202f0;
+  undefined4 in_register_000202f4;
+  undefined4 in_register_000202f8;
+  undefined4 in_vr79;
+  undefined4 in_register_00020300;
+  undefined4 in_register_00020304;
+  undefined4 in_register_00020308;
+  undefined4 in_vr80;
+  undefined4 in_register_00020310;
+  undefined4 in_register_00020314;
+  undefined4 in_register_00020318;
+  undefined4 in_vr81;
+  undefined4 in_register_00020320;
+  undefined4 in_register_00020324;
+  undefined4 in_register_00020328;
+  undefined4 in_vr82;
+  undefined4 in_register_00020330;
+  undefined4 in_register_00020334;
+  undefined4 in_register_00020338;
+  undefined4 in_vr83;
+  undefined4 in_register_00020340;
+  undefined4 in_register_00020344;
+  undefined4 in_register_00020348;
+  undefined4 in_vr84;
+  undefined4 in_register_00020350;
+  undefined4 in_register_00020354;
+  undefined4 in_register_00020358;
+  undefined4 in_vr85;
+  undefined4 in_register_00020360;
+  undefined4 in_register_00020364;
+  undefined4 in_register_00020368;
+  undefined4 in_vr86;
+  undefined4 in_register_00020370;
+  undefined4 in_register_00020374;
+  undefined4 in_register_00020378;
+  undefined4 in_vr87;
+  undefined4 in_register_00020380;
+  undefined4 in_register_00020384;
+  undefined4 in_register_00020388;
+  undefined4 in_vr88;
+  undefined4 in_register_00020390;
+  undefined4 in_register_00020394;
+  undefined4 in_register_00020398;
+  undefined4 in_vr89;
+  undefined4 in_register_000203a0;
+  undefined4 in_register_000203a4;
+  undefined4 in_register_000203a8;
+  undefined4 in_vr90;
+  undefined4 in_register_000203b0;
+  undefined4 in_register_000203b4;
+  undefined4 in_register_000203b8;
+  undefined4 in_vr91;
+  undefined4 in_register_000203c0;
+  undefined4 in_register_000203c4;
+  undefined4 in_register_000203c8;
+  undefined4 in_vr92;
+  undefined4 in_register_000203d0;
+  undefined4 in_register_000203d4;
+  undefined4 in_register_000203d8;
+  undefined4 in_vr93;
+  undefined4 in_register_000203e0;
+  undefined4 in_register_000203e4;
+  undefined4 in_register_000203e8;
+  undefined4 in_vr94;
+  undefined4 in_register_000203f0;
+  undefined4 in_register_000203f4;
+  undefined4 in_register_000203f8;
+  undefined4 in_vr95;
+  undefined4 in_register_00020400;
+  undefined4 in_register_00020404;
+  undefined4 in_register_00020408;
+  undefined4 in_vr96;
+  undefined4 in_register_00020410;
+  undefined4 in_register_00020414;
+  undefined4 in_register_00020418;
+  undefined4 in_vr97;
+  undefined4 in_register_00020420;
+  undefined4 in_register_00020424;
+  undefined4 in_register_00020428;
+  undefined4 in_vr98;
+  undefined4 in_register_00020430;
+  undefined4 in_register_00020434;
+  undefined4 in_register_00020438;
+  undefined4 in_vr99;
+  undefined4 in_register_00020440;
+  undefined4 in_register_00020444;
+  undefined4 in_register_00020448;
+  undefined4 in_vr100;
+  undefined4 in_register_00020450;
+  undefined4 in_register_00020454;
+  undefined4 in_register_00020458;
+  undefined4 in_vr101;
+  undefined4 in_register_00020460;
+  undefined4 in_register_00020464;
+  undefined4 in_register_00020468;
+  undefined4 in_vr102;
+  undefined4 in_register_00020470;
+  undefined4 in_register_00020474;
+  undefined4 in_register_00020478;
+  undefined4 in_vr103;
+  undefined4 in_register_00020480;
+  undefined4 in_register_00020484;
+  undefined4 in_register_00020488;
+  undefined4 in_vr104;
+  undefined4 in_register_00020490;
+  undefined4 in_register_00020494;
+  undefined4 in_register_00020498;
+  undefined4 in_vr105;
+  undefined4 in_register_000204a0;
+  undefined4 in_register_000204a4;
+  undefined4 in_register_000204a8;
+  undefined4 in_vr106;
+  undefined4 in_register_000204b0;
+  undefined4 in_register_000204b4;
+  undefined4 in_register_000204b8;
+  undefined4 in_vr107;
+  undefined4 in_register_000204c0;
+  undefined4 in_register_000204c4;
+  undefined4 in_register_000204c8;
+  undefined4 in_vr108;
+  undefined4 in_register_000204d0;
+  undefined4 in_register_000204d4;
+  undefined4 in_register_000204d8;
+  undefined4 in_vr109;
+  undefined4 in_register_000204e0;
+  undefined4 in_register_000204e4;
+  undefined4 in_register_000204e8;
+  undefined4 in_vr110;
+  undefined4 in_register_000204f0;
+  undefined4 in_register_000204f4;
+  undefined4 in_register_000204f8;
+  undefined4 in_vr111;
+  undefined4 in_register_00020500;
+  undefined4 in_register_00020504;
+  undefined4 in_register_00020508;
+  undefined4 in_vr112;
+  undefined4 in_register_00020510;
+  undefined4 in_register_00020514;
+  undefined4 in_register_00020518;
+  undefined4 in_vr113;
+  undefined4 in_register_00020520;
+  undefined4 in_register_00020524;
+  undefined4 in_register_00020528;
+  undefined4 in_vr114;
+  undefined4 in_register_00020530;
+  undefined4 in_register_00020534;
+  undefined4 in_register_00020538;
+  undefined4 in_vr115;
+  undefined4 in_register_00020540;
+  undefined4 in_register_00020544;
+  undefined4 in_register_00020548;
+  undefined4 in_vr116;
+  undefined4 in_register_00020550;
+  undefined4 in_register_00020554;
+  undefined4 in_register_00020558;
+  undefined4 in_vr117;
+  undefined4 in_register_00020560;
+  undefined4 in_register_00020564;
+  undefined4 in_register_00020568;
+  undefined4 in_vr118;
+  undefined4 in_register_00020570;
+  undefined4 in_register_00020574;
+  undefined4 in_register_00020578;
+  undefined4 in_vr119;
+  undefined4 in_register_00020580;
+  undefined4 in_register_00020584;
+  undefined4 in_register_00020588;
+  undefined4 in_vr120;
+  undefined4 in_register_00020590;
+  undefined4 in_register_00020594;
+  undefined4 in_register_00020598;
+  undefined4 in_vr121;
+  undefined4 in_register_000205a0;
+  undefined4 in_register_000205a4;
+  undefined4 in_register_000205a8;
+  undefined4 in_vr122;
+  undefined4 in_register_000205b0;
+  undefined4 in_register_000205b4;
+  undefined4 in_register_000205b8;
+  undefined4 in_vr123;
+  undefined4 in_register_000205c0;
+  undefined4 in_register_000205c4;
+  undefined4 in_register_000205c8;
+  undefined4 in_vr124;
+  undefined4 in_register_000205d0;
+  undefined4 in_register_000205d4;
+  undefined4 in_register_000205d8;
+  undefined4 in_vr125;
+  undefined4 in_register_000205e0;
+  undefined4 in_register_000205e4;
+  undefined4 in_register_000205e8;
+  undefined4 in_vr126;
+  undefined4 in_register_000205f0;
+  undefined4 in_register_000205f4;
+  undefined4 in_register_000205f8;
+  undefined4 in_vr127;
+  
+  puVar1 = (undefined4 *)(in_r12 - 0x390U & 0xfffffff0);
+  *puVar1 = in_register_00020270;
+  puVar1[1] = in_register_00020274;
+  puVar1[2] = in_register_00020278;
+  puVar1[3] = in_vr71;
+  puVar1 = (undefined4 *)(in_r12 - 0x380U & 0xfffffff0);
+  *puVar1 = in_register_00020280;
+  puVar1[1] = in_register_00020284;
+  puVar1[2] = in_register_00020288;
+  puVar1[3] = in_vr72;
+  puVar1 = (undefined4 *)(in_r12 - 0x370U & 0xfffffff0);
+  *puVar1 = in_register_00020290;
+  puVar1[1] = in_register_00020294;
+  puVar1[2] = in_register_00020298;
+  puVar1[3] = in_vr73;
+  puVar1 = (undefined4 *)(in_r12 - 0x360U & 0xfffffff0);
+  *puVar1 = in_register_000202a0;
+  puVar1[1] = in_register_000202a4;
+  puVar1[2] = in_register_000202a8;
+  puVar1[3] = in_vr74;
+  puVar1 = (undefined4 *)(in_r12 - 0x350U & 0xfffffff0);
+  *puVar1 = in_register_000202b0;
+  puVar1[1] = in_register_000202b4;
+  puVar1[2] = in_register_000202b8;
+  puVar1[3] = in_vr75;
+  puVar1 = (undefined4 *)(in_r12 - 0x340U & 0xfffffff0);
+  *puVar1 = in_register_000202c0;
+  puVar1[1] = in_register_000202c4;
+  puVar1[2] = in_register_000202c8;
+  puVar1[3] = in_vr76;
+  puVar1 = (undefined4 *)(in_r12 - 0x330U & 0xfffffff0);
+  *puVar1 = in_register_000202d0;
+  puVar1[1] = in_register_000202d4;
+  puVar1[2] = in_register_000202d8;
+  puVar1[3] = in_vr77;
+  puVar1 = (undefined4 *)(in_r12 - 800U & 0xfffffff0);
+  *puVar1 = in_register_000202e0;
+  puVar1[1] = in_register_000202e4;
+  puVar1[2] = in_register_000202e8;
+  puVar1[3] = in_vr78;
+  puVar1 = (undefined4 *)(in_r12 - 0x310U & 0xfffffff0);
+  *puVar1 = in_register_000202f0;
+  puVar1[1] = in_register_000202f4;
+  puVar1[2] = in_register_000202f8;
+  puVar1[3] = in_vr79;
+  puVar1 = (undefined4 *)(in_r12 - 0x300U & 0xfffffff0);
+  *puVar1 = in_register_00020300;
+  puVar1[1] = in_register_00020304;
+  puVar1[2] = in_register_00020308;
+  puVar1[3] = in_vr80;
+  puVar1 = (undefined4 *)(in_r12 - 0x2f0U & 0xfffffff0);
+  *puVar1 = in_register_00020310;
+  puVar1[1] = in_register_00020314;
+  puVar1[2] = in_register_00020318;
+  puVar1[3] = in_vr81;
+  puVar1 = (undefined4 *)(in_r12 - 0x2e0U & 0xfffffff0);
+  *puVar1 = in_register_00020320;
+  puVar1[1] = in_register_00020324;
+  puVar1[2] = in_register_00020328;
+  puVar1[3] = in_vr82;
+  puVar1 = (undefined4 *)(in_r12 - 0x2d0U & 0xfffffff0);
+  *puVar1 = in_register_00020330;
+  puVar1[1] = in_register_00020334;
+  puVar1[2] = in_register_00020338;
+  puVar1[3] = in_vr83;
+  puVar1 = (undefined4 *)(in_r12 - 0x2c0U & 0xfffffff0);
+  *puVar1 = in_register_00020340;
+  puVar1[1] = in_register_00020344;
+  puVar1[2] = in_register_00020348;
+  puVar1[3] = in_vr84;
+  puVar1 = (undefined4 *)(in_r12 - 0x2b0U & 0xfffffff0);
+  *puVar1 = in_register_00020350;
+  puVar1[1] = in_register_00020354;
+  puVar1[2] = in_register_00020358;
+  puVar1[3] = in_vr85;
+  puVar1 = (undefined4 *)(in_r12 - 0x2a0U & 0xfffffff0);
+  *puVar1 = in_register_00020360;
+  puVar1[1] = in_register_00020364;
+  puVar1[2] = in_register_00020368;
+  puVar1[3] = in_vr86;
+  puVar1 = (undefined4 *)(in_r12 - 0x290U & 0xfffffff0);
+  *puVar1 = in_register_00020370;
+  puVar1[1] = in_register_00020374;
+  puVar1[2] = in_register_00020378;
+  puVar1[3] = in_vr87;
+  puVar1 = (undefined4 *)(in_r12 - 0x280U & 0xfffffff0);
+  *puVar1 = in_register_00020380;
+  puVar1[1] = in_register_00020384;
+  puVar1[2] = in_register_00020388;
+  puVar1[3] = in_vr88;
+  puVar1 = (undefined4 *)(in_r12 - 0x270U & 0xfffffff0);
+  *puVar1 = in_register_00020390;
+  puVar1[1] = in_register_00020394;
+  puVar1[2] = in_register_00020398;
+  puVar1[3] = in_vr89;
+  puVar1 = (undefined4 *)(in_r12 - 0x260U & 0xfffffff0);
+  *puVar1 = in_register_000203a0;
+  puVar1[1] = in_register_000203a4;
+  puVar1[2] = in_register_000203a8;
+  puVar1[3] = in_vr90;
+  puVar1 = (undefined4 *)(in_r12 - 0x250U & 0xfffffff0);
+  *puVar1 = in_register_000203b0;
+  puVar1[1] = in_register_000203b4;
+  puVar1[2] = in_register_000203b8;
+  puVar1[3] = in_vr91;
+  puVar1 = (undefined4 *)(in_r12 - 0x240U & 0xfffffff0);
+  *puVar1 = in_register_000203c0;
+  puVar1[1] = in_register_000203c4;
+  puVar1[2] = in_register_000203c8;
+  puVar1[3] = in_vr92;
+  puVar1 = (undefined4 *)(in_r12 - 0x230U & 0xfffffff0);
+  *puVar1 = in_register_000203d0;
+  puVar1[1] = in_register_000203d4;
+  puVar1[2] = in_register_000203d8;
+  puVar1[3] = in_vr93;
+  puVar1 = (undefined4 *)(in_r12 - 0x220U & 0xfffffff0);
+  *puVar1 = in_register_000203e0;
+  puVar1[1] = in_register_000203e4;
+  puVar1[2] = in_register_000203e8;
+  puVar1[3] = in_vr94;
+  puVar1 = (undefined4 *)(in_r12 - 0x210U & 0xfffffff0);
+  *puVar1 = in_register_000203f0;
+  puVar1[1] = in_register_000203f4;
+  puVar1[2] = in_register_000203f8;
+  puVar1[3] = in_vr95;
+  puVar1 = (undefined4 *)(in_r12 - 0x200U & 0xfffffff0);
+  *puVar1 = in_register_00020400;
+  puVar1[1] = in_register_00020404;
+  puVar1[2] = in_register_00020408;
+  puVar1[3] = in_vr96;
+  puVar1 = (undefined4 *)(in_r12 - 0x1f0U & 0xfffffff0);
+  *puVar1 = in_register_00020410;
+  puVar1[1] = in_register_00020414;
+  puVar1[2] = in_register_00020418;
+  puVar1[3] = in_vr97;
+  puVar1 = (undefined4 *)(in_r12 - 0x1e0U & 0xfffffff0);
+  *puVar1 = in_register_00020420;
+  puVar1[1] = in_register_00020424;
+  puVar1[2] = in_register_00020428;
+  puVar1[3] = in_vr98;
+  puVar1 = (undefined4 *)(in_r12 - 0x1d0U & 0xfffffff0);
+  *puVar1 = in_register_00020430;
+  puVar1[1] = in_register_00020434;
+  puVar1[2] = in_register_00020438;
+  puVar1[3] = in_vr99;
+  puVar1 = (undefined4 *)(in_r12 - 0x1c0U & 0xfffffff0);
+  *puVar1 = in_register_00020440;
+  puVar1[1] = in_register_00020444;
+  puVar1[2] = in_register_00020448;
+  puVar1[3] = in_vr100;
+  puVar1 = (undefined4 *)(in_r12 - 0x1b0U & 0xfffffff0);
+  *puVar1 = in_register_00020450;
+  puVar1[1] = in_register_00020454;
+  puVar1[2] = in_register_00020458;
+  puVar1[3] = in_vr101;
+  puVar1 = (undefined4 *)(in_r12 - 0x1a0U & 0xfffffff0);
+  *puVar1 = in_register_00020460;
+  puVar1[1] = in_register_00020464;
+  puVar1[2] = in_register_00020468;
+  puVar1[3] = in_vr102;
+  puVar1 = (undefined4 *)(in_r12 - 400U & 0xfffffff0);
+  *puVar1 = in_register_00020470;
+  puVar1[1] = in_register_00020474;
+  puVar1[2] = in_register_00020478;
+  puVar1[3] = in_vr103;
+  puVar1 = (undefined4 *)(in_r12 - 0x180U & 0xfffffff0);
+  *puVar1 = in_register_00020480;
+  puVar1[1] = in_register_00020484;
+  puVar1[2] = in_register_00020488;
+  puVar1[3] = in_vr104;
+  puVar1 = (undefined4 *)(in_r12 - 0x170U & 0xfffffff0);
+  *puVar1 = in_register_00020490;
+  puVar1[1] = in_register_00020494;
+  puVar1[2] = in_register_00020498;
+  puVar1[3] = in_vr105;
+  puVar1 = (undefined4 *)(in_r12 - 0x160U & 0xfffffff0);
+  *puVar1 = in_register_000204a0;
+  puVar1[1] = in_register_000204a4;
+  puVar1[2] = in_register_000204a8;
+  puVar1[3] = in_vr106;
+  puVar1 = (undefined4 *)(in_r12 - 0x150U & 0xfffffff0);
+  *puVar1 = in_register_000204b0;
+  puVar1[1] = in_register_000204b4;
+  puVar1[2] = in_register_000204b8;
+  puVar1[3] = in_vr107;
+  puVar1 = (undefined4 *)(in_r12 - 0x140U & 0xfffffff0);
+  *puVar1 = in_register_000204c0;
+  puVar1[1] = in_register_000204c4;
+  puVar1[2] = in_register_000204c8;
+  puVar1[3] = in_vr108;
+  puVar1 = (undefined4 *)(in_r12 - 0x130U & 0xfffffff0);
+  *puVar1 = in_register_000204d0;
+  puVar1[1] = in_register_000204d4;
+  puVar1[2] = in_register_000204d8;
+  puVar1[3] = in_vr109;
+  puVar1 = (undefined4 *)(in_r12 - 0x120U & 0xfffffff0);
+  *puVar1 = in_register_000204e0;
+  puVar1[1] = in_register_000204e4;
+  puVar1[2] = in_register_000204e8;
+  puVar1[3] = in_vr110;
+  puVar1 = (undefined4 *)(in_r12 - 0x110U & 0xfffffff0);
+  *puVar1 = in_register_000204f0;
+  puVar1[1] = in_register_000204f4;
+  puVar1[2] = in_register_000204f8;
+  puVar1[3] = in_vr111;
+  puVar1 = (undefined4 *)(in_r12 - 0x100U & 0xfffffff0);
+  *puVar1 = in_register_00020500;
+  puVar1[1] = in_register_00020504;
+  puVar1[2] = in_register_00020508;
+  puVar1[3] = in_vr112;
+  puVar1 = (undefined4 *)(in_r12 - 0xf0U & 0xfffffff0);
+  *puVar1 = in_register_00020510;
+  puVar1[1] = in_register_00020514;
+  puVar1[2] = in_register_00020518;
+  puVar1[3] = in_vr113;
+  puVar1 = (undefined4 *)(in_r12 - 0xe0U & 0xfffffff0);
+  *puVar1 = in_register_00020520;
+  puVar1[1] = in_register_00020524;
+  puVar1[2] = in_register_00020528;
+  puVar1[3] = in_vr114;
+  puVar1 = (undefined4 *)(in_r12 - 0xd0U & 0xfffffff0);
+  *puVar1 = in_register_00020530;
+  puVar1[1] = in_register_00020534;
+  puVar1[2] = in_register_00020538;
+  puVar1[3] = in_vr115;
+  puVar1 = (undefined4 *)(in_r12 - 0xc0U & 0xfffffff0);
+  *puVar1 = in_register_00020540;
+  puVar1[1] = in_register_00020544;
+  puVar1[2] = in_register_00020548;
+  puVar1[3] = in_vr116;
+  puVar1 = (undefined4 *)(in_r12 - 0xb0U & 0xfffffff0);
+  *puVar1 = in_register_00020550;
+  puVar1[1] = in_register_00020554;
+  puVar1[2] = in_register_00020558;
+  puVar1[3] = in_vr117;
+  puVar1 = (undefined4 *)(in_r12 - 0xa0U & 0xfffffff0);
+  *puVar1 = in_register_00020560;
+  puVar1[1] = in_register_00020564;
+  puVar1[2] = in_register_00020568;
+  puVar1[3] = in_vr118;
+  puVar1 = (undefined4 *)(in_r12 - 0x90U & 0xfffffff0);
+  *puVar1 = in_register_00020570;
+  puVar1[1] = in_register_00020574;
+  puVar1[2] = in_register_00020578;
+  puVar1[3] = in_vr119;
+  puVar1 = (undefined4 *)(in_r12 - 0x80U & 0xfffffff0);
+  *puVar1 = in_register_00020580;
+  puVar1[1] = in_register_00020584;
+  puVar1[2] = in_register_00020588;
+  puVar1[3] = in_vr120;
+  puVar1 = (undefined4 *)(in_r12 - 0x70U & 0xfffffff0);
+  *puVar1 = in_register_00020590;
+  puVar1[1] = in_register_00020594;
+  puVar1[2] = in_register_00020598;
+  puVar1[3] = in_vr121;
+  puVar1 = (undefined4 *)(in_r12 - 0x60U & 0xfffffff0);
+  *puVar1 = in_register_000205a0;
+  puVar1[1] = in_register_000205a4;
+  puVar1[2] = in_register_000205a8;
+  puVar1[3] = in_vr122;
+  puVar1 = (undefined4 *)(in_r12 - 0x50U & 0xfffffff0);
+  *puVar1 = in_register_000205b0;
+  puVar1[1] = in_register_000205b4;
+  puVar1[2] = in_register_000205b8;
+  puVar1[3] = in_vr123;
+  puVar1 = (undefined4 *)(in_r12 - 0x40U & 0xfffffff0);
+  *puVar1 = in_register_000205c0;
+  puVar1[1] = in_register_000205c4;
+  puVar1[2] = in_register_000205c8;
+  puVar1[3] = in_vr124;
+  puVar1 = (undefined4 *)(in_r12 - 0x30U & 0xfffffff0);
+  *puVar1 = in_register_000205d0;
+  puVar1[1] = in_register_000205d4;
+  puVar1[2] = in_register_000205d8;
+  puVar1[3] = in_vr125;
+  puVar1 = (undefined4 *)(in_r12 - 0x20U & 0xfffffff0);
+  *puVar1 = in_register_000205e0;
+  puVar1[1] = in_register_000205e4;
+  puVar1[2] = in_register_000205e8;
+  puVar1[3] = in_vr126;
+  puVar1 = (undefined4 *)(in_r12 - 0x10U & 0xfffffff0);
+  *puVar1 = in_register_000205f0;
+  puVar1[1] = in_register_000205f4;
+  puVar1[2] = in_register_000205f8;
+  puVar1[3] = in_vr127;
+  return;
+}
+
+
+// 82D028FC  __savevmx_107  (line unknown)
 
 void __savevmx_107(void)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  undefined4 *puVar1;
+  int in_r12;
+  undefined4 in_register_000204b0;
+  undefined4 in_register_000204b4;
+  undefined4 in_register_000204b8;
+  undefined4 in_vr107;
+  undefined4 in_register_000204c0;
+  undefined4 in_register_000204c4;
+  undefined4 in_register_000204c8;
+  undefined4 in_vr108;
+  undefined4 in_register_000204d0;
+  undefined4 in_register_000204d4;
+  undefined4 in_register_000204d8;
+  undefined4 in_vr109;
+  undefined4 in_register_000204e0;
+  undefined4 in_register_000204e4;
+  undefined4 in_register_000204e8;
+  undefined4 in_vr110;
+  undefined4 in_register_000204f0;
+  undefined4 in_register_000204f4;
+  undefined4 in_register_000204f8;
+  undefined4 in_vr111;
+  undefined4 in_register_00020500;
+  undefined4 in_register_00020504;
+  undefined4 in_register_00020508;
+  undefined4 in_vr112;
+  undefined4 in_register_00020510;
+  undefined4 in_register_00020514;
+  undefined4 in_register_00020518;
+  undefined4 in_vr113;
+  undefined4 in_register_00020520;
+  undefined4 in_register_00020524;
+  undefined4 in_register_00020528;
+  undefined4 in_vr114;
+  undefined4 in_register_00020530;
+  undefined4 in_register_00020534;
+  undefined4 in_register_00020538;
+  undefined4 in_vr115;
+  undefined4 in_register_00020540;
+  undefined4 in_register_00020544;
+  undefined4 in_register_00020548;
+  undefined4 in_vr116;
+  undefined4 in_register_00020550;
+  undefined4 in_register_00020554;
+  undefined4 in_register_00020558;
+  undefined4 in_vr117;
+  undefined4 in_register_00020560;
+  undefined4 in_register_00020564;
+  undefined4 in_register_00020568;
+  undefined4 in_vr118;
+  undefined4 in_register_00020570;
+  undefined4 in_register_00020574;
+  undefined4 in_register_00020578;
+  undefined4 in_vr119;
+  undefined4 in_register_00020580;
+  undefined4 in_register_00020584;
+  undefined4 in_register_00020588;
+  undefined4 in_vr120;
+  undefined4 in_register_00020590;
+  undefined4 in_register_00020594;
+  undefined4 in_register_00020598;
+  undefined4 in_vr121;
+  undefined4 in_register_000205a0;
+  undefined4 in_register_000205a4;
+  undefined4 in_register_000205a8;
+  undefined4 in_vr122;
+  undefined4 in_register_000205b0;
+  undefined4 in_register_000205b4;
+  undefined4 in_register_000205b8;
+  undefined4 in_vr123;
+  undefined4 in_register_000205c0;
+  undefined4 in_register_000205c4;
+  undefined4 in_register_000205c8;
+  undefined4 in_vr124;
+  undefined4 in_register_000205d0;
+  undefined4 in_register_000205d4;
+  undefined4 in_register_000205d8;
+  undefined4 in_vr125;
+  undefined4 in_register_000205e0;
+  undefined4 in_register_000205e4;
+  undefined4 in_register_000205e8;
+  undefined4 in_vr126;
+  undefined4 in_register_000205f0;
+  undefined4 in_register_000205f4;
+  undefined4 in_register_000205f8;
+  undefined4 in_vr127;
+  
+  puVar1 = (undefined4 *)(in_r12 - 0x150U & 0xfffffff0);
+  *puVar1 = in_register_000204b0;
+  puVar1[1] = in_register_000204b4;
+  puVar1[2] = in_register_000204b8;
+  puVar1[3] = in_vr107;
+  puVar1 = (undefined4 *)(in_r12 - 0x140U & 0xfffffff0);
+  *puVar1 = in_register_000204c0;
+  puVar1[1] = in_register_000204c4;
+  puVar1[2] = in_register_000204c8;
+  puVar1[3] = in_vr108;
+  puVar1 = (undefined4 *)(in_r12 - 0x130U & 0xfffffff0);
+  *puVar1 = in_register_000204d0;
+  puVar1[1] = in_register_000204d4;
+  puVar1[2] = in_register_000204d8;
+  puVar1[3] = in_vr109;
+  puVar1 = (undefined4 *)(in_r12 - 0x120U & 0xfffffff0);
+  *puVar1 = in_register_000204e0;
+  puVar1[1] = in_register_000204e4;
+  puVar1[2] = in_register_000204e8;
+  puVar1[3] = in_vr110;
+  puVar1 = (undefined4 *)(in_r12 - 0x110U & 0xfffffff0);
+  *puVar1 = in_register_000204f0;
+  puVar1[1] = in_register_000204f4;
+  puVar1[2] = in_register_000204f8;
+  puVar1[3] = in_vr111;
+  puVar1 = (undefined4 *)(in_r12 - 0x100U & 0xfffffff0);
+  *puVar1 = in_register_00020500;
+  puVar1[1] = in_register_00020504;
+  puVar1[2] = in_register_00020508;
+  puVar1[3] = in_vr112;
+  puVar1 = (undefined4 *)(in_r12 - 0xf0U & 0xfffffff0);
+  *puVar1 = in_register_00020510;
+  puVar1[1] = in_register_00020514;
+  puVar1[2] = in_register_00020518;
+  puVar1[3] = in_vr113;
+  puVar1 = (undefined4 *)(in_r12 - 0xe0U & 0xfffffff0);
+  *puVar1 = in_register_00020520;
+  puVar1[1] = in_register_00020524;
+  puVar1[2] = in_register_00020528;
+  puVar1[3] = in_vr114;
+  puVar1 = (undefined4 *)(in_r12 - 0xd0U & 0xfffffff0);
+  *puVar1 = in_register_00020530;
+  puVar1[1] = in_register_00020534;
+  puVar1[2] = in_register_00020538;
+  puVar1[3] = in_vr115;
+  puVar1 = (undefined4 *)(in_r12 - 0xc0U & 0xfffffff0);
+  *puVar1 = in_register_00020540;
+  puVar1[1] = in_register_00020544;
+  puVar1[2] = in_register_00020548;
+  puVar1[3] = in_vr116;
+  puVar1 = (undefined4 *)(in_r12 - 0xb0U & 0xfffffff0);
+  *puVar1 = in_register_00020550;
+  puVar1[1] = in_register_00020554;
+  puVar1[2] = in_register_00020558;
+  puVar1[3] = in_vr117;
+  puVar1 = (undefined4 *)(in_r12 - 0xa0U & 0xfffffff0);
+  *puVar1 = in_register_00020560;
+  puVar1[1] = in_register_00020564;
+  puVar1[2] = in_register_00020568;
+  puVar1[3] = in_vr118;
+  puVar1 = (undefined4 *)(in_r12 - 0x90U & 0xfffffff0);
+  *puVar1 = in_register_00020570;
+  puVar1[1] = in_register_00020574;
+  puVar1[2] = in_register_00020578;
+  puVar1[3] = in_vr119;
+  puVar1 = (undefined4 *)(in_r12 - 0x80U & 0xfffffff0);
+  *puVar1 = in_register_00020580;
+  puVar1[1] = in_register_00020584;
+  puVar1[2] = in_register_00020588;
+  puVar1[3] = in_vr120;
+  puVar1 = (undefined4 *)(in_r12 - 0x70U & 0xfffffff0);
+  *puVar1 = in_register_00020590;
+  puVar1[1] = in_register_00020594;
+  puVar1[2] = in_register_00020598;
+  puVar1[3] = in_vr121;
+  puVar1 = (undefined4 *)(in_r12 - 0x60U & 0xfffffff0);
+  *puVar1 = in_register_000205a0;
+  puVar1[1] = in_register_000205a4;
+  puVar1[2] = in_register_000205a8;
+  puVar1[3] = in_vr122;
+  puVar1 = (undefined4 *)(in_r12 - 0x50U & 0xfffffff0);
+  *puVar1 = in_register_000205b0;
+  puVar1[1] = in_register_000205b4;
+  puVar1[2] = in_register_000205b8;
+  puVar1[3] = in_vr123;
+  puVar1 = (undefined4 *)(in_r12 - 0x40U & 0xfffffff0);
+  *puVar1 = in_register_000205c0;
+  puVar1[1] = in_register_000205c4;
+  puVar1[2] = in_register_000205c8;
+  puVar1[3] = in_vr124;
+  puVar1 = (undefined4 *)(in_r12 - 0x30U & 0xfffffff0);
+  *puVar1 = in_register_000205d0;
+  puVar1[1] = in_register_000205d4;
+  puVar1[2] = in_register_000205d8;
+  puVar1[3] = in_vr125;
+  puVar1 = (undefined4 *)(in_r12 - 0x20U & 0xfffffff0);
+  *puVar1 = in_register_000205e0;
+  puVar1[1] = in_register_000205e4;
+  puVar1[2] = in_register_000205e8;
+  puVar1[3] = in_vr126;
+  puVar1 = (undefined4 *)(in_r12 - 0x10U & 0xfffffff0);
+  *puVar1 = in_register_000205f0;
+  puVar1[1] = in_register_000205f4;
+  puVar1[2] = in_register_000205f8;
+  puVar1[3] = in_vr127;
+  return;
+}
+
+
+// 82D0291C  __savevmx_111  (line unknown)
+
+void __savevmx_111(void)
+
+{
+  undefined4 *puVar1;
+  int in_r12;
+  undefined4 in_register_000204f0;
+  undefined4 in_register_000204f4;
+  undefined4 in_register_000204f8;
+  undefined4 in_vr111;
+  undefined4 in_register_00020500;
+  undefined4 in_register_00020504;
+  undefined4 in_register_00020508;
+  undefined4 in_vr112;
+  undefined4 in_register_00020510;
+  undefined4 in_register_00020514;
+  undefined4 in_register_00020518;
+  undefined4 in_vr113;
+  undefined4 in_register_00020520;
+  undefined4 in_register_00020524;
+  undefined4 in_register_00020528;
+  undefined4 in_vr114;
+  undefined4 in_register_00020530;
+  undefined4 in_register_00020534;
+  undefined4 in_register_00020538;
+  undefined4 in_vr115;
+  undefined4 in_register_00020540;
+  undefined4 in_register_00020544;
+  undefined4 in_register_00020548;
+  undefined4 in_vr116;
+  undefined4 in_register_00020550;
+  undefined4 in_register_00020554;
+  undefined4 in_register_00020558;
+  undefined4 in_vr117;
+  undefined4 in_register_00020560;
+  undefined4 in_register_00020564;
+  undefined4 in_register_00020568;
+  undefined4 in_vr118;
+  undefined4 in_register_00020570;
+  undefined4 in_register_00020574;
+  undefined4 in_register_00020578;
+  undefined4 in_vr119;
+  undefined4 in_register_00020580;
+  undefined4 in_register_00020584;
+  undefined4 in_register_00020588;
+  undefined4 in_vr120;
+  undefined4 in_register_00020590;
+  undefined4 in_register_00020594;
+  undefined4 in_register_00020598;
+  undefined4 in_vr121;
+  undefined4 in_register_000205a0;
+  undefined4 in_register_000205a4;
+  undefined4 in_register_000205a8;
+  undefined4 in_vr122;
+  undefined4 in_register_000205b0;
+  undefined4 in_register_000205b4;
+  undefined4 in_register_000205b8;
+  undefined4 in_vr123;
+  undefined4 in_register_000205c0;
+  undefined4 in_register_000205c4;
+  undefined4 in_register_000205c8;
+  undefined4 in_vr124;
+  undefined4 in_register_000205d0;
+  undefined4 in_register_000205d4;
+  undefined4 in_register_000205d8;
+  undefined4 in_vr125;
+  undefined4 in_register_000205e0;
+  undefined4 in_register_000205e4;
+  undefined4 in_register_000205e8;
+  undefined4 in_vr126;
+  undefined4 in_register_000205f0;
+  undefined4 in_register_000205f4;
+  undefined4 in_register_000205f8;
+  undefined4 in_vr127;
+  
+  puVar1 = (undefined4 *)(in_r12 - 0x110U & 0xfffffff0);
+  *puVar1 = in_register_000204f0;
+  puVar1[1] = in_register_000204f4;
+  puVar1[2] = in_register_000204f8;
+  puVar1[3] = in_vr111;
+  puVar1 = (undefined4 *)(in_r12 - 0x100U & 0xfffffff0);
+  *puVar1 = in_register_00020500;
+  puVar1[1] = in_register_00020504;
+  puVar1[2] = in_register_00020508;
+  puVar1[3] = in_vr112;
+  puVar1 = (undefined4 *)(in_r12 - 0xf0U & 0xfffffff0);
+  *puVar1 = in_register_00020510;
+  puVar1[1] = in_register_00020514;
+  puVar1[2] = in_register_00020518;
+  puVar1[3] = in_vr113;
+  puVar1 = (undefined4 *)(in_r12 - 0xe0U & 0xfffffff0);
+  *puVar1 = in_register_00020520;
+  puVar1[1] = in_register_00020524;
+  puVar1[2] = in_register_00020528;
+  puVar1[3] = in_vr114;
+  puVar1 = (undefined4 *)(in_r12 - 0xd0U & 0xfffffff0);
+  *puVar1 = in_register_00020530;
+  puVar1[1] = in_register_00020534;
+  puVar1[2] = in_register_00020538;
+  puVar1[3] = in_vr115;
+  puVar1 = (undefined4 *)(in_r12 - 0xc0U & 0xfffffff0);
+  *puVar1 = in_register_00020540;
+  puVar1[1] = in_register_00020544;
+  puVar1[2] = in_register_00020548;
+  puVar1[3] = in_vr116;
+  puVar1 = (undefined4 *)(in_r12 - 0xb0U & 0xfffffff0);
+  *puVar1 = in_register_00020550;
+  puVar1[1] = in_register_00020554;
+  puVar1[2] = in_register_00020558;
+  puVar1[3] = in_vr117;
+  puVar1 = (undefined4 *)(in_r12 - 0xa0U & 0xfffffff0);
+  *puVar1 = in_register_00020560;
+  puVar1[1] = in_register_00020564;
+  puVar1[2] = in_register_00020568;
+  puVar1[3] = in_vr118;
+  puVar1 = (undefined4 *)(in_r12 - 0x90U & 0xfffffff0);
+  *puVar1 = in_register_00020570;
+  puVar1[1] = in_register_00020574;
+  puVar1[2] = in_register_00020578;
+  puVar1[3] = in_vr119;
+  puVar1 = (undefined4 *)(in_r12 - 0x80U & 0xfffffff0);
+  *puVar1 = in_register_00020580;
+  puVar1[1] = in_register_00020584;
+  puVar1[2] = in_register_00020588;
+  puVar1[3] = in_vr120;
+  puVar1 = (undefined4 *)(in_r12 - 0x70U & 0xfffffff0);
+  *puVar1 = in_register_00020590;
+  puVar1[1] = in_register_00020594;
+  puVar1[2] = in_register_00020598;
+  puVar1[3] = in_vr121;
+  puVar1 = (undefined4 *)(in_r12 - 0x60U & 0xfffffff0);
+  *puVar1 = in_register_000205a0;
+  puVar1[1] = in_register_000205a4;
+  puVar1[2] = in_register_000205a8;
+  puVar1[3] = in_vr122;
+  puVar1 = (undefined4 *)(in_r12 - 0x50U & 0xfffffff0);
+  *puVar1 = in_register_000205b0;
+  puVar1[1] = in_register_000205b4;
+  puVar1[2] = in_register_000205b8;
+  puVar1[3] = in_vr123;
+  puVar1 = (undefined4 *)(in_r12 - 0x40U & 0xfffffff0);
+  *puVar1 = in_register_000205c0;
+  puVar1[1] = in_register_000205c4;
+  puVar1[2] = in_register_000205c8;
+  puVar1[3] = in_vr124;
+  puVar1 = (undefined4 *)(in_r12 - 0x30U & 0xfffffff0);
+  *puVar1 = in_register_000205d0;
+  puVar1[1] = in_register_000205d4;
+  puVar1[2] = in_register_000205d8;
+  puVar1[3] = in_vr125;
+  puVar1 = (undefined4 *)(in_r12 - 0x20U & 0xfffffff0);
+  *puVar1 = in_register_000205e0;
+  puVar1[1] = in_register_000205e4;
+  puVar1[2] = in_register_000205e8;
+  puVar1[3] = in_vr126;
+  puVar1 = (undefined4 *)(in_r12 - 0x10U & 0xfffffff0);
+  *puVar1 = in_register_000205f0;
+  puVar1[1] = in_register_000205f4;
+  puVar1[2] = in_register_000205f8;
+  puVar1[3] = in_vr127;
+  return;
+}
+
+
+// 82D02924  __savevmx_112  (line unknown)
+
+void __savevmx_112(void)
+
+{
+  undefined4 *puVar1;
+  int in_r12;
+  undefined4 in_register_00020500;
+  undefined4 in_register_00020504;
+  undefined4 in_register_00020508;
+  undefined4 in_vr112;
+  undefined4 in_register_00020510;
+  undefined4 in_register_00020514;
+  undefined4 in_register_00020518;
+  undefined4 in_vr113;
+  undefined4 in_register_00020520;
+  undefined4 in_register_00020524;
+  undefined4 in_register_00020528;
+  undefined4 in_vr114;
+  undefined4 in_register_00020530;
+  undefined4 in_register_00020534;
+  undefined4 in_register_00020538;
+  undefined4 in_vr115;
+  undefined4 in_register_00020540;
+  undefined4 in_register_00020544;
+  undefined4 in_register_00020548;
+  undefined4 in_vr116;
+  undefined4 in_register_00020550;
+  undefined4 in_register_00020554;
+  undefined4 in_register_00020558;
+  undefined4 in_vr117;
+  undefined4 in_register_00020560;
+  undefined4 in_register_00020564;
+  undefined4 in_register_00020568;
+  undefined4 in_vr118;
+  undefined4 in_register_00020570;
+  undefined4 in_register_00020574;
+  undefined4 in_register_00020578;
+  undefined4 in_vr119;
+  undefined4 in_register_00020580;
+  undefined4 in_register_00020584;
+  undefined4 in_register_00020588;
+  undefined4 in_vr120;
+  undefined4 in_register_00020590;
+  undefined4 in_register_00020594;
+  undefined4 in_register_00020598;
+  undefined4 in_vr121;
+  undefined4 in_register_000205a0;
+  undefined4 in_register_000205a4;
+  undefined4 in_register_000205a8;
+  undefined4 in_vr122;
+  undefined4 in_register_000205b0;
+  undefined4 in_register_000205b4;
+  undefined4 in_register_000205b8;
+  undefined4 in_vr123;
+  undefined4 in_register_000205c0;
+  undefined4 in_register_000205c4;
+  undefined4 in_register_000205c8;
+  undefined4 in_vr124;
+  undefined4 in_register_000205d0;
+  undefined4 in_register_000205d4;
+  undefined4 in_register_000205d8;
+  undefined4 in_vr125;
+  undefined4 in_register_000205e0;
+  undefined4 in_register_000205e4;
+  undefined4 in_register_000205e8;
+  undefined4 in_vr126;
+  undefined4 in_register_000205f0;
+  undefined4 in_register_000205f4;
+  undefined4 in_register_000205f8;
+  undefined4 in_vr127;
+  
+  puVar1 = (undefined4 *)(in_r12 - 0x100U & 0xfffffff0);
+  *puVar1 = in_register_00020500;
+  puVar1[1] = in_register_00020504;
+  puVar1[2] = in_register_00020508;
+  puVar1[3] = in_vr112;
+  puVar1 = (undefined4 *)(in_r12 - 0xf0U & 0xfffffff0);
+  *puVar1 = in_register_00020510;
+  puVar1[1] = in_register_00020514;
+  puVar1[2] = in_register_00020518;
+  puVar1[3] = in_vr113;
+  puVar1 = (undefined4 *)(in_r12 - 0xe0U & 0xfffffff0);
+  *puVar1 = in_register_00020520;
+  puVar1[1] = in_register_00020524;
+  puVar1[2] = in_register_00020528;
+  puVar1[3] = in_vr114;
+  puVar1 = (undefined4 *)(in_r12 - 0xd0U & 0xfffffff0);
+  *puVar1 = in_register_00020530;
+  puVar1[1] = in_register_00020534;
+  puVar1[2] = in_register_00020538;
+  puVar1[3] = in_vr115;
+  puVar1 = (undefined4 *)(in_r12 - 0xc0U & 0xfffffff0);
+  *puVar1 = in_register_00020540;
+  puVar1[1] = in_register_00020544;
+  puVar1[2] = in_register_00020548;
+  puVar1[3] = in_vr116;
+  puVar1 = (undefined4 *)(in_r12 - 0xb0U & 0xfffffff0);
+  *puVar1 = in_register_00020550;
+  puVar1[1] = in_register_00020554;
+  puVar1[2] = in_register_00020558;
+  puVar1[3] = in_vr117;
+  puVar1 = (undefined4 *)(in_r12 - 0xa0U & 0xfffffff0);
+  *puVar1 = in_register_00020560;
+  puVar1[1] = in_register_00020564;
+  puVar1[2] = in_register_00020568;
+  puVar1[3] = in_vr118;
+  puVar1 = (undefined4 *)(in_r12 - 0x90U & 0xfffffff0);
+  *puVar1 = in_register_00020570;
+  puVar1[1] = in_register_00020574;
+  puVar1[2] = in_register_00020578;
+  puVar1[3] = in_vr119;
+  puVar1 = (undefined4 *)(in_r12 - 0x80U & 0xfffffff0);
+  *puVar1 = in_register_00020580;
+  puVar1[1] = in_register_00020584;
+  puVar1[2] = in_register_00020588;
+  puVar1[3] = in_vr120;
+  puVar1 = (undefined4 *)(in_r12 - 0x70U & 0xfffffff0);
+  *puVar1 = in_register_00020590;
+  puVar1[1] = in_register_00020594;
+  puVar1[2] = in_register_00020598;
+  puVar1[3] = in_vr121;
+  puVar1 = (undefined4 *)(in_r12 - 0x60U & 0xfffffff0);
+  *puVar1 = in_register_000205a0;
+  puVar1[1] = in_register_000205a4;
+  puVar1[2] = in_register_000205a8;
+  puVar1[3] = in_vr122;
+  puVar1 = (undefined4 *)(in_r12 - 0x50U & 0xfffffff0);
+  *puVar1 = in_register_000205b0;
+  puVar1[1] = in_register_000205b4;
+  puVar1[2] = in_register_000205b8;
+  puVar1[3] = in_vr123;
+  puVar1 = (undefined4 *)(in_r12 - 0x40U & 0xfffffff0);
+  *puVar1 = in_register_000205c0;
+  puVar1[1] = in_register_000205c4;
+  puVar1[2] = in_register_000205c8;
+  puVar1[3] = in_vr124;
+  puVar1 = (undefined4 *)(in_r12 - 0x30U & 0xfffffff0);
+  *puVar1 = in_register_000205d0;
+  puVar1[1] = in_register_000205d4;
+  puVar1[2] = in_register_000205d8;
+  puVar1[3] = in_vr125;
+  puVar1 = (undefined4 *)(in_r12 - 0x20U & 0xfffffff0);
+  *puVar1 = in_register_000205e0;
+  puVar1[1] = in_register_000205e4;
+  puVar1[2] = in_register_000205e8;
+  puVar1[3] = in_vr126;
+  puVar1 = (undefined4 *)(in_r12 - 0x10U & 0xfffffff0);
+  *puVar1 = in_register_000205f0;
+  puVar1[1] = in_register_000205f4;
+  puVar1[2] = in_register_000205f8;
+  puVar1[3] = in_vr127;
+  return;
+}
+
+
+// 82D0293C  __savevmx_115  (line unknown)
+
+void __savevmx_115(void)
+
+{
+  undefined4 *puVar1;
+  int in_r12;
+  undefined4 in_register_00020530;
+  undefined4 in_register_00020534;
+  undefined4 in_register_00020538;
+  undefined4 in_vr115;
+  undefined4 in_register_00020540;
+  undefined4 in_register_00020544;
+  undefined4 in_register_00020548;
+  undefined4 in_vr116;
+  undefined4 in_register_00020550;
+  undefined4 in_register_00020554;
+  undefined4 in_register_00020558;
+  undefined4 in_vr117;
+  undefined4 in_register_00020560;
+  undefined4 in_register_00020564;
+  undefined4 in_register_00020568;
+  undefined4 in_vr118;
+  undefined4 in_register_00020570;
+  undefined4 in_register_00020574;
+  undefined4 in_register_00020578;
+  undefined4 in_vr119;
+  undefined4 in_register_00020580;
+  undefined4 in_register_00020584;
+  undefined4 in_register_00020588;
+  undefined4 in_vr120;
+  undefined4 in_register_00020590;
+  undefined4 in_register_00020594;
+  undefined4 in_register_00020598;
+  undefined4 in_vr121;
+  undefined4 in_register_000205a0;
+  undefined4 in_register_000205a4;
+  undefined4 in_register_000205a8;
+  undefined4 in_vr122;
+  undefined4 in_register_000205b0;
+  undefined4 in_register_000205b4;
+  undefined4 in_register_000205b8;
+  undefined4 in_vr123;
+  undefined4 in_register_000205c0;
+  undefined4 in_register_000205c4;
+  undefined4 in_register_000205c8;
+  undefined4 in_vr124;
+  undefined4 in_register_000205d0;
+  undefined4 in_register_000205d4;
+  undefined4 in_register_000205d8;
+  undefined4 in_vr125;
+  undefined4 in_register_000205e0;
+  undefined4 in_register_000205e4;
+  undefined4 in_register_000205e8;
+  undefined4 in_vr126;
+  undefined4 in_register_000205f0;
+  undefined4 in_register_000205f4;
+  undefined4 in_register_000205f8;
+  undefined4 in_vr127;
+  
+  puVar1 = (undefined4 *)(in_r12 - 0xd0U & 0xfffffff0);
+  *puVar1 = in_register_00020530;
+  puVar1[1] = in_register_00020534;
+  puVar1[2] = in_register_00020538;
+  puVar1[3] = in_vr115;
+  puVar1 = (undefined4 *)(in_r12 - 0xc0U & 0xfffffff0);
+  *puVar1 = in_register_00020540;
+  puVar1[1] = in_register_00020544;
+  puVar1[2] = in_register_00020548;
+  puVar1[3] = in_vr116;
+  puVar1 = (undefined4 *)(in_r12 - 0xb0U & 0xfffffff0);
+  *puVar1 = in_register_00020550;
+  puVar1[1] = in_register_00020554;
+  puVar1[2] = in_register_00020558;
+  puVar1[3] = in_vr117;
+  puVar1 = (undefined4 *)(in_r12 - 0xa0U & 0xfffffff0);
+  *puVar1 = in_register_00020560;
+  puVar1[1] = in_register_00020564;
+  puVar1[2] = in_register_00020568;
+  puVar1[3] = in_vr118;
+  puVar1 = (undefined4 *)(in_r12 - 0x90U & 0xfffffff0);
+  *puVar1 = in_register_00020570;
+  puVar1[1] = in_register_00020574;
+  puVar1[2] = in_register_00020578;
+  puVar1[3] = in_vr119;
+  puVar1 = (undefined4 *)(in_r12 - 0x80U & 0xfffffff0);
+  *puVar1 = in_register_00020580;
+  puVar1[1] = in_register_00020584;
+  puVar1[2] = in_register_00020588;
+  puVar1[3] = in_vr120;
+  puVar1 = (undefined4 *)(in_r12 - 0x70U & 0xfffffff0);
+  *puVar1 = in_register_00020590;
+  puVar1[1] = in_register_00020594;
+  puVar1[2] = in_register_00020598;
+  puVar1[3] = in_vr121;
+  puVar1 = (undefined4 *)(in_r12 - 0x60U & 0xfffffff0);
+  *puVar1 = in_register_000205a0;
+  puVar1[1] = in_register_000205a4;
+  puVar1[2] = in_register_000205a8;
+  puVar1[3] = in_vr122;
+  puVar1 = (undefined4 *)(in_r12 - 0x50U & 0xfffffff0);
+  *puVar1 = in_register_000205b0;
+  puVar1[1] = in_register_000205b4;
+  puVar1[2] = in_register_000205b8;
+  puVar1[3] = in_vr123;
+  puVar1 = (undefined4 *)(in_r12 - 0x40U & 0xfffffff0);
+  *puVar1 = in_register_000205c0;
+  puVar1[1] = in_register_000205c4;
+  puVar1[2] = in_register_000205c8;
+  puVar1[3] = in_vr124;
+  puVar1 = (undefined4 *)(in_r12 - 0x30U & 0xfffffff0);
+  *puVar1 = in_register_000205d0;
+  puVar1[1] = in_register_000205d4;
+  puVar1[2] = in_register_000205d8;
+  puVar1[3] = in_vr125;
+  puVar1 = (undefined4 *)(in_r12 - 0x20U & 0xfffffff0);
+  *puVar1 = in_register_000205e0;
+  puVar1[1] = in_register_000205e4;
+  puVar1[2] = in_register_000205e8;
+  puVar1[3] = in_vr126;
+  puVar1 = (undefined4 *)(in_r12 - 0x10U & 0xfffffff0);
+  *puVar1 = in_register_000205f0;
+  puVar1[1] = in_register_000205f4;
+  puVar1[2] = in_register_000205f8;
+  puVar1[3] = in_vr127;
+  return;
+}
+
+
+// 82D02954  __savevmx_118  (line unknown)
+
+void __savevmx_118(void)
+
+{
+  undefined4 *puVar1;
+  int in_r12;
+  undefined4 in_register_00020560;
+  undefined4 in_register_00020564;
+  undefined4 in_register_00020568;
+  undefined4 in_vr118;
+  undefined4 in_register_00020570;
+  undefined4 in_register_00020574;
+  undefined4 in_register_00020578;
+  undefined4 in_vr119;
+  undefined4 in_register_00020580;
+  undefined4 in_register_00020584;
+  undefined4 in_register_00020588;
+  undefined4 in_vr120;
+  undefined4 in_register_00020590;
+  undefined4 in_register_00020594;
+  undefined4 in_register_00020598;
+  undefined4 in_vr121;
+  undefined4 in_register_000205a0;
+  undefined4 in_register_000205a4;
+  undefined4 in_register_000205a8;
+  undefined4 in_vr122;
+  undefined4 in_register_000205b0;
+  undefined4 in_register_000205b4;
+  undefined4 in_register_000205b8;
+  undefined4 in_vr123;
+  undefined4 in_register_000205c0;
+  undefined4 in_register_000205c4;
+  undefined4 in_register_000205c8;
+  undefined4 in_vr124;
+  undefined4 in_register_000205d0;
+  undefined4 in_register_000205d4;
+  undefined4 in_register_000205d8;
+  undefined4 in_vr125;
+  undefined4 in_register_000205e0;
+  undefined4 in_register_000205e4;
+  undefined4 in_register_000205e8;
+  undefined4 in_vr126;
+  undefined4 in_register_000205f0;
+  undefined4 in_register_000205f4;
+  undefined4 in_register_000205f8;
+  undefined4 in_vr127;
+  
+  puVar1 = (undefined4 *)(in_r12 - 0xa0U & 0xfffffff0);
+  *puVar1 = in_register_00020560;
+  puVar1[1] = in_register_00020564;
+  puVar1[2] = in_register_00020568;
+  puVar1[3] = in_vr118;
+  puVar1 = (undefined4 *)(in_r12 - 0x90U & 0xfffffff0);
+  *puVar1 = in_register_00020570;
+  puVar1[1] = in_register_00020574;
+  puVar1[2] = in_register_00020578;
+  puVar1[3] = in_vr119;
+  puVar1 = (undefined4 *)(in_r12 - 0x80U & 0xfffffff0);
+  *puVar1 = in_register_00020580;
+  puVar1[1] = in_register_00020584;
+  puVar1[2] = in_register_00020588;
+  puVar1[3] = in_vr120;
+  puVar1 = (undefined4 *)(in_r12 - 0x70U & 0xfffffff0);
+  *puVar1 = in_register_00020590;
+  puVar1[1] = in_register_00020594;
+  puVar1[2] = in_register_00020598;
+  puVar1[3] = in_vr121;
+  puVar1 = (undefined4 *)(in_r12 - 0x60U & 0xfffffff0);
+  *puVar1 = in_register_000205a0;
+  puVar1[1] = in_register_000205a4;
+  puVar1[2] = in_register_000205a8;
+  puVar1[3] = in_vr122;
+  puVar1 = (undefined4 *)(in_r12 - 0x50U & 0xfffffff0);
+  *puVar1 = in_register_000205b0;
+  puVar1[1] = in_register_000205b4;
+  puVar1[2] = in_register_000205b8;
+  puVar1[3] = in_vr123;
+  puVar1 = (undefined4 *)(in_r12 - 0x40U & 0xfffffff0);
+  *puVar1 = in_register_000205c0;
+  puVar1[1] = in_register_000205c4;
+  puVar1[2] = in_register_000205c8;
+  puVar1[3] = in_vr124;
+  puVar1 = (undefined4 *)(in_r12 - 0x30U & 0xfffffff0);
+  *puVar1 = in_register_000205d0;
+  puVar1[1] = in_register_000205d4;
+  puVar1[2] = in_register_000205d8;
+  puVar1[3] = in_vr125;
+  puVar1 = (undefined4 *)(in_r12 - 0x20U & 0xfffffff0);
+  *puVar1 = in_register_000205e0;
+  puVar1[1] = in_register_000205e4;
+  puVar1[2] = in_register_000205e8;
+  puVar1[3] = in_vr126;
+  puVar1 = (undefined4 *)(in_r12 - 0x10U & 0xfffffff0);
+  *puVar1 = in_register_000205f0;
+  puVar1[1] = in_register_000205f4;
+  puVar1[2] = in_register_000205f8;
+  puVar1[3] = in_vr127;
+  return;
 }
 
 
 // 82D0295C  __savevmx_119  (line unknown)
 
-/* WARNING: Control flow encountered bad instruction data */
-
 void __savevmx_119(void)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  undefined4 *puVar1;
+  int in_r12;
+  undefined4 in_register_00020570;
+  undefined4 in_register_00020574;
+  undefined4 in_register_00020578;
+  undefined4 in_vr119;
+  undefined4 in_register_00020580;
+  undefined4 in_register_00020584;
+  undefined4 in_register_00020588;
+  undefined4 in_vr120;
+  undefined4 in_register_00020590;
+  undefined4 in_register_00020594;
+  undefined4 in_register_00020598;
+  undefined4 in_vr121;
+  undefined4 in_register_000205a0;
+  undefined4 in_register_000205a4;
+  undefined4 in_register_000205a8;
+  undefined4 in_vr122;
+  undefined4 in_register_000205b0;
+  undefined4 in_register_000205b4;
+  undefined4 in_register_000205b8;
+  undefined4 in_vr123;
+  undefined4 in_register_000205c0;
+  undefined4 in_register_000205c4;
+  undefined4 in_register_000205c8;
+  undefined4 in_vr124;
+  undefined4 in_register_000205d0;
+  undefined4 in_register_000205d4;
+  undefined4 in_register_000205d8;
+  undefined4 in_vr125;
+  undefined4 in_register_000205e0;
+  undefined4 in_register_000205e4;
+  undefined4 in_register_000205e8;
+  undefined4 in_vr126;
+  undefined4 in_register_000205f0;
+  undefined4 in_register_000205f4;
+  undefined4 in_register_000205f8;
+  undefined4 in_vr127;
+  
+  puVar1 = (undefined4 *)(in_r12 - 0x90U & 0xfffffff0);
+  *puVar1 = in_register_00020570;
+  puVar1[1] = in_register_00020574;
+  puVar1[2] = in_register_00020578;
+  puVar1[3] = in_vr119;
+  puVar1 = (undefined4 *)(in_r12 - 0x80U & 0xfffffff0);
+  *puVar1 = in_register_00020580;
+  puVar1[1] = in_register_00020584;
+  puVar1[2] = in_register_00020588;
+  puVar1[3] = in_vr120;
+  puVar1 = (undefined4 *)(in_r12 - 0x70U & 0xfffffff0);
+  *puVar1 = in_register_00020590;
+  puVar1[1] = in_register_00020594;
+  puVar1[2] = in_register_00020598;
+  puVar1[3] = in_vr121;
+  puVar1 = (undefined4 *)(in_r12 - 0x60U & 0xfffffff0);
+  *puVar1 = in_register_000205a0;
+  puVar1[1] = in_register_000205a4;
+  puVar1[2] = in_register_000205a8;
+  puVar1[3] = in_vr122;
+  puVar1 = (undefined4 *)(in_r12 - 0x50U & 0xfffffff0);
+  *puVar1 = in_register_000205b0;
+  puVar1[1] = in_register_000205b4;
+  puVar1[2] = in_register_000205b8;
+  puVar1[3] = in_vr123;
+  puVar1 = (undefined4 *)(in_r12 - 0x40U & 0xfffffff0);
+  *puVar1 = in_register_000205c0;
+  puVar1[1] = in_register_000205c4;
+  puVar1[2] = in_register_000205c8;
+  puVar1[3] = in_vr124;
+  puVar1 = (undefined4 *)(in_r12 - 0x30U & 0xfffffff0);
+  *puVar1 = in_register_000205d0;
+  puVar1[1] = in_register_000205d4;
+  puVar1[2] = in_register_000205d8;
+  puVar1[3] = in_vr125;
+  puVar1 = (undefined4 *)(in_r12 - 0x20U & 0xfffffff0);
+  *puVar1 = in_register_000205e0;
+  puVar1[1] = in_register_000205e4;
+  puVar1[2] = in_register_000205e8;
+  puVar1[3] = in_vr126;
+  puVar1 = (undefined4 *)(in_r12 - 0x10U & 0xfffffff0);
+  *puVar1 = in_register_000205f0;
+  puVar1[1] = in_register_000205f4;
+  puVar1[2] = in_register_000205f8;
+  puVar1[3] = in_vr127;
+  return;
 }
 
 
 // 82D02964  __savevmx_120  (line unknown)
 
-/* WARNING: Control flow encountered bad instruction data */
-
 void __savevmx_120(void)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  undefined4 *puVar1;
+  int in_r12;
+  undefined4 in_register_00020580;
+  undefined4 in_register_00020584;
+  undefined4 in_register_00020588;
+  undefined4 in_vr120;
+  undefined4 in_register_00020590;
+  undefined4 in_register_00020594;
+  undefined4 in_register_00020598;
+  undefined4 in_vr121;
+  undefined4 in_register_000205a0;
+  undefined4 in_register_000205a4;
+  undefined4 in_register_000205a8;
+  undefined4 in_vr122;
+  undefined4 in_register_000205b0;
+  undefined4 in_register_000205b4;
+  undefined4 in_register_000205b8;
+  undefined4 in_vr123;
+  undefined4 in_register_000205c0;
+  undefined4 in_register_000205c4;
+  undefined4 in_register_000205c8;
+  undefined4 in_vr124;
+  undefined4 in_register_000205d0;
+  undefined4 in_register_000205d4;
+  undefined4 in_register_000205d8;
+  undefined4 in_vr125;
+  undefined4 in_register_000205e0;
+  undefined4 in_register_000205e4;
+  undefined4 in_register_000205e8;
+  undefined4 in_vr126;
+  undefined4 in_register_000205f0;
+  undefined4 in_register_000205f4;
+  undefined4 in_register_000205f8;
+  undefined4 in_vr127;
+  
+  puVar1 = (undefined4 *)(in_r12 - 0x80U & 0xfffffff0);
+  *puVar1 = in_register_00020580;
+  puVar1[1] = in_register_00020584;
+  puVar1[2] = in_register_00020588;
+  puVar1[3] = in_vr120;
+  puVar1 = (undefined4 *)(in_r12 - 0x70U & 0xfffffff0);
+  *puVar1 = in_register_00020590;
+  puVar1[1] = in_register_00020594;
+  puVar1[2] = in_register_00020598;
+  puVar1[3] = in_vr121;
+  puVar1 = (undefined4 *)(in_r12 - 0x60U & 0xfffffff0);
+  *puVar1 = in_register_000205a0;
+  puVar1[1] = in_register_000205a4;
+  puVar1[2] = in_register_000205a8;
+  puVar1[3] = in_vr122;
+  puVar1 = (undefined4 *)(in_r12 - 0x50U & 0xfffffff0);
+  *puVar1 = in_register_000205b0;
+  puVar1[1] = in_register_000205b4;
+  puVar1[2] = in_register_000205b8;
+  puVar1[3] = in_vr123;
+  puVar1 = (undefined4 *)(in_r12 - 0x40U & 0xfffffff0);
+  *puVar1 = in_register_000205c0;
+  puVar1[1] = in_register_000205c4;
+  puVar1[2] = in_register_000205c8;
+  puVar1[3] = in_vr124;
+  puVar1 = (undefined4 *)(in_r12 - 0x30U & 0xfffffff0);
+  *puVar1 = in_register_000205d0;
+  puVar1[1] = in_register_000205d4;
+  puVar1[2] = in_register_000205d8;
+  puVar1[3] = in_vr125;
+  puVar1 = (undefined4 *)(in_r12 - 0x20U & 0xfffffff0);
+  *puVar1 = in_register_000205e0;
+  puVar1[1] = in_register_000205e4;
+  puVar1[2] = in_register_000205e8;
+  puVar1[3] = in_vr126;
+  puVar1 = (undefined4 *)(in_r12 - 0x10U & 0xfffffff0);
+  *puVar1 = in_register_000205f0;
+  puVar1[1] = in_register_000205f4;
+  puVar1[2] = in_register_000205f8;
+  puVar1[3] = in_vr127;
+  return;
 }
 
 
 // 82D0296C  __savevmx_121  (line unknown)
 
-/* WARNING: Control flow encountered bad instruction data */
-
 void __savevmx_121(void)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  undefined4 *puVar1;
+  int in_r12;
+  undefined4 in_register_00020590;
+  undefined4 in_register_00020594;
+  undefined4 in_register_00020598;
+  undefined4 in_vr121;
+  undefined4 in_register_000205a0;
+  undefined4 in_register_000205a4;
+  undefined4 in_register_000205a8;
+  undefined4 in_vr122;
+  undefined4 in_register_000205b0;
+  undefined4 in_register_000205b4;
+  undefined4 in_register_000205b8;
+  undefined4 in_vr123;
+  undefined4 in_register_000205c0;
+  undefined4 in_register_000205c4;
+  undefined4 in_register_000205c8;
+  undefined4 in_vr124;
+  undefined4 in_register_000205d0;
+  undefined4 in_register_000205d4;
+  undefined4 in_register_000205d8;
+  undefined4 in_vr125;
+  undefined4 in_register_000205e0;
+  undefined4 in_register_000205e4;
+  undefined4 in_register_000205e8;
+  undefined4 in_vr126;
+  undefined4 in_register_000205f0;
+  undefined4 in_register_000205f4;
+  undefined4 in_register_000205f8;
+  undefined4 in_vr127;
+  
+  puVar1 = (undefined4 *)(in_r12 - 0x70U & 0xfffffff0);
+  *puVar1 = in_register_00020590;
+  puVar1[1] = in_register_00020594;
+  puVar1[2] = in_register_00020598;
+  puVar1[3] = in_vr121;
+  puVar1 = (undefined4 *)(in_r12 - 0x60U & 0xfffffff0);
+  *puVar1 = in_register_000205a0;
+  puVar1[1] = in_register_000205a4;
+  puVar1[2] = in_register_000205a8;
+  puVar1[3] = in_vr122;
+  puVar1 = (undefined4 *)(in_r12 - 0x50U & 0xfffffff0);
+  *puVar1 = in_register_000205b0;
+  puVar1[1] = in_register_000205b4;
+  puVar1[2] = in_register_000205b8;
+  puVar1[3] = in_vr123;
+  puVar1 = (undefined4 *)(in_r12 - 0x40U & 0xfffffff0);
+  *puVar1 = in_register_000205c0;
+  puVar1[1] = in_register_000205c4;
+  puVar1[2] = in_register_000205c8;
+  puVar1[3] = in_vr124;
+  puVar1 = (undefined4 *)(in_r12 - 0x30U & 0xfffffff0);
+  *puVar1 = in_register_000205d0;
+  puVar1[1] = in_register_000205d4;
+  puVar1[2] = in_register_000205d8;
+  puVar1[3] = in_vr125;
+  puVar1 = (undefined4 *)(in_r12 - 0x20U & 0xfffffff0);
+  *puVar1 = in_register_000205e0;
+  puVar1[1] = in_register_000205e4;
+  puVar1[2] = in_register_000205e8;
+  puVar1[3] = in_vr126;
+  puVar1 = (undefined4 *)(in_r12 - 0x10U & 0xfffffff0);
+  *puVar1 = in_register_000205f0;
+  puVar1[1] = in_register_000205f4;
+  puVar1[2] = in_register_000205f8;
+  puVar1[3] = in_vr127;
+  return;
 }
 
 
 // 82D02974  __savevmx_122  (line unknown)
 
-/* WARNING: Control flow encountered bad instruction data */
-
 void __savevmx_122(void)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  undefined4 *puVar1;
+  int in_r12;
+  undefined4 in_register_000205a0;
+  undefined4 in_register_000205a4;
+  undefined4 in_register_000205a8;
+  undefined4 in_vr122;
+  undefined4 in_register_000205b0;
+  undefined4 in_register_000205b4;
+  undefined4 in_register_000205b8;
+  undefined4 in_vr123;
+  undefined4 in_register_000205c0;
+  undefined4 in_register_000205c4;
+  undefined4 in_register_000205c8;
+  undefined4 in_vr124;
+  undefined4 in_register_000205d0;
+  undefined4 in_register_000205d4;
+  undefined4 in_register_000205d8;
+  undefined4 in_vr125;
+  undefined4 in_register_000205e0;
+  undefined4 in_register_000205e4;
+  undefined4 in_register_000205e8;
+  undefined4 in_vr126;
+  undefined4 in_register_000205f0;
+  undefined4 in_register_000205f4;
+  undefined4 in_register_000205f8;
+  undefined4 in_vr127;
+  
+  puVar1 = (undefined4 *)(in_r12 - 0x60U & 0xfffffff0);
+  *puVar1 = in_register_000205a0;
+  puVar1[1] = in_register_000205a4;
+  puVar1[2] = in_register_000205a8;
+  puVar1[3] = in_vr122;
+  puVar1 = (undefined4 *)(in_r12 - 0x50U & 0xfffffff0);
+  *puVar1 = in_register_000205b0;
+  puVar1[1] = in_register_000205b4;
+  puVar1[2] = in_register_000205b8;
+  puVar1[3] = in_vr123;
+  puVar1 = (undefined4 *)(in_r12 - 0x40U & 0xfffffff0);
+  *puVar1 = in_register_000205c0;
+  puVar1[1] = in_register_000205c4;
+  puVar1[2] = in_register_000205c8;
+  puVar1[3] = in_vr124;
+  puVar1 = (undefined4 *)(in_r12 - 0x30U & 0xfffffff0);
+  *puVar1 = in_register_000205d0;
+  puVar1[1] = in_register_000205d4;
+  puVar1[2] = in_register_000205d8;
+  puVar1[3] = in_vr125;
+  puVar1 = (undefined4 *)(in_r12 - 0x20U & 0xfffffff0);
+  *puVar1 = in_register_000205e0;
+  puVar1[1] = in_register_000205e4;
+  puVar1[2] = in_register_000205e8;
+  puVar1[3] = in_vr126;
+  puVar1 = (undefined4 *)(in_r12 - 0x10U & 0xfffffff0);
+  *puVar1 = in_register_000205f0;
+  puVar1[1] = in_register_000205f4;
+  puVar1[2] = in_register_000205f8;
+  puVar1[3] = in_vr127;
+  return;
 }
 
 
 // 82D0297C  __savevmx_123  (line unknown)
 
-/* WARNING: Control flow encountered bad instruction data */
-
 void __savevmx_123(void)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  undefined4 *puVar1;
+  int in_r12;
+  undefined4 in_register_000205b0;
+  undefined4 in_register_000205b4;
+  undefined4 in_register_000205b8;
+  undefined4 in_vr123;
+  undefined4 in_register_000205c0;
+  undefined4 in_register_000205c4;
+  undefined4 in_register_000205c8;
+  undefined4 in_vr124;
+  undefined4 in_register_000205d0;
+  undefined4 in_register_000205d4;
+  undefined4 in_register_000205d8;
+  undefined4 in_vr125;
+  undefined4 in_register_000205e0;
+  undefined4 in_register_000205e4;
+  undefined4 in_register_000205e8;
+  undefined4 in_vr126;
+  undefined4 in_register_000205f0;
+  undefined4 in_register_000205f4;
+  undefined4 in_register_000205f8;
+  undefined4 in_vr127;
+  
+  puVar1 = (undefined4 *)(in_r12 - 0x50U & 0xfffffff0);
+  *puVar1 = in_register_000205b0;
+  puVar1[1] = in_register_000205b4;
+  puVar1[2] = in_register_000205b8;
+  puVar1[3] = in_vr123;
+  puVar1 = (undefined4 *)(in_r12 - 0x40U & 0xfffffff0);
+  *puVar1 = in_register_000205c0;
+  puVar1[1] = in_register_000205c4;
+  puVar1[2] = in_register_000205c8;
+  puVar1[3] = in_vr124;
+  puVar1 = (undefined4 *)(in_r12 - 0x30U & 0xfffffff0);
+  *puVar1 = in_register_000205d0;
+  puVar1[1] = in_register_000205d4;
+  puVar1[2] = in_register_000205d8;
+  puVar1[3] = in_vr125;
+  puVar1 = (undefined4 *)(in_r12 - 0x20U & 0xfffffff0);
+  *puVar1 = in_register_000205e0;
+  puVar1[1] = in_register_000205e4;
+  puVar1[2] = in_register_000205e8;
+  puVar1[3] = in_vr126;
+  puVar1 = (undefined4 *)(in_r12 - 0x10U & 0xfffffff0);
+  *puVar1 = in_register_000205f0;
+  puVar1[1] = in_register_000205f4;
+  puVar1[2] = in_register_000205f8;
+  puVar1[3] = in_vr127;
+  return;
 }
 
 
 // 82D02984  __savevmx_124  (line unknown)
 
-/* WARNING: Control flow encountered bad instruction data */
-
 void __savevmx_124(void)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  undefined4 *puVar1;
+  int in_r12;
+  undefined4 in_register_000205c0;
+  undefined4 in_register_000205c4;
+  undefined4 in_register_000205c8;
+  undefined4 in_vr124;
+  undefined4 in_register_000205d0;
+  undefined4 in_register_000205d4;
+  undefined4 in_register_000205d8;
+  undefined4 in_vr125;
+  undefined4 in_register_000205e0;
+  undefined4 in_register_000205e4;
+  undefined4 in_register_000205e8;
+  undefined4 in_vr126;
+  undefined4 in_register_000205f0;
+  undefined4 in_register_000205f4;
+  undefined4 in_register_000205f8;
+  undefined4 in_vr127;
+  
+  puVar1 = (undefined4 *)(in_r12 - 0x40U & 0xfffffff0);
+  *puVar1 = in_register_000205c0;
+  puVar1[1] = in_register_000205c4;
+  puVar1[2] = in_register_000205c8;
+  puVar1[3] = in_vr124;
+  puVar1 = (undefined4 *)(in_r12 - 0x30U & 0xfffffff0);
+  *puVar1 = in_register_000205d0;
+  puVar1[1] = in_register_000205d4;
+  puVar1[2] = in_register_000205d8;
+  puVar1[3] = in_vr125;
+  puVar1 = (undefined4 *)(in_r12 - 0x20U & 0xfffffff0);
+  *puVar1 = in_register_000205e0;
+  puVar1[1] = in_register_000205e4;
+  puVar1[2] = in_register_000205e8;
+  puVar1[3] = in_vr126;
+  puVar1 = (undefined4 *)(in_r12 - 0x10U & 0xfffffff0);
+  *puVar1 = in_register_000205f0;
+  puVar1[1] = in_register_000205f4;
+  puVar1[2] = in_register_000205f8;
+  puVar1[3] = in_vr127;
+  return;
 }
 
 
@@ -269,132 +1886,108 @@ void __restvmx(void)
 
 // 82D02A74  __restvmx_71  (line unknown)
 
-/* WARNING: Control flow encountered bad instruction data */
-
 void __restvmx_71(void)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  return;
 }
 
 
 // 82D02B94  __restvmx_107  (line unknown)
 
-/* WARNING: Control flow encountered bad instruction data */
-
 void __restvmx_107(void)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  return;
 }
 
 
 // 82D02BB4  __restvmx_111  (line unknown)
 
-/* WARNING: Control flow encountered bad instruction data */
-
 void __restvmx_111(void)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  return;
 }
 
 
 // 82D02BBC  __restvmx_112  (line unknown)
 
-/* WARNING: Control flow encountered bad instruction data */
-
 void __restvmx_112(void)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  return;
 }
 
 
 // 82D02BD4  __restvmx_115  (line unknown)
 
-/* WARNING: Control flow encountered bad instruction data */
-
 void __restvmx_115(void)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  return;
 }
 
 
 // 82D02BEC  __restvmx_118  (line unknown)
 
-/* WARNING: Control flow encountered bad instruction data */
-
 void __restvmx_118(void)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  return;
 }
 
 
 // 82D02BF4  __restvmx_119  (line unknown)
 
-/* WARNING: Control flow encountered bad instruction data */
-
 void __restvmx_119(void)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  return;
+}
+
+
+// 82D02BFC  __restvmx_120  (line unknown)
+
+void __restvmx_120(void)
+
+{
+  return;
 }
 
 
 // 82D02C04  __restvmx_121  (line unknown)
 
-/* WARNING: Control flow encountered bad instruction data */
-
 void __restvmx_121(void)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  return;
 }
 
 
 // 82D02C0C  __restvmx_122  (line unknown)
 
-/* WARNING: Control flow encountered bad instruction data */
-
 void __restvmx_122(void)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  return;
 }
 
 
 // 82D02C14  __restvmx_123  (line unknown)
 
-/* WARNING: Control flow encountered bad instruction data */
-
 void __restvmx_123(void)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  return;
 }
 
 
 // 82D02C1C  __restvmx_124  (line unknown)
 
-/* WARNING: Control flow encountered bad instruction data */
-
 void __restvmx_124(void)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  return;
 }
 

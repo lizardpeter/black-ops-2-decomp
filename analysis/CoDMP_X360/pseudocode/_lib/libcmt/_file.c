@@ -118,7 +118,7 @@ void _lock_file2(int _Index,void *_File)
 void _unlock_file(FILE *_File)
 
 {
-  if (((FILE *)0x82ec6937 < _File) && (_File < (FILE *)0x82ec6b99)) {
+  if (((FILE *)((int)&DAT_82ec6930 + 7U) < _File) && (_File < (FILE *)0x82ec6b99)) {
     _File->_flag = _File->_flag & 0xffff7fff;
     _unlock(((int)&_File[0x3e89cb6]._base >> 5) + 0x10);
     return;

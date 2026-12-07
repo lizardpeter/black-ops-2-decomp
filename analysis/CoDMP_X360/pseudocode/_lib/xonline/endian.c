@@ -16,17 +16,15 @@ void _Bind_CBaseEndianBuffer__QAAXPAEKKH_Z
 }
 
 
-// 82B81250  SeekTo  (line unknown)
+// 82B81250  ?SeekTo@CBaseEndianBuffer@@QAAJK@Z  (line unknown)
 
-/* public: long __cdecl CBaseEndianBuffer::SeekTo(unsigned long) */
-
-long __thiscall CBaseEndianBuffer::SeekTo(CBaseEndianBuffer *this,ulong param_1)
+undefined8 _SeekTo_CBaseEndianBuffer__QAAJK_Z(int param_1,uint param_2)
 
 {
-  if (*(uint *)(this + 8) < param_1) {
-    return -0x7fe7dfff;
+  if (*(uint *)(param_1 + 8) < param_2) {
+    return 0xffffffff80182001;
   }
-  *(ulong *)(this + 0xc) = param_1;
+  *(uint *)(param_1 + 0xc) = param_2;
   return 0;
 }
 
@@ -116,151 +114,129 @@ undefined8 _WriteBytes_CBaseEndianBuffer__QAAJPAEK_Z(int *param_1,void *param_2,
 }
 
 
-// 82B81418  WriteWords  (line unknown)
+// 82B81418  ?WriteWords@CBaseEndianBuffer@@QAAJPAGK@Z  (line unknown)
 
-/* public: long __cdecl CBaseEndianBuffer::WriteWords(unsigned short *,unsigned long) */
-
-long __thiscall CBaseEndianBuffer::WriteWords(CBaseEndianBuffer *this,ushort *param_1,ulong param_2)
+undefined8 _WriteWords_CBaseEndianBuffer__QAAJPAGK_Z(int *param_1,int param_2,longlong param_3)
 
 {
   ushort *puVar1;
-  ushort *puVar2;
-  ushort uVar3;
-  longlong lVar4;
+  ushort uVar2;
   
-  lVar4 = (longlong)(int)param_2;
-  if ((uint)(*(int *)(this + 8) - *(int *)(this + 0xc)) < param_2 << 1) {
-    return -0x7ff8ff86;
+  if ((uint)(param_1[2] - param_1[3]) < (uint)((int)param_3 << 1)) {
+    return 0xffffffff8007007a;
   }
-  if (param_2 != 0) {
-    puVar1 = (ushort *)(*(int *)(this + 0xc) + *(int *)this + -2);
-    puVar2 = param_1 + -1;
+  if ((int)param_3 != 0) {
+    puVar1 = (ushort *)(param_1[3] + *param_1 + -2);
+    param_2 = param_2 + -2;
     do {
-      if (*(int *)(this + 0x10) == 0) {
-        uVar3 = puVar2[1];
+      if (param_1[4] == 0) {
+        uVar2 = *(ushort *)(param_2 + 2);
       }
       else {
-        uVar3 = puVar2[1] << 8 | puVar2[1] >> 8;
+        uVar2 = *(ushort *)(param_2 + 2) << 8 | *(ushort *)(param_2 + 2) >> 8;
       }
-      puVar2 = puVar2 + 1;
+      param_2 = param_2 + 2;
       puVar1 = puVar1 + 1;
-      *puVar1 = uVar3;
-      *(int *)(this + 0xc) = *(int *)(this + 0xc) + 2;
-      lVar4 = lVar4 + -1;
-    } while (lVar4 != 0);
+      *puVar1 = uVar2;
+      param_1[3] = param_1[3] + 2;
+      param_3 = param_3 + -1;
+    } while (param_3 != 0);
   }
   return 0;
 }
 
 
-// 82B81498  WriteDwords  (line unknown)
+// 82B81498  ?WriteDwords@CBaseEndianBuffer@@QAAJPAKK@Z  (line unknown)
 
-/* public: long __cdecl CBaseEndianBuffer::WriteDwords(unsigned long *,unsigned long) */
-
-long __thiscall CBaseEndianBuffer::WriteDwords(CBaseEndianBuffer *this,ulong *param_1,ulong param_2)
+undefined8 _WriteDwords_CBaseEndianBuffer__QAAJPAKK_Z(int *param_1,int param_2,longlong param_3)
 
 {
-  uint uVar1;
-  ulong *puVar2;
-  ulong *puVar3;
-  ulong uVar4;
-  longlong lVar5;
+  uint *puVar1;
+  uint uVar2;
   
-  lVar5 = (longlong)(int)param_2;
-  if ((uint)(*(int *)(this + 8) - *(int *)(this + 0xc)) < param_2 << 2) {
-    return -0x7ff8ff86;
+  if ((uint)(param_1[2] - param_1[3]) < (uint)((int)param_3 << 2)) {
+    return 0xffffffff8007007a;
   }
-  if (param_2 != 0) {
-    puVar2 = (ulong *)(*(int *)(this + 0xc) + *(int *)this + -4);
-    puVar3 = param_1 + -1;
+  if ((int)param_3 != 0) {
+    puVar1 = (uint *)(param_1[3] + *param_1 + -4);
+    param_2 = param_2 + -4;
     do {
-      if (*(int *)(this + 0x10) == 0) {
-        uVar4 = puVar3[1];
+      if (param_1[4] == 0) {
+        uVar2 = *(uint *)(param_2 + 4);
       }
       else {
-        uVar1 = puVar3[1];
-        uVar4 = uVar1 << 0x18 | (uVar1 & 0xff00) << 8 | uVar1 >> 8 & 0xff00 | uVar1 >> 0x18;
+        uVar2 = *(uint *)(param_2 + 4);
+        uVar2 = uVar2 << 0x18 | (uVar2 & 0xff00) << 8 | uVar2 >> 8 & 0xff00 | uVar2 >> 0x18;
       }
-      puVar3 = puVar3 + 1;
-      puVar2 = puVar2 + 1;
-      *puVar2 = uVar4;
-      *(int *)(this + 0xc) = *(int *)(this + 0xc) + 4;
-      lVar5 = lVar5 + -1;
-    } while (lVar5 != 0);
+      param_2 = param_2 + 4;
+      puVar1 = puVar1 + 1;
+      *puVar1 = uVar2;
+      param_1[3] = param_1[3] + 4;
+      param_3 = param_3 + -1;
+    } while (param_3 != 0);
   }
   return 0;
 }
 
 
-// 82B81520  WriteQwords  (line unknown)
+// 82B81520  ?WriteQwords@CBaseEndianBuffer@@QAAJPA_KK@Z  (line unknown)
 
-/* public: long __cdecl CBaseEndianBuffer::WriteQwords(unsigned __int64 *,unsigned long) */
-
-long __thiscall
-CBaseEndianBuffer::WriteQwords(CBaseEndianBuffer *this,__uint64 *param_1,ulong param_2)
+undefined8 _WriteQwords_CBaseEndianBuffer__QAAJPA_KK_Z(int *param_1,int param_2,longlong param_3)
 
 {
-  __uint64 *p_Var1;
+  ulonglong *puVar1;
   ulonglong uVar2;
-  __uint64 _Var3;
-  __uint64 *p_Var4;
-  longlong lVar5;
   uint local_10;
   uint uStack_c;
   
-  lVar5 = (longlong)(int)param_2;
-  if ((uint)(*(int *)(this + 8) - *(int *)(this + 0xc)) < param_2 << 3) {
-    return -0x7ff8ff86;
+  if ((uint)(param_1[2] - param_1[3]) < (uint)((int)param_3 << 3)) {
+    return 0xffffffff8007007a;
   }
-  if (param_2 != 0) {
-    p_Var1 = (__uint64 *)(*(int *)(this + 0xc) + *(int *)this + -8);
-    p_Var4 = param_1 + -1;
+  if ((int)param_3 != 0) {
+    puVar1 = (ulonglong *)(param_1[3] + *param_1 + -8);
+    param_2 = param_2 + -8;
     do {
-      if (*(int *)(this + 0x10) == 0) {
-        _Var3 = p_Var4[1];
+      if (param_1[4] == 0) {
+        uVar2 = *(ulonglong *)(param_2 + 8);
       }
       else {
-        uVar2 = p_Var4[1];
+        uVar2 = *(ulonglong *)(param_2 + 8);
         uStack_c = (uint)uVar2;
         local_10 = (uint)(uVar2 >> 0x20);
-        _Var3 = ((uVar2 & 0xff) << 0x18 |
+        uVar2 = ((uVar2 & 0xff) << 0x18 |
                 (uVar2 & 0xff00) << 8 |
                 (ulonglong)(uStack_c >> 8) & 0xff00 | (ulonglong)(uStack_c >> 0x18)) << 0x20 |
                 ((ulonglong)local_10 & 0xff) << 0x18 |
                 ((ulonglong)local_10 & 0xff00) << 8 |
                 (ulonglong)(local_10 >> 8) & 0xff00 | (ulonglong)(local_10 >> 0x18);
       }
-      p_Var4 = p_Var4 + 1;
-      p_Var1 = p_Var1 + 1;
-      *p_Var1 = _Var3;
-      *(int *)(this + 0xc) = *(int *)(this + 0xc) + 8;
-      lVar5 = lVar5 + -1;
-    } while (lVar5 != 0);
+      param_2 = param_2 + 8;
+      puVar1 = puVar1 + 1;
+      *puVar1 = uVar2;
+      param_1[3] = param_1[3] + 8;
+      param_3 = param_3 + -1;
+    } while (param_3 != 0);
   }
   return 0;
 }
 
 
-// 82B815D0  AppendBytes  (line unknown)
+// 82B815D0  ?AppendBytes@CBaseEndianBuffer@@QAAJK@Z  (line unknown)
 
-/* public: long __cdecl CBaseEndianBuffer::AppendBytes(unsigned long) */
-
-long __thiscall CBaseEndianBuffer::AppendBytes(CBaseEndianBuffer *this,ulong param_1)
+undefined8 _AppendBytes_CBaseEndianBuffer__QAAJK_Z(int param_1,uint param_2)
 
 {
-  if ((uint)(*(int *)(this + 8) - *(int *)(this + 0xc)) < param_1) {
-    return -0x7ff8ff86;
+  if ((uint)(*(int *)(param_1 + 8) - *(int *)(param_1 + 0xc)) < param_2) {
+    return 0xffffffff8007007a;
   }
-  *(ulong *)(this + 0xc) = *(int *)(this + 0xc) + param_1;
+  *(uint *)(param_1 + 0xc) = *(int *)(param_1 + 0xc) + param_2;
   return 0;
 }
 
 
-// 82B81608  GetByte  (line unknown)
+// 82B81608  ?GetByte@CBaseEndianBuffer@@QAAJPAE@Z  (line unknown)
 
-/* public: long __cdecl CBaseEndianBuffer::GetByte(unsigned char *) */
-
-long __thiscall CBaseEndianBuffer::GetByte(CBaseEndianBuffer *this,uchar *param_1)
+longlong _GetByte_CBaseEndianBuffer__QAAJPAE_Z(undefined8 param_1,void *param_2)
 
 {
   longlong lVar1;
@@ -268,11 +244,11 @@ long __thiscall CBaseEndianBuffer::GetByte(CBaseEndianBuffer *this,uchar *param_
   void *local_1c [3];
   
   local_20 = 1;
-  lVar1 = _GetPointerAndAdvance_CBaseEndianBuffer__IAAJPAPAEPAK_Z(this,local_1c,&local_20);
+  lVar1 = _GetPointerAndAdvance_CBaseEndianBuffer__IAAJPAPAEPAK_Z(param_1,local_1c,&local_20);
   if (-1 < lVar1) {
-    memcpy(param_1,local_1c[0],local_20);
+    memcpy(param_2,local_1c[0],local_20);
   }
-  return (long)lVar1;
+  return lVar1;
 }
 
 

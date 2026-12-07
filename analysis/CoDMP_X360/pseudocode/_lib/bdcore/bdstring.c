@@ -46,36 +46,73 @@ void __0bdString__QAA_ABV0__Z(int *param_1,int *param_2)
 }
 
 
-// 82D2D560  getLength  (line unknown)
+// 82D2D560  ?getLength@bdString@@QBAIXZ  (line unknown)
 
-/* public: unsigned int __cdecl bdString::getLength(void)const  */
-
-uint __thiscall bdString::getLength(bdString *this)
+undefined4 _getLength_bdString__QBAIXZ(int *param_1)
 
 {
-  return *(uint *)(*(int *)this + -8);
+  return *(undefined4 *)(*param_1 + -8);
 }
 
 
-// 82D2D570  allocateBuffer  (line unknown)
+// 82D2D570  ?allocateBuffer@bdString@@IAAXI@Z  (line unknown)
 
-/* protected: void __cdecl bdString::allocateBuffer(unsigned int) */
-
-void __thiscall bdString::allocateBuffer(bdString *this,uint param_1)
+void _allocateBuffer_bdString__IAAXI_Z(undefined8 param_1,longlong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29(this,param_1);
+  undefined4 *puVar1;
+  undefined4 *puVar2;
+  ulonglong uVar3;
+  longlong lVar4;
+  
+  puVar1 = (undefined4 *)__savegprlr_29();
+  uVar3 = (param_2 + 1U & 0xffffffff) >> 6;
+  if ((param_2 + 1U & 0x3f) != 0) {
+    uVar3 = uVar3 + 1;
+  }
+  lVar4 = (uVar3 & 0x3ffffff) * 0x40;
+  puVar2 = (undefined4 *)_allocate_bdMemory__SAPAXI_Z(lVar4 + 0xc);
+  puVar2[2] = (int)lVar4;
+  *puVar2 = 1;
+  puVar2[1] = (int)param_2;
+  *puVar1 = puVar2 + 3;
+  __restgprlr_29();
+  return;
 }
 
 
 // 82D2D5C8  ??0bdString@@QAA@QBD@Z  (line unknown)
+// global PTR_DAT_82ec7d00 82ec7d00 HighGlobal undefined * (4)
+// global DAT_82ec7cf0 register:0000005c HighGlobal int (4)
 
-void __0bdString__QAA_QBD_Z(void)
+void __0bdString__QAA_QBD_Z(undefined8 param_1,longlong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  ulonglong uVar1;
+  undefined4 *puVar2;
+  char *pcVar5;
+  longlong lVar3;
+  ulonglong uVar4;
+  
+  puVar2 = (undefined4 *)__savegprlr_29();
+  lVar3 = param_2;
+  do {
+    pcVar5 = (char *)lVar3;
+    lVar3 = lVar3 + 1;
+  } while (*pcVar5 != '\0');
+  uVar4 = (lVar3 - param_2) - 1;
+  uVar1 = uVar4 & 0xffffffff;
+  if (uVar1 == 0) {
+    *PTR_DAT_82ec7d00 = 0;
+    *puVar2 = &DAT_82ec7cfc;
+    DAT_82ec7cf0 = DAT_82ec7cf0 + 1;
+  }
+  else {
+    _allocateBuffer_bdString__IAAXI_Z(puVar2,uVar1);
+    memcpy((void *)*puVar2,(void *)param_2,(int)uVar4 + 1);
+  }
+  __restgprlr_29(puVar2);
+  return;
 }
 
 

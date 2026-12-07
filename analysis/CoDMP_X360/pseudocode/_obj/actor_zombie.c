@@ -49,12 +49,22 @@ void Actor_Zombie_Scripted_Finish(actor_t *param_1,ai_state_t param_2)
 
 
 // 828298E0  ?Actor_Zombie_Scripted_Think@@YI?AW4actor_think_result_t@@PAUactor_t@@@Z  (line unknown)
+// global DAT_839f352c 839f352c HighGlobal int (4)
 
-void _Actor_Zombie_Scripted_Think__YI_AW4actor_think_result_t__PAUactor_t___Z(void)
+undefined8 _Actor_Zombie_Scripted_Think__YI_AW4actor_think_result_t__PAUactor_t___Z(int param_1)
 
 {
-                    /* WARNING: Subroutine does not return */
+  undefined8 uVar1;
+  
   PIXBeginNamedEvent_Copy_NoVarArgs(0xffffffffffffffff,0xffffffff8211cb50);
+  _PROFC_BeginEntry__YAXXZ();
+  _BG_Actor_UpdateAnimationState__YAXW4LocalClientNum_t__PBUentityState_s__PAUactorInfo_t___Z
+            (0xffffffffffffffff,*(undefined4 *)(param_1 + 4),
+             (longlong)((param_1 - DAT_839f352c) / 0x2720) * 0x4f4 + -0x7c61ee48);
+  uVar1 = _Actor_ScriptedAnim_Think__YI_AW4actor_think_result_t__PAUactor_t___Z(param_1);
+  _PROFC_EndEntry__YAXXZ();
+  PIXEndNamedEvent();
+  return uVar1;
 }
 
 
@@ -72,11 +82,21 @@ bool Actor_Zombie_Custom_Start(actor_t *param_1,ai_state_t param_2)
 
 
 // 82829978  ?Actor_Zombie_Custom_Think@@YI?AW4actor_think_result_t@@PAUactor_t@@@Z  (line unknown)
+// global DAT_839f352c 839f352c HighGlobal int (4)
 
-void _Actor_Zombie_Custom_Think__YI_AW4actor_think_result_t__PAUactor_t___Z(void)
+undefined8 _Actor_Zombie_Custom_Think__YI_AW4actor_think_result_t__PAUactor_t___Z(int param_1)
 
 {
-                    /* WARNING: Subroutine does not return */
+  undefined8 uVar1;
+  
   PIXBeginNamedEvent_Copy_NoVarArgs(0xffffffffffffffff,0xffffffff8211cb60);
+  _PROFC_BeginEntry__YAXXZ();
+  _BG_Actor_UpdateAnimationState__YAXW4LocalClientNum_t__PBUentityState_s__PAUactorInfo_t___Z
+            (0xffffffffffffffff,*(undefined4 *)(param_1 + 4),
+             (longlong)((param_1 - DAT_839f352c) / 0x2720) * 0x4f4 + -0x7c61ee48);
+  uVar1 = _Actor_CustomAnim_Think__YI_AW4actor_think_result_t__PAUactor_t___Z(param_1);
+  _PROFC_EndEntry__YAXXZ();
+  PIXEndNamedEvent();
+  return uVar1;
 }
 

@@ -361,7 +361,7 @@ undefined8 _ClientConnect__YAPBDW4ClientNum_t__G_Z(uint param_1,short param_2)
   *(undefined4 *)(local_10 + 0x541c) = 0xffffffff;
   *(undefined4 *)(local_10 + 0x54e0) = 0x3f800000;
   _G_InitGentity__YAXPAUgentity_t___Z(ppgVar5);
-  *(undefined1 *)(iVar6 + -0x7c155ace) = 0;
+  (&DAT_83eaa532)[iVar6] = 0;
   (&DAT_83eaa514)[uVar1 * 199] = local_10;
   ___AssignToSmallerType_E__YAXAAEH_Z(iVar6 + -0x7c155b4d,uStack00000014);
   ___AssignToSmallerType_W4ClientNum_t____YAXAAW4ClientNum_t__H_Z(local_10 + 0x1a0,uStack00000014);
@@ -1081,13 +1081,81 @@ void _G_GetPlayerVehicleViewOrigin_Internal__YAXPBUplayerState_s__AATvec3_t___Z
 
 // 826661F0  ?G_Player3rdPersonVehicle_ThirdPersonViewTrace@@YAMPBUgentity_t@@ABTvec3_t@@1HAAT2@_N3@Z  (line unknown)
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Restarted to delay deadcode elimination for space: stack */
 
-void _G_Player3rdPersonVehicle_ThirdPersonViewTrace__YAMPBUgentity_t__ABTvec3_t__1HAAT2__N3_Z(void)
+double _G_Player3rdPersonVehicle_ThirdPersonViewTrace__YAMPBUgentity_t__ABTvec3_t__1HAAT2__N3_Z
+                 (undefined4 *param_1,undefined4 param_2,undefined4 *param_3,undefined4 param_4,
+                 undefined4 *param_5,char param_6,char param_7)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  double dVar1;
+  undefined4 *puStack00000014;
+  undefined4 uStack0000001c;
+  undefined4 *puStack00000024;
+  undefined4 uStack0000002c;
+  undefined4 *puStack00000034;
+  char cStack0000003f;
+  char cStack00000047;
+  undefined4 local_c0;
+  undefined4 uStack_bc;
+  undefined4 uStack_b8;
+  undefined4 uStack_b4;
+  float local_b0;
+  char local_95;
+  undefined1 auStack_80 [8];
+  float afStack_78 [2];
+  undefined1 auStack_70 [40];
+  undefined4 local_48;
+  undefined1 auStack_40 [40];
+  float *local_18;
+  
+  local_c0 = 0;
+  uStack_bc = 0;
+  uStack_b8 = 0;
+  uStack_b4 = 0;
+  local_48 = *param_1;
+  puStack00000014 = param_1;
+  uStack0000001c = param_2;
+  puStack00000024 = param_3;
+  uStack0000002c = param_4;
+  puStack00000034 = param_5;
+  cStack0000003f = param_6;
+  cStack00000047 = param_7;
+  __0col_context_t__QAA_XZ(auStack_70);
+  _G_TraceCapsule__YAXPAUtrace_t__ABTvec3_t__111HHAAUcol_context_t___Z
+            (&local_c0,uStack0000001c,0xffffffff82065be4,0xffffffff82065bf0,puStack00000024,local_48
+             ,uStack0000002c,auStack_70);
+  if ((cStack00000047 == '\0') && (local_95 != '\0')) {
+    _Vec3Sub__YAXABTvec3_t__0AAT1__Z(puStack00000024,uStack0000001c,auStack_40);
+    _Vec3NormalizeFast__YAXAATvec3_t___Z(auStack_40);
+    _Vec3Add__YAXABTvec3_t__0AAT1__Z(uStack0000001c,auStack_40,puStack00000034);
+    dVar1 = 0.0;
+  }
+  else if (local_b0 == 1.0) {
+    *puStack00000034 = *puStack00000024;
+    puStack00000034[1] = puStack00000024[1];
+    puStack00000034[2] = puStack00000024[2];
+    dVar1 = (double)local_b0;
+  }
+  else {
+    _G_Player3rdPersonVehicle_TraceCalcEndpos__YAXABTvec3_t__0MAAT1__Z
+              ((double)local_b0,uStack0000001c,puStack00000024);
+    if (cStack0000003f == '\0') {
+      _Vec3Copy__YAXABTvec3_t__AAT1__Z(auStack_80,puStack00000034);
+      dVar1 = (double)local_b0;
+    }
+    else {
+      local_18 = afStack_78;
+      afStack_78[0] = afStack_78[0] + (1.0 - local_b0) * 32.0;
+      _G_TraceCapsule__YAXPAUtrace_t__ABTvec3_t__111HHAAUcol_context_t___Z
+                (&local_c0,uStack0000001c,0xffffffff82065be4,0xffffffff82065bf0,auStack_80,local_48,
+                 uStack0000002c,auStack_70);
+      _G_Player3rdPersonVehicle_TraceCalcEndpos__YAXABTvec3_t__0MAAT1__Z
+                ((double)local_b0,uStack0000001c,auStack_80);
+      dVar1 = (double)local_b0;
+    }
+  }
+  return dVar1;
 }
 
 

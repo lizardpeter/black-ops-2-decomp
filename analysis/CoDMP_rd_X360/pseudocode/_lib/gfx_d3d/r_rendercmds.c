@@ -804,20 +804,51 @@ void _R_ToggleSmpFrameCmd__YAXI_Z(undefined4 param_1)
 
 
 // 832AD6F0  ?RB_RemoteScreen_PrepareFramebuffer@@YAXXZ  (line unknown)
-// global DAT_857e2828 857e2828 HighGlobal int (4)
 // global __security_cookie 834f0250 HighGlobal uintptr_t (4)
+// global DAT_857e2828 857e2828 HighGlobal int (4)
+// global r_remotescreen_renderlastframe 857e5ac8 HighGlobal dvar_t * (4)
+// global DAT_857e2834 857e2834 HighGlobal byte (1)
+// global DAT_85aeb270 register:0000002c HighGlobal uint (4)
+// global DAT_857e2730 857e2730 HighGlobal undefined4 (4)
 
 /* WARNING: Removing unreachable block (ram,0x832ad730) */
 
 void _RB_RemoteScreen_PrepareFramebuffer__YAXXZ(void)
 
 {
+  char cVar1;
+  undefined4 local_30;
+  undefined4 local_2c;
+  undefined4 local_28;
+  undefined4 local_24;
+  byte local_20;
+  uintptr_t local_1c;
+  undefined4 local_18;
+  
+  local_1c = __security_cookie;
   if (DAT_857e2828 != 0) {
     PIXBeginNamedEvent_Copy_NoVarArgs(0xffffffffffffffff,0xffffffff822b8ca0);
-                    /* WARNING: Subroutine does not return */
+    local_18 = 0;
     _PROFC_BeginEntry__YAXXZ();
+    _R_InitGlobalCmdBufState__YAXXZ();
+    _R_SetRenderTargetSize__YAXPAUGfxCmdBufSourceState__E_Z(0xffffffff85ae9b30,2);
+    _R_SetRenderTarget__YAXUGfxCmdBufContext__E_Z(0x85ae9b3085aeb780,2);
+    local_30 = 0;
+    local_2c = 0;
+    local_28 = 0;
+    local_24 = 0x3f800000;
+    _R_ClearScreen__YAXPAUGfxCmdBufState__EABTvec4_t__MEPBUGfxViewport___Z
+              (0,0xffffffff85aeb780,0xbf,&local_30,0xffffffff82000000,0,0);
+    cVar1 = _Dvar_GetBool__YA_NPBUdvar_t___Z(r_remotescreen_renderlastframe);
+    if ((cVar1 != '\0') && (local_20 = DAT_857e2834, DAT_857e2834 != 0)) {
+      DAT_85aeb270 = (uint)DAT_857e2834 << 0x18 | 0x800062;
+      _RB_FullScreenFilter__YAXPBUMaterial___Z(DAT_857e2730);
+    }
+    _R_ShutdownCmdBufState__YAXPAUGfxCmdBufState___Z(0xffffffff85aeb780);
+    _PROFC_EndEntry__YAXXZ();
+    PIXEndNamedEvent();
   }
-  __security_check_cookie(__security_cookie);
+  __security_check_cookie(local_1c);
   return;
 }
 
@@ -846,17 +877,14 @@ void _R_AbortRenderCommands__YAXXZ(void)
 }
 
 
-// 832AD900  R_BeginClientCmdList2D  (line unknown)
+// 832AD900  ?R_BeginClientCmdList2D@@YAXXZ  (line unknown)
 // global frontEndDataOut 85866200 HighGlobal GfxBackEndData * (4)
 // global DAT_85866204 85866204 HighGlobal int * (4)
 // ptradd PTRADD 85866200 983228 1
 // ptradd PTRADD 85866200 983232 1
 // ptradd PTRADD 85866204 1 4
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* void __cdecl R_BeginClientCmdList2D(void) */
-
-void R_BeginClientCmdList2D(void)
+void _R_BeginClientCmdList2D__YAXXZ(void)
 
 {
   *(int *)(*(int *)(frontEndDataOut + 0xf00c0) + *(int *)(frontEndDataOut + 0xf00bc) * 0xc60 + 0x780
@@ -2724,23 +2752,19 @@ void _CopyPoolTextToCmd__YAXPBDHHHPAUGfxCmdDrawText2D___Z
 }
 
 
-// 832B0EC8  R_AddCmdDrawConsoleTextTypewriterFXInternal  (line unknown)
+// 832B0EC8  ?R_AddCmdDrawConsoleTextTypewriterFXInternal@@YAXPBDHHHPAUFont_s@@MMMMABTvec4_t@@HHHHH@Z  (line unknown)
 
-/* void __cdecl R_AddCmdDrawConsoleTextTypewriterFXInternal(char const *,int,int,int,struct Font_s
-   *,float,float,float,float,union vec4_t const &,int,int,int,int,int) */
-
-void R_AddCmdDrawConsoleTextTypewriterFXInternal
-               (char *param_1,int param_2,int param_3,int param_4,Font_s *param_5,float param_6,
-               float param_7,float param_8,float param_9,vec4_t *param_10,int param_11,int param_12,
-               int param_13,int param_14,int param_15)
+void _R_AddCmdDrawConsoleTextTypewriterFXInternal__YAXPBDHHHPAUFont_s__MMMMABTvec4_t__HHHHH_Z
+               (double param_1,double param_2,double param_3,double param_4,undefined4 param_5,
+               undefined4 param_6,undefined4 param_7,undefined4 param_8,undefined4 param_9)
 
 {
   int iVar1;
-  char *pcStack00000014;
-  int iStack0000001c;
-  int iStack00000024;
-  int iStack0000002c;
-  Font_s *pFStack00000034;
+  undefined4 uStack00000014;
+  undefined4 uStack0000001c;
+  undefined4 uStack00000024;
+  undefined4 uStack0000002c;
+  undefined4 uStack00000034;
   float fStack0000003c;
   float fStack00000044;
   float fStack0000004c;
@@ -2750,18 +2774,18 @@ void R_AddCmdDrawConsoleTextTypewriterFXInternal
   undefined4 in_stack_0000007c;
   undefined4 in_stack_00000084;
   
-  pcStack00000014 = param_1;
-  iStack0000001c = param_2;
-  iStack00000024 = param_3;
-  iStack0000002c = param_4;
-  pFStack00000034 = param_5;
-  fStack0000003c = param_6;
-  fStack00000044 = param_7;
-  fStack0000004c = param_8;
-  fStack00000054 = param_9;
+  fStack0000003c = (float)param_1;
+  fStack00000044 = (float)param_2;
+  fStack0000004c = (float)param_3;
+  fStack00000054 = (float)param_4;
+  uStack00000014 = param_5;
+  uStack0000001c = param_6;
+  uStack00000024 = param_7;
+  uStack0000002c = param_8;
+  uStack00000034 = param_9;
   iVar1 = _AddBaseDrawConsoleTextCmd__YAPAUGfxCmdDrawText2D__PBDHHHPAUFont_s__MMMMABTvec4_t__H_Z
-                    ((double)param_6,(double)param_7,(double)param_8,(double)param_9,param_1,param_2
-                     ,param_3,param_4,param_5,param_10,param_11);
+                    ((double)fStack0000003c,(double)fStack00000044,(double)fStack0000004c,
+                     (double)fStack00000054,param_5,param_6,param_7,param_8,param_9);
   if (iVar1 != 0) {
     *(uint *)(iVar1 + 0x30) = *(uint *)(iVar1 + 0x30) | 0x880;
     *(undefined4 *)(iVar1 + 0x40) = in_stack_0000006c;

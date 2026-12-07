@@ -2241,15 +2241,25 @@ void _MatrixMultiply43__YAXQBTvec3_t__0QAT1__Z(float *param_1,float *param_2,flo
 
 // 829501C0  ?MatrixMultiply44@@YAXQBTvec4_t@@0QAT1@@Z  (line unknown)
 
-/* WARNING: Control flow encountered bad instruction data */
-
 void _MatrixMultiply44__YAXQBTvec4_t__0QAT1__Z(uint param_1,uint param_2,uint param_3)
 
 {
+  undefined1 (*pauVar1) [16];
+  undefined1 (*pauVar2) [16];
+  undefined1 (*pauVar3) [16];
+  undefined1 (*pauVar4) [16];
+  uint uVar5;
+  undefined4 *puVar6;
+  uint uVar7;
+  undefined1 auVar8 [16];
+  undefined1 auVar9 [16];
+  undefined1 auVar10 [16];
+  undefined1 auVar11 [16];
   undefined8 in_r0;
-  char cVar1;
-  undefined1 in_vs32 [16];
-  undefined1 in_vs42 [16];
+  char cVar12;
+  undefined4 uVar13;
+  undefined4 uVar14;
+  uint uVar15;
   uint uStack00000014;
   uint uStack0000001c;
   uint uStack00000024;
@@ -2258,23 +2268,83 @@ void _MatrixMultiply44__YAXQBTvec4_t__0QAT1__Z(uint param_1,uint param_2,uint pa
   uStack0000001c = param_2;
   uStack00000024 = param_3;
   if (((param_1 & 0xf) != 0) &&
-     (cVar1 = Assert_MyHandler(0xffffffff820d9e64,0x6df,0,0xffffffff820da214,0xffffffff8200143a),
-     cVar1 == '\0')) {
+     (cVar12 = Assert_MyHandler(0xffffffff820d9e64,0x6df,0,0xffffffff820da214,0xffffffff8200143a),
+     cVar12 == '\0')) {
     trapWord(0x1f,in_r0,0x16);
   }
   if (((uStack0000001c & 0xf) != 0) &&
-     (cVar1 = Assert_MyHandler(0xffffffff820d9e64,0x6e0,0,0xffffffff820da1f8,0xffffffff8200143a),
-     cVar1 == '\0')) {
+     (cVar12 = Assert_MyHandler(0xffffffff820d9e64,0x6e0,0,0xffffffff820da1f8,0xffffffff8200143a),
+     cVar12 == '\0')) {
     trapWord(0x1f,in_r0,0x16);
   }
   if (((uStack00000024 & 0xf) != 0) &&
-     (cVar1 = Assert_MyHandler(0xffffffff820d9e64,0x6e1,0,0xffffffff820da1dc,0xffffffff8200143a),
-     cVar1 == '\0')) {
+     (cVar12 = Assert_MyHandler(0xffffffff820d9e64,0x6e1,0,0xffffffff820da1dc,0xffffffff8200143a),
+     cVar12 == '\0')) {
     trapWord(0x1f,in_r0,0x16);
   }
-  altv207_13(in_vs32,in_vs42);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  pauVar1 = (undefined1 (*) [16])(uStack00000014 & 0xfffffff0);
+  pauVar2 = (undefined1 (*) [16])(uStack00000014 + 0x10 & 0xfffffff0);
+  pauVar3 = (undefined1 (*) [16])(uStack00000014 + 0x20 & 0xfffffff0);
+  pauVar4 = (undefined1 (*) [16])(uStack00000014 + 0x30 & 0xfffffff0);
+  uVar15 = *(uint *)((uStack0000001c & 0xfffffff0) + 0xc);
+  uVar5 = uStack0000001c + 0x20 & 0xfffffff0;
+  uVar14 = *(undefined4 *)(uVar5 + 0xc);
+  uVar13 = *(undefined4 *)((uStack0000001c + 0x30 & 0xfffffff0) + 0xc);
+  uVar7 = *(uint *)((uStack0000001c + 0x10 & 0xfffffff0) + 0xc) | uVar15;
+  uVar15 = uVar15 | *(uint *)(uVar5 + 8) | *(uint *)((uStack0000001c & 0xfffffff0) + 8);
+  vectorDotProduct4FloatingPoint(*pauVar1,ZEXT816(0) << 0x40);
+  vectorDotProduct4FloatingPoint(*pauVar1,ZEXT816(0) << 0x40);
+  vectorDotProduct4FloatingPoint(*pauVar1,ZEXT816(0) << 0x40);
+  auVar8._0_4_ = uVar15;
+  auVar8._4_4_ = uVar7;
+  auVar8._8_4_ = uVar14;
+  auVar8._12_4_ = uVar13;
+  vectorDotProduct4FloatingPoint(*pauVar1,auVar8);
+  vectorDotProduct4FloatingPoint(*pauVar2,ZEXT816(0) << 0x40);
+  vectorDotProduct4FloatingPoint(*pauVar2,ZEXT816(0) << 0x40);
+  vectorDotProduct4FloatingPoint(*pauVar2,ZEXT816(0) << 0x40);
+  auVar9._0_4_ = uVar15;
+  auVar9._4_4_ = uVar7;
+  auVar9._8_4_ = uVar14;
+  auVar9._12_4_ = uVar13;
+  vectorDotProduct4FloatingPoint(*pauVar2,auVar9);
+  vectorDotProduct4FloatingPoint(*pauVar3,ZEXT816(0) << 0x40);
+  vectorDotProduct4FloatingPoint(*pauVar3,ZEXT816(0) << 0x40);
+  vectorDotProduct4FloatingPoint(*pauVar3,ZEXT816(0) << 0x40);
+  auVar10._0_4_ = uVar15;
+  auVar10._4_4_ = uVar7;
+  auVar10._8_4_ = uVar14;
+  auVar10._12_4_ = uVar13;
+  vectorDotProduct4FloatingPoint(*pauVar3,auVar10);
+  vectorDotProduct4FloatingPoint(*pauVar4,ZEXT816(0) << 0x40);
+  vectorDotProduct4FloatingPoint(*pauVar4,ZEXT816(0) << 0x40);
+  vectorDotProduct4FloatingPoint(*pauVar4,ZEXT816(0) << 0x40);
+  auVar11._0_4_ = uVar15;
+  auVar11._4_4_ = uVar7;
+  auVar11._8_4_ = uVar14;
+  auVar11._12_4_ = uVar13;
+  vectorDotProduct4FloatingPoint(*pauVar4,auVar11);
+  puVar6 = (undefined4 *)(uStack00000024 & 0xfffffff0);
+  *puVar6 = 0;
+  puVar6[1] = 0;
+  puVar6[2] = 0;
+  puVar6[3] = 0;
+  puVar6 = (undefined4 *)(uStack00000024 + 0x10 & 0xfffffff0);
+  *puVar6 = 0;
+  puVar6[1] = 0;
+  puVar6[2] = 0;
+  puVar6[3] = 0;
+  puVar6 = (undefined4 *)(uStack00000024 + 0x20 & 0xfffffff0);
+  *puVar6 = 0;
+  puVar6[1] = 0;
+  puVar6[2] = 0;
+  puVar6[3] = 0;
+  puVar6 = (undefined4 *)(uStack00000024 + 0x30 & 0xfffffff0);
+  *puVar6 = 0;
+  puVar6[1] = 0;
+  puVar6[2] = 0;
+  puVar6[3] = 0;
+  return;
 }
 
 
@@ -2310,33 +2380,62 @@ void _MatrixTranspose__YAXQBTvec3_t__QAT1__Z(undefined4 *param_1,undefined4 *par
 
 // 82950C48  ?MatrixTranspose44@@YAXQBTvec4_t@@QAT1@@Z  (line unknown)
 
-/* WARNING: Control flow encountered bad instruction data */
-
 void _MatrixTranspose44__YAXQBTvec4_t__QAT1__Z(uint param_1,uint param_2)
 
 {
+  undefined4 *puVar1;
+  uint *puVar2;
   undefined8 in_r0;
-  char cVar1;
-  undefined1 in_vs32 [16];
-  undefined1 in_vs42 [16];
+  char cVar3;
+  uint uVar4;
+  uint uVar5;
+  uint uVar6;
+  uint uVar7;
+  uint uVar8;
+  uint uVar9;
   uint uStack00000014;
   uint uStack0000001c;
   
   uStack00000014 = param_1;
   uStack0000001c = param_2;
   if (((param_1 & 0xf) != 0) &&
-     (cVar1 = Assert_MyHandler(0xffffffff820d9e64,0x73c,0,0xffffffff820da23c,0xffffffff8200143a),
-     cVar1 == '\0')) {
+     (cVar3 = Assert_MyHandler(0xffffffff820d9e64,0x73c,0,0xffffffff820da23c,0xffffffff8200143a),
+     cVar3 == '\0')) {
     trapWord(0x1f,in_r0,0x16);
   }
   if (((uStack0000001c & 0xf) != 0) &&
-     (cVar1 = Assert_MyHandler(0xffffffff820d9e64,0x73d,0,0xffffffff820da1dc,0xffffffff8200143a),
-     cVar1 == '\0')) {
+     (cVar3 = Assert_MyHandler(0xffffffff820d9e64,0x73d,0,0xffffffff820da1dc,0xffffffff8200143a),
+     cVar3 == '\0')) {
     trapWord(0x1f,in_r0,0x16);
   }
-  altv207_13(in_vs32,in_vs42);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  uVar8 = *(uint *)((uStack00000014 & 0xfffffff0) + 8);
+  uVar9 = *(uint *)((uStack00000014 & 0xfffffff0) + 0xc);
+  uVar7 = *(uint *)((uStack00000014 + 0x10 & 0xfffffff0) + 0xc);
+  uVar4 = uStack00000014 + 0x20 & 0xfffffff0;
+  uVar5 = *(uint *)(uVar4 + 8);
+  uVar6 = *(uint *)(uVar4 + 0xc);
+  uVar4 = *(uint *)((uStack00000014 + 0x30 & 0xfffffff0) + 0xc);
+  puVar1 = (undefined4 *)(uStack0000001c & 0xfffffff0);
+  *puVar1 = 0;
+  puVar1[1] = 0;
+  puVar1[2] = 0;
+  puVar1[3] = 0;
+  puVar1 = (undefined4 *)(uStack0000001c + 0x10 & 0xfffffff0);
+  *puVar1 = 0;
+  puVar1[1] = 0;
+  puVar1[2] = 0;
+  puVar1[3] = 0;
+  puVar1 = (undefined4 *)(uStack0000001c + 0x20 & 0xfffffff0);
+  *puVar1 = 0;
+  puVar1[1] = 0;
+  puVar1[2] = 0;
+  puVar1[3] = 0;
+  puVar2 = (uint *)(uStack0000001c + 0x30 & 0xfffffff0);
+  *puVar2 = uVar9 | uVar5 | uVar8;
+  puVar2[1] = uVar7 | uVar9;
+  puVar2[2] = uVar6;
+  puVar2[3] = uVar4;
+  return;
 }
 
 
@@ -2413,49 +2512,149 @@ void _MatrixInverseOrthogonal43__YAXQBTvec3_t__QAT1__Z(uint param_1,uint param_2
 
 // 829514C8  ?MatrixInverse44@@YAXQBTvec4_t@@QAT1@@Z  (line unknown)
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Restarted to delay deadcode elimination for space: stack */
 
 void _MatrixInverse44__YAXQBTvec4_t__QAT1__Z(uint param_1,uint param_2)
 
 {
+  undefined8 *puVar1;
+  undefined4 *puVar2;
+  undefined4 *puVar3;
+  undefined8 uVar4;
+  undefined8 uVar5;
+  undefined8 uVar6;
+  undefined8 uVar7;
+  undefined8 uVar8;
+  undefined8 uVar9;
   undefined8 in_r0;
-  char cVar1;
-  undefined1 in_vs32 [16];
-  undefined1 in_vs42 [16];
+  char cVar11;
+  uint uVar10;
+  undefined4 uVar12;
+  undefined4 uVar13;
+  undefined4 uVar14;
   uint uStack00000014;
   uint uStack0000001c;
+  undefined1 auStack_1c0 [32];
+  undefined4 uStack_1a0;
+  undefined4 uStack_19c;
+  undefined4 uStack_198;
+  undefined4 uStack_194;
+  undefined4 uStack_190;
+  undefined4 uStack_18c;
+  undefined4 uStack_188;
+  undefined4 uStack_184;
+  undefined4 uStack_180;
+  undefined4 uStack_17c;
+  undefined4 uStack_178;
+  undefined4 uStack_174;
+  undefined1 auStack_130 [112];
+  undefined1 local_c0 [16];
+  undefined1 auStack_b0 [32];
+  undefined4 local_90;
+  undefined4 uStack_8c;
+  undefined4 uStack_88;
+  undefined4 uStack_84;
+  undefined4 local_80;
+  undefined4 uStack_7c;
+  undefined4 uStack_78;
+  undefined4 uStack_74;
+  undefined4 local_70;
+  undefined4 uStack_6c;
+  undefined4 uStack_68;
+  undefined4 uStack_64;
   
   uStack00000014 = param_1;
   uStack0000001c = param_2;
   if (((param_1 & 0xf) != 0) &&
-     (cVar1 = Assert_MyHandler(0xffffffff820d9e64,0x793,0,0xffffffff820da27c,0xffffffff8200143a),
-     cVar1 == '\0')) {
+     (cVar11 = Assert_MyHandler(0xffffffff820d9e64,0x793,0,0xffffffff820da27c,0xffffffff8200143a),
+     cVar11 == '\0')) {
     trapWord(0x1f,in_r0,0x16);
   }
   if (((uStack0000001c & 0xf) != 0) &&
-     (cVar1 = Assert_MyHandler(0xffffffff820d9e64,0x794,0,0xffffffff820da260,0xffffffff8200143a),
-     cVar1 == '\0')) {
+     (cVar11 = Assert_MyHandler(0xffffffff820d9e64,0x794,0,0xffffffff820da260,0xffffffff8200143a),
+     cVar11 == '\0')) {
     trapWord(0x1f,in_r0,0x16);
   }
-  altv207_13(in_vs32,in_vs42);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  uVar4 = *(undefined8 *)(uStack00000014 & 0xfffffff0);
+  uVar5 = ((undefined8 *)(uStack00000014 & 0xfffffff0))[1];
+  puVar1 = (undefined8 *)(uStack00000014 + 0x10 & 0xfffffff0);
+  uStack_1a0 = *(undefined4 *)puVar1;
+  uStack_19c = *(undefined4 *)((int)puVar1 + 4);
+  uVar6 = *puVar1;
+  uStack_198 = *(undefined4 *)(puVar1 + 1);
+  uStack_194 = *(undefined4 *)((int)puVar1 + 0xc);
+  uVar7 = puVar1[1];
+  puVar1 = (undefined8 *)(uStack00000014 + 0x20 & 0xfffffff0);
+  uStack_190 = *(undefined4 *)puVar1;
+  uStack_18c = *(undefined4 *)((int)puVar1 + 4);
+  uVar8 = *puVar1;
+  uStack_188 = *(undefined4 *)(puVar1 + 1);
+  uStack_184 = *(undefined4 *)((int)puVar1 + 0xc);
+  uVar9 = puVar1[1];
+  puVar2 = (undefined4 *)(uStack00000014 + 0x30 & 0xfffffff0);
+  uStack_180 = *puVar2;
+  uStack_17c = puVar2[1];
+  uStack_178 = puVar2[2];
+  uStack_174 = puVar2[3];
+  memcpy(auStack_1c0,local_c0,0x10);
+  uVar10 = _XMMatrixInverse__YA_AU_XMMATRIX__PAU__vector4__U1__Z
+                     (auStack_130,auStack_b0,uVar4,uVar5,uVar6,uVar7,uVar8,uVar9);
+  puVar2 = (undefined4 *)(uVar10 & 0xfffffff0);
+  uVar12 = puVar2[1];
+  uVar13 = puVar2[2];
+  uVar14 = puVar2[3];
+  puVar3 = (undefined4 *)(uStack0000001c & 0xfffffff0);
+  *puVar3 = *puVar2;
+  puVar3[1] = uVar12;
+  puVar3[2] = uVar13;
+  puVar3[3] = uVar14;
+  puVar2 = (undefined4 *)(uStack0000001c + 0x10 & 0xfffffff0);
+  *puVar2 = local_90;
+  puVar2[1] = uStack_8c;
+  puVar2[2] = uStack_88;
+  puVar2[3] = uStack_84;
+  puVar2 = (undefined4 *)(uStack0000001c + 0x20 & 0xfffffff0);
+  *puVar2 = local_80;
+  puVar2[1] = uStack_7c;
+  puVar2[2] = uStack_78;
+  puVar2[3] = uStack_74;
+  puVar2 = (undefined4 *)(uStack0000001c + 0x30 & 0xfffffff0);
+  *puVar2 = local_70;
+  puVar2[1] = uStack_6c;
+  puVar2[2] = uStack_68;
+  puVar2[3] = uStack_64;
+  return;
 }
 
 
 // 829517D0  ?MatrixTransformVector44@@YAXABTvec4_t@@QBT1@AAT1@@Z  (line unknown)
 
-/* WARNING: Control flow encountered bad instruction data */
-
-void _MatrixTransformVector44__YAXABTvec4_t__QBT1_AAT1__Z(void)
+void _MatrixTransformVector44__YAXABTvec4_t__QBT1_AAT1__Z(uint param_1,uint param_2,uint param_3)
 
 {
-  undefined1 in_vs32 [16];
-  undefined1 in_vs43 [16];
+  undefined1 (*pauVar1) [16];
+  uint uVar2;
+  undefined4 *puVar3;
+  undefined1 auVar4 [16];
+  uint uVar5;
   
-  altv207_13(in_vs32,in_vs43);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  pauVar1 = (undefined1 (*) [16])(param_1 & 0xfffffff0);
+  uVar5 = *(uint *)((param_2 & 0xfffffff0) + 0xc);
+  uVar2 = param_2 + 0x20 & 0xfffffff0;
+  vectorDotProduct4FloatingPoint(*pauVar1,ZEXT816(0) << 0x40);
+  vectorDotProduct4FloatingPoint(*pauVar1,ZEXT816(0) << 0x40);
+  vectorDotProduct4FloatingPoint(*pauVar1,ZEXT816(0) << 0x40);
+  auVar4._0_4_ = uVar5 | *(uint *)(uVar2 + 8) | *(uint *)((param_2 & 0xfffffff0) + 8);
+  auVar4._4_4_ = *(uint *)((param_2 + 0x10 & 0xfffffff0) + 0xc) | uVar5;
+  auVar4._8_4_ = *(undefined4 *)(uVar2 + 0xc);
+  auVar4._12_4_ = *(undefined4 *)((param_2 + 0x30 & 0xfffffff0) + 0xc);
+  vectorDotProduct4FloatingPoint(*pauVar1,auVar4);
+  puVar3 = (undefined4 *)(param_3 & 0xfffffff0);
+  *puVar3 = 0;
+  puVar3[1] = 0;
+  puVar3[2] = 0;
+  puVar3[3] = 0;
+  return;
 }
 
 
@@ -5192,12 +5391,10 @@ void _NearestPitchAndYawOnPlane__YAXABTvec3_t__0AAT1__Z
 }
 
 
-// 829586A0  Rand_Init  (line unknown)
-// global DAT_834caaa8 834caaa8 HighGlobal int (4)
+// 829586A0  ?Rand_Init@@YAXH@Z  (line unknown)
+// global DAT_834caaa8 834caaa8 HighGlobal undefined4 (4)
 
-/* void __cdecl Rand_Init(int) */
-
-void Rand_Init(int param_1)
+void _Rand_Init__YAXH_Z(undefined4 param_1)
 
 {
   DAT_834caaa8 = param_1;
@@ -5205,15 +5402,12 @@ void Rand_Init(int param_1)
 }
 
 
-// 829586B8  GetRandSeed  (line unknown)
+// 829586B8  ?GetRandSeed@@YAPAIXZ  (line unknown)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* unsigned int * __cdecl GetRandSeed(void) */
-
-uint * GetRandSeed(void)
+undefined8 _GetRandSeed__YAPAIXZ(void)
 
 {
-  return &DAT_834caaa8;
+  return 0xffffffff834caaa8;
 }
 
 

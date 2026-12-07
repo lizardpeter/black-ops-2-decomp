@@ -109,11 +109,50 @@ LAB_8306ec84:
 
 // 8306EE28  XSessionModify  (line unknown)
 
-void XSessionModify(void)
+void XSessionModify(undefined8 param_1,ulonglong param_2,undefined4 param_3,undefined4 param_4,
+                   ulonglong param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  ulonglong uVar1;
+  int iVar3;
+  longlong lVar2;
+  undefined4 local_50 [4];
+  undefined4 local_40;
+  undefined4 local_3c;
+  undefined4 local_38;
+  undefined4 local_34;
+  
+  uVar1 = __savegprlr_27();
+  if ((uVar1 & 0xffffffff) == 0) {
+    RtlRip(0xffffffff820dc1b8,0xffffffff82220164,0);
+  }
+  if (((param_2 & 0x200) == 0) || ((param_2 & 0x800) == 0)) {
+    uVar1 = XamSessionRefObjByHandle(uVar1,local_50);
+    if (uVar1 == 0) {
+      local_3c = (undefined4)param_2;
+      local_40 = local_50[0];
+      local_38 = param_3;
+      local_34 = param_4;
+      iVar3 = XMsgStartIORequest(0xfb,0xb0018,param_5,&local_40,0x10);
+      if (iVar3 < 0) {
+        uVar1 = 0x65b;
+      }
+      else if ((param_5 & 0xffffffff) == 0) {
+        lVar2 = RtlGetLastError();
+        uVar1 = -(ulonglong)(lVar2 != 0) & 0x65b;
+      }
+      else {
+        uVar1 = 0x3e5;
+      }
+      ObDereferenceObject(local_50[0]);
+    }
+  }
+  else {
+    RtlRip(0,0,0xffffffff822200f0);
+    uVar1 = 0x57;
+  }
+  __restgprlr_27(uVar1);
+  return;
 }
 
 
@@ -157,31 +196,142 @@ ulonglong XSessionDelete(ulonglong param_1,ulonglong param_2)
 
 // 8306F008  XSessionJoinRemote  (line unknown)
 
-void XSessionJoinRemote(void)
+void XSessionJoinRemote(undefined8 param_1,ulonglong param_2,ulonglong param_3,ulonglong param_4,
+                       ulonglong param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_26();
+  ulonglong uVar1;
+  int iVar3;
+  longlong lVar2;
+  undefined4 local_60 [4];
+  undefined4 local_50;
+  undefined4 local_4c;
+  undefined4 local_48;
+  undefined4 local_44;
+  undefined4 local_40;
+  
+  uVar1 = __savegprlr_26();
+  if ((uVar1 & 0xffffffff) == 0) {
+    RtlRip(0xffffffff820dc17c,0xffffffff82220164,0);
+  }
+  if ((param_3 & 0xffffffff) == 0) {
+    RtlRip(0xffffffff820dc17c,0xffffffff8221a294,0);
+  }
+  if ((param_4 & 0xffffffff) == 0) {
+    RtlRip(0xffffffff820dc17c,0xffffffff8222017c,0);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    RtlRip(0xffffffff820dc17c,0xffffffff82220170,0);
+  }
+  uVar1 = XamSessionRefObjByHandle(uVar1,local_60);
+  if (uVar1 == 0) {
+    local_4c = (undefined4)param_2;
+    local_48 = (undefined4)param_3;
+    local_44 = 0;
+    local_40 = (undefined4)param_4;
+    local_50 = local_60[0];
+    iVar3 = XMsgStartIORequest(0xfb,0xb0012,param_5,&local_50,0x14);
+    if (iVar3 < 0) {
+      uVar1 = 0x65b;
+    }
+    else if ((param_5 & 0xffffffff) == 0) {
+      lVar2 = RtlGetLastError();
+      uVar1 = -(ulonglong)(lVar2 != 0) & 0x65b;
+    }
+    else {
+      uVar1 = 0x3e5;
+    }
+    ObDereferenceObject(local_60[0]);
+  }
+  __restgprlr_26(uVar1);
+  return;
 }
 
 
 // 8306F140  XSessionLeaveRemote  (line unknown)
 
-void XSessionLeaveRemote(void)
+void XSessionLeaveRemote(undefined8 param_1,undefined4 param_2,ulonglong param_3,ulonglong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  ulonglong uVar1;
+  int iVar3;
+  longlong lVar2;
+  undefined4 local_60 [4];
+  undefined4 local_50;
+  undefined4 local_4c;
+  undefined4 local_48;
+  undefined4 local_44;
+  undefined4 local_40;
+  
+  uVar1 = __savegprlr_27();
+  if ((uVar1 & 0xffffffff) == 0) {
+    RtlRip(0xffffffff820dc190,0xffffffff82220164,0);
+  }
+  if ((param_3 & 0xffffffff) == 0) {
+    RtlRip(0xffffffff820dc190,0xffffffff8221a294,0);
+  }
+  uVar1 = XamSessionRefObjByHandle(uVar1,local_60);
+  if (uVar1 == 0) {
+    local_48 = (undefined4)param_3;
+    local_44 = 0;
+    local_40 = 0;
+    local_50 = local_60[0];
+    local_4c = param_2;
+    iVar3 = XMsgStartIORequest(0xfb,0xb0013,param_4,&local_50,0x14);
+    if (iVar3 < 0) {
+      uVar1 = 0x65b;
+    }
+    else if ((param_4 & 0xffffffff) == 0) {
+      lVar2 = RtlGetLastError();
+      uVar1 = -(ulonglong)(lVar2 != 0) & 0x65b;
+    }
+    else {
+      uVar1 = 0x3e5;
+    }
+    ObDereferenceObject(local_60[0]);
+  }
+  __restgprlr_27(uVar1);
+  return;
 }
 
 
 // 8306F238  XSessionStart  (line unknown)
 
-void XSessionStart(void)
+void XSessionStart(undefined8 param_1,undefined4 param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  ulonglong uVar1;
+  int iVar3;
+  longlong lVar2;
+  undefined4 local_40 [4];
+  undefined4 local_30;
+  undefined4 local_2c;
+  undefined8 local_28;
+  
+  uVar1 = __savegprlr_29();
+  if ((uVar1 & 0xffffffff) == 0) {
+    RtlRip(0xffffffff820dc1c8,0xffffffff82220164,0);
+  }
+  uVar1 = XamSessionRefObjByHandle(uVar1,local_40);
+  if (uVar1 == 0) {
+    local_28 = 0;
+    local_30 = local_40[0];
+    local_2c = param_2;
+    iVar3 = XMsgStartIORequest(0xfb,0xb0014,param_3,&local_30,0x10);
+    if (iVar3 < 0) {
+      uVar1 = 0x65b;
+    }
+    else if ((param_3 & 0xffffffff) == 0) {
+      lVar2 = RtlGetLastError();
+      uVar1 = -(ulonglong)(lVar2 != 0) & 0x65b;
+    }
+    else {
+      uVar1 = 0x3e5;
+    }
+    ObDereferenceObject(local_40[0]);
+  }
+  __restgprlr_29(uVar1);
+  return;
 }
 
 
@@ -225,10 +375,59 @@ ulonglong XSessionEnd(ulonglong param_1,ulonglong param_2)
 
 // 8306F3E8  XSessionSearchByID  (line unknown)
 
-void XSessionSearchByID(void)
+void XSessionSearchByID(undefined8 param_1,ulonglong param_2,ulonglong param_3,ulonglong param_4,
+                       ulonglong param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_26();
+  undefined8 in_r0;
+  undefined8 uVar1;
+  int iVar3;
+  longlong lVar2;
+  uint *puVar4;
+  ulonglong uVar5;
+  undefined4 local_50;
+  undefined8 local_4c;
+  uint local_44;
+  undefined4 *local_40;
+  
+  uVar1 = __savegprlr_26();
+  if (3 < (param_2 & 0xffffffff)) {
+    RtlRip(0xffffffff822201a0,0xffffffff822200b4,0);
+  }
+  if ((param_3 & 0xffffffff) == 0) {
+    RtlRip(0xffffffff822201a0,0xffffffff8222018c,0);
+  }
+  puVar4 = (uint *)param_3;
+  if ((0x535 < *puVar4) && ((param_4 & 0xffffffff) != 0)) {
+    local_50 = (undefined4)param_2;
+    local_40 = (undefined4 *)param_4;
+    *local_40 = 0;
+    local_40[1] = 0;
+    local_44 = *puVar4;
+    local_4c = uVar1;
+    iVar3 = XMsgStartIORequest(0xfb,0xb001b,param_5,&local_50,0x14);
+    if (-1 < iVar3) {
+      if ((param_5 & 0xffffffff) == 0) {
+        lVar2 = RtlGetLastError();
+        uVar5 = -(ulonglong)(lVar2 != 0) & 0x65b;
+      }
+      else {
+        uVar5 = 0x3e5;
+      }
+      goto LAB_8306f4d0;
+    }
+    if (iVar3 != -0x7feaadf9) {
+      uVar5 = 0x65b;
+      goto LAB_8306f4d0;
+    }
+    if (0x535 < *puVar4) {
+      trapWord(0x1f,in_r0,0x19);
+    }
+  }
+  uVar5 = 0x7a;
+  *puVar4 = 0x536;
+LAB_8306f4d0:
+  __restgprlr_26(uVar5);
+  return;
 }
 

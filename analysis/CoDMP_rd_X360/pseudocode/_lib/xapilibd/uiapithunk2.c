@@ -23,3 +23,13 @@ void XShowMarketplaceDownloadItemsUI(void)
   return;
 }
 
+
+// 83058BE8  XShowRequiredGameVoiceChannelUI  (line unknown)
+
+void XShowRequiredGameVoiceChannelUI(void)
+
+{
+  XamShowGameVoiceChannelUI(1);
+  return;
+}
+

@@ -782,7 +782,7 @@ LAB_82a31f78:
   82A31FBC  7D6419AE             stbx r11,r4,r3
   82A31FC0  4E800020             blr
 
-; 82A31FC8  Memcard_CheckOngoingTasks  (line unknown)
+; 82A31FC8  ?Memcard_CheckOngoingTasks@@YAXXZ  (line unknown)
   82A31FC8  7D8802A6             mfspr r12,LR
   82A31FCC  9181FFF8             stw r12,-0x8(r1)
   82A31FD0  9421FFA0             stwu r1,-0x60(r1)

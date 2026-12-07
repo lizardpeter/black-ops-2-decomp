@@ -21,39 +21,37 @@ undefined4 _LUI_CoD_GetChecksum__YAIXZ(void)
 }
 
 
-// 82EFB5A8  LUI_CoD_DoesChecksumMatch  (line unknown)
+// 82EFB5A8  ?LUI_CoD_DoesChecksumMatch@@YA_NI@Z  (line unknown)
 // global lui_checksum_enabled 8432194c HighGlobal dvar_t * (4)
-// global DAT_85622170 85622170 HighGlobal uint (4)
+// global DAT_85622170 85622170 HighGlobal int (4)
 
-/* bool __cdecl LUI_CoD_DoesChecksumMatch(unsigned int) */
-
-bool LUI_CoD_DoesChecksumMatch(uint param_1)
+undefined4 _LUI_CoD_DoesChecksumMatch__YA_NI_Z(int param_1)
 
 {
   char cVar1;
-  bool bVar2;
-  uint uStack00000014;
+  int iStack00000014;
+  undefined4 local_10;
   
-  uStack00000014 = param_1;
+  iStack00000014 = param_1;
   cVar1 = _Dvar_GetBool__YA_NPBUdvar_t___Z(lui_checksum_enabled);
   if (cVar1 == '\0') {
-    bVar2 = true;
+    local_10 = 1;
   }
   else {
     cVar1 = _Com_GameMode_IsMode__YA_NW4eGameModes___Z(5);
     if (cVar1 == '\0') {
-      if ((uStack00000014 == DAT_85622170) || (uStack00000014 == 0x30a5f3)) {
-        bVar2 = true;
+      if ((iStack00000014 == DAT_85622170) || (iStack00000014 == 0x30a5f3)) {
+        local_10 = 1;
       }
       else {
-        bVar2 = false;
+        local_10 = 0;
       }
     }
     else {
-      bVar2 = true;
+      local_10 = 1;
     }
   }
-  return bVar2;
+  return local_10;
 }
 
 
@@ -150,10 +148,36 @@ undefined4 LUI_CoD_GetRawFile(char *param_1)
 
 // 82EFB810  LUI_CoD_DebugReader  (line unknown)
 
-void LUI_CoD_DebugReader(void)
+void LUI_CoD_DebugReader(undefined8 param_1,uint *param_2,undefined4 *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
+  uint uVar1;
+  uint uVar2;
+  int iVar5;
+  ulonglong uVar3;
+  undefined8 uVar4;
+  char cVar6;
+  
   __savegprlr_28();
+  *param_3 = 4;
+  iVar5 = _LUI_CoD_GetDebugSymbolsZipFile_LUI__YAPAXXZ();
+  if (iVar5 == 0) {
+    uVar3 = 0xffffffff82194580;
+  }
+  else {
+    uVar1 = *param_2;
+    uVar2 = param_2[1];
+    uVar4 = _LUI_CoD_GetDebugSymbolsZipFileSize_LUI__YAIXZ();
+    cVar6 = _Com_ExtractFileFromZipArchive__YA_NPBEIPBDPAEIPAI_Z
+                      (iVar5,uVar4,uVar2,uVar1,0x20000,param_3);
+    if (cVar6 == '\0') {
+      uVar3 = 0xffffffff82194580;
+    }
+    else {
+      uVar3 = (ulonglong)*param_2;
+    }
+  }
+  __restgprlr_28(uVar3);
+  return;
 }
 

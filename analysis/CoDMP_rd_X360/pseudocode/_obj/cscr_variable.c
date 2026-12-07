@@ -1894,9 +1894,9 @@ void _Scr_StopThread__YAXW4scriptInstance_t__I_Z(int param_1,int param_2)
   }
   _Scr_ClearThread__YAXW4scriptInstance_t__I_Z(iStack00000014,iStack0000001c);
   *(short *)((&gScrVarGlob)[iStack00000014 * 0x80] + iStack0000001c * 8 + 2) =
-       (short)*(undefined4 *)(&DAT_84e6f61c + iStack00000014 * 0x74);
-  _AddRefToObject__YAXW4scriptInstance_t__I_Z
-            (iStack00000014,*(undefined4 *)(&DAT_84e6f61c + iStack00000014 * 0x74));
+       (short)(&DAT_84e6f61c)[iStack00000014 * 0x1d];
+  _AddRefToObject__YAXW4scriptInstance_t__I_Z(iStack00000014,(&DAT_84e6f61c)[iStack00000014 * 0x1d])
+  ;
   return;
 }
 
@@ -4466,7 +4466,7 @@ bool _Scr_IsThreadAlive__YAHW4scriptInstance_t__I_Z(int param_1,int param_2)
   
   iStack00000014 = param_1;
   iStack0000001c = param_2;
-  if ((*(int *)(&DAT_84e6f614 + param_1 * 0x74) == 0) &&
+  if (((&DAT_84e6f614)[param_1 * 0x1d] == 0) &&
      (cVar3 = Assert_MyHandler(0xffffffff82114230,0xc84,0,0xffffffff82112f80,0xffffffff82002b2c,
                                0xffffffff82112fa0), cVar3 == '\0')) {
     trapWord(0x1f,in_r0,0x16);
@@ -4816,11 +4816,53 @@ uint _Scr_EvalFieldObject__YAIW4scriptInstance_t__IPAUVariableValue___Z
 
 // 82B47C88  ?Scr_UnmatchingTypesError@@YAXW4scriptInstance_t@@PAUVariableValue@@1@Z  (line unknown)
 
-void _Scr_UnmatchingTypesError__YAXW4scriptInstance_t__PAUVariableValue__1_Z(void)
+void _Scr_UnmatchingTypesError__YAXW4scriptInstance_t__PAUVariableValue__1_Z
+               (undefined8 param_1,int *param_2,int *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  int iVar1;
+  int iVar2;
+  undefined *puVar3;
+  undefined *puVar4;
+  undefined8 in_r0;
+  int iVar7;
+  char cVar8;
+  undefined8 uVar5;
+  undefined8 uVar6;
+  undefined4 local_70;
+  
+  iVar7 = __savegprlr_29();
+  if (*(int *)(&DAT_84e6f608 + iVar7 * 0x74) == 0) {
+    iVar1 = *param_2;
+    iVar2 = *param_3;
+    _Scr_CastDebugString__YAXW4scriptInstance_t__PAUVariableValue___Z(iVar7,param_2);
+    _Scr_CastDebugString__YAXW4scriptInstance_t__PAUVariableValue___Z(iVar7,param_3);
+    if ((*param_2 != 2) &&
+       (cVar8 = Assert_MyHandler(0xffffffff82114230,0xd66,0,0xffffffff82116bb0,0xffffffff82002b2c,
+                                 0xffffffff82116bd0), cVar8 == '\0')) {
+      trapWord(0x1f,in_r0,0x16);
+    }
+    if ((*param_3 != 2) &&
+       (cVar8 = Assert_MyHandler(0xffffffff82114230,0xd67,0,0xffffffff82116b74,0xffffffff82002b2c,
+                                 0xffffffff82116b94), cVar8 == '\0')) {
+      trapWord(0x1f,in_r0,0x16);
+    }
+    puVar3 = (&var_typename)[iVar2];
+    puVar4 = (&var_typename)[iVar1];
+    uVar5 = _SL_ConvertToString__YAPBDI_Z(param_3[1]);
+    uVar6 = _SL_ConvertToString__YAPBDI_Z(param_2[1]);
+    local_70 = _va__YAPADPBDZZ(0xffffffff82116b3c,uVar6,uVar5,puVar4,puVar3);
+  }
+  else {
+    local_70 = 0;
+  }
+  _RemoveRefToValue__YAXW4scriptInstance_t__PAUVariableValue___Z(iVar7,param_2);
+  *param_2 = 0;
+  _RemoveRefToValue__YAXW4scriptInstance_t__PAUVariableValue___Z(iVar7,param_3);
+  *param_3 = 0;
+  _Scr_Error__YAXW4scriptInstance_t__PBD_N_Z(iVar7,local_70,0);
+  __restgprlr_29();
+  return;
 }
 
 

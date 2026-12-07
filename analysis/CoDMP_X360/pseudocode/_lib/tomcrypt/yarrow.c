@@ -43,11 +43,45 @@ undefined8 yarrow_start(ulonglong param_1)
 
 // 822B6FA0  yarrow_add_entropy  (line unknown)
 
-void yarrow_add_entropy(void)
+void yarrow_add_entropy(undefined8 param_1,undefined8 param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  int iVar1;
+  ulonglong uVar2;
+  FILE *pFVar3;
+  int iVar4;
+  undefined1 auStack_a0 [160];
+  
+  uVar2 = __savegprlr_27();
+  if ((uVar2 & 0xffffffff) == 0) {
+    pFVar3 = __iob_func();
+    fprintf(pFVar3 + 2,"LTC_ARGCHK \'%s\' failure on line %d of file %s\n",0xffffffff8225ad50,0x8c,
+            0xffffffff8225c4f4);
+  }
+  if ((param_3 & 0xffffffff) == 0) {
+    pFVar3 = __iob_func();
+    fprintf(pFVar3 + 2,"LTC_ARGCHK \'%s\' failure on line %d of file %s\n",0xffffffff8225c528,0x8d,
+            0xffffffff8225c4f4);
+  }
+  iVar1 = (int)param_3;
+  iVar4 = *(int *)(iVar1 + 4);
+  if (((-1 < iVar4) && (iVar4 < 0x20)) && ((&hash_descriptor)[iVar4 * 0x1a] != 0)) {
+    iVar4 = (**(code **)(&DAT_853b7a14 + iVar4 * 0x68))(auStack_a0);
+    if (iVar4 == 0) {
+      iVar4 = *(int *)(iVar1 + 4) * 0x68;
+      iVar4 = (**(code **)(&DAT_853b7a18 + iVar4))
+                        (auStack_a0,param_3 + 8,*(undefined4 *)(&DAT_853b79c8 + iVar4));
+      if ((iVar4 == 0) &&
+         (iVar4 = (**(code **)(&DAT_853b7a18 + *(int *)(iVar1 + 4) * 0x68))
+                            (auStack_a0,uVar2,param_2), iVar4 == 0)) {
+        (**(code **)(&DAT_853b7a1c + *(int *)(iVar1 + 4) * 0x68))(auStack_a0,param_3 + 8);
+      }
+    }
+    __restgprlr_27();
+    return;
+  }
+  __restgprlr_27(0xb);
+  return;
 }
 
 
@@ -91,11 +125,43 @@ undefined8 yarrow_ready(uint *param_1)
 
 // 822B7238  yarrow_read  (line unknown)
 
-void yarrow_read(void)
+void yarrow_read(undefined8 param_1,ulonglong param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  int iVar2;
+  FILE *pFVar3;
+  longlong lVar1;
+  undefined1 *puVar4;
+  ulonglong uVar5;
+  
+  iVar2 = __savegprlr_27();
+  if (iVar2 == 0) {
+    pFVar3 = __iob_func();
+    fprintf(pFVar3 + 2,"LTC_ARGCHK \'%s\' failure on line %d of file %s\n",0xffffffff8225ad5c,0xe6,
+            0xffffffff8225c4f4);
+  }
+  if ((param_3 & 0xffffffff) == 0) {
+    pFVar3 = __iob_func();
+    fprintf(pFVar3 + 2,"LTC_ARGCHK \'%s\' failure on line %d of file %s\n",0xffffffff8225c528,0xe7,
+            0xffffffff8225c4f4);
+  }
+  if (iVar2 == 0) {
+    pFVar3 = __iob_func();
+    fprintf(pFVar3 + 2,"LTC_ARGCHK \'%s\' failure on line %d of file %s\n",0xffffffff8225bc04,0x1a,
+            0xffffffff8225bbd0);
+  }
+  if ((param_2 & 0xffffffff) != 0) {
+    puVar4 = (undefined1 *)(iVar2 + -1);
+    uVar5 = param_2;
+    do {
+      puVar4 = puVar4 + 1;
+      *puVar4 = 0;
+      uVar5 = uVar5 - 1;
+    } while (uVar5 != 0);
+  }
+  lVar1 = ctr_encrypt(iVar2,iVar2,param_2,param_3 + 0x88);
+  __restgprlr_27(-(ulonglong)(lVar1 == 0) & param_2);
+  return;
 }
 
 
@@ -118,21 +184,77 @@ void yarrow_done(ulonglong param_1)
 
 // 822B7380  yarrow_export  (line unknown)
 
-void yarrow_export(void)
+void yarrow_export(undefined8 param_1,ulonglong param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  ulonglong uVar1;
+  FILE *pFVar2;
+  int iVar3;
+  uint *puVar4;
+  
+  uVar1 = __savegprlr_27();
+  if ((uVar1 & 0xffffffff) == 0) {
+    pFVar2 = __iob_func();
+    fprintf(pFVar2 + 2,"LTC_ARGCHK \'%s\' failure on line %d of file %s\n",0xffffffff8225ad5c,0x115,
+            0xffffffff8225c4f4);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    pFVar2 = __iob_func();
+    fprintf(pFVar2 + 2,"LTC_ARGCHK \'%s\' failure on line %d of file %s\n",0xffffffff8225b774,0x116,
+            0xffffffff8225c4f4);
+  }
+  if ((param_3 & 0xffffffff) == 0) {
+    pFVar2 = __iob_func();
+    fprintf(pFVar2 + 2,"LTC_ARGCHK \'%s\' failure on line %d of file %s\n",0xffffffff8225c528,0x117,
+            0xffffffff8225c4f4);
+  }
+  puVar4 = (uint *)param_2;
+  if (*puVar4 < 0x40) {
+    *puVar4 = 0x40;
+    __restgprlr_27(6);
+    return;
+  }
+  iVar3 = yarrow_read(uVar1,0x40,param_3);
+  if (iVar3 != 0x40) {
+    __restgprlr_27(9);
+    return;
+  }
+  *puVar4 = 0x40;
+  __restgprlr_27(0);
+  return;
 }
 
 
 // 822B7478  yarrow_import  (line unknown)
 
-void yarrow_import(void)
+void yarrow_import(undefined8 param_1,ulonglong param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  ulonglong uVar1;
+  FILE *pFVar2;
+  int iVar3;
+  
+  uVar1 = __savegprlr_27();
+  if ((uVar1 & 0xffffffff) == 0) {
+    pFVar2 = __iob_func();
+    fprintf(pFVar2 + 2,"LTC_ARGCHK \'%s\' failure on line %d of file %s\n",0xffffffff8225ad50,0x136,
+            0xffffffff8225c4f4);
+  }
+  if ((param_3 & 0xffffffff) == 0) {
+    pFVar2 = __iob_func();
+    fprintf(pFVar2 + 2,"LTC_ARGCHK \'%s\' failure on line %d of file %s\n",0xffffffff8225c528,0x137,
+            0xffffffff8225c4f4);
+  }
+  if ((param_2 & 0xffffffff) != 0x40) {
+    __restgprlr_27(0x10);
+    return;
+  }
+  iVar3 = yarrow_start(param_3);
+  if (iVar3 == 0) {
+    yarrow_add_entropy(uVar1,0x40,param_3);
+  }
+  __restgprlr_27();
+  return;
 }
 
 

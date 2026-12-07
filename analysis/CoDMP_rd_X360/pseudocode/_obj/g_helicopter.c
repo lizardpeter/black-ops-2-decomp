@@ -218,47 +218,141 @@ void _HELI_CancelAIMove__YAXPAUgentity_t___Z(int param_1)
 
 
 // 82692548  ?VEH_CheckForPredictedCrash@@YAXPAUgentity_t@@@Z  (line unknown)
+// global vehHelicopterLookaheadTime 83e78d8c HighGlobal dvar_t * (4)
+// global DAT_841bea10 841bea10 HighGlobal undefined2 (2)
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Restarted to delay deadcode elimination for space: stack */
 
-void _VEH_CheckForPredictedCrash__YAXPAUgentity_t___Z(void)
+void _VEH_CheckForPredictedCrash__YAXPAUgentity_t___Z(undefined4 *param_1)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  undefined8 in_r0;
+  char cVar1;
+  IMAGE_DOS_HEADER *pIVar2;
+  double dVar3;
+  undefined4 *puStack00000014;
+  undefined1 auStack_b0 [16];
+  undefined4 local_a0;
+  undefined4 uStack_9c;
+  undefined4 uStack_98;
+  undefined4 uStack_94;
+  float local_90;
+  float local_60;
+  int local_5c;
+  IMAGE_DOS_HEADER *local_58;
+  undefined1 auStack_50 [80];
+  
+  local_a0 = 0;
+  uStack_9c = 0;
+  uStack_98 = 0;
+  uStack_94 = 0;
+  puStack00000014 = param_1;
+  if ((param_1 == (undefined4 *)0x0) &&
+     (cVar1 = Assert_MyHandler(0xffffffff8206d5e4,0x81a,0,0xffffffff820030e8,0xffffffff8200143a),
+     cVar1 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if ((puStack00000014[0x5a] == 0) &&
+     (cVar1 = Assert_MyHandler(0xffffffff8206d5e4,0x81b,0,0xffffffff8206d5d4,0xffffffff8200143a),
+     cVar1 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  local_5c = puStack00000014[0x5a];
+  local_58 = (IMAGE_DOS_HEADER *)(local_5c + 0x1b0);
+  dVar3 = (double)_Dvar_GetFloat__YAMPBUdvar_t___Z(vehHelicopterLookaheadTime);
+  local_60 = (float)dVar3;
+  if ((local_60 != 0.0) &&
+     (((pIVar2 = local_58, *(float *)(local_58->e_program + 0x1c) != 0.0 ||
+       (*(float *)(local_58->e_program + 0x20) != 0.0)) ||
+      (pIVar2 = &IMAGE_DOS_HEADER_82000000, *(float *)(local_58->e_program + 0x24) != 0.0)))) {
+    _Vec3Mad__YAXABTvec3_t__M0AAT1__Z
+              ((double)local_60,local_58,pIVar2,local_58->e_program + 0x1c,auStack_b0);
+    __0col_context_t__QAA_XZ(auStack_50);
+    _G_TraceCapsule__YAXPAUtrace_t__ABTvec3_t__111HHAAUcol_context_t___Z
+              (&local_a0,local_58,local_58->e_program + 4,local_58->e_program + 0x10,auStack_b0,
+               *puStack00000014,puStack00000014[0x66],auStack_50);
+    if (local_90 < 1.0) {
+      _Scr_AddVector__YAXW4scriptInstance_t__ABTvec3_t___Z(0,&local_a0);
+      _Scr_AddVector__YAXW4scriptInstance_t__ABTvec3_t___Z(0,local_58->e_program + 0x1c);
+      _Scr_Notify__YAXPAUgentity_t__GI_Z(puStack00000014,DAT_841bea10,2);
+    }
+  }
+  return;
 }
 
 
 // 82692740  ?VEH_CheckForCrash@@YAXPAUgentity_t@@AATvec3_t@@@Z  (line unknown)
+// global DAT_841bea0e 841bea0e HighGlobal undefined2 (2)
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Restarted to delay deadcode elimination for space: stack */
 
-void _VEH_CheckForCrash__YAXPAUgentity_t__AATvec3_t___Z(void)
+void _VEH_CheckForCrash__YAXPAUgentity_t__AATvec3_t___Z(undefined4 *param_1,undefined4 param_2)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  undefined8 in_r0;
+  char cVar1;
+  undefined4 *puStack00000014;
+  undefined4 uStack0000001c;
+  undefined4 local_a0;
+  undefined4 uStack_9c;
+  undefined4 uStack_98;
+  undefined4 uStack_94;
+  float local_90;
+  int local_60;
+  int local_5c;
+  undefined1 auStack_50 [80];
+  
+  local_a0 = 0;
+  uStack_9c = 0;
+  uStack_98 = 0;
+  uStack_94 = 0;
+  puStack00000014 = param_1;
+  uStack0000001c = param_2;
+  if ((param_1 == (undefined4 *)0x0) &&
+     (cVar1 = Assert_MyHandler(0xffffffff8206d5e4,0x83a,0,0xffffffff820030e8,0xffffffff8200143a),
+     cVar1 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if ((puStack00000014[0x5a] == 0) &&
+     (cVar1 = Assert_MyHandler(0xffffffff8206d5e4,0x83b,0,0xffffffff8206d5d4,0xffffffff8200143a),
+     cVar1 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  local_60 = puStack00000014[0x5a];
+  local_5c = local_60 + 0x1b0;
+  if (((*(float *)(local_60 + 0x20c) != 0.0) || (*(float *)(local_60 + 0x210) != 0.0)) ||
+     (*(float *)(local_60 + 0x214) != 0.0)) {
+    __0col_context_t__QAA_XZ(auStack_50);
+    _G_TraceCapsule__YAXPAUtrace_t__ABTvec3_t__111HHAAUcol_context_t___Z
+              (&local_a0,local_5c,local_5c + 0x44,local_5c + 0x50,uStack0000001c,*puStack00000014,
+               puStack00000014[0x66],auStack_50);
+    if (local_90 < 1.0) {
+      _Scr_AddVector__YAXW4scriptInstance_t__ABTvec3_t___Z(0,&local_a0);
+      _Scr_AddVector__YAXW4scriptInstance_t__ABTvec3_t___Z(0,local_5c + 0x5c);
+      _Scr_Notify__YAXPAUgentity_t__GI_Z(puStack00000014,DAT_841bea0e,2);
+    }
+  }
+  return;
 }
 
 
-// 82692900  VEH_HandleHeliLockHeight  (line unknown)
+// 82692900  ?VEH_HandleHeliLockHeight@@YADPAUgentity_t@@@Z  (line unknown)
 // global DAT_834b1004 834b1004 HighGlobal float (4)
 
 /* WARNING: Heritage AFTER dead removal. Example location: s0xffffffb8 : 0x82692a88 */
 /* WARNING: Restarted to delay deadcode elimination for space: stack */
-/* char __cdecl VEH_HandleHeliLockHeight(struct gentity_t *) */
 
-char VEH_HandleHeliLockHeight(gentity_t *param_1)
+undefined1 _VEH_HandleHeliLockHeight__YADPAUgentity_t___Z(int param_1)
 
 {
   float fVar1;
   undefined8 in_r0;
   char cVar2;
-  gentity_t *pgStack00000014;
+  int iStack00000014;
   float local_5c;
   undefined1 auStack_50 [8];
   float fStack_48;
-  char local_44;
+  undefined1 local_44;
   float local_40;
   int local_3c;
   int local_38;
@@ -267,24 +361,24 @@ char VEH_HandleHeliLockHeight(gentity_t *param_1)
   float *local_2c;
   float *local_28;
   float local_24;
-  char cStack_19;
-  char cStack_11;
+  undefined1 uStack_19;
+  undefined1 uStack_11;
   
-  pgStack00000014 = param_1;
-  if ((param_1 == (gentity_t *)0x0) &&
+  iStack00000014 = param_1;
+  if ((param_1 == 0) &&
      (cVar2 = Assert_MyHandler(0xffffffff8206d5e4,0x855,0,0xffffffff820030e8,0xffffffff8200143a),
      cVar2 == '\0')) {
     trapWord(0x1f,in_r0,0x16);
   }
-  if ((*(int *)(pgStack00000014 + 0x168) == 0) &&
+  if ((*(int *)(iStack00000014 + 0x168) == 0) &&
      (cVar2 = Assert_MyHandler(0xffffffff8206d5e4,0x856,0,0xffffffff8206d5d4,0xffffffff8200143a),
      cVar2 == '\0')) {
     trapWord(0x1f,in_r0,0x16);
   }
-  local_3c = *(int *)(pgStack00000014 + 0x168);
+  local_3c = *(int *)(iStack00000014 + 0x168);
   local_34 = local_3c + 0x1b0;
   local_38 = _BG_GetVehicleDef__YAPBUVehicleDef__H_Z(*(undefined2 *)(local_3c + 0x2cc));
-  if (((*(ushort *)(pgStack00000014 + 0x90) & 2) == 0) &&
+  if (((*(ushort *)(iStack00000014 + 0x90) & 2) == 0) &&
      (cVar2 = Assert_MyHandler(0xffffffff8206d5e4,0x85c,0,0xffffffff8206d67c,0xffffffff8200143a),
      cVar2 == '\0')) {
     trapWord(0x1f,in_r0,0x16);
@@ -339,21 +433,21 @@ LAB_82692c68:
     if (4.0 < *(float *)(local_34 + 100)) {
       local_5c = 1.0;
     }
-    cStack_11 = (char)(int)(local_5c * -127.0);
-    local_44 = cStack_11;
+    uStack_11 = (undefined1)(int)(local_5c * -127.0);
+    local_44 = uStack_11;
   }
   else {
     if (*(float *)(local_34 + 100) < -4.0) {
       local_5c = 1.0;
     }
-    cStack_19 = (char)(int)(local_5c * 127.0);
-    local_44 = cStack_19;
+    uStack_19 = (undefined1)(int)(local_5c * 127.0);
+    local_44 = uStack_19;
   }
   return local_44;
 }
 
 
-// 82692D30  VEH_UpdateClientChopper  (line unknown)
+// 82692D30  ?VEH_UpdateClientChopper@@YAXPAUgentity_t@@@Z  (line unknown)
 // global vehHelicopterFreeLook 83e78d9c HighGlobal dvar_t * (4)
 // global vehHelicopterYawAltitudeControls 83e78dcc HighGlobal dvar_t * (4)
 // global vehHelicopterInvertUpDown 83e78d88 HighGlobal dvar_t * (4)
@@ -379,9 +473,7 @@ LAB_82692c68:
 // global vehHelicopterboundMapLowerRightY 83e78de4 HighGlobal dvar_t * (4)
 // global g_vehicleDebug 8400637c HighGlobal dvar_t * (4)
 
-/* void __cdecl VEH_UpdateClientChopper(struct gentity_t *) */
-
-void VEH_UpdateClientChopper(gentity_t *param_1)
+void _VEH_UpdateClientChopper__YAXPAUgentity_t___Z(int param_1)
 
 {
   int iVar1;
@@ -391,7 +483,7 @@ void VEH_UpdateClientChopper(gentity_t *param_1)
   char cVar5;
   int iVar4;
   double dVar6;
-  gentity_t *pgStack00000014;
+  int iStack00000014;
   undefined1 auStack_198 [16];
   undefined1 local_188 [4];
   float fStack_184;
@@ -403,10 +495,10 @@ void VEH_UpdateClientChopper(gentity_t *param_1)
   undefined4 uStack_148;
   undefined4 uStack_144;
   undefined1 auStack_140 [16];
-  vec3_t avStack_130 [16];
+  undefined1 auStack_130 [16];
   undefined1 auStack_120 [8];
   float fStack_118;
-  vec3_t local_110 [4];
+  undefined1 local_110 [4];
   undefined4 uStack_10c;
   undefined4 uStack_108;
   undefined1 auStack_100 [16];
@@ -415,7 +507,7 @@ void VEH_UpdateClientChopper(gentity_t *param_1)
   float fStack_e8;
   int local_e4;
   undefined1 local_e0;
-  char local_dc;
+  undefined1 local_dc;
   undefined1 local_db;
   char local_da;
   char local_d9;
@@ -460,27 +552,27 @@ void VEH_UpdateClientChopper(gentity_t *param_1)
   float *local_14;
   float *local_10;
   
-  local_dc = '\0';
+  local_dc = 0;
   local_db = 0;
   local_da = '\0';
   local_d9 = '\0';
-  pgStack00000014 = param_1;
-  if ((param_1 == (gentity_t *)0x0) &&
+  iStack00000014 = param_1;
+  if ((param_1 == 0) &&
      (cVar5 = Assert_MyHandler(0xffffffff8206d5e4,0x8a8,0,0xffffffff820030e8,0xffffffff8200143a),
      cVar5 == '\0')) {
     trapWord(0x1f,in_r0,0x16);
   }
-  if ((*(int *)(pgStack00000014 + 0x168) == 0) &&
+  if ((*(int *)(iStack00000014 + 0x168) == 0) &&
      (cVar5 = Assert_MyHandler(0xffffffff8206d5e4,0x8a9,0,0xffffffff8206d5d4,0xffffffff8200143a),
      cVar5 == '\0')) {
     trapWord(0x1f,in_r0,0x16);
   }
   uStack_10c = 0;
   uStack_108 = 0;
-  local_d8 = *(int *)(pgStack00000014 + 0x168);
+  local_d8 = *(int *)(iStack00000014 + 0x168);
   local_d0 = (float *)(local_d8 + 0x1b0);
   local_d4 = _BG_GetVehicleDef__YAPBUVehicleDef__H_Z(*(undefined2 *)(local_d8 + 0x2cc));
-  iVar4 = _VEH_GetSeatOccupantEntity__YAPAUgentity_t__PAU1_H_Z(pgStack00000014,0);
+  iVar4 = _VEH_GetSeatOccupantEntity__YAPAUgentity_t__PAU1_H_Z(iStack00000014,0);
   if (((iVar4 != 0) && (*(int *)(iVar4 + 0x154) != 0)) &&
      (*(int *)(*(int *)(iVar4 + 0x154) + 0x478) == 0)) {
     *(undefined4 *)(*(int *)(iVar4 + 0x154) + 0x56fc) = 0;
@@ -488,7 +580,7 @@ void VEH_UpdateClientChopper(gentity_t *param_1)
     local_e4 = iVar1 + 0x542c;
     if (((*(uint *)(*(int *)(iVar4 + 0x154) + 0xc) & 0xc00) == 0) &&
        ((*(uint *)(*(int *)(iVar4 + 0x154) + 0x18) & 0x400) == 0)) {
-      local_dc = *(char *)(iVar1 + 0x5450);
+      local_dc = *(undefined1 *)(iVar1 + 0x5450);
       local_db = *(undefined1 *)(iVar1 + 0x5451);
       cVar5 = _testBit___bitarray__0EA___QBA_NI_Z(iVar1 + 0x5430,0xb);
       if ((cVar5 == '\0') ||
@@ -633,7 +725,7 @@ void VEH_UpdateClientChopper(gentity_t *param_1)
         }
       }
     }
-    if ((*(ushort *)(pgStack00000014 + 0x90) & 2) != 0) {
+    if ((*(ushort *)(iStack00000014 + 0x90) & 2) != 0) {
       local_a8 = *(float *)(local_d8 + 0x1240);
       cVar5 = _testBit___bitarray__0EA___QBA_NI_Z(local_e4 + 4,0x24);
       if (cVar5 == '\0') {
@@ -651,11 +743,11 @@ void VEH_UpdateClientChopper(gentity_t *param_1)
       local_b0 = (float)dVar6;
       if ((local_a8 <= local_ac) || (local_ac < *(float *)(local_d8 + 0x1240))) {
         if ((local_a8 < local_b0) && (local_b0 <= *(float *)(local_d8 + 0x1240))) {
-          _Scr_Notify__YAXPAUgentity_t__GI_Z(pgStack00000014,DAT_841bea1c,0);
+          _Scr_Notify__YAXPAUgentity_t__GI_Z(iStack00000014,DAT_841bea1c,0);
         }
       }
       else {
-        _Scr_Notify__YAXPAUgentity_t__GI_Z(pgStack00000014,DAT_841bea1e,0);
+        _Scr_Notify__YAXPAUgentity_t__GI_Z(iStack00000014,DAT_841bea1e,0);
       }
       local_70 = *(float *)(local_d8 + 0x1240);
       fVar2 = local_b0;
@@ -671,10 +763,11 @@ void VEH_UpdateClientChopper(gentity_t *param_1)
         fVar3 = fVar2;
       }
       *(float *)(local_d8 + 0x1240) = fVar3;
-      local_da = VEH_HandleHeliLockHeight(pgStack00000014);
+      local_da = _VEH_HandleHeliLockHeight__YADPAUgentity_t___Z(iStack00000014);
     }
   }
-  HELI_CalcAccel(pgStack00000014,&local_dc,avStack_130,(vec3_t *)&local_f0,local_110);
+  _HELI_CalcAccel__YAXPAUgentity_t__QADAATvec3_t__22_Z
+            (iStack00000014,&local_dc,auStack_130,&local_f0,local_110);
   local_18 = local_d0 + 0x1e;
   *local_18 = *local_18 + fStack_ec * 0.05;
   cVar5 = _Dvar_GetBool__YA_NPBUdvar_t___Z(vehHelicopterAlwaysFaceCamera);
@@ -704,18 +797,18 @@ void VEH_UpdateClientChopper(gentity_t *param_1)
   uStack_14c = 0;
   uStack_148 = 0;
   uStack_144 = 0;
-  _MatrixTransformVector__YAXABTvec3_t__QBT1_AAT1__Z(avStack_130,auStack_170,auStack_140);
+  _MatrixTransformVector__YAXABTvec3_t__QBT1_AAT1__Z(auStack_130,auStack_170,auStack_140);
   cVar5 = _Dvar_GetBool__YA_NPBUdvar_t___Z(vehHelicopterSoftCollisions);
   if (cVar5 != '\0') {
-    _HELI_SoftenCollisions__YAXPAUgentity_t__AATvec3_t___Z(pgStack00000014,auStack_140);
+    _HELI_SoftenCollisions__YAXPAUgentity_t__AATvec3_t___Z(iStack00000014,auStack_140);
   }
   _Vec3Mad__YAXABTvec3_t__M0AAT1__Z(0x3fa99999a0000000,local_d0 + 0x17);
   iVar4 = _Vec3Compare__YAHABTvec3_t__0_Z(local_d0 + 0x17,0xffffffff820dc518);
   if (iVar4 == 0) {
     _Vec3Copy__YAXABTvec3_t__AAT1__Z(local_d0 + 0x17,auStack_198);
     _Vec3Copy__YAXABTvec3_t__AAT1__Z(local_d0,auStack_100);
-    _VEH_ClearGround__YAXPAUgentity_t___Z(pgStack00000014);
-    iVar4 = _VEH_SlideMove__YAHPAUgentity_t__HMPAI_Z(0x3fa99999a0000000,pgStack00000014,0);
+    _VEH_ClearGround__YAXPAUgentity_t___Z(iStack00000014);
+    iVar4 = _VEH_SlideMove__YAHPAUgentity_t__HMPAI_Z(0x3fa99999a0000000,iStack00000014,0);
     local_e0 = iVar4 != 0;
     if ((bool)local_e0) {
       _Vec3Mad__YAXABTvec3_t__M0AAT1__Z(0x3fa99999a0000000,auStack_100);
@@ -724,9 +817,9 @@ void VEH_UpdateClientChopper(gentity_t *param_1)
       if (0.0 < dVar6) {
         _Scr_AddVector__YAXW4scriptInstance_t__ABTvec3_t___Z(0,auStack_120);
         _Scr_AddVector__YAXW4scriptInstance_t__ABTvec3_t___Z(0,auStack_198);
-        _Scr_Notify__YAXPAUgentity_t__GI_Z(pgStack00000014,DAT_841bea0e,2);
+        _Scr_Notify__YAXPAUgentity_t__GI_Z(iStack00000014,DAT_841bea0e,2);
         fVar2 = DAT_834b1008;
-        if ((float)0x3f733333 < fStack_118) {
+        if (0.95 < fStack_118) {
           local_44 = local_d0 + 0x17;
           local_48 = DAT_834b1008;
           local_4c = local_d0 + 0x17;
@@ -737,10 +830,10 @@ void VEH_UpdateClientChopper(gentity_t *param_1)
       }
     }
   }
-  _VEH_CheckForPredictedCrash__YAXPAUgentity_t___Z(pgStack00000014);
+  _VEH_CheckForPredictedCrash__YAXPAUgentity_t___Z(iStack00000014);
   _MatrixTransposeTransformVector43__YAXABTvec3_t__QBT1_AAT1__Z
             (local_d0 + 0x17,auStack_170,local_d0 + 0x1a);
-  _VEH_UpdateVelocityWithRotation__YAXPAUgentity_t___Z(pgStack00000014);
+  _VEH_UpdateVelocityWithRotation__YAXPAUgentity_t___Z(iStack00000014);
   dVar6 = (double)_Vec3Length__YAMABTvec3_t___Z(local_d0 + 0x17);
   *(float *)(local_d8 + 0x4f4) = (float)dVar6;
   if ((*(float *)(local_d8 + 0x4f4) < 0.0) &&
@@ -786,18 +879,16 @@ void VEH_UpdateClientChopper(gentity_t *param_1)
 }
 
 
-// 82693E08  HELI_CalcAccel  (line unknown)
+// 82693E08  ?HELI_CalcAccel@@YAXPAUgentity_t@@QADAATvec3_t@@22@Z  (line unknown)
 // global vehHelicopterYawOnLeftStick 83e78dac HighGlobal dvar_t * (4)
 // global vehHelicopterTiltFromViewangles 83e78dbc HighGlobal dvar_t * (4)
 // global vehHelicopterHoverSpeedThreshold 83e78dc8 HighGlobal dvar_t * (4)
 
 /* WARNING: Heritage AFTER dead removal. Example location: s0xfffffe38 : 0x826948b0 */
 /* WARNING: Restarted to delay deadcode elimination for space: stack */
-/* void __cdecl HELI_CalcAccel(struct gentity_t *,char * const,union vec3_t &,union vec3_t &,union
-   vec3_t &) */
 
-void HELI_CalcAccel(gentity_t *param_1,char *param_2,vec3_t *param_3,vec3_t *param_4,vec3_t *param_5
-                   )
+void _HELI_CalcAccel__YAXPAUgentity_t__QADAATvec3_t__22_Z
+               (int param_1,undefined4 param_2,uint *param_3,float *param_4,float *param_5)
 
 {
   float fVar1;
@@ -807,11 +898,11 @@ void HELI_CalcAccel(gentity_t *param_1,char *param_2,vec3_t *param_3,vec3_t *par
   char cVar4;
   double dVar5;
   double dVar6;
-  gentity_t *pgStack00000014;
-  char *pcStack0000001c;
-  vec3_t *pvStack00000024;
-  vec3_t *pvStack0000002c;
-  vec3_t *pvStack00000034;
+  int iStack00000014;
+  undefined4 uStack0000001c;
+  uint *puStack00000024;
+  float *pfStack0000002c;
+  float *pfStack00000034;
   float local_280 [4];
   undefined4 uStack_270;
   undefined1 auStack_268 [12];
@@ -924,16 +1015,16 @@ void HELI_CalcAccel(gentity_t *param_1,char *param_2,vec3_t *param_3,vec3_t *par
   float *local_28;
   float *local_24;
   float *local_20;
-  vec3_t *local_1c;
-  vec3_t *local_18;
+  float *local_1c;
+  float *local_18;
   
   local_164 = *(int *)(param_1 + 0x168);
   local_144 = local_164 + 0x1b0;
-  pgStack00000014 = param_1;
-  pcStack0000001c = param_2;
-  pvStack00000024 = param_3;
-  pvStack0000002c = param_4;
-  pvStack00000034 = param_5;
+  iStack00000014 = param_1;
+  uStack0000001c = param_2;
+  puStack00000024 = param_3;
+  pfStack0000002c = param_4;
+  pfStack00000034 = param_5;
   local_148 = _BG_GetVehicleDef__YAPBUVehicleDef__H_Z(*(undefined2 *)(local_164 + 0x2cc));
   if (*(float *)(local_164 + 0x650) <= 0.0) {
     if (*(int *)(local_164 + 0x4e4) == 1) {
@@ -941,12 +1032,11 @@ void HELI_CalcAccel(gentity_t *param_1,char *param_2,vec3_t *param_3,vec3_t *par
       local_1e8[1] = *(float *)(local_164 + 0x4e8);
       local_1e8[0] = *(float *)(local_164 + 0x4e8);
       local_250[2] = *(float *)(local_148 + 0x120);
-      local_250[1] = *(float *)(local_164 + 0x4ec);
+      local_108 = *(undefined4 *)(local_164 + 0x4ec);
       local_10c = *(undefined4 *)(local_164 + 0x4ec);
       local_118 = local_1e8[0];
       local_114 = local_1e8[1];
       local_110 = local_1e8[2];
-      local_108 = local_250[1];
       local_104 = local_250[2];
     }
     else {
@@ -960,10 +1050,9 @@ void HELI_CalcAccel(gentity_t *param_1,char *param_2,vec3_t *param_3,vec3_t *par
       local_1e8[0] = local_1f0;
       local_1e8[1] = local_1f0;
       local_250[2] = *(float *)(local_148 + 0x120);
-      local_250[1] = *(float *)(local_148 + 0x11c);
+      local_f8 = *(undefined4 *)(local_148 + 0x11c);
       local_fc = *(undefined4 *)(local_148 + 0x11c);
       local_100 = local_1e8[2];
-      local_f8 = local_250[1];
       local_f4 = local_250[2];
     }
   }
@@ -972,15 +1061,14 @@ void HELI_CalcAccel(gentity_t *param_1,char *param_2,vec3_t *param_3,vec3_t *par
     local_1e8[1] = *(float *)(local_164 + 0x658);
     local_1e8[0] = *(float *)(local_164 + 0x658);
     local_250[2] = *(float *)(local_164 + 0x65c);
-    local_250[1] = *(float *)(local_164 + 0x65c);
+    local_120 = *(undefined4 *)(local_164 + 0x65c);
     local_124 = *(undefined4 *)(local_164 + 0x65c);
     local_130 = local_1e8[0];
     local_12c = local_1e8[1];
     local_128 = local_1e8[2];
-    local_120 = local_250[1];
     local_11c = local_250[2];
   }
-  HELI_CmdScale(pcStack0000001c,(vec4_t *)&local_1a0);
+  _HELI_CmdScale__YAXQBDAATvec4_t___Z(uStack0000001c,&local_1a0);
   for (local_234 = 0; local_234 < 3; local_234 = local_234 + 1) {
     if (local_1e8[local_234] == 0.0) {
       local_1d8[local_234 + 2] = 1.0;
@@ -1047,10 +1135,10 @@ void HELI_CalcAccel(gentity_t *param_1,char *param_2,vec3_t *param_3,vec3_t *par
       local_48 = local_230 + local_234;
       *local_48 = *local_48 + (local_1ec - local_158[local_234]) / 0.05;
     }
-    *(float *)(pvStack00000024 + local_234 * 4) = local_280[local_234] + local_230[local_234];
+    puStack00000024[local_234] = (uint)(local_280[local_234] + local_230[local_234]);
     local_cc = local_250[local_234];
     local_d0 = -local_250[local_234];
-    local_d4 = *(float *)(pvStack00000024 + local_234 * 4);
+    local_d4 = (float)puStack00000024[local_234];
     fVar1 = local_cc;
     if (*(float *)(&__real_3f800000bf800000 +
                   ((uint)(byte)((local_d4 - local_cc < 0.0) << 2) |
@@ -1063,7 +1151,7 @@ void HELI_CalcAccel(gentity_t *param_1,char *param_2,vec3_t *param_3,vec3_t *par
                   (uint)NAN(local_d0 - local_d4) << 2)) < 0.0) {
       fVar2 = fVar1;
     }
-    *(float *)(pvStack00000024 + local_234 * 4) = fVar2;
+    puStack00000024[local_234] = (uint)fVar2;
     local_c0 = local_250[local_234];
     local_c4 = -local_250[local_234];
     local_c8 = local_280[local_234];
@@ -1105,27 +1193,26 @@ void HELI_CalcAccel(gentity_t *param_1,char *param_2,vec3_t *param_3,vec3_t *par
                             ((double)local_190[2],(double)*(float *)(local_144 + 0x70),
                              (double)fStack_1c8,0x3fa99999a0000000);
   local_1ec = (float)dVar5;
-  *(float *)(pvStack00000024 + 8) = (local_1ec - *(float *)(local_144 + 0x70)) / 0.05;
+  puStack00000024[2] = (uint)((local_1ec - *(float *)(local_144 + 0x70)) / 0.05);
   local_a8 = local_250[2];
   local_ac = -local_250[2];
-  local_b0 = *(float *)(pvStack00000024 + 8);
-  fVar1 = local_250[2];
+  local_b0 = (float)puStack00000024[2];
   if (*(float *)(&__real_3f800000bf800000 +
                 ((uint)(byte)((local_b0 - local_250[2] < 0.0) << 2) |
                 (uint)NAN(local_b0 - local_250[2]) << 2)) < 0.0) {
-    fVar1 = local_b0;
+    local_250[2] = local_b0;
   }
-  fVar2 = local_ac;
+  fVar1 = local_ac;
   if (*(float *)(&__real_3f800000bf800000 +
                 ((uint)(byte)((local_ac - local_b0 < 0.0) << 2) |
                 (uint)NAN(local_ac - local_b0) << 2)) < 0.0) {
-    fVar2 = fVar1;
+    fVar1 = local_250[2];
   }
-  *(float *)(pvStack00000024 + 8) = fVar2;
+  puStack00000024[2] = (uint)fVar1;
   local_a4 = (uint *)(local_144 + 0xdc);
-  *local_a4 = *(uint *)pvStack00000024;
-  *(uint *)(local_144 + 0xe0) = *(uint *)(pvStack00000024 + 4);
-  *(uint *)(local_144 + 0xe4) = *(uint *)(pvStack00000024 + 8);
+  *local_a4 = *puStack00000024;
+  *(uint *)(local_144 + 0xe0) = puStack00000024[1];
+  *(uint *)(local_144 + 0xe4) = puStack00000024[2];
   if ((*(float *)(local_148 + 0x124) <= 0.0) &&
      (cVar4 = Assert_MyHandler(0xffffffff8206d5e4,0x153,0,0xffffffff8206d884,0xffffffff8200143a),
      cVar4 == '\0')) {
@@ -1154,10 +1241,10 @@ void HELI_CalcAccel(gentity_t *param_1,char *param_2,vec3_t *param_3,vec3_t *par
                             ((double)local_1c0,(double)*(float *)(local_144 + 0x78),
                              (double)fStack_1c4,0x3fa99999a0000000);
   local_1ec = (float)dVar5;
-  *(float *)(pvStack0000002c + 4) = (local_1ec - *(float *)(local_144 + 0x78)) / 0.05;
+  pfStack0000002c[1] = (local_1ec - *(float *)(local_144 + 0x78)) / 0.05;
   local_90 = *(float *)(local_148 + 0x128);
   local_94 = -*(float *)(local_148 + 0x128);
-  local_98 = *(float *)(pvStack0000002c + 4);
+  local_98 = pfStack0000002c[1];
   fVar1 = local_90;
   if (*(float *)(&__real_3f800000bf800000 +
                 ((uint)(byte)((local_98 - local_90 < 0.0) << 2) |
@@ -1170,7 +1257,7 @@ void HELI_CalcAccel(gentity_t *param_1,char *param_2,vec3_t *param_3,vec3_t *par
                 (uint)NAN(local_94 - local_98) << 2)) < 0.0) {
     fVar2 = fVar1;
   }
-  *(float *)(pvStack0000002c + 4) = fVar2;
+  pfStack0000002c[1] = fVar2;
   for (local_234 = 0; local_234 < 2; local_234 = local_234 + 1) {
     if (local_1e8[local_234] <= 0.0) {
       if ((*(float *)(local_148 + 0x114) <= 0.0) &&
@@ -1203,7 +1290,7 @@ void HELI_CalcAccel(gentity_t *param_1,char *param_2,vec3_t *param_3,vec3_t *par
   local_88 = local_180;
   dVar5 = (double)_Dvar_GetFloat__YAMPBUdvar_t___Z(vehHelicopterTiltFromViewangles);
   dVar6 = (double)_AngleNormalize180__YAMM_Z
-                            ((double)(*(float *)pvStack00000034 - *(float *)(local_148 + 0x144)));
+                            ((double)(*pfStack00000034 - *(float *)(local_148 + 0x144)));
   local_250[3] = (float)(dVar5 * dVar6) / 90.0;
   local_258 = 0x3f266666;
   local_30 = &local_180;
@@ -1278,8 +1365,8 @@ void HELI_CalcAccel(gentity_t *param_1,char *param_2,vec3_t *param_3,vec3_t *par
   *(float *)(local_144 + 0xec) = *(float *)(local_144 + 0xec) + fStack_1a4 * 0.05;
   _MatrixTransposeTransformVector43__YAXABTvec3_t__QBT1_AAT1__Z
             (local_144 + 0xe8,auStack_220,&local_180);
-  *(float *)pvStack0000002c = local_180 * *(float *)(local_148 + 300);
-  *(float *)(pvStack0000002c + 8) = afStack_17c[0] * *(float *)(local_148 + 0x130);
+  *pfStack0000002c = local_180 * *(float *)(local_148 + 300);
+  pfStack0000002c[2] = afStack_17c[0] * *(float *)(local_148 + 0x130);
   local_64 = (float *)(local_144 + 0x68);
   local_1b0 = *local_64 * *local_64 + *(float *)(local_144 + 0x6c) * *(float *)(local_144 + 0x6c);
   dVar5 = (double)_Dvar_GetFloat__YAMPBUdvar_t___Z(vehHelicopterHoverSpeedThreshold);
@@ -1291,28 +1378,26 @@ void HELI_CalcAccel(gentity_t *param_1,char *param_2,vec3_t *param_3,vec3_t *par
       trapWord(0x1f,in_r0,0x16);
     }
     local_134 = (local_25c - SQRT(local_1b0)) / local_25c;
-    HELI_UpdateJitter((VehicleJitter *)(local_164 + 0x304));
-    local_1c = pvStack0000002c;
-    *(float *)pvStack0000002c =
-         *(float *)pvStack0000002c + local_134 * *(float *)(local_164 + 0x334);
-    local_18 = pvStack0000002c + 8;
-    *(float *)local_18 = *(float *)local_18 + local_134 * *(float *)(local_164 + 0x33c);
+    _HELI_UpdateJitter__YAXPAUVehicleJitter___Z(local_164 + 0x304);
+    local_1c = pfStack0000002c;
+    *pfStack0000002c = *pfStack0000002c + local_134 * *(float *)(local_164 + 0x334);
+    local_18 = pfStack0000002c + 2;
+    *local_18 = *local_18 + local_134 * *(float *)(local_164 + 0x33c);
   }
-  local_60 = *(uint *)pvStack00000024;
+  local_60 = *puStack00000024;
   if (((((uint)LZCOUNT(0x7f800000 - (local_60 & 0x7f800000)) >> 5 != 0) ||
-       (local_5c = *(uint *)(pvStack00000024 + 4),
-       (uint)LZCOUNT(0x7f800000 - (local_5c & 0x7f800000)) >> 5 != 0)) ||
-      (local_58 = *(uint *)(pvStack00000024 + 8),
-      (uint)LZCOUNT(0x7f800000 - (local_58 & 0x7f800000)) >> 5 != 0)) &&
+       (local_5c = puStack00000024[1], (uint)LZCOUNT(0x7f800000 - (local_5c & 0x7f800000)) >> 5 != 0
+       )) || (local_58 = puStack00000024[2],
+             (uint)LZCOUNT(0x7f800000 - (local_58 & 0x7f800000)) >> 5 != 0)) &&
      (cVar4 = Assert_MyHandler(0xffffffff8206d5e4,0x1d3,0,0xffffffff8206d770,0xffffffff8200143a),
      cVar4 == '\0')) {
     trapWord(0x1f,in_r0,0x16);
   }
-  local_54 = *(float *)pvStack0000002c;
+  local_54 = *pfStack0000002c;
   if (((((uint)LZCOUNT(0x7f800000 - ((uint)local_54 & 0x7f800000)) >> 5 != 0) ||
-       (local_50 = *(float *)(pvStack0000002c + 4),
+       (local_50 = pfStack0000002c[1],
        (uint)LZCOUNT(0x7f800000 - ((uint)local_50 & 0x7f800000)) >> 5 != 0)) ||
-      (local_4c = *(float *)(pvStack0000002c + 8),
+      (local_4c = pfStack0000002c[2],
       (uint)LZCOUNT(0x7f800000 - ((uint)local_4c & 0x7f800000)) >> 5 != 0)) &&
      (cVar4 = Assert_MyHandler(0xffffffff8206d5e4,0x1d4,0,0xffffffff8206d720,0xffffffff8200143a),
      cVar4 == '\0')) {
@@ -1322,15 +1407,13 @@ void HELI_CalcAccel(gentity_t *param_1,char *param_2,vec3_t *param_3,vec3_t *par
 }
 
 
-// 82695968  HELI_CmdScale  (line unknown)
+// 82695968  ?HELI_CmdScale@@YAXQBDAATvec4_t@@@Z  (line unknown)
 // global vehHelicopterStrafeDeadzone 83e78dc4 HighGlobal dvar_t * (4)
 // global vehHelicopterScaleMovement 83e78dd0 HighGlobal dvar_t * (4)
 // global vehHelicopterRightStickDeadzone 83e78d94 HighGlobal dvar_t * (4)
 // global vehHelicopterAlwaysFaceCamera 848be608 HighGlobal dvar_t * (4)
 
-/* void __cdecl HELI_CmdScale(char const * const,union vec4_t &) */
-
-void HELI_CmdScale(char *param_1,vec4_t *param_2)
+void _HELI_CmdScale__YAXQBDAATvec4_t___Z(char *param_1,float *param_2)
 
 {
   float fVar1;
@@ -1340,20 +1423,19 @@ void HELI_CmdScale(char *param_1,vec4_t *param_2)
   char cVar4;
   double dVar5;
   char *pcStack00000014;
-  vec4_t *pvStack0000001c;
+  float *pfStack0000001c;
   int local_70;
   int local_58;
   
   pcStack00000014 = param_1;
-  pvStack0000001c = param_2;
+  pfStack0000001c = param_2;
   if ((param_1 == (char *)0x0) &&
      (cVar4 = Assert_MyHandler(0xffffffff8206d5e4,0x6f,0,0xffffffff8206d8dc,0xffffffff8200143a),
      cVar4 == '\0')) {
     trapWord(0x1f,in_r0,0x16);
   }
   for (local_70 = 0; local_70 < 4; local_70 = local_70 + 1) {
-    *(float *)(pvStack0000001c + local_70 * 4) =
-         (float)(longlong)(int)pcStack00000014[local_70] / 127.0;
+    pfStack0000001c[local_70] = (float)(longlong)(int)pcStack00000014[local_70] / 127.0;
   }
   if ((*pcStack00000014 != '\0') || (pcStack00000014[1] != '\0')) {
     uVar2 = (int)*pcStack00000014 >> 0x1f;
@@ -1368,18 +1450,18 @@ void HELI_CmdScale(char *param_1,vec4_t *param_2)
               SQRT((float)(longlong)
                           ((int)*pcStack00000014 * (int)*pcStack00000014 +
                           (int)pcStack00000014[1] * (int)pcStack00000014[1]));
-      *(float *)pvStack0000001c = fVar1 * *(float *)pvStack0000001c;
-      *(float *)(pvStack0000001c + 4) = fVar1 * *(float *)(pvStack0000001c + 4);
+      *pfStack0000001c = fVar1 * *pfStack0000001c;
+      pfStack0000001c[1] = fVar1 * pfStack0000001c[1];
     }
-    fVar1 = *(float *)(pvStack0000001c + 4);
+    fVar1 = pfStack0000001c[1];
     dVar5 = (double)_Dvar_GetFloat__YAMPBUdvar_t___Z(vehHelicopterStrafeDeadzone);
     if ((double)ABS(fVar1) < dVar5) {
-      *(float *)(pvStack0000001c + 4) = 0.0;
+      pfStack0000001c[1] = 0.0;
     }
     cVar4 = _Dvar_GetBool__YA_NPBUdvar_t___Z(vehHelicopterScaleMovement);
     if (cVar4 != '\0') {
-      fVar1 = ABS(*(float *)pvStack0000001c);
-      fVar3 = ABS(*(float *)(pvStack0000001c + 4));
+      fVar1 = ABS(*pfStack0000001c);
+      fVar3 = ABS(pfStack0000001c[1]);
       if ((1.0 < fVar1) &&
          (cVar4 = Assert_MyHandler(0xffffffff8206d5e4,0x8c,0,0xffffffff8206d8c4,0xffffffff8200143a),
          cVar4 == '\0')) {
@@ -1391,89 +1473,84 @@ void HELI_CmdScale(char *param_1,vec4_t *param_2)
         trapWord(0x1f,in_r0,0x16);
       }
       if (fVar1 <= fVar3) {
-        *(float *)pvStack0000001c = *(float *)pvStack0000001c * (1.0 - (fVar3 - fVar1));
+        *pfStack0000001c = *pfStack0000001c * (1.0 - (fVar3 - fVar1));
       }
       else {
-        *(float *)(pvStack0000001c + 4) = *(float *)(pvStack0000001c + 4) * (1.0 - (fVar1 - fVar3));
+        pfStack0000001c[1] = pfStack0000001c[1] * (1.0 - (fVar1 - fVar3));
       }
     }
   }
   dVar5 = (double)_Dvar_GetFloat__YAMPBUdvar_t___Z(vehHelicopterRightStickDeadzone);
-  if (ABS(*(float *)(pvStack0000001c + 8)) < (float)dVar5) {
-    *(float *)(pvStack0000001c + 8) = 0.0;
+  if (ABS(pfStack0000001c[2]) < (float)dVar5) {
+    pfStack0000001c[2] = 0.0;
   }
   cVar4 = _Dvar_GetBool__YA_NPBUdvar_t___Z(vehHelicopterAlwaysFaceCamera);
-  if ((cVar4 == '\0') && (ABS(*(float *)(pvStack0000001c + 0xc)) < (float)dVar5)) {
-    *(float *)(pvStack0000001c + 0xc) = 0.0;
+  if ((cVar4 == '\0') && (ABS(pfStack0000001c[3]) < (float)dVar5)) {
+    pfStack0000001c[3] = 0.0;
   }
   return;
 }
 
 
-// 82695E18  HELI_UpdateJitter  (line unknown)
+// 82695E18  ?HELI_UpdateJitter@@YAXPAUVehicleJitter@@@Z  (line unknown)
 // global DAT_84021f98 84021f98 HighGlobal int (4)
 // global vehHelicopterJitterJerkyness 84855104 HighGlobal dvar_t * (4)
 
-/* void __cdecl HELI_UpdateJitter(struct VehicleJitter *) */
-
-void HELI_UpdateJitter(VehicleJitter *param_1)
+void _HELI_UpdateJitter__YAXPAUVehicleJitter___Z(int *param_1)
 
 {
   undefined8 in_r0;
   char cVar1;
   double dVar2;
-  VehicleJitter *pVStack00000014;
+  int *piStack00000014;
   int local_40;
   float afStack_38 [4];
   int local_28;
-  VehicleJitter *local_24;
+  float *local_24;
   float local_20;
-  VehicleJitter *local_1c;
+  float *local_1c;
   longlong local_18;
   longlong local_10;
   
-  if ((*(int *)param_1 != 0) || (*(int *)(param_1 + 4) != 0)) {
-    pVStack00000014 = param_1;
-    if (*(int *)(param_1 + 8) < DAT_84021f98) {
-      local_18 = (longlong)*(int *)param_1;
+  if ((*param_1 != 0) || (param_1[1] != 0)) {
+    piStack00000014 = param_1;
+    if (param_1[2] < DAT_84021f98) {
+      local_18 = (longlong)*param_1;
       if ((float)local_18 < 0.05) {
-        *(undefined4 *)param_1 = 0x32;
+        *param_1 = 0x32;
       }
-      local_28 = _G_irand__YAHHH_Z(*(undefined4 *)param_1,*(undefined4 *)(param_1 + 4));
-      *(int *)(pVStack00000014 + 8) = DAT_84021f98 + local_28;
+      local_28 = _G_irand__YAHHH_Z(*param_1,param_1[1]);
+      piStack00000014[2] = DAT_84021f98 + local_28;
       for (local_40 = 0; local_40 < 3; local_40 = local_40 + 1) {
-        if (*(float *)(pVStack00000014 + local_40 * 4 + 0xc) != 0.0) {
-          dVar2 = (double)_G_flrand__YAMMM_Z(-(double)*(float *)(pVStack00000014 +
-                                                                local_40 * 4 + 0xc),
-                                             (double)*(float *)(pVStack00000014 + local_40 * 4 + 0xc
-                                                               ));
+        if ((float)piStack00000014[local_40 + 3] != 0.0) {
+          dVar2 = (double)_G_flrand__YAMMM_Z(-(double)(float)piStack00000014[local_40 + 3],
+                                             (double)(float)piStack00000014[local_40 + 3]);
           afStack_38[local_40] = (float)dVar2;
         }
       }
-      _Vec3Sub__YAXABTvec3_t__0AAT1__Z(afStack_38,pVStack00000014 + 0x24,pVStack00000014 + 0x18);
+      _Vec3Sub__YAXABTvec3_t__0AAT1__Z(afStack_38,piStack00000014 + 9,piStack00000014 + 6);
       if ((local_28 < 1) &&
          (cVar1 = Assert_MyHandler(0xffffffff8206d5e4,0xbd,0,0xffffffff8206d8e8,0xffffffff8200143a),
          cVar1 == '\0')) {
         trapWord(0x1f,in_r0,0x16);
       }
-      local_1c = pVStack00000014 + 0x18;
+      local_1c = (float *)(piStack00000014 + 6);
       local_10 = (longlong)local_28;
       local_20 = 50.000004 / (float)local_10;
-      local_24 = pVStack00000014 + 0x18;
-      *(float *)local_1c = local_20 * *(float *)local_24;
-      *(float *)(pVStack00000014 + 0x1c) = local_20 * *(float *)(pVStack00000014 + 0x1c);
-      *(float *)(pVStack00000014 + 0x20) = local_20 * *(float *)(pVStack00000014 + 0x20);
+      local_24 = (float *)(piStack00000014 + 6);
+      *local_1c = local_20 * *local_24;
+      piStack00000014[7] = (int)(local_20 * (float)piStack00000014[7]);
+      piStack00000014[8] = (int)(local_20 * (float)piStack00000014[8]);
     }
-    _Vec3Add__YAXABTvec3_t__0AAT1__Z
-              (pVStack00000014 + 0x24,pVStack00000014 + 0x18,pVStack00000014 + 0x24);
+    _Vec3Add__YAXABTvec3_t__0AAT1__Z(piStack00000014 + 9,piStack00000014 + 6,piStack00000014 + 9);
     dVar2 = (double)_Dvar_GetFloat__YAMPBUdvar_t___Z(vehHelicopterJitterJerkyness);
     afStack_38[3] = (float)dVar2;
     for (local_40 = 0; local_40 < 3; local_40 = local_40 + 1) {
       dVar2 = (double)_DiffTrack__YAMMMMM_Z
-                                ((double)*(float *)(pVStack00000014 + local_40 * 4 + 0x24),
-                                 (double)*(float *)(pVStack00000014 + local_40 * 4 + 0x30),
+                                ((double)(float)piStack00000014[local_40 + 9],
+                                 (double)(float)piStack00000014[local_40 + 0xc],
                                  (double)afStack_38[3],0x3fa99999a0000000);
-      *(float *)(pVStack00000014 + local_40 * 4 + 0x30) = (float)dVar2;
+      piStack00000014[local_40 + 0xc] = (int)(float)dVar2;
     }
   }
   return;
@@ -1843,14 +1920,246 @@ void _Vehicle_CollideDamage__YAXPAUvehicle_t__PAUgentity_t__PAUvehicle_physic_t_
 
 
 // 82696FC0  ?VEH_UpdateClientPlane@@YAXPAUgentity_t@@@Z  (line unknown)
+// global vehHelicopterYawAltitudeControls 83e78dcc HighGlobal dvar_t * (4)
+// global vehHelicopterInvertUpDown 83e78d88 HighGlobal dvar_t * (4)
+// global vehPlaneRollAccel 840216ec HighGlobal dvar_t * (4)
+// global vehPlaneYawFromRollScale 84006364 HighGlobal dvar_t * (4)
+// global vehPlanePitchAccel 840216a4 HighGlobal dvar_t * (4)
+// global vehPlaneLowSpeed 84021648 HighGlobal dvar_t * (4)
+// global vehPlaneGravityForce 83f71460 HighGlobal dvar_t * (4)
+// global vehPlaneLiftForce 84021720 HighGlobal dvar_t * (4)
 
-/* WARNING: Control flow encountered bad instruction data */
-
-void _VEH_UpdateClientPlane__YAXPAUgentity_t___Z(void)
+void _VEH_UpdateClientPlane__YAXPAUgentity_t___Z(int param_1)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  int iVar1;
+  undefined8 in_r0;
+  char cVar3;
+  int iVar2;
+  undefined8 uVar4;
+  double dVar5;
+  undefined8 uVar6;
+  int iStack00000014;
+  float local_1a0;
+  undefined1 auStack_190 [112];
+  float local_120;
+  int local_11c;
+  undefined1 local_118;
+  undefined1 local_117;
+  char local_116;
+  char local_115;
+  int local_114;
+  float local_110;
+  int local_10c;
+  int local_108;
+  float local_104;
+  float local_100;
+  float local_fc;
+  undefined1 local_f8 [4];
+  float fStack_f4;
+  float fStack_f0;
+  float local_ec;
+  undefined4 local_e8;
+  undefined4 local_e4;
+  undefined4 local_e0;
+  float local_dc;
+  float local_d8;
+  undefined4 local_d0;
+  undefined4 uStack_cc;
+  undefined4 uStack_c8;
+  float local_c4;
+  float local_c0;
+  float local_bc;
+  float local_b8;
+  float local_b4;
+  undefined1 auStack_b0 [16];
+  undefined1 local_a0 [4];
+  float local_9c;
+  float local_98;
+  float local_90;
+  float fStack_8c;
+  float fStack_88;
+  undefined1 local_78 [4];
+  float fStack_74;
+  float fStack_70;
+  float local_6c;
+  uint local_4c;
+  uint local_48;
+  longlong local_40;
+  longlong local_38;
+  longlong local_30;
+  longlong local_28;
+  float *local_20;
+  
+  local_118 = 0;
+  local_117 = 0;
+  local_116 = '\0';
+  local_115 = '\0';
+  iStack00000014 = param_1;
+  if ((param_1 == 0) &&
+     (cVar3 = Assert_MyHandler(0xffffffff8206d5e4,0xb46,0,0xffffffff820030e8,0xffffffff8200143a),
+     cVar3 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if ((*(int *)(iStack00000014 + 0x168) == 0) &&
+     (cVar3 = Assert_MyHandler(0xffffffff8206d5e4,0xb47,0,0xffffffff8206d5d4,0xffffffff8200143a),
+     cVar3 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  local_114 = *(int *)(iStack00000014 + 0x168);
+  local_108 = local_114 + 0x1b0;
+  local_10c = _BG_GetVehicleDef__YAPBUVehicleDef__H_Z(*(undefined2 *)(local_114 + 0x2cc));
+  local_1a0 = 0.0;
+  local_120 = 0.0;
+  local_110 = 0.0;
+  local_104 = 0.0;
+  iVar2 = _isDefined_EntHandle__QBAHXZ(iStack00000014 + 0x14c);
+  if (iVar2 != 0) {
+    iVar2 = _ent_EntHandle__QBAPAUgentity_t__XZ(iStack00000014 + 0x14c);
+    if ((*(int *)(iVar2 + 0x154) == 0) &&
+       (cVar3 = Assert_MyHandler(0xffffffff8206d5e4,0xb56,0,0xffffffff82065448,0xffffffff8200143a),
+       cVar3 == '\0')) {
+      trapWord(0x1f,in_r0,0x16);
+    }
+    *(undefined4 *)(*(int *)(iVar2 + 0x154) + 0x56fc) = 0;
+    iVar1 = *(int *)(iVar2 + 0x154);
+    local_11c = iVar1 + 0x542c;
+    if (((*(uint *)(*(int *)(iVar2 + 0x154) + 0xc) & 0xc00) == 0) &&
+       ((*(uint *)(*(int *)(iVar2 + 0x154) + 0x18) & 0x400) == 0)) {
+      local_118 = *(undefined1 *)(iVar1 + 0x5450);
+      local_117 = *(undefined1 *)(iVar1 + 0x5451);
+      cVar3 = _testBit___bitarray__0EA___QBA_NI_Z(iVar1 + 0x5430,0xb);
+      if (cVar3 == '\0') {
+        local_4c = _Dvar_GetInt__YAHPBUdvar_t___Z(vehHelicopterYawAltitudeControls);
+        local_48 = local_4c;
+        if (local_4c == 0) {
+          _testBit___bitarray__0EA___QBA_NI_Z(local_11c + 4,0xf);
+          _testBit___bitarray__0EA___QBA_NI_Z(local_11c + 4,0xe);
+          local_40 = (longlong)(int)*(char *)(local_11c + 0x25);
+          local_110 = -(float)local_40 / 128.0;
+          local_38 = (longlong)(int)*(char *)(local_11c + 0x24);
+          local_120 = (float)local_38 / 128.0;
+          local_30 = (longlong)(int)*(char *)(local_11c + 0x27);
+          local_104 = -(float)local_30 / 128.0;
+          local_28 = (longlong)(int)*(char *)(local_11c + 0x25);
+          dVar5 = (double)_Vehicle_AdjustRollForInputDeadZone__YAMMPBUVehicleDef___Z
+                                    ((double)((float)local_28 / 128.0),*(char *)(local_11c + 0x27),
+                                     local_10c);
+          local_1a0 = (float)dVar5;
+        }
+        else if (local_4c == 1) {
+          local_116 = *(char *)(local_11c + 0x27);
+          cVar3 = _testBit___bitarray__0EA___QBA_NI_Z(local_11c + 4,0xf);
+          if (cVar3 != '\0') {
+            local_115 = '\x7f';
+          }
+          cVar3 = _testBit___bitarray__0EA___QBA_NI_Z(local_11c + 4,0xe);
+          if (cVar3 != '\0') {
+            local_115 = local_115 + -0x7f;
+          }
+        }
+        else if (local_4c < 3) {
+          local_115 = *(char *)(local_11c + 0x28);
+          cVar3 = _testBit___bitarray__0EA___QBA_NI_Z(local_11c + 4,0xe);
+          if (cVar3 != '\0') {
+            local_116 = '\x7f';
+          }
+          cVar3 = _testBit___bitarray__0EA___QBA_NI_Z(local_11c + 4,0xf);
+          if (cVar3 != '\0') {
+            local_116 = local_116 + -0x7f;
+          }
+        }
+        cVar3 = _Dvar_GetBool__YA_NPBUdvar_t___Z(vehHelicopterInvertUpDown);
+        if (cVar3 != '\0') {
+          local_116 = -local_116;
+        }
+      }
+      else {
+        *(undefined4 *)(*(int *)(iVar2 + 0x154) + 0x56fc) = 0x3f800000;
+        *(float *)(*(int *)(iVar2 + 0x154) + 0x5714) = -*(float *)(local_10c + 0x174);
+        *(undefined4 *)(*(int *)(iVar2 + 0x154) + 0x572c) = *(undefined4 *)(local_10c + 0x170);
+        *(float *)(*(int *)(iVar2 + 0x154) + 0x5710) = -*(float *)(local_10c + 0x178);
+        *(undefined4 *)(*(int *)(iVar2 + 0x154) + 0x5728) = *(undefined4 *)(local_10c + 0x17c);
+      }
+    }
+    _AnglesToAxis__YAXABTvec3_t__QAT1__Z(local_108 + 0x18,&local_90);
+    local_d8 = *(float *)(local_10c + 0x130) * 0.05 * local_1a0;
+    local_c0 = *(float *)(local_10c + 300) * 0.05 * local_120;
+    local_dc = *(float *)(local_10c + 0x124) * 0.05 * local_110;
+    uVar6 = 0x3fa99999a0000000;
+    uVar4 = _Dvar_GetFloat__YAMPBUdvar_t___Z(vehPlaneRollAccel);
+    dVar5 = (double)_DiffTrack__YAMMMMM_Z
+                              ((double)local_d8,(double)*(float *)(local_108 + 0x7c),uVar4,uVar6);
+    local_fc = (float)dVar5;
+    dVar5 = (double)_DiffTrack__YAMMMMM_Z
+                              ((double)local_dc,(double)*(float *)(local_108 + 0x78),
+                               (double)*(float *)(local_10c + 0x124),0x3fa99999a0000000);
+    local_c4 = (float)dVar5;
+    dVar5 = (double)_Dvar_GetFloat__YAMPBUdvar_t___Z(vehPlaneYawFromRollScale);
+    local_c4 = local_c4 - (float)((double)local_fc * dVar5);
+    local_e8 = 0;
+    local_e4 = 0;
+    local_e0 = 0x3f800000;
+    dVar5 = (double)_Vec3Dot__YAMABTvec3_t__0_Z(local_78,&local_e8);
+    local_ec = (float)dVar5;
+    if (local_ec < 0.0) {
+      local_ec = 0.0;
+    }
+    uVar6 = 0x3fa99999a0000000;
+    uVar4 = _Dvar_GetFloat__YAMPBUdvar_t___Z(vehPlanePitchAccel);
+    dVar5 = (double)_DiffTrack__YAMMMMM_Z
+                              ((double)local_c0,(double)*(float *)(local_108 + 0x74),uVar4,uVar6);
+    local_6c = (float)dVar5;
+    dVar5 = (double)_Vehicle_GetFakeLift__YAMAATvec3_t__0PBUVehicleDef___Z
+                              (&local_90,local_78,local_10c);
+    local_6c = (float)((double)local_6c + dVar5);
+    _Vehicle_AddRotate__YAXPAUvehicle_physic_t__MMM_Z
+              ((double)local_fc,(double)local_6c,(double)local_c4,local_108);
+    local_100 = local_104 * 0.05 * *(float *)(local_10c + 0x11c);
+    local_20 = (float *)(local_108 + 0x68);
+    *local_20 = *local_20 + local_100;
+    dVar5 = (double)_Dvar_GetFloat__YAMPBUdvar_t___Z(vehPlaneLowSpeed);
+    local_b4 = (float)dVar5;
+    if (*(float *)(local_108 + 0x68) < local_b4) {
+      *(float *)(local_108 + 0x68) = local_b4;
+    }
+    if (*(float *)(local_10c + 0x114) < *(float *)(local_108 + 0x68)) {
+      *(undefined4 *)(local_108 + 0x68) = *(undefined4 *)(local_10c + 0x114);
+    }
+    _AnglesToAxis__YAXABTvec3_t__QAT1__Z(local_108 + 0x18,auStack_190);
+    *(float *)(local_108 + 0x5c) = local_90 * *(float *)(local_108 + 0x68);
+    *(float *)(local_108 + 0x60) = fStack_8c * *(float *)(local_108 + 0x68);
+    *(float *)(local_108 + 100) = fStack_88 * *(float *)(local_108 + 0x68);
+    _Vec3Mad__YAXABTvec3_t__M0AAT1__Z
+              (0x3fe0000000000000,local_108,0xffffffff82000000,local_108 + 0x5c,auStack_b0);
+    _Vec3Mad__YAXABTvec3_t__M0AAT1__Z(0x3fa99999a0000000,local_108);
+    local_9c = 0.0;
+    local_98 = -1.0;
+    dVar5 = (double)_Dvar_GetFloat__YAMPBUdvar_t___Z(vehPlaneGravityForce);
+    local_b8 = (float)dVar5;
+    local_9c = local_9c * local_b8;
+    local_98 = local_98 * local_b8;
+    _Vec3Mad__YAXABTvec3_t__M0AAT1__Z
+              (0x3fa99999a0000000,auStack_b0,0xffffffff82000000,local_a0,auStack_b0);
+    dVar5 = (double)_Dvar_GetFloat__YAMPBUdvar_t___Z(vehPlaneLiftForce);
+    local_bc = (float)dVar5;
+    fStack_f4 = fStack_74 * local_bc;
+    fStack_f0 = fStack_70 * local_bc;
+    _Vec3Mad__YAXABTvec3_t__M0AAT1__Z(0x3fa99999a0000000,auStack_b0,8,local_f8,auStack_b0);
+    local_d0 = 0;
+    uStack_cc = 0;
+    uStack_c8 = 0;
+    _VEH_CheckForCrash__YAXPAUgentity_t__AATvec3_t___Z(iStack00000014,auStack_b0);
+    _Vec3Copy__YAXABTvec3_t__AAT1__Z(auStack_b0,local_108);
+    dVar5 = (double)_Vec3Length__YAMABTvec3_t___Z(local_108 + 0x68);
+    *(float *)(local_114 + 0x4f4) = (float)dVar5;
+    if ((*(float *)(local_114 + 0x4f4) < 0.0) &&
+       (cVar3 = Assert_MyHandler(0xffffffff8206d5e4,0xc2e,0,0xffffffff8206d6a8,0xffffffff8200143a),
+       cVar3 == '\0')) {
+      trapWord(0x1f,in_r0,0x16);
+    }
+  }
+  return;
 }
 
 

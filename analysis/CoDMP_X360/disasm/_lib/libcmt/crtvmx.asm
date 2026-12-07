@@ -56,26 +56,189 @@ __savevmx_31:
   82D0279C  7FEB61CE             stvx v31,r11,r12
   82D027A0  4E800020             blr
 
+; 82D027DC  __savevmx_71  (line unknown)
+  82D027DC  3960FC70             li r11,-0x390
+  82D027E0  10EB61CB             stvx128 vr71,r11,r12
+__savevmx_72:
+  82D027E4  3960FC80             li r11,-0x380
+  82D027E8  110B61CB             stvx128 vr72,r11,r12
+__savevmx_73:
+  82D027EC  3960FC90             li r11,-0x370
+  82D027F0  112B61CB             stvx128 vr73,r11,r12
+__savevmx_74:
+  82D027F4  3960FCA0             li r11,-0x360
+  82D027F8  114B61CB             stvx128 vr74,r11,r12
+__savevmx_75:
+  82D027FC  3960FCB0             li r11,-0x350
+  82D02800  116B61CB             stvx128 vr75,r11,r12
+__savevmx_76:
+  82D02804  3960FCC0             li r11,-0x340
+  82D02808  118B61CB             stvx128 vr76,r11,r12
+__savevmx_77:
+  82D0280C  3960FCD0             li r11,-0x330
+  82D02810  11AB61CB             stvx128 vr77,r11,r12
+__savevmx_78:
+  82D02814  3960FCE0             li r11,-0x320
+  82D02818  11CB61CB             stvx128 vr78,r11,r12
+__savevmx_79:
+  82D0281C  3960FCF0             li r11,-0x310
+  82D02820  11EB61CB             stvx128 vr79,r11,r12
+__savevmx_80:
+  82D02824  3960FD00             li r11,-0x300
+  82D02828  120B61CB             stvx128 vr80,r11,r12
+__savevmx_81:
+  82D0282C  3960FD10             li r11,-0x2f0
+  82D02830  122B61CB             stvx128 vr81,r11,r12
+__savevmx_82:
+  82D02834  3960FD20             li r11,-0x2e0
+  82D02838  124B61CB             stvx128 vr82,r11,r12
+__savevmx_83:
+  82D0283C  3960FD30             li r11,-0x2d0
+  82D02840  126B61CB             stvx128 vr83,r11,r12
+__savevmx_84:
+  82D02844  3960FD40             li r11,-0x2c0
+  82D02848  128B61CB             stvx128 vr84,r11,r12
+__savevmx_85:
+  82D0284C  3960FD50             li r11,-0x2b0
+  82D02850  12AB61CB             stvx128 vr85,r11,r12
+__savevmx_86:
+  82D02854  3960FD60             li r11,-0x2a0
+  82D02858  12CB61CB             stvx128 vr86,r11,r12
+__savevmx_87:
+  82D0285C  3960FD70             li r11,-0x290
+  82D02860  12EB61CB             stvx128 vr87,r11,r12
+__savevmx_88:
+  82D02864  3960FD80             li r11,-0x280
+  82D02868  130B61CB             stvx128 vr88,r11,r12
+__savevmx_89:
+  82D0286C  3960FD90             li r11,-0x270
+  82D02870  132B61CB             stvx128 vr89,r11,r12
+__savevmx_90:
+  82D02874  3960FDA0             li r11,-0x260
+  82D02878  134B61CB             stvx128 vr90,r11,r12
+__savevmx_91:
+  82D0287C  3960FDB0             li r11,-0x250
+  82D02880  136B61CB             stvx128 vr91,r11,r12
+__savevmx_92:
+  82D02884  3960FDC0             li r11,-0x240
+  82D02888  138B61CB             stvx128 vr92,r11,r12
+__savevmx_93:
+  82D0288C  3960FDD0             li r11,-0x230
+  82D02890  13AB61CB             stvx128 vr93,r11,r12
+__savevmx_94:
+  82D02894  3960FDE0             li r11,-0x220
+  82D02898  13CB61CB             stvx128 vr94,r11,r12
+__savevmx_95:
+  82D0289C  3960FDF0             li r11,-0x210
+  82D028A0  13EB61CB             stvx128 vr95,r11,r12
+__savevmx_96:
+  82D028A4  3960FE00             li r11,-0x200
+  82D028A8  100B61CF             stvx128 vr96,r11,r12
+__savevmx_97:
+  82D028AC  3960FE10             li r11,-0x1f0
+  82D028B0  102B61CF             stvx128 vr97,r11,r12
+__savevmx_98:
+  82D028B4  3960FE20             li r11,-0x1e0
+  82D028B8  104B61CF             stvx128 vr98,r11,r12
+__savevmx_99:
+  82D028BC  3960FE30             li r11,-0x1d0
+  82D028C0  106B61CF             stvx128 vr99,r11,r12
+__savevmx_100:
+  82D028C4  3960FE40             li r11,-0x1c0
+  82D028C8  108B61CF             stvx128 vr100,r11,r12
+__savevmx_101:
+  82D028CC  3960FE50             li r11,-0x1b0
+  82D028D0  10AB61CF             stvx128 vr101,r11,r12
+__savevmx_102:
+  82D028D4  3960FE60             li r11,-0x1a0
+  82D028D8  10CB61CF             stvx128 vr102,r11,r12
+__savevmx_103:
+  82D028DC  3960FE70             li r11,-0x190
+  82D028E0  10EB61CF             stvx128 vr103,r11,r12
+__savevmx_104:
+  82D028E4  3960FE80             li r11,-0x180
+  82D028E8  110B61CF             stvx128 vr104,r11,r12
+__savevmx_105:
+  82D028EC  3960FE90             li r11,-0x170
+  82D028F0  112B61CF             stvx128 vr105,r11,r12
+__savevmx_106:
+  82D028F4  3960FEA0             li r11,-0x160
+  82D028F8  114B61CF             stvx128 vr106,r11,r12
+
 ; 82D028FC  __savevmx_107  (line unknown)
   82D028FC  3960FEB0             li r11,-0x150
+  82D02900  116B61CF             stvx128 vr107,r11,r12
+__savevmx_108:
+  82D02904  3960FEC0             li r11,-0x140
+  82D02908  118B61CF             stvx128 vr108,r11,r12
+__savevmx_109:
+  82D0290C  3960FED0             li r11,-0x130
+  82D02910  11AB61CF             stvx128 vr109,r11,r12
+__savevmx_110:
+  82D02914  3960FEE0             li r11,-0x120
+  82D02918  11CB61CF             stvx128 vr110,r11,r12
+
+; 82D0291C  __savevmx_111  (line unknown)
+  82D0291C  3960FEF0             li r11,-0x110
+  82D02920  11EB61CF             stvx128 vr111,r11,r12
+
+; 82D02924  __savevmx_112  (line unknown)
+  82D02924  3960FF00             li r11,-0x100
+  82D02928  120B61CF             stvx128 vr112,r11,r12
+__savevmx_113:
+  82D0292C  3960FF10             li r11,-0xf0
+  82D02930  122B61CF             stvx128 vr113,r11,r12
+__savevmx_114:
+  82D02934  3960FF20             li r11,-0xe0
+  82D02938  124B61CF             stvx128 vr114,r11,r12
+
+; 82D0293C  __savevmx_115  (line unknown)
+  82D0293C  3960FF30             li r11,-0xd0
+  82D02940  126B61CF             stvx128 vr115,r11,r12
+__savevmx_116:
+  82D02944  3960FF40             li r11,-0xc0
+  82D02948  128B61CF             stvx128 vr116,r11,r12
+__savevmx_117:
+  82D0294C  3960FF50             li r11,-0xb0
+  82D02950  12AB61CF             stvx128 vr117,r11,r12
+
+; 82D02954  __savevmx_118  (line unknown)
+  82D02954  3960FF60             li r11,-0xa0
+  82D02958  12CB61CF             stvx128 vr118,r11,r12
 
 ; 82D0295C  __savevmx_119  (line unknown)
   82D0295C  3960FF70             li r11,-0x90
+  82D02960  12EB61CF             stvx128 vr119,r11,r12
 
 ; 82D02964  __savevmx_120  (line unknown)
   82D02964  3960FF80             li r11,-0x80
+  82D02968  130B61CF             stvx128 vr120,r11,r12
 
 ; 82D0296C  __savevmx_121  (line unknown)
   82D0296C  3960FF90             li r11,-0x70
+  82D02970  132B61CF             stvx128 vr121,r11,r12
 
 ; 82D02974  __savevmx_122  (line unknown)
   82D02974  3960FFA0             li r11,-0x60
+  82D02978  134B61CF             stvx128 vr122,r11,r12
 
 ; 82D0297C  __savevmx_123  (line unknown)
   82D0297C  3960FFB0             li r11,-0x50
+  82D02980  136B61CF             stvx128 vr123,r11,r12
 
 ; 82D02984  __savevmx_124  (line unknown)
   82D02984  3960FFC0             li r11,-0x40
+  82D02988  138B61CF             stvx128 vr124,r11,r12
+__savevmx_125:
+  82D0298C  3960FFD0             li r11,-0x30
+  82D02990  13AB61CF             stvx128 vr125,r11,r12
+__savevmx_126:
+  82D02994  3960FFE0             li r11,-0x20
+  82D02998  13CB61CF             stvx128 vr126,r11,r12
+__savevmx_127:
+  82D0299C  3960FFF0             li r11,-0x10
+  82D029A0  13EB61CF             stvx128 vr127,r11,r12
+  82D029A4  4E800020             blr
 
 ; 82D029A8  __restvmx  (line unknown)
   82D029A8  3960FEE0             li r11,-0x120
@@ -135,33 +298,184 @@ __restvmx_31:
 
 ; 82D02A74  __restvmx_71  (line unknown)
   82D02A74  3960FC70             li r11,-0x390
+  82D02A78  10EB60CB             lvx128 vr71,r11,r12
+__restvmx_72:
+  82D02A7C  3960FC80             li r11,-0x380
+  82D02A80  110B60CB             lvx128 vr72,r11,r12
+__restvmx_73:
+  82D02A84  3960FC90             li r11,-0x370
+  82D02A88  112B60CB             lvx128 vr73,r11,r12
+__restvmx_74:
+  82D02A8C  3960FCA0             li r11,-0x360
+  82D02A90  114B60CB             lvx128 vr74,r11,r12
+__restvmx_75:
+  82D02A94  3960FCB0             li r11,-0x350
+  82D02A98  116B60CB             lvx128 vr75,r11,r12
+__restvmx_76:
+  82D02A9C  3960FCC0             li r11,-0x340
+  82D02AA0  118B60CB             lvx128 vr76,r11,r12
+__restvmx_77:
+  82D02AA4  3960FCD0             li r11,-0x330
+  82D02AA8  11AB60CB             lvx128 vr77,r11,r12
+__restvmx_78:
+  82D02AAC  3960FCE0             li r11,-0x320
+  82D02AB0  11CB60CB             lvx128 vr78,r11,r12
+__restvmx_79:
+  82D02AB4  3960FCF0             li r11,-0x310
+  82D02AB8  11EB60CB             lvx128 vr79,r11,r12
+__restvmx_80:
+  82D02ABC  3960FD00             li r11,-0x300
+  82D02AC0  120B60CB             lvx128 vr80,r11,r12
+__restvmx_81:
+  82D02AC4  3960FD10             li r11,-0x2f0
+  82D02AC8  122B60CB             lvx128 vr81,r11,r12
+__restvmx_82:
+  82D02ACC  3960FD20             li r11,-0x2e0
+  82D02AD0  124B60CB             lvx128 vr82,r11,r12
+__restvmx_83:
+  82D02AD4  3960FD30             li r11,-0x2d0
+  82D02AD8  126B60CB             lvx128 vr83,r11,r12
+__restvmx_84:
+  82D02ADC  3960FD40             li r11,-0x2c0
+  82D02AE0  128B60CB             lvx128 vr84,r11,r12
+__restvmx_85:
+  82D02AE4  3960FD50             li r11,-0x2b0
+  82D02AE8  12AB60CB             lvx128 vr85,r11,r12
+__restvmx_86:
+  82D02AEC  3960FD60             li r11,-0x2a0
+  82D02AF0  12CB60CB             lvx128 vr86,r11,r12
+__restvmx_87:
+  82D02AF4  3960FD70             li r11,-0x290
+  82D02AF8  12EB60CB             lvx128 vr87,r11,r12
+__restvmx_88:
+  82D02AFC  3960FD80             li r11,-0x280
+  82D02B00  130B60CB             lvx128 vr88,r11,r12
+__restvmx_89:
+  82D02B04  3960FD90             li r11,-0x270
+  82D02B08  132B60CB             lvx128 vr89,r11,r12
+__restvmx_90:
+  82D02B0C  3960FDA0             li r11,-0x260
+  82D02B10  134B60CB             lvx128 vr90,r11,r12
+__restvmx_91:
+  82D02B14  3960FDB0             li r11,-0x250
+  82D02B18  136B60CB             lvx128 vr91,r11,r12
+__restvmx_92:
+  82D02B1C  3960FDC0             li r11,-0x240
+  82D02B20  138B60CB             lvx128 vr92,r11,r12
+__restvmx_93:
+  82D02B24  3960FDD0             li r11,-0x230
+  82D02B28  13AB60CB             lvx128 vr93,r11,r12
+__restvmx_94:
+  82D02B2C  3960FDE0             li r11,-0x220
+  82D02B30  13CB60CB             lvx128 vr94,r11,r12
+__restvmx_95:
+  82D02B34  3960FDF0             li r11,-0x210
+  82D02B38  13EB60CB             lvx128 vr95,r11,r12
+__restvmx_96:
+  82D02B3C  3960FE00             li r11,-0x200
+  82D02B40  100B60CF             lvx128 vr96,r11,r12
+__restvmx_97:
+  82D02B44  3960FE10             li r11,-0x1f0
+  82D02B48  102B60CF             lvx128 vr97,r11,r12
+__restvmx_98:
+  82D02B4C  3960FE20             li r11,-0x1e0
+  82D02B50  104B60CF             lvx128 vr98,r11,r12
+__restvmx_99:
+  82D02B54  3960FE30             li r11,-0x1d0
+  82D02B58  106B60CF             lvx128 vr99,r11,r12
+__restvmx_100:
+  82D02B5C  3960FE40             li r11,-0x1c0
+  82D02B60  108B60CF             lvx128 vr100,r11,r12
+__restvmx_101:
+  82D02B64  3960FE50             li r11,-0x1b0
+  82D02B68  10AB60CF             lvx128 vr101,r11,r12
+__restvmx_102:
+  82D02B6C  3960FE60             li r11,-0x1a0
+  82D02B70  10CB60CF             lvx128 vr102,r11,r12
+__restvmx_103:
+  82D02B74  3960FE70             li r11,-0x190
+  82D02B78  10EB60CF             lvx128 vr103,r11,r12
+__restvmx_104:
+  82D02B7C  3960FE80             li r11,-0x180
+  82D02B80  110B60CF             lvx128 vr104,r11,r12
+__restvmx_105:
+  82D02B84  3960FE90             li r11,-0x170
+  82D02B88  112B60CF             lvx128 vr105,r11,r12
+__restvmx_106:
+  82D02B8C  3960FEA0             li r11,-0x160
+  82D02B90  114B60CF             lvx128 vr106,r11,r12
 
 ; 82D02B94  __restvmx_107  (line unknown)
   82D02B94  3960FEB0             li r11,-0x150
+  82D02B98  116B60CF             lvx128 vr107,r11,r12
+__restvmx_108:
+  82D02B9C  3960FEC0             li r11,-0x140
+  82D02BA0  118B60CF             lvx128 vr108,r11,r12
+__restvmx_109:
+  82D02BA4  3960FED0             li r11,-0x130
+  82D02BA8  11AB60CF             lvx128 vr109,r11,r12
+__restvmx_110:
+  82D02BAC  3960FEE0             li r11,-0x120
+  82D02BB0  11CB60CF             lvx128 vr110,r11,r12
 
 ; 82D02BB4  __restvmx_111  (line unknown)
   82D02BB4  3960FEF0             li r11,-0x110
+  82D02BB8  11EB60CF             lvx128 vr111,r11,r12
 
 ; 82D02BBC  __restvmx_112  (line unknown)
   82D02BBC  3960FF00             li r11,-0x100
+  82D02BC0  120B60CF             lvx128 vr112,r11,r12
+__restvmx_113:
+  82D02BC4  3960FF10             li r11,-0xf0
+  82D02BC8  122B60CF             lvx128 vr113,r11,r12
+__restvmx_114:
+  82D02BCC  3960FF20             li r11,-0xe0
+  82D02BD0  124B60CF             lvx128 vr114,r11,r12
 
 ; 82D02BD4  __restvmx_115  (line unknown)
   82D02BD4  3960FF30             li r11,-0xd0
+  82D02BD8  126B60CF             lvx128 vr115,r11,r12
+__restvmx_116:
+  82D02BDC  3960FF40             li r11,-0xc0
+  82D02BE0  128B60CF             lvx128 vr116,r11,r12
+__restvmx_117:
+  82D02BE4  3960FF50             li r11,-0xb0
+  82D02BE8  12AB60CF             lvx128 vr117,r11,r12
 
 ; 82D02BEC  __restvmx_118  (line unknown)
   82D02BEC  3960FF60             li r11,-0xa0
+  82D02BF0  12CB60CF             lvx128 vr118,r11,r12
 
 ; 82D02BF4  __restvmx_119  (line unknown)
   82D02BF4  3960FF70             li r11,-0x90
+  82D02BF8  12EB60CF             lvx128 vr119,r11,r12
+
+; 82D02BFC  __restvmx_120  (line unknown)
+  82D02BFC  3960FF80             li r11,-0x80
+  82D02C00  130B60CF             lvx128 vr120,r11,r12
 
 ; 82D02C04  __restvmx_121  (line unknown)
   82D02C04  3960FF90             li r11,-0x70
+  82D02C08  132B60CF             lvx128 vr121,r11,r12
 
 ; 82D02C0C  __restvmx_122  (line unknown)
   82D02C0C  3960FFA0             li r11,-0x60
+  82D02C10  134B60CF             lvx128 vr122,r11,r12
 
 ; 82D02C14  __restvmx_123  (line unknown)
   82D02C14  3960FFB0             li r11,-0x50
+  82D02C18  136B60CF             lvx128 vr123,r11,r12
 
 ; 82D02C1C  __restvmx_124  (line unknown)
   82D02C1C  3960FFC0             li r11,-0x40
+  82D02C20  138B60CF             lvx128 vr124,r11,r12
+__restvmx_125:
+  82D02C24  3960FFD0             li r11,-0x30
+  82D02C28  13AB60CF             lvx128 vr125,r11,r12
+__restvmx_126:
+  82D02C2C  3960FFE0             li r11,-0x20
+  82D02C30  13CB60CF             lvx128 vr126,r11,r12
+__restvmx_127:
+  82D02C34  3960FFF0             li r11,-0x10
+  82D02C38  13EB60CF             lvx128 vr127,r11,r12
+  82D02C3C  4E800020             blr

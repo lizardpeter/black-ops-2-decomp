@@ -34,11 +34,24 @@ longlong _create_bdStreamSocket__QAA_N_N_Z(undefined4 *param_1,undefined8 param_
 
 // 82D2CD50  ?connect@bdStreamSocket@@QBA?AW4bdSocketStatusCode@@VbdAddr@@@Z  (line unknown)
 
-void _connect_bdStreamSocket__QBA_AW4bdSocketStatusCode__VbdAddr___Z(void)
+void _connect_bdStreamSocket__QBA_AW4bdSocketStatusCode__VbdAddr___Z
+               (undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  undefined4 *puVar2;
+  undefined8 uVar1;
+  undefined4 *puVar3;
+  undefined1 auStack_30 [48];
+  
+  puVar2 = (undefined4 *)__savegprlr_28();
+  uVar1 = _getAddress_bdAddr__QBAABVbdInetAddr__XZ(param_2);
+  puVar3 = (undefined4 *)_getInAddr_bdInetAddr__QBA_AVbdInAddr__XZ(auStack_30,uVar1);
+  uVar1 = _getPort_bdAddr__QBAGXZ(param_2);
+  uVar1 = _connect_bdPlatformStreamSocket__SA_AW4bdSocketStatusCode__HVbdInAddr__G_Z
+                    (*puVar2,*puVar3,uVar1);
+  bdInetAddr::~bdInetAddr((bdInetAddr *)param_2);
+  __restgprlr_28(uVar1);
+  return;
 }
 
 
@@ -54,18 +67,15 @@ void __unwind_68615(void)
 }
 
 
-// 82D2CDE0  isWritable  (line unknown)
+// 82D2CDE0  ?isWritable@bdStreamSocket@@QBA_NAAW4bdSocketStatusCode@@@Z  (line unknown)
 
-/* public: bool __cdecl bdStreamSocket::isWritable(enum bdSocketStatusCode &)const  */
-
-bool __thiscall bdStreamSocket::isWritable(bdStreamSocket *this,bdSocketStatusCode *param_1)
+void _isWritable_bdStreamSocket__QBA_NAAW4bdSocketStatusCode___Z
+               (undefined4 *param_1,undefined4 *param_2)
 
 {
-  bool bVar1;
-  
-  *param_1 = 1;
-  bVar1 = bdPlatformStreamSocket::isWritable(*(int *)this,param_1);
-  return bVar1;
+  *param_2 = 1;
+  _isWritable_bdPlatformStreamSocket__SA_NHAAW4bdSocketStatusCode___Z(*param_1);
+  return;
 }
 
 
@@ -100,13 +110,11 @@ void _close_bdStreamSocket__QAAXXZ(undefined4 *param_1)
 }
 
 
-// 82D2CE38  getHandle  (line unknown)
+// 82D2CE38  ?getHandle@bdStreamSocket@@QAAHXZ  (line unknown)
 
-/* public: int __cdecl bdStreamSocket::getHandle(void) */
-
-int __thiscall bdStreamSocket::getHandle(bdStreamSocket *this)
+undefined4 _getHandle_bdStreamSocket__QAAHXZ(undefined4 *param_1)
 
 {
-  return *(int *)this;
+  return *param_1;
 }
 

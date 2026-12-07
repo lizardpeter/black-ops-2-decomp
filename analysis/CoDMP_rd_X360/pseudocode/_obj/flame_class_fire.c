@@ -138,27 +138,26 @@ void _Flame_Class_Fire_Free_If_Stream__YAX_NPAUflameStream_s___Z(char param_1,in
 }
 
 
-// 82AF6358  Flame_Class_Fire_Age  (line unknown)
+// 82AF6358  ?Flame_Class_Fire_Age@@YAX_NHW4LocalClientNum_t@@@Z  (line unknown)
 // global flameFireUsed 84bbdcc0 HighGlobal flameFire_t * (4)
 // global flame_freeze_id 84bc0ee0 HighGlobal ulong (4)
 
-/* void __cdecl Flame_Class_Fire_Age(bool,int,enum LocalClientNum_t) */
-
-void Flame_Class_Fire_Age(bool param_1,int param_2,LocalClientNum_t param_3)
+void _Flame_Class_Fire_Age__YAX_NHW4LocalClientNum_t___Z
+               (char param_1,undefined4 param_2,undefined4 param_3)
 
 {
   flameFire_t *pfVar1;
   char cStack00000017;
-  int iStack0000001c;
-  LocalClientNum_t LStack00000024;
+  undefined4 uStack0000001c;
+  undefined4 uStack00000024;
   flameFire_t *local_20;
   phys_static_array<flameGeneric_s*,1000> *local_14;
   
-  if (!param_1) {
+  if (param_1 == '\0') {
     local_20 = flameFireUsed;
-    cStack00000017 = param_1;
-    iStack0000001c = param_2;
-    LStack00000024 = param_3;
+    cStack00000017 = '\0';
+    uStack0000001c = param_2;
+    uStack00000024 = param_3;
     pfVar1 = local_20;
     while (local_20 = pfVar1, local_20 != (flameFire_t *)0x0) {
       pfVar1 = *(flameFire_t **)(local_20 + 0x4c);
@@ -174,13 +173,13 @@ void Flame_Class_Fire_Age(bool param_1,int param_2,LocalClientNum_t param_3)
           local_14 = &sv_flames;
         }
         _Flame_Phys_Update_Item_Fire__YAXPAUflameGeneric_s__HAAV__phys_static_array_PAUflameGeneric_s___0DOI____Z
-                  (local_20,iStack0000001c,local_14);
+                  (local_20,uStack0000001c,local_14);
       }
       if (*(int *)(local_20 + 0x44) <= *(int *)(local_20 + 0x3c)) {
         _Flame_Class_Fire_Free__YAX_NPAUflameFire_t___Z(cStack00000017,local_20);
       }
     }
-    _Flame_Phys_Update_Items__YAX_NW4LocalClientNum_t___Z(cStack00000017,LStack00000024);
+    _Flame_Phys_Update_Items__YAX_NW4LocalClientNum_t___Z(cStack00000017,uStack00000024);
   }
   return;
 }

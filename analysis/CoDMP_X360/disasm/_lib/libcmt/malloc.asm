@@ -3,3 +3,59 @@
 ; 82D04C20  malloc  (line unknown)
   82D04C20  7D8802A6             mfspr r12,LR
   82D04C24  4BFFBE15             bl 0x82d00a38
+  82D04C28  9421FF80             stwu r1,-0x80(r1)
+  82D04C2C  3960F000             li r11,-0x1000
+  82D04C30  7C7E1B78             or r30,r3,r3
+  82D04C34  7F035840             cmplw cr6,r3,r11
+  82D04C38  4199008C             bgt cr6,0x82d04cc4
+  82D04C3C  3F80853B             lis r28,-0x7ac5
+LAB_82d04c40:
+  82D04C40  4BE6D779             bl 0x82b723b8
+  82D04C44  28030000             cmplwi r3,0x0
+  82D04C48  40820018             bne 0x82d04c60
+  82D04C4C  4800D705             bl 0x82d12350
+  82D04C50  3860001E             li r3,0x1e
+  82D04C54  4800D6CD             bl 0x82d12320
+  82D04C58  386000FF             li r3,0xff
+  82D04C5C  480025A5             bl 0x82d07200
+LAB_82d04c60:
+  82D04C60  2B1E0000             cmplwi cr6,r30,0x0
+  82D04C64  7FDFF378             or r31,r30,r30
+  82D04C68  409A0008             bne cr6,0x82d04c70
+  82D04C6C  3BE00001             li r31,0x1
+LAB_82d04c70:
+  82D04C70  4BE6D749             bl 0x82b723b8
+  82D04C74  38800000             li r4,0x0
+  82D04C78  7FE5FB78             or r5,r31,r31
+  82D04C7C  4BE663FD             bl 0x82b6b078
+  82D04C80  7C7D1B79             or. r29,r3,r3
+  82D04C84  40820038             bne 0x82d04cbc
+  82D04C88  817C661C             lwz r11,0x661c(r28)
+  82D04C8C  3BE0000C             li r31,0xc
+  82D04C90  2F0B0000             cmpwi cr6,r11,0x0
+  82D04C94  419A0018             beq cr6,0x82d04cac
+  82D04C98  7FC3F378             or r3,r30,r30
+  82D04C9C  48010DDD             bl 0x82d15a78
+  82D04CA0  2C030000             cmpwi r3,0x0
+  82D04CA4  4082FF9C             bne 0x82d04c40
+  82D04CA8  4800000C             b 0x82d04cb4
+LAB_82d04cac:
+  82D04CAC  480059CD             bl 0x82d0a678
+  82D04CB0  93E30000             stw r31,0x0(r3)
+LAB_82d04cb4:
+  82D04CB4  480059C5             bl 0x82d0a678
+  82D04CB8  93E30000             stw r31,0x0(r3)
+LAB_82d04cbc:
+  82D04CBC  7FA3EB78             or r3,r29,r29
+  82D04CC0  48000020             b 0x82d04ce0
+LAB_82d04cc4:
+  82D04CC4  7FC3F378             or r3,r30,r30
+  82D04CC8  48010DB1             bl 0x82d15a78
+  82D04CCC  480059AD             bl 0x82d0a678
+  82D04CD0  7C6B1B78             or r11,r3,r3
+  82D04CD4  3940000C             li r10,0xc
+  82D04CD8  38600000             li r3,0x0
+  82D04CDC  914B0000             stw r10,0x0(r11)
+LAB_82d04ce0:
+  82D04CE0  38210080             addi r1,r1,0x80
+  82D04CE4  4BFFBDA4             b 0x82d00a88

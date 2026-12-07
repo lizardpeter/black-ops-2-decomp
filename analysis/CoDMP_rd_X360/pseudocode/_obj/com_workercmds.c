@@ -338,8 +338,21 @@ void _Sys_AddWorkerCmdToConditionalQueueInternal__YAXPAUjqWorkerCmd__PAXPAUjqCon
     if (uVar1 == 1) {
       uVar3 = _va__YAPADPBDZZ(0xffffffff820dcb7c,*(undefined4 *)*puStack00000014);
       PIXBeginNamedEvent_Copy_NoVarArgs(0xffffffffffffffff,uVar3);
-                    /* WARNING: Subroutine does not return */
       _PROFC_BeginEntry__YAXXZ();
+      _Sys_AddWorkerCmdToQueueInternal__YAXPAUjqWorkerCmd__PAXPAUjqQueue__PAUWorkerCmdConditional___Z
+                (puStack00000014,uStack0000001c,uStack00000024,uStack0000002c);
+      do {
+        puVar5 = (uint *)((ulonglong)uStack00000024 + 0x40);
+        if (in_RESERVE != '\0') {
+          uVar1 = storeWordConditionalIndexed
+                            ((ulonglong)*puVar5 - 1,0,(ulonglong)uStack00000024 + 0x40);
+          *puVar5 = uVar1;
+          in_cr0 = 2;
+        }
+      } while (!(bool)(in_cr0 >> 1 & 1));
+      _PROFC_EndEntry__YAXXZ();
+      PIXEndNamedEvent();
+      return;
     }
     do {
       puVar5 = (uint *)((ulonglong)uStack00000024 + 0x40);
@@ -418,8 +431,21 @@ void _Sys_AddWorkerCmdGroupedToConditionalQueueInternal__YAXPAUjqWorkerCmd__PAXP
     if (uVar1 == 1) {
       uVar3 = _va__YAPADPBDZZ(0xffffffff820dcb7c,*(undefined4 *)*puStack00000014);
       PIXBeginNamedEvent_Copy_NoVarArgs(0xffffffffffffffff,uVar3);
-                    /* WARNING: Subroutine does not return */
       _PROFC_BeginEntry__YAXXZ();
+      _Sys_AddWorkerCmdGroupedToQueueInternal__YAXPAUjqWorkerCmd__PAXPAUjqBatchGroup__PAUjqQueue__PAUWorkerCmdConditional___Z
+                (puStack00000014,uStack0000001c,uStack00000024,uStack0000002c,uStack00000034);
+      do {
+        puVar5 = (uint *)((ulonglong)uStack0000002c + 0x40);
+        if (in_RESERVE != '\0') {
+          uVar1 = storeWordConditionalIndexed
+                            ((ulonglong)*puVar5 - 1,0,(ulonglong)uStack0000002c + 0x40);
+          *puVar5 = uVar1;
+          in_cr0 = 2;
+        }
+      } while (!(bool)(in_cr0 >> 1 & 1));
+      _PROFC_EndEntry__YAXXZ();
+      PIXEndNamedEvent();
+      return;
     }
     do {
       puVar5 = (uint *)((ulonglong)uStack0000002c + 0x40);

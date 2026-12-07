@@ -44,15 +44,13 @@ undefined8 _sizeOf_bdTag__UAAIXZ(void)
 }
 
 
-// 82C2CEB8  set  (line unknown)
+// 82C2CEB8  ?set@bdTag@@QAAX_K0@Z  (line unknown)
 
-/* public: void __cdecl bdTag::set(unsigned __int64,unsigned __int64) */
-
-void __thiscall bdTag::set(bdTag *this,__uint64 param_1,__uint64 param_2)
+void _set_bdTag__QAAX_K0_Z(int param_1,undefined8 param_2,undefined8 param_3)
 
 {
-  *(__uint64 *)(this + 8) = param_1;
-  *(__uint64 *)(this + 0x10) = param_2;
+  *(undefined8 *)(param_1 + 8) = param_2;
+  *(undefined8 *)(param_1 + 0x10) = param_3;
   return;
 }
 
@@ -89,11 +87,26 @@ void * __thiscall bdTag::_scalar_deleting_destructor_(bdTag *this,uint param_1)
 
 // 82C2CF50  ?deserialize@bdTag@@UAA_NV?$bdReference@VbdByteBuffer@@@@@Z  (line unknown)
 
-void _deserialize_bdTag__UAA_NV__bdReference_VbdByteBuffer_____Z(void)
+void _deserialize_bdTag__UAA_NV__bdReference_VbdByteBuffer_____Z
+               (undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  longlong lVar1;
+  char cVar2;
+  undefined8 uVar3;
+  
+  lVar1 = __savegprlr_29();
+  cVar2 = _readUInt64_bdByteBuffer__QAA_NAA_K_Z(*(undefined4 *)param_2,lVar1 + 8);
+  if (cVar2 != '\0') {
+    cVar2 = _readUInt64_bdByteBuffer__QAA_NAA_K_Z(*(undefined4 *)param_2,lVar1 + 0x10);
+    uVar3 = 1;
+    if (cVar2 != '\0') goto LAB_82c2cfa8;
+  }
+  uVar3 = 0;
+LAB_82c2cfa8:
+  __1__bdReference_VbdByteBuffer____QAA_XZ(param_2);
+  __restgprlr_29(uVar3);
+  return;
 }
 
 

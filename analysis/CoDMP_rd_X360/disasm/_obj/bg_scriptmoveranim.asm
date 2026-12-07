@@ -381,7 +381,7 @@ LAB_82355fdc:
   82355FE4  7D8803A6             mtspr LR,r12
   82355FE8  4E800020             blr
 
-; 82355FF0  BG_ScriptMoverAnim_SetupServerEntity  (line unknown)
+; 82355FF0  ?BG_ScriptMoverAnim_SetupServerEntity@@YAXPAUgentity_t@@PAUXAnimTree_s@@Uscr_anim_s@@I@Z  (line unknown)
   82355FF0  7D8802A6             mfspr r12,LR
   82355FF4  9181FFF8             stw r12,-0x8(r1)
   82355FF8  9421FFA0             stwu r1,-0x60(r1)
@@ -497,7 +497,7 @@ LAB_8235618c:
   82356194  7D8803A6             mtspr LR,r12
   82356198  4E800020             blr
 
-; 823561A0  BG_ScriptMoverAnim_UpdateClientAnimation  (line unknown)
+; 823561A0  ?BG_ScriptMoverAnim_UpdateClientAnimation@@YAXW4LocalClientNum_t@@PAUcentity_t@@@Z  (line unknown)
   823561A0  7D8802A6             mfspr r12,LR
   823561A4  9181FFF8             stw r12,-0x8(r1)
   823561A8  9421FF60             stwu r1,-0xa0(r1)

@@ -8,7 +8,7 @@
 void vp8_scale_machine_specific_config(void)
 
 {
-  vp8_yv12_extend_frame_borders_ptr = &vp8_yv12_extend_frame_borders;
+  vp8_yv12_extend_frame_borders_ptr = vp8_yv12_extend_frame_borders;
   vp8_yv12_copy_frame_yonly_ptr = vp8_yv12_copy_frame_yonly;
   vp8_yv12_copy_frame_ptr = vp8_yv12_copy_frame;
   return;

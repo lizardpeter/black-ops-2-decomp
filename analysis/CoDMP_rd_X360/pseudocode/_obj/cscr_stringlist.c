@@ -1885,13 +1885,11 @@ void _Scr_ShutdownGameStrings__YAXXZ(void)
 }
 
 
-// 82B3C818  SL_TransferSystem  (line unknown)
+// 82B3C818  ?SL_TransferSystem@@YAXII@Z  (line unknown)
 // global gScrStringGlob 834d2380 HighGlobal undefined * (4)
 // ptradd PTRADD 834d2380 -1 1
 
-/* void __cdecl SL_TransferSystem(unsigned int,unsigned int) */
-
-void SL_TransferSystem(uint param_1,uint param_2)
+void _SL_TransferSystem__YAXII_Z(uint param_1,uint param_2)
 
 {
   undefined8 in_r0;

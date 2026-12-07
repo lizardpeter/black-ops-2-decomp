@@ -26,37 +26,84 @@ ulonglong _XMemAlloc_CXMemMemoryManager_XAUDIO__QAAPAXKK_Z
 }
 
 
-// 8311DE70  XMemFree  (line unknown)
+// 8311DE70  ?XMemFree@CXMemMemoryManager@XAUDIO@@QAAXPAXK@Z  (line unknown)
 
-/* public: void __cdecl XAUDIO::CXMemMemoryManager::XMemFree(void *,unsigned long) */
-
-void __thiscall
-XAUDIO::CXMemMemoryManager::XMemFree(CXMemMemoryManager *this,void *param_1,ulong param_2)
+void _XMemFree_CXMemMemoryManager_XAUDIO__QAAXPAXK_Z
+               (undefined8 param_1,ulonglong param_2,undefined8 param_3)
 
 {
   undefined8 in_r0;
   int in_r13;
   
-  if (param_1 == (void *)0x0) {
+  if ((param_2 & 0xffffffff) == 0) {
     trapWord(0x1f,in_r0,0x19);
   }
   if (*(char *)(in_r13 + 0x18) != '\0') {
     trapWord(0x1f,in_r0,0x19);
   }
-  ::XMemFree(param_1,param_2);
+  XMemFree(param_2,param_3);
   return;
 }
 
 
-// 8311DED8  InsertTailListUninit  (line unknown)
+// 8311DED8  ?InsertTailListUninit@XAUDIO@@YAXPAU_LIST_ENTRY@@0@Z  (line unknown)
 
-/* void __cdecl XAUDIO::InsertTailListUninit(struct _LIST_ENTRY *,struct _LIST_ENTRY *) */
-
-void XAUDIO::InsertTailListUninit(_LIST_ENTRY *param_1,_LIST_ENTRY *param_2)
+void _InsertTailListUninit_XAUDIO__YAXPAU_LIST_ENTRY__0_Z(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27(param_1,param_2);
+  int *piVar1;
+  int *piVar2;
+  uint uVar3;
+  int *piVar5;
+  undefined8 uVar4;
+  uint *puVar6;
+  ulonglong uVar7;
+  undefined8 uVar8;
+  
+  piVar5 = (int *)__savegprlr_27();
+  uVar8 = 0xffffffff822610b0;
+  if (piVar5 == (int *)0x0) {
+    uVar4 = 0xffffffff822610ec;
+LAB_8311df60:
+    _Assert_CDebug_XAUDIO__SAXPBD0I_Z(uVar4,0xffffffff82261108,0x88);
+  }
+  else {
+    piVar1 = (int *)*piVar5;
+    if ((piVar1 == (int *)0x0) || (piVar2 = (int *)piVar5[1], piVar2 == (int *)0x0)) {
+      uVar4 = 0xffffffff8226108c;
+      goto LAB_8311df60;
+    }
+    uVar4 = uVar8;
+    if (piVar5 == piVar1) {
+LAB_8311df4c:
+      if (piVar5 != piVar2) goto LAB_8311df60;
+    }
+    else if (piVar5 == piVar2) {
+      if (piVar5 != piVar1) goto LAB_8311df60;
+      goto LAB_8311df4c;
+    }
+  }
+  puVar6 = (uint *)param_2;
+  *puVar6 = (uint)piVar5;
+  puVar6[1] = piVar5[1];
+  piVar5[1] = (int)puVar6;
+  *(uint **)puVar6[1] = puVar6;
+  uVar3 = *puVar6;
+  if ((uVar3 == 0) || (uVar7 = (ulonglong)puVar6[1], uVar7 == 0)) {
+    uVar8 = 0xffffffff8226108c;
+  }
+  else {
+    if ((param_2 & 0xffffffff) != (ulonglong)uVar3) {
+      if ((param_2 & 0xffffffff) != uVar7) goto LAB_8311dfd4;
+      if ((param_2 & 0xffffffff) != (ulonglong)uVar3) goto LAB_8311dfc8;
+    }
+    if ((param_2 & 0xffffffff) == uVar7) goto LAB_8311dfd4;
+  }
+LAB_8311dfc8:
+  _Assert_CDebug_XAUDIO__SAXPBD0I_Z(uVar8,0xffffffff82261108,0x90);
+LAB_8311dfd4:
+  __restgprlr_27();
+  return;
 }
 
 
@@ -65,24 +112,92 @@ void XAUDIO::InsertTailListUninit(_LIST_ENTRY *param_1,_LIST_ENTRY *param_2)
 void ___RemoveEntryList_XAUDIO__YAPAU_LIST_ENTRY__PAU2__Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  int *piVar1;
+  int *piVar2;
+  int *piVar4;
+  undefined8 uVar3;
+  undefined8 uVar5;
+  
+  piVar4 = (int *)__savegprlr_28();
+  uVar5 = 0xffffffff822610b0;
+  if (piVar4 == (int *)0x0) {
+    uVar3 = 0xffffffff822610ec;
+LAB_8311e064:
+    _Assert_CDebug_XAUDIO__SAXPBD0I_Z(uVar3,0xffffffff82261108,0xbf);
+  }
+  else {
+    piVar1 = (int *)*piVar4;
+    if ((piVar1 == (int *)0x0) || (piVar2 = (int *)piVar4[1], piVar2 == (int *)0x0)) {
+      uVar3 = 0xffffffff8226108c;
+      goto LAB_8311e064;
+    }
+    uVar3 = uVar5;
+    if (piVar4 == piVar1) {
+LAB_8311e050:
+      if (piVar4 != piVar2) goto LAB_8311e064;
+    }
+    else if (piVar4 == piVar2) {
+      if (piVar4 != piVar1) goto LAB_8311e064;
+      goto LAB_8311e050;
+    }
+  }
+  if ((int *)*piVar4 != piVar4) {
+    ((int *)*piVar4)[1] = piVar4[1];
+    *(int *)piVar4[1] = *piVar4;
+    piVar4[1] = (int)piVar4;
+    *piVar4 = (int)piVar4;
+  }
+  piVar1 = (int *)*piVar4;
+  if ((piVar1 == (int *)0x0) || (piVar2 = (int *)piVar4[1], piVar2 == (int *)0x0)) {
+    uVar5 = 0xffffffff8226108c;
+  }
+  else if (piVar4 == piVar1) {
+LAB_8311e0d4:
+    if (piVar4 == piVar2) goto LAB_8311e0f4;
+  }
+  else if (piVar4 == piVar2) {
+    if (piVar4 == piVar1) goto LAB_8311e0d4;
+  }
+  else {
+    uVar5 = 0xffffffff822610d8;
+  }
+  _Assert_CDebug_XAUDIO__SAXPBD0I_Z(uVar5,0xffffffff82261108,0xc9);
+LAB_8311e0f4:
+  __restgprlr_28(piVar4);
+  return;
 }
 
 
-// 8311E108  TrackAlloc  (line unknown)
+// 8311E108  ?TrackAlloc@CMemoryTracker@XAUDIO@@QAAXPAUDSMEMTRACK@@PBDK1KPAXK@Z  (line unknown)
 
-/* public: void __cdecl XAUDIO::CMemoryTracker::TrackAlloc(struct DSMEMTRACK *,char const *,unsigned
-   long,char const *,unsigned long,void *,unsigned long) */
-
-void __thiscall
-XAUDIO::CMemoryTracker::TrackAlloc
-          (CMemoryTracker *this,DSMEMTRACK *param_1,char *param_2,ulong param_3,char *param_4,
-          ulong param_5,void *param_6,ulong param_7)
+void _TrackAlloc_CMemoryTracker_XAUDIO__QAAXPAUDSMEMTRACK__PBDK1KPAXK_Z
+               (undefined8 param_1,undefined8 param_2,undefined4 param_3,undefined4 param_4,
+               undefined4 param_5,int param_6,undefined4 param_7,undefined4 param_8)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_24(this,param_1,param_2,param_3,param_4,param_5,param_6,param_7);
+  int iVar1;
+  undefined8 in_r0;
+  int *piVar2;
+  
+  piVar2 = (int *)__savegprlr_24();
+  if ((*piVar2 == 0) && (piVar2[1] == 0)) {
+    if (piVar2[2] != 0) {
+      trapWord(0x1f,in_r0,0x19);
+    }
+    *piVar2 = (int)piVar2;
+    piVar2[1] = (int)piVar2;
+  }
+  iVar1 = (int)param_2;
+  *(undefined4 *)(iVar1 + 8) = param_3;
+  *(undefined4 *)(iVar1 + 0xc) = param_4;
+  *(undefined4 *)(iVar1 + 0x10) = param_5;
+  *(int *)(iVar1 + 0x14) = param_6;
+  *(undefined4 *)(iVar1 + 0x18) = param_7;
+  *(undefined4 *)(iVar1 + 0x1c) = param_8;
+  _InsertTailListUninit_XAUDIO__YAXPAU_LIST_ENTRY__0_Z(piVar2,param_2);
+  piVar2[2] = piVar2[2] + param_6;
+  __restgprlr_24();
+  return;
 }
 
 
@@ -104,39 +219,168 @@ void _ForgetAlloc_CMemoryTracker_XAUDIO__QAAXPAUDSMEMTRACK___Z(int param_1,int p
 
 // 8311E210  ?FindAlloc@CMemoryTracker@XAUDIO@@QAAPAUDSMEMTRACK@@PAX@Z  (line unknown)
 
-void _FindAlloc_CMemoryTracker_XAUDIO__QAAPAUDSMEMTRACK__PAX_Z(void)
+void _FindAlloc_CMemoryTracker_XAUDIO__QAAPAUDSMEMTRACK__PAX_Z(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_25();
+  int *piVar1;
+  int *piVar2;
+  int *piVar4;
+  undefined8 uVar3;
+  int *piVar5;
+  
+  piVar4 = (int *)__savegprlr_25();
+  piVar5 = (int *)*piVar4;
+  if (piVar5 != piVar4) {
+    do {
+      uVar3 = 0xffffffff822610ec;
+      if (piVar5 == (int *)0x0) {
+LAB_8311e2a8:
+        _Assert_CDebug_XAUDIO__SAXPBD0I_Z(uVar3,0xffffffff82261018,0xb8);
+      }
+      else {
+        piVar1 = (int *)*piVar5;
+        if ((piVar1 == (int *)0x0) || (piVar2 = (int *)piVar5[1], piVar2 == (int *)0x0)) {
+          uVar3 = 0xffffffff8226108c;
+          goto LAB_8311e2a8;
+        }
+        if (piVar5 == piVar1) {
+LAB_8311e294:
+          if (piVar5 != piVar2) {
+LAB_8311e29c:
+            uVar3 = 0xffffffff822610b0;
+            goto LAB_8311e2a8;
+          }
+        }
+        else if (piVar5 == piVar2) {
+          if (piVar5 == piVar1) goto LAB_8311e294;
+          goto LAB_8311e29c;
+        }
+      }
+      if ((param_2 & 0xffffffff) == (ulonglong)(uint)piVar5[6]) {
+        __restgprlr_25(piVar5);
+        return;
+      }
+      piVar5 = (int *)*piVar5;
+    } while (piVar5 != piVar4);
+  }
+  __restgprlr_25(0);
+  return;
 }
 
 
-// 8311E2F0  TrackingXMemAlloc  (line unknown)
+// 8311E2F0  ?TrackingXMemAlloc@CXMemMemoryManager@XAUDIO@@QAAPAXPBDK0KK@Z  (line unknown)
 
-/* public: void * __cdecl XAUDIO::CXMemMemoryManager::TrackingXMemAlloc(char const *,unsigned
-   long,char const *,unsigned long,unsigned long) */
-
-void * __thiscall
-XAUDIO::CXMemMemoryManager::TrackingXMemAlloc
-          (CXMemMemoryManager *this,char *param_1,ulong param_2,char *param_3,ulong param_4,
-          ulong param_5)
+void _TrackingXMemAlloc_CXMemMemoryManager_XAUDIO__QAAPAXPBDK0KK_Z
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+               longlong param_5,ulonglong param_6)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_25(this,param_1,param_2,param_3,param_4,param_5);
+  undefined8 uVar1;
+  longlong lVar2;
+  ulonglong uVar3;
+  ulonglong uVar4;
+  
+  uVar1 = __savegprlr_25();
+  uVar4 = (param_6 & 0xffffffff) >> 0x18 & 0xf;
+  if (uVar4 < 4) {
+    uVar4 = 4;
+  }
+  if ((param_6 & 0x30000000) == 0x20000000) {
+    trapWord(6,uVar4,0);
+    uVar4 = _XMemAlloc_CXMemMemoryManager_XAUDIO__QAAPAXKK_Z
+                      (uVar1,(longlong)(int)((uVar4 + param_5 + 0x1f & 0xffffffff) / uVar4) *
+                             (longlong)(int)uVar4,param_6);
+    if ((uVar4 & 0xffffffff) != 0) {
+      lVar2 = XMemSize(uVar4,param_6);
+      _TrackAlloc_CMemoryTracker_XAUDIO__QAAXPAUDSMEMTRACK__PBDK1KPAXK_Z
+                (uVar1,lVar2 + (uVar4 - 0x20),param_2,param_3,param_4,param_5,uVar4,param_6);
+      __restgprlr_25(uVar4);
+      return;
+    }
+  }
+  else {
+    uVar4 = _XMemAlloc_CXMemMemoryManager_XAUDIO__QAAPAXKK_Z(uVar1,param_5,param_6);
+    if ((uVar4 & 0xffffffff) != 0) {
+      uVar3 = _XMemAlloc_CXMemMemoryManager_XAUDIO__QAAPAXKK_Z
+                        (uVar1,0x20,
+                         (param_6 >> 0x10 & 0xff) << 0x10 | 0x20000000 |
+                         (param_6 & 0xfffffff) << 0x20 | param_6 & 0xf001fff);
+      if ((uVar3 & 0xffffffff) != 0) {
+        _TrackAlloc_CMemoryTracker_XAUDIO__QAAXPAUDSMEMTRACK__PBDK1KPAXK_Z
+                  (uVar1,uVar3,param_2,param_3,param_4,param_5,uVar4,param_6);
+        __restgprlr_25(uVar4);
+        return;
+      }
+      _XMemFree_CXMemMemoryManager_XAUDIO__QAAXPAXK_Z(uVar1,uVar4,param_6);
+      uVar4 = 0;
+    }
+  }
+  __restgprlr_25(uVar4);
+  return;
 }
 
 
-// 8311E440  TrackingXMemFree  (line unknown)
+// 8311E440  ?TrackingXMemFree@CXMemMemoryManager@XAUDIO@@QAAXPAXK@Z  (line unknown)
 
-/* public: void __cdecl XAUDIO::CXMemMemoryManager::TrackingXMemFree(void *,unsigned long) */
-
-void __thiscall
-XAUDIO::CXMemMemoryManager::TrackingXMemFree(CXMemMemoryManager *this,void *param_1,ulong param_2)
+void _TrackingXMemFree_CXMemMemoryManager_XAUDIO__QAAXPAXK_Z
+               (undefined8 param_1,ulonglong param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28(this,param_1,param_2);
+  undefined8 in_r0;
+  undefined8 uVar1;
+  longlong lVar2;
+  ulonglong uVar3;
+  int iVar4;
+  undefined4 uVar5;
+  uint uVar6;
+  int in_r13;
+  ulonglong uVar7;
+  byte bStack00000025;
+  
+  uVar6 = (uint)param_3;
+  uVar5 = (undefined4)((ulonglong)param_3 >> 0x20);
+  uVar1 = __savegprlr_28();
+  if ((uVar6 & 0x30000000) == 0x20000000) {
+    lVar2 = XMemSize(param_2,CONCAT44(uVar5,uVar6));
+    uVar7 = lVar2 + (param_2 - 0x20);
+    uVar3 = _FindAlloc_CMemoryTracker_XAUDIO__QAAPAUDSMEMTRACK__PAX_Z(uVar1,param_2);
+    if ((uVar3 & 0xffffffff) != (uVar7 & 0xffffffff)) {
+      trapWord(0x1f,in_r0,0x19);
+    }
+    if (uVar6 != *(uint *)((int)uVar7 + 0x1c)) {
+      trapWord(0x1f,in_r0,0x19);
+    }
+    _ForgetAlloc_CMemoryTracker_XAUDIO__QAAXPAUDSMEMTRACK___Z(uVar1,uVar7);
+  }
+  else {
+    iVar4 = _FindAlloc_CMemoryTracker_XAUDIO__QAAPAUDSMEMTRACK__PAX_Z(uVar1,param_2);
+    if (iVar4 == 0) {
+      trapWord(0x1f,in_r0,0x19);
+    }
+    else {
+      if (uVar6 != *(uint *)(iVar4 + 0x1c)) {
+        trapWord(0x1f,in_r0,0x19);
+      }
+      _ForgetAlloc_CMemoryTracker_XAUDIO__QAAXPAUDSMEMTRACK___Z(uVar1,iVar4);
+    }
+    bStack00000025 = (byte)(uVar6 >> 0x10);
+    if (iVar4 == 0) {
+      trapWord(0x1f,in_r0,0x19);
+    }
+    if (*(char *)(in_r13 + 0x18) != '\0') {
+      trapWord(0x1f,in_r0,0x19);
+    }
+    XMemFree(iVar4,(ulonglong)bStack00000025 << 0x10 | 0x20000000 |
+                   ((ulonglong)uVar6 & 0xfffffff) << 0x20 | (ulonglong)uVar6 & 0xf001fff);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  if (*(char *)(in_r13 + 0x18) != '\0') {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  XMemFree(param_2,CONCAT44(uVar5,uVar6));
+  __restgprlr_28();
+  return;
 }
 

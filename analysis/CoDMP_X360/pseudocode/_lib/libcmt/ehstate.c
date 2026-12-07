@@ -2,48 +2,88 @@
 
 // 82D18670  ?__StateFromControlPc@@YAHPBU_s_FuncInfo@@K@Z  (line unknown)
 
-void ___StateFromControlPc__YAHPBU_s_FuncInfo__K_Z(void)
+void ___StateFromControlPc__YAHPBU_s_FuncInfo__K_Z(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
-}
-
-
-// 82D18728  GetCurrentState  (line unknown)
-
-/* int __cdecl GetCurrentState(unsigned long *,struct _xDISPATCHER_CONTEXT *,struct _s_FuncInfo
-   const *) */
-
-int GetCurrentState(ulong *param_1,_xDISPATCHER_CONTEXT *param_2,_s_FuncInfo *param_3)
-
-{
-  int iVar1;
+  uint uVar1;
+  int iVar3;
+  ulonglong uVar2;
+  uint uVar4;
+  int iVar5;
+  int iVar6;
   
-  if (((*(int *)(param_3 + 0xc) != 0) && (*(int **)(*(int *)(param_2 + 8) + 4) != (int *)0x0)) &&
-     (iVar1 = **(int **)(*(int *)(param_2 + 8) + 4), iVar1 != -2)) {
-    return iVar1;
+  iVar3 = __savegprlr_29();
+  if (iVar3 == 0) {
+    __inconsistency__YAXXZ();
   }
-  iVar1 = ___StateFromControlPc__YAHPBU_s_FuncInfo__K_Z(param_3,*(undefined4 *)param_2);
-  return iVar1;
+  uVar1 = *(uint *)(iVar3 + 0x14);
+  if (uVar1 == 0) {
+    __inconsistency__YAXXZ();
+  }
+  if (*(int *)(iVar3 + 0x18) == 0) {
+    __inconsistency__YAXXZ();
+  }
+  uVar4 = 0;
+  if (uVar1 != 0) {
+    iVar6 = *(int *)(iVar3 + 0x18);
+    iVar5 = 0;
+    do {
+      if ((param_2 & 0xffffffff) == (ulonglong)*(uint *)(iVar5 + iVar6)) {
+        uVar2 = (ulonglong)*(uint *)(uVar4 * 8 + iVar6 + 4);
+        goto LAB_82d186f4;
+      }
+      if ((param_2 & 0xffffffff) < (ulonglong)*(uint *)(iVar5 + iVar6)) {
+        if (uVar4 == 0) {
+          uVar2 = 0xffffffffffffffff;
+          goto LAB_82d186f4;
+        }
+        iVar6 = uVar4 * 8 + iVar6;
+        goto LAB_82d186f0;
+      }
+      uVar4 = uVar4 + 1;
+      iVar5 = iVar5 + 8;
+    } while (uVar4 < uVar1);
+  }
+  iVar6 = uVar1 * 8 + *(int *)(iVar3 + 0x18);
+LAB_82d186f0:
+  uVar2 = (ulonglong)*(uint *)(iVar6 + -4);
+LAB_82d186f4:
+  __restgprlr_29(uVar2);
+  return;
 }
 
 
-// 82D18768  SetState  (line unknown)
+// 82D18728  ?GetCurrentState@@YAHPAKPAU_xDISPATCHER_CONTEXT@@PBU_s_FuncInfo@@@Z  (line unknown)
 
-/* void __cdecl SetState(unsigned long *,struct _xDISPATCHER_CONTEXT *,struct _s_FuncInfo const
-   *,int) */
+ulonglong _GetCurrentState__YAHPAKPAU_xDISPATCHER_CONTEXT__PBU_s_FuncInfo___Z
+                    (undefined8 param_1,undefined4 *param_2,int param_3)
 
-void SetState(ulong *param_1,_xDISPATCHER_CONTEXT *param_2,_s_FuncInfo *param_3,int param_4)
+{
+  uint uVar1;
+  ulonglong uVar2;
+  
+  if (((*(int *)(param_3 + 0xc) != 0) && (*(uint **)(param_2[2] + 4) != (uint *)0x0)) &&
+     (uVar1 = **(uint **)(param_2[2] + 4), uVar1 != 0xfffffffe)) {
+    return (ulonglong)uVar1;
+  }
+  uVar2 = ___StateFromControlPc__YAHPBU_s_FuncInfo__K_Z(param_3,*param_2);
+  return uVar2;
+}
+
+
+// 82D18768  ?SetState@@YAXPAKPAU_xDISPATCHER_CONTEXT@@PBU_s_FuncInfo@@H@Z  (line unknown)
+
+void _SetState__YAXPAKPAU_xDISPATCHER_CONTEXT__PBU_s_FuncInfo__H_Z
+               (int param_1,undefined8 param_2,int param_3,undefined4 param_4)
 
 {
   if (*(int *)(param_3 + 0xc) == 0) {
     return;
   }
-  if ((int *)param_1[1] == (int *)0x0) {
+  if (*(undefined4 **)(param_1 + 4) == (undefined4 *)0x0) {
     return;
   }
-  *(int *)param_1[1] = param_4;
+  **(undefined4 **)(param_1 + 4) = param_4;
   return;
 }
 

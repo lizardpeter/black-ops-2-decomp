@@ -14,6 +14,22 @@ uint XEnableGuestSignin(undefined4 param_1)
 }
 
 
+// 82B6CAF0  XShowMarketplaceDownloadItemsUI  (line unknown)
+
+void XShowMarketplaceDownloadItemsUI
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+               undefined8 param_5,undefined8 param_6)
+
+{
+  undefined8 uVar1;
+  
+  uVar1 = __savegprlr_26();
+  uVar1 = XamShowMarketplaceDownloadItemsUI(uVar1,param_2,param_3,param_4,0,param_5,param_6,0);
+  __restgprlr_26(uVar1);
+  return;
+}
+
+
 // 82B6CB50  XShowRequiredGameVoiceChannelUI  (line unknown)
 
 undefined8 XShowRequiredGameVoiceChannelUI(void)

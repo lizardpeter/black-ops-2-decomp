@@ -330,12 +330,10 @@ void _SV_GetUserinfo__YAXHPADH_Z(uint param_1,undefined4 param_2,int param_3)
 }
 
 
-// 828A88C8  SV_BoundMaxClients  (line unknown)
+// 828A88C8  ?SV_BoundMaxClients@@YAXH@Z  (line unknown)
 // global com_maxclients 843a5434 HighGlobal dvar_t * (4)
 
-/* void __cdecl SV_BoundMaxClients(int) */
-
-void SV_BoundMaxClients(int param_1)
+void _SV_BoundMaxClients__YAXH_Z(int param_1)
 
 {
   int iVar1;
@@ -351,14 +349,11 @@ void SV_BoundMaxClients(int param_1)
 }
 
 
-// 828A8920  SV_SetXUIDConfigStrings  (line unknown)
+// 828A8920  ?SV_SetXUIDConfigStrings@@YAXXZ  (line unknown)
 // global com_maxclients 843a5434 HighGlobal dvar_t * (4)
 // global DAT_84715940 84715940 HighGlobal int (4)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* void __cdecl SV_SetXUIDConfigStrings(void) */
-
-void SV_SetXUIDConfigStrings(void)
+void _SV_SetXUIDConfigStrings__YAXXZ(void)
 
 {
   undefined8 in_r0;
@@ -379,7 +374,7 @@ void SV_SetXUIDConfigStrings(void)
   undefined1 auStack_40 [36];
   undefined1 *local_1c;
   undefined1 *local_18;
-  undefined1 *local_14;
+  undefined *local_14;
   
   local_d0 = _Dvar_GetInt__YAHPBUdvar_t___Z(com_maxclients);
   local_128 = 0;
@@ -436,31 +431,29 @@ LAB_828a894c:
 }
 
 
-// 828A8C28  SV_Startup  (line unknown)
+// 828A8C28  ?SV_Startup@@YAXW4ControllerIndex_t@@@Z  (line unknown)
 // global DAT_8471592c 8471592c HighGlobal int (4)
 // global com_maxclients 843a5434 HighGlobal dvar_t * (4)
 // global DAT_84715940 84715940 HighGlobal int (4)
 // global g_entsInSnapshot 84006374 HighGlobal dvar_t * (4)
 // global com_sv_running 84323a08 HighGlobal dvar_t * (4)
 
-/* void __cdecl SV_Startup(enum ControllerIndex_t) */
-
-void SV_Startup(ControllerIndex_t param_1)
+void _SV_Startup__YAXW4ControllerIndex_t___Z(undefined4 param_1)
 
 {
   undefined8 in_r0;
   char cVar3;
   int iVar2;
   undefined8 uVar1;
-  ControllerIndex_t CStack00000014;
+  undefined4 uStack00000014;
   
-  CStack00000014 = param_1;
+  uStack00000014 = param_1;
   if ((DAT_8471592c != 0) &&
      (cVar3 = Assert_MyHandler(0xffffffff820bffac,0x211,0,0xffffffff820c02d0,0xffffffff8200143a),
      cVar3 == '\0')) {
     trapWord(0x1f,in_r0,0x16);
   }
-  SV_BoundMaxClients(1);
+  _SV_BoundMaxClients__YAXH_Z(1);
   iVar2 = _Dvar_GetInt__YAHPBUdvar_t___Z(com_maxclients);
   if (0x12 < iVar2) {
     uVar1 = _Dvar_GetInt__YAHPBUdvar_t___Z(com_maxclients);
@@ -509,7 +502,7 @@ void _SV_ClearServer__YAXXZ(void)
 }
 
 
-// 828A8E48  SV_InitArchivedSnapshot  (line unknown)
+// 828A8E48  ?SV_InitArchivedSnapshot@@YAXXZ  (line unknown)
 // global DAT_84715980 84715980 HighGlobal undefined4 (4)
 // global DAT_8471598c 8471598c HighGlobal undefined4 (4)
 // global DAT_84715994 84715994 HighGlobal undefined4 (4)
@@ -517,10 +510,7 @@ void _SV_ClearServer__YAXXZ(void)
 // global DAT_847159a0 847159a0 HighGlobal undefined4 (4)
 // global DAT_84715990 84715990 HighGlobal undefined4 (4)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* void __cdecl SV_InitArchivedSnapshot(void) */
-
-void SV_InitArchivedSnapshot(void)
+void _SV_InitArchivedSnapshot__YAXXZ(void)
 
 {
   DAT_84715980 = 0;
@@ -569,7 +559,7 @@ void _SV_SaveSystemInfo__YAXXZ(void)
 }
 
 
-// 828A8F58  SV_SpawnServer  (line unknown)
+// 828A8F58  ?SV_SpawnServer@@YAXW4ControllerIndex_t@@PBDHH@Z  (line unknown)
 // global tu6_startMovieEarly 843218f8 HighGlobal dvar_t * (4)
 // global com_maxclients 843a5434 HighGlobal dvar_t * (4)
 // global sv_gametype 8471523c HighGlobal dvar_t * (4)
@@ -611,9 +601,9 @@ void _SV_SaveSystemInfo__YAXXZ(void)
 
 /* WARNING: Removing unreachable block (ram,0x828a9a94) */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
-/* void __cdecl SV_SpawnServer(enum ControllerIndex_t,char const *,int,int) */
 
-void SV_SpawnServer(ControllerIndex_t param_1,char *param_2,int param_3,int param_4)
+void _SV_SpawnServer__YAXW4ControllerIndex_t__PBDHH_Z
+               (undefined4 param_1,char *param_2,int param_3,undefined4 param_4)
 
 {
   undefined8 in_r0;
@@ -628,15 +618,14 @@ void SV_SpawnServer(ControllerIndex_t param_1,char *param_2,int param_3,int para
   uint uVar9;
   undefined8 uVar2;
   undefined2 uVar10;
-  bool bVar13;
   longlong lVar3;
-  ControllerIndex_t CStack00000014;
+  undefined4 uStack00000014;
   char *pcStack0000001c;
   int iStack00000024;
-  int iStack0000002c;
+  undefined4 uStack0000002c;
   int local_fc;
   int local_f8;
-  int local_e4;
+  undefined4 local_e4;
   int local_dc;
   undefined4 local_d8 [2];
   undefined1 auStack_d0 [64];
@@ -648,12 +637,12 @@ void SV_SpawnServer(ControllerIndex_t param_1,char *param_2,int param_3,int para
   undefined4 local_28;
   undefined4 local_24;
   
-  CStack00000014 = param_1;
+  uStack00000014 = param_1;
   pcStack0000001c = param_2;
   iStack00000024 = param_3;
-  iStack0000002c = param_4;
+  uStack0000002c = param_4;
   _Com_SyncThreads__YAXXZ();
-  Scr_ClearScoreInfo();
+  _Scr_ClearScoreInfo__YAXXZ();
   _SV_ResetRecordMessageSize__YAXXZ();
   _MatchRecord_InitMatchData__YAXXZ();
   iVar4 = _SV_GetServerThreadOwnsGame__YAHXZ();
@@ -669,7 +658,7 @@ void SV_SpawnServer(ControllerIndex_t param_1,char *param_2,int param_3,int para
   if ((cVar11 != '\0') && (cVar11 = _Com_SessionMode_IsZombiesGame__YA_NXZ(), cVar11 != '\0')) {
     _R_BeginRemoteScreenUpdate__YAXXZ();
   }
-  Scr_ParseGameTypeList();
+  _Scr_ParseGameTypeList__YAXXZ();
   _SV_SetGametype__YAXXZ();
   cVar11 = _Dvar_GetBool__YA_NPBUdvar_t___Z(tu6_startMovieEarly);
   if ((cVar11 != '\0') && (cVar11 = _Com_SessionMode_IsZombiesGame__YA_NXZ(), cVar11 != '\0')) {
@@ -682,7 +671,7 @@ void SV_SpawnServer(ControllerIndex_t param_1,char *param_2,int param_3,int para
   _CL_AllocatePerLocalClientMemory__YA_NPBDH_Z(pcStack0000001c,3);
   iVar4 = _Dvar_GetInt__YAHPBUdvar_t___Z(com_maxclients);
   pcVar5 = (char *)_Dvar_GetString__YAPBDPBUdvar_t___Z(sv_gametype);
-  _CL_SendBlackboxSession__YAXW4ControllerIndex_t___NPBD2_Z(CStack00000014,1,pcStack0000001c,pcVar5)
+  _CL_SendBlackboxSession__YAXW4ControllerIndex_t___NPBD2_Z(uStack00000014,1,pcStack0000001c,pcVar5)
   ;
   if (iStack00000024 == 0) {
     _CL_InitLoad__YAXPBD0_Z(pcStack0000001c,pcVar5);
@@ -697,7 +686,7 @@ void SV_SpawnServer(ControllerIndex_t param_1,char *param_2,int param_3,int para
   uVar1 = _Com_ControllerIndexes_GetPrimary__YA_AW4ControllerIndex_t__XZ();
   _Live_Frame__YAXW4ControllerIndex_t__H_Z(uVar1,0);
   _SV_MigrationReset__YAXXZ();
-  ProfLoad_Activate();
+  _ProfLoad_Activate__YAXXZ();
   iVar6 = _SV_GetServerThreadOwnsGame__YAHXZ();
   if ((iVar6 != 0) &&
      (cVar11 = Assert_MyHandler(0xffffffff820bffac,0x392,0,0xffffffff820c03f4,0xffffffff8200143a),
@@ -744,20 +733,20 @@ void SV_SpawnServer(ControllerIndex_t param_1,char *param_2,int param_3,int para
     _Com_Restart__YAXXZ();
   }
   if (cVar11 == '\0') {
-    SV_Startup(CStack00000014);
+    _SV_Startup__YAXW4ControllerIndex_t___Z(uStack00000014);
   }
   uVar1 = _Com_GetPrivateClients__YAHXZ();
   _Dvar_SetInt__YAXPBUdvar_t__H_Z(sv_privateClientsForClients,uVar1);
   _I_strncpyz__YAXPADPBDH_Z(0xffffffff84709888,pcVar5,0x40);
-  uVar8 = _Sys_MillisecondsRaw__YAHXZ();
-  G_srand(uVar8);
+  _Sys_MillisecondsRaw__YAHXZ();
+  _G_srand__YAXI_Z();
   iVar6 = _G_rand__YAHXZ();
   uVar8 = _G_rand__YAHXZ();
   uVar9 = _Sys_Milliseconds__YAHXZ();
   DAT_846ff9a4 = iVar6 << 0x10 ^ uVar8 ^ uVar9;
   if (iStack00000024 == 0) {
     _ProfLoad_Begin__YAXPBD_Z(0xffffffff820c0384);
-    CL_StartLoading(pcStack0000001c,&DAT_84709888);
+    _CL_StartLoading__YAXPBD0_Z(pcStack0000001c,0xffffffff84709888);
     _ProfLoad_End__YAXXZ();
     cVar11 = _Com_SessionMode_IsZombiesGame__YA_NXZ();
     if (cVar11 != '\0') {
@@ -797,7 +786,7 @@ void SV_SpawnServer(ControllerIndex_t param_1,char *param_2,int param_3,int para
   DAT_84715970 = 0;
   DAT_84715928 = 0;
   DAT_847219cc = 0;
-  SV_InitArchivedSnapshot();
+  _SV_InitArchivedSnapshot__YAXXZ();
   _SV_InitSnapshot__YAXXZ();
   _Live_SetPartyState__YAXH_Z(1);
   DAT_8471593c = DAT_8471593c ^ 4;
@@ -833,12 +822,12 @@ void SV_SpawnServer(ControllerIndex_t param_1,char *param_2,int param_3,int para
                        (0x38,0xffffffff8200b258,1,0xffffffffffffffff);
   local_28 = local_30;
   _R_InitSkinnedVertexBuffers__YAXPBUSkinnedVertsDef___Z(local_30);
-  bVar13 = CCS_ShouldLoadConstConfigStrings(DAT_83777b70 != 0);
-  if (bVar13) {
-    CCS_LoadConstantConfigStrings(pcStack0000001c,pcVar5);
+  cVar11 = _CCS_ShouldLoadConstConfigStrings__YA_N_N_Z(DAT_83777b70 != 0);
+  if (cVar11 == '\0') {
+    _CCS_ClearConstantConfigStrings__YAXXZ();
   }
   else {
-    CCS_ClearConstantConfigStrings();
+    _CCS_LoadConstantConfigStrings__YAXPBD0_Z(pcStack0000001c,pcVar5);
   }
   if ((*pcStack0000001c == '\0') &&
      (cVar11 = Assert_MyHandler(0xffffffff820bffac,0x4c2,0,0xffffffff820c033c,0xffffffff8200143a),
@@ -895,12 +884,12 @@ LAB_828a9990:
                                    ), cVar11 == '\0')) {
         trapWord(0x1f,in_r0,0x16);
       }
-      SV_SetXUIDConfigStrings();
+      _SV_SetXUIDConfigStrings__YAXXZ();
       uVar1 = _Session_GetNonce__YA_KPAUSessionData___Z(0xffffffff85198ed8);
       _Int64ToString__YAX_JPAD_Z(uVar1,auStack_90);
       _SV_SetConfigstring__YAXHPBD_Z(0x155,auStack_90);
       _ProfLoad_Begin__YAXPBD_Z(0xffffffff820c02e4);
-      SV_InitGameProgs(local_e4,iStack0000002c);
+      _SV_InitGameProgs__YAXHH_Z(local_e4,uStack0000002c);
       _ProfLoad_End__YAXXZ();
       for (local_fc = 0; local_fc < iVar4; local_fc = local_fc + 1) {
         if (2 < DAT_84715940[local_fc * 0x13860]) {

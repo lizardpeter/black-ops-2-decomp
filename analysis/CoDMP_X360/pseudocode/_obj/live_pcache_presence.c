@@ -24,96 +24,142 @@ undefined8 _PCache_GetPresenceFailed__YA_NPAUTaskRecord___Z(void)
 
 
 // 82891C28  ?PCache_GetPresenceCompleted@@YA_NPAUTaskRecord@@@Z  (line unknown)
+// global lui_enabled 8428fb08 HighGlobal dvar_t * (4)
+// global LUI_luaVM 84d40800 HighGlobal lua_State * (4)
+// global DAT_84a42448 register:0000001c HighGlobal undefined4 (4)
 
 void _PCache_GetPresenceCompleted__YA_NPAUTaskRecord___Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_25();
+  lua_State *plVar1;
+  undefined8 in_r0;
+  int iVar3;
+  int iVar4;
+  char cVar8;
+  int iVar5;
+  int iVar6;
+  uint uVar7;
+  undefined8 uVar2;
+  uint uVar9;
+  
+  iVar3 = __savegprlr_25();
+  iVar4 = _getNumResults_bdRemoteTask__QBAIXZ(*(undefined4 *)(iVar3 + 0x2c));
+  if ((**(int **)(iVar3 + 0x54) != iVar4) &&
+     (cVar8 = Assert_MyHandler(0xffffffff82134e20,0x27,0,0xffffffff82134e50,0xffffffff8225c6da),
+     cVar8 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  iVar4 = *(int *)(iVar3 + 0xc);
+  _PCache_Lock__YAXXZ();
+  uVar9 = 0;
+  iVar5 = _getNumResults_bdRemoteTask__QBAIXZ(*(undefined4 *)(iVar3 + 0x2c));
+  if (iVar5 != 0) {
+    do {
+      iVar5 = *(int *)(iVar3 + 0xc);
+      iVar6 = _PCache_GetComponent__YAPAUPCacheComponent__W4ControllerIndex_t___KH_Z
+                        (iVar5,*(undefined8 *)(&DAT_84a42450 + (iVar4 * 0x10 + uVar9) * 8),3);
+      if (iVar6 != 0) {
+        *(uint *)(iVar6 + 0x18) = *(uint *)(iVar6 + 0x18) | 2;
+        XMemCpy(iVar6 + 0x20,&DAT_84a42654 + (iVar5 * 0x10 + uVar9) * 0x2c,0x2c);
+      }
+      uVar9 = uVar9 + 1;
+      uVar7 = _getNumResults_bdRemoteTask__QBAIXZ(*(undefined4 *)(iVar3 + 0x2c));
+    } while (uVar9 < uVar7);
+  }
+  cVar8 = _Dvar_GetBool__YA_NPBUdvar_t___Z(lui_enabled);
+  plVar1 = LUI::LUI_luaVM;
+  if (cVar8 != '\0') {
+    uVar2 = _LUI_CoD_GetRootNameForController_LUI__YAPBDW4ControllerIndex_t___Z(iVar4);
+    cVar8 = _LUI_BeginEvent_LUI__YA_NPBD0PAUlua_State___Z(uVar2,0xffffffff82095220,plVar1);
+    if (cVar8 != '\0') {
+      _LUI_SetTableInt_LUI__YAXPBDHPAUlua_State___Z(0xffffffff82009bfc,iVar4,LUI::LUI_luaVM);
+      _LUI_EndEvent_LUI__YAXPAUlua_State___Z(LUI::LUI_luaVM);
+    }
+  }
+  DAT_84a42448 = _Sys_Milliseconds__YAHXZ();
+  _PCache_Unlock__YAXXZ();
+  __restgprlr_25(1);
+  return;
 }
 
 
-// 82891D98  PCache_BatchUpdatePlayerPresence  (line unknown)
+// 82891D98  ?PCache_BatchUpdatePlayerPresence@@YAXW4ControllerIndex_t@@PAUPCachePresence@@HHH@Z  (line unknown)
 // global DAT_84a42448 84a42448 HighGlobal int (4)
 
-/* void __cdecl PCache_BatchUpdatePlayerPresence(enum ControllerIndex_t,struct PCachePresence
-   *,int,int,int) */
-
-void PCache_BatchUpdatePlayerPresence
-               (ControllerIndex_t param_1,PCachePresence *param_2,int param_3,int param_4,
-               int param_5)
+void _PCache_BatchUpdatePlayerPresence__YAXW4ControllerIndex_t__PAUPCachePresence__HHH_Z
+               (undefined8 param_1,int param_2,int param_3,int param_4,int param_5)
 
 {
   uint uVar1;
-  PCachePresence *pPVar2;
+  longlong *plVar2;
   undefined8 in_r0;
-  ControllerIndex_t CVar5;
+  uint uVar6;
   char cVar9;
-  int iVar6;
-  bdRichPresenceService *pbVar7;
-  longlong lVar3;
+  int iVar7;
+  ulonglong uVar3;
+  longlong lVar4;
   undefined4 uVar8;
-  undefined8 uVar4;
+  undefined8 uVar5;
   int iVar10;
   int iVar11;
-  bdRichPresenceService abStack_90 [144];
+  undefined1 auStack_90 [144];
   
-  CVar5 = __savegprlr_16(param_1);
-  if ((3 < CVar5) &&
-     (cVar9 = Assert_MyHandler(0xffffffff82134e20,0x59,0,0xffffffff8208ad34,0xffffffff8208ad60,CVar5
+  uVar6 = __savegprlr_16();
+  if ((3 < uVar6) &&
+     (cVar9 = Assert_MyHandler(0xffffffff82134e20,0x59,0,0xffffffff8208ad34,0xffffffff8208ad60,uVar6
                                ,4), cVar9 == '\0')) {
     trapWord(0x1f,in_r0,0x16);
   }
-  if (((((DAT_84a42448 == 0) || (iVar6 = _Sys_Milliseconds__YAHXZ(), 14999 < iVar6 - DAT_84a42448))
-       && (iVar6 = _dwGetLobby__YAQAVbdLobbyService__W4ControllerIndex_t___Z(CVar5), iVar6 != 0)) &&
-      ((iVar6 = _getStatus_bdLobbyService__QAA_AW4Status_bdLobbyConnection__XZ(), iVar6 == 2 &&
-       (pbVar7 = dwGetPresenceService(CVar5), pbVar7 != (bdRichPresenceService *)0x0)))) &&
+  if (((((DAT_84a42448 == 0) || (iVar7 = _Sys_Milliseconds__YAHXZ(), 14999 < iVar7 - DAT_84a42448))
+       && (iVar7 = _dwGetLobby__YAQAVbdLobbyService__W4ControllerIndex_t___Z(uVar6), iVar7 != 0)) &&
+      ((iVar7 = _getStatus_bdLobbyService__QAA_AW4Status_bdLobbyConnection__XZ(), iVar7 == 2 &&
+       (uVar3 = _dwGetPresenceService__YAPAVbdRichPresenceService__W4ControllerIndex_t___Z(uVar6),
+       (uVar3 & 0xffffffff) != 0)))) &&
      (cVar9 = _TaskManager2_TaskIsInProgressForController__YA_NPBUTaskDefinition__W4ControllerIndex_t___Z
-                        (0xffffffff82134e00,CVar5), cVar9 == '\0')) {
+                        (0xffffffff82134e00,uVar6), cVar9 == '\0')) {
     _PCache_Lock__YAXXZ();
-    XMemSet((bdRichPresenceInfo *)(&DAT_84a42450 + CVar5 * 0x80),0,0x80);
-    lVar3 = _Live_GetXuid__YA_KW4ControllerIndex_t___Z(CVar5);
-    iVar6 = _PCache_GetComponent__YAPAUPCacheComponent__W4ControllerIndex_t___KH_Z(CVar5,lVar3,3);
+    XMemSet(&DAT_84a42450 + uVar6 * 0x80,0,0x80);
+    lVar4 = _Live_GetXuid__YA_KW4ControllerIndex_t___Z(uVar6);
+    iVar7 = _PCache_GetComponent__YAPAUPCacheComponent__W4ControllerIndex_t___KH_Z(uVar6,lVar4,3);
     iVar11 = 0;
     iVar10 = 0;
-    *(uint *)(iVar6 + 0x18) = *(uint *)(iVar6 + 0x18) | 8;
+    *(uint *)(iVar7 + 0x18) = *(uint *)(iVar7 + 0x18) | 8;
     if (0 < param_5) {
       do {
         if (0xf < iVar11) break;
-        iVar6 = param_4 * param_5 + iVar10;
-        pPVar2 = param_2 + (iVar6 - (iVar6 / param_3) * param_3) * 0x50;
-        if (*(ControllerIndex_t *)(pPVar2 + 8) == CVar5) {
-          if (((*(uint *)(pPVar2 + 0x18) & 8) != 0) && (*(longlong *)pPVar2 != lVar3)) {
-            *(uint *)(pPVar2 + 0x18) = *(uint *)(pPVar2 + 0x18) & 0xfffffff7;
+        iVar7 = param_4 * param_5 + iVar10;
+        plVar2 = (longlong *)((iVar7 - (iVar7 / param_3) * param_3) * 0x50 + param_2);
+        if (*(uint *)(plVar2 + 1) == uVar6) {
+          if (((*(uint *)(plVar2 + 3) & 8) != 0) && (*plVar2 != lVar4)) {
+            *(uint *)(plVar2 + 3) = *(uint *)(plVar2 + 3) & 0xfffffff7;
           }
-          uVar1 = *(uint *)(pPVar2 + 0x18);
+          uVar1 = *(uint *)(plVar2 + 3);
           if (((uVar1 & 4) != 0) && ((uVar1 & 1) == 0)) {
-            *(uint *)(pPVar2 + 0x18) = uVar1 & 0xfffffffb;
+            *(uint *)(plVar2 + 3) = uVar1 & 0xfffffffb;
             uVar8 = _PCache_Time__YAIXZ();
-            *(undefined4 *)(pPVar2 + 0x10) = uVar8;
-            if ((*(longlong *)pPVar2 == 0) &&
+            *(undefined4 *)(plVar2 + 2) = uVar8;
+            if ((*plVar2 == 0) &&
                (cVar9 = Assert_MyHandler(0xffffffff82134e20,0x89,0,0xffffffff82134e98,
                                          0xffffffff8225c6da), cVar9 == '\0')) {
               trapWord(0x1f,in_r0,0x16);
             }
-            iVar6 = CVar5 * 0x10 + iVar11;
+            iVar7 = uVar6 * 0x10 + iVar11;
             iVar11 = iVar11 + 1;
-            *(undefined8 *)(&DAT_84a42450 + iVar6 * 8) = *(undefined8 *)pPVar2;
+            *(longlong *)(&DAT_84a42450 + iVar7 * 8) = *plVar2;
           }
         }
         iVar10 = iVar10 + 1;
       } while (iVar10 < param_5);
       if (0 < iVar11) {
-        iVar6 = _TaskManager2_CreateTask__YAPAUTaskRecord__PBUTaskDefinition__W4ControllerIndex_t__PAU1_H_Z
-                          (0xffffffff82134e00,CVar5,0,0);
-        **(int **)(iVar6 + 0x54) = iVar11;
-        uVar4 = bdRichPresenceService::getInfo
-                          (abStack_90,(__uint64 *)pbVar7,
-                           (bdRichPresenceInfo *)(&DAT_84a42450 + CVar5 * 0x80),
-                           (int)(&DAT_84a42654 + CVar5 * 0x2c0));
-        __4__bdReference_VbdRemoteTask____QAAABV0_ABV0__Z(iVar6 + 0x2c,uVar4);
-        __1__bdReference_VbdRemoteTask____QAA_XZ(abStack_90);
-        _TaskManager2_StartTask__YAXPAUTaskRecord___Z(iVar6);
+        iVar7 = _TaskManager2_CreateTask__YAPAUTaskRecord__PBUTaskDefinition__W4ControllerIndex_t__PAU1_H_Z
+                          (0xffffffff82134e00,uVar6,0,0);
+        **(int **)(iVar7 + 0x54) = iVar11;
+        uVar5 = _getInfo_bdRichPresenceService__QAA_AV__bdReference_VbdRemoteTask____QA_KPAVbdRichPresenceInfo__H_Z
+                          (auStack_90,uVar3,&DAT_84a42450 + uVar6 * 0x80,
+                           &DAT_84a42654 + uVar6 * 0x2c0,iVar11);
+        __4__bdReference_VbdRemoteTask____QAAABV0_ABV0__Z(iVar7 + 0x2c,uVar5);
+        __1__bdReference_VbdRemoteTask____QAA_XZ(auStack_90);
+        _TaskManager2_StartTask__YAXPAUTaskRecord___Z(iVar7);
       }
     }
     _PCache_Unlock__YAXXZ();

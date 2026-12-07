@@ -963,7 +963,7 @@ LAB_8279e22c:
   8279E234  7D8803A6             mtspr LR,r12
   8279E238  4E800020             blr
 
-; 8279E240  operator++  (line unknown)
+; 8279E240  ??Earray_iter@uJson@@QAA?AU01@XZ  (line unknown)
   8279E240  7D8802A6             mfspr r12,LR
   8279E244  9181FFF8             stw r12,-0x8(r1)
   8279E248  9421FFA0             stwu r1,-0x60(r1)

@@ -47,10 +47,125 @@ LAB_82652a6c:
   82652A98  FBE1FFF0             std r31,-0x10(r1)
   82652A9C  3981FFF0             subi r12,r1,0x10
   82652AA0  486AE205             bl 0x82d00ca4
+  82652AA4  9421FF60             stwu r1,-0xa0(r1)
+  82652AA8  3D608200             lis r11,-0x7e00
+  82652AAC  D02100BC             stfs f1,0xbc(r1)
+  82652AB0  D04100C4             stfs f2,0xc4(r1)
+  82652AB4  FF602890             fmr f27,f5
+  82652AB8  D06100CC             stfs f3,0xcc(r1)
+  82652ABC  7D5F5378             or r31,r10,r10
+  82652AC0  D08100D4             stfs f4,0xd4(r1)
+  82652AC4  C00B1090             lfs f0,0x1090(r11)
+  82652AC8  3D608200             lis r11,-0x7e00
+  82652ACC  FF030000             fcmpu cr6,f3,f0
+  82652AD0  396B0F30             addi r11,r11,0xf30
+  82652AD4  4098001C             bge cr6,0x82652af0
+  82652AD8  FDA01850             fneg f13,f3
+  82652ADC  D1A100CC             stfs f13,0xcc(r1)
+  82652AE0  C1AB0000             lfs f13,0x0(r11)
+  82652AE4  FF800090             fmr f28,f0
+  82652AE8  FFA06890             fmr f29,f13
+  82652AEC  48000010             b 0x82652afc
+LAB_82652af0:
+  82652AF0  C1AB0000             lfs f13,0x0(r11)
+  82652AF4  FFA00090             fmr f29,f0
+  82652AF8  FF806890             fmr f28,f13
+LAB_82652afc:
+  82652AFC  FF040000             fcmpu cr6,f4,f0
+  82652B00  40980018             bge cr6,0x82652b18
+  82652B04  FD802050             fneg f12,f4
+  82652B08  D18100D4             stfs f12,0xd4(r1)
+  82652B0C  FFE06890             fmr f31,f13
+  82652B10  FFC00090             fmr f30,f0
+  82652B14  4800000C             b 0x82652b20
+LAB_82652b18:
+  82652B18  FFE00090             fmr f31,f0
+  82652B1C  FFC06890             fmr f30,f13
+LAB_82652b20:
+  82652B20  38E100D4             addi r7,r1,0xd4
+  82652B24  38C100CC             addi r6,r1,0xcc
+  82652B28  38A100C4             addi r5,r1,0xc4
+  82652B2C  388100BC             addi r4,r1,0xbc
+  82652B30  4BDC40C9             bl 0x82416bf8
+  82652B34  816100FC             lwz r11,0xfc(r1)
+  82652B38  C08100D4             lfs f4,0xd4(r1)
+  82652B3C  93E1005C             stw r31,0x5c(r1)
+  82652B40  C06100CC             lfs f3,0xcc(r1)
+  82652B44  FD20D890             fmr f9,f27
+  82652B48  C04100C4             lfs f2,0xc4(r1)
+  82652B4C  FD00F090             fmr f8,f30
+  82652B50  C02100BC             lfs f1,0xbc(r1)
+  82652B54  FCE0E090             fmr f7,f28
+  82652B58  91610064             stw r11,0x64(r1)
+  82652B5C  FCC0F890             fmr f6,f31
+  82652B60  FCA0E890             fmr f5,f29
+  82652B64  4BD63E6D             bl 0x823b69d0
+  82652B68  382100A0             addi r1,r1,0xa0
+  82652B6C  3981FFF0             subi r12,r1,0x10
+  82652B70  486AE181             bl 0x82d00cf0
+  82652B74  8181FFF8             lwz r12,-0x8(r1)
+  82652B78  7D8803A6             mtspr LR,r12
+  82652B7C  EBE1FFF0             ld r31,-0x10(r1)
+  82652B80  4E800020             blr
 
 ; 82652B88  ?UI_DrawHandlePicFramed@@YAXPBUScreenPlacement@@MMMMHHMMHABTvec4_t@@PAUMaterial@@@Z  (line unknown)
   82652B88  7D8802A6             mfspr r12,LR
   82652B8C  486ADEB1             bl 0x82d00a3c
+  82652B90  3981FFE0             subi r12,r1,0x20
+  82652B94  486AE115             bl 0x82d00ca8
+  82652B98  9421FF60             stwu r1,-0xa0(r1)
+  82652B9C  D02100BC             stfs f1,0xbc(r1)
+  82652BA0  38E100D4             addi r7,r1,0xd4
+  82652BA4  D04100C4             stfs f2,0xc4(r1)
+  82652BA8  38C100CC             addi r6,r1,0xcc
+  82652BAC  D06100CC             stfs f3,0xcc(r1)
+  82652BB0  38A100C4             addi r5,r1,0xc4
+  82652BB4  D08100D4             stfs f4,0xd4(r1)
+  82652BB8  388100BC             addi r4,r1,0xbc
+  82652BBC  7C7F1B78             or r31,r3,r3
+  82652BC0  FFE02890             fmr f31,f5
+  82652BC4  7D1E4378             or r30,r8,r8
+  82652BC8  FF803090             fmr f28,f6
+  82652BCC  7D3D4B78             or r29,r9,r9
+  82652BD0  4BDC4029             bl 0x82416bf8
+  82652BD4  7FE3FB78             or r3,r31,r31
+  82652BD8  7FC5F378             or r5,r30,r30
+  82652BDC  FC20F890             fmr f1,f31
+  82652BE0  4BDC3CF9             bl 0x824168d8
+  82652BE4  7FA5EB78             or r5,r29,r29
+  82652BE8  7FE3FB78             or r3,r31,r31
+  82652BEC  FFC00890             fmr f30,f1
+  82652BF0  FC20F890             fmr f1,f31
+  82652BF4  4BDC3DDD             bl 0x824169d0
+  82652BF8  FFA00890             fmr f29,f1
+  82652BFC  48607005             bl 0x82c59c00
+  82652C00  546B063E             rlwinm r11,r3,0x0,0x18,0x1f
+  82652C04  2B0B0000             cmplwi cr6,r11,0x0
+  82652C08  419A0014             beq cr6,0x82652c1c
+  82652C0C  EC1EE824             fdivs f0,f30,f29
+  82652C10  FCC0F890             fmr f6,f31
+  82652C14  ECA007F2             fmuls f5,f0,f31
+  82652C18  48000010             b 0x82652c28
+LAB_82652c1c:
+  82652C1C  EC1DF024             fdivs f0,f29,f30
+  82652C20  FCA0F890             fmr f5,f31
+  82652C24  ECC007F2             fmuls f6,f0,f31
+LAB_82652c28:
+  82652C28  8161010C             lwz r11,0x10c(r1)
+  82652C2C  C08100D4             lfs f4,0xd4(r1)
+  82652C30  81210104             lwz r9,0x104(r1)
+  82652C34  C06100CC             lfs f3,0xcc(r1)
+  82652C38  814100FC             lwz r10,0xfc(r1)
+  82652C3C  C04100C4             lfs f2,0xc4(r1)
+  82652C40  C02100BC             lfs f1,0xbc(r1)
+  82652C44  FCE0E090             fmr f7,f28
+  82652C48  9161005C             stw r11,0x5c(r1)
+  82652C4C  91210054             stw r9,0x54(r1)
+  82652C50  4BD798F9             bl 0x823cc548
+  82652C54  382100A0             addi r1,r1,0xa0
+  82652C58  3981FFE0             subi r12,r1,0x20
+  82652C5C  486AE099             bl 0x82d00cf4
+  82652C60  486ADE2C             b 0x82d00a8c
 
 ; 82652C68  ?UI_LoadBarProgress@@YAMXZ  (line unknown)
   82652C68  7D8802A6             mfspr r12,LR
@@ -90,7 +205,7 @@ LAB_82652cd4:
   82652CE4  EBE1FFF0             ld r31,-0x10(r1)
   82652CE8  4E800020             blr
 
-; 82652CF0  UI_ForceFullLoadBar  (line unknown)
+; 82652CF0  ?UI_ForceFullLoadBar@@YAX_N@Z  (line unknown)
   82652CF0  546A063E             rlwinm r10,r3,0x0,0x18,0x1f
   82652CF4  3D208417             lis r9,-0x7be9
   82652CF8  F941FFF0             std r10,-0x10(r1)
@@ -103,6 +218,40 @@ LAB_82652cd4:
 ; 82652D10  ?UI_DrawLoadBar@@YAXPBUScreenPlacement@@MMMMHHABTvec4_t@@PAUMaterial@@@Z  (line unknown)
   82652D10  7D8802A6             mfspr r12,LR
   82652D14  486ADD25             bl 0x82d00a38
+  82652D18  3981FFD8             subi r12,r1,0x28
+  82652D1C  486ADF8D             bl 0x82d00ca8
+  82652D20  9421FF40             stwu r1,-0xc0(r1)
+  82652D24  7C7F1B78             or r31,r3,r3
+  82652D28  FFE00890             fmr f31,f1
+  82652D2C  FFC01090             fmr f30,f2
+  82652D30  7D1E4378             or r30,r8,r8
+  82652D34  FFA01890             fmr f29,f3
+  82652D38  7D3D4B78             or r29,r9,r9
+  82652D3C  FF802090             fmr f28,f4
+  82652D40  7D5C5378             or r28,r10,r10
+  82652D44  4BFFFF25             bl 0x82652c68
+  82652D48  FC000890             fmr f0,f1
+  82652D4C  3D608200             lis r11,-0x7e00
+  82652D50  80E10114             lwz r7,0x114(r1)
+  82652D54  3D408200             lis r10,-0x7e00
+  82652D58  9381006C             stw r28,0x6c(r1)
+  82652D5C  7FA9EB78             or r9,r29,r29
+  82652D60  FC80E090             fmr f4,f28
+  82652D64  7FC8F378             or r8,r30,r30
+  82652D68  FC40F090             fmr f2,f30
+  82652D6C  7FE3FB78             or r3,r31,r31
+  82652D70  FC20F890             fmr f1,f31
+  82652D74  C0CB1090             lfs f6,0x1090(r11)
+  82652D78  90E10074             stw r7,0x74(r1)
+  82652D7C  C10A0F30             lfs f8,0xf30(r10)
+  82652D80  FCA03090             fmr f5,f6
+  82652D84  FCE00090             fmr f7,f0
+  82652D88  EC600772             fmuls f3,f0,f29
+  82652D8C  4BD63D9D             bl 0x823b6b28
+  82652D90  382100C0             addi r1,r1,0xc0
+  82652D94  3981FFD8             subi r12,r1,0x28
+  82652D98  486ADF5D             bl 0x82d00cf4
+  82652D9C  486ADCEC             b 0x82d00a88
 
 ; 82652DA0  ?UI_FillRectPhysical@@YAXMMMMABTvec4_t@@@Z  (line unknown)
   82652DA0  7D8802A6             mfspr r12,LR
@@ -156,3 +305,29 @@ LAB_82652e30:
 ; 82652E48  ?UI_DrawSpinnerLoadbar@@YAXPBUScreenPlacement@@MMMMHHABTvec4_t@@@Z  (line unknown)
   82652E48  7D8802A6             mfspr r12,LR
   82652E4C  486ADBED             bl 0x82d00a38
+  82652E50  3981FFD8             subi r12,r1,0x28
+  82652E54  486ADE55             bl 0x82d00ca8
+  82652E58  9421FF60             stwu r1,-0xa0(r1)
+  82652E5C  7C7F1B78             or r31,r3,r3
+  82652E60  FFE00890             fmr f31,f1
+  82652E64  FFC01090             fmr f30,f2
+  82652E68  7D1E4378             or r30,r8,r8
+  82652E6C  FFA01890             fmr f29,f3
+  82652E70  7D3D4B78             or r29,r9,r9
+  82652E74  FF802090             fmr f28,f4
+  82652E78  7D5C5378             or r28,r10,r10
+  82652E7C  4BFFFDED             bl 0x82652c68
+  82652E80  7F8AE378             or r10,r28,r28
+  82652E84  7FA9EB78             or r9,r29,r29
+  82652E88  FCA00890             fmr f5,f1
+  82652E8C  7FC8F378             or r8,r30,r30
+  82652E90  FC80E090             fmr f4,f28
+  82652E94  7FE3FB78             or r3,r31,r31
+  82652E98  FC60E890             fmr f3,f29
+  82652E9C  FC40F090             fmr f2,f30
+  82652EA0  FC20F890             fmr f1,f31
+  82652EA4  4BD7B21D             bl 0x823ce0c0
+  82652EA8  382100A0             addi r1,r1,0xa0
+  82652EAC  3981FFD8             subi r12,r1,0x28
+  82652EB0  486ADE45             bl 0x82d00cf4
+  82652EB4  486ADBD4             b 0x82d00a88

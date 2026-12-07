@@ -38,3 +38,17 @@ LAB_82d1fdfc:
   82D1FE18  7D635B78             or r3,r11,r11
   82D1FE1C  7C2004AC             sync 0x1
   82D1FE20  4E800020             blr
+
+; 82D1FE28  rrAtomicAddExchange64  (line unknown)
+  82D1FE28  7C0004AC             sync 0x0
+LAB_82d1fe2c:
+  82D1FE2C  7D2000A6             mfmsr r9
+  82D1FE30  7DA10164             mtmsrd r13,1
+  82D1FE34  7D6018A8             ldarx r11,0,r3,0x0
+  82D1FE38  7D445A14             add r10,r4,r11
+  82D1FE3C  7D4019AD             stdcx. r10,0,r3
+  82D1FE40  7D210164             mtmsrd r9,1
+  82D1FE44  4082FFE8             bne 0x82d1fe2c
+  82D1FE48  7D635B78             or r3,r11,r11
+  82D1FE4C  7C2004AC             sync 0x1
+  82D1FE50  4E800020             blr

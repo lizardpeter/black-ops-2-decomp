@@ -2,10 +2,42 @@
 
 // 8303FB48  ?TrainEDRAM@D3D@@YAHPAVCDevice@1@KH@Z  (line unknown)
 
-void _TrainEDRAM_D3D__YAHPAVCDevice_1_KH_Z(void)
+/* WARNING: Type propagation algorithm not settling */
+
+void _TrainEDRAM_D3D__YAHPAVCDevice_1_KH_Z(undefined8 param_1,undefined8 param_2,int param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  undefined8 uVar1;
+  int iVar2;
+  int local_840 [4];
+  undefined1 auStack_830 [2096];
+  
+  uVar1 = __savegprlr_28();
+  KeEnterCriticalRegion();
+  RtlEnterCriticalSection(0x1c1);
+  if (param_3 != 0) {
+    VdRetrainEDRAMWorker(0);
+  }
+  local_840[1] = 0;
+  local_840[0] = 0;
+  iVar2 = VdRetrainEDRAM(param_2,local_840,0x1000,local_840 + 1,auStack_830,0x800);
+  if (iVar2 != 0) {
+    if (param_3 == 0) {
+      D3DDevice_BlockUntilIdle(uVar1);
+    }
+    do {
+      local_840[0] = _BeginRingBig_CDevice_D3D__QAAPAKK_Z(uVar1,0x1000);
+      local_840[0] = local_840[0] + 4;
+      iVar2 = VdRetrainEDRAM(param_2,local_840,0x1000,local_840 + 1,auStack_830,0x800);
+      local_840[0] = local_840[0] + -4;
+      _PutRaw_CDevice_D3D__QAAXPAK_Z(uVar1);
+      _EndRing_CDevice_D3D__QAAXPAK_Z(uVar1,local_840[0]);
+      D3DDevice_BlockUntilIdle(uVar1);
+    } while (iVar2 != 0);
+  }
+  RtlLeaveCriticalSection(0x1c1);
+  KeLeaveCriticalRegion();
+  __restgprlr_28(1);
+  return;
 }
 

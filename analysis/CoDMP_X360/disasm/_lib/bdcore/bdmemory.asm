@@ -33,10 +33,54 @@
 ; 82C10AA0  ?allocate@bdMemory@@SAPAXI@Z  (line unknown)
   82C10AA0  7D8802A6             mfspr r12,LR
   82C10AA4  480EFF95             bl 0x82d00a38
+  82C10AA8  9421FF80             stwu r1,-0x80(r1)
+  82C10AAC  3FC084F1             lis r30,-0x7b0f
+  82C10AB0  7C7D1B78             or r29,r3,r3
+  82C10AB4  3BE00000             li r31,0x0
+  82C10AB8  817E6540             lwz r11,0x6540(r30)
+  82C10ABC  2B0B0000             cmplwi cr6,r11,0x0
+  82C10AC0  419A003C             beq cr6,0x82c10afc
+  82C10AC4  3D6084F1             lis r11,-0x7b0f
+  82C10AC8  3B8B6558             addi r28,r11,0x6558
+  82C10ACC  7F83E378             or r3,r28,r28
+  82C10AD0  480023A9             bl 0x82c12e78
+  82C10AD4  817E6540             lwz r11,0x6540(r30)
+  82C10AD8  7FA3EB78             or r3,r29,r29
+  82C10ADC  7D6903A6             mtspr CTR,r11
+  82C10AE0  4E800421             bctrl
+  82C10AE4  7C7F1B78             or r31,r3,r3
+  82C10AE8  7F83E378             or r3,r28,r28
+  82C10AEC  48002395             bl 0x82c12e80
+  82C10AF0  2B1F0000             cmplwi cr6,r31,0x0
+  82C10AF4  409A0008             bne cr6,0x82c10afc
+  82C10AF8  4BF55EC1             bl 0x82b669b8
+LAB_82c10afc:
+  82C10AFC  7FE3FB78             or r3,r31,r31
+  82C10B00  38210080             addi r1,r1,0x80
+  82C10B04  480EFF84             b 0x82d00a88
 
 ; 82C10B08  ?deallocate@bdMemory@@SAXPAX@Z  (line unknown)
   82C10B08  7D8802A6             mfspr r12,LR
   82C10B0C  480EFF31             bl 0x82d00a3c
+  82C10B10  9421FF90             stwu r1,-0x70(r1)
+  82C10B14  3FE084F1             lis r31,-0x7b0f
+  82C10B18  7C7E1B78             or r30,r3,r3
+  82C10B1C  817F6544             lwz r11,0x6544(r31)
+  82C10B20  2B0B0000             cmplwi cr6,r11,0x0
+  82C10B24  419A002C             beq cr6,0x82c10b50
+  82C10B28  3D6084F1             lis r11,-0x7b0f
+  82C10B2C  3BAB6558             addi r29,r11,0x6558
+  82C10B30  7FA3EB78             or r3,r29,r29
+  82C10B34  48002345             bl 0x82c12e78
+  82C10B38  817F6544             lwz r11,0x6544(r31)
+  82C10B3C  7FC3F378             or r3,r30,r30
+  82C10B40  7D6903A6             mtspr CTR,r11
+  82C10B44  4E800421             bctrl
+  82C10B48  7FA3EB78             or r3,r29,r29
+  82C10B4C  48002335             bl 0x82c12e80
+LAB_82c10b50:
+  82C10B50  38210070             addi r1,r1,0x70
+  82C10B54  480EFF38             b 0x82d00a8c
 
 ; 82D392D8  ??__Eg_MemoryThreadLock@@YAXXZ  (line unknown)
   82D392D8  7D8802A6             mfspr r12,LR

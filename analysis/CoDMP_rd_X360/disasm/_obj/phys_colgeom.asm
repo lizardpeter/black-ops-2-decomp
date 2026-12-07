@@ -10334,7 +10334,7 @@ LAB_82a7bf5c:
   82A7BFBC  80610014             lwz r3,0x14(r1)
   82A7BFC0  4E800020             blr
 
-; 82A7BFC8  calc_aabb  (line unknown)
+; 82A7BFC8  ?calc_aabb@gjk_polygon_cylinder_t@@UBAXABVphys_mat44@@PAVphys_vec3@@1@Z  (line unknown)
   82A7BFC8  7D8802A6             mfspr r12,LR
   82A7BFCC  9181FFF8             stw r12,-0x8(r1)
   82A7BFD0  FBE1FFF0             std r31,-0x10(r1)

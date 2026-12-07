@@ -1008,24 +1008,20 @@ _DynEnt_EntityInArea__YA_NPBUDynEntityDef__PBUDynEntityColl__ABTvec3_t__2H_Z
 }
 
 
-// 825F03F8  DynEnt_PointTraceToModel  (line unknown)
+// 825F03F8  ?DynEnt_PointTraceToModel@@YAXPBUDynEntityDef@@PBUXModel@@PBUGfxPlacement@@PBUpointtrace_t@@PAUtrace_t@@@Z  (line unknown)
 
-/* void __cdecl DynEnt_PointTraceToModel(struct DynEntityDef const *,struct XModel const *,struct
-   GfxPlacement const *,struct pointtrace_t const *,struct trace_t *) */
-
-void DynEnt_PointTraceToModel
-               (DynEntityDef *param_1,XModel *param_2,GfxPlacement *param_3,pointtrace_t *param_4,
-               trace_t *param_5)
+void _DynEnt_PointTraceToModel__YAXPBUDynEntityDef__PBUXModel__PBUGfxPlacement__PBUpointtrace_t__PAUtrace_t___Z
+               (int param_1,int param_2,int param_3,int param_4,int param_5)
 
 {
   undefined8 in_r0;
   char cVar2;
   int iVar1;
-  DynEntityDef *pDStack00000014;
-  XModel *pXStack0000001c;
-  GfxPlacement *pGStack00000024;
-  pointtrace_t *ppStack0000002c;
-  trace_t *ptStack00000034;
+  int iStack00000014;
+  int iStack0000001c;
+  int iStack00000024;
+  int iStack0000002c;
+  int iStack00000034;
   undefined1 auStack_80 [16];
   undefined1 auStack_70 [16];
   undefined1 auStack_60 [16];
@@ -1033,75 +1029,75 @@ void DynEnt_PointTraceToModel
   undefined4 uStack_2c;
   undefined4 uStack_28;
   undefined4 uStack_24;
-  GfxPlacement *local_20;
+  undefined4 *local_20;
   undefined4 *local_1c;
   undefined2 local_c;
   
-  pDStack00000014 = param_1;
-  pXStack0000001c = param_2;
-  pGStack00000024 = param_3;
-  ppStack0000002c = param_4;
-  ptStack00000034 = param_5;
-  if ((param_1 == (DynEntityDef *)0x0) &&
+  iStack00000014 = param_1;
+  iStack0000001c = param_2;
+  iStack00000024 = param_3;
+  iStack0000002c = param_4;
+  iStack00000034 = param_5;
+  if ((param_1 == 0) &&
      (cVar2 = Assert_MyHandler(0xffffffff82058180,0x2fd,0,0xffffffff82057cf0,0xffffffff8200143a),
      cVar2 == '\0')) {
     trapWord(0x1f,in_r0,0x16);
   }
-  if ((pGStack00000024 == (GfxPlacement *)0x0) &&
+  if ((iStack00000024 == 0) &&
      (cVar2 = Assert_MyHandler(0xffffffff82058180,0x2fe,0,0xffffffff8200e4cc,0xffffffff8200143a),
      cVar2 == '\0')) {
     trapWord(0x1f,in_r0,0x16);
   }
-  if ((ppStack0000002c == (pointtrace_t *)0x0) &&
+  if ((iStack0000002c == 0) &&
      (cVar2 = Assert_MyHandler(0xffffffff82058180,0x2ff,0,0xffffffff8202e490,0xffffffff8200143a),
      cVar2 == '\0')) {
     trapWord(0x1f,in_r0,0x16);
   }
-  if ((ptStack00000034 == (trace_t *)0x0) &&
+  if ((iStack00000034 == 0) &&
      (cVar2 = Assert_MyHandler(0xffffffff82058180,0x300,0,0xffffffff8202e484,0xffffffff8200143a),
      cVar2 == '\0')) {
     trapWord(0x1f,in_r0,0x16);
   }
-  if ((pXStack0000001c == (XModel *)0x0) &&
+  if ((iStack0000001c == 0) &&
      (cVar2 = Assert_MyHandler(0xffffffff82058180,0x301,0,0xffffffff82058414,0xffffffff8200143a),
      cVar2 == '\0')) {
     trapWord(0x1f,in_r0,0x16);
   }
-  if ((*(float *)(ptStack00000034 + 0x10) <= 0.0) &&
+  if ((*(float *)(iStack00000034 + 0x10) <= 0.0) &&
      (cVar2 = Assert_MyHandler(0xffffffff82058180,0x303,0,0xffffffff8202e4d0,0xffffffff8202e4f0,
-                               (double)*(float *)(ptStack00000034 + 0x10)), cVar2 == '\0')) {
+                               (double)*(float *)(iStack00000034 + 0x10)), cVar2 == '\0')) {
     trapWord(0x1f,in_r0,0x16);
   }
-  if ((1.0 < *(float *)(ptStack00000034 + 0x10)) &&
+  if ((1.0 < *(float *)(iStack00000034 + 0x10)) &&
      (cVar2 = Assert_MyHandler(0xffffffff82058180,0x304,0,0xffffffff8202e4b0,0xffffffff8202e4f0,
-                               (double)*(float *)(ptStack00000034 + 0x10)), cVar2 == '\0')) {
+                               (double)*(float *)(iStack00000034 + 0x10)), cVar2 == '\0')) {
     trapWord(0x1f,in_r0,0x16);
   }
-  if (*(int *)(ppStack0000002c + 0x38) != 0) {
+  if (*(int *)(iStack0000002c + 0x38) != 0) {
     local_1c = &uStack_2c;
-    local_20 = pGStack00000024 + 0x10;
-    uStack_2c = *(undefined4 *)local_20;
-    uStack_28 = *(undefined4 *)(pGStack00000024 + 0x14);
-    uStack_24 = *(undefined4 *)(pGStack00000024 + 0x18);
-    _UnitQuatToAxis__YAXABTvec4_t__QATvec3_t___Z(pGStack00000024,auStack_50);
+    local_20 = (undefined4 *)(iStack00000024 + 0x10);
+    uStack_2c = *local_20;
+    uStack_28 = *(undefined4 *)(iStack00000024 + 0x14);
+    uStack_24 = *(undefined4 *)(iStack00000024 + 0x18);
+    _UnitQuatToAxis__YAXABTvec4_t__QATvec3_t___Z(iStack00000024,auStack_50);
     _MatrixTransposeTransformVector43__YAXABTvec3_t__QBT1_AAT1__Z
-              (ppStack0000002c,auStack_50,auStack_60);
+              (iStack0000002c,auStack_50,auStack_60);
     _MatrixTransposeTransformVector43__YAXABTvec3_t__QBT1_AAT1__Z
-              (ppStack0000002c + 0x10,auStack_50,auStack_80);
+              (iStack0000002c + 0x10,auStack_50,auStack_80);
     iVar1 = _XModelTraceLine__YAHPBUXModel__PAUtrace_t__ABTvec3_t__2H_Z
-                      (pXStack0000001c,ptStack00000034,auStack_60,auStack_80,
-                       *(undefined4 *)(ppStack0000002c + 0x34));
+                      (iStack0000001c,iStack00000034,auStack_60,auStack_80,
+                       *(undefined4 *)(iStack0000002c + 0x34));
     if (iVar1 == 0) {
-      _MatrixTransformVector__YAXABTvec3_t__QBT1_AAT1__Z(ptStack00000034,auStack_50,auStack_70);
-      _Vec3NormalizeTo__YAMABTvec3_t__AAT1__Z(auStack_70,ptStack00000034);
-      local_c = _DynEnt_GetId__YAGPBUDynEntityDef__W4DynEntityDrawType___Z(pDStack00000014,0);
-      if ((ptStack00000034 == (trace_t *)0x0) &&
+      _MatrixTransformVector__YAXABTvec3_t__QBT1_AAT1__Z(iStack00000034,auStack_50,auStack_70);
+      _Vec3NormalizeTo__YAMABTvec3_t__AAT1__Z(auStack_70,iStack00000034);
+      local_c = _DynEnt_GetId__YAGPBUDynEntityDef__W4DynEntityDrawType___Z(iStack00000014,0);
+      if ((iStack00000034 == 0) &&
          (cVar2 = Assert_MyHandler(0xffffffff820583f0,0xae,0,0xffffffff8202e3fc,0xffffffff8200143a),
          cVar2 == '\0')) {
         trapWord(0x1f,in_r0,0x16);
       }
-      *(undefined4 *)(ptStack00000034 + 0x1c) = 2;
-      *(undefined2 *)(ptStack00000034 + 0x20) = local_c;
+      *(undefined4 *)(iStack00000034 + 0x1c) = 2;
+      *(undefined2 *)(iStack00000034 + 0x20) = local_c;
     }
   }
   return;

@@ -5,18 +5,58 @@
 void _reset_phys_transient_allocator__QAAXXZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  void *pvVar1;
+  void *pvVar2;
+  void *pvVar3;
+  undefined4 *puVar4;
+  
+  puVar4 = (undefined4 *)__savegprlr_29();
+  pvVar1 = (void *)puVar4[5];
+  pvVar3 = (void *)*puVar4;
+  while (pvVar3 != (void *)0x0) {
+    pvVar2 = *(void **)((int)pvVar3 + 8);
+    PSP_FREE(pvVar1,pvVar3);
+    pvVar3 = pvVar2;
+  }
+  *puVar4 = 0;
+  puVar4[1] = 0;
+  puVar4[2] = 0;
+  puVar4[3] = 0;
+  __restgprlr_29();
+  return;
 }
 
 
 // 82C00978  ?reset_to_state@phys_transient_allocator@@QAAXABUallocator_state@1@@Z  (line unknown)
 
-void _reset_to_state_phys_transient_allocator__QAAXABUallocator_state_1__Z(void)
+void _reset_to_state_phys_transient_allocator__QAAXABUallocator_state_1__Z
+               (undefined8 param_1,int *param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  void *pvVar1;
+  void *pvVar2;
+  int *piVar3;
+  void *pvVar4;
+  void *pvVar5;
+  
+  piVar3 = (int *)__savegprlr_28();
+  pvVar1 = (void *)piVar3[5];
+  pvVar5 = (void *)*param_2;
+  pvVar4 = (void *)*piVar3;
+  if ((void *)*piVar3 != pvVar5) {
+    do {
+      pvVar2 = *(void **)((int)pvVar4 + 8);
+      PSP_FREE(pvVar1,pvVar4);
+      pvVar5 = (void *)*param_2;
+      pvVar4 = pvVar2;
+    } while (pvVar2 != pvVar5);
+  }
+  *piVar3 = (int)pvVar5;
+  piVar3[1] = param_2[1];
+  piVar3[2] = param_2[2];
+  piVar3[3] = param_2[3];
+  __restgprlr_28();
+  return;
 }
 
 

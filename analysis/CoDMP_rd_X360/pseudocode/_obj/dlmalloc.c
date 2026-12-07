@@ -84,12 +84,18 @@ undefined8 init_mparams(void)
 
 
 // 82D31D88  init_user_mstate  (line unknown)
+// global DAT_8542e598 8542e598 HighGlobal undefined4 (4)
+// global DAT_8542e5ac 8542e5ac HighGlobal undefined4 (4)
 
-void init_user_mstate(int param_1,undefined4 param_2)
+/* WARNING: Removing unreachable block (ram,0x82d31eec) */
+
+void * init_user_mstate(int param_1,int param_2)
 
 {
+  void *_Dst;
+  int iVar1;
   int iStack00000014;
-  undefined4 uStack0000001c;
+  int iStack0000001c;
   undefined4 local_10;
   
   if ((param_1 + 8U & 7) == 0) {
@@ -98,10 +104,71 @@ void init_user_mstate(int param_1,undefined4 param_2)
   else {
     local_10 = 8 - (param_1 + 8U & 7) & 7;
   }
+  iVar1 = param_1 + local_10;
+  _Dst = (void *)(iVar1 + 8);
   iStack00000014 = param_1;
-  uStack0000001c = param_2;
-                    /* WARNING: Subroutine does not return */
-  memset((void *)(param_1 + local_10 + 8),0,0x1d8);
+  iStack0000001c = param_2;
+  memset(_Dst,0,0x1d8);
+  *(undefined4 *)(iVar1 + 4) = 0x1db;
+  *(int *)(iVar1 + 0x18) = iStack00000014;
+  *(int *)(iVar1 + 0x1c4) = iStack00000014;
+  *(int *)(iVar1 + 0x1bc) = iStack0000001c;
+  *(int *)(iVar1 + 0x1b8) = iStack0000001c;
+  *(int *)(iVar1 + 0x1c8) = iStack0000001c;
+  *(undefined4 *)(iVar1 + 0x2c) = DAT_8542e598;
+  *(undefined4 *)(iVar1 + 0x28) = 0xfff;
+  *(undefined4 *)(iVar1 + 0x1c0) = DAT_8542e5ac;
+  *(undefined4 *)(iVar1 + 0x1d4) = 0;
+  *(undefined4 *)(iVar1 + 0x1d8) = 0;
+  *(uint *)(iVar1 + 0x1c0) = *(uint *)(iVar1 + 0x1c0) | 4;
+  init_bins(_Dst);
+  iVar1 = iVar1 + (*(uint *)(iVar1 + 4) & 0xfffffff8);
+  init_top(_Dst,iVar1,((iStack00000014 + iStack0000001c) - iVar1) + -0x28);
+  return _Dst;
+}
+
+
+// 82D31F40  init_top  (line unknown)
+// global DAT_8542e5a8 8542e5a8 HighGlobal undefined4 (4)
+
+/* WARNING: Removing unreachable block (ram,0x82d31fec) */
+
+void init_top(int param_1,int param_2,int param_3)
+
+{
+  undefined4 local_c;
+  
+  if ((param_2 + 8U & 7) == 0) {
+    local_c = 0;
+  }
+  else {
+    local_c = 8 - (param_2 + 8U & 7) & 7;
+  }
+  param_2 = param_2 + local_c;
+  local_c = param_3 - local_c;
+  *(int *)(param_1 + 0x18) = param_2;
+  *(uint *)(param_1 + 0xc) = local_c;
+  *(uint *)(param_2 + 4) = local_c | 1;
+  *(undefined4 *)(param_2 + local_c + 4) = 0x28;
+  *(undefined4 *)(param_1 + 0x1c) = DAT_8542e5a8;
+  return;
+}
+
+
+// 82D32030  init_bins  (line unknown)
+
+void init_bins(int param_1)
+
+{
+  int iVar1;
+  undefined4 local_10;
+  
+  for (local_10 = 0; local_10 < 0x20; local_10 = local_10 + 1) {
+    iVar1 = param_1 + 0x28 + local_10 * 8;
+    *(int *)(iVar1 + 0xc) = iVar1;
+    *(int *)(iVar1 + 8) = iVar1;
+  }
+  return;
 }
 
 
@@ -1115,7 +1182,7 @@ LAB_82d346ec:
 
 // 82D34B38  mspace_calloc  (line unknown)
 
-undefined4 mspace_calloc(undefined4 param_1,uint param_2,uint param_3)
+void * mspace_calloc(undefined4 param_1,uint param_2,uint param_3)
 
 {
   void *_Dst;
@@ -1139,10 +1206,9 @@ undefined4 mspace_calloc(undefined4 param_1,uint param_2,uint param_3)
   uStack00000024 = param_3;
   _Dst = (void *)mspace_malloc(param_1,local_1c);
   if (_Dst != (void *)0x0) {
-                    /* WARNING: Subroutine does not return */
     memset(_Dst,0,local_1c);
   }
-  return 0;
+  return _Dst;
 }
 
 
@@ -1469,7 +1535,6 @@ int ialloc(int param_1,int param_2,uint *param_3,uint param_4,int param_5)
     local_50 = (int)_Dst + -8;
     local_40 = *(uint *)((int)_Dst + -4) & 0xfffffff8;
     if ((uStack0000002c & 2) != 0) {
-                    /* WARNING: Subroutine does not return */
       memset(_Dst,0,(local_40 - 4) - local_30);
     }
     if (local_34 == 0) {

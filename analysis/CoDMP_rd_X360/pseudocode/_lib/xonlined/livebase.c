@@ -2,10 +2,21 @@
 
 // 8306FE18  XUserMuteListQuery  (line unknown)
 
-void XUserMuteListQuery(void)
+void XUserMuteListQuery(undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  uint local_40 [2];
+  undefined8 local_38;
+  undefined4 local_30;
+  
+  local_40[0] = __savegprlr_29();
+  if (3 < local_40[0]) {
+    RtlRip(0xffffffff822203b8,0xffffffff822203cc,0);
+  }
+  local_30 = 0;
+  local_38 = param_2;
+  XMsgInProcessCall(0xfc,0x5800e,local_40,param_3);
+  __restgprlr_29(local_30);
+  return;
 }
 

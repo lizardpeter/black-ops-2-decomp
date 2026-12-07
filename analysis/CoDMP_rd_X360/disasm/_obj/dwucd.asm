@@ -214,7 +214,7 @@ LAB_825d70a8:
   825D70B4  7D8803A6             mtspr LR,r12
   825D70B8  4E800020             blr
 
-; 825D70C0  dwUCDGetUserDetails  (line unknown)
+; 825D70C0  ?dwUCDGetUserDetails@@YAPAUTaskRecord@@W4ControllerIndex_t@@QAUdwUCDGetUserDetailsTask@@@Z  (line unknown)
   825D70C0  7D8802A6             mfspr r12,LR
   825D70C4  9181FFF8             stw r12,-0x8(r1)
   825D70C8  9421FF80             stwu r1,-0x80(r1)

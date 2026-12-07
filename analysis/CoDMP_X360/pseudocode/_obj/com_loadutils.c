@@ -2,11 +2,40 @@
 
 // 825ED578  ?Com_LoadInfoString@@YAPBDPBD00QAD@Z  (line unknown)
 
-void _Com_LoadInfoString__YAPBDPBD00QAD_Z(void)
+void _Com_LoadInfoString__YAPBDPBD00QAD_Z(undefined8 param_1,undefined8 param_2,longlong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  char *_Str1;
+  undefined8 uVar1;
+  int iVar2;
+  char *pcVar5;
+  longlong lVar3;
+  ulonglong uVar4;
+  
+  uVar1 = __savegprlr_28();
+  iVar2 = _DB_FindXAssetHeader__YA_ATXAssetHeader__W4XAssetType__PBD_NH_Z
+                    (0x2a,uVar1,1,0xffffffffffffffff);
+  if (iVar2 == 0) {
+    _Com_Error__YAXW4errorParm_t__PBDZZ(1,0xffffffff8209eda8,param_2,uVar1);
+  }
+  _Str1 = *(char **)(iVar2 + 8);
+  lVar3 = param_3;
+  do {
+    pcVar5 = (char *)lVar3;
+    lVar3 = lVar3 + 1;
+  } while (*pcVar5 != '\0');
+  uVar4 = (lVar3 - param_3) - 1;
+  iVar2 = strncmp(_Str1,(char *)param_3,(size_t)uVar4);
+  if (iVar2 != 0) {
+    _Com_Error__YAXW4errorParm_t__PBDZZ(1,0xffffffff8209ed88,uVar1,param_2);
+  }
+  lVar3 = (uVar4 & 0xffffffff) + ZEXT48(_Str1);
+  iVar2 = _Info_Validate__YAHPBD_Z(lVar3);
+  if (iVar2 == 0) {
+    _Com_Error__YAXW4errorParm_t__PBDZZ(1,0xffffffff8209edc8,uVar1,param_2);
+  }
+  __restgprlr_28(lVar3);
+  return;
 }
 
 

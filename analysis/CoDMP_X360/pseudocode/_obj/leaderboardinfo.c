@@ -2,13 +2,13 @@
 
 // 824565D8  ??0LeaderboardFileShareRow@@QAA@XZ  (line unknown)
 
-void __0LeaderboardFileShareRow__QAA_XZ(undefined4 *param_1)
+undefined4 * __0LeaderboardFileShareRow__QAA_XZ(undefined4 *param_1)
 
 {
   __0bdStatsInfo__QAA_XZ();
   *param_1 = &LeaderboardFileShareRow::_vftable_;
-                    /* WARNING: Subroutine does not return */
   memset(param_1 + 0x1c,0,0x10);
+  return param_1;
 }
 
 
@@ -86,11 +86,76 @@ LeaderboardFileShareRow::_scalar_deleting_destructor_(LeaderboardFileShareRow *t
 
 
 // 82456720  ?deserialize@LeaderboardFileShareRow@@UAA_NV?$bdReference@VbdByteBuffer@@@@@Z  (line unknown)
+// global m_columnCount 83797c94 HighGlobal uint (4)
 
-void _deserialize_LeaderboardFileShareRow__UAA_NV__bdReference_VbdByteBuffer_____Z(void)
+void _deserialize_LeaderboardFileShareRow__UAA_NV__bdReference_VbdByteBuffer_____Z
+               (undefined8 param_1,uint *param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  undefined4 *puVar1;
+  uint uVar2;
+  undefined8 in_r0;
+  longlong lVar3;
+  undefined8 uVar4;
+  char cVar5;
+  longlong lVar6;
+  uint *puVar7;
+  ulonglong uVar8;
+  char in_RESERVE;
+  byte in_cr0;
+  uint local_30 [12];
+  
+  lVar3 = __savegprlr_28();
+  local_30[0] = *param_2;
+  if ((ulonglong)local_30[0] != 0) {
+    lVar6 = (ulonglong)local_30[0] + 4;
+    do {
+      puVar7 = (uint *)lVar6;
+      if (in_RESERVE != '\0') {
+        uVar2 = storeWordConditionalIndexed((ulonglong)*puVar7 + 1,0,lVar6);
+        *puVar7 = uVar2;
+        in_cr0 = 2;
+      }
+    } while (!(bool)(in_cr0 >> 1 & 1));
+  }
+  _deserialize_bdStatsInfo__UAA_NV__bdReference_VbdByteBuffer_____Z(lVar3,local_30);
+  _readUInt64_bdByteBuffer__QAA_NAA_K_Z(*param_2,lVar3 + 0x80);
+  uVar4 = _readString_bdByteBuffer__QAA_NQADI_Z(*param_2,lVar3 + 0x88,0x41);
+  uVar8 = (ulonglong)LeaderboardFileShareRow::m_columnCount;
+  if ((4 < uVar8) &&
+     (cVar5 = Assert_MyHandler(0xffffffff82052e78,0x4a,0,0xffffffff82052ea0,0xffffffff8225c6da),
+     cVar5 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if (uVar8 != 0) {
+    lVar3 = lVar3 + 0x70;
+    do {
+      uVar4 = _readUInt32_bdByteBuffer__QAA_NAAI_Z(*param_2,lVar3);
+      uVar8 = uVar8 - 1;
+      in_cr0 = (uVar8 == 0) << 1;
+      lVar3 = lVar3 + 4;
+    } while (uVar8 != 0);
+  }
+  if ((ulonglong)*param_2 != 0) {
+    lVar3 = (ulonglong)*param_2 + 4;
+    do {
+      puVar7 = (uint *)lVar3;
+      lVar6 = (ulonglong)*puVar7 - 1;
+      if (in_RESERVE != '\0') {
+        uVar2 = storeWordConditionalIndexed(lVar6,0,lVar3);
+        *puVar7 = uVar2;
+        in_cr0 = 2;
+      }
+    } while (!(bool)(in_cr0 >> 1 & 1));
+    if ((int)lVar6 == 0) {
+      puVar1 = (undefined4 *)*param_2;
+      if (puVar1 != (undefined4 *)0x0) {
+        (**(code **)*puVar1)(puVar1,1);
+      }
+      *param_2 = 0;
+    }
+  }
+  __restgprlr_28(uVar4);
+  return;
 }
 

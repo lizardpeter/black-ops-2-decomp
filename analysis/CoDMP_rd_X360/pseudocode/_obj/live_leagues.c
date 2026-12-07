@@ -5879,8 +5879,34 @@ void _League_Init__YAXXZ(void)
 void _League_FetchLbData_f__YAXXZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  int iVar3;
+  char *pcVar4;
+  undefined8 uVar1;
+  undefined8 uVar2;
+  undefined8 local_80;
+  undefined4 local_78;
+  
   __savegprlr_28();
+  local_80 = 0;
+  local_78 = 0;
+  iVar3 = _Cmd_Argc__YAHXZ();
+  if (iVar3 == 4) {
+    _Cmd_Argv__YAPBDH_Z(3);
+    local_80 = _I_atoi64__YA_JPBD_Z();
+  }
+  iVar3 = _Cmd_Argc__YAHXZ();
+  if (4 < iVar3) {
+    pcVar4 = (char *)_Cmd_Argv__YAPBDH_Z(4);
+    local_78 = atoi(pcVar4);
+  }
+  _Cmd_Argv__YAPBDH_Z(1);
+  uVar1 = _I_atoi64__YA_JPBD_Z();
+  pcVar4 = (char *)_Cmd_Argv__YAPBDH_Z(2);
+  iVar3 = atoi(pcVar4);
+  uVar2 = _Cmd_LocalControllerIndex__YA_AW4ControllerIndex_t__XZ();
+  _League_FetchLbData__YA_NW4ControllerIndex_t___K1HH_Z(uVar2,local_80,uVar1,iVar3,local_78);
+  __restgprlr_28();
+  return;
 }
 
 

@@ -457,7 +457,7 @@ LAB_82970f8c:
   82970F94  7D8803A6             mtspr LR,r12
   82970F98  4E800020             blr
 
-; 82970FA0  Dvar_IndexStringToEnumString  (line unknown)
+; 82970FA0  ?Dvar_IndexStringToEnumString@@YAPBDPBUdvar_t@@PBD@Z  (line unknown)
   82970FA0  7D8802A6             mfspr r12,LR
   82970FA4  9181FFF8             stw r12,-0x8(r1)
   82970FA8  9421FF90             stwu r1,-0x70(r1)
@@ -22014,7 +22014,7 @@ LAB_82985828:
   82985894  7D8803A6             mtspr LR,r12
   82985898  4E800020             blr
 
-; 829858A0  Dvar_DoModifiedCallbacks  (line unknown)
+; 829858A0  ?Dvar_DoModifiedCallbacks@@YAXXZ  (line unknown)
   829858A0  7D8802A6             mfspr r12,LR
   829858A4  9181FFF8             stw r12,-0x8(r1)
   829858A8  9421FF90             stwu r1,-0x70(r1)

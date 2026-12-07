@@ -29,14 +29,160 @@
 ; 825C1D60  ?Mipster_writev@@YAIPAUMipsterState@@III@Z  (line unknown)
   825C1D60  7D8802A6             mfspr r12,LR
   825C1D64  4873ECB9             bl 0x82d00a1c
+  825C1D68  9421FEC0             stwu r1,-0x140(r1)
+  825C1D6C  3B600000             li r27,0x0
+  825C1D70  7C771B78             or r23,r3,r3
+  825C1D74  7CB62B78             or r22,r5,r5
+  825C1D78  2B060000             cmplwi cr6,r6,0x0
+  825C1D7C  7F78DB78             or r24,r27,r27
+  825C1D80  419A0124             beq cr6,0x825c1ea4
+  825C1D84  3D208200             lis r9,-0x7e00
+  825C1D88  3D408201             lis r10,-0x7dff
+  825C1D8C  3D6083C6             lis r11,-0x7c3a
+  825C1D90  7CD53378             or r21,r6,r6
+  825C1D94  3F8083C6             lis r28,-0x7c3a
+  825C1D98  3B492960             addi r26,r9,0x2960
+  825C1D9C  3B2A9CCC             subi r25,r10,0x6334
+  825C1DA0  3BEB1DC8             addi r31,r11,0x1dc8
+LAB_825c1da4:
+  825C1DA4  38A10050             addi r5,r1,0x50
+  825C1DA8  7EC4B378             or r4,r22,r22
+  825C1DAC  7EE3BB78             or r3,r23,r23
+  825C1DB0  4BFFFA89             bl 0x825c1838
+  825C1DB4  38A10054             addi r5,r1,0x54
+  825C1DB8  38960004             addi r4,r22,0x4
+  825C1DBC  7EE3BB78             or r3,r23,r23
+  825C1DC0  4BFFFA79             bl 0x825c1838
+  825C1DC4  81610054             lwz r11,0x54(r1)
+  825C1DC8  3AD60008             addi r22,r22,0x8
+  825C1DCC  2B0B0000             cmplwi cr6,r11,0x0
+  825C1DD0  419A00CC             beq cr6,0x825c1e9c
+  825C1DD4  80810050             lwz r4,0x50(r1)
+LAB_825c1dd8:
+  825C1DD8  2B0B0080             cmplwi cr6,r11,0x80
+  825C1DDC  3BA00080             li r29,0x80
+  825C1DE0  41990008             bgt cr6,0x825c1de8
+  825C1DE4  7D7D5B78             or r29,r11,r11
+LAB_825c1de8:
+  825C1DE8  38C10060             addi r6,r1,0x60
+  825C1DEC  7FA5EB78             or r5,r29,r29
+  825C1DF0  7EE3BB78             or r3,r23,r23
+  825C1DF4  4BFFF8FD             bl 0x825c16f0
+  825C1DF8  7F7EDB78             or r30,r27,r27
+  825C1DFC  2B1D0000             cmplwi cr6,r29,0x0
+  825C1E00  419A007C             beq cr6,0x825c1e7c
+  825C1E04  817C1DC0             lwz r11,0x1dc0(r28)
+LAB_825c1e08:
+  825C1E08  2B0B00FE             cmplwi cr6,r11,0xfe
+  825C1E0C  409A0020             bne cr6,0x825c1e2c
+  825C1E10  9B7F00FE             stb r27,0xfe(r31)
+  825C1E14  7FE5FB78             or r5,r31,r31
+  825C1E18  7F24CB78             or r4,r25,r25
+  825C1E1C  3860002C             li r3,0x2c
+  825C1E20  7F6BDB78             or r11,r27,r27
+  825C1E24  48033AC5             bl 0x825f58e8
+  825C1E28  7F6BDB78             or r11,r27,r27
+LAB_825c1e2c:
+  825C1E2C  39410060             addi r10,r1,0x60
+  825C1E30  7D3E50AE             lbzx r9,r30,r10
+  825C1E34  7D2A4B78             or r10,r9,r9
+  825C1E38  2B09000A             cmplwi cr6,r9,0xa
+  825C1E3C  7D2BF9AE             stbx r9,r11,r31
+  825C1E40  396B0001             addi r11,r11,0x1
+  825C1E44  917C1DC0             stw r11,0x1dc0(r28)
+  825C1E48  419A000C             beq cr6,0x825c1e54
+  825C1E4C  2B090000             cmplwi cr6,r9,0x0
+  825C1E50  409A0020             bne cr6,0x825c1e70
+LAB_825c1e54:
+  825C1E54  7F6BF9AE             stbx r27,r11,r31
+  825C1E58  7FE5FB78             or r5,r31,r31
+  825C1E5C  7F44D378             or r4,r26,r26
+  825C1E60  3860002C             li r3,0x2c
+  825C1E64  48033A85             bl 0x825f58e8
+  825C1E68  7F6BDB78             or r11,r27,r27
+  825C1E6C  937C1DC0             stw r27,0x1dc0(r28)
+LAB_825c1e70:
+  825C1E70  3BDE0001             addi r30,r30,0x1
+  825C1E74  7F1EE840             cmplw cr6,r30,r29
+  825C1E78  4198FF90             blt cr6,0x825c1e08
+LAB_825c1e7c:
+  825C1E7C  81610054             lwz r11,0x54(r1)
+  825C1E80  7F1DC214             add r24,r29,r24
+  825C1E84  81410050             lwz r10,0x50(r1)
+  825C1E88  7D7D5851             subf. r11,r29,r11
+  825C1E8C  7C9D5214             add r4,r29,r10
+  825C1E90  91610054             stw r11,0x54(r1)
+  825C1E94  90810050             stw r4,0x50(r1)
+  825C1E98  4082FF40             bne 0x825c1dd8
+LAB_825c1e9c:
+  825C1E9C  36B5FFFF             subic. r21,r21,0x1
+  825C1EA0  4082FF04             bne 0x825c1da4
+LAB_825c1ea4:
+  825C1EA4  7F03C378             or r3,r24,r24
+  825C1EA8  93770164             stw r27,0x164(r23)
+  825C1EAC  38210140             addi r1,r1,0x140
+  825C1EB0  4873EBBC             b 0x82d00a6c
 
 ; 825C1EB8  ?Mipster_brk@@YAIPAUMipsterState@@I@Z  (line unknown)
   825C1EB8  7D8802A6             mfspr r12,LR
   825C1EBC  4873EB79             bl 0x82d00a34
+  825C1EC0  9421FF80             stwu r1,-0x80(r1)
+  825C1EC4  81630110             lwz r11,0x110(r3)
+  825C1EC8  3D20820A             lis r9,-0x7df6
+  825C1ECC  81430114             lwz r10,0x114(r3)
+  825C1ED0  7C7E1B78             or r30,r3,r3
+  825C1ED4  7C9F2378             or r31,r4,r4
+  825C1ED8  7C852378             or r5,r4,r4
+  825C1EDC  38899354             subi r4,r9,0x6cac
+  825C1EE0  83AB0000             lwz r29,0x0(r11)
+  825C1EE4  3860002C             li r3,0x2c
+  825C1EE8  816B000C             lwz r11,0xc(r11)
+  825C1EEC  7F8AEA14             add r28,r10,r29
+  825C1EF0  7F6BEA14             add r27,r11,r29
+  825C1EF4  480339F5             bl 0x825f58e8
+  825C1EF8  7F1FE040             cmplw cr6,r31,r28
+  825C1EFC  40990038             ble cr6,0x825c1f34
+  825C1F00  7F1FD840             cmplw cr6,r31,r27
+  825C1F04  41990030             bgt cr6,0x825c1f34
+  825C1F08  7CBDF850             subf r5,r29,r31
+  825C1F0C  3D60820A             lis r11,-0x7df6
+  825C1F10  90BE0114             stw r5,0x114(r30)
+  825C1F14  3860002C             li r3,0x2c
+  825C1F18  388B9340             subi r4,r11,0x6cc0
+  825C1F1C  480339CD             bl 0x825f58e8
+  825C1F20  39400000             li r10,0x0
+  825C1F24  7FE3FB78             or r3,r31,r31
+  825C1F28  915E0164             stw r10,0x164(r30)
+  825C1F2C  38210080             addi r1,r1,0x80
+  825C1F30  4873EB54             b 0x82d00a84
+LAB_825c1f34:
+  825C1F34  7F83E378             or r3,r28,r28
+  825C1F38  38210080             addi r1,r1,0x80
+  825C1F3C  4873EB48             b 0x82d00a84
 
 ; 825C1F40  ?Mipster_clock_gettime@@YAIPAUMipsterState@@II@Z  (line unknown)
   825C1F40  7D8802A6             mfspr r12,LR
   825C1F44  4873EAF9             bl 0x82d00a3c
+  825C1F48  9421FF80             stwu r1,-0x80(r1)
+  825C1F4C  7C7D1B78             or r29,r3,r3
+  825C1F50  38600000             li r3,0x0
+  825C1F54  7CBF2B78             or r31,r5,r5
+  825C1F58  487427C9             bl 0x82d04720
+  825C1F5C  3BC00000             li r30,0x0
+  825C1F60  90610050             stw r3,0x50(r1)
+  825C1F64  38A10050             addi r5,r1,0x50
+  825C1F68  93C10054             stw r30,0x54(r1)
+  825C1F6C  7FE4FB78             or r4,r31,r31
+  825C1F70  7FA3EB78             or r3,r29,r29
+  825C1F74  4BFFFB8D             bl 0x825c1b00
+  825C1F78  38A10054             addi r5,r1,0x54
+  825C1F7C  389F0004             addi r4,r31,0x4
+  825C1F80  7FA3EB78             or r3,r29,r29
+  825C1F84  4BFFFB7D             bl 0x825c1b00
+  825C1F88  38600000             li r3,0x0
+  825C1F8C  93DD0164             stw r30,0x164(r29)
+  825C1F90  38210080             addi r1,r1,0x80
+  825C1F94  4873EAF8             b 0x82d00a8c
 
 ; 825C1F98  ?Mipster_Syscall@@YAIPAUMipsterState@@IIIII@Z  (line unknown)
   825C1F98  7D8802A6             mfspr r12,LR

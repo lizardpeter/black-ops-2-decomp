@@ -10,22 +10,15 @@ void __0FacePipelineDetectParts_Identity__QAA_XZ(undefined4 *param_1)
 }
 
 
-// 82ACA770  DetectParts  (line unknown)
+// 82ACA770  ?DetectParts@FacePipelineDetectParts@Identity@@QAAJPBEHHPAVFace@2@@Z  (line unknown)
 
-/* public: long __cdecl Identity::FacePipelineDetectParts::DetectParts(unsigned char const
-   *,int,int,class Identity::Face *) */
-
-long __thiscall
-Identity::FacePipelineDetectParts::DetectParts
-          (FacePipelineDetectParts *this,uchar *param_1,int param_2,int param_3,Face *param_4)
+void _DetectParts_FacePipelineDetectParts_Identity__QAAJPBEHHPAVFace_2__Z(undefined4 *param_1)
 
 {
-  long lVar1;
-  
                     /* WARNING: Could not recover jumptable at 0x82aca780. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-  lVar1 = (**(code **)(**(int **)this + 4))(*(int **)this,param_1,param_2,param_3,param_4);
-  return lVar1;
+  (**(code **)(*(int *)*param_1 + 4))();
+  return;
 }
 
 

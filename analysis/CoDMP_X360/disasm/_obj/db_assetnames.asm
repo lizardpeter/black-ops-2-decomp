@@ -498,6 +498,91 @@
 ; 82417968  ?DB_GetXAssetHeaderName@@YAPBDHPBTXAssetHeader@@@Z  (line unknown)
   82417968  7D8802A6             mfspr r12,LR
   8241796C  488E90C9             bl 0x82d00a34
+  82417970  9421FF80             stwu r1,-0x80(r1)
+  82417974  3D608204             lis r11,-0x7dfc
+  82417978  3D408226             lis r10,-0x7dda
+  8241797C  7C7D1B78             or r29,r3,r3
+  82417980  7C9F2378             or r31,r4,r4
+  82417984  2B040000             cmplwi cr6,r4,0x0
+  82417988  3B8B75E4             addi r28,r11,0x75e4
+  8241798C  3BCAC6DA             subi r30,r10,0x3926
+  82417990  409A0030             bne cr6,0x824179c0
+  82417994  3D608204             lis r11,-0x7dfc
+  82417998  7FC7F378             or r7,r30,r30
+  8241799C  38CB75D8             addi r6,r11,0x75d8
+  824179A0  7F83E378             or r3,r28,r28
+  824179A4  38A00000             li r5,0x0
+  824179A8  388003B8             li r4,0x3b8
+  824179AC  48278ACD             bl 0x82690478
+  824179B0  546A063E             rlwinm r10,r3,0x0,0x18,0x1f
+  824179B4  2B0A0000             cmplwi cr6,r10,0x0
+  824179B8  409A0008             bne cr6,0x824179c0
+  824179BC  0FE00016             twi r0,0x16
+LAB_824179c0:
+  824179C0  3D6082D7             lis r11,-0x7d29
+  824179C4  57BD103A             rlwinm r29,r29,0x2,0x0,0x1d
+  824179C8  3B6BE510             subi r27,r11,0x1af0
+  824179CC  7D5DD82E             lwzx r10,r29,r27
+  824179D0  2B0A0000             cmplwi cr6,r10,0x0
+  824179D4  409A0030             bne cr6,0x82417a04
+  824179D8  3D608204             lis r11,-0x7dfc
+  824179DC  7FC7F378             or r7,r30,r30
+  824179E0  38CB75B8             addi r6,r11,0x75b8
+  824179E4  7F83E378             or r3,r28,r28
+  824179E8  38A00000             li r5,0x0
+  824179EC  388003B9             li r4,0x3b9
+  824179F0  48278A89             bl 0x82690478
+  824179F4  546A063E             rlwinm r10,r3,0x0,0x18,0x1f
+  824179F8  2B0A0000             cmplwi cr6,r10,0x0
+  824179FC  409A0008             bne cr6,0x82417a04
+  82417A00  0FE00016             twi r0,0x16
+LAB_82417a04:
+  82417A04  817F0000             lwz r11,0x0(r31)
+  82417A08  2B0B0000             cmplwi cr6,r11,0x0
+  82417A0C  409A0030             bne cr6,0x82417a3c
+  82417A10  3D608204             lis r11,-0x7dfc
+  82417A14  7FC7F378             or r7,r30,r30
+  82417A18  38CB75A8             addi r6,r11,0x75a8
+  82417A1C  7F83E378             or r3,r28,r28
+  82417A20  38A00000             li r5,0x0
+  82417A24  388003BA             li r4,0x3ba
+  82417A28  48278A51             bl 0x82690478
+  82417A2C  546A063E             rlwinm r10,r3,0x0,0x18,0x1f
+  82417A30  2B0A0000             cmplwi cr6,r10,0x0
+  82417A34  409A0008             bne cr6,0x82417a3c
+  82417A38  0FE00016             twi r0,0x16
+LAB_82417a3c:
+  82417A3C  7D7DD82E             lwzx r11,r29,r27
+  82417A40  7FE3FB78             or r3,r31,r31
+  82417A44  7D6903A6             mtspr CTR,r11
+  82417A48  4E800421             bctrl
+  82417A4C  7C7F1B78             or r31,r3,r3
+  82417A50  2B030000             cmplwi cr6,r3,0x0
+  82417A54  409A0054             bne cr6,0x82417aa8
+  82417A58  3D6082D7             lis r11,-0x7d29
+  82417A5C  3D408204             lis r10,-0x7dfc
+  82417A60  392BE408             subi r9,r11,0x1bf8
+  82417A64  386A7580             addi r3,r10,0x7580
+  82417A68  38800000             li r4,0x0
+  82417A6C  7CBD482E             lwzx r5,r29,r9
+  82417A70  482C7779             bl 0x826df1e8
+  82417A74  3CE08200             lis r7,-0x7e00
+  82417A78  3CC08202             lis r6,-0x7dfe
+  82417A7C  7C681B78             or r8,r3,r3
+  82417A80  38E72960             addi r7,r7,0x2960
+  82417A84  38C68E28             subi r6,r6,0x71d8
+  82417A88  38A00000             li r5,0x0
+  82417A8C  388003BC             li r4,0x3bc
+  82417A90  7F83E378             or r3,r28,r28
+  82417A94  482789E5             bl 0x82690478
+  82417A98  5465063E             rlwinm r5,r3,0x0,0x18,0x1f
+  82417A9C  2B050000             cmplwi cr6,r5,0x0
+  82417AA0  409A0008             bne cr6,0x82417aa8
+  82417AA4  0FE00016             twi r0,0x16
+LAB_82417aa8:
+  82417AA8  7FE3FB78             or r3,r31,r31
+  82417AAC  38210080             addi r1,r1,0x80
+  82417AB0  488E8FD4             b 0x82d00a84
 
 ; 82417AB8  ?DB_GetXAssetName@@YAPBDPBUXAsset@@@Z  (line unknown)
   82417AB8  7D8802A6             mfspr r12,LR
@@ -533,6 +618,39 @@ LAB_82417b08:
 ; 82417B28  ?DB_SetXAssetName@@YAXPAUXAsset@@PBD@Z  (line unknown)
   82417B28  7D8802A6             mfspr r12,LR
   82417B2C  488E8F11             bl 0x82d00a3c
+  82417B30  9421FF90             stwu r1,-0x70(r1)
+  82417B34  81430000             lwz r10,0x0(r3)
+  82417B38  3D6082D7             lis r11,-0x7d29
+  82417B3C  7C7F1B78             or r31,r3,r3
+  82417B40  3BCBE608             subi r30,r11,0x19f8
+  82417B44  5549103A             rlwinm r9,r10,0x2,0x0,0x1d
+  82417B48  7C9D2378             or r29,r4,r4
+  82417B4C  7D09F02E             lwzx r8,r9,r30
+  82417B50  2B080000             cmplwi cr6,r8,0x0
+  82417B54  409A0038             bne cr6,0x82417b8c
+  82417B58  3D608226             lis r11,-0x7dda
+  82417B5C  3D408204             lis r10,-0x7dfc
+  82417B60  3D208204             lis r9,-0x7dfc
+  82417B64  38EBC6DA             subi r7,r11,0x3926
+  82417B68  38CA7618             addi r6,r10,0x7618
+  82417B6C  386975E4             addi r3,r9,0x75e4
+  82417B70  38A00000             li r5,0x0
+  82417B74  388003CA             li r4,0x3ca
+  82417B78  48278901             bl 0x82690478
+  82417B7C  5468063E             rlwinm r8,r3,0x0,0x18,0x1f
+  82417B80  2B080000             cmplwi cr6,r8,0x0
+  82417B84  409A0008             bne cr6,0x82417b8c
+  82417B88  0FE00016             twi r0,0x16
+LAB_82417b8c:
+  82417B8C  817F0000             lwz r11,0x0(r31)
+  82417B90  7FA4EB78             or r4,r29,r29
+  82417B94  387F0004             addi r3,r31,0x4
+  82417B98  556A103A             rlwinm r10,r11,0x2,0x0,0x1d
+  82417B9C  7D2AF02E             lwzx r9,r10,r30
+  82417BA0  7D2903A6             mtspr CTR,r9
+  82417BA4  4E800421             bctrl
+  82417BA8  38210070             addi r1,r1,0x70
+  82417BAC  488E8EE0             b 0x82d00a8c
 
 ; 82417BB0  ?DB_GetXAssetTypeSize@@YAHH@Z  (line unknown)
   82417BB0  7D8802A6             mfspr r12,LR

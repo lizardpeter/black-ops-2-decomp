@@ -285,17 +285,13 @@ void _Sys_LoadingKeepAlive__YAXXZ(void)
 }
 
 
-// 82A30540  Sys_GetEvent  (line unknown)
+// 82A30540  ?Sys_GetEvent@@YA?AUsysEvent_t@@XZ  (line unknown)
 // global eventTail 84a706b8 HighGlobal int (4)
 // global eventHead 84a6eaa8 HighGlobal int (4)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* struct sysEvent_t __cdecl Sys_GetEvent(void) */
-
-int Sys_GetEvent(void)
+int _Sys_GetEvent__YA_AUsysEvent_t__XZ(int param_1)
 
 {
-  int in_r3;
   longlong lVar1;
   int iStack00000014;
   undefined4 uStack_44;
@@ -305,9 +301,9 @@ int Sys_GetEvent(void)
   undefined4 *local_18;
   undefined4 *local_14;
   
-  iStack00000014 = in_r3;
+  iStack00000014 = param_1;
   if (eventTail < eventHead) {
-    local_24 = (undefined4 *)(in_r3 + -4);
+    local_24 = (undefined4 *)(param_1 + -4);
     local_20 = &xbox_antipiracy_flags + (eventTail & 0xffU) * 7;
     lVar1 = 7;
     eventTail = eventTail + 1;
@@ -868,30 +864,50 @@ void _Sys_GetPDBSignature__YAXPAI0PAG1PAE_Z
 // global DAT_7fea1042 7fea1042 HighGlobal byte (1)
 // global DAT_7fea1041 7fea1041 HighGlobal byte (1)
 // global DAT_7fea1040 7fea1040 HighGlobal byte (1)
+// global _DAT_0000015c 0000015c HighGlobal ushort (2)
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void _Sys_GetXenonSystemInfo__YAXPA_NPA_J1PAI2_Z
-               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
+               (undefined4 param_1,undefined8 *param_2,undefined8 *param_3,uint *param_4,
                uint *param_5)
 
 {
+  undefined8 uVar1;
   undefined4 uStack00000014;
-  undefined4 uStack0000001c;
-  undefined4 uStack00000024;
-  undefined4 uStack0000002c;
+  undefined8 *puStack0000001c;
+  undefined8 *puStack00000024;
+  uint *puStack0000002c;
   uint *puStack00000034;
-  undefined1 auStack_2f [35];
+  undefined1 local_30;
+  undefined1 auStack_2f [15];
+  undefined1 local_20;
+  undefined1 auStack_1f [15];
+  uint local_10;
   uint local_c;
   
   local_c = (uint)DAT_7fea1043 << 0x18 | (uint)DAT_7fea1042 << 0x10 | (uint)DAT_7fea1041 << 8 |
             (uint)DAT_7fea1040;
   *(bool *)param_1 = (DAT_7fea1040 & 2) != 0;
   *param_5 = local_c;
+  local_30 = 0;
   uStack00000014 = param_1;
-  uStack0000001c = param_2;
-  uStack00000024 = param_3;
-  uStack0000002c = param_4;
+  puStack0000001c = param_2;
+  puStack00000024 = param_3;
+  puStack0000002c = param_4;
   puStack00000034 = param_5;
-                    /* WARNING: Subroutine does not return */
   memset(auStack_2f,0,0xc);
+  local_10 = XeKeysGetKeyProperties(0x14);
+  local_10 = local_10 & 0xffff;
+  XeKeysGetKey(0x14,&local_30,&local_10);
+  uVar1 = _I_atoi64__YA_JPBD_Z(&local_30);
+  *puStack0000001c = uVar1;
+  local_20 = 0;
+  memset(auStack_1f,0,0xc);
+  XeKeysGetConsoleID(0,&local_20);
+  uVar1 = _I_atoi64__YA_JPBD_Z(&local_20);
+  *puStack00000024 = uVar1;
+  *puStack0000002c = (uint)_DAT_0000015c;
+  return;
 }
 

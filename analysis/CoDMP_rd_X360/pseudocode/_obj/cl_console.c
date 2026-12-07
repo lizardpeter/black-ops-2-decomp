@@ -3173,38 +3173,202 @@ void _Con_DrawMessageWindowNewToOld__YAXW4LocalClientNum_t__PAUMessageWindow__HH
 
 
 // 824C6D90  ?Con_DrawMessageLineOnHUD@@YAXW4LocalClientNum_t@@PBUScreenPlacement@@HHHHHPAUFont_s@@PBUMessageWindow@@HAATvec4_t@@HMH@Z  (line unknown)
+// global con_typewriterDecayDuration 84855178 HighGlobal dvar_t * (4)
+// global con_typewriterDecayStartTime 84855184 HighGlobal dvar_t * (4)
+// global con_typewriterPrintSpeed 84854d30 HighGlobal dvar_t * (4)
+// global con_typewriterColorBase 836aad2c HighGlobal dvar_t * (4)
+// global con_typewriterColorGlowUpdated 84855334 HighGlobal dvar_t * (4)
+// global con_typewriterColorGlowFailed 848be934 HighGlobal dvar_t * (4)
+// global con_typewriterColorGlowCompleted 848be960 HighGlobal dvar_t * (4)
+// global con_typewriterColorGlowCheckpoint 848be68c HighGlobal dvar_t * (4)
 
 void _Con_DrawMessageLineOnHUD__YAXW4LocalClientNum_t__PBUScreenPlacement__HHHHHPAUFont_s__PBUMessageWindow__HAATvec4_t__HMH_Z
-               (void)
+               (undefined8 param_1,undefined4 param_2,int param_3,int param_4,int param_5,
+               undefined4 param_6,undefined4 param_7,undefined4 param_8)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  undefined4 uVar1;
+  int iVar2;
+  char cVar3;
+  double extraout_f1;
+  double dVar4;
+  int iStack00000024;
+  int iStack0000002c;
+  undefined4 uStack0000004c;
+  int *in_stack_00000054;
+  int in_stack_0000005c;
+  uint in_stack_0000007c;
+  float local_e0;
+  float local_dc;
+  int local_d8;
+  undefined4 local_d4;
+  float local_d0;
+  float local_cc;
+  float local_c8 [3];
+  undefined4 uStack_bc;
+  undefined4 uStack_b8;
+  undefined4 uStack_b4;
+  undefined1 local_b0 [4];
+  undefined4 uStack_ac;
+  undefined4 uStack_a8;
+  undefined1 auStack_a0 [16];
+  longlong local_90;
+  uint local_88;
+  longlong local_80;
+  longlong local_78;
+  longlong local_70;
+  longlong local_68;
+  uint local_60;
+  longlong local_58;
+  longlong local_50;
+  longlong local_48;
+  longlong local_40;
+  longlong local_38;
+  longlong local_30;
+  
+  uVar1 = __savegprlr_28();
+  iVar2 = _CL_GetLocalClientGlobals__YAPAUclientActive_t__W4LocalClientNum_t___Z(uVar1);
+  local_d4 = *(undefined4 *)(iVar2 + 0x2aa4);
+  cVar3 = _LineVisible__YA_NPBUMessageWindow__HH_Z(in_stack_00000054,in_stack_0000005c,local_d4);
+  if (cVar3 != '\0') {
+    local_d8 = *in_stack_00000054 + in_stack_0000005c * 0x18;
+    uStack0000004c = param_8;
+    if ((*(uint *)(local_d8 + 0x14) & 1) != 0) {
+      uStack0000004c =
+           _UI_GetFontHandle__YAPAUFont_s__PBUScreenPlacement__HM_Z(0x3ff0000000000000,0,1);
+    }
+    local_90 = (longlong)param_5;
+    local_dc = (float)local_90 / 48.0;
+    dVar4 = (double)_R_NormalizedTextScale__YAMPAUFont_s__M_Z
+                              ((double)(local_dc * (float)extraout_f1),uStack0000004c);
+    local_e0 = (float)dVar4;
+    local_88 = in_stack_0000007c & 3;
+    local_c8[0] = local_e0;
+    if (local_88 == 1) {
+      iVar2 = _R_ConsoleTextWidth__YAHPBDHHHPAUFont_s___Z
+                        (in_stack_00000054[2],in_stack_00000054[3],*(undefined4 *)(local_d8 + 4),
+                         *(undefined4 *)(local_d8 + 8),uStack0000004c);
+      local_80 = (longlong)iVar2;
+      iStack00000024 = (int)(local_c8[0] * (float)local_80 * 0.5);
+      local_78 = (longlong)iStack00000024;
+      iStack00000024 = param_3 - iStack00000024;
+    }
+    else {
+      iStack00000024 = param_3;
+      if (local_88 == 2) {
+        iVar2 = _R_ConsoleTextWidth__YAHPBDHHHPAUFont_s___Z
+                          (in_stack_00000054[2],in_stack_00000054[3],*(undefined4 *)(local_d8 + 4),
+                           *(undefined4 *)(local_d8 + 8),uStack0000004c);
+        local_70 = (longlong)iVar2;
+        local_68 = (longlong)(int)(local_c8[0] * (float)local_70);
+        iStack00000024 = param_3 - (int)(local_c8[0] * (float)local_70);
+      }
+    }
+    local_60 = in_stack_0000007c & 0xc;
+    if (local_60 == 4) {
+      iVar2 = _R_TextHeight__YAHPAUFont_s___Z(uStack0000004c);
+      local_48 = (longlong)iVar2;
+      local_40 = (longlong)(int)(local_e0 * (float)local_48);
+      iStack0000002c = param_4 + (int)(local_e0 * (float)local_48);
+    }
+    else {
+      iStack0000002c = param_4;
+      if (local_60 == 8) {
+        iVar2 = _R_TextHeight__YAHPAUFont_s___Z(uStack0000004c);
+        local_58 = (longlong)iVar2;
+        iStack0000002c = (int)(local_e0 * (float)local_58 * 0.5);
+        local_50 = (longlong)iStack0000002c;
+        iStack0000002c = param_4 + iStack0000002c;
+      }
+    }
+    local_38 = (longlong)iStack00000024;
+    local_d0 = (float)local_38;
+    local_30 = (longlong)iStack0000002c;
+    local_cc = (float)local_30;
+    _ScrPlace_ApplyRect__YAXPBUScreenPlacement__PAM111HH_Z
+              (param_2,&local_d0,&local_cc,local_c8,&local_e0,param_6,param_7);
+    if ((*(uint *)(local_d8 + 0x14) & 1) == 0) {
+      if ((*(uint *)(local_d8 + 0x14) & 0x20) == 0) {
+        _R_AddCmdDrawConsoleTextInternal__YAXPBDHHHPAUFont_s__MMMMABTvec4_t__H_Z
+                  ((double)local_d0,(double)local_cc,(double)local_c8[0],(double)local_e0,
+                   in_stack_00000054[2],in_stack_00000054[3],*(undefined4 *)(local_d8 + 4),
+                   *(undefined4 *)(local_d8 + 8),uStack0000004c);
+      }
+      else {
+        _R_AddCmdDrawConsoleTextSubtitleInternal__YAXPBDHHHPAUFont_s__MMMMABTvec4_t__H2_Z
+                  ((double)local_d0,(double)local_cc,(double)local_c8[0],(double)local_e0,
+                   in_stack_00000054[2],in_stack_00000054[3],*(undefined4 *)(local_d8 + 4),
+                   *(undefined4 *)(local_d8 + 8),uStack0000004c);
+      }
+    }
+    else if ((*(uint *)(local_d8 + 0x14) & 0x40) == 0) {
+      _TypewriterSounds__YAXW4LocalClientNum_t__PBUMessageWindow__PAUMessageLine___Z
+                (uVar1,in_stack_00000054,local_d8);
+      _Dvar_GetInt__YAHPBUdvar_t___Z(con_typewriterDecayDuration);
+      _Dvar_GetInt__YAHPBUdvar_t___Z(con_typewriterDecayStartTime);
+      _Dvar_GetInt__YAHPBUdvar_t___Z(con_typewriterPrintSpeed);
+      _R_AddCmdDrawConsoleTextTypewriterFXInternal__YAXPBDHHHPAUFont_s__MMMMABTvec4_t__HHHHH_Z
+                ((double)local_d0,(double)local_cc,(double)local_c8[0],(double)local_e0,
+                 in_stack_00000054[2],in_stack_00000054[3],*(undefined4 *)(local_d8 + 4),
+                 *(undefined4 *)(local_d8 + 8),uStack0000004c);
+    }
+    else {
+      _Dvar_GetVec3__YAXPBUdvar_t__AATvec3_t___Z(con_typewriterColorBase,local_b0);
+      uStack_bc = uStack_ac;
+      uStack_b8 = uStack_a8;
+      uStack_b4 = 0x3f800000;
+      if ((*(uint *)(local_d8 + 0x14) & 0x10) == 0) {
+        if ((*(uint *)(local_d8 + 0x14) & 4) == 0) {
+          if ((*(uint *)(local_d8 + 0x14) & 8) == 0) {
+            _Dvar_GetVec4__YAXPBUdvar_t__AATvec4_t___Z(con_typewriterColorGlowUpdated,auStack_a0);
+          }
+          else {
+            _Dvar_GetVec4__YAXPBUdvar_t__AATvec4_t___Z(con_typewriterColorGlowFailed,auStack_a0);
+          }
+        }
+        else {
+          _Dvar_GetVec4__YAXPBUdvar_t__AATvec4_t___Z(con_typewriterColorGlowCompleted,auStack_a0);
+        }
+      }
+      else {
+        _Dvar_GetVec4__YAXPBUdvar_t__AATvec4_t___Z(con_typewriterColorGlowCheckpoint,auStack_a0);
+      }
+      _TypewriterSounds__YAXW4LocalClientNum_t__PBUMessageWindow__PAUMessageLine___Z
+                (uVar1,in_stack_00000054,local_d8);
+      _Dvar_GetInt__YAHPBUdvar_t___Z(con_typewriterDecayDuration);
+      _Dvar_GetInt__YAHPBUdvar_t___Z(con_typewriterDecayStartTime);
+      _Dvar_GetInt__YAHPBUdvar_t___Z(con_typewriterPrintSpeed);
+      _R_AddCmdDrawConsoleTextPulseFXInternal__YAXPBDHHHPAUFont_s__MMMMABTvec4_t__H2HHHHPAUMaterial__3_Z
+                ((double)local_d0,(double)local_cc,(double)local_c8[0],(double)local_e0,
+                 in_stack_00000054[2],in_stack_00000054[3],*(undefined4 *)(local_d8 + 4),
+                 *(undefined4 *)(local_d8 + 8),uStack0000004c);
+    }
+  }
+  __restgprlr_28();
+  return;
 }
 
 
-// 824C73B0  LineVisible  (line unknown)
+// 824C73B0  ?LineVisible@@YA_NPBUMessageWindow@@HH@Z  (line unknown)
 
-/* bool __cdecl LineVisible(struct MessageWindow const *,int,int) */
-
-bool LineVisible(MessageWindow *param_1,int param_2,int param_3)
+bool _LineVisible__YA_NPBUMessageWindow__HH_Z(int *param_1,int param_2,int param_3)
 
 {
   undefined8 in_r0;
   char cVar1;
-  MessageWindow *pMStack00000014;
+  int *piStack00000014;
   int iStack0000001c;
   int iStack00000024;
   
-  pMStack00000014 = param_1;
+  piStack00000014 = param_1;
   iStack0000001c = param_2;
   iStack00000024 = param_3;
-  if ((param_1 == (MessageWindow *)0x0) &&
+  if ((param_1 == (int *)0x0) &&
      (cVar1 = Assert_MyHandler(0xffffffff8203050c,0x9d7,0,0xffffffff820306fc,0xffffffff8200143a),
      cVar1 == '\0')) {
     trapWord(0x1f,in_r0,0x16);
   }
-  return *(int *)(*(int *)pMStack00000014 + iStack0000001c * 0x18 + 0xc) <= iStack00000024;
+  return *(int *)(*piStack00000014 + iStack0000001c * 0x18 + 0xc) <= iStack00000024;
 }
 
 

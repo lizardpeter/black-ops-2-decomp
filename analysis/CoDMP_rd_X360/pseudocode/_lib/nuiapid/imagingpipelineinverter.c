@@ -10,11 +10,9 @@ void __2ImagingPipelineInverter_TrueColor__SAPAXI_Z(undefined8 param_1)
 }
 
 
-// 82F86DE0  operator_delete  (line unknown)
+// 82F86DE0  ??3ImagingPipelineInverter@TrueColor@@SAXPAX@Z  (line unknown)
 
-/* public: static void __cdecl TrueColor::ImagingPipelineInverter::operator delete(void *) */
-
-void TrueColor::ImagingPipelineInverter::operator_delete(void *param_1)
+void __3ImagingPipelineInverter_TrueColor__SAXPAX_Z(undefined8 param_1)
 
 {
   XMemFree(param_1,0x209c0000);
@@ -22,12 +20,9 @@ void TrueColor::ImagingPipelineInverter::operator_delete(void *param_1)
 }
 
 
-// 82F86DF0  ~ImagingPipelineInverter  (line unknown)
+// 82F86DF0  ??1ImagingPipelineInverter@TrueColor@@QAA@XZ  (line unknown)
 
-/* public: __cdecl TrueColor::ImagingPipelineInverter::~ImagingPipelineInverter(void) */
-
-void __thiscall
-TrueColor::ImagingPipelineInverter::~ImagingPipelineInverter(ImagingPipelineInverter *this)
+void __1ImagingPipelineInverter_TrueColor__QAA_XZ(void)
 
 {
   return;
@@ -125,31 +120,322 @@ undefined8 __0ImagingPipelineInverter_TrueColor__QAA_XZ(undefined8 param_1)
 // 82F86F00  ?ComputeYPreGammaForIdentity@ImagingPipelineInverter@TrueColor@@QAAJPBEIIIPBU_D3DRECT@@PAE@Z  (line unknown)
 
 void _ComputeYPreGammaForIdentity_ImagingPipelineInverter_TrueColor__QAAJPBEIIIPBU_D3DRECT__PAE_Z
-               (void)
+               (undefined8 param_1,ulonglong param_2,ulonglong param_3,ulonglong param_4,
+               longlong param_5,ulonglong param_6,ulonglong param_7)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_23();
+  uint uVar1;
+  uint uVar2;
+  uint uVar3;
+  int iVar4;
+  ulonglong uVar5;
+  undefined8 in_r0;
+  int iVar8;
+  void *pvVar9;
+  ulonglong uVar6;
+  ulonglong uVar7;
+  uint *puVar10;
+  longlong lVar11;
+  ulonglong uVar12;
+  ulonglong uVar13;
+  longlong lVar14;
+  
+  iVar8 = __savegprlr_23();
+  PIXBeginNamedEvent_Copy_NoVarArgs(0,0xffffffff821a0b8c);
+  if (((param_2 & 0xffffffff) == 0) || ((param_7 & 0xffffffff) == 0)) {
+    PIXEndNamedEvent();
+    __restgprlr_23(0xffffffff80070057);
+    return;
+  }
+  if ((param_6 & 0xffffffff) == 0) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  puVar10 = (uint *)param_6;
+  if ((int)*puVar10 < 0) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  if ((int)puVar10[1] < 0) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  if ((int)puVar10[2] <= (int)*puVar10) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  if ((int)puVar10[3] <= (int)puVar10[1]) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  if (*(int *)(iVar8 + 4) == 0) {
+    PIXEndNamedEvent();
+    __restgprlr_23(0xffffffff8000ffff);
+    return;
+  }
+  if ((param_3 & 0xffffffff) < (ulonglong)puVar10[2]) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  if ((param_4 & 0xffffffff) < (ulonglong)puVar10[3]) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  uVar1 = *puVar10;
+  uVar2 = puVar10[1];
+  uVar3 = puVar10[3];
+  uVar13 = (ulonglong)puVar10[2] - (ulonglong)uVar1;
+  lVar14 = (ulonglong)uVar3 - (ulonglong)uVar2;
+  pvVar9 = memset((void *)param_7,0,(int)lVar14 * (int)uVar13);
+  uVar6 = (ulonglong)(int)pvVar9;
+  param_2 = (longlong)(int)uVar2 * (longlong)(int)param_5 + ((ulonglong)uVar1 & 0x3fffffff) * 4 +
+            param_2;
+  if ((ulonglong)uVar2 < (ulonglong)uVar3) {
+    uVar13 = ((uVar13 & 0x3fffffff) * 4 + param_2) - 4;
+    do {
+      dataCacheBlockTouch(param_2 + 0x80);
+      uVar12 = param_2;
+      if ((param_2 & 7) != 0) {
+        uVar1 = *(uint *)param_2;
+        uVar12 = param_2 + 4;
+        iVar4 = *(int *)(iVar8 + 0x14);
+        uVar5 = (ulonglong)*(uint *)(((uVar1 >> 8 & 0xff) + 0x200) * 4 + iVar4) +
+                (ulonglong)*(uint *)(((uVar1 >> 0x10 & 0xff) + 0x100) * 4 + iVar4) +
+                (ulonglong)*(uint *)((uVar1 >> 0x16 & 0x3fc) + iVar4) & 0xffffffff;
+        uVar6 = uVar5 >> 8 & 0xff;
+        *(undefined1 *)param_7 = (char)(uVar5 >> 8);
+        param_7 = param_7 + 1;
+      }
+      if ((uVar12 & 0xffffffff) < (uVar13 & 0xffffffff)) {
+        lVar11 = (((uVar13 - uVar12) - 1 & 0xffffffff) >> 3) + 1;
+        do {
+          uVar7 = *(ulonglong *)uVar12;
+          uVar12 = uVar12 + 8;
+          iVar4 = *(int *)(iVar8 + 0x14);
+          uVar5 = (ulonglong)*(uint *)((((uint)(uVar7 >> 8) & 0xff) + 0x200) * 4 + iVar4) +
+                  (ulonglong)*(uint *)((((uint)(uVar7 >> 0x10) & 0xff) + 0x100) * 4 + iVar4) +
+                  (ulonglong)*(uint *)(((uint)((uVar7 >> 0x18 & 0xffffffff) << 2) & 0x3fc) + iVar4)
+                  & 0xffffffff;
+          uVar6 = uVar5 >> 8;
+          *(undefined1 *)param_7 =
+               (char)((uint)(*(int *)((((uint)(uVar7 >> 0x28) & 0xff) + 0x200) * 4 + iVar4) +
+                             *(int *)((((ushort)(uVar7 >> 0x30) & 0xff) + 0x100) * 4 + iVar4) +
+                            *(int *)((int)((uVar7 >> 0x38) << 2) + iVar4)) >> 8);
+          ((undefined1 *)param_7)[1] = (char)(uVar5 >> 8);
+          param_7 = param_7 + 2;
+          lVar11 = lVar11 + -1;
+        } while (lVar11 != 0);
+      }
+      if ((uVar12 & 0xffffffff) < (uVar13 + 4 & 0xffffffff)) {
+        uVar1 = *(uint *)uVar12;
+        iVar4 = *(int *)(iVar8 + 0x14);
+        uVar12 = (ulonglong)*(uint *)(((uVar1 >> 8 & 0xff) + 0x200) * 4 + iVar4) +
+                 (ulonglong)*(uint *)(((uVar1 >> 0x10 & 0xff) + 0x100) * 4 + iVar4) +
+                 (ulonglong)*(uint *)((uVar1 >> 0x16 & 0x3fc) + iVar4) & 0xffffffff;
+        uVar6 = uVar12 >> 8 & 0xff;
+        *(undefined1 *)param_7 = (char)(uVar12 >> 8);
+        param_7 = param_7 + 1;
+      }
+      lVar14 = lVar14 + -1;
+      param_2 = param_2 + param_5;
+      uVar13 = uVar13 + param_5;
+    } while (lVar14 != 0);
+  }
+  *(undefined4 *)(iVar8 + 0xc) = 1;
+  PIXEndNamedEvent(uVar6);
+  __restgprlr_23(0);
+  return;
 }
 
 
 // 82F871D0  ?ComputeYPreGamma@ImagingPipelineInverter@TrueColor@@QAAJPBEIIIABUtagRECT@@PAE@Z  (line unknown)
 
-void _ComputeYPreGamma_ImagingPipelineInverter_TrueColor__QAAJPBEIIIABUtagRECT__PAE_Z(void)
+void _ComputeYPreGamma_ImagingPipelineInverter_TrueColor__QAAJPBEIIIABUtagRECT__PAE_Z
+               (undefined8 param_1,ulonglong param_2,ulonglong param_3,ulonglong param_4,
+               longlong param_5,uint *param_6,ulonglong param_7)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_23();
+  uint uVar1;
+  uint uVar2;
+  uint uVar3;
+  int iVar4;
+  ulonglong uVar5;
+  undefined8 in_r0;
+  int iVar8;
+  ulonglong uVar6;
+  ulonglong uVar7;
+  longlong lVar10;
+  ulonglong uVar11;
+  ulonglong uVar12;
+  longlong lVar13;
+  void *pvVar9;
+  
+  iVar8 = __savegprlr_23();
+  PIXBeginNamedEvent_Copy_NoVarArgs(0,0xffffffff821a0bc0);
+  if (((param_2 & 0xffffffff) == 0) || ((param_7 & 0xffffffff) == 0)) {
+    PIXEndNamedEvent();
+    __restgprlr_23(0xffffffff80070057);
+    return;
+  }
+  if ((int)*param_6 < 0) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  if ((int)param_6[1] < 0) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  if ((int)param_6[2] <= (int)*param_6) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  if ((int)param_6[3] <= (int)param_6[1]) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  if (*(int *)(iVar8 + 4) == 0) {
+    PIXEndNamedEvent();
+    __restgprlr_23(0xffffffff8000ffff);
+    return;
+  }
+  if ((param_3 & 0xffffffff) < (ulonglong)param_6[2]) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  if ((param_4 & 0xffffffff) < (ulonglong)param_6[3]) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  uVar1 = *param_6;
+  uVar2 = param_6[1];
+  uVar3 = param_6[3];
+  uVar12 = (ulonglong)param_6[2] - (ulonglong)uVar1;
+  lVar13 = (ulonglong)uVar3 - (ulonglong)uVar2;
+  pvVar9 = memset((void *)param_7,0,(int)lVar13 * (int)uVar12);
+  uVar6 = (ulonglong)(int)pvVar9;
+  param_2 = (longlong)(int)uVar2 * (longlong)(int)param_5 + ((ulonglong)uVar1 & 0x3fffffff) * 4 +
+            param_2;
+  if ((ulonglong)uVar2 < (ulonglong)uVar3) {
+    uVar12 = ((uVar12 & 0x3fffffff) * 4 + param_2) - 4;
+    do {
+      dataCacheBlockTouch(param_2 + 0x80);
+      uVar11 = param_2;
+      if ((param_2 & 7) != 0) {
+        uVar1 = *(uint *)param_2;
+        uVar11 = param_2 + 4;
+        iVar4 = *(int *)(iVar8 + 0x14);
+        uVar6 = (((ulonglong)uVar1 & 0xff) + 0x200) * 4;
+        *(undefined1 *)param_7 =
+             (char)((uint)(*(int *)(((uVar1 >> 8 & 0xff) + 0x100) * 4 + iVar4) +
+                           *(int *)((uVar1 >> 0xe & 0x3fc) + iVar4) + *(int *)((int)uVar6 + iVar4))
+                   >> 8);
+        param_7 = param_7 + 1;
+      }
+      if ((uVar11 & 0xffffffff) < (uVar12 & 0xffffffff)) {
+        lVar10 = (((uVar12 - uVar11) - 1 & 0xffffffff) >> 3) + 1;
+        do {
+          uVar7 = *(ulonglong *)uVar11;
+          uVar11 = uVar11 + 8;
+          iVar4 = *(int *)(iVar8 + 0x14);
+          uVar1 = (uint)(uVar7 >> 0x20);
+          uVar5 = (ulonglong)*(uint *)((((uint)(uVar7 >> 8) & 0xff) + 0x100) * 4 + iVar4) +
+                  (ulonglong)*(uint *)((((uint)uVar7 & 0xff) + 0x200) * 4 + iVar4) +
+                  (ulonglong)*(uint *)(((uint)((uVar7 >> 0x10 & 0xffffffff) << 2) & 0x3fc) + iVar4)
+                  & 0xffffffff;
+          uVar6 = uVar5 >> 8;
+          *(undefined1 *)param_7 =
+               (char)((uint)(*(int *)(((uVar1 & 0xff) + 0x200) * 4 + iVar4) +
+                             *(int *)(((uVar1 >> 8 & 0xff) + 0x100) * 4 + iVar4) +
+                            *(int *)(((uint)((uVar7 >> 0x30) << 2) & 0x3fc) + iVar4)) >> 8);
+          ((undefined1 *)param_7)[1] = (char)(uVar5 >> 8);
+          param_7 = param_7 + 2;
+          lVar10 = lVar10 + -1;
+        } while (lVar10 != 0);
+      }
+      if ((uVar11 & 0xffffffff) < (uVar12 + 4 & 0xffffffff)) {
+        uVar1 = *(uint *)uVar11;
+        iVar4 = *(int *)(iVar8 + 0x14);
+        uVar6 = (((ulonglong)(uVar1 >> 8) & 0xff) + 0x100) * 4;
+        *(undefined1 *)param_7 =
+             (char)((uint)(*(int *)((int)uVar6 + iVar4) + *(int *)((uVar1 >> 0xe & 0x3fc) + iVar4) +
+                          *(int *)(((uVar1 & 0xff) + 0x200) * 4 + iVar4)) >> 8);
+        param_7 = param_7 + 1;
+      }
+      lVar13 = lVar13 + -1;
+      param_2 = param_2 + param_5;
+      uVar12 = uVar12 + param_5;
+    } while (lVar13 != 0);
+  }
+  *(undefined4 *)(iVar8 + 0xc) = 1;
+  PIXEndNamedEvent(uVar6);
+  __restgprlr_23(0);
+  return;
 }
 
 
 // 82F87490  ?ComputeYPreGamma@ImagingPipelineInverter@TrueColor@@QAAJPBEIIIIPAE@Z  (line unknown)
 
-void _ComputeYPreGamma_ImagingPipelineInverter_TrueColor__QAAJPBEIIIIPAE_Z(void)
+void _ComputeYPreGamma_ImagingPipelineInverter_TrueColor__QAAJPBEIIIIPAE_Z
+               (undefined8 param_1,ulonglong param_2,ulonglong param_3,ulonglong param_4,int param_5
+               ,ulonglong param_6,ulonglong param_7)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_24();
+  uint uVar1;
+  int iVar2;
+  undefined8 in_r0;
+  int iVar3;
+  ulonglong uVar4;
+  ulonglong uVar5;
+  longlong lVar6;
+  ulonglong uVar7;
+  int iVar8;
+  
+  iVar3 = __savegprlr_24();
+  PIXBeginNamedEvent_Copy_NoVarArgs(0,0xffffffff821a0bec);
+  if (((param_2 & 0xffffffff) == 0) || ((param_7 & 0xffffffff) == 0)) {
+    PIXEndNamedEvent();
+    __restgprlr_24(0xffffffff80070057);
+    return;
+  }
+  if (*(int *)(iVar3 + 4) == 0) {
+    PIXEndNamedEvent();
+    __restgprlr_24(0xffffffff8000ffff);
+    return;
+  }
+  if ((param_6 & 0xffffffff) == 0) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  uVar4 = param_3;
+  if ((param_4 & 0xffffffff) <= (param_3 & 0xffffffff)) {
+    uVar4 = param_4;
+  }
+  if ((uVar4 & 0xffffffff) <= (param_6 & 0xffffffff)) {
+    trapWord(0x1f,in_r0,0x19);
+  }
+  trapWord(6,param_6,0);
+  iVar8 = (int)param_6;
+  if (param_3 == (longlong)(int)((param_3 & 0xffffffff) / (param_6 & 0xffffffff)) * (longlong)iVar8)
+  {
+    trapWord(6,param_6,0);
+    if (param_4 ==
+        (longlong)(int)((param_4 & 0xffffffff) / (param_6 & 0xffffffff)) * (longlong)iVar8)
+    goto LAB_82f87560;
+  }
+  trapWord(0x1f,in_r0,0x19);
+LAB_82f87560:
+  uVar4 = 0;
+  if ((param_4 & 0xffffffff) != 0) {
+    lVar6 = param_7 - 1;
+    do {
+      param_2 = (longlong)param_5 * (longlong)iVar8 + param_2;
+      uVar4 = uVar4 + param_6;
+      uVar5 = (param_3 & 0x3fffffff) * 4 + param_2;
+      if ((param_2 & 0xffffffff) < (uVar5 & 0xffffffff)) {
+        uVar7 = param_2;
+        do {
+          uVar1 = *(uint *)uVar7;
+          uVar7 = (param_6 & 0x3fffffff) * 4 + uVar7;
+          iVar2 = *(int *)(iVar3 + 0x14);
+          lVar6 = lVar6 + 1;
+          *(undefined1 *)lVar6 =
+               (char)((uint)(*(int *)(((uVar1 >> 8 & 0xff) + 0x100) * 4 + iVar2) +
+                             *(int *)((uVar1 >> 0xe & 0x3fc) + iVar2) +
+                            *(int *)(((uVar1 & 0xff) + 0x200) * 4 + iVar2)) >> 8);
+        } while ((uVar7 & 0xffffffff) < (uVar5 & 0xffffffff));
+      }
+    } while ((uVar4 & 0xffffffff) < (param_4 & 0xffffffff));
+  }
+  *(undefined4 *)(iVar3 + 0xc) = 1;
+  PIXEndNamedEvent();
+  __restgprlr_24(0);
+  return;
 }
 
 

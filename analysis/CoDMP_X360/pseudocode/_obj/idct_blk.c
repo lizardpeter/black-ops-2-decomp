@@ -2,30 +2,151 @@
 
 // 826FEC18  vp8_dequant_dc_idct_add_y_block_c  (line unknown)
 
-void vp8_dequant_dc_idct_add_y_block_c(void)
+void vp8_dequant_dc_idct_add_y_block_c
+               (undefined8 param_1,undefined8 param_2,longlong param_3,longlong param_4,
+               longlong param_5,longlong param_6,longlong param_7)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_22();
+  longlong lVar1;
+  longlong lVar2;
+  longlong lVar3;
+  longlong lVar4;
+  
+  lVar1 = __savegprlr_22();
+  lVar2 = 4;
+  param_6 = param_6 + -1;
+  do {
+    lVar3 = 4;
+    do {
+      lVar4 = param_3;
+      param_6 = param_6 + 1;
+      if (*(char *)param_6 < '\x02') {
+        vp8_dc_only_idct_add_c(*(undefined2 *)param_7,lVar4,param_4,0x10,param_5);
+      }
+      else {
+        vp8_dequant_dc_idct_add_c(lVar1,param_2,lVar4,param_4,0x10,param_5,*(undefined2 *)param_7);
+      }
+      lVar3 = lVar3 + -1;
+      lVar1 = lVar1 + 0x20;
+      param_4 = param_4 + 4;
+      param_7 = param_7 + 2;
+      param_3 = lVar4 + 4;
+    } while (lVar3 != 0);
+    lVar2 = lVar2 + -1;
+    param_3 = lVar4 + 0x34;
+    param_4 = (param_5 - 4U & 0x3fffffff) * 4 + param_4;
+  } while (lVar2 != 0);
+  __restgprlr_22();
+  return;
 }
 
 
 // 826FECD0  vp8_dequant_idct_add_y_block_c  (line unknown)
 
-void vp8_dequant_idct_add_y_block_c(void)
+void vp8_dequant_idct_add_y_block_c
+               (undefined8 param_1,undefined8 param_2,longlong param_3,longlong param_4,
+               longlong param_5,longlong param_6)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_22();
+  short *psVar1;
+  longlong lVar2;
+  longlong lVar3;
+  longlong lVar4;
+  
+  psVar1 = (short *)__savegprlr_22();
+  lVar2 = 4;
+  param_6 = param_6 + -1;
+  do {
+    lVar3 = 4;
+    do {
+      lVar4 = param_3;
+      param_6 = param_6 + 1;
+      if (*(char *)param_6 < '\x02') {
+        vp8_dc_only_idct_add_c(*psVar1 * *(short *)param_2,lVar4,param_4,0x10,param_5);
+        psVar1[0] = 0;
+        psVar1[1] = 0;
+      }
+      else {
+        vp8_dequant_idct_add_c(psVar1,param_2,lVar4,param_4,0x10,param_5);
+      }
+      lVar3 = lVar3 + -1;
+      psVar1 = psVar1 + 0x10;
+      param_4 = param_4 + 4;
+      param_3 = lVar4 + 4;
+    } while (lVar3 != 0);
+    lVar2 = lVar2 + -1;
+    param_3 = lVar4 + 0x34;
+    param_4 = (param_5 - 4U & 0x3fffffff) * 4 + param_4;
+  } while (lVar2 != 0);
+  __restgprlr_22();
+  return;
 }
 
 
 // 826FED98  vp8_dequant_idct_add_uv_block_c  (line unknown)
 
-void vp8_dequant_idct_add_uv_block_c(void)
+void vp8_dequant_idct_add_uv_block_c
+               (undefined8 param_1,undefined8 param_2,longlong param_3,longlong param_4,
+               longlong param_5,longlong param_6,longlong param_7)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_21();
+  short *psVar1;
+  longlong lVar2;
+  longlong lVar3;
+  longlong lVar4;
+  longlong lVar5;
+  longlong lVar6;
+  
+  psVar1 = (short *)__savegprlr_21();
+  lVar3 = 2;
+  lVar2 = (param_6 - 2U & 0x3fffffff) * 4;
+  do {
+    lVar5 = 2;
+    do {
+      lVar6 = param_3;
+      lVar4 = param_7;
+      param_7 = lVar4 + 1;
+      if (*(char *)lVar4 < '\x02') {
+        vp8_dc_only_idct_add_c(*psVar1 * *(short *)param_2,lVar6,param_4,8,param_6);
+        psVar1[0] = 0;
+        psVar1[1] = 0;
+      }
+      else {
+        vp8_dequant_idct_add_c(psVar1,param_2,lVar6,param_4,8,param_6);
+      }
+      lVar5 = lVar5 + -1;
+      psVar1 = psVar1 + 0x10;
+      param_4 = param_4 + 4;
+      param_3 = lVar6 + 4;
+    } while (lVar5 != 0);
+    lVar3 = lVar3 + -1;
+    param_3 = lVar6 + 0x1c;
+    param_4 = lVar2 + param_4;
+  } while (lVar3 != 0);
+  lVar3 = 2;
+  do {
+    lVar5 = 2;
+    do {
+      lVar6 = param_3;
+      lVar4 = lVar4 + 1;
+      if (*(char *)lVar4 < '\x02') {
+        vp8_dc_only_idct_add_c(*psVar1 * *(short *)param_2,lVar6,param_5,8,param_6);
+        psVar1[0] = 0;
+        psVar1[1] = 0;
+      }
+      else {
+        vp8_dequant_idct_add_c(psVar1,param_2,lVar6,param_5,8,param_6);
+      }
+      lVar5 = lVar5 + -1;
+      psVar1 = psVar1 + 0x10;
+      param_5 = param_5 + 4;
+      param_3 = lVar6 + 4;
+    } while (lVar5 != 0);
+    lVar3 = lVar3 + -1;
+    param_3 = lVar6 + 0x1c;
+    param_5 = lVar2 + param_5;
+  } while (lVar3 != 0);
+  __restgprlr_21();
+  return;
 }
 

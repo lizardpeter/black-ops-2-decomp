@@ -3,3 +3,59 @@
 ; 822AF5A0  mp_read_unsigned_bin  (line unknown)
   822AF5A0  7D8802A6             mfspr r12,LR
   822AF5A4  48A51499             bl 0x82d00a3c
+  822AF5A8  9421FF90             stwu r1,-0x70(r1)
+  822AF5AC  81630004             lwz r11,0x4(r3)
+  822AF5B0  7C7F1B78             or r31,r3,r3
+  822AF5B4  7C9E2378             or r30,r4,r4
+  822AF5B8  7CBD2B78             or r29,r5,r5
+  822AF5BC  2F0B0002             cmpwi cr6,r11,0x2
+  822AF5C0  40980014             bge cr6,0x822af5d4
+  822AF5C4  38800002             li r4,0x2
+  822AF5C8  48002561             bl 0x822b1b28
+  822AF5CC  2F030000             cmpwi cr6,r3,0x0
+  822AF5D0  409A0098             bne cr6,0x822af668
+LAB_822af5d4:
+  822AF5D4  811F0004             lwz r8,0x4(r31)
+  822AF5D8  39200000             li r9,0x0
+  822AF5DC  815F000C             lwz r10,0xc(r31)
+  822AF5E0  913F0008             stw r9,0x8(r31)
+  822AF5E4  7D2B4B78             or r11,r9,r9
+  822AF5E8  913F0000             stw r9,0x0(r31)
+  822AF5EC  2F080000             cmpwi cr6,r8,0x0
+  822AF5F0  4099001C             ble cr6,0x822af60c
+  822AF5F4  394AFFFC             subi r10,r10,0x4
+LAB_822af5f8:
+  822AF5F8  396B0001             addi r11,r11,0x1
+  822AF5FC  952A0004             stwu r9,0x4(r10)
+  822AF600  811F0004             lwz r8,0x4(r31)
+  822AF604  7F0B4000             cmpw cr6,r11,r8
+  822AF608  4198FFF0             blt cr6,0x822af5f8
+LAB_822af60c:
+  822AF60C  2F1D0000             cmpwi cr6,r29,0x0
+  822AF610  4099004C             ble cr6,0x822af65c
+  822AF614  3BDEFFFF             subi r30,r30,0x1
+LAB_822af618:
+  822AF618  7FE5FB78             or r5,r31,r31
+  822AF61C  38800008             li r4,0x8
+  822AF620  7FE3FB78             or r3,r31,r31
+  822AF624  3BBDFFFF             subi r29,r29,0x1
+  822AF628  480025B1             bl 0x822b1bd8
+  822AF62C  2F030000             cmpwi cr6,r3,0x0
+  822AF630  409A0038             bne cr6,0x822af668
+  822AF634  815F000C             lwz r10,0xc(r31)
+  822AF638  2F1D0000             cmpwi cr6,r29,0x0
+  822AF63C  8D3E0001             lbzu r9,0x1(r30)
+  822AF640  810A0000             lwz r8,0x0(r10)
+  822AF644  7D274378             or r7,r9,r8
+  822AF648  90EA0000             stw r7,0x0(r10)
+  822AF64C  817F0000             lwz r11,0x0(r31)
+  822AF650  38CB0001             addi r6,r11,0x1
+  822AF654  90DF0000             stw r6,0x0(r31)
+  822AF658  4199FFC0             bgt cr6,0x822af618
+LAB_822af65c:
+  822AF65C  7FE3FB78             or r3,r31,r31
+  822AF660  48002479             bl 0x822b1ad8
+  822AF664  38600000             li r3,0x0
+LAB_822af668:
+  822AF668  38210070             addi r1,r1,0x70
+  822AF66C  48A51420             b 0x82d00a8c

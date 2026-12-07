@@ -99,7 +99,7 @@ LAB_831a2408:
   831A2414  7D8803A6             mtspr LR,r12
   831A2418  4E800020             blr
 
-; 831A2420  appendEncodedUInt16  (line unknown)
+; 831A2420  ?appendEncodedUInt16@bdBytePacker@@SA_NPAXIIAAIG@Z  (line unknown)
   831A2420  7D8802A6             mfspr r12,LR
   831A2424  9181FFF8             stw r12,-0x8(r1)
   831A2428  9421FF90             stwu r1,-0x70(r1)

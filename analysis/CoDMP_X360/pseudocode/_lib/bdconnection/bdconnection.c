@@ -48,22 +48,19 @@ void _close_bdConnection__UAAXXZ(int param_1)
 }
 
 
-// 82D22238  getAddress  (line unknown)
+// 82D22238  ?getAddress@bdConnection@@QBA?AV?$bdReference@VbdCommonAddr@@@@XZ  (line unknown)
 
-/* public: class bdReference<class bdCommonAddr> __cdecl bdConnection::getAddress(void)const  */
-
-void __thiscall bdConnection::getAddress(bdConnection *this)
+void _getAddress_bdConnection__QBA_AV__bdReference_VbdCommonAddr____XZ(uint *param_1,int param_2)
 
 {
   uint uVar1;
-  int in_r4;
   longlong lVar2;
   uint *puVar3;
   char in_RESERVE;
   byte in_cr0;
   
-  uVar1 = *(uint *)(in_r4 + 8);
-  *(uint *)this = uVar1;
+  uVar1 = *(uint *)(param_2 + 8);
+  *param_1 = uVar1;
   if ((ulonglong)uVar1 == 0) {
     return;
   }
@@ -80,16 +77,12 @@ void __thiscall bdConnection::getAddress(bdConnection *this)
 }
 
 
-// 82D22270  setAddressHandle  (line unknown)
+// 82D22270  ?setAddressHandle@bdConnection@@QAAXABV?$bdReference@VbdAddrHandle@@@@@Z  (line unknown)
 
-/* public: void __cdecl bdConnection::setAddressHandle(class bdReference<class bdAddrHandle> const
-   &) */
-
-void __thiscall
-bdConnection::setAddressHandle(bdConnection *this,bdReference<bdAddrHandle> *param_1)
+void _setAddressHandle_bdConnection__QAAXABV__bdReference_VbdAddrHandle_____Z(longlong param_1)
 
 {
-  __4__bdReference_VbdAddrHandle____QAAABV0_ABV0__Z((longlong)(int)this + 0xc,param_1);
+  __4__bdReference_VbdAddrHandle____QAAABV0_ABV0__Z(param_1 + 0xc);
   return;
 }
 

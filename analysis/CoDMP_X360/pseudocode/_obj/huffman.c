@@ -34,11 +34,45 @@ void _Huff_offsetReceive__YAXPAUnodetype__PAEPBEPAH_Z
 
 // 82604EC0  ?huffman_send@@YAXPAUnodetype@@0PAE@Z  (line unknown)
 
-void _huffman_send__YAXPAUnodetype__0PAE_Z(void)
+void _huffman_send__YAXPAUnodetype__0PAE_Z(undefined8 param_1,ulonglong param_2,int param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  byte bVar1;
+  int iVar2;
+  uint uVar3;
+  int iVar4;
+  uint uVar5;
+  int iVar6;
+  int *in_r13;
+  
+  iVar6 = __savegprlr_29();
+  if (*(int *)(iVar6 + 8) != 0) {
+    _huffman_send__YAXPAUnodetype__0PAE_Z(*(int *)(iVar6 + 8),iVar6);
+  }
+  if ((param_2 & 0xffffffff) != 0) {
+    iVar2 = *in_r13;
+    uVar3 = *(uint *)(iVar2 + 0x4c);
+    uVar5 = uVar3 & 7;
+    iVar4 = (int)uVar3 >> 3;
+    if ((ulonglong)*(uint *)(iVar6 + 4) == (param_2 & 0xffffffff)) {
+      if (uVar5 == 0) {
+        *(undefined1 *)(iVar4 + param_3) = 0;
+      }
+      bVar1 = *(byte *)(iVar4 + param_3);
+      *(uint *)(iVar2 + 0x4c) = uVar3 + 1;
+      *(byte *)(iVar4 + param_3) = (byte)(1 << uVar5) | bVar1;
+      __restgprlr_29();
+      return;
+    }
+    if (uVar5 == 0) {
+      *(undefined1 *)(iVar4 + param_3) = 0;
+    }
+    bVar1 = *(byte *)(iVar4 + param_3);
+    *(uint *)(iVar2 + 0x4c) = uVar3 + 1;
+    *(byte *)(iVar4 + param_3) = (byte)(0 << uVar5) | bVar1;
+  }
+  __restgprlr_29();
+  return;
 }
 
 
@@ -62,45 +96,76 @@ longlong _huffman_bitCountForNode__YAHPAUnodetype__0_Z(int param_1,int param_2)
 
 // 82604FE0  ?Huff_bitCount@@YAHPAUhuff_t@@H@Z  (line unknown)
 
-void _Huff_bitCount__YAHPAUhuff_t__H_Z(void)
+void _Huff_bitCount__YAHPAUhuff_t__H_Z(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  int iVar1;
+  undefined8 in_r0;
+  int iVar3;
+  char cVar4;
+  undefined8 uVar2;
+  
+  iVar3 = __savegprlr_29();
+  if ((0xff < (param_2 & 0xffffffff)) &&
+     (cVar4 = Assert_MyHandler(0xffffffff820a3f98,0xb0,0,0xffffffff820a3f4c,0xffffffff820a3f70,
+                               param_2,0x100), cVar4 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  iVar1 = (int)((param_2 + 3 & 0xffffffff) << 2);
+  if ((*(int *)(iVar1 + iVar3) == 0) &&
+     (cVar4 = Assert_MyHandler(0xffffffff820a3f98,0xb1,0,0xffffffff820a3f34,0xffffffff8225c6da),
+     cVar4 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  uVar2 = 0;
+  iVar3 = *(int *)(*(int *)(iVar1 + iVar3) + 8);
+  if (iVar3 != 0) {
+    uVar2 = _huffman_bitCountForNode__YAHPAUnodetype__0_Z(iVar3);
+  }
+  __restgprlr_29(uVar2);
+  return;
 }
 
 
-// 826050A8  Huff_offsetTransmit  (line unknown)
+// 826050A8  ?Huff_offsetTransmit@@YAXPAUhuff_t@@HPAEPAH@Z  (line unknown)
 
-/* void __cdecl Huff_offsetTransmit(struct huff_t *,int,unsigned char *,int *) */
-
-void Huff_offsetTransmit(huff_t *param_1,int param_2,uchar *param_3,int *param_4)
+void _Huff_offsetTransmit__YAXPAUhuff_t__HPAEPAH_Z
+               (undefined8 param_1,longlong param_2,undefined8 param_3,undefined4 *param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29(param_1,param_2,param_3,param_4);
+  int iVar1;
+  int iVar2;
+  int *in_r13;
+  
+  iVar2 = __savegprlr_29();
+  iVar1 = *in_r13;
+  *(undefined4 *)(iVar1 + 0x4c) = *param_4;
+  if (*(int *)(*(int *)((int)((param_2 + 3U & 0xffffffff) << 2) + iVar2) + 8) != 0) {
+    _huffman_send__YAXPAUnodetype__0PAE_Z();
+  }
+  *param_4 = *(undefined4 *)(iVar1 + 0x4c);
+  __restgprlr_29();
+  return;
 }
 
 
-// 826050F8  Huff_Init  (line unknown)
+// 826050F8  ?Huff_Init@@YAXPAUhuffman_t@@@Z  (line unknown)
 
-/* void __cdecl Huff_Init(struct huffman_t *) */
-
-void Huff_Init(huffman_t *param_1)
+void _Huff_Init__YAXPAUhuffman_t___Z(int *param_1)
 
 {
   int iVar1;
   
   Com_Memset(param_1,0,0x4c14);
-  iVar1 = *(int *)param_1;
-  *(int *)param_1 = iVar1 + 1;
-  *(huffman_t **)(param_1 + 0x40c) = param_1 + iVar1 * 0x14 + 0x414;
-  *(huffman_t **)(param_1 + 8) = param_1 + iVar1 * 0x14 + 0x414;
-  *(undefined4 *)(param_1 + iVar1 * 0x14 + 0x424) = 0x100;
-  *(undefined4 *)(*(int *)(param_1 + 8) + 0xc) = 0;
-  *(undefined4 *)(*(int *)(param_1 + 8) + 8) = 0;
-  **(undefined4 **)(param_1 + 8) = 0;
-  *(undefined4 *)(*(int *)(param_1 + 8) + 4) = 0;
+  iVar1 = *param_1;
+  *param_1 = iVar1 + 1;
+  param_1[0x103] = (int)(param_1 + iVar1 * 5 + 0x105);
+  param_1[2] = (int)(param_1 + iVar1 * 5 + 0x105);
+  param_1[iVar1 * 5 + 0x109] = 0x100;
+  *(undefined4 *)(param_1[2] + 0xc) = 0;
+  *(undefined4 *)(param_1[2] + 8) = 0;
+  *(undefined4 *)param_1[2] = 0;
+  *(undefined4 *)(param_1[2] + 4) = 0;
   return;
 }
 
@@ -116,10 +181,129 @@ longlong _nodeCmp__YAHPBX0_Z(int *param_1,int *param_2)
 
 // 826051A0  ?Huff_BuildFromData@@YAXPAUhuff_t@@QBH@Z  (line unknown)
 
-void _Huff_BuildFromData__YAXPAUhuff_t__QBH_Z(void)
+void _Huff_BuildFromData__YAXPAUhuff_t__QBH_Z(undefined8 param_1,longlong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_19();
+  int iVar1;
+  int *piVar2;
+  undefined4 *puVar3;
+  int iVar4;
+  int iVar5;
+  int *piVar6;
+  int *piVar7;
+  int *piVar8;
+  int iVar9;
+  int iVar10;
+  longlong lVar11;
+  int **_Base;
+  undefined4 auStack_47c [3];
+  int *local_470;
+  int local_46c [283];
+  
+  piVar2 = (int *)__savegprlr_19();
+  iVar9 = (int)param_2;
+  puVar3 = auStack_47c;
+  param_2 = param_2 + 8;
+  iVar5 = 2;
+  do {
+    iVar10 = *piVar2;
+    piVar7 = (int *)param_2;
+    iVar1 = piVar7[-2];
+    *piVar2 = iVar10 + 1;
+    piVar2[iVar10 * 5 + 0x105] = 0;
+    piVar2[iVar10 * 5 + 0x108] = iVar1;
+    piVar2[iVar10 * 5 + 0x109] = iVar5 + -2;
+    piVar2[iVar10 * 5 + 0x106] = 0;
+    piVar2[iVar10 * 5 + 0x107] = 0;
+    *(int **)((4 - iVar9) + (int)piVar7 + (int)piVar2) = piVar2 + iVar10 * 5 + 0x105;
+    iVar1 = piVar7[-1];
+    iVar4 = *piVar2;
+    puVar3[3] = piVar2 + iVar10 * 5 + 0x105;
+    *piVar2 = iVar4 + 1;
+    piVar6 = piVar2 + iVar4 * 5 + 0x105;
+    piVar2[iVar4 * 5 + 0x109] = iVar5 + -1;
+    piVar2[iVar4 * 5 + 0x108] = iVar1;
+    *piVar6 = 0;
+    piVar2[iVar4 * 5 + 0x106] = 0;
+    piVar2[iVar4 * 5 + 0x107] = 0;
+    *(int **)((8 - iVar9) + (int)piVar7 + (int)piVar2) = piVar6;
+    iVar10 = *piVar7;
+    iVar1 = *piVar2;
+    puVar3 = puVar3 + 4;
+    *puVar3 = piVar6;
+    *piVar2 = iVar1 + 1;
+    piVar6 = piVar2 + iVar1 * 5 + 0x105;
+    piVar2[iVar1 * 5 + 0x109] = iVar5;
+    piVar2[iVar1 * 5 + 0x108] = iVar10;
+    *piVar6 = 0;
+    iVar4 = iVar5 + 2;
+    piVar2[iVar1 * 5 + 0x106] = 0;
+    piVar2[iVar1 * 5 + 0x107] = 0;
+    *(int **)((0xc - iVar9) + (int)piVar7 + (int)piVar2) = piVar6;
+    iVar10 = piVar7[1];
+    iVar1 = *piVar2;
+    *(int **)(((int)&local_470 - iVar9) + (int)piVar7) = piVar6;
+    *piVar2 = iVar1 + 1;
+    piVar6 = piVar2 + iVar1 * 5 + 0x105;
+    piVar2[iVar1 * 5 + 0x109] = iVar5 + 1;
+    piVar2[iVar1 * 5 + 0x108] = iVar10;
+    *piVar6 = 0;
+    piVar2[iVar1 * 5 + 0x106] = 0;
+    piVar2[iVar1 * 5 + 0x107] = 0;
+    *(int **)(((int)local_46c - iVar9) + (int)piVar7) = piVar6;
+    param_2 = param_2 + 0x10;
+    *(int **)((0x10 - iVar9) + (int)piVar7 + (int)piVar2) = piVar6;
+    iVar5 = iVar5 + 4;
+  } while (iVar4 < 0x100);
+  qsort(&local_470,0x100,4,_nodeCmp__YAHPBX0_Z);
+  iVar9 = *piVar2;
+  *piVar2 = iVar9 + 1;
+  _Base = &local_470;
+  iVar10 = 0;
+  piVar7 = piVar2 + iVar9 * 5 + 0x105;
+  lVar11 = 0xff;
+  piVar2[iVar9 * 5 + 0x105] = 0;
+  piVar2[iVar9 * 5 + 0x106] = 0;
+  piVar2[iVar9 * 5 + 0x108] = 1;
+  piVar2[iVar9 * 5 + 0x109] = 0x101;
+  piVar2[iVar9 * 5 + 0x107] = 0;
+  piVar2[0x104] = (int)piVar7;
+  iVar5 = piVar2[2];
+  piVar2[iVar9 * 5 + 0x105] = iVar5;
+  piVar2[iVar9 * 5 + 0x106] = (int)local_470;
+  *(int **)(iVar5 + 8) = piVar7;
+  *(int **)(piVar2[iVar9 * 5 + 0x106] + 8) = piVar7;
+  piVar2[iVar9 * 5 + 0x108] =
+       *(int *)(piVar2[iVar9 * 5 + 0x105] + 0xc) + *(int *)(piVar2[iVar9 * 5 + 0x106] + 0xc);
+  iVar9 = 0;
+  local_470 = piVar7;
+  do {
+    qsort(_Base,0x100 - iVar9,4,_nodeCmp__YAHPBX0_Z);
+    iVar5 = *piVar2;
+    *piVar2 = iVar5 + 1;
+    lVar11 = lVar11 + -1;
+    piVar8 = piVar2 + iVar5 * 5 + 0x105;
+    piVar2[iVar5 * 5 + 0x106] = 0;
+    piVar2[iVar5 * 5 + 0x105] = 0;
+    piVar2[iVar5 * 5 + 0x109] = 0x101;
+    piVar2[iVar5 * 5 + 0x107] = 0;
+    piVar2[iVar5 * 5 + 0x108] = 1;
+    piVar2[0x104] = (int)piVar8;
+    piVar7 = *_Base;
+    piVar2[iVar5 * 5 + 0x105] = (int)piVar7;
+    piVar6 = (int *)((int)local_46c + iVar10);
+    iVar10 = (iVar9 + 1) * 4;
+    piVar2[iVar5 * 5 + 0x106] = *piVar6;
+    piVar7[2] = (int)piVar8;
+    _Base = &local_470 + iVar9 + 1;
+    *(int **)(piVar2[iVar5 * 5 + 0x106] + 8) = piVar8;
+    piVar2[iVar5 * 5 + 0x108] =
+         *(int *)(piVar2[iVar5 * 5 + 0x105] + 0xc) + *(int *)(piVar2[iVar5 * 5 + 0x106] + 0xc);
+    *_Base = piVar8;
+    iVar9 = iVar9 + 1;
+  } while (lVar11 != 0);
+  piVar2[2] = (int)piVar8;
+  __restgprlr_19();
+  return;
 }
 

@@ -21,12 +21,79 @@ void __tzset(void)
 
 
 // 8314A7B0  _tzset_nolock  (line unknown)
+// global DAT_85658874 85658874 HighGlobal undefined4 (4)
+// global DAT_834f0724 834f0724 HighGlobal undefined4 (4)
+// global DAT_834f0718 834f0718 HighGlobal undefined4 (4)
+// global DAT_85658878 85658878 HighGlobal int (4)
+// global DAT_856587c8 856587c8 HighGlobal int (4)
+// global DAT_8565880e 8565880e HighGlobal short (2)
+// global DAT_8565881c 8565881c HighGlobal int (4)
+// global DAT_85658862 85658862 HighGlobal short (2)
+// global DAT_85658870 85658870 HighGlobal int (4)
 
 void _tzset_nolock(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  errno_t eVar1;
+  DWORD DVar2;
+  long local_50;
+  UINT local_4c;
+  char **local_48;
+  int local_40;
+  long local_3c [15];
+  
   __savegprlr_28();
+  local_3c[1] = 0;
+  local_3c[2] = 0;
+  local_3c[0] = 0;
+  local_40 = 0;
+  local_50 = 0;
+  local_48 = (char **)0x0;
+  _lock(7);
+  local_48 = __tzname();
+  eVar1 = _get_timezone(local_3c);
+  _invoke_watson_if_error
+            (eVar1,L"_get_timezone(&timezone)",L"开琀稀猀攀琀开渀漀氀漀挀欀",
+             L"e:\\bt\\278379\\core\\public\\xbox\\xdk\\df-src\\crt\\tzset.c",0x8e,0);
+  eVar1 = _get_daylight(&local_40);
+  _invoke_watson_if_error
+            (eVar1,L"_get_daylight(&daylight)",L"开琀稀猀攀琀开渀漀氀漀挀欀",
+             L"e:\\bt\\278379\\core\\public\\xbox\\xdk\\df-src\\crt\\tzset.c",0x8f,0);
+  eVar1 = _get_dstbias(&local_50);
+  _invoke_watson_if_error
+            (eVar1,L"_get_dstbias(&dstbias)",L"开琀稀猀攀琀开渀漀氀漀挀欀",
+             L"e:\\bt\\278379\\core\\public\\xbox\\xdk\\df-src\\crt\\tzset.c",0x90,0);
+  local_4c = ___lc_codepage_func();
+  DAT_85658874 = 0;
+  DAT_834f0724 = 0xffffffff;
+  DAT_834f0718 = 0xffffffff;
+  if (DAT_85658878 != 0) {
+    _free_dbg(DAT_85658878,2);
+    DAT_85658878 = 0;
+  }
+  DVar2 = GetTimeZoneInformation((LPTIME_ZONE_INFORMATION)&DAT_856587c8);
+  if (DVar2 != 0xffffffff) {
+    DAT_85658874 = 1;
+    local_3c[0] = DAT_856587c8 * 0x3c;
+    if (DAT_8565880e != 0) {
+      local_3c[0] = local_3c[0] + DAT_8565881c * 0x3c;
+    }
+    if ((DAT_85658862 == 0) || (DAT_85658870 == 0)) {
+      local_40 = 0;
+      local_50 = 0;
+    }
+    else {
+      local_40 = 1;
+      local_50 = (DAT_85658870 - DAT_8565881c) * 0x3c;
+    }
+  }
+  local_3c[2] = 1;
+  _set_timezone(local_3c[0]);
+  _set_daylight(local_40);
+  _set_dstbias(local_50);
+  FUN_8314aa04();
+  __restgprlr_28();
+  return;
 }
 
 
@@ -92,21 +159,215 @@ int _isindst(tm *_Time)
 
 
 // 8314AB38  _isindst_nolock  (line unknown)
+// global DAT_834f0718 834f0718 HighGlobal int (4)
+// global DAT_834f0724 834f0724 HighGlobal int (4)
+// global DAT_85658874 85658874 HighGlobal int (4)
+// global DAT_85658860 85658860 HighGlobal short (2)
+// global DAT_85658862 85658862 HighGlobal undefined2 (2)
+// global DAT_85658866 85658866 HighGlobal undefined2 (2)
+// global DAT_85658864 85658864 HighGlobal undefined2 (2)
+// global DAT_85658868 85658868 HighGlobal undefined2 (2)
+// global DAT_8565880c 8565880c HighGlobal short (2)
+// global DAT_8565880e 8565880e HighGlobal undefined2 (2)
+// global DAT_85658812 85658812 HighGlobal undefined2 (2)
+// global DAT_85658810 85658810 HighGlobal undefined2 (2)
+// global DAT_85658814 85658814 HighGlobal undefined2 (2)
+// global DAT_834f071c 834f071c HighGlobal int (4)
+// global DAT_834f0728 834f0728 HighGlobal int (4)
+// global DAT_834f0720 834f0720 HighGlobal int (4)
+// global DAT_834f072c 834f072c HighGlobal int (4)
 
 void _isindst_nolock(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  int *piVar2;
+  errno_t _ExpressionError;
+  undefined8 uVar1;
+  int iVar3;
+  int local_3c;
+  undefined4 local_38;
+  undefined4 local_34;
+  undefined4 local_30;
+  undefined4 local_2c;
+  
+  piVar2 = (int *)__savegprlr_29();
+  local_3c = 0;
+  _ExpressionError = _get_daylight(&local_3c);
+  _invoke_watson_if_error
+            (_ExpressionError,L"_get_daylight(&daylight)",(wchar_t *)((int)L"_isindst_nolock" + 1),
+             L"e:\\bt\\278379\\core\\public\\xbox\\xdk\\df-src\\crt\\tzset.c",0x1b0,0);
+  if (local_3c == 0) {
+    uVar1 = 0;
+    goto LAB_8314b078;
+  }
+  if ((piVar2[5] != DAT_834f0718) || (piVar2[5] != DAT_834f0724)) {
+    if (DAT_85658874 == 0) {
+      local_34 = 3;
+      local_38 = 2;
+      local_2c = 0xb;
+      local_30 = 1;
+      if (piVar2[5] < 0x6b) {
+        local_34 = 4;
+        local_38 = 1;
+        local_2c = 10;
+        local_30 = 5;
+      }
+      cvtdate(1,1,piVar2[5],local_34,local_38,0,0,2);
+      cvtdate(0,1,piVar2[5],local_2c,local_30,0,0,2);
+    }
+    else {
+      if (DAT_85658860 == 0) {
+        cvtdate(1,1,piVar2[5],DAT_85658862,DAT_85658866,DAT_85658864,0,DAT_85658868);
+      }
+      else {
+        cvtdate(1,0,piVar2[5],DAT_85658862,0,0,DAT_85658866,DAT_85658868);
+      }
+      if (DAT_8565880c == 0) {
+        cvtdate(0,1,piVar2[5],DAT_8565880e,DAT_85658812,DAT_85658810,0,DAT_85658814);
+      }
+      else {
+        cvtdate(0,0,piVar2[5],DAT_8565880e,0,0,DAT_85658812,DAT_85658814);
+      }
+    }
+  }
+  if (DAT_834f071c < DAT_834f0728) {
+    if ((piVar2[7] < DAT_834f071c) || (DAT_834f0728 < piVar2[7])) {
+      uVar1 = 0;
+      goto LAB_8314b078;
+    }
+    if ((DAT_834f071c < piVar2[7]) && (piVar2[7] < DAT_834f0728)) {
+      uVar1 = 1;
+      goto LAB_8314b078;
+    }
+  }
+  else {
+    if ((piVar2[7] < DAT_834f0728) || (DAT_834f071c < piVar2[7])) {
+      uVar1 = 1;
+      goto LAB_8314b078;
+    }
+    if ((DAT_834f0728 < piVar2[7]) && (piVar2[7] < DAT_834f071c)) {
+      uVar1 = 0;
+      goto LAB_8314b078;
+    }
+  }
+  iVar3 = (*piVar2 + piVar2[1] * 0x3c + piVar2[2] * 0xe10) * 1000;
+  if (piVar2[7] == DAT_834f071c) {
+    if (iVar3 < DAT_834f0720) {
+      uVar1 = 0;
+    }
+    else {
+      uVar1 = 1;
+    }
+  }
+  else if (iVar3 < DAT_834f072c) {
+    uVar1 = 1;
+  }
+  else {
+    uVar1 = 0;
+  }
+LAB_8314b078:
+  __restgprlr_29(uVar1);
+  return;
 }
 
 
 // 8314B080  cvtdate  (line unknown)
+// global DAT_834f071c 834f071c HighGlobal int (4)
+// global DAT_834f0720 register:00000054 HighGlobal int (4)
+// global DAT_834f0718 unique:10000883 HighGlobal uint (4)
+// global DAT_834f0728 834f0728 HighGlobal int (4)
+// global DAT_834f072c register:0000005c HighGlobal int (4)
+// global DAT_834f0724 unique:10000897 HighGlobal uint (4)
 
-void cvtdate(void)
+void cvtdate(undefined8 param_1,int param_2,uint param_3,int param_4,int param_5,int param_6,
+            int param_7,int param_8)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  int iVar1;
+  errno_t _ExpressionError;
+  int in_stack_00000054;
+  int in_stack_0000005c;
+  int in_stack_00000064;
+  long local_40;
+  int local_3c;
+  int local_38;
+  int local_34;
+  int local_30;
+  int local_2c;
+  
+  iVar1 = __savegprlr_29();
+  local_40 = 0;
+  if (param_2 == 1) {
+    if (((param_3 == (int)param_3 / 4 << 2) &&
+        ((ulonglong)param_3 != (longlong)((int)param_3 / 100) * 100)) ||
+       ((ulonglong)param_3 + 0x76c == (longlong)((int)((ulonglong)param_3 + 0x76c) / 400) * 400)) {
+      local_34 = *(int *)(&_lpdays + (param_4 + -1) * 4);
+    }
+    else {
+      local_34 = *(int *)(&_days + (param_4 + -1) * 4);
+    }
+    local_38 = (int)(local_34 + 1 + (param_3 - 0x46) * 0x16d +
+                     ((int)(param_3 - 1) / 4 - (int)(param_3 - 1) / 100) +
+                     (int)(param_3 + 299) / 400 + -0xd) % 7;
+    if (param_6 < local_38) {
+      local_3c = (param_6 - local_38) + param_5 * 7;
+    }
+    else {
+      local_3c = (param_6 - local_38) + (param_5 + -1) * 7;
+    }
+    local_3c = local_34 + 1 + local_3c;
+    if (param_5 == 5) {
+      if (((param_3 == (int)param_3 / 4 << 2) &&
+          ((ulonglong)param_3 != (longlong)((int)param_3 / 100) * 100)) ||
+         ((ulonglong)param_3 + 0x76c == (longlong)((int)((ulonglong)param_3 + 0x76c) / 400) * 400))
+      {
+        local_30 = *(int *)(&_lpdays + param_4 * 4);
+      }
+      else {
+        local_30 = *(int *)(&_days + param_4 * 4);
+      }
+      if (local_30 < local_3c) {
+        local_3c = local_3c + -7;
+      }
+    }
+  }
+  else {
+    if (((param_3 == (int)param_3 / 4 << 2) &&
+        ((ulonglong)param_3 != (longlong)((int)param_3 / 100) * 100)) ||
+       ((ulonglong)param_3 + 0x76c == (longlong)((int)((ulonglong)param_3 + 0x76c) / 400) * 400)) {
+      local_2c = *(int *)(&_lpdays + (param_4 + -1) * 4);
+    }
+    else {
+      local_2c = *(int *)(&_days + (param_4 + -1) * 4);
+    }
+    local_3c = local_2c + param_7;
+  }
+  if (iVar1 == 1) {
+    DAT_834f071c = local_3c;
+    DAT_834f0720 = in_stack_00000064 +
+                   (in_stack_0000005c + (in_stack_00000054 + param_8 * 0x3c) * 0x3c) * 1000;
+    DAT_834f0718 = param_3;
+  }
+  else {
+    DAT_834f0728 = local_3c;
+    DAT_834f072c = in_stack_00000064 +
+                   (in_stack_0000005c + (in_stack_00000054 + param_8 * 0x3c) * 0x3c) * 1000;
+    _ExpressionError = _get_dstbias(&local_40);
+    _invoke_watson_if_error
+              (_ExpressionError,L"_get_dstbias(&dstbias)",(wchar_t *)((int)L"cvtdate" + 1),
+               L"e:\\bt\\278379\\core\\public\\xbox\\xdk\\df-src\\crt\\tzset.c",0x167,0);
+    DAT_834f072c = DAT_834f072c + local_40 * 1000;
+    DAT_834f0724 = param_3;
+    if (DAT_834f072c < 0) {
+      DAT_834f072c = DAT_834f072c + 86400000;
+      DAT_834f0728 = DAT_834f0728 + -1;
+    }
+    else if (86399999 < DAT_834f072c) {
+      DAT_834f072c = DAT_834f072c + -86400000;
+      DAT_834f0728 = DAT_834f0728 + 1;
+    }
+  }
+  __restgprlr_29();
+  return;
 }
 

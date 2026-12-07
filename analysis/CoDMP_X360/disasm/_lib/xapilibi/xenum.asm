@@ -3,3 +3,22 @@
 ; 82B67318  XEnumerate  (line unknown)
   82B67318  7D8802A6             mfspr r12,LR
   82B6731C  48199719             bl 0x82d00a34
+  82B67320  9421FF80             stwu r1,-0x80(r1)
+  82B67324  7C7F1B78             or r31,r3,r3
+  82B67328  7C9E2378             or r30,r4,r4
+  82B6732C  7CBD2B78             or r29,r5,r5
+  82B67330  7CDC3378             or r28,r6,r6
+  82B67334  7CFB3B78             or r27,r7,r7
+  82B67338  7DAD6B78             or r13,r13,r13
+  82B6733C  7F68DB78             or r8,r27,r27
+  82B67340  7F87E378             or r7,r28,r28
+  82B67344  7FA6EB78             or r6,r29,r29
+  82B67348  7FC5F378             or r5,r30,r30
+  82B6734C  38800000             li r4,0x0
+  82B67350  7FE3FB78             or r3,r31,r31
+  82B67354  481D48CD             bl 0x82d3bc20
+  82B67358  7C7F1B78             or r31,r3,r3
+  82B6735C  7DCE7378             or r14,r14,r14
+  82B67360  7FE3FB78             or r3,r31,r31
+  82B67364  38210080             addi r1,r1,0x80
+  82B67368  4819971C             b 0x82d00a84

@@ -607,6 +607,31 @@ LAB_833453a0:
   833453B4  90C1005C             stw r6,0x5c(r1)
 LAB_833453b8:
   833453B8  4B64C709             bl 0x82991ac0
+LAB_833453bc:
+  833453BC  3CA085AE             lis r5,-0x7a52
+  833453C0  38850198             addi r4,r5,0x198
+  833453C4  3C600000             lis r3,0x0
+  833453C8  606B801C             ori r11,r3,0x801c
+  833453CC  7D44582E             lwzx r10,r4,r11
+  833453D0  2F0A0000             cmpwi cr6,r10,0x0
+  833453D4  419A002C             beq cr6,0x83345400
+  833453D8  3D2085AE             lis r9,-0x7a52
+  833453DC  39090198             addi r8,r9,0x198
+  833453E0  3CE80001             addis r7,r8,0x1
+  833453E4  38678018             subi r3,r7,0x7fe8
+  833453E8  4B17AA01             bl 0x824bfde8
+  833453EC  2F030000             cmpwi cr6,r3,0x0
+  833453F0  419A0010             beq cr6,0x83345400
+  833453F4  38600001             li r3,0x1
+  833453F8  4B54DF51             bl 0x82893348
+  833453FC  4BFFFFC0             b 0x833453bc
+LAB_83345400:
+  83345400  4B64C781             bl 0x82991b80
+  83345404  4BD08B4D             bl 0x8304df50
+  83345408  38210070             addi r1,r1,0x70
+  8334540C  8181FFF8             lwz r12,-0x8(r1)
+  83345410  7D8803A6             mtspr LR,r12
+  83345414  4E800020             blr
 
 ; 83345418  ?RB_StreamAreMovesComplete@@YA_NI@Z  (line unknown)
   83345418  7D8802A6             mfspr r12,LR

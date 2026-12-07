@@ -48,20 +48,79 @@ longlong _removeBuffer_bdBytePacker__SA_NPBXIIAAIQAXI_Z
 
 // 82C12F90  ?appendEncodedUInt16@bdBytePacker@@SA_NPAXIIAAIG@Z  (line unknown)
 
-void _appendEncodedUInt16_bdBytePacker__SA_NPAXIIAAIG_Z(void)
+void _appendEncodedUInt16_bdBytePacker__SA_NPAXIIAAIG_Z
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+               ulonglong param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  undefined8 uVar1;
+  char cVar2;
+  undefined1 local_2f;
+  undefined1 local_2e;
+  
+  uVar1 = __savegprlr_28();
+  if ((param_5 & 0xffff) < 0x80) {
+    local_2e = (char)param_5;
+    uVar1 = _appendBuffer_bdBytePacker__SA_NPAXIIAAIQBXI_Z();
+  }
+  else {
+    cVar2 = _appendBuffer_bdBytePacker__SA_NPAXIIAAIQBXI_Z();
+    if (cVar2 != '\0') {
+      local_2f = (char)param_5;
+      cVar2 = _appendBuffer_bdBytePacker__SA_NPAXIIAAIQBXI_Z
+                        (uVar1,param_2,*(undefined4 *)param_4,param_4,&local_2f,1);
+      uVar1 = 1;
+      if (cVar2 != '\0') goto LAB_82c13028;
+    }
+    uVar1 = 0;
+  }
+LAB_82c13028:
+  __restgprlr_28(uVar1);
+  return;
 }
 
 
 // 82C13030  ?removeEncodedUInt16@bdBytePacker@@SA_NPBEIIAAIAAG@Z  (line unknown)
 
-void _removeEncodedUInt16_bdBytePacker__SA_NPBEIIAAIAAG_Z(void)
+void _removeEncodedUInt16_bdBytePacker__SA_NPBEIIAAIAAG_Z
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+               ushort *param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_26();
+  undefined8 uVar1;
+  char cVar2;
+  ushort uVar3;
+  ushort uVar4;
+  bool bVar5;
+  byte local_40;
+  byte local_3f [63];
+  
+  uVar1 = __savegprlr_26();
+  uVar3 = 0;
+  cVar2 = _removeBuffer_bdBytePacker__SA_NPBXIIAAIQAXI_Z();
+  if (cVar2 != '\0') {
+    uVar3 = (ushort)local_40;
+  }
+  bVar5 = cVar2 != '\0';
+  if (uVar3 < 0x80) goto LAB_82c130e0;
+  uVar4 = 0;
+  if (bVar5) {
+    cVar2 = _removeBuffer_bdBytePacker__SA_NPBXIIAAIQAXI_Z
+                      (uVar1,param_2,*(undefined4 *)param_4,param_4,local_3f,1);
+    if (cVar2 != '\0') {
+      uVar4 = (ushort)local_3f[0];
+    }
+    bVar5 = true;
+    if (cVar2 == '\0') goto LAB_82c130c4;
+  }
+  else {
+LAB_82c130c4:
+    bVar5 = false;
+  }
+  uVar3 = (uVar3 & 0x7f) * 0x100 + uVar4;
+LAB_82c130e0:
+  *param_5 = uVar3;
+  __restgprlr_26(bVar5);
+  return;
 }
 

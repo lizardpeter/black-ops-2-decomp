@@ -9,24 +9,18 @@ void _prvFreeMCLMSPredictor_xWMA__YAXPAUMCLMSPredictor_1__Z(void)
 }
 
 
-// 82BCCC20  prvMCLMSPredictorReset  (line unknown)
+// 82BCCC20  ?prvMCLMSPredictorReset@xWMA@@YAXPAUCAudioObject@1@PAUMCLMSPredictor@1@@Z  (line unknown)
 
-/* void __cdecl xWMA::prvMCLMSPredictorReset(struct xWMA::CAudioObject *,struct xWMA::MCLMSPredictor
-   *) */
-
-void xWMA::prvMCLMSPredictorReset(CAudioObject *param_1,MCLMSPredictor *param_2)
+void _prvMCLMSPredictorReset_xWMA__YAXPAUCAudioObject_1_PAUMCLMSPredictor_1__Z(void)
 
 {
   return;
 }
 
 
-// 82BCCC28  prvInitMCLMSPredictor  (line unknown)
+// 82BCCC28  ?prvInitMCLMSPredictor@xWMA@@YAHPAUCAudioObject@1@PAUMCLMSPredictor@1@F@Z  (line unknown)
 
-/* int __cdecl xWMA::prvInitMCLMSPredictor(struct xWMA::CAudioObject *,struct xWMA::MCLMSPredictor
-   *,short) */
-
-int xWMA::prvInitMCLMSPredictor(CAudioObject *param_1,MCLMSPredictor *param_2,short param_3)
+undefined8 _prvInitMCLMSPredictor_xWMA__YAHPAUCAudioObject_1_PAUMCLMSPredictor_1_F_Z(void)
 
 {
   return 0;
@@ -69,36 +63,27 @@ void _prvMCLMSPredictorPred_I32_C_xWMA__YAXPAUCAudioObject_1_PAUMCLMSPredictor_1
 }
 
 
-// 82BCCC50  prvFreeLMSPredictor  (line unknown)
+// 82BCCC50  ?prvFreeLMSPredictor@xWMA@@YAXPAULMSPredictor@1@@Z  (line unknown)
 
-/* void __cdecl xWMA::prvFreeLMSPredictor(struct xWMA::LMSPredictor *) */
-
-void xWMA::prvFreeLMSPredictor(LMSPredictor *param_1)
+void _prvFreeLMSPredictor_xWMA__YAXPAULMSPredictor_1__Z(void)
 
 {
   return;
 }
 
 
-// 82BCCC58  prvResetLMSPredictor  (line unknown)
+// 82BCCC58  ?prvResetLMSPredictor@xWMA@@YAHPAUCAudioObject@1@PAULMSPredictor@1@@Z  (line unknown)
 
-/* int __cdecl xWMA::prvResetLMSPredictor(struct xWMA::CAudioObject *,struct xWMA::LMSPredictor *)
-    */
-
-int xWMA::prvResetLMSPredictor(CAudioObject *param_1,LMSPredictor *param_2)
+undefined8 _prvResetLMSPredictor_xWMA__YAHPAUCAudioObject_1_PAULMSPredictor_1__Z(void)
 
 {
   return 0;
 }
 
 
-// 82BCCC60  prvInitLMSPredictor  (line unknown)
+// 82BCCC60  ?prvInitLMSPredictor@xWMA@@YAHPAULMSPredictor@1@GPAEPAJJ@Z  (line unknown)
 
-/* int __cdecl xWMA::prvInitLMSPredictor(struct xWMA::LMSPredictor *,unsigned short,unsigned char
-   *,long *,long) */
-
-int xWMA::prvInitLMSPredictor
-              (LMSPredictor *param_1,ushort param_2,uchar *param_3,long *param_4,long param_5)
+undefined8 _prvInitLMSPredictor_xWMA__YAHPAULMSPredictor_1_GPAEPAJJ_Z(void)
 
 {
   return 0;

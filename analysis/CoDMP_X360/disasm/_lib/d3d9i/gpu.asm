@@ -23,3 +23,46 @@
 ; 82B36F20  D3DDevice_GpuBeginShaderConstantF4  (line unknown)
   82B36F20  7D8802A6             mfspr r12,LR
   82B36F24  481C9B15             bl 0x82d00a38
+  82B36F28  9421FF80             stwu r1,-0x80(r1)
+  82B36F2C  7C7E1B78             or r30,r3,r3
+  82B36F30  7C9D2378             or r29,r4,r4
+  82B36F34  7CBC2B78             or r28,r5,r5
+  82B36F38  7CDF3378             or r31,r6,r6
+  82B36F3C  7DAD6B78             or r13,r13,r13
+  82B36F40  57FF103A             rlwinm r31,r31,0x2,0x0,0x1d
+  82B36F44  7FC3F378             or r3,r30,r30
+  82B36F48  389F0005             addi r4,r31,0x5
+  82B36F4C  4BFE4E0D             bl 0x82b1bd58
+  82B36F50  28030000             cmplwi r3,0x0
+  82B36F54  40820010             bne 0x82b36f64
+  82B36F58  7DCE7378             or r14,r14,r14
+  82B36F5C  38600000             li r3,0x0
+  82B36F60  48000064             b 0x82b36fc4
+LAB_82b36f64:
+  82B36F64  3D608000             lis r11,-0x8000
+  82B36F68  393D0010             addi r9,r29,0x10
+  82B36F6C  95630004             stwu r11,0x4(r3)
+  82B36F70  57EA801E             rlwinm r10,r31,0x10,0x0,0xf
+  82B36F74  2103FFF8             subfic r8,r3,-0x8
+  82B36F78  5508073E             rlwinm r8,r8,0x0,0x1c,0x1f
+  82B36F7C  91630004             stw r11,0x4(r3)
+  82B36F80  91630008             stw r11,0x8(r3)
+  82B36F84  552B402E             rlwinm r11,r9,0x8,0x0,0x17
+  82B36F88  813E3324             lwz r9,0x3324(r30)
+  82B36F8C  7D2A5378             or r10,r9,r10
+  82B36F90  654AC000             oris r10,r10,0xc000
+  82B36F94  7D2BE214             add r9,r11,r28
+  82B36F98  614A5600             ori r10,r10,0x5600
+  82B36F9C  57EB103A             rlwinm r11,r31,0x2,0x0,0x1d
+  82B36FA0  7D43416E             stwux r10,r3,r8
+  82B36FA4  552A103A             rlwinm r10,r9,0x2,0x0,0x1d
+  82B36FA8  3BE30008             addi r31,r3,0x8
+  82B36FAC  7D6BFA14             add r11,r11,r31
+  82B36FB0  91430004             stw r10,0x4(r3)
+  82B36FB4  396BFFFC             subi r11,r11,0x4
+  82B36FB8  917E0030             stw r11,0x30(r30)
+  82B36FBC  7DCE7378             or r14,r14,r14
+  82B36FC0  7FE3FB78             or r3,r31,r31
+LAB_82b36fc4:
+  82B36FC4  38210080             addi r1,r1,0x80
+  82B36FC8  481C9AC0             b 0x82d00a88

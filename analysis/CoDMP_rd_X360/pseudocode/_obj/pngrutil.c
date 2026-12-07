@@ -3080,12 +3080,31 @@ void png_read_finish_row(int param_1)
     iStack00000014 = param_1;
     if (*(char *)(param_1 + 0x630) != '\0') {
       *(undefined4 *)(param_1 + 0x5f4) = 0;
-                    /* WARNING: Subroutine does not return */
       memset(*(void **)(param_1 + 0x5fc),0,*(int *)(param_1 + 0x5ec) + 1);
+      do {
+        *(char *)(iStack00000014 + 0x631) = *(char *)(iStack00000014 + 0x631) + '\x01';
+        if (6 < *(byte *)(iStack00000014 + 0x631)) break;
+        trapWord(6,(ulonglong)(byte)(&DAT_8209ef80)[*(byte *)(iStack00000014 + 0x631)],0);
+        *(int *)(iStack00000014 + 0x5f0) =
+             (int)((((ulonglong)*(uint *)(iStack00000014 + 0x5dc) +
+                     (ulonglong)(byte)(&DAT_8209ef80)[*(byte *)(iStack00000014 + 0x631)] + -1) -
+                    (ulonglong)(byte)(&DAT_8209ef78)[*(byte *)(iStack00000014 + 0x631)] & 0xffffffff
+                   ) / (ulonglong)(byte)(&DAT_8209ef80)[*(byte *)(iStack00000014 + 0x631)]);
+        if ((*(uint *)(iStack00000014 + 0x574) & 2) != 0) break;
+        trapWord(6,(ulonglong)(byte)(&DAT_8209ef90)[*(byte *)(iStack00000014 + 0x631)],0);
+        *(int *)(iStack00000014 + 0x5e4) =
+             (int)((((ulonglong)*(uint *)(iStack00000014 + 0x5e0) +
+                     (ulonglong)(byte)(&DAT_8209ef90)[*(byte *)(iStack00000014 + 0x631)] + -1) -
+                    (ulonglong)(byte)(&DAT_8209ef88)[*(byte *)(iStack00000014 + 0x631)] & 0xffffffff
+                   ) / (ulonglong)(byte)(&DAT_8209ef90)[*(byte *)(iStack00000014 + 0x631)]);
+      } while ((*(int *)(iStack00000014 + 0x5e4) == 0) || (*(int *)(iStack00000014 + 0x5f0) == 0));
+      if (*(byte *)(iStack00000014 + 0x631) < 7) {
+        return;
+      }
     }
-    if ((*(uint *)(param_1 + 0x570) & 0x20) == 0) {
-      *(undefined1 **)(param_1 + 0x584) = auStack_20;
-      *(undefined4 *)(param_1 + 0x588) = 1;
+    if ((*(uint *)(iStack00000014 + 0x570) & 0x20) == 0) {
+      *(undefined1 **)(iStack00000014 + 0x584) = auStack_20;
+      *(undefined4 *)(iStack00000014 + 0x588) = 1;
       do {
         if (*(int *)(iStack00000014 + 0x57c) == 0) {
           while (*(int *)(iStack00000014 + 0x618) == 0) {
@@ -3144,11 +3163,12 @@ LAB_827fe4d8:
 
 // 827FE548  png_read_start_row  (line unknown)
 
-void png_read_start_row(int param_1)
+void * png_read_start_row(int param_1)
 
 {
   undefined4 uVar1;
-  uint uVar2;
+  void *pvVar2;
+  uint uVar3;
   int iStack00000014;
   uint local_1c;
   uint local_14;
@@ -3257,9 +3277,9 @@ void png_read_start_row(int param_1)
     }
   }
   if (((*(uint *)(iStack00000014 + 0x574) & 0x100000) != 0) &&
-     (uVar2 = (uint)*(byte *)(iStack00000014 + 0x568) * (uint)*(byte *)(iStack00000014 + 0x569),
-     local_1c < uVar2)) {
-    local_1c = uVar2;
+     (uVar3 = (uint)*(byte *)(iStack00000014 + 0x568) * (uint)*(byte *)(iStack00000014 + 0x569),
+     local_1c < uVar3)) {
+    local_1c = uVar3;
   }
   *(char *)(iStack00000014 + 0x63a) = (char)local_1c;
   *(undefined1 *)(iStack00000014 + 0x63b) = 0;
@@ -3270,28 +3290,29 @@ void png_read_start_row(int param_1)
   else {
     local_14 = local_14 * (local_1c >> 3);
   }
-  uVar2 = local_14 + 1 + ((int)(local_1c + 7) >> 3);
-  if (*(uint *)(iStack00000014 + 0x79c) < uVar2 + 0x30) {
+  uVar3 = local_14 + 1 + ((int)(local_1c + 7) >> 3);
+  if (*(uint *)(iStack00000014 + 0x79c) < uVar3 + 0x30) {
     png_free(iStack00000014,*(undefined4 *)(iStack00000014 + 0x764));
     png_free(iStack00000014,*(undefined4 *)(iStack00000014 + 0x7a8));
     if (*(char *)(iStack00000014 + 0x630) == '\0') {
-      uVar1 = png_malloc(iStack00000014,(ulonglong)uVar2 + 0x30);
+      uVar1 = png_malloc(iStack00000014,(ulonglong)uVar3 + 0x30);
       *(undefined4 *)(iStack00000014 + 0x764) = uVar1;
     }
     else {
-      uVar1 = png_calloc(iStack00000014,(ulonglong)uVar2 + 0x30);
+      uVar1 = png_calloc(iStack00000014,(ulonglong)uVar3 + 0x30);
       *(undefined4 *)(iStack00000014 + 0x764) = uVar1;
     }
-    uVar1 = png_malloc(iStack00000014,(ulonglong)uVar2 + 0x30);
+    uVar1 = png_malloc(iStack00000014,(ulonglong)uVar3 + 0x30);
     *(undefined4 *)(iStack00000014 + 0x7a8) = uVar1;
     *(int *)(iStack00000014 + 0x600) = *(int *)(iStack00000014 + 0x764) + 0x1f;
     *(int *)(iStack00000014 + 0x5fc) = *(int *)(iStack00000014 + 0x7a8) + 0x1f;
-    *(uint *)(iStack00000014 + 0x79c) = uVar2 + 0x30;
+    *(uint *)(iStack00000014 + 0x79c) = uVar3 + 0x30;
   }
   if (*(int *)(iStack00000014 + 0x5ec) == -1) {
     png_error(iStack00000014,0xffffffff820a0104);
   }
-                    /* WARNING: Subroutine does not return */
-  memset(*(void **)(iStack00000014 + 0x5fc),0,*(int *)(iStack00000014 + 0x5ec) + 1);
+  pvVar2 = memset(*(void **)(iStack00000014 + 0x5fc),0,*(int *)(iStack00000014 + 0x5ec) + 1);
+  *(uint *)(iStack00000014 + 0x570) = *(uint *)(iStack00000014 + 0x570) | 0x40;
+  return pvVar2;
 }
 

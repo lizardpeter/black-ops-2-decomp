@@ -2,20 +2,91 @@
 
 // 825D5F90  ?CM_TraceStaticModel@@YAXPAUcStaticModel_s@@PAUtrace_t@@ABTvec3_t@@2H@Z  (line unknown)
 
-void _CM_TraceStaticModel__YAXPAUcStaticModel_s__PAUtrace_t__ABTvec3_t__2H_Z(void)
+void _CM_TraceStaticModel__YAXPAUcStaticModel_s__PAUtrace_t__ABTvec3_t__2H_Z
+               (undefined8 param_1,undefined8 param_2,float *param_3,float *param_4,
+               undefined8 param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  float *pfVar1;
+  float fVar2;
+  float fVar3;
+  int iVar4;
+  int iVar5;
+  float local_60;
+  float local_5c;
+  float local_58;
+  undefined1 auStack_50 [16];
+  undefined1 auStack_40 [64];
+  
+  fVar3 = (float)__savegprlr_27();
+  iVar5 = (int)fVar3 + 0x18;
+  local_60 = *param_3 - *(float *)((int)fVar3 + 0xc);
+  local_5c = param_3[1] - *(float *)((int)fVar3 + 0x10);
+  local_58 = param_3[2] - *(float *)((int)fVar3 + 0x14);
+  _MatrixTransformVector__YAXABTvec3_t__QBT1_AAT1__Z(&local_60,iVar5,auStack_40);
+  local_60 = *param_4 - *(float *)((int)fVar3 + 0xc);
+  local_5c = param_4[1] - *(float *)((int)fVar3 + 0x10);
+  local_58 = param_4[2] - *(float *)((int)fVar3 + 0x14);
+  _MatrixTransformVector__YAXABTvec3_t__QBT1_AAT1__Z(&local_60,iVar5,auStack_50);
+  iVar4 = _XModelTraceLine__YAHPBUXModel__PAUtrace_t__ABTvec3_t__2H_Z
+                    (*(undefined4 *)((int)fVar3 + 4),param_2,auStack_40,auStack_50,param_5);
+  if (-1 < iVar4) {
+    pfVar1 = (float *)param_2;
+    pfVar1[0xc] = fVar3;
+    pfVar1[7] = 1.4013e-45;
+    *(undefined2 *)(pfVar1 + 8) = 0x3fe;
+    _MatrixTransposeTransformVector__YAXABTvec3_t__QBT1_AAT1__Z(param_2,iVar5,&local_60);
+    fVar2 = SQRT(local_60 * local_60 + local_58 * local_58 + local_5c * local_5c);
+    fVar3 = 1.0;
+    if (-fVar2 < 0.0) {
+      fVar3 = fVar2;
+    }
+    fVar3 = 1.0 / fVar3;
+    *pfVar1 = local_60 * fVar3;
+    pfVar1[1] = local_5c * fVar3;
+    pfVar1[2] = local_58 * fVar3;
+  }
+  __restgprlr_27();
+  return;
 }
 
 
 // 825D60D0  ?CM_TraceStaticModelComplete@@YAHPAUcStaticModel_s@@ABTvec3_t@@1H@Z  (line unknown)
 
-void _CM_TraceStaticModelComplete__YAHPAUcStaticModel_s__ABTvec3_t__1H_Z(void)
+void _CM_TraceStaticModelComplete__YAHPAUcStaticModel_s__ABTvec3_t__1H_Z
+               (undefined8 param_1,float *param_2,float *param_3,undefined8 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  int iVar2;
+  ulonglong uVar1;
+  float local_a0;
+  float local_9c;
+  float local_98;
+  undefined1 auStack_90 [16];
+  undefined1 auStack_80 [16];
+  undefined4 local_70;
+  undefined4 uStack_6c;
+  undefined4 uStack_68;
+  undefined4 uStack_64;
+  undefined4 local_60;
+  
+  iVar2 = __savegprlr_28();
+  local_a0 = *param_2 - *(float *)(iVar2 + 0xc);
+  local_9c = param_2[1] - *(float *)(iVar2 + 0x10);
+  local_98 = param_2[2] - *(float *)(iVar2 + 0x14);
+  local_70 = 0;
+  uStack_6c = 0;
+  uStack_68 = 0;
+  uStack_64 = 0;
+  _MatrixTransformVector__YAXABTvec3_t__QBT1_AAT1__Z(&local_a0,iVar2 + 0x18,auStack_80);
+  local_a0 = *param_3 - *(float *)(iVar2 + 0xc);
+  local_9c = param_3[1] - *(float *)(iVar2 + 0x10);
+  local_98 = param_3[2] - *(float *)(iVar2 + 0x14);
+  _MatrixTransformVector__YAXABTvec3_t__QBT1_AAT1__Z(&local_a0,iVar2 + 0x18,auStack_90);
+  local_60 = 0x3f800000;
+  uVar1 = _XModelTraceLine__YAHPBUXModel__PAUtrace_t__ABTvec3_t__2H_Z
+                    (*(undefined4 *)(iVar2 + 4),&local_70,auStack_80,auStack_90,param_4);
+  __restgprlr_28((uVar1 & 0xffffffff) >> 0x1f);
+  return;
 }
 

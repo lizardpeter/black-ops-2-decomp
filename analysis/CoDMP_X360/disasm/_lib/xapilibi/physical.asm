@@ -3,6 +3,62 @@
 ; 82B68E20  XPhysicalAlloc  (line unknown)
   82B68E20  7D8802A6             mfspr r12,LR
   82B68E24  48197C15             bl 0x82d00a38
+  82B68E28  9421FF80             stwu r1,-0x80(r1)
+  82B68E2C  7C7D1B78             or r29,r3,r3
+  82B68E30  7C9F2378             or r31,r4,r4
+  82B68E34  7CBE2B78             or r30,r5,r5
+  82B68E38  7CDC3378             or r28,r6,r6
+  82B68E3C  7DAD6B78             or r13,r13,r13
+  82B68E40  3D6084F0             lis r11,-0x7b10
+  82B68E44  816B34D4             lwz r11,0x34d4(r11)
+  82B68E48  2F0B0000             cmpwi cr6,r11,0x0
+  82B68E4C  419A0008             beq cr6,0x82b68e54
+  82B68E50  579C00C2             rlwinm r28,r28,0x0,0x3,0x1
+LAB_82b68e54:
+  82B68E54  2F1FFFFF             cmpwi cr6,r31,-0x1
+  82B68E58  419A0018             beq cr6,0x82b68e70
+  82B68E5C  7D7DFA14             add r11,r29,r31
+  82B68E60  7FE6FB78             or r6,r31,r31
+  82B68E64  38EBFFFF             subi r7,r11,0x1
+  82B68E68  3BC00000             li r30,0x0
+  82B68E6C  4800000C             b 0x82b68e78
+LAB_82b68e70:
+  82B68E70  38C00000             li r6,0x0
+  82B68E74  38E0FFFF             li r7,-0x1
+LAB_82b68e78:
+  82B68E78  7FC8F378             or r8,r30,r30
+  82B68E7C  7F85E378             or r5,r28,r28
+  82B68E80  7FA4EB78             or r4,r29,r29
+  82B68E84  38600000             li r3,0x0
+  82B68E88  481D3699             bl 0x82d3c520
+  82B68E8C  7C7F1B79             or. r31,r3,r3
+  82B68E90  4082000C             bne 0x82b68e9c
+  82B68E94  38600008             li r3,0x8
+  82B68E98  48008B19             bl 0x82b719b0
+LAB_82b68e9c:
+  82B68E9C  7DCE7378             or r14,r14,r14
+  82B68EA0  7FE3FB78             or r3,r31,r31
+  82B68EA4  38210080             addi r1,r1,0x80
+  82B68EA8  48197BE0             b 0x82d00a88
+
+; 82B68EB0  XPhysicalProtect  (line unknown)
+  82B68EB0  7D8802A6             mfspr r12,LR
+  82B68EB4  48197B89             bl 0x82d00a3c
+  82B68EB8  9421FF90             stwu r1,-0x70(r1)
+  82B68EBC  7C7E1B78             or r30,r3,r3
+  82B68EC0  7C9F2378             or r31,r4,r4
+  82B68EC4  7CBD2B78             or r29,r5,r5
+  82B68EC8  7DAD6B78             or r13,r13,r13
+  82B68ECC  2B1F0000             cmplwi cr6,r31,0x0
+  82B68ED0  419A0014             beq cr6,0x82b68ee4
+  82B68ED4  7FA5EB78             or r5,r29,r29
+  82B68ED8  7FE4FB78             or r4,r31,r31
+  82B68EDC  7FC3F378             or r3,r30,r30
+  82B68EE0  481D3A01             bl 0x82d3c8e0
+LAB_82b68ee4:
+  82B68EE4  7DCE7378             or r14,r14,r14
+  82B68EE8  38210070             addi r1,r1,0x70
+  82B68EEC  48197BA0             b 0x82d00a8c
 
 ; 82B68EF0  XPhysicalFree  (line unknown)
   82B68EF0  7D8802A6             mfspr r12,LR

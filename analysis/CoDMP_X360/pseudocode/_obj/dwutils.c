@@ -27,8 +27,25 @@ bool dwGetOnlineUserID(ControllerIndex_t param_1,__uint64 *param_2)
 bool dwGetOnlineUserName(ControllerIndex_t param_1,char *param_2,uint param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29(param_1,param_2,param_3);
+  int iVar1;
+  undefined1 uVar2;
+  longlong lVar3;
+  longlong lVar4;
+  
+  lVar4 = (longlong)(int)param_3;
+  lVar3 = (longlong)(int)param_2;
+  iVar1 = __savegprlr_29(param_1,lVar3);
+  XMemSet(lVar3,0);
+  if ((&DAT_84928410)[iVar1 * 0x143c] == 5) {
+    if (0x20 < (int)lVar4) {
+      lVar4 = 0x20;
+    }
+    XMemCpy(lVar3,&xenonUserData + iVar1 * 0x143c,lVar4);
+    uVar2 = __restgprlr_29(1);
+    return (bool)uVar2;
+  }
+  uVar2 = __restgprlr_29(0);
+  return (bool)uVar2;
 }
 
 
@@ -37,8 +54,32 @@ bool dwGetOnlineUserName(ControllerIndex_t param_1,char *param_2,uint param_3)
 void _dwGetLobby__YAQAVbdLobbyService__W4ControllerIndex_t___Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined8 in_r0;
+  int iVar1;
+  int iVar2;
+  char cVar3;
+  int iVar4;
+  
+  iVar1 = __savegprlr_29();
+  iVar4 = iVar1 * 4;
+  if (*(int *)(&DAT_83797c70 + iVar4) == 0) {
+    iVar2 = _allocate_bdMemory__SAPAXI_Z(0x160);
+    if (iVar2 == 0) {
+      iVar2 = 0;
+    }
+    else {
+      iVar2 = __0bdLobbyService__QAA_XZ();
+    }
+    *(int *)(&DAT_83797c70 + iVar4) = iVar2;
+    if ((iVar2 == 0) &&
+       (cVar3 = Assert_MyHandler(0xffffffff8205298c,0x7c,0,0xffffffff8225c6da,0xffffffff820529b0),
+       cVar3 == '\0')) {
+      trapWord(0x1f,in_r0,0x16);
+    }
+    _dwInitMessaging__YAXW4ControllerIndex_t___Z(iVar1);
+  }
+  __restgprlr_29(*(undefined4 *)(&DAT_83797c70 + iVar4));
+  return;
 }
 
 
@@ -108,26 +149,24 @@ undefined8 _dwGetGroup__YAPAVbdGroup__W4ControllerIndex_t___Z(void)
 }
 
 
-// 824552E8  dwGetCounter  (line unknown)
+// 824552E8  ?dwGetCounter@@YAPAVbdCounter@@W4ControllerIndex_t@@@Z  (line unknown)
 
-/* class bdCounter * __cdecl dwGetCounter(enum ControllerIndex_t) */
-
-bdCounter * dwGetCounter(ControllerIndex_t param_1)
+undefined8 _dwGetCounter__YAPAVbdCounter__W4ControllerIndex_t___Z(void)
 
 {
-  bdLobbyService *this;
-  int iVar1;
-  bdCounter *pbVar2;
+  ulonglong uVar1;
+  int iVar3;
+  undefined8 uVar2;
   
-  this = (bdLobbyService *)_dwGetLobby__YAQAVbdLobbyService__W4ControllerIndex_t___Z(param_1);
-  if ((this == (bdLobbyService *)0x0) ||
-     (iVar1 = _getStatus_bdLobbyService__QAA_AW4Status_bdLobbyConnection__XZ(), iVar1 != 2)) {
-    pbVar2 = (bdCounter *)0x0;
+  uVar1 = _dwGetLobby__YAQAVbdLobbyService__W4ControllerIndex_t___Z();
+  if (((uVar1 & 0xffffffff) == 0) ||
+     (iVar3 = _getStatus_bdLobbyService__QAA_AW4Status_bdLobbyConnection__XZ(), iVar3 != 2)) {
+    uVar2 = 0;
   }
   else {
-    pbVar2 = bdLobbyService::getCounter(this);
+    uVar2 = _getCounter_bdLobbyService__QAAPAVbdCounter__XZ(uVar1);
   }
-  return pbVar2;
+  return uVar2;
 }
 
 
@@ -251,29 +290,27 @@ undefined8 _dwGetTwitchService__YAPAVbdTwitch__W4ControllerIndex_t___Z(void)
 }
 
 
-// 824555E8  dwGetPresenceService  (line unknown)
+// 824555E8  ?dwGetPresenceService@@YAPAVbdRichPresenceService@@W4ControllerIndex_t@@@Z  (line unknown)
 
-/* class bdRichPresenceService * __cdecl dwGetPresenceService(enum ControllerIndex_t) */
-
-bdRichPresenceService * dwGetPresenceService(ControllerIndex_t param_1)
+undefined8 _dwGetPresenceService__YAPAVbdRichPresenceService__W4ControllerIndex_t___Z(void)
 
 {
   undefined8 in_r0;
-  bdLobbyService *this;
-  char cVar2;
-  bdRichPresenceService *pbVar1;
+  ulonglong uVar1;
+  char cVar3;
+  undefined8 uVar2;
   
-  this = (bdLobbyService *)_dwGetLobby__YAQAVbdLobbyService__W4ControllerIndex_t___Z(param_1);
-  if ((this == (bdLobbyService *)0x0) &&
-     (cVar2 = Assert_MyHandler(0xffffffff8205298c,300,0,0xffffffff82052ab8,0xffffffff8225c6da),
-     cVar2 == '\0')) {
+  uVar1 = _dwGetLobby__YAQAVbdLobbyService__W4ControllerIndex_t___Z();
+  if (((uVar1 & 0xffffffff) == 0) &&
+     (cVar3 = Assert_MyHandler(0xffffffff8205298c,300,0,0xffffffff82052ab8,0xffffffff8225c6da),
+     cVar3 == '\0')) {
     trapWord(0x1f,in_r0,0x16);
   }
-  pbVar1 = (bdRichPresenceService *)0x0;
-  if (this != (bdLobbyService *)0x0) {
-    pbVar1 = bdLobbyService::getRichPresence(this);
+  uVar2 = 0;
+  if ((uVar1 & 0xffffffff) != 0) {
+    uVar2 = _getRichPresence_bdLobbyService__QAAPAVbdRichPresenceService__XZ(uVar1);
   }
-  return pbVar1;
+  return uVar2;
 }
 
 
@@ -300,26 +337,23 @@ undefined8 _dwGetLeagueService__YAPAVbdLeague__W4ControllerIndex_t___Z(void)
 }
 
 
-// 824556E0  dwGetTagService  (line unknown)
+// 824556E0  ?dwGetTagService@@YAPAVbdTags@@W4ControllerIndex_t@@@Z  (line unknown)
 
-/* class bdTags * __cdecl dwGetTagService(enum ControllerIndex_t) */
-
-bdTags * dwGetTagService(ControllerIndex_t param_1)
+void _dwGetTagService__YAPAVbdTags__W4ControllerIndex_t___Z(void)
 
 {
   undefined8 in_r0;
-  bdLobbyService *this;
+  ulonglong uVar1;
   char cVar2;
-  bdTags *pbVar1;
   
-  this = (bdLobbyService *)_dwGetLobby__YAQAVbdLobbyService__W4ControllerIndex_t___Z(param_1);
-  if ((this == (bdLobbyService *)0x0) &&
+  uVar1 = _dwGetLobby__YAQAVbdLobbyService__W4ControllerIndex_t___Z();
+  if (((uVar1 & 0xffffffff) == 0) &&
      (cVar2 = Assert_MyHandler(0xffffffff8205298c,0x14c,0,0xffffffff82052a0c,0xffffffff8225c6da),
      cVar2 == '\0')) {
     trapWord(0x1f,in_r0,0x16);
   }
-  pbVar1 = bdLobbyService::getTags(this);
-  return pbVar1;
+  _getTags_bdLobbyService__QAAPAVbdTags__XZ(uVar1);
+  return;
 }
 
 
@@ -405,22 +439,20 @@ undefined8 _dwGetAntiCheat__YAPAVbdAntiCheat__W4ControllerIndex_t___Z(void)
 }
 
 
-// 824558F0  dwGetKeyArchive  (line unknown)
+// 824558F0  ?dwGetKeyArchive@@YAPAVbdKeyArchive@@W4ControllerIndex_t@@@Z  (line unknown)
 
-/* class bdKeyArchive * __cdecl dwGetKeyArchive(enum ControllerIndex_t) */
-
-bdKeyArchive * dwGetKeyArchive(ControllerIndex_t param_1)
+undefined8 _dwGetKeyArchive__YAPAVbdKeyArchive__W4ControllerIndex_t___Z(void)
 
 {
-  bdLobbyService *this;
-  bdKeyArchive *pbVar1;
+  int iVar2;
+  undefined8 uVar1;
   
-  this = (bdLobbyService *)_dwGetLobby__YAQAVbdLobbyService__W4ControllerIndex_t___Z(param_1);
-  if (this != (bdLobbyService *)0x0) {
-    pbVar1 = bdLobbyService::getKeyArchive(this);
-    return pbVar1;
+  iVar2 = _dwGetLobby__YAQAVbdLobbyService__W4ControllerIndex_t___Z();
+  if (iVar2 != 0) {
+    uVar1 = _getKeyArchive_bdLobbyService__QAAPAVbdKeyArchive__XZ();
+    return uVar1;
   }
-  return (bdKeyArchive *)0x0;
+  return 0;
 }
 
 
@@ -597,11 +629,34 @@ undefined8 _dwRecordIPAddressFailure__YA_NPAUTaskRecord___Z(int param_1)
 
 // 82455C38  ?bdStrlcpy@@YAIQADQBDI@Z  (line unknown)
 
-void _bdStrlcpy__YAIQADQBDI_Z(void)
+void _bdStrlcpy__YAIQADQBDI_Z(undefined8 param_1,longlong param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  ulonglong uVar1;
+  int iVar2;
+  char *pcVar5;
+  longlong lVar3;
+  ulonglong uVar4;
+  int iVar6;
+  
+  iVar2 = __savegprlr_29();
+  lVar3 = param_2;
+  do {
+    pcVar5 = (char *)lVar3;
+    lVar3 = lVar3 + 1;
+  } while (*pcVar5 != '\0');
+  uVar4 = (lVar3 - param_2) - 1;
+  uVar1 = uVar4 & 0xffffffff;
+  if (((param_3 & 0xffffffff) != 0) && (iVar2 != 0)) {
+    iVar6 = (int)(param_3 - 1);
+    if (uVar1 < (param_3 - 1 & 0xffffffff)) {
+      iVar6 = (int)uVar4;
+    }
+    XMemCpy(iVar2);
+    *(undefined1 *)(iVar6 + iVar2) = 0;
+  }
+  __restgprlr_29(uVar1);
+  return;
 }
 
 
@@ -652,36 +707,33 @@ void _dwLobbyErrorCodeToString__YAXW4bdLobbyErrorCode__QADI_Z
 }
 
 
-// 82455D58  dwGetLocalCommonAddr  (line unknown)
+// 82455D58  ?dwGetLocalCommonAddr@@YA?AV?$bdReference@VbdCommonAddr@@@@XZ  (line unknown)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* class bdReference<class bdCommonAddr> __cdecl dwGetLocalCommonAddr(void) */
-
-undefined4 * dwGetLocalCommonAddr(void)
+undefined4 * _dwGetLocalCommonAddr__YA_AV__bdReference_VbdCommonAddr____XZ(undefined4 *param_1)
 
 {
-  undefined4 *in_r3;
-  bdNetImpl *this;
-  bdNetStatus bVar2;
-  undefined8 uVar1;
-  bdNetImpl abStack_20 [8];
+  ulonglong uVar1;
+  int iVar3;
+  undefined8 uVar2;
+  undefined1 auStack_20 [8];
   
-  *in_r3 = 0;
-  this = (bdNetImpl *)_getInstance___bdSingleton_VbdNetImpl____SAPAVbdNetImpl__XZ();
-  if (this != (bdNetImpl *)0x0) {
-    bVar2 = bdNetImpl::getStatus(this);
-    while (bVar2 == 1) {
-      bdNetImpl::pump(this);
+  *param_1 = 0;
+  uVar1 = _getInstance___bdSingleton_VbdNetImpl____SAPAVbdNetImpl__XZ();
+  if ((uVar1 & 0xffffffff) != 0) {
+    iVar3 = _getStatus_bdNetImpl__QBA_AW4bdNetStatus_1_XZ();
+    while (iVar3 == 1) {
+      _pump_bdNetImpl__QAAXXZ(uVar1);
       Sys_Sleep(10);
-      bVar2 = bdNetImpl::getStatus(this);
+      iVar3 = _getStatus_bdNetImpl__QBA_AW4bdNetStatus_1_XZ(uVar1);
     }
-    bVar2 = bdNetImpl::getStatus(this);
-    if (bVar2 == 2) {
-      uVar1 = bdNetImpl::getLocalCommonAddr(abStack_20);
-      __4__bdReference_VbdCommonAddr____QAAABV0_ABV0__Z(in_r3,uVar1);
-      __1__bdReference_VbdCommonAddr____QAA_XZ(abStack_20);
+    iVar3 = _getStatus_bdNetImpl__QBA_AW4bdNetStatus_1_XZ(uVar1);
+    if (iVar3 == 2) {
+      uVar2 = _getLocalCommonAddr_bdNetImpl__QBA_AV__bdReference_VbdCommonAddr____XZ
+                        (auStack_20,uVar1);
+      __4__bdReference_VbdCommonAddr____QAAABV0_ABV0__Z(param_1,uVar2);
+      __1__bdReference_VbdCommonAddr____QAA_XZ(auStack_20);
     }
   }
-  return in_r3;
+  return param_1;
 }
 

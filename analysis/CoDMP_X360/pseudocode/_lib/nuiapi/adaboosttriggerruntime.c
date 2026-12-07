@@ -2,11 +2,42 @@
 
 // 82AC6490  ?GetPlayerPayload@CAdaBoostTriggerImpl@Gesture@@QAAXQAPAX@Z  (line unknown)
 
-void _GetPlayerPayload_CAdaBoostTriggerImpl_Gesture__QAAXQAPAX_Z(void)
+void _GetPlayerPayload_CAdaBoostTriggerImpl_Gesture__QAAXQAPAX_Z(undefined8 param_1,int param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_25();
+  undefined4 *puVar1;
+  undefined4 *puVar2;
+  _NUI_SKELETON_DATA ***ppp_Var3;
+  ulonglong uVar4;
+  undefined4 local_50;
+  undefined4 local_4c;
+  undefined4 local_48;
+  
+  puVar2 = (undefined4 *)__savegprlr_25();
+  ppp_Var3 = &Gesture::CAdaBoostTriggerImpl::m_StaticSkeletonDatas;
+  uVar4 = 0;
+  do {
+    puVar1 = *(undefined4 **)(param_2 + 0x7b10847c + (int)ppp_Var3);
+    if (*ppp_Var3 == (_NUI_SKELETON_DATA **)0x0) {
+      *puVar1 = 0;
+      puVar1[1] = 0;
+      puVar1[2] = 0;
+      puVar1[3] = 0;
+      puVar1[3] = 0;
+    }
+    else {
+      _Detect_GestureDetector_Gesture__QAAHIPAUResults_StrongClassifier_2_H_Z
+                (*puVar2,uVar4,&local_50,puVar2[1]);
+      puVar1[3] = 1;
+      puVar1[1] = local_50;
+      *puVar1 = local_4c;
+      puVar1[2] = local_48;
+    }
+    uVar4 = uVar4 + 1;
+    ppp_Var3 = ppp_Var3 + 1;
+  } while ((uVar4 & 0xffffffff) < 2);
+  __restgprlr_25();
+  return;
 }
 
 
@@ -27,8 +58,39 @@ void _AdaBoostTrigger_ResetHistory_Gesture__YAXPAXK_Z(undefined4 *param_1)
 void Gesture::AdaBoostTrigger_GetPlayerPayload(void *param_1,void **param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_25(param_1,param_2);
+  undefined4 *puVar1;
+  undefined4 *puVar2;
+  _NUI_SKELETON_DATA ***ppp_Var3;
+  ulonglong uVar4;
+  undefined4 uStack_50;
+  undefined4 uStack_4c;
+  undefined4 uStack_48;
+  
+  puVar2 = (undefined4 *)__savegprlr_25(param_1);
+  ppp_Var3 = &CAdaBoostTriggerImpl::m_StaticSkeletonDatas;
+  uVar4 = 0;
+  do {
+    puVar1 = *(undefined4 **)((int)(param_2 + 0x1ec4211f) + (int)ppp_Var3);
+    if (*ppp_Var3 == (_NUI_SKELETON_DATA **)0x0) {
+      *puVar1 = 0;
+      puVar1[1] = 0;
+      puVar1[2] = 0;
+      puVar1[3] = 0;
+      puVar1[3] = 0;
+    }
+    else {
+      _Detect_GestureDetector_Gesture__QAAHIPAUResults_StrongClassifier_2_H_Z
+                (*puVar2,uVar4,&uStack_50,puVar2[1]);
+      puVar1[3] = 1;
+      puVar1[1] = uStack_50;
+      *puVar1 = uStack_4c;
+      puVar1[2] = uStack_48;
+    }
+    uVar4 = uVar4 + 1;
+    ppp_Var3 = ppp_Var3 + 1;
+  } while ((uVar4 & 0xffffffff) < 2);
+  __restgprlr_25();
+  return;
 }
 
 
@@ -51,22 +113,84 @@ undefined8 _AdaBoostTrigger_StaticGetPerPlayerPayloadSize_Gesture__YAKXZ(void)
 
 
 // 82AC6560  ?AdaBoostTrigger_StaticUpdate@Gesture@@YAXQAPBU_NUI_SKELETON_DATA@@ABT_LARGE_INTEGER@@@Z  (line unknown)
+// global _m_StaticSkeletonDatas register:00000058 HighGlobal undefined8 (8)
 
-void _AdaBoostTrigger_StaticUpdate_Gesture__YAXQAPBU_NUI_SKELETON_DATA__ABT_LARGE_INTEGER___Z(void)
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void _AdaBoostTrigger_StaticUpdate_Gesture__YAXQAPBU_NUI_SKELETON_DATA__ABT_LARGE_INTEGER___Z
+               (undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  int *piVar1;
+  ulonglong uVar2;
+  
+  piVar1 = (int *)__savegprlr_29();
+  _m_StaticSkeletonDatas = *(undefined8 *)piVar1;
+  uVar2 = 0;
+  do {
+    if (*piVar1 != 0) {
+      _Update_GestureDetector_Gesture__SAXIPBU_NUI_SKELETON_DATA__ABT_LARGE_INTEGER__PAU__vector4___Z
+                (uVar2,*piVar1,param_2,0);
+    }
+    uVar2 = uVar2 + 1;
+    piVar1 = piVar1 + 1;
+  } while ((uVar2 & 0xffffffff) < 2);
+  __restgprlr_29();
+  return;
 }
 
 
 // 82AC65B8  ?Initialize@CAdaBoostTriggerImpl@Gesture@@QAAJPBQBDPBKKPBXK@Z  (line unknown)
 
-void _Initialize_CAdaBoostTriggerImpl_Gesture__QAAJPBQBDPBKKPBXK_Z(void)
+void _Initialize_CAdaBoostTriggerImpl_Gesture__QAAJPBQBDPBKKPBXK_Z
+               (undefined8 param_1,int param_2,longlong param_3,ulonglong param_4,undefined8 param_5
+               )
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_25();
+  int *piVar1;
+  int *piVar2;
+  int iVar3;
+  
+  piVar2 = (int *)__savegprlr_25();
+  iVar3 = *piVar2;
+  if (iVar3 != 0) {
+    __1GestureDetector_Gesture__QAA_XZ(iVar3);
+    XMemFree(iVar3,0x209c0000);
+    *piVar2 = 0;
+  }
+  iVar3 = XMemAlloc(0x34,0x209c0000);
+  if (iVar3 == 0) {
+    iVar3 = 0;
+  }
+  else {
+    iVar3 = __0GestureDetector_Gesture__QAA_XZ();
+  }
+  *piVar2 = iVar3;
+  if (iVar3 == 0) {
+    __restgprlr_25(0xffffffff8007000e);
+    return;
+  }
+  if ((param_4 & 0xffffffff) != 0) {
+    param_2 = param_2 - (int)param_3;
+    do {
+      piVar1 = (int *)param_3;
+      iVar3 = stricmp("Filter Results",*(char **)(param_2 + (int)piVar1));
+      if (iVar3 == 0) {
+        piVar2[1] = *piVar1;
+      }
+      else {
+        iVar3 = stricmp("Seated",*(char **)(param_2 + (int)piVar1));
+        if (iVar3 == 0) {
+          piVar2[2] = *piVar1;
+        }
+      }
+      param_4 = param_4 - 1;
+      param_3 = param_3 + 4;
+    } while (param_4 != 0);
+  }
+  _LoadFromMemory_GestureDetector_Gesture__QAAJPAX_Z(*piVar2,param_5);
+  __restgprlr_25();
+  return;
 }
 
 
@@ -92,10 +216,39 @@ void _AdaBoostTrigger_Shutdown_Gesture__YAXPAX_Z(int *param_1)
 
 // 82AC6728  ?AdaBoostTrigger_Initialize@Gesture@@YAJPBQBDPBKKPBXKPAPAX@Z  (line unknown)
 
-void _AdaBoostTrigger_Initialize_Gesture__YAJPBQBDPBKKPBXKPAPAX_Z(void)
+void _AdaBoostTrigger_Initialize_Gesture__YAJPBQBDPBKKPBXKPAPAX_Z
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+               undefined8 param_5,undefined4 *param_6)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_24();
+  int iVar1;
+  undefined8 uVar2;
+  int *piVar3;
+  
+  uVar2 = __savegprlr_24();
+  piVar3 = (int *)XMemAlloc(0xc,0x209c0000);
+  if (piVar3 == (int *)0x0) {
+    __restgprlr_24(0xffffffff8007000e);
+    return;
+  }
+  *piVar3 = 0;
+  piVar3[1] = 1;
+  piVar3[2] = 0;
+  uVar2 = _Initialize_CAdaBoostTriggerImpl_Gesture__QAAJPBQBDPBKKPBXK_Z
+                    (piVar3,uVar2,param_2,param_3,param_4,param_5);
+  if (-1 < (int)uVar2) {
+    *param_6 = piVar3;
+    __restgprlr_24();
+    return;
+  }
+  iVar1 = *piVar3;
+  if (iVar1 != 0) {
+    __1GestureDetector_Gesture__QAA_XZ(iVar1);
+    XMemFree(iVar1,0x209c0000);
+    *piVar3 = 0;
+  }
+  XMemFree(piVar3,0x209c0000);
+  __restgprlr_24(uVar2);
+  return;
 }
 

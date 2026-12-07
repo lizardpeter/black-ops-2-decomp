@@ -39,9 +39,90 @@ LAB_82d21fd4:
   82D21FE0  EBE1FFF0             ld r31,-0x10(r1)
   82D21FE4  4E800020             blr
 
-; 82D21FF0  process  (line unknown)
+; 82D21FF0  ?process@bdDispatcher@@QAAXV?$bdReference@VbdConnection@@@@@Z  (line unknown)
   82D21FF0  7D8802A6             mfspr r12,LR
   82D21FF4  4BFDEA41             bl 0x82d00a34
+  82D21FF8  3BE1FF60             subi r31,r1,0xa0
+  82D21FFC  9421FF60             stwu r1,-0xa0(r1)
+  82D22000  7C7C1B78             or r28,r3,r3
+  82D22004  909F00BC             stw r4,0xbc(r31)
+  82D22008  7C9B2378             or r27,r4,r4
+  82D2200C  39600000             li r11,0x0
+  82D22010  917F0050             stw r11,0x50(r31)
+  82D22014  807B0000             lwz r3,0x0(r27)
+  82D22018  389F0050             addi r4,r31,0x50
+  82D2201C  81630000             lwz r11,0x0(r3)
+  82D22020  816B000C             lwz r11,0xc(r11)
+  82D22024  7D6903A6             mtspr CTR,r11
+  82D22028  480000D0             b 0x82d220f8
+LAB_82d2202c:
+  82D2202C  817B0000             lwz r11,0x0(r27)
+  82D22030  2B0B0000             cmplwi cr6,r11,0x0
+  82D22034  917F0054             stw r11,0x54(r31)
+  82D22038  419A0024             beq cr6,0x82d2205c
+  82D2203C  396B0004             addi r11,r11,0x4
+LAB_82d22040:
+  82D22040  7D2000A6             mfmsr r9
+  82D22044  7DA10164             mtmsrd r13,1
+  82D22048  7D405828             lwarx r10,0,r11
+  82D2204C  394A0001             addi r10,r10,0x1
+  82D22050  7D40592D             stwcx. r10,0,r11
+  82D22054  7D210164             mtmsrd r9,1
+  82D22058  4082FFE8             bne 0x82d22040
+LAB_82d2205c:
+  82D2205C  817F0050             lwz r11,0x50(r31)
+  82D22060  2B0B0000             cmplwi cr6,r11,0x0
+  82D22064  917F0058             stw r11,0x58(r31)
+  82D22068  419A0024             beq cr6,0x82d2208c
+  82D2206C  396B0004             addi r11,r11,0x4
+LAB_82d22070:
+  82D22070  7D2000A6             mfmsr r9
+  82D22074  7DA10164             mtmsrd r13,1
+  82D22078  7D405828             lwarx r10,0,r11
+  82D2207C  394A0001             addi r10,r10,0x1
+  82D22080  7D40592D             stwcx. r10,0,r11
+  82D22084  7D210164             mtmsrd r9,1
+  82D22088  4082FFE8             bne 0x82d22070
+LAB_82d2208c:
+  82D2208C  38BF0054             addi r5,r31,0x54
+  82D22090  389F0058             addi r4,r31,0x58
+  82D22094  387F0060             addi r3,r31,0x60
+  82D22098  48003EE1             bl 0x82d25f78
+  82D2209C  3BC00000             li r30,0x0
+  82D220A0  3BA00000             li r29,0x0
+LAB_82d220a4:
+  82D220A4  817C0008             lwz r11,0x8(r28)
+  82D220A8  7F1E5840             cmplw cr6,r30,r11
+  82D220AC  40980030             bge cr6,0x82d220dc
+  82D220B0  817C0000             lwz r11,0x0(r28)
+  82D220B4  389F0060             addi r4,r31,0x60
+  82D220B8  7C7D582E             lwzx r3,r29,r11
+  82D220BC  81630000             lwz r11,0x0(r3)
+  82D220C0  816B0004             lwz r11,0x4(r11)
+  82D220C4  7D6903A6             mtspr CTR,r11
+  82D220C8  4E800421             bctrl
+  82D220CC  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  82D220D0  3BDE0001             addi r30,r30,0x1
+  82D220D4  3BBD0004             addi r29,r29,0x4
+  82D220D8  4182FFCC             beq 0x82d220a4
+LAB_82d220dc:
+  82D220DC  387F0060             addi r3,r31,0x60
+  82D220E0  48003F71             bl 0x82d26050
+  82D220E4  807B0000             lwz r3,0x0(r27)
+  82D220E8  389F0050             addi r4,r31,0x50
+  82D220EC  81630000             lwz r11,0x0(r3)
+  82D220F0  816B000C             lwz r11,0xc(r11)
+  82D220F4  7D6903A6             mtspr CTR,r11
+LAB_82d220f8:
+  82D220F8  4E800421             bctrl
+  82D220FC  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  82D22100  4082FF2C             bne 0x82d2202c
+  82D22104  387F0050             addi r3,r31,0x50
+  82D22108  4BFFFE59             bl 0x82d21f60
+  82D2210C  7F63DB78             or r3,r27,r27
+  82D22110  4BFFE0B1             bl 0x82d201c0
+  82D22114  383F00A0             addi r1,r31,0xa0
+  82D22118  4BFDE96C             b 0x82d00a84
 
 ; 82D2211C  __unwind$72212  (line unknown)
   82D2211C  3BECFF60             subi r31,r12,0xa0
@@ -79,7 +160,7 @@ LAB_82d21fd4:
   82D2218C  7D8803A6             mtspr LR,r12
   82D22190  4E800020             blr
 
-; 82D22198  reset  (line unknown)
+; 82D22198  ?reset@bdDispatcher@@QAAXXZ  (line unknown)
   82D22198  7D8802A6             mfspr r12,LR
   82D2219C  9181FFF8             stw r12,-0x8(r1)
   82D221A0  FBE1FFF0             std r31,-0x10(r1)
@@ -97,7 +178,7 @@ LAB_82d21fd4:
   82D221D0  EBE1FFF0             ld r31,-0x10(r1)
   82D221D4  4E800020             blr
 
-; 82D221D8  bdDispatcher  (line unknown)
+; 82D221D8  ??0bdDispatcher@@QAA@XZ  (line unknown)
   82D221D8  39600000             li r11,0x0
   82D221DC  91630000             stw r11,0x0(r3)
   82D221E0  91630004             stw r11,0x4(r3)

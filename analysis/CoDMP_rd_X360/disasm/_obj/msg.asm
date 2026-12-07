@@ -1782,7 +1782,7 @@ LAB_8286f024:
   8286F02C  7D8803A6             mtspr LR,r12
   8286F030  4E800020             blr
 
-; 8286F038  MSG_WriteBigString  (line unknown)
+; 8286F038  ?MSG_WriteBigString@@YAXPAUmsg_t@@PBD@Z  (line unknown)
   8286F038  7D8802A6             mfspr r12,LR
   8286F03C  9181FFF8             stw r12,-0x8(r1)
   8286F040  3980AF80             li r12,-0x5080

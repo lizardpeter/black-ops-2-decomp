@@ -197,7 +197,7 @@ LAB_826a4624:
   826A4644  7D8803A6             mtspr LR,r12
   826A4648  4E800020             blr
 
-; 826A4650  G_SetClientArchiveTime  (line unknown)
+; 826A4650  ?G_SetClientArchiveTime@@YAXW4ClientNum_t@@H@Z  (line unknown)
   826A4650  7D8802A6             mfspr r12,LR
   826A4654  9181FFF8             stw r12,-0x8(r1)
   826A4658  9421FFA0             stwu r1,-0x60(r1)

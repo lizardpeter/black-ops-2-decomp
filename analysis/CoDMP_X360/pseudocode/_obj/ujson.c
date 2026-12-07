@@ -106,21 +106,107 @@ char * _DecodeString__YAPBDPBDPAPAD_Z(char *param_1,int *param_2)
 
 // 82591CE0  ?DecodeArray@@YAPBDPBDPAPAD@Z  (line unknown)
 
-void _DecodeArray__YAPBDPBDPAPAD_Z(void)
+void _DecodeArray__YAPBDPBDPAPAD_Z(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
+  char *pcVar1;
+  int iVar2;
+  int *piVar3;
+  char cVar4;
+  
   __savegprlr_29();
+  piVar3 = (int *)param_2;
+  *(undefined1 *)*piVar3 = 2;
+  *piVar3 = *piVar3 + 1;
+  for (pcVar1 = (char *)_nextNotWs__YAPBDPBD_Z(); pcVar1 != (char *)0x0;
+      pcVar1 = (char *)_nextNotWs__YAPBDPBD_Z(pcVar1 + 1)) {
+    if ((*pcVar1 == ']') || (*pcVar1 == '}')) {
+LAB_82591e1c:
+      __restgprlr_29(pcVar1 + 1);
+      return;
+    }
+    pcVar1 = (char *)_nextNotWs__YAPBDPBD_Z();
+    if (pcVar1 == (char *)0x0) break;
+    if (*pcVar1 == '{') {
+      iVar2 = _DecodeObject__YAPBDPBDPAPAD_Z(pcVar1 + 1);
+      if ((iVar2 == 0) || (pcVar1 = (char *)_nextNotWs__YAPBDPBD_Z(), pcVar1 == (char *)0x0)) break;
+      cVar4 = *pcVar1;
+      *(undefined1 *)*piVar3 = 4;
+    }
+    else if (*pcVar1 == '[') {
+      iVar2 = _DecodeArray__YAPBDPBDPAPAD_Z(pcVar1 + 1);
+      if ((iVar2 == 0) || (pcVar1 = (char *)_nextNotWs__YAPBDPBD_Z(), pcVar1 == (char *)0x0)) break;
+      cVar4 = *pcVar1;
+      *(undefined1 *)*piVar3 = 4;
+    }
+    else {
+      iVar2 = _DecodeString__YAPBDPBDPAPAD_Z(pcVar1,param_2);
+      if ((iVar2 == 0) || (pcVar1 = (char *)_nextNotWs__YAPBDPBD_Z(), pcVar1 == (char *)0x0)) break;
+      cVar4 = *pcVar1;
+      *(undefined1 *)*piVar3 = 0;
+    }
+    *piVar3 = *piVar3 + 1;
+    if ((cVar4 == ']') || (cVar4 == '}')) goto LAB_82591e1c;
+    if (cVar4 != ',') break;
+  }
+  __restgprlr_29(0);
+  return;
 }
 
 
 // 82591E28  ?DecodeObject@@YAPBDPBDPAPAD@Z  (line unknown)
 
-void _DecodeObject__YAPBDPBDPAPAD_Z(void)
+void _DecodeObject__YAPBDPBDPAPAD_Z(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
+  char *pcVar2;
+  int iVar3;
+  ulonglong uVar1;
+  int *piVar4;
+  char cVar5;
+  
   __savegprlr_29();
+  piVar4 = (int *)param_2;
+  *(undefined1 *)*piVar4 = 3;
+  *piVar4 = *piVar4 + 1;
+  for (pcVar2 = (char *)_nextNotWs__YAPBDPBD_Z(); pcVar2 != (char *)0x0;
+      pcVar2 = (char *)_nextNotWs__YAPBDPBD_Z(pcVar2 + 1)) {
+    if (*pcVar2 == '}') {
+LAB_82591f90:
+      __restgprlr_29(pcVar2 + 1);
+      return;
+    }
+    iVar3 = _DecodeString__YAPBDPBDPAPAD_Z(pcVar2,param_2);
+    if ((((iVar3 == 0) || (uVar1 = _nextNotWs__YAPBDPBD_Z(), (uVar1 & 0xffffffff) == 0)) ||
+        (*(char *)uVar1 != ':')) ||
+       ((uVar1 == 0xffffffffffffffff ||
+        (pcVar2 = (char *)_nextNotWs__YAPBDPBD_Z(), pcVar2 == (char *)0x0)))) break;
+    *(undefined1 *)*piVar4 = 0;
+    *piVar4 = *piVar4 + 1;
+    if (*pcVar2 == '{') {
+      iVar3 = _DecodeObject__YAPBDPBDPAPAD_Z(pcVar2 + 1);
+      if ((iVar3 == 0) || (pcVar2 = (char *)_nextNotWs__YAPBDPBD_Z(), pcVar2 == (char *)0x0)) break;
+      cVar5 = *pcVar2;
+      *(undefined1 *)*piVar4 = 4;
+    }
+    else if (*pcVar2 == '[') {
+      iVar3 = _DecodeArray__YAPBDPBDPAPAD_Z(pcVar2 + 1);
+      if ((iVar3 == 0) || (pcVar2 = (char *)_nextNotWs__YAPBDPBD_Z(), pcVar2 == (char *)0x0)) break;
+      cVar5 = *pcVar2;
+      *(undefined1 *)*piVar4 = 4;
+    }
+    else {
+      iVar3 = _DecodeString__YAPBDPBDPAPAD_Z();
+      if ((iVar3 == 0) || (pcVar2 = (char *)_nextNotWs__YAPBDPBD_Z(), pcVar2 == (char *)0x0)) break;
+      cVar5 = *pcVar2;
+      *(undefined1 *)*piVar4 = 0;
+    }
+    *piVar4 = *piVar4 + 1;
+    if (cVar5 == '}') goto LAB_82591f90;
+    if (cVar5 != ',') break;
+  }
+  __restgprlr_29(0);
+  return;
 }
 
 
@@ -223,14 +309,12 @@ undefined8 __Earray_iter_uJson__QAA_AU01_XZ(undefined8 param_1,undefined8 param_
 }
 
 
-// 82592158  array_end  (line unknown)
+// 82592158  ?array_end@uJson@@QBA?AUarray_iter@1@XZ  (line unknown)
 
-/* public: struct uJson::array_iter __cdecl uJson::array_end(void)const  */
-
-void __thiscall uJson::array_end(uJson *this)
+void _array_end_uJson__QBA_AUarray_iter_1_XZ(undefined4 *param_1)
 
 {
-  *(undefined **)this = &DAT_82d75f4c;
+  *param_1 = &DAT_82d75f4c;
   return;
 }
 
@@ -270,25 +354,22 @@ undefined4 * _uJsonDecodeInPlace__YA_AUuJson__PAD_Z(undefined4 *param_1,undefine
 }
 
 
-// 82592230  array_begin  (line unknown)
+// 82592230  ?array_begin@uJson@@QBA?AUarray_iter@1@XZ  (line unknown)
 
-/* public: struct uJson::array_iter __cdecl uJson::array_begin(void)const  */
-
-void __thiscall uJson::array_begin(uJson *this)
+void _array_begin_uJson__QBA_AUarray_iter_1_XZ(undefined4 *param_1,undefined4 *param_2)
 
 {
   char cVar1;
   char *pcVar2;
-  undefined4 *in_r4;
   
-  pcVar2 = (char *)*in_r4;
-  *(undefined **)this = &DAT_8208fa58;
+  pcVar2 = (char *)*param_2;
+  *param_1 = &DAT_8208fa58;
   cVar1 = *pcVar2;
   if ((('\0' < cVar1) && (cVar1 < '\x05')) && (cVar1 == '\x02')) {
-    *(char **)this = pcVar2 + 1;
+    *param_1 = pcVar2 + 1;
     return;
   }
-  *(undefined **)this = &DAT_8208fa58;
+  *param_1 = &DAT_8208fa58;
   return;
 }
 

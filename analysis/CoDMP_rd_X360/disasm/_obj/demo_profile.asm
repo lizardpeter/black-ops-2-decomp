@@ -177,7 +177,7 @@ LAB_82d277ac:
   82D277C4  7D8803A6             mtspr LR,r12
   82D277C8  4E800020             blr
 
-; 82D277D0  Demo_DrawDebugInformation  (line unknown)
+; 82D277D0  ?Demo_DrawDebugInformation@@YAXW4LocalClientNum_t@@@Z  (line unknown)
   82D277D0  7D8802A6             mfspr r12,LR
   82D277D4  9181FFF8             stw r12,-0x8(r1)
   82D277D8  FBE1FFF0             std r31,-0x10(r1)

@@ -41,37 +41,94 @@ _Classify_StrongClassifier_Gesture__IAAHIPIAPAVClassifierData_2_PAM_Z
 
 
 // 82AD09B8  ?Reset@GestureDetector@Gesture@@QAAXI@Z  (line unknown)
-// global __security_cookie 82ec6e50 HighGlobal undefined4 (4)
+// global __security_cookie 82ec6e50 HighGlobal uintptr_t (4)
 
-void _Reset_GestureDetector_Gesture__QAAXI_Z(void)
+void _Reset_GestureDetector_Gesture__QAAXI_Z(int param_1,int param_2)
 
 {
   undefined1 auStack_1e0 [448];
-  undefined4 local_20;
+  uintptr_t local_20;
   
   local_20 = __security_cookie;
-                    /* WARNING: Subroutine does not return */
   memset(auStack_1e0,0,0x1c0);
+  _UpdateHistory_ClassifierData_Gesture__SAXIPBU_NUI_SKELETON_DATA__MPAH_Z(0,param_2,auStack_1e0);
+  param_1 = param_2 * 0x10 + param_1;
+  *(undefined4 *)(param_1 + 8) = 0;
+  *(int *)(param_1 + 0xc) = *(int *)(param_1 + 0x10) + -1;
+  if (*(int *)(param_1 + 0x14) != 0) {
+    XMemSet(*(int *)(param_1 + 0x14),0,*(int *)(param_1 + 0x10) << 2);
+  }
+  __security_check_cookie(local_20);
+  return;
 }
 
 
 // 82AD0A68  ?FreeClassifierData@GestureDetector@Gesture@@IAAXXZ  (line unknown)
+// global m_ClassifierData 84ef90ec HighGlobal ClassifierData * * (4)
+// global m_nNumClassifierData 84ef90f0 HighGlobal uint (4)
+// global m_pClassifierDataUsed 84ef90f4 HighGlobal uchar * (4)
 
 void _FreeClassifierData_GestureDetector_Gesture__IAAXXZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  int iVar1;
+  uint uVar2;
+  ClassifierData **ppCVar3;
+  uint uVar4;
+  int iVar5;
+  
   __savegprlr_28();
+  if (Gesture::GestureDetector::m_ClassifierData != (ClassifierData **)0x0) {
+    uVar4 = 0;
+    ppCVar3 = Gesture::GestureDetector::m_ClassifierData;
+    if (Gesture::GestureDetector::m_nNumClassifierData != 0) {
+      iVar5 = 0;
+      uVar2 = Gesture::GestureDetector::m_nNumClassifierData;
+      do {
+        iVar1 = *(int *)(iVar5 + (int)ppCVar3);
+        if (iVar1 != 0) {
+          if (iVar1 != 0) {
+            XMemFree(iVar1,0x209c0000);
+            ppCVar3 = Gesture::GestureDetector::m_ClassifierData;
+          }
+          *(undefined4 *)(iVar5 + (int)ppCVar3) = 0;
+          ppCVar3 = Gesture::GestureDetector::m_ClassifierData;
+          uVar2 = Gesture::GestureDetector::m_nNumClassifierData;
+        }
+        uVar4 = uVar4 + 1;
+        iVar5 = iVar5 + 4;
+      } while (uVar4 < uVar2);
+    }
+    if (ppCVar3 != (ClassifierData **)0x0) {
+      XMemFree(ppCVar3,0x209c0000);
+    }
+    Gesture::GestureDetector::m_ClassifierData = (ClassifierData **)0x0;
+    Gesture::GestureDetector::m_nNumClassifierData = 0;
+  }
+  if (Gesture::GestureDetector::m_pClassifierDataUsed != (uchar *)0x0) {
+    XMemFree(Gesture::GestureDetector::m_pClassifierDataUsed,0x209c0000);
+    Gesture::GestureDetector::m_pClassifierDataUsed = (uchar *)0x0;
+  }
+  __restgprlr_28();
+  return;
 }
 
 
 // 82AD0B30  ?mread@Gesture@@YAIPAXII0@Z  (line unknown)
+// global DAT_84ef90f8 84ef90f8 HighGlobal int (4)
 
-void _mread_Gesture__YAIPAXII0_Z(void)
+void _mread_Gesture__YAIPAXII0_Z(undefined8 param_1,int param_2,int param_3,int param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  int iVar1;
+  void *_Dst;
+  
+  _Dst = (void *)__savegprlr_29();
+  iVar1 = DAT_84ef90f8;
+  memcpy(_Dst,(void *)(DAT_84ef90f8 + param_4),param_2 * param_3);
+  DAT_84ef90f8 = iVar1 + param_2 * param_3;
+  __restgprlr_29();
+  return;
 }
 
 
@@ -146,38 +203,34 @@ void _Add_SlidingWindow_Gesture__QAAXM_Z(double param_1,uint *param_2)
 }
 
 
-// 82AD0CC8  Read  (line unknown)
+// 82AD0CC8  ?Read@WeakClassifier@Gesture@@QAAJPAXPAI@Z  (line unknown)
 // global DAT_84ef90f8 84ef90f8 HighGlobal int (4)
 
-/* public: long __cdecl Gesture::WeakClassifier::Read(void *,unsigned int *) */
-
-long __thiscall Gesture::WeakClassifier::Read(WeakClassifier *this,void *param_1,uint *param_2)
+undefined8
+_Read_WeakClassifier_Gesture__QAAJPAXPAI_Z(undefined1 *param_1,int param_2,undefined4 *param_3)
 
 {
   int iVar1;
   int iVar2;
   int iVar3;
-  int iVar4;
   undefined4 local_10;
   
-  *this = *(WeakClassifier *)(DAT_84ef90f8 + (int)param_1);
-  this[1] = *(WeakClassifier *)((int)param_1 + DAT_84ef90f8 + 1);
-  this[2] = *(WeakClassifier *)((int)param_1 + DAT_84ef90f8 + 2);
-  this[3] = *(WeakClassifier *)((int)param_1 + DAT_84ef90f8 + 3);
-  iVar4 = DAT_84ef90f8 + 8;
-  this[4] = *(WeakClassifier *)(DAT_84ef90f8 + 4 + (int)param_1);
-  this[5] = *(WeakClassifier *)((int)param_1 + DAT_84ef90f8 + 5);
-  this[6] = *(WeakClassifier *)((int)param_1 + DAT_84ef90f8 + 6);
-  this[7] = *(WeakClassifier *)((int)param_1 + DAT_84ef90f8 + 7);
-  iVar1 = DAT_84ef90f8 + 9;
-  iVar2 = DAT_84ef90f8 + 10;
-  iVar3 = DAT_84ef90f8 + 0xb;
+  iVar2 = DAT_84ef90f8 + param_2;
+  iVar1 = DAT_84ef90f8 + 4 + param_2;
+  *param_1 = *(undefined1 *)(DAT_84ef90f8 + param_2);
+  param_1[1] = *(undefined1 *)(iVar2 + 1);
+  param_1[2] = *(undefined1 *)(iVar2 + 2);
+  param_1[3] = *(undefined1 *)(iVar2 + 3);
+  iVar3 = DAT_84ef90f8 + 8;
+  param_1[4] = *(undefined1 *)(DAT_84ef90f8 + 4 + param_2);
+  iVar2 = iVar3 + param_2;
+  param_1[5] = *(undefined1 *)(iVar1 + 1);
+  param_1[6] = *(undefined1 *)(iVar1 + 2);
+  param_1[7] = *(undefined1 *)(iVar1 + 3);
   DAT_84ef90f8 = DAT_84ef90f8 + 0xc;
-  local_10 = CONCAT31(CONCAT21(CONCAT11(*(undefined1 *)(iVar4 + (int)param_1),
-                                        *(undefined1 *)((int)param_1 + iVar1)),
-                               *(undefined1 *)((int)param_1 + iVar2)),
-                      *(undefined1 *)((int)param_1 + iVar3));
-  *param_2 = local_10;
+  local_10 = CONCAT31(CONCAT21(CONCAT11(*(undefined1 *)(iVar3 + param_2),*(undefined1 *)(iVar2 + 1))
+                               ,*(undefined1 *)(iVar2 + 2)),*(undefined1 *)(iVar2 + 3));
+  *param_3 = local_10;
   return 0;
 }
 
@@ -187,8 +240,41 @@ long __thiscall Gesture::WeakClassifier::Read(WeakClassifier *this,void *param_1
 void __0StrongClassifier_Gesture__QAA_XZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  int iVar1;
+  int *piVar2;
+  longlong lVar3;
+  int *piVar4;
+  
+  piVar2 = (int *)__savegprlr_28();
+  piVar4 = piVar2 + -1;
+  lVar3 = 1;
+  do {
+    piVar4[5] = 0;
+    piVar4[6] = 0;
+    lVar3 = lVar3 + -1;
+    piVar4[3] = 0;
+    piVar4 = piVar4 + 4;
+    *piVar4 = -1;
+  } while (-1 < lVar3);
+  *piVar2 = 0;
+  piVar2[1] = 0;
+  piVar2[0xc] = 5;
+  lVar3 = 2;
+  piVar2[10] = 0;
+  piVar2[0xb] = 0x3a83126f;
+  piVar4 = piVar2;
+  do {
+    iVar1 = piVar4[4];
+    piVar4[2] = 0;
+    piVar4[3] = iVar1 + -1;
+    if (piVar4[5] != 0) {
+      XMemSet(piVar4[5],0,iVar1 << 2);
+    }
+    lVar3 = lVar3 + -1;
+    piVar4 = piVar4 + 4;
+  } while (lVar3 != 0);
+  __restgprlr_28(piVar2);
+  return;
 }
 
 
@@ -218,31 +304,157 @@ void __1StrongClassifier_Gesture__QAA_XZ(int *param_1)
 
 // 82AD0E88  ?Initialize@StrongClassifier@Gesture@@QAAJI@Z  (line unknown)
 
-void _Initialize_StrongClassifier_Gesture__QAAJI_Z(void)
+void _Initialize_StrongClassifier_Gesture__QAAJI_Z(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  int *piVar3;
+  longlong lVar1;
+  int iVar4;
+  undefined8 uVar2;
+  undefined4 *puVar5;
+  uint uVar6;
+  int *piVar7;
+  ulonglong uVar8;
+  
+  piVar3 = (int *)__savegprlr_29();
+  if (*piVar3 != 0) {
+    XMemFree(*piVar3,0x209c0000);
+  }
+  lVar1 = param_2 * 0xc;
+  if (0x15555555 < (param_2 & 0xffffffff)) {
+    lVar1 = -1;
+  }
+  iVar4 = XMemAlloc(lVar1,0x209c0000);
+  if (iVar4 == 0) {
+    iVar4 = 0;
+  }
+  else if (-1 < (longlong)(param_2 - 1)) {
+    puVar5 = (undefined4 *)(iVar4 + -4);
+    uVar8 = param_2;
+    do {
+      puVar5[1] = 0;
+      puVar5[2] = 0;
+      puVar5 = puVar5 + 3;
+      *puVar5 = 0;
+      uVar8 = uVar8 - 1;
+    } while (uVar8 != 0);
+  }
+  *piVar3 = iVar4;
+  if (iVar4 == 0) {
+    uVar2 = 0xffffffff80004005;
+  }
+  else {
+    piVar3[1] = (int)param_2;
+    uVar6 = 0;
+    piVar7 = piVar3 + 2;
+    do {
+      uVar2 = _Initialize_SlidingWindow_Gesture__QAAJI_Z(piVar7,piVar3[0xc]);
+      if ((int)uVar2 < 0) goto LAB_82ad0f60;
+      uVar6 = uVar6 + 1;
+      piVar7 = piVar7 + 4;
+    } while (uVar6 < 2);
+    uVar2 = 0;
+  }
+LAB_82ad0f60:
+  __restgprlr_29(uVar2);
+  return;
 }
 
 
 // 82AD0F68  ?Read@StrongClassifier@Gesture@@QAAJPAX@Z  (line unknown)
+// global DAT_84ef90f8 84ef90f8 HighGlobal int (4)
 
-void _Read_StrongClassifier_Gesture__QAAJPAX_Z(void)
+void _Read_StrongClassifier_Gesture__QAAJPAX_Z(undefined8 param_1,int param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  int iVar1;
+  int iVar2;
+  int iVar3;
+  int iVar4;
+  int iVar5;
+  longlong lVar6;
+  
+  iVar3 = __savegprlr_29();
+  iVar5 = iVar3 + 8;
+  lVar6 = 2;
+  iVar1 = DAT_84ef90f8 + param_2;
+  iVar2 = DAT_84ef90f8 + 4 + param_2;
+  *(undefined1 *)(iVar3 + 0x28) = *(undefined1 *)(DAT_84ef90f8 + param_2);
+  *(undefined1 *)(iVar3 + 0x29) = *(undefined1 *)(iVar1 + 1);
+  *(undefined1 *)(iVar3 + 0x2a) = *(undefined1 *)(iVar1 + 2);
+  *(undefined1 *)(iVar3 + 0x2b) = *(undefined1 *)(iVar1 + 3);
+  iVar4 = DAT_84ef90f8 + 8;
+  *(undefined1 *)(iVar3 + 0x2c) = *(undefined1 *)(DAT_84ef90f8 + 4 + param_2);
+  iVar1 = iVar4 + param_2;
+  *(undefined1 *)(iVar3 + 0x2d) = *(undefined1 *)(iVar2 + 1);
+  *(undefined1 *)(iVar3 + 0x2e) = *(undefined1 *)(iVar2 + 2);
+  *(undefined1 *)(iVar3 + 0x2f) = *(undefined1 *)(iVar2 + 3);
+  DAT_84ef90f8 = DAT_84ef90f8 + 0xc;
+  *(undefined1 *)(iVar3 + 0x30) = *(undefined1 *)(iVar4 + param_2);
+  *(undefined1 *)(iVar3 + 0x31) = *(undefined1 *)(iVar1 + 1);
+  *(undefined1 *)(iVar3 + 0x32) = *(undefined1 *)(iVar1 + 2);
+  *(undefined1 *)(iVar3 + 0x33) = *(undefined1 *)(iVar1 + 3);
+  do {
+    _Initialize_SlidingWindow_Gesture__QAAJI_Z(iVar5,*(undefined4 *)(iVar3 + 0x30));
+    lVar6 = lVar6 + -1;
+    iVar5 = iVar5 + 0x10;
+  } while (lVar6 != 0);
+  __restgprlr_29(0);
+  return;
 }
 
 
 // 82AD1028  ?FilterDetectionResults@StrongClassifier@Gesture@@QAAXIMPAUResults@12@@Z  (line unknown)
 
-void _FilterDetectionResults_StrongClassifier_Gesture__QAAXIMPAUResults_12__Z(void)
+void _FilterDetectionResults_StrongClassifier_Gesture__QAAXIMPAUResults_12__Z
+               (undefined8 param_1,ulonglong param_2,undefined8 param_3,float *param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  int iVar1;
+  longlong lVar2;
+  uint uVar3;
+  int iVar4;
+  float fVar5;
+  float fVar6;
+  bool bVar7;
+  double dVar8;
+  double extraout_f1;
+  double dVar9;
+  double dVar10;
+  
+  lVar2 = __savegprlr_29();
+  iVar1 = (int)lVar2;
+  uVar3 = 0;
+  dVar9 = 0.0;
+  dVar10 = dVar9;
+  if (*(uint *)(iVar1 + 0x30) != 0) {
+    iVar4 = 0;
+    do {
+      dVar8 = (double)*(float *)(iVar4 + *(int *)((int)((param_2 & 0xffffffff) << 4) + iVar1 + 0x14)
+                                );
+      uVar3 = uVar3 + 1;
+      if (dVar8 < 0.0) {
+        dVar8 = dVar9;
+      }
+      iVar4 = iVar4 + 4;
+      dVar10 = (double)(float)(dVar8 + dVar10);
+    } while (uVar3 < *(uint *)(iVar1 + 0x30));
+  }
+  bVar7 = (double)*(float *)(iVar1 + 0x2c) < dVar10;
+  dVar8 = extraout_f1;
+  _Add_SlidingWindow_Gesture__QAAXM_Z(extraout_f1,(param_2 & 0xfffffff) * 0x10 + lVar2 + 8);
+  if (dVar8 < 0.0) {
+    dVar8 = dVar9;
+  }
+  *param_4 = (float)(dVar8 + dVar10);
+  fVar5 = (float)(uint)(*(float *)(iVar1 + 0x2c) < (float)(dVar8 + dVar10));
+  param_4[1] = fVar5;
+  if ((bVar7) || (fVar6 = 1.4013e-45, fVar5 == 0.0)) {
+    fVar6 = 0.0;
+  }
+  param_4[2] = fVar6;
+  __restgprlr_29();
+  return;
 }
 
 
@@ -284,35 +496,390 @@ void __1GestureDetector_Gesture__QAA_XZ(undefined8 param_1)
 
 
 // 82AD11C0  ?Initialize@GestureDetector@Gesture@@IAAJII@Z  (line unknown)
+// global m_nNumClassifierData register:000000e4 HighGlobal uint (4)
+// global m_ClassifierData 84ef90ec HighGlobal ClassifierData * * (4)
+// global m_pClassifierDataUsed 84ef90f4 HighGlobal uchar * (4)
+// global _m_uPreviousTimeStamp 84ef90d8 HighGlobal undefined8 (8)
+// global DAT_84ef90e0 84ef90e0 HighGlobal undefined8 (8)
+// ptradd PTRADD 84ef90f4 -1 1
 
-void _Initialize_GestureDetector_Gesture__IAAJII_Z(void)
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void _Initialize_GestureDetector_Gesture__IAAJII_Z
+               (undefined8 param_1,undefined8 param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
+  undefined8 uVar1;
+  longlong lVar2;
+  int iVar3;
+  uint uVar4;
+  
   __savegprlr_28();
+  uVar1 = _Initialize_StrongClassifier_Gesture__QAAJI_Z();
+  if ((int)uVar1 < 0) goto LAB_82ad12cc;
+  Gesture::GestureDetector::m_nNumClassifierData = (uint)param_3;
+  if (Gesture::GestureDetector::m_ClassifierData == (ClassifierData **)0x0) {
+    lVar2 = (param_3 & 0x3fffffff) << 2;
+    if (0x3fffffff < (param_3 & 0xffffffff)) {
+      lVar2 = -1;
+    }
+    Gesture::GestureDetector::m_ClassifierData = (ClassifierData **)XMemAlloc(lVar2,0x209c0000);
+    if (Gesture::GestureDetector::m_ClassifierData != (ClassifierData **)0x0) {
+      uVar4 = 0;
+      if (Gesture::GestureDetector::m_nNumClassifierData != 0) {
+        iVar3 = 0;
+        do {
+          uVar4 = uVar4 + 1;
+          *(undefined4 *)(iVar3 + (int)Gesture::GestureDetector::m_ClassifierData) = 0;
+          iVar3 = iVar3 + 4;
+        } while (uVar4 < Gesture::GestureDetector::m_nNumClassifierData);
+      }
+      goto LAB_82ad1264;
+    }
+LAB_82ad1224:
+    uVar1 = 0xffffffff80004005;
+  }
+  else {
+LAB_82ad1264:
+    if (Gesture::GestureDetector::m_pClassifierDataUsed == (uchar *)0x0) {
+      Gesture::GestureDetector::m_pClassifierDataUsed = (uchar *)XMemAlloc(param_3,0x209c0000);
+      if (Gesture::GestureDetector::m_pClassifierDataUsed == (uchar *)0x0) goto LAB_82ad1224;
+      uVar4 = 0;
+      if (Gesture::GestureDetector::m_nNumClassifierData != 0) {
+        do {
+          Gesture::GestureDetector::m_pClassifierDataUsed[uVar4] = '\0';
+          uVar4 = uVar4 + 1;
+        } while (uVar4 < Gesture::GestureDetector::m_nNumClassifierData);
+      }
+    }
+    uVar1 = 0;
+    _m_uPreviousTimeStamp = 0;
+    DAT_84ef90e0 = 0;
+  }
+LAB_82ad12cc:
+  __restgprlr_28(uVar1);
+  return;
 }
 
 
 // 82AD12D8  ?LoadFromMemory@GestureDetector@Gesture@@QAAJPAX@Z  (line unknown)
+// global DAT_84ef90f8 84ef90f8 HighGlobal int (4)
+// global __security_cookie 82ec6e50 HighGlobal uintptr_t (4)
+// global m_ClassifierData 84ef90ec HighGlobal ClassifierData * * (4)
+// global m_pClassifierDataUsed 84ef90f4 HighGlobal uchar * (4)
+// ptradd PTRADD 84ef90ec -1 4
+// ptradd PTRADD 84ef90f4 -1 1
+// ptradd PTRADD 84ef90f4 -1 1
 
-void _LoadFromMemory_GestureDetector_Gesture__QAAJPAX_Z(void)
+/* WARNING: Restarted to delay deadcode elimination for space: stack */
+
+void _LoadFromMemory_GestureDetector_Gesture__QAAJPAX_Z(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_22();
+  char cVar1;
+  char cVar2;
+  int iVar3;
+  int iVar4;
+  uint uVar5;
+  float fVar6;
+  int *piVar8;
+  longlong lVar7;
+  int iVar9;
+  int *piVar10;
+  char *pcVar11;
+  char *pcVar12;
+  float fVar13;
+  int iVar14;
+  uint uVar15;
+  undefined4 local_80;
+  char local_70 [20];
+  uintptr_t local_5c;
+  
+  piVar8 = (int *)__savegprlr_22();
+  iVar14 = DAT_84ef90f8;
+  local_5c = __security_cookie;
+  if ((param_2 & 0xffffffff) != 0) {
+    iVar9 = (int)param_2;
+    memcpy(local_70,(void *)(DAT_84ef90f8 + iVar9),0x14);
+    pcVar11 = "GestureDetectorFile";
+    pcVar12 = local_70;
+    do {
+      cVar1 = *pcVar12;
+      cVar2 = *pcVar11;
+      if (cVar1 == '\0') break;
+      pcVar12 = pcVar12 + 1;
+      pcVar11 = pcVar11 + 1;
+    } while (cVar1 == cVar2);
+    if (cVar1 == cVar2) {
+      iVar3 = iVar14 + 0x14 + iVar9;
+      local_80 = (float)CONCAT31(CONCAT21(CONCAT11(*(undefined1 *)(iVar14 + 0x14 + iVar9),
+                                                   *(undefined1 *)(iVar3 + 1)),
+                                          *(undefined1 *)(iVar3 + 2)),*(undefined1 *)(iVar3 + 3));
+      if (ABS(local_80 - 1.0) <= 1.1920929e-07) {
+        iVar3 = iVar14 + 0x18 + iVar9;
+        iVar4 = iVar14 + 0x1c + iVar9;
+        DAT_84ef90f8 = iVar14 + 0x20;
+        local_80 = (float)CONCAT31(CONCAT21(CONCAT11(*(undefined1 *)(iVar14 + 0x1c + iVar9),
+                                                     *(undefined1 *)(iVar4 + 1)),
+                                            *(undefined1 *)(iVar4 + 2)),*(undefined1 *)(iVar4 + 3));
+        uVar5 = (uint)local_80;
+        local_80 = (float)CONCAT31(CONCAT21(CONCAT11(*(undefined1 *)(iVar14 + 0x18 + iVar9),
+                                                     *(undefined1 *)(iVar3 + 1)),
+                                            *(undefined1 *)(iVar3 + 2)),*(undefined1 *)(iVar3 + 3));
+        fVar6 = local_80;
+        lVar7 = _Initialize_GestureDetector_Gesture__IAAJII_Z(piVar8,local_80,uVar5);
+        if (-1 < lVar7) {
+          uVar15 = 0;
+          if (uVar5 != 0) {
+            iVar14 = 0;
+            do {
+              if (*(int *)(iVar14 + (int)Gesture::GestureDetector::m_ClassifierData) == 0) {
+                iVar9 = _CreatNewInstance_ClassifierData_Gesture__SAPAV12_PAX_Z(param_2);
+                *(int *)(iVar14 + (int)Gesture::GestureDetector::m_ClassifierData) = iVar9;
+                if (iVar9 == 0) goto LAB_82ad1608;
+                lVar7 = (**(code **)(**(int **)(iVar14 + (int)Gesture::GestureDetector::
+                                                              m_ClassifierData) + 4))
+                                  (*(int **)(iVar14 + (int)Gesture::GestureDetector::
+                                                           m_ClassifierData),param_2);
+                if (lVar7 < 0) {
+                  __security_check_cookie(local_5c);
+                  goto LAB_82ad1618;
+                }
+              }
+              else {
+                piVar10 = (int *)_CreatNewInstance_ClassifierData_Gesture__SAPAV12_PAX_Z(param_2);
+                if (piVar10 == (int *)0x0) goto LAB_82ad1608;
+                lVar7 = (**(code **)(*piVar10 + 4))(piVar10,param_2);
+                if (lVar7 < 0) goto LAB_82ad15f0;
+                XMemFree(piVar10,0x209c0000);
+              }
+              uVar15 = uVar15 + 1;
+              iVar14 = iVar14 + 4;
+            } while (uVar15 < uVar5);
+          }
+          lVar7 = _Read_StrongClassifier_Gesture__QAAJPAX_Z(piVar8,param_2);
+          if (-1 < lVar7) {
+            fVar13 = 0.0;
+            if (fVar6 == 0.0) {
+LAB_82ad1570:
+              uVar15 = 0;
+              if (uVar5 != 0) {
+                iVar14 = 0;
+                do {
+                  if (Gesture::GestureDetector::m_pClassifierDataUsed[uVar15] == '\0') {
+                    iVar9 = *(int *)(iVar14 + (int)Gesture::GestureDetector::m_ClassifierData);
+                    if (iVar9 != 0) {
+                      if (iVar9 != 0) {
+                        XMemFree(iVar9,0x209c0000);
+                      }
+                      *(undefined4 *)(iVar14 + (int)Gesture::GestureDetector::m_ClassifierData) = 0;
+                    }
+                  }
+                  uVar15 = uVar15 + 1;
+                  iVar14 = iVar14 + 4;
+                } while (uVar15 < uVar5);
+              }
+              DAT_84ef90f8 = 0;
+              __security_check_cookie(local_5c);
+              lVar7 = 0;
+            }
+            else {
+              iVar14 = 0;
+              while ((uint)fVar13 < (uint)piVar8[1]) {
+                lVar7 = _Read_WeakClassifier_Gesture__QAAJPAXPAI_Z
+                                  (iVar14 + *piVar8,param_2,&local_80);
+                if (lVar7 < 0) goto LAB_82ad15f0;
+                fVar13 = (float)((int)fVar13 + 1);
+                iVar9 = iVar14 + *piVar8;
+                iVar14 = iVar14 + 0xc;
+                *(ClassifierData **)(iVar9 + 8) =
+                     Gesture::GestureDetector::m_ClassifierData[(int)local_80];
+                Gesture::GestureDetector::m_pClassifierDataUsed[(int)local_80] = '\x01';
+                if ((uint)fVar6 <= (uint)fVar13) goto LAB_82ad1570;
+              }
+              lVar7 = -0x7fffbffb;
+LAB_82ad15f0:
+              __security_check_cookie(local_5c);
+            }
+            goto LAB_82ad1618;
+          }
+        }
+        __security_check_cookie(local_5c);
+        goto LAB_82ad1618;
+      }
+    }
+    DAT_84ef90f8 = 0;
+  }
+LAB_82ad1608:
+  __security_check_cookie(local_5c);
+  lVar7 = -0x7fffbffb;
+LAB_82ad1618:
+  __restgprlr_22(lVar7);
+  return;
 }
 
 
 // 82AD1620  ?ApplyTiltCorrection@GestureDetector@Gesture@@KAXIPAU_NUI_SKELETON_DATA@@PBU3@PAU__vector4@@H@Z  (line unknown)
+// global DAT_84ef9130 84ef9130 HighGlobal uint (4)
+// global _DAT_84ef9120 84ef9120 HighGlobal undefined1[16] (16)
+// global ___vmx@000000003f8000000000000000000000 8218ac50 HighGlobal undefined1[16] (16)
+// global _DAT_84ef9100 unique:100003ab HighGlobal undefined1[16] (16)
+// global _DAT_84ef9110 unique:100003bb HighGlobal undefined1[16] (16)
+// global ___real@3dcccccd 82002000 HighGlobal undefined1[16] (16)
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* WARNING: Restarted to delay deadcode elimination for space: stack */
 
 void _ApplyTiltCorrection_GestureDetector_Gesture__KAXIPAU_NUI_SKELETON_DATA__PBU3_PAU__vector4__H_Z
-               (void)
+               (int param_1,int param_2,int *param_3,uint param_4,int param_5)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  undefined4 *puVar1;
+  int iVar2;
+  uint uVar3;
+  longlong lVar4;
+  double dVar5;
+  undefined1 auVar6 [16];
+  undefined1 auVar7 [16];
+  undefined1 auVar8 [16];
+  undefined1 auVar9 [16];
+  undefined1 auVar10 [16];
+  undefined1 auVar11 [16];
+  undefined1 auVar12 [16];
+  undefined4 uVar15;
+  undefined4 uVar16;
+  undefined4 uVar17;
+  undefined1 auVar13 [16];
+  undefined1 auVar14 [16];
+  float local_80;
+  undefined1 auStack_70 [88];
+  
+  if ((param_2 != 0) && (param_3 != (int *)0x0)) {
+    if ((DAT_84ef9130 & 1) == 0) {
+      DAT_84ef9130 = DAT_84ef9130 | 1;
+      _DAT_84ef9120 = ___vmx_000000003f8000000000000000000000;
+    }
+    auVar6 = _DAT_84ef9120;
+    if ((DAT_84ef9130 & 2) == 0) {
+      DAT_84ef9130 = DAT_84ef9130 | 2;
+      _DAT_84ef9100 = _DAT_84ef9120;
+      _DAT_84ef9110 = _DAT_84ef9120;
+    }
+    if (param_5 != 0) {
+      iVar2 = param_1 * 0x10;
+      puVar1 = (undefined4 *)(param_4 & 0xfffffff0);
+      uVar15 = puVar1[1];
+      uVar16 = puVar1[2];
+      uVar17 = puVar1[3];
+      *(undefined4 *)(&DAT_84ef9100 + iVar2) = *puVar1;
+      *(undefined4 *)(iVar2 + -0x7b106efc) = uVar15;
+      *(undefined4 *)(iVar2 + -0x7b106ef8) = uVar16;
+      *(undefined4 *)(iVar2 + -0x7b106ef4) = uVar17;
+    }
+    auVar13 = *(undefined1 (*) [16])(param_4 & 0xfffffff0);
+    auVar11 = vectorDotProduct3FloatingPoint(auVar13,auVar13);
+    local_80 = auVar11._0_4_;
+    if (ABS(local_80) < 1.1920929e-07) {
+      auVar13 = auVar6;
+    }
+    auVar11 = *(undefined1 (*) [16])(&DAT_84ef9100 + param_1 * 0x10);
+    auVar10 = vectorSubtractFloatingPoint(auVar13,auVar11);
+    auVar13 = (___real_3dcccccd << ZEXT816(0) * (undefined1  [16])0x8) >> ZEXT116(0x60);
+    auVar13 = vectorMultiplyAddFloatingPoint
+                        (auVar10,auVar13 & (undefined1  [16])0xffffffff | auVar13 << 0x20 |
+                                 (auVar13 & (undefined1  [16])0xffffffff) << 0x40 | auVar13 << 0x60,
+                         auVar11);
+    *(undefined1 (*) [16])(&DAT_84ef9100 + param_1 * 0x10) = auVar13;
+    if (*param_3 == 2) {
+      auVar12 = vectorDotProduct4FloatingPoint(auVar13,auVar13);
+      auVar11 = ZEXT416(1);
+      auVar10 = ZEXT416(0);
+      auVar14 = auVar10 | auVar10 << 0x20 | auVar10 << 0x40 | auVar10 << 0x60;
+      auVar7 = vectorConvertFromSignedFixedPointWord
+                         (auVar11 | auVar11 << 0x20 | auVar11 << 0x40 | auVar11 << 0x60,1);
+      auVar11 = vectorReciprocalSquareRootEstimateFloatingPoint(auVar12);
+      auVar9 = vectorMultiplyFloatingPoint(auVar12,auVar7);
+      auVar10 = vectorCompareEqualToFloatingPoint(auVar12,auVar14);
+      auVar8 = vectorMultiplyFloatingPoint(auVar11,auVar11);
+      auVar7 = vectorNegativeMultiplySubtractFloatingPoint(auVar9,auVar8,auVar7);
+      auVar11 = vectorMultiplyAddFloatingPoint(auVar11,auVar7,auVar11);
+      auVar13 = vectorMultiplyFloatingPoint(auVar13,auVar11);
+      auVar13 = vectorConditionalSelect(auVar13,auVar12,auVar10);
+      auVar11 = vectorMultiplyFloatingPoint
+                          ((auVar13 >> ZEXT116(0x40)) << 0x60 |
+                           (auVar13 >> ZEXT116(0x20) & (undefined1  [16])0xffffffff) << 0x40 |
+                           (auVar13 >> ZEXT116(0x60)) << 0x20 |
+                           auVar13 >> ZEXT116(0) & (undefined1  [16])0xffffffff,
+                           (auVar6 >> ZEXT116(0x20)) << 0x60 |
+                           (auVar6 >> ZEXT116(0x60) & (undefined1  [16])0xffffffff) << 0x40 |
+                           (auVar6 >> ZEXT116(0x40)) << 0x20 |
+                           auVar6 >> ZEXT116(0) & (undefined1  [16])0xffffffff);
+      auVar11 = vectorNegativeMultiplySubtractFloatingPoint
+                          ((auVar13 >> ZEXT116(0x20)) << 0x60 |
+                           (auVar13 >> ZEXT116(0x60) & (undefined1  [16])0xffffffff) << 0x40 |
+                           (auVar13 >> ZEXT116(0x40)) << 0x20 |
+                           auVar13 >> ZEXT116(0) & (undefined1  [16])0xffffffff,
+                           (auVar6 >> ZEXT116(0x40)) << 0x60 |
+                           (auVar6 >> ZEXT116(0x20) & (undefined1  [16])0xffffffff) << 0x40 |
+                           (auVar6 >> ZEXT116(0x60)) << 0x20 |
+                           auVar6 >> ZEXT116(0) & (undefined1  [16])0xffffffff,auVar11);
+      auVar11 = vectorCompareEqualToFloatingPoint(auVar11,auVar14);
+      if (auVar11 == ~ZEXT116(0)) {
+        auVar13 = vectorUnpackD3D(auVar14,4);
+        auVar6 = (auVar13 >> ZEXT116(0)) << 0x60 |
+                 (auVar13 >> ZEXT116(0x20) & (undefined1  [16])0xffffffff) << 0x40 |
+                 (auVar13 >> ZEXT116(0x20)) << 0x20 |
+                 auVar13 >> ZEXT116(0x20) & (undefined1  [16])0xffffffff;
+        auVar10 = (auVar13 >> ZEXT116(0x20)) << 0x60 |
+                  (auVar13 >> ZEXT116(0) & (undefined1  [16])0xffffffff) << 0x40 |
+                  (auVar13 >> ZEXT116(0x20)) << 0x20 |
+                  auVar13 >> ZEXT116(0x20) & (undefined1  [16])0xffffffff;
+        auVar11 = (auVar13 >> ZEXT116(0x20)) << 0x60 |
+                  (auVar13 >> ZEXT116(0x20) & (undefined1  [16])0xffffffff) << 0x40 |
+                  (auVar13 >> ZEXT116(0)) << 0x20 |
+                  auVar13 >> ZEXT116(0x20) & (undefined1  [16])0xffffffff;
+        auVar13 = (auVar13 >> ZEXT116(0x20)) << 0x60 |
+                  (auVar13 >> ZEXT116(0x20) & (undefined1  [16])0xffffffff) << 0x40 |
+                  (auVar13 >> ZEXT116(0x20)) << 0x20 |
+                  auVar13 >> ZEXT116(0) & (undefined1  [16])0xffffffff;
+      }
+      else {
+        auVar6 = vectorDotProduct4FloatingPoint(auVar6,auVar13);
+        local_80 = auVar6._0_4_;
+        dVar5 = acos((double)local_80);
+        uVar3 = _XMMatrixRotationAxis__YA_AU_XMMATRIX__U__vector4__M_Z
+                          ((double)(float)dVar5,auStack_70);
+        auVar6 = *(undefined1 (*) [16])(uVar3 & 0xfffffff0);
+        auVar10 = *(undefined1 (*) [16])(uVar3 + 0x10 & 0xfffffff0);
+        auVar11 = *(undefined1 (*) [16])(uVar3 + 0x20 & 0xfffffff0);
+        auVar13 = *(undefined1 (*) [16])(uVar3 + 0x30 & 0xfffffff0);
+      }
+      uVar3 = param_2 + 0x20;
+      lVar4 = 0x14;
+      do {
+        auVar9 = *(undefined1 (*) [16])((int)param_3 + (uVar3 - param_2) & 0xfffffff0);
+        auVar7 = auVar9 >> ZEXT116(0x20);
+        auVar8 = auVar9 >> ZEXT116(0x40);
+        auVar9 = auVar9 >> ZEXT116(0x60);
+        auVar7 = vectorMultiplyAddFloatingPoint
+                           (auVar11,auVar7 & (undefined1  [16])0xffffffff | auVar7 << 0x20 |
+                                    (auVar7 & (undefined1  [16])0xffffffff) << 0x40 | auVar7 << 0x60
+                            ,auVar13);
+        auVar7 = vectorMultiplyAddFloatingPoint
+                           (auVar8 & (undefined1  [16])0xffffffff | auVar8 << 0x20 |
+                            (auVar8 & (undefined1  [16])0xffffffff) << 0x40 | auVar8 << 0x60,auVar10
+                            ,auVar7);
+        auVar7 = vectorMultiplyAddFloatingPoint
+                           (auVar9 & (undefined1  [16])0xffffffff | auVar9 << 0x20 |
+                            (auVar9 & (undefined1  [16])0xffffffff) << 0x40 | auVar9 << 0x60,auVar6,
+                            auVar7);
+        *(undefined1 (*) [16])(uVar3 & 0xfffffff0) = auVar7;
+        uVar3 = uVar3 + 0x10;
+        lVar4 = lVar4 + -1;
+      } while (lVar4 != 0);
+    }
+  }
+  return;
 }
 
 
@@ -339,47 +906,106 @@ float _Detect_StrongClassifier_Gesture__QAAHIPIAPAVClassifierData_2_PAUResults_1
 }
 
 
-// 82AD18B0  Detect  (line unknown)
+// 82AD18B0  ?Detect@GestureDetector@Gesture@@QAAHIPAUResults@StrongClassifier@2@H@Z  (line unknown)
 // global m_ClassifierData 84ef90ec HighGlobal ClassifierData * * (4)
 
-/* public: int __cdecl Gesture::GestureDetector::Detect(unsigned int,struct
-   Gesture::StrongClassifier::Results *,int) */
-
-int __thiscall
-Gesture::GestureDetector::Detect(GestureDetector *this,uint param_1,Results *param_2,int param_3)
+undefined8
+_Detect_GestureDetector_Gesture__QAAHIPAUResults_StrongClassifier_2_H_Z
+          (undefined8 param_1,int param_2,undefined4 *param_3,int param_4)
 
 {
   undefined4 uVar1;
-  int iVar2;
+  undefined8 uVar2;
   RingBuffer **ppRVar3;
   
-  ppRVar3 = &ClassifierData::m_SkeletonDataHistory + param_1 * 0x154;
+  ppRVar3 = &Gesture::ClassifierData::m_SkeletonDataHistory + param_2 * 0x154;
   if ((ppRVar3 + (int)*ppRVar3 * 0x70 + 4 != (RingBuffer **)0x0) &&
      (ppRVar3[(int)*ppRVar3 * 0x70 + 4] == (RingBuffer *)0x2)) {
-    iVar2 = _Detect_StrongClassifier_Gesture__QAAHIPIAPAVClassifierData_2_PAUResults_12_H_Z
-                      (this,param_1,m_ClassifierData,param_2);
-    return iVar2;
+    uVar2 = _Detect_StrongClassifier_Gesture__QAAHIPIAPAVClassifierData_2_PAUResults_12_H_Z
+                      (param_1,param_2,Gesture::GestureDetector::m_ClassifierData,param_3);
+    return uVar2;
   }
-  if (param_3 == 0) {
+  if (param_4 == 0) {
     uVar1 = 0xbf800000;
   }
   else {
     uVar1 = 0;
   }
-  *(undefined4 *)param_2 = uVar1;
-  *(undefined4 *)(param_2 + 4) = 0;
-  *(undefined4 *)(param_2 + 8) = 0;
+  *param_3 = uVar1;
+  param_3[1] = 0;
+  param_3[2] = 0;
   return 0;
 }
 
 
 // 82AD1928  ?Update@GestureDetector@Gesture@@SAXIPBU_NUI_SKELETON_DATA@@ABT_LARGE_INTEGER@@PAU__vector4@@@Z  (line unknown)
+// global __security_cookie 82ec6e50 HighGlobal uintptr_t (4)
+// global m_pClassifierDataUsed 84ef90f4 HighGlobal uchar * (4)
+// global m_nNumClassifierData 84ef90f0 HighGlobal uint (4)
+// global m_ClassifierData 84ef90ec HighGlobal ClassifierData * * (4)
 
 void _Update_GestureDetector_Gesture__SAXIPBU_NUI_SKELETON_DATA__ABT_LARGE_INTEGER__PAU__vector4___Z
-               (void)
+               (undefined8 param_1,undefined8 param_2,longlong *param_3,ulonglong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_25();
+  undefined4 *puVar1;
+  int iVar2;
+  ulonglong uVar3;
+  ulonglong uVar4;
+  longlong lVar5;
+  longlong lVar6;
+  int iVar7;
+  double dVar8;
+  float local_220;
+  int local_21c;
+  undefined1 auStack_210 [448];
+  uintptr_t local_50;
+  
+  iVar2 = __savegprlr_25();
+  lVar6 = *param_3;
+  local_21c = 0;
+  lVar5 = *(longlong *)(&Gesture::GestureDetector::m_uPreviousTimeStamp + iVar2 * 2);
+  local_50 = __security_cookie;
+  dVar8 = (double)__u64tod(lVar6 - lVar5);
+  local_220 = (float)dVar8 * 0.001;
+  if (lVar5 == 0) {
+    local_21c = 1;
+    local_220 = 0.0;
+  }
+  *(longlong *)(&Gesture::GestureDetector::m_uPreviousTimeStamp + iVar2 * 2) = lVar6;
+  XMemCpy(auStack_210,param_2,0x1c0);
+  if ((param_4 & 0xffffffff) != 0) {
+    _ApplyTiltCorrection_GestureDetector_Gesture__KAXIPAU_NUI_SKELETON_DATA__PBU3_PAU__vector4__H_Z
+              (iVar2,auStack_210,param_2,param_4,local_21c);
+  }
+  _UpdateHistory_ClassifierData_Gesture__SAXIPBU_NUI_SKELETON_DATA__MPAH_Z
+            ((double)local_220,iVar2,auStack_210);
+  if (local_21c != 0) {
+    local_220 = 0.033;
+  }
+  if (Gesture::GestureDetector::m_pClassifierDataUsed != (uchar *)0x0) {
+    XMemFree(Gesture::GestureDetector::m_pClassifierDataUsed,0x209c0000);
+    Gesture::GestureDetector::m_pClassifierDataUsed = (uchar *)0x0;
+  }
+  uVar3 = (ulonglong)Gesture::GestureDetector::m_nNumClassifierData;
+  uVar4 = ZEXT48(Gesture::GestureDetector::m_ClassifierData);
+  dataCacheBlockTouch(uVar4);
+  dataCacheBlockTouch(uVar4 + 0x80);
+  if (uVar3 != 0) {
+    iVar7 = 0;
+    do {
+      puVar1 = *(undefined4 **)(iVar7 + (int)uVar4);
+      if (puVar1 != (undefined4 *)0x0) {
+        (**(code **)*puVar1)(puVar1,iVar2,&local_220);
+        uVar4 = ZEXT48(Gesture::GestureDetector::m_ClassifierData);
+      }
+      dataCacheBlockTouch((ulonglong)*(uint *)(iVar7 + (int)uVar4) + 0x80);
+      uVar3 = uVar3 - 1;
+      iVar7 = iVar7 + 4;
+    } while (uVar3 != 0);
+  }
+  __security_check_cookie(local_50);
+  __restgprlr_25();
+  return;
 }
 

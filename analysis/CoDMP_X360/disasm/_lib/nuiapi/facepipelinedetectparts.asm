@@ -5,7 +5,7 @@
   82ACA764  91630000             stw r11,0x0(r3)
   82ACA768  4E800020             blr
 
-; 82ACA770  DetectParts  (line unknown)
+; 82ACA770  ?DetectParts@FacePipelineDetectParts@Identity@@QAAJPBEHHPAVFace@2@@Z  (line unknown)
   82ACA770  80630000             lwz r3,0x0(r3)
   82ACA774  81630000             lwz r11,0x0(r3)
   82ACA778  816B0004             lwz r11,0x4(r11)

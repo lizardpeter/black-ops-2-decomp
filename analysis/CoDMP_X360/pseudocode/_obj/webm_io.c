@@ -2,11 +2,82 @@
 
 // 82709E58  ?WebM_UrlMethodRegister@@YAXPBDP6APAX0_NPAH@ZP6AXPAX@ZP6AH44H1@ZP6AH4PBXH@Z@Z  (line unknown)
 
-void _WebM_UrlMethodRegister__YAXPBDP6APAX0_NPAH_ZP6AXPAX_ZP6AH44H1_ZP6AH4PBXH_Z_Z(void)
+void _WebM_UrlMethodRegister__YAXPBDP6APAX0_NPAH_ZP6AXPAX_ZP6AH44H1_ZP6AH4PBXH_Z_Z
+               (undefined8 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
+               undefined4 param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  char cVar1;
+  char cVar2;
+  undefined8 in_r0;
+  char *pcVar3;
+  ulonglong uVar4;
+  int iVar5;
+  UrlMethod **ppUVar6;
+  char *pcVar7;
+  UrlMethod **ppUVar8;
+  uint uVar9;
+  int iVar10;
+  UrlMethod **ppUVar11;
+  
+  pcVar3 = (char *)__savegprlr_28();
+  ppUVar11 = &urlMethods;
+  iVar5 = 0;
+  uVar4 = 0;
+  ppUVar6 = ppUVar11;
+  do {
+    ppUVar8 = ppUVar6;
+    pcVar7 = pcVar3;
+    if (ppUVar6[0x10] == (UrlMethod *)0x0) break;
+    do {
+      cVar1 = *(char *)ppUVar8;
+      cVar2 = *pcVar7;
+      if (cVar1 == '\0') break;
+      ppUVar8 = (UrlMethod **)((int)ppUVar8 + 1);
+      pcVar7 = pcVar7 + 1;
+    } while (cVar1 == cVar2);
+    if (cVar1 == cVar2) {
+      iVar10 = iVar5 * 0x50;
+      (&DAT_843e18d0)[iVar5 * 0x14] = param_2;
+      *(undefined4 *)(iVar10 + -0x7bc1e72c) = param_3;
+      *(undefined4 *)(iVar10 + -0x7bc1e728) = param_4;
+      *(undefined4 *)(iVar10 + -0x7bc1e724) = param_5;
+      __restgprlr_28();
+      return;
+    }
+    uVar4 = uVar4 + 0x50;
+    iVar5 = iVar5 + 1;
+    ppUVar6 = ppUVar6 + 0x14;
+  } while ((uVar4 & 0xffffffff) < 800);
+  uVar9 = 0;
+  uVar4 = 0;
+  do {
+    if (*(char *)ppUVar11 == '\0') {
+      if (uVar9 < 10) {
+        iVar5 = uVar9 * 0x50;
+        (&DAT_843e18d0)[uVar9 * 0x14] = param_2;
+        *(undefined4 *)(iVar5 + -0x7bc1e72c) = param_3;
+        *(undefined4 *)(iVar5 + -0x7bc1e728) = param_4;
+        *(undefined4 *)(iVar5 + -0x7bc1e724) = param_5;
+        pcVar3 = strncpy((char *)(&urlMethods + uVar9 * 0x14),pcVar3,0x3f);
+        goto LAB_82709f9c;
+      }
+      break;
+    }
+    uVar4 = uVar4 + 0x50;
+    uVar9 = uVar9 + 1;
+    ppUVar11 = ppUVar11 + 0x14;
+  } while ((uVar4 & 0xffffffff) < 800);
+  pcVar3 = (char *)Assert_MyHandler(0xffffffff820e9fb0,0x36,0,0xffffffff8225c6da,0xffffffff820e9fd0)
+  ;
+  if (((uint)pcVar3 & 0xff) == 0) {
+    trapWord(0x1f,in_r0,0x16);
+    __restgprlr_28();
+    return;
+  }
+LAB_82709f9c:
+  __restgprlr_28(pcVar3);
+  return;
 }
 
 
@@ -15,18 +86,76 @@ void _WebM_UrlMethodRegister__YAXPBDP6APAX0_NPAH_ZP6AXPAX_ZP6AH44H1_ZP6AH4PBXH_Z
 void _WebM_UrlMethodFind__YAPAUUrlMethod__PBD_Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_26();
+  char *_Str;
+  char *pcVar1;
+  int iVar2;
+  ulonglong uVar3;
+  ulonglong uVar4;
+  UrlMethod **_Str1;
+  
+  _Str = (char *)__savegprlr_26();
+  pcVar1 = strchr(_Str,0x3a);
+  if (pcVar1 != (char *)0x0) {
+    uVar4 = 0;
+    _Str1 = &urlMethods;
+    uVar3 = 0;
+    do {
+      if (_Str1[0x10] == (UrlMethod *)0x0) break;
+      iVar2 = strncmp((char *)_Str1,_Str,(int)pcVar1 - (int)_Str);
+      if (iVar2 == 0) {
+        __restgprlr_26((uVar4 + (uVar4 & 0x3fffffff) * 4 & 0xfffffff) * 0x10 + -0x7bc1e770);
+        return;
+      }
+      uVar3 = uVar3 + 0x50;
+      uVar4 = uVar4 + 1;
+      _Str1 = _Str1 + 0x14;
+    } while ((uVar3 & 0xffffffff) < 800);
+  }
+  __restgprlr_26(0);
+  return;
 }
 
 
 // 8270A040  ?WinApi_FileOpen@@YAPAXPBD_NPAH@Z  (line unknown)
 
-void _WinApi_FileOpen__YAPAXPBD_NPAH_Z(void)
+void _WinApi_FileOpen__YAPAXPBD_NPAH_Z(undefined8 param_1,ulonglong param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined8 uVar1;
+  HANDLE pvVar2;
+  DWORD DVar3;
+  ulonglong uVar4;
+  DWORD local_30 [12];
+  
+  uVar1 = __savegprlr_29();
+  if ((param_2 & 0xff) == 0) {
+    pvVar2 = CreateFileA((LPCSTR)uVar1,0x80000000,7,(LPSECURITY_ATTRIBUTES)0x0,3,0x8000000,
+                         (HANDLE)0x0);
+    uVar4 = (ulonglong)(int)pvVar2;
+    if (pvVar2 == (HANDLE)0xffffffff) {
+      DVar3 = GetLastError();
+      _Com_Printf__YAXHPBDZZ(10,0xffffffff820a7794,uVar1,DVar3,DVar3);
+      uVar4 = 0;
+    }
+    if ((param_3 & 0xffffffff) != 0) {
+      if ((uVar4 & 0xffffffff) == 0) goto LAB_8270a088;
+      GetFileSize((HANDLE)uVar4,local_30);
+      *(DWORD *)param_3 = local_30[0];
+    }
+  }
+  else {
+    pvVar2 = CreateFileA((LPCSTR)uVar1,0x40000000,7,(LPSECURITY_ATTRIBUTES)0x0,2,0x8000080,
+                         (HANDLE)0x0);
+    uVar4 = (ulonglong)(int)pvVar2;
+    if ((param_3 & 0xffffffff) != 0) {
+LAB_8270a088:
+      *(DWORD *)param_3 = 0xffffffff;
+      __restgprlr_29(uVar4);
+      return;
+    }
+  }
+  __restgprlr_29(uVar4);
+  return;
 }
 
 
@@ -131,12 +260,38 @@ void _WebM_DWUpload_FileClose__YAXPAX_Z(void)
 
 
 // 8270A1F0  ?WebM_DWUpload_FileWrite@@YAHPAXPBXH@Z  (line unknown)
+// global DAT_843e1878 843e1878 HighGlobal char (1)
+// global DAT_843e1880 register:000000e4 HighGlobal int (4)
+// global DAT_843e187c unique:100000d1 HighGlobal undefined4 (4)
+// global fshRenderWriteTimeout 849d57e0 HighGlobal dvar_t * (4)
 
-void _WebM_DWUpload_FileWrite__YAHPAXPBXH_Z(void)
+void _WebM_DWUpload_FileWrite__YAHPAXPBXH_Z
+               (undefined8 param_1,undefined4 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
+  int iVar1;
+  int iVar2;
+  int iVar3;
+  
   __savegprlr_27();
+  if (DAT_843e1878 != '\0') {
+    DAT_843e1880 = (int)param_3;
+    sync(1);
+    DAT_843e187c = param_2;
+    _Sys_SetWebMStreamingEvent__YAXXZ();
+    iVar1 = _Sys_Milliseconds__YAHXZ();
+    do {
+      if (DAT_843e1880 == 0) {
+        __restgprlr_27(param_3);
+        return;
+      }
+      Sys_Sleep(1);
+      iVar2 = _Dvar_GetInt__YAHPBUdvar_t___Z(fshRenderWriteTimeout);
+      iVar3 = _Sys_Milliseconds__YAHXZ();
+    } while (iVar3 - iVar1 <= iVar2);
+  }
+  __restgprlr_27(0xfffffffffffffffe);
+  return;
 }
 
 
@@ -215,10 +370,34 @@ void _Close_WebM_Url__QAAXXZ(undefined4 *param_1)
 
 // 8270A448  ?Open@WebM_Url@@QAA_NPBD_N@Z  (line unknown)
 
-void _Open_WebM_Url__QAA_NPBD_N_Z(void)
+void _Open_WebM_Url__QAA_NPBD_N_Z(undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  undefined4 *puVar2;
+  int iVar3;
+  longlong lVar1;
+  
+  puVar2 = (undefined4 *)__savegprlr_27();
+  if (puVar2[2] != 0) {
+    if (puVar2[1] != 0) {
+      (**(code **)(puVar2[1] + 0x44))();
+    }
+    puVar2[1] = 0;
+    puVar2[2] = 0;
+    *puVar2 = 0xffffffff;
+  }
+  puVar2[2] = 0;
+  puVar2[1] = 0;
+  *puVar2 = 0xffffffff;
+  iVar3 = _WebM_UrlMethodFind__YAPAUUrlMethod__PBD_Z(param_2);
+  puVar2[1] = iVar3;
+  if (iVar3 == 0) {
+    __restgprlr_27();
+    return;
+  }
+  lVar1 = (**(code **)(iVar3 + 0x40))(param_2,param_3,puVar2);
+  puVar2[2] = (int)lVar1;
+  __restgprlr_27(lVar1 != 0);
+  return;
 }
 

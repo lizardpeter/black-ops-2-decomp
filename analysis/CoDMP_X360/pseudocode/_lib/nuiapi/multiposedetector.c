@@ -56,82 +56,396 @@ longlong _compare_group_id_MultiPoseDetector_FaceCore__YAHPBX0_Z(uint *param_1,u
 
 // 82ACB800  ?_RectangleOverlapHelper@MERGERECT@MultiPoseDetector@FaceCore@@AAAXHN@Z  (line unknown)
 
-void __RectangleOverlapHelper_MERGERECT_MultiPoseDetector_FaceCore__AAAXHN_Z(void)
+void __RectangleOverlapHelper_MERGERECT_MultiPoseDetector_FaceCore__AAAXHN_Z
+               (undefined8 param_1,longlong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_21();
-}
-
-
-// 82ACB9C8  MergeRectangles  (line unknown)
-
-/* public: void __cdecl FaceCore::MultiPoseDetector::MERGERECT::MergeRectangles(struct
-   FaceCore::MultiPoseDetector::SCORED_RECT *,int,struct FaceCore::MultiPoseDetector::SCORED_RECT
-   *,unsigned long *,int) */
-
-void __thiscall
-FaceCore::MultiPoseDetector::MERGERECT::MergeRectangles
-          (MERGERECT *this,SCORED_RECT *param_1,int param_2,SCORED_RECT *param_3,ulong *param_4,
-          int param_5)
-
-{
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_20(this,param_1,param_2,param_3,param_4,param_5);
-}
-
-
-// 82ACBE28  DETECTOR  (line unknown)
-
-/* public: __cdecl FaceCore::MultiPoseDetector::DETECTOR::DETECTOR(void) */
-
-DETECTOR * __thiscall FaceCore::MultiPoseDetector::DETECTOR::DETECTOR(DETECTOR *this)
-
-{
-  return this;
-}
-
-
-// 82ACBE30  Load  (line unknown)
-
-/* public: long __cdecl FaceCore::MultiPoseDetector::DETECTOR::Load(char const *) */
-
-long __thiscall FaceCore::MultiPoseDetector::DETECTOR::Load(DETECTOR *this,char *param_1)
-
-{
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_25(this,param_1);
-}
-
-
-// 82ACBF78  GetMaxSmallerScale  (line unknown)
-
-/* public: unsigned long __cdecl FaceCore::MultiPoseDetector::DETECTOR::GetMaxSmallerScale(unsigned
-   long,unsigned long) */
-
-ulong __thiscall
-FaceCore::MultiPoseDetector::DETECTOR::GetMaxSmallerScale
-          (DETECTOR *this,ulong param_1,ulong param_2)
-
-{
-  ulong uVar1;
-  ulong **ppuVar2;
-  ulong uVar3;
-  uint uVar4;
+  float fVar1;
+  ushort *puVar2;
+  float *pfVar3;
+  int iVar4;
+  size_t _NumOfElements;
+  float *pfVar5;
+  float fVar6;
+  float *pfVar7;
+  int iVar8;
+  int iVar9;
+  float *pfVar10;
+  float *pfVar11;
+  float *_Base;
+  longlong lVar12;
+  double dVar13;
+  double extraout_f1;
+  double dVar14;
+  undefined8 local_80;
+  longlong local_78;
+  longlong local_70;
   
-  ppuVar2 = &cScanSize;
+  pfVar3 = (float *)__savegprlr_21();
+  _Base = pfVar3 + 0x380;
+  _NumOfElements = (size_t)param_2;
+  dVar14 = extraout_f1;
+  qsort(_Base,_NumOfElements,8,_compare_id_scored_rect_MultiPoseDetector_FaceCore__YAHPBX0_Z);
+  fVar6 = 0.0;
+  if (0 < (int)_NumOfElements) {
+    pfVar7 = pfVar3 + 0x37e;
+    lVar12 = param_2;
+    do {
+      pfVar7 = pfVar7 + 2;
+      *pfVar7 = fVar6;
+      fVar6 = (float)((int)fVar6 + 1);
+      lVar12 = lVar12 + -1;
+    } while (lVar12 != 0);
+    if (0 < (int)_NumOfElements) {
+      pfVar5 = pfVar3 + -1;
+      pfVar7 = pfVar3 + 0x37f;
+      lVar12 = param_2;
+      do {
+        pfVar7 = pfVar7 + 2;
+        puVar2 = (ushort *)*pfVar7;
+        local_80 = (longlong)(int)((uint)puVar2[2] - (uint)*puVar2);
+        local_78 = (longlong)(int)((uint)puVar2[3] - (uint)puVar2[1]);
+        pfVar5 = pfVar5 + 1;
+        *pfVar5 = (float)local_78 * (float)local_80;
+        lVar12 = lVar12 + -1;
+      } while (lVar12 != 0);
+      if (0 < (int)_NumOfElements) {
+        iVar8 = 1;
+        dVar13 = 2.0;
+        pfVar7 = pfVar3;
+        pfVar5 = _Base;
+        pfVar10 = pfVar3;
+        iVar9 = iVar8;
+        do {
+          for (; iVar8 < (int)_NumOfElements; iVar8 = iVar8 + 1) {
+            pfVar11 = _Base + 2;
+            fVar6 = *pfVar5;
+            fVar1 = *pfVar11;
+            if (fVar6 != fVar1) {
+              iVar4 = __IRECT_Intersect_MERGERECT_MultiPoseDetector_FaceCore__AAA_AW4IRECT_OVERLAP_23_PAUIRECT_23_00_Z
+                                (pfVar3,pfVar5[1],_Base[3],&local_80);
+              if (iVar4 == 0) break;
+              if (iVar4 != 1) {
+                local_78 = (longlong)(int)((uint)local_80._6_2_ - (uint)local_80._2_2_);
+                local_70 = (longlong)(int)((uint)local_80._4_2_ - (uint)local_80._0_2_);
+                if (dVar14 < ((double)((float)local_70 * (float)local_78) * dVar13) /
+                             (double)(pfVar7[1] + *pfVar10)) {
+                  if ((int)fVar1 < (int)fVar6) {
+                    *pfVar5 = fVar1;
+                  }
+                  else {
+                    *pfVar11 = fVar6;
+                  }
+                }
+              }
+            }
+            pfVar7 = pfVar7 + 1;
+            _Base = pfVar11;
+          }
+          param_2 = param_2 + -1;
+          _Base = pfVar5 + 2;
+          iVar8 = iVar9 + 1;
+          pfVar7 = pfVar10 + 1;
+          pfVar5 = _Base;
+          pfVar10 = pfVar7;
+          iVar9 = iVar8;
+        } while (param_2 != 0);
+      }
+    }
+  }
+  __restgprlr_21();
+  return;
+}
+
+
+// 82ACB9C8  ?MergeRectangles@MERGERECT@MultiPoseDetector@FaceCore@@QAAXPAUSCORED_RECT@23@H0PAKH@Z  (line unknown)
+
+/* WARNING: Restarted to delay deadcode elimination for space: stack */
+
+void _MergeRectangles_MERGERECT_MultiPoseDetector_FaceCore__QAAXPAUSCORED_RECT_23_H0PAKH_Z
+               (undefined8 param_1,longlong param_2,longlong param_3,int param_4,int *param_5,
+               int param_6)
+
+{
+  ushort *puVar1;
+  undefined4 uVar2;
+  int iVar3;
+  undefined4 *puVar4;
+  longlong lVar5;
+  ushort uVar6;
+  ushort uVar7;
+  longlong lVar8;
+  int iVar9;
+  longlong lVar10;
+  size_t _NumOfElements;
+  longlong lVar11;
+  longlong lVar12;
+  int iVar13;
+  uint uVar14;
+  double *pdVar15;
+  double *pdVar16;
+  longlong lVar17;
+  double dVar18;
+  double dVar19;
+  double dVar20;
+  double dVar21;
+  double dVar22;
+  double dVar23;
+  double dVar24;
+  double dVar25;
+  double dVar26;
+  double dVar27;
+  double dVar28;
+  double dVar29;
+  undefined8 local_120;
+  ushort uStack_fa;
+  ushort uStack_f2;
+  uint local_e0;
+  undefined1 auStack_dc [4];
+  undefined8 local_d8;
+  undefined4 local_d0;
+  
+  __savegprlr_20();
+  lVar8 = __savefpr_21();
+  _NumOfElements = (size_t)param_3;
+  if (0 < (int)_NumOfElements) {
+    lVar11 = lVar8 + 0xdfc;
+    lVar17 = param_3;
+    do {
+      lVar11 = lVar11 + 8;
+      *(undefined4 *)lVar11 = (int)param_2;
+      param_2 = param_2 + 0x10;
+      lVar17 = lVar17 + -1;
+    } while (lVar17 != 0);
+  }
+  dVar19 = 0.4;
+  __RectangleOverlapHelper_MERGERECT_MultiPoseDetector_FaceCore__AAAXHN_Z
+            (0x3fd999999999999a,lVar8,param_3);
+  iVar13 = (int)lVar8;
+  if (0 < (int)_NumOfElements) {
+    lVar11 = lVar8 + 0xdf8;
+    do {
+      iVar3 = *(int *)((int)lVar11 + 8);
+      do {
+        iVar9 = iVar3;
+        iVar3 = *(int *)((iVar9 + 0x1c0) * 8 + iVar13);
+      } while (iVar9 != iVar3);
+      lVar11 = lVar11 + 8;
+      *(int *)lVar11 = iVar9;
+      param_3 = param_3 + -1;
+    } while (param_3 != 0);
+  }
+  qsort((void *)(iVar13 + 0xe00),_NumOfElements,8,
+        _compare_group_id_MultiPoseDetector_FaceCore__YAHPBX0_Z);
+  lVar11 = 0;
+  uVar14 = 0;
+  if (0 < (int)_NumOfElements) {
+    lVar17 = lVar8 + 0x1f8;
+    dVar22 = 0.5;
+    dVar20 = 1.0;
+    dVar21 = -20.0;
+    dVar24 = 0.0;
+    do {
+      local_e0 = 0xffffffff;
+      local_d8 = 0xffffffffffffffff;
+      iVar3 = *(int *)((uVar14 + 0x1c0) * 8 + iVar13);
+      local_d0 = 0xffffffff;
+      dVar23 = dVar21;
+      dVar25 = dVar24;
+      dVar26 = dVar24;
+      dVar27 = dVar24;
+      dVar28 = dVar24;
+      dVar29 = dVar24;
+      if ((int)uVar14 < (int)_NumOfElements) {
+        lVar12 = ((ulonglong)uVar14 & 0x1fffffff) * 8 + lVar8 + 0xe04;
+        local_e0 = 0xffffffff;
+        do {
+          if (iVar3 != ((undefined4 *)lVar12)[-1]) break;
+          puVar1 = (ushort *)*(undefined4 *)lVar12;
+          dVar18 = (double)(float)((double)*(float *)(puVar1 + 4) - dVar21);
+          local_120 = (longlong)(int)(uint)puVar1[3];
+          dVar29 = (double)(float)(dVar18 + dVar29);
+          dVar25 = (double)(float)((double)local_120 * dVar18 + dVar25);
+          dVar26 = (double)(float)((double)puVar1[1] * dVar18 + dVar26);
+          dVar27 = (double)(float)((double)puVar1[2] * dVar18 + dVar27);
+          dVar28 = (double)(float)((double)*puVar1 * dVar18 + dVar28);
+          if (dVar23 < (double)*(float *)(puVar1 + 4)) {
+            dVar23 = (double)*(float *)(puVar1 + 4);
+            memmove_s(auStack_dc,0x10,&local_e0,0x10);
+            local_e0 = uVar14;
+          }
+          uVar14 = uVar14 + 1;
+          lVar12 = lVar12 + 8;
+        } while ((int)uVar14 < (int)_NumOfElements);
+      }
+      dVar29 = (double)(float)(dVar20 / dVar29);
+      lVar11 = lVar11 + 1;
+      uStack_fa = (ushort)(longlong)((double)(float)(dVar29 * dVar25) + dVar22);
+      uVar6 = uStack_fa;
+      uStack_fa = (ushort)(longlong)((double)(float)(dVar29 * dVar27) + dVar22);
+      uVar7 = uStack_fa;
+      uStack_fa = (ushort)(longlong)((double)(float)(dVar29 * dVar28) + dVar22);
+      iVar3 = (int)lVar17;
+      *(ushort *)(iVar3 + 0xe) = uVar6;
+      uStack_f2 = (ushort)(longlong)((double)(float)(dVar29 * dVar26) + dVar22);
+      *(ushort *)(iVar3 + 0xc) = uVar7;
+      *(ushort *)(iVar3 + 8) = uStack_fa;
+      *(ushort *)(iVar3 + 10) = uStack_f2;
+      uVar2 = *(undefined4 *)(*(int *)(local_e0 * 8 + iVar13 + 0xe04) + 0xc);
+      *(float *)(iVar3 + 0x10) = (float)dVar23;
+      *(undefined4 *)(iVar3 + 0x14) = uVar2;
+      lVar17 = lVar17 + 0x18;
+      *(double *)lVar17 =
+           (double)((float)(longlong)(int)((uint)uVar6 - (uint)uStack_f2) *
+                   (float)(longlong)(int)((uint)uVar7 - (uint)uStack_fa));
+    } while (((int)lVar11 != param_6) && ((int)uVar14 < (int)_NumOfElements));
+  }
+  lVar17 = lVar11 + -1;
+  dVar20 = 0.0;
+  if (0 < lVar17) {
+    iVar13 = 1;
+    lVar12 = lVar8 + 0x210;
+    dVar21 = -1.0;
+    do {
+      pdVar15 = (double *)lVar12;
+      lVar10 = lVar12 + -0x10;
+      lVar5 = lVar12;
+      iVar3 = iVar13;
+      if (dVar20 < *pdVar15) {
+        for (; iVar3 < (int)lVar11; iVar3 = iVar3 + 1) {
+          pdVar16 = (double *)(lVar5 + 0x18);
+          dVar22 = *pdVar16;
+          if ((dVar20 < dVar22) &&
+             (iVar9 = __IRECT_Intersect_MERGERECT_MultiPoseDetector_FaceCore__AAA_AW4IRECT_OVERLAP_23_PAUIRECT_23_00_Z
+                                (lVar8), iVar9 == 2)) {
+            if (*pdVar15 < dVar22) {
+              dVar22 = *pdVar15;
+            }
+            if (dVar19 < (double)((float)(longlong)
+                                         (int)((uint)local_120._4_2_ - (uint)local_120._0_2_) *
+                                 (float)(longlong)
+                                        (int)((uint)local_120._6_2_ - (uint)local_120._2_2_)) /
+                         dVar22) {
+              if (*(float *)((int)lVar10 + 8) < *(float *)((int)lVar5 + 0x10)) {
+                *pdVar15 = dVar21;
+                break;
+              }
+              *pdVar16 = dVar21;
+            }
+          }
+          lVar5 = lVar5 + 0x18;
+        }
+      }
+      lVar17 = lVar17 + -1;
+      lVar12 = lVar12 + 0x18;
+      iVar13 = iVar13 + 1;
+    } while (lVar17 != 0);
+  }
+  *param_5 = 0;
+  if (0 < (int)lVar11) {
+    lVar8 = lVar8 + 0x200;
+    do {
+      puVar4 = (undefined4 *)lVar8;
+      if (dVar20 < *(double *)(puVar4 + 4)) {
+        iVar13 = *param_5 * 0x10 + param_4;
+        *(undefined4 *)(*param_5 * 0x10 + param_4) = *puVar4;
+        *(undefined4 *)(iVar13 + 4) = puVar4[1];
+        *(undefined4 *)(iVar13 + 8) = puVar4[2];
+        *(undefined4 *)(iVar13 + 0xc) = puVar4[3];
+        *param_5 = *param_5 + 1;
+      }
+      lVar11 = lVar11 + -1;
+      lVar8 = lVar8 + 0x18;
+    } while (lVar11 != 0);
+  }
+  __restfpr_21();
+  __restgprlr_20();
+  return;
+}
+
+
+// 82ACBE28  ??0DETECTOR@MultiPoseDetector@FaceCore@@QAA@XZ  (line unknown)
+
+void __0DETECTOR_MultiPoseDetector_FaceCore__QAA_XZ(void)
+
+{
+  return;
+}
+
+
+// 82ACBE30  ?Load@DETECTOR@MultiPoseDetector@FaceCore@@QAAJPBD@Z  (line unknown)
+
+void _Load_DETECTOR_MultiPoseDetector_FaceCore__QAAJPBD_Z(void)
+
+{
+  int iVar2;
+  longlong lVar1;
+  int *piVar3;
+  int iVar4;
+  int *piVar5;
+  
+  iVar2 = __savegprlr_25();
+  *(undefined4 *)(iVar2 + 0x40) = 0;
+  lVar1 = _Open_DATABASE_MultiPoseDetector_FaceCore__QAAJPBD_Z(*(undefined4 *)(iVar2 + 0x94c));
+  if (-1 < lVar1) {
+    piVar3 = (int *)(iVar2 + 0x44);
+    lVar1 = _CreateClassifierArray_CLASSIFIER_MultiPoseDetector_FaceCore__SAJPAHPAPAE1100PAVDATABASE_23__Z
+                      (iVar2 + 0x40,(int *)(iVar2 + 4),(int *)(iVar2 + 0xc),(int *)(iVar2 + 0x38),
+                       piVar3,iVar2 + 0x48,*(undefined4 *)(iVar2 + 0x94c));
+    if (-1 < lVar1) {
+      iVar4 = 0;
+      *(uint *)(iVar2 + 8) = *(int *)(iVar2 + 4) + 0x7fU & 0xffffff80;
+      *(uint *)(iVar2 + 0x10) = *(int *)(iVar2 + 0xc) + 0x7fU & 0xffffff80;
+      *(uint *)(iVar2 + 0x3c) = *(int *)(iVar2 + 0x38) + 0x7fU & 0xffffff80;
+      if (0 < *piVar3) {
+        piVar5 = (int *)(iVar2 + 0x70);
+        do {
+          lVar1 = _CreateClassifierArray_CLASSIFIER_MultiPoseDetector_FaceCore__SAJPAHPAPAE1100PAVDATABASE_23__Z
+                            (piVar5 + -9,piVar5,piVar5 + 0x12,piVar5 + 0x24,0,0,
+                             *(undefined4 *)(iVar2 + 0x94c));
+          if (lVar1 < 0) goto LAB_82acbf64;
+          iVar4 = iVar4 + 1;
+          piVar5[9] = *piVar5 + 0x7fU & 0xffffff80;
+          piVar5[0x2d] = piVar5[0x24] + 0x7fU & 0xffffff80;
+          piVar5[0x1b] = piVar5[0x12] + 0x7fU & 0xffffff80;
+          piVar5 = piVar5 + 1;
+        } while (iVar4 < *piVar3);
+      }
+      lVar1 = _Read_DATABASE_MultiPoseDetector_FaceCore__QAAJPAXK_N_Z
+                        (*(undefined4 *)(iVar2 + 0x94c),iVar2 + 0x14,0x24,1);
+    }
+  }
+LAB_82acbf64:
+  _Close_DATABASE_MultiPoseDetector_FaceCore__QAAXXZ(*(undefined4 *)(iVar2 + 0x94c));
+  __restgprlr_25(lVar1);
+  return;
+}
+
+
+// 82ACBF78  ?GetMaxSmallerScale@DETECTOR@MultiPoseDetector@FaceCore@@QAAKKK@Z  (line unknown)
+
+ulonglong _GetMaxSmallerScale_DETECTOR_MultiPoseDetector_FaceCore__QAAKKK_Z
+                    (undefined8 param_1,ulong *param_2,ulong *param_3)
+
+{
+  ulonglong uVar1;
+  ulong **ppuVar2;
+  ulonglong uVar3;
+  ulonglong uVar4;
+  
+  ppuVar2 = &FaceCore::MultiPoseDetector::cScanSize;
   uVar1 = 0;
   uVar3 = 0;
   while( true ) {
-    if (param_1 < *ppuVar2) {
+    if (param_2 < *ppuVar2) {
       return uVar1;
     }
-    if (param_2 < *ppuVar2) break;
+    if (param_3 < *ppuVar2) break;
     uVar4 = uVar3 + 1;
     ppuVar2 = ppuVar2 + 1;
     uVar1 = uVar3;
     uVar3 = uVar4;
-    if (10 < uVar4) {
+    if (10 < (uVar4 & 0xffffffff)) {
       return 10;
     }
   }
@@ -139,406 +453,885 @@ FaceCore::MultiPoseDetector::DETECTOR::GetMaxSmallerScale
 }
 
 
-// 82ACBFB8  GetMinLargerScale  (line unknown)
+// 82ACBFB8  ?GetMinLargerScale@DETECTOR@MultiPoseDetector@FaceCore@@QAAKKK@Z  (line unknown)
 
-/* public: unsigned long __cdecl FaceCore::MultiPoseDetector::DETECTOR::GetMinLargerScale(unsigned
-   long,unsigned long) */
-
-ulong __thiscall
-FaceCore::MultiPoseDetector::DETECTOR::GetMinLargerScale(DETECTOR *this,ulong param_1,ulong param_2)
+longlong _GetMinLargerScale_DETECTOR_MultiPoseDetector_FaceCore__QAAKKK_Z
+                   (undefined8 param_1,uint param_2,uint param_3)
 
 {
-  ulong uVar1;
-  ulong uVar2;
+  longlong lVar1;
+  longlong lVar2;
   uint *puVar3;
   
   puVar3 = &DAT_821ad238;
-  uVar1 = 10;
-  uVar2 = 10;
-  while ((param_1 <= *puVar3 || (param_2 <= *puVar3))) {
+  lVar1 = 10;
+  lVar2 = 10;
+  while ((param_2 <= *puVar3 || (param_3 <= *puVar3))) {
     puVar3 = puVar3 + -1;
-    uVar1 = uVar2;
-    uVar2 = uVar2 - 1;
+    lVar1 = lVar2;
+    lVar2 = lVar2 + -1;
     if ((int)puVar3 < -0x7de52df0) {
       return 0;
     }
   }
-  return uVar1;
+  return lVar1;
 }
 
 
-// 82ACC000  Init  (line unknown)
+// 82ACC000  ?Init@DETECTOR@MultiPoseDetector@FaceCore@@QAAJXZ  (line unknown)
 // global g_PrivateHeap 84ef7b00 HighGlobal void * (4)
 
-/* public: long __cdecl FaceCore::MultiPoseDetector::DETECTOR::Init(void) */
-
-long __thiscall FaceCore::MultiPoseDetector::DETECTOR::Init(DETECTOR *this)
+undefined8 _Init_DETECTOR_MultiPoseDetector_FaceCore__QAAJXZ(int param_1)
 
 {
-  DATABASE *this_00;
   int iVar1;
-  DETECTOR *pDVar2;
-  long lVar3;
+  undefined4 *puVar2;
+  undefined8 uVar3;
   longlong lVar4;
   
-  lVar3 = 0;
-  *(undefined4 *)(this + 0x40) = 0;
-  pDVar2 = this + 0xfc;
-  *(undefined4 *)(this + 4) = 0;
-  *(undefined4 *)(this + 0xc) = 0;
+  uVar3 = 0;
+  *(undefined4 *)(param_1 + 0x40) = 0;
+  puVar2 = (undefined4 *)(param_1 + 0xfc);
+  *(undefined4 *)(param_1 + 4) = 0;
+  *(undefined4 *)(param_1 + 0xc) = 0;
   lVar4 = 9;
-  *(undefined4 *)(this + 0x38) = 0;
+  *(undefined4 *)(param_1 + 0x38) = 0;
   do {
-    *(undefined4 *)(pDVar2 + -0x8c) = 0;
-    *(undefined4 *)(pDVar2 + -0x44) = 0;
-    pDVar2 = pDVar2 + 4;
-    *(undefined4 *)pDVar2 = 0;
+    puVar2[-0x23] = 0;
+    puVar2[-0x11] = 0;
+    puVar2 = puVar2 + 1;
+    *puVar2 = 0;
     lVar4 = lVar4 + -1;
   } while (lVar4 != 0);
-  this_00 = (DATABASE *)RtlAllocateHeap(g_PrivateHeap,0,0x30);
-  if (this_00 == (DATABASE *)0x0) {
+  iVar1 = RtlAllocateHeap(FaceCore::MultiPoseDetector::g_PrivateHeap,0,0x30);
+  if (iVar1 == 0) {
     iVar1 = 0;
   }
   else {
-    iVar1 = DATABASE::DATABASE(this_00);
+    iVar1 = __0DATABASE_MultiPoseDetector_FaceCore__QAA_XZ();
   }
-  *(int *)(this + 0x94c) = iVar1;
+  *(int *)(param_1 + 0x94c) = iVar1;
   if (iVar1 == 0) {
-    lVar3 = -0x7ff8fff2;
+    uVar3 = 0xffffffff8007000e;
   }
-  return lVar3;
+  return uVar3;
 }
 
 
 // 82ACC0A0  ?DetectObject@DETECTOR@MultiPoseDetector@FaceCore@@QAAJPAVIN_IMAGE@23@MKK_N@Z  (line unknown)
+// global _vecOne 84ef7b40 HighGlobal undefined1[16] (16)
+// global _DAT_821cf210 821cf210 HighGlobal undefined1[16] (16)
+// global _DAT_821cf200 821cf200 HighGlobal undefined1[16] (16)
+// global _DAT_821cf230 821cf230 HighGlobal undefined1[16] (16)
+// global _DAT_84ef8980 84ef8980 HighGlobal undefined4 (4)
+// global uRam84ef8984 84ef8984 HighGlobal undefined4 (4)
+// global uRam84ef8988 84ef8988 HighGlobal undefined4 (4)
+// global uRam84ef898c 84ef898c HighGlobal undefined4 (4)
+// global _vecZero 84ef7b30 HighGlobal undefined1[16] (16)
+// global _DAT_84ef8990 84ef8990 HighGlobal undefined4 (4)
+// global uRam84ef8994 84ef8994 HighGlobal undefined4 (4)
+// global uRam84ef8998 84ef8998 HighGlobal undefined4 (4)
+// global uRam84ef899c 84ef899c HighGlobal undefined4 (4)
+// global _DAT_84ef8960 84ef8960 HighGlobal undefined1[16] (16)
+// global _DAT_84ef8970 84ef8970 HighGlobal undefined1[16] (16)
+// global _vecMinusOne 84ef8a40 HighGlobal undefined1[16] (16)
+// global _vecUnpackHLBytesX 84ef89e0 HighGlobal undefined1[16] (16)
+// global _vecUnpackHLBytesY 84ef89f0 HighGlobal undefined1[16] (16)
+// global _vecUnpackHHBytesX 84ef89c0 HighGlobal undefined1[16] (16)
+// global _vecUnpackHHBytesY 84ef89d0 HighGlobal undefined1[16] (16)
+// global _DAT_84ef89b0 84ef89b0 HighGlobal undefined1[16] (16)
+// global _vecShift3Bit 84ef8a60 HighGlobal undefined1[16] (16)
 
-void _DetectObject_DETECTOR_MultiPoseDetector_FaceCore__QAAJPAVIN_IMAGE_23_MKK_N_Z(void)
+/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Removing unreachable block (ram,0x82acd9bc) */
+/* WARNING: Removing unreachable block (ram,0x82acd998) */
+/* WARNING: Removing unreachable block (ram,0x82acd9b0) */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void _DetectObject_DETECTOR_MultiPoseDetector_FaceCore__QAAJPAVIN_IMAGE_23_MKK_N_Z
+               (undefined8 param_1,uint *param_2,undefined8 param_3,int param_4,ulonglong param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_14();
+  ulonglong uVar1;
+  ulonglong uVar2;
+  undefined1 auVar3 [32];
+  float fVar4;
+  undefined4 *puVar5;
+  uint *puVar6;
+  int iVar7;
+  ulonglong uVar8;
+  longlong lVar9;
+  ulonglong uVar10;
+  undefined1 auVar11 [16];
+  undefined1 auVar12 [16];
+  undefined1 auVar13 [16];
+  undefined1 auVar14 [16];
+  undefined1 auVar15 [16];
+  undefined1 auVar16 [16];
+  undefined1 auVar17 [16];
+  undefined1 auVar18 [16];
+  undefined1 auVar19 [16];
+  undefined1 auVar20 [16];
+  undefined1 auVar21 [16];
+  undefined1 auVar22 [16];
+  uint local_3c0;
+  undefined4 local_3b8;
+  undefined4 uStack_3b4;
+  undefined1 local_3b0 [12];
+  float fStack_3a4;
+  uint local_390;
+  undefined4 uStack_384;
+  uint local_2e0;
+  uint uStack_2dc;
+  uint uStack_2d8;
+  uint uStack_2d4;
+  
+  puVar5 = (undefined4 *)__savegprlr_14();
+  puVar6 = puVar5 + 0x52;
+  *puVar5 = param_2;
+  *puVar6 = 0;
+  iVar7 = *param_2 - 1;
+  local_3b0._4_4_ = param_2[1] - 1;
+  local_3b0._0_4_ = iVar7;
+  local_3b0._8_4_ = iVar7;
+  fStack_3a4 = (float)(param_2[1] - 1);
+  auVar13 = vectorConvertFromSignedFixedPointWord(_local_3b0,0);
+  fVar4 = (float)*param_2 + 1e-05;
+  local_3b0._4_4_ = fVar4;
+  local_3b0._0_4_ = fVar4;
+  local_3b0._8_4_ = fVar4;
+  fStack_3a4 = fVar4;
+  uVar10 = param_5;
+  auVar14 = _vecOne;
+  uVar1 = param_5 & 0xffffffff;
+  while (uVar1 != 0) {
+    auVar14 = vectorMultiplyFloatingPoint(auVar14,_DAT_821cf210);
+    uVar10 = uVar10 - 1;
+    uVar1 = uVar10;
+  }
+  auVar14 = vectorMultiplyFloatingPoint(_DAT_821cf200,auVar14);
+  local_3c0 = (uint)param_5;
+  auVar14 = vectorRoundToFloatingPointIntegerNearest(auVar14);
+  if (param_4 <= (int)local_3c0) {
+    param_5 = param_5 & 0xffffffff;
+    do {
+      auVar21 = vectorCompareGreaterThanFloatingPoint(auVar13,auVar14);
+      if (auVar21 == ~ZEXT116(0)) {
+        auVar13 = auVar14 >> ZEXT116(0);
+        vectorConvertToSignedFixedPointWordSaturate(auVar14,0);
+        auVar21 = auVar14 >> ZEXT116(0x20);
+        auVar20 = vectorMultiplyFloatingPoint
+                            (auVar13 & (undefined1  [16])0xffffffff | auVar13 << 0x20 |
+                             (auVar13 & (undefined1  [16])0xffffffff) << 0x40 | auVar13 << 0x60,
+                             _DAT_821cf230);
+        auVar18 = vectorMultiplyFloatingPoint
+                            (auVar21 & (undefined1  [16])0xffffffff | auVar21 << 0x20 |
+                             (auVar21 & (undefined1  [16])0xffffffff) << 0x40 | auVar21 << 0x60,
+                             _DAT_821cf230);
+        auVar11._0_4_ = _DAT_84ef8980;
+        auVar11._4_4_ = uRam84ef8984;
+        auVar11._8_4_ = uRam84ef8988;
+        auVar11._12_4_ = uRam84ef898c;
+        auVar3._0_16_ = auVar14;
+        auVar3._16_16_ = _vecZero;
+        auVar19._0_4_ = _DAT_84ef8990;
+        auVar19._4_4_ = uRam84ef8994;
+        auVar19._8_4_ = uRam84ef8998;
+        auVar19._12_4_ = uRam84ef899c;
+        auVar21 = vectorPermute(auVar14,_vecZero,auVar11);
+        auVar13 = vectorPermute(auVar14,_vecZero,auVar19);
+        auVar16 = vectorRoundToFloatingPointIntegerNearest(auVar20);
+        auVar15 = vectorRoundToFloatingPointIntegerNearest(auVar18);
+        auVar11 = vectorMultiplyAddFloatingPoint(_local_3b0,auVar13,auVar21);
+        auVar13 = vectorMultiplyFloatingPoint(auVar3._4_16_,auVar14);
+        vectorConvertToSignedFixedPointWordSaturate(auVar16,0);
+        vectorConvertToSignedFixedPointWordSaturate(auVar15,0);
+        auVar12 = vectorMultiplyFloatingPoint(auVar16,_local_3b0);
+        auVar13 = auVar13 >> ZEXT116(0x20);
+        auVar17 = auVar13 & (undefined1  [16])0xffffffff | auVar13 << 0x20 |
+                  (auVar13 & (undefined1  [16])0xffffffff) << 0x40 | auVar13 << 0x60;
+        auVar13 = ZEXT116(0) * (undefined1  [16])0x20;
+        auVar18 = ZEXT116(1) * (ZEXT416(0xffffffff) << 0x60) |
+                  ZEXT116(0) * (ZEXT416(0xffffffff) << 0x40) |
+                  ZEXT116(1) * (ZEXT416(0xffffffff) << 0x20) | ZEXT116(0) * ZEXT416(0xffffffff);
+        auVar21 = ZEXT116(0) * (undefined1  [16])0x20;
+        auVar19 = ZEXT116(0) * (ZEXT416(0xffffffff) << 0x60) |
+                  ZEXT116(1) * (ZEXT416(0xffffffff) << 0x40) |
+                  ZEXT116(0) * (ZEXT416(0xffffffff) << 0x20) | ZEXT116(1) * ZEXT416(0xffffffff);
+        auVar22._0_8_ = (ulonglong)local_390 << 0x20;
+        auVar22._8_4_ = puVar6;
+        auVar22._12_4_ = uStack_384;
+        auVar22 = vectorConvertFromSignedFixedPointWord(auVar22 << 0x20,0);
+        auVar20._0_8_ = (ulonglong)local_3c0 << 0x20;
+        auVar20._8_4_ = local_3b8;
+        auVar20._12_4_ = uStack_3b4;
+        auVar20 = vectorConvertFromSignedFixedPointWord(auVar20 << 0x20,0);
+        auVar20 = auVar20 >> ZEXT116(0x60);
+        auVar20 = auVar20 & (undefined1  [16])0xffffffff | auVar20 << 0x20 |
+                  (auVar20 & (undefined1  [16])0xffffffff) << 0x40 | auVar20 << 0x60;
+        auVar22 = auVar22 >> ZEXT116(0x60);
+        auVar22 = auVar22 & (undefined1  [16])0xffffffff | auVar22 << 0x20 |
+                  (auVar22 & (undefined1  [16])0xffffffff) << 0x40 | auVar22 << 0x60;
+        auVar13 = vectorMultiplyAddFloatingPoint
+                            (auVar16 & ~auVar18 |
+                             (_vecZero << auVar13 |
+                             (_vecZero >>
+                             (ZEXT116(0) * (undefined1  [16])0xffffffffffffffe0 +
+                              (undefined1  [16])0x80 & (undefined1  [16])0x7f)) *
+                             ZEXT116(auVar13 != (undefined1  [16])0x0)) & auVar18,auVar20,auVar14);
+        auVar14 = vectorMultiplyAddFloatingPoint(auVar12,auVar20,auVar11);
+        auVar18 = vectorMultiplyFloatingPoint
+                            (auVar22,auVar15 & ~auVar19 |
+                                     (_vecZero << auVar21 |
+                                     (_vecZero >>
+                                     (ZEXT116(0) * (undefined1  [16])0xffffffffffffffe0 +
+                                      (undefined1  [16])0x80 & (undefined1  [16])0x7f)) *
+                                     ZEXT116(auVar21 != (undefined1  [16])0x0)) & auVar19);
+        auVar21 = vectorMultiplyFloatingPoint(auVar22,auVar15);
+        vectorAddFloatingPoint(auVar13,auVar18);
+        auVar19 = vectorAddFloatingPoint(auVar14,auVar21);
+        lVar9 = ((longlong)(int)puVar5[0x10] * (longlong)(int)param_5 & 0xfffffffU) * 0x10 +
+                (ulonglong)(uint)puVar5[2];
+        auVar14 = vectorConvertToSignedFixedPointWordSaturate(auVar19,0);
+        uVar8 = (ulonglong)param_2[2];
+        uStack_2d4 = auVar14._12_4_;
+        uStack_2d8 = auVar14._8_4_;
+        local_2e0 = auVar14._0_4_;
+        uStack_2dc = auVar14._4_4_;
+        uVar10 = ((ulonglong)uStack_2dc & 0x1fffffff) * 8 + uVar8;
+        auVar14._0_8_ = 0;
+        auVar14._8_8_ = uVar10 & 0xf;
+        uVar1 = ((ulonglong)uStack_2d4 & 0x1fffffff) * 8 + uVar8;
+        auVar13._0_8_ = 0;
+        auVar13._8_8_ = uVar1 & 0xf;
+        uVar2 = ((ulonglong)uStack_2d8 & 0x1fffffff) * 8 + uVar8;
+        auVar21._0_8_ = 0;
+        auVar21._8_8_ = uVar2 & 0xf;
+        auVar14 = vectorSubtractFloatingPoint
+                            (*(undefined1 (*) [16])((uint)uVar1 & 0xfffffff0) <<
+                             auVar13 * (undefined1  [16])0x8,
+                             *(undefined1 (*) [16])((uint)uVar10 & 0xfffffff0) <<
+                             auVar14 * (undefined1  [16])0x8);
+        uVar8 = ((ulonglong)local_2e0 & 0x1fffffff) * 8 + uVar8;
+        auVar18._0_8_ = 0;
+        auVar18._8_8_ = uVar8 & 0xf;
+        auVar13 = vectorSubtractFloatingPoint
+                            (*(undefined1 (*) [16])((uint)uVar2 & 0xfffffff0) <<
+                             auVar21 * (undefined1  [16])0x8,
+                             *(undefined1 (*) [16])((uint)uVar8 & 0xfffffff0) <<
+                             auVar18 * (undefined1  [16])0x8);
+        auVar21 = vectorSubtractFloatingPoint(auVar14,auVar13);
+        auVar14 = ZEXT116(0) * (undefined1  [16])0x20;
+        auVar13 = ZEXT116(0) * (ZEXT416(0xffffffff) << 0x60) |
+                  ZEXT116(1) * (ZEXT416(0xffffffff) << 0x40) |
+                  ZEXT116(0) * (ZEXT416(0xffffffff) << 0x20) | ZEXT116(0) * ZEXT416(0xffffffff);
+        auVar14 = vectorDotProduct4FloatingPoint
+                            (auVar21,(auVar21 & _DAT_84ef8960 & ~auVar13 |
+                                     (auVar17 << auVar14 |
+                                     (auVar17 >>
+                                     (ZEXT116(0) * (undefined1  [16])0xffffffffffffffe0 +
+                                      (undefined1  [16])0x80 & (undefined1  [16])0x7f)) *
+                                     ZEXT116(auVar14 != (undefined1  [16])0x0)) & auVar13) ^
+                                     _DAT_84ef8970);
+        auVar14 = vectorReciprocalSquareRootEstimateFloatingPoint(auVar14);
+        auVar14 = vectorMultiplyFloatingPoint(auVar17,auVar14);
+        auVar14 = vectorMinimumFloatingPoint(auVar14,_vecOne);
+        dataCacheBlockTouch(lVar9);
+        auVar19 = auVar19 >> ZEXT116(0x60);
+        auVar22 = auVar19 & (undefined1  [16])0xffffffff | auVar19 << 0x20 |
+                  (auVar19 & (undefined1  [16])0xffffffff) << 0x40 | auVar19 << 0x60;
+        dataCacheBlockTouch(lVar9 + 0x80);
+        auVar13 = vectorCompareGreaterThanFloatingPoint
+                            (*(undefined1 (*) [16])(puVar5[4] & 0xfffffff0),auVar14);
+        auVar14 = vectorCompareGreaterThanFloatingPoint
+                            (*(undefined1 (*) [16])(puVar5[4] + 0x10 & 0xfffffff0),auVar14);
+        auVar13 = vectorConvertFromSignedFixedPointWord(auVar13,0);
+        auVar14 = vectorConvertFromSignedFixedPointWord(auVar14,0);
+        auVar13 = vectorDotProduct4FloatingPoint(auVar13,_vecMinusOne);
+        auVar14 = vectorDotProduct3FloatingPoint(auVar14,_vecMinusOne);
+        auVar14 = vectorAddFloatingPoint(auVar13,auVar14);
+        vectorConvertToSignedFixedPointWordSaturate(auVar14,0);
+        auVar19 = *(undefined1 (*) [16])((int)lVar9 + 0x10U & 0xfffffff0);
+        auVar14 = vectorPermute(auVar19,_vecZero,_vecUnpackHLBytesX);
+        auVar21 = vectorPermute(auVar19,_vecZero,_vecUnpackHLBytesY);
+        auVar18 = vectorConvertFromSignedFixedPointWord(auVar14,0);
+        auVar13 = vectorPermute(auVar19,_vecZero,_vecUnpackHHBytesX);
+        auVar14 = vectorPermute(auVar19,_vecZero,_vecUnpackHHBytesY);
+        auVar21 = vectorConvertFromSignedFixedPointWord(auVar21,0);
+        auVar13 = vectorConvertFromSignedFixedPointWord(auVar13,0);
+        auVar14 = vectorConvertFromSignedFixedPointWord(auVar14,0);
+        auVar19 = vectorMultiplyAddFloatingPoint(_local_3b0,auVar21,auVar18);
+        auVar18 = vectorDotProduct4FloatingPoint(auVar18 ^ _DAT_84ef89b0,auVar21);
+        auVar21 = vectorMultiplyAddFloatingPoint(_local_3b0,auVar14,auVar13);
+        auVar20 = vectorDotProduct4FloatingPoint(auVar13 ^ _DAT_84ef89b0,auVar14);
+        auVar13 = vectorAddFloatingPoint(auVar19,auVar22);
+        auVar14 = vectorAddFloatingPoint(auVar21,auVar22);
+        vectorReciprocalEstimateFloatingPoint(auVar18);
+        vectorReciprocalEstimateFloatingPoint(auVar20);
+        auVar13 = vectorConvertToSignedFixedPointWordSaturate(auVar13,0);
+        auVar14 = vectorConvertToSignedFixedPointWordSaturate(auVar14,0);
+        vectorShiftLeftIntegerWord(auVar13,_vecShift3Bit);
+        vectorShiftLeftIntegerWord(auVar14,_vecShift3Bit);
+                    /* WARNING: Bad instruction - Truncating control flow here */
+        halt_baddata();
+      }
+      param_5 = param_5 - 1;
+      local_3c0 = (uint)param_5;
+    } while (param_4 <= (int)local_3c0);
+  }
+  __restgprlr_14(-((ulonglong)(*puVar6 == 0) + (ulonglong)(*puVar6 >> 0x1f)) & 0xffffffff80004005);
+  return;
 }
 
 
-// 82ACDA38  GetDetectedObjects  (line unknown)
+// 82ACDA38  ?GetDetectedObjects@DETECTOR@MultiPoseDetector@FaceCore@@QAAJPAUtagRECT@@PAK@Z  (line unknown)
 
-/* public: long __cdecl FaceCore::MultiPoseDetector::DETECTOR::GetDetectedObjects(struct tagRECT
-   *,unsigned long *) */
-
-long __thiscall
-FaceCore::MultiPoseDetector::DETECTOR::GetDetectedObjects
-          (DETECTOR *this,tagRECT *param_1,ulong *param_2)
+void _GetDetectedObjects_DETECTOR_MultiPoseDetector_FaceCore__QAAJPAUtagRECT__PAK_Z
+               (undefined8 param_1,longlong param_2,uint *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29(this,param_1,param_2);
+  float fVar1;
+  ushort uVar2;
+  ushort uVar3;
+  ushort uVar4;
+  ushort *puVar5;
+  uint *puVar6;
+  uint *puVar7;
+  int iVar8;
+  ulonglong uVar9;
+  ushort *puVar10;
+  undefined4 *puVar11;
+  float *pfVar12;
+  undefined8 uVar13;
+  longlong lVar14;
+  undefined4 local_1a30;
+  ushort local_1a20 [4];
+  float local_1a18;
+  float local_1a08 [506];
+  undefined1 auStack_1220 [3580];
+  undefined4 auStack_424 [265];
+  
+  iVar8 = __savegprlr_29();
+  uVar13 = 0;
+  puVar7 = (uint *)param_2;
+  if (*(int *)(iVar8 + 0x148) < 2) {
+    if (*(int *)(iVar8 + 0x148) == 1) {
+      *param_3 = 1;
+      *puVar7 = (uint)*(ushort *)(iVar8 + 0x14c);
+      puVar7[2] = (uint)*(ushort *)(iVar8 + 0x150);
+      puVar7[1] = (uint)*(ushort *)(iVar8 + 0x14e);
+      puVar7[3] = (uint)*(ushort *)(iVar8 + 0x152);
+    }
+    else {
+      uVar13 = 0xffffffff80004005;
+    }
+  }
+  else {
+    local_1a30 = 0;
+    puVar11 = auStack_424;
+    lVar14 = 0x80;
+    do {
+      puVar11[1] = 0xffffffff;
+      puVar11 = puVar11 + 2;
+      *puVar11 = 0;
+      lVar14 = lVar14 + -1;
+    } while (lVar14 != 0);
+    _MergeRectangles_MERGERECT_MultiPoseDetector_FaceCore__QAAXPAUSCORED_RECT_23_H0PAKH_Z
+              (auStack_1220,iVar8 + 0x14c,*(undefined4 *)(iVar8 + 0x148),local_1a20,&local_1a30,
+               *(undefined4 *)(iVar8 + 0x148));
+    if (*param_3 == 1) {
+      *puVar7 = (uint)local_1a20[0];
+      puVar7[2] = (uint)local_1a20[2];
+      puVar7[1] = (uint)local_1a20[1];
+      puVar7[3] = (uint)local_1a20[3];
+      if (1 < (ulonglong)local_1a30) {
+        lVar14 = (ulonglong)local_1a30 - 1;
+        pfVar12 = local_1a08;
+        do {
+          fVar1 = *pfVar12;
+          if (local_1a18 < fVar1) {
+            uVar2 = *(ushort *)((int)pfVar12 + -2);
+            uVar3 = *(ushort *)(pfVar12 + -1);
+            uVar4 = *(ushort *)((int)pfVar12 + -6);
+            *puVar7 = (uint)*(ushort *)(pfVar12 + -2);
+            puVar7[3] = (uint)uVar2;
+            puVar7[2] = (uint)uVar3;
+            puVar7[1] = (uint)uVar4;
+            local_1a18 = fVar1;
+          }
+          pfVar12 = pfVar12 + 4;
+          lVar14 = lVar14 + -1;
+        } while (lVar14 != 0);
+      }
+    }
+    else {
+      uVar9 = (ulonglong)local_1a30;
+      if (*param_3 < uVar9) {
+        uVar13 = 0xffffffff8007000e;
+      }
+      else {
+        if (uVar9 != 0) {
+          puVar10 = (ushort *)((int)&local_1a30 + 2);
+          param_2 = param_2 + 4;
+          do {
+            puVar5 = puVar10 + 7;
+            puVar6 = (uint *)param_2;
+            uVar3 = *(ushort *)(((int)local_1a20 - (int)puVar7) + (int)puVar6);
+            uVar4 = *(ushort *)((int)local_1a20 + (2 - (int)puVar7) + (int)puVar6);
+            puVar10 = puVar10 + 8;
+            uVar2 = *puVar10;
+            puVar6[-1] = (uint)*puVar5;
+            puVar6[1] = (uint)uVar3;
+            puVar6[2] = (uint)uVar4;
+            *puVar6 = (uint)uVar2;
+            param_2 = param_2 + 0x10;
+            uVar9 = uVar9 - 1;
+          } while (uVar9 != 0);
+        }
+        *param_3 = local_1a30;
+      }
+    }
+  }
+  __restgprlr_29(uVar13);
+  return;
 }
 
 
-// 82ACDBE0  `scalar_deleting_destructor'  (line unknown)
+// 82ACDBE0  ??_GDATABASE@MultiPoseDetector@FaceCore@@QAAPAXI@Z  (line unknown)
 // global g_PrivateHeap 84ef7b00 HighGlobal void * (4)
 
-/* public: void * __cdecl FaceCore::MultiPoseDetector::DATABASE::`scalar deleting
-   destructor'(unsigned int) */
-
-void * __thiscall
-FaceCore::MultiPoseDetector::DATABASE::_scalar_deleting_destructor_(DATABASE *this,uint param_1)
+ulonglong ___GDATABASE_MultiPoseDetector_FaceCore__QAAPAXI_Z(ulonglong param_1,ulonglong param_2)
 
 {
-  ~DATABASE(this);
-  if (((param_1 & 1) != 0) && (this != (DATABASE *)0x0)) {
-    RtlFreeHeap(g_PrivateHeap,0,this);
+  FaceCore::MultiPoseDetector::DATABASE::~DATABASE((DATABASE *)param_1);
+  if (((param_2 & 1) != 0) && ((param_1 & 0xffffffff) != 0)) {
+    RtlFreeHeap(FaceCore::MultiPoseDetector::g_PrivateHeap,0,param_1);
   }
-  return this;
+  return param_1;
 }
 
 
 // 82ACDC40  ?Release@DETECTOR@MultiPoseDetector@FaceCore@@QAAXXZ  (line unknown)
+// global g_PrivateHeap 84ef7b00 HighGlobal void * (4)
 
 void _Release_DETECTOR_MultiPoseDetector_FaceCore__QAAXXZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  int iVar1;
+  longlong lVar2;
+  int *piVar3;
+  
+  iVar1 = __savegprlr_27();
+  if (*(int *)(iVar1 + 0x94c) != 0) {
+    ___GDATABASE_MultiPoseDetector_FaceCore__QAAPAXI_Z(*(int *)(iVar1 + 0x94c),1);
+    *(undefined4 *)(iVar1 + 0x94c) = 0;
+  }
+  piVar3 = (int *)(iVar1 + 0xb8);
+  lVar2 = 9;
+  do {
+    if (piVar3[0x12] != 0) {
+      RtlFreeHeap(FaceCore::MultiPoseDetector::g_PrivateHeap,0);
+      piVar3[0x12] = 0;
+    }
+    if (*piVar3 != 0) {
+      RtlFreeHeap(FaceCore::MultiPoseDetector::g_PrivateHeap,0);
+      *piVar3 = 0;
+    }
+    if (piVar3[-0x12] != 0) {
+      RtlFreeHeap(FaceCore::MultiPoseDetector::g_PrivateHeap,0);
+      piVar3[-0x12] = 0;
+    }
+    lVar2 = lVar2 + -1;
+    piVar3 = piVar3 + 1;
+  } while (lVar2 != 0);
+  if (*(int *)(iVar1 + 0x38) != 0) {
+    RtlFreeHeap(FaceCore::MultiPoseDetector::g_PrivateHeap,0);
+    *(undefined4 *)(iVar1 + 0x38) = 0;
+  }
+  if (*(int *)(iVar1 + 0xc) != 0) {
+    RtlFreeHeap(FaceCore::MultiPoseDetector::g_PrivateHeap,0);
+    *(undefined4 *)(iVar1 + 0xc) = 0;
+  }
+  if (*(int *)(iVar1 + 4) != 0) {
+    RtlFreeHeap(FaceCore::MultiPoseDetector::g_PrivateHeap,0);
+    *(undefined4 *)(iVar1 + 4) = 0;
+  }
+  __restgprlr_27();
+  return;
 }
 
 
 // 82ACDD38  ~DETECTOR  (line unknown)
+// global g_PrivateHeap 84ef7b00 HighGlobal void * (4)
 
 /* public: __cdecl FaceCore::MultiPoseDetector::DETECTOR::~DETECTOR(void) */
 
 void __thiscall FaceCore::MultiPoseDetector::DETECTOR::~DETECTOR(DETECTOR *this)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27(this);
+  int iVar1;
+  longlong lVar2;
+  int *piVar3;
+  
+  iVar1 = __savegprlr_27(this);
+  if (*(int *)(iVar1 + 0x94c) != 0) {
+    ___GDATABASE_MultiPoseDetector_FaceCore__QAAPAXI_Z(*(int *)(iVar1 + 0x94c),1);
+    *(undefined4 *)(iVar1 + 0x94c) = 0;
+  }
+  piVar3 = (int *)(iVar1 + 0xb8);
+  lVar2 = 9;
+  do {
+    if (piVar3[0x12] != 0) {
+      RtlFreeHeap(g_PrivateHeap,0);
+      piVar3[0x12] = 0;
+    }
+    if (*piVar3 != 0) {
+      RtlFreeHeap(g_PrivateHeap,0);
+      *piVar3 = 0;
+    }
+    if (piVar3[-0x12] != 0) {
+      RtlFreeHeap(g_PrivateHeap,0);
+      piVar3[-0x12] = 0;
+    }
+    lVar2 = lVar2 + -1;
+    piVar3 = piVar3 + 1;
+  } while (lVar2 != 0);
+  if (*(int *)(iVar1 + 0x38) != 0) {
+    RtlFreeHeap(g_PrivateHeap,0);
+    *(undefined4 *)(iVar1 + 0x38) = 0;
+  }
+  if (*(int *)(iVar1 + 0xc) != 0) {
+    RtlFreeHeap(g_PrivateHeap,0);
+    *(undefined4 *)(iVar1 + 0xc) = 0;
+  }
+  if (*(int *)(iVar1 + 4) != 0) {
+    RtlFreeHeap(g_PrivateHeap,0);
+    *(undefined4 *)(iVar1 + 4) = 0;
+  }
+  __restgprlr_27();
+  return;
 }
 
 
 // 82D36F10  ??__EvecHigh32Mask@MultiPoseDetector@FaceCore@@YAXXZ  (line unknown)
+// global _DAT_84ef8960 84ef8960 HighGlobal undefined4 (4)
+// global uRam84ef8964 84ef8964 HighGlobal undefined4 (4)
+// global uRam84ef8968 84ef8968 HighGlobal undefined4 (4)
+// global uRam84ef896c 84ef896c HighGlobal undefined4 (4)
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void ____EvecHigh32Mask_MultiPoseDetector_FaceCore__YAXXZ(void)
 
 {
-  undefined1 in_vs32 [16];
-  undefined1 in_vs43 [16];
-  
-  altv207_13(in_vs32,in_vs43);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  _DAT_84ef8960 = 0xffffffff;
+  uRam84ef8964 = 0;
+  uRam84ef8968 = 0;
+  uRam84ef896c = 0;
+  return;
 }
 
 
 // 82D36F30  ??__EvecNegate0@MultiPoseDetector@FaceCore@@YAXXZ  (line unknown)
+// global _DAT_84ef8970 84ef8970 HighGlobal undefined4 (4)
+// global uRam84ef8974 84ef8974 HighGlobal undefined4 (4)
+// global uRam84ef8978 84ef8978 HighGlobal undefined4 (4)
+// global uRam84ef897c 84ef897c HighGlobal undefined4 (4)
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void ____EvecNegate0_MultiPoseDetector_FaceCore__YAXXZ(void)
 
 {
-  undefined1 in_vs32 [16];
-  undefined1 in_vs43 [16];
-  
-  altv207_13(in_vs32,in_vs43);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  _DAT_84ef8970 = 0x80000000;
+  uRam84ef8974 = 0;
+  uRam84ef8978 = 0;
+  uRam84ef897c = 0;
+  return;
 }
 
 
 // 82D36F50  ??__EvecXPerm@MultiPoseDetector@FaceCore@@YAXXZ  (line unknown)
+// global _DAT_84ef8980 84ef8980 HighGlobal undefined1 * (4)
+// global puRam84ef8984 84ef8984 HighGlobal undefined1 * (4)
+// global uRam84ef8988 84ef8988 HighGlobal undefined4 (4)
+// global uRam84ef898c 84ef898c HighGlobal undefined4 (4)
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void ____EvecXPerm_MultiPoseDetector_FaceCore__YAXXZ(void)
 
 {
-  undefined1 in_vs32 [16];
-  undefined1 in_vs43 [16];
-  
-  altv207_13(in_vs32,in_vs43);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  _DAT_84ef8980 = &DAT_00010203;
+  puRam84ef8984 = &DAT_00010203;
+  uRam84ef8988 = 0x8090a0b;
+  uRam84ef898c = 0x8090a0b;
+  return;
 }
 
 
 // 82D36F70  ??__EvecYPerm@MultiPoseDetector@FaceCore@@YAXXZ  (line unknown)
+// global _DAT_84ef8990 84ef8990 HighGlobal undefined4 (4)
+// global uRam84ef8994 84ef8994 HighGlobal undefined4 (4)
+// global uRam84ef8998 84ef8998 HighGlobal undefined4 (4)
+// global uRam84ef899c 84ef899c HighGlobal undefined4 (4)
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void ____EvecYPerm_MultiPoseDetector_FaceCore__YAXXZ(void)
 
 {
-  undefined1 in_vs32 [16];
-  undefined1 in_vs43 [16];
-  
-  altv207_13(in_vs32,in_vs43);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  _DAT_84ef8990 = 0x4050607;
+  uRam84ef8994 = 0xc0d0e0f;
+  uRam84ef8998 = 0x4050607;
+  uRam84ef899c = 0xc0d0e0f;
+  return;
 }
 
 
 // 82D36F90  ??__EvecNegate03@MultiPoseDetector@FaceCore@@YAXXZ  (line unknown)
+// global _DAT_84ef89a0 84ef89a0 HighGlobal undefined4 (4)
+// global uRam84ef89a4 84ef89a4 HighGlobal undefined4 (4)
+// global uRam84ef89a8 84ef89a8 HighGlobal undefined4 (4)
+// global uRam84ef89ac 84ef89ac HighGlobal undefined4 (4)
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void ____EvecNegate03_MultiPoseDetector_FaceCore__YAXXZ(void)
 
 {
-  undefined1 in_vs32 [16];
-  undefined1 in_vs43 [16];
-  
-  altv207_13(in_vs32,in_vs43);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  _DAT_84ef89a0 = 0x80000000;
+  uRam84ef89a4 = 0;
+  uRam84ef89a8 = 0;
+  uRam84ef89ac = 0x80000000;
+  return;
 }
 
 
 // 82D36FB0  ??__EvecNegate12@MultiPoseDetector@FaceCore@@YAXXZ  (line unknown)
+// global _DAT_84ef89b0 84ef89b0 HighGlobal undefined4 (4)
+// global uRam84ef89b4 84ef89b4 HighGlobal undefined4 (4)
+// global uRam84ef89b8 84ef89b8 HighGlobal undefined4 (4)
+// global uRam84ef89bc 84ef89bc HighGlobal undefined4 (4)
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void ____EvecNegate12_MultiPoseDetector_FaceCore__YAXXZ(void)
 
 {
-  undefined1 in_vs32 [16];
-  undefined1 in_vs43 [16];
-  
-  altv207_13(in_vs32,in_vs43);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  _DAT_84ef89b0 = 0;
+  uRam84ef89b4 = 0x80000000;
+  uRam84ef89b8 = 0x80000000;
+  uRam84ef89bc = 0;
+  return;
 }
 
 
 // 82D36FD0  ??__EvecUnpackHHBytesX@MultiPoseDetector@FaceCore@@YAXXZ  (line unknown)
+// global _vecUnpackHHBytesX 84ef89c0 HighGlobal undefined1 * (4)
+// global puRam84ef89c4 84ef89c4 HighGlobal undefined1 * (4)
+// global uRam84ef89c8 84ef89c8 HighGlobal undefined4 (4)
+// global uRam84ef89cc 84ef89cc HighGlobal undefined4 (4)
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void ____EvecUnpackHHBytesX_MultiPoseDetector_FaceCore__YAXXZ(void)
 
 {
-  undefined1 in_vs32 [16];
-  undefined1 in_vs43 [16];
-  
-  altv207_13(in_vs32,in_vs43);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  _vecUnpackHHBytesX = &DAT_1f1f1f00;
+  puRam84ef89c4 = &DAT_1f1f1f00;
+  uRam84ef89c8 = 0x1f1f1f02;
+  uRam84ef89cc = 0x1f1f1f02;
+  return;
 }
 
 
 // 82D36FF0  ??__EvecUnpackHHBytesY@MultiPoseDetector@FaceCore@@YAXXZ  (line unknown)
+// global _vecUnpackHHBytesY 84ef89d0 HighGlobal undefined4 (4)
+// global uRam84ef89d4 84ef89d4 HighGlobal undefined4 (4)
+// global uRam84ef89d8 84ef89d8 HighGlobal undefined4 (4)
+// global uRam84ef89dc 84ef89dc HighGlobal undefined4 (4)
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void ____EvecUnpackHHBytesY_MultiPoseDetector_FaceCore__YAXXZ(void)
 
 {
-  undefined1 in_vs32 [16];
-  undefined1 in_vs43 [16];
-  
-  altv207_13(in_vs32,in_vs43);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  _vecUnpackHHBytesY = 0x1f1f1f01;
+  uRam84ef89d4 = 0x1f1f1f03;
+  uRam84ef89d8 = 0x1f1f1f01;
+  uRam84ef89dc = 0x1f1f1f03;
+  return;
 }
 
 
 // 82D37010  ??__EvecUnpackHLBytesX@MultiPoseDetector@FaceCore@@YAXXZ  (line unknown)
+// global _vecUnpackHLBytesX 84ef89e0 HighGlobal undefined4 (4)
+// global uRam84ef89e4 84ef89e4 HighGlobal undefined4 (4)
+// global uRam84ef89e8 84ef89e8 HighGlobal undefined4 (4)
+// global uRam84ef89ec 84ef89ec HighGlobal undefined4 (4)
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void ____EvecUnpackHLBytesX_MultiPoseDetector_FaceCore__YAXXZ(void)
 
 {
-  undefined1 in_vs32 [16];
-  undefined1 in_vs43 [16];
-  
-  altv207_13(in_vs32,in_vs43);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  _vecUnpackHLBytesX = 0x1f1f1f04;
+  uRam84ef89e4 = 0x1f1f1f04;
+  uRam84ef89e8 = 0x1f1f1f06;
+  uRam84ef89ec = 0x1f1f1f06;
+  return;
 }
 
 
 // 82D37030  ??__EvecUnpackHLBytesY@MultiPoseDetector@FaceCore@@YAXXZ  (line unknown)
+// global _vecUnpackHLBytesY 84ef89f0 HighGlobal undefined4 (4)
+// global uRam84ef89f4 84ef89f4 HighGlobal undefined4 (4)
+// global uRam84ef89f8 84ef89f8 HighGlobal undefined4 (4)
+// global uRam84ef89fc 84ef89fc HighGlobal undefined4 (4)
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void ____EvecUnpackHLBytesY_MultiPoseDetector_FaceCore__YAXXZ(void)
 
 {
-  undefined1 in_vs32 [16];
-  undefined1 in_vs43 [16];
-  
-  altv207_13(in_vs32,in_vs43);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  _vecUnpackHLBytesY = 0x1f1f1f05;
+  uRam84ef89f4 = 0x1f1f1f07;
+  uRam84ef89f8 = 0x1f1f1f05;
+  uRam84ef89fc = 0x1f1f1f07;
+  return;
 }
 
 
 // 82D37050  ??__EvecUnpackLHBytesX@MultiPoseDetector@FaceCore@@YAXXZ  (line unknown)
+// global _vecUnpackLHBytesX 84ef8a00 HighGlobal undefined4 (4)
+// global uRam84ef8a04 84ef8a04 HighGlobal undefined4 (4)
+// global uRam84ef8a08 84ef8a08 HighGlobal undefined4 (4)
+// global uRam84ef8a0c 84ef8a0c HighGlobal undefined4 (4)
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void ____EvecUnpackLHBytesX_MultiPoseDetector_FaceCore__YAXXZ(void)
 
 {
-  undefined1 in_vs32 [16];
-  undefined1 in_vs43 [16];
-  
-  altv207_13(in_vs32,in_vs43);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  _vecUnpackLHBytesX = 0x1f1f1f08;
+  uRam84ef8a04 = 0x1f1f1f08;
+  uRam84ef8a08 = 0x1f1f1f0a;
+  uRam84ef8a0c = 0x1f1f1f0a;
+  return;
 }
 
 
 // 82D37070  ??__EvecUnpackLHBytesY@MultiPoseDetector@FaceCore@@YAXXZ  (line unknown)
+// global _vecUnpackLHBytesY 84ef8a10 HighGlobal undefined4 (4)
+// global uRam84ef8a14 84ef8a14 HighGlobal undefined4 (4)
+// global uRam84ef8a18 84ef8a18 HighGlobal undefined4 (4)
+// global uRam84ef8a1c 84ef8a1c HighGlobal undefined4 (4)
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void ____EvecUnpackLHBytesY_MultiPoseDetector_FaceCore__YAXXZ(void)
 
 {
-  undefined1 in_vs32 [16];
-  undefined1 in_vs43 [16];
-  
-  altv207_13(in_vs32,in_vs43);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  _vecUnpackLHBytesY = 0x1f1f1f09;
+  uRam84ef8a14 = 0x1f1f1f0b;
+  uRam84ef8a18 = 0x1f1f1f09;
+  uRam84ef8a1c = 0x1f1f1f0b;
+  return;
 }
 
 
 // 82D37090  ??__EvecUnpackLLBytesX@MultiPoseDetector@FaceCore@@YAXXZ  (line unknown)
+// global _vecUnpackLLBytesX 84ef8a20 HighGlobal undefined4 (4)
+// global uRam84ef8a24 84ef8a24 HighGlobal undefined4 (4)
+// global uRam84ef8a28 84ef8a28 HighGlobal undefined4 (4)
+// global uRam84ef8a2c 84ef8a2c HighGlobal undefined4 (4)
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void ____EvecUnpackLLBytesX_MultiPoseDetector_FaceCore__YAXXZ(void)
 
 {
-  undefined1 in_vs32 [16];
-  undefined1 in_vs43 [16];
-  
-  altv207_13(in_vs32,in_vs43);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  _vecUnpackLLBytesX = 0x1f1f1f0c;
+  uRam84ef8a24 = 0x1f1f1f0c;
+  uRam84ef8a28 = 0x1f1f1f0e;
+  uRam84ef8a2c = 0x1f1f1f0e;
+  return;
 }
 
 
 // 82D370B0  ??__EvecUnpackLLBytesY@MultiPoseDetector@FaceCore@@YAXXZ  (line unknown)
+// global _vecUnpackLLBytesY 84ef8a30 HighGlobal undefined4 (4)
+// global uRam84ef8a34 84ef8a34 HighGlobal undefined4 (4)
+// global uRam84ef8a38 84ef8a38 HighGlobal undefined4 (4)
+// global uRam84ef8a3c 84ef8a3c HighGlobal undefined4 (4)
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void ____EvecUnpackLLBytesY_MultiPoseDetector_FaceCore__YAXXZ(void)
 
 {
-  undefined1 in_vs32 [16];
-  undefined1 in_vs43 [16];
-  
-  altv207_13(in_vs32,in_vs43);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  _vecUnpackLLBytesY = 0x1f1f1f0d;
+  uRam84ef8a34 = 0x1f1f1f0f;
+  uRam84ef8a38 = 0x1f1f1f0d;
+  uRam84ef8a3c = 0x1f1f1f0f;
+  return;
 }
 
 
 // 82D370D0  ??__EvecMinusOne@MultiPoseDetector@FaceCore@@YAXXZ  (line unknown)
+// global _vecMinusOne 84ef8a40 HighGlobal undefined4 (4)
+// global uRam84ef8a44 84ef8a44 HighGlobal undefined4 (4)
+// global uRam84ef8a48 84ef8a48 HighGlobal undefined4 (4)
+// global uRam84ef8a4c 84ef8a4c HighGlobal undefined4 (4)
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void ____EvecMinusOne_MultiPoseDetector_FaceCore__YAXXZ(void)
 
 {
-  undefined1 in_vs32 [16];
-  undefined1 in_vs43 [16];
-  
-  altv207_13(in_vs32,in_vs43);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  _vecMinusOne = 0xbf800054;
+  uRam84ef8a44 = 0xbf800054;
+  uRam84ef8a48 = 0xbf800054;
+  uRam84ef8a4c = 0xbf800054;
+  return;
 }
 
 
 // 82D370F0  ??__EvecMinScore@MultiPoseDetector@FaceCore@@YAXXZ  (line unknown)
+// global _vecMinScore 84ef8a50 HighGlobal undefined4 (4)
+// global uRam84ef8a54 84ef8a54 HighGlobal undefined4 (4)
+// global uRam84ef8a58 84ef8a58 HighGlobal undefined4 (4)
+// global uRam84ef8a5c 84ef8a5c HighGlobal undefined4 (4)
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void ____EvecMinScore_MultiPoseDetector_FaceCore__YAXXZ(void)
 
 {
-  undefined1 in_vs32 [16];
-  undefined1 in_vs43 [16];
-  
-  altv207_13(in_vs32,in_vs43);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  _vecMinScore = 0xc1a00000;
+  uRam84ef8a54 = 0xc1a00000;
+  uRam84ef8a58 = 0xc1a00000;
+  uRam84ef8a5c = 0xc1a00000;
+  return;
 }
 
 
 // 82D37110  ??__EvecShift3Bit@MultiPoseDetector@FaceCore@@YAXXZ  (line unknown)
+// global _vecShift3Bit 84ef8a60 HighGlobal undefined4 (4)
+// global uRam84ef8a64 84ef8a64 HighGlobal undefined4 (4)
+// global uRam84ef8a68 84ef8a68 HighGlobal undefined4 (4)
+// global uRam84ef8a6c 84ef8a6c HighGlobal undefined4 (4)
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void ____EvecShift3Bit_MultiPoseDetector_FaceCore__YAXXZ(void)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  _vecShift3Bit = 3;
+  uRam84ef8a64 = 3;
+  uRam84ef8a68 = 3;
+  uRam84ef8a6c = 3;
+  return;
 }
 

@@ -3,7 +3,60 @@
 ; 83066328  XapiCallThreadNotifyRoutines  (line unknown)
   83066328  7D8802A6             mfspr r12,LR
   8306632C  480BB6AD             bl 0x831219d8
+  83066330  9421FF80             stwu r1,-0x80(r1)
+  83066334  3D60834E             lis r11,-0x7cb2
+  83066338  7C7C1B78             or r28,r3,r3
+  8306633C  3BAB21A8             addi r29,r11,0x21a8
+  83066340  7FA3EB78             or r3,r29,r29
+  83066344  4840CF85             bl 0x834732c8
+  83066348  3D60834E             lis r11,-0x7cb2
+  8306634C  3BEB21C4             addi r31,r11,0x21c4
+  83066350  816B21C4             lwz r11,0x21c4(r11)
+  83066354  7F0BF840             cmplw cr6,r11,r31
+  83066358  7D7E5B78             or r30,r11,r11
+  8306635C  419A0024             beq cr6,0x83066380
+LAB_83066360:
+  83066360  7FCBF378             or r11,r30,r30
+  83066364  83DE0000             lwz r30,0x0(r30)
+  83066368  7F83E378             or r3,r28,r28
+  8306636C  816B0008             lwz r11,0x8(r11)
+  83066370  7D6903A6             mtspr CTR,r11
+  83066374  4E800421             bctrl
+  83066378  7F1EF840             cmplw cr6,r30,r31
+  8306637C  409AFFE4             bne cr6,0x83066360
+LAB_83066380:
+  83066380  7FA3EB78             or r3,r29,r29
+  83066384  4840CF35             bl 0x834732b8
+  83066388  38210080             addi r1,r1,0x80
+  8306638C  480BB69C             b 0x83121a28
 
 ; 83066390  XRegisterThreadNotifyRoutine  (line unknown)
   83066390  7D8802A6             mfspr r12,LR
   83066394  480BB649             bl 0x831219dc
+  83066398  9421FF90             stwu r1,-0x70(r1)
+  8306639C  3D60834E             lis r11,-0x7cb2
+  830663A0  7C7F1B78             or r31,r3,r3
+  830663A4  3BCB21A8             addi r30,r11,0x21a8
+  830663A8  7C9D2378             or r29,r4,r4
+  830663AC  7FC3F378             or r3,r30,r30
+  830663B0  4840CF19             bl 0x834732c8
+  830663B4  2F1D0000             cmpwi cr6,r29,0x0
+  830663B8  419A0024             beq cr6,0x830663dc
+  830663BC  3D60834E             lis r11,-0x7cb2
+  830663C0  394B21C4             addi r10,r11,0x21c4
+  830663C4  816A0004             lwz r11,0x4(r10)
+  830663C8  915F0000             stw r10,0x0(r31)
+  830663CC  917F0004             stw r11,0x4(r31)
+  830663D0  93EB0000             stw r31,0x0(r11)
+  830663D4  93EA0004             stw r31,0x4(r10)
+  830663D8  48000014             b 0x830663ec
+LAB_830663dc:
+  830663DC  817F0000             lwz r11,0x0(r31)
+  830663E0  815F0004             lwz r10,0x4(r31)
+  830663E4  916A0000             stw r11,0x0(r10)
+  830663E8  914B0004             stw r10,0x4(r11)
+LAB_830663ec:
+  830663EC  7FC3F378             or r3,r30,r30
+  830663F0  4840CEC9             bl 0x834732b8
+  830663F4  38210070             addi r1,r1,0x70
+  830663F8  480BB634             b 0x83121a2c

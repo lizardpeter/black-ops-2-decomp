@@ -5,8 +5,41 @@
 void __0bdNetStartParams__QAA_XZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  undefined1 *puVar1;
+  undefined1 *puVar2;
+  undefined1 local_30 [48];
+  
+  puVar1 = (undefined1 *)__savegprlr_28();
+  puVar2 = puVar1 + 8;
+  *puVar1 = 0;
+  *(undefined2 *)(puVar1 + 2) = 1000;
+  *(undefined4 *)(puVar1 + 4) = 0;
+  *(undefined4 *)(puVar1 + 8) = 0;
+  *(undefined4 *)(puVar1 + 0xc) = 0;
+  *(undefined4 *)(puVar1 + 0x10) = 0;
+  *(undefined4 *)(puVar1 + 0x18) = 0;
+  *(undefined4 *)(puVar1 + 0x1c) = 0;
+  *(undefined4 *)(puVar1 + 0x20) = 0;
+  __0bdAddr__QAA_XZ(puVar1 + 0x24);
+  *(undefined4 *)(puVar1 + 0x34) = 0;
+  *(undefined4 *)(puVar1 + 0x2c) = 1;
+  puVar1[0x30] = 1;
+  __0bdSocketRouterConfig__QAA_XZ(puVar1 + 0x38);
+  __0bdString__QAA_QBD_Z(local_30,0xffffffff822186b0);
+  _pushBack___bdArray_VbdString____QAAXABVbdString___Z(puVar2,local_30);
+  __1bdString__QAA_XZ(local_30);
+  __0bdString__QAA_QBD_Z(local_30,0xffffffff82218698);
+  _pushBack___bdArray_VbdString____QAAXABVbdString___Z(puVar2,local_30);
+  __1bdString__QAA_XZ(local_30);
+  __0bdString__QAA_QBD_Z(local_30,0xffffffff82218680);
+  _pushBack___bdArray_VbdString____QAAXABVbdString___Z(puVar2,local_30);
+  __1bdString__QAA_XZ(local_30);
+  __0bdString__QAA_QBD_Z(local_30,0xffffffff82218668);
+  _pushBack___bdArray_VbdString____QAAXABVbdString___Z(puVar2,local_30);
+  __1bdString__QAA_XZ(local_30);
+  *(undefined2 *)(puVar1 + 0x14) = 0xc02;
+  __restgprlr_28(puVar1);
+  return;
 }
 
 

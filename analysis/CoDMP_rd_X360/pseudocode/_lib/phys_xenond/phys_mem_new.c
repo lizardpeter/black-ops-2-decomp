@@ -689,29 +689,60 @@ void _free_slot_phys_slot_pool__QAAXPAX_Z(undefined4 param_1,undefined4 *param_2
 
 // 83181A78  ?extra_info_free@phys_slot_pool@@QAAXPAX@Z  (line unknown)
 
-void _extra_info_free_phys_slot_pool__QAAXPAX_Z(undefined4 param_1,void *param_2)
+void _extra_info_free_phys_slot_pool__QAAXPAX_Z(int param_1,void *param_2)
 
 {
   undefined8 in_r0;
   undefined4 uVar1;
-  char cVar3;
+  char cVar4;
   int iVar2;
-  undefined4 uStack00000014;
+  int *piVar3;
+  int iStack00000014;
   void *pvStack0000001c;
   
-  uStack00000014 = param_1;
+  iStack00000014 = param_1;
   pvStack0000001c = param_2;
   _tlMemoryFence__YAXXZ();
-  uVar1 = _get_map_key_phys_slot_pool__QBAIXZ(uStack00000014);
+  uVar1 = _get_map_key_phys_slot_pool__QBAIXZ(iStack00000014);
   if ((pvStack0000001c == (void *)0x0) &&
-     (cVar3 = __tlAssert__YA_NPBDH00_Z
+     (cVar4 = __tlAssert__YA_NPBDH00_Z
                         (0xffffffff8226d9c4,0x143,0xffffffff820c90fc,0xffffffff8200143a),
-     cVar3 != '\0')) {
+     cVar4 != '\0')) {
     trapWord(0x1f,in_r0,0x16);
   }
   iVar2 = _get_slot_size_phys_slot_pool__SAII_Z(uVar1);
-                    /* WARNING: Subroutine does not return */
   memset(pvStack0000001c,0xff,iVar2 - 8);
+  piVar3 = (int *)_get_ei_phys_slot_pool__QBAPAUextra_info_1_PAXI_Z
+                            (iStack00000014,pvStack0000001c,uVar1);
+  iVar2 = _get_this_ptr_phys_slot_pool__QAAPAV1_XZ(iStack00000014);
+  if ((*piVar3 != iVar2) &&
+     (cVar4 = __tlAssert__YA_NPBDH00_Z
+                        (0xffffffff8226d9c4,0x149,0xffffffff8226db08,0xffffffff8226dbf0),
+     cVar4 != '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  cVar4 = _tlAtomicCompareAndSwap__YA_NPCIII_Z(piVar3 + 1,iVar2,0xfedcba98);
+  if ((cVar4 == '\0') &&
+     (cVar4 = __tlAssert__YA_NPBDH00_Z
+                        (0xffffffff8226d9c4,0x14c,0xffffffff820ff470,0xffffffff8226db90),
+     cVar4 != '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  _tlAtomicDecrement__YAHPCH_Z(iStack00000014 + 0x14);
+  if ((*(int *)(iStack00000014 + 0x10) < *(int *)(iStack00000014 + 0x14)) &&
+     (cVar4 = __tlAssert__YA_NPBDH00_Z
+                        (0xffffffff8226d9c4,0x14e,0xffffffff8226dab0,0xffffffff8226daf8),
+     cVar4 != '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if ((*(int *)(iStack00000014 + 0x14) < 0) &&
+     (cVar4 = __tlAssert__YA_NPBDH00_Z
+                        (0xffffffff8226d9c4,0x14f,0xffffffff8226db60,0xffffffff8226daf8),
+     cVar4 != '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  _tlMemoryFence__YAXXZ();
+  return;
 }
 
 

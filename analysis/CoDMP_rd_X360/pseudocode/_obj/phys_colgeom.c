@@ -4781,14 +4781,10 @@ _get_center_gjk_polygon_cylinder_t__UBA_BVphys_vec3__XZ(undefined8 *param_1,int 
 }
 
 
-// 82A7BFC8  calc_aabb  (line unknown)
+// 82A7BFC8  ?calc_aabb@gjk_polygon_cylinder_t@@UBAXABVphys_mat44@@PAVphys_vec3@@1@Z  (line unknown)
 
-/* public: virtual void __cdecl gjk_polygon_cylinder_t::calc_aabb(class phys_mat44 const &,class
-   phys_vec3 *,class phys_vec3 *)const  */
-
-void __thiscall
-gjk_polygon_cylinder_t::calc_aabb
-          (gjk_polygon_cylinder_t *this,phys_mat44 *param_1,phys_vec3 *param_2,phys_vec3 *param_3)
+void _calc_aabb_gjk_polygon_cylinder_t__UBAXABVphys_mat44__PAVphys_vec3__1_Z
+               (int param_1,int param_2,float *param_3,float *param_4)
 
 {
   float fVar1;
@@ -4797,11 +4793,11 @@ gjk_polygon_cylinder_t::calc_aabb
   undefined8 in_r0;
   char cVar5;
   undefined8 uVar4;
-  phys_mat44 *ppVar6;
-  gjk_polygon_cylinder_t *pgStack00000014;
-  phys_mat44 *ppStack0000001c;
-  phys_vec3 *ppStack00000024;
-  phys_vec3 *ppStack0000002c;
+  int iVar6;
+  int iStack00000014;
+  int iStack0000001c;
+  float *pfStack00000024;
+  float *pfStack0000002c;
   undefined1 auStack_220 [16];
   float local_210;
   float local_20c;
@@ -4823,12 +4819,12 @@ gjk_polygon_cylinder_t::calc_aabb
   float local_ec;
   float local_e8;
   float local_e4;
-  phys_mat44 *local_e0;
+  float *local_e0;
   float local_dc;
   float local_d8;
   float local_d4;
   float local_d0;
-  phys_mat44 *local_cc;
+  float *local_cc;
   float local_a8;
   float local_a4;
   float local_a0;
@@ -4839,22 +4835,22 @@ gjk_polygon_cylinder_t::calc_aabb
   float *local_6c;
   undefined1 auStack_60 [80];
   
-  pgStack00000014 = this;
-  ppStack0000001c = param_1;
-  ppStack00000024 = param_2;
-  ppStack0000002c = param_3;
+  iStack00000014 = param_1;
+  iStack0000001c = param_2;
+  pfStack00000024 = param_3;
+  pfStack0000002c = param_4;
   _calc_disc_aabb_gjk_polygon_cylinder_t__SAXABVphys_vec3__MPAV2_1_Z
-            ((double)*(float *)(this + 0x60),param_1 + 0x20,param_1,param_2,param_3);
-  local_e0 = ppStack0000001c + 0x20;
-  local_e4 = *(float *)(pgStack00000014 + 0x68);
-  local_168 = local_e4 * *(float *)(ppStack0000001c + 0x28);
-  local_16c = local_e4 * *(float *)(ppStack0000001c + 0x24);
-  local_170 = local_e4 * *(float *)local_e0;
-  local_cc = ppStack0000001c + 0x20;
-  local_d0 = -*(float *)(pgStack00000014 + 0x68);
-  local_178 = local_d0 * *(float *)(ppStack0000001c + 0x28);
-  local_17c = local_d0 * *(float *)(ppStack0000001c + 0x24);
-  local_180 = local_d0 * *(float *)local_cc;
+            ((double)*(float *)(param_1 + 0x60),param_2 + 0x20,param_2,param_3,param_4);
+  local_e0 = (float *)(iStack0000001c + 0x20);
+  local_e4 = *(float *)(iStack00000014 + 0x68);
+  local_168 = local_e4 * *(float *)(iStack0000001c + 0x28);
+  local_16c = local_e4 * *(float *)(iStack0000001c + 0x24);
+  local_170 = local_e4 * *local_e0;
+  local_cc = (float *)(iStack0000001c + 0x20);
+  local_d0 = -*(float *)(iStack00000014 + 0x68);
+  local_178 = local_d0 * *(float *)(iStack0000001c + 0x28);
+  local_17c = local_d0 * *(float *)(iStack0000001c + 0x24);
+  local_180 = local_d0 * *local_cc;
   local_f0 = local_170;
   local_ec = local_16c;
   local_e8 = local_168;
@@ -4862,53 +4858,53 @@ gjk_polygon_cylinder_t::calc_aabb
   local_d8 = local_17c;
   local_d4 = local_178;
   local_9c = (float *)_phys_min__YA_BVphys_vec3__ABV1_0_Z(auStack_220,&local_170,&local_180);
-  local_208 = *(float *)(ppStack00000024 + 8) + local_9c[2];
-  local_20c = *(float *)(ppStack00000024 + 4) + local_9c[1];
-  local_210 = *(float *)ppStack00000024 + *local_9c;
-  *(float *)ppStack00000024 = local_210;
-  *(float *)(ppStack00000024 + 4) = local_20c;
-  *(float *)(ppStack00000024 + 8) = local_208;
+  local_208 = pfStack00000024[2] + local_9c[2];
+  local_20c = pfStack00000024[1] + local_9c[1];
+  local_210 = *pfStack00000024 + *local_9c;
+  *pfStack00000024 = local_210;
+  pfStack00000024[1] = local_20c;
+  pfStack00000024[2] = local_208;
   local_a8 = local_210;
   local_a4 = local_20c;
   local_a0 = local_208;
   local_6c = (float *)_phys_max__YA_BVphys_vec3__ABV1_0_Z(auStack_200,&local_170,&local_180);
-  local_1e8 = *(float *)(ppStack0000002c + 8) + local_6c[2];
-  local_1ec = *(float *)(ppStack0000002c + 4) + local_6c[1];
-  local_1f0 = *(float *)ppStack0000002c + *local_6c;
-  *(float *)ppStack0000002c = local_1f0;
-  *(float *)(ppStack0000002c + 4) = local_1ec;
-  *(float *)(ppStack0000002c + 8) = local_1e8;
+  local_1e8 = pfStack0000002c[2] + local_6c[2];
+  local_1ec = pfStack0000002c[1] + local_6c[1];
+  local_1f0 = *pfStack0000002c + *local_6c;
+  *pfStack0000002c = local_1f0;
+  pfStack0000002c[1] = local_1ec;
+  pfStack0000002c[2] = local_1e8;
   local_78 = local_1f0;
   local_74 = local_1ec;
   local_70 = local_1e8;
-  if ((*(float *)(pgStack00000014 + 0x68) < *(float *)(pgStack00000014 + 0x70)) &&
+  if ((*(float *)(iStack00000014 + 0x68) < *(float *)(iStack00000014 + 0x70)) &&
      (cVar5 = Assert_MyHandler(0xffffffff82057c04,0x3c0,0,0xffffffff821005a4,0xffffffff8200143a),
      cVar5 == '\0')) {
     trapWord(0x1f,in_r0,0x16);
   }
-  if ((*(float *)(pgStack00000014 + 0x68) < *(float *)(pgStack00000014 + 0x74)) &&
+  if ((*(float *)(iStack00000014 + 0x68) < *(float *)(iStack00000014 + 0x74)) &&
      (cVar5 = Assert_MyHandler(0xffffffff82057c04,0x3c1,0,0xffffffff82100580,0xffffffff8200143a),
      cVar5 == '\0')) {
     trapWord(0x1f,in_r0,0x16);
   }
-  if ((*(float *)(pgStack00000014 + 0x60) < *(float *)(pgStack00000014 + 100)) &&
+  if ((*(float *)(iStack00000014 + 0x60) < *(float *)(iStack00000014 + 100)) &&
      (cVar5 = Assert_MyHandler(0xffffffff82057c04,0x3cb,0,0xffffffff82100550,0xffffffff8200143a),
      cVar5 == '\0')) {
     trapWord(0x1f,in_r0,0x16);
   }
-  ppVar6 = ppStack0000001c + 0x30;
+  iVar6 = iStack0000001c + 0x30;
   uVar4 = _phys_multiply__YA_BVphys_vec3__ABVphys_mat44__ABV1__Z
-                    (auStack_60,ppStack0000001c,pgStack00000014 + 0x50);
-  __H_YA_AVphys_vec3__ABV0_0_Z(&local_1a0,uVar4,ppVar6);
-  fVar1 = *(float *)(pgStack00000014 + 0x6c);
-  fVar2 = *(float *)(pgStack00000014 + 0x6c);
-  fVar3 = *(float *)(pgStack00000014 + 0x6c);
-  *(float *)ppStack00000024 = (*(float *)ppStack00000024 + local_1a0) - fVar3;
-  *(float *)(ppStack00000024 + 4) = (*(float *)(ppStack00000024 + 4) + local_19c) - fVar2;
-  *(float *)(ppStack00000024 + 8) = (*(float *)(ppStack00000024 + 8) + local_198) - fVar1;
-  *(float *)ppStack0000002c = *(float *)ppStack0000002c + local_1a0 + fVar3;
-  *(float *)(ppStack0000002c + 4) = *(float *)(ppStack0000002c + 4) + local_19c + fVar2;
-  *(float *)(ppStack0000002c + 8) = *(float *)(ppStack0000002c + 8) + local_198 + fVar1;
+                    (auStack_60,iStack0000001c,iStack00000014 + 0x50);
+  __H_YA_AVphys_vec3__ABV0_0_Z(&local_1a0,uVar4,iVar6);
+  fVar1 = *(float *)(iStack00000014 + 0x6c);
+  fVar2 = *(float *)(iStack00000014 + 0x6c);
+  fVar3 = *(float *)(iStack00000014 + 0x6c);
+  *pfStack00000024 = (*pfStack00000024 + local_1a0) - fVar3;
+  pfStack00000024[1] = (pfStack00000024[1] + local_19c) - fVar2;
+  pfStack00000024[2] = (pfStack00000024[2] + local_198) - fVar1;
+  *pfStack0000002c = *pfStack0000002c + local_1a0 + fVar3;
+  pfStack0000002c[1] = pfStack0000002c[1] + local_19c + fVar2;
+  pfStack0000002c[2] = pfStack0000002c[2] + local_198 + fVar1;
   return;
 }
 

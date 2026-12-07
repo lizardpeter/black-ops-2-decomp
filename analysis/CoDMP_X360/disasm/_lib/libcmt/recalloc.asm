@@ -3,3 +3,43 @@
 ; 82D19F58  _recalloc  (line unknown)
   82D19F58  7D8802A6             mfspr r12,LR
   82D19F5C  4BFE6AE1             bl 0x82d00a3c
+  82D19F60  9421FF90             stwu r1,-0x70(r1)
+  82D19F64  7C7F1B78             or r31,r3,r3
+  82D19F68  3BA00000             li r29,0x0
+  82D19F6C  2B040000             cmplwi cr6,r4,0x0
+  82D19F70  419A0030             beq cr6,0x82d19fa0
+  82D19F74  3960F000             li r11,-0x1000
+  82D19F78  0CC40000             twllei r4,0x0
+  82D19F7C  7D6B2396             divwu r11,r11,r4
+  82D19F80  7F0B2840             cmplw cr6,r11,r5
+  82D19F84  4098001C             bge cr6,0x82d19fa0
+  82D19F88  4BFF06F1             bl 0x82d0a678
+  82D19F8C  7C6B1B78             or r11,r3,r3
+  82D19F90  3940000C             li r10,0xc
+  82D19F94  38600000             li r3,0x0
+  82D19F98  914B0000             stw r10,0x0(r11)
+  82D19F9C  4800004C             b 0x82d19fe8
+LAB_82d19fa0:
+  82D19FA0  7FC429D6             mullw r30,r4,r5
+  82D19FA4  2B1F0000             cmplwi cr6,r31,0x0
+  82D19FA8  419A0010             beq cr6,0x82d19fb8
+  82D19FAC  7FE3FB78             or r3,r31,r31
+  82D19FB0  4BFF83F9             bl 0x82d123a8
+  82D19FB4  7C7D1B78             or r29,r3,r3
+LAB_82d19fb8:
+  82D19FB8  7FC4F378             or r4,r30,r30
+  82D19FBC  7FE3FB78             or r3,r31,r31
+  82D19FC0  4BFEE3C1             bl 0x82d08380
+  82D19FC4  7C7F1B79             or. r31,r3,r3
+  82D19FC8  4182001C             beq 0x82d19fe4
+  82D19FCC  7F1DF040             cmplw cr6,r29,r30
+  82D19FD0  40980014             bge cr6,0x82d19fe4
+  82D19FD4  7CBDF050             subf r5,r29,r30
+  82D19FD8  38800000             li r4,0x0
+  82D19FDC  7C7DFA14             add r3,r29,r31
+  82D19FE0  4BFE75A1             bl 0x82d01580
+LAB_82d19fe4:
+  82D19FE4  7FE3FB78             or r3,r31,r31
+LAB_82d19fe8:
+  82D19FE8  38210070             addi r1,r1,0x70
+  82D19FEC  4BFE6AA0             b 0x82d00a8c

@@ -508,20 +508,58 @@ double _RB_GetSampleRectRelativeArea__YAMABTvec3_t__HH_Z(float *param_1,int para
 }
 
 
-// 8330AAB0  RB_DrawOcclusionQueries  (line unknown)
+// 8330AAB0  ?RB_DrawOcclusionQueries@@YAXW4LocalClientNum_t@@@Z  (line unknown)
+// global DAT_85aa8d58 85aa8d58 HighGlobal char (1)
+// global DAT_85aa8d59 85aa8d59 HighGlobal char (1)
+// global DAT_857e264c 857e264c HighGlobal int (4)
+// global _gfxCfg 857e2800 HighGlobal uint (4)
+// global DAT_85aa5710 85aa5710 HighGlobal int (4)
 
 /* WARNING: Removing unreachable block (ram,0x8330aad0) */
-/* void __cdecl RB_DrawOcclusionQueries(enum LocalClientNum_t) */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void RB_DrawOcclusionQueries(LocalClientNum_t param_1)
+void _RB_DrawOcclusionQueries__YAXW4LocalClientNum_t___Z(uint param_1)
 
 {
-  LocalClientNum_t LStack00000014;
+  undefined8 in_r0;
+  char cVar1;
+  uint uStack00000014;
+  int local_20;
   
-  LStack00000014 = param_1;
+  uStack00000014 = param_1;
   PIXBeginNamedEvent_Copy_NoVarArgs(0xffffffffffffffff,0xffffffff822c6e60);
-                    /* WARNING: Subroutine does not return */
   _PROFC_BeginEntry__YAXXZ();
+  if (((DAT_85aa8d58 == '\0') || (DAT_85aa8d59 == '\0')) &&
+     (cVar1 = Assert_MyHandler(0xffffffff822c6c6c,0x1d2,0,0xffffffff822c6c90,0xffffffff8200143a),
+     cVar1 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if ((DAT_857e264c == 0) &&
+     (cVar1 = Assert_MyHandler(0xffffffff822c6c6c,0x1d3,0,0xffffffff822a31e8,0xffffffff8200143a),
+     cVar1 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if ((_gfxCfg <= uStack00000014) &&
+     (cVar1 = Assert_MyHandler(0xffffffff822c6c6c,0x1d4,0,0xffffffff822a39e0,0xffffffff822a3a20,
+                               uStack00000014,_gfxCfg), cVar1 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  _R_DepthHackSetStencil__YAXPAUGfxCmdBufState__W4GfxDepthHackDrawMode___Z(0xffffffff85aeb780,2);
+  _R_DepthHackSetHiStencil__YAXPAUGfxCmdBufState___Z(0xffffffff85aeb780);
+  _RB_SetIdentity__YAXXZ();
+  for (local_20 = 0; local_20 < 0x28; local_20 = local_20 + 1) {
+    if (((*(char *)(&occlusionQueryArray + local_20 * 0xb) != '\0') &&
+        (*(uint *)(local_20 * 0x2c + -0x7a557970) == uStack00000014)) &&
+       (_RB_DrawOcclusionQuerySprite__YAXPAUOcclusionQuery___Z
+                  (&occlusionQueryArray + local_20 * 0xb), DAT_85aa5710 != 0)) {
+      _RB_EndTessSurface__YAXXZ();
+    }
+  }
+  _R_DepthHackSetStencil__YAXPAUGfxCmdBufState__W4GfxDepthHackDrawMode___Z(0xffffffff85aeb780,0);
+  _R_DepthHackSetHiStencil__YAXPAUGfxCmdBufState___Z(0xffffffff85aeb780);
+  _PROFC_EndEntry__YAXXZ();
+  PIXEndNamedEvent();
+  return;
 }
 
 

@@ -5,48 +5,288 @@
 void MPpResetPCMBuffer(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_25();
+  uint uVar1;
+  int iVar2;
+  undefined4 uVar3;
+  int iVar4;
+  uint uVar5;
+  int *piVar6;
+  int iVar7;
+  undefined8 uVar8;
+  ulonglong uVar9;
+  ulonglong uVar10;
+  longlong lVar11;
+  int iVar12;
+  
+  iVar2 = __savegprlr_25();
+  uVar1 = *(uint *)(iVar2 + 0x88);
+  iVar12 = *(int *)(iVar2 + 0xc);
+  uVar9 = 0;
+  uVar8 = 0;
+  uVar5 = 0;
+  if (uVar1 != 0) {
+    piVar6 = (int *)(iVar2 + 0x50);
+    uVar10 = uVar9;
+    do {
+      uVar9 = (ulonglong)*(uint *)(*(int *)(*piVar6 + 0x18) + 0x18);
+      if (uVar9 < uVar10) {
+        uVar9 = uVar10;
+      }
+      uVar5 = uVar5 + 1;
+      piVar6 = piVar6 + 1;
+      uVar10 = uVar9;
+    } while (uVar5 < uVar1);
+  }
+  uVar5 = 0;
+  if (uVar1 != 0) {
+    piVar6 = (int *)(iVar2 + 0x50);
+    do {
+      uVar1 = *(uint *)(*(int *)(*piVar6 + 0x18) + 0x14);
+      trapWord(6,(ulonglong)uVar1,0);
+      if (uVar9 != (longlong)(int)((uVar9 & 0xffffffff) / (ulonglong)uVar1) * (longlong)(int)uVar1)
+      {
+        uVar9 = (longlong)(int)uVar1 * (longlong)(int)uVar9;
+      }
+      uVar5 = uVar5 + 1;
+      piVar6 = piVar6 + 1;
+    } while (uVar5 < *(uint *)(iVar2 + 0x88));
+  }
+  iVar7 = *(int *)(iVar2 + 8);
+  lVar11 = (longlong)(int)uVar9 * (longlong)iVar12;
+  if (iVar7 == 0) {
+    uVar3 = XMemAlloc(lVar11,0x608a2002);
+    *(undefined4 *)(iVar2 + 8) = uVar3;
+    uVar3 = XMemAlloc(iVar12 * 0x1c,0x618a0009);
+    *(undefined4 *)(iVar2 + 0x84) = uVar3;
+    iVar4 = XMemAlloc(iVar12 << 3,0x618a0003);
+    iVar7 = *(int *)(iVar2 + 8);
+    *(int *)(iVar2 + 0x60) = iVar4;
+    if (((iVar7 == 0) || (*(int *)(iVar2 + 0x84) == 0)) || (iVar4 == 0)) {
+      uVar8 = 0xffffffff8007000e;
+      if (*(int *)(iVar2 + 0x60) != 0) {
+        XMemFree(*(int *)(iVar2 + 0x60),0x618a0003);
+        *(undefined4 *)(iVar2 + 0x60) = 0;
+      }
+      if (*(int *)(iVar2 + 0x84) != 0) {
+        XMemFree(*(int *)(iVar2 + 0x84),0x618a0009);
+        *(undefined4 *)(iVar2 + 0x84) = 0;
+      }
+      if (*(int *)(iVar2 + 8) != 0) {
+        XMemFree(*(int *)(iVar2 + 8),0x608a2002);
+        *(undefined4 *)(iVar2 + 8) = 0;
+      }
+      goto LAB_82bdc16c;
+    }
+  }
+  XMemSet(iVar7,0,lVar11);
+  XMemSet(*(undefined4 *)(iVar2 + 0x84),0,iVar12 * 0x1c);
+  XMemSet(*(undefined4 *)(iVar2 + 0x60),0,iVar12 * 8);
+  lVar11 = (ulonglong)*(uint *)(iVar2 + 8) + lVar11;
+  piVar6 = (int *)(*(int *)(iVar2 + 0x60) + iVar12 * 8);
+  iVar2 = *(int *)(iVar2 + 0x84) + iVar12 * 0x1c;
+  for (; iVar12 != 0; iVar12 = iVar12 + -1) {
+    lVar11 = lVar11 - uVar9;
+    *(int *)(iVar2 + -0x14) = (int)lVar11;
+    *(int *)(iVar2 + -0x10) = (int)uVar9;
+    piVar6 = piVar6 + -2;
+    *piVar6 = iVar2 + -0x1c;
+    iVar2 = iVar2 + -0x1c;
+  }
+LAB_82bdc16c:
+  __restgprlr_25(uVar8);
+  return;
 }
 
 
 // 82BDC1F0  MPpNuiRawData  (line unknown)
 
-void MPpNuiRawData(void)
+void MPpNuiRawData(undefined8 param_1,int param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  code *pcVar1;
+  undefined4 *puVar2;
+  undefined4 uVar3;
+  undefined4 uVar4;
+  undefined4 uVar5;
+  int *piVar7;
+  undefined8 uVar6;
+  int iVar8;
+  undefined4 *puVar9;
+  undefined4 local_60 [4];
+  undefined4 local_50 [20];
+  
+  piVar7 = (int *)__savegprlr_27();
+  puVar9 = (undefined4 *)0x0;
+  pcVar1 = *(code **)(*piVar7 + 0x4bc);
+  if (pcVar1 == (code *)0x0) {
+    uVar6 = 0;
+  }
+  else {
+    puVar2 = (undefined4 *)piVar7[1];
+    iVar8 = XHV2pVoiceGetDirectionalData(puVar2[3],local_50);
+    if (-1 < iVar8) {
+      puVar9 = local_60;
+      local_60[0] = local_50[0];
+    }
+    if ((puVar2[0x35] & 1) != 0) {
+      XMemSet(*(undefined4 *)(param_2 + 8),0,*(undefined4 *)(param_2 + 0xc));
+    }
+    uVar3 = *(undefined4 *)(param_2 + 0xc);
+    uVar4 = *puVar2;
+    uVar5 = *(undefined4 *)(param_2 + 8);
+    uVar6 = LocalTalkerDeviceType(puVar2);
+    (*pcVar1)(uVar4,uVar6,uVar5,uVar3,puVar9);
+    uVar6 = 1;
+  }
+  __restgprlr_27(uVar6);
+  return;
 }
 
 
 // 82BDC298  MPpVADPass  (line unknown)
 
-void MPpVADPass(void)
+void MPpVADPass(undefined8 param_1,int param_2,int param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_22();
+  int iVar1;
+  int iVar2;
+  ulonglong uVar3;
+  int *piVar4;
+  ulonglong uVar5;
+  short *psVar6;
+  ulonglong uVar7;
+  ulonglong uVar8;
+  uint *puVar9;
+  ulonglong uVar10;
+  
+  piVar4 = (int *)__savegprlr_22();
+  iVar1 = *(int *)(param_2 + 8);
+  iVar2 = piVar4[0x24];
+  puVar9 = (uint *)(piVar4 + 0x24);
+  uVar7 = (ulonglong)(uint)piVar4[0x25];
+  uVar8 = 0;
+  uVar3 = (ulonglong)(*(uint *)(param_2 + 0xc) >> 1);
+  if (*(int *)(*piVar4 + 0x28) != 0) {
+    if ((*(uint *)(piVar4[1] + 0xd4) & 1) != 0) {
+      XMemSet(iVar1,0,*(uint *)(param_2 + 0xc));
+    }
+    (**(code **)(*piVar4 + 0x28))
+              (*(undefined4 *)piVar4[1],*(undefined4 *)(param_2 + 8),*(undefined4 *)(param_2 + 0xc),
+               puVar9);
+    param_3 = 0;
+  }
+  if (*(int *)(*piVar4 + 0x20) == 0) {
+    if (((*(uint *)(param_2 + 0x10) & 0xf0000000) == 0x40000000) &&
+       (8 < (*(uint *)(param_2 + 0x10) & 0xff))) {
+      uVar7 = uVar7 + 200;
+    }
+    if ((param_3 == 1) || ((*(uint *)(piVar4[1] + 0xd4) & 1) != 0)) {
+      *puVar9 = 0;
+    }
+    else {
+      if (uVar3 != 0) {
+        psVar6 = (short *)(iVar1 + -2);
+        uVar10 = uVar3;
+        do {
+          psVar6 = psVar6 + 1;
+          uVar5 = (ulonglong)((int)*psVar6 >> 0x1f);
+          uVar8 = (((longlong)*psVar6 ^ uVar5) - uVar5) + uVar8;
+          uVar10 = uVar10 - 1;
+        } while (uVar10 != 0);
+      }
+      trapWord(6,uVar3,0);
+      *puVar9 = -(uint)(uVar7 < (uVar8 & 0xffffffff) / uVar3) & 1;
+    }
+    if (*puVar9 == 1) {
+      piVar4[0x26] = 500;
+      piVar4[0x25] = 300;
+    }
+    else if (piVar4[0x26] < 1) {
+      piVar4[0x25] = 600;
+    }
+    else {
+      *puVar9 = 1;
+      piVar4[0x26] = piVar4[0x26] - (int)((uVar3 * 1000 & 0xffffffff) / 16000);
+    }
+  }
+  if (((*puVar9 == 1) && (iVar2 == 0)) || (30000 < (uint)piVar4[0x27])) {
+    piVar4[0x27] = 0;
+    *(char *)(piVar4 + 0x23) = *(char *)(piVar4 + 0x23) + '\x01';
+    memcpy(piVar4 + 6,&g726state_init,0x36);
+  }
+  if (*puVar9 == 1) {
+    piVar4[0x27] = (int)((uVar3 * 1000 & 0xffffffff) / 16000) + piVar4[0x27];
+  }
+  __restgprlr_22();
+  return;
 }
 
 
 // 82BDC478  MPpSubmitMicPacket  (line unknown)
 
-void MPpSubmitMicPacket(void)
+void MPpSubmitMicPacket(undefined8 param_1,undefined4 *param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined4 *puVar1;
+  int iVar2;
+  int iVar3;
+  
+  iVar2 = __savegprlr_29();
+  puVar1 = (undefined4 *)*param_2;
+  iVar3 = -0x7fffbffb;
+  if (puVar1[5] == 0) {
+    puVar1[3] = (uint)puVar1[3] >> 2;
+  }
+  puVar1[5] = *(undefined4 *)(*(int *)(iVar2 + 4) + 0x98);
+  if (*(int *)(*(int *)(iVar2 + 4) + 0xc) != 0) {
+    if ((*(uint *)(*(int *)(iVar2 + 4) + 0xd4) & 0xf0000) != 0) {
+      iVar3 = XamVoiceSubmitPacket(*(undefined4 *)(*(int *)(iVar2 + 4) + 0xc),1,puVar1);
+    }
+  }
+  if ((*(int *)(*(int *)(iVar2 + 4) + 0xc) == 0) || (iVar3 < 0)) {
+    *puVar1 = 0xc0000001;
+    puVar1[1] = puVar1[3];
+  }
+  param_2[1] = 0;
+  if (*(int *)(iVar2 + 0x78) == 0) {
+    *(undefined4 **)(iVar2 + 0x74) = param_2;
+  }
+  else {
+    *(undefined4 **)(*(int *)(iVar2 + 0x78) + 4) = param_2;
+  }
+  *(undefined4 **)(iVar2 + 0x78) = param_2;
+  __restgprlr_29();
+  return;
 }
 
 
 // 82BDC548  MPpSubmitCodecPacket  (line unknown)
 
-void MPpSubmitCodecPacket(void)
+void MPpSubmitCodecPacket(undefined8 param_1,ulonglong param_2,undefined4 *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  undefined4 *puVar1;
+  int iVar2;
+  int iVar3;
+  
+  iVar2 = __savegprlr_28();
+  puVar1 = (undefined4 *)*param_3;
+  iVar3 = CodecSubmit(*(undefined4 *)((int)((param_2 + 0x14 & 0xffffffff) << 2) + iVar2),2,puVar1);
+  if (iVar3 < 0) {
+    *puVar1 = 0;
+    puVar1[1] = puVar1[3];
+  }
+  param_3[1] = 0;
+  iVar2 = (int)((param_2 & 0xffffffff) << 3) + iVar2;
+  if (*(int *)(iVar2 + 0x68) == 0) {
+    *(undefined4 **)(iVar2 + 100) = param_3;
+  }
+  else {
+    *(undefined4 **)(*(int *)(iVar2 + 0x68) + 4) = param_3;
+  }
+  *(undefined4 **)(iVar2 + 0x68) = param_3;
+  __restgprlr_28();
+  return;
 }
 
 
@@ -55,8 +295,246 @@ void MPpSubmitCodecPacket(void)
 void MicProxyUnregister(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  int iVar1;
+  int iVar2;
+  uint uVar3;
+  undefined4 *puVar4;
+  int *piVar5;
+  
+  iVar2 = __savegprlr_27();
+  uVar3 = 0;
+  if (*(int *)(iVar2 + 0x88) != 0) {
+    piVar5 = (int *)(iVar2 + 100);
+    puVar4 = (undefined4 *)(iVar2 + 0x50);
+    do {
+      CodecFlush(*puVar4,0,0,0);
+      while (iVar1 = *piVar5, iVar1 != 0) {
+        if (iVar1 == piVar5[1]) {
+          piVar5[1] = 0;
+        }
+        *piVar5 = *(int *)(iVar1 + 4);
+        *(undefined4 *)(iVar1 + 4) = 0;
+      }
+      uVar3 = uVar3 + 1;
+      puVar4 = puVar4 + 1;
+      piVar5 = piVar5 + 2;
+    } while (uVar3 < *(uint *)(iVar2 + 0x88));
+  }
+  while( true ) {
+    iVar1 = *(int *)(iVar2 + 0x74);
+    if (iVar1 == 0) break;
+    if (iVar1 == *(int *)(iVar2 + 0x78)) {
+      *(undefined4 *)(iVar2 + 0x78) = 0;
+    }
+    *(int *)(iVar2 + 0x74) = *(int *)(iVar1 + 4);
+    *(undefined4 *)(iVar1 + 4) = 0;
+  }
+  __restgprlr_27();
+  return;
+}
+
+
+// 82BDC688  MicProxyProcess  (line unknown)
+
+void MicProxyProcess(void)
+
+{
+  undefined2 uVar1;
+  undefined4 *puVar2;
+  void *_Src;
+  int iVar3;
+  uint uVar4;
+  int *piVar6;
+  DWORD DVar7;
+  longlong lVar5;
+  size_t _Size;
+  byte *pbVar8;
+  undefined2 *puVar9;
+  uint uVar10;
+  int iVar11;
+  int *piVar12;
+  undefined8 uVar13;
+  byte bVar14;
+  longlong lVar15;
+  longlong lVar16;
+  int *piVar17;
+  ulonglong uVar18;
+  ulonglong uVar19;
+  int *piVar20;
+  int *piVar21;
+  uint uVar22;
+  
+  piVar6 = (int *)__savegprlr_15();
+  uVar13 = 0;
+  uVar22 = 0;
+  bVar14 = 0;
+  DVar7 = GetTickCount();
+  puVar2 = (undefined4 *)piVar6[0x1d];
+  piVar21 = piVar6 + 0x1d;
+  piVar6[5] = piVar6[5] + (DVar7 - piVar6[4]);
+  while (puVar2 != (undefined4 *)0x0) {
+    piVar12 = (int *)*puVar2;
+    if ((((*piVar12 == 0x103) || (piVar12[6] != 0)) || ((uint)piVar6[3] <= uVar22)) ||
+       (piVar6[5] < 0x14)) break;
+    iVar11 = piVar12[5];
+    if (*piVar12 == 0) {
+      if (iVar11 == 1) {
+        _Src = (void *)piVar12[2];
+        uVar18 = ZEXT48(_Src);
+        uVar4 = piVar12[3] << 1;
+        uVar10 = uVar4 | (uint)piVar12[3] >> 0x1f;
+        uVar19 = (longlong)((int)uVar10 >> 2) + (ulonglong)((int)uVar10 < 0 && (uVar4 & 2) != 0);
+        lVar16 = uVar19 * 3 + uVar18;
+        _Size = (size_t)uVar19;
+        memcpy((void *)lVar16,_Src,_Size);
+        lVar15 = uVar19 * 7 + uVar18;
+        memcpy((void *)lVar15,(void *)(_Size + (int)_Src),_Size);
+        lVar5 = (uVar19 & 0x7fffffff) << 1;
+        g726adpcm(1,lVar16,uVar18,lVar5,piVar6 + 6);
+        g726adpcm(1,lVar15,(uVar19 & 0x3fffffff) * 4 + uVar18,lVar5,piVar6 + 6);
+LAB_82bdc830:
+        piVar12[5] = 0;
+        iVar11 = piVar12[3] << 2;
+        piVar12[3] = iVar11;
+        goto LAB_82bdc840;
+      }
+      if (iVar11 == 2) {
+        iVar11 = piVar12[3];
+        pbVar8 = (byte *)(piVar12[2] + iVar11);
+        puVar9 = (undefined2 *)(iVar11 * 4 + piVar12[2]);
+        for (; iVar11 != 0; iVar11 = iVar11 + -1) {
+          pbVar8 = pbVar8 + -1;
+          uVar1 = *(undefined2 *)(&g_uLawToLinear16 + (uint)*pbVar8 * 2);
+          puVar9[-1] = uVar1;
+          puVar9 = puVar9 + -2;
+          *puVar9 = uVar1;
+        }
+        goto LAB_82bdc830;
+      }
+    }
+    else {
+      if ((iVar11 == 1) || (iVar11 == 2)) {
+        piVar12[5] = 0;
+        piVar12[3] = piVar12[3] << 2;
+      }
+      XMemSet(piVar12[2],0,piVar12[3]);
+      iVar11 = piVar12[3];
+      bVar14 = 1;
+      *piVar12 = 0;
+LAB_82bdc840:
+      piVar12[1] = iVar11;
+    }
+    lVar5 = MPpNuiRawData(piVar6,piVar12);
+    bVar14 = -(lVar5 == 0) & bVar14;
+    MPpVADPass(piVar6,piVar12,bVar14);
+    if ((piVar6[0x24] == 1) && (uVar18 = 0, piVar6[0x22] != 0)) {
+      piVar17 = piVar6 + 0x16;
+      do {
+        uVar10 = ((int)piVar12 - piVar6[0x21]) / 0x1c;
+        if (uVar10 < (uint)piVar6[3]) {
+          piVar20 = (int *)(uVar10 * 8 + *piVar17);
+        }
+        else {
+          piVar20 = (int *)0x0;
+        }
+        iVar11 = *piVar20;
+        XMemSet(iVar11,0,0x18);
+        *(int *)(iVar11 + 8) = piVar12[2];
+        *(int *)(iVar11 + 0xc) = piVar12[3];
+        MPpSubmitCodecPacket(piVar6,uVar18,piVar20);
+        uVar18 = uVar18 + 1;
+        piVar17 = piVar17 + 1;
+        piVar12[6] = piVar12[6] + 1;
+      } while ((uVar18 & 0xffffffff) < (ulonglong)(uint)piVar6[0x22]);
+    }
+    iVar11 = *piVar21;
+    if (iVar11 != 0) {
+      if (iVar11 == piVar6[0x1e]) {
+        piVar6[0x1e] = 0;
+      }
+      *piVar21 = *(int *)(iVar11 + 4);
+      *(undefined4 *)(iVar11 + 4) = 0;
+    }
+    if (piVar12[6] == 0) {
+      MPpSubmitMicPacket(piVar6,puVar2);
+    }
+    uVar10 = piVar6[5];
+    uVar22 = uVar22 + 1;
+    piVar6[4] = DVar7;
+    piVar6[5] = (int)((ulonglong)uVar10 - 0x14);
+    if ((longlong)((ulonglong)uVar10 - 0x14) < 0) {
+      piVar6[5] = 0;
+    }
+    puVar2 = (undefined4 *)*piVar21;
+  }
+  uVar22 = 0;
+  if (piVar6[0x22] != 0) {
+    piVar21 = piVar6 + 0x14;
+    do {
+      uVar18 = (ulonglong)*(uint *)(*(int *)(*piVar21 + 0x18) + 0xc);
+      uVar13 = CodecProcess(*piVar21,*(undefined4 *)
+                                      ((int)((((ulonglong)*(uint *)piVar6[1] + 0x1d) * 3 + uVar18 &
+                                             0xffffffff) << 2) + *piVar6),
+                            *(undefined4 *)
+                             ((int)((((ulonglong)*(uint *)piVar6[1] + 0x19) * 3 + uVar18 &
+                                    0xffffffff) << 2) + *piVar6));
+      uVar10 = 0;
+      piVar12 = (int *)(*piVar21 + 0x10);
+      do {
+        if ((piVar12[-2] != 0) && (*piVar12 == 1)) goto LAB_82bdca08;
+        uVar10 = uVar10 + 1;
+        piVar12 = piVar12 + 1;
+      } while (uVar10 < 2);
+      piVar6[0x24] = 0;
+LAB_82bdca08:
+      uVar22 = uVar22 + 1;
+      piVar21 = piVar21 + 1;
+    } while (uVar22 < (uint)piVar6[0x22]);
+    if ((int)uVar13 < 0) goto LAB_82bdcb14;
+  }
+  uVar22 = 0;
+  if (piVar6[0x22] != 0) {
+    do {
+      piVar12 = piVar6 + uVar22 * 2;
+      piVar17 = piVar12 + 0x19;
+      piVar21 = (int *)piVar12[0x19];
+      while (piVar21 != (int *)0x0) {
+        piVar21 = (int *)*piVar21;
+        if (uVar22 == 2) {
+          uVar10 = ((int)piVar21 - piVar6[0x21]) / 0x1c;
+        }
+        else {
+          uVar10 = ((int)piVar21 - piVar6[uVar22 + 0x1f]) / 0x18;
+        }
+        if (uVar10 < (uint)piVar6[3]) {
+          piVar20 = (int *)(uVar10 * 8 + piVar6[0x18]);
+        }
+        else {
+          piVar20 = (int *)0x0;
+        }
+        iVar11 = *piVar20;
+        if ((*piVar21 == 0x103) || (*(int *)(iVar11 + 0x18) == 0)) break;
+        iVar3 = *piVar17;
+        if (iVar3 != 0) {
+          if (iVar3 == piVar12[0x1a]) {
+            piVar12[0x1a] = 0;
+          }
+          *piVar17 = *(int *)(iVar3 + 4);
+          *(undefined4 *)(iVar3 + 4) = 0;
+        }
+        lVar5 = (ulonglong)*(uint *)(iVar11 + 0x18) - 1;
+        *(int *)(iVar11 + 0x18) = (int)lVar5;
+        if (lVar5 == 0) {
+          MPpSubmitMicPacket(piVar6);
+        }
+        piVar21 = (int *)*piVar17;
+      }
+      uVar22 = uVar22 + 1;
+    } while (uVar22 < (uint)piVar6[0x22]);
+  }
+LAB_82bdcb14:
+  __restgprlr_15(uVar13);
+  return;
 }
 
 
@@ -65,17 +543,149 @@ void MicProxyUnregister(void)
 void MicProxyDestroy(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  int iVar1;
+  uint uVar2;
+  int *piVar3;
+  
+  iVar1 = __savegprlr_28();
+  if (iVar1 != 0) {
+    uVar2 = 0;
+    if (*(int *)(iVar1 + 0x88) != 0) {
+      piVar3 = (int *)(iVar1 + 0x7c);
+      do {
+        CodecFlush(piVar3[-0xb],0,0,0);
+        if (*piVar3 != 0) {
+          XMemFree(*piVar3,0x618a0009);
+          *piVar3 = 0;
+        }
+        if (piVar3[-9] != 0) {
+          XMemFree(piVar3[-9],0x618a0003);
+          piVar3[-9] = 0;
+        }
+        uVar2 = uVar2 + 1;
+        piVar3 = piVar3 + 1;
+      } while (uVar2 < *(uint *)(iVar1 + 0x88));
+    }
+    if (*(int *)(iVar1 + 0x60) != 0) {
+      XMemFree(*(int *)(iVar1 + 0x60),0x618a0003);
+      *(undefined4 *)(iVar1 + 0x60) = 0;
+    }
+    if (*(int *)(iVar1 + 0x84) != 0) {
+      XMemFree(*(int *)(iVar1 + 0x84),0x618a0009);
+      *(undefined4 *)(iVar1 + 0x84) = 0;
+    }
+    if (*(int *)(iVar1 + 8) != 0) {
+      XMemFree(*(int *)(iVar1 + 8),0x608a2002);
+      *(undefined4 *)(iVar1 + 8) = 0;
+    }
+    XMemFree(iVar1,0x618a800d);
+  }
+  __restgprlr_28();
+  return;
+}
+
+
+// 82BDCC20  MicProxyRegister  (line unknown)
+
+void MicProxyRegister(void)
+
+{
+  int iVar1;
+  DWORD DVar2;
+  longlong lVar3;
+  ulonglong uVar4;
+  ulonglong uVar5;
+  
+  iVar1 = __savegprlr_29();
+  uVar5 = (ulonglong)*(uint *)(iVar1 + 0xc);
+  MicProxyUnregister();
+  MPpResetPCMBuffer(iVar1);
+  while ((uVar5 & 0xffffffff) != 0) {
+    uVar5 = uVar5 - 1;
+    uVar4 = (*(uint *)(iVar1 + 0xc) - uVar5) - 1;
+    if ((uVar4 & 0xffffffff) < (ulonglong)*(uint *)(iVar1 + 0xc)) {
+      lVar3 = (ulonglong)*(uint *)(iVar1 + 0x60) + (uVar4 & 0x1fffffff) * 8;
+    }
+    else {
+      lVar3 = 0;
+    }
+    MPpSubmitMicPacket(iVar1,lVar3);
+  }
+  *(undefined1 *)(iVar1 + 0x8c) = 0;
+  *(undefined4 *)(iVar1 + 0x90) = 0;
+  *(undefined4 *)(iVar1 + 0x94) = 600;
+  *(undefined4 *)(iVar1 + 0x98) = 0;
+  *(undefined4 *)(iVar1 + 0x9c) = 0;
+  DVar2 = GetTickCount();
+  *(DWORD *)(iVar1 + 0x10) = DVar2;
+  __restgprlr_29(0);
+  return;
 }
 
 
 // 82BDCCB0  MicProxyCreate  (line unknown)
 
-void MicProxyCreate(void)
+void MicProxyCreate(undefined8 param_1,undefined4 param_2,ulonglong param_3,void *param_4,
+                   ulonglong param_5,undefined4 *param_6)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_25();
+  undefined4 *puVar1;
+  undefined4 uVar4;
+  longlong lVar2;
+  int iVar5;
+  longlong lVar3;
+  int iVar6;
+  int iVar7;
+  int *piVar8;
+  ulonglong uVar9;
+  
+  uVar4 = __savegprlr_25();
+  lVar2 = XMemAlloc(0xa0,0x618a800d);
+  if (lVar2 == 0) {
+LAB_82bdcdc8:
+    lVar3 = -0x7ff8fff2;
+  }
+  else {
+    puVar1 = (undefined4 *)lVar2;
+    puVar1[3] = (int)param_3;
+    puVar1[0x22] = (int)param_5;
+    *puVar1 = uVar4;
+    puVar1[1] = param_2;
+    memcpy(puVar1 + 0x14,param_4,(size_t)((param_5 & 0xffffffff) << 2));
+    if ((param_5 & 0xffffffff) != 0) {
+      lVar3 = (param_5 + 0x16 & 0x3fffffff) * 4 + lVar2;
+      do {
+        param_5 = param_5 - 1;
+        iVar5 = XMemAlloc(param_3 * 0x18,0x618a0009);
+        *(int *)((int)lVar3 + 0x20) = iVar5;
+        if (iVar5 == 0) goto LAB_82bdcdc8;
+        iVar5 = XMemAlloc((param_3 & 0x1fffffff) << 3,0x618a0003);
+        piVar8 = (int *)(lVar3 + -4);
+        *piVar8 = iVar5;
+        if (iVar5 == 0) goto LAB_82bdcdc8;
+        if ((param_3 & 0xffffffff) != 0) {
+          iVar5 = 0;
+          iVar7 = 0;
+          uVar9 = param_3;
+          do {
+            iVar6 = *(int *)((int)lVar3 + 0x20) + iVar7;
+            iVar7 = iVar7 + 0x18;
+            *(int *)(*piVar8 + iVar5) = iVar6;
+            iVar5 = iVar5 + 8;
+            uVar9 = uVar9 - 1;
+          } while (uVar9 != 0);
+        }
+        lVar3 = lVar3 + -4;
+      } while ((param_5 & 0xffffffff) != 0);
+    }
+    lVar3 = MPpResetPCMBuffer(lVar2);
+    if (-1 < lVar3) goto LAB_82bdcdb8;
+  }
+  MicProxyDestroy(lVar2);
+  lVar2 = 0;
+LAB_82bdcdb8:
+  *param_6 = (int)lVar2;
+  __restgprlr_25(lVar3);
+  return;
 }
 

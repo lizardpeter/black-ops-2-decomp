@@ -2,10 +2,42 @@
 
 // 822AD140  der_decode_short_integer  (line unknown)
 
-void der_decode_short_integer(void)
+void der_decode_short_integer(undefined8 param_1,ulonglong param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  byte *pbVar1;
+  FILE *pFVar2;
+  uint uVar3;
+  ulonglong uVar4;
+  
+  pbVar1 = (byte *)__savegprlr_27();
+  if ((param_3 & 0xffffffff) == 0) {
+    pFVar2 = __iob_func();
+    fprintf(pFVar2 + 2,"LTC_ARGCHK \'%s\' failure on line %d of file %s\n",0xffffffff8225bce8,0x20,
+            0xffffffff8225be68);
+  }
+  if (pbVar1 == (byte *)0x0) {
+    pFVar2 = __iob_func();
+    fprintf(pFVar2 + 2,"LTC_ARGCHK \'%s\' failure on line %d of file %s\n",0xffffffff8225ad50,0x21,
+            0xffffffff8225be68);
+  }
+  if (((1 < (param_2 & 0xffffffff)) && ((*pbVar1 & 0x1f) == 2)) &&
+     (uVar4 = (ulonglong)pbVar1[1], uVar4 + 2 <= (param_2 & 0xffffffff))) {
+    uVar3 = 0;
+    if (uVar4 != 0) {
+      pbVar1 = pbVar1 + 1;
+      uVar3 = 0;
+      do {
+        pbVar1 = pbVar1 + 1;
+        uVar3 = uVar3 << 8 | (uint)*pbVar1;
+        uVar4 = uVar4 - 1;
+      } while (uVar4 != 0);
+    }
+    *(uint *)param_3 = uVar3;
+    __restgprlr_27(0);
+    return;
+  }
+  __restgprlr_27(7);
+  return;
 }
 

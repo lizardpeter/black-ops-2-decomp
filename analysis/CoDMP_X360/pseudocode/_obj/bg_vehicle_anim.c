@@ -15,12 +15,9 @@ void _VehAnim_RegisterDvars__YAXXZ(void)
 }
 
 
-// 829BF6E0  VehAnim_Init  (line unknown)
+// 829BF6E0  ?VehAnim_Init@@YAXXZ  (line unknown)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* void __cdecl VehAnim_Init(void) */
-
-void VehAnim_Init(void)
+void _VehAnim_Init__YAXXZ(void)
 
 {
   XMemSet(0xffffffff84d3ae78,0,0x70);
@@ -30,13 +27,64 @@ void VehAnim_Init(void)
 
 
 // 829BF730  ?VehAnim_UpdatePosRot@@YAXW4LocalClientNum_t@@PBUentityState_s@@PAUclientInfo_t@@HAATvec3_t@@3@Z  (line unknown)
+// global DAT_84d3ae70 84d3ae70 HighGlobal undefined4 (4)
 
 void _VehAnim_UpdatePosRot__YAXW4LocalClientNum_t__PBUentityState_s__PAUclientInfo_t__HAATvec3_t__3_Z
-               (void)
+               (undefined8 param_1,int param_2,int param_3,undefined8 param_4,float *param_5,
+               undefined8 param_6)
 
 {
-                    /* WARNING: Subroutine does not return */
+  undefined4 uVar1;
+  int iVar2;
+  undefined4 uVar3;
+  ulonglong uVar4;
+  undefined8 in_r0;
+  char cVar6;
+  undefined8 uVar5;
+  int *in_r13;
+  float local_e0;
+  float local_dc;
+  float local_d8;
+  float local_d0;
+  float local_cc;
+  float local_c8;
+  float local_c4;
+  float local_c0;
+  float local_bc;
+  float local_b8;
+  float local_b4;
+  float local_b0;
+  undefined1 auStack_a0 [16];
+  undefined1 auStack_90 [48];
+  undefined1 auStack_60 [96];
+  
   __savegprlr_26();
+  cVar6 = _Dvar_GetBool__YA_NPBUdvar_t___Z(DAT_84d3ae70);
+  if (cVar6 != '\0') {
+    uVar1 = *(undefined4 *)(param_3 + 0x5c0);
+    uVar4 = CONCAT44(*(undefined4 *)(param_2 + 0x90),*(undefined4 *)(param_2 + 0x90)) &
+            0xfffffffffffffbff;
+    _BG_CheckThread__YAXXZ();
+    iVar2 = *in_r13;
+    if ((*(int *)(iVar2 + 0x3a70) == 0) &&
+       (cVar6 = Assert_MyHandler(0xffffffff8216f480,0x88,0,0xffffffff82003b40,0xffffffff8225c6da),
+       cVar6 == '\0')) {
+      trapWord(0x1f,in_r0,0x16);
+    }
+    uVar3 = *(undefined4 *)(**(int **)(iVar2 + 0x3a70) + 0x92f68);
+    _XAnimGetTime__YAMPBUXAnimTree_s__I_Z(uVar1,uVar4);
+    _XAnimGetAbsDelta__YAXPBUXAnim_s__IAATvec4_t__AATvec3_t__M_Z(uVar3,uVar4,auStack_a0,&local_e0);
+    _AnglesToAxis__YAXABTvec3_t__QAT1__Z(param_6,&local_d0);
+    *param_5 = local_d0 * local_e0 + local_b8 * local_d8 + local_c4 * local_dc + *param_5;
+    param_5[1] = local_cc * local_e0 + local_b4 * local_d8 + local_c0 * local_dc + param_5[1];
+    param_5[2] = local_c8 * local_e0 + local_b0 * local_d8 + local_bc * local_dc + param_5[2];
+    uVar5 = _RotationToYaw__YAMABTvec2_t___Z(auStack_a0);
+    _YawToAxis__YAXMQATvec3_t___Z(uVar5,auStack_90);
+    _MatrixMultiply__YAXQBTvec3_t__0QAT1__Z(auStack_90,&local_d0,auStack_60);
+    _AxisToAngles__YAXQBTvec3_t__AAT1__Z(auStack_60,param_6);
+  }
+  __restgprlr_26();
+  return;
 }
 
 

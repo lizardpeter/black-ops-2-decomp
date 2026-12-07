@@ -2,72 +2,232 @@
 
 // 82B63A10  XGSetVertexBufferHeader  (line unknown)
 
-void XGSetVertexBufferHeader(void)
+void XGSetVertexBufferHeader
+               (undefined8 param_1,ulonglong param_2,undefined8 param_3,uint param_4,uint *param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  uint uVar1;
+  void *pvVar2;
+  
+  uVar1 = __savegprlr_28();
+  pvVar2 = memset(param_5,0,0x20);
+  *param_5 = 1;
+  if ((param_2 & 4) != 0) {
+    *param_5 = 0x200001;
+  }
+  if ((param_2 & 0x200) != 0) {
+    *param_5 = *param_5 | 0x400000;
+  }
+  param_5[1] = 1;
+  param_5[5] = 0xffff0000;
+  param_5[6] = param_4 | 3;
+  param_5[7] = uVar1 & 0x3fffffc | param_5[7] & 0x8000000 | 0x10000002;
+  __restgprlr_28(pvVar2);
+  return;
 }
 
 
 // 82B63AA8  XGSetIndexBufferHeader  (line unknown)
 
-void XGSetIndexBufferHeader(void)
+void XGSetIndexBufferHeader
+               (undefined8 param_1,ulonglong param_2,ulonglong param_3,undefined8 param_4,
+               uint param_5,uint *param_6)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  uint uVar1;
+  void *pvVar2;
+  
+  uVar1 = __savegprlr_27();
+  pvVar2 = memset(param_6,0,0x20);
+  param_6[7] = uVar1;
+  param_6[1] = 1;
+  *param_6 = 2;
+  if ((param_2 & 4) != 0) {
+    *param_6 = 0x200002;
+  }
+  if ((param_2 & 0x200) != 0) {
+    *param_6 = *param_6 | 0x400000;
+  }
+  param_6[6] = param_5;
+  param_6[5] = 0xffff0000;
+  *param_6 = (uint)((param_3 & 0xffffffff) << 0x1d) | *param_6;
+  __restgprlr_27(pvVar2);
+  return;
 }
 
 
 // 82B63B38  ?SetBaseTextureHeader@XGRAPHICS@@YAIIIIIKW4_D3DFORMAT@@W4MIPPACKINGTYPE@D3D@@HHIIIW4_D3DRESOURCETYPE@@PAUD3DBaseTexture@@PAI4@Z  (line unknown)
 
 void _SetBaseTextureHeader_XGRAPHICS__YAIIIIIKW4_D3DFORMAT__W4MIPPACKINGTYPE_D3D__HHIIIW4_D3DRESOURCETYPE__PAUD3DBaseTexture__PAI4_Z
-               (void)
+               (undefined8 param_1,ulonglong param_2,ulonglong param_3,ulonglong param_4,
+               ulonglong param_5,ulonglong param_6,undefined8 param_7,int param_8)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_24();
+  undefined8 *puVar1;
+  ulonglong uVar2;
+  undefined8 *puVar3;
+  uint uVar4;
+  longlong lVar5;
+  uint in_stack_0000005c;
+  uint in_stack_00000064;
+  int in_stack_00000074;
+  void *in_stack_0000007c;
+  undefined4 *in_stack_00000084;
+  uint *in_stack_0000008c;
+  uint local_90;
+  uint local_8c;
+  undefined8 uStack_88;
+  uint local_80 [5];
+  undefined4 local_6c;
+  undefined4 local_68;
+  uint local_60;
+  uint local_50;
+  
+  uVar2 = __savegprlr_24();
+  _BlockSizeOfGpuFormat_D3D__YAXKPAK0_Z(param_6 & 0x3f,&local_8c,&local_90);
+  if ((param_4 & 0xffffffff) != 1) {
+    if ((param_4 & 0xffffffff) != 0) goto LAB_82b63be8;
+    if ((uVar2 & 0xffffffff) == 1) {
+      if (((param_2 & 0xffffffff) != 1) || ((param_3 & 0xffffffff) != 1)) goto LAB_82b63be8;
+      if (param_8 == 0) goto LAB_82b63bc8;
+    }
+    if (((((uVar2 & 0xffffffff) != 3) || ((param_2 & 0xffffffff) != 3)) ||
+        ((param_3 & 0xffffffff) != 3)) || (param_8 == 0)) goto LAB_82b63be8;
+  }
+LAB_82b63bc8:
+  if (in_stack_00000074 == 3) {
+    trapWord(6,(ulonglong)local_90,0);
+  }
+LAB_82b63be8:
+  lVar5 = 6;
+  puVar1 = &uStack_88;
+  do {
+    puVar3 = puVar1;
+    puVar1 = puVar3 + 1;
+    *puVar1 = 0;
+    lVar5 = lVar5 + -1;
+  } while (lVar5 != 0);
+  *(undefined4 *)(puVar3 + 2) = 0;
+  _SetTextureHeader_D3D__YAXW4_D3DRESOURCETYPE__IIIIKW4_D3DFORMAT__W4MIPPACKINGTYPE_1_KHIPAUD3DBaseTexture__PAK4_Z
+            (in_stack_00000074,uVar2,param_2,param_3,param_4,param_5,param_6,param_7);
+  local_6c = 0xffff0000;
+  local_68 = 0xffff0000;
+  uVar4 = 3;
+  local_80[1] = 1;
+  local_60 = in_stack_0000005c & 0xfffff000 | local_60 & 0xfff;
+  local_80[0] = 3;
+  if ((param_5 & 4) != 0) {
+    uVar4 = 0x200003;
+    local_80[0] = 0x200003;
+  }
+  if ((param_5 & 0x200) != 0) {
+    local_80[0] = uVar4 | 0x400000;
+  }
+  if ((ulonglong)local_8c == 0) {
+    uVar2 = (ulonglong)local_90;
+    local_50 = local_50 & 0xfff;
+  }
+  else if (in_stack_00000064 == 0xffffffff) {
+    uVar2 = (ulonglong)local_90 + 0xfff & 0xfffff000;
+    local_50 = local_50 & 0xfff | (int)uVar2 + in_stack_0000005c & 0xfffff000;
+  }
+  else {
+    uVar2 = (ulonglong)local_90;
+    local_50 = in_stack_00000064 & 0xfffff000 | local_50 & 0xfff;
+  }
+  if (in_stack_00000084 != (undefined4 *)0x0) {
+    *in_stack_00000084 = (int)uVar2;
+  }
+  if (in_stack_0000008c != (uint *)0x0) {
+    *in_stack_0000008c = local_8c;
+  }
+  if (in_stack_0000007c != (void *)0x0) {
+    memcpy(in_stack_0000007c,local_80,0x34);
+  }
+  __restgprlr_24(uVar2 + local_8c);
+  return;
 }
 
 
 // 82B63D40  XGSetTextureHeader  (line unknown)
 
-void XGSetTextureHeader(void)
+void XGSetTextureHeader(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+                       undefined8 param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  undefined8 uVar1;
+  
+  uVar1 = __savegprlr_27();
+  _SetBaseTextureHeader_XGRAPHICS__YAIIIIIKW4_D3DFORMAT__W4MIPPACKINGTYPE_D3D__HHIIIW4_D3DRESOURCETYPE__PAUD3DBaseTexture__PAI4_Z
+            (uVar1,param_2,1,param_3,param_4,param_5,2,0);
+  __restgprlr_27();
+  return;
 }
 
 
 // 82B63DB0  XGSetTextureHeaderEx  (line unknown)
 
-void XGSetTextureHeaderEx(void)
+void XGSetTextureHeaderEx
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+               undefined8 param_5,undefined8 param_6,ulonglong param_7)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_24();
+  undefined8 uVar1;
+  
+  uVar1 = __savegprlr_24();
+  _SetBaseTextureHeader_XGRAPHICS__YAIIIIIKW4_D3DFORMAT__W4MIPPACKINGTYPE_D3D__HHIIIW4_D3DRESOURCETYPE__PAUD3DBaseTexture__PAI4_Z
+            (uVar1,param_2,1,param_3,param_4,param_5,~param_7 & 1,(param_7 & 0xffffffff) >> 1 & 1);
+  __restgprlr_24();
+  return;
+}
+
+
+// 82B63E28  XGSetLineTextureHeader  (line unknown)
+
+void XGSetLineTextureHeader
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
+
+{
+  undefined8 uVar1;
+  
+  uVar1 = __savegprlr_29();
+  _SetBaseTextureHeader_XGRAPHICS__YAIIIIIKW4_D3DFORMAT__W4MIPPACKINGTYPE_D3D__HHIIIW4_D3DRESOURCETYPE__PAUD3DBaseTexture__PAI4_Z
+            (uVar1,1,1,param_2,param_3,param_4,0,0);
+  __restgprlr_29();
+  return;
 }
 
 
 // 82B63E90  XGSetLineTextureHeaderEx  (line unknown)
 
-void XGSetLineTextureHeaderEx(void)
+void XGSetLineTextureHeaderEx
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+               undefined8 param_5,ulonglong param_6)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  undefined8 uVar1;
+  
+  uVar1 = __savegprlr_27();
+  _SetBaseTextureHeader_XGRAPHICS__YAIIIIIKW4_D3DFORMAT__W4MIPPACKINGTYPE_D3D__HHIIIW4_D3DRESOURCETYPE__PAUD3DBaseTexture__PAI4_Z
+            (uVar1,1,1,param_2,param_3,param_4,0,(param_6 & 0xffffffff) >> 1 & 1);
+  __restgprlr_27();
+  return;
 }
 
 
 // 82B63F00  XGSetCubeTextureHeader  (line unknown)
 
-void XGSetCubeTextureHeader(void)
+void XGSetCubeTextureHeader
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  undefined8 uVar1;
+  
+  uVar1 = __savegprlr_28();
+  _SetBaseTextureHeader_XGRAPHICS__YAIIIIIKW4_D3DFORMAT__W4MIPPACKINGTYPE_D3D__HHIIIW4_D3DRESOURCETYPE__PAUD3DBaseTexture__PAI4_Z
+            (uVar1,uVar1,6,param_2,param_3,param_4,2,0);
+  __restgprlr_28();
+  return;
 }
 
 
@@ -76,8 +236,11 @@ void XGSetCubeTextureHeader(void)
 void XGSetArrayTextureHeaderEx(void)
 
 {
-                    /* WARNING: Subroutine does not return */
   __savegprlr_25();
+  _SetBaseTextureHeader_XGRAPHICS__YAIIIIIKW4_D3DFORMAT__W4MIPPACKINGTYPE_D3D__HHIIIW4_D3DRESOURCETYPE__PAUD3DBaseTexture__PAI4_Z
+            ();
+  __restgprlr_25();
+  return;
 }
 
 
@@ -86,8 +249,24 @@ void XGSetArrayTextureHeaderEx(void)
 void XGSetVolumeTextureHeader(void)
 
 {
-                    /* WARNING: Subroutine does not return */
   __savegprlr_26();
+  _SetBaseTextureHeader_XGRAPHICS__YAIIIIIKW4_D3DFORMAT__W4MIPPACKINGTYPE_D3D__HHIIIW4_D3DRESOURCETYPE__PAUD3DBaseTexture__PAI4_Z
+            ();
+  __restgprlr_26();
+  return;
+}
+
+
+// 82B64038  XGSetVolumeTextureHeaderEx  (line unknown)
+
+void XGSetVolumeTextureHeaderEx(void)
+
+{
+  __savegprlr_25();
+  _SetBaseTextureHeader_XGRAPHICS__YAIIIIIKW4_D3DFORMAT__W4MIPPACKINGTYPE_D3D__HHIIIW4_D3DRESOURCETYPE__PAUD3DBaseTexture__PAI4_Z
+            ();
+  __restgprlr_25();
+  return;
 }
 
 

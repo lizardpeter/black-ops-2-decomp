@@ -685,7 +685,7 @@ LAB_825da10c:
   825DA1D4  38600180             li r3,0x180
   825DA1D8  4E800020             blr
 
-; 825DA1E0  doUpdate  (line unknown)
+; 825DA1E0  ?doUpdate@MatchMakingInfo@@QAA_NHII@Z  (line unknown)
   825DA1E0  90610014             stw r3,0x14(r1)
   825DA1E4  9081001C             stw r4,0x1c(r1)
   825DA1E8  90A10024             stw r5,0x24(r1)

@@ -2,20 +2,62 @@
 
 // 82D00058  ?R_DrawSunShadowMapCallback@@YAXPBXUGfxCmdBufContext@@PBUGfxViewInfo@@@Z  (line unknown)
 
-void _R_DrawSunShadowMapCallback__YAXPBXUGfxCmdBufContext__PBUGfxViewInfo___Z(void)
+void _R_DrawSunShadowMapCallback__YAXPBXUGfxCmdBufContext__PBUGfxViewInfo___Z
+               (undefined8 param_1,ulonglong param_2,undefined8 param_3,undefined8 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  int iVar1;
+  int *piVar2;
+  longlong lVar3;
+  
+  piVar2 = (int *)__savegprlr_28();
+  lVar3 = (param_2 & 0xffffffff) + 0x128;
+  _RB_TrackStageBegin__YAXPAUGfxFrameStats__W4GfxPrimStatsStage___Z(lVar3,1);
+  iVar1 = piVar2[1];
+  _R_SetRenderTarget__YAXUGfxCmdBufContext__E_Z(param_2,*(undefined1 *)(*piVar2 + 0x1e0));
+  _R_ClearScreen__YAXPAUGfxCmdBufState__EABTvec4_t__MEPBUGfxViewport___Z
+            (0,param_2 & 0xffffffff,0x10,0xffffffff8223f784,param_4,0,0);
+  _R_DrawSurfsDepthOnly__YAXUGfxCmdBufContext__PBUGfxDrawSurfListInfo___Z(param_2,iVar1);
+  _RB_TrackStageEnd__YAXPAUGfxFrameStats___Z(lVar3);
+  __restgprlr_28();
+  return;
 }
 
 
 // 82D000D8  ?R_DrawSunShadowMap@@YAXPBUGfxViewInfo@@IPAUGfxCmdBuf@@@Z  (line unknown)
 
-void _R_DrawSunShadowMap__YAXPBUGfxViewInfo__IPAUGfxCmdBuf___Z(void)
+void _R_DrawSunShadowMap__YAXPBUGfxViewInfo__IPAUGfxCmdBuf___Z
+               (undefined8 param_1,longlong param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  byte bVar1;
+  int iVar2;
+  int iVar3;
+  longlong lVar4;
+  longlong lVar5;
+  undefined4 local_1c90;
+  int local_1c8c;
+  undefined1 auStack_1c80 [7296];
+  
+  iVar3 = __savegprlr_28();
+  PIXBeginNamedEvent_Copy_NoVarArgs(0xffffffffffffffff,0xffffffff82247d54);
+  _PROFC_BeginEntry__YAXXZ();
+  _R_InitCmdBufSourceState__YAXPAUGfxCmdBufSourceState__PBUGfxCmdBufInput__H_Z
+            (auStack_1c80,*(undefined4 *)(iVar3 + 0x794),0);
+  iVar2 = *(int *)(iVar3 + 0x790);
+  lVar4 = (ulonglong)*(uint *)(*(int *)(iVar3 + 0x794) + 0x1018) + param_2 * 0x1f0;
+  lVar5 = lVar4 + 0x107440;
+  bVar1 = *(byte *)((int)lVar4 + 0x107620);
+  if ((0x15 < bVar1) && (bVar1 < 0x1c)) {
+    _R_SetRenderTargetSize__YAXPAUGfxCmdBufSourceState__E_Z(auStack_1c80,bVar1);
+    local_1c90 = (undefined4)lVar5;
+    local_1c8c = ((int)param_2 + 0x17) * 0x34 + iVar2;
+    _R_DrawCall__YAXP6AXPBXUGfxCmdBufContext__PBUGfxViewInfo___Z0PAUGfxCmdBufSourceState__2PBUGfxViewParms__PAUGfxCmdBuf__W4GfxDepthHackDrawMode___Z
+              (0xffffffff82d00058,&local_1c90,auStack_1c80,iVar3,lVar5,param_3,0);
+  }
+  _PROFC_EndEntry__YAXXZ();
+  PIXEndNamedEvent();
+  __restgprlr_28();
+  return;
 }
 

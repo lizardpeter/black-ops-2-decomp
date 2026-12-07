@@ -20,21 +20,45 @@ undefined8 XNuiCacheBiometricInvalidate(undefined8 param_1,undefined8 param_2)
 
 // 82B6FC38  XNuiCacheBiometricRetrieve  (line unknown)
 
-void XNuiCacheBiometricRetrieve(void)
+void XNuiCacheBiometricRetrieve
+               (undefined8 param_1,ulonglong param_2,undefined4 param_3,undefined4 param_4,
+               undefined8 param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  undefined8 uVar1;
+  undefined8 local_50;
+  ulonglong local_48;
+  undefined4 local_40;
+  undefined4 uStack_3c;
+  
+  local_50 = __savegprlr_27();
+  local_48 = param_2 & 0xffffffff;
+  _local_40 = CONCAT44(param_3,param_4);
+  uVar1 = XMsgStartIORequest(0xfe,0x2a008,param_5,&local_50,0x18);
+  __restgprlr_27(uVar1);
+  return;
 }
 
 
 // 82B6FCB8  XNuiCacheBiometricStore  (line unknown)
 
-void XNuiCacheBiometricStore(void)
+void XNuiCacheBiometricStore
+               (undefined8 param_1,undefined8 param_2,undefined4 param_3,undefined4 param_4,
+               undefined8 param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  undefined8 uVar1;
+  undefined8 local_50;
+  undefined8 local_48;
+  undefined4 local_40;
+  undefined4 uStack_3c;
+  
+  local_50 = __savegprlr_27();
+  _local_40 = CONCAT44(param_3,param_4);
+  local_48 = param_2;
+  uVar1 = XMsgStartIORequest(0xfe,0x2a007,param_5,&local_50,0x18);
+  __restgprlr_27(uVar1);
+  return;
 }
 
 
@@ -56,20 +80,48 @@ undefined8 XNuiCacheSessionInvalidate(uint param_1,undefined8 param_2)
 
 // 82B6FDA8  XNuiCacheSessionRetrieve  (line unknown)
 
-void XNuiCacheSessionRetrieve(void)
+void XNuiCacheSessionRetrieve
+               (undefined8 param_1,ulonglong param_2,undefined4 param_3,undefined4 param_4,
+               undefined8 param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  uint uVar2;
+  undefined8 uVar1;
+  longlong local_50;
+  ulonglong local_48;
+  undefined4 local_40;
+  undefined4 uStack_3c;
+  
+  uVar2 = __savegprlr_27();
+  local_48 = param_2 & 0xffffffff;
+  local_50 = (ulonglong)uVar2 << 0x20;
+  _local_40 = CONCAT44(param_3,param_4);
+  uVar1 = XMsgStartIORequest(0xfe,0x2a005,param_5,&local_50,0x18);
+  __restgprlr_27(uVar1);
+  return;
 }
 
 
 // 82B6FE28  XNuiCacheSessionStore  (line unknown)
 
-void XNuiCacheSessionStore(void)
+void XNuiCacheSessionStore
+               (undefined8 param_1,undefined8 param_2,undefined4 param_3,undefined4 param_4,
+               undefined8 param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  uint uVar2;
+  undefined8 uVar1;
+  longlong local_50;
+  undefined8 local_48;
+  undefined4 local_40;
+  undefined4 uStack_3c;
+  
+  uVar2 = __savegprlr_27();
+  local_50 = (ulonglong)uVar2 << 0x20;
+  _local_40 = CONCAT44(param_3,param_4);
+  local_48 = param_2;
+  uVar1 = XMsgStartIORequest(0xfe,0x2a004,param_5,&local_50,0x18);
+  __restgprlr_27(uVar1);
+  return;
 }
 

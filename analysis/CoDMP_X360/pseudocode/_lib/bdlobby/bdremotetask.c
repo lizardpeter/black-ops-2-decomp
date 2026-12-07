@@ -58,28 +58,24 @@ void _setTaskResult_bdRemoteTask__QAAXPAVbdTaskResult__I_Z
 }
 
 
-// 82C19620  setTaskResultList  (line unknown)
+// 82C19620  ?setTaskResultList@bdRemoteTask@@QAAXPAPAVbdTaskResult@@I@Z  (line unknown)
 
-/* public: void __cdecl bdRemoteTask::setTaskResultList(class bdTaskResult * *,unsigned int) */
-
-void __thiscall
-bdRemoteTask::setTaskResultList(bdRemoteTask *this,bdTaskResult **param_1,uint param_2)
+void _setTaskResultList_bdRemoteTask__QAAXPAPAVbdTaskResult__I_Z
+               (int param_1,undefined4 param_2,undefined4 param_3)
 
 {
-  *(bdTaskResult ***)(this + 0x20) = param_1;
-  *(uint *)(this + 0x28) = param_2;
+  *(undefined4 *)(param_1 + 0x20) = param_2;
+  *(undefined4 *)(param_1 + 0x28) = param_3;
   return;
 }
 
 
-// 82C19630  getTaskResult  (line unknown)
+// 82C19630  ?getTaskResult@bdRemoteTask@@QAAPAVbdTaskResult@@XZ  (line unknown)
 
-/* public: class bdTaskResult * __cdecl bdRemoteTask::getTaskResult(void) */
-
-bdTaskResult * __thiscall bdRemoteTask::getTaskResult(bdRemoteTask *this)
+undefined4 _getTaskResult_bdRemoteTask__QAAPAVbdTaskResult__XZ(int param_1)
 
 {
-  return *(bdTaskResult **)(this + 0x1c);
+  return *(undefined4 *)(param_1 + 0x1c);
 }
 
 
@@ -184,8 +180,26 @@ void __4__bdReference_VbdByteBuffer____QAAXPAVbdByteBuffer___Z(uint *param_1,ulo
 void __0bdRemoteTask__QAA_XZ(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  undefined4 *puVar1;
+  
+  puVar1 = (undefined4 *)__savegprlr_28();
+  puVar1[1] = 0;
+  *puVar1 = &bdRemoteTask::_vftable_;
+  __0bdStopwatch__QAA_XZ(puVar1 + 2);
+  puVar1[5] = 0;
+  puVar1[4] = 0;
+  puVar1[6] = 0;
+  puVar1[7] = 0;
+  puVar1[8] = 0;
+  puVar1[9] = 0;
+  puVar1[10] = 0;
+  puVar1[0xb] = 0;
+  *(undefined8 *)(puVar1 + 0xc) = 0;
+  puVar1[0xe] = 0;
+  puVar1[0xf] = 0;
+  _reset_bdStopwatch__QAAXXZ(puVar1 + 2);
+  __restgprlr_28(puVar1);
+  return;
 }
 
 
@@ -214,14 +228,23 @@ void __unwind_71797(void)
 
 
 // 82C198A0  operator_delete  (line unknown)
+// global m_deallocateFunc 84f16544 HighGlobal _func_void_void_ptr * (4)
 
 /* public: static void __cdecl bdRemoteTask::operator delete(void *) */
 
 void bdRemoteTask::operator_delete(void *param_1)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29(param_1);
+  void *pvVar1;
+  
+  pvVar1 = (void *)__savegprlr_29(param_1);
+  if (bdMemory::m_deallocateFunc != (_func_void_void_ptr *)0x0) {
+    bdMutex::lock(&g_MemoryThreadLock);
+    (*bdMemory::m_deallocateFunc)(pvVar1);
+    bdMutex::unlock(&g_MemoryThreadLock);
+  }
+  __restgprlr_29();
+  return;
 }
 
 
@@ -269,15 +292,46 @@ undefined4 _getStatus_bdRemoteTask__UAA_AW4bdStatus_1_XZ(int param_1)
 }
 
 
-// 82C199B0  handleTaskReply  (line unknown)
+// 82C199B0  ?handleTaskReply@bdRemoteTask@@QAAXV?$bdReference@VbdByteBuffer@@@@@Z  (line unknown)
 
-/* public: void __cdecl bdRemoteTask::handleTaskReply(class bdReference<class bdByteBuffer>) */
+/* WARNING: Removing unreachable block (ram,0x82c19a24) */
+/* WARNING: Removing unreachable block (ram,0x82c19a48) */
+/* WARNING: Removing unreachable block (ram,0x82c19a58) */
+/* WARNING: Removing unreachable block (ram,0x82c19a5c) */
+/* WARNING: Removing unreachable block (ram,0x82c19a6c) */
+/* WARNING: Removing unreachable block (ram,0x82c19a70) */
+/* WARNING: Removing unreachable block (ram,0x82c19a78) */
+/* WARNING: Removing unreachable block (ram,0x82c19a90) */
 
-void __thiscall bdRemoteTask::handleTaskReply(void)
+void _handleTaskReply_bdRemoteTask__QAAXV__bdReference_VbdByteBuffer_____Z
+               (undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  bool bVar1;
+  int iVar2;
+  char cVar3;
+  undefined1 local_3c [60];
+  
+  iVar2 = __savegprlr_28();
+  cVar3 = _readUInt64_bdByteBuffer__QAA_NAA_K_Z(*(undefined4 *)param_2,iVar2 + 0x30);
+  if (cVar3 != '\0') {
+    cVar3 = _readUInt32_bdByteBuffer__QAA_NAAI_Z(*(undefined4 *)param_2,local_3c);
+    bVar1 = true;
+    if (cVar3 != '\0') goto LAB_82c19a10;
+  }
+  bVar1 = false;
+LAB_82c19a10:
+  if (bVar1) {
+    *(undefined4 *)(iVar2 + 0x38) = 4;
+    *(undefined4 *)(iVar2 + 0x14) = 3;
+  }
+  else {
+    *(undefined4 *)(iVar2 + 0x38) = 4;
+    *(undefined4 *)(iVar2 + 0x14) = 3;
+  }
+  __1__bdReference_VbdByteBuffer____QAA_XZ(param_2);
+  __restgprlr_28();
+  return;
 }
 
 
@@ -295,11 +349,34 @@ void __unwind_71883(void)
 
 // 82C19B00  ?handleAsyncTaskReply@bdRemoteTask@@UAAXV?$bdReference@VbdByteBuffer@@@@@Z  (line unknown)
 
-void _handleAsyncTaskReply_bdRemoteTask__UAAXV__bdReference_VbdByteBuffer_____Z(void)
+/* WARNING: Removing unreachable block (ram,0x82c19b50) */
+/* WARNING: Removing unreachable block (ram,0x82c19b64) */
+/* WARNING: Removing unreachable block (ram,0x82c19b68) */
+/* WARNING: Removing unreachable block (ram,0x82c19b78) */
+/* WARNING: Removing unreachable block (ram,0x82c19b7c) */
+/* WARNING: Removing unreachable block (ram,0x82c19b84) */
+
+void _handleAsyncTaskReply_bdRemoteTask__UAAXV__bdReference_VbdByteBuffer_____Z
+               (undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  int iVar1;
+  char cVar2;
+  undefined1 local_30 [48];
+  
+  iVar1 = __savegprlr_28();
+  cVar2 = _readUInt32_bdByteBuffer__QAA_NAAI_Z(*(undefined4 *)param_2,local_30);
+  if (cVar2 == '\0') {
+    *(undefined4 *)(iVar1 + 0x38) = 4;
+    *(undefined4 *)(iVar1 + 0x14) = 3;
+  }
+  else {
+    *(undefined4 *)(iVar1 + 0x38) = 4;
+    *(undefined4 *)(iVar1 + 0x14) = 3;
+  }
+  __1__bdReference_VbdByteBuffer____QAA_XZ(param_2);
+  __restgprlr_28();
+  return;
 }
 
 
@@ -317,11 +394,107 @@ void __unwind_71932(void)
 
 // 82C19C08  ?deserializeTaskReply@bdRemoteTask@@MAA_NV?$bdReference@VbdByteBuffer@@@@@Z  (line unknown)
 
-void _deserializeTaskReply_bdRemoteTask__MAA_NV__bdReference_VbdByteBuffer_____Z(void)
+void _deserializeTaskReply_bdRemoteTask__MAA_NV__bdReference_VbdByteBuffer_____Z
+               (undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_24();
+  bool bVar1;
+  uint uVar2;
+  int iVar4;
+  ulonglong uVar3;
+  char cVar6;
+  int iVar5;
+  uint *puVar7;
+  longlong lVar8;
+  uint *puVar9;
+  int *piVar10;
+  ulonglong uVar11;
+  ulonglong uVar12;
+  char in_RESERVE;
+  byte bVar13;
+  undefined1 local_50 [80];
+  
+  iVar4 = __savegprlr_24();
+  puVar7 = (uint *)param_2;
+  puVar9 = (uint *)(iVar4 + 0x24);
+  uVar3 = _readUInt32_bdByteBuffer__QAA_NAAI_Z(*puVar7,puVar9);
+  if ((uVar3 & 0xff) == 0) goto LAB_82c19de4;
+  if (*puVar9 == 0) {
+    if (*(int *)(iVar4 + 0x3c) == 0) goto LAB_82c19de4;
+    uVar12 = 0;
+  }
+  else {
+    cVar6 = _readUInt32_bdByteBuffer__QAA_NAAI_Z(*puVar7,iVar4 + 0x2c);
+    uVar3 = (ulonglong)(cVar6 != '\0');
+    bVar1 = cVar6 == '\0';
+    bVar13 = bVar1 << 1;
+    if (bVar1) goto LAB_82c19de4;
+    if (*(int **)(iVar4 + 0x1c) == (int *)0x0) {
+      if (*(int *)(iVar4 + 0x20) != 0) {
+        uVar12 = (ulonglong)*puVar9;
+        if ((ulonglong)*(uint *)(iVar4 + 0x28) <= (ulonglong)*puVar9) {
+          uVar12 = (ulonglong)*(uint *)(iVar4 + 0x28);
+        }
+        if (uVar12 != 0) {
+          iVar5 = 0;
+          bVar1 = false;
+          do {
+            if ((ulonglong)*puVar7 != 0) {
+              lVar8 = (ulonglong)*puVar7 + 4;
+              do {
+                puVar9 = (uint *)lVar8;
+                if (in_RESERVE != '\0') {
+                  uVar2 = storeWordConditionalIndexed((ulonglong)*puVar9 + 1,0,lVar8);
+                  *puVar9 = uVar2;
+                  bVar1 = true;
+                }
+              } while (!bVar1);
+            }
+            piVar10 = *(int **)(*(int *)(iVar4 + 0x20) + iVar5);
+            (**(code **)(*piVar10 + 4))(piVar10,local_50);
+            uVar12 = uVar12 - 1;
+            bVar1 = uVar12 == 0;
+            iVar5 = iVar5 + 4;
+          } while (!bVar1);
+        }
+      }
+      goto LAB_82c19de4;
+    }
+    iVar5 = (**(code **)(**(int **)(iVar4 + 0x1c) + 8))();
+    piVar10 = *(int **)(iVar4 + 0x1c);
+    uVar12 = (ulonglong)*puVar9;
+    if ((ulonglong)*(uint *)(iVar4 + 0x28) <= (ulonglong)*puVar9) {
+      uVar12 = (ulonglong)*(uint *)(iVar4 + 0x28);
+    }
+    uVar11 = uVar12;
+    if (uVar12 != 0) {
+      do {
+        if ((ulonglong)*puVar7 != 0) {
+          lVar8 = (ulonglong)*puVar7 + 4;
+          do {
+            puVar9 = (uint *)lVar8;
+            if (in_RESERVE != '\0') {
+              uVar2 = storeWordConditionalIndexed((ulonglong)*puVar9 + 1,0,lVar8);
+              *puVar9 = uVar2;
+              bVar13 = 2;
+            }
+          } while (!(bool)(bVar13 >> 1 & 1));
+        }
+        (**(code **)(*piVar10 + 4))(piVar10,local_50);
+        uVar11 = uVar11 - 1;
+        bVar13 = (uVar11 == 0) << 1;
+        piVar10 = (int *)((int)piVar10 + iVar5);
+      } while (uVar11 != 0);
+    }
+    if (*(int *)(iVar4 + 0x3c) == 0) goto LAB_82c19de4;
+  }
+  cVar6 = (**(code **)(**(int **)(iVar4 + 0x3c) + 4))
+                    (*(int **)(iVar4 + 0x3c),*(undefined4 *)(iVar4 + 0x1c),uVar12);
+  uVar3 = (ulonglong)(cVar6 != '\0');
+LAB_82c19de4:
+  __1__bdReference_VbdByteBuffer____QAA_XZ(param_2);
+  __restgprlr_24(uVar3);
+  return;
 }
 
 
@@ -350,16 +523,25 @@ void _start_bdRemoteTask__MAAXM_Z(double param_1,int param_2)
 }
 
 
-// 82C19E80  stop  (line unknown)
+// 82C19E80  ?stop@bdRemoteTask@@IAAXV?$bdReference@VbdByteBuffer@@@@_K@Z  (line unknown)
 
-/* protected: void __cdecl bdRemoteTask::stop(class bdReference<class bdByteBuffer>,unsigned
-   __int64) */
-
-void __thiscall bdRemoteTask::stop(void)
+void _stop_bdRemoteTask__IAAXV__bdReference_VbdByteBuffer_____K_Z
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  int iVar1;
+  undefined4 uVar2;
+  undefined4 uVar3;
+  
+  uVar3 = (undefined4)param_2;
+  uVar2 = (undefined4)((ulonglong)param_2 >> 0x20);
+  iVar1 = __savegprlr_28();
+  *(undefined4 *)(iVar1 + 0x14) = 2;
+  __4__bdReference_VbdByteBuffer____QAAABV0_ABV0__Z(iVar1 + 0x18);
+  *(undefined8 *)(iVar1 + 0x30) = param_3;
+  __1__bdReference_VbdByteBuffer____QAA_XZ(CONCAT44(uVar2,uVar3));
+  __restgprlr_28();
+  return;
 }
 
 

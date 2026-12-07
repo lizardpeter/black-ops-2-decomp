@@ -25,7 +25,7 @@
   82D2222C  91630020             stw r11,0x20(r3)
   82D22230  4E800020             blr
 
-; 82D22238  getAddress  (line unknown)
+; 82D22238  ?getAddress@bdConnection@@QBA?AV?$bdReference@VbdCommonAddr@@@@XZ  (line unknown)
   82D22238  81640008             lwz r11,0x8(r4)
   82D2223C  2B0B0000             cmplwi cr6,r11,0x0
   82D22240  91630000             stw r11,0x0(r3)
@@ -41,7 +41,7 @@ LAB_82d2224c:
   82D22264  4082FFE8             bne 0x82d2224c
   82D22268  4E800020             blr
 
-; 82D22270  setAddressHandle  (line unknown)
+; 82D22270  ?setAddressHandle@bdConnection@@QAAXABV?$bdReference@VbdAddrHandle@@@@@Z  (line unknown)
   82D22270  3863000C             addi r3,r3,0xc
   82D22274  4BF16234             b 0x82c384a8
 

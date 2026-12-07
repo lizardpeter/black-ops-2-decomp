@@ -114,7 +114,7 @@ LAB_82abe800:
   82ABE824  7D8803A6             mtspr LR,r12
   82ABE828  4E800020             blr
 
-; 82ABE830  Ragdoll_DoControllers  (line unknown)
+; 82ABE830  ?Ragdoll_DoControllers@@YAXPBUcpose_t@@PBUDObj@@QAH@Z  (line unknown)
   82ABE830  7D8802A6             mfspr r12,LR
   82ABE834  9181FFF8             stw r12,-0x8(r1)
   82ABE838  9421FF70             stwu r1,-0x90(r1)

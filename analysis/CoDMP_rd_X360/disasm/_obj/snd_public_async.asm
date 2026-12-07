@@ -4319,7 +4319,7 @@ LAB_82c2f3d0:
   82C2F3DC  EBE1FFF0             ld r31,-0x10(r1)
   82C2F3E0  4E800020             blr
 
-; 82C2F3E8  SND_SetEntContext  (line unknown)
+; 82C2F3E8  ?SND_SetEntContext@@YAXTSndEntHandle@@II@Z  (line unknown)
   82C2F3E8  7D8802A6             mfspr r12,LR
   82C2F3EC  9181FFF8             stw r12,-0x8(r1)
   82C2F3F0  9421FF90             stwu r1,-0x70(r1)
@@ -5167,7 +5167,7 @@ LAB_82c2ffdc:
   82C2FFE4  7D8803A6             mtspr LR,r12
   82C2FFE8  4E800020             blr
 
-; 82C2FFF0  SND_Whizby  (line unknown)
+; 82C2FFF0  ?SND_Whizby@@YAXTSndEntHandle@@ABTvec3_t@@111PBD_N2@Z  (line unknown)
   82C2FFF0  7D8802A6             mfspr r12,LR
   82C2FFF4  9181FFF8             stw r12,-0x8(r1)
   82C2FFF8  9421FEB0             stwu r1,-0x150(r1)
@@ -5350,7 +5350,7 @@ LAB_82c30284:
   82C30294  7D8803A6             mtspr LR,r12
   82C30298  4E800020             blr
 
-; 82C302A0  SND_WhizbyPath  (line unknown)
+; 82C302A0  ?SND_WhizbyPath@@YA_NABTvec3_t@@00MAAT1@1@Z  (line unknown)
   82C302A0  7D8802A6             mfspr r12,LR
   82C302A4  9181FFF8             stw r12,-0x8(r1)
   82C302A8  DBE1FFF0             stfd f31,-0x10(r1)

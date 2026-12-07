@@ -31,6 +31,76 @@ LAB_8338e1ac:
   8338E1C0  90810A3C             stw r4,0xa3c(r1)
 LAB_8338e1c4:
   8338E1C4  4B6038FD             bl 0x82991ac0
+  8338E1C8  38A10A34             addi r5,r1,0xa34
+  8338E1CC  38810A2C             addi r4,r1,0xa2c
+  8338E1D0  C0210A64             lfs f1,0xa64(r1)
+  8338E1D4  48000105             bl 0x8338e2d8
+  8338E1D8  88610A77             lbz r3,0xa77(r1)
+  8338E1DC  98610A19             stb r3,0xa19(r1)
+  8338E1E0  89610A6F             lbz r11,0xa6f(r1)
+  8338E1E4  556A2834             rlwinm r10,r11,0x5,0x0,0x1a
+  8338E1E8  3D2085AF             lis r9,-0x7a51
+  8338E1EC  39092248             addi r8,r9,0x2248
+  8338E1F0  7CE85214             add r7,r8,r10
+  8338E1F4  A0C70018             lhz r6,0x18(r7)
+  8338E1F8  90C10A30             stw r6,0xa30(r1)
+  8338E1FC  88A10A6F             lbz r5,0xa6f(r1)
+  8338E200  54A42834             rlwinm r4,r5,0x5,0x0,0x1a
+  8338E204  3C6085AF             lis r3,-0x7a51
+  8338E208  39632248             addi r11,r3,0x2248
+  8338E20C  7D4B2214             add r10,r11,r4
+  8338E210  A12A001A             lhz r9,0x1a(r10)
+  8338E214  91210A20             stw r9,0xa20(r1)
+  8338E218  89010A77             lbz r8,0xa77(r1)
+  8338E21C  55072834             rlwinm r7,r8,0x5,0x0,0x1a
+  8338E220  3CC085AF             lis r6,-0x7a51
+  8338E224  38A62248             addi r5,r6,0x2248
+  8338E228  7C853A14             add r4,r5,r7
+  8338E22C  A0640018             lhz r3,0x18(r4)
+  8338E230  90610A28             stw r3,0xa28(r1)
+  8338E234  89610A77             lbz r11,0xa77(r1)
+  8338E238  556A2834             rlwinm r10,r11,0x5,0x0,0x1a
+  8338E23C  3D2085AF             lis r9,-0x7a51
+  8338E240  39092248             addi r8,r9,0x2248
+  8338E244  7CE85214             add r7,r8,r10
+  8338E248  A0C7001A             lhz r6,0x1a(r7)
+  8338E24C  90C10A1C             stw r6,0xa1c(r1)
+  8338E250  88A10A6F             lbz r5,0xa6f(r1)
+  8338E254  54A42834             rlwinm r4,r5,0x5,0x0,0x1a
+  8338E258  3C6085AF             lis r3,-0x7a51
+  8338E25C  39632248             addi r11,r3,0x2248
+  8338E260  7D4B202E             lwzx r10,r11,r4
+  8338E264  91410A14             stw r10,0xa14(r1)
+  8338E268  89210A77             lbz r9,0xa77(r1)
+  8338E26C  99210A18             stb r9,0xa18(r1)
+  8338E270  39410054             addi r10,r1,0x54
+  8338E274  39200010             li r9,0x10
+  8338E278  81010A1C             lwz r8,0xa1c(r1)
+  8338E27C  80E10A28             lwz r7,0xa28(r1)
+  8338E280  80C10A20             lwz r6,0xa20(r1)
+  8338E284  80A10A30             lwz r5,0xa30(r1)
+  8338E288  C0410A34             lfs f2,0xa34(r1)
+  8338E28C  C0210A2C             lfs f1,0xa2c(r1)
+  8338E290  48000151             bl 0x8338e3e0
+  8338E294  90610050             stw r3,0x50(r1)
+  8338E298  81010050             lwz r8,0x50(r1)
+  8338E29C  2F080000             cmpwi cr6,r8,0x0
+  8338E2A0  409A0010             bne cr6,0x8338e2b0
+  8338E2A4  4B6038DD             bl 0x82991b80
+  8338E2A8  4BCBFCA9             bl 0x8304df50
+  8338E2AC  48000014             b 0x8338e2c0
+LAB_8338e2b0:
+  8338E2B0  38610050             addi r3,r1,0x50
+  8338E2B4  48001015             bl 0x8338f2c8
+  8338E2B8  4B6038C9             bl 0x82991b80
+  8338E2BC  4BCBFC95             bl 0x8304df50
+LAB_8338e2c0:
+  8338E2C0  80610A38             lwz r3,0xa38(r1)
+  8338E2C4  4BDADB55             bl 0x8313be18
+  8338E2C8  38210A50             addi r1,r1,0xa50
+  8338E2CC  8181FFF8             lwz r12,-0x8(r1)
+  8338E2D0  7D8803A6             mtspr LR,r12
+  8338E2D4  4E800020             blr
 
 ; 8338E2D8  ?RB_VirtualToSceneRadius@@YAXMPAM0@Z  (line unknown)
   8338E2D8  7D8802A6             mfspr r12,LR
@@ -101,7 +171,7 @@ LAB_8338e370:
   8338E3D4  7D8803A6             mtspr LR,r12
   8338E3D8  4E800020             blr
 
-; 8338E3E0  RB_GenerateGaussianFilterChain  (line unknown)
+; 8338E3E0  ?RB_GenerateGaussianFilterChain@@YAHMMHHHHHQAUGfxImageFilterPass@@@Z  (line unknown)
   8338E3E0  7D8802A6             mfspr r12,LR
   8338E3E4  9181FFF8             stw r12,-0x8(r1)
   8338E3E8  9421FF60             stwu r1,-0xa0(r1)
@@ -1108,7 +1178,7 @@ LAB_8338f264:
   8338F2BC  7D8803A6             mtspr LR,r12
   8338F2C0  4E800020             blr
 
-; 8338F2C8  RB_FilterImage  (line unknown)
+; 8338F2C8  ?RB_FilterImage@@YAXPAUGfxImageFilter@@@Z  (line unknown)
   8338F2C8  7D8802A6             mfspr r12,LR
   8338F2CC  9181FFF8             stw r12,-0x8(r1)
   8338F2D0  9421FF60             stwu r1,-0xa0(r1)
@@ -1254,7 +1324,7 @@ LAB_8338f4d4:
   8338F4E4  7D8803A6             mtspr LR,r12
   8338F4E8  4E800020             blr
 
-; 8338F4F0  RB_SetupFilterPass  (line unknown)
+; 8338F4F0  ?RB_SetupFilterPass@@YAXPBUGfxImageFilterPass@@@Z  (line unknown)
   8338F4F0  7D8802A6             mfspr r12,LR
   8338F4F4  9181FFF8             stw r12,-0x8(r1)
   8338F4F8  9421FFA0             stwu r1,-0x60(r1)
@@ -1397,7 +1467,7 @@ LAB_8338f678:
   8338F6F4  7D8803A6             mtspr LR,r12
   8338F6F8  4E800020             blr
 
-; 8338F700  RB_GaussianFilter  (line unknown)
+; 8338F700  ?RB_GaussianFilter@@YAXMMEEE@Z  (line unknown)
   8338F700  7D8802A6             mfspr r12,LR
   8338F704  9181FFF8             stw r12,-0x8(r1)
   8338F708  9421F540             stwu r1,-0xac0(r1)

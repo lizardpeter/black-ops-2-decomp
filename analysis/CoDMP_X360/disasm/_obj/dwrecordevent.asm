@@ -3,6 +3,49 @@
 ; 824513C8  ?dwRecordEventMixed@@YAPAVbdRemoteTask@@W4ControllerIndex_t@@W4RecordEventType@@_NPAEH@Z  (line unknown)
   824513C8  7D8802A6             mfspr r12,LR
   824513CC  488AF669             bl 0x82d00a34
+  824513D0  9421FF40             stwu r1,-0xc0(r1)
+  824513D4  7C7B1B78             or r27,r3,r3
+  824513D8  38610070             addi r3,r1,0x70
+  824513DC  7C9F2378             or r31,r4,r4
+  824513E0  7CBE2B78             or r30,r5,r5
+  824513E4  7CDD3378             or r29,r6,r6
+  824513E8  7CFC3B78             or r28,r7,r7
+  824513EC  487C963D             bl 0x82c1aa28
+  824513F0  38610060             addi r3,r1,0x60
+  824513F4  487C9825             bl 0x82c1ac18
+  824513F8  7F63DB78             or r3,r27,r27
+  824513FC  480046D5             bl 0x82455ad0
+  82451400  7C641B78             or r4,r3,r3
+  82451404  2B030000             cmplwi cr6,r3,0x0
+  82451408  409A0020             bne cr6,0x82451428
+  8245140C  38610060             addi r3,r1,0x60
+  82451410  487C9851             bl 0x82c1ac60
+  82451414  38610070             addi r3,r1,0x70
+  82451418  487C9661             bl 0x82c1aa78
+  8245141C  38600000             li r3,0x0
+  82451420  382100C0             addi r1,r1,0xc0
+  82451424  488AF660             b 0x82d00a84
+LAB_82451428:
+  82451428  9BC10074             stb r30,0x74(r1)
+  8245142C  38E00000             li r7,0x0
+  82451430  93E10078             stw r31,0x78(r1)
+  82451434  38C00001             li r6,0x1
+  82451438  93A10080             stw r29,0x80(r1)
+  8245143C  38A10070             addi r5,r1,0x70
+  82451440  9381007C             stw r28,0x7c(r1)
+  82451444  38610050             addi r3,r1,0x50
+  82451448  487C9379             bl 0x82c1a7c0
+  8245144C  7C6B1B78             or r11,r3,r3
+  82451450  38610050             addi r3,r1,0x50
+  82451454  83EB0000             lwz r31,0x0(r11)
+  82451458  4BFFDF11             bl 0x8244f368
+  8245145C  38610060             addi r3,r1,0x60
+  82451460  487C9801             bl 0x82c1ac60
+  82451464  38610070             addi r3,r1,0x70
+  82451468  487C9611             bl 0x82c1aa78
+  8245146C  7FE3FB78             or r3,r31,r31
+  82451470  382100C0             addi r1,r1,0xc0
+  82451474  488AF610             b 0x82d00a84
 
 ; 82451478  ?dwRecordEvent@@YAPAVbdRemoteTask@@W4ControllerIndex_t@@W4RecordEventType@@PBXH@Z  (line unknown)
   82451478  7CC73378             or r7,r6,r6

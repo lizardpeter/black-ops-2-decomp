@@ -86,59 +86,117 @@ void _Actor_KillAnimScript__YIXPAUactor_t___Z(int param_1)
 /* WARNING: Removing unreachable block (ram,0x82b93ab8) */
 
 void _Actor_SetAnimScript__YIXPAUactor_t__PAUscr_animscript_t__EW4ai_animmode_t__W4scriptAnimAIFunctionTypes_t___Z
-               (undefined4 param_1,int param_2,undefined1 param_3,undefined4 param_4,
-               undefined4 param_5)
+               (uint *param_1,int *param_2,undefined1 param_3,uint param_4,undefined4 param_5)
 
 {
+  undefined8 in_r0;
   undefined8 uVar1;
   undefined4 uVar2;
-  undefined4 uStack00000014;
-  int iStack0000001c;
+  char cVar4;
+  undefined2 uVar3;
+  uint *puStack00000014;
+  int *piStack0000001c;
   undefined1 uStack00000027;
-  undefined4 uStack0000002c;
+  uint uStack0000002c;
   undefined4 uStack00000034;
   
-  uStack00000014 = param_1;
-  iStack0000001c = param_2;
+  puStack00000014 = param_1;
+  piStack0000001c = param_2;
   uStack00000027 = param_3;
   uStack0000002c = param_4;
   uStack00000034 = param_5;
-  uVar1 = _SL_ConvertToString__YAPBDI_Z(*(undefined2 *)(param_2 + 8));
+  uVar1 = _SL_ConvertToString__YAPBDI_Z(*(undefined2 *)(param_2 + 2));
   uVar2 = _va__YAPADPBDZZ(0xffffffff8212099c,uVar1);
   PIXBeginNamedEvent_Copy_NoVarArgs(0xffffffffffffffff,uVar2);
-                    /* WARNING: Subroutine does not return */
   _PROFC_BeginEntry__YAXXZ();
+  if ((puStack00000014 == (uint *)0x0) &&
+     (cVar4 = Assert_MyHandler(0xffffffff821208e0,0x89,0,0xffffffff8202968c,0xffffffff8200143a),
+     cVar4 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if ((piStack0000001c == (int *)0x0) &&
+     (cVar4 = Assert_MyHandler(0xffffffff821208e0,0x8a,0,0xffffffff82120988,0xffffffff8200143a),
+     cVar4 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if ((int *)puStack00000014[0x142] == piStack0000001c) {
+    if (puStack00000014[0x14b] == 0) {
+      puStack00000014[0x14a] = uStack0000002c;
+    }
+    else {
+      puStack00000014[0x14a] = puStack00000014[0x14b];
+    }
+    _Actor_SetMoveMode__YIXPAUactor_t__E_Z(puStack00000014,uStack00000027);
+    _PROFC_EndEntry__YAXXZ();
+    PIXEndNamedEvent();
+  }
+  else {
+    _Scr_DecTime__YAXW4scriptInstance_t___Z(0);
+    _Actor_KillAnimScript__YIXPAUactor_t___Z(puStack00000014);
+    _Scr_RunCurrentThreads__YAXW4scriptInstance_t___Z(0);
+    _Actor_ClearScriptOrient__YIXPAUactor_t___Z(puStack00000014);
+    puStack00000014[0x2b3] = 0;
+    *(undefined1 *)((int)puStack00000014 + 0x523) = 1;
+    puStack00000014[0x14b] = 0;
+    *(uint *)(puStack00000014[1] + 0x188) = *(uint *)(puStack00000014[1] + 0x188) & 0xffffdfff;
+    if (((puStack00000014[0x143] != 0) && (*(int *)(puStack00000014[0x143] + 4) != 0)) &&
+       (*(char *)((int)puStack00000014 + 0x522) == '\0')) {
+      uVar3 = _Scr_ExecEntThread__YAGPAUgentity_t__HI_Z
+                        (puStack00000014[1],*(undefined4 *)(puStack00000014[0x143] + 4),0);
+      _Scr_FreeThread__YAXW4scriptInstance_t__G_Z(0,uVar3);
+    }
+    *(undefined1 *)((int)puStack00000014 + 0x522) = 1;
+    _Scr_SetString__YAXPAGI_Z(puStack00000014 + 0x13a,0);
+    _Scr_SetString__YAXPAGI_Z(puStack00000014 + 0x13b,0);
+    puStack00000014[0x142] = (uint)piStack0000001c;
+    puStack00000014[0x14a] = uStack0000002c;
+    *(undefined1 *)(puStack00000014 + 0x148) = uStack00000027;
+    *puStack00000014 = *puStack00000014 | 0x10000000;
+    _Actor_ClearKeepClaimedNode__YIXPAUactor_t___Z(puStack00000014);
+    if ((piStack0000001c != (int *)0x0) && (*piStack0000001c != 0)) {
+      uVar3 = _Scr_ExecEntThread__YAGPAUgentity_t__HI_Z(puStack00000014[1],*piStack0000001c,0);
+      *(undefined2 *)(puStack00000014 + 0x141) = uVar3;
+      if ((*(short *)(puStack00000014 + 0x141) == 0) &&
+         (cVar4 = Assert_MyHandler(0xffffffff821208e0,0xbe,0,0xffffffff82120968,0xffffffff8200143a),
+         cVar4 == '\0')) {
+        trapWord(0x1f,in_r0,0x16);
+      }
+    }
+    _G_XAnimUpdateEnt__YAXPAUgentity_t___Z(puStack00000014[1]);
+    _Scr_IncTime__YAXW4scriptInstance_t___Z(0);
+    _PROFC_EndEntry__YAXXZ();
+    PIXEndNamedEvent();
+  }
+  return;
 }
 
 
-// 82B93DA0  Actor_SetMoveMode  (line unknown)
+// 82B93DA0  ?Actor_SetMoveMode@@YIXPAUactor_t@@E@Z  (line unknown)
 // global DAT_841beba4 841beba4 HighGlobal undefined2 (2)
 
-/* void __fastcall Actor_SetMoveMode(struct actor_t *,unsigned char) */
-
-void Actor_SetMoveMode(actor_t *param_1,uchar param_2)
+void _Actor_SetMoveMode__YIXPAUactor_t__E_Z(int param_1,byte param_2)
 
 {
   undefined8 in_r0;
   char cVar1;
-  actor_t *paStack00000014;
-  actor_t aStack0000001f;
+  int iStack00000014;
+  byte bStack0000001f;
   
-  paStack00000014 = param_1;
-  aStack0000001f = (actor_t)param_2;
-  if ((param_1 == (actor_t *)0x0) &&
+  iStack00000014 = param_1;
+  bStack0000001f = param_2;
+  if ((param_1 == 0) &&
      (cVar1 = Assert_MyHandler(0xffffffff821208e0,0x57,0,0xffffffff8202968c,0xffffffff8200143a),
      cVar1 == '\0')) {
     trapWord(0x1f,in_r0,0x16);
   }
-  if ((3 < (byte)aStack0000001f) &&
+  if ((3 < bStack0000001f) &&
      (cVar1 = Assert_MyHandler(0xffffffff821208e0,0x58,0,0xffffffff821209b0,0xffffffff821209e8,
-                               aStack0000001f,4), cVar1 == '\0')) {
+                               bStack0000001f,4), cVar1 == '\0')) {
     trapWord(0x1f,in_r0,0x16);
   }
-  if (paStack00000014[0x520] != aStack0000001f) {
-    paStack00000014[0x520] = aStack0000001f;
-    _Scr_Notify__YAXPAUgentity_t__GI_Z(*(undefined4 *)(paStack00000014 + 4),DAT_841beba4,0);
+  if (*(byte *)(iStack00000014 + 0x520) != bStack0000001f) {
+    *(byte *)(iStack00000014 + 0x520) = bStack0000001f;
+    _Scr_Notify__YAXPAUgentity_t__GI_Z(*(undefined4 *)(iStack00000014 + 4),DAT_841beba4,0);
   }
   return;
 }
@@ -214,34 +272,32 @@ void _Actor_AnimMoveAway__YIXPAUactor_t__PAUscr_animscript_t___Z(int param_1,int
 }
 
 
-// 82B94098  Actor_AnimStopOrCombat  (line unknown)
+// 82B94098  ?Actor_AnimStopOrCombat@@YIXPAUactor_t@@@Z  (line unknown)
 
-/* void __fastcall Actor_AnimStopOrCombat(struct actor_t *) */
-
-void Actor_AnimStopOrCombat(actor_t *param_1)
+void _Actor_AnimStopOrCombat__YIXPAUactor_t___Z(int param_1)
 
 {
   int iVar1;
   char cVar2;
-  actor_t *paStack00000014;
+  int iStack00000014;
   AnimScriptList **local_10;
   
-  paStack00000014 = param_1;
+  iStack00000014 = param_1;
   iVar1 = _Actor_GetTargetEntity__YIPAUgentity_t__PAUactor_t___Z(param_1);
   if ((iVar1 != 0) &&
-     (cVar2 = _Actor_RecentlySeeEnemy__YI_NPAUactor_t___Z(paStack00000014), cVar2 != '\0')) {
-    cVar2 = _G_IsSpeciesDog__YA_NH_Z(*(undefined4 *)(paStack00000014 + 0xc));
+     (cVar2 = _Actor_RecentlySeeEnemy__YI_NPAUactor_t___Z(iStack00000014), cVar2 != '\0')) {
+    cVar2 = _G_IsSpeciesDog__YA_NH_Z(*(undefined4 *)(iStack00000014 + 0xc));
     if (cVar2 == '\0') {
-      cVar2 = _G_IsSpeciesBigDog__YA_NH_Z(*(undefined4 *)(paStack00000014 + 0xc));
+      cVar2 = _G_IsSpeciesBigDog__YA_NH_Z(*(undefined4 *)(iStack00000014 + 0xc));
       if (cVar2 == '\0') {
-        local_10 = (&g_animScriptTable)[*(int *)(paStack00000014 + 0xc)];
+        local_10 = (&g_animScriptTable)[*(int *)(iStack00000014 + 0xc)];
         goto LAB_82b9413c;
       }
     }
   }
-  local_10 = (&g_animScriptTable)[*(int *)(paStack00000014 + 0xc)] + 0x33;
+  local_10 = (&g_animScriptTable)[*(int *)(iStack00000014 + 0xc)] + 0x33;
 LAB_82b9413c:
-  _Actor_AnimStop__YIXPAUactor_t__PAUscr_animscript_t___Z(paStack00000014,local_10);
+  _Actor_AnimStop__YIXPAUactor_t__PAUscr_animscript_t___Z(iStack00000014,local_10);
   return;
 }
 
@@ -301,45 +357,43 @@ longlong _Actor_GetStopAnim__YIPAUscr_animscript_t__PAUactor_t___Z(int param_1)
 }
 
 
-// 82B94350  Actor_AnimTryWalk  (line unknown)
+// 82B94350  ?Actor_AnimTryWalk@@YIXPAUactor_t@@@Z  (line unknown)
 // global DAT_84021f98 84021f98 HighGlobal int (4)
 
-/* void __fastcall Actor_AnimTryWalk(struct actor_t *) */
-
-void Actor_AnimTryWalk(actor_t *param_1)
+void _Actor_AnimTryWalk__YIXPAUactor_t___Z(int param_1)
 
 {
   undefined8 in_r0;
   int iVar2;
   char cVar3;
   undefined8 uVar1;
-  actor_t *paStack00000014;
+  int iStack00000014;
   
-  paStack00000014 = param_1;
+  iStack00000014 = param_1;
   iVar2 = _isDefined_EntHandle__QBAHXZ(param_1 + 0x9b0);
   if (iVar2 == 0) {
-    cVar3 = _Actor_HasPath__YI_NPAUactor_t___Z(paStack00000014);
+    cVar3 = _Actor_HasPath__YI_NPAUactor_t___Z(iStack00000014);
     if ((cVar3 == '\0') &&
        (cVar3 = Assert_MyHandler(0xffffffff821208e0,0x151,0,0xffffffff821203d4,0xffffffff8200143a),
        cVar3 == '\0')) {
       trapWord(0x1f,in_r0,0x16);
     }
-    if ((*(int *)(paStack00000014 + 0x930) == 0) ||
-       (199 < *(int *)(paStack00000014 + 0x930) - DAT_84021f98)) {
+    if ((*(int *)(iStack00000014 + 0x930) == 0) ||
+       (199 < *(int *)(iStack00000014 + 0x930) - DAT_84021f98)) {
       _Actor_SetAnimScript__YIXPAUactor_t__PAUscr_animscript_t__EW4ai_animmode_t__W4scriptAnimAIFunctionTypes_t___Z
-                (paStack00000014,
-                 ZEXT48((&g_animScriptTable)[*(int *)(paStack00000014 + 0xc)]) + 0xb4,2,1,1);
+                (iStack00000014,ZEXT48((&g_animScriptTable)[*(int *)(iStack00000014 + 0xc)]) + 0xb4,
+                 2,1,1);
     }
     else {
-      uVar1 = _Actor_GetStopAnim__YIPAUscr_animscript_t__PAUactor_t___Z(paStack00000014);
+      uVar1 = _Actor_GetStopAnim__YIPAUscr_animscript_t__PAUactor_t___Z(iStack00000014);
       _Actor_SetAnimScript__YIXPAUactor_t__PAUscr_animscript_t__EW4ai_animmode_t__W4scriptAnimAIFunctionTypes_t___Z
-                (paStack00000014,uVar1,1,1,1);
+                (iStack00000014,uVar1,1,1,1);
     }
-    paStack00000014[0x524] = (actor_t)0x0;
+    *(undefined1 *)(iStack00000014 + 0x524) = 0;
     return;
   }
   _Actor_AnimMoveAway__YIXPAUactor_t__PAUscr_animscript_t___Z
-            (paStack00000014,ZEXT48((&g_animScriptTable)[*(int *)(paStack00000014 + 0xc)]) + 0xcc);
+            (iStack00000014,ZEXT48((&g_animScriptTable)[*(int *)(iStack00000014 + 0xc)]) + 0xcc);
   return;
 }
 
@@ -383,45 +437,43 @@ void _Actor_AnimRun__YIXPAUactor_t__PAUscr_animscript_t___Z(int param_1,int para
 }
 
 
-// 82B945C0  Actor_AnimTryRun  (line unknown)
+// 82B945C0  ?Actor_AnimTryRun@@YIXPAUactor_t@@@Z  (line unknown)
 // global DAT_84021f98 84021f98 HighGlobal int (4)
 
-/* void __fastcall Actor_AnimTryRun(struct actor_t *) */
-
-void Actor_AnimTryRun(actor_t *param_1)
+void _Actor_AnimTryRun__YIXPAUactor_t___Z(int param_1)
 
 {
   undefined8 in_r0;
   int iVar2;
   char cVar3;
   undefined8 uVar1;
-  actor_t *paStack00000014;
+  int iStack00000014;
   
-  paStack00000014 = param_1;
+  iStack00000014 = param_1;
   iVar2 = _isDefined_EntHandle__QBAHXZ(param_1 + 0x9b0);
   if (iVar2 == 0) {
-    cVar3 = _Actor_HasPath__YI_NPAUactor_t___Z(paStack00000014);
+    cVar3 = _Actor_HasPath__YI_NPAUactor_t___Z(iStack00000014);
     if ((cVar3 == '\0') &&
        (cVar3 = Assert_MyHandler(0xffffffff821208e0,0x17e,0,0xffffffff821203d4,0xffffffff8200143a),
        cVar3 == '\0')) {
       trapWord(0x1f,in_r0,0x16);
     }
-    if ((*(int *)(paStack00000014 + 0x930) == 0) ||
-       (200 < *(int *)(paStack00000014 + 0x930) - DAT_84021f98)) {
+    if ((*(int *)(iStack00000014 + 0x930) == 0) ||
+       (200 < *(int *)(iStack00000014 + 0x930) - DAT_84021f98)) {
       _Actor_SetAnimScript__YIXPAUactor_t__PAUscr_animscript_t__EW4ai_animmode_t__W4scriptAnimAIFunctionTypes_t___Z
-                (paStack00000014,
-                 ZEXT48((&g_animScriptTable)[*(int *)(paStack00000014 + 0xc)]) + 0xb4,3,1,1);
+                (iStack00000014,ZEXT48((&g_animScriptTable)[*(int *)(iStack00000014 + 0xc)]) + 0xb4,
+                 3,1,1);
     }
     else {
-      uVar1 = _Actor_GetStopAnim__YIPAUscr_animscript_t__PAUactor_t___Z(paStack00000014);
+      uVar1 = _Actor_GetStopAnim__YIPAUscr_animscript_t__PAUactor_t___Z(iStack00000014);
       _Actor_SetAnimScript__YIXPAUactor_t__PAUscr_animscript_t__EW4ai_animmode_t__W4scriptAnimAIFunctionTypes_t___Z
-                (paStack00000014,uVar1,1,1,1);
+                (iStack00000014,uVar1,1,1,1);
     }
-    paStack00000014[0x524] = (actor_t)0x0;
+    *(undefined1 *)(iStack00000014 + 0x524) = 0;
     return;
   }
   _Actor_AnimMoveAway__YIXPAUactor_t__PAUscr_animscript_t___Z
-            (paStack00000014,ZEXT48((&g_animScriptTable)[*(int *)(paStack00000014 + 0xc)]) + 0xcc);
+            (iStack00000014,ZEXT48((&g_animScriptTable)[*(int *)(iStack00000014 + 0xc)]) + 0xcc);
   return;
 }
 
@@ -503,40 +555,37 @@ void _Actor_AnimDeath__YIXPAUactor_t___Z(int param_1)
 }
 
 
-// 82B94938  Actor_AnimSpecific  (line unknown)
+// 82B94938  ?Actor_AnimSpecific@@YIXPAUactor_t@@PAUscr_animscript_t@@W4ai_animmode_t@@_N@Z  (line unknown)
 
-/* void __fastcall Actor_AnimSpecific(struct actor_t *,struct scr_animscript_t *,enum
-   ai_animmode_t,bool) */
-
-void Actor_AnimSpecific(actor_t *param_1,scr_animscript_t *param_2,ai_animmode_t param_3,
-                       bool param_4)
+void _Actor_AnimSpecific__YIXPAUactor_t__PAUscr_animscript_t__W4ai_animmode_t___N_Z
+               (int param_1,int param_2,undefined4 param_3,undefined1 param_4)
 
 {
   undefined8 in_r0;
   char cVar1;
-  actor_t *paStack00000014;
-  scr_animscript_t *psStack0000001c;
-  ai_animmode_t aStack00000024;
-  actor_t aStack0000002f;
+  int iStack00000014;
+  int iStack0000001c;
+  undefined4 uStack00000024;
+  undefined1 uStack0000002f;
   
-  paStack00000014 = param_1;
-  psStack0000001c = param_2;
-  aStack00000024 = param_3;
-  aStack0000002f = (actor_t)param_4;
-  if ((param_2 == (scr_animscript_t *)0x0) &&
+  iStack00000014 = param_1;
+  iStack0000001c = param_2;
+  uStack00000024 = param_3;
+  uStack0000002f = param_4;
+  if ((param_2 == 0) &&
      (cVar1 = Assert_MyHandler(0xffffffff821208e0,0x238,0,0xffffffff82120a40,0xffffffff8200143a),
      cVar1 == '\0')) {
     trapWord(0x1f,in_r0,0x16);
   }
-  if (*(int *)(paStack00000014 + 0x52c) == 0) {
+  if (*(int *)(iStack00000014 + 0x52c) == 0) {
     _Actor_SetAnimScript__YIXPAUactor_t__PAUscr_animscript_t__EW4ai_animmode_t__W4scriptAnimAIFunctionTypes_t___Z
-              (paStack00000014,psStack0000001c,0,aStack00000024,0);
+              (iStack00000014,iStack0000001c,0,uStack00000024,0);
   }
   else {
     _Actor_SetAnimScript__YIXPAUactor_t__PAUscr_animscript_t__EW4ai_animmode_t__W4scriptAnimAIFunctionTypes_t___Z
-              (paStack00000014,psStack0000001c,0,*(undefined4 *)(paStack00000014 + 0x52c),0);
+              (iStack00000014,iStack0000001c,0,*(undefined4 *)(iStack00000014 + 0x52c),0);
   }
-  paStack00000014[0x524] = aStack0000002f;
+  *(undefined1 *)(iStack00000014 + 0x524) = uStack0000002f;
   return;
 }
 

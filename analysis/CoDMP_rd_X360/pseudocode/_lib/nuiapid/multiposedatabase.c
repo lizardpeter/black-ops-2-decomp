@@ -14,21 +14,154 @@ void __0DATABASE_MultiPoseDetector_FaceCore__QAA_XZ(undefined4 *param_1)
 
 // 82F958A0  ?Read@DATABASE@MultiPoseDetector@FaceCore@@QAAJPAXK_N@Z  (line unknown)
 
-void _Read_DATABASE_MultiPoseDetector_FaceCore__QAAJPAXK_N_Z(void)
+void _Read_DATABASE_MultiPoseDetector_FaceCore__QAAJPAXK_N_Z
+               (undefined8 param_1,longlong param_2,ulonglong param_3,ulonglong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_25();
+  uint uVar1;
+  undefined4 *puVar2;
+  BOOL BVar3;
+  int iVar4;
+  uint uVar5;
+  longlong lVar6;
+  uint *puVar7;
+  ulonglong uVar8;
+  DWORD local_50 [20];
+  
+  puVar2 = (undefined4 *)__savegprlr_25();
+  lVar6 = 0;
+  if ((param_4 & 0xff) == 0) {
+    local_50[0] = 0;
+    if ((param_3 & 0xffffffff) <= (ulonglong)(uint)puVar2[4]) {
+      BVar3 = ReadFile((HANDLE)*puVar2,(LPVOID)param_2,(DWORD)param_3,local_50,(LPOVERLAPPED)0x0);
+      if ((BVar3 != 0) && ((ulonglong)local_50[0] == (param_3 & 0xffffffff))) {
+        lVar6 = 0;
+        puVar2[4] = puVar2[4] - (DWORD)param_3;
+        goto LAB_82f95a48;
+      }
+    }
+    lVar6 = -0x7cfefff1;
+  }
+  else if ((param_3 & 0xffffffff) != 0) {
+    puVar7 = puVar2 + 10;
+    do {
+      uVar1 = *puVar7;
+      uVar8 = param_3;
+      if ((ulonglong)uVar1 <= (param_3 & 0xffffffff)) {
+        uVar8 = (ulonglong)uVar1;
+      }
+      if ((uVar8 & 0xffffffff) == 0) {
+        local_50[0] = local_50[0] & 0xffff;
+        lVar6 = _Read_DATABASE_MultiPoseDetector_FaceCore__QAAJPAXK_N_Z(puVar2,local_50,2,0);
+        if (lVar6 < 0) break;
+        uVar1 = local_50[0] >> 0x10;
+        if ((uVar1 == 0) || ((uint)puVar2[9] < uVar1)) {
+          lVar6 = -0x7cfefff1;
+        }
+        else {
+          lVar6 = _Read_DATABASE_MultiPoseDetector_FaceCore__QAAJPAXK_N_Z(puVar2,puVar2[7],uVar1,0);
+        }
+        if ((int)lVar6 < 0) break;
+        uVar1 = puVar2[9];
+        uVar5 = puVar2[5];
+        if (uVar1 < (uint)puVar2[5]) {
+          uVar5 = uVar1;
+        }
+        *puVar7 = uVar5;
+        if (uVar5 < uVar1) {
+          puVar2[9] = uVar5;
+        }
+        iVar4 = LDIDecompress(puVar2[6],puVar2[7],local_50[0]._0_2_,puVar2[8],puVar7);
+        if (iVar4 != 0) {
+          lVar6 = -0x7cfefff1;
+          break;
+        }
+        puVar2[5] = puVar2[5] - *puVar7;
+      }
+      else {
+        memcpy((void *)param_2,(void *)((puVar2[9] + puVar2[8]) - uVar1),(size_t)uVar8);
+        param_2 = uVar8 + param_2;
+        param_3 = param_3 - uVar8;
+        *puVar7 = *puVar7 - (size_t)uVar8;
+      }
+    } while ((param_3 & 0xffffffff) != 0);
+  }
+LAB_82f95a48:
+  __restgprlr_25(lVar6);
+  return;
 }
 
 
 // 82F95A50  ?Open@DATABASE@MultiPoseDetector@FaceCore@@QAAJPBD@Z  (line unknown)
+// global g_PrivateHeap 8563a140 HighGlobal void * (4)
 
-void _Open_DATABASE_MultiPoseDetector_FaceCore__QAAJPBD_Z(void)
+/* WARNING: Type propagation algorithm not settling */
+
+void _Open_DATABASE_MultiPoseDetector_FaceCore__QAAJPBD_Z(undefined8 param_1,LPCSTR param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  undefined8 in_r0;
+  undefined4 *puVar3;
+  HANDLE hFile;
+  longlong lVar1;
+  DWORD DVar4;
+  ulonglong uVar2;
+  int iVar5;
+  longlong lVar6;
+  uint local_40;
+  uint local_3c [15];
+  
+  puVar3 = (undefined4 *)__savegprlr_28();
+  hFile = CreateFileA(param_2,0x80000000,1,(LPSECURITY_ATTRIBUTES)0x0,3,0,(HANDLE)0x0);
+  *puVar3 = hFile;
+  if (hFile == (HANDLE)0xffffffff) {
+    RtlRip(0,0,0xffffffff821e57b4);
+LAB_82f95aa0:
+    lVar1 = -0x7cfefff1;
+  }
+  else {
+    puVar3[9] = 0x8000;
+    DVar4 = GetFileSize(hFile,(LPDWORD)0x0);
+    puVar3[4] = DVar4;
+    if (DVar4 != 0xffffffff) {
+      lVar1 = _Read_DATABASE_MultiPoseDetector_FaceCore__QAAJPAXK_N_Z(puVar3,puVar3 + 1,10,0);
+      if ((((lVar1 < 0) || (*(short *)(puVar3 + 1) != -0x532)) ||
+          (*(char *)((int)puVar3 + 6) != '\n')) || (*(uint *)((int)puVar3 + 10) < (uint)puVar3[4]))
+      goto LAB_82f95aa0;
+      puVar3[5] = *(uint *)((int)puVar3 + 10);
+      puVar3[10] = 0;
+      uVar2 = RtlAllocateHeap(FaceCore::MultiPoseDetector::g_PrivateHeap,0,
+                              (ulonglong)(uint)puVar3[9] + 0x13200);
+      if ((uVar2 & 0xffffffff) == 0) {
+        trapWord(0x1f,in_r0,0x19);
+      }
+      puVar3[7] = (int)uVar2;
+      if ((uVar2 & 0xffffffff) == 0) {
+        lVar1 = -0x7ff8fff2;
+        goto LAB_82f95bd0;
+      }
+      local_3c[1] = 0x8000;
+      lVar6 = (ulonglong)(uint)puVar3[9] + uVar2 + 0x8000;
+      puVar3[8] = (int)(uVar2 + 0x8000);
+      local_3c[2] = 0;
+      puVar3[0xb] = (int)lVar6;
+      local_40 = 0x8000;
+      iVar5 = LDICreateDecompression(&local_40,local_3c + 1,0,0,lVar6,local_3c,puVar3 + 6);
+      if (iVar5 == 0) {
+        if (0x8000 < local_40) {
+          trapWord(0x1f,in_r0,0x19);
+        }
+        if (0xb200 < local_3c[0]) {
+          trapWord(0x1f,in_r0,0x19);
+        }
+        goto LAB_82f95bd0;
+      }
+    }
+    lVar1 = -0x7cfefff1;
+  }
+LAB_82f95bd0:
+  __restgprlr_28(lVar1);
+  return;
 }
 
 

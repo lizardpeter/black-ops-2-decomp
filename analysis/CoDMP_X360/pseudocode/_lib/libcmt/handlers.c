@@ -13,3 +13,12 @@ void _CallSettingFrame(code *param_1)
   return;
 }
 
+
+// 82D1BD8C  _JumpToContinuation  (line unknown)
+
+void _JumpToContinuation(void)
+
+{
+  return;
+}
+

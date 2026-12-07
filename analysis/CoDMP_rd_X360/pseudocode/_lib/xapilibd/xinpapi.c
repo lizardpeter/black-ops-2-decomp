@@ -2,21 +2,40 @@
 
 // 83058BF0  XInputGetCapabilities  (line unknown)
 
-void XInputGetCapabilities(void)
+void XInputGetCapabilities(undefined8 param_1,ulonglong param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  ulonglong uVar1;
+  
+  uVar1 = __savegprlr_28();
+  if (3 < (uVar1 & 0xffffffff)) {
+    RtlRip(0xffffffff8221c548,0xffffffff8221c510,0);
+  }
+  if (((((param_2 & 0xffffffff) != 2) && ((param_2 & 0xffffffff) != 1)) &&
+      ((param_2 & 0xffffffff) != 8)) && ((param_2 & 0xffffffff) != 0)) {
+    RtlRip(0xffffffff8221c548,0xffffffff8221c490,0);
+  }
+  XamInputGetCapabilities(uVar1,param_2,param_3);
+  __restgprlr_28();
+  return;
 }
 
 
 // 83058C78  XInputGetState  (line unknown)
 
-void XInputGetState(void)
+void XInputGetState(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  ulonglong uVar1;
+  
+  uVar1 = __savegprlr_29();
+  if (3 < (uVar1 & 0xffffffff)) {
+    RtlRip(0xffffffff8221c574,0xffffffff8221c510,0);
+    RtlRip(0xffffffff8221c560,0xffffffff8221c510,0);
+  }
+  XamInputGetState(uVar1,1,param_2);
+  __restgprlr_29();
+  return;
 }
 
 
@@ -55,11 +74,26 @@ void XInputSetState(ulonglong param_1,undefined4 *param_2)
 
 // 83058DD0  XInputGetKeystrokeEx  (line unknown)
 
-void XInputGetKeystrokeEx(void)
+void XInputGetKeystrokeEx(undefined8 param_1,ulonglong param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  uint *puVar1;
+  
+  puVar1 = (uint *)__savegprlr_29();
+  if (*puVar1 < 4) {
+LAB_83058e14:
+    if (*puVar1 != 0xff) goto LAB_83058e2c;
+  }
+  else if (*puVar1 != 0xff) {
+    RtlRip(0xffffffff8221c59c,0xffffffff8221c5b8,0);
+    goto LAB_83058e14;
+  }
+  param_2 = param_2 | 0x40000000;
+  *puVar1 = 0;
+LAB_83058e2c:
+  XamInputGetKeystrokeEx(puVar1,param_2,param_3);
+  __restgprlr_29();
+  return;
 }
 
 

@@ -3,6 +3,42 @@
 ; 8307E790  si_arrays_init  (line unknown)
   8307E790  7D8802A6             mfspr r12,LR
   8307E794  480A3249             bl 0x831219dc
+  8307E798  DBC1FFD0             stfd f30,-0x30(r1)
+  8307E79C  DBE1FFD8             stfd f31,-0x28(r1)
+  8307E7A0  9421FF70             stwu r1,-0x90(r1)
+  8307E7A4  3D608564             lis r11,-0x7a9c
+  8307E7A8  3D408564             lis r10,-0x7a9c
+  8307E7AC  3BAB5380             addi r29,r11,0x5380
+  8307E7B0  39600001             li r11,0x1
+  8307E7B4  7FBFEB78             or r31,r29,r29
+  8307E7B8  3BC00000             li r30,0x0
+  8307E7BC  916A5880             stw r11,0x5880(r10)
+  8307E7C0  3D608222             lis r11,-0x7dde
+  8307E7C4  3D408203             lis r10,-0x7dfd
+  8307E7C8  CBCB1250             lfd f30,0x1250(r11)
+  8307E7CC  CBEAA698             lfd f31,-0x5968(r10)
+LAB_8307e7d0:
+  8307E7D0  7FCB07B4             extsw r11,r30
+  8307E7D4  F9610050             std r11,0x50(r1)
+  8307E7D8  C8010050             lfd f0,0x50(r1)
+  8307E7DC  FC00069C             fcfid f0,f0
+  8307E7E0  FC00F82A             fadd f0,f0,f31
+  8307E7E4  FC0007B2             fmul f0,f0,f30
+  8307E7E8  FC200018             frsp f1,f0
+  8307E7EC  480A35E5             bl 0x83121dd0
+  8307E7F0  FC000818             frsp f0,f1
+  8307E7F4  D01F0000             stfs f0,0x0(r31)
+  8307E7F8  3BFF0004             addi r31,r31,0x4
+  8307E7FC  397D0500             addi r11,r29,0x500
+  8307E800  3BDE0001             addi r30,r30,0x1
+  8307E804  7F1F5800             cmpw cr6,r31,r11
+  8307E808  4198FFC8             blt cr6,0x8307e7d0
+  8307E80C  48003205             bl 0x83081a10
+  8307E810  48002931             bl 0x83081140
+  8307E814  38210090             addi r1,r1,0x90
+  8307E818  CBC1FFD0             lfd f30,-0x30(r1)
+  8307E81C  CBE1FFD8             lfd f31,-0x28(r1)
+  8307E820  480A320C             b 0x83121a2c
 
 ; 8307E828  si_encode_init  (line unknown)
   8307E828  3D608564             lis r11,-0x7a9c

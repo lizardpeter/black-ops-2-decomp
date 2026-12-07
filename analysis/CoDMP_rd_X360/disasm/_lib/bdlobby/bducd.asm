@@ -1605,6 +1605,58 @@ LAB_831cdc30:
   831CDE9C  38800000             li r4,0x0
   831CDEA0  38610061             addi r3,r1,0x61
   831CDEA4  4BF52F6D             bl 0x83120e10
+  831CDEA8  38A00018             li r5,0x18
+  831CDEAC  808100BC             lwz r4,0xbc(r1)
+  831CDEB0  38610060             addi r3,r1,0x60
+  831CDEB4  4BFD1A45             bl 0x8319f8f8
+  831CDEB8  38A00010             li r5,0x10
+  831CDEBC  808100C4             lwz r4,0xc4(r1)
+  831CDEC0  39010060             addi r8,r1,0x60
+  831CDEC4  38680018             addi r3,r8,0x18
+  831CDEC8  4BFD1A31             bl 0x8319f8f8
+  831CDECC  80E100CC             lwz r7,0xcc(r1)
+  831CDED0  54E6063E             rlwinm r6,r7,0x0,0x18,0x1f
+  831CDED4  98C10050             stb r6,0x50(r1)
+  831CDED8  38A00001             li r5,0x1
+  831CDEDC  38810050             addi r4,r1,0x50
+  831CDEE0  38610088             addi r3,r1,0x88
+  831CDEE4  4BFD1A15             bl 0x8319f8f8
+  831CDEE8  39600080             li r11,0x80
+  831CDEEC  91610054             stw r11,0x54(r1)
+  831CDEF0  38A00080             li r5,0x80
+  831CDEF4  38800000             li r4,0x0
+  831CDEF8  806100D4             lwz r3,0xd4(r1)
+  831CDEFC  4BFCC5DD             bl 0x8319a4d8
+  831CDF00  39400080             li r10,0x80
+  831CDF04  9141008C             stw r10,0x8c(r1)
+  831CDF08  39200029             li r9,0x29
+  831CDF0C  91210090             stw r9,0x90(r1)
+  831CDF10  38E1008C             addi r7,r1,0x8c
+  831CDF14  80C100D4             lwz r6,0xd4(r1)
+  831CDF18  38A10090             addi r5,r1,0x90
+  831CDF1C  38810060             addi r4,r1,0x60
+  831CDF20  810100B4             lwz r8,0xb4(r1)
+  831CDF24  38680004             addi r3,r8,0x4
+  831CDF28  4821FFF9             bl 0x833edf20
+  831CDF2C  3CE08228             lis r7,-0x7dd8
+  831CDF30  390738EC             addi r8,r7,0x38ec
+  831CDF34  38E00191             li r7,0x191
+  831CDF38  3CC08228             lis r6,-0x7dd8
+  831CDF3C  38C63908             addi r6,r6,0x3908
+  831CDF40  3CA08228             lis r5,-0x7dd8
+  831CDF44  38A53924             addi r5,r5,0x3924
+  831CDF48  3C808228             lis r4,-0x7dd8
+  831CDF4C  38843954             addi r4,r4,0x3954
+  831CDF50  8061008C             lwz r3,0x8c(r1)
+  831CDF54  3963FF80             subi r11,r3,0x80
+  831CDF58  7D6A0034             cntlzw r10,r11
+  831CDF5C  5543DFFE             rlwinm r3,r10,0x1b,0x1f,0x1f
+  831CDF60  4802D711             bl 0x831fb670
+  831CDF64  8061008C             lwz r3,0x8c(r1)
+  831CDF68  382100A0             addi r1,r1,0xa0
+  831CDF6C  8181FFF8             lwz r12,-0x8(r1)
+  831CDF70  7D8803A6             mtspr LR,r12
+  831CDF74  4E800020             blr
 
 ; 831CDF78  ?getData@bdByteBuffer@@QAAPAEXZ  (line unknown)
   831CDF78  90610014             stw r3,0x14(r1)

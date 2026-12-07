@@ -346,47 +346,109 @@ longlong _IK_FindFreeIKState__YAPAUIKState__HPAE_Z(uint param_1,undefined4 param
 }
 
 
-// 82ACBB78  IK_GetJointVars  (line unknown)
+// 82ACBB78  ?IK_GetJointVars@@YAXPAUIKState@@@Z  (line unknown)
+// global DAT_834ce504 834ce504 HighGlobal undefined4 (4)
 
-/* void __cdecl IK_GetJointVars(struct IKState *) */
-
-void IK_GetJointVars(IKState *param_1)
+void _IK_GetJointVars__YAXPAUIKState___Z(int param_1)
 
 {
-  bool bVar1;
-  IKState *pIStack00000014;
-  IKState *local_15c;
+  float fVar1;
+  bool bVar2;
+  int iStack00000014;
+  char *local_15c;
   int local_158;
+  undefined1 auStack_140 [48];
+  undefined1 auStack_110 [4];
+  float fStack_10c;
+  float fStack_108;
+  float local_fc;
+  float local_f8;
+  int local_f4;
+  float local_f0;
   int local_ec;
-  undefined1 auStack_a0 [92];
+  undefined1 auStack_e0 [48];
+  undefined1 auStack_b0 [4];
+  float fStack_ac;
+  float fStack_a8;
+  undefined1 auStack_a0 [48];
+  undefined1 auStack_70 [4];
+  float fStack_6c;
+  float fStack_68;
+  float local_4c;
+  float local_48;
   undefined1 local_44;
+  undefined1 *local_40;
+  undefined1 *local_3c;
+  undefined1 *local_38;
+  float local_34;
+  float local_30;
+  float local_2c;
+  float local_28;
+  float local_24;
+  float local_20;
+  float local_1c;
+  float local_18;
   
-  bVar1 = true;
-  pIStack00000014 = param_1;
-  local_ec = _IK_GetJoints__YAPAUIKJointBones__PAUIKState___Z(param_1);
-  local_158 = 0;
-  local_15c = pIStack00000014 + 0xe0;
-  do {
-    if (3 < local_158) {
-      if (bVar1) {
-        *(undefined4 *)(pIStack00000014 + 0xdc) = 1;
-      }
-      return;
-    }
-    if ((*local_15c == (IKState)0x0) && (*(int *)(local_ec + 4) != 0)) {
-      local_44 = pIStack00000014[*(int *)(local_ec + 4) + 0x24] != (IKState)0xa1;
+  bVar2 = true;
+  iStack00000014 = param_1;
+  local_f4 = _IK_GetJoints__YAPAUIKJointBones__PAUIKState___Z(param_1);
+  local_15c = (char *)(iStack00000014 + 0xe0);
+  local_ec = local_f4;
+  for (local_158 = 0; local_158 < 4; local_158 = local_158 + 1) {
+    if ((*local_15c == '\0') && (*(int *)(local_ec + 4) != 0)) {
+      local_44 = *(char *)(iStack00000014 + 0x24 + *(int *)(local_ec + 4)) != -0x5f;
       if ((bool)local_44) {
-                    /* WARNING: Subroutine does not return */
         _ikCalcBoneModelMatrix__YAXPAUIKState__HPAMQATvec4_t___Z
-                  (pIStack00000014,*(undefined4 *)(local_ec + 4),
-                   *(undefined4 *)(pIStack00000014 + 0x334),auStack_a0);
+                  (iStack00000014,*(undefined4 *)(local_ec + 4),
+                   *(undefined4 *)(iStack00000014 + 0x334),auStack_a0);
+        local_40 = auStack_70;
+        local_4c = fStack_6c;
+        local_48 = fStack_68;
+        _ikCalcBoneModelMatrix__YAXPAUIKState__HPAMQATvec4_t___Z
+                  (iStack00000014,*(undefined4 *)(local_ec + 8),
+                   *(undefined4 *)(iStack00000014 + 0x334),auStack_140);
+        local_3c = auStack_110;
+        local_fc = fStack_10c;
+        local_f8 = fStack_108;
+        _ikCalcBoneModelMatrix__YAXPAUIKState__HPAMQATvec4_t___Z
+                  (iStack00000014,*(undefined4 *)(local_ec + 0xc),
+                   *(undefined4 *)(iStack00000014 + 0x334),auStack_e0);
+        local_38 = auStack_b0;
+        local_2c = local_4c - local_fc;
+        local_28 = local_48 - local_f8;
+        local_34 = local_30 * local_30 + local_2c * local_2c + local_28 * local_28;
+        fVar1 = SQRT(local_34);
+        local_1c = local_fc - fStack_ac;
+        local_18 = local_f8 - fStack_a8;
+        local_24 = local_20 * local_20 + local_1c * local_1c + local_18 * local_18;
+        local_f0 = SQRT(local_24);
+        if ((local_158 < 2) || ((local_f0 + fVar1 <= 40.0 && (18.0 <= local_f0 + fVar1)))) {
+          *(float *)(local_15c + 4) = local_f0;
+          *(float *)(local_15c + 8) = 1.0 / (local_f0 * 2.0);
+          *(float *)(local_15c + 0xc) = (local_f0 * local_f0 - fVar1 * fVar1) / (local_f0 * 2.0);
+          *(float *)(local_15c + 0x10) = fVar1;
+          *(float *)(local_15c + 0x14) = 1.0 / (fVar1 * 2.0);
+          *(float *)(local_15c + 0x18) = (fVar1 * fVar1 - local_f0 * local_f0) / (fVar1 * 2.0);
+          if (1 < local_158) {
+            *(undefined4 *)(iStack00000014 + 0x150) = DAT_834ce504;
+          }
+          *local_15c = '\x01';
+        }
+        else {
+          bVar2 = false;
+        }
       }
-      bVar1 = false;
+      else {
+        bVar2 = false;
+      }
     }
-    local_158 = local_158 + 1;
     local_ec = local_ec + 0x14;
     local_15c = local_15c + 0x1c;
-  } while( true );
+  }
+  if (bVar2) {
+    *(undefined4 *)(iStack00000014 + 0xdc) = 1;
+  }
+  return;
 }
 
 
@@ -827,14 +889,12 @@ _IK_GetEntityPelvisZ__YA_NHPAEPAM_Z(undefined4 param_1,undefined4 param_2,undefi
 }
 
 
-// 82ACCF28  IK_IsViewModel  (line unknown)
+// 82ACCF28  ?IK_IsViewModel@@YA_NH@Z  (line unknown)
 
-/* bool __cdecl IK_IsViewModel(int) */
-
-bool IK_IsViewModel(int param_1)
+undefined8 _IK_IsViewModel__YA_NH_Z(void)
 
 {
-  return false;
+  return 0;
 }
 
 

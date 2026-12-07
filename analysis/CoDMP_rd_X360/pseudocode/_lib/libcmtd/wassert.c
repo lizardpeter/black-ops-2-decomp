@@ -32,11 +32,186 @@ undefined4 __xboxMessageBoxW(wchar_t *param_1)
 
 
 // 8312A358  _wassert  (line unknown)
+// global PTR_u____834eff98 834eff98 HighGlobal undefined * (4)
+// global PTR_u_____834eff90 834eff90 HighGlobal undefined * (4)
+// global PTR_u___834eff94 834eff94 HighGlobal undefined * (4)
 
 void _wassert(wchar_t *_Message,wchar_t *_File,uint _Line)
 
 {
+  undefined8 in_r0;
+  errno_t eVar1;
+  size_t sVar2;
+  size_t sVar3;
+  wchar_t *pwStack00000014;
+  wchar_t *pwStack0000001c;
+  uint uStack00000024;
+  wchar_t awStack_690 [540];
+  wchar_t *local_258;
+  int local_44;
+  uint local_40;
+  size_t local_3c;
+  uint local_38;
+  
+  pwStack00000014 = (wchar_t *)__savegprlr_28(_Message);
+  pwStack0000001c = _File;
+  uStack00000024 = _Line;
+  eVar1 = wcscpy_s(awStack_690,0x21c,L"Assertion failed!");
+  _invoke_watson_if_error
+            (eVar1,L"wcscpy_s( assertbuf, (60 * 9), L\"Assertion failed!\" )",
+             L"开眀愀猀猀攀爀琀",
+             L"e:\\bt\\278379\\core\\public\\xbox\\xdk\\df-src\\crt\\assert.c",0xc1,0);
+  eVar1 = wcscat_s(awStack_690,0x21c,(wchar_t *)PTR_u____834eff98);
+  _invoke_watson_if_error
+            (eVar1,L"wcscat_s( assertbuf, (60 * 9), dblnewline )",L"开眀愀猀猀攀爀琀",
+             L"e:\\bt\\278379\\core\\public\\xbox\\xdk\\df-src\\crt\\assert.c",0xc2,0);
+  eVar1 = wcscat_s(awStack_690,0x21c,L"File: ");
+  _invoke_watson_if_error
+            (eVar1,L"wcscat_s( assertbuf, (60 * 9), L\"File: \" )",L"开眀愀猀猀攀爀琀",
+             L"e:\\bt\\278379\\core\\public\\xbox\\xdk\\df-src\\crt\\assert.c",200,0);
+  sVar2 = wcslen(pwStack0000001c);
+  if (sVar2 + 8 < 0x3d) {
+    eVar1 = wcscat_s(awStack_690,0x21c,pwStack0000001c);
+    _invoke_watson_if_error
+              (eVar1,L"wcscat_s( assertbuf, (60 * 9), filename )",L"开眀愀猀猀攀爀琀",
+               L"e:\\bt\\278379\\core\\public\\xbox\\xdk\\df-src\\crt\\assert.c",0xfa,0);
+  }
+  else {
+    local_258 = pwStack0000001c;
+    local_38 = 0x34;
+    local_3c = wcslen(pwStack0000001c);
+    for (local_40 = 1;
+        ((local_258[local_3c - local_40] != L'\\' && (local_258[local_3c - local_40] != L'/')) &&
+        (local_40 < local_3c)); local_40 = local_40 + 1) {
+    }
+    if ((((ulonglong)local_38 - (ulonglong)local_38 / 3 & 0xffffffff) <
+         ((ulonglong)local_3c - (ulonglong)local_40 & 0xffffffff)) &&
+       ((ulonglong)local_40 < (ulonglong)local_38 / 3)) {
+      eVar1 = wcsncat_s(awStack_690,0x21c,local_258,(local_38 - 3) - local_40);
+      _invoke_watson_if_error
+                (eVar1,L"wcsncat_s( assertbuf, (60 * 9), pch, ffn - 3 - p )",
+                 L"开眀愀猀猀攀爀琀",
+                 L"e:\\bt\\278379\\core\\public\\xbox\\xdk\\df-src\\crt\\assert.c",0xdd,0);
+      eVar1 = wcscat_s(awStack_690,0x21c,(wchar_t *)PTR_u_____834eff90);
+      _invoke_watson_if_error
+                (eVar1,L"wcscat_s( assertbuf, (60 * 9), dotdotdot )",L"开眀愀猀猀攀爀琀",
+                 L"e:\\bt\\278379\\core\\public\\xbox\\xdk\\df-src\\crt\\assert.c",0xde,0);
+      eVar1 = wcscat_s(awStack_690,0x21c,local_258 + (local_3c - local_40));
+      _invoke_watson_if_error
+                (eVar1,L"wcscat_s( assertbuf, (60 * 9), pch + len - p )",L"开眀愀猀猀攀爀琀"
+                 ,L"e:\\bt\\278379\\core\\public\\xbox\\xdk\\df-src\\crt\\assert.c",0xdf,0);
+    }
+    else if (((ulonglong)local_3c - (ulonglong)local_40 & 0xffffffff) <
+             ((ulonglong)local_38 - (ulonglong)local_38 / 3 & 0xffffffff)) {
+      local_40 = local_40 / 2;
+      eVar1 = wcsncat_s(awStack_690,0x21c,local_258,(local_38 - 3) - local_40);
+      _invoke_watson_if_error
+                (eVar1,L"wcsncat_s( assertbuf, (60 * 9), pch, ffn - 3 - p )",
+                 L"开眀愀猀猀攀爀琀",
+                 L"e:\\bt\\278379\\core\\public\\xbox\\xdk\\df-src\\crt\\assert.c",0xe7,0);
+      eVar1 = wcscat_s(awStack_690,0x21c,(wchar_t *)PTR_u_____834eff90);
+      _invoke_watson_if_error
+                (eVar1,L"wcscat_s( assertbuf, (60 * 9), dotdotdot )",L"开眀愀猀猀攀爀琀",
+                 L"e:\\bt\\278379\\core\\public\\xbox\\xdk\\df-src\\crt\\assert.c",0xe8,0);
+      eVar1 = wcscat_s(awStack_690,0x21c,local_258 + (local_3c - local_40));
+      _invoke_watson_if_error
+                (eVar1,L"wcscat_s( assertbuf, (60 * 9), pch + len - p )",L"开眀愀猀猀攀爀琀"
+                 ,L"e:\\bt\\278379\\core\\public\\xbox\\xdk\\df-src\\crt\\assert.c",0xe9,0);
+    }
+    else {
+      eVar1 = wcsncat_s(awStack_690,0x21c,local_258,(local_38 - local_38 / 3) - 3);
+      _invoke_watson_if_error
+                (eVar1,L"wcsncat_s( assertbuf, (60 * 9), pch, ffn - ffn/3 - 3 )",
+                 L"开眀愀猀猀攀爀琀",
+                 L"e:\\bt\\278379\\core\\public\\xbox\\xdk\\df-src\\crt\\assert.c",0xf0,0);
+      eVar1 = wcscat_s(awStack_690,0x21c,(wchar_t *)PTR_u_____834eff90);
+      _invoke_watson_if_error
+                (eVar1,L"wcscat_s( assertbuf, (60 * 9), dotdotdot )",L"开眀愀猀猀攀爀琀",
+                 L"e:\\bt\\278379\\core\\public\\xbox\\xdk\\df-src\\crt\\assert.c",0xf1,0);
+      eVar1 = wcsncat_s(awStack_690,0x21c,local_258 + (local_3c - local_40),local_38 / 6 - 1);
+      _invoke_watson_if_error
+                (eVar1,L"wcsncat_s( assertbuf, (60 * 9), pch + len - p, ffn/6 - 1 )",
+                 L"开眀愀猀猀攀爀琀",
+                 L"e:\\bt\\278379\\core\\public\\xbox\\xdk\\df-src\\crt\\assert.c",0xf2,0);
+      eVar1 = wcscat_s(awStack_690,0x21c,(wchar_t *)PTR_u_____834eff90);
+      _invoke_watson_if_error
+                (eVar1,L"wcscat_s( assertbuf, (60 * 9), dotdotdot )",L"开眀愀猀猀攀爀琀",
+                 L"e:\\bt\\278379\\core\\public\\xbox\\xdk\\df-src\\crt\\assert.c",0xf3,0);
+      eVar1 = wcscat_s(awStack_690,0x21c,
+                       (wchar_t *)
+                       ((int)local_258 +
+                       (local_3c * 2 -
+                       (int)((((ulonglong)local_38 / 3 - (ulonglong)local_38 / 6) - 2 & 0xffffffff)
+                            << 1))));
+      _invoke_watson_if_error
+                (eVar1,L"wcscat_s( assertbuf, (60 * 9), pch + len - (ffn/3 - ffn/6 - 2) )",
+                 L"开眀愀猀猀攀爀琀",
+                 L"e:\\bt\\278379\\core\\public\\xbox\\xdk\\df-src\\crt\\assert.c",0xf4,0);
+    }
+  }
+  eVar1 = wcscat_s(awStack_690,0x21c,(wchar_t *)PTR_u___834eff94);
+  _invoke_watson_if_error
+            (eVar1,L"wcscat_s( assertbuf, (60 * 9), newline )",L"开眀愀猀猀攀爀琀",
+             L"e:\\bt\\278379\\core\\public\\xbox\\xdk\\df-src\\crt\\assert.c",0xfc,0);
+  eVar1 = wcscat_s(awStack_690,0x21c,L"Line: ");
+  _invoke_watson_if_error
+            (eVar1,L"wcscat_s( assertbuf, (60 * 9), L\"Line: \" )",L"开眀愀猀猀攀爀琀",
+             L"e:\\bt\\278379\\core\\public\\xbox\\xdk\\df-src\\crt\\assert.c",0x101,0);
+  sVar2 = wcslen(awStack_690);
+  sVar3 = wcslen(awStack_690);
+  eVar1 = _itow_s(uStack00000024,awStack_690 + sVar3,0x21c - sVar2,10);
+  _invoke_watson_if_error
+            (eVar1,
+             L"_itow_s( lineno, assertbuf + wcslen(assertbuf), (60 * 9) - wcslen(assertbuf), 10 )",
+             L"开眀愀猀猀攀爀琀",
+             L"e:\\bt\\278379\\core\\public\\xbox\\xdk\\df-src\\crt\\assert.c",0x102,0);
+  eVar1 = wcscat_s(awStack_690,0x21c,(wchar_t *)PTR_u____834eff98);
+  _invoke_watson_if_error
+            (eVar1,L"wcscat_s( assertbuf, (60 * 9), dblnewline )",L"开眀愀猀猀攀爀琀",
+             L"e:\\bt\\278379\\core\\public\\xbox\\xdk\\df-src\\crt\\assert.c",0x103,0);
+  eVar1 = wcscat_s(awStack_690,0x21c,L"Expression: ");
+  _invoke_watson_if_error
+            (eVar1,L"wcscat_s( assertbuf, (60 * 9), L\"Expression: \" )",L"开眀愀猀猀攀爀琀"
+             ,L"e:\\bt\\278379\\core\\public\\xbox\\xdk\\df-src\\crt\\assert.c",0x108,0);
+  sVar2 = wcslen(awStack_690);
+  sVar3 = wcslen(pwStack00000014);
+  if (sVar2 + sVar3 + 0xb0 < 0x21d) {
+    eVar1 = wcscat_s(awStack_690,0x21c,pwStack00000014);
+    _invoke_watson_if_error
+              (eVar1,L"wcscat_s( assertbuf, (60 * 9), expr )",L"开眀愀猀猀攀爀琀",
+               L"e:\\bt\\278379\\core\\public\\xbox\\xdk\\df-src\\crt\\assert.c",0x11c,0);
+  }
+  else {
+    sVar2 = wcslen(awStack_690);
+    eVar1 = wcsncat_s(awStack_690,0x21c,pwStack00000014,0x21c - (sVar2 + 0xb3));
+    _invoke_watson_if_error
+              (eVar1,
+               L"wcsncat_s( assertbuf, (60 * 9), expr, (60 * 9) - (wcslen(assertbuf) + 3 + 2*2 + (sizeof(L\"For information on how your program can cause an assertion\\n\" L\"failure, see the Visual C++ documentation on asserts\")/sizeof(TCHAR))-1 + (sizeof(L\"(Press Retry to debug the application - JIT must be enabled)\")/sizeof(TCHAR))))"
+               ,L"开眀愀猀猀攀爀琀",
+               L"e:\\bt\\278379\\core\\public\\xbox\\xdk\\df-src\\crt\\assert.c",0x118,0);
+    eVar1 = wcscat_s(awStack_690,0x21c,(wchar_t *)PTR_u_____834eff90);
+    _invoke_watson_if_error
+              (eVar1,L"wcscat_s( assertbuf, (60 * 9), dotdotdot )",L"开眀愀猀猀攀爀琀",
+               L"e:\\bt\\278379\\core\\public\\xbox\\xdk\\df-src\\crt\\assert.c",0x119,0);
+  }
+  eVar1 = wcscat_s(awStack_690,0x21c,(wchar_t *)PTR_u____834eff98);
+  _invoke_watson_if_error
+            (eVar1,L"wcscat_s( assertbuf, (60 * 9), dblnewline )",L"开眀愀猀猀攀爀琀",
+             L"e:\\bt\\278379\\core\\public\\xbox\\xdk\\df-src\\crt\\assert.c",0x11e,0);
+  local_44 = __xboxMessageBoxW(awStack_690);
+  if (local_44 != 0) {
+    if (local_44 == 1) {
+      trapWord(0x1f,in_r0,0x16);
+    }
+    else if (local_44 != 2) {
                     /* WARNING: Subroutine does not return */
-  __savegprlr_28(_Message,_File,_Line);
+      abort();
+    }
+    __restgprlr_28();
+    return;
+  }
+  raise(0x16);
+                    /* WARNING: Subroutine does not return */
+  _exit(3);
 }
 

@@ -22,21 +22,77 @@ void _ReleaseIntegralImage_CFaceDetector_Identity__UAAXPAM_Z(int param_1)
 
 // 82F8A010  ?ExtractRepresentation@CFaceRepresentor@Identity@@UAAJPBEHHPAVFace@2@PAK@Z  (line unknown)
 
-void _ExtractRepresentation_CFaceRepresentor_Identity__UAAJPBEHHPAVFace_2_PAK_Z(void)
+void _ExtractRepresentation_CFaceRepresentor_Identity__UAAJPBEHHPAVFace_2_PAK_Z
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+               undefined8 param_5,uint *param_6)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_26();
+  float fVar1;
+  float fVar2;
+  int iVar4;
+  undefined8 uVar3;
+  
+  iVar4 = __savegprlr_26();
+  PIXBeginNamedEvent_Copy_NoVarArgs(0,0xffffffff821c2a7c);
+  if (*(int *)(iVar4 + 4) != 0) {
+    uVar3 = _DetectParts_FacePipelineDetectParts_Identity__QAAJPBEHHPAVFace_2__Z
+                      (*(int *)(iVar4 + 4),param_2,param_3,param_4,param_5);
+    if ((int)uVar3 != 0) goto LAB_82f8a0f0;
+    iVar4 = (int)param_5;
+    fVar1 = *(float *)(iVar4 + 0x14) - *(float *)(iVar4 + 0x1c);
+    fVar2 = *(float *)(iVar4 + 0x10) - *(float *)(iVar4 + 0x18);
+    fVar1 = SQRT(fVar2 * fVar2 + fVar1 * fVar1) * 0.95238096;
+    if ((fVar1 <= *(float *)(iVar4 + 0x14)) && (fVar1 <= *(float *)(iVar4 + 0x1c))) {
+      uVar3 = _Represent_FacePipelineRepresent_Identity__YAJPBEHHPAVFace_2__Z
+                        (param_2,param_3,param_4,param_5);
+      if ((int)uVar3 == 0) {
+        PIXEndNamedEvent();
+        uVar3 = 0;
+      }
+      goto LAB_82f8a0f0;
+    }
+    *param_6 = *param_6 | 0x200;
+  }
+  uVar3 = 0xffffffff80004005;
+LAB_82f8a0f0:
+  __restgprlr_26(uVar3);
+  return;
 }
 
 
 // 82F8A0F8  ??_EFacePipelineDetect@Identity@@QAAPAXI@Z  (line unknown)
+// global g_pIdentityData 8563648c HighGlobal IdentityRuntimeState * (4)
+// ptradd PTRADD 8563648c 587444 1
 
-void ___EFacePipelineDetect_Identity__QAAPAXI_Z(void)
+void ___EFacePipelineDetect_Identity__QAAPAXI_Z(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  FacePipelineDetect *pFVar1;
+  ulonglong uVar2;
+  FacePipelineDetect *pFVar3;
+  
+  pFVar1 = (FacePipelineDetect *)__savegprlr_28();
+  if ((param_2 & 2) == 0) {
+    Identity::FacePipelineDetect::~FacePipelineDetect(pFVar1);
+    pFVar3 = pFVar1;
+    if (((param_2 & 1) != 0) && (pFVar1 != (FacePipelineDetect *)0x0)) {
+      RtlFreeHeap(*(undefined4 *)(Identity::g_pIdentityData + 0x8f6b4),0,pFVar1);
+    }
+  }
+  else {
+    uVar2 = (ulonglong)*(uint *)(pFVar1 + -4);
+    pFVar3 = pFVar1 + -4;
+    pFVar1 = pFVar1 + *(uint *)(pFVar1 + -4) * 4;
+    while (uVar2 = uVar2 - 1, -1 < (longlong)uVar2) {
+      pFVar1 = pFVar1 + -4;
+      Identity::FacePipelineDetect::~FacePipelineDetect(pFVar1);
+    }
+    if (((param_2 & 1) != 0) && (pFVar3 != (FacePipelineDetect *)0x0)) {
+      RtlFreeHeap(*(undefined4 *)(Identity::g_pIdentityData + 0x8f6b4),0,pFVar3);
+    }
+  }
+  __restgprlr_28(pFVar3);
+  return;
 }
 
 
@@ -56,12 +112,38 @@ ulonglong ___GFacePipelineDetect_Identity__QAAPAXI_Z(ulonglong param_1,ulonglong
 
 
 // 82F8A230  ??_EFacePipelineDetectParts@Identity@@QAAPAXI@Z  (line unknown)
+// global g_pIdentityData 8563648c HighGlobal IdentityRuntimeState * (4)
+// ptradd PTRADD 8563648c 587444 1
 
-void ___EFacePipelineDetectParts_Identity__QAAPAXI_Z(void)
+void ___EFacePipelineDetectParts_Identity__QAAPAXI_Z(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  FacePipelineDetectParts *pFVar1;
+  ulonglong uVar2;
+  FacePipelineDetectParts *pFVar3;
+  
+  pFVar1 = (FacePipelineDetectParts *)__savegprlr_28();
+  if ((param_2 & 2) == 0) {
+    Identity::FacePipelineDetectParts::~FacePipelineDetectParts(pFVar1);
+    pFVar3 = pFVar1;
+    if (((param_2 & 1) != 0) && (pFVar1 != (FacePipelineDetectParts *)0x0)) {
+      RtlFreeHeap(*(undefined4 *)(Identity::g_pIdentityData + 0x8f6b4),0,pFVar1);
+    }
+  }
+  else {
+    uVar2 = (ulonglong)*(uint *)(pFVar1 + -4);
+    pFVar3 = pFVar1 + -4;
+    pFVar1 = pFVar1 + *(uint *)(pFVar1 + -4) * 4;
+    while (uVar2 = uVar2 - 1, -1 < (longlong)uVar2) {
+      pFVar1 = pFVar1 + -4;
+      Identity::FacePipelineDetectParts::~FacePipelineDetectParts(pFVar1);
+    }
+    if (((param_2 & 1) != 0) && (pFVar3 != (FacePipelineDetectParts *)0x0)) {
+      RtlFreeHeap(*(undefined4 *)(Identity::g_pIdentityData + 0x8f6b4),0,pFVar3);
+    }
+  }
+  __restgprlr_28(pFVar3);
+  return;
 }
 
 
@@ -80,53 +162,51 @@ ulonglong ___GFacePipelineDetectParts_Identity__QAAPAXI_Z(ulonglong param_1,ulon
 }
 
 
-// 82F8A368  CreateDetectorInstance  (line unknown)
+// 82F8A368  ?CreateDetectorInstance@Identity@@YAPAVIFaceDetector@1@XZ  (line unknown)
 // global g_pIdentityData 8563648c HighGlobal IdentityRuntimeState * (4)
 // ptradd PTRADD 8563648c 587444 1
 
-/* class Identity::IFaceDetector * __cdecl Identity::CreateDetectorInstance(void) */
-
-IFaceDetector * Identity::CreateDetectorInstance(void)
+void _CreateDetectorInstance_Identity__YAPAVIFaceDetector_1_XZ(void)
 
 {
   undefined8 in_r0;
-  IFaceDetector *pIVar1;
+  undefined4 *puVar1;
   
-  pIVar1 = (IFaceDetector *)RtlAllocateHeap(*(undefined4 *)(g_pIdentityData + 0x8f6b4),0,0xc);
-  if (pIVar1 == (IFaceDetector *)0x0) {
+  puVar1 = (undefined4 *)RtlAllocateHeap(*(undefined4 *)(Identity::g_pIdentityData + 0x8f6b4),0,0xc)
+  ;
+  if (puVar1 == (undefined4 *)0x0) {
     trapWord(0x1f,in_r0,0x19);
   }
   else {
-    *(undefined4 *)(pIVar1 + 4) = 0;
-    *(undefined ***)pIVar1 = &CFaceDetector::_vftable_;
-    pIVar1[8] = (IFaceDetector)0x0;
+    puVar1[1] = 0;
+    *puVar1 = &Identity::CFaceDetector::_vftable_;
+    *(undefined1 *)(puVar1 + 2) = 0;
   }
-  return pIVar1;
+  return;
 }
 
 
-// 82F8A3D0  CreateRepresentorInstance  (line unknown)
+// 82F8A3D0  ?CreateRepresentorInstance@Identity@@YAPAVIFaceRepresentor@1@XZ  (line unknown)
 // global g_pIdentityData 8563648c HighGlobal IdentityRuntimeState * (4)
 // ptradd PTRADD 8563648c 587444 1
 
-/* class Identity::IFaceRepresentor * __cdecl Identity::CreateRepresentorInstance(void) */
-
-IFaceRepresentor * Identity::CreateRepresentorInstance(void)
+void _CreateRepresentorInstance_Identity__YAPAVIFaceRepresentor_1_XZ(void)
 
 {
   undefined8 in_r0;
-  IFaceRepresentor *pIVar1;
+  undefined4 *puVar1;
   
-  pIVar1 = (IFaceRepresentor *)RtlAllocateHeap(*(undefined4 *)(g_pIdentityData + 0x8f6b4),0,0xc);
-  if (pIVar1 == (IFaceRepresentor *)0x0) {
+  puVar1 = (undefined4 *)RtlAllocateHeap(*(undefined4 *)(Identity::g_pIdentityData + 0x8f6b4),0,0xc)
+  ;
+  if (puVar1 == (undefined4 *)0x0) {
     trapWord(0x1f,in_r0,0x19);
   }
   else {
-    *(undefined4 *)(pIVar1 + 4) = 0;
-    *(undefined ***)pIVar1 = &CFaceRepresentor::_vftable_;
-    pIVar1[8] = (IFaceRepresentor)0x0;
+    puVar1[1] = 0;
+    *puVar1 = &Identity::CFaceRepresentor::_vftable_;
+    *(undefined1 *)(puVar1 + 2) = 0;
   }
-  return pIVar1;
+  return;
 }
 
 

@@ -86,6 +86,17 @@ LAB_831fa0f0:
   831FA11C  81210084             lwz r9,0x84(r1)
   831FA120  386900A0             addi r3,r9,0xa0
   831FA124  4BF26CED             bl 0x83120e10
+  831FA128  81010084             lwz r8,0x84(r1)
+  831FA12C  38E00000             li r7,0x0
+  831FA130  90E801A0             stw r7,0x1a0(r8)
+  831FA134  80C10084             lwz r6,0x84(r1)
+  831FA138  386601A4             addi r3,r6,0x1a4
+  831FA13C  4BFA5B3D             bl 0x8319fc78
+  831FA140  38600001             li r3,0x1
+  831FA144  38210070             addi r1,r1,0x70
+  831FA148  8181FFF8             lwz r12,-0x8(r1)
+  831FA14C  7D8803A6             mtspr LR,r12
+  831FA150  4E800020             blr
 
 ; 831FA158  ?pump@bdNetImpl@@QAAXXZ  (line unknown)
   831FA158  7D8802A6             mfspr r12,LR
@@ -326,6 +337,19 @@ LAB_831fa4a8:
   831FA4BC  81610094             lwz r11,0x94(r1)
   831FA4C0  386B00A0             addi r3,r11,0xa0
   831FA4C4  4BF2694D             bl 0x83120e10
+  831FA4C8  81410094             lwz r10,0x94(r1)
+  831FA4CC  39200000             li r9,0x0
+  831FA4D0  912A01A0             stw r9,0x1a0(r10)
+  831FA4D4  81010094             lwz r8,0x94(r1)
+  831FA4D8  386801A4             addi r3,r8,0x1a4
+  831FA4DC  4BFA579D             bl 0x8319fc78
+  831FA4E0  80E10094             lwz r7,0x94(r1)
+  831FA4E4  38C00000             li r6,0x0
+  831FA4E8  90C7009C             stw r6,0x9c(r7)
+  831FA4EC  38210080             addi r1,r1,0x80
+  831FA4F0  8181FFF8             lwz r12,-0x8(r1)
+  831FA4F4  7D8803A6             mtspr LR,r12
+  831FA4F8  4E800020             blr
 
 ; 831FA500  ?getStatus@bdNetImpl@@QBA?AW4bdNetStatus@1@XZ  (line unknown)
   831FA500  90610014             stw r3,0x14(r1)
@@ -662,6 +686,11 @@ LAB_831fa9ac:
   831FA9C8  55071838             rlwinm r7,r8,0x3,0x0,0x1c
   831FA9CC  7C6B3A14             add r3,r11,r7
   831FA9D0  4BF26441             bl 0x83120e10
+  831FA9D4  80C10084             lwz r6,0x84(r1)
+  831FA9D8  80A601A0             lwz r5,0x1a0(r6)
+  831FA9DC  3885FFFF             subi r4,r5,0x1
+  831FA9E0  80610084             lwz r3,0x84(r1)
+  831FA9E4  908301A0             stw r4,0x1a0(r3)
 LAB_831fa9e8:
   831FA9E8  48000008             b 0x831fa9f0
 LAB_831fa9ec:
@@ -1080,6 +1109,33 @@ LAB_831fafcc:
 ; 831FAFE0  ??A?$bdArray@VbdInetAddr@@@@QBAABVbdInetAddr@@I@Z  (line unknown)
   831FAFE0  7D8802A6             mfspr r12,LR
   831FAFE4  4BF269F5             bl 0x831219d8
+  831FAFE8  9421FF80             stwu r1,-0x80(r1)
+  831FAFEC  90610094             stw r3,0x94(r1)
+  831FAFF0  9081009C             stw r4,0x9c(r1)
+  831FAFF4  3D608214             lis r11,-0x7dec
+  831FAFF8  3BEB9704             subi r31,r11,0x68fc
+  831FAFFC  3D408229             lis r10,-0x7dd7
+  831FB000  3BCA28CC             addi r30,r10,0x28cc
+  831FB004  3D208214             lis r9,-0x7dec
+  831FB008  3BA99694             subi r29,r9,0x696c
+  831FB00C  3D008214             lis r8,-0x7dec
+  831FB010  3B889684             subi r28,r8,0x697c
+  831FB014  8081009C             lwz r4,0x9c(r1)
+  831FB018  80610094             lwz r3,0x94(r1)
+  831FB01C  48000415             bl 0x831fb430
+  831FB020  7F84E378             or r4,r28,r28
+  831FB024  7FA5EB78             or r5,r29,r29
+  831FB028  7FC6F378             or r6,r30,r30
+  831FB02C  38E00070             li r7,0x70
+  831FB030  7FE8FB78             or r8,r31,r31
+  831FB034  4800063D             bl 0x831fb670
+  831FB038  80E1009C             lwz r7,0x9c(r1)
+  831FB03C  54E6103A             rlwinm r6,r7,0x2,0x0,0x1d
+  831FB040  80A10094             lwz r5,0x94(r1)
+  831FB044  80850000             lwz r4,0x0(r5)
+  831FB048  7C643214             add r3,r4,r6
+  831FB04C  38210080             addi r1,r1,0x80
+  831FB050  4BF269D8             b 0x83121a28
 
 ; 831FB058  ?getSize@?$bdArray@VbdInetAddr@@@@QBAIXZ  (line unknown)
   831FB058  90610014             stw r3,0x14(r1)
@@ -1358,7 +1414,7 @@ LAB_831fb3f4:
   831FB428  7D8803A6             mtspr LR,r12
   831FB42C  4E800020             blr
 
-; 831FB430  rangeCheck  (line unknown)
+; 831FB430  ?rangeCheck@?$bdArray@VbdInetAddr@@@@QBA_NI@Z  (line unknown)
   831FB430  90610014             stw r3,0x14(r1)
   831FB434  9081001C             stw r4,0x1c(r1)
   831FB438  81610014             lwz r11,0x14(r1)

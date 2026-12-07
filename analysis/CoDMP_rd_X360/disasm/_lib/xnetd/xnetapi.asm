@@ -284,18 +284,223 @@ LAB_8306b6d4:
 ; 8306B6F0  XNetXnAddrToInAddr  (line unknown)
   8306B6F0  7D8802A6             mfspr r12,LR
   8306B6F4  480B62E9             bl 0x831219dc
+  8306B6F8  9421FE90             stwu r1,-0x170(r1)
+  8306B6FC  7C7F1B78             or r31,r3,r3
+  8306B700  7C9E2378             or r30,r4,r4
+  8306B704  7CBD2B78             or r29,r5,r5
+  8306B708  2B030000             cmplwi cr6,r3,0x0
+  8306B70C  419A0014             beq cr6,0x8306b720
+  8306B710  2B040000             cmplwi cr6,r4,0x0
+  8306B714  419A000C             beq cr6,0x8306b720
+  8306B718  2B050000             cmplwi cr6,r5,0x0
+  8306B71C  409A0024             bne cr6,0x8306b740
+LAB_8306b720:
+  8306B720  3D608222             lis r11,-0x7dde
+  8306B724  386BE7A8             subi r3,r11,0x1858
+  8306B728  4BFE34A1             bl 0x8304ebc8
+  8306B72C  3D608222             lis r11,-0x7dde
+  8306B730  38800000             li r4,0x0
+  8306B734  38ABE778             subi r5,r11,0x1888
+  8306B738  38600000             li r3,0x0
+  8306B73C  48407D3D             bl 0x83473478
+LAB_8306b740:
+  8306B740  7FA6EB78             or r6,r29,r29
+  8306B744  7FC5F378             or r5,r30,r30
+  8306B748  7FE4FB78             or r4,r31,r31
+  8306B74C  38600001             li r3,0x1
+  8306B750  48408EE9             bl 0x83474638
+  8306B754  7C7F1B79             or. r31,r3,r3
+  8306B758  41820030             beq 0x8306b788
+  8306B75C  2F1F2AFA             cmpwi cr6,r31,0x2afa
+  8306B760  419A0028             beq cr6,0x8306b788
+  8306B764  2F1F03E5             cmpwi cr6,r31,0x3e5
+  8306B768  419A0020             beq cr6,0x8306b788
+  8306B76C  3D608222             lis r11,-0x7dde
+  8306B770  7FE5FB78             or r5,r31,r31
+  8306B774  388BE748             subi r4,r11,0x18b8
+  8306B778  38610050             addi r3,r1,0x50
+  8306B77C  4836B735             bl 0x833d6eb0
+  8306B780  38610050             addi r3,r1,0x50
+  8306B784  4BFE3445             bl 0x8304ebc8
+LAB_8306b788:
+  8306B788  7FE3FB78             or r3,r31,r31
+  8306B78C  38210170             addi r1,r1,0x170
+  8306B790  480B629C             b 0x83121a2c
 
 ; 8306B798  XNetServerToInAddr  (line unknown)
   8306B798  7D8802A6             mfspr r12,LR
   8306B79C  480B6241             bl 0x831219dc
+  8306B7A0  9421FE90             stwu r1,-0x170(r1)
+  8306B7A4  7C7F1B78             or r31,r3,r3
+  8306B7A8  7C9D2378             or r29,r4,r4
+  8306B7AC  7CBE2B78             or r30,r5,r5
+  8306B7B0  2B030000             cmplwi cr6,r3,0x0
+  8306B7B4  419A000C             beq cr6,0x8306b7c0
+  8306B7B8  2B050000             cmplwi cr6,r5,0x0
+  8306B7BC  409A0024             bne cr6,0x8306b7e0
+LAB_8306b7c0:
+  8306B7C0  3D608222             lis r11,-0x7dde
+  8306B7C4  386BE870             subi r3,r11,0x1790
+  8306B7C8  4BFE3401             bl 0x8304ebc8
+  8306B7CC  3D608222             lis r11,-0x7dde
+  8306B7D0  38800000             li r4,0x0
+  8306B7D4  38ABE83C             subi r5,r11,0x17c4
+  8306B7D8  38600000             li r3,0x0
+  8306B7DC  48407C9D             bl 0x83473478
+LAB_8306b7e0:
+  8306B7E0  7FC6F378             or r6,r30,r30
+  8306B7E4  7FA5EB78             or r5,r29,r29
+  8306B7E8  7FE4FB78             or r4,r31,r31
+  8306B7EC  38600001             li r3,0x1
+  8306B7F0  48408E59             bl 0x83474648
+  8306B7F4  7C7F1B79             or. r31,r3,r3
+  8306B7F8  41820030             beq 0x8306b828
+  8306B7FC  2F1F2AFA             cmpwi cr6,r31,0x2afa
+  8306B800  419A0028             beq cr6,0x8306b828
+  8306B804  2F1F03E5             cmpwi cr6,r31,0x3e5
+  8306B808  419A0020             beq cr6,0x8306b828
+  8306B80C  3D608222             lis r11,-0x7dde
+  8306B810  7FE5FB78             or r5,r31,r31
+  8306B814  388BE80C             subi r4,r11,0x17f4
+  8306B818  38610050             addi r3,r1,0x50
+  8306B81C  4836B695             bl 0x833d6eb0
+  8306B820  38610050             addi r3,r1,0x50
+  8306B824  4BFE33A5             bl 0x8304ebc8
+LAB_8306b828:
+  8306B828  7FE3FB78             or r3,r31,r31
+  8306B82C  38210170             addi r1,r1,0x170
+  8306B830  480B61FC             b 0x83121a2c
+
+; 8306B838  XNetTsAddrToInAddr  (line unknown)
+  8306B838  7D8802A6             mfspr r12,LR
+  8306B83C  480B619D             bl 0x831219d8
+  8306B840  9421FE80             stwu r1,-0x180(r1)
+  8306B844  7C7F1B78             or r31,r3,r3
+  8306B848  7C9D2378             or r29,r4,r4
+  8306B84C  7CBC2B78             or r28,r5,r5
+  8306B850  7CDE3378             or r30,r6,r6
+  8306B854  2B030000             cmplwi cr6,r3,0x0
+  8306B858  419A000C             beq cr6,0x8306b864
+  8306B85C  2B060000             cmplwi cr6,r6,0x0
+  8306B860  409A0024             bne cr6,0x8306b884
+LAB_8306b864:
+  8306B864  3D608222             lis r11,-0x7dde
+  8306B868  386BE930             subi r3,r11,0x16d0
+  8306B86C  4BFE335D             bl 0x8304ebc8
+  8306B870  3D608222             lis r11,-0x7dde
+  8306B874  38800000             li r4,0x0
+  8306B878  38ABE900             subi r5,r11,0x1700
+  8306B87C  38600000             li r3,0x0
+  8306B880  48407BF9             bl 0x83473478
+LAB_8306b884:
+  8306B884  7FC7F378             or r7,r30,r30
+  8306B888  7F86E378             or r6,r28,r28
+  8306B88C  7FA5EB78             or r5,r29,r29
+  8306B890  7FE4FB78             or r4,r31,r31
+  8306B894  38600001             li r3,0x1
+  8306B898  48408DC1             bl 0x83474658
+  8306B89C  7C7F1B79             or. r31,r3,r3
+  8306B8A0  41820030             beq 0x8306b8d0
+  8306B8A4  2F1F2AFA             cmpwi cr6,r31,0x2afa
+  8306B8A8  419A0028             beq cr6,0x8306b8d0
+  8306B8AC  2F1F03E5             cmpwi cr6,r31,0x3e5
+  8306B8B0  419A0020             beq cr6,0x8306b8d0
+  8306B8B4  3D608222             lis r11,-0x7dde
+  8306B8B8  7FE5FB78             or r5,r31,r31
+  8306B8BC  388BE8D0             subi r4,r11,0x1730
+  8306B8C0  38610050             addi r3,r1,0x50
+  8306B8C4  4836B5ED             bl 0x833d6eb0
+  8306B8C8  38610050             addi r3,r1,0x50
+  8306B8CC  4BFE32FD             bl 0x8304ebc8
+LAB_8306b8d0:
+  8306B8D0  7FE3FB78             or r3,r31,r31
+  8306B8D4  38210180             addi r1,r1,0x180
+  8306B8D8  480B6150             b 0x83121a28
 
 ; 8306B8E0  XNetInAddrToXnAddr  (line unknown)
   8306B8E0  7D8802A6             mfspr r12,LR
   8306B8E4  480B60F9             bl 0x831219dc
+  8306B8E8  9421FE90             stwu r1,-0x170(r1)
+  8306B8EC  7C7F1B78             or r31,r3,r3
+  8306B8F0  7C9E2378             or r30,r4,r4
+  8306B8F4  7CBD2B78             or r29,r5,r5
+  8306B8F8  2B030000             cmplwi cr6,r3,0x0
+  8306B8FC  409A0024             bne cr6,0x8306b920
+  8306B900  3D608222             lis r11,-0x7dde
+  8306B904  386BE9E8             subi r3,r11,0x1618
+  8306B908  4BFE32C1             bl 0x8304ebc8
+  8306B90C  3D608222             lis r11,-0x7dde
+  8306B910  38800000             li r4,0x0
+  8306B914  38ABE9B4             subi r5,r11,0x164c
+  8306B918  38600000             li r3,0x0
+  8306B91C  48407B5D             bl 0x83473478
+LAB_8306b920:
+  8306B920  7FA6EB78             or r6,r29,r29
+  8306B924  7FC5F378             or r5,r30,r30
+  8306B928  7FE4FB78             or r4,r31,r31
+  8306B92C  38600001             li r3,0x1
+  8306B930  48408D39             bl 0x83474668
+  8306B934  7C7F1B79             or. r31,r3,r3
+  8306B938  41820030             beq 0x8306b968
+  8306B93C  2F1F2AFA             cmpwi cr6,r31,0x2afa
+  8306B940  419A0028             beq cr6,0x8306b968
+  8306B944  2F1F03E5             cmpwi cr6,r31,0x3e5
+  8306B948  419A0020             beq cr6,0x8306b968
+  8306B94C  3D608222             lis r11,-0x7dde
+  8306B950  7FE5FB78             or r5,r31,r31
+  8306B954  388BE984             subi r4,r11,0x167c
+  8306B958  38610050             addi r3,r1,0x50
+  8306B95C  4836B555             bl 0x833d6eb0
+  8306B960  38610050             addi r3,r1,0x50
+  8306B964  4BFE3265             bl 0x8304ebc8
+LAB_8306b968:
+  8306B968  7FE3FB78             or r3,r31,r31
+  8306B96C  38210170             addi r1,r1,0x170
+  8306B970  480B60BC             b 0x83121a2c
 
 ; 8306B978  XNetInAddrToString  (line unknown)
   8306B978  7D8802A6             mfspr r12,LR
   8306B97C  480B6061             bl 0x831219dc
+  8306B980  9421FE90             stwu r1,-0x170(r1)
+  8306B984  7C7D1B78             or r29,r3,r3
+  8306B988  7C9F2378             or r31,r4,r4
+  8306B98C  7CBE2B78             or r30,r5,r5
+  8306B990  2B040000             cmplwi cr6,r4,0x0
+  8306B994  419A000C             beq cr6,0x8306b9a0
+  8306B998  2F050000             cmpwi cr6,r5,0x0
+  8306B99C  41990024             bgt cr6,0x8306b9c0
+LAB_8306b9a0:
+  8306B9A0  3D608222             lis r11,-0x7dde
+  8306B9A4  386BEAA0             subi r3,r11,0x1560
+  8306B9A8  4BFE3221             bl 0x8304ebc8
+  8306B9AC  3D608222             lis r11,-0x7dde
+  8306B9B0  38800000             li r4,0x0
+  8306B9B4  38ABEA6C             subi r5,r11,0x1594
+  8306B9B8  38600000             li r3,0x0
+  8306B9BC  48407ABD             bl 0x83473478
+LAB_8306b9c0:
+  8306B9C0  7FC6F378             or r6,r30,r30
+  8306B9C4  7FE5FB78             or r5,r31,r31
+  8306B9C8  7FA4EB78             or r4,r29,r29
+  8306B9CC  38600001             li r3,0x1
+  8306B9D0  48408CA9             bl 0x83474678
+  8306B9D4  7C7F1B79             or. r31,r3,r3
+  8306B9D8  41820030             beq 0x8306ba08
+  8306B9DC  2F1F2AFA             cmpwi cr6,r31,0x2afa
+  8306B9E0  419A0028             beq cr6,0x8306ba08
+  8306B9E4  2F1F03E5             cmpwi cr6,r31,0x3e5
+  8306B9E8  419A0020             beq cr6,0x8306ba08
+  8306B9EC  3D608222             lis r11,-0x7dde
+  8306B9F0  7FE5FB78             or r5,r31,r31
+  8306B9F4  388BEA3C             subi r4,r11,0x15c4
+  8306B9F8  38610050             addi r3,r1,0x50
+  8306B9FC  4836B4B5             bl 0x833d6eb0
+  8306BA00  38610050             addi r3,r1,0x50
+  8306BA04  4BFE31C5             bl 0x8304ebc8
+LAB_8306ba08:
+  8306BA08  7FE3FB78             or r3,r31,r31
+  8306BA0C  38210170             addi r1,r1,0x170
+  8306BA10  480B601C             b 0x83121a2c
 
 ; 8306BA18  XNetUnregisterInAddr  (line unknown)
   8306BA18  7D8802A6             mfspr r12,LR
@@ -456,6 +661,46 @@ LAB_8306bc34:
 ; 8306BC58  XNetDnsLookup  (line unknown)
   8306BC58  7D8802A6             mfspr r12,LR
   8306BC5C  480B5D81             bl 0x831219dc
+  8306BC60  9421FE90             stwu r1,-0x170(r1)
+  8306BC64  7C7F1B78             or r31,r3,r3
+  8306BC68  7C9D2378             or r29,r4,r4
+  8306BC6C  7CBE2B78             or r30,r5,r5
+  8306BC70  2B030000             cmplwi cr6,r3,0x0
+  8306BC74  419A000C             beq cr6,0x8306bc80
+  8306BC78  2B050000             cmplwi cr6,r5,0x0
+  8306BC7C  409A0024             bne cr6,0x8306bca0
+LAB_8306bc80:
+  8306BC80  3D608222             lis r11,-0x7dde
+  8306BC84  386BEDF8             subi r3,r11,0x1208
+  8306BC88  4BFE2F41             bl 0x8304ebc8
+  8306BC8C  3D608222             lis r11,-0x7dde
+  8306BC90  38800000             li r4,0x0
+  8306BC94  38ABEDD0             subi r5,r11,0x1230
+  8306BC98  38600000             li r3,0x0
+  8306BC9C  484077DD             bl 0x83473478
+LAB_8306bca0:
+  8306BCA0  7FC6F378             or r6,r30,r30
+  8306BCA4  7FA5EB78             or r5,r29,r29
+  8306BCA8  7FE4FB78             or r4,r31,r31
+  8306BCAC  38600001             li r3,0x1
+  8306BCB0  48408A19             bl 0x834746c8
+  8306BCB4  7C7F1B79             or. r31,r3,r3
+  8306BCB8  41820030             beq 0x8306bce8
+  8306BCBC  2F1F2AFA             cmpwi cr6,r31,0x2afa
+  8306BCC0  419A0028             beq cr6,0x8306bce8
+  8306BCC4  2F1F03E5             cmpwi cr6,r31,0x3e5
+  8306BCC8  419A0020             beq cr6,0x8306bce8
+  8306BCCC  3D608222             lis r11,-0x7dde
+  8306BCD0  7FE5FB78             or r5,r31,r31
+  8306BCD4  388BEDA4             subi r4,r11,0x125c
+  8306BCD8  38610050             addi r3,r1,0x50
+  8306BCDC  4836B1D5             bl 0x833d6eb0
+  8306BCE0  38610050             addi r3,r1,0x50
+  8306BCE4  4BFE2EE5             bl 0x8304ebc8
+LAB_8306bce8:
+  8306BCE8  7FE3FB78             or r3,r31,r31
+  8306BCEC  38210170             addi r1,r1,0x170
+  8306BCF0  480B5D3C             b 0x83121a2c
 
 ; 8306BCF8  XNetDnsRelease  (line unknown)
   8306BCF8  7D8802A6             mfspr r12,LR
@@ -501,6 +746,56 @@ LAB_8306bd74:
 ; 8306BD90  XNetQosListen  (line unknown)
   8306BD90  7D8802A6             mfspr r12,LR
   8306BD94  480B5C41             bl 0x831219d4
+  8306BD98  9421FE80             stwu r1,-0x180(r1)
+  8306BD9C  7C7D1B78             or r29,r3,r3
+  8306BDA0  7C9F2378             or r31,r4,r4
+  8306BDA4  7CBE2B78             or r30,r5,r5
+  8306BDA8  7CDB3378             or r27,r6,r6
+  8306BDAC  7CFC3B78             or r28,r7,r7
+  8306BDB0  2B030000             cmplwi cr6,r3,0x0
+  8306BDB4  419A0024             beq cr6,0x8306bdd8
+  8306BDB8  3164FFFF             subic r11,r4,0x1
+  8306BDBC  7D6B2110             subfe r11,r11,r4
+  8306BDC0  3145FFFF             subic r10,r5,0x1
+  8306BDC4  7D4A2910             subfe r10,r10,r5
+  8306BDC8  7F0B5000             cmpw cr6,r11,r10
+  8306BDCC  409A000C             bne cr6,0x8306bdd8
+  8306BDD0  54EB0035             rlwinm. r11,r7,0x0,0x0,0x1a
+  8306BDD4  41820024             beq 0x8306bdf8
+LAB_8306bdd8:
+  8306BDD8  3D608222             lis r11,-0x7dde
+  8306BDDC  386BEF40             subi r3,r11,0x10c0
+  8306BDE0  4BFE2DE9             bl 0x8304ebc8
+  8306BDE4  3D608222             lis r11,-0x7dde
+  8306BDE8  38800000             li r4,0x0
+  8306BDEC  38ABEF18             subi r5,r11,0x10e8
+  8306BDF0  38600000             li r3,0x0
+  8306BDF4  48407685             bl 0x83473478
+LAB_8306bdf8:
+  8306BDF8  7F88E378             or r8,r28,r28
+  8306BDFC  7F67DB78             or r7,r27,r27
+  8306BE00  7FC6F378             or r6,r30,r30
+  8306BE04  7FE5FB78             or r5,r31,r31
+  8306BE08  7FA4EB78             or r4,r29,r29
+  8306BE0C  38600001             li r3,0x1
+  8306BE10  484088D9             bl 0x834746e8
+  8306BE14  7C7F1B79             or. r31,r3,r3
+  8306BE18  41820030             beq 0x8306be48
+  8306BE1C  2F1F2AFA             cmpwi cr6,r31,0x2afa
+  8306BE20  419A0028             beq cr6,0x8306be48
+  8306BE24  2F1F03E5             cmpwi cr6,r31,0x3e5
+  8306BE28  419A0020             beq cr6,0x8306be48
+  8306BE2C  3D608222             lis r11,-0x7dde
+  8306BE30  7FE5FB78             or r5,r31,r31
+  8306BE34  388BEEEC             subi r4,r11,0x1114
+  8306BE38  38610050             addi r3,r1,0x50
+  8306BE3C  4836B075             bl 0x833d6eb0
+  8306BE40  38610050             addi r3,r1,0x50
+  8306BE44  4BFE2D85             bl 0x8304ebc8
+LAB_8306be48:
+  8306BE48  7FE3FB78             or r3,r31,r31
+  8306BE4C  38210180             addi r1,r1,0x180
+  8306BE50  480B5BD4             b 0x83121a24
 
 ; 8306BE58  XNetQosLookup  (line unknown)
   8306BE58  7D8802A6             mfspr r12,LR
@@ -591,6 +886,46 @@ LAB_8306bf90:
 ; 8306BFA0  XNetQosServiceLookup  (line unknown)
   8306BFA0  7D8802A6             mfspr r12,LR
   8306BFA4  480B5A39             bl 0x831219dc
+  8306BFA8  9421FE90             stwu r1,-0x170(r1)
+  8306BFAC  7C7F1B78             or r31,r3,r3
+  8306BFB0  7C9D2378             or r29,r4,r4
+  8306BFB4  7CBE2B78             or r30,r5,r5
+  8306BFB8  2B030000             cmplwi cr6,r3,0x0
+  8306BFBC  409A000C             bne cr6,0x8306bfc8
+  8306BFC0  2B050000             cmplwi cr6,r5,0x0
+  8306BFC4  409A0024             bne cr6,0x8306bfe8
+LAB_8306bfc8:
+  8306BFC8  3D608222             lis r11,-0x7dde
+  8306BFCC  386BF178             subi r3,r11,0xe88
+  8306BFD0  4BFE2BF9             bl 0x8304ebc8
+  8306BFD4  3D608222             lis r11,-0x7dde
+  8306BFD8  38800000             li r4,0x0
+  8306BFDC  38ABF148             subi r5,r11,0xeb8
+  8306BFE0  38600000             li r3,0x0
+  8306BFE4  48407495             bl 0x83473478
+LAB_8306bfe8:
+  8306BFE8  7FC6F378             or r6,r30,r30
+  8306BFEC  7FA5EB78             or r5,r29,r29
+  8306BFF0  7FE4FB78             or r4,r31,r31
+  8306BFF4  38600001             li r3,0x1
+  8306BFF8  48408711             bl 0x83474708
+  8306BFFC  7C7F1B79             or. r31,r3,r3
+  8306C000  41820030             beq 0x8306c030
+  8306C004  2F1F2AFA             cmpwi cr6,r31,0x2afa
+  8306C008  419A0028             beq cr6,0x8306c030
+  8306C00C  2F1F03E5             cmpwi cr6,r31,0x3e5
+  8306C010  419A0020             beq cr6,0x8306c030
+  8306C014  3D608222             lis r11,-0x7dde
+  8306C018  7FE5FB78             or r5,r31,r31
+  8306C01C  388BF114             subi r4,r11,0xeec
+  8306C020  38610050             addi r3,r1,0x50
+  8306C024  4836AE8D             bl 0x833d6eb0
+  8306C028  38610050             addi r3,r1,0x50
+  8306C02C  4BFE2B9D             bl 0x8304ebc8
+LAB_8306c030:
+  8306C030  7FE3FB78             or r3,r31,r31
+  8306C034  38210170             addi r1,r1,0x170
+  8306C038  480B59F4             b 0x83121a2c
 
 ; 8306C040  XNetQosRelease  (line unknown)
   8306C040  7D8802A6             mfspr r12,LR

@@ -690,6 +690,55 @@ LAB_82c477d8:
 ; 82C47800  ?Session_EveryoneLeaveSessionFailure@@YA_NPAUTaskRecord@@@Z  (line unknown)
   82C47800  7D8802A6             mfspr r12,LR
   82C47804  484DA1D9             bl 0x831219dc
+  82C47808  9421FF80             stwu r1,-0x80(r1)
+  82C4780C  90610094             stw r3,0x94(r1)
+  82C47810  81610094             lwz r11,0x94(r1)
+  82C47814  386B0030             addi r3,r11,0x30
+  82C47818  48408B51             bl 0x83050368
+  82C4781C  90610050             stw r3,0x50(r1)
+  82C47820  81410094             lwz r10,0x94(r1)
+  82C47824  812A0054             lwz r9,0x54(r10)
+  82C47828  91210054             stw r9,0x54(r1)
+  82C4782C  81010054             lwz r8,0x54(r1)
+  82C47830  38E00000             li r7,0x0
+  82C47834  98E80000             stb r7,0x0(r8)
+  82C47838  80C10050             lwz r6,0x50(r1)
+  82C4783C  3CA08015             lis r5,-0x7feb
+  82C47840  60A45206             ori r4,r5,0x5206
+  82C47844  7F062000             cmpw cr6,r6,r4
+  82C47848  409A001C             bne cr6,0x82c47864
+  82C4784C  3C608214             lis r3,-0x7dec
+  82C47850  3883A79C             subi r4,r3,0x5864
+  82C47854  3860000A             li r3,0xa
+  82C47858  4BC0DDF9             bl 0x82855650
+  82C4785C  48037B4D             bl 0x82c7f3a8
+  82C47860  48000058             b 0x82c478b8
+LAB_82c47864:
+  82C47864  81610050             lwz r11,0x50(r1)
+  82C47868  2F0B0000             cmpwi cr6,r11,0x0
+  82C4786C  419A004C             beq cr6,0x82c478b8
+  82C47870  83E10050             lwz r31,0x50(r1)
+  82C47874  81410054             lwz r10,0x54(r1)
+  82C47878  812A0004             lwz r9,0x4(r10)
+  82C4787C  83C90010             lwz r30,0x10(r9)
+  82C47880  81010054             lwz r8,0x54(r1)
+  82C47884  80E80004             lwz r7,0x4(r8)
+  82C47888  83A70000             lwz r29,0x0(r7)
+  82C4788C  3CC08214             lis r6,-0x7dec
+  82C47890  3866A77C             subi r3,r6,0x5884
+  82C47894  4BCA545D             bl 0x828eccf0
+  82C47898  7C641B78             or r4,r3,r3
+  82C4789C  3CA08214             lis r5,-0x7dec
+  82C478A0  3865A768             subi r3,r5,0x5898
+  82C478A4  7FA5EB78             or r5,r29,r29
+  82C478A8  7FC6F378             or r6,r30,r30
+  82C478AC  7FE7FB78             or r7,r31,r31
+  82C478B0  4BD56BC9             bl 0x8299e478
+  82C478B4  4BFF7C15             bl 0x82c3f4c8
+LAB_82c478b8:
+  82C478B8  38600001             li r3,0x1
+  82C478BC  38210080             addi r1,r1,0x80
+  82C478C0  484DA16C             b 0x83121a2c
 
 ; 82C478C8  ?Session_EveryoneLeaveSessionSuccess@@YA_NPAUTaskRecord@@@Z  (line unknown)
   82C478C8  7D8802A6             mfspr r12,LR

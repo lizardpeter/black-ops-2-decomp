@@ -13,6 +13,26 @@
   83068BA4  396B0020             addi r11,r11,0x20
   83068BA8  55651838             rlwinm r5,r11,0x3,0x0,0x1c
   83068BAC  480B8265             bl 0x83120e10
+  83068BB0  897F2EB5             lbz r11,0x2eb5(r31)
+  83068BB4  38800000             li r4,0x0
+  83068BB8  396B0020             addi r11,r11,0x20
+  83068BBC  387F2B14             addi r3,r31,0x2b14
+  83068BC0  55651838             rlwinm r5,r11,0x3,0x0,0x1c
+  83068BC4  480B824D             bl 0x83120e10
+  83068BC8  38A000F9             li r5,0xf9
+  83068BCC  38800000             li r4,0x0
+  83068BD0  387F0CB8             addi r3,r31,0xcb8
+  83068BD4  480B823D             bl 0x83120e10
+  83068BD8  38A000F9             li r5,0xf9
+  83068BDC  38800000             li r4,0x0
+  83068BE0  387F2DB4             addi r3,r31,0x2db4
+  83068BE4  480B822D             bl 0x83120e10
+  83068BE8  7DCE7378             or r14,r14,r14
+  83068BEC  38210060             addi r1,r1,0x60
+  83068BF0  8181FFF8             lwz r12,-0x8(r1)
+  83068BF4  7D8803A6             mtspr LR,r12
+  83068BF8  EBE1FFF0             ld r31,-0x10(r1)
+  83068BFC  4E800020             blr
 
 ; 83068C00  ?decoder_misc_init@XCOMPRESS@@YAXPAUt_decoder_context@1@@Z  (line unknown)
   83068C00  7D8802A6             mfspr r12,LR

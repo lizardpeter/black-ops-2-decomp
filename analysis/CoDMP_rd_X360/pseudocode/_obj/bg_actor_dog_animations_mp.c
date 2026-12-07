@@ -359,8 +359,8 @@ void _BG_Dog_GetRunAnimWeights__YAXMAAM00_Z
       fStack00000014 = -0.95;
     }
   }
-  else if (fStack00000014 < (float)0x3f733333) {
-    fStack00000014 = (float)0x3f733333;
+  else if (fStack00000014 < 0.95) {
+    fStack00000014 = 0.95;
   }
   if (fStack00000014 <= 0.0) {
     if (0.0 <= fStack00000014) {

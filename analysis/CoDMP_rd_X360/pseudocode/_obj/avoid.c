@@ -556,13 +556,10 @@ void _AvoidUpdate__YAXPAUAvoid__HM_Z(double param_1,int param_2,int param_3)
 }
 
 
-// 82640A08  Avoid_Init  (line unknown)
+// 82640A08  ?Avoid_Init@@YAXXZ  (line unknown)
 // global g_avoidCount 83e63420 HighGlobal int (4)
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* void __cdecl Avoid_Init(void) */
-
-void Avoid_Init(void)
+void _Avoid_Init__YAXXZ(void)
 
 {
   int local_10;

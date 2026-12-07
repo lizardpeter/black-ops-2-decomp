@@ -2,11 +2,29 @@
 
 // 82C8E678  ?R_SetCodeConstantFromVec4@@YAXPAUGfxCmdBufSourceState@@IABTvec4_t@@@Z  (line unknown)
 
-void _R_SetCodeConstantFromVec4__YAXPAUGfxCmdBufSourceState__IABTvec4_t___Z(void)
+void _R_SetCodeConstantFromVec4__YAXPAUGfxCmdBufSourceState__IABTvec4_t___Z
+               (undefined8 param_1,ulonglong param_2,undefined4 *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined8 in_r0;
+  int iVar1;
+  char cVar2;
+  undefined4 *puVar3;
+  
+  iVar1 = __savegprlr_29();
+  if ((0xd3 < (param_2 & 0xffffffff)) &&
+     (cVar2 = Assert_MyHandler(0xffffffff8221adf0,0x6a3,0,0xffffffff8221ad64,0xffffffff8221ada8,
+                               param_2,0xd4), cVar2 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  puVar3 = (undefined4 *)(((int)param_2 + 0x80) * 0x10 + iVar1);
+  *puVar3 = *param_3;
+  puVar3[1] = param_3[1];
+  puVar3[2] = param_3[2];
+  puVar3[3] = param_3[3];
+  _R_DirtyCodeConstant__YAXPAUGfxCmdBufSourceState__I_Z(iVar1,param_2);
+  __restgprlr_29();
+  return;
 }
 
 
@@ -41,26 +59,22 @@ void _R_InitShaderConstantSet__YAXPAUShaderConstantSet___Z(int param_1)
 }
 
 
-// 82C8E7D0  R_ShutdownShaderConstantSet  (line unknown)
+// 82C8E7D0  ?R_ShutdownShaderConstantSet@@YAXPAUShaderConstantSet@@@Z  (line unknown)
 
-/* void __cdecl R_ShutdownShaderConstantSet(struct ShaderConstantSet *) */
-
-void R_ShutdownShaderConstantSet(ShaderConstantSet *param_1)
+void _R_ShutdownShaderConstantSet__YAXPAUShaderConstantSet___Z(int param_1)
 
 {
-  param_1[0x77] = (ShaderConstantSet)0x0;
+  *(undefined1 *)(param_1 + 0x77) = 0;
   return;
 }
 
 
-// 82C8E7E0  R_ShaderConstantSetIsUsed  (line unknown)
+// 82C8E7E0  ?R_ShaderConstantSetIsUsed@@YA_NPBUShaderConstantSet@@@Z  (line unknown)
 
-/* bool __cdecl R_ShaderConstantSetIsUsed(struct ShaderConstantSet const *) */
-
-bool R_ShaderConstantSetIsUsed(ShaderConstantSet *param_1)
+bool _R_ShaderConstantSetIsUsed__YA_NPBUShaderConstantSet___Z(int param_1)
 
 {
-  return (bool)('\x01' - (param_1[0x77] == (ShaderConstantSet)0x0));
+  return *(char *)(param_1 + 0x77) != '\0';
 }
 
 
@@ -160,25 +174,25 @@ int _R_GetConstantIndex__YAHPBUShaderConstantSet__PBD_Z(int param_1,undefined8 p
 }
 
 
-// 82C8EA30  R_SetShaderConstantSetValue  (line unknown)
+// 82C8EA30  ?R_SetShaderConstantSetValue@@YA_NPAUShaderConstantSet@@HABTvec4_t@@@Z  (line unknown)
 
-/* bool __cdecl R_SetShaderConstantSetValue(struct ShaderConstantSet *,int,union vec4_t const &) */
-
-bool R_SetShaderConstantSetValue(ShaderConstantSet *param_1,int param_2,vec4_t *param_3)
+undefined8
+_R_SetShaderConstantSetValue__YA_NPAUShaderConstantSet__HABTvec4_t___Z
+          (int param_1,uint param_2,undefined4 *param_3)
 
 {
-  ShaderConstantSet *pSVar1;
+  undefined4 *puVar1;
   
-  if (((-1 < param_2) && (param_2 < 7)) &&
-     (((uint)(byte)param_1[0x77] & 1 << (param_2 & 0x3fU)) != 0)) {
-    pSVar1 = param_1 + param_2 * 0x10;
-    *(undefined4 *)pSVar1 = *(undefined4 *)param_3;
-    *(undefined4 *)(pSVar1 + 4) = *(undefined4 *)(param_3 + 4);
-    *(undefined4 *)(pSVar1 + 8) = *(undefined4 *)(param_3 + 8);
-    *(undefined4 *)(pSVar1 + 0xc) = *(undefined4 *)(param_3 + 0xc);
-    return true;
+  if (((-1 < (int)param_2) && ((int)param_2 < 7)) &&
+     (((uint)*(byte *)(param_1 + 0x77) & 1 << (param_2 & 0x3f)) != 0)) {
+    puVar1 = (undefined4 *)(param_2 * 0x10 + param_1);
+    *puVar1 = *param_3;
+    puVar1[1] = param_3[1];
+    puVar1[2] = param_3[2];
+    puVar1[3] = param_3[3];
+    return 1;
   }
-  return false;
+  return 0;
 }
 
 
@@ -220,19 +234,19 @@ _R_SetShaderConstantSetValueX__YA_NPAUShaderConstantSet__HM_Z
 }
 
 
-// 82C8EB28  R_SetShaderConstantSetValueY  (line unknown)
+// 82C8EB28  ?R_SetShaderConstantSetValueY@@YA_NPAUShaderConstantSet@@HM@Z  (line unknown)
 
-/* bool __cdecl R_SetShaderConstantSetValueY(struct ShaderConstantSet *,int,float) */
-
-bool R_SetShaderConstantSetValueY(ShaderConstantSet *param_1,int param_2,float param_3)
+undefined8
+_R_SetShaderConstantSetValueY__YA_NPAUShaderConstantSet__HM_Z
+          (double param_1,int param_2,uint param_3)
 
 {
-  if (((-1 < param_2) && (param_2 < 7)) &&
-     (((uint)(byte)param_1[0x77] & 1 << (param_2 & 0x3fU)) != 0)) {
-    *(float *)(param_1 + param_2 * 0x10 + 4) = param_3;
-    return true;
+  if (((-1 < (int)param_3) && ((int)param_3 < 7)) &&
+     (((uint)*(byte *)(param_2 + 0x77) & 1 << (param_3 & 0x3f)) != 0)) {
+    *(float *)(param_3 * 0x10 + param_2 + 4) = (float)param_1;
+    return 1;
   }
-  return false;
+  return 0;
 }
 
 
@@ -252,39 +266,94 @@ _R_SetShaderConstantSetValueZ__YA_NPAUShaderConstantSet__HM_Z
 }
 
 
-// 82C8EBB8  R_SetShaderConstantSetValueW  (line unknown)
+// 82C8EBB8  ?R_SetShaderConstantSetValueW@@YA_NPAUShaderConstantSet@@HM@Z  (line unknown)
 
-/* bool __cdecl R_SetShaderConstantSetValueW(struct ShaderConstantSet *,int,float) */
-
-bool R_SetShaderConstantSetValueW(ShaderConstantSet *param_1,int param_2,float param_3)
+undefined8
+_R_SetShaderConstantSetValueW__YA_NPAUShaderConstantSet__HM_Z
+          (double param_1,int param_2,uint param_3)
 
 {
-  if (((-1 < param_2) && (param_2 < 7)) &&
-     (((uint)(byte)param_1[0x77] & 1 << (param_2 & 0x3fU)) != 0)) {
-    *(float *)(param_1 + param_2 * 0x10 + 0xc) = param_3;
-    return true;
+  if (((-1 < (int)param_3) && ((int)param_3 < 7)) &&
+     (((uint)*(byte *)(param_2 + 0x77) & 1 << (param_3 & 0x3f)) != 0)) {
+    *(float *)(param_3 * 0x10 + param_2 + 0xc) = (float)param_1;
+    return 1;
   }
-  return false;
+  return 0;
 }
 
 
 // 82C8EC00  ?RB_ApplyShaderConstantSet@@YAHPAUGfxCmdBufSourceState@@PBUShaderConstantSet@@@Z  (line unknown)
 
-void _RB_ApplyShaderConstantSet__YAHPAUGfxCmdBufSourceState__PBUShaderConstantSet___Z(void)
+void _RB_ApplyShaderConstantSet__YAHPAUGfxCmdBufSourceState__PBUShaderConstantSet___Z
+               (undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_22();
+  undefined1 uVar1;
+  int iVar2;
+  undefined8 in_r0;
+  undefined8 uVar3;
+  int iVar5;
+  char cVar6;
+  ulonglong uVar4;
+  ulonglong uVar7;
+  ulonglong uVar8;
+  int iVar9;
+  
+  uVar3 = __savegprlr_22();
+  if (((param_2 & 0xffffffff) != 0) && (iVar2 = (int)param_2, *(char *)(iVar2 + 0x77) != '\0')) {
+    uVar7 = 0;
+    iVar9 = 0;
+    uVar8 = 1;
+    do {
+      if (((uint)*(byte *)(iVar2 + 0x77) & (uint)uVar8) != 0) {
+        uVar1 = *(undefined1 *)(iVar9 + iVar2 + 0x70);
+        iVar5 = _R_FindScriptableConstantName_BySource__YAPBDE_Z(uVar1);
+        if ((iVar5 == 0) &&
+           (cVar6 = Assert_MyHandler(0xffffffff8222decc,0xea,0,0xffffffff8222de94,0xffffffff8225c6da
+                                    ), cVar6 == '\0')) {
+          trapWord(0x1f,in_r0,0x16);
+        }
+        uVar4 = _R_UpdateCodeConstantFromVec4__YAHPAUGfxCmdBufSourceState__IABTvec4_t___Z
+                          (uVar3,uVar1,param_2);
+        uVar7 = uVar4 | uVar7;
+      }
+      iVar9 = iVar9 + 1;
+      param_2 = param_2 + 0x10;
+      uVar8 = (uVar8 & 0x7fffffff) << 1 | uVar8 >> 0x1f;
+    } while (iVar9 < 7);
+    __restgprlr_22(uVar7);
+    return;
+  }
+  __restgprlr_22(0);
+  return;
 }
 
 
 // 82C8ECE0  ?XModelDrawSurf_EncodeIndex@@YAXPATGfxDrawSurf@@I@Z  (line unknown)
 
-void _XModelDrawSurf_EncodeIndex__YAXPATGfxDrawSurf__I_Z(void)
+void _XModelDrawSurf_EncodeIndex__YAXPATGfxDrawSurf__I_Z(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  undefined8 in_r0;
+  ulonglong *puVar1;
+  char cVar2;
+  ulonglong uVar3;
+  
+  puVar1 = (ulonglong *)__savegprlr_28();
+  uVar3 = *puVar1 >> 0x34 & 0xf;
+  if (((uVar3 < 5) || (8 < uVar3)) &&
+     (cVar2 = Assert_MyHandler(0xffffffff8222decc,0x111,0,0xffffffff8222df30,0xffffffff8225c6da),
+     cVar2 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if (((*puVar1 & 0x1fc0000) != 0) &&
+     (cVar2 = Assert_MyHandler(0xffffffff8222decc,0x11d,0,0xffffffff8222df00,0xffffffff8225c6da),
+     cVar2 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  *puVar1 = (param_2 & 0x7f) << 0x12 | *puVar1 & 0x1ff0000 | *puVar1 & 0xfffffffffe00ffff;
+  __restgprlr_28();
+  return;
 }
 
 
@@ -330,17 +399,15 @@ void _RB_ApplyShaderConstantSet__YAXPAUGfxCmdBufSourceState__PBTGfxDrawSurf___Z(
 }
 
 
-// 82C8EEB8  RB_DrawSurf_Uses_ShaderConstantSet  (line unknown)
+// 82C8EEB8  ?RB_DrawSurf_Uses_ShaderConstantSet@@YAHPBTGfxDrawSurf@@@Z  (line unknown)
 
-/* int __cdecl RB_DrawSurf_Uses_ShaderConstantSet(union GfxDrawSurf const *) */
-
-int RB_DrawSurf_Uses_ShaderConstantSet(GfxDrawSurf *param_1)
+undefined8 _RB_DrawSurf_Uses_ShaderConstantSet__YAHPBTGfxDrawSurf___Z(ulonglong *param_1)
 
 {
   ulonglong uVar1;
   
-  uVar1 = *(ulonglong *)param_1 >> 0x34 & 0xf;
-  if (((4 < uVar1) && (uVar1 < 9)) && ((*(ulonglong *)param_1 >> 0x12 & 0x7f) != 0)) {
+  uVar1 = *param_1 >> 0x34 & 0xf;
+  if (((4 < uVar1) && (uVar1 < 9)) && ((*param_1 >> 0x12 & 0x7f) != 0)) {
     return 1;
   }
   return 0;
@@ -417,51 +484,123 @@ void _R_XModelDrawSurfEncodeShaderConstantSet__YAXPATGfxDrawSurf__I_Z
 }
 
 
-// 82C8F070  R_ShaderConstantSet_CopyToFrontEndDataOut  (line unknown)
+// 82C8F070  ?R_ShaderConstantSet_CopyToFrontEndDataOut@@YAIPBUShaderConstantSet@@@Z  (line unknown)
 
-/* unsigned int __cdecl R_ShaderConstantSet_CopyToFrontEndDataOut(struct ShaderConstantSet const *)
-    */
-
-uint R_ShaderConstantSet_CopyToFrontEndDataOut(ShaderConstantSet *param_1)
+void _R_ShaderConstantSet_CopyToFrontEndDataOut__YAIPBUShaderConstantSet___Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29(param_1);
+  undefined8 in_r0;
+  int iVar1;
+  char cVar2;
+  
+  iVar1 = __savegprlr_29();
+  if (iVar1 == 0) {
+    cVar2 = Assert_MyHandler(0xffffffff8222decc,0x186,0,0xffffffff8222e0cc,0xffffffff8225c6da);
+    if (cVar2 == '\0') {
+      trapWord(0x1f,in_r0,0x16);
+    }
+  }
+  if (*(char *)(iVar1 + 0x77) == '\0') {
+    cVar2 = Assert_MyHandler(0xffffffff8222decc,0x187,0,0xffffffff8222e23c,0xffffffff8225c6da);
+    if (cVar2 == '\0') {
+      trapWord(0x1f,in_r0,0x16);
+    }
+  }
+  _CopyShaderConstantSetToBackendData__YAIPBUShaderConstantSet___Z(iVar1);
+  __restgprlr_29();
+  return;
 }
 
 
-// 82C8F110  R_ShaderConstantSet_FromFrontEndDataOut  (line unknown)
+// 82C8F110  ?R_ShaderConstantSet_FromFrontEndDataOut@@YAPBUShaderConstantSet@@I@Z  (line unknown)
 // global frontEndDataOut 8511e400 HighGlobal GfxBackEndData * (4)
-// ptradd PTRADD 8511e400 -1 1
 
-/* struct ShaderConstantSet const * __cdecl R_ShaderConstantSet_FromFrontEndDataOut(unsigned int) */
-
-ShaderConstantSet * R_ShaderConstantSet_FromFrontEndDataOut(uint param_1)
+longlong _R_ShaderConstantSet_FromFrontEndDataOut__YAPBUShaderConstantSet__I_Z(ulonglong param_1)
 
 {
   undefined8 in_r0;
   char cVar1;
   
-  if ((0x7f < param_1) &&
+  if ((0x7f < (param_1 & 0xffffffff)) &&
      (cVar1 = Assert_MyHandler(0xffffffff8222decc,400,0,0xffffffff8222e260,0xffffffff8222e360,
                                param_1,0x80), cVar1 == '\0')) {
     trapWord(0x1f,in_r0,0x16);
   }
-  if (param_1 == 0) {
-    return (ShaderConstantSet *)0x0;
+  if ((param_1 & 0xffffffff) == 0) {
+    return 0;
   }
-  return (ShaderConstantSet *)(frontEndDataOut + param_1 * 0x78 + 0xdfbe8);
+  return param_1 * 0x78 + ZEXT48(frontEndDataOut) + 0xdfbe8;
 }
 
 
 // 82C8F1B8  ?RB_SaveCurrentShaderConstantSetValues@@YAXPAUShaderConstantSet@@PAUGfxCmdBufSourceState@@PBU1@@Z  (line unknown)
 
 void _RB_SaveCurrentShaderConstantSetValues__YAXPAUShaderConstantSet__PAUGfxCmdBufSourceState__PBU1__Z
-               (void)
+               (undefined8 param_1,int param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  byte bVar1;
+  undefined4 *puVar2;
+  undefined4 *puVar3;
+  
+  puVar2 = (undefined4 *)__savegprlr_28();
+  *(undefined1 *)((int)puVar2 + 0x77) = 0;
+  if (((param_3 & 0xffffffff) != 0) && (*(char *)((int)param_3 + 0x77) != '\0')) {
+    XMemCpy(puVar2 + 0x1c,param_3 + 0x70,7);
+    bVar1 = *(byte *)((int)param_3 + 0x77);
+    *(byte *)((int)puVar2 + 0x77) = bVar1;
+    if ((bVar1 & 1) != 0) {
+      puVar3 = (undefined4 *)((*(byte *)(puVar2 + 0x1c) + 0x80) * 0x10 + param_2);
+      *puVar2 = *puVar3;
+      puVar2[1] = puVar3[1];
+      puVar2[2] = puVar3[2];
+      puVar2[3] = puVar3[3];
+    }
+    if ((*(byte *)((int)puVar2 + 0x77) & 2) != 0) {
+      puVar3 = (undefined4 *)((*(byte *)((int)puVar2 + 0x71) + 0x80) * 0x10 + param_2);
+      puVar2[4] = *puVar3;
+      puVar2[5] = puVar3[1];
+      puVar2[6] = puVar3[2];
+      puVar2[7] = puVar3[3];
+    }
+    if ((*(byte *)((int)puVar2 + 0x77) & 4) != 0) {
+      puVar3 = (undefined4 *)((*(byte *)((int)puVar2 + 0x72) + 0x80) * 0x10 + param_2);
+      puVar2[8] = *puVar3;
+      puVar2[9] = puVar3[1];
+      puVar2[10] = puVar3[2];
+      puVar2[0xb] = puVar3[3];
+    }
+    if ((*(byte *)((int)puVar2 + 0x77) & 8) != 0) {
+      puVar3 = (undefined4 *)((*(byte *)((int)puVar2 + 0x73) + 0x80) * 0x10 + param_2);
+      puVar2[0xc] = *puVar3;
+      puVar2[0xd] = puVar3[1];
+      puVar2[0xe] = puVar3[2];
+      puVar2[0xf] = puVar3[3];
+    }
+    if ((*(byte *)((int)puVar2 + 0x77) & 0x10) != 0) {
+      puVar3 = (undefined4 *)((*(byte *)(puVar2 + 0x1d) + 0x80) * 0x10 + param_2);
+      puVar2[0x10] = *puVar3;
+      puVar2[0x11] = puVar3[1];
+      puVar2[0x12] = puVar3[2];
+      puVar2[0x13] = puVar3[3];
+    }
+    if ((*(byte *)((int)puVar2 + 0x77) & 0x20) != 0) {
+      puVar3 = (undefined4 *)((*(byte *)((int)puVar2 + 0x75) + 0x80) * 0x10 + param_2);
+      puVar2[0x14] = *puVar3;
+      puVar2[0x15] = puVar3[1];
+      puVar2[0x16] = puVar3[2];
+      puVar2[0x17] = puVar3[3];
+    }
+    if ((*(byte *)((int)puVar2 + 0x77) & 0x40) != 0) {
+      puVar3 = (undefined4 *)((*(byte *)((int)puVar2 + 0x76) + 0x80) * 0x10 + param_2);
+      puVar2[0x18] = *puVar3;
+      puVar2[0x19] = puVar3[1];
+      puVar2[0x1a] = puVar3[2];
+      puVar2[0x1b] = puVar3[3];
+    }
+  }
+  __restgprlr_28();
+  return;
 }
 
 
@@ -484,52 +623,214 @@ __0ScopedShaderConstantSetUndo__QAA_PAUGfxCmdBufSourceState__PBUShaderConstantSe
 }
 
 
-// 82C8F420  ~ScopedShaderConstantSetUndo  (line unknown)
+// 82C8F420  ??1ScopedShaderConstantSetUndo@@QAA@XZ  (line unknown)
 
-/* public: __cdecl ScopedShaderConstantSetUndo::~ScopedShaderConstantSetUndo(void) */
-
-void __thiscall
-ScopedShaderConstantSetUndo::~ScopedShaderConstantSetUndo(ScopedShaderConstantSetUndo *this)
+void __1ScopedShaderConstantSetUndo__QAA_XZ(undefined4 *param_1)
 
 {
   _RB_ApplyShaderConstantSet__YAHPAUGfxCmdBufSourceState__PBUShaderConstantSet___Z
-            (*(undefined4 *)this,(longlong)(int)this + 4);
+            (*param_1,param_1 + 1);
   return;
 }
 
 
-// 82C8F430  R_ShaderConstantShowDebug  (line unknown)
+// 82C8F430  ?R_ShaderConstantShowDebug@@YAXABTvec3_t@@0MPBUShaderConstantSet@@@Z  (line unknown)
+// global r_shader_constant_set_debug_range 8509fda4 HighGlobal dvar_t * (4)
+// global DAT_82ec2600 82ec2600 HighGlobal float (4)
+// global frontEndDataOut 8511e400 HighGlobal GfxBackEndData * (4)
 
-/* void __cdecl R_ShaderConstantShowDebug(union vec3_t const &,union vec3_t const &,float,struct
-   ShaderConstantSet const *) */
-
-void R_ShaderConstantShowDebug
-               (vec3_t *param_1,vec3_t *param_2,float param_3,ShaderConstantSet *param_4)
+void _R_ShaderConstantShowDebug__YAXABTvec3_t__0MPBUShaderConstantSet___Z
+               (undefined8 param_1,float *param_2,undefined8 param_3,ulonglong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_14((double)param_3,param_1,param_2,param_4);
+  float fVar1;
+  float fVar2;
+  float fVar3;
+  uint uVar4;
+  float *pfVar6;
+  ulonglong uVar5;
+  uint uVar7;
+  ulonglong uVar8;
+  int iVar9;
+  float *pfVar10;
+  double dVar11;
+  double extraout_f1;
+  double dVar12;
+  double dVar13;
+  float local_350;
+  float local_34c;
+  float local_348;
+  float *local_344;
+  undefined1 local_340 [4];
+  undefined4 local_33c;
+  undefined4 local_338;
+  undefined4 local_334;
+  undefined4 local_32c [8];
+  undefined4 local_30c;
+  undefined4 local_308;
+  undefined4 local_304;
+  undefined4 local_2fc;
+  undefined4 local_2f8;
+  undefined4 local_2f4;
+  undefined4 local_2ec;
+  undefined4 local_2e8;
+  undefined4 local_2e4;
+  undefined4 uStack_2e0;
+  undefined4 uStack_2dc;
+  undefined4 uStack_2d8;
+  undefined4 uStack_2d4;
+  undefined4 local_2cc;
+  undefined4 local_2c8;
+  undefined4 local_2c4;
+  undefined4 local_2bc;
+  undefined4 local_2b8;
+  undefined4 local_2b4;
+  char acStack_2b0 [688];
+  
+  pfVar6 = (float *)__savegprlr_14();
+  uVar7 = (uint)param_4;
+  if ((param_4 & 0xffffffff) != 0) {
+    dVar11 = extraout_f1;
+    dVar12 = (double)_Dvar_GetFloat__YAMPBUdvar_t___Z(r_shader_constant_set_debug_range);
+    dVar13 = 0.0;
+    if (0.0 < dVar12) {
+      fVar3 = param_2[2] - pfVar6[2];
+      fVar1 = param_2[1] - pfVar6[1];
+      fVar2 = *param_2 - *pfVar6;
+      if (fVar2 * fVar2 + fVar1 * fVar1 + fVar3 * fVar3 <= (float)(dVar12 * dVar12)) {
+        local_344 = (float *)&DAT_82ec25fc;
+        local_34c = (float)((double)DAT_82ec2600 + dVar11) * 0.0;
+        local_348 = param_2[2] + (float)((double)DAT_82ec2600 + dVar11);
+        local_32c[0] = 0;
+        local_350 = local_34c + *param_2;
+        local_34c = local_34c + param_2[1];
+        local_32c[2] = 0x3f800000;
+        local_32c[1] = 0x3f800000;
+        local_32c[4] = 0x3f800000;
+        local_32c[5] = 0;
+        local_32c[6] = 0x3f800000;
+        local_30c = 0;
+        local_308 = 0x3f800000;
+        local_304 = 0x3f800000;
+        local_2fc = 0x3f800000;
+        local_2f8 = 0x3f800000;
+        local_2f4 = 0x3f800000;
+        local_2ec = 0x3f800000;
+        local_2e4 = 0x3f800000;
+        local_2e8 = 0x3f800000;
+        uVar4 = uVar7 >> 1 & 0x70;
+        local_2c4 = 0x3f800000;
+        uStack_2e0 = 0x3f800000;
+        local_2b4 = 0x3f800000;
+        uStack_2dc = 0x3f333333;
+        uStack_2d8 = 0;
+        uStack_2d4 = 0x3f800000;
+        local_2cc = 0;
+        local_2c8 = 0;
+        local_2bc = 0x3f800000;
+        local_2b8 = 0;
+        local_33c = *(undefined4 *)((int)local_32c + uVar4);
+        local_338 = *(undefined4 *)((int)local_32c + uVar4 + 4);
+        local_334 = *(undefined4 *)((int)local_32c + uVar4 + 8);
+        _R_AddDebugLine__YAXPAUDebugGlobals__ABTvec3_t__1ABTvec4_t__H_Z
+                  (ZEXT48(frontEndDataOut) + 0xf12e8,param_2,&local_350,local_340,0);
+        pfVar6 = local_344;
+        iVar9 = 0;
+        uVar8 = 1;
+        pfVar10 = (float *)(uVar7 + 8);
+        do {
+          if (((uint)*(byte *)(uVar7 + 0x77) & (uint)uVar8) != 0) {
+            uVar5 = _R_FindScriptableConstantName_BySource__YAPBDE_Z
+                              (*(undefined1 *)(iVar9 + uVar7 + 0x70));
+            if ((uVar5 & 0xffffffff) != 0) {
+              _snprintf(acStack_2b0,0x200,"%s %.1f %.1f %.1f %.1f",uVar5,(double)pfVar10[-2],
+                        (double)pfVar10[-1],(double)*pfVar10,(double)pfVar10[1]);
+              _R_AddDebugString__YAXPAUDebugGlobals__ABTvec3_t__ABTvec4_t__MPBD_Z
+                        ((double)pfVar6[-1],ZEXT48(frontEndDataOut) + 0xf12e8,&local_350,local_340);
+              dVar11 = -(double)*pfVar6;
+              fVar1 = (float)(dVar11 * dVar13);
+              local_348 = (float)((double)local_348 + dVar11);
+              local_350 = fVar1 + local_350;
+              local_34c = fVar1 + local_34c;
+            }
+          }
+          iVar9 = iVar9 + 1;
+          pfVar10 = pfVar10 + 4;
+          uVar8 = (uVar8 & 0x7fffffff) << 1 | uVar8 >> 0x1f;
+        } while (iVar9 < 7);
+      }
+    }
+  }
+  __restgprlr_14();
+  return;
 }
 
 
-// 82C8F7C8  R_MapShaderConstantSet  (line unknown)
+// 82C8F7C8  ?R_MapShaderConstantSet@@YA_NPAUShaderConstantSet@@HPBD@Z  (line unknown)
 
-/* bool __cdecl R_MapShaderConstantSet(struct ShaderConstantSet *,int,char const *) */
-
-bool R_MapShaderConstantSet(ShaderConstantSet *param_1,int param_2,char *param_3)
+void _R_MapShaderConstantSet__YA_NPAUShaderConstantSet__HPBD_Z
+               (undefined8 param_1,uint param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29(param_1,param_2,param_3);
+  undefined8 in_r0;
+  int iVar2;
+  char cVar3;
+  undefined8 uVar1;
+  undefined1 local_30 [48];
+  
+  iVar2 = __savegprlr_29();
+  if ((-1 < (int)param_2) && ((int)param_2 < 7)) {
+    cVar3 = _R_FindScriptableConstantSource_ByName__YA_NPBDAAE_Z(param_3,local_30);
+    if (cVar3 != '\0') {
+      uVar1 = _R_GetConstantIndex__YAHPBUShaderConstantSet__PBD_Z(iVar2,param_3);
+      if ((-1 < (int)(uint)uVar1) && ((uint)uVar1 != param_2)) {
+        uVar1 = _va__YAPADPBDZZ(0xffffffff8222e404,param_3,uVar1);
+        cVar3 = Assert_MyHandler(0xffffffff8222decc,0x4f,0,0xffffffff8222e3dc,0xffffffff82002960,
+                                 uVar1);
+        if (cVar3 == '\0') {
+          trapWord(0x1f,in_r0,0x16);
+        }
+      }
+      *(undefined1 *)(iVar2 + param_2 + 0x70) = local_30[0];
+      *(byte *)(iVar2 + 0x77) = (byte)(1 << (param_2 & 0x3f)) | *(byte *)(iVar2 + 0x77);
+      __restgprlr_29(1);
+      return;
+    }
+  }
+  __restgprlr_29(0);
+  return;
 }
 
 
 // 82C8F8B0  ?R_AllocShaderConstantSet@@YAHPAUShaderConstantSet@@PBD@Z  (line unknown)
 
-void _R_AllocShaderConstantSet__YAHPAUShaderConstantSet__PBD_Z(void)
+void _R_AllocShaderConstantSet__YAHPAUShaderConstantSet__PBD_Z
+               (undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  int iVar2;
+  longlong lVar1;
+  
+  iVar2 = __savegprlr_29();
+  lVar1 = _R_GetConstantIndex__YAHPBUShaderConstantSet__PBD_Z();
+  if ((int)lVar1 < 0) {
+    lVar1 = 0;
+    do {
+      if ((1 << ((uint)lVar1 & 0x3f) & (uint)*(byte *)(iVar2 + 0x77)) == 0) {
+        if (-1 < (int)(uint)lVar1) {
+          _R_MapShaderConstantSet__YA_NPAUShaderConstantSet__HPBD_Z(iVar2,lVar1,param_2);
+          __restgprlr_29(lVar1);
+          return;
+        }
+        goto LAB_82c8f8fc;
+      }
+      lVar1 = lVar1 + 1;
+    } while ((int)lVar1 < 7);
+    lVar1 = -1;
+LAB_82c8f8fc:
+    _R_WarnOncePerFrame__YAXW4GfxWarningType__ZZ(0x2e,param_2);
+  }
+  __restgprlr_29(lVar1);
+  return;
 }
 

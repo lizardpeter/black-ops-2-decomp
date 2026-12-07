@@ -1363,7 +1363,7 @@ LAB_826409f4:
   826409FC  7D8803A6             mtspr LR,r12
   82640A00  4E800020             blr
 
-; 82640A08  Avoid_Init  (line unknown)
+; 82640A08  ?Avoid_Init@@YAXXZ  (line unknown)
   82640A08  3D6083E6             lis r11,-0x7c1a
   82640A0C  39400000             li r10,0x0
   82640A10  914B3420             stw r10,0x3420(r11)

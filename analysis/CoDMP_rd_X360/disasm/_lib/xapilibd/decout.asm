@@ -3,3 +3,64 @@
 ; 8306A698  ?copy_data_to_output@XCOMPRESS@@YAXPAUt_decoder_context@1@JPBE@Z  (line unknown)
   8306A698  7D8802A6             mfspr r12,LR
   8306A69C  480B7339             bl 0x831219d4
+  8306A6A0  9421FF80             stwu r1,-0x80(r1)
+  8306A6A4  7C7D1B78             or r29,r3,r3
+  8306A6A8  7C9E2378             or r30,r4,r4
+  8306A6AC  7CBC2B78             or r28,r5,r5
+  8306A6B0  7DAD6B78             or r13,r13,r13
+  8306A6B4  83FD2B0C             lwz r31,0x2b0c(r29)
+  8306A6B8  2B1F0000             cmplwi cr6,r31,0x0
+  8306A6BC  419A00A4             beq cr6,0x8306a760
+  8306A6C0  3D600000             lis r11,0x0
+  8306A6C4  616B8000             ori r11,r11,0x8000
+  8306A6C8  7F1E5800             cmpw cr6,r30,r11
+  8306A6CC  40990018             ble cr6,0x8306a6e4
+  8306A6D0  3D608222             lis r11,-0x7dde
+  8306A6D4  3D40821E             lis r10,-0x7de2
+  8306A6D8  388BE3D0             subi r4,r11,0x1c30
+  8306A6DC  386A79E0             addi r3,r10,0x79e0
+  8306A6E0  4BFF3AA1             bl 0x8305e180
+LAB_8306a6e4:
+  8306A6E4  817D2EBC             lwz r11,0x2ebc(r29)
+  8306A6E8  2B0B0000             cmplwi cr6,r11,0x0
+  8306A6EC  419A0014             beq cr6,0x8306a700
+  8306A6F0  817D2EC4             lwz r11,0x2ec4(r29)
+  8306A6F4  3B600001             li r27,0x1
+  8306A6F8  2B0B8000             cmplwi cr6,r11,0x8000
+  8306A6FC  41980008             blt cr6,0x8306a704
+LAB_8306a700:
+  8306A700  3B600000             li r27,0x0
+LAB_8306a704:
+  8306A704  897D2FE4             lbz r11,0x2fe4(r29)
+  8306A708  7FC5F378             or r5,r30,r30
+  8306A70C  7F84E378             or r4,r28,r28
+  8306A710  280B0000             cmplwi r11,0x0
+  8306A714  41820010             beq 0x8306a724
+  8306A718  2F1B0000             cmpwi cr6,r27,0x0
+  8306A71C  419A0050             beq cr6,0x8306a76c
+  8306A720  83FD2FE8             lwz r31,0x2fe8(r29)
+LAB_8306a724:
+  8306A724  7FE3FB78             or r3,r31,r31
+  8306A728  4BFE41E1             bl 0x8304e908
+LAB_8306a72c:
+  8306A72C  2F1B0000             cmpwi cr6,r27,0x0
+  8306A730  419A0030             beq cr6,0x8306a760
+  8306A734  7FC5F378             or r5,r30,r30
+  8306A738  7FE4FB78             or r4,r31,r31
+  8306A73C  7FA3EB78             or r3,r29,r29
+  8306A740  4BFFE6D9             bl 0x83068e18
+  8306A744  897D2FE4             lbz r11,0x2fe4(r29)
+  8306A748  280B0000             cmplwi r11,0x0
+  8306A74C  41820014             beq 0x8306a760
+  8306A750  7FC5F378             or r5,r30,r30
+  8306A754  807D2B0C             lwz r3,0x2b0c(r29)
+  8306A758  7FE4FB78             or r4,r31,r31
+  8306A75C  4BFE404D             bl 0x8304e7a8
+LAB_8306a760:
+  8306A760  7DCE7378             or r14,r14,r14
+  8306A764  38210080             addi r1,r1,0x80
+  8306A768  480B72BC             b 0x83121a24
+LAB_8306a76c:
+  8306A76C  7FE3FB78             or r3,r31,r31
+  8306A770  4BFE4039             bl 0x8304e7a8
+  8306A774  4BFFFFB8             b 0x8306a72c

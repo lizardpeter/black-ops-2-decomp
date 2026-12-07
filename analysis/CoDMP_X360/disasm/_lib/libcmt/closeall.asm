@@ -3,3 +3,53 @@
 ; 82D13258  _fcloseall  (line unknown)
   82D13258  7D8802A6             mfspr r12,LR
   82D1325C  4BFED7D5             bl 0x82d00a30
+  82D13260  3BE1FF70             subi r31,r1,0x90
+  82D13264  9421FF70             stwu r1,-0x90(r1)
+  82D13268  3B400000             li r26,0x0
+  82D1326C  38600001             li r3,0x1
+  82D13270  935F0050             stw r26,0x50(r31)
+  82D13274  480003BD             bl 0x82d13630
+  82D13278  7D084378             or r8,r8,r8
+  82D1327C  3B800003             li r28,0x3
+  82D13280  3FA0853C             lis r29,-0x7ac4
+  82D13284  3F60853C             lis r27,-0x7ac4
+LAB_82d13288:
+  82D13288  939F0054             stw r28,0x54(r31)
+  82D1328C  817BA054             lwz r11,-0x5fac(r27)
+  82D13290  7F1C5800             cmpw cr6,r28,r11
+  82D13294  4098006C             bge cr6,0x82d13300
+  82D13298  817DA050             lwz r11,-0x5fb0(r29)
+  82D1329C  579E103A             rlwinm r30,r28,0x2,0x0,0x1d
+  82D132A0  7D5E582E             lwzx r10,r30,r11
+  82D132A4  2B0A0000             cmplwi cr6,r10,0x0
+  82D132A8  419A004C             beq cr6,0x82d132f4
+  82D132AC  5543003E             rlwinm r3,r10,0x0,0x0,0x1f
+  82D132B0  8163000C             lwz r11,0xc(r3)
+  82D132B4  716B0083             andi. r11,r11,0x83
+  82D132B8  2C0B0000             cmpwi r11,0x0
+  82D132BC  41820018             beq 0x82d132d4
+  82D132C0  4BFF2C41             bl 0x82d05f00
+  82D132C4  2F03FFFF             cmpwi cr6,r3,-0x1
+  82D132C8  419A000C             beq cr6,0x82d132d4
+  82D132CC  3B5A0001             addi r26,r26,0x1
+  82D132D0  935F0050             stw r26,0x50(r31)
+LAB_82d132d4:
+  82D132D4  2F1C0014             cmpwi cr6,r28,0x14
+  82D132D8  4198001C             blt cr6,0x82d132f4
+  82D132DC  817DA050             lwz r11,-0x5fb0(r29)
+  82D132E0  7C7E582E             lwzx r3,r30,r11
+  82D132E4  4BFF1A05             bl 0x82d04ce8
+  82D132E8  817DA050             lwz r11,-0x5fb0(r29)
+  82D132EC  39400000             li r10,0x0
+  82D132F0  7D5E592E             stwx r10,r30,r11
+LAB_82d132f4:
+  82D132F4  7D084378             or r8,r8,r8
+  82D132F8  3B9C0001             addi r28,r28,0x1
+  82D132FC  4BFFFF8C             b 0x82d13288
+LAB_82d13300:
+  82D13300  7D084378             or r8,r8,r8
+  82D13304  399F0090             addi r12,r31,0x90
+  82D13308  48000011             bl 0x82d13318
+  82D1330C  807F0050             lwz r3,0x50(r31)
+  82D13310  383F0090             addi r1,r31,0x90
+  82D13314  4BFED76C             b 0x82d00a80

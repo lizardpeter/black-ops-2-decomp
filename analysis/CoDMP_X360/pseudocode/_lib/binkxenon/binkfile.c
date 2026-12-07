@@ -19,22 +19,286 @@ undefined8 radseek64(HANDLE param_1,undefined8 param_2,DWORD param_3)
 
 
 // 82D4F5A8  BinkFileReadHeader  (line unknown)
+// global g_bink_context 853b7894 HighGlobal int (4)
 
-void BinkFileReadHeader(void)
+void BinkFileReadHeader(undefined8 param_1,ulonglong param_2,undefined8 param_3,ulonglong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_26();
+  int iVar1;
+  ulonglong uVar2;
+  uint uVar3;
+  int iVar4;
+  uint local_40 [16];
+  
+  iVar1 = __savegprlr_26();
+  if (*(code **)(iVar1 + 0x20) != (code *)0x0) {
+    (**(code **)(iVar1 + 0x20))();
+  }
+  iVar4 = (int)param_2;
+  if ((iVar4 != -1) && ((ulonglong)*(uint *)(iVar1 + 0xa4) != (param_2 & 0xffffffff))) {
+    radseek64(*(undefined4 *)(iVar1 + 0x88),(longlong)iVar4 + *(longlong *)(iVar1 + 0x80),0);
+    *(int *)(iVar1 + 0xa4) = iVar4;
+  }
+  if (g_bink_context != 0) {
+    (**(code **)(g_bink_context + 0x50))
+              (g_bink_context,0,0,0,1,0xffffffff82250734,0x5e,0xffffffff82d65b1c);
+  }
+  ReadFile(*(HANDLE *)(iVar1 + 0x88),(LPVOID)param_3,(DWORD)param_4,local_40,(LPOVERLAPPED)0x0);
+  if (g_bink_context != 0) {
+    (**(code **)(g_bink_context + 0x54))(g_bink_context,0,0,0xffffffff82250734,0x67);
+  }
+  uVar2 = (ulonglong)local_40[0];
+  if (uVar2 != (param_4 & 0xffffffff)) {
+    *(undefined4 *)(iVar1 + 0x40) = 1;
+  }
+  *(uint *)(iVar1 + 0xa4) = *(int *)(iVar1 + 0xa4) + local_40[0];
+  uVar3 = *(int *)(iVar1 + 0x9c) - *(int *)(iVar1 + 0xa4);
+  *(int *)(iVar1 + 0x8c) = *(int *)(iVar1 + 0xa4);
+  if (*(uint *)(iVar1 + 0x60) <= uVar3) {
+    uVar3 = *(uint *)(iVar1 + 0x60);
+  }
+  *(uint *)(iVar1 + 0x68) = uVar3;
+  if (*(code **)(iVar1 + 0x28) != (code *)0x0) {
+    (**(code **)(iVar1 + 0x28))(iVar1);
+    uVar2 = (ulonglong)local_40[0];
+  }
+  if (*(code **)(iVar1 + 0x38) != (code *)0x0) {
+    (**(code **)(iVar1 + 0x38))(param_3);
+    __restgprlr_26(local_40[0]);
+    return;
+  }
+  __restgprlr_26(uVar2);
+  return;
 }
 
 
 // 82D4F748  BinkFileReadFrame  (line unknown)
+// global g_bink_context 853b7894 HighGlobal int (4)
+// global DAT_853be55c 853be55c HighGlobal uint (4)
 
-void BinkFileReadFrame(void)
+void BinkFileReadFrame(undefined8 param_1,ulonglong param_2,ulonglong param_3,longlong param_4,
+                      ulonglong param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_14();
+  bool bVar1;
+  int iVar3;
+  int iVar4;
+  undefined8 uVar2;
+  BOOL BVar5;
+  int iVar6;
+  size_t sVar7;
+  uint uVar8;
+  longlong lVar9;
+  uint *puVar10;
+  int *piVar11;
+  ulonglong uVar12;
+  ulonglong uVar13;
+  uint local_a0;
+  undefined4 local_9c;
+  
+  iVar3 = __savegprlr_14();
+  local_9c = (undefined4)param_4;
+  bVar1 = false;
+  lVar9 = 0;
+  if (*(int *)(iVar3 + 0x40) != 0) {
+    __restgprlr_14(0);
+    return;
+  }
+  if (*(code **)(iVar3 + 0x34) == (code *)0x0) {
+    iVar4 = 0;
+  }
+  else {
+    iVar4 = (**(code **)(iVar3 + 0x34))();
+  }
+  if (g_bink_context != 0) {
+    if ((param_2 & 0xffffffff) < (ulonglong)DAT_853be55c) {
+      (**(code **)(g_bink_context + 0x34))(g_bink_context,0xffffffff82d65b0c,0xffffffff822507b0);
+    }
+    DAT_853be55c = (uint)param_2;
+    if (g_bink_context != 0) {
+      (**(code **)(g_bink_context + 0x50))
+                (g_bink_context,0,0,0,0,0xffffffff82250734,0x97,0xffffffff82d65b08);
+    }
+  }
+  iVar6 = (int)param_3;
+  if ((iVar6 != -1) && ((ulonglong)*(uint *)(iVar3 + 0x8c) != (param_3 & 0xffffffff))) {
+    bVar1 = true;
+    if (g_bink_context != 0) {
+      (**(code **)(g_bink_context + 0x50))
+                (g_bink_context,0,0,0,1,0xffffffff82250734,0xa2,0xffffffff82d65b00);
+    }
+    if (*(code **)(iVar3 + 0x20) != (code *)0x0) {
+      (**(code **)(iVar3 + 0x20))(iVar3);
+    }
+    if (((ulonglong)*(uint *)(iVar3 + 0x8c) < (param_3 & 0xffffffff)) &&
+       ((param_3 & 0xffffffff) <= (ulonglong)*(uint *)(iVar3 + 0xa4))) {
+      local_a0 = iVar6 - *(uint *)(iVar3 + 0x8c);
+      *(int *)(iVar3 + 0x8c) = iVar6;
+      *(uint *)(iVar3 + 0xa8) = *(int *)(iVar3 + 0xa8) + local_a0;
+      *(uint *)(iVar3 + 0x6c) = *(int *)(iVar3 + 0x6c) - local_a0;
+      *(uint *)(iVar3 + 0xa0) = *(int *)(iVar3 + 0xa0) + local_a0;
+      if (*(uint *)(iVar3 + 0x60) <= *(uint *)(iVar3 + 0xa0)) {
+        *(int *)(iVar3 + 0xa0) = *(int *)(iVar3 + 0xa0) - *(int *)(iVar3 + 0x60);
+      }
+    }
+    else {
+      radseek64(*(undefined4 *)(iVar3 + 0x88),(longlong)iVar6 + *(longlong *)(iVar3 + 0x80),0);
+      *(int *)(iVar3 + 0x8c) = iVar6;
+      *(int *)(iVar3 + 0xa4) = iVar6;
+      *(undefined4 *)(iVar3 + 0xa8) = *(undefined4 *)(iVar3 + 0x60);
+      *(undefined4 *)(iVar3 + 0x6c) = 0;
+      *(undefined4 *)(iVar3 + 0xa0) = 0;
+      *(undefined4 *)(iVar3 + 0xac) = *(undefined4 *)(iVar3 + 0x90);
+    }
+    if (g_bink_context != 0) {
+      (**(code **)(g_bink_context + 0x54))(g_bink_context,0,0,0xffffffff82250734,0xc3);
+    }
+  }
+  puVar10 = (uint *)(iVar3 + 0x6c);
+  iVar6 = g_bink_context;
+  do {
+    uVar13 = (ulonglong)*puVar10;
+    if (uVar13 != 0) {
+      if ((param_5 & 0xffffffff) < uVar13) {
+        uVar13 = param_5;
+      }
+      piVar11 = (int *)(iVar3 + 0xa0);
+      param_5 = param_5 - uVar13;
+      lVar9 = uVar13 + lVar9;
+      *(int *)(iVar3 + 0x8c) = *(int *)(iVar3 + 0x8c) + (int)uVar13;
+      uVar12 = (ulonglong)*(uint *)(iVar3 + 0x60) - (ulonglong)*(uint *)(iVar3 + 0xa0);
+      if ((uVar12 & 0xffffffff) <= (uVar13 & 0xffffffff)) {
+        sVar7 = (size_t)uVar12;
+        memcpy((void *)param_4,(void *)(*(int *)(iVar3 + 0x90) + *piVar11),sVar7);
+        *piVar11 = 0;
+        param_4 = uVar12 + param_4;
+        uVar13 = uVar13 - uVar12;
+        if (*(code **)(iVar3 + 0x3c) == (code *)0x0) {
+          *puVar10 = *puVar10 - sVar7;
+        }
+        else {
+          (**(code **)(iVar3 + 0x3c))(puVar10,-uVar12);
+        }
+        if (*(code **)(iVar3 + 0x3c) == (code *)0x0) {
+          *(size_t *)(iVar3 + 0xa8) = *(int *)(iVar3 + 0xa8) + sVar7;
+        }
+        else {
+          (**(code **)(iVar3 + 0x3c))(iVar3 + 0xa8,uVar12);
+        }
+        iVar6 = g_bink_context;
+        if ((uVar13 & 0xffffffff) == 0) goto LAB_82d4fb18;
+      }
+      sVar7 = (size_t)uVar13;
+      memcpy((void *)param_4,(void *)(*(int *)(iVar3 + 0x90) + *piVar11),sVar7);
+      param_4 = uVar13 + param_4;
+      if (*(code **)(iVar3 + 0x3c) == (code *)0x0) {
+        *piVar11 = *piVar11 + sVar7;
+      }
+      else {
+        (**(code **)(iVar3 + 0x3c))(piVar11,uVar13);
+      }
+      if (*(code **)(iVar3 + 0x3c) == (code *)0x0) {
+        *puVar10 = *puVar10 - sVar7;
+      }
+      else {
+        (**(code **)(iVar3 + 0x3c))(puVar10,-uVar13);
+      }
+      if (*(code **)(iVar3 + 0x3c) == (code *)0x0) {
+        *(size_t *)(iVar3 + 0xa8) = *(int *)(iVar3 + 0xa8) + sVar7;
+        iVar6 = g_bink_context;
+      }
+      else {
+        (**(code **)(iVar3 + 0x3c))(iVar3 + 0xa8,uVar13);
+        iVar6 = g_bink_context;
+      }
+    }
+LAB_82d4fb18:
+    if ((param_5 & 0xffffffff) == 0) {
+      if (*(code **)(iVar3 + 0x34) == (code *)0x0) {
+        iVar6 = 0;
+      }
+      else {
+        iVar6 = (**(code **)(iVar3 + 0x34))();
+      }
+      *(int *)(iVar3 + 0x54) = (iVar6 - iVar4) + *(int *)(iVar3 + 0x54);
+      goto LAB_82d4fd4c;
+    }
+    if (bVar1) break;
+    bVar1 = true;
+    if (iVar6 != 0) {
+      (**(code **)(iVar6 + 0x50))(iVar6,0,0,0,1,0xffffffff82250734,0xff,0xffffffff82d65b10);
+      iVar6 = g_bink_context;
+    }
+    if (*(code **)(iVar3 + 0x20) != (code *)0x0) {
+      (**(code **)(iVar3 + 0x20))(iVar3);
+      iVar6 = g_bink_context;
+    }
+    if (iVar6 != 0) {
+      (**(code **)(iVar6 + 0x54))(iVar6,0,0,0xffffffff82250734,0x105);
+      iVar6 = g_bink_context;
+    }
+  } while (*puVar10 != 0);
+  if (iVar6 != 0) {
+    (**(code **)(iVar6 + 0x50))(iVar6,0,0,0,1,0xffffffff82250734,0x10e,0xffffffff82d65b14);
+  }
+  if (*(code **)(iVar3 + 0x34) == (code *)0x0) {
+    uVar2 = 0;
+  }
+  else {
+    uVar2 = (**(code **)(iVar3 + 0x34))();
+  }
+  if (*(int *)(iVar3 + 0xb0) != 0) {
+    *(uint *)(*(int *)(iVar3 + 0x1c) + 0x20) = *(uint *)(*(int *)(iVar3 + 0x1c) + 0x20) & 0xffffff7f
+    ;
+    *(undefined4 *)(iVar3 + 0xb0) = 0;
+  }
+  BVar5 = ReadFile(*(HANDLE *)(iVar3 + 0x88),(LPVOID)param_4,(DWORD)param_5,&local_a0,
+                   (LPOVERLAPPED)0x0);
+  uVar13 = (ulonglong)local_a0;
+  if (uVar13 != (param_5 & 0xffffffff)) {
+    *(undefined4 *)(iVar3 + 0x40) = 1;
+  }
+  if (*(code **)(iVar3 + 0x30) != (code *)0x0) {
+    BVar5 = (**(code **)(iVar3 + 0x30))(iVar3,uVar13,uVar2);
+    uVar13 = (ulonglong)local_a0;
+  }
+  lVar9 = uVar13 + lVar9;
+  iVar6 = (int)uVar13;
+  *(int *)(iVar3 + 0xa4) = *(int *)(iVar3 + 0xa4) + iVar6;
+  *(int *)(iVar3 + 0x8c) = *(int *)(iVar3 + 0x8c) + iVar6;
+  *(int *)(iVar3 + 0x48) = *(int *)(iVar3 + 0x48) + iVar6;
+  if (*(code **)(iVar3 + 0x34) == (code *)0x0) {
+    local_a0 = 0;
+  }
+  else {
+    local_a0 = (**(code **)(iVar3 + 0x34))(BVar5);
+  }
+  *(uint *)(iVar3 + 0x50) = (local_a0 - (int)uVar2) + *(int *)(iVar3 + 0x50);
+  *(uint *)(iVar3 + 0x54) = (local_a0 - iVar4) + *(int *)(iVar3 + 0x54);
+  if (g_bink_context != 0) {
+    (**(code **)(g_bink_context + 0x54))(g_bink_context,0,0,0xffffffff82250734,0x129);
+  }
+LAB_82d4fd4c:
+  local_a0 = *(int *)(iVar3 + 0x9c) - *(int *)(iVar3 + 0x8c);
+  uVar8 = local_a0;
+  if (*(uint *)(iVar3 + 0x60) <= local_a0) {
+    uVar8 = *(uint *)(iVar3 + 0x60);
+  }
+  *(uint *)(iVar3 + 0x68) = uVar8;
+  if (*(uint *)(iVar3 + 0x68) < *puVar10 + 0x20000) {
+    *(uint *)(iVar3 + 0x68) = *puVar10;
+  }
+  if ((bVar1) && (*(code **)(iVar3 + 0x28) != (code *)0x0)) {
+    (**(code **)(iVar3 + 0x28))(iVar3);
+  }
+  if (*(code **)(iVar3 + 0x38) != (code *)0x0) {
+    (**(code **)(iVar3 + 0x38))(local_9c,lVar9);
+  }
+  if (g_bink_context != 0) {
+    (**(code **)(g_bink_context + 0x54))(g_bink_context,0,0,0xffffffff82250734,0x140);
+  }
+  __restgprlr_14(lVar9);
+  return;
 }
 
 
@@ -55,11 +319,32 @@ ulonglong BinkFileGetBufferSize(undefined8 param_1,longlong param_2)
 
 // 82D4FE28  BinkFileSetInfo  (line unknown)
 
-void BinkFileSetInfo(void)
+void BinkFileSetInfo(undefined8 param_1,int param_2,int param_3,undefined4 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  uint uVar1;
+  uint uVar2;
+  int iVar3;
+  
+  iVar3 = __savegprlr_28();
+  if (*(code **)(iVar3 + 0x20) != (code *)0x0) {
+    (**(code **)(iVar3 + 0x20))();
+  }
+  uVar2 = param_2 + 0xfffU & 0xfffff000;
+  *(undefined4 *)(iVar3 + 0xa0) = 0;
+  *(uint *)(iVar3 + 0x90) = uVar2;
+  *(uint *)(iVar3 + 0xac) = uVar2;
+  uVar1 = (param_2 - uVar2) + param_3 & 0xfffe0000;
+  *(uint *)(iVar3 + 0x94) = uVar2 + uVar1;
+  *(uint *)(iVar3 + 0x60) = uVar1;
+  *(uint *)(iVar3 + 0xa8) = uVar1;
+  *(undefined4 *)(iVar3 + 0x6c) = 0;
+  *(undefined4 *)(iVar3 + 0x9c) = param_4;
+  if (*(code **)(iVar3 + 0x28) != (code *)0x0) {
+    (**(code **)(iVar3 + 0x28))(iVar3);
+  }
+  __restgprlr_28();
+  return;
 }
 
 
@@ -288,10 +573,46 @@ undefined4 BinkFileBGControl(int param_1,ulonglong param_2)
 
 // 82D504B8  BinkFileOpen  (line unknown)
 
-void BinkFileOpen(void)
+void BinkFileOpen(undefined8 param_1,undefined8 param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  undefined4 *puVar2;
+  longlong lVar1;
+  HANDLE pvVar3;
+  
+  puVar2 = (undefined4 *)__savegprlr_29();
+  if ((param_3 & 0x800000) == 0) {
+    pvVar3 = CreateFileA((LPCSTR)param_2,0x80000000,1,(LPSECURITY_ATTRIBUTES)0x0,3,0x8000080,
+                         (HANDLE)0x0);
+    puVar2[0x22] = pvVar3;
+    if (pvVar3 == (HANDLE)0xffffffff) {
+      __restgprlr_29(0);
+      return;
+    }
+  }
+  else {
+    puVar2[0x22] = (LPCSTR)param_2;
+    puVar2[0x26] = 1;
+    if ((param_3 & 0x20) == 0) {
+      lVar1 = radseek64(param_2,0,1);
+      *(longlong *)(puVar2 + 0x20) = lVar1;
+    }
+  }
+  if ((param_3 & 0x20) != 0) {
+    lVar1 = *(longlong *)(puVar2 + -0x34);
+    *(longlong *)(puVar2 + 0x20) = lVar1;
+    if (lVar1 != 0) {
+      radseek64(puVar2[0x22],lVar1,0);
+    }
+  }
+  *puVar2 = BinkFileReadHeader;
+  puVar2[1] = BinkFileReadFrame;
+  puVar2[2] = BinkFileGetBufferSize;
+  puVar2[3] = BinkFileSetInfo;
+  puVar2[4] = BinkFileIdle;
+  puVar2[5] = BinkFileClose;
+  puVar2[6] = BinkFileBGControl;
+  __restgprlr_29(1);
+  return;
 }
 

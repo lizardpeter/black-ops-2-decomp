@@ -34,11 +34,53 @@ void _PhysConstraints_Strcpy__YAXPAEPBD_Z(int *param_1,char *param_2)
 
 // 82773458  ?CON_ParseSpecificField@@YAHPAEPBDHH@Z  (line unknown)
 
-void _CON_ParseSpecificField__YAHPAEPBDHH_Z(void)
+void _CON_ParseSpecificField__YAHPAEPBDHH_Z
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_26();
+  int iVar1;
+  undefined8 in_r0;
+  int iVar3;
+  undefined8 uVar2;
+  char cVar5;
+  int iVar4;
+  int iVar6;
+  undefined **ppuVar7;
+  
+  iVar3 = __savegprlr_26();
+  iVar1 = *(int *)(iVar3 + 4);
+  if ((int)param_3 != 0x12) {
+    uVar2 = _va__YAPADPBDZZ(0xffffffff820f8c70,param_3);
+    cVar5 = Assert_MyHandler(0xffffffff820f8c3c,0x93,0,0xffffffff8225c6da,uVar2);
+    if (cVar5 == '\0') {
+      trapWord(0x1f,in_r0,0x16);
+    }
+    _Com_Error__YAXW4errorParm_t__PBDZZ(1,0xffffffff820f8c1c,param_3);
+    __restgprlr_26(0);
+    return;
+  }
+  iVar6 = 0;
+  ppuVar7 = &PTR_s_none_82db0678;
+  do {
+    iVar4 = _I_stricmp__YAHPBD0_Z(param_2,*ppuVar7);
+    if (iVar4 == 0) {
+      if (iVar6 != 0) {
+        *(int *)(iVar1 * 0xa8 + iVar3 + 0xc) = iVar6;
+        if (0xf < *(uint *)(iVar3 + 4)) {
+          _Com_Error__YAXW4errorParm_t__PBDZZ(1,0xffffffff820f8bfc);
+        }
+        *(int *)(iVar3 + 4) = *(int *)(iVar3 + 4) + 1;
+      }
+      break;
+    }
+    ppuVar7 = ppuVar7 + 1;
+    iVar6 = iVar6 + 1;
+  } while ((int)ppuVar7 < -0x7d24f960);
+  if (iVar6 == 10) {
+    _Com_Error__YAXW4errorParm_t__PBDZZ(1,0xffffffff820f8bdc,param_2);
+  }
+  __restgprlr_26(1);
+  return;
 }
 
 
@@ -47,8 +89,38 @@ void _CON_ParseSpecificField__YAHPAEPBDHH_Z(void)
 void _PhysConstraintsPostLoadFixup__YAXPAUPhysConstraints___Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_26();
+  int iVar1;
+  void *pvVar2;
+  void *pvVar3;
+  ulonglong uVar4;
+  int *piVar5;
+  double dVar6;
+  
+  pvVar2 = (void *)__savegprlr_26();
+  uVar4 = (ulonglong)*(uint *)((int)pvVar2 + 4);
+  pvVar3 = pvVar2;
+  if (0 < (int)*(uint *)((int)pvVar2 + 4)) {
+    piVar5 = (int *)((int)pvVar2 + 0xc);
+    dVar6 = 0.0;
+    do {
+      if (*piVar5 == 5) {
+        if (0xf < *(uint *)((int)pvVar2 + 4)) {
+          _Com_Error__YAXW4errorParm_t__PBDZZ(1,0xffffffff820f8bfc);
+        }
+        iVar1 = *(int *)((int)pvVar2 + 4);
+        *(int *)((int)pvVar2 + 4) = iVar1 + 1;
+        pvVar3 = memcpy((void *)((int)pvVar2 + iVar1 * 0xa8 + 8),piVar5 + -1,0xa8);
+        *(undefined4 *)((int)pvVar2 + iVar1 * 0xa8 + 0xc) = 1;
+      }
+      else if (*piVar5 == 7) {
+        piVar5[0x1e] = (int)(float)dVar6;
+      }
+      uVar4 = uVar4 - 1;
+      piVar5 = piVar5 + 0x2a;
+    } while (uVar4 != 0);
+  }
+  __restgprlr_26(pvVar3);
+  return;
 }
 
 

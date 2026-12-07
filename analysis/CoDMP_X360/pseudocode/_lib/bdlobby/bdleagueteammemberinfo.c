@@ -67,11 +67,41 @@ bdLeagueTeamMemberInfo::_scalar_deleting_destructor_(bdLeagueTeamMemberInfo *thi
 
 // 82C2A0C8  ?deserialize@bdLeagueTeamMemberInfo@@UAA_NV?$bdReference@VbdByteBuffer@@@@@Z  (line unknown)
 
-void _deserialize_bdLeagueTeamMemberInfo__UAA_NV__bdReference_VbdByteBuffer_____Z(void)
+/* WARNING: Removing unreachable block (ram,0x82c2a15c) */
+/* WARNING: Removing unreachable block (ram,0x82c2a160) */
+/* WARNING: Removing unreachable block (ram,0x82c2a168) */
+/* WARNING: Removing unreachable block (ram,0x82c2a1fc) */
+/* WARNING: Removing unreachable block (ram,0x82c2a200) */
+/* WARNING: Removing unreachable block (ram,0x82c2a208) */
+
+void _deserialize_bdLeagueTeamMemberInfo__UAA_NV__bdReference_VbdByteBuffer_____Z
+               (undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_25();
+  undefined1 uVar1;
+  int iVar2;
+  char cVar3;
+  undefined4 *puVar4;
+  undefined1 local_50 [4];
+  undefined1 local_4c [76];
+  
+  iVar2 = __savegprlr_25();
+  puVar4 = (undefined4 *)param_2;
+  cVar3 = _readUInt64_bdByteBuffer__QAA_NAA_K_Z(*puVar4,iVar2 + 8);
+  if (cVar3 != '\0') {
+    cVar3 = _readArrayStart_bdByteBuffer__QAA_NEAAI_Z(*puVar4,10,local_50);
+    uVar1 = 1;
+    if (cVar3 != '\0') goto LAB_82c2a12c;
+  }
+  uVar1 = 0;
+LAB_82c2a12c:
+  _readArrayEnd_bdByteBuffer__QAAXXZ(*puVar4);
+  _readArrayStart_bdByteBuffer__QAA_NEAAI_Z(*puVar4,0x10,local_4c);
+  _readArrayEnd_bdByteBuffer__QAAXXZ(*puVar4);
+  *(undefined4 *)(iVar2 + 0x10) = 0;
+  __1__bdReference_VbdByteBuffer____QAA_XZ(param_2);
+  __restgprlr_25(uVar1);
+  return;
 }
 
 

@@ -70,11 +70,19 @@ _DisableEffect_COutputSkin_LEAPCORE__UAAJII_Z(int param_1,undefined8 param_2,und
 
 // 82BA6B00  ?SetChainLength@COutputSkin@LEAPCORE@@UAAJII@Z  (line unknown)
 
-void _SetChainLength_COutputSkin_LEAPCORE__UAAJII_Z(void)
+void _SetChainLength_COutputSkin_LEAPCORE__UAAJII_Z
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29();
+  int iVar2;
+  undefined8 uVar1;
+  
+  iVar2 = __savegprlr_29();
+  (**(code **)(**(int **)(iVar2 + 0xc) + 8))();
+  uVar1 = _SetChainLength_CBaseSkin_LEAPCORE__UAAJII_Z(iVar2 + 4,param_2,param_3);
+  (**(code **)(**(int **)(iVar2 + 0xc) + 0x14))(*(int **)(iVar2 + 0xc));
+  __restgprlr_29(uVar1);
+  return;
 }
 
 
@@ -218,12 +226,30 @@ void _IsEnabled_COutputSkin_LEAPCORE__W3AAHI_Z(longlong param_1)
 
 
 // 82BA6C40  ??3@YAXPAX@Z  (line unknown)
+// global DAT_84f03878 register:0000004c HighGlobal int (4)
 
 void __3_YAXPAX_Z(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_27();
+  uint uVar1;
+  int *piVar2;
+  int iVar3;
+  int iVar4;
+  
+  iVar3 = __savegprlr_27();
+  uVar1 = *(uint *)(iVar3 + -8);
+  iVar3 = iVar3 - *(int *)(iVar3 + -4);
+  iVar4 = *(int *)(*(int *)(iVar3 + -8) + 4) + -8;
+  RtlEnterCriticalSection(0xffffffff84f038bc);
+  piVar2 = *(int **)(iVar3 + -8);
+  trapWord(6,(ulonglong)(uint)piVar2[1],0);
+  piVar2[2] = 1 << ((uint)((iVar3 + -8) - *piVar2) / (uint)piVar2[1] & 0x3f) ^ piVar2[2];
+  RtlLeaveCriticalSection(0xffffffff84f038bc);
+  iVar3 = (uVar1 & 0x1fff) * 4;
+  DAT_84f03878 = DAT_84f03878 - iVar4;
+  *(int *)(&DAT_84f0387c + iVar3) = *(int *)(&DAT_84f0387c + iVar3) - iVar4;
+  __restgprlr_27();
+  return;
 }
 
 
@@ -264,51 +290,92 @@ LEAPCORE::COutputSkin::_scalar_deleting_destructor_(COutputSkin *this,uint param
 }
 
 
-// 82BA6D50  COutputSkin  (line unknown)
+// 82BA6D50  ??0COutputSkin@LEAPCORE@@QAA@PAUIObjectStore@1@PAVCCommandManager@1@PAUILeapLock@@PAVCSWOutput@1@@Z  (line unknown)
 
-/* public: __cdecl LEAPCORE::COutputSkin::COutputSkin(struct LEAPCORE::IObjectStore *,class
-   LEAPCORE::CCommandManager *,struct ILeapLock *,class LEAPCORE::CSWOutput *) */
-
-longlong __thiscall
-LEAPCORE::COutputSkin::COutputSkin
-          (COutputSkin *this,IObjectStore *param_1,CCommandManager *param_2,ILeapLock *param_3,
-          CSWOutput *param_4)
+undefined4 *
+__0COutputSkin_LEAPCORE__QAA_PAUIObjectStore_1_PAVCCommandManager_1_PAUILeapLock__PAVCSWOutput_1__Z
+          (undefined4 *param_1)
 
 {
+  undefined4 in_r7;
+  
   __0CBaseSkin_LEAPCORE__QAA_PAUIObjectStore_1_PAVCCommandManager_1_PAUILeapLock__PAVCBaseSWFilter_1__Z
-            ((longlong)(int)this + 4,param_1,param_2,param_3);
-  *(CSWOutput **)(this + 0x1c) = param_4;
-  *(undefined ***)this = &_vftable__for__ILeapOutput__;
-  *(undefined ***)(this + 4) = &_vftable__for__LEAPCORE__CBaseSkin__;
-  return (longlong)(int)this;
+            (param_1 + 1);
+  param_1[7] = in_r7;
+  *param_1 = &LEAPCORE::COutputSkin::_vftable__for__ILeapOutput__;
+  param_1[1] = &LEAPCORE::COutputSkin::_vftable__for__LEAPCORE__CBaseSkin__;
+  return param_1;
 }
 
 
 // 82BA6DB0  ??$CreateSkin@VCOutputSkin@LEAPCORE@@VCSWOutput@2@@CBaseSkin@LEAPCORE@@SAJPAUIObjectStore@1@PAUILeapLock@@PAV01@PAVCSWOutput@1@PAVCCommandManager@1@IPAPAVCOutputSkin@1@@Z  (line unknown)
 
 void ___CreateSkin_VCOutputSkin_LEAPCORE__VCSWOutput_2__CBaseSkin_LEAPCORE__SAJPAUIObjectStore_1_PAUILeapLock__PAV01_PAVCSWOutput_1_PAVCCommandManager_1_IPAPAVCOutputSkin_1__Z
-               (void)
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+               undefined8 param_5,undefined8 param_6,int *param_7)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_25();
+  undefined4 *puVar2;
+  ulonglong uVar1;
+  int iVar3;
+  int *piVar4;
+  longlong lVar5;
+  
+  puVar2 = (undefined4 *)__savegprlr_25();
+  uVar1 = _New_CMemoryHelper__AAAPAXIII_Z(0xffffffff84f03868,0x20,0x20970006,0);
+  if ((uVar1 & 0xffffffff) == 0) {
+    iVar3 = 0;
+  }
+  else {
+    iVar3 = __0COutputSkin_LEAPCORE__QAA_PAUIObjectStore_1_PAVCCommandManager_1_PAUILeapLock__PAVCSWOutput_1__Z
+                      (uVar1,puVar2,param_5,param_2,param_4);
+  }
+  if (iVar3 == 0) {
+    lVar5 = -0x7ff8fff2;
+  }
+  else {
+    piVar4 = (int *)(iVar3 + 4);
+    lVar5 = (**(code **)*puVar2)(puVar2,param_3,piVar4,param_6);
+    if (lVar5 < 0) {
+      (**(code **)(*piVar4 + 4))(piVar4,0);
+      __3_YAXPAX_Z();
+    }
+    else {
+      *param_7 = iVar3;
+    }
+  }
+  __restgprlr_25(lVar5);
+  return;
 }
 
 
-// 82BA6E90  Create  (line unknown)
+// 82BA6E90  ?Create@COutputSkin@LEAPCORE@@SAJPAUIObjectStore@2@PAUIUnknown@@PAVCAudioOutput@2@PAVCBaseSkin@2@HPAVCBufferManager@2@PAVCCommandManager@2@PAVCGraphManager@2@PAPAV12@PAUILeapLock@@I@Z  (line unknown)
 
-/* public: static long __cdecl LEAPCORE::COutputSkin::Create(struct LEAPCORE::IObjectStore *,struct
-   IUnknown *,class LEAPCORE::CAudioOutput *,class LEAPCORE::CBaseSkin *,int,class
-   LEAPCORE::CBufferManager *,class LEAPCORE::CCommandManager *,class LEAPCORE::CGraphManager
-   *,class LEAPCORE::COutputSkin * *,struct ILeapLock *,unsigned int) */
-
-long LEAPCORE::COutputSkin::Create
-               (IObjectStore *param_1,IUnknown *param_2,CAudioOutput *param_3,CBaseSkin *param_4,
-               int param_5,CBufferManager *param_6,CCommandManager *param_7,CGraphManager *param_8,
-               COutputSkin **param_9,ILeapLock *param_10,uint param_11)
+void _Create_COutputSkin_LEAPCORE__SAJPAUIObjectStore_2_PAUIUnknown__PAVCAudioOutput_2_PAVCBaseSkin_2_HPAVCBufferManager_2_PAVCCommandManager_2_PAVCGraphManager_2_PAPAV12_PAUILeapLock__I_Z
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+               undefined8 param_5,undefined8 param_6,undefined8 param_7,undefined8 param_8)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_29(param_1,param_2,param_3,param_4,param_5,param_6,param_7,param_8);
+  undefined8 uVar1;
+  int iVar2;
+  undefined4 *in_stack_00000054;
+  undefined4 in_stack_0000005c;
+  undefined4 in_stack_00000064;
+  undefined4 local_30;
+  undefined4 local_2c [11];
+  
+  uVar1 = __savegprlr_29();
+  local_30 = 0;
+  local_2c[0] = 0;
+  iVar2 = _CreateOutput_CSWOutput_LEAPCORE__SAJPAUIUnknown__PAVCAudioOutput_2_HPAVCBufferManager_2_PAVCGraphManager_2_PAPAV12__Z
+                    (param_2,param_3,param_5,param_6,param_8,&local_30);
+  if ((-1 < iVar2) &&
+     (iVar2 = ___CreateSkin_VCOutputSkin_LEAPCORE__VCSWOutput_2__CBaseSkin_LEAPCORE__SAJPAUIObjectStore_1_PAUILeapLock__PAV01_PAVCSWOutput_1_PAVCCommandManager_1_IPAPAVCOutputSkin_1__Z
+                        (uVar1,in_stack_0000005c,param_4,local_30,param_7,in_stack_00000064,local_2c
+                        ), -1 < iVar2)) {
+    *in_stack_00000054 = local_2c[0];
+  }
+  __restgprlr_29();
+  return;
 }
 

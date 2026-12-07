@@ -131,13 +131,96 @@ undefined4 _GetWeapon__YA_ATWeapon__PBUcg_t___Z(int param_1)
 
 
 // 823597A8  ?CG_DrawPlayerWeaponAmmoStock@@YAXW4LocalClientNum_t@@PBUrectDef_s@@PAUFont_s@@MAATvec4_t@@PAUMaterial@@H@Z  (line unknown)
+// global cg_hudStereo3DScale 8377ed50 HighGlobal float (4)
+// global ui_ammo_stock_width 834fe040 HighGlobal dvar_t * (4)
 
 void _CG_DrawPlayerWeaponAmmoStock__YAXW4LocalClientNum_t__PBUrectDef_s__PAUFont_s__MAATvec4_t__PAUMaterial__H_Z
-               (void)
+               (undefined8 param_1,float *param_2,undefined4 param_3,undefined8 param_4,
+               undefined4 param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_25();
+  undefined4 uVar2;
+  int iVar3;
+  undefined8 uVar1;
+  double extraout_f1;
+  double dVar4;
+  double dVar5;
+  double dVar6;
+  undefined1 auStack_f0 [12];
+  float fStack_e4;
+  int local_e0;
+  char local_dc;
+  undefined4 local_d8;
+  char local_d4;
+  uint local_d0;
+  int local_cc;
+  undefined1 auStack_c0 [64];
+  undefined4 local_80;
+  uint local_7c;
+  char local_70;
+  char local_6f;
+  float *local_6c;
+  uint local_68;
+  
+  uVar2 = __savegprlr_25();
+  local_cc = _CG_GetLocalClientGlobals__YAPAUcg_t__W4LocalClientNum_t___Z(uVar2);
+  local_e0 = local_cc + 0x480a8;
+  iVar3 = _BG_WeaponNotUsedOnVehicle__YAHH_Z(*(undefined4 *)(local_cc + 0x481a4));
+  if ((iVar3 == 0) &&
+     (((((*(uint *)(local_e0 + 0xfc) & 0x300) == 0 || (*(int *)(local_e0 + 0x1d0) == 0x2c)) ||
+       (*(int *)(local_e0 + 0x1d0) == 0x2d)) || (*(int *)(local_e0 + 0x1d0) == 0x2e)))) {
+    _Vec4Copy__YAXABTvec4_t__AAT1__Z(param_5,auStack_f0);
+    local_6c = &fStack_e4;
+    dVar4 = (double)_AmmoCounterFadeAlpha__YAMW4LocalClientNum_t__PAUcg_t___Z(uVar2,local_cc);
+    *local_6c = (float)((double)*local_6c * dVar4);
+    if (fStack_e4 != 0.0) {
+      local_d0 = _GetWeapon__YA_ATWeapon__PBUcg_t___Z(local_cc);
+      local_80 = local_d0;
+      local_d0 = _ClipCounterWeapIdx__YA_ATWeapon__PBUcg_t__T1__Z(local_cc,local_d0);
+      if ((local_d0 == 0) || ((local_d0 & 0xff) == 0)) {
+        local_70 = '\x01';
+      }
+      else {
+        local_70 = '\0';
+      }
+      local_7c = local_d0;
+      if (local_70 == '\0') {
+        if ((local_d0 == 0) || ((local_d0 & 0xff) == 0)) {
+          local_6f = '\x01';
+        }
+        else {
+          local_6f = '\0';
+        }
+        if ((local_6f != '\0') ||
+           (iVar3 = _BG_GetWeaponDef__YAPBUWeaponDef__TWeapon___Z(local_d0),
+           *(char *)(iVar3 + 0x64a) == '\0')) {
+          local_d8 = _BG_GetTotalAmmoReserve__YAHPBUplayerState_s__TWeapon___Z(local_e0,local_d0);
+          local_dc = _CG_CheckPlayerForLowAmmoSpecific__YA_NPBUcg_t__TWeapon___Z(local_cc,local_d0);
+          if (local_dc != '\0') {
+            _Vec3Copy__YAXABTvec3_t__AAT1__Z(0xffffffff82006b70,auStack_f0);
+          }
+          local_d4 = 1.0 < cg_hudStereo3DScale;
+          local_68 = (uint)(byte)local_d4;
+          _ScrPlace_DisableStereo3DHudScaling__YAXXZ();
+          _Com_sprintf__YAHPADHPBDZZ(auStack_c0,0x40,0xffffffff82006e80,local_d8);
+          dVar6 = (double)(float)extraout_f1;
+          dVar5 = (double)param_2[1];
+          dVar4 = (double)*param_2;
+          uVar1 = _ScrPlace_GetView__YAPBUScreenPlacement__W4LocalClientNum_t___Z(uVar2);
+          _UI_DrawText__YAXPBUScreenPlacement__PBDHPAUFont_s__MMHHMABTvec4_t__HW4LocalClientNum_t___Z
+                    (dVar4,dVar5,dVar6,uVar1,auStack_c0,0x7fffffff,param_3);
+          if (local_d4 != '\0') {
+            _ScrPlace_EnableStereo3DHudScaling__YAXXZ();
+          }
+          uVar1 = _UI_TextWidth__YAHW4LocalClientNum_t__PBDHPAUFont_s__M_Z
+                            ((double)(float)extraout_f1,uVar2,auStack_c0,6,param_3);
+          _Dvar_SetIntIfChanged__YAXPBUdvar_t__H_Z(ui_ammo_stock_width,uVar1);
+        }
+      }
+    }
+  }
+  __restgprlr_25();
+  return;
 }
 
 
@@ -272,24 +355,202 @@ undefined8 _AmmoCounterFadeAlpha__YAMW4LocalClientNum_t__PAUcg_t___Z(undefined4 
 
 
 // 82359E40  ?CG_DrawFuelTankPercentage@@YAXW4LocalClientNum_t@@PBUrectDef_s@@PAUFont_s@@MAATvec4_t@@PAUMaterial@@HMM@Z  (line unknown)
+// global cg_fuelHudVersion 834fe034 HighGlobal dvar_t * (4)
 
 void _CG_DrawFuelTankPercentage__YAXW4LocalClientNum_t__PBUrectDef_s__PAUFont_s__MAATvec4_t__PAUMaterial__HMM_Z
-               (void)
+               (undefined8 param_1,double param_2,double param_3,undefined8 param_4,float *param_5,
+               undefined4 param_6,undefined8 param_7,undefined4 param_8)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_25();
+  undefined4 uVar2;
+  int iVar3;
+  int iVar4;
+  undefined8 uVar1;
+  double extraout_f1;
+  double dVar5;
+  double dVar6;
+  double dVar7;
+  undefined1 auStack_100 [12];
+  float fStack_f4;
+  int local_f0;
+  uint local_ec;
+  int local_e8;
+  undefined1 auStack_e0 [64];
+  undefined4 local_a0;
+  uint local_9c;
+  char local_90;
+  char local_8f;
+  float *local_80;
+  longlong local_78;
+  longlong local_70;
+  longlong local_68;
+  
+  uVar2 = __savegprlr_25();
+  local_e8 = _CG_GetLocalClientGlobals__YAPAUcg_t__W4LocalClientNum_t___Z(uVar2);
+  local_f0 = local_e8 + 0x480a8;
+  iVar3 = _BG_WeaponNotUsedOnVehicle__YAHH_Z(*(undefined4 *)(local_e8 + 0x481a4));
+  if ((iVar3 == 0) &&
+     (((((*(uint *)(local_f0 + 0xfc) & 0x300) == 0 || (*(int *)(local_f0 + 0x1d0) == 0x2c)) ||
+       (*(int *)(local_f0 + 0x1d0) == 0x2d)) || (*(int *)(local_f0 + 0x1d0) == 0x2e)))) {
+    _Vec4Copy__YAXABTvec4_t__AAT1__Z(param_8,auStack_100);
+    local_80 = &fStack_f4;
+    dVar5 = (double)_AmmoCounterFadeAlpha__YAMW4LocalClientNum_t__PAUcg_t___Z(uVar2,local_e8);
+    *local_80 = (float)((double)*local_80 * dVar5);
+    if (fStack_f4 != 0.0) {
+      local_ec = _GetWeapon__YA_ATWeapon__PBUcg_t___Z(local_e8);
+      local_a0 = local_ec;
+      local_ec = _ClipCounterWeapIdx__YA_ATWeapon__PBUcg_t__T1__Z(local_e8,local_ec);
+      local_9c = local_ec;
+      iVar3 = _BG_GetWeaponDef__YAPBUWeaponDef__TWeapon___Z(local_ec);
+      if ((local_ec == 0) || ((local_ec & 0xff) == 0)) {
+        local_90 = '\x01';
+      }
+      else {
+        local_90 = '\0';
+      }
+      if (((local_90 == '\0') &&
+          (iVar4 = _Dvar_GetInt__YAHPBUdvar_t___Z(cg_fuelHudVersion),
+          *(char *)(iVar3 + 0x59) != '\0')) && (iVar4 == 1)) {
+        if ((local_ec == 0) || ((local_ec & 0xff) == 0)) {
+          local_8f = '\x01';
+        }
+        else {
+          local_8f = '\0';
+        }
+        if ((local_8f != '\0') ||
+           (iVar4 = _BG_GetWeaponDef__YAPBUWeaponDef__TWeapon___Z(local_ec),
+           *(char *)(iVar4 + 0x64a) == '\0')) {
+          iVar4 = _BG_PlayerFuelTankTime__YAHPBUplayerState_s__TWeapon___Z(local_f0,local_ec);
+          local_78 = (longlong)iVar4;
+          local_70 = (longlong)*(int *)(iVar3 + 0x5c);
+          iVar3 = (int)((float)((double)local_78 / (double)local_70) * 100.0);
+          local_68 = (longlong)iVar3;
+          iVar3 = 100 - iVar3;
+          if (iVar3 < 0x1e) {
+            _Vec3Copy__YAXABTvec3_t__AAT1__Z(0xffffffff82006b70,auStack_100);
+          }
+          _Com_sprintf__YAHPADHPBDZZ(auStack_e0,0x40,0xffffffff82006f84,iVar3);
+          dVar7 = (double)(float)extraout_f1;
+          dVar6 = (double)(param_5[1] + (float)param_3);
+          dVar5 = (double)(*param_5 + (float)param_2);
+          uVar1 = _ScrPlace_GetView__YAPBUScreenPlacement__W4LocalClientNum_t___Z(uVar2);
+          _UI_DrawText__YAXPBUScreenPlacement__PBDHPAUFont_s__MMHHMABTvec4_t__HW4LocalClientNum_t___Z
+                    (dVar5,dVar6,dVar7,uVar1,auStack_e0,0x7fffffff,param_6);
+        }
+      }
+    }
+  }
+  __restgprlr_25();
+  return;
 }
 
 
 // 8235A198  ?CG_DrawPlayerWeaponAmmoClip@@YAXW4LocalClientNum_t@@PBUrectDef_s@@PAUFont_s@@MAATvec4_t@@PAUMaterial@@HMMH@Z  (line unknown)
+// global ui_right_ammo_width 834fe038 HighGlobal dvar_t * (4)
+// global cg_hudStereo3DScale 8377ed50 HighGlobal float (4)
 
 void _CG_DrawPlayerWeaponAmmoClip__YAXW4LocalClientNum_t__PBUrectDef_s__PAUFont_s__MAATvec4_t__PAUMaterial__HMMH_Z
-               (void)
+               (undefined8 param_1,double param_2,double param_3,undefined8 param_4,float *param_5,
+               undefined4 param_6,undefined8 param_7,undefined4 param_8)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_25();
+  undefined8 in_r0;
+  undefined4 uVar2;
+  char cVar5;
+  int iVar3;
+  undefined4 uVar4;
+  undefined8 uVar1;
+  double extraout_f1;
+  double dVar6;
+  double dVar7;
+  double dVar8;
+  undefined1 auStack_f0 [12];
+  float fStack_e4;
+  int local_e0;
+  int local_dc;
+  char local_d8;
+  uint local_d4;
+  int local_d0;
+  undefined1 auStack_c0 [64];
+  undefined4 local_80;
+  uint local_7c;
+  char local_70;
+  char local_6f;
+  float *local_6c;
+  uint local_68;
+  
+  uVar2 = __savegprlr_25();
+  if ((param_5 == (float *)0x0) &&
+     (cVar5 = Assert_MyHandler(0xffffffff82006f50,0x236,0,0xffffffff82006f9c,0xffffffff8200143a),
+     cVar5 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  local_d0 = _CG_GetLocalClientGlobals__YAPAUcg_t__W4LocalClientNum_t___Z(uVar2);
+  local_e0 = local_d0 + 0x480a8;
+  iVar3 = _BG_WeaponNotUsedOnVehicle__YAHH_Z(*(undefined4 *)(local_d0 + 0x481a4));
+  if ((iVar3 == 0) &&
+     (((((*(uint *)(local_e0 + 0xfc) & 0x300) == 0 || (*(int *)(local_e0 + 0x1d0) == 0x2c)) ||
+       (*(int *)(local_e0 + 0x1d0) == 0x2d)) || (*(int *)(local_e0 + 0x1d0) == 0x2e)))) {
+    _Vec4Copy__YAXABTvec4_t__AAT1__Z(param_8,auStack_f0);
+    local_6c = &fStack_e4;
+    dVar6 = (double)_AmmoCounterFadeAlpha__YAMW4LocalClientNum_t__PAUcg_t___Z(uVar2,local_d0);
+    *local_6c = (float)((double)*local_6c * dVar6);
+    if (fStack_e4 != 0.0) {
+      local_d4 = _GetWeapon__YA_ATWeapon__PBUcg_t___Z(local_d0);
+      local_80 = local_d4;
+      local_d4 = _ClipCounterWeapIdx__YA_ATWeapon__PBUcg_t__T1__Z(local_d0,local_d4);
+      if ((local_d4 == 0) || ((local_d4 & 0xff) == 0)) {
+        local_70 = '\x01';
+      }
+      else {
+        local_70 = '\0';
+      }
+      local_7c = local_d4;
+      if (local_70 == '\0') {
+        if ((local_d4 == 0) || ((local_d4 & 0xff) == 0)) {
+          local_6f = '\x01';
+        }
+        else {
+          local_6f = '\0';
+        }
+        if ((local_6f != '\0') ||
+           (iVar3 = _BG_GetWeaponDef__YAPBUWeaponDef__TWeapon___Z(local_d4),
+           *(char *)(iVar3 + 0x64a) == '\0')) {
+          uVar4 = _BG_GetAmmoInClip__YAHPBUplayerState_s__TWeapon___Z(local_e0,local_d4);
+          local_dc = _BG_GetClipSize__YAHTWeapon___Z(local_d4);
+          _AmmoColor__YAXPAUcg_t__AATvec3_t__TWeapon___Z(local_d0,auStack_f0,local_d4);
+          if (local_dc < 100) {
+            if (local_dc < 10) {
+              _Com_sprintf__YAHPADHPBDZZ(auStack_c0,0x40,0xffffffff82006f8c,uVar4);
+            }
+            else {
+              _Com_sprintf__YAHPADHPBDZZ(auStack_c0,0x40,0xffffffff82006f94,uVar4);
+            }
+          }
+          else {
+            _Com_sprintf__YAHPADHPBDZZ(auStack_c0,0x40,0xffffffff82006f84,uVar4);
+          }
+          uVar1 = _UI_TextWidth__YAHW4LocalClientNum_t__PBDHPAUFont_s__M_Z
+                            ((double)(float)extraout_f1,uVar2,auStack_c0,3,param_6);
+          _Dvar_SetIntIfChanged__YAXPBUdvar_t__H_Z(ui_right_ammo_width,uVar1);
+          local_d8 = 1.0 < cg_hudStereo3DScale;
+          local_68 = (uint)(byte)local_d8;
+          _ScrPlace_DisableStereo3DHudScaling__YAXXZ();
+          dVar8 = (double)(float)extraout_f1;
+          dVar7 = (double)(param_5[1] + (float)param_3);
+          dVar6 = (double)(*param_5 + (float)param_2);
+          uVar1 = _ScrPlace_GetView__YAPBUScreenPlacement__W4LocalClientNum_t___Z(uVar2);
+          _UI_DrawWrappedText__YAXW4LocalClientNum_t__PBUScreenPlacement__PBDPBUrectDef_s__PAUFont_s__MMMABTvec4_t__HHPAU3__Z
+                    (dVar6,dVar7,dVar8,uVar2,uVar1,auStack_c0,param_5,param_6);
+          if (local_d8 != '\0') {
+            _ScrPlace_EnableStereo3DHudScaling__YAXXZ();
+          }
+        }
+      }
+    }
+  }
+  __restgprlr_25();
+  return;
 }
 
 
@@ -326,13 +587,120 @@ void _AmmoColor__YAXPAUcg_t__AATvec3_t__TWeapon___Z(int param_1,int param_2,unde
 
 
 // 8235A688  ?CG_DrawPlayerWeaponAmmoClipDualWield@@YAXW4LocalClientNum_t@@PBUrectDef_s@@PAUFont_s@@MAATvec4_t@@PAUMaterial@@H@Z  (line unknown)
+// global cg_hudStereo3DScale 8377ed50 HighGlobal float (4)
 
 void _CG_DrawPlayerWeaponAmmoClipDualWield__YAXW4LocalClientNum_t__PBUrectDef_s__PAUFont_s__MAATvec4_t__PAUMaterial__H_Z
-               (void)
+               (undefined8 param_1,float *param_2,undefined4 param_3,undefined8 param_4,
+               undefined4 param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_25();
+  undefined8 in_r0;
+  undefined4 uVar2;
+  char cVar5;
+  int iVar3;
+  undefined4 uVar4;
+  undefined8 uVar1;
+  double extraout_f1;
+  double dVar6;
+  double dVar7;
+  double dVar8;
+  undefined1 auStack_f0 [12];
+  float fStack_e4;
+  undefined4 local_e0;
+  int local_dc;
+  uint local_d8;
+  int local_d4;
+  char local_d0;
+  uint local_cc;
+  int local_c8;
+  undefined1 auStack_c0 [64];
+  undefined4 local_80;
+  uint local_7c;
+  uint local_78;
+  char local_6c;
+  char local_6b;
+  char local_6a;
+  float *local_68;
+  uint local_64;
+  
+  uVar2 = __savegprlr_25();
+  if ((param_2 == (float *)0x0) &&
+     (cVar5 = Assert_MyHandler(0xffffffff82006f50,0x277,0,0xffffffff82006f9c,0xffffffff8200143a),
+     cVar5 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  local_c8 = _CG_GetLocalClientGlobals__YAPAUcg_t__W4LocalClientNum_t___Z(uVar2);
+  local_dc = local_c8 + 0x480a8;
+  iVar3 = _BG_WeaponNotUsedOnVehicle__YAHH_Z(*(undefined4 *)(local_c8 + 0x481a4));
+  if ((iVar3 == 0) &&
+     (((((*(uint *)(local_dc + 0xfc) & 0x300) == 0 || (*(int *)(local_dc + 0x1d0) == 0x2c)) ||
+       (*(int *)(local_dc + 0x1d0) == 0x2d)) || (*(int *)(local_dc + 0x1d0) == 0x2e)))) {
+    _Vec4Copy__YAXABTvec4_t__AAT1__Z(param_5,auStack_f0);
+    local_68 = &fStack_e4;
+    dVar6 = (double)_AmmoCounterFadeAlpha__YAMW4LocalClientNum_t__PAUcg_t___Z(uVar2,local_c8);
+    *local_68 = (float)((double)*local_68 * dVar6);
+    if (fStack_e4 != 0.0) {
+      local_cc = _GetWeapon__YA_ATWeapon__PBUcg_t___Z(local_c8);
+      local_80 = local_cc;
+      local_cc = _ClipCounterWeapIdx__YA_ATWeapon__PBUcg_t__T1__Z(local_c8,local_cc);
+      if ((local_cc == 0) || ((local_cc & 0xff) == 0)) {
+        local_6c = '\x01';
+      }
+      else {
+        local_6c = '\0';
+      }
+      local_7c = local_cc;
+      if (local_6c == '\0') {
+        if ((local_cc == 0) || ((local_cc & 0xff) == 0)) {
+          local_6b = '\x01';
+        }
+        else {
+          local_6b = '\0';
+        }
+        if ((local_6b != '\0') ||
+           (iVar3 = _BG_GetWeaponDef__YAPBUWeaponDef__TWeapon___Z(local_cc),
+           *(char *)(iVar3 + 0x64a) == '\0')) {
+          local_e0 = _BG_GetWeaponDef__YAPBUWeaponDef__TWeapon___Z(local_cc);
+          cVar5 = _BG_IsDualWield__YA_NTWeapon___Z(local_cc);
+          if (cVar5 != '\0') {
+            local_d8 = _BG_GetDualWieldWeapon__YA_ATWeapon__T1__Z(local_cc);
+            if ((local_d8 == 0) || ((local_d8 & 0xff) == 0)) {
+              local_6a = '\x01';
+            }
+            else {
+              local_6a = '\0';
+            }
+            local_78 = local_d8;
+            if (local_6a == '\0') {
+              uVar4 = _BG_GetAmmoInClip__YAHPBUplayerState_s__TWeapon___Z(local_dc,local_cc);
+              local_d4 = _BG_GetClipSize__YAHTWeapon___Z(local_cc);
+              _AmmoColor__YAXPAUcg_t__AATvec3_t__TWeapon___Z(local_c8,auStack_f0,local_d8);
+              if (local_d4 < 10) {
+                _Com_sprintf__YAHPADHPBDZZ(auStack_c0,0x40,0xffffffff82006f8c,uVar4);
+              }
+              else {
+                _Com_sprintf__YAHPADHPBDZZ(auStack_c0,0x40,0xffffffff82006f94,uVar4);
+              }
+              local_d0 = 1.0 < cg_hudStereo3DScale;
+              local_64 = (uint)(byte)local_d0;
+              _ScrPlace_DisableStereo3DHudScaling__YAXXZ();
+              dVar8 = (double)(float)extraout_f1;
+              dVar7 = (double)param_2[1];
+              dVar6 = (double)*param_2;
+              uVar1 = _ScrPlace_GetView__YAPBUScreenPlacement__W4LocalClientNum_t___Z(uVar2);
+              _UI_DrawText__YAXPBUScreenPlacement__PBDHPAUFont_s__MMHHMABTvec4_t__HW4LocalClientNum_t___Z
+                        (dVar6,dVar7,dVar8,uVar1,auStack_c0,0x7fffffff,param_3);
+              if (local_d0 != '\0') {
+                _ScrPlace_EnableStereo3DHudScaling__YAXXZ();
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+  __restgprlr_25();
+  return;
 }
 
 
@@ -1232,13 +1600,83 @@ void _DpadTextPos__YAXW4LocalClientNum_t__PBUrectDef_s__IW4weaponIconRatioType_t
 
 
 // 8235CAD0  ?CG_DrawPlayerActionSlotBind@@YAXW4LocalClientNum_t@@PBUrectDef_s@@ITvec4_t@@PAUFont_s@@MHHPAUitemDef_s@@PBD@Z  (line unknown)
+// global hud_fade_ammodisplay 84855468 HighGlobal dvar_t * (4)
 
 void _CG_DrawPlayerActionSlotBind__YAXW4LocalClientNum_t__PBUrectDef_s__ITvec4_t__PAUFont_s__MHHPAUitemDef_s__PBD_Z
-               (void)
+               (undefined8 param_1,float *param_2,uint param_3,undefined8 param_4,undefined8 param_5
+               ,undefined4 param_6,undefined8 param_7,undefined4 param_8)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_25();
+  undefined4 uVar1;
+  undefined4 uVar2;
+  undefined8 in_r0;
+  undefined4 uVar4;
+  char cVar5;
+  undefined8 uVar3;
+  double extraout_f1;
+  double dVar6;
+  double dVar7;
+  double dVar8;
+  undefined8 in_stack_00000030;
+  undefined8 in_stack_00000038;
+  undefined4 in_stack_00000044;
+  float in_stack_0000004c;
+  undefined4 in_stack_00000054;
+  undefined4 in_stack_0000006c;
+  undefined1 auStack_90 [12];
+  float fStack_84;
+  int local_80;
+  int local_7c;
+  float local_78;
+  int local_74;
+  float *local_70;
+  longlong local_68;
+  
+  uVar4 = __savegprlr_25();
+  in_stack_0000004c = (float)extraout_f1;
+  in_stack_00000030 = param_4;
+  in_stack_00000038 = param_5;
+  in_stack_00000044 = param_6;
+  in_stack_00000054 = param_8;
+  if ((param_2 == (float *)0x0) &&
+     (cVar5 = Assert_MyHandler(0xffffffff82006f50,0x547,0,0xffffffff82006f9c,0xffffffff8200143a),
+     cVar5 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  if ((3 < param_3) &&
+     (cVar5 = Assert_MyHandler(0xffffffff82006f50,0x548,0,0xffffffff82006fe0,0xffffffff8200700c,
+                               param_3,0,3), cVar5 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  local_7c = _CG_GetLocalClientGlobals__YAPAUcg_t__W4LocalClientNum_t___Z(uVar4);
+  local_80 = local_7c + 0x480a8;
+  _Vec4Copy__YAXABTvec4_t__AAT1__Z(&stack0x00000030,auStack_90);
+  cVar5 = _ActionSlotIsActive__YA_NW4LocalClientNum_t__I_Z(uVar4,param_3);
+  if (cVar5 != '\0') {
+    _Vec3Mul__YAXABTvec3_t__0AAT1__Z(auStack_90,0xffffffff820070e0,auStack_90);
+    fStack_84 = 0.8;
+  }
+  local_70 = &fStack_84;
+  dVar6 = (double)_Dvar_GetFloat__YAMPBUdvar_t___Z(hud_fade_ammodisplay);
+  local_78 = (float)(dVar6 * 1000.0);
+  dVar6 = floor((double)(local_78 + 0.5));
+  local_74 = (int)dVar6;
+  local_68 = (longlong)local_74;
+  _Dvar_GetFloat__YAMPBUdvar_t___Z(hud_fade_ammodisplay);
+  dVar6 = (double)_CG_FadeHudMenu__YAMW4LocalClientNum_t__MHH_Z(uVar4);
+  uVar2 = in_stack_0000006c;
+  uVar1 = in_stack_00000044;
+  *local_70 = (float)((double)*local_70 * dVar6);
+  if (fStack_84 != 0.0) {
+    dVar8 = (double)in_stack_0000004c;
+    dVar7 = (double)param_2[1];
+    dVar6 = (double)*param_2;
+    uVar3 = _ScrPlace_GetView__YAPBUScreenPlacement__W4LocalClientNum_t___Z(uVar4);
+    _UI_DrawText__YAXPBUScreenPlacement__PBDHPAUFont_s__MMHHMABTvec4_t__HW4LocalClientNum_t___Z
+              (dVar6,dVar7,dVar8,uVar3,uVar2,0x7fffffff,uVar1);
+  }
+  __restgprlr_25();
+  return;
 }
 
 
@@ -1439,11 +1877,34 @@ void _CG_DrawPlayerWeaponAmmoClipGraphic__YAXW4LocalClientNum_t__PBUrectDef_s__A
 
 // 8235D400  ?GetBaseRectPos@@YAXW4LocalClientNum_t@@PBUrectDef_s@@AATvec2_t@@@Z  (line unknown)
 
-void _GetBaseRectPos__YAXW4LocalClientNum_t__PBUrectDef_s__AATvec2_t___Z(void)
+void _GetBaseRectPos__YAXW4LocalClientNum_t__PBUrectDef_s__AATvec2_t___Z
+               (undefined8 param_1,undefined4 *param_2,undefined4 *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_26();
+  undefined4 uVar1;
+  undefined4 uVar2;
+  undefined8 in_r0;
+  undefined4 uVar4;
+  char cVar5;
+  undefined8 uVar3;
+  undefined1 auStack_40 [4];
+  undefined1 auStack_3c [60];
+  
+  uVar4 = __savegprlr_26();
+  if ((param_2 == (undefined4 *)0x0) &&
+     (cVar5 = Assert_MyHandler(0xffffffff82006f50,0x47,0,0xffffffff82006f9c,0xffffffff8200143a),
+     cVar5 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  *param_3 = *param_2;
+  param_3[1] = param_2[1];
+  uVar1 = param_2[5];
+  uVar2 = param_2[4];
+  uVar3 = _ScrPlace_GetView__YAPBUScreenPlacement__W4LocalClientNum_t___Z(uVar4);
+  _ScrPlace_ApplyRect__YAXPBUScreenPlacement__PAM111HH_Z
+            (uVar3,param_3,param_3 + 1,auStack_3c,auStack_40,uVar2,uVar1);
+  __restgprlr_26();
+  return;
 }
 
 
@@ -1924,11 +2385,57 @@ void _CG_DrawPlayerWeaponAmmoClipGraphicDualWield__YAXW4LocalClientNum_t__PBUrec
 
 // 8235E678  ?CG_DrawPlayerWeaponIcon@@YAXW4LocalClientNum_t@@PBUrectDef_s@@ABTvec4_t@@@Z  (line unknown)
 
-void _CG_DrawPlayerWeaponIcon__YAXW4LocalClientNum_t__PBUrectDef_s__ABTvec4_t___Z(void)
+void _CG_DrawPlayerWeaponIcon__YAXW4LocalClientNum_t__PBUrectDef_s__ABTvec4_t___Z
+               (undefined8 param_1,int param_2,undefined4 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr_28();
+  undefined4 uVar1;
+  undefined4 uVar2;
+  undefined8 in_r0;
+  undefined4 uVar4;
+  char cVar6;
+  int iVar5;
+  undefined8 uVar3;
+  double dVar7;
+  undefined1 auStack_60 [12];
+  float fStack_54;
+  uint local_50;
+  undefined4 local_4c;
+  uint local_48;
+  char local_3c;
+  float *local_38;
+  
+  uVar4 = __savegprlr_28();
+  if ((param_2 == 0) &&
+     (cVar6 = Assert_MyHandler(0xffffffff82006f50,0x604,0,0xffffffff82006f9c,0xffffffff8200143a),
+     cVar6 == '\0')) {
+    trapWord(0x1f,in_r0,0x16);
+  }
+  local_4c = _CG_GetLocalClientGlobals__YAPAUcg_t__W4LocalClientNum_t___Z(uVar4);
+  _Vec4Copy__YAXABTvec4_t__AAT1__Z(param_3,auStack_60);
+  local_38 = &fStack_54;
+  dVar7 = (double)_AmmoCounterFadeAlpha__YAMW4LocalClientNum_t__PAUcg_t___Z(uVar4,local_4c);
+  *local_38 = (float)((double)*local_38 * dVar7);
+  if (fStack_54 != 0.0) {
+    local_50 = _GetWeapon__YA_ATWeapon__PBUcg_t___Z(local_4c);
+    if ((local_50 == 0) || ((local_50 & 0xff) == 0)) {
+      local_3c = '\x01';
+    }
+    else {
+      local_3c = '\0';
+    }
+    local_48 = local_50;
+    if (local_3c == '\0') {
+      iVar5 = _BG_GetWeaponDef__YAPBUWeaponDef__TWeapon___Z(local_50);
+      uVar1 = *(undefined4 *)(iVar5 + 0x3c0);
+      uVar2 = *(undefined4 *)(iVar5 + 0x3bc);
+      uVar3 = _ScrPlace_GetView__YAPBUScreenPlacement__W4LocalClientNum_t___Z(uVar4);
+      _DrawStretchPicGun__YAXPBUScreenPlacement__PBUrectDef_s__ABTvec4_t__PAUMaterial__W4weaponIconRatioType_t___Z
+                (uVar3,param_2,auStack_60,uVar2,uVar1);
+    }
+  }
+  __restgprlr_28();
+  return;
 }
 
 
