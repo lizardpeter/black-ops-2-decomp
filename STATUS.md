@@ -121,11 +121,31 @@ Preliminary inventory from the exception directory (`.pdata`): every non-leaf fu
 
 ## CoDMP_X360
 
-Function inventory pending.
+| status | functions | reached |
+|---|---:|---|
+| located | 26 | ████████████████████ 100.00% |
+| named | 36,735 | ████████████████████ 99.93% |
+| typed | 0 | ░░░░░░░░░░░░░░░░░░░░ 0.00% |
+| decompiled | 0 | ░░░░░░░░░░░░░░░░░░░░ 0.00% |
+| compiles | 0 | ░░░░░░░░░░░░░░░░░░░░ 0.00% |
+| matches | 0 | ░░░░░░░░░░░░░░░░░░░░ 0.00% |
+| integrated | 0 | ░░░░░░░░░░░░░░░░░░░░ 0.00% |
+
+36,761 functions known. Reconstructed (decompiled or better): 0.
 
 ## CoDMP_rd_X360
 
-Function inventory pending.
+| status | functions | reached |
+|---|---:|---|
+| located | 59 | ████████████████████ 100.00% |
+| named | 50,059 | ████████████████████ 99.88% |
+| typed | 0 | ░░░░░░░░░░░░░░░░░░░░ 0.00% |
+| decompiled | 0 | ░░░░░░░░░░░░░░░░░░░░ 0.00% |
+| compiles | 0 | ░░░░░░░░░░░░░░░░░░░░ 0.00% |
+| matches | 0 | ░░░░░░░░░░░░░░░░░░░░ 0.00% |
+| integrated | 0 | ░░░░░░░░░░░░░░░░░░░░ 0.00% |
+
+50,118 functions known. Reconstructed (decompiled or better): 0.
 
 ## CoDMPServer_XBOX
 

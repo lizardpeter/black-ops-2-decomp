@@ -1,0 +1,217 @@
+2026-12-07 19:23:16 INFO  (LoggingInitialization) Using log config file: jar:file:/opt/ghidra/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml  
+2026-12-07 19:23:16 INFO  (LoggingInitialization) Using log file: /tmp/out/decompile-5.log  
+2026-12-07 19:23:16 DEBUG (GhidraObjectInputFilter) Including serial input filter: FileSystem/data/client.rmi.serial.filter  
+2026-12-07 19:23:16 INFO  (Preferences) Loading user preferences: /home/runner/.config/ghidra/ghidra_12.1.4_PUBLIC/preferences  
+2026-12-07 19:23:16 INFO  (ClassSearcher) Searching for classes...  
+2026-12-07 19:23:17 INFO  (ClassSearcher) Class search complete (709 ms)  
+2026-12-07 19:23:18 INFO  (DefaultSSLContextInitializer) Initializing SSL Context  
+2026-12-07 19:23:19 INFO  (SecureRandomFactory) Initializing Random Number Generator...  
+2026-12-07 19:23:19 INFO  (SecureRandomFactory) Random Number Generator initialization complete: NativePRNGNonBlocking  
+2026-12-07 19:23:19 INFO  (DefaultTrustManagerFactory) Trust manager disabled, cacerts have not been set  
+2026-12-07 19:23:19 INFO  (FileCacheMaintenanceDaemon) Starting cache cleanup: /var/tmp/runner-ghidra/fscache2  
+2026-12-07 19:23:19 INFO  (FileCacheMaintenanceDaemon) Finished cache cleanup, estimated storage used: 0  
+2026-12-07 19:23:20 INFO  (AnalyzeHeadless) Headless startup complete (4903 ms)  
+2026-12-07 19:23:20 INFO  (ClassSearcher) Class searcher loaded 59 extension points (20 false positives)  
+2026-12-07 19:23:21 INFO  (HeadlessAnalyzer) HEADLESS Script Paths:
+    /opt/ghidra/Ghidra/Features/SystemEmulation/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/GnuDemangler/ghidra_scripts
+    /home/runner/work/black-ops-2-decomp/black-ops-2-decomp/tools/ghidra
+    /opt/ghidra/Ghidra/Features/WildcardAssembler/ghidra_scripts
+    /opt/ghidra/Ghidra/Processors/DATA/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/DecompilerDependent/ghidra_scripts
+    /opt/ghidra/Ghidra/Processors/JVM/ghidra_scripts
+    /opt/ghidra/Ghidra/Debug/Debugger-rmi-trace/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/MicrosoftCodeAnalyzer/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/VersionTracking/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/PyGhidra/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/SwiftDemangler/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/Base/ghidra_scripts
+    /opt/ghidra/Ghidra/Processors/Atmel/ghidra_scripts
+    /opt/ghidra/Ghidra/Debug/Debugger/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/Decompiler/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/FunctionID/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/PDB/ghidra_scripts
+    /opt/ghidra/Ghidra/Processors/8051/ghidra_scripts
+    /opt/ghidra/Ghidra/Processors/PIC/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/FileFormats/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/BSim/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/BytePatterns/ghidra_scripts  
+2026-12-07 19:23:21 INFO  (HeadlessAnalyzer) HEADLESS: execution starts  
+2026-12-07 19:23:21 INFO  (HeadlessAnalyzer) Opening existing project: /tmp/proj/t6  
+2026-12-07 19:23:21 DEBUG (DefaultProjectManager) No tools found; Installing default tools  
+2026-12-07 19:23:21 DEBUG (DefaultProjectManager) 	no recent project directories found  
+2026-12-07 19:23:21 INFO  (HeadlessProject) Opening project: /tmp/proj/t6  
+2026-12-07 19:23:23 INFO  (HeadlessAnalyzer) REPORT: Processing read-only project file: /CoDMP_X360.exe  
+2026-12-07 19:23:23 INFO  (HeadlessAnalyzer) REPORT: Execute script: Decompile.java '/tmp/out/decomp-5.jsonl' '5' '6' '90'   
+2026-12-07 19:23:25 INFO  (HeadlessAnalyzer) SCRIPT: /home/runner/work/black-ops-2-decomp/black-ops-2-decomp/tools/ghidra/Decompile.java  
+2026-12-07 19:23:29 WARN  (DecompileCallback) Decompiling 824692e0, pcode error at 824692ec: Unable to resolve constructor at 824692ec  
+2026-12-07 19:23:29 INFO  (GhidraScript) Decompile.java> shard 5: 1000 ok, 0 failed, 4s  
+2026-12-07 19:23:30 WARN  (DecompileCallback) Decompiling 82518688, pcode error at 82518694: Unable to resolve constructor at 82518694  
+2026-12-07 19:23:30 WARN  (DecompileCallback) Decompiling 825196a8, pcode error at 825196bc: Unable to resolve constructor at 825196bc  
+2026-12-07 19:23:33 INFO  (GhidraScript) Decompile.java> shard 5: 2000 ok, 0 failed, 7s  
+2026-12-07 19:23:34 WARN  (DecompileCallback) Decompiling 82720ae0, pcode error at 82720b10: Unable to resolve constructor at 82720b10  
+2026-12-07 19:23:34 WARN  (DecompileCallback) Decompiling 82720ae0, pcode error at 82720b64: Unable to resolve constructor at 82720b64  
+2026-12-07 19:23:34 WARN  (DecompileCallback) Decompiling 82720ae0, pcode error at 82720b9c: Unable to resolve constructor at 82720b9c  
+2026-12-07 19:23:34 WARN  (DecompileCallback) Decompiling 82720ae0, pcode error at 82720bec: Unable to resolve constructor at 82720bec  
+2026-12-07 19:23:35 WARN  (DecompileCallback) Decompiling 8278be00, pcode error at 8278bf00: Unable to resolve constructor at 8278bf00  
+2026-12-07 19:23:35 WARN  (DecompileCallback) Decompiling 827e90a0, pcode error at 827e90b4: Unable to resolve constructor at 827e90b4  
+2026-12-07 19:23:35 WARN  (DecompileCallback) Decompiling 82858730, pcode error at 8285874c: Unable to resolve constructor at 8285874c  
+2026-12-07 19:23:36 INFO  (GhidraScript) Decompile.java> shard 5: 3000 ok, 0 failed, 10s  
+2026-12-07 19:23:37 WARN  (DecompileCallback) Decompiling 8291a2e8, pcode error at 8291a324: Unable to resolve constructor at 8291a324  
+2026-12-07 19:23:37 WARN  (DecompileCallback) Decompiling 8291bd98, pcode error at 8291bdb0: Unable to resolve constructor at 8291bdb0  
+2026-12-07 19:23:37 WARN  (DecompileCallback) Decompiling 8291ecb0, pcode error at 8291ece8: Unable to resolve constructor at 8291ece8  
+2026-12-07 19:23:37 WARN  (DecompileCallback) Decompiling 82920e18, pcode error at 82920e4c: Unable to resolve constructor at 82920e4c  
+2026-12-07 19:23:37 WARN  (DecompileCallback) Decompiling 829264e0, pcode error at 82926514: Unable to resolve constructor at 82926514  
+2026-12-07 19:23:37 WARN  (DecompileCallback) Decompiling 829286d8, pcode error at 829286e0: Unable to resolve constructor at 829286e0  
+2026-12-07 19:23:37 WARN  (DecompileCallback) Decompiling 8292b380, pcode error at 8292b384: Unable to resolve constructor at 8292b384  
+2026-12-07 19:23:37 WARN  (DecompileCallback) Decompiling 8292cdf8, pcode error at 8292ce00: Unable to resolve constructor at 8292ce00  
+2026-12-07 19:23:37 WARN  (DecompileCallback) Decompiling 8292ed88, pcode error at 8292edb0: Unable to resolve constructor at 8292edb0  
+2026-12-07 19:23:37 WARN  (DecompileCallback) Decompiling 82931b68, pcode error at 82931b98: Unable to resolve constructor at 82931b98  
+2026-12-07 19:23:37 WARN  (DecompileCallback) Decompiling 82934f18, pcode error at 82934f38: Unable to resolve constructor at 82934f38  
+2026-12-07 19:23:37 WARN  (DecompileCallback) Decompiling 82937408, pcode error at 82937438: Unable to resolve constructor at 82937438  
+2026-12-07 19:23:37 WARN  (DecompileCallback) Decompiling 829397f8, pcode error at 8293981c: Unable to resolve constructor at 8293981c  
+2026-12-07 19:23:37 WARN  (DecompileCallback) Decompiling 8293ac90, pcode error at 8293acbc: Unable to resolve constructor at 8293acbc  
+2026-12-07 19:23:37 WARN  (DecompileCallback) Decompiling 8293c128, pcode error at 8293c15c: Unable to resolve constructor at 8293c15c  
+2026-12-07 19:23:37 WARN  (DecompileCallback) Decompiling 8293deb8, pcode error at 8293dec0: Unable to resolve constructor at 8293dec0  
+2026-12-07 19:23:37 WARN  (DecompileCallback) Decompiling 829409a0, pcode error at 829409d8: Unable to resolve constructor at 829409d8  
+2026-12-07 19:23:38 INFO  (GhidraScript) Decompile.java> shard 5: 4000 ok, 0 failed, 13s  
+2026-12-07 19:23:39 WARN  (DecompileCallback) Decompiling 82a9bfb8, pcode error at 82a9bffc: Unable to resolve constructor at 82a9bffc  
+2026-12-07 19:23:39 WARN  (DecompileCallback) Decompiling 82aa4390, pcode error at 82aa4458: Unable to resolve constructor at 82aa4458  
+2026-12-07 19:23:39 WARN  (DecompileCallback) Decompiling 82aae6a8, pcode error at 82aae6cc: Unable to resolve constructor at 82aae6cc  
+2026-12-07 19:23:39 WARN  (DecompileCallback) Decompiling 82ab2fc8, pcode error at 82ab2fc8: Unable to resolve constructor at 82ab2fc8  
+2026-12-07 19:23:39 WARN  (DecompileCallback) Decompiling 82ab7530, pcode error at 82ab758c: Unable to resolve constructor at 82ab758c  
+2026-12-07 19:23:39 WARN  (DecompileCallback) Decompiling 82acff50, pcode error at 82acff88: Unable to resolve constructor at 82acff88  
+2026-12-07 19:23:39 WARN  (DecompileCallback) Decompiling 82ad5c70, pcode error at 82ad5d30: Unable to resolve constructor at 82ad5d30  
+2026-12-07 19:23:39 WARN  (DecompileCallback) Decompiling 82ad5c70, pcode error at 82ad5d48: Unable to resolve constructor at 82ad5d48  
+2026-12-07 19:23:39 WARN  (DecompileCallback) Decompiling 82ad5c70, pcode error at 82ad5d60: Unable to resolve constructor at 82ad5d60  
+2026-12-07 19:23:40 WARN  (DecompileCallback) Decompiling 82addfd8, pcode error at 82ade01c: Unable to resolve constructor at 82ade01c  
+2026-12-07 19:23:40 WARN  (DecompileCallback) Decompiling 82ae4ae8, pcode error at 82ae4b58: Unable to resolve constructor at 82ae4b58  
+2026-12-07 19:23:40 WARN  (DecompileCallback) Decompiling 82ae4ae8, pcode error at 82ae4bc4: Unable to resolve constructor at 82ae4bc4  
+2026-12-07 19:23:40 WARN  (DecompileCallback) Decompiling 82ae87f0, pcode error at 82ae89e4: Unable to resolve constructor at 82ae89e4  
+2026-12-07 19:23:40 WARN  (DecompileCallback) Decompiling 82ae99a0, pcode error at 82ae99a4: Unable to resolve constructor at 82ae99a4  
+2026-12-07 19:23:40 WARN  (DecompileCallback) Decompiling 82aea670, pcode error at 82aea670: Unable to resolve constructor at 82aea670  
+2026-12-07 19:23:40 WARN  (DecompileCallback) Decompiling 82aee9f0, pcode error at 82aeea00: Unable to resolve constructor at 82aeea00  
+2026-12-07 19:23:40 WARN  (DecompileCallback) Decompiling 82aefa78, pcode error at 82aefa90: Unable to resolve constructor at 82aefa90  
+2026-12-07 19:23:40 WARN  (DecompileCallback) Decompiling 82afbf90, pcode error at 82afbf90: Unable to resolve constructor at 82afbf90  
+2026-12-07 19:23:40 WARN  (DecompileCallback) Decompiling 82afcf98, pcode error at 82afcfbc: Unable to resolve constructor at 82afcfbc  
+2026-12-07 19:23:40 WARN  (DecompileCallback) Decompiling 82afe920, pcode error at 82afe93c: Unable to resolve constructor at 82afe93c  
+2026-12-07 19:23:40 WARN  (DecompileCallback) Decompiling 82b021a8, pcode error at 82b021e8: Unable to resolve constructor at 82b021e8  
+2026-12-07 19:23:40 WARN  (DecompileCallback) Decompiling 82b035b0, pcode error at 82b035d8: Unable to resolve constructor at 82b035d8  
+2026-12-07 19:23:40 WARN  (DecompileCallback) Decompiling 82b0a5c0, pcode error at 82b0a5e4: Unable to resolve constructor at 82b0a5e4  
+2026-12-07 19:23:40 WARN  (DecompileCallback) Decompiling 82b2bea8, pcode error at 82b2beb4: Unable to resolve constructor at 82b2beb4  
+2026-12-07 19:23:40 WARN  (DecompileCallback) Decompiling 82b51ad0, pcode error at 82b51b58: Unable to resolve constructor at 82b51b58  
+2026-12-07 19:23:40 WARN  (DecompileCallback) Decompiling 82b51ad0, pcode error at 82b51c84: Unable to resolve constructor at 82b51c84  
+2026-12-07 19:23:40 WARN  (DecompileCallback) Decompiling 82b58d40, pcode error at 82b58df4: Unable to resolve constructor at 82b58df4  
+2026-12-07 19:23:40 WARN  (DecompileCallback) Decompiling 82b65e08, pcode error at 82b65efc: Unable to resolve constructor at 82b65efc  
+2026-12-07 19:23:40 WARN  (DecompileCallback) Decompiling 82b70ee0, pcode error at 82b70f20: Unable to resolve constructor at 82b70f20  
+2026-12-07 19:23:40 WARN  (DecompileCallback) Decompiling 82b70ee0, pcode error at 82b71208: Unable to resolve constructor at 82b71208  
+2026-12-07 19:23:40 WARN  (DecompileCallback) Decompiling 82b7d708, pcode error at 82d3c230: Unable to resolve constructor at 82d3c230  
+2026-12-07 19:23:40 WARN  (DecompileCallback) Decompiling 82b8fa90, pcode error at 82b8fb28: Unable to resolve constructor at 82b8fb28  
+2026-12-07 19:23:41 WARN  (DecompileCallback) Decompiling 82baaad0, pcode error at 82baab78: Unable to resolve constructor at 82baab78  
+2026-12-07 19:23:41 WARN  (DecompileCallback) Decompiling 82bad7c8, pcode error at 82bad9cc: Unable to resolve constructor at 82bad9cc  
+2026-12-07 19:23:41 WARN  (DecompileCallback) Decompiling 82bd2458, pcode error at 82bd24f8: Unable to resolve constructor at 82bd24f8  
+2026-12-07 19:23:41 INFO  (GhidraScript) Decompile.java> shard 5: 5000 ok, 0 failed, 16s  
+2026-12-07 19:23:42 WARN  (DecompileCallback) Decompiling 82c82658, pcode error at 82c82670: Unable to resolve constructor at 82c82670  
+2026-12-07 19:23:43 WARN  (DecompileCallback) Decompiling 82cf4838, pcode error at 82cf4a34: Unable to resolve constructor at 82cf4a34  
+2026-12-07 19:23:43 WARN  (DecompileCallback) Decompiling 82cf4838, pcode error at 82cf4b20: Unable to resolve constructor at 82cf4b20  
+2026-12-07 19:23:43 WARN  (DecompileCallback) Decompiling 82cf8a68, pcode error at 82cf8a70: Unable to resolve constructor at 82cf8a70  
+2026-12-07 19:23:43 WARN  (DecompileCallback) Decompiling 82d0297c, pcode error at 82d02980: Unable to resolve constructor at 82d02980  
+2026-12-07 19:23:43 WARN  (DecompileCallback) Decompiling 82d02bbc, pcode error at 82d02bc0: Unable to resolve constructor at 82d02bc0  
+2026-12-07 19:23:43 WARN  (DecompileCallback) Decompiling 82d02c14, pcode error at 82d02c18: Unable to resolve constructor at 82d02c18  
+2026-12-07 19:23:43 WARN  (DecompileCallback) Decompiling 82d1d2c8, pcode error at 82d3ce40: Unable to resolve constructor at 82d3ce40  
+2026-12-07 19:23:43 WARN  (DecompileCallback) Decompiling 82d31d78, pcode error at 82d31d8c: Unable to resolve constructor at 82d31d8c  
+2026-12-07 19:23:43 WARN  (DecompileCallback) Decompiling 82d31e38, pcode error at 82d31e4c: Unable to resolve constructor at 82d31e4c  
+2026-12-07 19:23:43 WARN  (DecompileCallback) Decompiling 82d31ef8, pcode error at 82d31f0c: Unable to resolve constructor at 82d31f0c  
+2026-12-07 19:23:43 WARN  (DecompileCallback) Decompiling 82d31fb8, pcode error at 82d31fcc: Unable to resolve constructor at 82d31fcc  
+2026-12-07 19:23:43 WARN  (DecompileCallback) Decompiling 82d32078, pcode error at 82d3208c: Unable to resolve constructor at 82d3208c  
+2026-12-07 19:23:43 WARN  (DecompileCallback) Decompiling 82d32138, pcode error at 82d3214c: Unable to resolve constructor at 82d3214c  
+2026-12-07 19:23:43 WARN  (DecompileCallback) Decompiling 82d321f8, pcode error at 82d3220c: Unable to resolve constructor at 82d3220c  
+2026-12-07 19:23:43 WARN  (DecompileCallback) Decompiling 82d322b8, pcode error at 82d322cc: Unable to resolve constructor at 82d322cc  
+2026-12-07 19:23:43 WARN  (DecompileCallback) Decompiling 82d32378, pcode error at 82d3238c: Unable to resolve constructor at 82d3238c  
+2026-12-07 19:23:43 WARN  (DecompileCallback) Decompiling 82d32438, pcode error at 82d3244c: Unable to resolve constructor at 82d3244c  
+2026-12-07 19:23:43 WARN  (DecompileCallback) Decompiling 82d33998, pcode error at 82d3399c: Unable to resolve constructor at 82d3399c  
+2026-12-07 19:23:43 WARN  (DecompileCallback) Decompiling 82d33d10, pcode error at 82d33d14: Unable to resolve constructor at 82d33d14  
+2026-12-07 19:23:43 WARN  (DecompileCallback) Decompiling 82d356c8, pcode error at 82d356dc: Unable to resolve constructor at 82d356dc  
+2026-12-07 19:23:43 WARN  (DecompileCallback) Decompiling 82d35798, pcode error at 82d357ac: Unable to resolve constructor at 82d357ac  
+2026-12-07 19:23:43 WARN  (DecompileCallback) Decompiling 82d36ac8, pcode error at 82d36acc: Unable to resolve constructor at 82d36acc  
+2026-12-07 19:23:43 WARN  (DecompileCallback) Decompiling 82d36b70, pcode error at 82d36b84: Unable to resolve constructor at 82d36b84  
+2026-12-07 19:23:43 WARN  (DecompileCallback) Decompiling 82d36c20, pcode error at 82d36c34: Unable to resolve constructor at 82d36c34  
+2026-12-07 19:23:43 WARN  (DecompileCallback) Decompiling 82d36ce8, pcode error at 82d36cec: Unable to resolve constructor at 82d36cec  
+2026-12-07 19:23:43 WARN  (DecompileCallback) Decompiling 82d36d98, pcode error at 82d36dac: Unable to resolve constructor at 82d36dac  
+2026-12-07 19:23:43 WARN  (DecompileCallback) Decompiling 82d36e58, pcode error at 82d36e6c: Unable to resolve constructor at 82d36e6c  
+2026-12-07 19:23:43 WARN  (DecompileCallback) Decompiling 82d36f10, pcode error at 82d36f24: Unable to resolve constructor at 82d36f24  
+2026-12-07 19:23:43 WARN  (DecompileCallback) Decompiling 82d36fd0, pcode error at 82d36fe4: Unable to resolve constructor at 82d36fe4  
+2026-12-07 19:23:43 WARN  (DecompileCallback) Decompiling 82d37090, pcode error at 82d370a4: Unable to resolve constructor at 82d370a4  
+2026-12-07 19:23:43 WARN  (DecompileCallback) Decompiling 82d37218, pcode error at 82d3722c: Unable to resolve constructor at 82d3722c  
+2026-12-07 19:23:43 WARN  (DecompileCallback) Decompiling 82d37320, pcode error at 82d37334: Unable to resolve constructor at 82d37334  
+2026-12-07 19:23:43 WARN  (DecompileCallback) Decompiling 82d373e0, pcode error at 82d373f4: Unable to resolve constructor at 82d373f4  
+2026-12-07 19:23:43 WARN  (DecompileCallback) Decompiling 82d374a0, pcode error at 82d374b4: Unable to resolve constructor at 82d374b4  
+2026-12-07 19:23:43 WARN  (DecompileCallback) Decompiling 82d37560, pcode error at 82d37574: Unable to resolve constructor at 82d37574  
+2026-12-07 19:23:43 WARN  (DecompileCallback) Decompiling 82d39f48, pcode error at 82d39f5c: Unable to resolve constructor at 82d39f5c  
+2026-12-07 19:23:43 WARN  (DecompileCallback) Decompiling 82d3b640, pcode error at 82d3b640: Unable to resolve constructor at 82d3b640  
+2026-12-07 19:23:43 WARN  (DecompileCallback) Decompiling 82d3b6a0, pcode error at 82d3b6a0: Unable to resolve constructor at 82d3b6a0  
+2026-12-07 19:23:43 WARN  (DecompileCallback) Decompiling 82d3b700, pcode error at 82d3b700: Unable to resolve constructor at 82d3b700  
+2026-12-07 19:23:43 WARN  (DecompileCallback) Decompiling 82d3b760, pcode error at 82d3b760: Unable to resolve constructor at 82d3b760  
+2026-12-07 19:23:43 WARN  (DecompileCallback) Decompiling 82d3b7c0, pcode error at 82d3b7c0: Unable to resolve constructor at 82d3b7c0  
+2026-12-07 19:23:43 WARN  (DecompileCallback) Decompiling 82d3b820, pcode error at 82d3b820: Unable to resolve constructor at 82d3b820  
+2026-12-07 19:23:43 WARN  (DecompileCallback) Decompiling 82d3b880, pcode error at 82d3b880: Unable to resolve constructor at 82d3b880  
+2026-12-07 19:23:43 WARN  (DecompileCallback) Decompiling 82d3b8e0, pcode error at 82d3b8e0: Unable to resolve constructor at 82d3b8e0  
+2026-12-07 19:23:43 WARN  (DecompileCallback) Decompiling 82d3b940, pcode error at 82d3b940: Unable to resolve constructor at 82d3b940  
+2026-12-07 19:23:43 WARN  (DecompileCallback) Decompiling 82d3b9a0, pcode error at 82d3b9a0: Unable to resolve constructor at 82d3b9a0  
+2026-12-07 19:23:43 WARN  (DecompileCallback) Decompiling 82d3ba00, pcode error at 82d3ba00: Unable to resolve constructor at 82d3ba00  
+2026-12-07 19:23:43 WARN  (DecompileCallback) Decompiling 82d3ba60, pcode error at 82d3ba60: Unable to resolve constructor at 82d3ba60  
+2026-12-07 19:23:43 WARN  (DecompileCallback) Decompiling 82d3bac0, pcode error at 82d3bac0: Unable to resolve constructor at 82d3bac0  
+2026-12-07 19:23:43 WARN  (DecompileCallback) Decompiling 82d3bb20, pcode error at 82d3bb20: Unable to resolve constructor at 82d3bb20  
+2026-12-07 19:23:43 WARN  (DecompileCallback) Decompiling 82d3bb80, pcode error at 82d3bb80: Unable to resolve constructor at 82d3bb80  
+2026-12-07 19:23:43 WARN  (DecompileCallback) Decompiling 82d3bbe0, pcode error at 82d3bbe0: Unable to resolve constructor at 82d3bbe0  
+2026-12-07 19:23:43 WARN  (DecompileCallback) Decompiling 82d3bc40, pcode error at 82d3bc40: Unable to resolve constructor at 82d3bc40  
+2026-12-07 19:23:43 WARN  (DecompileCallback) Decompiling 82d3bca0, pcode error at 82d3bca0: Unable to resolve constructor at 82d3bca0  
+2026-12-07 19:23:43 WARN  (DecompileCallback) Decompiling 82d3bd00, pcode error at 82d3bd00: Unable to resolve constructor at 82d3bd00  
+2026-12-07 19:23:43 WARN  (DecompileCallback) Decompiling 82d3bd60, pcode error at 82d3bd60: Unable to resolve constructor at 82d3bd60  
+2026-12-07 19:23:43 WARN  (DecompileCallback) Decompiling 82d3bdc0, pcode error at 82d3bdc0: Unable to resolve constructor at 82d3bdc0  
+2026-12-07 19:23:43 WARN  (DecompileCallback) Decompiling 82d3be20, pcode error at 82d3be20: Unable to resolve constructor at 82d3be20  
+2026-12-07 19:23:43 WARN  (DecompileCallback) Decompiling 82d3be80, pcode error at 82d3be80: Unable to resolve constructor at 82d3be80  
+2026-12-07 19:23:43 WARN  (DecompileCallback) Decompiling 82d3bee0, pcode error at 82d3bee0: Unable to resolve constructor at 82d3bee0  
+2026-12-07 19:23:43 WARN  (DecompileCallback) Decompiling 82d3bf40, pcode error at 82d3bf40: Unable to resolve constructor at 82d3bf40  
+2026-12-07 19:23:43 WARN  (DecompileCallback) Decompiling 82d3bfa0, pcode error at 82d3bfa0: Unable to resolve constructor at 82d3bfa0  
+2026-12-07 19:23:43 WARN  (DecompileCallback) Decompiling 82d3c000, pcode error at 82d3c000: Unable to resolve constructor at 82d3c000  
+2026-12-07 19:23:43 WARN  (DecompileCallback) Decompiling 82d3c060, pcode error at 82d3c060: Unable to resolve constructor at 82d3c060  
+2026-12-07 19:23:43 WARN  (DecompileCallback) Decompiling 82d3c0c0, pcode error at 82d3c0c0: Unable to resolve constructor at 82d3c0c0  
+2026-12-07 19:23:43 WARN  (DecompileCallback) Decompiling 82d3c120, pcode error at 82d3c120: Unable to resolve constructor at 82d3c120  
+2026-12-07 19:23:43 WARN  (DecompileCallback) Decompiling 82d3c180, pcode error at 82d3c180: Unable to resolve constructor at 82d3c180  
+2026-12-07 19:23:43 WARN  (DecompileCallback) Decompiling 82d3c1e0, pcode error at 82d3c1e0: Unable to resolve constructor at 82d3c1e0  
+2026-12-07 19:23:43 WARN  (DecompileCallback) Decompiling 82d3c240, pcode error at 82d3c240: Unable to resolve constructor at 82d3c240  
+2026-12-07 19:23:43 WARN  (DecompileCallback) Decompiling 82d3c2a0, pcode error at 82d3c2a0: Unable to resolve constructor at 82d3c2a0  
+2026-12-07 19:23:43 WARN  (DecompileCallback) Decompiling 82d3c300, pcode error at 82d3c300: Unable to resolve constructor at 82d3c300  
+2026-12-07 19:23:43 WARN  (DecompileCallback) Decompiling 82d3c360, pcode error at 82d3c360: Unable to resolve constructor at 82d3c360  
+2026-12-07 19:23:43 WARN  (DecompileCallback) Decompiling 82d3c3c0, pcode error at 82d3c3c0: Unable to resolve constructor at 82d3c3c0  
+2026-12-07 19:23:43 WARN  (DecompileCallback) Decompiling 82d3c420, pcode error at 82d3c420: Unable to resolve constructor at 82d3c420  
+2026-12-07 19:23:43 WARN  (DecompileCallback) Decompiling 82d3c480, pcode error at 82d3c480: Unable to resolve constructor at 82d3c480  
+2026-12-07 19:23:43 WARN  (DecompileCallback) Decompiling 82d3c4e0, pcode error at 82d3c4e0: Unable to resolve constructor at 82d3c4e0  
+2026-12-07 19:23:43 WARN  (DecompileCallback) Decompiling 82d3c540, pcode error at 82d3c540: Unable to resolve constructor at 82d3c540  
+2026-12-07 19:23:43 WARN  (DecompileCallback) Decompiling 82d3c5a0, pcode error at 82d3c5a0: Unable to resolve constructor at 82d3c5a0  
+2026-12-07 19:23:43 WARN  (DecompileCallback) Decompiling 82d3c600, pcode error at 82d3c600: Unable to resolve constructor at 82d3c600  
+2026-12-07 19:23:43 WARN  (DecompileCallback) Decompiling 82d3c660, pcode error at 82d3c660: Unable to resolve constructor at 82d3c660  
+2026-12-07 19:23:43 INFO  (GhidraScript) Decompile.java> shard 5: 6000 ok, 0 failed, 18s  
+2026-12-07 19:23:43 WARN  (DecompileCallback) Decompiling 82d3c6c0, pcode error at 82d3c6c0: Unable to resolve constructor at 82d3c6c0  
+2026-12-07 19:23:43 WARN  (DecompileCallback) Decompiling 82d3c720, pcode error at 82d3c720: Unable to resolve constructor at 82d3c720  
+2026-12-07 19:23:43 WARN  (DecompileCallback) Decompiling 82d3c780, pcode error at 82d3c780: Unable to resolve constructor at 82d3c780  
+2026-12-07 19:23:43 WARN  (DecompileCallback) Decompiling 82d3c7e0, pcode error at 82d3c7e0: Unable to resolve constructor at 82d3c7e0  
+2026-12-07 19:23:43 WARN  (DecompileCallback) Decompiling 82d3c840, pcode error at 82d3c840: Unable to resolve constructor at 82d3c840  
+2026-12-07 19:23:43 WARN  (DecompileCallback) Decompiling 82d3c8a0, pcode error at 82d3c8a0: Unable to resolve constructor at 82d3c8a0  
+2026-12-07 19:23:43 WARN  (DecompileCallback) Decompiling 82d3c900, pcode error at 82d3c900: Unable to resolve constructor at 82d3c900  
+2026-12-07 19:23:43 WARN  (DecompileCallback) Decompiling 82d3c960, pcode error at 82d3c960: Unable to resolve constructor at 82d3c960  
+2026-12-07 19:23:43 WARN  (DecompileCallback) Decompiling 82d3c9c0, pcode error at 82d3c9c0: Unable to resolve constructor at 82d3c9c0  
+2026-12-07 19:23:43 WARN  (DecompileCallback) Decompiling 82d3ca20, pcode error at 82d3ca20: Unable to resolve constructor at 82d3ca20  
+2026-12-07 19:23:43 WARN  (DecompileCallback) Decompiling 82d3ca80, pcode error at 82d3ca80: Unable to resolve constructor at 82d3ca80  
+2026-12-07 19:23:43 WARN  (DecompileCallback) Decompiling 82d3cae0, pcode error at 82d3cae0: Unable to resolve constructor at 82d3cae0  
+2026-12-07 19:23:43 WARN  (DecompileCallback) Decompiling 82d3cb40, pcode error at 82d3cb40: Unable to resolve constructor at 82d3cb40  
+2026-12-07 19:23:43 WARN  (DecompileCallback) Decompiling 82d3cba0, pcode error at 82d3cba0: Unable to resolve constructor at 82d3cba0  
+2026-12-07 19:23:43 WARN  (DecompileCallback) Decompiling 82d3cc00, pcode error at 82d3cc00: Unable to resolve constructor at 82d3cc00  
+2026-12-07 19:23:43 WARN  (DecompileCallback) Decompiling 82d3cc60, pcode error at 82d3cc60: Unable to resolve constructor at 82d3cc60  
+2026-12-07 19:23:43 WARN  (DecompileCallback) Decompiling 82d3ccc0, pcode error at 82d3ccc0: Unable to resolve constructor at 82d3ccc0  
+2026-12-07 19:23:43 WARN  (DecompileCallback) Decompiling 82d3cd20, pcode error at 82d3cd20: Unable to resolve constructor at 82d3cd20  
+2026-12-07 19:23:43 WARN  (DecompileCallback) Decompiling 82d3cd80, pcode error at 82d3cd80: Unable to resolve constructor at 82d3cd80  
+2026-12-07 19:23:43 WARN  (DecompileCallback) Decompiling 82d3cde0, pcode error at 82d3cde0: Unable to resolve constructor at 82d3cde0  
+2026-12-07 19:23:43 WARN  (DecompileCallback) Decompiling 82d3ce40, pcode error at 82d3ce40: Unable to resolve constructor at 82d3ce40  
+2026-12-07 19:23:44 INFO  (GhidraScript) Decompile.java> shard 5 done: 6038 ok, 0 failed  

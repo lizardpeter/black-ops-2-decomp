@@ -1,0 +1,224 @@
+2026-12-07 19:13:01 INFO  (LoggingInitialization) Using log config file: jar:file:/opt/ghidra/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml  
+2026-12-07 19:13:01 INFO  (LoggingInitialization) Using log file: /tmp/raw/analyze.log  
+2026-12-07 19:13:01 DEBUG (GhidraObjectInputFilter) Including serial input filter: FileSystem/data/client.rmi.serial.filter  
+2026-12-07 19:13:01 INFO  (Preferences) Loading user preferences: /home/runner/.config/ghidra/ghidra_12.1.4_PUBLIC/preferences  
+2026-12-07 19:13:01 INFO  (ClassSearcher) Searching for classes...  
+2026-12-07 19:13:02 INFO  (ClassSearcher) Class search complete (888 ms)  
+2026-12-07 19:13:03 INFO  (DefaultSSLContextInitializer) Initializing SSL Context  
+2026-12-07 19:13:03 INFO  (SecureRandomFactory) Initializing Random Number Generator...  
+2026-12-07 19:13:03 INFO  (SecureRandomFactory) Random Number Generator initialization complete: NativePRNGNonBlocking  
+2026-12-07 19:13:03 INFO  (DefaultTrustManagerFactory) Trust manager disabled, cacerts have not been set  
+2026-12-07 19:13:03 INFO  (FileCacheMaintenanceDaemon) Starting cache cleanup: /var/tmp/runner-ghidra/fscache2  
+2026-12-07 19:13:03 INFO  (FileCacheMaintenanceDaemon) Finished cache cleanup, estimated storage used: 0  
+2026-12-07 19:13:07 INFO  (AnalyzeHeadless) Headless startup complete (7643 ms)  
+2026-12-07 19:13:07 INFO  (ClassSearcher) Class searcher loaded 59 extension points (20 false positives)  
+2026-12-07 19:13:07 INFO  (HeadlessAnalyzer) HEADLESS Script Paths:
+    /opt/ghidra/Ghidra/Features/SystemEmulation/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/GnuDemangler/ghidra_scripts
+    /home/runner/work/black-ops-2-decomp/black-ops-2-decomp/tools/ghidra
+    /opt/ghidra/Ghidra/Features/WildcardAssembler/ghidra_scripts
+    /opt/ghidra/Ghidra/Processors/DATA/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/DecompilerDependent/ghidra_scripts
+    /opt/ghidra/Ghidra/Processors/JVM/ghidra_scripts
+    /opt/ghidra/Ghidra/Debug/Debugger-rmi-trace/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/MicrosoftCodeAnalyzer/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/VersionTracking/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/PyGhidra/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/SwiftDemangler/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/Base/ghidra_scripts
+    /opt/ghidra/Ghidra/Processors/Atmel/ghidra_scripts
+    /opt/ghidra/Ghidra/Debug/Debugger/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/Decompiler/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/FunctionID/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/PDB/ghidra_scripts
+    /opt/ghidra/Ghidra/Processors/8051/ghidra_scripts
+    /opt/ghidra/Ghidra/Processors/PIC/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/FileFormats/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/BSim/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/BytePatterns/ghidra_scripts  
+2026-12-07 19:13:07 INFO  (HeadlessAnalyzer) HEADLESS: execution starts  
+2026-12-07 19:13:07 INFO  (HeadlessAnalyzer) Creating project: /tmp/proj/t6  
+2026-12-07 19:13:07 DEBUG (DefaultProjectManager) No tools found; Installing default tools  
+2026-12-07 19:13:07 DEBUG (DefaultProjectManager) 	no recent project directories found  
+2026-12-07 19:13:08 INFO  (DefaultProject) Creating project: /tmp/proj/t6  
+2026-12-07 19:13:08 INFO  (HeadlessAnalyzer) REPORT: Processing input files:   
+2026-12-07 19:13:08 INFO  (HeadlessAnalyzer)      project: /tmp/proj/t6  
+2026-12-07 19:13:08 INFO  (HeadlessAnalyzer) IMPORTING: file:///tmp/in/CoDMP_X360.exe  
+2026-12-07 19:13:08 WARN  (FileHeader) Section .rdata is not aligned!  
+2026-12-07 19:13:08 WARN  (FileHeader) Section .pdata is not aligned!  
+2026-12-07 19:13:08 WARN  (FileHeader) Section BINKCONS is not aligned!  
+2026-12-07 19:13:08 WARN  (FileHeader) Section RADCONST is not aligned!  
+2026-12-07 19:13:08 WARN  (FileHeader) Section .interpr is not aligned!  
+2026-12-07 19:13:08 WARN  (FileHeader) Section BINK is not aligned!  
+2026-12-07 19:13:08 WARN  (FileHeader) Section RADCODE is not aligned!  
+2026-12-07 19:13:08 WARN  (FileHeader) Section .data is not aligned!  
+2026-12-07 19:13:08 WARN  (FileHeader) Section .tls is not aligned!  
+2026-12-07 19:13:08 WARN  (FileHeader) Section .NSPCH is not aligned!  
+2026-12-07 19:13:08 WARN  (FileHeader) Section .XBMOVIE is not aligned!  
+2026-12-07 19:13:08 WARN  (FileHeader) Section BINKDATA is not aligned!  
+2026-12-07 19:13:08 WARN  (FileHeader) Section RADDATA is not aligned!  
+2026-12-07 19:13:08 WARN  (FileHeader) Section .XEXID is not aligned!  
+2026-12-07 19:13:08 WARN  (FileHeader) Section .reloc is not aligned!  
+2026-12-07 19:13:08 DEBUG (QueryOpinionService) No query results found for loader Portable Executable (PE) with primary key 498 and secondary key visualstudio  
+2026-12-07 19:13:08 WARN  (LcsHintLoadSpecChooser) Using unknown opinion: Portable Executable (PE), PowerPC:BE:64:A2ALT-32addr:default  
+2026-12-07 19:13:08 INFO  (ProgramLoader) Using Loader: Portable Executable (PE)  
+2026-12-07 19:13:08 INFO  (ProgramLoader) Using Language/Compiler: PowerPC:BE:64:A2ALT-32addr:default  
+2026-12-07 19:13:08 INFO  (ProgramLoader) Using Library Search Path: [., /bin, /lib, /lib64, /lib/x86_64-linux-gnu, /lib/aarch64-linux-gnu, /usr/bin, /usr/lib, /usr/X11R6/bin, /usr/X11R6/lib, /usr/java/packages/lib, /usr/lib64]  
+2026-12-07 19:13:09 WARN  (FileHeader) Section .rdata is not aligned!  
+2026-12-07 19:13:09 WARN  (FileHeader) Section .pdata is not aligned!  
+2026-12-07 19:13:09 WARN  (FileHeader) Section BINKCONS is not aligned!  
+2026-12-07 19:13:09 WARN  (FileHeader) Section RADCONST is not aligned!  
+2026-12-07 19:13:09 WARN  (FileHeader) Section .interpr is not aligned!  
+2026-12-07 19:13:09 WARN  (FileHeader) Section BINK is not aligned!  
+2026-12-07 19:13:09 WARN  (FileHeader) Section RADCODE is not aligned!  
+2026-12-07 19:13:09 WARN  (FileHeader) Section .data is not aligned!  
+2026-12-07 19:13:09 WARN  (FileHeader) Section .tls is not aligned!  
+2026-12-07 19:13:09 WARN  (FileHeader) Section .NSPCH is not aligned!  
+2026-12-07 19:13:09 WARN  (FileHeader) Section .XBMOVIE is not aligned!  
+2026-12-07 19:13:09 WARN  (FileHeader) Section BINKDATA is not aligned!  
+2026-12-07 19:13:09 WARN  (FileHeader) Section RADDATA is not aligned!  
+2026-12-07 19:13:09 WARN  (FileHeader) Section .XEXID is not aligned!  
+2026-12-07 19:13:09 WARN  (FileHeader) Section .reloc is not aligned!  
+2026-12-07 19:13:09 ERROR (ImportDataDirectory) Invalid RVA 4d580000 : 0  
+2026-12-07 19:13:09 ERROR (ExceptionDataDirectory) Exception Data unsupported architecture: 0x1f2  
+2026-12-07 19:13:09 INFO  (ArchitectureDataDirectory) Requesting ASCII string of size 6224  
+2026-12-07 19:13:09 INFO  (TLSDirectory) TLS callbacks at 8866d682  
+2026-12-07 19:13:09 INFO  (ProgramLoader) Additional info:
+Loading file:///tmp/in/CoDMP_X360.exe?MD5=e2e128e812944fdb3dbea614f7436517...
+------------------------------------------------
+
+  
+2026-12-07 19:13:09 INFO  (HeadlessAnalyzer) IMPORTING: Loaded 0 additional files  
+2026-12-07 19:13:09 INFO  (HeadlessAnalyzer) REPORT: Execute script: PrepAnalysis.java   
+2026-12-07 19:13:11 INFO  (HeadlessAnalyzer) SCRIPT: /home/runner/work/black-ops-2-decomp/black-ops-2-decomp/tools/ghidra/PrepAnalysis.java  
+2026-12-07 19:13:11 INFO  (GhidraScript) PrepAnalysis.java> JVM max heap: 13312 MB, processors: 4  
+2026-12-07 19:13:11 INFO  (GhidraScript) PrepAnalysis.java> option: PowerPC Constant Reference Analyzer.Require pointer param data type = false  
+2026-12-07 19:13:11 INFO  (GhidraScript) PrepAnalysis.java> option: PowerPC Constant Reference Analyzer.Stored Value Pointer analysis = true  
+2026-12-07 19:13:11 INFO  (GhidraScript) PrepAnalysis.java> option: PowerPC Constant Reference Analyzer.Restrict Address to same 256M page = false  
+2026-12-07 19:13:11 INFO  (GhidraScript) PrepAnalysis.java> option: Stack.Max Threads = 2  
+2026-12-07 19:13:11 INFO  (GhidraScript) PrepAnalysis.java> option: PowerPC Constant Reference Analyzer.Propagate r30 register value = false  
+2026-12-07 19:13:11 INFO  (GhidraScript) PrepAnalysis.java> option: PowerPC Constant Reference Analyzer.Switch Table Recovery = true  
+2026-12-07 19:13:11 INFO  (GhidraScript) PrepAnalysis.java> option: PowerPC Constant Reference Analyzer.Trust values read from writable memory = true  
+2026-12-07 19:13:11 INFO  (GhidraScript) PrepAnalysis.java> option: PowerPC Constant Reference Analyzer.Mark dual instruction references = false  
+2026-12-07 19:13:11 INFO  (GhidraScript) PrepAnalysis.java> option: Stack.Create Local Variables = true  
+2026-12-07 19:13:11 INFO  (GhidraScript) PrepAnalysis.java> option: PowerPC Constant Reference Analyzer.Speculative reference max = 256  
+2026-12-07 19:13:11 INFO  (GhidraScript) PrepAnalysis.java> option: Decompiler Switch Analysis.Analysis Decompiler Timeout (sec) = 60  
+2026-12-07 19:13:11 INFO  (GhidraScript) PrepAnalysis.java> option: PowerPC Constant Reference Analyzer.Create Data from pointer = false  
+2026-12-07 19:13:11 INFO  (GhidraScript) PrepAnalysis.java> option: Stack = true  
+2026-12-07 19:13:11 INFO  (GhidraScript) PrepAnalysis.java> option: PowerPC Constant Reference Analyzer = true  
+2026-12-07 19:13:11 INFO  (GhidraScript) PrepAnalysis.java> option: PowerPC Constant Reference Analyzer.Propagate r2 register value = false  
+2026-12-07 19:13:11 INFO  (GhidraScript) PrepAnalysis.java> option: PowerPC Constant Reference Analyzer.Max Threads = 2  
+2026-12-07 19:13:11 INFO  (GhidraScript) PrepAnalysis.java> set PowerPC Constant Reference Analyzer.Max Threads = 1  
+2026-12-07 19:13:11 INFO  (GhidraScript) PrepAnalysis.java> option: Decompiler Switch Analysis = true  
+2026-12-07 19:13:11 INFO  (GhidraScript) PrepAnalysis.java> option: PowerPC Constant Reference Analyzer.Min absolute reference = 4  
+2026-12-07 19:13:11 INFO  (GhidraScript) PrepAnalysis.java> option: PowerPC Constant Reference Analyzer.Function parameter/return Pointer analysis = true  
+2026-12-07 19:13:11 INFO  (GhidraScript) PrepAnalysis.java> option: PowerPC Constant Reference Analyzer.Speculative reference min = 1024  
+2026-12-07 19:13:11 INFO  (GhidraScript) PrepAnalysis.java> option: Stack.Create Param Variables = false  
+2026-12-07 19:13:11 INFO  (HeadlessAnalyzer) REPORT: Execute script: ApplyMapNames.java '/home/runner/work/black-ops-2-decomp/black-ops-2-decomp/analysis/CoDMP_X360/map/publics.tsv'   
+2026-12-07 19:13:11 INFO  (HeadlessAnalyzer) SCRIPT: /home/runner/work/black-ops-2-decomp/black-ops-2-decomp/tools/ghidra/ApplyMapNames.java  
+2026-12-07 19:13:49 INFO  (GhidraScript) ApplyMapNames.java> ApplyMapNames: 36949 functions, 58233 labels, 402 skipped, 0 not made functions  
+2026-12-07 19:13:49 INFO  (HeadlessAnalyzer) ANALYZING all memory and code: file:///tmp/in/CoDMP_X360.exe  
+2026-12-07 19:13:49 WARN  (NoReturnFunctionAnalyzer) Ignoring leading '_' chars on no-return name '___raise_securityfailure' specified in file: /opt/ghidra/Ghidra/Features/Base/data/PEFunctionsThatDoNotReturn  
+2026-12-07 19:13:49 WARN  (NoReturnFunctionAnalyzer) Ignoring leading '_' chars on no-return name '___report_rangecheckfailure' specified in file: /opt/ghidra/Ghidra/Features/Base/data/PEFunctionsThatDoNotReturn  
+2026-12-07 19:13:49 DEBUG (SymbolServerService) SymbolServerService: querying Program's Import Location - /tmp/in for CoDMP.pdb, 44fe1e3d-c5f4-443e-b6ec-86c060821e16, 2, 0, ???  
+2026-12-07 19:13:49 DEBUG (SymbolServerService) SymbolServerService: got 0 results from Program's Import Location - /tmp/in  
+2026-12-07 19:13:49 DEBUG (SymbolServerService) SymbolServerService: found 0 matches  
+2026-12-07 19:13:49 INFO  (PdbUniversalAnalyzer) Skipping PDB processing: failed to locate PDB file in configured locations  
+2026-12-07 19:13:49 INFO  (PdbUniversalAnalyzer) Use a script to set the PDB file location. I.e.,
+    PdbAnalyzer.setPdbFileOption(currentProgram, new File("/path/to/pdb/file.pdb")); or
+    PdbUniversalAnalyzer.setPdbFileOption(currentProgram, new File("/path/to/pdb/file.pdb"));
+Or set the symbol server search configuration using:    PdbPlugin.saveSymbolServerServiceConfig(...);
+ This must be done using a pre-script (prior to analysis).  
+2026-12-07 19:13:50 ERROR (PngDataType) Invalid PNG data at 82ea7d58  
+2026-12-07 19:14:24 WARN  (DecompileCallback) Decompiling 82abfa48, pcode error at 82abfac4: Unable to resolve constructor at 82abfac4  
+2026-12-07 19:14:24 WARN  (DecompileCallback) Decompiling 82abfa48, pcode error at 82abfb48: Unable to resolve constructor at 82abfb48  
+2026-12-07 19:14:24 WARN  (DecompileCallback) Decompiling 82d03e60, pcode error at 82d03f14: Unable to resolve constructor at 82d03f14  
+2026-12-07 19:14:28 WARN  (DecompileCallback) Decompiling 8230bed8, pcode error at 8230eb9c: Unable to resolve constructor at 8230eb9c  
+2026-12-07 19:15:01 ERROR (CreateTypeDescriptorBackgroundCmd) Couldn't create TypeDescriptor data @ 82ec6bd0. TypeDescriptor data type model is only valid for Visual Studio windows PE.  
+2026-12-07 19:15:01 ERROR (CreateTypeDescriptorBackgroundCmd) Couldn't create TypeDescriptor data @ 82ec6bec. TypeDescriptor data type model is only valid for Visual Studio windows PE.  
+2026-12-07 19:15:01 ERROR (CreateTypeDescriptorBackgroundCmd) Couldn't create TypeDescriptor data @ 82ec7b60. TypeDescriptor data type model is only valid for Visual Studio windows PE.  
+2026-12-07 19:15:01 ERROR (CreateTypeDescriptorBackgroundCmd) Couldn't create TypeDescriptor data @ 82ec7b80. TypeDescriptor data type model is only valid for Visual Studio windows PE.  
+2026-12-07 19:15:05 DEBUG (FidAnalyzer) No FID Libraries apply for language PowerPC:BE:64:A2ALT-32addr  
+2026-12-07 19:15:05 INFO  (PackedDatabaseCache) Packed database cache: /var/tmp/runner-ghidra/packed-db-cache  
+2026-12-07 19:15:05 DEBUG (PackedDatabaseCache) Caching packed database: /opt/ghidra/Ghidra/Features/Base/data/typeinfo/win32/windows_vs12_32.gdt  
+2026-12-07 19:15:05 DEBUG (PackedDatabase) Unpacking database /opt/ghidra/Ghidra/Features/Base/data/typeinfo/win32/windows_vs12_32.gdt -> /var/tmp/runner-ghidra/packed-db-cache/pdb045FB04D/db.1.gbf  
+2026-12-07 19:15:05 DEBUG (PackedDatabaseCache) Cache update completed: /opt/ghidra/Ghidra/Features/Base/data/typeinfo/win32/windows_vs12_32.gdt  
+2026-12-07 19:15:06 INFO  (ApplyDataArchiveAnalyzer) Applied data type archive: windows_vs12_32  
+2026-12-07 19:15:08 WARN  (DecompileCallback) Decompiling 82d04d50, pcode error at 82d04e24: Unable to resolve constructor at 82d04e24  
+2026-12-07 19:15:08 WARN  (DecompileCallback) Decompiling 82d074b0, pcode error at 82d074dc: Unable to resolve constructor at 82d074dc  
+2026-12-07 19:15:27 WARN  (DecompileCallback) Decompiling 8248fad0, pcode error at 8248fae4: Unable to resolve constructor at 8248fae4  
+2026-12-07 19:15:27 WARN  (DecompileCallback) Decompiling 82cb9910, pcode error at 82cb9a38: Unable to resolve constructor at 82cb9a38  
+2026-12-07 19:15:27 WARN  (DecompileCallback) Decompiling 829a1dd0, pcode error at 829a1ddc: Unable to resolve constructor at 829a1ddc  
+2026-12-07 19:15:28 WARN  (DecompileCallback) Decompiling 82cf9d38, pcode error at 82cf9d44: Unable to resolve constructor at 82cf9d44  
+2026-12-07 19:15:28 WARN  (DecompileCallback) Decompiling 828372b8, pcode error at 828372c8: Unable to resolve constructor at 828372c8  
+2026-12-07 19:15:28 WARN  (DecompileCallback) Decompiling 827e90a0, pcode error at 827e90b4: Unable to resolve constructor at 827e90b4  
+2026-12-07 19:15:28 WARN  (DecompileCallback) Decompiling 82b61188, pcode error at 82b6128c: Unable to resolve constructor at 82b6128c  
+2026-12-07 19:15:28 WARN  (DecompileCallback) Decompiling 82ab7530, pcode error at 82ab758c: Unable to resolve constructor at 82ab758c  
+2026-12-07 19:15:28 WARN  (DecompileCallback) Decompiling 82ccf520, pcode error at 82ccf54c: Unable to resolve constructor at 82ccf54c  
+2026-12-07 19:15:28 WARN  (DecompileCallback) Decompiling 82720ae0, pcode error at 82720b10: Unable to resolve constructor at 82720b10  
+2026-12-07 19:15:28 WARN  (DecompileCallback) Decompiling 82720ae0, pcode error at 82720b64: Unable to resolve constructor at 82720b64  
+2026-12-07 19:15:28 WARN  (DecompileCallback) Decompiling 82720ae0, pcode error at 82720b9c: Unable to resolve constructor at 82720b9c  
+2026-12-07 19:15:28 WARN  (DecompileCallback) Decompiling 82720ae0, pcode error at 82720bec: Unable to resolve constructor at 82720bec  
+2026-12-07 19:15:29 WARN  (DecompileCallback) Decompiling 82abcfc0, pcode error at 82abd07c: Unable to resolve constructor at 82abd07c  
+2026-12-07 19:15:29 WARN  (DecompileCallback) Decompiling 825e4258, pcode error at 825e4264: Unable to resolve constructor at 825e4264  
+2026-12-07 19:15:29 WARN  (DecompileCallback) Decompiling 82b02278, pcode error at 82b02298: Unable to resolve constructor at 82b02298  
+2026-12-07 19:15:29 WARN  (DecompileCallback) Decompiling 8271c338, pcode error at 8271c430: Unable to resolve constructor at 8271c430  
+2026-12-07 19:15:29 WARN  (DecompileCallback) Decompiling 825d2638, pcode error at 825d26b4: Unable to resolve constructor at 825d26b4  
+2026-12-07 19:15:29 WARN  (DecompileCallback) Decompiling 82c82658, pcode error at 82c82670: Unable to resolve constructor at 82c82670  
+2026-12-07 19:15:30 WARN  (DecompileCallback) Decompiling 82ab67a8, pcode error at 82ab67d8: Unable to resolve constructor at 82ab67d8  
+2026-12-07 19:15:30 WARN  (DecompileCallback) Decompiling 82858730, pcode error at 8285874c: Unable to resolve constructor at 8285874c  
+2026-12-07 19:15:30 WARN  (DecompileCallback) Decompiling 82cc9a38, pcode error at 82cc9bc0: Unable to resolve constructor at 82cc9bc0  
+2026-12-07 19:16:17 WARN  (DecompileCallback) Decompiling 82d4d3e8, pcode error at 82d4d918: Unable to resolve constructor at 82d4d918  
+2026-12-07 19:16:42 INFO  (AutoAnalysisManager) -----------------------------------------------------
+    ASCII Strings                              2.753 secs
+    Apply Data Archives                        1.069 secs
+    Call Convention ID                         6.772 secs
+    Call-Fixup Installer                       0.527 secs
+    Create Address Tables                      0.709 secs
+    Create Address Tables - One Time           9.026 secs
+    Create Function                            0.203 secs
+    Data Reference                             2.147 secs
+    Decompiler Switch Analysis                50.564 secs
+    Demangler GNU                              0.593 secs
+    Demangler Microsoft                       12.064 secs
+    Disassemble                                1.761 secs
+    Disassemble Entry Points                   0.252 secs
+    Embedded Media                             0.381 secs
+    External Entry References                  0.000 secs
+    Function ID                                0.016 secs
+    Function Start Pre Search                  0.130 secs
+    Function Start Search                      0.278 secs
+    Function Start Search After Code           0.278 secs
+    Function Start Search After Data           0.190 secs
+    Function Start Search delayed - One Time   0.645 secs
+    Non-Returning Functions - Discovered      28.562 secs
+    Non-Returning Functions - Known            0.109 secs
+    PDB Universal                              0.011 secs
+    PowerPC Constant Reference Analyzer       23.153 secs
+    Reference                                  3.298 secs
+    Shared Return Calls                        2.204 secs
+    Stack                                     17.280 secs
+    Subroutine References                      2.571 secs
+    Windows x86 PE Exception Handling          0.044 secs
+    Windows x86 PE RTTI Analyzer               3.553 secs
+    WindowsResourceReference                   1.532 secs
+-----------------------------------------------------
+     Total Time   172 secs
+-----------------------------------------------------
+  
+2026-12-07 19:16:42 INFO  (HeadlessAnalyzer) REPORT: Analysis succeeded for file: file:///tmp/in/CoDMP_X360.exe  
+2026-12-07 19:16:42 INFO  (HeadlessAnalyzer) REPORT: Execute script: ExportAll.java '/tmp/raw'   
+2026-12-07 19:16:42 INFO  (HeadlessAnalyzer) SCRIPT: /home/runner/work/black-ops-2-decomp/black-ops-2-decomp/tools/ghidra/ExportAll.java  
+2026-12-07 19:16:43 INFO  (GhidraScript) ExportAll.java> exported 5000 functions  
+2026-12-07 19:16:45 INFO  (GhidraScript) ExportAll.java> exported 10000 functions  
+2026-12-07 19:16:46 INFO  (GhidraScript) ExportAll.java> exported 15000 functions  
+2026-12-07 19:16:47 INFO  (GhidraScript) ExportAll.java> exported 20000 functions  
+2026-12-07 19:16:48 INFO  (GhidraScript) ExportAll.java> exported 25000 functions  
+2026-12-07 19:16:49 INFO  (GhidraScript) ExportAll.java> exported 30000 functions  
+2026-12-07 19:16:50 INFO  (GhidraScript) ExportAll.java> exported 35000 functions  
+2026-12-07 19:16:50 INFO  (GhidraScript) ExportAll.java> functions: 36264  
+2026-12-07 19:16:53 INFO  (HeadlessAnalyzer) ANALYZING changes made by post scripts: file:///tmp/in/CoDMP_X360.exe  
+2026-12-07 19:16:53 INFO  (HeadlessAnalyzer) REPORT: Post-analysis succeeded for file: file:///tmp/in/CoDMP_X360.exe  
+2026-12-07 19:16:54 INFO  (LocalFileSystem) /CoDMP_X360.exe: file created (runner)  
+2026-12-07 19:16:54 INFO  (HeadlessAnalyzer) REPORT: Save succeeded for: /CoDMP_X360.exe (t6:/CoDMP_X360.exe)  
+2026-12-07 19:16:54 INFO  (HeadlessAnalyzer) REPORT: Import succeeded  
