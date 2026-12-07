@@ -43,10 +43,15 @@ verification.
   instructions with Xenia's encodings and operand roles. Loads and stores (the unaligned left/right forms too),
   logic, select, splats, merges, octet shifts, word permutes, rotate-and-insert and the compares' CR6 update have real
   p-code; the arithmetic is named operations, with AltiVec's names where AltiVec has the operation, as the stock
-  language does. `tests/xenon/check_language.py` (CI) checks it against Xenia on the 2013 client: every VMX128
-  instruction (47,127) and 300 random encodings of each of the 75 decode as Xenia decodes them, the other 2,734,976
-  words decode as the stock language does, and the real p-code, run by an interpreter on random inputs, matches
-  Xenia's semantics.
+  language does. Two stock problems are replaced too: `vaddubm`, `vadduhm` and `vsubuhm` are written lane by lane
+  with dozens of operand subtables, which overflows the sleigh parser on every encoding (13,855 words in the client
+  were undecodable for that alone), so the language defines them on whole registers with real p-code; and the
+  non-128 unaligned loads and stores (`lvlx` to `stvrxl`, opcode 31) are added, with the e500 `stvepx`/`stvepxl`
+  that sit on two of their encodings left out. `tests/xenon/check_language.py` (CI) checks it against Xenia on the
+  2013 client: every VMX128 instruction (47,127) and 300 random encodings of each of the 75 decode as Xenia decodes
+  them, as do the replaced constructors' words (14,076) and 200 random encodings of each; the other 2,720,900 words
+  decode as the stock language does; and the real p-code, run by an interpreter on random inputs, matches Xenia's
+  semantics.
 - **Also in R2, not pinned yet:** the same drop's `default_mp.xex`, `CoDSP*`, `CoDMP_fast`, `CoDMP_PixProfile` and
   their MAPs, and a 2012-10-02 drop (`(MAP+XDB)`) whose `.xdb` files are PDBs covering only the Xbox SDK libraries,
   not the game.

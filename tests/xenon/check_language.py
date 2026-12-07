@@ -123,11 +123,44 @@ for name, enc, fmt, ops, _ in ml.INSTRUCTIONS:
             synth_bad.append((name, hex(w), want, got))
 print(f"synthetic: {300 * len(ml.INSTRUCTIONS)} encodings, mismatches {len(synth_bad)}"); [print(" ", b) for b in synth_bad[:10]]
 
+# 1b. the stock constructors the language replaces (ml.XENON_REPLACED, ml.XENON_OP31): the binary's words and a
+# synthetic sweep decode to the right mnemonic and registers
+LANE = {0: "vaddubm", 64: "vadduhm", 1088: "vsubuhm"}
+def replaced(w):
+    if w >> 26 == 4 and (w & 0x7FF) in LANE: return LANE[w & 0x7FF], [f"v{w >> 21 & 31}", f"v{w >> 16 & 31}", f"v{w >> 11 & 31}"]
+    if w >> 26 == 31 and not w & 1 and (w >> 1 & 0x3FF) in ml.XENON_OP31:
+        ra = w >> 16 & 31
+        return ml.XENON_OP31[w >> 1 & 0x3FF][0], [f"v{w >> 21 & 31}", "0" if ra == 0 else f"r{ra}", f"r{w >> 11 & 31}"]
+    return None
+def decode_as(w):
+    try:
+        d = ctx.disassemble(struct.pack(">I", w), 0x82000000).instructions
+    except Exception:
+        d = []
+    return (d[0].mnem, d[0].body.replace(" ", "").lower().split(",")) if d else None
+rep_bad = []; rep_seen = collections.Counter()
+for off in range(0, len(data) - 4, 4):
+    w = struct.unpack_from(">I", data, off)[0]
+    want = replaced(w)
+    if want:
+        rep_seen[want[0]] += 1
+        if decode_as(w) != want: rep_bad.append((hex(base + off), hex(w), want, decode_as(w)))
+for xo, name in list(LANE.items()):
+    for _ in range(200):
+        w = 4 << 26 | r.getrandbits(15) << 11 | xo
+        if decode_as(w) != replaced(w): rep_bad.append((name, hex(w), replaced(w), decode_as(w)))
+for xo in ml.XENON_OP31:
+    for _ in range(200):
+        w = 31 << 26 | r.getrandbits(15) << 11 | xo << 1
+        if decode_as(w) != replaced(w): rep_bad.append((hex(w), replaced(w), decode_as(w)))
+print(f"replaced constructors: in the binary {dict(rep_seen)}; {len(rep_bad)} mismatches"); [print(" ", b) for b in rep_bad[:10]]
+failures += len(rep_bad)
+
 # 2. regression: every other word decodes as the stock language decodes it
 changed = []; n = 0
 for off in range(0, len(data) - 4, 4):
     w = struct.unpack_from(">I", data, off)[0]
-    if w >> 26 in (4, 5, 6) and xenia(w): continue
+    if w >> 26 in (4, 5, 6) and xenia(w) or replaced(w): continue
     n += 1
     def dis(c):
         try:
@@ -153,7 +186,7 @@ def vreg(n):
 
 class Machine:
     def __init__(s, rng):
-        s.space = {"register": bytearray(0x40000), "unique": bytearray(0x100000), "ram": {}}
+        s.space = {"register": bytearray(0x40000), "unique": bytearray(0x1000000), "ram": {}}
         s.rng = rng
     def rd(s, vn):
         sp = vn.space.name
@@ -275,6 +308,18 @@ for t in range(400):
         msetup(); m.run(encode("lvrx128", d, 0, 0, ra=ra, rb=rb)); check("lvrx128", 0 if n == 0 else block >> (8 * (16 - n)), m.rd(vreg(d)), n)
         msetup(); m.run(encode("stvx128", d, 0, 0, ra=ra, rb=rb)); check("stvx128", vd, m.load(ea & ~15, 16), ea)
         msetup(); m.run(encode("stvewx128", d, 0, 0, ra=ra, rb=rb)); check("stvewx128", words(vd)[(ea & 12) >> 2], m.load(ea & ~3, 4), ea)
+        for name, xo, f in (("lvlx", 519, lambda: (block << (8 * n)) & M),
+                            ("lvrx", 551, lambda: 0 if n == 0 else block >> (8 * (16 - n)))):
+            msetup(); m.run(31 << 26 | (d & 31) << 21 | ra << 16 | rb << 11 | xo << 1)
+            check(name, f(), m.rd(vreg(d & 31)), n)
+    # the modulo lane adds and subtracts
+    if len({a & 31, b & 31, d & 31}) == 3:
+        for xo, width, f in ((0, 1, lambda x, y: x + y), (64, 2, lambda x, y: x + y), (1088, 2, lambda x, y: x - y)):
+            m.__init__(rng); m.wr(vreg(a & 31), va); m.wr(vreg(b & 31), vb)
+            m.run(4 << 26 | (d & 31) << 21 | (a & 31) << 16 | (b & 31) << 11 | xo)
+            mask = (1 << 8 * width) - 1
+            want = sum((f(va >> 8 * width * i & mask, vb >> 8 * width * i & mask) & mask) << 8 * width * i for i in range(16 // width))
+            check(LANE[xo], want, m.rd(vreg(d & 31)), ())
     # compare record form: CR6 from the result
     setup(); m.run(encode("vcmpeqfp128", d, a, b, rc=1)); res = m.rd(vreg(d))
     check("vcmpeqfp128.", (8 if res == M else 0) | (2 if res == 0 else 0), m.rd(R["cr6"]), ())
