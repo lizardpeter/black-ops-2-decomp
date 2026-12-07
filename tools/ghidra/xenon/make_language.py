@@ -329,14 +329,16 @@ def semantics(name, kind, ops, new_ops):
                  "local m:16 = 0;"]
         for i in range(4):
             lines.append(f"local k{i}:16 = zext((x_imm:1 >> {3 - i}) & 1);")
-            lines.append(f"m = m | (k{i} * (0xffffffff:16 << {96 - 32 * i}));")
+            lines.append(f"local word{i}:16 = zext(0xffffffff:4) << {96 - 32 * i};")
+            lines.append(f"m = m | (k{i} * word{i});")
         lines.append("vD128 = (vD128 & ~m) | (r & m);")
         return lines
     if kind.startswith("cmp:"):
         stock = kind.split(":")[1]
         op = ops[stock]
-        return [f"vD128 = {op}(vA128, vB128);",
-                "cr6 = (zext(vD128 == ~0:16) << 3) | (zext(vD128 == 0:16) << 1);"]
+        # (Ghidra's sleigh compiler takes constants of at most 8 bytes: the 16-byte ones are extended)
+        return [f"vD128 = {op}(vA128, vB128);", "local none:16 = zext(0:1);", "local all:16 = ~none;",
+                "cr6 = (zext(vD128 == all) << 3) | (zext(vD128 == none) << 1);"]
     if kind.startswith("op:") or kind.startswith("new:"):
         _, op, args = kind.split(":")
         if kind.startswith("op:"):
@@ -374,7 +376,7 @@ def generate(altivec: str) -> str:
         if fmt == "VX128_R":
             for rc in (0, 1):
                 dot = "." if rc else ""
-                lines = sem if rc else [s for s in sem if not s.startswith("cr6 =")]
+                lines = sem if rc else [s for s in sem if not s.startswith(("cr6 =", "local none", "local all"))]
                 body.append(f":{name}{dot}{mnemonic_disp} is {' & '.join(cons)} & x_rc={rc}")
                 body.append("{\n\t" + "\n\t".join(lines) + "\n}\n")
             continue

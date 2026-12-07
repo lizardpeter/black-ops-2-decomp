@@ -41,6 +41,11 @@ compiled = subprocess.run([str(Path(pypcode.__file__).parent / "bin" / "sleigh")
 if not (LANGS / "xenon_be.sla").exists() or "ERROR" in compiled.stdout + compiled.stderr:
     sys.exit("sleigh failed:\n" + compiled.stdout + compiled.stderr)
 print(ml_out.splitlines()[-1])
+# Ghidra's own (Java) sleigh compiler is stricter than pypcode's: constants of more than 8 bytes are an error there
+wide = [line for line in (LANGS / "vmx128.sinc").read_text().splitlines()
+        if __import__("re").search(r"\b(0x[0-9a-fA-F]+|\d+):(9|1[0-9]|[2-9][0-9])\b", line)]
+if wide:
+    sys.exit("constants wider than 8 bytes (Ghidra's sleigh rejects them):\n" + "\n".join(wide))
 lang = pypcode.Arch("xenon", str(LANGS / "xenon.ldefs")).languages[0]
 ctx = pypcode.Context(lang)
 stock = pypcode.Context([l for a in pypcode.Arch.enumerate() for l in a.languages if l.id == "PowerPC:BE:64:A2ALT-32addr"][0])
