@@ -29,6 +29,9 @@ LAB_8304d368:
   8304D38C  100D0484             vor v0,v13,v0
   8304D390  1000020C             vspltb v0,v0,0x0
   8304D394  41820010             beq 0x8304d3a4
+  8304D398  7C001D0E             stvlx v0,0,r3
+  8304D39C  7CAB2850             subf r5,r11,r5
+  8304D3A0  7D4B1A14             add r10,r11,r3
 LAB_8304d3a4:
   8304D3A4  54ABE13E             rlwinm r11,r5,0x1c,0x4,0x1f
   8304D3A8  7F0B4840             cmplw cr6,r11,r9
@@ -115,5 +118,7 @@ LAB_8304d4b8:
   8304D4BC  7D465214             add r10,r6,r10
   8304D4C0  396BFFF0             subi r11,r11,0x10
   8304D4C4  4200FFF4             bdnz 0x8304d4b8
+LAB_8304d4c8:
+  8304D4C8  7C0A5D4E             stvrx v0,r10,r11
 LAB_8304d4cc:
   8304D4CC  480D4560             b 0x83121a2c

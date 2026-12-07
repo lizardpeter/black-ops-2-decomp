@@ -1431,8 +1431,6 @@ LAB_830e9eb0:
 
 // 830EA080  ?ResampleLinearBLOCKFromFl32MonoVmx@OAPIPELINE@@YAHPIBMPIAMIPAMM@Z  (line unknown)
 
-/* WARNING: Control flow encountered bad instruction data */
-
 void _ResampleLinearBLOCKFromFl32MonoVmx_OAPIPELINE__YAHPIBMPIAMIPAMM_Z
                (undefined8 param_1,ulonglong param_2,ulonglong param_3,float *param_4)
 
@@ -1477,7 +1475,7 @@ void _ResampleLinearBLOCKFromFl32MonoVmx_OAPIPELINE__YAHPIBMPIAMIPAMM_Z
   undefined1 auVar38 [16];
   undefined1 auVar39 [16];
   undefined1 auVar40 [16];
-  undefined1 auVar41 [32];
+  undefined1 auVar41 [16];
   undefined1 auVar42 [32];
   undefined1 auVar43 [32];
   undefined1 auVar44 [32];
@@ -1518,16 +1516,16 @@ void _ResampleLinearBLOCKFromFl32MonoVmx_OAPIPELINE__YAHPIBMPIAMIPAMM_Z
   undefined1 auVar79 [32];
   undefined1 auVar80 [32];
   undefined1 auVar81 [32];
-  undefined1 auVar82 [16];
-  int iVar83;
-  int iVar84;
+  undefined1 auVar82 [32];
+  undefined1 auVar83 [16];
+  undefined1 auVar84 [16];
   int iVar85;
   int iVar86;
-  undefined1 auVar87 [24];
-  undefined1 auVar88 [24];
+  int iVar87;
+  int iVar88;
+  undefined1 auVar89 [24];
+  undefined1 auVar90 [24];
   undefined8 in_r0;
-  ulonglong uVar89;
-  ulonglong uVar90;
   ulonglong uVar91;
   ulonglong uVar92;
   ulonglong uVar93;
@@ -1536,33 +1534,52 @@ void _ResampleLinearBLOCKFromFl32MonoVmx_OAPIPELINE__YAHPIBMPIAMIPAMM_Z
   ulonglong uVar96;
   ulonglong uVar97;
   ulonglong uVar98;
-  longlong lVar99;
+  ulonglong uVar99;
   longlong lVar100;
-  double extraout_f1;
-  double dVar101;
+  ulonglong uVar101;
   ulonglong uVar102;
   longlong lVar103;
-  double dVar104;
-  undefined1 in_vs32 [16];
-  undefined8 uVar105;
+  longlong lVar104;
+  longlong lVar105;
   int iVar106;
-  int iVar108;
-  undefined1 auVar107 [16];
-  undefined1 auVar109 [16];
-  undefined1 auVar110 [16];
-  undefined1 in_vs43 [16];
-  undefined8 uVar113;
-  undefined1 auVar111 [16];
-  int iVar114;
+  ulonglong uVar107;
+  double extraout_f1;
+  double dVar108;
+  ulonglong uVar109;
+  longlong lVar110;
+  double dVar111;
+  undefined1 in_vs32 [16];
+  undefined8 uVar119;
+  undefined1 auVar112 [16];
+  undefined1 auVar113 [16];
   undefined1 auVar115 [16];
-  undefined1 auVar116 [16];
-  undefined1 in_vs45 [16];
-  undefined8 uVar120;
-  undefined1 auVar119 [16];
+  undefined1 auVar117 [16];
+  int iVar120;
+  int iVar122;
+  int iVar123;
   undefined1 auVar121 [16];
-  undefined1 auVar122 [16];
-  undefined1 auVar123 [16];
-  undefined1 auVar124 [16];
+  int iVar124;
+  undefined1 auVar125 [16];
+  undefined1 auVar126 [16];
+  undefined1 auVar127 [16];
+  int iVar128;
+  int iVar129;
+  int iVar130;
+  int iVar131;
+  undefined1 in_vs43 [16];
+  undefined8 uVar135;
+  undefined1 auVar132 [16];
+  undefined1 auVar133 [16];
+  undefined1 auVar136 [16];
+  undefined1 auVar137 [16];
+  undefined1 auVar139 [16];
+  undefined1 in_vs45 [16];
+  undefined8 uVar142;
+  undefined1 auVar141 [16];
+  undefined1 auVar143 [16];
+  undefined1 auVar144 [16];
+  undefined1 auVar145 [16];
+  undefined1 auVar146 [16];
   undefined1 in_vr118 [16];
   undefined1 in_vr119 [16];
   undefined1 in_vr120 [16];
@@ -1573,14 +1590,17 @@ void _ResampleLinearBLOCKFromFl32MonoVmx_OAPIPELINE__YAHPIBMPIAMIPAMM_Z
   undefined1 in_vr125 [16];
   undefined1 in_vr126 [16];
   undefined1 in_vr127 [16];
-  undefined1 auVar112 [16];
-  undefined1 auVar117 [16];
+  undefined1 auVar114 [16];
+  undefined1 auVar116 [16];
   undefined1 auVar118 [16];
+  undefined1 auVar134 [16];
+  undefined1 auVar140 [16];
+  undefined1 auVar138 [16];
   
   __savegprlr_20();
-  uVar89 = __savevmx_118();
-  dVar101 = extraout_f1;
-  if ((uVar89 & 0xffffffff) == 0) {
+  uVar91 = __savevmx_118();
+  dVar108 = extraout_f1;
+  if ((uVar91 & 0xffffffff) == 0) {
     _DebugMessage_OAPIPELINE__YAXW4EDebugMessageType_1_PBDI1ZZ
               (0,0xffffffff82240b84,0x34f,0xffffffff8223518c);
     trapWord(0x1f,in_r0,0x16);
@@ -1590,7 +1610,7 @@ void _ResampleLinearBLOCKFromFl32MonoVmx_OAPIPELINE__YAHPIBMPIAMIPAMM_Z
               (0,0xffffffff82240b84,0x350,0xffffffff822373c4);
     trapWord(0x1f,in_r0,0x16);
   }
-  if ((uVar89 & 3) != 0) {
+  if ((uVar91 & 3) != 0) {
     _DebugMessage_OAPIPELINE__YAXW4EDebugMessageType_1_PBDI1ZZ
               (0,0xffffffff82240b84,0x351,0xffffffff82240b5c);
     trapWord(0x1f,in_r0,0x16);
@@ -1600,387 +1620,507 @@ void _ResampleLinearBLOCKFromFl32MonoVmx_OAPIPELINE__YAHPIBMPIAMIPAMM_Z
               (0,0xffffffff82240b84,0x352,0xffffffff82240b34);
     trapWord(0x1f,in_r0,0x16);
   }
-  dVar104 = 0.0;
+  dVar111 = 0.0;
   if ((*param_4 < 0.0) || (1.0 <= *param_4)) {
     _DebugMessage_OAPIPELINE__YAXW4EDebugMessageType_1_PBDI1ZZ
               (0,0xffffffff82240b84,0x353,0xffffffff82240afc);
     trapWord(0x1f,in_r0,0x16);
   }
-  uVar113 = in_vs43._8_8_;
-  uVar120 = in_vs45._8_8_;
-  uVar105 = in_vs32._8_8_;
-  if (dVar101 <= dVar104) {
+  uVar135 = in_vs43._8_8_;
+  uVar142 = in_vs45._8_8_;
+  uVar119 = in_vs32._8_8_;
+  if (dVar108 <= dVar111) {
     _DebugMessage_OAPIPELINE__YAXW4EDebugMessageType_1_PBDI1ZZ
               (0,0xffffffff82240b84,0x354,0xffffffff82240ae0);
-    uVar113 = in_vs43._8_8_;
-    uVar120 = in_vs45._8_8_;
-    uVar105 = in_vs32._8_8_;
+    uVar135 = in_vs43._8_8_;
+    uVar142 = in_vs45._8_8_;
+    uVar119 = in_vs32._8_8_;
     trapWord(0x1f,in_r0,0x16);
   }
-  dataCacheBlockTouch(uVar89);
-  auVar121 = ZEXT416(0);
-  lVar103 = (longlong)(dVar101 * 4294967296.0);
-  uVar102 = (ulonglong)(*param_4 * 4.2949673e+09);
-  auVar115._0_8_ = lVar103;
-  auVar115._8_8_ = uVar102;
-  auVar115 = (auVar115 << 0x20) >> ZEXT116(0x60);
-  auVar107 = auVar115 & (undefined1  [16])0xffffffff | auVar115 << 0x20 |
-             (auVar115 & (undefined1  [16])0xffffffff) << 0x40 | auVar115 << 0x60;
-  auVar122._0_8_ = lVar103;
-  auVar122._8_8_ = uVar102;
-  auVar115 = (auVar122 << 0x60) >> ZEXT116(0x60);
-  auVar115 = auVar115 & (undefined1  [16])0xffffffff | auVar115 << 0x20 |
-             (auVar115 & (undefined1  [16])0xffffffff) << 0x40 | auVar115 << 0x60;
-  iVar106 = auVar107._0_4_;
-  iVar85 = iVar106 * 2;
-  iVar108 = auVar107._4_4_;
-  auVar109._4_4_ = iVar108 * 2;
-  auVar109._8_8_ = uVar105;
-  auVar109._0_4_ = iVar85;
-  auVar41._0_16_ = auVar121 | auVar121 << 0x20 | auVar121 << 0x40 | auVar121 << 0x60;
-  auVar41._16_16_ = auVar107;
-  iVar86 = iVar106 * 3;
-  auVar119._4_4_ = iVar108 * 3;
-  auVar119._8_8_ = uVar120;
-  auVar119._0_4_ = iVar86;
-  auVar87._0_16_ = auVar41._4_16_;
-  auVar87._16_8_ = auVar109._0_8_;
-  auVar88._0_16_ = auVar87._4_16_;
-  auVar88._16_8_ = auVar119._0_8_;
-  iVar83 = auVar107._8_4_ * 8;
-  iVar84 = auVar107._12_4_ * 8;
-  auVar123._4_4_ = iVar106 + iVar108 * 4;
-  auVar123._8_8_ = uVar113;
-  auVar123._0_4_ = iVar106 * 4;
-  auVar124._0_8_ = auVar123._0_8_;
-  auVar124._8_4_ = iVar85 + auVar107._8_4_ * 4;
-  auVar124._12_4_ = iVar86 + auVar107._12_4_ * 4;
-  iVar114 = auVar115._0_4_;
-  auVar121._8_8_ = auVar88._12_8_;
-  auVar121._4_4_ = iVar106 + auVar115._4_4_;
-  auVar121._0_4_ = iVar114;
-  auVar107._0_8_ = auVar121._0_8_;
-  auVar107._8_4_ = iVar85 + auVar115._8_4_;
-  auVar107._12_4_ = iVar86;
-  auVar110._0_12_ = auVar107._0_12_;
-  auVar117._12_4_ = auVar115._12_4_;
-  auVar110._12_4_ = iVar86 + auVar117._12_4_;
-  auVar116._0_4_ = iVar106 * 4 + iVar114;
-  auVar116._8_8_ = auVar115._8_8_;
-  auVar116._4_4_ = auVar123._4_4_ + auVar115._4_4_;
-  auVar117._0_8_ = auVar116._0_8_;
-  auVar117._8_4_ = auVar124._8_4_ + auVar115._8_4_;
-  auVar118._0_12_ = auVar117._0_12_;
-  auVar118._12_4_ = auVar124._12_4_ + auVar117._12_4_;
-  auVar111._0_4_ = iVar114 + iVar106 * 8;
-  auVar111._8_8_ = auVar124._8_8_;
-  auVar111._4_4_ = auVar121._4_4_ + iVar108 * 8;
-  auVar112._0_8_ = auVar111._0_8_;
-  auVar112._8_4_ = auVar107._8_4_ + iVar83;
-  auVar112._12_4_ = auVar110._12_4_ + iVar84;
+  dataCacheBlockTouch(uVar91);
+  auVar125 = ZEXT416(0);
+  uVar107 = param_3 & 3;
+  lVar110 = (longlong)(dVar108 * 4294967296.0);
+  uVar109 = (ulonglong)(*param_4 * 4.2949673e+09);
+  auVar136._0_8_ = lVar110;
+  auVar136._8_8_ = uVar109;
+  auVar136 = (auVar136 << 0x20) >> ZEXT116(0x60);
+  auVar121 = auVar136 & (undefined1  [16])0xffffffff | auVar136 << 0x20 |
+             (auVar136 & (undefined1  [16])0xffffffff) << 0x40 | auVar136 << 0x60;
+  auVar143._0_8_ = lVar110;
+  auVar143._8_8_ = uVar109;
+  auVar136 = (auVar143 << 0x60) >> ZEXT116(0x60);
+  auVar136 = auVar136 & (undefined1  [16])0xffffffff | auVar136 << 0x20 |
+             (auVar136 & (undefined1  [16])0xffffffff) << 0x40 | auVar136 << 0x60;
+  iVar120 = auVar121._0_4_;
+  iVar106 = iVar120 * 2;
+  iVar122 = auVar121._4_4_;
+  auVar144._4_4_ = iVar122 * 2;
+  auVar144._8_8_ = uVar119;
+  auVar144._0_4_ = iVar106;
+  iVar123 = auVar121._8_4_;
+  iVar124 = auVar121._12_4_;
+  auVar42._0_16_ = auVar125 | auVar125 << 0x20 | auVar125 << 0x40 | auVar125 << 0x60;
+  auVar42._16_16_ = auVar121;
+  iVar85 = iVar120 * 3;
+  auVar141._4_4_ = iVar122 * 3;
+  auVar141._8_8_ = uVar142;
+  auVar141._0_4_ = iVar85;
+  auVar89._0_16_ = auVar42._4_16_;
+  auVar89._16_8_ = auVar144._0_8_;
+  iVar88 = iVar120 * 4;
+  auVar90._0_16_ = auVar89._4_16_;
+  auVar90._16_8_ = auVar141._0_8_;
+  auVar127._4_4_ = iVar120 + iVar122 * 4;
+  auVar127._8_8_ = uVar135;
+  auVar127._0_4_ = iVar88;
+  auVar126._0_8_ = auVar127._0_8_;
+  auVar126._8_4_ = iVar106 + iVar123 * 4;
+  auVar126._12_4_ = iVar85 + iVar124 * 4;
+  iVar128 = auVar136._0_4_;
+  auVar125._8_8_ = auVar90._12_8_;
+  auVar125._4_4_ = iVar120 + auVar136._4_4_;
+  auVar125._0_4_ = iVar128;
+  auVar121._0_8_ = auVar125._0_8_;
+  auVar121._8_4_ = iVar106 + auVar136._8_4_;
+  auVar121._12_4_ = iVar85;
+  auVar112._0_12_ = auVar121._0_12_;
+  auVar137._12_4_ = auVar136._12_4_;
+  auVar112._12_4_ = iVar85 + auVar137._12_4_;
+  iVar106 = iVar120 * 0x10;
+  iVar85 = iVar122 * 0x10;
+  iVar86 = iVar123 * 0x10;
+  iVar87 = iVar124 * 0x10;
+  auVar146._0_4_ = iVar88 + iVar128;
+  auVar146._8_8_ = auVar136._8_8_;
+  auVar146._4_4_ = auVar127._4_4_ + auVar136._4_4_;
+  auVar137._0_8_ = auVar146._0_8_;
+  auVar137._8_4_ = auVar126._8_4_ + auVar136._8_4_;
+  auVar138._0_12_ = auVar137._0_12_;
+  auVar138._12_4_ = auVar126._12_4_ + auVar137._12_4_;
+  auVar145._0_4_ = iVar128 + iVar120 * 8;
+  auVar145._8_8_ = auVar126._8_8_;
+  auVar145._4_4_ = auVar125._4_4_ + iVar122 * 8;
+  auVar132._0_8_ = auVar145._0_8_;
+  auVar132._8_4_ = auVar121._8_4_ + iVar123 * 8;
+  auVar132._12_4_ = auVar112._12_4_ + iVar124 * 8;
+  iVar128 = auVar146._0_4_ + iVar120 * 8;
+  iVar129 = auVar146._4_4_ + iVar122 * 8;
+  iVar130 = auVar137._8_4_ + iVar123 * 8;
+  iVar131 = auVar138._12_4_ + iVar124 * 8;
+  uVar93 = uVar91;
   if ((param_3 & 0xfffffff0) != 0) {
-    auVar115 = ZEXT416(1);
-    auVar124 = auVar115 | auVar115 << 0x20 | auVar115 << 0x40 | auVar115 << 0x60;
-    uVar97 = lVar103 * 8 + uVar102;
-    uVar91 = (uVar97 & 0xffffffff) + lVar103;
-    uVar90 = (uVar102 >> 0x20 & 0x3fffffff) * 4 + uVar89;
-    uVar98 = (uVar97 >> 0x20 & 0x3fffffff) * 4 + uVar89;
-    lVar99 = (uVar91 >> 0x20 & 0x3fffffff) * 4;
-    auVar1._0_8_ = 0;
-    auVar1._8_8_ = uVar90 & 0xf;
-    auVar2._0_8_ = 0;
-    auVar2._8_8_ = uVar90 + 4 & 0xf;
-    auVar42._0_16_ = in_vr126;
-    auVar42._16_16_ =
-         *(undefined1 (*) [16])((uint)uVar90 & 0xfffffff0) << auVar1 * (undefined1  [16])0x8;
-    auVar48._0_16_ = auVar42._4_16_;
-    auVar43._0_16_ = in_vr122;
-    auVar43._16_16_ =
-         *(undefined1 (*) [16])((uint)(uVar90 + 4) & 0xfffffff0) << auVar2 * (undefined1  [16])0x8;
-    auVar49._0_16_ = auVar43._4_16_;
-    uVar91 = uVar91 + lVar103;
-    uVar90 = lVar99 + uVar98;
-    auVar3._0_8_ = 0;
-    auVar3._8_8_ = uVar90 & 0xf;
-    uVar93 = lVar103 + lVar103 + uVar102;
-    auVar4._0_8_ = 0;
-    auVar4._8_8_ = uVar98 & 0xf;
-    auVar5._0_8_ = 0;
-    auVar5._8_8_ = uVar98 + 4 & 0xf;
-    uVar97 = lVar99 + uVar98 + 4;
-    auVar6._0_8_ = 0;
-    auVar6._8_8_ = uVar97 & 0xf;
-    uVar92 = uVar91 + lVar103;
-    uVar102 = (lVar103 + uVar102 >> 0x20 & 0x3fffffff) * 4 + uVar89;
-    auVar44._0_16_ = in_vr127;
-    auVar44._16_16_ =
-         *(undefined1 (*) [16])((uint)uVar98 & 0xfffffff0) << auVar4 * (undefined1  [16])0x8;
-    auVar46._0_16_ = auVar44._4_16_;
-    auVar45._0_16_ = in_vr123;
-    auVar45._16_16_ =
-         *(undefined1 (*) [16])((uint)(uVar98 + 4) & 0xfffffff0) << auVar5 * (undefined1  [16])0x8;
-    auVar47._0_16_ = auVar45._4_16_;
-    uVar94 = lVar103 + uVar93;
-    lVar99 = (uVar91 >> 0x20 & 0x3fffffff) * 4;
-    auVar46._16_16_ =
-         *(undefined1 (*) [16])((uint)uVar90 & 0xfffffff0) << auVar3 * (undefined1  [16])0x8;
-    auVar50._0_16_ = auVar46._4_16_;
-    auVar7._0_8_ = 0;
-    auVar7._8_8_ = uVar102 & 0xf;
-    auVar8._0_8_ = 0;
-    auVar8._8_8_ = uVar102 + 4 & 0xf;
-    auVar47._16_16_ =
-         *(undefined1 (*) [16])((uint)uVar97 & 0xfffffff0) << auVar6 * (undefined1  [16])0x8;
-    auVar51._0_16_ = auVar47._4_16_;
-    uVar97 = (uVar92 >> 0x20 & 0x3fffffff) * 4 + uVar98;
-    auVar48._16_16_ =
-         *(undefined1 (*) [16])((uint)uVar102 & 0xfffffff0) << auVar7 * (undefined1  [16])0x8;
-    auVar54._0_16_ = auVar48._4_16_;
-    uVar91 = lVar103 + uVar94;
-    auVar49._16_16_ =
-         *(undefined1 (*) [16])((uint)(uVar102 + 4) & 0xfffffff0) << auVar8 * (undefined1  [16])0x8;
-    auVar55._0_16_ = auVar49._4_16_;
-    uVar92 = uVar92 + lVar103;
-    uVar102 = lVar99 + uVar98;
-    auVar9._0_8_ = 0;
-    auVar9._8_8_ = uVar102 & 0xf;
-    uVar90 = lVar99 + uVar98 + 4;
-    auVar10._0_8_ = 0;
-    auVar10._8_8_ = uVar90 & 0xf;
-    auVar11._0_8_ = 0;
-    auVar11._8_8_ = uVar97 & 0xf;
-    uVar95 = lVar103 + uVar91;
-    auVar12._0_8_ = 0;
-    auVar12._8_8_ = uVar97 + 4 & 0xf;
-    auVar50._16_16_ =
-         *(undefined1 (*) [16])((uint)uVar102 & 0xfffffff0) << auVar9 * (undefined1  [16])0x8;
-    auVar52._0_16_ = auVar50._4_16_;
-    uVar102 = (uVar93 >> 0x20 & 0x3fffffff) * 4 + uVar89;
-    auVar51._16_16_ =
-         *(undefined1 (*) [16])((uint)uVar90 & 0xfffffff0) << auVar10 * (undefined1  [16])0x8;
-    auVar53._0_16_ = auVar51._4_16_;
-    uVar93 = uVar92 + lVar103;
-    auVar52._16_16_ =
-         *(undefined1 (*) [16])((uint)uVar97 & 0xfffffff0) << auVar11 * (undefined1  [16])0x8;
-    uVar96 = lVar103 + uVar95;
-    auVar53._16_16_ =
-         *(undefined1 (*) [16])((uint)(uVar97 + 4) & 0xfffffff0) << auVar12 * (undefined1  [16])0x8;
-    uVar92 = (uVar92 >> 0x20 & 0x3fffffff) * 4 + uVar98;
-    auVar13._0_8_ = 0;
-    auVar13._8_8_ = uVar102 & 0xf;
-    auVar14._0_8_ = 0;
-    auVar14._8_8_ = uVar102 + 4 & 0xf;
-    auVar54._16_16_ =
-         *(undefined1 (*) [16])((uint)uVar102 & 0xfffffff0) << auVar13 * (undefined1  [16])0x8;
-    auVar56._0_16_ = auVar54._4_16_;
-    lVar100 = (uVar95 >> 0x20 & 0x3fffffff) * 4;
-    uVar90 = (uVar94 >> 0x20 & 0x3fffffff) * 4 + uVar89;
-    auVar55._16_16_ =
-         *(undefined1 (*) [16])((uint)(uVar102 + 4) & 0xfffffff0) << auVar14 * (undefined1  [16])0x8
-    ;
-    auVar57._0_16_ = auVar55._4_16_;
-    auVar15._0_8_ = 0;
-    auVar15._8_8_ = uVar90 & 0xf;
-    auVar16._0_8_ = 0;
-    auVar16._8_8_ = uVar90 + 4 & 0xf;
-    auVar56._16_16_ =
-         *(undefined1 (*) [16])((uint)uVar90 & 0xfffffff0) << auVar15 * (undefined1  [16])0x8;
-    auVar57._16_16_ =
-         *(undefined1 (*) [16])((uint)(uVar90 + 4) & 0xfffffff0) << auVar16 * (undefined1  [16])0x8;
-    uVar91 = (uVar91 >> 0x20 & 0x3fffffff) * 4 + uVar89;
-    lVar99 = (uVar93 >> 0x20 & 0x3fffffff) * 4;
-    auVar17._0_8_ = 0;
-    auVar17._8_8_ = uVar92 & 0xf;
-    auVar18._0_8_ = 0;
-    auVar18._8_8_ = uVar92 + 4 & 0xf;
-    auVar19._0_8_ = 0;
-    auVar19._8_8_ = uVar91 & 0xf;
-    uVar93 = uVar93 + lVar103;
-    auVar20._0_8_ = 0;
-    auVar20._8_8_ = uVar91 + 4 & 0xf;
-    uVar102 = lVar100 + uVar89;
-    auVar21._0_8_ = 0;
-    auVar21._8_8_ = uVar102 & 0xf;
-    uVar90 = lVar99 + uVar98;
-    auVar22._0_8_ = 0;
-    auVar22._8_8_ = uVar90 & 0xf;
-    uVar94 = uVar93 + lVar103;
-    auVar58._0_16_ = in_vr124;
-    auVar58._16_16_ =
-         *(undefined1 (*) [16])((uint)uVar91 & 0xfffffff0) << auVar19 * (undefined1  [16])0x8;
-    auVar62._0_16_ = auVar58._4_16_;
-    uVar97 = lVar99 + uVar98 + 4;
-    auVar23._0_8_ = 0;
-    auVar23._8_8_ = uVar97 & 0xf;
-    auVar59._0_16_ = in_vr120;
-    auVar59._16_16_ =
-         *(undefined1 (*) [16])((uint)(uVar91 + 4) & 0xfffffff0) << auVar20 * (undefined1  [16])0x8;
-    auVar63._0_16_ = auVar59._4_16_;
-    lVar99 = (uVar93 >> 0x20 & 0x3fffffff) * 4;
-    uVar91 = lVar100 + uVar89 + 4;
-    auVar24._0_8_ = 0;
-    auVar24._8_8_ = uVar91 & 0xf;
-    uVar93 = (uVar96 >> 0x20 & 0x3fffffff) * 4 + uVar89;
-    auVar60._0_16_ = in_vr125;
-    auVar60._16_16_ =
-         *(undefined1 (*) [16])((uint)uVar92 & 0xfffffff0) << auVar17 * (undefined1  [16])0x8;
-    auVar64._0_16_ = auVar60._4_16_;
-    auVar61._0_16_ = in_vr121;
-    auVar61._16_16_ =
-         *(undefined1 (*) [16])((uint)(uVar92 + 4) & 0xfffffff0) << auVar18 * (undefined1  [16])0x8;
-    auVar65._0_16_ = auVar61._4_16_;
-    auVar62._16_16_ =
-         *(undefined1 (*) [16])((uint)uVar102 & 0xfffffff0) << auVar21 * (undefined1  [16])0x8;
-    auVar66._0_16_ = auVar62._4_16_;
-    auVar63._16_16_ =
-         *(undefined1 (*) [16])((uint)uVar91 & 0xfffffff0) << auVar24 * (undefined1  [16])0x8;
-    auVar68._0_16_ = auVar63._4_16_;
-    uVar102 = lVar99 + uVar98;
-    auVar25._0_8_ = 0;
-    auVar25._8_8_ = uVar102 & 0xf;
-    auVar26._0_8_ = 0;
-    auVar26._8_8_ = uVar93 & 0xf;
-    auVar64._16_16_ =
-         *(undefined1 (*) [16])((uint)uVar90 & 0xfffffff0) << auVar22 * (undefined1  [16])0x8;
-    auVar67._0_16_ = auVar64._4_16_;
-    auVar27._0_8_ = 0;
-    auVar27._8_8_ = uVar93 + 4 & 0xf;
-    uVar90 = lVar99 + uVar98 + 4;
-    auVar28._0_8_ = 0;
-    auVar28._8_8_ = uVar90 & 0xf;
-    auVar65._16_16_ =
-         *(undefined1 (*) [16])((uint)uVar97 & 0xfffffff0) << auVar23 * (undefined1  [16])0x8;
-    auVar69._0_16_ = auVar65._4_16_;
-    uVar89 = (lVar103 + uVar96 >> 0x20 & 0x3fffffff) * 4 + uVar89;
-    auVar66._16_16_ =
-         *(undefined1 (*) [16])((uint)uVar93 & 0xfffffff0) << auVar26 * (undefined1  [16])0x8;
-    auVar70._0_16_ = auVar66._4_16_;
-    uVar97 = (uVar94 >> 0x20 & 0x3fffffff) * 4 + uVar98;
-    auVar67._16_16_ =
-         *(undefined1 (*) [16])((uint)uVar102 & 0xfffffff0) << auVar25 * (undefined1  [16])0x8;
-    auVar71._0_16_ = auVar67._4_16_;
-    auVar68._16_16_ =
-         *(undefined1 (*) [16])((uint)(uVar93 + 4) & 0xfffffff0) << auVar27 * (undefined1  [16])0x8;
-    auVar73._0_16_ = auVar68._4_16_;
-    auVar69._16_16_ =
-         *(undefined1 (*) [16])((uint)uVar90 & 0xfffffff0) << auVar28 * (undefined1  [16])0x8;
-    auVar72._0_16_ = auVar69._4_16_;
-    auVar29._0_8_ = 0;
-    auVar29._8_8_ = uVar89 & 0xf;
-    auVar30._0_8_ = 0;
-    auVar30._8_8_ = uVar97 & 0xf;
-    auVar31._0_8_ = 0;
-    auVar31._8_8_ = uVar97 + 4 & 0xf;
-    auVar70._16_16_ =
-         *(undefined1 (*) [16])((uint)uVar89 & 0xfffffff0) << auVar29 * (undefined1  [16])0x8;
-    auVar32._0_8_ = 0;
-    auVar32._8_8_ = uVar89 + 4 & 0xf;
-    auVar71._16_16_ =
-         *(undefined1 (*) [16])((uint)uVar97 & 0xfffffff0) << auVar30 * (undefined1  [16])0x8;
-    auVar72._16_16_ =
-         *(undefined1 (*) [16])((uint)(uVar97 + 4) & 0xfffffff0) << auVar31 * (undefined1  [16])0x8;
-    auVar73._16_16_ =
-         *(undefined1 (*) [16])((uint)(uVar89 + 4) & 0xfffffff0) << auVar32 * (undefined1  [16])0x8;
-    dataCacheBlockTouch((uVar94 + lVar103 >> 0x20 & 0x3fffffff) * 4 + uVar98 + 0x100);
-    auVar122 = vectorShiftRightWord(auVar110,auVar124);
-    auVar107 = vectorSubtractFloatingPoint(auVar57._4_16_,auVar56._4_16_);
-    auVar121 = vectorShiftRightWord(auVar118,auVar124);
-    auVar109 = vectorSubtractFloatingPoint(auVar73._4_16_,auVar70._4_16_);
-    auVar123 = vectorShiftRightWord(auVar112,auVar124);
-    auVar115 = vectorSubtractFloatingPoint(auVar72._4_16_,auVar71._4_16_);
-    auVar82._0_4_ = auVar116._0_4_ + iVar106 * 8;
-    auVar82._4_4_ = auVar116._4_4_ + iVar108 * 8;
-    auVar82._8_4_ = auVar117._8_4_ + iVar83;
-    auVar82._12_4_ = auVar118._12_4_ + iVar84;
-    auVar124 = vectorShiftRightWord(auVar82,auVar124);
-    auVar122 = vectorConvertFromUnsignedFixedPointWord(auVar122,0x1f);
-    auVar121 = vectorConvertFromUnsignedFixedPointWord(auVar121,0x1f);
-    auVar110 = vectorMultiplyAddFloatingPoint(auVar122,auVar107,auVar56._4_16_);
-    auVar107 = vectorSubtractFloatingPoint(auVar53._4_16_,auVar52._4_16_);
-    auVar122 = vectorConvertFromUnsignedFixedPointWord(auVar124,0x1f);
-    storeVectorLeftIndexed(auVar110,param_2);
-    auVar109 = vectorMultiplyAddFloatingPoint(auVar109,auVar121,auVar70._4_16_);
-    storeVectorRightIndexed(auVar110,param_2 + 0x10);
-    auVar121 = vectorConvertFromUnsignedFixedPointWord(auVar123,0x1f);
-    storeVectorLeftIndexed(auVar109,param_2 + 0x10);
-    storeVectorRightIndexed(auVar109,param_2 + 0x20);
-    vectorMultiplyAddFloatingPoint(auVar107,auVar121,auVar52._4_16_);
-    vectorMultiplyAddFloatingPoint(auVar115,auVar122,auVar71._4_16_);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+    auVar136 = ZEXT416(1);
+    auVar136 = auVar136 | auVar136 << 0x20 | auVar136 << 0x40 | auVar136 << 0x60;
+    lVar100 = (((param_3 & 0xfffffff0) - 1 & 0xffffffff) >> 4) + 1;
+    lVar103 = param_2 + 0x20;
+    do {
+      uVar101 = lVar110 * 8 + uVar109;
+      uVar94 = (uVar101 & 0xffffffff) + lVar110;
+      uVar92 = (uVar109 >> 0x20 & 0x3fffffff) * 4 + uVar93;
+      uVar102 = (uVar101 >> 0x20 & 0x3fffffff) * 4 + uVar93;
+      lVar104 = (uVar94 >> 0x20 & 0x3fffffff) * 4;
+      auVar1._0_8_ = 0;
+      auVar1._8_8_ = uVar92 & 0xf;
+      auVar2._0_8_ = 0;
+      auVar2._8_8_ = uVar92 + 4 & 0xf;
+      auVar43._0_16_ = in_vr126;
+      auVar43._16_16_ =
+           *(undefined1 (*) [16])((uint)uVar92 & 0xfffffff0) << auVar1 * (undefined1  [16])0x8;
+      auVar49._0_16_ = auVar43._4_16_;
+      auVar44._0_16_ = in_vr122;
+      auVar44._16_16_ =
+           *(undefined1 (*) [16])((uint)(uVar92 + 4) & 0xfffffff0) << auVar2 * (undefined1  [16])0x8
+      ;
+      auVar50._0_16_ = auVar44._4_16_;
+      uVar94 = uVar94 + lVar110;
+      uVar92 = lVar104 + uVar102;
+      auVar3._0_8_ = 0;
+      auVar3._8_8_ = uVar92 & 0xf;
+      uVar96 = lVar110 + lVar110 + uVar109;
+      auVar4._0_8_ = 0;
+      auVar4._8_8_ = uVar102 & 0xf;
+      auVar5._0_8_ = 0;
+      auVar5._8_8_ = uVar102 + 4 & 0xf;
+      uVar101 = lVar104 + uVar102 + 4;
+      auVar6._0_8_ = 0;
+      auVar6._8_8_ = uVar101 & 0xf;
+      uVar95 = uVar94 + lVar110;
+      uVar109 = (lVar110 + uVar109 >> 0x20 & 0x3fffffff) * 4 + uVar93;
+      auVar45._0_16_ = in_vr127;
+      auVar45._16_16_ =
+           *(undefined1 (*) [16])((uint)uVar102 & 0xfffffff0) << auVar4 * (undefined1  [16])0x8;
+      auVar47._0_16_ = auVar45._4_16_;
+      auVar46._0_16_ = in_vr123;
+      auVar46._16_16_ =
+           *(undefined1 (*) [16])((uint)(uVar102 + 4) & 0xfffffff0) <<
+           auVar5 * (undefined1  [16])0x8;
+      auVar48._0_16_ = auVar46._4_16_;
+      uVar97 = lVar110 + uVar96;
+      lVar104 = (uVar94 >> 0x20 & 0x3fffffff) * 4;
+      auVar47._16_16_ =
+           *(undefined1 (*) [16])((uint)uVar92 & 0xfffffff0) << auVar3 * (undefined1  [16])0x8;
+      auVar51._0_16_ = auVar47._4_16_;
+      auVar7._0_8_ = 0;
+      auVar7._8_8_ = uVar109 & 0xf;
+      auVar8._0_8_ = 0;
+      auVar8._8_8_ = uVar109 + 4 & 0xf;
+      auVar48._16_16_ =
+           *(undefined1 (*) [16])((uint)uVar101 & 0xfffffff0) << auVar6 * (undefined1  [16])0x8;
+      auVar52._0_16_ = auVar48._4_16_;
+      uVar101 = (uVar95 >> 0x20 & 0x3fffffff) * 4 + uVar102;
+      auVar49._16_16_ =
+           *(undefined1 (*) [16])((uint)uVar109 & 0xfffffff0) << auVar7 * (undefined1  [16])0x8;
+      auVar55._0_16_ = auVar49._4_16_;
+      uVar94 = lVar110 + uVar97;
+      auVar50._16_16_ =
+           *(undefined1 (*) [16])((uint)(uVar109 + 4) & 0xfffffff0) <<
+           auVar8 * (undefined1  [16])0x8;
+      auVar56._0_16_ = auVar50._4_16_;
+      uVar95 = uVar95 + lVar110;
+      uVar109 = lVar104 + uVar102;
+      auVar9._0_8_ = 0;
+      auVar9._8_8_ = uVar109 & 0xf;
+      uVar92 = lVar104 + uVar102 + 4;
+      auVar10._0_8_ = 0;
+      auVar10._8_8_ = uVar92 & 0xf;
+      auVar11._0_8_ = 0;
+      auVar11._8_8_ = uVar101 & 0xf;
+      uVar98 = lVar110 + uVar94;
+      auVar12._0_8_ = 0;
+      auVar12._8_8_ = uVar101 + 4 & 0xf;
+      auVar51._16_16_ =
+           *(undefined1 (*) [16])((uint)uVar109 & 0xfffffff0) << auVar9 * (undefined1  [16])0x8;
+      auVar53._0_16_ = auVar51._4_16_;
+      uVar109 = (uVar96 >> 0x20 & 0x3fffffff) * 4 + uVar93;
+      auVar52._16_16_ =
+           *(undefined1 (*) [16])((uint)uVar92 & 0xfffffff0) << auVar10 * (undefined1  [16])0x8;
+      auVar54._0_16_ = auVar52._4_16_;
+      uVar96 = uVar95 + lVar110;
+      auVar53._16_16_ =
+           *(undefined1 (*) [16])((uint)uVar101 & 0xfffffff0) << auVar11 * (undefined1  [16])0x8;
+      in_vr127 = auVar53._4_16_;
+      uVar99 = lVar110 + uVar98;
+      auVar54._16_16_ =
+           *(undefined1 (*) [16])((uint)(uVar101 + 4) & 0xfffffff0) <<
+           auVar12 * (undefined1  [16])0x8;
+      in_vr123 = auVar54._4_16_;
+      uVar95 = (uVar95 >> 0x20 & 0x3fffffff) * 4 + uVar102;
+      auVar13._0_8_ = 0;
+      auVar13._8_8_ = uVar109 & 0xf;
+      auVar14._0_8_ = 0;
+      auVar14._8_8_ = uVar109 + 4 & 0xf;
+      auVar55._16_16_ =
+           *(undefined1 (*) [16])((uint)uVar109 & 0xfffffff0) << auVar13 * (undefined1  [16])0x8;
+      auVar57._0_16_ = auVar55._4_16_;
+      lVar105 = (uVar98 >> 0x20 & 0x3fffffff) * 4;
+      uVar92 = (uVar97 >> 0x20 & 0x3fffffff) * 4 + uVar93;
+      auVar56._16_16_ =
+           *(undefined1 (*) [16])((uint)(uVar109 + 4) & 0xfffffff0) <<
+           auVar14 * (undefined1  [16])0x8;
+      auVar58._0_16_ = auVar56._4_16_;
+      auVar15._0_8_ = 0;
+      auVar15._8_8_ = uVar92 & 0xf;
+      auVar16._0_8_ = 0;
+      auVar16._8_8_ = uVar92 + 4 & 0xf;
+      auVar57._16_16_ =
+           *(undefined1 (*) [16])((uint)uVar92 & 0xfffffff0) << auVar15 * (undefined1  [16])0x8;
+      in_vr126 = auVar57._4_16_;
+      auVar58._16_16_ =
+           *(undefined1 (*) [16])((uint)(uVar92 + 4) & 0xfffffff0) <<
+           auVar16 * (undefined1  [16])0x8;
+      in_vr122 = auVar58._4_16_;
+      uVar94 = (uVar94 >> 0x20 & 0x3fffffff) * 4 + uVar93;
+      lVar104 = (uVar96 >> 0x20 & 0x3fffffff) * 4;
+      auVar17._0_8_ = 0;
+      auVar17._8_8_ = uVar95 & 0xf;
+      auVar18._0_8_ = 0;
+      auVar18._8_8_ = uVar95 + 4 & 0xf;
+      auVar19._0_8_ = 0;
+      auVar19._8_8_ = uVar94 & 0xf;
+      uVar96 = uVar96 + lVar110;
+      auVar20._0_8_ = 0;
+      auVar20._8_8_ = uVar94 + 4 & 0xf;
+      uVar109 = lVar105 + uVar93;
+      auVar21._0_8_ = 0;
+      auVar21._8_8_ = uVar109 & 0xf;
+      uVar92 = lVar104 + uVar102;
+      auVar22._0_8_ = 0;
+      auVar22._8_8_ = uVar92 & 0xf;
+      uVar97 = uVar96 + lVar110;
+      auVar59._0_16_ = in_vr124;
+      auVar59._16_16_ =
+           *(undefined1 (*) [16])((uint)uVar94 & 0xfffffff0) << auVar19 * (undefined1  [16])0x8;
+      auVar63._0_16_ = auVar59._4_16_;
+      uVar101 = lVar104 + uVar102 + 4;
+      auVar23._0_8_ = 0;
+      auVar23._8_8_ = uVar101 & 0xf;
+      auVar60._0_16_ = in_vr120;
+      auVar60._16_16_ =
+           *(undefined1 (*) [16])((uint)(uVar94 + 4) & 0xfffffff0) <<
+           auVar20 * (undefined1  [16])0x8;
+      auVar64._0_16_ = auVar60._4_16_;
+      lVar104 = (uVar96 >> 0x20 & 0x3fffffff) * 4;
+      uVar94 = lVar105 + uVar93 + 4;
+      auVar24._0_8_ = 0;
+      auVar24._8_8_ = uVar94 & 0xf;
+      uVar96 = (uVar99 >> 0x20 & 0x3fffffff) * 4 + uVar93;
+      auVar61._0_16_ = in_vr125;
+      auVar61._16_16_ =
+           *(undefined1 (*) [16])((uint)uVar95 & 0xfffffff0) << auVar17 * (undefined1  [16])0x8;
+      auVar65._0_16_ = auVar61._4_16_;
+      auVar62._0_16_ = in_vr121;
+      auVar62._16_16_ =
+           *(undefined1 (*) [16])((uint)(uVar95 + 4) & 0xfffffff0) <<
+           auVar18 * (undefined1  [16])0x8;
+      auVar66._0_16_ = auVar62._4_16_;
+      auVar63._16_16_ =
+           *(undefined1 (*) [16])((uint)uVar109 & 0xfffffff0) << auVar21 * (undefined1  [16])0x8;
+      auVar67._0_16_ = auVar63._4_16_;
+      auVar64._16_16_ =
+           *(undefined1 (*) [16])((uint)uVar94 & 0xfffffff0) << auVar24 * (undefined1  [16])0x8;
+      auVar69._0_16_ = auVar64._4_16_;
+      uVar109 = lVar104 + uVar102;
+      auVar25._0_8_ = 0;
+      auVar25._8_8_ = uVar109 & 0xf;
+      auVar26._0_8_ = 0;
+      auVar26._8_8_ = uVar96 & 0xf;
+      auVar65._16_16_ =
+           *(undefined1 (*) [16])((uint)uVar92 & 0xfffffff0) << auVar22 * (undefined1  [16])0x8;
+      auVar68._0_16_ = auVar65._4_16_;
+      auVar27._0_8_ = 0;
+      auVar27._8_8_ = uVar96 + 4 & 0xf;
+      uVar92 = lVar104 + uVar102 + 4;
+      auVar28._0_8_ = 0;
+      auVar28._8_8_ = uVar92 & 0xf;
+      auVar66._16_16_ =
+           *(undefined1 (*) [16])((uint)uVar101 & 0xfffffff0) << auVar23 * (undefined1  [16])0x8;
+      auVar70._0_16_ = auVar66._4_16_;
+      uVar101 = (lVar110 + uVar99 >> 0x20 & 0x3fffffff) * 4 + uVar93;
+      auVar67._16_16_ =
+           *(undefined1 (*) [16])((uint)uVar96 & 0xfffffff0) << auVar26 * (undefined1  [16])0x8;
+      auVar71._0_16_ = auVar67._4_16_;
+      uVar93 = (uVar97 >> 0x20 & 0x3fffffff) * 4 + uVar102;
+      auVar68._16_16_ =
+           *(undefined1 (*) [16])((uint)uVar109 & 0xfffffff0) << auVar25 * (undefined1  [16])0x8;
+      auVar72._0_16_ = auVar68._4_16_;
+      uVar97 = uVar97 + lVar110;
+      auVar69._16_16_ =
+           *(undefined1 (*) [16])((uint)(uVar96 + 4) & 0xfffffff0) <<
+           auVar27 * (undefined1  [16])0x8;
+      auVar74._0_16_ = auVar69._4_16_;
+      auVar70._16_16_ =
+           *(undefined1 (*) [16])((uint)uVar92 & 0xfffffff0) << auVar28 * (undefined1  [16])0x8;
+      auVar73._0_16_ = auVar70._4_16_;
+      auVar29._0_8_ = 0;
+      auVar29._8_8_ = uVar101 & 0xf;
+      uVar109 = uVar97 & 0xffffffff;
+      auVar30._0_8_ = 0;
+      auVar30._8_8_ = uVar93 & 0xf;
+      auVar31._0_8_ = 0;
+      auVar31._8_8_ = uVar93 + 4 & 0xf;
+      auVar71._16_16_ =
+           *(undefined1 (*) [16])((uint)uVar101 & 0xfffffff0) << auVar29 * (undefined1  [16])0x8;
+      in_vr124 = auVar71._4_16_;
+      auVar32._0_8_ = 0;
+      auVar32._8_8_ = uVar101 + 4 & 0xf;
+      auVar72._16_16_ =
+           *(undefined1 (*) [16])((uint)uVar93 & 0xfffffff0) << auVar30 * (undefined1  [16])0x8;
+      in_vr125 = auVar72._4_16_;
+      auVar73._16_16_ =
+           *(undefined1 (*) [16])((uint)(uVar93 + 4) & 0xfffffff0) <<
+           auVar31 * (undefined1  [16])0x8;
+      in_vr121 = auVar73._4_16_;
+      uVar93 = (uVar97 >> 0x20 & 0x3fffffff) * 4 + uVar102;
+      auVar74._16_16_ =
+           *(undefined1 (*) [16])((uint)(uVar101 + 4) & 0xfffffff0) <<
+           auVar32 * (undefined1  [16])0x8;
+      in_vr120 = auVar74._4_16_;
+      dataCacheBlockTouch(uVar93 + 0x100);
+      auVar144 = vectorShiftRightWord(auVar112,auVar136);
+      auVar126 = vectorSubtractFloatingPoint(in_vr122,in_vr126);
+      auVar143 = vectorShiftRightWord(auVar138,auVar136);
+      auVar121 = vectorSubtractFloatingPoint(in_vr120,in_vr124);
+      auVar146 = vectorShiftRightWord(auVar132,auVar136);
+      auVar125 = vectorSubtractFloatingPoint(in_vr121,in_vr125);
+      auVar84._0_4_ = iVar128;
+      auVar84._4_4_ = iVar129;
+      auVar84._8_4_ = iVar130;
+      auVar84._12_4_ = iVar131;
+      auVar145 = vectorShiftRightWord(auVar84,auVar136);
+      auVar144 = vectorConvertFromUnsignedFixedPointWord(auVar144,0x1f);
+      auVar113._0_4_ = auVar112._0_4_ + iVar106;
+      auVar113._8_8_ = auVar112._8_8_;
+      auVar113._4_4_ = auVar112._4_4_ + iVar85;
+      auVar114._0_8_ = auVar113._0_8_;
+      auVar114._12_4_ = auVar112._12_4_;
+      auVar114._8_4_ = auVar112._8_4_ + iVar86;
+      auVar112._0_12_ = auVar114._0_12_;
+      auVar112._12_4_ = auVar114._12_4_ + iVar87;
+      auVar143 = vectorConvertFromUnsignedFixedPointWord(auVar143,0x1f);
+      auVar139._0_4_ = auVar138._0_4_ + iVar106;
+      auVar139._8_8_ = auVar138._8_8_;
+      auVar139._4_4_ = auVar138._4_4_ + iVar85;
+      auVar140._0_8_ = auVar139._0_8_;
+      auVar140._12_4_ = auVar138._12_4_;
+      auVar140._8_4_ = auVar138._8_4_ + iVar86;
+      auVar138._0_12_ = auVar140._0_12_;
+      auVar138._12_4_ = auVar140._12_4_ + iVar87;
+      auVar133._0_4_ = auVar132._0_4_ + iVar106;
+      auVar133._8_8_ = auVar132._8_8_;
+      auVar133._4_4_ = auVar132._4_4_ + iVar85;
+      auVar134._0_8_ = auVar133._0_8_;
+      auVar134._12_4_ = auVar132._12_4_;
+      auVar134._8_4_ = auVar132._8_4_ + iVar86;
+      auVar132._0_12_ = auVar134._0_12_;
+      auVar132._12_4_ = auVar134._12_4_ + iVar87;
+      iVar128 = iVar128 + iVar106;
+      iVar129 = iVar129 + iVar85;
+      iVar130 = iVar130 + iVar86;
+      iVar131 = iVar131 + iVar87;
+      auVar127 = vectorMultiplyAddFloatingPoint(auVar144,auVar126,in_vr126);
+      auVar126 = vectorSubtractFloatingPoint(in_vr123,in_vr127);
+      auVar144 = vectorConvertFromUnsignedFixedPointWord(auVar145,0x1f);
+      storeVectorLeftIndexed(auVar127,param_2);
+      auVar121 = vectorMultiplyAddFloatingPoint(auVar121,auVar143,in_vr124);
+      storeVectorRightIndexed(auVar127,param_2 + 0x10);
+      auVar143 = vectorConvertFromUnsignedFixedPointWord(auVar146,0x1f);
+      storeVectorLeftIndexed(auVar121,lVar103 + -0x10);
+      storeVectorRightIndexed(auVar121,lVar103);
+      param_2 = param_2 + 0x40;
+      auVar143 = vectorMultiplyAddFloatingPoint(auVar126,auVar143,in_vr127);
+      auVar125 = vectorMultiplyAddFloatingPoint(auVar125,auVar144,in_vr125);
+      storeVectorLeftIndexed(auVar143,lVar103);
+      storeVectorRightIndexed(auVar143,lVar103 + 0x10);
+      storeVectorLeftIndexed(auVar125,lVar103 + 0x10);
+      storeVectorRightIndexed(auVar125,lVar103 + 0x20);
+      lVar100 = lVar100 + -1;
+      lVar103 = lVar103 + 0x40;
+    } while (lVar100 != 0);
   }
   if ((param_3 & 0xc) != 0) {
-    auVar115 = ZEXT416(1);
-    uVar90 = (uVar102 >> 0x20 & 0x3fffffff) * 4 + uVar89;
-    uVar97 = lVar103 + lVar103 + uVar102;
-    uVar91 = lVar103 + uVar97;
-    auVar33._0_8_ = 0;
-    auVar33._8_8_ = uVar90 & 0xf;
-    auVar34._0_8_ = 0;
-    auVar34._8_8_ = uVar90 + 4 & 0xf;
-    auVar74._0_16_ = in_vr119;
-    auVar74._16_16_ =
-         *(undefined1 (*) [16])((uint)uVar90 & 0xfffffff0) << auVar33 * (undefined1  [16])0x8;
-    auVar76._0_16_ = auVar74._4_16_;
-    uVar102 = (lVar103 + uVar102 >> 0x20 & 0x3fffffff) * 4 + uVar89;
-    auVar75._0_16_ = in_vr118;
-    auVar75._16_16_ =
-         *(undefined1 (*) [16])((uint)(uVar90 + 4) & 0xfffffff0) << auVar34 * (undefined1  [16])0x8;
-    auVar77._0_16_ = auVar75._4_16_;
-    auVar35._0_8_ = 0;
-    auVar35._8_8_ = uVar102 & 0xf;
-    auVar36._0_8_ = 0;
-    auVar36._8_8_ = uVar102 + 4 & 0xf;
-    auVar76._16_16_ =
-         *(undefined1 (*) [16])((uint)uVar102 & 0xfffffff0) << auVar35 * (undefined1  [16])0x8;
-    auVar78._0_16_ = auVar76._4_16_;
-    uVar90 = (uVar97 >> 0x20 & 0x3fffffff) * 4 + uVar89;
-    auVar77._16_16_ =
-         *(undefined1 (*) [16])((uint)(uVar102 + 4) & 0xfffffff0) << auVar36 * (undefined1  [16])0x8
-    ;
-    auVar79._0_16_ = auVar77._4_16_;
-    auVar37._0_8_ = 0;
-    auVar37._8_8_ = uVar90 & 0xf;
-    auVar38._0_8_ = 0;
-    auVar38._8_8_ = uVar90 + 4 & 0xf;
-    auVar78._16_16_ =
-         *(undefined1 (*) [16])((uint)uVar90 & 0xfffffff0) << auVar37 * (undefined1  [16])0x8;
-    auVar80._0_16_ = auVar78._4_16_;
-    uVar102 = (uVar91 >> 0x20 & 0x3fffffff) * 4 + uVar89;
-    auVar79._16_16_ =
-         *(undefined1 (*) [16])((uint)(uVar90 + 4) & 0xfffffff0) << auVar38 * (undefined1  [16])0x8;
-    auVar81._0_16_ = auVar79._4_16_;
-    auVar39._0_8_ = 0;
-    auVar39._8_8_ = uVar102 & 0xf;
-    auVar40._0_8_ = 0;
-    auVar40._8_8_ = uVar102 + 4 & 0xf;
-    auVar80._16_16_ =
-         *(undefined1 (*) [16])((uint)uVar102 & 0xfffffff0) << auVar39 * (undefined1  [16])0x8;
-    auVar81._16_16_ =
-         *(undefined1 (*) [16])((uint)(uVar102 + 4) & 0xfffffff0) << auVar40 * (undefined1  [16])0x8
-    ;
-    dataCacheBlockTouch((lVar103 + uVar91 >> 0x20 & 0x3fffffff) * 4 + uVar89 + 0x40);
-    auVar115 = vectorShiftRightWord
-                         (auVar110,auVar115 | auVar115 << 0x20 | auVar115 << 0x40 | auVar115 << 0x60
-                         );
-    auVar121 = vectorSubtractFloatingPoint(auVar81._4_16_,auVar80._4_16_);
-    auVar115 = vectorConvertFromUnsignedFixedPointWord(auVar115,0x1f);
-    vectorMultiplyAddFloatingPoint(auVar115,auVar121,auVar80._4_16_);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+    auVar136 = ZEXT416(1);
+    lVar103 = (((param_3 & 0xc) - 1 & 0xffffffff) >> 2) + 1;
+    do {
+      uVar92 = (uVar109 >> 0x20 & 0x3fffffff) * 4 + uVar93;
+      uVar94 = lVar110 + lVar110 + uVar109;
+      uVar95 = lVar110 + uVar94;
+      auVar33._0_8_ = 0;
+      auVar33._8_8_ = uVar92 & 0xf;
+      auVar34._0_8_ = 0;
+      auVar34._8_8_ = uVar92 + 4 & 0xf;
+      auVar75._0_16_ = in_vr119;
+      auVar75._16_16_ =
+           *(undefined1 (*) [16])((uint)uVar92 & 0xfffffff0) << auVar33 * (undefined1  [16])0x8;
+      auVar77._0_16_ = auVar75._4_16_;
+      uVar101 = (lVar110 + uVar109 >> 0x20 & 0x3fffffff) * 4 + uVar93;
+      auVar76._0_16_ = in_vr118;
+      auVar76._16_16_ =
+           *(undefined1 (*) [16])((uint)(uVar92 + 4) & 0xfffffff0) <<
+           auVar34 * (undefined1  [16])0x8;
+      auVar78._0_16_ = auVar76._4_16_;
+      uVar96 = lVar110 + uVar95;
+      uVar109 = uVar96 & 0xffffffff;
+      auVar35._0_8_ = 0;
+      auVar35._8_8_ = uVar101 & 0xf;
+      auVar36._0_8_ = 0;
+      auVar36._8_8_ = uVar101 + 4 & 0xf;
+      auVar77._16_16_ =
+           *(undefined1 (*) [16])((uint)uVar101 & 0xfffffff0) << auVar35 * (undefined1  [16])0x8;
+      auVar79._0_16_ = auVar77._4_16_;
+      uVar92 = (uVar94 >> 0x20 & 0x3fffffff) * 4 + uVar93;
+      auVar78._16_16_ =
+           *(undefined1 (*) [16])((uint)(uVar101 + 4) & 0xfffffff0) <<
+           auVar36 * (undefined1  [16])0x8;
+      auVar80._0_16_ = auVar78._4_16_;
+      auVar37._0_8_ = 0;
+      auVar37._8_8_ = uVar92 & 0xf;
+      auVar38._0_8_ = 0;
+      auVar38._8_8_ = uVar92 + 4 & 0xf;
+      auVar79._16_16_ =
+           *(undefined1 (*) [16])((uint)uVar92 & 0xfffffff0) << auVar37 * (undefined1  [16])0x8;
+      auVar81._0_16_ = auVar79._4_16_;
+      uVar101 = (uVar95 >> 0x20 & 0x3fffffff) * 4 + uVar93;
+      auVar80._16_16_ =
+           *(undefined1 (*) [16])((uint)(uVar92 + 4) & 0xfffffff0) <<
+           auVar38 * (undefined1  [16])0x8;
+      auVar82._0_16_ = auVar80._4_16_;
+      uVar93 = (uVar96 >> 0x20 & 0x3fffffff) * 4 + uVar93;
+      auVar39._0_8_ = 0;
+      auVar39._8_8_ = uVar101 & 0xf;
+      auVar40._0_8_ = 0;
+      auVar40._8_8_ = uVar101 + 4 & 0xf;
+      auVar81._16_16_ =
+           *(undefined1 (*) [16])((uint)uVar101 & 0xfffffff0) << auVar39 * (undefined1  [16])0x8;
+      in_vr119 = auVar81._4_16_;
+      auVar82._16_16_ =
+           *(undefined1 (*) [16])((uint)(uVar101 + 4) & 0xfffffff0) <<
+           auVar40 * (undefined1  [16])0x8;
+      in_vr118 = auVar82._4_16_;
+      dataCacheBlockTouch(uVar93 + 0x40);
+      auVar125 = vectorShiftRightWord
+                           (auVar112,auVar136 | auVar136 << 0x20 | auVar136 << 0x40 |
+                                     auVar136 << 0x60);
+      auVar143 = vectorSubtractFloatingPoint(in_vr118,in_vr119);
+      auVar115._0_4_ = auVar112._0_4_ + iVar88;
+      auVar115._8_8_ = auVar112._8_8_;
+      auVar115._4_4_ = auVar112._4_4_ + iVar122 * 4;
+      auVar116._0_8_ = auVar115._0_8_;
+      auVar116._12_4_ = auVar112._12_4_;
+      auVar116._8_4_ = auVar112._8_4_ + iVar123 * 4;
+      auVar112._0_12_ = auVar116._0_12_;
+      auVar112._12_4_ = auVar116._12_4_ + iVar124 * 4;
+      auVar125 = vectorConvertFromUnsignedFixedPointWord(auVar125,0x1f);
+      auVar125 = vectorMultiplyAddFloatingPoint(auVar125,auVar143,in_vr119);
+      storeVectorLeftIndexed(auVar125,param_2);
+      storeVectorRightIndexed(auVar125,param_2 + 0x10);
+      param_2 = param_2 + 0x10;
+      lVar103 = lVar103 + -1;
+    } while (lVar103 != 0);
   }
-  if ((param_3 & 3) != 0) {
-    auVar115 = ZEXT416(1);
-    auVar115 = vectorShiftRightWord
-                         (auVar110,auVar115 | auVar115 << 0x20 | auVar115 << 0x40 | auVar115 << 0x60
-                         );
-    vectorConvertFromUnsignedFixedPointWord(auVar115,0x1f);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+  iVar106 = (int)uVar93;
+  if (uVar107 != 0) {
+    auVar136 = ZEXT416(1);
+    do {
+      auVar125 = vectorShiftRightWord
+                           (auVar112,auVar136 | auVar136 << 0x20 | auVar136 << 0x40 |
+                                     auVar136 << 0x60);
+      uVar101 = lVar110 + uVar109;
+      auVar117._0_4_ = auVar112._0_4_ + iVar120;
+      auVar117._8_8_ = auVar112._8_8_;
+      auVar117._4_4_ = auVar112._4_4_ + iVar122;
+      auVar118._0_8_ = auVar117._0_8_;
+      auVar118._12_4_ = auVar112._12_4_;
+      auVar118._8_4_ = auVar112._8_4_ + iVar123;
+      auVar112._0_12_ = auVar118._0_12_;
+      auVar112._12_4_ = auVar118._12_4_ + iVar124;
+      uVar92 = (uVar109 >> 0x20 & 0x3fffffff) * 4 + uVar93;
+      auVar125 = vectorConvertFromUnsignedFixedPointWord(auVar125,0x1f);
+      uVar109 = uVar101 & 0xffffffff;
+      uVar93 = (uVar101 >> 0x20 & 0x3fffffff) * 4 + uVar93;
+      iVar106 = (int)uVar93;
+      auVar83._0_8_ = 0;
+      auVar83._8_8_ = uVar92 & 0xf;
+      auVar144 = *(undefined1 (*) [16])((uint)uVar92 & 0xfffffff0) <<
+                 auVar83 * (undefined1  [16])0x8;
+      auVar41._0_8_ = 0;
+      auVar41._8_8_ = uVar92 + 4 & 0xf;
+      auVar143 = vectorSubtractFloatingPoint
+                           (*(undefined1 (*) [16])((uint)(uVar92 + 4) & 0xfffffff0) <<
+                            auVar41 * (undefined1  [16])0x8,auVar144);
+      auVar125 = vectorMultiplyAddFloatingPoint(auVar143,auVar125,auVar144);
+      auVar125 = auVar125 >> ZEXT116(0x60);
+      *(int *)((uint)param_2 & 0xfffffffc) =
+           SUB164((auVar125 & (undefined1  [16])0xffffffff | auVar125 << 0x20 |
+                   (auVar125 & (undefined1  [16])0xffffffff) << 0x40 | auVar125 << 0x60) >>
+                  (0xc - (uint)((byte)param_2 & 0xc)) * 8,0);
+      param_2 = param_2 + 4;
+      uVar107 = uVar107 - 1;
+    } while (uVar107 != 0);
   }
-  dVar101 = (double)__u64tod();
-  *param_4 = (float)(dVar101 * 2.3283064365386963e-10);
-  __restvmx_118(0);
+  dVar108 = (double)__u64tod();
+  *param_4 = (float)(dVar108 * 2.3283064365386963e-10);
+  __restvmx_118(iVar106 - (int)uVar91 >> 2);
   __restgprlr_20();
   return;
 }
@@ -3405,8 +3545,6 @@ LAB_830ec928:
 
 // 830ECB90  ?ResampleLinearBLOCKFromInt16MonoVmx@OAPIPELINE@@YAHPIBFPIAMIPAMM@Z  (line unknown)
 
-/* WARNING: Control flow encountered bad instruction data */
-
 void _ResampleLinearBLOCKFromInt16MonoVmx_OAPIPELINE__YAHPIBFPIAMIPAMM_Z
                (undefined8 param_1,ulonglong param_2,ulonglong param_3,float *param_4)
 
@@ -3430,10 +3568,10 @@ void _ResampleLinearBLOCKFromInt16MonoVmx_OAPIPELINE__YAHPIBFPIAMIPAMM_Z
   undefined1 auVar17 [16];
   undefined1 auVar18 [16];
   undefined1 auVar19 [16];
-  undefined1 auVar20 [16];
-  undefined1 auVar21 [16];
-  undefined1 auVar22 [16];
-  undefined1 auVar23 [16];
+  undefined1 auVar20 [32];
+  undefined1 auVar21 [32];
+  undefined1 auVar22 [32];
+  undefined1 auVar23 [32];
   undefined1 auVar24 [32];
   undefined1 auVar25 [32];
   undefined1 auVar26 [32];
@@ -3455,68 +3593,87 @@ void _ResampleLinearBLOCKFromInt16MonoVmx_OAPIPELINE__YAHPIBFPIAMIPAMM_Z
   undefined1 auVar42 [32];
   undefined1 auVar43 [32];
   undefined1 auVar44 [32];
-  undefined1 auVar45 [32];
-  undefined1 auVar46 [32];
-  undefined1 auVar47 [32];
-  undefined1 auVar48 [32];
-  undefined1 auVar49 [16];
-  undefined1 auVar50 [16];
-  int iVar51;
-  int iVar52;
-  undefined1 auVar53 [24];
-  undefined1 auVar54 [24];
+  undefined1 auVar45 [16];
+  undefined1 auVar46 [16];
+  int iVar47;
+  int iVar48;
+  int iVar49;
+  int iVar50;
+  undefined1 auVar51 [24];
+  undefined1 auVar52 [24];
   undefined8 in_r0;
+  ulonglong uVar53;
+  longlong lVar54;
   ulonglong uVar55;
-  longlong lVar56;
+  ulonglong uVar56;
   ulonglong uVar57;
   ulonglong uVar58;
   ulonglong uVar59;
   ulonglong uVar60;
-  ulonglong uVar61;
-  ulonglong uVar62;
-  longlong lVar63;
-  ulonglong uVar64;
-  longlong lVar65;
-  double extraout_f1;
-  double dVar66;
+  longlong lVar61;
+  longlong lVar62;
+  ulonglong uVar63;
+  longlong lVar64;
+  ulonglong uVar65;
+  longlong lVar66;
   ulonglong uVar67;
-  longlong lVar68;
-  double dVar69;
+  double extraout_f1;
+  double dVar68;
+  ulonglong uVar69;
+  longlong lVar70;
+  double dVar71;
   undefined1 in_vs32 [16];
-  undefined8 uVar70;
-  undefined1 auVar71 [16];
+  undefined8 uVar79;
   undefined1 auVar72 [16];
   undefined1 auVar73 [16];
-  int iVar74;
   undefined1 auVar75 [16];
-  undefined1 in_vs45 [16];
-  undefined8 uVar76;
-  int iVar77;
-  int iVar79;
+  undefined1 auVar77 [16];
   int iVar80;
-  undefined1 auVar78 [16];
   int iVar81;
-  undefined1 auVar82 [16];
-  undefined1 auVar83 [16];
-  undefined1 auVar84 [16];
-  undefined1 auVar85 [16];
-  undefined1 auVar86 [16];
-  undefined1 auVar87 [16];
+  int iVar82;
+  int iVar83;
+  int iVar84;
+  int iVar85;
+  int iVar86;
+  int iVar87;
   undefined1 auVar88 [16];
   undefined1 auVar89 [16];
   undefined1 auVar90 [16];
   undefined1 auVar91 [16];
+  undefined1 auVar92 [16];
+  undefined1 auVar93 [16];
+  undefined1 in_vs45 [16];
+  undefined8 uVar95;
+  int iVar96;
+  int iVar98;
+  int iVar99;
+  undefined1 auVar97 [16];
+  int iVar100;
+  undefined1 auVar101 [16];
+  undefined1 auVar102 [16];
+  undefined1 auVar103 [16];
+  undefined1 auVar104 [16];
+  undefined1 auVar105 [16];
+  undefined1 auVar106 [16];
+  undefined1 auVar107 [16];
+  undefined1 auVar108 [16];
+  undefined1 auVar109 [16];
+  undefined1 auVar110 [16];
   undefined1 in_vr122 [16];
   undefined1 in_vr123 [16];
   undefined1 in_vr124 [16];
   undefined1 in_vr125 [16];
   undefined1 in_vr126 [16];
   undefined1 in_vr127 [16];
+  undefined1 auVar74 [16];
+  undefined1 auVar76 [16];
+  undefined1 auVar78 [16];
+  undefined1 auVar94 [16];
   
   __savegprlr_20();
-  uVar55 = __savevmx_122();
-  dVar66 = extraout_f1;
-  if ((uVar55 & 0xffffffff) == 0) {
+  uVar53 = __savevmx_122();
+  dVar68 = extraout_f1;
+  if ((uVar53 & 0xffffffff) == 0) {
     _DebugMessage_OAPIPELINE__YAXW4EDebugMessageType_1_PBDI1ZZ
               (0,0xffffffff82240d5c,0x850,0xffffffff82240d4c);
     trapWord(0x1f,in_r0,0x16);
@@ -3526,7 +3683,7 @@ void _ResampleLinearBLOCKFromInt16MonoVmx_OAPIPELINE__YAHPIBFPIAMIPAMM_Z
               (0,0xffffffff82240d5c,0x851,0xffffffff822373c4);
     trapWord(0x1f,in_r0,0x16);
   }
-  if ((uVar55 & 1) != 0) {
+  if ((uVar53 & 1) != 0) {
     _DebugMessage_OAPIPELINE__YAXW4EDebugMessageType_1_PBDI1ZZ
               (0,0xffffffff82240d5c,0x852,0xffffffff82240d24);
     trapWord(0x1f,in_r0,0x16);
@@ -3536,339 +3693,414 @@ void _ResampleLinearBLOCKFromInt16MonoVmx_OAPIPELINE__YAHPIBFPIAMIPAMM_Z
               (0,0xffffffff82240d5c,0x853,0xffffffff82240b34);
     trapWord(0x1f,in_r0,0x16);
   }
-  dVar69 = 0.0;
+  dVar71 = 0.0;
   if ((*param_4 < 0.0) || (1.0 <= *param_4)) {
     _DebugMessage_OAPIPELINE__YAXW4EDebugMessageType_1_PBDI1ZZ
               (0,0xffffffff82240d5c,0x854,0xffffffff82240afc);
     trapWord(0x1f,in_r0,0x16);
   }
-  uVar76 = in_vs45._8_8_;
-  uVar70 = in_vs32._8_8_;
-  if (dVar66 <= dVar69) {
+  uVar95 = in_vs45._8_8_;
+  uVar79 = in_vs32._8_8_;
+  if (dVar68 <= dVar71) {
     _DebugMessage_OAPIPELINE__YAXW4EDebugMessageType_1_PBDI1ZZ
               (0,0xffffffff82240d5c,0x855,0xffffffff82240ae0);
-    uVar76 = in_vs45._8_8_;
-    uVar70 = in_vs32._8_8_;
+    uVar95 = in_vs45._8_8_;
+    uVar79 = in_vs32._8_8_;
     trapWord(0x1f,in_r0,0x16);
   }
-  dataCacheBlockTouch(uVar55);
-  auVar82 = ZEXT416(0);
-  uVar61 = param_3 & 3;
-  lVar68 = (longlong)(dVar66 * 4294967296.0);
-  uVar67 = (ulonglong)(*param_4 * 4.2949673e+09);
-  auVar75._0_8_ = lVar68;
-  auVar75._8_8_ = uVar67;
-  auVar75 = (auVar75 << 0x20) >> ZEXT116(0x60);
-  auVar78 = auVar75 & (undefined1  [16])0xffffffff | auVar75 << 0x20 |
-            (auVar75 & (undefined1  [16])0xffffffff) << 0x40 | auVar75 << 0x60;
-  auVar85._0_8_ = lVar68;
-  auVar85._8_8_ = uVar67;
-  auVar75 = (auVar85 << 0x60) >> ZEXT116(0x60);
-  auVar75 = auVar75 & (undefined1  [16])0xffffffff | auVar75 << 0x20 |
-            (auVar75 & (undefined1  [16])0xffffffff) << 0x40 | auVar75 << 0x60;
-  iVar77 = auVar78._0_4_;
-  iVar51 = iVar77 * 2;
-  iVar79 = auVar78._4_4_;
-  auVar89._4_4_ = iVar79 * 2;
-  auVar89._8_8_ = uVar70;
-  auVar89._0_4_ = iVar51;
-  iVar80 = auVar78._8_4_;
-  iVar81 = auVar78._12_4_;
-  auVar24._0_16_ = auVar82 | auVar82 << 0x20 | auVar82 << 0x40 | auVar82 << 0x60;
-  auVar24._16_16_ = auVar78;
-  iVar52 = iVar77 * 3;
-  auVar84._4_4_ = iVar79 * 3;
-  auVar84._8_8_ = uVar76;
-  auVar84._0_4_ = iVar52;
-  auVar53._0_16_ = auVar24._4_16_;
-  auVar53._16_8_ = auVar89._0_8_;
-  auVar54._0_16_ = auVar53._4_16_;
-  auVar54._16_8_ = auVar84._0_8_;
-  iVar74 = auVar75._0_4_;
-  auVar78._8_8_ = auVar54._12_8_;
-  auVar78._4_4_ = iVar77 + auVar75._4_4_;
-  auVar78._0_4_ = iVar74;
-  auVar82._0_8_ = auVar78._0_8_;
-  auVar82._8_4_ = iVar51 + auVar75._8_4_;
-  auVar82._12_4_ = iVar52;
-  auVar83._0_12_ = auVar82._0_12_;
-  auVar72._12_4_ = auVar75._12_4_;
-  auVar83._12_4_ = iVar52 + auVar72._12_4_;
-  auVar73._0_4_ = iVar77 * 4 + iVar74;
-  auVar73._8_8_ = auVar75._8_8_;
-  auVar73._4_4_ = iVar77 + iVar79 * 4 + auVar75._4_4_;
-  auVar72._0_8_ = auVar73._0_8_;
-  auVar72._8_4_ = iVar51 + iVar80 * 4 + auVar75._8_4_;
-  auVar71._0_12_ = auVar72._0_12_;
-  auVar71._12_4_ = iVar52 + iVar81 * 4 + auVar72._12_4_;
+  dataCacheBlockTouch(uVar53);
+  auVar110 = ZEXT416(0);
+  uVar67 = param_3 & 3;
+  lVar70 = (longlong)(dVar68 * 4294967296.0);
+  uVar69 = (ulonglong)(*param_4 * 4.2949673e+09);
+  auVar91._0_8_ = lVar70;
+  auVar91._8_8_ = uVar69;
+  auVar91 = (auVar91 << 0x20) >> ZEXT116(0x60);
+  auVar97 = auVar91 & (undefined1  [16])0xffffffff | auVar91 << 0x20 |
+            (auVar91 & (undefined1  [16])0xffffffff) << 0x40 | auVar91 << 0x60;
+  auVar107._0_8_ = lVar70;
+  auVar107._8_8_ = uVar69;
+  auVar91 = (auVar107 << 0x60) >> ZEXT116(0x60);
+  auVar91 = auVar91 & (undefined1  [16])0xffffffff | auVar91 << 0x20 |
+            (auVar91 & (undefined1  [16])0xffffffff) << 0x40 | auVar91 << 0x60;
+  iVar96 = auVar97._0_4_;
+  iVar80 = iVar96 * 2;
+  iVar98 = auVar97._4_4_;
+  auVar105._4_4_ = iVar98 * 2;
+  auVar105._8_8_ = uVar79;
+  auVar105._0_4_ = iVar80;
+  iVar99 = auVar97._8_4_;
+  iVar100 = auVar97._12_4_;
+  auVar20._0_16_ = auVar110 | auVar110 << 0x20 | auVar110 << 0x40 | auVar110 << 0x60;
+  auVar20._16_16_ = auVar97;
+  iVar81 = iVar96 * 3;
+  auVar88._4_4_ = iVar98 * 3;
+  auVar88._8_8_ = uVar95;
+  auVar88._0_4_ = iVar81;
+  auVar51._0_16_ = auVar20._4_16_;
+  auVar51._16_8_ = auVar105._0_8_;
+  auVar52._0_16_ = auVar51._4_16_;
+  auVar52._16_8_ = auVar88._0_8_;
+  iVar84 = auVar91._0_4_;
+  auVar110._8_8_ = auVar52._12_8_;
+  auVar110._4_4_ = iVar96 + auVar91._4_4_;
+  auVar110._0_4_ = iVar84;
+  auVar97._0_8_ = auVar110._0_8_;
+  auVar97._8_4_ = iVar80 + auVar91._8_4_;
+  auVar97._12_4_ = iVar81;
+  auVar72._0_12_ = auVar97._0_12_;
+  auVar103._12_4_ = auVar91._12_4_;
+  auVar72._12_4_ = iVar81 + auVar103._12_4_;
+  iVar47 = iVar96 * 0x10;
+  iVar48 = iVar98 * 0x10;
+  iVar49 = iVar99 * 0x10;
+  iVar50 = iVar100 * 0x10;
+  auVar102._0_4_ = iVar96 * 4 + iVar84;
+  auVar102._8_8_ = auVar91._8_8_;
+  auVar102._4_4_ = iVar96 + iVar98 * 4 + auVar91._4_4_;
+  auVar103._0_8_ = auVar102._0_8_;
+  auVar103._8_4_ = iVar80 + iVar99 * 4 + auVar91._8_4_;
+  auVar92._0_12_ = auVar103._0_12_;
+  auVar92._12_4_ = iVar81 + iVar100 * 4 + auVar103._12_4_;
+  iVar84 = iVar84 + iVar96 * 8;
+  iVar85 = auVar110._4_4_ + iVar98 * 8;
+  iVar86 = auVar97._8_4_ + iVar99 * 8;
+  iVar87 = auVar72._12_4_ + iVar100 * 8;
+  iVar80 = auVar102._0_4_ + iVar96 * 8;
+  iVar81 = auVar102._4_4_ + iVar98 * 8;
+  iVar82 = auVar103._8_4_ + iVar99 * 8;
+  iVar83 = auVar92._12_4_ + iVar100 * 8;
+  uVar65 = uVar53;
   if ((param_3 & 0xfffffff0) != 0) {
-    auVar75 = ZEXT416(1);
-    auVar75 = auVar75 | auVar75 << 0x20 | auVar75 << 0x40 | auVar75 << 0x60;
-    uVar62 = lVar68 * 8 + uVar67;
-    lVar65 = 2;
-    uVar61 = uVar62 & 0xffffffff;
-    lVar63 = (uVar62 >> 0x20 & 0x7fffffff) * 2 + uVar55;
+    auVar91 = ZEXT416(1);
+    auVar91 = auVar91 | auVar91 << 0x20 | auVar91 << 0x40 | auVar91 << 0x60;
+    lVar64 = (((param_3 & 0xfffffff0) - 1 & 0xffffffff) >> 4) + 1;
+    lVar62 = param_2 + 0x20;
     do {
-      uVar58 = (uVar67 >> 0x20 & 0x7fffffff) * 2 + uVar55;
-      uVar57 = (uVar61 >> 0x20 & 0x7fffffff) * 2 + lVar63;
-      lVar56 = (uVar61 + lVar68 >> 0x20 & 0x7fffffff) * 2;
-      uVar60 = uVar61 + lVar68 + lVar68;
-      auVar1._0_8_ = 0;
-      auVar1._8_8_ = uVar58 & 0xf;
-      auVar2._0_8_ = 0;
-      auVar2._8_8_ = uVar58 + 2 & 0xf;
-      auVar25._0_16_ = in_vr125;
-      auVar25._16_16_ =
-           *(undefined1 (*) [16])((uint)uVar58 & 0xfffffff0) << auVar1 * (undefined1  [16])0x8;
-      auVar32._0_16_ = auVar25._2_16_;
-      auVar3._0_8_ = 0;
-      auVar3._8_8_ = uVar57 & 0xf;
-      uVar61 = uVar60 + lVar68;
-      auVar4._0_8_ = 0;
-      auVar4._8_8_ = uVar57 + 2 & 0xf;
-      uVar62 = lVar56 + lVar63;
-      auVar5._0_8_ = 0;
-      auVar5._8_8_ = uVar62 & 0xf;
-      uVar64 = lVar56 + lVar63 + 2;
-      auVar6._0_8_ = 0;
-      auVar6._8_8_ = uVar64 & 0xf;
-      uVar60 = (uVar60 >> 0x20 & 0x7fffffff) * 2 + lVar63;
-      auVar26._0_16_ = in_vr124;
-      auVar26._16_16_ =
-           *(undefined1 (*) [16])((uint)(uVar58 + 2) & 0xfffffff0) << auVar2 * (undefined1  [16])0x8
-      ;
-      auVar33._0_16_ = auVar26._2_16_;
-      auVar27._0_16_ = in_vr127;
-      auVar27._16_16_ =
-           *(undefined1 (*) [16])((uint)uVar57 & 0xfffffff0) << auVar3 * (undefined1  [16])0x8;
-      auVar29._0_16_ = auVar27._2_16_;
-      lVar56 = (uVar61 >> 0x20 & 0x7fffffff) * 2;
-      auVar28._0_16_ = in_vr126;
-      auVar28._16_16_ =
-           *(undefined1 (*) [16])((uint)(uVar57 + 2) & 0xfffffff0) << auVar4 * (undefined1  [16])0x8
-      ;
-      auVar30._0_16_ = auVar28._2_16_;
-      uVar58 = lVar68 + lVar68 + uVar67;
-      auVar7._0_8_ = 0;
-      auVar7._8_8_ = uVar60 & 0xf;
-      auVar8._0_8_ = 0;
-      auVar8._8_8_ = uVar60 + 2 & 0xf;
-      auVar29._16_16_ =
-           *(undefined1 (*) [16])((uint)uVar62 & 0xfffffff0) << auVar5 * (undefined1  [16])0x8;
-      auVar31._0_16_ = auVar29._2_16_;
-      uVar57 = (lVar68 + uVar67 >> 0x20 & 0x7fffffff) * 2 + uVar55;
-      uVar62 = lVar56 + lVar63;
-      auVar9._0_8_ = 0;
-      auVar9._8_8_ = uVar62 & 0xf;
-      uVar59 = lVar68 + uVar58;
-      auVar30._16_16_ =
-           *(undefined1 (*) [16])((uint)uVar64 & 0xfffffff0) << auVar6 * (undefined1  [16])0x8;
-      auVar34._0_16_ = auVar30._2_16_;
-      uVar61 = uVar61 + lVar68;
-      uVar64 = lVar56 + lVar63 + 2;
-      auVar10._0_8_ = 0;
-      auVar10._8_8_ = uVar64 & 0xf;
-      auVar31._16_16_ =
-           *(undefined1 (*) [16])((uint)uVar60 & 0xfffffff0) << auVar7 * (undefined1  [16])0x8;
-      auVar35._0_16_ = auVar31._2_16_;
-      uVar58 = (uVar58 >> 0x20 & 0x7fffffff) * 2 + uVar55;
-      auVar11._0_8_ = 0;
-      auVar11._8_8_ = uVar57 & 0xf;
-      auVar12._0_8_ = 0;
-      auVar12._8_8_ = uVar57 + 2 & 0xf;
-      uVar67 = lVar68 + uVar59;
-      auVar32._16_16_ =
-           *(undefined1 (*) [16])((uint)uVar57 & 0xfffffff0) << auVar11 * (undefined1  [16])0x8;
-      auVar36._0_16_ = auVar32._2_16_;
-      auVar33._16_16_ =
-           *(undefined1 (*) [16])((uint)(uVar57 + 2) & 0xfffffff0) <<
-           auVar12 * (undefined1  [16])0x8;
-      auVar37._0_16_ = auVar33._2_16_;
-      uVar57 = (uVar59 >> 0x20 & 0x7fffffff) * 2 + uVar55;
-      auVar34._16_16_ =
-           *(undefined1 (*) [16])((uint)(uVar60 + 2) & 0xfffffff0) << auVar8 * (undefined1  [16])0x8
-      ;
-      auVar38._0_16_ = auVar34._2_16_;
-      auVar13._0_8_ = 0;
-      auVar13._8_8_ = uVar58 & 0xf;
-      auVar35._16_16_ =
-           *(undefined1 (*) [16])((uint)uVar62 & 0xfffffff0) << auVar9 * (undefined1  [16])0x8;
-      in_vr127 = auVar35._2_16_;
-      auVar14._0_8_ = 0;
-      auVar14._8_8_ = uVar58 + 2 & 0xf;
-      auVar36._16_16_ =
-           *(undefined1 (*) [16])((uint)uVar58 & 0xfffffff0) << auVar13 * (undefined1  [16])0x8;
-      auVar39._0_16_ = auVar36._2_16_;
-      auVar37._16_16_ =
-           *(undefined1 (*) [16])((uint)(uVar58 + 2) & 0xfffffff0) <<
-           auVar14 * (undefined1  [16])0x8;
-      auVar40._0_16_ = auVar37._2_16_;
-      auVar15._0_8_ = 0;
-      auVar15._8_8_ = uVar57 & 0xf;
-      auVar38._16_16_ =
-           *(undefined1 (*) [16])((uint)uVar64 & 0xfffffff0) << auVar10 * (undefined1  [16])0x8;
-      in_vr126 = auVar38._2_16_;
-      auVar16._0_8_ = 0;
-      auVar16._8_8_ = uVar57 + 2 & 0xf;
-      auVar39._16_16_ =
-           *(undefined1 (*) [16])((uint)uVar57 & 0xfffffff0) << auVar15 * (undefined1  [16])0x8;
-      in_vr125 = auVar39._2_16_;
-      auVar40._16_16_ =
-           *(undefined1 (*) [16])((uint)(uVar57 + 2) & 0xfffffff0) <<
-           auVar16 * (undefined1  [16])0x8;
-      in_vr124 = auVar40._2_16_;
-      lVar65 = lVar65 + -1;
-    } while (lVar65 != 0);
-    dataCacheBlockTouch((uVar61 >> 0x20 & 0x7fffffff) * 2 + lVar63 + 0x80);
-    auVar91 = vectorUnpackHighSignedByte(in_vr125);
-    auVar90 = vectorShiftRightWord(auVar83,auVar75);
-    auVar89 = vectorUnpackHighSignedByte(in_vr124);
-    auVar88 = vectorShiftRightWord(auVar71,auVar75);
-    auVar87 = vectorUnpackLowSignedByte(in_vr125);
-    auVar50._0_4_ = iVar74 + iVar77 * 8;
-    auVar50._4_4_ = auVar78._4_4_ + iVar79 * 8;
-    auVar50._8_4_ = auVar82._8_4_ + iVar80 * 8;
-    auVar50._12_4_ = auVar83._12_4_ + iVar81 * 8;
-    auVar86 = vectorShiftRightWord(auVar50,auVar75);
-    auVar85 = vectorUnpackLowSignedByte(in_vr124);
-    auVar49._0_4_ = auVar73._0_4_ + iVar77 * 8;
-    auVar49._4_4_ = auVar73._4_4_ + iVar79 * 8;
-    auVar49._8_4_ = auVar72._8_4_ + iVar80 * 8;
-    auVar49._12_4_ = auVar71._12_4_ + iVar81 * 8;
-    auVar84 = vectorShiftRightWord(auVar49,auVar75);
-    auVar83 = vectorUnpackHighSignedByte(in_vr127);
-    auVar73 = vectorConvertFromSignedFixedPointWord(auVar91,0xf);
-    auVar75 = vectorUnpackHighSignedByte(in_vr126);
-    auVar78 = vectorConvertFromSignedFixedPointWord(auVar89,0xf);
-    auVar89 = vectorUnpackLowSignedByte(in_vr127);
-    auVar72 = vectorConvertFromSignedFixedPointWord(auVar87,0xf);
-    auVar82 = vectorUnpackLowSignedByte(in_vr126);
-    auVar85 = vectorConvertFromSignedFixedPointWord(auVar85,0xf);
-    auVar71 = vectorConvertFromSignedFixedPointWord(auVar83,0xf);
-    auVar75 = vectorConvertFromSignedFixedPointWord(auVar75,0xf);
-    auVar83 = vectorConvertFromSignedFixedPointWord(auVar89,0xf);
-    auVar87 = vectorConvertFromSignedFixedPointWord(auVar82,0xf);
-    auVar89 = vectorConvertFromUnsignedFixedPointWord(auVar90,0x1f);
-    auVar82 = vectorConvertFromUnsignedFixedPointWord(auVar88,0x1f);
-    auVar86 = vectorConvertFromUnsignedFixedPointWord(auVar86,0x1f);
-    auVar84 = vectorConvertFromUnsignedFixedPointWord(auVar84,0x1f);
-    auVar78 = vectorSubtractFloatingPoint(auVar78,auVar73);
-    auVar85 = vectorSubtractFloatingPoint(auVar85,auVar72);
-    auVar75 = vectorSubtractFloatingPoint(auVar75,auVar71);
-    auVar87 = vectorSubtractFloatingPoint(auVar87,auVar83);
-    vectorMultiplyAddFloatingPoint(auVar78,auVar89,auVar73);
-    vectorMultiplyAddFloatingPoint(auVar85,auVar82,auVar72);
-    vectorMultiplyAddFloatingPoint(auVar75,auVar86,auVar71);
-    vectorMultiplyAddFloatingPoint(auVar87,auVar84,auVar83);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+      uVar60 = lVar70 * 8 + uVar69;
+      lVar66 = 2;
+      uVar59 = uVar60 & 0xffffffff;
+      lVar61 = (uVar60 >> 0x20 & 0x7fffffff) * 2 + uVar65;
+      do {
+        uVar56 = (uVar69 >> 0x20 & 0x7fffffff) * 2 + uVar65;
+        uVar55 = (uVar59 >> 0x20 & 0x7fffffff) * 2 + lVar61;
+        lVar54 = (uVar59 + lVar70 >> 0x20 & 0x7fffffff) * 2;
+        uVar58 = uVar59 + lVar70 + lVar70;
+        auVar89._0_8_ = 0;
+        auVar89._8_8_ = uVar56 & 0xf;
+        auVar90._0_8_ = 0;
+        auVar90._8_8_ = uVar56 + 2 & 0xf;
+        auVar21._0_16_ = in_vr125;
+        auVar21._16_16_ =
+             *(undefined1 (*) [16])((uint)uVar56 & 0xfffffff0) << auVar89 * (undefined1  [16])0x8;
+        auVar28._0_16_ = auVar21._2_16_;
+        auVar104._0_8_ = 0;
+        auVar104._8_8_ = uVar55 & 0xf;
+        uVar59 = uVar58 + lVar70;
+        auVar101._0_8_ = 0;
+        auVar101._8_8_ = uVar55 + 2 & 0xf;
+        uVar60 = lVar54 + lVar61;
+        auVar106._0_8_ = 0;
+        auVar106._8_8_ = uVar60 & 0xf;
+        uVar63 = lVar54 + lVar61 + 2;
+        auVar108._0_8_ = 0;
+        auVar108._8_8_ = uVar63 & 0xf;
+        uVar58 = (uVar58 >> 0x20 & 0x7fffffff) * 2 + lVar61;
+        auVar22._0_16_ = in_vr124;
+        auVar22._16_16_ =
+             *(undefined1 (*) [16])((uint)(uVar56 + 2) & 0xfffffff0) <<
+             auVar90 * (undefined1  [16])0x8;
+        auVar29._0_16_ = auVar22._2_16_;
+        auVar23._0_16_ = in_vr127;
+        auVar23._16_16_ =
+             *(undefined1 (*) [16])((uint)uVar55 & 0xfffffff0) << auVar104 * (undefined1  [16])0x8;
+        auVar25._0_16_ = auVar23._2_16_;
+        lVar54 = (uVar59 >> 0x20 & 0x7fffffff) * 2;
+        auVar24._0_16_ = in_vr126;
+        auVar24._16_16_ =
+             *(undefined1 (*) [16])((uint)(uVar55 + 2) & 0xfffffff0) <<
+             auVar101 * (undefined1  [16])0x8;
+        auVar26._0_16_ = auVar24._2_16_;
+        uVar56 = lVar70 + lVar70 + uVar69;
+        auVar109._0_8_ = 0;
+        auVar109._8_8_ = uVar58 & 0xf;
+        auVar1._0_8_ = 0;
+        auVar1._8_8_ = uVar58 + 2 & 0xf;
+        auVar25._16_16_ =
+             *(undefined1 (*) [16])((uint)uVar60 & 0xfffffff0) << auVar106 * (undefined1  [16])0x8;
+        auVar27._0_16_ = auVar25._2_16_;
+        uVar55 = (lVar70 + uVar69 >> 0x20 & 0x7fffffff) * 2 + uVar65;
+        uVar60 = lVar54 + lVar61;
+        auVar2._0_8_ = 0;
+        auVar2._8_8_ = uVar60 & 0xf;
+        uVar57 = lVar70 + uVar56;
+        auVar26._16_16_ =
+             *(undefined1 (*) [16])((uint)uVar63 & 0xfffffff0) << auVar108 * (undefined1  [16])0x8;
+        auVar30._0_16_ = auVar26._2_16_;
+        uVar59 = uVar59 + lVar70;
+        uVar63 = lVar54 + lVar61 + 2;
+        auVar3._0_8_ = 0;
+        auVar3._8_8_ = uVar63 & 0xf;
+        auVar27._16_16_ =
+             *(undefined1 (*) [16])((uint)uVar58 & 0xfffffff0) << auVar109 * (undefined1  [16])0x8;
+        auVar31._0_16_ = auVar27._2_16_;
+        uVar56 = (uVar56 >> 0x20 & 0x7fffffff) * 2 + uVar65;
+        auVar4._0_8_ = 0;
+        auVar4._8_8_ = uVar55 & 0xf;
+        auVar5._0_8_ = 0;
+        auVar5._8_8_ = uVar55 + 2 & 0xf;
+        uVar69 = lVar70 + uVar57;
+        auVar28._16_16_ =
+             *(undefined1 (*) [16])((uint)uVar55 & 0xfffffff0) << auVar4 * (undefined1  [16])0x8;
+        auVar32._0_16_ = auVar28._2_16_;
+        auVar29._16_16_ =
+             *(undefined1 (*) [16])((uint)(uVar55 + 2) & 0xfffffff0) <<
+             auVar5 * (undefined1  [16])0x8;
+        auVar33._0_16_ = auVar29._2_16_;
+        uVar55 = (uVar57 >> 0x20 & 0x7fffffff) * 2 + uVar65;
+        auVar30._16_16_ =
+             *(undefined1 (*) [16])((uint)(uVar58 + 2) & 0xfffffff0) <<
+             auVar1 * (undefined1  [16])0x8;
+        auVar34._0_16_ = auVar30._2_16_;
+        auVar6._0_8_ = 0;
+        auVar6._8_8_ = uVar56 & 0xf;
+        auVar31._16_16_ =
+             *(undefined1 (*) [16])((uint)uVar60 & 0xfffffff0) << auVar2 * (undefined1  [16])0x8;
+        in_vr127 = auVar31._2_16_;
+        auVar7._0_8_ = 0;
+        auVar7._8_8_ = uVar56 + 2 & 0xf;
+        auVar32._16_16_ =
+             *(undefined1 (*) [16])((uint)uVar56 & 0xfffffff0) << auVar6 * (undefined1  [16])0x8;
+        auVar35._0_16_ = auVar32._2_16_;
+        auVar33._16_16_ =
+             *(undefined1 (*) [16])((uint)(uVar56 + 2) & 0xfffffff0) <<
+             auVar7 * (undefined1  [16])0x8;
+        auVar36._0_16_ = auVar33._2_16_;
+        auVar8._0_8_ = 0;
+        auVar8._8_8_ = uVar55 & 0xf;
+        auVar34._16_16_ =
+             *(undefined1 (*) [16])((uint)uVar63 & 0xfffffff0) << auVar3 * (undefined1  [16])0x8;
+        in_vr126 = auVar34._2_16_;
+        auVar9._0_8_ = 0;
+        auVar9._8_8_ = uVar55 + 2 & 0xf;
+        auVar35._16_16_ =
+             *(undefined1 (*) [16])((uint)uVar55 & 0xfffffff0) << auVar8 * (undefined1  [16])0x8;
+        in_vr125 = auVar35._2_16_;
+        auVar36._16_16_ =
+             *(undefined1 (*) [16])((uint)(uVar55 + 2) & 0xfffffff0) <<
+             auVar9 * (undefined1  [16])0x8;
+        in_vr124 = auVar36._2_16_;
+        lVar66 = lVar66 + -1;
+      } while (lVar66 != 0);
+      uVar69 = uVar59 & 0xffffffff;
+      uVar65 = (uVar59 >> 0x20 & 0x7fffffff) * 2 + lVar61;
+      dataCacheBlockTouch(uVar65 + 0x80);
+      auVar110 = vectorUnpackHighSignedByte(in_vr125);
+      auVar109 = vectorShiftRightWord(auVar72,auVar91);
+      auVar97 = vectorUnpackHighSignedByte(in_vr124);
+      auVar108 = vectorShiftRightWord(auVar92,auVar91);
+      auVar107 = vectorUnpackLowSignedByte(in_vr125);
+      auVar46._0_4_ = iVar84;
+      auVar46._4_4_ = iVar85;
+      auVar46._8_4_ = iVar86;
+      auVar46._12_4_ = iVar87;
+      auVar106 = vectorShiftRightWord(auVar46,auVar91);
+      auVar105 = vectorUnpackLowSignedByte(in_vr124);
+      auVar45._0_4_ = iVar80;
+      auVar45._4_4_ = iVar81;
+      auVar45._8_4_ = iVar82;
+      auVar45._12_4_ = iVar83;
+      auVar104 = vectorShiftRightWord(auVar45,auVar91);
+      auVar103 = vectorUnpackHighSignedByte(in_vr127);
+      auVar90 = vectorConvertFromSignedFixedPointWord(auVar110,0xf);
+      auVar110 = vectorUnpackHighSignedByte(in_vr126);
+      auVar102 = vectorConvertFromSignedFixedPointWord(auVar97,0xf);
+      auVar97 = vectorUnpackLowSignedByte(in_vr127);
+      auVar89 = vectorConvertFromSignedFixedPointWord(auVar107,0xf);
+      auVar107 = vectorUnpackLowSignedByte(in_vr126);
+      auVar105 = vectorConvertFromSignedFixedPointWord(auVar105,0xf);
+      auVar88 = vectorConvertFromSignedFixedPointWord(auVar103,0xf);
+      auVar110 = vectorConvertFromSignedFixedPointWord(auVar110,0xf);
+      auVar103 = vectorConvertFromSignedFixedPointWord(auVar97,0xf);
+      auVar73._0_4_ = auVar72._0_4_ + iVar47;
+      auVar73._8_8_ = auVar72._8_8_;
+      auVar73._4_4_ = auVar72._4_4_ + iVar48;
+      auVar74._0_8_ = auVar73._0_8_;
+      auVar74._12_4_ = auVar72._12_4_;
+      auVar74._8_4_ = auVar72._8_4_ + iVar49;
+      auVar72._0_12_ = auVar74._0_12_;
+      auVar72._12_4_ = auVar74._12_4_ + iVar50;
+      auVar101 = vectorConvertFromSignedFixedPointWord(auVar107,0xf);
+      auVar93._0_4_ = auVar92._0_4_ + iVar47;
+      auVar93._8_8_ = auVar92._8_8_;
+      auVar93._4_4_ = auVar92._4_4_ + iVar48;
+      auVar94._0_8_ = auVar93._0_8_;
+      auVar94._12_4_ = auVar92._12_4_;
+      auVar94._8_4_ = auVar92._8_4_ + iVar49;
+      auVar92._0_12_ = auVar94._0_12_;
+      auVar92._12_4_ = auVar94._12_4_ + iVar50;
+      auVar97 = vectorConvertFromUnsignedFixedPointWord(auVar109,0x1f);
+      iVar84 = iVar84 + iVar47;
+      iVar85 = iVar85 + iVar48;
+      iVar86 = iVar86 + iVar49;
+      iVar87 = iVar87 + iVar50;
+      auVar107 = vectorConvertFromUnsignedFixedPointWord(auVar108,0x1f);
+      iVar80 = iVar80 + iVar47;
+      iVar81 = iVar81 + iVar48;
+      iVar82 = iVar82 + iVar49;
+      iVar83 = iVar83 + iVar50;
+      auVar106 = vectorConvertFromUnsignedFixedPointWord(auVar106,0x1f);
+      lVar64 = lVar64 + -1;
+      auVar104 = vectorConvertFromUnsignedFixedPointWord(auVar104,0x1f);
+      auVar102 = vectorSubtractFloatingPoint(auVar102,auVar90);
+      auVar105 = vectorSubtractFloatingPoint(auVar105,auVar89);
+      auVar110 = vectorSubtractFloatingPoint(auVar110,auVar88);
+      auVar101 = vectorSubtractFloatingPoint(auVar101,auVar103);
+      auVar97 = vectorMultiplyAddFloatingPoint(auVar102,auVar97,auVar90);
+      auVar105 = vectorMultiplyAddFloatingPoint(auVar105,auVar107,auVar89);
+      auVar107 = vectorMultiplyAddFloatingPoint(auVar110,auVar106,auVar88);
+      auVar110 = vectorMultiplyAddFloatingPoint(auVar101,auVar104,auVar103);
+      storeVectorLeftIndexed(auVar97,param_2);
+      storeVectorRightIndexed(auVar97,param_2 + 0x10);
+      param_2 = param_2 + 0x40;
+      storeVectorLeftIndexed(auVar105,lVar62 + -0x10);
+      storeVectorRightIndexed(auVar105,lVar62);
+      storeVectorLeftIndexed(auVar107,lVar62);
+      storeVectorRightIndexed(auVar107,lVar62 + 0x10);
+      storeVectorLeftIndexed(auVar110,lVar62 + 0x10);
+      storeVectorRightIndexed(auVar110,lVar62 + 0x20);
+      lVar62 = lVar62 + 0x40;
+    } while (lVar64 != 0);
   }
   if ((param_3 & 0xc) != 0) {
-    auVar75 = ZEXT416(1);
-    uVar61 = (uVar67 >> 0x20 & 0x7fffffff) * 2 + uVar55;
-    uVar62 = lVar68 + lVar68 + uVar67;
-    uVar64 = lVar68 + uVar62;
-    auVar91._0_8_ = 0;
-    auVar91._8_8_ = uVar61 & 0xf;
-    auVar17._0_8_ = 0;
-    auVar17._8_8_ = uVar61 + 2 & 0xf;
-    auVar41._0_16_ = in_vr123;
-    auVar41._16_16_ =
-         *(undefined1 (*) [16])((uint)uVar61 & 0xfffffff0) << auVar91 * (undefined1  [16])0x8;
-    auVar43._0_16_ = auVar41._2_16_;
-    uVar67 = (lVar68 + uVar67 >> 0x20 & 0x7fffffff) * 2 + uVar55;
-    auVar42._0_16_ = in_vr122;
-    auVar42._16_16_ =
-         *(undefined1 (*) [16])((uint)(uVar61 + 2) & 0xfffffff0) << auVar17 * (undefined1  [16])0x8;
-    auVar44._0_16_ = auVar42._2_16_;
-    auVar18._0_8_ = 0;
-    auVar18._8_8_ = uVar67 & 0xf;
-    auVar19._0_8_ = 0;
-    auVar19._8_8_ = uVar67 + 2 & 0xf;
-    auVar43._16_16_ =
-         *(undefined1 (*) [16])((uint)uVar67 & 0xfffffff0) << auVar18 * (undefined1  [16])0x8;
-    auVar45._0_16_ = auVar43._2_16_;
-    uVar61 = (uVar62 >> 0x20 & 0x7fffffff) * 2 + uVar55;
-    auVar44._16_16_ =
-         *(undefined1 (*) [16])((uint)(uVar67 + 2) & 0xfffffff0) << auVar19 * (undefined1  [16])0x8;
-    auVar46._0_16_ = auVar44._2_16_;
-    auVar20._0_8_ = 0;
-    auVar20._8_8_ = uVar61 & 0xf;
-    auVar21._0_8_ = 0;
-    auVar21._8_8_ = uVar61 + 2 & 0xf;
-    auVar45._16_16_ =
-         *(undefined1 (*) [16])((uint)uVar61 & 0xfffffff0) << auVar20 * (undefined1  [16])0x8;
-    auVar47._0_16_ = auVar45._2_16_;
-    uVar67 = (uVar64 >> 0x20 & 0x7fffffff) * 2 + uVar55;
-    auVar46._16_16_ =
-         *(undefined1 (*) [16])((uint)(uVar61 + 2) & 0xfffffff0) << auVar21 * (undefined1  [16])0x8;
-    auVar48._0_16_ = auVar46._2_16_;
-    auVar22._0_8_ = 0;
-    auVar22._8_8_ = uVar67 & 0xf;
-    auVar23._0_8_ = 0;
-    auVar23._8_8_ = uVar67 + 2 & 0xf;
-    auVar47._16_16_ =
-         *(undefined1 (*) [16])((uint)uVar67 & 0xfffffff0) << auVar22 * (undefined1  [16])0x8;
-    auVar48._16_16_ =
-         *(undefined1 (*) [16])((uint)(uVar67 + 2) & 0xfffffff0) << auVar23 * (undefined1  [16])0x8;
-    dataCacheBlockTouch((lVar68 + uVar64 >> 0x20 & 0x7fffffff) * 2 + uVar55 + 0x20);
-    auVar82 = vectorUnpackLowSignedByte(auVar47._2_16_);
-    auVar89 = vectorShiftRightWord
-                        (auVar83,auVar75 | auVar75 << 0x20 | auVar75 << 0x40 | auVar75 << 0x60);
-    auVar75 = vectorUnpackLowSignedByte(auVar48._2_16_);
-    auVar85 = vectorConvertFromSignedFixedPointWord(auVar82,0xf);
-    auVar82 = vectorConvertFromSignedFixedPointWord(auVar75,0xf);
-    auVar75 = vectorConvertFromUnsignedFixedPointWord(auVar89,0x1f);
-    auVar82 = vectorSubtractFloatingPoint(auVar82,auVar85);
-    vectorMultiplyAddFloatingPoint(auVar82,auVar75,auVar85);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
-  }
-  uVar62 = uVar55;
-  if (uVar61 != 0) {
-    auVar75 = ZEXT416(1);
+    auVar91 = ZEXT416(1);
+    lVar62 = (((param_3 & 0xc) - 1 & 0xffffffff) >> 2) + 1;
     do {
-      auVar82 = vectorShiftRightWord
-                          (auVar83,auVar75 | auVar75 << 0x20 | auVar75 << 0x40 | auVar75 << 0x60);
-      uVar57 = lVar68 + uVar67;
-      auVar88._0_4_ = auVar83._0_4_ + iVar77;
-      auVar88._8_8_ = auVar83._8_8_;
-      auVar88._4_4_ = auVar83._4_4_ + iVar79;
-      auVar90._0_8_ = auVar88._0_8_;
-      auVar90._12_4_ = auVar83._12_4_;
-      auVar90._8_4_ = auVar83._8_4_ + iVar80;
-      auVar83._0_12_ = auVar90._0_12_;
-      auVar83._12_4_ = auVar90._12_4_ + iVar81;
-      uVar64 = (uVar67 >> 0x20 & 0x7fffffff) * 2 + uVar62;
-      auVar82 = vectorConvertFromUnsignedFixedPointWord(auVar82,0x1f);
-      uVar67 = uVar57 & 0xffffffff;
-      uVar62 = (uVar57 >> 0x20 & 0x7fffffff) * 2 + uVar62;
-      auVar87._0_8_ = 0;
-      auVar87._8_8_ = uVar64 & 0xf;
-      auVar86._0_8_ = 0;
-      auVar86._8_8_ = uVar64 + 2 & 0xf;
-      auVar89 = vectorUnpackHighSignedByte
-                          (*(undefined1 (*) [16])((uint)uVar64 & 0xfffffff0) <<
-                           auVar87 * (undefined1  [16])0x8);
-      auVar85 = vectorUnpackHighSignedByte
-                          (*(undefined1 (*) [16])((uint)(uVar64 + 2) & 0xfffffff0) <<
-                           auVar86 * (undefined1  [16])0x8);
-      auVar89 = vectorConvertFromSignedFixedPointWord(auVar89,0xf);
-      auVar85 = vectorConvertFromSignedFixedPointWord(auVar85,0xf);
-      auVar85 = vectorSubtractFloatingPoint(auVar85,auVar89);
-      auVar82 = vectorMultiplyAddFloatingPoint(auVar85,auVar82,auVar89);
-      auVar82 = auVar82 >> ZEXT116(0x60);
+      uVar59 = (uVar69 >> 0x20 & 0x7fffffff) * 2 + uVar65;
+      uVar63 = lVar70 + lVar70 + uVar69;
+      uVar55 = lVar70 + uVar63;
+      auVar10._0_8_ = 0;
+      auVar10._8_8_ = uVar59 & 0xf;
+      auVar11._0_8_ = 0;
+      auVar11._8_8_ = uVar59 + 2 & 0xf;
+      auVar37._0_16_ = in_vr123;
+      auVar37._16_16_ =
+           *(undefined1 (*) [16])((uint)uVar59 & 0xfffffff0) << auVar10 * (undefined1  [16])0x8;
+      auVar39._0_16_ = auVar37._2_16_;
+      uVar60 = (lVar70 + uVar69 >> 0x20 & 0x7fffffff) * 2 + uVar65;
+      auVar38._0_16_ = in_vr122;
+      auVar38._16_16_ =
+           *(undefined1 (*) [16])((uint)(uVar59 + 2) & 0xfffffff0) <<
+           auVar11 * (undefined1  [16])0x8;
+      auVar40._0_16_ = auVar38._2_16_;
+      uVar56 = lVar70 + uVar55;
+      uVar69 = uVar56 & 0xffffffff;
+      auVar12._0_8_ = 0;
+      auVar12._8_8_ = uVar60 & 0xf;
+      auVar13._0_8_ = 0;
+      auVar13._8_8_ = uVar60 + 2 & 0xf;
+      auVar39._16_16_ =
+           *(undefined1 (*) [16])((uint)uVar60 & 0xfffffff0) << auVar12 * (undefined1  [16])0x8;
+      auVar41._0_16_ = auVar39._2_16_;
+      uVar59 = (uVar63 >> 0x20 & 0x7fffffff) * 2 + uVar65;
+      auVar40._16_16_ =
+           *(undefined1 (*) [16])((uint)(uVar60 + 2) & 0xfffffff0) <<
+           auVar13 * (undefined1  [16])0x8;
+      auVar42._0_16_ = auVar40._2_16_;
+      auVar14._0_8_ = 0;
+      auVar14._8_8_ = uVar59 & 0xf;
+      auVar15._0_8_ = 0;
+      auVar15._8_8_ = uVar59 + 2 & 0xf;
+      auVar41._16_16_ =
+           *(undefined1 (*) [16])((uint)uVar59 & 0xfffffff0) << auVar14 * (undefined1  [16])0x8;
+      auVar43._0_16_ = auVar41._2_16_;
+      uVar60 = (uVar55 >> 0x20 & 0x7fffffff) * 2 + uVar65;
+      auVar42._16_16_ =
+           *(undefined1 (*) [16])((uint)(uVar59 + 2) & 0xfffffff0) <<
+           auVar15 * (undefined1  [16])0x8;
+      auVar44._0_16_ = auVar42._2_16_;
+      uVar65 = (uVar56 >> 0x20 & 0x7fffffff) * 2 + uVar65;
+      auVar16._0_8_ = 0;
+      auVar16._8_8_ = uVar60 & 0xf;
+      auVar17._0_8_ = 0;
+      auVar17._8_8_ = uVar60 + 2 & 0xf;
+      auVar43._16_16_ =
+           *(undefined1 (*) [16])((uint)uVar60 & 0xfffffff0) << auVar16 * (undefined1  [16])0x8;
+      in_vr123 = auVar43._2_16_;
+      auVar44._16_16_ =
+           *(undefined1 (*) [16])((uint)(uVar60 + 2) & 0xfffffff0) <<
+           auVar17 * (undefined1  [16])0x8;
+      in_vr122 = auVar44._2_16_;
+      dataCacheBlockTouch(uVar65 + 0x20);
+      auVar107 = vectorUnpackLowSignedByte(in_vr123);
+      auVar97 = vectorShiftRightWord
+                          (auVar72,auVar91 | auVar91 << 0x20 | auVar91 << 0x40 | auVar91 << 0x60);
+      auVar110 = vectorUnpackLowSignedByte(in_vr122);
+      auVar75._0_4_ = auVar72._0_4_ + iVar96 * 4;
+      auVar75._8_8_ = auVar72._8_8_;
+      auVar75._4_4_ = auVar72._4_4_ + iVar98 * 4;
+      auVar76._0_8_ = auVar75._0_8_;
+      auVar76._12_4_ = auVar72._12_4_;
+      auVar76._8_4_ = auVar72._8_4_ + iVar99 * 4;
+      auVar72._0_12_ = auVar76._0_12_;
+      auVar72._12_4_ = auVar76._12_4_ + iVar100 * 4;
+      auVar105 = vectorConvertFromSignedFixedPointWord(auVar107,0xf);
+      auVar107 = vectorConvertFromSignedFixedPointWord(auVar110,0xf);
+      auVar110 = vectorConvertFromUnsignedFixedPointWord(auVar97,0x1f);
+      auVar107 = vectorSubtractFloatingPoint(auVar107,auVar105);
+      auVar110 = vectorMultiplyAddFloatingPoint(auVar107,auVar110,auVar105);
+      storeVectorLeftIndexed(auVar110,param_2);
+      storeVectorRightIndexed(auVar110,param_2 + 0x10);
+      param_2 = param_2 + 0x10;
+      lVar62 = lVar62 + -1;
+    } while (lVar62 != 0);
+  }
+  iVar80 = (int)uVar65;
+  if (uVar67 != 0) {
+    auVar91 = ZEXT416(1);
+    do {
+      auVar110 = vectorShiftRightWord
+                           (auVar72,auVar91 | auVar91 << 0x20 | auVar91 << 0x40 | auVar91 << 0x60);
+      uVar60 = lVar70 + uVar69;
+      auVar77._0_4_ = auVar72._0_4_ + iVar96;
+      auVar77._8_8_ = auVar72._8_8_;
+      auVar77._4_4_ = auVar72._4_4_ + iVar98;
+      auVar78._0_8_ = auVar77._0_8_;
+      auVar78._12_4_ = auVar72._12_4_;
+      auVar78._8_4_ = auVar72._8_4_ + iVar99;
+      auVar72._0_12_ = auVar78._0_12_;
+      auVar72._12_4_ = auVar78._12_4_ + iVar100;
+      uVar59 = (uVar69 >> 0x20 & 0x7fffffff) * 2 + uVar65;
+      auVar110 = vectorConvertFromUnsignedFixedPointWord(auVar110,0x1f);
+      uVar69 = uVar60 & 0xffffffff;
+      uVar65 = (uVar60 >> 0x20 & 0x7fffffff) * 2 + uVar65;
+      iVar80 = (int)uVar65;
+      auVar18._0_8_ = 0;
+      auVar18._8_8_ = uVar59 & 0xf;
+      auVar19._0_8_ = 0;
+      auVar19._8_8_ = uVar59 + 2 & 0xf;
+      auVar105 = vectorUnpackHighSignedByte
+                           (*(undefined1 (*) [16])((uint)uVar59 & 0xfffffff0) <<
+                            auVar18 * (undefined1  [16])0x8);
+      auVar107 = vectorUnpackHighSignedByte
+                           (*(undefined1 (*) [16])((uint)(uVar59 + 2) & 0xfffffff0) <<
+                            auVar19 * (undefined1  [16])0x8);
+      auVar105 = vectorConvertFromSignedFixedPointWord(auVar105,0xf);
+      auVar107 = vectorConvertFromSignedFixedPointWord(auVar107,0xf);
+      auVar107 = vectorSubtractFloatingPoint(auVar107,auVar105);
+      auVar110 = vectorMultiplyAddFloatingPoint(auVar107,auVar110,auVar105);
+      auVar110 = auVar110 >> ZEXT116(0x60);
       *(int *)((uint)param_2 & 0xfffffffc) =
-           SUB164((auVar82 & (undefined1  [16])0xffffffff | auVar82 << 0x20 |
-                   (auVar82 & (undefined1  [16])0xffffffff) << 0x40 | auVar82 << 0x60) >>
+           SUB164((auVar110 & (undefined1  [16])0xffffffff | auVar110 << 0x20 |
+                   (auVar110 & (undefined1  [16])0xffffffff) << 0x40 | auVar110 << 0x60) >>
                   (0xc - (uint)((byte)param_2 & 0xc)) * 8,0);
       param_2 = param_2 + 4;
-      uVar61 = uVar61 - 1;
-    } while (uVar61 != 0);
+      uVar67 = uVar67 - 1;
+    } while (uVar67 != 0);
   }
-  dVar66 = (double)__u64tod();
-  *param_4 = (float)(dVar66 * 2.3283064365386963e-10);
-  __restvmx_122((int)uVar62 - (int)uVar55 >> 1);
+  dVar68 = (double)__u64tod();
+  *param_4 = (float)(dVar68 * 2.3283064365386963e-10);
+  __restvmx_122(iVar80 - (int)uVar53 >> 1);
   __restgprlr_20();
   return;
 }
@@ -4140,8 +4372,6 @@ void _ResampleLinearFromInt16MonoVmx_OAPIPELINE__YAXPIAUSSRCParameters_1__Z(void
 
 // 830ED7A8  ?ResampleLinearBLOCKFromInt16StereoVmx@OAPIPELINE@@YAHPIBFPIAMIPAMM@Z  (line unknown)
 
-/* WARNING: Control flow encountered bad instruction data */
-
 void _ResampleLinearBLOCKFromInt16StereoVmx_OAPIPELINE__YAHPIBFPIAMIPAMM_Z
                (undefined8 param_1,ulonglong param_2,ulonglong param_3,float *param_4)
 
@@ -4162,9 +4392,9 @@ void _ResampleLinearBLOCKFromInt16StereoVmx_OAPIPELINE__YAHPIBFPIAMIPAMM_Z
   undefined1 auVar14 [16];
   undefined1 auVar15 [16];
   undefined1 auVar16 [16];
-  undefined1 auVar17 [16];
-  undefined1 auVar18 [16];
-  undefined1 auVar19 [16];
+  undefined1 auVar17 [32];
+  undefined1 auVar18 [32];
+  undefined1 auVar19 [32];
   undefined1 auVar20 [32];
   undefined1 auVar21 [32];
   undefined1 auVar22 [32];
@@ -4184,63 +4414,83 @@ void _ResampleLinearBLOCKFromInt16StereoVmx_OAPIPELINE__YAHPIBFPIAMIPAMM_Z
   undefined1 auVar36 [32];
   undefined1 auVar37 [32];
   undefined1 auVar38 [32];
-  undefined1 auVar39 [32];
-  undefined1 auVar40 [32];
-  undefined1 auVar41 [32];
-  undefined1 auVar42 [16];
+  undefined1 auVar39 [16];
+  int iVar40;
+  int iVar41;
+  int iVar42;
+  int iVar43;
+  int iVar44;
   undefined8 in_r0;
-  ulonglong uVar43;
-  ulonglong uVar44;
   ulonglong uVar45;
   ulonglong uVar46;
   ulonglong uVar47;
   ulonglong uVar48;
   ulonglong uVar49;
   ulonglong uVar50;
-  longlong lVar51;
-  double extraout_f1;
-  double dVar52;
+  ulonglong uVar51;
+  longlong lVar52;
   ulonglong uVar53;
-  longlong lVar54;
-  double dVar55;
-  undefined1 auVar56 [16];
-  undefined1 auVar57 [16];
-  undefined1 auVar58 [16];
-  undefined1 in_vs43 [16];
-  undefined8 uVar59;
-  undefined1 in_vs44 [16];
-  undefined8 uVar60;
-  int iVar61;
-  int iVar63;
-  undefined1 auVar62 [16];
-  int iVar64;
-  int iVar66;
-  int iVar67;
-  undefined1 auVar65 [16];
-  int iVar68;
-  undefined1 auVar69 [16];
+  ulonglong uVar54;
+  longlong lVar55;
+  longlong lVar56;
+  ulonglong uVar57;
+  int iVar58;
+  double extraout_f1;
+  double dVar59;
+  ulonglong uVar60;
+  longlong lVar61;
+  double dVar62;
+  undefined1 auVar63 [16];
+  undefined1 auVar64 [16];
+  undefined1 auVar66 [16];
+  undefined1 auVar68 [16];
   undefined1 auVar70 [16];
   undefined1 auVar71 [16];
   undefined1 auVar72 [16];
-  undefined1 auVar73 [16];
-  undefined1 auVar74 [16];
-  undefined1 auVar75 [16];
-  undefined1 auVar76 [16];
+  int iVar73;
+  int iVar74;
+  int iVar75;
+  int iVar76;
+  undefined1 in_vs43 [16];
+  undefined8 uVar80;
   undefined1 auVar77 [16];
   undefined1 auVar78 [16];
-  undefined1 auVar79 [16];
-  undefined1 auVar80 [16];
+  undefined1 in_vs44 [16];
+  undefined8 uVar84;
+  undefined1 auVar81 [16];
+  undefined1 auVar82 [16];
+  undefined1 auVar85 [16];
+  int iVar86;
+  int iVar88;
+  int iVar89;
+  undefined1 auVar87 [16];
+  int iVar90;
+  undefined1 auVar91 [16];
+  undefined1 auVar92 [16];
+  undefined1 auVar93 [16];
+  undefined1 auVar94 [16];
+  undefined1 auVar95 [16];
+  undefined1 auVar96 [16];
+  undefined1 auVar97 [16];
+  undefined1 auVar98 [16];
+  undefined1 auVar99 [16];
+  undefined1 auVar100 [16];
   undefined1 in_vr122 [16];
   undefined1 in_vr123 [16];
   undefined1 in_vr124 [16];
   undefined1 in_vr125 [16];
   undefined1 in_vr126 [16];
   undefined1 in_vr127 [16];
+  undefined1 auVar65 [16];
+  undefined1 auVar67 [16];
+  undefined1 auVar69 [16];
+  undefined1 auVar79 [16];
+  undefined1 auVar83 [16];
   
   __savegprlr_21();
-  uVar43 = __savevmx_122();
-  dVar52 = extraout_f1;
-  if ((uVar43 & 0xffffffff) == 0) {
+  uVar45 = __savevmx_122();
+  dVar59 = extraout_f1;
+  if ((uVar45 & 0xffffffff) == 0) {
     _DebugMessage_OAPIPELINE__YAXW4EDebugMessageType_1_PBDI1ZZ
               (0,0xffffffff82240e44,0x97c,0xffffffff82240d4c);
     trapWord(0x1f,in_r0,0x16);
@@ -4250,7 +4500,7 @@ void _ResampleLinearBLOCKFromInt16StereoVmx_OAPIPELINE__YAHPIBFPIAMIPAMM_Z
               (0,0xffffffff82240e44,0x97d,0xffffffff822373c4);
     trapWord(0x1f,in_r0,0x16);
   }
-  if ((uVar43 & 3) != 0) {
+  if ((uVar45 & 3) != 0) {
     _DebugMessage_OAPIPELINE__YAXW4EDebugMessageType_1_PBDI1ZZ
               (0,0xffffffff82240e44,0x97e,0xffffffff82240e18);
     trapWord(0x1f,in_r0,0x16);
@@ -4260,301 +4510,388 @@ void _ResampleLinearBLOCKFromInt16StereoVmx_OAPIPELINE__YAHPIBFPIAMIPAMM_Z
               (0,0xffffffff82240e44,0x97f,0xffffffff82240dec);
     trapWord(0x1f,in_r0,0x16);
   }
-  dVar55 = 0.0;
+  dVar62 = 0.0;
   if ((*param_4 < 0.0) || (1.0 <= *param_4)) {
     _DebugMessage_OAPIPELINE__YAXW4EDebugMessageType_1_PBDI1ZZ
               (0,0xffffffff82240e44,0x980,0xffffffff82240afc);
     trapWord(0x1f,in_r0,0x16);
   }
-  uVar59 = in_vs43._8_8_;
-  uVar60 = in_vs44._8_8_;
-  if (dVar52 <= dVar55) {
+  uVar80 = in_vs43._8_8_;
+  uVar84 = in_vs44._8_8_;
+  if (dVar59 <= dVar62) {
     _DebugMessage_OAPIPELINE__YAXW4EDebugMessageType_1_PBDI1ZZ
               (0,0xffffffff82240e44,0x981,0xffffffff82240ae0);
-    uVar59 = in_vs43._8_8_;
-    uVar60 = in_vs44._8_8_;
+    uVar80 = in_vs43._8_8_;
+    uVar84 = in_vs44._8_8_;
     trapWord(0x1f,in_r0,0x16);
   }
-  dataCacheBlockTouch(uVar43);
-  auVar75 = ZEXT416(0);
-  lVar54 = (longlong)(dVar52 * 4294967296.0);
-  uVar53 = (ulonglong)(*param_4 * 4.2949673e+09);
-  auVar62._0_8_ = lVar54;
-  auVar62._8_8_ = uVar53;
-  auVar62 = (auVar62 << 0x20) >> ZEXT116(0x60);
-  auVar65 = auVar62 & (undefined1  [16])0xffffffff | auVar62 << 0x20 |
-            (auVar62 & (undefined1  [16])0xffffffff) << 0x40 | auVar62 << 0x60;
-  auVar79._0_8_ = lVar54;
-  auVar79._8_8_ = uVar53;
-  auVar62 = (auVar79 << 0x60) >> ZEXT116(0x60);
-  auVar62 = auVar62 & (undefined1  [16])0xffffffff | auVar62 << 0x20 |
-            (auVar62 & (undefined1  [16])0xffffffff) << 0x40 | auVar62 << 0x60;
-  auVar20._0_16_ = auVar75 | auVar75 << 0x20 | auVar75 << 0x40 | auVar75 << 0x60;
-  auVar20._16_16_ = auVar65;
-  auVar21._0_16_ = auVar20._4_16_;
-  iVar64 = auVar65._0_4_;
-  iVar66 = auVar65._4_4_;
-  iVar67 = auVar65._8_4_;
-  iVar68 = auVar65._12_4_;
-  auVar21._16_16_ = auVar65;
-  auVar58._4_4_ = iVar66 * 2;
-  auVar58._8_8_ = uVar60;
-  auVar58._0_4_ = iVar64 * 2;
-  auVar57._0_8_ = auVar58._0_8_;
-  auVar57._8_4_ = iVar64 + iVar67 * 2;
-  auVar57._12_4_ = iVar64 + iVar68 * 2;
-  iVar61 = auVar62._0_4_;
-  auVar65._8_8_ = auVar21._12_8_;
-  iVar63 = auVar62._4_4_;
-  auVar65._4_4_ = iVar63;
-  auVar65._0_4_ = iVar61;
-  auVar75._0_8_ = auVar65._0_8_;
-  auVar75._8_4_ = iVar64 + auVar62._8_4_;
-  auVar75._12_4_ = iVar64;
-  auVar73._0_12_ = auVar75._0_12_;
-  auVar73._12_4_ = iVar64 + auVar62._12_4_;
-  auVar69._0_4_ = iVar64 * 2 + iVar61;
-  auVar69._8_8_ = auVar57._8_8_;
-  auVar69._4_4_ = iVar66 * 2 + iVar63;
-  auVar71._0_8_ = auVar69._0_8_;
-  auVar71._8_4_ = auVar57._8_4_ + auVar62._8_4_;
-  auVar71._12_4_ = auVar57._12_4_;
-  auVar70._0_12_ = auVar71._0_12_;
-  auVar70._12_4_ = auVar57._12_4_ + auVar62._12_4_;
-  auVar78._0_4_ = iVar61 + iVar64 * 4;
-  auVar78._4_4_ = iVar63 + iVar66 * 4;
-  auVar78._8_8_ = uVar59;
-  auVar56._0_8_ = auVar78._0_8_;
-  auVar56._8_4_ = auVar75._8_4_ + iVar67 * 4;
-  auVar56._12_4_ = auVar73._12_4_ + iVar68 * 4;
+  dataCacheBlockTouch(uVar45);
+  auVar99 = ZEXT416(0);
+  lVar61 = (longlong)(dVar59 * 4294967296.0);
+  uVar60 = (ulonglong)(*param_4 * 4.2949673e+09);
+  auVar85._0_8_ = lVar61;
+  auVar85._8_8_ = uVar60;
+  auVar85 = (auVar85 << 0x20) >> ZEXT116(0x60);
+  auVar87 = auVar85 & (undefined1  [16])0xffffffff | auVar85 << 0x20 |
+            (auVar85 & (undefined1  [16])0xffffffff) << 0x40 | auVar85 << 0x60;
+  auVar95._0_8_ = lVar61;
+  auVar95._8_8_ = uVar60;
+  auVar85 = (auVar95 << 0x60) >> ZEXT116(0x60);
+  auVar85 = auVar85 & (undefined1  [16])0xffffffff | auVar85 << 0x20 |
+            (auVar85 & (undefined1  [16])0xffffffff) << 0x40 | auVar85 << 0x60;
+  auVar17._0_16_ = auVar99 | auVar99 << 0x20 | auVar99 << 0x40 | auVar99 << 0x60;
+  auVar17._16_16_ = auVar87;
+  auVar18._0_16_ = auVar17._4_16_;
+  iVar86 = auVar87._0_4_;
+  iVar43 = iVar86 * 2;
+  iVar88 = auVar87._4_4_;
+  iVar44 = iVar88 * 2;
+  iVar89 = auVar87._8_4_;
+  iVar90 = auVar87._12_4_;
+  auVar18._16_16_ = auVar87;
+  auVar93._4_4_ = iVar44;
+  auVar93._8_8_ = uVar84;
+  auVar93._0_4_ = iVar43;
+  auVar100._0_8_ = auVar93._0_8_;
+  auVar100._8_4_ = iVar86 + iVar89 * 2;
+  auVar100._12_4_ = iVar86 + iVar90 * 2;
+  iVar73 = auVar85._0_4_;
+  auVar99._8_8_ = auVar18._12_8_;
+  iVar74 = auVar85._4_4_;
+  auVar99._4_4_ = iVar74;
+  auVar99._0_4_ = iVar73;
+  auVar87._0_8_ = auVar99._0_8_;
+  auVar87._8_4_ = iVar86 + auVar85._8_4_;
+  auVar87._12_4_ = iVar86;
+  auVar63._0_12_ = auVar87._0_12_;
+  auVar63._12_4_ = iVar86 + auVar85._12_4_;
+  auVar70._0_4_ = iVar43 + iVar73;
+  auVar70._8_8_ = auVar100._8_8_;
+  auVar70._4_4_ = iVar44 + iVar74;
+  auVar71._0_8_ = auVar70._0_8_;
+  auVar71._8_4_ = auVar100._8_4_ + auVar85._8_4_;
+  auVar71._12_4_ = auVar100._12_4_;
+  auVar81._0_12_ = auVar71._0_12_;
+  auVar81._12_4_ = auVar100._12_4_ + auVar85._12_4_;
+  iVar58 = iVar86 * 8;
+  iVar40 = iVar88 * 8;
+  iVar41 = iVar89 * 8;
+  iVar42 = iVar90 * 8;
+  auVar97._0_4_ = iVar73 + iVar86 * 4;
+  auVar97._4_4_ = iVar74 + iVar88 * 4;
+  auVar97._8_8_ = uVar80;
+  auVar77._0_8_ = auVar97._0_8_;
+  auVar77._8_4_ = auVar87._8_4_ + iVar89 * 4;
+  auVar77._12_4_ = auVar63._12_4_ + iVar90 * 4;
+  iVar73 = auVar70._0_4_ + iVar86 * 4;
+  iVar74 = auVar70._4_4_ + iVar88 * 4;
+  iVar75 = auVar71._8_4_ + iVar89 * 4;
+  iVar76 = auVar81._12_4_ + iVar90 * 4;
+  uVar57 = uVar45;
   if ((param_3 & 0xfffffff0) != 0) {
-    auVar62 = ZEXT416(1);
-    auVar80 = auVar62 | auVar62 << 0x20 | auVar62 << 0x40 | auVar62 << 0x60;
-    uVar49 = lVar54 * 4 + uVar53;
-    uVar46 = (uVar49 & 0xffffffff) + lVar54;
-    uVar44 = (uVar53 >> 0x20 & 0x3fffffff) * 4 + uVar43;
-    uVar50 = (uVar49 >> 0x20 & 0x3fffffff) * 4 + uVar43;
-    lVar51 = (uVar46 >> 0x20 & 0x3fffffff) * 4;
-    auVar1._0_8_ = 0;
-    auVar1._8_8_ = uVar44 & 0xf;
-    auVar2._0_8_ = 0;
-    auVar2._8_8_ = uVar44 + 4 & 0xf;
-    auVar22._0_16_ = in_vr125;
-    auVar22._16_16_ =
-         *(undefined1 (*) [16])((uint)uVar44 & 0xfffffff0) << auVar1 * (undefined1  [16])0x8;
-    auVar28._0_16_ = auVar22._4_16_;
-    auVar23._0_16_ = in_vr124;
-    auVar23._16_16_ =
-         *(undefined1 (*) [16])((uint)(uVar44 + 4) & 0xfffffff0) << auVar2 * (undefined1  [16])0x8;
-    auVar29._0_16_ = auVar23._4_16_;
-    uVar46 = uVar46 + lVar54;
-    uVar44 = lVar51 + uVar50;
-    auVar3._0_8_ = 0;
-    auVar3._8_8_ = uVar44 & 0xf;
-    uVar48 = lVar54 + lVar54 + uVar53;
-    auVar4._0_8_ = 0;
-    auVar4._8_8_ = uVar50 & 0xf;
-    auVar5._0_8_ = 0;
-    auVar5._8_8_ = uVar50 + 4 & 0xf;
-    uVar49 = lVar51 + uVar50 + 4;
-    auVar6._0_8_ = 0;
-    auVar6._8_8_ = uVar49 & 0xf;
-    uVar47 = uVar46 + lVar54;
-    uVar45 = (lVar54 + uVar53 >> 0x20 & 0x3fffffff) * 4 + uVar43;
-    auVar24._0_16_ = in_vr127;
-    auVar24._16_16_ =
-         *(undefined1 (*) [16])((uint)uVar50 & 0xfffffff0) << auVar4 * (undefined1  [16])0x8;
-    auVar26._0_16_ = auVar24._4_16_;
-    auVar25._0_16_ = in_vr126;
-    auVar25._16_16_ =
-         *(undefined1 (*) [16])((uint)(uVar50 + 4) & 0xfffffff0) << auVar5 * (undefined1  [16])0x8;
-    auVar27._0_16_ = auVar25._4_16_;
-    lVar51 = (uVar46 >> 0x20 & 0x3fffffff) * 4;
-    auVar26._16_16_ =
-         *(undefined1 (*) [16])((uint)uVar44 & 0xfffffff0) << auVar3 * (undefined1  [16])0x8;
-    auVar31._0_16_ = auVar26._4_16_;
-    auVar7._0_8_ = 0;
-    auVar7._8_8_ = uVar45 & 0xf;
-    auVar8._0_8_ = 0;
-    auVar8._8_8_ = uVar45 + 4 & 0xf;
-    auVar27._16_16_ =
-         *(undefined1 (*) [16])((uint)uVar49 & 0xfffffff0) << auVar6 * (undefined1  [16])0x8;
-    auVar30._0_16_ = auVar27._4_16_;
-    uVar49 = (uVar47 >> 0x20 & 0x3fffffff) * 4 + uVar50;
-    auVar28._16_16_ =
-         *(undefined1 (*) [16])((uint)uVar45 & 0xfffffff0) << auVar7 * (undefined1  [16])0x8;
-    auVar34._0_16_ = auVar28._4_16_;
-    uVar53 = lVar51 + uVar50 + 4;
-    auVar9._0_8_ = 0;
-    auVar9._8_8_ = uVar53 & 0xf;
-    auVar29._16_16_ =
-         *(undefined1 (*) [16])((uint)(uVar45 + 4) & 0xfffffff0) << auVar8 * (undefined1  [16])0x8;
-    auVar35._0_16_ = auVar29._4_16_;
-    uVar44 = lVar51 + uVar50;
-    auVar10._0_8_ = 0;
-    auVar10._8_8_ = uVar44 & 0xf;
-    auVar30._16_16_ =
-         *(undefined1 (*) [16])((uint)uVar53 & 0xfffffff0) << auVar9 * (undefined1  [16])0x8;
-    auVar33._0_16_ = auVar30._4_16_;
-    auVar31._16_16_ =
-         *(undefined1 (*) [16])((uint)uVar44 & 0xfffffff0) << auVar10 * (undefined1  [16])0x8;
-    auVar32._0_16_ = auVar31._4_16_;
-    auVar11._0_8_ = 0;
-    auVar11._8_8_ = uVar49 & 0xf;
-    auVar12._0_8_ = 0;
-    auVar12._8_8_ = uVar49 + 4 & 0xf;
-    auVar32._16_16_ =
-         *(undefined1 (*) [16])((uint)uVar49 & 0xfffffff0) << auVar11 * (undefined1  [16])0x8;
-    uVar53 = (uVar48 >> 0x20 & 0x3fffffff) * 4 + uVar43;
-    auVar33._16_16_ =
-         *(undefined1 (*) [16])((uint)(uVar49 + 4) & 0xfffffff0) << auVar12 * (undefined1  [16])0x8;
-    auVar13._0_8_ = 0;
-    auVar13._8_8_ = uVar53 & 0xf;
-    auVar14._0_8_ = 0;
-    auVar14._8_8_ = uVar53 + 4 & 0xf;
-    auVar34._16_16_ =
-         *(undefined1 (*) [16])((uint)uVar53 & 0xfffffff0) << auVar13 * (undefined1  [16])0x8;
-    auVar36._0_16_ = auVar34._4_16_;
-    uVar43 = (lVar54 + uVar48 >> 0x20 & 0x3fffffff) * 4 + uVar43;
-    auVar35._16_16_ =
-         *(undefined1 (*) [16])((uint)(uVar53 + 4) & 0xfffffff0) << auVar14 * (undefined1  [16])0x8;
-    auVar37._0_16_ = auVar35._4_16_;
-    auVar15._0_8_ = 0;
-    auVar15._8_8_ = uVar43 & 0xf;
-    auVar16._0_8_ = 0;
-    auVar16._8_8_ = uVar43 + 4 & 0xf;
-    auVar36._16_16_ =
-         *(undefined1 (*) [16])((uint)uVar43 & 0xfffffff0) << auVar15 * (undefined1  [16])0x8;
-    auVar37._16_16_ =
-         *(undefined1 (*) [16])((uint)(uVar43 + 4) & 0xfffffff0) << auVar16 * (undefined1  [16])0x8;
-    dataCacheBlockTouch((uVar47 + lVar54 >> 0x20 & 0x3fffffff) * 4 + uVar50 + 0x80);
-    auVar79 = vectorUnpackHighSignedByte(auVar36._4_16_);
-    auVar78 = vectorShiftRightWord(auVar73,auVar80);
-    auVar62 = vectorUnpackHighSignedByte(auVar37._4_16_);
-    auVar77 = vectorShiftRightWord(auVar70,auVar80);
-    auVar65 = vectorUnpackLowSignedByte(auVar36._4_16_);
-    auVar76 = vectorShiftRightWord(auVar56,auVar80);
-    auVar75 = vectorUnpackLowSignedByte(auVar37._4_16_);
-    auVar58 = vectorConvertFromSignedFixedPointWord(auVar79,0xf);
-    auVar79 = vectorUnpackHighSignedByte(auVar32._4_16_);
-    auVar74 = vectorConvertFromSignedFixedPointWord(auVar62,0xf);
-    auVar62 = vectorUnpackHighSignedByte(auVar33._4_16_);
-    auVar57 = vectorConvertFromSignedFixedPointWord(auVar65,0xf);
-    auVar73 = vectorUnpackLowSignedByte(auVar32._4_16_);
-    auVar72 = vectorConvertFromSignedFixedPointWord(auVar75,0xf);
-    auVar75 = vectorUnpackLowSignedByte(auVar33._4_16_);
-    auVar65 = vectorConvertFromUnsignedFixedPointWord(auVar78,0x1f);
-    auVar56 = vectorConvertFromSignedFixedPointWord(auVar79,0xf);
-    auVar42._0_4_ = auVar69._0_4_ + iVar64 * 4;
-    auVar42._4_4_ = auVar69._4_4_ + iVar66 * 4;
-    auVar42._8_4_ = auVar71._8_4_ + iVar67 * 4;
-    auVar42._12_4_ = auVar70._12_4_ + iVar68 * 4;
-    auVar79 = vectorShiftRightWord(auVar42,auVar80);
-    auVar62 = vectorConvertFromSignedFixedPointWord(auVar62,0xf);
-    auVar78 = vectorConvertFromSignedFixedPointWord(auVar73,0xf);
-    auVar71 = vectorConvertFromSignedFixedPointWord(auVar75,0xf);
-    auVar75 = vectorConvertFromUnsignedFixedPointWord(auVar77,0x1f);
-    auVar70 = vectorConvertFromUnsignedFixedPointWord(auVar76,0x1f);
-    auVar69 = vectorConvertFromUnsignedFixedPointWord(auVar79,0x1f);
-    auVar73 = vectorSubtractFloatingPoint(auVar74,auVar58);
-    auVar79 = vectorSubtractFloatingPoint(auVar72,auVar57);
-    auVar62 = vectorSubtractFloatingPoint(auVar62,auVar56);
-    auVar71 = vectorSubtractFloatingPoint(auVar71,auVar78);
-    vectorMultiplyAddFloatingPoint(auVar73,auVar65,auVar58);
-    vectorMultiplyAddFloatingPoint(auVar79,auVar75,auVar57);
-    vectorMultiplyAddFloatingPoint(auVar62,auVar70,auVar56);
-    vectorMultiplyAddFloatingPoint(auVar71,auVar69,auVar78);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+    auVar85 = ZEXT416(1);
+    auVar85 = auVar85 | auVar85 << 0x20 | auVar85 << 0x40 | auVar85 << 0x60;
+    lVar52 = (((param_3 & 0xfffffff0) - 1 & 0xffffffff) >> 4) + 1;
+    lVar55 = param_2 + 0x20;
+    do {
+      uVar53 = lVar61 * 4 + uVar60;
+      uVar48 = (uVar53 & 0xffffffff) + lVar61;
+      uVar46 = (uVar60 >> 0x20 & 0x3fffffff) * 4 + uVar57;
+      uVar54 = (uVar53 >> 0x20 & 0x3fffffff) * 4 + uVar57;
+      lVar56 = (uVar48 >> 0x20 & 0x3fffffff) * 4;
+      auVar72._0_8_ = 0;
+      auVar72._8_8_ = uVar46 & 0xf;
+      auVar96._0_8_ = 0;
+      auVar96._8_8_ = uVar46 + 4 & 0xf;
+      auVar19._0_16_ = in_vr125;
+      auVar19._16_16_ =
+           *(undefined1 (*) [16])((uint)uVar46 & 0xfffffff0) << auVar72 * (undefined1  [16])0x8;
+      auVar25._0_16_ = auVar19._4_16_;
+      auVar20._0_16_ = in_vr124;
+      auVar20._16_16_ =
+           *(undefined1 (*) [16])((uint)(uVar46 + 4) & 0xfffffff0) <<
+           auVar96 * (undefined1  [16])0x8;
+      auVar26._0_16_ = auVar20._4_16_;
+      uVar48 = uVar48 + lVar61;
+      uVar46 = lVar56 + uVar54;
+      auVar91._0_8_ = 0;
+      auVar91._8_8_ = uVar46 & 0xf;
+      uVar51 = lVar61 + lVar61 + uVar60;
+      auVar98._0_8_ = 0;
+      auVar98._8_8_ = uVar54 & 0xf;
+      auVar92._0_8_ = 0;
+      auVar92._8_8_ = uVar54 + 4 & 0xf;
+      uVar53 = lVar56 + uVar54 + 4;
+      auVar94._0_8_ = 0;
+      auVar94._8_8_ = uVar53 & 0xf;
+      uVar49 = uVar48 + lVar61;
+      uVar47 = (lVar61 + uVar60 >> 0x20 & 0x3fffffff) * 4 + uVar57;
+      auVar21._0_16_ = in_vr127;
+      auVar21._16_16_ =
+           *(undefined1 (*) [16])((uint)uVar54 & 0xfffffff0) << auVar98 * (undefined1  [16])0x8;
+      auVar23._0_16_ = auVar21._4_16_;
+      auVar22._0_16_ = in_vr126;
+      auVar22._16_16_ =
+           *(undefined1 (*) [16])((uint)(uVar54 + 4) & 0xfffffff0) <<
+           auVar92 * (undefined1  [16])0x8;
+      auVar24._0_16_ = auVar22._4_16_;
+      lVar56 = (uVar48 >> 0x20 & 0x3fffffff) * 4;
+      auVar23._16_16_ =
+           *(undefined1 (*) [16])((uint)uVar46 & 0xfffffff0) << auVar91 * (undefined1  [16])0x8;
+      auVar28._0_16_ = auVar23._4_16_;
+      auVar1._0_8_ = 0;
+      auVar1._8_8_ = uVar47 & 0xf;
+      uVar50 = uVar49 + lVar61;
+      auVar2._0_8_ = 0;
+      auVar2._8_8_ = uVar47 + 4 & 0xf;
+      auVar24._16_16_ =
+           *(undefined1 (*) [16])((uint)uVar53 & 0xfffffff0) << auVar94 * (undefined1  [16])0x8;
+      auVar27._0_16_ = auVar24._4_16_;
+      uVar48 = (uVar49 >> 0x20 & 0x3fffffff) * 4 + uVar54;
+      auVar25._16_16_ =
+           *(undefined1 (*) [16])((uint)uVar47 & 0xfffffff0) << auVar1 * (undefined1  [16])0x8;
+      auVar31._0_16_ = auVar25._4_16_;
+      uVar46 = lVar56 + uVar54 + 4;
+      auVar3._0_8_ = 0;
+      auVar3._8_8_ = uVar46 & 0xf;
+      uVar60 = uVar50 & 0xffffffff;
+      auVar26._16_16_ =
+           *(undefined1 (*) [16])((uint)(uVar47 + 4) & 0xfffffff0) << auVar2 * (undefined1  [16])0x8
+      ;
+      auVar32._0_16_ = auVar26._4_16_;
+      uVar53 = lVar56 + uVar54;
+      auVar4._0_8_ = 0;
+      auVar4._8_8_ = uVar53 & 0xf;
+      auVar27._16_16_ =
+           *(undefined1 (*) [16])((uint)uVar46 & 0xfffffff0) << auVar3 * (undefined1  [16])0x8;
+      auVar30._0_16_ = auVar27._4_16_;
+      auVar28._16_16_ =
+           *(undefined1 (*) [16])((uint)uVar53 & 0xfffffff0) << auVar4 * (undefined1  [16])0x8;
+      auVar29._0_16_ = auVar28._4_16_;
+      auVar5._0_8_ = 0;
+      auVar5._8_8_ = uVar48 & 0xf;
+      auVar6._0_8_ = 0;
+      auVar6._8_8_ = uVar48 + 4 & 0xf;
+      auVar29._16_16_ =
+           *(undefined1 (*) [16])((uint)uVar48 & 0xfffffff0) << auVar5 * (undefined1  [16])0x8;
+      in_vr127 = auVar29._4_16_;
+      uVar46 = (uVar51 >> 0x20 & 0x3fffffff) * 4 + uVar57;
+      auVar30._16_16_ =
+           *(undefined1 (*) [16])((uint)(uVar48 + 4) & 0xfffffff0) << auVar6 * (undefined1  [16])0x8
+      ;
+      in_vr126 = auVar30._4_16_;
+      auVar7._0_8_ = 0;
+      auVar7._8_8_ = uVar46 & 0xf;
+      auVar8._0_8_ = 0;
+      auVar8._8_8_ = uVar46 + 4 & 0xf;
+      auVar31._16_16_ =
+           *(undefined1 (*) [16])((uint)uVar46 & 0xfffffff0) << auVar7 * (undefined1  [16])0x8;
+      auVar33._0_16_ = auVar31._4_16_;
+      uVar53 = (lVar61 + uVar51 >> 0x20 & 0x3fffffff) * 4 + uVar57;
+      auVar32._16_16_ =
+           *(undefined1 (*) [16])((uint)(uVar46 + 4) & 0xfffffff0) << auVar8 * (undefined1  [16])0x8
+      ;
+      auVar34._0_16_ = auVar32._4_16_;
+      uVar57 = (uVar50 >> 0x20 & 0x3fffffff) * 4 + uVar54;
+      auVar9._0_8_ = 0;
+      auVar9._8_8_ = uVar53 & 0xf;
+      auVar10._0_8_ = 0;
+      auVar10._8_8_ = uVar53 + 4 & 0xf;
+      auVar33._16_16_ =
+           *(undefined1 (*) [16])((uint)uVar53 & 0xfffffff0) << auVar9 * (undefined1  [16])0x8;
+      in_vr125 = auVar33._4_16_;
+      auVar34._16_16_ =
+           *(undefined1 (*) [16])((uint)(uVar53 + 4) & 0xfffffff0) <<
+           auVar10 * (undefined1  [16])0x8;
+      in_vr124 = auVar34._4_16_;
+      dataCacheBlockTouch(uVar57 + 0x80);
+      auVar87 = vectorUnpackHighSignedByte(in_vr125);
+      auVar100 = vectorShiftRightWord(auVar63,auVar85);
+      auVar99 = vectorUnpackHighSignedByte(in_vr124);
+      auVar98 = vectorShiftRightWord(auVar81,auVar85);
+      auVar97 = vectorUnpackLowSignedByte(in_vr125);
+      auVar96 = vectorShiftRightWord(auVar77,auVar85);
+      auVar95 = vectorUnpackLowSignedByte(in_vr124);
+      auVar72 = vectorConvertFromSignedFixedPointWord(auVar87,0xf);
+      auVar87 = vectorUnpackHighSignedByte(in_vr127);
+      auVar94 = vectorConvertFromSignedFixedPointWord(auVar99,0xf);
+      auVar99 = vectorUnpackHighSignedByte(in_vr126);
+      auVar71 = vectorConvertFromSignedFixedPointWord(auVar97,0xf);
+      auVar93 = vectorUnpackLowSignedByte(in_vr127);
+      auVar92 = vectorConvertFromSignedFixedPointWord(auVar95,0xf);
+      auVar95 = vectorUnpackLowSignedByte(in_vr126);
+      auVar97 = vectorConvertFromUnsignedFixedPointWord(auVar100,0x1f);
+      auVar70 = vectorConvertFromSignedFixedPointWord(auVar87,0xf);
+      auVar39._0_4_ = iVar73;
+      auVar39._4_4_ = iVar74;
+      auVar39._8_4_ = iVar75;
+      auVar39._12_4_ = iVar76;
+      auVar87 = vectorShiftRightWord(auVar39,auVar85);
+      auVar99 = vectorConvertFromSignedFixedPointWord(auVar99,0xf);
+      auVar100 = vectorConvertFromSignedFixedPointWord(auVar93,0xf);
+      auVar91 = vectorConvertFromSignedFixedPointWord(auVar95,0xf);
+      auVar64._0_4_ = auVar63._0_4_ + iVar58;
+      auVar64._8_8_ = auVar63._8_8_;
+      auVar64._4_4_ = auVar63._4_4_ + iVar40;
+      auVar65._0_8_ = auVar64._0_8_;
+      auVar65._12_4_ = auVar63._12_4_;
+      auVar65._8_4_ = auVar63._8_4_ + iVar41;
+      auVar63._0_12_ = auVar65._0_12_;
+      auVar63._12_4_ = auVar65._12_4_ + iVar42;
+      auVar95 = vectorConvertFromUnsignedFixedPointWord(auVar98,0x1f);
+      auVar82._0_4_ = auVar81._0_4_ + iVar58;
+      auVar82._8_8_ = auVar81._8_8_;
+      auVar82._4_4_ = auVar81._4_4_ + iVar40;
+      auVar83._0_8_ = auVar82._0_8_;
+      auVar83._12_4_ = auVar81._12_4_;
+      auVar83._8_4_ = auVar81._8_4_ + iVar41;
+      auVar81._0_12_ = auVar83._0_12_;
+      auVar81._12_4_ = auVar83._12_4_ + iVar42;
+      auVar98 = vectorConvertFromUnsignedFixedPointWord(auVar96,0x1f);
+      auVar78._0_4_ = auVar77._0_4_ + iVar58;
+      auVar78._8_8_ = auVar77._8_8_;
+      auVar78._4_4_ = auVar77._4_4_ + iVar40;
+      auVar79._0_8_ = auVar78._0_8_;
+      auVar79._12_4_ = auVar77._12_4_;
+      auVar79._8_4_ = auVar77._8_4_ + iVar41;
+      auVar77._0_12_ = auVar79._0_12_;
+      auVar77._12_4_ = auVar79._12_4_ + iVar42;
+      auVar96 = vectorConvertFromUnsignedFixedPointWord(auVar87,0x1f);
+      iVar73 = iVar73 + iVar58;
+      iVar74 = iVar74 + iVar40;
+      iVar75 = iVar75 + iVar41;
+      iVar76 = iVar76 + iVar42;
+      auVar93 = vectorSubtractFloatingPoint(auVar94,auVar72);
+      auVar87 = vectorSubtractFloatingPoint(auVar92,auVar71);
+      auVar99 = vectorSubtractFloatingPoint(auVar99,auVar70);
+      auVar91 = vectorSubtractFloatingPoint(auVar91,auVar100);
+      auVar97 = vectorMultiplyAddFloatingPoint(auVar93,auVar97,auVar72);
+      auVar87 = vectorMultiplyAddFloatingPoint(auVar87,auVar95,auVar71);
+      auVar95 = vectorMultiplyAddFloatingPoint(auVar99,auVar98,auVar70);
+      auVar99 = vectorMultiplyAddFloatingPoint(auVar91,auVar96,auVar100);
+      storeVectorLeftIndexed(auVar97,param_2);
+      storeVectorRightIndexed(auVar97,param_2 + 0x10);
+      param_2 = param_2 + 0x40;
+      storeVectorLeftIndexed(auVar87,lVar55 + -0x10);
+      storeVectorRightIndexed(auVar87,lVar55);
+      storeVectorLeftIndexed(auVar95,lVar55);
+      storeVectorRightIndexed(auVar95,lVar55 + 0x10);
+      storeVectorLeftIndexed(auVar99,lVar55 + 0x10);
+      storeVectorRightIndexed(auVar99,lVar55 + 0x20);
+      lVar52 = lVar52 + -1;
+      lVar55 = lVar55 + 0x40;
+    } while (lVar52 != 0);
   }
   if ((param_3 & 0xc) != 0) {
-    auVar62 = ZEXT416(1);
-    uVar44 = (uVar53 >> 0x20 & 0x3fffffff) * 4 + uVar43;
-    auVar80._0_8_ = 0;
-    auVar80._8_8_ = uVar44 & 0xf;
-    auVar17._0_8_ = 0;
-    auVar17._8_8_ = uVar44 + 4 & 0xf;
-    auVar38._0_16_ = in_vr123;
-    auVar38._16_16_ =
-         *(undefined1 (*) [16])((uint)uVar44 & 0xfffffff0) << auVar80 * (undefined1  [16])0x8;
-    auVar40._0_16_ = auVar38._4_16_;
-    uVar49 = (lVar54 + uVar53 >> 0x20 & 0x3fffffff) * 4 + uVar43;
-    auVar39._0_16_ = in_vr122;
-    auVar39._16_16_ =
-         *(undefined1 (*) [16])((uint)(uVar44 + 4) & 0xfffffff0) << auVar17 * (undefined1  [16])0x8;
-    auVar41._0_16_ = auVar39._4_16_;
-    auVar18._0_8_ = 0;
-    auVar18._8_8_ = uVar49 & 0xf;
-    auVar19._0_8_ = 0;
-    auVar19._8_8_ = uVar49 + 4 & 0xf;
-    auVar40._16_16_ =
-         *(undefined1 (*) [16])((uint)uVar49 & 0xfffffff0) << auVar18 * (undefined1  [16])0x8;
-    auVar41._16_16_ =
-         *(undefined1 (*) [16])((uint)(uVar49 + 4) & 0xfffffff0) << auVar19 * (undefined1  [16])0x8;
-    dataCacheBlockTouch((lVar54 + lVar54 + uVar53 >> 0x20 & 0x3fffffff) * 4 + uVar43 + 0x20);
-    auVar75 = vectorUnpackLowSignedByte(auVar40._4_16_);
-    auVar65 = vectorShiftRightWord
-                        (auVar73,auVar62 | auVar62 << 0x20 | auVar62 << 0x40 | auVar62 << 0x60);
-    auVar62 = vectorUnpackLowSignedByte(auVar41._4_16_);
-    auVar79 = vectorConvertFromSignedFixedPointWord(auVar75,0xf);
-    auVar75 = vectorConvertFromSignedFixedPointWord(auVar62,0xf);
-    auVar62 = vectorConvertFromUnsignedFixedPointWord(auVar65,0x1f);
-    auVar75 = vectorSubtractFloatingPoint(auVar75,auVar79);
-    vectorMultiplyAddFloatingPoint(auVar75,auVar62,auVar79);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
-  }
-  uVar44 = uVar43;
-  if ((param_3 & 3) != 0) {
-    auVar62 = ZEXT416(1);
-    lVar51 = (((param_3 & 3) - 1 & 0xffffffff) >> 1) + 1;
+    auVar85 = ZEXT416(1);
+    lVar55 = (((param_3 & 0xc) - 1 & 0xffffffff) >> 2) + 1;
     do {
-      auVar75 = vectorShiftRightWord
-                          (auVar73,auVar62 | auVar62 << 0x20 | auVar62 << 0x40 | auVar62 << 0x60);
-      uVar45 = lVar54 + uVar53;
-      auVar77._0_4_ = auVar73._0_4_ + iVar64;
-      auVar77._8_8_ = auVar73._8_8_;
-      auVar77._4_4_ = auVar73._4_4_ + iVar66;
-      auVar76._0_8_ = auVar77._0_8_;
-      auVar76._12_4_ = auVar73._12_4_;
-      auVar76._8_4_ = auVar73._8_4_ + iVar67;
-      auVar73._0_12_ = auVar76._0_12_;
-      auVar73._12_4_ = auVar76._12_4_ + iVar68;
-      uVar49 = (uVar53 >> 0x20 & 0x3fffffff) * 4 + uVar44;
-      auVar75 = vectorConvertFromUnsignedFixedPointWord(auVar75,0x1f);
-      uVar53 = uVar45 & 0xffffffff;
-      uVar44 = (uVar45 >> 0x20 & 0x3fffffff) * 4 + uVar44;
-      auVar72._0_8_ = 0;
-      auVar72._8_8_ = uVar49 & 0xf;
-      auVar74._0_8_ = 0;
-      auVar74._8_8_ = uVar49 + 4 & 0xf;
-      auVar65 = vectorUnpackHighSignedByte
-                          (*(undefined1 (*) [16])((uint)uVar49 & 0xfffffff0) <<
-                           auVar72 * (undefined1  [16])0x8);
-      auVar79 = vectorUnpackHighSignedByte
-                          (*(undefined1 (*) [16])((uint)(uVar49 + 4) & 0xfffffff0) <<
-                           auVar74 * (undefined1  [16])0x8);
-      auVar65 = vectorConvertFromSignedFixedPointWord(auVar65,0xf);
-      auVar79 = vectorConvertFromSignedFixedPointWord(auVar79,0xf);
-      auVar79 = vectorSubtractFloatingPoint(auVar79,auVar65);
-      auVar79 = vectorMultiplyAddFloatingPoint(auVar79,auVar75,auVar65);
-      auVar75 = auVar79 >> ZEXT116(0x60);
-      auVar79 = auVar79 >> ZEXT116(0x40);
+      uVar53 = lVar61 + uVar60;
+      uVar46 = (uVar60 >> 0x20 & 0x3fffffff) * 4 + uVar57;
+      uVar47 = lVar61 + uVar53;
+      uVar60 = uVar47 & 0xffffffff;
+      auVar11._0_8_ = 0;
+      auVar11._8_8_ = uVar46 & 0xf;
+      auVar12._0_8_ = 0;
+      auVar12._8_8_ = uVar46 + 4 & 0xf;
+      auVar35._0_16_ = in_vr123;
+      auVar35._16_16_ =
+           *(undefined1 (*) [16])((uint)uVar46 & 0xfffffff0) << auVar11 * (undefined1  [16])0x8;
+      auVar37._0_16_ = auVar35._4_16_;
+      uVar53 = (uVar53 >> 0x20 & 0x3fffffff) * 4 + uVar57;
+      auVar36._0_16_ = in_vr122;
+      auVar36._16_16_ =
+           *(undefined1 (*) [16])((uint)(uVar46 + 4) & 0xfffffff0) <<
+           auVar12 * (undefined1  [16])0x8;
+      auVar38._0_16_ = auVar36._4_16_;
+      uVar57 = (uVar47 >> 0x20 & 0x3fffffff) * 4 + uVar57;
+      auVar13._0_8_ = 0;
+      auVar13._8_8_ = uVar53 & 0xf;
+      auVar14._0_8_ = 0;
+      auVar14._8_8_ = uVar53 + 4 & 0xf;
+      auVar37._16_16_ =
+           *(undefined1 (*) [16])((uint)uVar53 & 0xfffffff0) << auVar13 * (undefined1  [16])0x8;
+      in_vr123 = auVar37._4_16_;
+      auVar38._16_16_ =
+           *(undefined1 (*) [16])((uint)(uVar53 + 4) & 0xfffffff0) <<
+           auVar14 * (undefined1  [16])0x8;
+      in_vr122 = auVar38._4_16_;
+      dataCacheBlockTouch(uVar57 + 0x20);
+      auVar95 = vectorUnpackLowSignedByte(in_vr123);
+      auVar97 = vectorShiftRightWord
+                          (auVar63,auVar85 | auVar85 << 0x20 | auVar85 << 0x40 | auVar85 << 0x60);
+      auVar99 = vectorUnpackLowSignedByte(in_vr122);
+      auVar66._0_4_ = auVar63._0_4_ + iVar43;
+      auVar66._8_8_ = auVar63._8_8_;
+      auVar66._4_4_ = auVar63._4_4_ + iVar44;
+      auVar67._0_8_ = auVar66._0_8_;
+      auVar67._12_4_ = auVar63._12_4_;
+      auVar67._8_4_ = auVar63._8_4_ + iVar89 * 2;
+      auVar63._0_12_ = auVar67._0_12_;
+      auVar63._12_4_ = auVar67._12_4_ + iVar90 * 2;
+      auVar87 = vectorConvertFromSignedFixedPointWord(auVar95,0xf);
+      auVar95 = vectorConvertFromSignedFixedPointWord(auVar99,0xf);
+      auVar99 = vectorConvertFromUnsignedFixedPointWord(auVar97,0x1f);
+      auVar95 = vectorSubtractFloatingPoint(auVar95,auVar87);
+      auVar99 = vectorMultiplyAddFloatingPoint(auVar95,auVar99,auVar87);
+      storeVectorLeftIndexed(auVar99,param_2);
+      storeVectorRightIndexed(auVar99,param_2 + 0x10);
+      param_2 = param_2 + 0x10;
+      lVar55 = lVar55 + -1;
+    } while (lVar55 != 0);
+  }
+  iVar58 = (int)uVar57;
+  if ((param_3 & 3) != 0) {
+    auVar85 = ZEXT416(1);
+    lVar55 = (((param_3 & 3) - 1 & 0xffffffff) >> 1) + 1;
+    do {
+      auVar99 = vectorShiftRightWord
+                          (auVar63,auVar85 | auVar85 << 0x20 | auVar85 << 0x40 | auVar85 << 0x60);
+      uVar53 = lVar61 + uVar60;
+      auVar68._0_4_ = auVar63._0_4_ + iVar86;
+      auVar68._8_8_ = auVar63._8_8_;
+      auVar68._4_4_ = auVar63._4_4_ + iVar88;
+      auVar69._0_8_ = auVar68._0_8_;
+      auVar69._12_4_ = auVar63._12_4_;
+      auVar69._8_4_ = auVar63._8_4_ + iVar89;
+      auVar63._0_12_ = auVar69._0_12_;
+      auVar63._12_4_ = auVar69._12_4_ + iVar90;
+      uVar46 = (uVar60 >> 0x20 & 0x3fffffff) * 4 + uVar57;
+      auVar99 = vectorConvertFromUnsignedFixedPointWord(auVar99,0x1f);
+      uVar60 = uVar53 & 0xffffffff;
+      uVar57 = (uVar53 >> 0x20 & 0x3fffffff) * 4 + uVar57;
+      iVar58 = (int)uVar57;
+      auVar15._0_8_ = 0;
+      auVar15._8_8_ = uVar46 & 0xf;
+      auVar16._0_8_ = 0;
+      auVar16._8_8_ = uVar46 + 4 & 0xf;
+      auVar87 = vectorUnpackHighSignedByte
+                          (*(undefined1 (*) [16])((uint)uVar46 & 0xfffffff0) <<
+                           auVar15 * (undefined1  [16])0x8);
+      auVar95 = vectorUnpackHighSignedByte
+                          (*(undefined1 (*) [16])((uint)(uVar46 + 4) & 0xfffffff0) <<
+                           auVar16 * (undefined1  [16])0x8);
+      auVar87 = vectorConvertFromSignedFixedPointWord(auVar87,0xf);
+      auVar95 = vectorConvertFromSignedFixedPointWord(auVar95,0xf);
+      auVar95 = vectorSubtractFloatingPoint(auVar95,auVar87);
+      auVar95 = vectorMultiplyAddFloatingPoint(auVar95,auVar99,auVar87);
+      auVar99 = auVar95 >> ZEXT116(0x60);
+      auVar95 = auVar95 >> ZEXT116(0x40);
       *(int *)((uint)param_2 & 0xfffffffc) =
-           SUB164((auVar75 & (undefined1  [16])0xffffffff | auVar75 << 0x20 |
-                   (auVar75 & (undefined1  [16])0xffffffff) << 0x40 | auVar75 << 0x60) >>
+           SUB164((auVar99 & (undefined1  [16])0xffffffff | auVar99 << 0x20 |
+                   (auVar99 & (undefined1  [16])0xffffffff) << 0x40 | auVar99 << 0x60) >>
                   (0xc - (uint)((byte)param_2 & 0xc)) * 8,0);
       *(int *)((uint)(param_2 + 4) & 0xfffffffc) =
-           SUB164((auVar79 & (undefined1  [16])0xffffffff | auVar79 << 0x20 |
-                   (auVar79 & (undefined1  [16])0xffffffff) << 0x40 | auVar79 << 0x60) >>
+           SUB164((auVar95 & (undefined1  [16])0xffffffff | auVar95 << 0x20 |
+                   (auVar95 & (undefined1  [16])0xffffffff) << 0x40 | auVar95 << 0x60) >>
                   (0xc - (uint)((byte)(param_2 + 4) & 0xc)) * 8,0);
       param_2 = param_2 + 8;
-      lVar51 = lVar51 + -1;
-    } while (lVar51 != 0);
+      lVar55 = lVar55 + -1;
+    } while (lVar55 != 0);
   }
-  dVar52 = (double)__u64tod();
-  *param_4 = (float)(dVar52 * 2.3283064365386963e-10);
-  __restvmx_122((int)uVar44 - (int)uVar43 >> 1);
+  dVar59 = (double)__u64tod();
+  *param_4 = (float)(dVar59 * 2.3283064365386963e-10);
+  __restvmx_122(iVar58 - (int)uVar45 >> 1);
   __restgprlr_21();
   return;
 }

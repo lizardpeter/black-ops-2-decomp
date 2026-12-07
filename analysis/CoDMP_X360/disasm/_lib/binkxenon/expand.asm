@@ -2510,6 +2510,43 @@ LAB_82d4d8f4:
   82D4D90C  816100E0             lwz r11,0xe0(r1)
   82D4D910  392B0004             addi r9,r11,0x4
   82D4D914  912100B0             stw r9,0xb0(r1)
+LAB_82d4d918:
+  82D4D918  7C004C0E             lvlx v0,0,r9
+  82D4D91C  7D7DFA14             add r11,r29,r31
+  82D4D920  39290001             addi r9,r9,0x1
+  82D4D924  1000020C             vspltb v0,v0,0x0
+  82D4D928  7D6BFA14             add r11,r11,r31
+  82D4D92C  912100B0             stw r9,0xb0(r1)
+  82D4D930  7D4BFA14             add r10,r11,r31
+  82D4D934  100059C3             stvx128 vr0,0,r11
+  82D4D938  7D6AFA14             add r11,r10,r31
+  82D4D93C  101DF9C3             stvx128 vr0,r29,r31
+  82D4D940  100051C3             stvx128 vr0,0,r10
+  82D4D944  7D4BFA14             add r10,r11,r31
+  82D4D948  1000E9C3             stvx128 vr0,0,r29
+  82D4D94C  100059C3             stvx128 vr0,0,r11
+  82D4D950  7D6AFA14             add r11,r10,r31
+  82D4D954  100051C3             stvx128 vr0,0,r10
+  82D4D958  7D4BFA14             add r10,r11,r31
+  82D4D95C  100059C3             stvx128 vr0,0,r11
+  82D4D960  7D6AFA14             add r11,r10,r31
+  82D4D964  100051C3             stvx128 vr0,0,r10
+  82D4D968  7D4BFA14             add r10,r11,r31
+  82D4D96C  100059C3             stvx128 vr0,0,r11
+  82D4D970  7D6AFA14             add r11,r10,r31
+  82D4D974  100051C3             stvx128 vr0,0,r10
+  82D4D978  7D4BFA14             add r10,r11,r31
+  82D4D97C  100059C3             stvx128 vr0,0,r11
+  82D4D980  7D6AFA14             add r11,r10,r31
+  82D4D984  100051C3             stvx128 vr0,0,r10
+  82D4D988  7D4BFA14             add r10,r11,r31
+  82D4D98C  100059C3             stvx128 vr0,0,r11
+  82D4D990  7D6AFA14             add r11,r10,r31
+  82D4D994  100051C3             stvx128 vr0,0,r10
+  82D4D998  7D4BFA14             add r10,r11,r31
+  82D4D99C  100059C3             stvx128 vr0,0,r11
+  82D4D9A0  100BF9C3             stvx128 vr0,r11,r31
+  82D4D9A4  48000648             b 0x82d4dfec
 LAB_82d4d9a8:
   82D4D9A8  8161061C             lwz r11,0x61c(r1)
   82D4D9AC  7D515850             subf r10,r17,r11

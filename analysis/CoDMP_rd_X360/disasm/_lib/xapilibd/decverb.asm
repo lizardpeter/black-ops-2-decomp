@@ -438,6 +438,9 @@ LAB_83069d48:
   83069D6C  15BFE2F1             vor128 vr13,vr63,vr60
   83069D70  118B6206             vcmpgtub v12,v11,v12
   83069D74  11806B2A             vsel v12,v0,v13,v12
+  83069D78  7D9CF50E             stvlx v12,r28,r30
+  83069D7C  7FCBF214             add r30,r11,r30
+  83069D80  7D88BD4E             stvrx v12,r8,r23
 LAB_83069d84:
   83069D84  7F1EE800             cmpw cr6,r30,r29
   83069D88  4198FD14             blt cr6,0x83069a9c

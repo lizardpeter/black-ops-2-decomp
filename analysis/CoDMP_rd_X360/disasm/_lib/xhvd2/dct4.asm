@@ -518,6 +518,7 @@ LAB_83081f98:
   83081FD8  39290024             addi r9,r9,0x24
   83081FDC  3BDEFFF0             subi r30,r30,0x10
   83081FE0  387D0024             addi r3,r29,0x24
+LAB_83081fe4:
   83081FE4  3BA9FFDC             subi r29,r9,0x24
   83081FE8  13BE5C07             lvlx128 vr61,r30,r11
   83081FEC  7F7E5A14             add r27,r30,r11
@@ -542,6 +543,65 @@ LAB_83081f98:
   83082038  11AD5B2E             vmaddfp v13,v13,v12,v11
   8308203C  1000532E             vmaddfp v0,v0,v12,v10
   83082040  1BA46BD4             vpermwi128 vr61,vr13,#0xe4
+  83082044  7C00E50E             stvlx v0,0,r28
+  83082048  7C1C554E             stvrx v0,r28,r10
+  8308204C  13A0ED07             stvlx128 vr61,0,r29
+  83082050  13BD5547             stvrx128 vr61,r29,r10
+  83082054  13A0D407             lvlx128 vr61,0,r26
+  83082058  11A450C3             lvx128 vr13,r4,r10
+  8308205C  100338C3             lvx128 vr0,r3,r7
+  83082060  136ADC47             lvrx128 vr59,r10,r27
+  83082064  1380DC07             lvlx128 vr60,0,r27
+  83082068  159CDAF1             vor128 vr12,vr60,vr59
+  8308206C  138AD447             lvrx128 vr60,r10,r26
+  83082070  17BDE2F5             vor128 vr61,vr61,vr60
+  83082074  178DE895             vmulfp128 vr60,vr13,vr61
+  83082078  17A0E895             vmulfp128 vr61,vr0,vr61
+  8308207C  157CF331             vxor128 vr11,vr60,vr62
+  83082080  155DFB31             vxor128 vr10,vr61,vr63
+  83082084  11605B2E             vmaddfp v11,v0,v12,v11
+  83082088  100D532E             vmaddfp v0,v13,v12,v10
+  8308208C  1BA45BD4             vpermwi128 vr61,vr11,#0xe4
+  83082090  7C005D0E             stvlx v0,0,r11
+  83082094  7C0B554E             stvrx v0,r11,r10
+  83082098  13A04507             stvlx128 vr61,0,r8
+  8308209C  13A85547             stvrx128 vr61,r8,r10
+  830820A0  C005FFFC             lfs f0,-0x4(r5)
+  830820A4  C1A40020             lfs f13,0x20(r4)
+  830820A8  C189FFFC             lfs f12,-0x4(r9)
+  830820AC  C163FFFC             lfs f11,-0x4(r3)
+  830820B0  ED8C02F2             fmuls f12,f12,f11
+  830820B4  EC006378             fmsubs f0,f0,f13,f12
+  830820B8  D00B0010             stfs f0,0x10(r11)
+  830820BC  C1230000             lfs f9,0x0(r3)
+  830820C0  38630040             addi r3,r3,0x40
+  830820C4  C0050000             lfs f0,0x0(r5)
+  830820C8  C1840024             lfs f12,0x24(r4)
+  830820CC  38840040             addi r4,r4,0x40
+  830820D0  C1490000             lfs f10,0x0(r9)
+  830820D4  ED4A0272             fmuls f10,f10,f9
+  830820D8  EC0C503A             fmadds f0,f12,f0,f10
+  830820DC  D00B0014             stfs f0,0x14(r11)
+  830820E0  C0050000             lfs f0,0x0(r5)
+  830820E4  396B0028             addi r11,r11,0x28
+  830820E8  C1490000             lfs f10,0x0(r9)
+  830820EC  ED8C02B2             fmuls f12,f12,f10
+  830820F0  EC006278             fmsubs f0,f0,f9,f12
+  830820F4  D008FFF8             stfs f0,-0x8(r8)
+  830820F8  C009FFFC             lfs f0,-0x4(r9)
+  830820FC  39290028             addi r9,r9,0x28
+  83082100  C185FFFC             lfs f12,-0x4(r5)
+  83082104  ED8C02F2             fmuls f12,f12,f11
+  83082108  EC00637A             fmadds f0,f0,f13,f12
+  8308210C  D008FFFC             stfs f0,-0x4(r8)
+  83082110  38A50028             addi r5,r5,0x28
+  83082114  4200FED0             bdnz 0x83081fe4
+  83082118  80A1FF7C             lwz r5,-0x84(r1)
+  8308211C  3A400001             li r18,0x1
+  83082120  80C1FF80             lwz r6,-0x80(r1)
+  83082124  83C1FF74             lwz r30,-0x8c(r1)
+  83082128  80E10034             lwz r7,0x34(r1)
+  8308212C  8261FF78             lwz r19,-0x88(r1)
 LAB_83082130:
   83082130  34A5FFFF             subic. r5,r5,0x1
   83082134  90A1FF7C             stw r5,-0x84(r1)

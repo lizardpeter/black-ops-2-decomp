@@ -76660,6 +76660,7 @@ va	name	namespace	type	source	block	datatype	length
 82155AD0	DAT_82155ad0	Global	Label	DEFAULT	.rdata	/undefined	1
 82155AE0	DAT_82155ae0	Global	Label	DEFAULT	.rdata	/undefined	1
 82155AF0	DAT_82155af0	Global	Label	DEFAULT	.rdata	/undefined	1
+82155B00	DAT_82155b00	Global	Label	DEFAULT	.rdata	/undefined	1
 82155B10	DAT_82155b10	Global	Label	DEFAULT	.rdata	/undefined	1
 82155B20	DAT_82155b20	Global	Label	DEFAULT	.rdata	/undefined	1
 82155B30	DAT_82155b30	Global	Label	DEFAULT	.rdata	/undefined	1
@@ -90452,13 +90453,17 @@ va	name	namespace	type	source	block	datatype	length
 8218B7A0	DAT_8218b7a0	Global	Label	DEFAULT	.rdata	/undefined	1
 8218B7B0	DAT_8218b7b0	Global	Label	DEFAULT	.rdata	/undefined	1
 8218B7C0	DAT_8218b7c0	Global	Label	DEFAULT	.rdata	/undefined	1
+8218B7D0	DAT_8218b7d0	Global	Label	DEFAULT	.rdata	/undefined	1
+8218B7E0	DAT_8218b7e0	Global	Label	DEFAULT	.rdata	/undefined	1
 82190F10	?kaflDScores@FrontalDetector@FaceCore@@3QAY07$$CBMA	Global	Label	IMPORTED	.rdata	/float *	4
 82190F10	kaflDScores	FaceCore::FrontalDetector	Label	ANALYSIS	.rdata	/float *	4
 82196690	?kaflDecisionThreshold@FrontalDetector@FaceCore@@3QBMB	Global	Label	IMPORTED	.rdata	/float *	4
 82196690	kaflDecisionThreshold	FaceCore::FrontalDetector	Label	ANALYSIS	.rdata	/float *	4
+82196694	DAT_82196694	Global	Label	DEFAULT	.rdata	/undefined4	4
 82197180	?kanFeatureRectCount@FrontalDetector@FaceCore@@3QBEB	Global	Label	IMPORTED	.rdata	/uchar *	4
 82197180	kanFeatureRectCount	FaceCore::FrontalDetector	Label	ANALYSIS	.rdata	/uchar *	4
 82197181	kanFeatureRectCount+1	Global	Label	DEFAULT	.rdata		
+82197182	kanFeatureRectCount+2	Global	Label	DEFAULT	.rdata		
 82197440	?cFeatureRects@FrontalDetector@FaceCore@@3QAY133$$CBEA	Global	Label	IMPORTED	.rdata	/uchar *	4
 82197440	cFeatureRects	FaceCore::FrontalDetector	Label	ANALYSIS	.rdata	/uchar *	4
 821AD1C0	DAT_821ad1c0	Global	Label	DEFAULT	.rdata	/undefined	1
@@ -90599,13 +90604,17 @@ va	name	namespace	type	source	block	datatype	length
 821AD670	DAT_821ad670	Global	Label	DEFAULT	.rdata	/undefined	1
 821AD680	DAT_821ad680	Global	Label	DEFAULT	.rdata	/undefined	1
 821AD690	DAT_821ad690	Global	Label	DEFAULT	.rdata	/undefined	1
+821AD6A0	DAT_821ad6a0	Global	Label	DEFAULT	.rdata	/undefined	1
+821AD6B0	DAT_821ad6b0	Global	Label	DEFAULT	.rdata	/undefined	1
 821B2DE0	?kaflDScores@Identity@@3QAY07$$CBMA	Global	Label	IMPORTED	.rdata	/float *	4
 821B2DE0	kaflDScores	Identity	Label	ANALYSIS	.rdata	/float *	4
 821B8560	?kaflDecisionThreshold@Identity@@3QBMB	Global	Label	IMPORTED	.rdata	/float *	4
 821B8560	kaflDecisionThreshold	Identity	Label	ANALYSIS	.rdata	/float *	4
+821B8564	DAT_821b8564	Global	Label	DEFAULT	.rdata	/undefined4	4
 821B9050	?kanFeatureRectCount@Identity@@3QBEB	Global	Label	IMPORTED	.rdata	/uchar *	4
 821B9050	kanFeatureRectCount	Identity	Label	ANALYSIS	.rdata	/uchar *	4
 821B9051	kanFeatureRectCount+1	Global	Label	DEFAULT	.rdata		
+821B9052	kanFeatureRectCount+2	Global	Label	DEFAULT	.rdata		
 821B9310	?cFeatureRects@Identity@@3QAY133$$CBEA	Global	Label	IMPORTED	.rdata	/uchar *	4
 821B9310	cFeatureRects	Identity	Label	ANALYSIS	.rdata	/uchar *	4
 821CF090	DAT_821cf090	Global	Label	DEFAULT	.rdata	/undefined	1
@@ -104405,7 +104414,6 @@ va	name	namespace	type	source	block	datatype	length
 82B06ED8	switchdataD_82b06ed8	switchD_82b06ed4	Label	ANALYSIS	.text	/pointer	4
 82B0738C	switchdataD_82b0738c	switchD_82b07388	Label	ANALYSIS	.text	/pointer	4
 82B073A0	PTR_caseD_1_82b073a0	Global	Label	DEFAULT	.text	/pointer	4
-82B65654	LAB_82b65654	Global	Label	DEFAULT	.text	/undefined	1
 82B9A70C	switchdataD_82b9a70c	switchD_82b9a708	Label	ANALYSIS	.text	/pointer	4
 82B9A714	PTR_caseD_2_82b9a714	Global	Label	DEFAULT	.text	/pointer	4
 82B9A718	PTR_caseD_3_82b9a718	Global	Label	DEFAULT	.text	/pointer	4
@@ -104448,7 +104456,6 @@ va	name	namespace	type	source	block	datatype	length
 82D40070	switchdataD_82d40070	switchD_82d4006c	Label	ANALYSIS	.interpr	/pointer	4
 82D42B30	switchdataD_82d42b30	switchD_82d42b2c	Label	ANALYSIS	.interpr	/pointer	4
 82D4D3C0	switchdataD_82d4d3c0	switchD_82d4d3bc	Label	ANALYSIS	BINK	/pointer	4
-82D4D918	LAB_82d4d918	Global	Label	DEFAULT	BINK	/undefined	1
 82D55984	switchdataD_82d55984	switchD_82d55980	Label	ANALYSIS	RADCODE	/pointer	4
 82D60000	DAT_82d60000	Global	Label	DEFAULT	BINKBSS	/undefined	1
 82D60004	DAT_82d60004	Global	Label	DEFAULT	BINKBSS	/undefined	1
@@ -133901,7 +133908,11 @@ va	name	namespace	type	source	block	datatype	length
 84F12A90	DAT_84f12a90	Global	Label	DEFAULT	.data	/undefined	1
 84F12AE0	DAT_84f12ae0	Global	Label	DEFAULT	.data	/undefined	1
 84F12B00	DAT_84f12b00	Global	Label	DEFAULT	.data	/undefined	1
+84F12B10	DAT_84f12b10	Global	Label	DEFAULT	.data	/undefined	1
+84F12B20	DAT_84f12b20	Global	Label	DEFAULT	.data	/undefined4	4
+84F12B24	DAT_84f12b24	Global	Label	DEFAULT	.data	/undefined4	4
 84F12B40	DAT_84f12b40	Global	Label	DEFAULT	.data	/undefined	1
+84F12B64	DAT_84f12b64	Global	Label	DEFAULT	.data	/undefined	1
 84F12B70	DAT_84f12b70	Global	Label	DEFAULT	.data	/undefined4	4
 84F12B80	DAT_84f12b80	Global	Label	DEFAULT	.data	/undefined	1
 84F12B90	DAT_84f12b90	Global	Label	DEFAULT	.data	/undefined	1
@@ -133916,6 +133927,9 @@ va	name	namespace	type	source	block	datatype	length
 84F13530	DAT_84f13530	Global	Label	DEFAULT	.data	/undefined	1
 84F13630	DAT_84f13630	Global	Label	DEFAULT	.data	/undefined	1
 84F13E30	DAT_84f13e30	Global	Label	DEFAULT	.data	/undefined	1
+84F13E40	DAT_84f13e40	Global	Label	DEFAULT	.data	/undefined	1
+84F13E50	DAT_84f13e50	Global	Label	DEFAULT	.data	/undefined4	4
+84F13E54	DAT_84f13e54	Global	Label	DEFAULT	.data	/undefined4	4
 84F13E70	DAT_84f13e70	Global	Label	DEFAULT	.data	/undefined	1
 84F14670	DAT_84f14670	Global	Label	DEFAULT	.data	/undefined4	4
 84F1469C	DAT_84f1469c	Global	Label	DEFAULT	.data	/undefined4	4

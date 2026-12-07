@@ -688,6 +688,7 @@ LAB_82f8e764:
   82F8E840  3BF20004             addi r31,r18,0x4
   82F8E844  39330030             addi r9,r19,0x30
   82F8E848  38A0FFF0             li r5,-0x10
+LAB_82f8e84c:
   82F8E84C  13E030C7             lvx128 vr63,0,r6
   82F8E850  39000080             li r8,0x80
   82F8E854  7C08322C             dcbt r8,r6
@@ -767,6 +768,27 @@ LAB_82f8e764:
   82F8E97C  80A1FED8             lwz r5,-0x128(r1)
   82F8E980  8141FEDC             lwz r10,-0x124(r1)
   82F8E984  8101FEB4             lwz r8,-0x14c(r1)
+  82F8E988  7D285C0E             lvlx v9,r8,r11
+  82F8E98C  7D075C0E             lvlx v8,r7,r11
+  82F8E990  19044FD0             vrlimi128 vr8,vr9,0x4,0x3
+  82F8E994  7FF15C0E             lvlx v31,r17,r11
+  82F8E998  7FD05C0E             lvlx v30,r16,r11
+  82F8E99C  1902FF90             vrlimi128 vr8,vr31,0x2,0x2
+  82F8E9A0  13EF5C07             lvlx128 vr63,r15,r11
+  82F8E9A4  7D8E5C0E             lvlx v12,r14,r11
+  82F8E9A8  1BE467D4             vrlimi128 vr63,vr12,0x4,0x3
+  82F8E9AC  7FA55C0E             lvlx v29,r5,r11
+  82F8E9B0  7D6A5C0E             lvlx v11,r10,r11
+  82F8E9B4  1901F750             vrlimi128 vr8,vr30,0x1,0x1
+  82F8E9B8  3941FF50             subi r10,r1,0xb0
+  82F8E9BC  1BE2EF94             vrlimi128 vr63,vr29,0x2,0x2
+  82F8E9C0  134051C7             stvx128 vr58,0,r10
+  82F8E9C4  1BE15F54             vrlimi128 vr63,vr11,0x1,0x1
+  82F8E9C8  10E050C3             lvx128 vr7,0,r10
+  82F8E9CC  E941FE50             ld r10,-0x1b0(r1)
+  82F8E9D0  141F01F5             vmsum4fp128 vr32,vr63,vr32
+  82F8E9D4  17E809D5             vmsum4fp128 vr63,vr8,vr33
+  82F8E9D8  175F0035             vaddfp128 vr58,vr63,vr32
 LAB_82f8e9dc:
   82F8E9DC  8101FE94             lwz r8,-0x16c(r1)
   82F8E9E0  38E1FE34             subi r7,r1,0x1cc
@@ -782,6 +804,48 @@ LAB_82f8e9dc:
   82F8EA08  13F15C07             lvlx128 vr63,r17,r11
   82F8EA0C  10305C07             lvlx128 vr33,r16,r11
   82F8EA10  8221FECC             lwz r17,-0x134(r1)
+  82F8EA14  7C0F5C0E             lvlx v0,r15,r11
+  82F8EA18  8201FE68             lwz r16,-0x198(r1)
+  82F8EA1C  18040FD1             vrlimi128 vr0,vr33,0x4,0x3
+  82F8EA20  10285C07             lvlx128 vr33,r8,r11
+  82F8EA24  1802FF95             vrlimi128 vr32,vr63,0x2,0x2
+  82F8EA28  7DA55C0E             lvlx v13,r5,r11
+  82F8EA2C  7D915C0E             lvlx v12,r17,r11
+  82F8EA30  18026F90             vrlimi128 vr0,vr13,0x2,0x2
+  82F8EA34  18010F55             vrlimi128 vr32,vr33,0x1,0x1
+  82F8EA38  18016750             vrlimi128 vr0,vr12,0x1,0x1
+  82F8EA3C  1400B9F5             vmsum4fp128 vr32,vr32,vr55
+  82F8EA40  17E0B1D5             vmsum4fp128 vr63,vr0,vr54
+  82F8EA44  175A0035             vaddfp128 vr58,vr58,vr32
+  82F8EA48  16FAF835             vaddfp128 vr55,vr58,vr63
+  82F8EA4C  16D790B5             vmulfp128 vr54,vr55,vr50
+  82F8EA50  1838B125             vcmpgtfp128 vr33,vr56,vr54
+  82F8EA54  1819B125             vcmpgtfp128 vr32,vr57,vr54
+  82F8EA58  1BE00AB5             vcsxwfp128 vr63,vr33,0x0
+  82F8EA5C  1B4002B5             vcsxwfp128 vr58,vr32,0x0
+  82F8EA60  173F99B5             vmsum3fp128 vr57,vr63,vr51
+  82F8EA64  171A99F5             vmsum4fp128 vr56,vr58,vr51
+  82F8EA68  16F8C835             vaddfp128 vr55,vr56,vr57
+  82F8EA6C  1AC0BA35             vcfpsxws128 vr54,vr55,0x0
+  82F8EA70  12C03987             stvewx128 vr54,0,r7
+  82F8EA74  C19F0000             lfs f12,0x0(r31)
+  82F8EA78  80A1FE34             lwz r5,-0x1cc(r1)
+  82F8EA7C  7D042A14             add r8,r4,r5
+  82F8EA80  5507103A             rlwinm r7,r8,0x2,0x0,0x1d
+  82F8EA84  7D67842E             lfsx f11,r7,r16
+  82F8EA88  EC0B002A             fadds f0,f11,f0
+  82F8EA8C  FF006000             fcmpu cr6,f0,f12
+  82F8EA90  41980024             blt cr6,0x82f8eab4
+  82F8EA94  394A0001             addi r10,r10,0x1
+  82F8EA98  38C60010             addi r6,r6,0x10
+  82F8EA9C  39290020             addi r9,r9,0x20
+  82F8EAA0  38840008             addi r4,r4,0x8
+  82F8EAA4  3BFF0004             addi r31,r31,0x4
+  82F8EAA8  2B0A02BC             cmplwi cr6,r10,0x2bc
+  82F8EAAC  38A0FFF0             li r5,-0x10
+  82F8EAB0  4198FD9C             blt cr6,0x82f8e84c
+LAB_82f8eab4:
+  82F8EAB4  8101FE30             lwz r8,-0x1d0(r1)
 LAB_82f8eab8:
   82F8EAB8  FF006800             fcmpu cr6,f0,f13
   82F8EABC  409900A0             ble cr6,0x82f8eb5c

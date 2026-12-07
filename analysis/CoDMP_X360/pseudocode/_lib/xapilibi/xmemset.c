@@ -3,8 +3,6 @@
 // 82B654A8  XMemSet  (line unknown)
 // global DAT_82eb45fc 82eb45fc HighGlobal uint (4)
 
-/* WARNING: Control flow encountered bad instruction data */
-
 void XMemSet(undefined8 param_1,ulonglong param_2,ulonglong param_3)
 
 {
@@ -13,96 +11,102 @@ void XMemSet(undefined8 param_1,ulonglong param_2,ulonglong param_3)
   longlong lVar2;
   ulonglong uVar3;
   ulonglong uVar4;
-  longlong lVar5;
-  int iVar6;
-  ulonglong uVar7;
-  ulonglong uVar8;
-  undefined1 auVar9 [16];
+  ulonglong uVar5;
+  longlong lVar6;
+  longlong lVar7;
+  int iVar8;
+  ulonglong uVar9;
   undefined1 auVar10 [16];
   undefined1 auVar11 [16];
+  undefined1 auVar12 [16];
   
   lVar2 = __savegprlr_29();
   if ((param_3 & 0xffffffff) < 0x10) {
-    iVar6 = 0;
+    iVar8 = 0;
     if ((param_3 & 0xffffffff) != 0) {
       do {
-        *(char *)(iVar6 + (int)lVar2) = (char)param_2;
-        iVar6 = iVar6 + 1;
+        *(char *)(iVar8 + (int)lVar2) = (char)param_2;
+        iVar8 = iVar8 + 1;
         param_3 = param_3 - 1;
       } while (param_3 != 0);
     }
-    __restgprlr_29(lVar2);
-    return;
   }
-  auVar9 = vectorSplatImmediateSignedByte(4);
-  auVar11 = loadVectorForShiftLeft(in_r0,param_2);
-  auVar10 = loadVectorForShiftLeft(in_r0,(longlong)((int)param_2 >> 4));
-  uVar8 = (ulonglong)(uint)((int)-lVar2 >> 4) & 7;
-  auVar9 = vectorShiftLeftIntegerByte(auVar10,auVar9);
-  auVar9 = (auVar11 | auVar9) >> 0x78;
-  auVar9 = auVar9 & (undefined1  [16])0xff | auVar9 << 8 | auVar9 << 0x10 | auVar9 << 0x18 |
-           auVar9 << 0x20 | auVar9 << 0x28 | auVar9 << 0x30 | auVar9 << 0x38 | auVar9 << 0x40 |
-           auVar9 << 0x48 | auVar9 << 0x50 | auVar9 << 0x58 | auVar9 << 0x60 | auVar9 << 0x68 |
-           auVar9 << 0x70 | auVar9 << 0x78;
-  if ((-lVar2 & 0xfU) == 0) {
-    uVar7 = (param_3 & 0xffffffff) >> 4;
-    if (uVar7 < uVar8) {
-      uVar8 = uVar7;
+  else {
+    auVar10 = vectorSplatImmediateSignedByte(4);
+    auVar12 = loadVectorForShiftLeft(in_r0,param_2);
+    uVar9 = -lVar2 & 0xf;
+    auVar11 = loadVectorForShiftLeft(in_r0,(longlong)((int)param_2 >> 4));
+    uVar4 = (ulonglong)(uint)((int)-lVar2 >> 4) & 7;
+    auVar10 = vectorShiftLeftIntegerByte(auVar11,auVar10);
+    auVar10 = (auVar12 | auVar10) >> 0x78;
+    auVar10 = auVar10 & (undefined1  [16])0xff | auVar10 << 8 | auVar10 << 0x10 | auVar10 << 0x18 |
+              auVar10 << 0x20 | auVar10 << 0x28 | auVar10 << 0x30 | auVar10 << 0x38 |
+              auVar10 << 0x40 | auVar10 << 0x48 | auVar10 << 0x50 | auVar10 << 0x58 |
+              auVar10 << 0x60 | auVar10 << 0x68 | auVar10 << 0x70 | auVar10 << 0x78;
+    lVar7 = lVar2;
+    if (uVar9 != 0) {
+      storeVectorLeftIndexed(auVar10,lVar2);
+      param_3 = param_3 - uVar9;
+      lVar7 = uVar9 + lVar2;
+    }
+    uVar9 = (param_3 & 0xffffffff) >> 4;
+    if (uVar9 < uVar4) {
+      uVar4 = uVar9;
     }
     uVar3 = (ulonglong)DAT_82eb45fc;
-    for (uVar7 = uVar8; uVar7 != 0; uVar7 = uVar7 - 1) {
-      *(undefined1 (*) [16])((uint)lVar2 & 0xfffffff0) = auVar9;
-      lVar2 = uVar3 + lVar2;
+    for (uVar9 = uVar4; uVar9 != 0; uVar9 = uVar9 - 1) {
+      *(undefined1 (*) [16])((uint)lVar7 & 0xfffffff0) = auVar10;
+      lVar7 = uVar3 + lVar7;
     }
-    param_3 = param_3 + uVar8 * -0x10;
-    uVar8 = (param_3 & 0xffffffff) >> 7;
-    uVar7 = uVar8;
+    param_3 = param_3 + uVar4 * -0x10;
+    uVar9 = (param_3 & 0xffffffff) >> 7;
+    uVar4 = uVar9;
     if ((param_2 & 0xff) == 0) {
-      for (; uVar7 != 0; uVar7 = uVar7 - 1) {
-        dataCacheBlockClearToZero(lVar2);
-        lVar2 = lVar2 + 0x80;
+      for (; uVar4 != 0; uVar4 = uVar4 - 1) {
+        dataCacheBlockClearToZero(lVar7);
+        lVar7 = lVar7 + 0x80;
       }
     }
     else {
-      if (3 < uVar8) {
-        uVar7 = 4;
+      if (3 < uVar9) {
+        uVar4 = 4;
       }
-      uVar4 = 0;
-      for (; uVar7 != 0; uVar7 = uVar7 - 1) {
-        dataCacheBlockClearToZero((uVar4 & 0x1ffffff) * 0x80 + lVar2);
-        uVar4 = uVar4 + 1;
+      uVar5 = 0;
+      for (; uVar4 != 0; uVar4 = uVar4 - 1) {
+        dataCacheBlockClearToZero((uVar5 & 0x1ffffff) * 0x80 + lVar7);
+        uVar5 = uVar5 + 1;
       }
-      lVar5 = 0;
-      for (uVar7 = uVar8; uVar7 != 0; uVar7 = uVar7 - 1) {
-        if ((lVar5 + 4U & 0xffffffff) < uVar8) {
-          dataCacheBlockClearToZero(lVar2 + 0x200);
+      lVar6 = 0;
+      for (uVar4 = uVar9; uVar4 != 0; uVar4 = uVar4 - 1) {
+        if ((lVar6 + 4U & 0xffffffff) < uVar9) {
+          dataCacheBlockClearToZero(lVar7 + 0x200);
         }
-        uVar1 = (uint)lVar2;
-        *(undefined1 (*) [16])(uVar1 & 0xfffffff0) = auVar9;
-        *(undefined1 (*) [16])(uVar1 + 0x10 & 0xfffffff0) = auVar9;
-        *(undefined1 (*) [16])(uVar1 + 0x20 & 0xfffffff0) = auVar9;
-        *(undefined1 (*) [16])(uVar1 + 0x30 & 0xfffffff0) = auVar9;
-        lVar5 = lVar5 + 1;
-        *(undefined1 (*) [16])(uVar1 + 0x40 & 0xfffffff0) = auVar9;
-        *(undefined1 (*) [16])(uVar1 + 0x50 & 0xfffffff0) = auVar9;
-        *(undefined1 (*) [16])(uVar1 + 0x60 & 0xfffffff0) = auVar9;
-        *(undefined1 (*) [16])(uVar1 + 0x70 & 0xfffffff0) = auVar9;
-        lVar2 = lVar2 + 0x80;
+        uVar1 = (uint)lVar7;
+        *(undefined1 (*) [16])(uVar1 & 0xfffffff0) = auVar10;
+        *(undefined1 (*) [16])(uVar1 + 0x10 & 0xfffffff0) = auVar10;
+        *(undefined1 (*) [16])(uVar1 + 0x20 & 0xfffffff0) = auVar10;
+        *(undefined1 (*) [16])(uVar1 + 0x30 & 0xfffffff0) = auVar10;
+        lVar6 = lVar6 + 1;
+        *(undefined1 (*) [16])(uVar1 + 0x40 & 0xfffffff0) = auVar10;
+        *(undefined1 (*) [16])(uVar1 + 0x50 & 0xfffffff0) = auVar10;
+        *(undefined1 (*) [16])(uVar1 + 0x60 & 0xfffffff0) = auVar10;
+        *(undefined1 (*) [16])(uVar1 + 0x70 & 0xfffffff0) = auVar10;
+        lVar7 = lVar7 + 0x80;
       }
     }
-    param_3 = param_3 + uVar8 * -0x80;
+    param_3 = param_3 + uVar9 * -0x80;
     if (0xf < (param_3 & 0xffffffff)) {
-      uVar8 = (param_3 & 0xffffffff) >> 4;
+      uVar9 = (param_3 & 0xffffffff) >> 4;
       do {
-        *(undefined1 (*) [16])((uint)lVar2 & 0xfffffff0) = auVar9;
-        lVar2 = uVar3 + lVar2;
-        uVar8 = uVar8 - 1;
-      } while (uVar8 != 0);
+        *(undefined1 (*) [16])((uint)lVar7 & 0xfffffff0) = auVar10;
+        lVar7 = uVar3 + lVar7;
+        param_3 = param_3 - 0x10;
+        uVar9 = uVar9 - 1;
+      } while (uVar9 != 0);
     }
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+    storeVectorRightIndexed(auVar10,lVar7 + param_3);
   }
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  __restgprlr_29(lVar2);
+  return;
 }
 

@@ -278,6 +278,7 @@ LAB_82ad97e0:
   82AD98AC  38C00008             li r6,0x8
   82AD98B0  39240030             addi r9,r4,0x30
   82AD98B4  38E0FFF0             li r7,-0x10
+LAB_82ad98b8:
   82AD98B8  13E040C7             lvx128 vr63,0,r8
   82AD98BC  3A600080             li r19,0x80
   82AD98C0  7C13422C             dcbt r19,r8
@@ -355,6 +356,27 @@ LAB_82ad97e0:
   82AD99E0  81C100D4             lwz r14,0xd4(r1)
   82AD99E4  824100D8             lwz r18,0xd8(r1)
   82AD99E8  820100DC             lwz r16,0xdc(r1)
+  82AD99EC  7F8F5C0E             lvlx v28,r15,r11
+  82AD99F0  81E100D0             lwz r15,0xd0(r1)
+  82AD99F4  7F275C0E             lvlx v25,r7,r11
+  82AD99F8  38E10160             addi r7,r1,0x160
+  82AD99FC  7F135C0E             lvlx v24,r19,r11
+  82AD9A00  1B04CFD0             vrlimi128 vr24,vr25,0x4,0x3
+  82AD9A04  7EF15C0E             lvlx v23,r17,r11
+  82AD9A08  7F4E5C0E             lvlx v26,r14,r11
+  82AD9A0C  7ED25C0E             lvlx v22,r18,r11
+  82AD9A10  1B02BF90             vrlimi128 vr24,vr23,0x2,0x2
+  82AD9A14  7EB05C0E             lvlx v21,r16,r11
+  82AD9A18  134039C7             stvx128 vr58,0,r7
+  82AD9A1C  10E038C3             lvx128 vr7,0,r7
+  82AD9A20  1B01E750             vrlimi128 vr24,vr28,0x1,0x1
+  82AD9A24  17F8F9D5             vmsum4fp128 vr63,vr24,vr63
+  82AD9A28  7F6F5C0E             lvlx v27,r15,r11
+  82AD9A2C  1B64D7D0             vrlimi128 vr27,vr26,0x4,0x3
+  82AD9A30  1B62B790             vrlimi128 vr27,vr22,0x2,0x2
+  82AD9A34  1B61AF50             vrlimi128 vr27,vr21,0x1,0x1
+  82AD9A38  141B01D5             vmsum4fp128 vr32,vr27,vr32
+  82AD9A3C  175F0035             vaddfp128 vr58,vr63,vr32
 LAB_82ad9a40:
   82AD9A40  80E100E4             lwz r7,0xe4(r1)
   82AD9A44  3A610050             addi r19,r1,0x50
@@ -368,6 +390,49 @@ LAB_82ad9a40:
   82AD9A64  824100B8             lwz r18,0xb8(r1)
   82AD9A68  1BE407D5             vrlimi128 vr63,vr32,0x4,0x3
   82AD9A6C  10115C07             lvlx128 vr32,r17,r11
+  82AD9A70  7C105C0E             lvlx v0,r16,r11
+  82AD9A74  822100BC             lwz r17,0xbc(r1)
+  82AD9A78  7DAF5C0E             lvlx v13,r15,r11
+  82AD9A7C  7D875C0E             lvlx v12,r7,r11
+  82AD9A80  19A407D0             vrlimi128 vr13,vr0,0x4,0x3
+  82AD9A84  1BE20795             vrlimi128 vr63,vr32,0x2,0x2
+  82AD9A88  7D725C0E             lvlx v11,r18,r11
+  82AD9A8C  7D315C0E             lvlx v9,r17,r11
+  82AD9A90  19A25F90             vrlimi128 vr13,vr11,0x2,0x2
+  82AD9A94  1BE16754             vrlimi128 vr63,vr12,0x1,0x1
+  82AD9A98  19A14F50             vrlimi128 vr13,vr9,0x1,0x1
+  82AD9A9C  17FFB1F5             vmsum4fp128 vr63,vr63,vr54
+  82AD9AA0  16CDA9D5             vmsum4fp128 vr54,vr13,vr53
+  82AD9AA4  16BAF835             vaddfp128 vr53,vr58,vr63
+  82AD9AA8  1415B035             vaddfp128 vr32,vr53,vr54
+  82AD9AAC  17E090B5             vmulfp128 vr63,vr32,vr50
+  82AD9AB0  1B57F925             vcmpgtfp128 vr58,vr55,vr63
+  82AD9AB4  1B18F925             vcmpgtfp128 vr56,vr56,vr63
+  82AD9AB8  1AE0D2B5             vcsxwfp128 vr55,vr58,0x0
+  82AD9ABC  1AC0C2B5             vcsxwfp128 vr54,vr56,0x0
+  82AD9AC0  16B799B5             vmsum3fp128 vr53,vr55,vr51
+  82AD9AC4  141699F5             vmsum4fp128 vr32,vr54,vr51
+  82AD9AC8  17E0A835             vaddfp128 vr63,vr32,vr53
+  82AD9ACC  1B40FA35             vcfpsxws128 vr58,vr63,0x0
+  82AD9AD0  13409987             stvewx128 vr58,0,r19
+  82AD9AD4  80E10050             lwz r7,0x50(r1)
+  82AD9AD8  C1A50000             lfs f13,0x0(r5)
+  82AD9ADC  7CE63A14             add r7,r6,r7
+  82AD9AE0  54E7103A             rlwinm r7,r7,0x2,0x0,0x1d
+  82AD9AE4  7D87A42E             lfsx f12,r7,r20
+  82AD9AE8  EC0C002A             fadds f0,f12,f0
+  82AD9AEC  FF006800             fcmpu cr6,f0,f13
+  82AD9AF0  41980024             blt cr6,0x82ad9b14
+  82AD9AF4  394A0001             addi r10,r10,0x1
+  82AD9AF8  39080010             addi r8,r8,0x10
+  82AD9AFC  39290020             addi r9,r9,0x20
+  82AD9B00  38C60008             addi r6,r6,0x8
+  82AD9B04  38A50004             addi r5,r5,0x4
+  82AD9B08  2B0A02BC             cmplwi cr6,r10,0x2bc
+  82AD9B0C  38E0FFF0             li r7,-0x10
+  82AD9B10  4198FDA8             blt cr6,0x82ad98b8
+LAB_82ad9b14:
+  82AD9B14  80E10054             lwz r7,0x54(r1)
 LAB_82ad9b18:
   82AD9B18  C1BD000C             lfs f13,0xc(r29)
   82AD9B1C  395D000C             addi r10,r29,0xc

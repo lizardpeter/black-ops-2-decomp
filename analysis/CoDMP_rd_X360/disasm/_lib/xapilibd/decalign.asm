@@ -532,6 +532,9 @@ LAB_8306a5a0:
   8306A5C4  15BFE2F1             vor128 vr13,vr63,vr60
   8306A5C8  118B6206             vcmpgtub v12,v11,v12
   8306A5CC  11806B2A             vsel v12,v0,v13,v12
+  8306A5D0  7D9CF50E             stvlx v12,r28,r30
+  8306A5D4  7FCAF214             add r30,r10,r30
+  8306A5D8  7D87AD4E             stvrx v12,r7,r21
 LAB_8306a5dc:
   8306A5DC  7F1EE800             cmpw cr6,r30,r29
   8306A5E0  4198FC6C             blt cr6,0x8306a24c

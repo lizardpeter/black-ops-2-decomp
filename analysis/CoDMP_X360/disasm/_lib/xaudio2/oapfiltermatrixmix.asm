@@ -973,7 +973,45 @@ LAB_82bb4fa4:
   82BB509C  2B1C0007             cmplwi cr6,r28,0x7
   82BB50A0  4099009C             ble cr6,0x82bb513c
   82BB50A4  395F0010             addi r10,r31,0x10
+LAB_82bb50a8:
   82BB50A8  15B8D8B1             vmulfp128 vr13,vr56,vr59
+  82BB50AC  7C00F40E             lvlx v0,0,r30
+  82BB50B0  2F1B0000             cmpwi cr6,r27,0x0
+  82BB50B4  10006B2E             vmaddfp v0,v0,v12,v13
+  82BB50B8  1B210734             vspltw128 vr57,vr0,0x1
+  82BB50BC  176002D4             vor128 vr59,vr0,vr0
+  82BB50C0  1B400734             vspltw128 vr58,vr0,0x0
+  82BB50C4  14B9CAF5             vor128 vr37,vr57,vr57
+  82BB50C8  1739F0B5             vmulfp128 vr57,vr57,vr62
+  82BB50CC  167AF8B5             vmulfp128 vr51,vr58,vr63
+  82BB50D0  175AE8B5             vmulfp128 vr58,vr58,vr61
+  82BB50D4  17FFA035             vaddfp128 vr63,vr63,vr52
+  82BB50D8  1645E0B5             vmulfp128 vr50,vr37,vr60
+  82BB50DC  17DEA835             vaddfp128 vr62,vr62,vr53
+  82BB50E0  17BDB035             vaddfp128 vr61,vr61,vr54
+  82BB50E4  179CB835             vaddfp128 vr60,vr60,vr55
+  82BB50E8  419A001C             beq cr6,0x82bb5104
+  82BB50EC  1080FC07             lvlx128 vr36,0,r31
+  82BB50F0  106BFC47             lvrx128 vr35,r11,r31
+  82BB50F4  14441AF5             vor128 vr34,vr36,vr35
+  82BB50F8  10205407             lvlx128 vr33,0,r10
+  82BB50FC  175A0835             vaddfp128 vr58,vr58,vr33
+  82BB5100  16731035             vaddfp128 vr51,vr51,vr34
+LAB_82bb5104:
+  82BB5104  141A9035             vaddfp128 vr32,vr58,vr50
+  82BB5108  3B9CFFFE             subi r28,r28,0x2
+  82BB510C  1753C835             vaddfp128 vr58,vr51,vr57
+  82BB5110  3BDE0008             addi r30,r30,0x8
+  82BB5114  1B310215             vpermwi128 vr57,vr32,#0x11
+  82BB5118  1340FD07             stvlx128 vr58,0,r31
+  82BB511C  135F5D47             stvrx128 vr58,r31,r11
+  82BB5120  3BFF0018             addi r31,r31,0x18
+  82BB5124  57E6073A             rlwinm r6,r31,0x0,0x1c,0x1d
+  82BB5128  2B060000             cmplwi cr6,r6,0x0
+  82BB512C  13205187             stvewx128 vr57,0,r10
+  82BB5130  132A4987             stvewx128 vr57,r10,r9
+  82BB5134  394A0018             addi r10,r10,0x18
+  82BB5138  409AFF70             bne cr6,0x82bb50a8
 LAB_82bb513c:
   82BB513C  2B1C0000             cmplwi cr6,r28,0x0
   82BB5140  419A009C             beq cr6,0x82bb51dc
@@ -981,7 +1019,42 @@ LAB_82bb513c:
   82BB5148  554AF87E             rlwinm r10,r10,0x1f,0x1,0x1f
   82BB514C  394A0001             addi r10,r10,0x1
   82BB5150  7D4903A6             mtspr CTR,r10
+LAB_82bb5154:
   82BB5154  15B8D8B1             vmulfp128 vr13,vr56,vr59
+  82BB5158  7C00F40E             lvlx v0,0,r30
+  82BB515C  2F1B0000             cmpwi cr6,r27,0x0
+  82BB5160  10006B2E             vmaddfp v0,v0,v12,v13
+  82BB5164  1B210734             vspltw128 vr57,vr0,0x1
+  82BB5168  176002D4             vor128 vr59,vr0,vr0
+  82BB516C  1B400734             vspltw128 vr58,vr0,0x0
+  82BB5170  1659CAF5             vor128 vr50,vr57,vr57
+  82BB5174  1739F0B5             vmulfp128 vr57,vr57,vr62
+  82BB5178  167AF8B5             vmulfp128 vr51,vr58,vr63
+  82BB517C  175AE8B5             vmulfp128 vr58,vr58,vr61
+  82BB5180  17FFA035             vaddfp128 vr63,vr63,vr52
+  82BB5184  1652E0B5             vmulfp128 vr50,vr50,vr60
+  82BB5188  17DEA835             vaddfp128 vr62,vr62,vr53
+  82BB518C  17BDB035             vaddfp128 vr61,vr61,vr54
+  82BB5190  179CB835             vaddfp128 vr60,vr60,vr55
+  82BB5194  419A001C             beq cr6,0x82bb51b0
+  82BB5198  1220FC07             lvlx128 vr49,0,r31
+  82BB519C  120BFC47             lvrx128 vr48,r11,r31
+  82BB51A0  15F182F5             vor128 vr47,vr49,vr48
+  82BB51A4  11DF5C07             lvlx128 vr46,r31,r11
+  82BB51A8  175A7035             vaddfp128 vr58,vr58,vr46
+  82BB51AC  16737835             vaddfp128 vr51,vr51,vr47
+LAB_82bb51b0:
+  82BB51B0  15BA9035             vaddfp128 vr45,vr58,vr50
+  82BB51B4  395F0010             addi r10,r31,0x10
+  82BB51B8  1593C835             vaddfp128 vr44,vr51,vr57
+  82BB51BC  3BDE0008             addi r30,r30,0x8
+  82BB51C0  19716A15             vpermwi128 vr43,vr45,#0x11
+  82BB51C4  1180FD07             stvlx128 vr44,0,r31
+  82BB51C8  119F5D47             stvrx128 vr44,r31,r11
+  82BB51CC  3BFF0018             addi r31,r31,0x18
+  82BB51D0  11605187             stvewx128 vr43,0,r10
+  82BB51D4  116A4987             stvewx128 vr43,r10,r9
+  82BB51D8  4200FF7C             bdnz 0x82bb5154
 LAB_82bb51dc:
   82BB51DC  1940DF35             vspltw128 vr42,vr59,0x0
   82BB51E0  1921DF35             vspltw128 vr41,vr59,0x1

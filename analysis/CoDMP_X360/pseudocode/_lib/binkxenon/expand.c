@@ -1473,8 +1473,7 @@ void ExpandBundleSizes(uint *param_1,ulonglong param_2)
 
 
 // 82D4CEF8  ExpandPlane  (line unknown)
-
-/* WARNING: Control flow encountered bad instruction data */
+// global auRam00000000 00000000 HighGlobal undefined1[16] (16)
 
 void ExpandPlane(undefined8 param_1,ulonglong param_2,ulonglong param_3,uint param_4,
                 ulonglong param_5,uint *param_6,ulonglong param_7,ulonglong param_8)
@@ -1591,6 +1590,7 @@ void ExpandPlane(undefined8 param_1,ulonglong param_2,ulonglong param_3,uint par
   undefined8 uVar109;
   undefined8 uVar110;
   undefined8 uVar111;
+  undefined1 auVar112 [16];
   uint in_stack_00000054;
   int in_stack_0000005c;
   undefined4 *in_stack_00000064;
@@ -1862,8 +1862,8 @@ LAB_82d4d290:
       goto switchD_82d4d3bc_default;
       uVar1 = *local_360;
       local_360 = local_360 + 1;
-      puVar69 = (uint *)uVar107;
       puVar71 = (uint *)uVar61;
+      puVar69 = (uint *)uVar107;
       iVar79 = (int)param_8;
       switch(uVar1) {
       case 0:
@@ -1897,42 +1897,75 @@ LAB_82d4d290:
           local_3a0 = local_3a0 + 1;
           if ((uVar82 - 3 < 7) && (uVar82 != 4)) {
             if (uVar82 == 5) {
-              if (0xf < param_4 - uVar89) {
-                if (local_41c <= puVar88) {
-                  puVar88 = (undefined2 *)(local_3f0 + 4);
-                }
-                local_2a0[0] = *puVar88;
-                puVar88 = puVar88 + 1;
-                local_420 = puVar88;
-                ReadBPLossless(local_2a0,&local_590);
-                if (local_588 < 4) {
-                  local_590 = *local_58c << (local_588 & 0x3f) | local_590;
-                  uVar81 = CONCAT44(local_590,local_590);
-                  local_590 = *local_58c >> (4 - local_588 & 0x3f);
-                  local_58c = local_58c + 1;
-                  local_588 = local_588 + 0x1c;
-                }
-                else {
-                  local_588 = local_588 - 4;
-                  uVar81 = CONCAT44(local_590,local_590);
-                  local_590 = local_590 >> 4;
-                }
-                FastIDCT8x8d(uVar107,param_5,local_2a0,uVar81 & 0xf);
-                uVar65 = (ulonglong)local_588;
-                uVar61 = ZEXT48(local_58c);
-                uVar72 = (ulonglong)local_540;
-                uVar101 = (ulonglong)local_53c;
-                goto LAB_82d4dfec;
+              if (param_4 - uVar89 < 0x10) break;
+              if (local_41c <= puVar88) {
+                puVar88 = (undefined2 *)(local_3f0 + 4);
               }
+              local_2a0[0] = *puVar88;
+              puVar88 = puVar88 + 1;
+              local_420 = puVar88;
+              ReadBPLossless(local_2a0,&local_590);
+              if (local_588 < 4) {
+                local_590 = *local_58c << (local_588 & 0x3f) | local_590;
+                uVar81 = CONCAT44(local_590,local_590);
+                local_590 = *local_58c >> (4 - local_588 & 0x3f);
+                local_58c = local_58c + 1;
+                local_588 = local_588 + 0x1c;
+              }
+              else {
+                local_588 = local_588 - 4;
+                uVar81 = CONCAT44(local_590,local_590);
+                local_590 = local_590 >> 4;
+              }
+              FastIDCT8x8d(uVar107,param_5,local_2a0,uVar81 & 0xf);
+              uVar65 = (ulonglong)local_588;
+              uVar61 = ZEXT48(local_58c);
+              uVar72 = (ulonglong)local_540;
+              uVar101 = (ulonglong)local_53c;
             }
             else if (uVar82 == 6) {
-              if (0xf < param_4 - uVar89) {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-                halt_baddata();
+              if (param_4 - uVar89 < 0x10) break;
+              if (uVar101 <= (uVar72 & 0xffffffff)) {
+                uVar72 = (ulonglong)local_510 + 4;
               }
+              puVar68 = (undefined1 *)((int)puVar69 + iVar67 * 2);
+              uVar72 = uVar72 + 1;
+              auVar112 = (auRam00000000 << ZEXT816(0) * (undefined1  [16])0x8) >> 0x78;
+              auVar112 = auVar112 & (undefined1  [16])0xff | auVar112 << 8 | auVar112 << 0x10 |
+                         auVar112 << 0x18 | auVar112 << 0x20 | auVar112 << 0x28 | auVar112 << 0x30 |
+                         auVar112 << 0x38 | auVar112 << 0x40 | auVar112 << 0x48 | auVar112 << 0x50 |
+                         auVar112 << 0x58 | auVar112 << 0x60 | auVar112 << 0x68 | auVar112 << 0x70 |
+                         auVar112 << 0x78;
+              local_540 = (uint)uVar72;
+              puVar73 = puVar68 + iVar67;
+              *(undefined1 (*) [16])((uint)puVar68 & 0xfffffff0) = auVar112;
+              puVar68 = puVar73 + iVar67;
+              *(undefined1 (*) [16])((uint)((int)puVar69 + iVar67) & 0xfffffff0) = auVar112;
+              *(undefined1 (*) [16])((uint)puVar73 & 0xfffffff0) = auVar112;
+              puVar73 = puVar68 + iVar67;
+              *(undefined1 (*) [16])((uint)puVar69 & 0xfffffff0) = auVar112;
+              *(undefined1 (*) [16])((uint)puVar68 & 0xfffffff0) = auVar112;
+              puVar68 = puVar73 + iVar67;
+              *(undefined1 (*) [16])((uint)puVar73 & 0xfffffff0) = auVar112;
+              puVar73 = puVar68 + iVar67;
+              *(undefined1 (*) [16])((uint)puVar68 & 0xfffffff0) = auVar112;
+              puVar68 = puVar73 + iVar67;
+              *(undefined1 (*) [16])((uint)puVar73 & 0xfffffff0) = auVar112;
+              puVar73 = puVar68 + iVar67;
+              *(undefined1 (*) [16])((uint)puVar68 & 0xfffffff0) = auVar112;
+              puVar68 = puVar73 + iVar67;
+              *(undefined1 (*) [16])((uint)puVar73 & 0xfffffff0) = auVar112;
+              puVar73 = puVar68 + iVar67;
+              *(undefined1 (*) [16])((uint)puVar68 & 0xfffffff0) = auVar112;
+              puVar68 = puVar73 + iVar67;
+              *(undefined1 (*) [16])((uint)puVar73 & 0xfffffff0) = auVar112;
+              puVar73 = puVar68 + iVar67;
+              *(undefined1 (*) [16])((uint)puVar68 & 0xfffffff0) = auVar112;
+              *(undefined1 (*) [16])((uint)puVar73 & 0xfffffff0) = auVar112;
+              *(undefined1 (*) [16])((uint)(puVar73 + iVar67) & 0xfffffff0) = auVar112;
+              *(undefined1 (*) [16])((uint)(puVar73 + iVar67 + iVar67) & 0xfffffff0) = auVar112;
             }
-            else {
-              if (uVar82 == 7) goto LAB_82d4dfec;
+            else if (uVar82 != 7) {
               if (uVar82 == 8) {
                 if (0xf < param_4 - uVar89) {
                   if (uVar101 <= (uVar72 & 0xffffffff)) {
@@ -2372,8 +2405,8 @@ LAB_82d4dfd8:
                 } while (lVar105 != 0);
                 goto LAB_82d4dfd8;
               }
+              break;
             }
-            break;
           }
         }
 LAB_82d4dfec:

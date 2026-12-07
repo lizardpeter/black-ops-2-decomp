@@ -521,6 +521,9 @@ LAB_82b7c570:
   82B7C594  15BFE2F1             vor128 vr13,vr63,vr60
   82B7C598  118B6206             vcmpgtub v12,v11,v12
   82B7C59C  11806B2A             vsel v12,v0,v13,v12
+  82B7C5A0  7D9D250E             stvlx v12,r29,r4
+  82B7C5A4  7C892214             add r4,r9,r4
+  82B7C5A8  7D86AD4E             stvrx v12,r6,r21
 LAB_82b7c5ac:
   82B7C5AC  7F04E000             cmpw cr6,r4,r28
   82B7C5B0  4198FC6C             blt cr6,0x82b7c21c

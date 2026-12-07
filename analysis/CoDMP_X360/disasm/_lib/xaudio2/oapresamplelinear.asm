@@ -1256,6 +1256,7 @@ LAB_82baf53c:
   82BAF618  3B400100             li r26,0x100
   82BAF61C  39290001             addi r9,r9,0x1
   82BAF620  7D2903A6             mtspr CTR,r9
+LAB_82baf624:
   82BAF624  7D3B1A14             add r9,r27,r3
   82BAF628  787E0022             rldicl r30,r3,0x20,0x20
   82BAF62C  79250020             rldicl r5,r9,0x0,0x20
@@ -1422,6 +1423,12 @@ LAB_82baf53c:
   82BAF8B0  38840040             addi r4,r4,0x40
   82BAF8B4  11E04D07             stvlx128 vr47,0,r9
   82BAF8B8  11E93D47             stvrx128 vr47,r9,r7
+  82BAF8BC  7CA0450E             stvlx v5,0,r8
+  82BAF8C0  7CA83D4E             stvrx v5,r8,r7
+  82BAF8C4  39080040             addi r8,r8,0x40
+  82BAF8C8  7C80350E             stvlx v4,0,r6
+  82BAF8CC  7C863D4E             stvrx v4,r6,r7
+  82BAF8D0  4200FD54             bdnz 0x82baf624
 LAB_82baf8d4:
   82BAF8D4  2B190000             cmplwi cr6,r25,0x0
   82BAF8D8  419A00D4             beq cr6,0x82baf9ac
@@ -1431,6 +1438,7 @@ LAB_82baf8d4:
   82BAF8E8  5529F0BE             rlwinm r9,r9,0x1e,0x2,0x1f
   82BAF8EC  39290001             addi r9,r9,0x1
   82BAF8F0  7D2903A6             mtspr CTR,r9
+LAB_82baf8f4:
   82BAF8F4  78680022             rldicl r8,r3,0x20,0x20
   82BAF8F8  7D2A1A14             add r9,r10,r3
   82BAF8FC  5508103A             rlwinm r8,r8,0x2,0x0,0x1d
@@ -1473,11 +1481,16 @@ LAB_82baf8d4:
   82BAF990  1000F080             vadduwm v0,v0,v30
   82BAF994  199F02F1             vcuxwfp128 vr12,vr32,0x1f
   82BAF998  11ADEB2E             vmaddfp v13,v13,v12,v29
+  82BAF99C  7DA0250E             stvlx v13,0,r4
+  82BAF9A0  7DA43D4E             stvrx v13,r4,r7
+  82BAF9A4  38840010             addi r4,r4,0x10
+  82BAF9A8  4200FF4C             bdnz 0x82baf8f4
 LAB_82baf9ac:
   82BAF9AC  2B180000             cmplwi cr6,r24,0x0
   82BAF9B0  419A0058             beq cr6,0x82bafa08
   82BAF9B4  1BE10774             vspltisw128 vr63,0x1
   82BAF9B8  7F0903A6             mtspr CTR,r24
+LAB_82baf9bc:
   82BAF9BC  78680022             rldicl r8,r3,0x20,0x20
   82BAF9C0  1BC0F9D5             vsrw128 vr62,vr0,vr63
   82BAF9C4  7D2A1A14             add r9,r10,r3
@@ -1489,6 +1502,14 @@ LAB_82baf9ac:
   82BAF9DC  79230020             rldicl r3,r9,0x0,0x20
   82BAF9E0  54E9103A             rlwinm r9,r7,0x2,0x0,0x1d
   82BAF9E4  7FE9FA14             add r31,r9,r31
+  82BAF9E8  7DA0440E             lvlx v13,0,r8
+  82BAF9EC  13A85C07             lvlx128 vr61,r8,r11
+  82BAF9F0  159D6870             vsubfp128 vr12,vr61,vr13
+  82BAF9F4  11AC6AEE             vmaddfp v13,v12,v11,v13
+  82BAF9F8  1B806F34             vspltw128 vr60,vr13,0x0
+  82BAF9FC  13802187             stvewx128 vr60,0,r4
+  82BAFA00  38840004             addi r4,r4,0x4
+  82BAFA04  4200FFB8             bdnz 0x82baf9bc
 LAB_82bafa08:
   82BAFA08  48152979             bl 0x82d02380
   82BAFA0C  3D60820E             lis r11,-0x7df2
@@ -3159,6 +3180,7 @@ LAB_82bb11e8:
   82BB12C8  5529E13E             rlwinm r9,r9,0x1c,0x4,0x1f
   82BB12CC  3B600080             li r27,0x80
   82BB12D0  3B890001             addi r28,r9,0x1
+LAB_82bb12d4:
   82BB12D4  7D3A1A14             add r9,r26,r3
   82BB12D8  7D4903A6             mtspr CTR,r10
   82BB12DC  79270022             rldicl r7,r9,0x20,0x20
@@ -3275,6 +3297,17 @@ LAB_82bb12ec:
   82BB1494  110340AE             vmaddfp v8,v3,v2,v8
   82BB1498  10E13FEE             vmaddfp v7,v1,v31,v7
   82BB149C  10DE376E             vmaddfp v6,v30,v29,v6
+  82BB14A0  7D20250E             stvlx v9,0,r4
+  82BB14A4  7D24ED4E             stvrx v9,r4,r29
+  82BB14A8  38840040             addi r4,r4,0x40
+  82BB14AC  7D004D0E             stvlx v8,0,r9
+  82BB14B0  7D09ED4E             stvrx v8,r9,r29
+  82BB14B4  7CE0F50E             stvlx v7,0,r30
+  82BB14B8  7CFEED4E             stvrx v7,r30,r29
+  82BB14BC  3BDE0040             addi r30,r30,0x40
+  82BB14C0  7CC0450E             stvlx v6,0,r8
+  82BB14C4  7CC8ED4E             stvrx v6,r8,r29
+  82BB14C8  4082FE0C             bne 0x82bb12d4
 LAB_82bb14cc:
   82BB14CC  2B190000             cmplwi cr6,r25,0x0
   82BB14D0  419A00E4             beq cr6,0x82bb15b4
@@ -3284,6 +3317,7 @@ LAB_82bb14cc:
   82BB14E0  5529F0BE             rlwinm r9,r9,0x1e,0x2,0x1f
   82BB14E4  39290001             addi r9,r9,0x1
   82BB14E8  7D2903A6             mtspr CTR,r9
+LAB_82bb14ec:
   82BB14EC  78680022             rldicl r8,r3,0x20,0x20
   82BB14F0  7D2B1A14             add r9,r11,r3
   82BB14F4  5508083C             rlwinm r8,r8,0x1,0x0,0x1e
@@ -3330,6 +3364,10 @@ LAB_82bb14cc:
   82BB1598  197FA2F1             vcuxwfp128 vr11,vr52,0x1f
   82BB159C  15926870             vsubfp128 vr12,vr50,vr13
   82BB15A0  11AC6AEE             vmaddfp v13,v12,v11,v13
+  82BB15A4  7DA0250E             stvlx v13,0,r4
+  82BB15A8  7DA4ED4E             stvrx v13,r4,r29
+  82BB15AC  38840010             addi r4,r4,0x10
+  82BB15B0  4200FF3C             bdnz 0x82bb14ec
 LAB_82bb15b4:
   82BB15B4  2B180000             cmplwi cr6,r24,0x0
   82BB15B8  419A0068             beq cr6,0x82bb1620
@@ -3661,6 +3699,7 @@ LAB_82bb19a8:
   82BB1A7C  3B600080             li r27,0x80
   82BB1A80  39080001             addi r8,r8,0x1
   82BB1A84  7D0903A6             mtspr CTR,r8
+LAB_82bb1a88:
   82BB1A88  7D1C1A14             add r8,r28,r3
   82BB1A8C  787E0022             rldicl r30,r3,0x20,0x20
   82BB1A90  79050020             rldicl r5,r8,0x0,0x20
@@ -3772,6 +3811,17 @@ LAB_82bb19a8:
   82BB1C38  110340AE             vmaddfp v8,v3,v2,v8
   82BB1C3C  10E13FEE             vmaddfp v7,v1,v31,v7
   82BB1C40  10DE376E             vmaddfp v6,v30,v29,v6
+  82BB1C44  7D20250E             stvlx v9,0,r4
+  82BB1C48  7D243D4E             stvrx v9,r4,r7
+  82BB1C4C  38840040             addi r4,r4,0x40
+  82BB1C50  7D00450E             stvlx v8,0,r8
+  82BB1C54  7D083D4E             stvrx v8,r8,r7
+  82BB1C58  7CE04D0E             stvlx v7,0,r9
+  82BB1C5C  7CE93D4E             stvrx v7,r9,r7
+  82BB1C60  39290040             addi r9,r9,0x40
+  82BB1C64  7CC0350E             stvlx v6,0,r6
+  82BB1C68  7CC63D4E             stvrx v6,r6,r7
+  82BB1C6C  4200FE1C             bdnz 0x82bb1a88
 LAB_82bb1c70:
   82BB1C70  2B1A0000             cmplwi cr6,r26,0x0
   82BB1C74  419A00A4             beq cr6,0x82bb1d18
@@ -3781,6 +3831,7 @@ LAB_82bb1c70:
   82BB1C84  5529F0BE             rlwinm r9,r9,0x1e,0x2,0x1f
   82BB1C88  39290001             addi r9,r9,0x1
   82BB1C8C  7D2903A6             mtspr CTR,r9
+LAB_82bb1c90:
   82BB1C90  78680022             rldicl r8,r3,0x20,0x20
   82BB1C94  7D2A1A14             add r9,r10,r3
   82BB1C98  5508103A             rlwinm r8,r8,0x2,0x0,0x1d
@@ -3811,6 +3862,10 @@ LAB_82bb1c70:
   82BB1CFC  197FE2F1             vcuxwfp128 vr11,vr60,0x1f
   82BB1D00  15986870             vsubfp128 vr12,vr56,vr13
   82BB1D04  11AC6AEE             vmaddfp v13,v12,v11,v13
+  82BB1D08  7DA0250E             stvlx v13,0,r4
+  82BB1D0C  7DA43D4E             stvrx v13,r4,r7
+  82BB1D10  38840010             addi r4,r4,0x10
+  82BB1D14  4200FF7C             bdnz 0x82bb1c90
 LAB_82bb1d18:
   82BB1D18  2B190000             cmplwi cr6,r25,0x0
   82BB1D1C  419A007C             beq cr6,0x82bb1d98

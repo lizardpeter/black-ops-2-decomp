@@ -34,6 +34,9 @@ LAB_82b654f4:
   82B65518  100D0484             vor v0,v13,v0
   82B6551C  1000020C             vspltb v0,v0,0x0
   82B65520  41820010             beq 0x82b65530
+  82B65524  7C00ED0E             stvlx v0,0,r29
+  82B65528  7FEBF850             subf r31,r11,r31
+  82B6552C  7D4BEA14             add r10,r11,r29
 LAB_82b65530:
   82B65530  57EBE13E             rlwinm r11,r31,0x1c,0x4,0x1f
   82B65534  7F0B4840             cmplw cr6,r11,r9
@@ -120,6 +123,8 @@ LAB_82b65644:
   82B65648  7D465214             add r10,r6,r10
   82B6564C  396BFFF0             subi r11,r11,0x10
   82B65650  4200FFF4             bdnz 0x82b65644
+LAB_82b65654:
+  82B65654  7C0A5D4E             stvrx v0,r10,r11
 LAB_82b65658:
   82B65658  7DCE7378             or r14,r14,r14
   82B6565C  7FA3EB78             or r3,r29,r29

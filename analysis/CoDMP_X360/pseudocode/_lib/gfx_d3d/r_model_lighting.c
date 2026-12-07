@@ -153,37 +153,80 @@ void _R_EncodeLightingSH__YAXABUGfxLightingSH__PAUGfxLightingSHQuantized___Z
 // global ___vmx@42000000420000004200000042000000 822388a0 HighGlobal undefined1[16] (16)
 // global ___vmx@c1800000c1800000c1800000c1800000 822388b0 HighGlobal undefined1[16] (16)
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void _R_DecodeLightingSH__YAXABUGfxLightingSHQuantized__PAUGfxLightingSH___Z(ulonglong param_1)
+void _R_DecodeLightingSH__YAXABUGfxLightingSHQuantized__PAUGfxLightingSH___Z
+               (ulonglong param_1,longlong param_2)
 
 {
   undefined1 auVar1 [16];
-  undefined1 auVar2 [32];
+  undefined1 auVar2 [16];
   undefined1 auVar3 [16];
   undefined1 auVar4 [16];
+  undefined1 auVar5 [32];
+  undefined1 auVar6 [32];
+  undefined1 auVar7 [32];
+  undefined1 auVar8 [16];
+  undefined1 auVar9 [16];
+  undefined1 auVar10 [16];
   
+  auVar9._0_8_ = 0;
+  auVar9._8_8_ = param_1 & 0xf;
+  auVar10 = ZEXT416(0);
+  auVar8 = auVar10 | auVar10 << 0x20 | auVar10 << 0x40 | auVar10 << 0x60;
+  auVar2._0_8_ = 0;
+  auVar2._8_8_ = param_1 + 8 & 0xf;
+  auVar10 = *(undefined1 (*) [16])((uint)(param_1 + 8) & 0xfffffff0) >>
+            ((undefined1  [16])0x10 - auVar2) * (undefined1  [16])0x8;
+  auVar5._0_16_ = auVar10;
+  auVar5._16_16_ = auVar10;
+  auVar10 = vectorMergeHighHalfWord
+                      (auVar8,*(undefined1 (*) [16])((uint)param_1 & 0xfffffff0) <<
+                              auVar9 * (undefined1  [16])0x8 | auVar5._8_16_);
+  auVar10 = vectorConvertFromUnsignedFixedPointWord(auVar10,0);
+  auVar10 = vectorMultiplyFloatingPoint(auVar10,___vmx_37800080378000803780008037800080);
+  auVar10 = vectorMultiplyAddFloatingPoint
+                      (auVar10,___vmx_42000000420000004200000042000000,
+                       ___vmx_c1800000c1800000c1800000c1800000);
+  storeVectorLeftIndexed(auVar10,param_2);
+  storeVectorRightIndexed(auVar10,param_2 + 0x10);
+  auVar10._0_8_ = 0;
+  auVar10._8_8_ = param_1 + 8 & 0xf;
+  auVar3._0_8_ = 0;
+  auVar3._8_8_ = param_1 + 0x10 & 0xf;
+  auVar9 = *(undefined1 (*) [16])((uint)(param_1 + 0x10) & 0xfffffff0) >>
+           ((undefined1  [16])0x10 - auVar3) * (undefined1  [16])0x8;
+  auVar6._0_16_ = auVar9;
+  auVar6._16_16_ = auVar9;
+  auVar10 = vectorMergeHighHalfWord
+                      (auVar8,*(undefined1 (*) [16])((uint)(param_1 + 8) & 0xfffffff0) <<
+                              auVar10 * (undefined1  [16])0x8 | auVar6._8_16_);
+  auVar10 = vectorConvertFromUnsignedFixedPointWord(auVar10,0);
+  auVar10 = vectorMultiplyFloatingPoint(auVar10,___vmx_37800080378000803780008037800080);
+  auVar10 = vectorMultiplyAddFloatingPoint
+                      (auVar10,___vmx_42000000420000004200000042000000,
+                       ___vmx_c1800000c1800000c1800000c1800000);
+  storeVectorLeftIndexed(auVar10,param_2 + 0x10);
+  storeVectorRightIndexed(auVar10,param_2 + 0x20);
   auVar1._0_8_ = 0;
-  auVar1._8_8_ = param_1 & 0xf;
-  auVar3 = ZEXT416(0);
+  auVar1._8_8_ = param_1 + 0x10 & 0xf;
   auVar4._0_8_ = 0;
-  auVar4._8_8_ = param_1 + 8 & 0xf;
-  auVar4 = *(undefined1 (*) [16])((uint)(param_1 + 8) & 0xfffffff0) >>
-           ((undefined1  [16])0x10 - auVar4) * (undefined1  [16])0x8;
-  auVar2._0_16_ = auVar4;
-  auVar2._16_16_ = auVar4;
-  auVar3 = vectorMergeHighHalfWord
-                     (auVar3 | auVar3 << 0x20 | auVar3 << 0x40 | auVar3 << 0x60,
-                      *(undefined1 (*) [16])((uint)param_1 & 0xfffffff0) <<
-                      auVar1 * (undefined1  [16])0x8 | auVar2._8_16_);
-  auVar3 = vectorConvertFromUnsignedFixedPointWord(auVar3,0);
-  auVar3 = vectorMultiplyFloatingPoint(auVar3,___vmx_37800080378000803780008037800080);
-  vectorMultiplyAddFloatingPoint
-            (auVar3,___vmx_42000000420000004200000042000000,___vmx_c1800000c1800000c1800000c1800000)
-  ;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  auVar4._8_8_ = param_1 + 0x18 & 0xf;
+  auVar10 = *(undefined1 (*) [16])((uint)(param_1 + 0x18) & 0xfffffff0) >>
+            ((undefined1  [16])0x10 - auVar4) * (undefined1  [16])0x8;
+  auVar7._0_16_ = auVar10;
+  auVar7._16_16_ = auVar10;
+  auVar10 = vectorMergeHighHalfWord
+                      (auVar8,*(undefined1 (*) [16])((uint)(param_1 + 0x10) & 0xfffffff0) <<
+                              auVar1 * (undefined1  [16])0x8 | auVar7._8_16_);
+  auVar10 = vectorConvertFromUnsignedFixedPointWord(auVar10,0);
+  auVar10 = vectorMultiplyFloatingPoint(auVar10,___vmx_37800080378000803780008037800080);
+  auVar10 = vectorMultiplyAddFloatingPoint
+                      (auVar10,___vmx_42000000420000004200000042000000,
+                       ___vmx_c1800000c1800000c1800000c1800000);
+  storeVectorLeftIndexed(auVar10,param_2 + 0x20);
+  storeVectorRightIndexed(auVar10,param_2 + 0x30);
+  return;
 }
 
 

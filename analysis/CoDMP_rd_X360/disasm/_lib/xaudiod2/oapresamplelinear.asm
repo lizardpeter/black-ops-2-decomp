@@ -2315,6 +2315,7 @@ LAB_830ea1b4:
   830EA270  3B400100             li r26,0x100
   830EA274  39290001             addi r9,r9,0x1
   830EA278  7D2903A6             mtspr CTR,r9
+LAB_830ea27c:
   830EA27C  7D3B1A14             add r9,r27,r3
   830EA280  78660022             rldicl r6,r3,0x20,0x20
   830EA284  79250020             rldicl r5,r9,0x0,0x20
@@ -2484,6 +2485,12 @@ LAB_830ea1b4:
   830EA514  1528F913             vmaddcfp128 vr9,vr8,vr127
   830EA518  11063484             vor v8,v6,v6
   830EA51C  1505E913             vmaddcfp128 vr8,vr5,vr125
+  830EA520  7D20450E             stvlx v9,0,r8
+  830EA524  7D283D4E             stvrx v9,r8,r7
+  830EA528  39080040             addi r8,r8,0x40
+  830EA52C  7D00350E             stvlx v8,0,r6
+  830EA530  7D063D4E             stvrx v8,r6,r7
+  830EA534  4200FD48             bdnz 0x830ea27c
 LAB_830ea538:
   830EA538  2B190000             cmplwi cr6,r25,0x0
   830EA53C  419A00D4             beq cr6,0x830ea610
@@ -2493,6 +2500,7 @@ LAB_830ea538:
   830EA54C  5529F0BE             rlwinm r9,r9,0x1e,0x2,0x1f
   830EA550  39290001             addi r9,r9,0x1
   830EA554  7D2903A6             mtspr CTR,r9
+LAB_830ea558:
   830EA558  78680022             rldicl r8,r3,0x20,0x20
   830EA55C  7D2A1A14             add r9,r10,r3
   830EA560  5508103A             rlwinm r8,r8,0x2,0x0,0x1d
@@ -2535,11 +2543,16 @@ LAB_830ea538:
   830EA5F4  10002080             vadduwm v0,v0,v4
   830EA5F8  199F62F1             vcuxwfp128 vr12,vr44,0x1f
   830EA5FC  15ACB913             vmaddcfp128 vr13,vr12,vr119
+  830EA600  7DA0F50E             stvlx v13,0,r30
+  830EA604  7DBE3D4E             stvrx v13,r30,r7
+  830EA608  3BDE0010             addi r30,r30,0x10
+  830EA60C  4200FF4C             bdnz 0x830ea558
 LAB_830ea610:
   830EA610  2B180000             cmplwi cr6,r24,0x0
   830EA614  419A0058             beq cr6,0x830ea66c
   830EA618  1BE10774             vspltisw128 vr63,0x1
   830EA61C  7F0903A6             mtspr CTR,r24
+LAB_830ea620:
   830EA620  78680022             rldicl r8,r3,0x20,0x20
   830EA624  1960F9D5             vsrw128 vr43,vr0,vr63
   830EA628  7D2A1A14             add r9,r10,r3
@@ -2551,6 +2564,14 @@ LAB_830ea610:
   830EA640  79230020             rldicl r3,r9,0x0,0x20
   830EA644  54E9103A             rlwinm r9,r7,0x2,0x0,0x1d
   830EA648  7FE9FA14             add r31,r9,r31
+  830EA64C  7DA0440E             lvlx v13,0,r8
+  830EA650  11485C07             lvlx128 vr42,r8,r11
+  830EA654  158A6870             vsubfp128 vr12,vr42,vr13
+  830EA658  11AC6AEE             vmaddfp v13,v12,v11,v13
+  830EA65C  19206F34             vspltw128 vr41,vr13,0x0
+  830EA660  1120F187             stvewx128 vr41,0,r30
+  830EA664  3BDE0004             addi r30,r30,0x4
+  830EA668  4200FFB8             bdnz 0x830ea620
 LAB_830ea66c:
   830EA66C  48038CC5             bl 0x83123330
   830EA670  3D60821A             lis r11,-0x7de6
@@ -5210,6 +5231,7 @@ LAB_830eccc4:
   830ECD80  5529E13E             rlwinm r9,r9,0x1c,0x4,0x1f
   830ECD84  3B400080             li r26,0x80
   830ECD88  3B690001             addi r27,r9,0x1
+LAB_830ecd8c:
   830ECD8C  7D391A14             add r9,r25,r3
   830ECD90  7D4903A6             mtspr CTR,r10
   830ECD94  79270022             rldicl r7,r9,0x20,0x20
@@ -5326,6 +5348,17 @@ LAB_830ecda4:
   830ECF4C  114350AE             vmaddfp v10,v3,v2,v10
   830ECF50  11214FEE             vmaddfp v9,v1,v31,v9
   830ECF54  111E476E             vmaddfp v8,v30,v29,v8
+  830ECF58  7D60F50E             stvlx v11,0,r30
+  830ECF5C  7D7EE54E             stvrx v11,r30,r28
+  830ECF60  3BDE0040             addi r30,r30,0x40
+  830ECF64  7D404D0E             stvlx v10,0,r9
+  830ECF68  7D49E54E             stvrx v10,r9,r28
+  830ECF6C  7D20ED0E             stvlx v9,0,r29
+  830ECF70  7D3DE54E             stvrx v9,r29,r28
+  830ECF74  3BBD0040             addi r29,r29,0x40
+  830ECF78  7D00450E             stvlx v8,0,r8
+  830ECF7C  7D08E54E             stvrx v8,r8,r28
+  830ECF80  4082FE0C             bne 0x830ecd8c
 LAB_830ecf84:
   830ECF84  2B180000             cmplwi cr6,r24,0x0
   830ECF88  419A00E4             beq cr6,0x830ed06c
@@ -5335,6 +5368,7 @@ LAB_830ecf84:
   830ECF98  5529F0BE             rlwinm r9,r9,0x1e,0x2,0x1f
   830ECF9C  39290001             addi r9,r9,0x1
   830ECFA0  7D2903A6             mtspr CTR,r9
+LAB_830ecfa4:
   830ECFA4  78680022             rldicl r8,r3,0x20,0x20
   830ECFA8  7D2B1A14             add r9,r11,r3
   830ECFAC  5508083C             rlwinm r8,r8,0x1,0x0,0x1e
@@ -5381,6 +5415,10 @@ LAB_830ecf84:
   830ED050  197FEAF1             vcuxwfp128 vr11,vr61,0x1f
   830ED054  159B6870             vsubfp128 vr12,vr59,vr13
   830ED058  11AC6AEE             vmaddfp v13,v12,v11,v13
+  830ED05C  7DA0F50E             stvlx v13,0,r30
+  830ED060  7DBEE54E             stvrx v13,r30,r28
+  830ED064  3BDE0010             addi r30,r30,0x10
+  830ED068  4200FF3C             bdnz 0x830ecfa4
 LAB_830ed06c:
   830ED06C  2B170000             cmplwi cr6,r23,0x0
   830ED070  419A0068             beq cr6,0x830ed0d8
@@ -6015,6 +6053,7 @@ LAB_830ed8dc:
   830ED98C  3B600080             li r27,0x80
   830ED990  39080001             addi r8,r8,0x1
   830ED994  7D0903A6             mtspr CTR,r8
+LAB_830ed998:
   830ED998  7D1C1A14             add r8,r28,r3
   830ED99C  78660022             rldicl r6,r3,0x20,0x20
   830ED9A0  79050020             rldicl r5,r8,0x0,0x20
@@ -6126,6 +6165,17 @@ LAB_830ed8dc:
   830EDB48  110340AE             vmaddfp v8,v3,v2,v8
   830EDB4C  10E13FEE             vmaddfp v7,v1,v31,v7
   830EDB50  10DE376E             vmaddfp v6,v30,v29,v6
+  830EDB54  7D20F50E             stvlx v9,0,r30
+  830EDB58  7D3E3D4E             stvrx v9,r30,r7
+  830EDB5C  3BDE0040             addi r30,r30,0x40
+  830EDB60  7D00450E             stvlx v8,0,r8
+  830EDB64  7D083D4E             stvrx v8,r8,r7
+  830EDB68  7CE04D0E             stvlx v7,0,r9
+  830EDB6C  7CE93D4E             stvrx v7,r9,r7
+  830EDB70  39290040             addi r9,r9,0x40
+  830EDB74  7CC0350E             stvlx v6,0,r6
+  830EDB78  7CC63D4E             stvrx v6,r6,r7
+  830EDB7C  4200FE1C             bdnz 0x830ed998
 LAB_830edb80:
   830EDB80  2B1A0000             cmplwi cr6,r26,0x0
   830EDB84  419A00A4             beq cr6,0x830edc28
@@ -6135,6 +6185,7 @@ LAB_830edb80:
   830EDB94  5529F0BE             rlwinm r9,r9,0x1e,0x2,0x1f
   830EDB98  39290001             addi r9,r9,0x1
   830EDB9C  7D2903A6             mtspr CTR,r9
+LAB_830edba0:
   830EDBA0  78680022             rldicl r8,r3,0x20,0x20
   830EDBA4  7D2A1A14             add r9,r10,r3
   830EDBA8  5508103A             rlwinm r8,r8,0x2,0x0,0x1d
@@ -6165,6 +6216,10 @@ LAB_830edb80:
   830EDC0C  197F3AF1             vcuxwfp128 vr11,vr39,0x1f
   830EDC10  15856870             vsubfp128 vr12,vr37,vr13
   830EDC14  11AC6AEE             vmaddfp v13,v12,v11,v13
+  830EDC18  7DA0F50E             stvlx v13,0,r30
+  830EDC1C  7DBE3D4E             stvrx v13,r30,r7
+  830EDC20  3BDE0010             addi r30,r30,0x10
+  830EDC24  4200FF7C             bdnz 0x830edba0
 LAB_830edc28:
   830EDC28  2B190000             cmplwi cr6,r25,0x0
   830EDC2C  419A007C             beq cr6,0x830edca8

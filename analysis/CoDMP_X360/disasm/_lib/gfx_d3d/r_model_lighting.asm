@@ -173,6 +173,31 @@
   82CCCE68  1B6052F4             vcuxwfp128 vr59,vr10,0x0
   82CCCE6C  157BE0B1             vmulfp128 vr11,vr59,vr60
   82CCCE70  116B6B2E             vmaddfp v11,v11,v12,v13
+  82CCCE74  7D60250E             stvlx v11,0,r4
+  82CCCE78  7D64FD4E             stvrx v11,r4,r31
+  82CCCE7C  13405C07             lvlx128 vr58,0,r11
+  82CCCE80  13265C47             lvrx128 vr57,r6,r11
+  82CCCE84  1319CA35             vsldoi128 vr56,vr57,vr57,0x8
+  82CCCE88  153AC2F1             vor128 vr9,vr58,vr56
+  82CCCE8C  39640020             addi r11,r4,0x20
+  82CCCE90  1100484C             vmrghh v8,v0,v9
+  82CCCE94  1AE042F4             vcuxwfp128 vr55,vr8,0x0
+  82CCCE98  1577E0B1             vmulfp128 vr11,vr55,vr60
+  82CCCE9C  116B6B2E             vmaddfp v11,v11,v12,v13
+  82CCCEA0  7D604D0E             stvlx v11,0,r9
+  82CCCEA4  7D69FD4E             stvrx v11,r9,r31
+  82CCCEA8  12C05407             lvlx128 vr54,0,r10
+  82CCCEAC  12A65447             lvrx128 vr53,r6,r10
+  82CCCEB0  1295AA35             vsldoi128 vr52,vr53,vr53,0x8
+  82CCCEB4  14F6A2F1             vor128 vr7,vr54,vr52
+  82CCCEB8  10C0384C             vmrghh v6,v0,v7
+  82CCCEBC  1A6032F4             vcuxwfp128 vr51,vr6,0x0
+  82CCCEC0  1413E0B1             vmulfp128 vr0,vr51,vr60
+  82CCCEC4  10006B2E             vmaddfp v0,v0,v12,v13
+  82CCCEC8  7C005D0E             stvlx v0,0,r11
+  82CCCECC  7C0BFD4E             stvrx v0,r11,r31
+  82CCCED0  EBE1FFF8             ld r31,-0x8(r1)
+  82CCCED4  4E800020             blr
 
 ; 82CCCED8  ?R_ModelLightingIndexFromHandle@@YAIG@Z  (line unknown)
   82CCCED8  7D8802A6             mfspr r12,LR

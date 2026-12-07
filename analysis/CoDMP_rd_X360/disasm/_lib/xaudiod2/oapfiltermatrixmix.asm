@@ -2139,7 +2139,45 @@ LAB_830f3528:
   830F3620  2B1C0007             cmplwi cr6,r28,0x7
   830F3624  4099009C             ble cr6,0x830f36c0
   830F3628  395F0010             addi r10,r31,0x10
+LAB_830f362c:
   830F362C  15B8D8B1             vmulfp128 vr13,vr56,vr59
+  830F3630  7C00EC0E             lvlx v0,0,r29
+  830F3634  2F1E0000             cmpwi cr6,r30,0x0
+  830F3638  10006B2E             vmaddfp v0,v0,v12,v13
+  830F363C  1B210734             vspltw128 vr57,vr0,0x1
+  830F3640  176002D4             vor128 vr59,vr0,vr0
+  830F3644  1B400734             vspltw128 vr58,vr0,0x0
+  830F3648  14B9CAF5             vor128 vr37,vr57,vr57
+  830F364C  1739F0B5             vmulfp128 vr57,vr57,vr62
+  830F3650  167AF8B5             vmulfp128 vr51,vr58,vr63
+  830F3654  175AE8B5             vmulfp128 vr58,vr58,vr61
+  830F3658  17FFA035             vaddfp128 vr63,vr63,vr52
+  830F365C  1645E0B5             vmulfp128 vr50,vr37,vr60
+  830F3660  17DEA835             vaddfp128 vr62,vr62,vr53
+  830F3664  17BDB035             vaddfp128 vr61,vr61,vr54
+  830F3668  179CB835             vaddfp128 vr60,vr60,vr55
+  830F366C  419A001C             beq cr6,0x830f3688
+  830F3670  1080FC07             lvlx128 vr36,0,r31
+  830F3674  106BFC47             lvrx128 vr35,r11,r31
+  830F3678  14441AF5             vor128 vr34,vr36,vr35
+  830F367C  10205407             lvlx128 vr33,0,r10
+  830F3680  175A0835             vaddfp128 vr58,vr58,vr33
+  830F3684  16731035             vaddfp128 vr51,vr51,vr34
+LAB_830f3688:
+  830F3688  141A9035             vaddfp128 vr32,vr58,vr50
+  830F368C  3B9CFFFE             subi r28,r28,0x2
+  830F3690  1753C835             vaddfp128 vr58,vr51,vr57
+  830F3694  3BBD0008             addi r29,r29,0x8
+  830F3698  1B310215             vpermwi128 vr57,vr32,#0x11
+  830F369C  1340FD07             stvlx128 vr58,0,r31
+  830F36A0  135F5D47             stvrx128 vr58,r31,r11
+  830F36A4  3BFF0018             addi r31,r31,0x18
+  830F36A8  57E6073A             rlwinm r6,r31,0x0,0x1c,0x1d
+  830F36AC  2B060000             cmplwi cr6,r6,0x0
+  830F36B0  13205187             stvewx128 vr57,0,r10
+  830F36B4  132A4987             stvewx128 vr57,r10,r9
+  830F36B8  394A0018             addi r10,r10,0x18
+  830F36BC  409AFF70             bne cr6,0x830f362c
 LAB_830f36c0:
   830F36C0  2B1C0000             cmplwi cr6,r28,0x0
   830F36C4  419A009C             beq cr6,0x830f3760
@@ -2147,7 +2185,42 @@ LAB_830f36c0:
   830F36CC  554AF87E             rlwinm r10,r10,0x1f,0x1,0x1f
   830F36D0  394A0001             addi r10,r10,0x1
   830F36D4  7D4903A6             mtspr CTR,r10
+LAB_830f36d8:
   830F36D8  15B8D8B1             vmulfp128 vr13,vr56,vr59
+  830F36DC  7C00EC0E             lvlx v0,0,r29
+  830F36E0  2F1E0000             cmpwi cr6,r30,0x0
+  830F36E4  10006B2E             vmaddfp v0,v0,v12,v13
+  830F36E8  1B210734             vspltw128 vr57,vr0,0x1
+  830F36EC  176002D4             vor128 vr59,vr0,vr0
+  830F36F0  1B400734             vspltw128 vr58,vr0,0x0
+  830F36F4  1659CAF5             vor128 vr50,vr57,vr57
+  830F36F8  1739F0B5             vmulfp128 vr57,vr57,vr62
+  830F36FC  167AF8B5             vmulfp128 vr51,vr58,vr63
+  830F3700  175AE8B5             vmulfp128 vr58,vr58,vr61
+  830F3704  17FFA035             vaddfp128 vr63,vr63,vr52
+  830F3708  1652E0B5             vmulfp128 vr50,vr50,vr60
+  830F370C  17DEA835             vaddfp128 vr62,vr62,vr53
+  830F3710  17BDB035             vaddfp128 vr61,vr61,vr54
+  830F3714  179CB835             vaddfp128 vr60,vr60,vr55
+  830F3718  419A001C             beq cr6,0x830f3734
+  830F371C  1220FC07             lvlx128 vr49,0,r31
+  830F3720  120BFC47             lvrx128 vr48,r11,r31
+  830F3724  15F182F5             vor128 vr47,vr49,vr48
+  830F3728  11DF5C07             lvlx128 vr46,r31,r11
+  830F372C  175A7035             vaddfp128 vr58,vr58,vr46
+  830F3730  16737835             vaddfp128 vr51,vr51,vr47
+LAB_830f3734:
+  830F3734  15BA9035             vaddfp128 vr45,vr58,vr50
+  830F3738  395F0010             addi r10,r31,0x10
+  830F373C  1593C835             vaddfp128 vr44,vr51,vr57
+  830F3740  3BBD0008             addi r29,r29,0x8
+  830F3744  19716A15             vpermwi128 vr43,vr45,#0x11
+  830F3748  1180FD07             stvlx128 vr44,0,r31
+  830F374C  119F5D47             stvrx128 vr44,r31,r11
+  830F3750  3BFF0018             addi r31,r31,0x18
+  830F3754  11605187             stvewx128 vr43,0,r10
+  830F3758  116A4987             stvewx128 vr43,r10,r9
+  830F375C  4200FF7C             bdnz 0x830f36d8
 LAB_830f3760:
   830F3760  1940DF35             vspltw128 vr42,vr59,0x0
   830F3764  1921DF35             vspltw128 vr41,vr59,0x1
