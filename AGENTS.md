@@ -39,6 +39,8 @@ x64 builds at 0x140000000 read `1407B51D0`. Every tool uses that form. Server ad
   no relocations. See `docs/store-build.md`.
 - **References:** `CoDMPServer_PC` (PDB + MAP, primary) and its ship build `CoDMPServer_s_PC` (analysed blind: the
   matcher's ground truth), plus the Xbox 360, PS3 and Wii U host servers (PDBs). VS2010, x86. See `docs/builds.md`.
+- **Client references:** `CoDMP_X360`, `CoDMP_rd_X360`: the Xbox 360 game client (PowerPC, XEX2, MAP only), for names
+  and source files of client code the servers lack. See `docs/builds.md`.
 - **Related:** `t6mp`, the 2015 Steam exe, fully analysed.
 
 ## Function status ladder

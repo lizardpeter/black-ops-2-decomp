@@ -10,12 +10,34 @@ The target is the Microsoft Store build (docs/store-build.md). This page covers 
 | `CoDMPServer_XBOX`, `_s_XBOX` | Xbox 360 host server, Release / ship (PDB) | 2013-03-13 01:49:15 / 02:04:03 | `D:\t6\tu8\game\pc\CoDMPServer.pdb` / `CoDMPServer_s.pdb` |
 | `CoDMPServer_PS3`, `_s_PS3` | PS3 host server, Release / ship (PDB) | 2013-03-05 21:35:28 / 21:31:26 | `D:\t6\game\pc\CoDMPServer.pdb` / `CoDMPServer_s.pdb` |
 | `CoDMPServer_WIIU`, `_s_WIIU` | Wii U host server, Release / ship (PDB) | 2013-01-22 02:51:38 / 21:28:43 | `c:\t6\game\pc\CoDMPServer.pdb` / `CoDMPServer_s.pdb` |
+| `CoDMP_X360`, `CoDMP_rd_X360` | Xbox 360 game client, devkit XEX2, release / "rd" (MAP, no PDB) | 2013-09-06 16:35:05 / 2013-09-05 20:05:54 | none (MAP only) |
 | `t6mp` | Steam multiplayer (2015), related | 2015-01-30 01:23:23 | `t6mp.pdb`, `DE575CD6-25F4-4C45-81EB-60450E0D2A61`, age 1 |
 
 All servers are Windows x86 exes from the "Server Files [2013-03-11]" drop in R2 (`bo2/exes/`), each with its full
 private PDB; only the PC pair also has linker MAPs. The console-host servers ran matches for each console and differ in
 platform code; the Xbox 360 host is the newest (title update 8 tree, `D:\t6\tu8`). The PC pair's hashes and identities
 agree with `lizardpeter/bo2-pc-server-decompile`'s `config/reference_builds.json`.
+
+## Xbox 360 clients (references with the client's code named)
+
+`CoDMP_X360` and `CoDMP_rd_X360` are the Xbox 360 game client from a 2013-09-07 drop
+(`bo2/exes/[X360] Call of Duty Black Ops II [2013-09-07] (PE+MAP)/`), each with its linker MAP. Unlike the servers they
+hold the client: the 2013 `CoDMP.map` names about 37,000 functions in 1,831 objects, among them LUI (`LUI_CoD*.obj`,
+`LUI_CustomElements_Console.obj`), the gamer profile, `cl_scrn_mp`, `cg_main` and Live/Demonware. The code is
+big-endian PowerPC (Xenon), so it serves identification (names and source files for Store functions), never
+verification.
+
+- **Container.** The files are XEX2 (development-kit key, basic compression), despite the `.exe` name.
+  `tools/fetch_originals.py` keeps the download as `<build>.xex` and writes the PE image to `<build>.exe` with
+  `tools/unpack/xex.py`, checking it against `unpacked_sha256`. The image is in memory layout; the unpacker points
+  each section header at its address.
+- **Analysis.** `tools/pdb/extract.py` writes `map/publics.tsv`; Ghidra imports the image as
+  `PowerPC:BE:64:A2ALT-32addr` (`ghidra_processor`: the PE loader has no language for machine 0x1F2) and
+  `tools/ghidra/ApplyMapNames.java` makes and names every MAP function before analysis. The Xenon's VMX128
+  instructions don't decode in any stock Ghidra language.
+- **Also in R2, not pinned yet:** the same drop's `default_mp.xex`, `CoDSP*`, `CoDMP_fast`, `CoDMP_PixProfile` and
+  their MAPs, and a 2012-10-02 drop (`(MAP+XDB)`) whose `.xdb` files are PDBs covering only the Xbox SDK libraries,
+  not the game.
 
 ## Steam t6mp (related build)
 

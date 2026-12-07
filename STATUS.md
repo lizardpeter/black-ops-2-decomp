@@ -119,6 +119,14 @@ Preliminary inventory from the exception directory (`.pdata`): every non-leaf fu
 
 24,565 functions known. Reconstructed (decompiled or better): 6.
 
+## CoDMP_X360
+
+Function inventory pending.
+
+## CoDMP_rd_X360
+
+Function inventory pending.
+
 ## CoDMPServer_XBOX
 
 Function inventory pending.

@@ -2,6 +2,9 @@
 """Download one build's originals (exe, and pdb/map when the build has them) from R2 and verify their sha256.
 
     python3 tools/fetch_originals.py <build-id> <dest-dir> [--only exe|pdb|map]
+
+A build with container = "xex2" (the Xbox 360 clients) is an XEX2 file: it is kept as <build-id>.xex and its PE image
+unpacked to <build-id>.exe (tools/unpack/xex.py), whose sha256 must be the build's unpacked_sha256.
 """
 import hashlib
 import sys
@@ -34,6 +37,16 @@ def main():
         if h.hexdigest() != spec["sha256"]:
             sys.exit(f"sha256 mismatch for {spec['key']}: {h.hexdigest()}")
         print(f"{role}: {out} ok")
+        if role == "exe" and build.get("container") == "xex2":
+            sys.path.insert(0, str(ROOT / "tools" / "unpack"))
+            import xex
+            packed = out.with_suffix(".xex")
+            out.replace(packed)
+            image = xex.unpack(packed.read_bytes())
+            if hashlib.sha256(image).hexdigest() != build["unpacked_sha256"]:
+                sys.exit(f"unpacked sha256 mismatch for {spec['key']}: {hashlib.sha256(image).hexdigest()}")
+            out.write_bytes(image)
+            print(f"exe: {out} unpacked from {packed.name} ({len(image):#x} bytes) ok")
 
 
 if __name__ == "__main__":

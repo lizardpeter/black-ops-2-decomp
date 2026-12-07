@@ -21,6 +21,7 @@ on:
       - tools/ghidra/**
       - tools/pdb/**
       - tools/fetch_originals.py
+      - tools/unpack/**
       - .github/workflows/ghidra.yml
 
 concurrency:
@@ -93,15 +94,17 @@ jobs:
             fi
           fi
       - name: Extract
-        if: steps.has.outputs.pdb == 'yes'
+        if: steps.has.outputs.pdb == 'yes' || steps.has.outputs.map == 'yes'
         run: |
+          pip install -q pefile cryptography  # cryptography: tools/unpack/xex.py, for XEX2 builds
           python3 tools/fetch_originals.py ${{ matrix.build }} /tmp/in
           map=-; [ "${{ steps.has.outputs.map }}" = yes ] && map=/tmp/in/${{ matrix.build }}.map
-          PATH="$HOME/.cargo/bin:$PATH" python3 tools/pdb/extract.py ${{ matrix.build }} /tmp/in/${{ matrix.build }}.exe /tmp/in/${{ matrix.build }}.pdb "$map"
+          pdb=-; [ "${{ steps.has.outputs.pdb }}" = yes ] && pdb=/tmp/in/${{ matrix.build }}.pdb
+          PATH="$HOME/.cargo/bin:$PATH" python3 tools/pdb/extract.py ${{ matrix.build }} /tmp/in/${{ matrix.build }}.exe "$pdb" "$map"
           mkdir -p /tmp/sym; cp -r analysis/${{ matrix.build }}/pdb analysis/${{ matrix.build }}/map /tmp/sym/ 2>/dev/null || true
           du -sh /tmp/sym/*
       - uses: actions/upload-artifact@v4
-        if: steps.has.outputs.pdb == 'yes'
+        if: steps.has.outputs.pdb == 'yes' || steps.has.outputs.map == 'yes'
         with:
           name: symbols-${{ matrix.build }}
           path: /tmp/sym
@@ -151,6 +154,7 @@ jobs:
         # a blind build (ghidra_pdb = false) gets its exe only: Ghidra's PDB analyzer searches the import folder by
         # the CodeView name on its own, so a PDB fetched beside the exe would be loaded anyway
         run: |
+          pip install -q cryptography  # tools/unpack/xex.py, for XEX2 builds
           usepdb=$(python3 -c "import tomllib; b=[b for b in tomllib.load(open('target.toml','rb'))['build'] if b['id']=='${{ matrix.build }}'][0]; print(b.get('ghidra_pdb', True))")
           if [ "$usepdb" = "True" ]; then
             python3 tools/fetch_originals.py ${{ matrix.build }} /tmp/in
@@ -176,8 +180,15 @@ jobs:
           # a build can name an extra pre-script (t6mp: InventoryOptions.java, which its committed analysis used)
           extra=$(python3 -c "import tomllib; b=[b for b in tomllib.load(open('target.toml','rb'))['build'] if b['id']=='${{ matrix.build }}'][0]; print(b.get('ghidra_prescript',''))")
           if [ -n "$extra" ]; then pdbargs=(-preScript "$extra" "${pdbargs[@]}"); fi
+          # a MAP without a PDB (the Xbox 360 clients): functions and labels from the MAP before analysis
+          if [ ! -f /tmp/in/${{ matrix.build }}.pdb ] && [ -s "$GITHUB_WORKSPACE/analysis/${{ matrix.build }}/map/publics.tsv" ]; then
+            pdbargs+=(-preScript ApplyMapNames.java "$GITHUB_WORKSPACE/analysis/${{ matrix.build }}/map/publics.tsv")
+          fi
+          # a language the PE loader has no opinion for (the Xbox 360's big-endian PowerPC, machine 0x1F2)
+          lang=$(python3 -c "import tomllib; b=[b for b in tomllib.load(open('target.toml','rb'))['build'] if b['id']=='${{ matrix.build }}'][0]; print(b.get('ghidra_processor',''))")
+          langargs=(); if [ -n "$lang" ]; then langargs=(-processor "$lang" -cspec default); fi
           /opt/ghidra/support/analyzeHeadless /tmp/proj t6 \
-            -import /tmp/in/${{ matrix.build }}.exe \
+            -import /tmp/in/${{ matrix.build }}.exe "${langargs[@]}" \
             -scriptPath tools/ghidra \
             -preScript PrepAnalysis.java \
             "${pdbargs[@]}" \
