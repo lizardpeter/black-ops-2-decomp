@@ -4,6 +4,9 @@
 //!
 //! t6zone view <exe> <zone.ff> [--type T] [--name N] [--depth D]: every asset as JSON, one per line, as
 //! tools/assets/view.py prints it (tests/assets/views_check.py compares the two).
+//!
+//! t6zone model <exe> <zone.ff> [--name N]: every model as a neutral mesh, one JSON line each, as
+//! tools/assets/xmodel.py reads it (tests/assets/test_xmodels.py compares the two).
 
 use std::sync::Arc;
 use std::time::Instant;
@@ -44,6 +47,9 @@ fn main() {
     let args: Vec<String> = std::env::args().collect();
     if args.get(1).map(String::as_str) == Some("view") {
         return view_main(&args[2..]);
+    }
+    if args.get(1).map(String::as_str) == Some("model") {
+        return model_main(&args[2..]);
     }
     if args.len() != 3 {
         eprintln!("usage: t6zone <t6mp_msstore exe> <zone.ff>\n       t6zone view <exe> <zone.ff> [--type T] [--name N] [--depth D]");
@@ -111,6 +117,23 @@ fn view_main(args: &[String]) {
     }
     for ((s, f), (size, es)) in &v.mismatches {
         eprintln!("layout mismatch: {s}.{f}: allocation of {size} bytes, element {es}");
+    }
+}
+
+fn model_main(args: &[String]) {
+    let (exe, zone_path) = match (args.first(), args.get(1)) {
+        (Some(e), Some(z)) => (e.clone(), z.clone()),
+        _ => fail("usage: t6zone model <exe> <zone.ff> [--name N]"),
+    };
+    let name = args.iter().position(|a| a == "--name").and_then(|i| args.get(i + 1)).cloned();
+    let (mut z, _, _, _) = load(&exe, &zone_path);
+    let mut v = view::View::new(&z.state, &mut z.mem);
+    let mut out = String::new();
+    for (_, _, h, _) in v.assets(Some("xmodel"), name.as_deref()) {
+        let m = t6zone::xmodel::Model::new(&mut v, h).read();
+        out.clear();
+        m.to_json(&mut out);
+        println!("{out}");
     }
 }
 

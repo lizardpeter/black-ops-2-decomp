@@ -48,8 +48,8 @@ Types with no Store loader can't occur in a Store zone.
 | 1 | `physpreset` | `PhysPreset` | 0x54 / 0x60 | 1401FC470 | 204 in 51 zones | yes | |
 | 2 | `physconstraints` | `PhysConstraints` | 0xa88 / 0xc90 | 1401FC7D0 | 5 in 5 zones | yes | |
 | 3 | `destructibledef` | `DestructibleDef` | 0x18 / 0x30 | 140204160 | 176 in 42 zones | yes | |
-| 4 | `xanim` | `XAnimParts` | 0x68 / 0x98 | 1401F9B40 | 51448 in 110 zones | yes | |
-| 5 | `xmodel` | `XModel` | 0xf8 / 0x140 | 1401FD3B0 | 32672 in 133 zones | yes | |
+| 4 | `xanim` | `XAnimParts` | 0x68 / 0x98 | 1401F9B40 | 51448 in 110 zones | yes | delta parts ([animations](assets/animations.md)) |
+| 5 | `xmodel` | `XModel` | 0xf8 / 0x140 | 1401FD3B0 | 32672 in 133 zones | yes | mesh, bones, skinning ([models](assets/models.md)) |
 | 6 | `material` | `Material` | 0x70 / 0x88 | 1401FBEE0 | 10255 in 101 zones | yes | runtime use, partly ([rendering](assets/rendering.md)) |
 | 7 | `techset` | `MaterialTechniqueSet` | 0x98 / 0x130 | 1401FBA80 | 15371 in 142 zones | yes | runtime use, partly ([rendering](assets/rendering.md)) |
 | 8 | `image` | `GfxImage` | 0x50 / 0x68 | 1401FB200 | 786 in 93 zones | yes | |
@@ -131,3 +131,9 @@ Types with no Store loader can't occur in a Store zone.
 6. **Collision and surfaces:** clip map meaning, surface types, penetration.
 7. **Scripts:** GSC bytecode (`scriptparsetree`).
 8. **Images in `base.ipak`** and the streamed data.
+
+## Done since, by kind
+
+- **Models** ([models](assets/models.md)): bones (hierarchy, local values, base pose rebuilt as the game does and
+  checked against the stored one), levels of detail, vertices, triangles and skin weights (rigid and weighted), with
+  every rule from the server's renderer and model code; `tools/assets/xmodel.py` and `t6zone model`, identical in CI.

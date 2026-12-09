@@ -253,6 +253,15 @@ impl<'z> View<'z> {
         self.value(t, h, depth, None)
     }
 
+    /// The name of the asset whose header is at p: a header this load linked, or a name the zone only gives
+    /// (DB_FindXAssetHeader's placeholder); None for anything else.
+    pub fn asset_ref_name(&mut self, kind: &str, p: u64) -> Option<String> {
+        if self.headers.contains_key(&p) {
+            return self.asset_name(kind, p);
+        }
+        self.placeholders.get(&p).map(|(_, n)| n.clone())
+    }
+
     // --- values ---
     /// The n elements of type t at p (for an array the views describe instead of reading).
     pub fn elements(&mut self, t: u16, p: u64, n: u64, depth: i64) -> Vec<Value> {
