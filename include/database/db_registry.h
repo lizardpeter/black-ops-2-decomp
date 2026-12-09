@@ -10,9 +10,23 @@ enum XAssetType : int
 
 struct Font_s;
 
+// A text or binary file loaded from a fastfile (Lua scripts, configs, ...)
+struct RawFile
+{
+	const char *name;
+	int len;
+	const char *buffer;
+};
+#ifdef T6_STORE
+static_assert(sizeof(RawFile) == 0x18 && __builtin_offsetof(RawFile, buffer) == 0x10, "RawFile");
+#else
+static_assert(sizeof(RawFile) == 0xC && __builtin_offsetof(RawFile, buffer) == 0x8, "RawFile");
+#endif
+
 union XAssetHeader
 {
 	Font_s *font;
+	RawFile *rawfile;
 	void *data;
 };
 
