@@ -127,11 +127,48 @@ size 50, fire time 80 ms and damage 35/33/33/22/22/18 by range, with its view mo
 - An empty array's pointer is only where the stream was, so it is `[]` and marks nothing as seen (it used to hide
   the next array at the same address as a `ref`).
 
+## The generated readers: Python, and Rust for Forge
+
+As in MW2019 (its docs/assets/loader-translation.md, "The generated reader" and "The Rust reader"), the same typed
+reading of the C is also written out once as source, ported from that repo with two BO2 changes: Ghidra's stack locals
+sit at their own offsets (`compiler.frame_layout`, above), and what the C model cannot express is generated to fail
+only if it runs, as compiler.py compiles it (Load_Stream's `case 7` reads a jump table as data; block 7 never
+allocates).
+
+- `tools/assets/loaders/generate.py` writes **analysis/t6mp_msstore/assets/loaders_gen.py**: the 219 functions
+  reachable from what load.py calls (DB_LoadXFile's tail: the stream stack, Load_Stream, the script strings, the
+  dependency strings, Load_XAssetHeader) inside the translated ranges, none left untranslated. Calls to the
+  stand-ins go through a hook table by address, and by name for the imports (locks, waits, qsort). `load.py` now
+  uses it by default (`ZoneLoad(..., generated=False)` keeps the closures): the four CI zones load in 17 s instead
+  of 47.
+- `tools/assets/loaders/generate_rust.py` writes **analysis/t6mp_msstore/assets/loaders_gen.rs**, the same functions
+  as Rust, value for value the same as the Python (integers i128, floats f64), with stand_ins.py's addresses and the
+  asset type names as constants. **`tools/assets/rust/t6zone`** is the hand-written rest, the crate the Forge
+  importer copies with the generated file: `fastfile.rs` (the `TAffu100` container, fastfile.py), `pe.rs` (the exe
+  mapped at its base), `rt.rs` (runtime.py and load.py's WatchedMem) and `zone.rs` (load.py: DB_LoadXFile's tail
+  and every stand-in, with the asset list, linked headers, script strings, missing names, allocations and the
+  loader-measured field sizes the views count elements by). `t6zone <exe> <zone.ff>` loads one zone.
+- **Strings the reference places at compile time.** compiler.py places a function's string constants when it
+  compiles the function, even in a call whose arguments the generated code drops (an untranslated callee:
+  Com_PrintError's message in 14073BCA0). The generators record which, by compiling each function with compiler.py,
+  and place the same ones on the function's first call, so even that page matches.
+
+`tests/assets/loaders_gen_check.py` (CI: check.yml) loads each zone with the closures, the generated Python and the
+Rust reader, and requires the same bytes read, blocks used, assets, linked headers, script strings, field sizes,
+allocations and missing names (Python), and the same CRC-32 of every 64 KiB memory page the load touched (all
+three). It also fails if the committed generated files are not what the generators write now. On the four CI zones
+every page agrees; so do `common_mp` (206 MB, 6,089 assets: about 23 s in Python, 4 s in Rust with the
+page dump) and `patch_mp`, checked once by hand. The closures themselves are held to the zones by
+tests/assets/test_loaders.py.
+
 ## Status
 
 - Pipeline inputs, the compiler, the driver and the end-to-end check: done.
 - Named views with loader-measured counts: done, checked on four zones in CI; every layout difference found is
   explained from the Store loaders.
 - EmblemSet: named (the loader's PDB variant), checked against the Store loader in CI; no uploaded zone holds one.
-- Next: a Rust port of the readers for the importer.
-- Generated Python source (MW2019's `generate.py`) and the byte-for-byte emulator check: not ported.
+- Generated Python and Rust readers: done, identical to the closures page for page in CI. The Rust crate loads a
+  zone into memory exactly as the game's loaders lay it out; the views (view.py) are not ported to Rust yet.
+- Next: the views in Rust (named fields at the Store's offsets, from layout.py, as generated tables), then the
+  per-kind readers on top for the importer: models, animations, materials, images, maps.
+- The byte-for-byte emulator check against the exe's own loaders (MW2019's loaders_check.py): not ported.

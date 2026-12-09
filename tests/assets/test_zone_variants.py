@@ -57,8 +57,8 @@ def main():
         ptr = int(mp.group(1), 16)
         mc = re.search(rf'\((?:uint|int) \*\)\({HDR} \+ (0x[0-9a-f]+|\d+)\)', blk)
         count = int(mc.group(1), 0)
-        ml = re.search(r"FUN_140218530\('\\x01',\w+,(?:\w+ \* 0x([0-9a-f]+)|\w+ << (\d+)|\*piVar1 \* (0x[0-9a-f]+|\d+))\)",
-                       blk)
+        ml = re.search(r"FUN_140218530\('\\x01',\w+,"
+                       r"(?:\w+ \* 0x([0-9a-f]+)|\w+ << (\d+)|\*piVar1 \* (0x[0-9a-f]+|\d+))\)", blk)
         if ml.group(1):
             elem = int(ml.group(1), 16)
         elif ml.group(2):

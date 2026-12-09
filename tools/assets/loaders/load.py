@@ -4,9 +4,11 @@
     python3 tools/assets/loaders/load.py <t6mp_msstore exe> <zone.ff> [...]
 
 Everything that reads the zone is t6mp_msstore's code as Ghidra decompiled it (analysis/t6mp_msstore/pseudocode), run
-with the decompiler's types by compiler.py; only the stand-ins in stand_ins.py are Python. Memory starts zeroed: the
-blocks are allocated at stand_ins.BLOCKS, the exe's globals at their own addresses. The exe image backs memory, as
-mapped at its base: the loaders read tables from it (e.g. the asset-name functions at 1408E7840).
+with the decompiler's types: by default as the generated reader (analysis/t6mp_msstore/assets/loaders_gen.py, written
+by generate.py), or with generated=False as closures compiled at run time by compiler.py, the reference the generated
+reader is checked against (tests/assets/loaders_gen_check.py). Only the stand-ins in stand_ins.py are Python. Memory
+starts zeroed: the blocks are allocated at stand_ins.BLOCKS, the exe's globals at their own addresses. The exe image
+backs memory, as mapped at its base: the loaders read tables from it (e.g. the asset-name functions at 1408E7840).
 """
 import struct
 import sys
@@ -17,15 +19,23 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import stand_ins as S  # noqa: E402
 from c_model import Mem  # noqa: E402
 from compiler import Machine  # noqa: E402
+from runtime import Runtime, Untranslated  # noqa: E402
 from source import pseudocode, recorded_types  # noqa: E402
 import fastfile  # noqa: E402  (tools/assets/fastfile.py)
 from zone import ASSET_TYPES  # noqa: E402
 
 _SOURCE = None
+_GENERATED = None
+GENERATED = Path(__file__).resolve().parents[3] / 'analysis' / 't6mp_msstore' / 'assets' / 'loaders_gen.py'
 
 
-class Untranslated(RuntimeError):
-    pass
+def generated_module():
+    """A fresh instance of the generated reader (it binds one runtime at a time)."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location('loaders_gen', GENERATED)
+    gen = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(gen)
+    return gen
 
 
 class WatchedMem(Mem):
@@ -67,11 +77,10 @@ def image(path):
 
 
 class ZoneLoad:
-    def __init__(self, data, backing=None):
+    def __init__(self, data, backing=None, generated=True):
         global _SOURCE
-        if _SOURCE is None:
+        if _SOURCE is None and not generated:
             _SOURCE = (pseudocode(), recorded_types())
-        src, rec = _SOURCE
         self.mem = WatchedMem(backing)
         # pointer field address -> bytes the loaders loaded for it (zero for an empty array); how many elements a
         # pointer has (tools/assets/view.py). Fields inside a header are moved to its pool copy when it is linked.
@@ -97,6 +106,14 @@ class ZoneLoad:
         for n in S.NO_OPS:
             hooks[n] = lambda M, a: 0
 
+        if generated:
+            gen = generated_module()
+            self.M = Runtime(self.mem, gen.FUNCS, hooks)
+            gen.bind(self.M, hooks)
+            self._direct = lambda va, args: gen.FUNCS[va](*args)
+            return
+        src, rec = _SOURCE
+
         def translated(va):
             return va in S.TRANSLATED_OUTSIDE or any(a <= va < b for a, b in S.TRANSLATED_RANGES)
         self.M = Machine(self.mem, lambda va: src.get(va) if translated(va) else None, hooks, rec)
@@ -107,6 +124,7 @@ class ZoneLoad:
                 raise Untranslated(f'{va:X} is outside the translated loaders and has no stand-in (stand_ins.py)')
             return func(va)
         self.M.func = checked
+        self._direct = lambda va, args: checked(va).run(args)
 
     # --- stand-ins ---
     def _read(self, M, args):
@@ -127,7 +145,7 @@ class ZoneLoad:
             field = self.mem.last_store.get(ptr)
             if field is not None:
                 self.field_sizes[field] = size
-        return M.func(S.LOAD_STREAM).run(args)
+        return self._direct(S.LOAD_STREAM, args)
 
     def _read_string(self, M, args):
         dst = self._r(args[0], '<Q')[0]
