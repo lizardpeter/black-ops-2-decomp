@@ -58,6 +58,9 @@ def parse_decl(decl):
     m = re.match(r"(.*\S)\s*:\s*(\d+)$", decl)
     if m and not decl.rstrip().endswith("::"):
         decl, bits = m.group(1), int(m.group(2))
+    ap = re.match(r"(.+?)\(\s*(\*+)\s*(\w+)\s*\)\s*((?:\[\d+\])+)$", decl)  # pointer to an array: `T (*p)[3]`
+    if ap:
+        return ap.group(1).strip() + ap.group(2), ap.group(3), [], bits
     fp = re.match(r"(.+?)\(\s*\*\s*(\w+)\s*((?:\[\d+\])*)\)\s*\(.*\)$", decl)  # function pointer (or array of)
     if fp:
         return "void*", fp.group(2), [int(d) for d in re.findall(r"\[(\d+)\]", fp.group(3))], bits
@@ -92,7 +95,6 @@ def parse(path):
             continue
         if s == "};":
             done = stack.pop()
-            fix_array_pointers(done)
             if not stack:
                 aggs.setdefault(done.name, done)
             continue
@@ -102,17 +104,6 @@ def parse(path):
         elif s.startswith("virtual "):
             stack[0].virtual = True
     return aggs, enums
-
-
-def fix_array_pointers(a):
-    """resymc prints a pointer to an array (`T (*p)[16]`) as an array of pointers (`T* p[16]`): where the next
-    member starts one x86 pointer later, it is the pointer (bgs_t.scriptmoveranim_trees)."""
-    if a.kind == "union":
-        return
-    ms = [m for m in a.members if isinstance(m, Member)]
-    for m, n in zip(ms, ms[1:]):
-        if m.dims and "*" in m.type and n.x86 - m.x86 == 4:
-            m.dims = []
 
 
 class Layout:

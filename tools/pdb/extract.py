@@ -21,7 +21,8 @@ Writes:
   analysis/<build>/pdb/locals.tsv      parameter/local names and types per function, as Ghidra stack offsets
   analysis/<build>/pdb/statics.tsv     file- and function-static data: source file, scope, name, va, type
   analysis/<build>/pdb/types.h         every PDB type as C++ with offsets and sizes (resymc), independent of Ghidra;
-                                       negative enumerators corrected from llvm-pdbutil (resymc prints -1 as 0xff)
+                                       negative enumerators corrected from llvm-pdbutil (resymc prints -1 as 0xff),
+                                       and pointers to arrays written as such (resymc prints `T (*p)[3]` as `T* p[3]`)
   analysis/<build>/pdb/types-errors.txt  types resymc could not rebuild
   analysis/<build>/pdb/type-variants.txt  structs the PDB defines more than once with different layouts (translation
                                        units built with different limits, e.g. DxGlobals' display-mode table):
@@ -380,6 +381,62 @@ def fix_enum_values(text: str, types_dump: str) -> str:
     return "\n".join(out)
 
 
+def array_pointer_members(types_dump: str) -> dict:
+    """{(struct name, sizeof, member): pointer levels} of every member whose type is a pointer to an array (or a
+    pointer to one: libjpeg's JBLOCKARRAY), from `llvm-pdbutil dump -types` (through const/volatile modifiers)."""
+    recs = parse_type_records(types_dump)
+
+    def referent(ti):
+        return int(re.search(r"referent ?[:=] ?(0x[0-9A-F]+)", " ".join(recs[ti][2])).group(1), 16)
+
+    def to_array(ti):
+        """How many pointers lead from ti to an array (0: it isn't a pointer to one)."""
+        levels = 0
+        while ti in recs and recs[ti][0] in ("LF_POINTER", "LF_MODIFIER"):
+            levels += recs[ti][0] == "LF_POINTER"
+            ti = referent(ti)
+        return levels if ti in recs and recs[ti][0] == "LF_ARRAY" else 0
+    owners = {}
+    for ti, (leaf, name, detail) in recs.items():
+        if leaf in ("LF_STRUCTURE", "LF_CLASS", "LF_UNION") and name:
+            m = re.search(r"field list: (0x[0-9A-F]+).*sizeof (\d+)", " ".join(detail))
+            if m:
+                owners.setdefault(int(m.group(1), 16), set()).add((name, int(m.group(2))))
+    out = {}
+    for ti, (leaf, _, detail) in recs.items():
+        if leaf != "LF_FIELDLIST" or ti not in owners:
+            continue
+        for line in detail:
+            m = re.match(r"- LF_MEMBER \[name = `([^`]*)`, Type = (0x[0-9A-F]+)", line)
+            levels = to_array(int(m.group(2), 16)) if m else 0
+            if levels:
+                out.update({(name, size, m.group(1)): levels for name, size in owners[ti]})
+    return out
+
+
+def fix_array_pointers(text: str, types_dump: str) -> str:
+    """resymc prints a pointer to an array as an array of pointers: `unsigned char (*_1)[3]` (4 bytes on x86) as
+    `unsigned char* _1[3]` (12), in XAnimDynamicFrames, XAnimPartQuatFrames, bgs_t.scriptmoveranim_trees and more;
+    and `int16_t (**mem_buffer)[64]` as `int16_t** mem_buffer[64]`. Write each member the PDB types as a pointer
+    (to a pointer...) to an array in C's form: the pointers it has, taken from the stars resymc put before it."""
+    members = array_pointer_members(types_dump)
+    out, owner = [], None
+    for line in text.split("\n"):
+        h = re.match(r"(?:struct|union|class) (.+?)(?: : .+?)? \{ /\* Size=(0x[0-9a-f]+) \*/$", line)
+        if h:
+            owner = (h.group(1), int(h.group(2), 16))
+        elif line.startswith("};"):
+            owner = None
+        elif owner is not None:
+            m = re.match(r"(\s*/\* 0x[0-9a-f]+ \*/ )(.*?)(\**)\s*(\w+)((?:\[\d+\])+);$", line)
+            levels = members.get((*owner, m.group(4))) if m else None
+            if levels and len(m.group(3)) >= levels:
+                base = (m.group(2) + m.group(3)[levels:]).rstrip()
+                line = f"{m.group(1)}{base} ({'*' * levels}{m.group(4)}){m.group(5)};"
+        out.append(line)
+    return "\n".join(out)
+
+
 def extract_types(out, pdb):
     """All types as C++ from resymc: complete even where Ghidra's PDB loader gives up on a deep struct."""
     res = subprocess.run(["resymc", "dump-all", "-s", "-x", "-f", "portable", str(pdb), str(out / "pdb" / "types.h")],
@@ -394,7 +451,8 @@ def extract_types(out, pdb):
                   if re.fullmatch(r"(struct|union|enum|class) [^{]+;", l)})
     defs = sorted({"\n".join(l for l in c.splitlines() if l not in fwd) for c in chunks} - {""})
     text = "\n".join(fwd) + "\n\n" + "\n\n".join(defs) + "\n"
-    path.write_text(fix_enum_values(text, pdbutil("dump", "-types", str(pdb))))
+    types_dump = pdbutil("dump", "-types", str(pdb))
+    path.write_text(fix_array_pointers(fix_enum_values(text, types_dump), types_dump))
     errors = sorted(line.split("] ", 1)[-1] for line in res.stderr.splitlines() if "ERROR" in line)
     (out / "pdb" / "types-errors.txt").write_text("".join(e + "\n" for e in errors))
     return len(errors)

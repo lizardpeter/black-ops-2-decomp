@@ -1,0 +1,4 @@
+role	file	sha256
+exe	CoDMPServer_s_PC.exe	229904e2cd94cb8b12ff547edc2e51cb89ac5218780e6a747573d0075fa5a612
+pdb	CoDMPServer_s_PC.pdb	6fba421607a34d581453bf193f4a6b14c40cea2691598d67fff224ca45627fd5
+map	CoDMPServer_s_PC.map	1a8e8058d90b2d9819497b971c1dc65c19dd18f0052cbf13bb50c5e61ea12a31

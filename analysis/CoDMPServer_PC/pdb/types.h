@@ -8289,7 +8289,7 @@ class bdFastArray<bdSecurityID> { /* Size=0xc */
 };
 
 class bdFastArray<char [64]> { /* Size=0xc */
-  /* 0x0000 */ char* m_data[64];
+  /* 0x0000 */ char (*m_data)[64];
   /* 0x0004 */ uint32_t m_capacity;
   /* 0x0008 */ uint32_t m_size;
   
@@ -57405,11 +57405,11 @@ struct IKState { /* Size=0xf90 */
   /* 0x0270 */ vec4_t leftHandFromRightHandMat[4];
   /* 0x02b0 */ vec4_t entityXform[4];
   /* 0x02f0 */ vec4_t entityLegsXform[4];
-  /* 0x0330 */ vec4_t* matArrayPreIK[4];
-  /* 0x0334 */ vec4_t* matArrayPostIK[4];
-  /* 0x0338 */ vec4_t* matArrayXforms[4];
-  /* 0x033c */ vec4_t* matArrayCache[4];
-  /* 0x0340 */ vec4_t* matArrayCachePre[4];
+  /* 0x0330 */ vec4_t (*matArrayPreIK)[4];
+  /* 0x0334 */ vec4_t (*matArrayPostIK)[4];
+  /* 0x0338 */ vec4_t (*matArrayXforms)[4];
+  /* 0x033c */ vec4_t (*matArrayCache)[4];
+  /* 0x0340 */ vec4_t (*matArrayCachePre)[4];
   /* 0x0344 */ int32_t cacheActive;
   /* 0x0348 */ vec3_t rootOffset;
   /* 0x0354 */ vec4_t rootQuat;
@@ -61738,7 +61738,7 @@ struct Residue { /* Size=0x18 */
   /* 0x000c */ unsigned char classifications;
   /* 0x000d */ unsigned char classbook;
   /* 0x0010 */ unsigned char** classdata;
-  /* 0x0014 */ int16_t* residue_books[8];
+  /* 0x0014 */ int16_t (*residue_books)[8];
 };
 
 struct ResultCache { /* Size=0x814 */
@@ -63925,7 +63925,7 @@ struct SpeexSBMode { /* Size=0xac */
   /* 0x0048 */ int32_t defaultSubmode;
   /* 0x004c */ int32_t low_quality_map[11];
   /* 0x0078 */ int32_t quality_map[11];
-  /* 0x00a4 */ const float* vbr_thresh[11];
+  /* 0x00a4 */ const float (*vbr_thresh)[11];
   /* 0x00a8 */ int32_t nb_modes;
 };
 
@@ -66434,12 +66434,12 @@ struct XAnimDeltaPartQuat2 { /* Size=0xc */
 };
 
 struct XAnimDeltaPartQuatDataFrames { /* Size=0x8 */
-  /* 0x0000 */ int16_t* frames[4];
+  /* 0x0000 */ int16_t (*frames)[4];
   /* 0x0004 */ XAnimDynamicIndices indices;
 };
 
 struct XAnimDeltaPartQuatDataFrames2 { /* Size=0x8 */
-  /* 0x0000 */ int16_t* frames[2];
+  /* 0x0000 */ int16_t (*frames)[2];
   /* 0x0004 */ XAnimDynamicIndices indices;
 };
 
@@ -73632,7 +73632,7 @@ struct bgs_clientfieldapi_t { /* Size=0x10 */
 struct bgs_t { /* Size=0x12fc8 */
   /* 0x0000 */ bgsAnim_s* animData;
   /* 0x0004 */ bgsClientFields_s* clientFields;
-  /* 0x0008 */ scr_animtree_t* scriptmoveranim_trees[16];
+  /* 0x0008 */ scr_animtree_t (*scriptmoveranim_trees)[16];
   /* 0x000c */ uint32_t* scriptmoveranim_tree_count;
   /* 0x0010 */ int32_t time;
   /* 0x0014 */ int32_t latestSnapshotTime;
@@ -79572,7 +79572,7 @@ struct jpeg_decompress_struct { /* Size=0x1b8 */
   /* 0x0088 */ uint32_t input_iMCU_row;
   /* 0x008c */ int32_t output_scan_number;
   /* 0x0090 */ uint32_t output_iMCU_row;
-  /* 0x0094 */ int32_t* coef_bits[64];
+  /* 0x0094 */ int32_t (*coef_bits)[64];
   /* 0x0098 */ JQUANT_TBL* quant_tbl_ptrs[4];
   /* 0x00a8 */ JHUFF_TBL* dc_huff_tbl_ptrs[4];
   /* 0x00b8 */ JHUFF_TBL* ac_huff_tbl_ptrs[4];
@@ -80013,7 +80013,7 @@ struct jsonWriter { /* Size=0x20 */
 };
 
 struct jvirt_barray_control { /* Size=0x78 */
-  /* 0x0000 */ int16_t** mem_buffer[64];
+  /* 0x0000 */ int16_t (**mem_buffer)[64];
   /* 0x0004 */ uint32_t rows_in_array;
   /* 0x0008 */ uint32_t blocksperrow;
   /* 0x000c */ uint32_t maxaccess;
@@ -88403,8 +88403,8 @@ union XAnimDeltaPartQuatData2 { /* Size=0x8 */
 };
 
 union XAnimDynamicFrames { /* Size=0x4 */
-  /* 0x0000 */ unsigned char* _1[3];
-  /* 0x0000 */ uint16_t* _2[3];
+  /* 0x0000 */ unsigned char (*_1)[3];
+  /* 0x0000 */ uint16_t (*_2)[3];
 };
 
 union XAnimDynamicIndices { /* Size=0x2 */
@@ -88425,8 +88425,8 @@ union XAnimPartQuatData { /* Size=0x8 */
 };
 
 union XAnimPartQuatFrames { /* Size=0x4 */
-  /* 0x0000 */ int16_t* frames[4];
-  /* 0x0000 */ int16_t* frames2[2];
+  /* 0x0000 */ int16_t (*frames)[4];
+  /* 0x0000 */ int16_t (*frames2)[2];
 };
 
 union XAnimPartTransData { /* Size=0x20 */

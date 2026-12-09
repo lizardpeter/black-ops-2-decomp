@@ -122,7 +122,9 @@ Types with no Store loader can't occur in a Store zone.
    spread, recoil, the movement scales, and the movement and weapon dvar defaults compared between server and Store
    (`tools/assets/dvars.py`: 229 the same). Left: confirming the rules on the Store's own functions, fire timing
    beyond the fire time, melee and penetration.
-3. **Animations:** how xanims are chosen, blended and played (notetracks, deltas), beyond the stored tracks.
+3. **Animations: started** ([animations](assets/animations.md)): the root-motion (delta) parts decoded, translation
+   and rotation, as the loaders lay them out. Left: how xanims are chosen, blended and played (notetracks), the
+   per-bone data, and the formulas that turn stored values into positions and rotations.
 4. **Sound:** alias parameters and the `.sabs`/`.sabl` banks.
 5. **Effects:** what effect elements do at runtime.
 6. **Collision and surfaces:** clip map meaning, surface types, penetration.

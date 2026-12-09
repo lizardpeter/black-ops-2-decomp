@@ -211,6 +211,18 @@ class Layouts:
         m = re.match(r'(.*?)\s*:\s*(\d+)$', text)
         if m:
             text, bits = m.group(1), int(m.group(2))
+        m = re.match(r'(.+?)\(\s*(\*+)\s*(\w+)\s*\)\s*((?:\[\d+\])+)$', text)
+        if m:       # a pointer (to a pointer...) to an array, `T (*p)[3]` (pdb/extract.py writes it so)
+            t = self.decl(f'{m.group(1).strip()} _{m.group(4)}')[1]
+            for _ in m.group(2):
+                t = ('ptr', t)
+            return m.group(3), t, bits
+        m = re.match(r'(.+?)\(\s*\*\s*(\w+)\s*((?:\[\d+\])*)\)\s*\(.*\)$', text)
+        if m:       # a function pointer (or an array of them): a code address
+            t = ('ptr', ('void',))
+            for d in reversed([int(d) for d in re.findall(r'\[(\d+)\]', m.group(3))]):
+                t = ('array', t, d)
+            return m.group(2), t, bits
         dims = [int(d) for d in re.findall(r'\[(\d+)\]', text)]
         text = re.sub(r'\[\d+\]', '', text).strip()
         m = re.match(r'(.*?)([\w]+)$', text)

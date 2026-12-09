@@ -1848,7 +1848,7 @@ RegisteredUser	struct	18	18	8	8	1	ok
 RegistrationNode	struct	10	10	4	8	1	ok
 ReliableCommands	struct	420C	4410	8	8	1	ok
 Replicator	class	2C	58	8	8	1	ok
-Residue	struct	18			8	1	x86 mismatch
+Residue	struct	18	20	8	8	1	ok
 ResultCache	struct	814	814	4	8	1	ok
 RopeGenerateVertsCmd	struct	38	40	8	8	1	ok
 RopeRenderInfo	struct	D84	1508	8	8	1	ok
@@ -2255,7 +2255,7 @@ XAnimDeltaPartQuatData	union	8	10	8	8	1	ok
 XAnimDeltaPartQuatData2	union	8	10	8	8	1	ok
 XAnimDeltaPartQuatDataFrames	struct	8	10	8	8	1	ok
 XAnimDeltaPartQuatDataFrames2	struct	8	10	8	8	1	ok
-XAnimDynamicFrames	union	4			8	1	x86 mismatch
+XAnimDynamicFrames	union	4	8	8	8	1	ok
 XAnimDynamicIndices	union	2	2	2	8	1	ok
 XAnimEntry	struct	10	18	8	8	1	ok
 XAnimFrameData	struct	19A0	1C20	16	8	1	ok
@@ -2264,14 +2264,14 @@ XAnimInfo	struct	40	50	8	8	1	ok
 XAnimNotifyInfo	struct	8	8	4	8	1	ok
 XAnimParam	struct	14	14	4	8	1	ok
 XAnimParent	struct	4	4	2	8	1	ok
-XAnimPartQuat	struct	C			8	1	x86 mismatch
-XAnimPartQuatData	union	8			8	1	x86 mismatch
-XAnimPartQuatDataFrames	struct	8			8	1	x86 mismatch
-XAnimPartQuatFrames	union	4			8	1	x86 mismatch
+XAnimPartQuat	struct	C	18	8	8	1	ok
+XAnimPartQuatData	union	8	10	8	8	1	ok
+XAnimPartQuatDataFrames	struct	8	10	8	8	1	ok
+XAnimPartQuatFrames	union	4	8	8	8	1	ok
 XAnimPartQuatPtr	struct	8	10	8	8	1	ok
-XAnimPartTrans	struct	24			8	1	x86 mismatch
-XAnimPartTransData	union	20			8	1	x86 mismatch
-XAnimPartTransFrames	struct	20			8	1	x86 mismatch
+XAnimPartTrans	struct	24	30	8	8	1	ok
+XAnimPartTransData	union	20	28	8	8	1	ok
+XAnimPartTransFrames	struct	20	28	8	8	1	ok
 XAnimPartTransPtr	struct	8	10	8	8	1	ok
 XAnimParts	struct	68	98	8	8	1	ok
 XAnimRootAdjustMat	struct	20	20	4	8	1	ok

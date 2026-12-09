@@ -74,6 +74,7 @@ class View:
         self.mismatches = {}      # (struct, field) -> [allocation size, element size]
         self.inline_limit = 1 << 16   # arrays larger than this many bytes are described, not read
         self.seen = set()
+        self.numframes = 0            # the XAnimParts being viewed: its delta parts' index width depends on it
 
     # --- memory ---
     def rd(self, a, n):
@@ -129,7 +130,21 @@ class View:
 
     def asset(self, kind, h, depth=64):
         self.seen = {(h, ('struct', HEADER_STRUCTS[kind]))}
+        if kind == 'xanim':
+            self.numframes = self.value(*self.field('XAnimParts', 'numframes', h), 0)
         return self.value(('struct', HEADER_STRUCTS[kind]), h, depth, root=True)
+
+    def field(self, struct, name, a):
+        """(type, address) of a named field of the struct at a."""
+        f = next(f for f in self.L.struct(struct).fields if f.name == name)
+        return f.type, a + f.offset
+
+    def array(self, t, p, n, depth):
+        """n elements of type t at p, read, or described when large (as pointer() does)."""
+        if depth <= 0 or n * self.L.sizeof(t) > self.inline_limit:
+            return {'at': f'{p:X}', 'count': n, 'type': type_name(t)}
+        es = self.L.sizeof(t)
+        return [self.value(t, p + i * es, depth - 1) for i in range(n)]
 
     # --- values ---
     def elements(self, t, p, n, depth=64):
@@ -201,6 +216,12 @@ class View:
         if p in self.placeholders:
             kind, name = self.placeholders[p]
             return {'asset': kind, 'name': name, 'missing': True}
+        special = SPECIAL_POINTERS.get(t[1]) if t[0] == 'struct' else None
+        if special is not None:
+            if (p, t) in self.seen:
+                return {'ref': f'{p:X}'}
+            self.seen.add((p, t))
+            return special(self, p, depth - 1)
         # how much the loaders loaded for this field; else the allocation that starts or holds p
         size = self.z.field_sizes.get(at)
         if size is None:
@@ -278,6 +299,61 @@ def pathnode_tree(v, a, depth):
 
 
 SPECIAL = {'FxElemDef': fx_elem_def, 'pathnode_tree_t': pathnode_tree}
+
+
+# Variable-length animation parts. Each is loaded as its header, then the union `u` in place after it, chosen by the
+# header's size, then (for frames) the indices in place after the frames struct: one per frame, size + 1 of them,
+# uint16 when the animation has more than 255 frames, else bytes. Their headers are read by an inlined Load_Stream,
+# which no stand-in sees, so the views cannot size these pointers from the loads; they read them as the loaders do.
+def anim_indices(v, a, n, depth):
+    t = ('int', 2, False) if v.numframes > 0xFF else ('int', 1, False)
+    return v.array(t, a, n, depth)
+
+
+def anim_part_trans(v, p, depth):
+    """XAnimPartTrans, as Load_XAnimPartTrans 1401F9770 loads it (server 0053A380): `size` 0 holds one frame0
+    (vec3); otherwise XAnimPartTransFrames (1401F9670, server 0053A2D0): mins and size, the indices in place, and
+    the frames (Load_XAnimDynamicFrames, server 0053A200): size + 1 frames of three bytes when smallTrans, else of
+    three uint16."""
+    st, (tt, ut) = 'XAnimPartTrans', v.field('XAnimPartTrans', 'u', p)
+    size = v.value(*v.field(st, 'size', p), depth)
+    small = v.value(*v.field(st, 'smallTrans', p), depth)
+    out = {'size': size, 'smallTrans': small}
+    if size == 0:
+        out['u'] = {'frame0': v.value(('struct', 'vec3_t'), ut, depth)}
+        return out
+    fs = 'XAnimPartTransFrames'
+    frames = {'mins': v.value(*v.field(fs, 'mins', ut), depth), 'size': v.value(*v.field(fs, 'size', ut), depth)}
+    ft, fa = v.field(fs, 'frames', ut)
+    fp = v.u64(fa)
+    elem = ('array', ('int', 1, False) if small else ('int', 2, False), 3)
+    frames['frames'] = v.array(elem, fp, size + 1, depth) if fp else None
+    frames['indices'] = anim_indices(v, v.field(fs, 'indices', ut)[1], size + 1, depth)
+    out['u'] = {'frames': frames}
+    return out
+
+
+def anim_delta_quat(header, frames_struct, width):
+    """XAnimDeltaPartQuat (Load_XAnimDeltaPartQuat 1401F9440, server 0053A010) and XAnimDeltaPartQuat2 (server
+    00539D40): `size` 0 holds one frame0 of `width` int16; otherwise the frames struct (server 00539F30 and
+    00539C60): the indices in place, then size + 1 frames of `width` int16."""
+    def read(v, p, depth):
+        size = v.value(*v.field(header, 'size', p), depth)
+        ut = v.field(header, 'u', p)[1]
+        if size == 0:
+            return {'size': 0, 'u': {'frame0': v.value(('array', ('int', 2, True), width), ut, depth)}}
+        fp = v.u64(v.field(frames_struct, 'frames', ut)[1])
+        return {'size': size, 'u': {'frames': {
+            'frames': v.array(('array', ('int', 2, True), width), fp, size + 1, depth) if fp else None,
+            'indices': anim_indices(v, v.field(frames_struct, 'indices', ut)[1], size + 1, depth)}}}
+    return read
+
+
+SPECIAL_POINTERS = {
+    'XAnimPartTrans': anim_part_trans,
+    'XAnimDeltaPartQuat': anim_delta_quat('XAnimDeltaPartQuat', 'XAnimDeltaPartQuatDataFrames', 4),
+    'XAnimDeltaPartQuat2': anim_delta_quat('XAnimDeltaPartQuat2', 'XAnimDeltaPartQuatDataFrames2', 2),
+}
 
 
 def main():

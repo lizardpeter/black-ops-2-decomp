@@ -13211,6 +13211,7 @@ XAnimPartQuatData	frame0	0	0
 XAnimPartQuatData	frame02	0	0
 XAnimPartQuatData	frames	0	0
 XAnimPartQuatDataFrames	u	0	0
+XAnimPartQuatDataFrames	indices	4	8
 XAnimPartQuatFrames	frames	0	0
 XAnimPartQuatFrames	frames2	0	0
 XAnimPartQuatPtr	quat	0	0
@@ -13223,6 +13224,7 @@ XAnimPartTransData	frames	0	0
 XAnimPartTransFrames	mins	0	0
 XAnimPartTransFrames	size	C	C
 XAnimPartTransFrames	frames	18	18
+XAnimPartTransFrames	indices	1C	20
 XAnimPartTransPtr	trans	0	0
 XAnimPartTransPtr	partIndex	4	8
 XAnimParts	name	0	0

@@ -78,6 +78,16 @@ ported yet; the end-to-end totals above are what holds the translation to the ex
   asset reuses, so DB_LinkXAssetEntry's stand-in copies it into a pool, of the size the type's size handler returns
   (each is `mov eax, imm32; ret`, read from the image).
 
+- **resymc writes a pointer to an array as an array of pointers.** `unsigned char (*_1)[3]` (4 bytes on x86) came
+  out of the PDB as `unsigned char* _1[3]` (12), and `int16_t (**mem_buffer)[64]` as `int16_t** mem_buffer[64]`: 18
+  members, six of them in the animation structs (XAnimDynamicFrames, the quaternion and translation frames). The x64
+  prediction could not lay out the animation translation types at all, and the views would have read four pointers
+  where there is one. tools/pdb/extract.py now rewrites every member the PDB types as a pointer (to a pointer...) to
+  an array in C's form (`fix_array_pointers`, from llvm-pdbutil's records, as it already fixes enum values), and
+  layout64.py and layout.py parse that form; layout64.py's old guess (a member is a pointer when the next one starts
+  4 bytes later), which missed unions and last members, is gone. Nine more types now lay out for x64, among them
+  XAnimPartTrans (0x30) and XAnimPartQuat. layout.py also parses function-pointer members now (DevGraph).
+
 ## Named views
 
 `tools/assets/view.py <exe> <zone.ff> [--type weapon] [--name ar_standard_mp]` prints each asset as JSON with the
@@ -103,6 +113,9 @@ size 50, fire time 80 ms and damage 35/33/33/22/22/18 by range, with its view mo
     `SndBank` (0x12E0 for 0x12E8); `PhysConstraints` grows by its 16 inline constraints (0xC90).
   - Unions whose member another field chooses are read as the Store loaders choose them (`view.SPECIAL`): an effect
     element's visuals by its type and count (1401FE610, 1401FE530), a path tree node by its axis (1401FDB00).
+  - Variable-length animation parts (`view.SPECIAL_POINTERS`): XAnimPartTrans and the delta quaternions, header then
+    union by `size` then inline indices, as 1401F9770, 1401F9670, 1401F9440 and 1401F9300 load them
+    (docs/assets/animations.md). Their headers are read by an inlined Load_Stream, so no stand-in records them.
   - `ZONE_VARIANTS`: structs the server PDB defines more than once, where `types.h` keeps a variant zones don't
     use. `EmblemSet` looked restructured (0x70 bytes of counts and pointers against the 0xE4C4 bytes of fixed arrays
     in `types.h`), but that is the runtime global `emblemData`; the server's own `Load_EmblemSet` (005470A0) loads the
