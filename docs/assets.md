@@ -30,6 +30,9 @@ Rules:
   229 zones. **The Store zones use the x64 layout** (8-byte pointers, larger headers: the table below), so the
   importer's generated readers, which are x86 (the Steam and server zones), cannot read them as they are; the Store's
   own loaders, translated, can (docs/assets/loader-translation.md).
+- **Menu scripts** ([LUI](assets/lui.md)): the `.lua` raw files are Havok Script 5.1 bytecode; `tools/assets/hks.py`
+  lists their functions, instructions and constants (the format as the Store build writes it), enough to read how
+  the menus build their rows.
 - **Rendering at runtime** ([rendering](assets/rendering.md)): what the renderer feeds the original shaders (constant
   buffers, code constants, code textures), how material state bits and sampler states become D3D11 state, the vertex
   formats, depth ranges, reflection probes and static-model instancing, from the reconstructed renderer.
