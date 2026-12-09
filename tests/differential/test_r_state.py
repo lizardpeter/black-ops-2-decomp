@@ -4756,7 +4756,7 @@ CASES.extend([
      "fakes": {"R_GetBackBufferData": lambda mu: 1, "R_ResampleImage": lambda mu: None},
      "inputs": [{"args": [4, 4, 3, 18], "setup": b11_backbuffer_setup(1)}]},
     {"name": "r_draw_lit_static_modelCallback", "ret": "int", "builds": STORE,
-     "fakes": {"Store_UI_FormatVersion": lambda mu: STR_POOL_OBJ, "R_DrawLitStaticModel": lambda mu: None},
+     "fakes": {"va": lambda mu: STR_POOL_OBJ, "R_DrawLitStaticModel": lambda mu: None},
      "inputs": [{"args": [B10_JQ_BATCH_OBJ, WORKER_CMD_OBJ], "setup": draw_lit_cmd_setup(dt, pi, pc)}
                 for dt, pi, pc in ((1, 0, 1), (4, 0, 2), (8, 1, 2))]},
     {"name": "R_AllocateTempRenderTarget", "ret": "uint64", "builds": STORE,

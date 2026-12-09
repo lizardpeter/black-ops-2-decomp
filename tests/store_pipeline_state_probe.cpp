@@ -660,7 +660,6 @@ void *DB_FindXAssetHeader(int,const char *,bool,int) { return nullptr; }
 void jqFreeBatchData(void *) {}
 void R_DrawSurfsDepthOnly(const StoreCmdBufContext *,const GfxDrawSurfListInfo *) {}
 
-char *va(const char *,...){static char buf[16]={};return buf;}
 GfxBackEndData *frontEndDataOut=nullptr;
 
 unsigned int multiSampleQuality = 0;
@@ -751,7 +750,7 @@ extern const IID IID_IDirectDraw7 = {};
 
 void *Store_SkinVirtualAlloc(int) { return nullptr; }
 // The Store's va and _snprintf (the reconstruction's only callers format profiler labels and the mode string)
-char *Store_UI_FormatVersion(const char *format, ...) {
+extern "C++" char *va(const char *format, ...) {
     static char buf[1024];
     va_list args;
     va_start(args, format);

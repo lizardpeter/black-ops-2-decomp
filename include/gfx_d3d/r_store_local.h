@@ -703,9 +703,8 @@ extern HANDLE store_backendEvent __asm__("t6s@qcommon/threads.cpp@@backendEvent"
 #endif
 #ifndef T6_REPLAY
 int _snprintf(char *dest, size_t count, const char *fmt, ...);
-char *Store_UI_FormatVersion(const char *format, ...);
+extern "C++" char *va(const char *format, ...);  // universal/q_shared.cpp (C++ linkage, inside this C block)
 #define Com_sprintf _snprintf
-#define va Store_UI_FormatVersion
 #endif
 extern unsigned int store_depthTextureFormat;
 extern const IID IID_IDXGIDevice1;
