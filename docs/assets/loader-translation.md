@@ -103,10 +103,18 @@ size 50, fire time 80 ms and damage 35/33/33/22/22/18 by range, with its view mo
     `SndBank` (0x12E0 for 0x12E8); `PhysConstraints` grows by its 16 inline constraints (0xC90).
   - Unions whose member another field chooses are read as the Store loaders choose them (`view.SPECIAL`): an effect
     element's visuals by its type and count (1401FE610, 1401FE530), a path tree node by its axis (1401FDB00).
-  - `EmblemSet` is restructured in the Store (0x70 bytes of counts and pointers; the server's holds fixed arrays):
-    its view stops at the header until its fields are named.
+  - `ZONE_VARIANTS`: structs the server PDB defines more than once, where `types.h` keeps a variant zones don't
+    use. `EmblemSet` looked restructured (0x70 bytes of counts and pointers against the 0xE4C4 bytes of fixed arrays
+    in `types.h`), but that is the runtime global `emblemData`; the server's own `Load_EmblemSet` (005470A0) loads the
+    0x3C-byte variant of seven counts and pointers, which laid out for x64 is the Store's 0x70 with every pointer
+    and count where the Store loader (140209040) reads it. Its backgrounds are likewise the 0x20 variant of
+    `EmblemBackground` (no `mtxIndex`; 0x28 on x64, the Store's element size). `tests/assets/test_zone_variants.py`
+    (CI) checks the layout against every read in the Store loader's pseudocode, since no uploaded zone holds an
+    EmblemSet. One quirk is kept, as in the original: the background categories are loaded with `iconTypeCount`,
+    not `bgCategoryCount`, in the Store and the server alike (records/bugs.tsv B0050).
 
-  The 46 header sizes that agree, plus these, cover every type the Store loads. Weapons, attachments, camos, models,
+  The 46 header sizes that agree, plus these, cover every type the Store loads, and every header now has named
+  fields. Weapons, attachments, camos, models,
   materials, techsets, images, animations, effects, sounds, collision and the whole map check clean on all thirteen
   zones tried.
 - Asset pointers become `{"asset", "name"}` (`"missing": true` for one the zone only names); arrays over 64 KB
@@ -124,5 +132,6 @@ size 50, fire time 80 ms and damage 35/33/33/22/22/18 by range, with its view mo
 - Pipeline inputs, the compiler, the driver and the end-to-end check: done.
 - Named views with loader-measured counts: done, checked on four zones in CI; every layout difference found is
   explained from the Store loaders.
-- Next: EmblemSet's Store fields; a Rust port of the readers for the importer.
+- EmblemSet: named (the loader's PDB variant), checked against the Store loader in CI; no uploaded zone holds one.
+- Next: a Rust port of the readers for the importer.
 - Generated Python source (MW2019's `generate.py`) and the byte-for-byte emulator check: not ported.

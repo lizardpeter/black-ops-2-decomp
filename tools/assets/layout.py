@@ -1,5 +1,7 @@
 """Struct layouts for the Store's x64 zone data: the server PDB's types (analysis/CoDMPServer_PC/pdb/types.h) at the
-x64 offsets predicted for them (pdb/layout_x64/), with the Store's own corrections (STORE_SIZES).
+x64 offsets predicted for them (pdb/layout_x64/), with the Store's own corrections (STORE_OFFSETS,
+STORE_ELEMENT_SIZES) and, for structs the PDB defines more than once, the variant the zone loaders use
+(ZONE_VARIANTS).
 
     from layout import Layouts
     L = Layouts()
@@ -12,7 +14,8 @@ A type is one of:
 The prediction lays out the server's x86 types with 8-byte pointers. It is checked, not assumed: the header sizes
 of 46 of the 49 asset types the Store loads agree with the Store's own size table (DB_GetXAssetSizeHandler,
 1408E7A20); of the three that differ, PhysConstraints and SndBank are explained by STORE_ELEMENT_SIZES and
-STORE_OFFSETS, and EmblemSet is restructured (STORE_SIZES).
+STORE_OFFSETS, and EmblemSet by ZONE_VARIANTS (types.h keeps the runtime variant with fixed arrays; zones hold
+the loader's variant with counts and pointers).
 tests/assets/test_loaders.py checks every pointer the views follow against what the loaders actually loaded.
 """
 import re
@@ -22,11 +25,22 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 PDB = ROOT / 'analysis' / 'CoDMPServer_PC' / 'pdb'
 
-# Header sizes where the Store differs from the prediction (docs/assets.md inventory). EmblemSet is restructured in
-# the Store (counts and pointers, 0x70 bytes, loaded by 140209040; the server's holds fixed arrays inline): its view
-# stops at the header until its fields are named. PhysConstraints and SndBank are explained below.
-STORE_SIZES = {'EmblemSet': 0x70}
-NO_FIELDS = {'EmblemSet'}
+# Structs the server PDB defines more than once (pdb/type-variants.txt), where types.h (which keeps the first
+# definition) holds a different variant from the one zones are loaded into: struct -> the x86 size of the loader's
+# variant. Its members are laid out for x64 with natural alignment, the way layout_x64 predicts every other struct.
+ZONE_VARIANTS = {
+    # Server Load_EmblemSet (005470A0) loads 0x3C bytes: seven counts, each followed by the pointer it sizes. The
+    # 0xE4C4 variant in types.h is the runtime global emblemData (fixed arrays). Laid out for x64 it is 0x70 bytes
+    # with the pointers at +8, +0x18, ... +0x68 and the counts at +4, +0x10, ... +0x60: exactly what the Store's
+    # loader 140209040 reads (Load_Stream of 0x70; each pointer followed and sized by the count before it; layers
+    # *0xC, categories/iconTypes/bgCategories *0x10, icons *0x30, backgrounds *0x28, backgroundLookup *2) and the
+    # size its table gives (DB_GetXAssetSizeHandler 1408E7A20).
+    'EmblemSet': 0x3C,
+    # Server Load_EmblemBackgroundArray (00546FD0) loads count << 5: the 0x20 variant, without mtxIndex (the 0x24 one
+    # in types.h). For x64: material +0, description +8, bgCategory +0x24, 0x28 bytes, the element size the Store's
+    # loader uses (140209040: backgroundCount * 0x28; material at +0, description at +8 per element).
+    'EmblemBackground': 0x20,
+}
 
 # Structs whose Store offsets differ from the prediction, field by field, from the loader that reads them:
 # struct: (size, {field: offset}); fields not listed keep their predicted offsets.
@@ -107,7 +121,7 @@ class Layouts:
                 continue
             self.sizes.setdefault(f[0], int(f[3], 16))
             self.aligns.setdefault(f[0], int(f[4]))
-        self.sizes.update(STORE_SIZES)
+        self._variants()
         self.sizes.update({k: v[0] for k, v in STORE_OFFSETS.items()})
         for k, (_, offsets) in STORE_OFFSETS.items():
             self.x64.setdefault(k, {}).update(offsets)
@@ -136,6 +150,59 @@ class Layouts:
             m = MEMBER.match(line)
             if m:
                 cur[2].append((int(m.group(1), 16), m.group(2), m.group(3)))
+
+    def _variants(self):
+        """Lay out the ZONE_VARIANTS members (from pdb/type-variants.txt) for x64, replacing the prediction."""
+        text = (PDB / 'type-variants.txt').read_text(errors='replace').splitlines()
+        for name, x86 in ZONE_VARIANTS.items():
+            members, cur = None, None
+            for line in text:
+                if not line.startswith(' '):
+                    cur = line.split(':')[0] == name
+                    continue
+                if not cur:
+                    continue
+                m = re.match(r'^  sizeof (\d+) ', line)
+                if m:
+                    if members is not None:
+                        break
+                    if int(m.group(1)) == x86:
+                        members = []
+                    continue
+                m = re.match(r'^    0x([0-9A-F]+)  (\w+): (.+)$', line)
+                if m and members is not None:
+                    if '[' in m.group(3):
+                        raise ValueError(f'{name}: inline array members are not laid out ({line.strip()})')
+                    members.append((int(m.group(1), 16), f'{m.group(3)} {m.group(2)}', None))
+            if not members:
+                raise ValueError(f'{name}: no {x86:#x}-byte variant in type-variants.txt')
+            off, align, offsets = 0, 1, {}
+            for _, text_, _ in members:
+                fname, t, _ = self.decl(text_)
+                a = self.alignof(t)
+                off = (off + a - 1) // a * a
+                offsets[fname] = off
+                off += self.sizeof(t)
+                align = max(align, a)
+            kind = self.raw[name][0]
+            self.raw[name] = (kind, x86, members)
+            self.x64[name] = offsets
+            self.sizes[name] = (off + align - 1) // align * align
+            self.aligns[name] = align
+
+    def alignof(self, t):
+        k = t[0]
+        if k in ('int', 'float'):
+            return t[1]
+        if k == 'enum':
+            return t[2]
+        if k == 'ptr':
+            return 8
+        if k == 'array':
+            return self.alignof(t[1])
+        if k == 'struct':
+            return self.aligns.get(t[1], 1)
+        return 1
 
     # --- declarations ---
     def decl(self, text):
@@ -179,8 +246,6 @@ class Layouts:
                 if any(f.name == fname for f in fields):
                     continue
                 fields.append(Field(fname, offs[fname], t, (int(bitpos), bits) if bits else None))
-            if name in NO_FIELDS:
-                fields = []         # the Store's layout differs; see STORE_SIZES
             s = self._cache[name] = Struct(name, kind, self.sizes[name], fields)
         return s
 
