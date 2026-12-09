@@ -20,7 +20,7 @@ def image(path,digest):
 def main():
     folder=pathlib.Path(sys.argv[1]);p=C.c_void_p;u=C.c_uint
     with tempfile.TemporaryDirectory() as tmp:
-        lib=replay.build('../store_ui_registration_probe.cpp',tmp,['ui/ui_register_dvars.cpp','universal/dvar.cpp'])
+        lib=replay.build('../store_ui_registration_probe.cpp',tmp,['ui/ui_register_dvars.cpp','universal/dvar.cpp'],fakes=['Dvar_RegisterNew','Dvar_Reregister'])
         lib.UiRegistrationMock.argtypes=[u];lib.UiRegistrationMock.restype=p;lib.UiRegistrationRun.argtypes=[p,u,C.c_bool,p];lib.UiRegistrationRun.restype=None;lib.UiRegistrationCaptureSize.restype=u;lib.UiRegistrationGlobals.argtypes=[p];lib.UiRegistrationGlobals.restype=u
         for mode,(digest,entry,default,targets,globals_) in SPECS.items():
             mem=image(folder/('t6'+mode+'.exe'),digest);base=C.addressof(C.c_char.from_buffer(mem));assert mem[default-3:default+1]==b'\xc6\x45\xd7\x01'
