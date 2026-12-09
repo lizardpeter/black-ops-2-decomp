@@ -187,4 +187,99 @@ HRESULT R_CreateDeviceInternal(HWND hwnd, int behaviorFlags, DXGI_SWAP_CHAIN_DES
 	ID3D11DeviceContext_PSSetConstantBuffers(DX(context), 0, 4, DX(constBuffer));
 	return hr;
 }
+
+// The rest of the Store's device set-up reads the renderer's shared state (gfx_d3d/r_store_local.h); it is here, not
+// in r_init_store.cpp, because it needs the swap chain's description type.
+#include "gfx_d3d/r_store_local.h"
+
+// 1407203B0  gfx_d3d/r_init.cpp (Xbox 360 client MAP: R_InitHardware 82C5A4B8; the Store inlines R_CreateDevice
+// 82C5A260 ahead of it, and RB_InitSceneViewport, RB_SetInitialState and R_FinishAttachingToWindow into it)
+// Creates the device for the game's window and everything that needs one: the deferred contexts the worker threads
+// record into, the render targets and buffers (R_CreateForInitOrReset), the main command-buffer state.
+void R_SetDefaultModeDvar();
+void R_InitCmdBufState(GfxCmdBufState *state,const GfxBackEndData *data);
+bool R_CreateForInitOrReset();
+void store_1407206E0(const GfxWindowParms *wndParms);
+void store_140215300();
+void store_140217160();
+void store_14070C5A0();
+void store_14071E6E0();
+extern GfxWindowParms store_wndParms;
+extern float store_gammaBrightness;
+extern const dvar_t *store_r_resolution;
+extern const dvar_t *store_r_fontResolution;
+extern const dvar_t *store_r_multiGpu;
+
+bool R_InitHardware(const GfxWindowParms *wndParms)
+{
+    store_wndParms=*wndParms;
+    const HWND hwnd=wndParms->hwnd;
+    store_depthTextureFormat=0x14;  // DXGI_FORMAT_D32_FLOAT_S8X24_UINT
+    DXGI_SWAP_CHAIN_DESC swapChainDesc;
+    R_SetupSwapChainDesc(&swapChainDesc,wndParms);
+    // behaviorFlags is dead in the Store build: the register is left as R_SetupSwapChainDesc returned it
+    if(R_CreateDeviceInternal(hwnd,0,&swapChainDesc,wndParms)<0){
+        return false;
+    }
+    for(int type=0;type<4;++type){
+        for(int i=0;i<33;++i){
+            do{  // ID3D11Device::CreateDeferredContext (slot 27)
+                T6_COM_CALL(DX(device),27,HRESULT(WINAPI *)(ID3D11Device *,unsigned,ID3D11DeviceContext **),0u,&DX(cmdBuf)[type].context[i]);
+            }while(alwaysfails);
+        }
+    }
+    if(r_fullscreen!=nullptr&&Dvar_GetInt(r_fullscreen)==2){
+        R_SetDefaultModeDvar();
+        store_1407206E0(wndParms);
+    }
+    Dvar_SetIntFromSource(store_r_resolution,wndParms->displayHeight,DVAR_SOURCE_INTERNAL);
+    Dvar_SetIntFromSource(store_r_fontResolution,720,DVAR_SOURCE_INTERNAL);
+    store_140215300();
+    store_140217160();
+    DX(gpuCount)=1;
+    // r_multiGpu is read and the value dropped: what is left of the multi-GPU set-up (bugs.tsv B0050)
+    if(store_r_multiGpu!=nullptr){
+        Dvar_GetBool(store_r_multiGpu);
+    }
+    R_StoreWindowSettings(wndParms);
+    // RB_InitSceneViewport
+    gfxCmdBufSourceState.sceneViewport.width=vidConfig.displayWidth;
+    gfxCmdBufSourceState.sceneViewport.height=vidConfig.displayHeight;
+    gfxCmdBufSourceState.sceneViewport.x=0;
+    gfxCmdBufSourceState.sceneViewport.y=0;
+    if(!R_CreateForInitOrReset()){
+        return false;
+    }
+    // RB_SetInitialState
+    EnterCriticalSection(&s_criticalSectionDxDevice);
+    memset(&gfxCmdBufInput,0,sizeof(gfxCmdBufInput));
+    R_InitCmdBufSourceState(&gfxCmdBufSourceState,&gfxCmdBufInput,0);
+    gfxCmdBufState.prim.device=DX(context);
+    // ID3D11DeviceContext::IASetPrimitiveTopology (slot 24), D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST
+    T6_COM_CALL(DX(context),24,void(WINAPI *)(ID3D11DeviceContext *,unsigned),4u);
+    R_InitCmdBufState(&gfxCmdBufState,backEndData);
+    gfxCmdBufSourceState.sceneViewport.width=vidConfig.displayWidth;
+    gfxCmdBufSourceState.sceneViewport.height=vidConfig.displayHeight;
+    gfxCmdBufSourceState.renderTargetWidth=store_renderTargets[2].width;
+    gfxCmdBufSourceState.renderTargetHeight=store_renderTargets[2].height;
+    gfxCmdBufSourceState.sceneViewport.x=0;
+    gfxCmdBufSourceState.sceneViewport.y=0;
+    gfxCmdBufSourceState.viewportBehavior=1;
+    StoreCmdBufContext context=gfxCmdBufContext;
+    R_SetRenderTarget(&context,2);
+    LeaveCriticalSection(&s_criticalSectionDxDevice);
+    if(store_gammaBrightness!=0.9f){
+        Dvar_SetFloatFromSource(r_brightness,0.9f,DVAR_SOURCE_INTERNAL);
+        store_gammaBrightness=0.9f;
+        s_gammaNeedUpdate=true;
+    }
+    store_14070C5A0();
+    store_14071E6E0();
+    // R_FinishAttachingToWindow
+    DX(windows)[DX(windowCount)].hwnd=wndParms->hwnd;
+    DX(windows)[DX(windowCount)].width=wndParms->displayWidth;
+    DX(windows)[DX(windowCount)].height=wndParms->displayHeight;
+    ++DX(windowCount);
+    return true;
+}
 #endif

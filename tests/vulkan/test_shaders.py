@@ -44,7 +44,7 @@ ILL_CONDITIONED = 0.02
 
 def build(work: Path):
     work.mkdir(parents=True, exist_ok=True)
-    common = ["-std=c++17", "-O1", "-Wall", "-Wextra", "-Werror", "-Wno-missing-field-initializers", "-ffp-contract=off", f"-I{ROOT / 'enhanced' / 'include'}"]
+    common = ["-std=c++17", "-O1", "-Wall", "-Wextra", "-Werror", "-Wno-missing-field-initializers", "-DT6_VULKAN", "-ffp-contract=off", f"-I{ROOT / 'enhanced' / 'include'}"]
     compiler = ROOT / "enhanced" / "gfx_vk" / "dxbc_spirv.cpp"
     subprocess.run(["clang++", *common, ROOT / "tests" / "vulkan" / "dxbc_spirv_tool.cpp", compiler, "-o", work / "dxbc_spirv_tool"], check=True)
     subprocess.run(["clang++", *common, ROOT / "tests" / "vulkan" / "shader_runner.cpp", compiler, "-lvulkan", "-o", work / "shader_runner"], check=True)

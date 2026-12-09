@@ -19,9 +19,9 @@
 //   with different shaders (depth prepass, lit, shadow) produce the same depth.
 // Clip space needs no change: z is 0 to 1 in both; the renderer flips y with a negative viewport height.
 //
-// Built into the game with tools/build_recon.py --vulkan (T6_VULKAN, Store build); on its own by the host tests
-// (tests/vulkan), which define nothing.
-#if !defined(T6_STORE) || defined(T6_VULKAN)
+// Compiled only with T6_VULKAN: tools/build_recon.py --vulkan for the game (Store build), and the host tests
+// (tests/vulkan). Every other build that compiles enhanced/ (the servers', the Direct3D enhanced build) gets nothing.
+#ifdef T6_VULKAN
 #include "enhanced/gfx_vk/dxbc_spirv.h"
 
 #include <string.h>
@@ -1899,4 +1899,4 @@ bool DxbcToSpirv(const void *dxbcData, size_t size, const ShaderBindings &bindin
 }
 
 }  // namespace gfxvk
-#endif  // !T6_STORE || T6_VULKAN
+#endif  // T6_VULKAN
