@@ -12,6 +12,23 @@ use crate::loaders_gen::{f_140218530 as load_stream_translated, stand_ins as S};
 use crate::pe::Image;
 use crate::rt::{Error, Hooks, Mem, Res, Rt};
 
+/// A C string of at most about 4 KiB (load.py `_cstr`: 64-byte reads until a terminator or 4096 bytes).
+pub fn cstr(m: &mut Mem, mut a: u64) -> Vec<u8> {
+    let mut out = Vec::new();
+    while a != 0 && out.len() < 4096 {
+        let b = m.read(a, 64);
+        match b.iter().position(|&c| c == 0) {
+            Some(k) => {
+                out.extend_from_slice(&b[..k]);
+                break;
+            }
+            None => out.extend_from_slice(&b),
+        }
+        a += 64;
+    }
+    out
+}
+
 /// What a load produced, besides the memory.
 #[derive(Default)]
 pub struct State {
@@ -116,23 +133,6 @@ impl Loader {
         Ok(id as i128)
     }
 
-    /// A C string of at most about 4 KiB (load.py `_cstr`: 64-byte reads until a terminator or 4096 bytes).
-    fn cstr(m: &mut Mem, mut a: u64) -> Vec<u8> {
-        let mut out = Vec::new();
-        while a != 0 && out.len() < 4096 {
-            let b = m.read(a, 64);
-            match b.iter().position(|&c| c == 0) {
-                Some(k) => {
-                    out.extend_from_slice(&b[..k]);
-                    break;
-                }
-                None => out.extend_from_slice(&b),
-            }
-            a += 64;
-        }
-        out
-    }
-
     fn pool_alloc(st: &mut State, n: u64) -> u64 {
         let a = st.entries;
         st.entries += (n + 15) & !15;
@@ -142,12 +142,12 @@ impl Loader {
     fn find(&self, r: &Rt, args: &[i128]) -> Res {
         let t = (args[0] & 0xFFFF_FFFF) as u32;
         let mut m = r.mem.borrow_mut();
-        let name = Self::cstr(&mut m, i(args[1]));
+        let name = cstr(&mut m, i(args[1]));
         let mut st = self.state.borrow_mut();
         for &(lt, header) in st.linked.iter().rev() {
             if lt == t && header != 0 {
                 let p = m.q(header);
-                if Self::cstr(&mut m, p) == name {
+                if cstr(&mut m, p) == name {
                     return Ok(header as i128);
                 }
             }

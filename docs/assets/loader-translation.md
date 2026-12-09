@@ -174,14 +174,28 @@ every page agrees; so do `common_mp` (206 MB, 6,089 assets: about 23 s in Python
 page dump) and `patch_mp`, checked once by hand. The closures themselves are held to the zones by
 tests/assets/test_loaders.py.
 
+## The views in Rust
+
+`tools/assets/generate_layouts_rust.py` writes **analysis/t6mp_msstore/assets/layouts_gen.rs**: what layout.py
+answers about every struct the views can reach (358 of them, from the asset headers and the special readers), with
+the Store's corrections and the loader-variant layouts already applied, as tables: each struct's kind, x64 size and
+fields (name, offset, type, bit field), and one table of types (724), so equal types share one id as the views
+require (they key what they have seen by type). `src/view.rs` in t6zone is view.py in Rust over those tables, with
+the same special readers (effect visuals, path tree nodes, the animation delta parts), and `t6zone view <exe>
+<zone.ff> [--type] [--name] [--depth]` prints the same JSON lines as view.py. The importer reads assets by field
+name through it (`View::asset`, `Value::get`) rather than by offset.
+
+`tests/assets/views_check.py` (CI) reads every asset of the four CI zones both ways and requires the same value,
+field for field (parsed JSON; NaN equal to NaN), and that layouts_gen.rs is current. Also identical by hand on
+`common_mp` (6,089 assets: 45 s in Python, 7 s in Rust) and `patch_mp`.
+
 ## Status
 
 - Pipeline inputs, the compiler, the driver and the end-to-end check: done.
 - Named views with loader-measured counts: done, checked on four zones in CI; every layout difference found is
   explained from the Store loaders.
 - EmblemSet: named (the loader's PDB variant), checked against the Store loader in CI; no uploaded zone holds one.
-- Generated Python and Rust readers: done, identical to the closures page for page in CI. The Rust crate loads a
-  zone into memory exactly as the game's loaders lay it out; the views (view.py) are not ported to Rust yet.
-- Next: the views in Rust (named fields at the Store's offsets, from layout.py, as generated tables), then the
-  per-kind readers on top for the importer: models, animations, materials, images, maps.
+- Generated Python and Rust readers: done, identical to the closures page for page in CI.
+- Named views in Rust: done (below), identical to view.py on every asset in CI.
+- Next: the per-kind readers on top for the importer: models, animations, materials, images, maps.
 - The byte-for-byte emulator check against the exe's own loaders (MW2019's loaders_check.py): not ported.

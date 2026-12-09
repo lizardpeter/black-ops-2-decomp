@@ -1,11 +1,14 @@
 //! t6zone <t6mp_msstore exe> <zone.ff>: load a Store zone with the translated loaders and print what
 //! tests/assets/loaders_gen_check.py compares with the Python reader: the asset count and the CRC-32 of every
 //! memory page the load touched. A summary goes to stderr.
+//!
+//! t6zone view <exe> <zone.ff> [--type T] [--name N] [--depth D]: every asset as JSON, one per line, as
+//! tools/assets/view.py prints it (tests/assets/views_check.py compares the two).
 
 use std::sync::Arc;
 use std::time::Instant;
 
-use t6zone::{fastfile, loaders_gen::stand_ins::ASSET_TYPES, pe::Image, zone};
+use t6zone::{fastfile, loaders_gen::stand_ins::ASSET_TYPES, pe::Image, view, zone};
 
 fn crc32(data: &[u8]) -> u32 {
     static TABLE: std::sync::OnceLock<[u32; 256]> = std::sync::OnceLock::new();
@@ -21,24 +24,32 @@ fn crc32(data: &[u8]) -> u32 {
     !data.iter().fold(!0u32, |c, &b| t[((c ^ b as u32) & 0xFF) as usize] ^ (c >> 8))
 }
 
-fn main() {
-    let args: Vec<String> = std::env::args().collect();
-    if args.len() != 3 {
-        eprintln!("usage: t6zone <t6mp_msstore exe> <zone.ff>");
-        std::process::exit(2);
-    }
-    let exe = std::fs::read(&args[1]).unwrap_or_else(|e| fail(&format!("{}: {e}", args[1])));
-    let image = Arc::new(Image::parse(&exe).unwrap_or_else(|e| fail(&e)));
-    let file = std::fs::read(&args[2]).unwrap_or_else(|e| fail(&format!("{}: {e}", args[2])));
+fn load(exe: &str, zone_path: &str) -> (zone::ZoneLoad, usize, f64, f64) {
+    let raw = std::fs::read(exe).unwrap_or_else(|e| fail(&format!("{exe}: {e}")));
+    let image = Arc::new(Image::parse(&raw).unwrap_or_else(|e| fail(&e)));
+    let file = std::fs::read(zone_path).unwrap_or_else(|e| fail(&format!("{zone_path}: {e}")));
     let t0 = Instant::now();
     let (_, data) = fastfile::read_zone(&file).unwrap_or_else(|e| fail(&e.to_string()));
     let size = data.len();
     let t1 = Instant::now();
-    let mut z = zone::load(image, data).unwrap_or_else(|e| fail(&e.to_string()));
+    let z = zone::load(image, data).unwrap_or_else(|e| fail(&e.to_string()));
     let t2 = Instant::now();
     if z.state.pos != size {
         fail(&format!("read {:#x} of {size:#x}", z.state.pos));
     }
+    (z, size, (t1 - t0).as_secs_f64(), (t2 - t1).as_secs_f64())
+}
+
+fn main() {
+    let args: Vec<String> = std::env::args().collect();
+    if args.get(1).map(String::as_str) == Some("view") {
+        return view_main(&args[2..]);
+    }
+    if args.len() != 3 {
+        eprintln!("usage: t6zone <t6mp_msstore exe> <zone.ff>\n       t6zone view <exe> <zone.ff> [--type T] [--name N] [--depth D]");
+        std::process::exit(2);
+    }
+    let (mut z, size, t_inflate, t_load) = load(&args[1], &args[2]);
     println!("assets {}", z.state.assets.len());
     let mut pages: Vec<_> = z.mem.pages.iter().map(|(&p, b)| (p, crc32(b))).collect();
     pages.sort();
@@ -59,9 +70,48 @@ fn main() {
         used,
         z.state.script_strings.len() - 1,
         z.state.missing.len(),
-        (t1 - t0).as_secs_f64(),
-        (t2 - t1).as_secs_f64()
+        t_inflate,
+        t_load
     );
+}
+
+fn view_main(args: &[String]) {
+    let (mut exe, mut zone_path, mut kind, mut name, mut depth) = (None, None, None, None, 64i64);
+    let mut i = 0;
+    while i < args.len() {
+        match args[i].as_str() {
+            "--type" => { kind = args.get(i + 1).cloned(); i += 1; }
+            "--name" => { name = args.get(i + 1).cloned(); i += 1; }
+            "--depth" => { depth = args.get(i + 1).and_then(|d| d.parse().ok()).unwrap_or(64); i += 1; }
+            a if exe.is_none() => exe = Some(a.to_string()),
+            a if zone_path.is_none() => zone_path = Some(a.to_string()),
+            a => fail(&format!("unexpected argument {a}")),
+        }
+        i += 1;
+    }
+    let (Some(exe), Some(zone_path)) = (exe, zone_path) else {
+        fail("usage: t6zone view <exe> <zone.ff> [--type T] [--name N] [--depth D]");
+    };
+    let (mut z, _, _, _) = load(&exe, &zone_path);
+    let mut v = view::View::new(&z.state, &mut z.mem);
+    let mut out = String::new();
+    for (k, n, h, st) in v.assets(kind.as_deref(), name.as_deref()) {
+        if st.is_none() {
+            continue;
+        }
+        let data = v.asset(k, h, depth);
+        let line = view::Value::Map(vec![
+            ("type".into(), view::Value::Str(k.into())),
+            ("name".into(), n.map(view::Value::Str).unwrap_or(view::Value::Null)),
+            ("data".into(), data),
+        ]);
+        out.clear();
+        line.to_json(&mut out);
+        println!("{out}");
+    }
+    for ((s, f), (size, es)) in &v.mismatches {
+        eprintln!("layout mismatch: {s}.{f}: allocation of {size} bytes, element {es}");
+    }
 }
 
 fn fail(msg: &str) -> ! {

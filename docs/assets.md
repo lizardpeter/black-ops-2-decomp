@@ -115,8 +115,9 @@ Types with no Store loader can't occur in a Store zone.
    every type's header has named fields (EmblemSet was the last: it is the server loader's own PDB variant,
    docs/assets/loader-translation.md). The same loaders are generated as Python and as Rust
    (`analysis/t6mp_msstore/assets/loaders_gen.{py,rs}`, with the crate `tools/assets/rust/t6zone` around the Rust),
-   and CI requires all three engines to leave identical memory. Left: the named views in Rust, so the importer
-   reads fields by name, not just the loaded memory.
+   and CI requires all three engines to leave identical memory. The named views are in Rust too (`t6zone view`,
+   identical to view.py on every asset in CI), so the importer reads fields by name. Left: the per-kind readers
+   (models, animations, materials, images, maps) on top.
 2. **Weapons and movement: started** (docs/assets/weapons.md): how a weapon value selects its defs and
    attachments, the four rules attachments combine by (with every getter), damage by range and hit location,
    spread, recoil, the movement scales, and the movement and weapon dvar defaults compared between server and Store

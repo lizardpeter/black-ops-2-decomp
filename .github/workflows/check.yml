@@ -293,6 +293,8 @@ jobs:
         run: |
           cargo build --release --locked --manifest-path tools/assets/rust/t6zone/Cargo.toml
           python tests/assets/loaders_gen_check.py originals/t6mp_msstore.exe /tmp/zones --rust tools/assets/rust/t6zone/target/release/t6zone
+      - name: Rust views against view.py, every asset (tests/assets/views_check.py)
+        run: python tests/assets/views_check.py originals/t6mp_msstore.exe /tmp/zones tools/assets/rust/t6zone/target/release/t6zone
       - name: Differential tests
         run: |
           for b in CoDMPServer_PC t6mp t6mp_msstore t6zm_msstore; do python tests/differential/run.py --build $b --check-records; done
