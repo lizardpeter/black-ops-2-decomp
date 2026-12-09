@@ -1,0 +1,209 @@
+"""P0024: the enhanced build's settings menu options, served as LUI's FFOTD script (Store MP).
+
+LUI_CoD_GetRawFile in the enhanced build against the original (test_lui_cod_fileio.py's fakes):
+- any other name: the same lookup, with the same lowercased name, and the same result;
+- ui_mp/t6/ffotdmp.lua (any letter case): no lookup; a RawFile in the DLL named so, whose buffer is Lua source of
+  its stated length;
+- ui_mp/t6/ffotdmp_original.lua: the lookup of the real ui_mp/t6/ffotdmp.lua.
+The served Lua, read from the emulated DLL, is run by Lua 5.1 against stand-ins for what it uses (CoD.OptionsSettings
+and its tab builders, the button list's selector and slider constructors, Engine, UIExpression, require):
+- the game's own FFOTD script is required first, under its alias, and a failure there doesn't stop the rest;
+- Max FPS offers Unlimited and 30 to 1000, plus the current value when it's none of those, in order;
+- the Advanced tab gains com_menuMaxFps and com_loadingMaxFps selectors (with the controller, as dvar selectors take
+  it) after the original's rows, the Graphics tab a cg_fovScale slider from 0.2 to 2 shown as %.2f, step 0.05;
+- each tab still returns what the original returned, and running the script twice wraps nothing twice.
+"""
+import json
+import shutil
+import struct
+import subprocess
+import tempfile
+from pathlib import Path
+
+import test_lui_cod_fileio as lf
+
+BUILDS = ["t6mp_msstore"]
+PATCH = "P0024"
+NAME = 0x31000000 + 0x1E0000  # in the harness's OBJECTS region
+
+
+def get(ctx, fn, name):
+    def setup(w):
+        w.write(NAME, name.encode("latin-1") + b"\0")
+        lf.F.update(found=1)
+    got = ctx.m.call(fn, [NAME], "uint64", setup, ctx.hooks({"DB_FindXAssetHeader": lf.find}),
+                     ctx.hooks({"DB_FindXAssetHeader": "isbi"}))
+    assert not isinstance(got[0], str), got[0]
+    return got
+
+
+def lookups(got):
+    return [c[1:] for c in got[3]]
+
+
+def check_other_names_unchanged(ctx):
+    ctx.imports(lf.IMPORTS)
+    for inp in lf.inputs():
+        name = inp["args"][0][:-1].decode("latin-1")
+        if name.lower() in ("ui_mp/t6/ffotdmp.lua", "ui_mp/t6/ffotdmp_original.lua"):
+            continue  # the two names the patch serves (the checks below)
+        want = get(ctx, ctx.original("LUI_CoD_GetRawFile"), name)
+        got = get(ctx, ctx.enhanced("LUI_CoD_GetRawFile"), name)
+        assert got[0] == want[0] and lookups(got) == lookups(want), (name, got[0], want[0], got[3], want[3])
+
+
+def served(ctx):
+    got = get(ctx, ctx.enhanced("LUI_CoD_GetRawFile"), "UI_MP/T6/FfotdMP.lua")
+    assert not got[3], f"looked up: {got[3]}"
+    raw = got[0]
+    mu = ctx.m.mu
+    name_ptr, length, buffer = struct.unpack("<Qi4xQ", bytes(mu.mem_read(raw, 0x18)))
+    name = bytes(mu.mem_read(name_ptr, 64)).split(b"\0")[0].decode()
+    text = bytes(mu.mem_read(buffer, length + 1))
+    assert text[-1] == 0, "not terminated"
+    return name, text[:-1].decode()
+
+
+def check_ffotd_name_serves_the_lua(ctx):
+    ctx.imports(lf.IMPORTS)
+    name, text = served(ctx)
+    assert name == "ui_mp/t6/ffotdmp.lua", name
+    assert text.startswith("--") and "CoD.OptionsSettings" in text and "\x1b" not in text, text[:80]
+
+
+def check_alias_gives_the_real_script(ctx):
+    ctx.imports(lf.IMPORTS)
+    got = get(ctx, ctx.enhanced("LUI_CoD_GetRawFile"), "ui_mp/T6/ffotdmp_original.lua")
+    assert lookups(got) == [(41, b"ui_mp/t6/ffotdmp.lua", 0, 0)], lookups(got)
+    assert got[0] == 0x7700, hex(got[0])
+
+
+# stand-ins for the game's Lua, then the served script (run twice), then a report as JSON on stdout
+HARNESS = r"""
+local log = {}
+local function note(...) local t = {...} for i = 1, select("#", ...) do t[i] = tostring(t[i]) end log[#log + 1] = table.concat(t, " ") end
+local dvars = { com_menuMaxFps = "%MENU%", com_loadingMaxFps = "240" }
+Engine = {
+  Localize = function(k) return "loc:" .. k end,
+  GetHardwareProfileValueAsString = function(k) note("hwget", k) return "%MAXFPS%" end,
+}
+UIExpression = { DvarString = function(controller, name) return dvars[name] end }
+local function newSelector(kind)
+  local s = { choices = {} }
+  if kind == "hw" then
+    function s:addChoice(label, value) self.choices[#self.choices + 1] = label .. "=" .. tostring(value) end
+  else
+    function s:addChoice(controller, label, value) self.choices[#self.choices + 1] = tostring(controller) .. ":" .. label .. "=" .. tostring(value) end
+  end
+  return s
+end
+local function newList()
+  local list = { rows = {} }
+  function list:addDvarLeftRightSelector(controller, label, dvar, hint)
+    local s = newSelector("dvar") self.rows[#self.rows + 1] = { "selector", controller, label, dvar, hint ~= nil, s } return s
+  end
+  function list:addDvarLeftRightSlider(controller, label, dvar, min, max, hint)
+    local s = { }
+    function s:setNumericDisplayFormatString(f) self.format = f end
+    function s:setStepValue(v) self.step = v end
+    self.rows[#self.rows + 1] = { "slider", controller, label, dvar, min, max, hint ~= nil, s } return s
+  end
+  return list
+end
+CoD = { OptionsSettings = {} }
+local tabs = {}
+CoD.OptionsSettings.CreateAdvancedTab = function(menu, controller)
+  menu.buttonList = newList() menu.buttonList.rows[1] = { "original advanced" } tabs.advanced = { tag = "advanced" } return tabs.advanced
+end
+CoD.OptionsSettings.CreateGraphicsTab = function(menu, controller)
+  menu.buttonList = newList() menu.buttonList.rows[1] = { "original graphics" } tabs.graphics = { tag = "graphics" } return tabs.graphics
+end
+CoD.OptionsSettings.Button_AddChoices_MaxFPS = function() error("original max fps choices") end
+local required = {}
+require = function(name)
+  required[#required + 1] = name
+  if name == "T6.ffotdmp_original" and %FFOTD_FAILS% then error("no ffotd") end
+end
+local chunk = assert(loadstring(%SCRIPT%, "@ffotdmp.lua"))
+chunk() chunk()
+local report = { required = required }
+local hw = newSelector("hw") CoD.OptionsSettings.Button_AddChoices_MaxFPS(hw) report.maxfps = hw.choices
+local menu = {}
+report.advancedReturn = CoD.OptionsSettings.CreateAdvancedTab(menu, 2) == tabs.advanced
+report.advanced = {}
+for i, row in ipairs(menu.buttonList.rows) do
+  if row[1] == "selector" then report.advanced[i] = { row[1], row[2], row[3], row[4], row[5], row[6].choices } else report.advanced[i] = { row[1] } end
+end
+local menu2 = {}
+report.graphicsReturn = CoD.OptionsSettings.CreateGraphicsTab(menu2, 3) == tabs.graphics
+report.graphics = {}
+for i, row in ipairs(menu2.buttonList.rows) do
+  if row[1] == "slider" then report.graphics[i] = { row[1], row[2], row[3], row[4], row[5], row[6], row[7], row[8].format, row[8].step } else report.graphics[i] = { row[1] } end
+end
+report.log = log
+local function enc(v)
+  local t = type(v)
+  if t == "table" then
+    local n, parts = #v, {}
+    local isList = n > 0 or next(v) == nil
+    for k in pairs(v) do if type(k) ~= "number" then isList = false end end
+    if isList then for i = 1, n do parts[i] = enc(v[i]) end return "[" .. table.concat(parts, ",") .. "]" end
+    for k, x in pairs(v) do parts[#parts + 1] = string.format("%q", tostring(k)) .. ":" .. enc(x) end
+    return "{" .. table.concat(parts, ",") .. "}"
+  elseif t == "string" then return string.format("%q", v)
+  elseif t == "number" or t == "boolean" then return tostring(v)
+  else return "null" end
+end
+print(enc(report))
+"""
+
+
+def run_lua(script, maxfps="144", menu="0", ffotd_fails=False):
+    lua = shutil.which("lua5.1") or shutil.which("lua")
+    assert lua, "lua5.1 is needed (apt install lua5.1)"
+    code = (HARNESS.replace("%SCRIPT%", "[==[" + script + "]==]").replace("%MAXFPS%", maxfps)
+            .replace("%MENU%", menu).replace("%FFOTD_FAILS%", "true" if ffotd_fails else "false"))
+    with tempfile.TemporaryDirectory() as tmp:
+        path = Path(tmp) / "harness.lua"
+        path.write_text(code)
+        out = subprocess.run([lua, str(path)], capture_output=True, text=True, timeout=60)
+    assert out.returncode == 0, out.stderr
+    return json.loads(out.stdout.replace("\\\n", "\\n"))
+
+
+FPS = [30, 60, 75, 90, 100, 120, 144, 165, 200, 240, 280, 300, 360, 480, 500, 1000]
+
+
+def check_lua_menu_rows(ctx):
+    ctx.imports(lf.IMPORTS)
+    _, script = served(ctx)
+    for ffotd_fails in (False, True):
+        r = run_lua(script, ffotd_fails=ffotd_fails)
+        assert r["required"][:2] == ["T6.ffotdmp_original", "T6.Menus.OptionsSettings"], r["required"]
+        assert r["maxfps"] == ["loc:MENU_UNLIMITED=0"] + [f"{f}={f}" for f in FPS], r["maxfps"]
+        assert r["advancedReturn"] and r["graphicsReturn"], r
+        adv = r["advanced"]
+        assert adv[0] == ["original advanced"] and len(adv) == 3, adv
+        for row, dvar in zip(adv[1:], ["com_menuMaxFps", "com_loadingMaxFps"]):
+            assert row[:5] == ["selector", 2, row[2], dvar, True], row
+            assert row[5][0] == "2:SAME AS MAX FPS=0" and row[5][1:] == [f"2:{f}={f}" for f in FPS], row[5]
+        gfx = r["graphics"]
+        assert gfx[0] == ["original graphics"] and len(gfx) == 2, gfx
+        assert gfx[1] == ["slider", 3, "FIELD OF VIEW SCALE", "cg_fovScale", 0.2, 2, True, "%.2f", 0.05], gfx[1]
+
+
+def check_lua_keeps_other_values(ctx):
+    """A value set elsewhere (the console, a config) stays a choice, in order; 0 and listed values add nothing."""
+    ctx.imports(lf.IMPORTS)
+    _, script = served(ctx)
+    for value in ("333", "15", "2000", "144", "0", "nonsense"):
+        r = run_lua(script, maxfps=value, menu=value)
+        v = int(value) if value.isdigit() else 0
+        values = sorted(set(FPS) | ({v} if v else set()))
+        assert r["maxfps"] == ["loc:MENU_UNLIMITED=0"] + [f"{f}={f}" for f in values], (value, r["maxfps"])
+        menu = r["advanced"][1][5]
+        assert menu == ["2:SAME AS MAX FPS=0"] + [f"2:{f}={f}" for f in values], (value, menu)
+
+
+CHECKS = [check_other_names_unchanged, check_ffotd_name_serves_the_lua, check_alias_gives_the_real_script,
+          check_lua_menu_rows, check_lua_keeps_other_values]
