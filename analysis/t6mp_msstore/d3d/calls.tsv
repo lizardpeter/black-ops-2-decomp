@@ -189,11 +189,11 @@ function	name	site	slot	interface	method	receiver	confidence
 14071B610	R_FreeRenderBuffers	14071B6D6	2	IUnknown	Release	global:14336E038	medium
 14071B610	R_FreeRenderBuffers	14071B726	2	IUnknown	Release	global:142C403E8	medium
 14071B610	R_FreeRenderBuffers	14071B7AB	2	IUnknown	Release	unknown	medium
-14071EA30		14071EB61	6	ID3D11Device	CreateTexture3D	dx.device	high
-14071EA30		14071EC24	3	ID3D11Device	CreateBuffer	dx.device	high
-14071EA30		14071EC6B	24	ID3D11Device	CreateQuery	dx.device	high
-14071EA30		14071ED1A	24	ID3D11Device	CreateQuery	dx.device	high
-14071EA30		14071EE3A	24	ID3D11Device	CreateQuery	dx.device	high
+14071EA30	R_CreateForInitOrReset	14071EB61	6	ID3D11Device	CreateTexture3D	dx.device	high
+14071EA30	R_CreateForInitOrReset	14071EC24	3	ID3D11Device	CreateBuffer	dx.device	high
+14071EA30	R_CreateForInitOrReset	14071EC6B	24	ID3D11Device	CreateQuery	dx.device	high
+14071EA30	R_CreateForInitOrReset	14071ED1A	24	ID3D11Device	CreateQuery	dx.device	high
+14071EA30	R_CreateForInitOrReset	14071EE3A	24	ID3D11Device	CreateQuery	dx.device	high
 14071EE90	R_ReleaseDxResources	14071EEC0	2	ID3D11Texture2D	Release	dx.backBuffer	high
 14071EE90	R_ReleaseDxResources	14071EEE6	2	IDXGISwapChain	Release	dx.windows[0].swapChain	high
 14071EE90	R_ReleaseDxResources	14071EF3B	2	IUnknown	Release	global:142C3E770	medium
@@ -229,8 +229,8 @@ function	name	site	slot	interface	method	receiver	confidence
 14071FEA0	R_CreateDeviceInternal	140720349	3	ID3D11Device	CreateBuffer	dx.device	high
 14071FEA0	R_CreateDeviceInternal	140720370	7	ID3D11DeviceContext	VSSetConstantBuffers	dx.context	high
 14071FEA0	R_CreateDeviceInternal	14072038A	16	ID3D11DeviceContext	PSSetConstantBuffers	dx.context	high
-1407203B0		14072045F	27	ID3D11Device	CreateDeferredContext	dx.device	high
-1407203B0		1407205BC	24	ID3D11DeviceContext	IASetPrimitiveTopology	dx.context	high
+1407203B0	R_InitHardware	14072045F	27	ID3D11Device	CreateDeferredContext	dx.device	high
+1407203B0	R_InitHardware	1407205BC	24	ID3D11DeviceContext	IASetPrimitiveTopology	dx.context	high
 140720E00	R_SetFullscreenOutput	140720E6C	0	ID3D11Device	QueryInterface	dx.device	high
 140720E00	R_SetFullscreenOutput	140720E82	6		slot6	unknown	low
 140720E00	R_SetFullscreenOutput	140720E99	7		slot7	unknown	low

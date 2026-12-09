@@ -18,8 +18,8 @@ The result is generated into `analysis/t6mp_msstore/d3d/` (`calls.tsv`, `functio
 
 Measured on `t6mp_msstore`:
 
-- **611 call sites in 146 functions.** 113 of the functions are already reconstructed in `src/` and pass the native
-  replay; 33 are not yet (listed in `functions.tsv` with status `located`).
+- **611 call sites in 146 functions.** 114 of the functions are reconstructed in `src/` and verified against the
+  original; 32 are not yet (listed in `functions.tsv` with status `located`).
 - 117 sites have a receiver the tool can't classify by itself (a view or resource fetched through a local): they are
   listed with `slot<n>` for review, not guessed. Nearly all are in reconstructed functions, whose source names the call.
 - Outside the renderer's own object files (`140710000`-`140780000`) the callers are: four functions at `1404B0E60`-
@@ -33,7 +33,7 @@ The engine's own boundary is small, because the renderer was written as a back e
 
 | What | Engine functions (Store MP) | Direct3D today | Vulkan |
 |---|---|---|---|
-| Device, window | R_CreateDeviceInternal `14071FEA0`, R_SetupSwapChainDesc, R_ReleaseDxResources, R_CheckAndApplyVidRestart, R_SetFullscreenOutput, R_GetMonitorDimensions | device, immediate context, swap chain | instance, device, queues, swapchain |
+| Device, window | R_InitHardware `1407203B0`, R_CreateDeviceInternal `14071FEA0`, R_SetupSwapChainDesc, R_ReleaseDxResources, R_CheckAndApplyVidRestart, R_SetFullscreenOutput, R_GetMonitorDimensions | device, immediate context, swap chain | instance, device, queues, swapchain |
 | Present | RB_SwapBuffers `140735BC0`, RB_RenderThread `140736CD0` | `Present`, `ResizeBuffers` | acquire / present; recreate on resize |
 | Command buffers | R_InitCmdBufState, the worker callbacks (r_draw_lit_static_modelCallback, r_draw_depthCallback, R_DrawLitCmd, R_DrawLitBspCmd: `FinishCommandList`), RB_DrawLitCommandBuffer / RB_DrawMiscCommandBuffer / `140718370` (`ExecuteCommandList`), `1407203B0` (`CreateDeferredContext`) | 4 x 33 deferred contexts and command lists (`dx.cmdBuf`) | one command context per engine worker, recorded on the engine's own threads, executed in the engine's order |
 | Shaders | Load_CreateMaterialVertexShader `140719D10`, Load_CreateMaterialPixelShader `140719C70`, Material_ReleaseTechniqueSetResources | `CreateVertexShader` / `CreatePixelShader` on the zone's bytecode | a shader module per asset, made at the same point (see "Shaders") |
@@ -93,7 +93,8 @@ stay clockwise and pixel positions stay top-left based. No shader changes for ei
 **Memory.** Static buffers and textures go to device-local memory at load; with Resizable BAR the upload writes
 straight into it. The engine's streaming budgets and image pools stay the engine's.
 
-**Presentation.** Immediate presentation without v-sync, FIFO with it; one frame queued, with the frame's input read
+**Presentation.** Immediate presentation without v-sync, FIFO with it; real exclusive fullscreen for `r_fullscreen 1`
+("Decided" below); one frame queued, with the frame's input read
 after the wait as today (P0007, P0009). Reflex (`VK_NV_low_latency2`) and HDR come after the port (docs/roadmap.md).
 
 **Where the code goes.** `enhanced/gfx_vk/` holds the renderer: the device layer and the Vulkan implementation of each
@@ -168,8 +169,9 @@ extraction and the test take any zone list; `tools/shaders/extract.py`). Those a
 
 1. **Surface and shaders (done).** The call census; the shader compiler, reference interpreter and differential test,
    on eight multiplayer zones. Still to do here: run the shader test over every zone.
-2. **Reconstruct the 33 remaining functions** in `src/` (faithful, native replay), starting with the ones every frame
-   needs: `140718370` (the command-list flush), `1407203B0` (deferred contexts), `14071EA30`, R_InitRenderTargets,
+2. **Reconstruct the remaining functions** in `src/` (faithful, verified against the original). Done: R_InitHardware
+   `1407203B0` (device creation's caller: the deferred contexts, the initial state, the window list). Next, the ones
+   every frame needs: `140718370` (the command-list flush), R_CreateForInitOrReset `14071EA30`, R_InitRenderTargets,
    R_CheckAndApplyVidRestart, R_DrawSurfsDepthOnly, `140738DA0`, `140740270`, the clears at `14075BE80`-`140760FA0`;
    then identify and reconstruct the callers outside the renderer's files.
 3. **Device layer** (`enhanced/gfx_vk/`): loader, instance, device, swapchain on the game's window, memory, images,
@@ -183,10 +185,21 @@ extraction and the test take any zone list; `tools/shaders/extract.py`). Those a
 
 Each step is checked against frames from the Direct3D 11 build on the same scene, and against the validation layers.
 
-## Open decisions
+## Decided
 
-- **Exclusive fullscreen.** Vulkan presents to a borderless window with immediate presentation, which Windows gives
-  the same direct-to-display path as exclusive fullscreen. `VK_EXT_full_screen_exclusive` exists if a real exclusive
-  mode is wanted for `r_fullscreen 1`.
+- **Exclusive fullscreen is real exclusive fullscreen.** `r_fullscreen 1` takes the display with
+  `VK_EXT_full_screen_exclusive` in application-controlled mode: the swapchain is created with
+  `VK_FULL_SCREEN_EXCLUSIVE_APPLICATION_CONTROLLED_EXT` for the monitor `r_monitor` names
+  (`VkSurfaceFullScreenExclusiveWin32InfoEXT`), the display mode is set to `r_mode`'s, and
+  `vkAcquireFullScreenExclusiveModeEXT` / `vkReleaseFullScreenExclusiveModeEXT` take and give back the display where
+  the Direct3D build calls `SetFullscreenState` (R_SetFullscreenOutput, R_CheckAndApplyVidRestart, the window's
+  activation handling at `14049F960`). Losing it (`VK_ERROR_FULL_SCREEN_EXCLUSIVE_MODE_LOST_EXT`, alt-tab) releases
+  and re-acquires on activation, as the engine already minimises and restores. `r_fullscreen 0` is a window and
+  `r_fullscreen 2` the borderless window it is today (R_InitHardware, store_1407206E0), both with immediate
+  presentation. A driver without the extension can't do mode 1: the renderer says so at start-up and does not
+  quietly use a borderless window.
+
+## Open
+
 - **Zombies and campaign.** Everything here is measured on multiplayer. The Zombies and campaign exes have the same
   renderer at other addresses; their census and shaders follow multiplayer.

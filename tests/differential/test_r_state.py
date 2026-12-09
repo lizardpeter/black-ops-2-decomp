@@ -4806,3 +4806,78 @@ CASES.extend([
      "inputs": [{"args": [B11_GUID_OBJ], "setup": b11_ddraw_setup(hr, hw)}
                 for hr, hw in ((-1, 0x2222), (0, 0), (0, 0x2222))]},
 ])
+
+
+# ---- gfx_d3d/r_init.cpp: R_InitHardware (1407203B0), the device and everything created with it ----------------------
+INIT_HW_FLAGS = B11_BASE + 0x7000      # what the faked R_CreateDeviceInternal and R_CreateForInitOrReset return
+INIT_HW_DVARS = B11_BASE + 0x7100
+INIT_HW_SIGS = {**PIPE_SIGS, ("ID3D11Device", 27 * 8): "ip", ("ID3D11DeviceContext", 24 * 8): "i"}
+
+
+def init_hardware_parms(hwnd, fullscreen, width, height):
+    """GfxWindowParms (0x28): hwnd, hz, fullscreen, x, y, sceneWidth, sceneHeight, displayWidth, displayHeight."""
+    return struct.pack("<QiB3xiiiiii", hwnd, 60, fullscreen, 10, 20, width, height, width, height)
+
+
+def init_hardware_setup(create_hr=0, created=1, fullscreen=2, multi_gpu=True, brightness=0.5, windows=0,
+                        fullscreen_type=6, multi_gpu_type=1):
+    """fullscreen_type / multi_gpu_type: the dvar's type (1 bool, 2 float, 6 and 7 integers, anything else a string),
+    for the inlined getters' other branches; a string value is the text of the number."""
+    def setup(w):
+        model = ComModel(INIT_HW_SIGS, dumps=PIPE_DUMPS)
+        model.install(w.m)
+        model.results[("ID3D11Device", 27 * 8)] = lambda call: (call.out_object(1, "ID3D11DeviceContext"), 0)[1]
+        w.write(DX_VA + 0x8, struct.pack("<Q", model.new("ID3D11Device")))
+        w.write(DX_VA + 0x10, struct.pack("<Q", model.new("ID3D11DeviceContext")))
+        w.write(RETRY_VA, struct.pack("<i", 0))
+        w.u32(INIT_HW_FLAGS, create_hr & 0xFFFFFFFF)
+        w.u32(INIT_HW_FLAGS + 4, created)
+        # r_fullscreen (int), r_resolution, r_fontResolution, r_multiGpu (bool), r_brightness
+        text = w.alloc(str(fullscreen or 0).encode() + b"\0")
+        write_dvar(w, 0x1427E7230, INIT_HW_DVARS, fullscreen is not None, fullscreen_type,
+                   text if fullscreen_type == 8 else fullscreen or 0)
+        write_dvar(w, 0x1427E6F88, INIT_HW_DVARS + 0x80, True, 6, 720)
+        write_dvar(w, 0x1427E71D0, INIT_HW_DVARS + 0x100, True, 6, 720)
+        write_dvar(w, 0x1427E7030, INIT_HW_DVARS + 0x180, multi_gpu, multi_gpu_type,
+                   w.alloc(b"1\0") if multi_gpu_type == 8 else 1)
+        write_dvar(w, 0x1427E7050, INIT_HW_DVARS + 0x200, True, 2, brightness)
+        w.write(0x1427F1D68, struct.pack("<f", brightness))   # store_gammaBrightness
+        w.u8(0x1427F1D66, 0)                                   # s_gammaNeedUpdate
+        w.u32(0x14282E5C8, 1280)                               # vidConfig.displayWidth / displayHeight
+        w.u32(0x14282E5CC, 720)
+        w.write(0x142C3F7E8, struct.pack("<HH", 1280, 720))    # store_renderTargets[2].width / height
+        w.u32(0x14282E554, windows)                            # dx.windowCount
+        w.u32(0x14282E52C, 7)                                  # dx.gpuCount
+        w.write(0x14283E658, struct.pack("<Q", B11_BASE + 0x7400))  # backEndData
+        w.write(0x142C404F0, b"\x5A" * 0xF30)                  # gfxCmdBufInput: cleared by the function
+    return setup
+
+
+def _init_hw_flag(index):
+    return lambda mu: struct.unpack("<I", bytes(mu.mem_read(INIT_HW_FLAGS + 4 * index, 4)))[0]
+
+
+CASES.extend([
+    {"name": "R_InitHardware", "ret": "bool", "builds": STORE, "imports": dict(CRIT_IMPORTS, **CRT_CONVERT_IMPORTS),
+     "fakes": {"R_SetupSwapChainDesc": lambda mu: None, "R_CreateDeviceInternal": _init_hw_flag(0),
+               "R_SetDefaultModeDvar": lambda mu: None, "store_1407206E0": lambda mu: None,
+               "Dvar_SetIntFromSource": lambda mu: None, "store_140215300": lambda mu: None,
+               "store_140217160": lambda mu: None, "R_StoreWindowSettings": lambda mu: None,
+               "R_CreateForInitOrReset": _init_hw_flag(1), "R_InitCmdBufSourceState": lambda mu: None,
+               "R_InitCmdBufState": lambda mu: None, "R_SetRenderTarget": lambda mu: None,
+               "Dvar_SetFloatFromSource": lambda mu: None, "store_14070C5A0": lambda mu: None,
+               "store_14071E6E0": lambda mu: None},
+     "observe": {"R_SetupSwapChainDesc": "", "R_CreateDeviceInternal": "q", "R_SetDefaultModeDvar": "",
+                 "store_1407206E0": "q", "Dvar_SetIntFromSource": "qii", "store_140215300": "",
+                 "store_140217160": "", "R_StoreWindowSettings": "q", "R_CreateForInitOrReset": "",
+                 "R_InitCmdBufSourceState": "qqi", "R_InitCmdBufState": "qq", "R_SetRenderTarget": "",
+                 "Dvar_SetFloatFromSource": "q", "store_14070C5A0": "", "store_14071E6E0": ""},
+     "inputs": [{"args": [init_hardware_parms(0x51000, 1, 1920, 1080)], "setup": init_hardware_setup(**kw)}
+                for kw in ({}, {"create_hr": 0x80004005}, {"created": 0}, {"fullscreen": 0, "brightness": 0.9},
+                           {"fullscreen": None, "multi_gpu": False, "windows": 0},
+                           {"fullscreen": 1, "brightness": 1.0},
+                           # the inlined Dvar_GetInt's other types, and r_multiGpu as a string
+                           {"fullscreen": 1, "fullscreen_type": 1}, {"fullscreen": 2, "fullscreen_type": 2},
+                           {"fullscreen": 2, "fullscreen_type": 7}, {"fullscreen": 2, "fullscreen_type": 8},
+                           {"multi_gpu_type": 8})]},
+])

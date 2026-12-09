@@ -31,11 +31,11 @@ function	name	source	status	sites	unclassified	methods
 14071A140	Material_WarmAllShaders	gfx_d3d/r_material.cpp	matches	3	0	DeviceContext::DrawIndexed DeviceContext::PSSetShaderx2
 14071B200	R_InitDynamicMesh	gfx_d3d/r_buffers.cpp	matches	1	0	Device::CreateBuffer
 14071B610	R_FreeRenderBuffers	gfx_d3d/r_rendercmds.cpp	matches	4	0	IUnknown::Releasex4
-14071EA30			located	5	0	Device::CreateBuffer Device::CreateQueryx3 Device::CreateTexture3D
+14071EA30	R_CreateForInitOrReset	gfx_d3d/r_init.cpp	located	5	0	Device::CreateBuffer Device::CreateQueryx3 Device::CreateTexture3D
 14071EE90	R_ReleaseDxResources	gfx_d3d/r_init.cpp	matches	9	0	IUnknown::Releasex5 Query::Releasex2 SwapChain::Release Texture2D::Release
 14071F190	R_GetMonitorDimensions	gfx_d3d/r_init.cpp	matches	7	3	IUnknown::QueryInterface IUnknown::Releasex3
 14071FEA0	R_CreateDeviceInternal	gfx_d3d/r_init.cpp	matches	19	5	Device::CheckMultisampleQualityLevels Device::CreateBuffer Device::QueryInterface Device::Release DeviceContext::PSSetConstantBuffers DeviceContext::Release DeviceContext::VSSetConstantBuffers IUnknown::Releasex5 SwapChain::GetContainingOutput SwapChain::GetFullscreenState
-1407203B0			located	2	0	Device::CreateDeferredContext DeviceContext::IASetPrimitiveTopology
+1407203B0	R_InitHardware	gfx_d3d/r_init.cpp	matches	2	0	Device::CreateDeferredContext DeviceContext::IASetPrimitiveTopology
 140720E00	R_SetFullscreenOutput	gfx_d3d/r_init.cpp	matches	12	4	Device::QueryInterface IUnknown::Releasex5 SwapChain::GetContainingOutput SwapChain::SetFullscreenState
 140721060	R_CheckAndApplyVidRestart	gfx_d3d/r_init.cpp	located	6	0	SwapChain::ResizeTargetx3 SwapChain::SetFullscreenStatex3
 140721860	R_UnloadWorldResources	gfx_d3d/r_init.cpp	located	3	0	Device::Release IUnknown::Releasex2

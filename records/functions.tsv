@@ -904,3 +904,4 @@ t6mp_msstore	140777870	matches	src/gfx_d3d/r_init_store.cpp	R_GetDirectDrawTotal
 t6mp_msstore	1403A0290	matches	src/qcommon/common.cpp	Com_ExecStartupConfigs (Com_LocalClient_GetControllerIndex inlined); tests/differential/test_com_startup.py
 t6mp_msstore	1406B1680	matches	src/lui/lui_cod_fileio.cpp	LUI_CoD_GetRawFile; tests/differential/test_lui_cod_fileio.py
 t6zm_msstore	1406AED70	matches	src/lui/lui_cod_fileio.cpp	LUI_CoD_GetRawFile; tests/differential/test_lui_cod_fileio.py
+t6mp_msstore	1407203B0	matches	src/gfx_d3d/r_init_store.cpp	R_InitHardware; tests/differential/test_r_state.py
