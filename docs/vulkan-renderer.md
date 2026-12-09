@@ -174,6 +174,17 @@ extraction and the test take any zone list; `tools/shaders/extract.py`). Those a
    every frame needs: `140718370` (the command-list flush), R_CreateForInitOrReset `14071EA30`, R_InitRenderTargets,
    R_CheckAndApplyVidRestart, R_DrawSurfsDepthOnly, `140738DA0`, `140740270`, the clears at `14075BE80`-`140760FA0`;
    then identify and reconstruct the callers outside the renderer's files.
+
+   R_CreateForInitOrReset as read so far (not reconstructed): R_InitRenderTargets; `1407405B0`; the 32
+   `streaming_temp_image_<n>` images (Image_Register_FastFile, beside s_tempRenderTargets `14444EB00`); unless
+   g_allocateMinimalResources: R_InitRenderBuffers, the model-lighting image (Image_AllocProg, Store_ImageSetup, two
+   `CreateTexture3D` at `14444EAE0`); two R_InitDynamicVertexBufferState on store_dynamicVertexBufferPool; two
+   dynamic index buffers (`CreateBuffer` at `142C3E708`, when store_r_loadForRenderer is set); `140738DA0`; the
+   fences (dx.nextFence, dx.flushGpuQuery, dx.fencePool: `CreateQuery`, the function fails if one does); 40 x 2
+   occlusion queries at `142C3EDF8` under s_criticalSectionOcclusionQuery; per view (gfxCfg `1427E73A8`):
+   `140740BE0` and 2 x 16 RB_AllocSunFlareQueries; `140724F40`; four more queries at `1427E7388`. Still to identify:
+   `1407405B0`, `140738DA0`, `140740BE0`, `140724F40` and the layouts of the model-lighting, index-buffer and
+   occlusion-query globals.
 3. **Device layer** (`enhanced/gfx_vk/`): loader, instance, device, swapchain on the game's window, memory, images,
    buffers, command contexts, the pipeline cache. Tested on lavapipe, built for Windows by CI.
 4. **First frame:** device and swapchain from R_CreateDeviceInternal, clears and present, then the 2D path
