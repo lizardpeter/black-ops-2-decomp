@@ -1,0 +1,30 @@
+# Shaders with an output component the differential test (tests/vulkan/test_shaders.py) cannot decide on random inputs,
+# with what the test reported. Two kinds, both properties of the shader, not of the compiler:
+# - "unstable": hash-noise code, frac(dot(x, (81.24, 17.35, 37.35, 59.39))) chained, or frac(sin(x) * 42178) < k: its
+#   value changes completely with the last bit of a dot product or sine, on any device;
+# - "undefined reference value": the component is a NaN in Direct3D's own terms on every run.
+# Their other components are compared like any shader's. A shader not listed here that turns out undecided fails the test.
+ps_0431cd70fa3b43c9  1 written output components skipped in every run (1 with an undefined reference value, 0 unstable)
+ps_2638cb04b8bac1bc  1 written output components skipped in every run (1 with an undefined reference value, 0 unstable)
+ps_3cd0364ab76c1d32  1 written output components skipped in every run (1 with an undefined reference value, 0 unstable)
+ps_6e367dcbb48d3fcd  1 written output components skipped in every run (1 with an undefined reference value, 0 unstable)
+ps_ad09c941e251fc52  1 written output components skipped in every run (0 with an undefined reference value, 1 unstable)
+vs_0883aa65c55e3669  1 written output components skipped in every run (0 with an undefined reference value, 1 unstable)
+vs_1ecc2cbc0ea40324  4 written output components skipped in every run (0 with an undefined reference value, 4 unstable)
+vs_201534f1693d30d5  4 written output components skipped in every run (0 with an undefined reference value, 4 unstable)
+vs_211670c2dea73ed0  4 written output components skipped in every run (0 with an undefined reference value, 4 unstable)
+vs_3159bef7578843ef  1 written output components skipped in every run (0 with an undefined reference value, 1 unstable)
+vs_3b88769a9fc05720  4 written output components skipped in every run (0 with an undefined reference value, 4 unstable)
+vs_4559bd6bf22720ac  2 written output components skipped in every run (0 with an undefined reference value, 2 unstable)
+vs_4c76ae1d2959ade1  4 written output components skipped in every run (0 with an undefined reference value, 4 unstable)
+vs_53a3a608f206a9a5  1 written output components skipped in every run (0 with an undefined reference value, 1 unstable)
+vs_7113b9b494a5450e  4 written output components skipped in every run (0 with an undefined reference value, 4 unstable)
+vs_8638e4309120659f  2 written output components skipped in every run (0 with an undefined reference value, 2 unstable)
+vs_883a47a21696d99d  2 written output components skipped in every run (0 with an undefined reference value, 2 unstable)
+vs_b2669429f48cb47f  2 written output components skipped in every run (0 with an undefined reference value, 2 unstable)
+vs_b2b5ad8be38de85a  2 written output components skipped in every run (0 with an undefined reference value, 2 unstable)
+vs_be652f4ec2d8e998  2 written output components skipped in every run (0 with an undefined reference value, 2 unstable)
+vs_c1d5bfc76d91d1b1  5 written output components skipped in every run (0 with an undefined reference value, 5 unstable)
+vs_c3e0752b9b823997  4 written output components skipped in every run (0 with an undefined reference value, 4 unstable)
+vs_c40c43f10aa11400  1 written output components skipped in every run (0 with an undefined reference value, 1 unstable)
+vs_ca16fc9ae55f5025  2 written output components skipped in every run (0 with an undefined reference value, 2 unstable)

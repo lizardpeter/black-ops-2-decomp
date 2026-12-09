@@ -1,0 +1,121 @@
+kind	name	shaders	uses
+shader	all	3923	3923
+chunk	ISGN	3923	3923
+chunk	OSGN	3923	3923
+chunk	RDEF	3923	3923
+chunk	SHDR	3923	3923
+chunk	STAT	3923	3923
+constant_buffer	cb0 (largest 150 float4)	3776	3776
+constant_buffer	cb3 (largest 12 float4)	1911	1911
+constant_buffer	cb1 (largest 65 float4)	1198	1198
+constant_buffer	cb2 (largest 23 float4)	811	811
+extended	operand_neg	3779	40310
+extended	saturate	3667	38206
+extended	operand_abs	2625	7569
+extended	operand_absneg	30	35
+extended	sample_offset	1	15
+extended	immediate_constant_buffer	3	3
+index	TEMP[0] immediate	3907	1483905
+index	INPUT[0] immediate	3912	132482
+index	CONSTANT_BUFFER[0] immediate	3869	126332
+index	CONSTANT_BUFFER[1] immediate	3869	126332
+index	RESOURCE[0] immediate	3648	97317
+index	SAMPLER[0] immediate	3638	97249
+index	OUTPUT[0] immediate	3923	15262
+index	INDEXABLE_TEMP[0] immediate	4	76
+index	INDEXABLE_TEMP[1] immediate	4	72
+index	IMMEDIATE_CONSTANT_BUFFER[0] relative	3	29
+index	INDEXABLE_TEMP[1] relative	4	4
+interpolation	linear	3653	30091
+interpolation	linear_noperspective	118	118
+interpolation	linear_centroid	21	30
+opcode	MUL	3828	145851
+opcode	MAD	3808	126120
+opcode	ADD	3784	88829
+opcode	SAMPLE_C_LZ	2506	46684
+opcode	DP3	3672	41112
+opcode	DCL_INPUT_PS	3653	30121
+opcode	DCL_RESOURCE	3648	24657
+opcode	DCL_SAMPLER	3638	24647
+opcode	SAMPLE	3630	22950
+opcode	DIV	3687	22344
+opcode	DP4	3000	19642
+opcode	MOV	3754	16581
+opcode	RSQ	3635	15735
+opcode	EXP	3086	14925
+opcode	SQRT	3662	8803
+opcode	DCL_CONSTANT_BUFFER	3869	7696
+opcode	LOG	2829	5515
+opcode	DCL_OUTPUT	3918	4999
+opcode	DP2	2232	4894
+opcode	ENDIF	1885	4390
+opcode	IF	1885	4390
+opcode	MOVC	2195	4023
+opcode	MAX	1958	3995
+opcode	RET	3923	3924
+opcode	DCL_TEMPS	3907	3907
+opcode	MIN	2873	3221
+opcode	SAMPLE_L	2807	2881
+opcode	ELSE	1884	2244
+opcode	LT	970	2017
+opcode	GE	907	1368
+opcode	FRC	271	1236
+opcode	DCL_INPUT	250	939
+opcode	DISCARD	369	491
+opcode	ROUND_NI	141	277
+opcode	AND	138	265
+opcode	SINCOS	142	255
+opcode	DCL_OUTPUT_SIV	250	250
+opcode	ITOF	114	169
+opcode	IADD	116	158
+opcode	DCL_INPUT_PS_SIV	118	118
+opcode	SAMPLE_D	65	85
+opcode	DERIV_RTX	66	68
+opcode	DERIV_RTY	66	68
+opcode	OR	46	50
+opcode	EQ	20	47
+opcode	LD_MS	4	30
+opcode	LD	6	28
+opcode	FTOI	16	27
+opcode	ROUND_Z	6	8
+opcode	DCL_INDEXABLE_TEMP	4	4
+opcode	NOT	1	3
+opcode	BREAKC	2	2
+opcode	ENDLOOP	2	2
+opcode	IGE	2	2
+opcode	IMUL	1	2
+opcode	ISHL	2	2
+opcode	LOOP	2	2
+opcode	NE	2	2
+opcode	SAMPLE_B	2	2
+opcode	XOR	2	2
+opcode	IMAD	1	1
+opcode	IMAX	1	1
+opcode	IMIN	1	1
+opcode	INE	1	1
+opcode	ISHR	1	1
+opcode	ROUND_NE	1	1
+operand	TEMP	3907	1483905
+operand	IMMEDIATE32	3876	135446
+operand	INPUT	3912	132482
+operand	CONSTANT_BUFFER	3869	126332
+operand	RESOURCE	3648	97317
+operand	SAMPLER	3638	97249
+operand	OUTPUT	3923	15262
+operand	NULL	108	190
+operand	INDEXABLE_TEMP	4	76
+operand	IMMEDIATE_CONSTANT_BUFFER	3	29
+sampler	default	3638	21982
+sampler	comparison	2506	2665
+shader	ps_4_0	3673	3673
+shader	vs_4_0	250	250
+system_value	DCL_OUTPUT_SIV 1	250	250
+system_value	DCL_INPUT_PS_SIV 1	118	118
+test	IF nonzero	1885	4384
+test	DISCARD nonzero	369	491
+test	IF zero	1	6
+test	BREAKC nonzero	2	2
+texture	2d return 0x5555	3641	20065
+texture	cube return 0x5555	2817	2817
+texture	3d return 0x5555	1771	1771
+texture	2dms return 0x5555	4	4

@@ -4,7 +4,11 @@
     python3 tools/build_recon.py                          # the reference build (CoDMPServer_PC, x86)
     python3 tools/build_recon.py --build t6mp_msstore     # the Store build (x64)
     python3 tools/build_recon.py --build <id> --enhanced  # the enhanced build: src/ plus enhanced/
-    -> build/<build>/[enhanced/]recon.dll, recon.symbols.tsv, hybrid.tsv
+    python3 tools/build_recon.py --build t6mp_msstore --enhanced --vulkan  # with the Vulkan renderer's code
+    -> build/<build>/[enhanced/ | enhanced-vulkan/]recon.dll, recon.symbols.tsv, hybrid.tsv
+
+--vulkan compiles the code under enhanced/gfx_vk/ (T6_VULKAN; docs/vulkan-renderer.md). Until the Vulkan renderer draws
+the whole game it is a separate build, so the enhanced build people run stays the Direct3D 11 one.
 
 - Every .cpp under src/ (and enhanced/ for --enhanced) is compiled with clang for the build's architecture
   (target.toml `architecture`), so the calling convention and C++ name mangling are MSVC's. tools/recon/include
@@ -65,8 +69,8 @@ SLOT_PREFIX = "t6x@"  # x64: the slot holding the exe address of a symbol the re
 csv.field_size_limit(1 << 30)
 
 
-def out_dir(build, enhanced=False):
-    return ROOT / "build" / build / ("enhanced" if enhanced else "")
+def out_dir(build, enhanced=False, vulkan=False):
+    return ROOT / "build" / build / ("enhanced-vulkan" if vulkan else "enhanced" if enhanced else "")
 
 
 def run(*cmd, quiet_duplicates=False):
@@ -231,7 +235,10 @@ def main():
     arch = symbols.architecture(build)
     triple = ARCH[arch]["triple"]
     reference = symbols.has_map(build)
-    BUILD = out_dir(build, enhanced)
+    vulkan = "--vulkan" in sys.argv
+    if vulkan and (build != "t6mp_msstore" or not enhanced):
+        sys.exit("--vulkan requires --build t6mp_msstore --enhanced")
+    BUILD = out_dir(build, enhanced, vulkan)
     BUILD.mkdir(parents=True, exist_ok=True)
 
     objs, sources, enhanced_defs, src_defs = [], [], set(), set()
@@ -250,6 +257,8 @@ def main():
             flags.append("-DT6_STORE")  # the Store builds' source revision: its own structure layouts and changes
         if native_renderer:
             flags.append("-DT6_STORE_RENDERER_NATIVE")
+        if vulkan:
+            flags.append("-DT6_VULKAN")
         if build == "t6zm_msstore":
             flags.append("-DT6_STORE_ZM")
         if enhanced and arch == "x64":

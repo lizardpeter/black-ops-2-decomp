@@ -160,9 +160,12 @@ streaming budgets.
 
 ## Rendering
 
-- **Native Vulkan,** with no translation layers (no DXVK), as decided for Ghosts and BO3. It needs the D3D11
-  back end (`gfx_d3d/`) decompiled and its shaders converted. BO3's plan applies: DXBC to SPIR-V first, then
-  decompiled shaders one at a time.
+- **Native Vulkan: in progress** ([the Vulkan renderer](vulkan-renderer.md)). A port of the engine's renderer back
+  end at the engine's own functions, with no Direct3D device and no translation layer (no DXVK). Done: the census of
+  every Direct3D call in the exe (611 sites in 146 engine functions, 113 of them already reconstructed), and the
+  shader path: the zones' shader model 4 bytecode compiled to SPIR-V by our own compiler when a zone loads, verified
+  on every shader of the test zones against a reference interpreter. Next: the 33 functions still to reconstruct,
+  the device layer, then the first frame. Decompiled shaders replace the compiled ones one at a time.
 - **Resizable BAR:** a hardware and driver feature, not something the game turns on. Under D3D11 the driver decides
   (NVIDIA only enables it for games in its profile list). Under our Vulkan renderer we can use it directly: upload
   dynamic buffers and streamed textures straight into memory that is both device-local and CPU-visible, instead of

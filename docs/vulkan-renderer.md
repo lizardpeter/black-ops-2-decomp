@@ -1,0 +1,192 @@
+# The Vulkan renderer
+
+The enhanced build's renderer, written against Vulkan in place of Direct3D 11. It is a port of the engine's renderer
+back end, done where the engine itself talks to the graphics API: the engine's own functions are reimplemented for
+Vulkan, and no Direct3D device, Direct3D call or call-level translation exists anywhere in it (no DXVK, no wrapper
+that implements `ID3D11Device`). `src/` keeps the faithful Direct3D 11 reconstruction of every function, as for any
+other enhanced change.
+
+Status: the surface is measured, the shader path is built and verified; no engine function draws through Vulkan yet.
+"Milestones" has what is done and what is next.
+
+## The surface: where the engine uses Direct3D
+
+The Store build is LTCG, so there is no D3D wrapper layer left to swap out: each engine function calls the COM
+vtables itself. `tools/inventory/store_d3d_calls.py` finds every such call in the exe and classifies it by where its
+receiver came from (`dx.device`, `dx.context`, `dx.swapChain`, a command-buffer state's `prim.device`, an argument).
+The result is generated into `analysis/t6mp_msstore/d3d/` (`calls.tsv`, `functions.tsv`, `methods.tsv`).
+
+Measured on `t6mp_msstore`:
+
+- **611 call sites in 146 functions.** 113 of the functions are already reconstructed in `src/` and pass the native
+  replay; 33 are not yet (listed in `functions.tsv` with status `located`).
+- 117 sites have a receiver the tool can't classify by itself (a view or resource fetched through a local): they are
+  listed with `slot<n>` for review, not guessed. Nearly all are in reconstructed functions, whose source names the call.
+- Outside the renderer's own object files (`140710000`-`140780000`) the callers are: four functions at `1404B0E60`-
+  `1404B15B0` with their own shaders, layout and a full state save and restore (`store_1404B15B0`, called from
+  RB_SwapBuffers); dynamic-texture creation and upload at `140405380`, `14047xxxx`, `14048xxxx`, `140490A30`;
+  `14049F960` (fullscreen state), `1405CD260`, `1405DF940`. None is identified yet.
+- NVIDIA's TXAA library (`TxaaOpenDX`, `1400022B0`...) makes its own D3D calls. It is a Direct3D-only binary library:
+  the Vulkan renderer has no TXAA (FXAA and MSAA are the engine's own and stay).
+
+The engine's own boundary is small, because the renderer was written as a back end from the start:
+
+| What | Engine functions (Store MP) | Direct3D today | Vulkan |
+|---|---|---|---|
+| Device, window | R_CreateDeviceInternal `14071FEA0`, R_SetupSwapChainDesc, R_ReleaseDxResources, R_CheckAndApplyVidRestart, R_SetFullscreenOutput, R_GetMonitorDimensions | device, immediate context, swap chain | instance, device, queues, swapchain |
+| Present | RB_SwapBuffers `140735BC0`, RB_RenderThread `140736CD0` | `Present`, `ResizeBuffers` | acquire / present; recreate on resize |
+| Command buffers | R_InitCmdBufState, the worker callbacks (r_draw_lit_static_modelCallback, r_draw_depthCallback, R_DrawLitCmd, R_DrawLitBspCmd: `FinishCommandList`), RB_DrawLitCommandBuffer / RB_DrawMiscCommandBuffer / `140718370` (`ExecuteCommandList`), `1407203B0` (`CreateDeferredContext`) | 4 x 33 deferred contexts and command lists (`dx.cmdBuf`) | one command context per engine worker, recorded on the engine's own threads, executed in the engine's order |
+| Shaders | Load_CreateMaterialVertexShader `140719D10`, Load_CreateMaterialPixelShader `140719C70`, Material_ReleaseTechniqueSetResources | `CreateVertexShader` / `CreatePixelShader` on the zone's bytecode | a shader module per asset, made at the same point (see "Shaders") |
+| Vertex formats | Material_BuildVertexDecl `140719DA0`, R_UpdateVertexDecl | input layouts | vertex attribute tables (part of the pipeline) |
+| Render state | Load_CreateStateBits, R_HW_CreateBlendState, R_HW_CreateDepthStencilState, R_HW_SetDepthStencilState, R_SetState, Store_ReleaseStateObjects | state objects in trees keyed by state bits | no objects: the state bits are the pipeline key |
+| Samplers | R_HW_ForceSamplerState, R_ForceDefaultSamplers | sampler states by sampler-state bits | samplers by the same bits |
+| Static geometry | Load_VertexBuffer, Load_IndexBuffer | immutable buffers | device-local buffers, uploaded at load |
+| Dynamic geometry | R_InitDynamicMesh, R_InitDynamicVertexBufferState, RB_UploadDynamicBuffers, R_SetVertexData, R_SetIndexDataIndexCount, R_SetQuadMeshData, R_UploadModelLighting | `Map(WRITE_DISCARD)` | persistently mapped rings |
+| Textures | Image_Create2DTexture_PC, Image_Create3DTexture_PC, Image_CreateCubeTexture_PC, Store_ImageUploadData, Store_ImageUploadVolume, Image_Release, Image_ReleaseStreamed, RB_PCCopyImageGenMIPCmd | textures and shader resource views | images and views, uploaded at load and by the streamer |
+| Render targets | R_InitRenderTargets, R_AllocateTempRenderTarget, R_ShareRenderTargetMip, Store_ImageSetupRenderTarget, R_InitSizedRenderTargetImage, Store_InitSizedTargetWithDepth, R_CreateDepthReadImage, the shutdown functions | textures with target and depth views (`store_renderTargets[72]`) | images with attachment views |
+| Binding and drawing | R_SetRenderTarget, Store_ClearScreen, R_ChangeDepthRange, R_SetupPass, R_SetupPassPerObjectArgs, R_SetPassShaderStableArguments, R_SetReflectionProbe, R_TextureOverride, R_SetStreamSource, R_ClearAllStreamSources, R_DrawIndexedPrimitive, the R_Tess* and R_Draw* functions, RB_EndTessSurface | context calls | the same functions recording Vulkan |
+| Resolves, copies | R_Resolve, R_ResolveFloatZ, RB_FilterImage, R_GetBackBufferData | `ResolveSubresource`, `CopyResource` | resolves and copies |
+| Queries | RB_AllocSunFlareQueries, RB_SampleSunFlareQueries, RB_HW_ReadOcclusionQuery, `140740270`; the fence pool (`dx.fencePool`, `dx.flushGpuQuery`) | occlusion and event queries | an occlusion query pool; fences on the queue's timeline |
+| Video | BinkMoviePlayer::MakeBinkTexturePC and the R_Cinematic lock / unlock functions | dynamic textures mapped for Bink to decode into | mapped staging memory, copied to images |
+| Gamma, video memory | RB_SetGammaRamp, R_GetDirectDrawAvailableVidMem / TotalVidMem | DXGI output gamma, DirectDraw | a present-time curve; the memory budget extension |
+
+## How it is built
+
+**One place per engine object.** The engine's structures keep their layout; a field that held a Direct3D object
+holds the renderer's own object of the same role. Nothing outside the functions above ever looked inside those
+fields, and every one of those functions is replaced.
+
+| Engine field | Holds |
+|---|---|
+| `GfxImage`'s texture | an image: `VkImage`, its view, its memory |
+| vertex and index buffer pointers (`XSurface`, the world's vertex data, the dynamic buffers) | a buffer: `VkBuffer`, its memory, the mapping for dynamic ones |
+| `MaterialVertexShader` / `MaterialPixelShader` program | a shader: the module and its interface (inputs, outputs, constant buffers, textures) |
+| `MaterialVertexDeclaration`'s per-type declarations | attribute tables |
+| `GfxCmdBufPrimState.device`, `GfxCmdBuf.device`, `dx.cmdBuf[].context` | a command context: the command buffer the engine thread is recording, the bound-state shadow, its constant ring |
+| `store_renderTargets[]` colour and depth views | attachment views |
+| `GfxCmdBufState.blendState` / `depthStencilState` / `rasterizerState` | unused: `R_SetState` keeps the state bits, which select the pipeline |
+
+**Pipelines are made when materials load, not when drawing.** A pipeline is (vertex shader, pixel shader, vertex
+declaration type, the pass's two state-bit words and stencil mask, the target's formats and sample count). A
+material's techniques, passes and `stateBitsTable` are all known when its zone loads (docs/assets/rendering.md), and
+the render targets' formats are fixed at init, so the pipelines a material can use are created then, on the loader's
+threads, with a pipeline cache kept in the game folder. Drawing looks a pipeline up in the pass's own table. Viewport,
+scissor, stencil reference and depth bias are dynamic state, as the engine changes them per draw.
+
+**Constants.** The engine keeps four constant buffers (0x990, 0x410, 0x200 and 0xC0 bytes, the same four for both
+stages) and re-uploads a dirty one whole before a draw (R_DrawIndexedPrimitive). Each command context owns a
+persistently mapped ring: a dirty buffer is copied into the ring and bound by offset. The GPU late latch
+(docs/roadmap.md) builds on this: the camera's constants live in mapped memory the GPU reads when it starts the frame.
+
+**Textures and samplers.** The engine already filters redundant binds (`samplerTexture[16]`, `samplerState[16]` in
+`GfxCmdBufState`); what changes is pushed as descriptors (push descriptors are core in Vulkan 1.4), image by
+texture register and sampler by sampler register.
+
+**Threads.** The engine records draws on worker threads into deferred contexts and plays the lists back on the render
+thread in a fixed order. Each worker's context records a secondary command buffer directly; the render thread
+executes them in the engine's order inside the pass. Nothing is captured and replayed.
+
+**Coordinates.** Clip-space depth is 0 to 1 in both APIs and the engine already uses reversed depth (near 1, far 0).
+Vulkan's y points down: viewports get a negative height, which reproduces Direct3D's mapping exactly, so front faces
+stay clockwise and pixel positions stay top-left based. No shader changes for either.
+
+**Memory.** Static buffers and textures go to device-local memory at load; with Resizable BAR the upload writes
+straight into it. The engine's streaming budgets and image pools stay the engine's.
+
+**Presentation.** Immediate presentation without v-sync, FIFO with it; one frame queued, with the frame's input read
+after the wait as today (P0007, P0009). Reflex (`VK_NV_low_latency2`) and HDR come after the port (docs/roadmap.md).
+
+**Where the code goes.** `enhanced/gfx_vk/` holds the renderer: the device layer and the Vulkan implementation of each
+engine function, in files named after the original source file. It is compiled by
+`tools/build_recon.py --build t6mp_msstore --enhanced --vulkan` (`T6_VULKAN`) into its own output directory. While the
+port is incomplete this is a second build and the enhanced build people run stays Direct3D 11; a renderer can't be
+half one API and half the other, so there is no per-function switch. When the Vulkan build draws the whole game it
+becomes the enhanced build and the Direct3D-only enhancements (`enhanced/gfx_d3d/`, P0005, P0007, P0011) are retired.
+There is no fallback to Direct3D afterwards.
+
+## Shaders
+
+The zones hold compiled Direct3D shaders (DXBC, shader model 4). The game hands those bytes to the driver when a
+zone loads; the Vulkan renderer compiles them to SPIR-V at the same point, with our own compiler
+(`enhanced/gfx_vk/dxbc_spirv.cpp`), and keeps the result in a cache in the game folder keyed by the shader's hash.
+This is an asset conversion at load, like decoding a texture format: it involves no Direct3D, and nothing is converted
+while drawing. As shaders are decompiled, the reconstructed source replaces the converted module one shader at a time,
+verified by the same test.
+
+**What the shaders use** (`tools/shaders/dxbc_census.py` → `analysis/t6mp_msstore/shaders/census.tsv`; measured on the
+3,923 distinct shaders of eight multiplayer zones: front end, common, one map, the post-processing code zone, patches):
+
+- `ps_4_0` (3,673) and `vs_4_0` (250) only: no geometry, hull, domain or compute shaders;
+- 65 instructions: float arithmetic, comparisons, a little integer code, `sample` in all its forms including
+  comparison, `ld` / `ld2dms`, `if` / `else`, two shaders with a loop, `discard`, derivatives;
+- 2D, cube, 3D and (four shaders) multisampled 2D textures, all float; default and comparison samplers;
+- constant buffers `cb0`-`cb3` (at most 150, 65, 23 and 12 `float4`), always indexed by a constant; three shaders
+  with an immediate constant buffer, four with indexable temps;
+- the only system value is the position (vertex output, pixel input).
+
+**The compiler** handles exactly that set and reports anything else as an error naming the instruction; it never
+approximates. It keeps Direct3D's defined behaviour where SPIR-V's default differs: `min` / `max` / saturate with a
+NaN, `ftoi` saturation, shift counts, unordered `ne`, `discard` that keeps derivatives valid (demote to helper), the
+pixel position's `w`. Vertex shader arithmetic is not contracted and the position is invariant, so the depth prepass,
+lit and shadow passes, which draw the same geometry with different shaders, agree on depth. Registers are untyped in
+shader model 4; temps are kept as integers and read through bit casts, so no bit pattern ever passes through a float.
+
+**Verification** (`tests/vulkan/test_shaders.py`, in CI on Mesa lavapipe):
+
+1. every shader compiles and `spirv-val` accepts the module for Vulkan 1.3;
+2. every shader runs on a Vulkan device with random constants, inputs and texture colours (four runs each, over
+   signed and positive ranges), and `tools/shaders/sm4.py`, a reference interpreter written from the Direct3D
+   specification independently of the compiler, runs the bytecode on the same values. Pixel shaders are drawn and
+   their targets read back for a 2x2 quad (so derivatives exist); vertex shaders are captured with transform feedback.
+   Every output component a shader writes must agree.
+
+How close "agree" is depends on the shader, so the test measures it: no device rounds `log`, `exp`, `rsq`, `sqrt`,
+`sin` and `cos` exactly, and the game's specular code raises to powers up to 8192, which multiplies a logarithm's
+last-bit error by 8192. The reference runs three times, exactly and with those functions' results pushed up and down
+by 1e-5 (and `mad`, dot products and `div` by 3e-7); the device must be inside the span of the three, with a margin.
+Integer results and masks must match bit for bit. A component whose reference value is undefined in Direct3D (the
+logarithm of a negative random colour) or swings by more than 2% under that push is skipped for that run, and every
+written component has to be compared in at least one run.
+
+Result on the 3,923 shaders: all compile and validate; 15,692 runs, 227,495 components compared, none disagrees.
+29,533 components were skipped in some run. 24 shaders have a component skipped in every run and are listed with the
+reason in `tests/vulkan/undecided.txt`: 20 contain a hash-noise generator (`frac(dot(x, (81.24, 17.35, 37.35, 59.39)))`
+chained, or `frac(sin(x) * 42178) < k`), whose value changes completely with the last bit of a dot product on any
+device, and 4 write a component that is a NaN on every random input. A shader outside that list that can't be decided
+fails the test.
+
+Two things the tests found and fixed in the compiler: image types have to be shared between texture registers
+(SPIR-V forbids duplicates), and a computed index into an immediate constant buffer or indexable temp can be outside
+the array at run time, which Direct3D defines (zero) and SPIR-V does not, so the compiled read clamps the index and
+selects zero.
+
+What the test does not cover: texture coordinates, filtering, mip selection and sample offsets (textures are one
+colour), interpolation across a triangle (inputs are constant), and the 221 other Store and Season Pass zones (the
+extraction and the test take any zone list; `tools/shaders/extract.py`). Those are exercised when frames are compared.
+
+## Milestones
+
+1. **Surface and shaders (done).** The call census; the shader compiler, reference interpreter and differential test,
+   on eight multiplayer zones. Still to do here: run the shader test over every zone.
+2. **Reconstruct the 33 remaining functions** in `src/` (faithful, native replay), starting with the ones every frame
+   needs: `140718370` (the command-list flush), `1407203B0` (deferred contexts), `14071EA30`, R_InitRenderTargets,
+   R_CheckAndApplyVidRestart, R_DrawSurfsDepthOnly, `140738DA0`, `140740270`, the clears at `14075BE80`-`140760FA0`;
+   then identify and reconstruct the callers outside the renderer's files.
+3. **Device layer** (`enhanced/gfx_vk/`): loader, instance, device, swapchain on the game's window, memory, images,
+   buffers, command contexts, the pipeline cache. Tested on lavapipe, built for Windows by CI.
+4. **First frame:** device and swapchain from R_CreateDeviceInternal, clears and present, then the 2D path
+   (RB_DrawStretchPic and the UI quads): the menus.
+5. **World:** static and dynamic geometry, the lit, depth and shadow passes on the worker contexts, post-processing,
+   resolves, queries, Bink.
+6. **Switch over:** the Vulkan build becomes the enhanced build; Direct3D-only enhancements retired; then late latch
+   on the GPU, Reflex, HDR.
+
+Each step is checked against frames from the Direct3D 11 build on the same scene, and against the validation layers.
+
+## Open decisions
+
+- **Exclusive fullscreen.** Vulkan presents to a borderless window with immediate presentation, which Windows gives
+  the same direct-to-display path as exclusive fullscreen. `VK_EXT_full_screen_exclusive` exists if a real exclusive
+  mode is wanted for `r_fullscreen 1`.
+- **Zombies and campaign.** Everything here is measured on multiplayer. The Zombies and campaign exes have the same
+  renderer at other addresses; their census and shaders follow multiplayer.

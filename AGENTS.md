@@ -26,6 +26,7 @@ If a generated file is wrong, fix the script that wrote it and re-run. Don't pat
 | `tests/replay/` | Store reconstructions against the original natively: the mapped exe and the `src/` files built for the host, side by side (`replay.py`, `run.py`, `verify_*.py` with their `*_probe.cpp`) |
 | `tools/assets/`, `tests/assets/`, `docs/assets*` | Asset formats for the Forge importer: reference readers, their tests, and the per-kind docs (`docs/assets.md` has the rules and the inventory) |
 | `tools/` | Fetching, inventory, PDB extraction, Ghidra scripts, matching, the hybrid-link build (`build_recon.py`, `symbols.py`, `recon/`), status and graph generation |
+| `enhanced/gfx_vk/`, `tools/shaders/`, `tests/vulkan/` | The Vulkan renderer (docs/vulkan-renderer.md): its code (built only with `tools/build_recon.py --vulkan`), the shader tools (extraction from zones, census, the reference interpreter `sm4.py`) and the host tests that run on a Vulkan device. `analysis/<build>/d3d/` (every Direct3D call in the exe, `tools/inventory/store_d3d_calls.py`) and `analysis/<build>/shaders/` are generated |
 | `reconstructed_dlls/`, `tools/dlls/` | Authored, evidence-based source reconstructions of the original XCurl/Bink code, with hash-pinned fetch/inventory utilities; no vendor binary blobs or unverified drop-in replacements (see `docs/dll-reconstruction.md`) |
 
 ## Addresses
