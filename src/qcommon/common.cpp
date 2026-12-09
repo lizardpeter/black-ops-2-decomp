@@ -50,6 +50,34 @@ float Com_ViewScaleMsec(float sec)
 }
 
 #ifdef T6_STORE
+// ---- startup (the Store build's client) -------------------------------------------------------------------------
+#include "database/db_registry.h"
+#include "universal/q_shared.h"
+
+extern const char *store_14420E670;  // text the Store reads from a file at startup (14049A210); names the controls config
+
+// 1403A0290 (Store; the server's 006C0390 and the Xbox 360 client's 825F8540 have the same name). The Xbox 360's,
+// without its developer autoexec_mp.cfg (between the two Cbuf_Execute calls, which stay) and safe mode's
+// safemode_mp.cfg: the defaults, the controls for the language (or the generic ones when the language has none), an
+// optional config, then the key bindings file, all run at once.
+void Com_ExecStartupConfigs(LocalClientNum_t localClientNum, const char *configFile)
+{
+	Cbuf_AddText(localClientNum, "exec default_mp.cfg\n");
+	char controls[64];
+	Com_sprintf(controls, sizeof(controls), "default_mp_controls_%s.cfg",
+	            Com_IsDedicatedServer() ? "english" : store_14420E670);
+	if (DB_FindXAssetHeader(ASSET_TYPE_RAWFILE, controls, true, -1).data)
+		Cbuf_AddText(localClientNum, va("exec %s\n", controls));
+	else
+		Cbuf_AddText(localClientNum, "exec default_mp_controls.cfg\n");
+	if (configFile)
+		Cbuf_AddText(localClientNum, va("exec %s\n", configFile));
+	Cbuf_AddText(localClientNum, va("binds %s\n", "bindings_mp.bdg"));
+	Cbuf_AddText(localClientNum, va("updateMustHaveBindings\n"));
+	Cbuf_Execute(localClientNum, Com_LocalClient_GetControllerIndex(localClientNum));
+	Cbuf_Execute(localClientNum, Com_LocalClient_GetControllerIndex(localClientNum));
+}
+
 // ---- the frame (the Store build: a client's; the dedicated server's Com_Frame_Try_Block_Function, 006BF540, runs the
 // server instead and is not reconstructed yet) --------------------------------------------------------------------
 #include "cgame/cg_local.h"

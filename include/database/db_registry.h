@@ -5,6 +5,7 @@ enum XAssetType : int
 {
 	ASSET_TYPE_FONT = 20,
 	ASSET_TYPE_FONTICON = 21,
+	ASSET_TYPE_RAWFILE = 41,
 };
 
 struct Font_s;

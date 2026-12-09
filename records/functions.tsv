@@ -901,3 +901,4 @@ t6mp_msstore	14076D890	matches	src/gfx_d3d/r_cinematic_bink_store.cpp	BinkMovieP
 t6mp_msstore	14076DDC0	matches	src/gfx_d3d/r_cinematic_bink_store.cpp	BinkMoviePlayer::R_Cinematic_Lock_textures (server 00A9A4D0); verified by tests/differential/test_r_state.py
 t6mp_msstore	1407777C0	matches	src/gfx_d3d/r_init_store.cpp	R_GetDirectDrawAvailableVidMem; verified by tests/differential/test_r_state.py
 t6mp_msstore	140777870	matches	src/gfx_d3d/r_init_store.cpp	R_GetDirectDrawTotalVidMem; verified by tests/differential/test_r_state.py
+t6mp_msstore	1403A0290	matches	src/qcommon/common.cpp	Com_ExecStartupConfigs (Com_LocalClient_GetControllerIndex inlined); tests/differential/test_com_startup.py

@@ -267,6 +267,11 @@ def usercmd(bits):
     return struct.pack("<iII", 0, bits >> 32, bits & 0xFFFFFFFF) + bytes(0x44 - 12)
 
 
+# The Store's Com_sprintf and va (140471EC0, 140472000) format through the UCRT's __stdio_common_vsprintf, an import
+# the emulator doesn't model (the original faults on every input), so these two run on the x86 builds only; the
+# Store's are identified by their bodies (records/names.tsv).
+X86_ONLY = ["CoDMPServer_PC", "t6mp"]
+
 CASES = [
     {"name": "TRACK_q_shared", "ret": "void", "inputs": [[]],
      "fakes": {"track_static_alloc_internal": returns(None)}, "observe": {"track_static_alloc_internal": "qisi"}},
@@ -353,7 +358,7 @@ CASES = [
      "inputs": [[cstr(s)] for s in STRINGS + ["^^1x", "^^^11a", "a\tb\nc", "^", "~\x7f ", "^1^2^3", "^a"]] +
                [[cstr(random_text(rng.randrange(30)))] for _ in range(60)]},
     {"name": "I_CleanChar", "ret": "char", "inputs": ints(range(-128, 128))},
-    {"name": "Com_sprintf", "ret": "int",
+    {"name": "Com_sprintf", "ret": "int", "builds": X86_ONLY,
      "inputs": [[bytes(32), n, cstr(f), *a] for n in (1, 4, 8, 32)
                 for f, a in [("", []), ("abc", []), ("%s-%d", [cstr("name"), 42]), ("%08x|%5.2s|", [0xBEEF, cstr("xyz")]),
                              ("%%%c", [65]), ("%s", [cstr("x" * 40)])]]},
@@ -371,7 +376,7 @@ CASES = [
      "inputs": [[v, bytes(16), 16] for v in [0, 1, -1, 9, 10, -10, 123456789, -123456789, 2**31 - 1, -2**31]] +
                [[rng.randrange(-2**31, 2**31), bytes(16), 12] for _ in range(80)] + [[5, bytes(16), 4]],
      "fakes": ASSERT_FAKE, "observe": ASSERT_SEEN},
-    {"name": "va", "ret": "cstr",
+    {"name": "va", "ret": "cstr", "builds": X86_ONLY,
      "inputs": [{"args": [cstr(f), *a], "setup": (lambda w, i=i: w.u32(VA_INFO + 0x1000, i))}
                 for i in (0, 1, 3, -1, 7) for f, a in [("plain", []), ("%s=%d", [cstr("key"), 7]),
                                                        ("%s", [cstr("y" * 1100)]), ("%c%c", [ord("a"), ord("b")])]],
