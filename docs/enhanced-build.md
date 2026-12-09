@@ -15,6 +15,20 @@ outside a game at most every 16 ms in the menus (62.5 fps) and every 33 ms while
 on the performance counter like the gameplay cap: `com_menuMaxFps` and `com_loadingMaxFps`, both 240 by default (the
 original's 62.5 and 30), 0 to 1000; 0 is no cap of its own (`com_maxfps` only). In a game nothing changes.
 
+**P0023, settings that stay set** (`enhanced/qcommon/enhanced_config.cpp`). The Store build saves only what its two
+profiles hold: the graphics options in the hardware profile (`hardwareprofiles\hardware_mp.chp`, the 34 dvars
+`ddl/profile_hardware.ddl` lists, such as `r_vsync`, `com_maxfps` and `cg_fov_default`) and the gamer profile's own
+fields. Every other archived setting went back to its default each time the game started (B0051), the enhanced
+build's own included. Now they're kept in `t6_enhanced.cfg` next to `t6_enhanced.dll`:
+- At startup the file runs as config text once, with the game's other startup configs (`Com_ExecStartupConfigs`),
+  before the hardware profile is applied; any command works there, as in any config.
+- When an archived setting changes, the next frame writes the file again (whole, through `t6_enhanced.cfg.tmp`) if its
+  text changed: a `seta name "value"` line for each archived setting that isn't at its default, sorted by name. The
+  hardware profile's settings are left to it, and a setting at its default isn't written, so a later change of default
+  isn't pinned by an old copy. Lines you add by hand are replaced at the next save; set them in game or in the console
+  instead, or keep commands in a config of your own.
+- Multiplayer only for now.
+
 **Dvar registration** (`enhanced/universal/dvar.cpp`). Every dvar is registered through `Dvar_RegisterNew` (the
 first time) or `Dvar_Reregister` (again on each map load, or after a config file made it first); the typed
 `Dvar_Register*` functions and the registrations the Store inlines into their callers (r_vsync's) call one of the two.
@@ -23,7 +37,8 @@ and ZM exes by `tests/replay/verify_dvar_register_new.py` and `verify_dvar_rereg
 flags and default adjusted first, by name (without case, as the game's lookup does) and type:
 
 - **P0018, settings without the cheat flag.** `cg_fov` and `cg_fovScale` lose `DVAR_CHEAT` (0x80) on every
-  registration, so they can be set without `sv_cheats` and aren't put back to their default while cheats are off.
+  registration, so they can be set without `sv_cheats` and aren't put back to their default while cheats are off, and
+  gain `DVAR_ARCHIVE` (1), so they're kept in `t6_enhanced.cfg` (P0023).
 - **P0020, different defaults.** `r_vsync` defaults to off (the original's default on held the frame rate to the
   display's refresh rate, with no in-game option to change it) and `cg_fovScale` to 1.6 (original 1; `cg_fov` keeps
   its 65). A default is the dvar's reset value and its value until something sets it: a value the gamer profile or a
@@ -51,7 +66,7 @@ functions write, and every call they make, for both builds).
 **P0003, MW2019 sensitivity:**
 - **`m_sens`, in MW2019's units.** One count turns the view by `m_sens` × 0.0066 degrees: the same number gives the
   same cm/360 as in Modern Warfare (2019). The default is 1.5 (about 29 cm per 360° at 3200 DPI); the range is 0.01
-  to 100, and it's saved in the config like any archived setting (`seta m_sens 1.5`, or `/m_sens 1.5` in the
+  to 100, and it's kept in `t6_enhanced.cfg` like any archived setting (P0023: `seta m_sens 1.5`, or `/m_sens 1.5` in the
   console).
 - **The same at any field of view.** Hip fire and aiming down sights turn alike; the FOV and ADS scales don't apply.
   The menu's mouse sensitivity slider no longer does anything; set `m_sens` instead.
@@ -91,7 +106,7 @@ functions write, and every call they make, for both builds).
   thread before it reads input, so a frame's input, simulation and submission run back to back, and only the GPU
   overlaps them.
 - **`r_renderOverlap 1`** brings back the original's overlap: a higher frame-rate ceiling when the CPU is the limit,
-  at up to a frame more input latency. It's saved in the config.
+  at up to a frame more input latency. It's kept in `t6_enhanced.cfg` (P0023).
 - **`com_frameTiming 1`** measures where each frame's time goes and writes it once a second to
   `t6_frame_timing.log` next to `t6_enhanced.dll` (the Store build has no console output): frames per second, and the
   average and maximum in milliseconds of the main thread's own work, its waits (for the render thread, the display
@@ -159,7 +174,8 @@ reconstructed (`records/bugs.tsv` B0029).
 3. Start multiplayer as usual. `t6_enhanced.log` appears next to the DLLs and should end with
    `enhanced build active`.
 
-To remove it, delete `XINPUT1_4.dll` and `t6_enhanced.dll` (and the log).
+To remove it, delete `XINPUT1_4.dll` and `t6_enhanced.dll` (and the log, and `t6_enhanced.cfg` if you don't want its
+settings back later).
 
 ## Opening Custom Games locally
 

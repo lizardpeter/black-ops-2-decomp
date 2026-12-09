@@ -24,6 +24,7 @@
 #include "enhanced/dxgi_flip.h"
 #include "enhanced/frame_timing.h"
 #include "enhanced/custom_games.h"
+#include "enhanced/enhanced_config.h"
 
 #include "client/client.h"
 #include "qcommon/qcommon.h"
@@ -123,6 +124,9 @@ void Com_Frame_Try_Block_Function()
 	CustomGames_UpdateStartup();
 	LocalClientNum_t localClientNum = Com_LocalClients_GetPrimary();
 	sub_1403A2FF0(localClientNum);
+#ifndef T6_STORE_ZM
+	EnhancedConfig_WriteIfChanged();  // P0023: archived settings to t6_enhanced.cfg when one changed
+#endif
 	store_14226A120 = 0;
 	int minMsec = 1;
 	int maxFps = Com_FrameMaxFps();
@@ -153,4 +157,33 @@ void Com_Frame_Try_Block_Function()
 	FrameTiming_Add(FRAME_TIMING_MAIN_FRAME, frameStart);
 	FrameTiming_EndFrame();
 }
+#ifndef T6_STORE_ZM
+#include "database/db_registry.h"
+#include "universal/q_shared.h"
+
+extern const char *store_14420E670;
+
+// src: Store MP 1403A0290 Com_ExecStartupConfigs. Enhanced (P0023): t6_enhanced.cfg's text is added after the bindings,
+// before the buffer runs, so its settings are in place before the hardware profile is applied (Com_Init applies it
+// next) and before anything reads them.
+void Com_ExecStartupConfigs(LocalClientNum_t localClientNum, const char *configFile)
+{
+	Cbuf_AddText(localClientNum, "exec default_mp.cfg\n");
+	char controls[64];
+	Com_sprintf(controls, sizeof(controls), "default_mp_controls_%s.cfg",
+	            Com_IsDedicatedServer() ? "english" : store_14420E670);
+	if (DB_FindXAssetHeader(ASSET_TYPE_RAWFILE, controls, true, -1).data)
+		Cbuf_AddText(localClientNum, va("exec %s\n", controls));
+	else
+		Cbuf_AddText(localClientNum, "exec default_mp_controls.cfg\n");
+	if (configFile)
+		Cbuf_AddText(localClientNum, va("exec %s\n", configFile));
+	Cbuf_AddText(localClientNum, va("binds %s\n", "bindings_mp.bdg"));
+	Cbuf_AddText(localClientNum, va("updateMustHaveBindings\n"));
+	EnhancedConfig_AddToBuffer(localClientNum);
+	Cbuf_Execute(localClientNum, Com_LocalClient_GetControllerIndex(localClientNum));
+	Cbuf_Execute(localClientNum, Com_LocalClient_GetControllerIndex(localClientNum));
+}
+#endif
+
 #endif

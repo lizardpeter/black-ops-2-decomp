@@ -217,6 +217,9 @@ def check_rest_of_frame_is_the_original(ctx):
         # the clock 20 ms past the last frame (one clock for both: the microsecond model), so both first polls end
         # their waits with the same msec
         p["initialized"] = 1
+        # no archived dvar changed: with one changed, the enhanced frame also saves t6_enhanced.cfg and clears the
+        # bit (P0023, tests/enhanced/test_enhanced_config.py)
+        p["flags"] &= ~1
 
         def setup(w, p=p):
             cf.frame_setup(p)(w)

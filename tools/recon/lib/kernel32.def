@@ -18,3 +18,4 @@ LocalFree
 GetTickCount64
 MoveFileExW
 GetFileSizeEx
+DeleteFileW

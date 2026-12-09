@@ -86,6 +86,7 @@ static_assert(sizeof(dvar_t) == 0x60 && __builtin_offsetof(dvar_t, current) == 0
 
 enum
 {
+	DVAR_ARCHIVE = 1 << 0,    // kept between sessions (seta)
 	DVAR_CHEAT = 1 << 7,      // changes only while sv_cheats is on, and goes back to its default when it's off
 	DVAR_EXTERNAL = 1 << 14,  // a string dvar a mod or the UI set, read through the typed getters (descriptive name)
 };

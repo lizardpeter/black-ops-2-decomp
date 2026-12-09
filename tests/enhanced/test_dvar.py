@@ -2,8 +2,8 @@
 
 Dvar_RegisterNew and Dvar_Reregister are run in the original and the enhanced build on the same dvar state; every byte
 they write to the exe's globals, and every call they make, is compared. The enhanced run differs only where the
-patches say: cg_fov and cg_fovScale (any letter case) lose DVAR_CHEAT (0x80) on every registration, and so aren't put
-back to their default while cheats are off; r_vsync (bool) defaults to false and cg_fovScale (float) to 1.6, as the
+patches say: cg_fov and cg_fovScale (any letter case) lose DVAR_CHEAT (0x80) and gain DVAR_ARCHIVE (1) on every
+registration, and so aren't put back to their default while cheats are off and are saved; r_vsync (bool) defaults to false and cg_fovScale (float) to 1.6, as the
 new dvar's current, latched and reset values, or as the default Dvar_MakeExplicitType gets for a dvar a config file
 made first. Other names, and the same names with another type, register exactly as in the original.
 """
@@ -13,7 +13,7 @@ from unicorn import x86_const as x86
 
 PATCH = "P0018, P0020"
 BUILDS = ["t6mp_msstore", "t6zm_msstore"]
-DVAR_CHEAT = 0x80
+DVAR_CHEAT, DVAR_ARCHIVE = 0x80, 0x1
 STRING_IDS = 0x31000000  # the fake string table: id n is at mt_buffer + 4 + 24 n
 F = lambda x: struct.pack("<f", x)
 STATE = {}
@@ -116,7 +116,7 @@ def check_new_dvars(ctx):
             want_r, want_w, want_c = register_new(ctx, a, "orig", name, type_, flags, value)
             got_r, got_w, got_c = register_new(ctx, a, "enh", name, type_, flags, value)
             assert got_r == want_r and got_c == want_c, (name, flags, got_c, want_c)
-            w = expect(want_w, a, flags & ~DVAR_CHEAT if unlocked else None, new_value)
+            w = expect(want_w, a, (flags & ~DVAR_CHEAT) | DVAR_ARCHIVE if unlocked else None, new_value)
             diff = sorted(k for k in set(w) | set(got_w) if w.get(k) != got_w.get(k))
             assert not diff, f"{name} type {type_} flags {flags:#x}: bytes differ at {[hex(d) for d in diff[:8]]}"
 
@@ -154,7 +154,7 @@ def check_reregistered_dvars(ctx):
                     got_r, got_w, got_c = reregister(ctx, a, "enh", name, type_, flags, value, existing)
                     tag = f"{name} type {type_} old {old_flags:#x} flags {flags:#x} cheats {cheats}"
                     # the expected run: the original given the patched flags and default
-                    eflags = flags & ~DVAR_CHEAT if unlocked else flags
+                    eflags = (flags & ~DVAR_CHEAT) | DVAR_ARCHIVE if unlocked else flags
                     evalue = new_value or value
                     exp_r, exp_w, exp_c = reregister(ctx, a, "orig", name, type_, eflags, evalue, existing)
                     # Dvar_Reregister returns nothing: RAX is whatever was left in it

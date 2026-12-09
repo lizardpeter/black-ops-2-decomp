@@ -6,7 +6,8 @@
 // their callers (r_vsync's), call one of the two. Both take the registration's flags and default here first:
 // - P0018: settings that only change what the player sees are registered without DVAR_CHEAT, so they can be set
 //   without sv_cheats and aren't put back to their default when cheats are off (Dvar_Reregister does that to a cheat
-//   dvar). Removed on every registration, so re-registering (each map load) doesn't bring the flag back.
+//   dvar), and with DVAR_ARCHIVE, so they're kept in t6_enhanced.cfg (P0023) like other settings. On every
+//   registration, so re-registering (each map load) doesn't bring the cheat flag back.
 // - P0020: different defaults. A dvar's default is its reset value, and its value until something sets it (the gamer
 //   profile, a config file, the console); a value already set is kept, as for any default.
 // A rule applies only to its own name (compared without case, as the game's lookup does) and type; everything else
@@ -66,7 +67,7 @@ void Dvar_EnhancedRegistration(const char *dvarName, dvarType_t type, unsigned i
 	for (const char *name : s_unlockedCheatDvars)
 	{
 		if (SameDvarName(dvarName, name))
-			*flags &= ~DVAR_CHEAT;
+			*flags = (*flags & ~DVAR_CHEAT) | DVAR_ARCHIVE;
 	}
 	for (const EnhancedDefault &d : s_enhancedDefaults)
 	{
