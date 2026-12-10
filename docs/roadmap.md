@@ -260,9 +260,19 @@ Progress:
   hints, which show a dvar's value, domain and description), but not the engine's own prints. The enhanced build
   supplies a Com_Printf that prints to the console, for the reconstructed code that calls it; restoring prints in
   the Store's own code (the reply to querying a dvar, "Unknown command") means overriding those functions.
-- Still to do: storage for what the Store dropped (the completion state `conDrawInputGlob`, the input colours, the
-  `con_*` drawing dvars), the Store's renderer and dvar functions the console calls, the typewriter materials in its
-  `cgMedia`, then the hooks (the `~` branch of CL_KeyEvent 1401A70B0, CL_CharEvent, drawing from SCR_UpdateScreen).
+- The Store kept more of the console than its key handling shows. Con_Init (14019FF30) still sets up
+  g_consoleField, the 32 history lines and the completion state, and links clear and con_echo; CL_InitRenderer
+  (1401AEB00) still loads the console material and consoleFont; the character events (inlined into Com_EventLoop
+  14039BC20) still type into g_consoleField while the console's key catcher is on, and backspace still resets the
+  completion. What is gone: Con_ToggleConsole is empty (CL_KeyEvent 1401A70B0's `~` branch toggles only the output
+  window, with shift), CL_KeyEvent returns where the server calls Console_Key, and SCR_DrawScreenField
+  (1401BCB30) no longer calls Con_DrawConsole. The console's own dvars (con_inputBoxColor and the rest) are not
+  registered.
+- So the enhanced build needs: Com_EventLoop with the `~` toggle and Console_Key restored; SCR_DrawScreenField
+  with Con_DrawConsole; the con_* dvars registered; adapters from the server's draw calls to the Store's
+  (R_AddCmdDrawTextInternal is 14071C880 with the width argument the server fills with 1.0 and no cursor;
+  Field_Draw 1401A43A0 takes four arguments); and the remaining helpers (about 40, listed by tools/runtime_link.py
+  once the hooks exist).
 
 ## Rust rewrite
 
