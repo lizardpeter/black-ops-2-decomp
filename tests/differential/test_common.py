@@ -34,3 +34,60 @@ def view_scale_inputs():
 CASES = [
     {"name": "Com_ViewScaleMsec", "ret": "float", "builds": SERVER, "inputs": view_scale_inputs()},
 ]
+
+
+# --- Com_EventLoop (server): the system's events from a scripted queue (Sys_GetEvent faked; it fills the caller's
+# sysEvent_t); every handler faked and observed. A line from the console window (SE_CONSOLE) points at scratch text.
+import random
+import struct
+
+from unicorn import x86_const as x86
+
+EV = {}
+
+
+def get_event(mu):
+    out = struct.unpack("<I", bytes(mu.mem_read(mu.reg_read(x86.UC_X86_REG_ESP) + 4, 4)))[0]
+    ev = EV["queue"].pop(0) if EV["queue"] else (0, 0, 0, 0, 0)
+    time, kind, value, value2, ptr = ev
+    mu.mem_write(out, struct.pack("<iiiiiI", time, kind, value, value2, 0, ptr))
+    return out
+
+
+def render_end(m, mu):
+    m.observed.append(("D3DPERF_EndEvent",))
+    mu.reg_write(x86.UC_X86_REG_EAX, 0)
+
+
+def event_setup(queue, primary, render):
+    def run(w):
+        q = []
+        for time, kind, value, value2, text in queue:
+            q.append((time, kind, value, value2, w.cstr(text) if text is not None else 0))
+        EV["queue"], EV["primary"], EV["render"] = q, primary, render
+    return run
+
+
+def event_inputs(n, seed):
+    r = random.Random(seed)
+    out = [{"args": [], "setup": event_setup([], 0, 1)}]
+    for _ in range(n):
+        q = []
+        for _ in range(r.randint(1, 6)):
+            kind = r.choice((1, 1, 2, 2, 3, 4, 7, -1))
+            q.append((r.randint(0, 99999), kind, r.choice((96, 126, 13, 65, 0xA0, 300)), r.randint(0, 1),
+                      r.choice(("map mp_raid", "", "quit")) if kind == 3 else None))
+        out.append({"args": [], "setup": event_setup(q, r.choice((0, 2, -1)), r.randint(0, 1))})
+    return out
+
+
+EVENT_FAKES = {"Sys_GetEvent": get_event, "Com_LocalClients_GetPrimary": lambda mu: EV["primary"],
+               "Sys_IsRenderThread": lambda mu: EV["render"], "PIXBeginNamedEvent": lambda mu: None,
+               "Com_ClientPacketEvent": lambda mu: None, "CL_KeyEvent": lambda mu: None,
+               "CL_CharEvent": lambda mu: None, "Cbuf_AddText": lambda mu: None, "Z_Free": lambda mu: None,
+               "Com_Error": lambda mu: None}
+EVENT_SEEN = {"PIXBeginNamedEvent": "is", "Com_ClientPacketEvent": "", "CL_KeyEvent": "iiii", "CL_CharEvent": "ii",
+              "Cbuf_AddText": "is", "Z_Free": "si", "Com_Error": "isi", "Sys_IsRenderThread": ""}
+CASES.append({"name": "Com_EventLoop", "ret": "void", "builds": SERVER, "fakes": EVENT_FAKES,
+              "observe": EVENT_SEEN, "imports": {"d3d9.dll!D3DPERF_EndEvent": (render_end, 0)},
+              "inputs": event_inputs(200, 3029)})

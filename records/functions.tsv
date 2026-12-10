@@ -230,6 +230,7 @@ t6mp_msstore	140192B70	matches	src/client/cl_input.cpp	CL_UpdateAirburstMarkDist
 CoDMPServer_PC	007972D0	matches	src/win32/win_gamepad.cpp	GPad_IsActive; tests/differential/test_win_gamepad.py
 CoDMPServer_PC	004FEB60	matches	src/client/cl_keys.cpp	Key_IsCatcherActive; tests/differential/test_cl_keys.py
 CoDMPServer_PC	008EEE10	matches	src/live/live_win.cpp	Live_IsSystemUiActive; tests/differential/test_live_win.py
+CoDMPServer_PC	006BDA20	matches	src/qcommon/common.cpp	Com_EventLoop; tests/differential/test_common.py
 CoDMPServer_PC	006BF470	matches	src/qcommon/common.cpp	Com_ViewScaleMsec; tests/differential/test_common.py
 CoDMPServer_PC	00910420	matches	src/demo/demo_playback.cpp	Demo_IsPlaybackInited; tests/differential/test_demo_camera.py
 CoDMPServer_PC	009037C0	matches	src/demo/demo_camera.cpp	Demo_IsThirdPersonCamera; tests/differential/test_demo_camera.py

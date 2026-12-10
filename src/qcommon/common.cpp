@@ -49,6 +49,85 @@ float Com_ViewScaleMsec(float sec)
 #endif
 }
 
+// ---- events ----------------------------------------------------------------------------------------------------
+#include "qcommon/threads.h"
+
+
+// What the system queues for the frame (win32/win_main.cpp: Sys_GetEvent)
+enum sysEventType_t
+{
+	SE_NONE = 0,     // the queue is empty
+	SE_KEY = 1,      // evValue the key, evValue2 down
+	SE_CHAR = 2,     // evValue the character typed
+	SE_CONSOLE = 3,  // evPtr a line typed in the dedicated server's console window
+};
+
+struct sysEvent_t
+{
+	int evTime;
+	sysEventType_t evType;
+	int evValue;
+	int evValue2;
+	int evPtrLength;
+	void *evPtr;
+};
+
+sysEvent_t Sys_GetEvent();
+void Com_ClientPacketEvent();
+void CL_KeyEvent(LocalClientNum_t localClientNum, int key, int down, unsigned int time);
+void CL_CharEvent(LocalClientNum_t localClientNum, int key);
+#ifdef T6_STORE
+extern "C" void free(void *memory);
+#else
+extern "C" void Z_Free(void *ptr, int type);  // universal/com_memory.cpp (C linkage)
+void PIXBeginNamedEvent(int color, const char *name, ...);  // gfx_d3d/r_utils.cpp
+extern "C" __declspec(dllimport) int __stdcall D3DPERF_EndEvent();
+#endif
+
+// 006BDA20  qcommon/common.cpp:3029 (Store MP 14039BC20, which inlines CL_CharEvent)
+// Handles every queued event: keys to the first local client, typed characters, lines from the dedicated server's
+// console window as commands; then, the queue empty, the network's packets.
+void Com_EventLoop()
+{
+#ifndef T6_STORE
+	PIXBeginNamedEvent(-1, "Com_EventLoop");
+#endif
+	LocalClientNum_t localClientNum = Com_LocalClients_GetPrimary();
+	for (;;)
+	{
+		const sysEvent_t ev = Sys_GetEvent();
+		switch (ev.evType)
+		{
+		case SE_NONE:
+			Com_ClientPacketEvent();
+#ifndef T6_STORE
+			if (Sys_IsRenderThread())
+				D3DPERF_EndEvent();
+#endif
+			return;
+		case SE_KEY:
+			localClientNum = LOCAL_CLIENT_0;
+			CL_KeyEvent(LOCAL_CLIENT_0, ev.evValue, ev.evValue2, ev.evTime);
+			break;
+		case SE_CHAR:
+			CL_CharEvent(LOCAL_CLIENT_0, ev.evValue);
+			break;
+		case SE_CONSOLE:
+			Cbuf_AddText(localClientNum, (const char *)ev.evPtr);
+#ifdef T6_STORE
+			free(ev.evPtr);
+#else
+			Z_Free(ev.evPtr, 12);
+#endif
+			Cbuf_AddText(localClientNum, "\n");
+			break;
+		default:
+			Com_Error(ERR_FATAL, "\x15" "Com_EventLoop: bad event type %i", ev.evType);
+			break;
+		}
+	}
+}
+
 #ifdef T6_STORE
 // ---- startup (the Store build's client) -------------------------------------------------------------------------
 #include "database/db_registry.h"
@@ -103,7 +182,6 @@ T6_STATIC int com_lastFrameIndex T6_AT("", "com_lastFrameIndex");
 T6_STATIC int com_lastFrameTime[3] T6_AT("", "com_lastFrameTime");
 T6_STATIC float com_lastFrameTime_base[3] T6_AT("", "com_lastFrameTime_base");
 bool Com_IsDedicatedServer();
-void Com_EventLoop();
 void Cbuf_Execute(LocalClientNum_t localClientNum, ControllerIndex_t controllerIndex);
 void TaskManager2_ProcessTasks(ControllerIndex_t controllerIndex);
 void DB_LoadLoadFastfilesForNewContent();
