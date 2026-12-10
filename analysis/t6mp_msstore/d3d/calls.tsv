@@ -265,9 +265,9 @@ function	name	site	slot	interface	method	receiver	confidence
 140721060	R_CheckAndApplyVidRestart	14072143B	14	IDXGISwapChain	ResizeTarget	dx.swapChain	high
 140721060	R_CheckAndApplyVidRestart	1407214BE	10	IDXGISwapChain	SetFullscreenState	dx.swapChain	high
 140721060	R_CheckAndApplyVidRestart	14072151C	14	IDXGISwapChain	ResizeTarget	dx.swapChain	high
-140721860	R_UnloadWorldResources	1407218E3	2	IUnknown	Release	global:142C3EA18	medium
-140721860	R_UnloadWorldResources	140721907	2	IUnknown	Release	global:142C3EA30	medium
-140721860	R_UnloadWorldResources	140721AA9	2	ID3D11Device	Release	dx.device	high
+140721860	R_ShutdownInternal	1407218E3	2	IUnknown	Release	global:142C3EA18	medium
+140721860	R_ShutdownInternal	140721907	2	IUnknown	Release	global:142C3EA30	medium
+140721860	R_ShutdownInternal	140721AA9	2	ID3D11Device	Release	dx.device	high
 1407236E0	R_UI3D_Shutdown	14072372D	2	IUnknown	Release	global:142C3F9D8	medium
 1407236E0	R_UI3D_Shutdown	14072373F	2	IUnknown	Release	global:142C3F9E0	medium
 1407236E0	R_UI3D_Shutdown	140723773	2	IUnknown	Release	global:142C3F9B8	medium
@@ -447,9 +447,9 @@ function	name	site	slot	interface	method	receiver	confidence
 14075A9D0	R_SetQuadMeshData	14075AA4F	14	ID3D11DeviceContext	Map	dx.context	high
 14075A9D0	R_SetQuadMeshData	14075AB9C	15	ID3D11DeviceContext	Unmap	dx.context	high
 14075BE80	RB_CreateVisionLut	14075C0FC	50	ID3D11DeviceContext	ClearRenderTargetView	state.prim.device	medium
-14075C240	store_14075C240	14075C54A	53	ID3D11DeviceContext	ClearDepthStencilView	global:142C414F0	medium
-14075C240	store_14075C240	14075CC10	7		slot7	[global:142C3F7B0+0x0]	low
-14075C240	store_14075C240	14075CC48	2	IUnknown	Release	unknown	medium
+14075C240	RB_AdditionalPostFX	14075C54A	53	ID3D11DeviceContext	ClearDepthStencilView	global:142C414F0	medium
+14075C240	RB_AdditionalPostFX	14075CC10	7		slot7	[global:142C3F7B0+0x0]	low
+14075C240	RB_AdditionalPostFX	14075CC48	2	IUnknown	Release	unknown	medium
 14075D000	RB_SSAO	14075D10A	50	ID3D11DeviceContext	ClearRenderTargetView	global:142C414F0	medium
 14075D000	RB_SSAO	14075D23C	50	ID3D11DeviceContext	ClearRenderTargetView	global:142C414F0	medium
 14075D000	RB_SSAO	14075D34B	50	ID3D11DeviceContext	ClearRenderTargetView	global:142C414F0	medium

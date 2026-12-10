@@ -348,4 +348,132 @@ unsigned int R_GetDirectDrawTotalVidMem(GUID *guid)
     IUnknown_Release(dd);
     return (hr<0)?0u:totalMem;
 }
+
+void R_SyncRenderThread();                         // 14071B7F0
+void R_UnregisterCmds();                           // 14076BCD0
+void store_140216140();                            // (name made up) called before the device's resources go
+void store_140727FA0(int,bool);                    // (names made up) the stream threads' shutdown: 1443C552D and
+void store_140728410(bool);                        // the critical sections at 1441FBAB0 / 1441FBB00
+int NvAPI_Stereo_DestroyHandle(void *stereoHandle);  // 14007C3B0
+void TxaaCloseDX(TxaaCtxDX *ctx);                  // 140002210
+extern HANDLE store_144070008;
+extern const dvar_t *r_txaaSupported;
+extern bool store_rendererInitialized;             // 1427E7511 (name made up): set at the end of R_Init's device set-up
+extern int store_shutdownDestroyWindow;            // 1443C97DC (name made up): R_Shutdown's argument (1401AEDA0)
+extern int store_rendererRegistered;               // 1443E5E90 (name made up)
+extern int store_142C3EA08;                        // (names made up) two objects released here, the first while
+extern void *store_142C3EA18;                     // 142C3EA08 is non-zero
+extern int store_142C3EA20;
+extern void *store_142C3EA30;
+extern void *store_142C402E0;
+extern void *store_142C3E760;
+extern bool store_streamThreadsStarted;            // 1443C552D (name made up)
+extern int store_14283DFC0;
+extern void *store_14283DFD8;
+extern CinematicTextureSet store_cinematicTextures;  // 142C64738 (name made up)
+extern void *store_1427E6A50[7];                   // (names made up) VirtualAlloc'd in the device set-up (14071E6E0)
+extern void *store_1427E6A88;
+extern void *store_1427E6A90;
+extern void *store_14266ADE0[];                    // two per client view (gfxCfg.maxClientViews)
+extern void *store_1427E6A98[];
+
+// 140721860  gfx_d3d/r_init.cpp (Xbox 360 client MAP: R_ShutdownInternal 82C59998)
+// The renderer's shutdown, run on the render thread when R_Shutdown (1401AEDA0) sets its event. The streams' sources
+// cleared, the model lighting reset, the world forgotten; with destroyWindow (R_Shutdown's argument) also the stream
+// threads, the device's resources, the windows, the state objects, NVIDIA's stereo and TXAA contexts, the device and
+// the renderer's VirtualAlloc'd buffers. R_UnregisterCmds last, as on the Xbox 360.
+void R_ShutdownInternal()
+{
+    if(!store_rendererInitialized){
+        return;
+    }
+    R_SyncRenderThread();
+    EnterCriticalSection(&s_criticalSectionDxDevice);
+    store_rendererInitialized=false;
+    ResetEvent(store_144070008);
+    r_glob.startedRenderThread=false;
+    if(DX(device)!=nullptr){
+        R_ClearAllStreamSources(&gfxCmdBufState.prim);
+    }
+    store_rendererRegistered=0;
+    if(store_world!=nullptr){
+        R_ResetModelLighting();
+    }
+    if(store_142C3EA08!=0){  // no null check on the object: bugs.tsv B0082
+        do{
+            IUnknown_Release(store_142C3EA18);
+            bool retry=alwaysfails!=0;
+            store_142C3EA18=nullptr;
+            if(!retry)break;
+        }while(true);
+    }
+    if(store_142C3EA30!=nullptr){
+        do{
+            IUnknown_Release(store_142C3EA30);
+            bool retry=alwaysfails!=0;
+            store_142C3EA30=nullptr;
+            if(!retry)break;
+        }while(true);
+    }
+    store_world=nullptr;
+    __builtin_memset(gfxDrawConsts.outdoorLookupMatrix,0,sizeof(gfxDrawConsts.outdoorLookupMatrix));
+    g_worldDraw=nullptr;
+    store_142C3EA08=0;
+    store_142C3EA20=0;
+    store_142C402E0=nullptr;
+    R_ResetModelLighting();
+    store_world=nullptr;
+    store_142C3E760=nullptr;
+    if(store_shutdownDestroyWindow!=0){  // (the freed buffers keep their pointers: bugs.tsv B0083)
+        if(store_streamThreadsStarted){
+            store_streamThreadsStarted=false;
+            store_140727FA0(0,true);
+            store_14283DFC0=0;
+            store_140728410(true);
+            BinkMoviePlayer::R_Cinematic_ReleaseImages(&store_cinematicTextures);
+            free(store_14283DFD8);
+            store_14283DFD8=nullptr;
+        }
+        store_140216140();
+        R_ReleaseDxResources();
+        while(DX(windowCount)!=0){
+            --DX(windowCount);
+            if(IsWindow(DX(windows)[DX(windowCount)].hwnd)){
+                DestroyWindow(DX(windows)[DX(windowCount)].hwnd);
+            }
+            DX(windows)[DX(windowCount)].hwnd=nullptr;
+        }
+        Store_ReleaseStateObjects();
+        if(DX(device)!=nullptr){
+            NvAPI_Stereo_DestroyHandle(DX(nvStereoHandle));
+            DX(nvStereoHandle)=nullptr;
+            if(r_txaaSupported!=nullptr&&Dvar_GetBool(r_txaaSupported)){
+                TxaaCloseDX(&DX(txaaCtx));
+            }
+            IUnknown_Release(DX(device));
+            DX(device)=nullptr;
+        }
+        for(int i=0;i<4;++i){
+            VirtualFree(modelLightGlob.pixelFreeBits[i],0,0x8000u);
+        }
+        VirtualFree(modelLightGlob.lightingOrigins,0,0x8000u);
+        VirtualFree(modelLightGlob.lightingInfo,0,0x8000u);
+        for(int i=0;i<2;++i){
+            if(s_backEndData[i].commands!=nullptr){
+                VirtualFree(*reinterpret_cast<void **>(s_backEndData[i].commands),0,0x8000u);  // its first field
+            }
+        }
+        for(int i=0;i<7;++i){
+            VirtualFree(store_1427E6A50[i],0,0x8000u);
+        }
+        VirtualFree(store_1427E6A88,0,0x8000u);
+        VirtualFree(store_1427E6A90,0,0x8000u);
+        for(unsigned int i=0;i<gfxCfg.maxClientViews;++i){
+            VirtualFree(store_14266ADE0[i],0,0x8000u);
+            VirtualFree(store_1427E6A98[i],0,0x8000u);
+        }
+    }
+    LeaveCriticalSection(&s_criticalSectionDxDevice);
+    R_UnregisterCmds();
+}
 #endif

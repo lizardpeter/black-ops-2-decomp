@@ -18,8 +18,8 @@ The result is generated into `analysis/t6mp_msstore/d3d/` (`calls.tsv`, `functio
 
 Measured on `t6mp_msstore`:
 
-- **611 call sites in 146 functions.** 126 of the functions are reconstructed in `src/` and verified against the
-  original; 20 are not yet (listed in `functions.tsv` with status `located`).
+- **611 call sites in 146 functions.** 127 of the functions are reconstructed in `src/` and verified against the
+  original; 19 are not yet (listed in `functions.tsv` with status `located`).
 - 117 sites have a receiver the tool can't classify by itself (a view or resource fetched through a local): they are
   listed with `slot<n>` for review, not guessed. Nearly all are in reconstructed functions, whose source names the call.
 - Outside the renderer's own object files (`140710000`-`140780000`) the callers are: four functions at `1404B0E60`-
@@ -201,6 +201,8 @@ extraction and the test take any zone list; `tools/shaders/extract.py`). Those a
      sheeting and anaglyph inlined; flame, electrified, transported, poison, revive and the generic filter are calls
      not reconstructed yet), the post-blur list, superflares, the sun's flare and blind, waypoints, the scene blur
      and the saved-screen blends.
+   - R_ShutdownInternal `140721860` (was called R_UnloadWorldResources): the renderer's shutdown on the render
+     thread, and with R_Shutdown's destroyWindow the device, windows, NVIDIA contexts and VirtualAlloc'd buffers.
    - R_InitScene `14070C5A0`: the 50 draw surface stages and their lists (the server PDB's GfxScene, now named in
      the Store header).
 
@@ -217,7 +219,7 @@ extraction and the test take any zone list; `tools/shaders/extract.py`). Those a
      client's MAP).
    - `140718370` is the scene's draw orchestrator (4126 bytes, seven ExecuteCommandList calls).
 
-   Then R_DrawSurfsDepthOnly, R_UnloadWorldResources, and the callers outside the renderer's
+   Then R_DrawSurfsDepthOnly and the callers outside the renderer's
    files (`1404xxxxx`, `1405xxxxx`), whose modules are not identified yet.
 3. **Device layer** (`enhanced/gfx_vk/`): loader, instance, device, swapchain on the game's window, memory, images,
    buffers, command contexts, the pipeline cache. Tested on lavapipe, built for Windows by CI. Done so far:

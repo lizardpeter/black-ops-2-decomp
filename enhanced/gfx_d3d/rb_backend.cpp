@@ -175,7 +175,7 @@ void RB_RenderThreadFrame();
 struct GfxMeshData;
 void RB_UploadDynamicBuffers(GfxMeshData *mesh);  // 140736BA0, src/gfx_d3d/rb_backend.cpp
 void R_Init();
-void R_UnloadWorldResources();
+void R_ShutdownInternal();
 void R_ShutdownRenderTargets();
 void R_InitRenderTargets();
 void RB_InitCodeImages();
@@ -300,7 +300,7 @@ void RB_RenderThread(unsigned int threadContext)
 			}
 			else if (WaitForSingleObject(store_144070048, 0) == WAIT_OBJECT_0)
 			{
-				R_UnloadWorldResources();
+				R_ShutdownInternal();
 				ResetEvent(store_144070048);
 			}
 			else if (!DX(doResizeBuffers))

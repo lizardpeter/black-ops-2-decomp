@@ -160,6 +160,8 @@ HWND GetDesktopWindow();
 HWND CreateWindowExA(DWORD,const char *,const char *,DWORD,int,int,int,int,HWND,HANDLE,HINSTANCE,void *);
 BOOL DestroyWindow(HWND);
 BOOL SetEvent(HANDLE);
+BOOL ResetEvent(HANDLE);
+BOOL IsWindow(HWND);
 DWORD WaitForSingleObject(HANDLE,DWORD);
 typedef struct D3D11_INPUT_ELEMENT_DESC
 {

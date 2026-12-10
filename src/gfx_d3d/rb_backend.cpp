@@ -151,12 +151,12 @@ void RB_SwapBuffers()
 #include <string.h>
 
 extern HANDLE store_144070008;     // names made up: two more requests to the render thread (what they ask is not read
-extern HANDLE store_144070048;     // yet): 140721570 and 140721860 answer them
+extern HANDLE store_144070048;     // yet): 140721570 and 140721860 (R_ShutdownInternal) answer them
 extern void *s_renderThreadBackEndData;  // the frame the render thread is drawing (name made up)
 extern "C" int alwaysfails;  // universal/assertive.cpp: always 0; the engine's D3D calls loop do { } while (alwaysfails)
 void RB_RenderThreadFrame();       // 140736950 (name made up): the back end, then RB_SwapBuffers
 void R_Init();
-void R_UnloadWorldResources();
+void R_ShutdownInternal();
 void R_ShutdownRenderTargets();
 void R_InitRenderTargets();
 void RB_InitCodeImages();
@@ -310,7 +310,7 @@ void RB_RenderThread(unsigned int threadContext)
 			}
 			else if (WaitForSingleObject(store_144070048, 0) == WAIT_OBJECT_0)
 			{
-				R_UnloadWorldResources();
+				R_ShutdownInternal();
 				ResetEvent(store_144070048);
 			}
 			else if (!DX(doResizeBuffers))

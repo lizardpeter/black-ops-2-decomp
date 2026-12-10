@@ -6213,3 +6213,122 @@ CASES.extend([
           "flashed": _FLASHED, "save": (0, 1), "saved_times": (0, 0, 4800, 0), "nv": 1},
      )]},
 ])
+
+
+# ---- gfx_d3d/r_init.cpp: R_ShutdownInternal (140721860) ---------------------------------------------------------------
+SHUT_LOG = B11_BASE + 0xA000        # every call, in order, with its arguments (compared memory)
+_shut = {}
+
+
+def _shut_log(data):
+    _shut["m"].program_write(SHUT_LOG + _shut["used"], data)
+    _shut["used"] += len(data)
+
+
+def _shut_fake(tag, regs=0):
+    """An engine call: its tag and its first `regs` integer arguments."""
+    def fake(mu):
+        args = [mu.reg_read(r) for r in (X.UC_X86_REG_RCX, X.UC_X86_REG_RDX, X.UC_X86_REG_R8)][:regs]
+        _shut_log(tag + b"".join(struct.pack("<Q", a) for a in args))
+    return fake
+
+
+def _shut_import(tag, regs, result=0, effect=None):
+    def model(m, mu):
+        args = [mu.reg_read(r) for r in (X.UC_X86_REG_RCX, X.UC_X86_REG_RDX, X.UC_X86_REG_R8)][:regs]
+        _shut_log(tag + b"".join(struct.pack("<Q", a) for a in args))
+        value = effect(m, mu, args) if effect else result
+        mu.reg_write(X.UC_X86_REG_RAX, value)
+    return model
+
+
+def _shut_is_window(m, mu, args):
+    return int(args[0] in _shut["windows"])
+
+
+SHUT_IMPORTS = {
+    "kernel32.dll!EnterCriticalSection": (_shut_import(b"ENTR", 1), 1),
+    "kernel32.dll!LeaveCriticalSection": (_shut_import(b"LEAV", 1), 1),
+    "kernel32.dll!ResetEvent": (_shut_import(b"RSET", 1, 1), 1),
+    "kernel32.dll!VirtualFree": (_shut_import(b"VFRE", 3, 1), 3),
+    "user32.dll!IsWindow": (_shut_import(b"ISWN", 1, effect=_shut_is_window), 1),
+    "user32.dll!DestroyWindow": (_shut_import(b"DSWN", 1, 1), 1),
+    "api-ms-win-crt-heap-l1-1-0.dll!free": (_shut_import(b"FREE", 1), 1),
+}
+SHUT_SIGS = {("IUnknown", 2 * 8): "", ("ID3D11Device", 2 * 8): ""}
+
+
+def shutdown_setup(initialized=1, destroy=1, device=True, world=True, count=1, first=True, second=True, streams=1,
+                   windows=2, live=(0, 1), txaa=1, txaa_type=1, txaa_dvar=True, commands=(True, True), views=2):
+    """count: 142C3EA08 (the first object is released only when it is non-zero, null or not). live: the windows
+    IsWindow says still exist."""
+    def setup(w):
+        _shut.update(m=w.m, used=0)
+        model = ComModel(SHUT_SIGS)
+        model.install(w.m)
+        w.u8(0x1427E7511, initialized)
+        w.u32(0x1443C97DC, destroy)
+        w.write(DX_VA + 0x8, struct.pack("<Q", model.new("ID3D11Device") if device else 0))
+        w.write(DX_VA + 0x58, struct.pack("<Q", 0x5EE0))                                      # nvStereoHandle
+        w.write(0x144070008, struct.pack("<Q", 0x4E4E))                                       # the event
+        w.u8(0x1427E7330, 1)                                                                  # startedRenderThread
+        w.u32(0x1443E5E90, 0x77)
+        w.write(0x1428383F8, struct.pack("<Q", w.alloc(bytes(0x40)) if world else 0))       # store_world
+        w.write(0x142C3E680, struct.pack("<16f", *[1.0 + i for i in range(16)]))             # gfxDrawConsts
+        w.write(0x142C3E6C0, struct.pack("<8f", *[2.0 + i for i in range(8)]))               # identityPlacement
+        w.write(0x1427E7328, struct.pack("<Q", 0x6060))                                       # g_worldDraw
+        w.u32(0x142C3EA08, count)
+        w.write(0x142C3EA18, struct.pack("<Q", model.new("IUnknown") if first else 0))
+        w.u32(0x142C3EA20, 0x55)
+        w.write(0x142C3EA30, struct.pack("<Q", model.new("IUnknown") if second else 0))
+        w.write(0x142C402E0, struct.pack("<Q", 0x2E02E0))
+        w.write(0x142C3E760, struct.pack("<Q", 0x760760))
+        w.u8(0x1443C552D, streams)
+        w.u32(0x14283DFC0, 9)
+        w.write(0x14283DFD8, struct.pack("<Q", 0xDFD8))
+        _shut["windows"] = set()
+        w.u32(0x14282E554, windows)                                                           # dx.windowCount
+        for i in range(4):
+            hwnd = 0x1000 + i
+            if i in live:
+                _shut["windows"].add(hwnd)
+            w.write(0x14282E558 + 0x20 * i, struct.pack("<Q", hwnd))
+        value = txaa
+        if txaa_type == 8:
+            value = w.alloc(str(txaa).encode() + b"\0")
+        write_dvar(w, 0x1427E6EF8, VID_DVARS, txaa_dvar, txaa_type, value)                    # r_txaaSupported
+        for i in range(4):
+            w.write(0x14444EA88 + 8 * i, struct.pack("<Q", 0xA880 + i))                       # pixelFreeBits
+        w.write(0x14444EA68, struct.pack("<QQ", 0xA680, 0xA700))                              # lightingInfo, origins
+        for i, present in enumerate(commands):
+            w.write(0x143709E48 + 0x4D6E00 * i,
+                    struct.pack("<Q", w.alloc(struct.pack("<Q", 0xC0DE0 + i)) if present else 0))
+        for i in range(7):
+            w.write(0x1427E6A50 + 8 * i, struct.pack("<Q", 0x6A500 + i))
+        w.write(0x1427E6A88, struct.pack("<QQ", 0x6A880, 0x6A900))
+        w.u32(0x1427E73A8, views)                                                             # gfxCfg.maxClientViews
+        for i in range(4):
+            w.write(0x14266ADE0 + 8 * i, struct.pack("<Q", 0xADE00 + i))
+            w.write(0x1427E6A98 + 8 * i, struct.pack("<Q", 0x6A980 + i))
+        w.u32(0x142155DFC, 0)                                                                 # alwaysfails
+    return setup
+
+
+CASES.extend([
+    {"name": "R_ShutdownInternal", "ret": "void", "builds": STORE, "imports": SHUT_IMPORTS,
+     "fakes": {"R_SyncRenderThread": _shut_fake(b"SYNC"), "R_ClearAllStreamSources": _shut_fake(b"CLSS", 1),
+               "R_ResetModelLighting": _shut_fake(b"RML_"), "store_140727FA0": _shut_fake(b"STRA", 2),
+               "store_140728410": _shut_fake(b"STRB", 1), "R_Cinematic_ReleaseImages": _shut_fake(b"CINE", 1),
+               "store_140216140": _shut_fake(b"S216"), "R_ReleaseDxResources": _shut_fake(b"RDXR"),
+               "Store_ReleaseStateObjects": _shut_fake(b"RSOB"), "NvAPI_Stereo_DestroyHandle": _shut_fake(b"NVSD", 1),
+               "TxaaCloseDX": _shut_fake(b"TXCL", 1), "R_UnregisterCmds": _shut_fake(b"UNRG")},
+     "inputs": [{"args": [], "setup": shutdown_setup(**kw)} for kw in (
+         {}, {"initialized": 0}, {"destroy": 0}, {"destroy": 0, "device": False}, {"device": False},
+         {"world": False}, {"world": False, "destroy": 0}, {"count": 0}, {"count": 0, "second": False},
+         {"count": 3, "second": False}, {"streams": 0}, {"windows": 0}, {"windows": 4, "live": (0, 2, 3)},
+         {"windows": 1, "live": ()}, {"txaa": 0}, {"txaa": 1, "txaa_type": 8}, {"txaa": 0, "txaa_type": 8},
+         {"txaa_dvar": False}, {"commands": (False, True)}, {"commands": (True, False)}, {"commands": (False, False)},
+         {"views": 0}, {"views": 1}, {"views": 4},
+         {"device": False, "streams": 0, "windows": 0, "count": 0, "second": False, "views": 0},
+     )]},
+])

@@ -720,6 +720,33 @@ const dvar_t *store_r_txaa = nullptr;
 void RB_GetSceneDepthOfFieldEquation(float, float, float, float, float *, float) {}
 // rgp: only rb_postfx.cpp reads it here, and its functions are not replayed
 alignas(8) unsigned char rgp[0xA0C8]{};  // r_global_permanent_t (r_store_local.h), as storage
+// R_ShutdownInternal (in r_init_store.cpp, not replayed here)
+void R_SyncRenderThread() {}
+void TxaaCloseDX(TxaaCtxDX *) {}
+void store_140727FA0(int, bool) {}
+int NvAPI_Stereo_DestroyHandle(void *) { return 0; }
+void store_140216140() {}
+void R_UnregisterCmds() {}
+void store_140728410(bool) {}
+void *store_1427E6A50[7]{};
+int store_shutdownDestroyWindow = 0;
+int store_14283DFC0 = 0;
+void *store_1427E6A90 = nullptr;
+void *store_1427E6A98[4]{};
+bool store_rendererInitialized = false;
+HANDLE store_144070008 = nullptr;
+int store_142C3EA08 = 0;
+void *store_142C3EA30 = nullptr;
+void *store_1427E6A88 = nullptr;
+void *store_14266ADE0[4]{};
+void *store_142C3EA18 = nullptr;
+CinematicTextureSet store_cinematicTextures{};
+int store_rendererRegistered = 0;
+bool store_streamThreadsStarted = false;
+int store_142C3EA20 = 0;
+void *store_142C402E0 = nullptr;
+void *store_14283DFD8 = nullptr;
+void *store_142C3E760 = nullptr;
 // RB_BloomLDR (in rb_postfx.cpp, not replayed here)
 void RB_ElectrifiedFX(const GfxViewInfo *) {}
 void RB_FlameFX(const GfxViewInfo *) {}
@@ -871,6 +898,8 @@ BOOL GetMonitorInfoA(HMONITOR,MONITORINFO *) { return 0; }
 HWND GetDesktopWindow() { return nullptr; }
 HWND CreateWindowExA(DWORD,const char *,const char *,DWORD,int,int,int,int,HWND,HANDLE,HINSTANCE,void *) { return nullptr; }
 BOOL DestroyWindow(HWND) { return 1; }
+BOOL ResetEvent(HANDLE) { return 1; }
+BOOL IsWindow(HWND) { return 0; }
 BOOL SetEvent(HANDLE) { return 1; }
 DWORD WaitForSingleObject(HANDLE,DWORD) { return 0; }
 void Sleep(DWORD) {}
