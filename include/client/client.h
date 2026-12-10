@@ -332,7 +332,9 @@ struct KeyState
 	int down;
 	int repeats;
 	Bind_t binding[2];
+#ifndef T6_STORE  // the Store keys are 0x10 bytes apart (its CL_KeyEvent writes binding at [0x140E5D36C + 0x10 * key])
 	const char *bindingCheat;
+#endif
 };
 
 enum LocSelInputState : int
@@ -352,7 +354,11 @@ struct PlayerKeyState
 	KeyState keys[256];
 	LocSelInputState locSelInputState;
 };
-#ifndef T6_STORE
+#ifdef T6_STORE
+// t6mp_msstore: playerKeys at 140E5D240, 0x1128 bytes per local client; chat_team at +0x118, the keys at +0x124
+static_assert(sizeof(KeyState) == 0x10 && sizeof(PlayerKeyState) == 0x1128, "PlayerKeyState (Store)");
+static_assert(__builtin_offsetof(PlayerKeyState, keys) == 0x124, "PlayerKeyState.keys (Store)");
+#else
 static_assert(sizeof(KeyState) == 0x14 && sizeof(PlayerKeyState) == 0x1528, "PlayerKeyState");
 #endif
 
