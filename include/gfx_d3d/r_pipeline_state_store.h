@@ -855,13 +855,72 @@ static_assert(offsetof(XModel,numsurfs)==0xa && offsetof(XModel,surfs)==0x40 && 
 
 
 
+// The server PDB's GfxScene up to the draw surface lists (the same offsets on x64: a GfxDrawSurf is 8 bytes), then
+// the three lists that follow drawSurfs, 200 bytes later than on the server for the 50 wider pointers.
 struct GfxScene {
-    unsigned char drawSurfPools[0xdfd10];
+    unsigned long long bspDrawSurfs[4608];
+    unsigned long long smodelDrawSurfsLight[4608];
+    unsigned long long entDrawSurfsLight[4608];
+    unsigned long long smodelDrawSurfsLightMapOpaque[3584];
+    unsigned long long bspDrawSurfsLightMap[3584];
+    unsigned long long entDrawSurfsLightMapOpaque[3584];
+    unsigned long long depthHackCameraDrawSurfs[512];
+    unsigned long long codemeshDrawSurfsLight[1024];
+    unsigned long long entDrawSurfsSonar[512];
+    unsigned long long bspDrawSurfsLitTrans[512];
+    unsigned long long smodelDrawSurfsLitTrans[512];
+    unsigned long long entDrawSurfsLitTrans[1024];
+    unsigned long long smodelDrawSurfsLitQuasiOpaque[2048];
+    unsigned long long entDrawSurfsLitQuasiOpaque[512];
+    unsigned long long bspDrawSurfsEmissiveOpaque[1024];
+    unsigned long long smodelDrawSurfsEmissiveOpaque[1024];
+    unsigned long long entDrawSurfsEmissiveOpaque[1024];
+    unsigned long long bspDrawSurfsEmissiveTrans[1024];
+    unsigned long long smodelDrawSurfsEmissiveTrans[1024];
+    unsigned long long entDrawSurfsEmissiveTrans[1024];
+    unsigned long long fxDrawSurfsEmissive[8192];
+    unsigned long long fxDrawSurfsEmissiveAuto[8192];
+    unsigned long long fxDrawSurfsEmissiveDecal[8192];
+    unsigned long long fxDrawSurfsEmissiveViewmodel[512];
+    unsigned long long fxDrawSurfsEmissiveSuperflare[64];
+    unsigned long long smodelDrawSurfsEmissiveFX[512];
+    unsigned long long entDrawSurfsEmissiveFX[512];
+    unsigned long long bspSunShadowDrawSurfs0[4096];
+    unsigned long long smodelSunShadowDrawSurfs0[4096];
+    unsigned long long entSunShadowDrawSurfs0[4096];
+    unsigned long long codemeshSunShadowDrawSurfs0[512];
+    unsigned long long bspSunShadowDrawSurfs1[8192];
+    unsigned long long smodelSunShadowDrawSurfs1[8192];
+    unsigned long long entSunShadowDrawSurfs1[8192];
+    unsigned long long codemeshSunShadowDrawSurfs1[512];
+    unsigned long long bspSpotShadowDrawSurfs0[1024];
+    unsigned long long smodelSpotShadowDrawSurfs0[1024];
+    unsigned long long entSpotShadowDrawSurfs0[1024];
+    unsigned long long bspSpotShadowDrawSurfs1[1024];
+    unsigned long long smodelSpotShadowDrawSurfs1[1024];
+    unsigned long long entSpotShadowDrawSurfs1[1024];
+    unsigned long long bspSpotShadowDrawSurfs2[1024];
+    unsigned long long smodelSpotShadowDrawSurfs2[1024];
+    unsigned long long entSpotShadowDrawSurfs2[1024];
+    unsigned long long bspSpotShadowDrawSurfs3[1024];
+    unsigned long long smodelSpotShadowDrawSurfs3[1024];
+    unsigned long long entSpotShadowDrawSurfs3[1024];
+    unsigned char shadowableLightIsUsed[255];
+    unsigned char pad_de2ff;
+    unsigned char cachedShadowableLightIsUsed[4][255];
+    bool invalidateShadowableLightCache;
+    unsigned char pad_de6fd[3];
+    unsigned char cachedVisibleLights[4][4][0x160];  // GfxLight (16-byte aligned there)
+    int cachedVisibleLightCounts[4];
     int maxDrawSurfCount[50];
     volatile int drawSurfCount[50];
     unsigned long long *drawSurfs[50];
+    unsigned long long fxDrawSurfsLight[8192];
+    unsigned long long fxDrawSurfsLightAuto[8192];
+    unsigned long long fxDrawSurfsLightDecal[8192];
 };
 static_assert(offsetof(GfxScene,maxDrawSurfCount)==0xdfd10 && offsetof(GfxScene,drawSurfCount)==0xdfdd8 && offsetof(GfxScene,drawSurfs)==0xdfea0,"Store GfxScene");
+static_assert(offsetof(GfxScene,bspSunShadowDrawSurfs0)==0x7c200 && offsetof(GfxScene,invalidateShadowableLightCache)==0xde6fc && offsetof(GfxScene,fxDrawSurfsLight)==0xe0030 && offsetof(GfxScene,fxDrawSurfsLightDecal)==0x100030,"Store GfxScene lists");
 
 struct DpvsPlane {
     float coeffs[4];

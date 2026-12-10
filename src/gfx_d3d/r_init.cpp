@@ -330,7 +330,7 @@ void R_InitCmdBufState(GfxCmdBufState *state,const GfxBackEndData *data);
 void R_UpdateWindowStyle(const GfxWindowParms *wndParms);
 void store_140215300();
 void store_140217160();
-void store_14070C5A0();
+void R_InitScene();
 void store_14071E6E0();
 extern GfxWindowParms store_wndParms;
 extern float store_gammaBrightness;
@@ -401,7 +401,7 @@ bool R_InitHardware(const GfxWindowParms *wndParms)
         store_gammaBrightness=0.9f;
         s_gammaNeedUpdate=true;
     }
-    store_14070C5A0();
+    R_InitScene();
     store_14071E6E0();
     // R_FinishAttachingToWindow
     DX(windows)[DX(windowCount)].hwnd=wndParms->hwnd;

@@ -709,6 +709,9 @@ bool g_allocateMinimalResources = false;
 SunFlareDynamic sunFlareArray[4]{};
 CRITICAL_SECTION s_criticalSectionOcclusionQuery{};
 OcclusionQuery s_occlusionQueries[40]{};
+bool s_occlusionQueriesInited = false;
+// rb_query.cpp's sprite helper (not reconstructed; RB_DrawOcclusionQuerySprite is in the file, not replayed here)
+void store_14073FD70(const float *, bool, int, int, unsigned int, float) {}
 GfxConfiguration gfxCfg{};
 CoronaState coronaState[4]{};
 ID3D11Query *store_pixelCountQueries[4]{};

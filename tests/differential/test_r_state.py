@@ -4865,13 +4865,13 @@ CASES.extend([
                "store_140217160": lambda mu: None, "R_StoreWindowSettings": lambda mu: None,
                "R_CreateForInitOrReset": _init_hw_flag(1), "R_InitCmdBufSourceState": lambda mu: None,
                "R_InitCmdBufState": lambda mu: None, "R_SetRenderTarget": lambda mu: None,
-               "Dvar_SetFloatFromSource": lambda mu: None, "store_14070C5A0": lambda mu: None,
+               "Dvar_SetFloatFromSource": lambda mu: None, "R_InitScene": lambda mu: None,
                "store_14071E6E0": lambda mu: None},
      "observe": {"R_SetupSwapChainDesc": "", "R_CreateDeviceInternal": "q", "R_SetDefaultModeDvar": "",
                  "R_UpdateWindowStyle": "q", "Dvar_SetIntFromSource": "qii", "store_140215300": "",
                  "store_140217160": "", "R_StoreWindowSettings": "q", "R_CreateForInitOrReset": "",
                  "R_InitCmdBufSourceState": "qqi", "R_InitCmdBufState": "qq", "R_SetRenderTarget": "",
-                 "Dvar_SetFloatFromSource": "q", "store_14070C5A0": "", "store_14071E6E0": ""},
+                 "Dvar_SetFloatFromSource": "q", "R_InitScene": "", "store_14071E6E0": ""},
      "inputs": [{"args": [init_hardware_parms(0x51000, 1, 1920, 1080)], "setup": init_hardware_setup(**kw)}
                 for kw in ({}, {"create_hr": 0x80004005}, {"created": 0}, {"fullscreen": 0, "brightness": 0.9},
                            {"fullscreen": None, "multi_gpu": False, "windows": 0},
@@ -5279,4 +5279,15 @@ CASES.extend([
          {"mode": 2, "x": 1920, "y": 0, "width": 2560, "height": 1440}, {"mode": 3},
          *[{"mode": mode, "dtype": t} for t in (7, 2, 8) for mode in (0, 1, 2)], {"mode": 0, "dtype": 1},
          {"mode": 1, "dtype": 1})]},
+])
+
+
+# ---- gfx_d3d/r_scene.cpp: R_InitScene (14070C5A0) ---------------------------------------------------------------------
+def init_scene_setup(w):
+    w.write(0x14266D500 + 0xDE6F0, b"\x5A" * 0x10)       # around scene.invalidateShadowableLightCache
+    w.write(0x14266D500 + 0xDFD00, b"\x5A" * 0x340)      # cachedVisibleLightCounts .. the first fxDrawSurfsLight
+
+
+CASES.extend([
+    {"name": "R_InitScene", "ret": "void", "builds": STORE, "inputs": [{"args": [], "setup": init_scene_setup}]},
 ])
