@@ -79,6 +79,14 @@ CoDMPServer_PC	007740C0	matches	src/universal/dvar.cpp	Dvar_GetVec4; tests/diffe
 CoDMPServer_PC	00774D80	matches	src/universal/dvar.cpp	Dvar_GetType; tests/differential/test_dvar.py
 CoDMPServer_PC	00774DE0	matches	src/universal/dvar.cpp	Dvar_GetDomain; tests/differential/test_dvar.py
 CoDMPServer_PC	00774E20	matches	src/universal/dvar.cpp	Dvar_GetDescription; tests/differential/test_dvar.py
+CoDMPServer_PC	00788190	matches	src/universal/dvar.cpp	Dvar_ForEachName; tests/differential/test_dvar.py
+CoDMPServer_PC	007881E0	matches	src/universal/dvar.cpp	Dvar_ForEachName (local client); tests/differential/test_dvar.py
+CoDMPServer_PC	00772BA0	matches	src/universal/dvar.cpp	Dvar_DisplayableValue; tests/differential/test_dvar.py
+CoDMPServer_PC	00772BF0	matches	src/universal/dvar.cpp	Dvar_DisplayableResetValue; tests/differential/test_dvar.py
+CoDMPServer_PC	00772C40	matches	src/universal/dvar.cpp	Dvar_DisplayableLatchedValue; tests/differential/test_dvar.py
+CoDMPServer_PC	00773740	matches	src/universal/dvar.cpp	Dvar_DomainToString_GetLines; tests/differential/test_dvar.py
+CoDMPServer_PC	00774A50	matches	src/universal/dvar.cpp	Dvar_GetDomainEnumStrings; tests/differential/test_dvar.py
+CoDMPServer_PC	00774A90	matches	src/universal/dvar.cpp	Dvar_GetDomainEnumStringCount; tests/differential/test_dvar.py
 CoDMPServer_PC	00776850	matches	src/universal/dvar.cpp	Dvar_GetInt; tests/differential/test_dvar.py
 CoDMPServer_PC	007769E0	matches	src/universal/dvar.cpp	Dvar_GetFloat (an int dvar above 2^24 is compared on the Store only: the server returns it unrounded in ST0, which clang -O0 cannot); tests/differential/test_dvar.py
 CoDMPServer_PC	0078DB00	matches	src/universal/q_shared.cpp	TRACK_q_shared; tests/differential/test_q_shared.py

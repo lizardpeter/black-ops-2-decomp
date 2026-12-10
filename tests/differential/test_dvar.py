@@ -221,3 +221,78 @@ CASES += [
     {"name": "Dvar_GetDescription", "ret": "cstr", "builds": SERVER,
      "inputs": [{"args": [DVAR], "setup": write_full(INT, [])}, {"args": [0]}]},
 ]
+
+
+# -- the console's other dvar helpers: the displayable values (each of current, latched and reset, through the
+# original's Dvar_ValueToString), the domain's lines (through the original's Dvar_DomainToString_Internal), the enum
+# strings and count (and their asserts on other types), and every sorted dvar's name to a callback (null entries
+# named "").
+SORTED, COUNT = 0x07987690, 0x079EF020
+CALLBACK = 0x007725F0  # Dvar_StringToBool, faked: the callback's calls are observed through it
+
+
+def write_values(type_):
+    def run(w):
+        w.write(NAME, b"cl_test\0")
+        w.write(STRING, b"A test dvar\0")
+        w.write(DVAR, struct.pack("<II", NAME, STRING))
+        w.write(DVAR + 0x10, struct.pack("<i", type_))
+        for off, v in ((0x18, 7), (0x28, -3), (0x38, 12)):
+            w.write(DVAR + off, struct.pack("<i", v) + bytes(12))
+        w.write(DVAR + 0x48, struct.pack("<iiii", 0, 20, 0, 0))
+        w.write(OUT, b"\xCC" * 256)
+    return run
+
+
+def write_enum(type_, count):
+    def run(w):
+        w.write(DVAR + 0x10, struct.pack("<i", type_))
+        w.write(DVAR + 0x48, struct.pack("<iI", count, STRING))
+    return run
+
+
+def write_sorted(names):
+    def run(w):
+        ptrs = []
+        for i, n in enumerate(names):
+            if n is None:
+                ptrs.append(0)
+                continue
+            at = OBJECTS + 0x4000 + 0x80 * i
+            w.write(at + 0x40, n.encode() + b"\0")
+            w.write(at, struct.pack("<I", at + 0x40))
+            ptrs.append(at)
+        if ptrs:
+            w.write(SORTED, struct.pack(f"<{len(ptrs)}I", *ptrs))
+        w.write(COUNT, struct.pack("<i", len(names)))
+    return run
+
+
+SORTS = [[], ["cg_fov"], ["a", None, "sv_hostname", "z"], [None]]
+VALUE_FAKES = {"Assert_MyHandler": lambda mu: 1, "Dvar_ValueToString": lambda mu: STRING,
+               "Dvar_DomainToString_Internal": lambda mu: STRING}
+EACH_FAKES = {"Dvar_Sort": lambda mu: None, "Dvar_StringToBool": lambda mu: 0}
+CASES += [
+    {"name": name, "ret": "cstr", "builds": SERVER, "fakes": VALUE_FAKES,
+     "observe": {"Assert_MyHandler": "siiss", "Dvar_ValueToString": "iiii"},
+     "inputs": [{"args": [DVAR], "setup": write_values(t)} for t in (INT, BOOL, FLOAT)]}
+    for name in ("Dvar_DisplayableValue", "Dvar_DisplayableResetValue", "Dvar_DisplayableLatchedValue")
+] + [
+    {"name": "Dvar_DomainToString_GetLines", "ret": "cstr", "builds": SERVER, "fakes": VALUE_FAKES,
+     "observe": {"Assert_MyHandler": "siiss", "Dvar_DomainToString_Internal": "iiiiii"},
+     "inputs": [{"args": [INT, 0, 20, 0, 0, OUT, 256, OUT + 0x200], "setup": write_values(INT)},
+                {"args": [FLOAT, 0, 0x41200000, 0, 0, OUT, 256, OUT + 0x200], "setup": write_values(FLOAT)},
+                {"args": [BOOL, 0, 0, 0, 0, OUT, 256, OUT + 0x200], "setup": write_values(BOOL)}]},
+    {"name": "Dvar_GetDomainEnumStrings", "ret": "uint", "builds": SERVER, "fakes": ASSERTS,
+     "observe": {"Assert_MyHandler": "siiss"},
+     "inputs": [{"args": [DVAR], "setup": write_enum(t, 3)} for t in (ENUM, INT)] + [{"args": [0]}]},
+    {"name": "Dvar_GetDomainEnumStringCount", "ret": "int", "builds": SERVER, "fakes": ASSERTS,
+     "observe": {"Assert_MyHandler": "siiss"},
+     "inputs": [{"args": [DVAR], "setup": write_enum(t, 3)} for t in (ENUM, INT)] + [{"args": [0]}]},
+    {"name": "?Dvar_ForEachName@@YAXP6AXPBD@Z@Z", "ret": "void", "builds": SERVER, "fakes": EACH_FAKES,
+     "observe": {"Dvar_Sort": "", "Dvar_StringToBool": "s"},
+     "inputs": [{"args": [CALLBACK], "setup": write_sorted(n)} for n in SORTS]},
+    {"name": "?Dvar_ForEachName@@YAXW4LocalClientNum_t@@P6AX0PBD@Z@Z", "ret": "void", "builds": SERVER,
+     "fakes": EACH_FAKES, "observe": {"Dvar_Sort": "", "Dvar_StringToBool": "is"},
+     "inputs": [{"args": [0, CALLBACK], "setup": write_sorted(n)} for n in SORTS]},
+]

@@ -23,6 +23,32 @@
 #endif
 
 T6_STATIC const char *s_dvarTypeNames[DVAR_TYPE_COUNT] T6_AT("", "s_dvarTypeNames");
+#ifndef T6_STORE  // a global in the Store build (universal/dvar.h)
+T6_STATIC dvar_t *s_sortedDvars[0x1000] T6_AT("", "s_sortedDvars");
+#endif
+
+// 00788190  universal/dvar.cpp:223
+// Calls back with every dvar's name, in sorted order.
+void Dvar_ForEachName(void (*callback)(const char *))
+{
+	Dvar_Sort();
+	for (int dvarIter = 0; dvarIter < g_dvarCount; ++dvarIter)
+	{
+		const dvar_t *dvar = s_sortedDvars[dvarIter];
+		callback(dvar ? dvar->name : "");
+	}
+}
+
+// 007881E0  universal/dvar.cpp:233
+void Dvar_ForEachName(LocalClientNum_t localClientNum, void (*callback)(LocalClientNum_t, const char *))
+{
+	Dvar_Sort();
+	for (int dvarIter = 0; dvarIter < g_dvarCount; ++dvarIter)
+	{
+		const dvar_t *dvar = s_sortedDvars[dvarIter];
+		callback(localClientNum, dvar ? dvar->name : "");
+	}
+}
 
 // 007725F0  universal/dvar.cpp:473
 bool Dvar_StringToBool(const char *string)
@@ -44,6 +70,36 @@ X87_MATH float Dvar_StringToFloat(const char *string)
 {
 	assert_at(495, string);
 	return atof(string);
+}
+
+// 00772BA0  universal/dvar.cpp:640
+const char *Dvar_DisplayableValue(const dvar_t *dvar)
+{
+	assert_at(641, dvar);
+	return Dvar_ValueToString(dvar, dvar->current);
+}
+
+// 00772BF0  universal/dvar.cpp:648
+const char *Dvar_DisplayableResetValue(const dvar_t *dvar)
+{
+	assert_at(649, dvar);
+	return Dvar_ValueToString(dvar, dvar->reset);
+}
+
+// 00772C40  universal/dvar.cpp:656
+const char *Dvar_DisplayableLatchedValue(const dvar_t *dvar)
+{
+	assert_at(657, dvar);
+	return Dvar_ValueToString(dvar, dvar->latched);
+}
+
+// 00773740  universal/dvar.cpp:980
+// The domain's description split into lines (counted into outLineCount) in outBuffer.
+const char *Dvar_DomainToString_GetLines(dvarType_t type, DvarLimits domain, char *outBuffer, int outBufferLen,
+                                         int *outLineCount)
+{
+	assert_at(982, outLineCount);
+	return Dvar_DomainToString_Internal(type, domain, outBuffer, outBufferLen, outLineCount);
 }
 
 // 00773C10  universal/dvar.cpp:1209 (inlined in the Store build)
@@ -150,6 +206,24 @@ void Dvar_GetVec4(const dvar_t *dvar, vec4_t &result)
 	result.v[1] = dvar->current.vector[1];
 	result.v[2] = dvar->current.vector[2];
 	result.v[3] = dvar->current.vector[3];
+}
+
+// 00774A50  universal/dvar.cpp:2128
+const char **Dvar_GetDomainEnumStrings(const dvar_t *dvar)
+{
+	if (!dvar)
+		return 0;
+	assert_at(2132, dvar->type == DVAR_TYPE_ENUM);
+	return dvar->domain.enumeration.strings;
+}
+
+// 00774A90  universal/dvar.cpp:2138
+int Dvar_GetDomainEnumStringCount(const dvar_t *dvar)
+{
+	if (!dvar)
+		return 0;
+	assert_at(2142, dvar->type == DVAR_TYPE_ENUM);
+	return dvar->domain.enumeration.stringCount;
 }
 
 // 00774D80  universal/dvar.cpp:2238

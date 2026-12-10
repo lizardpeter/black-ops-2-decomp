@@ -135,15 +135,18 @@ extern FastCriticalSection g_dvarCritSect;
 extern dvar_t s_dvarPool[];        // 0x1000 dvars
 extern dvar_t *s_sortedDvars[];
 extern dvar_t *s_dvarHashTable[];  // 0x400 chains
-extern int g_dvarCount;
 extern bool s_areDvarsSorted;
 extern dvar_t *dvar_cheats;
-const char *Dvar_ValueToString(const dvar_t *dvar, DvarValue value);
 void Dvar_AssignResetStringValue(dvar_t *dvar, DvarValue *dest, const char *string);
 void Dvar_MakeExplicitType(dvar_t *dvar, const char *dvarName, dvarType_t type, unsigned int flags,
                            DvarValue resetValue, DvarLimits domain);
 void Dvar_SetLatchedValue(dvar_t *dvar, DvarValue value);
 #endif
+extern int g_dvarCount;
+const char *Dvar_ValueToString(const dvar_t *dvar, DvarValue value);
+const char *Dvar_DomainToString_Internal(dvarType_t type, DvarLimits domain, char *outBuffer, int outBufferLen,
+                                         int *outLineCount);
+void Dvar_Sort();
 dvar_t *Dvar_FindMalleableVar(const char *dvarName);
 const dvar_t *Dvar_RegisterNew(const char *dvarName, dvarType_t type, unsigned int flags, DvarValue value,
                                DvarLimits domain, const char *description);
