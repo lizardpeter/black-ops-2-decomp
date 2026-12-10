@@ -233,7 +233,7 @@ below (server reference sizes):
 With the official servers cut, the enhanced build keeps the profile locally (or on our server later) in the same DDL
 format, so everything above works unchanged.
 
-## Developer console (planned, not started)
+## Developer console (in progress)
 
 The Store build has the console compiled out: the `~` key still checks `sv_disableClientConsole` (CL_KeyEvent,
 1401A70B0), but without Shift it does nothing and with Shift it flips a flag nothing reads, and when the console would
@@ -244,6 +244,17 @@ output window and scrollbar (Con_DrawInput, Con_DrawOuputWindow), autocomplete, 
 Bring it back in `enhanced/` from the server's `client/cl_console.cpp` and `cl_keys.cpp` (about 95 functions in
 cl_console.cpp, part of them chat code the Store keeps), hooked into the `~` branch of CL_KeyEvent, with a setting to
 keep it off.
+
+Progress:
+- Every function in the server's `client/cl_console.cpp` and the console's part of `cl_keys.cpp` is reconstructed and
+  matches the dedicated server (`tests/differential/test_cl_console.py`, `test_cl_keys.py`).
+- The Store keeps the console's state: `con` (143C133F0) holds the console window, its 1024 lines and 32 KB of text
+  as on the server, and the HUD's game and error windows, but no mini console (`MessageBuffer` is 0x1CC0 bytes
+  smaller; `include/client/cl_console.h` asserts the Store offsets). The game window dvars, their name buffers and
+  defaults and `con_typewriterColorBase` are mapped (`records/names.tsv`).
+- Still to do: storage for what the Store dropped (the completion state `conDrawInputGlob`, the input colours, the
+  `con_*` drawing dvars), the Store's renderer and dvar functions the console calls, the typewriter materials in its
+  `cgMedia`, then the hooks (the `~` branch of CL_KeyEvent 1401A70B0, CL_CharEvent, drawing from SCR_UpdateScreen).
 
 ## Rust rewrite
 

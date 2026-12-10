@@ -305,7 +305,9 @@ void Con_TimeJumped(LocalClientNum_t localClientNum, int serverTime)
 	Con_ResetMessageWindowTimes(&con.consoleWindow, serverTime);
 	for (int windowIndex = 0; windowIndex < 4; ++windowIndex)
 		Con_ResetMessageWindowTimes(&con.messageBuffer[localClientNum].gamemsgWindows[windowIndex], serverTime);
+#ifndef T6_STORE  // the Store build has no mini console
 	Con_ResetMessageWindowTimes(&con.messageBuffer[localClientNum].miniconWindow, serverTime);
+#endif
 	Con_ResetMessageWindowTimes(&con.messageBuffer[localClientNum].errorWindow, serverTime);
 }
 
@@ -356,7 +358,9 @@ void Con_TimeNudged(LocalClientNum_t localClientNum, int serverTimeNudge)
 	for (int windowIndex = 0; windowIndex < 4; ++windowIndex)
 		Con_NudgeMessageWindowTimes(&con.messageBuffer[localClientNum].gamemsgWindows[windowIndex], serverTimeNudge,
 		                            serverTime);
+#ifndef T6_STORE  // the Store build has no mini console
 	Con_NudgeMessageWindowTimes(&con.messageBuffer[localClientNum].miniconWindow, serverTimeNudge, serverTime);
+#endif
 	Con_NudgeMessageWindowTimes(&con.messageBuffer[localClientNum].errorWindow, serverTimeNudge, serverTime);
 }
 
@@ -663,6 +667,7 @@ static const char *Con_GetWrapPosition(const char *text, int bufferSize, int pix
 void Con_UpdateNotifyMessage(LocalClientNum_t localClientNum, int channel, int duration, int flags)
 {
 	assert_at(1118, Con_IsChannelOpen(channel));
+#ifndef T6_STORE  // the Store build has no mini console
 	if (Con_IsChannelVisible(CON_DEST_MINICON, channel, flags))
 	{
 		int msec = duration ? duration : Con_SecondsToMsec(Dvar_GetFloat(con_minicontime));
@@ -670,6 +675,7 @@ void Con_UpdateNotifyMessage(LocalClientNum_t localClientNum, int channel, int d
 			msec = 0;
 		Con_UpdateMessage(localClientNum, &con.messageBuffer[localClientNum].miniconWindow, msec);
 	}
+#endif
 	for (int dest = CON_DEST_GAME_FIRST; dest <= CON_DEST_GAME_LAST; dest++)
 	{
 		if (!Con_IsChannelVisible((print_msg_dest_t)dest, channel, flags))
@@ -696,8 +702,10 @@ void Con_UpdateNotifyLine(LocalClientNum_t localClientNum, int channel, bool lin
 	assert_at(1143, Con_IsChannelOpen(channel));
 	if (Con_IsChannelVisible(CON_DEST_CONSOLE, channel, flags))
 		Con_UpdateMessageWindowLine(localClientNum, &con.consoleWindow, lineFeed, flags);
+#ifndef T6_STORE  // the Store build has no mini console
 	if (Con_IsChannelVisible(CON_DEST_MINICON, channel, flags))
 		Con_UpdateMessageWindowLine(localClientNum, &con.messageBuffer[localClientNum].miniconWindow, lineFeed, flags);
+#endif
 	for (int dest = CON_DEST_GAME_FIRST; dest <= CON_DEST_GAME_LAST; dest++)
 	{
 		if (Con_IsChannelVisible((print_msg_dest_t)dest, channel, flags))
@@ -724,8 +732,10 @@ void Con_InitMessageBuffer()
 		                      msgBuf->gamemsgLines[windowIndex], msgBuf->gamemsgText[windowIndex], lineCount, 3,
 		                      sizeof(msgBuf->gamemsgText[windowIndex]), scrollTime, fadeIn, fadeOut);
 	}
+#ifndef T6_STORE  // the Store build has no mini console
 	Con_InitMessageWindow(&msgBuf->miniconWindow, msgBuf->miniconMessages, msgBuf->miniconLines, msgBuf->miniconText,
 	                      Dvar_GetInt(con_miniconlines), 0, sizeof(msgBuf->miniconText), 0, 0, 1);
+#endif
 	Con_InitMessageWindow(&msgBuf->errorWindow, msgBuf->errorMessages, msgBuf->errorLines, msgBuf->errorText, 5, 0,
 	                      sizeof(msgBuf->errorText), 0, 1, 1);
 }
@@ -1049,8 +1059,10 @@ MessageWindow *Con_GetDestWindow(LocalClientNum_t localClientNum, print_msg_dest
 {
 	if (dest == CON_DEST_CONSOLE)
 		return &con.consoleWindow;
+#ifndef T6_STORE  // the Store build has no mini console
 	if (dest == CON_DEST_MINICON)
 		return &con.messageBuffer[localClientNum].miniconWindow;
+#endif
 	if (dest == CON_DEST_ERROR)
 		return &con.messageBuffer[localClientNum].errorWindow;
 	assert_at(1092, dest >= CON_DEST_GAME_FIRST && dest <= CON_DEST_GAME_LAST);
@@ -2207,6 +2219,7 @@ void Con_DrawGameMessageWindow(LocalClientNum_t localClientNum, int windowIndex,
 	                      textAlignMode);
 }
 
+#ifndef T6_STORE  // the Store build has no mini console
 // 004F82D0  client/cl_console.cpp:3084
 // The mini console: con_miniconlines lines (the window is cleared when that changes) in white at the given alpha.
 void Con_DrawMiniConsole(LocalClientNum_t localClientNum, int xPos, int yPos, float alpha)
@@ -2222,7 +2235,9 @@ void Con_DrawMiniConsole(LocalClientNum_t localClientNum, int xPos, int yPos, fl
 	if (con.messageBuffer[localClientNum].miniconWindow.lineCount != miniconlines)
 	{
 		con.messageBuffer[localClientNum].miniconWindow.lineCount = miniconlines;
-		Con_ClearMessageWindow(&con.messageBuffer[localClientNum].miniconWindow);
+	#ifndef T6_STORE  // the Store build has no mini console
+	Con_ClearMessageWindow(&con.messageBuffer[localClientNum].miniconWindow);
+#endif
 	}
 	vec4_t color;
 	color.v[0] = 1.0f;
@@ -2232,6 +2247,7 @@ void Con_DrawMiniConsole(LocalClientNum_t localClientNum, int xPos, int yPos, fl
 	Con_DrawMessageWindow(localClientNum, &con.messageBuffer[localClientNum].miniconWindow, xPos, yPos, 12, 1, 1,
 	                      font, color, 3, msgwndScale, MWM_BOTTOMUP_ALIGN_TOP, 4);
 }
+#endif
 
 // 004F8440  client/cl_console.cpp:3118
 // The error window, in white at the given alpha.
@@ -2440,7 +2456,9 @@ void Con_Close(LocalClientNum_t localClientNum)
 	Field_Clear(&g_consoleField);
 	Con_CancelAutoComplete();
 	Con_ClearNotify(localClientNum);
+#ifndef T6_STORE  // the Store build has no mini console
 	Con_ClearMessageWindow(&con.messageBuffer[localClientNum].miniconWindow);
+#endif
 	Con_ClearMessageWindow(&con.messageBuffer[localClientNum].errorWindow);
 	clientUIActives[0].keyCatchers &= ~KEYCATCH_CONSOLE;
 }

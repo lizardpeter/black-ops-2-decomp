@@ -47,17 +47,20 @@ struct MessageWindow
 	int messageIndex;
 };
 
-// A local client's HUD windows: the game messages (4), the mini console and the errors.
+// A local client's HUD windows: the game messages (4), the mini console and the errors. The Store build has no mini
+// console (its Con_InitMessageBuffer 1401A0C00 sets the error window up straight after the game windows' messages).
 struct MessageBuffer
 {
 	char gamemsgText[4][2048];
 	MessageWindow gamemsgWindows[4];
 	MessageLine gamemsgLines[4][12];
 	Message gamemsgMessages[4][12];
+#ifndef T6_STORE
 	char miniconText[4096];
 	MessageWindow miniconWindow;
 	MessageLine miniconLines[100];
 	Message miniconMessages[100];
+#endif
 	char errorText[1024];
 	MessageWindow errorWindow;
 	MessageLine errorLines[5];
@@ -101,7 +104,19 @@ struct ConDrawInputGlob
 	float fontHeight;
 };
 
-#ifndef T6_STORE
+#ifdef T6_STORE
+// t6mp_msstore: con at 143C133F0 (Con_OneTimeInit 14019FA40 sets the console window's lines, messages and text at
+// +0x48, +0x6048, +0x8048, and the colour at +0x12E58; Con_InitMessageBuffer 1401A0C00 the game windows at +0x12278
+// and the error window at +0x12D78)
+static_assert(sizeof(MessageWindow) == 0x40, "MessageWindow (Store)");
+static_assert(__builtin_offsetof(Console, consoleLines) == 0x48, "Console.consoleLines (Store)");
+static_assert(__builtin_offsetof(Console, consoleText) == 0x8048, "Console.consoleText (Store)");
+static_assert(__builtin_offsetof(Console, messageBuffer) == 0x10278, "Console.messageBuffer (Store)");
+static_assert(__builtin_offsetof(MessageBuffer, gamemsgWindows) == 0x2000, "MessageBuffer.gamemsgWindows (Store)");
+static_assert(__builtin_offsetof(MessageBuffer, errorText) == 0x2700, "MessageBuffer.errorText (Store)");
+static_assert(__builtin_offsetof(MessageBuffer, errorWindow) == 0x2B00, "MessageBuffer.errorWindow (Store)");
+static_assert(__builtin_offsetof(Console, color) == 0x12E58, "Console.color (Store)");
+#else
 static_assert(sizeof(MessageWindow) == 0x34 && sizeof(MessageBuffer) == 0x4858, "MessageBuffer");
 static_assert(sizeof(Console) == 0x14ACC, "Console");
 static_assert(sizeof(ConDrawInputGlob) == 0x64, "ConDrawInputGlob");
