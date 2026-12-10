@@ -4937,16 +4937,16 @@ def _create_next_image(mu):
 CASES.extend([
     {"name": "R_CreateForInitOrReset", "ret": "bool", "builds": STORE,
      "imports": dict(CRIT_IMPORTS, **CRT_CONVERT_IMPORTS),
-     "fakes": {"R_InitRenderTargets": lambda mu: None, "store_1407405B0": lambda mu: None,
+     "fakes": {"R_InitRenderTargets": lambda mu: None, "RB_InitOcclusionQueries": lambda mu: None,
                "Com_sprintf": lambda mu: None, "Image_Register": _create_next_image,
                "R_InitRenderBuffers": lambda mu: None, "Image_AllocProg": lambda mu: CREATE_IMAGES + 0x40 * 32,
                "Store_ImageSetup": lambda mu: None, "R_InitDynamicVertexBufferState": lambda mu: None,
                "R_CreateParticleCloudBuffer": lambda mu: None, "RB_AllocOcclusionQuery": lambda mu: 0x1234,
-               "RB_AllocSunFlareQueries": lambda mu: None, "store_140724F40": lambda mu: None},
-     "observe": {"R_InitRenderTargets": "", "store_1407405B0": "", "Com_sprintf": "xissi", "Image_Register": "xi",
+               "RB_AllocSunFlareQueries": lambda mu: None, "RB_ResetCoronas": lambda mu: None},
+     "observe": {"R_InitRenderTargets": "", "RB_InitOcclusionQueries": "", "Com_sprintf": "xissi", "Image_Register": "xi",
                  "R_InitRenderBuffers": "", "Image_AllocProg": "ibb", "Store_ImageSetup": "qiiiiiq",
                  "R_InitDynamicVertexBufferState": "qi", "R_CreateParticleCloudBuffer": "", "RB_AllocOcclusionQuery": "ixbf",
-                 "RB_AllocSunFlareQueries": "q", "store_140724F40": ""},
+                 "RB_AllocSunFlareQueries": "q", "RB_ResetCoronas": ""},
      "inputs": [{"args": [], "setup": create_for_init_setup(**kw)}
                 for kw in ({}, {"minimal": True}, {"fail_at": 0}, {"fail_at": 5}, {"fail_at": 9}, {"fail_at": 88},
                            {"fail_at": 91}, {"views": 0}, {"views": 1, "load": False}, {"load": None},
@@ -5204,4 +5204,27 @@ CASES.extend([
      "inputs": [{"args": [lcn, 0, world, ("f", bias)], "setup": query_alloc_setup(used)}
                 for lcn, world, bias, used in ((0, 0, 0.0, ()), (1, 1, 2.5, (0,)), (3, 1, -1.0, (0, 1, 2, 5)),
                                                (2, 0, 8.0, tuple(range(39))), (0, 1, 1.0, tuple(range(40))))]},
+])
+
+
+# ---- rb_query.cpp: RB_InitOcclusionQueries (1407405B0); rb_corona.cpp: RB_ResetCoronas (140724F40) -------------------
+def query_init_setup(inited):
+    def setup(w):
+        w.u8(0x1443C552E, inited)                                   # s_occlusionQueriesInited
+        w.write(S_OCCLUSION_QUERIES - 0x10, b"\x5A" * (0x38 * 40 + 0x20))
+    return setup
+
+
+def reset_coronas_setup(views):
+    def setup(w):
+        w.u32(0x1427E73A8, views)                                   # gfxCfg.maxClientViews
+        w.write(0x142838AF0 - 0x10, b"\x5A" * (0xF08 * 4 + 0x20))   # coronaState[4] and what is around it
+    return setup
+
+
+CASES.extend([
+    {"name": "RB_InitOcclusionQueries", "ret": "void", "builds": STORE, "imports": CRIT_IMPORTS,
+     "inputs": [{"args": [], "setup": query_init_setup(v)} for v in (0, 1)]},
+    {"name": "RB_ResetCoronas", "ret": "void", "builds": STORE,
+     "inputs": [{"args": [], "setup": reset_coronas_setup(v)} for v in (0, 1, 2, 4)]},
 ])

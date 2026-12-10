@@ -6,6 +6,7 @@
 #define T6_SOURCE "gfx_d3d/rb_query.cpp"
 #ifdef T6_STORE
 #include "gfx_d3d/r_store_local.h"
+#include <string.h>
 
 // 14073FD70 (name made up): adds the query's 16 x 16 pixel sprite to the tess buffer. The third and fourth
 // parameters are not read.
@@ -135,5 +136,21 @@ unsigned short RB_AllocOcclusionQuery(int localClientNum,const float *position,b
     }
     LeaveCriticalSection(&s_criticalSectionOcclusionQuery);
     return handle;
+}
+
+// 1407405B0  gfx_d3d/rb_query.cpp (Xbox 360 client MAP: RB_InitOcclusionQueries 82CB49D8)
+// Once: every slot cleared, with no client. R_CreateForInitOrReset calls it before the query objects are created.
+extern bool s_occlusionQueriesInited;
+void RB_InitOcclusionQueries()
+{
+    EnterCriticalSection(&s_criticalSectionOcclusionQuery);
+    if(!s_occlusionQueriesInited){
+        for(int i=0;i<40;++i){
+            memset(&s_occlusionQueries[i],0,sizeof(s_occlusionQueries[i]));
+            s_occlusionQueries[i].localClientNum=-1;
+        }
+        s_occlusionQueriesInited=true;
+    }
+    LeaveCriticalSection(&s_criticalSectionOcclusionQuery);
 }
 #endif

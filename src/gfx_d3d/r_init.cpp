@@ -203,17 +203,17 @@ GfxImage *Image_AllocProg(int index,unsigned char category,unsigned char semanti
 extern "C" void Store_ImageSetup(GfxImage *image,int width,int height,int depth,unsigned flags,unsigned format,void *data);
 void R_InitDynamicVertexBufferState(GfxVertexBufferState *state,int bytes);
 void R_InitRenderTargets();
-void store_1407405B0();
+void RB_InitOcclusionQueries();
 void R_CreateParticleCloudBuffer();
 unsigned short RB_AllocOcclusionQuery(int localClientNum,const float *position,bool isWorldPos,float depthBias);
-void store_140724F40();
+void RB_ResetCoronas();
 extern GfxIndexBufferState store_dynamicIndexBufferPool[2];
 extern const dvar_t *store_r_loadForRenderer;
 
 bool R_CreateForInitOrReset()
 {
     R_InitRenderTargets();
-    store_1407405B0();
+    RB_InitOcclusionQueries();
     // RB_StreamInit: an image that doesn't register is dereferenced (bugs.tsv B0057)
     for(int i=0;i<32;++i){
         char name[64];
@@ -310,7 +310,7 @@ bool R_CreateForInitOrReset()
                 RB_AllocSunFlareQueries(&coronaState[view].pending[i]);
             }
         }
-        store_140724F40();
+        RB_ResetCoronas();
         for(int i=0;i<4;++i){
             D3D11_QUERY_DESC queryDesc={1,0};
             ID3D11Query *query;

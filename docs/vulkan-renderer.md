@@ -177,8 +177,8 @@ extraction and the test take any zone list; `tools/shaders/extract.py`). Those a
    rand()), and R_CheckAndApplyVidRestart `140721060` (the render thread applying latched r_fullscreen, r_aaSamples,
    r_mode and r_monitor: SetFullscreenState, ResizeTarget, the window's style; what the Vulkan swapchain's
    exclusive-fullscreen switch replaces). Also rb_query.cpp's RB_DrawOcclusionQuerySprite `140740270` and RB_AllocOcclusionQuery
-   `140740BE0`, named from the Xbox 360 client's MAP. Callees still to identify and reconstruct: `1407405B0`,
-   `140724F40`, `1407206E0`, `14070C5A0`, `14071E6E0`. Next, the ones every frame needs: `140718370` (the scene's draw orchestrator, 4126
+   `140740BE0`, named from the Xbox 360 client's MAP. RB_InitOcclusionQueries `1407405B0` and RB_ResetCoronas `140724F40` too. Callees
+   still to identify and reconstruct: `1407206E0`, `14070C5A0`, `14071E6E0`. Next, the ones every frame needs: `140718370` (the scene's draw orchestrator, 4126
    bytes, seven ExecuteCommandList calls), R_InitRenderTargets, R_DrawSurfsDepthOnly, the
    clears at `14075BE80`-`140760FA0`; then identify and reconstruct the callers outside the renderer's files.
 3. **Device layer** (`enhanced/gfx_vk/`): loader, instance, device, swapchain on the game's window, memory, images,

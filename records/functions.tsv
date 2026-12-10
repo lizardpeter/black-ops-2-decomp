@@ -910,3 +910,5 @@ t6mp_msstore	140738DA0	matches	src/gfx_d3d/r_buffer_store.cpp	R_CreateParticleCl
 t6mp_msstore	140721060	matches	src/gfx_d3d/r_init.cpp	R_CheckAndApplyVidRestart; tests/differential/test_r_state.py (63 of 64 branch targets: 140721115 is the inlined getter's null branch right after the dvar was read)
 t6mp_msstore	140740270	matches	src/gfx_d3d/rb_query_store.cpp	RB_DrawOcclusionQuerySprite; tests/differential/test_r_state.py
 t6mp_msstore	140740BE0	matches	src/gfx_d3d/rb_query_store.cpp	RB_AllocOcclusionQuery; tests/differential/test_r_state.py
+t6mp_msstore	1407405B0	matches	src/gfx_d3d/rb_query_store.cpp	RB_InitOcclusionQueries; tests/differential/test_r_state.py
+t6mp_msstore	140724F40	matches	src/gfx_d3d/rb_corona_store.cpp	RB_ResetCoronas; tests/differential/test_r_state.py
