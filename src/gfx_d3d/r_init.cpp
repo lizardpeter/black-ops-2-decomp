@@ -237,7 +237,7 @@ bool R_InitHardware(const GfxWindowParms *wndParms)
     store_140215300();
     store_140217160();
     DX(gpuCount)=1;
-    // r_multiGpu is read and the value dropped: what is left of the multi-GPU set-up (bugs.tsv B0052)
+    // r_multiGpu is read and the value dropped: what is left of the multi-GPU set-up (bugs.tsv B0053)
     if(store_r_multiGpu!=nullptr){
         Dvar_GetBool(store_r_multiGpu);
     }
