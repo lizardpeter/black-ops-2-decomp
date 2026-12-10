@@ -5468,3 +5468,75 @@ CASES.extend([
          (1, {"dirty": 1}), (0, {"dirty": 1, "gpus": 2}),
      )]},
 ])
+
+
+# ---- gfx_d3d/rb_postfx.cpp: RB_SSAO (14075D000) -----------------------------------------------------------------------
+CMD_BUF_STATE = 0x142C41420         # gfxCmdBufState
+SSAO_DVARS = {"on": 0x1427E6FA0, "bias": 0x1427E7190, "radius": 0x1427E6F70, "scale": 0x1427E6FD0,
+              "intensity": 0x1427E7090}
+
+
+def ssao_setup(on=1, on_type=1, floats=(0.01, 0.6, 1.0, 1.5), float_type=2, missing=(), gpus=1, cleared=(),
+               bound=53, bound_view=True, scene_target=2, projection=(1.2, 0.0, 0.1, 0.0, 0.0, 2.1, -0.2, 0.0),
+               z_near=4.0, dirty=0, const85=(0.0, 0.0, 1.0, 1.0)):
+    """floats: r_ssaoBias, r_ssaoRadius, r_ssaoScale, r_ssaoIntensity. missing: the dvars that are not registered.
+    bound: gfxCmdBufState.renderTargetId when the occlusion target is cleared. projection: rows 0 and 1."""
+    def setup(w):
+        model = ComModel(LUT_SIGS, dumps=LUT_DUMPS)
+        model.install(w.m)
+        view = bytearray(0xC70)
+        view[0x40:0x60] = struct.pack("<8f", *projection)
+        view[0x138:0x13C] = struct.pack("<f", z_near)
+        view[0x7B4] = scene_target
+        w.write(LUT_VIEW, bytes(view))
+        for target in range(56):
+            w.write(RENDER_TARGETS + 0x20 * target,
+                    struct.pack("<QQQHHI", 0x7000 + target, 0 if target == bound and not bound_view else 0x8000 + target,
+                                0x9000 + target, 320 + 3 * target, 200 + target, int(target in cleared)))
+        text = w.alloc(str(on).encode() + b"\0")
+        write_dvar(w, SSAO_DVARS["on"], VID_DVARS, "on" not in missing, on_type, text if on_type == 8 else on)
+        for i, name in enumerate(("bias", "radius", "scale", "intensity")):
+            value = floats[i]
+            if float_type == 8:
+                value = w.alloc(str(value).encode() + b"\0")
+            elif float_type == 6:
+                value = int(value * 10)
+            write_dvar(w, SSAO_DVARS[name], VID_DVARS + 0x80 * (i + 1), name not in missing, float_type, value)
+        for index in (85, 107, 108):
+            value = const85 if index == 85 else (9.0, 9.0, 9.0, 9.0)
+            w.write(SOURCE_STATE + 0x800 + 16 * index, struct.pack("<4f", *value))
+            w.write(SOURCE_STATE + 0x18C0 + 2 * index, struct.pack("<H", 0x100 + index))
+        for index in (10, 13):
+            w.write(SOURCE_STATE + 0x1530 + 8 * index, struct.pack("<Q", 0x5A00 + index))   # input.codeImages
+        w.u8(SOURCE_STATE + 0x16E8 + 13, 0x11)                                              # codeImageSamplerStates[13]
+        w.write(SOURCE_STATE + 0x1B50, struct.pack("<B3xii", 7, 11, 22))
+        w.write(CMD_BUF_STATE + 0xD0, struct.pack("<Q", model.new("ID3D11DeviceContext")))  # gfxCmdBufState.prim.device
+        w.u8(CMD_BUF_STATE + 0x5404, bound)                                                 # renderTargetId
+        w.write(0x14091DEF0, struct.pack("<QQ", SOURCE_STATE, CMD_BUF_STATE))               # gfxCmdBufContext
+        for i in range(5):                                                                  # ssao_ao .. reconstruct
+            w.write(0x1428383B0 + 8 * i, struct.pack("<Q", 0x6100 + 0x10 * i))
+        w.u32(0x14282E52C, gpus)
+        w.u8(DOF_DIRTY, dirty)
+    return setup
+
+
+CASES.extend([
+    {"name": "RB_SSAO", "ret": "void", "builds": STORE, "imports": CRT_CONVERT_IMPORTS,
+     "fakes": {"R_Resolve": lambda mu: None, "R_SetRenderTarget": lambda mu: None,
+               "RB_FullScreenColoredFilter": _dof_filter},
+     "observe": {"R_Resolve": "xq", "R_SetRenderTarget": "xb", "RB_FullScreenColoredFilter": "qi"},
+     "inputs": [{"args": [LUT_VIEW], "setup": ssao_setup(**kw)} for kw in (
+         {}, {"on": 0}, {"missing": ("on",)}, {"on": 1, "on_type": 8}, {"on": 0, "on_type": 8}, {"on": 2, "on_type": 6},
+         {"float_type": 6}, {"float_type": 8}, {"missing": ("bias",)}, {"missing": ("radius",)},
+         {"missing": ("scale",)}, {"missing": ("intensity",)}, {"missing": ("bias", "radius", "scale", "intensity")},
+         {"floats": (-0.5, 0.0, 100.0, float("nan"))},
+         {"gpus": 2}, {"gpus": 2, "cleared": (47,)}, {"gpus": 2, "cleared": (48, 50, 52)}, {"gpus": 2, "cleared": (54,)},
+         {"gpus": 3, "cleared": tuple(range(47, 55))}, {"cleared": (47, 54)},
+         {"bound": 2}, {"bound": 53, "bound_view": False}, {"bound": 0, "bound_view": False}, {"bound": 55},
+         {"scene_target": 3}, {"scene_target": 16}, {"scene_target": 1},
+         {"projection": (0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0)},
+         {"projection": (-1.0, 5.0, 1.0, 7.0, 9.0, 0.5, -1.0, 11.0)},
+         {"projection": (float("inf"), 0.0, 0.0, 0.0, 0.0, float("nan"), 0.0, 0.0)},
+         {"z_near": 0.0}, {"dirty": 1}, {"dirty": 1, "gpus": 2}, {"const85": (0.5, 0.0, 1.0, 1.0)},
+     )]},
+])

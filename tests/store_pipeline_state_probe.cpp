@@ -721,6 +721,16 @@ Material *store_dofHqBlurMaterial = nullptr;
 Material *store_dofHqFinalMaterial = nullptr;
 Material *store_dofHqFinalExtraMaterial = nullptr;
 void RB_GetSceneDepthOfFieldEquation(float, float, float, float, float *, float) {}
+const dvar_t *store_r_ssao = nullptr;
+const dvar_t *store_r_ssaoBias = nullptr;
+const dvar_t *store_r_ssaoRadius = nullptr;
+const dvar_t *store_r_ssaoScale = nullptr;
+const dvar_t *store_r_ssaoIntensity = nullptr;
+Material *store_ssaoAoMaterial = nullptr;
+Material *store_ssaoApplyMaterial = nullptr;
+Material *store_ssaoBlurMaterial = nullptr;
+Material *store_ssaoMinifyMaterial = nullptr;
+Material *store_ssaoReconstructCszMaterial = nullptr;
 // rb_query.cpp's sprite helper (not reconstructed; RB_DrawOcclusionQuerySprite is in the file, not replayed here)
 void store_14073FD70(const float *, bool, int, int, unsigned int, float) {}
 GfxConfiguration gfxCfg{};

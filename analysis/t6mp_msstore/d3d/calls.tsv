@@ -434,10 +434,10 @@ function	name	site	slot	interface	method	receiver	confidence
 14075C240		14075C54A	53	ID3D11DeviceContext	ClearDepthStencilView	global:142C414F0	medium
 14075C240		14075CC10	7		slot7	[global:142C3F7B0+0x0]	low
 14075C240		14075CC48	2	IUnknown	Release	unknown	medium
-14075D000		14075D10A	50	ID3D11DeviceContext	ClearRenderTargetView	global:142C414F0	medium
-14075D000		14075D23C	50	ID3D11DeviceContext	ClearRenderTargetView	global:142C414F0	medium
-14075D000		14075D34B	50	ID3D11DeviceContext	ClearRenderTargetView	global:142C414F0	medium
-14075D000		14075D59D	50	ID3D11DeviceContext	ClearRenderTargetView	global:142C414F0	medium
+14075D000	RB_SSAO	14075D10A	50	ID3D11DeviceContext	ClearRenderTargetView	global:142C414F0	medium
+14075D000	RB_SSAO	14075D23C	50	ID3D11DeviceContext	ClearRenderTargetView	global:142C414F0	medium
+14075D000	RB_SSAO	14075D34B	50	ID3D11DeviceContext	ClearRenderTargetView	global:142C414F0	medium
+14075D000	RB_SSAO	14075D59D	50	ID3D11DeviceContext	ClearRenderTargetView	global:142C414F0	medium
 14075D840		14075D8BB	95	ID3D11DeviceContext	RSGetViewports	dx.context	high
 14075D840		14075D8D8	89	ID3D11DeviceContext	OMGetRenderTargets	dx.context	high
 14075D840		14075D8F6	73	ID3D11DeviceContext	PSGetShaderResources	dx.context	high
