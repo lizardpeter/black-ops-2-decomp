@@ -990,3 +990,9 @@ CoDMPServer_PC	004F41F0	matches	src/client/cl_console.cpp	Con_Clear_f; tests/dif
 CoDMPServer_PC	004F43D0	matches	src/client/cl_console.cpp	Con_FreeFirstMessageWindowLine; tests/differential/test_cl_console.py
 CoDMPServer_PC	004F4440	matches	src/client/cl_console.cpp	Con_NeedToFreeMessageWindowLine; tests/differential/test_cl_console.py
 CoDMPServer_PC	004F96A0	matches	src/client/cl_console.cpp	CL_ConsoleFixPosition; tests/differential/test_cl_console.py
+CoDMPServer_PC	004F4690	matches	src/client/cl_console.cpp	LatestActiveTypewrittenLineIdx; tests/differential/test_cl_console.py
+CoDMPServer_PC	004F46D0	matches	src/client/cl_console.cpp	PrintableCharsCount; tests/differential/test_cl_console.py
+CoDMPServer_PC	004F47C0	matches	src/client/cl_console.cpp	PrintTimeTotal; tests/differential/test_cl_console.py
+CoDMPServer_PC	004F4820	matches	src/client/cl_console.cpp	GetNextValidPrintTimeForLine; tests/differential/test_cl_console.py
+CoDMPServer_PC	004F4AA0	matches	src/client/cl_console.cpp	Con_GetDestWindow; tests/differential/test_cl_console.py
+CoDMPServer_PC	004F95E0	matches	src/client/cl_console.cpp	CL_ConsolePrint; tests/differential/test_cl_console.py

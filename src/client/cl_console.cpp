@@ -14,6 +14,7 @@
 #include "universal/win_common.h"
 #include "gfx_d3d/r_font.h"
 #include "ui/ui.h"
+#include "stringed/stringed_hooks.h"
 #include "t6_static.h"
 
 #include <ctype.h>
@@ -87,6 +88,26 @@ void Con_ClearMessageWindow(MessageWindow *msgwnd);
 void CL_ConsolePrint(LocalClientNum_t localClientNum, int channel, const char *txt, int duration, int pixelWidth,
                      int flags);
 LocalClientNum_t Com_LocalClients_GetPrimary();  // qcommon/com_clients.cpp
+
+// Where printed text goes: the console's output, a local client's mini console or errors, or one of its four game
+// message windows.
+enum print_msg_dest_t
+{
+	CON_DEST_CONSOLE = 0,
+	CON_DEST_MINICON = 1,
+	CON_DEST_ERROR = 2,
+	CON_DEST_GAME_FIRST = 3,
+	CON_DEST_GAME_LAST = 6,
+};
+
+extern const dvar_t *cl_noprint;
+extern const dvar_t *con_typewriterPrintSpeed;
+extern const dvar_t *con_typewriterDecayStartTime;
+extern const dvar_t *con_typewriterDecayDuration;
+void Con_OneTimeInit();
+bool Con_IsChannelVisible(print_msg_dest_t dest, int channel, int errorflags);  // qcommon/con_channels.cpp
+char CL_ConsolePrint_AddLine(LocalClientNum_t localClientNum, int channel, const char *txt, int duration,
+                             int pixelWidth, char color, int flags);
 void Con_UpdateNotifyLine(LocalClientNum_t localClientNum, int channel, bool lineFeed, int flags);  // flags in ESI
 void Con_DrawInput(LocalClientNum_t localClientNum);
 void Con_DrawOuputWindow();
@@ -208,12 +229,124 @@ bool Con_NeedToFreeMessageWindowLine(MessageWindow *msgwnd, int charCount)
 	return nextTextBufPos > firstTextBufPos;
 }
 
+// 004F95E0  client/cl_console.cpp:1387
+// Prints text to the console's output (white), unless cl_noprint is set or the channel is 8; the console is set up
+// on first use.
+void CL_ConsolePrint(LocalClientNum_t localClientNum, int channel, const char *txt, int duration, int pixelWidth,
+                     int flags)
+{
+	assert_at(1399, txt);
+	if (Dvar_GetBool(cl_noprint) || channel == 8)
+		return;
+	if (!con.initialized)
+	{
+		Con_OneTimeInit();
+		assert_at(1410, con.initialized);
+	}
+	Con_IsChannelVisible(CON_DEST_CONSOLE, channel, flags);
+	Sys_EnterCriticalSection(CRITSECT_CONSOLE);
+	CL_ConsolePrint_AddLine(localClientNum, channel, txt, duration, pixelWidth, '7', flags);
+	Sys_LeaveCriticalSection(CRITSECT_CONSOLE);
+}
+
 // 004F96A0  client/cl_console.cpp:1454
 // Ends the console output's current line and scrolls to it.
 void CL_ConsoleFixPosition()
 {
 	CL_ConsolePrint(Com_LocalClients_GetPrimary(), 0, "\n", 0, 0, 0);
 	con.displayLineOffset = con.consoleWindow.activeLineCount - 1;
+}
+
+// 004F4690  client/cl_console.cpp:879 (the window in EAX: link-time code generation)
+// The newest active line still being typed out (flag 1), or -1.
+int LatestActiveTypewrittenLineIdx(MessageWindow *msgwnd)
+{
+	if (!msgwnd->activeLineCount)
+		return -1;
+	for (int i = msgwnd->activeLineCount - 1; i >= 0; i--)
+	{
+		const int lineIdx = (msgwnd->firstLineIndex + i) % msgwnd->lineCount;
+		if (msgwnd->lines[lineIdx].flags & 1)
+			return lineIdx;
+	}
+	return -1;
+}
+
+// 004F46D0  client/cl_console.cpp:901
+// How many characters a line shows: its text decoded (multibyte letters count once), a color code counted as its
+// caret alone.
+int PrintableCharsCount(const MessageWindow *msgwnd, MessageLine *line)
+{
+	asserttext_at(910, !line->textBufSize || (msgwnd->textBufSize & (msgwnd->textBufSize - 1)) == 0,
+	              "line->textBufSize ? (((msgwnd->textBufSize) & ((msgwnd->textBufSize) - 1)) == 0) : 1");
+	int printedCnt = 0;
+	for (int used = 0; used < line->textBufSize;)
+	{
+		const char *buf = msgwnd->circularTextBuffer;
+		const unsigned int mask = msgwnd->textBufSize - 1;
+		const unsigned int pos = line->textBufPos + used;
+		int usedCharCnt;
+		const unsigned int letter =
+			SEH_DecodeLetter(buf[pos & mask], buf[(pos + 1) & mask], buf[(pos + 2) & mask], &usedCharCnt);
+		used += usedCharCnt;
+		++printedCnt;
+		if (letter == '^')
+		{
+			const char code = msgwnd->circularTextBuffer[(line->textBufPos + used) & (msgwnd->textBufSize - 1)];
+			if (code != '^' && ((code >= '0' && code <= '9') || code == 'F'))
+				++used;
+		}
+	}
+	return printedCnt;
+}
+
+// 004F47C0  client/cl_console.cpp:940 (the line in EAX: link-time code generation)
+// How long a typed-out line lasts: typing it (at least the decay start time), then its decay; 0 for other lines.
+int PrintTimeTotal(MessageWindow *msgwnd, MessageLine *line)
+{
+	if (!(line->flags & 1))
+		return 0;
+	const int printableChars = PrintableCharsCount(msgwnd, line);
+	int printTime = Dvar_GetInt(con_typewriterPrintSpeed) * printableChars;
+	const int decayStartTime = Dvar_GetInt(con_typewriterDecayStartTime);
+	if (printTime < decayStartTime)
+		printTime = decayStartTime;
+	return Dvar_GetInt(con_typewriterDecayDuration) + printTime;
+}
+
+// 004F4820  client/cl_console.cpp:982 (the window in EAX: link-time code generation)
+// When a new typed-out line may start: after the latest one finishes typing plus 150 ms, and at least 250 ms from
+// now; 0 for a line that isn't typed out.
+int GetNextValidPrintTimeForLine(LocalClientNum_t localClientNum, MessageWindow *msgwnd, int flags)
+{
+	if (!(flags & 1))
+		return 0;
+	const int serverTime = CL_GetLocalClientGlobals(localClientNum)->serverTime;
+	const int lineIdx = LatestActiveTypewrittenLineIdx(msgwnd);
+	if (lineIdx != -1)
+	{
+		MessageLine *line = &msgwnd->lines[lineIdx];
+		const int typeTime =
+			(line->flags & 1) ? Dvar_GetInt(con_typewriterPrintSpeed) * PrintableCharsCount(msgwnd, line) : 0;
+		const int nextTime = line->typingStartTime + typeTime + 150;
+		if (nextTime - serverTime >= 250)
+			return nextTime;
+	}
+	return serverTime + 250;
+}
+
+// 004F4AA0  client/cl_console.cpp:1074 (localClientNum in ECX, dest in EAX: link-time code generation)
+// The message window a destination prints to.
+MessageWindow *Con_GetDestWindow(LocalClientNum_t localClientNum, print_msg_dest_t dest)
+{
+	if (dest == CON_DEST_CONSOLE)
+		return &con.consoleWindow;
+	if (dest == CON_DEST_MINICON)
+		return &con.messageBuffer[localClientNum].miniconWindow;
+	if (dest == CON_DEST_ERROR)
+		return &con.messageBuffer[localClientNum].errorWindow;
+	assert_at(1092, dest >= CON_DEST_GAME_FIRST && dest <= CON_DEST_GAME_LAST);
+	return &con.messageBuffer[localClientNum].gamemsgWindows[dest - CON_DEST_GAME_FIRST];
 }
 
 // 004F5900  client/cl_console.cpp:1778

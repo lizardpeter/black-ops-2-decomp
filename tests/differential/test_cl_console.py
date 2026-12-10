@@ -733,3 +733,84 @@ CASES += [
     {"name": "CL_ConsoleFixPosition", "ret": "void", "builds": SERVER, "fakes": FIX_FAKES, "observe": FIX_SEEN,
      "inputs": window_inputs(20, 1454, lambda r, at: [], CONSOLE_WINDOW)},
 ]
+
+
+# --- printing: the destination window, the typewriter timing (lines typed out letter by letter: which one is
+# latest, how many letters show, how long it lasts, when the next may start) and CL_ConsolePrint's gate. Text with
+# color codes (^1, ^F, ^^) and lines wrapping round the circular buffer; the server time behind clients.
+CLIENTS_PTR, MAX_LOCAL, CLIENT_ACTIVE = 0x01237588, 0x01237580, OBJECTS + 0x20000
+PRINT_SPEED, DECAY_START, DECAY_DURATION, NOPRINT = 0x07986E10, 0x07987264, 0x07987258, 0x079EF1E4
+T = {}
+
+
+def dvar_int(mu):
+    return T["ints"].get(arg(mu, 0), 0)
+
+
+PRINT_FAKES = dict(FIX_FAKES, **{
+    "Dvar_GetInt": dvar_int, "Dvar_GetBool": lambda mu: T["noprint"], "Con_OneTimeInit": lambda mu: None,
+    "Con_IsChannelVisible": lambda mu: T["visible"], "CL_ConsolePrint_AddLine": lambda mu: 0,
+    "Sys_EnterCriticalSection": lambda mu: None, "Sys_LeaveCriticalSection": lambda mu: None})
+PRINT_SEEN = dict(FIX_SEEN, **{"Dvar_GetInt": "i", "Con_OneTimeInit": "", "Con_IsChannelVisible": "iii",
+                               "CL_ConsolePrint_AddLine": "iisiibi", "Sys_EnterCriticalSection": "i",
+                               "Sys_LeaveCriticalSection": "i"})
+TEXTS = ["hello", "^1red^7 white", "^^x", "^Fflash", "a^", "^", "^9^0", "x" * 60]
+
+
+def print_state(r):
+    line_count = r.choice([4, 12, 100])
+    size = r.choice([1024, 2048])
+    lines = []
+    for i in range(line_count):
+        text = r.choice(TEXTS)
+        lines.append((i, r.randint(0, size - 1), len(text), r.randint(0, 100000), 0, r.choice([0, 1, 1, 3, 2]), text))
+    p = {"lineCount": line_count, "size": size, "first": r.randint(0, line_count - 1),
+         "active": r.choice([0, 1, line_count // 2, line_count]), "lines": lines,
+         "serverTime": r.choice([0, 5000, 100000, 100100]), "maxLocal": 1,  # at least one local client, as the game always has
+         "ints": {PRINT_SPEED: r.choice([0, 30, 50]), DECAY_START: r.choice([0, 700, 7000]),
+                  DECAY_DURATION: r.choice([0, 500, 1000])},
+         "noprint": r.choice([0, 0, 1]), "visible": r.choice([0, 1]), "initialized": r.choice([0, 1, 1])}
+
+    def setup(w):
+        T.clear()
+        T.update(p)
+        w.write(CONSOLE_WINDOW, struct.pack("<IIIiiiiiiiiii", MSG_LINES, MSG_MESSAGES, TEXT, p["size"],
+                                             p["lineCount"], 0, 0, 0, 0, 0, p["first"], p["active"], 0))
+        buf = bytearray(b"z" * p["size"])
+        for i, (mi, pos, n, start, sound, flags, text) in enumerate(p["lines"]):
+            w.write(MSG_LINES + 0x18 * i, struct.pack("<iiiiii", mi, pos, n, start, sound, flags))
+            for k, c in enumerate(text.encode()):
+                buf[(pos + k) % p["size"]] = c
+        w.write(TEXT, bytes(buf))
+        w.write(CLIENTS_PTR, struct.pack("<I", CLIENT_ACTIVE))
+        w.write(MAX_LOCAL, struct.pack("<i", p["maxLocal"]))
+        w.write(CLIENT_ACTIVE + 0x2AA4, struct.pack("<i", p["serverTime"]))
+        w.write(CON, struct.pack("<i", p["initialized"]))
+        w.write(STRINGS, b"some text\n\0")
+    return setup
+
+
+def print_inputs(n, seed, args):
+    r = random.Random(seed)
+    out = []
+    for _ in range(n):
+        a = args(r)
+        out.append({"args": a, "setup": print_state(r)})
+    return out
+
+
+CASES += [
+    {"name": "LatestActiveTypewrittenLineIdx", "ret": "int", "builds": SERVER, "fakes": PRINT_FAKES,
+     "observe": PRINT_SEEN, "inputs": print_inputs(200, 879, lambda r: [CONSOLE_WINDOW])},
+    {"name": "PrintableCharsCount", "ret": "int", "builds": SERVER, "fakes": PRINT_FAKES, "observe": PRINT_SEEN,
+     "inputs": print_inputs(300, 901, lambda r: [CONSOLE_WINDOW, MSG_LINES + 0x18 * r.randint(0, 3)])},
+    {"name": "PrintTimeTotal", "ret": "int", "builds": SERVER, "fakes": PRINT_FAKES, "observe": PRINT_SEEN,
+     "inputs": print_inputs(200, 940, lambda r: [CONSOLE_WINDOW, MSG_LINES + 0x18 * r.randint(0, 3)])},
+    {"name": "GetNextValidPrintTimeForLine", "ret": "int", "builds": SERVER, "fakes": PRINT_FAKES,
+     "observe": PRINT_SEEN, "inputs": print_inputs(300, 982, lambda r: [0, CONSOLE_WINDOW, r.choice([0, 1, 2, 3])])},
+    {"name": "Con_GetDestWindow", "ret": "int", "builds": SERVER, "fakes": PRINT_FAKES, "observe": PRINT_SEEN,
+     "inputs": [{"args": [0, d]} for d in range(7)]},
+    {"name": "CL_ConsolePrint", "ret": "void", "builds": SERVER, "fakes": PRINT_FAKES, "observe": PRINT_SEEN,
+     "inputs": print_inputs(100, 1387, lambda r: [0, r.choice([0, 1, 8, 9]), STRINGS, r.choice([0, 3000]),
+                                                  r.choice([0, 400]), r.choice([0, 1, 0x20])])},
+]

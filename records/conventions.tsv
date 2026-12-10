@@ -71,3 +71,7 @@ CoDMPServer_PC	004F6050	Con_GetAutoCompleteColorCodedStringContiguous	stack,stac
 CoDMPServer_PC	004F6880	ConDrawInput_GetDvarDescriptionLines	eax	no frame: the dvar live-in EAX, pushed to Dvar_GetDescription (004F6881)
 CoDMPServer_PC	004F43D0	Con_FreeFirstMessageWindowLine	esi	the window live-in ESI (activeLineCount at [ESI+0x2C] tested first; compared with con.consoleWindow, 0x1218E54)
 CoDMPServer_PC	004F4440	Con_NeedToFreeMessageWindowLine	esi,stack	the window live-in ESI ([ESI+0x2C] tested at 004F4443); charCount at [EBP+8]
+CoDMPServer_PC	004F4690	LatestActiveTypewrittenLineIdx	eax	no frame: the window live-in EAX ([EAX+0x2C] read first)
+CoDMPServer_PC	004F47C0	PrintTimeTotal	stack,eax	msgwnd at [EBP+8]; the line live-in EAX (its flags at [EAX+0x14] tested first, then pushed as PrintableCharsCount's line)
+CoDMPServer_PC	004F4820	GetNextValidPrintTimeForLine	stack,eax,stack	localClientNum at [EBP+8]; the window live-in EAX (moved to EDI at 004F4828); flags at [EBP+0xC]
+CoDMPServer_PC	004F4AA0	Con_GetDestWindow	ecx,eax	localClientNum live-in ECX (scales messageBuffer), dest live-in EAX (compared with 0, 1, 2)

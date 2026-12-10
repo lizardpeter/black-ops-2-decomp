@@ -150,7 +150,13 @@ struct clientActive_t
 	bool usingAds;
 	int timeoutcount;
 	clSnapshot_t snap;
-	unsigned char unknown2A98[0x2BCC - 0x2A98];  // snapServerTime .. parseActorsIndex
+	int snapServerTime;
+	int oldSnapServerTime;
+	bool alwaysFalse;
+	int serverTime;
+	int oldServerTime;
+	int oldFrameServerTime;
+	unsigned char unknown2AB0[0x2BCC - 0x2AB0];  // serverTimeDelta .. parseActorsIndex
 	bool stanceHeld;
 	StanceState stance;
 	StanceState stancePosition;
@@ -199,6 +205,7 @@ static_assert(__builtin_offsetof(clientActive_t, useTime) == 0x8A3D8, "clientAct
 static_assert(__builtin_offsetof(clientActive_t, wasInVehicle) == 0x8A3E0, "clientActive_t.wasInVehicle");
 #else
 static_assert(sizeof(clientActive_t) == 0x8A7E0, "clientActive_t");
+static_assert(__builtin_offsetof(clientActive_t, serverTime) == 0x2AA4, "clientActive_t.serverTime");
 static_assert(__builtin_offsetof(clientActive_t, cgameMaxYawSpeed) == 0x2BFC, "clientActive_t.cgameMaxYawSpeed");
 static_assert(__builtin_offsetof(clientActive_t, wasInVehicle) == 0x8A7C4, "clientActive_t.wasInVehicle");
 static_assert(__builtin_offsetof(clientActive_t, cmdNumber) == 0x44EA8, "clientActive_t.cmdNumber");

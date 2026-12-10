@@ -121,10 +121,18 @@ def resolve_hooks(spec, build, m, recon, missing=None):
         if "!" in key:
             out[m.import_stub(key)] = x
             continue
-        hit = symbols.resolve(build, key) or next(
-            ((va, k) for s, (va, k) in symbols.table(build).items() if symbols.scoped_name(s) == key), None)
+        hit = symbols.resolve(build, key)
         if hit:
             out[hit[0]] = x
+        elif not key.startswith("?"):
+            # a plain name hooks every overload of the name in the original, as it does in the reconstruction
+            # below: hooking only the first one found (Dvar_GetInt's int-handle overload, say) leaves the
+            # original calling the real function while the reconstruction's call is faked
+            hits = [va for s, (va, k) in symbols.table(build).items() if symbols.scoped_name(s) == key]
+            for va in hits:
+                out[va] = x
+            if not hits and missing is not None:
+                missing.append(key)
         elif missing is not None:
             missing.append(key)
         for e, va in recon.exports.items():
