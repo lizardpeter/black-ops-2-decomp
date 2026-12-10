@@ -4,6 +4,15 @@
 
 #include "client/client.h"
 
+// How a HUD message window grows and which end its newest line is at (Con_DrawMessageWindow)
+enum msgwnd_mode_t
+{
+	MWM_BOTTOMUP_ALIGN_TOP = 0,
+	MWM_BOTTOMUP_ALIGN_BOTTOM = 1,
+	MWM_TOPDOWN_ALIGN_TOP = 2,
+	MWM_TOPDOWN_ALIGN_BOTTOM = 3,
+};
+
 struct Message
 {
 	int startTime;

@@ -15,6 +15,8 @@
 #include "gfx_d3d/r_font.h"
 #include "ui/ui.h"
 #include "stringed/stringed_hooks.h"
+#include "cgame/cg_local.h"
+#include "demo/demo.h"
 #include "t6_static.h"
 
 #include <ctype.h>
@@ -62,6 +64,26 @@ void R_AddCmdDrawStretchPicInternal(float x, float y, float w, float h, float s0
 void R_AddCmdDrawConsoleTextInternal(const char *textPool, int poolSize, int firstChar, int charCount, Font_s *font,
                                      float x, float y, float xScale, float yScale, const vec4_t &color,
                                      int style);                                          // gfx_d3d/r_rendercmds.cpp
+void R_AddCmdDrawConsoleTextSubtitleInternal(const char *textPool, int poolSize, int firstChar, int charCount,
+                                             Font_s *font, float x, float y, float xScale, float yScale,
+                                             const vec4_t &color, int style, const vec4_t &glowColor);
+void R_AddCmdDrawConsoleTextTypewriterFXInternal(const char *textPool, int poolSize, int firstChar, int charCount,
+                                                 Font_s *font, float x, float y, float xScale, float yScale,
+                                                 const vec4_t &color, int style, int fxBirthTime, int fxLetterTime,
+                                                 int fxDecayStartTime, int fxDecayDuration);
+void R_AddCmdDrawConsoleTextPulseFXInternal(const char *textPool, int poolSize, int firstChar, int charCount,
+                                            Font_s *font, float x, float y, float xScale, float yScale,
+                                            const vec4_t &color, int style, const vec4_t &glowColor,
+                                            int fxBirthTime, int fxLetterTime, int fxDecayStartTime,
+                                            int fxDecayDuration, Material *fxMaterial, Material *fxMaterialGlow);
+bool CL_SplitscreenEnabled();  // client/splitscreen.cpp
+extern const dvar_t *cg_paused;
+extern const dvar_t *con_MiniConSplitscreenScale;
+extern const dvar_t *con_miniconlines;
+T6_STATIC const dvar_t *con_gameMsgWindowNSplitscreenScale[4] T6_AT("", "con_gameMsgWindowNSplitscreenScale");
+bool CL_ShouldDisplayHud(LocalClientNum_t localClientNum);  // client/cl_main.cpp
+int R_ConsoleTextWidth(const char *textPool, int poolSize, int firstChar, int charCount, Font_s *font);
+void Dvar_GetVec3(const dvar_t *dvar, vec3_t &result);  // universal/dvar.cpp
 void R_AddCmdDrawTextInternal(const char *text, int maxChars, Font_s *font, float x, float y, float xScale,
                               float yScale, float rotation, const vec4_t &color, int style);  // gfx_d3d/r_rendercmds.cpp
 const char *Dvar_GetVariantString(const dvar_t *dvar);                                    // universal/dvar.cpp
@@ -120,6 +142,11 @@ void Con_UpdateMessage(LocalClientNum_t localClientNum, MessageWindow *msgwnd, i
 extern const dvar_t *con_typewriterPrintSpeed;
 extern const dvar_t *con_typewriterDecayStartTime;
 extern const dvar_t *con_typewriterDecayDuration;
+extern const dvar_t *con_typewriterColorBase;
+extern const dvar_t *con_typewriterColorGlowCheckpoint;
+extern const dvar_t *con_typewriterColorGlowCompleted;
+extern const dvar_t *con_typewriterColorGlowFailed;
+extern const dvar_t *con_typewriterColorGlowUpdated;
 void Con_OneTimeInit();
 bool Con_IsChannelVisible(print_msg_dest_t dest, int channel, int errorflags);  // qcommon/con_channels.cpp
 char CL_ConsolePrint_AddLine(LocalClientNum_t localClientNum, int channel, const char *txt, int duration,
@@ -201,14 +228,18 @@ void Con_Clear_f()
 	con.displayLineOffset = 0;
 }
 
-// Seconds into milliseconds as VC100 converts them: the product rounded to float, then 2^-30 added and rounded to
+// A float to int as VC100 rounds it here (and seconds into milliseconds, the product rounded to float first): 2^-30 added and rounded to
 // nearest on the x87 stack (so a half rounds up). In double precision, as the original's x87 runs.
-static inline int Con_SecondsToMsec(float seconds)
+static inline int Con_RoundToInt(float f)
 {
 	typedef double v2df __attribute__((__vector_size__(16)));
-	const float msec = seconds * 1000.0f;
-	v2df v = {msec + 9.313225746154785e-10, 0.0};  // cvtsd2si: round to nearest, as fistp
+	v2df v = {f + 9.313225746154785e-10, 0.0};  // cvtsd2si: round to nearest, as fistp
 	return __builtin_ia32_cvtsd2si(v);
+}
+
+static inline int Con_SecondsToMsec(float seconds)
+{
+	return Con_RoundToInt(seconds * 1000.0f);
 }
 
 // 004F4220  client/cl_console.cpp:743 (dest in ESI: link-time code generation)
@@ -1380,6 +1411,94 @@ void TypewriterSounds(LocalClientNum_t localClientNum, const MessageWindow *msgw
 	line->lastTypingSoundTime = cl->serverTime;
 }
 
+// 004F7370  client/cl_console.cpp:2680
+// One line of a HUD message window, aligned by textAlignMode (bits 0-1 horizontal: 1 centred, 2 right; bits 2-3
+// vertical: 4 below, 8 half below) and placed on screen. Typewriter lines (flag 1) use the HUD font and type out
+// letter by letter; with flag 0x40 they pulse instead, coloured by the con_typewriterColor dvars (glow: checkpoint
+// 0x10, completed 4, failed 8, otherwise updated). Other lines draw plainly, with a green glow for subtitles (0x20).
+void Con_DrawMessageLineOnHUD(LocalClientNum_t localClientNum, const ScreenPlacement *scrPlace, int x, int y,
+                              int charHeight, int horzAlign, int vertAlign, Font_s *font, const MessageWindow *msgwnd,
+                              int lineIdx, vec4_t &color, int textStyle, float msgwndScale, int textAlignMode)
+{
+	T6_STATIC const vec4_t MY_GLOWCOLOR T6_AT("Con_DrawMessageLineOnHUD", "MY_GLOWCOLOR");
+	const int time = CL_GetLocalClientGlobals(localClientNum)->serverTime;
+	assert_at(2619, msgwnd);
+	MessageLine *line = &msgwnd->lines[lineIdx];
+	if (time < line->typingStartTime)
+		return;
+	if (line->flags & 1)
+		font = UI_GetFontHandle(0, 1, 1.0f);
+	float xScale = R_NormalizedTextScale(font, (float)charHeight * 0.020833334f * msgwndScale);
+	float yScale = xScale;
+	switch (textAlignMode & 3)
+	{
+	case 1:
+		x += (int)((float)R_ConsoleTextWidth(msgwnd->circularTextBuffer, msgwnd->textBufSize, line->textBufPos,
+		                                     line->textBufSize, font) *
+		           xScale * -0.5f);
+		break;
+	case 2:
+		x -= (int)((float)R_ConsoleTextWidth(msgwnd->circularTextBuffer, msgwnd->textBufSize, line->textBufPos,
+		                                     line->textBufSize, font) *
+		           xScale);
+		break;
+	}
+	switch (textAlignMode & 0xC)
+	{
+	case 4:
+		y += (int)((float)R_TextHeight(font) * yScale);
+		break;
+	case 8:
+		y += (int)((float)R_TextHeight(font) * yScale * 0.5f);
+		break;
+	}
+	float xAdj = (float)x;
+	float yAdj = (float)y;
+	ScrPlace_ApplyRect(scrPlace, &xAdj, &yAdj, &xScale, &yScale, horzAlign, vertAlign);
+	if (!(line->flags & 1))
+	{
+		if (line->flags & 0x20)
+			R_AddCmdDrawConsoleTextSubtitleInternal(msgwnd->circularTextBuffer, msgwnd->textBufSize, line->textBufPos,
+			                                        line->textBufSize, font, xAdj, yAdj, xScale, yScale, color,
+			                                        textStyle, MY_GLOWCOLOR);
+		else
+			R_AddCmdDrawConsoleTextInternal(msgwnd->circularTextBuffer, msgwnd->textBufSize, line->textBufPos,
+			                                line->textBufSize, font, xAdj, yAdj, xScale, yScale, color, textStyle);
+		return;
+	}
+	if (!(line->flags & 0x40))
+	{
+		TypewriterSounds(localClientNum, msgwnd, line);
+		R_AddCmdDrawConsoleTextTypewriterFXInternal(
+			msgwnd->circularTextBuffer, msgwnd->textBufSize, line->textBufPos, line->textBufSize, font, xAdj, yAdj,
+			xScale, yScale, color, textStyle, line->typingStartTime, Dvar_GetInt(con_typewriterPrintSpeed),
+			Dvar_GetInt(con_typewriterDecayStartTime), Dvar_GetInt(con_typewriterDecayDuration));
+		return;
+	}
+	vec3_t typewriterColorBase;
+	Dvar_GetVec3(con_typewriterColorBase, typewriterColorBase);
+	vec4_t typewriterColor;
+	typewriterColor.v[0] = typewriterColorBase.v[0];
+	typewriterColor.v[1] = typewriterColorBase.v[1];
+	typewriterColor.v[2] = typewriterColorBase.v[2];
+	typewriterColor.v[3] = 1.0f;
+	vec4_t glowColor;
+	if (line->flags & 0x10)
+		Dvar_GetVec4(con_typewriterColorGlowCheckpoint, glowColor);
+	else if (line->flags & 4)
+		Dvar_GetVec4(con_typewriterColorGlowCompleted, glowColor);
+	else if (line->flags & 8)
+		Dvar_GetVec4(con_typewriterColorGlowFailed, glowColor);
+	else
+		Dvar_GetVec4(con_typewriterColorGlowUpdated, glowColor);
+	TypewriterSounds(localClientNum, msgwnd, line);
+	R_AddCmdDrawConsoleTextPulseFXInternal(
+		msgwnd->circularTextBuffer, msgwnd->textBufSize, line->textBufPos, line->textBufSize, font, xAdj, yAdj, xScale,
+		yScale, typewriterColor, textStyle, glowColor, line->typingStartTime, Dvar_GetInt(con_typewriterPrintSpeed),
+		Dvar_GetInt(con_typewriterDecayStartTime), Dvar_GetInt(con_typewriterDecayDuration),
+		cgMedia.textDecodeCharacters, cgMedia.textDecodeCharactersGlow);
+}
+
 // 004F77D0  client/cl_console.cpp:2778
 // Drops a window's oldest lines whose messages have ended.
 void Con_CullFinishedLines(int serverTime, MessageWindow *msgwnd)
@@ -1433,6 +1552,240 @@ float Con_GetMessageAlpha(Message *message, MessageWindow *msgwnd, int serverTim
 	if (-curalpha >= 0.0f)
 		curalpha = 0.0f;
 	return curalpha;
+}
+
+// 004F7A90  client/cl_console.cpp:2852 (localClientNum in ECX, msgwnd in EDX)
+// A window's lines newest first, each a line further from y (up or down) and drawn while its message lasts. The lines
+// first slide by how far the newer ones are still scrolling into place (a demo's messages from more than a second
+// ahead don't count).
+void Con_DrawMessageWindowNewToOld(LocalClientNum_t localClientNum, MessageWindow *msgwnd, int x, int y,
+                                   int hudCharHeight, int horzAlign, int vertAlign, bool up, Font_s *font,
+                                   vec4_t &color, int textStyle, float msgwndScale, int textAlignMode)
+{
+	assert_at(2869, msgwnd);
+	const int serverTime = CL_GetLocalClientGlobals(localClientNum)->serverTime;
+	Con_CullFinishedLines(serverTime, msgwnd);
+	if (!up)
+		y -= hudCharHeight;
+	int lineOffset;
+	for (lineOffset = 0; lineOffset < msgwnd->activeLineCount; ++lineOffset)
+	{
+		assert_at(2880, msgwnd->lineCount > 0);
+		const int imod = (msgwnd->firstLineIndex + lineOffset) % msgwnd->lineCount;
+		assertftext_at(2882, (unsigned)imod < (unsigned)msgwnd->lineCount,
+		               "unsigned)(imod) < (unsigned)(msgwnd->lineCount",
+		               "imod doesn't index msgwnd->lineCount\n\t%i not in [0, %i)", imod, msgwnd->lineCount);
+		const MessageLine *line = &msgwnd->lines[imod];
+		assertftext_at(2884, (unsigned)line->messageIndex < (unsigned)msgwnd->lineCount,
+		               "unsigned)(line->messageIndex) < (unsigned)(msgwnd->lineCount",
+		               "line->messageIndex doesn't index msgwnd->lineCount\n\t%i not in [0, %i)", line->messageIndex,
+		               msgwnd->lineCount);
+		const Message *message = &msgwnd->messages[line->messageIndex];
+		if (Demo_IsPlaying() && message->startTime > serverTime + 1000)
+			continue;
+		const int age = serverTime - message->startTime;
+		if (age >= msgwnd->scrollTime)
+			continue;
+		const float frac = 1.0f - (float)age / (float)msgwnd->scrollTime;
+		float scrolled = frac - 1.0f < 0.0f ? frac : 1.0f;
+		if (-frac >= 0.0f)
+			scrolled = 0.0f;
+		if (up)
+			y += Con_RoundToInt((float)hudCharHeight * scrolled);
+		else
+			y -= Con_RoundToInt((float)hudCharHeight * scrolled);
+	}
+	vec4_t finalColor = color;
+	const ScreenPlacement *scrPlaceView = ScrPlace_GetView(localClientNum);
+	for (lineOffset = msgwnd->activeLineCount - 1; lineOffset >= 0; --lineOffset)
+	{
+		const int imod = (msgwnd->firstLineIndex + lineOffset) % msgwnd->lineCount;
+		assertftext_at(2912, (unsigned)imod < (unsigned)msgwnd->lineCount,
+		               "unsigned)(imod) < (unsigned)(msgwnd->lineCount",
+		               "imod doesn't index msgwnd->lineCount\n\t%i not in [0, %i)", imod, msgwnd->lineCount);
+		const MessageLine *line = &msgwnd->lines[imod];
+		assertftext_at(2915, (unsigned)line->messageIndex < (unsigned)msgwnd->lineCount,
+		               "unsigned)(line->messageIndex) < (unsigned)(msgwnd->lineCount",
+		               "line->messageIndex doesn't index msgwnd->lineCount\n\t%i not in [0, %i)", line->messageIndex,
+		               msgwnd->lineCount);
+		Message *message = &msgwnd->messages[line->messageIndex];
+		if (up)
+			y -= hudCharHeight;
+		else
+			y += hudCharHeight;
+		if (serverTime - message->endTime < 0)
+		{
+			finalColor.v[3] = Con_GetMessageAlpha(message, msgwnd, serverTime, true) * color.v[3];
+			Con_DrawMessageLineOnHUD(localClientNum, scrPlaceView, x, y, hudCharHeight, horzAlign, vertAlign, font,
+			                         msgwnd, imod, finalColor, textStyle, msgwndScale, textAlignMode);
+		}
+	}
+}
+
+// 004F7DD0  client/cl_console.cpp:2935 (localClientNum in ECX, msgwnd in EDX)
+// A window's lines oldest first, a line apart from y (up or down), each drawn while its message lasts, sliding the
+// rest of the way into place over the window's scroll time before its message ends.
+void Con_DrawMessageWindowOldToNew(LocalClientNum_t localClientNum, MessageWindow *msgwnd, int x, int y,
+                                   int charHeight, int horzAlign, int vertAlign, bool up, Font_s *font,
+                                   vec4_t &color, int textStyle, float msgwndScale, int textAlignMode)
+{
+	assert_at(2953, msgwnd);
+	const int serverTime = CL_GetLocalClientGlobals(localClientNum)->serverTime;
+	Con_CullFinishedLines(serverTime, msgwnd);
+	int v = y;
+	if (up)
+		v = y - charHeight;
+	vec4_t finalColor = color;
+	const ScreenPlacement *scrPlaceView = ScrPlace_GetView(localClientNum);
+	const clientActive_t *cl = CL_GetLocalClientGlobals(localClientNum);
+	for (int lineOffset = 0; lineOffset < msgwnd->activeLineCount; ++lineOffset)
+	{
+		assert_at(2971, msgwnd->lineCount > 0);
+		const int imod = (msgwnd->firstLineIndex + lineOffset) % msgwnd->lineCount;
+		assertftext_at(2973, (unsigned)imod < (unsigned)msgwnd->lineCount,
+		               "unsigned)(imod) < (unsigned)(msgwnd->lineCount",
+		               "imod doesn't index msgwnd->lineCount\n\t%i not in [0, %i)", imod, msgwnd->lineCount);
+		const MessageLine *line = &msgwnd->lines[imod];
+		assertftext_at(2975, (unsigned)line->messageIndex < (unsigned)msgwnd->lineCount,
+		               "unsigned)(line->messageIndex) < (unsigned)(msgwnd->lineCount",
+		               "line->messageIndex doesn't index msgwnd->lineCount\n\t%i not in [0, %i)", line->messageIndex,
+		               msgwnd->lineCount);
+		Message *message = &msgwnd->messages[line->messageIndex];
+		if (Demo_IsPlaying() && message->startTime > serverTime + 1000)
+			continue;
+		if (cl->serverTime > message->endTime)
+			continue;
+		if (cl->serverTime > message->endTime - msgwnd->scrollTime)
+		{
+			const int scrollingTime = msgwnd->scrollTime - message->endTime + cl->serverTime;
+			if (scrollingTime > 0)
+			{
+				assertf_at(2990, (msgwnd->scrollTime > 0), "(msgwnd->scrollTime) = %i", msgwnd->scrollTime);
+				const float offset = (float)scrollingTime / (float)msgwnd->scrollTime * (float)charHeight;
+				if (up)
+					v += Con_RoundToInt(offset);
+				else
+					v -= Con_RoundToInt(offset);
+			}
+		}
+		finalColor.v[3] = Con_GetMessageAlpha(message, msgwnd, cl->serverTime, false) * color.v[3];
+		Con_DrawMessageLineOnHUD(localClientNum, scrPlaceView, x, v, charHeight, horzAlign, vertAlign, font, msgwnd,
+		                         imod, finalColor, textStyle, msgwndScale, textAlignMode);
+		if (up)
+			v -= charHeight;
+		else
+			v += charHeight;
+	}
+}
+
+// 004F80A0  client/cl_console.cpp:3030 (msgwnd in ESI)
+// A window drawn by its mode, while the HUD shows (or at intermission): growing upwards newest first from the bottom
+// (MWM_BOTTOMUP_ALIGN_BOTTOM), downwards newest first (MWM_TOPDOWN_ALIGN_TOP), or oldest first, downwards from the
+// top (MWM_BOTTOMUP_ALIGN_TOP) or upwards (MWM_TOPDOWN_ALIGN_BOTTOM).
+void Con_DrawMessageWindow(LocalClientNum_t localClientNum, MessageWindow *msgwnd, int x, int y, int charHeight,
+                           int horzAlign, int vertAlign, Font_s *font, vec4_t &color, int textStyle,
+                           float msgwndScale, msgwnd_mode_t mode, int textAlignMode)
+{
+	assert_at(3035, msgwnd);
+	if (CL_GetLocalClientGlobals(localClientNum)->snap.ps.pm_type != PM_INTERMISSION &&
+	    !CL_ShouldDisplayHud(localClientNum))
+		return;
+	switch (mode)
+	{
+	case MWM_BOTTOMUP_ALIGN_TOP:
+	case MWM_TOPDOWN_ALIGN_BOTTOM:
+		Con_DrawMessageWindowOldToNew(localClientNum, msgwnd, x, y, charHeight, horzAlign, vertAlign,
+		                              mode == MWM_TOPDOWN_ALIGN_BOTTOM, font, color, textStyle, msgwndScale,
+		                              textAlignMode);
+		break;
+	case MWM_BOTTOMUP_ALIGN_BOTTOM:
+	case MWM_TOPDOWN_ALIGN_TOP:
+		Con_DrawMessageWindowNewToOld(localClientNum, msgwnd, x, y, charHeight, horzAlign, vertAlign,
+		                              mode == MWM_BOTTOMUP_ALIGN_BOTTOM, font, color, textStyle, msgwndScale,
+		                              textAlignMode);
+		break;
+	default:
+		assertfail_at(3053, "unhandled case");
+		break;
+	}
+}
+
+// 004F81D0  client/cl_console.cpp:3059
+// A game message window (the HUD's obituaries, chat and so on), unless the game is paused: font scale 1 is 48 high,
+// and split screen scales the window by its own dvar.
+void Con_DrawGameMessageWindow(LocalClientNum_t localClientNum, int windowIndex, int xPos, int yPos, int horzAlign,
+                               int vertAlign, Font_s *font, float fontScale, vec4_t &color, int textStyle,
+                               int textAlignMode, msgwnd_mode_t mode)
+{
+	if (Dvar_GetInt(cg_paused))
+		return;
+	float msgwndScale;
+	if (CL_SplitscreenEnabled())
+		msgwndScale = Dvar_GetFloat(con_gameMsgWindowNSplitscreenScale[windowIndex]);
+	else
+		msgwndScale = 1.0f;
+	const int charHeight = Con_RoundToInt(fontScale * 48.0f);
+	assertftext_at(3078, (unsigned)windowIndex < (unsigned)(CON_DEST_GAME_LAST - CON_DEST_GAME_FIRST + 1),
+	               "unsigned)(windowIndex) < (unsigned)((CON_DEST_GAME_LAST - CON_DEST_GAME_FIRST + 1)",
+	               "windowIndex doesn't index GAMEMSG_WINDOW_COUNT\n\t%i not in [0, %i)", windowIndex, 4);
+	Con_DrawMessageWindow(localClientNum, &con.messageBuffer[localClientNum].gamemsgWindows[windowIndex], xPos, yPos,
+	                      charHeight, horzAlign, vertAlign, font, color, textStyle, msgwndScale, mode,
+	                      textAlignMode);
+}
+
+// 004F82D0  client/cl_console.cpp:3084
+// The mini console: con_miniconlines lines (the window is cleared when that changes) in white at the given alpha.
+void Con_DrawMiniConsole(LocalClientNum_t localClientNum, int xPos, int yPos, float alpha)
+{
+	float msgwndScale;
+	if (CL_SplitscreenEnabled())
+		msgwndScale = Dvar_GetFloat(con_MiniConSplitscreenScale);
+	else
+		msgwndScale = 1.0f;
+	Font_s *font = UI_GetFontHandle(&scrPlaceFullUnsafe, 0, 1.0f);
+	const int miniconlines = Dvar_GetInt(con_miniconlines);
+	assertf_at(3105, (miniconlines >= 0 && miniconlines <= 100), "(miniconlines) = %i", miniconlines);
+	if (con.messageBuffer[localClientNum].miniconWindow.lineCount != miniconlines)
+	{
+		con.messageBuffer[localClientNum].miniconWindow.lineCount = miniconlines;
+		Con_ClearMessageWindow(&con.messageBuffer[localClientNum].miniconWindow);
+	}
+	vec4_t color;
+	color.v[0] = 1.0f;
+	color.v[1] = 1.0f;
+	color.v[2] = 1.0f;
+	color.v[3] = alpha;
+	Con_DrawMessageWindow(localClientNum, &con.messageBuffer[localClientNum].miniconWindow, xPos, yPos, 12, 1, 1,
+	                      font, color, 3, msgwndScale, MWM_BOTTOMUP_ALIGN_TOP, 4);
+}
+
+// 004F8440  client/cl_console.cpp:3118
+// The error window, in white at the given alpha.
+void Con_DrawErrors(LocalClientNum_t localClientNum, int xPos, int yPos, float alpha)
+{
+	Font_s *font = UI_GetFontHandle(ScrPlace_GetView(localClientNum), 1, 1.0f);
+	vec4_t color;
+	color.v[0] = 1.0f;
+	color.v[1] = 1.0f;
+	color.v[2] = 1.0f;
+	color.v[3] = alpha;
+	Con_DrawMessageWindow(localClientNum, &con.messageBuffer[localClientNum].errorWindow, xPos, yPos, 12, 1, 1, font,
+	                      color, 3, 1.0f, MWM_BOTTOMUP_ALIGN_TOP, 4);
+}
+
+// 004F8530  client/cl_console.cpp:3131
+bool Con_IsValidGameMessageWindow(int windowIndex)
+{
+	return (unsigned)windowIndex <= 3;
+}
+
+// 004F8540  client/cl_console.cpp:3137
+bool Con_IsGameMessageWindowActive(LocalClientNum_t localClientNum, int windowIndex)
+{
+	assertftext_at(3140, (unsigned)windowIndex < (unsigned)(CON_DEST_GAME_LAST - CON_DEST_GAME_FIRST + 1),
+	               "unsigned)(windowIndex) < (unsigned)((CON_DEST_GAME_LAST - CON_DEST_GAME_FIRST + 1)",
+	               "windowIndex doesn't index GAMEMSG_WINDOW_COUNT\n\t%i not in [0, %i)", windowIndex, 4);
+	return con.messageBuffer[localClientNum].gamemsgWindows[windowIndex].activeLineCount > 0;
 }
 
 // 004F86E0  client/cl_console.cpp:3186

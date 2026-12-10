@@ -12,6 +12,7 @@ enum pmtype_t
 	PM_UFO = 3,
 	PM_MPVIEWER = 4,
 	PM_SPECTATOR = 5,
+	PM_INTERMISSION = 6,
 };
 
 struct playerState_s

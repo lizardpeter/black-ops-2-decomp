@@ -135,3 +135,19 @@ struct cgs_t
 static_assert(__builtin_offsetof(cgs_t, clientFpsLimit) == 0x1C54, "cgs_t (Store)");
 #endif
 extern cgs_t *cgsArray;  // cg_main.cpp
+
+struct Material;
+
+// The cgame's media (cgMedia_t, 0x16D4 bytes on the MP server; the PDB's other variant is 0x16D0): only the fields
+// reconstructed code reads. The Store's layout isn't located yet.
+struct cgMedia_t
+{
+	unsigned char unknown0[0x16A4];
+	Material *textDecodeCharacters;      // the typewriter pulse's scrambled letters
+	Material *textDecodeCharactersGlow;  // and their glow
+	unsigned char unknown16AC[0x16D4 - 0x16AC];
+};
+#ifndef T6_STORE
+static_assert(sizeof(cgMedia_t) == 0x16D4, "cgMedia_t");
+#endif
+extern cgMedia_t cgMedia;  // cg_main.cpp

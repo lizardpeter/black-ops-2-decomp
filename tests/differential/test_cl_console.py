@@ -1066,3 +1066,233 @@ CASES += [
     {"name": "TypewriterSounds", "ret": "void", "builds": SERVER, "fakes": HUD_FAKES, "observe": HUD_SEEN,
      "inputs": hud_inputs(400, 2629, lambda r: [0, WINDOWS["console"], WINDOW_DATA + 0x8000])},
 ]
+
+
+# --- One HUD line: every alignment, the HUD font for typewriter lines, plain/subtitle/typewriter/pulse drawing and the
+# pulse's glow by line kind. ScrPlace_ApplyRect is faked as an affine map so the placement shows in the draws.
+LINE_LOG = OBJECTS + 0x70000
+HUD_FONT, LINE_FONT, SCR_PLACE, LINE_COLOR = 0x00C0E000, OBJECTS + 0x6F000, OBJECTS + 0x6F100, OBJECTS + 0x6F200
+COLOR_BASE, GLOW_CHECKPOINT, GLOW_COMPLETED, GLOW_FAILED, GLOW_UPDATED = (0x012187A4, 0x079EF150, 0x079EF424,
+                                                                         0x079EF3F8, 0x0798740C)
+CG_MEDIA_DECODE = 0x011AC558 + 0x16A4
+L = {}
+
+
+def f32(mu, i):
+    return struct.unpack("<f", struct.pack("<I", arg(mu, i)))[0]
+
+
+def log_line(mu, tag, ints, colors):
+    """A draw: its tag, the four floats (x, y, xScale, yScale at args 5-8), the given int args, the colours' values."""
+    m = machine()
+    n = struct.unpack("<I", bytes(mu.mem_read(LINE_LOG, 4)))[0]
+    entry = struct.pack("<I", tag) + b"".join(struct.pack("<I", arg(mu, i)) for i in [5, 6, 7, 8] + ints)
+    entry += b"".join(bytes(mu.mem_read(arg(mu, i), 16)) for i in colors)
+    m.program_write(LINE_LOG + 4 + n * 128, entry.ljust(128, b"\0"))
+    m.program_write(LINE_LOG, struct.pack("<I", n + 1))
+
+
+def apply_rect(mu):
+    for i, (mul, add) in enumerate([(2.0, arg(mu, 5)), (1.5, arg(mu, 6)), (1.25, 0), (0.75, 0)]):
+        p = arg(mu, 1 + i)
+        v = struct.unpack("<f", bytes(mu.mem_read(p, 4)))[0]
+        mu.mem_write(p, struct.pack("<f", v * mul + add))
+
+
+LINE_FAKES = dict(HUD_FAKES, **{
+    "UI_GetFontHandle": lambda mu: HUD_FONT,
+    "R_NormalizedTextScale": lambda mu: f32(mu, 1) * (0.5 if arg(mu, 0) == HUD_FONT else 0.75),
+    "R_ConsoleTextWidth": lambda mu: L["width"] + arg(mu, 3) + (arg(mu, 4) & 0xF),
+    "R_TextHeight": lambda mu: 21 if arg(mu, 0) == HUD_FONT else L["height"],
+    "ScrPlace_ApplyRect": apply_rect,
+    "Dvar_GetVec3": lambda mu: mu.mem_write(arg(mu, 1), struct.pack("<3f", *L["colors"][arg(mu, 0)][:3])),
+    "Dvar_GetVec4": lambda mu: mu.mem_write(arg(mu, 1), struct.pack("<4f", *L["colors"][arg(mu, 0)])),
+    "R_AddCmdDrawConsoleTextInternal": lambda mu: log_line(mu, 1, [0, 1, 2, 3, 4, 10], [9]),
+    "R_AddCmdDrawConsoleTextSubtitleInternal": lambda mu: log_line(mu, 2, [0, 1, 2, 3, 4, 10], [9, 11]),
+    "R_AddCmdDrawConsoleTextTypewriterFXInternal": lambda mu: log_line(mu, 3, [0, 1, 2, 3, 4, 10, 11, 12, 13, 14],
+                                                                       [9]),
+    "R_AddCmdDrawConsoleTextPulseFXInternal": lambda mu: log_line(mu, 4, [1, 2, 3, 4, 10, 12, 13, 14, 15, 16, 17],
+                                                                  [9, 11])})
+LINE_SEEN = dict(HUD_SEEN, **{"UI_GetFontHandle": "iif", "R_NormalizedTextScale": "if", "R_ConsoleTextWidth": "iiiii",
+                              "R_TextHeight": "i", "Dvar_GetVec3": "ix", "Dvar_GetVec4": "ix"})
+LINE_FLAGS = [0, 0x20, 0x21, 1, 0x41, 0x51, 0x45, 0x49, 0x4D, 0x5D, 0x61, 0x40, 0x10, 0x31]
+
+
+def line_inputs(n, seed):
+    r = random.Random(seed)
+    out = []
+    for _ in range(n):
+        base = notify_state(r)
+        q = {"width": r.choice([0, 40, 333]), "height": r.choice([12, 16, 30]), "flags": r.choice(LINE_FLAGS),
+             "typing": r.choice([0, 5000, 99999, 100000, 100001, 200000]), "sounds": r.choice([0, 1]),
+             "colors": {d: tuple(r.choice([0.0, 0.25, 0.5, 1.0]) for _ in range(4))
+                        for d in (COLOR_BASE, GLOW_CHECKPOINT, GLOW_COMPLETED, GLOW_FAILED, GLOW_UPDATED)},
+             "color": tuple(r.choice([0.0, 0.3, 1.0]) for _ in range(4))}
+        name = r.choice(["console", "minicon", "error", "game0", "game3"])
+        line = r.randint(0, 3)
+        a = [0, SCR_PLACE, r.choice([0, 10, -7, 320]), r.choice([0, 12, 470]), r.choice([0, 10, 48]),
+             r.choice([0, 1, 4]), r.choice([0, 2, 5]), LINE_FONT, WINDOWS[name], line, LINE_COLOR,
+             r.choice([0, 3, 128]), float_bits(r.choice([1.0, 0.5, 1.75])), r.randint(0, 15)]
+
+        def setup(w, base=base, q=q, name=name, line=line):
+            base(w)
+            L.clear()
+            L.update(q)
+            H.clear()
+            H.update(sounds=q["sounds"])
+            N["ints"][PRINT_SPEED] = 30
+            T["ints"][PRINT_SPEED] = 30
+            for d in q["colors"]:
+                w.write(d, struct.pack("<I", d))  # each dvar pointer names itself for the colour fakes
+            w.write(CG_MEDIA_DECODE, struct.pack("<II", 0x0BADF00D, 0x0BADBEEF))
+            w.write(LINE_COLOR, struct.pack("<4f", *q["color"]))
+            wnd = N["windows"][name]
+            w.write(wnd["base"] + 0x18 * line + 0xC, struct.pack("<iii", q["typing"], 0, q["flags"]))
+            w.write(CLIENT_ACTIVE + 0x2AA4, struct.pack("<i", 100000))
+            w.write(LINE_LOG, b"\0" * 4)
+        out.append({"args": a, "setup": setup})
+    return out
+
+
+CASES += [
+    {"name": "Con_DrawMessageLineOnHUD", "ret": "void", "builds": SERVER, "fakes": LINE_FAKES, "observe": LINE_SEEN,
+     "inputs": line_inputs(600, 2680)},
+]
+
+
+# --- A window's lines drawn newest first or oldest first: messages starting, scrolling into place, fading and ending
+# around the server time, up or down, in demos too (messages more than a second ahead are skipped there).
+WINDOW_DRAW_FAKES = dict(LINE_FAKES, **{"Demo_IsPlaying": lambda mu: L["demo"],
+                                        "ScrPlace_GetView": lambda mu: SCR_PLACE})
+WINDOW_DRAW_SEEN = dict(LINE_SEEN, **{"Demo_IsPlaying": "", "ScrPlace_GetView": "i"})
+
+
+def window_draw_inputs(n, seed):
+    r = random.Random(seed)
+    out = []
+    for _ in range(n):
+        base = notify_state(r)
+        name = r.choice(["minicon", "error", "game0", "game2"])
+        q = {"width": r.choice([0, 40]), "height": r.choice([12, 16]), "sounds": 0, "demo": r.choice([0, 0, 1]),
+             "colors": {}, "scroll": r.choice([0, 250, 1000, -100]), "fadeIn": r.choice([0, 100, 400]),
+             "fadeOut": r.choice([1, 300, 1000]),
+             "times": [(r.choice([94000, 99000, 99800, 99950, 100000, 100900, 101500]),
+                        r.choice([99000, 99999, 100000, 100100, 100600, 103000])) for _ in range(100)],
+             "flags": [r.choice([0, 0x20, 1]) for _ in range(100)]}
+        a = [0, WINDOWS[name], r.choice([0, 8, 320]), r.choice([0, 100, 470]), r.choice([0, 10, 16]),
+             r.choice([0, 1]), r.choice([0, 2]), r.choice([0, 1]), LINE_FONT, LINE_COLOR, r.choice([0, 3]),
+             float_bits(r.choice([1.0, 0.75])), r.choice([0, 1, 6])]
+        color = tuple(r.choice([0.25, 1.0]) for _ in range(4))
+
+        def setup(w, base=base, q=q, name=name, color=color):
+            base(w)
+            L.clear()
+            L.update(q)
+            H.clear()
+            H.update(sounds=0)
+            wnd = N["windows"][name]
+            w.write(wnd["at"] + 0x18, struct.pack("<iii", q["scroll"], q["fadeIn"], q["fadeOut"]))
+            for i in range(wnd["lineCount"]):
+                w.write(wnd["base"] + 0x1000 + 8 * i, struct.pack("<ii", *q["times"][i]))
+                w.write(wnd["base"] + 0x18 * i + 0x14, struct.pack("<i", q["flags"][i]))
+            w.write(LINE_COLOR, struct.pack("<4f", *color))
+            w.write(CLIENT_ACTIVE + 0x2AA4, struct.pack("<i", 100000))
+            w.write(LINE_LOG, b"\0" * 4)
+        out.append({"args": a, "setup": setup})
+    return out
+
+
+CASES += [
+    {"name": "Con_DrawMessageWindowNewToOld", "ret": "void", "builds": SERVER, "fakes": WINDOW_DRAW_FAKES,
+     "observe": WINDOW_DRAW_SEEN, "inputs": window_draw_inputs(500, 2852)},
+    {"name": "Con_DrawMessageWindowOldToNew", "ret": "void", "builds": SERVER, "fakes": WINDOW_DRAW_FAKES,
+     "observe": WINDOW_DRAW_SEEN, "inputs": window_draw_inputs(500, 2935)},
+]
+
+
+# --- A window drawn by mode (and an unhandled mode's assert), shown or not by the HUD and intermission.
+MSGWND_FAKES = dict(WINDOW_DRAW_FAKES, **{"CL_ShouldDisplayHud": lambda mu: L["hud"]})
+MSGWND_SEEN = dict(WINDOW_DRAW_SEEN, **{"CL_ShouldDisplayHud": "i"})
+
+
+def msgwnd_inputs(n, seed):
+    out = []
+    for case in window_draw_inputs(n, seed):
+        r = random.Random(seed + len(out))
+        a = case["args"]
+        q = {"hud": r.choice([0, 1, 1]), "pm": r.choice([0, 6, 6, 5])}
+        # Con_DrawMessageWindow(lc, msgwnd, x, y, charHeight, horz, vert, font, color, style, scale, mode, align)
+        args = a[:7] + a[8:12] + [r.choice([0, 1, 2, 3, 4, -1])] + a[12:]
+
+        def setup(w, base=case["setup"], q=q):
+            base(w)
+            L.update(hud=q["hud"])
+            w.write(CLIENT_ACTIVE + 0x74, struct.pack("<i", q["pm"]))
+        out.append({"args": args, "setup": setup})
+    return out
+
+
+CASES += [
+    {"name": "Con_DrawMessageWindow", "ret": "void", "builds": SERVER, "fakes": MSGWND_FAKES, "observe": MSGWND_SEEN,
+     "inputs": msgwnd_inputs(400, 3030)},
+]
+
+
+# --- The game message windows (paused or not, every index, font scales), the mini console (its line count changing
+# clears it; out of range fires the assert) and the errors.
+CG_PAUSED, MINICON_LINES = 0x011AE314, 0x079EF3EC
+
+
+def hud_window_inputs(n, seed, args):
+    r = random.Random(seed)
+    out = []
+    for _ in range(n):
+        base = notify_state(r)
+        q = {"width": 40, "height": 16, "sounds": 0, "demo": 0, "colors": {}, "hud": r.choice([0, 1, 1]),
+             "pm": r.choice([0, 6]), "paused": r.choice([0, 0, 1]), "lines": r.choice([4, 12, 100, 5, 0, 101, -1]),
+             "scroll": r.choice([0, 250]), "fadeIn": r.choice([0, 100]), "fadeOut": r.choice([1, 300]),
+             "times": [(r.choice([99000, 99950, 100000, 100900]), r.choice([99999, 100100, 103000]))
+                       for _ in range(100)]}
+        a = args(r)
+
+        def setup(w, base=base, q=q):
+            base(w)
+            L.clear()
+            L.update(q)
+            H.clear()
+            H.update(sounds=0)
+            for d, v in ((CG_PAUSED, q["paused"]), (MINICON_LINES, q["lines"])):
+                w.write(d, struct.pack("<I", d))
+                N["ints"][d] = v
+            for wnd in N["windows"].values():
+                w.write(wnd["at"] + 0x18, struct.pack("<iii", q["scroll"], q["fadeIn"], q["fadeOut"]))
+                for i in range(wnd["lineCount"]):
+                    w.write(wnd["base"] + 0x1000 + 8 * i, struct.pack("<ii", *q["times"][i]))
+            w.write(LINE_COLOR, struct.pack("<4f", 1.0, 0.5, 0.25, 0.75))
+            w.write(CLIENT_ACTIVE + 0x2AA4, struct.pack("<i", 100000))
+            w.write(CLIENT_ACTIVE + 0x74, struct.pack("<i", q["pm"]))
+            w.write(LINE_LOG, b"\0" * 4)
+        out.append({"args": a, "setup": setup})
+    return out
+
+
+ALPHAS = [1.0, 0.5, 0.0]
+CASES += [
+    {"name": "Con_DrawGameMessageWindow", "ret": "void", "builds": SERVER, "fakes": MSGWND_FAKES,
+     "observe": MSGWND_SEEN,
+     "inputs": hud_window_inputs(300, 3059, lambda r: [0, r.choice([0, 1, 2, 3, 4]), r.choice([0, 20]),
+                                                       r.choice([0, 300]), r.choice([0, 1]), r.choice([0, 2]),
+                                                       LINE_FONT, float_bits(r.choice([0.25, 0.3, 1.0])),
+                                                       LINE_COLOR, r.choice([0, 3]), r.choice([0, 5]),
+                                                       r.choice([0, 1, 2, 3])])},
+    {"name": "Con_DrawMiniConsole", "ret": "void", "builds": SERVER, "fakes": MSGWND_FAKES, "observe": MSGWND_SEEN,
+     "inputs": hud_window_inputs(200, 3084, lambda r: [0, r.choice([0, 8]), r.choice([0, 40]),
+                                                       float_bits(r.choice(ALPHAS))])},
+    {"name": "Con_DrawErrors", "ret": "void", "builds": SERVER, "fakes": MSGWND_FAKES, "observe": MSGWND_SEEN,
+     "inputs": hud_window_inputs(200, 3118, lambda r: [0, r.choice([0, 8]), r.choice([0, 40]),
+                                                       float_bits(r.choice(ALPHAS))])},
+    {"name": "Con_IsValidGameMessageWindow", "ret": "bool", "builds": SERVER,
+     "inputs": [{"args": [i]} for i in (-1, 0, 1, 3, 4, 0x7FFFFFFF)]},
+    {"name": "Con_IsGameMessageWindowActive", "ret": "bool", "builds": SERVER, "fakes": NOTIFY_FAKES,
+     "observe": NOTIFY_SEEN, "inputs": notify_inputs(100, 3137, lambda r: [0, r.choice([0, 1, 2, 3, 4])])},
+]
