@@ -335,6 +335,7 @@ t6mp_msstore	1403FCD20	matches	src/ui/ui_main.cpp	UI_GetFontHandleDefault (Dvar_
 t6mp_msstore	1403FCE40	matches	src/ui/ui_main.cpp	UI_GetFontHandle (ScrPlace_RealFromVirtual_Height inlined); tests/replay/verify_ui_fonts.py
 CoDMPServer_PC	00703FA0	matches	src/stringed/stringed_hooks.cpp	SEH_DecodeLetter; tests/differential/test_r_font.py
 CoDMPServer_PC	00704020	matches	src/stringed/stringed_hooks.cpp	SEH_ReadCharFromString; tests/differential/test_r_font.py
+CoDMPServer_PC	00704050	matches	src/stringed/stringed_hooks.cpp	SEH_PrintStrlen; tests/differential/test_r_font.py
 CoDMPServer_PC	00A28200	matches	src/gfx_d3d/r_font.cpp	R_GetCharacterGlyph; tests/differential/test_r_font.py
 CoDMPServer_PC	00A28470	matches	src/gfx_d3d/r_font.cpp	R_RegisterFont_FastFile; tests/differential/test_r_font.py
 CoDMPServer_PC	00A28490	matches	src/gfx_d3d/r_font.cpp	R_RegisterFont; tests/differential/test_r_font.py

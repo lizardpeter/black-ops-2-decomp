@@ -55,3 +55,13 @@ CASES = [
      "fakes": {"DB_FindXAssetHeader": lambda mu: 0x4321}, "observe": {"DB_FindXAssetHeader": "isii"},
      "inputs": [[b"fonts/normalfont\0", 0], [b"fonts/bigfont\0", 3]]},
 ]
+
+
+# stringed_hooks.cpp's printed length: plain, UTF-8, color codes (and "^^", "^" before a letter or at the end), line
+# breaks, a null string
+PRINT_TEXTS = [b"", b"hello", b"^1red^7white", b"^^1", b"^a", b"^", b"a\nb\rc", "héllo €".encode(),
+               b"\xff\xfe^5x", b"^\xe9", b"^9^0", b"line\n^3three"]
+CASES += [
+    {"name": "SEH_PrintStrlen", "ret": "int", "builds": SERVER,
+     "inputs": [[t + b"\0\0\0"] for t in PRINT_TEXTS] + [[0]]},
+]

@@ -38,3 +38,32 @@ unsigned int SEH_ReadCharFromString(const char **text)
 	*text += usedCount;
 	return letter;
 }
+
+// 00704050  stringed/stringed_hooks.cpp:1236
+// The letters a string prints as: color codes ("^0"-"^9") and line breaks take no room; a "^" before anything else
+// is a letter.
+int SEH_PrintStrlen(const char *string)
+{
+	if (!string)
+		return 0;
+	int len = 0;
+	const char *str = string;
+	while (*str)
+	{
+		const unsigned int letter = SEH_ReadCharFromString(&str);
+		if (letter == '^')
+		{
+			if (str && *str != '^' && *str >= '0' && *str <= '9')
+			{
+				++str;
+				continue;
+			}
+		}
+		else if (letter == '\n' || letter == '\r')
+		{
+			continue;
+		}
+		++len;
+	}
+	return len;
+}
