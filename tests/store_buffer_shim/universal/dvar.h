@@ -63,4 +63,5 @@ void Dvar_SetIntFromSource(const dvar_t *dvar,int value,DvarSetSource source);
 void Dvar_SetFloatFromSource(const dvar_t *dvar,float value,DvarSetSource source);
 void Dvar_SetBool(const dvar_t *dvar,bool value);
 void Dvar_SetInt(const dvar_t *dvar,int value);
+void Dvar_SetVariant(dvar_t *dvar,DvarValue value,DvarSetSource source);
 void Dvar_StringToColor(const char *string,unsigned char *color);

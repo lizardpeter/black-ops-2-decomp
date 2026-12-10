@@ -5784,7 +5784,7 @@ def txaa_setup(samples=4, floats=(0.02, 0.9, 16.0, 32.0), float_type=2, missing=
             images[target] = w.alloc(struct.pack("<Q", model.new("ID3D11View")) + bytes(0x38))
             w.write(RENDER_TARGETS + 0x20 * target, struct.pack("<QQQHHI", images[target], model.new("ID3D11View"), 0,
                                                                  size[0] + target, size[1] + target, 0))
-        w.write(0x14444DBF0, struct.pack("<Q", 0x4444))                                     # store_txaaSceneSource
+        w.write(0x14444DBF0, struct.pack("<Q", 0x4444))                                     # program image 24's texture: the multisampled scene
         w.write(0x1444F55E0, struct.pack("<16f", *[100.0 + i for i in range(16)]))          # the previous matrix
         for i, (name, slot) in enumerate((("depth1", 0x1427E6F10), ("depth2", 0x1427E6FE0), ("motion1", 0x1427E6F68),
                                           ("motion2", 0x1427E6EA0))):
@@ -5834,5 +5834,179 @@ CASES.extend([
          {"float_type": 6}, {"float_type": 8}, {"missing": ("depth1",)}, {"missing": ("depth2",)},
          {"missing": ("motion1",)}, {"missing": ("motion2",)}, {"missing": ("depth1", "depth2", "motion1", "motion2")},
          {"size": (3840, 2160)}, {"size": (0, 0)},
+     )]},
+])
+
+
+# ---- gfx_d3d/rb_postfx.cpp: RB_BloomLDR (14075DF60) -------------------------------------------------------------------
+BLOOM_DVARS = {"txaa": 0x1427E7188, "supported": 0x1427E6EF8, "dof": 0x14266D4D8, "hq": 0x1427E6F40,
+               "fxaa": 0x142161650, "darkness": 0x1427E6F20}
+BLOOM_MATERIALS = (0x1428385B8, 0x1428385C0, 0x1428385C8, 0x1428385D0, 0x1428385E0, 0x1428385E8, 0x1428385F0,
+                   0x1428385F8, 0x142838600, 0x142838610, 0x142838580, 0x1428383A8, 0x142838470)
+BLOOM_CONSTS = (85, 107, 108, 109, 110)
+BLOOM_IMAGES = (10, 28, 29, 30, 31, 41, 42)
+BLOOM_LOG = B11_BASE + 0xA000       # what the faked passes were entered with (journaled, so compared)
+_bloom = {}
+
+
+def _bloom_log(mu, data):
+    """Appends to the case's log, so what each pass was drawn with is compared and not only the last one's."""
+    _bloom["m"].program_write(BLOOM_LOG + _bloom["used"], data)
+    _bloom["used"] += len(data)
+
+
+def _bloom_state(mu):
+    data = b"".join(bytes(mu.mem_read(SOURCE_STATE + 0x800 + 16 * i, 16)) for i in BLOOM_CONSTS)
+    data += b"".join(bytes(mu.mem_read(SOURCE_STATE + 0x18C0 + 2 * i, 2)) for i in BLOOM_CONSTS)
+    data += b"".join(bytes(mu.mem_read(SOURCE_STATE + 0x1530 + 8 * i, 8)) for i in BLOOM_IMAGES)
+    return data + bytes(mu.mem_read(SOURCE_STATE + 0x1B50, 12))
+
+
+def _bloom_filter(mu):
+    _bloom_log(mu, b"FLTR" + _bloom_state(mu))
+    _dof_filter(mu)
+
+
+def _bloom_remap(mu):
+    _bloom_log(mu, b"RMAP" + bytes(mu.mem_read(mu.reg_read(X.UC_X86_REG_RCX), 0x90)))
+
+
+def _bloom_set_variant(mu):
+    dvar, value = mu.reg_read(X.UC_X86_REG_RCX), mu.reg_read(X.UC_X86_REG_RDX)
+    if struct.unpack("<i", bytes(mu.mem_read(dvar + 0x18, 4)))[0] == 1:
+        _bloom_log(mu, b"SETB" + bytes(mu.mem_read(value, 1)))       # a bool: only the first byte is set
+    else:
+        text = struct.unpack("<Q", bytes(mu.mem_read(value, 8)))[0]
+        _bloom_log(mu, b"SETS" + bytes(mu.mem_read(text, 2)))
+
+
+def _bloom_lut(mu):
+    """RB_CreateVisionLut: what it was entered with, and the target and constant it leaves changed."""
+    _bloom_log(mu, b"VLUT" + _bloom_state(mu))
+    mu.mem_write(SOURCE_STATE + 0x1B50, struct.pack("<B3xii", 9, 1024, 32))
+    window = (2.0, 2.0, 2.0, 2.0) if mu.mem_read(DOF_DIRTY, 1)[0] else (0.0, 0.0, 1.0, 1.0)
+    mu.mem_write(SOURCE_STATE + 0x800 + 16 * 85, struct.pack("<4f", *window))
+
+
+def _bloom_dof(mu):
+    _bloom_log(mu, b"DOFH" + _bloom_state(mu))
+
+
+def bloom_setup(txaa=0, txaa_type=1, txaa_named=True, supported=1, supported_type=1, dof=0, dof_type=6, flags=0x40,
+                hq=0, hq_type=1, fxaa=0, fxaa_type=1, darkness=0, darkness_type=1, view_darkness=0, infrared=0,
+                missing=(), gpus=1, cleared=(), const85=(0.0, 0.0, 1.0, 1.0), dirty=0, size=(1280, 720)):
+    """missing: the dvars that are not registered. cleared: the targets whose multi-GPU clear is already done."""
+    def setup(w):
+        _bloom.update(m=w.m, used=0)
+        model = ComModel(LUT_SIGS, dumps=LUT_DUMPS)
+        model.install(w.m)
+        post = bytearray(0xE98)
+        post[0xDD4:0xE64] = struct.pack("<36f", *[0.25 * i - 2.0 for i in range(36)])       # GfxPostFxInfo.bloom
+        view = bytearray(0xC70)
+        view[0x780:0x788] = struct.pack("<Q", w.alloc(bytes(post)))
+        view[0x7C0:0x7C4] = struct.pack("<I", flags)
+        view[0xC52] = infrared
+        view[0xC60] = view_darkness
+        w.write(LUT_VIEW, bytes(view))
+        for target in range(58):
+            w.write(RENDER_TARGETS + 0x20 * target,
+                    struct.pack("<QQQHHI", 0x7000 + target, 0x8000 + target, 0x9000 + target,
+                                max(0, size[0] - 37 * target), max(0, size[1] - 11 * target), int(target in cleared)))
+        values = {"txaa": (txaa, txaa_type), "supported": (supported, supported_type), "dof": (dof, dof_type),
+                  "hq": (hq, hq_type), "fxaa": (fxaa, fxaa_type), "darkness": (darkness, darkness_type)}
+        name = w.alloc(b"dvar\0")
+        for i, (key, (value, dtype)) in enumerate(values.items()):
+            obj = VID_DVARS + 0x80 * i
+            if dtype == 8:
+                value = w.alloc(str(value).encode() + b"\0")
+            write_dvar(w, BLOOM_DVARS[key], obj, key not in missing, dtype, value)
+            w.write(obj, struct.pack("<Q", name if key != "txaa" or txaa_named else 0))
+        for index in BLOOM_CONSTS:
+            value = const85 if index == 85 else (9.0, 9.0, 9.0, 9.0)
+            w.write(SOURCE_STATE + 0x800 + 16 * index, struct.pack("<4f", *value))
+            w.write(SOURCE_STATE + 0x18C0 + 2 * index, struct.pack("<H", 0x100 + index))
+        for index in BLOOM_IMAGES:
+            w.write(SOURCE_STATE + 0x1530 + 8 * index, struct.pack("<Q", 0x5A00 + index))   # input.codeImages
+        w.write(SOURCE_STATE + 0x1B50, struct.pack("<B3xii", 7, 11, 22))
+        w.write(CMD_BUF_STATE + 0xD0, struct.pack("<Q", model.new("ID3D11DeviceContext")))  # gfxCmdBufState.prim.device
+        w.write(0x14091DEF0, struct.pack("<QQ", SOURCE_STATE, CMD_BUF_STATE))               # gfxCmdBufContext
+        for i, slot in enumerate(BLOOM_MATERIALS):
+            w.write(slot, struct.pack("<Q", 0x6200 + 0x10 * i))
+        w.u32(0x14282E52C, gpus)
+        w.u8(DOF_DIRTY, dirty)
+    return setup
+
+
+CASES.extend([
+    {"name": "RB_BloomLDR", "ret": "void", "builds": STORE, "imports": CRT_CONVERT_IMPORTS,
+     "fakes": {"R_Resolve": lambda mu: None, "R_SetRenderTarget": lambda mu: None,
+               "RB_FullScreenColoredFilter": _bloom_filter, "RB_SetBloomRemapConstants": _bloom_remap,
+               "RB_ResolveTXAA": lambda mu: None, "RB_DepthOfFieldHQ": _bloom_dof, "RB_CreateVisionLut": _bloom_lut,
+               "Dvar_SetVariant": _bloom_set_variant, "store_14075C240": lambda mu: None},
+     "observe": {"R_Resolve": "xq", "R_SetRenderTarget": "xb", "RB_FullScreenColoredFilter": "qi",
+                 "RB_SetBloomRemapConstants": "x", "RB_ResolveTXAA": "q", "RB_DepthOfFieldHQ": "qi",
+                 "RB_CreateVisionLut": "q", "Dvar_SetVariant": "qxi", "store_14075C240": "q"},
+     "inputs": [{"args": [LUT_VIEW], "setup": bloom_setup(**kw)} for kw in (
+         {}, {"hq": 1}, {"hq": 1, "hq_type": 8}, {"hq": 0, "hq_type": 8}, {"missing": ("hq",)},
+         # r_txaa: on and supported, on and not (it is turned off), by type, unnamed, unregistered
+         {"txaa": 1}, {"txaa": 1, "supported": 0}, {"txaa": 1, "missing": ("supported",)},
+         {"txaa": 1, "txaa_type": 8}, {"txaa": 1, "txaa_type": 8, "supported": 0},
+         {"txaa": 1, "supported": 1, "supported_type": 8}, {"txaa": 1, "supported": 0, "supported_type": 8},
+         {"txaa": 1, "supported": 0, "txaa_named": False}, {"txaa": 0, "txaa_type": 8}, {"missing": ("txaa",)},
+         # r_dofHDR by type and value, with and without the view's flag
+         {"dof": 1}, {"dof": 2}, {"dof": 2, "flags": 0}, {"dof": 1, "flags": 0xFFFFFFBF}, {"dof": 1, "dof_type": 7},
+         {"dof": 1, "dof_type": 1}, {"dof": 0, "dof_type": 1}, {"dof": 2.5, "dof_type": 2}, {"dof": 0.5, "dof_type": 2},
+         {"dof": 2, "dof_type": 8}, {"dof": 0, "dof_type": 8}, {"dof": 1, "missing": ("dof",)},
+         {"dof": 1, "txaa": 1}, {"dof": 1, "hq": 1}, {"dof": 0, "txaa": 1, "hq": 1},
+         # the last pass's material
+         {"infrared": 1}, {"infrared": 1, "hq": 1}, {"infrared": 1, "dof": 1},
+         # FXAA and darkness
+         {"fxaa": 1}, {"fxaa": 1, "fxaa_type": 8}, {"fxaa": 0, "fxaa_type": 8}, {"missing": ("fxaa",)},
+         {"darkness": 1}, {"darkness": 1, "darkness_type": 8}, {"darkness": 0, "darkness_type": 8},
+         {"view_darkness": 1}, {"view_darkness": 1, "missing": ("darkness",)}, {"missing": ("darkness",)},
+         {"fxaa": 1, "darkness": 1, "hq": 1}, {"fxaa": 1, "view_darkness": 3, "txaa": 1},
+         # more than one GPU: the clears
+         {"gpus": 2}, {"gpus": 2, "hq": 1}, {"gpus": 2, "cleared": (38,)}, {"gpus": 2, "cleared": (40, 42)},
+         {"gpus": 2, "cleared": (43,)}, {"gpus": 2, "cleared": (41,)}, {"gpus": 2, "hq": 1, "cleared": (39,)},
+         {"gpus": 3, "hq": 1, "cleared": tuple(range(38, 44))}, {"cleared": (38, 39)},
+         # constant 85 already holding the window, off by one component each, changed by every draw, NaN
+         {"const85": (0.5, 0.0, 1.0, 1.0)}, {"const85": (0.0, -1.0, 1.0, 1.0)}, {"const85": (0.0, 0.0, 2.0, 1.0)},
+         {"const85": (0.0, 0.0, 1.0, 0.0)}, {"const85": (float("nan"), 0.0, 1.0, 1.0)},
+         {"dirty": 1}, {"dirty": 1, "hq": 1}, {"dirty": 1, "fxaa": 1, "darkness": 1},
+         {"size": (3840, 2160)}, {"size": (3840, 2160), "hq": 1}, {"size": (0, 0)}, {"size": (0, 0), "hq": 1},
+         {"size": (0xFFFF, 0xFFFF), "hq": 1}, {"size": (1, 1), "darkness": 1},
+     )]},
+])
+
+
+# ---- gfx_d3d/rb_postfx.cpp: RB_SetBloomRemapConstants (14075CD30) -----------------------------------------------------
+def bloom_remap_setup(w):
+    for index in range(113, 123):
+        w.write(SOURCE_STATE + 0x800 + 16 * index, struct.pack("<4f", 9.0, 9.0, 9.0, 9.0))
+        w.write(SOURCE_STATE + 0x18C0 + 2 * index, struct.pack("<H", 0xFFF0 + index - 113))
+
+
+def _bloom_levels(in_b=(0.0, 0.0, 0.0, 0.0), in_g=(1.0, 1.0, 1.0, 1.0), in_w=(1.0, 1.0, 1.0, 1.0),
+                  out_b=(0.0, 0.0, 0.0, 0.0), out_w=(1.0, 1.0, 1.0, 1.0), rgb_hi=(1.0, 0.9, 0.8, 0.5),
+                  rgb_lo=(0.3, 0.2, 0.1, 0.25), y_hi=(1.0, 1.0, 1.0, 0.75), y_lo=(0.0, 0.0, 0.0, 0.125)):
+    return struct.pack("<36f", *in_b, *in_g, *in_w, *out_b, *out_w, *rgb_hi, *rgb_lo, *y_hi, *y_lo)
+
+
+CASES.extend([
+    {"name": "RB_SetBloomRemapConstants", "ret": "void", "builds": STORE,
+     "inputs": [{"args": [_bloom_levels(**kw)], "setup": bloom_remap_setup} for kw in (
+         {}, {"in_b": (0.1, 0.2, 0.3, 0.05), "in_w": (0.9, 0.8, 0.7, 0.95), "in_g": (2.2, 1.8, 0.45, 1.0)},
+         # a white level at or under its black level, per component, input and output
+         {"in_b": (0.5, 0.0, 0.0, 0.0), "in_w": (0.5, 1.0, 1.0, 1.0)}, {"in_b": (0.0, 0.7, 0.0, 0.0), "in_w": (1.0, 0.2, 1.0, 1.0)},
+         {"in_b": (0.0, 0.0, 1.0, 0.0), "in_w": (1.0, 1.0, 1.0, 1.0)}, {"in_b": (0.0, 0.0, 0.0, 2.0), "in_w": (1.0, 1.0, 1.0, -1.0)},
+         {"in_b": (1.0, 1.0, 1.0, 1.0), "in_w": (0.0, 0.0, 0.0, 0.0)},
+         {"out_b": (0.5, 0.0, 0.0, 0.0), "out_w": (0.5, 1.0, 1.0, 1.0)}, {"out_b": (0.0, 0.7, 0.0, 0.0), "out_w": (1.0, 0.2, 1.0, 1.0)},
+         {"out_b": (0.0, 0.0, 1.0, 0.0)}, {"out_b": (0.0, 0.0, 0.0, 2.0), "out_w": (1.0, 1.0, 1.0, -1.0)},
+         {"out_b": (0.25, 0.5, 0.125, 0.0625), "out_w": (4.0, 2.0, 8.0, 16.0)},
+         {"in_b": (-1.0, -2.0, -4.0, -8.0), "in_w": (1.0, 2.0, 4.0, 8.0)}, {"in_w": (1e30, 1e-30, 1e10, 3.0)},
+         {"in_b": (float("nan"), 0.0, 0.0, 0.0)}, {"in_w": (0.0, float("nan"), float("inf"), 1.0)},
+         {"out_b": (float("nan"), 0.0, float("inf"), 0.0), "out_w": (1.0, float("nan"), 1.0, float("-inf"))},
+         {"rgb_hi": (0.0, 0.0, 0.0, 0.0), "y_hi": (0.0, 0.0, 0.0, 0.0)}, {"rgb_hi": (1.0, 2.0, 3.0, 4.0), "rgb_lo": (5.0, 6.0, 7.0, 8.0)},
+         {"y_hi": (1.0, 2.0, 3.0, -4.0), "y_lo": (5.0, 6.0, 7.0, 0.5)}, {"rgb_lo": (0.0, 0.0, 0.0, 1.0), "y_lo": (0.0, 0.0, 0.0, 1.0)},
      )]},
 ])

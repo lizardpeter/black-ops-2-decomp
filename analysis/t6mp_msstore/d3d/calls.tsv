@@ -447,9 +447,9 @@ function	name	site	slot	interface	method	receiver	confidence
 14075A9D0	R_SetQuadMeshData	14075AA4F	14	ID3D11DeviceContext	Map	dx.context	high
 14075A9D0	R_SetQuadMeshData	14075AB9C	15	ID3D11DeviceContext	Unmap	dx.context	high
 14075BE80	RB_CreateVisionLut	14075C0FC	50	ID3D11DeviceContext	ClearRenderTargetView	state.prim.device	medium
-14075C240		14075C54A	53	ID3D11DeviceContext	ClearDepthStencilView	global:142C414F0	medium
-14075C240		14075CC10	7		slot7	[global:142C3F7B0+0x0]	low
-14075C240		14075CC48	2	IUnknown	Release	unknown	medium
+14075C240	store_14075C240	14075C54A	53	ID3D11DeviceContext	ClearDepthStencilView	global:142C414F0	medium
+14075C240	store_14075C240	14075CC10	7		slot7	[global:142C3F7B0+0x0]	low
+14075C240	store_14075C240	14075CC48	2	IUnknown	Release	unknown	medium
 14075D000	RB_SSAO	14075D10A	50	ID3D11DeviceContext	ClearRenderTargetView	global:142C414F0	medium
 14075D000	RB_SSAO	14075D23C	50	ID3D11DeviceContext	ClearRenderTargetView	global:142C414F0	medium
 14075D000	RB_SSAO	14075D34B	50	ID3D11DeviceContext	ClearRenderTargetView	global:142C414F0	medium
@@ -498,12 +498,12 @@ function	name	site	slot	interface	method	receiver	confidence
 14075D840	RB_ResolveTXAA	14075DEF3	2	IUnknown	Release	unknown	medium
 14075D840	RB_ResolveTXAA	14075DF02	2	IUnknown	Release	unknown	medium
 14075D840	RB_ResolveTXAA	14075DF11	2	IUnknown	Release	unknown	medium
-14075DF60		14075E20A	50	ID3D11DeviceContext	ClearRenderTargetView	state.prim.device	medium
-14075DF60		14075E493	50	ID3D11DeviceContext	ClearRenderTargetView	state.prim.device	medium
-14075DF60		14075E6B9	50	ID3D11DeviceContext	ClearRenderTargetView	state.prim.device	medium
-14075DF60		14075E8B3	50	ID3D11DeviceContext	ClearRenderTargetView	state.prim.device	medium
-14075DF60		14075EBA3	50	ID3D11DeviceContext	ClearRenderTargetView	state.prim.device	medium
-14075DF60		14075EF12	50	ID3D11DeviceContext	ClearRenderTargetView	state.prim.device	medium
+14075DF60	RB_BloomLDR	14075E20A	50	ID3D11DeviceContext	ClearRenderTargetView	state.prim.device	medium
+14075DF60	RB_BloomLDR	14075E493	50	ID3D11DeviceContext	ClearRenderTargetView	state.prim.device	medium
+14075DF60	RB_BloomLDR	14075E6B9	50	ID3D11DeviceContext	ClearRenderTargetView	state.prim.device	medium
+14075DF60	RB_BloomLDR	14075E8B3	50	ID3D11DeviceContext	ClearRenderTargetView	state.prim.device	medium
+14075DF60	RB_BloomLDR	14075EBA3	50	ID3D11DeviceContext	ClearRenderTargetView	state.prim.device	medium
+14075DF60	RB_BloomLDR	14075EF12	50	ID3D11DeviceContext	ClearRenderTargetView	state.prim.device	medium
 140760950	RB_DepthOfFieldFX	140760D03	50	ID3D11DeviceContext	ClearRenderTargetView	state.prim.device	medium
 140760950	RB_DepthOfFieldFX	140760DE6	50	ID3D11DeviceContext	ClearRenderTargetView	state.prim.device	medium
 140760FA0	RB_DepthOfFieldHQ	1407612F2	50	ID3D11DeviceContext	ClearRenderTargetView	state.prim.device	medium

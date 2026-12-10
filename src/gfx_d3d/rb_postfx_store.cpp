@@ -426,7 +426,6 @@ extern const dvar_t *store_r_txaaDepth1;
 extern const dvar_t *store_r_txaaDepth2;
 extern const dvar_t *store_r_txaaMotion1;
 extern const dvar_t *store_r_txaaMotion2;
-extern void *store_txaaSceneSource;         // 14444DBF0 (name made up): the multisampled scene's shader resource view
 extern float store_txaaPreviousViewProj[16]; // 1444F55E0 (name made up): last frame's matrix, as TXAA wants it
 
 static void Store_ReleaseIfSet(void *object)
@@ -473,7 +472,7 @@ void RB_ResolveTXAA(const GfxViewInfo *viewInfo)
         }
     }
     void *const destination=store_renderTargets[56].colorView;
-    void *const msaaSource=store_txaaSceneSource;
+    void *const msaaSource=Image_GetProg(24)->texture.basemap;  // the multisampled scene (program image 24)
     const unsigned int mode=DX(multiSampleType)!=2?1u:0u;
     void *const depthSource=store_renderTargets[8].image->texture.basemap;
     void *const feedbackSource=store_renderTargets[55].image->texture.basemap;
@@ -541,5 +540,352 @@ void RB_ResolveTXAA(const GfxViewInfo *viewInfo)
     Store_ReleaseIfSet(blendState);
     Store_ReleaseIfSet(inputLayout);
     gfxCmdBufSourceState.input.codeImages[10]=store_renderTargets[7].image;
+}
+
+// 14075CD30  gfx_d3d/rb_postfx.cpp (Xbox 360 client MAP: RB_SetBloomRemapConstants 82CD2258)
+// The bloom's level remap as code constants 113 to 122. A white level that is not above its black level is put a
+// 16384th above it; the input range's reciprocal is rcpps with one Newton step. The struct is passed by value, which
+// on x64 is a pointer to the caller's copy.
+void RB_SetBloomRemapConstants(const GfxBloom *bloom)
+{
+    const float epsilon=1.0f/16384.0f;
+    const float rgbHi=bloom->visBloomRGBHi[3];
+    const float yHi=bloom->visBloomYHi[3];
+    ++gfxCmdBufSourceState.constVersions[113];
+    gfxCmdBufSourceState.input.consts[113][2]=rgbHi;
+    gfxCmdBufSourceState.input.consts[113][3]=yHi;
+    gfxCmdBufSourceState.input.consts[113][0]=rgbHi-rgbHi*bloom->visBloomRGBLo[3];
+    gfxCmdBufSourceState.input.consts[113][1]=yHi-yHi*bloom->visBloomYLo[3];
+    float inWhite[4];
+    for(int i=0;i<4;++i){
+        const float black=bloom->visBloomLevelsRGBYInB[i];
+        const float white=bloom->visBloomLevelsRGBYInW[i];
+        inWhite[i]=white>black?white:black+epsilon;
+    }
+    ++gfxCmdBufSourceState.constVersions[114];
+    ++gfxCmdBufSourceState.constVersions[115];
+    ++gfxCmdBufSourceState.constVersions[116];
+    // (r_store_local.h has its own __m128, so the vector is spelled with the compiler's extension)
+    typedef float Vec4 __attribute__((vector_size(16),aligned(4)));
+    const Vec4 inBlack=*reinterpret_cast<const Vec4 *>(bloom->visBloomLevelsRGBYInB);
+    const Vec4 range=*reinterpret_cast<const Vec4 *>(inWhite)-inBlack;
+    const Vec4 estimate=__builtin_ia32_rcpps(range);
+    const Vec4 scale=(estimate+estimate)-(estimate*estimate)*range;
+    const Vec4 offset=-(scale*inBlack);
+    for(int i=0;i<4;++i){
+        gfxCmdBufSourceState.input.consts[114][i]=scale[i];
+        gfxCmdBufSourceState.input.consts[115][i]=offset[i];
+        gfxCmdBufSourceState.input.consts[116][i]=bloom->visBloomLevelsRGBYInG[i];
+    }
+    float outRange[4];
+    for(int i=0;i<4;++i){
+        const float black=bloom->visBloomLevelsRGBYOutB[i];
+        const float white=bloom->visBloomLevelsRGBYOutW[i];
+        outRange[i]=(white>black?white:black+epsilon)-black;
+    }
+    ++gfxCmdBufSourceState.constVersions[117];
+    ++gfxCmdBufSourceState.constVersions[118];
+    ++gfxCmdBufSourceState.constVersions[119];
+    ++gfxCmdBufSourceState.constVersions[120];
+    ++gfxCmdBufSourceState.constVersions[121];
+    ++gfxCmdBufSourceState.constVersions[122];
+    for(int i=0;i<4;++i){
+        gfxCmdBufSourceState.input.consts[117][i]=outRange[i];
+        gfxCmdBufSourceState.input.consts[118][i]=bloom->visBloomLevelsRGBYOutB[i];
+        gfxCmdBufSourceState.input.consts[119][i]=bloom->visBloomRGBHi[i];
+        gfxCmdBufSourceState.input.consts[120][i]=bloom->visBloomRGBLo[i];
+        gfxCmdBufSourceState.input.consts[121][i]=bloom->visBloomYHi[i];
+        gfxCmdBufSourceState.input.consts[122][i]=bloom->visBloomYLo[i];
+    }
+}
+
+void store_14075C240(const GfxViewInfo *viewInfo);        // the passes after bloom (name made up, not reconstructed yet)
+extern const dvar_t *r_txaaSupported;
+extern const dvar_t *r_fxaa;
+extern const dvar_t *store_r_dofHDR;
+extern const dvar_t *store_r_bloomHiQuality;
+extern const dvar_t *store_r_zombieDarkness;
+extern Material *store_bloomDownsampleMaterial;                // the built-in "bloom_downsample"
+extern Material *store_bloomDownsampleHqMaterial;              // "bloom_downsample_hq"
+extern Material *store_bloomDownsampleConvolutionMaterial;     // "bloom_downsample_convolution"
+extern Material *store_bloomDownsampleConvolutionHqMaterial;   // "bloom_downsample_convolution_hq"
+extern Material *store_bloomBlurXMaterial;                     // "bloom_blur_x"
+extern Material *store_bloomBlurYMaterial;                     // "bloom_blur_y"
+extern Material *store_bloomCombineHiloMaterial;               // "bloom_combine_hilo"
+extern Material *store_bloomApplyMaterial;                     // "bloom_apply"
+extern Material *store_bloomApplyHqMaterial;                   // "bloom_apply_hq"
+extern Material *store_bloomApplyThermalMaterial;              // "bloom_apply_thermal"
+extern Material *store_resampleFinalMaterial;                  // "resample_final"
+extern Material *store_fxaaMaterial;                           // "$fxaa"
+extern Material *store_zombieDarknessMaterial;                 // "zombie_darkness"
+
+static float Store_TargetWidth(unsigned char target)
+{
+    return static_cast<float>(static_cast<int>(store_renderTargets[target].width));
+}
+
+static float Store_TargetHeight(unsigned char target)
+{
+    return static_cast<float>(static_cast<int>(store_renderTargets[target].height));
+}
+
+// A full-screen pass with the filter's texture window left whole (constant 85)
+static void Store_BloomFilter(const Material *material)
+{
+    Store_UpdateCodeConstant(&gfxCmdBufSourceState,85,0.0f,0.0f,1.0f,1.0f);
+    RB_FullScreenColoredFilter(material,0xFFFFFFFFu);
+}
+
+// The convolution's taps for a source of the size of `source`: 1.66 texels apart with r_bloomHiQuality (three
+// constants), 0.75 without
+static void Store_BloomConvolutionTaps(unsigned char source,bool hiQuality)
+{
+    ++gfxCmdBufSourceState.constVersions[107];
+    gfxCmdBufSourceState.input.codeImages[28]=store_renderTargets[source].image;
+    const float width=Store_TargetWidth(source);
+    const float height=Store_TargetHeight(source);
+    if(hiQuality){
+        ++gfxCmdBufSourceState.constVersions[108];
+        ++gfxCmdBufSourceState.constVersions[109];
+        const float left=-1.66f/width;
+        const float right=1.66f/width;
+        gfxCmdBufSourceState.input.consts[107][1]=0.0f;
+        gfxCmdBufSourceState.input.consts[108][1]=0.0f;
+        gfxCmdBufSourceState.input.consts[108][3]=0.0f;
+        gfxCmdBufSourceState.input.consts[109][1]=0.0f;
+        gfxCmdBufSourceState.input.consts[107][0]=left;
+        gfxCmdBufSourceState.input.consts[107][2]=right;
+        gfxCmdBufSourceState.input.consts[107][3]=-1.66f/height;
+        gfxCmdBufSourceState.input.consts[108][0]=left;
+        gfxCmdBufSourceState.input.consts[109][3]=1.66f/height;
+        gfxCmdBufSourceState.input.consts[108][2]=right;
+        gfxCmdBufSourceState.input.consts[109][0]=left;
+        gfxCmdBufSourceState.input.consts[109][2]=right;
+    }else{
+        gfxCmdBufSourceState.input.consts[107][0]=-0.75f/width;
+        gfxCmdBufSourceState.input.consts[107][1]=-0.75f/height;
+        gfxCmdBufSourceState.input.consts[107][2]=0.75f/width;
+        gfxCmdBufSourceState.input.consts[107][3]=0.75f/height;
+    }
+}
+
+// The vertical blur's taps: the column's centre and six rows, in texels of `source`
+static void Store_BloomBlurYTaps(unsigned char sizeOf,unsigned char source)
+{
+    ++gfxCmdBufSourceState.constVersions[107];
+    ++gfxCmdBufSourceState.constVersions[108];
+    gfxCmdBufSourceState.input.consts[108][3]=0.0f;
+    const float width=Store_TargetWidth(sizeOf);
+    const float height=Store_TargetHeight(sizeOf);
+    gfxCmdBufSourceState.input.codeImages[28]=store_renderTargets[source].image;
+    const float centre=0.5f/width;
+    gfxCmdBufSourceState.input.consts[107][0]=centre;
+    gfxCmdBufSourceState.input.consts[107][1]=-4.1f/height;
+    gfxCmdBufSourceState.input.consts[107][2]=-2.3f/height;
+    gfxCmdBufSourceState.input.consts[107][3]=-0.5f/height;
+    gfxCmdBufSourceState.input.consts[108][1]=1.3f/height;
+    gfxCmdBufSourceState.input.consts[108][0]=centre;
+    gfxCmdBufSourceState.input.consts[108][2]=3.1f/height;
+}
+
+// The horizontal blur's taps: six columns and the row's centre
+static void Store_BloomBlurXTaps(unsigned char sizeOf,unsigned char source)
+{
+    ++gfxCmdBufSourceState.constVersions[107];
+    ++gfxCmdBufSourceState.constVersions[108];
+    gfxCmdBufSourceState.input.consts[108][3]=0.0f;
+    const float width=Store_TargetWidth(sizeOf);
+    const float height=Store_TargetHeight(sizeOf);
+    gfxCmdBufSourceState.input.consts[107][0]=-4.1f/width;
+    gfxCmdBufSourceState.input.consts[107][1]=-2.3f/width;
+    gfxCmdBufSourceState.input.consts[107][2]=-0.5f/width;
+    gfxCmdBufSourceState.input.codeImages[28]=store_renderTargets[source].image;
+    const float centre=0.5f/height;
+    gfxCmdBufSourceState.input.consts[108][0]=1.3f/width;
+    gfxCmdBufSourceState.input.consts[107][3]=centre;
+    gfxCmdBufSourceState.input.consts[108][1]=3.1f/width;
+    gfxCmdBufSourceState.input.consts[108][2]=centre;
+}
+
+// 14075DF60  gfx_d3d/rb_postfx.cpp (Xbox 360 client MAP: RB_BloomLDR 82CD4520)
+// The end of the scene: the antialiasing resolve (TXAA when it is on and supported; r_txaa is turned off when it is
+// not), the high quality depth of field or the plain resolve, bloom, and the final pass into the frame buffer
+// (target 2) with the colour lookup table. Bloom is a downsample of the scene (target 38), two convolutions (40, 42),
+// a two-pass blur of the smallest (through 43), its combination with the middle one (41), another blur, and with
+// r_bloomHiQuality one more upsample and blur (39, 38). FXAA and the zombie darkness pass follow, then the passes
+// of store_14075C240.
+void RB_BloomLDR(const GfxViewInfo *viewInfo)
+{
+    const GfxPostFxInfo *const postFx=static_cast<const GfxPostFxInfo *>(viewInfo->postFxInfo);
+    if(store_r_txaa!=nullptr&&Dvar_GetBool(store_r_txaa)){
+        if(r_txaaSupported!=nullptr&&Dvar_GetBool(r_txaaSupported)){
+            RB_ResolveTXAA(viewInfo);
+        }else if(store_r_txaa!=nullptr&&store_r_txaa->name!=nullptr){
+            // Dvar_SetBool(r_txaa, false), inlined; the rest of the value is whatever the stack held
+            DvarValue value;
+            if(store_r_txaa->type==DVAR_TYPE_BOOL){
+                value.enabled=false;
+            }else{
+                value.string="0";
+            }
+            Dvar_SetVariant(const_cast<dvar_t *>(store_r_txaa),value,DVAR_SOURCE_INTERNAL);
+        }
+    }
+    const int dofQuality=store_r_dofHDR!=nullptr?Dvar_GetInt(store_r_dofHDR):0;
+    GfxImage *const *sceneImage;
+    if(dofQuality!=0&&(viewInfo->sceneComposition.additionalPostFX&0x40u)!=0){
+        RB_DepthOfFieldHQ(const_cast<GfxViewInfo *>(viewInfo),dofQuality);
+        sceneImage=&store_renderTargets[35].image;
+    }else{
+        if(!(store_r_txaa!=nullptr&&Dvar_GetBool(store_r_txaa))){
+            StoreCmdBufContext context=gfxCmdBufContext;
+            R_Resolve(&context,store_renderTargets[7].image);
+            gfxCmdBufSourceState.input.codeImages[10]=store_renderTargets[7].image;
+        }
+        sceneImage=&store_renderTargets[7].image;
+    }
+    GfxBloom bloom=postFx->bloom;
+    RB_SetBloomRemapConstants(&bloom);
+    const bool hiQuality=store_r_bloomHiQuality!=nullptr?Dvar_GetBool(store_r_bloomHiQuality):false;
+
+    // the scene into target 38: sixteen taps with r_bloomHiQuality, four without
+    Store_SetPassTarget(38);
+    Store_ClearTargetOnceForMultiGpu(38,&gfxCmdBufContext.state->prim.device);
+    ++gfxCmdBufSourceState.constVersions[107];
+    gfxCmdBufSourceState.input.codeImages[28]=*sceneImage;
+    {
+        const float width=Store_TargetWidth(7);
+        const float height=Store_TargetHeight(7);
+        const Material *material;
+        if(hiQuality){
+            ++gfxCmdBufSourceState.constVersions[108];
+            ++gfxCmdBufSourceState.constVersions[109];
+            ++gfxCmdBufSourceState.constVersions[110];
+            material=store_bloomDownsampleHqMaterial;
+            const float farLeft=-2.625f/width;
+            const float nearUp=-0.875f/height;
+            const float nearLeft=-0.875f/width;
+            const float farRight=2.625f/width;
+            const float nearRight=0.875f/width;
+            const float nearDown=0.875f/height;
+            gfxCmdBufSourceState.input.consts[107][2]=-2.625f/height;
+            gfxCmdBufSourceState.input.consts[108][2]=-2.875f/height;  // not -2.625: bugs.tsv B0078
+            gfxCmdBufSourceState.input.consts[107][3]=nearUp;
+            gfxCmdBufSourceState.input.consts[108][3]=nearUp;
+            gfxCmdBufSourceState.input.consts[110][2]=2.875f/height;   // and not 2.625
+            gfxCmdBufSourceState.input.consts[107][0]=farLeft;
+            gfxCmdBufSourceState.input.consts[107][1]=nearLeft;
+            gfxCmdBufSourceState.input.consts[108][0]=farRight;
+            gfxCmdBufSourceState.input.consts[108][1]=nearRight;
+            gfxCmdBufSourceState.input.consts[109][0]=farLeft;
+            gfxCmdBufSourceState.input.consts[109][1]=nearLeft;
+            gfxCmdBufSourceState.input.consts[109][2]=2.625f/height;
+            gfxCmdBufSourceState.input.consts[109][3]=nearDown;
+            gfxCmdBufSourceState.input.consts[110][0]=farRight;
+            gfxCmdBufSourceState.input.consts[110][1]=nearRight;
+            gfxCmdBufSourceState.input.consts[110][3]=nearDown;
+        }else{
+            material=store_bloomDownsampleMaterial;
+            gfxCmdBufSourceState.input.consts[107][0]=-1.0f/width;
+            gfxCmdBufSourceState.input.consts[107][1]=-1.0f/height;
+            gfxCmdBufSourceState.input.consts[107][2]=1.0f/width;
+            gfxCmdBufSourceState.input.consts[107][3]=1.0f/height;
+        }
+        Store_BloomFilter(material);
+    }
+
+    // two convolutions, each into a smaller target
+    Store_SetPassTarget(40);
+    Store_ClearTargetOnceForMultiGpu(40,&gfxCmdBufContext.state->prim.device);
+    Store_BloomConvolutionTaps(38,hiQuality);
+    Store_BloomFilter(hiQuality?store_bloomDownsampleConvolutionHqMaterial:store_bloomDownsampleConvolutionMaterial);
+    Store_SetPassTarget(42);
+    Store_ClearTargetOnceForMultiGpu(42,&gfxCmdBufContext.state->prim.device);
+    Store_BloomConvolutionTaps(40,hiQuality);
+    Store_BloomFilter(hiQuality?store_bloomDownsampleConvolutionHqMaterial:store_bloomDownsampleConvolutionMaterial);
+
+    // the smallest one blurred, through target 43
+    Store_SetPassTarget(43);
+    Store_ClearTargetOnceForMultiGpu(43,&gfxCmdBufContext.state->prim.device);
+    Store_BloomBlurYTaps(43,40);  // not the convolution just drawn into 42: bugs.tsv B0079
+    Store_BloomFilter(store_bloomBlurYMaterial);
+    Store_SetPassTarget(42);
+    Store_BloomBlurXTaps(42,43);
+    Store_BloomFilter(store_bloomBlurXMaterial);
+
+    // combined with the middle one into target 41, and that blurred through target 40
+    Store_SetPassTarget(41);
+    Store_ClearTargetOnceForMultiGpu(41,&gfxCmdBufContext.state->prim.device);
+    gfxCmdBufSourceState.input.codeImages[28]=store_renderTargets[40].image;
+    gfxCmdBufSourceState.input.codeImages[29]=store_renderTargets[42].image;
+    Store_BloomFilter(store_bloomCombineHiloMaterial);
+    Store_SetPassTarget(40);
+    Store_BloomBlurYTaps(41,41);
+    Store_BloomFilter(store_bloomBlurYMaterial);
+    Store_SetPassTarget(41);
+    Store_BloomBlurXTaps(40,40);
+    Store_BloomFilter(store_bloomBlurXMaterial);
+
+    if(hiQuality){
+        // upsampled into target 39 and blurred once more, through target 38
+        Store_SetPassTarget(39);
+        Store_ClearTargetOnceForMultiGpu(39,&gfxCmdBufContext.state->prim.device);
+        gfxCmdBufSourceState.input.codeImages[28]=store_renderTargets[41].image;
+        Store_BloomFilter(store_resampleFinalMaterial);
+        Store_SetPassTarget(38);
+        Store_BloomBlurYTaps(39,39);
+        Store_BloomFilter(store_bloomBlurYMaterial);
+        Store_SetPassTarget(39);
+        Store_BloomBlurXTaps(38,38);
+        Store_BloomFilter(store_bloomBlurXMaterial);
+    }
+
+    // the frame buffer: the scene, the bloom and the lookup table
+    RB_CreateVisionLut(viewInfo);
+    Store_SetPassTarget(2);
+    gfxCmdBufSourceState.input.codeImages[29]=store_renderTargets[45].image;
+    gfxCmdBufSourceState.input.codeImages[30]=*sceneImage;
+    const Material *applyMaterial;
+    if(viewInfo->drawInfrared){
+        applyMaterial=store_bloomApplyThermalMaterial;
+        gfxCmdBufSourceState.input.codeImages[41]=Image_GetProg(35);
+        gfxCmdBufSourceState.input.codeImages[42]=Image_GetProg(37);
+        gfxCmdBufSourceState.input.codeImages[28]=store_renderTargets[41].image;
+        gfxCmdBufSourceState.input.codeImages[31]=store_renderTargets[57].image;
+    }else if(hiQuality){
+        ++gfxCmdBufSourceState.constVersions[107];
+        applyMaterial=store_bloomApplyHqMaterial;
+        const float width=Store_TargetWidth(38);
+        const float height=Store_TargetHeight(38);
+        gfxCmdBufSourceState.input.consts[107][0]=width;
+        gfxCmdBufSourceState.input.consts[107][1]=height;
+        gfxCmdBufSourceState.input.consts[107][3]=1.0f/height;
+        gfxCmdBufSourceState.input.consts[107][2]=1.0f/width;
+        gfxCmdBufSourceState.input.codeImages[28]=store_renderTargets[39].image;
+    }else{
+        applyMaterial=store_bloomApplyMaterial;
+        gfxCmdBufSourceState.input.codeImages[28]=store_renderTargets[41].image;
+    }
+    Store_BloomFilter(applyMaterial);
+
+    if(r_fxaa!=nullptr&&Dvar_GetBool(r_fxaa)){
+        StoreCmdBufContext context=gfxCmdBufContext;
+        R_Resolve(&context,store_renderTargets[7].image);
+        gfxCmdBufSourceState.input.codeImages[10]=store_renderTargets[7].image;
+        Store_BloomFilter(store_fxaaMaterial);
+    }
+    if(viewInfo->enableDarkness||(store_r_zombieDarkness!=nullptr&&Dvar_GetBool(store_r_zombieDarkness))){
+        StoreCmdBufContext context=gfxCmdBufContext;
+        R_Resolve(&context,store_renderTargets[7].image);
+        ++gfxCmdBufSourceState.constVersions[107];
+        gfxCmdBufSourceState.input.codeImages[28]=store_renderTargets[8].image;
+        gfxCmdBufSourceState.input.codeImages[29]=store_renderTargets[7].image;
+        gfxCmdBufSourceState.input.consts[107][2]=0.0f;
+        gfxCmdBufSourceState.input.consts[107][3]=0.0f;
+        gfxCmdBufSourceState.input.consts[107][0]=1.0f/Store_TargetWidth(8);
+        gfxCmdBufSourceState.input.consts[107][1]=1.0f/Store_TargetHeight(8);
+        Store_BloomFilter(store_zombieDarknessMaterial);
+    }
+    store_14075C240(viewInfo);
 }
 #endif

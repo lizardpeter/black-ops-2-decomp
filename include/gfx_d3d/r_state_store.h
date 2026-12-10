@@ -499,7 +499,8 @@ struct GfxViewInfo {
     bool needResolveOpaque;
     unsigned char pad8;
     short lutScriptIndex;
-    unsigned char pad9[0x10];
+    bool enableDarkness;  // not in the server's struct; RB_BloomLDR's zombie_darkness pass tests it
+    unsigned char pad9[0xf];
 };
 static_assert(offsetof(GfxViewInfo,sceneDef)==0x180,"Store GfxViewInfo sceneDef");
 static_assert(offsetof(GfxViewInfo,viewInfoIndex)==0x19c,"Store GfxViewInfo viewInfoIndex");
@@ -514,6 +515,7 @@ static_assert(offsetof(GfxViewInfo,weaponViewParms)==0x9a0,"Store GfxViewInfo we
 static_assert(offsetof(GfxViewInfo,sonarRenderTargetInUse)==0xaf0,"Store GfxViewInfo sonarRenderTargetInUse");
 static_assert(offsetof(GfxViewInfo,sonarBlur)==0xaf4,"Store GfxViewInfo sonarBlur");
 static_assert(offsetof(GfxViewInfo,sonarViewParms)==0xb00,"Store GfxViewInfo sonarViewParms");
+static_assert(offsetof(GfxViewInfo,drawInfrared)==0xc52&&offsetof(GfxViewInfo,enableDarkness)==0xc60,"Store GfxViewInfo drawInfrared");
 static_assert(sizeof(GfxViewInfo)==0xc70,"Store GfxViewInfo");
 
 struct GfxDrawSurfListInfo {

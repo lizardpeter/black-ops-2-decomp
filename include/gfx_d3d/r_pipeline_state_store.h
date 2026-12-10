@@ -1363,7 +1363,21 @@ struct GfxCmdPCCopyImageGenMIP {
 };
 static_assert(offsetof(GfxCmdPCCopyImageGenMIP,callback)==0x8 && offsetof(GfxCmdPCCopyImageGenMIP,image)==0x10 && offsetof(GfxCmdPCCopyImageGenMIP,job)==0x18 && sizeof(GfxCmdPCCopyImageGenMIP)==0x20,"Store GfxCmdPCCopyImageGenMIP");
 
-// The server PDB's GfxPostFxInfo as far as film's LUT fields (the same offsets on x64); the rest not laid out yet
+// The server PDB's GfxBloom
+struct GfxBloom {
+    float visBloomLevelsRGBYInB[4];
+    float visBloomLevelsRGBYInG[4];
+    float visBloomLevelsRGBYInW[4];
+    float visBloomLevelsRGBYOutB[4];
+    float visBloomLevelsRGBYOutW[4];
+    float visBloomRGBHi[4];
+    float visBloomRGBLo[4];
+    float visBloomYHi[4];
+    float visBloomYLo[4];
+};
+static_assert(sizeof(GfxBloom)==0x90,"GfxBloom");
+
+// The server PDB's GfxPostFxInfo as far as film's LUT fields and bloom (the same offsets on x64); the rest not laid out yet
 struct GfxPostFxInfo {
     unsigned char dof[0x24];        // GfxDepthOfField
     unsigned char filmStart[0xe4];  // GfxFilm up to lutA
@@ -1372,9 +1386,11 @@ struct GfxPostFxInfo {
     short lutC;
     short lutD;
     float lutBlendWeights[4];
-    unsigned char rest[0xe98-0x120];
+    unsigned char effects[0xdd4-0x120];  // the rest of film, and the composite effects up to saveScreenFx
+    GfxBloom bloom;
+    unsigned char rest[0xe98-0xe64];
 };
-static_assert(sizeof(GfxPostFxInfo)==0xe98&&offsetof(GfxPostFxInfo,lutA)==0x108&&offsetof(GfxPostFxInfo,lutBlendWeights)==0x110,"Store GfxPostFxInfo");
+static_assert(sizeof(GfxPostFxInfo)==0xe98&&offsetof(GfxPostFxInfo,lutA)==0x108&&offsetof(GfxPostFxInfo,lutBlendWeights)==0x110&&offsetof(GfxPostFxInfo,bloom)==0xdd4,"Store GfxPostFxInfo");
 
 struct GfxCmdArray;
 // The server's GfxBackEndData (r_rendercmds.cpp) in the Store's x64 layout. The order and the member types are the

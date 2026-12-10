@@ -722,12 +722,32 @@ Material *store_dofHqBlurMaterial = nullptr;
 Material *store_dofHqFinalMaterial = nullptr;
 Material *store_dofHqFinalExtraMaterial = nullptr;
 void RB_GetSceneDepthOfFieldEquation(float, float, float, float, float *, float) {}
+// RB_BloomLDR (in rb_postfx.cpp, not replayed here)
+const dvar_t *r_txaaSupported = nullptr;
+const dvar_t *r_fxaa = nullptr;
+const dvar_t *store_r_dofHDR = nullptr;
+const dvar_t *store_r_bloomHiQuality = nullptr;
+const dvar_t *store_r_zombieDarkness = nullptr;
+Material *store_bloomDownsampleMaterial = nullptr;
+Material *store_bloomDownsampleHqMaterial = nullptr;
+Material *store_bloomDownsampleConvolutionMaterial = nullptr;
+Material *store_bloomDownsampleConvolutionHqMaterial = nullptr;
+Material *store_bloomBlurXMaterial = nullptr;
+Material *store_bloomBlurYMaterial = nullptr;
+Material *store_bloomCombineHiloMaterial = nullptr;
+Material *store_bloomApplyMaterial = nullptr;
+Material *store_bloomApplyHqMaterial = nullptr;
+Material *store_bloomApplyThermalMaterial = nullptr;
+Material *store_resampleFinalMaterial = nullptr;
+Material *store_fxaaMaterial = nullptr;
+Material *store_zombieDarknessMaterial = nullptr;
+void store_14075C240(const GfxViewInfo *) {}
+void Dvar_SetVariant(dvar_t *, DvarValue, DvarSetSource) {}
 // RB_ResolveTXAA (in rb_postfx.cpp, not replayed here)
 const dvar_t *store_r_txaaDepth1 = nullptr;
 const dvar_t *store_r_txaaDepth2 = nullptr;
 const dvar_t *store_r_txaaMotion1 = nullptr;
 const dvar_t *store_r_txaaMotion2 = nullptr;
-void *store_txaaSceneSource = nullptr;
 float store_txaaPreviousViewProj[16] = {};
 int TxaaResolveDX(TxaaCtxDX *, ID3D11DeviceContext *, void *, void *, void *, void *, unsigned int, float, float, float, float, float, float, const float *, const float *) { return 0; }
 int NvAPI_D3D_GetObjectHandleForResource(ID3D11Device *, ID3D11Resource *, void **) { return 0; }
