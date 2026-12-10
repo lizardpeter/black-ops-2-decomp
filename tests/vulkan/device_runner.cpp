@@ -5,9 +5,14 @@
 //
 //   device_runner [--validate]     prints one line per check; exit status 0 only if every check passed
 #include "enhanced/gfx_vk/vk_device.h"
+#include "enhanced/gfx_vk/vk_memory.h"
 
 #include <cstdio>
 #include <cstring>
+#include <map>
+#include <memory>
+#include <random>
+#include <thread>
 #include <vector>
 
 extern "C" VKAPI_ATTR PFN_vkVoidFunction VKAPI_CALL vkGetInstanceProcAddr(VkInstance instance, const char *name);
@@ -177,6 +182,161 @@ static void RunSwapchain(Device *device, uint32_t width, uint32_t height, bool v
 	DestroyReadback(device, &readback);
 }
 
+// A buffer with memory from the allocator, filled with a pattern only it has.
+struct TestBuffer
+{
+	VkBuffer buffer;
+	Allocation allocation;
+	VkDeviceSize size;
+	uint32_t seed;
+};
+
+static unsigned char PatternByte(uint32_t seed, VkDeviceSize i)
+{
+	return static_cast<unsigned char>((seed * 2654435761u + static_cast<uint32_t>(i) * 40503u) >> 13);
+}
+
+static bool MakeTestBuffer(Device *device, Allocator *allocator, VkDeviceSize size, uint32_t seed, TestBuffer *out)
+{
+	VkBufferCreateInfo info = {};
+	info.sType = VK_STRUCTURE_TYPE_BUFFER_CREATE_INFO;
+	info.size = size;
+	// different usages have different alignments on some devices
+	info.usage = (seed & 1) != 0 ? VK_BUFFER_USAGE_UNIFORM_BUFFER_BIT : VK_BUFFER_USAGE_VERTEX_BUFFER_BIT | VK_BUFFER_USAGE_INDEX_BUFFER_BIT;
+	if (device->vk.CreateBuffer(device->handle, &info, nullptr, &out->buffer) != VK_SUCCESS)
+		return false;
+	VkMemoryRequirements requirements;
+	device->vk.GetBufferMemoryRequirements(device->handle, out->buffer, &requirements);
+	if (!Allocate(allocator, &requirements, VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT | VK_MEMORY_PROPERTY_HOST_COHERENT_BIT, &out->allocation) ||
+		out->allocation.mapped == nullptr || out->allocation.size < requirements.size || out->allocation.offset % requirements.alignment != 0 ||
+		device->vk.BindBufferMemory(device->handle, out->buffer, out->allocation.memory, out->allocation.offset) != VK_SUCCESS)
+		return false;
+	out->size = size;
+	out->seed = seed;
+	unsigned char *bytes = static_cast<unsigned char *>(out->allocation.mapped);
+	for (VkDeviceSize i = 0; i < size; ++i)
+		bytes[i] = PatternByte(seed, i);
+	return true;
+}
+
+// The buffer still holds its own pattern (nothing else was given its bytes); then it and its memory are freed.
+static bool CheckAndFreeTestBuffer(Device *device, Allocator *allocator, TestBuffer *buffer)
+{
+	const unsigned char *bytes = static_cast<const unsigned char *>(buffer->allocation.mapped);
+	bool intact = true;
+	for (VkDeviceSize i = 0; i < buffer->size && intact; ++i)
+		intact = bytes[i] == PatternByte(buffer->seed, i);
+	device->vk.DestroyBuffer(device->handle, buffer->buffer, nullptr);
+	Free(allocator, &buffer->allocation);
+	return intact && buffer->allocation.range == MEMORY_NO_RANGE;
+}
+
+// No two live allocations share a byte of the same device memory.
+static bool NoOverlap(const std::vector<TestBuffer> &live)
+{
+	std::map<VkDeviceMemory, std::map<VkDeviceSize, VkDeviceSize>> taken;
+	for (const TestBuffer &buffer : live)
+	{
+		auto &ranges = taken[buffer.allocation.memory];
+		auto after = ranges.lower_bound(buffer.allocation.offset);
+		if (after != ranges.end() && after->first < buffer.allocation.offset + buffer.allocation.size)
+			return false;
+		if (after != ranges.begin() && std::prev(after)->first + std::prev(after)->second > buffer.allocation.offset)
+			return false;
+		ranges[buffer.allocation.offset] = buffer.allocation.size;
+	}
+	return true;
+}
+
+static void RunMemory(Device *device)
+{
+	// small blocks, so a few thousand buffers make many of them and some requests need a block of their own
+	std::unique_ptr<Allocator> allocator(new Allocator);
+	InitAllocator(allocator.get(), device, 1u << 20);
+	std::mt19937 random(20121113);
+	std::vector<TestBuffer> live;
+	bool made = true, intact = true, apart = true;
+	uint32_t peakBlocks = 0;
+	for (int step = 0; step < 6000 && made; ++step)
+	{
+		const bool allocate = live.empty() || random() % 100 < (step < 3000 ? 62u : 38u);
+		if (allocate)
+		{
+			const uint32_t kind = random() % 100;
+			const VkDeviceSize size = kind < 70 ? 1 + random() % 4096 : kind < 97 ? 1 + random() % 200000 : 600000 + random() % 900000;
+			TestBuffer buffer = {};
+			made = MakeTestBuffer(device, allocator.get(), size, static_cast<uint32_t>(step) + 1, &buffer);
+			if (made)
+				live.push_back(buffer);
+		}
+		else
+		{
+			const size_t index = random() % live.size();
+			intact = CheckAndFreeTestBuffer(device, allocator.get(), &live[index]) && intact;
+			live[index] = live.back();
+			live.pop_back();
+		}
+		if (step % 500 == 499)
+			apart = apart && NoOverlap(live);
+		if (allocator->stats.blocks > peakBlocks)
+			peakBlocks = allocator->stats.blocks;
+	}
+	char what[160];
+	std::snprintf(what, sizeof(what), "memory: 6000 random allocations and frees (%zu live at the end, up to %u blocks)", live.size(), peakBlocks);
+	Check(made && peakBlocks > 4, what);
+	Check(apart && NoOverlap(live), "  no two live allocations overlap");
+	Check(allocator->stats.allocations == live.size() && allocator->stats.used <= allocator->stats.reserved, "  the allocator's counts agree");
+	for (TestBuffer &buffer : live)
+		intact = CheckAndFreeTestBuffer(device, allocator.get(), &buffer) && intact;
+	Check(intact, "  every buffer kept its own bytes until it was freed");
+	Check(allocator->stats.blocks == 0 && allocator->stats.reserved == 0 && allocator->stats.allocations == 0 && allocator->stats.used == 0,
+		"  everything freed: no block left with the device");
+
+	// the loader's threads allocate at once
+	bool threadsOk[4] = {false, false, false, false};
+	std::vector<std::thread> threads;
+	for (int t = 0; t < 4; ++t)
+	{
+		threads.emplace_back([&, t] {
+			std::mt19937 threadRandom(1000 + t);
+			std::vector<TestBuffer> mine;
+			bool ok = true;
+			for (int step = 0; step < 1500 && ok; ++step)
+			{
+				if (mine.empty() || threadRandom() % 100 < 55)
+				{
+					TestBuffer buffer = {};
+					ok = MakeTestBuffer(device, allocator.get(), 1 + threadRandom() % 60000, static_cast<uint32_t>(t * 100000 + step + 1), &buffer);
+					if (ok)
+						mine.push_back(buffer);
+				}
+				else
+				{
+					const size_t index = threadRandom() % mine.size();
+					ok = CheckAndFreeTestBuffer(device, allocator.get(), &mine[index]);
+					mine[index] = mine.back();
+					mine.pop_back();
+				}
+			}
+			for (TestBuffer &buffer : mine)
+				ok = CheckAndFreeTestBuffer(device, allocator.get(), &buffer) && ok;
+			threadsOk[t] = ok;
+		});
+	}
+	for (std::thread &thread : threads)
+		thread.join();
+	Check(threadsOk[0] && threadsOk[1] && threadsOk[2] && threadsOk[3], "  four threads allocating and freeing at once, every buffer intact");
+	Check(allocator->stats.blocks == 0 && allocator->stats.allocations == 0, "  and nothing left afterwards");
+
+	// what is still allocated when the allocator goes is freed with it
+	TestBuffer left = {};
+	const bool leftMade = MakeTestBuffer(device, allocator.get(), 5000, 7, &left);
+	if (leftMade)
+		device->vk.DestroyBuffer(device->handle, left.buffer, nullptr);
+	DestroyAllocator(allocator.get());
+	Check(leftMade && allocator->device == nullptr, "  the allocator destroyed with an allocation outstanding");
+}
+
 int main(int argc, char **argv)
 {
 	const bool validate = argc > 1 && std::strcmp(argv[1], "--validate") == 0;
@@ -239,6 +399,8 @@ int main(int argc, char **argv)
 	DestroySwapchain(&device);
 	Check(device.swapchain.handle == VK_NULL_HANDLE && device.swapchain.imageCount == 0, "swapchain destroyed");
 	RunSwapchain(&device, 800, 600, false, 4);
+
+	RunMemory(&device);
 
 	if (messengerHandle != VK_NULL_HANDLE)
 	{

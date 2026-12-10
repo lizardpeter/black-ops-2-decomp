@@ -220,12 +220,18 @@ extraction and the test take any zone list; `tools/shaders/extract.py`). Those a
      swapchain, and `AcquireFullScreenExclusive` / `ReleaseFullScreenExclusive` take and give back the display.
    - `vk_win32.cpp`: the game's host: `vulkan-1.dll` through LoadLibraryA, the Win32 surface, and the request for
      a monitor (application-controlled for `r_fullscreen 1`, disallowed otherwise).
+   - `vk_memory.cpp`: device memory shared between resources: blocks per memory type (64 MiB, less where the
+     heaps are small), a first-fit free list per block that joins freed neighbours, a block of its own for a
+     request over half a block, host-visible blocks mapped for life, empty blocks handed back, a spinlock for the
+     loader's threads.
    - `tests/vulkan/test_device.py` runs the layer on lavapipe with a headless surface: four swapchains (640x360,
      1280x720 with v-sync, 320x200, and 800x600 after a full teardown), 19 frames cleared through dynamic rendering
      and read back pixel for pixel, then everything destroyed; and the same again under the Khronos validation
-     layers, which must report nothing (after proving they are awake on a deliberate mistake). 24 checks, then 27.
+     layers, which must report nothing (after proving they are awake on a deliberate mistake). The allocator gets
+     6000 random allocations and frees of real buffers (each filled with its own pattern and checked when freed,
+     no two overlapping, nothing left with the device at the end), then four threads at once. 32 checks, then 35.
 
-   Not done yet: images and buffers behind the engine's fields, the per-thread command contexts with their
+   Not done yet: the images and buffers themselves, behind the engine's fields, the per-thread command contexts with their
    constant rings, the pipeline cache. The Windows host and the exclusive fullscreen calls compile for Windows but
    have not run: no test machine here has a display, so they are first exercised with the first frame (step 4).
 

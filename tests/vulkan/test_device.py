@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """The Vulkan renderer's device layer on a Vulkan device (docs/vulkan-renderer.md, milestone 3).
 
-Builds tests/vulkan/device_runner.cpp with enhanced/gfx_vk/vk_device.cpp for the host and runs it: instance, device,
-a headless surface's swapchain in several sizes and present modes, frames cleared and read back, and teardown. With
+Builds tests/vulkan/device_runner.cpp with enhanced/gfx_vk/vk_device.cpp and vk_memory.cpp for the host and runs it: instance, device,
+a headless surface's swapchain in several sizes and present modes, frames cleared and read back, the memory
+allocator under thousands of random allocations (one thread, then four), and teardown. With
 the Khronos validation layers installed (vulkan-validationlayers) the run is repeated under them and any warning or
 error fails the test; --require-validation makes their absence a failure too (CI passes it).
 
@@ -27,7 +28,8 @@ def main():
     runner = work / "device_runner"
     subprocess.run(["clang++", "-std=c++17", "-O1", "-Wall", "-Wextra", "-Werror", "-Wno-missing-field-initializers",
                     "-DT6_VULKAN", f"-I{ROOT / 'enhanced' / 'include'}", ROOT / "tests" / "vulkan" / "device_runner.cpp",
-                    ROOT / "enhanced" / "gfx_vk" / "vk_device.cpp", "-lvulkan", "-o", runner], check=True)
+                    ROOT / "enhanced" / "gfx_vk" / "vk_device.cpp", ROOT / "enhanced" / "gfx_vk" / "vk_memory.cpp", "-lvulkan",
+                    "-pthread", "-o", runner], check=True)
     failed = False
     plain = subprocess.run([runner], capture_output=True, text=True)
     print(plain.stdout, end="")
