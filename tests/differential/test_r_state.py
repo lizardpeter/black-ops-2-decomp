@@ -7014,10 +7014,10 @@ def _play_clip_callback(mu):
     _play_log(b"CLIP", mu.reg_read(X.UC_X86_REG_RDX))
 
 
-def play_model(w, desc=None, map_hr=0, pitch=16):
+def play_model(w, desc=None, map_hr=0, pitch=16, dumps=None):
     """The image's view, its texture (GetDesc reports desc: (cpu flags, width, height), or the image's own size with
     CPU write access), the device's creates and the context's Map / Unmap."""
-    model = ComModel(PLAY_SIGS, dumps=PLAY_DUMPS)
+    model = ComModel(PLAY_SIGS, dumps=dumps or PLAY_DUMPS)
     model.install(w.m)
 
     def get_desc(call):
@@ -7234,5 +7234,83 @@ CASES.extend([
          {"rgb": (0.0039, 0.5, 0.5)}, {"image": False, "rgb": (1, 0, 0)}, {"view": False}, {"map_hr": -1},
          {"desc": (0, 12, 4), "rgb": (0.3, 0.3, 0.3)}, {"width": 13, "height": 5}, {"width": 1, "height": 1},
          {"width": 3, "height": 0}, {"width": 0, "height": 3}, {"width": 24, "height": 8, "pitch": 32},
+     )]},
+])
+
+
+# ---- WebM/url_load.cpp: Url_Load_Jpeg (1404828B0) --------------------------------------------------------------------
+# The loader's state is 5 MB: it is placed in an unused stretch of the exe's .data (journaled, so compared) clear of
+# every global these functions read.
+URL_GLOB = 0x143200000
+URL_MATERIAL = PLAY_BASE + 0x2000    # a Material, then its texture table
+URL_STRINGS = PLAY_BASE + 0x3000     # the URL and the material name
+URL_PIXELS = PLAY_BASE + 0x4000      # what the faked operator new[] hands out
+URL_DUMPS = {**PLAY_DUMPS, ("ID3D11Device", 5 * 8): {0: 0x2c, 1: 0x10}}  # and CreateTexture2D's initial data
+
+
+def _url_new(mu):
+    _play_log(b"NEW[", mu.reg_read(X.UC_X86_REG_RCX))
+    return URL_PIXELS
+
+
+def _url_delete(mu):
+    _play_log(b"DELE", mu.reg_read(X.UC_X86_REG_RCX))
+
+
+def _url_sprintf(mu):
+    """Com_sprintf(dest, size, "%s", text): the format is logged by its text, the copy written as the program's."""
+    dest, size = mu.reg_read(X.UC_X86_REG_RCX), mu.reg_read(X.UC_X86_REG_RDX) & 0xFFFFFFFF
+    fmt = bytes(mu.mem_read(mu.reg_read(X.UC_X86_REG_R8), 8)).split(b"\0")[0]
+    text = bytes(mu.mem_read(mu.reg_read(X.UC_X86_REG_R9), 0x600)).split(b"\0")[0][:size - 1]
+    _play_log(b"SPRF", size | int.from_bytes(fmt[:4].ljust(4, b"\0"), "little") << 32)
+    _play["m"].program_write(dest, text + b"\0")
+    return len(text)
+
+
+def _url_material(mu):
+    name = bytes(mu.mem_read(mu.reg_read(X.UC_X86_REG_RCX), 16)).split(b"\0")[0]
+    _play_log(b"MTRL", (mu.reg_read(X.UC_X86_REG_RDX) & 0xFFFFFFFF) | (mu.reg_read(X.UC_X86_REG_R8) & 0xFF) << 32
+              | (mu.reg_read(X.UC_X86_REG_R9) & 0xFFFF) << 40)
+    return 0 if name == b"missing" else URL_MATERIAL
+
+
+def url_setup(glob=True, name=b"loadingscreen", url=b"http://example.com/a.jpg", image=True, width=12, height=4,
+              free=3, pending=0, desc=None, contended=False, next_id=7, default=True, write_held=False):
+    """free: how many requests the free list starts with; pending: how many pending slots are taken."""
+    def setup(w):
+        _play_reset(w, sleeps_until_free=2, free_on_sleep=(URL_GLOB,) if contended else ())
+        _play.update(free_lock=(URL_GLOB,) if write_held else ())
+        model = play_model(w, desc=desc, dumps=URL_DUMPS)
+        play_image(w, model, width=width, height=height)
+        w.write(URL_MATERIAL, bytes(0x100))
+        w.write(URL_MATERIAL + 0x68, struct.pack("<Q", URL_MATERIAL + 0x80))
+        w.write(URL_MATERIAL + 0x80 + 0x10, struct.pack("<Q", PLAY_IMAGE if image else 0))
+        w.write(0x1428382C8, struct.pack("<Q", URL_MATERIAL if default else 0))
+        w.write(URL_STRINGS, url + b"\0")
+        w.write(URL_STRINGS + 0x800, name + b"\0")
+        w.write(URL_PIXELS, bytes([0xCC]) * 0x400)
+        w.write(0x1441FBFA8, struct.pack("<Q", URL_GLOB if glob else 0))
+        w.write(URL_GLOB, struct.pack("<ii", 1 if contended else 0, 1 if write_held else 0))
+        w.write(URL_GLOB + 0x500008, struct.pack("<ii", next_id, 2))
+        w.write(URL_GLOB + 0x500010, bytes(0x410 * 20))
+        requests = [URL_GLOB + 0x500010 + 0x410 * i for i in range(20)]
+        w.write(URL_GLOB + 0x505150, b"".join(struct.pack("<Q", requests[19 - i] if i < pending else 0)
+                                             for i in range(20)))
+        w.write(URL_GLOB + 0x5051F0, b"".join(struct.pack("<Q", requests[i] if i < free else 0) for i in range(20)))
+    return setup
+
+
+CASES.extend([
+    {"name": "Url_Load_Jpeg", "ret": "int", "builds": STORE, "imports": PLAY_IMPORTS,
+     "fakes": {"??_U@YAPEAX_K@Z": _url_new, "??3@YAXPEAX_K@Z": _url_delete,   # operator new[], operator delete
+               "Material_RegisterHandle": _url_material,
+               "Com_sprintf": _url_sprintf},
+     "inputs": [{"args": [URL_STRINGS, URL_STRINGS + 0x800], "setup": url_setup(**kw)} for kw in (
+         {}, {"glob": False}, {"name": b""}, {"name": b"", "default": False}, {"name": b"missing"},
+         {"image": False}, {"width": 1}, {"width": 1, "height": 9}, {"width": 2, "height": 1},
+         {"free": 0}, {"free": 1}, {"free": 20}, {"pending": 5}, {"pending": 19}, {"pending": 20},
+         {"desc": (0, 12, 4)}, {"desc": (0x30000, 12, 4)}, {"desc": (0, 12, 4), "width": 30, "height": 20},
+         {"desc": (0, 12, 4), "width": 0, "height": 5}, {"desc": (0x10000, 3, 3), "width": 64, "height": 64},
+         {"url": b"x" * 0x500}, {"url": b""}, {"contended": True}, {"write_held": True}, {"next_id": -1}, {"next_id": 0x7FFFFFFF},
      )]},
 ])

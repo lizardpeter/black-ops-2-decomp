@@ -751,6 +751,11 @@ void PIXSetMarker(unsigned int, const char *, ...) {}
 // RB_StandardDrawCommands (in rb_draw3d_store.cpp, not replayed here)
 void RB_DrawCoronas(int) {}
 const dvar_t *store_developer = nullptr;
+// WebM/url_load.cpp (url_load_store.cpp, not replayed here)
+struct UrlLoadGlob;
+UrlLoadGlob *url_loadGlob;
+Material *Material_RegisterHandle(const char *,int,bool,int) { return nullptr; }
+
 // WebM/vp8dec_webm.cpp (vp8dec_webm_store.cpp, not replayed here)
 struct webmPlayback;
 struct WebM_CameraPC;

@@ -18,8 +18,8 @@ The result is generated into `analysis/t6mp_msstore/d3d/` (`calls.tsv`, `functio
 
 Measured on `t6mp_msstore`:
 
-- **627 call sites in 147 functions.** 137 of the functions are reconstructed in `src/` and verified against the
-  original; 10 are not yet (listed in `functions.tsv` with status `located`), one of them NVIDIA's `TxaaResolveDX`.
+- **627 call sites in 147 functions.** 138 of the functions are reconstructed in `src/` and verified against the
+  original; 9 are not yet (listed in `functions.tsv` with status `located`), one of them NVIDIA's `TxaaResolveDX`.
 - 126 sites have a receiver the tool can't classify by itself (a view or resource fetched through a local): they are
   listed with `slot<n>` for review, not guessed. Nearly all are in reconstructed functions, whose source names the call.
 - Outside the renderer's own object files (`140710000`-`140780000`) the callers are: the livestream's frame grab at
@@ -28,7 +28,9 @@ Measured on `t6mp_msstore`:
   for the encoder); the movie player that replaced Bink at `1404869E0`-`1404879E0`
   (`src/webm/vp8dec_webm_store.cpp`, reconstructed: WebM_Frame uploads each due VP8 frame's Y, U and V planes into
   the playback's image through a dynamic A8 texture, WebM_Clear fills one with a colour, WebM_FrameAllAutoFrames runs
-  from RB_SwapBuffers); dynamic-texture creation and upload at `140405380`, `14047xxxx`, `140490A30`;
+  from RB_SwapBuffers); Url_Load_Jpeg `1404828B0` (`src/webm/url_load_store.cpp`, reconstructed: the Lua UI's
+  picture download, which makes the target image a CPU-writable A8 texture); dynamic-texture creation and upload at
+  `140405380`, `14047xxxx`, `140482C20`, `140490A30`;
   `14049F960` (fullscreen state), `1405CD260`, `1405DF940`. Those are not identified yet.
 - NVIDIA's TXAA library (`TxaaOpenDX`, `1400022B0`...) makes its own D3D calls. It is a Direct3D-only binary library:
   the Vulkan renderer has no TXAA (FXAA and MSAA are the engine's own and stay).

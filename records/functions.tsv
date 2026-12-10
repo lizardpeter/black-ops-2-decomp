@@ -1074,3 +1074,4 @@ t6mp_msstore	1404869E0	matches	src/webm/vp8dec_webm_store.cpp	WebM_UpdateImageTe
 t6mp_msstore	140486D00	matches	src/webm/vp8dec_webm_store.cpp	WebM_Frame; tests/differential/test_r_state.py
 t6mp_msstore	140487390	matches	src/webm/vp8dec_webm_store.cpp	WebM_FrameAllAutoFrames; tests/differential/test_r_state.py
 t6mp_msstore	1404879E0	matches	src/webm/vp8dec_webm_store.cpp	WebM_Clear; tests/differential/test_r_state.py
+t6mp_msstore	1404828B0	matches	src/webm/url_load_store.cpp	Url_Load_Jpeg; tests/differential/test_r_state.py

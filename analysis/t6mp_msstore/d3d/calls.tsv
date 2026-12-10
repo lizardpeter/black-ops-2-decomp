@@ -38,13 +38,13 @@ function	name	site	slot	interface	method	receiver	confidence
 1404797C0	sub_1404797C0	140479B8E	14	ID3D11DeviceContext	Map	dx.context	high
 1404797C0	sub_1404797C0	140479BCC	15	ID3D11DeviceContext	Unmap	dx.context	high
 1404797C0	sub_1404797C0	140479BD7	2	IUnknown	Release	unknown	medium
-1404828B0		140482A92	7		slot7	[unknown+0x0]	low
-1404828B0		140482AA0	10		slot10	unknown	low
-1404828B0		140482AAA	2	IUnknown	Release	unknown	medium
-1404828B0		140482AC5	2	IUnknown	Release	[unknown+0x0]	medium
-1404828B0		140482B76	5	ID3D11Device	CreateTexture2D	dx.device	high
-1404828B0		140482BB5	7	ID3D11Device	CreateShaderResourceView	dx.device	high
-1404828B0		140482BCF	2	IUnknown	Release	unknown	medium
+1404828B0	Url_Load_Jpeg	140482A92	7		slot7	[unknown+0x0]	low
+1404828B0	Url_Load_Jpeg	140482AA0	10		slot10	unknown	low
+1404828B0	Url_Load_Jpeg	140482AAA	2	IUnknown	Release	unknown	medium
+1404828B0	Url_Load_Jpeg	140482AC5	2	IUnknown	Release	[unknown+0x0]	medium
+1404828B0	Url_Load_Jpeg	140482B76	5	ID3D11Device	CreateTexture2D	dx.device	high
+1404828B0	Url_Load_Jpeg	140482BB5	7	ID3D11Device	CreateShaderResourceView	dx.device	high
+1404828B0	Url_Load_Jpeg	140482BCF	2	IUnknown	Release	unknown	medium
 140482C20		1404831D9	7		slot7	[[[global:1441FBFA8+0x505150]+0x8]+0x0]	low
 140482C20		1404831E9	10		slot10	unknown	low
 140482C20		1404831F4	2	IUnknown	Release	unknown	medium
