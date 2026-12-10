@@ -11,6 +11,9 @@
 //! t6zone material <exe> <zone.ff> [--name N]: every material the load linked as a neutral description, one JSON
 //! line each, as tools/assets/material.py reads it (tests/assets/test_materials.py compares the two).
 //!
+//! t6zone world <exe> <map zone.ff>: each GfxWorld as tools/assets/world.py reads it: one JSON line with everything
+//! but the surfaces, then one line per surface with its vertices (tests/assets/test_world.py compares the two).
+//!
 //! t6zone images <exe> <zone.ff>: name, source and pack key of every image the zone links (test_images.py compares).
 //!
 //! t6zone part <raw part file>...: decode image pack parts (the stored chunks, as ipak.py raw_part gives them) and
@@ -58,6 +61,9 @@ fn main() {
     }
     if args.get(1).map(String::as_str) == Some("model") {
         return model_main(&args[2..]);
+    }
+    if args.get(1).map(String::as_str) == Some("world") {
+        return world_main(&args[2..]);
     }
     if args.get(1).map(String::as_str) == Some("material") {
         return material_main(&args[2..]);
@@ -172,6 +178,27 @@ fn material_main(args: &[String]) {
         out.clear();
         r.to_json(&mut out);
         println!("{out}");
+    }
+}
+
+fn world_main(args: &[String]) {
+    let (Some(exe), Some(zone_path)) = (args.first(), args.get(1)) else {
+        fail("usage: t6zone world <exe> <map zone.ff>");
+    };
+    let (mut z, _, _, _) = load(exe, zone_path);
+    let mut v = view::View::new(&z.state, &mut z.mem);
+    let worlds: Vec<u64> = v.assets(Some("gfx_map"), None).into_iter().map(|a| a.2).collect();
+    let mut out = String::new();
+    for h in worlds {
+        let mut w = t6zone::world::World::new(&mut v, h);
+        out.clear();
+        w.header().to_json(&mut out);
+        println!("{out}");
+        for i in 0..w.surface_count() {
+            out.clear();
+            w.surface(i, true).to_json(&mut out);
+            println!("{out}");
+        }
     }
 }
 

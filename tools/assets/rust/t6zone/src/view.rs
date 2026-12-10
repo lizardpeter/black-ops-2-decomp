@@ -268,6 +268,11 @@ impl<'z> View<'z> {
         seen.into_iter().collect()
     }
 
+    /// Whether the load linked a header at p (view.py `p in headers`).
+    pub fn is_header(&self, p: u64) -> bool {
+        self.headers.contains_key(&p)
+    }
+
     /// Every header of this kind the load linked, nested ones included, first link first (view.py's headers dict
     /// in insertion order).
     pub fn linked_headers(&self, kind: &str) -> Vec<u64> {

@@ -64,7 +64,7 @@ Types with no Store loader can't occur in a Store zone.
 | 14 | `game_map_sp` | `GameWorldSp` | 0x2c / 0x50 | 1401FDEC0 | 20 in 20 zones | yes | |
 | 15 | `game_map_mp` | `GameWorldMp` | 0x2c / 0x50 | 1401FE080 | 27 in 27 zones | yes | |
 | 16 | `map_ents` | `MapEnts` | 0x24 / 0x48 | 1401FFBA0 | none | yes | |
-| 17 | `gfx_map` | `GfxWorld` | 0x404 / 0x5f0 | 14020E940 | 47 in 47 zones | yes | draw data, partly ([rendering](assets/rendering.md)) |
+| 17 | `gfx_map` | `GfxWorld` | 0x404 / 0x5f0 | 14020E940 | 47 in 47 zones | yes | surfaces, vertices, static models ([maps](assets/maps.md)) |
 | 18 | `lightdef` | `GfxLightDef` | 0x10 / 0x20 | 1401FC240 | 157 in 55 zones | yes | |
 | 19 | `ui_map` | — | — | none (not loadable) | none | — | |
 | 20 | `font` | `Font_s` | 0x24 / 0x38 | 14020F070 | 54 in 10 zones | yes | |
@@ -138,6 +138,13 @@ Types with no Store loader can't occur in a Store zone.
    one) and confirming the pack chunk layout from the Store's own reading code (it is confirmed by the data).
 
 ## Done since, by kind
+
+- **Maps, render geometry** ([maps](assets/maps.md)): GfxWorld surfaces with their triangles and every vertex decoded
+  as the world vertex shaders read it (both streams, all 12 layer formats), static model placements, lightmaps,
+  reflection probes, brush models and the sun; `tools/assets/world.py` and `t6zone world`, identical in CI, with every
+  vertex checked (unit normals, perpendicular tangents, inside its surface's bounds). Found on the way: the layered
+  shaders apply the layer normal transform with the wrong components (bugs.tsv B0075). Left: collision, entities,
+  lights, the light grid, the `*` images' pixels.
 
 - **Materials** ([materials](assets/materials.md)): textures by name (the 98 names behind the hashes, recovered from
   the shaders' resource names and checked against the stored characters), semantic, image and sampler state;
