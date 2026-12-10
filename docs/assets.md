@@ -55,7 +55,7 @@ Types with no Store loader can't occur in a Store zone.
 | 5 | `xmodel` | `XModel` | 0xf8 / 0x140 | 1401FD3B0 | 32672 in 133 zones | yes | mesh, bones, skinning ([models](assets/models.md)) |
 | 6 | `material` | `Material` | 0x70 / 0x88 | 1401FBEE0 | 10255 in 101 zones | yes | runtime use, partly ([rendering](assets/rendering.md)) |
 | 7 | `techset` | `MaterialTechniqueSet` | 0x98 / 0x130 | 1401FBA80 | 15371 in 142 zones | yes | runtime use, partly ([rendering](assets/rendering.md)) |
-| 8 | `image` | `GfxImage` | 0x50 / 0x68 | 1401FB200 | 786 in 93 zones | yes | |
+| 8 | `image` | `GfxImage` | 0x50 / 0x68 | 1401FB200 | 786 in 93 zones | yes | sources, ipak, IWI ([images](assets/images.md)) |
 | 9 | `sound` | `SndBank` | 0x1294 / 0x12e0 | 1401FA700 | 137 in 131 zones | yes | |
 | 10 | `sound_patch` | `SndPatch` | 0xc / 0x18 | 1401FA920 | 2 in 2 zones | yes | |
 | 11 | `col_map_sp` | `clipMap_t` | 0x14c / 0x248 | 140200BD0 | 20 in 20 zones | yes | |
@@ -133,10 +133,15 @@ Types with no Store loader can't occur in a Store zone.
 5. **Effects:** what effect elements do at runtime.
 6. **Collision and surfaces:** clip map meaning, surface types, penetration.
 7. **Scripts:** GSC bytecode (`scriptparsetree`).
-8. **Images in `base.ipak`** and the streamed data.
+8. **Images: done** ([images](assets/images.md)): every source, image packs (base.ipak) and the IWI files in them,
+   all 4,363 parts four zones use decoded and checked. Left: the in-zone pixel path (no Store zone measured has
+   one) and confirming the pack chunk layout from the Store's own reading code (it is confirmed by the data).
 
 ## Done since, by kind
 
+- **Images** ([images](assets/images.md)): where each image's pixels are (stubs resolved across zones, streamed parts
+  by key), base.ipak's index and chunks (LZO1X), the IWI layout from the Store's loader; `image.py`, `ipak.py`,
+  `iwi.py`, `lzo.py` and their Rust ports, identical in CI.
 - **Models** ([models](assets/models.md)): bones (hierarchy, local values, base pose rebuilt as the game does and
   checked against the stored one), levels of detail, vertices, triangles and skin weights (rigid and weighted), with
   every rule from the server's renderer and model code; `tools/assets/xmodel.py` and `t6zone model`, identical in CI.

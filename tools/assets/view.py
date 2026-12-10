@@ -134,6 +134,18 @@ class View:
             self.numframes = self.value(*self.field('XAnimParts', 'numframes', h), 0)
         return self.value(('struct', HEADER_STRUCTS[kind]), h, depth, root=True)
 
+    def images_by_name(self):
+        """name -> [header] of every image the load linked, the inline ones materials load included (the asset
+        list holds only the zone's top-level images)."""
+        if not hasattr(self, '_images'):
+            self._images = {}
+            for t, h in self.z.linked:
+                if ASSET_TYPES[t] == 'image' and h:
+                    n = self.asset_name('image', h)
+                    if n is not None and h not in self._images.get(n, []):
+                        self._images.setdefault(n, []).append(h)
+        return self._images
+
     def field(self, struct, name, a):
         """(type, address) of a named field of the struct at a."""
         f = next(f for f in self.L.struct(struct).fields if f.name == name)

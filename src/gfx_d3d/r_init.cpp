@@ -214,7 +214,7 @@ bool R_CreateForInitOrReset()
 {
     R_InitRenderTargets();
     store_1407405B0();
-    // RB_StreamInit: an image that doesn't register is dereferenced (bugs.tsv B0056)
+    // RB_StreamInit: an image that doesn't register is dereferenced (bugs.tsv B0057)
     for(int i=0;i<32;++i){
         char name[64];
         Com_sprintf(name,sizeof(name),"%s%d","streaming_temp_image_",i);
@@ -240,7 +240,7 @@ bool R_CreateForInitOrReset()
         desc.CPUAccessFlags=0x10000;  // D3D11_CPU_ACCESS_WRITE
         desc.MiscFlags=0;
         for(int i=0;i<2;++i){
-            do{  // ID3D11Device::CreateTexture3D (slot 6); the result is not checked (bugs.tsv B0057)
+            do{  // ID3D11Device::CreateTexture3D (slot 6); the result is not checked (bugs.tsv B0058)
                 T6_COM_CALL(DX(device),6,HRESULT(WINAPI *)(ID3D11Device *,const D3D11_TEXTURE3D_DESC *,const void *,void **),
                             &desc,nullptr,&modelLightGlob.stagingImages[i]);
             }while(alwaysfails);
@@ -262,7 +262,7 @@ bool R_CreateForInitOrReset()
             bufferDesc.CPUAccessFlags=0x10000;
             bufferDesc.MiscFlags=0;
             bufferDesc.StructureByteStride=0;
-            do{  // result not checked (bugs.tsv B0057)
+            do{  // result not checked (bugs.tsv B0058)
                 ID3D11Device_CreateBuffer(DX(device),&bufferDesc,nullptr,&store_dynamicIndexBufferPool[i].buffer);
             }while(alwaysfails);
         }
@@ -365,7 +365,7 @@ bool R_InitHardware(const GfxWindowParms *wndParms)
     store_140215300();
     store_140217160();
     DX(gpuCount)=1;
-    // r_multiGpu is read and the value dropped: what is left of the multi-GPU set-up (bugs.tsv B0053)
+    // r_multiGpu is read and the value dropped: what is left of the multi-GPU set-up (bugs.tsv B0054)
     if(store_r_multiGpu!=nullptr){
         Dvar_GetBool(store_r_multiGpu);
     }
@@ -432,7 +432,7 @@ static void R_LeaveFullscreen()
     DX(ignoreResize)=true;
     R_SetWndParms(&wndParms);
     wndParms.hwnd=DX(windows)[0].hwnd;
-    // IDXGISwapChain::SetFullscreenState (slot 10); the result is not looked at (bugs.tsv B0059)
+    // IDXGISwapChain::SetFullscreenState (slot 10); the result is not looked at (bugs.tsv B0060)
     T6_COM_CALL(DX(swapChain),10,HRESULT(WINAPI *)(IDXGISwapChain *,BOOL,IDXGIOutput *),FALSE,static_cast<IDXGIOutput *>(nullptr));
     store_1407206E0(&wndParms);
     DX(ignoreResize)=false;
@@ -474,9 +474,9 @@ void R_CheckAndApplyVidRestart()
         wndParms.hwnd=DX(windows)[0].hwnd;
         R_SetupSwapChainDesc(&swapChainDesc,&wndParms);
         if(R_FullscreenMode()==1){
-            // exclusive fullscreen moves to the other monitor: out, a second's wait (bugs.tsv B0060), the window
+            // exclusive fullscreen moves to the other monitor: out, a second's wait (bugs.tsv B0061), the window
             // moved there, and in again on r_monitor's output. Nothing else that changed is applied this time
-            // except the antialiasing flag (bugs.tsv B0061).
+            // except the antialiasing flag (bugs.tsv B0062).
             R_LeaveFullscreen();
             Sleep(1000);
             if(aaChanged){

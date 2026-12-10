@@ -92,7 +92,7 @@ void R_CreateParticleCloudBuffer() {
                 const int depth=rand();
                 value[2]=static_cast<float>(depth)*0x1.0002p-18f+static_cast<float>(z)*0.125f-1.0f;
                 // two points in the unit disc, the polar Box-Muller way; a point at the centre divides by zero and
-                // comes out as -1 below (bugs.tsv B0058)
+                // comes out as -1 below (bugs.tsv B0059)
                 float a,b,lengthSq;
                 do {
                     a=static_cast<float>(rand())*0x1p-15f;a=a+a-1.0f;

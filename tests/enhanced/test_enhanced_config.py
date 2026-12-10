@@ -117,11 +117,17 @@ def named(ctx, calls):
     return [(names.get(c[0], c[0]), *c[1:]) for c in calls]
 
 
+# the enhanced startup also registers `name` (P0025, tests/enhanced/test_offline_name.py): a dvar of its own here
+NAME_DVAR = OBJ + 0xC000
+
+
 def startup(ctx, fn, inp, file):
     def setup(w):
         inp["setup"](w)
         S.update(calls=[], file=file)
-    got = ctx.m.call(fn, inp["args"], "void", setup, ctx.hooks(cs.FAKES), ctx.hooks(cs.SEEN))
+        w.write(NAME_DVAR, bytes(0x68))
+    fakes = dict(cs.FAKES, _Dvar_RegisterString=lambda mu: NAME_DVAR)
+    got = ctx.m.call(fn, inp["args"], "void", setup, ctx.hooks(fakes), ctx.hooks(cs.SEEN))
     assert not isinstance(got[0], str), got[0]
     return got
 

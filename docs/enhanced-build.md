@@ -15,6 +15,11 @@ outside a game at most every 16 ms in the menus (62.5 fps) and every 33 ms while
 on the performance counter like the gameplay cap: `com_menuMaxFps` and `com_loadingMaxFps`, both 240 by default (the
 original's 62.5 and 30), 0 to 1000; 0 is no cap of its own (`com_maxfps` only). In a game nothing changes.
 
+**P0025, the player's name** (`enhanced/live/live_offline_name.cpp`). The Store takes the name from the signed-in Xbox
+user's gamertag, which the enhanced build doesn't have, so the name was blank. It's now the `name` setting, "Player"
+until you set it: add `seta name "YourName"` to `t6_enhanced.cfg` (with the game closed), and the menus, scoreboard and
+lobby show it. At most 31 characters. Multiplayer only for now.
+
 **P0024, the enhanced build's options in the settings menu** (`enhanced/lui/lui_cod_fileio.cpp`). LUI's menus are
 compiled Lua in the fastfiles, loaded through `LUI_CoD_GetRawFile`. After the menus, `LUI_CoD_Init` requires
 Treyarch's "fastfile of the day" script (`ui_mp/t6/ffotdmp.lua`); for that name the enhanced build hands LUI a file of
