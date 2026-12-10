@@ -80,8 +80,8 @@ void CL_DrawText(const ScreenPlacement *scrPlace, const char *text, int maxChars
                  int horzAlign, int vertAlign, float xScale, float yScale, const vec4_t &color,
                  int style);  // client/cl_scrn.cpp
 bool CL_SplitscreenEnabled();
-const char *UI_SafeTranslateString(const char *reference);  // ui/ui_main.cpp
 extern const dvar_t *cl_deathMessageWidth;
+const char *UI_SafeTranslateString(const char *reference);  // ui/ui_main.cpp
 bool IsValidMaterialHandle(Material *const material);  // gfx_d3d/r_material.cpp
 void CL_GetScreenDimensions(int *width, int *height, float *aspect, LocalClientNum_t localClientNum);  // client/splitscreen.cpp
 extern const dvar_t *cg_paused;
@@ -443,6 +443,37 @@ void Con_InitClientAssets()
 {
 	Con_CheckResize();
 }
+
+// 004F94B0  client/cl_console.cpp:694
+// The console's client side: the obituary width dvar, the input line and its history at the console's size, no
+// completion choice, the chat, clear and echo commands, and the console itself on first use.
+#define T6_CMD_SCOPE "Con_Init"
+void Con_Init()
+{
+	cl_deathMessageWidth = _Dvar_RegisterInt("cl_deathMessageWidth", 320, 1, 640, 0, "Pixel width of the obituary area");
+	Field_Clear(&g_consoleField);
+	g_consoleField.widthInPixels = g_console_field_width;
+	g_consoleField.charHeight = g_console_char_height;
+	g_consoleField.fixedSize = 1;
+	for (int i = 0; i < COMMAND_HISTORY; ++i)
+	{
+		Field_Clear(&historyEditLines[i]);
+		historyEditLines[i].widthInPixels = g_console_field_width;
+		historyEditLines[i].charHeight = g_console_char_height;
+		historyEditLines[i].fixedSize = 1;
+	}
+	conDrawInputGlob.matchIndex = -1;
+	Cmd_AddCommand("chatmodepublic", Con_ChatModePublic_f);
+	Cmd_AddCommand("chatmodeteam", Con_ChatModeTeam_f);
+	Cmd_AddCommand("clear", Con_Clear_f);
+	Cmd_AddCommand("con_echo", Con_Echo_f);
+	if (!con.initialized)
+	{
+		Con_OneTimeInit();
+		assert_at(721, con.initialized);
+	}
+}
+#undef T6_CMD_SCOPE
 
 // 004F4220  client/cl_console.cpp:743 (dest in ESI: link-time code generation)
 // How long a message lasts in a window by default: the mini console's, the errors', or the game window's time.

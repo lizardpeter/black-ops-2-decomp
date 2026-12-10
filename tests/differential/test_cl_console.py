@@ -1639,3 +1639,32 @@ CASES += [
     {"name": "CL_DeathMessagePrint", "ret": "void", "builds": SERVER, "fakes": DEATH_FAKES, "observe": DEATH_SEEN,
      "inputs": death_inputs(400, 1547)},
 ]
+
+
+# --- The console's client setup: the dvar, the input line and history at the console's field size, the commands
+# (by name and record; the functions' addresses differ between the builds) and the one-time init on demand.
+INIT_FAKES = {"_Dvar_RegisterInt": lambda mu: 0x0D0D0D0D, "Cmd_AddCommandInternal": lambda mu: None,
+              "Con_OneTimeInit": lambda mu: None, "Assert_MyHandler": lambda mu: 1}
+INIT_SEEN = {"_Dvar_RegisterInt": "siiiis", "Cmd_AddCommandInternal": "sxi", "Con_OneTimeInit": "",
+             "Assert_MyHandler": "siiss"}
+
+
+def con_init_inputs(n, seed):
+    r = random.Random(seed)
+    out = []
+    for _ in range(n):
+        q = {"init": r.choice([0, 1]), "width": r.choice([588, 400]), "height": r.choice([16.0, 12.5])}
+
+        def setup(w, q=q):
+            w.write(CON, struct.pack("<i", q["init"]))
+            w.write(0x00D97038, struct.pack("<if", q["width"], q["height"]))
+            w.write(CONSOLE_FIELD, b"\x77" * 0x118)
+            w.write(0x0122FC50, b"\x66" * 0x118 * 32)
+        out.append({"args": [], "setup": setup})
+    return out
+
+
+CASES += [
+    {"name": "Con_Init", "ret": "void", "builds": SERVER, "fakes": INIT_FAKES, "observe": INIT_SEEN,
+     "inputs": con_init_inputs(6, 694)},
+]

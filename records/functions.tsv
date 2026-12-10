@@ -1034,6 +1034,7 @@ CoDMPServer_PC	004F5670	matches	src/client/cl_console.cpp	CL_AddMessageString; t
 CoDMPServer_PC	004F5700	matches	src/client/cl_console.cpp	CL_AddMessageIcon; tests/differential/test_cl_console.py
 CoDMPServer_PC	004F96D0	matches	src/client/cl_console.cpp	CL_ReviveMessagePrint; tests/differential/test_cl_console.py
 CoDMPServer_PC	004F9810	matches	src/client/cl_console.cpp	CL_DeathMessagePrint; tests/differential/test_cl_console.py
+CoDMPServer_PC	004F94B0	matches	src/client/cl_console.cpp	Con_Init; tests/differential/test_cl_console.py
 CoDMPServer_PC	004F8CD0	matches	src/client/cl_console.cpp	CL_PlayTextFXPulseSounds; tests/differential/test_cl_console.py
 t6mp_msstore	140737520	matches	src/gfx_d3d/rb_backend_store.cpp	R_DrawSurfsDepthOnly; tests/differential/test_r_state.py (the default case loops forever in the original and is not reachable by a test)
 t6mp_msstore	140718370	matches	src/gfx_d3d/rb_draw3d_store.cpp	RB_StandardDrawCommands; tests/differential/test_r_state.py
