@@ -4860,7 +4860,7 @@ def _init_hw_flag(index):
 CASES.extend([
     {"name": "R_InitHardware", "ret": "bool", "builds": STORE, "imports": dict(CRIT_IMPORTS, **CRT_CONVERT_IMPORTS),
      "fakes": {"R_SetupSwapChainDesc": lambda mu: None, "R_CreateDeviceInternal": _init_hw_flag(0),
-               "R_SetDefaultModeDvar": lambda mu: None, "store_1407206E0": lambda mu: None,
+               "R_SetDefaultModeDvar": lambda mu: None, "R_UpdateWindowStyle": lambda mu: None,
                "Dvar_SetIntFromSource": lambda mu: None, "store_140215300": lambda mu: None,
                "store_140217160": lambda mu: None, "R_StoreWindowSettings": lambda mu: None,
                "R_CreateForInitOrReset": _init_hw_flag(1), "R_InitCmdBufSourceState": lambda mu: None,
@@ -4868,7 +4868,7 @@ CASES.extend([
                "Dvar_SetFloatFromSource": lambda mu: None, "store_14070C5A0": lambda mu: None,
                "store_14071E6E0": lambda mu: None},
      "observe": {"R_SetupSwapChainDesc": "", "R_CreateDeviceInternal": "q", "R_SetDefaultModeDvar": "",
-                 "store_1407206E0": "q", "Dvar_SetIntFromSource": "qii", "store_140215300": "",
+                 "R_UpdateWindowStyle": "q", "Dvar_SetIntFromSource": "qii", "store_140215300": "",
                  "store_140217160": "", "R_StoreWindowSettings": "q", "R_CreateForInitOrReset": "",
                  "R_InitCmdBufSourceState": "qqi", "R_InitCmdBufState": "qq", "R_SetRenderTarget": "",
                  "Dvar_SetFloatFromSource": "q", "store_14070C5A0": "", "store_14071E6E0": ""},
@@ -5011,7 +5011,7 @@ CASES.extend([
 
 # ---- gfx_d3d/r_init.cpp: R_CheckAndApplyVidRestart (140721060) -------------------------------------------------------
 VID_DVARS = B11_BASE + 0x8000   # r_fullscreen, r_aaSamples, r_mode, r_monitor, r_previousFullscreen (0x80 each)
-VID_LOG = B11_BASE + 0x8400     # the window parms each faked store_1407206E0 / R_StoreWindowSettings was given
+VID_LOG = B11_BASE + 0x8400     # the window parms each faked R_UpdateWindowStyle / R_StoreWindowSettings was given
 VID_SLOTS = {"fullscreen": 0x1427E7230, "aa": 0x1427E7158, "mode": 0x1427E6F98, "monitor": 0x1427E6FF0}
 VID_SIGS = {("IDXGISwapChain", 10 * 8): "ip", ("IDXGISwapChain", 14 * 8): "p"}
 VID_DUMPS = {("IDXGISwapChain", 14 * 8): {0: 0x1C}}   # the DXGI_MODE_DESC ResizeTarget is given
@@ -5094,11 +5094,11 @@ CASES.extend([
      "imports": dict(CRT_CONVERT_IMPORTS, **{"kernel32.dll!Sleep": (lambda m, mu: None, 1)}),
      "fakes": {"Dvar_ValuesEqual": _vid_values_equal, "Dvar_SetVariant": _vid_set_variant,
                "Dvar_SetIntFromSource": lambda mu: None, "R_SetWndParms": _vid_set_wnd_parms,
-               "R_SetupSwapChainDesc": _vid_swap_chain_desc, "store_1407206E0": _vid_log_parms(1),
+               "R_SetupSwapChainDesc": _vid_swap_chain_desc, "R_UpdateWindowStyle": _vid_log_parms(1),
                "R_StoreWindowSettings": _vid_log_parms(2), "R_SetFullscreenOutput": lambda mu: None,
                "R_SetDefaultModeDvar": lambda mu: None, "store_140215300": lambda mu: None},
      "observe": {"Dvar_ValuesEqual": "i", "Dvar_SetVariant": "q", "Dvar_SetIntFromSource": "qii",
-                 "R_SetWndParms": "", "R_SetupSwapChainDesc": "", "store_1407206E0": "", "R_StoreWindowSettings": "",
+                 "R_SetWndParms": "", "R_SetupSwapChainDesc": "", "R_UpdateWindowStyle": "", "R_StoreWindowSettings": "",
                  "R_SetFullscreenOutput": "", "R_SetDefaultModeDvar": "", "store_140215300": "b"},
      "inputs": [{"args": [], "setup": vid_restart_setup(**kw)} for kw in (
          {"pending": False, "fullscreen": (0, 1)},                      # nothing asked for
@@ -5227,4 +5227,56 @@ CASES.extend([
      "inputs": [{"args": [], "setup": query_init_setup(v)} for v in (0, 1)]},
     {"name": "RB_ResetCoronas", "ret": "void", "builds": STORE,
      "inputs": [{"args": [], "setup": reset_coronas_setup(v)} for v in (0, 1, 2, 4)]},
+])
+
+
+# ---- gfx_d3d/r_init.cpp: R_UpdateWindowStyle (1407206E0) --------------------------------------------------------------
+WIN_LOG = B11_BASE + 0x8E00   # a count, then (tag, seven arguments) per user32 call
+
+
+def _win_log(tag, nargs, effect=None):
+    def fn(m, mu):
+        sp = mu.reg_read(X.UC_X86_REG_RSP)
+        args = [mu.reg_read(r) for r in (X.UC_X86_REG_RCX, X.UC_X86_REG_RDX, X.UC_X86_REG_R8, X.UC_X86_REG_R9)]
+        args += [struct.unpack("<Q", bytes(mu.mem_read(sp + 0x28 + 8 * i, 8)))[0] for i in range(3)]
+        args = [a & 0xFFFFFFFF for a in args[:nargs]] + [0] * (7 - nargs)
+        if effect:
+            args = effect(m, mu, args)
+        n = struct.unpack("<I", bytes(mu.mem_read(WIN_LOG, 4)))[0]
+        m.program_write(WIN_LOG + 8 + n * 0x20, struct.pack("<8I", tag, *args))
+        m.program_write(WIN_LOG, struct.pack("<I", n + 1))
+        return 1
+    return fn
+
+
+def _win_adjust_rect(m, mu, args):
+    """AdjustWindowRectEx: the frame added around the client rectangle; the rectangle's contents are logged in place
+    of its address (a local)."""
+    va = mu.reg_read(X.UC_X86_REG_RCX)
+    left, top, right, bottom = struct.unpack("<4i", bytes(mu.mem_read(va, 16)))
+    mu.mem_write(va, struct.pack("<4i", left - 8, top - 31, right + 8, bottom + 8))
+    return [left & 0xFFFFFFFF, top & 0xFFFFFFFF, right & 0xFFFFFFFF, bottom & 0xFFFFFFFF] + args[1:4]
+
+
+WIN_IMPORTS = {"user32.dll!AdjustWindowRectEx": (_win_log(1, 4, _win_adjust_rect), 4),
+               "user32.dll!SetWindowLongA": (_win_log(2, 3), 3),
+               "user32.dll!SetWindowPos": (_win_log(3, 7), 7)}
+
+
+def window_style_setup(mode, dtype=6, enabled=True, x=100, y=50, width=1280, height=720):
+    def setup(w):
+        text = w.alloc(str(mode).encode() + b"\0")
+        write_dvar(w, 0x1427E7230, VID_DVARS, enabled, dtype, text if dtype == 8 else mode)
+        w.write(QUERY_OBJ, struct.pack("<QiB3xiiiiii", 0x11112222, 60, int(mode == 1), x, y, width, height, width, height))
+        w.write(WIN_LOG, bytes(0x100))
+    return setup
+
+
+CASES.extend([
+    {"name": "R_UpdateWindowStyle", "ret": "void", "builds": STORE, "imports": dict(CRT_CONVERT_IMPORTS, **WIN_IMPORTS),
+     "inputs": [{"args": [QUERY_OBJ], "setup": window_style_setup(**kw)} for kw in (
+         {"mode": 0}, {"mode": 1}, {"mode": 2}, {"mode": 0, "enabled": False}, {"mode": 0, "x": -300, "y": -20},
+         {"mode": 2, "x": 1920, "y": 0, "width": 2560, "height": 1440}, {"mode": 3},
+         *[{"mode": mode, "dtype": t} for t in (7, 2, 8) for mode in (0, 1, 2)], {"mode": 0, "dtype": 1},
+         {"mode": 1, "dtype": 1})]},
 ])

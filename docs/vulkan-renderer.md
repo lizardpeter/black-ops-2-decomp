@@ -177,8 +177,8 @@ extraction and the test take any zone list; `tools/shaders/extract.py`). Those a
    rand()), and R_CheckAndApplyVidRestart `140721060` (the render thread applying latched r_fullscreen, r_aaSamples,
    r_mode and r_monitor: SetFullscreenState, ResizeTarget, the window's style; what the Vulkan swapchain's
    exclusive-fullscreen switch replaces). Also rb_query.cpp's RB_DrawOcclusionQuerySprite `140740270` and RB_AllocOcclusionQuery
-   `140740BE0`, named from the Xbox 360 client's MAP. RB_InitOcclusionQueries `1407405B0` and RB_ResetCoronas `140724F40` too. Callees
-   still to identify and reconstruct: `1407206E0`, `14070C5A0`, `14071E6E0`. Next, the ones every frame needs: `140718370` (the scene's draw orchestrator, 4126
+   `140740BE0`, named from the Xbox 360 client's MAP. RB_InitOcclusionQueries `1407405B0` and RB_ResetCoronas `140724F40` too. R_UpdateWindowStyle `1407206E0` (the window's frame
+   and place per r_fullscreen) as well. Callees still to identify and reconstruct: `14070C5A0`, `14071E6E0`. Next, the ones every frame needs: `140718370` (the scene's draw orchestrator, 4126
    bytes, seven ExecuteCommandList calls), R_InitRenderTargets, R_DrawSurfsDepthOnly, the
    clears at `14075BE80`-`140760FA0`; then identify and reconstruct the callers outside the renderer's files.
 3. **Device layer** (`enhanced/gfx_vk/`): loader, instance, device, swapchain on the game's window, memory, images,
@@ -202,7 +202,7 @@ Each step is checked against frames from the Direct3D 11 build on the same scene
   the Direct3D build calls `SetFullscreenState` (R_SetFullscreenOutput, R_CheckAndApplyVidRestart, the window's
   activation handling at `14049F960`). Losing it (`VK_ERROR_FULL_SCREEN_EXCLUSIVE_MODE_LOST_EXT`, alt-tab) releases
   and re-acquires on activation, as the engine already minimises and restores. `r_fullscreen 0` is a window and
-  `r_fullscreen 2` the borderless window it is today (R_InitHardware, store_1407206E0), both with immediate
+  `r_fullscreen 2` the borderless window it is today (R_InitHardware, R_UpdateWindowStyle), both with immediate
   presentation. A driver without the extension can't do mode 1: the renderer says so at start-up and does not
   quietly use a borderless window.
 

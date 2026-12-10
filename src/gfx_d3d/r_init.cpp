@@ -327,7 +327,7 @@ bool R_CreateForInitOrReset()
 // record into, the render targets and buffers (R_CreateForInitOrReset), the main command-buffer state.
 void R_SetDefaultModeDvar();
 void R_InitCmdBufState(GfxCmdBufState *state,const GfxBackEndData *data);
-void store_1407206E0(const GfxWindowParms *wndParms);
+void R_UpdateWindowStyle(const GfxWindowParms *wndParms);
 void store_140215300();
 void store_140217160();
 void store_14070C5A0();
@@ -358,7 +358,7 @@ bool R_InitHardware(const GfxWindowParms *wndParms)
     }
     if(r_fullscreen!=nullptr&&Dvar_GetInt(r_fullscreen)==2){
         R_SetDefaultModeDvar();
-        store_1407206E0(wndParms);
+        R_UpdateWindowStyle(wndParms);
     }
     Dvar_SetIntFromSource(store_r_resolution,wndParms->displayHeight,DVAR_SOURCE_INTERNAL);
     Dvar_SetIntFromSource(store_r_fontResolution,720,DVAR_SOURCE_INTERNAL);
@@ -411,6 +411,34 @@ bool R_InitHardware(const GfxWindowParms *wndParms)
     return true;
 }
 
+// 1407206E0  gfx_d3d/r_init.cpp (name made up; Store only)
+// The window's frame and place for the mode r_fullscreen asks for: a caption and system menu around a client area of
+// the display size when windowed, no frame otherwise, at the corner of the screen for exclusive fullscreen (1) and at
+// the parms' position for a borderless window (2).
+void R_UpdateWindowStyle(const GfxWindowParms *wndParms)
+{
+    const int mode=r_fullscreen!=nullptr?Dvar_GetInt(r_fullscreen):0;
+    const UINT flags=0x64;  // SWP_NOZORDER | SWP_FRAMECHANGED | SWP_SHOWWINDOW
+    if(mode==0){
+        const DWORD style=0xC80000;  // WS_CAPTION | WS_SYSMENU
+        RECT rect;
+        rect.right=wndParms->displayWidth;
+        rect.bottom=wndParms->displayHeight;
+        rect.left=0;
+        rect.top=0;
+        AdjustWindowRectEx(&rect,style,FALSE,0);
+        SetWindowLongA(wndParms->hwnd,-16,static_cast<LONG>(style));  // GWL_STYLE
+        SetWindowPos(wndParms->hwnd,nullptr,wndParms->x,wndParms->y,rect.right-rect.left,rect.bottom-rect.top,flags);
+        return;
+    }
+    SetWindowLongA(wndParms->hwnd,-16,0);
+    if(mode==1){
+        SetWindowPos(wndParms->hwnd,nullptr,0,0,wndParms->displayWidth,wndParms->displayHeight,flags);
+    }else{
+        SetWindowPos(wndParms->hwnd,nullptr,wndParms->x,wndParms->y,wndParms->displayWidth,wndParms->displayHeight,flags);
+    }
+}
+
 // 140721060  gfx_d3d/r_init.cpp (name made up; the render thread's frame 140736950 ends with it)
 // Applies the video settings a vid_restart left latched (r_fullscreen, r_aaSamples, r_mode, r_monitor), on the
 // thread that owns the swap chain: leaves or enters fullscreen, moves to another monitor, resizes the target, and
@@ -434,7 +462,7 @@ static void R_LeaveFullscreen()
     wndParms.hwnd=DX(windows)[0].hwnd;
     // IDXGISwapChain::SetFullscreenState (slot 10); the result is not looked at (bugs.tsv B0060)
     T6_COM_CALL(DX(swapChain),10,HRESULT(WINAPI *)(IDXGISwapChain *,BOOL,IDXGIOutput *),FALSE,static_cast<IDXGIOutput *>(nullptr));
-    store_1407206E0(&wndParms);
+    R_UpdateWindowStyle(&wndParms);
     DX(ignoreResize)=false;
 }
 
@@ -482,7 +510,7 @@ void R_CheckAndApplyVidRestart()
             if(aaChanged){
                 DX(needResizeBuffers)=true;
             }
-            store_1407206E0(&wndParms);
+            R_UpdateWindowStyle(&wndParms);
             // IDXGISwapChain::ResizeTarget (slot 14)
             T6_COM_CALL(DX(swapChain),14,HRESULT(WINAPI *)(IDXGISwapChain *,const DXGI_MODE_DESC *),&swapChainDesc.BufferDesc);
             R_SetFullscreenOutput();
@@ -512,7 +540,7 @@ void R_CheckAndApplyVidRestart()
             R_LeaveFullscreen();
             DX(needResizeBuffers)=true;
         }
-        store_1407206E0(&wndParms);
+        R_UpdateWindowStyle(&wndParms);
         if(!modeChanged){
             R_StoreWindowSettings(&wndParms);
             DX(needResizeBuffers)=true;
@@ -525,7 +553,7 @@ void R_CheckAndApplyVidRestart()
         swapChainDesc.BufferDesc.RefreshRate.Denominator=0;
         T6_COM_CALL(DX(swapChain),14,HRESULT(WINAPI *)(IDXGISwapChain *,const DXGI_MODE_DESC *),&swapChainDesc.BufferDesc);
     }else if(monitorChanged){
-        store_1407206E0(&wndParms);
+        R_UpdateWindowStyle(&wndParms);
     }
     if(DX(resolutionCallback)!=nullptr){
         DX(resolutionCallback)(false);
