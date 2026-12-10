@@ -5942,10 +5942,10 @@ CASES.extend([
      "fakes": {"R_Resolve": lambda mu: None, "R_SetRenderTarget": lambda mu: None,
                "RB_FullScreenColoredFilter": _bloom_filter, "RB_SetBloomRemapConstants": _bloom_remap,
                "RB_ResolveTXAA": lambda mu: None, "RB_DepthOfFieldHQ": _bloom_dof, "RB_CreateVisionLut": _bloom_lut,
-               "Dvar_SetVariant": _bloom_set_variant, "store_14075C240": lambda mu: None},
+               "Dvar_SetVariant": _bloom_set_variant, "RB_AdditionalPostFX": lambda mu: None},
      "observe": {"R_Resolve": "xq", "R_SetRenderTarget": "xb", "RB_FullScreenColoredFilter": "qi",
                  "RB_SetBloomRemapConstants": "x", "RB_ResolveTXAA": "q", "RB_DepthOfFieldHQ": "qi",
-                 "RB_CreateVisionLut": "q", "Dvar_SetVariant": "qxi", "store_14075C240": "q"},
+                 "RB_CreateVisionLut": "q", "Dvar_SetVariant": "qxi", "RB_AdditionalPostFX": "q"},
      "inputs": [{"args": [LUT_VIEW], "setup": bloom_setup(**kw)} for kw in (
          {}, {"hq": 1}, {"hq": 1, "hq_type": 8}, {"hq": 0, "hq_type": 8}, {"missing": ("hq",)},
          # r_txaa: on and supported, on and not (it is turned off), by type, unnamed, unregistered
