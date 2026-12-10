@@ -401,6 +401,13 @@ CoDMPServer_PC	0078A2C0	matches	src/universal/mem_largelocal.cpp	LargeLocal::Lar
 CoDMPServer_PC	0078A340	matches	src/universal/mem_largelocal.cpp	LargeLocal::GetBuf; tests/differential/test_mem_largelocal.py
 CoDMPServer_PC	006B2990	matches	src/qcommon/cmd.cpp	Cmd_FindCommand; tests/differential/test_cmd.py
 CoDMPServer_PC	006B29E0	matches	src/qcommon/cmd.cpp	Cmd_AddCommandInternal; tests/differential/test_cmd.py
+CoDMPServer_PC	0042DBA0	matches	src/qcommon/cmd.cpp	Cmd_Argc (cmd.h, cg_consolecmds_mp.cpp's copy); tests/differential/test_cmd.py
+CoDMPServer_PC	0042DC20	matches	src/qcommon/cmd.cpp	Cmd_Argv (cmd.h, cg_consolecmds_mp.cpp's copy); tests/differential/test_cmd.py
+CoDMPServer_PC	006B2710	matches	src/qcommon/cmd.cpp	Cmd_EndTokenizedStringKernel; tests/differential/test_cmd.py
+CoDMPServer_PC	006B2880	matches	src/qcommon/cmd.cpp	Cmd_TokenizeStringNoEval; tests/differential/test_cmd.py
+CoDMPServer_PC	006B2910	matches	src/qcommon/cmd.cpp	Cmd_EndTokenizedString; tests/differential/test_cmd.py
+CoDMPServer_PC	006B2C10	matches	src/qcommon/cmd.cpp	Cmd_ForEach; tests/differential/test_cmd.py
+CoDMPServer_PC	006B2C40	matches	src/qcommon/cmd.cpp	Cmd_ForEach (local client); tests/differential/test_cmd.py
 t6mp_msstore	1404098F0	matches	src/ui/ui_motd.cpp	MOTD_ParseVersion; tests/replay/verify_ui_motd.py
 t6mp_msstore	140409920	matches	src/ui/ui_motd.cpp	MOTD_ParseMOTDVersion; tests/replay/verify_ui_motd.py
 t6mp_msstore	140409960	matches	src/ui/ui_motd.cpp	MOTD_ParseSingleView; tests/replay/verify_ui_motd.py

@@ -168,7 +168,21 @@ struct CmdArgs
 	int totalUsedTextPool;
 };
 
+#ifdef T6_STORE
+// t6mp_msstore: the tokenizer Cmd_TokenizeStringKernel 1403923A0 is passed 0x200 - totalUsedArgvPool ([args + 0x3128]),
+// and its inlined end reads argc at [args + 0xA8 + 4 * nesting] (1401AD860)
+static_assert(__builtin_offsetof(CmdArgs, argc) == 0xA8 && __builtin_offsetof(CmdArgs, argv) == 0xC8, "CmdArgs (Store)");
+static_assert(__builtin_offsetof(CmdArgs, totalUsedArgvPool) == 0x3128, "CmdArgs (Store)");
+#else
+static_assert(__builtin_offsetof(CmdArgs, argc) == 0x84 && __builtin_offsetof(CmdArgs, totalUsedArgvPool) == 0x28E4,
+              "CmdArgs");
+#endif
+
 extern CmdArgs g_cmd_args[2];
+int Cmd_Argc();
+void Cmd_TokenizeStringNoEval(const char *text_in);
+void Cmd_EndTokenizedString();
+void Cmd_ForEach(void (*callback)(const char *));
 
 // collision (cm_trace): per-thread trace state, defined in q_shared.cpp
 struct cbrush_t;
