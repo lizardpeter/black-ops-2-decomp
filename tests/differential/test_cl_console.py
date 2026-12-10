@@ -1441,3 +1441,68 @@ CASES += [
     {"name": "Con_InitClientAssets", "ret": "void", "builds": SERVER, "fakes": DRAW_FAKES, "observe": DRAW_SEEN,
      "inputs": draw_inputs(100, 732)},
 ]
+
+
+# --- The chat line's setup (not in demos; the screen height picks the font size) and its two commands; "\echo"
+# typed into a freshly opened console; and copying the console output out (wrapped or not, cut to the newest
+# maxSize - 1 characters).
+def screen_dimensions(mu):
+    mu.mem_write(arg(mu, 0), struct.pack("<i", 1280))
+    mu.mem_write(arg(mu, 1), struct.pack("<i", L["height"]))
+    mu.mem_write(arg(mu, 2), struct.pack("<f", 1.7777778))
+
+
+CHAT_FAKES = {"Demo_IsPlaying": lambda mu: L["demo"], "CL_GetScreenDimensions": screen_dimensions,
+              "Con_ToggleConsole": lambda mu: None, "Field_AdjustScroll": lambda mu: None}
+CHAT_SEEN = {"Demo_IsPlaying": "", "CL_GetScreenDimensions": "xxxi", "Con_ToggleConsole": "",
+             "Field_AdjustScroll": "iii"}
+
+
+def chat_inputs(n, seed, args):
+    r = random.Random(seed)
+    out = []
+    for _ in range(n):
+        q = {"demo": r.choice([0, 0, 1]), "height": r.choice([480, 768, 769, 1080]),
+             "catcher": r.choice([0, 0x20, 0x21, 8])}
+
+        def setup(w, q=q):
+            L.clear()
+            L.update(q)
+            w.write(CLIENT_UI + 4, struct.pack("<i", q["catcher"]))
+            w.write(PLAYER_KEYS, b"\x5A" * 0x120)
+            w.write(CONSOLE_FIELD, field_bytes("map mp_raid"))
+        out.append({"args": args(r), "setup": setup})
+    return out
+
+
+def copy_inputs(n, seed):
+    r = random.Random(seed)
+    out = []
+    for _ in range(n):
+        size = r.choice([64, 200])
+        p = {"active": r.choice([0, 1, 3]), "size": size, "end": r.randint(0, size - 1),
+             "begin": r.randint(0, size - 1), "first": r.randint(0, 3)}
+        text = bytes(r.randint(0x41, 0x5A) for _ in range(size))
+
+        def setup(w, p=p, text=text):
+            lines, buf = OBJECTS + 0x6D000, OBJECTS + 0x6D400
+            w.write(lines + 0x18 * p["first"] + 4, struct.pack("<i", p["begin"]))
+            w.write(buf, text)
+            w.write(CON + 4, struct.pack("<IIIi", lines, 0, buf, p["size"]))
+            w.write(CON + 4 + 0x24, struct.pack("<iii", p["end"], p["first"], p["active"]))
+            w.write(OBJECTS + 0x6D800, b"\xCC" * 256)
+        out.append({"args": [OBJECTS + 0x6D800, r.choice([1, 2, 16, 64, 256])], "setup": setup})
+    return out
+
+
+CASES += [
+    {"name": "SetupChatField", "ret": "void", "builds": SERVER, "fakes": CHAT_FAKES, "observe": CHAT_SEEN,
+     "inputs": chat_inputs(100, 269, lambda r: [0, r.choice([0, 1, 2]), r.choice([0, 543, 588])])},
+    {"name": "Con_ChatModePublic_f", "ret": "void", "builds": SERVER, "fakes": CHAT_FAKES, "observe": CHAT_SEEN,
+     "inputs": chat_inputs(30, 298, lambda r: [])},
+    {"name": "Con_ChatModeTeam_f", "ret": "void", "builds": SERVER, "fakes": CHAT_FAKES, "observe": CHAT_SEEN,
+     "inputs": chat_inputs(30, 314, lambda r: [])},
+    {"name": "Con_Echo_f", "ret": "void", "builds": SERVER, "fakes": CHAT_FAKES, "observe": CHAT_SEEN,
+     "inputs": chat_inputs(10, 370, lambda r: [])},
+    {"name": "Con_GetTextCopy", "ret": "void", "builds": SERVER, "inputs": copy_inputs(400, 379)},
+]

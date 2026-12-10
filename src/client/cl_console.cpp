@@ -79,7 +79,8 @@ void R_AddCmdDrawConsoleTextPulseFXInternal(const char *textPool, int poolSize, 
 void CL_DrawText(const ScreenPlacement *scrPlace, const char *text, int maxChars, Font_s *font, float x, float y,
                  int horzAlign, int vertAlign, float xScale, float yScale, const vec4_t &color,
                  int style);  // client/cl_scrn.cpp
-bool CL_SplitscreenEnabled();  // client/splitscreen.cpp
+bool CL_SplitscreenEnabled();
+void CL_GetScreenDimensions(int *width, int *height, float *aspect, LocalClientNum_t localClientNum);  // client/splitscreen.cpp
 extern const dvar_t *cg_paused;
 extern const dvar_t *con_MiniConSplitscreenScale;
 extern const dvar_t *con_miniconlines;
@@ -179,6 +180,81 @@ void Con_ToggleConsole()
 	g_consoleField.charHeight = g_console_char_height;
 	g_consoleField.fixedSize = 1;
 	con.outputVisible = false;
+}
+
+// 004F38B0  client/cl_console.cpp:269 (localClientNum in EDI: link-time code generation)
+// Opens the chat line (not in demos): public or team, the given width, 12 high on screens over 768 tall (16
+// otherwise), and toggles the message key catcher.
+void SetupChatField(LocalClientNum_t localClientNum, int teamChat, int widthInPixels)
+{
+	if (Demo_IsPlaying())
+		return;
+	int width;
+	int height;
+	float aspect;
+	CL_GetScreenDimensions(&width, &height, &aspect, LOCAL_CLIENT_0);
+	playerKeys[localClientNum].chat_team = teamChat;
+	field_t *chatField = &playerKeys[localClientNum].chatField;
+	Field_Clear(chatField);
+	chatField->widthInPixels = widthInPixels;
+	chatField->fixedSize = 0;
+	chatField->charHeight = height > 768 ? 12.0f : 16.0f;
+	CL_GetLocalClientUIGlobals(localClientNum)->keyCatchers ^= KEYCATCH_MESSAGE;
+}
+
+// 004F3960  client/cl_console.cpp:298
+void Con_ChatModePublic_f()
+{
+	SetupChatField(LOCAL_CLIENT_0, 0, 588);
+}
+
+// 004F3980  client/cl_console.cpp:314
+void Con_ChatModeTeam_f()
+{
+	SetupChatField(LOCAL_CLIENT_0, 1, 543);
+}
+
+// 004F8E30  client/cl_console.cpp:370
+// Opens the console with "\\echo " typed.
+void Con_Echo_f()
+{
+	Con_ToggleConsole();
+	I_strncpyz(g_consoleField.buffer, "\\echo ", 256);
+	g_consoleField.cursor = (int)strlen(g_consoleField.buffer);
+	Field_AdjustScroll(LOCAL_CLIENT_0, &scrPlaceFull, &g_consoleField);
+}
+
+// 004F39A0  client/cl_console.cpp:379
+// The console output's text, as much of the newest as fits in maxSize (with the terminator).
+void Con_GetTextCopy(char *text, int maxSize)
+{
+	if (!con.consoleWindow.activeLineCount)
+	{
+		*text = 0;
+		return;
+	}
+	const int end = con.consoleWindow.textBufPos;
+	int begin = con.consoleWindow.lines[con.consoleWindow.firstLineIndex].textBufPos;
+	int totalSize = end - begin;
+	if (totalSize < 0)
+		totalSize += con.consoleWindow.textBufSize;
+	if (totalSize > maxSize - 1)
+	{
+		begin += totalSize - maxSize + 1;
+		if (begin > con.consoleWindow.textBufSize)
+			begin -= con.consoleWindow.textBufSize;
+		totalSize = maxSize - 1;
+	}
+	if (begin < end)
+	{
+		memcpy(text, con.consoleWindow.circularTextBuffer + begin, end - begin);
+	}
+	else
+	{
+		memcpy(text, con.consoleWindow.circularTextBuffer + begin, con.consoleWindow.textBufSize - begin);
+		memcpy(text + con.consoleWindow.textBufSize - begin, con.consoleWindow.circularTextBuffer, end);
+	}
+	text[totalSize] = 0;
 }
 
 // 004F3A60  client/cl_console.cpp:418 (msgwnd in EDI: link-time code generation)
