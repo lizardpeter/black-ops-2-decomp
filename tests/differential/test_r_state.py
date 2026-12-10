@@ -5372,3 +5372,99 @@ CASES.extend([
          {"const120": (-2.885390043258667, 1.4426950216293335, 0.5, 0.75)},
      )]},
 ])
+
+
+# ---- gfx_d3d/rb_postfx.cpp: RB_DepthOfFieldHQ (140760FA0) -------------------------------------------------------------
+RENDER_TARGETS = 0x142C3F790        # store_renderTargets (0x20 each)
+
+
+def _dof_equation(mu):
+    """RB_GetSceneDepthOfFieldEquation: an equation made of its float arguments' bits, so each is checked."""
+    sp = mu.reg_read(X.UC_X86_REG_RSP)
+    out, z_near = struct.unpack("<QI4x", bytes(mu.mem_read(sp + 0x28, 16)))
+    a, b, c, d = (mu.reg_read(r) & 0xFFFFFFFF for r in XMM_ARGS)
+    mu.mem_write(out, struct.pack("<4I", a ^ (b >> 1), c, d, z_near))
+
+
+XMM_ARGS = (X.UC_X86_REG_XMM0, X.UC_X86_REG_XMM1, X.UC_X86_REG_XMM2, X.UC_X86_REG_XMM3)
+DOF_DIRTY = B11_BASE + 0x8F00       # set: the faked filter leaves code constant 85 changed, as a real draw can
+
+
+def _dof_filter(mu):
+    if mu.mem_read(DOF_DIRTY, 1)[0]:
+        mu.mem_write(SOURCE_STATE + 0x800 + 16 * 85, struct.pack("<4f", 2.0, 2.0, 2.0, 2.0))
+
+
+def dof_hq_setup(dof=(5.0, 30.0, 10.0, 60.0, 1000.0, 7000.0, 6.0, 1.8), z_near=4.0, size=(1280, 720), txaa=0,
+                 txaa_type=1, txaa_dvar=True, gpus=1, cleared=(), const85=(0.0, 0.0, 1.0, 1.0), flags=0xFFFFFFFF,
+                 dirty=0):
+    """dof: viewModelStart, viewModelEnd, nearStart, nearEnd, farStart, farEnd, nearBlur, farBlur.
+    cleared: the render targets whose multi-GPU clear has already been done."""
+    def setup(w):
+        model = ComModel(LUT_SIGS, dumps=LUT_DUMPS)
+        model.install(w.m)
+        post = bytearray(0x120)
+        post[0:0x20] = struct.pack("<8f", *dof)
+        view = bytearray(0xC70)
+        view[0x138:0x13C] = struct.pack("<f", z_near)
+        view[0x780:0x788] = struct.pack("<Q", w.alloc(bytes(post)))
+        view[0x7C0:0x7C4] = struct.pack("<I", flags)
+        w.write(LUT_VIEW, bytes(view))
+        for target in range(36):
+            width = size[0] >> max(0, target - 28) if target >= 28 else 640 + target
+            height = size[1] >> max(0, target - 28) if target >= 28 else 360 + target
+            w.write(RENDER_TARGETS + 0x20 * target, struct.pack("<QQQHHI", 0x7000 + target, 0x8000 + target,
+                                                                 0x9000 + target, width & 0xFFFF, height & 0xFFFF,
+                                                                 int(target in cleared)))
+        text = w.alloc(str(txaa).encode() + b"\0")
+        write_dvar(w, 0x1427E7188, VID_DVARS, txaa_dvar, txaa_type, text if txaa_type == 8 else txaa)   # r_txaa
+        for index in (85, 107, 120, 121, 122):
+            value = const85 if index == 85 else (9.0, 9.0, 9.0, 9.0)
+            w.write(SOURCE_STATE + 0x800 + 16 * index, struct.pack("<4f", *value))
+            w.write(SOURCE_STATE + 0x18C0 + 2 * index, struct.pack("<H", 0x100 + index))
+        for index in (10, 28, 29, 30):
+            w.write(SOURCE_STATE + 0x1530 + 8 * index, struct.pack("<Q", 0x5A00 + index))   # input.codeImages
+        w.u8(SOURCE_STATE + 0x16E8 + 28, 0x11)                                              # codeImageSamplerStates[28]
+        w.write(SOURCE_STATE + 0x1B50, struct.pack("<B3xii", 7, 11, 22))
+        state = bytearray(0x100)
+        state[0xD0:0xD8] = struct.pack("<Q", model.new("ID3D11DeviceContext"))
+        w.write(0x14091DEF0, struct.pack("<QQ", SOURCE_STATE, w.alloc(bytes(state))))       # gfxCmdBufContext
+        for i, name in enumerate(("downsample", "blur", "final", "final_extra")):
+            w.write((0x142838448, 0x142838458, 0x142838460, 0x142838468)[i], struct.pack("<Q", 0x6000 + 0x10 * i))
+        w.u32(0x14282E52C, gpus)                                                            # dx.gpuCount
+        w.u8(DOF_DIRTY, dirty)
+    return setup
+
+
+CASES.extend([
+    {"name": "RB_DepthOfFieldHQ", "ret": "void", "builds": STORE, "imports": CRT_CONVERT_IMPORTS,
+     "fakes": {"RB_GetSceneDepthOfFieldEquation": _dof_equation, "R_Resolve": lambda mu: None,
+               "R_SetRenderTarget": lambda mu: None, "RB_FullScreenColoredFilter": _dof_filter},
+     "observe": {"RB_GetSceneDepthOfFieldEquation": "", "R_Resolve": "xq", "R_SetRenderTarget": "xb",
+                 "RB_FullScreenColoredFilter": "qi"},
+     "inputs": [{"args": [LUT_VIEW, quality], "setup": dof_hq_setup(**kw)} for quality, kw in (
+         (1, {}), (0, {}), (2, {"flags": 0x40}), (1, {"flags": 0}),
+         # the view model's range: start below 0.1, end not past the start, equal, NaNs
+         (1, {"dof": (0.05, 30.0, 10.0, 60.0, 1000.0, 7000.0, 6.0, 1.8)}),
+         (1, {"dof": (0.05, 0.08, 10.0, 60.0, 1000.0, 7000.0, 6.0, 1.8)}),
+         (1, {"dof": (0.1, 0.1, 10.0, 60.0, 1000.0, 7000.0, 6.0, 1.8)}),
+         (1, {"dof": (40.0, 30.0, 10.0, 60.0, 1000.0, 7000.0, 6.0, 1.8)}),
+         (1, {"dof": (float("nan"), 30.0, 1.0, 2.0, 3.0, 4.0, 6.0, 1.8)}),
+         (1, {"dof": (5.0, float("nan"), 1.0, 2.0, 3.0, 4.0, 6.0, 1.8)}),
+         (1, {"dof": (0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0)}),
+         # blur radii at, under and over the 16 pixel cap, and NaN
+         (0, {"dof": (5.0, 30.0, 10.0, 60.0, 1000.0, 7000.0, 100.0, 50.0)}),
+         (0, {"dof": (5.0, 30.0, 10.0, 60.0, 1000.0, 7000.0, 10.666667, 10.7)}),
+         (0, {"dof": (5.0, 30.0, 10.0, 60.0, 1000.0, 7000.0, float("nan"), -3.0)}),
+         (0, {"size": (3840, 2160)}), (0, {"size": (640, 360)}), (0, {"size": (1, 1)}), (0, {"size": (0, 0)}),
+         (0, {"size": (0xFFFF, 0xFFFF)}), (1, {"z_near": 0.0}),
+         # r_txaa on: no resolve
+         (1, {"txaa": 1}), (1, {"txaa_dvar": False}), (1, {"txaa": 1, "txaa_type": 8}), (1, {"txaa": 0, "txaa_type": 8}),
+         (1, {"txaa": 3, "txaa_type": 6}),
+         # more than one GPU: the clears
+         (1, {"gpus": 2}), (1, {"gpus": 2, "cleared": (30,)}), (1, {"gpus": 2, "cleared": (35,)}),
+         (1, {"gpus": 2, "cleared": (30, 35)}), (1, {"gpus": 2, "cleared": (31, 32, 33)}), (1, {"gpus": 1, "cleared": ()}),
+         (1, {"const85": (1.0, 0.0, 1.0, 1.0)}), (1, {"const85": (0.0, 0.0, 1.0, 0.5)}),
+         (1, {"dirty": 1}), (0, {"dirty": 1, "gpus": 2}),
+     )]},
+])

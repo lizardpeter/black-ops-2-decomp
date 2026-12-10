@@ -715,6 +715,12 @@ const dvar_t *store_vc_LUT = nullptr;
 const dvar_t *store_exp_softclip = nullptr;
 Material *store_createLut2dvMaterial = nullptr;
 void RB_SetVisionSetColorCorrection(const GfxViewInfo *) {}
+const dvar_t *store_r_txaa = nullptr;
+Material *store_dofHqDownsampleMaterial = nullptr;
+Material *store_dofHqBlurMaterial = nullptr;
+Material *store_dofHqFinalMaterial = nullptr;
+Material *store_dofHqFinalExtraMaterial = nullptr;
+void RB_GetSceneDepthOfFieldEquation(float, float, float, float, float *, float) {}
 // rb_query.cpp's sprite helper (not reconstructed; RB_DrawOcclusionQuerySprite is in the file, not replayed here)
 void store_14073FD70(const float *, bool, int, int, unsigned int, float) {}
 GfxConfiguration gfxCfg{};

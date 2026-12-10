@@ -18,8 +18,8 @@ The result is generated into `analysis/t6mp_msstore/d3d/` (`calls.tsv`, `functio
 
 Measured on `t6mp_msstore`:
 
-- **611 call sites in 146 functions.** 119 of the functions are reconstructed in `src/` and verified against the
-  original; 27 are not yet (listed in `functions.tsv` with status `located`).
+- **611 call sites in 146 functions.** 120 of the functions are reconstructed in `src/` and verified against the
+  original; 26 are not yet (listed in `functions.tsv` with status `located`).
 - 117 sites have a receiver the tool can't classify by itself (a view or resource fetched through a local): they are
   listed with `slot<n>` for review, not guessed. Nearly all are in reconstructed functions, whose source names the call.
 - Outside the renderer's own object files (`140710000`-`140780000`) the callers are: four functions at `1404B0E60`-
@@ -183,6 +183,8 @@ extraction and the test take any zone list; `tools/shaders/extract.py`). Those a
    - RB_DrawOcclusionQuerySprite `140740270` (rb_query.cpp, named from the Xbox 360 client's MAP).
    - RB_CreateVisionLut `14075BE80` (rb_postfx.cpp): the frame's colour lookup table rendered into target 45, and
      the soft-clip constants.
+   - RB_DepthOfFieldHQ `140760FA0` (rb_postfx.cpp, PC only): the circle of confusion into target 29, four
+     halvings, the final blur into target 35.
    - R_InitScene `14070C5A0`: the 50 draw surface stages and their lists (the server PDB's GfxScene, now named in
      the Store header).
 

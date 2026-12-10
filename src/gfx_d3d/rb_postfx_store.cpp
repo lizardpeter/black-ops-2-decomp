@@ -24,6 +24,18 @@ static void Store_UpdateCodeConstant(GfxCmdBufSourceState *source,unsigned int c
     }
 }
 
+// With more than one GPU a target that was just bound is cleared the first time, so no frame depends on another GPU's
+// copy of it (inlined after R_SetRenderTarget in these passes).
+static void Store_ClearTargetOnceForMultiGpu(unsigned char target)
+{
+    if(DX(gpuCount)>=2&&*reinterpret_cast<unsigned char *>(&store_renderTargets[target].tail)==0){
+        float zeroColor[4]={0.0f,0.0f,0.0f,0.0f};
+        ID3D11DeviceContext *const device=gfxCmdBufContext.state->prim.device;
+        T6_COM_CALL(device,50,void(WINAPI *)(void *,void *,const float *),store_renderTargets[target].colorView,zeroColor);  // ClearRenderTargetView
+        *reinterpret_cast<unsigned char *>(&store_renderTargets[target].tail)=1;
+    }
+}
+
 // 14075BE80  gfx_d3d/rb_postfx.cpp (Xbox 360 client MAP: RB_CreateVisionLut 82CD1F78)
 // Renders the frame's colour lookup table: two rows of the map's LUT atlas (film's lutA and lutB, or the script's or
 // vc_LUT's choice), blended by film's weights into render target 45, which the final pass then samples. The
@@ -80,13 +92,7 @@ void RB_CreateVisionLut(const GfxViewInfo *viewInfo)
     gfxCmdBufSourceState.renderTargetHeight=store_renderTargets[45].height;
     StoreCmdBufContext context=gfxCmdBufContext;
     R_SetRenderTarget(&context,45);
-    if(DX(gpuCount)>=2&&*reinterpret_cast<unsigned char *>(&store_renderTargets[45].tail)==0){
-        // with more than one GPU the target is cleared the first time, so no frame depends on another GPU's copy
-        float zeroColor[4]={0.0f,0.0f,0.0f,0.0f};
-        ID3D11DeviceContext *const device=gfxCmdBufContext.state->prim.device;
-        T6_COM_CALL(device,50,void(WINAPI *)(void *,void *,const float *),store_renderTargets[45].colorView,zeroColor);  // ClearRenderTargetView
-        *reinterpret_cast<unsigned char *>(&store_renderTargets[45].tail)=1;
-    }
+    Store_ClearTargetOnceForMultiGpu(45);
     Material *const lutMaterial=store_world->lutMaterial;
     Store_UpdateCodeConstant(&gfxCmdBufSourceState,85,0.0f,0.0f,1.0f,1.0f);
     RB_FullScreenColoredFilter(lutMaterial,0xFFFFFFFFu);
@@ -95,5 +101,124 @@ void RB_CreateVisionLut(const GfxViewInfo *viewInfo)
     const float scale=-1.442695f/softClip;
     const float linear=1.0f-softClip;
     Store_UpdateCodeConstant(&gfxCmdBufSourceState,120,scale,-(scale*linear),softClip,linear);
+}
+
+// 1407607E0  gfx_d3d/rb_postfx.cpp (Xbox 360 client MAP: RB_GetSceneDepthOfFieldEquation 82CD35D8)
+void RB_GetSceneDepthOfFieldEquation(float nearStart,float nearEnd,float farStart,float farEnd,float *equation,float zNear);
+extern const dvar_t *store_r_txaa;
+extern Material *store_dofHqDownsampleMaterial;   // the built-in "dof_hq_downsample"
+extern Material *store_dofHqBlurMaterial;         // "dof_hq_blur"
+extern Material *store_dofHqFinalMaterial;        // "dof_hq_final"
+extern Material *store_dofHqFinalExtraMaterial;   // "dof_hq_final_extra"
+
+// The server PDB's GfxDepthOfField, at the start of GfxPostFxInfo
+struct GfxDepthOfField {
+    float viewModelStart;
+    float viewModelEnd;
+    float nearStart;
+    float nearEnd;
+    float farStart;
+    float farEnd;
+    float nearBlur;
+    float farBlur;
+    bool useAltMaterial;
+};
+static_assert(sizeof(GfxDepthOfField)==0x24,"GfxDepthOfField");
+
+// 140760FA0  gfx_d3d/rb_postfx.cpp (name made up; PC only: the dof_hq materials have no console counterpart)
+// The high quality depth of field: the circle of confusion from the scene's and the view model's focus distances
+// into target 29, four halvings of it (targets 30 to 33), and the final blur into target 35. quality 1 is the plain
+// final material, anything else the one with extra taps.
+void RB_DepthOfFieldHQ(GfxViewInfo *viewInfo,int quality)
+{
+    const GfxPostFxInfo *const postFx=static_cast<const GfxPostFxInfo *>(viewInfo->postFxInfo);
+    const GfxDepthOfField *const dof=reinterpret_cast<const GfxDepthOfField *>(postFx->dof);
+    const unsigned short sourceWidth=store_renderTargets[28].width;
+    float equation[4];
+    RB_GetSceneDepthOfFieldEquation(dof->nearStart,dof->nearEnd,dof->farStart,dof->farEnd,equation,viewInfo->viewParms.zNear);
+    // the view model's range: it starts no nearer than 0.1 and must end past its start, or 0 to 0.05 is used
+    float viewModelStart=dof->viewModelStart;
+    float viewModelEnd=dof->viewModelEnd;
+    const float nearest=viewModelStart>=0.1f?viewModelStart:0.1f;
+    if(!(viewModelEnd>nearest)){
+        viewModelEnd=0.05f;
+        viewModelStart=0.0f;
+    }
+    const float height=static_cast<float>(static_cast<int>(store_renderTargets[28].height));
+    ++gfxCmdBufSourceState.constVersions[120];
+    ++gfxCmdBufSourceState.constVersions[121];
+    ++gfxCmdBufSourceState.constVersions[122];
+    gfxCmdBufSourceState.input.consts[121][2]=0.0f;
+    gfxCmdBufSourceState.input.consts[121][3]=0.0f;
+    gfxCmdBufSourceState.input.consts[122][0]=0x1.99999ap-10f/(viewModelStart-viewModelEnd);  // 1 / 640
+    gfxCmdBufSourceState.input.consts[120][0]=equation[0];
+    gfxCmdBufSourceState.input.consts[120][1]=equation[1];
+    gfxCmdBufSourceState.input.consts[120][2]=equation[2];
+    gfxCmdBufSourceState.input.consts[120][3]=equation[3];
+    gfxCmdBufSourceState.input.consts[122][1]=0.984375f;
+    gfxCmdBufSourceState.input.consts[122][2]=viewModelEnd/(viewModelEnd-viewModelStart);
+    // blur radii are in 480ths of the height, and no more than 16 pixels
+    const float blurScale=height*0x1.111112p-9f;
+    const float maxRadius=height*0x1.6c16c2p-7f;  // a 90th of the height
+    const float nearRadius=dof->nearBlur*blurScale;
+    const float farRadius=dof->farBlur*blurScale;
+    gfxCmdBufSourceState.input.consts[122][3]=maxRadius<16.0f?maxRadius:16.0f;
+    gfxCmdBufSourceState.input.consts[121][0]=nearRadius<16.0f?nearRadius:16.0f;
+    gfxCmdBufSourceState.input.consts[121][1]=farRadius<16.0f?farRadius:16.0f;
+    if(!(store_r_txaa!=nullptr&&Dvar_GetBool(store_r_txaa))){
+        StoreCmdBufContext context=gfxCmdBufContext;
+        R_Resolve(&context,store_renderTargets[7].image);
+        gfxCmdBufSourceState.input.codeImages[10]=store_renderTargets[7].image;
+    }
+    gfxCmdBufSourceState.renderTargetWidth=store_renderTargets[29].width;
+    gfxCmdBufSourceState.renderTargetHeight=store_renderTargets[29].height;
+    gfxCmdBufSourceState.viewportBehavior=1;
+    StoreCmdBufContext context=gfxCmdBufContext;
+    R_SetRenderTarget(&context,29);
+    gfxCmdBufSourceState.input.codeImages[28]=store_renderTargets[8].image;
+    gfxCmdBufSourceState.input.codeImages[29]=store_renderTargets[26].image;
+    gfxCmdBufSourceState.input.codeImages[30]=store_renderTargets[7].image;
+    Store_UpdateCodeConstant(&gfxCmdBufSourceState,85,0.0f,0.0f,1.0f,1.0f);
+    RB_FullScreenColoredFilter(store_dofHqBlurMaterial,0xFFFFFFFFu);
+    const float fullWidth=static_cast<float>(static_cast<int>(sourceWidth));
+    float width=fullWidth;
+    float passHeight=height;
+    for(unsigned char pass=0;pass<4;++pass){
+        const unsigned char target=static_cast<unsigned char>(30+pass);
+        context=gfxCmdBufContext;
+        gfxCmdBufSourceState.viewportBehavior=s_viewportBehaviorForRenderTarget[target];
+        gfxCmdBufSourceState.renderTargetWidth=store_renderTargets[target].width;
+        gfxCmdBufSourceState.renderTargetHeight=store_renderTargets[target].height;
+        R_SetRenderTarget(&context,target);
+        // always target 30's clear, whichever of the four is bound (bugs.tsv B0066)
+        Store_ClearTargetOnceForMultiGpu(30);
+        ++gfxCmdBufSourceState.constVersions[107];
+        gfxCmdBufSourceState.input.consts[107][2]=0.0f;
+        gfxCmdBufSourceState.input.codeImages[28]=store_renderTargets[29+pass].image;
+        gfxCmdBufSourceState.input.consts[107][0]=1.0f/width;
+        gfxCmdBufSourceState.input.consts[107][1]=1.0f/passHeight;
+        gfxCmdBufSourceState.input.consts[107][3]=1.0f/static_cast<float>(pass*2+2);
+        Store_UpdateCodeConstant(&gfxCmdBufSourceState,85,0.0f,0.0f,1.0f,1.0f);
+        RB_FullScreenColoredFilter(store_dofHqDownsampleMaterial,0xFFFFFFFFu);
+        width*=0.5f;
+        passHeight*=0.5f;
+    }
+    gfxCmdBufSourceState.renderTargetWidth=store_renderTargets[35].width;
+    gfxCmdBufSourceState.renderTargetHeight=store_renderTargets[35].height;
+    gfxCmdBufSourceState.viewportBehavior=1;
+    context=gfxCmdBufContext;
+    R_SetRenderTarget(&context,35);
+    Store_ClearTargetOnceForMultiGpu(35);
+    ++gfxCmdBufSourceState.constVersions[107];
+    const Material *const finalMaterial=quality==1?store_dofHqFinalMaterial:store_dofHqFinalExtraMaterial;
+    gfxCmdBufSourceState.input.codeImages[28]=store_renderTargets[28].image;
+    gfxCmdBufSourceState.input.codeImageSamplerStates[28]=0x72;
+    gfxCmdBufSourceState.input.consts[107][2]=0.0f;
+    gfxCmdBufSourceState.input.consts[107][3]=0.0f;
+    gfxCmdBufSourceState.input.consts[107][0]=1.0f/fullWidth;
+    gfxCmdBufSourceState.input.consts[107][1]=1.0f/height;
+    Store_UpdateCodeConstant(&gfxCmdBufSourceState,85,0.0f,0.0f,1.0f,1.0f);
+    RB_FullScreenColoredFilter(finalMaterial,0xFFFFFFFFu);
+    viewInfo->sceneComposition.additionalPostFX&=~0x40u;
 }
 #endif
