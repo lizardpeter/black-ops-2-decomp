@@ -84,13 +84,13 @@ Preliminary inventory from the exception directory (`.pdata`): every non-leaf fu
 |---|---:|---|
 | located | 103 | ████████████████████ 100.00% |
 | named | 3,381 | ████████████████████ 99.64% |
-| typed | 24,659 | ██████████████████░░ 87.79% |
-| decompiled | 0 | ░░░░░░░░░░░░░░░░░░░░ 1.35% |
-| compiles | 4 | ░░░░░░░░░░░░░░░░░░░░ 1.35% |
-| matches | 380 | ░░░░░░░░░░░░░░░░░░░░ 1.33% |
+| typed | 24,629 | ██████████████████░░ 87.79% |
+| decompiled | 0 | ░░░░░░░░░░░░░░░░░░░░ 1.45% |
+| compiles | 4 | ░░░░░░░░░░░░░░░░░░░░ 1.45% |
+| matches | 410 | ░░░░░░░░░░░░░░░░░░░░ 1.44% |
 | integrated | 0 | ░░░░░░░░░░░░░░░░░░░░ 0.00% |
 
-28,527 functions known. Reconstructed (decompiled or better): 384.
+28,527 functions known. Reconstructed (decompiled or better): 414.
 
 ## CoDMPServer_s_PC
 
