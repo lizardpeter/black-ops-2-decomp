@@ -37,7 +37,7 @@ function	name	source	status	sites	unclassified	methods
 14071FEA0	R_CreateDeviceInternal	gfx_d3d/r_init.cpp	matches	19	5	Device::CheckMultisampleQualityLevels Device::CreateBuffer Device::QueryInterface Device::Release DeviceContext::PSSetConstantBuffers DeviceContext::Release DeviceContext::VSSetConstantBuffers IUnknown::Releasex5 SwapChain::GetContainingOutput SwapChain::GetFullscreenState
 1407203B0	R_InitHardware	gfx_d3d/r_init.cpp	matches	2	0	Device::CreateDeferredContext DeviceContext::IASetPrimitiveTopology
 140720E00	R_SetFullscreenOutput	gfx_d3d/r_init.cpp	matches	12	4	Device::QueryInterface IUnknown::Releasex5 SwapChain::GetContainingOutput SwapChain::SetFullscreenState
-140721060	R_CheckAndApplyVidRestart	gfx_d3d/r_init.cpp	located	6	0	SwapChain::ResizeTargetx3 SwapChain::SetFullscreenStatex3
+140721060	R_CheckAndApplyVidRestart	gfx_d3d/r_init.cpp	matches	6	0	SwapChain::ResizeTargetx3 SwapChain::SetFullscreenStatex3
 140721860	R_UnloadWorldResources	gfx_d3d/r_init.cpp	located	3	0	Device::Release IUnknown::Releasex2
 1407236E0	R_UI3D_Shutdown	gfx_d3d/r_ui3d.cpp	matches	4	0	IUnknown::Releasex4
 140723D60	RB_UI3D_RenderToTexture	gfx_d3d/r_ui3d.cpp	matches	3	0	DeviceContext::ClearRenderTargetView DeviceContext::RSSetScissorRectsx2

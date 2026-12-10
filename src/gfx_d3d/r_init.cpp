@@ -410,4 +410,126 @@ bool R_InitHardware(const GfxWindowParms *wndParms)
     ++DX(windowCount);
     return true;
 }
+
+// 140721060  gfx_d3d/r_init.cpp (name made up; the render thread's frame 140736950 ends with it)
+// Applies the video settings a vid_restart left latched (r_fullscreen, r_aaSamples, r_mode, r_monitor), on the
+// thread that owns the swap chain: leaves or enters fullscreen, moves to another monitor, resizes the target, and
+// flags the back buffers for resizing. dx.resolutionCallback is told when it is done.
+void R_SetWndParms(GfxWindowParms *wndParms);
+extern const dvar_t *store_r_previousFullscreen;
+
+// r_fullscreen's value, 0 without the dvar (the getter is inlined with its null check everywhere here)
+static int R_FullscreenMode()
+{
+    return r_fullscreen!=nullptr?Dvar_GetInt(r_fullscreen):0;
+}
+
+// Out of exclusive fullscreen, and the window's frame put back for the mode the dvars now ask for. The window's own
+// size messages are ignored meanwhile.
+static void R_LeaveFullscreen()
+{
+    GfxWindowParms wndParms;
+    DX(ignoreResize)=true;
+    R_SetWndParms(&wndParms);
+    wndParms.hwnd=DX(windows)[0].hwnd;
+    // IDXGISwapChain::SetFullscreenState (slot 10); the result is not looked at (bugs.tsv B0059)
+    T6_COM_CALL(DX(swapChain),10,HRESULT(WINAPI *)(IDXGISwapChain *,BOOL,IDXGIOutput *),FALSE,static_cast<IDXGIOutput *>(nullptr));
+    store_1407206E0(&wndParms);
+    DX(ignoreResize)=false;
+}
+
+void R_CheckAndApplyVidRestart()
+{
+    if(!DX(vidRestart)){
+        return;
+    }
+    bool fullscreenChanged=false,modeChanged=false,aaChanged=false,monitorChanged;
+    if(!Dvar_ValuesEqual(static_cast<dvarType_t>(r_fullscreen->type),r_fullscreen->current,r_fullscreen->latched)){
+        if(R_FullscreenMode()!=0){
+            Dvar_SetIntFromSource(store_r_previousFullscreen,R_FullscreenMode(),DVAR_SOURCE_INTERNAL);
+        }
+        Dvar_SetVariant(const_cast<dvar_t *>(r_fullscreen),r_fullscreen->latched,DVAR_SOURCE_INTERNAL);
+        fullscreenChanged=true;
+        if(R_FullscreenMode()==2){
+            // borderless: out of exclusive fullscreen first, and the mode becomes the monitor's own
+            modeChanged=true;
+            R_LeaveFullscreen();
+            R_SetDefaultModeDvar();
+        }
+    }
+    if(!Dvar_ValuesEqual(static_cast<dvarType_t>(r_aaSamples->type),r_aaSamples->current,r_aaSamples->latched)){
+        Dvar_SetVariant(const_cast<dvar_t *>(r_aaSamples),r_aaSamples->latched,DVAR_SOURCE_INTERNAL);
+        aaChanged=true;
+    }
+    if(!Dvar_ValuesEqual(static_cast<dvarType_t>(r_mode->type),r_mode->current,r_mode->latched)){
+        Dvar_SetVariant(const_cast<dvar_t *>(r_mode),r_mode->latched,DVAR_SOURCE_INTERNAL);
+        modeChanged=true;
+    }
+    GfxWindowParms wndParms;
+    DXGI_SWAP_CHAIN_DESC swapChainDesc;
+    if(!Dvar_ValuesEqual(static_cast<dvarType_t>(r_monitor->type),r_monitor->current,r_monitor->latched)){
+        Dvar_SetVariant(const_cast<dvar_t *>(r_monitor),r_monitor->latched,DVAR_SOURCE_INTERNAL);
+        monitorChanged=true;
+        R_SetWndParms(&wndParms);
+        wndParms.hwnd=DX(windows)[0].hwnd;
+        R_SetupSwapChainDesc(&swapChainDesc,&wndParms);
+        if(R_FullscreenMode()==1){
+            // exclusive fullscreen moves to the other monitor: out, a second's wait (bugs.tsv B0060), the window
+            // moved there, and in again on r_monitor's output. Nothing else that changed is applied this time
+            // except the antialiasing flag (bugs.tsv B0061).
+            R_LeaveFullscreen();
+            Sleep(1000);
+            if(aaChanged){
+                DX(needResizeBuffers)=true;
+            }
+            store_1407206E0(&wndParms);
+            // IDXGISwapChain::ResizeTarget (slot 14)
+            T6_COM_CALL(DX(swapChain),14,HRESULT(WINAPI *)(IDXGISwapChain *,const DXGI_MODE_DESC *),&swapChainDesc.BufferDesc);
+            R_SetFullscreenOutput();
+            T6_COM_CALL(DX(swapChain),14,HRESULT(WINAPI *)(IDXGISwapChain *,const DXGI_MODE_DESC *),&swapChainDesc.BufferDesc);
+            if(DX(resolutionCallback)!=nullptr){
+                DX(resolutionCallback)(false);
+            }
+            DX(vidRestart)=false;
+            return;
+        }
+    }else{
+        R_SetWndParms(&wndParms);
+        wndParms.hwnd=DX(windows)[0].hwnd;
+        R_SetupSwapChainDesc(&swapChainDesc,&wndParms);
+        monitorChanged=false;
+    }
+    if(aaChanged){
+        DX(needResizeBuffers)=true;
+    }
+    if(modeChanged){
+        T6_COM_CALL(DX(swapChain),14,HRESULT(WINAPI *)(IDXGISwapChain *,const DXGI_MODE_DESC *),&swapChainDesc.BufferDesc);
+    }
+    if(fullscreenChanged){
+        if(R_FullscreenMode()==1){
+            R_SetFullscreenOutput();
+        }else{
+            R_LeaveFullscreen();
+            DX(needResizeBuffers)=true;
+        }
+        store_1407206E0(&wndParms);
+        if(!modeChanged){
+            R_StoreWindowSettings(&wndParms);
+            DX(needResizeBuffers)=true;
+            if(DX(resolutionCallback)!=nullptr){
+                DX(resolutionCallback)(true);
+            }
+        }
+        // again with no refresh rate, as DXGI asks after a fullscreen switch
+        swapChainDesc.BufferDesc.RefreshRate.Numerator=0;
+        swapChainDesc.BufferDesc.RefreshRate.Denominator=0;
+        T6_COM_CALL(DX(swapChain),14,HRESULT(WINAPI *)(IDXGISwapChain *,const DXGI_MODE_DESC *),&swapChainDesc.BufferDesc);
+    }else if(monitorChanged){
+        store_1407206E0(&wndParms);
+    }
+    if(DX(resolutionCallback)!=nullptr){
+        DX(resolutionCallback)(false);
+    }
+    DX(vidRestart)=false;
+}
 #endif

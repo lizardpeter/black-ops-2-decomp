@@ -5007,3 +5007,120 @@ CASES.extend([
                 for kw in ({}, {"seed": 0x1234567}, {"constant": 16384}, {"constant": 16385}, {"constant": 16383},
                            {"constant": 8000})]},
 ])
+
+
+# ---- gfx_d3d/r_init.cpp: R_CheckAndApplyVidRestart (140721060) -------------------------------------------------------
+VID_DVARS = B11_BASE + 0x8000   # r_fullscreen, r_aaSamples, r_mode, r_monitor, r_previousFullscreen (0x80 each)
+VID_LOG = B11_BASE + 0x8400     # the window parms each faked store_1407206E0 / R_StoreWindowSettings was given
+VID_SLOTS = {"fullscreen": 0x1427E7230, "aa": 0x1427E7158, "mode": 0x1427E6F98, "monitor": 0x1427E6FF0}
+VID_SIGS = {("IDXGISwapChain", 10 * 8): "ip", ("IDXGISwapChain", 14 * 8): "p"}
+VID_DUMPS = {("IDXGISwapChain", 14 * 8): {0: 0x1C}}   # the DXGI_MODE_DESC ResizeTarget is given
+_vid = {}
+
+
+def _vid_value(mu, dtype, va):
+    """A DvarValue as the comparison sees it: the string's text, or the value's bytes."""
+    if dtype == 8:
+        return _vid["m"].read_cstr(struct.unpack("<Q", bytes(mu.mem_read(va, 8)))[0])
+    return bytes(mu.mem_read(va, 1 if dtype == 1 else 4))
+
+
+def _vid_values_equal(mu):
+    dtype = mu.reg_read(X.UC_X86_REG_RCX) & 0xFFFFFFFF
+    return int(_vid_value(mu, dtype, mu.reg_read(X.UC_X86_REG_RDX)) == _vid_value(mu, dtype, mu.reg_read(X.UC_X86_REG_R8)))
+
+
+def _vid_set_variant(mu):
+    """The latched value becomes the current one (what the rest of the function then reads)."""
+    _vid["m"].program_write(mu.reg_read(X.UC_X86_REG_RCX) + 0x20, bytes(mu.mem_read(mu.reg_read(X.UC_X86_REG_RDX), 16)))
+
+
+def _vid_set_wnd_parms(mu):
+    """Window parms that depend on the dvars' current values and on how many times it was asked, so a call out of
+    order shows; the hwnd is left for the function to fill."""
+    _vid["parms"] += 1
+    values = b"".join(bytes(mu.mem_read(VID_DVARS + 0x80 * i + 0x20, 4)) for i in range(4))
+    mu.mem_write(mu.reg_read(X.UC_X86_REG_RCX), struct.pack("<Qi", 0x5A5A5A5A5A5A5A5A, _vid["parms"]) + bytes(4) + values + bytes(8))
+
+
+def _vid_swap_chain_desc(mu):
+    import hashlib
+    parms = bytes(mu.mem_read(mu.reg_read(X.UC_X86_REG_RDX), 0x28))
+    mu.mem_write(mu.reg_read(X.UC_X86_REG_RCX), (hashlib.sha256(parms).digest() * 3)[:0x48])
+
+
+def _vid_log_parms(tag):
+    def fake(mu):
+        parms = bytes(mu.mem_read(mu.reg_read(X.UC_X86_REG_RCX), 0x28))
+        state = bytes(mu.mem_read(0x1427F2204, 4))   # dx.vidRestart, needResizeBuffers, doResizeBuffers, ignoreResize
+        _vid["m"].program_write(VID_LOG + 0x30 * _vid["log"], bytes([tag]) + state + bytes(3) + parms)
+        _vid["log"] += 1
+    return fake
+
+
+def vid_restart_setup(fullscreen=(0, 0), aa=(1, 1), mode=(3, 3), monitor=(1, 1), fullscreen_type=6, pending=True,
+                      callback=True, need_resize=0):
+    """Each dvar as (current, latched). fullscreen_type: r_fullscreen's type, for the inlined getter's branches
+    (1 bool, 2 float, 6 and 7 integers, 8 a string holding the number)."""
+    def setup(w):
+        _vid.update(m=w.m, log=0, parms=0)
+        model = ComModel(VID_SIGS, dumps=VID_DUMPS)
+        model.install(w.m)
+        for i, (name, pair) in enumerate((("fullscreen", fullscreen), ("aa", aa), ("mode", mode), ("monitor", monitor))):
+            obj = VID_DVARS + 0x80 * i
+            dtype = fullscreen_type if name == "fullscreen" else 6
+            for offset, value in zip((0x20, 0x30), pair):
+                if dtype == 8:
+                    value = w.alloc(str(value).encode() + b"\0")
+                if offset == 0x20:
+                    write_dvar(w, VID_SLOTS[name], obj, True, dtype, value)
+                elif dtype == 2:
+                    w.write(obj + offset, struct.pack("<f", float(value)) + bytes(12))
+                else:
+                    w.write(obj + offset, struct.pack("<Q", value) + bytes(8))
+        write_dvar(w, 0x1427E7280, VID_DVARS + 0x200, True, 6, 0)          # store_r_previousFullscreen
+        w.u8(0x1427F2204, int(pending))                                    # dx.vidRestart
+        w.u8(0x1427F2205, need_resize)                                     # dx.needResizeBuffers
+        w.u8(0x1427F2207, 0)                                               # dx.ignoreResize
+        w.write(0x14282E558, struct.pack("<Q", 0x11112222))                # dx.windows[0].hwnd
+        w.write(0x14282E578, struct.pack("<Q", model.new("IDXGISwapChain")))  # dx.swapChain
+        w.write(0x14282E530, struct.pack("<Q", 0x140215300 if callback else 0))  # dx.resolutionCallback (a faked function)
+        w.write(VID_LOG, bytes(0x30 * 8))
+    return setup
+
+
+CASES.extend([
+    {"name": "R_CheckAndApplyVidRestart", "ret": "void", "builds": STORE,
+     "imports": dict(CRT_CONVERT_IMPORTS, **{"kernel32.dll!Sleep": (lambda m, mu: None, 1)}),
+     "fakes": {"Dvar_ValuesEqual": _vid_values_equal, "Dvar_SetVariant": _vid_set_variant,
+               "Dvar_SetIntFromSource": lambda mu: None, "R_SetWndParms": _vid_set_wnd_parms,
+               "R_SetupSwapChainDesc": _vid_swap_chain_desc, "store_1407206E0": _vid_log_parms(1),
+               "R_StoreWindowSettings": _vid_log_parms(2), "R_SetFullscreenOutput": lambda mu: None,
+               "R_SetDefaultModeDvar": lambda mu: None, "store_140215300": lambda mu: None},
+     "observe": {"Dvar_ValuesEqual": "i", "Dvar_SetVariant": "q", "Dvar_SetIntFromSource": "qii",
+                 "R_SetWndParms": "", "R_SetupSwapChainDesc": "", "store_1407206E0": "", "R_StoreWindowSettings": "",
+                 "R_SetFullscreenOutput": "", "R_SetDefaultModeDvar": "", "store_140215300": "b"},
+     "inputs": [{"args": [], "setup": vid_restart_setup(**kw)} for kw in (
+         {"pending": False, "fullscreen": (0, 1)},                      # nothing asked for
+         {},                                                            # asked for, nothing changed
+         {"callback": False},
+         {"fullscreen": (0, 2)}, {"fullscreen": (1, 2)}, {"fullscreen": (1, 2), "callback": False},
+         {"fullscreen": (0, 1)}, {"fullscreen": (2, 1)}, {"fullscreen": (1, 0)}, {"fullscreen": (2, 0)},
+         {"fullscreen": (1, 0), "callback": False}, {"fullscreen": (0, 1), "mode": (3, 5)},
+         {"fullscreen": (1, 0), "mode": (3, 5), "aa": (1, 4)},
+         {"aa": (1, 4)}, {"aa": (1, 4), "need_resize": 1}, {"mode": (3, 5)}, {"mode": (3, 5), "aa": (4, 1)},
+         {"monitor": (1, 2)},                                           # windowed: the window is moved
+         {"monitor": (1, 2), "fullscreen": (2, 2)},
+         {"monitor": (1, 2), "fullscreen": (1, 1)},                     # exclusive fullscreen: out, moved, in again
+         {"monitor": (1, 2), "fullscreen": (1, 1), "aa": (1, 4)},
+         {"monitor": (1, 2), "fullscreen": (1, 1), "need_resize": 1, "callback": False},
+         {"monitor": (1, 2), "fullscreen": (0, 1)}, {"monitor": (1, 2), "fullscreen": (1, 0)},
+         {"monitor": (1, 2), "fullscreen": (1, 2), "mode": (3, 5)},
+         {"monitor": (2, 1), "fullscreen": (0, 1), "mode": (3, 5), "aa": (1, 2)},
+         # r_fullscreen as the other dvar types the inlined getter handles
+         *[{"fullscreen": pair, "fullscreen_type": t, "monitor": mon}
+           for t in (7, 2, 8) for pair in ((1, 0), (0, 1), (1, 2), (2, 1)) for mon in ((1, 1), (1, 2))],
+         *[{"fullscreen": pair, "fullscreen_type": 1, "monitor": mon}
+           for pair in ((1, 0), (0, 1), (1, 1)) for mon in ((1, 1), (1, 2))],
+     )]},
+])
