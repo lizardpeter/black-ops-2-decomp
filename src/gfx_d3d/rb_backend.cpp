@@ -35,7 +35,7 @@ extern "C" int __cdecl NvAPI_Stereo_SetConvergence(void *stereoHandle, float new
 // Store only (names made up): what the Store revision adds around the present (not yet read)
 void WebM_Capture_Frame();
 void store_1407362F0();
-void store_140487390();
+void WebM_FrameAllAutoFrames();
 extern bool store_1421E2467;
 extern bool store_14421181E;
 // While this is set (it also stops the mouse turning the view: cl_input.cpp), the frame is copied out instead of
@@ -77,7 +77,7 @@ void RB_SwapBuffers()
 		IDXGISwapChain *swapChain = DX(windows)[DX(targetWindowIndex)].swapChain;
 		IDXGISwapChain_Present(swapChain, Dvar_GetBool(r_vsync) || Dvar_GetBool(r_loadingScreen) ? 1 : 0, 0);
 	}
-	store_140487390();
+	WebM_FrameAllAutoFrames();
 #else
 	assertftext_at(7161, (DX(targetWindowIndex) >= 0 && DX(targetWindowIndex) < DX(windowCount)),
 	               "(dx.targetWindowIndex >= 0 && dx.targetWindowIndex < dx.windowCount)",

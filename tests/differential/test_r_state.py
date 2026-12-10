@@ -6949,3 +6949,290 @@ CASES.extend([
          {"unpaced": 1, "skip": 1, "interval": 2, "seen": 1, "frame_count": 0},
      )]},
 ])
+
+
+# ---- WebM/vp8dec_webm.cpp: WebM_UpdateImageTexture (1404869E0), WebM_Frame (140486D00), WebM_FrameAllAutoFrames
+# (140487390), WebM_Clear (1404879E0) ------------------------------------------------------------------------------
+PLAY_BASE = OBJECTS + 0x120000
+PLAY_IMAGE = PLAY_BASE               # a GfxImage (0x68 bytes)
+PLAY_PLAYBACK = PLAY_BASE + 0x1000   # a webmPlayback (0xE9F8 bytes)
+PLAY_FRAMES = PLAY_BASE + 0x10000    # webmFrame entries, 0x40 apart
+PLAY_PIXELS = PLAY_BASE + 0x11000    # each frame's planes, 0x400 apart
+PLAY_MAPPED = PLAY_BASE + 0x14000    # what Map hands out (compared memory)
+PLAY_LOG = PLAY_BASE + 0x1F000       # the imports' and callbacks' log, in order (compared memory)
+PLAY_SIGS = {("ID3D11Device", 5 * 8): "ppp", ("ID3D11Device", 7 * 8): "ppp",
+             ("ID3D11DeviceContext", 14 * 8): "piiip", ("ID3D11DeviceContext", 15 * 8): "pi",
+             ("ID3D11View", 7 * 8): "p", ("ID3D11View", 2 * 8): "", ("ID3D11Resource", 10 * 8): "p",
+             ("ID3D11Resource", 2 * 8): ""}
+PLAY_DUMPS = {("ID3D11Device", 5 * 8): {0: 0x2c}, ("ID3D11Device", 7 * 8): {1: 0x18}}
+_play = {}
+
+
+def _play_log(tag, value=0):
+    n = _play["log"]
+    _play["log"] = n + 1
+    _play["m"].program_write(PLAY_LOG + 0x10 * (n % 0x100), tag + struct.pack("<IQ", n, value & ((1 << 64) - 1)))
+
+
+def _play_import(tag):
+    def model(m, mu):
+        _play_log(tag, mu.reg_read(X.UC_X86_REG_RCX))
+        if tag == b"SLEP":
+            _play["sleeps"] += 1
+            if _play["sleeps"] >= _play["sleeps_until_free"]:
+                for va in _play["free_on_sleep"]:
+                    m.program_write(va, bytes(4))
+                for va in _play.get("free_lock", ()):
+                    m.program_write(va, bytes(8))
+        if tag == b"LEAV":
+            for va in _play.get("contend_on_leave", ()):
+                m.program_write(va, struct.pack("<i", 1))
+        mu.reg_write(X.UC_X86_REG_RAX, 0)
+    return model
+
+
+PLAY_IMPORTS = {"kernel32.dll!Sleep": (_play_import(b"SLEP"), 1),
+                "kernel32.dll!EnterCriticalSection": (_play_import(b"ENTR"), 1),
+                "kernel32.dll!LeaveCriticalSection": (_play_import(b"LEAV"), 1)}
+
+
+def _play_counter(mu):
+    n = _play["ticks"]
+    _play["ticks"] = n + 1
+    ticks = _play["tick_values"]
+    return ticks[min(n, len(ticks) - 1)]
+
+
+def _play_time_callback(mu):
+    _play_log(b"TIME", mu.reg_read(X.UC_X86_REG_RCX))
+    n = _play["callback_times"]
+    _play["callback_index"] += 1
+    return n[min(_play["callback_index"] - 1, len(n) - 1)]
+
+
+def _play_clip_callback(mu):
+    _play_log(b"CLIP", mu.reg_read(X.UC_X86_REG_RDX))
+
+
+def play_model(w, desc=None, map_hr=0, pitch=16):
+    """The image's view, its texture (GetDesc reports desc: (cpu flags, width, height), or the image's own size with
+    CPU write access), the device's creates and the context's Map / Unmap."""
+    model = ComModel(PLAY_SIGS, dumps=PLAY_DUMPS)
+    model.install(w.m)
+
+    def get_desc(call):
+        if desc is None:
+            width, height = struct.unpack("<HH", bytes(call.mu.mem_read(PLAY_IMAGE + 0x18, 4)))
+            cpu = 0x10000
+        else:
+            cpu, width, height = desc
+        call.write(call.arg(0), struct.pack("<11I", width, height, 1, 1, 0x41, 1, 0, 2, 8, cpu, 0))
+        return None
+    model.results[("ID3D11View", 7 * 8)] = lambda call: (call.out_object(0, "ID3D11Resource"), 0)[1]
+    model.results[("ID3D11Resource", 10 * 8)] = get_desc
+    model.results[("ID3D11Device", 5 * 8)] = lambda call: (call.out_object(2, "ID3D11Resource"), 0)[1]
+    model.results[("ID3D11Device", 7 * 8)] = lambda call: (call.out_object(2, "ID3D11View"), 0)[1]
+    model.results[("ID3D11DeviceContext", 14 * 8)] = lambda call: (
+        call.write(call.arg(4), struct.pack("<QII", PLAY_MAPPED, pitch, 0)), map_hr)[1]
+    w.write(DX_VA + 0x8, struct.pack("<Q", model.new("ID3D11Device")))
+    w.write(DX_VA + 0x10, struct.pack("<Q", model.new("ID3D11DeviceContext")))
+    return model
+
+
+def _play_reset(w, sleeps_until_free=1, free_on_sleep=(), ticks=(1000,), callback_times=(0,)):
+    _play.update(m=w.m, log=0, sleeps=0, sleeps_until_free=sleeps_until_free, free_on_sleep=list(free_on_sleep),
+                 ticks=0, tick_values=list(ticks), callback_times=list(callback_times), callback_index=0)
+    w.write(PLAY_LOG, bytes(0x1000))
+    w.write(PLAY_MAPPED, bytes((i * 29 + 3) & 0xFF for i in range(0x800)))
+
+
+def play_image(w, model, width=12, height=4, view=True):
+    w.write(PLAY_IMAGE, bytes(0x68))
+    if view:
+        w.write(PLAY_IMAGE, struct.pack("<Q", model.new("ID3D11View")))
+    w.write(PLAY_IMAGE + 0x18, struct.pack("<HH", width & 0xFFFF, height & 0xFFFF))
+
+
+CASES.extend([
+    {"name": "WebM_UpdateImageTexture", "ret": "void", "builds": STORE, "imports": PLAY_IMPORTS,
+     "inputs": [{"args": [PLAY_IMAGE if kw.get("image", True) else 0],
+                 "setup": (lambda kw: lambda w: (_play_reset(w), play_image(
+                     w, play_model(w, desc=kw.get("desc")), width=kw.get("width", 12), height=kw.get("height", 4),
+                     view=kw.get("view", True))))(kw)} for kw in (
+         {}, {"image": False}, {"view": False}, {"desc": (0, 12, 4)}, {"desc": (0x10000, 11, 4)},
+         {"desc": (0x10000, 12, 5)}, {"desc": (0x30000, 12, 4)}, {"desc": (0x10000, 0, 0)}, {"width": 0, "height": 0},
+         {"width": 0xFFFF, "height": 0x8001, "desc": (0x10000, 0xFFFF, 0x8001)}, {"width": 0xFFFF, "height": 2},
+     )]},
+])
+
+
+def play_frame_setup(frames=((10, True),), stopped=0, playing=1, last_frame=-1, frame_num=3, image=True, clip=0,
+                     start=900, fixed=0, desired=0, tolerance=0, time_callback=False, clip_callback=False,
+                     shown=0, free=1, decoded_count=5, frame_time=0.5, ticks=(1000,), callback_times=(0,), width=8,
+                     height=4, stride=10, pitch=16, desc=None, contended=False, ticks_per_ms=1.0, map_hr=0,
+                     no_queue=False, write_held=False, contend_on_leave=False, write_on_leave=False):
+    """frames: (time ms, has pixels[, clip[, width, height, stride]]) oldest first. shown / free: how many entries
+    the shown and free lists start with."""
+    def setup(w):
+        _play_reset(w, sleeps_until_free=2, free_on_sleep=(PLAY_PLAYBACK + 0xE9EC,) if contended else (),
+                    ticks=ticks, callback_times=callback_times)
+        _play.update(free_lock=(PLAY_PLAYBACK + 0xE9EC,) if write_held or contend_on_leave or write_on_leave else (),
+                     contend_on_leave=((PLAY_PLAYBACK + 0xE9EC,) if contend_on_leave else ())
+                     + ((PLAY_PLAYBACK + 0xE9F0,) if write_on_leave else ()))
+        model = play_model(w, desc=desc, map_hr=map_hr, pitch=pitch)
+        play_image(w, model, width=6, height=2)
+        w.write(PLAY_PIXELS, bytes((i * 7 + 1) & 0xFF for i in range(0x2000)))
+        w.write(PLAY_FRAMES, bytes(0x1000))
+        pb = bytearray(0xE9F8)
+        pb[8:16] = b"movie\0\0\0"
+        pb[0x2845] = stopped
+        pb[0x2846] = playing
+        struct.pack_into("<i", pb, 0x2848, last_frame)
+        pb[0x284D] = 0x5A
+        struct.pack_into("<Q", pb, 0x28C8, PLAY_IMAGE if image else 0)
+        struct.pack_into("<q", pb, 0x28D8, fixed)
+        struct.pack_into("<i", pb, 0x28EC, clip)
+        struct.pack_into("<q", pb, 0x28F0, start)
+        struct.pack_into("<q", pb, 0x28F8, -7)
+        struct.pack_into("<i", pb, 0x2918, decoded_count)
+        struct.pack_into("<f", pb, 0x291C, frame_time)
+        struct.pack_into("<i", pb, 0x2924, frame_num)
+        struct.pack_into("<q", pb, 0x2928, desired)
+        struct.pack_into("<q", pb, 0x2930, tolerance)
+        struct.pack_into("<Q", pb, 0x2938, 0x1404B0F70 if time_callback else 0)   # faked: WebM_Capture_Init
+        struct.pack_into("<Q", pb, 0x2940, 0x1404B15A0 if clip_callback else 0)   # faked: Sys_SetWebMStreamingEvent
+        struct.pack_into("<ii", pb, 0xE9EC, 1 if contended else 0, 1 if write_held else 0)
+        entry = 0
+
+        def new_entry():
+            nonlocal entry
+            va = PLAY_FRAMES + 0x40 * entry
+            entry += 1
+            return va
+        chain = []
+        for spec in frames:
+            t, pixels = spec[0], spec[1]
+            fclip = spec[2] if len(spec) > 2 else clip
+            fw, fh, fs = spec[3:6] if len(spec) > 3 else (width, height, stride)
+            va = new_entry()
+            px = PLAY_PIXELS + 0x400 * (len(chain) % 8) if pixels else 0
+            chain.append((va, struct.pack("<qQiiiiii", t, px, 0x100, 0x180, fs, fw, fh, fclip)))
+        for i, (va, body) in enumerate(chain):
+            nxt = chain[i + 1][0] if i + 1 < len(chain) else 0
+            w.write(va, struct.pack("<Q", nxt) + body)
+        struct.pack_into("<Q", pb, 0x2900, 0 if no_queue else (chain[0][0] if chain else 0))
+
+        def make_list(n):
+            vas = [new_entry() for _ in range(n)]
+            for i, va in enumerate(vas):
+                w.write(va, struct.pack("<Q", vas[i + 1] if i + 1 < n else 0) + struct.pack("<q", 1000 + i))
+            return vas[0] if vas else 0
+        struct.pack_into("<Q", pb, 0x2908, make_list(free))
+        struct.pack_into("<Q", pb, 0x2910, make_list(shown))
+        w.write(PLAY_PLAYBACK, bytes(pb))
+        w.write(0x140A4A5C0, struct.pack("<f", ticks_per_ms))
+        w.write(0x1421E1F28, struct.pack("<Q", 0x4EA9))
+    return setup
+
+
+PLAY_FAKES = {"Sys_PerformanceCounter": _play_counter, "WebM_Capture_Init": _play_time_callback,
+              "Sys_SetWebMStreamingEvent": _play_clip_callback}
+
+CASES.extend([
+    {"name": "WebM_Frame", "ret": "bool", "builds": STORE, "imports": PLAY_IMPORTS, "fakes": PLAY_FAKES,
+     "inputs": [{"args": [PLAY_PLAYBACK], "setup": play_frame_setup(**kw)} for kw in (
+         {}, {"stopped": 1}, {"stopped": 1, "playing": 0}, {"stopped": 1, "playing": 0, "start": 0},
+         {"playing": 0}, {"playing": 0, "start": 0}, {"playing": 0, "frame_time": -2.75},
+         {"last_frame": 3}, {"image": False}, {"no_queue": True}, {"frames": ()},
+         {"frames": ((10, False),)}, {"frames": ((10, False), (20, True), (30, False))},
+         {"frames": ((10, True), (20, True))}, {"frames": ((10, True), (20, True), (30, True))},
+         {"frames": ((10, True), (20, True), (30, True)), "shown": 1},
+         {"frames": ((10, True), (20, True), (30, True)), "shown": 2},
+         {"frames": ((10, True),), "shown": 1}, {"frames": ((10, True),), "shown": 2},
+         {"frames": ((10, True), (20, True)), "shown": 2, "free": 0},
+         {"frames": ((10, True), (200, True))}, {"start": 0}, {"start": 0, "frames": ((10, True), (200, True))},
+         {"frames": ((5000, True),), "start": 0, "ticks": (100,)},
+         {"start": 100, "ticks": (9000,)}, {"start": 100, "ticks": (9000,), "frames": ((10, True), (20, True))},
+         {"start": 100, "ticks": (5011,)}, {"start": 100, "ticks": (5010,)},
+         {"fixed": 15}, {"fixed": 5}, {"fixed": 9000, "start": 100},
+         {"desired": 15, "tolerance": 100}, {"desired": 15, "tolerance": 100, "start": 0},
+         {"desired": 15, "tolerance": 5}, {"desired": 5, "tolerance": 1000, "start": 990},
+         {"desired": 5000, "tolerance": 10, "ticks": (9000,)}, {"desired": -50, "tolerance": 0},
+         {"time_callback": True, "callback_times": (50,)}, {"time_callback": True, "callback_times": (5,)},
+         {"time_callback": True, "callback_times": (5000, 6000), "frames": ((10, True), (20, True))},
+         {"time_callback": True, "desired": 15, "tolerance": 3, "callback_times": (40,)},
+         {"last_frame": 4, "frames": ((500, True), (600, True))}, {"last_frame": 5, "frames": ((500, True), (600, True))},
+         {"last_frame": 0, "frames": ((10, True), (20, True))},
+         {"frames": ((10, True, 1),)}, {"frames": ((10, True, 1),), "clip_callback": True},
+         {"frames": ((10, True, 0), (20, True, 2), (30, True, 2)), "clip_callback": True},
+         {"frames": ((10, True, 1), (2000, True, 1)), "clip_callback": True, "start": 100},
+         {"frames": ((10, True, 0, 7, 5, 9),)}, {"frames": ((10, True, 0, 2, 2, 2),)},
+         {"frames": ((10, True, 0, 1, 1, 1),)}, {"frames": ((10, True, 0, 0, 0, 4),)},
+         {"frames": ((10, True, 0, 16, 6, 20),), "pitch": 24}, {"frames": ((10, True, 0, 9, 3, -9),)},
+         {"frames": ((10, True, 0, 8, 4, 10),), "pitch": 64}, {"desc": (0, 6, 2)},
+         {"desc": (0x10000, 12, 4), "frames": ((10, True), (20, True, 0, 4, 2, 4))},
+         {"contended": True}, {"contended": True, "frames": ((10, False),)}, {"ticks_per_ms": 10.0, "ticks": (10000,)},
+         {"ticks_per_ms": 1.5, "ticks": (2000,)},
+         {"write_held": True}, {"write_held": True, "frames": ((10, False), (20, True))}, {"contend_on_leave": True},
+         {"contend_on_leave": True, "frames": ((10, True), (20, True))},
+         {"write_on_leave": True}, {"write_on_leave": True, "frames": ((10, True), (20, False), (30, True))}, {"ticks": (1 << 40,)}, {"map_hr": -1},
+     )]},
+])
+
+
+def play_all_setup(camera=True, pixels=True, image=True, frames=3, width=4, height=3, map_hr=0, playbacks=(0, 1),
+                   writer=False, pitch=64):
+    """playbacks: each one's manualFrames byte, in list order."""
+    def setup(w):
+        _play_reset(w, sleeps_until_free=2, free_on_sleep=(0x1441FC3C4,) if writer else ())
+        model = play_model(w, map_hr=map_hr, pitch=pitch)
+        play_image(w, model, width=width, height=height)
+        w.write(PLAY_PIXELS, bytes((i * 13 + 5) & 0xFF for i in range(0x400)))
+        w.write(PLAY_FRAMES, bytes(0x100))
+        w.u32(PLAY_FRAMES + 0x48, frames & 0xFFFFFFFF)
+        w.write(0x1441FC9E8, struct.pack("<QQQ", PLAY_FRAMES if camera else 0, PLAY_PIXELS if pixels else 0,
+                                         PLAY_IMAGE if image else 0))
+        w.write(0x1441FC3C0, struct.pack("<ii", 0, 1 if writer else 0))
+        head = 0
+        for i, manual in reversed(list(enumerate(playbacks))):
+            va = PLAY_PLAYBACK + 0x10 * i
+            w.write(va, struct.pack("<Q", head))
+            head = va
+        for i, manual in enumerate(playbacks):     # each playback's +0x284D, in a buffer large enough
+            w.u8(PLAY_PLAYBACK + 0x10 * i + 0x284D, manual)
+        w.write(0x1441FC3D0, struct.pack("<Q", head))
+        w.write(0x1421E1F28, struct.pack("<Q", 0x4EA9))
+    return setup
+
+
+CASES.extend([
+    {"name": "WebM_FrameAllAutoFrames", "ret": "void", "builds": STORE, "imports": PLAY_IMPORTS,
+     "fakes": {"WebM_Frame": lambda mu: 0}, "observe": {"WebM_Frame": "q"},
+     "inputs": [{"args": [], "setup": play_all_setup(**kw)} for kw in (
+         {}, {"camera": False}, {"pixels": False}, {"image": False}, {"frames": 0}, {"frames": -1}, {"map_hr": -1},
+         {"width": 1, "height": 1}, {"width": 5, "height": 2}, {"width": 0, "height": 3}, {"width": 3, "height": 0},
+         {"playbacks": ()}, {"playbacks": (1, 1)}, {"playbacks": (0, 0, 0)}, {"playbacks": (1, 0, 1)},
+         {"writer": True}, {"writer": True, "camera": False},
+     )]},
+])
+
+
+def play_clear_setup(image=True, view=True, width=12, height=4, map_hr=0, desc=None, pitch=16):
+    def setup(w):
+        _play_reset(w)
+        model = play_model(w, desc=desc, map_hr=map_hr, pitch=pitch)
+        play_image(w, model, width=width, height=height, view=view)
+    return setup
+
+
+CASES.extend([
+    {"name": "WebM_Clear", "ret": "void", "builds": STORE, "imports": PLAY_IMPORTS,
+     "inputs": [{"args": [PLAY_IMAGE if kw.pop("image", True) else 0, *[("f", float(c)) for c in kw.pop("rgb", (0, 0, 0))]],
+                 "setup": play_clear_setup(**kw)} for kw in (
+         {}, {"rgb": (1, 1, 1)}, {"rgb": (1, 0, 0)}, {"rgb": (0, 1, 0)}, {"rgb": (0, 0, 1)}, {"rgb": (0.5, 0.25, 0.75)},
+         {"rgb": (-1, -1, -1)}, {"rgb": (4, 4, 4)}, {"rgb": (0.2, 0.9, 0.1)}, {"rgb": (0, 0, 2)}, {"rgb": (2, 0, 0)},
+         {"rgb": (0.0039, 0.5, 0.5)}, {"image": False, "rgb": (1, 0, 0)}, {"view": False}, {"map_hr": -1},
+         {"desc": (0, 12, 4), "rgb": (0.3, 0.3, 0.3)}, {"width": 13, "height": 5}, {"width": 1, "height": 1},
+         {"width": 3, "height": 0}, {"width": 0, "height": 3}, {"width": 24, "height": 8, "pitch": 32},
+     )]},
+])

@@ -56,26 +56,26 @@ function	name	site	slot	interface	method	receiver	confidence
 140482C20		14048332C	14	ID3D11DeviceContext	Map	dx.context	high
 140482C20		14048341C	15	ID3D11DeviceContext	Unmap	dx.context	high
 140482C20		140483427	2	IUnknown	Release	unknown	medium
-1404869E0		140486A0C	7		slot7	[arg0+0x0]	low
-1404869E0		140486A1A	10		slot10	unknown	low
-1404869E0		140486A24	2	IUnknown	Release	unknown	medium
-1404869E0		140486A59	2	IUnknown	Release	[arg0+0x0]	medium
-1404869E0		140486AB5	5	ID3D11Device	CreateTexture2D	dx.device	high
-1404869E0		140486AF6	7	ID3D11Device	CreateShaderResourceView	dx.device	high
-1404869E0		140486B09	2	IUnknown	Release	unknown	medium
-140486D00		140486F99	7		slot7	[[arg0+0x28c8]+0x0]	low
-140486D00		140486FC6	14	ID3D11DeviceContext	Map	dx.context	high
-140486D00		14048714B	15	ID3D11DeviceContext	Unmap	dx.context	high
-140486D00		140487156	2	IUnknown	Release	unknown	medium
-140487390	store_140487390	1404873EB	7		slot7	[global:1441FC9F8+0x0]	low
-140487390	store_140487390	140487414	14	ID3D11DeviceContext	Map	dx.context	high
-140487390	store_140487390	1404874BE	15	ID3D11DeviceContext	Unmap	dx.context	high
-140487390	store_140487390	1404874C9	2	IUnknown	Release	unknown	medium
-1404879E0		140487B22	7		slot7	[arg0+0x0]	low
-1404879E0		140487B4E	14	ID3D11DeviceContext	Map	dx.context	high
-1404879E0		140487B6A	2	IUnknown	Release	unknown	medium
-1404879E0		140487CB7	15	ID3D11DeviceContext	Unmap	dx.context	high
-1404879E0		140487CC5	2	IUnknown	Release	unknown	medium
+1404869E0	WebM_UpdateImageTexture	140486A0C	7		slot7	[arg0+0x0]	low
+1404869E0	WebM_UpdateImageTexture	140486A1A	10		slot10	unknown	low
+1404869E0	WebM_UpdateImageTexture	140486A24	2	IUnknown	Release	unknown	medium
+1404869E0	WebM_UpdateImageTexture	140486A59	2	IUnknown	Release	[arg0+0x0]	medium
+1404869E0	WebM_UpdateImageTexture	140486AB5	5	ID3D11Device	CreateTexture2D	dx.device	high
+1404869E0	WebM_UpdateImageTexture	140486AF6	7	ID3D11Device	CreateShaderResourceView	dx.device	high
+1404869E0	WebM_UpdateImageTexture	140486B09	2	IUnknown	Release	unknown	medium
+140486D00	WebM_Frame	140486F99	7		slot7	[[arg0+0x28c8]+0x0]	low
+140486D00	WebM_Frame	140486FC6	14	ID3D11DeviceContext	Map	dx.context	high
+140486D00	WebM_Frame	14048714B	15	ID3D11DeviceContext	Unmap	dx.context	high
+140486D00	WebM_Frame	140487156	2	IUnknown	Release	unknown	medium
+140487390	WebM_FrameAllAutoFrames	1404873EB	7		slot7	[global:1441FC9F8+0x0]	low
+140487390	WebM_FrameAllAutoFrames	140487414	14	ID3D11DeviceContext	Map	dx.context	high
+140487390	WebM_FrameAllAutoFrames	1404874BE	15	ID3D11DeviceContext	Unmap	dx.context	high
+140487390	WebM_FrameAllAutoFrames	1404874C9	2	IUnknown	Release	unknown	medium
+1404879E0	WebM_Clear	140487B22	7		slot7	[arg0+0x0]	low
+1404879E0	WebM_Clear	140487B4E	14	ID3D11DeviceContext	Map	dx.context	high
+1404879E0	WebM_Clear	140487B6A	2	IUnknown	Release	unknown	medium
+1404879E0	WebM_Clear	140487CB7	15	ID3D11DeviceContext	Unmap	dx.context	high
+1404879E0	WebM_Clear	140487CC5	2	IUnknown	Release	unknown	medium
 140490A30		140490AF8	15		slot15	[global:1441FC9E8+0x10]	low
 140490A30		140490B16	4		slot4	[global:1441FC9E8+0x0]	low
 140490A30		140490B23	4		slot4	[global:1441FC9E8+0x0]	low

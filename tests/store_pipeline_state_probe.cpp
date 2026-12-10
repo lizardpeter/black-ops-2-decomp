@@ -751,6 +751,17 @@ void PIXSetMarker(unsigned int, const char *, ...) {}
 // RB_StandardDrawCommands (in rb_draw3d_store.cpp, not replayed here)
 void RB_DrawCoronas(int) {}
 const dvar_t *store_developer = nullptr;
+// WebM/vp8dec_webm.cpp (vp8dec_webm_store.cpp, not replayed here)
+struct webmPlayback;
+struct WebM_CameraPC;
+void *vp8HeapDec;
+thread_local void *webm_threadHeap;
+FastCriticalSection webm_playbacksLock;
+webmPlayback *webm_playbacks;
+WebM_CameraPC *webm_cameraPC;
+unsigned char *webm_cameraPixels;
+GfxImage *webm_cameraImage;
+
 // WebM/WebM_capture_pc.cpp (webm_capture_pc_store.cpp, not replayed here)
 long long Sys_PerformanceCounter() { return 0; }
 unsigned char *store_webmYPlane = nullptr;

@@ -45,7 +45,7 @@ extern "C" int __cdecl NvAPI_Stereo_IsActivated(void *stereoHandle, unsigned cha
 extern "C" int __cdecl NvAPI_Stereo_SetConvergence(void *stereoHandle, float newConvergence);
 void WebM_Capture_Frame();
 void store_1407362F0();
-void store_140487390();
+void WebM_FrameAllAutoFrames();
 extern bool store_1421E2467;
 extern bool store_14421181E;
 extern ID3D11View *store_142C3F7D8;
@@ -112,7 +112,7 @@ void RB_SwapBuffers()
 		R_Present(DX(windows)[DX(targetWindowIndex)].swapChain,
 		          Dvar_GetBool(r_vsync) || Dvar_GetBool(r_loadingScreen) ? 1 : 0);
 	}
-	store_140487390();
+	WebM_FrameAllAutoFrames();
 	if (Dvar_HasLatchedValue(r_texFilterQuality))
 	{
 		Dvar_MakeLatchedValueCurrent(r_texFilterQuality);

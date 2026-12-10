@@ -65,3 +65,10 @@ void Dvar_SetBool(const dvar_t *dvar,bool value);
 void Dvar_SetInt(const dvar_t *dvar,int value);
 void Dvar_SetVariant(dvar_t *dvar,DvarValue value,DvarSetSource source);
 void Dvar_StringToColor(const char *string,unsigned char *color);
+
+// qcommon/threads_interlock.h's read/write lock (include/universal/dvar.h): Windows' 32-bit longs as int here
+struct FastCriticalSection
+{
+	volatile int readCount;
+	volatile int writeCount;
+};
