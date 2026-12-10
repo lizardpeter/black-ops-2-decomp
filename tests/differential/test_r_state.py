@@ -6545,3 +6545,166 @@ CASES.extend([
          ([(0, 0, 1, 4), (2, 0, 1, 16), (5, 0, 1, 32), (6, 1, 2, 64), (8, 1, 1, 80), (9, 1, 1, 96), (0, 1, 3, 8)], {}),
      )},
 ])
+
+
+# ---- gfx_d3d/rb_draw3d.cpp: RB_StandardDrawCommands (140718370) -------------------------------------------------------
+SDC_LOG = B11_BASE + 0xA000         # every call, in order, with its arguments (compared memory)
+SDC_VIEW = B11_BASE + 0x8000        # the GfxViewInfo (0xC70 bytes)
+SDC_DATA = BACKEND_BSS_OBJ          # backEndData: shadowableLightHasShadowMap +0x4A6C98, workerData +0x4BEA60,
+                                    # endFence +0x4BE9E0, spotShadowCount +0x4D6500
+SDC_LIT_RET = B11_BASE + 0x9F30     # what each faked RB_DrawLitCommandBuffer returns, in turn
+_sdc = {}
+
+
+def _sdc_log(data):
+    _sdc["m"].program_write(SDC_LOG + _sdc["used"], data)
+    _sdc["used"] += len(data)
+
+
+def _sdc_fake(tag, *kinds, ret=None):
+    """kinds per argument: q value, i 32-bit value, b byte, c context (16 bytes), s string, d a GfxCmdBuf's device,
+    - not logged; arguments after the fourth come from the stack."""
+    regs = (X.UC_X86_REG_RCX, X.UC_X86_REG_RDX, X.UC_X86_REG_R8, X.UC_X86_REG_R9)
+
+    def fake(mu):
+        out = tag
+        sp = mu.reg_read(X.UC_X86_REG_RSP)
+        for n, kind in enumerate(kinds):
+            value = mu.reg_read(regs[n]) if n < 4 else struct.unpack("<Q", bytes(mu.mem_read(sp + 8 * (n + 1), 8)))[0]
+            if kind == "q":
+                out += struct.pack("<Q", value)
+            elif kind == "i":
+                out += struct.pack("<I", value & 0xFFFFFFFF)
+            elif kind == "b":
+                out += struct.pack("<B", value & 0xFF)
+            elif kind == "c":
+                out += bytes(mu.mem_read(value, 16))
+            elif kind == "s":
+                data = bytes(mu.mem_read(value, 48))
+                out += data[:data.index(b"\0") + 1]
+            elif kind == "d":
+                out += bytes(mu.mem_read(value, 8))
+        _sdc_log(out)
+        if ret is not None:
+            return ret(mu)
+    return fake
+
+
+def _sdc_lit_ret(mu):
+    n = _sdc.setdefault("lit", 0)
+    _sdc["lit"] = n + 1
+    return struct.unpack("<i", bytes(mu.mem_read(SDC_LIT_RET + 4 * (n % 16), 4)))[0]
+
+
+def _sdc_import(tag):
+    def model(m, mu):
+        _sdc_log(tag + struct.pack("<Q", mu.reg_read(X.UC_X86_REG_RCX)))
+        mu.reg_write(X.UC_X86_REG_RAX, 0)
+    return model
+
+
+SDC_IMPORTS = {"kernel32.dll!EnterCriticalSection": (_sdc_import(b"ENTR"), 1),
+               "kernel32.dll!LeaveCriticalSection": (_sdc_import(b"LEAV"), 1)}
+SDC_SIGS = {("ID3D11DeviceContext", 58 * 8): "pi", ("ID3D11DeviceContext", 28 * 8): "p", ("IUnknown", 2 * 8): ""}
+
+
+def sdc_setup(extra=0, shadows=1, sun_map=1, spots=2, valid=(), full_screen=0, rt=7, need_resolve=1, counts=None,
+              lit=(1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), developer=0, developer_type=6, sun=1, queries=None,
+              waypoints_post=0, post_blur=0, next_fence=3, view_index=1, client=1, tess=0):
+    """valid: the command buffer types a worker recorded. counts: {drawList: drawSurfCount}. lit: what the faked
+    RB_DrawLitCommandBuffer calls return in turn. queries: {index: (enabled, localClientNum)}."""
+    def setup(w):
+        _sdc.update(m=w.m, used=0, lit=0)
+        model = ComModel(SDC_SIGS)
+        model.install(w.m)
+        w.write(DX_VA + 0x10, struct.pack("<Q", model.new("ID3D11DeviceContext")))          # dx.context
+        drawlists = bytearray(0x38 * 24)
+        for index, count in (counts or {0x12: 3, 0xF: 2, 0x14: 1, 0x15: 4}).items():
+            drawlists[0x38 * index + 8:0x38 * index + 12] = struct.pack("<I", count)
+        view = bytearray(0xC70)
+        view[0x150:0x160] = struct.pack("<4i", 10, 20, 640, 360)                             # sceneViewport
+        view[0x194:0x1A4] = struct.pack("<iiii", shadows, client, view_index, full_screen)
+        view[0x788:0x790] = struct.pack("<Q", 0x788788)                                     # cmds
+        view[0x7A0:0x7B0] = struct.pack("<QQ", w.alloc(bytes(drawlists)), w.alloc(bytes(0xF20) + struct.pack("<Q", SDC_DATA)))
+        view[0x7B4] = rt                                                                     # sceneComposition.mainSceneMSAA
+        view[0x980] = extra
+        view[0xC53], view[0xC54] = post_blur, waypoints_post
+        view[0xC5C] = need_resolve
+        w.write(SDC_VIEW, bytes(view))
+        w.write(0x14283E658, struct.pack("<Q", SDC_DATA))                                   # backEndData
+        world = bytearray(0x400)
+        world[0x128:0x12C] = struct.pack("<I", 5)                                            # sunPrimaryLightIndex
+        world[0x350] = sun
+        world[0x3B0:0x3BC] = struct.pack("<3f", 100.0, -200.0, 50.0)                         # sun.sunFxPosition
+        w.write(0x1428383F8, struct.pack("<Q", w.alloc(bytes(world))))
+        w.u8(SDC_DATA + 0x4A6C98 + 5, sun_map)
+        w.u32(SDC_DATA + 0x4D6500, spots)
+        worker = SDC_DATA + 0x4BEA60 + 0x4A8 * view_index
+        for t in range(33):
+            w.u32(worker + 4 * t, int(t in valid))
+            slot = w.alloc(struct.pack("<Q", model.new("IUnknown")))
+            w.write(worker + 0x88 + 0x18 * t, struct.pack("<QQ", 0x0D0D, slot))
+        w.write(SDC_LIT_RET, struct.pack("<16i", *(list(lit) + [0] * (16 - len(lit)))))
+        for i in range(40):
+            enabled, owner = (queries or {3: (1, client), 7: (1, client ^ 1), 9: (0, client)}).get(i, (0, -1))
+            w.write(0x142C3EDD0 + 0x38 * i, struct.pack("<BBBB3fffii", enabled, 0, 0, 0, 1.0, 2.0, 3.0, 0.0, 0.125 * i, owner, 0))
+        for i in range(4):
+            w.write(0x143BF9000 + 0x20 * i, struct.pack("<7fHH", 0.1, 0.2, 0.3, 0.4, 0, 0.5, 0.6, 11 + i, 0))
+        w.write(SOURCE_STATE + 0x1AE0, struct.pack("<Q", w.alloc(bytes(0x110) + struct.pack("<3f", 0.25, 0.5, -0.75))))
+        for i in range(8):
+            w.write(0x14282E4E8 + 8 * i, struct.pack("<Q", model.new("IUnknown")))          # dx.fencePool
+        w.u32(0x14282E528, next_fence)
+        w.u32(0x142C3E628, tess)                                                              # tess.indexCount
+        value = developer
+        if developer_type == 8:
+            value = w.alloc(str(developer).encode() + b"\0")
+        write_dvar(w, 0x1427E71D8, VID_DVARS, True, developer_type, value)
+        for i in range(8):
+            w.write(RENDER_TARGETS + 0x20 * i, struct.pack("<QQQHHI", 0x7000 + i, 0, 0, 100 + i, 50 + i, 0))
+        w.write(0x14091DEF0, struct.pack("<QQ", SOURCE_STATE, CMD_BUF_STATE))
+    return setup
+
+
+def _sdc_query_sprite(mu):
+    _sdc_log(b"QSPR" + struct.pack("<Q", mu.reg_read(X.UC_X86_REG_RCX)))
+    _sdc["m"].program_write(0x142C3E628, struct.pack("<I", 6))  # a sprite leaves indices in tess
+
+
+SDC_FAKES = {
+    "RB_UI3D_RenderToTexture": _sdc_fake(b"UI3D", "q", "q", "q"), "RB_SonarRenderToTexture": _sdc_fake(b"SONR", "q", "q"),
+    "Sys_AssistAndWaitWorkerCmdInternal": _sdc_fake(b"WAIT", "q"), "R_DrawSunShadowMap": _sdc_fake(b"SUNS", "q", "i", "d"),
+    "R_DrawSpotShadowMap": _sdc_fake(b"SPOT", "q", "i", "d"), "R_SetAndClearSceneTarget": _sdc_fake(b"SCTG", "q"),
+    "RB_DrawLitCommandBuffer": _sdc_fake(b"LIT_", "q", "q", "b", "i", "-", "i", "s", "i", ret=_sdc_lit_ret),
+    "RB_DrawMiscCommandBuffer": _sdc_fake(b"MISC", "q", "q", "b", "-", "s", "i"),
+    "R_SetRenderTarget": _sdc_fake(b"SETR", "c", "b"), "R_DepthPrepass": _sdc_fake(b"DPRE", "q", "d"),
+    "R_Resolve": _sdc_fake(b"RSLV", "c", "q"), "R_ResolveFloatZ": _sdc_fake(b"RSLZ", "c"), "RB_SSAO": _sdc_fake(b"SSAO", "q"),
+    "R_InitCmdBufState": _sdc_fake(b"ICBS", "q", "q"), "R_ShutdownCmdBufState": _sdc_fake(b"SCBS", "q"),
+    "R_InitCmdBufSourceState": _sdc_fake(b"ICSS", "q", "q", "i"), "R_BeginView": _sdc_fake(b"BVIW", "q", "q", "q"),
+    "RB_SetIdentity": _sdc_fake(b"IDNT"), "RB_DrawOcclusionQuerySprite": _sdc_query_sprite,
+    "RB_EndTessSurface": lambda mu: (_sdc_log(b"ENDT"), _sdc["m"].program_write(0x142C3E628, bytes(4)))[0],
+    "RB_DrawCoronas": _sdc_fake(b"CORO", "i"), "va": _sdc_fake(b"VA__", "s", "s"),
+    "R_DrawEmissiveFX": _sdc_fake(b"EMFX", "q", "d"), "R_DrawTransPostFX": _sdc_fake(b"TPFX", "q", "d"),
+    "R_DrawViewmodelFX": _sdc_fake(b"VMFX", "q", "d"), "R_DrawViewModelTrans": _sdc_fake(b"VMTR", "q", "d"),
+    "R_DrawSuperflare": _sdc_fake(b"SFLR", "q", "b", "i"), "RB_DrawWaypoints": _sdc_fake(b"WAYP", "q", "b"),
+    "R_DrawPostBlur": _sdc_fake(b"PBLR", "q", "b"), "Store_Set3DView": _sdc_fake(b"S3DV", "q"),
+    "RB_BloomLDR": _sdc_fake(b"BLOM", "q"),
+}
+CASES.extend([
+    {"name": "RB_StandardDrawCommands", "ret": "void", "builds": STORE, "imports": SDC_IMPORTS, "fakes": SDC_FAKES,
+     "inputs": [{"args": [SDC_VIEW], "setup": sdc_setup(**kw)} for kw in (
+         {}, {"extra": 1}, {"shadows": 0}, {"shadows": 2}, {"sun_map": 0}, {"spots": 0}, {"spots": 4},
+         {"valid": (0x1a, 0x1b, 0x1c, 0x1d)}, {"valid": (0x1b, 0x1d)}, {"valid": (0x20,)}, {"valid": (0x20,), "extra": 1},
+         {"valid": (0x15, 0x12, 0x16, 0x18)}, {"valid": (0x15,)}, {"valid": (0x18,), "counts": {0x15: 1}},
+         {"counts": {}}, {"counts": {0x12: 1}}, {"counts": {0xF: 1, 0x14: 1}},
+         {"need_resolve": 0}, {"need_resolve": 0, "extra": 1}, {"full_screen": 1}, {"full_screen": 1, "extra": 1},
+         {"rt": 4}, {"rt": 4, "extra": 1}, {"rt": 2},
+         {"lit": (0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0)}, {"lit": (0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2)},
+         {"lit": (0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)}, {"lit": (0, 0, 0, 0, 0, 0, 0, 3, -1, -1, -1, 0, 0)},
+         {"lit": (0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0), "extra": 1},
+         {"developer": 1}, {"developer": 2, "developer_type": 7}, {"developer": 1, "developer_type": 1},
+         {"developer": 1, "developer_type": 2}, {"developer": 0, "developer_type": 2}, {"developer": 1, "developer_type": 8},
+         {"developer": 0, "developer_type": 8}, {"sun": 0}, {"sun": 0, "queries": {}}, {"queries": {0: (0, 1)}, "tess": 6}, {"queries": {0: (0, 1)}, "tess": 6, "sun": 0},
+         {"queries": {0: (1, 1), 39: (1, 1)}}, {"queries": {5: (1, 0)}}, {"client": 0, "view_index": 0},
+         {"waypoints_post": 1}, {"post_blur": 1}, {"waypoints_post": 1, "post_blur": 1}, {"next_fence": 7}, {"next_fence": 0},
+     )]},
+])

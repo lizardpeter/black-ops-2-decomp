@@ -18,8 +18,8 @@ The result is generated into `analysis/t6mp_msstore/d3d/` (`calls.tsv`, `functio
 
 Measured on `t6mp_msstore`:
 
-- **611 call sites in 146 functions.** 128 of the functions are reconstructed in `src/` and verified against the
-  original; 18 are not yet (listed in `functions.tsv` with status `located`).
+- **611 call sites in 146 functions.** 129 of the functions are reconstructed in `src/` and verified against the
+  original; 17 are not yet (listed in `functions.tsv` with status `located`).
 - 117 sites have a receiver the tool can't classify by itself (a view or resource fetched through a local): they are
   listed with `slot<n>` for review, not guessed. Nearly all are in reconstructed functions, whose source names the call.
 - Outside the renderer's own object files (`140710000`-`140780000`) the callers are: four functions at `1404B0E60`-
@@ -219,7 +219,8 @@ extraction and the test take any zone list; `tools/shaders/extract.py`). Those a
      makes no Direct3D call itself.
    - The passes next to RB_CreateVisionLut, up to `140760FA0`: the same file's (rb_postfx.obj in the Xbox 360
      client's MAP).
-   - `140718370` is the scene's draw orchestrator (4126 bytes, seven ExecuteCommandList calls).
+   - RB_StandardDrawCommands `140718370`: one view of the scene, pass by pass; a pass a worker thread recorded on a
+     deferred context is waited for and its command list executed, any other is drawn on the immediate context.
 
    Then the callers outside the renderer's
    files (`1404xxxxx`, `1405xxxxx`), whose modules are not identified yet.

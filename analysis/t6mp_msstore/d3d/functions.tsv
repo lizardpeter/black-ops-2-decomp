@@ -21,7 +21,7 @@ function	name	source	status	sites	unclassified	methods
 140717D30	RB_SonarRenderToTexture	gfx_d3d/rb_draw3d.cpp	matches	4	0	DeviceContext::ClearDepthStencilView DeviceContext::ClearRenderTargetView DeviceContext::ExecuteCommandList IUnknown::Release
 140717F80	RB_DrawLitCommandBuffer	gfx_d3d/rb_draw3d.cpp	matches	2	0	DeviceContext::ExecuteCommandList IUnknown::Release
 140718110	RB_DrawMiscCommandBuffer	gfx_d3d/rb_draw3d.cpp	matches	2	0	DeviceContext::ExecuteCommandList IUnknown::Release
-140718370			located	15	0	DeviceContext::End DeviceContext::ExecuteCommandListx7 IUnknown::Releasex7
+140718370	RB_StandardDrawCommands	gfx_d3d/rb_draw3d.cpp	matches	15	0	DeviceContext::End DeviceContext::ExecuteCommandListx7 IUnknown::Releasex7
 140719390	R_SetAndClearSceneTarget	gfx_d3d/rb_draw3d.cpp	matches	2	0	DeviceContext::ClearDepthStencilView DeviceContext::ClearRenderTargetView
 1407195E0	RB_CompositeSceneGroup	gfx_d3d/rb_draw3d.cpp	matches	1	0	DeviceContext::ClearRenderTargetView
 140719AB0	Load_CreateStateBits	gfx_d3d/r_material.cpp	matches	1	0	Device::CreateRasterizerState

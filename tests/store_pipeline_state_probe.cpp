@@ -748,6 +748,9 @@ void *store_14283DFD8 = nullptr;
 void *store_142C3E760 = nullptr;
 // R_DrawSurfsDepthOnly (in rb_backend_store.cpp, not replayed here)
 void PIXSetMarker(unsigned int, const char *, ...) {}
+// RB_StandardDrawCommands (in rb_draw3d_store.cpp, not replayed here)
+void RB_DrawCoronas(int) {}
+const dvar_t *store_developer = nullptr;
 // RB_BloomLDR (in rb_postfx.cpp, not replayed here)
 void RB_ElectrifiedFX(const GfxViewInfo *) {}
 void RB_FlameFX(const GfxViewInfo *) {}
