@@ -305,6 +305,70 @@ impl<'v, 'z> World<'v, 'z> {
         map(vec![("name", Value::Str(name)), ("dir", dir), ("color", color)])
     }
 
+    /// The map's primary lights (world.py primary_lights): ComWorld.primaryLights of the zone's com_map assets.
+    pub fn primary_lights(&mut self) -> Value {
+        const TYPES: [&str; 11] = [
+            "none", "dir", "spot", "spot_square", "spot_round", "omni", "dir_shadowmap", "spot_shadowmap",
+            "spot_square_shadowmap", "spot_round_shadowmap", "omni_shadowmap",
+        ];
+        let worlds: Vec<u64> = self.v.assets(Some("com_map"), None).into_iter().map(|a| a.2).collect();
+        let mut out = Vec::new();
+        for cw in worlds {
+            let n = self.u("ComWorld", "primaryLightCount", cw) as u64;
+            let table = self.p("ComWorld", "primaryLights", cw);
+            let es = size("ComPrimaryLight");
+            for i in 0..if table != 0 { n } else { 0 } {
+                let a = table + i * es;
+                let t = self.u("ComPrimaryLight", "type", a) as usize;
+                let d = self.p("ComPrimaryLight", "defName", a);
+                let mut m: Vec<(&str, Value)> = vec![(
+                    "type",
+                    Value::Str(TYPES.get(t).map(|s| s.to_string()).unwrap_or_else(|| format!("unknown_{t}"))),
+                )];
+                for (k, f) in [
+                    ("can_use_shadow_map", "canUseShadowMap"),
+                    ("exponent", "exponent"),
+                    ("priority", "priority"),
+                    ("cull_dist", "cullDist"),
+                    ("use_cookie", "useCookie"),
+                    ("shadowmap_volume", "shadowmapVolume"),
+                ] {
+                    m.push((k, Value::Int(self.u("ComPrimaryLight", f, a))));
+                }
+                for (k, f) in [("color", "color"), ("dir", "dir"), ("origin", "origin")] {
+                    m.push((k, floats(self.fs(at("ComPrimaryLight", f, a), 3))));
+                }
+                for (k, f) in [
+                    ("radius", "radius"),
+                    ("cos_half_fov_outer", "cosHalfFovOuter"),
+                    ("cos_half_fov_inner", "cosHalfFovInner"),
+                    ("cos_half_fov_expanded", "cosHalfFovExpanded"),
+                    ("rotation_limit", "rotationLimit"),
+                    ("translation_limit", "translationLimit"),
+                    ("mip_distance", "mipDistance"),
+                    ("d_attenuation", "dAttenuation"),
+                    ("roundness", "roundness"),
+                ] {
+                    m.push((k, Value::Float(self.fs(at("ComPrimaryLight", f, a), 1)[0])));
+                }
+                for (k, f) in [
+                    ("diffuse_color", "diffuseColor"),
+                    ("falloff", "falloff"),
+                    ("angle", "angle"),
+                    ("a_ab_b", "aAbB"),
+                    ("cookie_control0", "cookieControl0"),
+                    ("cookie_control1", "cookieControl1"),
+                    ("cookie_control2", "cookieControl2"),
+                ] {
+                    m.push((k, floats(self.fs(at("ComPrimaryLight", f, a), 4))));
+                }
+                m.push(("def", opt_str(self.cstr(d))));
+                out.push(map(m));
+            }
+        }
+        Value::List(out)
+    }
+
     /// Everything but the surfaces (world.py read() without them).
     pub fn header(&mut self) -> Value {
         let mins = self.fs(at("GfxWorld", "mins", self.h), 3);
@@ -321,6 +385,7 @@ impl<'v, 'z> World<'v, 'z> {
             ("reflection_probes", self.reflection_probes()),
             ("brush_models", self.brush_models()),
             ("static_models", self.static_models()),
+            ("primary_lights", self.primary_lights()),
         ])
     }
 }

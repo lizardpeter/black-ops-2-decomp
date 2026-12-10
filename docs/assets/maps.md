@@ -3,7 +3,7 @@
 What a map's `GfxWorld` holds, read as neutral data: `tools/assets/world.py` (the reference) and its Rust port
 `t6zone world` (`tools/assets/rust/t6zone/src/world.rs`), identical in CI (`tests/assets/test_world.py`). How the game
 draws it is in [rendering](rendering.md); the surfaces' materials are in [materials](materials.md). Collision
-(`clipMap_t`), the entities and the lights (`ComWorld`) are not covered yet.
+and the entities are in [collision](collision.md); the primary lights (`ComWorld`) are read here.
 
 Layouts are the Store's x64 ones (`GfxWorld` 0x5f0, `GfxWorldDraw` 0x80, `GfxSurface` 0x60, `srfTriangles_t` 0x30,
 `GfxStaticModelDrawInst` 0xd0), read by field name through `tools/assets/layout.py`.
@@ -14,6 +14,7 @@ Layouts are the Store's x64 ones (`GfxWorld` 0x5f0, `GfxWorldDraw` 0x80, `GfxSur
 name, base_name, sky, bounds, sun {name, dir, color}, lightmaps [{primary, secondary}],
 reflection_probes [{origin, image}], brush_models [{bounds, surface_count, first_surface}],
 static_models [{model, origin, axis [3][3], scale, cull_dist, flags, reflection_probe, primary_light}],
+primary_lights [{type, color, dir, origin, radius, cos_half_fov_outer, cos_half_fov_inner, exponent, def, ...}],
 surfaces [{material, lightmap, reflection_probe, primary_light, flags, bounds, world_vert_format,
            vertex_offsets [vd0, vd1], vertex_count, triangles [[a, b, c]], vertices [...]}]
 ```
@@ -97,9 +98,15 @@ R_DrawStaticModelSurf 1407756A0). The axes are orthonormal (checked). `cull_dist
   entities' brush models, moved by `R_SetBModelPlacement`).
 - `sun`: `GfxWorld.sunLight`'s direction and colour, and the sun settings' name.
 - `sky`: the sky box model's name.
+- `primary_lights`: `ComWorld.primaryLights` (the zone's `com_map` asset), the lights the surfaces' and static
+  models' `primary_light` index: every `ComPrimaryLight` field as stored, with the type named (`GfxLightType`:
+  `none`, `dir`, `spot`, `spot_square`, `spot_round`, `omni` and their shadow-map versions). Light 0 is the empty
+  `none` slot and the sun is the `dir` one (its `dir` points toward the sun, as `sun.dir` does); a spot's cone is
+  `cos_half_fov_outer` < `cos_half_fov_inner` (CG_PrimaryLight, server 00445280, asserts it); `def` names
+  the light definition (attenuation and cookie images). mp_hijacked has 22 (20 spots), mp_raid 6.
 
 ## Left
 
-- Collision (`clipMap_t`), entities, `ComWorld`'s primary lights, the light grid, the sun and fog settings in full.
+- The light grid (`GfxLightGrid`: the models' ambient lighting), the sun and fog settings in full.
 - Where the `*` images' pixels (lightmaps, reflection probes) come from.
 - The cell/portal visibility data (`cells`, `dpvsPlanes`), which a renderer with its own culling doesn't need.

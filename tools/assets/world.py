@@ -42,6 +42,11 @@ STREAM1 = [
 ]
 
 
+# GfxLightType (server enum GFX_LIGHT_TYPE_*)
+LIGHT_TYPES = ['none', 'dir', 'spot', 'spot_square', 'spot_round', 'omni', 'dir_shadowmap', 'spot_shadowmap',
+               'spot_square_shadowmap', 'spot_round_shadowmap', 'omni_shadowmap']
+
+
 def unpack_normal(word):
     """A world NORMAL or TANGENT: R10G10B10A2_UNORM, which the vertex shaders turn back into signed values
     (v < 0.5 ? 2v : 2v - 2 per channel, then the object matrix and a normalize)."""
@@ -216,6 +221,43 @@ class World:
                 'dir': self._f(self._at('GfxLight', 'dir', light), 3) if light else None,
                 'color': self._f(self._at('GfxLight', 'color', light), 3) if light else None}
 
+    def primary_lights(self):
+        """The map's primary lights: ComWorld.primaryLights (the zone's com_map asset), indexed by
+        GfxSurface.primaryLightIndex and GfxStaticModelDrawInst.primaryLightIndex. Every field as stored, the type
+        named (server GfxLightType); light 0 is the unused NONE slot and the sun is the DIR one."""
+        out = []
+        for _, _, cw, _ in self.v.assets('com_map'):
+            n, table = self._u('ComWorld', 'primaryLightCount', cw), self._u('ComWorld', 'primaryLights', cw)
+            es = self._size('ComPrimaryLight')
+            for i in range(n if table else 0):
+                a = table + i * es
+                t = self._u('ComPrimaryLight', 'type', a)
+                d = self._u('ComPrimaryLight', 'defName', a)
+                out.append({
+                    'type': LIGHT_TYPES[t] if t < len(LIGHT_TYPES) else f'unknown_{t}',
+                    'can_use_shadow_map': self._u('ComPrimaryLight', 'canUseShadowMap', a),
+                    'exponent': self._u('ComPrimaryLight', 'exponent', a),
+                    'priority': self._u('ComPrimaryLight', 'priority', a),
+                    'cull_dist': self._u('ComPrimaryLight', 'cullDist', a),
+                    'use_cookie': self._u('ComPrimaryLight', 'useCookie', a),
+                    'shadowmap_volume': self._u('ComPrimaryLight', 'shadowmapVolume', a),
+                    **{k: self._f(self._at('ComPrimaryLight', f, a), n)
+                       for k, f, n in (('color', 'color', 3), ('dir', 'dir', 3), ('origin', 'origin', 3))},
+                    **{k: self._f(self._at('ComPrimaryLight', f, a), 1)[0]
+                       for k, f in (('radius', 'radius'), ('cos_half_fov_outer', 'cosHalfFovOuter'),
+                                    ('cos_half_fov_inner', 'cosHalfFovInner'),
+                                    ('cos_half_fov_expanded', 'cosHalfFovExpanded'),
+                                    ('rotation_limit', 'rotationLimit'), ('translation_limit', 'translationLimit'),
+                                    ('mip_distance', 'mipDistance'), ('d_attenuation', 'dAttenuation'),
+                                    ('roundness', 'roundness'))},
+                    **{k: self._f(self._at('ComPrimaryLight', f, a), 4)
+                       for k, f in (('diffuse_color', 'diffuseColor'), ('falloff', 'falloff'), ('angle', 'angle'),
+                                    ('a_ab_b', 'aAbB'), ('cookie_control0', 'cookieControl0'),
+                                    ('cookie_control1', 'cookieControl1'), ('cookie_control2', 'cookieControl2'))},
+                    'def': self._cstr(d),
+                })
+        return out
+
     def read(self, vertices=False):
         bounds = self._f(self._at('GfxWorld', 'mins', self.h), 3), self._f(self._at('GfxWorld', 'maxs', self.h), 3)
         return {
@@ -228,6 +270,7 @@ class World:
             'reflection_probes': self.reflection_probes(),
             'brush_models': self.brush_models(),
             'static_models': self.static_models(),
+            'primary_lights': self.primary_lights(),
             'surfaces': [self.surface(i, vertices) for i in range(self.surface_count())],
         }
 
