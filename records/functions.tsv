@@ -936,3 +936,4 @@ CoDMPServer_PC	004FD850	matches	src/client/cl_keys.cpp	CompleteCmdArgument; test
 CoDMPServer_PC	004FD920	matches	src/client/cl_keys.cpp	CompleteDvarArgument; tests/differential/test_cl_keys.py
 CoDMPServer_PC	004FDA00	matches	src/client/cl_keys.cpp	UpdateMatches; tests/differential/test_cl_keys.py
 CoDMPServer_PC	004FDA80	matches	src/client/cl_keys.cpp	CompleteCommand; tests/differential/test_cl_keys.py
+t6mp_msstore	140752AA0	matches	src/gfx_d3d/r_rendertarget_store.cpp	R_InitRenderTargets; tests/differential/test_r_state.py

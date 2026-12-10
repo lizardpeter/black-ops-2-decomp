@@ -721,6 +721,13 @@ Material *store_dofHqBlurMaterial = nullptr;
 Material *store_dofHqFinalMaterial = nullptr;
 Material *store_dofHqFinalExtraMaterial = nullptr;
 void RB_GetSceneDepthOfFieldEquation(float, float, float, float, float *, float) {}
+// r_rendertarget.cpp (R_InitRenderTargets is in the file, not replayed here)
+#include "gfx_d3d/r_extra_cam_targets.h"
+StoreExtraCamSettings store_extraCamSettings{};
+void R_InitExtraCamRenderTargets(unsigned,unsigned,unsigned,unsigned,int) {}
+extern "C" void Store_ImageTrackMemory(void *,unsigned,unsigned,unsigned,unsigned,unsigned) {}
+const dvar_t *store_sm_sunQuality = nullptr;
+const dvar_t *store_sm_spotQuality = nullptr;
 const dvar_t *store_r_dof_bias = nullptr;
 Material *store_dofDownsampleMaterial = nullptr;
 Material *store_dofNearCocMaterial = nullptr;

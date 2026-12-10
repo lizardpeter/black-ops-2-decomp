@@ -83,7 +83,7 @@ function	name	source	status	sites	unclassified	methods
 140752660	Store_InitSizedTargetWithDepth	gfx_d3d/r_rendertarget.cpp	matches	3	0	Device::CreateDepthStencilView Device::CreateTexture2D IUnknown::Release
 140752780	R_InitSizedRenderTargetImage	gfx_d3d/r_rendertarget.cpp	matches	3	0	Device::CreateDepthStencilView Device::CreateTexture2D IUnknown::Release
 1407529A0	R_CreateDepthReadImage	gfx_d3d/r_rendertarget.cpp	matches	4	2	Device::CreateShaderResourceView IUnknown::Release
-140752AA0	R_InitRenderTargets	gfx_d3d/r_rendertarget.cpp	located	14	2	Device::CreateDepthStencilView Device::CreateRenderTargetView Device::CreateShaderResourceView Device::CreateTexture2D IUnknown::AddRefx5 IUnknown::Releasex2 SwapChain::GetBuffer
+140752AA0	R_InitRenderTargets	gfx_d3d/r_rendertarget.cpp	matches	14	2	Device::CreateDepthStencilView Device::CreateRenderTargetView Device::CreateShaderResourceView Device::CreateTexture2D IUnknown::AddRefx5 IUnknown::Releasex2 SwapChain::GetBuffer
 140753660	R_ShutdownRenderTargets	gfx_d3d/r_rendertarget.cpp	matches	2	0	IUnknown::Releasex2
 140753840	R_ShutdownExtraCamRenderTargets	gfx_d3d/r_rendertarget.cpp	matches	12	0	IUnknown::Releasex12
 140755B70	R_UploadModelLighting	gfx_d3d/r_model_lighting.cpp	matches	5	1	DeviceContext::CopyResource DeviceContext::Map DeviceContext::Unmap IUnknown::Release

@@ -5657,3 +5657,84 @@ CASES.extend([
          (3.0, {"bias": 0.0, "enabled": False}), (0.0, {"bias": 0.0}), (-2.0, {"bias": 0.5}),
          (float("nan"), {"bias": 1.0}), (float("inf"), {"bias": -1.0}))]},
 ])
+
+
+# ---- gfx_d3d/r_rendertarget.cpp: R_InitRenderTargets (140752AA0) ------------------------------------------------------
+INIT_RT_SIGS = dict(IMG_SIGS)
+INIT_RT_SIGS.update({("IDXGISwapChain", 9 * 8): "ipp", ("ID3D11View", 1 * 8): "", ("ID3D11View", 2 * 8): ""})
+INIT_RT_DUMPS = {k: v for k, v in IMG_DUMPS.items() if k != ("ID3D11Device", 9 * 8)}   # the back buffer's view has no desc
+INIT_RT_DUMPS[("ID3D11Device", 10 * 8)] = {1: 24}
+INIT_RT_IMAGE = B11_BASE + 0x9D00      # what the faked Image_AllocProg returns
+
+
+def init_render_targets_setup(minimal=0, display=(1920, 1080), scene=(1280, 720), sun=(1, 6), spot=(0, 6),
+                              stereo=True, scene_views=(True, True), resolve_views=(True, True), dimension=4,
+                              ui3d=(0, 1), extra_cam=(1, False)):
+    """sun / spot: (value, dvar type), None for a missing dvar. scene_views / resolve_views: whether targets 4 and 7
+    have a colour and a depth view. dimension: the scene view's D3D11_RTV_DIMENSION. ui3d: (target 17's width,
+    g_ui3dStatus.initialized). extra_cam: (enabled, target 19 already has an image)."""
+    def setup(w):
+        model = ComModel(INIT_RT_SIGS, dumps=INIT_RT_DUMPS)
+        model.install(w.m)
+        w.write(DX_VA + 0x8, struct.pack("<Q", model.new("ID3D11Device")))
+        w.write(DX_VA + 0x58, struct.pack("<Q", 0x5555 if stereo else 0))                 # dx.nvStereoHandle
+        w.write(0x14282E578, struct.pack("<Q", model.new("IDXGISwapChain")))              # dx.swapChain
+        w.write(0x14282E540, struct.pack("<HH", 0x5A5A, 0x5A5A))                          # the shadow partitions
+        w.write(0x14282E560, b"\x5A" * 16)                                                # dx.windows[0].swapChain, view
+        w.write(0x14282E580, b"\x5A" * 8)                                                 # dx.backBuffer
+        w.write(RETRY_VA, struct.pack("<i", 0))
+        w.u8(0x1427E729C, minimal)                                                        # g_allocateMinimalResources
+        w.write(0x14282E5C0, struct.pack("<4I", scene[0], scene[1], display[0], display[1]))  # vidConfig sizes
+        for i, (slot, value) in enumerate(((0x1427E6C78, sun), (0x1427E6F80, spot))):
+            if value is None:
+                write_dvar(w, slot, VID_DVARS + 0x80 * i, False)
+            else:
+                text = w.alloc(str(value[0]).encode() + b"\0")
+                write_dvar(w, slot, VID_DVARS + 0x80 * i, True, value[1], text if value[1] == 8 else value[0])
+        for target in range(59):
+            w.write(RENDER_TARGETS + 0x20 * target, struct.pack("<QQQHHI", 0x7000 + target, 0x8000 + target,
+                                                                 0x9000 + target, 100 + target, 200 + target, target))
+        for target, views in ((4, scene_views), (7, resolve_views)):
+            w.write(RENDER_TARGETS + 0x20 * target + 8,
+                    struct.pack("<QQ", *(model.new("ID3D11View") if present else 0 for present in views)))
+        w.write(RENDER_TARGETS + 0x20 * 17 + 0x18, struct.pack("<H", ui3d[0]))
+        w.write(RENDER_TARGETS + 0x20 * 19, struct.pack("<Q", 0x7013 if extra_cam[1] else 0))
+        w.write(0x1430443F8, struct.pack("<BB2xiiiB3xf", ui3d[1], 0, 512, 256, 3, 1, 2.0))  # g_ui3dStatus
+        w.write(0x142C40090, struct.pack("<B3x4Ii", extra_cam[0], 640, 360, 320, 180, 2))   # store_extraCamSettings
+        w.write(INIT_RT_IMAGE, b"\x5A" * 0x40)
+        model.results[("IDXGISwapChain", 9 * 8)] = lambda call: (call.out_object(2, "ID3D11Resource"), 0)[1]
+        for slot in (5,):
+            model.results[("ID3D11Device", slot * 8)] = lambda call: (call.out_object(2, "ID3D11Resource"), 0)[1]
+        for slot in (7, 9, 10):
+            model.results[("ID3D11Device", slot * 8)] = lambda call: (call.out_object(2, "ID3D11View"), 0)[1]
+        model.results[("ID3D11View", 7 * 8)] = lambda call: (call.out_object(0, "ID3D11Resource"), 0)[1]
+        model.results[("ID3D11View", 8 * 8)] = lambda call: (call.write(call.arg(0), struct.pack("<5I", 0x1C, dimension, 0, 0, 0)), 0)[1]
+    return setup
+
+
+_INIT_RT_FAKES = ("R_InitSizedRenderTargetImage", "R_CreateDepthReadImage", "R_ShareRenderTargetMip",
+                  "Store_ImageSetupRenderTarget", "Store_ImageTrackMemory", "NvAPI_Stereo_SetSurfaceCreationMode",
+                  "R_InitUI3DRenderTarget", "R_InitExtraCamRenderTargets")
+CASES.extend([
+    {"name": "R_InitRenderTargets", "ret": "void", "builds": STORE, "imports": CRT_CONVERT_IMPORTS,
+     "fakes": dict({name: (lambda mu: None) for name in _INIT_RT_FAKES}, Image_AllocProg=lambda mu: INIT_RT_IMAGE),
+     "observe": {"R_InitSizedRenderTargetImage": "ixiixqb", "R_CreateDepthReadImage": "iq",
+                 "R_ShareRenderTargetMip": "iqqii", "Store_ImageSetupRenderTarget": "iiiiiq",
+                 "Store_ImageTrackMemory": "qiiiii", "NvAPI_Stereo_SetSurfaceCreationMode": "qi",
+                 "Image_AllocProg": "ibb", "R_InitUI3DRenderTarget": "iixb", "R_InitExtraCamRenderTargets": "iiiii"},
+     "inputs": [{"args": [], "setup": init_render_targets_setup(**kw)} for kw in (
+         {}, {"minimal": 1}, {"stereo": False},
+         {"scene_views": (True, False)}, {"resolve_views": (False, True)}, {"resolve_views": (True, False)},
+         {"resolve_views": (False, False), "scene_views": (True, False)},
+         {"dimension": 6}, {"dimension": 5}, {"dimension": 0},
+         {"sun": (0, 6), "spot": (2, 6)}, {"sun": (3, 7), "spot": (5, 7)}, {"sun": (6, 6), "spot": (7, 6)},
+         {"sun": (16, 6), "spot": (37, 6)}, {"sun": (-1, 6), "spot": (-30, 6)}, {"sun": None, "spot": None},
+         {"sun": (1, 1), "spot": (0, 1)}, {"sun": (2.5, 2), "spot": (1.5, 2)}, {"sun": (2, 8), "spot": (1, 8)},
+         {"scene": (1920, 1080)}, {"scene": (1024, 768)}, {"scene": (3440, 1440)}, {"scene": (1279, 720)},
+         {"scene": (1000, 700)}, {"scene": (1366, 768)},                 # a width with a fraction to drop
+         {"scene": (0, 720)}, {"scene": (1280, 0)}, {"scene": (0, 0)}, {"scene": (0x10500, 0x102D0)},
+         {"display": (0x12345, 0x54321)},
+         {"ui3d": (0, 0)}, {"ui3d": (512, 1)}, {"ui3d": (512, 0)},
+         {"extra_cam": (0, False)}, {"extra_cam": (1, True)}, {"extra_cam": (0, True)},
+     )]},
+])
