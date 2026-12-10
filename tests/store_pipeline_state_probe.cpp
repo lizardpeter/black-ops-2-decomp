@@ -721,6 +721,11 @@ Material *store_dofHqBlurMaterial = nullptr;
 Material *store_dofHqFinalMaterial = nullptr;
 Material *store_dofHqFinalExtraMaterial = nullptr;
 void RB_GetSceneDepthOfFieldEquation(float, float, float, float, float *, float) {}
+const dvar_t *store_r_dof_bias = nullptr;
+Material *store_dofDownsampleMaterial = nullptr;
+Material *store_dofNearCocMaterial = nullptr;
+Material *store_smallBlurMaterial = nullptr;
+Material *store_postFxDofMaterial = nullptr;
 const dvar_t *store_r_ssao = nullptr;
 const dvar_t *store_r_ssaoBias = nullptr;
 const dvar_t *store_r_ssaoRadius = nullptr;

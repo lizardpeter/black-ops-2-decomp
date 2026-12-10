@@ -4,6 +4,7 @@
 #define T6_SOURCE "gfx_d3d/rb_postfx.cpp"
 #ifdef T6_STORE
 #include "gfx_d3d/r_store_local.h"
+#include <math.h>
 
 void RB_SetVisionSetColorCorrection(const GfxViewInfo *viewInfo);  // 14075AF50
 extern Material *store_createLut2dvMaterial;                         // the built-in "create_lut2dv"
@@ -347,5 +348,70 @@ void RB_SSAO(const GfxViewInfo *viewInfo)
     Store_UpdateCodeConstant(&gfxCmdBufSourceState,85,0.0f,0.0f,1.0f,1.0f);
     RB_FullScreenColoredFilter(store_ssaoApplyMaterial,0xFFFFFFFFu);
     gfxCmdBufSourceState.input.codeImages[13]=store_renderTargets[13].image;
+}
+
+extern const dvar_t *store_r_dof_bias;
+extern Material *store_dofDownsampleMaterial;  // the built-in "dof_downsample"
+extern Material *store_dofNearCocMaterial;     // "dof_near_coc"
+extern Material *store_smallBlurMaterial;      // "small_blur"
+extern Material *store_postFxDofMaterial;      // "postfx_dof"
+
+// 1407608C0  gfx_d3d/rb_postfx.cpp (name made up): a blur fraction shaped by r_dof_bias, 0 without the dvar
+float RB_DofBiasPow(float fraction)
+{
+    return powf(fraction,Store_DvarFloatOrZero(store_r_dof_bias));
+}
+
+// 140760950  gfx_d3d/rb_postfx.cpp (Xbox 360 client MAP: RB_DepthOfFieldFX 82CD38D8)
+// The standard depth of field: the scene's and the view model's focus equations and the blur ramps into code
+// constants 19 to 23, the scene downsampled into target 14 and blurred, the near circle of confusion into target 9
+// and softened back into 14, and the composite onto the scene (target 2).
+void RB_DepthOfFieldFX(const GfxViewInfo *viewInfo)
+{
+    const GfxPostFxInfo *postFx=static_cast<const GfxPostFxInfo *>(viewInfo->postFxInfo);
+    const GfxDepthOfField *const dof=reinterpret_cast<const GfxDepthOfField *>(postFx->dof);
+    float equation[4];
+    RB_GetSceneDepthOfFieldEquation(dof->nearStart,dof->nearEnd,dof->farStart,dof->farEnd,equation,viewInfo->viewParms.zNear);
+    Store_UpdateCodeConstant(&gfxCmdBufSourceState,20,equation[0],equation[1],equation[2],equation[3]);
+    // RB_GetViewModelDepthOfFieldEquation: the range starts no nearer than 0.1 and must end past its start
+    float viewModelStart=dof->viewModelStart;
+    float viewModelEnd=dof->viewModelEnd;
+    const float nearest=viewModelStart>=0.1f?viewModelStart:0.1f;
+    if(!(viewModelEnd>nearest)){
+        viewModelEnd=0.05f;
+        viewModelStart=0.0f;
+    }
+    const float viewModelScale=0x1.99999ap-10f/(viewModelStart-viewModelEnd);  // 1 / 640
+    const float viewModelBias=viewModelEnd/(viewModelEnd-viewModelStart);
+    const float blurRatio=RB_DofBiasPow(dof->farBlur/dof->nearBlur);
+    Store_UpdateCodeConstant(&gfxCmdBufSourceState,19,viewModelScale,0.984375f,viewModelBias,blurRatio);
+    const float pixel=1.0f/static_cast<float>(vidConfig.sceneHeight);
+    Store_UpdateCodeConstant(&gfxCmdBufSourceState,23,0.0f,pixel,0.0f,0.0f);
+    // the blur fractions at which the near image and the full blur take over
+    postFx=static_cast<const GfxPostFxInfo *>(viewInfo->postFxInfo);
+    const float nearFraction=RB_DofBiasPow(pixel*672.0f/reinterpret_cast<const GfxDepthOfField *>(postFx->dof)->nearBlur);
+    postFx=static_cast<const GfxPostFxInfo *>(viewInfo->postFxInfo);
+    const float farFraction=RB_DofBiasPow(1728.0f/(static_cast<float>(vidConfig.sceneHeight)*reinterpret_cast<const GfxDepthOfField *>(postFx->dof)->nearBlur));
+    const float nearSlope=-1.0f/nearFraction;
+    const float farSlope=1.0f/(1.0f-farFraction);
+    const float midSlope=1.0f/(farFraction-nearFraction);
+    Store_UpdateCodeConstant(&gfxCmdBufSourceState,21,nearSlope,-midSlope,-farSlope,farSlope);
+    Store_UpdateCodeConstant(&gfxCmdBufSourceState,22,1.0f,midSlope*farFraction,farSlope,farFraction/(farFraction-1.0f));
+    Store_SetPassTarget(14);
+    Store_ClearTargetOnceForMultiGpu(14,&gfxCmdBufContext.state->prim.device);
+    Store_UpdateCodeConstant(&gfxCmdBufSourceState,85,0.0f,0.0f,1.0f,1.0f);
+    RB_FullScreenColoredFilter(store_dofDownsampleMaterial,0xFFFFFFFFu);
+    RB_GaussianFilterImage(dof->nearBlur*0.25f,14,13);
+    Store_SetPassTarget(9);
+    Store_ClearTargetOnceForMultiGpu(9,&gfxCmdBufContext.state->prim.device);
+    Store_UpdateCodeConstant(&gfxCmdBufSourceState,85,0.0f,0.0f,1.0f,1.0f);
+    RB_FullScreenColoredFilter(store_dofNearCocMaterial,0xFFFFFFFFu);
+    Store_SetPassTarget(14);
+    gfxCmdBufSourceState.input.codeImages[8]=store_renderTargets[9].image;
+    Store_UpdateCodeConstant(&gfxCmdBufSourceState,85,0.0f,0.0f,1.0f,1.0f);
+    RB_FullScreenColoredFilter(store_smallBlurMaterial,0xFFFFFFFFu);
+    Store_SetPassTarget(2);
+    Store_UpdateCodeConstant(&gfxCmdBufSourceState,85,0.0f,0.0f,1.0f,1.0f);
+    RB_FullScreenColoredFilter(store_postFxDofMaterial,0xFFFFFFFFu);
 }
 #endif

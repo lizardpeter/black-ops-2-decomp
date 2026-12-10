@@ -5540,3 +5540,120 @@ CASES.extend([
          {"z_near": 0.0}, {"dirty": 1}, {"dirty": 1, "gpus": 2}, {"const85": (0.5, 0.0, 1.0, 1.0)},
      )]},
 ])
+
+
+# ---- gfx_d3d/rb_postfx.cpp: RB_DepthOfFieldFX (140760950), RB_DofBiasPow (1407608C0) ----------------------------------
+def _f32(x):
+    return struct.unpack("<f", struct.pack("<f", x))[0]
+
+
+def _bits(x):
+    return struct.unpack("<I", struct.pack("<f", x))[0]
+
+
+def _dof_bias_pow(mu):
+    """RB_DofBiasPow faked: a float that depends on the argument, so each call's argument is checked."""
+    x = struct.unpack("<f", struct.pack("<I", mu.reg_read(X.UC_X86_REG_XMM0) & 0xFFFFFFFF))[0]
+    return _f32(_f32(x * 0.75) + 0.125)
+
+
+def _dof_fx_constants(dof, z_near, scene_height):
+    """What the pass leaves in code constants 19 to 23 (as bit patterns), with the fakes above."""
+    vm_start, vm_end, near_start, near_end, far_start, far_end, near_blur, far_blur = (_f32(v) for v in dof)
+    if not vm_end > (vm_start if vm_start >= _f32(0.1) else _f32(0.1)):
+        vm_end, vm_start = _f32(0.05), 0.0
+    pow_ = lambda x: _f32(_f32(_f32(x) * 0.75) + 0.125)
+    pixel = _f32(1.0 / scene_height)
+    near = pow_(_f32(_f32(pixel * 672.0) / near_blur))
+    far = pow_(_f32(1728.0 / _f32(scene_height * near_blur)))
+    far_slope = _f32(1.0 / _f32(1.0 - far))
+    mid_slope = _f32(1.0 / _f32(far - near))
+    return {
+        20: (_bits(near_start) ^ (_bits(near_end) >> 1), _bits(far_start), _bits(far_end), _bits(z_near)),
+        19: tuple(_bits(v) for v in (_f32(_f32(1.0 / 640.0) / _f32(vm_start - vm_end)), 0.984375,
+                                     _f32(vm_end / _f32(vm_end - vm_start)), pow_(_f32(far_blur / near_blur)))),
+        23: tuple(_bits(v) for v in (0.0, pixel, 0.0, 0.0)),
+        21: tuple(_bits(v) for v in (_f32(-1.0 / near), -mid_slope, -far_slope, far_slope)),
+        22: tuple(_bits(v) for v in (1.0, _f32(mid_slope * far), far_slope, _f32(far / _f32(far - 1.0)))),
+    }
+
+
+def dof_fx_setup(dof=(5.0, 30.0, 10.0, 60.0, 1000.0, 7000.0, 6.0, 1.8), z_near=4.0, scene_height=720, preset=(),
+                 spoil=None, gpus=1, cleared=(), dirty=0, const85=(0.0, 0.0, 1.0, 1.0)):
+    """preset: the constants that already hold what the pass computes; spoil: (constant, component) of a preset one
+    that differs after all."""
+    def setup(w):
+        model = ComModel(LUT_SIGS, dumps=LUT_DUMPS)
+        model.install(w.m)
+        post = bytearray(0x120)
+        post[0:0x20] = struct.pack("<8f", *dof)
+        view = bytearray(0xC70)
+        view[0x138:0x13C] = struct.pack("<f", z_near)
+        view[0x780:0x788] = struct.pack("<Q", w.alloc(bytes(post)))
+        w.write(LUT_VIEW, bytes(view))
+        for target in range(16):
+            w.write(RENDER_TARGETS + 0x20 * target, struct.pack("<QQQHHI", 0x7000 + target, 0x8000 + target,
+                                                                 0x9000 + target, 640 + target, 360 + target,
+                                                                 int(target in cleared)))
+        w.u32(0x14282E5C4, scene_height)                                                    # vidConfig.sceneHeight
+        expected = _dof_fx_constants(dof, z_near, scene_height) if preset else {}
+        for index in (19, 20, 21, 22, 23, 85):
+            if index == 85:
+                value = struct.pack("<4f", *const85)
+            elif index in preset and index in expected:
+                words = list(expected[index])
+                if spoil and spoil[0] == index:
+                    words[spoil[1]] ^= 0x00400000
+                value = struct.pack("<4I", *words)
+            else:
+                value = struct.pack("<4f", 9.0, 9.0, 9.0, 9.0)
+            w.write(SOURCE_STATE + 0x800 + 16 * index, value)
+            w.write(SOURCE_STATE + 0x18C0 + 2 * index, struct.pack("<H", 0x100 + index))
+        w.write(SOURCE_STATE + 0x1530 + 8 * 8, struct.pack("<Q", 0x5A08))                   # input.codeImages[8]
+        w.write(SOURCE_STATE + 0x1B50, struct.pack("<B3xii", 7, 11, 22))
+        state = bytearray(0x100)
+        state[0xD0:0xD8] = struct.pack("<Q", model.new("ID3D11DeviceContext"))
+        w.write(0x14091DEF0, struct.pack("<QQ", SOURCE_STATE, w.alloc(bytes(state))))       # gfxCmdBufContext
+        for i in range(4):                                                                  # dof_downsample .. postfx_dof
+            w.write(0x142838418 + 8 * i, struct.pack("<Q", 0x6200 + 0x10 * i))
+        w.u32(0x14282E52C, gpus)
+        w.u8(DOF_DIRTY, dirty)
+    return setup
+
+
+def dof_bias_setup(bias, dtype=2, enabled=True):
+    def setup(w):
+        value = w.alloc(str(bias).encode() + b"\0") if dtype == 8 else bias
+        write_dvar(w, 0x1427E6E70, VID_DVARS, enabled, dtype, value)                        # r_dof_bias
+    return setup
+
+
+_ALL = (19, 20, 21, 22, 23)
+CASES.extend([
+    {"name": "RB_DepthOfFieldFX", "ret": "void", "builds": STORE,
+     "fakes": {"RB_GetSceneDepthOfFieldEquation": _dof_equation, "RB_DofBiasPow": _dof_bias_pow,
+               "R_SetRenderTarget": lambda mu: None, "RB_FullScreenColoredFilter": _dof_filter,
+               "RB_GaussianFilterImage": lambda mu: None},
+     "observe": {"RB_GetSceneDepthOfFieldEquation": "", "RB_DofBiasPow": "f", "R_SetRenderTarget": "xb",
+                 "RB_FullScreenColoredFilter": "qi", "RB_GaussianFilterImage": "fb"},
+     "inputs": [{"args": [LUT_VIEW], "setup": dof_fx_setup(**kw)} for kw in (
+         {}, {"preset": _ALL},
+         *[{"preset": _ALL, "spoil": (index, component)} for index in _ALL for component in range(4)],
+         {"dof": (0.05, 30.0, 10.0, 60.0, 1000.0, 7000.0, 6.0, 1.8)},
+         {"dof": (0.05, 0.08, 10.0, 60.0, 1000.0, 7000.0, 6.0, 1.8), "preset": _ALL},
+         {"dof": (40.0, 30.0, 10.0, 60.0, 1000.0, 7000.0, 6.0, 1.8)},
+         {"dof": (float("nan"), 30.0, 1.0, 2.0, 3.0, 4.0, 6.0, 1.8)},
+         {"dof": (5.0, float("nan"), 1.0, 2.0, 3.0, 4.0, 6.0, 1.8)},
+         {"dof": (5.0, 30.0, 10.0, 60.0, 1000.0, 7000.0, 0.0, 1.8)},        # no near blur: divisions by zero
+         {"dof": (5.0, 30.0, 10.0, 60.0, 1000.0, 7000.0, 4.0, 0.0)},
+         {"scene_height": 0}, {"scene_height": 2160}, {"scene_height": 0x80000000}, {"scene_height": 0xFFFFFFFF},
+         {"z_near": 0.0},
+         {"gpus": 2}, {"gpus": 2, "cleared": (14,)}, {"gpus": 2, "cleared": (9,)}, {"gpus": 2, "cleared": (9, 14)},
+         {"dirty": 1}, {"dirty": 1, "gpus": 2}, {"const85": (0.0, 3.0, 1.0, 1.0)},
+     )]},
+    {"name": "RB_DofBiasPow", "ret": "float", "builds": STORE, "imports": dict(CRT_CONVERT_IMPORTS, **B11_GAMMA_IMPORTS),
+     "inputs": [{"args": [("f", x)], "setup": dof_bias_setup(**kw)} for x, kw in (
+         (0.5, {"bias": 2.0}), (2.0, {"bias": 0.5}), (0.25, {"bias": 3, "dtype": 6}), (0.25, {"bias": 1.5, "dtype": 8}),
+         (3.0, {"bias": 0.0, "enabled": False}), (0.0, {"bias": 0.0}), (-2.0, {"bias": 0.5}),
+         (float("nan"), {"bias": 1.0}), (float("inf"), {"bias": -1.0}))]},
+])

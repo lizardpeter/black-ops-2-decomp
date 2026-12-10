@@ -488,8 +488,8 @@ function	name	site	slot	interface	method	receiver	confidence
 14075DF60		14075E8B3	50	ID3D11DeviceContext	ClearRenderTargetView	state.prim.device	medium
 14075DF60		14075EBA3	50	ID3D11DeviceContext	ClearRenderTargetView	state.prim.device	medium
 14075DF60		14075EF12	50	ID3D11DeviceContext	ClearRenderTargetView	state.prim.device	medium
-140760950		140760D03	50	ID3D11DeviceContext	ClearRenderTargetView	state.prim.device	medium
-140760950		140760DE6	50	ID3D11DeviceContext	ClearRenderTargetView	state.prim.device	medium
+140760950	RB_DepthOfFieldFX	140760D03	50	ID3D11DeviceContext	ClearRenderTargetView	state.prim.device	medium
+140760950	RB_DepthOfFieldFX	140760DE6	50	ID3D11DeviceContext	ClearRenderTargetView	state.prim.device	medium
 140760FA0	RB_DepthOfFieldHQ	1407612F2	50	ID3D11DeviceContext	ClearRenderTargetView	state.prim.device	medium
 140760FA0	RB_DepthOfFieldHQ	14076143B	50	ID3D11DeviceContext	ClearRenderTargetView	state.prim.device	medium
 1407619E0	R_ForceDefaultSamplers	140761A31	8		slot8	global:142C414F0	low
