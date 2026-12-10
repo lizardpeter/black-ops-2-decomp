@@ -25,6 +25,7 @@
 #include "enhanced/frame_timing.h"
 #include "enhanced/custom_games.h"
 #include "enhanced/enhanced_config.h"
+#include "enhanced/live_offline_name.h"
 
 #include "client/client.h"
 #include "qcommon/qcommon.h"
@@ -126,6 +127,7 @@ void Com_Frame_Try_Block_Function()
 	sub_1403A2FF0(localClientNum);
 #ifndef T6_STORE_ZM
 	EnhancedConfig_WriteIfChanged();  // P0023: archived settings to t6_enhanced.cfg when one changed
+	OfflinePlayerName_Update();       // P0025: the offline player's name follows the `name` setting
 #endif
 	store_14226A120 = 0;
 	int minMsec = 1;
@@ -180,9 +182,11 @@ void Com_ExecStartupConfigs(LocalClientNum_t localClientNum, const char *configF
 		Cbuf_AddText(localClientNum, va("exec %s\n", configFile));
 	Cbuf_AddText(localClientNum, va("binds %s\n", "bindings_mp.bdg"));
 	Cbuf_AddText(localClientNum, va("updateMustHaveBindings\n"));
+	OfflinePlayerName_Register();  // P0025, so the file can set it
 	EnhancedConfig_AddToBuffer(localClientNum);
 	Cbuf_Execute(localClientNum, Com_LocalClient_GetControllerIndex(localClientNum));
 	Cbuf_Execute(localClientNum, Com_LocalClient_GetControllerIndex(localClientNum));
+	OfflinePlayerName_Update();
 }
 #endif
 
