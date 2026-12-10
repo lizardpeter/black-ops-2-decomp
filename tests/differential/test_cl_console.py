@@ -1600,3 +1600,42 @@ CASES += [
     {"name": "CL_PlayTextFXPulseSounds", "ret": "void", "builds": SERVER, "fakes": PULSE_FAKES, "observe": PULSE_SEEN,
      "inputs": pulse_inputs(400, 3396)},
 ]
+
+
+# --- A kill line: with or without an attacker (a suicide adds the localized text), every colour (and invalid ones,
+# which fire the asserts), the console's pending line finished first, cl_noprint, and the console started on demand.
+VICTIM, ATTACKER = STRINGS + 0x100, STRINGS + 0x140
+DEATH_FAKES = dict(REVIVE_FAKES, **{"Dvar_GetBool": lambda mu: L["noprint"], "Con_OneTimeInit": lambda mu: None,
+                                    "Con_UpdateNotifyLine": lambda mu: None,
+                                    "UI_SafeTranslateString": lambda mu: STRINGS + 0x180})
+DEATH_SEEN = dict(REVIVE_SEEN, **{"Dvar_GetBool": "i", "Con_OneTimeInit": "", "UI_SafeTranslateString": "s"})
+
+
+def death_inputs(n, seed):
+    out = []
+    r = random.Random(seed)
+    for case in revive_inputs(n, seed):
+        q = {"noprint": r.choice([0, 0, 0, 1]), "init": r.choice([1, 1, 0]), "lineOffset": r.choice([0, 0, 12]),
+             "display": r.choice([4, 5]), "active": r.choice([5, 6]),
+             "attacker": r.choice(["", "Price", "^1x" * 30]), "victim": r.choice(["Soap", "", "v" * 60])}
+        a = [0, ATTACKER, r.choice([0x31, 0x37, 0x5E, 0x2F, 0x3A]), VICTIM, r.choice([0x30, 0x39, 0x5E, 0x41]),
+             MATERIAL, float_bits(r.choice([1.0, 0.5])), float_bits(1.0), r.choice([0, 1])]
+
+        def setup(w, base=case["setup"], q=q):
+            base(w)
+            L.update(noprint=q["noprint"])
+            w.write(ATTACKER, q["attacker"].encode() + b"\0")
+            w.write(VICTIM, q["victim"].encode() + b"\0")
+            w.write(STRINGS + 0x180, b"committed suicide\0")
+            w.write(CON, struct.pack("<i", q["init"]))
+            w.write(CON + 0x10238, struct.pack("<Ii", q["lineOffset"], q["display"]))
+            w.write(CON + 4 + 0x2C, struct.pack("<i", q["active"]))
+            w.write(NOPRINT, struct.pack("<I", NOPRINT))
+        out.append({"args": a, "setup": setup})
+    return out
+
+
+CASES += [
+    {"name": "CL_DeathMessagePrint", "ret": "void", "builds": SERVER, "fakes": DEATH_FAKES, "observe": DEATH_SEEN,
+     "inputs": death_inputs(400, 1547)},
+]

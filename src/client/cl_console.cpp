@@ -80,6 +80,7 @@ void CL_DrawText(const ScreenPlacement *scrPlace, const char *text, int maxChars
                  int horzAlign, int vertAlign, float xScale, float yScale, const vec4_t &color,
                  int style);  // client/cl_scrn.cpp
 bool CL_SplitscreenEnabled();
+const char *UI_SafeTranslateString(const char *reference);  // ui/ui_main.cpp
 extern const dvar_t *cl_deathMessageWidth;
 bool IsValidMaterialHandle(Material *const material);  // gfx_d3d/r_material.cpp
 void CL_GetScreenDimensions(int *width, int *height, float *aspect, LocalClientNum_t localClientNum);  // client/splitscreen.cpp
@@ -1018,6 +1019,76 @@ void CL_ReviveMessagePrint(LocalClientNum_t localClientNum, const char *reviveSt
 	if (!pixelWidth)
 		pixelWidth = con.visiblePixelWidth;
 	CL_ConsolePrint(localClientNum, 6, reviveMsg, 0, pixelWidth, 0);
+}
+
+// 004F9810  client/cl_console.cpp:1547
+// A kill line in the obituary window: "^<color>attacker^7 " (when there is an attacker), the weapon's icon, then
+// " ^<color>victim" (and " <suicide text>" without an attacker), at cl_deathMessageWidth or the console's width. A
+// line still being built in the console is finished first.
+void CL_DeathMessagePrint(LocalClientNum_t localClientNum, const char *attackerName, char attackerColorIndex,
+                          const char *victimName, char victimColorIndex, Material *iconShader, float iconWidth,
+                          float iconHeight, bool horzFlipIcon)
+{
+	assert_at(1553, attackerName != 0);
+	assert_at(1554, victimName != 0);
+	asserttext_at(1555, victimColorIndex != '^' && victimColorIndex >= (unsigned char)'0' &&
+	                        victimColorIndex <= (unsigned char)'9',
+	              "((&victimColorIndex) && (*(&victimColorIndex) != '^') && (*(&victimColorIndex) >= ((unsigned char)'0')) && (*(&victimColorIndex) <= ((unsigned char)'9')))");
+	asserttext_at(1556, attackerColorIndex != '^' && attackerColorIndex >= (unsigned char)'0' &&
+	                        attackerColorIndex <= (unsigned char)'9',
+	              "((&attackerColorIndex) && (*(&attackerColorIndex) != '^') && (*(&attackerColorIndex) >= ((unsigned char)'0')) && (*(&attackerColorIndex) <= ((unsigned char)'9')))");
+	if (Dvar_GetBool(cl_noprint))
+		return;
+	if (!con.initialized)
+	{
+		Con_OneTimeInit();
+		assert_at(1565, con.initialized);
+	}
+	if (con.lineOffset)
+		Con_FinishTempLine(localClientNum, con.prevChannel, 0);
+	ColorIndex('7');  // its result unused: the white below is a literal '7'
+	char deathMsg[1024];
+	unsigned int deathMsgLen = 0;
+	if (*attackerName)
+	{
+		assertftext_at(1579, (unsigned char)'0' <= attackerColorIndex && attackerColorIndex <= (unsigned char)'9',
+		               "((unsigned char)'0')) <= (attackerColorIndex) && (attackerColorIndex) <= (((unsigned char)'9')",
+		               "attackerColorIndex not in [COLOR_FIRST, COLOR_LAST]\n\t%i not in [%i, %i]",
+		               attackerColorIndex, '0', '9');
+		deathMsgLen = CL_AddMessageChar(deathMsg, deathMsgLen, sizeof(deathMsg), '^');
+		deathMsgLen = CL_AddMessageChar(deathMsg, deathMsgLen, sizeof(deathMsg), attackerColorIndex);
+		deathMsgLen = CL_AddMessageString(deathMsg, deathMsgLen, sizeof(deathMsg), attackerName);
+		deathMsgLen = CL_AddMessageChar(deathMsg, deathMsgLen, sizeof(deathMsg), '^');
+		deathMsgLen = CL_AddMessageChar(deathMsg, deathMsgLen, sizeof(deathMsg), '7');
+		deathMsgLen = CL_AddMessageChar(deathMsg, deathMsgLen, sizeof(deathMsg), ' ');
+	}
+	deathMsgLen = CL_AddMessageIcon(deathMsg, deathMsgLen, sizeof(deathMsg), iconShader, iconWidth, iconHeight,
+	                                horzFlipIcon);
+	assertftext_at(1590, (unsigned char)'0' <= victimColorIndex && victimColorIndex <= (unsigned char)'9',
+	               "((unsigned char)'0')) <= (victimColorIndex) && (victimColorIndex) <= (((unsigned char)'9')",
+	               "victimColorIndex not in [COLOR_FIRST, COLOR_LAST]\n\t%i not in [%i, %i]", victimColorIndex, '0',
+	               '9');
+	deathMsgLen = CL_AddMessageChar(deathMsg, deathMsgLen, sizeof(deathMsg), ' ');
+	deathMsgLen = CL_AddMessageChar(deathMsg, deathMsgLen, sizeof(deathMsg), '^');
+	deathMsgLen = CL_AddMessageChar(deathMsg, deathMsgLen, sizeof(deathMsg), victimColorIndex);
+	deathMsgLen = CL_AddMessageString(deathMsg, deathMsgLen, sizeof(deathMsg), victimName);
+	if (!*attackerName)
+	{
+		deathMsgLen = CL_AddMessageChar(deathMsg, deathMsgLen, sizeof(deathMsg), ' ');
+		deathMsgLen = CL_AddMessageString(deathMsg, deathMsgLen, sizeof(deathMsg),
+		                                  UI_SafeTranslateString("CGAME_QUAKE_SUICIDE"));
+	}
+	deathMsgLen = CL_AddMessageChar(deathMsg, deathMsgLen, sizeof(deathMsg), '\n');
+	assertftext_at(1607, deathMsgLen < sizeof(deathMsg),
+	               "deathMsgLen) < ((sizeof( deathMsg ) / (sizeof( deathMsg[0] ) * (sizeof( deathMsg ) != 4 || "
+	               "sizeof( deathMsg[0] ) <= 4)))",
+	               "deathMsgLen < ARRAY_COUNT( deathMsg )\n\t%i, %i", deathMsgLen, 1024);
+	deathMsg[deathMsgLen] = 0;
+	assert_at(1610, cl_deathMessageWidth);
+	int pixelWidth = Dvar_GetInt(cl_deathMessageWidth);
+	if (!pixelWidth)
+		pixelWidth = con.visiblePixelWidth;
+	CL_ConsolePrint(localClientNum, 6, deathMsg, 0, pixelWidth, 0);
 }
 
 // 004F5900  client/cl_console.cpp:1778
