@@ -7,7 +7,6 @@
 #include <math.h>
 
 void RB_SetVisionSetColorCorrection(const GfxViewInfo *viewInfo);  // 14075AF50
-extern Material *store_createLut2dvMaterial;                         // the built-in "create_lut2dv"
 extern const dvar_t *store_vc_LUT;
 extern const dvar_t *store_exp_softclip;
 
@@ -44,7 +43,7 @@ static void Store_ClearTargetOnceForMultiGpu(unsigned char target,ID3D11DeviceCo
 void RB_CreateVisionLut(const GfxViewInfo *viewInfo)
 {
     if(store_world->lutMaterial==nullptr){
-        store_world->lutMaterial=store_createLut2dvMaterial;
+        store_world->lutMaterial=rgp.createLut2dv;
     }
     RB_SetVisionSetColorCorrection(viewInfo);
     // the atlas holds one 32-pixel row per LUT
@@ -107,10 +106,6 @@ void RB_CreateVisionLut(const GfxViewInfo *viewInfo)
 // 1407607E0  gfx_d3d/rb_postfx.cpp (Xbox 360 client MAP: RB_GetSceneDepthOfFieldEquation 82CD35D8)
 void RB_GetSceneDepthOfFieldEquation(float nearStart,float nearEnd,float farStart,float farEnd,float *equation,float zNear);
 extern const dvar_t *store_r_txaa;
-extern Material *store_dofHqDownsampleMaterial;   // the built-in "dof_hq_downsample"
-extern Material *store_dofHqBlurMaterial;         // "dof_hq_blur"
-extern Material *store_dofHqFinalMaterial;        // "dof_hq_final"
-extern Material *store_dofHqFinalExtraMaterial;   // "dof_hq_final_extra"
 
 // The server PDB's GfxDepthOfField, at the start of GfxPostFxInfo
 struct GfxDepthOfField {
@@ -180,7 +175,7 @@ void RB_DepthOfFieldHQ(GfxViewInfo *viewInfo,int quality)
     gfxCmdBufSourceState.input.codeImages[29]=store_renderTargets[26].image;
     gfxCmdBufSourceState.input.codeImages[30]=store_renderTargets[7].image;
     Store_UpdateCodeConstant(&gfxCmdBufSourceState,85,0.0f,0.0f,1.0f,1.0f);
-    RB_FullScreenColoredFilter(store_dofHqBlurMaterial,0xFFFFFFFFu);
+    RB_FullScreenColoredFilter(rgp.dofHqBlur,0xFFFFFFFFu);
     const float fullWidth=static_cast<float>(static_cast<int>(sourceWidth));
     float width=fullWidth;
     float passHeight=height;
@@ -200,7 +195,7 @@ void RB_DepthOfFieldHQ(GfxViewInfo *viewInfo,int quality)
         gfxCmdBufSourceState.input.consts[107][1]=1.0f/passHeight;
         gfxCmdBufSourceState.input.consts[107][3]=1.0f/static_cast<float>(pass*2+2);
         Store_UpdateCodeConstant(&gfxCmdBufSourceState,85,0.0f,0.0f,1.0f,1.0f);
-        RB_FullScreenColoredFilter(store_dofHqDownsampleMaterial,0xFFFFFFFFu);
+        RB_FullScreenColoredFilter(rgp.dofHqDownsample,0xFFFFFFFFu);
         width*=0.5f;
         passHeight*=0.5f;
     }
@@ -211,7 +206,7 @@ void RB_DepthOfFieldHQ(GfxViewInfo *viewInfo,int quality)
     R_SetRenderTarget(&context,35);
     Store_ClearTargetOnceForMultiGpu(35,&gfxCmdBufContext.state->prim.device);
     ++gfxCmdBufSourceState.constVersions[107];
-    const Material *const finalMaterial=quality==1?store_dofHqFinalMaterial:store_dofHqFinalExtraMaterial;
+    const Material *const finalMaterial=quality==1?rgp.dofHqFinal:rgp.dofHqFinalExtra;
     gfxCmdBufSourceState.input.codeImages[28]=store_renderTargets[28].image;
     gfxCmdBufSourceState.input.codeImageSamplerStates[28]=0x72;
     gfxCmdBufSourceState.input.consts[107][2]=0.0f;
@@ -228,11 +223,6 @@ extern const dvar_t *store_r_ssaoBias;
 extern const dvar_t *store_r_ssaoRadius;
 extern const dvar_t *store_r_ssaoScale;
 extern const dvar_t *store_r_ssaoIntensity;
-extern Material *store_ssaoAoMaterial;              // the built-in "ssao_ao"
-extern Material *store_ssaoApplyMaterial;           // "ssao_apply"
-extern Material *store_ssaoBlurMaterial;            // "ssao_blur"
-extern Material *store_ssaoMinifyMaterial;          // "ssao_minify"
-extern Material *store_ssaoReconstructCszMaterial;  // "ssao_reconstruct_csz"
 
 // a float dvar, 0 without it (the getter is inlined with its null check)
 static float Store_DvarFloatOrZero(const dvar_t *dvar)
@@ -269,7 +259,7 @@ void RB_SSAO(const GfxViewInfo *viewInfo)
     gfxCmdBufSourceState.input.consts[107][3]=0.0f;
     gfxCmdBufSourceState.input.consts[107][1]=-1.0f;
     Store_UpdateCodeConstant(&gfxCmdBufSourceState,85,0.0f,0.0f,1.0f,1.0f);
-    RB_FullScreenColoredFilter(store_ssaoReconstructCszMaterial,0xFFFFFFFFu);
+    RB_FullScreenColoredFilter(rgp.ssaoReconstructMaterial,0xFFFFFFFFu);
     for(int level=0;level<5;++level){
         const unsigned char target=static_cast<unsigned char>(48+level);
         Store_SetPassTarget(target);
@@ -281,7 +271,7 @@ void RB_SSAO(const GfxViewInfo *viewInfo)
         gfxCmdBufSourceState.input.consts[107][3]=0.0f;
         gfxCmdBufSourceState.input.codeImages[13]=store_renderTargets[47+level].image;
         Store_UpdateCodeConstant(&gfxCmdBufSourceState,85,0.0f,0.0f,1.0f,1.0f);
-        RB_FullScreenColoredFilter(store_ssaoMinifyMaterial,0xFFFFFFFFu);
+        RB_FullScreenColoredFilter(rgp.ssaoMinifyMaterial,0xFFFFFFFFu);
     }
     Store_SetPassTarget(53);
     {
@@ -312,7 +302,7 @@ void RB_SSAO(const GfxViewInfo *viewInfo)
     gfxCmdBufSourceState.input.consts[108][2]=(1.0f-projection->m[0][2])/projection->m[0][0];
     gfxCmdBufSourceState.input.consts[108][1]=-2.0f/(height*projection->m[1][1]);
     Store_UpdateCodeConstant(&gfxCmdBufSourceState,85,0.0f,0.0f,1.0f,1.0f);
-    RB_FullScreenColoredFilter(store_ssaoAoMaterial,0xFFFFFFFFu);
+    RB_FullScreenColoredFilter(rgp.ssaoMaterial,0xFFFFFFFFu);
     // blur across, then down
     Store_SetPassTarget(54);
     Store_ClearTargetOnceForMultiGpu(54,&gfxCmdBufState.prim.device);
@@ -324,7 +314,7 @@ void RB_SSAO(const GfxViewInfo *viewInfo)
     gfxCmdBufSourceState.input.codeImages[13]=store_renderTargets[53].image;
     gfxCmdBufSourceState.input.codeImageSamplerStates[13]=0x62;
     Store_UpdateCodeConstant(&gfxCmdBufSourceState,85,0.0f,0.0f,1.0f,1.0f);
-    RB_FullScreenColoredFilter(store_ssaoBlurMaterial,0xFFFFFFFFu);
+    RB_FullScreenColoredFilter(rgp.ssaoBlurMaterial,0xFFFFFFFFu);
     Store_SetPassTarget(53);
     ++gfxCmdBufSourceState.constVersions[107];
     gfxCmdBufSourceState.input.consts[107][0]=0.0f;
@@ -334,7 +324,7 @@ void RB_SSAO(const GfxViewInfo *viewInfo)
     gfxCmdBufSourceState.input.codeImages[13]=store_renderTargets[54].image;
     gfxCmdBufSourceState.input.codeImageSamplerStates[13]=0x62;
     Store_UpdateCodeConstant(&gfxCmdBufSourceState,85,0.0f,0.0f,1.0f,1.0f);
-    RB_FullScreenColoredFilter(store_ssaoBlurMaterial,0xFFFFFFFFu);
+    RB_FullScreenColoredFilter(rgp.ssaoBlurMaterial,0xFFFFFFFFu);
     // onto the scene
     Store_SetPassTarget(viewInfo->sceneComposition.mainSceneMSAA);
     const float intensity=Store_DvarFloatOrZero(store_r_ssaoIntensity);
@@ -346,15 +336,11 @@ void RB_SSAO(const GfxViewInfo *viewInfo)
     gfxCmdBufSourceState.input.consts[107][2]=0.0f;
     gfxCmdBufSourceState.input.consts[107][3]=0.0f;
     Store_UpdateCodeConstant(&gfxCmdBufSourceState,85,0.0f,0.0f,1.0f,1.0f);
-    RB_FullScreenColoredFilter(store_ssaoApplyMaterial,0xFFFFFFFFu);
+    RB_FullScreenColoredFilter(rgp.ssaoApplyMaterial,0xFFFFFFFFu);
     gfxCmdBufSourceState.input.codeImages[13]=store_renderTargets[13].image;
 }
 
 extern const dvar_t *store_r_dof_bias;
-extern Material *store_dofDownsampleMaterial;  // the built-in "dof_downsample"
-extern Material *store_dofNearCocMaterial;     // "dof_near_coc"
-extern Material *store_smallBlurMaterial;      // "small_blur"
-extern Material *store_postFxDofMaterial;      // "postfx_dof"
 
 // 1407608C0  gfx_d3d/rb_postfx.cpp (name made up): a blur fraction shaped by r_dof_bias, 0 without the dvar
 float RB_DofBiasPow(float fraction)
@@ -400,19 +386,19 @@ void RB_DepthOfFieldFX(const GfxViewInfo *viewInfo)
     Store_SetPassTarget(14);
     Store_ClearTargetOnceForMultiGpu(14,&gfxCmdBufContext.state->prim.device);
     Store_UpdateCodeConstant(&gfxCmdBufSourceState,85,0.0f,0.0f,1.0f,1.0f);
-    RB_FullScreenColoredFilter(store_dofDownsampleMaterial,0xFFFFFFFFu);
+    RB_FullScreenColoredFilter(rgp.dofDownsampleMaterial,0xFFFFFFFFu);
     RB_GaussianFilterImage(dof->nearBlur*0.25f,14,13);
     Store_SetPassTarget(9);
     Store_ClearTargetOnceForMultiGpu(9,&gfxCmdBufContext.state->prim.device);
     Store_UpdateCodeConstant(&gfxCmdBufSourceState,85,0.0f,0.0f,1.0f,1.0f);
-    RB_FullScreenColoredFilter(store_dofNearCocMaterial,0xFFFFFFFFu);
+    RB_FullScreenColoredFilter(rgp.dofNearCocMaterial,0xFFFFFFFFu);
     Store_SetPassTarget(14);
     gfxCmdBufSourceState.input.codeImages[8]=store_renderTargets[9].image;
     Store_UpdateCodeConstant(&gfxCmdBufSourceState,85,0.0f,0.0f,1.0f,1.0f);
-    RB_FullScreenColoredFilter(store_smallBlurMaterial,0xFFFFFFFFu);
+    RB_FullScreenColoredFilter(rgp.smallBlurMaterial,0xFFFFFFFFu);
     Store_SetPassTarget(2);
     Store_UpdateCodeConstant(&gfxCmdBufSourceState,85,0.0f,0.0f,1.0f,1.0f);
-    RB_FullScreenColoredFilter(store_postFxDofMaterial,0xFFFFFFFFu);
+    RB_FullScreenColoredFilter(rgp.postFxDofMaterial,0xFFFFFFFFu);
 }
 
 // NVIDIA's TXAA library, linked into the exe (1400022B0; the name and parameters are the public TXAA SDK's).
@@ -605,19 +591,6 @@ extern const dvar_t *r_fxaa;
 extern const dvar_t *store_r_dofHDR;
 extern const dvar_t *store_r_bloomHiQuality;
 extern const dvar_t *store_r_zombieDarkness;
-extern Material *store_bloomDownsampleMaterial;                // the built-in "bloom_downsample"
-extern Material *store_bloomDownsampleHqMaterial;              // "bloom_downsample_hq"
-extern Material *store_bloomDownsampleConvolutionMaterial;     // "bloom_downsample_convolution"
-extern Material *store_bloomDownsampleConvolutionHqMaterial;   // "bloom_downsample_convolution_hq"
-extern Material *store_bloomBlurXMaterial;                     // "bloom_blur_x"
-extern Material *store_bloomBlurYMaterial;                     // "bloom_blur_y"
-extern Material *store_bloomCombineHiloMaterial;               // "bloom_combine_hilo"
-extern Material *store_bloomApplyMaterial;                     // "bloom_apply"
-extern Material *store_bloomApplyHqMaterial;                   // "bloom_apply_hq"
-extern Material *store_bloomApplyThermalMaterial;              // "bloom_apply_thermal"
-extern Material *store_resampleFinalMaterial;                  // "resample_final"
-extern Material *store_fxaaMaterial;                           // "$fxaa"
-extern Material *store_zombieDarknessMaterial;                 // "zombie_darkness"
 
 static float Store_TargetWidth(unsigned char target)
 {
@@ -761,7 +734,7 @@ void RB_BloomLDR(const GfxViewInfo *viewInfo)
             ++gfxCmdBufSourceState.constVersions[108];
             ++gfxCmdBufSourceState.constVersions[109];
             ++gfxCmdBufSourceState.constVersions[110];
-            material=store_bloomDownsampleHqMaterial;
+            material=rgp.bloomDownsampleHQ;
             const float farLeft=-2.625f/width;
             const float nearUp=-0.875f/height;
             const float nearLeft=-0.875f/width;
@@ -785,7 +758,7 @@ void RB_BloomLDR(const GfxViewInfo *viewInfo)
             gfxCmdBufSourceState.input.consts[110][1]=nearRight;
             gfxCmdBufSourceState.input.consts[110][3]=nearDown;
         }else{
-            material=store_bloomDownsampleMaterial;
+            material=rgp.bloomDownsample;
             gfxCmdBufSourceState.input.consts[107][0]=-1.0f/width;
             gfxCmdBufSourceState.input.consts[107][1]=-1.0f/height;
             gfxCmdBufSourceState.input.consts[107][2]=1.0f/width;
@@ -798,46 +771,46 @@ void RB_BloomLDR(const GfxViewInfo *viewInfo)
     Store_SetPassTarget(40);
     Store_ClearTargetOnceForMultiGpu(40,&gfxCmdBufContext.state->prim.device);
     Store_BloomConvolutionTaps(38,hiQuality);
-    Store_BloomFilter(hiQuality?store_bloomDownsampleConvolutionHqMaterial:store_bloomDownsampleConvolutionMaterial);
+    Store_BloomFilter(hiQuality?rgp.bloomDownsampleConvolutionHQ:rgp.bloomDownsampleConvolution);
     Store_SetPassTarget(42);
     Store_ClearTargetOnceForMultiGpu(42,&gfxCmdBufContext.state->prim.device);
     Store_BloomConvolutionTaps(40,hiQuality);
-    Store_BloomFilter(hiQuality?store_bloomDownsampleConvolutionHqMaterial:store_bloomDownsampleConvolutionMaterial);
+    Store_BloomFilter(hiQuality?rgp.bloomDownsampleConvolutionHQ:rgp.bloomDownsampleConvolution);
 
     // the smallest one blurred, through target 43
     Store_SetPassTarget(43);
     Store_ClearTargetOnceForMultiGpu(43,&gfxCmdBufContext.state->prim.device);
     Store_BloomBlurYTaps(43,40);  // not the convolution just drawn into 42: bugs.tsv B0079
-    Store_BloomFilter(store_bloomBlurYMaterial);
+    Store_BloomFilter(rgp.bloomBlurY);
     Store_SetPassTarget(42);
     Store_BloomBlurXTaps(42,43);
-    Store_BloomFilter(store_bloomBlurXMaterial);
+    Store_BloomFilter(rgp.bloomBlurX);
 
     // combined with the middle one into target 41, and that blurred through target 40
     Store_SetPassTarget(41);
     Store_ClearTargetOnceForMultiGpu(41,&gfxCmdBufContext.state->prim.device);
     gfxCmdBufSourceState.input.codeImages[28]=store_renderTargets[40].image;
     gfxCmdBufSourceState.input.codeImages[29]=store_renderTargets[42].image;
-    Store_BloomFilter(store_bloomCombineHiloMaterial);
+    Store_BloomFilter(rgp.bloomCombineHiLo);
     Store_SetPassTarget(40);
     Store_BloomBlurYTaps(41,41);
-    Store_BloomFilter(store_bloomBlurYMaterial);
+    Store_BloomFilter(rgp.bloomBlurY);
     Store_SetPassTarget(41);
     Store_BloomBlurXTaps(40,40);
-    Store_BloomFilter(store_bloomBlurXMaterial);
+    Store_BloomFilter(rgp.bloomBlurX);
 
     if(hiQuality){
         // upsampled into target 39 and blurred once more, through target 38
         Store_SetPassTarget(39);
         Store_ClearTargetOnceForMultiGpu(39,&gfxCmdBufContext.state->prim.device);
         gfxCmdBufSourceState.input.codeImages[28]=store_renderTargets[41].image;
-        Store_BloomFilter(store_resampleFinalMaterial);
+        Store_BloomFilter(rgp.resampleFinal);
         Store_SetPassTarget(38);
         Store_BloomBlurYTaps(39,39);
-        Store_BloomFilter(store_bloomBlurYMaterial);
+        Store_BloomFilter(rgp.bloomBlurY);
         Store_SetPassTarget(39);
         Store_BloomBlurXTaps(38,38);
-        Store_BloomFilter(store_bloomBlurXMaterial);
+        Store_BloomFilter(rgp.bloomBlurX);
     }
 
     // the frame buffer: the scene, the bloom and the lookup table
@@ -847,14 +820,14 @@ void RB_BloomLDR(const GfxViewInfo *viewInfo)
     gfxCmdBufSourceState.input.codeImages[30]=*sceneImage;
     const Material *applyMaterial;
     if(viewInfo->drawInfrared){
-        applyMaterial=store_bloomApplyThermalMaterial;
+        applyMaterial=rgp.bloomApplyThermal;
         gfxCmdBufSourceState.input.codeImages[41]=Image_GetProg(35);
         gfxCmdBufSourceState.input.codeImages[42]=Image_GetProg(37);
         gfxCmdBufSourceState.input.codeImages[28]=store_renderTargets[41].image;
         gfxCmdBufSourceState.input.codeImages[31]=store_renderTargets[57].image;
     }else if(hiQuality){
         ++gfxCmdBufSourceState.constVersions[107];
-        applyMaterial=store_bloomApplyHqMaterial;
+        applyMaterial=rgp.bloomApplyHQ;
         const float width=Store_TargetWidth(38);
         const float height=Store_TargetHeight(38);
         gfxCmdBufSourceState.input.consts[107][0]=width;
@@ -863,7 +836,7 @@ void RB_BloomLDR(const GfxViewInfo *viewInfo)
         gfxCmdBufSourceState.input.consts[107][2]=1.0f/width;
         gfxCmdBufSourceState.input.codeImages[28]=store_renderTargets[39].image;
     }else{
-        applyMaterial=store_bloomApplyMaterial;
+        applyMaterial=rgp.bloomApply;
         gfxCmdBufSourceState.input.codeImages[28]=store_renderTargets[41].image;
     }
     Store_BloomFilter(applyMaterial);
@@ -872,7 +845,7 @@ void RB_BloomLDR(const GfxViewInfo *viewInfo)
         StoreCmdBufContext context=gfxCmdBufContext;
         R_Resolve(&context,store_renderTargets[7].image);
         gfxCmdBufSourceState.input.codeImages[10]=store_renderTargets[7].image;
-        Store_BloomFilter(store_fxaaMaterial);
+        Store_BloomFilter(rgp.fxaaMaterial);
     }
     if(viewInfo->enableDarkness||(store_r_zombieDarkness!=nullptr&&Dvar_GetBool(store_r_zombieDarkness))){
         StoreCmdBufContext context=gfxCmdBufContext;
@@ -884,7 +857,7 @@ void RB_BloomLDR(const GfxViewInfo *viewInfo)
         gfxCmdBufSourceState.input.consts[107][3]=0.0f;
         gfxCmdBufSourceState.input.consts[107][0]=1.0f/Store_TargetWidth(8);
         gfxCmdBufSourceState.input.consts[107][1]=1.0f/Store_TargetHeight(8);
-        Store_BloomFilter(store_zombieDarknessMaterial);
+        Store_BloomFilter(rgp.zombieDarknessMaterial);
     }
     store_14075C240(viewInfo);
 }

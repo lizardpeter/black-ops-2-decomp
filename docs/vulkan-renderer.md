@@ -206,7 +206,9 @@ extraction and the test take any zone list; `tools/shaders/extract.py`). Those a
      eight `$white` .. `$blacktransparent` images. Material_Init: a table of 100 name and slot pairs at `1409186F0`
      registered through `14071A4E0`, with "Could not find material '%s'" when one is missing. R_InitLightDefs:
      `light_dynamic` through `140725760`. R_ClearFogs: four 0x1E4-byte fogs at store_clientFogs. R_InitWind: the
-     block at `144449100`. It needs the material slots named first (the server PDB's globals give the order). It
+     block at `144449100`. The slots it fills are the server PDB's `rgp` (`r_global_permanent_t`), now laid out
+     for the Store in `r_store_local.h` with every built-in material on the field of its name; rb_postfx.cpp uses
+     it, and the older `store_*` slot names in the other files are still to be moved onto it. It
      makes no Direct3D call itself.
    - The passes next to RB_CreateVisionLut, up to `140760FA0`: the same file's (rb_postfx.obj in the Xbox 360
      client's MAP).

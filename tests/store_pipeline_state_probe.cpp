@@ -714,33 +714,17 @@ bool s_occlusionQueriesInited = false;
 // rb_postfx.cpp (RB_CreateVisionLut is in the file, not replayed here)
 const dvar_t *store_vc_LUT = nullptr;
 const dvar_t *store_exp_softclip = nullptr;
-Material *store_createLut2dvMaterial = nullptr;
 void RB_SetVisionSetColorCorrection(const GfxViewInfo *) {}
 const dvar_t *store_r_txaa = nullptr;
-Material *store_dofHqDownsampleMaterial = nullptr;
-Material *store_dofHqBlurMaterial = nullptr;
-Material *store_dofHqFinalMaterial = nullptr;
-Material *store_dofHqFinalExtraMaterial = nullptr;
 void RB_GetSceneDepthOfFieldEquation(float, float, float, float, float *, float) {}
+// rgp: only rb_postfx.cpp reads it here, and its functions are not replayed
+alignas(8) unsigned char rgp[0xA0C8]{};  // r_global_permanent_t (r_store_local.h), as storage
 // RB_BloomLDR (in rb_postfx.cpp, not replayed here)
 const dvar_t *r_txaaSupported = nullptr;
 const dvar_t *r_fxaa = nullptr;
 const dvar_t *store_r_dofHDR = nullptr;
 const dvar_t *store_r_bloomHiQuality = nullptr;
 const dvar_t *store_r_zombieDarkness = nullptr;
-Material *store_bloomDownsampleMaterial = nullptr;
-Material *store_bloomDownsampleHqMaterial = nullptr;
-Material *store_bloomDownsampleConvolutionMaterial = nullptr;
-Material *store_bloomDownsampleConvolutionHqMaterial = nullptr;
-Material *store_bloomBlurXMaterial = nullptr;
-Material *store_bloomBlurYMaterial = nullptr;
-Material *store_bloomCombineHiloMaterial = nullptr;
-Material *store_bloomApplyMaterial = nullptr;
-Material *store_bloomApplyHqMaterial = nullptr;
-Material *store_bloomApplyThermalMaterial = nullptr;
-Material *store_resampleFinalMaterial = nullptr;
-Material *store_fxaaMaterial = nullptr;
-Material *store_zombieDarknessMaterial = nullptr;
 void store_14075C240(const GfxViewInfo *) {}
 void Dvar_SetVariant(dvar_t *, DvarValue, DvarSetSource) {}
 // RB_ResolveTXAA (in rb_postfx.cpp, not replayed here)
@@ -761,20 +745,11 @@ extern "C" void Store_ImageTrackMemory(void *,unsigned,unsigned,unsigned,unsigne
 const dvar_t *store_sm_sunQuality = nullptr;
 const dvar_t *store_sm_spotQuality = nullptr;
 const dvar_t *store_r_dof_bias = nullptr;
-Material *store_dofDownsampleMaterial = nullptr;
-Material *store_dofNearCocMaterial = nullptr;
-Material *store_smallBlurMaterial = nullptr;
-Material *store_postFxDofMaterial = nullptr;
 const dvar_t *store_r_ssao = nullptr;
 const dvar_t *store_r_ssaoBias = nullptr;
 const dvar_t *store_r_ssaoRadius = nullptr;
 const dvar_t *store_r_ssaoScale = nullptr;
 const dvar_t *store_r_ssaoIntensity = nullptr;
-Material *store_ssaoAoMaterial = nullptr;
-Material *store_ssaoApplyMaterial = nullptr;
-Material *store_ssaoBlurMaterial = nullptr;
-Material *store_ssaoMinifyMaterial = nullptr;
-Material *store_ssaoReconstructCszMaterial = nullptr;
 // rb_query.cpp's sprite helper (not reconstructed; RB_DrawOcclusionQuerySprite is in the file, not replayed here)
 void store_14073FD70(const float *, bool, int, int, unsigned int, float) {}
 GfxConfiguration gfxCfg{};
