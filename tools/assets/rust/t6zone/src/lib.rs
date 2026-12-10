@@ -31,6 +31,7 @@ pub mod collision;
 pub mod pe;
 pub mod rt;
 pub mod view;
+pub mod xanim;
 pub mod xmodel;
 pub mod zone;
 

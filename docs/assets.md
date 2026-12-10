@@ -51,7 +51,7 @@ Types with no Store loader can't occur in a Store zone.
 | 1 | `physpreset` | `PhysPreset` | 0x54 / 0x60 | 1401FC470 | 204 in 51 zones | yes | |
 | 2 | `physconstraints` | `PhysConstraints` | 0xa88 / 0xc90 | 1401FC7D0 | 5 in 5 zones | yes | |
 | 3 | `destructibledef` | `DestructibleDef` | 0x18 / 0x30 | 140204160 | 176 in 42 zones | yes | |
-| 4 | `xanim` | `XAnimParts` | 0x68 / 0x98 | 1401F9B40 | 51448 in 110 zones | yes | delta parts ([animations](assets/animations.md)) |
+| 4 | `xanim` | `XAnimParts` | 0x68 / 0x98 | 1401F9B40 | 51448 in 110 zones | yes | bones, key frames, notetracks, root motion ([animations](assets/animations.md)) |
 | 5 | `xmodel` | `XModel` | 0xf8 / 0x140 | 1401FD3B0 | 32672 in 133 zones | yes | mesh, bones, skinning ([models](assets/models.md)) |
 | 6 | `material` | `Material` | 0x70 / 0x88 | 1401FBEE0 | 10255 in 101 zones | yes | textures, constants, techniques, state ([materials](assets/materials.md)) |
 | 7 | `techset` | `MaterialTechniqueSet` | 0x98 / 0x130 | 1401FBA80 | 15371 in 142 zones | yes | passes, arguments ([materials](assets/materials.md), [rendering](assets/rendering.md)) |
@@ -126,9 +126,10 @@ Types with no Store loader can't occur in a Store zone.
    spread, recoil, the movement scales, and the movement and weapon dvar defaults compared between server and Store
    (`tools/assets/dvars.py`: 229 the same). Left: confirming the rules on the Store's own functions, fire timing
    beyond the fire time, melee and penetration.
-3. **Animations: started** ([animations](assets/animations.md)): the root-motion (delta) parts decoded, translation
-   and rotation, as the loaders lay them out. Left: how xanims are chosen, blended and played (notetracks), the
-   per-bone data, and the formulas that turn stored values into positions and rotations.
+3. **Animations: done** ([animations](assets/animations.md)): every bone's rotation and translation parts, their key
+   frames in all three index layouts, notetracks and root motion, read as XAnimCalcParts reads them and checked on
+   7,143 animations; what the values mean (local rotation, translation offset over the model's). Left: how the game
+   chooses and blends them (animtrees), additives, left-hand grip IK.
 4. **Sound:** alias parameters and the `.sabs`/`.sabl` banks.
 5. **Effects:** what effect elements do at runtime.
 6. **Collision and surfaces:** clip map meaning, surface types, penetration.
