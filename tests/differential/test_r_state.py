@@ -6010,3 +6010,206 @@ CASES.extend([
          {"y_hi": (1.0, 2.0, 3.0, -4.0), "y_lo": (5.0, 6.0, 7.0, 0.5)}, {"rgb_lo": (0.0, 0.0, 0.0, 1.0), "y_lo": (0.0, 0.0, 0.0, 1.0)},
      )]},
 ])
+
+
+# ---- gfx_d3d/rb_postfx.cpp: RB_AdditionalPostFX (14075C240) -----------------------------------------------------------
+POSTFX_SIGS = dict(TXAA_SIGS)
+POSTFX_SIGS.update({("ID3D11View", 7 * 8): "p", ("ID3D11Resource", 2 * 8): ""})
+POSTFX_LOG = B11_BASE + 0xA000      # shared with BLOOM_LOG's place: one function is tested at a time
+POSTFX_CONSTS = (85, 107, 108, 109)
+POSTFX_IMAGES = (8, 10)
+POSTFX_BLIND = B11_BASE + 0x9F10    # what the faked RB_CalcSunBlind returns: blind, glare
+TESS_INDEX_COUNT = 0x142C3E628
+SUN_FLARES = 0x143BF9000
+SAVED_TIMES, SAVED_PARAMS = 0x142838520, 0x142838530
+HIRES_SHOT = 0x1427F1B60
+_postfx = {}
+
+
+def _postfx_log(mu, data):
+    _postfx["m"].program_write(POSTFX_LOG + _postfx["used"], data)
+    _postfx["used"] += len(data)
+
+
+def _postfx_state(mu):
+    data = b"".join(bytes(mu.mem_read(SOURCE_STATE + 0x800 + 16 * i, 16)) for i in POSTFX_CONSTS)
+    data += b"".join(bytes(mu.mem_read(SOURCE_STATE + 0x18C0 + 2 * i, 2)) for i in POSTFX_CONSTS)
+    data += b"".join(bytes(mu.mem_read(SOURCE_STATE + 0x1530 + 8 * i, 8)) for i in POSTFX_IMAGES)
+    return data + bytes(mu.mem_read(SOURCE_STATE + 0x1B50, 12)) + bytes(mu.mem_read(SUN_FLARES, 0x80))
+
+
+def _postfx_pass(tag, tess=None):
+    def fake(mu):
+        _postfx_log(mu, tag + _postfx_state(mu))
+        if tess is not None:        # a draw leaves indices in tess; RB_EndTessSurface takes them out
+            _postfx["m"].program_write(TESS_INDEX_COUNT, struct.pack("<I", tess))
+    return fake
+
+
+def _postfx_calc_blind(mu):
+    blind, glare = bytes(mu.mem_read(POSTFX_BLIND, 4)), bytes(mu.mem_read(POSTFX_BLIND + 4, 4))
+    _postfx["m"].program_write(mu.reg_read(X.UC_X86_REG_R8), blind)
+    _postfx["m"].program_write(mu.reg_read(X.UC_X86_REG_R9), glare)
+
+
+def _postfx_color_bytes(mu):
+    """R_ConvertColorToBytes: four bytes made of the four floats' bits, so each float is checked."""
+    color = struct.unpack("<4I", bytes(mu.mem_read(mu.reg_read(X.UC_X86_REG_RCX), 16)))
+    packed = bytes((c ^ (c >> 8) ^ (c >> 16) ^ (c >> 24)) & 0xFF for c in color)
+    _postfx["m"].program_write(mu.reg_read(X.UC_X86_REG_RDX), packed)
+
+
+def postfx_setup(flags=0, post_blur=0, waypoints=0, time=5000, float_time=5.25, client=1, sun=1, sun_last=4984,
+                 blind=(0.0, 0.0), tess=0, water=(0.5, 0.25, 0.0, 2.0, 0.0, 0, 0, 4000, 4500, 2000),
+                 blur=0.0, r_blur=0.0, r_blur_type=2, r_blur_dvar=True, viewport_height=720,
+                 blurred=None, flashed=None, save=None, saved_times=(0, 0, 0, 0), saved_set=(), hires=None, nv=0,
+                 nv_status=0, bound=2, size=(1280, 720)):
+    """water: GfxCompositeFx's distortionScale[2], blurRadius, distortionMagnitude, frameRate, lastUpdate, frame,
+    startMSec, currentTime, duration. blurred: (fadeMsec, s0, t0, ds, dt, screenTimerId, enabled). flashed:
+    (intensityWhiteout, intensityScreengrab, s0, t0, ds, dt, screenTimerId, enabled). save: (screenTimerId, mode).
+    saved_set: the timers whose savedScreenParams are set. hires: s_hiResShot's scale and offset."""
+    def setup(w):
+        _postfx.update(m=w.m, used=0)
+        _vid.update(m=w.m)
+        model = ComModel(POSTFX_SIGS, dumps=TXAA_DUMPS)
+        model.install(w.m)
+        post = bytearray(0xE98)
+        post[0x124:0x134] = struct.pack("<4f", 1.0, 0.9, 0.8, 0.7)                           # film.sunFlareTint
+        post[0x198:0x1C4] = struct.pack("<5f5iBB2x", *water, 1, 0)                           # waterSheetingFx
+        post[0xE6C:0xE70] = struct.pack("<f", blur)                                          # blurRadius
+        if save:
+            post[0xD80:0xD98] = struct.pack("<4fiB3x", 0.0, 0.0, 1.0, 1.0, *save)
+        if blurred:
+            post[0xD98:0xDB4] = struct.pack("<i4fiB3x", *blurred)
+        if flashed:
+            post[0xDB4:0xDD4] = struct.pack("<6fiB3x", *flashed)
+        post_va = w.alloc(bytes(post))
+        view = bytearray(0xC70)
+        view[0x198:0x19C] = struct.pack("<i", client)
+        view[0x780:0x788] = struct.pack("<Q", post_va)
+        view[0x790:0x794] = struct.pack("<f", 0.625)                                         # sunVisibility
+        view[0x7C0:0x7C4] = struct.pack("<I", flags)
+        view[0xC53], view[0xC54] = post_blur, waypoints
+        w.write(LUT_VIEW, bytes(view))
+        for target in range(16):
+            image = 0x7000 + target
+            if target == 1:
+                image = w.alloc(struct.pack("<Q", model.new("ID3D11View")) + bytes(0x60))
+            w.write(RENDER_TARGETS + 0x20 * target,
+                    struct.pack("<QQQHHI", image, 0x8000 + target, model.new("ID3D11View"),
+                                max(0, size[0] - 37 * target), max(0, size[1] - 11 * target), 0))
+        model.results[("ID3D11View", 7 * 8)] = lambda call: (call.out_object(0, "ID3D11Resource"), 0)[1]
+        w.write(SOURCE_STATE + 0x1B14, struct.pack("<if", time, float_time))                 # sceneDef.time, floatTime
+        w.write(SOURCE_STATE + 0x1B34, struct.pack("<i", viewport_height))                   # sceneViewport.height
+        for index in POSTFX_CONSTS:
+            w.write(SOURCE_STATE + 0x800 + 16 * index, struct.pack("<4f", 9.0, 9.0, 9.0, 9.0))
+            w.write(SOURCE_STATE + 0x18C0 + 2 * index, struct.pack("<H", 0x100 + index))
+        for index in POSTFX_IMAGES:
+            w.write(SOURCE_STATE + 0x1530 + 8 * index, struct.pack("<Q", 0x5A00 + index))
+        w.write(SOURCE_STATE + 0x1B50, struct.pack("<B3xii", 7, 11, 22))
+        w.write(CMD_BUF_STATE + 0xD0, struct.pack("<Q", model.new("ID3D11DeviceContext")))   # gfxCmdBufState.prim.device
+        w.u8(CMD_BUF_STATE + 0x5404, bound)                                                  # renderTargetId
+        w.write(0x14091DEF0, struct.pack("<QQ", SOURCE_STATE, CMD_BUF_STATE))                # gfxCmdBufContext
+        w.u32(TESS_INDEX_COUNT, tess)
+        world = bytearray(0x400)
+        world[0x350] = sun                                                                   # sun.hasValidData
+        w.write(0x1428383F8, struct.pack("<Q", w.alloc(bytes(world))))                       # rgp.world
+        for i in range(4):                                                                   # sunFlareArray
+            w.write(SUN_FLARES + 0x20 * i, struct.pack("<4fi2fH2x", 0.1 * i, 0.0, 0.2, 0.3, sun_last, 0.4, 0.5, i))
+        w.write(POSTFX_BLIND, struct.pack("<2f", *blind))
+        w.write(SAVED_TIMES, struct.pack("<4i", *saved_times))
+        for i in range(4):
+            w.write(SAVED_PARAMS + 0x14 * i, struct.pack("<4fi", 0.125 * i, 0.0625 * i, 0.5, 0.75, int(i in saved_set)))
+        w.write(HIRES_SHOT, struct.pack("<i4f", int(hires is not None), *(hires or (0.0, 0.0, 0.0, 0.0))))
+        w.u8(DX_VA + 0x50, nv)                                                               # dx.nvInitialized
+        w.write(DX_VA + 0x8, struct.pack("<Q", model.new("ID3D11Device")))
+        w.u32(TXAA_STATUS, nv_status)
+        for i, slot in enumerate((0x142838698, 0x1428384B8, 0x142838358, 0x142838408, 0x142838500, 0x142838508)):
+            w.write(slot, struct.pack("<Q", 0x6300 + 0x10 * i))
+        value = r_blur
+        if r_blur_type == 8:
+            value = w.alloc(str(r_blur).encode() + b"\0")
+        elif r_blur_type in (6, 7):
+            value = int(r_blur)
+        write_dvar(w, 0x1427E7060, VID_DVARS, r_blur_dvar, r_blur_type, value)               # r_blur
+    return setup
+
+
+_POSTFX_FX = ("RB_FlameFX", "RB_ElectrifiedFX", "RB_TransportedFX", "RB_PoisonFX", "RB_DepthOfFieldFX", "RB_ReviveFX",
+              "RB_GenericFilterFX")
+_POST_BLUR = "?R_DrawPostBlur@@YAXPEBUGfxViewInfo@@E@Z"
+_BLURRED = (1000, 0.1, 0.2, 0.6, 0.7, 2, 1)
+_FLASHED = (0.75, 0.5, 0.1, 0.2, 0.6, 0.7, 3, 1)
+CASES.extend([
+    {"name": "RB_AdditionalPostFX", "ret": "void", "builds": STORE,
+     "imports": dict(CRT_CONVERT_IMPORTS, **B11_GAMMA_IMPORTS),
+     # (two functions are called R_DrawPostBlur: the decorated name picks this one's callee)
+     "fakes": dict({name: _postfx_pass(name[3:7].encode()) for name in _POSTFX_FX},
+                   **{_POST_BLUR: _postfx_pass(b"PBLR")},
+                   R_Resolve=lambda mu: None, R_SetRenderTarget=lambda mu: None, RB_Filter=_postfx_pass(b"FILT"),
+                   R_DrawSuperflare=_postfx_pass(b"SFLR"),
+                   RB_DrawSunFlare=_postfx_pass(b"SUNF"), RB_CalcSunBlind=_postfx_calc_blind,
+                   R_ConvertColorToBytes=_postfx_color_bytes, RB_DrawFullScreenColoredQuad=_postfx_pass(b"QUAD"),
+                   RB_EndTessSurface=_postfx_pass(b"ENDT", tess=0), RB_DrawWaypoints=_postfx_pass(b"WAYP"),
+                   RB_GaussianFilterImage=_postfx_pass(b"GAUS"), RB_FullScreenColoredFilter=_postfx_pass(b"CFLT"),
+                   R_Set2D=lambda mu: None, RB_DrawStretchPic=_postfx_pass(b"PIC_", tess=6),
+                   NvAPI_D3D_GetObjectHandleForResource=_txaa_handle,
+                   NvAPI_D3D_BeginResourceRendering=lambda mu: 0, NvAPI_D3D_EndResourceRendering=lambda mu: 0),
+     "observe": dict({name: "q" for name in _POSTFX_FX}, **{_POST_BLUR: "qb"},
+                     R_Resolve="xq", R_SetRenderTarget="xb", RB_Filter="qq",
+                     R_DrawSuperflare="qbi", RB_DrawSunFlare="qqi", RB_CalcSunBlind="qi",
+                     RB_DrawFullScreenColoredQuad="qffffi", RB_EndTessSurface="", RB_DrawWaypoints="qb",
+                     RB_GaussianFilterImage="fb", RB_FullScreenColoredFilter="qi", R_Set2D="q",
+                     RB_DrawStretchPic="qffffffffi", NvAPI_D3D_GetObjectHandleForResource="qqx",
+                     NvAPI_D3D_BeginResourceRendering="qqi", NvAPI_D3D_EndResourceRendering="qqi"),
+     "inputs": [{"args": [LUT_VIEW], "setup": postfx_setup(**kw)} for kw in (
+         {}, {"flags": 1}, {"flags": 2}, {"flags": 4}, {"flags": 0x10}, {"flags": 0x40}, {"flags": 0x80},
+         {"flags": 0x100}, {"flags": 0x1FF}, {"flags": 0x20}, {"flags": 0x200}, {"flags": 0x3FF},
+         # water sheeting: the time's fraction, the scroll floor at 0, the duration
+         {"flags": 8}, {"flags": 8, "float_time": 0.0}, {"flags": 8, "float_time": -3.75}, {"flags": 8, "float_time": 7.0},
+         {"flags": 8, "float_time": 3.0e9}, {"flags": 8, "float_time": -3.0e9}, {"flags": 8, "float_time": float("nan")},
+         {"flags": 8, "water": (0.5, -0.25, 0.0, 2.0, 0.0, 0, 0, 4000, 4500, 2000)},
+         {"flags": 8, "water": (-1.5, float("nan"), 0.0, 0.5, 0.0, 0, 0, 4000, 4500, 2000)},
+         {"flags": 8, "water": (0.5, 0.25, 0.0, 2.0, 0.0, 0, 0, 4000, 4500, 0)},
+         {"flags": 8, "water": (0.5, 0.25, 0.0, 2.0, 0.0, 0, 0, 100, 9000, -7)},
+         # the post-blur list, the waypoints, the sun
+         {"post_blur": 1}, {"post_blur": 1, "bound": 7}, {"waypoints": 1}, {"post_blur": 1, "waypoints": 1},  # (bool fields: only 0 and 1 are values they hold)
+         {"sun": 0}, {"sun": 0, "tess": 6}, {"tess": 6}, {"blind": (0.5, 0.0)}, {"blind": (0.0, 0.5)},
+         {"blind": (0.25, 0.75), "tess": 6}, {"blind": (0.001, 0.001), "tess": 12}, {"blind": (0.0011, 0.0)},
+         {"blind": (float("nan"), float("nan")), "tess": 3}, {"blind": (float("nan"), 1.0)},
+         {"sun_last": 0}, {"sun_last": 5000}, {"sun_last": 5001}, {"sun_last": -5}, {"client": 0}, {"client": 3},
+         # the scene blur: over and under the two pixel floor, r_blur by type
+         {"flags": 0x80000, "blur": 6.0}, {"flags": 0x80000, "blur": 1.0}, {"flags": 0x80000, "blur": 0.0},
+         {"flags": 0x80000, "blur": 4.0}, {"flags": 0x80000, "blur": 3.0, "r_blur": 4.0},
+         {"flags": 0x80000, "blur": 0.5, "r_blur": 0.5}, {"flags": 0x80000, "r_blur": 2.0, "r_blur_type": 6},
+         {"flags": 0x80000, "r_blur": 1.5, "r_blur_type": 8}, {"flags": 0x80000, "r_blur": 3.0, "r_blur_type": 7},
+         {"flags": 0x80000, "blur": 1.0, "r_blur_dvar": False}, {"flags": 0x80000, "blur": float("nan")},
+         {"flags": 0x80000, "blur": 1.0, "viewport_height": 0}, {"flags": 0x80000, "blur": 1.0, "viewport_height": 2160},
+         {"flags": 0x80000, "blur": -3.0e9}, {"flags": 0x80000, "blur": 3.99, "viewport_height": 720},
+         # the saved screen: blended blurred, flashed, saved
+         {"flags": 0x20000000}, {"flags": 0x20000000, "blurred": _BLURRED, "saved_times": (0, 0, 4500, 0)},
+         {"flags": 0x40000000, "blurred": _BLURRED, "saved_times": (0, 0, 4500, 0), "saved_set": (2,)},
+         {"flags": 0x80000000, "blurred": _BLURRED, "saved_times": (0, 0, 4500, 0), "tess": 6, "sun": 0},
+         {"flags": 0x80000000, "flashed": _FLASHED, "tess": 9, "sun": 0},
+         {"flags": 0xE0000000, "blurred": _BLURRED, "saved_times": (0, 0, 5000, 0)},
+         {"flags": 0xE0000000, "blurred": _BLURRED, "saved_times": (0, 0, 5001, 0)},
+         {"flags": 0xE0000000, "blurred": _BLURRED, "saved_times": (0, 0, 4000, 0)},
+         {"flags": 0xE0000000, "blurred": _BLURRED, "saved_times": (0, 0, 4001, 0)},
+         {"flags": 0xE0000000, "blurred": _BLURRED, "saved_times": (0, 0, 4999, 0), "hires": (4.0, 4.0, 0.25, 0.5)},
+         {"flags": 0xE0000000, "blurred": (0, 0.1, 0.2, 0.6, 0.7, 2, 1), "saved_times": (0, 0, 5000, 0)},
+         {"flags": 0xE0000000, "blurred": (1000, 0.1, 0.2, 0.6, 0.7, 2, 0), "saved_times": (0, 0, 4500, 0)},
+         {"flags": 0xE0000000, "flashed": _FLASHED}, {"flags": 0xE0000000, "flashed": _FLASHED, "saved_set": (3,)},
+         {"flags": 0xE0000000, "flashed": _FLASHED, "tess": 6, "hires": (2.0, 3.0, 0.5, 0.25)},
+         {"flags": 0xE0000000, "flashed": (1.0, 0.0, 0.1, 0.2, 0.6, 0.7, 0, 1)},
+         {"flags": 0xE0000000, "flashed": (0.002, 0.998, 0.1, 0.2, 0.6, 0.7, 1, 1)},
+         {"flags": 0xE0000000, "flashed": (float("nan"), 3.0e9, 0.1, 0.2, 0.6, 0.7, 1, 1)},
+         {"flags": 0xE0000000, "flashed": (0.75, 0.5, 0.1, 0.2, 0.6, 0.7, 3, 0)},
+         {"flags": 0xE0000000, "blurred": _BLURRED, "flashed": _FLASHED, "saved_times": (0, 0, 4800, 0), "saved_set": (2, 3)},
+         {"flags": 0xE0000000, "save": (1, 1)}, {"flags": 0xE0000000, "save": (3, 2)}, {"flags": 0xE0000000, "save": (0, 0)},
+         {"flags": 0xE0000000, "save": (1, 1), "nv": 1}, {"flags": 0xE0000000, "save": (2, 1), "nv": 1, "nv_status": 5},
+         {"flags": 0xE0000000, "save": (2, 1), "nv": 0, "nv_status": 5},
+         {"flags": 0xE0000000, "blurred": _BLURRED, "flashed": _FLASHED, "save": (2, 1), "saved_times": (0, 0, 4800, 0)},
+         {"flags": 0xFFFFFFFF, "post_blur": 1, "waypoints": 1, "blur": 1.0, "blind": (0.5, 0.5), "blurred": _BLURRED,
+          "flashed": _FLASHED, "save": (0, 1), "saved_times": (0, 0, 4800, 0), "nv": 1},
+     )]},
+])

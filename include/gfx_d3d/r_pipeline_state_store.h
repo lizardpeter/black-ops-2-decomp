@@ -1377,7 +1377,58 @@ struct GfxBloom {
 };
 static_assert(sizeof(GfxBloom)==0x90,"GfxBloom");
 
-// The server PDB's GfxPostFxInfo as far as film's LUT fields and bloom (the same offsets on x64); the rest not laid out yet
+// The server PDB's GfxPostFxInfo: the fields the reconstructed passes read. Something between doubleVision and
+// saveScreenFx is 0x80 longer in the Store, so saveScreenFx and what follows are 0x80 further on than in the server.
+// longer, so everything after it is 0x80 further on than in the server.
+// The server PDB's GfxCompositeFx and the save-screen parameters
+struct GfxCompositeFx {
+    float distortionScale[2];
+    float blurRadius;
+    float distortionMagnitude;
+    float frameRate;
+    int lastUpdate;
+    int frame;
+    int startMSec;
+    int currentTime;
+    int duration;
+    bool enabled;
+    bool scriptEnabled;
+};
+static_assert(sizeof(GfxCompositeFx)==0x2c,"GfxCompositeFx");
+struct GfxSaveScreenParam {
+    float s0;
+    float t0;
+    float ds;
+    float dt;
+    int screenTimerId;
+    unsigned char mode;
+};
+struct GfxBlendSaveScreenBlurredParam {
+    int fadeMsec;
+    float s0;
+    float t0;
+    float ds;
+    float dt;
+    int screenTimerId;
+    unsigned char enabled;
+};
+struct GfxBlendSaveScreenFlashedParam {
+    float intensityWhiteout;
+    float intensityScreengrab;
+    float s0;
+    float t0;
+    float ds;
+    float dt;
+    int screenTimerId;
+    unsigned char enabled;
+};
+struct GfxSaveScreenFx {
+    GfxSaveScreenParam saveScreenParam;
+    GfxBlendSaveScreenBlurredParam blendBlurredParam;
+    GfxBlendSaveScreenFlashedParam blendFlashedParam;
+};
+static_assert(sizeof(GfxSaveScreenFx)==0x54&&offsetof(GfxSaveScreenFx,blendBlurredParam)==0x18&&offsetof(GfxSaveScreenFx,blendFlashedParam)==0x34,"GfxSaveScreenFx");
+
 struct GfxPostFxInfo {
     unsigned char dof[0x24];        // GfxDepthOfField
     unsigned char filmStart[0xe4];  // GfxFilm up to lutA
@@ -1386,11 +1437,21 @@ struct GfxPostFxInfo {
     short lutC;
     short lutD;
     float lutBlendWeights[4];
-    unsigned char effects[0xdd4-0x120];  // the rest of film, and the composite effects up to saveScreenFx
+    float filmLut;
+    float sunFlareTint[4];          // the end of GfxFilm
+    GfxCompositeFx flameFx;
+    unsigned char reviveFx[0x38];   // GfxReviveFx
+    GfxCompositeFx waterSheetingFx;
+    unsigned char effects[0xd80-0x1c4];  // doubleVision, genericFilter, poisonFx, electrifiedFx, transportedFx
+    GfxSaveScreenFx saveScreenFx;
     GfxBloom bloom;
-    unsigned char rest[0xe98-0xe64];
+    float bloomExpansionXpos;
+    float bloomExpansionYpos;
+    float blurRadius;
+    unsigned char rest[0xe98-0xe70];
 };
 static_assert(sizeof(GfxPostFxInfo)==0xe98&&offsetof(GfxPostFxInfo,lutA)==0x108&&offsetof(GfxPostFxInfo,lutBlendWeights)==0x110&&offsetof(GfxPostFxInfo,bloom)==0xdd4,"Store GfxPostFxInfo");
+static_assert(offsetof(GfxPostFxInfo,sunFlareTint)==0x124&&offsetof(GfxPostFxInfo,waterSheetingFx)==0x198&&offsetof(GfxPostFxInfo,saveScreenFx)==0xd80&&offsetof(GfxPostFxInfo,blurRadius)==0xe6c,"Store GfxPostFxInfo");
 
 struct GfxCmdArray;
 // The server's GfxBackEndData (r_rendercmds.cpp) in the Store's x64 layout. The order and the member types are the

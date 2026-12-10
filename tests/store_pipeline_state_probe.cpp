@@ -668,6 +668,7 @@ int adapterNativeWidth = 1920;
 int adapterNativeHeight = 1080;
 int adapterFullscreenWidth = 1920;
 int adapterFullscreenHeight = 1080;
+bool nvInitialized = false;
 void *nvStereoHandle = nullptr;
 TxaaCtxDX txaaCtx{};
 bool vidRestart = false;
@@ -720,12 +721,19 @@ void RB_GetSceneDepthOfFieldEquation(float, float, float, float, float *, float)
 // rgp: only rb_postfx.cpp reads it here, and its functions are not replayed
 alignas(8) unsigned char rgp[0xA0C8]{};  // r_global_permanent_t (r_store_local.h), as storage
 // RB_BloomLDR (in rb_postfx.cpp, not replayed here)
+void RB_ElectrifiedFX(const GfxViewInfo *) {}
+void RB_FlameFX(const GfxViewInfo *) {}
+void RB_PoisonFX(const GfxViewInfo *) {}
+void RB_ReviveFX(const GfxViewInfo *) {}
+void R_ConvertColorToBytes(const float *, unsigned char *) {}
+void RB_TransportedFX(const GfxViewInfo *) {}
+void RB_GenericFilterFX(const GfxViewInfo *) {}
+const dvar_t *store_r_blur = nullptr;
 const dvar_t *r_txaaSupported = nullptr;
 const dvar_t *r_fxaa = nullptr;
 const dvar_t *store_r_dofHDR = nullptr;
 const dvar_t *store_r_bloomHiQuality = nullptr;
 const dvar_t *store_r_zombieDarkness = nullptr;
-void store_14075C240(const GfxViewInfo *) {}
 void Dvar_SetVariant(dvar_t *, DvarValue, DvarSetSource) {}
 // RB_ResolveTXAA (in rb_postfx.cpp, not replayed here)
 const dvar_t *store_r_txaaDepth1 = nullptr;

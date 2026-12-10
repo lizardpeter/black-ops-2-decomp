@@ -528,6 +528,283 @@ void RB_ResolveTXAA(const GfxViewInfo *viewInfo)
     gfxCmdBufSourceState.input.codeImages[10]=store_renderTargets[7].image;
 }
 
+static float Store_TargetWidth(unsigned char target);
+static float Store_TargetHeight(unsigned char target);
+void RB_FlameFX(const GfxViewInfo *viewInfo);          // 140760070
+void RB_ElectrifiedFX(const GfxViewInfo *viewInfo);    // 140760360
+void RB_TransportedFX(const GfxViewInfo *viewInfo);    // 1407605A0
+void RB_PoisonFX(const GfxViewInfo *viewInfo);         // 14075F5A0
+void RB_ReviveFX(const GfxViewInfo *viewInfo);         // 140761540
+void RB_GenericFilterFX(const GfxViewInfo *viewInfo);  // 14075F9C0
+void R_ConvertColorToBytes(const float *colorFloat,unsigned char *colorBytes);  // 1400F2040
+extern const dvar_t *store_r_blur;
+
+// floorf as the Store inlines it: the value itself when it does not fit an int (or is NaN)
+static float Store_Floor(float x)
+{
+    const int truncated=static_cast<int>(x);
+    if(static_cast<unsigned int>(truncated)!=0x80000000u&&static_cast<float>(truncated)!=x){
+        unsigned int bits;
+        __builtin_memcpy(&bits,&x,sizeof(bits));
+        x=static_cast<float>(truncated-static_cast<int>(bits>>31));
+    }
+    return x;
+}
+
+// The saved screen's texture window: what RB_SaveScreen kept for the timer, or the parameter's own
+static void Store_SavedScreenWindow(int screenTimerId,float s0,float t0,float ds,float dt,float *window)
+{
+    const SavedScreenParams *const saved=&rgp.savedScreenParams[screenTimerId];
+    if(saved->isSet!=0){
+        window[0]=saved->s0;
+        window[1]=saved->t0;
+        window[2]=saved->s0+saved->ds;
+        window[3]=saved->t0+saved->dt;
+    }else{
+        window[0]=s0;
+        window[1]=t0;
+        window[2]=s0+ds;
+        window[3]=t0+dt;
+    }
+}
+
+// The saved screen (target 1) over the whole frame buffer; a high-resolution screenshot draws its current tile
+static void Store_DrawSavedScreen(const Material *material,const float *window,unsigned int color)
+{
+    float width=Store_TargetWidth(2);
+    float height=Store_TargetHeight(2);
+    float x=0.0f;
+    float y=0.0f;
+    if(s_hiResShot.active!=0){
+        width*=s_hiResShot.scale[0];
+        height*=s_hiResShot.scale[1];
+        x=-(width*s_hiResShot.offset[0]);
+        y=-(height*s_hiResShot.offset[1]);
+    }
+    gfxCmdBufSourceState.input.codeImages[8]=store_renderTargets[1].image;
+    RB_DrawStretchPic(material,x,y,width,height,window[0],window[1],window[2],window[3],color);
+    if(tess.indexCount!=0){
+        RB_EndTessSurface();
+    }
+}
+
+// 14075C240  gfx_d3d/rb_postfx.cpp (Xbox 360 client MAP: RB_AdditionalPostFX 82CD42B0)
+// The passes after bloom, by the view's additionalPostFX bits: the composite effects (flame, electrified,
+// transported, water sheeting, poison, depth of field, revive, anaglyph), then the post-blur draw list, the
+// superflares, the sun's flare and blind, the waypoints, the generic filter, the scene blur and the saved-screen
+// blends, and at the end the scene resolved again. RB_WaterSheetingFX, RB_AnaglyphFX, RB_DrawSunPostEffects with
+// RB_DrawBlindAndGlare, RB_BlurSceneFX and the three RB_SaveScreen functions are inlined here.
+void RB_AdditionalPostFX(const GfxViewInfo *viewInfo)
+{
+    const unsigned int effects=viewInfo->sceneComposition.additionalPostFX;
+    const GfxPostFxInfo *postFx;
+    if((effects&0x1ffu)!=0){
+        StoreCmdBufContext context=gfxCmdBufContext;
+        R_Resolve(&context,store_renderTargets[7].image);
+        gfxCmdBufSourceState.input.codeImages[10]=store_renderTargets[7].image;
+        if((effects&1u)!=0){
+            RB_FlameFX(viewInfo);
+        }
+        if((effects&2u)!=0){
+            RB_ElectrifiedFX(viewInfo);
+        }
+        if((effects&4u)!=0){
+            RB_TransportedFX(viewInfo);
+        }
+        if((effects&8u)!=0){
+            // RB_WaterSheetingFX
+            gfxCmdBufSourceState.input.codeImages[8]=store_renderTargets[7].image;
+            Store_SetPassTarget(2);
+            const float time=gfxCmdBufSourceState.sceneDef.floatTime;
+            const float angle=(time-Store_Floor(time))*6.2831855f;
+            float sinA=0.0f,cosA=0.0f;
+            __asm__ volatile(
+                "movss %2, %%xmm0\n\t"
+                "callq *%3\n\t"
+                "movss %%xmm0, %0\n\t"
+                "shufps $1, %%xmm0, %%xmm0\n\t"
+                "movss %%xmm0, %1"
+                : "=m"(sinA), "=m"(cosA)
+                : "m"(angle), "r"(&__libm_sse2_sincosf_)
+                : "rax", "rcx", "rdx", "r8", "r9", "r10", "r11", "xmm0", "xmm1", "xmm2", "xmm3", "xmm4", "xmm5", "memory"
+            );
+            postFx=static_cast<const GfxPostFxInfo *>(viewInfo->postFxInfo);
+            const GfxCompositeFx *const fx=&postFx->waterSheetingFx;
+            const float scroll=fx->distortionScale[1]>0.0f?fx->distortionScale[1]:0.0f;
+            const float scaleX=fx->distortionScale[0];
+            float elapsed;
+            if(fx->duration!=0){
+                elapsed=1.0f-static_cast<float>(fx->startMSec-fx->currentTime+fx->duration)/static_cast<float>(fx->duration);
+            }else{
+                elapsed=0.0f;
+            }
+            ++gfxCmdBufSourceState.constVersions[107];
+            ++gfxCmdBufSourceState.constVersions[108];
+            gfxCmdBufSourceState.input.consts[107][0]=1.0f;
+            gfxCmdBufSourceState.input.consts[107][1]=0.475f;
+            gfxCmdBufSourceState.input.consts[107][3]=sinA*0.5f;
+            const float sway=sinA*scaleX;
+            gfxCmdBufSourceState.input.consts[108][0]=sway;
+            gfxCmdBufSourceState.input.consts[108][2]=sway*0.475f;
+            const float offset=1.0f-scroll*time;
+            gfxCmdBufSourceState.input.consts[107][2]=cosA*0.5f;
+            gfxCmdBufSourceState.input.consts[108][1]=offset;
+            gfxCmdBufSourceState.input.consts[108][3]=offset*0.475f;
+            ++gfxCmdBufSourceState.constVersions[109];
+            gfxCmdBufSourceState.input.consts[109][1]=fx->distortionMagnitude;
+            gfxCmdBufSourceState.input.consts[109][2]=0.0f;
+            gfxCmdBufSourceState.input.consts[109][3]=0.0f;
+            gfxCmdBufSourceState.input.consts[109][0]=1.0f-(elapsed+elapsed);
+            RB_Filter(rgp.permapAssets.waterSheetingFXMaterial,viewInfo);
+        }
+        if((effects&0x10u)!=0){
+            RB_PoisonFX(viewInfo);
+        }
+        if((effects&0x40u)!=0){
+            RB_DepthOfFieldFX(viewInfo);
+        }
+        if((effects&0x80u)!=0){
+            RB_ReviveFX(viewInfo);
+        }
+        if((effects&0x100u)!=0){
+            // RB_AnaglyphFX
+            Store_SetPassTarget(4);
+            RB_Filter(rgp.anaglyphFXMaterial,viewInfo);
+        }
+    }
+    if(viewInfo->drawPostBlur){
+        // the depth of the bound target is cleared (to 0) before the post-blur surfaces
+        ID3D11DeviceContext *const device=gfxCmdBufState.prim.device;
+        T6_COM_CALL(device,53,void(WINAPI *)(void *,void *,unsigned int,float,unsigned char),
+            store_renderTargets[gfxCmdBufState.renderTargetId].depthView,1u,0.0f,static_cast<unsigned char>(0));  // ClearDepthStencilView
+        R_DrawPostBlur(viewInfo,2);
+    }
+    R_DrawSuperflare(viewInfo,2,3);
+
+    // RB_DrawSunPostEffects
+    SunFlareDynamic *const sunFlare=&sunFlareArray[viewInfo->localClientNum];
+    sunFlare->sunVisibilityAdjust=viewInfo->sunVisibility;
+    const int now=gfxCmdBufSourceState.sceneDef.time;
+    const int lastTime=sunFlare->lastTime;
+    int frameTime;
+    if(lastTime!=0&&lastTime<=now){
+        frameTime=now-lastTime;
+    }else{
+        frameTime=10;
+    }
+    sunFlare->lastTime=now;
+    if(rgp.world->sun.hasValidData){
+        postFx=static_cast<const GfxPostFxInfo *>(viewInfo->postFxInfo);
+        RB_DrawSunFlare(const_cast<float *>(postFx->sunFlareTint),sunFlare,frameTime);
+        // RB_DrawBlindAndGlare
+        float blind,glare;
+        RB_CalcSunBlind(sunFlare,frameTime,&blind,&glare);
+        if(glare>0.001f||blind>0.001f){
+            float color[4];
+            color[0]=glare;
+            color[1]=glare;
+            color[2]=glare;
+            color[3]=blind;
+            unsigned int packed;
+            R_ConvertColorToBytes(color,reinterpret_cast<unsigned char *>(&packed));
+            RB_DrawFullScreenColoredQuad(rgp.glareBlindMaterial,0.0f,0.0f,1.0f,1.0f,packed);
+        }else if(tess.indexCount!=0){
+            RB_EndTessSurface();
+        }
+    }
+
+    if(viewInfo->drawWaypointsPostBloom){
+        RB_DrawWaypoints(viewInfo,2);
+    }
+    if((effects&0x200u)!=0){
+        RB_GenericFilterFX(viewInfo);
+    }
+    if((effects&0x80000u)!=0){
+        // RB_BlurSceneFX: a radius under two pixels becomes a two pixel blur faded in by alpha
+        postFx=static_cast<const GfxPostFxInfo *>(viewInfo->postFxInfo);
+        const float sceneRadius=postFx->blurRadius;
+        const float dvarRadius=Store_DvarFloatOrZero(store_r_blur);
+        unsigned int color=0xFFFFFFFFu;
+        float radius=sqrtf(dvarRadius*dvarRadius+sceneRadius*sceneRadius);
+        const float minRadius=2880.0f/static_cast<float>(gfxCmdBufSourceState.sceneViewport.height);
+        if(!(radius>=minRadius)){
+            reinterpret_cast<unsigned char *>(&color)[3]=static_cast<unsigned char>(Store_FloorToInt(255.0f/minRadius*radius+0.5f));
+            radius=minRadius;
+        }
+        Store_SetPassTarget(2);
+        StoreCmdBufContext context=gfxCmdBufContext;
+        R_Resolve(&context,store_renderTargets[7].image);
+        gfxCmdBufSourceState.input.codeImages[10]=store_renderTargets[7].image;
+        // (the third argument is not set by the Store's call; the callee does not read it: bugs.tsv B0081)
+        RB_GaussianFilterImage(radius,7,13);
+        Store_SetPassTarget(2);
+        gfxCmdBufSourceState.input.codeImages[8]=store_renderTargets[13].image;
+        RB_FullScreenColoredFilter(rgp.feedbackBlendMaterial,color);
+    }
+    if((effects&0xe0000000u)!=0){
+        postFx=static_cast<const GfxPostFxInfo *>(viewInfo->postFxInfo);
+        // RB_SaveScreen_BlendBlurred: the saved screen fading out over fadeMsec
+        const GfxBlendSaveScreenBlurredParam *const blurred=&postFx->saveScreenFx.blendBlurredParam;
+        if(blurred->enabled!=0){
+            if(tess.indexCount!=0){
+                RB_EndTessSurface();
+            }
+            R_Set2D(&gfxCmdBufSourceState);
+            const int elapsed=gfxCmdBufSourceState.sceneDef.time-rgp.savedScreenTimes[blurred->screenTimerId];
+            if(elapsed>=0&&elapsed<blurred->fadeMsec){
+                const float fade=powf(0.01f,static_cast<float>(elapsed)/static_cast<float>(blurred->fadeMsec));
+                const float alpha=fade<0.99f?fade:0.99f;
+                const unsigned int color=(static_cast<unsigned int>(static_cast<unsigned char>(Store_FloorToInt(alpha*255.0f+0.5f)))<<24)|0xFFFFFFu;
+                float window[4];
+                Store_SavedScreenWindow(blurred->screenTimerId,blurred->s0,blurred->t0,blurred->ds,blurred->dt,window);
+                Store_DrawSavedScreen(rgp.shellShockBlurredMaterial,window,color);
+            }
+        }
+        // RB_SaveScreen_BlendFlashed: the saved screen and a whiteout
+        postFx=static_cast<const GfxPostFxInfo *>(viewInfo->postFxInfo);
+        const GfxBlendSaveScreenFlashedParam *const flashed=&postFx->saveScreenFx.blendFlashedParam;
+        if(flashed->enabled!=0){
+            if(tess.indexCount!=0){
+                RB_EndTessSurface();
+            }
+            R_Set2D(&gfxCmdBufSourceState);
+            const unsigned int white=static_cast<unsigned char>(Store_FloorToInt(flashed->intensityWhiteout*255.0f+0.5f));
+            const unsigned int grab=static_cast<unsigned char>(Store_FloorToInt(flashed->intensityScreengrab*255.0f+0.5f));
+            const unsigned int color=(((((grab<<8)|white)<<8)|white)<<8)|white;
+            float window[4];
+            Store_SavedScreenWindow(flashed->screenTimerId,flashed->s0,flashed->t0,flashed->ds,flashed->dt,window);
+            Store_DrawSavedScreen(rgp.shellShockFlashedMaterial,window,color);
+        }
+        // RB_SaveScreen: the frame so far into target 1's image, and the timer started
+        postFx=static_cast<const GfxPostFxInfo *>(viewInfo->postFxInfo);
+        const GfxSaveScreenParam *const save=&postFx->saveScreenFx.saveScreenParam;
+        if(save->mode!=0){
+            int status=-1;
+            void *handle=nullptr;
+            if(DX(nvInitialized)){
+                ID3D11Resource *resource;
+                void *const view=store_renderTargets[1].image->texture.basemap;
+                T6_COM_CALL(view,7,void(WINAPI *)(void *,ID3D11Resource **),&resource);  // GetResource
+                status=NvAPI_D3D_GetObjectHandleForResource(DX(device),resource,&handle);
+                if(status==0){
+                    NvAPI_D3D_BeginResourceRendering(DX(device),handle,1);
+                }
+                T6_COM_CALL(resource,2,unsigned int(WINAPI *)(void *));  // Release
+            }
+            StoreCmdBufContext context=gfxCmdBufContext;
+            R_Resolve(&context,store_renderTargets[1].image);
+            if(DX(nvInitialized)&&status==0){
+                NvAPI_D3D_EndResourceRendering(DX(device),handle,0);
+            }
+            Store_SetPassTarget(2);
+            rgp.savedScreenTimes[save->screenTimerId]=gfxCmdBufSourceState.sceneDef.time;
+        }
+    }
+    StoreCmdBufContext context=gfxCmdBufContext;
+    R_Resolve(&context,store_renderTargets[7].image);
+    gfxCmdBufSourceState.input.codeImages[10]=store_renderTargets[7].image;
+}
+
 // 14075CD30  gfx_d3d/rb_postfx.cpp (Xbox 360 client MAP: RB_SetBloomRemapConstants 82CD2258)
 // The bloom's level remap as code constants 113 to 122. A white level that is not above its black level is put a
 // 16384th above it; the input range's reciprocal is rcpps with one Newton step. The struct is passed by value, which
@@ -585,7 +862,6 @@ void RB_SetBloomRemapConstants(const GfxBloom *bloom)
     }
 }
 
-void store_14075C240(const GfxViewInfo *viewInfo);        // the passes after bloom (name made up, not reconstructed yet)
 extern const dvar_t *r_txaaSupported;
 extern const dvar_t *r_fxaa;
 extern const dvar_t *store_r_dofHDR;
@@ -686,7 +962,7 @@ static void Store_BloomBlurXTaps(unsigned char sizeOf,unsigned char source)
 // (target 2) with the colour lookup table. Bloom is a downsample of the scene (target 38), two convolutions (40, 42),
 // a two-pass blur of the smallest (through 43), its combination with the middle one (41), another blur, and with
 // r_bloomHiQuality one more upsample and blur (39, 38). FXAA and the zombie darkness pass follow, then the passes
-// of store_14075C240.
+// of RB_AdditionalPostFX.
 void RB_BloomLDR(const GfxViewInfo *viewInfo)
 {
     const GfxPostFxInfo *const postFx=static_cast<const GfxPostFxInfo *>(viewInfo->postFxInfo);
@@ -859,6 +1135,6 @@ void RB_BloomLDR(const GfxViewInfo *viewInfo)
         gfxCmdBufSourceState.input.consts[107][1]=1.0f/Store_TargetHeight(8);
         Store_BloomFilter(rgp.zombieDarknessMaterial);
     }
-    store_14075C240(viewInfo);
+    RB_AdditionalPostFX(viewInfo);
 }
 #endif

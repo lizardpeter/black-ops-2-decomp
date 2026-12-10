@@ -117,6 +117,7 @@ extern int adapterNativeWidth;
 extern int adapterNativeHeight;
 extern int adapterFullscreenWidth;
 extern int adapterFullscreenHeight;
+extern bool nvInitialized;
 extern void *nvStereoHandle;
 struct TxaaCtxDX { unsigned char opaque[0x400]; };  // as include/gfx_d3d/r_dx.h
 extern TxaaCtxDX txaaCtx;

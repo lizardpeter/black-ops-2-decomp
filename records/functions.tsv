@@ -983,3 +983,4 @@ t6mp_msstore	14075DF60	matches	src/gfx_d3d/rb_postfx_store.cpp	RB_BloomLDR; test
 t6mp_msstore	14075CD30	matches	src/gfx_d3d/rb_postfx_store.cpp	RB_SetBloomRemapConstants; tests/differential/test_r_state.py
 CoDMPServer_PC	004F68E0	matches	src/client/cl_console.cpp	ConDrawInput_DetailedDvarMatch; tests/differential/test_cl_console.py
 CoDMPServer_PC	004F9D00	matches	src/client/cl_console.cpp	Con_DrawInput; tests/differential/test_cl_console.py
+t6mp_msstore	14075C240	matches	src/gfx_d3d/rb_postfx_store.cpp	RB_AdditionalPostFX; tests/differential/test_r_state.py
