@@ -177,6 +177,91 @@ void Con_ToggleConsole()
 	con.outputVisible = false;
 }
 
+// 004F3A60  client/cl_console.cpp:418 (msgwnd in EDI: link-time code generation)
+// After the server time jumps: every active line's message restarts now, keeping its duration.
+void Con_ResetMessageWindowTimes(MessageWindow *msgwnd, int serverTime)
+{
+	for (int lineOffset = 0; lineOffset < msgwnd->activeLineCount; ++lineOffset)
+	{
+		assertf_at(432, (msgwnd->lineCount > 0), "(msgwnd->lineCount) = %i", msgwnd->lineCount);
+		const int lineIndex = (msgwnd->firstLineIndex + lineOffset) % msgwnd->lineCount;
+		assertftext_at(435, (unsigned)lineIndex < (unsigned)msgwnd->lineCount,
+		               "unsigned)(lineIndex) < (unsigned)(msgwnd->lineCount",
+		               "lineIndex doesn't index msgwnd->lineCount\n\t%i not in [0, %i)", lineIndex, msgwnd->lineCount);
+		const MessageLine *line = &msgwnd->lines[lineIndex];
+		assertftext_at(438, (unsigned)line->messageIndex < (unsigned)msgwnd->lineCount,
+		               "unsigned)(line->messageIndex) < (unsigned)(msgwnd->lineCount",
+		               "line->messageIndex doesn't index msgwnd->lineCount\n\t%i not in [0, %i)", line->messageIndex,
+		               msgwnd->lineCount);
+		Message *message = &msgwnd->messages[line->messageIndex];
+		const int endTime = message->endTime - message->startTime + serverTime;
+		message->startTime = serverTime;
+		message->endTime = endTime;
+	}
+}
+
+// 004F3B30  client/cl_console.cpp:449
+// The server time jumped: every window's messages restart at the new time.
+void Con_TimeJumped(LocalClientNum_t localClientNum, int serverTime)
+{
+	Con_ResetMessageWindowTimes(&con.consoleWindow, serverTime);
+	for (int windowIndex = 0; windowIndex < 4; ++windowIndex)
+		Con_ResetMessageWindowTimes(&con.messageBuffer[localClientNum].gamemsgWindows[windowIndex], serverTime);
+	Con_ResetMessageWindowTimes(&con.messageBuffer[localClientNum].miniconWindow, serverTime);
+	Con_ResetMessageWindowTimes(&con.messageBuffer[localClientNum].errorWindow, serverTime);
+}
+
+// 004F3C60  client/cl_console.cpp:462 (msgwnd in EDI: link-time code generation)
+// The server time was nudged: each message (once, however many lines it has) moves by the nudge, clamped to start
+// no earlier than 0 and no later than a second from now, keeping its duration.
+void Con_NudgeMessageWindowTimes(MessageWindow *msgwnd, int serverTimeNudge, int serverTime)
+{
+	int lastMessageIndex = -1;
+	for (int lineOffset = 0; lineOffset < msgwnd->activeLineCount; ++lineOffset)
+	{
+		assertf_at(478, (msgwnd->lineCount > 0), "(msgwnd->lineCount) = %i", msgwnd->lineCount);
+		const int lineIndex = (msgwnd->firstLineIndex + lineOffset) % msgwnd->lineCount;
+		assertftext_at(481, (unsigned)lineIndex < (unsigned)msgwnd->lineCount,
+		               "unsigned)(lineIndex) < (unsigned)(msgwnd->lineCount",
+		               "lineIndex doesn't index msgwnd->lineCount\n\t%i not in [0, %i)", lineIndex, msgwnd->lineCount);
+		const MessageLine *line = &msgwnd->lines[lineIndex];
+		assertftext_at(484, (unsigned)line->messageIndex < (unsigned)msgwnd->lineCount,
+		               "unsigned)(line->messageIndex) < (unsigned)(msgwnd->lineCount",
+		               "line->messageIndex doesn't index msgwnd->lineCount\n\t%i not in [0, %i)", line->messageIndex,
+		               msgwnd->lineCount);
+		if (line->messageIndex == lastMessageIndex)
+			continue;
+		Message *message = &msgwnd->messages[line->messageIndex];
+		message->startTime += serverTimeNudge;
+		message->endTime += serverTimeNudge;
+		lastMessageIndex = line->messageIndex;
+		if (message->startTime < 0)
+		{
+			message->endTime -= message->startTime;
+			message->startTime = 0;
+		}
+		if (message->startTime > serverTime + 1000)
+		{
+			const int duration = message->endTime - message->startTime;
+			message->startTime = serverTime + 1000;
+			message->endTime = serverTime + 1000 + duration;
+		}
+	}
+}
+
+// 004F3D80  client/cl_console.cpp:509
+// The server time was nudged: every window's messages move with it.
+void Con_TimeNudged(LocalClientNum_t localClientNum, int serverTimeNudge)
+{
+	const int serverTime = CL_GetLocalClientGlobals(localClientNum)->serverTime;
+	Con_NudgeMessageWindowTimes(&con.consoleWindow, serverTimeNudge, serverTime);
+	for (int windowIndex = 0; windowIndex < 4; ++windowIndex)
+		Con_NudgeMessageWindowTimes(&con.messageBuffer[localClientNum].gamemsgWindows[windowIndex], serverTimeNudge,
+		                            serverTime);
+	Con_NudgeMessageWindowTimes(&con.messageBuffer[localClientNum].miniconWindow, serverTimeNudge, serverTime);
+	Con_NudgeMessageWindowTimes(&con.messageBuffer[localClientNum].errorWindow, serverTimeNudge, serverTime);
+}
+
 // 004F3E00  client/cl_console.cpp:526 (the window in ESI: link-time code generation)
 // Empties a message window: no lines, the text buffer and messages from the start.
 void Con_ClearMessageWindow(MessageWindow *msgwnd)

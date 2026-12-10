@@ -1355,3 +1355,41 @@ CASES += [
     {"name": "Con_DrawSay", "ret": "void", "builds": SERVER, "fakes": SAY_FAKES, "observe": SAY_SEEN,
      "inputs": say_inputs(200, 3150)},
 ]
+
+
+# --- Time jumps and nudges: every window's messages restart or move (lines sharing a message move it once), clamped
+# to start between 0 and a second from now.
+def times_inputs(n, seed, args):
+    r = random.Random(seed)
+    out = []
+    for _ in range(n):
+        base = notify_state(r)
+        shared = r.choice([0, 1, 2])
+        times = [(r.choice([0, 50, 1000, 99500, 100000, 100900, 102000]), r.choice([0, 500, 100500, 104000]))
+                 for _ in range(100)]
+        a = args(r)
+
+        def setup(w, base=base, shared=shared, times=times):
+            base(w)
+            for wnd in N["windows"].values():
+                for i in range(wnd["lineCount"]):
+                    index = i // shared if shared else i
+                    w.write(wnd["base"] + 0x18 * i, struct.pack("<i", index % wnd["lineCount"]))
+                    w.write(wnd["base"] + 0x1000 + 8 * i, struct.pack("<ii", *times[i]))
+            w.write(CLIENT_ACTIVE + 0x2AA4, struct.pack("<i", 100000))
+        out.append({"args": a, "setup": setup})
+    return out
+
+
+NUDGES = [0, 30, -30, 2000, -150000, 7]
+CASES += [
+    {"name": "Con_ResetMessageWindowTimes", "ret": "void", "builds": SERVER, "fakes": NOTIFY_FAKES,
+     "observe": NOTIFY_SEEN, "inputs": times_inputs(200, 418, lambda r: [any_window(r), r.choice([0, 5000, 100000])])},
+    {"name": "Con_TimeJumped", "ret": "void", "builds": SERVER, "fakes": NOTIFY_FAKES, "observe": NOTIFY_SEEN,
+     "inputs": times_inputs(150, 449, lambda r: [0, r.choice([0, 5000, 100000])])},
+    {"name": "Con_NudgeMessageWindowTimes", "ret": "void", "builds": SERVER, "fakes": NOTIFY_FAKES,
+     "observe": NOTIFY_SEEN, "inputs": times_inputs(300, 462, lambda r: [any_window(r), r.choice(NUDGES),
+                                                                         r.choice([0, 100000, 98000])])},
+    {"name": "Con_TimeNudged", "ret": "void", "builds": SERVER, "fakes": NOTIFY_FAKES, "observe": NOTIFY_SEEN,
+     "inputs": times_inputs(150, 509, lambda r: [0, r.choice(NUDGES)])},
+]
