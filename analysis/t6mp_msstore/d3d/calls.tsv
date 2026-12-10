@@ -370,8 +370,8 @@ function	name	site	slot	interface	method	receiver	confidence
 14073EBE0	r_draw_depthCallback	14073EC51	16		slot16	[unknown+0x0]	low
 14073EBE0	r_draw_depthCallback	14073EC62	24		slot24	[unknown+0x0]	low
 14073EBE0	r_draw_depthCallback	14073ECE0	114		slot114	unknown	low
-140740270		140740551	27	ID3D11DeviceContext	Begin	dx.context	high
-140740270		140740588	28	ID3D11DeviceContext	End	dx.context	high
+140740270	RB_DrawOcclusionQuerySprite	140740551	27	ID3D11DeviceContext	Begin	dx.context	high
+140740270	RB_DrawOcclusionQuerySprite	140740588	28	ID3D11DeviceContext	End	dx.context	high
 140752200	R_AllocateTempRenderTarget	14075227C	2	IUnknown	Release	[unknown+0x0]	medium
 140752200	R_AllocateTempRenderTarget	1407522E6	5	ID3D11Device	CreateTexture2D	dx.device	high
 140752200	R_AllocateTempRenderTarget	140752325	7	ID3D11Device	CreateShaderResourceView	dx.device	high

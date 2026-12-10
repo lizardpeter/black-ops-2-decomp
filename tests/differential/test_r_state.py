@@ -4941,11 +4941,11 @@ CASES.extend([
                "Com_sprintf": lambda mu: None, "Image_Register": _create_next_image,
                "R_InitRenderBuffers": lambda mu: None, "Image_AllocProg": lambda mu: CREATE_IMAGES + 0x40 * 32,
                "Store_ImageSetup": lambda mu: None, "R_InitDynamicVertexBufferState": lambda mu: None,
-               "R_CreateParticleCloudBuffer": lambda mu: None, "store_140740BE0": lambda mu: 0x1234,
+               "R_CreateParticleCloudBuffer": lambda mu: None, "RB_AllocOcclusionQuery": lambda mu: 0x1234,
                "RB_AllocSunFlareQueries": lambda mu: None, "store_140724F40": lambda mu: None},
      "observe": {"R_InitRenderTargets": "", "store_1407405B0": "", "Com_sprintf": "xissi", "Image_Register": "xi",
                  "R_InitRenderBuffers": "", "Image_AllocProg": "ibb", "Store_ImageSetup": "qiiiiiq",
-                 "R_InitDynamicVertexBufferState": "qi", "R_CreateParticleCloudBuffer": "", "store_140740BE0": "ixbf",
+                 "R_InitDynamicVertexBufferState": "qi", "R_CreateParticleCloudBuffer": "", "RB_AllocOcclusionQuery": "ixbf",
                  "RB_AllocSunFlareQueries": "q", "store_140724F40": ""},
      "inputs": [{"args": [], "setup": create_for_init_setup(**kw)}
                 for kw in ({}, {"minimal": True}, {"fail_at": 0}, {"fail_at": 5}, {"fail_at": 9}, {"fail_at": 88},
@@ -5123,4 +5123,85 @@ CASES.extend([
          *[{"fullscreen": pair, "fullscreen_type": 1, "monitor": mon}
            for pair in ((1, 0), (0, 1), (1, 1)) for mon in ((1, 1), (1, 2))],
      )]},
+])
+
+
+# ---- gfx_d3d/rb_query.cpp: RB_DrawOcclusionQuerySprite (140740270), RB_AllocOcclusionQuery (140740BE0) ---------------
+QUERY_OBJ = B11_BASE + 0x8800        # the OcclusionQuery under test (0x38)
+QUERY_VIEW = B11_BASE + 0x8900       # GfxViewParms
+QUERY_SAMPLES = B11_BASE + 0x8B00    # what the faked RB_HW_ReadOcclusionQuery returns
+QUERY_SIGS = {("ID3D11DeviceContext", 27 * 8): "p", ("ID3D11DeviceContext", 28 * 8): "p"}
+S_OCCLUSION_QUERIES = 0x142C3EDD0
+
+
+def query_sprite_setup(frame=0, valid=True, objects=(True, True), issued=(False, False), pos=(1.0, 2.0, 3.0),
+                       matrix=None, size=(1280, 720), samples=100, aa=1, error=False, world=True):
+    """matrix: the three rows of viewProjectionMatrix the position meets, as (x, y, unused, w) columns."""
+    def setup(w):
+        model = ComModel(QUERY_SIGS)
+        model.install(w.m)
+        w.write(DX_VA + 0x10, struct.pack("<Q", model.new("ID3D11DeviceContext")))
+        queries = [model.new("ID3D11Query") if present else 0 for present in objects]
+        w.write(QUERY_OBJ, struct.pack("<4B3fffii2B6xQQ", 1, int(error), int(world), int(valid), *pos, 0.25, 0.75, 0, 9,
+                                       int(issued[0]), int(issued[1]), *queries))
+        rows = matrix or ((0.5, 0.0, 0.0, 0.0), (0.0, 0.5, 0.0, 0.0), (0.0, 0.0, 1.0, 1.0))
+        view = bytearray(0x140)
+        for i, row in enumerate(rows):
+            view[0x80 + 0x10 * i:0x90 + 0x10 * i] = struct.pack("<4f", *row)
+        w.write(QUERY_VIEW, bytes(view))
+        w.write(0x142C48320, struct.pack("<Q", QUERY_VIEW))       # gfxCmdBufSourceState.viewParms3D
+        w.write(0x1427E7350, struct.pack("<i", frame))            # r_glob.backEndFrameCount
+        w.write(0x14282E5C8, struct.pack("<II", *size))           # vidConfig.displayWidth / displayHeight
+        w.u32(0x14282E538, aa)                                    # dx.multiSampleType
+        w.write(0x1428382D8, struct.pack("<Q", B11_BASE + 0x8C00))  # store_additiveMaterial
+        w.u32(QUERY_SAMPLES, samples & 0xFFFFFFFF)
+    return setup
+
+
+def query_alloc_setup(used):
+    def setup(w):
+        for i in range(40):
+            w.write(S_OCCLUSION_QUERIES + 0x38 * i, bytes([int(i in used)]) + b"\x5A" * 0x27 + bytes(0x10))
+    return setup
+
+
+_ON = ((0.5, 0.0, 0.0, 0.0), (0.0, 0.5, 0.0, 0.0), (0.0, 0.0, 1.0, 1.0))
+CASES.extend([
+    {"name": "RB_DrawOcclusionQuerySprite", "ret": "void", "builds": STORE, "imports": CRIT_IMPORTS,
+     "fakes": {"RB_SetTessTechnique": lambda mu: None, "RB_SetIdentity": lambda mu: None,
+               "store_14073FD70": lambda mu: None, "RB_EndTessSurface": lambda mu: None,
+               "RB_HW_ReadOcclusionQuery": lambda mu: struct.unpack("<I", bytes(mu.mem_read(QUERY_SAMPLES, 4)))[0]},
+     "observe": {"RB_SetTessTechnique": "qb", "RB_SetIdentity": "", "store_14073FD70": "qbxxif",
+                 "RB_EndTessSurface": "", "RB_HW_ReadOcclusionQuery": "q"},
+     "inputs": [{"args": [QUERY_OBJ], "setup": query_sprite_setup(**kw)} for kw in (
+         {"valid": False},
+         # with a query object: first use, then reading it back
+         {}, {"frame": 1}, {"frame": 7, "issued": (False, True), "samples": 128},
+         {"issued": (True, False), "samples": 0}, {"issued": (True, False), "samples": 256},
+         {"issued": (True, False), "samples": 257}, {"issued": (True, False), "samples": 600, "aa": 4},
+         {"issued": (True, False), "samples": 2000, "aa": 4}, {"issued": (True, False), "samples": -1},
+         {"issued": (True, False), "samples": 64, "error": True}, {"issued": (True, False), "samples": 5, "aa": 0},
+         {"issued": (True, False), "samples": 0, "aa": 0}, {"error": True, "world": False},
+         {"frame": 1, "objects": (True, False), "issued": (True, True)},
+         # without one: the sprite's part of the screen
+         {"objects": (False, False)}, {"frame": 3, "objects": (True, False)},
+         {"objects": (False, True), "pos": (0.0, 0.0, 2.0)},
+         {"objects": (False, True), "pos": (1.0, 1.0, -2.0)},            # behind the eye
+         {"objects": (False, True), "pos": (0.0, 0.0, 0.0)},             # w is 0
+         {"objects": (False, True), "pos": (float("nan"), 0.0, 1.0)},
+         {"objects": (False, True), "pos": (0.0, float("inf"), 1.0)},
+         {"objects": (False, True), "pos": (-3.99, -3.99, 2.0)},         # the top left corner, partly off
+         {"objects": (False, True), "pos": (3.99, 3.99, 2.0)},           # the bottom right corner
+         {"objects": (False, True), "pos": (-4.2, 0.0, 2.0)},            # off the left
+         {"objects": (False, True), "pos": (4.2, 0.0, 2.0)}, {"objects": (False, True), "pos": (0.0, -4.2, 2.0)},
+         {"objects": (False, True), "pos": (0.0, 4.2, 2.0)}, {"objects": (False, True), "pos": (1e30, 0.0, 1e-3)},
+         {"objects": (False, True), "pos": (0.3333, -0.7777, 1.5), "size": (1919, 1079)},
+         {"objects": (False, True), "pos": (-3.98, 1.0, 2.0), "size": (10, 10)},
+         {"objects": (False, True), "pos": (0.0, 0.0, 2.0), "size": (0, 0)},
+         {"frame": -3, "objects": (True, True)},                         # index -1: the padding reads as no object
+     )]},
+    {"name": "RB_AllocOcclusionQuery", "ret": "ushort", "builds": STORE, "imports": CRIT_IMPORTS,
+     "inputs": [{"args": [lcn, 0, world, ("f", bias)], "setup": query_alloc_setup(used)}
+                for lcn, world, bias, used in ((0, 0, 0.0, ()), (1, 1, 2.5, (0,)), (3, 1, -1.0, (0, 1, 2, 5)),
+                                               (2, 0, 8.0, tuple(range(39))), (0, 1, 1.0, tuple(range(40))))]},
 ])

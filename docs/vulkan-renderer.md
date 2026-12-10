@@ -18,8 +18,8 @@ The result is generated into `analysis/t6mp_msstore/d3d/` (`calls.tsv`, `functio
 
 Measured on `t6mp_msstore`:
 
-- **611 call sites in 146 functions.** 117 of the functions are reconstructed in `src/` and verified against the
-  original; 29 are not yet (listed in `functions.tsv` with status `located`).
+- **611 call sites in 146 functions.** 118 of the functions are reconstructed in `src/` and verified against the
+  original; 28 are not yet (listed in `functions.tsv` with status `located`).
 - 117 sites have a receiver the tool can't classify by itself (a view or resource fetched through a local): they are
   listed with `slot<n>` for review, not guessed. Nearly all are in reconstructed functions, whose source names the call.
 - Outside the renderer's own object files (`140710000`-`140780000`) the callers are: four functions at `1404B0E60`-
@@ -46,7 +46,7 @@ The engine's own boundary is small, because the renderer was written as a back e
 | Render targets | R_InitRenderTargets, R_AllocateTempRenderTarget, R_ShareRenderTargetMip, Store_ImageSetupRenderTarget, R_InitSizedRenderTargetImage, Store_InitSizedTargetWithDepth, R_CreateDepthReadImage, the shutdown functions | textures with target and depth views (`store_renderTargets[72]`) | images with attachment views |
 | Binding and drawing | R_SetRenderTarget, Store_ClearScreen, R_ChangeDepthRange, R_SetupPass, R_SetupPassPerObjectArgs, R_SetPassShaderStableArguments, R_SetReflectionProbe, R_TextureOverride, R_SetStreamSource, R_ClearAllStreamSources, R_DrawIndexedPrimitive, the R_Tess* and R_Draw* functions, RB_EndTessSurface | context calls | the same functions recording Vulkan |
 | Resolves, copies | R_Resolve, R_ResolveFloatZ, RB_FilterImage, R_GetBackBufferData | `ResolveSubresource`, `CopyResource` | resolves and copies |
-| Queries | RB_AllocSunFlareQueries, RB_SampleSunFlareQueries, RB_HW_ReadOcclusionQuery, `140740270`; the fence pool (`dx.fencePool`, `dx.flushGpuQuery`) | occlusion and event queries | an occlusion query pool; fences on the queue's timeline |
+| Queries | RB_AllocSunFlareQueries, RB_SampleSunFlareQueries, RB_HW_ReadOcclusionQuery, RB_DrawOcclusionQuerySprite `140740270`; the fence pool (`dx.fencePool`, `dx.flushGpuQuery`) | occlusion and event queries | an occlusion query pool; fences on the queue's timeline |
 | Video | BinkMoviePlayer::MakeBinkTexturePC and the R_Cinematic lock / unlock functions | dynamic textures mapped for Bink to decode into | mapped staging memory, copied to images |
 | Gamma, video memory | RB_SetGammaRamp, R_GetDirectDrawAvailableVidMem / TotalVidMem | DXGI output gamma, DirectDraw | a present-time curve; the memory budget extension |
 
@@ -176,9 +176,10 @@ extraction and the test take any zone list; `tools/shaders/extract.py`). Those a
    occlusion queries), and R_CreateParticleCloudBuffer `140738DA0` (the particle cloud's 1024 quads, built with
    rand()), and R_CheckAndApplyVidRestart `140721060` (the render thread applying latched r_fullscreen, r_aaSamples,
    r_mode and r_monitor: SetFullscreenState, ResizeTarget, the window's style; what the Vulkan swapchain's
-   exclusive-fullscreen switch replaces). Callees still to identify and reconstruct: `1407405B0`, `140740BE0`, `140724F40`, `1407206E0`,
-   `14070C5A0`, `14071E6E0`. Next, the ones every frame needs: `140718370` (the scene's draw orchestrator, 4126
-   bytes, seven ExecuteCommandList calls), R_InitRenderTargets, R_DrawSurfsDepthOnly, `140740270`, the
+   exclusive-fullscreen switch replaces). Also rb_query.cpp's RB_DrawOcclusionQuerySprite `140740270` and RB_AllocOcclusionQuery
+   `140740BE0`, named from the Xbox 360 client's MAP. Callees still to identify and reconstruct: `1407405B0`,
+   `140724F40`, `1407206E0`, `14070C5A0`, `14071E6E0`. Next, the ones every frame needs: `140718370` (the scene's draw orchestrator, 4126
+   bytes, seven ExecuteCommandList calls), R_InitRenderTargets, R_DrawSurfsDepthOnly, the
    clears at `14075BE80`-`140760FA0`; then identify and reconstruct the callers outside the renderer's files.
 3. **Device layer** (`enhanced/gfx_vk/`): loader, instance, device, swapchain on the game's window, memory, images,
    buffers, command contexts, the pipeline cache. Tested on lavapipe, built for Windows by CI.

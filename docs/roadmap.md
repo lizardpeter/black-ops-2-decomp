@@ -162,7 +162,7 @@ streaming budgets.
 
 - **Native Vulkan: in progress** ([the Vulkan renderer](vulkan-renderer.md)). A port of the engine's renderer back
   end at the engine's own functions, with no Direct3D device and no translation layer (no DXVK). Done: the census of
-  every Direct3D call in the exe (611 sites in 146 engine functions, 117 of them reconstructed), and the
+  every Direct3D call in the exe (611 sites in 146 engine functions, 118 of them reconstructed), and the
   shader path: the zones' shader model 4 bytecode compiled to SPIR-V by our own compiler when a zone loads, verified
   on every shader of the test zones against a reference interpreter. Exclusive fullscreen stays real exclusive fullscreen (`VK_EXT_full_screen_exclusive`). Next: the 31 functions still to reconstruct,
   the device layer, then the first frame. Decompiled shaders replace the compiled ones one at a time.

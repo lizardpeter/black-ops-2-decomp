@@ -76,7 +76,7 @@ function	name	source	status	sites	unclassified	methods
 14073D680	RB_EndTessSurface	gfx_d3d/rb_shade.cpp	matches	3	0	DeviceContext::RSSetScissorRectsx2 DeviceContext::RSSetViewports
 14073EA00	r_draw_lit_static_modelCallback	gfx_d3d/r_workercmds.cpp	matches	4	4	
 14073EBE0	r_draw_depthCallback	gfx_d3d/r_workercmds.cpp	matches	4	4	
-140740270			located	2	0	DeviceContext::Begin DeviceContext::End
+140740270	RB_DrawOcclusionQuerySprite	gfx_d3d/rb_query.cpp	matches	2	0	DeviceContext::Begin DeviceContext::End
 140752200	R_AllocateTempRenderTarget	gfx_d3d/r_rendertarget.cpp	matches	4	0	Device::CreateShaderResourceView Device::CreateTexture2D IUnknown::Releasex2
 140752360	R_ShareRenderTargetMip	gfx_d3d/r_rendertarget.cpp	matches	4	1	Device::CreateRenderTargetView Device::CreateShaderResourceView IUnknown::Release
 140752470	Store_ImageSetupRenderTarget	gfx_d3d/r_image.cpp	matches	5	2	Device::CreateDepthStencilView Device::CreateRenderTargetView IUnknown::Release

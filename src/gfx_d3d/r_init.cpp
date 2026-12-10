@@ -205,7 +205,7 @@ void R_InitDynamicVertexBufferState(GfxVertexBufferState *state,int bytes);
 void R_InitRenderTargets();
 void store_1407405B0();
 void R_CreateParticleCloudBuffer();
-unsigned short store_140740BE0(int localClientNum,const float *position,bool isWorldPos,float depthBias);
+unsigned short RB_AllocOcclusionQuery(int localClientNum,const float *position,bool isWorldPos,float depthBias);
 void store_140724F40();
 extern GfxIndexBufferState store_dynamicIndexBufferPool[2];
 extern const dvar_t *store_r_loadForRenderer;
@@ -300,7 +300,7 @@ bool R_CreateForInitOrReset()
     if(!g_allocateMinimalResources){
         // RB_AllocSunSpriteQueries; the position argument is dead in the Store build (the register is not set)
         for(unsigned view=0;view<gfxCfg.maxClientViews;++view){
-            sunFlareArray[view].occlusionQueryHandle=store_140740BE0(static_cast<int>(view),nullptr,false,0.0f);
+            sunFlareArray[view].occlusionQueryHandle=RB_AllocOcclusionQuery(static_cast<int>(view),nullptr,false,0.0f);
         }
         for(unsigned view=0;view<gfxCfg.maxClientViews;++view){
             for(int i=0;i<16;++i){
