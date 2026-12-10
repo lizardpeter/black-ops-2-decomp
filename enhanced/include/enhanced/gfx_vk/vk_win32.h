@@ -1,0 +1,26 @@
+// enhanced/include/enhanced/gfx_vk/vk_win32.h: the game's side of the Vulkan device layer on Windows: the loader
+// (vulkan-1.dll), the surface for the game's window, and the exclusive fullscreen request for a monitor.
+#pragma once
+#if defined(T6_VULKAN) && defined(_WIN32)
+#include <windows.h>
+#include "enhanced/gfx_vk/vk_device.h"
+#include <vulkan/vulkan_win32.h>
+
+namespace gfxvk {
+
+// Fills `host` for the game: loads vulkan-1.dll and finds its entry point, names the Win32 surface extensions and
+// sets the surface up for `window`. False, with a message, on a machine without a Vulkan loader.
+bool Win32_InitHost(Host *host, HWND window, void (*message)(const char *text));
+
+// The fullscreen request for SwapchainDesc::next. `exclusive` asks for application-controlled exclusive fullscreen on
+// `monitor` (r_fullscreen 1 on r_monitor's output); otherwise exclusive fullscreen is disallowed, so a borderless
+// window covering the screen (r_fullscreen 2) is never promoted to it behind the game's back.
+struct Win32FullScreenRequest
+{
+	VkSurfaceFullScreenExclusiveInfoEXT info;
+	VkSurfaceFullScreenExclusiveWin32InfoEXT win32;
+};
+const void *Win32_FullScreenRequest(Win32FullScreenRequest *request, HMONITOR monitor, bool exclusive);
+
+}  // namespace gfxvk
+#endif

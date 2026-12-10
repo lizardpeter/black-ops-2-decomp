@@ -79,7 +79,7 @@ persistently mapped ring: a dirty buffer is copied into the ring and bound by of
 (docs/roadmap.md) builds on this: the camera's constants live in mapped memory the GPU reads when it starts the frame.
 
 **Textures and samplers.** The engine already filters redundant binds (`samplerTexture[16]`, `samplerState[16]` in
-`GfxCmdBufState`); what changes is pushed as descriptors (push descriptors are core in Vulkan 1.4), image by
+`GfxCmdBufState`); what changes is pushed as descriptors (`VK_KHR_push_descriptor`, core since Vulkan 1.4), image by
 texture register and sampler by sampler register.
 
 **Threads.** The engine records draws on worker threads into deferred contexts and plays the lists back on the render
@@ -208,7 +208,29 @@ extraction and the test take any zone list; `tools/shaders/extract.py`). Those a
    Then R_DrawSurfsDepthOnly, R_UnloadWorldResources, and the callers outside the renderer's
    files (`1404xxxxx`, `1405xxxxx`), whose modules are not identified yet.
 3. **Device layer** (`enhanced/gfx_vk/`): loader, instance, device, swapchain on the game's window, memory, images,
-   buffers, command contexts, the pipeline cache. Tested on lavapipe, built for Windows by CI.
+   buffers, command contexts, the pipeline cache. Tested on lavapipe, built for Windows by CI. Done so far:
+   - `vk_device.cpp`: the instance, the best physical device that can present to the window (discrete, then
+     integrated, then anything else; Vulkan 1.3 with dynamic rendering and synchronization2, `VK_KHR_swapchain`
+     and `VK_KHR_push_descriptor` required), the logical device, the swapchain (8-bit UNORM in the surface's channel
+     order, immediate or FIFO, replaced in place on a resize) and the frame loop: two frame slots, acquire, record,
+     submit, present, with out-of-date and lost-fullscreen reported to the caller. Every Vulkan function is found
+     through the loader's entry point and called through two tables; nothing is linked against a Vulkan library.
+   - Exclusive fullscreen's plumbing: the fullscreen request is chained to the surface queries
+     (`vkGetPhysicalDeviceSurfaceCapabilities2KHR`, `vkGetPhysicalDeviceSurfacePresentModes2EXT`) and to the
+     swapchain, and `AcquireFullScreenExclusive` / `ReleaseFullScreenExclusive` take and give back the display.
+   - `vk_win32.cpp`: the game's host: `vulkan-1.dll` through LoadLibraryA, the Win32 surface, and the request for
+     a monitor (application-controlled for `r_fullscreen 1`, disallowed otherwise).
+   - `tests/vulkan/test_device.py` runs the layer on lavapipe with a headless surface: four swapchains (640x360,
+     1280x720 with v-sync, 320x200, and 800x600 after a full teardown), 19 frames cleared through dynamic rendering
+     and read back pixel for pixel, then everything destroyed; and the same again under the Khronos validation
+     layers, which must report nothing (after proving they are awake on a deliberate mistake). 24 checks, then 27.
+
+   Not done yet: images and buffers behind the engine's fields, the per-thread command contexts with their
+   constant rings, the pipeline cache. The Windows host and the exclusive fullscreen calls compile for Windows but
+   have not run: no test machine here has a display, so they are first exercised with the first frame (step 4).
+
+   The Khronos headers are the build machine's (`libvulkan-dev`, or a Vulkan SDK named by `VULKAN_SDK`), reached
+   through a directory that holds only them; they are not copied into this repo.
 4. **First frame:** device and swapchain from R_CreateDeviceInternal, clears and present, then the 2D path
    (RB_DrawStretchPic and the UI quads): the menus.
 5. **World:** static and dynamic geometry, the lit, depth and shadow passes on the worker contexts, post-processing,

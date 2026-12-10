@@ -227,6 +227,12 @@ WINUSERAPI UINT WINAPI GetRawInputData(HRAWINPUT hRawInput, UINT uiCommand, void
                                        UINT cbSizeHeader);
 WINBASEAPI HINSTANCE WINAPI GetModuleHandleA(const char *lpModuleName);
 WINBASEAPI HINSTANCE WINAPI GetModuleHandleW(const wchar_t *lpModuleName);
+typedef HINSTANCE HMODULE;
+typedef const wchar_t *LPCWSTR;
+typedef struct _SECURITY_ATTRIBUTES { DWORD nLength; void *lpSecurityDescriptor; BOOL bInheritHandle; } SECURITY_ATTRIBUTES;
+typedef void (WINAPI *FARPROC)();  // only ever cast to the real function's type (src/win32/win_gdk.cpp declares it so)
+WINBASEAPI HMODULE WINAPI LoadLibraryA(const char *lpLibFileName);
+WINBASEAPI FARPROC WINAPI GetProcAddress(HMODULE hModule, const char *lpProcName);
 WINBASEAPI DWORD WINAPI GetModuleFileNameW(HINSTANCE hModule, wchar_t *lpFilename, DWORD nSize);
 #define GENERIC_WRITE 0x40000000
 #define FILE_SHARE_READ 0x1

@@ -122,6 +122,24 @@ def tls_asm(tls, lo, hi):
     return asm + [f"\t.skip {size} - (. - t6_tls_start)"]
 
 
+def vulkan_headers(build_dir):
+    """A directory holding only the Khronos Vulkan headers (vulkan/, vk_video/), for -isystem: the host's own
+    /usr/include must not be on a Windows-target unit's search path. The headers come from the machine (the
+    libvulkan-dev package, or a Vulkan SDK named by VULKAN_SDK); they are not part of this repo."""
+    roots = [Path(os.environ["VULKAN_SDK"]) / "include"] if os.environ.get("VULKAN_SDK") else []
+    roots.append(Path("/usr/include"))
+    root = next((r for r in roots if (r / "vulkan" / "vulkan_core.h").is_file()), None)
+    if root is None:
+        sys.exit("--vulkan needs the Vulkan headers: install libvulkan-dev, or set VULKAN_SDK")
+    out = build_dir / "vulkan-headers"
+    out.mkdir(parents=True, exist_ok=True)
+    for name in ("vulkan", "vk_video"):
+        link = out / name
+        if (root / name).is_dir() and not link.exists():
+            link.symlink_to(root / name, target_is_directory=True)
+    return out
+
+
 def compile_unit(src, obj, arch, extra=()):
     """src -> obj through assembly: obj.s is kept, since exe_relative_asm may rewrite it and reassemble."""
     asm = obj.with_suffix(".s")
@@ -258,7 +276,7 @@ def main():
         if native_renderer:
             flags.append("-DT6_STORE_RENDERER_NATIVE")
         if vulkan:
-            flags.append("-DT6_VULKAN")
+            flags += ["-DT6_VULKAN", f"-isystem{vulkan_headers(BUILD)}"]
         if build == "t6zm_msstore":
             flags.append("-DT6_STORE_ZM")
         if enhanced and arch == "x64":

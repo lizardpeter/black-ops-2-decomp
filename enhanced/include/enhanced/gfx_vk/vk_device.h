@@ -1,0 +1,211 @@
+// enhanced/include/enhanced/gfx_vk/vk_device.h: the Vulkan renderer's device layer (docs/vulkan-renderer.md): the
+// instance, the device, the swapchain on the game's window and the frame loop around it. The engine's own functions
+// (R_CreateDeviceInternal, R_InitRenderTargets, RB_SwapBuffers, ...) are implemented on top of this in files named
+// after theirs.
+//
+// Nothing here is linked against a Vulkan library: every function is found through the loader entry point the host
+// supplies and called through the two tables below. Freestanding: no C++ library, no allocation.
+#pragma once
+#ifdef T6_VULKAN
+#ifndef VK_NO_PROTOTYPES
+#define VK_NO_PROTOTYPES
+#endif
+#include <vulkan/vulkan_core.h>
+
+namespace gfxvk {
+
+// The instance-level functions the renderer uses (found with vkGetInstanceProcAddr).
+#define GFXVK_INSTANCE_FUNCTIONS(X) \
+	X(DestroyInstance) \
+	X(EnumeratePhysicalDevices) \
+	X(GetPhysicalDeviceProperties) \
+	X(GetPhysicalDeviceFeatures2) \
+	X(GetPhysicalDeviceQueueFamilyProperties) \
+	X(GetPhysicalDeviceMemoryProperties) \
+	X(EnumerateDeviceExtensionProperties) \
+	X(CreateDevice) \
+	X(GetDeviceProcAddr) \
+	X(DestroySurfaceKHR) \
+	X(GetPhysicalDeviceSurfaceSupportKHR) \
+	X(GetPhysicalDeviceSurfaceCapabilitiesKHR) \
+	X(GetPhysicalDeviceSurfaceFormatsKHR) \
+	X(GetPhysicalDeviceSurfacePresentModesKHR)
+
+// The device-level functions (found with vkGetDeviceProcAddr, so calls go straight to the driver).
+#define GFXVK_DEVICE_FUNCTIONS(X) \
+	X(DestroyDevice) \
+	X(GetDeviceQueue) \
+	X(DeviceWaitIdle) \
+	X(CreateSwapchainKHR) \
+	X(DestroySwapchainKHR) \
+	X(GetSwapchainImagesKHR) \
+	X(AcquireNextImageKHR) \
+	X(QueuePresentKHR) \
+	X(QueueSubmit) \
+	X(CreateImageView) \
+	X(DestroyImageView) \
+	X(CreateCommandPool) \
+	X(DestroyCommandPool) \
+	X(ResetCommandPool) \
+	X(AllocateCommandBuffers) \
+	X(BeginCommandBuffer) \
+	X(EndCommandBuffer) \
+	X(CreateSemaphore) \
+	X(DestroySemaphore) \
+	X(CreateFence) \
+	X(DestroyFence) \
+	X(WaitForFences) \
+	X(ResetFences) \
+	X(CmdPipelineBarrier2) \
+	X(CmdBeginRendering) \
+	X(CmdEndRendering) \
+	X(CmdCopyImageToBuffer) \
+	X(CreateBuffer) \
+	X(DestroyBuffer) \
+	X(GetBufferMemoryRequirements) \
+	X(BindBufferMemory) \
+	X(AllocateMemory) \
+	X(FreeMemory) \
+	X(MapMemory) \
+	X(UnmapMemory)
+
+// vkGetPhysicalDeviceSurfacePresentModes2EXT and the two calls that take and give back the display: declared in the
+// Windows-only header, written out here so this header stays the same everywhere.
+typedef VkResult (VKAPI_PTR *SurfacePresentModes2Function)(VkPhysicalDevice physical, const VkPhysicalDeviceSurfaceInfo2KHR *surfaceInfo, uint32_t *count, VkPresentModeKHR *modes);
+typedef VkResult (VKAPI_PTR *FullScreenExclusiveFunction)(VkDevice device, VkSwapchainKHR swapchain);
+
+struct InstanceFunctions
+{
+#define X(name) PFN_vk##name name;
+	GFXVK_INSTANCE_FUNCTIONS(X)
+#undef X
+	// null without their extensions
+	PFN_vkGetPhysicalDeviceSurfaceCapabilities2KHR GetPhysicalDeviceSurfaceCapabilities2KHR;  // VK_KHR_get_surface_capabilities2
+	SurfacePresentModes2Function GetPhysicalDeviceSurfacePresentModes2EXT;                     // VK_EXT_full_screen_exclusive
+};
+
+struct DeviceFunctions
+{
+#define X(name) PFN_vk##name name;
+	GFXVK_DEVICE_FUNCTIONS(X)
+#undef X
+	// null without VK_EXT_full_screen_exclusive
+	FullScreenExclusiveFunction AcquireFullScreenExclusiveModeEXT;
+	FullScreenExclusiveFunction ReleaseFullScreenExclusiveModeEXT;
+};
+
+// What the program around the renderer supplies: the game on Windows, a test on a machine without a display.
+struct Host
+{
+	PFN_vkGetInstanceProcAddr getInstanceProcAddr;  // the loader's entry point
+	const char *const *instanceExtensions;          // the window system's surface extensions, and any the host wants
+	uint32_t instanceExtensionCount;
+	const char *const *layers;                      // none in the game
+	uint32_t layerCount;
+	const void *instanceNext;                       // chained to VkInstanceCreateInfo (a test's debug messenger)
+	// Makes the surface for the host's window; called once, after the instance exists.
+	VkResult (*createSurface)(const Host *host, VkInstance instance, VkSurfaceKHR *surface);
+	void *window;
+	void (*message)(const char *text);              // told why something failed; may be null
+};
+
+enum : uint32_t { MAX_SWAPCHAIN_IMAGES = 8, FRAME_SLOTS = 2 };
+
+struct Swapchain
+{
+	VkSwapchainKHR handle;
+	VkFormat format;
+	VkColorSpaceKHR colorSpace;
+	VkExtent2D extent;
+	VkPresentModeKHR presentMode;
+	VkImageUsageFlags usage;
+	uint32_t imageCount;
+	VkImage images[MAX_SWAPCHAIN_IMAGES];
+	VkImageView views[MAX_SWAPCHAIN_IMAGES];
+	VkSemaphore rendered[MAX_SWAPCHAIN_IMAGES];  // signalled when the image's frame is submitted; present waits on it
+};
+
+// One frame being recorded or on its way through the GPU. Two slots: the frame being built and the one queued.
+struct FrameSlot
+{
+	VkCommandPool pool;
+	VkCommandBuffer commands;
+	VkFence finished;       // signalled when the slot's last submission has run
+	VkSemaphore acquired;   // signalled when the image acquired for the slot can be drawn to
+	bool submitted;
+};
+
+struct Device
+{
+	Host host;
+	InstanceFunctions vki;
+	DeviceFunctions vk;
+	VkInstance instance;
+	VkPhysicalDevice physical;
+	VkDevice handle;
+	VkSurfaceKHR surface;
+	uint32_t queueFamily;
+	VkQueue queue;
+	VkPhysicalDeviceProperties properties;
+	VkPhysicalDeviceMemoryProperties memory;
+	bool fullScreenExclusive;  // VK_EXT_full_screen_exclusive is enabled (docs/vulkan-renderer.md, "Decided")
+	Swapchain swapchain;
+	FrameSlot frames[FRAME_SLOTS];
+	uint32_t frameNumber;      // frames begun
+	uint32_t imageIndex;       // the swapchain image of the frame being recorded
+	bool recording;
+	bool exclusiveRequested;   // the swapchain was made with a fullscreen request chained
+	bool exclusiveHeld;        // the display is ours (AcquireFullScreenExclusive)
+};
+
+struct SwapchainDesc
+{
+	uint32_t width, height;  // the window's client size; the surface's own size wins when it has one
+	bool vsync;              // FIFO; otherwise immediate where the surface offers it
+	// The window system's fullscreen request (VkSurfaceFullScreenExclusiveInfoEXT and what goes with it), or null.
+	// Chained to the surface queries and to VkSwapchainCreateInfoKHR, as the extension requires of both.
+	const void *next;
+};
+
+enum FrameStatus : uint32_t
+{
+	FRAME_OK,
+	FRAME_OUT_OF_DATE,      // the surface changed: make the swapchain again and begin again
+	FRAME_FULLSCREEN_LOST,  // exclusive fullscreen was taken away (alt-tab): release, and acquire again on activation
+	FRAME_FAILED,           // the device or surface is lost
+};
+
+// The instance, the host's surface, the best physical device that can present to it, and the logical device.
+// False, with a message, when the machine can't run the renderer: Vulkan 1.3 with dynamic rendering and
+// synchronization2, VK_KHR_swapchain and VK_KHR_push_descriptor are required.
+bool CreateDevice(Device *device, const Host *host);
+// Waits for the GPU, then destroys everything CreateDevice and CreateSwapchain made. Safe on a half-made device.
+void DestroyDevice(Device *device);
+
+// Makes the swapchain, or replaces the one there is (after a resize, a v-sync change or FRAME_OUT_OF_DATE).
+bool CreateSwapchain(Device *device, const SwapchainDesc *desc);
+void DestroySwapchain(Device *device);
+
+// Begins the next frame: waits until its slot's previous frame has left the GPU, takes the next swapchain image and
+// starts the slot's command buffer with the image ready to be a colour attachment.
+FrameStatus BeginFrame(Device *device, VkCommandBuffer *commands);
+// Ends it: the image is handed to presentation, the commands submitted, the frame presented.
+FrameStatus EndFrame(Device *device);
+
+// Exclusive fullscreen, application controlled (docs/vulkan-renderer.md, "Decided"): the swapchain is made with the
+// request in SwapchainDesc::next, then the display is taken here where the Direct3D build calls SetFullscreenState,
+// and given back before the window lets go of it. False when the device has no VK_EXT_full_screen_exclusive, the
+// swapchain was made without a request, or the display could not be taken: the caller says so, and does not pass a
+// borderless window off as exclusive.
+bool AcquireFullScreenExclusive(Device *device);
+void ReleaseFullScreenExclusive(Device *device);
+
+// The index of a memory type among `typeBits` with all of `flags`, or UINT32_MAX.
+uint32_t FindMemoryType(const Device *device, uint32_t typeBits, VkMemoryPropertyFlags flags);
+
+// The swapchain image of the frame being recorded moves between layouts (and the stages and accesses that go with
+// them) in one barrier.
+void TransitionImage(const Device *device, VkCommandBuffer commands, VkImage image, VkImageLayout from, VkImageLayout to);
+
+}  // namespace gfxvk
+#endif  // T6_VULKAN

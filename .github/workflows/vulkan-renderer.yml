@@ -1,6 +1,7 @@
 name: Vulkan renderer
 # docs/vulkan-renderer.md: the Direct3D call census stays reproducible, the shader compiler handles every shader of the
-# test zones exactly (tests/vulkan/test_shaders.py, on Mesa lavapipe), and the Vulkan build compiles for Windows.
+# test zones exactly (tests/vulkan/test_shaders.py, on Mesa lavapipe), the device layer runs clean under the validation
+# layers (tests/vulkan/test_device.py), and the Vulkan build compiles for Windows.
 on:
   workflow_dispatch:
   push:
@@ -10,6 +11,7 @@ on:
       - 'tests/vulkan/**'
       - 'tools/shaders/**'
       - 'tools/inventory/store_d3d_calls.py'
+      - 'tools/build_recon.py'
       - 'analysis/t6mp_msstore/d3d/**'
       - 'analysis/t6mp_msstore/shaders/**'
       - 'records/names.tsv'
@@ -47,6 +49,18 @@ jobs:
           git diff --exit-code -- analysis/t6mp_msstore/shaders
       - name: Compiled shaders against the reference interpreter
         run: python tests/vulkan/test_shaders.py /tmp/dxbc
+  device:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y clang mesa-vulkan-drivers libvulkan-dev vulkan-tools vulkan-validationlayers
+      - name: Device layer on lavapipe, and again under the validation layers
+        run: python tests/vulkan/test_device.py --require-validation
   build:
     runs-on: ubuntu-24.04
     steps:
@@ -57,7 +71,7 @@ jobs:
       - run: python -m pip install -q -r tests/differential/requirements.txt
       - run: |
           sudo apt-get update
-          sudo apt-get install -y clang lld llvm
+          sudo apt-get install -y clang lld llvm libvulkan-dev
       - run: python tools/fetch_originals.py t6mp_msstore originals --only exe
       - name: Enhanced build with the Vulkan renderer's code (Windows x64)
         run: python tools/build_recon.py --build t6mp_msstore --enhanced --vulkan
