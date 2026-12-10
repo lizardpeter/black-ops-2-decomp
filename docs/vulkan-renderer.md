@@ -169,20 +169,34 @@ extraction and the test take any zone list; `tools/shaders/extract.py`). Those a
 
 1. **Surface and shaders (done).** The call census; the shader compiler, reference interpreter and differential test,
    on eight multiplayer zones. Still to do here: run the shader test over every zone.
-2. **Reconstruct the remaining functions** in `src/` (faithful, verified against the original). Done: R_InitHardware
-   `1407203B0` (device creation's caller: the deferred contexts, the initial state, the window list) and
-   R_CreateForInitOrReset `14071EA30` (what is created with the device: render targets, the streaming scratch
-   images, the model-lighting image and its staging textures, the dynamic vertex and index buffers, the fences, the
-   occlusion queries), and R_CreateParticleCloudBuffer `140738DA0` (the particle cloud's 1024 quads, built with
-   rand()), and R_CheckAndApplyVidRestart `140721060` (the render thread applying latched r_fullscreen, r_aaSamples,
-   r_mode and r_monitor: SetFullscreenState, ResizeTarget, the window's style; what the Vulkan swapchain's
-   exclusive-fullscreen switch replaces). Also rb_query.cpp's RB_DrawOcclusionQuerySprite `140740270` and RB_AllocOcclusionQuery
-   `140740BE0`, named from the Xbox 360 client's MAP. RB_InitOcclusionQueries `1407405B0` and RB_ResetCoronas `140724F40` too. R_UpdateWindowStyle `1407206E0` (the window's frame
-   and place per r_fullscreen) as well. R_InitScene `14070C5A0` gives the 50 draw surface stages
-   their lists (the server PDB's GfxScene, now named in the Store header). Still to identify and reconstruct:
-   `14071E6E0` (the built-in images and materials, the fog and more). Next, the ones every frame needs: `140718370` (the scene's draw orchestrator, 4126
-   bytes, seven ExecuteCommandList calls), R_InitRenderTargets, R_DrawSurfsDepthOnly, the
-   clears at `14075BE80`-`140760FA0`; then identify and reconstruct the callers outside the renderer's files.
+2. **Reconstruct the remaining functions** in `src/` (faithful, verified against the original). Done so far:
+   - R_InitHardware `1407203B0`: device creation's caller (the deferred contexts, the initial state, the window
+     list).
+   - R_CreateForInitOrReset `14071EA30`: what is created with the device (render targets, the streaming scratch
+     images, the model-lighting image and its staging textures, the dynamic buffers, the fences, the queries).
+   - Its callees R_CreateParticleCloudBuffer `140738DA0`, RB_InitOcclusionQueries `1407405B0`,
+     RB_AllocOcclusionQuery `140740BE0` and RB_ResetCoronas `140724F40`.
+   - R_CheckAndApplyVidRestart `140721060`: the render thread applying latched r_fullscreen, r_aaSamples, r_mode
+     and r_monitor (SetFullscreenState, ResizeTarget, the window's style). This is what the Vulkan swapchain's
+     exclusive-fullscreen switch replaces. Its callee R_UpdateWindowStyle `1407206E0` sets the window's frame and
+     place per r_fullscreen.
+   - RB_DrawOcclusionQuerySprite `140740270` (rb_query.cpp, named from the Xbox 360 client's MAP).
+   - R_InitScene `14070C5A0`: the 50 draw surface stages and their lists (the server PDB's GfxScene, now named in
+     the Store header).
+
+   Looked at and not done yet:
+   - `14071E6E0` is the rest of the Xbox 360 client's R_InitHardware inlined into one function. R_InitImages: the
+     eight `$white` .. `$blacktransparent` images. Material_Init: a table of 100 name and slot pairs at `1409186F0`
+     registered through `14071A4E0`, with "Could not find material '%s'" when one is missing. R_InitLightDefs:
+     `light_dynamic` through `140725760`. R_ClearFogs: four 0x1E4-byte fogs at store_clientFogs. R_InitWind: the
+     block at `144449100`. It needs the material slots named first (the server PDB's globals give the order). It
+     makes no Direct3D call itself.
+   - `14075BE80` is the Xbox 360 client's RB_CreateVisionLut (rb_postfx.obj: the `create_lut2dv` material and
+     vc_LUT), so its neighbours up to `140760FA0` are that file's passes.
+   - `140718370` is the scene's draw orchestrator (4126 bytes, seven ExecuteCommandList calls).
+
+   Then R_InitRenderTargets, R_DrawSurfsDepthOnly, R_UnloadWorldResources, and the callers outside the renderer's
+   files (`1404xxxxx`, `1405xxxxx`), whose modules are not identified yet.
 3. **Device layer** (`enhanced/gfx_vk/`): loader, instance, device, swapchain on the game's window, memory, images,
    buffers, command contexts, the pipeline cache. Tested on lavapipe, built for Windows by CI.
 4. **First frame:** device and swapchain from R_CreateDeviceInternal, clears and present, then the 2D path
