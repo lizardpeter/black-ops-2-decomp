@@ -3,6 +3,9 @@
 
 #include "gfx_d3d/r_vidconfig.h"
 
+struct Font_s;
+struct ScreenPlacement;
+
 #include "bgame/bg_public.h"
 #include "qcommon/qcommon.h"
 #include "t6_assert.h"
@@ -218,15 +221,16 @@ enum
 	BUTTON_SWITCH_TO_INVENTORY = 53,
 };
 
-// The Store revision has one int fewer before frametime (its cls is at 142CB7C80: hunkUsersStarted set to 1 at
-// 1401A9E49, servername at +4; CL_CreateCmd 140194E20 reads frametime at +0x150, CL_Input 1401974A0 writes
-// inputUpdatedPrevFrame at +0x160). Its size isn't known.
+// The Store revision has one int fewer before frametime, devGuiStarted: the Store has no developer GUI (its cls is at
+// 142CB7C80: hunkUsersStarted set to 1 at 1401A9E49, servername at +4; the field's key handler tests uiStarted at
+// +0x14C before adjusting the scroll, 1401A4BDE, as the server's does at 004FF1E6; CL_CreateCmd 140194E20 reads
+// frametime at +0x150, CL_Input 1401974A0 writes inputUpdatedPrevFrame at +0x160). Its size isn't known.
 struct clientStatic_t
 {
-#ifdef T6_STORE
-	unsigned char unknown0[0x150];
-#else
-	unsigned char unknown0[0x154];
+	unsigned char unknown0[0x14C];
+	int uiStarted;
+#ifndef T6_STORE
+	int devGuiStarted;
 #endif
 	int frametime;  // milliseconds this frame
 	float frametime_base;
@@ -234,21 +238,26 @@ struct clientStatic_t
 	int realFrametime;
 	bool inputUpdatedPrevFrame;
 #ifdef T6_STORE
-	unsigned char unknown161[0x89D0 - 0x161];
+	unsigned char unknown161[0x89C8 - 0x161];
 #else
-	unsigned char unknown165[0x89B4 - 0x165];
+	unsigned char unknown165[0x89B0 - 0x165];
 #endif
+	Font_s *consoleFont;  // the Store's CL_InitRenderer (1401AEB00) registers it at 1401AED26
 	vidConfig_t vidConfig;  // the Store's ScrPlace_HiResApplyRect (in ScrPlace_ApplyRect 1401F65E0) reads +8 and +0xC
 #ifndef T6_STORE
 	unsigned char unknown89F4[0x5EF88 - 0x89F4];
 #endif
 };
 #ifdef T6_STORE
+static_assert(__builtin_offsetof(clientStatic_t, uiStarted) == 0x14C, "clientStatic_t (Store)");
 static_assert(__builtin_offsetof(clientStatic_t, inputUpdatedPrevFrame) == 0x160, "clientStatic_t (Store)");
+static_assert(__builtin_offsetof(clientStatic_t, consoleFont) == 0x89C8, "clientStatic_t (Store)");
 static_assert(__builtin_offsetof(clientStatic_t, vidConfig) == 0x89D0, "clientStatic_t (Store)");
 #else
 static_assert(sizeof(clientStatic_t) == 0x5EF88, "clientStatic_t");
+static_assert(__builtin_offsetof(clientStatic_t, uiStarted) == 0x14C, "clientStatic_t");
 static_assert(__builtin_offsetof(clientStatic_t, inputUpdatedPrevFrame) == 0x164, "clientStatic_t");
+static_assert(__builtin_offsetof(clientStatic_t, consoleFont) == 0x89B0, "clientStatic_t");
 static_assert(__builtin_offsetof(clientStatic_t, vidConfig) == 0x89B4, "clientStatic_t");
 #endif
 
@@ -273,3 +282,60 @@ inline clientActive_t *CL_GetLocalClientGlobals(LocalClientNum_t localClientNum)
 
 // cl_input.cpp
 bool IN_IsTalkKeyHeld();
+
+// ---- cl_keys.cpp: the input field and the key states -------------------------------------------------------------
+#define MAX_EDIT_LINE 256
+
+// An edit line (the console's input, chat)
+struct field_t
+{
+	int cursor;
+	int scroll;
+	int drawWidth;
+	int widthInPixels;
+	float charHeight;
+	int fixedSize;  // the console's font at a fixed size, not the UI's scaled one
+	char buffer[MAX_EDIT_LINE];
+};
+static_assert(sizeof(field_t) == 0x118, "field_t");
+
+enum Bind_t : int
+{
+	KEY_BIND_NONE = 0,
+};
+
+struct KeyState
+{
+	int down;
+	int repeats;
+	Bind_t binding[2];
+	const char *bindingCheat;
+};
+
+enum LocSelInputState : int
+{
+	LOC_SEL_INPUT_NONE = 0,
+	LOC_SEL_INPUT_CONFIRM = 1,
+	LOC_SEL_INPUT_YAW = 2,
+	LOC_SEL_INPUT_CANCEL = 3,
+};
+
+struct PlayerKeyState
+{
+	field_t chatField;
+	int chat_team;
+	int overstrikeMode;
+	int anyKeyDown;
+	KeyState keys[256];
+	LocSelInputState locSelInputState;
+};
+#ifndef T6_STORE
+static_assert(sizeof(KeyState) == 0x14 && sizeof(PlayerKeyState) == 0x1528, "PlayerKeyState");
+#endif
+
+extern PlayerKeyState playerKeys[MAX_LOCAL_CLIENTS];
+
+void Field_Clear(field_t *edit);
+void Field_AdjustScroll(LocalClientNum_t localClientNum, const ScreenPlacement *scrPlace, field_t *edit);
+bool Field_Paste(LocalClientNum_t localClientNum, const ScreenPlacement *scrPlace, field_t *edit);
+bool Field_CharEvent(LocalClientNum_t localClientNum, const ScreenPlacement *scrPlace, field_t *edit, int ch);

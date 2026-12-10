@@ -919,3 +919,7 @@ t6mp_msstore	140760FA0	matches	src/gfx_d3d/rb_postfx_store.cpp	RB_DepthOfFieldHQ
 t6mp_msstore	14075D000	matches	src/gfx_d3d/rb_postfx_store.cpp	RB_SSAO; tests/differential/test_r_state.py
 t6mp_msstore	140760950	matches	src/gfx_d3d/rb_postfx_store.cpp	RB_DepthOfFieldFX; tests/differential/test_r_state.py
 t6mp_msstore	1407608C0	matches	src/gfx_d3d/rb_postfx_store.cpp	RB_DofBiasPow; tests/differential/test_r_state.py
+CoDMPServer_PC	004FD280	matches	src/client/cl_keys.cpp	Field_AdjustScroll; tests/differential/test_cl_keys.py
+CoDMPServer_PC	004FD490	matches	src/client/cl_keys.cpp	Field_Paste; tests/differential/test_cl_keys.py
+CoDMPServer_PC	004FF050	matches	src/client/cl_keys.cpp	Field_KeyDownEvent; tests/differential/test_cl_keys.py
+CoDMPServer_PC	004FF400	matches	src/client/cl_keys.cpp	Field_CharEvent; tests/differential/test_cl_keys.py
