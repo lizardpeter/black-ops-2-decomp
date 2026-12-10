@@ -7,6 +7,11 @@
 //!
 //! t6zone model <exe> <zone.ff> [--name N]: every model as a neutral mesh, one JSON line each, as
 //! tools/assets/xmodel.py reads it (tests/assets/test_xmodels.py compares the two).
+//!
+//! t6zone images <exe> <zone.ff>: name, source and pack key of every image the zone links (test_images.py compares).
+//!
+//! t6zone part <raw part file>...: decode image pack parts (the stored chunks, as ipak.py raw_part gives them) and
+//! print each one's IWI layout and the CRC-32 of its output, as JSON (tests/assets/test_images.py compares).
 
 use std::sync::Arc;
 use std::time::Instant;
@@ -50,6 +55,12 @@ fn main() {
     }
     if args.get(1).map(String::as_str) == Some("model") {
         return model_main(&args[2..]);
+    }
+    if args.get(1).map(String::as_str) == Some("images") {
+        return images_main(&args[2..]);
+    }
+    if args.get(1).map(String::as_str) == Some("part") {
+        return part_main(&args[2..]);
     }
     if args.len() != 3 {
         eprintln!("usage: t6zone <t6mp_msstore exe> <zone.ff>\n       t6zone view <exe> <zone.ff> [--type T] [--name N] [--depth D]");
@@ -134,6 +145,39 @@ fn model_main(args: &[String]) {
         out.clear();
         m.to_json(&mut out);
         println!("{out}");
+    }
+}
+
+fn images_main(args: &[String]) {
+    let (Some(exe), Some(zone_path)) = (args.first(), args.get(1)) else {
+        fail("usage: t6zone images <exe> <zone.ff>");
+    };
+    let (mut z, _, _, _) = load(exe, zone_path);
+    let mut v = view::View::new(&z.state, &mut z.mem);
+    for (name, kind, key) in t6zone::image::list(&mut v) {
+        println!("{}\t{}\t{}", name, kind.name(), key.map(|k| format!("{k:016X}")).unwrap_or_default());
+    }
+}
+
+fn part_main(args: &[String]) {
+    for path in args {
+        let raw = std::fs::read(path).unwrap_or_else(|e| fail(&format!("{path}: {e}")));
+        let line = match t6zone::ipak::decode_part(&raw).map_err(|e| e.to_string()).and_then(|data| {
+            let i = t6zone::iwi::parse(&data)?;
+            let mips: Vec<String> = i
+                .mips
+                .iter()
+                .map(|m| format!("[{}, {}, {}, {}, {}, {}]", m.level, m.face, m.width, m.height, m.offset, m.size))
+                .collect();
+            Ok(format!(
+                "{{\"file\": \"{path}\", \"crc\": {}, \"size\": {}, \"format\": {}, \"dxgi\": {}, \"flags\": {}, \"width\": {}, \"height\": {}, \"depth\": {}, \"faces\": {}, \"levels\": {}, \"mips\": [{}]}}",
+                crc32(&data), data.len(), i.format, i.dxgi, i.flags, i.width, i.height, i.depth, i.faces, i.levels, mips.join(", ")
+            ))
+        }) {
+            Ok(l) => l,
+            Err(e) => format!("{{\"file\": \"{path}\", \"error\": \"{}\"}}", e.replace('"', "'")),
+        };
+        println!("{line}");
     }
 }
 

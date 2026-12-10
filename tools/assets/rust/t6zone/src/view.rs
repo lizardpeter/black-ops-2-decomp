@@ -253,6 +253,21 @@ impl<'z> View<'z> {
         self.value(t, h, depth, None)
     }
 
+    /// (name, header) of every image the load linked, first header per name, sorted by name (view.py
+    /// images_by_name: the inline ones materials load included).
+    pub fn images(&mut self) -> Vec<(String, u64)> {
+        let mut seen = std::collections::BTreeMap::new();
+        let linked: Vec<(u32, u64)> = self.z.linked.clone();
+        for (t, h) in linked {
+            if ASSET_TYPES[t as usize] == "image" && h != 0 {
+                if let Some(n) = self.asset_name("image", h) {
+                    seen.entry(n).or_insert(h);
+                }
+            }
+        }
+        seen.into_iter().collect()
+    }
+
     /// The name of the asset whose header is at p: a header this load linked, or a name the zone only gives
     /// (DB_FindXAssetHeader's placeholder); None for anything else.
     pub fn asset_ref_name(&mut self, kind: &str, p: u64) -> Option<String> {

@@ -297,6 +297,8 @@ jobs:
         run: python tests/assets/views_check.py originals/t6mp_msstore.exe /tmp/zones tools/assets/rust/t6zone/target/release/t6zone
       - name: Models, and t6zone model against xmodel.py (tests/assets/test_xmodels.py)
         run: python tests/assets/test_xmodels.py originals/t6mp_msstore.exe /tmp/zones --rust tools/assets/rust/t6zone/target/release/t6zone
+      - name: Images and base.ipak, and the Rust image readers (tests/assets/test_images.py)
+        run: python tests/assets/test_images.py originals/t6mp_msstore.exe /tmp/zones --rust tools/assets/rust/t6zone/target/release/t6zone
       - name: Differential tests
         run: |
           for b in CoDMPServer_PC t6mp t6mp_msstore t6zm_msstore; do python tests/differential/run.py --build $b --check-records; done
