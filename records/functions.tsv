@@ -984,3 +984,9 @@ t6mp_msstore	14075CD30	matches	src/gfx_d3d/rb_postfx_store.cpp	RB_SetBloomRemapC
 CoDMPServer_PC	004F68E0	matches	src/client/cl_console.cpp	ConDrawInput_DetailedDvarMatch; tests/differential/test_cl_console.py
 CoDMPServer_PC	004F9D00	matches	src/client/cl_console.cpp	Con_DrawInput; tests/differential/test_cl_console.py
 t6mp_msstore	14075C240	matches	src/gfx_d3d/rb_postfx_store.cpp	RB_AdditionalPostFX; tests/differential/test_r_state.py
+CoDMPServer_PC	004F3E00	matches	src/client/cl_console.cpp	Con_ClearMessageWindow; tests/differential/test_cl_console.py
+CoDMPServer_PC	004F3E90	matches	src/client/cl_console.cpp	Con_ClearNotify; tests/differential/test_cl_console.py
+CoDMPServer_PC	004F41F0	matches	src/client/cl_console.cpp	Con_Clear_f; tests/differential/test_cl_console.py
+CoDMPServer_PC	004F43D0	matches	src/client/cl_console.cpp	Con_FreeFirstMessageWindowLine; tests/differential/test_cl_console.py
+CoDMPServer_PC	004F4440	matches	src/client/cl_console.cpp	Con_NeedToFreeMessageWindowLine; tests/differential/test_cl_console.py
+CoDMPServer_PC	004F96A0	matches	src/client/cl_console.cpp	CL_ConsoleFixPosition; tests/differential/test_cl_console.py

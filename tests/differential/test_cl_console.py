@@ -675,3 +675,61 @@ CASES += [
     {"name": "Con_DrawInput", "ret": "void", "builds": SERVER, "fakes": FULL_FAKES, "observe": FULL_SEEN,
      "inputs": [{"args": [0], "setup": full_setup(random.Random(2382 + i))} for i in range(400)]},
 ]
+
+
+# --- message windows: clearing, dropping the oldest line (the console's own window keeps its scroll position), and
+# whether new text runs over the oldest line in the circular buffer, over windows of every fill, position and wrap.
+CONSOLE_WINDOW = CON + 0x4
+OTHER_WINDOW = OBJECTS + 0x16000
+MSG_LINES, MSG_MESSAGES = OBJECTS + 0x17000, OBJECTS + 0x18000
+GAMEMSG_WINDOWS = CON + 0x10264 + 0x2000
+FIX_FAKES = {"CL_ConsolePrint": lambda mu: None, "Com_LocalClients_GetPrimary": lambda mu: 0,
+             "Assert_MyHandler": lambda mu: 1}
+FIX_SEEN = {"CL_ConsolePrint": "iisiii", "Assert_MyHandler": "siiss"}
+
+
+def window_state(r, where):
+    line_count = r.choice([1, 4, 12, 100, 1024])
+    size = r.choice([1024, 2048, 4096, 32768, 1000])
+    p = {"lineCount": line_count, "size": size, "textBufPos": r.randint(0, size - 1),
+         "first": r.randint(0, line_count - 1), "active": r.choice([0, 1, line_count // 2, line_count]),
+         "firstPos": r.randint(0, size - 1), "msgIndex": r.randint(0, 50), "visible": r.choice([0, 10, 31, 2000]),
+         "offset": r.choice([0, 5, 31, 600])}
+    p["first"] = min(p["first"], line_count - 1) if p["active"] < line_count else 0
+
+    def setup(w):
+        w.write(where, struct.pack("<IIIiiiiiiiiii", MSG_LINES, MSG_MESSAGES, TEXT, p["size"], p["lineCount"], 0,
+                                   0, 0, 0, p["textBufPos"], p["first"], p["active"], p["msgIndex"]))
+        w.write(MSG_LINES + 0x18 * p["first"], struct.pack("<ii", 0, p["firstPos"]))
+        w.write(CON + VISIBLE, struct.pack("<i", p["visible"]))
+        w.write(CON + DISPLAY_OFFSET, struct.pack("<i", p["offset"]))
+        w.write(CON + LINE_OFFSET, struct.pack("<I", 7))
+        for i in range(4):
+            w.write(GAMEMSG_WINDOWS + 0x34 * i, struct.pack("<III", MSG_LINES, MSG_MESSAGES, TEXT) + b"\x01" * 40)
+    return setup
+
+
+def window_inputs(n, seed, args, where=None):
+    r = random.Random(seed)
+    out = []
+    for _ in range(n):
+        at = where if where is not None else r.choice([CONSOLE_WINDOW, OTHER_WINDOW])
+        a = args(r, at)
+        out.append({"args": a, "setup": window_state(r, at)})
+    return out
+
+
+CASES += [
+    {"name": "Con_ClearMessageWindow", "ret": "void", "builds": SERVER, "fakes": FIX_FAKES, "observe": FIX_SEEN,
+     "inputs": window_inputs(40, 526, lambda r, at: [at])},
+    {"name": "Con_ClearNotify", "ret": "void", "builds": SERVER, "fakes": FIX_FAKES, "observe": FIX_SEEN,
+     "inputs": window_inputs(10, 544, lambda r, at: [0])},
+    {"name": "Con_Clear_f", "ret": "void", "builds": SERVER, "fakes": FIX_FAKES, "observe": FIX_SEEN,
+     "inputs": window_inputs(20, 631, lambda r, at: [], CONSOLE_WINDOW)},
+    {"name": "Con_FreeFirstMessageWindowLine", "ret": "void", "builds": SERVER, "fakes": FIX_FAKES,
+     "observe": FIX_SEEN, "inputs": window_inputs(300, 786, lambda r, at: [at])},
+    {"name": "Con_NeedToFreeMessageWindowLine", "ret": "bool", "builds": SERVER, "fakes": FIX_FAKES,
+     "observe": FIX_SEEN, "inputs": window_inputs(500, 809, lambda r, at: [at, r.choice([0, 1, 10, 200, 999, 4096])])},
+    {"name": "CL_ConsoleFixPosition", "ret": "void", "builds": SERVER, "fakes": FIX_FAKES, "observe": FIX_SEEN,
+     "inputs": window_inputs(20, 1454, lambda r, at: [], CONSOLE_WINDOW)},
+]

@@ -83,7 +83,10 @@ bool Con_HasTooManyMatchesToShow();
 bool Con_IsDvarCommand(const char *cmd);
 bool Con_IsActive(LocalClientNum_t localClientNum);
 void Con_ClearNotify(LocalClientNum_t localClientNum);
-void Con_ClearMessageWindow(MessageWindow *msgwnd);  // the window in ESI (link-time code generation)
+void Con_ClearMessageWindow(MessageWindow *msgwnd);
+void CL_ConsolePrint(LocalClientNum_t localClientNum, int channel, const char *txt, int duration, int pixelWidth,
+                     int flags);
+LocalClientNum_t Com_LocalClients_GetPrimary();  // qcommon/com_clients.cpp
 void Con_UpdateNotifyLine(LocalClientNum_t localClientNum, int channel, bool lineFeed, int flags);  // flags in ESI
 void Con_DrawInput(LocalClientNum_t localClientNum);
 void Con_DrawOuputWindow();
@@ -102,6 +105,27 @@ void Con_ToggleConsole()
 	g_consoleField.charHeight = g_console_char_height;
 	g_consoleField.fixedSize = 1;
 	con.outputVisible = false;
+}
+
+// 004F3E00  client/cl_console.cpp:526 (the window in ESI: link-time code generation)
+// Empties a message window: no lines, the text buffer and messages from the start.
+void Con_ClearMessageWindow(MessageWindow *msgwnd)
+{
+	assert_at(532, msgwnd);
+	assert_at(533, msgwnd->messages);
+	assert_at(534, msgwnd->lines);
+	msgwnd->textBufPos = 0;
+	msgwnd->messageIndex = 0;
+	msgwnd->firstLineIndex = 0;
+	msgwnd->activeLineCount = 0;
+}
+
+// 004F3E90  client/cl_console.cpp:544
+// Empties a local client's four game message windows (the notify lines).
+void Con_ClearNotify(LocalClientNum_t localClientNum)
+{
+	for (int i = 0; i < 4; i++)
+		Con_ClearMessageWindow(&con.messageBuffer[localClientNum].gamemsgWindows[i]);
 }
 
 // 004F3F50  client/cl_console.cpp:566
@@ -126,6 +150,70 @@ void Con_CheckResize()
 		(int)(con.screenMax.v[1] - con.screenMin.v[1] - (float)(con.fontHeight * 2) - 24.0f) / con.fontHeight;
 	con.visiblePixelWidth = (int)(con.screenMax.v[0] - con.screenMin.v[0] - 10.0f - 18.0f);
 	con.visibleLineCount = visibleLineCount;
+}
+
+// 004F41F0  client/cl_console.cpp:631
+// The clear command: empties the console's output.
+void Con_Clear_f()
+{
+	Con_ClearMessageWindow(&con.consoleWindow);
+	con.lineOffset = 0;
+	con.displayLineOffset = 0;
+}
+
+// 004F43D0  client/cl_console.cpp:786 (the window in ESI: link-time code generation)
+// Drops a message window's oldest line; for the console's output, keeping the scroll position on the same text.
+void Con_FreeFirstMessageWindowLine(MessageWindow *msgwnd)
+{
+	assert_at(792, msgwnd->activeLineCount > 0);
+	++msgwnd->firstLineIndex;
+	--msgwnd->activeLineCount;
+	if (msgwnd->firstLineIndex == msgwnd->lineCount)
+		msgwnd->firstLineIndex = 0;
+	if (msgwnd == &con.consoleWindow)
+	{
+		--con.displayLineOffset;
+		if (con.displayLineOffset < con.visibleLineCount)
+		{
+			con.displayLineOffset = con.visibleLineCount;
+			if (con.consoleWindow.activeLineCount < con.visibleLineCount)
+				con.displayLineOffset = con.consoleWindow.activeLineCount;
+		}
+	}
+}
+
+// 004F4440  client/cl_console.cpp:809 (the window in ESI: link-time code generation)
+// Whether adding charCount characters to a message window's circular text buffer would run over its oldest line's
+// text.
+bool Con_NeedToFreeMessageWindowLine(MessageWindow *msgwnd, int charCount)
+{
+	if (!msgwnd->activeLineCount)
+		return false;
+	assert_at(821, msgwnd->lineCount > 0);
+	const int firstLineIndex = msgwnd->firstLineIndex;
+	MessageLine *lines = msgwnd->lines;
+	asserttext_at(824, (msgwnd->textBufSize & (msgwnd->textBufSize - 1)) == 0,
+	              "(((msgwnd->textBufSize) & ((msgwnd->textBufSize) - 1)) == 0)");
+	const int nextTextBufPos = (charCount + msgwnd->textBufPos) & (msgwnd->textBufSize - 1);
+	const int firstTextBufPos = lines[firstLineIndex].textBufPos;
+	if (nextTextBufPos < msgwnd->textBufPos)
+	{
+		if (firstTextBufPos >= msgwnd->textBufPos)
+			return true;
+	}
+	else if (firstTextBufPos < msgwnd->textBufPos)
+	{
+		return false;
+	}
+	return nextTextBufPos > firstTextBufPos;
+}
+
+// 004F96A0  client/cl_console.cpp:1454
+// Ends the console output's current line and scrolls to it.
+void CL_ConsoleFixPosition()
+{
+	CL_ConsolePrint(Com_LocalClients_GetPrimary(), 0, "\n", 0, 0, 0);
+	con.displayLineOffset = con.consoleWindow.activeLineCount - 1;
 }
 
 // 004F5900  client/cl_console.cpp:1778
