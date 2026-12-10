@@ -4,6 +4,7 @@
 #include "gfx_d3d/r_vidconfig.h"
 
 struct Font_s;
+struct Material;
 struct ScreenPlacement;
 
 #include "bgame/bg_public.h"
@@ -246,10 +247,15 @@ struct clientStatic_t
 	int realFrametime;
 	bool inputUpdatedPrevFrame;
 #ifdef T6_STORE
-	unsigned char unknown161[0x89C8 - 0x161];
+	unsigned char unknown161[0x89A8 - 0x161];
 #else
-	unsigned char unknown165[0x89B0 - 0x165];
+	unsigned char unknown165[0x89A0 - 0x165];
 #endif
+	// CL_InitRenderer registers these in order (the Store's 1401AEB00 stores the first at 1401AEC3C)
+	Material *whiteMaterial;
+	Material *consoleMaterial;
+	Material *spinnerMaterial;
+	Material *loaderMaterial;
 	Font_s *consoleFont;  // the Store's CL_InitRenderer (1401AEB00) registers it at 1401AED26
 	vidConfig_t vidConfig;  // the Store's ScrPlace_HiResApplyRect (in ScrPlace_ApplyRect 1401F65E0) reads +8 and +0xC
 #ifndef T6_STORE
@@ -259,12 +265,14 @@ struct clientStatic_t
 #ifdef T6_STORE
 static_assert(__builtin_offsetof(clientStatic_t, uiStarted) == 0x14C, "clientStatic_t (Store)");
 static_assert(__builtin_offsetof(clientStatic_t, inputUpdatedPrevFrame) == 0x160, "clientStatic_t (Store)");
+static_assert(__builtin_offsetof(clientStatic_t, whiteMaterial) == 0x89A8, "clientStatic_t (Store)");
 static_assert(__builtin_offsetof(clientStatic_t, consoleFont) == 0x89C8, "clientStatic_t (Store)");
 static_assert(__builtin_offsetof(clientStatic_t, vidConfig) == 0x89D0, "clientStatic_t (Store)");
 #else
 static_assert(sizeof(clientStatic_t) == 0x5EF88, "clientStatic_t");
 static_assert(__builtin_offsetof(clientStatic_t, uiStarted) == 0x14C, "clientStatic_t");
 static_assert(__builtin_offsetof(clientStatic_t, inputUpdatedPrevFrame) == 0x164, "clientStatic_t");
+static_assert(__builtin_offsetof(clientStatic_t, whiteMaterial) == 0x89A0, "clientStatic_t");
 static_assert(__builtin_offsetof(clientStatic_t, consoleFont) == 0x89B0, "clientStatic_t");
 static_assert(__builtin_offsetof(clientStatic_t, vidConfig) == 0x89B4, "clientStatic_t");
 #endif

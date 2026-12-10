@@ -216,3 +216,114 @@ CASES += [
     {"name": "Con_Close", "ret": "void", "builds": SERVER, "fakes": DRAW_FAKES, "observe": DRAW_SEEN,
      "inputs": draw_inputs(100, 3372, args=lambda r: [0])},
 ]
+
+
+# --- the output window: the box, the scroll bar, the text and the window. Each draw call is logged (journaled, so
+# compared) with its arguments and the color's values: the color is passed by reference, a local of either side.
+DRAW_LOG = OBJECTS + 0x8000
+LINES, TEXT = OBJECTS + 0xA000, OBJECTS + 0xC000
+WINDOW = 0x4  # con.consoleWindow
+G = {}
+
+
+def machine():
+    import sys
+    return sys.modules["__main__"].MACHINE
+
+
+def log_call(mu, tag, floats, color_arg, ints=()):
+    m = machine()
+    n = struct.unpack("<I", bytes(mu.mem_read(DRAW_LOG, 4)))[0]
+    color = bytes(mu.mem_read(arg(mu, color_arg), 16))
+    entry = struct.pack("<I", tag) + b"".join(struct.pack("<I", arg(mu, i)) for i in floats + list(ints)) + color
+    m.program_write(DRAW_LOG + 4 + n * 64, entry.ljust(64, b"\0"))
+    m.program_write(DRAW_LOG, struct.pack("<I", n + 1))
+
+
+WINDOW_FAKES = dict(DRAW_FAKES, **{
+    "R_AddCmdDrawStretchPicInternal": lambda mu: log_call(mu, 1, list(range(8)), 8, [9]),
+    "R_AddCmdDrawConsoleTextInternal": lambda mu: log_call(mu, 2, [5, 6, 7, 8], 9, [0, 1, 2, 3, 4, 10]),
+    "SCR_DrawSmallStringExt": lambda mu: log_call(mu, 3, [0, 1], 3),
+    "Dvar_GetVec4": lambda mu: mu.mem_write(arg(mu, 1), struct.pack("<4f", *G["colors"][arg(mu, 0)])),
+    "Com_GetBuildNumber": lambda mu: 1234,
+    "Sys_GetValue": lambda mu: SCRATCH + 0x80000 + 0x10000 * arg(mu, 0)})
+WINDOW_SEEN = dict(DRAW_SEEN, **{"Dvar_GetVec4": "ix", "SCR_DrawSmallStringExt": "iisx", "Com_GetBuildNumber": ""})
+BAR, SLIDER, WINDOW_COLOR = 0x0798766C, 0x079EF1DC, 0x079EF1A0
+
+
+def window_setup(r):
+    p = {"active": r.choice([0, 1, 10, 30, 31, 50, 1000, 1024]), "visible": r.choice([0, 1, 20, 30, 31]),
+         "first": r.choice([0, 3, 1000, 1023]), "lineCount": 1024, "fontHeight": r.choice([16, 12, 7]),
+         "min": (r.choice([4.0, 6.0, 0.0]), r.choice([4.0, 6.0])), "max": (r.choice([636.0, 1916.0]),
+                                                                            r.choice([476.0, 1076.0])),
+         "alphas": [r.choice([0.0, 0.75, 1.0]) for _ in range(3)]}
+    p["offset"] = r.choice([p["active"], p["active"] - 1, p["visible"], 0, p["active"] // 2, p["visible"] - 3])
+
+    def setup(w):
+        F.clear()
+        F.update(prefixOnly=0)
+        D.clear()
+        D.update(fontHeight=p["fontHeight"])
+        G.clear()
+        G["colors"] = {BAR: (0.5, 0.5, 0.5, p["alphas"][0]), SLIDER: (0.2, 0.4, 0.6, p["alphas"][1]),
+                       WINDOW_COLOR: (0.1, 0.1, 0.1, p["alphas"][2])}
+        for dvar in G["colors"]:
+            w.write(dvar, struct.pack("<I", dvar))  # each dvar pointer names itself for the Dvar_GetVec4 fake
+        w.write(DRAW_LOG, b"\0" * 4)
+        w.write(CON + WINDOW, struct.pack("<IIIiii", LINES, 0, TEXT, 0x8000, p["lineCount"], 0))
+        w.write(CON + WINDOW + 0x28, struct.pack("<ii", p["first"], p["active"]))
+        for i in range(p["lineCount"]):
+            w.write(LINES + 0x18 * i, struct.pack("<iiiiii", i, (i * 37) % 0x8000, i % 50, 0, 0, 0))
+        w.write(CON + DISPLAY_OFFSET, struct.pack("<i", p["offset"]))
+        w.write(CON + VISIBLE, struct.pack("<i", p["visible"]))
+        w.write(CON + 0x10248, struct.pack("<i", p["fontHeight"]))
+        w.write(CON + 0x10254, struct.pack("<4f", p["min"][0], p["min"][1], p["max"][0], p["max"][1]))
+        w.write(CLS + 0x89A0, struct.pack("<I", 0x00C0D000))
+        w.write(CLS + 0x89B0, struct.pack("<I", 0x00C0F000))
+    return setup
+
+
+def window_inputs(n, seed, args=lambda r: []):
+    r = random.Random(seed)
+    out = []
+    for _ in range(n):
+        a = args(r)
+        out.append({"args": a, "setup": window_setup(r)})
+    return out
+
+
+BOX_COLOR = OBJECTS + 0x9000
+
+
+def box_inputs(n, seed):
+    r = random.Random(seed)
+    out = []
+    for _ in range(n):
+        color = (r.choice([0.0, 1.0, 0.3]), 0.5, r.choice([0.25, 2.0]), r.choice([0.0, 1.0, 0.5, -0.0]))
+        base = window_setup(r)
+
+        def setup(w, base=base, color=color):
+            base(w)
+            w.write(BOX_COLOR, struct.pack("<4f", *color))
+        floats = [r.choice([0.0, 4.5, 100.0, -3.0]) for _ in range(4)]
+        out.append({"args": [struct.unpack("<I", struct.pack("<f", f))[0] for f in floats] + [BOX_COLOR],
+                    "setup": setup})
+    return out
+
+
+def float_args(r):
+    return [struct.unpack("<I", struct.pack("<f", f))[0]
+            for f in (r.choice([10.0, 6.5]), r.choice([42.0, 38.0]), r.choice([620.0, 1900.0, 30.0]),
+                      r.choice([400.0, 1000.0, 12.0, 0.0]))]
+
+
+CASES += [
+    {"name": "ConDraw_Box", "ret": "void", "builds": SERVER, "fakes": WINDOW_FAKES, "observe": WINDOW_SEEN,
+     "inputs": box_inputs(100, 1888)},
+    {"name": "Con_DrawOutputScrollBar", "ret": "void", "builds": SERVER, "fakes": WINDOW_FAKES,
+     "observe": WINDOW_SEEN, "inputs": window_inputs(300, 3193, float_args)},
+    {"name": "Con_DrawOutputText", "ret": "void", "builds": SERVER, "fakes": WINDOW_FAKES, "observe": WINDOW_SEEN,
+     "inputs": window_inputs(200, 3221, float_args)},
+    {"name": "Con_DrawOuputWindow", "ret": "void", "builds": SERVER, "fakes": WINDOW_FAKES, "observe": WINDOW_SEEN,
+     "inputs": window_inputs(200, 3270)},
+]

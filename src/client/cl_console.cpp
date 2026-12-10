@@ -26,6 +26,21 @@ void Cmd_EndTokenizedString();                    // qcommon/cmd.cpp
 
 T6_STATIC Console con T6_AT("", "con");
 T6_STATIC ConDrawInputGlob conDrawInputGlob T6_AT("", "conDrawInputGlob");
+T6_STATIC const vec4_t con_versionColor T6_AT("", "con_versionColor");  // yellow: the build line
+
+extern const dvar_t *con_outputBarColor;
+extern const dvar_t *con_outputSliderColor;
+extern const dvar_t *con_outputWindowColor;
+
+void Dvar_GetVec4(const dvar_t *dvar, vec4_t &result);                                  // universal/dvar.cpp
+void CL_LookupColor(unsigned char c, vec4_t &color);                                     // client/cl_main.cpp
+int Com_GetBuildNumber();                                                                // qcommon/common.cpp
+void SCR_DrawSmallStringExt(int x, int y, const char *string, const vec4_t &setColor);  // client/cl_scrn.cpp
+void R_AddCmdDrawStretchPicInternal(float x, float y, float w, float h, float s0, float t0, float s1, float t1,
+                                    const vec4_t &color, Material *material);             // gfx_d3d/r_rendercmds.cpp
+void R_AddCmdDrawConsoleTextInternal(const char *textPool, int poolSize, int firstChar, int charCount, Font_s *font,
+                                     float x, float y, float xScale, float yScale, const vec4_t &color,
+                                     int style);                                          // gfx_d3d/r_rendercmds.cpp
 
 extern bool con_ignoreMatchPrefixOnly;
 extern int con_inputMaxMatchesShown;
@@ -139,6 +154,24 @@ bool Con_AnySpaceAfterCommand()
 	return false;
 }
 
+// 004F5C00  client/cl_console.cpp:1888 (the color in ESI: link-time code generation)
+// A filled box with a 2-pixel border at half the color's brightness; nothing when it is transparent.
+void ConDraw_Box(float x, float y, float w, float h, const vec4_t &color)
+{
+	if (color.v[3] == 0.0f)
+		return;
+	R_AddCmdDrawStretchPicInternal(x, y, w, h, 0.0f, 0.0f, 0.0f, 0.0f, color, cls.whiteMaterial);
+	vec4_t darkColor;
+	darkColor.v[0] = color.v[0] * 0.5f;
+	darkColor.v[1] = color.v[1] * 0.5f;
+	darkColor.v[2] = color.v[2] * 0.5f;
+	darkColor.v[3] = color.v[3];
+	R_AddCmdDrawStretchPicInternal(x, y, 2.0f, h, 0.0f, 0.0f, 0.0f, 0.0f, darkColor, cls.whiteMaterial);
+	R_AddCmdDrawStretchPicInternal(x + w - 2.0f, y, 2.0f, h, 0.0f, 0.0f, 0.0f, 0.0f, darkColor, cls.whiteMaterial);
+	R_AddCmdDrawStretchPicInternal(x, y, w, 2.0f, 0.0f, 0.0f, 0.0f, 0.0f, darkColor, cls.whiteMaterial);
+	R_AddCmdDrawStretchPicInternal(x, y + h - 2.0f, w, 2.0f, 0.0f, 0.0f, 0.0f, 0.0f, darkColor, cls.whiteMaterial);
+}
+
 // 004F6210  client/cl_console.cpp:2029
 // Whether query matches the first matchTextLen characters of matchToText: as a prefix while con_matchPrefixOnly is
 // set (and not ignored), otherwise anywhere in it, case-insensitively: with con_matchPrefixOnly set but ignored as
@@ -246,6 +279,80 @@ bool Con_CommitToAutoComplete()
 void Con_ToggleConsoleOutput()
 {
 	con.outputVisible = !con.outputVisible;
+}
+
+// 004F86F0  client/cl_console.cpp:3193
+// The output's scroll bar along the window's right edge: the bar, and a slider sized to the share of the output on
+// screen (at least 10 high) placed at the scroll position.
+void Con_DrawOutputScrollBar(float x, float y, float width, float height)
+{
+	x = x + width - 10.0f;
+	vec4_t outputBarColor;
+	Dvar_GetVec4(con_outputBarColor, outputBarColor);
+	ConDraw_Box(x, y, 10.0f, height, outputBarColor);
+	vec4_t outputSliderColor;
+	Dvar_GetVec4(con_outputSliderColor, outputSliderColor);
+	if (con.consoleWindow.activeLineCount <= con.visibleLineCount)
+	{
+		ConDraw_Box(x, y, 10.0f, height, outputSliderColor);
+		return;
+	}
+	const float hiddenLineFrac = 1.0f / (float)(con.consoleWindow.activeLineCount - con.visibleLineCount);
+	const float pos = (float)(con.displayLineOffset - con.visibleLineCount) * hiddenLineFrac;
+	float frac = pos - 1.0f < 0.0f ? pos : 1.0f;
+	if (-pos >= 0.0f)
+		frac = 0.0f;
+	const double sliderSize = ceil((double)((float)con.visibleLineCount * hiddenLineFrac * height));
+	const float sliderHeight = 10.0 - sliderSize < 0.0 ? (float)sliderSize : 10.0f;
+	ConDraw_Box(x, (y + height - sliderHeight - y) * frac + y, 10.0f, sliderHeight, outputSliderColor);
+}
+
+// 004F88B0  client/cl_console.cpp:3221
+// The output lines shown, in the console's font and white (color code 7), from the scroll position down; with less
+// output than fits, starting lower so the last line stays at the bottom.
+void Con_DrawOutputText(float x, float y, float width, float height)
+{
+	vec4_t color;
+	CL_LookupColor('7', color);
+	assert_at(3231, con.fontHeight);
+	int firstLine = con.displayLineOffset - con.visibleLineCount;
+	int lineCount = con.visibleLineCount;
+	if (firstLine < 0)
+	{
+		y -= (float)(con.fontHeight * firstLine);
+		lineCount += firstLine;
+		firstLine = 0;
+	}
+	for (int i = 0; i < lineCount; i++)
+	{
+		const int lineIndex = (con.consoleWindow.firstLineIndex + i + firstLine) % con.consoleWindow.lineCount;
+		y += (float)con.fontHeight;
+		R_AddCmdDrawConsoleTextInternal(con.consoleWindow.circularTextBuffer, con.consoleWindow.textBufSize,
+		                                con.consoleWindow.lines[lineIndex].textBufPos,
+		                                con.consoleWindow.lines[lineIndex].textBufSize, cls.consoleFont, x, y, 1.0f,
+		                                1.0f, color, 0);
+	}
+}
+
+// 004F89F0  client/cl_console.cpp:3270
+// The output window below the input line: its box, the build number in its bottom-left corner, the scroll bar and
+// the text.
+void Con_DrawOuputWindow()
+{
+	float x = con.screenMin.v[0];
+	const float width = con.screenMax.v[0] - con.screenMin.v[0];
+	float y = con.screenMin.v[1] + 32.0f;
+	float height = con.screenMax.v[1] - con.screenMin.v[1] - 32.0f;
+	vec4_t outputWindowColor;
+	Dvar_GetVec4(con_outputWindowColor, outputWindowColor);
+	ConDraw_Box(x, y, width, height, outputWindowColor);
+	x += 6.0f;
+	y += 6.0f;
+	height -= 12.0f;
+	SCR_DrawSmallStringExt((int)x, (int)(height - 16.0f + y), va("Build %d %s", Com_GetBuildNumber(), "win-x86"),
+	                       con_versionColor);
+	Con_DrawOutputScrollBar(x, y, width - 12.0f, height);
+	Con_DrawOutputText(x, y, width - 12.0f, height);
 }
 
 // 004FA210  client/cl_console.cpp:3306 (localClientNum in EDI: link-time code generation)
