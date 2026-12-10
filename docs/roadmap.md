@@ -266,10 +266,25 @@ Progress:
   14039BC20) still type into g_consoleField while the console's key catcher is on, and backspace still resets the
   completion. What is gone: Con_ToggleConsole is empty (CL_KeyEvent 1401A70B0's `~` branch toggles only the output
   window, with shift), CL_KeyEvent returns where the server calls Console_Key, and SCR_DrawScreenField
-  (1401BCB30) no longer calls Con_DrawConsole. The console's own dvars (con_inputBoxColor and the rest) are not
-  registered.
-- So the enhanced build needs: Com_EventLoop with the `~` toggle and Console_Key restored; SCR_DrawScreenField
-  with Con_DrawConsole; the con_* dvars registered; adapters from the server's draw calls to the Store's
+  draws no console: CL_DrawScreen (1401BC660, the server's 00510050) inlines Con_DrawConsole as Con_CheckResize
+  (14019F7D0) and, with the console's key catcher on, only the first part of Con_DrawSolidConsole (finishing a line
+  still being printed, under the console's critical section, which is s_criticalSection[0x11] in the Store, 0xE on
+  the server); the output window and the input line are gone. The console's own dvars (con_inputBoxColor and the
+  rest) are not registered.
+- Where the hooks go. Keys: an enhanced Com_EventLoop (the server's is reconstructed and matched, 006BDA20; the
+  Store's inlines CL_CharEvent, whose backspace only cancels a completion and never reaches the line) calls the
+  Store's CL_KeyEvent, then, where that reached its `~` branch (a first press, down, and not stopped by
+  sv_disableClientConsole: the Store toggled the output window there, so that is undone first), the server's
+  toggle; and where it reached the point it returns instead of calling Console_Key (down, the console's catcher on,
+  not `~` or Escape, no location selection, and not a key the scoreboard takes), Console_Key. Drawing: an enhanced
+  CL_DrawScreen (1401BC660) with the full Con_DrawSolidConsole. CL_DrawScreen also inlines
+  CG_DrawChangelistMismatch (server 00430A40; G_ExitAfterConnectPaths 140297EB0, CG_GetCornerDebugPrintScale_X
+  1400D0050, Party_ShouldDisplayChangelistWarning 1401CBFE0 for the lobby and inlined for the party, va,
+  CG_CornerDebugPrint 1400D00C0, no corner offset dvar) and calls 1400D05C0 after it; its viewport and 2D
+  projection are R_AddCmdSetViewportValuesInternal (14071D340) and R_AddCmdProjectionSet2DInternal (14071DFB0). So
+  CL_DrawScreen is reconstructed for the Store first (faithful, tested), then replaced. Con_CheckResize can't be the
+  hook: Con_Init and CL_InitRenderer call it too.
+- Then: the con_* dvars registered; adapters from the server's draw calls to the Store's
   (R_AddCmdDrawTextInternal is 14071C880 with the width argument the server fills with 1.0 and no cursor;
   Field_Draw 1401A43A0 takes four arguments); and the remaining helpers (about 40, listed by tools/runtime_link.py
   once the hooks exist).
