@@ -1393,3 +1393,51 @@ CASES += [
     {"name": "Con_TimeNudged", "ret": "void", "builds": SERVER, "fakes": NOTIFY_FAKES, "observe": NOTIFY_SEEN,
      "inputs": times_inputs(150, 509, lambda r: [0, r.choice(NUDGES)])},
 ]
+
+
+# --- Setting the windows up: one window over given storage (lineCount under padding and fadeOut 0 fire the asserts),
+# the whole message buffer from its dvars (times rounded to milliseconds), and the client assets (Con_CheckResize).
+LINE_COUNTS, SCROLL_TIMES, FADE_INS, FADE_OUTS = 0x01218610, 0x01218C20, 0x0122D91C, 0x01218794
+
+
+def init_inputs(n, seed):
+    r = random.Random(seed)
+    out = []
+    for _ in range(n):
+        base = notify_state(r)
+        ints = {MINICON_LINES: r.choice([4, 100, 0])}
+        floats = {}
+        for i in range(4):
+            ints[LINE_COUNTS + 4 * i] = r.choice([0, 4, 9])
+            for table in (SCROLL_TIMES, FADE_INS, FADE_OUTS):
+                floats[table + 4 * i] = r.choice([0.0, 0.25, 1.0, 0.0005, 2.4999, 0.1])
+
+        def setup(w, base=base, ints=ints, floats=floats):
+            base(w)
+            for d in list(ints) + list(floats):
+                w.write(d, struct.pack("<I", d))  # each slot points at itself: the fakes key on it
+            N["ints"].update(ints)
+            N["floats"].update(floats)
+        out.append({"args": [], "setup": setup})
+    return out
+
+
+def window_init_inputs(n, seed):
+    r = random.Random(seed)
+    out = []
+    for _ in range(n):
+        a = [OBJECTS + 0x6E000, OBJECTS + 0x6E100, OBJECTS + 0x6E200, OBJECTS + 0x6E300, r.choice([0, 3, 12, 100]),
+             r.choice([0, 3, 5]), r.choice([0, 1024, 4096]), r.choice([0, 250, -1]), r.choice([0, 1, 300]),
+             r.choice([1, 0, 500, -2])]
+        out.append({"args": a, "setup": lambda w: w.write(OBJECTS + 0x6E000, b"\xCC" * 0x34)})
+    return out
+
+
+CASES += [
+    {"name": "Con_InitMessageWindow", "ret": "void", "builds": SERVER, "fakes": NOTIFY_FAKES, "observe": NOTIFY_SEEN,
+     "inputs": window_init_inputs(200, 598)},
+    {"name": "Con_InitMessageBuffer", "ret": "void", "builds": SERVER, "fakes": NOTIFY_FAKES, "observe": NOTIFY_SEEN,
+     "inputs": init_inputs(150, 1165)},
+    {"name": "Con_InitClientAssets", "ret": "void", "builds": SERVER, "fakes": DRAW_FAKES, "observe": DRAW_SEEN,
+     "inputs": draw_inputs(100, 732)},
+]

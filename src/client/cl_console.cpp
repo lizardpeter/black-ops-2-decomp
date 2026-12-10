@@ -83,6 +83,10 @@ bool CL_SplitscreenEnabled();  // client/splitscreen.cpp
 extern const dvar_t *cg_paused;
 extern const dvar_t *con_MiniConSplitscreenScale;
 extern const dvar_t *con_miniconlines;
+T6_STATIC const dvar_t *con_gameMsgWindowNLineCount[4] T6_AT("", "con_gameMsgWindowNLineCount");
+T6_STATIC const dvar_t *con_gameMsgWindowNScrollTime[4] T6_AT("", "con_gameMsgWindowNScrollTime");
+T6_STATIC const dvar_t *con_gameMsgWindowNFadeInTime[4] T6_AT("", "con_gameMsgWindowNFadeInTime");
+T6_STATIC const dvar_t *con_gameMsgWindowNFadeOutTime[4] T6_AT("", "con_gameMsgWindowNFadeOutTime");
 T6_STATIC const dvar_t *con_gameMsgWindowNSplitscreenScale[4] T6_AT("", "con_gameMsgWindowNSplitscreenScale");
 bool CL_ShouldDisplayHud(LocalClientNum_t localClientNum);  // client/cl_main.cpp
 int R_ConsoleTextWidth(const char *textPool, int poolSize, int firstChar, int charCount, Font_s *font);
@@ -307,6 +311,31 @@ void Con_CheckResize()
 	con.visibleLineCount = visibleLineCount;
 }
 
+// 004F40E0  client/cl_console.cpp:598 (msgwnd in ESI: link-time code generation)
+// A window over the given messages, lines and text buffer, empty.
+void Con_InitMessageWindow(MessageWindow *msgwnd, Message *messages, MessageLine *lines, char *const text,
+                           int lineCount, int padding, int textPoolSize, int scrollTime, int fadeIn, int fadeOut)
+{
+	assert_at(604, msgwnd);
+	assert_at(605, lines);
+	assertftext_at(606, lineCount >= padding, "lineCount) >= (padding", "lineCount >= padding\n\t%i, %i", lineCount,
+	               padding);
+	msgwnd->lines = lines;
+	msgwnd->messages = messages;
+	msgwnd->circularTextBuffer = text;
+	msgwnd->textBufSize = textPoolSize;
+	msgwnd->textBufPos = 0;
+	msgwnd->firstLineIndex = 0;
+	msgwnd->activeLineCount = 0;
+	msgwnd->messageIndex = 0;
+	msgwnd->lineCount = lineCount;
+	msgwnd->padding = padding;
+	msgwnd->scrollTime = scrollTime;
+	assertf_at(624, (fadeOut > 0), "(fadeOut) = %i", fadeOut);
+	msgwnd->fadeOut = fadeOut;
+	msgwnd->fadeIn = fadeIn;
+}
+
 // 004F41F0  client/cl_console.cpp:631
 // The clear command: empties the console's output.
 void Con_Clear_f()
@@ -328,6 +357,12 @@ static inline int Con_RoundToInt(float f)
 static inline int Con_SecondsToMsec(float seconds)
 {
 	return Con_RoundToInt(seconds * 1000.0f);
+}
+
+// 004F4210  client/cl_console.cpp:732
+void Con_InitClientAssets()
+{
+	Con_CheckResize();
 }
 
 // 004F4220  client/cl_console.cpp:743 (dest in ESI: link-time code generation)
@@ -484,6 +519,28 @@ void Con_UpdateNotifyLine(LocalClientNum_t localClientNum, int channel, bool lin
 	}
 	if (Dvar_GetInt(com_developer) && Con_IsChannelVisible(CON_DEST_ERROR, channel, flags))
 		Con_UpdateMessageWindowLine(localClientNum, &con.messageBuffer[localClientNum].errorWindow, lineFeed, flags);
+}
+
+// 004F4DB0  client/cl_console.cpp:1165
+// The HUD windows: each game window with its dvars' line count (plus 3 lines of padding) and times, the mini console
+// with con_miniconlines lines, and 5 error lines.
+void Con_InitMessageBuffer()
+{
+	MessageBuffer *msgBuf = &con.messageBuffer[0];
+	for (int windowIndex = 0; windowIndex < 4; ++windowIndex)
+	{
+		const int lineCount = Dvar_GetInt(con_gameMsgWindowNLineCount[windowIndex]) + 3;
+		const int scrollTime = Con_SecondsToMsec(Dvar_GetFloat(con_gameMsgWindowNScrollTime[windowIndex]));
+		const int fadeIn = Con_SecondsToMsec(Dvar_GetFloat(con_gameMsgWindowNFadeInTime[windowIndex]));
+		const int fadeOut = Con_SecondsToMsec(Dvar_GetFloat(con_gameMsgWindowNFadeOutTime[windowIndex]));
+		Con_InitMessageWindow(&msgBuf->gamemsgWindows[windowIndex], msgBuf->gamemsgMessages[windowIndex],
+		                      msgBuf->gamemsgLines[windowIndex], msgBuf->gamemsgText[windowIndex], lineCount, 3,
+		                      sizeof(msgBuf->gamemsgText[windowIndex]), scrollTime, fadeIn, fadeOut);
+	}
+	Con_InitMessageWindow(&msgBuf->miniconWindow, msgBuf->miniconMessages, msgBuf->miniconLines, msgBuf->miniconText,
+	                      Dvar_GetInt(con_miniconlines), 0, sizeof(msgBuf->miniconText), 0, 0, 1);
+	Con_InitMessageWindow(&msgBuf->errorWindow, msgBuf->errorMessages, msgBuf->errorLines, msgBuf->errorText, 5, 0,
+	                      sizeof(msgBuf->errorText), 0, 1, 1);
 }
 
 // 004F4F20  client/cl_console.cpp:1219
