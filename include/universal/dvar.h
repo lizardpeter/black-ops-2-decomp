@@ -103,6 +103,12 @@ enum DvarSetSource
 int Dvar_ValuesEqual(dvarType_t type, DvarValue val0, DvarValue val1);
 void Dvar_SetVariant(dvar_t *dvar, DvarValue value, DvarSetSource source);
 bool Dvar_HasLatchedValue(const dvar_t *dvar);
+const char *Dvar_DisplayableValue(const dvar_t *dvar);
+const char *Dvar_DisplayableLatchedValue(const dvar_t *dvar);
+const char *Dvar_DisplayableResetValue(const dvar_t *dvar);
+DvarLimits Dvar_GetDomain(const dvar_t *dvar);
+const char *Dvar_DomainToString_GetLines(dvarType_t type, DvarLimits domain, char *outBuffer, int outBufferLen,
+                                         int *outLineCount);
 void Dvar_SetBoolFromSource(const dvar_t *dvar, bool value, DvarSetSource source);
 void Dvar_SetIntFromSource(const dvar_t *dvar, int value, DvarSetSource source);
 void Dvar_SetFloatFromSource(const dvar_t *dvar, float value, DvarSetSource source);

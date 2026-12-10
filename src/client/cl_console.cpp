@@ -32,11 +32,20 @@ T6_STATIC const vec4_t con_inputCommandMatchColor T6_AT("", "con_inputCommandMat
 T6_STATIC const vec4_t con_inputDvarMatchColor T6_AT("", "con_inputDvarMatchColor");
 T6_STATIC const vec4_t con_inputDvarValueColor T6_AT("", "con_inputDvarValueColor");
 T6_STATIC const vec4_t con_inputDvarInfoColor T6_AT("", "con_inputDvarInfoColor");
+T6_STATIC const vec4_t con_inputDvarInactiveValueColor T6_AT("", "con_inputDvarInactiveValueColor");
+T6_STATIC const vec4_t con_inputDvarDescriptionColor T6_AT("", "con_inputDvarDescriptionColor");
 
 extern const dvar_t *con_outputBarColor;
 extern const dvar_t *con_outputSliderColor;
 extern const dvar_t *con_outputWindowColor;
 extern const dvar_t *con_inputHintBoxColor;
+extern const dvar_t *con_inputBoxColor;
+const char *Com_GetBuildName();                                                          // qcommon/common.cpp
+bool Sys_IsMainThread();                                                                 // win32/win_main.cpp
+bool Sys_IsRenderThread();                                                               // win32/win_main.cpp
+void Cmd_ForEach(void (*callback)(const char *));                                         // qcommon/cmd.cpp
+void Cmd_ForEach(LocalClientNum_t localClientNum, void (*callback)(LocalClientNum_t, const char *));
+void Dvar_ForEachName(LocalClientNum_t localClientNum, void (*callback)(LocalClientNum_t, const char *));
 int Cmd_Argc();                                                                          // qcommon/cmd.cpp
 const char **Cmd_GetAutoCompleteFileList(const char *cmdName, int *fileCount, int allocTrackType);  // qcommon/cmd.cpp
 void Sys_FreeFileList(char **list);                                                      // universal/com_files.cpp
@@ -448,6 +457,67 @@ int ConDrawInput_GetDvarDescriptionLines(const dvar_t *dvar)
 	return lineCount;
 }
 
+// 004F68E0  client/cl_console.cpp:2209
+// Dvar_ForEachName's callback with a single dvar matching: its name and value in a hint box, the latched value when
+// one is waiting, the default; then a second box with its description and its domain; then, for an enum dvar with
+// its value being typed, the values it completes to.
+void ConDrawInput_DetailedDvarMatch(LocalClientNum_t localClientNum, const char *str)
+{
+	assert_at(2218, str);
+	if (!Con_IsAutoCompleteMatch(str, conDrawInputGlob.inputText, conDrawInputGlob.inputTextLen) ||
+	    (conDrawInputGlob.hasExactMatch && str[conDrawInputGlob.inputTextLen]))
+		return;
+	const dvar_t *dvar = Dvar_FindVar(str);
+	assert_at(2226, dvar);
+	const bool hasLatchedValue = Dvar_HasLatchedValue(dvar);
+	vec4_t inputHintBoxColor;
+	Dvar_GetVec4(con_inputHintBoxColor, inputHintBoxColor);
+	ConDrawInput_Box(hasLatchedValue + 2, inputHintBoxColor);
+	ConDrawInput_TextLimitChars(str, 24, con_inputDvarMatchColor);
+	conDrawInputGlob.x += 200.0f;
+	ConDrawInput_TextLimitChars(Dvar_DisplayableValue(dvar), 40, con_inputDvarValueColor);
+	conDrawInputGlob.y += conDrawInputGlob.fontHeight;
+	conDrawInputGlob.x = conDrawInputGlob.leftX;
+	if (hasLatchedValue)
+	{
+		ConDrawInput_Text("  latched value", con_inputDvarInactiveValueColor);
+		conDrawInputGlob.x += 200.0f;
+		ConDrawInput_TextLimitChars(Dvar_DisplayableLatchedValue(dvar), 40, con_inputDvarInactiveValueColor);
+		conDrawInputGlob.y += conDrawInputGlob.fontHeight;
+		conDrawInputGlob.x = conDrawInputGlob.leftX;
+	}
+	ConDrawInput_Text("  default", con_inputDvarInactiveValueColor);
+	conDrawInputGlob.x += 200.0f;
+	ConDrawInput_TextLimitChars(Dvar_DisplayableResetValue(dvar), 40, con_inputDvarInactiveValueColor);
+	conDrawInputGlob.y += conDrawInputGlob.fontHeight;
+	conDrawInputGlob.y += conDrawInputGlob.fontHeight;
+	conDrawInputGlob.x = conDrawInputGlob.leftX;
+	const dvarType_t dvarType = Dvar_GetType(dvar);
+	char dvarInfo[1024];
+	int infoLineCount;
+	Dvar_DomainToString_GetLines(dvarType, Dvar_GetDomain(dvar), dvarInfo, sizeof(dvarInfo), &infoLineCount);
+	const char *description = Dvar_GetDescription(dvar);
+	const int descriptionLineCount = description ? ConDrawInput_GetDvarDescriptionLines(dvar) : 0;
+	ConDrawInput_Box(descriptionLineCount + infoLineCount + 1, inputHintBoxColor);
+	if (description)
+	{
+		ConDrawInput_Text(description, con_inputDvarDescriptionColor);
+		for (int i = 0; i < descriptionLineCount; i++)
+		{
+			conDrawInputGlob.y += conDrawInputGlob.fontHeight;
+			conDrawInputGlob.x = conDrawInputGlob.leftX;
+		}
+	}
+	ConDrawInput_Text(dvarInfo, con_inputDvarInfoColor);
+	conDrawInputGlob.y += conDrawInputGlob.fontHeight;
+	conDrawInputGlob.x = conDrawInputGlob.leftX;
+	if (dvarType == DVAR_TYPE_ENUM && Cmd_Argc() == 2)
+	{
+		const int stringCount = Dvar_GetDomainEnumStringCount(dvar);
+		ConDrawInput_AutoCompleteArg(localClientNum, Dvar_GetDomainEnumStrings(dvar), stringCount);
+	}
+}
+
 // 004F6DB0  client/cl_console.cpp:2287
 // Cmd_ForEach's callback with a single command matching: its name in a hint box (the exact one only, when there is
 // one), then, once an argument is being typed, the files it completes to.
@@ -529,6 +599,137 @@ bool Con_IsDvarCommand(const char *cmd)
 {
 	return !I_stricmp(cmd, "set") || !I_stricmp(cmd, "seta") || !I_stricmp(cmd, "sets") ||
 	       !I_stricmp(cmd, "reset") || !I_stricmp(cmd, "toggle") || !I_stricmp(cmd, "togglep");
+}
+
+// 004F9D00  client/cl_console.cpp:2382
+// The console's input area: the version prompt in a box, then the line. With text typed (the dvar's name after a
+// dvar command), it counts the commands and dvars matching (as for Tab: by prefix while few enough show, with
+// con_matchPrefixOnly set) and shows the line with the completion choice, if one is cycled to, then a hint: how
+// many match when too many, a single match in detail, or the matches listed.
+void Con_DrawInput(LocalClientNum_t localClientNum)
+{
+	assert_at(2390, Sys_IsMainThread() || Sys_IsRenderThread());
+	if (!Key_IsCatcherActive(localClientNum, KEYCATCH_CONSOLE))
+		return;
+	const char *buildName = Com_GetBuildName();
+	const int buildNumber = Com_GetBuildNumber();
+	const char *promptString = va("%s.%s.%d: %s> ", "1", "0", buildNumber, buildName);
+	conDrawInputGlob.fontHeight = (float)R_TextHeight(cls.consoleFont);
+	conDrawInputGlob.x = con.screenMin.v[0] + 6.0f;
+	conDrawInputGlob.y = con.screenMin.v[1] + 6.0f;
+	conDrawInputGlob.leftX = conDrawInputGlob.x;
+	vec4_t inputBoxColor;
+	Dvar_GetVec4(con_inputBoxColor, inputBoxColor);
+	ConDrawInput_Box(1, inputBoxColor);
+	ConDrawInput_TextAndOver(localClientNum, promptString, con_versionColor);
+	conDrawInputGlob.leftX = conDrawInputGlob.x;
+	g_consoleField.widthInPixels = (int)(con.screenMax.v[0] - 6.0f - conDrawInputGlob.x);
+	const char *originalCommand = Con_TokenizeInput();
+	conDrawInputGlob.inputText = originalCommand;
+	conDrawInputGlob.inputTextLen = (int)strlen(originalCommand);
+	conDrawInputGlob.autoCompleteChoice[0] = 0;
+	if (!conDrawInputGlob.inputTextLen)
+	{
+		conDrawInputGlob.mayAutoComplete = false;
+		Field_Draw(localClientNum, &g_consoleField, (int)conDrawInputGlob.x, (int)conDrawInputGlob.y, 5, 5, false);
+		Cmd_EndTokenizedString();
+		return;
+	}
+	bool isDvarCommand = false;
+	if (Cmd_Argc() > 1 && Con_IsDvarCommand(conDrawInputGlob.inputText))
+	{
+		isDvarCommand = true;
+		conDrawInputGlob.inputText = Cmd_Argv(1);
+		conDrawInputGlob.inputTextLen = (int)strlen(conDrawInputGlob.inputText);
+		if (!conDrawInputGlob.inputTextLen)
+		{
+			conDrawInputGlob.mayAutoComplete = false;
+			Con_DrawInputPrompt(localClientNum);
+			Cmd_EndTokenizedString();
+			return;
+		}
+	}
+	const bool matchPrefixOnly = Dvar_GetBool(con_matchPrefixOnly);
+	conDrawInputGlob.hasExactMatch = false;
+	conDrawInputGlob.matchCount = 0;
+	bool countAll = true;
+	if (matchPrefixOnly)
+	{
+		con_ignoreMatchPrefixOnly = true;
+		Dvar_ForEachName(ConDrawInput_IncrMatchCounter);
+		if (!isDvarCommand)
+			Cmd_ForEach(ConDrawInput_IncrMatchCounter);
+		countAll = false;
+		if (conDrawInputGlob.matchCount > con_inputMaxMatchesShown)
+		{
+			conDrawInputGlob.hasExactMatch = false;
+			conDrawInputGlob.matchCount = 0;
+			con_ignoreMatchPrefixOnly = false;
+			Dvar_ForEachName(ConDrawInput_IncrMatchCounter);
+			Cmd_ForEach(ConDrawInput_IncrMatchCounter);  // B0080: commands too, after a dvar command
+			if (!conDrawInputGlob.matchCount)
+			{
+				conDrawInputGlob.hasExactMatch = false;
+				conDrawInputGlob.matchCount = 0;
+				con_ignoreMatchPrefixOnly = true;
+				countAll = true;
+			}
+		}
+	}
+	else
+	{
+		con_ignoreMatchPrefixOnly = false;
+	}
+	if (countAll)
+	{
+		Dvar_ForEachName(ConDrawInput_IncrMatchCounter);
+		if (!isDvarCommand)
+			Cmd_ForEach(ConDrawInput_IncrMatchCounter);
+	}
+	const int matchCount = conDrawInputGlob.matchCount;
+	if (!matchCount)
+	{
+		Con_DrawInputPrompt(localClientNum);
+		Cmd_EndTokenizedString();
+		return;
+	}
+	if (conDrawInputGlob.matchIndex < matchCount && conDrawInputGlob.autoCompleteChoice[0])
+	{
+		if (conDrawInputGlob.matchIndex < 0)
+			Con_DrawInputPrompt(localClientNum);
+		else
+			Con_DrawAutoCompleteChoice(localClientNum, isDvarCommand, originalCommand);
+	}
+	else
+	{
+		conDrawInputGlob.matchIndex = -1;
+		Con_DrawInputPrompt(localClientNum);
+	}
+	conDrawInputGlob.y = conDrawInputGlob.y + conDrawInputGlob.fontHeight + conDrawInputGlob.fontHeight;
+	conDrawInputGlob.x = conDrawInputGlob.leftX;
+	vec4_t inputHintBoxColor;
+	Dvar_GetVec4(con_inputHintBoxColor, inputHintBoxColor);
+	if (matchCount > con_inputMaxMatchesShown)
+	{
+		const char *tooMany =
+			va("%i matches (too many to show here, press shift+tilde to open full console)", matchCount);
+		ConDrawInput_Box(1, inputHintBoxColor);
+		ConDrawInput_Text(tooMany, con_inputDvarMatchColor);
+	}
+	else if (matchCount == 1 || (conDrawInputGlob.hasExactMatch && Con_AnySpaceAfterCommand()))
+	{
+		Dvar_ForEachName(localClientNum, ConDrawInput_DetailedDvarMatch);
+		if (!isDvarCommand)
+			Cmd_ForEach(localClientNum, ConDrawInput_DetailedCmdMatch);
+	}
+	else
+	{
+		ConDrawInput_Box(matchCount, inputHintBoxColor);
+		Dvar_ForEachName(ConDrawInput_DvarMatch);
+		if (!isDvarCommand)
+			Cmd_ForEach(ConDrawInput_CmdMatch);
+	}
+	Cmd_EndTokenizedString();
 }
 
 // 004F71E0  client/cl_console.cpp:2529

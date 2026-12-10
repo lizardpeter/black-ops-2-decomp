@@ -562,3 +562,116 @@ CASES += [
     {"name": "ConDrawInput_DetailedCmdMatch", "ret": "void", "builds": SERVER, "fakes": ARG_FAKES,
      "observe": ARG_SEEN, "inputs": arg_inputs(250, 2287, lambda r: [0, STRINGS])},
 ]
+
+
+# --- a single dvar's detail: value, latched and default values, description (none, one line, many), domain lines,
+# and for an enum with its value being typed, the values it completes to.
+def domain(mu):
+    out = arg(mu, 0)  # the hidden result pointer (DvarLimits is returned by value)
+    mu.mem_write(out, struct.pack("<4I", 3, FILES, 0, 0))
+    return out
+
+
+def domain_lines(mu):
+    machine().program_write(arg(mu, 7), struct.pack("<i", A["infoLines"]))
+    mu.mem_write(arg(mu, 5), A["info"].encode() + b"\0")
+    return arg(mu, 5)
+
+
+DVAR_FAKES = dict(ARG_FAKES, **{
+    "Dvar_HasLatchedValue": lambda mu: A["latched"], "Dvar_DisplayableValue": lambda mu: STRINGS + 0x800,
+    "Dvar_DisplayableLatchedValue": lambda mu: STRINGS + 0x840, "Dvar_DisplayableResetValue": lambda mu: STRINGS + 0x880,
+    "Dvar_GetType": lambda mu: A["type"], "Dvar_GetDomain": domain, "Dvar_DomainToString_GetLines": domain_lines,
+    "Dvar_GetDomainEnumStringCount": lambda mu: A["count"], "Dvar_GetDomainEnumStrings": lambda mu: FILES})
+DVAR_SEEN = dict(ARG_SEEN, **{"Dvar_HasLatchedValue": "i", "Dvar_GetType": "i", "Dvar_GetDomain": "xi",
+                              "Dvar_DomainToString_GetLines": "iiiiixix", "Dvar_GetDomainEnumStringCount": "i"})
+
+
+def dvar_inputs(n, seed):
+    r = random.Random(seed)
+    out = []
+    for _ in range(n):
+        base = arg_setup(r)
+        q = {"latched": r.choice([0, 1]), "type": r.choice([7, 7, 0, 5, 6]), "infoLines": r.choice([0, 1, 3]),
+             "info": r.choice(["Domain is any integer", "", "one of:\n  a\n  b"]),
+             "desc": r.choice([None, "", "one line", "\n".join("line" for _ in range(r.choice([2, 8, 9, 17])))])}
+
+        def setup(w, base=base, q=q):
+            base(w)
+            A.update(q)
+            PEN.update(desc=q["desc"])
+            w.write(STRINGS + 0x400, (q["desc"] or "").encode() + b"\0")
+            for at, text in ((0x800, "90"), (0x840, "65"), (0x880, "80")):
+                w.write(STRINGS + at, text.encode() + b"\0")
+        out.append({"args": [0, STRINGS], "setup": setup})
+    return out
+
+
+CASES += [
+    {"name": "ConDrawInput_DetailedDvarMatch", "ret": "void", "builds": SERVER, "fakes": DVAR_FAKES,
+     "observe": DVAR_SEEN, "inputs": dvar_inputs(300, 2209)},
+]
+
+
+# --- Con_DrawInput: the whole input area. The original Cmd_ForEach and Dvar_ForEachName (both overloads) walk a
+# command list and a sorted dvar array laid out here; the line is tokenized by the original's tokenizer. Lines
+# empty, partial, exact, after a dvar command, with arguments; prefix-only on or off; few, one or too many matches;
+# a completion choice cycled to or not.
+CMD_FUNCTIONS, SORTED_DVARS, DVAR_COUNT = 0x01D4F494, 0x07987690, 0x079EF020
+INPUT_BOX = 0x07987214
+CMD_NODES, DVAR_NODES = OBJECTS + 0x14000, OBJECTS + 0x15000
+CMDS = ["map", "map_restart", "map_rotate", "fast_restart", "quit", "kick", "devmap", "say"]
+DVARS = ["mapname", "g_gametype", "cg_fov", "cg_fovScale", "sv_hostname", "name", "map_spawn", "fov"]
+FULL_FAKES = {k: v for k, v in DVAR_FAKES.items() if k not in ("Cmd_Argv", "Cmd_Argc", "Dvar_FindVar")}
+FULL_FAKES.update({"Sys_IsMainThread": lambda mu: 1, "Com_GetBuildName": lambda mu: STRINGS + 0x900,
+                   "Dvar_Sort": lambda mu: None, "Dvar_FindVar": lambda mu: DVAR_OBJ, "Cmd_EndTokenizedString": None})
+del FULL_FAKES["Cmd_EndTokenizedString"]
+del FULL_FAKES["Con_DrawInput"]  # the draw entry points' cases fake it; here it is under test
+for name in ("Con_DrawInputPrompt", "Con_DrawAutoCompleteChoice"):
+    FULL_FAKES.pop(name, None)
+FULL_SEEN = {k: v for k, v in DVAR_SEEN.items() if k not in ("Cmd_Argv", "Cmd_Argc")}
+
+
+def full_setup(r):
+    line = r.choice(["", "m", "map", "map ", "ma", "MAP_R", "set cg_f", "seta ", "set na", "reset g_g",
+                     "fov", "map mp_r", "x", "/cg_fov 9", "say hi", "zzz"])
+    cmds = r.sample(CMDS, r.randint(1, len(CMDS)))
+    dvars = sorted(r.sample(DVARS, r.randint(1, len(DVARS))), key=str.lower)
+    q = {"maxShown": r.choice([0, 1, 2, 24]), "matchIndex": r.choice([-1, -1, 0, 1, 5]),
+         "prefixOnly": r.choice([0, 1])}
+    base = dvar_inputs(1, r.randint(0, 10 ** 6))[0]["setup"]
+
+    def setup(w):
+        base(w)
+        F["prefixOnly"] = q["prefixOnly"]
+        A["argc"] = 0
+        w.write(CONSOLE_FIELD, field_bytes(line))
+        w.write(STRINGS + 0x900, b"t6mp\0")
+        at, nodes = STRINGS + 0xA00, []
+        head = 0
+        for i, name in reversed(list(enumerate(cmds))):
+            w.write(at, name.encode() + b"\0")
+            w.write(CMD_NODES + 0x20 * i, struct.pack("<II", head, at))
+            head = CMD_NODES + 0x20 * i
+            at += 32
+        w.write(CMD_FUNCTIONS, struct.pack("<I", head))
+        for i, name in enumerate(dvars):
+            w.write(at, name.encode() + b"\0")
+            w.write(DVAR_NODES + 0x20 * i, struct.pack("<I", at))
+            w.write(SORTED_DVARS + 4 * i, struct.pack("<I", DVAR_NODES + 0x20 * i))
+            at += 32
+        w.write(DVAR_COUNT, struct.pack("<i", len(dvars)))
+        w.write(MAX_SHOWN, struct.pack("<i", q["maxShown"]))
+        w.write(GLOB + 0x40, struct.pack("<i", q["matchIndex"]))
+        G["colors"][INPUT_BOX] = (0.1, 0.2, 0.3, 1.0)
+        G["colors"][HINT_BOX] = (0.2, 0.2, 0.3, 0.9)
+        w.write(INPUT_BOX, struct.pack("<I", INPUT_BOX))
+        w.write(CLIENT_UI + 4, struct.pack("<i", r_catchers))
+    r_catchers = r.choice([1, 1, 1, 0])
+    return setup
+
+
+CASES += [
+    {"name": "Con_DrawInput", "ret": "void", "builds": SERVER, "fakes": FULL_FAKES, "observe": FULL_SEEN,
+     "inputs": [{"args": [0], "setup": full_setup(random.Random(2382 + i))} for i in range(400)]},
+]
