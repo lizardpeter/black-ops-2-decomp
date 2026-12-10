@@ -252,6 +252,14 @@ Progress:
   as on the server, and the HUD's game and error windows, but no mini console (`MessageBuffer` is 0x1CC0 bytes
   smaller; `include/client/cl_console.h` asserts the Store offsets). The game window dvars, their name buffers and
   defaults and `con_typewriterColorBase` are mapped (`records/names.tsv`).
+- The Store compiled its console prints out. FUN_14039AEB0, the one print-like function with a channel, is
+  Com_Error (it longjmps; its callers pass ERR_DROP with "%s doesn't have a spawn function" and the like), and of the
+  server's 731 distinct Com_Printf messages only three appear in the Store, all as Com_Error. Dvar_SetVariant
+  14046B5xx still formats "%s is read only.\n" with va and drops it. So the restored console shows what reaches
+  CL_ConsolePrint directly (chat, obituaries, game messages) and what the console draws itself (the completion
+  hints, which show a dvar's value, domain and description), but not the engine's own prints. The enhanced build
+  supplies a Com_Printf that prints to the console, for the reconstructed code that calls it; restoring prints in
+  the Store's own code (the reply to querying a dvar, "Unknown command") means overriding those functions.
 - Still to do: storage for what the Store dropped (the completion state `conDrawInputGlob`, the input colours, the
   `con_*` drawing dvars), the Store's renderer and dvar functions the console calls, the typewriter materials in its
   `cgMedia`, then the hooks (the `~` branch of CL_KeyEvent 1401A70B0, CL_CharEvent, drawing from SCR_UpdateScreen).
