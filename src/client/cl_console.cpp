@@ -101,6 +101,15 @@ enum print_msg_dest_t
 };
 
 extern const dvar_t *cl_noprint;
+extern const dvar_t *con_minicontime;
+extern const dvar_t *con_errormessagetime;
+extern const dvar_t *com_developer;
+T6_STATIC const dvar_t *con_gameMsgWindowNMsgTime[4] T6_AT("", "con_gameMsgWindowNMsgTime");
+bool Con_IsChannelOpen(int channel);  // qcommon/con_channels.cpp
+void Con_UpdateMessageWindowLine(LocalClientNum_t localClientNum, MessageWindow *msgwnd, int linefeed, int flags);
+MessageWindow *Con_GetDestWindow(LocalClientNum_t localClientNum, print_msg_dest_t dest);
+int Con_GetDefaultMsgDuration(print_msg_dest_t dest);
+void Con_UpdateMessage(LocalClientNum_t localClientNum, MessageWindow *msgwnd, int duration);
 extern const dvar_t *con_typewriterPrintSpeed;
 extern const dvar_t *con_typewriterDecayStartTime;
 extern const dvar_t *con_typewriterDecayDuration;
@@ -185,6 +194,46 @@ void Con_Clear_f()
 	con.displayLineOffset = 0;
 }
 
+// Seconds into milliseconds as VC100 converts them: the product rounded to float, then 2^-30 added and rounded to
+// nearest on the x87 stack (so a half rounds up). In double precision, as the original's x87 runs.
+static inline int Con_SecondsToMsec(float seconds)
+{
+	typedef double v2df __attribute__((__vector_size__(16)));
+	const float msec = seconds * 1000.0f;
+	v2df v = {msec + 9.313225746154785e-10, 0.0};  // cvtsd2si: round to nearest, as fistp
+	return __builtin_ia32_cvtsd2si(v);
+}
+
+// 004F4220  client/cl_console.cpp:743 (dest in ESI: link-time code generation)
+// How long a message lasts in a window by default: the mini console's, the errors', or the game window's time.
+int Con_GetDefaultMsgDuration(print_msg_dest_t dest)
+{
+	if (dest == CON_DEST_MINICON)
+		return Con_SecondsToMsec(Dvar_GetFloat(con_minicontime));
+	if (dest == CON_DEST_ERROR)
+		return Con_SecondsToMsec(Dvar_GetFloat(con_errormessagetime));
+	assert_at(755, dest >= CON_DEST_GAME_FIRST && dest <= CON_DEST_GAME_LAST);
+	return Con_SecondsToMsec(Dvar_GetFloat(con_gameMsgWindowNMsgTime[dest - CON_DEST_GAME_FIRST]));
+}
+
+// 004F4300  client/cl_console.cpp:762 (localClientNum in EDI, msgwnd in EAX: link-time code generation)
+// Starts a window's next message: from now (the server time, 0 with no client) for duration milliseconds.
+void Con_UpdateMessage(LocalClientNum_t localClientNum, MessageWindow *msgwnd, int duration)
+{
+	assert_at(770, msgwnd);
+	assertftext_at(771, (unsigned)msgwnd->messageIndex < (unsigned)msgwnd->lineCount,
+	               "unsigned)(msgwnd->messageIndex) < (unsigned)(msgwnd->lineCount",
+	               "msgwnd->messageIndex doesn't index msgwnd->lineCount\n\t%i not in [0, %i)", msgwnd->messageIndex,
+	               msgwnd->lineCount);
+	assert_at(774, msgwnd->lineCount != 0);
+	msgwnd->messageIndex = (msgwnd->messageIndex + 1) % msgwnd->lineCount;
+	Message *message = &msgwnd->messages[msgwnd->messageIndex];
+	message->startTime = 0;
+	if (CL_GetLocalClientGlobals(localClientNum))
+		message->startTime = CL_GetLocalClientGlobals(localClientNum)->serverTime;
+	message->endTime = message->startTime + duration;
+}
+
 // 004F43D0  client/cl_console.cpp:786 (the window in ESI: link-time code generation)
 // Drops a message window's oldest line; for the console's output, keeping the scroll position on the same text.
 void Con_FreeFirstMessageWindowLine(MessageWindow *msgwnd)
@@ -259,6 +308,57 @@ static const char *Con_GetWrapPosition(const char *text, int bufferSize, int pix
 	assertftext_at(line, con.lineOffset < (unsigned)(limit), \
 	               "unsigned)(con.lineOffset) < (unsigned)(" sizeText, \
 	               "con.lineOffset doesn't index " fmtText "\n\t%i not in [0, %i)", con.lineOffset, (limit))
+
+// 004F4B20  client/cl_console.cpp:1115
+// Starts a message in each window showing the channel: the mini console, the four game windows, and (developer
+// only) the errors; each for duration milliseconds, or its window's default.
+void Con_UpdateNotifyMessage(LocalClientNum_t localClientNum, int channel, int duration, int flags)
+{
+	assert_at(1118, Con_IsChannelOpen(channel));
+	if (Con_IsChannelVisible(CON_DEST_MINICON, channel, flags))
+	{
+		int msec = duration ? duration : Con_SecondsToMsec(Dvar_GetFloat(con_minicontime));
+		if (msec < 0)
+			msec = 0;
+		Con_UpdateMessage(localClientNum, &con.messageBuffer[localClientNum].miniconWindow, msec);
+	}
+	for (int dest = CON_DEST_GAME_FIRST; dest <= CON_DEST_GAME_LAST; dest++)
+	{
+		if (!Con_IsChannelVisible((print_msg_dest_t)dest, channel, flags))
+			continue;
+		int msec = duration ? duration : Con_GetDefaultMsgDuration((print_msg_dest_t)dest);
+		if (msec < 0)
+			msec = 0;
+		Con_UpdateMessage(localClientNum, Con_GetDestWindow(localClientNum, (print_msg_dest_t)dest), msec);
+	}
+	if (Dvar_GetInt(com_developer) && Con_IsChannelVisible(CON_DEST_ERROR, channel, flags))
+	{
+		int msec = duration ? duration : Con_SecondsToMsec(Dvar_GetFloat(con_errormessagetime));
+		if (msec < 0)
+			msec = 0;
+		Con_UpdateMessage(localClientNum, &con.messageBuffer[localClientNum].errorWindow, msec);
+	}
+}
+
+// 004F4CA0  client/cl_console.cpp:1140 (flags in ESI: link-time code generation)
+// Finishes the console line being built into each window showing the channel: the console, the mini console, the
+// four game windows, and (developer only) the errors.
+void Con_UpdateNotifyLine(LocalClientNum_t localClientNum, int channel, bool lineFeed, int flags)
+{
+	assert_at(1143, Con_IsChannelOpen(channel));
+	if (Con_IsChannelVisible(CON_DEST_CONSOLE, channel, flags))
+		Con_UpdateMessageWindowLine(localClientNum, &con.consoleWindow, lineFeed, flags);
+	if (Con_IsChannelVisible(CON_DEST_MINICON, channel, flags))
+		Con_UpdateMessageWindowLine(localClientNum, &con.messageBuffer[localClientNum].miniconWindow, lineFeed, flags);
+	for (int dest = CON_DEST_GAME_FIRST; dest <= CON_DEST_GAME_LAST; dest++)
+	{
+		if (Con_IsChannelVisible((print_msg_dest_t)dest, channel, flags))
+			Con_UpdateMessageWindowLine(localClientNum, Con_GetDestWindow(localClientNum, (print_msg_dest_t)dest),
+			                            lineFeed, flags);
+	}
+	if (Dvar_GetInt(com_developer) && Con_IsChannelVisible(CON_DEST_ERROR, channel, flags))
+		Con_UpdateMessageWindowLine(localClientNum, &con.messageBuffer[localClientNum].errorWindow, lineFeed, flags);
+}
 
 // 004F4F20  client/cl_console.cpp:1219
 // Adds text to the console's line being built, breaking lines at newlines and where they wrap at the console's
@@ -416,6 +516,33 @@ void CL_ConsoleFixPosition()
 	con.displayLineOffset = con.consoleWindow.activeLineCount - 1;
 }
 
+// 004F44F0  client/cl_console.cpp:834 (msgwnd in EAX: link-time code generation)
+// Copies the console line being built into a window's circular text buffer for msgLine, then a newline, first
+// dropping the oldest lines its text would run over.
+void Con_CopyCurrentConsoleLineText(MessageWindow *msgwnd, MessageLine *msgLine)
+{
+	assert_at(842, msgLine);
+	while (Con_NeedToFreeMessageWindowLine(msgwnd, con.lineOffset + 1))
+		Con_FreeFirstMessageWindowLine(msgwnd);
+	const unsigned int roomToEnd = msgwnd->textBufSize - msgwnd->textBufPos;
+	if (roomToEnd < con.lineOffset)
+	{
+		memcpy(&msgwnd->circularTextBuffer[msgwnd->textBufPos], con.textTempLine, roomToEnd);
+		memcpy(msgwnd->circularTextBuffer, &con.textTempLine[roomToEnd], con.lineOffset - roomToEnd);
+	}
+	else
+	{
+		memcpy(&msgwnd->circularTextBuffer[msgwnd->textBufPos], con.textTempLine, con.lineOffset);
+	}
+	msgLine->textBufPos = msgwnd->textBufPos;
+	msgLine->textBufSize = con.lineOffset;
+	asserttext_at(861, (msgwnd->textBufSize & (msgwnd->textBufSize - 1)) == 0,
+	              "(((msgwnd->textBufSize) & ((msgwnd->textBufSize) - 1)) == 0)");
+	msgwnd->textBufPos = (msgwnd->textBufPos + con.lineOffset) & (msgwnd->textBufSize - 1);
+	msgwnd->circularTextBuffer[msgwnd->textBufPos] = '\n';
+	msgwnd->textBufPos = (msgwnd->textBufPos + 1) & (msgwnd->textBufSize - 1);
+}
+
 // 004F4690  client/cl_console.cpp:879 (the window in EAX: link-time code generation)
 // The newest active line still being typed out (flag 1), or -1.
 int LatestActiveTypewrittenLineIdx(MessageWindow *msgwnd)
@@ -492,6 +619,58 @@ int GetNextValidPrintTimeForLine(LocalClientNum_t localClientNum, MessageWindow 
 			return nextTime;
 	}
 	return serverTime + 250;
+}
+
+// 004F48A0  client/cl_console.cpp:1014 (msgwnd in EAX: link-time code generation)
+// The console line being built becomes a window's next line, timed for typing out when flagged; with a line feed
+// it is kept (the oldest dropped when the window is full), and with more lines than the window shows (counting its
+// padding), the line now scrolled off fades out from now.
+void Con_UpdateMessageWindowLine(LocalClientNum_t localClientNum, MessageWindow *msgwnd, int linefeed, int flags)
+{
+	assert_at(1026, msgwnd);
+	assertftext_at(1027, (unsigned)msgwnd->firstLineIndex < (unsigned)msgwnd->lineCount,
+	               "unsigned)(msgwnd->firstLineIndex) < (unsigned)(msgwnd->lineCount",
+	               "msgwnd->firstLineIndex doesn't index msgwnd->lineCount\n\t%i not in [0, %i)",
+	               msgwnd->firstLineIndex, msgwnd->lineCount);
+	assertftext_at(1028, (unsigned)msgwnd->messageIndex < (unsigned)msgwnd->lineCount,
+	               "unsigned)(msgwnd->messageIndex) < (unsigned)(msgwnd->lineCount",
+	               "msgwnd->messageIndex doesn't index msgwnd->lineCount\n\t%i not in [0, %i)", msgwnd->messageIndex,
+	               msgwnd->lineCount);
+	int serverTime = 0;
+	if (CL_GetLocalClientGlobals(localClientNum))
+		serverTime = CL_GetLocalClientGlobals(localClientNum)->serverTime;
+	MessageLine *msgLine = &msgwnd->lines[(msgwnd->activeLineCount + msgwnd->firstLineIndex) % msgwnd->lineCount];
+	msgLine->messageIndex = msgwnd->messageIndex;
+	msgLine->typingStartTime = 0;
+	msgLine->lastTypingSoundTime = 0;
+	msgLine->flags = flags;
+	msgLine->typingStartTime = GetNextValidPrintTimeForLine(localClientNum, msgwnd, flags);
+	if (msgLine->typingStartTime)
+		msgwnd->messages[msgLine->messageIndex].endTime = PrintTimeTotal(msgwnd, msgLine) + msgLine->typingStartTime;
+	Con_CopyCurrentConsoleLineText(msgwnd, msgLine);
+	if (!linefeed)
+		return;
+	if (msgwnd->activeLineCount == msgwnd->lineCount)
+		Con_FreeFirstMessageWindowLine(msgwnd);
+	++msgwnd->activeLineCount;
+	const int overflow = msgwnd->padding - msgwnd->lineCount + msgwnd->activeLineCount;
+	if (overflow <= 0)
+		return;
+	const unsigned int imod = (msgwnd->firstLineIndex - 1 + overflow) % msgwnd->lineCount;
+	assertftext_at(1058, imod < (unsigned)msgwnd->lineCount, "unsigned)(imod) < (unsigned)(msgwnd->lineCount",
+	               "imod doesn't index msgwnd->lineCount\n\t%i not in [0, %i)", imod, msgwnd->lineCount);
+	const MessageLine *line = &msgwnd->lines[imod];
+	assertftext_at(1060, (unsigned)line->messageIndex < (unsigned)msgwnd->lineCount,
+	               "unsigned)(line->messageIndex) < (unsigned)(msgwnd->lineCount",
+	               "line->messageIndex doesn't index msgwnd->lineCount\n\t%i not in [0, %i)", line->messageIndex,
+	               msgwnd->lineCount);
+	Message *message = &msgwnd->messages[line->messageIndex];
+	if (serverTime < message->endTime - msgwnd->fadeOut)
+	{
+		assertftext_at(1065, message->endTime >= message->startTime, "message->endTime) >= (message->startTime",
+		               "message->endTime >= message->startTime\n\t%i, %i", message->endTime, message->startTime);
+		message->endTime = msgwnd->fadeOut + serverTime;
+	}
 }
 
 // 004F4AA0  client/cl_console.cpp:1074 (localClientNum in ECX, dest in EAX: link-time code generation)

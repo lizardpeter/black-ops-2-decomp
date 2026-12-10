@@ -844,7 +844,10 @@ def notify_line(mu):
     offset = struct.unpack("<I", bytes(mu.mem_read(LINE_OFFSET_FIELD, 4)))[0]
     line = bytes(mu.mem_read(TEMP_LINE, min(offset, 520)))
     from unicorn import x86_const as x86
-    entry = struct.pack("<iiiI", arg(mu, 0), arg(mu, 1), arg(mu, 2) & 0xFF, mu.reg_read(x86.UC_X86_REG_ESI)) + line
+    # the flags: in ESI for the original (link-time code generation), on the stack for the reconstruction's copy
+    at_original = mu.reg_read(x86.UC_X86_REG_EIP) == 0x004F4CA0
+    flags = mu.reg_read(x86.UC_X86_REG_ESI) if at_original else arg(mu, 3)
+    entry = struct.pack("<iiiI", arg(mu, 0), arg(mu, 1), arg(mu, 2) & 0xFF, flags) + line
     m.program_write(LINE_LOG + 4 + k * 0x240, entry.ljust(0x240, b"\0"))
     m.program_write(LINE_LOG, struct.pack("<I", k + 1))
 
@@ -903,4 +906,112 @@ def addline_inputs(n, seed):
 CASES += [
     {"name": "CL_ConsolePrint_AddLine", "ret": "int", "builds": SERVER, "fakes": ADDLINE_FAKES,
      "observe": ADDLINE_SEEN, "inputs": addline_inputs(600, 1219)},
+]
+
+
+# --- notify lines: message timing per window (defaults by window), copying the line being built into a window's
+# circular buffer (wrapping, dropping lines it runs over, then a newline), a line kept or replaced, lines scrolled off
+# past a window's padding fading out, and the fan-out to every window showing the channel (developer only for the
+# errors). Each window has its own lines, messages and text; visibility per destination comes from the case.
+MESSAGE_BUFFER = CON + 0x10264
+WINDOWS = {"console": CON + 0x4, "minicon": MESSAGE_BUFFER + 0x36D0, "error": MESSAGE_BUFFER + 0x4784}
+for i in range(4):
+    WINDOWS[f"game{i}"] = MESSAGE_BUFFER + 0x2000 + 0x34 * i
+WINDOW_DATA = OBJECTS + 0x30000  # each window's lines, messages and text, 0x2000 apart
+MINICON_TIME, ERROR_TIME, DEVELOPER, GAME_MSG_TIMES = 0x079EF2A0, 0x079875C8, 0x01DA5EC4, 0x01218620
+N = {}
+
+
+def dvar_float(mu):
+    return N["floats"].get(arg(mu, 0), 0.0)
+
+
+NOTIFY_FAKES = dict(PRINT_FAKES, **{
+    "Con_IsChannelOpen": lambda mu: 1, "Con_IsChannelVisible": lambda mu: (N["visible"] >> arg(mu, 0)) & 1,
+    "Dvar_GetFloat": dvar_float, "Dvar_GetInt": lambda mu: N["ints"].get(arg(mu, 0), 0)})
+for name in ("Con_UpdateNotifyLine", "Con_UpdateNotifyMessage"):
+    NOTIFY_FAKES.pop(name, None)
+NOTIFY_SEEN = dict(PRINT_SEEN, **{"Con_IsChannelVisible": "iii", "Dvar_GetFloat": "i"})
+
+
+def notify_state(r):
+    p = {"visible": r.randint(0, 127), "developer": r.choice([0, 1]), "lineOffset": r.choice([0, 1, 5, 200, 511]),
+         "floats": {}, "windows": {}, "serverTime": r.choice([0, 5000, 100000]),
+         "texts": r.choice(["hello world", "^1red", "x" * 300]), "displayOffset": r.choice([0, 3, 40])}
+    for k, (name, at) in enumerate(WINDOWS.items()):
+        line_count = r.choice([4, 12, 100])
+        size = r.choice([512, 1024])
+        p["windows"][name] = {"at": at, "base": WINDOW_DATA + 0x8000 * k, "lineCount": line_count, "size": size,
+                              "pos": r.randint(0, size - 1), "first": r.randint(0, line_count - 1),
+                              "active": r.choice([0, 1, line_count // 2, line_count]),
+                              "msgIndex": r.randint(0, line_count - 1), "padding": r.choice([0, 0, 2, -3]),
+                              "fadeOut": r.choice([0, 500]),
+                              "lineFlags": [r.choice([0, 1]) for _ in range(line_count)],
+                              "linePos": [r.randint(0, size - 1) for _ in range(line_count)],
+                              "msgTimes": [(r.randint(0, 9000), r.randint(0, 200000)) for _ in range(line_count)]}
+    floats = {MINICON_TIME: r.choice([4.0, 0.5, 0.0005, 2.4999]), ERROR_TIME: r.choice([5.0, 0.0])}
+    for i in range(4):
+        floats[GAME_MSG_TIMES + 4 * i] = r.choice([5.0, 1.25, 0.0])
+    p["floats"] = floats
+    p["ints"] = {DEVELOPER: p["developer"], PRINT_SPEED: r.choice([0, 30]), DECAY_START: 700, DECAY_DURATION: 500}
+
+    def setup(w):
+        N.clear()
+        N.update(p)
+        T.clear()
+        T.update(ints=p["ints"], noprint=0, visible=1)
+        for dvar in list(floats) + [DEVELOPER, PRINT_SPEED, DECAY_START, DECAY_DURATION]:
+            if dvar in (GAME_MSG_TIMES, GAME_MSG_TIMES + 4, GAME_MSG_TIMES + 8, GAME_MSG_TIMES + 12):
+                w.write(dvar, struct.pack("<I", dvar))  # each array slot points at itself: the fakes key on it
+            else:
+                w.write(dvar, struct.pack("<I", dvar))
+        for wnd in p["windows"].values():
+            lines, messages, text = wnd["base"], wnd["base"] + 0x1000, wnd["base"] + 0x2000
+            w.write(wnd["at"], struct.pack("<IIIiiiiiiiiii", lines, messages, text, wnd["size"], wnd["lineCount"],
+                                           wnd["padding"], 0, 0, wnd["fadeOut"], wnd["pos"], wnd["first"],
+                                           wnd["active"], wnd["msgIndex"]))
+            for i in range(wnd["lineCount"]):
+                w.write(lines + 0x18 * i, struct.pack("<iiiiii", i % wnd["lineCount"], wnd["linePos"][i], 7, 1000,
+                                                      0, wnd["lineFlags"][i]))
+                w.write(messages + 8 * i, struct.pack("<ii", *wnd["msgTimes"][i]))
+            w.write(text, b"t" * wnd["size"])
+        w.write(TEMP_LINE, (p["texts"] * 3).encode()[:512].ljust(512, b"."))
+        w.write(LINE_OFFSET_FIELD, struct.pack("<I", p["lineOffset"]))
+        w.write(CLIENTS_PTR, struct.pack("<I", CLIENT_ACTIVE))
+        w.write(MAX_LOCAL, struct.pack("<i", 1))
+        w.write(CLIENT_ACTIVE + 0x2AA4, struct.pack("<i", p["serverTime"]))
+        w.write(CON + VISIBLE, struct.pack("<i", 30))
+        w.write(CON + DISPLAY_OFFSET, struct.pack("<i", p["displayOffset"]))
+    return setup
+
+
+def notify_inputs(n, seed, args):
+    r = random.Random(seed)
+    out = []
+    for _ in range(n):
+        a = args(r)
+        out.append({"args": a, "setup": notify_state(r)})
+    return out
+
+
+def any_window(r):
+    return WINDOWS[r.choice(list(WINDOWS))]
+
+
+CASES += [
+    {"name": "Con_GetDefaultMsgDuration", "ret": "int", "builds": SERVER, "fakes": NOTIFY_FAKES,
+     "observe": NOTIFY_SEEN, "inputs": notify_inputs(60, 743, lambda r: [r.choice([1, 2, 3, 4, 5, 6])])},
+    {"name": "Con_UpdateMessage", "ret": "void", "builds": SERVER, "fakes": NOTIFY_FAKES, "observe": NOTIFY_SEEN,
+     "inputs": notify_inputs(150, 762, lambda r: [0, any_window(r), r.choice([0, 3000, -5])])},
+    {"name": "Con_CopyCurrentConsoleLineText", "ret": "void", "builds": SERVER, "fakes": NOTIFY_FAKES,
+     "observe": NOTIFY_SEEN, "inputs": notify_inputs(300, 834, lambda r: [any_window(r), OBJECTS + 0x60000])},
+    {"name": "Con_UpdateMessageWindowLine", "ret": "void", "builds": SERVER, "fakes": NOTIFY_FAKES,
+     "observe": NOTIFY_SEEN, "inputs": notify_inputs(400, 1014, lambda r: [0, any_window(r), r.choice([0, 1]),
+                                                                          r.choice([0, 1, 3])])},
+    {"name": "Con_UpdateNotifyMessage", "ret": "void", "builds": SERVER, "fakes": NOTIFY_FAKES,
+     "observe": NOTIFY_SEEN, "inputs": notify_inputs(200, 1115, lambda r: [0, r.choice([0, 2, 7]),
+                                                                          r.choice([0, 2500, -10]),
+                                                                          r.choice([0, 1])])},
+    {"name": "Con_UpdateNotifyLine", "ret": "void", "builds": SERVER, "fakes": NOTIFY_FAKES, "observe": NOTIFY_SEEN,
+     "inputs": notify_inputs(200, 1140, lambda r: [0, r.choice([0, 2, 7]), r.choice([0, 1]), r.choice([0, 1])])},
 ]

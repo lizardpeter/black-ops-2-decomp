@@ -75,3 +75,7 @@ CoDMPServer_PC	004F4690	LatestActiveTypewrittenLineIdx	eax	no frame: the window 
 CoDMPServer_PC	004F47C0	PrintTimeTotal	stack,eax	msgwnd at [EBP+8]; the line live-in EAX (its flags at [EAX+0x14] tested first, then pushed as PrintableCharsCount's line)
 CoDMPServer_PC	004F4820	GetNextValidPrintTimeForLine	stack,eax,stack	localClientNum at [EBP+8]; the window live-in EAX (moved to EDI at 004F4828); flags at [EBP+0xC]
 CoDMPServer_PC	004F4AA0	Con_GetDestWindow	ecx,eax	localClientNum live-in ECX (scales messageBuffer), dest live-in EAX (compared with 0, 1, 2)
+CoDMPServer_PC	004F4220	Con_GetDefaultMsgDuration	esi	dest live-in ESI (copied to EAX at 004F4223 and compared with 1, 2)
+CoDMPServer_PC	004F4300	Con_UpdateMessage	edi,eax,stack	localClientNum live-in EDI (pushed to CL_GetLocalClientGlobals at 004F438F); the window live-in EAX (moved to ESI at 004F4304); duration at [EBP+8]
+CoDMPServer_PC	004F44F0	Con_CopyCurrentConsoleLineText	eax,stack	the window live-in EAX (moved to ESI at 004F44F9); msgLine at [EBP+8]
+CoDMPServer_PC	004F48A0	Con_UpdateMessageWindowLine	stack,eax,stack,stack	localClientNum at [EBP+8]; the window live-in EAX (moved to ESI at 004F48A9); linefeed at [EBP+0xC], flags at [EBP+0x10]

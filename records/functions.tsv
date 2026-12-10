@@ -998,3 +998,9 @@ CoDMPServer_PC	004F4AA0	matches	src/client/cl_console.cpp	Con_GetDestWindow; tes
 CoDMPServer_PC	004F95E0	matches	src/client/cl_console.cpp	CL_ConsolePrint; tests/differential/test_cl_console.py
 CoDMPServer_PC	004F4F20	matches	src/client/cl_console.cpp	CL_ConsolePrint_AddLine; tests/differential/test_cl_console.py
 t6mp_msstore	140721860	matches	src/gfx_d3d/r_init_store.cpp	R_ShutdownInternal; tests/differential/test_r_state.py
+CoDMPServer_PC	004F4220	matches	src/client/cl_console.cpp	Con_GetDefaultMsgDuration; tests/differential/test_cl_console.py
+CoDMPServer_PC	004F4300	matches	src/client/cl_console.cpp	Con_UpdateMessage; tests/differential/test_cl_console.py
+CoDMPServer_PC	004F44F0	matches	src/client/cl_console.cpp	Con_CopyCurrentConsoleLineText; tests/differential/test_cl_console.py
+CoDMPServer_PC	004F48A0	matches	src/client/cl_console.cpp	Con_UpdateMessageWindowLine; tests/differential/test_cl_console.py
+CoDMPServer_PC	004F4B20	matches	src/client/cl_console.cpp	Con_UpdateNotifyMessage; tests/differential/test_cl_console.py
+CoDMPServer_PC	004F4CA0	matches	src/client/cl_console.cpp	Con_UpdateNotifyLine; tests/differential/test_cl_console.py
