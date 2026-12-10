@@ -977,3 +977,5 @@ CoDMPServer_PC	004F63A0	matches	src/client/cl_console.cpp	ConDrawInput_DvarMatch
 CoDMPServer_PC	004F6880	matches	src/client/cl_console.cpp	ConDrawInput_GetDvarDescriptionLines; tests/differential/test_cl_console.py
 CoDMPServer_PC	004F6F30	matches	src/client/cl_console.cpp	ConDrawInput_CmdMatch; tests/differential/test_cl_console.py
 CoDMPServer_PC	004F6FB0	matches	src/client/cl_console.cpp	Con_DrawAutoCompleteChoice; tests/differential/test_cl_console.py
+CoDMPServer_PC	004F6510	matches	src/client/cl_console.cpp	ConDrawInput_AutoCompleteArg; tests/differential/test_cl_console.py
+CoDMPServer_PC	004F6DB0	matches	src/client/cl_console.cpp	ConDrawInput_DetailedCmdMatch; tests/differential/test_cl_console.py

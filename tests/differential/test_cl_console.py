@@ -231,12 +231,15 @@ def machine():
     return sys.modules["__main__"].MACHINE
 
 
-def log_call(mu, tag, floats, color_arg, ints=()):
+def log_call(mu, tag, floats, color_arg, ints=(), text_arg=None):
+    """text_arg: an argument logged by its text (up to 24 bytes), not its address (a caller's local buffer)."""
     m = machine()
     n = struct.unpack("<I", bytes(mu.mem_read(DRAW_LOG, 4)))[0]
     color = bytes(mu.mem_read(arg(mu, color_arg), 16))
     entry = struct.pack("<I", tag) + b"".join(struct.pack("<I", arg(mu, i)) for i in floats + list(ints)) + color
-    m.program_write(DRAW_LOG + 4 + n * 64, entry.ljust(64, b"\0"))
+    if text_arg is not None:
+        entry += bytes(mu.mem_read(arg(mu, text_arg), 24)).split(b"\0")[0].ljust(24, b"\0")
+    m.program_write(DRAW_LOG + 4 + n * 96, entry.ljust(96, b"\0"))
     m.program_write(DRAW_LOG, struct.pack("<I", n + 1))
 
 
@@ -334,7 +337,7 @@ CASES += [
 GLOB_X, GLOB_Y, GLOB_FONT_H = 0x54, 0x58, 0x60
 PEN = {}
 INPUT_FAKES = dict(WINDOW_FAKES, **{
-    "R_AddCmdDrawTextInternal": lambda mu: log_call(mu, 4, [3, 4, 5, 6, 7], 8, [0, 1, 2, 9]),
+    "R_AddCmdDrawTextInternal": lambda mu: log_call(mu, 4, [3, 4, 5, 6, 7], 8, [1, 2, 9], text_arg=0),
     "R_TextWidth": lambda mu: PEN["width"], "Field_Draw": lambda mu: None})
 INPUT_SEEN = dict(WINDOW_SEEN, **{"R_TextWidth": "isii", "Field_Draw": "iiiiiib"})
 
@@ -476,4 +479,86 @@ CASES += [
      "inputs": hint_inputs(150, 2321, lambda r: [STRINGS])},
     {"name": "Con_DrawAutoCompleteChoice", "ret": "void", "builds": SERVER, "fakes": HINT_FAKES,
      "observe": HINT_SEEN, "inputs": hint_inputs(250, 2333, lambda r: [0, r.choice([0, 1]), STRINGS + 0x500])},
+]
+
+
+# --- a command's argument completion: the files (by the original's qsort and Com_StripExtension) matching the typed
+# argument, in a hint box under it; up to and past 16 matches and 1 KB of names; the single-command view leading to
+# it. Text widths depend on the text (so the widest match sets the box).
+HINT_BOX = 0x079EF24C
+FILES = OBJECTS + 0x10000
+A = {}
+
+
+def text_width(mu):
+    text, max_chars = arg(mu, 1), arg(mu, 2)
+    n, width = 0, 0
+    while True:
+        c = mu.mem_read(text + n, 1)[0]
+        if not c or (max_chars and n >= max_chars):
+            return width
+        width += 5 + c % 4
+        n += 1
+
+
+def file_list(mu):
+    mu.mem_write(arg(mu, 1), struct.pack("<i", A["count"]))
+    return FILES
+
+
+ARG_FAKES = dict(HINT_FAKES, **{
+    "R_TextWidth": text_width, "Cmd_Argv": lambda mu: STRINGS + 0x600 if arg(mu, 0) == 1 else STRINGS + 0x700,
+    "Cmd_Argc": lambda mu: A["argc"], "Cmd_GetAutoCompleteFileList": file_list, "Sys_FreeFileList": lambda mu: None})
+ARG_SEEN = dict(HINT_SEEN, **{"Cmd_Argv": "i", "Cmd_Argc": "", "Cmd_GetAutoCompleteFileList": "sxi",
+                              "Sys_FreeFileList": "i"})
+FILE_NAMES = ["mp_raid.ff", "mp_nuketown_2020.ff", "MP_Hijacked", "mp_carrier.ff", "zm_tomb.ff", "mp_dockside",
+              "mp_raid_patch.ff", "readme.txt", "mp_" + "x" * 300 + ".ff"]
+
+
+def arg_setup(r):
+    names = [r.choice(FILE_NAMES) for _ in range(r.choice([0, 1, 3, 15, 16, 17, 40]))]
+    p = {"names": names, "count": len(names), "prefix": r.choice(["", "mp", "MP_r", "mp_raid", "zm", "q"]),
+         "argc": r.choice([1, 2, 2, 3]), "line": r.choice(["map mp_r", "  map   mp", "devmap x"]),  # an argument: B0075
+         "exact": r.choice([0, 1]), "typed": r.choice(["map", "ma", "devmap"]), "cmd": r.choice(["map", "mapx"])}
+    base = pen_setup(r)
+
+    def setup(w):
+        base(w)
+        F["prefixOnly"] = 0
+        A.clear()
+        A.update(p)
+        G["colors"][HINT_BOX] = (0.2, 0.2, 0.3, 0.9)
+        w.write(HINT_BOX, struct.pack("<I", HINT_BOX))
+        at, ptrs = FILES + 0x400, []
+        for name in names:
+            w.write(at, name.encode() + b"\0")
+            ptrs.append(at)
+            at += len(name) + 1
+        if ptrs:
+            w.write(FILES, struct.pack(f"<{len(ptrs)}I", *ptrs))
+        w.write(STRINGS + 0x600, p["prefix"].encode() + b"\0")
+        w.write(STRINGS + 0x700, p["cmd"].encode() + b"\0")
+        w.write(STRINGS, p["cmd"].encode() + b"\0")
+        w.write(STRINGS + 0x100, p["typed"].encode() + b"\0")
+        w.write(GLOB + 0x48, struct.pack("<Ii", STRINGS + 0x100, len(p["typed"])))
+        w.write(GLOB + 0x50, bytes([p["exact"]]))
+        w.write(GLOB + 0x5C, struct.pack("<f", 10.0))  # leftX
+        w.write(CONSOLE_FIELD, field_bytes(p["line"]))
+    return setup
+
+
+def arg_inputs(n, seed, args):
+    r = random.Random(seed)
+    out = []
+    for _ in range(n):
+        a = args(r)
+        out.append({"args": a, "setup": arg_setup(r)})
+    return out
+
+
+CASES += [
+    {"name": "ConDrawInput_AutoCompleteArg", "ret": "void", "builds": SERVER, "fakes": ARG_FAKES,
+     "observe": ARG_SEEN, "inputs": arg_inputs(300, 2124, lambda r: [0, FILES, r.choice([0, 1, 3, 16, 17, 40])])},
+    {"name": "ConDrawInput_DetailedCmdMatch", "ret": "void", "builds": SERVER, "fakes": ARG_FAKES,
+     "observe": ARG_SEEN, "inputs": arg_inputs(250, 2287, lambda r: [0, STRINGS])},
 ]

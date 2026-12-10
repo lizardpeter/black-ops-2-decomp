@@ -31,10 +31,17 @@ T6_STATIC const vec4_t con_versionColor T6_AT("", "con_versionColor");  // yello
 T6_STATIC const vec4_t con_inputCommandMatchColor T6_AT("", "con_inputCommandMatchColor");
 T6_STATIC const vec4_t con_inputDvarMatchColor T6_AT("", "con_inputDvarMatchColor");
 T6_STATIC const vec4_t con_inputDvarValueColor T6_AT("", "con_inputDvarValueColor");
+T6_STATIC const vec4_t con_inputDvarInfoColor T6_AT("", "con_inputDvarInfoColor");
 
 extern const dvar_t *con_outputBarColor;
 extern const dvar_t *con_outputSliderColor;
 extern const dvar_t *con_outputWindowColor;
+extern const dvar_t *con_inputHintBoxColor;
+int Cmd_Argc();                                                                          // qcommon/cmd.cpp
+const char **Cmd_GetAutoCompleteFileList(const char *cmdName, int *fileCount, int allocTrackType);  // qcommon/cmd.cpp
+void Sys_FreeFileList(char **list);                                                      // universal/com_files.cpp
+extern "C" void qsort(void *base, unsigned int num, unsigned int width,
+                      int(__cdecl *compare)(const void *, const void *));                  // the original's CRT
 
 void Dvar_GetVec4(const dvar_t *dvar, vec4_t &result);                                  // universal/dvar.cpp
 void CL_LookupColor(unsigned char c, vec4_t &color);                                     // client/cl_main.cpp
@@ -371,6 +378,60 @@ int ConDrawInput_TextFieldFirstArgChar()
 	return i;
 }
 
+// 004F6510  client/cl_console.cpp:2124
+// The files a command's argument completes to, in a hint box under the argument: those starting with what is typed,
+// without their extension, sorted; nothing at all past 16 of them or 1 KB of names.
+void ConDrawInput_AutoCompleteArg(LocalClientNum_t localClientNum, const char **const stringList, int stringCount)
+{
+	const char *prefix = Cmd_Argv(1);
+	const int prefixLen = (int)strlen(prefix);
+	if (!prefixLen)
+		return;
+	const char *matches[16];
+	char matchBuffer[1024];
+	int matchCount = 0;
+	int matchLenMax = 0;
+	unsigned int matchBufferUsed = 0;
+	for (int stringIndex = 0; stringIndex < stringCount; stringIndex++)
+	{
+		if (I_strnicmp(prefix, stringList[stringIndex], prefixLen))
+			continue;
+		if (matchCount == 16)
+			return;
+		if (strlen(stringList[stringIndex]) + matchBufferUsed >= sizeof(matchBuffer))
+			return;
+		matches[matchCount] = &matchBuffer[matchBufferUsed];
+		Com_StripExtension(stringList[stringIndex], &matchBuffer[matchBufferUsed]);
+		matchBufferUsed += (unsigned int)strlen(matches[matchCount]) + 1;
+		// ConDrawInput_GetTextWidth (inlined)
+		asserttext_at(1846, matches[matchCount], "text");
+		const int matchLen = R_TextWidth(localClientNum, matches[matchCount], 0, cls.consoleFont);
+		if (matchLen > matchLenMax)
+			matchLenMax = matchLen;
+		++matchCount;
+	}
+	if (!matchCount)
+		return;
+	qsort(matches, matchCount, sizeof(matches[0]), ConDrawInput_CompareStrings);
+	const float x = (float)R_TextWidth(localClientNum, g_consoleField.buffer, ConDrawInput_TextFieldFirstArgChar(),
+	                                   cls.consoleFont) +
+	                conDrawInputGlob.leftX - 6.0f;
+	const float y = con.screenMin.v[1] + conDrawInputGlob.fontHeight + 6.0f;
+	const float h = (float)matchCount * conDrawInputGlob.fontHeight + 12.0f;
+	vec4_t inputHintBoxColor;
+	Dvar_GetVec4(con_inputHintBoxColor, inputHintBoxColor);
+	ConDraw_Box(x, y, (float)matchLenMax + 12.0f, h, inputHintBoxColor);
+	conDrawInputGlob.x = x + 6.0f;
+	conDrawInputGlob.y = y + 6.0f;
+	conDrawInputGlob.leftX = conDrawInputGlob.x;
+	for (int matchIndex = 0; matchIndex < matchCount; matchIndex++)
+	{
+		ConDrawInput_Text(matches[matchIndex], con_inputDvarInfoColor);
+		conDrawInputGlob.y += conDrawInputGlob.fontHeight;
+		conDrawInputGlob.x = conDrawInputGlob.leftX;
+	}
+}
+
 // 004F6880  client/cl_console.cpp:2190 (the dvar in EAX: link-time code generation)
 // How many lines a dvar's description takes.
 int ConDrawInput_GetDvarDescriptionLines(const dvar_t *dvar)
@@ -385,6 +446,31 @@ int ConDrawInput_GetDvarDescriptionLines(const dvar_t *dvar)
 			++lineCount;
 	}
 	return lineCount;
+}
+
+// 004F6DB0  client/cl_console.cpp:2287
+// Cmd_ForEach's callback with a single command matching: its name in a hint box (the exact one only, when there is
+// one), then, once an argument is being typed, the files it completes to.
+void ConDrawInput_DetailedCmdMatch(LocalClientNum_t localClientNum, const char *str)
+{
+	assert_at(2293, str);
+	if (!Con_IsAutoCompleteMatch(str, conDrawInputGlob.inputText, conDrawInputGlob.inputTextLen) ||
+	    (conDrawInputGlob.hasExactMatch && str[conDrawInputGlob.inputTextLen]))
+		return;
+	vec4_t inputHintBoxColor;
+	Dvar_GetVec4(con_inputHintBoxColor, inputHintBoxColor);
+	ConDrawInput_Box(1, inputHintBoxColor);
+	ConDrawInput_Text(str, con_inputCommandMatchColor);
+	conDrawInputGlob.y += conDrawInputGlob.fontHeight;
+	conDrawInputGlob.x = conDrawInputGlob.leftX;
+	if (Cmd_Argc() != 2)
+		return;
+	int fileCount;
+	const char **files = Cmd_GetAutoCompleteFileList(str, &fileCount, 12);
+	if (!fileCount)
+		return;
+	ConDrawInput_AutoCompleteArg(localClientNum, files, fileCount);
+	Sys_FreeFileList((char **)files);
 }
 
 // 004F6F30  client/cl_console.cpp:2321
