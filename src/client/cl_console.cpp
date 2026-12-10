@@ -101,6 +101,13 @@ enum print_msg_dest_t
 };
 
 extern const dvar_t *cl_noprint;
+extern const dvar_t *con_typewriterEnabledSounds;
+union SndEntHandle  // snd.h: a sound's entity (the local client's own sounds: (client << 17) | 0x80FFF)
+{
+	unsigned int handle;
+};
+void SND_Play(const char *alias, int fadeTimeMs, float attenuation, SndEntHandle ent, const vec3_t *origin,
+              const vec3_t *direction, bool notify);  // sound/snd_play.cpp
 extern const dvar_t *con_minicontime;
 extern const dvar_t *con_errormessagetime;
 extern const dvar_t *com_developer;
@@ -1346,6 +1353,86 @@ bool Con_CommitToAutoComplete()
 	g_consoleField.drawWidth = SEH_PrintStrlen(g_consoleField.buffer);
 	Con_CancelAutoComplete();
 	return true;
+}
+
+// 004F7290  client/cl_console.cpp:2629
+// A typewriter click for each letter of a line being typed out, at most one per print step; none once the typing
+// (or the decay start, if later) is over. B0084: a print speed of 0 divides by zero.
+void TypewriterSounds(LocalClientNum_t localClientNum, const MessageWindow *msgwnd, MessageLine *line)
+{
+	if (!Dvar_GetBool(con_typewriterEnabledSounds))
+		return;
+	clientActive_t *cl = CL_GetLocalClientGlobals(localClientNum);
+	const int typingTime = cl->serverTime - line->typingStartTime;
+	const int lastSoundTime = line->lastTypingSoundTime - line->typingStartTime;
+	const int printCnt = PrintableCharsCount(msgwnd, line);
+	const int typewriterPrintSpeed = Dvar_GetInt(con_typewriterPrintSpeed);
+	const int printTime = typewriterPrintSpeed * printCnt;
+	int soundTime = Dvar_GetInt(con_typewriterDecayStartTime);
+	if (soundTime < printTime)
+		soundTime = printTime;
+	if (typingTime > soundTime || typingTime > printTime ||
+	    lastSoundTime >= typingTime / typewriterPrintSpeed * typewriterPrintSpeed)
+		return;
+	SndEntHandle ent;
+	ent.handle = ((localClientNum & 3) << 17) | 0x80FFF;
+	SND_Play("uin_typewriter", 0, 1.0f, ent, 0, 0, false);
+	line->lastTypingSoundTime = cl->serverTime;
+}
+
+// 004F77D0  client/cl_console.cpp:2778
+// Drops a window's oldest lines whose messages have ended.
+void Con_CullFinishedLines(int serverTime, MessageWindow *msgwnd)
+{
+	assert_at(2787, msgwnd);
+	assert_at(2788, msgwnd->lineCount > 0);
+	while (msgwnd->activeLineCount)
+	{
+		const MessageLine *line = &msgwnd->lines[msgwnd->firstLineIndex];
+		assertftext_at(2794, (unsigned)line->messageIndex < (unsigned)msgwnd->lineCount,
+		               "unsigned)(line->messageIndex) < (unsigned)(msgwnd->lineCount",
+		               "line->messageIndex doesn't index msgwnd->lineCount\n\t%i not in [0, %i)", line->messageIndex,
+		               msgwnd->lineCount);
+		if (serverTime - msgwnd->messages[line->messageIndex].endTime < 0)
+			return;
+		Con_FreeFirstMessageWindowLine(msgwnd);
+	}
+}
+
+// 004F7900  client/cl_console.cpp:2805
+// A message's opacity: fading out over the window's fadeOut before it ends, and in over its fadeIn after it starts
+// (or, scrolling into place, over the end of the scroll time; hidden before that).
+float Con_GetMessageAlpha(Message *message, MessageWindow *msgwnd, int serverTime, bool scrollsIntoPlace)
+{
+	float curalpha = 1.0f;
+	assert_at(2813, message);
+	assert_at(2814, msgwnd);
+	if (message->endTime - serverTime < msgwnd->fadeOut)
+	{
+		assertf_at(2821, (msgwnd->fadeOut > 0), "(msgwnd->fadeOut) = %i", msgwnd->fadeOut);
+		curalpha = (float)(message->endTime - serverTime) / (float)msgwnd->fadeOut;
+	}
+	int fadeTime;
+	if (scrollsIntoPlace && msgwnd->scrollTime > msgwnd->fadeIn)
+	{
+		const int age = serverTime - message->startTime;
+		if (age >= msgwnd->scrollTime)
+			return -curalpha >= 0.0f ? 0.0f : curalpha;
+		if (age <= msgwnd->scrollTime - msgwnd->fadeIn)
+			return 0.0f;
+		assertf_at(2833, (msgwnd->fadeIn > 0), "(msgwnd->fadeIn) = %i", msgwnd->fadeIn);
+		fadeTime = msgwnd->fadeIn - message->startTime - msgwnd->scrollTime + serverTime;
+	}
+	else
+	{
+		if (!msgwnd->fadeIn || serverTime - message->startTime >= msgwnd->fadeIn)
+			return -curalpha >= 0.0f ? 0.0f : curalpha;
+		fadeTime = serverTime - message->startTime;
+	}
+	curalpha = (float)fadeTime / (float)msgwnd->fadeIn * curalpha;
+	if (-curalpha >= 0.0f)
+		curalpha = 0.0f;
+	return curalpha;
 }
 
 // 004F86E0  client/cl_console.cpp:3186

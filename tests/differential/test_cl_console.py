@@ -1015,3 +1015,54 @@ CASES += [
     {"name": "Con_UpdateNotifyLine", "ret": "void", "builds": SERVER, "fakes": NOTIFY_FAKES, "observe": NOTIFY_SEEN,
      "inputs": notify_inputs(200, 1140, lambda r: [0, r.choice([0, 2, 7]), r.choice([0, 1]), r.choice([0, 1])])},
 ]
+
+
+# --- HUD timing: lines culled when their message ends, a message's opacity (fading out, fading in, scrolling into
+# place), and the typewriter clicks (the print speed is never 0 here: the original then divides by zero, B0084).
+SOUNDS_ON = 0x079EF0C8
+H = {}
+HUD_FAKES = dict(NOTIFY_FAKES, **{"Dvar_GetBool": lambda mu: H["sounds"], "SND_Play": lambda mu: None})
+HUD_SEEN = dict(NOTIFY_SEEN, **{"SND_Play": "sifixxb", "Dvar_GetBool": "i"})
+MESSAGE_SLOT = OBJECTS + 0x61000
+
+
+def hud_inputs(n, seed, args):
+    r = random.Random(seed)
+    out = []
+    for _ in range(n):
+        base = notify_state(r)
+        q = {"sounds": r.choice([0, 1]), "start": r.choice([0, 1000, 99000, 100500]),
+             "end": r.choice([0, 1000, 99900, 100100, 105000]), "fadeIn": r.choice([0, 100, 400]),
+             "fadeOut": r.choice([1, 300, 1000]), "scroll": r.choice([0, 200, 600]),
+             "typing": r.choice([90000, 99990, 100000, 100100]), "lastSound": r.choice([0, 99000, 99950, 100000]),
+             "speed": r.choice([30, 50, 1])}
+        a = args(r)
+
+        def setup(w, base=base, q=q):
+            base(w)
+            H.clear()
+            H.update(q)
+            N["ints"][PRINT_SPEED] = q["speed"]
+            T["ints"][PRINT_SPEED] = q["speed"]
+            w.write(MESSAGE_SLOT, struct.pack("<ii", q["start"], q["end"]))
+            w.write(WINDOWS["minicon"] + 0x18, struct.pack("<iii", q["scroll"], q["fadeIn"], q["fadeOut"]))
+            w.write(WINDOW_DATA + 0x8000 + 0xC, struct.pack("<ii", q["typing"], q["lastSound"]))
+            w.write(CLIENT_ACTIVE + 0x2AA4, struct.pack("<i", 100000))
+        out.append({"args": a, "setup": setup})
+    return out
+
+
+def float_bits(f):
+    return struct.unpack("<I", struct.pack("<f", f))[0]
+
+
+CASES += [
+    {"name": "Con_CullFinishedLines", "ret": "void", "builds": SERVER, "fakes": HUD_FAKES, "observe": HUD_SEEN,
+     "inputs": hud_inputs(300, 2778, lambda r: [r.choice([0, 5000, 100000, 200000]), any_window(r)])},
+    {"name": "Con_GetMessageAlpha", "ret": "float", "builds": SERVER, "fakes": HUD_FAKES, "observe": HUD_SEEN,
+     "inputs": hud_inputs(500, 2805, lambda r: [MESSAGE_SLOT, WINDOWS["minicon"],
+                                                r.choice([0, 1000, 99000, 99800, 100000, 100050, 104900]),
+                                                r.choice([0, 1])])},
+    {"name": "TypewriterSounds", "ret": "void", "builds": SERVER, "fakes": HUD_FAKES, "observe": HUD_SEEN,
+     "inputs": hud_inputs(400, 2629, lambda r: [0, WINDOWS["console"], WINDOW_DATA + 0x8000])},
+]
