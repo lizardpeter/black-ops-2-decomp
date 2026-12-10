@@ -43,6 +43,9 @@ void ScrPlace_ApplyRect(const ScreenPlacement *scrPlace, float *x, float *y, flo
 extern float cg_hudSplitscreenScale;  // client/screen_placement.cpp
 
 float ScrPlace_HiResGetScaleX();
+float ScrPlace_ApplyX(const ScreenPlacement *scrPlace, float x, int horzAlign);
+float ScrPlace_ApplyY(const ScreenPlacement *scrPlace, float y, int vertAlign);
+extern ScreenPlacement scrPlaceFullUnsafe;  // client/screen_placement.cpp
 float ScrPlace_HiResGetScaleY();
 float ScrPlace_RealFromVirtual_Height(const ScreenPlacement *scrPlace, float height);
 

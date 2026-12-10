@@ -49,6 +49,7 @@ const Glyph *R_GetCharacterGlyph(Font_s *font, unsigned int letter);
 Font_s *R_RegisterFont_FastFile(const char *fontName, int imageTrack);
 Font_s *R_RegisterFont(const char *name, int imageTrack);
 int R_TextWidth(LocalClientNum_t localClientNum, const char *text, int maxChars, Font_s *font);
+int R_TextHeight(Font_s *font);
 
 // gfx_d3d/r_fonticon.cpp
 void R_GetFontIconEntryInfo(LocalClientNum_t localClientNum, char *iconName, int fontHeight, Material **material,

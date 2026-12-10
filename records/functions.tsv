@@ -952,3 +952,9 @@ CoDMPServer_PC	004F8BB0	matches	src/client/cl_console.cpp	Con_PageDown; tests/di
 CoDMPServer_PC	004F8BD0	matches	src/client/cl_console.cpp	Con_Top; tests/differential/test_cl_console.py
 CoDMPServer_PC	004F8BF0	matches	src/client/cl_console.cpp	Con_Bottom; tests/differential/test_cl_console.py
 CoDMPServer_PC	004F8CB0	matches	src/client/cl_console.cpp	Con_IsActive; tests/differential/test_cl_console.py
+CoDMPServer_PC	004F8DC0	matches	src/client/cl_console.cpp	Con_ToggleConsole; tests/differential/test_cl_console.py
+CoDMPServer_PC	004F3F50	matches	src/client/cl_console.cpp	Con_CheckResize; tests/differential/test_cl_console.py
+CoDMPServer_PC	004F86E0	matches	src/client/cl_console.cpp	Con_ToggleConsoleOutput; tests/differential/test_cl_console.py
+CoDMPServer_PC	004FA210	matches	src/client/cl_console.cpp	Con_DrawSolidConsole; tests/differential/test_cl_console.py
+CoDMPServer_PC	004FA290	matches	src/client/cl_console.cpp	Con_DrawConsole; tests/differential/test_cl_console.py
+CoDMPServer_PC	004F8C00	matches	src/client/cl_console.cpp	Con_Close; tests/differential/test_cl_console.py

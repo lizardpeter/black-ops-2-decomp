@@ -11,9 +11,13 @@
 #include "qcommon/qcommon.h"
 #include "universal/dvar.h"
 #include "universal/q_shared.h"
+#include "universal/win_common.h"
+#include "gfx_d3d/r_font.h"
+#include "ui/ui.h"
 #include "t6_static.h"
 
 #include <ctype.h>
+#include <math.h>
 #include <string.h>
 
 int SEH_PrintStrlen(const char *string);         // stringed/stringed_hooks.cpp
@@ -35,6 +39,51 @@ bool Con_IsAutoCompleteMatch(const char *query, const char *matchToText, int mat
 bool Con_HasTooManyMatchesToShow();
 bool Con_IsDvarCommand(const char *cmd);
 bool Con_IsActive(LocalClientNum_t localClientNum);
+void Con_ClearNotify(LocalClientNum_t localClientNum);
+void Con_ClearMessageWindow(MessageWindow *msgwnd);  // the window in ESI (link-time code generation)
+void Con_UpdateNotifyLine(LocalClientNum_t localClientNum, int channel, bool lineFeed, int flags);  // flags in ESI
+void Con_DrawInput(LocalClientNum_t localClientNum);
+void Con_DrawOuputWindow();
+void Con_CheckResize();
+void Con_DrawSolidConsole(LocalClientNum_t localClientNum);
+
+// 004F8DC0  client/cl_console.cpp:213
+// Opens or closes the console (the console key): a fresh line at the console's size, no completion shown, the
+// output hidden until toggled.
+void Con_ToggleConsole()
+{
+	Field_Clear(&g_consoleField);
+	Con_CancelAutoComplete();
+	g_consoleField.widthInPixels = g_console_field_width;
+	clientUIActives[0].keyCatchers ^= KEYCATCH_CONSOLE;
+	g_consoleField.charHeight = g_console_char_height;
+	g_consoleField.fixedSize = 1;
+	con.outputVisible = false;
+}
+
+// 004F3F50  client/cl_console.cpp:566
+// The console's screen rectangle (4 virtual pixels in from the edges, floored) and, with its font loaded, how many
+// output lines and pixels across fit in it (room for the input line, the borders and the scroll bar kept).
+void Con_CheckResize()
+{
+	con.screenMin.v[0] = (float)floor(ScrPlace_ApplyX(&scrPlaceFullUnsafe, 4.0f, 1));
+	con.screenMin.v[1] = (float)floor(ScrPlace_ApplyY(&scrPlaceFullUnsafe, 4.0f, 1));
+	con.screenMax.v[0] = (float)floor(ScrPlace_ApplyX(&scrPlaceFullUnsafe, -4.0f, 3));
+	con.screenMax.v[1] = (float)floor(ScrPlace_ApplyY(&scrPlaceFullUnsafe, -4.0f, 3));
+	if (!cls.consoleFont)
+	{
+		con.fontHeight = 0;
+		con.visibleLineCount = 0;
+		con.visiblePixelWidth = 0;
+		return;
+	}
+	con.fontHeight = R_TextHeight(cls.consoleFont);
+	assert_at(584, con.fontHeight > 0);
+	const int visibleLineCount =
+		(int)(con.screenMax.v[1] - con.screenMin.v[1] - (float)(con.fontHeight * 2) - 24.0f) / con.fontHeight;
+	con.visiblePixelWidth = (int)(con.screenMax.v[0] - con.screenMin.v[0] - 10.0f - 18.0f);
+	con.visibleLineCount = visibleLineCount;
+}
 
 // 004F5900  client/cl_console.cpp:1778
 // The longest start the strings beginning with the prefix share (case-insensitively for the prefix, exactly after
@@ -193,6 +242,45 @@ bool Con_CommitToAutoComplete()
 	return true;
 }
 
+// 004F86E0  client/cl_console.cpp:3186
+void Con_ToggleConsoleOutput()
+{
+	con.outputVisible = !con.outputVisible;
+}
+
+// 004FA210  client/cl_console.cpp:3306 (localClientNum in EDI: link-time code generation)
+// The open console: a line still being printed is finished first (so the output scrolls on with it if it was at
+// the bottom); the output window when shown, then the input line. The output hides once the console has closed.
+void Con_DrawSolidConsole(LocalClientNum_t localClientNum)
+{
+	Sys_EnterCriticalSection(CRITSECT_CONSOLE);
+	if (con.lineOffset)
+	{
+		Con_UpdateNotifyLine(localClientNum, con.prevChannel, true, 0);
+		con.lineOffset = 0;
+		if (con.displayLineOffset == con.consoleWindow.activeLineCount - 1)
+			++con.displayLineOffset;
+	}
+	Sys_LeaveCriticalSection(CRITSECT_CONSOLE);
+	if (!Key_IsCatcherActive(localClientNum, KEYCATCH_CONSOLE))
+	{
+		con.outputVisible = false;
+		Con_DrawInput(localClientNum);
+		return;
+	}
+	if (con.outputVisible)
+		Con_DrawOuputWindow();
+	Con_DrawInput(localClientNum);
+}
+
+// 004FA290  client/cl_console.cpp:3336
+void Con_DrawConsole(LocalClientNum_t localClientNum)
+{
+	Con_CheckResize();
+	if (Key_IsCatcherActive(localClientNum, KEYCATCH_CONSOLE))
+		Con_DrawSolidConsole(localClientNum);
+}
+
 // 004F8B80  client/cl_console.cpp:3346
 // Scrolls the output back two lines, no further than a full window from the top.
 void Con_PageUp()
@@ -225,6 +313,24 @@ void Con_Top()
 void Con_Bottom()
 {
 	con.displayLineOffset = con.consoleWindow.activeLineCount;
+}
+
+// 004F8C00  client/cl_console.cpp:3372
+// Closes the console if it is open: a fresh line, no completion, and the HUD's notify lines, mini console and
+// errors cleared.
+void Con_Close(LocalClientNum_t localClientNum)
+{
+	// client/client.h:773's range check, then the client's flags read by index
+	assertf_in("c:\\t6\\code\\src\\client_mp\\../client/client.h", 773,
+	           (localClientNum >= 0 && localClientNum < 1), "(localClientNum) = %i", localClientNum);
+	if (!(clientUIActives[localClientNum].flags & 2))
+		return;
+	Field_Clear(&g_consoleField);
+	Con_CancelAutoComplete();
+	Con_ClearNotify(localClientNum);
+	Con_ClearMessageWindow(&con.messageBuffer[localClientNum].miniconWindow);
+	Con_ClearMessageWindow(&con.messageBuffer[localClientNum].errorWindow);
+	clientUIActives[0].keyCatchers &= ~KEYCATCH_CONSOLE;
 }
 
 // 004F8CB0  client/cl_console.cpp:3390

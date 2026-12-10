@@ -142,3 +142,77 @@ CASES = [
      "inputs": [paging(random.Random(300 + i)) for i in range(20)]},
     {"name": "Con_IsActive", "ret": "bool", "builds": SERVER, "inputs": catcher_inputs()},
 ]
+
+
+# --- toggling, resizing, closing and the console's draw entry points. The screen rectangle comes from the original
+# ScrPlace_ApplyX/Y over a scrPlaceFullUnsafe set per case; the font's height (0 and below fire the assert, which
+# is ignored; not 0, which then divides by zero in the original too) comes from the case; drawing the output and input lines, and finishing a pending line, are observed.
+CLS, SCR_FULL_UNSAFE = 0x01237598, 0x0132FFD8
+FIELD_WIDTH, CHAR_HEIGHT = 0x00D97038, 0x00D9703C
+LINE_OFFSET, PREV_CHANNEL, OUTPUT_VISIBLE = 0x10238, 0x10240, 0x10244
+D = {}
+DRAW_FAKES = dict(FAKES, **{
+    "R_TextHeight": lambda mu: D["fontHeight"], "Assert_MyHandler": lambda mu: 1,
+    "Con_UpdateNotifyLine": lambda mu: None, "Con_DrawInput": lambda mu: None,
+    "Con_DrawOuputWindow": lambda mu: None, "Sys_EnterCriticalSection": lambda mu: None,
+    "Sys_LeaveCriticalSection": lambda mu: None})
+DRAW_SEEN = dict(SEEN, **{
+    "R_TextHeight": "i", "Assert_MyHandler": "siiss", "Con_UpdateNotifyLine": "iib", "Con_DrawInput": "i",
+    "Con_DrawOuputWindow": "", "Sys_EnterCriticalSection": "i", "Sys_LeaveCriticalSection": "i"})
+
+
+def draw_setup(r):
+    p = {"font": r.choice([0, 0x00C0F000, 0x00C0F000]), "fontHeight": r.choice([16, 12, 7, 1, -3]),
+         "catchers": r.choice([0, 1, 9, 2]), "flags": r.choice([0, 2, 3, 1]), "visible": r.choice([0, 1]),
+         "lineOffset": r.choice([0, 0, 5]), "channel": r.choice([0, 2, 7]), "active": r.choice([0, 5, 300]),
+         "scale": r.choice([1.0, 1.5, 0.75, 2.25]), "w": r.choice([640.0, 1920.0, 1279.0]),
+         "h": r.choice([480.0, 1080.0, 719.0]), "fieldWidth": r.choice([612, 300]),
+         "charHeight": r.choice([12.0, 16.0]), "matchIndex": r.choice([-1, 0, 2])}
+    p["offset"] = r.choice([p["active"], p["active"] - 1, 0])
+
+    def setup(w):
+        D.clear()
+        D.update(p)
+        F.clear()
+        F.update(prefixOnly=0)
+        w.write(CLS + 0x89B0, struct.pack("<I", p["font"]))
+        place = [0.0] * 31
+        place[0], place[1] = p["scale"], p["scale"]                       # scaleVirtualToReal
+        place[2], place[3] = p["scale"], p["scale"]                       # scaleVirtualToFull
+        place[4], place[5] = 1 / p["scale"], 1 / p["scale"]               # scaleRealToVirtual
+        place[14], place[15] = 0.0, 0.0                                   # realViewportBase
+        place[16], place[17] = p["w"], p["h"]                             # realViewportSize
+        place[18], place[19] = p["w"] / 2, p["h"] / 2                     # realViewportMid
+        place[20], place[21], place[22], place[23] = 0.0, 0.0, p["w"], p["h"]  # realViewable
+        place[30] = 1.0
+        w.write(SCR_FULL_UNSAFE, struct.pack("<31f", *place))
+        w.write(CLIENT_UI, struct.pack("<ii", p["flags"], p["catchers"]))
+        w.write(CON + OUTPUT_VISIBLE, bytes([p["visible"]]))
+        w.write(CON + LINE_OFFSET, struct.pack("<I", p["lineOffset"]))
+        w.write(CON + PREV_CHANNEL, struct.pack("<i", p["channel"]))
+        w.write(CON + WINDOW_ACTIVE, struct.pack("<i", p["active"]))
+        w.write(CON + DISPLAY_OFFSET, struct.pack("<i", p["offset"]))
+        w.write(FIELD_WIDTH, struct.pack("<i", p["fieldWidth"]))
+        w.write(CHAR_HEIGHT, struct.pack("<f", p["charHeight"]))
+        w.write(CONSOLE_FIELD, field_bytes("map mp_raid"))
+        w.write(GLOB, b"choice".ljust(64, b"\0") + struct.pack("<ii", p["matchIndex"], 3))
+    return setup
+
+
+def draw_inputs(n, seed, args=lambda r: []):
+    r = random.Random(seed)
+    return [{"args": args(r), "setup": draw_setup(r)} for _ in range(n)]
+
+
+CASES += [
+    {"name": "Con_ToggleConsole", "ret": "void", "builds": SERVER, "inputs": draw_inputs(40, 213)},
+    {"name": "Con_CheckResize", "ret": "void", "builds": SERVER, "fakes": DRAW_FAKES, "observe": DRAW_SEEN,
+     "inputs": draw_inputs(200, 566)},
+    {"name": "Con_ToggleConsoleOutput", "ret": "void", "builds": SERVER, "inputs": draw_inputs(10, 3186)},
+    {"name": "Con_DrawSolidConsole", "ret": "void", "builds": SERVER, "fakes": DRAW_FAKES, "observe": DRAW_SEEN,
+     "inputs": draw_inputs(150, 3306, args=lambda r: [0])},
+    {"name": "Con_DrawConsole", "ret": "void", "builds": SERVER, "fakes": DRAW_FAKES, "observe": DRAW_SEEN,
+     "inputs": draw_inputs(150, 3336, args=lambda r: [0])},
+    {"name": "Con_Close", "ret": "void", "builds": SERVER, "fakes": DRAW_FAKES, "observe": DRAW_SEEN,
+     "inputs": draw_inputs(100, 3372, args=lambda r: [0])},
+]
