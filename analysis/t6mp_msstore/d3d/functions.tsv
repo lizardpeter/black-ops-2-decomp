@@ -65,7 +65,7 @@ function	name	source	status	sites	unclassified	methods
 140738B30	Load_VertexBuffer	gfx_d3d/r_buffers.cpp	matches	1	0	Device::CreateBuffer
 140738C00	R_InitDynamicVertexBufferState	gfx_d3d/r_buffers.cpp	matches	1	0	Device::CreateBuffer
 140738D30	R_ShutdownSkinnedVertexBuffers	gfx_d3d/r_buffers.cpp	matches	1	0	IUnknown::Release
-140738DA0	store_140738DA0	gfx_d3d/r_init.cpp	located	2	0	Device::CreateBufferx2
+140738DA0	R_CreateParticleCloudBuffer	gfx_d3d/r_buffers.cpp	matches	2	0	Device::CreateBufferx2
 14073B6B0	Image_Release	gfx_d3d/r_image.cpp	matches	1	0	IUnknown::Release
 14073B7D0	Image_Create2DTexture_PC	gfx_d3d/r_image.cpp	matches	3	0	Device::CreateShaderResourceView Device::CreateTexture2D IUnknown::Release
 14073B990	Image_Create3DTexture_PC	gfx_d3d/r_image.cpp	matches	3	0	Device::CreateShaderResourceView Device::CreateTexture3D IUnknown::Release

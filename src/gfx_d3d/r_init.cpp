@@ -204,7 +204,7 @@ extern "C" void Store_ImageSetup(GfxImage *image,int width,int height,int depth,
 void R_InitDynamicVertexBufferState(GfxVertexBufferState *state,int bytes);
 void R_InitRenderTargets();
 void store_1407405B0();
-void store_140738DA0();
+void R_CreateParticleCloudBuffer();
 unsigned short store_140740BE0(int localClientNum,const float *position,bool isWorldPos,float depthBias);
 void store_140724F40();
 extern GfxIndexBufferState store_dynamicIndexBufferPool[2];
@@ -268,7 +268,7 @@ bool R_CreateForInitOrReset()
         }
     }
     if(!g_allocateMinimalResources){
-        store_140738DA0();
+        R_CreateParticleCloudBuffer();
     }
     // the fences: event queries (ID3D11Device::CreateQuery, slot 24)
     typedef HRESULT(WINAPI *CreateQueryFn)(ID3D11Device *,const D3D11_QUERY_DESC *,ID3D11Query **);

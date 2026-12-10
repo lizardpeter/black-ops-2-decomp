@@ -18,8 +18,8 @@ The result is generated into `analysis/t6mp_msstore/d3d/` (`calls.tsv`, `functio
 
 Measured on `t6mp_msstore`:
 
-- **611 call sites in 146 functions.** 115 of the functions are reconstructed in `src/` and verified against the
-  original; 31 are not yet (listed in `functions.tsv` with status `located`).
+- **611 call sites in 146 functions.** 116 of the functions are reconstructed in `src/` and verified against the
+  original; 30 are not yet (listed in `functions.tsv` with status `located`).
 - 117 sites have a receiver the tool can't classify by itself (a view or resource fetched through a local): they are
   listed with `slot<n>` for review, not guessed. Nearly all are in reconstructed functions, whose source names the call.
 - Outside the renderer's own object files (`140710000`-`140780000`) the callers are: four functions at `1404B0E60`-
@@ -173,9 +173,10 @@ extraction and the test take any zone list; `tools/shaders/extract.py`). Those a
    `1407203B0` (device creation's caller: the deferred contexts, the initial state, the window list) and
    R_CreateForInitOrReset `14071EA30` (what is created with the device: render targets, the streaming scratch
    images, the model-lighting image and its staging textures, the dynamic vertex and index buffers, the fences, the
-   occlusion queries). Their callees still to identify and reconstruct: `1407405B0`, `140738DA0` (two buffers),
-   `140740BE0`, `140724F40`, `1407206E0`, `14070C5A0`, `14071E6E0`. Next, the ones every frame needs: `140718370`
-   (the command-list flush), R_InitRenderTargets, R_CheckAndApplyVidRestart, R_DrawSurfsDepthOnly, `140740270`, the
+   occlusion queries), and R_CreateParticleCloudBuffer `140738DA0` (the particle cloud's 1024 quads, built with
+   rand()). Callees still to identify and reconstruct: `1407405B0`, `140740BE0`, `140724F40`, `1407206E0`,
+   `14070C5A0`, `14071E6E0`. Next, the ones every frame needs: `140718370` (the scene's draw orchestrator, 4126
+   bytes, seven ExecuteCommandList calls), R_InitRenderTargets, R_CheckAndApplyVidRestart, R_DrawSurfsDepthOnly, `140740270`, the
    clears at `14075BE80`-`140760FA0`; then identify and reconstruct the callers outside the renderer's files.
 3. **Device layer** (`enhanced/gfx_vk/`): loader, instance, device, swapchain on the game's window, memory, images,
    buffers, command contexts, the pipeline cache. Tested on lavapipe, built for Windows by CI.

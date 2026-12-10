@@ -4941,14 +4941,69 @@ CASES.extend([
                "Com_sprintf": lambda mu: None, "Image_Register": _create_next_image,
                "R_InitRenderBuffers": lambda mu: None, "Image_AllocProg": lambda mu: CREATE_IMAGES + 0x40 * 32,
                "Store_ImageSetup": lambda mu: None, "R_InitDynamicVertexBufferState": lambda mu: None,
-               "store_140738DA0": lambda mu: None, "store_140740BE0": lambda mu: 0x1234,
+               "R_CreateParticleCloudBuffer": lambda mu: None, "store_140740BE0": lambda mu: 0x1234,
                "RB_AllocSunFlareQueries": lambda mu: None, "store_140724F40": lambda mu: None},
      "observe": {"R_InitRenderTargets": "", "store_1407405B0": "", "Com_sprintf": "xissi", "Image_Register": "xi",
                  "R_InitRenderBuffers": "", "Image_AllocProg": "ibb", "Store_ImageSetup": "qiiiiiq",
-                 "R_InitDynamicVertexBufferState": "qi", "store_140738DA0": "", "store_140740BE0": "ixbf",
+                 "R_InitDynamicVertexBufferState": "qi", "R_CreateParticleCloudBuffer": "", "store_140740BE0": "ixbf",
                  "RB_AllocSunFlareQueries": "q", "store_140724F40": ""},
      "inputs": [{"args": [], "setup": create_for_init_setup(**kw)}
                 for kw in ({}, {"minimal": True}, {"fail_at": 0}, {"fail_at": 5}, {"fail_at": 9}, {"fail_at": 88},
                            {"fail_at": 91}, {"views": 0}, {"views": 1, "load": False}, {"load": None},
                            {"load_type": 8}, {"load_type": 8, "load_text": b"0"}, {"minimal": True, "fail_at": 8})]},
+])
+
+
+# ---- gfx_d3d/r_buffers.cpp: R_CreateParticleCloudBuffer (140738DA0) --------------------------------------------------
+CLOUD_RAND_STATE = B11_BASE + 0x7A00   # the modelled rand()'s seed, then its mode and constant
+CLOUD_DIGESTS = B11_BASE + 0x7A40      # sha256 of each buffer's initial data, written by the modelled CreateBuffer
+
+
+def _cloud_rand(m, mu):
+    """The CRT's rand() (seed * 214013 + 2531011, bits 16-30), or a constant: 16384 is the centre of the unit disc
+    (the division by zero), 16385 / 16383 just beside it (a scale far above the clamp)."""
+    seed, constant = struct.unpack("<Ii", bytes(mu.mem_read(CLOUD_RAND_STATE, 8)))
+    if constant >= 0:
+        mu.reg_write(X.UC_X86_REG_RAX, constant)
+        return
+    seed = (seed * 214013 + 2531011) & 0xFFFFFFFF
+    mu.mem_write(CLOUD_RAND_STATE, struct.pack("<I", seed))
+    mu.reg_write(X.UC_X86_REG_RAX, (seed >> 16) & 0x7FFF)
+
+
+def _cloud_logf(m, mu):
+    import math
+    x = struct.unpack("<f", struct.pack("<I", mu.reg_read(X.UC_X86_REG_XMM0) & 0xFFFFFFFF))[0]
+    r = float("-inf") if x == 0 else float("nan") if x < 0 or x != x else math.log(x)
+    mu.reg_write(X.UC_X86_REG_XMM0, struct.unpack("<I", struct.pack("<f", r))[0])
+
+
+def cloud_setup(seed=1, constant=-1):
+    def setup(w):
+        import hashlib
+        model = ComModel(PIPE_SIGS, dumps=PIPE_DUMPS)
+        model.install(w.m)
+        created = {"n": 0}
+
+        def create_buffer(call):
+            size = struct.unpack("<I", bytes(call.mu.mem_read(call.arg(0), 4)))[0]
+            data = struct.unpack("<Q", bytes(call.mu.mem_read(call.arg(1), 8)))[0]
+            call.write(CLOUD_DIGESTS + 0x20 * created["n"], hashlib.sha256(bytes(call.mu.mem_read(data, size))).digest())
+            created["n"] += 1
+            call.out_object(2, "ID3D11Resource")
+            return 0
+        model.results[("ID3D11Device", 3 * 8)] = create_buffer
+        w.write(DX_VA + 0x8, struct.pack("<Q", model.new("ID3D11Device")))
+        w.write(RETRY_VA, struct.pack("<i", 0))
+        w.write(CLOUD_RAND_STATE, struct.pack("<Ii", seed, constant))
+    return setup
+
+
+CASES.extend([
+    {"name": "R_CreateParticleCloudBuffer", "ret": "void", "builds": STORE,
+     "imports": {"api-ms-win-crt-utility-l1-1-0.dll!rand": (_cloud_rand, 0),
+                 "api-ms-win-crt-math-l1-1-0.dll!logf": (_cloud_logf, 1)},
+     "inputs": [{"args": [], "setup": cloud_setup(**kw)}
+                for kw in ({}, {"seed": 0x1234567}, {"constant": 16384}, {"constant": 16385}, {"constant": 16383},
+                           {"constant": 8000})]},
 ])

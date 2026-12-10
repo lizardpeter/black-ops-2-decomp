@@ -5,6 +5,7 @@
 #include <cstdlib>
 #include <csetjmp>
 extern "C" {GfxVertexBufferState store_skinnedVertexPool[2];}
+extern "C" {ID3D11Buffer *store_particleCloudVertexBuffer,*store_particleCloudIndexBuffer;}  // R_CreateParticleCloudBuffer is in the file, not replayed here
 extern "C" { int alwaysfails; }
 static void *ds[4],*rs[3];static void **dev=ds,**res=rs;
 ID3D11Device *device=reinterpret_cast<ID3D11Device *>(&dev);

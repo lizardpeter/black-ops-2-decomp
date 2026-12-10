@@ -8,6 +8,7 @@ extern "C" {
 #endif
 
 int atoi(const char *str);
+int rand(void);
 double atof(const char *str);
 __int64 _atoi64(const char *str);
 void *malloc(__SIZE_TYPE__ size);
