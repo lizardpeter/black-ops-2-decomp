@@ -15,6 +15,8 @@ name, base_name, sky, bounds, sun {name, dir, color}, lightmaps [{primary, secon
 reflection_probes [{origin, image}], brush_models [{bounds, surface_count, first_surface}],
 static_models [{model, origin, axis [3][3], scale, cull_dist, flags, reflection_probe, primary_light}],
 primary_lights [{type, color, dir, origin, radius, cos_half_fov_outer, cos_half_fov_inner, exponent, def, ...}],
+light_grid {sun_primary_light, offset, row_axis, col_axis, mins, maxs, entry_count, color_count,
+            points [{pos, origin, entry, coeffs, primary_light, visibility}], coeffs [[9][3]]},
 surfaces [{material, lightmap, reflection_probe, primary_light, flags, bounds, world_vert_format,
            vertex_offsets [vd0, vd1], vertex_count, triangles [[a, b, c]], vertices [...]}]
 ```
@@ -105,8 +107,31 @@ R_DrawStaticModelSurf 1407756A0). The axes are orthonormal (checked). `cull_dist
   `cos_half_fov_outer` < `cos_half_fov_inner` (CG_PrimaryLight, server 00445280, asserts it); `def` names
   the light definition (attenuation and cookie images). mp_hijacked has 22 (20 spots), mp_raid 6.
 
+## Light grid
+
+`GfxWorld.lightGrid` holds the probes that light what has no lightmap (models, characters, effects). Grid points
+are 32 units apart in x and y and 64 in z: point (x, y, z) is at (32x − 131072, 32y − 131072, 64z − 131072 +
+offset) (R_LightGridLookup, server 00A710B0, which also weights the eight corners trilinearly; R_ShowGridCorner
+00A6F5F0; `offset` is the map's `lightgridoffset` key, clamped to ±64 by R_LoadLightGridHeader). Only points near
+the playable space have an entry. They are stored by rows along `rowAxis` (`rowDataStart[row − mins[rowAxis]]`, ×4,
+into `rawRowData`; 0xFFFF for an empty row). A row is `colStart`, `colCount`, `zStart`, `zCount` (u16), `firstEntry`
+(u32), then blocks: a column count and an entries-per-column count, and when that is not 0 the block's first z
+(one byte, two when the row's `zCount` is over 255). Entries are numbered in that order
+(R_GetLightGridSampleEntryQuad 00A70B20; `points` lists them). On every map checked, the rows give each entry
+exactly once, at distinct points inside `mins`/`maxs` (98,183 on mp_hijacked, 47,762 on mp_raid, 44,543 on
+mp_carrier, 111,185 on mp_dockside).
+
+An entry (`GfxLightGridEntry`) names its coefficients, its primary light and the sun's visibility there (0–255).
+The Store maps store coefficients, not colours (`colorCount` 0, `coeffCount` 65,536): nine RGB terms as u16, each
+decoded as u16 / 65535 × 32 − 16 (R_DecodeLightGridCoeffsWeighted 00A6EF30). The light arriving from direction
+d = (x, y, z) is max(0, c0 + c1 x + c2 y + c3 z + c4 xz + c5 yz + c6 xy + c7 (3z² − 1) + c8 (x² − y²))
+(R_CalculateLightGridColorFromCoeffs 00A6EE90); the game evaluates it along its basis directions to fill the
+models' lighting volume. Evaluated straight up over mp_raid it gives sky-blue light outdoors, darker warm interiors
+and pools under the lamps.
+
 ## Left
 
-- The light grid (`GfxLightGrid`: the models' ambient lighting), the sun and fog settings in full.
+- The sky grid volumes (`skyGridVolumes`, none on the maps checked), the light region and hero lights, the sun and
+  fog settings in full.
 - Where the `*` images' pixels (lightmaps, reflection probes) come from.
 - The cell/portal visibility data (`cells`, `dpvsPlanes`), which a renderer with its own culling doesn't need.

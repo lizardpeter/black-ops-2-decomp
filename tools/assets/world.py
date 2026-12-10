@@ -258,6 +258,64 @@ class World:
                 })
         return out
 
+    def light_grid(self):
+        """The light grid (GfxWorld.lightGrid): the probes that light models (and other things without lightmaps).
+
+        Grid points are 32 units apart in x and y and 64 in z: point (x, y, z) is at (32x - 131072, 32y - 131072,
+        64z - 131072 + offset) (R_LightGridLookup 00A710B0 and R_ShowGridCorner 00A6F5F0; offset is the map's
+        "lightgridoffset", clamped to [-64, 64] by R_LoadLightGridHeader). Only some points have an entry; they are
+        stored by rows along rowAxis, each row a run-length list of columns along colAxis, each column a run of z
+        (R_GetLightGridSampleEntryQuad 00A70B20, enumerated here in storage order). An entry names its SH
+        coefficients (coeffs, 9 x RGB), its primary light and the sun's visibility (0-255)."""
+        lg = self._at('GfxWorld', 'lightGrid', self.h)
+        u = lambda f: self._u('GfxLightGrid', f, lg)  # noqa: E731
+        mins = list(struct.unpack('<3H', self.v.rd(self._at('GfxLightGrid', 'mins', lg), 6)))
+        maxs = list(struct.unpack('<3H', self.v.rd(self._at('GfxLightGrid', 'maxs', lg), 6)))
+        offset = self._f(self._at('GfxLightGrid', 'offset', lg), 1)[0]
+        row_axis, col_axis = u('rowAxis'), u('colAxis')
+        n_entries, entries_p = u('entryCount'), u('entries')
+        raw = self.v.rd(u('rawRowData'), u('rawRowDataSize')) if u('rawRowData') else b''
+        starts = struct.unpack(f'<{maxs[row_axis] - mins[row_axis] + 1}H',
+                               self.v.rd(u('rowDataStart'), 2 * (maxs[row_axis] - mins[row_axis] + 1)))
+        ent = self.v.rd(entries_p, 4 * n_entries) if n_entries else b''
+        points = []
+        for r, start in enumerate(starts):
+            if start == 0xFFFF:
+                continue
+            o = 4 * start
+            col0, ncols, z0, nz, first = struct.unpack_from('<4HI', raw, o)
+            wide = nz > 0xFF               # a block's zStart takes two bytes when the row's z range needs them
+            o += 12
+            col, e = col0, first
+            while col < col0 + ncols:
+                run, count = raw[o], raw[o + 1]
+                if count:
+                    zs = struct.unpack_from('<H', raw, o + 2)[0] if wide else raw[o + 2]
+                    o += 4 if wide else 3
+                    for c in range(run):
+                        for k in range(count):
+                            pos = [0, 0, 0]
+                            pos[row_axis], pos[col_axis], pos[2] = mins[row_axis] + r, col + c, z0 + zs + k
+                            ci, light, vis = struct.unpack_from('<HBB', ent, 4 * e)
+                            points.append({'pos': pos, 'origin': [32.0 * pos[0] - 131072, 32.0 * pos[1] - 131072,
+                                                                  64.0 * pos[2] - 131072 + offset],
+                                           'entry': e, 'coeffs': ci, 'primary_light': light, 'visibility': vis})
+                            e += 1
+                else:
+                    o += 2
+                col += run
+        coeffs = []
+        cp = u('coeffs')
+        if cp:
+            raw_c = self.v.rd(cp, self._size('GfxCompressedLightGridCoeffs') * u('coeffCount'))
+            for i in range(u('coeffCount')):
+                vals = struct.unpack_from('<27H', raw_c, 54 * i)
+                # R_DecodeLightGridCoeffsWeighted 00A6EF30: u16 / 65535 * 32 - 16
+                coeffs.append([[vals[3 * k + c] / 65535.0 * 32.0 - 16.0 for c in range(3)] for k in range(9)])
+        return {'sun_primary_light': u('sunPrimaryLightIndex'), 'offset': offset, 'row_axis': row_axis,
+                'col_axis': col_axis, 'mins': mins, 'maxs': maxs, 'entry_count': n_entries,
+                'color_count': u('colorCount'), 'points': points, 'coeffs': coeffs}
+
     def read(self, vertices=False):
         bounds = self._f(self._at('GfxWorld', 'mins', self.h), 3), self._f(self._at('GfxWorld', 'maxs', self.h), 3)
         return {
@@ -271,6 +329,7 @@ class World:
             'brush_models': self.brush_models(),
             'static_models': self.static_models(),
             'primary_lights': self.primary_lights(),
+            'light_grid': self.light_grid(),
             'surfaces': [self.surface(i, vertices) for i in range(self.surface_count())],
         }
 
@@ -326,6 +385,18 @@ def check(w):
         if m['model'] is None:
             problems.append(('static model without model', k))
     stats['static_models'] = len(w.static_models())
+    g = w.light_grid()
+    if len(g['points']) != g['entry_count'] or [p['entry'] for p in g['points']] != list(range(g['entry_count'])):
+        problems.append(('light grid rows do not give every entry once, in order', (len(g['points']), g['entry_count'])))
+    if len({tuple(p['pos']) for p in g['points']}) != len(g['points']):
+        problems.append(('two light grid entries at one point', None))
+    if any(not (g['mins'][k] <= p['pos'][k] <= g['maxs'][k]) for p in g['points'] for k in range(3)):
+        problems.append(('light grid point outside mins/maxs', None))
+    if any(p['coeffs'] >= len(g['coeffs']) for p in g['points']):
+        problems.append(('light grid entry names coefficients past coeffCount', None))
+    if g['color_count']:
+        problems.append(('light grid has compressed colours (not seen in the Store zones)', g['color_count']))
+    stats['light_grid_points'] = len(g['points'])
     return problems, stats
 
 

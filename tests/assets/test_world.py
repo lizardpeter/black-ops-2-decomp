@@ -2,7 +2,8 @@
 """Every map's render geometry in the CI zones read by tools/assets/world.py must satisfy the rules in
 docs/assets/maps.md (world.check): each surface's vertices fit in vd0 and vd1, the vertices its triangles use lie
 in its bounds, normals decode to unit length with tangents perpendicular, binormal signs are +-1, lightmap UVs are
-in [0, 1], every vertex of vd0 belongs to a surface, and every static model has a model and orthonormal axes.
+in [0, 1], every vertex of vd0 belongs to a surface, every static model has a model and orthonormal axes, and the light grid's rows give every entry exactly once, at
+distinct points inside the grid, each naming coefficients that exist.
 
     python3 tests/assets/test_world.py <t6mp_msstore exe> <zone dir>
 
@@ -61,7 +62,8 @@ def main():
                 print(f'FAIL {path.name}: {w.name()}: {dict(collections.Counter(p[0] for p in problems))} '
                       f'{problems[:3]}')
             line = (f'{path.name}: {w.name()}: {stats["surfaces"]} surfaces, {stats["triangles"]} triangles, '
-                    f'{stats["vertices"]} vertices, {stats["static_models"]} static models')
+                    f'{stats["vertices"]} vertices, {stats["static_models"]} static models, '
+                    f'{stats["light_grid_points"]} light grid points')
             if rust_lines is not None and not bad:
                 r = w.read()
                 del r['surfaces']

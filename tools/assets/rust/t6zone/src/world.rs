@@ -369,6 +369,99 @@ impl<'v, 'z> World<'v, 'z> {
         Value::List(out)
     }
 
+    /// The light grid (world.py light_grid; R_GetLightGridSampleEntryQuad 00A70B20, R_LightGridLookup 00A710B0,
+    /// R_DecodeLightGridCoeffsWeighted 00A6EF30).
+    pub fn light_grid(&mut self) -> Value {
+        let lg = at("GfxWorld", "lightGrid", self.h);
+        let u16s = |b: &[u8]| -> Vec<u16> { b.chunks(2).map(|c| u16::from_le_bytes([c[0], c[1]])).collect() };
+        let mins = u16s(&self.rd(at("GfxLightGrid", "mins", lg), 6));
+        let maxs = u16s(&self.rd(at("GfxLightGrid", "maxs", lg), 6));
+        let offset = self.fs(at("GfxLightGrid", "offset", lg), 1)[0];
+        let row_axis = self.u("GfxLightGrid", "rowAxis", lg) as usize;
+        let col_axis = self.u("GfxLightGrid", "colAxis", lg) as usize;
+        let n_entries = self.u("GfxLightGrid", "entryCount", lg) as usize;
+        let entries_p = self.p("GfxLightGrid", "entries", lg);
+        let raw_p = self.p("GfxLightGrid", "rawRowData", lg);
+        let raw_n = self.u("GfxLightGrid", "rawRowDataSize", lg) as usize;
+        let raw = if raw_p != 0 { self.rd(raw_p, raw_n) } else { vec![] };
+        let rows = (maxs[row_axis] - mins[row_axis]) as usize + 1;
+        let starts_p = self.p("GfxLightGrid", "rowDataStart", lg);
+        let starts = u16s(&self.rd(starts_p, 2 * rows));
+        let ent = if n_entries != 0 { self.rd(entries_p, 4 * n_entries) } else { vec![] };
+        let mut points = Vec::new();
+        for (r, &start) in starts.iter().enumerate() {
+            if start == 0xFFFF {
+                continue;
+            }
+            let mut o = 4 * start as usize;
+            let h = u16s(&raw[o..o + 8]);
+            let (col0, ncols, z0, nz) = (h[0] as u32, h[1] as u32, h[2] as u32, h[3]);
+            let mut e = u32::from_le_bytes(raw[o + 8..o + 12].try_into().unwrap()) as usize;
+            let wide = nz > 0xFF;
+            o += 12;
+            let mut col = col0;
+            while col < col0 + ncols {
+                let (run, count) = (raw[o] as u32, raw[o + 1] as u32);
+                if count != 0 {
+                    let zs = if wide { u16::from_le_bytes([raw[o + 2], raw[o + 3]]) as u32 } else { raw[o + 2] as u32 };
+                    o += if wide { 4 } else { 3 };
+                    for c in 0..run {
+                        for k in 0..count {
+                            let mut pos = [0u32; 3];
+                            pos[row_axis] = mins[row_axis] as u32 + r as u32;
+                            pos[col_axis] = col + c;
+                            pos[2] = z0 + zs + k;
+                            let ci = u16::from_le_bytes([ent[4 * e], ent[4 * e + 1]]);
+                            let origin = [
+                                32.0 * pos[0] as f64 - 131072.0,
+                                32.0 * pos[1] as f64 - 131072.0,
+                                64.0 * pos[2] as f64 - 131072.0 + offset,
+                            ];
+                            points.push(map(vec![
+                                ("pos", Value::List(pos.iter().map(|&x| Value::Int(x as i128)).collect())),
+                                ("origin", floats(origin)),
+                                ("entry", Value::Int(e as i128)),
+                                ("coeffs", Value::Int(ci as i128)),
+                                ("primary_light", Value::Int(ent[4 * e + 2] as i128)),
+                                ("visibility", Value::Int(ent[4 * e + 3] as i128)),
+                            ]));
+                            e += 1;
+                        }
+                    }
+                } else {
+                    o += 2;
+                }
+                col += run;
+            }
+        }
+        let cp = self.p("GfxLightGrid", "coeffs", lg);
+        let cn = self.u("GfxLightGrid", "coeffCount", lg) as usize;
+        let mut coeffs = Vec::new();
+        if cp != 0 {
+            let raw_c = u16s(&self.rd(cp, size("GfxCompressedLightGridCoeffs") as usize * cn));
+            for i in 0..cn {
+                coeffs.push(Value::List(
+                    (0..9)
+                        .map(|k| floats((0..3).map(|c| raw_c[27 * i + 3 * k + c] as f64 / 65535.0 * 32.0 - 16.0)))
+                        .collect(),
+                ));
+            }
+        }
+        let ints = |v: &[u16]| Value::List(v.iter().map(|&x| Value::Int(x as i128)).collect());
+        map(vec![
+            ("sun_primary_light", Value::Int(self.u("GfxLightGrid", "sunPrimaryLightIndex", lg))),
+            ("offset", Value::Float(offset)),
+            ("row_axis", Value::Int(row_axis as i128)),
+            ("col_axis", Value::Int(col_axis as i128)),
+            ("mins", ints(&mins)),
+            ("maxs", ints(&maxs)),
+            ("entry_count", Value::Int(n_entries as i128)),
+            ("color_count", Value::Int(self.u("GfxLightGrid", "colorCount", lg))),
+            ("points", Value::List(points)),
+            ("coeffs", Value::List(coeffs)),
+        ])
+    }
+
     /// Everything but the surfaces (world.py read() without them).
     pub fn header(&mut self) -> Value {
         let mins = self.fs(at("GfxWorld", "mins", self.h), 3);
@@ -386,6 +479,7 @@ impl<'v, 'z> World<'v, 'z> {
             ("brush_models", self.brush_models()),
             ("static_models", self.static_models()),
             ("primary_lights", self.primary_lights()),
+            ("light_grid", self.light_grid()),
         ])
     }
 }
