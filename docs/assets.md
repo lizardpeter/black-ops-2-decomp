@@ -142,8 +142,11 @@ Types with no Store loader can't occur in a Store zone.
 - **Materials** ([materials](assets/materials.md)): textures by name (the 98 names behind the hashes, recovered from
   the shaders' resource names and checked against the stored characters), semantic, image and sampler state;
   constants; per technique type the passes' decoded state bits and the textures and constants each reads;
-  `tools/assets/material.py` and `t6zone material`, identical in CI. Left: what each technique's pixel shader does
-  with each channel (packing), for a faithful mapping to the importer's shading.
+  `tools/assets/material.py` and `t6zone material`, identical in CI. The lit sets' names give each layer's blend
+  and maps, and what every channel means (gamma 2, two-slope normals, gloss in specular or colour alpha) and the
+  shading formulas are read from the shaders; `tools/shaders/channels.py` traces each channel through the code and
+  `tests/assets/test_material_channels.py` checks the name rules on every layered material in CI. Left: occlusion
+  channels, the effect/UI/water sets, the world layer weight's source.
 
 - **Images** ([images](assets/images.md)): where each image's pixels are (stubs resolved across zones, streamed parts
   by key), base.ipak's index and chunks (LZO1X), the IWI layout from the Store's loader; `image.py`, `ipak.py`,

@@ -12,7 +12,7 @@ Layouts are the Store's x64 ones (`Material` 0x88, `MaterialTextureDef` 0x18, `M
 
 ```
 name, game_flags, sort_key, atlas [rows, columns], surface_type_bits, surface_flags, contents, state_flags,
-camera_region, technique_set,
+camera_region, technique_set, layers,
 textures:  [{name, hash, name_start, name_end, semantic, sampler {filter, mipmap, clamp [u, v, w]}, mature, image}]
 constants: [{name, hash, value [x, y, z, w]}]
 techniques: {technique type: {name, flags, passes: [{state, textures, code_textures, vertex_constants,
@@ -92,6 +92,62 @@ Each pass gives:
 tables: the game's lookups have no end check (bugs.tsv B0032), so a miss would be a broken material. It holds for
 every material in the CI zones and in common_mp and patch_mp.
 
+## Layers and what each channel means
+
+The lit technique sets name what they do: `[prefix_]lit_sm_[flag_]<layer>[_<layer>...]_<hash>`, for example
+`mc_lit_sm_r0c0n0s0_zqq1fze7` (models) or `lit_sm_r0c0n0x0_b1c1n1s1` (a world surface with two layers). A layer is a
+blend letter and the layer's index, then a letter and the index for each map it has. `material.layers()` (and
+`layers` in the reader's output) parses it; layer 0's textures are `colorMap`, `normalMap`, `specularMap`,
+`detailMap`, `occlusionMap`, layer k's `colorMap<k>`, `normalMap<k>`...
+
+| letter | meaning (read from the shaders) |
+|---|---|
+| `r` | layer 0 replaces: opaque, the colour map's alpha is not read (unless it holds gloss, `x`) |
+| `b` | blend: layer 0's colour alpha is the output alpha (with `x`, the vertex colour's alpha is); layer k is mixed over the layers below by its colour alpha times its vertex weight |
+| `t` | alpha test: layer 0's colour alpha decides a discard; layer k as `b` (its shaders also branch on the weighted alpha) |
+| `a` | add: layer k's colour times its alpha times its vertex weight is added to the colour below |
+| `m` | multiply: the colour below is multiplied by mix(1, layer k's colour, vertex weight); its alpha is not read |
+| `c` | colour map: RGB is the albedo; how its alpha is used is the blend letter's |
+| `n` | normal map: only red and green (below) |
+| `d` | detail normal map: as `n`, at the detail scale |
+| `s` | specular map: RGB the specular colour (F0), alpha the gloss |
+| `x` | no specular map: gloss is the colour map's alpha and F0 is 0.04 (the layered shaders' constant 0.2, squared) |
+| `o` | occlusion map |
+
+Weapon camo materials also bind `colorDetailMap` (the camo pattern); then layer 0's colour alpha is the camo mask,
+whatever the blend letter.
+
+`tests/assets/test_material_channels.py` checks every row on the shaders themselves: for each material whose set
+names its layers, `tools/shaders/channels.py` traces where each sampled channel of the `lit` pass's pixel shader goes
+(colour, output alpha, discard, another sample's coordinates or mip), and the test requires it to match what the
+name says. It holds for the 516 layered materials in the CI zones and the 343 in common_mp and patch_mp (115
+distinct shaders).
+
+### How the channels are decoded
+
+Read from the `lit`, `lit_sun_shadow` and layered shaders (the same code in all of them):
+
+- **Gamma 2, not sRGB.** Colour, specular and lighting-volume samples are squared on read, and the result is written
+  through a square root (`sqrt o0.xyz`). So linear albedo = (colour.rgb × vertex colour.rgb)² and F0 = specular.rgb²
+  (the layered shaders mix the layers before squaring).
+- **Normals are two slopes, not a unit vector.** n = (tex.rg × 255 − 128) / 63.5 (the shaders' `× 4.01575 −
+  2.01575`); N = normalize(N_vertex + n.x × T + n.y × B). Blue and alpha are never read. A layer's normal is first
+  turned into the base layer's tangent frame by a per-vertex 2×2 matrix.
+- **Gloss g** (specular alpha, or colour alpha with `x`) in [0, 1]:
+  - reflection probe: sampled along R = reflect(V, N) at mip 4 − 4g, its RGB divided by its alpha (+1e-6);
+  - environment BRDF (an analytic fit): f = 2^(−9.28 × sat(N·V)), a = 1.04167 g × min(f, 0.475 g) + 0.0182292 g −
+    0.015625, and the reflected colour is probe × sat(F0 × (0.25 g + 0.75 − a) + a);
+  - sun specular: power p = 2^(13 g), normalised Blinn-Phong D = (p / 8 + 1/4) × (N·H)^p, Fresnel F = F0 + (1 − F0) ×
+    2^(−10 × L·H), and D × F × sat(N·L) / (1.01 − k (1 − (L·H)²)) with k = sat(g + 0.545), times the sun colour
+    and shadow.
+- **Diffuse**: albedo × (sun colour × shadow × sat(N·L) + ambient), then fog (mixed toward the fog colour by the
+  vertex fog factor) and the exposure constant. For models the ambient is 32 × the lighting-volume sample² looked up
+  by N; world surfaces read their lightmap instead (three rows of one texture: two colours stored over their alpha
+  and a direction, weighted by N).
+
+An importer with a metallic-roughness model has to convert; a specular-gloss model takes F0 and g directly
+(roughness ≈ 1 − g is an approximation; the exact lobe is the one above).
+
 ## Measured (CI zones)
 
 | zone | materials | stubs | textures | techniques |
@@ -102,11 +158,11 @@ every material in the CI zones and in common_mp and patch_mp.
 
 ## Left
 
-- **Channel use per technique**: which channels of each texture the lit pixel shader reads and how (specular and
-  gloss packing, alpha as a mask or as gloss, detail and reveal maps), read from the shaders with the reference
-  interpreter (`tools/shaders/sm4.py`), so an importer can map a material to a metallic-roughness or
-  specular-gloss model without guessing.
+- **Occlusion maps** read their channels differently per shader (diffuse occlusion, specular occlusion, a camo
+  offset); the census (`tools/shaders/channels.py` over a set's `lit` shader) gives them per set, the rule is not
+  written down yet. The same for the effect, UI and water sets, which don't name layers.
+- **The layer weight**: the pixel shaders take it from a vertex shader output (TEXCOORD6.y for layer 1); which
+  vertex input the world vertex shader fills it from is still to be read.
 - **Full constant names** past 12 characters, from the shaders' constant-buffer variable names (RDEF), as for
   textures.
-- **Technique set names**: the sets are named by feature (`mc_lit_sm_r0c0n0s0_…`, `mlv_…`, `effect_…`); what each
-  token means is not decoded and nothing here depends on it.
+- **The other name tokens**: the prefixes (`mc`, `mlv`, `wpc`, `wc`) and `flag`; nothing here depends on them.

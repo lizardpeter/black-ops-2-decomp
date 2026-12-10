@@ -137,6 +137,68 @@ pub fn state_bits(b0: u32, b1: u32) -> Value {
     ])
 }
 
+/// The layers a lit technique set's name gives (material.py layers): [{index, blend, maps {kind: texture},
+/// gloss_in_color_alpha}], or null for a set not named that way.
+pub fn layers(technique_set: Option<&str>) -> Value {
+    let Some(name) = technique_set else { return Value::Null };
+    let parts: Vec<&str> = name.trim_start_matches(',').split('_').collect();
+    let Some(lit) = parts.iter().position(|&p| p == "lit") else { return Value::Null };
+    if parts.get(lit + 1) != Some(&"sm") {
+        return Value::Null;
+    }
+    let blend = |c: u8| match c {
+        b'r' => Some("replace"),
+        b'b' => Some("blend"),
+        b't' => Some("alpha_test"),
+        b'a' => Some("add"),
+        b'm' => Some("multiply"),
+        _ => None,
+    };
+    let kind = |c: u8| match c {
+        b'c' => Some(("color", Some("colorMap"))),
+        b'd' => Some(("detail", Some("detailMap"))),
+        b'n' => Some(("normal", Some("normalMap"))),
+        b's' => Some(("specular", Some("specularMap"))),
+        b'x' => Some(("gloss_in_color_alpha", None)),
+        b'o' => Some(("occlusion", Some("occlusionMap"))),
+        _ => None,
+    };
+    let mut out = Vec::new();
+    for tok in &parts[lit + 2..] {
+        let b = tok.as_bytes();
+        if b.len() < 2 || blend(b[0]).is_none() || !b[1].is_ascii_digit() {
+            continue;
+        }
+        let k = (b[1] - b'0') as usize;
+        let pairs: Vec<&[u8]> = b[2..].chunks(2).collect();
+        let ok = |p: &&[u8]| p.len() == 2 && kind(p[0]).is_some() && p[1].is_ascii_digit() && (p[1] - b'0') as usize == k;
+        if k != out.len() || !pairs.iter().all(ok) {
+            return Value::Null;
+        }
+        let mut maps = Vec::new();
+        let mut gloss = false;
+        for p in &pairs {
+            match kind(p[0]).unwrap() {
+                (_, None) => gloss = true,
+                (kname, Some(tex)) => {
+                    let t = if k > 0 { format!("{tex}{k}") } else { tex.to_string() };
+                    match maps.iter_mut().find(|(n, _): &&mut (String, Value)| n == kname) {
+                        Some(e) => e.1 = Value::Str(t),
+                        None => maps.push((kname.to_string(), Value::Str(t))),
+                    }
+                }
+            }
+        }
+        out.push(map(vec![
+            ("index", Value::Int(k as i128)),
+            ("blend", Value::Str(blend(b[0]).unwrap().into())),
+            ("maps", Value::Map(maps)),
+            ("gloss_in_color_alpha", Value::Bool(gloss)),
+        ]));
+    }
+    if out.is_empty() { Value::Null } else { Value::List(out) }
+}
+
 fn s(name: &str) -> u16 {
     struct_id(name).unwrap_or_else(|| panic!("{name} is not in layouts_gen.rs"))
 }
@@ -349,7 +411,9 @@ impl<'v, 'z> Material<'v, 'z> {
         out.push(("state_flags", Value::Int(self.u("Material", "stateFlags", self.h))));
         out.push(("camera_region", Value::Int(self.u("Material", "cameraRegion", self.h))));
         let tsn = if ts != 0 { self.p("MaterialTechniqueSet", "name", ts) } else { 0 };
-        out.push(("technique_set", opt_str(self.cstr(tsn))));
+        let tsname = self.cstr(tsn);
+        out.push(("technique_set", opt_str(tsname.clone())));
+        out.push(("layers", layers(tsname.as_deref())));
         out.push(("textures", self.textures()));
         out.push(("constants", self.constants()));
         out.push(("techniques", self.techniques()));

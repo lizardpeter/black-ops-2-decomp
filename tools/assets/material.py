@@ -142,6 +142,44 @@ def rdef_names(program):
     return []
 
 
+# The lit technique sets name their layers: [prefix_]lit_sm_[flag_]<layer>[_<layer>...]_<hash>, a layer being a blend
+# letter and the layer index, then a letter and the index per map it has (mc_lit_sm_r0c0n0s0_zqq1fze7,
+# lit_sm_r0c0n0x0_b1c1n1s1). What each letter does is read from the shaders (docs/assets/materials.md, "Layers"), and
+# tests/assets/test_material_channels.py checks it on every lit material in the CI zones.
+LAYER_BLEND = {'r': 'replace', 'b': 'blend', 't': 'alpha_test', 'a': 'add', 'm': 'multiply'}
+LAYER_MAPS = {'c': 'color', 'd': 'detail', 'n': 'normal', 's': 'specular', 'x': 'gloss_in_color_alpha',
+              'o': 'occlusion'}
+LAYER_TEXTURE = {'color': 'colorMap', 'detail': 'detailMap', 'normal': 'normalMap', 'specular': 'specularMap',
+                 'occlusion': 'occlusionMap'}
+
+
+def layers(technique_set):
+    """The layers a lit technique set's name gives: [{index, blend, maps: {kind: texture name}, gloss_in_color_alpha}],
+    or None for a set that is not named that way. Layer 0's textures are colorMap, normalMap...; layer k's colorMap<k>,
+    normalMap<k>... (the names the passes bind)."""
+    if not technique_set:
+        return None
+    parts = technique_set.lstrip(',').split('_')
+    if 'lit' not in parts or parts[parts.index('lit') + 1:parts.index('lit') + 2] != ['sm']:
+        return None
+    out = []
+    for tok in parts[parts.index('lit') + 2:]:
+        if len(tok) < 2 or tok[0] not in LAYER_BLEND or not tok[1].isdigit():
+            continue
+        k = int(tok[1])
+        pairs = [tok[i:i + 2] for i in range(2, len(tok), 2)]
+        if k != len(out) or any(len(p) != 2 or p[0] not in LAYER_MAPS or int(p[1]) != k for p in pairs):
+            return None
+        maps = {}
+        for p in pairs:
+            kind = LAYER_MAPS[p[0]]
+            if kind in LAYER_TEXTURE:
+                maps[kind] = LAYER_TEXTURE[kind] + (str(k) if k else '')
+        out.append({'index': k, 'blend': LAYER_BLEND[tok[0]], 'maps': maps,
+                    'gloss_in_color_alpha': any(p[0] == 'x' for p in pairs)})
+    return out or None
+
+
 class Material:
     def __init__(self, view, header):
         self.v, self.h = view, header
@@ -244,27 +282,23 @@ class Material:
                 out['vertex_constants' if typ == 0 else 'pixel_constants'].append(u)
         return out
 
-    def shader_programs(self):
-        """Every pixel and vertex shader program of every pass: (kind, bytes)."""
+    def program(self, technique, index=0, kind='pixel'):
+        """The compiled shader (DXBC bytes) of a technique's pass, or None."""
         ts = self.technique_set()
-        techs = self._at('MaterialTechniqueSet', 'techniques', ts)
-        for ti in range(len(TECHNIQUES)):
-            t = self.v.u64(techs + 8 * ti)
-            if not t:
-                continue
-            pa = self._at('MaterialTechnique', 'passArray', t)
-            for pi in range(self._u('MaterialTechnique', 'passCount', t)):
-                p = pa + pi * self._size('MaterialPass')
-                for kind, field, s, prog in (('pixel', 'pixelShader', 'MaterialPixelShader', 'MaterialPixelShaderProgram'),
-                                             ('vertex', 'vertexShader', 'MaterialVertexShader', 'MaterialVertexShaderProgram')):
-                    sh = self._u('MaterialPass', field, p)
-                    if not sh:
-                        continue
-                    ld = self._at(prog, 'loadDef', self._at(s, 'prog', sh))
-                    ld_struct = 'GfxPixelShaderLoadDef' if kind == 'pixel' else 'GfxVertexShaderLoadDef'
-                    code, size = self._u(ld_struct, 'program', ld), self._u(ld_struct, 'programSize', ld)
-                    if code and size:
-                        yield kind, self.v.rd(code, size)
+        t = self.v.u64(self._at('MaterialTechniqueSet', 'techniques', ts) + 8 * TECHNIQUES.index(technique)) if ts else 0
+        if not t or index >= self._u('MaterialTechnique', 'passCount', t):
+            return None
+        p = self._at('MaterialTechnique', 'passArray', t) + index * self._size('MaterialPass')
+        field, s, prog, ld_struct = {
+            'pixel': ('pixelShader', 'MaterialPixelShader', 'MaterialPixelShaderProgram', 'GfxPixelShaderLoadDef'),
+            'vertex': ('vertexShader', 'MaterialVertexShader', 'MaterialVertexShaderProgram', 'GfxVertexShaderLoadDef'),
+        }[kind]
+        sh = self._u('MaterialPass', field, p)
+        if not sh:
+            return None
+        ld = self._at(prog, 'loadDef', self._at(s, 'prog', sh))
+        code, size = self._u(ld_struct, 'program', ld), self._u(ld_struct, 'programSize', ld)
+        return self.v.rd(code, size) if code and size else None
 
     def read(self):
         name = self.name()
@@ -285,10 +319,12 @@ class Material:
             'state_flags': self._u('Material', 'stateFlags', self.h),
             'camera_region': self._u('Material', 'cameraRegion', self.h),
             'technique_set': self._cstr(self._u('MaterialTechniqueSet', 'name', ts)) if ts else None,
+            'layers': None,
             'textures': self.textures(),
             'constants': self.constants(),
             'techniques': self.techniques(),
         })
+        out['layers'] = layers(out['technique_set'])
         return out
 
 
