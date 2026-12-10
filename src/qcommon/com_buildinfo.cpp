@@ -9,6 +9,7 @@
 
 #ifndef T6_STORE
 extern const int BUILD_NUMBER;
+extern const int CHANGELIST_NUMBER;
 #endif
 
 // 006B5B60  qcommon/com_buildinfo.cpp:81 (inlined in the Store build)
@@ -30,5 +31,15 @@ const char *Com_GetBuildName()
 	return "COD_T6_S MP";  // Zombies' too
 #else
 	return "COD_T6_R MP";
+#endif
+}
+
+// 006B5BF0  qcommon/com_buildinfo.cpp:148 (inlined in the Store build)
+int Com_GetChangelist()
+{
+#ifdef T6_STORE
+	return 0;
+#else
+	return CHANGELIST_NUMBER;
 #endif
 }
