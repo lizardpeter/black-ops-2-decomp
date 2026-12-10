@@ -971,3 +971,9 @@ CoDMPServer_PC	004F6460	matches	src/client/cl_console.cpp	ConDrawInput_CompareSt
 CoDMPServer_PC	004F6480	matches	src/client/cl_console.cpp	ConDrawInput_TextFieldFirstArgChar; tests/differential/test_cl_console.py
 CoDMPServer_PC	004F7110	matches	src/client/cl_console.cpp	Con_DrawInputPrompt; tests/differential/test_cl_console.py
 t6mp_msstore	14075D840	matches	src/gfx_d3d/rb_postfx_store.cpp	RB_ResolveTXAA; tests/differential/test_r_state.py
+CoDMPServer_PC	004F5ED0	matches	src/client/cl_console.cpp	Con_GetAutoCompleteColorCodedStringDiscontiguous; tests/differential/test_cl_console.py
+CoDMPServer_PC	004F6050	matches	src/client/cl_console.cpp	Con_GetAutoCompleteColorCodedStringContiguous; tests/differential/test_cl_console.py
+CoDMPServer_PC	004F63A0	matches	src/client/cl_console.cpp	ConDrawInput_DvarMatch; tests/differential/test_cl_console.py
+CoDMPServer_PC	004F6880	matches	src/client/cl_console.cpp	ConDrawInput_GetDvarDescriptionLines; tests/differential/test_cl_console.py
+CoDMPServer_PC	004F6F30	matches	src/client/cl_console.cpp	ConDrawInput_CmdMatch; tests/differential/test_cl_console.py
+CoDMPServer_PC	004F6FB0	matches	src/client/cl_console.cpp	Con_DrawAutoCompleteChoice; tests/differential/test_cl_console.py

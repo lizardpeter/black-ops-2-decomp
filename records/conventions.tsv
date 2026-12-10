@@ -67,3 +67,5 @@ CoDMPServer_PC	004F5A50	ConDrawInput_Text	esi,stack	the string live-in ESI (test
 CoDMPServer_PC	004F5AE0	ConDrawInput_TextLimitChars	esi,stack,stack	the string live-in ESI (tested at 004F5AE3); maxChars at [EBP+8], the color at [EBP+0xC]
 CoDMPServer_PC	004F5E50	ConDrawInput_Box	stack,esi	lines at [EBP+8]; the color live-in ESI, untouched and passed on to ConDraw_Box (which takes it in ESI)
 CoDMPServer_PC	004F7110	Con_DrawInputPrompt	edx	no frame: localClientNum live-in EDX, pushed as Field_Draw's first argument (004F712D)
+CoDMPServer_PC	004F6050	Con_GetAutoCompleteColorCodedStringContiguous	stack,stack,stack,eax	query, matchToText, matchTextLen at [EBP+8..0x10]; colorCoded live-in EAX (moved to EDI at 004F6059); Con_DrawAutoCompleteChoice loads EAX with the line's address before the call (004F700B)
+CoDMPServer_PC	004F6880	ConDrawInput_GetDvarDescriptionLines	eax	no frame: the dvar live-in EAX, pushed to Dvar_GetDescription (004F6881)

@@ -18,6 +18,7 @@ size_t strlen(const char *str);
 int strcmp(const char *a, const char *b);
 char *strchr(const char *str, int c);
 const char *strstr(const char *haystack, const char *needle);
+char *strncpy(char *dst, const char *src, size_t count);  // a real function in the original (_strncpy)
 
 #ifdef __cplusplus
 }

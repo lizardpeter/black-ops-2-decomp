@@ -16,6 +16,7 @@ extern "C" {
 typedef struct _iobuf FILE;
 
 int _vsnprintf(char *buffer, size_t count, const char *format, va_list argptr);
+int sprintf(char *buffer, const char *format, ...);
 FILE *fopen(const char *filename, const char *mode);
 size_t fwrite(const void *buffer, size_t size, size_t count, FILE *stream);
 int fclose(FILE *stream);

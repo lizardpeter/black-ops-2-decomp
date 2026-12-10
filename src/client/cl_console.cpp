@@ -17,6 +17,7 @@
 #include "t6_static.h"
 
 #include <ctype.h>
+#include <stdio.h>
 #include <math.h>
 #include <string.h>
 
@@ -27,6 +28,9 @@ void Cmd_EndTokenizedString();                    // qcommon/cmd.cpp
 T6_STATIC Console con T6_AT("", "con");
 T6_STATIC ConDrawInputGlob conDrawInputGlob T6_AT("", "conDrawInputGlob");
 T6_STATIC const vec4_t con_versionColor T6_AT("", "con_versionColor");  // yellow: the build line
+T6_STATIC const vec4_t con_inputCommandMatchColor T6_AT("", "con_inputCommandMatchColor");
+T6_STATIC const vec4_t con_inputDvarMatchColor T6_AT("", "con_inputDvarMatchColor");
+T6_STATIC const vec4_t con_inputDvarValueColor T6_AT("", "con_inputDvarValueColor");
 
 extern const dvar_t *con_outputBarColor;
 extern const dvar_t *con_outputSliderColor;
@@ -43,6 +47,10 @@ void R_AddCmdDrawConsoleTextInternal(const char *textPool, int poolSize, int fir
                                      int style);                                          // gfx_d3d/r_rendercmds.cpp
 void R_AddCmdDrawTextInternal(const char *text, int maxChars, Font_s *font, float x, float y, float xScale,
                               float yScale, float rotation, const vec4_t &color, int style);  // gfx_d3d/r_rendercmds.cpp
+const char *Dvar_GetVariantString(const dvar_t *dvar);                                    // universal/dvar.cpp
+const char *Dvar_GetDescription(const dvar_t *dvar);                                      // universal/dvar.cpp
+void Field_DrawTextOverride(LocalClientNum_t localClientNum, const field_t *edit, int x, int y, int horzAlign,
+                            int vertAlign, const char *str, int drawLen, int cursorPos, bool forceDisplayCursor);
 void Field_Draw(LocalClientNum_t localClientNum, field_t *edit, int x, int y, int horzAlign, int vertAlign,
                 bool forceDisplayCursor);                                                // client/cl_keys.cpp
 
@@ -214,6 +222,72 @@ void ConDrawInput_Box(int lines, const vec4_t &color)
 	            (float)lines * conDrawInputGlob.fontHeight + 12.0f, color);
 }
 
+// 004F5ED0  client/cl_console.cpp:1924
+// The completion choice for the console's line, colored: the letters of the typed text found in order (each the next
+// one sought) green, the rest white, then a space. Its length.
+int Con_GetAutoCompleteColorCodedStringDiscontiguous(const char *query, const char *matchToText, int matchTextLen,
+                                                     char *const colorCoded)
+{
+	assert_at(1932, query);
+	assert_at(1933, matchToText);
+	assert_at(1934, matchTextLen);
+	int len = 0;
+	bool isMatching = false;
+	int matchLetter = tolower(*matchToText);
+	for (const char *c = query; *c; c++)
+	{
+		const bool isMatch = tolower(*c) == matchLetter;
+		if (isMatch)
+			matchLetter = tolower(*++matchToText);
+		if (isMatch != isMatching)
+		{
+			isMatching = isMatch;
+			strcpy(&colorCoded[len], isMatch ? "^2" : "^7");
+			len += 2;
+		}
+		colorCoded[len++] = *c;
+	}
+	strcpy(&colorCoded[len], "^7 ");
+	assert_at(1965, strlen( colorCoded ) > 0);
+	return len + 3;
+}
+
+// 004F6050  client/cl_console.cpp:1971 (colorCoded in EAX: link-time code generation)
+// The same for a prefix-only match: the typed text where it appears green, then a space; its length. Not appearing,
+// the choice as it is, and 0.
+int Con_GetAutoCompleteColorCodedStringContiguous(const char *query, const char *matchToText, int matchTextLen,
+                                                  char *const colorCoded)
+{
+	assert_at(1976, query);
+	assert_at(1977, matchToText);
+	assert_at(1978, matchTextLen);
+	int len = 0;
+	const char *match = I_stristr(query, matchToText);
+	if (match)
+	{
+		len = (int)(match - query);
+		strncpy(colorCoded, query, len);
+		strcpy(&colorCoded[len], "^2");
+		len += 2;
+		const int matchLen = (int)strlen(matchToText);
+		strncpy(&colorCoded[len], match, matchLen);
+		len += matchLen;
+		strcpy(&colorCoded[len], "^7");
+		len += 2;
+		strcpy(&colorCoded[len], match + matchLen);
+		len += (int)strlen(match + matchLen);
+		colorCoded[len++] = ' ';
+		colorCoded[len] = 0;
+	}
+	else
+	{
+		assert_at(2003, strlen( query ) > 0);
+		strcpy(colorCoded, query);
+	}
+	assert_at(2007, strlen( colorCoded ) > 0);
+	return len;
+}
+
 // 004F6210  client/cl_console.cpp:2029
 // Whether query matches the first matchTextLen characters of matchToText: as a prefix while con_matchPrefixOnly is
 // set (and not ignored), otherwise anywhere in it, case-insensitively: with con_matchPrefixOnly set but ignored as
@@ -260,6 +334,21 @@ void ConDrawInput_IncrMatchCounter(const char *str)
 		conDrawInputGlob.hasExactMatch = true;
 }
 
+// 004F63A0  client/cl_console.cpp:2086
+// Dvar_ForEachName's callback while drawing the matches: a matching dvar's name (24 characters at
+// most) and, 200 pixels on, its value (40), then the next line.
+void ConDrawInput_DvarMatch(const char *str)
+{
+	assert_at(2087, str);
+	if (!Con_IsAutoCompleteMatch(str, conDrawInputGlob.inputText, conDrawInputGlob.inputTextLen))
+		return;
+	ConDrawInput_TextLimitChars(str, 24, con_inputDvarMatchColor);
+	conDrawInputGlob.x += 200.0f;
+	ConDrawInput_TextLimitChars(Dvar_GetVariantString(Dvar_FindVar(str)), 40, con_inputDvarValueColor);
+	conDrawInputGlob.y += conDrawInputGlob.fontHeight;
+	conDrawInputGlob.x = conDrawInputGlob.leftX;
+}
+
 // 004F6460  client/cl_console.cpp:2102 (folded with CG_SortPlayersAlphabeticallyComparator)
 // qsort's comparison for a list of strings, ignoring case.
 int ConDrawInput_CompareStrings(const void *a, const void *b)
@@ -280,6 +369,59 @@ int ConDrawInput_TextFieldFirstArgChar()
 	while (isspace(g_consoleField.buffer[i]))
 		++i;
 	return i;
+}
+
+// 004F6880  client/cl_console.cpp:2190 (the dvar in EAX: link-time code generation)
+// How many lines a dvar's description takes.
+int ConDrawInput_GetDvarDescriptionLines(const dvar_t *dvar)
+{
+	const char *description = Dvar_GetDescription(dvar);
+	assert_at(2196, description);
+	const int len = (int)strlen(description);
+	int lineCount = 1;
+	for (int i = 0; i < len; i++)
+	{
+		if (description[i] == '\n')
+			++lineCount;
+	}
+	return lineCount;
+}
+
+// 004F6F30  client/cl_console.cpp:2321
+// Cmd_ForEach's callback while drawing the matches: a matching command's name, then the next line.
+void ConDrawInput_CmdMatch(const char *str)
+{
+	assert_at(2322, str);
+	if (!Con_IsAutoCompleteMatch(str, conDrawInputGlob.inputText, conDrawInputGlob.inputTextLen))
+		return;
+	ConDrawInput_Text(str, con_inputCommandMatchColor);
+	conDrawInputGlob.y += conDrawInputGlob.fontHeight;
+	conDrawInputGlob.x = conDrawInputGlob.leftX;
+}
+
+// 004F6FB0  client/cl_console.cpp:2333
+// The console's line showing the completion choice instead of what was typed (after the dvar command, for one),
+// colored by how it matches, the cursor after it.
+void Con_DrawAutoCompleteChoice(LocalClientNum_t localClientNum, bool isDvarCommand, const char *originalCommand)
+{
+	char colorCodedLine[256];
+	const char *inputText = conDrawInputGlob.inputText;
+	const int inputTextLen = conDrawInputGlob.inputTextLen;
+	const int prefixLen = isDvarCommand ? sprintf(colorCodedLine, "^2%s ", originalCommand) : 0;
+	int choiceLen;
+	if (Dvar_GetBool(con_matchPrefixOnly))
+		choiceLen = Con_GetAutoCompleteColorCodedStringContiguous(conDrawInputGlob.autoCompleteChoice, inputText,
+		                                                          inputTextLen, &colorCodedLine[prefixLen]);
+	else
+		choiceLen = Con_GetAutoCompleteColorCodedStringDiscontiguous(conDrawInputGlob.autoCompleteChoice, inputText,
+		                                                             inputTextLen, &colorCodedLine[prefixLen]);
+	const int x = (int)conDrawInputGlob.x;
+	const int cursorPos = prefixLen + choiceLen;
+	const int y = (int)conDrawInputGlob.y;
+	assert_at(2344, strlen( colorCodedLine ) > 0);
+	const int drawLen = SEH_PrintStrlen(colorCodedLine);
+	assertf_at(2346, (drawLen > 0), "(colorCodedLine) = %s", colorCodedLine);
+	Field_DrawTextOverride(localClientNum, &g_consoleField, x, y, 5, 5, colorCodedLine, drawLen, cursorPos, false);
 }
 
 // 004F7110  client/cl_console.cpp:2352 (localClientNum in EDX: link-time code generation)

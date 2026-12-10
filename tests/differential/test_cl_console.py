@@ -404,3 +404,76 @@ CASES += [
     {"name": "Con_DrawInputPrompt", "ret": "void", "builds": SERVER, "fakes": INPUT_FAKES, "observe": INPUT_SEEN,
      "inputs": pen_inputs(30, 2352, lambda r: [0])},
 ]
+
+
+# --- the completion hint: the two colorizers over choices and typed text (found, not found, repeated letters), the
+# dvar and command match lines, a dvar description's line count, and the line drawn with the choice in it.
+DVAR_OBJ, OUT_BUF = OBJECTS + 0xE000, OBJECTS + 0xF000
+HINT_FAKES = dict(INPUT_FAKES, **{
+    "Dvar_FindVar": lambda mu: DVAR_OBJ, "Dvar_GetVariantString": lambda mu: STRINGS + 0x300,
+    "Dvar_GetDescription": lambda mu: STRINGS + 0x400 if PEN["desc"] is not None else 0,
+    "Field_DrawTextOverride": lambda mu: None})
+HINT_SEEN = dict(INPUT_SEEN, **{"Dvar_FindVar": "s", "Dvar_GetVariantString": "i", "Dvar_GetDescription": "i",
+                                "Field_DrawTextOverride": "iiiiiisiib"})
+CHOICES = ["map_restart", "mapname", "cg_fov", "MAP", "sv_maprotation", "m", "xyz", "a" * 60]
+TYPED = ["map", "m", "MAP", "fov", "mr", "zz", "rot", "sv_m"]
+
+
+def hint_setup(r, choice=None, typed=None):
+    p = {"choice": choice or r.choice(CHOICES), "typed": typed or r.choice(TYPED),
+         "value": r.choice(["1", "", "a long value " * 4]), "desc": r.choice([None, "", "one", "a\nb\nc", "\n\n"]),
+         "prefixOnly": r.choice([0, 1]), "ignore": r.choice([0, 1]), "orig": r.choice(["set", "seta", "x" * 30])}
+    base = pen_setup(r)
+
+    def setup(w):
+        base(w)
+        F["prefixOnly"] = p["prefixOnly"]
+        PEN.update(desc=p["desc"])
+        w.write(GLOB, p["choice"].encode()[:63].ljust(64, b"\0"))
+        w.write(STRINGS, p["choice"].encode() + b"\0")
+        w.write(STRINGS + 0x100, p["typed"].encode() + b"\0")
+        w.write(GLOB + 0x48, struct.pack("<Ii", STRINGS + 0x100, len(p["typed"])))
+        w.write(STRINGS + 0x300, p["value"].encode() + b"\0")
+        w.write(STRINGS + 0x400, (p["desc"] or "").encode() + b"\0")
+        w.write(STRINGS + 0x500, p["orig"].encode() + b"\0")
+        w.write(IGNORE_PREFIX_ONLY, bytes([p["ignore"]]))
+        w.write(OUT_BUF, b"\xCC" * 256)
+    return setup
+
+
+def hint_inputs(n, seed, args):
+    r = random.Random(seed)
+    out = []
+    for _ in range(n):
+        a = args(r)
+        out.append({"args": a, "setup": hint_setup(r)})
+    return out
+
+
+def desc_inputs():
+    out = []
+    for desc in ["", "one", "a\nb\nc", "\n\n", "x" * 300 + "\n"]:
+        def setup(w, desc=desc):
+            PEN.clear()
+            PEN.update(desc=desc)
+            w.write(STRINGS + 0x400, desc.encode() + b"\0")
+        out.append({"args": [DVAR_OBJ], "setup": setup})
+    return out
+
+
+CASES += [
+    {"name": "Con_GetAutoCompleteColorCodedStringDiscontiguous", "ret": "int", "builds": SERVER,
+     "fakes": HINT_FAKES, "observe": HINT_SEEN,
+     "inputs": hint_inputs(200, 1924, lambda r: [STRINGS, STRINGS + 0x100, r.choice([1, 3]), OUT_BUF])},
+    {"name": "Con_GetAutoCompleteColorCodedStringContiguous", "ret": "int", "builds": SERVER,
+     "fakes": HINT_FAKES, "observe": HINT_SEEN,
+     "inputs": hint_inputs(200, 1971, lambda r: [STRINGS, STRINGS + 0x100, r.choice([1, 3]), OUT_BUF])},
+    {"name": "ConDrawInput_DvarMatch", "ret": "void", "builds": SERVER, "fakes": HINT_FAKES, "observe": HINT_SEEN,
+     "inputs": hint_inputs(200, 2086, lambda r: [STRINGS])},
+    {"name": "ConDrawInput_GetDvarDescriptionLines", "ret": "int", "builds": SERVER, "fakes": HINT_FAKES,
+     "observe": HINT_SEEN, "inputs": desc_inputs()},
+    {"name": "ConDrawInput_CmdMatch", "ret": "void", "builds": SERVER, "fakes": HINT_FAKES, "observe": HINT_SEEN,
+     "inputs": hint_inputs(150, 2321, lambda r: [STRINGS])},
+    {"name": "Con_DrawAutoCompleteChoice", "ret": "void", "builds": SERVER, "fakes": HINT_FAKES,
+     "observe": HINT_SEEN, "inputs": hint_inputs(250, 2333, lambda r: [0, r.choice([0, 1]), STRINGS + 0x500])},
+]
