@@ -751,6 +751,37 @@ void PIXSetMarker(unsigned int, const char *, ...) {}
 // RB_StandardDrawCommands (in rb_draw3d_store.cpp, not replayed here)
 void RB_DrawCoronas(int) {}
 const dvar_t *store_developer = nullptr;
+// WebM/WebM_capture_pc.cpp (webm_capture_pc_store.cpp, not replayed here)
+long long Sys_PerformanceCounter() { return 0; }
+unsigned char *store_webmYPlane = nullptr;
+int store_webmCaptureWidth = 0;
+void *store_webmCaptureInputLayout = nullptr;
+unsigned char *store_webmUPlane = nullptr;
+HANDLE store_webmStreamingEvent = nullptr;
+int store_webmCaptureFps = 0;
+int store_webmCaptureHeight = 0;
+bool store_webmCaptureUnpacedSeen = false;
+int store_webmCaptureFrameCount = 0;
+int store_webmCaptureFrame = 0;
+void *store_webmCapturePixelShader = nullptr;
+int store_webmCaptureSkip = 0;
+float store_ticksPerMsec = 1.0f;
+void *store_webmCaptureVertexShader = nullptr;
+void *store_webmCaptureDepthState = nullptr;
+bool store_webmCaptureStop = false;
+int store_webmCaptureInterval = 0;
+void *store_webmCaptureView = nullptr;
+void *store_webmCaptureBlendState = nullptr;
+void (*store_webmAddFrame)(unsigned char *, unsigned char *, unsigned char *, int, int, int) = nullptr;
+void *store_webmCaptureStaging[2]{};
+void *store_webmCaptureVertexBuffer = nullptr;
+unsigned char *store_webmVPlane = nullptr;
+extern const unsigned char store_webmCaptureVertexShaderCode[0x234]{};
+extern const unsigned char store_webmCapturePixelShaderCode[0x40c]{};
+void *store_webmCaptureRasterState = nullptr;
+bool store_1421E2467 = false;
+void *store_webmCaptureTexture = nullptr;
+bool store_webmCaptureUnpaced = false;
 // RB_BloomLDR (in rb_postfx.cpp, not replayed here)
 void RB_ElectrifiedFX(const GfxViewInfo *) {}
 void RB_FlameFX(const GfxViewInfo *) {}
@@ -903,6 +934,7 @@ HWND GetDesktopWindow() { return nullptr; }
 HWND CreateWindowExA(DWORD,const char *,const char *,DWORD,int,int,int,int,HWND,HANDLE,HINSTANCE,void *) { return nullptr; }
 BOOL DestroyWindow(HWND) { return 1; }
 BOOL ResetEvent(HANDLE) { return 1; }
+HANDLE CreateEventA(void *,BOOL,BOOL,const char *) { return nullptr; }
 BOOL IsWindow(HWND) { return 0; }
 BOOL SetEvent(HANDLE) { return 1; }
 DWORD WaitForSingleObject(HANDLE,DWORD) { return 0; }

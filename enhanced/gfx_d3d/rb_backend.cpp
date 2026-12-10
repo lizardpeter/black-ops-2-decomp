@@ -43,7 +43,7 @@ void R_DX11_ReleaseSamplerStates();
 void Material_WarmAllShaders();
 extern "C" int __cdecl NvAPI_Stereo_IsActivated(void *stereoHandle, unsigned char *isStereoOn);
 extern "C" int __cdecl NvAPI_Stereo_SetConvergence(void *stereoHandle, float newConvergence);
-void store_1404B15B0();
+void WebM_Capture_Frame();
 void store_1407362F0();
 void store_140487390();
 extern bool store_1421E2467;
@@ -92,7 +92,7 @@ HRESULT R_Present(IDXGISwapChain *swapChain, UINT syncInterval)
 // src: Store 140735BC0 RB_SwapBuffers. Enhanced: the present goes through R_Present.
 void RB_SwapBuffers()
 {
-	store_1404B15B0();
+	WebM_Capture_Frame();
 	if (store_1421E2467 && store_14421181E)
 		store_1407362F0();
 	if (s_hiResShot.active)

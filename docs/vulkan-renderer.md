@@ -18,14 +18,15 @@ The result is generated into `analysis/t6mp_msstore/d3d/` (`calls.tsv`, `functio
 
 Measured on `t6mp_msstore`:
 
-- **611 call sites in 146 functions.** 129 of the functions are reconstructed in `src/` and verified against the
-  original; 17 are not yet (listed in `functions.tsv` with status `located`).
-- 117 sites have a receiver the tool can't classify by itself (a view or resource fetched through a local): they are
+- **627 call sites in 147 functions.** 133 of the functions are reconstructed in `src/` and verified against the
+  original; 14 are not yet (listed in `functions.tsv` with status `located`), one of them NVIDIA's `TxaaResolveDX`.
+- 126 sites have a receiver the tool can't classify by itself (a view or resource fetched through a local): they are
   listed with `slot<n>` for review, not guessed. Nearly all are in reconstructed functions, whose source names the call.
-- Outside the renderer's own object files (`140710000`-`140780000`) the callers are: four functions at `1404B0E60`-
-  `1404B15B0` with their own shaders, layout and a full state save and restore (`store_1404B15B0`, called from
-  RB_SwapBuffers); dynamic-texture creation and upload at `140405380`, `14047xxxx`, `14048xxxx`, `140490A30`;
-  `14049F960` (fullscreen state), `1405CD260`, `1405DF940`. None is identified yet.
+- Outside the renderer's own object files (`140710000`-`140780000`) the callers are: the livestream's frame grab at
+  `1404B0E60`-`1404B15B0` (`src/webm/webm_capture_pc_store.cpp`, reconstructed: its own shaders, layout and a full
+  state save and restore, WebM_Capture_Frame called from RB_SwapBuffers, a capture thread that converts to YUV 4:2:0
+  for the encoder); dynamic-texture creation and upload at `140405380`, `14047xxxx`, `14048xxxx`, `140490A30`;
+  `14049F960` (fullscreen state), `1405CD260`, `1405DF940`. Those are not identified yet.
 - NVIDIA's TXAA library (`TxaaOpenDX`, `1400022B0`...) makes its own D3D calls. It is a Direct3D-only binary library:
   the Vulkan renderer has no TXAA (FXAA and MSAA are the engine's own and stay).
 

@@ -160,6 +160,7 @@ HWND GetDesktopWindow();
 HWND CreateWindowExA(DWORD,const char *,const char *,DWORD,int,int,int,int,HWND,HANDLE,HINSTANCE,void *);
 BOOL DestroyWindow(HWND);
 BOOL SetEvent(HANDLE);
+HANDLE CreateEventA(void *,BOOL,BOOL,const char *);
 BOOL ResetEvent(HANDLE);
 BOOL IsWindow(HWND);
 DWORD WaitForSingleObject(HANDLE,DWORD);

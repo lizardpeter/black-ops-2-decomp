@@ -6708,3 +6708,244 @@ CASES.extend([
          {"waypoints_post": 1}, {"post_blur": 1}, {"waypoints_post": 1, "post_blur": 1}, {"next_fence": 7}, {"next_fence": 0},
      )]},
 ])
+
+
+# ---- WebM/WebM_capture_pc.cpp: WebM_Capture_CreateTargets (1404B0E60), WebM_Capture_Init (1404B0F70) ---------------
+WEBM_LOG = B11_BASE + 0xA000        # the vertex data CreateBuffer was given (compared memory)
+WEBM_SIGS = {("ID3D11Device", s * 8): sig for s, sig in (
+    (3, "ppp"), (5, "ppp"), (9, "ppp"), (11, "pipqp"), (12, "pqpp"), (15, "pqpp"), (20, "pp"), (21, "pp"), (22, "pp"))}
+WEBM_DUMPS = {("ID3D11Device", s * 8): d for s, d in (
+    (3, {0: 20}), (5, {0: 0x2c}), (9, {1: 12}), (12, {0: 16}), (15, {0: 16}), (20, {0: 0x108}),
+    (21, {0: 0x34}), (22, {0: 0x28}))}
+
+
+def _webm_elements(call):
+    """CreateInputLayout's elements, each semantic name by its text (the original's and the reconstruction's string
+    literals are at different addresses)."""
+    out = b""
+    for i in range(call.arg(1)):
+        element = bytes(call.mu.mem_read(call.arg(0) + 0x20 * i, 0x20))
+        name = struct.unpack("<Q", element[:8])[0]
+        text = bytes(call.mu.mem_read(name, 16))
+        out += text[:text.index(b"\0") + 1] + element[8:]
+    call.write(WEBM_LOG + 0x60, out)
+
+
+def _webm_created(kind, log_init=False):
+    def result(call):
+        if call.offset == 11 * 8:
+            _webm_elements(call)
+        if log_init:
+            sysmem = struct.unpack("<Q", bytes(call.mu.mem_read(call.arg(1), 8)))[0]
+            call.write(WEBM_LOG, bytes(call.mu.mem_read(sysmem, 80)) + bytes(call.mu.mem_read(call.arg(1) + 8, 8)))
+        call.out_object(len([c for c in WEBM_SIGS[("ID3D11Device", call.offset)] if c]) - 1, kind)
+        return 0
+    return result
+
+
+def webm_setup(view=False, width=1280, height=720, frames=5, null_device=False):
+    def setup(w):
+        model = ComModel(WEBM_SIGS, dumps=WEBM_DUMPS)
+        model.install(w.m)
+        for slot, kind in ((3, "ID3D11Resource"), (5, "ID3D11Resource"), (9, "ID3D11View"), (11, "ID3D11InputLayout"),
+                           (12, "ID3D11Shader"), (15, "ID3D11Shader"), (20, "ID3D11State"), (21, "ID3D11State"),
+                           (22, "ID3D11State")):
+            model.results[("ID3D11Device", slot * 8)] = _webm_created(kind, log_init=slot == 3)
+        w.write(DX_VA + 0x8, struct.pack("<Q", model.new("ID3D11Device")))
+        w.u32(0x144261AF0, width)
+        w.u32(0x144261B64, height)
+        w.write(0x144261B00, bytes(0x60))
+        if view:
+            w.write(0x144261B50, struct.pack("<Q", 0x5B50))
+        w.u32(0x144261B58, frames)
+        w.write(0x1421ED5E8, struct.pack("<Q", 0))
+    return setup
+
+
+def _webm_event(m, mu):
+    mu.reg_write(X.UC_X86_REG_RAX, 0xE7E7 + mu.reg_read(X.UC_X86_REG_RCX) + 2 * mu.reg_read(X.UC_X86_REG_RDX)
+                 + 4 * mu.reg_read(X.UC_X86_REG_R8) + 8 * mu.reg_read(X.UC_X86_REG_R9))
+
+
+CASES.extend([
+    {"name": "WebM_Capture_CreateTargets", "ret": "void", "builds": STORE,
+     "inputs": [{"args": [], "setup": webm_setup(**kw)} for kw in (
+         {}, {"view": True}, {"width": 640, "height": 360}, {"width": 0, "height": 0}, {"width": -1, "height": 7},
+         {"frames": 0},
+     )]},
+    {"name": "WebM_Capture_Init", "ret": "void", "builds": STORE,
+     "imports": {"kernel32.dll!CreateEventA": (_webm_event, 4)},
+     "inputs": [{"args": [], "setup": webm_setup()}]},
+])
+
+
+# ---- WebM/WebM_capture_pc.cpp: WebM_Capture_Thread (1404B11E0), Sys_SetWebMStreamingEvent (1404B15A0) -------------
+WEBM_PIXELS = B11_BASE + 0xC000     # the mapped staging texture's bytes
+WEBM_PLANES = B11_BASE + 0xE000     # Y, then U, then V (compared memory)
+WEBM_TICKS = B11_BASE + 0x9F40      # what each faked Sys_PerformanceCounter call returns, in turn
+_webm = {}
+
+
+def _webm_counter(mu):
+    n = _webm["ticks"]
+    _webm["ticks"] = n + 1
+    return struct.unpack("<q", bytes(mu.mem_read(WEBM_TICKS + 8 * min(n, 15), 8)))[0]
+
+
+def _webm_add_frame(mu):
+    """The encoder input: the planes' pointers and sizes are logged by observe; the stop flag goes up after the
+    case's frame count."""
+    _webm["frames"] += 1
+    if _webm["frames"] >= _webm["stop_after"]:
+        _webm["m"].program_write(0x1421E45C4, b"\x01")
+
+
+def _webm_import(tag, ret=0):
+    def model(m, mu):
+        m.program_write(WEBM_PLANES - 0x100 + 8 * (_webm.setdefault("imports", 0) % 32),
+                        tag + struct.pack("<I", mu.reg_read(X.UC_X86_REG_RCX) & 0xFFFFFFFF))
+        _webm["imports"] += 1
+        mu.reg_write(X.UC_X86_REG_RAX, ret)
+    return model
+
+
+def webm_thread_setup(width=8, height=4, frames=2, stop=0, unpaced=0, seen=0, fps=24, ticks_per_ms=1.0,
+                      ticks=(0, 10, 20, 100, 110, 200, 300, 400), frame=3, pixels=None):
+    def setup(w):
+        _webm.update(m=w.m, ticks=0, frames=0, stop_after=frames, imports=0)
+        model = ComModel({("ID3D11DeviceContext", 14 * 8): "piiip", ("ID3D11DeviceContext", 15 * 8): "pi"})
+        model.install(w.m)
+        model.results[("ID3D11DeviceContext", 14 * 8)] = (
+            lambda call: (call.write(call.arg(4), struct.pack("<QII", WEBM_PIXELS, 0x7777, 0)), 0)[1])
+        w.write(DX_VA + 0x10, struct.pack("<Q", model.new("ID3D11DeviceContext")))
+        w.write(0x144261B40, struct.pack("<QQ", model.new("ID3D11Resource"), model.new("ID3D11Resource")))
+        w.u32(0x144261AF0, width)
+        w.u32(0x144261B64, height)
+        w.u32(0x144261AFC, frame)
+        w.u8(0x1421E45C4, stop)
+        w.u8(0x14421181C, unpaced)
+        w.u8(0x14421181D, seen)
+        w.u8(0x1421E2467, 1)
+        w.u32(0x140A678D8, fps)
+        w.write(0x140A4A5C0, struct.pack("<f", ticks_per_ms))
+        w.write(WEBM_TICKS, struct.pack("<16q", *(list(ticks) + [ticks[-1]] * (16 - len(ticks)))))
+        size = max(0, width) * max(0, height)
+        data = pixels or bytes((i * 37 + 11) & 0xFF for i in range(0x2000))
+        w.write(WEBM_PIXELS, data[:0x2000])
+        w.write(WEBM_PLANES, bytes(0x1000))
+        w.write(0x1421ED5D0, struct.pack("<QQQ", WEBM_PLANES, WEBM_PLANES + 0x400, WEBM_PLANES + 0x600))
+        w.write(0x1421E45C8, struct.pack("<Q", 0x1404B0E60))     # the encoder input: faked below
+        w.write(0x1421ED5E8, struct.pack("<Q", 0xE7E7))
+    return setup
+
+
+CASES.extend([
+    {"name": "WebM_Capture_Thread", "ret": "int", "builds": STORE,
+     "imports": {"kernel32.dll!Sleep": (_webm_import(b"SLEP"), 1),
+                 "kernel32.dll!WaitForSingleObject": (_webm_import(b"WAIT"), 2),
+                 "kernel32.dll!EnterCriticalSection": (_webm_import(b"ENTR"), 1),
+                 "kernel32.dll!LeaveCriticalSection": (_webm_import(b"LEAV"), 1)},
+     "fakes": {"Sys_PerformanceCounter": _webm_counter, "WebM_Capture_CreateTargets": _webm_add_frame},
+     "observe": {"WebM_Capture_CreateTargets": "qqqiii"},
+     "inputs": [{"args": [0x1234, 0x5678], "setup": webm_thread_setup(**kw)} for kw in (
+         {}, {"frames": 1}, {"frames": 3}, {"stop": 1}, {"unpaced": 1}, {"unpaced": 1, "seen": 1}, {"seen": 1},
+         {"fps": 60}, {"fps": 1}, {"fps": 0}, {"fps": -24}, {"ticks_per_ms": 0.25}, {"ticks_per_ms": 1000.0},
+         {"ticks": (0, -5, 0, 10)}, {"ticks": (0, -(1 << 62), 0, 0)}, {"ticks": (100, 99, 200)},
+         {"ticks": (0, 41, 50, 92)}, {"ticks": (0, 42, 50, 50)},
+         {"width": 2, "height": 2}, {"width": 7, "height": 5}, {"width": 1, "height": 1}, {"width": 0, "height": 4},
+         {"width": -4, "height": 4}, {"width": 8, "height": 0}, {"width": 8, "height": -2}, {"width": 16, "height": 6},
+         {"width": 9, "height": 3}, {"frame": 0}, {"frame": -1}, {"pixels": bytes([0xFF] * 0x2000)},
+     )]},
+    {"name": "Sys_SetWebMStreamingEvent", "ret": "void", "builds": STORE,
+     "imports": {"kernel32.dll!SetEvent": (_webm_import(b"SETE", 1), 1)},
+     "inputs": [{"args": [], "setup": webm_thread_setup()}]},
+])
+
+
+# ---- WebM/WebM_capture_pc.cpp: WebM_Capture_Frame (1404B15B0) ----------------------------------------------------------
+CAP_SIGS = {("ID3D11DeviceContext", s * 8): sig for s, sig in (
+    (89, "ipp"), (73, "iip"), (76, "ppp"), (74, "ppp"), (75, "iip"), (94, "p"), (92, "pp"), (91, "ppp"), (78, "p"),
+    (95, "pp"), (47, "pp"), (44, "ip"), (33, "ipp"), (8, "iip"), (11, "ppi"), (9, "ppi"), (43, "p"), (36, "pi"),
+    (35, "ppi"), (17, "p"), (24, "i"), (18, "iippp"), (13, "ii"), (10, "iip"))}
+CAP_SIGS.update({("ID3D11View", 7 * 8): "p", ("ID3D11View", 2 * 8): "", ("ID3D11Resource", 2 * 8): "",
+                 ("IUnknown", 2 * 8): ""})
+CAP_DUMPS = {("ID3D11DeviceContext", s * 8): d for s, d in (
+    (44, {1: 24}), (33, {1: 8}), (8, {2: 8}), (18, {2: 8, 3: 4, 4: 4}), (10, {2: 8}), (35, {1: 16}))}
+_CAP_OUTS = {89: (1, 2), 73: (2,), 76: (0, 1), 74: (0, 1), 75: (2,), 94: (0,), 92: (0,), 91: (0,), 78: (0,)}
+
+
+def cap_setup(enabled=1, unpaced=0, seen=1, skip=0, interval=2, frame_count=3, width=640, height=360, missing=(),
+              seen_after=None, unpaced_after=None):
+    """missing: the saved-state slots (by method) that hand back null. seen_after / unpaced_after: the Sleep call after
+    which the capture thread sets store_webmCaptureUnpacedSeen / clears store_webmCaptureUnpaced."""
+    def setup(w):
+        _webm.update(m=w.m, sleeps=0, imports=0)
+        model = ComModel(CAP_SIGS, dumps=CAP_DUMPS)
+        model.install(w.m)
+        for slot, outs in _CAP_OUTS.items():
+            def result(call, slot=slot, outs=outs):
+                for i in outs:
+                    if slot in missing:
+                        call.write(call.arg(i), bytes(8))
+                    else:
+                        call.out_object(i, "IUnknown")
+                if slot == 92:
+                    call.write(call.arg(1), struct.pack("<I", 0x55))
+                if slot == 91:
+                    call.write(call.arg(1), struct.pack("<4f", 0.25, 0.5, 0.75, 1.0))
+                    call.write(call.arg(2), struct.pack("<I", 0xF0F0F0F0))
+                return 0
+            model.results[("ID3D11DeviceContext", slot * 8)] = result
+        model.results[("ID3D11DeviceContext", 95 * 8)] = lambda call: (
+            call.write(call.arg(0), struct.pack("<I", 2)),
+            call.write(call.arg(1), struct.pack("<12f", 0, 0, 1280, 720, 0, 1, 5, 6, 7, 8, 0, 1)), 0)[2]
+        model.results[("ID3D11View", 7 * 8)] = lambda call: (call.out_object(0, "ID3D11Resource"), 0)[1]
+        w.write(DX_VA + 0x10, struct.pack("<Q", model.new("ID3D11DeviceContext")))
+        image = w.alloc(struct.pack("<Q", model.new("ID3D11View")) + bytes(0x38))
+        w.write(RENDER_TARGETS + 0x20 * 2 + 8, struct.pack("<Q", model.new("ID3D11View")))
+        w.write(RENDER_TARGETS + 0x20 * 7, struct.pack("<Q", image))
+        for i, va in enumerate(range(0x144261B00, 0x144261B38, 8)):
+            w.write(va, struct.pack("<Q", 0xB000 + i))
+        w.write(0x144261B38, struct.pack("<QQQQQ", 0xB38, 0xB40, 0xB48, 0, 0xB50))
+        w.u32(0x144261AF0, width)
+        w.u32(0x144261B64, height)
+        w.u32(0x144261AF4, skip)
+        w.u32(0x144261B60, interval)
+        w.u32(0x144261B58, frame_count)
+        w.u32(0x144261AFC, 7)
+        w.u8(0x1421E2467, enabled)
+        w.u8(0x14421181C, unpaced)
+        w.u8(0x14421181D, seen)
+        w.write(0x1421ED5E8, struct.pack("<Q", 0xE7E7))
+        _webm["seen_after"], _webm["unpaced_after"] = seen_after, unpaced_after
+    return setup
+
+
+def _cap_sleep(m, mu):
+    _webm["sleeps"] += 1
+    if _webm["sleeps"] == _webm["seen_after"]:
+        m.program_write(0x14421181D, b"\x01")
+    if _webm["sleeps"] == _webm["unpaced_after"]:
+        m.program_write(0x14421181C, b"\x00")
+    _webm_import(b"SLEP")(m, mu)
+
+
+CASES.extend([
+    {"name": "WebM_Capture_Frame", "ret": "void", "builds": STORE,
+     "imports": {"kernel32.dll!Sleep": (_cap_sleep, 1), "kernel32.dll!SetEvent": (_webm_import(b"SETE", 1), 1),
+                 "kernel32.dll!EnterCriticalSection": (_webm_import(b"ENTR"), 1),
+                 "kernel32.dll!LeaveCriticalSection": (_webm_import(b"LEAV"), 1)},
+     "inputs": [{"args": [], "setup": cap_setup(**kw)} for kw in (
+         {}, {"enabled": 0}, {"seen": 0}, {"frame_count": 0}, {"frame_count": 1}, {"frame_count": 2},
+         {"frame_count": -1}, {"width": 1, "height": 1}, {"width": -3, "height": 0},
+         {"missing": (89,)}, {"missing": (73, 76)}, {"missing": (74, 75, 94)}, {"missing": (92, 91, 78)},
+         {"missing": tuple(_CAP_OUTS)},
+         # unpaced: the interval, then waiting for the thread
+         {"unpaced": 1, "skip": 0, "interval": 2}, {"unpaced": 1, "skip": 1, "interval": 2},
+         {"unpaced": 1, "skip": 5, "interval": 2}, {"unpaced": 1, "skip": -1, "interval": 0},
+         {"unpaced": 1, "skip": 1, "interval": 2, "seen": 0, "seen_after": 1},
+         {"unpaced": 1, "skip": 1, "interval": 2, "seen": 0, "seen_after": 3},
+         {"unpaced": 1, "skip": 1, "interval": 2, "seen": 0, "unpaced_after": 2},
+         {"unpaced": 1, "skip": 1, "interval": 2, "seen": 1, "frame_count": 0},
+     )]},
+])

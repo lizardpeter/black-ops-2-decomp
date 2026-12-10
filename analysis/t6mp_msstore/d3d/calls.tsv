@@ -94,68 +94,68 @@ function	name	site	slot	interface	method	receiver	confidence
 140490A30		140490D68	2	IUnknown	Release	unknown	medium
 14049F960		14049FD40	10	IDXGISwapChain	SetFullscreenState	dx.swapChain	high
 14049F960		14049FEBB	11	IDXGISwapChain	GetFullscreenState	dx.swapChain	high
-1404B0E60		1404B0ED4	5	ID3D11Device	CreateTexture2D	dx.device	high
-1404B0E60		1404B0F01	5	ID3D11Device	CreateTexture2D	dx.device	high
-1404B0E60		1404B0F1D	5	ID3D11Device	CreateTexture2D	dx.device	high
-1404B0E60		1404B0F53	9	ID3D11Device	CreateRenderTargetView	dx.device	high
-1404B0F70		1404B0FAB	12	ID3D11Device	CreateVertexShader	dx.device	high
-1404B0F70		1404B0FD4	15	ID3D11Device	CreatePixelShader	dx.device	high
-1404B0F70		1404B104F	3	ID3D11Device	CreateBuffer	dx.device	high
-1404B0F70		1404B10BE	11	ID3D11Device	CreateInputLayout	dx.device	high
-1404B0F70		1404B10EB	20	ID3D11Device	CreateBlendState	dx.device	high
-1404B0F70		1404B1125	21	ID3D11Device	CreateDepthStencilState	dx.device	high
-1404B0F70		1404B116F	22	ID3D11Device	CreateRasterizerState	dx.device	high
-1404B11E0		1404B131F	14	ID3D11DeviceContext	Map	dx.context	high
-1404B11E0		1404B14D3	15	ID3D11DeviceContext	Unmap	dx.context	high
-1404B15B0	store_1404B15B0	1404B1699	89	ID3D11DeviceContext	OMGetRenderTargets	dx.context	high
-1404B15B0	store_1404B15B0	1404B16B4	73	ID3D11DeviceContext	PSGetShaderResources	dx.context	high
-1404B15B0	store_1404B15B0	1404B16D4	76	ID3D11DeviceContext	VSGetShader	dx.context	high
-1404B15B0	store_1404B15B0	1404B16F4	74	ID3D11DeviceContext	PSGetShader	dx.context	high
-1404B15B0	store_1404B15B0	1404B170F	75	ID3D11DeviceContext	PSGetSamplers	dx.context	high
-1404B15B0	store_1404B15B0	1404B1723	94	ID3D11DeviceContext	RSGetState	dx.context	high
-1404B15B0	store_1404B15B0	1404B173C	92	ID3D11DeviceContext	OMGetDepthStencilState	dx.context	high
-1404B15B0	store_1404B15B0	1404B1759	91	ID3D11DeviceContext	OMGetBlendState	dx.context	high
-1404B15B0	store_1404B15B0	1404B176D	78	ID3D11DeviceContext	IAGetInputLayout	dx.context	high
-1404B15B0	store_1404B15B0	1404B1788	95	ID3D11DeviceContext	RSGetViewports	dx.context	high
-1404B15B0	store_1404B15B0	1404B17AB	7		slot7	global:142C3F7D8	low
-1404B15B0	store_1404B15B0	1404B17C0	7		slot7	[global:142C3F870+0x0]	low
-1404B15B0	store_1404B15B0	1404B17D7	47	ID3D11DeviceContext	CopyResource	dx.context	high
-1404B15B0	store_1404B15B0	1404B17E5	2	IUnknown	Release	unknown	medium
-1404B15B0	store_1404B15B0	1404B17F0	2	IUnknown	Release	unknown	medium
-1404B15B0	store_1404B15B0	1404B183A	44	ID3D11DeviceContext	RSSetViewports	dx.context	high
-1404B15B0	store_1404B15B0	1404B1858	33	ID3D11DeviceContext	OMSetRenderTargets	dx.context	high
-1404B15B0	store_1404B15B0	1404B1875	8	ID3D11DeviceContext	PSSetShaderResources	dx.context	high
-1404B15B0	store_1404B15B0	1404B188F	11	ID3D11DeviceContext	VSSetShader	dx.context	high
-1404B15B0	store_1404B15B0	1404B18A9	9	ID3D11DeviceContext	PSSetShader	dx.context	high
-1404B15B0	store_1404B15B0	1404B18BD	43	ID3D11DeviceContext	RSSetState	dx.context	high
-1404B15B0	store_1404B15B0	1404B18D7	36	ID3D11DeviceContext	OMSetDepthStencilState	dx.context	high
-1404B15B0	store_1404B15B0	1404B18F7	35	ID3D11DeviceContext	OMSetBlendState	dx.context	high
-1404B15B0	store_1404B15B0	1404B190E	17	ID3D11DeviceContext	IASetInputLayout	dx.context	high
-1404B15B0	store_1404B15B0	1404B1923	24	ID3D11DeviceContext	IASetPrimitiveTopology	dx.context	high
-1404B15B0	store_1404B15B0	1404B1956	18	ID3D11DeviceContext	IASetVertexBuffers	dx.context	high
-1404B15B0	store_1404B15B0	1404B196D	13	ID3D11DeviceContext	Draw	dx.context	high
-1404B15B0	store_1404B15B0	1404B1996	47	ID3D11DeviceContext	CopyResource	dx.context	high
-1404B15B0	store_1404B15B0	1404B19EF	24	ID3D11DeviceContext	IASetPrimitiveTopology	dx.context	high
-1404B15B0	store_1404B15B0	1404B1A0E	33	ID3D11DeviceContext	OMSetRenderTargets	dx.context	high
-1404B15B0	store_1404B15B0	1404B1A29	8	ID3D11DeviceContext	PSSetShaderResources	dx.context	high
-1404B15B0	store_1404B15B0	1404B1A41	11	ID3D11DeviceContext	VSSetShader	dx.context	high
-1404B15B0	store_1404B15B0	1404B1A59	9	ID3D11DeviceContext	PSSetShader	dx.context	high
-1404B15B0	store_1404B15B0	1404B1A71	10	ID3D11DeviceContext	PSSetSamplers	dx.context	high
-1404B15B0	store_1404B15B0	1404B1A82	43	ID3D11DeviceContext	RSSetState	dx.context	high
-1404B15B0	store_1404B15B0	1404B1A9B	36	ID3D11DeviceContext	OMSetDepthStencilState	dx.context	high
-1404B15B0	store_1404B15B0	1404B1AB8	35	ID3D11DeviceContext	OMSetBlendState	dx.context	high
-1404B15B0	store_1404B15B0	1404B1ACC	17	ID3D11DeviceContext	IASetInputLayout	dx.context	high
-1404B15B0	store_1404B15B0	1404B1AE6	44	ID3D11DeviceContext	RSSetViewports	dx.context	high
-1404B15B0	store_1404B15B0	1404B1AF9	2	IUnknown	Release	unknown	medium
-1404B15B0	store_1404B15B0	1404B1B09	2	IUnknown	Release	unknown	medium
-1404B15B0	store_1404B15B0	1404B1B19	2	IUnknown	Release	unknown	medium
-1404B15B0	store_1404B15B0	1404B1B29	2	IUnknown	Release	unknown	medium
-1404B15B0	store_1404B15B0	1404B1B39	2	IUnknown	Release	unknown	medium
-1404B15B0	store_1404B15B0	1404B1B49	2	IUnknown	Release	unknown	medium
-1404B15B0	store_1404B15B0	1404B1B58	2	IUnknown	Release	unknown	medium
-1404B15B0	store_1404B15B0	1404B1B67	2	IUnknown	Release	unknown	medium
-1404B15B0	store_1404B15B0	1404B1B76	2	IUnknown	Release	unknown	medium
-1404B15B0	store_1404B15B0	1404B1B85	2	IUnknown	Release	unknown	medium
+1404B0E60	WebM_Capture_CreateTargets	1404B0ED4	5	ID3D11Device	CreateTexture2D	dx.device	high
+1404B0E60	WebM_Capture_CreateTargets	1404B0F01	5	ID3D11Device	CreateTexture2D	dx.device	high
+1404B0E60	WebM_Capture_CreateTargets	1404B0F1D	5	ID3D11Device	CreateTexture2D	dx.device	high
+1404B0E60	WebM_Capture_CreateTargets	1404B0F53	9	ID3D11Device	CreateRenderTargetView	dx.device	high
+1404B0F70	WebM_Capture_Init	1404B0FAB	12	ID3D11Device	CreateVertexShader	dx.device	high
+1404B0F70	WebM_Capture_Init	1404B0FD4	15	ID3D11Device	CreatePixelShader	dx.device	high
+1404B0F70	WebM_Capture_Init	1404B104F	3	ID3D11Device	CreateBuffer	dx.device	high
+1404B0F70	WebM_Capture_Init	1404B10BE	11	ID3D11Device	CreateInputLayout	dx.device	high
+1404B0F70	WebM_Capture_Init	1404B10EB	20	ID3D11Device	CreateBlendState	dx.device	high
+1404B0F70	WebM_Capture_Init	1404B1125	21	ID3D11Device	CreateDepthStencilState	dx.device	high
+1404B0F70	WebM_Capture_Init	1404B116F	22	ID3D11Device	CreateRasterizerState	dx.device	high
+1404B11E0	WebM_Capture_Thread	1404B131F	14	ID3D11DeviceContext	Map	dx.context	high
+1404B11E0	WebM_Capture_Thread	1404B14D3	15	ID3D11DeviceContext	Unmap	dx.context	high
+1404B15B0	WebM_Capture_Frame	1404B1699	89	ID3D11DeviceContext	OMGetRenderTargets	dx.context	high
+1404B15B0	WebM_Capture_Frame	1404B16B4	73	ID3D11DeviceContext	PSGetShaderResources	dx.context	high
+1404B15B0	WebM_Capture_Frame	1404B16D4	76	ID3D11DeviceContext	VSGetShader	dx.context	high
+1404B15B0	WebM_Capture_Frame	1404B16F4	74	ID3D11DeviceContext	PSGetShader	dx.context	high
+1404B15B0	WebM_Capture_Frame	1404B170F	75	ID3D11DeviceContext	PSGetSamplers	dx.context	high
+1404B15B0	WebM_Capture_Frame	1404B1723	94	ID3D11DeviceContext	RSGetState	dx.context	high
+1404B15B0	WebM_Capture_Frame	1404B173C	92	ID3D11DeviceContext	OMGetDepthStencilState	dx.context	high
+1404B15B0	WebM_Capture_Frame	1404B1759	91	ID3D11DeviceContext	OMGetBlendState	dx.context	high
+1404B15B0	WebM_Capture_Frame	1404B176D	78	ID3D11DeviceContext	IAGetInputLayout	dx.context	high
+1404B15B0	WebM_Capture_Frame	1404B1788	95	ID3D11DeviceContext	RSGetViewports	dx.context	high
+1404B15B0	WebM_Capture_Frame	1404B17AB	7		slot7	global:142C3F7D8	low
+1404B15B0	WebM_Capture_Frame	1404B17C0	7		slot7	[global:142C3F870+0x0]	low
+1404B15B0	WebM_Capture_Frame	1404B17D7	47	ID3D11DeviceContext	CopyResource	dx.context	high
+1404B15B0	WebM_Capture_Frame	1404B17E5	2	IUnknown	Release	unknown	medium
+1404B15B0	WebM_Capture_Frame	1404B17F0	2	IUnknown	Release	unknown	medium
+1404B15B0	WebM_Capture_Frame	1404B183A	44	ID3D11DeviceContext	RSSetViewports	dx.context	high
+1404B15B0	WebM_Capture_Frame	1404B1858	33	ID3D11DeviceContext	OMSetRenderTargets	dx.context	high
+1404B15B0	WebM_Capture_Frame	1404B1875	8	ID3D11DeviceContext	PSSetShaderResources	dx.context	high
+1404B15B0	WebM_Capture_Frame	1404B188F	11	ID3D11DeviceContext	VSSetShader	dx.context	high
+1404B15B0	WebM_Capture_Frame	1404B18A9	9	ID3D11DeviceContext	PSSetShader	dx.context	high
+1404B15B0	WebM_Capture_Frame	1404B18BD	43	ID3D11DeviceContext	RSSetState	dx.context	high
+1404B15B0	WebM_Capture_Frame	1404B18D7	36	ID3D11DeviceContext	OMSetDepthStencilState	dx.context	high
+1404B15B0	WebM_Capture_Frame	1404B18F7	35	ID3D11DeviceContext	OMSetBlendState	dx.context	high
+1404B15B0	WebM_Capture_Frame	1404B190E	17	ID3D11DeviceContext	IASetInputLayout	dx.context	high
+1404B15B0	WebM_Capture_Frame	1404B1923	24	ID3D11DeviceContext	IASetPrimitiveTopology	dx.context	high
+1404B15B0	WebM_Capture_Frame	1404B1956	18	ID3D11DeviceContext	IASetVertexBuffers	dx.context	high
+1404B15B0	WebM_Capture_Frame	1404B196D	13	ID3D11DeviceContext	Draw	dx.context	high
+1404B15B0	WebM_Capture_Frame	1404B1996	47	ID3D11DeviceContext	CopyResource	dx.context	high
+1404B15B0	WebM_Capture_Frame	1404B19EF	24	ID3D11DeviceContext	IASetPrimitiveTopology	dx.context	high
+1404B15B0	WebM_Capture_Frame	1404B1A0E	33	ID3D11DeviceContext	OMSetRenderTargets	dx.context	high
+1404B15B0	WebM_Capture_Frame	1404B1A29	8	ID3D11DeviceContext	PSSetShaderResources	dx.context	high
+1404B15B0	WebM_Capture_Frame	1404B1A41	11	ID3D11DeviceContext	VSSetShader	dx.context	high
+1404B15B0	WebM_Capture_Frame	1404B1A59	9	ID3D11DeviceContext	PSSetShader	dx.context	high
+1404B15B0	WebM_Capture_Frame	1404B1A71	10	ID3D11DeviceContext	PSSetSamplers	dx.context	high
+1404B15B0	WebM_Capture_Frame	1404B1A82	43	ID3D11DeviceContext	RSSetState	dx.context	high
+1404B15B0	WebM_Capture_Frame	1404B1A9B	36	ID3D11DeviceContext	OMSetDepthStencilState	dx.context	high
+1404B15B0	WebM_Capture_Frame	1404B1AB8	35	ID3D11DeviceContext	OMSetBlendState	dx.context	high
+1404B15B0	WebM_Capture_Frame	1404B1ACC	17	ID3D11DeviceContext	IASetInputLayout	dx.context	high
+1404B15B0	WebM_Capture_Frame	1404B1AE6	44	ID3D11DeviceContext	RSSetViewports	dx.context	high
+1404B15B0	WebM_Capture_Frame	1404B1AF9	2	IUnknown	Release	unknown	medium
+1404B15B0	WebM_Capture_Frame	1404B1B09	2	IUnknown	Release	unknown	medium
+1404B15B0	WebM_Capture_Frame	1404B1B19	2	IUnknown	Release	unknown	medium
+1404B15B0	WebM_Capture_Frame	1404B1B29	2	IUnknown	Release	unknown	medium
+1404B15B0	WebM_Capture_Frame	1404B1B39	2	IUnknown	Release	unknown	medium
+1404B15B0	WebM_Capture_Frame	1404B1B49	2	IUnknown	Release	unknown	medium
+1404B15B0	WebM_Capture_Frame	1404B1B58	2	IUnknown	Release	unknown	medium
+1404B15B0	WebM_Capture_Frame	1404B1B67	2	IUnknown	Release	unknown	medium
+1404B15B0	WebM_Capture_Frame	1404B1B76	2	IUnknown	Release	unknown	medium
+1404B15B0	WebM_Capture_Frame	1404B1B85	2	IUnknown	Release	unknown	medium
 1405CD260		1405CD2C2	14	ID3D11DeviceContext	Map	dx.context	high
 1405CD260		1405CD920	15	ID3D11DeviceContext	Unmap	dx.context	high
 1405DF940		1405E0028	5	ID3D11Device	CreateTexture2D	dx.device	high

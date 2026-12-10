@@ -33,7 +33,7 @@ extern "C" int __cdecl NvAPI_Stereo_SetConvergence(void *stereoHandle, float new
 #include <d3d11.h>
 #include "gfx_d3d/r_pipeline_state_store.h"  // GfxBackEndData
 // Store only (names made up): what the Store revision adds around the present (not yet read)
-void store_1404B15B0();
+void WebM_Capture_Frame();
 void store_1407362F0();
 void store_140487390();
 extern bool store_1421E2467;
@@ -57,7 +57,7 @@ void TRACK_bg_weapons();
 void RB_SwapBuffers()
 {
 #ifdef T6_STORE
-	store_1404B15B0();
+	WebM_Capture_Frame();
 	if (store_1421E2467 && store_14421181E)
 		store_1407362F0();
 	if (s_hiResShot.active)

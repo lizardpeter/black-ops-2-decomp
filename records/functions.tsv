@@ -1065,3 +1065,8 @@ CoDMPServer_PC	004F8E80	matches	src/client/cl_console.cpp	Con_OneTimeInit; tests
 CoDMPServer_PC	004F8CD0	matches	src/client/cl_console.cpp	CL_PlayTextFXPulseSounds; tests/differential/test_cl_console.py
 t6mp_msstore	140737520	matches	src/gfx_d3d/rb_backend_store.cpp	R_DrawSurfsDepthOnly; tests/differential/test_r_state.py (the default case loops forever in the original and is not reachable by a test)
 t6mp_msstore	140718370	matches	src/gfx_d3d/rb_draw3d_store.cpp	RB_StandardDrawCommands; tests/differential/test_r_state.py
+t6mp_msstore	1404B0E60	matches	src/webm/webm_capture_pc_store.cpp	WebM_Capture_CreateTargets; tests/differential/test_r_state.py
+t6mp_msstore	1404B0F70	matches	src/webm/webm_capture_pc_store.cpp	WebM_Capture_Init; tests/differential/test_r_state.py
+t6mp_msstore	1404B11E0	matches	src/webm/webm_capture_pc_store.cpp	WebM_Capture_Thread; tests/differential/test_r_state.py
+t6mp_msstore	1404B15A0	matches	src/webm/webm_capture_pc_store.cpp	Sys_SetWebMStreamingEvent; tests/differential/test_r_state.py
+t6mp_msstore	1404B15B0	matches	src/webm/webm_capture_pc_store.cpp	WebM_Capture_Frame; tests/differential/test_r_state.py

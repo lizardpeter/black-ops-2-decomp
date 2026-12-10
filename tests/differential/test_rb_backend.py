@@ -168,9 +168,9 @@ SEEN = {CALLBACK: "b", "Dvar_ValuesEqual": "i", "Dvar_SetVariant": "q", "Materia
 SERVER_FAKES = dict(FAKES, PIXBeginNamedEvent=lambda mu: None, Sys_IsRenderThread=lambda mu: STATE["render_thread"],
                     TRACK_bg_weapons=lambda mu: None, Assert_MyHandler=lambda mu: 1)
 SERVER_SEEN = dict(SEEN, PIXBeginNamedEvent="is", TRACK_bg_weapons="", Assert_MyHandler="siiss")
-STORE_FAKES = dict(FAKES, store_1404B15B0=lambda mu: None, store_1407362F0=lambda mu: None,
+STORE_FAKES = dict(FAKES, WebM_Capture_Frame=lambda mu: None, store_1407362F0=lambda mu: None,
                    store_140487390=lambda mu: None)
-STORE_SEEN = dict(SEEN, store_1404B15B0="", store_1407362F0="", store_140487390="")
+STORE_SEEN = dict(SEEN, WebM_Capture_Frame="", store_1407362F0="", store_140487390="")
 
 
 def dvar(w, slot, index, dtype, value, latched=None):
