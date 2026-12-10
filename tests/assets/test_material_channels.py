@@ -11,6 +11,8 @@ texture's channels as the name says (tools/shaders/channels.py traces where each
   holds gloss: then the vertex colour's alpha does); `replace` with gloss elsewhere: it is not read;
 - weapon camo (the pass also binds colorDetailMap, the camo pattern): layer 0's colour alpha is the camo mask and
   reaches the colour, whatever the blend letter;
+- an occlusion map: with camo red, green and blue all reach the colour; without, green and blue do and red is not
+  read; alpha never is;
 - a layer over layer 0: `blend`, `alpha_test` and `add` weight it by its colour map's alpha, `multiply` doesn't
   read that alpha.
 
@@ -52,6 +54,13 @@ def problems(r, ch):
         c = bound.get(maps.get('specular'))
         if c and ('lod' not in c.get('w', ()) or not all('color' in c.get(x, ()) for x in 'xyz')):
             out.append(f'{maps["specular"]} reads {c}')
+        occ = bound.get(maps.get('occlusion'))
+        if occ is not None:
+            # camo: red diffuse occlusion, green specular, blue shades the camo pattern; otherwise green specular,
+            # blue diffuse and red unread
+            want = 'xyz' if 'colorDetailMap' in bound else 'yz'
+            if any('color' not in occ.get(x, ()) for x in want) or occ.get('w') or (want == 'yz' and occ.get('x')):
+                out.append(f'{maps["occlusion"]} reads {occ}')
         color = bound.get(maps.get('color'), {})
         alpha = set(color.get('w', ()))
         if layer['gloss_in_color_alpha'] and 'lod' not in alpha:

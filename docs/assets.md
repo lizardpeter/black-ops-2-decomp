@@ -145,8 +145,9 @@ Types with no Store loader can't occur in a Store zone.
   `tools/assets/material.py` and `t6zone material`, identical in CI. The lit sets' names give each layer's blend
   and maps, and what every channel means (gamma 2, two-slope normals, gloss in specular or colour alpha) and the
   shading formulas are read from the shaders; `tools/shaders/channels.py` traces each channel through the code and
-  `tests/assets/test_material_channels.py` checks the name rules on every layered material in CI. Left: occlusion
-  channels, the effect/UI/water sets, the world layer weight's source.
+  `tests/assets/test_material_channels.py` checks the name rules on every layered material in CI. Constant names past
+  12 characters, occlusion channels and the world layer weights (vertex colour) are done too. Left: the effect, UI
+  and water sets, which don't name layers.
 
 - **Images** ([images](assets/images.md)): where each image's pixels are (stubs resolved across zones, streamed parts
   by key), base.ipak's index and chunks (LZO1X), the IWI layout from the Store's loader; `image.py`, `ipak.py`,

@@ -27,6 +27,52 @@ pub const TEXTURE_NAMES: &[&str] = &[
     "TickMarkMaterial", "Tile", "WarpMap", "Weapon_Normal_Map", "Weapon_Specular_Map", "Wireframe", "ZBuffer_Map",
 ];
 
+/// Full names of constants whose stored name is cut at 12 characters: material.py CONSTANT_NAMES.
+pub const CONSTANT_NAMES: &[&str] = &[
+    "alphaDissolveParms", "AngularVelocityScale", "AO_Diffuse_Adj", "BackgroundColor", "BackgroundNoise",
+    "BakedLightingIntensity", "BloodBrightness", "BloodIntensity", "cloudsFeather", "cloudsHeights",
+    "cloudsUVMad1", "cloudsUVMad2", "cloudsUVMul1", "cloudsUVMul2", "Color_Map_Noise", "Color_Map_Scale",
+    "Color_Map_Size_Scale", "colorDetailScale", "colorObjMaxBaseBlend", "colorObjMinBaseBlend",
+    "customLightmapShadowColor", "customReflectionProbeScale", "DarkenAmount", "Detail_Amount",
+    "Detail_Normal_Tile", "Diffuse_Normal_Height", "Diffuse_Normal_Height_Facing", "DispersionAmount",
+    "DistortAmount", "distortionScale", "DistortionSpeed", "Edge_Color_Multiplier", "EdgeHarshness",
+    "EdgeIntensity", "Ember_Direction", "Ember_Intensity", "Emissive_Amount", "Emissive_Amount_Off",
+    "EnemiesColor", "eyeOffsetParms", "Fade_Distance", "falloffBeginColor", "FalloffBoost", "falloffEndColor",
+    "falloffParms", "FalloffPower", "featherParms", "Fill_Direction", "Fill_Direction2", "FlareIntensity",
+    "FlattenEdges", "Flicker_Seed", "Flicker_Speed", "Gloss_Amount", "Glow_Alt_Color", "Glow_Falloff",
+    "GradientColor", "Grain_Amount", "Heart_Rate_Offset", "Heart_Rate_Scale", "Heat_Direction",
+    "Heat_Intensity", "Highlight_1_Brightness", "Highlight_1_Sharpness", "Highlight_2_Brightness",
+    "Highlight_2_Sharpness", "Highlight_2_Size", "Hightlight_1_Size", "Layer1Offset", "Layer1Origin",
+    "Layer1Rotation", "Layer1Scroll", "Layer2Offset", "Layer2Origin", "Layer2Rotation", "Layer2Scroll",
+    "Layer3Offset", "Layer3Origin", "Layer3Rotation", "Layer3Scroll", "Layer4Offset", "Layer4Origin",
+    "Layer4Rotation", "Layer4Scroll", "Macro_Height", "macro_normal_intensity", "MaxFlickerColor",
+    "Maximum_Distance", "MaxPulseDepth", "MaxResolution", "Micro_1_Height", "Micro_1_Scale", "Micro_2_Height",
+    "Micro_2_Scale", "micro_normal_intensity", "micro_tile_amt", "Midlayer_Depth", "Min_Player_Intensity",
+    "MinFlickerColor", "MinResolution", "MinVelocityFraction", "MomentumColor", "NegativeColor",
+    "Normal_Detail_Height", "Normal_Detail_Scale", "Normal_Map_Size_Scale", "Normal_Variance_Scale",
+    "NormalHeight", "normalScaleLoHi", "normalUVcontrol0", "normalUVcontrol2", "normalUVcontrol3",
+    "normalUVscroll_0123", "occlusionAmount", "occlusionAmount1", "occlusionAmount2", "Outline_Lookup_Scale",
+    "OverallAmount", "OverallBrightness", "Overlay_Color", "Player_Color_Multiplier", "Player_Lookup_Scale",
+    "PositiveColor", "Pulse_Color_Multiplier", "Pulse_Lookup_Scale", "PulseInterval", "Reflection_Amount",
+    "Reflection_Blur", "ReflectionAmount", "Reticle_Alt_Color", "Reticle_Color", "ScanlineColor",
+    "ScanlineIntensity", "ScanlineOffset", "ScanlinePower", "ScanlineSpeed", "ScatterAmount", "shoreUVcontrol",
+    "skyBoxCloudWeights", "skyBoxRotationSize", "skyColorParms", "SparkleBrightness", "SparkleDensity",
+    "SparklePower", "SparkleProbeAmount", "SparkleScale", "SparkleSpecAmount", "SpecGloss_Map_Size_Scale",
+    "Specular_Amount", "Specular_Decay_Threshold", "SpecularAmount", "spotLightWeight", "Static_amount",
+    "StaticAmount", "StaticLookupSpeed", "StaticLookupX", "TearLookupMaxX", "TearLookupMinX", "TearLookupSpeed",
+    "TearMultiplier", "TickMarkColorAndHarshness", "treeCanopyLightingParms", "treeCanopyScatterColor",
+    "treeCanopySwayParms", "VelocityScale", "VignetteMultiplier", "VignettePower", "WashoutMultiply",
+    "waterColorDeepDelta", "waterColorDeepScatterDelta", "waterColorShallow", "waterColorShallowScatter",
+    "waterControlVar0", "waterControlVar1", "waterHiNormalScroll", "waterLoNormalScroll",
+    "waterNormalPositionScale", "waterNormalScale", "waterNormalScrollSpeed", "whiteWaterColor",
+    "whiteWaterMaskScale01", "whiteWaterMaskScale23", "whiteWaterMaskScroll01", "whiteWaterMaskScroll23",
+    "whiteWaterNoiseScale", "whiteWaterNoiseScroll",
+];
+
+pub fn constant_name(h: u32) -> Option<&'static str> {
+    CONSTANT_NAMES.iter().rev().find(|n| name_hash(n) == h).copied()
+}
+
 pub fn texture_name(h: u32) -> Option<&'static str> {
     TEXTURE_NAMES.iter().rev().find(|n| name_hash(n) == h).copied()
 }
@@ -295,7 +341,18 @@ impl<'v, 'z> Material<'v, 'z> {
             let h = self.u("MaterialConstantDef", "nameHash", a);
             let lit = self.rd(at("MaterialConstantDef", "literal", a), 16);
             let value = lit.chunks(4).map(|c| Value::Float(f32::from_le_bytes(c.try_into().unwrap()) as f64)).collect();
-            out.push(map(vec![("name", Value::Str(name)), ("hash", Value::Int(h)), ("value", Value::List(value))]));
+            // the hash ignores case: the material's own spelling for the 12 characters it keeps, the table's after
+            let full = if name.chars().count() == 12 {
+                opt_str(constant_name(h as u32).map(|f| format!("{name}{}", &f[12..])))
+            } else {
+                Value::Str(name.clone())
+            };
+            out.push(map(vec![
+                ("name", full),
+                ("stored_name", Value::Str(name)),
+                ("hash", Value::Int(h)),
+                ("value", Value::List(value)),
+            ]));
         }
         Value::List(out)
     }

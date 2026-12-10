@@ -56,6 +56,51 @@ TEXTURE_NAMES = [
 ]
 TEXTURE_NAME = {name_hash(n): n for n in TEXTURE_NAMES}
 
+# The full names of material constants whose stored name is cut at 12 characters (MaterialConstantDef.name has no
+# room for more): the techniques' shader constant-buffer variable names (RDEF), matched by hash. Two no shader in the
+# zones declares were found by hashing candidates (occlusionAmount1, occlusionAmount2). They cover every such
+# constant in the five zones the texture names come from.
+CONSTANT_NAMES = [
+    'alphaDissolveParms', 'AngularVelocityScale', 'AO_Diffuse_Adj', 'BackgroundColor', 'BackgroundNoise',
+    'BakedLightingIntensity', 'BloodBrightness', 'BloodIntensity', 'cloudsFeather', 'cloudsHeights', 'cloudsUVMad1',
+    'cloudsUVMad2', 'cloudsUVMul1', 'cloudsUVMul2', 'Color_Map_Noise', 'Color_Map_Scale', 'Color_Map_Size_Scale',
+    'colorDetailScale', 'colorObjMaxBaseBlend', 'colorObjMinBaseBlend', 'customLightmapShadowColor',
+    'customReflectionProbeScale', 'DarkenAmount', 'Detail_Amount', 'Detail_Normal_Tile', 'Diffuse_Normal_Height',
+    'Diffuse_Normal_Height_Facing', 'DispersionAmount', 'DistortAmount', 'distortionScale', 'DistortionSpeed',
+    'Edge_Color_Multiplier', 'EdgeHarshness', 'EdgeIntensity', 'Ember_Direction', 'Ember_Intensity',
+    'Emissive_Amount', 'Emissive_Amount_Off', 'EnemiesColor', 'eyeOffsetParms', 'Fade_Distance',
+    'falloffBeginColor', 'FalloffBoost', 'falloffEndColor', 'falloffParms', 'FalloffPower', 'featherParms',
+    'Fill_Direction', 'Fill_Direction2', 'FlareIntensity', 'FlattenEdges', 'Flicker_Seed', 'Flicker_Speed',
+    'Gloss_Amount', 'Glow_Alt_Color', 'Glow_Falloff', 'GradientColor', 'Grain_Amount', 'Heart_Rate_Offset',
+    'Heart_Rate_Scale', 'Heat_Direction', 'Heat_Intensity', 'Highlight_1_Brightness', 'Highlight_1_Sharpness',
+    'Highlight_2_Brightness', 'Highlight_2_Sharpness', 'Highlight_2_Size', 'Hightlight_1_Size', 'Layer1Offset',
+    'Layer1Origin', 'Layer1Rotation', 'Layer1Scroll', 'Layer2Offset', 'Layer2Origin', 'Layer2Rotation',
+    'Layer2Scroll', 'Layer3Offset', 'Layer3Origin', 'Layer3Rotation', 'Layer3Scroll', 'Layer4Offset',
+    'Layer4Origin', 'Layer4Rotation', 'Layer4Scroll', 'Macro_Height', 'macro_normal_intensity', 'MaxFlickerColor',
+    'Maximum_Distance', 'MaxPulseDepth', 'MaxResolution', 'Micro_1_Height', 'Micro_1_Scale', 'Micro_2_Height',
+    'Micro_2_Scale', 'micro_normal_intensity', 'micro_tile_amt', 'Midlayer_Depth', 'Min_Player_Intensity',
+    'MinFlickerColor', 'MinResolution', 'MinVelocityFraction', 'MomentumColor', 'NegativeColor',
+    'Normal_Detail_Height', 'Normal_Detail_Scale', 'Normal_Map_Size_Scale', 'Normal_Variance_Scale', 'NormalHeight',
+    'normalScaleLoHi', 'normalUVcontrol0', 'normalUVcontrol2', 'normalUVcontrol3', 'normalUVscroll_0123',
+    'occlusionAmount', 'occlusionAmount1', 'occlusionAmount2', 'Outline_Lookup_Scale', 'OverallAmount',
+    'OverallBrightness', 'Overlay_Color', 'Player_Color_Multiplier', 'Player_Lookup_Scale', 'PositiveColor',
+    'Pulse_Color_Multiplier', 'Pulse_Lookup_Scale', 'PulseInterval', 'Reflection_Amount', 'Reflection_Blur',
+    'ReflectionAmount', 'Reticle_Alt_Color', 'Reticle_Color', 'ScanlineColor', 'ScanlineIntensity',
+    'ScanlineOffset', 'ScanlinePower', 'ScanlineSpeed', 'ScatterAmount', 'shoreUVcontrol', 'skyBoxCloudWeights',
+    'skyBoxRotationSize', 'skyColorParms', 'SparkleBrightness', 'SparkleDensity', 'SparklePower',
+    'SparkleProbeAmount', 'SparkleScale', 'SparkleSpecAmount', 'SpecGloss_Map_Size_Scale', 'Specular_Amount',
+    'Specular_Decay_Threshold', 'SpecularAmount', 'spotLightWeight', 'Static_amount', 'StaticAmount',
+    'StaticLookupSpeed', 'StaticLookupX', 'TearLookupMaxX', 'TearLookupMinX', 'TearLookupSpeed', 'TearMultiplier',
+    'TickMarkColorAndHarshness', 'treeCanopyLightingParms', 'treeCanopyScatterColor', 'treeCanopySwayParms',
+    'VelocityScale', 'VignetteMultiplier', 'VignettePower', 'WashoutMultiply', 'waterColorDeepDelta',
+    'waterColorDeepScatterDelta', 'waterColorShallow', 'waterColorShallowScatter', 'waterControlVar0',
+    'waterControlVar1', 'waterHiNormalScroll', 'waterLoNormalScroll', 'waterNormalPositionScale',
+    'waterNormalScale', 'waterNormalScrollSpeed', 'whiteWaterColor', 'whiteWaterMaskScale01',
+    'whiteWaterMaskScale23', 'whiteWaterMaskScroll01', 'whiteWaterMaskScroll23', 'whiteWaterNoiseScale',
+    'whiteWaterNoiseScroll',
+]
+CONSTANT_NAME = {name_hash(n): n for n in CONSTANT_NAMES}
+
 # MaterialTextureSemantic (server enum TS_*)
 SEMANTICS = {0: '2d', 1: 'function', 2: 'color_map', 5: 'normal_map', 8: 'specular_map', 10: 'occlusion_map',
              28: 'throw_map', **{12 + i: f'color{i}_map' for i in range(16)}}
@@ -226,7 +271,12 @@ class Material:
         for i in range(n if table else 0):
             a = table + i * self._size('MaterialConstantDef')
             raw = self.v.rd(self._at('MaterialConstantDef', 'name', a), 12)
-            out.append({'name': raw.split(b'\0')[0].decode('latin-1'), 'hash': self._u('MaterialConstantDef', 'nameHash', a),
+            stored = raw.split(b'\0')[0].decode('latin-1')
+            h = self._u('MaterialConstantDef', 'nameHash', a)
+            full = CONSTANT_NAME.get(h) if len(stored) == 12 else None
+            # the hash ignores case: the material's own spelling for the 12 characters it keeps, the table's after
+            out.append({'name': stored + full[12:] if full else (None if len(stored) == 12 else stored),
+                        'stored_name': stored, 'hash': h,
                         'value': list(struct.unpack('<4f', self.v.rd(self._at('MaterialConstantDef', 'literal', a), 16)))})
         return out
 
@@ -349,8 +399,10 @@ def check(m):
         elif (t['name'][0] + t['name'][-1]).lower() != (t['name_start'] + t['name_end']).lower():
             problems.append(('texture name differs from its stored first/last characters', t['name']))
     for c in r['constants']:
-        if name_hash(c['name']) != c['hash'] and len(c['name']) < 12:
-            problems.append(('constant name differs from its hash', c['name']))
+        if c['name'] is None:
+            problems.append(('unknown constant name hash', f'{c["hash"]:08X} {c["stored_name"]}'))
+        elif name_hash(c['name']) != c['hash'] or not c['name'].startswith(c['stored_name']):
+            problems.append(('constant name differs from its hash or stored name', c['name']))
     hashes = {t['hash'] for t in r['textures']}
     consts = {c['hash'] for c in r['constants']}
     for tname, t in (r['techniques'] or {}).items():

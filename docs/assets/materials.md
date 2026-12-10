@@ -14,7 +14,7 @@ Layouts are the Store's x64 ones (`Material` 0x88, `MaterialTextureDef` 0x18, `M
 name, game_flags, sort_key, atlas [rows, columns], surface_type_bits, surface_flags, contents, state_flags,
 camera_region, technique_set, layers,
 textures:  [{name, hash, name_start, name_end, semantic, sampler {filter, mipmap, clamp [u, v, w]}, mature, image}]
-constants: [{name, hash, value [x, y, z, w]}]
+constants: [{name, stored_name, hash, value [x, y, z, w]}]
 techniques: {technique type: {name, flags, passes: [{state, textures, code_textures, vertex_constants,
                                                       pixel_constants}]}}
 ```
@@ -61,10 +61,14 @@ when mature content is hidden: [rendering](rendering.md)).
 
 ## Constants
 
-`MaterialConstantDef` has `nameHash`, the name in 12 bytes and the four floats `literal`. The stored name is cut at
-12 characters with no terminator (`occlusionAmo` for a name the hash says is longer); for names under 12 characters
-the hash of the stored name equals `nameHash` (checked). Passes find constants by `nameHash` (argument types 0 and
-6), so the hash, not the name, is the key.
+`MaterialConstantDef` has `nameHash`, the name in 12 bytes and the four floats `literal`. Passes find constants by
+`nameHash` (argument types 0 and 6), so the hash, not the name, is the key. The stored name (`stored_name`) is cut at
+12 characters with no terminator. For a shorter name, `name` is the stored one and hashes to `nameHash` (checked).
+For a cut one, the rest comes from `material.py` `CONSTANT_NAMES`: the 186 names of that length in the five zones,
+taken from the shaders' constant-buffer variable names (RDEF) by hash, as for textures; `occlusionAmount1` and
+`occlusionAmount2` (stored `occlusionAmo`) are declared by no shader there and were found by hashing candidates. The
+reader keeps the material's own spelling for the first 12 characters (the hash can't tell `Reflection_A` from
+`reflection_a`) and the table's after them; `check()` requires the result to hash to `nameHash`.
 
 ## Techniques and passes
 
@@ -103,7 +107,7 @@ blend letter and the layer's index, then a letter and the index for each map it 
 | letter | meaning (read from the shaders) |
 |---|---|
 | `r` | layer 0 replaces: opaque, the colour map's alpha is not read (unless it holds gloss, `x`) |
-| `b` | blend: layer 0's colour alpha is the output alpha (with `x`, the vertex colour's alpha is); layer k is mixed over the layers below by its colour alpha times its vertex weight |
+| `b` | blend: layer 0's colour alpha is the output alpha (with `x`, the vertex colour's alpha is); layer k is mixed over the layers below by its colour alpha times its vertex weight (below) |
 | `t` | alpha test: layer 0's colour alpha decides a discard; layer k as `b` (its shaders also branch on the weighted alpha) |
 | `a` | add: layer k's colour times its alpha times its vertex weight is added to the colour below |
 | `m` | multiply: the colour below is multiplied by mix(1, layer k's colour, vertex weight); its alpha is not read |
@@ -112,7 +116,11 @@ blend letter and the layer's index, then a letter and the index for each map it 
 | `d` | detail normal map: as `n`, at the detail scale |
 | `s` | specular map: RGB the specular colour (F0), alpha the gloss |
 | `x` | no specular map: gloss is the colour map's alpha and F0 is 0.04 (the layered shaders' constant 0.2, squared) |
-| `o` | occlusion map |
+| `o` | occlusion map: green occludes the reflection, blue the ambient light, red is not read; on weapon camo materials red occludes the ambient light, green the reflection and blue shades the camo pattern (it is added to the pattern, less 0.5) |
+
+A layer's vertex weight is the world vertex colour: green for layer 1, blue for layer 2 (the vertex shaders pass
+`COLOR` through, and the pixel shaders multiply layer 1's colour alpha by its green and layer 2's by its blue; read
+in the two- and three-layer sets of mp_hijacked).
 
 Weapon camo materials also bind `colorDetailMap` (the camo pattern); then layer 0's colour alpha is the camo mask,
 whatever the blend letter.
@@ -158,11 +166,6 @@ An importer with a metallic-roughness model has to convert; a specular-gloss mod
 
 ## Left
 
-- **Occlusion maps** read their channels differently per shader (diffuse occlusion, specular occlusion, a camo
-  offset); the census (`tools/shaders/channels.py` over a set's `lit` shader) gives them per set, the rule is not
-  written down yet. The same for the effect, UI and water sets, which don't name layers.
-- **The layer weight**: the pixel shaders take it from a vertex shader output (TEXCOORD6.y for layer 1); which
-  vertex input the world vertex shader fills it from is still to be read.
-- **Full constant names** past 12 characters, from the shaders' constant-buffer variable names (RDEF), as for
-  textures.
+- **The effect, UI and water sets**, which don't name layers: their channels are given per set by
+  `tools/shaders/channels.py` over the set's shader, with no written rule yet.
 - **The other name tokens**: the prefixes (`mc`, `mlv`, `wpc`, `wc`) and `flag`; nothing here depends on them.
