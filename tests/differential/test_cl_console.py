@@ -327,3 +327,80 @@ CASES += [
     {"name": "Con_DrawOuputWindow", "ret": "void", "builds": SERVER, "fakes": WINDOW_FAKES, "observe": WINDOW_SEEN,
      "inputs": window_inputs(200, 3270)},
 ]
+
+
+# --- the input line's helpers: text at the pen (whole, limited, and moving past it), the input box, the prompt, the
+# match counter over names and states, the string comparison, and the first argument's position.
+GLOB_X, GLOB_Y, GLOB_FONT_H = 0x54, 0x58, 0x60
+PEN = {}
+INPUT_FAKES = dict(WINDOW_FAKES, **{
+    "R_AddCmdDrawTextInternal": lambda mu: log_call(mu, 4, [3, 4, 5, 6, 7], 8, [0, 1, 2, 9]),
+    "R_TextWidth": lambda mu: PEN["width"], "Field_Draw": lambda mu: None})
+INPUT_SEEN = dict(WINDOW_SEEN, **{"R_TextWidth": "isii", "Field_Draw": "iiiiiib"})
+
+
+def pen_setup(r, text=None):
+    p = {"x": r.choice([10.0, 6.5, 300.25]), "y": r.choice([10.0, 42.0]), "fh": r.choice([16.0, 12.0, 0.0]),
+         "width": r.choice([0, 7, 150]), "text": text if text is not None else r.choice(["map", "", "x" * 40]),
+         "color": (r.choice([1.0, 0.5]), 1.0, 0.0, r.choice([1.0, 0.0, 0.6])),
+         "inputText": r.choice(["map", "m", "cg_f", "MAP_R"]), "matchIndex": r.choice([-1, 0, 1, 3]),
+         "matchCount": r.choice([0, 1, 3]), "exact": r.choice([0, 1]), "prefixOnly": r.choice([0, 1]),
+         "ignore": r.choice([0, 1]), "line": r.choice(["map mp_raid", "  set  cg_fov 90", "quit", "", "   ",
+                                                       "a\tb", "x" * 250])}
+    base = window_setup(r)
+
+    def setup(w):
+        base(w)
+        F.clear()
+        F.update(prefixOnly=p["prefixOnly"])
+        PEN.clear()
+        PEN.update(p)
+        w.write(GLOB + GLOB_X, struct.pack("<2f", p["x"], p["y"]))
+        w.write(GLOB + GLOB_FONT_H, struct.pack("<f", p["fh"]))
+        w.write(STRINGS, p["text"].encode() + b"\0")
+        w.write(STRINGS + 0x100, p["inputText"].encode() + b"\0")
+        w.write(GLOB, b"prev".ljust(64, b"\0") + struct.pack("<ii", p["matchIndex"], p["matchCount"]))
+        w.write(GLOB + 0x48, struct.pack("<Ii", STRINGS + 0x100, len(p["inputText"])))
+        w.write(GLOB + 0x50, bytes([p["exact"]]))
+        w.write(IGNORE_PREFIX_ONLY, bytes([p["ignore"]]))
+        w.write(BOX_COLOR, struct.pack("<4f", *p["color"]))
+        w.write(CONSOLE_FIELD, field_bytes(p["line"]))
+    return setup
+
+
+def pen_inputs(n, seed, args, names=None):
+    r = random.Random(seed)
+    out = []
+    for _ in range(n):
+        text = r.choice(names) if names else None
+        a = args(r)
+        out.append({"args": a, "setup": pen_setup(r, text)})
+    return out
+
+
+MATCH_NAMES = ["map", "map_restart", "MAP", "mapname", "cg_fov", "m", "xmap", "ma"]
+CASES += [
+    {"name": "ConDrawInput_Text", "ret": "void", "builds": SERVER, "fakes": INPUT_FAKES, "observe": INPUT_SEEN,
+     "inputs": pen_inputs(60, 1852, lambda r: [STRINGS, BOX_COLOR])},
+    {"name": "ConDrawInput_TextLimitChars", "ret": "void", "builds": SERVER, "fakes": INPUT_FAKES,
+     "observe": INPUT_SEEN, "inputs": pen_inputs(60, 1859, lambda r: [STRINGS, r.choice([0, 3, 100]), BOX_COLOR])},
+    {"name": "ConDrawInput_TextAndOver", "ret": "void", "builds": SERVER, "fakes": INPUT_FAKES,
+     "observe": INPUT_SEEN, "inputs": pen_inputs(80, 1879, lambda r: [0, STRINGS, BOX_COLOR])},
+    {"name": "ConDrawInput_Box", "ret": "void", "builds": SERVER, "fakes": INPUT_FAKES, "observe": INPUT_SEEN,
+     "inputs": pen_inputs(80, 1907, lambda r: [r.choice([0, 1, 2, 7]), BOX_COLOR])},
+    {"name": "ConDrawInput_IncrMatchCounter", "ret": "void", "builds": SERVER, "fakes": INPUT_FAKES,
+     "observe": INPUT_SEEN, "inputs": pen_inputs(300, 2073, lambda r: [STRINGS], MATCH_NAMES)},
+    {"name": "ConDrawInput_CompareStrings", "ret": "int", "builds": SERVER,
+     "inputs": [{"args": [STRINGS + 0x200, STRINGS + 0x204],
+                 "setup": (lambda w, a=a, b=b: (w.write(STRINGS, a.encode() + b"\0" + b.encode() + b"\0"),
+                                                w.write(STRINGS + 0x200, struct.pack("<II", STRINGS,
+                                                                                     STRINGS + len(a) + 1))))}
+                for a in ("map", "MAP", "", "b", "abc") for b in ("map", "Map_r", "", "a", "abd")]},
+    {"name": "ConDrawInput_TextFieldFirstArgChar", "ret": "int", "builds": SERVER, "fakes": INPUT_FAKES,
+     # lines with an argument only: without one the original reads past the line's end (B0075)
+     "observe": INPUT_SEEN, "inputs": [
+         {"args": [], "setup": (lambda w, line=line: w.write(CONSOLE_FIELD, field_bytes(line)))}
+         for line in ["map mp_raid", "  set  cg_fov 90", "a\tb", "x" * 200 + " y", "map  ", "/map\tmp_x"]]},
+    {"name": "Con_DrawInputPrompt", "ret": "void", "builds": SERVER, "fakes": INPUT_FAKES, "observe": INPUT_SEEN,
+     "inputs": pen_inputs(30, 2352, lambda r: [0])},
+]

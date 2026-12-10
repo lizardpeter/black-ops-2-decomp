@@ -42,6 +42,11 @@ extern "C" bool Assert_MyHandler(const char *filename, int line, int type, const
 #define assert_at(line, expr) \
 	do { if (!(expr) && !Assert_MyHandler(T6_ASSERT_FILE, line, 0, "(" #expr ")", "")) __debugbreak(); } while (0)
 
+// assert_at with the expression's original text given explicitly: an inlined callee's assert, whose text names the
+// callee's parameter (cl_console.cpp's ConDrawInput_GetTextWidth asserts "(text)" on its caller's string)
+#define asserttext_at(line, expr, text) \
+	do { if (!(expr) && !Assert_MyHandler(T6_ASSERT_FILE, line, 0, "(" text ")", "")) __debugbreak(); } while (0)
+
 // Assert_MyHandler(file, line, 0, "(expr)", fmt, args...): q_shared.cpp's asserts with a message
 #define assertf_at(line, expr, fmt, ...) \
 	do { if (!(expr) && !Assert_MyHandler(T6_ASSERT_FILE, line, 0, "(" #expr ")", fmt, __VA_ARGS__)) \
@@ -96,6 +101,7 @@ extern "C" bool Assert_MyHandler(const char *filename, int line, int type, const
 #undef assert_at
 #undef assertf_at
 #undef assertfail_at
+#undef asserttext_at
 #undef assertexpr_in
 #undef assert_in
 #undef assertf_in
@@ -111,6 +117,7 @@ extern "C" bool Assert_MyHandler(const char *filename, int line, int type, const
 #define assertf_at(...) ((void)0)
 #define assertftext_at(...) ((void)0)
 #define assertfail_at(...) ((void)0)
+#define asserttext_at(...) ((void)0)
 #define assertexpr_in(...) ((void)0)
 #define assert_in(...) ((void)0)
 #define assertf_in(...) ((void)0)

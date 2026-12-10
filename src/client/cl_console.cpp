@@ -41,6 +41,10 @@ void R_AddCmdDrawStretchPicInternal(float x, float y, float w, float h, float s0
 void R_AddCmdDrawConsoleTextInternal(const char *textPool, int poolSize, int firstChar, int charCount, Font_s *font,
                                      float x, float y, float xScale, float yScale, const vec4_t &color,
                                      int style);                                          // gfx_d3d/r_rendercmds.cpp
+void R_AddCmdDrawTextInternal(const char *text, int maxChars, Font_s *font, float x, float y, float xScale,
+                              float yScale, float rotation, const vec4_t &color, int style);  // gfx_d3d/r_rendercmds.cpp
+void Field_Draw(LocalClientNum_t localClientNum, field_t *edit, int x, int y, int horzAlign, int vertAlign,
+                bool forceDisplayCursor);                                                // client/cl_keys.cpp
 
 extern bool con_ignoreMatchPrefixOnly;
 extern int con_inputMaxMatchesShown;
@@ -154,6 +158,35 @@ bool Con_AnySpaceAfterCommand()
 	return false;
 }
 
+// 004F5A50  client/cl_console.cpp:1852 (the string in ESI: link-time code generation)
+// Text at the input line's pen position, in the console's font, a line's height down.
+void ConDrawInput_Text(const char *str, const vec4_t &color)
+{
+	assert_at(1853, str);
+	R_AddCmdDrawTextInternal(str, 0x7FFFFFFF, cls.consoleFont, conDrawInputGlob.x,
+	                         conDrawInputGlob.y + conDrawInputGlob.fontHeight, 1.0f, 1.0f, 0.0f, color, 0);
+}
+
+// 004F5AE0  client/cl_console.cpp:1859 (the string in ESI: link-time code generation)
+// The same, at most maxChars of it.
+void ConDrawInput_TextLimitChars(const char *str, int maxChars, const vec4_t &color)
+{
+	assert_at(1860, str);
+	R_AddCmdDrawTextInternal(str, maxChars, cls.consoleFont, conDrawInputGlob.x,
+	                         conDrawInputGlob.y + conDrawInputGlob.fontHeight, 1.0f, 1.0f, 0.0f, color, 0);
+}
+
+// 004F5B70  client/cl_console.cpp:1879
+// The same, then the pen moves past it.
+void ConDrawInput_TextAndOver(LocalClientNum_t localClientNum, const char *str, const vec4_t &color)
+{
+	assert_at(1880, str);
+	ConDrawInput_Text(str, color);
+	// ConDrawInput_GetTextWidth (inlined)
+	asserttext_at(1846, str, "text");
+	conDrawInputGlob.x = (float)R_TextWidth(localClientNum, str, 0, cls.consoleFont) + conDrawInputGlob.x;
+}
+
 // 004F5C00  client/cl_console.cpp:1888 (the color in ESI: link-time code generation)
 // A filled box with a 2-pixel border at half the color's brightness; nothing when it is transparent.
 void ConDraw_Box(float x, float y, float w, float h, const vec4_t &color)
@@ -170,6 +203,15 @@ void ConDraw_Box(float x, float y, float w, float h, const vec4_t &color)
 	R_AddCmdDrawStretchPicInternal(x + w - 2.0f, y, 2.0f, h, 0.0f, 0.0f, 0.0f, 0.0f, darkColor, cls.whiteMaterial);
 	R_AddCmdDrawStretchPicInternal(x, y, w, 2.0f, 0.0f, 0.0f, 0.0f, 0.0f, darkColor, cls.whiteMaterial);
 	R_AddCmdDrawStretchPicInternal(x, y + h - 2.0f, w, 2.0f, 0.0f, 0.0f, 0.0f, 0.0f, darkColor, cls.whiteMaterial);
+}
+
+// 004F5E50  client/cl_console.cpp:1907 (the color in ESI: link-time code generation)
+// A box around lines of the input area from the pen position to the console's right edge, 6 pixels of margin.
+void ConDrawInput_Box(int lines, const vec4_t &color)
+{
+	const float x = conDrawInputGlob.x - 6.0f;
+	ConDraw_Box(x, conDrawInputGlob.y - 6.0f, con.screenMax.v[0] - con.screenMin.v[0] - (x - con.screenMin.v[0]),
+	            (float)lines * conDrawInputGlob.fontHeight + 12.0f, color);
 }
 
 // 004F6210  client/cl_console.cpp:2029
@@ -202,6 +244,49 @@ bool Con_IsAutoCompleteMatch(const char *query, const char *matchToText, int mat
 		}
 	}
 	return false;
+}
+
+// 004F6340  client/cl_console.cpp:2073
+// Cmd_ForEach's and Dvar_ForEachName's callback while drawing: counts a name matching the line, keeping it as the
+// completion choice when it is the one cycled to; an exact match is noted.
+void ConDrawInput_IncrMatchCounter(const char *str)
+{
+	if (!Con_IsAutoCompleteMatch(str, conDrawInputGlob.inputText, conDrawInputGlob.inputTextLen))
+		return;
+	if (conDrawInputGlob.matchCount == conDrawInputGlob.matchIndex)
+		I_strncpyz(conDrawInputGlob.autoCompleteChoice, str, sizeof(conDrawInputGlob.autoCompleteChoice));
+	++conDrawInputGlob.matchCount;
+	if (!str[conDrawInputGlob.inputTextLen])
+		conDrawInputGlob.hasExactMatch = true;
+}
+
+// 004F6460  client/cl_console.cpp:2102 (folded with CG_SortPlayersAlphabeticallyComparator)
+// qsort's comparison for a list of strings, ignoring case.
+int ConDrawInput_CompareStrings(const void *a, const void *b)
+{
+	return I_stricmp(*(const char *const *)a, *(const char *const *)b);
+}
+
+// 004F6480  client/cl_console.cpp:2108
+// Where the console line's first argument starts: past leading spaces, the command, and the spaces after it
+// (B0075: no stop at the line's end, for a line without an argument).
+int ConDrawInput_TextFieldFirstArgChar()
+{
+	int i = 0;
+	while (isspace(g_consoleField.buffer[i]))
+		++i;
+	while (!isspace(g_consoleField.buffer[i]))
+		++i;
+	while (isspace(g_consoleField.buffer[i]))
+		++i;
+	return i;
+}
+
+// 004F7110  client/cl_console.cpp:2352 (localClientNum in EDX: link-time code generation)
+// The console's line at the pen position.
+void Con_DrawInputPrompt(LocalClientNum_t localClientNum)
+{
+	Field_Draw(localClientNum, &g_consoleField, (int)conDrawInputGlob.x, (int)conDrawInputGlob.y, 5, 5, false);
 }
 
 // 004F7140  client/cl_console.cpp:2358

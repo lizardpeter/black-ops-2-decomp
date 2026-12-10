@@ -962,3 +962,11 @@ CoDMPServer_PC	004F5C00	matches	src/client/cl_console.cpp	ConDraw_Box; tests/dif
 CoDMPServer_PC	004F86F0	matches	src/client/cl_console.cpp	Con_DrawOutputScrollBar; tests/differential/test_cl_console.py
 CoDMPServer_PC	004F88B0	matches	src/client/cl_console.cpp	Con_DrawOutputText; tests/differential/test_cl_console.py
 CoDMPServer_PC	004F89F0	matches	src/client/cl_console.cpp	Con_DrawOuputWindow; tests/differential/test_cl_console.py
+CoDMPServer_PC	004F5A50	matches	src/client/cl_console.cpp	ConDrawInput_Text; tests/differential/test_cl_console.py
+CoDMPServer_PC	004F5AE0	matches	src/client/cl_console.cpp	ConDrawInput_TextLimitChars; tests/differential/test_cl_console.py
+CoDMPServer_PC	004F5B70	matches	src/client/cl_console.cpp	ConDrawInput_TextAndOver; tests/differential/test_cl_console.py
+CoDMPServer_PC	004F5E50	matches	src/client/cl_console.cpp	ConDrawInput_Box; tests/differential/test_cl_console.py
+CoDMPServer_PC	004F6340	matches	src/client/cl_console.cpp	ConDrawInput_IncrMatchCounter; tests/differential/test_cl_console.py
+CoDMPServer_PC	004F6460	matches	src/client/cl_console.cpp	ConDrawInput_CompareStrings; tests/differential/test_cl_console.py
+CoDMPServer_PC	004F6480	matches	src/client/cl_console.cpp	ConDrawInput_TextFieldFirstArgChar; tests/differential/test_cl_console.py
+CoDMPServer_PC	004F7110	matches	src/client/cl_console.cpp	Con_DrawInputPrompt; tests/differential/test_cl_console.py

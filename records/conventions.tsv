@@ -63,3 +63,7 @@ CoDMPServer_PC	004F4CA0	Con_UpdateNotifyLine	stack,stack,stack,esi	localClientNu
 CoDMPServer_PC	004F3E00	Con_ClearMessageWindow	esi	the window live-in ESI: Con_Close loads ESI with the mini console's and the error window's addresses before each call (004F8C89, 004F8C94)
 CoDMPServer_PC	004FA210	Con_DrawSolidConsole	edi	no frame: localClientNum live-in EDI, pushed to Con_UpdateNotifyLine, Key_IsCatcherActive and Con_DrawInput; Con_DrawConsole keeps its argument in EDI across the call (004FA299)
 CoDMPServer_PC	004F5C00	ConDraw_Box	stack,stack,stack,stack,esi	x, y, w, h at [EBP+8..0x14]; the color live-in ESI (its alpha read at 004F5C10, pushed to R_AddCmdDrawStretchPicInternal at 004F5C2B); Con_DrawOutputScrollBar and Con_DrawOuputWindow load ESI with their color locals before each call (004F8753, 004F8882, 004F8A89)
+CoDMPServer_PC	004F5A50	ConDrawInput_Text	esi,stack	the string live-in ESI (tested at 004F5A53, pushed to R_AddCmdDrawTextInternal at 004F5ACE); the color at [EBP+8]; ConDrawInput_TextAndOver keeps its string in ESI across the call (004F5B74)
+CoDMPServer_PC	004F5AE0	ConDrawInput_TextLimitChars	esi,stack,stack	the string live-in ESI (tested at 004F5AE3); maxChars at [EBP+8], the color at [EBP+0xC]
+CoDMPServer_PC	004F5E50	ConDrawInput_Box	stack,esi	lines at [EBP+8]; the color live-in ESI, untouched and passed on to ConDraw_Box (which takes it in ESI)
+CoDMPServer_PC	004F7110	Con_DrawInputPrompt	edx	no frame: localClientNum live-in EDX, pushed as Field_Draw's first argument (004F712D)
