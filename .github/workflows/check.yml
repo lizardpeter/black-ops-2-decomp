@@ -8,9 +8,12 @@ on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
 
+# On main a run in progress is left to finish (a newer push waits behind it, and replaces any older one waiting):
+# the run takes about an hour, and with pushes arriving more often than that a cancelled run never completes.
+# Branches and pull requests still cancel the run a newer push supersedes.
 concurrency:
   group: ${{ github.workflow }}-${{ github.head_ref || github.ref_name }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
   # The Xbox 360 language for Ghidra (tools/ghidra/xenon/make_language.py) against Xenia's decoder and semantics, on
