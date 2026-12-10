@@ -191,6 +191,135 @@ HRESULT R_CreateDeviceInternal(HWND hwnd, int behaviorFlags, DXGI_SWAP_CHAIN_DES
 // The rest of the Store's device set-up reads the renderer's shared state (gfx_d3d/r_store_local.h); it is here, not
 // in r_init_store.cpp, because it needs the swap chain's description type.
 #include "gfx_d3d/r_store_local.h"
+// r_store_local.h maps Com_sprintf to the CRT's _snprintf for the functions whose Store code calls that; the ones
+// below call the game's own (140471EC0).
+#undef Com_sprintf
+
+// 14071EA30  gfx_d3d/r_init.cpp (Xbox 360 client MAP: R_CreateForInitOrReset 82C5A138, with RB_StreamInit / R_StreamInit,
+// R_InitModelLightingImage, R_CreateDynamicBuffers, RB_AllocOcclusionQueries and RB_AllocSunSpriteQueries inlined)
+// Everything created once a device exists: the render targets, the streaming scratch images, the model-lighting
+// image and its staging textures, the dynamic vertex and index buffers, the fences, and the occlusion queries.
+GfxImage *Image_AllocProg(int index,unsigned char category,unsigned char semantic);
+extern "C" void Store_ImageSetup(GfxImage *image,int width,int height,int depth,unsigned flags,unsigned format,void *data);
+void R_InitDynamicVertexBufferState(GfxVertexBufferState *state,int bytes);
+void R_InitRenderTargets();
+void store_1407405B0();
+void store_140738DA0();
+unsigned short store_140740BE0(int localClientNum,const float *position,bool isWorldPos,float depthBias);
+void store_140724F40();
+extern GfxIndexBufferState store_dynamicIndexBufferPool[2];
+extern const dvar_t *store_r_loadForRenderer;
+
+bool R_CreateForInitOrReset()
+{
+    R_InitRenderTargets();
+    store_1407405B0();
+    // RB_StreamInit: an image that doesn't register is dereferenced (bugs.tsv B0056)
+    for(int i=0;i<32;++i){
+        char name[64];
+        Com_sprintf(name,sizeof(name),"%s%d","streaming_temp_image_",i);
+        GfxImage *const image=Image_Register(name,0);
+        s_tempRenderTargets[i].image=image;
+        image->streaming=3;
+        s_tempRenderTargets[i].pad=-1;
+        s_tempRenderTargets[i].inUse=0;
+    }
+    if(!g_allocateMinimalResources){
+        R_InitRenderBuffers();
+        // R_InitModelLightingImage: the image, and two staging copies the lighting is written into
+        modelLightGlob.image=Image_AllocProg(0x19,4,1);
+        Store_ImageSetup(modelLightGlob.image,0x200,static_cast<int>(modelLightGlob.imageHeight),4,10,0x1c,nullptr);
+        D3D11_TEXTURE3D_DESC desc;
+        desc.Width=0x200;
+        desc.Height=modelLightGlob.imageHeight;
+        desc.Depth=4;
+        desc.MipLevels=1;
+        desc.Format=0x1c;  // DXGI_FORMAT_R8G8B8A8_UNORM
+        desc.Usage=3;      // D3D11_USAGE_STAGING
+        desc.BindFlags=0;
+        desc.CPUAccessFlags=0x10000;  // D3D11_CPU_ACCESS_WRITE
+        desc.MiscFlags=0;
+        for(int i=0;i<2;++i){
+            do{  // ID3D11Device::CreateTexture3D (slot 6); the result is not checked (bugs.tsv B0057)
+                T6_COM_CALL(DX(device),6,HRESULT(WINAPI *)(ID3D11Device *,const D3D11_TEXTURE3D_DESC *,const void *,void **),
+                            &desc,nullptr,&modelLightGlob.stagingImages[i]);
+            }while(alwaysfails);
+        }
+        modelLightGlob.currentImage=0;
+    }
+    // R_CreateDynamicBuffers
+    for(int i=0;i<2;++i){
+        R_InitDynamicVertexBufferState(&store_dynamicVertexBufferPool[i],0x1400000);
+    }
+    for(int i=0;i<2;++i){
+        store_dynamicIndexBufferPool[i].used=0;
+        store_dynamicIndexBufferPool[i].total=0xC000;
+        if(store_r_loadForRenderer!=nullptr&&Dvar_GetBool(store_r_loadForRenderer)){
+            D3D11_BUFFER_DESC bufferDesc;
+            bufferDesc.ByteWidth=0x18000;
+            bufferDesc.Usage=2;           // D3D11_USAGE_DYNAMIC
+            bufferDesc.BindFlags=2;       // D3D11_BIND_INDEX_BUFFER
+            bufferDesc.CPUAccessFlags=0x10000;
+            bufferDesc.MiscFlags=0;
+            bufferDesc.StructureByteStride=0;
+            do{  // result not checked (bugs.tsv B0057)
+                ID3D11Device_CreateBuffer(DX(device),&bufferDesc,nullptr,&store_dynamicIndexBufferPool[i].buffer);
+            }while(alwaysfails);
+        }
+    }
+    if(!g_allocateMinimalResources){
+        store_140738DA0();
+    }
+    // the fences: event queries (ID3D11Device::CreateQuery, slot 24)
+    typedef HRESULT(WINAPI *CreateQueryFn)(ID3D11Device *,const D3D11_QUERY_DESC *,ID3D11Query **);
+    DX(nextFence)=0;
+    {
+        D3D11_QUERY_DESC queryDesc={0,0};
+        if(T6_COM_CALL(DX(device),24,CreateQueryFn,&queryDesc,&DX(flushGpuQuery))<0){
+            return false;
+        }
+    }
+    for(unsigned i=0;i<8;++i){
+        D3D11_QUERY_DESC queryDesc={0,0};
+        if(T6_COM_CALL(DX(device),24,CreateQueryFn,&queryDesc,&DX(fencePool)[i])<0){
+            return false;
+        }
+    }
+    // RB_AllocOcclusionQueries: a query that can't be created is left null
+    EnterCriticalSection(&s_criticalSectionOcclusionQuery);
+    for(int i=0;i<40;++i){
+        for(int j=0;j<2;++j){
+            D3D11_QUERY_DESC queryDesc={1,0};
+            ID3D11Query *query;
+            const HRESULT hr=T6_COM_CALL(DX(device),24,CreateQueryFn,&queryDesc,&query);
+            s_occlusionQueries[i].query[j]=hr<0?nullptr:query;
+            s_occlusionQueries[i].issued[j]=false;
+        }
+    }
+    LeaveCriticalSection(&s_criticalSectionOcclusionQuery);
+    if(!g_allocateMinimalResources){
+        // RB_AllocSunSpriteQueries; the position argument is dead in the Store build (the register is not set)
+        for(unsigned view=0;view<gfxCfg.maxClientViews;++view){
+            sunFlareArray[view].occlusionQueryHandle=store_140740BE0(static_cast<int>(view),nullptr,false,0.0f);
+        }
+        for(unsigned view=0;view<gfxCfg.maxClientViews;++view){
+            for(int i=0;i<16;++i){
+                RB_AllocSunFlareQueries(&coronaState[view].active[i]);
+            }
+            for(int i=0;i<16;++i){
+                RB_AllocSunFlareQueries(&coronaState[view].pending[i]);
+            }
+        }
+        store_140724F40();
+        for(int i=0;i<4;++i){
+            D3D11_QUERY_DESC queryDesc={1,0};
+            ID3D11Query *query;
+            const HRESULT hr=T6_COM_CALL(DX(device),24,CreateQueryFn,&queryDesc,&query);
+            store_pixelCountQueries[i]=hr<0?nullptr:query;
+        }
+    }
+    return true;
+}
 
 // 1407203B0  gfx_d3d/r_init.cpp (Xbox 360 client MAP: R_InitHardware 82C5A4B8; the Store inlines R_CreateDevice
 // 82C5A260 ahead of it, and RB_InitSceneViewport, RB_SetInitialState and R_FinishAttachingToWindow into it)
@@ -198,7 +327,6 @@ HRESULT R_CreateDeviceInternal(HWND hwnd, int behaviorFlags, DXGI_SWAP_CHAIN_DES
 // record into, the render targets and buffers (R_CreateForInitOrReset), the main command-buffer state.
 void R_SetDefaultModeDvar();
 void R_InitCmdBufState(GfxCmdBufState *state,const GfxBackEndData *data);
-bool R_CreateForInitOrReset();
 void store_1407206E0(const GfxWindowParms *wndParms);
 void store_140215300();
 void store_140217160();

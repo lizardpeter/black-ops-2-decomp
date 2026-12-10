@@ -4881,3 +4881,74 @@ CASES.extend([
                            {"fullscreen": 2, "fullscreen_type": 7}, {"fullscreen": 2, "fullscreen_type": 8},
                            {"multi_gpu_type": 8})]},
 ])
+
+
+# ---- gfx_d3d/r_init.cpp: R_CreateForInitOrReset (14071EA30), what is created once the device exists ----------------
+CREATE_SIGS = {**PIPE_SIGS, ("ID3D11Device", 6 * 8): "ppp"}
+CREATE_DUMPS = {**PIPE_DUMPS, ("ID3D11Device", 6 * 8): {0: 36}}
+CREATE_COUNTER = B11_BASE + 0x7800     # how many images the faked Image_Register has handed out
+CREATE_IMAGES = B11_BASE + 0x7900      # 33 stand-in GfxImage, 0x40 apart
+CREATE_DVAR = B11_BASE + 0x7700
+
+
+def create_for_init_setup(minimal=False, views=2, load=True, load_type=1, load_text=b"1", fail_at=None):
+    """fail_at: the index of the CreateQuery call that fails (0 the flush query, 1-8 the fences, 9-88 the occlusion
+    queries, 89-92 the last four); load / load_type: r_loadForRenderer's presence and type (8: a string)."""
+    def setup(w):
+        model = ComModel(CREATE_SIGS, dumps=CREATE_DUMPS)
+        model.install(w.m)
+        calls = {"query": 0}
+
+        def created(index):
+            return lambda call: (call.out_object(index, "ID3D11Resource"), 0)[1]
+
+        def create_query(call):
+            n = calls["query"]
+            calls["query"] += 1
+            if n == fail_at:
+                return 0x80004005
+            call.out_object(1, "ID3D11Resource")
+            return 0
+        model.results[("ID3D11Device", 3 * 8)] = created(2)
+        model.results[("ID3D11Device", 6 * 8)] = created(2)
+        model.results[("ID3D11Device", 24 * 8)] = create_query
+        w.write(DX_VA + 0x8, struct.pack("<Q", model.new("ID3D11Device")))
+        w.write(RETRY_VA, struct.pack("<i", 0))
+        w.u8(0x1427E729C, 1 if minimal else 0)                 # g_allocateMinimalResources
+        w.u32(0x14444EA40, 0x100)                              # modelLightGlob.imageHeight
+        w.u32(0x14444EAD8, 9)                                  # modelLightGlob.currentImage
+        w.u32(0x1427E73A8, views)                              # gfxCfg.maxClientViews
+        w.u32(0x14282E528, 5)                                  # dx.nextFence
+        w.u32(CREATE_COUNTER, 0)
+        write_dvar(w, 0x1427E7070, CREATE_DVAR, load is not None, load_type,
+                   w.alloc(load_text + b"\0") if load_type == 8 else int(bool(load)))
+        w.write(0x142C3E700, b"\xA5" * 0x30)                   # store_dynamicIndexBufferPool
+        w.write(0x142C3EDD0, b"\xA5" * (40 * 0x38))            # s_occlusionQueries
+        w.write(0x1427E7388, b"\xA5" * 0x20)                   # store_pixelCountQueries
+    return setup
+
+
+def _create_next_image(mu):
+    n = struct.unpack("<I", bytes(mu.mem_read(CREATE_COUNTER, 4)))[0]
+    mu.mem_write(CREATE_COUNTER, struct.pack("<I", n + 1))
+    return CREATE_IMAGES + 0x40 * n
+
+
+CASES.extend([
+    {"name": "R_CreateForInitOrReset", "ret": "bool", "builds": STORE,
+     "imports": dict(CRIT_IMPORTS, **CRT_CONVERT_IMPORTS),
+     "fakes": {"R_InitRenderTargets": lambda mu: None, "store_1407405B0": lambda mu: None,
+               "Com_sprintf": lambda mu: None, "Image_Register": _create_next_image,
+               "R_InitRenderBuffers": lambda mu: None, "Image_AllocProg": lambda mu: CREATE_IMAGES + 0x40 * 32,
+               "Store_ImageSetup": lambda mu: None, "R_InitDynamicVertexBufferState": lambda mu: None,
+               "store_140738DA0": lambda mu: None, "store_140740BE0": lambda mu: 0x1234,
+               "RB_AllocSunFlareQueries": lambda mu: None, "store_140724F40": lambda mu: None},
+     "observe": {"R_InitRenderTargets": "", "store_1407405B0": "", "Com_sprintf": "xissi", "Image_Register": "xi",
+                 "R_InitRenderBuffers": "", "Image_AllocProg": "ibb", "Store_ImageSetup": "qiiiiiq",
+                 "R_InitDynamicVertexBufferState": "qi", "store_140738DA0": "", "store_140740BE0": "ixbf",
+                 "RB_AllocSunFlareQueries": "q", "store_140724F40": ""},
+     "inputs": [{"args": [], "setup": create_for_init_setup(**kw)}
+                for kw in ({}, {"minimal": True}, {"fail_at": 0}, {"fail_at": 5}, {"fail_at": 9}, {"fail_at": 88},
+                           {"fail_at": 91}, {"views": 0}, {"views": 1, "load": False}, {"load": None},
+                           {"load_type": 8}, {"load_type": 8, "load_text": b"0"}, {"minimal": True, "fail_at": 8})]},
+])

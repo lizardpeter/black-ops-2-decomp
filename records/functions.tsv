@@ -905,3 +905,4 @@ t6mp_msstore	1403A0290	matches	src/qcommon/common.cpp	Com_ExecStartupConfigs (Co
 t6mp_msstore	1406B1680	matches	src/lui/lui_cod_fileio.cpp	LUI_CoD_GetRawFile; tests/differential/test_lui_cod_fileio.py
 t6zm_msstore	1406AED70	matches	src/lui/lui_cod_fileio.cpp	LUI_CoD_GetRawFile; tests/differential/test_lui_cod_fileio.py
 t6mp_msstore	1407203B0	matches	src/gfx_d3d/r_init.cpp	R_InitHardware; tests/differential/test_r_state.py
+t6mp_msstore	14071EA30	matches	src/gfx_d3d/r_init.cpp	R_CreateForInitOrReset; tests/differential/test_r_state.py

@@ -711,7 +711,7 @@ CRITICAL_SECTION s_criticalSectionOcclusionQuery{};
 OcclusionQuery s_occlusionQueries[40]{};
 GfxConfiguration gfxCfg{};
 CoronaState coronaState[4]{};
-ID3D11Buffer *s_constantBuffers[4]{};
+ID3D11Query *store_pixelCountQueries[4]{};
 Ui3dStatus g_ui3dStatus{};
 void *s_renderThreadBackEndData = nullptr;
 bool s_gammaNeedUpdate = false;

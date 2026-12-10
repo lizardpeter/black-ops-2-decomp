@@ -18,8 +18,8 @@ The result is generated into `analysis/t6mp_msstore/d3d/` (`calls.tsv`, `functio
 
 Measured on `t6mp_msstore`:
 
-- **611 call sites in 146 functions.** 114 of the functions are reconstructed in `src/` and verified against the
-  original; 32 are not yet (listed in `functions.tsv` with status `located`).
+- **611 call sites in 146 functions.** 115 of the functions are reconstructed in `src/` and verified against the
+  original; 31 are not yet (listed in `functions.tsv` with status `located`).
 - 117 sites have a receiver the tool can't classify by itself (a view or resource fetched through a local): they are
   listed with `slot<n>` for review, not guessed. Nearly all are in reconstructed functions, whose source names the call.
 - Outside the renderer's own object files (`140710000`-`140780000`) the callers are: four functions at `1404B0E60`-
@@ -170,21 +170,13 @@ extraction and the test take any zone list; `tools/shaders/extract.py`). Those a
 1. **Surface and shaders (done).** The call census; the shader compiler, reference interpreter and differential test,
    on eight multiplayer zones. Still to do here: run the shader test over every zone.
 2. **Reconstruct the remaining functions** in `src/` (faithful, verified against the original). Done: R_InitHardware
-   `1407203B0` (device creation's caller: the deferred contexts, the initial state, the window list). Next, the ones
-   every frame needs: `140718370` (the command-list flush), R_CreateForInitOrReset `14071EA30`, R_InitRenderTargets,
-   R_CheckAndApplyVidRestart, R_DrawSurfsDepthOnly, `140738DA0`, `140740270`, the clears at `14075BE80`-`140760FA0`;
-   then identify and reconstruct the callers outside the renderer's files.
-
-   R_CreateForInitOrReset as read so far (not reconstructed): R_InitRenderTargets; `1407405B0`; the 32
-   `streaming_temp_image_<n>` images (Image_Register_FastFile, beside s_tempRenderTargets `14444EB00`); unless
-   g_allocateMinimalResources: R_InitRenderBuffers, the model-lighting image (Image_AllocProg, Store_ImageSetup, two
-   `CreateTexture3D` at `14444EAE0`); two R_InitDynamicVertexBufferState on store_dynamicVertexBufferPool; two
-   dynamic index buffers (`CreateBuffer` at `142C3E708`, when store_r_loadForRenderer is set); `140738DA0`; the
-   fences (dx.nextFence, dx.flushGpuQuery, dx.fencePool: `CreateQuery`, the function fails if one does); 40 x 2
-   occlusion queries at `142C3EDF8` under s_criticalSectionOcclusionQuery; per view (gfxCfg `1427E73A8`):
-   `140740BE0` and 2 x 16 RB_AllocSunFlareQueries; `140724F40`; four more queries at `1427E7388`. Still to identify:
-   `1407405B0`, `140738DA0`, `140740BE0`, `140724F40` and the layouts of the model-lighting, index-buffer and
-   occlusion-query globals.
+   `1407203B0` (device creation's caller: the deferred contexts, the initial state, the window list) and
+   R_CreateForInitOrReset `14071EA30` (what is created with the device: render targets, the streaming scratch
+   images, the model-lighting image and its staging textures, the dynamic vertex and index buffers, the fences, the
+   occlusion queries). Their callees still to identify and reconstruct: `1407405B0`, `140738DA0` (two buffers),
+   `140740BE0`, `140724F40`, `1407206E0`, `14070C5A0`, `14071E6E0`. Next, the ones every frame needs: `140718370`
+   (the command-list flush), R_InitRenderTargets, R_CheckAndApplyVidRestart, R_DrawSurfsDepthOnly, `140740270`, the
+   clears at `14075BE80`-`140760FA0`; then identify and reconstruct the callers outside the renderer's files.
 3. **Device layer** (`enhanced/gfx_vk/`): loader, instance, device, swapchain on the game's window, memory, images,
    buffers, command contexts, the pipeline cache. Tested on lavapipe, built for Windows by CI.
 4. **First frame:** device and swapchain from R_CreateDeviceInternal, clears and present, then the 2D path

@@ -665,7 +665,7 @@ extern CRITICAL_SECTION s_criticalSectionOcclusionQuery;
 extern OcclusionQuery s_occlusionQueries[40];
 extern GfxConfiguration gfxCfg;
 extern CoronaState coronaState[4];
-extern ID3D11Buffer *s_constantBuffers[4];
+extern ID3D11Query *store_pixelCountQueries[4];
 extern Ui3dStatus g_ui3dStatus;
 extern void *s_renderThreadBackEndData;
 extern bool s_gammaNeedUpdate;

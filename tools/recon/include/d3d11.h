@@ -46,6 +46,25 @@ typedef struct D3D11_BUFFER_DESC
 	UINT StructureByteStride;
 } D3D11_BUFFER_DESC;
 
+typedef struct D3D11_TEXTURE3D_DESC
+{
+	UINT Width;
+	UINT Height;
+	UINT Depth;
+	UINT MipLevels;
+	UINT Format;          // DXGI_FORMAT
+	UINT Usage;           // D3D11_USAGE
+	UINT BindFlags;
+	UINT CPUAccessFlags;
+	UINT MiscFlags;
+} D3D11_TEXTURE3D_DESC;
+
+typedef struct D3D11_QUERY_DESC
+{
+	UINT Query;           // D3D11_QUERY: 0 event, 1 occlusion
+	UINT MiscFlags;
+} D3D11_QUERY_DESC;
+
 #define D3D11_USAGE_DYNAMIC 2
 #define D3D11_BIND_CONSTANT_BUFFER 4
 #define D3D11_CPU_ACCESS_WRITE 0x10000

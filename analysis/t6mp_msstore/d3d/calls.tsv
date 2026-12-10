@@ -330,8 +330,8 @@ function	name	site	slot	interface	method	receiver	confidence
 140738B30	Load_VertexBuffer	140738BC7	3	ID3D11Device	CreateBuffer	dx.device	high
 140738C00	R_InitDynamicVertexBufferState	140738C86	3	ID3D11Device	CreateBuffer	dx.device	high
 140738D30	R_ShutdownSkinnedVertexBuffers	140738D5D	2	IUnknown	Release	global:142C3E738	medium
-140738DA0		1407392EB	3	ID3D11Device	CreateBuffer	dx.device	high
-140738DA0		14073934B	3	ID3D11Device	CreateBuffer	dx.device	high
+140738DA0	store_140738DA0	1407392EB	3	ID3D11Device	CreateBuffer	dx.device	high
+140738DA0	store_140738DA0	14073934B	3	ID3D11Device	CreateBuffer	dx.device	high
 14073B6B0	Image_Release	14073B6E8	2	IUnknown	Release	[arg0+0x0]	medium
 14073B7D0	Image_Create2DTexture_PC	14073B8D6	5	ID3D11Device	CreateTexture2D	dx.device	high
 14073B7D0	Image_Create2DTexture_PC	14073B955	7	ID3D11Device	CreateShaderResourceView	dx.device	high

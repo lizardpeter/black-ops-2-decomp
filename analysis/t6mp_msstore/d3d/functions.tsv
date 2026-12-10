@@ -31,7 +31,7 @@ function	name	source	status	sites	unclassified	methods
 14071A140	Material_WarmAllShaders	gfx_d3d/r_material.cpp	matches	3	0	DeviceContext::DrawIndexed DeviceContext::PSSetShaderx2
 14071B200	R_InitDynamicMesh	gfx_d3d/r_buffers.cpp	matches	1	0	Device::CreateBuffer
 14071B610	R_FreeRenderBuffers	gfx_d3d/r_rendercmds.cpp	matches	4	0	IUnknown::Releasex4
-14071EA30	R_CreateForInitOrReset	gfx_d3d/r_init.cpp	located	5	0	Device::CreateBuffer Device::CreateQueryx3 Device::CreateTexture3D
+14071EA30	R_CreateForInitOrReset	gfx_d3d/r_init.cpp	matches	5	0	Device::CreateBuffer Device::CreateQueryx3 Device::CreateTexture3D
 14071EE90	R_ReleaseDxResources	gfx_d3d/r_init.cpp	matches	9	0	IUnknown::Releasex5 Query::Releasex2 SwapChain::Release Texture2D::Release
 14071F190	R_GetMonitorDimensions	gfx_d3d/r_init.cpp	matches	7	3	IUnknown::QueryInterface IUnknown::Releasex3
 14071FEA0	R_CreateDeviceInternal	gfx_d3d/r_init.cpp	matches	19	5	Device::CheckMultisampleQualityLevels Device::CreateBuffer Device::QueryInterface Device::Release DeviceContext::PSSetConstantBuffers DeviceContext::Release DeviceContext::VSSetConstantBuffers IUnknown::Releasex5 SwapChain::GetContainingOutput SwapChain::GetFullscreenState
@@ -65,7 +65,7 @@ function	name	source	status	sites	unclassified	methods
 140738B30	Load_VertexBuffer	gfx_d3d/r_buffers.cpp	matches	1	0	Device::CreateBuffer
 140738C00	R_InitDynamicVertexBufferState	gfx_d3d/r_buffers.cpp	matches	1	0	Device::CreateBuffer
 140738D30	R_ShutdownSkinnedVertexBuffers	gfx_d3d/r_buffers.cpp	matches	1	0	IUnknown::Release
-140738DA0			located	2	0	Device::CreateBufferx2
+140738DA0	store_140738DA0	gfx_d3d/r_init.cpp	located	2	0	Device::CreateBufferx2
 14073B6B0	Image_Release	gfx_d3d/r_image.cpp	matches	1	0	IUnknown::Release
 14073B7D0	Image_Create2DTexture_PC	gfx_d3d/r_image.cpp	matches	3	0	Device::CreateShaderResourceView Device::CreateTexture2D IUnknown::Release
 14073B990	Image_Create3DTexture_PC	gfx_d3d/r_image.cpp	matches	3	0	Device::CreateShaderResourceView Device::CreateTexture3D IUnknown::Release

@@ -169,11 +169,11 @@ void R_ReleaseDxResources()
     }
     LeaveCriticalSection(&s_criticalSectionOcclusionQuery);
     for(int i=0;i<4;++i){
-        if(s_constantBuffers[i]!=nullptr){
+        if(store_pixelCountQueries[i]!=nullptr){
             do{
-                IUnknown_Release(s_constantBuffers[i]);
+                IUnknown_Release(store_pixelCountQueries[i]);
                 bool retry=alwaysfails!=0;
-                s_constantBuffers[i]=nullptr;
+                store_pixelCountQueries[i]=nullptr;
                 if(!retry)break;
             }while(true);
         }
