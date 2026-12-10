@@ -80,6 +80,7 @@ void CL_DrawText(const ScreenPlacement *scrPlace, const char *text, int maxChars
                  int horzAlign, int vertAlign, float xScale, float yScale, const vec4_t &color,
                  int style);  // client/cl_scrn.cpp
 bool CL_SplitscreenEnabled();
+bool IsValidMaterialHandle(Material *const material);  // gfx_d3d/r_material.cpp
 void CL_GetScreenDimensions(int *width, int *height, float *aspect, LocalClientNum_t localClientNum);  // client/splitscreen.cpp
 extern const dvar_t *cg_paused;
 extern const dvar_t *con_MiniConSplitscreenScale;
@@ -944,6 +945,55 @@ MessageWindow *Con_GetDestWindow(LocalClientNum_t localClientNum, print_msg_dest
 		return &con.messageBuffer[localClientNum].errorWindow;
 	assert_at(1092, dest >= CON_DEST_GAME_FIRST && dest <= CON_DEST_GAME_LAST);
 	return &con.messageBuffer[localClientNum].gamemsgWindows[dest - CON_DEST_GAME_FIRST];
+}
+
+// 004F55F0  client/cl_console.cpp:1462 (msgLen in EDI: link-time code generation)
+// Appends a character to a message being built; the new length.
+int CL_AddMessageChar(char *const msg, unsigned int msgLen, unsigned int msgMaxLen, char c)
+{
+	asserttext_at(1463, c != '\0', "c != '\\0'");
+	assert_at(1464, msgLen + 1 <= msgMaxLen);
+	msg[msgLen] = c;
+	return msgLen + 1;
+}
+
+// 004F5670  client/cl_console.cpp:1472 (msg in EAX, msgLen in ECX: link-time code generation)
+// Appends a string to a message being built; the new length.
+int CL_AddMessageString(char *const msg, unsigned int msgLen, unsigned int msgMaxLen, const char *string)
+{
+	for (; *string; ++string)
+		msgLen = CL_AddMessageChar(msg, msgLen, msgMaxLen, *string);
+	return msgLen;
+}
+
+// 004F5700  client/cl_console.cpp:1488 (msg in ESI: link-time code generation)
+// Appends an inline icon to a message: "^H" (or "^I", flipped), its width and height in 32nds clamped to [16, 127]
+// and stored plus 16, the material name's length, then the name.
+int CL_AddMessageIcon(char *const msg, unsigned int msgLen, unsigned int msgMaxLen, Material *iconShader,
+                      float iconWidth, float iconHeight, bool horzFlipIcon)
+{
+	assert_at(1489, iconWidth > 0);
+	assert_at(1490, iconHeight > 0);
+	assert_at(1493, IsValidMaterialHandle( iconShader ));
+	msgLen = CL_AddMessageChar(msg, msgLen, msgMaxLen, '^');
+	msgLen = CL_AddMessageChar(msg, msgLen, msgMaxLen, horzFlipIcon ? 'I' : 'H');
+	int width = Con_RoundToInt(iconWidth * 32.0f);
+	if (width >= 127)
+		width = 127;
+	else if (width <= 16)
+		width = 16;
+	msgLen = CL_AddMessageChar(msg, msgLen, msgMaxLen, (char)(width + 16));
+	int height = Con_RoundToInt(iconHeight * 32.0f);
+	if (height >= 127)
+		height = 127;
+	else if (height <= 16)
+		height = 16;
+	msgLen = CL_AddMessageChar(msg, msgLen, msgMaxLen, (char)(height + 16));
+	const char *name = *reinterpret_cast<const char *const *>(iconShader);  // Material::info.name
+	const unsigned int namelen = (unsigned int)strlen(name);
+	assert_at(1508, namelen < 256);
+	msgLen = CL_AddMessageChar(msg, msgLen, msgMaxLen, (char)namelen);
+	return CL_AddMessageString(msg, msgLen, msgMaxLen, name);
 }
 
 // 004F5900  client/cl_console.cpp:1778

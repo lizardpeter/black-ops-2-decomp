@@ -1506,3 +1506,45 @@ CASES += [
      "inputs": chat_inputs(10, 370, lambda r: [])},
     {"name": "Con_GetTextCopy", "ret": "void", "builds": SERVER, "inputs": copy_inputs(400, 379)},
 ]
+
+
+# --- Building messages: a character, a string and an inline icon (sizes rounded and clamped, flipped or not, names
+# of any length), with the length asserts reached by messages already at their limit.
+MSG, MATERIAL, MATERIAL_NAME = OBJECTS + 0x6C000, OBJECTS + 0x6C800, OBJECTS + 0x6C900
+ICON_NAMES = ["killiconheadshot", "", "x", "hud_icon_" + "m" * 40, "y" * 300]
+MESSAGE_FAKES = {"IsValidMaterialHandle": lambda mu: L["valid"], "Assert_MyHandler": lambda mu: 1,
+                 "Sys_GetValue": lambda mu: SCRATCH + 0x80000 + 0x10000 * arg(mu, 0)}
+MESSAGE_SEEN = {"IsValidMaterialHandle": "q", "Assert_MyHandler": "siiss"}
+
+
+def message_inputs(n, seed, args):
+    r = random.Random(seed)
+    out = []
+    for _ in range(n):
+        q = {"valid": r.choice([1, 1, 0]), "name": r.choice(ICON_NAMES)}
+
+        def setup(w, q=q):
+            L.clear()
+            L.update(q)
+            w.write(MSG, b"\xCC" * 0x400)
+            w.write(MATERIAL, struct.pack("<I", MATERIAL_NAME))
+            w.write(MATERIAL_NAME, q["name"].encode() + b"\0")
+            w.write(STRINGS, b"^1Player^7 killed \0")
+        out.append({"args": args(r), "setup": setup})
+    return out
+
+
+CASES += [
+    {"name": "CL_AddMessageChar", "ret": "int", "builds": SERVER, "fakes": MESSAGE_FAKES, "observe": MESSAGE_SEEN,
+     "inputs": message_inputs(100, 1462, lambda r: [MSG, r.choice([0, 5, 99, 100]), r.choice([100, 0x400]),
+                                                   r.choice([0x41, 0, 0x5E, 0xFF])])},
+    {"name": "CL_AddMessageString", "ret": "int", "builds": SERVER, "fakes": MESSAGE_FAKES, "observe": MESSAGE_SEEN,
+     "inputs": message_inputs(100, 1472, lambda r: [MSG, r.choice([0, 5, 90, 100]), r.choice([100, 0x400]),
+                                                   r.choice([STRINGS, STRINGS + 18, STRINGS + 3])])},
+    {"name": "CL_AddMessageIcon", "ret": "int", "builds": SERVER, "fakes": MESSAGE_FAKES, "observe": MESSAGE_SEEN,
+     "inputs": message_inputs(300, 1488, lambda r: [MSG, r.choice([0, 7, 95, 0x3F0]), r.choice([100, 0x400]),
+                                                   MATERIAL, float_bits(r.choice([1.0, 0.5, 0.25, 4.0, 0.0, 1.4999,
+                                                                                  0.51])),
+                                                   float_bits(r.choice([1.0, 2.0, 0.0, 5.0, 0.3])),
+                                                   r.choice([0, 1])])},
+]
