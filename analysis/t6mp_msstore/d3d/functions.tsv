@@ -61,7 +61,7 @@ function	name	source	status	sites	unclassified	methods
 1407366F0	RB_CallExecuteRenderCommands	gfx_d3d/rb_backend.cpp	matches	2	1	DeviceContext::End
 140736BA0	RB_UploadDynamicBuffers	gfx_d3d/rb_backend.cpp	matches	4	0	DeviceContext::Mapx2 DeviceContext::Unmapx2
 140736CD0	RB_RenderThread	gfx_d3d/rb_backend.cpp	matches	4	0	DeviceContext::Map DeviceContext::Unmap SwapChain::ResizeBuffers Texture2D::Release
-140737520	R_DrawSurfsDepthOnly	gfx_d3d/r_drawsurf.cpp	located	4	1	DeviceContext::IASetIndexBuffer DeviceContext::PSSetShader DeviceContext::RSSetViewports
+140737520	R_DrawSurfsDepthOnly	gfx_d3d/r_drawsurf.cpp	matches	4	1	DeviceContext::IASetIndexBuffer DeviceContext::PSSetShader DeviceContext::RSSetViewports
 140738A80	Load_IndexBuffer	gfx_d3d/r_buffers.cpp	matches	1	0	Device::CreateBuffer
 140738B30	Load_VertexBuffer	gfx_d3d/r_buffers.cpp	matches	1	0	Device::CreateBuffer
 140738C00	R_InitDynamicVertexBufferState	gfx_d3d/r_buffers.cpp	matches	1	0	Device::CreateBuffer

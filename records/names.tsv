@@ -2562,3 +2562,4 @@ t6mp_msstore	1427E6A88	data	store_1427E6A88	store_1427E6A88	gfx_d3d/r_init.cpp	s
 t6mp_msstore	1427E6A90	data	store_1427E6A90	store_1427E6A90	gfx_d3d/r_init.cpp	structure	name made up: R_ShutdownInternal VirtualFrees it	low
 t6mp_msstore	14266ADE0	data	store_14266ADE0	store_14266ADE0	gfx_d3d/r_init.cpp	structure	name made up: R_ShutdownInternal VirtualFrees it	low
 t6mp_msstore	1427E6A98	data	store_1427E6A98	store_1427E6A98	gfx_d3d/r_init.cpp	structure	name made up: R_ShutdownInternal VirtualFrees it	low
+t6mp_msstore	1400AE060	function	PIXSetMarker	?PIXSetMarker@@YAXIPEBDZZ	gfx_d3d/r_pix.cpp	lineage	CoDMPServer_PC R_DrawSurfsDepthOnly calls PIXSetMarker(-1, "SF_TRIANGLES - %s", ...) and the other surface-type markers where the Store's (140737520) calls this with ecx -1 and the same strings; it only stores r8 and r9 to their home slots and returns (empty in the retail build)	high

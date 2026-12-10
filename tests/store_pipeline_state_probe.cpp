@@ -658,7 +658,6 @@ void RB_DrawWaypoints_Client(int,const GfxViewInfo *) {}
 float XModelGetLodOutDist(const XModel *) { return 0.0f; }
 void *DB_FindXAssetHeader(int,const char *,bool,int) { return nullptr; }
 void jqFreeBatchData(void *) {}
-void R_DrawSurfsDepthOnly(const StoreCmdBufContext *,const GfxDrawSurfListInfo *) {}
 
 GfxBackEndData *frontEndDataOut=nullptr;
 
@@ -747,6 +746,8 @@ int store_142C3EA20 = 0;
 void *store_142C402E0 = nullptr;
 void *store_14283DFD8 = nullptr;
 void *store_142C3E760 = nullptr;
+// R_DrawSurfsDepthOnly (in rb_backend_store.cpp, not replayed here)
+void PIXSetMarker(unsigned int, const char *, ...) {}
 // RB_BloomLDR (in rb_postfx.cpp, not replayed here)
 void RB_ElectrifiedFX(const GfxViewInfo *) {}
 void RB_FlameFX(const GfxViewInfo *) {}

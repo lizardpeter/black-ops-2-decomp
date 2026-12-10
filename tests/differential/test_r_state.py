@@ -2,6 +2,7 @@
 sampler state is a com.py object, so every Release is compared, and the table's cleared slots are compared writes.
 """
 import random
+import os
 import struct
 
 from com import ComModel
@@ -6331,4 +6332,216 @@ CASES.extend([
          {"views": 0}, {"views": 1}, {"views": 4},
          {"device": False, "streams": 0, "windows": 0, "count": 0, "second": False, "views": 0},
      )]},
+])
+
+
+# ---- gfx_d3d/rb_backend.cpp: R_DrawSurfsDepthOnly (140737520) ---------------------------------------------------------
+DEPTH_LOG = B11_BASE + 0xA000       # every faked call, in order, with what its arguments point at (compared memory)
+DEPTH_DATA = BACKEND_BSS_OBJ        # source->input.data: surfsBuffer at +0, primDrawSurfsBuf +0x4C000, gfxEnts +0x4A6DA8
+DEPTH_XMODEL_COUNT = B11_BASE + 0x9F20  # what the faked R_DrawXModelSurf*Internal return
+DEPTH_CTX, DEPTH_INFO = B11_BASE + 0x9E00, B11_BASE + 0x9E40
+_depth = {}
+
+
+def _depth_log(data):
+    _depth["m"].program_write(DEPTH_LOG + _depth["used"], data)
+    _depth["used"] += len(data)
+
+
+def _depth_cstr(mu, va):
+    data = bytes(mu.mem_read(va, 40))
+    return data[:data.index(b"\0") + 1]
+
+
+def _depth_fake(tag, *kinds, ret=None):
+    """kinds per integer argument: q the value, c a context (its 16 bytes), s a string, - not logged; stack
+    arguments after the fourth are read as 32-bit values (letter i)."""
+    regs = (X.UC_X86_REG_RCX, X.UC_X86_REG_RDX, X.UC_X86_REG_R8, X.UC_X86_REG_R9)
+
+    def fake(mu):
+        out = tag
+        sp = mu.reg_read(X.UC_X86_REG_RSP)
+        for n, kind in enumerate(kinds):
+            value = mu.reg_read(regs[n]) if n < 4 else struct.unpack("<I", bytes(mu.mem_read(sp + 8 * (n + 1), 4)))[0]
+            if kind == "q":
+                out += struct.pack("<Q", value)
+            elif kind == "i":
+                out += struct.pack("<I", value & 0xFFFFFFFF)
+            elif kind == "c":
+                out += bytes(mu.mem_read(value, 16))
+            elif kind == "s":
+                out += _depth_cstr(mu, value)
+            elif kind == "t":       # a GfxTrianglesDrawStream: the fields the caller sets
+                stream = bytes(mu.mem_read(value, 0x48))
+                out += stream[0:8] + stream[0x30:0x48]
+            elif kind == "a":       # GfxDrawPrimArgs
+                out += bytes(mu.mem_read(value, 12))
+        _depth_log(out)
+        if ret is not None:
+            return ret(mu)
+    return fake
+
+
+def _depth_viewport(mu):
+    mu.mem_write(mu.reg_read(X.UC_X86_REG_RDX), struct.pack("<4i", 0, 0, 1280, 720))
+
+
+DEPTH_SIGS = {("ID3D11DeviceContext", 9 * 8): "ppi", ("ID3D11DeviceContext", 19 * 8): "pii",
+              ("ID3D11DeviceContext", 44 * 8): "ip"}
+
+
+def depth_setup(surfs, base_tech=0, count=None, camera_view=1, info_camera=None, viewport_dirty=0, depth_hack=0,
+                technique=True, ps_bound=False, ib_bound=False, pass_counts=(2, 1, 3), arg_types=(3, 3, 0, 3, 3, 3),
+                tech_flags=0, world_vert_format=2, view_info=True, ents=None, source_time=0.0, float_time=12.75,
+                xmodel_count=1, pieces=None, state_viewport=(0, 0, 640, 480), null_ps=False):
+    """surfs: (surface type, sort type, material index, buffer index) per draw surface. pass_counts: the first
+    pass's perPrim, perObj and stable argument counts; arg_types: its arguments' types. ents: {index: (renderFxFlags,
+    materialTime, burnAmount)}. pieces: {buffer index: skinnedCachedOffset}."""
+    def setup(w):
+        _depth.update(m=w.m, used=0)
+        model = ComModel(DEPTH_SIGS)
+        model.install(w.m)
+        keys = [(t << 52) | (sort << 56) | (mat << 32) | index for t, sort, mat, index in surfs]
+        drawsurfs = w.alloc(struct.pack("<%dQ" % (len(keys) + 1), *keys, 0))
+        view = w.alloc(bytes(0xC70)) if view_info else 0
+        info = bytearray(0x30)
+        info[0:0xD] = struct.pack("<QIB", drawsurfs, len(keys) if count is None else count, base_tech)
+        info[0x10:0x18] = struct.pack("<Q", view)
+        info[0x2C:0x30] = struct.pack("<i", camera_view if info_camera is None else info_camera)
+        w.write(DEPTH_INFO, bytes(info))
+        # the materials: the depth prepass material and sorted materials 1 to 3, each with its own technique set
+        pass_ = bytearray(0x28)
+        pass_[0x10:0x18] = struct.pack("<Q", 0 if null_ps else w.alloc(struct.pack("<QQ", 0, 0x5050)))  # pixelShader
+        pass_[0x18:0x1B] = bytes(pass_counts)
+        args = b"".join(struct.pack("<HH12x", t, i) for i, t in enumerate(arg_types))
+        pass_[0x20:0x28] = struct.pack("<Q", w.alloc(args))
+        tech = bytearray(0x10) + pass_
+        tech[8:10] = struct.pack("<H", tech_flags)
+        tech_va = w.alloc(bytes(tech))
+        for slot in (0x142838350,) + tuple(0x14282E600 + 8 * i for i in (1, 2, 3)):
+            techniques = [0] * 36
+            if technique is True or (technique and slot in technique):
+                techniques[base_tech] = tech_va
+            tset = w.alloc(struct.pack("<8xB7x", world_vert_format) + struct.pack("<36Q", *techniques))
+            mat = bytearray(0x80)
+            mat[0x30:0x30 + 36] = bytes((3 * i + 1) % 7 for i in range(36))
+            mat[0x60:0x68] = struct.pack("<Q", tset)
+            mat[0x78:0x80] = struct.pack("<Q", 0x780000 + (slot & 0xFFF0))
+            w.write(slot, struct.pack("<Q", w.alloc(bytes(mat))))
+        # the source and the state
+        w.write(SOURCE_STATE + 0x1720, struct.pack("<Q", DEPTH_DATA))
+        w.write(SOURCE_STATE + 0x1AE8, struct.pack("<I", depth_hack))
+        w.write(SOURCE_STATE + 0x1B0C, struct.pack("<i", camera_view))
+        w.write(SOURCE_STATE + 0x1B18, struct.pack("<f", float_time))
+        w.write(SOURCE_STATE + 0x1B48, struct.pack("<f", source_time))
+        w.write(SOURCE_STATE + 0x1B5C, struct.pack("<B", viewport_dirty))
+        w.write(SOURCE_STATE + 0x800 + 16 * 66, struct.pack("<4f", 1.0, 2.0, 3.0, 4.0))
+        w.write(SOURCE_STATE + 0x800 + 16 * 25, struct.pack("<4f", 9.0, 9.0, 9.0, 9.0))
+        w.write(CMD_BUF_STATE + 0xD0, struct.pack("<Q", model.new("ID3D11DeviceContext")))
+        w.write(CMD_BUF_STATE + 0xD8, struct.pack("<Q", 0x1B1B if ib_bound else 0))       # prim.indexBuffer
+        w.write(CMD_BUF_STATE + 0x53D0, struct.pack("<Q", 0x5353 if null_ps else 0))     # pixelShader
+        w.write(CMD_BUF_STATE + 0x53E0, struct.pack("<4i", *state_viewport))
+        w.write(CMD_BUF_STATE + 0x1190, struct.pack("<4Q", *[w.alloc(bytes(0x1000)) for _ in range(4)]))
+        w.write(DEPTH_CTX, struct.pack("<QQ", SOURCE_STATE, CMD_BUF_STATE))
+        w.write(0x1427E7328, struct.pack("<Q", w.alloc(bytes(0x78) + struct.pack("<Q", 0x1B1B))))  # g_worldDraw
+        w.write(0x1428383F8, struct.pack("<Q", w.alloc(bytes(0x4D8) + struct.pack("<Q", 0x4D84D8))))
+        # the back-end data the surfaces index
+        for t, sort, mat, index in surfs:
+            entry = bytearray(0x28 * 4)
+            offset = (pieces or {}).get(index, -20 if t == 8 else 0)
+            entry[0:4] = struct.pack("<i", offset)
+            entry[8:0x10] = struct.pack("<Q", w.alloc(bytes(0x30) + struct.pack("<Q", 0x3030 + index)))
+            entry[0x1A:0x1C] = struct.pack("<H", index % 3)                               # gfxEntIndex
+            w.write(DEPTH_DATA + index * 4, bytes(entry))
+        for t, sort, mat, index in surfs:   # (after every entry: the entries overlap)
+            surface = w.alloc(bytes(0x28) + struct.pack("<HHi", 10 + index, 20 + index, 30 + index))
+            if t == 5:
+                w.write(DEPTH_DATA + index * 4, struct.pack("<QQ", 0x9100 + index, surface))
+        for i, (flags, time, burn) in (ents or {1: (0, 0.5, 0.0), 2: (0, 0.0, 0.0)}).items():
+            w.write(DEPTH_DATA + 0x4A6DA8 + 16 * i, struct.pack("<Iff", flags, time, burn))
+        w.u32(DEPTH_XMODEL_COUNT, xmodel_count)
+    return setup
+
+
+# Model surfaces' buffer indices, spread out so their entries (0x28 bytes and pieces) do not overlap; the
+# entity index of each is index % 3.
+_DEPTH_INDEX = {64: 720, 65: 760, 66: 800, 68: 840, 80: 900, 81: 961, 84: 1020, 85: 1081, 96: 1140, 97: 1180,
+                98: 1220, 99: 1260, 100: 1300}
+
+
+def _depth_inputs(*variants):
+    out = []
+    for surfs, kw in variants:
+        surfs = [(t, sort, mat, _DEPTH_INDEX.get(index, index)) for t, sort, mat, index in surfs]
+        if "pieces" in kw:
+            kw = dict(kw, pieces={_DEPTH_INDEX.get(k, k): v for k, v in kw["pieces"].items()})
+        out.append({"args": [DEPTH_CTX, DEPTH_INFO], "setup": depth_setup(surfs, **kw)})
+    return out
+
+
+_DEPTH_XMODEL = lambda mu: struct.unpack("<I", bytes(mu.mem_read(DEPTH_XMODEL_COUNT, 4)))[0]
+DEPTH_FAKES = {
+    "Store_Set3DView": _depth_fake(b"S3DV", "q"), "R_GetViewport": _depth_viewport,
+    "R_UpdateViewport": _depth_fake(b"UPVP", "q"), "RB_UI3D_SetShaderConstants": _depth_fake(b"UI3D", "q", "q"),
+    "R_ChangeDepthRange": _depth_fake(b"DRNG", "q", "i"), "R_SetState": _depth_fake(b"STAT", "q", "q"),
+    "R_SetPassShaderStableArguments": _depth_fake(b"PSSA", "q", "i", "q"),
+    "R_SetVertexShaderConstantFromCode": _depth_fake(b"VSCC", "c", "q"),
+    "R_SetPassPixelShaderStableArguments": _depth_fake(b"PPSA", "c", "i", "q"),
+    "PIXSetMarker": _depth_fake(b"PIX_", "i", "s", "s"), "R_SetObjectPlacement": _depth_fake(b"OBJP", "q", "q"),
+    "R_SetupPassPerObjectArgs": _depth_fake(b"POBJ", "c"), "R_DrawBspDrawSurfs": _depth_fake(b"BSP_", "t", "q"),
+    "R_DrawStaticModels": _depth_fake(b"SMDL", "q", "c", "q"),
+    "R_DrawStaticModelDrawSurfNonOptimized": _depth_fake(b"SMNO", "q", "c"),
+    "R_SetBModelPlacement": _depth_fake(b"BMPL", "c", "-", "q"),  # (the original leaves rdx stale: unused)
+    "R_UpdateVertexDecl": _depth_fake(b"VDCL", "q"),
+    "R_SetStreamsForBspSurface": _depth_fake(b"STRM", "q", "q"),
+    "R_DrawIndexedPrimitive": _depth_fake(b"DIP_", "-", "q", "a"),
+    "R_DrawXModelSurfCameraInternal": _depth_fake(b"XMSC", "q", "i", "c", "q", ret=_DEPTH_XMODEL),
+    "R_DrawXModelSurfInternal": _depth_fake(b"XMS_", "q", "i", "c", "q", ret=_DEPTH_XMODEL),
+    "R_DrawXModelSkinnedUncached": _depth_fake(b"XSKU", "c", "q", "q", "i", "i", "i"),
+    "R_DrawXModelSkinnedModelSurf": _depth_fake(b"XSKM", "c", "q"),
+}
+CASES.extend([
+    {"name": "R_DrawSurfsDepthOnly", "ret": "void", "builds": STORE, "fakes": DEPTH_FAKES,
+     "inputs": _depth_inputs(
+         # one surface of each type, opaque and alpha tested
+         ([(0, 0, 1, 4), (1, 0, 1, 8)], {}), ([(0, 1, 1, 4), (0, 1, 2, 8)], {}), ([(0, 1, 1, 4), (0, 1, 1, 8)], {}),
+         ([(2, 0, 1, 16), (3, 0, 1, 20)], {}), ([(2, 1, 1, 16), (2, 1, 2, 20)], {}), ([(4, 0, 1, 24), (4, 0, 1, 28)], {}),
+         ([(5, 0, 1, 32), (5, 0, 1, 40), (5, 1, 2, 48)], {}), ([(5, 0, 1, 32)], {"tech_flags": 8}),
+         ([(5, 0, 1, 32)], {"tech_flags": 8, "world_vert_format": 0}), ([(5, 0, 1, 32)], {"ib_bound": True}),
+         ([(0, 0, 1, 4)], {"ib_bound": True}),
+         ([(6, 0, 1, 64), (7, 0, 1, 68)], {}), ([(6, 1, 1, 64)], {"info_camera": 0}),
+         ([(6, 1, 1, 65)], {"source_time": 0.5}), ([(6, 1, 1, 66)], {}), ([(6, 0, 1, 64), (7, 0, 1, 68)], {"xmodel_count": 2}),
+         ([(6, 1, 1, 65)], {"source_time": float("nan")}), ([(6, 1, 1, 65)], {"ents": {1: (0, float("nan"), 0.0)}}),
+         ([(8, 0, 1, 80), (8, 0, 1, 84)], {}), ([(8, 1, 1, 80), (8, 1, 1, 84)], {}), ([(8, 2, 1, 80)], {}),
+         ([(8, 1, 1, 81), (8, 1, 1, 85)], {"info_camera": 0}), ([(8, 0, 1, 80)], {"pieces": {80: -16}}),
+         ([(8, 0, 1, 80)], {"pieces": {80: -17}}), ([(8, 0, 1, 80)], {"pieces": {80: -15}}),
+         ([(8, 0, 1, 80)], {"pieces": {80: 100}}), ([(8, 1, 1, 81), (8, 1, 2, 85)], {"source_time": 0.5}),
+         ([(9, 0, 1, 96), (10, 0, 1, 100)], {}), ([(9, 1, 1, 96), (9, 1, 1, 97), (9, 1, 1, 98)], {}),
+         ([(9, 1, 1, 97), (9, 1, 1, 98), (9, 1, 1, 99)], {}), ([(9, 1, 1, 97), (9, 1, 1, 100)], {}),
+         ([(9, 1, 1, 98), (9, 1, 1, 97), (9, 1, 1, 99)], {"ents": {1: (0x40000000, 0.0, 0.0), 2: (0, 0.0, 0.0)}}),
+         ([(9, 1, 1, 98), (9, 1, 1, 97), (9, 1, 1, 99)], {"ents": {1: (0, 0.0, 0.25), 2: (0, 0.0, 0.0)}}),
+         ([(9, 1, 1, 98), (9, 1, 1, 97), (9, 1, 1, 99)], {"ents": {1: (0x3FFFFFFF, 0.0, 0.0), 2: (0, 0.0, 0.0)}}),
+         ([(9, 1, 1, 97), (9, 1, 1, 96)], {}), ([(9, 1, 1, 98), (9, 1, 1, 97), (9, 1, 1, 99)], {}),
+         ([(9, 1, 1, 98), (9, 1, 1, 97), (9, 1, 1, 99)], {"ents": {1: (0, 0.5, 0.0), 2: (0, 0.5, 0.0)}}),
+         ([(9, 1, 1, 97), (9, 1, 1, 98), (9, 1, 1, 99)], {"ents": {1: (0, 0.5, 0.0), 2: (0, 0.0, 0.0)}}), ([(9, 1, 1, 97), (9, 1, 1, 96)], {"info_camera": 0}),
+         ([(9, 0, 1, 97), (9, 0, 1, 98)], {"source_time": 0.5}),
+         # skipped surfaces, missing techniques, the prelude
+         ([(0, 2, 1, 4), (2, 2, 1, 16)], {}), ([(0, 1, 3, 4), (0, 0, 1, 8)], {"technique": (0x142838350,)}),
+         ([(0, 0, 1, 4)], {"technique": False}), ([], {}), ([(0, 0, 1, 4)], {"count": 0}),
+         ([(0, 0, 1, 4)], {"base_tech": 1}), ([(0, 0, 1, 4)], {"camera_view": 0}),
+         ([(0, 0, 1, 4)], {"viewport_dirty": 1}), ([(0, 0, 1, 4)], {"viewport_dirty": 1, "state_viewport": (0, 0, 1280, 720)}),
+         ([(0, 0, 1, 4)], {"viewport_dirty": 1, "state_viewport": (0, 0, 1280, 700)}),
+         ([(0, 0, 1, 4)], {"viewport_dirty": 1, "state_viewport": (0, 0, 1000, 720)}),
+         ([(0, 0, 1, 4)], {"viewport_dirty": 1, "state_viewport": (0, 9, 1280, 720)}),
+         ([(0, 0, 1, 4)], {"null_ps": True}), ([(0, 0, 1, 4)], {"depth_hack": 0x40000000}),
+         ([(0, 0, 1, 4)], {"view_info": False}), ([(0, 0, 1, 4)], {"ps_bound": True}),
+         ([(0, 0, 1, 4)], {"float_time": -3.25}), ([(0, 0, 1, 4)], {"float_time": 3.0e9}),
+         ([(0, 0, 1, 4)], {"float_time": float("nan")}),
+         ([(2, 0, 1, 16)], {"pass_counts": (0, 0, 0)}), ([(2, 0, 1, 16)], {"pass_counts": (1, 1, 4), "arg_types": (0, 1, 2, 3, 3, 0)}),
+         ([(2, 0, 1, 16)], {"pass_counts": (0, 2, 2), "arg_types": (3, 3, 4, 3)}),
+         ([(0, 0, 1, 4)], {"pass_counts": (3, 0, 0), "arg_types": (3, 4, 3)}),
+         ([(4, 0, 1, 24)], {"pass_counts": (0, 0, 2)}), ([(4, 0, 1, 24)], {"pass_counts": (0, 0, 0)}),
+         # mixed lists: each type's run ends where the key changes
+         ([(0, 0, 1, 4), (2, 0, 1, 16), (5, 0, 1, 32), (6, 1, 2, 64), (8, 1, 1, 80), (9, 1, 1, 96), (0, 1, 3, 8)], {}),
+     )},
 ])
