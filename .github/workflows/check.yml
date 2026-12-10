@@ -312,6 +312,8 @@ jobs:
         run: python tests/assets/test_images.py originals/t6mp_msstore.exe /tmp/zones --rust tools/assets/rust/t6zone/target/release/t6zone
       - name: Animations, and t6zone anim against xanim.py (tests/assets/test_xanims.py)
         run: python tests/assets/test_xanims.py originals/t6mp_msstore.exe /tmp/zones --rust tools/assets/rust/t6zone/target/release/t6zone
+      - name: Sound aliases and asset bank files, and t6zone sound and sab (tests/assets/test_sound.py)
+        run: python tests/assets/test_sound.py originals/t6mp_msstore.exe originals/CoDMPServer_PC.exe /tmp/zones --rust tools/assets/rust/t6zone/target/release/t6zone
       - name: Differential tests
         run: |
           for b in CoDMPServer_PC t6mp t6mp_msstore t6zm_msstore; do python tests/differential/run.py --build $b --check-records; done

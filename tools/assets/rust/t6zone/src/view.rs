@@ -602,7 +602,7 @@ fn T_CHAR_PTR() -> u16 {
     })
 }
 
-fn struct_type(s: u16) -> u16 {
+pub fn struct_type(s: u16) -> u16 {
     TYPES.iter().position(|e| e.0 == Ty::Struct(s)).expect("a header struct's type is in TYPES") as u16
 }
 

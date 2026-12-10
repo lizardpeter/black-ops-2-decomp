@@ -30,6 +30,7 @@ pub mod world;
 pub mod collision;
 pub mod pe;
 pub mod rt;
+pub mod sound;
 pub mod view;
 pub mod xanim;
 pub mod xmodel;

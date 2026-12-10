@@ -56,7 +56,7 @@ Types with no Store loader can't occur in a Store zone.
 | 6 | `material` | `Material` | 0x70 / 0x88 | 1401FBEE0 | 10255 in 101 zones | yes | textures, constants, techniques, state ([materials](assets/materials.md)) |
 | 7 | `techset` | `MaterialTechniqueSet` | 0x98 / 0x130 | 1401FBA80 | 15371 in 142 zones | yes | passes, arguments ([materials](assets/materials.md), [rendering](assets/rendering.md)) |
 | 8 | `image` | `GfxImage` | 0x50 / 0x68 | 1401FB200 | 786 in 93 zones | yes | sources, ipak, IWI ([images](assets/images.md)) |
-| 9 | `sound` | `SndBank` | 0x1294 / 0x12e0 | 1401FA700 | 137 in 131 zones | yes | |
+| 9 | `sound` | `SndBank` | 0x1294 / 0x12e0 | 1401FA700 | 137 in 131 zones | yes | aliases, every column, asset bank files and audio ([sound](assets/sound.md)) |
 | 10 | `sound_patch` | `SndPatch` | 0xc / 0x18 | 1401FA920 | 2 in 2 zones | yes | |
 | 11 | `col_map_sp` | `clipMap_t` | 0x14c / 0x248 | 140200BD0 | 20 in 20 zones | yes | |
 | 12 | `col_map_mp` | `clipMap_t` | 0x14c / 0x248 | 140200BD0 | 27 in 27 zones | yes | brushes, triangles, submodels, static models ([collision](assets/collision.md)) |
@@ -130,7 +130,9 @@ Types with no Store loader can't occur in a Store zone.
    frames in all three index layouts, notetracks and root motion, read as XAnimCalcParts reads them and checked on
    7,143 animations; what the values mean (local rotation, translation offset over the model's). Left: how the game
    chooses and blends them (animtrees), additives, left-hand grip IK.
-4. **Sound:** alias parameters and the `.sabs`/`.sabl` banks.
+4. **Sound: done** ([sound](assets/sound.md)): every alias column decoded from the server's own parse table, the
+   hashes, the `.sabl` / `.sabs` files (header, entries, MD5s, PCM and FLAC audio) and which file holds each alias's
+   audio. Left: how the game mixes (curves, panning, occlusion, ducks), SndPatch, the language banks.
 5. **Effects:** what effect elements do at runtime.
 6. **Collision and surfaces:** clip map meaning, surface types, penetration.
 7. **Scripts:** GSC bytecode (`scriptparsetree`).

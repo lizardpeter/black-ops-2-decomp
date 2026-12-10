@@ -5,6 +5,9 @@
 //! t6zone view <exe> <zone.ff> [--type T] [--name N] [--depth D]: every asset as JSON, one per line, as
 //! tools/assets/view.py prints it (tests/assets/views_check.py compares the two).
 //!
+//! t6zone sound <exe> <zone.ff> [--globals <code_post_gfx_mp.ff>]: every alias bank, one JSON line each, as
+//! tools/assets/sound.py reads it; t6zone sab <file> [--extract <dir>]: a .sabl / .sabs file's entries and audio
+//! (tests/assets/test_sound.py compares both).
 //! t6zone anim <exe> <zone.ff> [--name N]: every animation as key frames per bone, one JSON line each, as
 //! tools/assets/xanim.py reads it (tests/assets/test_xanims.py compares the two).
 //! t6zone model <exe> <zone.ff> [--name N]: every model as a neutral mesh, one JSON line each, as
@@ -49,6 +52,12 @@ fn main() {
     let args: Vec<String> = std::env::args().collect();
     if args.get(1).map(String::as_str) == Some("view") {
         return view_main(&args[2..]);
+    }
+    if args.get(1).map(String::as_str) == Some("sound") {
+        return sound_main(&args[2..]);
+    }
+    if args.get(1).map(String::as_str) == Some("sab") {
+        return sab_main(&args[2..]);
     }
     if args.get(1).map(String::as_str) == Some("anim") {
         return anim_main(&args[2..]);
@@ -154,6 +163,54 @@ fn model_main(args: &[String]) {
         out.clear();
         m.to_json(&mut out);
         println!("{out}");
+    }
+}
+
+fn sound_main(args: &[String]) {
+    let (exe, zone_path) = match (args.first(), args.get(1)) {
+        (Some(e), Some(z)) => (e.clone(), z.clone()),
+        _ => fail("usage: t6zone sound <exe> <zone.ff> [--globals <code_post_gfx_mp.ff>]"),
+    };
+    let names = match args.iter().position(|a| a == "--globals").and_then(|i| args.get(i + 1)) {
+        Some(g) => {
+            let (mut z, _, _, _) = load(&exe, g);
+            let mut v = view::View::new(&z.state, &mut z.mem);
+            t6zone::sound::Names::new(&mut v)
+        }
+        None => t6zone::sound::Names::default(),
+    };
+    let (mut z, _, _, _) = load(&exe, &zone_path);
+    let mut v = view::View::new(&z.state, &mut z.mem);
+    let mut out = String::new();
+    for (_, _, h, _) in v.assets(Some("sound"), None) {
+        let b = t6zone::sound::read_bank(&mut v, h, &names);
+        out.clear();
+        b.to_json(&mut out);
+        println!("{out}");
+    }
+}
+
+fn sab_main(args: &[String]) {
+    use std::io::{Read, Seek, SeekFrom};
+    let path = args.first().cloned().unwrap_or_else(|| fail("usage: t6zone sab <file.sabl|file.sabs> [--extract <dir>]"));
+    let mut f = std::fs::File::open(&path).unwrap_or_else(|e| fail(&format!("{path}: {e}")));
+    let mut read = |o: u64, n: usize| -> Vec<u8> {
+        let mut b = vec![0u8; n];
+        f.seek(SeekFrom::Start(o)).unwrap();
+        let k = f.read(&mut b).unwrap_or(0);
+        b.truncate(k);
+        b
+    };
+    let bank = t6zone::sound::AssetBank::parse(&mut read).unwrap_or_else(|e| fail(&format!("{path}: {e}")));
+    let mut out = String::new();
+    bank.summary().to_json(&mut out);
+    println!("{out}");
+    if let Some(dir) = args.iter().position(|a| a == "--extract").and_then(|i| args.get(i + 1)) {
+        std::fs::create_dir_all(dir).unwrap();
+        for e in &bank.entries {
+            let (ext, data) = t6zone::sound::AssetBank::audio(e, read(e.offset as u64, e.size as usize));
+            std::fs::write(format!("{dir}/{:08X}.{ext}", e.id), data).unwrap();
+        }
     }
 }
 
