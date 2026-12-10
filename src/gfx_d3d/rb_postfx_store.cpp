@@ -414,4 +414,132 @@ void RB_DepthOfFieldFX(const GfxViewInfo *viewInfo)
     Store_UpdateCodeConstant(&gfxCmdBufSourceState,85,0.0f,0.0f,1.0f,1.0f);
     RB_FullScreenColoredFilter(store_postFxDofMaterial,0xFFFFFFFFu);
 }
+
+// NVIDIA's TXAA library, linked into the exe (1400022B0; the name and parameters are the public TXAA SDK's).
+int TxaaResolveDX(TxaaCtxDX *ctx,ID3D11DeviceContext *context,void *destination,void *msaaSource,void *depthSource,void *feedbackSource,
+    unsigned int mode,float width,float height,float depth1,float depth2,float motionLimit1,float motionLimit2,const float *mvpCurrent,const float *mvpPrevious);
+// NvAPI wrappers (14006DC60, 14006DFB0, 14006E150; names made up after the public NvAPI functions of the same shape)
+int NvAPI_D3D_GetObjectHandleForResource(ID3D11Device *device,ID3D11Resource *resource,void **handle);
+int NvAPI_D3D_BeginResourceRendering(ID3D11Device *device,void *handle,unsigned int flags);
+int NvAPI_D3D_EndResourceRendering(ID3D11Device *device,void *handle,unsigned int flags);
+extern const dvar_t *store_r_txaaDepth1;
+extern const dvar_t *store_r_txaaDepth2;
+extern const dvar_t *store_r_txaaMotion1;
+extern const dvar_t *store_r_txaaMotion2;
+extern void *store_txaaSceneSource;         // 14444DBF0 (name made up): the multisampled scene's shader resource view
+extern float store_txaaPreviousViewProj[16]; // 1444F55E0 (name made up): last frame's matrix, as TXAA wants it
+
+static void Store_ReleaseIfSet(void *object)
+{
+    if(object!=nullptr){
+        T6_COM_CALL(object,2,unsigned long(WINAPI *)(void *));
+    }
+}
+
+// 14075D840  gfx_d3d/rb_postfx.cpp (name made up; PC only)
+// NVIDIA TXAA in place of the plain multisample resolve. The library draws with the immediate context and leaves its
+// own state bound, so everything the engine has bound is read out first and put back afterwards. The result (target
+// 56) is copied into the feedback image for the next frame and into the resolved scene (target 7).
+void RB_ResolveTXAA(const GfxViewInfo *viewInfo)
+{
+    ID3D11DeviceContext *const context=DX(context);
+    unsigned int viewportCount=1,vertexShaderInstances=1,pixelShaderInstances=1;
+    float viewports[16][6];
+    void *renderTarget,*depthStencil;
+    void *resources[16],*samplers[16],*constantBuffers[4];
+    void *vertexShader,*pixelShader,*vertexShaderInstance,*pixelShaderInstance;
+    void *rasterizerState,*depthStencilState,*blendState,*inputLayout;
+    unsigned int stencilRef,sampleMask;
+    float blendFactor[4];
+    T6_COM_CALL(context,95,void(WINAPI *)(void *,unsigned int *,void *),&viewportCount,viewports);                 // RSGetViewports
+    T6_COM_CALL(context,89,void(WINAPI *)(void *,unsigned int,void **,void **),1u,&renderTarget,&depthStencil);    // OMGetRenderTargets
+    T6_COM_CALL(context,73,void(WINAPI *)(void *,unsigned int,unsigned int,void **),0u,16u,resources);             // PSGetShaderResources
+    // the class instances handed back are never released (bugs.tsv B0077)
+    T6_COM_CALL(context,76,void(WINAPI *)(void *,void **,void **,unsigned int *),&vertexShader,&vertexShaderInstance,&vertexShaderInstances);  // VSGetShader
+    T6_COM_CALL(context,74,void(WINAPI *)(void *,void **,void **,unsigned int *),&pixelShader,&pixelShaderInstance,&pixelShaderInstances);     // PSGetShader
+    T6_COM_CALL(context,75,void(WINAPI *)(void *,unsigned int,unsigned int,void **),0u,16u,samplers);              // PSGetSamplers
+    T6_COM_CALL(context,72,void(WINAPI *)(void *,unsigned int,unsigned int,void **),0u,4u,constantBuffers);        // VSGetConstantBuffers
+    T6_COM_CALL(context,94,void(WINAPI *)(void *,void **),&rasterizerState);                                       // RSGetState
+    T6_COM_CALL(context,92,void(WINAPI *)(void *,void **,unsigned int *),&depthStencilState,&stencilRef);          // OMGetDepthStencilState
+    T6_COM_CALL(context,91,void(WINAPI *)(void *,void **,float *,unsigned int *),&blendState,blendFactor,&sampleMask);  // OMGetBlendState
+    T6_COM_CALL(context,78,void(WINAPI *)(void *,void **),&inputLayout);                                           // IAGetInputLayout
+
+    // the view-projection matrix, transposed
+    alignas(16) float mvp[16];
+    const GfxMatrix *const viewProj=&viewInfo->viewParms.viewProjectionMatrix;
+    for(int row=0;row<4;++row){
+        for(int column=0;column<4;++column){
+            mvp[row*4+column]=viewProj->m[column][row];
+        }
+    }
+    void *const destination=store_renderTargets[56].colorView;
+    void *const msaaSource=store_txaaSceneSource;
+    const unsigned int mode=DX(multiSampleType)!=2?1u:0u;
+    void *const depthSource=store_renderTargets[8].image->texture.basemap;
+    void *const feedbackSource=store_renderTargets[55].image->texture.basemap;
+    const float width=static_cast<float>(static_cast<int>(store_renderTargets[7].width));
+    const float height=static_cast<float>(static_cast<int>(store_renderTargets[7].height));
+    const float motion2=Store_DvarFloatOrZero(store_r_txaaMotion2);
+    const float motion1=Store_DvarFloatOrZero(store_r_txaaMotion1);
+    const float depth2=Store_DvarFloatOrZero(store_r_txaaDepth2);
+    const float depth1=Store_DvarFloatOrZero(store_r_txaaDepth1);
+    TxaaResolveDX(&DX(txaaCtx),DX(context),destination,msaaSource,depthSource,feedbackSource,mode,width,height,depth1,depth2,motion1,motion2,mvp,store_txaaPreviousViewProj);
+
+    // the result becomes the next frame's feedback
+    ID3D11Resource *source,*target;
+    T6_COM_CALL(destination,7,void(WINAPI *)(void *,ID3D11Resource **),&source);     // GetResource
+    T6_COM_CALL(feedbackSource,7,void(WINAPI *)(void *,ID3D11Resource **),&target);
+    void *stereoHandle;
+    const int noHandle=NvAPI_D3D_GetObjectHandleForResource(DX(device),target,&stereoHandle);
+    if(noHandle==0){
+        NvAPI_D3D_BeginResourceRendering(DX(device),stereoHandle,1);
+    }
+    T6_COM_CALL(DX(context),57,void(WINAPI *)(void *,ID3D11Resource *,unsigned int,ID3D11Resource *,unsigned int,unsigned int),target,0u,source,0u,0x1du);  // ResolveSubresource
+    if(noHandle==0){
+        NvAPI_D3D_EndResourceRendering(DX(device),stereoHandle,0);
+    }
+    IUnknown_Release(target);
+    IUnknown_Release(source);
+    for(int i=0;i<16;++i){
+        store_txaaPreviousViewProj[i]=mvp[i];
+    }
+    // and the resolved scene
+    T6_COM_CALL(destination,7,void(WINAPI *)(void *,ID3D11Resource **),&source);
+    T6_COM_CALL(store_renderTargets[7].colorView,7,void(WINAPI *)(void *,ID3D11Resource **),&target);
+    T6_COM_CALL(DX(context),47,void(WINAPI *)(void *,ID3D11Resource *,ID3D11Resource *),target,source);  // CopyResource
+    IUnknown_Release(target);
+    IUnknown_Release(source);
+
+    T6_COM_CALL(DX(context),44,void(WINAPI *)(void *,unsigned int,const void *),viewportCount,viewports);                 // RSSetViewports
+    T6_COM_CALL(DX(context),33,void(WINAPI *)(void *,unsigned int,void *const *,void *),1u,&renderTarget,depthStencil);    // OMSetRenderTargets
+    T6_COM_CALL(DX(context),8,void(WINAPI *)(void *,unsigned int,unsigned int,void *const *),0u,16u,resources);           // PSSetShaderResources
+    T6_COM_CALL(DX(context),11,void(WINAPI *)(void *,void *,void *const *,unsigned int),vertexShader,nullptr,0u);          // VSSetShader
+    T6_COM_CALL(DX(context),9,void(WINAPI *)(void *,void *,void *const *,unsigned int),pixelShader,nullptr,0u);            // PSSetShader
+    T6_COM_CALL(DX(context),10,void(WINAPI *)(void *,unsigned int,unsigned int,void *const *),0u,16u,samplers);           // PSSetSamplers
+    T6_COM_CALL(DX(context),7,void(WINAPI *)(void *,unsigned int,unsigned int,void *const *),0u,4u,constantBuffers);      // VSSetConstantBuffers
+    // the pixel stage gets the vertex stage's buffers back: the engine binds the same four to both
+    T6_COM_CALL(DX(context),16,void(WINAPI *)(void *,unsigned int,unsigned int,void *const *),0u,4u,constantBuffers);     // PSSetConstantBuffers
+    T6_COM_CALL(DX(context),43,void(WINAPI *)(void *,void *),rasterizerState);                                            // RSSetState
+    T6_COM_CALL(DX(context),36,void(WINAPI *)(void *,void *,unsigned int),depthStencilState,stencilRef);                  // OMSetDepthStencilState
+    T6_COM_CALL(DX(context),35,void(WINAPI *)(void *,void *,const float *,unsigned int),blendState,blendFactor,sampleMask);  // OMSetBlendState
+    T6_COM_CALL(DX(context),17,void(WINAPI *)(void *,void *),inputLayout);                                                // IASetInputLayout
+    Store_ReleaseIfSet(renderTarget);
+    Store_ReleaseIfSet(depthStencil);
+    for(int i=0;i<16;++i){
+        Store_ReleaseIfSet(resources[i]);
+    }
+    Store_ReleaseIfSet(vertexShader);
+    Store_ReleaseIfSet(pixelShader);
+    for(int i=0;i<16;++i){
+        Store_ReleaseIfSet(samplers[i]);
+    }
+    for(int i=0;i<4;++i){
+        Store_ReleaseIfSet(constantBuffers[i]);
+    }
+    Store_ReleaseIfSet(rasterizerState);
+    Store_ReleaseIfSet(depthStencilState);
+    Store_ReleaseIfSet(blendState);
+    Store_ReleaseIfSet(inputLayout);
+    gfxCmdBufSourceState.input.codeImages[10]=store_renderTargets[7].image;
+}
 #endif

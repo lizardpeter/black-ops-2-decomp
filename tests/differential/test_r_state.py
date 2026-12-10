@@ -5738,3 +5738,101 @@ CASES.extend([
          {"extra_cam": (0, False)}, {"extra_cam": (1, True)}, {"extra_cam": (0, True)},
      )]},
 ])
+
+
+# ---- gfx_d3d/rb_postfx.cpp: RB_ResolveTXAA (14075D840) ----------------------------------------------------------------
+TXAA_SIGS = dict(PIPE_SIGS)
+TXAA_SIGS.update({("ID3D11DeviceContext", s * 8): sig for s, sig in (
+    (95, "pp"), (89, "ipp"), (73, "iip"), (76, "ppp"), (74, "ppp"), (75, "iip"), (72, "iip"), (94, "p"), (92, "pp"),
+    (91, "ppp"), (78, "p"), (33, "ipp"), (11, "ppi"), (9, "ppi"), (10, "iip"), (7, "iip"), (16, "iip"), (43, "p"),
+    (36, "pi"), (35, "ppi"), (17, "p"))})
+TXAA_SIGS.update({("IUnknown", 2 * 8): "", ("ID3D11View", 2 * 8): ""})
+TXAA_DUMPS = dict(PIPE_DUMPS)
+TXAA_DUMPS.update({("ID3D11DeviceContext", s * 8): d for s, d in (
+    (44, {1: 24}), (33, {1: 8}), (8, {2: 128}), (10, {2: 128}), (7, {2: 32}), (16, {2: 32}), (35, {1: 16}))})
+TXAA_LOG = B11_BASE + 0x9E00        # the matrices the faked TxaaResolveDX was given
+TXAA_STATUS = B11_BASE + 0x9F00     # what the faked NvAPI_D3D_GetObjectHandleForResource returns
+
+
+def _txaa_resolve(mu):
+    sp = mu.reg_read(X.UC_X86_REG_RSP)
+    current, previous = struct.unpack("<QQ", bytes(mu.mem_read(sp + 0x70, 16)))
+    _vid["m"].program_write(TXAA_LOG, bytes(mu.mem_read(current, 64)) + bytes(mu.mem_read(previous, 64)))
+
+
+def _txaa_handle(mu):
+    mu.mem_write(mu.reg_read(X.UC_X86_REG_R8), struct.pack("<Q", 0x7777))
+    return struct.unpack("<I", bytes(mu.mem_read(TXAA_STATUS, 4)))[0]
+
+
+def txaa_setup(samples=4, floats=(0.02, 0.9, 16.0, 32.0), float_type=2, missing=(), bound=0xFFFF, handle_status=0,
+               size=(1280, 720)):
+    """floats: r_txaaDepth1, r_txaaDepth2, r_txaaMotion1, r_txaaMotion2. bound: bit n set = saved state object n was
+    bound (a null one is not released)."""
+    def setup(w):
+        _vid.update(m=w.m)
+        model = ComModel(TXAA_SIGS, dumps=TXAA_DUMPS)
+        model.install(w.m)
+        w.write(DX_VA + 0x8, struct.pack("<Q", model.new("ID3D11Device")))
+        w.write(DX_VA + 0x10, struct.pack("<Q", model.new("ID3D11DeviceContext")))
+        w.u32(0x14282E538, samples)                                                         # dx.multiSampleType
+        view = bytearray(0xC70)
+        view[0x80:0xC0] = struct.pack("<16f", *[1.5 * i - 7.25 for i in range(16)])        # viewProjectionMatrix
+        w.write(LUT_VIEW, bytes(view))
+        images = {}
+        for target in (7, 8, 55, 56):
+            images[target] = w.alloc(struct.pack("<Q", model.new("ID3D11View")) + bytes(0x38))
+            w.write(RENDER_TARGETS + 0x20 * target, struct.pack("<QQQHHI", images[target], model.new("ID3D11View"), 0,
+                                                                 size[0] + target, size[1] + target, 0))
+        w.write(0x14444DBF0, struct.pack("<Q", 0x4444))                                     # store_txaaSceneSource
+        w.write(0x1444F55E0, struct.pack("<16f", *[100.0 + i for i in range(16)]))          # the previous matrix
+        for i, (name, slot) in enumerate((("depth1", 0x1427E6F10), ("depth2", 0x1427E6FE0), ("motion1", 0x1427E6F68),
+                                          ("motion2", 0x1427E6EA0))):
+            value = floats[i]
+            if float_type == 8:
+                value = w.alloc(str(value).encode() + b"\0")
+            elif float_type == 6:
+                value = int(value)
+            write_dvar(w, slot, VID_DVARS + 0x80 * i, name not in missing, float_type, value)
+        w.write(SOURCE_STATE + 0x1530 + 8 * 10, struct.pack("<Q", 0x5A0A))                  # input.codeImages[10]
+        w.u32(TXAA_STATUS, handle_status)
+        w.write(TXAA_LOG, bytes(128))
+        # the state the context hands back: 46 objects, some of them not bound
+        objects = [model.new("IUnknown") if bound >> (i % 16) & 1 or i % 5 == 0 and bound else 0 for i in range(46)]
+
+        def pointers(a, b):
+            return struct.pack("<%dQ" % (b - a), *objects[a:b])
+        results = {
+            95: lambda c: c.write(c.arg(1), struct.pack("<6f", 0.0, 0.0, size[0], size[1], 0.0, 1.0)),
+            89: lambda c: (c.write(c.arg(1), pointers(0, 1)), c.write(c.arg(2), pointers(1, 2))),
+            73: lambda c: c.write(c.arg(2), pointers(2, 18)),
+            76: lambda c: (c.write(c.arg(0), pointers(18, 19)), c.write(c.arg(1), bytes(8))),
+            74: lambda c: (c.write(c.arg(0), pointers(19, 20)), c.write(c.arg(1), bytes(8))),
+            75: lambda c: c.write(c.arg(2), pointers(20, 36)),
+            72: lambda c: c.write(c.arg(2), pointers(36, 40)),
+            94: lambda c: c.write(c.arg(0), pointers(40, 41)),
+            92: lambda c: (c.write(c.arg(0), pointers(41, 42)), c.write(c.arg(1), struct.pack("<I", 0x80))),
+            91: lambda c: (c.write(c.arg(0), pointers(42, 43)), c.write(c.arg(1), struct.pack("<4f", 0.1, 0.2, 0.3, 0.4)),
+                           c.write(c.arg(2), struct.pack("<I", 0xFFFF00FF))),
+            78: lambda c: c.write(c.arg(0), pointers(43, 44)),
+        }
+        for slot, fn in results.items():
+            model.results[("ID3D11DeviceContext", slot * 8)] = (lambda f: lambda call: (f(call), 0)[1])(fn)
+        model.results[("ID3D11View", 7 * 8)] = lambda call: (call.out_object(0, "ID3D11Resource"), 0)[1]
+    return setup
+
+
+CASES.extend([
+    {"name": "RB_ResolveTXAA", "ret": "void", "builds": STORE, "imports": CRT_CONVERT_IMPORTS,
+     "fakes": {"TxaaResolveDX": _txaa_resolve, "NvAPI_D3D_GetObjectHandleForResource": _txaa_handle,
+               "NvAPI_D3D_BeginResourceRendering": lambda mu: 0, "NvAPI_D3D_EndResourceRendering": lambda mu: 0},
+     "observe": {"TxaaResolveDX": "qqqqqqiffffffxq", "NvAPI_D3D_GetObjectHandleForResource": "qqx",
+                 "NvAPI_D3D_BeginResourceRendering": "qqi", "NvAPI_D3D_EndResourceRendering": "qqi"},
+     "inputs": [{"args": [LUT_VIEW], "setup": txaa_setup(**kw)} for kw in (
+         {}, {"samples": 2}, {"samples": 8}, {"samples": 1}, {"handle_status": 0xFFFFFFF2}, {"handle_status": 1},
+         {"bound": 0}, {"bound": 0x5555}, {"bound": 0xAAAA}, {"bound": 1}, {"bound": 0x8000},
+         {"float_type": 6}, {"float_type": 8}, {"missing": ("depth1",)}, {"missing": ("depth2",)},
+         {"missing": ("motion1",)}, {"missing": ("motion2",)}, {"missing": ("depth1", "depth2", "motion1", "motion2")},
+         {"size": (3840, 2160)}, {"size": (0, 0)},
+     )]},
+])

@@ -669,6 +669,7 @@ int adapterNativeHeight = 1080;
 int adapterFullscreenWidth = 1920;
 int adapterFullscreenHeight = 1080;
 void *nvStereoHandle = nullptr;
+TxaaCtxDX txaaCtx{};
 bool vidRestart = false;
 int lastMaterialWarmed = 0;
 const char *resolutionNameTable[513]{};
@@ -721,6 +722,17 @@ Material *store_dofHqBlurMaterial = nullptr;
 Material *store_dofHqFinalMaterial = nullptr;
 Material *store_dofHqFinalExtraMaterial = nullptr;
 void RB_GetSceneDepthOfFieldEquation(float, float, float, float, float *, float) {}
+// RB_ResolveTXAA (in rb_postfx.cpp, not replayed here)
+const dvar_t *store_r_txaaDepth1 = nullptr;
+const dvar_t *store_r_txaaDepth2 = nullptr;
+const dvar_t *store_r_txaaMotion1 = nullptr;
+const dvar_t *store_r_txaaMotion2 = nullptr;
+void *store_txaaSceneSource = nullptr;
+float store_txaaPreviousViewProj[16] = {};
+int TxaaResolveDX(TxaaCtxDX *, ID3D11DeviceContext *, void *, void *, void *, void *, unsigned int, float, float, float, float, float, float, const float *, const float *) { return 0; }
+int NvAPI_D3D_GetObjectHandleForResource(ID3D11Device *, ID3D11Resource *, void **) { return 0; }
+int NvAPI_D3D_BeginResourceRendering(ID3D11Device *, void *, unsigned int) { return 0; }
+int NvAPI_D3D_EndResourceRendering(ID3D11Device *, void *, unsigned int) { return 0; }
 // r_rendertarget.cpp (R_InitRenderTargets is in the file, not replayed here)
 #include "gfx_d3d/r_extra_cam_targets.h"
 StoreExtraCamSettings store_extraCamSettings{};

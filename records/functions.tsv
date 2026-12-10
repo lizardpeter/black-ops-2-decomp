@@ -970,3 +970,4 @@ CoDMPServer_PC	004F6340	matches	src/client/cl_console.cpp	ConDrawInput_IncrMatch
 CoDMPServer_PC	004F6460	matches	src/client/cl_console.cpp	ConDrawInput_CompareStrings; tests/differential/test_cl_console.py
 CoDMPServer_PC	004F6480	matches	src/client/cl_console.cpp	ConDrawInput_TextFieldFirstArgChar; tests/differential/test_cl_console.py
 CoDMPServer_PC	004F7110	matches	src/client/cl_console.cpp	Con_DrawInputPrompt; tests/differential/test_cl_console.py
+t6mp_msstore	14075D840	matches	src/gfx_d3d/rb_postfx_store.cpp	RB_ResolveTXAA; tests/differential/test_r_state.py

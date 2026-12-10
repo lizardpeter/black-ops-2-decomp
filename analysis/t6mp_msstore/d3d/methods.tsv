@@ -1,23 +1,26 @@
 interface	method	sites	functions
-	slot7	46	31
+	slot7	47	32
 	slot19	12	12
 	slot10	11	10
 	slot8	11	11
+	slot16	5	5
+	slot24	5	5
 	slot18	5	4
 	slot6	4	3
-	slot16	4	4
-	slot24	4	4
 	slot114	4	4
-	slot15	2	2
+	slot15	3	3
+	slot35	2	2
+	slot13	2	2
 	slot4	2	1
 	slot3	2	1
 	slot14	2	2
 	slot23	2	2
+	slot43	1	1
+	slot36	1	1
+	slot17	1	1
 	slot5	1	1
 	slot12	1	1
 	slot47	1	1
-	slot35	1	1
-	slot13	1	1
 	slot20	1	1
 ID3D11Device	CreateTexture2D	25	18
 ID3D11Device	CreateShaderResourceView	18	15
@@ -37,25 +40,26 @@ ID3D11Device	QueryInterface	2	2
 ID3D11Device	CheckMultisampleQualityLevels	1	1
 ID3D11Device	CreateDeferredContext	1	1
 ID3D11Device	CreateSamplerState	1	1
+ID3D11DeviceContext	Map	23	19
 ID3D11DeviceContext	ClearRenderTargetView	23	13
-ID3D11DeviceContext	Map	22	18
 ID3D11DeviceContext	Unmap	22	18
-ID3D11DeviceContext	RSSetViewports	14	13
+ID3D11DeviceContext	RSSetViewports	15	14
+ID3D11DeviceContext	PSSetShaderResources	11	9
 ID3D11DeviceContext	CopyResource	10	6
-ID3D11DeviceContext	PSSetShaderResources	10	8
 ID3D11DeviceContext	ExecuteCommandList	10	4
+ID3D11DeviceContext	PSSetShader	8	6
 ID3D11DeviceContext	IASetIndexBuffer	8	8
-ID3D11DeviceContext	PSSetShader	7	5
 ID3D11DeviceContext	RSSetScissorRects	7	4
 ID3D11DeviceContext	OMSetDepthStencilState	6	5
 ID3D11DeviceContext	ClearDepthStencilView	6	6
+ID3D11DeviceContext	OMSetRenderTargets	5	4
+ID3D11DeviceContext	VSSetShader	5	4
 ID3D11DeviceContext	RSSetState	5	4
 ID3D11DeviceContext	OMSetBlendState	5	4
 ID3D11DeviceContext	End	5	4
-ID3D11DeviceContext	OMSetRenderTargets	4	3
-ID3D11DeviceContext	VSSetShader	4	3
 ID3D11DeviceContext	IASetInputLayout	4	3
 ID3D11DeviceContext	ResolveSubresource	4	4
+ID3D11DeviceContext	PSSetSamplers	3	3
 ID3D11DeviceContext	IASetPrimitiveTopology	3	2
 ID3D11DeviceContext	Begin	3	2
 ID3D11DeviceContext	OMGetRenderTargets	2	2
@@ -68,7 +72,6 @@ ID3D11DeviceContext	OMGetDepthStencilState	2	2
 ID3D11DeviceContext	OMGetBlendState	2	2
 ID3D11DeviceContext	IAGetInputLayout	2	2
 ID3D11DeviceContext	RSGetViewports	2	2
-ID3D11DeviceContext	PSSetSamplers	2	2
 ID3D11DeviceContext	VSSetConstantBuffers	2	2
 ID3D11DeviceContext	PSSetConstantBuffers	2	2
 ID3D11DeviceContext	GetData	2	1

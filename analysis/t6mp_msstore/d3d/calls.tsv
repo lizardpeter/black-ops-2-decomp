@@ -1,4 +1,20 @@
 function	name	site	slot	interface	method	receiver	confidence
+1400022B0	TxaaResolveDX	14000231B	33	ID3D11DeviceContext	OMSetRenderTargets	arg1	medium
+1400022B0	TxaaResolveDX	14000233E	8	ID3D11DeviceContext	PSSetShaderResources	arg1	medium
+1400022B0	TxaaResolveDX	14000238A	44	ID3D11DeviceContext	RSSetViewports	arg1	medium
+1400022B0	TxaaResolveDX	1400023A0	11	ID3D11DeviceContext	VSSetShader	arg1	medium
+1400022B0	TxaaResolveDX	1400023B6	9	ID3D11DeviceContext	PSSetShader	arg1	medium
+1400022B0	TxaaResolveDX	1400023CE	10	ID3D11DeviceContext	PSSetSamplers	arg1	medium
+1400022B0	TxaaResolveDX	140002400	14	ID3D11DeviceContext	Map	arg1	medium
+1400022B0	TxaaResolveDX	1400034F6	15		slot15	unknown	low
+1400022B0	TxaaResolveDX	14000350A	7		slot7	unknown	low
+1400022B0	TxaaResolveDX	14000351F	16		slot16	unknown	low
+1400022B0	TxaaResolveDX	140003531	43		slot43	unknown	low
+1400022B0	TxaaResolveDX	140003546	36		slot36	unknown	low
+1400022B0	TxaaResolveDX	14000355D	35		slot35	unknown	low
+1400022B0	TxaaResolveDX	14000356D	17		slot17	unknown	low
+1400022B0	TxaaResolveDX	140003580	24		slot24	unknown	low
+1400022B0	TxaaResolveDX	140003595	13		slot13	unknown	low
 140405380		140405479	7		slot7	[arg0+0x0]	low
 140405380		14040548A	10		slot10	unknown	low
 140405380		140405497	2	IUnknown	Release	unknown	medium
@@ -438,50 +454,50 @@ function	name	site	slot	interface	method	receiver	confidence
 14075D000	RB_SSAO	14075D23C	50	ID3D11DeviceContext	ClearRenderTargetView	global:142C414F0	medium
 14075D000	RB_SSAO	14075D34B	50	ID3D11DeviceContext	ClearRenderTargetView	global:142C414F0	medium
 14075D000	RB_SSAO	14075D59D	50	ID3D11DeviceContext	ClearRenderTargetView	global:142C414F0	medium
-14075D840		14075D8BB	95	ID3D11DeviceContext	RSGetViewports	dx.context	high
-14075D840		14075D8D8	89	ID3D11DeviceContext	OMGetRenderTargets	dx.context	high
-14075D840		14075D8F6	73	ID3D11DeviceContext	PSGetShaderResources	dx.context	high
-14075D840		14075D915	76	ID3D11DeviceContext	VSGetShader	dx.context	high
-14075D840		14075D934	74	ID3D11DeviceContext	PSGetShader	dx.context	high
-14075D840		14075D950	75	ID3D11DeviceContext	PSGetSamplers	dx.context	high
-14075D840		14075D96F	72	ID3D11DeviceContext	VSGetConstantBuffers	dx.context	high
-14075D840		14075D983	94	ID3D11DeviceContext	RSGetState	dx.context	high
-14075D840		14075D99E	92	ID3D11DeviceContext	OMGetDepthStencilState	dx.context	high
-14075D840		14075D9BA	91	ID3D11DeviceContext	OMGetBlendState	dx.context	high
-14075D840		14075D9CE	78	ID3D11DeviceContext	IAGetInputLayout	dx.context	high
-14075D840		14075DC11	7		slot7	global:142C3FE98	low
-14075D840		14075DC1E	7		slot7	[global:142C3FE70+0x0]	low
-14075D840		14075DC74	57	ID3D11DeviceContext	ResolveSubresource	dx.context	high
-14075D840		14075DC99	2	IUnknown	Release	unknown	medium
-14075D840		14075DCA3	2	IUnknown	Release	unknown	medium
-14075D840		14075DCDC	7		slot7	global:142C3FE98	low
-14075D840		14075DCED	7		slot7	global:142C3F878	low
-14075D840		14075DD02	47	ID3D11DeviceContext	CopyResource	dx.context	high
-14075D840		14075DD0F	2	IUnknown	Release	unknown	medium
-14075D840		14075DD19	2	IUnknown	Release	unknown	medium
-14075D840		14075DD33	44	ID3D11DeviceContext	RSSetViewports	dx.context	high
-14075D840		14075DD50	33	ID3D11DeviceContext	OMSetRenderTargets	dx.context	high
-14075D840		14075DD69	8	ID3D11DeviceContext	PSSetShaderResources	dx.context	high
-14075D840		14075DD80	11	ID3D11DeviceContext	VSSetShader	dx.context	high
-14075D840		14075DD97	9	ID3D11DeviceContext	PSSetShader	dx.context	high
-14075D840		14075DDB0	10	ID3D11DeviceContext	PSSetSamplers	dx.context	high
-14075D840		14075DDC6	7	ID3D11DeviceContext	VSSetConstantBuffers	dx.context	high
-14075D840		14075DDDC	16	ID3D11DeviceContext	PSSetConstantBuffers	dx.context	high
-14075D840		14075DDF0	43	ID3D11DeviceContext	RSSetState	dx.context	high
-14075D840		14075DE0B	36	ID3D11DeviceContext	OMSetDepthStencilState	dx.context	high
-14075D840		14075DE27	35	ID3D11DeviceContext	OMSetBlendState	dx.context	high
-14075D840		14075DE3B	17	ID3D11DeviceContext	IASetInputLayout	dx.context	high
-14075D840		14075DE4D	2	IUnknown	Release	unknown	medium
-14075D840		14075DE5C	2	IUnknown	Release	unknown	medium
-14075D840		14075DE71	2	IUnknown	Release	[unknown+0x0]	medium
-14075D840		14075DE8A	2	IUnknown	Release	unknown	medium
-14075D840		14075DE99	2	IUnknown	Release	unknown	medium
-14075D840		14075DEAE	2	IUnknown	Release	[unknown+0x0]	medium
-14075D840		14075DECB	2	IUnknown	Release	[unknown+0x0]	medium
-14075D840		14075DEE4	2	IUnknown	Release	unknown	medium
-14075D840		14075DEF3	2	IUnknown	Release	unknown	medium
-14075D840		14075DF02	2	IUnknown	Release	unknown	medium
-14075D840		14075DF11	2	IUnknown	Release	unknown	medium
+14075D840	RB_ResolveTXAA	14075D8BB	95	ID3D11DeviceContext	RSGetViewports	dx.context	high
+14075D840	RB_ResolveTXAA	14075D8D8	89	ID3D11DeviceContext	OMGetRenderTargets	dx.context	high
+14075D840	RB_ResolveTXAA	14075D8F6	73	ID3D11DeviceContext	PSGetShaderResources	dx.context	high
+14075D840	RB_ResolveTXAA	14075D915	76	ID3D11DeviceContext	VSGetShader	dx.context	high
+14075D840	RB_ResolveTXAA	14075D934	74	ID3D11DeviceContext	PSGetShader	dx.context	high
+14075D840	RB_ResolveTXAA	14075D950	75	ID3D11DeviceContext	PSGetSamplers	dx.context	high
+14075D840	RB_ResolveTXAA	14075D96F	72	ID3D11DeviceContext	VSGetConstantBuffers	dx.context	high
+14075D840	RB_ResolveTXAA	14075D983	94	ID3D11DeviceContext	RSGetState	dx.context	high
+14075D840	RB_ResolveTXAA	14075D99E	92	ID3D11DeviceContext	OMGetDepthStencilState	dx.context	high
+14075D840	RB_ResolveTXAA	14075D9BA	91	ID3D11DeviceContext	OMGetBlendState	dx.context	high
+14075D840	RB_ResolveTXAA	14075D9CE	78	ID3D11DeviceContext	IAGetInputLayout	dx.context	high
+14075D840	RB_ResolveTXAA	14075DC11	7		slot7	global:142C3FE98	low
+14075D840	RB_ResolveTXAA	14075DC1E	7		slot7	[global:142C3FE70+0x0]	low
+14075D840	RB_ResolveTXAA	14075DC74	57	ID3D11DeviceContext	ResolveSubresource	dx.context	high
+14075D840	RB_ResolveTXAA	14075DC99	2	IUnknown	Release	unknown	medium
+14075D840	RB_ResolveTXAA	14075DCA3	2	IUnknown	Release	unknown	medium
+14075D840	RB_ResolveTXAA	14075DCDC	7		slot7	global:142C3FE98	low
+14075D840	RB_ResolveTXAA	14075DCED	7		slot7	global:142C3F878	low
+14075D840	RB_ResolveTXAA	14075DD02	47	ID3D11DeviceContext	CopyResource	dx.context	high
+14075D840	RB_ResolveTXAA	14075DD0F	2	IUnknown	Release	unknown	medium
+14075D840	RB_ResolveTXAA	14075DD19	2	IUnknown	Release	unknown	medium
+14075D840	RB_ResolveTXAA	14075DD33	44	ID3D11DeviceContext	RSSetViewports	dx.context	high
+14075D840	RB_ResolveTXAA	14075DD50	33	ID3D11DeviceContext	OMSetRenderTargets	dx.context	high
+14075D840	RB_ResolveTXAA	14075DD69	8	ID3D11DeviceContext	PSSetShaderResources	dx.context	high
+14075D840	RB_ResolveTXAA	14075DD80	11	ID3D11DeviceContext	VSSetShader	dx.context	high
+14075D840	RB_ResolveTXAA	14075DD97	9	ID3D11DeviceContext	PSSetShader	dx.context	high
+14075D840	RB_ResolveTXAA	14075DDB0	10	ID3D11DeviceContext	PSSetSamplers	dx.context	high
+14075D840	RB_ResolveTXAA	14075DDC6	7	ID3D11DeviceContext	VSSetConstantBuffers	dx.context	high
+14075D840	RB_ResolveTXAA	14075DDDC	16	ID3D11DeviceContext	PSSetConstantBuffers	dx.context	high
+14075D840	RB_ResolveTXAA	14075DDF0	43	ID3D11DeviceContext	RSSetState	dx.context	high
+14075D840	RB_ResolveTXAA	14075DE0B	36	ID3D11DeviceContext	OMSetDepthStencilState	dx.context	high
+14075D840	RB_ResolveTXAA	14075DE27	35	ID3D11DeviceContext	OMSetBlendState	dx.context	high
+14075D840	RB_ResolveTXAA	14075DE3B	17	ID3D11DeviceContext	IASetInputLayout	dx.context	high
+14075D840	RB_ResolveTXAA	14075DE4D	2	IUnknown	Release	unknown	medium
+14075D840	RB_ResolveTXAA	14075DE5C	2	IUnknown	Release	unknown	medium
+14075D840	RB_ResolveTXAA	14075DE71	2	IUnknown	Release	[unknown+0x0]	medium
+14075D840	RB_ResolveTXAA	14075DE8A	2	IUnknown	Release	unknown	medium
+14075D840	RB_ResolveTXAA	14075DE99	2	IUnknown	Release	unknown	medium
+14075D840	RB_ResolveTXAA	14075DEAE	2	IUnknown	Release	[unknown+0x0]	medium
+14075D840	RB_ResolveTXAA	14075DECB	2	IUnknown	Release	[unknown+0x0]	medium
+14075D840	RB_ResolveTXAA	14075DEE4	2	IUnknown	Release	unknown	medium
+14075D840	RB_ResolveTXAA	14075DEF3	2	IUnknown	Release	unknown	medium
+14075D840	RB_ResolveTXAA	14075DF02	2	IUnknown	Release	unknown	medium
+14075D840	RB_ResolveTXAA	14075DF11	2	IUnknown	Release	unknown	medium
 14075DF60		14075E20A	50	ID3D11DeviceContext	ClearRenderTargetView	state.prim.device	medium
 14075DF60		14075E493	50	ID3D11DeviceContext	ClearRenderTargetView	state.prim.device	medium
 14075DF60		14075E6B9	50	ID3D11DeviceContext	ClearRenderTargetView	state.prim.device	medium

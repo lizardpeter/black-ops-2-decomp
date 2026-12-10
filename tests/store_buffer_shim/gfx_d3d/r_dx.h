@@ -118,6 +118,8 @@ extern int adapterNativeHeight;
 extern int adapterFullscreenWidth;
 extern int adapterFullscreenHeight;
 extern void *nvStereoHandle;
+struct TxaaCtxDX { unsigned char opaque[0x400]; };  // as include/gfx_d3d/r_dx.h
+extern TxaaCtxDX txaaCtx;
 extern bool vidRestart;
 extern int lastMaterialWarmed;
 extern const char *resolutionNameTable[513];

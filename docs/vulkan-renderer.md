@@ -18,8 +18,8 @@ The result is generated into `analysis/t6mp_msstore/d3d/` (`calls.tsv`, `functio
 
 Measured on `t6mp_msstore`:
 
-- **611 call sites in 146 functions.** 123 of the functions are reconstructed in `src/` and verified against the
-  original; 23 are not yet (listed in `functions.tsv` with status `located`).
+- **611 call sites in 146 functions.** 124 of the functions are reconstructed in `src/` and verified against the
+  original; 22 are not yet (listed in `functions.tsv` with status `located`).
 - 117 sites have a receiver the tool can't classify by itself (a view or resource fetched through a local): they are
   listed with `slot<n>` for review, not guessed. Nearly all are in reconstructed functions, whose source names the call.
 - Outside the renderer's own object files (`140710000`-`140780000`) the callers are: four functions at `1404B0E60`-
@@ -191,6 +191,9 @@ extraction and the test take any zone list; `tools/shaders/extract.py`). Those a
      `1407608C0`.
    - R_InitRenderTargets `140752AA0` (r_rendertarget.cpp): every render target the frame uses, from the back
      buffer's view and depth buffer to the post-process chains.
+   - RB_ResolveTXAA `14075D840` (PC only): the bound state saved, NVIDIA's TXAA resolve, the result copied to
+     the feedback image and the resolved scene, the state put back. The Vulkan renderer has no TXAA; this is
+     reconstructed for the faithful build only.
    - R_InitScene `14070C5A0`: the 50 draw surface stages and their lists (the server PDB's GfxScene, now named in
      the Store header).
 
