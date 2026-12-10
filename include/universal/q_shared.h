@@ -157,6 +157,7 @@ enum
 };
 
 extern const vec3_t vec3_origin;  // com_vector4_const.cpp
+extern const vec4_t vec4_origin;  // com_vector4_const.cpp
 
 extern const vec4_t colorBlack;
 extern const vec4_t colorRed;

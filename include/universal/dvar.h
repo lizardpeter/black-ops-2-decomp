@@ -164,6 +164,9 @@ const dvar_t *_Dvar_RegisterFloat(const char *dvarName, float value, float min, 
 bool Dvar_GetBool(const dvar_t *dvar);
 const dvar_t *Dvar_FindVar(const char *dvarName);
 dvarType_t Dvar_GetType(const dvar_t *dvar);
+void Dvar_GetVec3(const dvar_t *dvar, vec3_t &result);
+void Dvar_GetVec4(const dvar_t *dvar, vec4_t &result);
+const char *Dvar_GetDescription(const dvar_t *dvar);
 int Dvar_GetDomainEnumStringCount(const dvar_t *dvar);
 const char **Dvar_GetDomainEnumStrings(const dvar_t *dvar);
 void Dvar_ForEachName(void (*callback)(const char *));

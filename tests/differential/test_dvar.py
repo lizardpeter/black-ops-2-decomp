@@ -171,3 +171,53 @@ CASES += [
      "fakes": {"Dvar_SetIntFromSource": lambda mu: None}, "observe": {"Dvar_SetIntFromSource": "qii"},
      "inputs": [{"args": [DVAR, v], "setup": write_setter(INT)} for v in (0, 1, -1, 16, 1 << 30)]},
 ]
+
+
+# -- the lookups and getters the console uses: by name (null, empty, found or not), the vector getters (and their
+# asserts on other types), the type, the domain (by hidden return pointer) and the description, each without a dvar
+# too.
+OUT = OBJECTS + 0x3000
+
+
+def write_full(type_, words, description=True):
+    def run(w):
+        w.write(NAME, b"cl_test\0")
+        w.write(STRING, b"A test dvar\0")
+        w.write(DVAR, struct.pack("<II", NAME, STRING if description else 0))
+        w.write(DVAR + 0x10, struct.pack("<i", type_))
+        w.write(DVAR + 0x18, b"".join(struct.pack("<f", x) for x in words) + bytes(16 - 4 * len(words)))
+        w.write(DVAR + 0x48, struct.pack("<iiii", 3, 0x31002000, -7, 9))
+        w.write(OUT, b"\xCC" * 16)
+    return run
+
+
+VECS = [(4, [1.0, 2.0, 3.0]), (11, [0.25, 0.5, 0.75]), (5, [1.0, 0.5, 0.25, 0.125]), (FLOAT, [9.0]), (INT, [0.0])]
+FIND_NAMES = [b"cl_test\0", b"\0", b"sv_hostname\0", b"cg_fov\0"]
+FIND_FAKES = {"Dvar_FindMalleableVar": lambda mu: DVAR if bytes(mu.mem_read(arg(mu, 0), 7)) == b"cl_test" else 0,
+              "Assert_MyHandler": lambda mu: 1}
+
+
+def arg(mu, i):
+    from unicorn import x86_const as x86
+    return struct.unpack("<I", bytes(mu.mem_read(mu.reg_read(x86.UC_X86_REG_ESP) + 4 + 4 * i, 4)))[0]
+
+
+CASES += [
+    {"name": "Dvar_FindVar", "ret": "uint", "builds": SERVER, "fakes": FIND_FAKES,
+     "observe": {"Dvar_FindMalleableVar": "s", "Assert_MyHandler": "siiss"},
+     "inputs": [{"args": [NAME], "setup": lambda w, n=n: w.write(NAME, n)} for n in FIND_NAMES] + [{"args": [0]}]},
+    {"name": "Dvar_GetVec3", "ret": "void", "builds": SERVER, "fakes": ASSERTS,
+     "observe": {"Assert_MyHandler": "siiss"},
+     "inputs": [{"args": [DVAR, OUT], "setup": write_full(t, v)} for t, v in VECS] +
+               [{"args": [0, OUT], "setup": write_full(4, [])}]},
+    {"name": "Dvar_GetVec4", "ret": "void", "builds": SERVER, "fakes": ASSERTS,
+     "observe": {"Assert_MyHandler": "siiss"},
+     "inputs": [{"args": [DVAR, OUT], "setup": write_full(t, v)} for t, v in VECS] +
+               [{"args": [0, OUT], "setup": write_full(5, [])}]},
+    {"name": "Dvar_GetType", "ret": "int", "builds": SERVER,
+     "inputs": [{"args": [DVAR], "setup": write_full(t, [])} for t in (BOOL, 4, STRING_T, 12)] + [{"args": [0]}]},
+    {"name": "Dvar_GetDomain", "ret": "void", "builds": SERVER,
+     "inputs": [{"args": [OUT, DVAR], "setup": write_full(INT, [])}, {"args": [OUT, 0], "setup": write_full(INT, [])}]},
+    {"name": "Dvar_GetDescription", "ret": "cstr", "builds": SERVER,
+     "inputs": [{"args": [DVAR], "setup": write_full(INT, [])}, {"args": [0]}]},
+]

@@ -52,6 +52,16 @@ bool Dvar_HasLatchedValue(const dvar_t *dvar)
 	return !Dvar_ValuesEqual(dvar->type, dvar->current, dvar->latched);
 }
 
+// 00773DA0  universal/dvar.cpp:1506
+// The dvar of that name, or null (none for a null or empty name).
+const dvar_t *Dvar_FindVar(const char *dvarName)
+{
+	assert_at(1507, dvarName);
+	if (!dvarName || !*dvarName)
+		return 0;
+	return Dvar_FindMalleableVar(dvarName);
+}
+
 // 007767A0  universal/dvar.cpp:1568
 bool Dvar_GetBool(const dvar_t *dvar)
 {
@@ -104,6 +114,71 @@ X87_MATH float Dvar_GetFloat(const dvar_t *dvar)
 	if (dvar->type == DVAR_TYPE_INT)
 		return dvar->current.integer;  // fild: unrounded on the x86 server
 	return Dvar_StringToFloat(dvar->current.string);
+}
+
+// 00774040  universal/dvar.cpp:1749
+// A three-float (or linear RGB) dvar's value; the origin without a dvar.
+void Dvar_GetVec3(const dvar_t *dvar, vec3_t &result)
+{
+	if (!dvar)
+	{
+		result.v[0] = vec3_origin.v[0];
+		result.v[1] = vec3_origin.v[1];
+		result.v[2] = vec3_origin.v[2];
+		return;
+	}
+	assert_at(1758, dvar->type == DVAR_TYPE_FLOAT_3 || dvar->type == DVAR_TYPE_LINEAR_COLOR_RGB);
+	result.v[0] = dvar->current.vector[0];
+	result.v[1] = dvar->current.vector[1];
+	result.v[2] = dvar->current.vector[2];
+}
+
+// 007740C0  universal/dvar.cpp:1782
+// A four-float dvar's value; the origin without a dvar.
+void Dvar_GetVec4(const dvar_t *dvar, vec4_t &result)
+{
+	if (!dvar)
+	{
+		result.v[0] = vec4_origin.v[0];
+		result.v[1] = vec4_origin.v[1];
+		result.v[2] = vec4_origin.v[2];
+		result.v[3] = vec4_origin.v[3];
+		return;
+	}
+	assert_at(1791, dvar->type == DVAR_TYPE_FLOAT_4);
+	result.v[0] = dvar->current.vector[0];
+	result.v[1] = dvar->current.vector[1];
+	result.v[2] = dvar->current.vector[2];
+	result.v[3] = dvar->current.vector[3];
+}
+
+// 00774D80  universal/dvar.cpp:2238
+dvarType_t Dvar_GetType(const dvar_t *dvar)
+{
+	if (!dvar)
+		return DVAR_TYPE_COUNT;
+	return dvar->type;
+}
+
+// 00774DE0  universal/dvar.cpp:2260
+// A dvar's limits; all zero without a dvar.
+DvarLimits Dvar_GetDomain(const dvar_t *dvar)
+{
+	if (!dvar)
+	{
+		DvarLimits none;
+		memset(&none, 0, sizeof(none));
+		return none;
+	}
+	return dvar->domain;
+}
+
+// 00774E20  universal/dvar.cpp:2273
+const char *Dvar_GetDescription(const dvar_t *dvar)
+{
+	if (!dvar)
+		return "";
+	return dvar->description;
 }
 
 // 00776A70  universal/dvar.cpp:2628 (inlined in the Store build)

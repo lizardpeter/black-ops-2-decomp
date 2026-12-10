@@ -73,6 +73,12 @@ CoDMPServer_PC	007725F0	matches	src/universal/dvar.cpp	Dvar_StringToBool; tests/
 CoDMPServer_PC	00772630	matches	src/universal/dvar.cpp	Dvar_StringToInt; tests/differential/test_dvar.py
 CoDMPServer_PC	00772690	matches	src/universal/dvar.cpp	Dvar_StringToFloat; tests/differential/test_dvar.py
 CoDMPServer_PC	007767A0	matches	src/universal/dvar.cpp	Dvar_GetBool; tests/differential/test_dvar.py
+CoDMPServer_PC	00773DA0	matches	src/universal/dvar.cpp	Dvar_FindVar; tests/differential/test_dvar.py
+CoDMPServer_PC	00774040	matches	src/universal/dvar.cpp	Dvar_GetVec3; tests/differential/test_dvar.py
+CoDMPServer_PC	007740C0	matches	src/universal/dvar.cpp	Dvar_GetVec4; tests/differential/test_dvar.py
+CoDMPServer_PC	00774D80	matches	src/universal/dvar.cpp	Dvar_GetType; tests/differential/test_dvar.py
+CoDMPServer_PC	00774DE0	matches	src/universal/dvar.cpp	Dvar_GetDomain; tests/differential/test_dvar.py
+CoDMPServer_PC	00774E20	matches	src/universal/dvar.cpp	Dvar_GetDescription; tests/differential/test_dvar.py
 CoDMPServer_PC	00776850	matches	src/universal/dvar.cpp	Dvar_GetInt; tests/differential/test_dvar.py
 CoDMPServer_PC	007769E0	matches	src/universal/dvar.cpp	Dvar_GetFloat (an int dvar above 2^24 is compared on the Store only: the server returns it unrounded in ST0, which clang -O0 cannot); tests/differential/test_dvar.py
 CoDMPServer_PC	0078DB00	matches	src/universal/q_shared.cpp	TRACK_q_shared; tests/differential/test_q_shared.py
