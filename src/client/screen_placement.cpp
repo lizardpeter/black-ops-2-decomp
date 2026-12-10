@@ -82,6 +82,86 @@ X87_MATH float ScrPlace_VirtualFromReal_Height(const ScreenPlacement *scrPlace, 
 	return height / cg_hudSplitscreenScale / ScrPlace_HiResGetScaleY() * scrPlace->scaleRealToVirtual[1];
 }
 
+// 00534A20  client/screen_placement.cpp:356
+// A x position from virtual to real coordinates by its alignment (as ScrPlace_ApplyRect places a rectangle's),
+// scaled for split screen first (on the server only when cg_hudSplitscreenOffsetsUseScale is set; the Store build
+// has no such dvar and always scales, as its ScrPlace_ApplyRect does).
+float ScrPlace_ApplyX(const ScreenPlacement *scrPlace, float x, int horzAlign)
+{
+#ifdef T6_STORE
+	x = scrPlace->hudSplitscreenScale * x;
+#else
+	if (Dvar_GetBool(cg_hudSplitscreenOffsetsUseScale))
+		x = scrPlace->hudSplitscreenScale * x;
+#endif
+	switch (horzAlign)
+	{
+	case 1:
+		return scrPlace->scaleVirtualToReal[0] * x + scrPlace->realViewableMin[0];
+	case 2:
+		return scrPlace->realViewportSize[0] * 0.5f + scrPlace->scaleVirtualToReal[0] * x + scrPlace->realViewportBase[0];
+	case 3:
+		return scrPlace->scaleVirtualToReal[0] * x + scrPlace->realViewableMax[0];
+	case 4:
+		return scrPlace->scaleVirtualToFull[0] * x + scrPlace->realViewportBase[0];
+	case 5:
+		return x;
+	case 6:
+		return scrPlace->scaleRealToVirtual[0] * x;
+	case 7:
+		return (scrPlace->realViewableMax[0] + scrPlace->realViewableMin[0]) * 0.5f + scrPlace->scaleVirtualToReal[0] * x;
+	case 8:
+		return scrPlace->scaleVirtualToReal[0] * x + scrPlace->realTweakableMin[0];
+	case 9:
+		return (scrPlace->realTweakableMax[0] + scrPlace->realTweakableMin[0]) * 0.5f + scrPlace->scaleVirtualToReal[0] * x;
+	case 10:
+		return scrPlace->scaleVirtualToReal[0] * x + scrPlace->realTweakableMax[0];
+	default:
+		assertf_at(368, (horzAlign == 0), "(horzAlign) = %i", horzAlign);
+		return scrPlace->scaleVirtualToReal[0] * x + scrPlace->subScreen[0];
+	}
+}
+
+// 00534BF0  client/screen_placement.cpp:425
+// A y position from virtual to real coordinates by its alignment (as ScrPlace_ApplyRect places a rectangle's),
+// scaled for split screen first (on the server only when cg_hudSplitscreenOffsetsUseScale is set; the Store build
+// has no such dvar and always scales, as its ScrPlace_ApplyRect does).
+float ScrPlace_ApplyY(const ScreenPlacement *scrPlace, float y, int vertAlign)
+{
+#ifdef T6_STORE
+	y = scrPlace->hudSplitscreenScale * y;
+#else
+	if (Dvar_GetBool(cg_hudSplitscreenOffsetsUseScale))
+		y = scrPlace->hudSplitscreenScale * y;
+#endif
+	switch (vertAlign)
+	{
+	case 1:
+		return scrPlace->scaleVirtualToReal[1] * y + scrPlace->realViewableMin[1];
+	case 2:
+		return scrPlace->realViewportSize[1] * 0.5f + scrPlace->scaleVirtualToReal[1] * y + scrPlace->realViewportBase[1];
+	case 3:
+		return scrPlace->scaleVirtualToReal[1] * y + scrPlace->realViewableMax[1];
+	case 4:
+		return scrPlace->scaleVirtualToFull[1] * y + scrPlace->realViewportBase[1];
+	case 5:
+		return y;
+	case 6:
+		return scrPlace->scaleRealToVirtual[1] * y;
+	case 7:
+		return (scrPlace->realViewableMax[1] + scrPlace->realViewableMin[1]) * 0.5f + scrPlace->scaleVirtualToReal[1] * y;
+	case 8:
+		return scrPlace->scaleVirtualToReal[1] * y + scrPlace->realTweakableMin[1];
+	case 9:
+		return (scrPlace->realTweakableMax[1] + scrPlace->realTweakableMin[1]) * 0.5f + scrPlace->scaleVirtualToReal[1] * y;
+	case 10:
+		return scrPlace->scaleVirtualToReal[1] * y + scrPlace->realTweakableMax[1];
+	default:
+		assertf_at(433, (vertAlign == 0), "(vertAlign) = %i", vertAlign);
+		return scrPlace->scaleVirtualToReal[1] * y + scrPlace->subScreen[1];
+	}
+}
+
 // 00534EE0  client/screen_placement.cpp:561 (inlined in the Store build)
 static void ApplySplitscreenScaling(float *x, float *y, float *w, float *h, float hudSplitscreenScale)
 {
