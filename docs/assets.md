@@ -53,8 +53,8 @@ Types with no Store loader can't occur in a Store zone.
 | 3 | `destructibledef` | `DestructibleDef` | 0x18 / 0x30 | 140204160 | 176 in 42 zones | yes | |
 | 4 | `xanim` | `XAnimParts` | 0x68 / 0x98 | 1401F9B40 | 51448 in 110 zones | yes | delta parts ([animations](assets/animations.md)) |
 | 5 | `xmodel` | `XModel` | 0xf8 / 0x140 | 1401FD3B0 | 32672 in 133 zones | yes | mesh, bones, skinning ([models](assets/models.md)) |
-| 6 | `material` | `Material` | 0x70 / 0x88 | 1401FBEE0 | 10255 in 101 zones | yes | runtime use, partly ([rendering](assets/rendering.md)) |
-| 7 | `techset` | `MaterialTechniqueSet` | 0x98 / 0x130 | 1401FBA80 | 15371 in 142 zones | yes | runtime use, partly ([rendering](assets/rendering.md)) |
+| 6 | `material` | `Material` | 0x70 / 0x88 | 1401FBEE0 | 10255 in 101 zones | yes | textures, constants, techniques, state ([materials](assets/materials.md)) |
+| 7 | `techset` | `MaterialTechniqueSet` | 0x98 / 0x130 | 1401FBA80 | 15371 in 142 zones | yes | passes, arguments ([materials](assets/materials.md), [rendering](assets/rendering.md)) |
 | 8 | `image` | `GfxImage` | 0x50 / 0x68 | 1401FB200 | 786 in 93 zones | yes | sources, ipak, IWI ([images](assets/images.md)) |
 | 9 | `sound` | `SndBank` | 0x1294 / 0x12e0 | 1401FA700 | 137 in 131 zones | yes | |
 | 10 | `sound_patch` | `SndPatch` | 0xc / 0x18 | 1401FA920 | 2 in 2 zones | yes | |
@@ -138,6 +138,12 @@ Types with no Store loader can't occur in a Store zone.
    one) and confirming the pack chunk layout from the Store's own reading code (it is confirmed by the data).
 
 ## Done since, by kind
+
+- **Materials** ([materials](assets/materials.md)): textures by name (the 98 names behind the hashes, recovered from
+  the shaders' resource names and checked against the stored characters), semantic, image and sampler state;
+  constants; per technique type the passes' decoded state bits and the textures and constants each reads;
+  `tools/assets/material.py` and `t6zone material`, identical in CI. Left: what each technique's pixel shader does
+  with each channel (packing), for a faithful mapping to the importer's shading.
 
 - **Images** ([images](assets/images.md)): where each image's pixels are (stubs resolved across zones, streamed parts
   by key), base.ipak's index and chunks (LZO1X), the IWI layout from the Store's loader; `image.py`, `ipak.py`,

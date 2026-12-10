@@ -268,6 +268,19 @@ impl<'z> View<'z> {
         seen.into_iter().collect()
     }
 
+    /// Every header of this kind the load linked, nested ones included, first link first (view.py's headers dict
+    /// in insertion order).
+    pub fn linked_headers(&self, kind: &str) -> Vec<u64> {
+        let mut seen = HashSet::new();
+        self.z
+            .linked
+            .iter()
+            .filter(|&&(_, h)| seen.insert(h))
+            .filter(|&&(t, _)| ASSET_TYPES[t as usize] == kind)
+            .map(|&(_, h)| h)
+            .collect()
+    }
+
     /// The name of the asset whose header is at p: a header this load linked, or a name the zone only gives
     /// (DB_FindXAssetHeader's placeholder); None for anything else.
     pub fn asset_ref_name(&mut self, kind: &str, p: u64) -> Option<String> {

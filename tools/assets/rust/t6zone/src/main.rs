@@ -8,6 +8,9 @@
 //! t6zone model <exe> <zone.ff> [--name N]: every model as a neutral mesh, one JSON line each, as
 //! tools/assets/xmodel.py reads it (tests/assets/test_xmodels.py compares the two).
 //!
+//! t6zone material <exe> <zone.ff> [--name N]: every material the load linked as a neutral description, one JSON
+//! line each, as tools/assets/material.py reads it (tests/assets/test_materials.py compares the two).
+//!
 //! t6zone images <exe> <zone.ff>: name, source and pack key of every image the zone links (test_images.py compares).
 //!
 //! t6zone part <raw part file>...: decode image pack parts (the stored chunks, as ipak.py raw_part gives them) and
@@ -55,6 +58,9 @@ fn main() {
     }
     if args.get(1).map(String::as_str) == Some("model") {
         return model_main(&args[2..]);
+    }
+    if args.get(1).map(String::as_str) == Some("material") {
+        return material_main(&args[2..]);
     }
     if args.get(1).map(String::as_str) == Some("images") {
         return images_main(&args[2..]);
@@ -144,6 +150,27 @@ fn model_main(args: &[String]) {
         let m = t6zone::xmodel::Model::new(&mut v, h).read();
         out.clear();
         m.to_json(&mut out);
+        println!("{out}");
+    }
+}
+
+fn material_main(args: &[String]) {
+    let (exe, zone_path) = match (args.first(), args.get(1)) {
+        (Some(e), Some(z)) => (e.clone(), z.clone()),
+        _ => fail("usage: t6zone material <exe> <zone.ff> [--name N]"),
+    };
+    let name = args.iter().position(|a| a == "--name").and_then(|i| args.get(i + 1)).cloned();
+    let (mut z, _, _, _) = load(&exe, &zone_path);
+    let mut v = view::View::new(&z.state, &mut z.mem);
+    let mut out = String::new();
+    for h in v.linked_headers("material") {
+        let mut m = t6zone::material::Material::new(&mut v, h);
+        if name.is_some() && m.name() != name {
+            continue;
+        }
+        let r = m.read();
+        out.clear();
+        r.to_json(&mut out);
         println!("{out}");
     }
 }
